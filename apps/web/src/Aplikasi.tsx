@@ -17,6 +17,8 @@ import { bacaProgresLatihan, catatLatihan } from './progres';
 import { judulSoalTampil } from './layar/belajar/judulSoal';
 import { t } from './terjemah';
 import { Tur } from './tur/Tur';
+import { Amin } from './amin/Amin';
+import { PercakapanAmin } from './layar/PercakapanAmin';
 import { AwalHitung } from './layar/AwalHitung';
 import { PintuLab } from './layar/PintuLab';
 import { Beranda } from './layar/Beranda';
@@ -278,6 +280,7 @@ export function Aplikasi() {
         : rute.halaman === 'contoh' ? <ContohJadi slug={rute.slug} indeks={rute.indeks} />
         : rute.halaman === 'latihan' ? <Latihan tab={rute.tab} paket={rute.paket} kasusSekarang={kasus} saatKerjakan={soal => kerjakanSoal(soal)} />
         : rute.halaman === 'peringkat' ? <Peringkat sesi={sesi} repo={repoAkun} />
+        : rute.halaman === 'amin' ? <PercakapanAmin sesi={sesi} repoAkun={repoAkun} saatMasuk={masukGoogle} />
         : rute.halaman === 'privasi' ? <Privasi />
         : rute.halaman === 'syarat' ? <Syarat />
         : rute.halaman === 'dibagikan' ? <KasusDibagikan slug={rute.slug} repo={repoAkun} menunggu={!akunSiap} saatMasuk={masukGoogle} saatSalin={mulaiDari} />
@@ -299,6 +302,8 @@ export function Aplikasi() {
             salinan={adalahKasusPengguna(sumberSesi) || soalAktif ? undefined : { saatJadikanKasus: jadikanKasusSendiri, saatKerjakanUlang: sumberSesi.jenis === 'latihan' ? kerjakanUlangSoal : undefined, soal: sumberSesi.jenis === 'latihan' }} />}
       <Toast isi={toast} saatHilang={() => setToast(null)} />
       <Dok />
+      <Amin rute={rute} sesi={sesi} repoAkun={repoAkun} kasusTampil={rute.halaman === 'kalkulator' && layar === 'hasil' && !soalAktif ? kasus ?? undefined : undefined}
+        soalHitungAktif={!!soalAktif} saatMasuk={masukGoogle} saatBukaDiLab={kasusContoh => bukaDiHitung(kasusContoh, { jenis: 'sendiri' })} />
       <Tur daftar={daftarTur} kunci={layar} sedangBerjalan={turBerjalan} saatSelesai={() => setTurBerjalan(false)} />
     </>
   );
