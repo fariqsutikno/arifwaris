@@ -1,6 +1,7 @@
-// `pnpm amin:ukur-kb [--rinci] [--json <berkas>]`: mengukur akurasi `cari_kb` pada KB NYATA di basis LOKAL (perlu `pnpm db:mulai`).
+// `pnpm amin:ukur-kb [--rinci] [--tanpa-perluasan] [--json <berkas>]`: mengukur akurasi `cari_kb` pada KB NYATA di basis LOKAL (perlu `pnpm db:mulai`).
 // Memuat semua potongan dalam satu transaksi yang di-rollback, menjalankan tiap pertanyaan di pertanyaan.ts lewat RPC asli (dengan
-// perluasPertanyaan seperti di alur.ts), lalu melaporkan recall@5 dan MRR: total dan per jenis. --rinci mencetak butir yang luput.
+// perluasPertanyaan seperti di alur.ts), lalu melaporkan recall@5 dan MRR: total dan per jenis. --rinci mencetak butir yang luput;
+// --tanpa-perluasan mengirim pertanyaan apa adanya (tanpa sinonim dan akar kata) untuk memisahkan sumbangan perluasan dari peringkat.
 import { writeFileSync } from 'node:fs';
 import { perluasPertanyaan } from '../../supabase/functions/amin/logika.ts';
 import { bacaKbSebagaiJson, jalankanSql, sqlCariKb, sqlMuatKb } from '../amin-kb/basis-lokal';
@@ -8,12 +9,13 @@ import { SOAL_UKUR } from './pertanyaan';
 import { BATAS_PERINGKAT, harapanTakBertemu, peringkatPertama, ringkas, type HasilSoal, type PotonganHasil } from './ukur';
 
 const argumen = process.argv.slice(2);
+const kueri = argumen.includes('--tanpa-perluasan') ? (q: string) => q : perluasPertanyaan;
 const json = bacaKbSebagaiJson();
 const kb: PotonganHasil[] = (JSON.parse(json) as PotonganHasil[]).map(({ id, madzhab }) => ({ id, madzhab }));
 const takBertemu = harapanTakBertemu(SOAL_UKUR, kb);
 if (takBertemu.length) throw new Error(`harapan tak cocok ke potongan KB mana pun:\n${takBertemu.join('\n')}`);
 
-const sql = `${sqlMuatKb(json)}\n${SOAL_UKUR.map(s => sqlCariKb(s.id, perluasPertanyaan(s.pertanyaan), BATAS_PERINGKAT, s.madzhab ?? 'SYF')).join('\n')}\nrollback;`;
+const sql = `${sqlMuatKb(json)}\n${SOAL_UKUR.map(s => sqlCariKb(s.id, kueri(s.pertanyaan), BATAS_PERINGKAT, s.madzhab ?? 'SYF')).join('\n')}\nrollback;`;
 const urutanMenurutSoal = new Map(jalankanSql(sql).filter(b => b.includes('|')).map(b => {
   const [id = '', , daftar = ''] = b.split('|');
   return [id, daftar ? daftar.split(',').map(d => { const [potongan = '', madzhab = ''] = d.split('~'); return { id: potongan, madzhab }; }) : []] as const;
