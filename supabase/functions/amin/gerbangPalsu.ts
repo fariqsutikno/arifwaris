@@ -12,6 +12,7 @@ export const POTONGAN_KB = pilihBerkasKb(readdirSync(FOLDER_KB)).flatMap(nama =>
 const TOKEN_MASUK_PALSU = 1000;
 const TOKEN_KELUAR_PALSU = 500;
 const KATA_CARI_MIN = 4;
+const KATA_HENTI = new Set(['apakah', 'berapa', 'kalau', 'bagaimana', 'kenapa', 'mengapa', 'dapat', 'tidak', 'dimaksud', 'jelaskan', 'tolong']);
 
 export interface OpsiPalsu {
   saldo?: number;
@@ -23,6 +24,7 @@ export interface OpsiPalsu {
   labelPeran?: string[];
   /** Baris pemakaian_ai hari ini yang sudah ada sebelum permintaan ini. */
   pemakaianAwal?: number;
+  gratisAwal?: number;
   /** Keluaran mentah penyedia, berurutan; bila habis, keluaran terakhir diulang. */
   keluaran: string[];
   /** true = penyedia palsu gagal total (semua kandidat mati). */
@@ -32,7 +34,7 @@ export interface OpsiPalsu {
 export function buatGerbangPalsu(opsi: OpsiPalsu) {
   const catatan = {
     pesanDikirim: [] as PesanChat[][], kembali: [] as number[], pakaiKoin: [] as { jumlah: number; pemakaianId: number | null }[],
-    pemakaian: [] as { fitur: string; berhasil: boolean; masuk: number | null; keluar: number | null }[], simpan: [] as Parameters<Gerbang['simpan']>[0][], saldo: opsi.saldo ?? 20,
+    pemakaian: [] as { fitur: string; berhasil: boolean; masuk: number | null; keluar: number | null; gratis: boolean }[], simpan: [] as Parameters<Gerbang['simpan']>[0][], saldo: opsi.saldo ?? 20,
   };
   let urutKeluaran = 0;
   const gerbang: Gerbang = {
@@ -47,16 +49,20 @@ export function buatGerbangPalsu(opsi: OpsiPalsu) {
       return { dibayar, saldo: catatan.saldo };
     },
     kembalikanKoin: async jumlah => { catatan.kembali.push(jumlah); catatan.saldo += jumlah; return catatan.saldo; },
-    permintaanHariIni: async () => (opsi.pemakaianAwal ?? 0) + catatan.pemakaian.length,
+    permintaanHariIni: async () => ({
+      semua: (opsi.pemakaianAwal ?? 0) + catatan.pemakaian.filter(p => p.fitur === 'amin').length,
+      gratisBerAi: (opsi.gratisAwal ?? 0) + catatan.pemakaian.filter(p => p.gratis).length,
+    }),
     catatPemakaian: async p => { catatan.pemakaian.push(p); return catatan.pemakaian.length; },
     kemiripanKuis: async teks => Math.max(0, ...(opsi.soalKuis ?? []).map(s => kemiripanTeks(teks, s))),
     judulSoalHitung: async () => opsi.judulSoalHitung ?? [],
     potonganMenurutRefs: async (refs, madzhab) => POTONGAN_KB
       .filter(p => ['SYF', madzhab].includes(p.madzhab) && p.refs.some(r => refs.includes(r)))
       .sort((a, b) => b.refs.filter(r => refs.includes(r)).length - a.refs.filter(r => refs.includes(r)).length || a.id.localeCompare(b.id)).slice(0, 20),
-    // Pencarian kata sederhana pengganti cari_kb; filter madzhab sama dengan RPC aslinya.
+    // TIRUAN kasar cari_kb (kata kunci ATAU, kata henti dibuang, filter madzhab); TIDAK sama dengan RPC asli. Perilaku pencarian yang
+    // sebenarnya (OR + IDF) hanya dijamin pnpm db:tes:kb dan pgTAP 29_amin terhadap basis data sungguhan.
     cariKb: async (kueri, batas, madzhab) => {
-      const kata = [...new Set(kueri.toLowerCase().match(/[\p{L}\p{N}]+/gu) ?? [])].filter(k => k.length >= KATA_CARI_MIN);
+      const kata = [...new Set(kueri.toLowerCase().match(/[\p{L}\p{N}]+/gu) ?? [])].filter(k => k.length >= KATA_CARI_MIN && !KATA_HENTI.has(k));
       return POTONGAN_KB.filter(p => ['SYF', madzhab].includes(p.madzhab))
         .map(p => ({ p, skor: kata.filter(k => `${p.judul} ${p.isi}`.toLowerCase().includes(k)).length }))
         .filter(({ skor }) => skor > 0).sort((a, b) => b.skor - a.skor || a.p.id.localeCompare(b.p.id)).slice(0, batas).map(({ p }) => p);

@@ -5,7 +5,7 @@
 -- yang belum di-commit). Itu diuji `pnpm db:tes:serentak` (scripts/uji-serentak-koin.mjs): 10 sesi psql paralel `pakai_koin`
 -- atas saldo 5 dan 8 sesi `isi_jatah`. Pengaman di basis data: check `saldo >= 0` + kunci `for update` satu baris.
 begin;
-select plan(73);
+select plan(77);
 
 insert into auth.users (id, email) values
   ('00000000-0000-0000-0000-0000000000a1', 'a@tes.local'),
@@ -20,10 +20,15 @@ select is((select id from cari_kb('radd sisa harta') limit 1), '09-4', 'cari_kb 
 select is((select count(*) from cari_kb('')), 0::bigint, 'kueri kosong = tanpa hasil');
 select is((select count(*) from cari_kb('zzzz tidak ada')), 0::bigint, 'kueri tanpa kecocokan = tanpa hasil');
 select is((select count(*) from cari_kb('ahli waris', 1)), 1::bigint, 'batas jumlah dihormati');
+-- Pertanyaan alami: kata tanya dan penghubung dibuang, sisanya OR (sebelumnya AND semua kata → 0 hasil).
+select is((select id from cari_kb('Apa yang dimaksud radd?') limit 1), '09-4', 'pertanyaan alami menemukan potongan radd');
+select ok((select count(*) from cari_kb('Berapa bagian ahli waris kalau ada hajb?')) >= 2, 'pertanyaan alami: kata yang cocok sebagian tetap menemukan potongan (OR)');
+select is((select id from cari_kb('Kenapa sisa harta dibagikan lagi?') limit 1), '09-4', 'potongan dengan lebih banyak kata cocok diurut lebih atas');
+select is((select count(*) from cari_kb('apa yang ada')), 0::bigint, 'hanya kata henti: tanpa galat, tanpa hasil sembarang');
 insert into kb_potongan (id, bab, judul, isi, madzhab) values
   ('09-4-hnb', '09', 'Radd menurut Hanbali', 'Radd kepada suami istri menurut pendapat Hanbali', 'HNB');
-select is((select count(*) from cari_kb('radd hanbali')), 0::bigint, 'potongan [HNB] tidak keluar untuk madzhab bawaan SYF');
-select is((select count(*) from cari_kb('radd hanbali', 5, 'HNB')), 1::bigint, 'potongan [HNB] keluar bila madzhab kartu HNB');
+select is((select count(*) from cari_kb('radd hanbali') where madzhab = 'HNB'), 0::bigint, 'potongan [HNB] tidak keluar untuk madzhab bawaan SYF (kata lain tetap mencari secara OR)');
+select is((select count(*) from cari_kb('radd hanbali', 5, 'HNB') where madzhab = 'HNB'), 1::bigint, 'potongan [HNB] keluar bila madzhab kartu HNB');
 select is((select count(*) from cari_kb('radd sisa harta', 5, 'HNB') where madzhab = 'SYF'), 1::bigint, 'potongan [SYF] tetap keluar untuk madzhab lain');
 select throws_ok($$insert into kb_potongan (id, bab, judul, isi, madzhab) values ('y', '1', 'j', 'i', 'XYZ')$$, '23514', null, 'madzhab di luar empat pilihan ditolak');
 select throws_ok($$insert into kb_potongan (id, bab, judul, isi) values ('x', '1', 'j', '')$$, '23514', null, 'potongan kosong ditolak');

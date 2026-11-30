@@ -47,6 +47,8 @@ function hitungContoh(contoh: ContohKasusAi, madzhab: Madzhab): HasilContoh {
   let kasus;
   try { kasus = { ...bangunContoh(contoh), madzhab: RULESET[madzhab] }; } catch { return { ok: false, takPasti: false }; }
   const tampil = jalankan(kasus);
+  // Galat engine (pelanggaran invarian) = engine tak bisa memastikan: kotak ahli, bukan contoh diam-diam hilang.
+  if (tampil.jenis === 'galat') return { ok: false, takPasti: true };
   if (tampil.jenis !== 'biasa') return { ok: false, takPasti: false };
   const hasil = tampil.hasil;
   if (hasil.status !== 'OK') return { ok: false, takPasti: true };

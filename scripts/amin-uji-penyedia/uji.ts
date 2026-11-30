@@ -90,7 +90,7 @@ export async function jalankanSatu(soal: PertanyaanUji, bahan: Bahan, tanya: Tan
   const panduan = pilihPanduanUji(soal.pertanyaan, bahan.panduan);
   const { pesan, suhu } = susunPrompt({ permintaan, sumber, panduan });
   const konteks = {
-    jumlahDalil: sumber.dalil.length,
+    jumlahDalil: sumber.dalil.length, jumlahPotongan: sumber.potongan.length,
     pecahanSah: himpunanPecahan(...sumber.potongan.map(p => p.isi), ...sumber.dalil.map(d => d.klaim), ...panduan.map(p => p.isi)),
   };
 
