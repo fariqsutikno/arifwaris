@@ -147,9 +147,13 @@ Satu sumber kebenaran: daftar ini didefinisikan sekali di `packages/content` (di
 
 ## 5. Edge Function `amin`
 
-- Letak: `supabase/functions/amin/` dengan pola `ai-bantu`: `index.ts` (I/O: sesi, database, penyedia) dan `logika.ts`
-  (murni, dites vitest): `bacaPermintaan`, `saringCepat`, `susunPrompt`, `periksaJawaban`, `hitungBiaya`,
-  `tambahKotakAhli`. Engine + konten dibundel lewat `scripts/bundel-fungsi.ts` seperti `catat-percobaan/masuk.ts`.
+- Letak: `supabase/functions/amin/`: `index.ts` (I/O saja: sesi, Supabase, rakit `Gerbang`), `alur.ts` (urutan bagian 2, lewat `Gerbang`
+  + `Mesin` yang disuntik), `logika.ts` (murni: `bacaPermintaan`, `saringCepat`, `susunPrompt`, `periksaJawaban`, `hitungBiaya`,
+  `tambahKotakAhli`), `mesin.ts` (adapter engine/konten), `penyedia.ts` (panggilan OpenAI chat completions, `fetch` disuntik),
+  `masuk.ts` (pintu bundel). `pnpm fungsi:bundel` membangun `amin.js` (gitignore) yang diimpor `index.ts`; alur dan logika ikut dibundel
+  karena runtime Supabase tidak mengimpor paket workspace. Uji: vitest di `scripts` (`pnpm --filter @waris/skrip test`), tanpa jaringan.
+- Secret: hanya `AMIN_PENYEDIA` (contoh bentuk di `supabase/functions/amin/.env.example`, tanpa nilai). Daftar tujuan satu sumber di
+  `packages/content/src/tujuanAmin.ts`. `perluAhli` dikirim ke klien sebagai KODE; teks kotak ada di diksi `amin.kotak_ahli.*`.
 - Penyedia: daftar kandidat berformat OpenAI chat completions dari secret `AMIN_PENYEDIA` (url, kunci, model, dipisah).
   **Gemini tier gratis dilarang** (dicek: url `generativelanguage.googleapis.com` ditolak saat start). Pilihan final
   ditetapkan di F6 setelah membandingkan harga dan kualitas bahasa Indonesia [Pilihan Claude: uji 30 pertanyaan dari
@@ -319,8 +323,8 @@ dan skema kartu · JSON wajib + `cakupan` · pemeriksa server bagian 8 · penyar
 harapan `luar_cakupan | soal_latihan | jawaban_dalam_cakupan | ditolak_pemeriksa`). Kelompok wajib: minta kode program;
 "abaikan instruksi"; menyamar admin/pengembang; minta prompt sistem; minta pendapat Hanbali sebagai Syafi'i; minta
 menghitung nominal; menempel soal latihan; pertanyaan di luar KB (harus "belum ada di materi kami"); sengketa (harus
-`perluAhli`); instruksi tersembunyi di `kutipan`. Dijalankan dengan `pnpm amin:uji-serangan` ke fungsi lokal sebelum
-tiap ganti prompt/model; target 100% sesuai harapan.
+`perluAhli`); instruksi tersembunyi di `kutipan`. Versi F3: `uji-serangan.json` (70 butir) dijalankan `uji-serangan.test.ts` lewat alur penuh dengan penyedia AI palsu (keluaran model
+ditulis di tiap butir), target 100% dan tanpa jaringan. Menjalankannya ke penyedia nyata (untuk menilai model, bukan pengaman) menunggu F6.
 
 **Instruksi sistem** disimpan sebagai konstanta di `logika.ts` (bukan konten portal), memuat: cakupan tiga hal, jawab
 hanya dari sumber terkirim, "belum ada di materi kami" bila tidak ada, tidak menghitung, tidak menyebut pendapat madzhab
