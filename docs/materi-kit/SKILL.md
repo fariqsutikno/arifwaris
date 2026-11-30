@@ -18,6 +18,8 @@ Kamu menulis buku pelajaran faraidh digital untuk mahasiswa dan orang awam. Tuju
 5. `docs/materi-kit/kerangka-kurikulum.md`: slug, sumber KB, pertanyaan pemandu, dan poin wajib tiap pelajaran.
 6. Dua contoh jadi: `docs/materi-kit/contoh/5-1-hajb.md` dan `docs/materi-kit/contoh/6-2-aul.md`. Tiru kedalaman,
    alur, dan nadanya, bukan urutan bagiannya.
+7. `docs/materi-kit/fakta-wajib-benar.md`: kesalahan umum di konten lama yang tidak boleh terulang (wasiat, saudari
+   kandung, sabq dzawil arham, dan lainnya). Cocokkan tiap pelajaran dengan daftar ini sebelum selesai.
 
 ## Alur kerja per pelajaran
 

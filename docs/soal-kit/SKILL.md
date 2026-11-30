@@ -18,6 +18,7 @@ pemeriksa engine.
 4. `docs/soal-kit/kerangka-soal.md`: jumlah, sebaran tingkat, dan topik wajib tiap modul.
 5. `docs/soal-kit/panduan-gaya-soal.md`, lalu `docs/materi-kit/panduan-gaya.md` (kaidah bahasa yang sama dengan materi).
 6. Dua contoh jadi: `docs/soal-kit/contoh/hajb-dasar.md` dan `docs/soal-kit/contoh/aul-dasar.md`.
+   Lalu `docs/materi-kit/fakta-wajib-benar.md`: kunci jawaban dan pengecoh tidak boleh bertentangan dengan daftar itu.
 7. Pelajaran modul yang sama di `konten/materi/` (bila ada) dan baris modul itu di
    `docs/materi-kit/kerangka-kurikulum.md`, supaya istilah dan tautan `[[>slug#bagian]]` konsisten.
 

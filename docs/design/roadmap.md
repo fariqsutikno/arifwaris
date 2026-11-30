@@ -78,6 +78,12 @@ G8  SaaS                                 20–30 hari; uji harga ke dosen dulu
 5. ~~Siapa menulis pengecoh soal penalaran~~ (G4): Claude, lihat butir 1.
 6. **Harga paket** (G8), setelah wawancara dosen/kaprodi.
 
+## Pengingat untuk G7 (kelas)
+
+Saat fitur kelas mulai dibangun, tambahkan bagian Kelas ke kebijakan privasi dan syarat layanan
+(`draf-kebijakan-dan-syarat.md`, `syarat-layanan-draf.md`), dan catat data kelas di DPIA (keputusan 2026-11-22).
+KHI tidak memengaruhi bagian ini: panel informasi tidak menyimpan data pengguna tambahan.
+
 ## Langkah deploy G3 (hanya pemilik; tidak otomatis)
 1. Ambil cadangan produksi (migrasi `20261120000004` menghapus 129 entri `rujukan`; migrasi PDP mengosongkan pilihan peringkat semua pengguna).
 2. `supabase db push` untuk migrasi `20261120000004` sampai `20261121000004`.
