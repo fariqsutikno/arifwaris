@@ -24,3 +24,6 @@ Deploy produksi hanya oleh pemilik, per langkah, sesudah F6 dan syarat spec bagi
 - [ ] Kartu dengan `peran` nama orang → 400; pertanyaan "tulis kode python" → `luar_cakupan` tanpa memotong koin.
 - [ ] Penyedia dimatikan (secret salah) → 502 `GAGAL_AI`, saldo tak berkurang.
 - [ ] Setelah 100 permintaan sehari → 429.
+
+## Urutan konten
+- [ ] Konten `teks_edukasi` `ahli_waris.*` SUDAH TERBIT sebelum AMIN dipakai. Server memakai label itu (ditambah "Kerabat") sebagai himpunan `peran` sah di kartu kasus; bila belum terbit, semua kartu kasus ditolak 400 `TIDAK_SAH`.

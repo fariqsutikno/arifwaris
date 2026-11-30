@@ -21,6 +21,11 @@ export type BalasanAmin =
       dalil: Dalil[]; tujuan: Tujuan | null; lanjutan: Lanjutan[]; contoh: TabelContoh | null; perluAhli: PerluAhli | null; biaya: number; saldo: number }
   | { ok: true; idPercakapan: string; idPesan: string; jenis: 'luar_cakupan' | 'soal_latihan'; biaya: 0; saldo: number }
   | { ok: false; galat: 'BELUM_MASUK' | 'KOIN_HABIS' | 'TIDAK_SAH' | 'GAGAL_AI'; terisiPada?: string; saldo?: number };
+/** Isi `pesan_amin.isi` peran 'amin' yang disimpan (tanpa id dan saldo; id dari kolom). Dijaga scripts/amin-kontrak terhadap tipe klien. */
+export type IsiPesanAmin =
+  | { jenis: 'jawaban'; jawaban: string; cakupan: 'waris' | 'aplikasi' | 'belajar'; dalil: Dalil[]; tujuan: Tujuan | null; lanjutan: Lanjutan[];
+      contoh: TabelContoh | null; perluAhli: PerluAhli | null; biaya: number }
+  | { jenis: 'luar_cakupan' | 'soal_latihan'; biaya: 0 };
 export interface HasilJawab { status: number; badan: BalasanAmin }
 
 export interface PanduanFitur { judul: string; isi: string; tujuan?: Tujuan }
@@ -50,7 +55,7 @@ export interface Gerbang {
   riwayat(idPercakapan: string, batas: number): Promise<BarisPesan[] | null>;   // null = bukan percakapan milik pengguna ini
   simpan(masukan: {
     idPercakapan?: string; halaman: string; judul: string;
-    pengguna: { pertanyaan: string; kutipan?: string }; amin: Record<string, unknown>; biaya: number;
+    pengguna: { pertanyaan: string; kutipan?: string }; amin: IsiPesanAmin; biaya: number;
   }): Promise<{ idPercakapan: string; idPesan: string }>;
   tanyaAi(pesan: readonly PesanChat[], suhu: number): Promise<HasilAi>;
 }
@@ -241,7 +246,7 @@ function bacaRiwayat(baris: readonly BarisPesan[]): PesanRiwayat[] {
 }
 
 // Kegagalan menyimpan tak boleh membatalkan jawaban yang sudah dibayar: id kosong, klien tetap menampilkan jawaban.
-async function simpanPercakapan(gerbang: Gerbang, permintaan: PermintaanAmin, idPercakapan: string | undefined, balasan: Record<string, unknown>, biaya: number) {
+async function simpanPercakapan(gerbang: Gerbang, permintaan: PermintaanAmin, idPercakapan: string | undefined, balasan: IsiPesanAmin, biaya: number) {
   try {
     return await gerbang.simpan({
       ...(idPercakapan ? { idPercakapan } : {}), halaman: permintaan.kartu.halaman, judul: permintaan.kartu.judul,

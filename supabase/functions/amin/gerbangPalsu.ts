@@ -32,7 +32,7 @@ export interface OpsiPalsu {
 export function buatGerbangPalsu(opsi: OpsiPalsu) {
   const catatan = {
     pesanDikirim: [] as PesanChat[][], kembali: [] as number[], pakaiKoin: [] as { jumlah: number; pemakaianId: number | null }[],
-    pemakaian: [] as { fitur: string; berhasil: boolean; masuk: number | null; keluar: number | null }[], simpan: [] as unknown[], saldo: opsi.saldo ?? 20,
+    pemakaian: [] as { fitur: string; berhasil: boolean; masuk: number | null; keluar: number | null }[], simpan: [] as Parameters<Gerbang['simpan']>[0][], saldo: opsi.saldo ?? 20,
   };
   let urutKeluaran = 0;
   const gerbang: Gerbang = {
