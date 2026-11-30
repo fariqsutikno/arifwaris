@@ -14,7 +14,7 @@
 // langsung di sini (AksiReview, sama dengan Antrean review).
 import { useEffect, useMemo, useState, type ReactNode } from 'react';
 import { CircleAlert, CircleCheck, CircleDashed, Globe, PencilLine } from 'lucide-react';
-import { bacaIsi, bolehAbaikanRevisi, DAFTAR_KITAB, GLOSARIUM, JUDUL_BAB, keJson, periksaRefs, type IsiKonten, type JenisKonten } from '@waris/content';
+import { bacaIsi, bolehAbaikanRevisi, DAFTAR_KITAB, GLOSARIUM, ID_TUJUAN, JUDUL_BAB, keJson, periksaRefs, type IdTujuan, type IsiKonten, type JenisKonten } from '@waris/content';
 import { KUNCI_CONTOH } from '@waris/web/contoh';
 import type { DrafKuisAi, RingkasanRevisi } from '@waris/data';
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
@@ -49,12 +49,19 @@ import { pesanGalat } from '../pesanGalat';
 
 const JARAK_URUTAN = 10;
 type Tab = 'form' | 'arab' | 'json' | 'riwayat';
+// Nama halaman tujuan AMIN dalam bahasa pengguna; kuncinya ID_TUJUAN, jadi tujuan baru memaksa label baru di sini.
+const LABEL_TUJUAN: Record<IdTujuan, string> = {
+  beranda: 'Beranda', lab: 'Lab Hitung', riwayat: 'Riwayat hitung', latihan: 'Latihan', materi: 'Satu pelajaran',
+  glosarium: 'Satu istilah glosarium', rujukan: 'Satu dalil', faq: 'Pertanyaan yang sering ditanyakan (boleh satu pertanyaan)',
+  'tanya-jawab': 'Kasus tanya jawab (boleh satu kasus)', privasi: 'Kebijakan privasi', amin: 'Percakapan AMIN', 'izin-konteks': 'Izin AMIN melihat isi halaman',
+};
 // Opsi dropdown yang tetap (dari KB & daftar ahli waris engine); yang bergantung isi database dimuat muatOpsi.
 const OPSI_STATIS: OpsiRuntime = {
   istilah: GLOSARIUM.map(entri => ({ nilai: entri.id, label: `${entri.istilah} (${entri.id})` })),
   bab: Object.entries(JUDUL_BAB).map(([bab, judul]) => ({ nilai: bab, label: `${bab}. ${judul}` })).sort((a, b) => Number(a.nilai) - Number(b.nilai)),
   kunciAhliWaris: KUNCI_CONTOH.map(({ kunci, label }) => ({ nilai: kunci, label })),
   kitab: DAFTAR_KITAB.map(({ judul }) => ({ nilai: judul, label: judul })),
+  tujuanAmin: [{ nilai: '', label: 'Tanpa tujuan' }, ...ID_TUJUAN.map(id => ({ nilai: id, label: LABEL_TUJUAN[id] }))],
 };
 const PESAN_BUKA_KUNCI = 'Identitas ini dipakai di tautan yang sudah dibagikan dan progres belajar pengguna. Mengubahnya bisa memutus keduanya. Tetap buka kunci?';
 const ENTRI_BARU: EntriSunting = { revisiTerbitId: null, dihapus: false, dibuang: false, diarsipkan: false, semuaRevisi: [] };
@@ -641,8 +648,9 @@ function bacaJson(jenis: JenisKonten, teks: string): HasilForm<JenisKonten> {
 // Opsi dropdown dari konten yang ada: nomor modul (materi) dan kelompok FAQ. Istilah dari glosarium KB (statis).
 // Entri di Sampah tidak ditawarkan.
 async function muatOpsi(repo: ReturnType<typeof usePortal>['repo']): Promise<OpsiRuntime> {
-  const [daftarModul, daftarFaq, daftarAhwal, daftarRefs] = await Promise.all([
+  const [daftarModul, daftarFaq, daftarAhwal, daftarRefs, daftarMateri, daftarTanyaJawab] = await Promise.all([
     repo.konten.daftarEntri('modul'), repo.konten.daftarEntri('faq'), repo.konten.daftarEntri('ahwal'), repo.konten.daftarRefs(),
+    repo.konten.daftarEntri('materi'), repo.konten.daftarEntri('tanya_jawab'),
   ]);
   const isiDari = <J extends JenisKonten>(jenis: J, isi: unknown): IsiKonten[J] | null => {
     const hasil = bacaIsi(jenis, isi);
@@ -658,8 +666,17 @@ async function muatOpsi(repo: ReturnType<typeof usePortal>['repo']): Promise<Ops
   }));
   // Kode alasan = kode AlasanFardh engine yang sudah dipakai baris ahwal lain; hanya saran, boleh diketik.
   const alasan = new Set(daftarAhwal.flatMap(e => isiDari('ahwal', e.revisiTerakhir?.isi)?.baris.flatMap(b => b.cocok.kodeAlasan ?? []) ?? []));
+  // Tujuan panduan fitur: judul tampil, alamat (slug/id) disimpan di belakang. Entri di Sampah tidak ditawarkan.
+  const opsiEntri = <J extends 'materi' | 'faq' | 'tanya_jawab'>(daftar: typeof daftarMateri, jenis: J, label: (isi: IsiKonten[J]) => string) =>
+    daftar.filter(e => !e.dihapus && !e.dibuang).flatMap(e => {
+      const isi = isiDari(jenis, e.revisiTerakhir?.isi);
+      return isi ? [{ nilai: e.slug, label: label(isi) }] : [];
+    }).sort((a, b) => a.label.localeCompare(b.label));
   return {
     ...OPSI_STATIS,
+    paramMateri: opsiEntri(daftarMateri, 'materi', isi => isi.judul),
+    paramFaq: opsiEntri(daftarFaq, 'faq', isi => isi.pertanyaan),
+    paramTanyaJawab: opsiEntri(daftarTanyaJawab, 'tanya_jawab', isi => isi.judul),
     modul,
     kelompokFaq: [...kelompok].sort().map(k => ({ nilai: k, label: k })),
     refs: opsiRujukan(daftarRefs).map(ref => ({ nilai: ref.kode, label: `Bab ${ref.bab} · ${ref.klaim}` })),

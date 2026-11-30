@@ -8,8 +8,8 @@ const JEDA_PERCAKAPAN_BARU_MS = 60 * 60 * 1000;
 
 const CONTOH_IBU: TabelContoh = {
   madzhab: 'SYF', pewaris: 'L',
-  baris: [{ peran: 'Ibu', jumlah: 1, bagian: '1/6' }, { peran: 'Ayah', jumlah: 1, bagian: 'sisa (5/6)' },
-    { peran: 'Saudara laki-laki kandung', jumlah: 2, bagian: null, terhalangOleh: 'ayah' }],
+  baris: [{ kunci: 'IBU', jumlah: 1, status: 'mewarisi', bagian: '1/6' }, { kunci: 'AYAH', jumlah: 1, status: 'mewarisi', bagian: 'sisa (5/6)' },
+    { kunci: 'SAUDARA_KANDUNG', jumlah: 2, status: 'mahjub', bagian: null }],
   ahliWaris: [{ kunci: 'AYAH', jumlah: 1 }, { kunci: 'IBU', jumlah: 1 }, { kunci: 'SAUDARA_KANDUNG', jumlah: 2 }],
 };
 
@@ -43,7 +43,7 @@ export function buatAminPalsu(opsi: { jedaMs?: number } = {}): RepositoriAmin {
   return {
     async tanyaAmin(minta): Promise<BalasanAmin> {
       await jeda();
-      if (saldo < 1) return { ok: false, galat: 'KOIN_HABIS', saldo, terisiPada: 'besok 00.00 WIB' };
+      if (saldo < 1) return { ok: false, galat: 'KOIN_HABIS', saldo, terisiPada: new Date(Date.now() + 24 * 60 * 60 * 1000).toISOString() };
       const sekarang = new Date();
       const terakhir = percakapan[0];
       const lanjut = minta.idPercakapan ? percakapan.find(p => p.id === minta.idPercakapan) : undefined;
@@ -73,6 +73,6 @@ export function buatAminPalsu(opsi: { jedaMs?: number } = {}): RepositoriAmin {
     async nilaiPesanAmin(idPesan, nilai) {
       for (const sesi of percakapan) for (const pesan of sesi.pesan) if (pesan.id === idPesan) pesan.nilai = nilai;
     },
-    async bacaSaldoKoin() { return { saldo, mutasi: [...mutasi] }; },
+    async bacaSaldoKoin() { return { saldo, jatah: JATAH_AWAL, mutasi: [...mutasi] }; },
   };
 }

@@ -2,6 +2,9 @@
 // Spec AMIN 3.3. Teks jawaban ditampilkan apa adanya sebagai teks (server sudah memeriksa: tanpa URL/HTML).
 
 import type { JawabanAmin as Jawaban, KodeAhli, Lanjutan, TabelContoh, TujuanAmin } from '@waris/data';
+import type { KunciAhliWaris } from '@waris/engine';
+import { jenisDari } from '../checklist';
+import { LABEL_SEHARI } from '../konten/ahliWaris';
 import { Ikon, type NamaIkon } from '../ui/Ikon';
 import { t } from '../terjemah';
 import { labelTujuan, tautanTujuan } from './tujuan';
@@ -64,23 +67,30 @@ const labelLanjutan = (lanjutan: Lanjutan): string =>
 const labelMadzhab = (madzhab: TabelContoh['madzhab']): string =>
   madzhab === 'SYF' ? t('amin.madzhab_syf') : madzhab === 'HNB' ? t('amin.madzhab_hnb') : madzhab === 'HNF' ? t('amin.madzhab_hnf') : t('amin.madzhab_mlk');
 
-function KartuContoh({ contoh }: { contoh: TabelContoh }) {
+export function KartuContoh({ contoh }: { contoh: TabelContoh }) {
   return (
     <div className="amin-contoh">
       <div className="amin-contoh-kepala"><span className="amin-contoh-cap"><Ikon nama="hitung" ukuran={16} />{t('amin.dihitung')}</span><span>{labelMadzhab(contoh.madzhab)}</span></div>
       <table>
         <tbody>
-          {contoh.baris.map((baris, urutan) => (
-            <tr key={urutan} className={baris.bagian === null ? 'gugur' : undefined}>
-              <td>{baris.jumlah > 1 ? `${baris.jumlah} ${baris.peran.toLowerCase()}` : baris.peran}</td>
-              <td>{baris.bagian ?? t('amin.terhalang', { oleh: baris.terhalangOleh ?? '' })}</td>
-            </tr>
-          ))}
+          {contoh.baris.map(baris => {
+            const nama = labelPeran(baris.kunci);
+            const mewarisi = baris.status === 'mewarisi';
+            return (
+              <tr key={`${baris.kunci}|${baris.status}`} className={mewarisi ? undefined : 'gugur'}>
+                <td>{baris.jumlah > 1 ? `${baris.jumlah} ${nama.toLowerCase()}` : nama}</td>
+                <td>{mewarisi ? baris.bagian : baris.status === 'mahjub' ? t('amin.status_mahjub') : t('amin.status_mamnu')}</td>
+              </tr>
+            );
+          })}
         </tbody>
       </table>
     </div>
   );
 }
+
+const labelPeran = (kunci: string): string => LABEL_SEHARI[kunci as KunciAhliWaris] ?? jenisDari(kunci as KunciAhliWaris)?.label ?? kunci;
+
 
 function Tujuan({ tujuan, contoh, saatBukaContoh, saatIzinKonteks }: { tujuan: TujuanAmin; contoh: TabelContoh | null } & Pick<Props, 'saatBukaContoh' | 'saatIzinKonteks'>) {
   const isi = <><Ikon nama="buka" ukuran={16} />{tujuan.id === 'lab' && contoh ? t('amin.buka_lab_baru') : labelTujuan(tujuan)}</>;
