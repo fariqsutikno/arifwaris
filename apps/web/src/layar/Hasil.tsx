@@ -5,8 +5,9 @@
 // Kaki bingkai: catatan + tautan Ubah data · Reset skenario. Semua angka dari engine lewat ringkas().
 // PERLU_INPUT / TIDAK_DIDUKUNG / galat → kartu pesan, tanpa hasil setengah jadi.
 
-import { useEffect, useMemo, useReducer, useRef, useState } from 'react';
-import type { IdOrang, KunciAhliWaris, Ruleset } from '@waris/engine';
+import { adalahSoalBank } from '../bank/soalBank';
+import { useEffect, useMemo, useReducer, useRef, useState, type ReactNode } from 'react';
+import { hitungSisaHak, type IdOrang, type KunciAhliWaris, type Ruleset } from '@waris/engine';
 import { TAUTAN_LAPORAN } from '../konten/umum';
 import type { RepositoriBagikan } from '@waris/data';
 import { acakDariBenih } from '../acakBerbenih';
@@ -22,6 +23,8 @@ import { DaftarAksi, UbinJenisMasalah, UbinSelanjutnya, UbinTentang } from '../h
 import { KartuLangkah } from '../hasil/KartuLangkah';
 import { dataPeranDari } from '../hasil/ketukan';
 import { KartuPembagian, type PengaturanTampil } from '../hasil/KartuPembagian';
+import { PiutangKartu } from '../hasil/PiutangKartu';
+import { SisaHakKartu, ubahKasusDiterima } from '../hasil/SisaHakKartu';
 import { TabelLatihan } from '../hasil/TabelLatihan';
 import { GharqaLatihan } from '../hasil/GharqaLatihan';
 import { ModalOrang } from '../hasil/ModalOrang';
@@ -91,10 +94,12 @@ interface Props {
   hanyaBaca?: boolean | undefined;
   /** Ada = "Bagikan tautan" tampil di lembar Bagikan (hanya untuk pengguna yang sudah masuk). */
   bagikan?: RepositoriBagikan | undefined;
-  /** Posisi soal di daftar Latihan untuk hero soal (B8); `saatBerikutnya` kosong = soal terakhir. */
+  /** Posisi soal di daftar Latihan untuk hero soal (B8); `saatBerikutnya` kosong = soal terakhir; `jumlah` 0 = soal di luar daftar (bank), tanpa nomor. */
   urutanLatihan?: { nomor: number; jumlah: number; bab: string; judul: string; saatBerikutnya?: (() => void) | undefined } | undefined;
   /** Hasil soal selesai atau contoh materi: bisa disalin jadi kasus sendiri; soal selesai juga bisa dikerjakan ulang. */
   salinan?: { saatJadikanKasus: () => void; saatKerjakanUlang?: (() => void) | undefined; soal: boolean } | undefined;
+  /** Pita di hero (contoh jadi dari materi): keterangan asal + tautan kembali. */
+  pita?: ReactNode | undefined;
   /** Soal latihan tidak disimpan otomatis (spec A4). */
   tanpaSimpan?: boolean | undefined;
   /** "Hapus kasus ini" sudah dikonfirmasi: pemanggil menghapus tuntas dan menyiapkan Urungkan (layar ini ikut hilang). */
@@ -110,7 +115,7 @@ const aturMadzhab = (kasus: Kasus, ruleset: Ruleset): Kasus => {
 /** Pohon lebih besar dari ini cukup tampil diam. */
 const BATAS_ALIRAN = 40;
 
-export function Hasil({ kasus, idSesi, tujuan, kirim, saatDikerjakan, soal, urutanLatihan, terkunci, hanyaBaca, bagikan, tanpaSimpan, saatHapusKasus, salinan }: Props) {
+export function Hasil({ kasus, idSesi, tujuan, kirim, saatDikerjakan, soal, urutanLatihan, terkunci, hanyaBaca, bagikan, tanpaSimpan, saatHapusKasus, salinan, pita }: Props) {
   const tampil = useMemo(() => jalankan(kasus), [kasus]);
   const tombolUbah = <Tombol varian="secondary" onClick={() => kirim({ jenis: 'KE_LANGKAH', langkah: 1 })}>{t('hitung.ubah_data')}</Tombol>;
 
@@ -152,15 +157,14 @@ export function Hasil({ kasus, idSesi, tujuan, kirim, saatDikerjakan, soal, urut
     );
   }
   return <PenyediaSorot><HasilOkLayar kasus={kasus} idSesi={idSesi} tujuan={tujuan} kirim={kirim} saatDikerjakan={saatDikerjakan} soal={soal} urutanLatihan={urutanLatihan} terkunci={terkunci} hanyaBaca={hanyaBaca} bagikan={bagikan}
-    tanpaSimpan={tanpaSimpan} saatHapusKasus={saatHapusKasus} salinan={salinan} /></PenyediaSorot>;
+    tanpaSimpan={tanpaSimpan} saatHapusKasus={saatHapusKasus} salinan={salinan} pita={pita} /></PenyediaSorot>;
 }
 
-function HasilOkLayar({ kasus, idSesi, tujuan, kirim, saatDikerjakan, soal, urutanLatihan, terkunci, hanyaBaca, bagikan, tanpaSimpan, saatHapusKasus, salinan }: Props) {
+function HasilOkLayar({ kasus, idSesi, tujuan, kirim, saatDikerjakan, soal, urutanLatihan, terkunci, hanyaBaca, bagikan, tanpaSimpan, saatHapusKasus, salinan, pita }: Props) {
   const [, segarkan] = useReducer((n: number) => n + 1, 0);
   const tampil = useMemo(() => jalankan(kasus), [kasus]);
   const ringkasan = useMemo(() => ringkas(kasus, tampil), [kasus, tampil]);
   const bahasa = useBahasa();
-  const daftarBab = useMemo(() => daftarBabDari(kasus, tampil, bahasa), [kasus, tampil, bahasa]);
   const tampilPembulatan = useMemo(() => adaTidakPas(kasus), [kasus]);
   // Mafqud punya tabel faraidh isian; haml, khuntsa, menunggu kelahiran, dan gharqa belum punya mode Belajar: selalu tampil sebagai hasil hitung.
   const taqdirBertabel = useMemo(() => tampil.jenis === 'taqdir' && !('status' in susunTabelSoal(tampil.hasil, id => id)), [tampil]);
@@ -248,6 +252,13 @@ function HasilOkLayar({ kasus, idSesi, tujuan, kirim, saatDikerjakan, soal, urut
   const umumKhusus = { graf: kasus.graf, ringkasan, sembunyiNominal, saatPilih: setOrangDipilih };
   const rantai = useMemo(() => (tampil.jenis === 'munasakhat' && tampil.hasil.status === 'OK'
     ? { hasil: tampil.hasil, langkah: rantaiMunasakhat(tampil.hasil, ringkasan.tirkah.bersih, kasus.satuanPembulatan) } : null), [tampil, ringkasan, kasus.satuanPembulatan]);
+  // Munasakhat: penyajian saja (KB 11.3, 12.3); nominal akhir per ahli waris sudah ada di ringkasan, tirkah = harta mayit pertama.
+  const sumberSisaHak = useMemo(() => hasilBiasa ?? (rantai ? { tabel: { baris: [{ perOrang: Object.fromEntries(ringkasan.penerima.map(orang => [orang.id, { nominal: orang.nominal }])) }] } } : null), [hasilBiasa, rantai, ringkasan.penerima]);
+  const sudahDiterima = useMemo(() => kasus.sudahDiterima ?? {}, [kasus.sudahDiterima]);
+  const sisaHak = useMemo(() => (sumberSisaHak ? hitungSisaHak(sumberSisaHak, ringkasan.tirkah.bersih, sudahDiterima) : null), [sumberSisaHak, ringkasan.tirkah.bersih, sudahDiterima]);
+  // Jejak sisa hak ikut ke Periksa hanya bila ada yang sudah menerima (tanpa isian = bagian apa adanya, tak ada yang diceritakan).
+  const jejakSisaHak = useMemo(() => (sisaHak?.status === 'OK' && Object.keys(sudahDiterima).length > 0 ? sisaHak.jejak : []), [sisaHak, sudahDiterima]);
+  const daftarBab = useMemo(() => daftarBabDari(kasus, tampil, bahasa, jejakSisaHak), [kasus, tampil, bahasa, jejakSisaHak]);
   const umumRantai = rantai && { graf: kasus.graf, ringkasan, rantai: rantai.langkah, sembunyiNominal, saatPilih: setOrangDipilih };
   const tabel = umumRantai && !sedangMenebak ? <TabelMunasakhatKitab {...umumRantai} nominal={rantai!.hasil.nominal} />
     : ringkasan.taqdir ? <TabelKemungkinan {...umumKhusus} />
@@ -305,7 +316,8 @@ function HasilOkLayar({ kasus, idSesi, tujuan, kirim, saatDikerjakan, soal, urut
   // Tanpa `soal` (kasus sendiri di mode belajar) tidak ada XP yang dipertaruhkan: tangga tetap ada, tanpa dialog hangus dan penanda XP.
   const bantuanTabel: BantuanTabel | undefined = adaTabelSoal ? {
     konteks: konteksDariTampil(tampil),
-    xp: { bobot: soal?.bobotXp ?? 0, masihAda: !!soal && !bacaProgresLatihan('hitung')[soal.id], hangus: xpHangus },
+    // Soal bank belum mendapat XP server (percobaannya hanya tercatat lokal), jadi tidak menjanjikan XP.
+    xp: soal && adalahSoalBank(soal.id) ? { bobot: 0, masihAda: false, hangus: false } : { bobot: soal?.bobotXp ?? 0, masihAda: !!soal && !bacaProgresLatihan('hitung')[soal.id], hangus: xpHangus },
     saatPetunjuk: (idKolom, tingkat) => { bantuanPercobaan.current.petunjuk = true; catat('petunjuk', { bantuan: { idKolom, tingkat } }); },
     saatBukaKolom: idKolom => {
       bantuanPercobaan.current.dibuka += 1;
@@ -332,7 +344,7 @@ function HasilOkLayar({ kasus, idSesi, tujuan, kirim, saatDikerjakan, soal, urut
     try { return susunSemuaLinimasa(); } catch { return { linimasa: null, babakLinimasa: null }; } // gagal menyusun = pakai daftar lama, layar Hasil tetap hidup
     function susunSemuaLinimasa(): { linimasa: Linimasa | null; babakLinimasa: PeragaBabak[] | null } {
     if (sedangMenebak) return { linimasa: null, babakLinimasa: null };
-    if (hasilBiasa) return { linimasa: susunLinimasa(hasilBiasa, kasus.graf, { kamus: kamusNarasi }), babakLinimasa: adaDzawilArham ? [] : [{ hasil: hasilBiasa, ringkasan }] };
+    if (hasilBiasa) return { linimasa: susunLinimasa({ ...hasilBiasa, jejak: [...hasilBiasa.jejak, ...jejakSisaHak] }, kasus.graf, { kamus: kamusNarasi }), babakLinimasa: adaDzawilArham ? [] : [{ hasil: hasilBiasa, ringkasan }] };
     if (hasilMunasakhat) {
       return {
         linimasa: susunLinimasaMunasakhat(hasilMunasakhat, kasus.graf, { kamus: kamusNarasi }),
@@ -349,7 +361,7 @@ function HasilOkLayar({ kasus, idSesi, tujuan, kirim, saatDikerjakan, soal, urut
     }
     return { linimasa: null, babakLinimasa: null };
     }
-  }, [tampil, hasilBiasa, hasilMunasakhat, kasus.gharqa, sedangMenebak, adaDzawilArham, kasus.graf, ringkasan]);
+  }, [tampil, hasilBiasa, hasilMunasakhat, kasus.gharqa, sedangMenebak, adaDzawilArham, kasus.graf, ringkasan, jejakSisaHak]);
   const dataPeran = useMemo(() => dataPeranDari(kasus.graf, ringkasan, hasilBiasa?.tabel ?? null, kasus.urutanWafat, hasilBiasa?.jejak), [kasus, ringkasan, hasilBiasa]);
 
   const kamu = kasus.saya ? ringkasan.penerima.find(orang => orang.id === kasus.saya) : undefined;
@@ -384,7 +396,7 @@ function HasilOkLayar({ kasus, idSesi, tujuan, kirim, saatDikerjakan, soal, urut
             ? <p className="lok-hero">{sedangMenebak ? t('hitung.soal') : t('hitung.pembahasan')}</p>
             : bolehUbah ? <button type="button" className="tautan-hero" onClick={() => kirim({ jenis: 'KE_LANGKAH', langkah: TOTAL_LANGKAH })}><Ikon nama="kembali" ukuran={18} />{t('hitung.langkah_periksa')}</button> : <span />}
           {adalahBelajar && urutanLatihan && adaTabelSoal && (
-            <span className="lok-hero">{t('umum.soal_nomor_dari_total', { nomor: angka(String(urutanLatihan.nomor)), total: angka(String(urutanLatihan.jumlah)) })} · {urutanLatihan.bab}{madzhab !== 'syafii' && ` · ${namaMadzhab(madzhab)}`}</span>
+            <span className="lok-hero">{urutanLatihan.jumlah > 0 && <>{t('umum.soal_nomor_dari_total', { nomor: angka(String(urutanLatihan.nomor)), total: angka(String(urutanLatihan.jumlah)) })} · </>}{urutanLatihan.bab}{madzhab !== 'syafii' && ` · ${namaMadzhab(madzhab)}`}</span>
           )}
           {!adalahBelajar && (
             <div className="kanan-bilah">
@@ -396,6 +408,7 @@ function HasilOkLayar({ kasus, idSesi, tujuan, kirim, saatDikerjakan, soal, urut
         </div>
         <div className="isi-hero">
           <div className="judul-soal">
+            {pita && <p className="lok-hero">{pita}</p>}
             {salinan && <p className="lok-hero">{salinan.soal ? t('hitung.soal_latihan_pembahasan') : t('hitung.contoh_materi')}</p>}
             {!adalahBelajar && (
               <div className="nama-kasus"><span>{namaKasus}</span>
@@ -462,7 +475,14 @@ function HasilOkLayar({ kasus, idSesi, tujuan, kirim, saatDikerjakan, soal, urut
             pembuka={umumRantai && <KotakYangDibagi graf={kasus.graf} ringkasan={ringkasan} />}
             kelompokTambahan={umumRantai ? <KelompokMeninggal {...umumRantai} />
               : ringkasan.ditahan && <KelompokDitahan ringkasan={ringkasan} judul={t('hasil.ditahan.ditahan')} saatPilih={setOrangDipilih} />} />}
-          {madzhab !== 'syafii' && <p className="catatan-madzhab">{t('hitung.madzhab_sumber_sekunder', { nama: namaMadzhab(madzhab) })}</p>}
+          {sisaHak && !hartaKosong && !menunggu && !gharqaDitahan && !adalahBelajar && (
+            <SisaHakKartu sisa={sisaHak!} sudahDiterima={sudahDiterima} penerima={ringkasan.penerima.map(({ id, nama }) => ({ id, nama }))}
+              saatUbah={(id, jumlah) => kirim({ jenis: 'UBAH_KASUS', ubah: k => ubahKasusDiterima(k, id, jumlah) })} />
+          )}
+          {hasilBiasa && !hartaKosong && !menunggu && !gharqaDitahan && !adalahBelajar && (
+            <PiutangKartu hasil={hasilBiasa} bersih={ringkasan.tirkah.bersih} penerima={ringkasan.penerima.map(({ id, nama }) => ({ id, nama }))} />
+          )}
+          {madzhab !== 'syafii' && <p className="catatan-madzhab">{t('hitung.madzhab_sumber_kitab', { nama: namaMadzhab(madzhab) })}</p>}
           {adalahBelajar && !sedangMenebak && (
             <BandingMadzhab kasus={kasus} aktif={madzhab} sembunyiNominal={sembunyiNominal}
               saatPilih={ruleset => kirim({ jenis: 'UBAH_KASUS', ubah: k => aturMadzhab(k, ruleset) })} />

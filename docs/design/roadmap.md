@@ -27,8 +27,8 @@ Satu halaman untuk menjawab "lanjut, mana dulu?". Rincian tiap gelombang ada di
 | G2 jenis soal latihan | **kode selesai**, di `main` (PR #43); sisa: perbandingan layar dengan mockup dan soal terbit tim keilmuan |
 | G3 data server + PDP + soal buta | **kode selesai, di `main`** (PR #45, #49, #50); belum di-deploy ke produksi, lihat "Langkah deploy G3" |
 | Jalur 7: verifikasi madzhab [HNB]/[HNF]/[MLK] | **selesai (A1–A10, B0–B5)**; A9–A10 ditutup di luar lingkup. R14-10 ditinjau ulang 2026-11-30: [SYF] tetap sabq global, ditutup 2026-11-30 (3 contoh lintas shinf di Nihayat al-Mathlab) (`docs/rencana-verifikasi.md` butir 15). Sisa: laporan konten `docs/laporan-verifikasi-konten.md` menunggu persetujuan |
-| Jalur 7b: harta sudah dibagi sebagian | **belum mulai**: KB bab 11 baru memuat qismah dan takharuj (R11-2 shulh); belum ada bagian KB, kode engine, maupun UI. Hanya ada bayangan `mockup-sudah-dibagi.html`. Langkah pertama: riset dan verifikasi rujukan ke bab 11 |
-| Jalur 8: KHI | **rencana + sumber siap (2026-11-23)**: `docs/superpowers/plans/2026-11-23-khi-jalur-8.md`; teks KHI terverifikasi dan temuan awal di `docs/kb-khi/`. Keputusan: KHI **sebelum G4**, pembanding = madzhab pilihan pengguna, panel informasi "kalau menurut KHI" (bukan kalkulator). Belum ada kode |
+| Jalur 7b: harta sudah dibagi sebagian | **selesai (2026-11-30)**: KB 11.3/11.4 (R11-4, R11-5), engine `hitungSisaHak` dan `hitungPiutangAhliWaris`, `Kasus.sudahDiterima`, kartu sisa hak dan piutang di Hasil, jejak dan narasi; terverifikasi di layar laptop dan 375 px. Pintu wizard "sebagian" (T6) sengaja tidak dikerjakan. Spec: `spec-harta-sebagian.md` |
+| Jalur 8: KHI | **rencana + sumber siap (2026-11-23)**: `docs/superpowers/plans/2026-11-23-khi-jalur-8.md`; teks KHI terverifikasi dan temuan awal di `docs/kb-khi/`. Keputusan: KHI **sebelum G4**, pembanding = madzhab pilihan pengguna, panel informasi "kalau menurut KHI" (bukan kalkulator). Task 0–6 selesai (KB KHI, 11 catatan `packages/content/src/khi/`, `pilihCatatanKhi`, narasi `narasi.khi.*`, `PanelKhi` di Hasil); sisa Task 7 (materi) |
 
 ## Alur ke depan
 
@@ -47,17 +47,17 @@ G3  data server + PDP dasar + soal buta  13–20 hari
     kebijakan privasi + persetujuan; hapus/unduh akun; soal buta
 
    ── sejajar sepanjang jalan (berkas beda), urutan sesuai keputusan 2026-11-18, semua sebelum AMIN (G5) ──
-      7  verifikasi madzhab   A1–A8 + B0–B5 SELESAI 2026-11-22 (A9–A10 menunggu pemilik; laporan konten di
+      7  verifikasi madzhab   A1–A8 + B0–B5 SELESAI 2026-11-22 (A9–A10 ditutup di luar lingkup, pemilik 2026-11-22; laporan konten di
                               `docs/laporan-verifikasi-konten.md` menunggu persetujuan sebelum disunting di portal):
                               `spec-verifikasi-madzhab-dan-konten.md` (A: 10 butir madzhab, B: 6 butir konten, aturan delegasi agen)
       7b harta sebagian       riset dan verifikasi bab 11 dulu → KB → engine → UI isian
-      8  KHI                  `docs/kb-khi/`, ruleset terpisah
+      8  KHI                  `docs/kb-khi/`, panel informasi (bukan ruleset)
       KHI (8) dikerjakan **sebelum G4** (keputusan 2026-11-23, supaya materi lebih kaya); posisi 7b terhadap G4 belum ditegaskan
 
 G4  lengkapi materi & latihan soal       kode 6–9 hari + konten tim keilmuan
     skema soal penalaran → soal bangkitan + katalog → soal kurasi
 
-G5  AMIN                                 syarat: kebijakan privasi sebut penyedia LLM,
+G5  AMIN (spec-amin.md, disetujui 11-26) syarat: kebijakan privasi sebut penyedia LLM,
                                          persetujuan terpisah, retensi log
 G6  Ujian + keterlibatan                 12–18 hari, boleh sejajar G5
     Ujian → kolom benar → soal serupa → kemahiran → soal hari ini → level → profil

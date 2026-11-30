@@ -88,6 +88,8 @@ Contoh perbedaan (dari Ibnu 'Utsaimin): cicit pr dari anak pr + anak pr saudara 
 | Anak pr dari anak pr anak lk (bint bint ibn) + anak pr saudara (sama dalam sabq) | «وَفِي التَّنْزِيلِ: بَيْنَهُمَا نِصْفَيْنِ؛ فَإِنَّهُمَا بِمَثَابَةِ بِنْتِ ابْنٍ، وَأَخٍ» (Nihayat al-Mathlab 9/259) | 1/2 : 1/2 |
 | Anak pr saudara seibu + anak lk saudari seibu + anak pr saudara sebapak (sama dalam sabq) | al-Hawi 8/177 | 1/6, 1/6, sisa |
 | Dua anak pr saudari + anak lk anak pr (sama dalam sabq) | «لِابْنِ الْبِنْتِ النِّصْفُ وَلِابْنَتَيِ الْأُخْتِ النِّصْفُ» (Fatawa Ibnu ash-Shalah 2/406 · shamela:6137/385) | 1/2 : 1/2 |
+| Anak pr anak pr (bint bint, shinf 1, 1 langkah ke anak pr) + anak pr 'ammah (shinf 4, 2 langkah ke ayah) | «بنت بنتٍ، وبنت عمة: المال عند الفريقين لبنت البنت» (Nihayat al-Mathlab 9/260 · shamela:9851/4787) | Semua untuk bint bint; lintas shinf |
+| Ayah ayah ibu (shinf 3) + khalah + 'ammah (shinf 4) | «الثلث للخالة، والثلثان للعمة ... لأنهما أسبق إلى الوارث» (Nihayat al-Mathlab 9/244 · shamela:9851/4771) | Jadd saqith gugur; lintas shinf |
 
 **Yang ditolak untuk [SYF] dan alasannya**:
 - *Tiga jihah* (bunuwwah/ubuwwah/umumah, sabq hanya dalam satu jihah) dari Lahim hlm. 192–194: tidak ditemukan dalam satu pun kitab Syafi'iyyah, dan menyelisihi contoh Raudhah 6/55, Nihayat al-Mathlab 9/231 dan 9/259, al-Hawi 8/178 (pada contoh-contoh itu pihak dari jihah lain tetap gugur karena kalah sabq, padahal menurut tiga jihah ia ikut mewarisi). ar-Ruyani menisbatkan pembatasan per jihah kepada sekelompok ulama di luar jumhur ahl at-tanzil (ats-Tsauri, al-Hasan bin Shalih, Abu 'Ubaid): «فَإِنْ كَانَا مِنْ جِهَةٍ وَاحِدَةٍ وَرَّثُوا الْأَقْرَبَ فَالْأَقْرَبَ» (Bahr al-Madzhab 7/497 · shamela:16934/3686).
@@ -130,7 +132,7 @@ Hanya **ashl 6**, paling jauh ke **7**: ashl 12, 24, dan 'aul di atas 7 selalu m
 > - **[SYF]**: 2:1, kecuali cabang dari perantara yang aslinya sama rata (anak saudara seibu) (primer, 14.5). [HNB]: **sama rata** mutlak (sekunder: Lahim hlm. 195). [HNF]: 2:1 (sekunder).
 
 > **KHILAF K14-4 – Cakupan sabq (السبق إلى الوارث) dalam tanzil** (lihat 14.7)
-> - **[SYF]**: global antar semua dzawil arham (primer: Raudhah 6/55, Tuhfah 6/394, Nihayat al-Mathlab 9/231). [HNB]: hanya dalam satu jihah dari tiga jihah; lintas jihah tiap orang mengikuti perantaranya (primer: Kasysyaf 10/447, asy-Syarh al-Kabir 7/124). [HNF]: tidak berlaku (qarabah, 14.11). [MLK]: ? (tidak mewarisi, K14-1).
+> - **[SYF]**: global antar semua dzawil arham (primer: Raudhah 6/55, Tuhfah 6/394, Nihayat al-Mathlab 9/231; lintas shinf: Nihayat al-Mathlab 9/244, 9/259, 9/260). [HNB]: hanya dalam satu jihah dari tiga jihah; lintas jihah tiap orang mengikuti perantaranya (primer: Kasysyaf 10/447, asy-Syarh al-Kabir 7/124). [HNF]: tidak berlaku (qarabah, 14.11). [MLK]: ? (tidak mewarisi, K14-1).
 
 ## 14.11 Metode Qarabah — khusus [HNF] [R14-14] [R14-15]
 Sumber: *al-Mabsuth* as-Sarakhsi 30/6–7 (primer Hanafi). Mengganti ringkasan 4 jihah dari Lahim di 14.7.

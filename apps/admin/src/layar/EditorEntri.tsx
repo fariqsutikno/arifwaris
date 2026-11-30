@@ -39,6 +39,7 @@ import { tulisRute, type Kueri } from '../rute';
 import { PemilihRefs } from './PemilihRujukan';
 import { PanelSaranAi, TautanDrafKuis } from './BantuanAi';
 import { Pratinjau } from './Pratinjau';
+import { galatSimpanMateri } from '../editor/periksaIsiMateri';
 import { AksiReview } from './AksiReview';
 import { Perbandingan } from './Perbandingan';
 import { bidangBanding, daftarPerubahan, type PerubahanBidang } from '../editor/banding';
@@ -188,6 +189,8 @@ export function EditorEntri(props: { entriId: string; saatJenisDiketahui?: (jeni
     if (!muatan || keadaan?.jenis !== 'sunting') return null;
     const hasil = isiSekarang();
     if (!hasil.ok) { setGalat(hasil.galat); setTampilSemuaGalat(true); return null; }
+    const galatPemeriksa = muatan.jenis === 'materi' ? galatSimpanMateri(muatan.slug ?? 'baru', (hasil.isi as IsiKonten['materi']).blok) : null;
+    if (galatPemeriksa) { setGalat(galatPemeriksa); return null; }
     if (keadaan.salinanKerjaId) {
       await (keadaan.ajuan
         ? repo.editorial.perbaruiAjuan(keadaan.salinanKerjaId, muatan.jenis, hasil.isi, refs)
@@ -418,9 +421,11 @@ export function EditorEntri(props: { entriId: string; saatJenisDiketahui?: (jeni
             {keadaan.revisi.hapus
               ? <p className="text-sm text-muted-foreground">Diajukan ke Sampah. Bila disetujui, entri hilang dari web dan bisa dipulihkan kapan saja.</p>
               : <PanelPerubahan perubahan={perubahanRevisi(keadaan.revisi)} baru={!revisiTayang} />}
-            <AksiReview pembuatId={keadaan.revisi.dibuatOleh} status={keadaan.revisi.status}
-              setujui={() => repo.editorial.setujui(keadaan.revisi.id)} kembalikan={catatan => repo.editorial.kembalikan(keadaan.revisi.id, catatan)}
-              saatSelesai={() => setMuatUlang(n => n + 1)} />
+            {muatan.jenis === 'soal_kuis' && !keadaan.revisi.hapus
+              ? <p className="text-sm text-muted-foreground">Soal kuis diperiksa dua tahap lewat <a className="text-primary underline-offset-4 hover:underline" href={tulisRute({ layar: 'review' })}>Antrean review</a>.</p>
+              : <AksiReview pembuatId={keadaan.revisi.dibuatOleh} status={keadaan.revisi.status}
+                setujui={() => repo.editorial.setujui(keadaan.revisi.id)} kembalikan={catatan => repo.editorial.kembalikan(keadaan.revisi.id, catatan)}
+                saatSelesai={() => setMuatUlang(n => n + 1)} />}
           </CardContent>
         </Card>
       ) : null}
