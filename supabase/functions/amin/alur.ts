@@ -5,7 +5,7 @@
 // Aturan koin: luar_cakupan, soal_latihan, dan GAGAL_AI = 0 koin (hitungBiaya tidak dipanggil); selain itu biaya = jumlah
 // yang benar-benar terpotong (pakai_koin), bukan taksiran.
 import {
-  adalahTitikBlocked, bacaPanduan, bacaPermintaan, BATAS_PERMINTAAN_HARIAN, UANG_MUKA_KOIN, contohDiminta, hitungBiaya, himpunanPecahan, JATAH_HARIAN, kemiripanTerbesar,
+  adalahTitikBlocked, bacaPanduan, bacaPermintaan, BATAS_GRATIS_BER_AI_HARIAN, BATAS_PERMINTAAN_HARIAN, UANG_MUKA_KOIN, contohDiminta, hitungBiaya, himpunanPecahan, JATAH_HARIAN, kemiripanTerbesar,
   pangkasKartu, periksaContoh, periksaJawaban, perluasPertanyaan, PETUNJUK_CONTOH, pilihPanduan, rakitSumber, RIWAYAT_PESAN_MAKS,
   saringCepat, SUMBER_POTONGAN_MAKS, susunPengingat, susunPrompt, tambahKotakAhli, teksKartuUntukPecahan, awalHariBerikutWib,
   type Dalil, type IdTujuan, type JawabanAmin, type KartuKonteks, type Lanjutan, type Madzhab, type PerluAhli, type PermintaanAmin,
@@ -31,7 +31,7 @@ export interface HasilJawab { status: number; badan: BalasanAmin }
 export interface PanduanFitur { judul: string; isi: string; tujuan?: Tujuan }
 export interface BarisPesan { peran: 'pengguna' | 'amin'; isi: Record<string, unknown> }
 export interface ParamDinamis { materi: ReadonlySet<string>; faq: ReadonlySet<string>; tanyaJawab: ReadonlySet<string> }
-export interface PemakaianAi { fitur: 'amin' | 'amin_contoh'; berhasil: boolean; masuk: number | null; keluar: number | null }
+export interface PemakaianAi { fitur: 'amin' | 'amin_contoh'; berhasil: boolean; masuk: number | null; keluar: number | null; gratis: boolean }
 
 // Batas ke dunia luar (diisi index.ts dengan Supabase + penyedia; diisi uji dengan data palsu).
 export interface Gerbang {
@@ -42,8 +42,9 @@ export interface Gerbang {
   isiJatah(jatah: number): Promise<number>;
   pakaiKoin(jumlah: number, pemakaianId: number | null): Promise<{ dibayar: number; saldo: number }>;
   kembalikanKoin(jumlah: number): Promise<number>;
-  /** Baris pemakaian_ai hari ini (WIB) untuk fitur amin/amin_contoh, termasuk yang gagal dan kalimat tetap. */
-  permintaanHariIni(): Promise<number>;
+  /** Permintaan hari ini (WIB) = baris pemakaian_ai fitur 'amin' (satu per permintaan; baris 'amin_contoh' tak dihitung), termasuk yang gagal dan
+   * kalimat tetap; `gratisBerAi` = yang memanggil AI tetapi berakhir 0 koin. */
+  permintaanHariIni(): Promise<{ semua: number; gratisBerAi: number }>;
   catatPemakaian(pemakaian: PemakaianAi): Promise<number | null>;
   kemiripanKuis(teks: string): Promise<number>;
   judulSoalHitung(): Promise<string[]>;
@@ -69,25 +70,32 @@ const tolak = (status: number, galat: 'BELUM_MASUK' | 'KOIN_HABIS' | 'TIDAK_SAH'
 // ─── Alur utama ──────────────────────────────────────────────────────────────
 
 export async function jawab(json: unknown, gerbang: Gerbang, mesin: Mesin): Promise<HasilJawab> {
-  const baca = bacaPermintaan(json, { peranSah: await gerbang.labelPeran() });
+  const baca = bacaPermintaan(json);
   if (!baca.ok) return tolak(400, 'TIDAK_SAH');
-  const param = await gerbang.paramDinamis();
+  const [param, labelSah] = await Promise.all([gerbang.paramDinamis(), gerbang.labelPeran()]);
   const { permintaan: diminta } = baca;
-  // Slug materi yang tak ada di konten terbit: kartu diturunkan jadi umum, bukan menolak seluruh pertanyaan.
-  const permintaan = diminta.kartu.halaman === 'materi' && !param.materi.has(diminta.kartu.slug) ? { ...diminta, kartu: pangkasKartu(diminta.kartu) } : diminta;
+  // Slug materi tak dikenal atau label peran di luar himpunan sah (klien lama setelah teks diubah admin; atau nama orang): kartu
+  // diturunkan jadi umum (isinya tak pernah sampai ke AI), pertanyaannya tetap dijawab.
+  const kartuAsing = (diminta.kartu.halaman === 'materi' && !param.materi.has(diminta.kartu.slug))
+    || ('kasus' in diminta.kartu && diminta.kartu.kasus.ahliWaris.some(a => !labelSah.has(a.peran)));
+  const permintaan = kartuAsing ? { ...diminta, kartu: pangkasKartu(diminta.kartu) } : diminta;
 
   // Kepemilikan percakapan diperiksa lebih dulu: semua jalur (juga kalimat tetap) menyimpan ke percakapan yang sama.
   const riwayatMentah = permintaan.idPercakapan ? await gerbang.riwayat(permintaan.idPercakapan, RIWAYAT_PESAN_MAKS) : [];
   const idPercakapan = riwayatMentah === null ? undefined : permintaan.idPercakapan;   // id asing/terhapus → percakapan baru
   const saldoAwal = await gerbang.isiJatah(JATAH_HARIAN);
   const terisiPada = awalHariBerikutWib(gerbang.sekarang());
-  if (await gerbang.permintaanHariIni() >= BATAS_PERMINTAAN_HARIAN) return tolak(429, 'KOIN_HABIS', { terisiPada, saldo: saldoAwal });
+  const hariIni = await gerbang.permintaanHariIni();
+  if (hariIni.semua >= BATAS_PERMINTAAN_HARIAN) return tolak(429, 'KOIN_HABIS', { terisiPada, saldo: saldoAwal });
 
   const saring = await saringPertanyaan(permintaan, gerbang);
   if (!saring.lolos) {
-    await gerbang.catatPemakaian({ fitur: 'amin', berhasil: true, masuk: null, keluar: null });   // ikut hitungan batas harian
+    await gerbang.catatPemakaian({ fitur: 'amin', berhasil: true, masuk: null, keluar: null, gratis: false });   // ikut hitungan batas harian
     return kalimatTetap(permintaan, gerbang, saring.jenis, saldoAwal, idPercakapan);
   }
+
+  // Hasil 0 koin yang tetap memakai AI (di luar cakupan, GAGAL_AI) dibatasi lebih ketat: loop yang tak pernah membayar tak boleh tak terbatas.
+  if (hariIni.gratisBerAi >= BATAS_GRATIS_BER_AI_HARIAN) return tolak(429, 'KOIN_HABIS', { terisiPada, saldo: saldoAwal });
 
   // Uang muka 1 koin SEBELUM AI dipanggil: pakai_koin mengunci baris saldo, jadi permintaan serentak tak bisa melewati saldo.
   const muka = await gerbang.pakaiKoin(UANG_MUKA_KOIN, null);
@@ -119,7 +127,7 @@ async function jawabDenganAi({ permintaan, idPercakapan, riwayatMentah, param, g
   const permintaanKartu: PermintaanAmin = { ...permintaan, kartu };
   const pemakaian: { masuk: number | null; keluar: number | null }[] = [];
   const pertama = await tanyaDanPeriksa(gerbang, 'amin', susunPrompt({ permintaan: permintaanKartu, sumber, panduan, riwayat }), {
-    jumlahDalil: sumber.dalil.length, paramAda,
+    jumlahDalil: sumber.dalil.length, jumlahPotongan: sumber.potongan.length, paramAda,
     pecahanSah: himpunanPecahan(teksKartuUntukPecahan(kartu), ...teksSumber(sumber), ...panduan.map(p => p.isi)),
   }, pemakaian);
   if (pertama.hasil.jenis === 'gagal') return tolak(502, 'GAGAL_AI', { saldo: await bebasBiaya() });
@@ -138,7 +146,7 @@ async function jawabDenganAi({ permintaan, idPercakapan, riwayatMentah, param, g
       const prompt = susunPrompt({ permintaan: { ...permintaanKartu, lanjutan: 'beri_contoh' }, sumber: sumberContoh, riwayat, hasilEngine: { baris: hitung.barisUntukAi } });
       prompt.pesan[prompt.pesan.length - 1]!.content += `\n${PETUNJUK_CONTOH}`;
       const kedua = await tanyaDanPeriksa(gerbang, 'amin_contoh', prompt, {
-        jumlahDalil: sumberContoh.dalil.length, paramAda,
+        jumlahDalil: sumberContoh.dalil.length, jumlahPotongan: sumberContoh.potongan.length, paramAda,
         pecahanSah: himpunanPecahan(teksKartuUntukPecahan(kartu), ...teksSumber(sumberContoh), ...hitung.teksPecahan),
       }, pemakaian);
       // Panggilan ke-2 gagal: pakai jawaban pertama tanpa contoh; biaya tetap menghitung kedua panggilan (keputusan pemilik: lihat PR).
@@ -217,7 +225,9 @@ async function tanyaDanPeriksa(
     if (periksa.ok) { hasil = periksa; break; }
     pesan = [...pesan, { role: 'assistant', content: ai.teks }, susunPengingat(periksa.alasan)];
   }
-  const pemakaianId = await gerbang.catatPemakaian({ fitur, berhasil: hasil.jenis !== 'gagal', masuk: tokenMasuk, keluar: tokenKeluar });
+  // Hanya panggilan pertama menentukan "gratis": panggilan ke-2 (contoh) selalu bagian dari jawaban yang dibayar.
+  const gratis = fitur === 'amin' && hasil.jenis !== 'jawaban';
+  const pemakaianId = await gerbang.catatPemakaian({ fitur, berhasil: hasil.jenis !== 'gagal', masuk: tokenMasuk, keluar: tokenKeluar, gratis });
   return { hasil, pemakaianId };
 }
 
@@ -232,17 +242,21 @@ function paramTujuanAda(id: IdTujuan, param: string, dinamis: ParamDinamis, mesi
   }
 }
 
-// Hanya jawaban AMIN bentuk 'jawaban' yang dikirim ulang ke AI; kalimat tetap (luar cakupan, soal) tak punya isi untuk dikutip.
+// Hanya pasangan pengguna→amin yang dijawab dengan bentuk 'jawaban' yang diputar ulang ke AI. Pertanyaan yang ditolak penyaring (luar
+// cakupan, soal latihan, serangan) tersimpan di percakapan tetapi tak boleh masuk lagi ke prompt; pesan yatim dibuang.
 function bacaRiwayat(baris: readonly BarisPesan[]): PesanRiwayat[] {
-  return baris.slice(-RIWAYAT_PESAN_MAKS).flatMap((b): PesanRiwayat[] => {
-    if (b.peran === 'pengguna') return typeof b.isi.pertanyaan === 'string' ? [{ peran: 'pengguna', teks: b.isi.pertanyaan }] : [];
-    if (b.isi.jenis !== 'jawaban' || typeof b.isi.jawaban !== 'string') return [];
-    const jawaban: JawabanAmin = {
-      cakupan: b.isi.cakupan as JawabanAmin['cakupan'], jawaban: b.isi.jawaban, rujukan: [], tujuan: (b.isi.tujuan as Tujuan | null) ?? null,
-      lanjutan: (b.isi.lanjutan as Lanjutan[] | undefined) ?? [], contohKasus: null, perluAhli: (b.isi.perluAhli as PerluAhli | null) ?? null,
-    };
-    return [{ peran: 'amin', jawaban }];
-  });
+  const hasil: PesanRiwayat[] = [];
+  for (let i = 0; i + 1 < baris.length; i++) {
+    const tanya = baris[i]!;
+    const jawab = baris[i + 1]!;
+    if (tanya.peran !== 'pengguna' || jawab.peran !== 'amin' || typeof tanya.isi.pertanyaan !== 'string') continue;
+    if (jawab.isi.jenis !== 'jawaban' || typeof jawab.isi.jawaban !== 'string') continue;
+    hasil.push({ peran: 'pengguna', teks: tanya.isi.pertanyaan }, { peran: 'amin', jawaban: {
+      cakupan: jawab.isi.cakupan as JawabanAmin['cakupan'], jawaban: jawab.isi.jawaban, rujukan: [], tujuan: (jawab.isi.tujuan as Tujuan | null) ?? null,
+      lanjutan: (jawab.isi.lanjutan as Lanjutan[] | undefined) ?? [], contohKasus: null, perluAhli: (jawab.isi.perluAhli as PerluAhli | null) ?? null } });
+    i++;
+  }
+  return hasil.slice(-RIWAYAT_PESAN_MAKS);
 }
 
 // Kegagalan menyimpan tak boleh membatalkan jawaban yang sudah dibayar: id kosong, klien tetap menampilkan jawaban.

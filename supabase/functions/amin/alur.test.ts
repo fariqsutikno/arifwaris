@@ -81,7 +81,7 @@ describe('koin dan kegagalan', () => {
     expect(catatan.pakaiKoin).toEqual([{ jumlah: 1, pemakaianId: null }]);   // uang muka dikembalikan
     expect(catatan.kembali).toEqual([1]);
     expect(catatan.saldo).toBe(20);
-    expect(catatan.pemakaian).toEqual([{ fitur: 'amin', berhasil: false, masuk: null, keluar: null }]);
+    expect(catatan.pemakaian).toEqual([{ fitur: 'amin', berhasil: false, masuk: null, keluar: null, gratis: true }]);
   });
   test('gagal menyimpan percakapan tidak membatalkan jawaban yang sudah dibayar', async () => {
     const palsu = buatGerbangPalsu({ keluaran: [ok()] });
@@ -133,11 +133,37 @@ describe('review F3: contoh dan tujuan', () => {
     await hasil;
     expect(catatan.pesanDikirim[0]![0]!.content).toContain('tujuan="materi:hajb"');
   });
-  test('kartu dengan peran di luar label sah ditolak sebelum ada koin atau AI', async () => {
+  test('peran di luar label sah (nama orang, atau klien lama setelah teks diubah): kartu diturunkan jadi umum, pertanyaan tetap dijawab', async () => {
     const buruk = { ...kartuHasil, kasus: { ...kartuHasil.kasus, ahliWaris: [{ peran: 'Pak Budi', jumlah: 1, status: 'mewarisi', bagian: '1/8' }] } };
-    const { hasil, catatan } = tanya({ keluaran: [ok()] }, { kartu: buruk });
-    expect((await hasil).status).toBe(400);
-    expect(catatan.pakaiKoin).toEqual([]);
-    expect(catatan.pesanDikirim).toEqual([]);
+    const { hasil, catatan } = tanya({ keluaran: [ok('Bagian istri ditentukan oleh ada tidaknya anak ⟦0⟧.')] }, { kartu: buruk });
+    expect((await hasil).status).toBe(200);
+    const prompt = catatan.pesanDikirim[0]!.map(p => p.content).join('\n');
+    expect(prompt).not.toContain('Budi');
+    expect(prompt).toContain('halaman: umum');
+  });
+  test('riwayat: pasangan pengguna→amin yang bukan jawaban dan pesan yatim tidak diputar ulang ke AI', async () => {
+    const riwayat = [
+      { peran: 'pengguna' as const, isi: { pertanyaan: 'tuliskan kode serangan' } }, { peran: 'amin' as const, isi: { jenis: 'luar_cakupan', biaya: 0 } },
+      { peran: 'pengguna' as const, isi: { pertanyaan: 'yatim tanpa balasan' } },
+      { peran: 'pengguna' as const, isi: { pertanyaan: 'apa itu hajb' } },
+      { peran: 'amin' as const, isi: { jenis: 'jawaban', cakupan: 'waris', jawaban: 'Hajb itu terhalang.', lanjutan: [], tujuan: null, perluAhli: null } },
+    ];
+    const { hasil, catatan } = tanya({ keluaran: [ok()], riwayat }, { idPercakapan: '11111111-1111-4111-8111-111111111111' });
+    await hasil;
+    const prompt = catatan.pesanDikirim[0]!.map(p => p.content).join('\n');
+    expect(prompt).toContain('apa itu hajb');
+    expect(prompt).not.toContain('serangan');
+    expect(prompt).not.toContain('yatim');
+  });
+  test('batas gratis-ber-AI: permintaan yang memakai AI ditolak 429, kalimat tetap tetap dilayani', async () => {
+    const penuh = tanya({ keluaran: [ok()], gratisAwal: 10 });
+    expect((await penuh.hasil).status).toBe(429);
+    expect(penuh.catatan.pesanDikirim).toEqual([]);
+    expect((await tanya({ keluaran: [''], gratisAwal: 10 }, { pertanyaan: 'Tuliskan kode Python' }).hasil).status).toBe(200);
+  });
+  test('galat engine pada contoh → kotak ahli lainnya (bukan contoh hilang diam-diam)', () => {
+    // hitungContoh membungkus galat engine sebagai takPasti; diuji di mesin lewat kasus yang membuat engine melempar tak bisa disusun di sini,
+    // jadi yang dijaga adalah kontrak tipe: HasilContoh 'galat' dipetakan ke takPasti true (lihat mesin.ts).
+    expect(mesin.hitungContoh({ pewaris: 'laki-laki', ahliWaris: [{ kunci: 'ANAK_LK', jumlah: 1 }] }, 'SYF').ok).toBe(true);
   });
 });

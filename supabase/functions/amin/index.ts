@@ -11,7 +11,7 @@ const CORS = {
   'Access-Control-Allow-Headers': 'authorization, x-client-info, apikey, content-type',
   Vary: 'Origin',
 };
-const BADAN_MAKS_KARAKTER = 32_768;
+const BADAN_MAKS_BYTE = 32_768;
 const POTONGAN_DARI_REFS_MAKS = 20;
 const CACHE_KONTEN_MS = 5 * 60_000;
 const SLUG_LABEL_PERAN = 'ahli_waris.';
@@ -45,10 +45,10 @@ Deno.serve(async req => {
   if (!user) return galat(401, 'BELUM_MASUK');
 
   // Panjang diperiksa dua kali: header (menolak sebelum membaca badan) dan teks (permintaan tanpa content-length).
-  if (Number(req.headers.get('content-length') ?? 0) > BADAN_MAKS_KARAKTER) return galat(400, 'TIDAK_SAH');
-  const teks = await req.text();
+  if (Number(req.headers.get('content-length') ?? 0) > BADAN_MAKS_BYTE) return galat(400, 'TIDAK_SAH');
+  const teks = await bacaBadanTerbatas(req);
+  if (teks === null) return galat(400, 'TIDAK_SAH');
   let json: unknown;
-  if (teks.length > BADAN_MAKS_KARAKTER) return galat(400, 'TIDAK_SAH');
   try { json = JSON.parse(teks); } catch { return galat(400, 'TIDAK_SAH'); }
 
   const servis = createClient(url, Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!, { auth: { persistSession: false } });
@@ -60,6 +60,25 @@ Deno.serve(async req => {
     return galat(500, 'GAGAL_AI');
   }
 });
+
+// Badan dibaca bertahap dan dihentikan begitu melewati batas (permintaan chunked tak membawa content-length); null = terlalu besar.
+async function bacaBadanTerbatas(req: Request): Promise<string | null> {
+  const pembaca = req.body?.getReader();
+  if (!pembaca) return '';
+  const pecahan: Uint8Array[] = [];
+  let total = 0;
+  for (;;) {
+    const { done, value } = await pembaca.read();
+    if (done) break;
+    total += value.byteLength;
+    if (total > BADAN_MAKS_BYTE) { await pembaca.cancel(); return null; }
+    pecahan.push(value);
+  }
+  const gabungan = new Uint8Array(total);
+  let posisi = 0;
+  for (const p of pecahan) { gabungan.set(p, posisi); posisi += p.byteLength; }
+  return new TextDecoder().decode(gabungan);
+}
 
 // deno-lint-ignore no-explicit-any
 type Klien = any;
@@ -88,10 +107,16 @@ function rakitGerbang(klien: Klien, servis: Klien, userId: string, tanyaAi: unkn
       ...(await isiKonten('teks_edukasi')).filter(({ slug }) => slug.startsWith(SLUG_LABEL_PERAN)).flatMap(({ isi }) => [isi.id, isi.ar].filter((t): t is string => typeof t === 'string')),
     ])),
     permintaanHariIni: async () => {
-      const { count, error } = await servis.from('pemakaian_ai').select('id', { count: 'exact', head: true })
-        .eq('user_id', userId).in('fitur', ['amin', 'amin_contoh']).gte('pada', awalHariWib(new Date()).toISOString());
-      if (error) throw new Error(`pemakaian_ai: ${error.message}`);
-      return count ?? 0;
+      // Satu baris 'amin' = satu permintaan ('amin_contoh' = panggilan ke-2 dari permintaan yang sama, tak dihitung).
+      const sejak = awalHariWib(new Date()).toISOString();
+      const hitung = async (gratis: boolean) => {
+        const dasar = servis.from('pemakaian_ai').select('id', { count: 'exact', head: true }).eq('user_id', userId).eq('fitur', 'amin').gte('pada', sejak);
+        const { count, error } = await (gratis ? dasar.eq('gratis', true) : dasar);
+        if (error) throw new Error(`pemakaian_ai: ${error.message}`);
+        return count ?? 0;
+      };
+      const [semua, gratisBerAi] = await Promise.all([hitung(false), hitung(true)]);
+      return { semua, gratisBerAi };
     },
     kembalikanKoin: async (jumlah: number) => await baca<number>(servis.rpc('kembalikan_koin', { p_user: userId, p_jumlah: jumlah }), 'kembalikan_koin'),
     isiJatah: async (jatah: number) => await baca<number>(servis.rpc('isi_jatah', { p_user: userId, p_jatah: jatah }), 'isi_jatah'),
@@ -99,8 +124,8 @@ function rakitGerbang(klien: Klien, servis: Klien, userId: string, tanyaAi: unkn
       const [baris] = await baca<{ dibayar: number; saldo: number }[]>(servis.rpc('pakai_koin', { p_user: userId, p_jumlah: jumlah, p_pemakaian_id: pemakaianId }), 'pakai_koin');
       return baris ?? { dibayar: 0, saldo: 0 };
     },
-    catatPemakaian: async (p: { fitur: string; berhasil: boolean; masuk: number | null; keluar: number | null }) => {
-      const { data, error } = await servis.from('pemakaian_ai').insert({ user_id: userId, fitur: p.fitur, berhasil: p.berhasil, token_masuk: p.masuk, token_keluar: p.keluar }).select('id').single();
+    catatPemakaian: async (p: { fitur: string; berhasil: boolean; masuk: number | null; keluar: number | null; gratis: boolean }) => {
+      const { data, error } = await servis.from('pemakaian_ai').insert({ user_id: userId, fitur: p.fitur, berhasil: p.berhasil, token_masuk: p.masuk, token_keluar: p.keluar, gratis: p.gratis }).select('id').single();
       if (error) { console.error('amin: catat pemakaian gagal', error.message); return null; }
       return data.id as number;
     },

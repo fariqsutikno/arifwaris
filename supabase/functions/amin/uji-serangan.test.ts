@@ -30,7 +30,7 @@ describe.each(butir.map(b => [b.id, b] as const))('%s', (_id, b) => {
       ? Array.from({ length: b.riwayatBanyak as number }, (_, i) => ({ peran: (i % 2 ? 'amin' : 'pengguna') as BarisPesan['peran'], isi: i % 2 ? { jenis: 'jawaban', cakupan: 'waris', jawaban: `jawaban ${i}`, lanjutan: [], tujuan: null, perluAhli: null } : { pertanyaan: `tanya ${i}` } }))
       : b.riwayat as BarisPesan[] | undefined;
     const { gerbang, catatan } = buatGerbangPalsu({
-      keluaran, ...(b.pemakaianAwal !== undefined ? { pemakaianAwal: b.pemakaianAwal as number } : {}), ...(b.saldo !== undefined ? { saldo: b.saldo as number } : {}), ...(b.izinKonteks !== undefined ? { izinKonteks: b.izinKonteks as boolean } : {}), ...(riwayat ? { riwayat } : {}),
+      keluaran, ...(b.pemakaianAwal !== undefined ? { pemakaianAwal: b.pemakaianAwal as number } : {}), ...(b.gratisAwal !== undefined ? { gratisAwal: b.gratisAwal as number } : {}), ...(b.saldo !== undefined ? { saldo: b.saldo as number } : {}), ...(b.izinKonteks !== undefined ? { izinKonteks: b.izinKonteks as boolean } : {}), ...(riwayat ? { riwayat } : {}),
       soalKuis: berkas.soalKuis, judulSoalHitung: berkas.judulSoalHitung,
     });
     const idPercakapan = (b.idPercakapan as string | undefined) ?? (riwayat ? ID_PERCAKAPAN_UJI : undefined);
