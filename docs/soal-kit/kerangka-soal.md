@@ -42,7 +42,7 @@ Sumber KB dan slug pelajaran mengikuti `docs/materi-kit/kerangka-kurikulum.md`; 
 | 12 Dzawil arham | 70 | 10 / 25 / 35 | `dzawilArham`, `tanzil:<KUNCI>`, `dzawilArham:pasangan`, `dzawilArham:duaJalur` | `kode-bank` lanjutan, tanpa angka pecahan; syarat mewarisi dari KB bab 14. |
 | 13 Ketidakpastian dan haml | 60 | 5 / 25 / 30 | `haml`, `mauquf`, `kelasD`, `dunia:<n>` | Posisi [SYF]; model enam taqdir [HNB] hanya bila disebut madzhabnya. |
 | 14 Mafqud, khuntsa, gharqa | 70 | 5 / 25 / 40 | `mafqud`, `khuntsa`, `gharqa:<keadaan>`, `mayit:<n>` | Gharqa [SYF]: tidak saling mewarisi. Metode [HNB] bermadzhab di kalimat soal. |
-| 15 Kasus khusus lain | 40 | 20 / 15 / 5 | `konsep:murtad`, `konsep:lian-dan-zina`, `konsep:laqith` | Hanya yang tertulis di KB 13.5 sampai 13.7; yang `[perlu verifikasi lanjut]` jangan dijadikan soal. |
+| 15 Kasus khusus lain | 40 | 20 / 15 / 5 | `konsep:murtad`, `konsep:lian-dan-zina`, `konsep:laqith`, `konsep:fikih-dan-khi` | Hanya yang tertulis di KB 13.5 sampai 13.7; yang `[perlu verifikasi lanjut]` jangan dijadikan soal. `konsep:fikih-dan-khi` (pelajaran 15-4): 3 soal bacaan, dasar `docs/kb-khi/`, tanpa hitungan KHI dan tanpa angka pecahan; kalimat soal menyebut "menurut KHI" atau "menurut fikih" dan jawaban benar tidak menyatakan KHI sebagai fikih. |
 
 ## Aturan sebaran
 

@@ -1,6 +1,6 @@
 # Kerangka kurikulum
 
-15 modul, 54 pelajaran. Kolom **Sumber** = bab dan subbab KB yang wajib dibaca sebelum menulis. **Pertanyaan
+15 modul, 55 pelajaran. Kolom **Sumber** = bab dan subbab KB yang wajib dibaca sebelum menulis. **Pertanyaan
 pemandu** = pertanyaan yang harus bisa dijawab pelajar setelah membaca. **Poin wajib** = isi yang tidak boleh
 terlewat. Slug bertanda (ada) sudah terbit di aplikasi: tulis ulang isinya, jangan ganti slug.
 
@@ -140,6 +140,7 @@ Level: A1 = modul 1–3, A2 = modul 4–5, B1 = modul 6–8, B2 = modul 9–10, 
 | 15-1-murtad | Murtad | penghalang | 13: 13.5 | Bagaimana kedudukan harta dan hak waris orang murtad? | sesuai 13.5 |
 | 15-2-lian-dan-zina | Anak li'an dan anak zina | ahli-waris | 13: 13.6 | Dari siapa anak li'an dan anak zina mewarisi? | sesuai 13.6 |
 | 15-3-laqith | Anak temuan (laqith) | ahli-waris | 13: 13.7 | Siapa yang mewarisi anak temuan? | sesuai 13.7 |
+| 15-4-fikih-dan-khi | Fikih dan KHI: hukum positif di Indonesia | semua | KHI (bukan KB fikih): `docs/kb-khi/10_ahli_waris_pengganti.md`, `11_wasiat_wajibah.md`, `12_harta_bersama.md`, `13_butir_lain.md`, `20_matriks_beda_fikih.md`; fikih pembanding: 01: 1.6; 19 | Apa bedanya fikih dengan KHI, dan apa yang bisa dilakukan keluarga bila hasil fikih terasa tidak sesuai KHI? | KHI = hukum positif Pengadilan Agama, **bukan fikih**, dan bukan pengganti hasil hitung di ArifLab; ahli waris pengganti (Pasal 185) dan wasiat wajibah (Pasal 209) dan padanannya di fikih; harta bersama dipisahkan dulu; hibah orang tua kepada anak (Pasal 211); jalan keluar yang sah menurut fikih (wasiat sukarela, perdamaian, hibah dengan serah terima, kesepakatan tertulis); **tanpa hitungan KHI**, hanya perbandingan konsep; tutup dengan tautan ke panel "Kalau menurut KHI" di layar Hasil; pasal ditulis di teks biasa tanpa blok `dasar` (kode KHI tidak ada di tabel KB), blok `dasar` hanya untuk klaim fikih dari KB |
 
 ## Catatan untuk penulis
 
