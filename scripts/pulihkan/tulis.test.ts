@@ -7,15 +7,19 @@ import { pulihkanDariSnapshot, type BarisSnapshot, type DiksiSnapshot } from './
 
 const ADMIN = { userId: 'admin', email: 'admin@lokal' };
 const data = snapshot as unknown as { konten: BarisSnapshot[]; diksi: DiksiSnapshot[] };
+// Soal kuis wajib review keilmuan dua tahap, jadi tidak dipulihkan skrip.
+const kontenPulih = data.konten.filter(b => b.jenis !== 'soal_kuis');
 
 test('seluruh snapshot pulih ke repo kosong, lalu jalan kedua tidak menulis apa pun', async () => {
   const repo = buatMemori({ refs: RUJUKAN.map(r => r.kode), sesi: ADMIN, peran: { admin: 'admin' } });
-  const total = data.konten.length + data.diksi.length;
-  expect(await pulihkanDariSnapshot(repo, data)).toEqual({ dibuat: total, dilewati: 0 });
+  const total = kontenPulih.length + data.diksi.length;
+  const kuis = data.konten.length - kontenPulih.length;
+  expect(kuis).toBeGreaterThan(0);
+  expect(await pulihkanDariSnapshot(repo, data)).toEqual({ dibuat: total, dilewati: kuis });
   const terbit = await repo.konten.bacaTerbit();
-  expect(terbit.map(b => `${b.jenis}/${b.slug}`).sort()).toEqual(data.konten.map(b => `${b.jenis}/${b.slug}`).sort());
+  expect(terbit.map(b => `${b.jenis}/${b.slug}`).sort()).toEqual(kontenPulih.map(b => `${b.jenis}/${b.slug}`).sort());
   expect((await repo.diksi.bacaTerbit())).toHaveLength(data.diksi.length);
-  expect(await pulihkanDariSnapshot(repo, data)).toEqual({ dibuat: 0, dilewati: total });
+  expect(await pulihkanDariSnapshot(repo, data)).toEqual({ dibuat: 0, dilewati: total + kuis });
 });
 
 test('entri tanpa revisi dari jalan yang gagal dipakai ulang', async () => {
