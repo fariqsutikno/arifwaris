@@ -5,7 +5,7 @@
 -- yang belum di-commit). Itu diuji `pnpm db:tes:serentak` (scripts/uji-serentak-koin.mjs): 10 sesi psql paralel `pakai_koin`
 -- atas saldo 5 dan 8 sesi `isi_jatah`. Pengaman di basis data: check `saldo >= 0` + kunci `for update` satu baris.
 begin;
-select plan(77);
+select plan(78);
 
 insert into auth.users (id, email) values
   ('00000000-0000-0000-0000-0000000000a1', 'a@tes.local'),
@@ -58,6 +58,8 @@ select is((select array_agg(distinct jenis) from mirip_soal('Seorang suami wafat
 select lives_ok($$insert into pemakaian_ai (user_id, fitur, berhasil, token_masuk, token_keluar) values
   ('00000000-0000-0000-0000-0000000000a1', 'amin', true, 100, 50), ('00000000-0000-0000-0000-0000000000a1', 'amin_contoh', true, 80, 40)$$,
   'fitur amin dan amin_contoh diterima');
+select lives_ok($$insert into pemakaian_ai (user_id, fitur, berhasil, token_masuk, token_keluar) values ('00000000-0000-0000-0000-0000000000a1', 'amin_kata_kunci', true, 120, 30)$$,
+  'fitur amin_kata_kunci (cadangan pencarian) diterima');
 select throws_ok($$insert into pemakaian_ai (user_id, fitur, berhasil) values ('00000000-0000-0000-0000-0000000000a1', 'lain', true)$$,
   '23514', null, 'fitur lain tetap ditolak');
 select lives_ok($$insert into entri_konten (jenis, slug) values ('panduan_fitur', 'simpan-kasus')$$, 'jenis panduan_fitur diterima');

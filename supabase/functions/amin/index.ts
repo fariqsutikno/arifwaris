@@ -139,8 +139,11 @@ function rakitGerbang(klien: Klien, servis: Klien, userId: string, tanyaAi: unkn
       const irisan = (b: { refs: string[] }) => b.refs.filter(r => refs.includes(r)).length;
       return baris.sort((a, b) => irisan(b) - irisan(a) || a.id.localeCompare(b.id)).slice(0, POTONGAN_DARI_REFS_MAKS);
     },
-    cariKb: async (kueri: string, batas: number, madzhab: string) =>
-      (await baca<Record<string, unknown>[]>(servis.rpc('cari_kb', { q: kueri, batas, p_madzhab: madzhab }), 'cari_kb')).map(({ peringkat: _peringkat, ...potongan }) => potongan),
+    cariKb: async (kueri: string, batas: number, madzhab: string) => {
+      const baris = await baca<Record<string, unknown>[]>(servis.rpc('cari_kb', { q: kueri, batas, p_madzhab: madzhab }), 'cari_kb');
+      // Hasil berurut skor menurun: baris pertama = skor tertinggi.
+      return { potongan: baris.map(({ peringkat: _peringkat, ...potongan }) => potongan), skorTertinggi: Number(baris[0]?.peringkat ?? 0) };
+    },
     panduanFitur: async () => (await isiKonten('panduan_fitur')).map(({ isi }) => isi),   // bentuk dibaca bacaPanduan (alur)
     paramDinamis: async () => {
       const entri = await baca<{ jenis: string; slug: string }[]>(

@@ -5,7 +5,7 @@ import type { JenisSoal, MadzhabUkur, SoalUkur } from './pertanyaan';
 export const K_RECALL = 5;      // recall@5: mendekati SUMBER_POTONGAN_MAKS (6) yang dikirim ke AI; tetap 5 supaya angka antar tingkat sebanding
 export const BATAS_PERINGKAT = 10;   // MRR dihitung sampai peringkat ini; lebih jauh = 0
 
-export interface PotonganHasil { id: string; madzhab: string }
+export interface PotonganHasil { id: string; madzhab: string; skor?: number }
 export interface HasilSoal { soal: SoalUkur; urutan: PotonganHasil[] }
 export interface Ukuran { n: number; recall5: number; mrr: number }
 export interface Ringkasan {
@@ -51,4 +51,23 @@ export function harapanTakBertemu(soal: readonly SoalUkur[], kb: readonly Potong
   return soal.flatMap(s => s.harapan
     .filter(h => !kb.some(p => cocokHarapan(p, { harapan: [h], madzhab: s.madzhab })))
     .map(h => `${s.id}: ${h}`));
+}
+
+export interface UkuranCadangan {
+  /** Soal berharapan yang memicu cadangan kata kunci, dan berapa di antaranya yang tadinya LUPUT dari lima teratas (yang berpeluang tertolong). */
+  berharapan: { n: number; terpicu: number; luput: number; luputTerpicu: number };
+  /** Soal tanpa harapan di KB (aplikasi, luar topik): terpicu = satu panggilan murah yang percuma bila tak ada panduan yang menyaring. */
+  tanpaKb: { n: number; terpicu: number };
+}
+
+/** Seberapa sering cadangan tingkat C terpicu dengan aturan `lemah` (pencarianLemah dari logika.ts); bahan menyetel KB_SKOR_RENDAH. */
+export function ukurCadangan(hasil: readonly HasilSoal[], lemah: (h: { jumlah: number; skorTertinggi: number }) => boolean): UkuranCadangan {
+  const terpicu = (h: HasilSoal) => lemah({ jumlah: h.urutan.length, skorTertinggi: h.urutan[0]?.skor ?? 0 });
+  const berharapan = hasil.filter(h => h.soal.harapan.length > 0);
+  const luput = berharapan.filter(h => (peringkatPertama(h) ?? Infinity) > K_RECALL);
+  const tanpa = hasil.filter(h => h.soal.harapan.length === 0);
+  return {
+    berharapan: { n: berharapan.length, terpicu: berharapan.filter(terpicu).length, luput: luput.length, luputTerpicu: luput.filter(terpicu).length },
+    tanpaKb: { n: tanpa.length, terpicu: tanpa.filter(terpicu).length },
+  };
 }

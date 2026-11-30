@@ -15,6 +15,7 @@ Deploy produksi hanya oleh pemilik, per langkah, sesudah F6 dan syarat spec bagi
 - [ ] `config.toml`: JANGAN `verify_jwt = false` untuk `amin` (sesi diperiksa fungsi dan gateway).
 - [ ] Konten `teks_edukasi` `ahli_waris.*` terbit (dipakai sebagai himpunan label `peran` kartu; kosong = semua kartu kasus ditolak 400).
 - [ ] Konstanta sementara ditetapkan F6: `TOKEN_PER_KOIN`, `JATAH_HARIAN`, `BATAS_PERMINTAAN_HARIAN` (100), `BATAS_GRATIS_BER_AI_HARIAN` (10, keputusan pemilik), `TOKEN_KELUAR_MAKS`.
+- [ ] Migrasi pencarian `20261203000001`-`0004` terpasang (BM25, kolom `akar`, `pertanyaan_contoh`, fitur `amin_kata_kunci`), lalu `pnpm amin:kb --upsert --ya` ULANG supaya `akar` dan `pertanyaan_contoh` terisi; `pnpm amin:ukur-kb` melaporkan recall@5 (lihat `amin-pencarian-ukur.md`). Opsional: `pnpm amin:pertanyaan-contoh` (butuh `AMIN_PENYEDIA`) menggantikan draf Claude.
 - [ ] Migrasi `20261202000001_amin_perbaikan_review.sql` terpasang (cari_kb OR+IDF, kolom `pemakaian_ai.gratis`); `pnpm db:tes:kb` lulus terhadap KB nyata sesudah `pnpm amin:kb --upsert`.
 
 ## Uji curl sesudah deploy (token pengguna uji)

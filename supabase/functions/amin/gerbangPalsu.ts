@@ -12,6 +12,7 @@ export const POTONGAN_KB = pilihBerkasKb(readdirSync(FOLDER_KB)).flatMap(nama =>
 const TOKEN_MASUK_PALSU = 1000;
 const TOKEN_KELUAR_PALSU = 500;
 const KATA_CARI_MIN = 4;
+const SKOR_CARI_PALSU = 100;   // jauh di atas KB_SKOR_RENDAH: pencarian palsu tak memicu cadangan kecuali uji mengisi skorCari
 const KATA_HENTI = new Set(['apakah', 'berapa', 'kalau', 'bagaimana', 'kenapa', 'mengapa', 'dapat', 'tidak', 'dimaksud', 'jelaskan', 'tolong']);
 
 export interface OpsiPalsu {
@@ -29,6 +30,8 @@ export interface OpsiPalsu {
   keluaran: string[];
   /** true = penyedia palsu gagal total (semua kandidat mati). */
   penyediaMati?: boolean;
+  /** Skor tertinggi yang dilaporkan cariKb palsu (bawaan tinggi = pencarian tak lemah); isi rendah untuk memicu cadangan kata kunci. */
+  skorCari?: number;
 }
 
 export function buatGerbangPalsu(opsi: OpsiPalsu) {
@@ -63,9 +66,10 @@ export function buatGerbangPalsu(opsi: OpsiPalsu) {
     // sebenarnya (OR + IDF) hanya dijamin pnpm db:tes:kb dan pgTAP 29_amin terhadap basis data sungguhan.
     cariKb: async (kueri, batas, madzhab) => {
       const kata = [...new Set(kueri.toLowerCase().match(/[\p{L}\p{N}]+/gu) ?? [])].filter(k => k.length >= KATA_CARI_MIN && !KATA_HENTI.has(k));
-      return POTONGAN_KB.filter(p => ['SYF', madzhab].includes(p.madzhab))
+      const potongan = POTONGAN_KB.filter(p => ['SYF', madzhab].includes(p.madzhab))
         .map(p => ({ p, skor: kata.filter(k => `${p.judul} ${p.isi}`.toLowerCase().includes(k)).length }))
         .filter(({ skor }) => skor > 0).sort((a, b) => b.skor - a.skor || a.p.id.localeCompare(b.p.id)).slice(0, batas).map(({ p }) => p);
+      return { potongan, skorTertinggi: potongan.length ? opsi.skorCari ?? SKOR_CARI_PALSU : 0 };
     },
     panduanFitur: async () => opsi.panduan ?? [],
     paramDinamis: async () => ({ materi: new Set(['hajb']), faq: new Set<string>(), tanyaJawab: new Set<string>() }),
