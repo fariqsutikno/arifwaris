@@ -114,3 +114,32 @@ test('idKedaluwarsa: id di database yang tak ada lagi di potongan baru', () => {
   const baru = [{ id: 'a' }, { id: 'b' }] as PotonganKb[];
   expect(idKedaluwarsa(['a', 'c', 'd'], baru)).toEqual(['c', 'd']);
 });
+
+const SINGGUNG_OVERLAY = /\[(HNB|HNF|MLK)\]|Hanbali|Hanabilah|Hanafi|Maliki|Malikiyyah/i;
+const TANDA_DASAR = /\[SYF\]|Syafi['’]?i|\bdefault\b|jumhur/i;
+
+test('khilaf inline: butir yang hanya menyebut madzhab lain pindah ke overlay; butir campuran tetap di dasar', () => {
+  const md = `## 5.1 Contoh\nisi dasar\n\n> - **[SYF]** dan Maliki (default): nenek dekat menghijab\n> - **[HNB]**: nenek jauh tetap dapat\n> - Hanafi: sama dengan Hanbali\n`;
+  const hasil = potongKb('05_x.md', md);
+  const dasar = hasil.filter(p => p.madzhab === 'SYF');
+  expect(dasar).toHaveLength(1);
+  expect(dasar[0]!.isi).toContain('nenek dekat menghijab');
+  expect(dasar[0]!.isi).not.toContain('nenek jauh tetap dapat');
+  expect(hasil.find(p => p.madzhab === 'HNB')!.isi).toContain('nenek jauh tetap dapat');
+  expect(hasil.find(p => p.madzhab === 'HNB')!.isi).toContain('Hanafi: sama');
+  expect(hasil.find(p => p.madzhab === 'HNF')!.isi).toContain('Hanafi: sama');
+});
+
+test('khilaf inline: baris tabel overlay pindah dengan kepala tabelnya', () => {
+  const md = `## 16.1 Kasus\n| # | Ket |\n|---|---|\n| A1 | kasus [SYF] biasa |\n| A2 | kasus [HNB] saja |\n`;
+  const hasil = potongKb('16_x.md', md);
+  expect(hasil.find(p => p.madzhab === 'SYF')!.isi).toBe('| # | Ket |\n|---|---|\n| A1 | kasus [SYF] biasa |');
+  expect(hasil.find(p => p.madzhab === 'HNB')!.isi).toBe('| # | Ket |\n|---|---|\n| A2 | kasus [HNB] saja |');
+});
+
+test('KB nyata: tak ada butir di potongan [SYF] yang menyebut madzhab lain tanpa penanda posisi [SYF]/Syafi\'i/default/jumhur', () => {
+  const { semua } = KB_NYATA();
+  const sisa = semua.filter(p => p.madzhab === 'SYF').flatMap(p =>
+    p.isi.split(/\n(?=\s*(?:>\s*)?(?:[-*]|\d+\.)\s)|\n\n/).filter(butir => SINGGUNG_OVERLAY.test(butir) && !TANDA_DASAR.test(butir)).map(butir => `${p.id}: ${butir.slice(0, 80)}`));
+  expect(sisa).toEqual([]);
+});
