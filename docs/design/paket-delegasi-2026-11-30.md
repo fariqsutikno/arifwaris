@@ -112,6 +112,11 @@ di kebijakan privasi (kontak pengendali data, retensi, daftar prosesor, penyedia
 
 ## 6. Langkah operasional yang masih menunggu pemilik
 
+0. **Audit tautan bagikan, T6** (satu-satunya sisa; T1, T2, T4, T5, T7 selesai dan terverifikasi di produksi 2026-11-30): di dasbor Supabase
+   produksi, Authentication, Providers, Email: pastikan **Secure email change aktif** dan **pendaftaran email/password nonaktif** (aplikasi hanya Google).
+   Catat hasilnya di akhir `audit-tautan-bagikan-2026-11-23.md`. Tidak bisa didelegasikan ke agen kode. Bila tidak bisa dipastikan, tugas kode opsional
+   (C4): `baca_kasus_dibagikan` mencocokkan email ke `auth.identities` (`provider = 'google'`) alih-alih klaim JWT; butuh migrasi + pgTAP di `15_bagikan.test.sql`.
+
 1. Gabungkan PR #61.
 2. Sediakan `scripts/.env` di worktree/checkout yang dipakai (salin dari `scripts/.env.example`; jangan dikirim ke chat). Lalu: `pnpm bank:bangun --dari-berkas --ya`, `pnpm bank:bangun --kuis --ya`, `pnpm konten:pulihkan`.
 3. Atur anggota peran `keilmuan` di Kelola Peran; setujui tujuh aturan pengecoh di halaman admin.
