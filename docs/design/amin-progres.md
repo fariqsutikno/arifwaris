@@ -18,6 +18,14 @@ Pola kerja: sesi Sonnet mengerjakan satu fase di branch sendiri, review Opus di 
 ## Yang harus dilakukan berikutnya (urut)
 1. Pemilik: ikuti `amin-panduan-deploy-dan-pilot.md` (isi secret, jalankan `pnpm amin:uji-penyedia`, putuskan angka di `amin-hitung-biaya.md`, setujui `amin-draf-privasi.md`, deploy per langkah, pilot).
 
+## Antrian berikutnya (disetujui pemilik 2026-12-01), mulai setelah PR perbaikan review ulang F3 digabung
+Peningkatan pencarian KB (RAG) supaya akurat tapi hemat token, tanpa training. Urutan, dari termurah:
+- A. Pencarian cerdas tanpa AI: buang kata umum, potong imbuhan Indonesia, perluasan sinonim glosarium (`perluasPertanyaan`), kueri OR + `ts_rank`.
+- B. Pertanyaan contoh per potongan KB: AI menulis 5-10 pertanyaan per potongan sekali di awal, disimpan dan ikut dicari (0 token per pertanyaan; dibuat ulang bila potongan berubah; ditinjau).
+- C. Cadangan: LLM mengubah pertanyaan jadi 5-8 kata kunci, HANYA bila A dan B menghasilkan sedikit/nol hasil (~150 token).
+- D. Nanti, bila data pilot menunjukkan perlu: embedding hibrid dengan pencarian kata (model embedding harus diuji memahami bahasa Indonesia).
+- Ukuran akurat: kumpulan 80-100 pertanyaan beserta potongan KB yang diharapkan (draf dari KB + 30 pertanyaan `amin:uji-penyedia`, ditinjau pemilik); laporkan recall@5 sebelum/sesudah tiap tingkat. Cek juga cache prefiks prompt penyedia (DeepSeek) di dokumentasi sebelum diandalkan.
+
 ## Keputusan pemilik (belum diputuskan)
 - Penyedia: DeepSeek dan Qwen (format OpenAI chat completions) sudah diputuskan; **nilai secret `AMIN_PENYEDIA` diisi pemilik** (placeholder di `.env.example`). Harga koin (`TOKEN_PER_KOIN`, `JATAH_HARIAN`, paket) ditunda sampai bahas model bisnis.
 - Filter "terjemahkan" **DIPUTUSKAN pemilik 2026-12-01**: terjemah/alih ke bahasa selain Indonesia ditolak; "sederhanakan/jelaskan lebih mudah" dalam Indonesia boleh; arti istilah dijawab dari glosarium KB bab 15; "terjemahkan dalil ini" dijawab dengan menunjuk terjemah Indonesia di entri rujukan (AI tidak menulis terjemah/dalil sendiri). Perubahan kode: tertunda, dikerjakan bersama perbaikan review ulang F3.
