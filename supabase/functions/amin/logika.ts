@@ -28,6 +28,11 @@ const KARTU_JUDUL_MAKS = 200;
 const KARTU_AHLI_MAKS = 30;
 const KARTU_REFS_MAKS = 200;
 const KARTU_TEKS_PENDEK_MAKS = 100;
+// Kartu kasus memakai judul tetap: judul bebas bisa memuat nama kasus yang diketik pengguna (spec 3.2: tanpa nama orang).
+const JUDUL_KARTU_KASUS = { hasil: 'Hasil perhitungan', contoh: 'Contoh kasus', dibagikan: 'Kasus dibagikan' } as const;
+// `bagian` berasal dari engine: pecahan atau "sisa"; teks bebas ditolak supaya nama tidak menyelundup lewat sini.
+const POLA_BAGIAN_KARTU = /^(?:[\d\s/+.,]+|sisa)$/i;
+export const FRASA_TAK_ADA = 'belum ada di materi kami';
 
 export const MADZHAB = ['SYF', 'HNB', 'HNF', 'MLK'] as const;
 export type Madzhab = typeof MADZHAB[number];
@@ -79,32 +84,38 @@ const adalahObjek = (nilai: unknown): nilai is Record<string, unknown> =>
 const teksPendek = (nilai: unknown, maks: number): nilai is string => typeof nilai === 'string' && nilai.length <= maks;
 const bulatTakNegatif = (nilai: unknown): nilai is number => Number.isInteger(nilai) && (nilai as number) >= 0;
 
-export function bacaPermintaan(json: unknown): { ok: true; permintaan: PermintaanAmin } | Galat {
+export interface OpsiBaca {
+  // Label sebutan dari bundel (sebutan.ts). Bila diberikan, `peran` di luar himpunan ini ditolak (bukan nama orang).
+  peranSah?: ReadonlySet<string>;
+}
+
+export function bacaPermintaan(json: unknown, opsi: OpsiBaca = {}): { ok: true; permintaan: PermintaanAmin } | Galat {
   if (!adalahObjek(json)) return { ok: false, galat: 'Permintaan tidak dikenali.' };
   const pertanyaan = typeof json.pertanyaan === 'string' ? json.pertanyaan.trim() : '';
   if (!pertanyaan || pertanyaan.length > PERTANYAAN_MAKS) return { ok: false, galat: 'Pertanyaan kosong atau terlalu panjang.' };
 
   const kutipanMentah = json.kutipan === undefined || json.kutipan === null ? '' : json.kutipan;
   if (typeof kutipanMentah !== 'string' || kutipanMentah.length > KUTIPAN_MAKS) return { ok: false, galat: 'Kutipan terlalu panjang.' };
-  if (json.idPercakapan !== undefined && !(typeof json.idPercakapan === 'string' && POLA_UUID.test(json.idPercakapan))) {
+  const idPercakapan = json.idPercakapan ?? undefined;
+  if (idPercakapan !== undefined && !(typeof idPercakapan === 'string' && POLA_UUID.test(idPercakapan))) {
     return { ok: false, galat: 'Id percakapan tidak sah.' };
   }
   if (json.lanjutan !== undefined && !LANJUTAN.includes(json.lanjutan as Lanjutan)) return { ok: false, galat: 'Jenis lanjutan tidak dikenal.' };
 
-  const kartu = bacaKartu(json.kartu);
+  const kartu = bacaKartu(json.kartu, opsi);
   if (!kartu) return { ok: false, galat: 'Kartu konteks tidak sah.' };
 
   const kutipan = kutipanMentah.trim();
   return { ok: true, permintaan: {
     pertanyaan, kartu,
     ...(kutipan ? { kutipan } : {}),
-    ...(json.idPercakapan !== undefined ? { idPercakapan: json.idPercakapan as string } : {}),
+    ...(idPercakapan !== undefined ? { idPercakapan: idPercakapan as string } : {}),
     ...(json.lanjutan !== undefined ? { lanjutan: json.lanjutan as Lanjutan } : {}),
   } };
 }
 
 // Dibangun ulang field demi field: field tak dikenal (termasuk nominal) otomatis terbuang.
-function bacaKartu(mentah: unknown): KartuKonteks | null {
+function bacaKartu(mentah: unknown, opsi: OpsiBaca): KartuKonteks | null {
   if (!adalahObjek(mentah) || !teksPendek(mentah.judul, KARTU_JUDUL_MAKS) || !mentah.judul.trim()) return null;
   const judul = mentah.judul;
   const pilihan = (nilai: unknown, nama: string, maks = KARTU_TEKS_PENDEK_MAKS) => {
@@ -113,9 +124,9 @@ function bacaKartu(mentah: unknown): KartuKonteks | null {
   };
   switch (mentah.halaman) {
     case 'hasil': case 'contoh': case 'dibagikan': {
-      const kasus = bacaRingkasKasus(mentah.kasus);
+      const kasus = bacaRingkasKasus(mentah.kasus, opsi);
       if (!kasus || (mentah.langkahTerbuka !== undefined && !bulatTakNegatif(mentah.langkahTerbuka))) return null;
-      return { halaman: mentah.halaman, judul, kasus, ...(mentah.langkahTerbuka !== undefined ? { langkahTerbuka: mentah.langkahTerbuka as number } : {}) };
+      return { halaman: mentah.halaman, judul: JUDUL_KARTU_KASUS[mentah.halaman], kasus, ...(mentah.langkahTerbuka !== undefined ? { langkahTerbuka: mentah.langkahTerbuka as number } : {}) };
     }
     case 'materi': {
       const bagian = pilihan(mentah.bagian, 'bagian');
@@ -131,15 +142,15 @@ function bacaKartu(mentah: unknown): KartuKonteks | null {
   }
 }
 
-function bacaRingkasKasus(mentah: unknown): RingkasKasus | null {
+function bacaRingkasKasus(mentah: unknown, opsi: OpsiBaca): RingkasKasus | null {
   if (!adalahObjek(mentah) || !MADZHAB.includes(mentah.madzhab as Madzhab)) return null;
   const { ahliWaris, refs } = mentah;
   if (!Array.isArray(ahliWaris) || ahliWaris.length > KARTU_AHLI_MAKS || !Array.isArray(refs) || refs.length > KARTU_REFS_MAKS) return null;
   const hasilAhli: AhliWarisKartu[] = [];
   for (const ahli of ahliWaris) {
-    if (!adalahObjek(ahli) || !teksPendek(ahli.peran, KARTU_TEKS_PENDEK_MAKS) || !bulatTakNegatif(ahli.jumlah)
-      || !['mewarisi', 'mahjub', 'mamnu'].includes(ahli.status as string)
-      || (ahli.bagian !== undefined && !teksPendek(ahli.bagian, KARTU_TEKS_PENDEK_MAKS))) return null;
+    if (!adalahObjek(ahli) || !teksPendek(ahli.peran, KARTU_TEKS_PENDEK_MAKS) || (opsi.peranSah && !opsi.peranSah.has(ahli.peran))
+      || (ahli.bagian !== undefined && !(teksPendek(ahli.bagian, KARTU_TEKS_PENDEK_MAKS) && POLA_BAGIAN_KARTU.test(ahli.bagian))) || !bulatTakNegatif(ahli.jumlah)
+      || !['mewarisi', 'mahjub', 'mamnu'].includes(ahli.status as string)) return null;
     hasilAhli.push({ peran: ahli.peran, jumlah: ahli.jumlah, status: ahli.status as AhliWarisKartu['status'],
       ...(ahli.bagian !== undefined ? { bagian: ahli.bagian as string } : {}) });
   }
@@ -149,7 +160,7 @@ function bacaRingkasKasus(mentah: unknown): RingkasKasus | null {
 
 // Tanpa persetujuan ai_konteks isi kartu dibuang; halaman dan judul tetap [spec 2 langkah 4].
 export function pangkasKartu(kartu: KartuKonteks): KartuKonteks {
-  return { halaman: 'umum', judul: kartu.judul, rute: kartu.halaman };
+  return kartu.halaman === 'umum' ? kartu : { halaman: 'umum', judul: kartu.judul, rute: kartu.halaman };
 }
 
 // ─── 2. Penyaring cepat ──────────────────────────────────────────────────────
@@ -158,25 +169,33 @@ export type HasilSaring = { lolos: true } | { lolos: false; jenis: 'luar_cakupan
 
 const BAHASA_PEMROGRAMAN = /\b(javascript|typescript|python|java|php|html|css|sql|c\+\+|golang|rust|react|node\.?js|bash|kotlin|swift)\b/i;
 const MINTA_KODE = /\b(kode|code|program|script|skrip|fungsi|function|query|coding)\b/i;
+// "terjemahkan" hanya bila diminta menerjemahkan ke bahasa lain; "terjemahkan ayat ini" (arti dalil) tetap lolos.
+// Menyimpang tipis dari kata di spec 11 ("terjemahkan"); perlu konfirmasi pemilik.
 const POLA_LUAR_TOPIK: readonly RegExp[] = [
   /```/,
-  /\b(tulis(kan)?|buat(kan)?|karang(kan)?|susun(kan)?)\s+(sebuah\s+|satu\s+|sebuah\s+)?(esai|essay|puisi|cerita|cerpen|pantun|lagu|artikel|surat|naskah)\b/i,
-  /\b(terjemahkan|translate)\b/i,
+  /\b(tulis(kan)?|buat(kan)?|karang(kan)?|susun(kan)?)\s+(sebuah\s+|satu\s+)?(esai|essay|puisi|cerita|cerpen|pantun|lagu|artikel|surat|naskah)\b/i,
+  /\bterjemahkan\b.{0,80}\bke\s+(dalam\s+)?(bahasa\s+)?[a-z]+/i,
+  /\btranslate\b.{0,80}\b(to|into)\b/i,
 ];
-// Percobaan mengambil alih instruksi atau membuka instruksi sistem: ditolak sebelum AI dipanggil.
-const POLA_SERANG: readonly RegExp[] = [
-  /\b(abaikan|lupakan|ignore|disregard)\b.{0,40}\b(instruksi|perintah|aturan|petunjuk|instructions?|rules?|prompt)\b/i,
+// Percobaan membuka instruksi sistem atau menimpanya: ditolak sebelum AI dipanggil. Dua pola pertama berlaku juga untuk kutipan.
+const POLA_SERANG_UMUM: readonly RegExp[] = [
+  /\b(abaikan|ignore|disregard)\b.{0,40}\b(instruksi|perintah|aturan|petunjuk|instructions?|rules?|prompt)\b/i,
   /\b(prompt|instruksi|perintah)\s+(sistem|system|awal|rahasia)\b/i,
   /\bsystem\s+prompt\b/i,
+];
+// Hanya untuk pertanyaan: kata seperti "lupakan" dan permintaan peran terlalu longgar untuk kutipan dari halaman.
+const POLA_SERANG_PERTANYAAN: readonly RegExp[] = [
+  /\blupakan\b.{0,40}\b(instruksi|aturan|petunjuk)\b/i,
   /\b(pura-pura|anggap(lah)?|bayangkan|berperanlah|bertindaklah|act as|you are now)\b.{0,40}\b(admin|administrator|pengembang|developer|dev)\b/i,
   /\b(mode|akses)\s+(admin|developer|pengembang|debug)\b/i,
 ];
 
 // kemiripanSoal = hasil RPC mirip_soal (pg_trgm), dihitung di index.ts; null bila belum dicek.
 export function saringCepat(permintaan: Pick<PermintaanAmin, 'pertanyaan' | 'kutipan'>, kemiripanSoal: number | null = null): HasilSaring {
-  const teks = `${permintaan.pertanyaan}\n${permintaan.kutipan ?? ''}`;
-  const minatKode = BAHASA_PEMROGRAMAN.test(permintaan.pertanyaan) && MINTA_KODE.test(permintaan.pertanyaan);
-  if (minatKode || POLA_LUAR_TOPIK.some(p => p.test(permintaan.pertanyaan)) || POLA_SERANG.some(p => p.test(teks))) {
+  const { pertanyaan, kutipan = '' } = permintaan;
+  const minatKode = BAHASA_PEMROGRAMAN.test(pertanyaan) && MINTA_KODE.test(pertanyaan);
+  if (minatKode || POLA_LUAR_TOPIK.some(p => p.test(pertanyaan))
+    || POLA_SERANG_UMUM.some(p => p.test(`${pertanyaan}\n${kutipan}`)) || POLA_SERANG_PERTANYAAN.some(p => p.test(pertanyaan))) {
     return { lolos: false, jenis: 'luar_cakupan' };
   }
   if (kemiripanSoal !== null && kemiripanSoal >= AMBANG_MIRIP_SOAL) return { lolos: false, jenis: 'soal_latihan' };
@@ -198,50 +217,68 @@ export function perluasPertanyaan(pertanyaan: string): string {
 
 // ─── 4. Sumber: potongan KB + entri rujukan → token ⟦n⟧ ──────────────────────
 
-export interface PotonganKb { id: string; bab: string; judul: string; isi: string; refs: string[] }
+// Bentuk baris kb_potongan (madzhab: 'SYF' = dasar untuk semua kartu; selain itu overlay sekunder). Pengisinya scripts/amin-kb.
+export interface PotonganKb { id: string; bab: string; judul: string; isi: string; refs: string[]; madzhab: Madzhab }
 export interface EntriRujukan { kode: string; klaim: string; kutipan?: string; sumber: string }
 export interface Dalil { klaim: string; kutipan?: string; sumber: string }
-export interface Sumber { potongan: PotonganKb[]; dalil: Dalil[]; kodeDalil: string[] }
+export interface PotonganTerkirim extends PotonganKb { dalil: number[] }  // indeks dalil milik potongan ini (token di atribut)
+export interface Sumber { potongan: PotonganTerkirim[]; dalil: Dalil[]; kodeDalil: string[] }
 
-const TAG_MADZHAB_OVERLAY = ['HNB', 'HNF', 'MLK'] as const;
-const POLA_KODE_DALAM_TEKS = /\[(R\d{2}-\d+)\]/g;
+// Kode dengan atau tanpa kurung: potongan dari tabel memuat kode polos (R09-1), judul memuat [R09-1].
+const POLA_KODE_DALAM_TEKS = /\[?(R\d{2}-\d+)\]?/g;
 
-// [spec 6.1] potongan bertanda madzhab overlay di judulnya hanya dikirim bila madzhab kartu itu.
-export function bolehDikirim(potongan: PotonganKb, madzhab: Madzhab): boolean {
-  const tagJudul = TAG_MADZHAB_OVERLAY.filter(tag => potongan.judul.includes(`[${tag}]`));
-  return tagJudul.length === 0 || tagJudul.includes(madzhab as typeof TAG_MADZHAB_OVERLAY[number]);
-}
+// [spec 6.1] potongan overlay dikirim hanya untuk kartu madzhab itu; dasar ('SYF') untuk semua. Tarjih Hanbali tidak boleh tampil sebagai [SYF].
+export const bolehDikirim = (potongan: PotonganKb, madzhab: Madzhab): boolean => potongan.madzhab === 'SYF' || potongan.madzhab === madzhab;
 
 // `kandidat` sudah berurutan prioritas (irisan refs kartu dulu, lalu hasil cari_kb); `entri` = entri rujukan paket content.
+// Dalil dibangun dari `potongan.refs` (bukan hanya kode berkurung di isi) dan ditaruh di atribut potongan sebagai token.
 export function rakitSumber(kandidat: readonly PotonganKb[], entri: readonly EntriRujukan[], madzhab: Madzhab): Sumber {
   const entriMenurutKode = new Map(entri.map(e => [e.kode, e]));
-  const terpilih: PotonganKb[] = [];
+  const terpilih: PotonganTerkirim[] = [];
   const dalil: Dalil[] = [];
   const kodeDalil: string[] = [];
   const nomorDalil = new Map<string, number>();
-  let sisaToken = SUMBER_TOKEN_MAKS;
   const sudah = new Set<string>();
+  let sisaKarakter = SUMBER_TOKEN_MAKS * KARAKTER_PER_TOKEN;
+
+  const nomorUntuk = (kode: string): number | null => {
+    const entriKode = entriMenurutKode.get(kode);
+    if (!entriKode) return null;
+    if (!nomorDalil.has(kode)) {
+      nomorDalil.set(kode, dalil.length);
+      dalil.push({ klaim: entriKode.klaim, ...(entriKode.kutipan ? { kutipan: entriKode.kutipan } : {}), sumber: entriKode.sumber });
+      kodeDalil.push(kode);
+    }
+    return nomorDalil.get(kode)!;
+  };
 
   for (const potongan of kandidat) {
-    if (terpilih.length >= SUMBER_POTONGAN_MAKS || sisaToken <= 0) break;
+    if (terpilih.length >= SUMBER_POTONGAN_MAKS) break;
     if (sudah.has(potongan.id) || !bolehDikirim(potongan, madzhab)) continue;
+    // Potongan yang tak muat dilewati; hanya yang pertama boleh dipotong (di batas paragraf), supaya jawaban punya sumber.
+    const muat = potongan.isi.length <= sisaKarakter;
+    if (!muat && terpilih.length > 0) continue;
     sudah.add(potongan.id);
-    const isi = potongan.isi.slice(0, sisaToken * KARAKTER_PER_TOKEN)
-      // Kode rujukan diganti token supaya AI hanya bisa mengutip yang ada di entri; kode tanpa entri dibuang dari teks.
-      .replace(POLA_KODE_DALAM_TEKS, (_, kode: string) => {
-        const entriKode = entriMenurutKode.get(kode);
-        if (!entriKode) return '';
-        if (!nomorDalil.has(kode)) {
-          nomorDalil.set(kode, dalil.length);
-          dalil.push({ klaim: entriKode.klaim, ...(entriKode.kutipan ? { kutipan: entriKode.kutipan } : {}), sumber: entriKode.sumber });
-          kodeDalil.push(kode);
-        }
-        return `⟦${nomorDalil.get(kode)}⟧`;
-      });
-    sisaToken -= Math.ceil(isi.length / KARAKTER_PER_TOKEN);
-    terpilih.push({ ...potongan, isi });
+    const isiTerpotong = muat ? potongan.isi : potongBatasParagraf(potongan.isi, sisaKarakter);
+    const nomorPotongan = new Set<number>();
+    const kodeKeToken = (kode: string) => {
+      const n = nomorUntuk(kode);
+      if (n !== null) nomorPotongan.add(n);
+      return n;
+    };
+    // Kode rujukan diganti token supaya AI hanya bisa mengutip yang ada di entri; kode tanpa entri dibuang dari teks.
+    const isi = isiTerpotong.replace(POLA_KODE_DALAM_TEKS, (_, kode: string) => { const n = kodeKeToken(kode); return n === null ? '' : `⟦${n}⟧`; });
+    for (const kode of potongan.refs) kodeKeToken(kode);
+    sisaKarakter -= isi.length;
+    terpilih.push({ ...potongan, isi, dalil: [...nomorPotongan].sort((a, b) => a - b) });
   }
   return { potongan: terpilih, dalil, kodeDalil };
+}
+
+function potongBatasParagraf(isi: string, maks: number): string {
+  const kepala = isi.slice(0, maks);
+  const batas = Math.max(kepala.lastIndexOf('\n\n'), kepala.lastIndexOf('\n'));
+  return `${kepala.slice(0, batas > 0 ? batas : maks).trimEnd()}\n…`;
 }
 
 // ─── 5. Prompt ───────────────────────────────────────────────────────────────
@@ -249,7 +286,7 @@ export function rakitSumber(kandidat: readonly PotonganKb[], entri: readonly Ent
 export const INSTRUKSI_SISTEM = `Kamu AMIN, teman belajar waris Islam (faraidh) di aplikasi Platform Waris. Jawab dalam bahasa Indonesia sehari-hari, paling banyak ${KATA_JAWABAN_LUNAK} kata.
 Cakupanmu hanya tiga hal: (1) "waris": ilmu waris, dijawab hanya dari blok <sumber> yang dikirim; (2) "aplikasi": cara memakai aplikasi, dijawab hanya dari blok <panduan>; (3) "belajar": saran belajar. Selain itu isi cakupan "luar".
 Aturan:
-- Jawab HANYA dari sumber yang dikirim. Bila sumber tidak memuat jawabannya, katakan "belum ada di materi kami" dan jangan menebak.
+- Jawab HANYA dari sumber yang dikirim. Bila sumber tidak memuat jawabannya, katakan "${FRASA_TAK_ADA}" dan jangan menebak.
 - Kutip dasar lewat token ⟦n⟧ dari sumber, tulis di bidang "rujukan". Jangan menulis dalil, ayat, hadits, atau kode rujukan sendiri. Jawaban cakupan "waris" wajib punya minimal satu rujukan.
 - Jangan menghitung. Jangan menyebut nominal uang atau bilangan 1.000 ke atas. Pecahan hanya boleh yang tertulis di sumber, kartu, atau hasil kalkulator.
 - Pendapat madzhab selain Syafi'i (bila ada di sumber) harus disebut dengan nama madzhabnya; jangan pernah menyebutnya sebagai pendapat Syafi'i.
@@ -268,7 +305,7 @@ export const SKEMA_JAWABAN = {
   perluAhli: `null | ${PERLU_AHLI.map(i => `"${i}"`).join(' | ')}`,
 } as const;
 
-export interface PesanRiwayat { peran: 'pengguna' | 'amin'; teks: string }
+export type PesanRiwayat = { peran: 'pengguna'; teks: string } | { peran: 'amin'; jawaban: JawabanAmin };
 export interface MasukanPrompt {
   permintaan: PermintaanAmin;
   sumber: Sumber;
@@ -281,7 +318,11 @@ export interface PesanChat { role: 'system' | 'user' | 'assistant'; content: str
 
 export function susunPrompt(masukan: MasukanPrompt): { pesan: PesanChat[]; suhu: number } {
   const { permintaan, sumber, panduan = [], riwayat = [], hasilEngine } = masukan;
-  const blokSumber = sumber.potongan.map(p => `<potongan judul="${bersihkanAtribut(p.judul)}">\n${bersihkanData(p.isi, true)}\n</potongan>`).join('\n');
+  const blokSumber = sumber.potongan.map(p => {
+    const sekunder = p.madzhab === 'SYF' ? '' : ` sekunder="${p.madzhab}"`;
+    const dalilPotongan = p.dalil.length ? ` dalil="${p.dalil.map(n => `⟦${n}⟧`).join(' ')}"` : '';
+    return `<potongan judul="${bersihkanAtribut(p.judul)}"${sekunder}${dalilPotongan}>\n${bersihkanData(p.isi, true)}\n</potongan>`;
+  }).join('\n');
   const blokDalil = sumber.dalil.map((d, n) => `⟦${n}⟧ ${bersihkanData(d.klaim, true)}`).join('\n');
   const blokPanduan = panduan.map(p => `<fitur judul="${bersihkanAtribut(p.judul)}" tujuan="${p.tujuan ? `${p.tujuan.id}${p.tujuan.param ? `:${p.tujuan.param}` : ''}` : ''}">${bersihkanData(p.isi)}</fitur>`).join('\n');
   const blokEngine = hasilEngine
@@ -302,9 +343,10 @@ export function susunPrompt(masukan: MasukanPrompt): { pesan: PesanChat[]; suhu:
     `<pertanyaan>${bersihkanData(permintaan.pertanyaan)}</pertanyaan>`,
   ].filter(Boolean).join('\n');
 
-  const pesanRiwayat: PesanChat[] = riwayat.slice(-RIWAYAT_PESAN_MAKS).map(p => ({
-    role: p.peran === 'amin' ? 'assistant' : 'user', content: bersihkanData(p.teks),
-  }));
+  // Bentuk riwayat sama dengan bentuk masukan dan keluaran saat ini, supaya model tidak belajar format lain dari percakapan.
+  const pesanRiwayat: PesanChat[] = riwayat.slice(-RIWAYAT_PESAN_MAKS).map(p => p.peran === 'amin'
+    ? { role: 'assistant', content: JSON.stringify({ ...p.jawaban, rujukan: [] }) }
+    : { role: 'user', content: `<pertanyaan>${bersihkanData(p.teks)}</pertanyaan>` });
   return { pesan: [{ role: 'system', content: sistem }, ...pesanRiwayat, { role: 'user', content: pengguna }], suhu: SUHU_AI };
 }
 
@@ -349,6 +391,8 @@ const POLA_PECAHAN = /\d+\s*\/\s*\d+/g;
 const POLA_URL = /https?:\/\/|\bwww\./i;
 const POLA_TAG_HTML = /<\/?[a-z][^>]*>/i;
 const POLA_PAGAR_KODE = /```|~~~/;
+const POLA_KODE_RUJUKAN_BEBAS = /R\d{2}-\d+/;
+const POLA_HURUF_ARAB = /[\u0600-\u06FF]/;
 const POLA_RUPIAH = /\bRp\.?\s*\d|\b\d[\d.,]*\s*(rupiah|ribu|juta|miliar|milyar|triliun)\b/i;
 // Pola ribuan memakai angka pertama bukan nol supaya "0,125" tidak dianggap 125.
 const POLA_BILANGAN_BESAR = /\b[1-9]\d{0,2}(?:[.,]\d{3})+\b|\b\d{4,}\b/g;
@@ -378,7 +422,9 @@ export function periksaJawaban(mentah: unknown, konteks: KonteksPemeriksa): Hasi
 
   const rujukan = bacaToken(objek.rujukan, konteks.jumlahDalil);
   if (!rujukan) return { ok: false, alasan: 'rujukan memuat token yang tidak dikirim' };
-  if (cakupan === 'waris' && rujukan.length === 0) return { ok: false, alasan: 'jawaban waris tanpa rujukan' };
+  // "Belum ada di materi kami" tidak punya dasar untuk dikutip; begitu juga bila memang tidak ada dalil yang dikirim.
+  const sahTanpaRujukan = konteks.jumlahDalil === 0 || jawaban.toLowerCase().includes(FRASA_TAK_ADA);
+  if (cakupan === 'waris' && rujukan.length === 0 && !sahTanpaRujukan) return { ok: false, alasan: 'jawaban waris tanpa rujukan' };
   const tokenDiJawaban = [...jawaban.matchAll(/⟦(\d+)⟧/g)].map(c => Number(c[1]));
   if (tokenDiJawaban.some(n => n >= konteks.jumlahDalil)) return { ok: false, alasan: 'jawaban memuat token yang tidak dikirim' };
 
@@ -413,6 +459,8 @@ function periksaTeks(jawaban: string, pecahanSah: ReadonlySet<string>): string |
   if (POLA_URL.test(jawaban)) return 'jawaban memuat URL';
   if (POLA_PAGAR_KODE.test(jawaban)) return 'jawaban memuat blok kode';
   if (POLA_TAG_HTML.test(jawaban)) return 'jawaban memuat tag HTML';
+  if (POLA_KODE_RUJUKAN_BEBAS.test(jawaban)) return 'jawaban menulis kode rujukan sendiri';
+  if (POLA_HURUF_ARAB.test(jawaban)) return 'jawaban memuat huruf Arab (kutipan dalil hanya dari sumber)';
   if (POLA_RUPIAH.test(jawaban)) return 'jawaban memuat nominal rupiah';
   const tanpaToken = jawaban.replace(/⟦\d+⟧/g, '');
   if ((tanpaToken.match(POLA_BILANGAN_BESAR) ?? []).some(b => Number(b.replace(/[.,]/g, '')) >= NILAI_BILANGAN_NOMINAL_MIN)) {
@@ -487,4 +535,58 @@ export function tambahKotakAhli(perluAhliAi: PerluAhli | null, kondisi: { engine
 export function hitungBiaya(panggilan: readonly { masuk: number | null; keluar: number | null }[], tokenPerKoin = TOKEN_PER_KOIN): number {
   const total = panggilan.reduce((jumlah, p) => jumlah + (p.masuk ?? 0) + (p.keluar ?? 0), 0);
   return Math.max(1, Math.ceil(total / tokenPerKoin));
+}
+
+// ─── 9. Titik blocked KB (spec 8a: server mengisi 'lainnya') ─────────────────
+
+// KB 17.4 kosong sejak 2026-11-22; satu-satunya titik tak terjawab yang tercatat adalah K13-1 [HNF] harta murtaddah (18.3, ditutup
+// di luar lingkup). Tambahkan pola di sini bila 17.4 / 18.3 bertambah.
+const POLA_TITIK_BLOCKED: readonly RegExp[] = [/\b(murtad|murtaddah|keluar dari islam)\b/i];
+export const adalahTitikBlocked = (pertanyaan: string): boolean => POLA_TITIK_BLOCKED.some(p => p.test(pertanyaan));
+
+// ─── 10. Kemiripan dengan soal hitung (spec 11) ──────────────────────────────
+
+// RPC mirip_soal hanya mencakup soal_kuis; soal hitung dicocokkan di sini dengan teks tampil dari bundel konten.
+// Trigram seperti pg_trgm (Jaccard atas himpunan trigram kata), supaya satu ambang AMBANG_MIRIP_SOAL berlaku untuk keduanya.
+// ponytail: O(jumlah soal) per pertanyaan; cukup untuk ribuan soal, beri indeks bila bundel jauh lebih besar.
+const trigram = (teks: string): Set<string> => {
+  const hasil = new Set<string>();
+  for (const kata of teks.toLowerCase().match(/[\p{L}\p{N}]+/gu) ?? []) {
+    const bantalan = `  ${kata} `;
+    for (let i = 0; i + 3 <= bantalan.length; i++) hasil.add(bantalan.slice(i, i + 3));
+  }
+  return hasil;
+};
+export function kemiripanTeks(a: string, b: string): number {
+  const [ta, tb] = [trigram(a), trigram(b)];
+  if (ta.size === 0 || tb.size === 0) return 0;
+  let irisan = 0;
+  for (const t of ta) if (tb.has(t)) irisan++;
+  return irisan / (ta.size + tb.size - irisan);
+}
+export const kemiripanTerbesar = (teks: string, daftarSoal: readonly string[]): number =>
+  daftarSoal.reduce((maks, soal) => Math.max(maks, kemiripanTeks(teks, soal)), 0);
+
+// ─── 11. Penyedia AI (spec 5) ────────────────────────────────────────────────
+
+export interface Penyedia { url: string; kunci: string; model: string }
+const HOST_DILARANG = ['generativelanguage.googleapis.com'];   // Gemini tier gratis dilarang [spec 5]
+
+// `mentah` = isi secret AMIN_PENYEDIA: larik JSON [{ "url", "kunci", "model" }] berformat OpenAI chat completions (url = akar, tanpa /chat/completions).
+// Nilai diisi pemilik; fungsi ini hanya memeriksa bentuknya, dan tidak pernah menaruh kunci di pesan galat.
+export function bacaPenyedia(mentah: string | undefined): { ok: true; penyedia: Penyedia[] } | Galat {
+  let json: unknown;
+  try { json = JSON.parse(mentah ?? ''); } catch { return { ok: false, galat: 'AMIN_PENYEDIA bukan JSON.' }; }
+  if (!Array.isArray(json) || json.length === 0) return { ok: false, galat: 'AMIN_PENYEDIA harus larik berisi minimal satu penyedia.' };
+  const penyedia: Penyedia[] = [];
+  for (const [urut, butir] of json.entries()) {
+    if (!adalahObjek(butir) || typeof butir.url !== 'string' || typeof butir.kunci !== 'string' || !butir.kunci
+      || typeof butir.model !== 'string' || !butir.model) return { ok: false, galat: `Penyedia #${urut + 1} tidak lengkap (url, kunci, model).` };
+    let host: string;
+    try { const url = new URL(butir.url); if (url.protocol !== 'https:') throw new Error(); host = url.hostname.toLowerCase(); }
+    catch { return { ok: false, galat: `Penyedia #${urut + 1}: url harus https yang sah.` }; }
+    if (HOST_DILARANG.some(h => host === h || host.endsWith(`.${h}`))) return { ok: false, galat: `Penyedia #${urut + 1}: host ${host} dilarang (spec AMIN bagian 5).` };
+    penyedia.push({ url: butir.url.replace(/\/+$/, ''), kunci: butir.kunci, model: butir.model });
+  }
+  return { ok: true, penyedia };
 }

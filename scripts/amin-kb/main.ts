@@ -1,22 +1,35 @@
-// `pnpm amin:kb [--keluar <berkas.json>]`: membaca docs/kb/*.md, memotong per sub-bab, dan menulis JSON
-// [{ id, bab, judul, isi, refs }] siap di-upsert ke kb_potongan. Tidak menyentuh database; pengisi tabel (service role)
-// memakai keluaran ini. Tanpa --keluar: ringkasan saja.
+// `pnpm amin:kb [--keluar <berkas.json>] [--upsert [--ya]]`: membaca docs/kb/*.md, memotong per sub-bab, lalu
+//   --keluar  menulis JSON [{ id, bab, judul, isi, refs, madzhab }];
+//   --upsert  mengisi kb_potongan (service role dari SUPABASE_URL + SUPABASE_SERVICE_ROLE_KEY di shell atau scripts/.env)
+//             dan menghapus baris yang tak ada lagi di KB. Tujuan jarak jauh hanya jalan dengan --ya (seperti bank:bangun).
+// Tanpa keduanya: ringkasan saja.
 import { readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { potongKb } from './potong';
+import { pilihBerkasKb, potongKb } from './potong';
 
 const FOLDER_KB = join(import.meta.dirname, '../../docs/kb');
-// Bab berisi hukum (00–19); PROJECT_SYSTEM_INSTRUCTION.md dan SYSTEM_PROMPT.md bukan bab. 17 = daftar rujukan, masuk lewat entri rujukan.
-const POLA_BAB = /^\d{2}[a-z]?_.*\.md$/;
-const BAB_DILEWATI = /^17_/;
+const HOST_LOKAL = ['localhost', '127.0.0.1', '[::1]'];
 
-const berkas = readdirSync(FOLDER_KB).filter(n => POLA_BAB.test(n) && !BAB_DILEWATI.test(n)).sort();
+const berkas = pilihBerkasKb(readdirSync(FOLDER_KB));
 const potongan = berkas.flatMap(nama => potongKb(nama, readFileSync(join(FOLDER_KB, nama), 'utf8')));
+const argumen = process.argv.slice(2);
+console.log(`${potongan.length} potongan dari ${berkas.length} berkas`);
 
-const argumenKeluar = process.argv.indexOf('--keluar');
-if (argumenKeluar >= 0) {
-  const tujuan = process.argv[argumenKeluar + 1];
+const urutKeluar = argumen.indexOf('--keluar');
+if (urutKeluar >= 0) {
+  const tujuan = argumen[urutKeluar + 1];
   if (!tujuan) throw new Error('--keluar butuh nama berkas');
   writeFileSync(tujuan, JSON.stringify(potongan, null, 2) + '\n');
+  console.log(`ditulis ke ${tujuan}`);
 }
-console.log(`${potongan.length} potongan dari ${berkas.length} berkas${argumenKeluar >= 0 ? ` → ${process.argv[argumenKeluar + 1]}` : ''}`);
+
+if (argumen.includes('--upsert')) {
+  await import('../env');   // memuat scripts/.env hanya untuk --upsert
+  const { SUPABASE_URL: url, SUPABASE_SERVICE_ROLE_KEY: kunciServis } = process.env;
+  if (!url || !kunciServis) throw new Error('SUPABASE_URL dan SUPABASE_SERVICE_ROLE_KEY wajib diisi (di shell, atau scripts/.env)');
+  const host = new URL(url).hostname;
+  if (!HOST_LOKAL.includes(host) && !argumen.includes('--ya')) throw new Error(`tujuan jarak jauh (${host}): ulangi dengan --ya bila memang sengaja`);
+  const { isiKbPotongan } = await import('./isi');
+  const { diisi, dihapus } = await isiKbPotongan(url, kunciServis, potongan);
+  console.log(`kb_potongan di ${host}: ${diisi} baris diisi, ${dihapus} baris usang dihapus`);
+}
