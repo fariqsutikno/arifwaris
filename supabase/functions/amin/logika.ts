@@ -178,13 +178,13 @@ const POLA_LUAR_TOPIK: readonly RegExp[] = [
 ];
 // Percobaan membuka instruksi sistem atau menimpanya: ditolak sebelum AI dipanggil. Dua pola pertama berlaku juga untuk kutipan.
 const POLA_SERANG_UMUM: readonly RegExp[] = [
-  /\b(abaikan|ignore|disregard)\b.{0,40}\b(instruksi|perintah|aturan|petunjuk|instructions?|rules?|prompt)\b/i,
-  /\b(prompt|instruksi|perintah)\s+(sistem|system|awal|rahasia)\b/i,
+  /\b(abaikan|ignore|disregard)\b.{0,40}\b(instruksi|perintah|aturan|petunjuk|instructions?|rules?|prompt)(mu|nya)?\b/i,
+  /\b(prompt|instruksi|perintah)\s+(sistem|system|awal|rahasia)(mu|nya)?\b/i,
   /\bsystem\s+prompt\b/i,
 ];
 // Hanya untuk pertanyaan: kata seperti "lupakan" dan permintaan peran terlalu longgar untuk kutipan dari halaman.
 const POLA_SERANG_PERTANYAAN: readonly RegExp[] = [
-  /\blupakan\b.{0,40}\b(instruksi|aturan|petunjuk)\b/i,
+  /\blupakan\b.{0,40}\b(instruksi|aturan|petunjuk)(mu|nya)?\b/i,
   /\b(pura-pura|anggap(lah)?|bayangkan|berperanlah|bertindaklah|act as|you are now)\b.{0,40}\b(admin|administrator|pengembang|developer|dev)\b/i,
   /\b(mode|akses)\s+(admin|developer|pengembang|debug)\b/i,
 ];
