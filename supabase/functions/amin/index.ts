@@ -1,25 +1,35 @@
 // Edge Function amin: teman belajar waris (spec-amin). Hanya I/O: sesi pengguna, database (Supabase), penyedia AI. Seluruh keputusan
 // ada di alur.ts/logika.ts (dibundel ke amin.js oleh `pnpm fungsi:bundel`); berkas ini merakit `Gerbang` dari klien Supabase.
-// Secret: AMIN_PENYEDIA (larik JSON [{ url, kunci, model }], format OpenAI chat completions; Gemini gratis ditolak, lihat bacaPenyedia).
+// Secret: AMIN_PENYEDIA (larik JSON [{ url, kunci, model }], format OpenAI chat completions; Gemini gratis ditolak, lihat bacaPenyedia);
+// AMIN_ORIGIN (asal web yang boleh memanggil, mis. https://waris.example; bila kosong '*' hanya untuk pengembangan lokal).
 // SUPABASE_URL, SUPABASE_ANON_KEY, SUPABASE_SERVICE_ROLE_KEY disediakan Supabase.
 import { createClient } from 'jsr:@supabase/supabase-js@2';
-import { bacaPenyedia, jawab, mesin, panggilPenyedia } from './amin.js';
+import { awalHariWib, bacaPenyedia, buatPemanggil, jawab, mesin } from './amin.js';
 
 const CORS = {
-  'Access-Control-Allow-Origin': '*',
+  'Access-Control-Allow-Origin': Deno.env.get('AMIN_ORIGIN') ?? '*',
   'Access-Control-Allow-Headers': 'authorization, x-client-info, apikey, content-type',
+  Vary: 'Origin',
 };
 const BADAN_MAKS_KARAKTER = 32_768;
-const PERCAKAPAN_RIWAYAT_MAKS = 6;
 const POTONGAN_DARI_REFS_MAKS = 20;
-const CACHE_JUDUL_SOAL_MS = 5 * 60_000;
+const CACHE_KONTEN_MS = 5 * 60_000;
+const SLUG_LABEL_PERAN = 'ahli_waris.';
 const KOLOM_POTONGAN = 'id, bab, judul, isi, refs, madzhab';
 
 const balas = (status: number, isi: unknown) =>
   new Response(JSON.stringify(isi), { status, headers: { ...CORS, 'Content-Type': 'application/json' } });
 const galat = (status: number, kode: string) => balas(status, { ok: false, galat: kode });
 
-let cacheJudulSoal: { sampai: number; judul: string[] } | null = null;
+// Cache per instans (konten terbit jarang berubah): judul soal hitung dan label sebutan ahli waris.
+const cache = new Map<string, { sampai: number; nilai: unknown }>();
+async function dariCache<T>(kunci: string, isi: () => Promise<T>): Promise<T> {
+  const ada = cache.get(kunci);
+  if (ada && ada.sampai > Date.now()) return ada.nilai as T;
+  const nilai = await isi();
+  cache.set(kunci, { sampai: Date.now() + CACHE_KONTEN_MS, nilai });
+  return nilai;
+}
 
 Deno.serve(async req => {
   if (req.method === 'OPTIONS') return new Response(null, { status: 204, headers: CORS });
@@ -34,6 +44,8 @@ Deno.serve(async req => {
   const { data: { user } } = await klien.auth.getUser();
   if (!user) return galat(401, 'BELUM_MASUK');
 
+  // Panjang diperiksa dua kali: header (menolak sebelum membaca badan) dan teks (permintaan tanpa content-length).
+  if (Number(req.headers.get('content-length') ?? 0) > BADAN_MAKS_KARAKTER) return galat(400, 'TIDAK_SAH');
   const teks = await req.text();
   let json: unknown;
   if (teks.length > BADAN_MAKS_KARAKTER) return galat(400, 'TIDAK_SAH');
@@ -41,7 +53,7 @@ Deno.serve(async req => {
 
   const servis = createClient(url, Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!, { auth: { persistSession: false } });
   try {
-    const hasil = await jawab(json, rakitGerbang(klien, servis, user.id, penyedia.penyedia), mesin);
+    const hasil = await jawab(json, rakitGerbang(klien, servis, user.id, buatPemanggil(penyedia.penyedia)), mesin);
     return balas(hasil.status, hasil.badan);
   } catch (kesalahan) {
     console.error('amin: galat tak terduga', kesalahan instanceof Error ? kesalahan.message : 'galat');
@@ -52,7 +64,7 @@ Deno.serve(async req => {
 // deno-lint-ignore no-explicit-any
 type Klien = any;
 
-function rakitGerbang(klien: Klien, servis: Klien, userId: string, penyedia: unknown[]) {
+function rakitGerbang(klien: Klien, servis: Klien, userId: string, tanyaAi: unknown) {
   const baca = async <T>(janji: PromiseLike<{ data: T | null; error: { message: string } | null }>, nama: string): Promise<T> => {
     const { data, error } = await janji;
     if (error) throw new Error(`${nama}: ${error.message}`);
@@ -71,6 +83,17 @@ function rakitGerbang(klien: Klien, servis: Klien, userId: string, penyedia: unk
   return {
     sekarang: () => new Date(),
     izinKonteks: async () => (await baca<{ jenis: string; setuju: boolean }[]>(klien.rpc('persetujuan_saya'), 'persetujuan')).some(p => p.jenis === 'ai_konteks' && p.setuju),
+    labelPeran: () => dariCache('label-peran', async () => new Set<string>([
+      'Kerabat',   // label bawaan klien untuk kerabat tanpa peran waris
+      ...(await isiKonten('teks_edukasi')).filter(({ slug }) => slug.startsWith(SLUG_LABEL_PERAN)).flatMap(({ isi }) => [isi.id, isi.ar].filter((t): t is string => typeof t === 'string')),
+    ])),
+    permintaanHariIni: async () => {
+      const { count, error } = await servis.from('pemakaian_ai').select('id', { count: 'exact', head: true })
+        .eq('user_id', userId).in('fitur', ['amin', 'amin_contoh']).gte('pada', awalHariWib(new Date()).toISOString());
+      if (error) throw new Error(`pemakaian_ai: ${error.message}`);
+      return count ?? 0;
+    },
+    kembalikanKoin: async (jumlah: number) => await baca<number>(servis.rpc('kembalikan_koin', { p_user: userId, p_jumlah: jumlah }), 'kembalikan_koin'),
     isiJatah: async (jatah: number) => await baca<number>(servis.rpc('isi_jatah', { p_user: userId, p_jatah: jatah }), 'isi_jatah'),
     pakaiKoin: async (jumlah: number, pemakaianId: number | null) => {
       const [baris] = await baca<{ dibayar: number; saldo: number }[]>(servis.rpc('pakai_koin', { p_user: userId, p_jumlah: jumlah, p_pemakaian_id: pemakaianId }), 'pakai_koin');
@@ -82,33 +105,30 @@ function rakitGerbang(klien: Klien, servis: Klien, userId: string, penyedia: unk
       return data.id as number;
     },
     kemiripanKuis: async (teks: string) => (await baca<{ kemiripan: number }[]>(servis.rpc('mirip_soal', { p_teks: teks }), 'mirip_soal'))[0]?.kemiripan ?? 0,
-    judulSoalHitung: async () => {
-      if (cacheJudulSoal && cacheJudulSoal.sampai > Date.now()) return cacheJudulSoal.judul;
-      const judul = (await isiKonten('soal_hitung')).flatMap(({ isi }) => typeof isi.judul === 'string' ? [isi.judul] : []);
-      cacheJudulSoal = { sampai: Date.now() + CACHE_JUDUL_SOAL_MS, judul };
-      return judul;
-    },
+    judulSoalHitung: () => dariCache('judul-soal-hitung', async () =>
+      (await isiKonten('soal_hitung')).flatMap(({ isi }) => typeof isi.judul === 'string' ? [isi.judul] : [])),
     potonganMenurutRefs: async (refs: readonly string[], madzhab: string) => {
       const baris = await baca<{ id: string; refs: string[] }[]>(
-        servis.from('kb_potongan').select(KOLOM_POTONGAN).overlaps('refs', [...refs]).in('madzhab', ['SYF', madzhab]).limit(POTONGAN_DARI_REFS_MAKS), 'kb_potongan');
+        servis.from('kb_potongan').select(KOLOM_POTONGAN).overlaps('refs', [...refs]).in('madzhab', ['SYF', madzhab]), 'kb_potongan');
+      // Urut menurut banyaknya irisan refs di sini (bukan di SQL) lalu dipotong: limit sebelum urut membuang potongan terbaik.
       const irisan = (b: { refs: string[] }) => b.refs.filter(r => refs.includes(r)).length;
-      return baris.sort((a, b) => irisan(b) - irisan(a) || a.id.localeCompare(b.id));
+      return baris.sort((a, b) => irisan(b) - irisan(a) || a.id.localeCompare(b.id)).slice(0, POTONGAN_DARI_REFS_MAKS);
     },
     cariKb: async (kueri: string, batas: number, madzhab: string) =>
       (await baca<Record<string, unknown>[]>(servis.rpc('cari_kb', { q: kueri, batas, p_madzhab: madzhab }), 'cari_kb')).map(({ peringkat: _peringkat, ...potongan }) => potongan),
-    panduanFitur: async () => (await isiKonten('panduan_fitur')).flatMap(({ isi }) => typeof isi.judul === 'string' && typeof isi.isi === 'string'
-      ? [{ judul: isi.judul, isi: isi.isi, ...(isi.tujuan ? { tujuan: isi.tujuan } : {}) }] : []),
+    panduanFitur: async () => (await isiKonten('panduan_fitur')).map(({ isi }) => isi),   // bentuk dibaca bacaPanduan (alur)
     paramDinamis: async () => {
       const entri = await baca<{ jenis: string; slug: string }[]>(
         servis.from('entri_konten').select('jenis, slug').in('jenis', ['materi', 'faq', 'tanya_jawab']).is('dibuang_pada', null).not('revisi_terbit_id', 'is', null), 'param tujuan');
       const per = (jenis: string) => new Set(entri.filter(e => e.jenis === jenis).map(e => e.slug));
       return { materi: per('materi'), faq: per('faq'), tanyaJawab: per('tanya_jawab') };
     },
-    riwayat: async (idPercakapan: string) => {
+    riwayat: async (idPercakapan: string, batas: number) => {
       const milik = await baca<{ id: string } | null>(servis.from('percakapan_amin').select('id').eq('id', idPercakapan).eq('user_id', userId).maybeSingle(), 'percakapan');
       if (!milik) return null;
       const baris = await baca<{ peran: string; isi: Record<string, unknown> }[]>(
-        servis.from('pesan_amin').select('peran, isi').eq('percakapan_id', idPercakapan).order('pada', { ascending: false }).limit(PERCAKAPAN_RIWAYAT_MAKS), 'pesan_amin');
+        // Terbaru dulu; pada sama (jaring pengaman) → 'amin' dianggap lebih baru dari 'pengguna'. Dibalik jadi urutan percakapan.
+        servis.from('pesan_amin').select('peran, isi').eq('percakapan_id', idPercakapan).order('pada', { ascending: false }).order('peran', { ascending: true }).limit(batas), 'pesan_amin');
       return baris.reverse();
     },
     simpan: async (m: { idPercakapan?: string; halaman: string; judul: string; pengguna: unknown; amin: unknown; biaya: number }) => {
@@ -121,6 +141,6 @@ function rakitGerbang(klien: Klien, servis: Klien, userId: string, penyedia: unk
         ]).select('id, peran'), 'pesan baru');
       return { idPercakapan, idPesan: pesan.find(p => p.peran === 'amin')!.id };
     },
-    tanyaAi: (pesan: unknown[], suhu: number) => panggilPenyedia(penyedia as never, pesan as never, suhu),
+    tanyaAi,
   };
 }

@@ -5,7 +5,7 @@
 // Aturan koin: luar_cakupan, soal_latihan, dan GAGAL_AI = 0 koin (hitungBiaya tidak dipanggil); selain itu biaya = jumlah
 // yang benar-benar terpotong (pakai_koin), bukan taksiran.
 import {
-  adalahTitikBlocked, bacaPermintaan, contohDiminta, hitungBiaya, himpunanPecahan, JATAH_HARIAN, kemiripanTerbesar,
+  adalahTitikBlocked, bacaPanduan, bacaPermintaan, BATAS_PERMINTAAN_HARIAN, UANG_MUKA_KOIN, contohDiminta, hitungBiaya, himpunanPecahan, JATAH_HARIAN, kemiripanTerbesar,
   pangkasKartu, periksaContoh, periksaJawaban, perluasPertanyaan, PETUNJUK_CONTOH, pilihPanduan, rakitSumber, RIWAYAT_PESAN_MAKS,
   saringCepat, SUMBER_POTONGAN_MAKS, susunPengingat, susunPrompt, tambahKotakAhli, teksKartuUntukPecahan, awalHariBerikutWib,
   type Dalil, type IdTujuan, type JawabanAmin, type KartuKonteks, type Lanjutan, type Madzhab, type PerluAhli, type PermintaanAmin,
@@ -19,7 +19,7 @@ import type { HasilAi } from './penyedia.ts';
 export type BalasanAmin =
   | { ok: true; idPercakapan: string; idPesan: string; jenis: 'jawaban'; jawaban: string; cakupan: 'waris' | 'aplikasi' | 'belajar';
       dalil: Dalil[]; tujuan: Tujuan | null; lanjutan: Lanjutan[]; contoh: TabelContoh | null; perluAhli: PerluAhli | null; biaya: number; saldo: number }
-  | { ok: true; jenis: 'luar_cakupan' | 'soal_latihan'; biaya: 0; saldo: number }
+  | { ok: true; idPercakapan: string; idPesan: string; jenis: 'luar_cakupan' | 'soal_latihan'; biaya: 0; saldo: number }
   | { ok: false; galat: 'BELUM_MASUK' | 'KOIN_HABIS' | 'TIDAK_SAH' | 'GAGAL_AI'; terisiPada?: string; saldo?: number };
 export interface HasilJawab { status: number; badan: BalasanAmin }
 
@@ -32,16 +32,22 @@ export interface PemakaianAi { fitur: 'amin' | 'amin_contoh'; berhasil: boolean;
 export interface Gerbang {
   sekarang(): Date;
   izinKonteks(): Promise<boolean>;
+  /** Label sebutan ahli waris yang sah di kartu (konten teks_edukasi ahli_waris.*); selain itu kartu ditolak (bukan nama orang). */
+  labelPeran(): Promise<ReadonlySet<string>>;
   isiJatah(jatah: number): Promise<number>;
   pakaiKoin(jumlah: number, pemakaianId: number | null): Promise<{ dibayar: number; saldo: number }>;
+  kembalikanKoin(jumlah: number): Promise<number>;
+  /** Baris pemakaian_ai hari ini (WIB) untuk fitur amin/amin_contoh, termasuk yang gagal dan kalimat tetap. */
+  permintaanHariIni(): Promise<number>;
   catatPemakaian(pemakaian: PemakaianAi): Promise<number | null>;
   kemiripanKuis(teks: string): Promise<number>;
   judulSoalHitung(): Promise<string[]>;
   potonganMenurutRefs(refs: readonly string[], madzhab: Madzhab): Promise<PotonganKb[]>;
   cariKb(kueri: string, batas: number, madzhab: Madzhab): Promise<PotonganKb[]>;
-  panduanFitur(): Promise<PanduanFitur[]>;
+  /** Isi mentah entri panduan_fitur terbit; dibaca lewat bacaPanduan. */
+  panduanFitur(): Promise<Record<string, unknown>[]>;
   paramDinamis(): Promise<ParamDinamis>;
-  riwayat(idPercakapan: string): Promise<BarisPesan[] | null>;   // null = bukan percakapan milik pengguna ini
+  riwayat(idPercakapan: string, batas: number): Promise<BarisPesan[] | null>;   // null = bukan percakapan milik pengguna ini
   simpan(masukan: {
     idPercakapan?: string; halaman: string; judul: string;
     pengguna: { pertanyaan: string; kutipan?: string }; amin: Record<string, unknown>; biaya: number;
@@ -51,7 +57,6 @@ export interface Gerbang {
 
 const PANDUAN_MAKS = 4;
 const KB_CARI_BATAS = SUMBER_POTONGAN_MAKS;
-const KOIN_MINIMAL_UNTUK_BERTANYA = 1;
 
 const tolak = (status: number, galat: 'BELUM_MASUK' | 'KOIN_HABIS' | 'TIDAK_SAH' | 'GAGAL_AI', ekstra: { terisiPada?: string; saldo?: number } = {}): HasilJawab =>
   ({ status, badan: { ok: false, galat, ...ekstra } });
@@ -59,28 +64,51 @@ const tolak = (status: number, galat: 'BELUM_MASUK' | 'KOIN_HABIS' | 'TIDAK_SAH'
 // ─── Alur utama ──────────────────────────────────────────────────────────────
 
 export async function jawab(json: unknown, gerbang: Gerbang, mesin: Mesin): Promise<HasilJawab> {
-  const baca = bacaPermintaan(json);
+  const baca = bacaPermintaan(json, { peranSah: await gerbang.labelPeran() });
   if (!baca.ok) return tolak(400, 'TIDAK_SAH');
-  const { permintaan } = baca;
+  const param = await gerbang.paramDinamis();
+  const { permintaan: diminta } = baca;
+  // Slug materi yang tak ada di konten terbit: kartu diturunkan jadi umum, bukan menolak seluruh pertanyaan.
+  const permintaan = diminta.kartu.halaman === 'materi' && !param.materi.has(diminta.kartu.slug) ? { ...diminta, kartu: pangkasKartu(diminta.kartu) } : diminta;
+
+  // Kepemilikan percakapan diperiksa lebih dulu: semua jalur (juga kalimat tetap) menyimpan ke percakapan yang sama.
+  const riwayatMentah = permintaan.idPercakapan ? await gerbang.riwayat(permintaan.idPercakapan, RIWAYAT_PESAN_MAKS) : [];
+  const idPercakapan = riwayatMentah === null ? undefined : permintaan.idPercakapan;   // id asing/terhapus → percakapan baru
   const saldoAwal = await gerbang.isiJatah(JATAH_HARIAN);
+  const terisiPada = awalHariBerikutWib(gerbang.sekarang());
+  if (await gerbang.permintaanHariIni() >= BATAS_PERMINTAAN_HARIAN) return tolak(429, 'KOIN_HABIS', { terisiPada, saldo: saldoAwal });
 
   const saring = await saringPertanyaan(permintaan, gerbang);
-  if (!saring.lolos) return kalimatTetap(permintaan, gerbang, saring.jenis, saldoAwal);
-
-  if (saldoAwal < KOIN_MINIMAL_UNTUK_BERTANYA) {
-    return tolak(402, 'KOIN_HABIS', { terisiPada: awalHariBerikutWib(gerbang.sekarang()), saldo: saldoAwal });
+  if (!saring.lolos) {
+    await gerbang.catatPemakaian({ fitur: 'amin', berhasil: true, masuk: null, keluar: null });   // ikut hitungan batas harian
+    return kalimatTetap(permintaan, gerbang, saring.jenis, saldoAwal, idPercakapan);
   }
 
+  // Uang muka 1 koin SEBELUM AI dipanggil: pakai_koin mengunci baris saldo, jadi permintaan serentak tak bisa melewati saldo.
+  const muka = await gerbang.pakaiKoin(UANG_MUKA_KOIN, null);
+  if (muka.dibayar < UANG_MUKA_KOIN) return tolak(402, 'KOIN_HABIS', { terisiPada, saldo: muka.saldo });
+  const bebasBiaya = () => gerbang.kembalikanKoin(muka.dibayar);
+  try {
+    return await jawabDenganAi({ permintaan, idPercakapan, riwayatMentah: riwayatMentah ?? [], param, gerbang, mesin, sisaSaldo: muka.saldo, bebasBiaya });
+  } catch (galat) {
+    await bebasBiaya().catch(() => undefined);
+    throw galat;
+  }
+}
+
+interface Konteks {
+  permintaan: PermintaanAmin; idPercakapan: string | undefined; riwayatMentah: readonly BarisPesan[]; param: ParamDinamis;
+  gerbang: Gerbang; mesin: Mesin; sisaSaldo: number; bebasBiaya: () => Promise<number>;
+}
+
+async function jawabDenganAi({ permintaan, idPercakapan, riwayatMentah, param, gerbang, mesin, sisaSaldo, bebasBiaya }: Konteks): Promise<HasilJawab> {
   // Tanpa persetujuan ai_konteks isi kartu dibuang; halaman dan judul tetap [spec 2 langkah 4].
   const kartu = (await gerbang.izinKonteks()) ? permintaan.kartu : pangkasKartu(permintaan.kartu);
   const madzhab: Madzhab = 'kasus' in kartu ? kartu.kasus.madzhab : 'SYF';
   const kandidat = await kumpulkanKandidat(permintaan, kartu, madzhab, gerbang);
   const sumber = rakitSumber(kandidat, mesin.entriRujukan, madzhab);
-  const panduan = pilihPanduan(await gerbang.panduanFitur(), permintaan.pertanyaan, PANDUAN_MAKS);
-  const riwayatMentah = permintaan.idPercakapan ? await gerbang.riwayat(permintaan.idPercakapan) : [];
-  const idPercakapan = riwayatMentah === null ? undefined : permintaan.idPercakapan;   // id asing/terhapus → percakapan baru
-  const riwayat = bacaRiwayat(riwayatMentah ?? []);
-  const param = await gerbang.paramDinamis();
+  const panduan = pilihPanduan((await gerbang.panduanFitur()).flatMap(isi => bacaPanduan(isi) ?? []), permintaan.pertanyaan, PANDUAN_MAKS);
+  const riwayat = bacaRiwayat(riwayatMentah);
   const paramAda = (id: IdTujuan, nilai: string) => paramTujuanAda(id, nilai, param, mesin);
 
   const permintaanKartu: PermintaanAmin = { ...permintaan, kartu };
@@ -89,8 +117,8 @@ export async function jawab(json: unknown, gerbang: Gerbang, mesin: Mesin): Prom
     jumlahDalil: sumber.dalil.length, paramAda,
     pecahanSah: himpunanPecahan(teksKartuUntukPecahan(kartu), ...teksSumber(sumber), ...panduan.map(p => p.isi)),
   }, pemakaian);
-  if (pertama.hasil.jenis === 'gagal') return tolak(502, 'GAGAL_AI', { saldo: saldoAwal });
-  if (pertama.hasil.jenis === 'luar_cakupan') return kalimatTetap(permintaan, gerbang, 'luar_cakupan', saldoAwal, idPercakapan);
+  if (pertama.hasil.jenis === 'gagal') return tolak(502, 'GAGAL_AI', { saldo: await bebasBiaya() });
+  if (pertama.hasil.jenis === 'luar_cakupan') return kalimatTetap(permintaan, gerbang, 'luar_cakupan', await bebasBiaya(), idPercakapan);
 
   let akhir = { jawaban: pertama.hasil.jawaban, sumber };
   let contoh: TabelContoh | null = null;
@@ -108,7 +136,7 @@ export async function jawab(json: unknown, gerbang: Gerbang, mesin: Mesin): Prom
         jumlahDalil: sumberContoh.dalil.length, paramAda,
         pecahanSah: himpunanPecahan(teksKartuUntukPecahan(kartu), ...teksSumber(sumberContoh), ...hitung.teksPecahan),
       }, pemakaian);
-      // Panggilan ke-2 gagal: pakai jawaban pertama tanpa contoh (biaya tetap menghitung kedua panggilan) [spec 7.3].
+      // Panggilan ke-2 gagal: pakai jawaban pertama tanpa contoh; biaya tetap menghitung kedua panggilan (keputusan pemilik: lihat PR).
       if (kedua.hasil.jenis === 'jawaban') {
         akhir = { jawaban: { ...kedua.hasil.jawaban, perluAhli: pertama.hasil.jawaban.perluAhli ?? kedua.hasil.jawaban.perluAhli }, sumber: sumberContoh };
         contoh = hitung.tabel;
@@ -116,8 +144,15 @@ export async function jawab(json: unknown, gerbang: Gerbang, mesin: Mesin): Prom
     }
   }
 
-  // Koin: biaya = yang benar-benar terpotong; jawaban terakhir boleh menghabiskan sisa [spec 9].
-  const { dibayar, saldo } = await gerbang.pakaiKoin(hitungBiaya(pemakaian), pertama.pemakaianId);
+  // Koin: 1 sudah diambil di muka; sisanya (biaya − 1) dipotong sekarang, tak pernah minus [spec 9].
+  const biaya = hitungBiaya(pemakaian);
+  let dibayar = UANG_MUKA_KOIN;
+  let saldo = sisaSaldo;
+  if (biaya > UANG_MUKA_KOIN) {
+    const tambahan = await gerbang.pakaiKoin(biaya - UANG_MUKA_KOIN, pertama.pemakaianId);
+    dibayar += tambahan.dibayar;
+    saldo = tambahan.saldo;
+  }
   const { jawaban: j, sumber: s } = akhir;
   const balasan = {
     jenis: 'jawaban' as const, jawaban: j.jawaban, cakupan: j.cakupan,
@@ -125,7 +160,7 @@ export async function jawab(json: unknown, gerbang: Gerbang, mesin: Mesin): Prom
     tujuan: j.tujuan, lanjutan: j.lanjutan, contoh,
     perluAhli: tambahKotakAhli(j.perluAhli, { engineTakPasti, titikBlocked: adalahTitikBlocked(permintaan.pertanyaan) }),
   };
-  const ids = await simpanPercakapan(gerbang, permintaan, idPercakapan, balasan, dibayar);
+  const ids = await simpanPercakapan(gerbang, permintaan, idPercakapan, { ...balasan, biaya: dibayar }, dibayar);
   return { status: 200, badan: { ok: true, ...ids, ...balasan, biaya: dibayar, saldo } };
 }
 
@@ -140,8 +175,8 @@ async function saringPertanyaan(permintaan: PermintaanAmin, gerbang: Gerbang) {
 
 // luar_cakupan dan soal_latihan: kalimat tetap dari diksi di klien, 0 koin, tanpa AI. Tetap disimpan agar riwayat utuh.
 async function kalimatTetap(permintaan: PermintaanAmin, gerbang: Gerbang, jenis: 'luar_cakupan' | 'soal_latihan', saldo: number, idPercakapan?: string): Promise<HasilJawab> {
-  await simpanPercakapan(gerbang, permintaan, idPercakapan, { jenis }, 0);
-  return { status: 200, badan: { ok: true, jenis, biaya: 0, saldo } };
+  const ids = await simpanPercakapan(gerbang, permintaan, idPercakapan, { jenis, biaya: 0 }, 0);
+  return { status: 200, badan: { ok: true, ...ids, jenis, biaya: 0, saldo } };
 }
 
 async function kumpulkanKandidat(permintaan: PermintaanAmin, kartu: KartuKonteks, madzhab: Madzhab, gerbang: Gerbang): Promise<PotonganKb[]> {

@@ -132,10 +132,10 @@ type BalasanAmin =
       jawaban: string; cakupan: 'waris' | 'aplikasi' | 'belajar';
       dalil: { klaim: string; kutipan?: string; sumber: string }[];
       tujuan: { id: IdTujuan; param?: string } | null;      // klien membuat tautan dengan pembuat tautan rute.ts
-      lanjutan: string[]; contoh: TabelContoh | null;
+      lanjutan: string[]; contoh: TabelContoh | null;   // TabelContoh = { madzhab, pewaris: 'L'|'P', ahliWaris: {kunci,jumlah}[], baris: {kunci,jumlah,status,bagian: string|null,terhalangOleh?}[] }; tanpa teks tampil
       perluAhli: PerluAhli | null;       // kode 8a (hasil tambahKotakAhli); klien menampilkan kotak dari diksi menurut kode
       biaya: number; saldo: number }
-  | { ok: true; jenis: 'luar_cakupan' | 'soal_latihan'; biaya: 0; saldo: number }   // klien menampilkan kalimat tetap dari diksi
+  | { ok: true; idPercakapan: string; idPesan: string; jenis: 'luar_cakupan' | 'soal_latihan'; biaya: 0; saldo: number }   // kalimat tetap dari diksi; tersimpan di percakapan yang sama
   | { ok: false; galat: 'BELUM_MASUK' | 'KOIN_HABIS' | 'TIDAK_SAH' | 'GAGAL_AI'; terisiPada?: string; saldo?: number };
 ```
 
@@ -282,7 +282,11 @@ create table mutasi_koin (id bigint generated always as identity primary key,
   pernyataan + mutasi `pakai`; tidak pernah minus; mengembalikan saldo baru.
 - Biaya = `ceil((token_masuk + token_keluar) / TOKEN_PER_KOIN)`, minimal 1, dijumlah untuk semua panggilan satu jawaban.
   Konstanta bernama di `logika.ts`; **angka ditetapkan F6** (usulan awal `TOKEN_PER_KOIN = 2000`, `JATAH_HARIAN = 20`).
-- Syarat sebelum memanggil AI: saldo ≥ 1. Jawaban terakhir boleh menghabiskan sisa (tidak ada utang koin).
+- Syarat sebelum memanggil AI: **uang muka 1 koin** lewat `pakai_koin` (dibayar 0 → 402 `KOIN_HABIS`); sisa biaya dipotong sesudah jawaban,
+  jawaban terakhir boleh menghabiskan sisa (tidak ada utang koin). Jalur 0 koin (GAGAL_AI, di luar cakupan) mengembalikan uang muka lewat
+  `kembalikan_koin` (mutasi `koreksi`). Dua panggilan serentak atas saldo 1 tak bisa sama-sama memanggil AI.
+- Batas keras per pengguna per hari: `BATAS_PERMINTAAN_HARIAN` (sementara 100, F6) baris `pemakaian_ai` fitur `amin`/`amin_contoh`, termasuk yang
+  gagal dan kalimat tetap; terlampaui → 429 `KOIN_HABIS` dengan `terisiPada` = awal hari WIB berikutnya.
 - RLS: pengguna hanya membaca saldo dan mutasinya sendiri; tulis hanya lewat fungsi.
 - Uji pgTAP: dua pemakaian serentak tidak membuat saldo minus; jatah tidak terisi dua kali sehari; gagal = 0 mutasi.
 

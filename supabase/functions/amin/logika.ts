@@ -26,6 +26,9 @@ export const CONTOH_ORANG_MAKS = 15;            // [spec 7]
 // Sementara sampai F6 (spec 9, 14): angka final ditetapkan pemilik setelah hitung-hitungan penyedia.
 export const TOKEN_PER_KOIN = 2000;
 export const JATAH_HARIAN = 20;
+export const UANG_MUKA_KOIN = 1;                // dipotong sebelum AI dipanggil; dikembalikan bila jawaban 0 koin
+// Sementara (F6): batas keras permintaan AMIN per pengguna per hari, dihitung dari pemakaian_ai (termasuk yang gagal dan kalimat tetap).
+export const BATAS_PERMINTAAN_HARIAN = 100;
 
 const KARTU_JUDUL_MAKS = 200;
 const KARTU_AHLI_MAKS = 30;
@@ -34,7 +37,10 @@ const KARTU_TEKS_PENDEK_MAKS = 100;
 // Kartu kasus memakai judul tetap: judul bebas bisa memuat nama kasus yang diketik pengguna (spec 3.2: tanpa nama orang).
 const JUDUL_KARTU_KASUS = { hasil: 'Hasil perhitungan', contoh: 'Contoh kasus', dibagikan: 'Kasus dibagikan' } as const;
 // `bagian` berasal dari engine: pecahan atau "sisa"; teks bebas ditolak supaya nama tidak menyelundup lewat sini.
-const POLA_BAGIAN_KARTU = /^(?:[\d\s/+.,]+|sisa)$/i;
+const POLA_BAGIAN_KARTU = /^(?:[\d\s/+.,]|sisa)+$/i;   // "1/8", "sisa", dan "1/8 + sisa"
+// Slug/id/rute dari URL klien: pola sempit supaya teks bebas (nama, perintah) tidak menyelundup lewat kartu. Judul/bagian: tanpa karakter kontrol.
+const POLA_PENGENAL = /^[A-Za-z0-9][A-Za-z0-9_.:-]*$/;
+const POLA_KONTROL = /[\u0000-\u001f\u007f]/;
 export const FRASA_TAK_ADA = 'belum ada di materi kami';
 
 export const MADZHAB = ['SYF', 'HNB', 'HNF', 'MLK'] as const;
@@ -80,7 +86,8 @@ const POLA_KODE_RUJUKAN = /^R\d{2}-\d+$/;
 
 const adalahObjek = (nilai: unknown): nilai is Record<string, unknown> =>
   typeof nilai === 'object' && nilai !== null && !Array.isArray(nilai);
-const teksPendek = (nilai: unknown, maks: number): nilai is string => typeof nilai === 'string' && nilai.length <= maks;
+const teksPendek = (nilai: unknown, maks: number): nilai is string => typeof nilai === 'string' && nilai.length <= maks && !POLA_KONTROL.test(nilai);
+const pengenal = (nilai: unknown): nilai is string => teksPendek(nilai, KARTU_TEKS_PENDEK_MAKS) && POLA_PENGENAL.test(nilai);
 const bulatTakNegatif = (nilai: unknown): nilai is number => Number.isInteger(nilai) && (nilai as number) >= 0;
 
 export interface OpsiBaca {
@@ -129,14 +136,14 @@ function bacaKartu(mentah: unknown, opsi: OpsiBaca): KartuKonteks | null {
     }
     case 'materi': {
       const bagian = pilihan(mentah.bagian, 'bagian');
-      return teksPendek(mentah.slug, KARTU_TEKS_PENDEK_MAKS) && bagian ? { halaman: 'materi', judul, slug: mentah.slug, ...bagian } : null;
+      return pengenal(mentah.slug) && bagian ? { halaman: 'materi', judul, slug: mentah.slug, ...bagian } : null;
     }
     case 'glosarium': case 'rujukan': case 'faq': case 'tanya-jawab': {
-      const id = pilihan(mentah.id, 'id');
+      const id = mentah.id === undefined || pengenal(mentah.id) ? pilihan(mentah.id, 'id') : null;
       return id ? { halaman: mentah.halaman, judul, ...id } : null;
     }
     case 'umum':
-      return teksPendek(mentah.rute, KARTU_TEKS_PENDEK_MAKS) ? { halaman: 'umum', judul, rute: mentah.rute } : null;
+      return pengenal(mentah.rute) ? { halaman: 'umum', judul, rute: mentah.rute } : null;
     default: return null;
   }
 }
@@ -607,6 +614,7 @@ export const PETUNJUK_CONTOH = 'Petunjuk: jelaskan hasil di <hasil-kalkulator> s
 // WIB = UTC+7 tanpa DST. Mengembalikan awal hari berikutnya dalam WIB sebagai ISO UTC (kapan jatah harian terisi lagi).
 const WIB_MS = 7 * 3_600_000;
 const HARI_MS = 24 * 3_600_000;
+export const awalHariWib = (sekarang: Date): Date => new Date(Math.floor((sekarang.getTime() + WIB_MS) / HARI_MS) * HARI_MS - WIB_MS);
 export const awalHariBerikutWib = (sekarang: Date): string =>
   new Date((Math.floor((sekarang.getTime() + WIB_MS) / HARI_MS) + 1) * HARI_MS - WIB_MS).toISOString();
 
@@ -618,4 +626,12 @@ export function pilihPanduan<T extends { judul: string; isi: string }>(daftar: r
   const kata = new Set(kataBermakna(pertanyaan));
   const skor = (p: T) => kataBermakna(`${p.judul} ${p.judul} ${p.isi}`).filter(k => kata.has(k)).length;
   return daftar.map(p => ({ p, skor: skor(p) })).filter(({ skor: s }) => s > 0).sort((a, b) => b.skor - a.skor).slice(0, maks).map(({ p }) => p);
+}
+
+// Isi mentah entri panduan_fitur (skema content: judul, isi, tujuan?, paramTujuan?) → bentuk untuk prompt. Baris rusak dibuang.
+export function bacaPanduan(isi: Record<string, unknown>): { judul: string; isi: string; tujuan?: Tujuan } | null {
+  if (typeof isi.judul !== 'string' || typeof isi.isi !== 'string') return null;
+  const tujuan = ID_TUJUAN.includes(isi.tujuan as IdTujuan)
+    ? { id: isi.tujuan as IdTujuan, ...(typeof isi.paramTujuan === 'string' && isi.paramTujuan ? { param: isi.paramTujuan } : {}) } : undefined;
+  return { judul: isi.judul, isi: isi.isi, ...(tujuan ? { tujuan } : {}) };
 }

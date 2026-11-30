@@ -22,7 +22,11 @@ describe('contoh berangka [spec 7]', () => {
     if (!badan.ok || badan.jenis !== 'jawaban') throw new Error('harus jawaban');
     expect(badan.jawaban).toContain('2/3');
     expect(badan.contoh?.baris.map(b => [b.kunci, b.jumlah, b.bagian])).toEqual([['ISTRI', 1, '1/8'], ['IBU', 1, '1/6'], ['ANAK_PR', 2, '2/3']]);
-    expect(badan.contoh?.kasus).toEqual(contohKasus);
+    // Bentuk persis kontrak klien (packages/data TabelContoh): kunci, tanpa teks tampil.
+    expect(badan.contoh).toEqual({
+      madzhab: 'SYF', pewaris: 'L', ahliWaris: [{ kunci: 'ISTRI', jumlah: 1 }, { kunci: 'IBU', jumlah: 1 }, { kunci: 'ANAK_PR', jumlah: 2 }],
+      baris: [{ kunci: 'ISTRI', jumlah: 1, status: 'mewarisi', bagian: '1/8' }, { kunci: 'IBU', jumlah: 1, status: 'mewarisi', bagian: '1/6' }, { kunci: 'ANAK_PR', jumlah: 2, status: 'mewarisi', bagian: '2/3' }],
+    });
     expect(catatan.pesanDikirim).toHaveLength(2);
     expect(catatan.pesanDikirim[1]!.map(p => p.content).join('\n')).toContain('<hasil-kalkulator>');
     expect(badan.biaya).toBe(2);                                                    // 2 × 1.500 token / 2.000 per koin, dijumlah lalu dibulatkan ke atas
@@ -69,12 +73,14 @@ describe('koin dan kegagalan', () => {
     const { hasil, catatan } = tanya({ keluaran: [ok('x ⟦0⟧.', { contohKasus }), ok('Istri 1/8 ⟦0⟧.')], saldo: 1 });
     const { badan } = await hasil;
     expect(badan).toMatchObject({ ok: true, biaya: 1, saldo: 0 });
-    expect(catatan.pakaiKoin).toEqual([{ jumlah: 2, pemakaianId: 1 }]);
+    expect(catatan.pakaiKoin).toEqual([{ jumlah: 1, pemakaianId: null }, { jumlah: 1, pemakaianId: 1 }]);   // uang muka 1, lalu sisa biaya (tak minus)
   });
   test('penyedia mati: GAGAL_AI, 0 koin, saldo tak berubah, pemakaian dicatat gagal', async () => {
     const { hasil, catatan } = tanya({ keluaran: [''], penyediaMati: true });
     expect((await hasil)).toMatchObject({ status: 502, badan: { ok: false, galat: 'GAGAL_AI', saldo: 20 } });
-    expect(catatan.pakaiKoin).toEqual([]);
+    expect(catatan.pakaiKoin).toEqual([{ jumlah: 1, pemakaianId: null }]);   // uang muka dikembalikan
+    expect(catatan.kembali).toEqual([1]);
+    expect(catatan.saldo).toBe(20);
     expect(catatan.pemakaian).toEqual([{ fitur: 'amin', berhasil: false, masuk: null, keluar: null }]);
   });
   test('gagal menyimpan percakapan tidak membatalkan jawaban yang sudah dibayar', async () => {
@@ -103,5 +109,35 @@ describe('koin dan kegagalan', () => {
     expect(badan.dalil).toHaveLength(1);
     expect(Object.keys(badan.dalil[0]!).sort()).toEqual(expect.arrayContaining(['klaim', 'sumber']));
     expect(JSON.stringify(badan)).not.toContain('kodeDalil');
+  });
+});
+
+describe('review F3: contoh dan tujuan', () => {
+  test('ahli waris terhalang: bagian null dan terhalangOleh berupa kunci (tanpa teks tampil)', async () => {
+    // Saudara kandung terhalang oleh anak laki-laki.
+    const { hasil } = tanya({ keluaran: [ok('x ⟦0⟧.', { contohKasus: { pewaris: 'laki-laki', ahliWaris: [{ kunci: 'ANAK_LK', jumlah: 1 }, { kunci: 'SAUDARA_KANDUNG', jumlah: 1 }] } }), ok('Saudara terhalang ⟦0⟧.')] });
+    const { badan } = await hasil;
+    if (!badan.ok || badan.jenis !== 'jawaban') throw new Error('harus jawaban');
+    expect(badan.contoh?.baris).toEqual([
+      { kunci: 'ANAK_LK', jumlah: 1, status: 'mewarisi', bagian: 'Ashabah' },
+      { kunci: 'SAUDARA_KANDUNG', jumlah: 1, status: 'mahjub', bagian: null, terhalangOleh: 'ANAK_LK' },
+    ]);
+    expect(JSON.stringify(badan.contoh)).not.toMatch(/Terhalang|terhalang /);
+  });
+  test('tujuan rujukan hanya kode terverifikasi', () => {
+    expect(mesin.kodeRujukan.has('R04-2')).toBe(true);
+    expect(mesin.kodeRujukan.has('R99-99')).toBe(false);
+  });
+  test('panduan fitur mentah dari gerbang menjadi tujuan { id, param } di prompt', async () => {
+    const { hasil, catatan } = tanya({ keluaran: [ok()], panduan: [{ judul: 'Menyimpan kasus', isi: 'cara menyimpan kasus', tujuan: 'materi', paramTujuan: 'hajb' }] }, { pertanyaan: 'Bagaimana cara menyimpan kasus?' });
+    await hasil;
+    expect(catatan.pesanDikirim[0]![0]!.content).toContain('tujuan="materi:hajb"');
+  });
+  test('kartu dengan peran di luar label sah ditolak sebelum ada koin atau AI', async () => {
+    const buruk = { ...kartuHasil, kasus: { ...kartuHasil.kasus, ahliWaris: [{ peran: 'Pak Budi', jumlah: 1, status: 'mewarisi', bagian: '1/8' }] } };
+    const { hasil, catatan } = tanya({ keluaran: [ok()] }, { kartu: buruk });
+    expect((await hasil).status).toBe(400);
+    expect(catatan.pakaiKoin).toEqual([]);
+    expect(catatan.pesanDikirim).toEqual([]);
   });
 });

@@ -3,7 +3,7 @@
 import { readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { pilihBerkasKb, potongKb } from '../../../scripts/amin-kb/potong';
-import type { BarisPesan, Gerbang, PanduanFitur } from './alur.ts';
+import type { BarisPesan, Gerbang } from './alur.ts';
 import { kemiripanTeks, type PesanChat } from './logika.ts';
 
 const FOLDER_KB = join(import.meta.dirname, '../../../docs/kb');
@@ -19,7 +19,10 @@ export interface OpsiPalsu {
   riwayat?: BarisPesan[];
   soalKuis?: string[];
   judulSoalHitung?: string[];
-  panduan?: PanduanFitur[];
+  panduan?: Record<string, unknown>[];
+  labelPeran?: string[];
+  /** Baris pemakaian_ai hari ini yang sudah ada sebelum permintaan ini. */
+  pemakaianAwal?: number;
   /** Keluaran mentah penyedia, berurutan; bila habis, keluaran terakhir diulang. */
   keluaran: string[];
   /** true = penyedia palsu gagal total (semua kandidat mati). */
@@ -28,13 +31,14 @@ export interface OpsiPalsu {
 
 export function buatGerbangPalsu(opsi: OpsiPalsu) {
   const catatan = {
-    pesanDikirim: [] as PesanChat[][], pakaiKoin: [] as { jumlah: number; pemakaianId: number | null }[],
+    pesanDikirim: [] as PesanChat[][], kembali: [] as number[], pakaiKoin: [] as { jumlah: number; pemakaianId: number | null }[],
     pemakaian: [] as { fitur: string; berhasil: boolean; masuk: number | null; keluar: number | null }[], simpan: [] as unknown[], saldo: opsi.saldo ?? 20,
   };
   let urutKeluaran = 0;
   const gerbang: Gerbang = {
     sekarang: () => new Date('2026-11-30T10:00:00Z'),
     izinKonteks: async () => opsi.izinKonteks ?? true,
+    labelPeran: async () => new Set(['Istri', 'Anak laki-laki', 'Ibu', 'Suami', 'Kerabat', ...(opsi.labelPeran ?? [])]),
     isiJatah: async () => catatan.saldo,
     pakaiKoin: async (jumlah, pemakaianId) => {
       catatan.pakaiKoin.push({ jumlah, pemakaianId });
@@ -42,6 +46,8 @@ export function buatGerbangPalsu(opsi: OpsiPalsu) {
       catatan.saldo -= dibayar;
       return { dibayar, saldo: catatan.saldo };
     },
+    kembalikanKoin: async jumlah => { catatan.kembali.push(jumlah); catatan.saldo += jumlah; return catatan.saldo; },
+    permintaanHariIni: async () => (opsi.pemakaianAwal ?? 0) + catatan.pemakaian.length,
     catatPemakaian: async p => { catatan.pemakaian.push(p); return catatan.pemakaian.length; },
     kemiripanKuis: async teks => Math.max(0, ...(opsi.soalKuis ?? []).map(s => kemiripanTeks(teks, s))),
     judulSoalHitung: async () => opsi.judulSoalHitung ?? [],
@@ -57,7 +63,7 @@ export function buatGerbangPalsu(opsi: OpsiPalsu) {
     },
     panduanFitur: async () => opsi.panduan ?? [],
     paramDinamis: async () => ({ materi: new Set(['hajb']), faq: new Set<string>(), tanyaJawab: new Set<string>() }),
-    riwayat: async () => opsi.riwayat ?? [],
+    riwayat: async (_id, batas) => (opsi.riwayat ?? []).slice(-batas),
     simpan: async masukan => { catatan.simpan.push(masukan); return { idPercakapan: masukan.idPercakapan ?? 'percakapan-1', idPesan: `pesan-${catatan.simpan.length}` }; },
     tanyaAi: async pesan => {
       catatan.pesanDikirim.push([...pesan]);

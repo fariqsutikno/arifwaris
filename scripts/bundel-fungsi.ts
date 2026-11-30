@@ -25,7 +25,8 @@ for (const { fungsi, keluaran } of [{ fungsi: 'catat-percobaan', keluaran: 'peni
     entryPoints: [`supabase/functions/${fungsi}/masuk.ts`],
     outfile: `supabase/functions/${fungsi}/${keluaran}`,
     bundle: true, format: 'esm', platform: 'neutral', target: 'es2022', minify: true, plugins: [teksMentah],
-    banner: { js: `export const VERSI_ENGINE=${JSON.stringify(versiEngine)};` },
+    // Hanya penilai yang mencatat versi engine pada percobaan; amin tidak memakainya.
+    ...(fungsi === 'catat-percobaan' ? { banner: { js: `export const VERSI_ENGINE=${JSON.stringify(versiEngine)};` } } : {}),
   });
   console.log(`${fungsi}/${keluaran} dibangun (engine ${versiEngine})`);
 }

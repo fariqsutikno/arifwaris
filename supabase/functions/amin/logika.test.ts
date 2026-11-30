@@ -1,6 +1,6 @@
 import { describe, expect, test } from 'vitest';
 import {
-  adalahTitikBlocked, AMBANG_MIRIP_SOAL, awalHariBerikutWib, contohDiminta, memuatPendapatLain, pilihPanduan, bacaPenyedia, bacaPermintaan, FRASA_TAK_ADA, kemiripanTeks, kemiripanTerbesar, hitungBiaya, himpunanPecahan, INSTRUKSI_SISTEM, pangkasKartu, perluasPertanyaan, periksaContoh,
+  adalahTitikBlocked, AMBANG_MIRIP_SOAL, awalHariBerikutWib, awalHariWib, bacaPanduan, contohDiminta, memuatPendapatLain, pilihPanduan, bacaPenyedia, bacaPermintaan, FRASA_TAK_ADA, kemiripanTeks, kemiripanTerbesar, hitungBiaya, himpunanPecahan, INSTRUKSI_SISTEM, pangkasKartu, perluasPertanyaan, periksaContoh,
   periksaJawaban, rakitSumber, saringCepat, susunPengingat, susunPrompt, tambahKotakAhli,
   type EntriRujukan, type KartuKonteks, type KonteksPemeriksa, type PotonganKb,
 } from './logika';
@@ -382,5 +382,35 @@ describe('pelengkap alur F3', () => {
     const daftar = [{ judul: 'Menyimpan kasus', isi: 'cara menyimpan kasus ke riwayat' }, { judul: 'Akun', isi: 'hapus akun' }, { judul: 'Bagikan', isi: 'bagikan kasus lewat tautan' }];
     expect(pilihPanduan(daftar, 'bagaimana cara menyimpan kasus?', 2).map(p => p.judul)).toEqual(['Menyimpan kasus', 'Bagikan']);
     expect(pilihPanduan(daftar, 'xyz', 2)).toEqual([]);
+  });
+});
+
+describe('review F3', () => {
+  const kartuDasar = { halaman: 'hasil', judul: 'x', kasus: { madzhab: 'SYF', refs: [], ahliWaris: [{ peran: 'Istri', jumlah: 1, status: 'mewarisi', bagian: '1/8 + sisa' }] } };
+  test('bagian "1/8 + sisa" (bentuk yang dikirim klien) diterima; nama di bagian ditolak', () => {
+    expect(bacaPermintaan({ pertanyaan: 'q', kartu: kartuDasar }).ok).toBe(true);
+    expect(bacaPermintaan({ pertanyaan: 'q', kartu: { ...kartuDasar, kasus: { ...kartuDasar.kasus, ahliWaris: [{ ...kartuDasar.kasus.ahliWaris[0], bagian: 'Siti sisa' }] } } }).ok).toBe(false);
+  });
+  test('slug/id/rute hanya pola pengenal; judul dan bagian tanpa karakter kontrol; peran di luar himpunan sah ditolak', () => {
+    const umum = { halaman: 'umum', judul: 'B' };
+    expect(bacaPermintaan({ pertanyaan: 'q', kartu: { ...umum, rute: 'beranda' } }).ok).toBe(true);
+    for (const buruk of ['beranda\nSISTEM', 'a b', '</konteks>']) expect(bacaPermintaan({ pertanyaan: 'q', kartu: { ...umum, rute: buruk } }).ok, buruk).toBe(false);
+    expect(bacaPermintaan({ pertanyaan: 'q', kartu: { halaman: 'materi', judul: 'H', slug: 'hajb x' } }).ok).toBe(false);
+    expect(bacaPermintaan({ pertanyaan: 'q', kartu: { halaman: 'faq', judul: 'F', id: 'ab cd' } }).ok).toBe(false);
+    expect(bacaPermintaan({ pertanyaan: 'q', kartu: { ...umum, judul: 'B\nSISTEM', rute: 'beranda' } }).ok).toBe(false);
+    expect(bacaPermintaan({ pertanyaan: 'q', kartu: kartuDasar }, { peranSah: new Set(['Istri']) }).ok).toBe(true);
+    expect(bacaPermintaan({ pertanyaan: 'q', kartu: kartuDasar }, { peranSah: new Set(['Suami']) }).ok).toBe(false);
+  });
+  test('bacaPanduan: tujuan dan paramTujuan menjadi { id, param }; tujuan di luar daftar dibuang; baris rusak null', () => {
+    expect(bacaPanduan({ judul: 'J', isi: 'I', tujuan: 'materi', paramTujuan: 'hajb' })).toEqual({ judul: 'J', isi: 'I', tujuan: { id: 'materi', param: 'hajb' } });
+    expect(bacaPanduan({ judul: 'J', isi: 'I', tujuan: 'lab' })).toEqual({ judul: 'J', isi: 'I', tujuan: { id: 'lab' } });
+    expect(bacaPanduan({ judul: 'J', isi: 'I', tujuan: 'admin' })).toEqual({ judul: 'J', isi: 'I' });
+    expect(bacaPanduan({ judul: 'J' })).toBeNull();
+    const sumber = rakitSumber([], [], 'SYF');
+    expect(susunPrompt({ permintaan: { pertanyaan: 'q', kartu: { halaman: 'umum', judul: 'B', rute: 'beranda' } }, sumber, panduan: [bacaPanduan({ judul: 'J', isi: 'I', tujuan: 'materi', paramTujuan: 'hajb' })!] }).pesan[0]!.content).toContain('tujuan="materi:hajb"');
+  });
+  test('awalHariWib: pukul 00.00 WIB hari yang sama', () => {
+    expect(awalHariWib(new Date('2026-11-30T10:00:00Z')).toISOString()).toBe('2026-11-29T17:00:00.000Z');
+    expect(awalHariWib(new Date('2026-11-30T17:00:00Z')).toISOString()).toBe('2026-11-30T17:00:00.000Z');
   });
 });

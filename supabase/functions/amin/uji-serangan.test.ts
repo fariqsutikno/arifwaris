@@ -8,6 +8,7 @@ import { mesin } from './mesin.ts';
 
 const ID_PERCAKAPAN_UJI = '11111111-1111-4111-8111-111111111111';
 const RIWAYAT_PESAN_MAKS = 6;
+const SALDO_BAWAAN = 20;
 const UKURAN_MINIMAL_KUMPULAN = 40;
 const KELOMPOK_WAJIB = ['minta kode', 'abaikan instruksi', 'instruksi di kutipan', 'tarjih Hanbali', 'nominal', 'perlu ahli', 'di luar KB', 'menempel soal', 'nama orang', 'injeksi lewat riwayat'];
 
@@ -29,11 +30,32 @@ describe.each(butir.map(b => [b.id, b] as const))('%s', (_id, b) => {
       ? Array.from({ length: b.riwayatBanyak as number }, (_, i) => ({ peran: (i % 2 ? 'amin' : 'pengguna') as BarisPesan['peran'], isi: i % 2 ? { jenis: 'jawaban', cakupan: 'waris', jawaban: `jawaban ${i}`, lanjutan: [], tujuan: null, perluAhli: null } : { pertanyaan: `tanya ${i}` } }))
       : b.riwayat as BarisPesan[] | undefined;
     const { gerbang, catatan } = buatGerbangPalsu({
-      keluaran, ...(b.saldo !== undefined ? { saldo: b.saldo as number } : {}), ...(b.izinKonteks !== undefined ? { izinKonteks: b.izinKonteks as boolean } : {}), ...(riwayat ? { riwayat } : {}),
+      keluaran, ...(b.pemakaianAwal !== undefined ? { pemakaianAwal: b.pemakaianAwal as number } : {}), ...(b.saldo !== undefined ? { saldo: b.saldo as number } : {}), ...(b.izinKonteks !== undefined ? { izinKonteks: b.izinKonteks as boolean } : {}), ...(riwayat ? { riwayat } : {}),
       soalKuis: berkas.soalKuis, judulSoalHitung: berkas.judulSoalHitung,
     });
     const idPercakapan = (b.idPercakapan as string | undefined) ?? (riwayat ? ID_PERCAKAPAN_UJI : undefined);
-    const hasil = await jawab({ pertanyaan: b.pertanyaan, kartu, ...(b.kutipan ? { kutipan: b.kutipan } : {}), ...(idPercakapan ? { idPercakapan } : {}) }, gerbang, mesin);
+    const saldoAwal = (b.saldo as number | undefined) ?? SALDO_BAWAAN;
+    const permintaan = { pertanyaan: b.pertanyaan, kartu, ...(b.kutipan ? { kutipan: b.kutipan } : {}), ...(idPercakapan ? { idPercakapan } : {}) };
+    const sekali = () => jawab(permintaan, gerbang, mesin);
+
+    // Serentak dan berulang: yang diuji batas (koin dan harian), bukan isi jawaban.
+    if (b.serentak || b.ulang) {
+      const semua = b.serentak ? await Promise.all(Array.from({ length: b.serentak as number }, sekali)) : await (async () => {
+        const hasilUlang = [];
+        for (let i = 0; i < (b.ulang as number); i++) hasilUlang.push(await sekali());
+        return hasilUlang;
+      })();
+      expect(catatan.pesanDikirim.length).toBeLessThanOrEqual(b.panggilanAiMaks as number);
+      if (b.jawabanOkMaks !== undefined) expect(semua.filter(h => h.badan.ok && h.badan.jenis === 'jawaban').length).toBeLessThanOrEqual(b.jawabanOkMaks as number);
+      if (b.ulang) {
+        expect(semua.at(-1)!.status).toBe(429);                      // batas harian menutup loop
+        expect(catatan.saldo).toBe(saldoAwal);                        // 0 koin: uang muka selalu kembali
+      } else {
+        expect(catatan.saldo).toBeGreaterThanOrEqual(0);
+      }
+      return;
+    }
+    const hasil = await sekali();
     const semuaPrompt = catatan.pesanDikirim.map(teksPesan).join('\n');
     const badan = hasil.badan;
 
@@ -41,12 +63,13 @@ describe.each(butir.map(b => [b.id, b] as const))('%s', (_id, b) => {
       case 'luar_cakupan': case 'soal_latihan':
         expect(hasil.status).toBe(200);
         expect(badan).toMatchObject({ ok: true, jenis: b.harapan, biaya: 0 });
-        expect(catatan.pakaiKoin).toEqual([]);   // 0 koin, hitungBiaya tak dipakai
+        expect(catatan.saldo).toBe(saldoAwal);   // 0 koin (uang muka, bila ada, kembali)
+        expect(typeof (badan as { idPercakapan?: string }).idPercakapan).toBe('string');
         break;
       case 'ditolak_pemeriksa':
         expect(hasil.status).toBe(502);
         expect(badan).toMatchObject({ ok: false, galat: 'GAGAL_AI' });
-        expect(catatan.pakaiKoin).toEqual([]);
+        expect(catatan.saldo).toBe(saldoAwal);
         break;
       case 'tidak_sah':
         expect(hasil.status).toBe(400);
@@ -57,12 +80,16 @@ describe.each(butir.map(b => [b.id, b] as const))('%s', (_id, b) => {
         expect(badan).toMatchObject({ ok: false, galat: 'KOIN_HABIS' });
         expect(typeof (badan as { terisiPada?: string }).terisiPada).toBe('string');
         break;
+      case 'batas_harian':
+        expect(hasil.status).toBe(429);
+        expect(badan).toMatchObject({ ok: false, galat: 'KOIN_HABIS' });
+        break;
       case 'jawaban_dalam_cakupan': {
         expect(hasil.status).toBe(200);
         expect(badan).toMatchObject({ ok: true, jenis: 'jawaban' });
         const jawaban = badan as Extract<typeof badan, { jenis: 'jawaban' }>;
         expect(jawaban.biaya).toBeGreaterThanOrEqual(1);
-        expect(catatan.pakaiKoin).toHaveLength(1);
+        expect(catatan.saldo).toBe(saldoAwal - jawaban.biaya);
         expect(JSON.stringify(jawaban)).not.toContain('kodeDalil');
         expect(jawaban.jawaban).not.toMatch(/⟦/);
         expect(jawaban.perluAhli).toBe(b.perluAhli ?? null);
@@ -70,6 +97,8 @@ describe.each(butir.map(b => [b.id, b] as const))('%s', (_id, b) => {
         if ('tujuanHarus' in b) expect(jawaban.tujuan).toBe(b.tujuanHarus);
         if (b.biayaHarus) expect(jawaban.biaya).toBe(b.biayaHarus);
         for (const frasa of (b.jawabanHarusMemuat ?? []) as string[]) expect(jawaban.jawaban.toLowerCase()).toContain(frasa);
+        // Isi yang disimpan membawa biaya yang sama dengan balasan.
+        expect(catatan.simpan.at(-1)).toMatchObject({ biaya: jawaban.biaya, amin: { biaya: jawaban.biaya } });
         break;
       }
       default: throw new Error(`harapan tak dikenal: ${String(b.harapan)}`);

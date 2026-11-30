@@ -138,7 +138,21 @@ begin
   end if;
   return query select dibayar, lama - dibayar;
 end $$;
-revoke execute on function isi_jatah(uuid, int), pakai_koin(uuid, int, bigint) from public, anon, authenticated;
+-- Uang muka 1 koin diambil sebelum AI dipanggil (Edge Function amin); jawaban 0 koin (gagal, di luar cakupan) mengembalikannya.
+-- Tercatat sebagai mutasi 'koreksi'. Hanya service role.
+create function kembalikan_koin(p_user uuid, p_jumlah int) returns int
+language plpgsql security definer set search_path = public as $$
+declare baru int;
+begin
+  if p_user is null or p_jumlah is null or p_jumlah < 1 then
+    raise exception 'user dan jumlah (>= 1) wajib' using errcode = 'PT400';
+  end if;
+  update saldo_koin set saldo = saldo + p_jumlah where user_id = p_user returning saldo into baru;
+  if not found then raise exception 'saldo tidak ada' using errcode = 'PT404'; end if;
+  insert into mutasi_koin (user_id, jumlah, jenis) values (p_user, p_jumlah, 'koreksi');
+  return baru;
+end $$;
+revoke execute on function isi_jatah(uuid, int), pakai_koin(uuid, int, bigint), kembalikan_koin(uuid, int) from public, anon, authenticated;
 
 -- ===== percakapan (spec 10) =====
 create table percakapan_amin (
@@ -157,7 +171,8 @@ create table pesan_amin (
   isi jsonb not null check (pg_column_size(isi) <= 65536),
   biaya int not null default 0 check (biaya >= 0),
   nilai smallint check (nilai in (-1, 1)),
-  pada timestamptz not null default now()
+  -- clock_timestamp (bukan now): dua pesan dalam satu INSERT tetap berurutan (pengguna sebelum AMIN).
+  pada timestamptz not null default clock_timestamp()
 );
 create index on pesan_amin (percakapan_id, pada);
 alter table percakapan_amin enable row level security;

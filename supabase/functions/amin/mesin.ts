@@ -6,8 +6,10 @@ import { GLOSARIUM } from '../../../packages/content/src/glossary.ts';
 import { RUJUKAN } from '../../../packages/content/src/refs.ts';
 import type { ContohKasusAi, EntriRujukan, Madzhab } from './logika.ts';
 
-export interface BarisContoh { kunci: string; jumlah: number; status: 'mewarisi' | 'mahjub' | 'mamnu'; bagian: string }
-export interface TabelContoh { madzhab: Madzhab; kasus: ContohKasusAi; baris: BarisContoh[] }
+// Bentuk sama dengan TabelContoh di packages/data/src/amin.ts. Server tidak menulis teks tampil ('Terhalang', label peran):
+// klien memberi label dari `kunci`; bagian null = tidak mewarisi (terhalang atau terlarang).
+export interface BarisContoh { kunci: string; jumlah: number; status: 'mewarisi' | 'mahjub' | 'mamnu'; bagian: string | null; terhalangOleh?: string }
+export interface TabelContoh { madzhab: Madzhab; pewaris: 'L' | 'P'; ahliWaris: { kunci: string; jumlah: number }[]; baris: BarisContoh[] }
 export type HasilContoh =
   | { ok: true; tabel: TabelContoh; refs: string[]; teksPecahan: string[]; barisUntukAi: { peran: string; bagian: string }[] }
   | { ok: false; takPasti: boolean };   // takPasti: engine menjawab PERLU_INPUT/TIDAK_DIDUKUNG (8a: kotak ahli "lainnya")
@@ -24,7 +26,6 @@ const RULESET = { SYF: 'syafii', HNB: 'hanbali', HNF: 'hanafi', MLK: 'maliki' } 
 // Harta contoh tetap: contoh hanya menampilkan bagian (pecahan), nominal tak pernah dibahas [spec 7.2].
 const HARTA_CONTOH = 1_000_000n;
 const KOLOM_BAGIAN = 'bagian';
-const BAGIAN_TERHALANG = 'Terhalang';
 
 // [R03-1] kunci checklist: hanya yang bisa dibangun pembangun kasus yang sama dengan web.
 const jenisPerKunci = new Map(DAFTAR_JENIS_CHECKLIST.map(j => [j.kunci as string, j]));
@@ -57,19 +58,23 @@ function hitungContoh(contoh: ContohKasusAi, madzhab: Madzhab): HasilContoh {
   for (const [id, status] of Object.entries(hasil.statusOrang)) {
     if (status.jenis === 'bukanAhliWaris') continue;
     const kunci = status.peran.kunci;
-    const bagian = status.jenis === 'ahliWaris' ? bagianPerOrang.get(id) : BAGIAN_TERHALANG;
-    if (!bagian) return { ok: false, takPasti: true };
+    const bagian = status.jenis === 'ahliWaris' ? bagianPerOrang.get(id) ?? null : null;
+    if (status.jenis === 'ahliWaris' && !bagian) return { ok: false, takPasti: true };
+    // Penghalang pertama saja (cukup untuk kalimat "terhalang oleh ..."); mamnu tidak punya penghalang berupa ahli waris.
+    const hajib = status.jenis === 'mahjub' ? hasil.statusOrang[status.oleh[0] ?? ''] : undefined;
+    const kunciHajib = hajib && 'peran' in hajib ? hajib.peran.kunci : undefined;
     const ada = kelompok.get(`${kunci}|${status.jenis}`);
     if (ada) ada.jumlah++;
-    else kelompok.set(`${kunci}|${status.jenis}`, { kunci, jumlah: 1, status: status.jenis === 'ahliWaris' ? 'mewarisi' : status.jenis, bagian });
+    else kelompok.set(`${kunci}|${status.jenis}`, { kunci, jumlah: 1, status: status.jenis === 'ahliWaris' ? 'mewarisi' : status.jenis, bagian, ...(kunciHajib ? { terhalangOleh: kunciHajib } : {}) });
   }
   const baris = [...kelompok.values()];
   return {
     ok: true,
-    tabel: { madzhab, kasus: contoh, baris },
+    tabel: { madzhab, pewaris: contoh.pewaris === 'laki-laki' ? 'L' : 'P', ahliWaris: contoh.ahliWaris, baris },
     refs: [...new Set(hasil.jejak.flatMap(langkah => langkah.refs))],
-    teksPecahan: baris.map(b => b.bagian),
-    barisUntukAi: baris.map(b => ({ peran: `${b.jumlah} ${namaPeran(b.kunci)}`, bagian: b.bagian })),
+    teksPecahan: baris.flatMap(b => b.bagian ? [b.bagian] : []),
+    // Teks untuk AI (bukan untuk tampilan): yang tak mewarisi ditulis "tidak mewarisi" supaya AI tak mengarang bagiannya.
+    barisUntukAi: baris.map(b => ({ peran: `${b.jumlah} ${namaPeran(b.kunci)}`, bagian: b.bagian ?? 'tidak mewarisi' })),
   };
 }
 
@@ -77,7 +82,8 @@ export const mesin: Mesin = {
   // Hanya dalil terverifikasi yang boleh sampai ke pengguna lewat AMIN.
   entriRujukan: RUJUKAN.filter(r => r.status === 'terverifikasi').map(r => ({ kode: r.kode, klaim: r.klaim, ...(r.kutipan ? { kutipan: r.kutipan } : {}), sumber: r.sumber })),
   kunciSah: new Set(DAFTAR_JENIS_CHECKLIST.map(j => j.kunci as string)),
-  kodeRujukan: new Set(RUJUKAN.map(r => r.kode)),
+  // Tujuan "rujukan" hanya boleh menunjuk dalil terverifikasi, sama dengan yang boleh jadi dalil jawaban.
+  kodeRujukan: new Set(RUJUKAN.filter(r => r.status === 'terverifikasi').map(r => r.kode)),
   idGlosarium: new Set(GLOSARIUM.flatMap(g => [g.id, ...g.sinonim])),
   hitungContoh,
 };
