@@ -30963,6 +30963,762 @@
    "id": "Contoh {nomor}",
    "ar": null,
    "versiTerbit": 873
+  },
+  {
+   "kunci": "amin.ahli_akhir",
+   "halaman": "amin",
+   "id": "Kamu bisa membawa hasil hitung dari aplikasi ini sebagai bahan diskusi.",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "amin.ahli_awal",
+   "halaman": "amin",
+   "id": "Penjelasan AMIN hanya untuk belajar.",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "amin.ahli_beda_agama",
+   "halaman": "amin",
+   "id": "Kasus beda agama sering diputus pengadilan dengan pertimbangan yang tidak dihitung aplikasi ini.",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "amin.ahli_harta_sudah_dibagi",
+   "halaman": "amin",
+   "id": "Pembagian yang sudah terjadi perlu dibicarakan ulang bersama semua ahli waris, dan kadang perlu penetapan pengadilan.",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "amin.ahli_judul",
+   "halaman": "amin",
+   "id": "Sebaiknya konsultasikan ke ahli",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "amin.ahli_lainnya",
+   "halaman": "amin",
+   "id": "Kasus ini punya hal yang belum bisa dipastikan oleh aplikasi.",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "amin.ahli_luar_negeri",
+   "halaman": "amin",
+   "id": "Harta atau ahli waris di luar negeri bisa terikat hukum negara lain.",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "amin.ahli_sengketa",
+   "halaman": "amin",
+   "id": "Perselisihan antar ahli waris menyangkut bukti dan proses hukum yang tidak bisa dinilai AMIN.",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "amin.ahli_tempat",
+   "halaman": "amin",
+   "id": "Tempat bertanya: Pengadilan Agama di kotamu (ada pos bantuan hukum untuk konsultasi), notaris atau PPAT untuk urusan tanah dan akta, atau ustadz/dosen yang memahami faraidh.",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "amin.ahli_utang",
+   "halaman": "amin",
+   "id": "Utang pewaris harus dipastikan dulu jumlah dan buktinya sebelum harta dibagi.",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "amin.ahli_wasiat_hibah",
+   "halaman": "amin",
+   "id": "Sah tidaknya wasiat atau hibah ini tergantung persetujuan ahli waris dan buktinya.",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "amin.beri_contoh",
+   "halaman": "amin",
+   "id": "Beri contoh",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "amin.buka",
+   "halaman": "amin",
+   "id": "Buka AMIN",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "amin.buka_lab_baru",
+   "halaman": "amin",
+   "id": "Buka di Lab (jadi kasus baru milikmu)",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "amin.contoh_lain",
+   "halaman": "amin",
+   "id": "Contoh lain",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "amin.dalilnya",
+   "halaman": "amin",
+   "id": "Dalilnya",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "amin.dihitung",
+   "halaman": "amin",
+   "id": "Dihitung kalkulator",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "amin.gagal",
+   "halaman": "amin",
+   "id": "AMIN belum bisa menjawab sekarang. Coba lagi sebentar lagi; koinmu tidak terpotong.",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "amin.habis_isi",
+   "halaman": "amin",
+   "id": "Koin gratis terisi lagi besok pukul 00.00 WIB. Sambil menunggu, jawabannya mungkin sudah ada di sini:",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "amin.habis_judul",
+   "halaman": "amin",
+   "id": "Koinmu habis untuk hari ini",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "amin.hanya_tahu_halaman",
+   "halaman": "amin",
+   "id": "AMIN hanya tahu: kamu di halaman {judul}",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "amin.hapus_kutipan",
+   "halaman": "amin",
+   "id": "Hapus kutipan",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "amin.izinkan",
+   "halaman": "amin",
+   "id": "Izinkan AMIN melihat isi halaman",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "amin.judul_amin",
+   "halaman": "amin",
+   "id": "Percakapan AMIN",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "amin.judul_belajar",
+   "halaman": "amin",
+   "id": "Belajar",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "amin.judul_beranda",
+   "halaman": "amin",
+   "id": "Beranda",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "amin.judul_contoh",
+   "halaman": "amin",
+   "id": "Contoh kasus",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "amin.judul_dibagikan",
+   "halaman": "amin",
+   "id": "Kasus yang dibagikan",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "amin.judul_hasil",
+   "halaman": "amin",
+   "id": "Hasil kasusmu",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "amin.judul_kebijakan",
+   "halaman": "amin",
+   "id": "Kebijakan dan syarat",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "amin.judul_lab",
+   "halaman": "amin",
+   "id": "Lab Hitung",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "amin.judul_peringkat",
+   "halaman": "amin",
+   "id": "Papan peringkat",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "amin.judul_riwayat",
+   "halaman": "amin",
+   "id": "Riwayat",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "amin.kaki_biaya",
+   "halaman": "amin",
+   "id": "{biaya} koin",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "amin.kaki_waris",
+   "halaman": "amin",
+   "id": "Bukan fatwa · {biaya} koin",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "amin.kirim",
+   "halaman": "amin",
+   "id": "Kirim",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "amin.koin_jatah",
+   "halaman": "amin",
+   "id": "Koin gratis harian",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "amin.koin_judul",
+   "halaman": "amin",
+   "id": "Koin",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "amin.koin_koreksi",
+   "halaman": "amin",
+   "id": "Koreksi",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "amin.koin_pakai",
+   "halaman": "amin",
+   "id": "Dipakai bertanya",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "amin.koin_ringkas",
+   "halaman": "amin",
+   "id": "Saldo {saldo} koin · koin gratis terisi lagi besok pukul 00.00 WIB.",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "amin.kurang_membantu",
+   "halaman": "amin",
+   "id": "Kurang membantu",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "amin.lebih_rinci",
+   "halaman": "amin",
+   "id": "Lebih rinci",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "amin.luar_cakupan_isi",
+   "halaman": "amin",
+   "id": "AMIN hanya membantu soal waris Islam dan cara memakai aplikasi ini. Ada yang ingin kamu tanyakan tentang kasus atau pelajaranmu?",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "amin.luar_cakupan_judul",
+   "halaman": "amin",
+   "id": "Itu di luar cakupan AMIN",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "amin.madzhab_hnb",
+   "halaman": "amin",
+   "id": "Madzhab Hanbali",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "amin.madzhab_hnf",
+   "halaman": "amin",
+   "id": "Madzhab Hanafi",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "amin.madzhab_mlk",
+   "halaman": "amin",
+   "id": "Madzhab Maliki",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "amin.madzhab_syf",
+   "halaman": "amin",
+   "id": "Madzhab Syafi'i",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "amin.masuk_catatan",
+   "halaman": "amin",
+   "id": "Kalkulator dan materi tetap bisa dipakai tanpa akun.",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "amin.masuk_isi",
+   "halaman": "amin",
+   "id": "AMIN memakai koin yang tersimpan di akunmu. Setiap akun mendapat koin gratis yang terisi ulang setiap hari.",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "amin.masuk_judul",
+   "halaman": "amin",
+   "id": "Masuk dulu untuk bertanya",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "amin.masuk_tombol",
+   "halaman": "amin",
+   "id": "Masuk dengan Google",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "amin.melihat_halaman",
+   "halaman": "amin",
+   "id": "AMIN melihat: {judul}",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "amin.melihat_kasus",
+   "halaman": "amin",
+   "id": "AMIN melihat: {judul} ({jumlah} orang, tanpa nama)",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "amin.membantu",
+   "halaman": "amin",
+   "id": "Membantu",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "amin.menunggu",
+   "halaman": "amin",
+   "id": "AMIN sedang menyusun jawaban…",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "amin.nama",
+   "halaman": "amin",
+   "id": "AMIN",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "amin.pc_ada_contoh",
+   "halaman": "amin",
+   "id": "ada contoh",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "amin.pc_batal",
+   "halaman": "amin",
+   "id": "Batal",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "amin.pc_belum_masuk",
+   "halaman": "amin",
+   "id": "Masuk dulu untuk melihat percakapan AMIN-mu.",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "amin.pc_buka",
+   "halaman": "amin",
+   "id": "Buka",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "amin.pc_dari",
+   "halaman": "amin",
+   "id": "dari {halaman} · {jumlah} pertanyaan",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "amin.pc_gagal",
+   "halaman": "amin",
+   "id": "Percakapan belum bisa dimuat. Coba lagi nanti.",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "amin.pc_hapus",
+   "halaman": "amin",
+   "id": "Hapus",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "amin.pc_hapus_semua",
+   "halaman": "amin",
+   "id": "Hapus semua",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "amin.pc_hari_ini",
+   "halaman": "amin",
+   "id": "Hari ini",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "amin.pc_judul",
+   "halaman": "amin",
+   "id": "Percakapan AMIN",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "amin.pc_kembali",
+   "halaman": "amin",
+   "id": "Kembali ke daftar",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "amin.pc_ket",
+   "halaman": "amin",
+   "id": "Disimpan selama akunmu ada. Hanya kamu yang bisa melihatnya.",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "amin.pc_konfirmasi_semua",
+   "halaman": "amin",
+   "id": "Hapus semua percakapan? Ini tidak bisa dibatalkan.",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "amin.pc_kosong",
+   "halaman": "amin",
+   "id": "Belum ada percakapan.",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "amin.pc_memuat",
+   "halaman": "amin",
+   "id": "Memuat…",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "amin.pc_tidak_ada",
+   "halaman": "amin",
+   "id": "Percakapan tidak ditemukan.",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "amin.pc_ya",
+   "halaman": "amin",
+   "id": "Ya, hapus",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "amin.percakapanmu",
+   "halaman": "amin",
+   "id": "Percakapanmu dengan AMIN",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "amin.pertanyaan_bawaan",
+   "halaman": "amin",
+   "id": "Ini maksudnya gimana?",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "amin.pertanyaan_label",
+   "halaman": "amin",
+   "id": "Pertanyaan",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "amin.placeholder_kasus",
+   "halaman": "amin",
+   "id": "Tanya tentang kasus ini…",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "amin.placeholder_pelajaran",
+   "halaman": "amin",
+   "id": "Tanya tentang pelajaran ini…",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "amin.placeholder_umum",
+   "halaman": "amin",
+   "id": "Tanya soal waris atau aplikasi…",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "amin.saldo",
+   "halaman": "amin",
+   "id": "{saldo} koin",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "amin.saldo_label",
+   "halaman": "amin",
+   "id": "Saldo koin",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "amin.salin",
+   "halaman": "amin",
+   "id": "Salin",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "amin.sapa_kosong",
+   "halaman": "amin",
+   "id": "Tanya soal waris, atau cara memakai aplikasi ini. AMIN menjawab dari materi {aplikasi}.",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "amin.saran_beda",
+   "halaman": "amin",
+   "id": "Apa bedanya Latihan dan Ujian?",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "amin.saran_mulai",
+   "halaman": "amin",
+   "id": "Aku mulai belajar dari mana?",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "amin.saran_simpan",
+   "halaman": "amin",
+   "id": "Bisa simpan kasus keluargaku?",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "amin.soal_latihan_isi",
+   "halaman": "amin",
+   "id": "Kerjakan di Latihan dulu. Kalau sudah selesai, kamu bisa tanya soal pembahasannya di sini.",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "amin.soal_latihan_judul",
+   "halaman": "amin",
+   "id": "Ini soal latihan",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "amin.sub",
+   "halaman": "amin",
+   "id": "Teman belajar waris",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "amin.tanpa_potong",
+   "halaman": "amin",
+   "id": "Tidak memotong koin.",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "amin.tanya_amin",
+   "halaman": "amin",
+   "id": "Tanya AMIN",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "amin.terhalang",
+   "halaman": "amin",
+   "id": "terhalang {oleh}",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "amin.tidak_sah",
+   "halaman": "amin",
+   "id": "Permintaan ini tidak bisa diproses. Coba tulis ulang pertanyaanmu.",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "amin.tujuan_amin",
+   "halaman": "amin",
+   "id": "Percakapan AMIN",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "amin.tujuan_beranda",
+   "halaman": "amin",
+   "id": "Ke Beranda",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "amin.tujuan_faq",
+   "halaman": "amin",
+   "id": "Pertanyaan yang sering ditanyakan",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "amin.tujuan_glosarium",
+   "halaman": "amin",
+   "id": "Glosarium",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "amin.tujuan_izin_konteks",
+   "halaman": "amin",
+   "id": "Izinkan AMIN melihat isi halaman",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "amin.tujuan_lab",
+   "halaman": "amin",
+   "id": "Buka di Lab",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "amin.tujuan_latihan",
+   "halaman": "amin",
+   "id": "Buka Latihan",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "amin.tujuan_materi",
+   "halaman": "amin",
+   "id": "Buka pelajaran",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "amin.tujuan_privasi",
+   "halaman": "amin",
+   "id": "Kebijakan privasi",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "amin.tujuan_riwayat",
+   "halaman": "amin",
+   "id": "Buka Riwayat",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "amin.tujuan_rujukan",
+   "halaman": "amin",
+   "id": "Buka rujukan",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "amin.tujuan_tanya_jawab",
+   "halaman": "amin",
+   "id": "Tanya-jawab waris",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "amin.tutup",
+   "halaman": "amin",
+   "id": "Tutup AMIN",
+   "ar": null,
+   "versiTerbit": 873
   }
  ]
 }

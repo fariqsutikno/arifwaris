@@ -4,6 +4,7 @@
 
 import { useState } from 'react';
 import type { SoalKuis } from '@waris/content';
+import { useTandaiLayarSoal } from '../../amin/layarSoal';
 import { putar } from '../../suara';
 import { Ikon } from '../../ui/Ikon';
 import { Sebaris } from './Sebaris';
@@ -28,6 +29,7 @@ interface Props {
 }
 
 export function KartuSoalKuis({ soal, label = soal.kode, sembunyikanLabel, mode = 'langsung', saatDijawab, dipilihAwal }: Props) {
+  useTandaiLayarSoal();   // AMIN mati selama ada kartu soal di layar (spec AMIN 3.1)
   const [dipilih, setDipilih] = useState<number | null>(dipilihAwal ?? null);
   const sudahMenjawab = dipilih !== null;
   const tampilkanNilai = sudahMenjawab && mode === 'langsung';
