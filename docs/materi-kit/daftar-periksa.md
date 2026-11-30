@@ -24,6 +24,8 @@
 - [ ] Kalimat lengkap dan baku (EYD V, KBBI, pola SPOK), dengan kata penghubung yang membuat alurnya runtut (`panduan-gaya.md` bagian 1, 3, dan 4).
 - [ ] Satu istilah untuk satu konsep di seluruh pelajaran.
 - [ ] Nada pengajar muda yang tenang dan berwibawa; tidak kaku, tidak santai, tidak patah-patah (`panduan-gaya.md` bagian 2 dan 8).
+- [ ] Isi setingkat kuliah, bahasa bisa diikuti pelajar SMP, nada tetap serius (`panduan-gaya.md` pembuka).
+- [ ] Tidak ada gejala tulisan kaku (`panduan-gaya.md` bagian 9), dan tiap paragraf terasa setara dengan paragraf sejenis di dua contoh jadi.
 
 ## Teknis
 - [ ] `pnpm materi:cek <berkas>` lolos tanpa galat.

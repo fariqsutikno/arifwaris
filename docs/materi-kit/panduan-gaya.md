@@ -7,6 +7,11 @@ materi, bukan sedang membaca naskah akademik yang kaku atau percakapan yang terl
 Yang diutamakan adalah kejelasan, ketepatan, dan kelengkapan penjelasan. Bahasa boleh dibuat lebih ringan, tetapi
 tidak dengan menghilangkan alasan, hubungan sebab-akibat, atau rincian fikih yang diperlukan.
 
+**Isi setingkat kuliah, bahasa setingkat SMP.** Kedalaman materi tidak dikurangi: alasan, syarat, pengecualian, dan
+khilaf tetap lengkap seperti di perkuliahan. Yang disederhanakan hanya bahasanya: kata sehari-hari, satu langkah pikir
+per kalimat, istilah dijelaskan saat pertama muncul, dan contoh angka sebelum kaidah umum. Sederhana tidak berarti
+main-main: nadanya tetap serius dan berwibawa.
+
 ## 1. Kaidah bahasa
 
 - Ikuti **EYD (Ejaan yang Disempurnakan) edisi V** dan ejaan **KBBI**. Contoh: *praktik* (bukan praktek),
@@ -153,3 +158,27 @@ Bacalah setiap paragraf dengan suara pelan, lalu periksa:
 
 Jika sebuah kalimat terasa sulit, perbaiki susunannya terlebih dahulu. Jangan langsung menghapus rincian yang
 membuat penjelasan tersebut lengkap.
+
+## 9. Gejala tulisan kaku
+
+Ejaan yang benar tidak otomatis membuat tulisan enak dibaca. Tulisan bisa lolos EYD dan KBBI, tetapi tetap terasa
+seperti laporan atau terjemahan mesin. Patokannya adalah **dua contoh jadi** (`contoh/5-1-hajb.md` dan
+`contoh/6-2-aul.md`): bila sebuah paragraf terasa lebih berat, lebih datar, atau lebih kaku daripada paragraf
+setara di contoh, paragraf itu perlu ditulis ulang walaupun tidak ada kaidah ejaan yang dilanggar.
+
+| Gejala | Kaku | Lebih alami |
+|---|---|---|
+| Pembuka bagian yang seragam | "Pada bagian ini, kita akan membahas syarat *'aul*." di awal setiap bagian | Langsung ke gagasannya, atau jembatan yang khusus untuk bagian itu: "Tidak semua ashl dapat mengalami *'aul*." |
+| Penanda urutan di mana-mana | "Pertama, … Kedua, … Ketiga, …" pada hal yang bukan pembagian jenis atau langkah | Prosa biasa. Penanda urutan dipakai bila memang ada pembagian jenis atau langkah berurutan. |
+| Daftar butir menggantikan penjelasan | Alasan dan sebab-akibat dipotong menjadi butir pendek | Tulis sebagai paragraf. Butir hanya untuk rincian yang sejajar. |
+| Kata rujuk berulang | "Hal tersebut … Kaidah tersebut … Dalam hal ini …" dalam satu paragraf | Sebut bendanya, atau gabungkan kalimat sehingga rujukan tidak perlu diulang. |
+| Kata kerja dibendakan | "melakukan pembagian", "dilakukan penentuan bagian" | "membagi", "menentukan bagian" (bagian 4). |
+| Pembuka kalimat yang tidak berisi | "Perlu diketahui bahwa …", "Perlu diperhatikan bahwa …", "Adapun …" berulang | Langsung ke isinya. "Perhatikan …" cukup sesekali untuk hal yang memang mudah terlewat. |
+| Subjek diulang setiap kalimat | "Ahli waris tersebut … Ahli waris tersebut juga …" | Subjek tidak disebut ulang jika sudah jelas (bagian 1). |
+| Irama rata | Beberapa kalimat panjang berturut-turut dengan susunan yang sama | Variasikan panjang dan susunan kalimat (bagian 4). |
+| Definisi bergaya kamus | Setiap konsep dibuka "X adalah …", lalu langsung daftar syarat | Mulai dari keadaan atau kasus yang memunculkan pertanyaan, baru definisinya (bagian 3; lihat pembuka `5-1-hajb`). |
+| Penutup yang mengulang | "Dengan demikian, dapat disimpulkan bahwa …" di akhir bagian | Hapus. Rangkuman hanya di "Ringkasnya" (bagian 6). |
+| Ajakan yang mekanis | "kita" atau "kamu" di setiap paragraf | Sapaan hanya ketika memang membantu (bagian 2). |
+
+Saat memperbaiki ejaan atau ketepatan fikih, jangan membuat kalimat menjadi lebih kaku. Rumusan perbaikan harus
+lolos kedua-duanya: tepat menurut KB dan enak dibaca seperti contoh.

@@ -82,5 +82,5 @@ PR #53 (muat ulang) menghentikan tautan saat kasus dihapus. Sisa celahnya: kasus
 
 - [x] Slug akses tautan baru selalu 16 karakter acak dari `crypto.getRandomValues`; tidak ada lagi `Math.random` di jalur bagikan. (`apps/web/src/slugBagikan.ts`)
 - [x] Check `slug_tautan_acak` dan `revoke` aktif di produksi; `pnpm` test DB (pgTAP) hijau. (dicek 2026-11-30: check ada, `authenticated` hanya SELECT/INSERT/UPDATE/DELETE, tabel 0 baris, `pnpm db:tes` PASS)
-- [ ] Pengaturan Auth produksi T6 dicek dan dicatat. **Menunggu pemilik** (dasbor Supabase, tidak bisa dibaca lewat konektor).
+- [x] Pengaturan Auth produksi T6 dicek pemilik 2026-11-30: pendaftaran email/password nonaktif dan Secure email change aktif (dilaporkan pemilik di chat; dasbor tidak bisa dibaca lewat konektor).
 - [x] (Opsional, PR terpisah) daftar tautan aktif di halaman akun. (`akun/TautanDibagikanSaya.tsx`, dipasang di `ModalProfil`)
