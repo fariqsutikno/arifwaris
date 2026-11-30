@@ -67,6 +67,9 @@ const labelLanjutan = (lanjutan: Lanjutan): string =>
 const labelMadzhab = (madzhab: TabelContoh['madzhab']): string =>
   madzhab === 'SYF' ? t('amin.madzhab_syf') : madzhab === 'HNB' ? t('amin.madzhab_hnb') : madzhab === 'HNF' ? t('amin.madzhab_hnf') : t('amin.madzhab_mlk');
 
+// Server mengirim bagian apa adanya dari engine ('1/6 + Ashabah'); kata Ashabah dari diksi, pecahan tetap.
+const teksBagian = (bagian: string | null): string => (bagian ?? '').split(' + ').map(potong => (potong === 'Ashabah' ? t('hitung.ashabah') : potong)).join(' + ');
+
 export function KartuContoh({ contoh }: { contoh: TabelContoh }) {
   return (
     <div className="amin-contoh">
@@ -79,7 +82,7 @@ export function KartuContoh({ contoh }: { contoh: TabelContoh }) {
             return (
               <tr key={`${baris.kunci}|${baris.status}`} className={mewarisi ? undefined : 'gugur'}>
                 <td>{baris.jumlah > 1 ? `${baris.jumlah} ${nama.toLowerCase()}` : nama}</td>
-                <td>{mewarisi ? baris.bagian : baris.status === 'mahjub' ? t('amin.status_mahjub') : t('amin.status_mamnu')}</td>
+                <td>{mewarisi ? teksBagian(baris.bagian) : baris.status === 'mahjub' ? t('amin.status_mahjub') : t('amin.status_mamnu')}</td>
               </tr>
             );
           })}

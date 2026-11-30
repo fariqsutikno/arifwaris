@@ -17,20 +17,23 @@ export function buatAminSupabase(klien: SupabaseClient): RepositoriAmin {
       const { data, error } = await klien.functions.invoke('amin', { body: permintaan });
       if (!error) return data as BalasanAmin;
       // Galat HTTP fungsi (401/402/400/502) membawa BalasanAmin `ok: false` di badan; selain itu jaringan.
-      const badan = await (error as { context?: Response }).context?.json?.().catch(() => null) as BalasanAmin | null | undefined;
-      return badan && badan.ok === false ? badan : { ok: false, galat: 'GAGAL_AI' };
+      const konteks = (error as { context?: Response }).context;
+      const badan = await konteks?.json?.().catch(() => null) as BalasanAmin | null | undefined;
+      if (badan && badan.ok === false) return badan;
+      // 401 dari gateway (token kedaluwarsa/tak ada) tidak membawa badan fungsi: tetap berarti belum masuk, bukan galat AI.
+      return { ok: false, galat: konteks?.status === 401 ? 'BELUM_MASUK' : 'GAGAL_AI' };
     },
     async bacaDaftarPercakapanAmin() {
       const baris = await hasil(klien.from('percakapan_amin')
         // Hanya kolom yang dipakai ringkasan (pertanyaan, ada-tidaknya contoh), bukan seluruh isi jawaban.
         .select('id, halaman, judul_halaman, dibuat_pada, diperbarui_pada, pesan_amin(peran, pertanyaan:isi->>pertanyaan, contoh:isi->contoh)')
-        .order('diperbarui_pada', { ascending: false }).order('pada', { referencedTable: 'pesan_amin' }).limit(BATAS_DAFTAR_PERCAKAPAN)) as any[];
+        .order('diperbarui_pada', { ascending: false }).order('pada', { referencedTable: 'pesan_amin' }).order('peran', { referencedTable: 'pesan_amin', ascending: false }).limit(BATAS_DAFTAR_PERCAKAPAN)) as any[];
       return baris.map(isi => keRingkas(isi, (isi.pesan_amin ?? []).map((p: any) => ({ peran: p.peran, isi: { pertanyaan: p.pertanyaan, contoh: p.contoh } }))));
     },
     async bacaPercakapanAmin(id) {
       const baris = await hasil(klien.from('percakapan_amin')
         .select('id, halaman, judul_halaman, dibuat_pada, diperbarui_pada, pesan_amin(id, peran, isi, biaya, nilai, pada)')
-        .eq('id', id).order('pada', { referencedTable: 'pesan_amin' }).maybeSingle()) as any;
+        .eq('id', id).order('pada', { referencedTable: 'pesan_amin' }).order('peran', { referencedTable: 'pesan_amin', ascending: false }).maybeSingle()) as any;
       if (!baris) return null;
       const pesan: PesanAmin[] = (baris.pesan_amin as any[]).map(p => ({ id: p.id, peran: p.peran, pada: p.pada, biaya: p.biaya, nilai: p.nilai, isi: p.isi }));
       return { ...keRingkas(baris, baris.pesan_amin), pesan } satisfies PercakapanAmin;

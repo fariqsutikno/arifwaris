@@ -1,5 +1,20 @@
 {
   "extends": "../tsconfig.base.json",
-  "compilerOptions": { "noEmit": true, "composite": false, "resolveJsonModule": true, "types": ["node", "vite/client"] },
-  "include": [".", "../packages/content/src/raw.d.ts"]
+  "compilerOptions": {
+    "noEmit": true,
+    "composite": false,
+    "resolveJsonModule": true,
+    "types": [
+      "node",
+      "vite/client"
+    ],
+    "allowImportingTsExtensions": true
+  },
+  "include": [
+    ".",
+    "../packages/content/src/raw.d.ts"
+  ],
+  "exclude": [
+    "amin-kontrak"
+  ]
 }

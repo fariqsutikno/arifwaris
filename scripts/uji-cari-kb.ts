@@ -41,15 +41,15 @@ ${tanya(PERTANYAAN_OVERLAY, 'SYF')}
 ${tanya(PERTANYAAN_OVERLAY, 'HNB')}
 rollback;`;
 const keluaran = execFileSync('psql', [env.DB_URL, '-v', 'ON_ERROR_STOP=1', '-qtA'], { input: sql, encoding: 'utf8', maxBuffer: 64 * 1024 * 1024 }).trim().split('\n');
-const hasil = new Map(keluaran.filter(b => b.includes('|')).map(b => { const [q, m, daftar] = b.split('|'); return [`${q}|${m}`, daftar ? daftar.split(',').map(d => d.split('~')) : []]; }));
+const hasil = new Map<string, string[][]>(keluaran.filter(b => b.includes('|')).map(b => { const [q = '', m = '', daftar = ''] = b.split('|'); return [`${q}|${m}`, daftar ? daftar.split(',').map(d => d.split('~')) : []]; }));
 
 for (const [q, pola] of KASUS) {
   const baris = hasil.get(`${q}|SYF`);
   assert.ok(baris && baris.length >= 1, `0 potongan untuk "${q}"`);
-  assert.ok(baris.some(([id]) => pola.test(id)), `tak ada potongan relevan ${pola} untuk "${q}": ${baris.map(b => b[0]).join(', ')}`);
+  assert.ok(baris.some(([id = '']) => pola.test(id)), `tak ada potongan relevan ${pola} untuk "${q}": ${baris.map(b => b[0]).join(', ')}`);
   assert.ok(baris.every(([, m]) => m === 'SYF'), `potongan overlay keluar untuk kartu SYF: "${q}"`);
   console.log(`ok "${q}" → ${baris.map(b => b[0]).slice(0, 3).join(', ')}`);
 }
-assert.ok(hasil.get(`${PERTANYAAN_OVERLAY}|SYF`).every(([, m]) => m === 'SYF'), 'overlay Hanbali bocor ke kartu SYF');
-assert.ok(hasil.get(`${PERTANYAAN_OVERLAY}|HNB`).some(([, m]) => m === 'HNB'), 'overlay Hanbali tak muncul untuk kartu HNB');
+assert.ok((hasil.get(`${PERTANYAAN_OVERLAY}|SYF`) ?? []).every(([, m]) => m === 'SYF'), 'overlay Hanbali bocor ke kartu SYF');
+assert.ok((hasil.get(`${PERTANYAAN_OVERLAY}|HNB`) ?? []).some(([, m]) => m === 'HNB'), 'overlay Hanbali tak muncul untuk kartu HNB');
 console.log('ok overlay: SYF tanpa potongan HNB; HNB memuatnya');
