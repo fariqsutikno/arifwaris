@@ -82,3 +82,87 @@ Hasil akhir: QA-1 0 WAJIB terbuka; QA-2 0 WAJIB terbuka; mesin 0 galat/0 peringa
 
 </details>
 
+## 3-2-orang-tua-kakek-nenek · putaran 1
+| id | QA | tingkat | lokasi (judul bagian + kutipan ≤ 15 kata) | masalah | dasar | status |
+|----|----|---------|------------------------------------------|---------|-------|--------|
+| 3-2-orang-tua-kakek-nenek-1 | QA-1 | WAJIB | "Ayah: tiga keadaan" · "far'u warits mudażkar… far'u warits muannaṡ" | Satu konsep dipanggil dua istilah; pelajar harus menerjemahkan ulang. | panduan-gaya 5; daftar-periksa Bahasa | diperbaiki |
+| 3-2-orang-tua-kakek-nenek-2 | QA-1 | WAJIB | "Mengapa ayah mendapat dua kali bagian ibu?" · "Perhatian sekarang beralih ke orang tua" | Pembuka mengumumkan rencana pelajaran. | panduan-gaya 9 | diperbaiki |
+| 3-2-orang-tua-kakek-nenek-3 | QA-1 | SARAN | "Ibu: 1/3, 1/6, atau 1/3 sisa" · "tidak memakai keduanya secara biasa" | Frasa kabur; keadaan ketiga dijelaskan dengan menyangkal. | panduan-gaya 4, 8 | diperbaiki |
+| 3-2-orang-tua-kakek-nenek-4 | QA-1 | SARAN | "Cara memeriksa saat menghitung" · "Mulai dari siapa yang hadir, lalu dari apa" | Kalimat kedua kehilangan subjek. | panduan-gaya 4 | diperbaiki |
+| 3-2-orang-tua-kakek-nenek-5 | QA-1 | SARAN | "Kakek menggantikan ayah" · "keduanya muncul dari satu sebab" | Sebab yang disebut hanya mencakup perbedaan pertama. | panduan-gaya 3 | diperbaiki |
+| 3-2-orang-tua-kakek-nenek-6 | QA-1 | SARAN | "Nenek: satu bagian untuk semua" · "Kakek hanya menghalangi nenek yang terhubung" | Mengulang isi §4 tanpa rujukan. | panduan-gaya 6 | diperbaiki |
+| 3-2-orang-tua-kakek-nenek-7 | QA-1 | SARAN | "Ayah: tiga keadaan" · blok `dasar` 286–295 karakter | Blok `dasar` lebih panjang daripada contoh. | format-materi; contoh 5-1 | diperbaiki |
+| 3-2-orang-tua-kakek-nenek-8 | QA-1 | SARAN | "Ibu" · blok `bandingan` untuk satu orang lintas keadaan | Blok `bandingan` dipakai bukan pada tempatnya. | format-materi | diperbaiki |
+| ortu-1 | QA-2 | WAJIB | "Ayah: tiga keadaan" · "Ibnu al-Mundzir menukil kesepakatan ulama" | Penukil ijma' tiga keadaan ayah di KB adalah al-Mughni, bukan Ibnu al-Mundzir. | 04.5 [R04-5]; 18.4 | diperbaiki |
+| ortu-2 | QA-2 | SARAN | "Kakek menggantikan ayah" · "Pendapat yang paling sahih dan paling masyhur" | Tarjih R04-6 hanya untuk butir fardh + ta'shib, bukan seluruh tiga keadaan dan hajb. | 04.6 [R04-6] | diperbaiki |
+| ortu-3 | QA-2 | SARAN | "Nenek" · "nenek dekat dari pihak ibu menghalangi nenek jauh" | Titik khilaf K04-1 disajikan sebagai kaidah [SYF] polos tanpa lawannya. | 04.8 K04-1 [R04-9] | diperbaiki |
+| ortu-4 | QA-2 | SARAN | "Mengapa ayah mendapat dua kali bagian ibu?" · "ayah berakhir dengan dua kali" | Generalisasi; 2:1 hanya saat far'u warits muannats saja. | 04.5, 04.7 | diperbaiki |
+| ortu-5 | QA-2 | SARAN | "Ringkasnya" · "dengan dua perbedaan" | R04-6 mencatat empat hal; "dua perbedaan" perlu keterangan. | 04.6 [R04-6] | diperbaiki |
+
+Hasil putaran 1: QA-1 8 temuan (2 WAJIB); QA-2 5 temuan (1 WAJIB); klaim fikih diperiksa: 14.
+Putusan rasa: di bawah contoh (pembanding: `contoh/5-1-hajb.md` pembuka dan "Enam ahli waris yang tidak pernah gugur"; `contoh/6-2-aul.md` "Kapan 'aul terjadi").
+
+## 3-2-orang-tua-kakek-nenek · putaran 2
+| id | QA | tingkat | lokasi (judul bagian + kutipan ≤ 15 kata) | masalah | dasar | status |
+|----|----|---------|------------------------------------------|---------|-------|--------|
+| 3-2-r2-1 | QA-1 | WAJIB | "Kakek menggantikan ayah" · "keduanya muncul dari satu sebab" | Sebab-akibat salah: perbedaan kedua ('umariyyatain) bukan soal kedudukan terhadap nenek. | panduan-gaya 3, 8 | diperbaiki |
+| 3-2-r2-2 | QA-1 | SARAN | "Cara memeriksa saat menghitung" · "diperiksa dengan urutan yang tetap" | Kata "urutan" tiga kali; pembuka mendatar. | panduan-gaya 9 | diperbaiki |
+| 3-2-r2-3 | QA-1 | SARAN | blok `cara-berpikir` · "Apakah ada far'u warits laki-laki? -> … ibu 1/6" | Satu baris memuat dua orang sekaligus. | format-materi bagian 4 | diperbaiki |
+| 3-2-r2-4 | QA-1 | SARAN | "Kakek dan dua nenek" · "Ayah hanya mendapat 1/6 karena ada anak laki-laki" | Kalimat sebab diulang dua kali berurutan. | panduan-gaya 4 | diperbaiki |
+| 3-2-r2-5 | QA-1 | SARAN | "Ringkasnya" · "bergantung pada keturunan dan pada jumlah saudara" | Jumlah saudara hanya memengaruhi ibu. | panduan-gaya 3, 5 | diperbaiki |
+| 3-2-r2-6 | QA-1 | SARAN | setelah blok `cara-berpikir` | Dua baris kosong; berkas lain satu. | format-materi | diperbaiki |
+| ortu-r2-1 | QA-2 | WAJIB | "Ringkasnya" · "nenek yang lebih dekat menggugurkan yang lebih jauh" | Generalisasi tanpa syarat; posisi [SYF] asimetris, yang ditulis justru posisi Hanafi/Hanbali. | 04.8 [R04-9]; K04-1 | diperbaiki |
+| ortu-r2-2 | QA-2 | SARAN | "Ringkasnya" · "kakek dan nenek baru mewarisi ketika ayah dan ibu tidak ada" | Syarat kakek dan nenek digabung. | 04.5–4.6; 04.8 [R04-10] | diperbaiki |
+| ortu-r2-3 | QA-2 | SARAN | "Nenek" · "Madzhab Hanafi dan Hanbali berbeda pada satu titik" | Klaim hajb antar-nenek tanpa blok `dasar` bertoken R04-9. | 04.8 [R04-9] | diperbaiki |
+| ortu-r2-4 | QA-2 | SARAN | "Kakek menggantikan ayah" · "Perbedaan lain di luar bagian" | Pertemuan kakek–saudara justru mengubah bagian kakek. | 04.6 butir 3; 08 | diperbaiki |
+| ortu-r2-5 | QA-2 | SARAN | "Cek pemahaman" K-3.2-3 · "rujukan: R04-9, R04-10" | R04-9 tidak menopang klaim soal. | 04.8 [R04-10] | diperbaiki |
+
+Hasil putaran 2: temuan putaran 1 tertutup; QA-1 6 temuan baru (1 WAJIB); QA-2 5 temuan baru (1 WAJIB); klaim diperiksa: 30.
+Putusan rasa: setara contoh pada bagian ayah, ibu, dan nenek; di bawah contoh pada bagian kakek dan "Cara memeriksa".
+
+## 3-2-orang-tua-kakek-nenek · putaran 3
+| id | QA | tingkat | lokasi (judul bagian + kutipan ≤ 15 kata) | masalah | dasar | status |
+|----|----|---------|------------------------------------------|---------|-------|--------|
+| N1 | QA-1 | WAJIB | "Kakek menggantikan ayah" · "Perbedaan pertama menyangkut…" | Pembuka tidak berisi; gagasan yang sama diulang tiga kali. | panduan-gaya 4, 9 | diperbaiki |
+| N2 | QA-1 | SARAN | "Nenek" · "ibu memang tidak mengambil bagian nenek" | Ambigu. | panduan-gaya 8 | diperbaiki |
+| N3 | QA-1 | SARAN | "Ibu" · "cukup salah satunya, keduanya tidak dijumlahkan" | Kalimat menggantung. | panduan-gaya 4 | diperbaiki |
+| N4 | QA-1 | SARAN | seluruh berkas · "menghalangi/menutup jalan/menggugurkan" | Tiga istilah untuk hubungan yang sama. | panduan-gaya 5 | diperbaiki |
+| ortu-r3-1 | QA-2 | WAJIB | "Ayah: tiga keadaan" · "tanpa laki-laki sederajat" | KB 04.5 menuntut tidak ada far'u warits laki-laki sama sekali, bukan hanya yang sederajat. | 04.5 [R04-5] | diperbaiki |
+| ortu-r3-2 | QA-2 | SARAN | "Cek pemahaman" K-3.2-3 · "rujukan: R04-10" | Alasan utama (ibu menggugurkan semua nenek) tidak ditopang kode itu. | 04.8 [R04-7]; 06 [R06-3] | diperbaiki |
+| ortu-r3-3 | QA-2 | SARAN | "Kakek menggantikan ayah" · "Ada dua perbedaan yang mengubah hasil" | KB 04.6 mencatat empat perbedaan; butir saudara juga mengubah hasil. | 04.6 [R04-6] | diperbaiki |
+| ortu-r3-4 | QA-2 | SARAN | "Nenek" · "Ibnu al-Mundzir menukil kesepakatan ulama" | Kekuatan sumber dilebihkan; khilaf K04-2 tidak disebut. | 04.8 K04-2 [R04-10] | diperbaiki |
+
+Hasil putaran 3: QA-1 4 temuan (1 WAJIB); QA-2 4 temuan (1 WAJIB); klaim diperiksa: 32.
+Putusan rasa: di bawah contoh pada bagian kakek (pembanding: `contoh/6-2-aul.md` "Kapan 'aul terjadi").
+
+## 3-2-orang-tua-kakek-nenek · pemeriksaan 4 (penutup)
+Semua temuan putaran 1–3 tertutup. QA-1: putusan rasa akhir **setara contoh** (pembanding `contoh/5-1-hajb.md`, bagian "Kaidah pertama–kedua"), 0 WAJIB baru, "layak diteruskan: ya". QA-2: semua bagian yang berubah cocok (rumusan syarat ayah 04.5, pemisahan butir saudara 04.6 + 08.1, blok `dasar` R04-9 dan K04-2, `rujukan` K-3.2-3, Ringkasnya), 0 WAJIB baru, "layak diteruskan: ya".
+Mesin: 0 galat, 0 peringatan.
+
+SARAN yang dibiarkan terbuka (tidak melanggar aturan tertulis):
+- Tabel keadaan ibu: baris pertama (1/3) sebaiknya diberi penanda "kecuali susunan 'umariyyatain" agar tidak terbaca bertentangan dengan baris keempat (1/3 sisa). QA-2 sudah memverifikasi keempat baris sesuai 04.7 dan 07.1.
+- Frasa "bagian yang tidak berasal dari Al-Qur'an" pada 'umariyyatain dapat diganti "hasil ijtihad sahabat, tidak disebut langsung dalam Al-Qur'an".
+
+<details><summary>Tiga paragraf paling kaku (QA-1, putaran penutup)</summary>
+
+1. "Perbedaan pertama menyangkut…" → dibuka dari isi: "Ayah menggugurkannya karena nenek itu ibunya sendiri. Kakek tidak, karena nenek tersebut tidak terhubung kepada almarhum melalui kakek."
+2. "…tetapi tidak sebaliknya: nenek dekat dari pihak ayah…" → "Pada madzhab Syafi'i, jalur ibu lebih kuat: nenek dekat dari pihak ibu menggugurkan nenek jauh dari pihak ayah, sedangkan jalur ayah tidak."
+3. "Dua pemicu inilah… Pemicu pertama adalah… Pemicu kedua adalah…" → satu kalimat: "Ada dua hal yang menurunkan ibu dari 1/3 ke 1/6: adanya far'u warits, atau adanya dua saudara atau lebih. Salah satunya saja sudah cukup."
+
+</details>
+<details><summary>Peta klaim QA-2</summary>
+
+- Tiga keadaan ayah, ijma' al-Mughni → 04.5 [R04-5]; 18.4.
+- Ayah tidak pernah gugur; menghijab hawasyi → 04.5; 06.2, 06.4 [R06-2].
+- Ibu 1/3, 1/6, 1/3 sisa; khilaf Ibnu Abbas → 04.7 [R04-4]; 07.1 [R07-1].
+- Jam' min al-ikhwah 2+, saudara mahjub tetap menghitung → 04.2, 04.7; 06 [R06-6].
+- Kakek menggantikan ayah, tarjih R04-6, tidak menghijab ummul ab → 04.6 [R04-6]; 04.8 [R04-10].
+- Kakek bertemu saudara (muqasamah atau 1/3) → 04.6 butir 3; 08.1–8.2 [R08-1, R08-2]; tautan 10-1.
+- Nenek 1/6 dibagi rata; ibu menggugurkan semua nenek; ayah hanya pihaknya → 04.8 [R04-7, R04-8, R04-10]; 06 [R06-3]; fakta wajib 7.
+- Hajb antar-nenek [SYF] asimetris, khilaf K04-1, K04-2 → 04.8 [R04-9]; 18 K04-1, K04-2.
+- Kasus dan soal (Pak Salim ashl 6, Bu Farida ashl 12, Pak Idris ashl 6, K-3.2-2 = suami 3, ibu 2, kakek 1) → 04.5, 04.7, 04.8; 07.1; kasus 4, 15, 21 bab 16.
+
+</details>
+
+
+
