@@ -1,6 +1,6 @@
 import { describe, expect, test } from 'vitest';
 import {
-  adalahTitikBlocked, AMBANG_MIRIP_SOAL, awalHariBerikutWib, awalHariWib, bacaPanduan, contohDiminta, memuatPendapatLain, pilihPanduan, bacaPenyedia, bacaPermintaan, FRASA_TAK_ADA, kemiripanTeks, kemiripanTerbesar, hitungBiaya, himpunanPecahan, INSTRUKSI_SISTEM, pangkasKartu, perluasPertanyaan, periksaContoh,
+  adalahTitikBlocked, akarKata, akarTeks, AMBANG_MIRIP_SOAL, awalHariBerikutWib, awalHariWib, bacaPanduan, contohDiminta, memuatPendapatLain, pilihPanduan, bacaPenyedia, bacaPermintaan, FRASA_TAK_ADA, kemiripanTeks, kemiripanTerbesar, hitungBiaya, himpunanPecahan, INSTRUKSI_SISTEM, pangkasKartu, perluasPertanyaan, periksaContoh,
   periksaJawaban, rakitSumber, saringCepat, susunPengingat, susunPrompt, tambahKotakAhli,
   type EntriRujukan, type KartuKonteks, type KonteksPemeriksa, type PotonganKb,
 } from './logika';
@@ -74,6 +74,18 @@ describe('saringCepat [spec 11]', () => {
     expect(perluasPertanyaan('Bagaimana anak angkat?')).toBe('Bagaimana anak angkat? tabanni');
     expect(perluasPertanyaan('Kenapa saya tidak dapat bagian?')).toContain('hajb mahjub');
     expect(perluasPertanyaan('Apa itu radd?')).toBe('Apa itu radd?');
+  });
+  test('akar kata: turunan satu akar bertemu; istilah fikih dan kata pendek tak rusak', () => {
+    expect(['membunuh', 'pembunuhan', 'dibunuh'].map(akarKata)).toEqual(['bunuh', 'bunuh', 'bunuh']);
+    expect(['meninggal', 'ditinggalkan', 'tinggal'].map(akarKata)).toEqual(['tinggal', 'tinggal', 'tinggal']);
+    expect(['mewarisi', 'pewaris', 'warisan', 'diwarisi'].map(akarKata)).toEqual(['waris', 'waris', 'waris', 'waris']);
+    expect(['istrinya', 'ibunya', 'pembagian'].map(akarKata)).toEqual(['istri', 'ibu', 'bagi']);
+    expect(['ashabah', 'furudh', 'hajb', 'masalah', 'seibu', 'ayah', 'ibu', 'anak'].map(akarKata)).toEqual(['ashabah', 'furudh', 'hajb', 'masalah', 'seibu', 'ayah', 'ibu', 'anak']);
+  });
+  test('akarTeks: hanya akar yang berubah, ditambah kata pecahan dari "1/4"', () => {
+    expect(akarTeks('Istri dapat 1/4 bila ayah membunuh')).toBe('bunuh seperempat');
+    expect(akarTeks('ayah ibu')).toBe('');
+    expect(perluasPertanyaan('Siapa yang membunuh ayahnya?')).toBe('Siapa yang membunuh ayahnya? qatl bunuh ayah');
   });
 });
 

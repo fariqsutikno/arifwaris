@@ -1,17 +1,19 @@
 // `pnpm amin:kb [--keluar <berkas.json>] [--upsert [--ya]]`: membaca docs/kb/*.md, memotong per sub-bab, lalu
-//   --keluar  menulis JSON [{ id, bab, judul, isi, refs, madzhab }];
+//   --keluar  menulis JSON [{ id, bab, judul, isi, refs, madzhab, akar }];
 //   --upsert  mengisi kb_potongan (service role dari SUPABASE_URL + SUPABASE_SERVICE_ROLE_KEY di shell atau scripts/.env)
 //             dan menghapus baris yang tak ada lagi di KB. Tujuan jarak jauh hanya jalan dengan --ya (seperti bank:bangun).
 // Tanpa keduanya: ringkasan saja.
 import { readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
+import { akarTeks } from '../../supabase/functions/amin/logika.ts';
 import { pilihBerkasKb, potongKb } from './potong';
 
 const FOLDER_KB = join(import.meta.dirname, '../../docs/kb');
 const HOST_LOKAL = ['localhost', '127.0.0.1', '[::1]'];
 
 const berkas = pilihBerkasKb(readdirSync(FOLDER_KB));
-const potongan = berkas.flatMap(nama => potongKb(nama, readFileSync(join(FOLDER_KB, nama), 'utf8')));
+const potongan = berkas.flatMap(nama => potongKb(nama, readFileSync(join(FOLDER_KB, nama), 'utf8')))
+  .map(p => ({ ...p, akar: akarTeks(`${p.judul} ${p.isi}`) }));   // kolom pencarian, bukan isi KB (lihat logika.ts bagian 3)
 const argumen = process.argv.slice(2);
 console.log(`${potongan.length} potongan dari ${berkas.length} berkas`);
 

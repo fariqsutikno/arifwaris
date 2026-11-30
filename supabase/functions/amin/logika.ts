@@ -212,17 +212,76 @@ export function saringCepat(permintaan: Pick<PermintaanAmin, 'pertanyaan' | 'kut
   return { lolos: true };
 }
 
-// ─── 3. Perluasan pertanyaan untuk cari_kb ──────────────────────────────────
+// ─── 3. Pencarian cerdas tanpa AI untuk cari_kb: sinonim glosarium, akar kata, pecahan ─────────────────
+// Dua sisi memakai fungsi yang SAMA supaya kata turunan bertemu: pertanyaan (perluasPertanyaan, tiap permintaan) dan isi potongan
+// (akarTeks, sekali saat `pnpm amin:kb --upsert` → kolom kb_potongan.akar). Akar kata hanya kunci pencocokan, bukan KBBI:
+// "meninggal" dan "ditinggalkan" sama-sama → "tinggal".
 
-// ponytail: dua sinonim dari spec 6.1; tambah dari glosarium (docs/kb/15) bila pengukuran menunjukkan pencarian meleset.
+// Padanan bahasa sehari-hari → istilah KB; sumber: kolom "Arti awam" docs/kb/15_glosarium.md. Hanya yang kata awamnya tidak ada di potongan: sinonim untuk kata yang SUDAH ada di KB (pewaris, kakek) mengangkat istilah langka dan merusak peringkat.
 const SINONIM: readonly [RegExp, string][] = [
   [/\banak angkat\b/i, 'tabanni'],
   [/\btidak (dapat|mendapat|kebagian)\b/i, 'hajb mahjub'],
+  [/\b(halang|menghalangi|terhalang|penghalang|dihalangi)\b/i, 'hajb mani'],
+  [/\borang hilang\b/i, 'mafqud'],
+  [/\b(janin|kandungan|hamil)\b/i, 'haml'],
+  [/\b(kelamin|banci)\b/i, 'khuntsa'],
+  [/\b(membunuh|pembunuh|dibunuh)\b/i, 'qatl'],
+  [/\b(kerabat jauh|paman dari ibu|bibi)\b/i, 'dzawil arham'],
+  [/\bwafat sebelum (harta )?dibagi|meninggal sebelum (harta )?dibagi\b/i, 'munasakhat'],
+  [/\bkeluar dari pembagian\b/i, 'takharuj'],
+  [/\bmemerdekakan budak\b/i, 'wala mutiq'],
+  [/\b(bagian pasti|bagian tetap)\b/i, 'fardh furudh'],
+  [/\butang\b/i, 'hutang'],
+  [/\b(gono-gini|harta bersama)\b/i, 'syirkah'],
 ];
 
+// Pecahan di KB ditulis "1/4"; pengguna menulis "seperempat". Token satu digit tak dicari, jadi kata pecahan ditambahkan ke akar.
+const KATA_PECAHAN: Readonly<Record<string, string>> = {
+  '1/2': 'setengah separuh seperdua', '1/3': 'sepertiga', '2/3': 'duapertiga', '1/4': 'seperempat', '1/6': 'seperenam', '1/8': 'seperdelapan',
+};
+
+// Urut dari yang terpanjang: "mem" harus dicoba sebelum "me". Peluluhan huruf awal (men+inggal → tinggal) hanya untuk men-/meny-/pen-/peny-.
+const AWALAN: readonly [prefiks: string, pengganti: string][] = [
+  ['memper', ''], ['meng', ''], ['meny', 's'], ['mem', ''], ['men', 't'], ['me', ''],
+  ['peng', ''], ['peny', 's'], ['pem', ''], ['pen', 't'], ['pe', ''], ['ber', ''], ['ter', ''], ['di', ''],
+];
+const HURUF_HIDUP = 'aiueo';
+const PANJANG_AKAR_MIN = 4;        // sisa setelah awalan/akhiran derivasi; lebih pendek = bukan kata turunan
+const PANJANG_SISA_PARTIKEL_MIN = 5;   // "masalah" ≠ masa + lah
+const PANJANG_SISA_KEPUNYAAN_MIN = 3;  // "ibunya" → ibu
+
+export function akarKata(kata: string): string {
+  let akar = kata.toLowerCase();
+  const partikel = /(lah|kah|pun)$/.exec(akar);
+  if (partikel && akar.length - partikel[1]!.length >= PANJANG_SISA_PARTIKEL_MIN) akar = akar.slice(0, -partikel[1]!.length);
+  const kepunyaan = /(nya|ku|mu)$/.exec(akar);
+  if (kepunyaan && akar.length - kepunyaan[1]!.length >= PANJANG_SISA_KEPUNYAAN_MIN) akar = akar.slice(0, -kepunyaan[1]!.length);
+
+  let adaAwalan = false;
+  for (const [prefiks, pengganti] of AWALAN) {
+    if (!akar.startsWith(prefiks)) continue;
+    const sisa = akar.slice(prefiks.length);
+    const luluh = pengganti && HURUF_HIDUP.includes(sisa[0] ?? '') ? pengganti + sisa : sisa;
+    if (luluh.length >= PANJANG_AKAR_MIN) { akar = luluh; adaAwalan = true; break; }
+  }
+  const akhiran = ['kan', 'an', ...(adaAwalan ? ['i'] : [])].find(a => akar.endsWith(a) && akar.length - a.length >= PANJANG_AKAR_MIN);
+  return akhiran ? akar.slice(0, -akhiran.length) : akar;
+}
+
+const pecahTeks = (teks: string): string[] => teks.toLowerCase().split(/[^\p{L}\p{N}]+/u).filter(k => k.length >= 2);
+
+/** Akar semua kata yang berubah (satu per kemunculan, supaya frekuensinya ikut) + kata pecahan; dipakai sebagai kolom kb_potongan.akar. */
+export function akarTeks(teks: string): string {
+  const akar = pecahTeks(teks).map(k => [k, akarKata(k)] as const).filter(([k, a]) => a !== k).map(([, a]) => a);
+  const pecahan = (teks.match(/\d+\/\d+/g) ?? []).flatMap(p => KATA_PECAHAN[p] ?? []);
+  return [...akar, ...pecahan].join(' ');
+}
+
 export function perluasPertanyaan(pertanyaan: string): string {
-  const tambahan = SINONIM.filter(([pola]) => pola.test(pertanyaan)).map(([, istilah]) => istilah);
-  return [pertanyaan, ...tambahan].join(' ');
+  const sinonim = SINONIM.filter(([pola]) => pola.test(pertanyaan)).map(([, istilah]) => istilah);
+  const kata = pecahTeks(pertanyaan);
+  const akar = [...new Set(kata.map(akarKata).filter((a, i) => a !== kata[i]))];
+  return [pertanyaan, ...sinonim, ...akar].join(' ');
 }
 
 // ─── 4. Sumber: potongan KB + entri rujukan → token ⟦n⟧ ──────────────────────
