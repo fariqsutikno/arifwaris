@@ -17,6 +17,7 @@ Checklist rinci pra-deploy dan uji curl: `amin-checklist-deploy.md` (**ada di PR
 | 0.5 | 19 panduan fitur ditinjau; entri `privasi-data`, `koin-amin`, `bertanya-ke-amin` diselaraskan dengan teks privasi dan angka koin yang final | pemilik |
 | 0.6 | Keputusan terbuka di `amin-progres.md` sudah dijawab (filter "terjemahkan", AMIN mati di materi berkuis, kutipan tanpa izin konteks, contoh yang gagal ditagih) | **[DIPUTUSKAN PEMILIK]** |
 | 0.7 | Jawab dulu: apakah web produksi (Vercel) sudah memuat tampilan AMIN dari `main`? Bila ya, tombol AMIN sudah terlihat pengguna dan akan menampilkan galat sampai fungsi hidup | pemilik memeriksa |
+| 0.8 | **Saklar tampilan web**: AMIN di web MATI secara bawaan (tanpa `VITE_AMIN_AKTIF=1` tak ada pintu, panel, menu sorot "Tanya AMIN", maupun halaman `#/amin`; rute itu jatuh ke beranda). Nyalakan dengan mengisi `VITE_AMIN_AKTIF=1` di environment Vercel produksi, lalu deploy ulang web, **hanya setelah** fungsi `amin` dideploy dan uji tangan lulus. `VITE_AMIN_PALSU=1` (lokal) ikut menyalakan. Sumber tunggal: `aminDinyalakan()` di `apps/web/src/amin/ketersediaan.ts` | pemilik |
 
 Rahasia: kunci penyedia dan kunci layanan **tidak** ditempel di chat, di commit, atau di berkas dalam repo. Simpan di berkas di luar repo (contoh `~/rahasia/amin-penyedia.json`, izin `600`).
 

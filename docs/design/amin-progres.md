@@ -16,6 +16,7 @@ Pola kerja: sesi Sonnet mengerjakan satu fase di branch sendiri, review Opus di 
 | F7 | Rencana pilot dan kueri pemantauan siap (PR #74). **Pilot dan deploy milik pemilik** | #74 |
 
 ## Yang harus dilakukan berikutnya (urut)
+0. Saklar tampilan web sudah ada: di produksi AMIN **mati bawaan** (tak ada jejaknya di UI). Nyalakan dengan `VITE_AMIN_AKTIF=1` di environment Vercel produksi setelah fungsi `amin` dideploy dan uji tangan lulus (detail: panduan deploy butir 0.8).
 1. Pemilik: ikuti `amin-panduan-deploy-dan-pilot.md` (isi secret, jalankan `pnpm amin:uji-penyedia`, putuskan angka di `amin-hitung-biaya.md`, setujui `amin-draf-privasi.md`, deploy per langkah, pilot).
 
 ## Pencarian KB (RAG): selesai A, B, C terkode (PR #77, digabung)

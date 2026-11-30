@@ -6,6 +6,7 @@
 // Contoh jadi dari materi: `#/lab/contoh/<slug>/<indeksBlok>`.
 // Segmen ekstra pada `/langkah/3/<n>` (URL lama dari alur Babak) diabaikan.
 
+import { aminDinyalakan } from './amin/ketersediaan';
 import { useEffect, useState } from 'react';
 
 export type Rute =
@@ -57,7 +58,7 @@ export function bacaRute(hash: string): Rute {
     return parameter === 'kuis' ? (paket ? { halaman, tab: 'kuis', paket } : { halaman, tab: 'kuis' }) : { halaman, tab: 'hitung' };
   }
   if (halaman === 'k' && parameter) return { halaman: 'dibagikan', slug: parameter };
-  if (halaman === 'riwayat' || halaman === 'peringkat' || halaman === 'amin' || halaman === 'privasi' || halaman === 'syarat') return { halaman };
+  if (halaman === 'riwayat' || halaman === 'peringkat' || (halaman === 'amin' && aminDinyalakan()) || halaman === 'privasi' || halaman === 'syarat') return { halaman };
   if (halaman === 'faq') return parameter ? { halaman, id: parameter } : { halaman };
   if (halaman === 'tanya-jawab') return parameter ? { halaman, slug: parameter } : { halaman };
   if (halaman === 'glosarium') return parameter ? { halaman, id: parameter } : { halaman };
