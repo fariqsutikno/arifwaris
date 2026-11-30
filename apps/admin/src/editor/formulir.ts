@@ -12,7 +12,7 @@ export interface Opsi { nilai: string; label: string }
 
 /** Sumber opsi dropdown: runtime (modul, kelompok FAQ, refs, alasan ahwal yang sudah dipakai) atau statis dari KB
  * (istilah glosarium, judul bab, kunci ahli waris, judul kitab). */
-export type SumberOpsi = 'modul' | 'kelompokFaq' | 'istilah' | 'bab' | 'refs' | 'kunciAhliWaris' | 'kodeAlasan' | 'kitab';
+export type SumberOpsi = 'modul' | 'kelompokFaq' | 'istilah' | 'bab' | 'refs' | 'kunciAhliWaris' | 'kodeAlasan' | 'kitab' | 'tujuanAmin';
 
 /** Bidang identitas: kunci yang dipakai web (URL, progres pengguna), jadi slug entri diambil dari sini dan bidangnya
  * terkunci setelah pernah terbit. Kosong saat simpan → diisi otomatis: `dari` = slug dari bidang itu; `awalan` = kode
@@ -273,6 +273,17 @@ export const FORM_KONTEN: Record<JenisKonten, Bagian[]> = {
       { jalur: 'judulAr', label: 'Judul (Arab)', jenis: 'teks', arab: true, opsional: true },
       { jalur: 'deskripsi', label: 'Deskripsi', jenis: 'teksPanjang', bantuan: 'Satu kalimat tentang isi lembar ringkas ini.' },
       { jalur: 'tautan', label: 'Tautan', jenis: 'tautan', opsional: true, kosongJadiNull: true, contoh: 'https://…' },
+    ] },
+  ],
+  panduan_fitur: [
+    { bidang: [
+      { jalur: 'judul', label: 'Fitur', jenis: 'teks', contoh: 'Menyimpan dan membuka lagi kasus' },
+      { jalur: 'isi', label: 'Penjelasan', jenis: 'teksPanjang',
+        bantuan: 'Dibaca AMIN saat pengguna bertanya cara memakai aplikasi. Tulis singkat, kalimat sederhana, hanya fitur yang benar-benar ada.' },
+      { jalur: 'tujuan', label: 'Halaman tujuan', jenis: 'pilihan', sumberOpsi: 'tujuanAmin', opsional: true, samping: true,
+        bantuan: 'Halaman yang ditawarkan AMIN di akhir jawaban. Kosongkan bila tidak perlu.' },
+      { jalur: 'paramTujuan', label: 'Alamat pelajaran, istilah, atau dalil', jenis: 'teks', opsional: true, samping: true, contoh: '1-1-apa-itu-faraidh',
+        bantuan: 'Wajib diisi bila tujuannya satu pelajaran, satu istilah, atau satu dalil; kosongkan untuk halaman lain.' },
     ] },
   ],
 };

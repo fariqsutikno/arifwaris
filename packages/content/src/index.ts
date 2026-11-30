@@ -15,7 +15,7 @@ export { JENIS_TANYA_JAWAB, type KasusTanyaJawab, type JenisTanyaJawab } from '.
 export type { Syahid, SumberKitab } from './pustaka.js';
 export {
   JENIS_KONTEN, JENIS_FIKIH, KELOMPOK_FAQ_NON_FIKIH, wajibRef, keJson, bacaIsi,
-  type JenisKonten, type IsiKonten, type IsiAhwal, type BarisAhwal, type CocokAhwal, type IsiTeksEdukasi, type IsiCheatsheet, type IsiGlosariumAr,
+  type JenisKonten, type IsiKonten, type IsiAhwal, type BarisAhwal, type CocokAhwal, type IsiTeksEdukasi, type IsiCheatsheet, type IsiPanduanFitur, type IsiGlosariumAr,
 } from './skema.js';
 export { tulisBlok, tulisPelajaran, tulisPotongan } from './tulisBlok.js';
 export { ambilRefs, periksaKonsistensi, type BarisKonten } from './konsistensi.js';
