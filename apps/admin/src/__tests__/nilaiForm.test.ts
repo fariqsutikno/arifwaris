@@ -23,7 +23,7 @@ test('FORM_KONTEN mencakup semua jenis, jalur unik per jenis', () => {
 });
 
 test('snapshot memuat semua jenis', () => {
-  expect(new Set(semuaEntri.map(([, jenis]) => jenis)).size).toBeGreaterThanOrEqual(JENIS_KONTEN.length - 3); // panduan_fitur belum ada di snapshot (hanya di database)
+  expect(new Set(semuaEntri.map(([, jenis]) => jenis)).size).toBeGreaterThanOrEqual(JENIS_KONTEN.filter(jenis => jenis !== 'panduan_fitur').length - 2); // panduan_fitur hanya di database, tidak di snapshot web
 });
 
 describe('bolak-balik isi → form → isi', () => {

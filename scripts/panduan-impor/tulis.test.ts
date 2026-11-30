@@ -7,7 +7,7 @@ const berkas = JSON.parse(readFileSync(new URL('../../konten/panduan-fitur.json'
 
 describe('panduan fitur awal', () => {
   test('semua entri lolos skema dan slug unik', () => {
-    expect(bacaBerkasPanduan(berkas).length).toBeGreaterThanOrEqual(15);
+    expect(bacaBerkasPanduan(berkas).length).toBeGreaterThanOrEqual(19);
   });
   test('slug kembar atau tujuan tak sah ditolak', () => {
     const satu = { slug: 'a', judul: 'A', isi: 'x' };

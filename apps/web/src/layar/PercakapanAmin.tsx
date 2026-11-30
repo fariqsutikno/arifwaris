@@ -1,4 +1,5 @@
-// Halaman `#/amin`: daftar percakapan AMIN per tanggal, buka (apa adanya, tidak bisa dilanjutkan), hapus, dan riwayat koin.
+// Halaman `#/amin`: daftar percakapan AMIN per tanggal, buka (hanya baca; lanjut lewat panel AMIN di halaman yang sama dalam 1 jam),
+// hapus (satu dengan konfirmasi ringan, atau semua), jempol, saldo dan riwayat koin.
 // Disimpan selama akun ada; hanya pemiliknya yang bisa melihat (RLS). Aksi sekunder berupa tautan, bukan tombol berbingkai.
 
 import { useEffect, useState } from 'react';
@@ -18,6 +19,7 @@ export function PercakapanAmin({ sesi, repoAkun, saatMasuk }: { sesi: Sesi | nul
   const [dibuka, setDibuka] = useState<string | null>(null);
   const [konfirmasiSemua, setKonfirmasiSemua] = useState(false);
   const [versi, setVersi] = useState(0);
+  const [gagalHapus, setGagalHapus] = useState(false);
   useEffect(() => {
     if (!repo) return;
     let batal = false;
@@ -26,7 +28,10 @@ export function PercakapanAmin({ sesi, repoAkun, saatMasuk }: { sesi: Sesi | nul
       .catch(() => { if (!batal) setData({ status: 'gagal' }); });
     return () => { batal = true; };
   }, [repo, versi]);
-  const hapus = async (id?: string) => { await repo?.hapusPercakapanAmin(id); setKonfirmasiSemua(false); setDibuka(null); setVersi(isi => isi + 1); };
+  const hapus = async (id?: string) => {
+    try { await repo?.hapusPercakapanAmin(id); setGagalHapus(false); } catch { setGagalHapus(true); return; }
+    setKonfirmasiSemua(false); setDibuka(null); setVersi(isi => isi + 1);
+  };
 
   return (
     <main className="halaman tumpuk">
@@ -36,12 +41,13 @@ export function PercakapanAmin({ sesi, repoAkun, saatMasuk }: { sesi: Sesi | nul
           <p>{t('amin.pc_belum_masuk')}</p>
           {saatMasuk && <p><button type="button" className="tautan-teks" onClick={saatMasuk}>{t('amin.masuk_tombol')}</button></p>}
         </section>
-      ) : dibuka ? <Detail repo={repo} id={dibuka} saatKembali={() => setDibuka(null)} saatHapus={() => void hapus(dibuka)} />
+      ) : dibuka ? <Detail repo={repo} id={dibuka} gagalHapus={gagalHapus} saatKembali={() => { setDibuka(null); setGagalHapus(false); }} saatHapus={() => hapus(dibuka)} />
         : data.status === 'memuat' ? <p role="status">{t('amin.pc_memuat')}</p>
         : data.status === 'gagal' ? <p role="alert">{t('amin.pc_gagal')}</p>
         : (
           <>
             <section className="kartu tumpuk-rapat">
+              {gagalHapus && <p role="alert">{t('amin.pc_hapus_gagal')}</p>}
               {data.daftar.length === 0 ? <p>{t('amin.pc_kosong')}</p> : (
                 <>
                   <p className="amin-pc-aksi">
@@ -77,24 +83,32 @@ export function PercakapanAmin({ sesi, repoAkun, saatMasuk }: { sesi: Sesi | nul
   );
 }
 
-function Detail({ repo, id, saatKembali, saatHapus }: { repo: RepositoriAmin; id: string; saatKembali: () => void; saatHapus: () => void }) {
+function Detail({ repo, id, gagalHapus, saatKembali, saatHapus }: { repo: RepositoriAmin; id: string; gagalHapus: boolean; saatKembali: () => void; saatHapus: () => Promise<void> }) {
   const [percakapan, setPercakapan] = useState<PercakapanAmin | null | undefined>(undefined);
+  const [konfirmasi, setKonfirmasi] = useState(false);
   useEffect(() => { void repo.bacaPercakapanAmin(id).then(setPercakapan).catch(() => setPercakapan(null)); }, [repo, id]);
   return (
     <section className="kartu tumpuk-rapat">
       <p className="amin-pc-aksi">
         <button type="button" className="tautan-teks" onClick={saatKembali}>{t('amin.pc_kembali')}</button>{' '}
-        <button type="button" className="tautan-teks amin-bahaya" onClick={saatHapus}>{t('amin.pc_hapus')}</button>
+        {konfirmasi ? (
+          <>
+            <span>{t('amin.pc_konfirmasi_satu')}</span>{' '}
+            <button type="button" className="tautan-teks amin-bahaya" onClick={() => void saatHapus()}>{t('amin.pc_ya')}</button>{' '}
+            <button type="button" className="tautan-teks" onClick={() => setKonfirmasi(false)}>{t('amin.pc_batal')}</button>
+          </>
+        ) : <button type="button" className="tautan-teks amin-bahaya" onClick={() => setKonfirmasi(true)}>{t('amin.pc_hapus')}</button>}
       </p>
+      {gagalHapus && <p role="alert">{t('amin.pc_hapus_gagal')}</p>}
       {percakapan === undefined ? <p role="status">{t('amin.pc_memuat')}</p> : percakapan === null ? <p role="alert">{t('amin.pc_tidak_ada')}</p> : (
         <div className="amin-pc-isi">
           <p className="amin-sub">{percakapan.judulHalaman}</p>
           {percakapan.pesan.map(pesan => pesan.peran === 'pengguna' && 'pertanyaan' in pesan.isi
             ? <div key={pesan.id} className="amin-tanya">{pesan.isi.kutipan && <q>{pesan.isi.kutipan}</q>}{pesan.isi.pertanyaan}</div>
             : 'jenis' in pesan.isi && pesan.isi.jenis === 'jawaban'
-              ? <JawabanAmin key={pesan.id} jawaban={pesan.isi} nilai={pesan.nilai}
+              ? <JawabanAmin key={pesan.id} jawaban={{ ...pesan.isi, idPesan: pesan.id, biaya: pesan.biaya }} nilai={pesan.nilai}
                   saatNilai={nilai => void repo.nilaiPesanAmin(pesan.id, nilai).then(() => setPercakapan(isi => isi && ({ ...isi, pesan: isi.pesan.map(p => p.id === pesan.id ? { ...p, nilai } : p) })))} />
-              : <p key={pesan.id} className="amin-sub">{t('amin.luar_cakupan_judul')}</p>)}
+              : <p key={pesan.id} className="amin-sub">{'jenis' in pesan.isi && pesan.isi.jenis === 'soal_latihan' ? t('amin.soal_latihan_judul') : t('amin.luar_cakupan_judul')}</p>)}
         </div>
       )}
     </section>
@@ -105,7 +119,7 @@ function Koin({ koin }: { koin: SaldoKoin }) {
   return (
     <section className="kartu tumpuk-rapat">
       <h2>{t('amin.koin_judul')}</h2>
-      {koin.saldo !== null && <p className="amin-sub">{t('amin.koin_ringkas', { saldo: koin.saldo })}</p>}
+      {koin.saldo !== null && <p className="amin-sub">{t(koin.jatah !== null && koin.saldo >= koin.jatah ? 'amin.koin_ringkas_penuh' : 'amin.koin_ringkas', { saldo: koin.saldo })}</p>}
       <ul className="amin-pc-daftar">
         {koin.mutasi.map(mutasi => (
           <li key={mutasi.id}>

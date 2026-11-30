@@ -51,6 +51,9 @@ describe('skema isi konten', () => {
     expect(bacaIsi('panduan_fitur', { judul: 'Lab', isi: 'x', tujuan: 'dapur' }).ok).toBe(false);
     expect(bacaIsi('panduan_fitur', { judul: 'Materi', isi: 'x', tujuan: 'materi' }).ok).toBe(false);
     expect(bacaIsi('panduan_fitur', { judul: 'Lab', isi: 'x', tujuan: 'lab', paramTujuan: 'a' }).ok).toBe(false);
+    expect(bacaIsi('panduan_fitur', { judul: 'FAQ', isi: 'x', tujuan: 'faq' }).ok).toBe(true);
+    expect(bacaIsi('panduan_fitur', { judul: 'FAQ', isi: 'x', tujuan: 'faq', paramTujuan: 'madzhab-apa' }).ok).toBe(true);
+    expect(bacaIsi('panduan_fitur', { judul: 'TJ', isi: 'x', tujuan: 'tanya-jawab', paramTujuan: 'kasus-1' }).ok).toBe(true);
     expect(bacaIsi('glosarium_ar', { istilahId: 'ashabah', makna: 'عصبة' }).ok).toBe(true);
   });
 });

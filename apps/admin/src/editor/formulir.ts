@@ -12,7 +12,7 @@ export interface Opsi { nilai: string; label: string }
 
 /** Sumber opsi dropdown: runtime (modul, kelompok FAQ, refs, alasan ahwal yang sudah dipakai) atau statis dari KB
  * (istilah glosarium, judul bab, kunci ahli waris, judul kitab). */
-export type SumberOpsi = 'modul' | 'kelompokFaq' | 'istilah' | 'bab' | 'refs' | 'kunciAhliWaris' | 'kodeAlasan' | 'kitab' | 'tujuanAmin';
+export type SumberOpsi = 'modul' | 'kelompokFaq' | 'istilah' | 'bab' | 'refs' | 'kunciAhliWaris' | 'kodeAlasan' | 'kitab' | 'tujuanAmin' | 'paramTujuan' | 'paramMateri' | 'paramFaq' | 'paramTanyaJawab';
 
 /** Bidang identitas: kunci yang dipakai web (URL, progres pengguna), jadi slug entri diambil dari sini dan bidangnya
  * terkunci setelah pernah terbit. Kosong saat simpan → diisi otomatis: `dari` = slug dari bidang itu; `awalan` = kode
@@ -282,8 +282,8 @@ export const FORM_KONTEN: Record<JenisKonten, Bagian[]> = {
         bantuan: 'Dibaca AMIN saat pengguna bertanya cara memakai aplikasi. Tulis singkat, kalimat sederhana, hanya fitur yang benar-benar ada.' },
       { jalur: 'tujuan', label: 'Halaman tujuan', jenis: 'pilihan', sumberOpsi: 'tujuanAmin', opsional: true, samping: true,
         bantuan: 'Halaman yang ditawarkan AMIN di akhir jawaban. Kosongkan bila tidak perlu.' },
-      { jalur: 'paramTujuan', label: 'Alamat pelajaran, istilah, atau dalil', jenis: 'teks', opsional: true, samping: true, contoh: '1-1-apa-itu-faraidh',
-        bantuan: 'Wajib diisi bila tujuannya satu pelajaran, satu istilah, atau satu dalil; kosongkan untuk halaman lain.' },
+      { jalur: 'paramTujuan', label: 'Yang dituju', jenis: 'pilihan', sumberOpsi: 'paramTujuan', opsional: true, samping: true,
+        bantuan: 'Muncul bila tujuannya satu pelajaran, istilah, dalil, FAQ, atau kasus tanya jawab. Wajib untuk pelajaran, istilah, dan dalil.' },
     ] },
   ],
 };

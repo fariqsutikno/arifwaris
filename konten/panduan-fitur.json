@@ -1,59 +1,122 @@
 {
-  "_catatan": "DRAF untuk ditinjau pemilik. Isi: penjelasan fitur yang ada di aplikasi hari ini, dibaca AMIN saat pengguna bertanya cara pakai. Masuk ke database sebagai revisi draf lewat `pnpm panduan:impor`; terbit lewat portal setelah ditinjau.",
+  "_catatan": "DRAF untuk ditinjau pemilik. Isi: penjelasan fitur yang ada di aplikasi hari ini, dibaca AMIN saat pengguna bertanya cara pakai. Masuk ke database sebagai revisi draf lewat `pnpm panduan:impor`; terbit lewat portal setelah ditinjau. Menunggu F6: entri `privasi-data` ditulis netral; sebut AMIN/penyedia AI dan janji data hanya setelah kebijakan privasi bagian AI disetujui pemilik.",
   "entri": [
-    { "slug": "lab-hitung", "judul": "Menghitung warisan di Lab Hitung",
-      "isi": "Lab Hitung (ArifLab) adalah tempat menghitung warisan. Kamu mengisi data almarhum, ahli waris, dan hartanya; pengisiannya sekitar 3 menit. Hasilnya berupa siapa mendapat berapa, lengkap dengan alasan tiap angkanya. Kamu bisa memulai dari susunan keluarga yang umum lewat pembuat susunan cepat, atau mengisi satu per satu.",
-      "tujuan": "lab" },
-    { "slug": "baca-hasil", "judul": "Membaca hasil hitungan",
+    {
+      "slug": "lab-hitung",
+      "judul": "Menghitung warisan di Lab Hitung",
+      "isi": "Lab Hitung adalah tempat menghitung warisan. Kamu mengisi data almarhum, ahli waris, dan hartanya; pengisiannya sekitar 3 menit. Hasilnya berupa siapa mendapat berapa, lengkap dengan alasan tiap angkanya. Kamu bisa memulai dari susunan keluarga yang umum lewat pembuat susunan cepat, atau mengisi satu per satu.",
+      "tujuan": "lab"
+    },
+    {
+      "slug": "baca-hasil",
+      "judul": "Membaca hasil hitungan",
       "isi": "Halaman hasil menjawab \"Siapa dapat berapa?\" dalam bentuk tabel, lalu menunjukkan langkah perhitungannya satu per satu. Sebelum dibagi, harta almarhum dipakai dulu untuk biaya pengurusan jenazah, lalu hutang, lalu wasiat; yang dibagikan hanya sisanya. Hasil ini menurut madzhab yang kamu pilih, untuk belajar. Pembagian nyata sebaiknya dimusyawarahkan dengan ahli faraidh atau ustadz setempat.",
-      "tujuan": "lab" },
-    { "slug": "cek-cerita", "judul": "Memeriksa cerita kasus sebelum dihitung",
+      "tujuan": "lab"
+    },
+    {
+      "slug": "cek-cerita",
+      "judul": "Memeriksa cerita kasus sebelum dihitung",
       "isi": "Sebelum menghitung, aplikasi membacakan kasusmu dalam bentuk cerita singkat dan bertanya, \"Sudah benar ceritanya?\". Kalau ada yang keliru, ubah dulu supaya hitungannya tidak meleset.",
-      "tujuan": "lab" },
-    { "slug": "keadaan-belum-pasti", "judul": "Kalau keadaan ahli waris belum pasti",
+      "tujuan": "lab"
+    },
+    {
+      "slug": "keadaan-belum-pasti",
+      "judul": "Kalau keadaan ahli waris belum pasti",
       "isi": "Kadang keadaan belum jelas, misalnya ada bayi yang belum lahir atau ada orang yang kabarnya belum diketahui. Bagian yang bergantung pada hal itu disimpan dulu (mauquf), dan aplikasi menampilkan tiap kemungkinannya dengan kalimat \"Bagaimana kalau…\". Setelah keadaannya jelas, buka kasusnya lagi dan ubah jawabannya. Kalau kemungkinannya terlalu banyak, aplikasi meminta kamu memastikan sebagian orang dulu.",
-      "tujuan": "lab" },
-    { "slug": "pilih-madzhab", "judul": "Memilih madzhab",
+      "tujuan": "lab"
+    },
+    {
+      "slug": "pilih-madzhab",
+      "judul": "Memilih madzhab",
       "isi": "Hitungan dasar mengikuti madzhab Syafi'i. Kamu bisa mengganti madzhab ke Hanbali, Hanafi, atau Maliki, dan melihat bagian \"Kata madzhab lain\" untuk membandingkan. Titik yang berbeda dari Syafi'i diberi tanda, dan tiap titik menyebut sumbernya. Sebagian kecil titik di madzhab selain Syafi'i masih bersumber nukilan sekunder (Lahim dan Ithraa).",
-      "tujuan": "lab" },
-    { "slug": "simpan-kasus", "judul": "Menyimpan dan membuka lagi kasus",
+      "tujuan": "lab"
+    },
+    {
+      "slug": "simpan-kasus",
+      "judul": "Menyimpan dan membuka lagi kasus",
       "isi": "Kasus yang kamu hitung tersimpan di Riwayat hitung, termasuk isian yang belum lengkap, jadi bisa dilanjutkan kapan saja. Kalau kamu masuk dengan akun, kasusnya ikut tersimpan di akunmu dan hanya kamu yang bisa melihatnya. Dari riwayat kamu bisa membuka, melanjutkan, atau menghapus kasus.",
-      "tujuan": "riwayat" },
-    { "slug": "bagikan-kasus", "judul": "Membagikan kasus ke orang lain",
+      "tujuan": "riwayat"
+    },
+    {
+      "slug": "bagikan-kasus",
+      "judul": "Membagikan kasus ke orang lain",
       "isi": "Di halaman hasil ada tombol Bagikan. Kamu perlu masuk dengan Google dulu. Ada tiga pilihan: siapa saja yang punya tautan (tanpa perlu masuk), email tertentu saja (mereka masuk dengan email itu), atau hanya kamu. Tautan boleh kamu tentukan sendiri: 3 sampai 40 karakter huruf kecil, angka, dan strip. Kalau kasusnya dihapus, tautannya ikut berhenti.",
-      "tujuan": "riwayat" },
-    { "slug": "belajar", "judul": "Belajar lewat materi",
+      "tujuan": "riwayat"
+    },
+    {
+      "slug": "belajar",
+      "judul": "Belajar lewat materi",
       "isi": "Halaman Belajar berisi materi berurutan dari pengantar sampai menghitung, dengan progres yang tersimpan dan daftar \"Terakhir kamu buka\". Ada juga cheatsheet, yaitu ringkasan satu halaman yang bisa dicetak atau disimpan, dan tombol untuk membuka contoh di Lab Hitung.",
-      "tujuan": "materi", "paramTujuan": "1-1-apa-itu-faraidh" },
-    { "slug": "latihan", "judul": "Latihan soal hitung dan kuis",
+      "tujuan": "materi",
+      "paramTujuan": "1-1-apa-itu-faraidh"
+    },
+    {
+      "slug": "latihan",
+      "judul": "Latihan soal hitung dan kuis",
       "isi": "Halaman Latihan punya dua bagian. Soal hitung melatih menghitung dari kasus nyata. Kuis konsep menguji pemahaman per bab, dan ada kuis acak dari semua bab. Nilai terbaik tiap paket disimpan dan diberi predikat: Perlu diulang, Cukup, Baik, atau Sangat baik. Soal yang salah bisa diulang tersendiri tanpa mengubah nilai terbaik.",
-      "tujuan": "latihan" },
-    { "slug": "latihan-vs-ujian", "judul": "Beda mode Latihan dan Ujian",
+      "tujuan": "latihan"
+    },
+    {
+      "slug": "latihan-vs-ujian",
+      "judul": "Beda mode Latihan dan Ujian",
       "isi": "Saat memulai kuis kamu memilih mode. Di mode latihan, jawaban yang tepat dan pembahasannya muncul setiap selesai menjawab satu soal. Di mode ujian ada batas waktu, dan jawaban yang tepat baru muncul setelah kamu selesai atau waktu habis.",
-      "tujuan": "latihan" },
-    { "slug": "xp-streak-peringkat", "judul": "XP, streak, dan papan peringkat",
-      "isi": "XP didapat dari pelajaran, soal, dan kuis yang pertama kali diselesaikan, ditambah 2 XP tiap hari aktif. Streak menghitung berapa hari berturut-turut kamu belajar. Papan peringkat mingguan dimulai Senin pukul 00.00 WIB. Kamu perlu masuk untuk mengumpulkan XP. Ikut papan itu pilihanmu: yang tampil hanya nama tampilan, XP, dan streak, dan bisa dimatikan kapan saja." },
-    { "slug": "glosarium", "judul": "Arti istilah di Glosarium",
-      "isi": "Glosarium menjelaskan istilah faraidh dengan bahasa sehari-hari beserta makna teknisnya, dan menunjukkan di mana istilah itu dipakai. Buka kapan saja saat ada istilah yang belum jelas." },
-    { "slug": "rujukan", "judul": "Melihat dalil di Rujukan",
-      "isi": "Halaman Rujukan memuat dalil yang dipakai aplikasi: ayat Al-Qur'an, hadits, ijma, atsar sahabat, kitab madzhab, dan kaidah hisab (hitungan, bukan hukum fikih). Tiap dalil menunjukkan hukum yang bersandar padanya. Titik yang masih dikaji ditandai dan belum dipakai sebagai hukum." },
-    { "slug": "faq-dan-kasus", "judul": "FAQ dan kasus tanya jawab",
+      "tujuan": "latihan"
+    },
+    {
+      "slug": "tangga-bantuan",
+      "judul": "Petunjuk saat mengerjakan soal hitung",
+      "isi": "Di soal hitung kamu mengisi tabel per kolom lalu menekan Periksa. Kalau sudah dua kali Periksa dan jawabanmu belum benar, muncul tautan \"Butuh petunjuk?\" di kolom pertama yang belum benar. Petunjuk ada dua tingkat, makin lama makin jelas. Kamu juga bisa membuka jawaban satu kolom; kolom itu dianggap benar, tetapi XP soal itu hangus selamanya walau nanti kamu kerjakan ulang. Kolom lain tetap bisa kamu kerjakan sendiri.",
+      "tujuan": "latihan"
+    },
+    {
+      "slug": "xp-streak-peringkat",
+      "judul": "XP, streak, dan papan peringkat",
+      "isi": "XP didapat dari pelajaran, soal, dan kuis yang pertama kali diselesaikan, ditambah 2 XP tiap hari aktif. Streak menghitung berapa hari berturut-turut kamu belajar. Papan peringkat mingguan dimulai Senin pukul 00.00 WIB. Kamu perlu masuk untuk mengumpulkan XP. Ikut papan itu pilihanmu: yang tampil hanya nama tampilan, XP, dan streak, dan bisa dimatikan kapan saja."
+    },
+    {
+      "slug": "glosarium",
+      "judul": "Arti istilah di Glosarium",
+      "isi": "Glosarium menjelaskan istilah faraidh dengan bahasa sehari-hari beserta makna teknisnya, dan menunjukkan di mana istilah itu dipakai. Buka kapan saja saat ada istilah yang belum jelas."
+    },
+    {
+      "slug": "rujukan",
+      "judul": "Melihat dalil di Rujukan",
+      "isi": "Halaman Rujukan memuat dalil yang dipakai aplikasi: ayat Al-Qur'an, hadits, ijma, atsar sahabat, kitab madzhab, dan kaidah hisab (hitungan, bukan hukum fikih). Tiap dalil menunjukkan hukum yang bersandar padanya. Titik yang masih dikaji ditandai dan belum dipakai sebagai hukum."
+    },
+    {
+      "slug": "faq-dan-kasus",
+      "judul": "FAQ dan kasus tanya jawab",
       "isi": "FAQ menjawab pertanyaan yang sering muncul, tentang fikih dan tentang cara memakai aplikasi. Kasus tanya jawab berisi kasus waris sungguhan, seperti sengketa keluarga, beserta penyelesaiannya dari ustadz atau lembaga fatwa.",
-      "tujuan": "faq" },
-    { "slug": "akun-dan-masuk", "judul": "Masuk dengan akun Google",
-      "isi": "Kalkulator dan materi bisa dipakai tanpa akun. Masuk dengan Google diperlukan untuk menyimpan progres belajar supaya ikut ke perangkat lain, mengumpulkan XP, membagikan kasus, dan bertanya ke AMIN.",
-      "tujuan": "privasi" },
-    { "slug": "bertanya-ke-amin", "judul": "Bertanya ke AMIN",
+      "tujuan": "faq"
+    },
+    {
+      "slug": "akun-dan-masuk",
+      "judul": "Masuk dengan akun Google",
+      "isi": "Kalkulator dan materi bisa dipakai tanpa akun. Masuk dengan Google diperlukan untuk menyimpan progres belajar supaya ikut ke perangkat lain, mengumpulkan XP, membagikan kasus, dan bertanya ke AMIN."
+    },
+    {
+      "slug": "bertanya-ke-amin",
+      "judul": "Bertanya ke AMIN",
       "isi": "AMIN adalah teman belajar di aplikasi ini. Ia membantu soal waris Islam dan cara memakai aplikasi, bukan soal lain. Penjelasannya untuk belajar, bukan fatwa. Kamu bisa memilih teks di halaman lalu bertanya tentangnya. Supaya AMIN bisa melihat isi halaman yang sedang kamu buka, kamu perlu memberi izin dulu; tanpa izin, AMIN hanya tahu judul halamannya.",
-      "tujuan": "izin-konteks" },
-    { "slug": "koin-amin", "judul": "Koin AMIN",
+      "tujuan": "izin-konteks"
+    },
+    {
+      "slug": "koin-amin",
+      "judul": "Koin AMIN",
       "isi": "Tiap pertanyaan ke AMIN memakai koin. Saldo koin ada di halaman Percakapan AMIN, bersama riwayat pemakaiannya. Kalau koinmu habis, kamu bisa bertanya lagi besok. Kalau AMIN gagal menjawab, koinmu tidak terpotong.",
-      "tujuan": "amin" },
-    { "slug": "percakapan-amin", "judul": "Percakapan AMIN",
+      "tujuan": "amin"
+    },
+    {
+      "slug": "percakapan-amin",
+      "judul": "Percakapan AMIN",
       "isi": "Percakapanmu dengan AMIN disimpan selama akunmu ada, dan hanya kamu yang bisa melihatnya. Di halaman Percakapan AMIN kamu bisa membuka percakapan lama, menghapus satu percakapan atau semuanya, dan menilai jawaban dengan \"Membantu\" atau \"Kurang membantu\".",
-      "tujuan": "amin" },
-    { "slug": "privasi-data", "judul": "Data yang disimpan aplikasi",
-      "isi": "Aplikasi menyimpan data akun, progres belajar, riwayat dan kasus, serta percakapan AMIN. Data itu tidak dijual dan tidak dipakai untuk iklan. Detail lengkap, termasuk hakmu atas data itu, ada di kebijakan privasi.",
-      "tujuan": "privasi" }
+      "tujuan": "amin"
+    },
+    {
+      "slug": "privasi-data",
+      "judul": "Data yang disimpan aplikasi",
+      "isi": "Aplikasi menyimpan data akun, progres belajar, riwayat dan kasus, serta percakapan AMIN. Rincian lengkap, termasuk hakmu atas data itu, ada di kebijakan privasi.",
+      "tujuan": "privasi"
+    }
   ]
 }

@@ -67,3 +67,7 @@ const bagianDari = (baris: BarisTabel | undefined): string | undefined => {
   return fardh ? `${fardh} + ${TEKS_SISA}` : TEKS_SISA;
 };
 const teksPecahan = ({ n, d }: { n: bigint; d: bigint }): string => { const faktor = n === 0n ? d : fpb(n, d); return `${n / faktor}/${d / faktor}`; };
+
+/** Penanda kasus yang sedang dilihat; kosong untuk halaman tanpa kasus. */
+export const idKasus = (rute: Rute): string =>
+  rute.halaman === 'kalkulator' ? rute.kasus?.id ?? '' : rute.halaman === 'dibagikan' ? rute.slug : rute.halaman === 'contoh' ? `${rute.slug}/${rute.indeks}` : '';

@@ -43,7 +43,7 @@ export function buatAminPalsu(opsi: { jedaMs?: number } = {}): RepositoriAmin {
   return {
     async tanyaAmin(minta): Promise<BalasanAmin> {
       await jeda();
-      if (saldo < 1) return { ok: false, galat: 'KOIN_HABIS', saldo, terisiPada: 'besok 00.00 WIB' };
+      if (saldo < 1) return { ok: false, galat: 'KOIN_HABIS', saldo, terisiPada: new Date(Date.now() + 24 * 60 * 60 * 1000).toISOString() };
       const sekarang = new Date();
       const terakhir = percakapan[0];
       const lanjut = minta.idPercakapan ? percakapan.find(p => p.id === minta.idPercakapan) : undefined;
@@ -73,6 +73,6 @@ export function buatAminPalsu(opsi: { jedaMs?: number } = {}): RepositoriAmin {
     async nilaiPesanAmin(idPesan, nilai) {
       for (const sesi of percakapan) for (const pesan of sesi.pesan) if (pesan.id === idPesan) pesan.nilai = nilai;
     },
-    async bacaSaldoKoin() { return { saldo, mutasi: [...mutasi] }; },
+    async bacaSaldoKoin() { return { saldo, jatah: JATAH_AWAL, mutasi: [...mutasi] }; },
   };
 }

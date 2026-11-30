@@ -12,11 +12,12 @@ export function cariPercakapanLanjut(daftar: readonly RingkasPercakapan[], halam
     ? terakhir : undefined;
 }
 
+/** Isi jawaban di basis data tidak memuat `idPesan` dan `biaya`; keduanya diambil dari barisnya. */
 export function kePesanTampil(percakapan: PercakapanAmin): PesanTampil[] {
   return percakapan.pesan.map((pesan): PesanTampil => {
     const { isi } = pesan;
     if (pesan.peran === 'pengguna' && 'pertanyaan' in isi) return { kunci: pesan.id, jenis: 'tanya', pertanyaan: isi.pertanyaan, ...(isi.kutipan ? { kutipan: isi.kutipan } : {}) };
-    if ('jenis' in isi && isi.jenis === 'jawaban') return { kunci: pesan.id, jenis: 'jawab', jawaban: { ...(isi as JawabanAmin), idPesan: pesan.id }, nilai: pesan.nilai };
+    if ('jenis' in isi && isi.jenis === 'jawaban') return { kunci: pesan.id, jenis: 'jawab', jawaban: { ...(isi as JawabanAmin), idPesan: pesan.id, biaya: pesan.biaya }, nilai: pesan.nilai };
     return { kunci: pesan.id, jenis: 'tetap', sebab: 'jenis' in isi && isi.jenis === 'soal_latihan' ? 'soal_latihan' : 'luar_cakupan' };
   });
 }

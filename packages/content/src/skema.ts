@@ -8,7 +8,7 @@ import { TAHAP_ALUR, TAMPIL_PERAGA, type Blok, type ContohKasus, type Modul, typ
 import type { SumberKitab, Syahid } from './pustaka.js';
 import type { KasusSoal, SoalHitung, SoalKuis } from './soal.js';
 import type { KasusTanyaJawab } from './tanyaJawab.js';
-import { ID_TUJUAN, TUJUAN_WAJIB_PARAM, type IdTujuan } from './tujuanAmin.js';
+import { ID_TUJUAN, TUJUAN_PARAM_BOLEH, TUJUAN_WAJIB_PARAM, type IdTujuan } from './tujuanAmin.js';
 
 export const JENIS_KONTEN = [
   'modul', 'materi', 'soal_kuis', 'soal_hitung', 'tanya_jawab', 'faq', 'kitab', 'syahid',
@@ -179,6 +179,8 @@ const SKEMA: Record<JenisKonten, z.ZodTypeAny> = {
   cheatsheet: z.object({ judul: z.string().min(1), judulAr: z.string().optional(), deskripsi: z.string(), tautan: z.string().url().nullable() }),
   panduan_fitur: z.object({
     judul: z.string().min(1), isi: z.string().min(1), tujuan: z.enum(ID_TUJUAN).optional(), paramTujuan: z.string().min(1).optional(),
-  }).refine(panduan => !panduan.tujuan || TUJUAN_WAJIB_PARAM.includes(panduan.tujuan) === !!panduan.paramTujuan,
-    { message: 'param hanya untuk tujuan materi, glosarium, rujukan, dan wajib di sana', path: ['paramTujuan'] }),
+  }).refine(panduan => !panduan.paramTujuan || (!!panduan.tujuan && TUJUAN_PARAM_BOLEH.includes(panduan.tujuan)),
+    { message: 'param hanya untuk tujuan pelajaran, istilah, dalil, FAQ, dan kasus tanya jawab', path: ['paramTujuan'] })
+    .refine(panduan => !panduan.tujuan || !TUJUAN_WAJIB_PARAM.includes(panduan.tujuan) || !!panduan.paramTujuan,
+      { message: 'tujuan ini wajib menunjuk satu pelajaran, istilah, atau dalil', path: ['paramTujuan'] }),
 };

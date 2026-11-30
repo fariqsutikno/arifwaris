@@ -11,12 +11,15 @@ import type { Rute } from '../rute';
 import { aminTersedia } from './ketersediaan';
 import { judulLayar } from './judulLayar';
 import { kasusDariContoh } from './kasusContoh';
-import { susunKartuKonteks } from './kartuKonteks';
+import { idKasus, susunKartuKonteks } from './kartuKonteks';
 import { useSoalMateriTampil } from './layarSoal';
 import { MenuSorot } from './MenuSorot';
 import { PanelAmin, type KeadaanKonteks } from './PanelAmin';
 import type { PesanTampil } from './pesanTampil';
 import { cariPercakapanLanjut, kePesanTampil } from './lanjutPercakapan';
+import { denganSaranBelajar, pelajaranBerikutnya } from './saranBelajar';
+import { daftarPelajaran } from '../konten/sumber';
+import { bacaPelajaranSelesai } from '../progres';
 import { PintuAmin } from './PintuAmin';
 import { useSumberAmin } from './sumberAmin';
 
@@ -43,6 +46,9 @@ export function Amin({ rute, sesi, repoAkun, kasusTampil, soalHitungAktif, saatM
   const [kutipan, setKutipan] = useState<string | null>(null);
   const idPercakapan = useRef<string | undefined>(undefined);
   const jumlahPesan = useRef(0);
+  const sedangMenunggu = useRef(false);
+  const pintu = useRef<HTMLButtonElement>(null);
+  const kembaliKePintu = useRef(false);
   const urut = useRef(0);
   const kunciBaru = (awalan: string) => `${awalan}${++urut.current}`;
 
@@ -50,7 +56,8 @@ export function Amin({ rute, sesi, repoAkun, kasusTampil, soalHitungAktif, saatM
   const kartuLengkap = useMemo(() => susunKartuKonteks(rute, { judul, ...(kasusTampil ? { kasus: kasusTampil } : {}) }), [rute, judul, kasusTampil]);
   // Tanpa izin `ai_konteks` hanya halaman + judul yang boleh keluar dari perangkat (spec AMIN 2 langkah 4); dipangkas di sini juga, bukan hanya di server.
   const kartu: KartuKonteks = sumber.izinKonteks || kartuLengkap.halaman === 'umum' ? kartuLengkap : { halaman: 'umum', judul, rute: rute.halaman };
-  const kunciHalaman = `${kartu.halaman}|${judul}`;
+  // Kunci dari kartu LENGKAP (bukan yang dipangkas), supaya "Izinkan" tidak menghapus percakapan; id kasus ikut agar kasus A dan B tidak berbagi riwayat.
+  const kunciHalaman = `${kartuLengkap.halaman}|${judul}|${idKasus(rute)}`;
   jumlahPesan.current = pesan.length;
 
   // Pindah halaman = percakapan baru; layar soal menutup panel.
@@ -58,7 +65,8 @@ export function Amin({ rute, sesi, repoAkun, kasusTampil, soalHitungAktif, saatM
   // Dibuka lagi di halaman yang sama dalam 1 jam: lanjutkan percakapan terakhir (jawaban lama ditampilkan lagi).
   useEffect(() => {
     const { repo } = sumber;
-    if (!terbuka || !repo || idPercakapan.current) return;
+    // Halaman berkasus tidak dilanjutkan otomatis: riwayat hanya mencatat judul, bukan kasus mana (kasus A tak boleh ikut ke kasus B).
+    if (!terbuka || !repo || idPercakapan.current || HALAMAN_BERKASUS.includes(kartu.halaman)) return;
     let batal = false;
     void (async () => {
       const lanjut = cariPercakapanLanjut(await repo.bacaDaftarPercakapanAmin(), kartu.halaman, judul, Date.now());
@@ -80,8 +88,12 @@ export function Amin({ rute, sesi, repoAkun, kasusTampil, soalHitungAktif, saatM
   // Panel samping di laptop mendorong isi halaman, jadi tidak menutupi apa yang sedang dibaca.
   useEffect(() => { document.body.classList.toggle('amin-terbuka', terbuka); return () => document.body.classList.remove('amin-terbuka'); }, [terbuka]);
 
+  const tutupPanel = useCallback(() => { kembaliKePintu.current = true; setTerbuka(false); }, []);
+  useEffect(() => { if (!terbuka && kembaliKePintu.current) { kembaliKePintu.current = false; pintu.current?.focus(); } }, [terbuka]);
+
   const tanya = useCallback(async (pertanyaan: string, lanjutan?: Lanjutan) => {
-    if (!sumber.repo) return;
+    if (!sumber.repo || sedangMenunggu.current) return;
+    sedangMenunggu.current = true;
     const kutipanKirim = kutipan ?? undefined;
     setPesan(daftar => [...daftar, { kunci: kunciBaru('t'), jenis: 'tanya', pertanyaan, ...(kutipanKirim ? { kutipan: kutipanKirim } : {}) }]);
     setKutipan(null);
@@ -89,19 +101,23 @@ export function Amin({ rute, sesi, repoAkun, kasusTampil, soalHitungAktif, saatM
     const permintaan: PermintaanAmin = { pertanyaan, kartu, ...(kutipanKirim ? { kutipan: kutipanKirim } : {}),
       ...(idPercakapan.current ? { idPercakapan: idPercakapan.current } : {}), ...(lanjutan ? { lanjutan } : {}) };
     const balasan = await sumber.repo.tanyaAmin(permintaan);
+    sedangMenunggu.current = false;
     setMenunggu(false);
     if (balasan.ok) {
       setSaldo(balasan.saldo);
       if (balasan.jenis === 'jawaban') {
         idPercakapan.current = balasan.idPercakapan;
-        setPesan(daftar => [...daftar, { kunci: balasan.idPesan, jenis: 'jawab', jawaban: balasan, nilai: null }]);
-      } else setPesan(daftar => [...daftar, { kunci: kunciBaru('x'), jenis: 'tetap', sebab: balasan.jenis }]);
+        const saran = denganSaranBelajar(balasan, pelajaranBerikutnya(daftarPelajaran().map(pelajaran => pelajaran.slug), bacaPelajaranSelesai()));
+        setPesan(daftar => [...daftar, { kunci: balasan.idPesan || kunciBaru('j'), jenis: 'jawab', jawaban: saran, nilai: null }]);
+      } else {
+        if (balasan.idPercakapan) idPercakapan.current = balasan.idPercakapan;
+        setPesan(daftar => [...daftar, { kunci: kunciBaru('x'), jenis: 'tetap', sebab: balasan.jenis }]);
+      }
       return;
     }
     if (balasan.saldo !== undefined) setSaldo(balasan.saldo);
-    // BELUM_MASUK dilayani sebagai ajakan masuk (perluMasuk), bukan butir galat.
     const { galat } = balasan;
-    if (galat !== 'BELUM_MASUK') setPesan(daftar => [...daftar, { kunci: kunciBaru('g'), jenis: 'galat', galat, ...(balasan.terisiPada ? { terisiPada: balasan.terisiPada } : {}) }]);
+    setPesan(daftar => [...daftar, { kunci: kunciBaru('g'), jenis: 'galat', galat, ...(balasan.terisiPada ? { terisiPada: balasan.terisiPada } : {}) }]);
   }, [sumber.repo, kutipan, kartu]);
 
   const nilai = useCallback((jawaban: Jawaban, isi: 1 | -1 | null) => {
@@ -124,11 +140,13 @@ export function Amin({ rute, sesi, repoAkun, kasusTampil, soalHitungAktif, saatM
         ? <PanelAmin saldo={saldo} konteks={konteks} placeholder={placeholder} pesan={pesan} menunggu={menunggu} perluMasuk={!sumber.repo}
             kutipan={kutipan} saatHapusKutipan={() => setKutipan(null)} saatTanya={isi => void tanya(isi)}
             saatLanjutan={lanjutan => void tanya(teksLanjutan(lanjutan), lanjutan)} saatNilai={nilai} saatBukaContoh={bukaContoh}
-            saatIzinKonteks={() => void sumber.setIzinKonteks(true)} saatMasuk={saatMasuk} saatTutup={() => setTerbuka(false)} />
-        : <PintuAmin saatBuka={() => setTerbuka(true)} />}
+            saatIzinKonteks={() => void sumber.setIzinKonteks(true).catch(() => setPesan(daftar => [...daftar, { kunci: kunciBaru('g'), jenis: 'galat', galat: 'IZIN_GAGAL' }]))} saatMasuk={saatMasuk} saatTutup={tutupPanel} />
+        : <PintuAmin ref={pintu} saatBuka={() => setTerbuka(true)} />}
     </>
   );
 }
+
+const HALAMAN_BERKASUS: readonly KartuKonteks['halaman'][] = ['hasil', 'contoh', 'dibagikan'];
 
 const teksLanjutan = (lanjutan: Lanjutan): string =>
   lanjutan === 'lebih_rinci' ? t('amin.lebih_rinci') : lanjutan === 'beri_contoh' ? t('amin.beri_contoh') : t('amin.contoh_lain');

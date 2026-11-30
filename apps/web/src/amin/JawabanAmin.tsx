@@ -90,3 +90,35 @@ export function KartuContoh({ contoh }: { contoh: TabelContoh }) {
 }
 
 const labelPeran = (kunci: string): string => LABEL_SEHARI[kunci as KunciAhliWaris] ?? jenisDari(kunci as KunciAhliWaris)?.label ?? kunci;
+
+
+function Tujuan({ tujuan, contoh, saatBukaContoh, saatIzinKonteks }: { tujuan: TujuanAmin; contoh: TabelContoh | null } & Pick<Props, 'saatBukaContoh' | 'saatIzinKonteks'>) {
+  const isi = <><Ikon nama="buka" ukuran={16} />{tujuan.id === 'lab' && contoh ? t('amin.buka_lab_baru') : labelTujuan(tujuan)}</>;
+  if (tujuan.id === 'lab' && contoh && saatBukaContoh) return <div className="amin-tujuan"><button type="button" className="amin-tautan" onClick={() => saatBukaContoh(contoh)}>{isi}</button></div>;
+  if (tujuan.id === 'izin-konteks') return saatIzinKonteks ? <div className="amin-tujuan"><button type="button" className="amin-tautan" onClick={saatIzinKonteks}>{isi}</button></div> : null;
+  const tautan = tautanTujuan(tujuan);
+  return tautan ? <div className="amin-tujuan"><a className="amin-tautan" href={tautan}>{isi}</a></div> : null;
+}
+
+/** Kotak yang ditambahkan server (bukan ditulis AI): kalimat per kode + arahan tempat bertanya (spec 8a). */
+function KotakAhli({ kode }: { kode: KodeAhli }) {
+  return (
+    <div className="amin-sistem amin-kuning">
+      <h3><Ikon nama="timbang" ukuran={18} />{t('amin.ahli_judul')}</h3>
+      <p>{t('amin.ahli_awal')} {kalimatAhli(kode)} {t('amin.ahli_akhir')}</p>
+      <p>{t('amin.ahli_tempat')}</p>
+    </div>
+  );
+}
+
+function kalimatAhli(kode: KodeAhli): string {
+  switch (kode) {
+    case 'sengketa': return t('amin.ahli_sengketa');
+    case 'harta_sudah_dibagi': return t('amin.ahli_harta_sudah_dibagi');
+    case 'wasiat_hibah': return t('amin.ahli_wasiat_hibah');
+    case 'utang': return t('amin.ahli_utang');
+    case 'luar_negeri': return t('amin.ahli_luar_negeri');
+    case 'beda_agama': return t('amin.ahli_beda_agama');
+    case 'lainnya': return t('amin.ahli_lainnya');
+  }
+}

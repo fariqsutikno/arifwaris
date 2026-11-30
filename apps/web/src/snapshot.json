@@ -31023,7 +31023,7 @@
   {
    "kunci": "amin.ahli_tempat",
    "halaman": "amin",
-   "id": "Tempat bertanya: Pengadilan Agama di kotamu (ada pos bantuan hukum untuk konsultasi), notaris atau PPAT untuk urusan tanah dan akta, atau ustadz/dosen yang memahami faraidh.",
+   "id": "Tempat bertanya: Pengadilan Agama di kotamu (ada pos bantuan hukum untuk konsultasi), notaris atau PPAT (pejabat pembuat akta tanah) untuk urusan tanah dan akta, atau ustadz/dosen yang memahami faraidh.",
    "ar": null,
    "versiTerbit": 873
   },
@@ -31233,7 +31233,7 @@
   {
    "kunci": "amin.koin_koreksi",
    "halaman": "amin",
-   "id": "Koreksi",
+   "id": "Penyesuaian dari pengelola",
    "ar": null,
    "versiTerbit": 873
   },
@@ -31604,7 +31604,7 @@
   {
    "kunci": "amin.tanpa_potong",
    "halaman": "amin",
-   "id": "Tidak memotong koin.",
+   "id": "Koinmu tidak terpakai.",
    "ar": null,
    "versiTerbit": 873
   },
@@ -31625,7 +31625,7 @@
   {
    "kunci": "amin.tidak_sah",
    "halaman": "amin",
-   "id": "Permintaan ini tidak bisa diproses. Coba tulis ulang pertanyaanmu.",
+   "id": "AMIN belum bisa membaca pertanyaan ini. Coba tulis dengan kalimat lain.",
    "ar": null,
    "versiTerbit": 873
   },
@@ -31731,6 +31731,41 @@
    "kunci": "amin.status_mamnu",
    "halaman": "amin",
    "id": "tidak mewarisi",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "amin.habis_isi_pada",
+   "halaman": "amin",
+   "id": "Koin gratis terisi lagi {waktu}. Sambil menunggu, jawabannya mungkin sudah ada di sini:",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "amin.koin_ringkas_penuh",
+   "halaman": "amin",
+   "id": "Saldo {saldo} koin.",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "amin.pc_konfirmasi_satu",
+   "halaman": "amin",
+   "id": "Hapus percakapan ini?",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "amin.pc_hapus_gagal",
+   "halaman": "amin",
+   "id": "Percakapan belum terhapus. Periksa koneksi lalu coba lagi.",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "amin.izin_gagal",
+   "halaman": "amin",
+   "id": "Izin belum tersimpan. Periksa koneksi lalu coba lagi.",
    "ar": null,
    "versiTerbit": 873
   }

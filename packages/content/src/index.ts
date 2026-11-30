@@ -30,4 +30,4 @@ export {
 } from './khi/catatanKhi.js';
 export { periksaMateri, kodeSoalGanda, type Temuan, type KonteksPeriksa, type HasilPeriksa } from './periksaMateri.js';
 export { bacaPaketSoal, periksaPaketSoal, kodeSoalPaketGanda, type PaketSoal, type ButirPaket, type KasusPaket, type HasilPeriksaPaket } from './paketSoal.js';
-export { ID_TUJUAN, TUJUAN_WAJIB_PARAM, type IdTujuan } from './tujuanAmin.js';
+export { ID_TUJUAN, TUJUAN_WAJIB_PARAM, TUJUAN_PARAM_BOLEH, type IdTujuan } from './tujuanAmin.js';
