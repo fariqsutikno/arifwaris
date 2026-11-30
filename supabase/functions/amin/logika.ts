@@ -5,7 +5,7 @@
 // Fungsi di sini tidak tahu database, penyedia AI, atau engine: semua data masuk lewat argumen.
 // Aturan fikih tidak ada di sini; jawaban AI hanya boleh bersandar pada sumber yang dikirim (potongan KB + entri rujukan).
 
-import { ID_TUJUAN, TUJUAN_PARAM_BOLEH, TUJUAN_PARAM_WAJIB, type IdTujuan } from '../../../packages/content/src/tujuanAmin.ts';
+import { ID_TUJUAN, TUJUAN_PARAM_BOLEH, TUJUAN_WAJIB_PARAM, type IdTujuan } from '../../../packages/content/src/tujuanAmin.ts';
 
 // ─── Konstanta ───────────────────────────────────────────────────────────────
 
@@ -492,7 +492,7 @@ function bacaTujuan(nilai: unknown, paramAda?: KonteksPemeriksa['paramAda']): Tu
   if (!adalahObjek(nilai) || !ID_TUJUAN.includes(nilai.id as IdTujuan)) return null;
   const id = nilai.id as IdTujuan;
   const param = typeof nilai.param === 'string' && nilai.param.trim() ? nilai.param.trim() : undefined;
-  if (TUJUAN_PARAM_WAJIB.includes(id) && !param) return null;
+  if (TUJUAN_WAJIB_PARAM.includes(id) && !param) return null;
   if (param && !TUJUAN_PARAM_BOLEH.includes(id)) return null;
   if (param && paramAda && !paramAda(id, param)) return null;
   return param ? { id, param } : { id };

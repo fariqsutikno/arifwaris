@@ -1,0 +1,59 @@
+// AMIN di Supabase: pertanyaan lewat Edge Function `amin`; percakapan, jempol, dan koin lewat tabel/fungsi F1
+// (supabase/migrations/20261130000001_amin.sql). RLS: pengguna hanya membaca dan menghapus miliknya; tulis lewat fungsi.
+import type { SupabaseClient } from '@supabase/supabase-js';
+import type { BalasanAmin, PercakapanAmin, PesanAmin, RepositoriAmin, RingkasPercakapan } from '../amin.js';
+
+const BATAS_DAFTAR_PERCAKAPAN = 200;
+const BATAS_MUTASI = 50;
+
+export function buatAminSupabase(klien: SupabaseClient): RepositoriAmin {
+  const hasil = async <T>(janji: PromiseLike<{ data: T; error: { message: string } | null }>): Promise<T> => {
+    const { data, error } = await janji;
+    if (error) throw new Error(error.message);
+    return data;
+  };
+  return {
+    async tanyaAmin(permintaan) {
+      const { data, error } = await klien.functions.invoke('amin', { body: permintaan });
+      if (!error) return data as BalasanAmin;
+      // Galat HTTP fungsi (401/402/400/502) membawa BalasanAmin `ok: false` di badan; selain itu jaringan.
+      const badan = await (error as { context?: Response }).context?.json?.().catch(() => null) as BalasanAmin | null | undefined;
+      return badan && badan.ok === false ? badan : { ok: false, galat: 'GAGAL_AI' };
+    },
+    async bacaDaftarPercakapanAmin() {
+      const baris = await hasil(klien.from('percakapan_amin')
+        .select('id, halaman, judul_halaman, dibuat_pada, diperbarui_pada, pesan_amin(peran, isi)')
+        .order('diperbarui_pada', { ascending: false }).limit(BATAS_DAFTAR_PERCAKAPAN)) as any[];
+      return baris.map(isi => keRingkas(isi, isi.pesan_amin ?? []));
+    },
+    async bacaPercakapanAmin(id) {
+      const baris = await hasil(klien.from('percakapan_amin')
+        .select('id, halaman, judul_halaman, dibuat_pada, diperbarui_pada, pesan_amin(id, peran, isi, biaya, nilai, pada)')
+        .eq('id', id).order('pada', { referencedTable: 'pesan_amin' }).maybeSingle()) as any;
+      if (!baris) return null;
+      const pesan: PesanAmin[] = (baris.pesan_amin as any[]).map(p => ({ id: p.id, peran: p.peran, pada: p.pada, biaya: p.biaya, nilai: p.nilai, isi: p.isi }));
+      return { ...keRingkas(baris, baris.pesan_amin), pesan } satisfies PercakapanAmin;
+    },
+    async hapusPercakapanAmin(id) {
+      // RLS membatasi ke baris milik sendiri, jadi "semua" cukup filter yang selalu benar.
+      await hasil(id ? klien.from('percakapan_amin').delete().eq('id', id) : klien.from('percakapan_amin').delete().not('id', 'is', null));
+    },
+    async nilaiPesanAmin(idPesan, nilai) {
+      await hasil(klien.rpc('nilai_pesan_amin', { p_pesan: idPesan, p_nilai: nilai }));
+    },
+    async bacaSaldoKoin() {
+      const saldo = await hasil(klien.from('saldo_koin').select('saldo').maybeSingle()) as { saldo: number } | null;
+      const mutasi = await hasil(klien.from('mutasi_koin').select('id, jumlah, jenis, pada').order('pada', { ascending: false }).limit(BATAS_MUTASI)) as any[];
+      return { saldo: saldo?.saldo ?? null, mutasi: mutasi.map(m => ({ id: String(m.id), jumlah: m.jumlah, jenis: m.jenis, pada: m.pada })) };
+    },
+  };
+}
+
+function keRingkas(baris: any, pesan: { peran: string; isi: any }[]): RingkasPercakapan {
+  const pertanyaan = pesan.filter(p => p.peran === 'pengguna');
+  return {
+    id: baris.id, halaman: baris.halaman, judulHalaman: baris.judul_halaman, dibuatPada: baris.dibuat_pada, diperbaruiPada: baris.diperbarui_pada,
+    pertanyaanPertama: pertanyaan[0]?.isi?.pertanyaan ?? '', jumlahPertanyaan: pertanyaan.length,
+    adaContoh: pesan.some(p => p.peran === 'amin' && !!p.isi?.contoh),
+  };
+}

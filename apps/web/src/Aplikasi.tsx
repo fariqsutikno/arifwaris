@@ -17,6 +17,8 @@ import { bacaProgresLatihan, catatLatihan } from './progres';
 import { judulSoalTampil } from './layar/belajar/judulSoal';
 import { t } from './terjemah';
 import { Tur } from './tur/Tur';
+import { Amin } from './amin/Amin';
+import { PercakapanAmin } from './layar/PercakapanAmin';
 import { AwalHitung } from './layar/AwalHitung';
 import { PintuLab } from './layar/PintuLab';
 import { Beranda } from './layar/Beranda';
@@ -242,6 +244,13 @@ export function Aplikasi() {
     setSumberSesi({ jenis: 'sendiri' });
     window.location.hash = TAUTAN_KALKULATOR;
   };
+  // Contoh dari AMIN: kasus baru milik pengguna (kirim(MUAT) memulai sesi riwayat baru, jadi kasus yang sedang dibuka tidak tertimpa);
+  // susunan ahli waris saja, harta diisi lewat "Ubah harta" di Hasil.
+  const bukaContohAmin = (kasusContoh: Kasus) => {
+    kirim({ jenis: 'PILIH_TUJUAN', tujuan: 'hitung' });
+    kirim({ jenis: 'MUAT', kasus: kasusContoh });
+    window.location.hash = TAUTAN_KALKULATOR;
+  };
   // Menu Hitung selalu membuka awal Hitung (skenario baru / lanjut / impor); kasus yang ada tetap dimuat.
   const keAwalHitung = () => kirim({ jenis: 'KE_LAYAR', layar: 'awal' });
   // Soal selesai dibuka sebagai pembahasan (hasil terbuka, tanpa tebak); `ulang` menghapus isian lalu membuka tebakan baru.
@@ -278,6 +287,7 @@ export function Aplikasi() {
         : rute.halaman === 'contoh' ? <ContohJadi slug={rute.slug} indeks={rute.indeks} />
         : rute.halaman === 'latihan' ? <Latihan tab={rute.tab} paket={rute.paket} kasusSekarang={kasus} saatKerjakan={soal => kerjakanSoal(soal)} />
         : rute.halaman === 'peringkat' ? <Peringkat sesi={sesi} repo={repoAkun} />
+        : rute.halaman === 'amin' ? <PercakapanAmin sesi={sesi} repoAkun={repoAkun} saatMasuk={masukGoogle} />
         : rute.halaman === 'privasi' ? <Privasi />
         : rute.halaman === 'syarat' ? <Syarat />
         : rute.halaman === 'dibagikan' ? <KasusDibagikan slug={rute.slug} repo={repoAkun} menunggu={!akunSiap} saatMasuk={masukGoogle} saatSalin={mulaiDari} />
@@ -299,6 +309,8 @@ export function Aplikasi() {
             salinan={adalahKasusPengguna(sumberSesi) || soalAktif ? undefined : { saatJadikanKasus: jadikanKasusSendiri, saatKerjakanUlang: sumberSesi.jenis === 'latihan' ? kerjakanUlangSoal : undefined, soal: sumberSesi.jenis === 'latihan' }} />}
       <Toast isi={toast} saatHilang={() => setToast(null)} />
       <Dok />
+      <Amin rute={rute} sesi={sesi} repoAkun={repoAkun} kasusTampil={rute.halaman === 'kalkulator' && layar === 'hasil' && !soalAktif ? kasus ?? undefined : undefined}
+        soalHitungAktif={!!soalAktif} saatMasuk={masukGoogle} saatBukaDiLab={bukaContohAmin} />
       <Tur daftar={daftarTur} kunci={layar} sedangBerjalan={turBerjalan} saatSelesai={() => setTurBerjalan(false)} />
     </>
   );
