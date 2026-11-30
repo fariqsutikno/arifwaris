@@ -18,13 +18,9 @@ Pola kerja: sesi Sonnet mengerjakan satu fase di branch sendiri, review Opus di 
 ## Yang harus dilakukan berikutnya (urut)
 1. Pemilik: ikuti `amin-panduan-deploy-dan-pilot.md` (isi secret, jalankan `pnpm amin:uji-penyedia`, putuskan angka di `amin-hitung-biaya.md`, setujui `amin-draf-privasi.md`, deploy per langkah, pilot).
 
-## Antrian berikutnya (disetujui pemilik 2026-12-01), A-C terkode di PR pencarian KB (2026-12-02); hasil dan sisa di `amin-pencarian-ukur.md`
-Peningkatan pencarian KB (RAG) supaya akurat tapi hemat token, tanpa training. Urutan, dari termurah:
-- A. Pencarian cerdas tanpa AI: buang kata umum, potong imbuhan Indonesia, perluasan sinonim glosarium (`perluasPertanyaan`), kueri OR + `ts_rank`.
-- B. Pertanyaan contoh per potongan KB: AI menulis 5-10 pertanyaan per potongan sekali di awal, disimpan dan ikut dicari (0 token per pertanyaan; dibuat ulang bila potongan berubah; ditinjau).
-- C. Cadangan: LLM mengubah pertanyaan jadi 5-8 kata kunci, HANYA bila A dan B menghasilkan sedikit/nol hasil (~150 token).
-- D. Nanti, bila data pilot menunjukkan perlu: embedding hibrid dengan pencarian kata (model embedding harus diuji memahami bahasa Indonesia).
-- Ukuran akurat: kumpulan 80-100 pertanyaan beserta potongan KB yang diharapkan (draf dari KB + 30 pertanyaan `amin:uji-penyedia`, ditinjau pemilik); laporkan recall@5 sebelum/sesudah tiap tingkat. Cek juga cache prefiks prompt penyedia (DeepSeek) di dokumentasi sebelum diandalkan.
+## Pencarian KB (RAG): selesai A, B, C terkode (PR #77, digabung)
+recall@5 70,7% -> 79,3% setelah A (stemming, BM25, sinonim) -> 90,2% setelah B (pertanyaan contoh per potongan) pada 82 soal. **Angka B batas atas**: soal ukur dan pertanyaan contoh ditulis Claude (kontaminasi), bukan tinjauan pemilik. C (cadangan kata kunci AI) belum terukur: butuh `AMIN_PENYEDIA`. Rincian dan butir tinjauan: `amin-pencarian-ukur.md`.
+Sisa pemilik/berikutnya: tinjau 124 entri draf pertanyaan contoh dan butir ukur ambigu; ukur ulang dengan pertanyaan nyata dari pilot dan dengan C memakai kunci penyedia (`pnpm amin:ukur-kb --cadangan`); tingkat D (embedding hibrid) hanya bila data pilot menunjukkan perlu. Saat deploy: setelah migrasi `20261203000001`-`0004` wajib `pnpm amin:kb --upsert --ya` ulang.
 
 ## Keputusan pemilik (belum diputuskan)
 - Penyedia: DeepSeek dan Qwen (format OpenAI chat completions) sudah diputuskan; **nilai secret `AMIN_PENYEDIA` diisi pemilik** (placeholder di `.env.example`). Harga koin (`TOKEN_PER_KOIN`, `JATAH_HARIAN`, paket) ditunda sampai bahas model bisnis.
