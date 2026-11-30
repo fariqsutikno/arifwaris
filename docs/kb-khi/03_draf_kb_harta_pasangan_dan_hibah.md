@@ -1,6 +1,6 @@
 # Draf KB fikih: harta pasangan (bab 19 usulan) dan hibah antar anak (tambahan bab 01 usulan)
 
-> **DRAF, belum masuk `docs/kb`.** Menunggu persetujuan pemilik. Semua kutipan di bawah dibaca langsung dari halaman Shamela pada 2026-11-23; format rujukan mengikuti KB (`jilid/halaman · shamela:<book_id>/<page_id>`). Kode sumber: `02_daftar_sumber.md`. Jenis dalil: **RDH** = Raudhah, **MTN** = kitab madzhab (matan/syarah), **FM** = fikih modern (putusan lembaga). Status: `terbaca langsung`; kutipan Arab tanpa harakat perlu `shamela_verify_quote` sebelum disalin ke `docs/kb`.
+> **SUDAH MASUK `docs/kb`** (bab 19, bab 01.6, K01-3 dan K19-1 di matriks 18; disetujui pemilik 2026-11-23, commit `679eb68`). R01-12 (Raudhah 5/378) ditambahkan dan disetujui pemilik 2026-11-30. Berkas ini tinggal arsip kerja. Semua kutipan di bawah dibaca langsung dari halaman Shamela pada 2026-11-23; format rujukan mengikuti KB (`jilid/halaman · shamela:<book_id>/<page_id>`). Kode sumber: `02_daftar_sumber.md`. Jenis dalil: **RDH** = Raudhah, **MTN** = kitab madzhab (matan/syarah), **FM** = fikih modern (putusan lembaga). Status: `terbaca langsung`; kutipan Arab tanpa harakat perlu `shamela_verify_quote` sebelum disalin ke `docs/kb`.
 
 ## Bagian A. Harta pasangan (calon bab 19)
 
