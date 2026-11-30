@@ -32,13 +32,19 @@ describe('contoh berangka [spec 7]', () => {
     expect(badan.biaya).toBe(2);                                                    // 2 × 1.500 token / 2.000 per koin, dijumlah lalu dibulatkan ke atas
     expect(catatan.pemakaian.map(p => p.fitur)).toEqual(['amin', 'amin_contoh']);
   });
-  test('angka di panggilan ke-2 yang bukan dari engine ditolak: contoh dibuang, jawaban pertama dipakai, biaya tetap dua panggilan+ulangan', async () => {
+  test('angka di panggilan ke-2 yang bukan dari engine ditolak: contoh dibuang, jawaban pertama dipakai, hanya panggilan pertama ditagih', async () => {
     const { hasil, catatan } = tanya({ keluaran: [ok('Aku susun ⟦0⟧.', { contohKasus }), ok('Istri 1/5 ⟦0⟧.')] });
     const { badan } = await hasil;
     if (!badan.ok || badan.jenis !== 'jawaban') throw new Error('harus jawaban');
     expect(badan.contoh).toBeNull();
     expect(badan.jawaban).toBe('Aku susun.');
-    expect(catatan.pesanDikirim).toHaveLength(3);   // pertama + kedua + ulangan kedua
+    expect(catatan.pesanDikirim).toHaveLength(3);   // pertama + kedua + ulangan kedua (tetap dipanggil)
+    expect(badan.biaya).toBe(1);                    // 1.500 token panggilan pertama saja; kedua + ulangan (3.000) tidak ditagih
+    expect(catatan.pakaiKoin).toEqual([{ jumlah: 1, pemakaianId: null }]);   // hanya uang muka, tanpa tambahan
+    expect(catatan.pemakaian).toEqual([
+      { fitur: 'amin', berhasil: true, masuk: 1000, keluar: 500, gratis: false },
+      { fitur: 'amin_contoh', berhasil: false, masuk: 2000, keluar: 1000, gratis: false },   // tetap dicatat untuk pemantauan biaya
+    ]);
   });
   test('kunci tak dikenal atau lewat batas: contoh dibuang tanpa panggilan ke-2', async () => {
     for (const buruk of [{ pewaris: 'laki-laki', ahliWaris: [{ kunci: 'TEMAN', jumlah: 1 }] }, { pewaris: 'laki-laki', ahliWaris: [{ kunci: 'ANAK_LK', jumlah: 11 }] }]) {
