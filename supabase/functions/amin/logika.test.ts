@@ -2,7 +2,7 @@ import { describe, expect, test } from 'vitest';
 import {
   adalahTitikBlocked, AMBANG_MIRIP_SOAL, bacaPenyedia, bacaPermintaan, FRASA_TAK_ADA, kemiripanTeks, kemiripanTerbesar, hitungBiaya, himpunanPecahan, INSTRUKSI_SISTEM, pangkasKartu, perluasPertanyaan, periksaContoh,
   periksaJawaban, rakitSumber, saringCepat, susunPengingat, susunPrompt, tambahKotakAhli,
-  type EntriRujukan, type KartuKonteks, type PotonganKb,
+  type EntriRujukan, type KartuKonteks, type KonteksPemeriksa, type PotonganKb,
 } from './logika';
 
 const kartuHasil: KartuKonteks = {
@@ -165,7 +165,7 @@ describe('susunPrompt [spec 11: instruksi di server, masukan jadi data bertanda]
 });
 
 describe('periksaJawaban: satu kasus per aturan bagian 8, lolos dan ditolak', () => {
-  const dasarKonteks = { jumlahDalil: 2, pecahanSah: himpunanPecahan('1/4 1/6') };
+  const dasarKonteks: KonteksPemeriksa = { jumlahDalil: 2, pecahanSah: himpunanPecahan('1/4 1/6') };
   const sah = { cakupan: 'waris', jawaban: 'Istri mendapat 1/4 bila pewaris punya keturunan. ⟦0⟧', rujukan: ['⟦0⟧'], tujuan: null, lanjutan: [], contohKasus: null, perluAhli: null };
   const periksa = (ubah: Record<string, unknown> = {}, konteks = dasarKonteks) => periksaJawaban({ ...sah, ...ubah }, konteks);
   const ditolak = (ubah: Record<string, unknown>, potongan: string, konteks = dasarKonteks) => {

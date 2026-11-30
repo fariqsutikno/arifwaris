@@ -1,0 +1,23 @@
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "allowImportingTsExtensions": true,
+    "lib": [
+      "ES2022",
+      "DOM"
+    ],
+    "paths": {
+      "vitest": [
+        "./node_modules/vitest"
+      ]
+    },
+    "baseUrl": "."
+  },
+  "include": [
+    "../supabase/functions/amin",
+    "../packages/content/src/raw.d.ts"
+  ],
+  "exclude": [
+    "../supabase/functions/amin/index.ts"
+  ]
+}

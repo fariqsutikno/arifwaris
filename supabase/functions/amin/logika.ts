@@ -593,3 +593,29 @@ export function bacaPenyedia(mentah: string | undefined): { ok: true; penyedia: 
   }
   return { ok: true, penyedia };
 }
+
+// ─── 12. Pelengkap alur (alur.ts) ────────────────────────────────────────────
+
+// Contoh berangka hanya bila diminta (spec 7.1): tautan lanjutan, kata "contoh", atau pertanyaan pengandaian ("kalau …?").
+const POLA_MINTA_CONTOH = /\b(contoh|kalau|seandainya|andaikan|bagaimana jika|misalkan|misal)\b/i;
+export const contohDiminta = (permintaan: Pick<PermintaanAmin, 'pertanyaan' | 'lanjutan'>): boolean =>
+  permintaan.lanjutan === 'beri_contoh' || permintaan.lanjutan === 'contoh_lain' || POLA_MINTA_CONTOH.test(permintaan.pertanyaan);
+
+// Ditambahkan ke pesan pengguna terakhir pada panggilan ke-2 (teks server, bukan data pengguna).
+export const PETUNJUK_CONTOH = 'Petunjuk: jelaskan hasil di <hasil-kalkulator> sebagai jawaban atas pertanyaan di atas. Angka hanya dari blok itu. Isi "contohKasus" dengan null.';
+
+// WIB = UTC+7 tanpa DST. Mengembalikan awal hari berikutnya dalam WIB sebagai ISO UTC (kapan jatah harian terisi lagi).
+const WIB_MS = 7 * 3_600_000;
+const HARI_MS = 24 * 3_600_000;
+export const awalHariBerikutWib = (sekarang: Date): string =>
+  new Date((Math.floor((sekarang.getTime() + WIB_MS) / HARI_MS) + 1) * HARI_MS - WIB_MS).toISOString();
+
+const KATA_PENCARIAN_MIN = 3;
+const kataBermakna = (teks: string): string[] => (teks.toLowerCase().match(/[\p{L}\p{N}]+/gu) ?? []).filter(k => k.length >= KATA_PENCARIAN_MIN);
+
+// Panduan fitur kurang dari ±15 entri: cukup tumpang-tindih kata (judul dihitung dobel), tanpa pencarian teks di database.
+export function pilihPanduan<T extends { judul: string; isi: string }>(daftar: readonly T[], pertanyaan: string, maks: number): T[] {
+  const kata = new Set(kataBermakna(pertanyaan));
+  const skor = (p: T) => kataBermakna(`${p.judul} ${p.judul} ${p.isi}`).filter(k => kata.has(k)).length;
+  return daftar.map(p => ({ p, skor: skor(p) })).filter(({ skor: s }) => s > 0).sort((a, b) => b.skor - a.skor).slice(0, maks).map(({ p }) => p);
+}
