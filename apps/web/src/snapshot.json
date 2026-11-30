@@ -30963,6 +30963,83 @@
    "id": "Contoh {nomor}",
    "ar": null,
    "versiTerbit": 873
+  },
+  {
+   "kunci": "amin.kotak_ahli.judul",
+   "halaman": "amin",
+   "id": "Sebaiknya konsultasikan ke ahli",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "amin.kotak_ahli.pembuka",
+   "halaman": "amin",
+   "id": "Penjelasan AMIN hanya untuk belajar.",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "amin.kotak_ahli.penutup",
+   "halaman": "amin",
+   "id": "Kamu bisa membawa hasil hitung dari aplikasi ini sebagai bahan diskusi.",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "amin.kotak_ahli.tempat_bertanya",
+   "halaman": "amin",
+   "id": "Tempat bertanya: Pengadilan Agama di kotamu (ada pos bantuan hukum untuk konsultasi), notaris atau PPAT untuk urusan tanah dan akta, atau ustadz/dosen yang memahami faraidh.",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "amin.kotak_ahli.sengketa",
+   "halaman": "amin",
+   "id": "Perselisihan antar ahli waris menyangkut bukti dan proses hukum yang tidak bisa dinilai AMIN.",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "amin.kotak_ahli.harta_sudah_dibagi",
+   "halaman": "amin",
+   "id": "Pembagian yang sudah terjadi perlu dibicarakan ulang bersama semua ahli waris, dan kadang perlu penetapan pengadilan.",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "amin.kotak_ahli.wasiat_hibah",
+   "halaman": "amin",
+   "id": "Sah tidaknya wasiat atau hibah ini tergantung persetujuan ahli waris dan buktinya.",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "amin.kotak_ahli.utang",
+   "halaman": "amin",
+   "id": "Utang pewaris harus dipastikan dulu jumlah dan buktinya sebelum harta dibagi.",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "amin.kotak_ahli.luar_negeri",
+   "halaman": "amin",
+   "id": "Harta atau ahli waris di luar negeri bisa terikat hukum negara lain.",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "amin.kotak_ahli.beda_agama",
+   "halaman": "amin",
+   "id": "Kasus beda agama sering diputus pengadilan dengan pertimbangan yang tidak dihitung aplikasi ini.",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "amin.kotak_ahli.lainnya",
+   "halaman": "amin",
+   "id": "Kasus ini punya hal yang belum bisa dipastikan oleh aplikasi.",
+   "ar": null,
+   "versiTerbit": 873
   }
  ]
 }
