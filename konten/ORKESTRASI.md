@@ -12,7 +12,7 @@ Satu cabang dan PR per modul: materi/modul-NN atau soal/modul-NN. Modul N dari c
 | Modul | Cabang materi | PR | Target soal | Jumlah soal |
 |---|---|---|---|---|
 | 1 | materi/modul-01 | [draft #69](https://github.com/fariqsutikno/arifwaris/pull/69) | 70 | 0 |
-| 2 | materi/modul-02 | belum | 90 | 0 |
+| 2 | materi/modul-02 | [PR #75](https://github.com/fariqsutikno/arifwaris/pull/75) | 90 | 0 |
 | 3 | materi/modul-03 | belum | 80 | 0 |
 | 4 | materi/modul-04 | belum | 70 | 0 |
 | 5 | materi/modul-05 | belum | 90 | 0 |
@@ -250,6 +250,9 @@ Topik wajib soal: `konsep:murtad`, `konsep:lian-dan-zina`, `konsep:laqith`, `kon
 
 ## Riwayat kerja orkestrator
 - 2026-11-30: origin/main sampai 66fe520 digabung ke materi/modul-01; commit draf ff19642 dipertahankan. Langkah 0 dibuat sebelum siklus Penulis baru.
+- 2026-12-01: sampel 2-1 ditulis, diperiksa (QA-1 4 putaran, QA-2 3 putaran), lolos, dan dibaca pemilik; ikhtilaf sebab waris disetujui.
+- 2026-12-01: G-Luar ditutup: pemeriksa mengenali R19-5 (bab 19 diimpor di refs.ts) dan melewati QA.md; 1-4 lolos, cek folder 0 galat/1 peringatan. Commit 734b942, 125 tes lulus.
+- 2026-12-01: modul 2 selesai di materi/modul-02 (4 pelajaran lolos-QA, LAPORAN ditulis), cabang di-push, PR #75 dibuka bertumpuk pada #69.
 
 ## Gerbang aktif dan langkah lanjut
 - G-KB/G-Revisi, 1-1-b2: arti fardhu kifayah tidak ada di KB; tidak ditambahkan dari luar. Tiga putaran habis.
