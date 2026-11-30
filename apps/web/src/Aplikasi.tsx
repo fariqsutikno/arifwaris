@@ -244,6 +244,13 @@ export function Aplikasi() {
     setSumberSesi({ jenis: 'sendiri' });
     window.location.hash = TAUTAN_KALKULATOR;
   };
+  // Contoh dari AMIN: kasus baru milik pengguna (kirim(MUAT) memulai sesi riwayat baru, jadi kasus yang sedang dibuka tidak tertimpa);
+  // susunan ahli waris saja, harta diisi lewat "Ubah harta" di Hasil.
+  const bukaContohAmin = (kasusContoh: Kasus) => {
+    kirim({ jenis: 'PILIH_TUJUAN', tujuan: 'hitung' });
+    kirim({ jenis: 'MUAT', kasus: kasusContoh });
+    window.location.hash = TAUTAN_KALKULATOR;
+  };
   // Menu Hitung selalu membuka awal Hitung (skenario baru / lanjut / impor); kasus yang ada tetap dimuat.
   const keAwalHitung = () => kirim({ jenis: 'KE_LAYAR', layar: 'awal' });
   // Soal selesai dibuka sebagai pembahasan (hasil terbuka, tanpa tebak); `ulang` menghapus isian lalu membuka tebakan baru.
@@ -303,7 +310,7 @@ export function Aplikasi() {
       <Toast isi={toast} saatHilang={() => setToast(null)} />
       <Dok />
       <Amin rute={rute} sesi={sesi} repoAkun={repoAkun} kasusTampil={rute.halaman === 'kalkulator' && layar === 'hasil' && !soalAktif ? kasus ?? undefined : undefined}
-        soalHitungAktif={!!soalAktif} saatMasuk={masukGoogle} saatBukaDiLab={kasusContoh => bukaDiHitung(kasusContoh, { jenis: 'sendiri' })} />
+        soalHitungAktif={!!soalAktif} saatMasuk={masukGoogle} saatBukaDiLab={bukaContohAmin} />
       <Tur daftar={daftarTur} kunci={layar} sedangBerjalan={turBerjalan} saatSelesai={() => setTurBerjalan(false)} />
     </>
   );

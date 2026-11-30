@@ -47,3 +47,14 @@ describe('susunKartuKonteks', () => {
     expect(susunKartuKonteks(rute, { judul: 'Hasil kasusmu', kasus: kasusBaru('L') })).toEqual({ halaman: 'umum', judul: 'Hasil kasusmu', rute: 'kalkulator' });
   });
 });
+
+describe('kasusDariContoh ("Buka di Lab")', () => {
+  it('kasus baru yang langsung boleh ke Hasil dan memakai madzhab contoh', async () => {
+    const { kasusDariContoh } = await import('../amin/kasusContoh');
+    const { bolehDiHasil } = await import('../layar/wizard/validasi');
+    const kasus = kasusDariContoh({ madzhab: 'HNB', pewaris: 'L', baris: [], ahliWaris: [{ kunci: 'AYAH', jumlah: 1 }, { kunci: 'IBU', jumlah: 1 }, { kunci: 'SAUDARA_KANDUNG', jumlah: 2 }] });
+    expect(bolehDiHasil(kasus)).toBe(true);
+    expect(kasus.madzhab).toBe('hanbali');
+    expect(Object.keys(kasus.graf.orang)).toHaveLength(5);
+  });
+});

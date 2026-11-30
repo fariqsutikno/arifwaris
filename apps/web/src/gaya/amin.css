@@ -1,11 +1,11 @@
 /* AMIN (acuan: docs/design/mockup-amin.html revisi 2). Laptop: panel samping 400px yang mendorong isi halaman.
-   HP (≤900px): lembar bawah. Aksi sekunder = tautan bergaris bawah, bukan tombol berbingkai. */
+   Di bawah 1100px (HP, tablet): lembar bawah. Aksi sekunder = tautan bergaris bawah, bukan tombol berbingkai. */
 .amin-pintu{position:fixed;inset-inline-end:20px;bottom:76px;z-index:30;width:52px;height:52px;border-radius:50%;border:0;background:var(--primary);color:var(--on-primary);display:grid;place-items:center;cursor:pointer;box-shadow:var(--shadow-pop)}
 .amin-pintu:focus-visible,.amin-panel :focus-visible,.amin-menu-sorot :focus-visible{outline:3px solid var(--focus);outline-offset:2px}
 body:has(.bar-bawah) .amin-pintu{bottom:152px}
 
 .amin-panel{position:fixed;inset-block:0;inset-inline-end:0;width:400px;z-index:40;display:flex;flex-direction:column;background:var(--surface-raised);border-inline-start:1.5px solid var(--outline);font:400 14.5px/1.5 var(--font-sans);color:var(--ink)}
-@media(min-width:901px){body.amin-terbuka{padding-inline-end:400px}}
+@media(min-width:1100px){body.amin-terbuka{padding-inline-end:400px}}
 .amin-kepala{display:flex;align-items:center;gap:10px;padding:14px 16px;border-bottom:1.5px solid var(--outline)}
 .amin-kepala h2{font:700 16px/1.2 var(--font-sans);margin:0}
 .amin-kepala p{margin:0;font-size:12.5px;color:var(--ink-muted)}
@@ -83,10 +83,12 @@ body:has(.bar-bawah) .amin-pintu{bottom:152px}
 .amin-pc-daftar button{grid-row:1 / span 2;grid-column:2}
 .amin-pc-isi{display:flex;flex-direction:column;gap:12px}
 
-@media(max-width:900px){
+@media(max-width:1099px){
   .amin-panel{inset-block:auto 0;inset-inline:0;width:auto;max-height:82vh;height:82vh;border-inline-start:0;border-top:1.5px solid var(--outline);border-radius:24px 24px 0 0;box-shadow:0 -10px 30px rgba(20,40,30,.12)}
   .amin-panel::before{content:"";width:40px;height:4px;border-radius:4px;background:var(--outline);margin:8px auto 0;flex:none}
   .amin-pintu{bottom:84px}
 }
 @media(prefers-reduced-motion:no-preference){.amin-panel{animation:amin-masuk .18s ease-out}}
 @keyframes amin-masuk{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+
+body.amin-terbuka .dok{display:none}   /* panel menutup pojok kanan bawah */

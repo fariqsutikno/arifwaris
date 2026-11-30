@@ -52,7 +52,8 @@ export function Amin({ rute, sesi, repoAkun, kasusTampil, soalHitungAktif, saatM
 
   // Pindah halaman = percakapan baru; layar soal menutup panel.
   useEffect(() => { setPesan([]); setKutipan(null); idPercakapan.current = undefined; }, [kunciHalaman]);
-  useEffect(() => { if (!tersedia) setTerbuka(false); }, [tersedia]);
+  // Halaman Percakapan AMIN sudah memuat percakapannya sendiri, jadi panel ikut menutup di sana.
+  useEffect(() => { if (!tersedia || rute.halaman === 'amin') setTerbuka(false); }, [tersedia, rute.halaman]);
   useEffect(() => {
     if (!terbuka || !sumber.repo) return;
     let batal = false;
@@ -96,7 +97,7 @@ export function Amin({ rute, sesi, repoAkun, kasusTampil, soalHitungAktif, saatM
     : kartu.halaman === 'hasil' || kartu.halaman === 'contoh' || kartu.halaman === 'dibagikan'
       ? { jenis: 'kasus', judul, jumlahOrang: kartu.kasus.ahliWaris.reduce((jumlah, isi) => jumlah + isi.jumlah, 0) }
       : { jenis: 'halaman', judul };
-  const placeholder = kartu.halaman === 'materi' ? t('amin.placeholder_pelajaran') : kasusTampil ? t('amin.placeholder_kasus') : t('amin.placeholder_umum');
+  const placeholder = kartuLengkap.halaman === 'materi' ? t('amin.placeholder_pelajaran') : kasusTampil ? t('amin.placeholder_kasus') : t('amin.placeholder_umum');
   const bukaContoh = (contoh: TabelContoh) => { setTerbuka(false); saatBukaDiLab(kasusDariContoh(contoh)); };
 
   return (
