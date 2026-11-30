@@ -12,11 +12,11 @@ Pola kerja: sesi Sonnet mengerjakan satu fase di branch sendiri, review Opus di 
 | F4 klien | Selesai, digabung; review akhir Opus diselesaikan di #73 | #71 |
 | F5 Percakapan, panduan fitur, `saldo_saya` | Selesai, digabung | #73 |
 | F3 Edge Function `amin` | Selesai, digabung (review Opus diselesaikan, kontrak server↔klien dibuktikan uji tipe) | #72 |
-| F6 | Belum (milik pemilik, lihat bawah) | |
-| F7 | Belum (milik pemilik) | |
+| F6 | Bahan siap (PR #74): skrip uji penyedia, lembar biaya, draf privasi, panduan deploy dan pilot. **Keputusan dan eksekusi milik pemilik** | #74 |
+| F7 | Rencana pilot dan kueri pemantauan siap (PR #74). **Pilot dan deploy milik pemilik** | #74 |
 
 ## Yang harus dilakukan berikutnya (urut)
-1. Paket persiapan F6/F7 (sesi `amin-f67-persiapan`, PR menyusul) (tanpa keputusan pemilik): skrip uji 30 pertanyaan ke penyedia (jalan hanya bila secret diisi), lembar hitung biaya per jawaban dari `pemakaian_ai`, draf teks kebijakan privasi bagian AI dengan placeholder penyedia, daftar langkah deploy berurutan (`amin-checklist-deploy.md`), kueri pemantauan untuk ukuran sukses riset bagian 9.
+1. Pemilik: ikuti `amin-panduan-deploy-dan-pilot.md` (isi secret, jalankan `pnpm amin:uji-penyedia`, putuskan angka di `amin-hitung-biaya.md`, setujui `amin-draf-privasi.md`, deploy per langkah, pilot).
 
 ## Keputusan pemilik (belum diputuskan)
 - Penyedia: DeepSeek dan Qwen (format OpenAI chat completions) sudah diputuskan; **nilai secret `AMIN_PENYEDIA` diisi pemilik** (placeholder di `.env.example`). Harga koin (`TOKEN_PER_KOIN`, `JATAH_HARIAN`, paket) ditunda sampai bahas model bisnis.
