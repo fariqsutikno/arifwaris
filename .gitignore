@@ -8,4 +8,5 @@ supabase/.branches/
 .env.*
 !.env.example
 supabase/functions/*/penilai.js
+supabase/functions/*/amin.js
 .bank/

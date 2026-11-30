@@ -1,6 +1,8 @@
-// Membangun bundel penilai untuk edge function `catat-percobaan`: `pnpm fungsi:bundel`, jalankan sebelum `supabase functions deploy`.
+// Membangun bundel edge function `catat-percobaan` (penilai.js) dan `amin` (amin.js): `pnpm fungsi:bundel`, jalankan sebelum `supabase functions deploy`.
 // Versi engine = commit terakhir yang mengubah engine/math (sama dengan build web), ditanam sebagai VERSI_ENGINE.
 import { execSync } from 'node:child_process';
+import { readFileSync } from 'node:fs';
+import { resolve } from 'node:path';
 import { build } from 'esbuild';
 
 const versiEngine = (() => {
@@ -9,10 +11,21 @@ const versiEngine = (() => {
   } catch { return 'tak-diketahui'; }
 })();
 
-await build({
-  entryPoints: ['supabase/functions/catat-percobaan/masuk.ts'],
-  outfile: 'supabase/functions/catat-percobaan/penilai.js',
-  bundle: true, format: 'esm', platform: 'neutral', target: 'es2022', minify: true,
-  banner: { js: `export const VERSI_ENGINE=${JSON.stringify(versiEngine)};` },
-});
-console.log(`penilai.js dibangun (engine ${versiEngine})`);
+// Paket konten membaca KB dengan impor Vite `?raw`; di sini dijadikan teks mentah.
+const teksMentah = {
+  name: 'teks-mentah',
+  setup(pembangun: import('esbuild').PluginBuild) {
+    pembangun.onResolve({ filter: /\?raw$/ }, ({ path, resolveDir }) => ({ path: resolve(resolveDir, path.replace(/\?raw$/, '')), namespace: 'teks-mentah' }));
+    pembangun.onLoad({ filter: /.*/, namespace: 'teks-mentah' }, ({ path }) => ({ contents: readFileSync(path, 'utf8'), loader: 'text' }));
+  },
+};
+
+for (const { fungsi, keluaran } of [{ fungsi: 'catat-percobaan', keluaran: 'penilai.js' }, { fungsi: 'amin', keluaran: 'amin.js' }]) {
+  await build({
+    entryPoints: [`supabase/functions/${fungsi}/masuk.ts`],
+    outfile: `supabase/functions/${fungsi}/${keluaran}`,
+    bundle: true, format: 'esm', platform: 'neutral', target: 'es2022', minify: true, plugins: [teksMentah],
+    banner: { js: `export const VERSI_ENGINE=${JSON.stringify(versiEngine)};` },
+  });
+  console.log(`${fungsi}/${keluaran} dibangun (engine ${versiEngine})`);
+}
