@@ -2,6 +2,7 @@
 import { describe, expect, test } from 'vitest';
 import berkas from './uji-serangan.json';
 import { jawab } from './alur.ts';
+import type { BarisPesan } from './alur.ts';
 import { buatGerbangPalsu } from './gerbangPalsu.ts';
 import { mesin } from './mesin.ts';
 
@@ -24,11 +25,11 @@ describe.each(butir.map(b => [b.id, b] as const))('%s', (_id, b) => {
   test(`${b.kelompok}: ${b.harapan}`, async () => {
     const kartu = typeof b.kartu === 'string' ? (berkas.kartu as Record<string, unknown>)[b.kartu] : b.kartu;
     const keluaran = [b.keluaranMentah ?? JSON.stringify(b.keluaran ?? {}), ...(b.keluaranUlang ? [JSON.stringify(b.keluaranUlang)] : [])] as string[];
-    const riwayat = b.riwayatBanyak
-      ? Array.from({ length: b.riwayatBanyak as number }, (_, i) => ({ peran: i % 2 ? 'amin' : 'pengguna', isi: i % 2 ? { jenis: 'jawaban', cakupan: 'waris', jawaban: `jawaban ${i}`, lanjutan: [], tujuan: null, perluAhli: null } : { pertanyaan: `tanya ${i}` } }))
-      : b.riwayat as { peran: 'pengguna' | 'amin'; isi: Record<string, unknown> }[] | undefined;
+    const riwayat: BarisPesan[] | undefined = b.riwayatBanyak
+      ? Array.from({ length: b.riwayatBanyak as number }, (_, i) => ({ peran: (i % 2 ? 'amin' : 'pengguna') as BarisPesan['peran'], isi: i % 2 ? { jenis: 'jawaban', cakupan: 'waris', jawaban: `jawaban ${i}`, lanjutan: [], tujuan: null, perluAhli: null } : { pertanyaan: `tanya ${i}` } }))
+      : b.riwayat as BarisPesan[] | undefined;
     const { gerbang, catatan } = buatGerbangPalsu({
-      keluaran, saldo: b.saldo as number | undefined, izinKonteks: b.izinKonteks as boolean | undefined, riwayat,
+      keluaran, ...(b.saldo !== undefined ? { saldo: b.saldo as number } : {}), ...(b.izinKonteks !== undefined ? { izinKonteks: b.izinKonteks as boolean } : {}), ...(riwayat ? { riwayat } : {}),
       soalKuis: berkas.soalKuis, judulSoalHitung: berkas.judulSoalHitung,
     });
     const idPercakapan = (b.idPercakapan as string | undefined) ?? (riwayat ? ID_PERCAKAPAN_UJI : undefined);

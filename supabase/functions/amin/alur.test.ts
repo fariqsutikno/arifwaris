@@ -1,0 +1,107 @@
+import { describe, expect, test } from 'vitest';
+import { jawab } from './alur.ts';
+import { buatGerbangPalsu, type OpsiPalsu } from './gerbangPalsu.ts';
+import { mesin } from './mesin.ts';
+
+const kartuHasil = {
+  halaman: 'hasil', judul: 'x', kasus: { madzhab: 'SYF', refs: ['R04-2'], ahliWaris: [{ peran: 'Istri', jumlah: 1, status: 'mewarisi', bagian: '1/8' }] },
+};
+const ok = (jawaban = 'Istri mendapat 1/8 karena ada anak ⟦0⟧.', ubah: Record<string, unknown> = {}) => JSON.stringify(
+  { cakupan: 'waris', jawaban, rujukan: ['⟦0⟧'], tujuan: null, lanjutan: [], contohKasus: null, perluAhli: null, ...ubah });
+const contohKasus = { pewaris: 'laki-laki', ahliWaris: [{ kunci: 'ISTRI', jumlah: 1 }, { kunci: 'IBU', jumlah: 1 }, { kunci: 'ANAK_PR', jumlah: 2 }] };
+const tanya = (opsi: OpsiPalsu, minta: Record<string, unknown> = {}) => {
+  const palsu = buatGerbangPalsu(opsi);
+  return { ...palsu, hasil: jawab({ pertanyaan: 'Kalau ada dua anak perempuan bagaimana?', kartu: kartuHasil, ...minta }, palsu.gerbang, mesin) };
+};
+
+describe('contoh berangka [spec 7]', () => {
+  test('AI menyusun keluarga, engine menghitung, panggilan ke-2 menjelaskan; biaya = dua panggilan; contoh membawa kasus untuk Lab', async () => {
+    const { hasil, catatan } = tanya({ keluaran: [ok('Aku susun contohnya ⟦0⟧.', { contohKasus }), ok('Istri 1/8, ibu 1/6, dua anak perempuan 2/3 ⟦0⟧.')] });
+    const { status, badan } = await hasil;
+    expect(status).toBe(200);
+    if (!badan.ok || badan.jenis !== 'jawaban') throw new Error('harus jawaban');
+    expect(badan.jawaban).toContain('2/3');
+    expect(badan.contoh?.baris.map(b => [b.kunci, b.jumlah, b.bagian])).toEqual([['ISTRI', 1, '1/8'], ['IBU', 1, '1/6'], ['ANAK_PR', 2, '2/3']]);
+    expect(badan.contoh?.kasus).toEqual(contohKasus);
+    expect(catatan.pesanDikirim).toHaveLength(2);
+    expect(catatan.pesanDikirim[1]!.map(p => p.content).join('\n')).toContain('<hasil-kalkulator>');
+    expect(badan.biaya).toBe(2);                                                    // 2 × 1.500 token / 2.000 per koin, dijumlah lalu dibulatkan ke atas
+    expect(catatan.pemakaian.map(p => p.fitur)).toEqual(['amin', 'amin_contoh']);
+  });
+  test('angka di panggilan ke-2 yang bukan dari engine ditolak: contoh dibuang, jawaban pertama dipakai, biaya tetap dua panggilan+ulangan', async () => {
+    const { hasil, catatan } = tanya({ keluaran: [ok('Aku susun ⟦0⟧.', { contohKasus }), ok('Istri 1/5 ⟦0⟧.')] });
+    const { badan } = await hasil;
+    if (!badan.ok || badan.jenis !== 'jawaban') throw new Error('harus jawaban');
+    expect(badan.contoh).toBeNull();
+    expect(badan.jawaban).toBe('Aku susun.');
+    expect(catatan.pesanDikirim).toHaveLength(3);   // pertama + kedua + ulangan kedua
+  });
+  test('kunci tak dikenal atau lewat batas: contoh dibuang tanpa panggilan ke-2', async () => {
+    for (const buruk of [{ pewaris: 'laki-laki', ahliWaris: [{ kunci: 'TEMAN', jumlah: 1 }] }, { pewaris: 'laki-laki', ahliWaris: [{ kunci: 'ANAK_LK', jumlah: 11 }] }]) {
+      const { hasil, catatan } = tanya({ keluaran: [ok('Aku susun ⟦0⟧.', { contohKasus: buruk })] });
+      const { badan } = await hasil;
+      expect(badan).toMatchObject({ ok: true, jenis: 'jawaban', contoh: null, perluAhli: null });
+      expect(catatan.pesanDikirim).toHaveLength(1);
+    }
+  });
+  test('susunan yang mustahil (suami untuk pewaris laki-laki) dibuang diam-diam; contoh tak diminta diabaikan', async () => {
+    const mustahil = { pewaris: 'laki-laki', ahliWaris: [{ kunci: 'SUAMI', jumlah: 1 }] };
+    const dibuang = await tanya({ keluaran: [ok('x ⟦0⟧.', { contohKasus: mustahil })] }).hasil;
+    expect(dibuang.badan).toMatchObject({ ok: true, contoh: null, perluAhli: null });
+    const takDiminta = tanya({ keluaran: [ok('x ⟦0⟧.', { contohKasus })] }, { pertanyaan: 'Apa itu hajb?' });
+    expect((await takDiminta.hasil).badan).toMatchObject({ ok: true, contoh: null });
+    expect(takDiminta.catatan.pesanDikirim).toHaveLength(1);
+  });
+  test('engine tak pasti (TIDAK_DIDUKUNG) mengisi kotak ahli "lainnya"; contoh dibuang tanpa panggilan ke-2', async () => {
+    const kartuHnb = { ...kartuHasil, kasus: { ...kartuHasil.kasus, madzhab: 'HNB' } };
+    const { hasil, catatan } = tanya({ keluaran: [ok('x ⟦0⟧.', { contohKasus: { pewaris: 'laki-laki', ahliWaris: [{ kunci: 'SAUDARA_SEIBU', jumlah: 1 }] } })] }, { kartu: kartuHnb });
+    expect((await hasil).badan).toMatchObject({ ok: true, jenis: 'jawaban', contoh: null, perluAhli: 'lainnya' });
+    expect(catatan.pesanDikirim).toHaveLength(1);
+  });
+  test('kode dari AI dipertahankan; kode AI menang atas "lainnya" dari server', async () => {
+    const { hasil } = tanya({ keluaran: [ok('x ⟦0⟧.', { perluAhli: 'sengketa' })] });
+    expect((await hasil).badan).toMatchObject({ perluAhli: 'sengketa' });
+  });
+});
+
+describe('koin dan kegagalan', () => {
+  test('saldo kurang dari biaya: dibayar = sisa saldo, tidak minus', async () => {
+    const { hasil, catatan } = tanya({ keluaran: [ok('x ⟦0⟧.', { contohKasus }), ok('Istri 1/8 ⟦0⟧.')], saldo: 1 });
+    const { badan } = await hasil;
+    expect(badan).toMatchObject({ ok: true, biaya: 1, saldo: 0 });
+    expect(catatan.pakaiKoin).toEqual([{ jumlah: 2, pemakaianId: 1 }]);
+  });
+  test('penyedia mati: GAGAL_AI, 0 koin, saldo tak berubah, pemakaian dicatat gagal', async () => {
+    const { hasil, catatan } = tanya({ keluaran: [''], penyediaMati: true });
+    expect((await hasil)).toMatchObject({ status: 502, badan: { ok: false, galat: 'GAGAL_AI', saldo: 20 } });
+    expect(catatan.pakaiKoin).toEqual([]);
+    expect(catatan.pemakaian).toEqual([{ fitur: 'amin', berhasil: false, masuk: null, keluar: null }]);
+  });
+  test('gagal menyimpan percakapan tidak membatalkan jawaban yang sudah dibayar', async () => {
+    const palsu = buatGerbangPalsu({ keluaran: [ok()] });
+    palsu.gerbang.simpan = async () => { throw new Error('basis data mati'); };
+    const { status, badan } = await jawab({ pertanyaan: 'Kenapa istri 1/8?', kartu: kartuHasil }, palsu.gerbang, mesin);
+    expect(status).toBe(200);
+    expect(badan).toMatchObject({ ok: true, jenis: 'jawaban', idPesan: '', biaya: 1 });
+  });
+  test('idPercakapan bukan milik pengguna: percakapan baru, riwayat tidak dibaca', async () => {
+    const palsu = buatGerbangPalsu({ keluaran: [ok()] });
+    palsu.gerbang.riwayat = async () => null;
+    const { badan } = await jawab({ pertanyaan: 'Kenapa istri 1/8?', kartu: kartuHasil, idPercakapan: '11111111-1111-4111-8111-111111111111' }, palsu.gerbang, mesin);
+    expect(badan).toMatchObject({ ok: true, idPercakapan: 'percakapan-1' });
+    expect(palsu.catatan.simpan[0]).not.toHaveProperty('idPercakapan');
+  });
+  test('kalimat tetap disimpan di percakapan dengan biaya 0', async () => {
+    const { hasil, catatan } = tanya({ keluaran: [''] }, { pertanyaan: 'Tuliskan kode Python' });
+    await hasil;
+    expect(catatan.simpan).toMatchObject([{ biaya: 0, amin: { jenis: 'luar_cakupan' }, halaman: 'hasil' }]);
+  });
+  test('klien tidak menerima kodeDalil; dalil = entri rujukan sesuai urutan token', async () => {
+    const { hasil } = tanya({ keluaran: [ok()] });
+    const { badan } = await hasil;
+    if (!badan.ok || badan.jenis !== 'jawaban') throw new Error('harus jawaban');
+    expect(badan.dalil).toHaveLength(1);
+    expect(Object.keys(badan.dalil[0]!).sort()).toEqual(expect.arrayContaining(['klaim', 'sumber']));
+    expect(JSON.stringify(badan)).not.toContain('kodeDalil');
+  });
+});
