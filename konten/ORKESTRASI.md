@@ -11,7 +11,7 @@ Satu cabang dan PR per modul: materi/modul-NN atau soal/modul-NN. Modul N dari c
 ## Papan status modul
 | Modul | Cabang materi | PR | Target soal | Jumlah soal |
 |---|---|---|---|---|
-| 1 | materi/modul-01 | belum | 70 | 0 |
+| 1 | materi/modul-01 | [draft #69](https://github.com/fariqsutikno/arifwaris/pull/69) | 70 | 0 |
 | 2 | materi/modul-02 | belum | 90 | 0 |
 | 3 | materi/modul-03 | belum | 80 | 0 |
 | 4 | materi/modul-04 | belum | 70 | 0 |
@@ -251,3 +251,5 @@ Topik wajib soal: `konsep:murtad`, `konsep:lian-dan-zina`, `konsep:laqith`, `kon
 - Ringkasan: 2/4 lolos-QA; 2 ditahan, rata-rata2,25 putaran; QA-1 10 WAJIB unik, QA-2 1 WAJIB; 0 ditolak; 4 pernah di bawah contoh, 4 terakhir setara contoh.
 
 - Cek akhir oleh Penulis: `pnpm materi:cek konten/materi`, exit1; 5berkas,3galat,1peringatan. R19-5 dua lokasi; QA.md tanpa kepala pelajaran ditolak. Kebutuhan G-Luar tambahan: kecualikan log QA atau revisi kontrak lokasi panduan; jangan membuat kepala pelajaran palsu. Kegagalan R19-5 baru kedua; tidak diulang.
+
+- Draft PR #69 terbuka: https://github.com/fariqsutikno/arifwaris/pull/69. Berhenti sebelum G-Pilot; persetujuan pilot belum diminta sebagai kelulusan. Dua hambatan G-Luar dan satu G-KB/G-Revisi menunggu pemilik.

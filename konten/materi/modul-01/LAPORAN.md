@@ -9,6 +9,8 @@
 | 1-3-peta-besar | lolos-QA | 2 | setara contoh | 0 galat, 0 peringatan |
 | 1-4-hibah-dan-harta-bersama | ditahan G-Luar | 2 | setara contoh | 2 galat R19-5; kedua QA bersih |
 
+Draft PR: [#69](https://github.com/fariqsutikno/arifwaris/pull/69). Belum siap digabung.
+
 Cabang: `materi/modul-01`, dasar `origin/main` sampai `66fe520`, dengan commit draf lama `ff19642` dipertahankan. Langkah 0 dicommit sebagai `1db59b3` sebelum siklus Penulis baru. Tidak ada soal paket ditulis (target modul 70, menunggu persetujuan materi). Dua atau tiga soal cek pemahaman dalam setiap pelajaran adalah bagian materi, bukan gelombang paket soal.
 
 ## Hasil QA
