@@ -41,7 +41,7 @@ Draf ff19642 belum diperiksa dalam siklus ini.
 | 2-4-tiga-cara-mewarisi | lolos-QA | commit 8ea61cf; QA-1 3 putaran (6→2→0), QA-2 3 (2→1→0); mesin 0 galat; rasa setara contoh |
 | 3-1-enam-bagian-pasti | lolos-QA | 3 putaran + 2 verifikasi terbatas; QA-1 12 temuan (5 WAJIB, semua tertutup), QA-2 8 (2 WAJIB); mesin 0 galat/0 peringatan; rasa setara contoh |
 | 3-2-orang-tua-kakek-nenek | lolos-QA | 3 putaran + 1 verifikasi penutup; QA-1 18 temuan (5 WAJIB, tertutup), QA-2 14 (3 WAJIB); mesin 0 galat/0 peringatan; rasa setara contoh; 2 SARAN terbuka (tabel ibu, frasa 'umariyyatain) |
-| 3-3-anak-cucu-saudari | belum | — |
+| 3-3-anak-cucu-saudari | lolos-QA | 3 putaran + 1 verifikasi penutup; QA-1 18 temuan (7 WAJIB), QA-2 8 (1 WAJIB); mesin 0 galat/0 peringatan; rasa setara contoh |
 | 3-4-saudara-saudari | belum | — |
 | 4-1-tiga-jenis-ashabah | belum | — |
 | 4-2-urutan-ashabah | belum | — |

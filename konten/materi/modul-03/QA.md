@@ -164,5 +164,69 @@ SARAN yang dibiarkan terbuka (tidak melanggar aturan tertulis):
 
 </details>
 
+## 3-3-anak-cucu-saudari · putaran 1
+| id | QA | tingkat | lokasi (judul bagian + kutipan ≤ 15 kata) | masalah | dasar | status |
+|----|----|---------|------------------------------------------|---------|-------|--------|
+| 3-3-1 | QA-1 | WAJIB | "Kapan cucu perempuan gugur" · "Ada dua keadaan yang menggugurkannya" | Klaim eksklusif; cucu laki-laki yang lebih tinggi juga menghalanginya. | 06.5 [R06-3] | diperbaiki |
+| 3-3-2 | QA-1 | WAJIB | "Kapan cucu perempuan gugur" · "mu'ashshib yang belum mendapat bagian" | Syarat "belum mendapat bagian" melekat pada cucu perempuan, bukan pada laki-laki. | 04.11 [R04-13] | diperbaiki |
+| 3-3-3 | QA-1 | WAJIB | "Mengapa anak perempuan tidak selalu mendapat 1/2?" · "12 dari 24 yang akan ia terima" | Angka itu bagian pasti saja; tanpa anak laki-laki ia menerima lebih karena sisa. | 04.10; 09 | diperbaiki |
+| 3-3-4 | QA-1 | SARAN | blok `cara-berpikir` · "anak perempuan menjadi penerima sisa; cucu perempuan gugur" | Satu baris memuat dua orang dengan akibat berbeda. | format-materi bagian 4 | diperbaiki |
+| 3-3-5 | QA-1 | SARAN | blok `cara-berpikir` · "lihat apakah ada anak di atasnya" | Baris berhenti pada perintah memeriksa tanpa keputusan. | panduan-gaya 8 | diperbaiki |
+| 3-3-6 | QA-1 | SARAN | "Cucu perempuan: syarat yang lebih ketat" · "satu bagian yang khas, yaitu 1/6" | 1/6 tidak khas cucu perempuan; tujuh ahli waris memakainya. | 04.1 [R04-1] | diperbaiki |
+| 3-3-1 (QA-2) | QA-2 | WAJIB | "Anak perempuan: 1/2 bila tunggal" · "Ibnu al-Mundzir juga menukil kesepakatan itu" | Kekuatan sumber dilebihkan; IMN hanya menukil ijma' 2:1 dan 2/3 dua putri. | 04.10 [R04-11] | diperbaiki |
+| 3-3-2 (QA-2) | QA-2 | SARAN | "Kapan cucu perempuan gugur" · "mu'ashshib yang belum mendapat bagian" | Ashabah dibatasi pada keadaan 2/3 habis; laki-laki sederajat mengashabahkan tanpa syarat. | 04.11 [R04-13] | diperbaiki |
+| 3-3-3 (QA-2) | QA-2 | SARAN | "1/6 penyempurna 2/3" · "Bila ada satu anak perempuan, ia mendapat 1/6" | Dirumuskan per orang; dua cucu perempuan atau lebih berbagi satu 1/6. | 04.11 [R04-12] | diperbaiki |
 
+Hasil putaran 1: QA-1 6 temuan (3 WAJIB); QA-2 3 temuan (1 WAJIB); klaim fikih diperiksa: 24.
+Putusan rasa: dekat setara contoh; blok `cara-berpikir` terasa daftar periksa.
 
+## 3-3-anak-cucu-saudari · putaran 2
+| id | QA | tingkat | lokasi (judul bagian + kutipan ≤ 15 kata) | masalah | dasar | status |
+|----|----|---------|------------------------------------------|---------|-------|--------|
+| N1 | QA-1 | WAJIB | "Kapan cucu perempuan gugur" · "Pengecualiannya adalah mu'ashshib, yaitu cucu laki-laki" | Satu paragraf ±747 karakter memuat tiga gagasan; perlu dua kali baca. | panduan-gaya 4, 8, 9 | diperbaiki |
+| N2 | QA-1 | WAJIB | "Mengapa anak perempuan tidak selalu mendapat 1/2?" · "Pelajaran ini menuntaskan dua ahli waris" | Pembuka mengumumkan rencana pelajaran. | panduan-gaya 9 | diperbaiki |
+| N3 | QA-1 | SARAN | § cucu perempuan · "di atasnya / generasi di atasnya / lebih tinggi" | Tiga istilah untuk hubungan yang sama. | panduan-gaya 5 | diperbaiki |
+| N4 | QA-1 | SARAN | §1 · "menuntaskan dua ahli waris" | Kolokasi salah. | panduan-gaya 9 | diperbaiki |
+| N5 | QA-1 | SARAN | seluruh berkas · "dua banding satu" dan "2:1" | Dua bentuk untuk hal yang sama, tanpa pola. | panduan-gaya 5 | diperbaiki |
+| N6 | QA-1 | SARAN | "Ringkasnya" · kalimat pembuka | 1/2 dan 2/3 terbaca lengkap tanpa 1/6 penyempurna. | panduan-gaya 8 | diperbaiki |
+| N7 | QA-1 | SARAN | akhir berkas | Dua baris kosong; berkas lain satu. | format-materi | diperbaiki |
+| 3-3-r2-1 | QA-2 | SARAN | "Kapan cucu perempuan gugur" · "kehadirannya memutus jalur" | Sebab hajb dibatasi jalur nasab; cucu laki-laki lebih tinggi dari cabang lain pun menghijab. | 06.4 kaidah 2; 06.5 [R06-3] | diperbaiki |
+| 3-3-r2-2 | QA-2 | SARAN | "Cek pemahaman" K-3.3-1 · "dua anak perempuan, tanpa ahli waris lain" | Tanpa ashabah sisa diradd; 2/3 hanya bagian pasti. | 09.3 [R09-7]; 04.10 | diperbaiki |
+
+Hasil putaran 2: temuan putaran 1 tertutup; QA-1 7 temuan baru (2 WAJIB); QA-2 2 SARAN baru (0 WAJIB); klaim diperiksa: 18.
+
+## 3-3-anak-cucu-saudari · putaran 3
+| id | QA | tingkat | lokasi (judul bagian + kutipan ≤ 15 kata) | masalah | dasar | status |
+|----|----|---------|------------------------------------------|---------|-------|--------|
+| W1 | QA-1 | WAJIB | seluruh berkas · "memakai 1/2" / "memakai 2/3" | Sekitar 15 kemunculan menjadi refrain mekanis; irama rata. | panduan-gaya 4, 9 | diperbaiki |
+| W2 | QA-1 | WAJIB | blok `dasar` · 314 dan 304 karakter | Dua klaim bertumpuk dalam satu blok; melebihi panjang contoh. | format-materi blok `dasar`; preseden 3-1-d2 | diperbaiki |
+| S1 | QA-1 | SARAN | "Kapan cucu perempuan gugur" · "satu pengecualian yang menyelamatkannya" | Pengumuman rencana, agak dramatis. | panduan-gaya 9 | diperbaiki |
+| S2 | QA-1 | SARAN | § cucu perempuan · "tidak sekuat itu" | Rujukan kabur dan kata bentukan. | panduan-gaya 8 | diperbaiki |
+| S3 | QA-1 | SARAN | "Ringkasnya" · kalimat 45 kata | Kalimat berkata-benda; rujukan tidak berpola contoh. | panduan-gaya 4 | diperbaiki |
+
+Hasil putaran 3: QA-1 5 temuan baru (2 WAJIB); QA-2 0 WAJIB baru; klaim diperiksa: 18.
+
+## 3-3-anak-cucu-saudari · pemeriksaan 4 (penutup)
+Semua temuan putaran 1–3 tertutup. QA-1: putusan rasa akhir **setara contoh** (pembanding `contoh/5-1-hajb.md` dan `contoh/6-2-aul.md`), 0 WAJIB baru, "layak diteruskan: ya". QA-2: variasi verba tidak menggeser hukum, dua blok `dasar` cocok (R04-11, R04-13), tiga keadaan gugur dan syarat mu'ashshib cocok, 0 WAJIB baru, "layak diteruskan: ya".
+Satu SARAN QA-2 ditutup sesudahnya: butir "Ringkasnya" menyebut pengecualian mu'ashshib untuk ketiga sebab sekaligus; sekarang tertaut hanya pada sebab "dua anak perempuan atau lebih" (04.11; 06.5), dan QA-2 memverifikasi tidak ada klaim baru.
+Mesin: 0 galat, 0 peringatan.
+
+<details><summary>Tiga paragraf paling kaku (QA-1, putaran penutup)</summary>
+
+1. "Keadaan ketika … itulah yang dikenal sebagai…" → "Cucu laki-laki yang lebih rendah tetap dapat menariknya menjadi ashabah. Keadaan inilah yang disebut *qarib mubarak*: tanpa dia, cucu perempuan tidak mendapat apa pun."
+2. "Bila bagian pasti sudah didapatnya…" → "Cucu laki-laki yang lebih rendah baru menariknya bila ia belum mendapat bagian dari 2/3. Kalau 1/6 sudah ia terima bersama satu anak perempuan, ia tidak lagi menjadi ashabah."
+3. "Bagian pasti keduanya sama…" (pembuka Ringkasnya) → "Anak perempuan dan cucu perempuan sama-sama berbagian 1/2 bila tunggal, 2/3 bila dua atau lebih."
+
+</details>
+<details><summary>Peta klaim QA-2</summary>
+
+- Anak perempuan 1/2 tunggal, 2/3 berbilang, jatah kelompok dibagi rata → 04.10 [R04-11]; 04.14 butir 3.
+- Ashabah bil ghair dua banding satu; mu'ashshib anak laki-laki → 04.10 [R04-11]; 05.2 [R05-5]; 04.14 butir 2.
+- Anak laki-laki tidak pernah terhijab hirman; mawani' tetap berlaku → 06.2 [R06-2]; fakta wajib 9.
+- Cucu perempuan 1/2, 2/3, 1/6 penyempurna; gugur oleh anak laki-laki, cucu laki-laki lebih tinggi, atau dua anak perempuan atau lebih; pengecualian mu'ashshib → 04.11 [R04-12, R04-13]; 06.4–06.5 [R06-4, R06-3].
+- *Qarib mubarak*: cucu laki-laki lebih rendah hanya menarik bila cucu perempuan belum mendapat bagian dari 2/3 → 04.11 catatan al-qarib al-mubarak [R04-13].
+- Hadits Ibnu Mas'ud (al-Bukhari 6736) untuk 1/6 → 04.11 [R04-12].
+- Radd pada dua anak perempuan tanpa ashabah → 09.3 [R09-7].
+- Kasus: (240 juta; 3/14/7; ashl 24) cocok kasus 1 bab 16; (4/2, ashl 6); (3/2/1, ashl 6) → 04.5, 04.10, 04.11.
+
+</details>
