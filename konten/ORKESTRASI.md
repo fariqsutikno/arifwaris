@@ -13,7 +13,7 @@ Satu cabang dan PR per modul: materi/modul-NN atau soal/modul-NN. Modul N dari c
 |---|---|---|---|---|
 | 1 | materi/modul-01 | [draft #69](https://github.com/fariqsutikno/arifwaris/pull/69) | 70 | 0 |
 | 2 | materi/modul-02 | [PR #75](https://github.com/fariqsutikno/arifwaris/pull/75) | 90 | 0 |
-| 3 | materi/modul-03 | belum | 80 | 0 |
+| 3 | materi/modul-03 | menyusul | 80 | 0 |
 | 4 | materi/modul-04 | belum | 70 | 0 |
 | 5 | materi/modul-05 | belum | 90 | 0 |
 | 6 | materi/modul-06 | belum | 60 | 0 |
@@ -36,9 +36,9 @@ Draf ff19642 belum diperiksa dalam siklus ini.
 | 1-3-peta-besar | lolos-QA | 2 putaran; mesin 0 galat/0 peringatan; 0 WAJIB kedua QA, rasa setara contoh |
 | 1-4-hibah-dan-harta-bersama | lolos-QA | 2 putaran; kedua QA bersih, rasa setara contoh; R19-5 kini dikenali pemeriksa (fix 734b942); cek folder 0 galat |
 | 2-1-rukun-syarat-sebab | lolos-QA | commit a65fffc di materi/modul-02; 4 pemeriksaan QA-1 (10→7→4→0 temuan, 7→4→2→0 WAJIB), 3 QA-2 (1→0→1→0); mesin 0 galat; rasa setara contoh |
-| 2-2-penghalang-waris | belum | — |
-| 2-3-daftar-ahli-waris | belum | — |
-| 2-4-tiga-cara-mewarisi | belum | — |
+| 2-2-penghalang-waris | lolos-QA | commit b4cbdcc; QA-1 3 putaran (5→2→0), QA-2 2 (1→0); mesin 0 galat; rasa setara contoh |
+| 2-3-daftar-ahli-waris | lolos-QA | commit b4cbdcc; QA-1 2 putaran (4→0; 4 SARAN terbuka), QA-2 2 (0 WAJIB); mesin 0 galat; rasa setara contoh |
+| 2-4-tiga-cara-mewarisi | lolos-QA | commit 8ea61cf; QA-1 3 putaran (6→2→0), QA-2 3 (2→1→0); mesin 0 galat; rasa setara contoh |
 | 3-1-enam-bagian-pasti | belum | — |
 | 3-2-orang-tua-kakek-nenek | belum | — |
 | 3-3-anak-cucu-saudari | belum | — |
@@ -258,7 +258,7 @@ Topik wajib soal: `konsep:murtad`, `konsep:lian-dan-zina`, `konsep:laqith`, `kon
 - **Modul 1**: 1-2, 1-3, 1-4 lolos-QA; **1-1 ditahan** hanya karena istilah *fardhu kifayah* (keputusan pemilik: diputuskan terpusat di akhir, jangan diubah per pelajaran). PR #69 masih DRAFT.
 - **Modul 2**: selesai, 4/4 lolos-QA, LAPORAN ada, cek folder 0 galat/1 peringatan (peringatan = durasi 1-1). PR #75 (base `materi/modul-01`). Tidak ada WAJIB terbuka, tidak ada sengketa-KB.
 - **G-Luar 2026-12-01 sudah ditutup**: `scripts/materi-periksa.ts` melewati `QA.md`, `packages/content/src/refs.ts` mengimpor bab 19 sehingga `R19-5` dikenali. 125 tes `@waris/content` lulus. Jangan mengubah pemeriksa lagi tanpa persetujuan pemilik.
-- **Berikutnya: modul 3** (KB bab 04, 4 pelajaran: 3-1-enam-bagian-pasti, 3-2-orang-tua-kakek-nenek, 3-3-anak-cucu-saudari, 3-4-saudara-saudari). Cabang `materi/modul-03` dibuat dari `materi/modul-02` (modul 2 belum digabung). Prasyarat 3-1 (2-4) sudah ada, jadi 3-1 boleh ditulis lebih dulu.
+- **Modul 3 sedang berjalan** (KB bab 04, 4 pelajaran: 3-1-enam-bagian-pasti, 3-2-orang-tua-kakek-nenek, 3-3-anak-cucu-saudari, 3-4-saudara-saudari). Cabang `materi/modul-03` dibuat dari `materi/modul-02` (modul 2 belum digabung). Prasyarat 3-1 (2-4) sudah ada. Urutan: satu Penulis per pelajaran, QA-1 ∥ QA-2 pada versi yang sama, satu commit per pelajaran lolos QA.
 - **Rencana hemat token untuk modul 3**: dua sub-agen Penulis berjalan berurutan karena rantai prasyarat (3-1 → 3-2, lalu 3-3 → 3-4), atau satu Penulis menulis 3-1+3-2 dan satu lagi 3-3+3-4 setelahnya. QA-1 dan QA-2 tetap per pelajaran, konteks bersih. Batasi keluaran sub-agen 1.500–3.000 karakter; laporan panjang terpotong dan memaksa pengulangan.
 - **Jangan lupa**: `scripts/materi-periksa.test.ts` masih untracked (bukan buatan orkestrator); pemilik yang memutuskan mau di-commit atau tidak.
 
