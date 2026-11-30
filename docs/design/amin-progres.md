@@ -20,7 +20,7 @@ Pola kerja: sesi Sonnet mengerjakan satu fase di branch sendiri, review Opus di 
 
 ## Keputusan pemilik (belum diputuskan)
 - Penyedia: DeepSeek dan Qwen (format OpenAI chat completions) sudah diputuskan; **nilai secret `AMIN_PENYEDIA` diisi pemilik** (placeholder di `.env.example`). Harga koin (`TOKEN_PER_KOIN`, `JATAH_HARIAN`, paket) ditunda sampai bahas model bisnis.
-- Filter penyaring: kata "terjemahkan" kini hanya menolak pola "terjemahkan … ke bahasa X" (spec 11 menulis kata itu umum). Setujui atau kembalikan.
+- Filter "terjemahkan" **DIPUTUSKAN pemilik 2026-12-01**: terjemah/alih ke bahasa selain Indonesia ditolak; "sederhanakan/jelaskan lebih mudah" dalam Indonesia boleh; arti istilah dijawab dari glosarium KB bab 15; "terjemahkan dalil ini" dijawab dengan menunjuk terjemah Indonesia di entri rujukan (AI tidak menulis terjemah/dalil sendiri). Perubahan kode: tertunda, dikerjakan bersama perbaikan review ulang F3.
 - AMIN mati di seluruh halaman materi yang punya kuis (lebih ketat dari spec 3.1 "saat sedang dikerjakan"). Terima, atau izinkan hanya saat kartu soal terlihat/dijawab.
 - `langkahTerbuka` dan `bagianMateri` pada kartu konteks belum diisi.
 - Contoh berangka yang gagal di panggilan ke-2: sekarang tetap ditagih. Alternatif: hanya panggilan pertama.
