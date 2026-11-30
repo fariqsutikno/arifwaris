@@ -9,3 +9,6 @@ supabase/.branches/
 !.env.example
 supabase/functions/*/penilai.js
 .bank/
+
+# Laporan uji AMIN dengan --palsu (data palsu)
+docs/design/hasil-uji-penyedia-*-palsu.md
