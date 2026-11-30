@@ -19,6 +19,7 @@ export type Rute =
   | { halaman: 'tanya-jawab'; slug?: string }
   | { halaman: 'riwayat' }
   | { halaman: 'peringkat' }
+  | { halaman: 'amin' }
   | { halaman: 'privasi' }
   | { halaman: 'syarat' }
   | { halaman: 'dibagikan'; slug: string }
@@ -56,7 +57,7 @@ export function bacaRute(hash: string): Rute {
     return parameter === 'kuis' ? (paket ? { halaman, tab: 'kuis', paket } : { halaman, tab: 'kuis' }) : { halaman, tab: 'hitung' };
   }
   if (halaman === 'k' && parameter) return { halaman: 'dibagikan', slug: parameter };
-  if (halaman === 'riwayat' || halaman === 'peringkat' || halaman === 'privasi' || halaman === 'syarat') return { halaman };
+  if (halaman === 'riwayat' || halaman === 'peringkat' || halaman === 'amin' || halaman === 'privasi' || halaman === 'syarat') return { halaman };
   if (halaman === 'faq') return parameter ? { halaman, id: parameter } : { halaman };
   if (halaman === 'tanya-jawab') return parameter ? { halaman, slug: parameter } : { halaman };
   if (halaman === 'glosarium') return parameter ? { halaman, id: parameter } : { halaman };
@@ -84,6 +85,7 @@ export const alamatBagikan = (slug: string) => `${window.location.origin}${windo
 export const tautanSoal = (kode: string) => `#/latihan/soal/${encodeURIComponent(kode)}`;
 export const tautanRiwayat = () => '#/riwayat';
 export const tautanPeringkat = () => '#/peringkat';
+export const tautanAmin = () => '#/amin';
 export const tautanPrivasi = () => '#/privasi';
 export const tautanSyarat = () => '#/syarat';
 export const tautanFaq = (id?: string) => `#/faq${id ? `/${encodeURIComponent(id)}` : ''}`;
