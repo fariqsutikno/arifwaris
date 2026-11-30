@@ -24,7 +24,12 @@ select lives_ok($$select atur_persetujuan('papan_peringkat', true, 1)$$, 'ikut p
 select is((select nama_tampilan from profil), 'Aisyah', 'nama awal = nama depan akun, bukan email');
 select is((select count(*) from papan_peringkat('semua', 10)), 1::bigint, 'tampil setelah ikut; yang belum ikut tidak');
 
--- Menarik persetujuan langsung berlaku.
+-- Menarik persetujuan langsung berlaku. now() sama di dalam satu transaksi tes, jadi baris pertama digeser lebih lama
+-- (di pemakaian nyata tiap panggilan RPC punya transaksi sendiri).
+reset role;
+update persetujuan set pada = pada - interval '1 minute';
+set local role authenticated;
+set local request.jwt.claims = '{"sub": "00000000-0000-0000-0000-0000000000e1", "role": "authenticated"}';
 select atur_persetujuan('papan_peringkat', false, 1);
 select is((select count(*) from papan_peringkat('semua', 10)), 0::bigint, 'menarik persetujuan langsung menyembunyikan dari papan');
 select is((select setuju from persetujuan_saya() where jenis = 'papan_peringkat'), false, 'keadaan efektif = baris terakhir');
@@ -43,7 +48,8 @@ reset role;
 -- Cascade: FK ke auth.users yang BUKAN cascade hanyalah jejak editorial ini; tabel data pengguna baru wajib cascade.
 select is((select array_agg(conrelid::regclass::text || '.' || a.attname order by conrelid::regclass::text || '.' || a.attname) from pg_constraint c
   join pg_attribute a on a.attrelid = c.conrelid and a.attnum = any (c.conkey)
-  where c.contype = 'f' and c.confrelid = 'auth.users'::regclass and c.confdeltype <> 'c'),
+  where c.contype = 'f' and c.confrelid = 'auth.users'::regclass and c.confdeltype <> 'c'
+    and c.connamespace = 'public'::regnamespace), -- tabel bawaan Supabase (auth.scim_users dst.) bukan urusan kita
   array['entri_konten.diarsipkan_oleh', 'entri_konten.dibuang_oleh', 'jejak_entri.pelaku', 'revisi.dibuat_oleh', 'revisi.diperiksa_oleh',
         'revisi_diksi.dibuat_oleh', 'revisi_diksi.diperiksa_oleh'],
   'semua FK data pengguna ke auth.users on delete cascade');

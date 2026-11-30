@@ -37,7 +37,7 @@ Dengan begitu, ketika pelajar sampai di Lab, urutan yang mereka lihat sudah dike
 
 ## 3. Wujud materi
 
-Buku pelajaran faraidh digital: 15 modul, 54 pelajaran, masing-masing 15–20 menit baca. Lengkap tetapi
+Buku pelajaran faraidh digital: 15 modul, 55 pelajaran, masing-masing 15–20 menit baca. Lengkap tetapi
 tidak sedalam kitab. Setiap pelajaran membahas satu pokok sampai tuntas, dipecah menjadi bagian bernomor.
 
 ## 4. Jenis isi dalam pelajaran
@@ -98,6 +98,7 @@ Setiap alasan pilihan salah menunjuk ke bagian pelajaran yang meluruskannya (`[[
   KB atau `docs/kb/18_matriks_khilaf.md`, sebut singkat di catatan atau blok `dasar` ("Menurut madzhab Hanbali
   ..."), jangan jadikan isi utama.
 - Yang ditandai `[perlu verifikasi lanjut]` di KB tidak ditulis sebagai hukum.
-- KHI tidak dibahas di materi fikih. Kalau relevan, cukup satu kalimat bahwa ada panel "Kalau menurut KHI" di
-  layar Hasil.
+- KHI tidak dibahas di materi fikih. Satu-satunya tempat KHI dibahas adalah pelajaran 15-4 (keputusan pemilik
+  2026-11-30), selalu bertanda "hukum positif, bukan fikih" dan tanpa hitungan KHI. Di pelajaran lain, kalau relevan,
+  cukup satu kalimat bahwa ada panel "Kalau menurut KHI" di layar Hasil.
 - Tidak ada fatwa untuk kasus pribadi pembaca.
