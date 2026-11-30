@@ -3,6 +3,9 @@
 begin;
 select plan(18);
 
+-- Bank lokal pengembang bisa sudah berisi soal hasil bank:bangun; tes menghitung barisnya sendiri.
+delete from bank_soal;
+
 insert into auth.users (id, email) values
   ('00000000-0000-0000-0000-0000000000a1', 'impor@tes.local'),
   ('00000000-0000-0000-0000-0000000000a2', 'penulis@tes.local');
