@@ -9,5 +9,4 @@ export * from './bank.js';
 export { buatMemoriBank } from './memori/bank.js';
 export { buatBankSupabase } from './supabase/bank.js';
 export * from './amin.js';
-export { buatAminPalsu } from './memori/amin.js';
 export { buatAminSupabase } from './supabase/amin.js';

@@ -5,7 +5,8 @@
   "main": "./src/index.ts",
   "exports": {
     ".": "./src/index.ts",
-    "./snapshot": "./src/snapshot.ts"
+    "./snapshot": "./src/snapshot.ts",
+    "./amin-palsu": "./src/memori/amin.ts"
   },
   "scripts": {
     "test": "vitest run"

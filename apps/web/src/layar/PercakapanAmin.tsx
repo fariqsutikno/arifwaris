@@ -41,7 +41,7 @@ export function PercakapanAmin({ sesi, repoAkun, saatMasuk }: { sesi: Sesi | nul
           <p>{t('amin.pc_belum_masuk')}</p>
           {saatMasuk && <p><button type="button" className="tautan-teks" onClick={saatMasuk}>{t('amin.masuk_tombol')}</button></p>}
         </section>
-      ) : dibuka ? <Detail repo={repo} id={dibuka} gagalHapus={gagalHapus} saatKembali={() => { setDibuka(null); setGagalHapus(false); }} saatHapus={() => hapus(dibuka)} />
+      ) : dibuka ? <Detail repo={repo} id={dibuka} gagalHapus={gagalHapus} saatKembali={() => { setDibuka(null); setGagalHapus(false); }} saatHapus={() => void hapus(dibuka)} />
         : data.status === 'memuat' ? <p role="status">{t('amin.pc_memuat')}</p>
         : data.status === 'gagal' ? <p role="alert">{t('amin.pc_gagal')}</p>
         : (
@@ -83,7 +83,7 @@ export function PercakapanAmin({ sesi, repoAkun, saatMasuk }: { sesi: Sesi | nul
   );
 }
 
-function Detail({ repo, id, gagalHapus, saatKembali, saatHapus }: { repo: RepositoriAmin; id: string; gagalHapus: boolean; saatKembali: () => void; saatHapus: () => Promise<void> }) {
+function Detail({ repo, id, gagalHapus, saatKembali, saatHapus }: { repo: RepositoriAmin; id: string; gagalHapus: boolean; saatKembali: () => void; saatHapus: () => void }) {
   const [percakapan, setPercakapan] = useState<PercakapanAmin | null | undefined>(undefined);
   const [konfirmasi, setKonfirmasi] = useState(false);
   useEffect(() => { void repo.bacaPercakapanAmin(id).then(setPercakapan).catch(() => setPercakapan(null)); }, [repo, id]);
@@ -94,7 +94,7 @@ function Detail({ repo, id, gagalHapus, saatKembali, saatHapus }: { repo: Reposi
         {konfirmasi ? (
           <>
             <span>{t('amin.pc_konfirmasi_satu')}</span>{' '}
-            <button type="button" className="tautan-teks amin-bahaya" onClick={() => void saatHapus()}>{t('amin.pc_ya')}</button>{' '}
+            <button type="button" className="tautan-teks amin-bahaya" onClick={saatHapus}>{t('amin.pc_ya')}</button>{' '}
             <button type="button" className="tautan-teks" onClick={() => setKonfirmasi(false)}>{t('amin.pc_batal')}</button>
           </>
         ) : <button type="button" className="tautan-teks amin-bahaya" onClick={() => setKonfirmasi(true)}>{t('amin.pc_hapus')}</button>}
@@ -119,7 +119,7 @@ function Koin({ koin }: { koin: SaldoKoin }) {
   return (
     <section className="kartu tumpuk-rapat">
       <h2>{t('amin.koin_judul')}</h2>
-      {koin.saldo !== null && <p className="amin-sub">{t(koin.jatah !== null && koin.saldo >= koin.jatah ? 'amin.koin_ringkas_penuh' : 'amin.koin_ringkas', { saldo: koin.saldo })}</p>}
+      {koin.saldo !== null && <p className="amin-sub">{koin.jatah !== null && koin.saldo >= koin.jatah ? t('amin.koin_ringkas_penuh', { saldo: koin.saldo }) : t('amin.koin_ringkas', { saldo: koin.saldo })}</p>}
       <ul className="amin-pc-daftar">
         {koin.mutasi.map(mutasi => (
           <li key={mutasi.id}>
