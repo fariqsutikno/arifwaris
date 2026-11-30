@@ -22,7 +22,8 @@
     "materi:cek": "vite-node scripts/materi-cek.ts --",
     "soal:cek": "vite-node scripts/soal-cek.ts --",
     "soal:impor": "vite-node scripts/soal-impor/main.ts --",
-    "materi:impor": "vite-node scripts/materi-impor/main.ts --"
+    "materi:impor": "vite-node scripts/materi-impor/main.ts --",
+    "amin:kb": "vite-node scripts/amin-kb/main.ts --"
   },
   "devDependencies": {
     "@waris/content": "workspace:*",

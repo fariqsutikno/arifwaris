@@ -132,7 +132,8 @@ type BalasanAmin =
       jawaban: string; cakupan: 'waris' | 'aplikasi' | 'belajar';
       dalil: { klaim: string; kutipan?: string; sumber: string }[];
       tujuan: { id: IdTujuan; param?: string } | null;      // klien membuat tautan dengan pembuat tautan rute.ts
-      lanjutan: string[]; contoh: TabelContoh | null; perluAhli: boolean;
+      lanjutan: string[]; contoh: TabelContoh | null;
+      perluAhli: PerluAhli | null;       // kode 8a (hasil tambahKotakAhli); klien menampilkan kotak dari diksi menurut kode
       biaya: number; saldo: number }
   | { ok: true; jenis: 'luar_cakupan' | 'soal_latihan'; biaya: 0; saldo: number }   // klien menampilkan kalimat tetap dari diksi
   | { ok: false; galat: 'BELUM_MASUK' | 'KOIN_HABIS' | 'TIDAK_SAH' | 'GAGAL_AI'; terisiPada?: string; saldo?: number };
@@ -159,7 +160,7 @@ Satu sumber kebenaran: daftar ini didefinisikan sekali di `packages/content` (di
 ## 6. Sumber jawaban
 
 ### 6.1 Potongan KB
-- Tabel `kb_potongan (id text pk, bab text, judul text, isi text, refs text[], tsv tsvector generated)` + indeks GIN.
+- Tabel `kb_potongan (id text pk, bab text, judul text, isi text, refs text[], madzhab text, tsv tsvector generated)` + indeks GIN.
   Satu potongan = satu sub-bab `##`/`###` di `docs/kb/*.md` (tanpa tabel "Dasar dan Rujukan", yang masuk lewat entri
   rujukan). Diisi skrip `pnpm amin:kb` (baca KB, potong, upsert lewat service role); dijalankan saat KB berubah.
   Uji: tiap kode `[Rxx-y]` di KB muncul di `refs` tepat satu potongan atau lebih; tidak ada potongan kosong.
@@ -169,8 +170,10 @@ Satu sumber kebenaran: daftar ini didefinisikan sekali di `packages/content` (di
 - Untuk kartu berjejak (`hasil`, `contoh`, `dibagikan`): potongan yang `refs`-nya beririsan dengan `kartu.kasus.refs`
   diambil langsung, lalu ditambah hasil `cari_kb` sampai batas.
 - Batas isi sumber per panggilan: 6 potongan atau ±3.000 token, mana dulu.
-- Madzhab: potongan [HNB]/[HNF]/[MLK] hanya dikirim bila madzhab kartu itu, dengan penanda sekunder; instruksi melarang
-  menyebut pendapat itu sebagai [SYF].
+- Madzhab: kolom `madzhab` ('SYF' = dasar, dikirim ke semua kartu; 'HNB'/'HNF'/'MLK' = overlay) diisi `pnpm amin:kb`: tabel Nukilan
+  Lintas-Madzhab dipecah per baris madzhab, matriks bab 18 per kolom madzhab, judul bertanda [SYF] tetap dasar. Overlay hanya dikirim
+  bila madzhab kartu itu, dengan atribut `sekunder`; instruksi melarang menyebut pendapat itu sebagai [SYF]. Bagian khilaf yang
+  inline di dalam potongan dasar belum dipisah (batas diketahui).
 
 ### 6.2 Entri rujukan
 Kode dari potongan terpilih dipetakan ke entri rujukan (`packages/content`) → dikirim ke AI sebagai token `⟦n⟧` (pola
