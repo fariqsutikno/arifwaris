@@ -33,8 +33,8 @@ Draf ff19642 belum diperiksa dalam siklus ini.
 |---|---|---|
 | 1-1-apa-itu-faraidh | ditahan (gerbang) | G-KB/G-Revisi: definisi fardhu kifayah tak ada KB; 3 putaran; rasa setara contoh; mesin 0 galat/1 peringatan |
 | 1-2-harta-dibereskan-dulu | lolos-QA | 2 putaran; mesin 0 galat/0 peringatan; QA-1/QA-2 0 WAJIB, rasa setara contoh |
-| 1-3-peta-besar | draf | draf lama; menunggu Penulis dan QA |
-| 1-4-hibah-dan-harta-bersama | draf | draf lama; menunggu Penulis dan QA |
+| 1-3-peta-besar | lolos-QA | 2 putaran; mesin 0 galat/0 peringatan; 0 WAJIB kedua QA, rasa setara contoh |
+| 1-4-hibah-dan-harta-bersama | QA putaran 1 | G-Luar R19-5 ditolak mesin; QA-1 3 WAJIB/1 SARAN; menunggu QA-2 |
 | 2-1-rukun-syarat-sebab | belum | — |
 | 2-2-penghalang-waris | belum | — |
 | 2-3-daftar-ahli-waris | belum | — |
@@ -236,7 +236,8 @@ Fakta wajib benar: 1–2, 16–17.
 Topik wajib soal: `konsep:murtad`, `konsep:lian-dan-zina`, `konsep:laqith`, `konsep:fikih-dan-khi`.
 
 ## Kesalahan berulang
-- Istilah Arab muncul tanpa arti atau format miring (1-1-b2/b3/b5): panduan-gaya pembuka/5; untuk Penulis berikutnya periksa setiap istilah pertama. Belum berulang pada dua pelajaran, dicatat sebagai pencegahan; pola resmi akan ditandai bila berulang.
+- Paragraf lebih abstrak/padat daripada contoh (1-1-b1, 1-3-b1, 1-4-b1): panduan-gaya4/8/9. Satu gagasan utama per paragraf; pertahankan syarat, pisahkan perubahan gagasan dan gunakan kata langsung. Tiga pelajaran pernah di bawah contoh karena pola ini.
+- Pencegahan tambahan: istilah Arab perlu arti pertama dan miring bila tanpa tooltip (1-1-b2/b3/b5; panduan-gaya pembuka/5). Bahasa meta penyusun (1-2-b1/b2) diganti penjelasan kepada pelajar.
 
 ## Catatan pemilik
 

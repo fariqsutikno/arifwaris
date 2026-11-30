@@ -242,3 +242,102 @@ Peta lengkap putaran1 nomor1–36 tetap berlaku seluruhnya, dengan pembaruan eks
 - 36: aplikasi belum mencakup keadaan persetujuan → KB1.5 [R01-9]; dibedakan dari hukum.
 
 </details>
+
+## 1-3-peta-besar · putaran 1
+Mesin Penulis: 0 galat, 0 peringatan.
+| id | QA | tingkat | lokasi (judul bagian + kutipan ≤ 15 kata) | masalah | dasar | status |
+|----|----|---------|------------------------------------------|---------|-------|--------|
+| 1-3-b1 | QA-1 | WAJIB | 'Aul atau radd · “Sesudah saham ditulis, kita memeriksa” | Dua definisi, syarat, pengecualian dan lembaga menumpuk. Pisahkan pengertian 'aul, radd, batas pendapat menjadi paragraf terkait (usulan1). | panduan-gaya4/8/9; contoh6-2 Kapan 'aul terjadi | terbuka |
+| 1-3-b2 | QA-1 | SARAN | Bagian pasti dan sisa · “Cara mewarisi tanpa bagian tertentu” | Sisipan dan pengulangan sisa mengganggu alur; gunakan usulan2. | panduan-gaya4/8 | terbuka |
+| 1-3-b3 | QA-1 | SARAN | Mengapa daftar keluarga belum cukup? · “Seluruh orang yang disebut dalam contoh ini” | Rincian syarat dipisah dari pembuka tanpa menghapusnya (usulan3). | panduan-gaya3/4/8 | terbuka |
+Hasil: QA-1 1 WAJIB, 2 SARAN; QA-2 bersih, 0 WAJIB/0 SARAN, 42 klaim berbeda beserta pengulangan diperiksa. Poin wajib lengkap; fakta8 sesuai, 3/16/17 tidak dilanggar. Istilah baitul mal merupakan deskripsi fungsi bersumber KB, bukan hukum tambahan. Tidak ada klaim tanpa dasar menurut QA-2.
+Putusan rasa: di bawah contoh (paragraf 'aul/radd lebih berat dari contoh6-2 Kapan 'aul terjadi, “Jika jumlah saham lebih kecil dan terdapat ashabah…”). Bagian harta, hajb, saham, Lab, soal dan ringkasan setara.
+<details><summary>Tiga paragraf paling kaku (QA-1)</summary>
+
+1. “Sesudah saham ditulis, kita memeriksa…” → Sesudah saham ditulis, kita memeriksa apakah jumlah bagian pasti melebihi harta. Jika melebihi, terjadi [[aul|'aul]]: bagian para penerimanya berkurang secara sebanding.
+
+   Sebaliknya, ada kasus yang masih menyisakan harta tanpa ashabah yang mengambilnya. Sisa itu dikembalikan kepada pemilik bagian pasti sesuai kadar bagian mereka. Pengembalian ini disebut [[radd]].
+
+   Aplikasi memakai pendapat Syafi'i yang membolehkan radd saat *baitul mal*, yaitu lembaga pengelola harta kaum muslimin, tidak berjalan sesuai syariat. Menurut pendapat ini, pemilik bagian pasti menerima radd, kecuali suami atau istri.
+2. “Anak laki-laki mengambil sisa setelah bagian pasti diberikan” → Anak laki-laki mengambil sisa setelah bagian pasti diberikan. Cara mewarisi ini disebut [[ashabah]]: penerimanya tidak mempunyai bagian tertentu. Ia mengambil seluruh harta bila sendirian, atau sisa setelah bagian pasti diberikan. Jika bagian pasti menghabiskan harta, tidak ada lagi yang dapat diambil. Dalam kasus Pak Rahmat, masih ada sisa untuk anak laki-laki.
+3. “Pak Rahmat wafat meninggalkan seorang istri…” → Pak Rahmat wafat meninggalkan seorang istri, seorang anak laki-laki, ibunya, dan seorang kakak laki-laki kandung. Setelah hak-hak yang mendahului warisan diselesaikan, tersedia harta bersih Rp120.000.000.
+
+   Keempat anggota keluarga itu masih hidup setelah Pak Rahmat wafat. Semuanya beragama Islam seperti almarhum dan tidak terkena penghalang waris. Pernikahan Pak Rahmat sah dan masih berlangsung saat ia wafat. Tidak ada ahli waris lain.
+
+</details>
+<details><summary>Peta klaim QA-2 (42 klaim berbeda, pengulangan ikut diperiksa)</summary>
+
+1. Sembilan tahap, keputusan hak sebelum rupiah (tujuan/pengantar/tahap/cara/ringkasan) → KB00 Konvensi urutan standar;11.1 [R11-1].
+2. Tirkah harta/hak (Harta bersih) →1.3;1.4 [R01-1].
+3. Tirkah awal bukan selalu siap bagi →1.4 [R01-1].
+4. SYF hak barang sebelum jenazah (tahap/dasar/cara) →1.4 [R01-1];18.2 K01-2.
+5. Jenazah wajar sebelum hutang →1.4 [R01-1].
+6. Hutang sebelum wasiat, sisa ahli waris →1.4 [R01-1,R01-6].
+7. Pernikahan sah sebab waris istri (pembuka/tahap/dasar) →2.3 [R02-1,R02-12].
+8. Ibu/anak/saudara nasab →2.3 [R02-1];3.1–2 [R03-1].
+9. Hubungan/jumlah calon dicatat →2.2;3.1–2 [R03-1];4.14.
+10. Daftar belum memastikan menerima (tahap/soal1/kesalahan) →2.2–4 [R02-1,R02-2];6.1 [R06-1,R06-6].
+11. Wafat pewaris/hidup ahli waris dipastikan →2.1–2.
+12. Beda agama penghalang pewaris muslim →2.4 [R02-2,R02-4].
+13. Membunuh penghalang →2.4 [R02-8,R02-9];18.2 K02-1.
+14. Penghalang sebelum hajb →00 urutan;6.7 [R06-6].
+15. Terkena penghalang tak menghijab →6.1/6.7 [R06-6].
+16. Data kurang ditanyakan (tahap/cara) →00 Konvensi data;16 Uji Negatif.
+17. Hajb kehilangan seluruh/sebagian karena orang lain →6.1 [R06-1].
+18. Anak laki-laki menggugurkan saudara kandung (kasus/hajb/Lab/soal1,3/kesalahan) →6.4–5 [R06-3,R06-4].
+19. Gugurnya disepakati →6.4/tabel [R06-4].
+20. Gugur beda penghalang sifat (hajb/soal1) →6.1 [R06-1,R06-6].
+21. Anak mengurangi istri/ibu dibanding keadaan tanpa anak →6.3;4.4 [R04-2];4.7 [R04-4].
+22. Fardh bagian ditentukan →1.1;4.1 [R04-1].
+23. Istri bersama anak1/8 (kasus/bagian/dasar/saham) →4.4 [R04-2].
+24. Ibu bersama anak1/6 →4.7 [R04-4].
+25. Anak laki-laki sisa (kasus/bagian/dasar/Lab/soal2) →3.4 [R03-6];5.1–2 [R05-1,R05-4].
+26. Ashabah tanpa bagian tertentu, seluruh bila sendiri/sisa setelah furudh →5.1 [R05-1].
+27. Ashabah tak dapat bila furudh habis →5.1 [R05-1];6.4/tabel [R06-7].
+28. Bagian pasti sebelum ashabah (dasar/Lab/soal2) →5.1 [R05-1].
+29. Pasangan/ayah/ibu ketentuan khusus →7.1 [R07-1].
+30. Musyarrakah menggabung saudara →7.2 [R07-2];18.2 K07-1.
+31. Kakek/saudara khusus →8.1–5 [R08-1–R08-5];18.2 K05-1/K08-1.
+32. Kasus contoh tak memerlukan tiga ketentuan itu →pola7.1–2 [R07-1,R07-2];8 [R08-1].
+33. Ashl penyebut terkecil bagian pasti →9.1 [R09-1].
+34. 1/8 dan1/6 →24, saham3/4 (kasus/ashl/tabel/soal3/ringkasan) →9.1 [R09-1];10.2 [R10-4];4.4/7 [R04-2,R04-4].
+35. Anak17, total24, tiga penerima →5.1 [R05-1];6.4 [R06-4];24−3−4.
+36. 'Aul bagian melebihi harta berkurang proporsional →9.2–3 [R09-3].
+37. Radd sisa sesuai kadar tanpa ashabah →9.4 [R09-7].
+38. Radd SYF aplikasi saat baitul mal tak tegak, selain pasangan →9.4 [R09-7,R09-8,R09-9];18.2 K09-1.
+39. Baitul mal mengelola harta muslim →2.3 [R02-1];9.4 [R09-8] (deskripsi fungsi).
+40. Contoh tak 'aul/radd, boleh tanpa perubahan (tahap/soal2/kesalahan/ringkasan) →9.2–4 [R09-3,R09-7];sisa17/24 diambil anak.
+41. Tashih saham individu bulat, contoh tak perlu membesarkan24 →10.1/3–5 [R10-2];16 kasus22–23 [R16-5].
+42. Nominal saham/penyebut × bersih;15/20/85juta total120 →11.1 [R11-1];120÷24=5juta.
+
+</details>
+
+## 1-3-peta-besar · putaran 2
+Penulis: b1/b2/b3 diperbaiki; mesin 0 galat, 0 peringatan.
+| id | QA | tingkat | lokasi (judul bagian + kutipan ≤ 15 kata) | masalah | dasar | status |
+|----|----|---------|------------------------------------------|---------|-------|--------|
+| 1-3-b1 | QA-1 | WAJIB | 'Aul atau radd · “Sesudah saham ditulis” | Tumpukan definisi dan syarat dipisah tiga paragraf terkait. | panduan-gaya4/8/9 | diperbaiki |
+| 1-3-b2 | QA-1 | SARAN | Bagian pasti dan sisa · “Cara mewarisi ini disebut” | Definisi langsung dilanjutkan cara menerima harta. | panduan-gaya4/8 | diperbaiki |
+| 1-3-b3 | QA-1 | SARAN | Mengapa daftar keluarga belum cukup? · “Seluruh orang yang disebut” | Syarat terpisah dari cerita pembuka. | panduan-gaya3/4/8 | diperbaiki |
+Putusan rasa: setara contoh. Pembanding6-2 Kapan 'aul terjadi (“Jika jumlah saham lebih kecil dan terdapat ashabah…”),5-1 Posisi hajb dan Dua akibat. QA-1 membaca seluruh berkas; 0 WAJIB/0 SARAN terbuka dan baru.
+<details><summary>Tiga paragraf paling kaku (QA-1)</summary>
+
+1. “Aplikasi memakai pendapat Syafi'i…” → *Baitul mal* adalah lembaga pengelola harta kaum muslimin. Saat lembaga ini tidak berjalan sesuai syariat, aplikasi memakai pendapat Syafi'i yang membolehkan radd. Menurut pendapat ini, pemilik bagian pasti menerima radd, kecuali suami atau istri.
+2. “Bagian pasti dipelajari dalam…” → Bagian pasti dipelajari dalam [[>3-1-enam-bagian-pasti]], bagian ibu dalam [[>3-2-orang-tua-kakek-nenek]], dan cara mengambil sisa dalam [[>4-1-tiga-jenis-ashabah]].
+
+   Beberapa susunan keluarga memerlukan ketentuan khusus: pasangan bersama ayah dan ibu dalam [[>9-1-umariyyatain]], penggabungan saudara dalam [[>9-2-musyarrakah]], serta kakek bersama saudara dalam [[>10-1-kakek-dan-saudara]]. Keluarga Pak Rahmat tidak memerlukan ketentuan khusus tersebut.
+3. “Saham sebuah kelompok belum tentu…” → Saham yang diterima sebuah kelompok belum tentu dapat dibagi rata menjadi saham bulat untuk setiap anggotanya. [[tashih|Tashih]] mencari bilangan terkecil agar saham setiap orang menjadi bulat. Siapa yang berhak sudah ditentukan; tahap ini memastikan saham kelompok dapat dibagi kepada anggotanya.
+
+</details>
+Hasil putaran2: QA-1 bersih, QA-2 bersih; 0 WAJIB/0 SARAN terbuka, 42 klaim berbeda; poin wajib lengkap, fakta8 sesuai,3/16/17 tidak dilanggar. Tidak ada klaim baru/tanpa dasar atau perubahan hitung.
+<details><summary>Peta klaim QA-2 putaran 2</summary>
+
+Seluruh peta 42 klaim putaran1 berlaku, dengan pemeriksaan ulang eksplisit:
+- 7,11–13: syarat keluarga terpisah (hidup, muslim, tanpa penghalang, nikah sah berlangsung) →2.2–4 [R02-1,R02-2,R02-4,R02-8,R02-9,R02-12]; syarat utuh.
+- 25–28: ashabah tanpa bagian tertentu, sendiri seluruh/sisa setelah furudh/tidak dapat bila habis →5.1 [R05-1];6.4/tabel [R06-7].
+- 36: 'aul lebih harta berkurang sebanding →9.2–3 [R09-3].
+- 37: radd tanpa ashabah sesuai kadar →9.4 [R09-7].
+- 38–39: kondisi Syafi'i, definisi baitul mal, pengecualian pasangan →9.4 [R09-8,R09-9];18.2 K09-1.
+- 40: contoh tidak 'aul/radd karena anak mengambil sisa →9.2–4 [R09-3,R09-7].
+
+</details>
