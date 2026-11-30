@@ -255,10 +255,12 @@ Topik wajib soal: `konsep:murtad`, `konsep:lian-dan-zina`, `konsep:laqith`, `kon
 - 2026-12-01: modul 2 selesai di materi/modul-02 (4 pelajaran lolos-QA, LAPORAN ditulis), cabang di-push, PR #75 dibuka bertumpuk pada #69.
 
 ## Gerbang aktif dan langkah lanjut
-- G-KB/G-Revisi, 1-1-b2: arti fardhu kifayah tidak ada di KB; tidak ditambahkan dari luar. Tiga putaran habis.
-- G-Luar, 1-4: R19-5 sah menurut QA-2 tetapi ditolak mesin; perlu pengenal KB19 di luar konten/.
-- G-Pilot belum terpenuhi; modul2 dan soal tidak dimulai. Tunggu keputusan pemilik pada dua hambatan, tutup temuan/cek mesin, lalu penilaian pilot.
-- Ringkasan: 2/4 lolos-QA; 2 ditahan, rata-rata2,25 putaran; QA-1 10 WAJIB unik, QA-2 1 WAJIB; 0 ditolak; 4 pernah di bawah contoh, 4 terakhir setara contoh.
+- **Modul 1**: 1-2, 1-3, 1-4 lolos-QA; **1-1 ditahan** hanya karena istilah *fardhu kifayah* (keputusan pemilik: diputuskan terpusat di akhir, jangan diubah per pelajaran). PR #69 masih DRAFT.
+- **Modul 2**: selesai, 4/4 lolos-QA, LAPORAN ada, cek folder 0 galat/1 peringatan (peringatan = durasi 1-1). PR #75 (base `materi/modul-01`). Tidak ada WAJIB terbuka, tidak ada sengketa-KB.
+- **G-Luar 2026-12-01 sudah ditutup**: `scripts/materi-periksa.ts` melewati `QA.md`, `packages/content/src/refs.ts` mengimpor bab 19 sehingga `R19-5` dikenali. 125 tes `@waris/content` lulus. Jangan mengubah pemeriksa lagi tanpa persetujuan pemilik.
+- **Berikutnya: modul 3** (KB bab 04, 4 pelajaran: 3-1-enam-bagian-pasti, 3-2-orang-tua-kakek-nenek, 3-3-anak-cucu-saudari, 3-4-saudara-saudari). Cabang `materi/modul-03` dibuat dari `materi/modul-02` (modul 2 belum digabung). Prasyarat 3-1 (2-4) sudah ada, jadi 3-1 boleh ditulis lebih dulu.
+- **Rencana hemat token untuk modul 3**: dua sub-agen Penulis berjalan berurutan karena rantai prasyarat (3-1 → 3-2, lalu 3-3 → 3-4), atau satu Penulis menulis 3-1+3-2 dan satu lagi 3-3+3-4 setelahnya. QA-1 dan QA-2 tetap per pelajaran, konteks bersih. Batasi keluaran sub-agen 1.500–3.000 karakter; laporan panjang terpotong dan memaksa pengulangan.
+- **Jangan lupa**: `scripts/materi-periksa.test.ts` masih untracked (bukan buatan orkestrator); pemilik yang memutuskan mau di-commit atau tidak.
 
 - Cek akhir oleh Penulis: `pnpm materi:cek konten/materi`, exit1; 5berkas,3galat,1peringatan. R19-5 dua lokasi; QA.md tanpa kepala pelajaran ditolak. Kebutuhan G-Luar tambahan: kecualikan log QA atau revisi kontrak lokasi panduan; jangan membuat kepala pelajaran palsu. Kegagalan R19-5 baru kedua; tidak diulang.
 
