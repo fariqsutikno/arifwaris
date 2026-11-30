@@ -7,6 +7,11 @@ materi, bukan sedang membaca naskah akademik yang kaku atau percakapan yang terl
 Yang diutamakan adalah kejelasan, ketepatan, dan kelengkapan penjelasan. Bahasa boleh dibuat lebih ringan, tetapi
 tidak dengan menghilangkan alasan, hubungan sebab-akibat, atau rincian fikih yang diperlukan.
 
+**Isi setingkat kuliah, bahasa setingkat SMP.** Kedalaman materi tidak dikurangi: alasan, syarat, pengecualian, dan
+khilaf tetap lengkap seperti di perkuliahan. Yang disederhanakan hanya bahasanya: kata sehari-hari, satu langkah pikir
+per kalimat, istilah dijelaskan saat pertama muncul, dan contoh angka sebelum kaidah umum. Sederhana tidak berarti
+main-main: nadanya tetap serius dan berwibawa.
+
 ## 1. Kaidah bahasa
 
 - Ikuti **EYD (Ejaan yang Disempurnakan) edisi V** dan ejaan **KBBI**. Contoh: *praktik* (bukan praktek),
