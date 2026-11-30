@@ -214,3 +214,31 @@ Hasil putaran3: QA-1 1 WAJIB terbuka (b2, G-KB/G-Revisi); QA-2 bersih0WAJIB/0SAR
 Seluruh peta lengkap putaran2 nomor1–46 tetap berlaku. Pembaruan eksplisit34: blok dasar “Tiga ayat pokok bagian pasti adalah An-Nisa 11, 12, dan 176” → KB1.2 [R01-2]; padanan furudh/bagianpasti sesuai glosarium15 entri Fardh/Ashabulfurudh. Klaim1–33 dan35–46 tetap seperti putaran2. Fakta14–15 sesuai. Definisi fardhu kifayah tidak ditemukan, G-KB tetap.
 
 </details>
+
+## 1-2-harta-dibereskan-dulu · putaran 2
+Penulis: b1/b2/b3/k1 diperbaiki. Mesin: 0 galat, 0 peringatan.
+| id | QA | tingkat | lokasi (judul bagian + kutipan ≤ 15 kata) | masalah | dasar | status |
+|----|----|---------|------------------------------------------|---------|-------|--------|
+| 1-2-b1 | QA-1 | WAJIB | Hutang kepada Allah dan kepada manusia · “Wasiat disebut lebih dahulu untuk menekankan perhatian terhadapnya” | Sumber internal diganti penjelasan langsung. | panduan-gaya 2/8/9; contoh6-2 Mengapa disebut berkurang secara sebanding | diperbaiki |
+| 1-2-b2 | QA-1 | WAJIB | Cek pemahaman · “Kelebihan wasiat untuk masjid dapat dilaksanakan karena seluruh ahli waris menyetujuinya” | Pembahasan menjelaskan jawaban kepada pelajar. | format-materi4 soal; panduan-gaya9; contoh K-6.2-2 | diperbaiki |
+| 1-2-b3 | QA-1 | SARAN | Apa saja yang termasuk tirkah? · “Sebelum membayar kewajiban dari peninggalan” | Pembuka menjadi tindakan konkret. | panduan-gaya4/8 | diperbaiki |
+| 1-2-k1 | QA-2 | WAJIB | Kapan persetujuan mulai mengikat? · “Menurut madzhab Maliki, persetujuan saat sakit menjelang wafat sudah mengikat” | Pembanding sesuai matriks, utama tetap Syafi'i. | KB1.4 K01-1 [R01-7];18.2 K01-1;daftar-periksa Isi | diperbaiki |
+Hasil: QA-1 bersih; QA-2 bersih; 36 klaim unik beserta pengulangan diperiksa. 0 WAJIB/0 SARAN terbuka. Poin wajib lengkap, fakta1/2/5 terpenuhi,17 selaras. Tidak ada klaim tanpa dasar. Kedua QA membaca ulang berkas; perubahan fikih juga dicek rasa.
+Putusan rasa: setara contoh (pembahasan K-1.2-2 dibanding K-6.2-2; pembanding Maliki dibanding pembatasan cakupan 5-1 bagian Dua sebab). Seluruh alur terhubung, tidak ada temuan baru.
+<details><summary>Tiga paragraf paling kaku (QA-1)</summary>
+
+1. “Setelah harta milik pewaris diketahui…” → Setelah mengetahui harta milik pewaris, kita memeriksa hak yang harus diselesaikan dari harta itu. Menurut madzhab Syafi'i yang dipakai dalam pelajaran ini, urutannya adalah hak atas barang tertentu, biaya jenazah, hutang, wasiat yang sah, lalu warisan.
+2. “Jadi, wasiat di atas 1/3 tidak selalu berakhir pada jumlah yang sama” → Jumlah wasiat yang dilaksanakan bergantung pada persetujuan ahli waris setelah pewaris wafat. Pada kasus pembuka, mereka tidak menyetujui kelebihannya. Karena itu, Rp120.000.000 dikurangi wasiat Rp40.000.000 menyisakan **Rp80.000.000** untuk warisan. Itulah jumlah yang dipakai dalam tabel.
+3. “Aplikasi membatasi wasiat yang melebihi 1/3 sampai batas 1/3…” → Aplikasi baru menghitung keadaan ketika ahli waris tidak menyetujui kelebihan wasiat. Karena itu, wasiat yang dihitung paling banyak 1/3. Batas aplikasi ini tidak berarti bahwa setiap kelebihan wasiat selalu batal. Tabel kasus pembuka di Lab sudah memakai harta bersih Rp80.000.000.
+
+</details>
+<details><summary>Peta klaim QA-2 putaran 2</summary>
+
+Peta lengkap putaran1 nomor1–36 tetap berlaku seluruhnya, dengan pembaruan eksplisit:
+- 9: kepemilikan dipastikan sebelum kewajiban, pasangan/pemberian ditautkan → KB1.3–1.4 [R01-1], bab19; sesuai tanpa hukum baru.
+- 22–23: hutang dahulu; alasan penyebutan wasiat lebih dahulu → KB1.4 catatan tertib [R01-6]; alasan eksplisit.
+- 30: soal2 kelebihan wasiat masjid berlaku dengan seluruh persetujuan setelah wafat → KB1.4–1.5 [R01-4,R01-7], fakta2.
+- 33–34: Syafi'i setelah wafat, Maliki saat sakit menjelang wafat → KB1.4 K01-1 [R01-7],18.2 K01-1; k1 tertutup.
+- 36: aplikasi belum mencakup keadaan persetujuan → KB1.5 [R01-9]; dibedakan dari hukum.
+
+</details>

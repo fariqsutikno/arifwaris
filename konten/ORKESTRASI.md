@@ -32,7 +32,7 @@ Draf ff19642 belum diperiksa dalam siklus ini.
 | Pelajaran | Status | Catatan |
 |---|---|---|
 | 1-1-apa-itu-faraidh | ditahan (gerbang) | G-KB/G-Revisi: definisi fardhu kifayah tak ada KB; 3 putaran; rasa setara contoh; mesin 0 galat/1 peringatan |
-| 1-2-harta-dibereskan-dulu | QA putaran 2 | b1/b2/b3/k1 diperbaiki; QA-1 dan QA-2 paralel |
+| 1-2-harta-dibereskan-dulu | lolos-QA | 2 putaran; mesin 0 galat/0 peringatan; QA-1/QA-2 0 WAJIB, rasa setara contoh |
 | 1-3-peta-besar | draf | draf lama; menunggu Penulis dan QA |
 | 1-4-hibah-dan-harta-bersama | draf | draf lama; menunggu Penulis dan QA |
 | 2-1-rukun-syarat-sebab | belum | — |
