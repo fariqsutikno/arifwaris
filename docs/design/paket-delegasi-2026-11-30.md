@@ -12,11 +12,27 @@ Tiap tugas punya: berkas yang dibaca, cakupan, syarat selesai, dan larangan. **K
 | G4 bank soal hitung dan soal kuis (K1–K6) | Selesai di kode; isi soal konsep ~990 dan materi 55 pelajaran ditulis GPT dan Codex (bagian 4, 5) |
 | 7b harta sebagian | **Selesai** (kartu sisa hak dan piutang terverifikasi di layar) |
 | 8 KHI | **Selesai** kecuali teks pelajaran 15-4 (bagian 4) dan reviu kalimat narasi oleh tim pemilik |
-| Jalur 7 verifikasi madzhab | A1–A8 dan B0–B5 selesai; A9–A10 menunggu pemilik |
+| Jalur 7 verifikasi madzhab | A1–A10 dan B0–B5 selesai; A9 (K02-4 [MLK]) dan A10 (K13-1 [HNF]) ditutup sebagai di luar lingkup (commit `372fb3d`, sudah di `main`) |
 | Produksi Supabase `lfjlmqazbnujwxbzfhlr` | Migrasi 20261127000001–6 sudah diterapkan 2026-11-30 (versi tercatat `20261130…`, bukan nama berkas repo; lihat bagian 6) |
 | Yang menghalangi AMIN | Hanya urutan: F1–F5 boleh jalan **lokal** sekarang (spec bagian 14). Deploy menunggu F6 dan syarat bagian 12 (kebijakan privasi menyebut penyedia AI) |
 
 **Prasyarat semua tugas AMIN:** gabungkan PR #61 ke `main` dulu, atau mulai dari cabang `claude/lucid-hermann-ee43cf`.
+
+## 1b. Konteks yang sering membingungkan agen (per 2026-11-30)
+
+Beberapa sesi berjalan paralel dan meninggalkan cabang serta dokumen yang saling bertentangan. Pegangan:
+
+- **`main` adalah satu-satunya sumber kebenaran.** Cabang lama (`claude/*`) jangan dijadikan dasar; banyak yang tertinggal atau sudah digantikan.
+- **Pelajaran 15-4 "Fikih dan KHI" DIPAKAI** (keputusan pemilik 2026-11-30). Catatan "modul materi KHI dibatalkan" di cabang lama `tanzil-r14-10` (sudah dihapus) usang; abaikan bila menemukannya.
+- **R14-10 (dzawil arham, sabq): [SYF] sabq global** (Raudhah 6/55, Tuhfah 6/394, Nihayat al-Mathlab 9/231); [HNB] per jihah (K14-4). Cabang `jalur-7-spec` memuat versi lama "per shinf"; itu bentrok dengan `main` dan jangan digabung tanpa persetujuan pemilik.
+- **R01-12 (taswiyah hibah [SYF])** sudah di `main` (Raudhah 5/378–379). PR #62 ditutup sebagai duplikat.
+- **7b dan KHI selesai.** Pekerjaan 7b di cabang lama (`hopeful-sanderson`, `mystifying-leakey`, `quirky-snyder`, dll.) sudah dihapus karena semuanya ada di `main`.
+- **Produksi Supabase** sudah menerima migrasi `20261127000001`–`6` (tercatat `20261130…`); jangan terapkan ulang.
+- **Pekerjaan nyata yang belum masuk `main` (ditahan, butuh keputusan pemilik, jangan dikerjakan tanpa diminta):**
+  - `claude/focused-meitner-7a82ec`: 39 commit; input kalkulator untuk kelompok gharqa di tengah rantai munasakhat dan tabel tilad–tharif [HNB]. Belum ada PR; kemungkinan konflik dengan `Hasil.tsx`, `GharqaLatihan`, `TabelLatihan`.
+  - `claude/qarabah-hanafi`: metode Ahl al-Qarabah [HNF] untuk dzawil arham (`stages/qarabah.ts` + tes); belum ada di `main`.
+- **PR #63** (toast, pindah soal, keputusan gharqa pulih) menggantikan #58; cabang lama #58 sudah dihapus.
+- Cabang remote lama yang belum diperiksa: `friendly-darwin`, `jolly-thompson`, `trusting-allen`, `feat/web-ui`.
 
 ## 2. Aturan untuk semua agen (salin ke awal setiap sesi)
 
@@ -24,7 +40,7 @@ Tiap tugas punya: berkas yang dibaca, cakupan, syarat selesai, dan larangan. **K
 - Sumber fikih satu-satunya `docs/kb/`. Aturan di luar KB atau berstatus `[perlu verifikasi lanjut]` jangan dikarang.
 - Jangan membaca, mencetak, atau menyalin isi `.env*` / `scripts/.env`. Jangan memasukkan kunci ke chat.
 - Tidak ada deploy produksi (migrasi, secret, edge function) tanpa pemilik; kerjakan dan uji lokal (`pnpm db:reset`, `pnpm db:tes`).
-- Satu tugas = satu cabang dari `main`, satu PR; commit kecil dengan pesan berawalan `feat(amin):` / `docs(...)`.
+- Satu tugas = satu cabang dari `main` terbaru (`git fetch` dulu), satu PR; bila bertabrakan dengan cabang lain, tulis ulang di atas `main` daripada memaksa rebase; commit kecil dengan pesan berawalan `feat(amin):` / `docs(...)`.
 - Sentuh hanya berkas milik tugasnya (daftar "Berkas" di bawah). Jangan ubah `docs/kb/` kecuali tugasnya memang KB.
 - Teks yang tampil ke pengguna lewat diksi (`t(...)`, `pnpm diksi:tambah <file.json>`), tanpa kode teknis (R09-7, JSON, kunci).
 - UI: ikon SVG bukan emoji; aksi sekunder berupa teks/tautan, bukan tombol berbingkai; hanya yang relevan dirender.
