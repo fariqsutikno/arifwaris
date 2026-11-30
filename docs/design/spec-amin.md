@@ -337,7 +337,7 @@ bukan fatwa, kotak ahli, koin habis, belum masuk, belum izin. Teks "siapa konsul
 
 | Fase | Isi | Selesai bila |
 |---|---|---|
-| F1 | Migrasi: `kb_potongan` + `cari_kb`, `saldo_koin`/`mutasi_koin` + fungsi, `percakapan_amin`/`pesan_amin`, `panduan_fitur`, check `pemakaian_ai.fitur`, `mirip_soal` | `pnpm db:reset && pnpm db:tes` lulus dengan uji pgTAP baru (RLS, cascade, unduh data, koin). Pengecualian: keserentakan koin tidak diuji di pgTAP (satu transaksi yang di-rollback); pengamannya check `saldo >= 0` + kunci `for update` pada satu baris, dan uji paralel manual (10 sesi psql) dicatat di komentar uji 29 |
+| F1 | Migrasi: `kb_potongan` + `cari_kb`, `saldo_koin`/`mutasi_koin` + fungsi, `percakapan_amin`/`pesan_amin`, `panduan_fitur`, check `pemakaian_ai.fitur`, `mirip_soal` | `pnpm db:reset && pnpm db:tes` lulus dengan uji pgTAP baru (RLS, cascade, unduh data, koin). Keserentakan koin (tak bisa dalam satu transaksi pgTAP) diuji `pnpm db:tes:serentak`: sesi psql paralel di luar transaksi, gagal dengan kode non-nol bila melanggar |
 | F2 | `pnpm amin:kb`; `logika.ts` (permintaan, penyaring, prompt, pemeriksa, biaya) + vitest | uji unit tiap aturan bagian 8 dan 11 lulus |
 | F3 | `index.ts` + bundel engine/konten; contoh berangka | fungsi lokal menjawab kumpulan uji serangan 100% sesuai harapan |
 | F4 | Klien: ketersediaan, kartu konteks, pintu, panel, menu sorot, jawaban, `packages/data` | uji unit `aminTersedia` (semua rute soal = salah) dan kartu (tanpa nama); diverifikasi di browser laptop + 375 px sesuai mockup |

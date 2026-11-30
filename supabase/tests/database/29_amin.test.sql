@@ -2,9 +2,8 @@
 -- AMIN F1: cari_kb, mirip_soal, koin (jatah harian, tidak pernah minus, mutasi cocok saldo), RLS koin dan percakapan,
 -- jempol, unduh data, cascade hapus akun, check pemakaian_ai.fitur dan jenis panduan_fitur.
 -- Keserentakan nyata (beberapa sesi) tidak bisa diuji di satu transaksi pgTAP yang di-rollback (sesi lain tidak melihat data
--- yang belum di-commit, dan men-commit di sini merusak isolasi suite). Pengaman: check `saldo >= 0` + kunci `for update` satu
--- baris di isi_jatah/pakai_koin. Diuji manual 2026-11-30 lewat psql paralel pada basis lokal: 10 sesi `pakai_koin(u, 2)` atas
--- saldo 5 -> saldo akhir 0, jumlah mutasi 0 (5 - 2 - 2 - 1); 8 sesi `isi_jatah(u, 20)` -> saldo 20 dengan satu mutasi jatah.
+-- yang belum di-commit). Itu diuji `pnpm db:tes:serentak` (scripts/uji-serentak-koin.mjs): 10 sesi psql paralel `pakai_koin`
+-- atas saldo 5 dan 8 sesi `isi_jatah`. Pengaman di basis data: check `saldo >= 0` + kunci `for update` satu baris.
 begin;
 select plan(68);
 
