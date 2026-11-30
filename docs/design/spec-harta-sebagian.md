@@ -16,7 +16,13 @@ Gaya: `spec-tangga-bantuan-soal.md`.
 | KB 11.3/11.4, R11-4, R11-5 | Selesai (`9b868d6`) |
 | Engine `hitungSisaHak` ([sisaHak.ts](../../packages/engine/src/stages/sisaHak.ts)) + tes | Selesai (`323f02f`) |
 | Kartu [SisaHakKartu.tsx](../../apps/web/src/hasil/SisaHakKartu.tsx) di Hasil, 10 kunci `hasil.sisa_hak.*` | Selesai (`342de81`), versi dasar |
-| Simpan isian, pintu wizard, kasus lain, piutang, jejak/narasi | **Belum** (bagian 5–9) |
+| T1 simpan isian `Kasus.sudahDiterima` | Selesai (`173741f`) |
+| T2 kartu baca/tulis `sudahDiterima`, jejak `SISA_HAK` ke linimasa Periksa | Selesai (`099c1d6`) |
+| T3–T4 jejak dan bab narasi sisa hak lewat `jelaskan()`; T5 munasakhat; kartu tidak muncul pada taqdir/gharqa | Selesai (`56651ba`) |
+| T7 engine piutang Tahap 6c `hitungPiutangAhliWaris` | Selesai (`f271155`) |
+| T8 `PiutangKartu` + diksi | Selesai (`9440564`, `7ef3490`) |
+| T9 verifikasi tampilan | Selesai 2026-11-30: laptop dan 375 px di Hasil nyata, tanpa meluap; kartu sisa hak menghitung benar (istri Rp 30 jt, diterima Rp 10 jt, sisa Rp 20 jt); kartu piutang tampil |
+| T6 pintu wizard "sebagian" | Tidak dikerjakan (keputusan #7) |
 
 ## 1. Tujuan dan pengguna
 
