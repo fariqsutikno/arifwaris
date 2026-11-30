@@ -31,11 +31,11 @@ Satu cabang dan PR per modul: materi/modul-NN atau soal/modul-NN. Modul N dari c
 Draf ff19642 belum diperiksa dalam siklus ini.
 | Pelajaran | Status | Catatan |
 |---|---|---|
-| 1-1-apa-itu-faraidh | ditahan (gerbang) | G-KB/G-Revisi: definisi fardhu kifayah tak ada KB; 3 putaran; rasa setara contoh; mesin 0 galat/1 peringatan |
+| 1-1-apa-itu-faraidh | ditahan (gerbang, ditunda) | G-KB: definisi fardhu kifayah tak ada KB; pemilik menunda keputusan istilah ke akhir (2026-12-01). 3 putaran; rasa setara contoh; mesin 0 galat/1 peringatan durasi |
 | 1-2-harta-dibereskan-dulu | lolos-QA | 2 putaran; mesin 0 galat/0 peringatan; QA-1/QA-2 0 WAJIB, rasa setara contoh |
 | 1-3-peta-besar | lolos-QA | 2 putaran; mesin 0 galat/0 peringatan; 0 WAJIB kedua QA, rasa setara contoh |
-| 1-4-hibah-dan-harta-bersama | ditahan (gerbang) | G-Luar: R19-5 ditolak mesin; 2 putaran, kedua QA bersih, rasa setara contoh; cek folder: 3 galat/1 peringatan (termasuk QA.md dibaca sebagai materi) |
-| 2-1-rukun-syarat-sebab | lolos-QA (sampel, belum dicommit) | 4 pemeriksaan QA-1 (10→7→4→0 temuan, 7→4→2→0 WAJIB) dan 3 QA-2 (1→0→1→0); mesin 0 galat/0 peringatan; rasa setara contoh; berkas konten/materi/modul-02/2-1-rukun-syarat-sebab.md |
+| 1-4-hibah-dan-harta-bersama | lolos-QA | 2 putaran; kedua QA bersih, rasa setara contoh; R19-5 kini dikenali pemeriksa (fix 734b942); cek folder 0 galat |
+| 2-1-rukun-syarat-sebab | lolos-QA | commit a65fffc di materi/modul-02; 4 pemeriksaan QA-1 (10→7→4→0 temuan, 7→4→2→0 WAJIB), 3 QA-2 (1→0→1→0); mesin 0 galat; rasa setara contoh |
 | 2-2-penghalang-waris | belum | — |
 | 2-3-daftar-ahli-waris | belum | — |
 | 2-4-tiga-cara-mewarisi | belum | — |
