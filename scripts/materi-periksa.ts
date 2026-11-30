@@ -60,11 +60,13 @@ export function cetakLaporan(laporan: LaporanBerkas[]): void {
   }
 }
 
+/** Semua .md di bawah jalur. `LAPORAN.md` dan `QA.md` adalah log kerja orkestrator, bukan pelajaran. */
 export function daftarMarkdown(jalur: string): string[] {
   let info;
   try { info = statSync(jalur); } catch { return []; }
   if (info.isFile()) return jalur.endsWith('.md') ? [jalur] : [];
-  return readdirSync(jalur).flatMap(nama => (nama === 'LAPORAN.md' ? [] : daftarMarkdown(join(jalur, nama))));
+  const logKerja = ['LAPORAN.md', 'QA.md'];
+  return readdirSync(jalur).flatMap(nama => (logKerja.includes(nama) ? [] : daftarMarkdown(join(jalur, nama))));
 }
 
 /** Kolom pertama tabel kerangka: "| 5-1-hajb (ada) | ..." → 5-1-hajb. */

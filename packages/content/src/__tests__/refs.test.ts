@@ -36,11 +36,17 @@ describe('parseRefs — tabel "Dasar dan Rujukan"', () => {
   });
 });
 
-describe('rujukan KB (bab 01–14, 16)', () => {
+describe('rujukan KB (bab 01–14, 16, 19)', () => {
+  test('rujukan harta pasangan bab 19 tersedia lengkap beserta sumber KB', () => {
+    expect(RUJUKAN.filter(rujukan => rujukan.bab === 19).map(rujukan => rujukan.kode))
+      .toEqual(['R19-1', 'R19-2', 'R19-3', 'R19-4', 'R19-5']);
+    expect(cariRujukan('R19-5')).toMatchObject({ bab: 19, sumber: expect.stringContaining('shamela:30084/569') });
+    expect(JUDUL_BAB[19]).toBe('Harta Suami-Istri dan Syirkah');
+  });
   test('kode unik dan lengkap', () => {
     const daftarKode = RUJUKAN.map(r => r.kode);
     expect(new Set(daftarKode).size).toBe(daftarKode.length);
-    expect(daftarKode.length).toBe(148);
+    expect(daftarKode.length).toBe(153);
   });
 
   test('status dan jenis', () => {
@@ -111,7 +117,7 @@ describe('daftar pustaka bab 17', () => {
 
   test('judul bab dari frontmatter', () => {
     expect(JUDUL_BAB[4]).toMatch(/^Ashabul Furudh/);
-    expect(Object.keys(JUDUL_BAB).length).toBe(15);
+    expect(Object.keys(JUDUL_BAB).length).toBe(16);
   });
 });
 

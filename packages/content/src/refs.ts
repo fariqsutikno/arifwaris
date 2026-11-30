@@ -25,6 +25,9 @@ import bab14 from '../../../docs/kb/14_dzawil_arham.md?raw';
 import bab16 from '../../../docs/kb/16_kasus_uji.md?raw';
 import bab17 from '../../../docs/kb/17_daftar_rujukan.md?raw';
 import bab18 from '../../../docs/kb/18_matriks_khilaf.md?raw';
+// Bab 19 (harta pasangan) belum pernah diimpor: akibatnya kode R19-x ditolak pemeriksa materi
+// meski sah di tabel "Dasar dan Rujukan" bab 19 [R19-5]. Keputusan pemilik 2026-12-01 (G-Luar).
+import bab19 from '../../../docs/kb/19_harta_pasangan.md?raw';
 
 /** Kode jenis dalil KB (bab 00 konvensi 3). */
 export type JenisDalil = 'Q' | 'H' | 'A' | 'IJ' | 'RDH' | 'KH';
@@ -174,7 +177,7 @@ const DAFTAR_BAB: Array<[number, string]> = [
   [1, bab01], [2, bab02], [3, bab03], [4, bab04], [5, bab05], [6, bab06], [7, bab07], [8, bab08],
   [9, bab09], [10, bab10], [11, bab11], [12, bab12],
   // Bab 13 dipecah ke 13a–d; digabung agar kode R13-x tetap satu bab dan judulnya dari berkas induk.
-  [13, [bab13, bab13a, bab13b, bab13c, bab13d].join('\n')], [14, bab14], [16, bab16],
+  [13, [bab13, bab13a, bab13b, bab13c, bab13d].join('\n')], [14, bab14], [16, bab16], [19, bab19],
 ];
 const perluVerifikasi = new Set(bacaPerluVerifikasi(bab17));
 
