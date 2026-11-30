@@ -48,9 +48,12 @@ Hadits dasar: «اتَّقُوا اللهَ وَاعْدِلُوا بَيْنَ 
 | R19-5 | Zimmah terpisah, harta istri milik istri, pembagian menurut kesepakatan, kadd wa si'ayah empat bagian | FM | F04 hlm. 581–583 · shamela:30084/569–571 |
 | R01-10 | Hibah lazim dengan qabdh | RDH | Raudhah 5/375 · shamela:499/2213 |
 | R01-11 | Tabarru' sakit maut dari sepertiga | RDH | Raudhah 3/429 · shamela:499/1236 |
-| K01-3 | Menyamakan hibah antar anak: [SYF] sunnah; [HNF] ينبغي (2:1 Muhammad, rata Abu Yusuf); [HNB] wajib (2:1); [MLK] makruh tidak dibatalkan | MTN | F02 2/987–988; Mabsuth 12/56; Taisir 4/18 dan Mughni 6/54; Dzakhirah 6/289 |
+| R01-12 | Orang tua sebaiknya berlaku adil dalam pemberian kepada anak; bila tidak adil makruh tetapi hibah sah; boleh menarik kembali | RDH | Raudhah 5/378 · shamela:499/2216 (kutipan lolos `verify_quote`, 2026-11-30) |
+| K01-3 | Menyamakan hibah antar anak: [SYF] sunnah; [HNF] ينبغي (2:1 Muhammad, rata Abu Yusuf); [HNB] wajib (2:1); [MLK] makruh tidak dibatalkan | MTN | R01-12 (primer [SYF]); F02 2/987–988; Mabsuth 12/56; Taisir 4/18 dan Mughni 6/54; Dzakhirah 6/289 |
+
+Nukilan primer [SYF] (Raudhah 5/378, badan teks, bab "hukum hibah dalam rujuk dan ganti"): «يَنْبَغِي لِلْوَالِدِ أَنْ يَعْدِلَ بَيْنَ أَوْلَادِهِ فِي الْعَطِيَّةِ، فَإِنْ لَمْ يَعْدِلْ، فَقَدْ فَعَلَ مَكْرُوهًا، لَكِنْ تَصِحُّ الْهِبَةُ». Lanjutannya: yang utama memberi anak lain sampai adil; bila menarik kembali boleh; bila sudah adil, menarik kembali makruh. Ini menguatkan baris [SYF] di tabel taswiyah (sunnah adil, melebihkan makruh, hibah sah), jadi label "sekunder-klasik" pada baris itu kini punya sandaran primer.
 
 ## Bagian D. Yang masih belum
-- Nukilan **Raudhah** (primer [SYF]) untuk taswiyah belum ditemukan (pencarian kata kunci tidak membuahkan hasil; kemungkinan di bagian ar-ruju' fil hibah, halaman 2215 dst., belum dibaca).
-- Batas 1/3 pada hibah semasa sehat: tidak ditemukan pada rujukan yang dibaca (KHI-210 memberi batas itu; fikih yang dibaca hanya membatasi tabarru' sakit maut).
+- ~~Nukilan Raudhah untuk taswiyah~~ ditemukan 2026-11-30 (R01-12, Raudhah 5/378).
+- Batas 1/3 pada hibah semasa sehat: tidak ditemukan pada rujukan yang dibaca, termasuk halaman Raudhah di sekitar hibah (5/377–378) yang menyatakan hibah tetap sah bila tidak adil, tanpa menyebut batas sepertiga (KHI-210 memberi batas itu; fikih yang dibaca hanya membatasi tabarru' sakit maut). Belum dicari di tiga madzhab lain.
 - Dasar klasik "kadd wa si'ayah" Maliki (Sus): hanya sumber modern F04 yang terunduh.
