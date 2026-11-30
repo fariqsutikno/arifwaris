@@ -1,9 +1,12 @@
 -- supabase/tests/database/29_amin.test.sql
 -- AMIN F1: cari_kb, mirip_soal, koin (jatah harian, tidak pernah minus, mutasi cocok saldo), RLS koin dan percakapan,
 -- jempol, unduh data, cascade hapus akun, check pemakaian_ai.fitur dan jenis panduan_fitur.
--- Keserentakan nyata (dua sesi) tidak bisa diuji di satu transaksi pgTAP; kuncinya `for update` di isi_jatah/pakai_koin.
+-- Keserentakan nyata (beberapa sesi) tidak bisa diuji di satu transaksi pgTAP yang di-rollback (sesi lain tidak melihat data
+-- yang belum di-commit, dan men-commit di sini merusak isolasi suite). Pengaman: check `saldo >= 0` + kunci `for update` satu
+-- baris di isi_jatah/pakai_koin. Diuji manual 2026-11-30 lewat psql paralel pada basis lokal: 10 sesi `pakai_koin(u, 2)` atas
+-- saldo 5 -> saldo akhir 0, jumlah mutasi 0 (5 - 2 - 2 - 1); 8 sesi `isi_jatah(u, 20)` -> saldo 20 dengan satu mutasi jatah.
 begin;
-select plan(47);
+select plan(68);
 
 insert into auth.users (id, email) values
   ('00000000-0000-0000-0000-0000000000a1', 'a@tes.local'),
@@ -18,6 +21,12 @@ select is((select id from cari_kb('radd sisa harta') limit 1), '09-4', 'cari_kb 
 select is((select count(*) from cari_kb('')), 0::bigint, 'kueri kosong = tanpa hasil');
 select is((select count(*) from cari_kb('zzzz tidak ada')), 0::bigint, 'kueri tanpa kecocokan = tanpa hasil');
 select is((select count(*) from cari_kb('ahli waris', 1)), 1::bigint, 'batas jumlah dihormati');
+insert into kb_potongan (id, bab, judul, isi, madzhab) values
+  ('09-4-hnb', '09', 'Radd menurut Hanbali', 'Radd kepada suami istri menurut pendapat Hanbali', 'HNB');
+select is((select count(*) from cari_kb('radd hanbali')), 0::bigint, 'potongan [HNB] tidak keluar untuk madzhab bawaan SYF');
+select is((select count(*) from cari_kb('radd hanbali', 5, 'HNB')), 1::bigint, 'potongan [HNB] keluar bila madzhab kartu HNB');
+select is((select count(*) from cari_kb('radd sisa harta', 5, 'HNB') where madzhab = 'SYF'), 1::bigint, 'potongan [SYF] tetap keluar untuk madzhab lain');
+select throws_ok($$insert into kb_potongan (id, bab, judul, isi, madzhab) values ('y', '1', 'j', 'i', 'XYZ')$$, '23514', null, 'madzhab di luar empat pilihan ditolak');
 select throws_ok($$insert into kb_potongan (id, bab, judul, isi) values ('x', '1', 'j', '')$$, '23514', null, 'potongan kosong ditolak');
 
 -- ===== mirip_soal =====
@@ -39,6 +48,7 @@ select cmp_ok((select kemiripan from mirip_soal('Seorang suami wafat meninggalka
 select cmp_ok((select kemiripan from mirip_soal('Apa itu zakat fitrah dan kapan dibayarkan?')), '<', 0.6::real, 'pertanyaan lain di bawah ambang');
 select is((select count(*) from mirip_soal('Soal yang masih draf tidak boleh dicocokkan.') where slug = 'K-2'), 0::bigint, 'draf tidak ikut dicocokkan');
 select is((select count(*) from mirip_soal(null)), 0::bigint, 'null = tanpa hasil');
+select is((select array_agg(distinct jenis) from mirip_soal('Seorang suami wafat meninggalkan istri')), array['soal_kuis'], 'mirip_soal hanya soal_kuis (soal hitung dicocokkan di logika F2)');
 
 -- ===== check pemakaian_ai.fitur dan jenis panduan_fitur =====
 select lives_ok($$insert into pemakaian_ai (user_id, fitur, berhasil, token_masuk, token_keluar) values
@@ -56,7 +66,7 @@ select is(isi_jatah('00000000-0000-0000-0000-0000000000a1', 20), 20, 'jatah pert
 select is(isi_jatah('00000000-0000-0000-0000-0000000000a1', 20), 20, 'jatah tidak terisi dua kali sehari');
 select is((select count(*) from mutasi_koin where user_id = '00000000-0000-0000-0000-0000000000a1' and jenis = 'jatah'), 1::bigint,
   'satu mutasi jatah per hari');
-select is(pakai_koin('00000000-0000-0000-0000-0000000000a1', 5, (select min(id) from pemakaian_ai)), 15, 'pakai mengurangi saldo');
+select is((select saldo from pakai_koin('00000000-0000-0000-0000-0000000000a1', 5, (select min(id) from pemakaian_ai))), 15, 'pakai mengurangi saldo');
 select is(isi_jatah('00000000-0000-0000-0000-0000000000a1', 20), 15, 'memakai koin tidak membuka jatah lagi hari itu');
 update saldo_koin set jatah_terakhir = jatah_terakhir - 1 where user_id = '00000000-0000-0000-0000-0000000000a1';
 select is(isi_jatah('00000000-0000-0000-0000-0000000000a1', 20), 20, 'hari berikutnya saldo naik sampai batas, tidak menumpuk (15 + 20 ≠ 35)');
@@ -66,13 +76,17 @@ select throws_ok($$select isi_jatah('00000000-0000-0000-0000-0000000000a1', 0)$$
 
 -- ===== koin: tidak pernah minus =====
 select is(isi_jatah('00000000-0000-0000-0000-0000000000a2', 3), 3, 'pengguna lain mulai dengan 3');
-select is(pakai_koin('00000000-0000-0000-0000-0000000000a2', 2), 1, 'pemakaian pertama (2 dari 3)');
-select is(pakai_koin('00000000-0000-0000-0000-0000000000a2', 2), 0, 'pemakaian kedua menghabiskan sisa, tidak minus');
-select is(pakai_koin('00000000-0000-0000-0000-0000000000a2', 2), 0, 'pemakaian saat kosong tetap 0');
+select results_eq($$select dibayar, saldo from pakai_koin('00000000-0000-0000-0000-0000000000a2', 2)$$, $$values (2, 1)$$, 'pemakaian pertama: dibayar 2, sisa 1');
+select results_eq($$select dibayar, saldo from pakai_koin('00000000-0000-0000-0000-0000000000a2', 2)$$, $$values (1, 0)$$, 'pemakaian kedua: dibayar hanya 1 (sisa), saldo 0, tidak minus');
+select results_eq($$select dibayar, saldo from pakai_koin('00000000-0000-0000-0000-0000000000a2', 2)$$, $$values (0, 0)$$, 'pemakaian saat kosong: dibayar 0');
+select throws_ok($$select pakai_koin('00000000-0000-0000-0000-0000000000a2', 0)$$, 'PT400', null, 'pakai 0 koin ditolak');
+select is((select count(*) from mutasi_koin where user_id = '00000000-0000-0000-0000-0000000000a2' and jenis = 'pakai'), 2::bigint, 'pakai gagal/kosong tidak membuat mutasi');
 select is((select sum(jumlah) from mutasi_koin where user_id = '00000000-0000-0000-0000-0000000000a2'),
   (select saldo::bigint from saldo_koin where user_id = '00000000-0000-0000-0000-0000000000a2'), 'jumlah mutasi = saldo (tanpa mutasi nol)');
 select throws_ok($$update saldo_koin set saldo = -1 where user_id = '00000000-0000-0000-0000-0000000000a2'$$, '23514', null, 'saldo minus ditolak constraint');
-select is(pakai_koin('00000000-0000-0000-0000-0000000000f9', 1), 0, 'pengguna tanpa saldo = 0 tanpa galat');
+select results_eq($$select dibayar, saldo from pakai_koin('00000000-0000-0000-0000-0000000000f9', 1)$$, $$values (0, 0)$$, 'pengguna tanpa saldo = 0 tanpa galat');
+select throws_ok($$insert into pesan_amin (percakapan_id, peran, isi, biaya) values (gen_random_uuid(), 'amin', '{}', -1)$$, '23514', null, 'biaya negatif ditolak');
+select throws_ok($$insert into percakapan_amin (user_id, halaman, judul_halaman) values ('00000000-0000-0000-0000-0000000000a2', repeat('x', 101), 'j')$$, '23514', null, 'halaman terlalu panjang ditolak');
 
 -- ===== percakapan =====
 insert into percakapan_amin (id, user_id, halaman, judul_halaman, dibuat_pada, diperbarui_pada) values
@@ -94,17 +108,34 @@ select is((select count(*) from pesan_amin), 2::bigint, 'A hanya melihat pesan p
 select throws_ok($$update saldo_koin set saldo = 9999$$, '42501', null, 'saldo tidak bisa diubah langsung');
 select throws_ok($$insert into percakapan_amin (user_id, halaman, judul_halaman) values (auth.uid(), 'x', 'x')$$, '42501', null, 'percakapan tidak bisa disisipkan langsung');
 select throws_ok($$select pakai_koin(auth.uid(), 1)$$, '42501', null, 'klien tidak bisa memanggil pakai_koin');
+select throws_ok($$select isi_jatah(auth.uid(), 20)$$, '42501', null, 'klien tidak bisa memanggil isi_jatah');
+select throws_ok($$select * from cari_kb('radd')$$, '42501', null, 'klien tidak bisa memanggil cari_kb');
+select throws_ok($$select * from mirip_soal('x')$$, '42501', null, 'klien tidak bisa memanggil mirip_soal');
 select lives_ok($$select nilai_pesan_amin('00000000-0000-0000-0000-0000000000e2', 1::smallint)$$, 'A menilai jawabannya');
+select is((select nilai from pesan_amin where id = '00000000-0000-0000-0000-0000000000e2'), 1::smallint, 'nilai tersimpan');
+select lives_ok($$select nilai_pesan_amin('00000000-0000-0000-0000-0000000000e2', null)$$, 'A menarik penilaian');
+select is((select nilai from pesan_amin where id = '00000000-0000-0000-0000-0000000000e2'), null, 'penilaian ditarik = null');
+select lives_ok($$select nilai_pesan_amin('00000000-0000-0000-0000-0000000000e2', 1::smallint)$$, 'A menilai lagi');
 select throws_ok($$select nilai_pesan_amin('00000000-0000-0000-0000-0000000000e3', 1::smallint)$$, 'PT404', null, 'A tidak bisa menilai pesan orang lain');
 select throws_ok($$select nilai_pesan_amin('00000000-0000-0000-0000-0000000000e1', 1::smallint)$$, 'PT404', null, 'pesan pengguna tidak bisa dinilai');
 select is(jsonb_array_length(unduh_data_saya() -> 'pesan_amin'), 2, 'unduh memuat pesan milik A saja');
 select is(jsonb_array_length(unduh_data_saya() -> 'mutasi_koin'), 3, 'unduh memuat mutasi koin milik A (jatah, pakai, jatah)');
+select is(unduh_data_saya() -> 'saldo_koin' -> 0 ->> 'user_id', '00000000-0000-0000-0000-0000000000a1', 'unduh: saldo_koin milik A');
+select is(jsonb_array_length(unduh_data_saya() -> 'saldo_koin'), 1, 'unduh: hanya satu saldo (milik A)');
+select is(jsonb_array_length(unduh_data_saya() -> 'percakapan_amin'), 1, 'unduh: percakapan A saja');
 delete from percakapan_amin where id = '00000000-0000-0000-0000-0000000000d2';
 select is((select count(*) from percakapan_amin), 1::bigint, 'A tidak bisa menghapus percakapan B (0 baris terhapus)');
+delete from percakapan_amin where id = '00000000-0000-0000-0000-0000000000d1';
+select is((select count(*) from percakapan_amin) + (select count(*) from pesan_amin), 0::bigint, 'A menghapus percakapannya: pesan ikut terhapus');
 
 reset role;
-select is((select nilai from pesan_amin where id = '00000000-0000-0000-0000-0000000000e2'), 1::smallint, 'nilai tersimpan');
-select throws_ok($$update pesan_amin set nilai = 5 where id = '00000000-0000-0000-0000-0000000000e2'$$, '23514', null, 'nilai di luar -1/1 ditolak');
+select throws_ok($$update pesan_amin set nilai = 5 where id = '00000000-0000-0000-0000-0000000000e3'$$, '23514', null, 'nilai di luar -1/1 ditolak');
+
+-- ===== anon tidak membaca data AMIN =====
+set local role anon;
+select throws_ok($$select * from saldo_koin$$, '42501', null, 'anon tidak bisa membaca saldo_koin');
+select throws_ok($$select * from percakapan_amin$$, '42501', null, 'anon tidak bisa membaca percakapan_amin');
+reset role;
 
 -- ===== hapus akun: semua cascade, termasuk lewat FK pemakaian_ai =====
 select is((select count(*) from pg_constraint c

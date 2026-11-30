@@ -51,7 +51,7 @@ Deno.serve(async req => {
 
   const servis = createClient(url, Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!, { auth: { persistSession: false } });
   const { count } = await servis.from('pemakaian_ai').select('id', { count: 'exact', head: true })
-    .eq('user_id', user.id).eq('berhasil', true).gte('pada', awalHariWib(new Date()));
+    .eq('user_id', user.id).in('fitur', ['rapikan', 'drafKuis', 'saran']).eq('berhasil', true).gte('pada', awalHariWib(new Date()));
   if ((count ?? 0) >= KUOTA_HARIAN) return balas(429, { galat: `Kuota AI hari ini (${KUOTA_HARIAN} kali) sudah habis. Coba lagi besok.` });
 
   const baca = bacaPermintaan(await req.json().catch(() => null));

@@ -25,6 +25,8 @@ create table kb_potongan (
   judul text not null,
   isi text not null check (char_length(isi) > 0),
   refs text[] not null default '{}',
+  -- Potongan bertanda [HNB]/[HNF]/[MLK] tidak boleh dipakai sebagai posisi [SYF] (spec 6.1); SYF = default dan titik temu.
+  madzhab text not null default 'SYF' check (madzhab in ('SYF', 'HNB', 'HNF', 'MLK')),
   tsv tsvector generated always as (
     setweight(to_tsvector('simple', judul), 'A') || setweight(to_tsvector('simple', isi), 'B')
   ) stored
@@ -35,39 +37,34 @@ alter table kb_potongan enable row level security;
 create policy baca on kb_potongan for select using (true);
 revoke insert, update, delete on kb_potongan from anon, authenticated;
 
-create function cari_kb(q text, batas int default 5)
-returns table (id text, bab text, judul text, isi text, refs text[], peringkat real)
+-- Hanya service role (Edge Function amin): potongan [SYF] selalu boleh, madzhab lain hanya bila sama dengan `p_madzhab`.
+create function cari_kb(q text, batas int default 5, p_madzhab text default 'SYF')
+returns table (id text, bab text, judul text, isi text, refs text[], madzhab text, peringkat real)
 language sql stable security invoker set search_path = public as $$
-  select p.id, p.bab, p.judul, p.isi, p.refs, ts_rank(p.tsv, kueri.q)
+  select p.id, p.bab, p.judul, p.isi, p.refs, p.madzhab, ts_rank(p.tsv, kueri.q)
   from kb_potongan p, (select websearch_to_tsquery('simple', left(coalesce(cari_kb.q, ''), 1000)) as q) kueri
-  where p.tsv @@ kueri.q
-  order by 6 desc, p.id
+  where p.tsv @@ kueri.q and p.madzhab in ('SYF', cari_kb.p_madzhab)
+  order by 7 desc, p.id
   limit greatest(1, least(coalesce(batas, 5), 20))
 $$;
+revoke execute on function cari_kb(text, int, text) from public, anon, authenticated;
 
 -- ===== kecocokan soal latihan (spec 11) =====
--- Satu baris terbaik; ambang (0,6) ditetapkan pemanggil karena masih disetel dari kumpulan uji. Hanya konten terbit.
+-- Satu baris terbaik; ambang (0,6) ditetapkan pemanggil karena masih disetel dari kumpulan uji. Hanya soal_kuis terbit:
+-- soal_hitung tidak punya teks cerita di skemanya (kasus berupa data), jadi pencocokannya dikerjakan di logika F2
+-- (`saringCepat`, dari bundel konten). Hanya service role.
 create function mirip_soal(p_teks text)
 returns table (jenis text, slug text, kemiripan real)
 language sql stable security invoker set search_path = public, extensions as $$
-  with soal as (
-    select e.jenis, e.slug,
-      coalesce((select string_agg(x ->> 'teks', '') from jsonb_array_elements(r.isi -> 'pertanyaan') x), '') as teks
-    from entri_konten e join revisi r on r.id = e.revisi_terbit_id
-    where e.jenis = 'soal_kuis' and e.dibuang_pada is null
-    union all
-    select e.jenis, e.slug,
-      coalesce(r.isi ->> 'judul', '') || ' ' ||
-      coalesce((select string_agg(x ->> 'teks', '') from jsonb_array_elements(r.isi -> 'kasus' -> 'cerita') x), '')
-    from entri_konten e join revisi r on r.id = e.revisi_terbit_id
-    where e.jenis = 'soal_hitung' and e.dibuang_pada is null
-  )
-  select s.jenis, s.slug, similarity(s.teks, left(p_teks, 2000))
-  from soal s
-  where p_teks is not null and s.teks <> ''
-  order by 3 desc, s.slug
+  select e.jenis, e.slug,
+    similarity(coalesce((select string_agg(x ->> 'teks', '') from jsonb_array_elements(r.isi -> 'pertanyaan') x), ''),
+               left(p_teks, 2000))
+  from entri_konten e join revisi r on r.id = e.revisi_terbit_id
+  where p_teks is not null and e.jenis = 'soal_kuis' and e.dibuang_pada is null
+  order by 3 desc, e.slug
   limit 1
 $$;
+revoke execute on function mirip_soal(text) from public, anon, authenticated;
 
 -- ===== koin (spec 9) =====
 create table saldo_koin (
@@ -89,6 +86,9 @@ alter table mutasi_koin enable row level security;
 create policy baca_sendiri on saldo_koin for select to authenticated using (user_id = auth.uid());
 create policy baca_sendiri on mutasi_koin for select to authenticated using (user_id = auth.uid());
 revoke insert, update, delete on saldo_koin, mutasi_koin from anon, authenticated;
+
+-- Data pribadi: anon tidak punya hak apa pun (bukan hanya ditolak RLS).
+revoke all on saldo_koin, mutasi_koin from anon;
 
 -- Naikkan saldo sampai `p_jatah` (tidak menumpuk) sekali per hari WIB. Baris dikunci `for update`, jadi dua panggilan
 -- serentak berurutan dan yang kedua melihat jatah_terakhir yang sudah hari ini. Hanya service role.
@@ -114,25 +114,29 @@ begin
   return baru;
 end $$;
 
--- Kurangi `p_jumlah` koin; tidak pernah minus (jawaban terakhir boleh menghabiskan sisa). Mengembalikan saldo baru.
--- Satu baris dikunci `for update`: pemakaian serentak berurutan, bukan saling menimpa. Hanya service role.
-create function pakai_koin(p_user uuid, p_jumlah int, p_pemakaian_id bigint default null) returns int
+-- Kurangi `p_jumlah` koin; tidak pernah minus (jawaban terakhir boleh menghabiskan sisa). Mengembalikan jumlah yang benar-benar
+-- dipotong (untuk pesan_amin.biaya) dan saldo baru. Satu baris dikunci `for update`: pemakaian serentak berurutan, bukan
+-- saling menimpa. Hanya service role.
+create function pakai_koin(p_user uuid, p_jumlah int, p_pemakaian_id bigint default null)
+returns table (dibayar int, saldo int)
 language plpgsql security definer set search_path = public as $$
-declare
-  lama int;
-  dibayar int;
+#variable_conflict use_column
+declare lama int;
 begin
   if p_user is null or p_jumlah is null or p_jumlah < 1 then
     raise exception 'user dan jumlah (>= 1) wajib' using errcode = 'PT400';
   end if;
-  select saldo into lama from saldo_koin where user_id = p_user for update;
-  if not found then return 0; end if;
+  select s.saldo into lama from saldo_koin s where s.user_id = p_user for update;
+  if not found then
+    return query select 0, 0;
+    return;
+  end if;
   dibayar := least(p_jumlah, lama);
   if dibayar > 0 then
     update saldo_koin set saldo = lama - dibayar where user_id = p_user;
     insert into mutasi_koin (user_id, jumlah, jenis, pemakaian_id) values (p_user, -dibayar, 'pakai', p_pemakaian_id);
   end if;
-  return lama - dibayar;
+  return query select dibayar, lama - dibayar;
 end $$;
 revoke execute on function isi_jatah(uuid, int), pakai_koin(uuid, int, bigint) from public, anon, authenticated;
 
@@ -140,8 +144,8 @@ revoke execute on function isi_jatah(uuid, int), pakai_koin(uuid, int, bigint) f
 create table percakapan_amin (
   id uuid primary key default gen_random_uuid(),
   user_id uuid not null references auth.users on delete cascade,
-  halaman text not null,
-  judul_halaman text not null,
+  halaman text not null check (char_length(halaman) between 1 and 100),
+  judul_halaman text not null check (char_length(judul_halaman) between 1 and 300),
   dibuat_pada timestamptz not null default now(),
   diperbarui_pada timestamptz not null default now()
 );
@@ -150,8 +154,8 @@ create table pesan_amin (
   id uuid primary key default gen_random_uuid(),
   percakapan_id uuid not null references percakapan_amin on delete cascade,
   peran text not null check (peran in ('pengguna', 'amin')),
-  isi jsonb not null,
-  biaya int not null default 0,
+  isi jsonb not null check (pg_column_size(isi) <= 65536),
+  biaya int not null default 0 check (biaya >= 0),
   nilai smallint check (nilai in (-1, 1)),
   pada timestamptz not null default now()
 );
@@ -165,6 +169,8 @@ create policy baca_sendiri on pesan_amin for select to authenticated
 revoke insert, update, delete on percakapan_amin, pesan_amin from anon;
 revoke insert, update on percakapan_amin, pesan_amin from authenticated;
 revoke delete on pesan_amin from authenticated; -- pesan hanya hilang bersama percakapannya
+
+revoke all on percakapan_amin, pesan_amin from anon;
 
 -- Pesan baru menggeser percakapan ke atas daftar dan menjadi dasar "lanjut bila < 1 jam".
 create function sentuh_percakapan_amin() returns trigger
