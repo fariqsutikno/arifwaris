@@ -93,3 +93,16 @@ Semua angka di blok ini khayalan; hasil sebenarnya bergantung pada harga dan tok
 
 Salin isi `scripts/amin-biaya.sql` ke SQL editor Supabase (proyek produksi atau salinan yang ada datanya), isi baris `[ISI-PEMILIK]` di kueri 2
 (`token_per_koin`, `jatah_harian`, tabel `harga`), lalu jalankan. Selama kosong, kolom hasil kosong (null), bukan nol. Kueri hanya `select`.
+
+## 8. Skenario hitung (Claude, 2026-12; ASUMSI, bukan keputusan)
+
+Semua angka di bawah memakai asumsi, bukan hasil uji penyedia. Ganti dengan angka `pnpm amin:uji-penyedia` begitu ada.
+Harga penyedia dari pencarian web (sumber saling berbeda; cek halaman resmi sebelum dipakai): DeepSeek V4-Flash sekitar US$0,14 masuk / US$0,28 keluar per juta token
+(ada laporan harga jam sibuk 2-3x lipat); qwen-plus (internasional) US$0,4 masuk / US$1,2 keluar; kisaran murah-mahal yang dipakai di bawah: US$0,14/0,28 sampai US$0,44/1,32.
+Asumsi lain: jawaban rata-rata M = 4.000 token masuk, K = 400 keluar; jawaban dengan contoh berangka ~1,8x; kurs Rp16.500/US$.
+
+- Biaya per jawaban biasa: sekitar Rp11 (termurah) sampai Rp40 (termahal); dengan contoh berangka Rp20-70.
+- Dengan `TOKEN_PER_KOIN = 2000`: jawaban biasa ~3 koin, dengan contoh ~5-6 koin. `JATAH_HARIAN = 20` -> ~6 jawaban biasa atau ~3 dengan contoh per hari.
+- Biaya jatah penuh per pengguna per hari: sekitar Rp70-280. Pemakaian nyata biasanya jauh di bawah jatah: contoh 1.000 pengguna bulanan, masing-masing ~8 hari aktif x ~3 jawaban = Rp0,3-1 juta per bulan.
+- Rekomendasi sementara: `TOKEN_PER_KOIN = 2000`, `JATAH_HARIAN = 15-20`, ditambah **batas anggaran harian global** (bila total biaya hari ini melewati ambang, jatah gratis dijeda) dan **cache jawaban untuk pertanyaan tanpa konteks kartu** (pertanyaan sama dan madzhab sama dijawab ulang tanpa token). Keduanya belum dikerjakan.
+- Harga koin dan paket tetap ditunda; biaya pokok per koin hanya sekitar Rp5-20, jadi hampir semua harga jual yang masuk akal menutup biaya (sebelum biaya payment gateway, cek tarif QRIS/e-wallet terbaru).

@@ -22,6 +22,13 @@ Pola kerja: sesi Sonnet mengerjakan satu fase di branch sendiri, review Opus di 
 recall@5 70,7% -> 79,3% setelah A (stemming, BM25, sinonim) -> 90,2% setelah B (pertanyaan contoh per potongan) pada 82 soal. **Angka B batas atas**: soal ukur dan pertanyaan contoh ditulis Claude (kontaminasi), bukan tinjauan pemilik. C (cadangan kata kunci AI) belum terukur: butuh `AMIN_PENYEDIA`. Rincian dan butir tinjauan: `amin-pencarian-ukur.md`.
 Sisa pemilik/berikutnya: tinjau 124 entri draf pertanyaan contoh dan butir ukur ambigu; ukur ulang dengan pertanyaan nyata dari pilot dan dengan C memakai kunci penyedia (`pnpm amin:ukur-kb --cadangan`); tingkat D (embedding hibrid) hanya bila data pilot menunjukkan perlu. Saat deploy: setelah migrasi `20261203000001`-`0004` wajib `pnpm amin:kb --upsert --ya` ulang.
 
+## Keputusan pemilik: ikut rekomendasi Claude (menggantikan butir "belum diputuskan" yang sama di bawah)
+- Contoh berangka yang gagal di panggilan ke-2: **tidak ditagih** (kode diubah di sesi lanjutan).
+- AMIN tetap mati di halaman materi yang punya kuis selama pilot (bisa dilonggarkan nanti).
+- Teks sorotan (`kutipan`) tetap terkirim tanpa izin `ai_konteks`; sebut jelas di kebijakan privasi.
+- `BATAS_GRATIS_BER_AI_HARIAN` 10 dan `BATAS_PERMINTAAN_HARIAN` 100 tetap sementara, ditinjau setelah pilot.
+- Angka koin: lihat `amin-hitung-biaya.md` bagian 8 (skenario hitung, asumsi, bukan keputusan).
+
 ## Keputusan pemilik (belum diputuskan)
 - Penyedia: DeepSeek dan Qwen (format OpenAI chat completions) sudah diputuskan; **nilai secret `AMIN_PENYEDIA` diisi pemilik** (placeholder di `.env.example`). Harga koin (`TOKEN_PER_KOIN`, `JATAH_HARIAN`, paket) ditunda sampai bahas model bisnis.
 - Filter "terjemahkan" **DIPUTUSKAN pemilik 2026-12-01**: terjemah/alih ke bahasa selain Indonesia ditolak; "sederhanakan/jelaskan lebih mudah" dalam Indonesia boleh; arti istilah dijawab dari glosarium KB bab 15; "terjemahkan dalil ini" dijawab dengan menunjuk terjemah Indonesia di entri rujukan (AI tidak menulis terjemah/dalil sendiri). Perubahan kode: tertunda, dikerjakan bersama perbaikan review ulang F3.
