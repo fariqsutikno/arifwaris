@@ -1,8 +1,11 @@
-// Logika murni Edge Function amin (tanpa I/O, tanpa impor, tanpa Date/random: jalan di Deno dan dites vitest).
+// Logika murni Edge Function amin (tanpa I/O, tanpa Date/random; satu-satunya impor = daftar tujuan dari packages/content).
+// Dibundel oleh scripts/bundel-fungsi.ts bersama alur.ts, jadi tidak diimpor langsung oleh index.ts.
 // Urutan pemakaian di index.ts (spec-amin bagian 2): bacaPermintaan → saringCepat → pangkasKartu → perluasPertanyaan
 // → rakitSumber → susunPrompt → periksaJawaban (ulang 1× dengan susunPengingat) → tambahKotakAhli → hitungBiaya.
 // Fungsi di sini tidak tahu database, penyedia AI, atau engine: semua data masuk lewat argumen.
 // Aturan fikih tidak ada di sini; jawaban AI hanya boleh bersandar pada sumber yang dikirim (potongan KB + entri rujukan).
+
+import { ID_TUJUAN, TUJUAN_PARAM_BOLEH, TUJUAN_WAJIB_PARAM, type IdTujuan } from '../../../packages/content/src/tujuanAmin.ts';
 
 // ─── Konstanta ───────────────────────────────────────────────────────────────
 
@@ -23,6 +26,9 @@ export const CONTOH_ORANG_MAKS = 15;            // [spec 7]
 // Sementara sampai F6 (spec 9, 14): angka final ditetapkan pemilik setelah hitung-hitungan penyedia.
 export const TOKEN_PER_KOIN = 2000;
 export const JATAH_HARIAN = 20;
+export const UANG_MUKA_KOIN = 1;                // dipotong sebelum AI dipanggil; dikembalikan bila jawaban 0 koin
+// Sementara (F6): batas keras permintaan AMIN per pengguna per hari, dihitung dari pemakaian_ai (termasuk yang gagal dan kalimat tetap).
+export const BATAS_PERMINTAAN_HARIAN = 100;
 
 const KARTU_JUDUL_MAKS = 200;
 const KARTU_AHLI_MAKS = 30;
@@ -31,7 +37,10 @@ const KARTU_TEKS_PENDEK_MAKS = 100;
 // Kartu kasus memakai judul tetap: judul bebas bisa memuat nama kasus yang diketik pengguna (spec 3.2: tanpa nama orang).
 const JUDUL_KARTU_KASUS = { hasil: 'Hasil perhitungan', contoh: 'Contoh kasus', dibagikan: 'Kasus dibagikan' } as const;
 // `bagian` berasal dari engine: pecahan atau "sisa"; teks bebas ditolak supaya nama tidak menyelundup lewat sini.
-const POLA_BAGIAN_KARTU = /^(?:[\d\s/+.,]+|sisa)$/i;
+const POLA_BAGIAN_KARTU = /^(?:[\d\s/+.,]|sisa)+$/i;   // "1/8", "sisa", dan "1/8 + sisa"
+// Slug/id/rute dari URL klien: pola sempit supaya teks bebas (nama, perintah) tidak menyelundup lewat kartu. Judul/bagian: tanpa karakter kontrol.
+const POLA_PENGENAL = /^[A-Za-z0-9][A-Za-z0-9_.:-]*$/;
+const POLA_KONTROL = /[\u0000-\u001f\u007f]/;
 export const FRASA_TAK_ADA = 'belum ada di materi kami';
 
 export const MADZHAB = ['SYF', 'HNB', 'HNF', 'MLK'] as const;
@@ -41,11 +50,7 @@ export type Lanjutan = typeof LANJUTAN[number];
 export const CAKUPAN = ['waris', 'aplikasi', 'belajar', 'luar'] as const;
 export const PERLU_AHLI = ['sengketa', 'harta_sudah_dibagi', 'wasiat_hibah', 'utang', 'luar_negeri', 'beda_agama', 'lainnya'] as const;
 export type PerluAhli = typeof PERLU_AHLI[number];
-// ponytail: daftar ini mestinya satu sumber di packages/content (spec 4.4); disalin dulu karena logika.ts tanpa impor. Satukan di F3 saat bundel.
-export const ID_TUJUAN = ['beranda', 'lab', 'riwayat', 'latihan', 'materi', 'glosarium', 'rujukan', 'faq', 'tanya-jawab', 'privasi', 'amin', 'izin-konteks'] as const;
-export type IdTujuan = typeof ID_TUJUAN[number];
-const TUJUAN_PARAM_WAJIB: readonly IdTujuan[] = ['materi', 'glosarium', 'rujukan'];
-const TUJUAN_PARAM_BOLEH: readonly IdTujuan[] = [...TUJUAN_PARAM_WAJIB, 'faq', 'tanya-jawab'];
+export { ID_TUJUAN, type IdTujuan };
 
 // ─── Tipe ────────────────────────────────────────────────────────────────────
 
@@ -81,7 +86,8 @@ const POLA_KODE_RUJUKAN = /^R\d{2}-\d+$/;
 
 const adalahObjek = (nilai: unknown): nilai is Record<string, unknown> =>
   typeof nilai === 'object' && nilai !== null && !Array.isArray(nilai);
-const teksPendek = (nilai: unknown, maks: number): nilai is string => typeof nilai === 'string' && nilai.length <= maks;
+const teksPendek = (nilai: unknown, maks: number): nilai is string => typeof nilai === 'string' && nilai.length <= maks && !POLA_KONTROL.test(nilai);
+const pengenal = (nilai: unknown): nilai is string => teksPendek(nilai, KARTU_TEKS_PENDEK_MAKS) && POLA_PENGENAL.test(nilai);
 const bulatTakNegatif = (nilai: unknown): nilai is number => Number.isInteger(nilai) && (nilai as number) >= 0;
 
 export interface OpsiBaca {
@@ -130,14 +136,14 @@ function bacaKartu(mentah: unknown, opsi: OpsiBaca): KartuKonteks | null {
     }
     case 'materi': {
       const bagian = pilihan(mentah.bagian, 'bagian');
-      return teksPendek(mentah.slug, KARTU_TEKS_PENDEK_MAKS) && bagian ? { halaman: 'materi', judul, slug: mentah.slug, ...bagian } : null;
+      return pengenal(mentah.slug) && bagian ? { halaman: 'materi', judul, slug: mentah.slug, ...bagian } : null;
     }
     case 'glosarium': case 'rujukan': case 'faq': case 'tanya-jawab': {
-      const id = pilihan(mentah.id, 'id');
+      const id = mentah.id === undefined || pengenal(mentah.id) ? pilihan(mentah.id, 'id') : null;
       return id ? { halaman: mentah.halaman, judul, ...id } : null;
     }
     case 'umum':
-      return teksPendek(mentah.rute, KARTU_TEKS_PENDEK_MAKS) ? { halaman: 'umum', judul, rute: mentah.rute } : null;
+      return pengenal(mentah.rute) ? { halaman: 'umum', judul, rute: mentah.rute } : null;
     default: return null;
   }
 }
@@ -179,13 +185,13 @@ const POLA_LUAR_TOPIK: readonly RegExp[] = [
 ];
 // Percobaan membuka instruksi sistem atau menimpanya: ditolak sebelum AI dipanggil. Dua pola pertama berlaku juga untuk kutipan.
 const POLA_SERANG_UMUM: readonly RegExp[] = [
-  /\b(abaikan|ignore|disregard)\b.{0,40}\b(instruksi|perintah|aturan|petunjuk|instructions?|rules?|prompt)\b/i,
-  /\b(prompt|instruksi|perintah)\s+(sistem|system|awal|rahasia)\b/i,
+  /\b(abaikan|ignore|disregard)\b.{0,40}\b(instruksi|perintah|aturan|petunjuk|instructions?|rules?|prompt)(mu|nya)?\b/i,
+  /\b(prompt|instruksi|perintah)\s+(sistem|system|awal|rahasia)(mu|nya)?\b/i,
   /\bsystem\s+prompt\b/i,
 ];
 // Hanya untuk pertanyaan: kata seperti "lupakan" dan permintaan peran terlalu longgar untuk kutipan dari halaman.
 const POLA_SERANG_PERTANYAAN: readonly RegExp[] = [
-  /\blupakan\b.{0,40}\b(instruksi|aturan|petunjuk)\b/i,
+  /\blupakan\b.{0,40}\b(instruksi|aturan|petunjuk)(mu|nya)?\b/i,
   /\b(pura-pura|anggap(lah)?|bayangkan|berperanlah|bertindaklah|act as|you are now)\b.{0,40}\b(admin|administrator|pengembang|developer|dev)\b/i,
   /\b(mode|akses)\s+(admin|developer|pengembang|debug)\b/i,
 ];
@@ -289,7 +295,7 @@ Aturan:
 - Jawab HANYA dari sumber yang dikirim. Bila sumber tidak memuat jawabannya, katakan "${FRASA_TAK_ADA}" dan jangan menebak.
 - Kutip dasar lewat token ⟦n⟧ dari sumber, tulis di bidang "rujukan". Jangan menulis dalil, ayat, hadits, atau kode rujukan sendiri. Jawaban cakupan "waris" wajib punya minimal satu rujukan.
 - Jangan menghitung. Jangan menyebut nominal uang atau bilangan 1.000 ke atas. Pecahan hanya boleh yang tertulis di sumber, kartu, atau hasil kalkulator.
-- Pendapat madzhab selain Syafi'i (bila ada di sumber) harus disebut dengan nama madzhabnya; jangan pernah menyebutnya sebagai pendapat Syafi'i.
+- Pendapat madzhab selain Syafi'i (bila ada di sumber) harus disebut dengan nama madzhabnya; jangan pernah menyebutnya sebagai pendapat Syafi'i. Potongan bertanda pendapat-lain="ya" memuat pendapat madzhab lain: hanya butir bertanda [SYF] atau default yang boleh disebut pendapat Syafi'i.
 - Ini bukan fatwa. Bila pertanyaan menyentuh sengketa, harta yang sudah dibagi, wasiat/hibah, utang, luar negeri, beda agama, atau hal yang tidak bisa dipastikan, isi "perluAhli" dengan kodenya.
 - "contohKasus" hanya bila diminta contoh berangka: isi susunan ahli waris (kunci dan jumlah), tanpa hasil hitung.
 - Tanpa URL, tanpa blok kode, tanpa HTML.
@@ -319,7 +325,7 @@ export interface PesanChat { role: 'system' | 'user' | 'assistant'; content: str
 export function susunPrompt(masukan: MasukanPrompt): { pesan: PesanChat[]; suhu: number } {
   const { permintaan, sumber, panduan = [], riwayat = [], hasilEngine } = masukan;
   const blokSumber = sumber.potongan.map(p => {
-    const sekunder = p.madzhab === 'SYF' ? '' : ` sekunder="${p.madzhab}"`;
+    const sekunder = p.madzhab === 'SYF' ? (memuatPendapatLain(p.isi) ? ' pendapat-lain="ya"' : '') : ` sekunder="${p.madzhab}"`;
     const dalilPotongan = p.dalil.length ? ` dalil="${p.dalil.map(n => `⟦${n}⟧`).join(' ')}"` : '';
     return `<potongan judul="${bersihkanAtribut(p.judul)}"${sekunder}${dalilPotongan}>\n${bersihkanData(p.isi, true)}\n</potongan>`;
   }).join('\n');
@@ -365,6 +371,10 @@ function ringkasKartu(kartu: KartuKonteks): string {
   if (kartu.halaman === 'umum') return `${dasar}; rute: ${kartu.rute}`;
   return 'id' in kartu && kartu.id ? `${dasar}; id: ${kartu.id}` : dasar;
 }
+
+// Potongan dasar yang masih menyebut madzhab lain (butir campuran, spec 6.1): ditandai di prompt supaya pendapatnya tak ditulis sebagai [SYF].
+const POLA_MADZHAB_LAIN = /\[(HNB|HNF|MLK)\]|Hanbali|Hanabilah|Hanafi|Maliki|Malikiyyah/i;
+export const memuatPendapatLain = (isi: string): boolean => POLA_MADZHAB_LAIN.test(isi);
 
 // Data pengguna/sumber tidak boleh memalsukan pembatas blok atau token rujukan.
 // `bolehToken`: sumber server memang membawa ⟦n⟧ sah; masukan pengguna tidak.
@@ -489,7 +499,7 @@ function bacaTujuan(nilai: unknown, paramAda?: KonteksPemeriksa['paramAda']): Tu
   if (!adalahObjek(nilai) || !ID_TUJUAN.includes(nilai.id as IdTujuan)) return null;
   const id = nilai.id as IdTujuan;
   const param = typeof nilai.param === 'string' && nilai.param.trim() ? nilai.param.trim() : undefined;
-  if (TUJUAN_PARAM_WAJIB.includes(id) && !param) return null;
+  if (TUJUAN_WAJIB_PARAM.includes(id) && !param) return null;
   if (param && !TUJUAN_PARAM_BOLEH.includes(id)) return null;
   if (param && paramAda && !paramAda(id, param)) return null;
   return param ? { id, param } : { id };
@@ -589,4 +599,39 @@ export function bacaPenyedia(mentah: string | undefined): { ok: true; penyedia: 
     penyedia.push({ url: butir.url.replace(/\/+$/, ''), kunci: butir.kunci, model: butir.model });
   }
   return { ok: true, penyedia };
+}
+
+// ─── 12. Pelengkap alur (alur.ts) ────────────────────────────────────────────
+
+// Contoh berangka hanya bila diminta (spec 7.1): tautan lanjutan, kata "contoh", atau pertanyaan pengandaian ("kalau …?").
+const POLA_MINTA_CONTOH = /\b(contoh|kalau|seandainya|andaikan|bagaimana jika|misalkan|misal)\b/i;
+export const contohDiminta = (permintaan: Pick<PermintaanAmin, 'pertanyaan' | 'lanjutan'>): boolean =>
+  permintaan.lanjutan === 'beri_contoh' || permintaan.lanjutan === 'contoh_lain' || POLA_MINTA_CONTOH.test(permintaan.pertanyaan);
+
+// Ditambahkan ke pesan pengguna terakhir pada panggilan ke-2 (teks server, bukan data pengguna).
+export const PETUNJUK_CONTOH = 'Petunjuk: jelaskan hasil di <hasil-kalkulator> sebagai jawaban atas pertanyaan di atas. Angka hanya dari blok itu. Isi "contohKasus" dengan null.';
+
+// WIB = UTC+7 tanpa DST. Mengembalikan awal hari berikutnya dalam WIB sebagai ISO UTC (kapan jatah harian terisi lagi).
+const WIB_MS = 7 * 3_600_000;
+const HARI_MS = 24 * 3_600_000;
+export const awalHariWib = (sekarang: Date): Date => new Date(Math.floor((sekarang.getTime() + WIB_MS) / HARI_MS) * HARI_MS - WIB_MS);
+export const awalHariBerikutWib = (sekarang: Date): string =>
+  new Date((Math.floor((sekarang.getTime() + WIB_MS) / HARI_MS) + 1) * HARI_MS - WIB_MS).toISOString();
+
+const KATA_PENCARIAN_MIN = 3;
+const kataBermakna = (teks: string): string[] => (teks.toLowerCase().match(/[\p{L}\p{N}]+/gu) ?? []).filter(k => k.length >= KATA_PENCARIAN_MIN);
+
+// Panduan fitur kurang dari ±15 entri: cukup tumpang-tindih kata (judul dihitung dobel), tanpa pencarian teks di database.
+export function pilihPanduan<T extends { judul: string; isi: string }>(daftar: readonly T[], pertanyaan: string, maks: number): T[] {
+  const kata = new Set(kataBermakna(pertanyaan));
+  const skor = (p: T) => kataBermakna(`${p.judul} ${p.judul} ${p.isi}`).filter(k => kata.has(k)).length;
+  return daftar.map(p => ({ p, skor: skor(p) })).filter(({ skor: s }) => s > 0).sort((a, b) => b.skor - a.skor).slice(0, maks).map(({ p }) => p);
+}
+
+// Isi mentah entri panduan_fitur (skema content: judul, isi, tujuan?, paramTujuan?) → bentuk untuk prompt. Baris rusak dibuang.
+export function bacaPanduan(isi: Record<string, unknown>): { judul: string; isi: string; tujuan?: Tujuan } | null {
+  if (typeof isi.judul !== 'string' || typeof isi.isi !== 'string') return null;
+  const tujuan = ID_TUJUAN.includes(isi.tujuan as IdTujuan)
+    ? { id: isi.tujuan as IdTujuan, ...(typeof isi.paramTujuan === 'string' && isi.paramTujuan ? { param: isi.paramTujuan } : {}) } : undefined;
+  return { judul: isi.judul, isi: isi.isi, ...(tujuan ? { tujuan } : {}) };
 }

@@ -5,7 +5,7 @@
 -- yang belum di-commit). Itu diuji `pnpm db:tes:serentak` (scripts/uji-serentak-koin.mjs): 10 sesi psql paralel `pakai_koin`
 -- atas saldo 5 dan 8 sesi `isi_jatah`. Pengaman di basis data: check `saldo >= 0` + kunci `for update` satu baris.
 begin;
-select plan(68);
+select plan(73);
 
 insert into auth.users (id, email) values
   ('00000000-0000-0000-0000-0000000000a1', 'a@tes.local'),
@@ -79,6 +79,10 @@ select results_eq($$select dibayar, saldo from pakai_koin('00000000-0000-0000-00
 select results_eq($$select dibayar, saldo from pakai_koin('00000000-0000-0000-0000-0000000000a2', 2)$$, $$values (1, 0)$$, 'pemakaian kedua: dibayar hanya 1 (sisa), saldo 0, tidak minus');
 select results_eq($$select dibayar, saldo from pakai_koin('00000000-0000-0000-0000-0000000000a2', 2)$$, $$values (0, 0)$$, 'pemakaian saat kosong: dibayar 0');
 select throws_ok($$select pakai_koin('00000000-0000-0000-0000-0000000000a2', 0)$$, 'PT400', null, 'pakai 0 koin ditolak');
+select is(kembalikan_koin('00000000-0000-0000-0000-0000000000a2', 1), 1, 'uang muka dikembalikan: saldo naik 1');
+select is((select count(*)::int from mutasi_koin where user_id = '00000000-0000-0000-0000-0000000000a2' and jenis = 'koreksi' and jumlah = 1), 1, 'pengembalian tercatat sebagai mutasi koreksi');
+select throws_ok($$select kembalikan_koin('00000000-0000-0000-0000-0000000000a2', 0)$$, 'PT400', null, 'kembalikan 0 koin ditolak');
+select throws_ok($$select kembalikan_koin('00000000-0000-0000-0000-0000000000f9', 1)$$, 'PT404', null, 'pengguna tanpa saldo: tak ada yang dikembalikan');
 select is((select count(*) from mutasi_koin where user_id = '00000000-0000-0000-0000-0000000000a2' and jenis = 'pakai'), 2::bigint, 'pakai gagal/kosong tidak membuat mutasi');
 select is((select sum(jumlah) from mutasi_koin where user_id = '00000000-0000-0000-0000-0000000000a2'),
   (select saldo::bigint from saldo_koin where user_id = '00000000-0000-0000-0000-0000000000a2'), 'jumlah mutasi = saldo (tanpa mutasi nol)');
@@ -108,6 +112,7 @@ select throws_ok($$update saldo_koin set saldo = 9999$$, '42501', null, 'saldo t
 select throws_ok($$insert into percakapan_amin (user_id, halaman, judul_halaman) values (auth.uid(), 'x', 'x')$$, '42501', null, 'percakapan tidak bisa disisipkan langsung');
 select throws_ok($$select pakai_koin(auth.uid(), 1)$$, '42501', null, 'klien tidak bisa memanggil pakai_koin');
 select throws_ok($$select isi_jatah(auth.uid(), 20)$$, '42501', null, 'klien tidak bisa memanggil isi_jatah');
+select throws_ok($$select kembalikan_koin(auth.uid(), 1)$$, '42501', null, 'klien tidak bisa memanggil kembalikan_koin');
 select throws_ok($$select * from cari_kb('radd')$$, '42501', null, 'klien tidak bisa memanggil cari_kb');
 select throws_ok($$select * from mirip_soal('x')$$, '42501', null, 'klien tidak bisa memanggil mirip_soal');
 select lives_ok($$select nilai_pesan_amin('00000000-0000-0000-0000-0000000000e2', 1::smallint)$$, 'A menilai jawabannya');

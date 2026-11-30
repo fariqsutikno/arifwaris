@@ -38,7 +38,7 @@ export function potongKb(namaBerkas: string, markdown: string): PotonganKb[] {
     const isi = baris.join('\n').trim();
     baris = [];
     if (!judul || dibuang || !isi) return;
-    for (const bagian of pecahPerMadzhab(judul, judulMentah, isi, bab)) {
+    for (const bagian of pecahPerMadzhab(judul, judulMentah, isi, bab).flatMap(pisahKhilafInline)) {
       const id = buatIdUnik(`${bab}/${slug(bagian.judul)}${bagian.akhiran}`, pakaiId);
       hasil.push({ id, bab, judul: bagian.judul, isi: bagian.isi, refs: [...new Set(`${bagian.judulMentah}\n${bagian.isi}`.match(POLA_KODE) ?? [])], madzhab: bagian.madzhab });
     }
@@ -83,6 +83,65 @@ function pecahPerMadzhab(judul: string, judulMentah: string, isi: string, bab: s
     }));
   }).filter(b => b.isi.trim());
 }
+
+// ─── Khilaf inline di dalam potongan dasar ───────────────────────────────────
+
+// Butir (bullet, paragraf, baris tabel) yang HANYA menyebut madzhab non-SYF dipindah ke potongan overlay madzhab itu,
+// supaya posisi [HNB]/[HNF]/[MLK] tidak sampai ke kartu [SYF]. Butir campuran (menyebut [SYF]/Syafi'i/default/jumhur)
+// tetap di dasar: di situ tiap posisi sudah disebut dengan nama madzhabnya, dan logika.ts menandai potongannya (memuatPendapatLain).
+const NAMA_OVERLAY: readonly [MadzhabKb, RegExp][] = [
+  ['HNB', /\[HNB\]|Hanbali|Hanabilah|Hambali/i],
+  ['HNF', /\[HNF\]|Hanafi/i],
+  ['MLK', /\[MLK\]|Maliki|Malikiyyah/i],
+];
+const TANDA_DASAR = /\[SYF\]|Syafi['’]?i|\bdefault\b|jumhur/i;
+const adalahBarisPemisah = (garis: string) => /^\s*\|?[\s:|-]+\|?\s*$/.test(garis) && garis.includes('-');
+
+interface Butir { baris: string[]; kepalaTabel?: string[] }
+
+function bagiJadiButir(garis: string[]): Butir[] {
+  const butir: Butir[] = [];
+  let kepalaTabel: string[] | undefined;
+  for (const [urut, g] of garis.entries()) {
+    if (adalahBarisTabel(g)) {
+      if (!adalahBarisTabel(garis[urut - 1] ?? '')) kepalaTabel = [g];
+      else if (kepalaTabel?.length === 1) kepalaTabel.push(g);
+      else butir.push({ baris: [g], kepalaTabel: kepalaTabel! });
+      continue;
+    }
+    kepalaTabel = undefined;
+    const isiGaris = g.replace(/^\s*>\s?/, '');
+    const awalButir = /^\s*([-*]|\d+\.)\s/.test(isiGaris);
+    const sambungan = g.trim() !== '' && garis[urut - 1]?.trim() !== '' && !awalButir && butir.length > 0 && !butir.at(-1)!.kepalaTabel;
+    if (sambungan) butir.at(-1)!.baris.push(g);
+    else butir.push({ baris: [g] });
+  }
+  return butir;
+}
+
+function pisahKhilafInline(bagian: Bagian): Bagian[] {
+  if (bagian.madzhab !== 'SYF') return [bagian];
+  const dasar: string[] = [];
+  const overlay = new Map<MadzhabKb, { kepala: Set<string>; baris: string[] }>();
+  for (const butir of bagiJadiButir(bagian.isi.split('\n'))) {
+    const teks = butir.baris.join('\n');
+    const disebut = NAMA_OVERLAY.filter(([, pola]) => pola.test(teks)).map(([madzhab]) => madzhab);
+    if (disebut.length === 0 || TANDA_DASAR.test(teks)) { dasar.push(...(butir.kepalaTabel && !dasar.includes(butir.kepalaTabel[0]!) ? butir.kepalaTabel : []), ...butir.baris); continue; }
+    for (const madzhab of disebut) {
+      const tujuan = overlay.get(madzhab) ?? { kepala: new Set<string>(), baris: [] };
+      overlay.set(madzhab, tujuan);
+      if (butir.kepalaTabel && !tujuan.kepala.has(butir.kepalaTabel[0]!)) { butir.kepalaTabel.forEach(k => tujuan.baris.push(k)); tujuan.kepala.add(butir.kepalaTabel[0]!); }
+      tujuan.baris.push(...butir.baris);
+    }
+  }
+  return [
+    { ...bagian, isi: dasar.join('\n').replace(/\n{3,}/g, '\n\n').trim() },
+    ...[...overlay].map(([madzhab, { baris }]) => ({ ...bagian, madzhab, akhiran: `${bagian.akhiran}-${madzhab.toLowerCase()}`, isi: baris.join('\n').trim() })),
+  ].filter(b => b.isi && !adalahHanyaKerangka(b.isi));
+}
+
+// Sisa tanpa kata apa pun (hanya pemisah tabel, kepala tabel tanpa baris, tanda kutip kosong).
+const adalahHanyaKerangka = (isi: string) => isi.split('\n').every(g => g.trim() === '' || adalahBarisPemisah(g) || /^\s*>\s*$/.test(g));
 
 function madzhabDariJudul(judul: string, isi: string, bab: string): MadzhabKb {
   const tagJudul = [...judul.matchAll(POLA_TAG)].map(c => c[1] as MadzhabKb);
