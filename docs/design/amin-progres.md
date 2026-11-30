@@ -18,7 +18,7 @@ Pola kerja: sesi Sonnet mengerjakan satu fase di branch sendiri, review Opus di 
 ## Yang harus dilakukan berikutnya (urut)
 1. Pemilik: ikuti `amin-panduan-deploy-dan-pilot.md` (isi secret, jalankan `pnpm amin:uji-penyedia`, putuskan angka di `amin-hitung-biaya.md`, setujui `amin-draf-privasi.md`, deploy per langkah, pilot).
 
-## Antrian berikutnya (disetujui pemilik 2026-12-01), mulai setelah PR perbaikan review ulang F3 digabung
+## Antrian berikutnya (disetujui pemilik 2026-12-01), A-C terkode di PR pencarian KB (2026-12-02); hasil dan sisa di `amin-pencarian-ukur.md`
 Peningkatan pencarian KB (RAG) supaya akurat tapi hemat token, tanpa training. Urutan, dari termurah:
 - A. Pencarian cerdas tanpa AI: buang kata umum, potong imbuhan Indonesia, perluasan sinonim glosarium (`perluasPertanyaan`), kueri OR + `ts_rank`.
 - B. Pertanyaan contoh per potongan KB: AI menulis 5-10 pertanyaan per potongan sekali di awal, disimpan dan ikut dicari (0 token per pertanyaan; dibuat ulang bila potongan berubah; ditinjau).

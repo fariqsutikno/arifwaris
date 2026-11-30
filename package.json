@@ -25,6 +25,8 @@
     "soal:impor": "vite-node scripts/soal-impor/main.ts --",
     "materi:impor": "vite-node scripts/materi-impor/main.ts --",
     "amin:kb": "vite-node scripts/amin-kb/main.ts --",
+    "amin:pertanyaan-contoh": "vite-node scripts/amin-kb/pertanyaan-contoh-main.ts --",
+    "amin:ukur-kb": "vite-node scripts/amin-ukur-kb/main.ts --",
     "amin:uji-penyedia": "vite-node scripts/amin-uji-penyedia/main.ts --",
     "panduan:impor": "vite-node scripts/panduan-impor/main.ts --"
   },

@@ -8,7 +8,7 @@
 
 -- ============================================================================
 -- Kueri 1. Token per panggilan menurut fitur (tanpa parameter harga).
--- 'amin' = panggilan jawaban; 'amin_contoh' = panggilan ke-2 contoh berangka. Baris tanpa token (kalimat tetap) tidak dihitung.
+-- 'amin' = panggilan jawaban; 'amin_contoh' = panggilan ke-2 contoh berangka; 'amin_kata_kunci' = cadangan pencarian (murah, tidak ditagih koin). Baris tanpa token (kalimat tetap) tidak dihitung.
 -- ============================================================================
 select
   fitur,
@@ -20,7 +20,7 @@ select
   round(avg(token_keluar))                                        as keluar_rata,
   percentile_disc(0.95) within group (order by token_keluar)      as keluar_p95
 from pemakaian_ai
-where fitur in ('amin', 'amin_contoh')
+where fitur in ('amin', 'amin_contoh', 'amin_kata_kunci')
   and token_masuk is not null
   and pada >= now() - interval '30 days'   -- jendela pengamatan; ubah bila perlu
 group by fitur
@@ -47,7 +47,7 @@ total as (
     coalesce(sum(token_masuk), 0)::numeric                       as masuk,
     coalesce(sum(token_keluar), 0)::numeric                      as keluar
   from pemakaian_ai
-  where fitur in ('amin', 'amin_contoh') and token_masuk is not null and pada >= now() - interval '30 days'
+  where fitur in ('amin', 'amin_contoh', 'amin_kata_kunci') and token_masuk is not null and pada >= now() - interval '30 days'   -- kata kunci ikut: biaya nyata penyedia walau tidak ditagih koin
 ),
 per_jawaban as (
   select jawaban, masuk / nullif(jawaban, 0) as masuk, keluar / nullif(jawaban, 0) as keluar from total

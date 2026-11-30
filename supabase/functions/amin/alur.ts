@@ -5,9 +5,9 @@
 // Aturan koin: luar_cakupan, soal_latihan, dan GAGAL_AI = 0 koin (hitungBiaya tidak dipanggil); selain itu biaya = jumlah
 // yang benar-benar terpotong (pakai_koin), bukan taksiran.
 import {
-  adalahTitikBlocked, bacaPanduan, bacaPermintaan, BATAS_GRATIS_BER_AI_HARIAN, BATAS_PERMINTAAN_HARIAN, UANG_MUKA_KOIN, contohDiminta, hitungBiaya, himpunanPecahan, JATAH_HARIAN, kemiripanTerbesar,
-  pangkasKartu, periksaContoh, periksaJawaban, perluasPertanyaan, PETUNJUK_CONTOH, pilihPanduan, rakitSumber, RIWAYAT_PESAN_MAKS,
-  saringCepat, SUMBER_POTONGAN_MAKS, susunPengingat, susunPrompt, tambahKotakAhli, teksKartuUntukPecahan, awalHariBerikutWib,
+  adalahTitikBlocked, bacaKataKunci, bacaPanduan, bacaPermintaan, BATAS_GRATIS_BER_AI_HARIAN, BATAS_PERMINTAAN_HARIAN, UANG_MUKA_KOIN, contohDiminta, FITUR_KATA_KUNCI, gabungHasilCadangan, hitungBiaya, himpunanPecahan, JATAH_HARIAN, kemiripanTerbesar,
+  pangkasKartu, pencarianLemah, periksaContoh, periksaJawaban, perluasPertanyaan, PETUNJUK_CONTOH, pilihPanduan, rakitSumber, RIWAYAT_PESAN_MAKS,
+  saringCepat, SUHU_KATA_KUNCI, SUMBER_POTONGAN_MAKS, susunPengingat, susunPesanKataKunci, susunPrompt, tambahKotakAhli, teksKartuUntukPecahan, awalHariBerikutWib,
   type Dalil, type IdTujuan, type JawabanAmin, type KartuKonteks, type Lanjutan, type Madzhab, type PerluAhli, type PermintaanAmin,
   type PesanChat, type PesanRiwayat, type PotonganKb, type Sumber, type Tujuan,
 } from './logika.ts';
@@ -31,7 +31,7 @@ export interface HasilJawab { status: number; badan: BalasanAmin }
 export interface PanduanFitur { judul: string; isi: string; tujuan?: Tujuan }
 export interface BarisPesan { peran: 'pengguna' | 'amin'; isi: Record<string, unknown> }
 export interface ParamDinamis { materi: ReadonlySet<string>; faq: ReadonlySet<string>; tanyaJawab: ReadonlySet<string> }
-export interface PemakaianAi { fitur: 'amin' | 'amin_contoh'; berhasil: boolean; masuk: number | null; keluar: number | null; gratis: boolean }
+export interface PemakaianAi { fitur: 'amin' | 'amin_contoh' | typeof FITUR_KATA_KUNCI; berhasil: boolean; masuk: number | null; keluar: number | null; gratis: boolean }
 
 // Batas ke dunia luar (diisi index.ts dengan Supabase + penyedia; diisi uji dengan data palsu).
 export interface Gerbang {
@@ -49,7 +49,8 @@ export interface Gerbang {
   kemiripanKuis(teks: string): Promise<number>;
   judulSoalHitung(): Promise<string[]>;
   potonganMenurutRefs(refs: readonly string[], madzhab: Madzhab): Promise<PotonganKb[]>;
-  cariKb(kueri: string, batas: number, madzhab: Madzhab): Promise<PotonganKb[]>;
+  /** `skorTertinggi` = skor BM25 teratas (0 bila tak ada hasil); dipakai menilai apakah pencarian lemah (tingkat C). */
+  cariKb(kueri: string, batas: number, madzhab: Madzhab): Promise<{ potongan: PotonganKb[]; skorTertinggi: number }>;
   /** Isi mentah entri panduan_fitur terbit; dibaca lewat bacaPanduan. */
   panduanFitur(): Promise<Record<string, unknown>[]>;
   paramDinamis(): Promise<ParamDinamis>;
@@ -118,9 +119,10 @@ async function jawabDenganAi({ permintaan, idPercakapan, riwayatMentah, param, g
   // Tanpa persetujuan ai_konteks isi kartu dibuang; halaman dan judul tetap [spec 2 langkah 4].
   const kartu = (await gerbang.izinKonteks()) ? permintaan.kartu : pangkasKartu(permintaan.kartu);
   const madzhab: Madzhab = 'kasus' in kartu ? kartu.kasus.madzhab : 'SYF';
-  const kandidat = await kumpulkanKandidat(permintaan, kartu, madzhab, gerbang);
-  const sumber = rakitSumber(kandidat, mesin.entriRujukan, madzhab);
   const panduan = pilihPanduan((await gerbang.panduanFitur()).flatMap(isi => bacaPanduan(isi) ?? []), permintaan.pertanyaan, PANDUAN_MAKS);
+  // Ada panduan yang cocok = pertanyaan cara pakai aplikasi: pencarian KB lemah itu wajar, cadangan kata kunci (berbayar token) dilewati.
+  const kandidat = await kumpulkanKandidat(permintaan, kartu, madzhab, gerbang, panduan.length === 0);
+  const sumber = rakitSumber(kandidat, mesin.entriRujukan, madzhab);
   const riwayat = bacaRiwayat(riwayatMentah);
   const paramAda = (id: IdTujuan, nilai: string) => paramTujuanAda(id, nilai, param, mesin);
 
@@ -192,14 +194,29 @@ async function kalimatTetap(permintaan: PermintaanAmin, gerbang: Gerbang, jenis:
   return { status: 200, badan: { ok: true, ...ids, jenis, biaya: 0, saldo } };
 }
 
-async function kumpulkanKandidat(permintaan: PermintaanAmin, kartu: KartuKonteks, madzhab: Madzhab, gerbang: Gerbang): Promise<PotonganKb[]> {
+async function kumpulkanKandidat(permintaan: PermintaanAmin, kartu: KartuKonteks, madzhab: Madzhab, gerbang: Gerbang, bolehCadangan: boolean): Promise<PotonganKb[]> {
   const refsKartu = 'kasus' in kartu ? kartu.kasus.refs : [];
   const kueri = perluasPertanyaan(`${permintaan.pertanyaan} ${permintaan.kutipan ?? ''}`.trim());
-  const [dariRefs, dariCari] = await Promise.all([
+  const [dariRefs, cari] = await Promise.all([
     refsKartu.length ? gerbang.potonganMenurutRefs(refsKartu, madzhab) : Promise.resolve([]),
     gerbang.cariKb(kueri, KB_CARI_BATAS, madzhab),
   ]);
+  const lemah = pencarianLemah({ jumlah: cari.potongan.length, skorTertinggi: cari.skorTertinggi });
+  const dariCari = bolehCadangan && lemah && dariRefs.length === 0 ? await cariDenganKataKunci(permintaan.pertanyaan, cari.potongan, madzhab, gerbang) : cari.potongan;
   return [...dariRefs, ...dariCari];
+}
+
+// Cadangan tingkat C: satu panggilan murah mengubah pertanyaan jadi kata kunci, lalu cari ulang. Biayanya dicatat di pemakaian_ai
+// (fitur amin_kata_kunci) dan TIDAK masuk hitungBiaya: pengguna tak ditagih koin, dan baris ini tak dihitung batas permintaan harian.
+// Terikat pada satu permintaan 'amin' yang sudah dihitung (maks 1 panggilan per permintaan), jadi batas harian dan batas gratis-ber-AI
+// otomatis membatasinya. Kegagalan apa pun = pakai hasil pencarian awal.
+async function cariDenganKataKunci(pertanyaan: string, awal: PotonganKb[], madzhab: Madzhab, gerbang: Gerbang): Promise<PotonganKb[]> {
+  const ai = await gerbang.tanyaAi(susunPesanKataKunci(pertanyaan), SUHU_KATA_KUNCI);
+  const kata = ai.ok ? bacaKataKunci(ai.teks) : null;
+  await gerbang.catatPemakaian({ fitur: FITUR_KATA_KUNCI, berhasil: kata !== null, masuk: ai.ok ? ai.masuk : null, keluar: ai.ok ? ai.keluar : null, gratis: false });
+  if (!kata) return awal;
+  const ulang = await gerbang.cariKb(perluasPertanyaan(kata.join(' ')), KB_CARI_BATAS, madzhab);
+  return gabungHasilCadangan(ulang.potongan, awal, KB_CARI_BATAS);
 }
 
 const teksSumber = (sumber: Sumber): string[] => [...sumber.potongan.map(p => p.isi), ...sumber.dalil.map(d => d.klaim)];

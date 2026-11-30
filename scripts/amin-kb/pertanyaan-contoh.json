@@ -1,0 +1,1493 @@
+{
+  "catatan": "Pertanyaan contoh hanya untuk peringkat pencarian (tidak dikirim ke AI/pengguna). sumber \"draf-claude\" = ditulis Claude dari isi potongan, BUKAN keluaran penyedia; \"palsu\" = uji alur, tidak dipakai; ditinjau=false = belum dibaca pemilik. Hash = judul+isi; potongan berubah = entri usang dan diabaikan.",
+  "entri": {
+    "01/1-1-definisi": {
+      "sumber": "draf-claude",
+      "hash": "6ab1d3fcae4d",
+      "ditinjau": false,
+      "pertanyaan": [
+        "apa itu ilmu faraidh?",
+        "pengertian waris menurut syariat",
+        "apa yang dimaksud faridhah?",
+        "faraidh itu ilmu tentang apa?",
+        "apa itu maudhu' dalam ilmu waris?"
+      ]
+    },
+    "01/1-2-dalil-pokok": {
+      "sumber": "draf-claude",
+      "hash": "c69da2082362",
+      "ditinjau": false,
+      "pertanyaan": [
+        "ayat apa yang jadi dasar pembagian waris?",
+        "dalil Al-Qur'an tentang warisan anak dan orang tua",
+        "apa bunyi An-Nisa 11?",
+        "ayat tentang warisan suami dan istri",
+        "hadits yang jadi dasar pembagian waris"
+      ]
+    },
+    "01/1-3-tirkah": {
+      "sumber": "draf-claude",
+      "hash": "4c5ccf3d9d76",
+      "ditinjau": false,
+      "pertanyaan": [
+        "apa saja yang termasuk harta peninggalan?",
+        "tirkah itu isinya apa saja?",
+        "hak yang bernilai harta ikut diwariskan?",
+        "diyat termasuk warisan atau bukan?",
+        "apa pengertian tirkah?"
+      ]
+    },
+    "01/1-4-hak-hak-atas-tirkah-urutan-wajib": {
+      "sumber": "draf-claude",
+      "hash": "205241706e77",
+      "ditinjau": false,
+      "pertanyaan": [
+        "apa yang harus dibayar sebelum harta dibagi ke ahli waris?",
+        "urutan hak atas harta peninggalan",
+        "biaya pemakaman dibayar dulu atau utang?",
+        "barang gadai termasuk warisan nggak?",
+        "wasiat dibayar sebelum pembagian atau sesudah?"
+      ]
+    },
+    "01/1-5-aturan-implementasi": {
+      "sumber": "draf-claude",
+      "hash": "f334c27c4daf",
+      "ditinjau": false,
+      "pertanyaan": [
+        "wasiat lebih dari sepertiga bagaimana?",
+        "batas maksimal wasiat berapa?",
+        "wasiat untuk ahli waris boleh nggak?",
+        "data apa yang perlu diisi sebelum menghitung waris?",
+        "wasiat melebihi sepertiga dipotong otomatis?"
+      ]
+    },
+    "01/1-6-hibah-semasa-hidup-dan-menyamakan-antar-anak-k01-3": {
+      "sumber": "draf-claude",
+      "hash": "c745ef842949",
+      "ditinjau": false,
+      "pertanyaan": [
+        "hibah ke anak sebelum meninggal harus sama rata?",
+        "orang tua boleh melebihkan satu anak?",
+        "hibah sah kapan, harus diserahterimakan?",
+        "hibah waktu sakit parah dihitung berapa?",
+        "bolehkah orang tua menarik hibah dari anak?"
+      ]
+    },
+    "02/2-1-rukun-3-jika-satu-hilang-tidak-ada-waris": {
+      "sumber": "draf-claude",
+      "hash": "09bb24e8524b",
+      "ditinjau": false,
+      "pertanyaan": [
+        "apa rukun waris?",
+        "tiga rukun pewarisan",
+        "kalau salah satu rukun hilang bagaimana?",
+        "apa itu muwarrits, warits, dan mauruts?",
+        "syarat adanya pewarisan"
+      ]
+    },
+    "02/2-2-syarat-3": {
+      "sumber": "draf-claude",
+      "hash": "aba7d7442450",
+      "ditinjau": false,
+      "pertanyaan": [
+        "apa saja syarat mewarisi?",
+        "bagaimana membuktikan kematian pewaris?",
+        "ahli waris harus hidup saat pewaris wafat?",
+        "janin yang gugur dianggap meninggal atau tidak?",
+        "syarat diketahui hubungan pewaris dan ahli waris"
+      ]
+    },
+    "02/2-3-asbab-sebab-waris": {
+      "sumber": "draf-claude",
+      "hash": "a444a170a376",
+      "ditinjau": false,
+      "pertanyaan": [
+        "apa saja sebab seseorang mewarisi?",
+        "pernikahan jadi sebab waris?",
+        "apa itu jihat al-Islam?",
+        "wala' sebab waris juga?",
+        "empat sebab waris menurut Syafi'i"
+      ]
+    },
+    "02/2-4-mawani-penghalang": {
+      "sumber": "draf-claude",
+      "hash": "d48e865246f1",
+      "ditinjau": false,
+      "pertanyaan": [
+        "apa saja penghalang warisan?",
+        "budak bisa mewarisi?",
+        "apa itu daur dalam waris?",
+        "beda agama menghalangi warisan?",
+        "lima mawani' menurut Syafi'i"
+      ]
+    },
+    "02/2-4-mawani-penghalang-rincian-beda-agama": {
+      "sumber": "draf-claude",
+      "hash": "52994e94e2b4",
+      "ditinjau": false,
+      "pertanyaan": [
+        "muslim bisa mewarisi dari non muslim?",
+        "Yahudi dan Nasrani saling mewarisi?",
+        "keluarga non muslim dapat warisan dari muslim?",
+        "sesama kafir saling mewarisi",
+        "beda agama dalam waris di aplikasi ini"
+      ]
+    },
+    "02/2-4-mawani-penghalang-rincian-pembunuhan-yang-menghalangi": {
+      "sumber": "draf-claude",
+      "hash": "80b551ccd5b4",
+      "ditinjau": false,
+      "pertanyaan": [
+        "membunuh karena membela diri tetap menghalangi warisan?",
+        "algojo yang menjalankan hukuman mati mewarisi?",
+        "pembunuhan tidak sengaja menghalangi warisan?",
+        "hadits pembunuh tidak mewarisi",
+        "jenis pembunuhan yang menghalangi waris"
+      ]
+    },
+    "02/2-5-kasus-talak-di-maradh-al-maut-tuhmah": {
+      "sumber": "draf-claude",
+      "hash": "1af355516005",
+      "ditinjau": false,
+      "pertanyaan": [
+        "suami talak istri saat sakit parah, istri tetap dapat warisan?",
+        "apa itu talak di maradh al-maut?",
+        "talak ba'in menjelang wafat",
+        "istri dicerai supaya tidak dapat warisan",
+        "apa itu tuhmah dalam talak?"
+      ]
+    },
+    "02/2-6-checklist-validasi-sistem": {
+      "sumber": "draf-claude",
+      "hash": "13235f9a582c",
+      "ditinjau": false,
+      "pertanyaan": [
+        "apa yang diperiksa sistem untuk setiap ahli waris?",
+        "daftar periksa calon ahli waris",
+        "istri dalam masa iddah dapat warisan?",
+        "syarat nikah sah untuk mewarisi",
+        "ahli waris yang gagal pemeriksaan"
+      ]
+    },
+    "03/3-1-ahli-waris-laki-laki-15-dirinci": {
+      "sumber": "draf-claude",
+      "hash": "91d4d3c69837",
+      "ditinjau": false,
+      "pertanyaan": [
+        "siapa saja 15 ahli waris laki-laki?",
+        "daftar ahli waris laki-laki",
+        "sepupu termasuk ahli waris?",
+        "paman termasuk ahli waris laki-laki?",
+        "kode sistem ahli waris pria"
+      ]
+    },
+    "03/3-2-ahli-waris-perempuan-10-dirinci": {
+      "sumber": "draf-claude",
+      "hash": "b46ff6e68580",
+      "ditinjau": false,
+      "pertanyaan": [
+        "siapa saja 10 ahli waris perempuan?",
+        "daftar ahli waris perempuan",
+        "bibi mewarisi atau tidak?",
+        "nenek dari pihak ibu atau ayah termasuk ahli waris?",
+        "mu'tiqah termasuk ahli waris?"
+      ]
+    },
+    "03/3-3-jika-semua-ahli-waris-ada-sekaligus": {
+      "sumber": "draf-claude",
+      "hash": "7bd4c837abff",
+      "ditinjau": false,
+      "pertanyaan": [
+        "kalau semua ahli waris laki-laki ada, siapa yang dapat?",
+        "kalau semua perempuan ada, siapa yang mewarisi?",
+        "hanya tiga orang yang mewarisi kalau semua pria ada",
+        "semua ahli waris ada bersamaan",
+        "siapa pasti dapat kalau semua ahli waris lengkap?"
+      ]
+    },
+    "03/3-4-klasifikasi-berdasarkan-cara-mewarisi": {
+      "sumber": "draf-claude",
+      "hash": "0c992e2fa808",
+      "ditinjau": false,
+      "pertanyaan": [
+        "ahli waris mana yang hanya ashabul furudh?",
+        "siapa yang hanya ashabah?",
+        "klasifikasi ahli waris menurut cara mewarisi",
+        "siapa yang bisa fardh dan ashabah sekaligus?",
+        "ahli waris yang bagiannya selalu tetap"
+      ]
+    },
+    "03/3-5-kaidah-kunci": {
+      "sumber": "draf-claude",
+      "hash": "754a984cb4e6",
+      "ditinjau": false,
+      "pertanyaan": [
+        "siapa yang jadi dzawil arham?",
+        "perempuan yang jadi ashabah dengan sendirinya",
+        "kaidah ahli waris laki-laki yang tidak jadi ashabah",
+        "suami dan saudara seibu bisa jadi ashabah?",
+        "orang di luar 25 ahli waris"
+      ]
+    },
+    "04/4-1-furudh-muqaddarah-dalam-al-qur-an-6": {
+      "sumber": "draf-claude",
+      "hash": "ff5fb2ccf8ba",
+      "ditinjau": false,
+      "pertanyaan": [
+        "apa saja bagian pasti dalam Al-Qur'an?",
+        "siapa yang dapat setengah?",
+        "siapa yang dapat dua pertiga?",
+        "siapa yang dapat seperenam?",
+        "apa itu sepertiga sisa?"
+      ]
+    },
+    "04/4-10-anak-perempuan-bint": {
+      "sumber": "draf-claude",
+      "hash": "3f38f1c243d1",
+      "ditinjau": false,
+      "pertanyaan": [
+        "anak perempuan tunggal dapat setengah?",
+        "dua anak perempuan dapat dua pertiga?",
+        "anak perempuan bersama anak laki-laki bagaimana?",
+        "anak perempuan bisa terhalang?",
+        "anak perempuan jadi ashabah kapan?"
+      ]
+    },
+    "04/4-11-cucu-perempuan-dari-anak-laki-laki-bint-al-ibn": {
+      "sumber": "draf-claude",
+      "hash": "692936862abe",
+      "ditinjau": false,
+      "pertanyaan": [
+        "cucu perempuan dari anak laki-laki dapat berapa?",
+        "apa itu seperenam penyempurna dua pertiga?",
+        "cucu perempuan bersama satu anak perempuan",
+        "kapan cucu perempuan terhalang?",
+        "cucu perempuan bersama cucu laki-laki bagaimana?"
+      ]
+    },
+    "04/4-12-saudari-kandung-ukht-syaqiqah": {
+      "sumber": "draf-claude",
+      "hash": "3e06d1c1e26b",
+      "ditinjau": false,
+      "pertanyaan": [
+        "saudari kandung dapat setengah kapan?",
+        "saudari kandung dua orang dapat berapa?",
+        "saudari kandung jadi ashabah bersama anak perempuan",
+        "saudari kandung terhalang oleh siapa?",
+        "saudari kandung bersama saudara laki-laki kandung"
+      ]
+    },
+    "04/4-13-saudari-sebapak-ukht-li-ab": {
+      "sumber": "draf-claude",
+      "hash": "a462e302f7aa",
+      "ditinjau": false,
+      "pertanyaan": [
+        "saudari sebapak dapat berapa?",
+        "saudari sebapak bersama saudari kandung dapat seperenam?",
+        "saudari sebapak kapan tidak dapat?",
+        "saudari sebapak jadi ashabah kapan?",
+        "bagian saudara perempuan seayah"
+      ]
+    },
+    "04/4-14-kaidah-umum-furudh": {
+      "sumber": "draf-claude",
+      "hash": "929589ddaba7",
+      "ditinjau": false,
+      "pertanyaan": [
+        "kaidah umum bagian pasti ahli waris",
+        "perempuan jadi ashabah kalau saudara laki-lakinya ashabah",
+        "kapan perempuan mewarisi sebagai ashabah?",
+        "kaidah ashabah bil ghair",
+        "aturan umum furudh"
+      ]
+    },
+    "04/4-2-definisi-operasional": {
+      "sumber": "draf-claude",
+      "hash": "115edd26d48c",
+      "ditinjau": false,
+      "pertanyaan": [
+        "apa yang dimaksud far'u warits?",
+        "anak dari anak perempuan termasuk keturunan yang mewarisi?",
+        "apa itu ashl warits mudzakkar?",
+        "jam' min al-ikhwah artinya apa?",
+        "definisi keturunan laki-laki yang mewarisi"
+      ]
+    },
+    "04/4-3-suami-zawj": {
+      "sumber": "draf-claude",
+      "hash": "7b45d7f24b97",
+      "ditinjau": false,
+      "pertanyaan": [
+        "bagian suami kalau istri meninggalkan anak",
+        "suami dapat setengah atau seperempat?",
+        "suami dapat berapa kalau ada cucu?",
+        "suami bisa terhalang tidak?",
+        "bagian suami dalam waris"
+      ]
+    },
+    "04/4-4-istri-zawjah": {
+      "sumber": "draf-claude",
+      "hash": "905b5dcef48d",
+      "ditinjau": false,
+      "pertanyaan": [
+        "bagian istri berapa?",
+        "istri dapat seperdelapan kapan?",
+        "istri lebih dari satu, bagiannya dibagi bagaimana?",
+        "istri dapat seperempat kalau tidak ada anak?",
+        "istri bisa tidak dapat warisan?"
+      ]
+    },
+    "04/4-5-ayah-ab": {
+      "sumber": "draf-claude",
+      "hash": "1b7eb1d0f8d5",
+      "ditinjau": false,
+      "pertanyaan": [
+        "ayah dapat seperenam kapan?",
+        "ayah jadi ashabah kapan?",
+        "bagian bapak kalau cuma ada anak perempuan",
+        "bagian ayah kalau pewaris tidak punya anak",
+        "ayah dapat fardh dan ashabah sekaligus?"
+      ]
+    },
+    "04/4-6-kakek-jadd-shahih": {
+      "sumber": "draf-claude",
+      "hash": "1ca6aa40197e",
+      "ditinjau": false,
+      "pertanyaan": [
+        "bagian kakek dari pihak ayah",
+        "apa bedanya kakek dan ayah dalam waris?",
+        "kakek menghalangi nenek nggak?",
+        "kakek jauh bisa mewarisi?",
+        "kakek terhalang oleh siapa?"
+      ]
+    },
+    "04/4-7-ibu-umm": {
+      "sumber": "draf-claude",
+      "hash": "20dfdabc74d3",
+      "ditinjau": false,
+      "pertanyaan": [
+        "ibu dapat sepertiga kapan?",
+        "ibu dapat seperenam kapan?",
+        "ibu terhalang oleh saudara?",
+        "bagian ibu kalau ada dua saudara",
+        "ibu pernah tidak dapat warisan?"
+      ]
+    },
+    "04/4-8-nenek-jaddah-shahihah": {
+      "sumber": "draf-claude",
+      "hash": "46451e537545",
+      "ditinjau": false,
+      "pertanyaan": [
+        "bagian nenek seperenam?",
+        "nenek dapat kalau ibu masih hidup?",
+        "nenek dari ayah terhalang oleh siapa?",
+        "kalau ada dua nenek bagiannya bagaimana?",
+        "dalil hak waris nenek"
+      ]
+    },
+    "04/4-9-saudara-saudari-seibu-awlad-al-umm": {
+      "sumber": "draf-claude",
+      "hash": "7dd5505b04ca",
+      "ditinjau": false,
+      "pertanyaan": [
+        "bagian saudara seibu kalau cuma satu orang",
+        "saudara seibu dua orang atau lebih dapat berapa?",
+        "saudara laki-laki dan perempuan seibu sama rata?",
+        "syarat saudara seibu mewarisi",
+        "siapa yang menghalangi saudara seibu?"
+      ]
+    },
+    "05/5-1-definisi-dan-hukum": {
+      "sumber": "draf-claude",
+      "hash": "3ae31ae4cb61",
+      "ditinjau": false,
+      "pertanyaan": [
+        "apa itu ashabah?",
+        "ashabah dapat seluruh harta kalau sendirian?",
+        "ashabah tidak dapat apa-apa kalau harta habis?",
+        "hukum ashabah bersama ashabul furudh",
+        "ahli waris tanpa bagian tertentu"
+      ]
+    },
+    "05/5-2-tiga-jenis-ashabah-nasab": {
+      "sumber": "draf-claude",
+      "hash": "4dc7b7619409",
+      "ditinjau": false,
+      "pertanyaan": [
+        "tiga jenis ashabah nasab",
+        "apa itu ashabah bi nafsihi?",
+        "apa itu ashabah ma'al ghair?",
+        "siapa saja ashabah bil ghair?",
+        "mu'tiq termasuk ashabah?"
+      ]
+    },
+    "05/5-3-urutan-ashabah-bi-nafsihi-1-jihah-arah": {
+      "sumber": "draf-claude",
+      "hash": "25e985b7d067",
+      "ditinjau": false,
+      "pertanyaan": [
+        "urutan ashabah dari yang terdekat",
+        "siapa didahulukan antara anak dan ayah sebagai ashabah?",
+        "apa itu jihah dalam ashabah?",
+        "kakek dan saudara sejajar menurut Syafi'i?",
+        "paman didahulukan atas siapa?"
+      ]
+    },
+    "05/5-3-urutan-ashabah-bi-nafsihi-2-darajah-kedekatan-jika-jihah-sama": {
+      "sumber": "draf-claude",
+      "hash": "b97b84aa2f74",
+      "ditinjau": false,
+      "pertanyaan": [
+        "ashabah yang lebih dekat didahulukan",
+        "anak laki-laki lebih dulu dari cucu laki-laki?",
+        "paman mayit atau paman ayah yang dulu?",
+        "saudara laki-laki atau anak saudara yang dulu?",
+        "apa itu darajah?"
+      ]
+    },
+    "05/5-3-urutan-ashabah-bi-nafsihi-3-quwwah-kekuatan-hubungan-jika-jihah-dan-darajah-sama": {
+      "sumber": "draf-claude",
+      "hash": "224f96c466b4",
+      "ditinjau": false,
+      "pertanyaan": [
+        "saudara kandung didahulukan atas saudara sebapak",
+        "apa itu quwwah?",
+        "dua jalur lebih kuat dari satu jalur",
+        "anak saudara kandung atau sebapak yang dulu?",
+        "kekuatan hubungan dalam ashabah"
+      ]
+    },
+    "05/5-3-urutan-ashabah-bi-nafsihi-4-isytirak-berbagi": {
+      "sumber": "draf-claude",
+      "hash": "7ef67a763e39",
+      "ditinjau": false,
+      "pertanyaan": [
+        "kalau ashabah sama kedudukannya, dibagi bagaimana?",
+        "tiga anak laki-laki berbagi rata?",
+        "apa itu isytirak?",
+        "konsekuensi penting urutan ashabah",
+        "nazham Ja'bari urutan ashabah"
+      ]
+    },
+    "05/5-5-hikmah-bagian-laki-laki-2-perempuan-ringkas": {
+      "sumber": "draf-claude",
+      "hash": "f63b52ab65c2",
+      "ditinjau": false,
+      "pertanyaan": [
+        "kenapa laki-laki dapat dua kali lipat?",
+        "hikmah bagian dua banding satu",
+        "kapan laki-laki dan perempuan dapat sama banyak?",
+        "kewajiban nafkah laki-laki dan warisan",
+        "aturan dua banding satu berlaku untuk semua?"
+      ]
+    },
+    "05/5-6-ashabah-sababiyyah-wala": {
+      "sumber": "draf-claude",
+      "hash": "050f839d11f6",
+      "ditinjau": false,
+      "pertanyaan": [
+        "apa itu ashabah sababiyyah?",
+        "siapa mewarisi budak yang sudah dimerdekakan?",
+        "urutan ashabah mu'tiq",
+        "wala' dalam waris",
+        "perempuan yang memerdekakan budak mewarisi?"
+      ]
+    },
+    "06/6-1-definisi-dan-pembagian": {
+      "sumber": "draf-claude",
+      "hash": "9ad4346c30bd",
+      "ditinjau": false,
+      "pertanyaan": [
+        "apa itu hajb?",
+        "apa beda hajb bil awshaf dan hajb bil syakhsh?",
+        "ahli waris yang terhalang dianggap tidak ada?",
+        "jenis-jenis penghalangan ahli waris",
+        "terhalang dan tidak mendapat bagian"
+      ]
+    },
+    "06/6-2-ahli-waris-yang-tidak-pernah-terhijab-hirman-6": {
+      "sumber": "draf-claude",
+      "hash": "49e24064f511",
+      "ditinjau": false,
+      "pertanyaan": [
+        "siapa yang tidak pernah terhalang?",
+        "ahli waris yang tidak pernah gugur",
+        "enam ahli waris yang tidak terkena hajb hirman",
+        "ayah ibu anak suami istri selalu dapat?",
+        "ahli waris yang selalu mewarisi"
+      ]
+    },
+    "06/6-3-hajb-nuqshan-7-bentuk": {
+      "sumber": "draf-claude",
+      "hash": "66094b476165",
+      "ditinjau": false,
+      "pertanyaan": [
+        "bentuk hajb nuqshan",
+        "bagian ibu turun dari sepertiga ke seperenam kapan?",
+        "suami turun dari setengah ke seperempat kapan?",
+        "tujuh bentuk pengurangan bagian",
+        "cucu perempuan turun jadi seperenam"
+      ]
+    },
+    "06/6-4-kaidah-hajb-hirman": {
+      "sumber": "draf-claude",
+      "hash": "2634ef2d634c",
+      "ditinjau": false,
+      "pertanyaan": [
+        "kaidah hajb hirman",
+        "siapa yang terhalang oleh anak laki-laki?",
+        "yang lebih dekat menghalangi yang lebih jauh",
+        "ayah menghalangi siapa saja?",
+        "yang bernasab lewat seseorang terhalang olehnya"
+      ]
+    },
+    "06/6-5-tabel-hajib-mahjub": {
+      "sumber": "draf-claude",
+      "hash": "cf275f4f1ddd",
+      "ditinjau": false,
+      "pertanyaan": [
+        "tabel siapa menghalangi siapa",
+        "cucu laki-laki terhalang oleh siapa?",
+        "nenek terhalang oleh ibu?",
+        "saudara terhalang oleh siapa?",
+        "kakek terhalang oleh ayah"
+      ]
+    },
+    "06/6-6-klasifikasi-ahli-waris-terhadap-hajb-hirman": {
+      "sumber": "draf-claude",
+      "hash": "06f2d7474604",
+      "ditinjau": false,
+      "pertanyaan": [
+        "siapa yang menghalangi tapi tidak terhalang?",
+        "saudara seibu menghalangi siapa?",
+        "suami istri pernah terhalang?",
+        "klasifikasi ahli waris terhadap penghalangan",
+        "terhalang tapi tidak menghalangi siapa?"
+      ]
+    },
+    "06/6-7-aturan-implementasi-engine": {
+      "sumber": "draf-claude",
+      "hash": "e924b10fc57d",
+      "ditinjau": false,
+      "pertanyaan": [
+        "aturan mesin untuk hajb",
+        "urutan memproses penghalang",
+        "saudara yang terhalang tetap dihitung untuk ibu?",
+        "langkah menentukan siapa yang terhalang",
+        "mani' diproses sebelum hajb?"
+      ]
+    },
+    "07/7-1-al-umariyyatain-al-gharrawain-al-gharibatain": {
+      "sumber": "draf-claude",
+      "hash": "6da363194dbf",
+      "ditinjau": false,
+      "pertanyaan": [
+        "apa itu umariyyatain?",
+        "ibu dapat sepertiga sisa kapan?",
+        "bagian suami, ayah, dan ibu",
+        "bagian istri, ayah, dan ibu",
+        "kenapa ibu tidak dapat sepertiga penuh?"
+      ]
+    },
+    "07/7-2-al-musyarrakah-al-himariyyah-al-hajariyyah-al-yammiyah": {
+      "sumber": "draf-claude",
+      "hash": "59a53ac20df7",
+      "ditinjau": false,
+      "pertanyaan": [
+        "apa itu musyarrakah?",
+        "kasus himariyyah",
+        "saudara kandung digabung dengan saudara seibu kapan?",
+        "suami, ibu, dua saudara seibu, dan saudara kandung",
+        "kenapa saudara kandung tidak dapat apa-apa?"
+      ]
+    },
+    "08/8-1-titik-khilaf-induk": {
+      "sumber": "draf-claude",
+      "hash": "fab3c766ed8d",
+      "ditinjau": false,
+      "pertanyaan": [
+        "kakek menghalangi saudara atau tidak?",
+        "pendapat madzhab soal kakek dan saudara",
+        "pendapat Abu Bakar tentang kakek",
+        "khilaf kakek dan saudara",
+        "apa pendapat Syafi'i tentang kakek dan saudara?"
+      ]
+    },
+    "08/8-2-syf-kakek-bersama-saudara-tanpa-ashabul-furudh": {
+      "sumber": "draf-claude",
+      "hash": "7dd864f8d98c",
+      "ditinjau": false,
+      "pertanyaan": [
+        "kakek bersama saudara tanpa ahli waris lain",
+        "apa itu muqasamah?",
+        "kakek ambil sepertiga atau berbagi?",
+        "cara cepat hitung kakek dengan saudara",
+        "kakek dengan saudari kandung"
+      ]
+    },
+    "08/8-3-syf-kakek-bersama-saudara-dan-ashabul-furudh": {
+      "sumber": "draf-claude",
+      "hash": "4f0d730849fc",
+      "ditinjau": false,
+      "pertanyaan": [
+        "kakek bersama saudara dan ashabul furudh",
+        "kakek dapat seperenam kapan?",
+        "kakek ambil sepertiga sisa",
+        "pilihan terbaik untuk kakek",
+        "kakek dan saudara bersama istri"
+      ]
+    },
+    "08/8-4-syf-al-mu-addah": {
+      "sumber": "draf-claude",
+      "hash": "51d26d01d45a",
+      "ditinjau": false,
+      "pertanyaan": [
+        "apa itu mu'addah?",
+        "saudara sebapak dihitung terhadap kakek",
+        "saudara sebapak tidak dapat apa-apa bersama kakek",
+        "saudara kandung dan sebapak bersama kakek",
+        "bagian saudara sebapak dikembalikan ke saudara kandung"
+      ]
+    },
+    "08/8-5-syf-al-masalah-al-akdariyyah": {
+      "sumber": "draf-claude",
+      "hash": "94de2470427b",
+      "ditinjau": false,
+      "pertanyaan": [
+        "apa itu akdariyyah?",
+        "suami, ibu, kakek, dan saudari",
+        "kenapa dinamakan akdariyyah?",
+        "kasus kakek dan saudari yang terkena 'aul",
+        "cara hitung akdariyyah"
+      ]
+    },
+    "08/8-6-algoritma-engine-mode-syf-kh": {
+      "sumber": "draf-claude",
+      "hash": "f41bc5018fad",
+      "ditinjau": false,
+      "pertanyaan": [
+        "algoritma kakek dan saudara",
+        "kalau ada ayah saudara gugur",
+        "mode Syafi'i untuk kakek dan saudara",
+        "kapan kakek dihitung seperti saudara?",
+        "aturan mesin untuk kakek"
+      ]
+    },
+    "09/9-1-ashlul-mas-alah-penyebut-bersama": {
+      "sumber": "draf-claude",
+      "hash": "9b8fd6f7be7d",
+      "ditinjau": false,
+      "pertanyaan": [
+        "apa itu ashlul mas'alah?",
+        "daftar ashl yang diakui",
+        "bagaimana mencari penyebut bersama?",
+        "ashl 6 dari mana?",
+        "ashl 24 dipakai kapan?"
+      ]
+    },
+    "09/9-1-ashlul-mas-alah-penyebut-bersama-cara-menentukan": {
+      "sumber": "draf-claude",
+      "hash": "64d6743ea71a",
+      "ditinjau": false,
+      "pertanyaan": [
+        "cara menentukan ashl kalau semua ashabah",
+        "ashl kalau hanya satu fardh",
+        "ashl kalau beberapa fardh",
+        "laki-laki dihitung dua kepala",
+        "penyebut terbesar dipakai kapan?"
+      ]
+    },
+    "09/9-1-ashlul-mas-alah-penyebut-bersama-dua-kelompok-furudh": {
+      "sumber": "draf-claude",
+      "hash": "626f78bf9350",
+      "ditinjau": false,
+      "pertanyaan": [
+        "kelompok furudh setengah, seperempat, seperdelapan",
+        "kelompok dua pertiga, sepertiga, seperenam",
+        "kombinasi setengah dan sepertiga jadi ashl 6",
+        "setengah dan seperempat jadi ashl berapa?",
+        "furudh dari satu kelompok pakai penyebut terbesar"
+      ]
+    },
+    "09/9-2-klasifikasi-masalah": {
+      "sumber": "draf-claude",
+      "hash": "d3d5982cd42e",
+      "ditinjau": false,
+      "pertanyaan": [
+        "jenis-jenis masalah waris",
+        "apa itu masalah 'adilah?",
+        "kapan terjadi radd dan kapan 'aul?",
+        "jumlah saham kurang dari ashl",
+        "apa itu naqishah?"
+      ]
+    },
+    "09/9-3-aul": {
+      "sumber": "draf-claude",
+      "hash": "bfc243cd717f",
+      "ditinjau": false,
+      "pertanyaan": [
+        "apa itu 'aul?",
+        "siapa yang pertama memutuskan 'aul?",
+        "kenapa bagian berkurang secara proporsional?",
+        "'aul sampai ashl berapa?",
+        "Ibnu Abbas dan 'aul"
+      ]
+    },
+    "09/9-4-radd": {
+      "sumber": "draf-claude",
+      "hash": "c8a1e820a3a5",
+      "ditinjau": false,
+      "pertanyaan": [
+        "apa itu radd?",
+        "siapa yang dapat radd?",
+        "syarat terjadinya radd",
+        "sisa dikembalikan ke ahli waris selain suami istri?",
+        "radd kalau tidak ada ashabah"
+      ]
+    },
+    "09/9-4-radd-cara-hitung-radd": {
+      "sumber": "draf-claude",
+      "hash": "4619f7fa60f0",
+      "ditinjau": false,
+      "pertanyaan": [
+        "cara hitung radd tanpa suami atau istri",
+        "radd kalau ada suami atau istri",
+        "hitung radd untuk satu orang",
+        "beberapa jenis ahli waris menerima radd",
+        "contoh perhitungan radd"
+      ]
+    },
+    "09/9-5-urutan-prioritas-sisa-harta-default": {
+      "sumber": "draf-claude",
+      "hash": "1adb3d52e034",
+      "ditinjau": false,
+      "pertanyaan": [
+        "urutan prioritas sisa harta",
+        "baitul mal atau radd dulu?",
+        "radd diberikan ke pasangan?",
+        "dzawil arham setelah radd",
+        "sisa harta untuk siapa lebih dulu?"
+      ]
+    },
+    "10/10-1-definisi": {
+      "sumber": "draf-claude",
+      "hash": "2f6780f8f96c",
+      "ditinjau": false,
+      "pertanyaan": [
+        "apa itu tashih?",
+        "apa itu inkisar?",
+        "tujuan tashih masalah",
+        "bagian tidak habis dibagi jumlah orang",
+        "bilangan terkecil agar bagian bulat"
+      ]
+    },
+    "10/10-2-nisab-arba-empat-relasi-antar-bilangan": {
+      "sumber": "draf-claude",
+      "hash": "f6d8d8145ac6",
+      "ditinjau": false,
+      "pertanyaan": [
+        "apa itu nisab arba'?",
+        "tamatsul, tadakhul, tawafuq, tabayun",
+        "kapan dua bilangan tawafuq?",
+        "apa itu tabayun?",
+        "contoh tadakhul"
+      ]
+    },
+    "10/10-3-langkah-tashih": {
+      "sumber": "draf-claude",
+      "hash": "f5a64e29cdb2",
+      "ditinjau": false,
+      "pertanyaan": [
+        "langkah tashih",
+        "cara membandingkan saham dengan jumlah kepala",
+        "tashih pakai FPB",
+        "kalau kelompok yang inkisar lebih dari satu",
+        "pengali tashih dicari bagaimana?"
+      ]
+    },
+    "10/10-4-contoh": {
+      "sumber": "draf-claude",
+      "hash": "2f42dbf414b8",
+      "ditinjau": false,
+      "pertanyaan": [
+        "contoh tashih istri dan saudara",
+        "contoh tashih tabayun",
+        "contoh tashih dengan FPB",
+        "contoh tashih dua kelompok",
+        "contoh inkisar"
+      ]
+    },
+    "10/10-5-validasi-engine": {
+      "sumber": "draf-claude",
+      "hash": "9c6fd1edc516",
+      "ditinjau": false,
+      "pertanyaan": [
+        "validasi hasil tashih",
+        "jumlah saham harus sama dengan tashih",
+        "rasio dua banding satu terjaga",
+        "bagian harus bilangan bulat",
+        "invarian tashih"
+      ]
+    },
+    "11/11-1-konversi-saham-ke-nominal": {
+      "sumber": "draf-claude",
+      "hash": "3561694aa3f3",
+      "ditinjau": false,
+      "pertanyaan": [
+        "cara mengubah saham ke nominal",
+        "rumus bagian ahli waris dari tirkah",
+        "tirkah bersih itu apa?",
+        "metode nisbah menghitung bagian",
+        "hitung rupiah bagian tiap ahli waris"
+      ]
+    },
+    "11/11-2-takharuj": {
+      "sumber": "draf-claude",
+      "hash": "317cfa8228ef",
+      "ditinjau": false,
+      "pertanyaan": [
+        "apa itu takharuj?",
+        "ahli waris keluar dengan imbalan",
+        "kisah Abdurrahman bin Auf menalak Tumadhir",
+        "cara hitung takharuj",
+        "kesepakatan ahli waris mengambil uang pengganti"
+      ]
+    },
+    "11/11-3-penerimaan-di-muka-sebagian-sudah-diserahkan-kh": {
+      "sumber": "draf-claude",
+      "hash": "a22115e287d5",
+      "ditinjau": false,
+      "pertanyaan": [
+        "sebagian harta sudah diserahkan sebelum pembagian",
+        "penerimaan di muka",
+        "cara menghitung sisa yang masih harus diserahkan",
+        "saham tidak berubah walau sudah menerima",
+        "harta yang sudah diterima ahli waris dihitung bagaimana?"
+      ]
+    },
+    "11/11-4-piutang-pewaris-pada-ahli-waris": {
+      "sumber": "draf-claude",
+      "hash": "95d73fd6c764",
+      "ditinjau": false,
+      "pertanyaan": [
+        "piutang pewaris pada ahli waris",
+        "ahli waris berutang kepada almarhum",
+        "utang ahli waris mengurangi bagiannya",
+        "bagian penghutang lebih besar dari utang",
+        "bagian penghutang lebih kecil dari utang"
+      ]
+    },
+    "12/12-1-definisi": {
+      "sumber": "draf-claude",
+      "hash": "c1b7b91ac878",
+      "ditinjau": false,
+      "pertanyaan": [
+        "apa itu munasakhat?",
+        "ahli waris wafat sebelum pembagian",
+        "definisi munasakhat",
+        "kematian berantai dalam waris",
+        "ahli waris meninggal sebelum harta dibagi"
+      ]
+    },
+    "12/12-2-tiga-keadaan-keadaan-1-seluruh-sisa-bagian-tidak-berbeda": {
+      "sumber": "draf-claude",
+      "hash": "b94d1d5ddc69",
+      "ditinjau": false,
+      "pertanyaan": [
+        "kapan pakai ikhtishar al-masa'il?",
+        "ahli waris mayit kedua seluruh sisa",
+        "nisbah bagian tidak berbeda",
+        "munasakhat keadaan pertama",
+        "anggap mayit kedua tidak pernah ada"
+      ]
+    },
+    "12/12-2-tiga-keadaan-keadaan-2-disjoint-1-mayit-kedua": {
+      "sumber": "draf-claude",
+      "hash": "b4297b63657d",
+      "ditinjau": false,
+      "pertanyaan": [
+        "mayit kedua dan ketiga yang saling tidak mewarisi",
+        "ahli waris yang tidak saling mewarisi",
+        "satu jami'ah bersama untuk beberapa mayit",
+        "munasakhat keadaan kedua",
+        "beberapa kematian bersamaan dalam munasakhat"
+      ]
+    },
+    "12/12-2-tiga-keadaan-tabel-kaidah-pembeda-dari-lahim-hal-72": {
+      "sumber": "draf-claude",
+      "hash": "ce32f2962990",
+      "ditinjau": false,
+      "pertanyaan": [
+        "tiga keadaan munasakhat",
+        "kaidah pembeda munasakhat",
+        "kapan sisa ahli waris sama dengan mayit kedua",
+        "tabel keadaan munasakhat",
+        "nisbah bagian sama atau berbeda dalam munasakhat"
+      ]
+    },
+    "12/12-3-metode-jami-ah-keadaan-2-3-kh": {
+      "sumber": "draf-claude",
+      "hash": "8d92840e222c",
+      "ditinjau": false,
+      "pertanyaan": [
+        "metode jami'ah",
+        "cara kerja umum munasakhat",
+        "amr keempat Lahim",
+        "hasil keadaan 1 dan 2 sama dengan jami'ah",
+        "metode umum untuk semua keadaan"
+      ]
+    },
+    "12/12-3-metode-jami-ah-keadaan-2-3-kh-langkah-langkah": {
+      "sumber": "draf-claude",
+      "hash": "da02beea7072",
+      "ditinjau": false,
+      "pertanyaan": [
+        "langkah menghitung munasakhat",
+        "cara hitung jami'ah munasakhat",
+        "mas'alah pertama dan kedua",
+        "tashih pada munasakhat",
+        "langkah-langkah munasakhat"
+      ]
+    },
+    "12/12-3-metode-jami-ah-keadaan-2-3-kh-tabel-perbandingan-3-cabang-tidak-ada-tadakhul-kh": {
+      "sumber": "draf-claude",
+      "hash": "903d99ff0727",
+      "ditinjau": false,
+      "pertanyaan": [
+        "inqisam, tawafuq, tabayun dalam munasakhat",
+        "bandingkan saham mayit kedua dengan mas'alah kedua",
+        "cabang inqisam munasakhat",
+        "cabang tawafuq munasakhat",
+        "cabang tabayun munasakhat"
+      ]
+    },
+    "12/12-4-ikhtishar-peringkasan": {
+      "sumber": "draf-claude",
+      "hash": "a53ec58a5faa",
+      "ditinjau": false,
+      "pertanyaan": [
+        "ikhtishar peringkasan",
+        "jenis ikhtishar menurut Lahim",
+        "meringkas masalah sebelum menghitung",
+        "ikhtishar al-masa'il",
+        "ringkasan penyajian munasakhat"
+      ]
+    },
+    "12/12-5-batas-cakupan-hanya-harta-mayit-pertama": {
+      "sumber": "draf-claude",
+      "hash": "cb425d3be0d6",
+      "ditinjau": false,
+      "pertanyaan": [
+        "munasakhat hanya membagi harta mayit pertama",
+        "bagian mayit kedua dari mayit pertama",
+        "keputusan batas cakupan munasakhat",
+        "harta mayit kedua ikut dibagi?",
+        "batas cakupan aplikasi untuk munasakhat"
+      ]
+    },
+    "12/12-6-contoh": {
+      "sumber": "draf-claude",
+      "hash": "4aa93f972378",
+      "ditinjau": false,
+      "pertanyaan": [
+        "contoh munasakhat suami wafat",
+        "contoh kasus munasakhat",
+        "suami meninggal sebelum harta istri dibagi",
+        "contoh munasakhat saham tamatsul",
+        "contoh munasakhat inqisam"
+      ]
+    },
+    "12/12-7-aturan-engine": {
+      "sumber": "draf-claude",
+      "hash": "30a455c6b82b",
+      "ditinjau": false,
+      "pertanyaan": [
+        "aturan mesin untuk munasakhat",
+        "mayit diproses berurutan sesuai waktu wafat",
+        "field keadaan munasakhat",
+        "jalur hitung dasar munasakhat",
+        "pipeline munasakhat"
+      ]
+    },
+    "13/13-0-prinsip-umum-taqdir-dan-mauquf": {
+      "sumber": "draf-claude",
+      "hash": "412fc056c1f4",
+      "ditinjau": false,
+      "pertanyaan": [
+        "apa itu taqdir dan mauquf?",
+        "ahli waris yang statusnya belum pasti",
+        "bagian terkecil yang pasti diberikan",
+        "cara hitung kalau status belum jelas",
+        "apa itu al-aqall al-mutayaqqan?"
+      ]
+    },
+    "13/13-0b-menggabungkan-beberapa-ketidakpastian-kh": {
+      "sumber": "draf-claude",
+      "hash": "6c00909ba3de",
+      "ditinjau": false,
+      "pertanyaan": [
+        "beberapa ketidakpastian sekaligus",
+        "janin dan orang hilang dalam satu kasus",
+        "taqdir gabungan",
+        "banyak khuntsa dan janin bersamaan",
+        "menggabungkan ketidakpastian dalam waris"
+      ]
+    },
+    "13/13-5-murtad": {
+      "sumber": "draf-claude",
+      "hash": "bd600a88c1ca",
+      "ditinjau": false,
+      "pertanyaan": [
+        "murtad bisa mewarisi?",
+        "harta orang murtad jadi apa?",
+        "pendapat Abu Hanifah harta murtad",
+        "murtad dan baitul mal",
+        "fai' harta murtad"
+      ]
+    },
+    "13/13-6-anak-li-an-dan-anak-zina": {
+      "sumber": "draf-claude",
+      "hash": "41c23588321b",
+      "ditinjau": false,
+      "pertanyaan": [
+        "anak li'an dapat warisan dari siapa?",
+        "anak zina mewarisi dari ibunya?",
+        "nasab anak zina terputus dari ayah",
+        "saudara anak zina",
+        "ashabah anak li'an"
+      ]
+    },
+    "13/13-7-laqith-anak-temuan": {
+      "sumber": "draf-claude",
+      "hash": "905552da07ec",
+      "ditinjau": false,
+      "pertanyaan": [
+        "anak temuan mewarisi?",
+        "laqith itu apa?",
+        "harta anak temuan kalau meninggal",
+        "penemu anak ikut mewarisi?",
+        "pengakuan sebagai ayah anak temuan"
+      ]
+    },
+    "13a/13a-1-definisi": {
+      "sumber": "draf-claude",
+      "hash": "76683ea26e72",
+      "ditinjau": false,
+      "pertanyaan": [
+        "apa itu haml?",
+        "janin dalam kandungan istri",
+        "janin di jihah apa saja?",
+        "definisi janin dalam waris",
+        "bayi dalam perut mewarisi atau menghalangi?"
+      ]
+    },
+    "13a/13a-2-dua-syarat-haml-mewarisi": {
+      "sumber": "draf-claude",
+      "hash": "e646fa4b8866",
+      "ditinjau": false,
+      "pertanyaan": [
+        "syarat janin mewarisi",
+        "janin lahir kurang dari enam bulan",
+        "batas maksimal masa kehamilan",
+        "tanda bayi lahir hidup",
+        "empat tahun masa kehamilan"
+      ]
+    },
+    "13a/13a-3-kapan-tirkah-dibagi": {
+      "sumber": "draf-claude",
+      "hash": "e1d5ec0ee7ff",
+      "ditinjau": false,
+      "pertanyaan": [
+        "boleh membagi sebelum bayi lahir?",
+        "menunggu kelahiran lebih utama?",
+        "ahli waris menuntut pembagian sebelum lahir",
+        "kapan harta dibagi kalau ada janin?",
+        "pembagian waris saat istri hamil"
+      ]
+    },
+    "13a/13a-4-berapa-yang-ditahan-untuk-haml-koreksi-2026-09-29": {
+      "sumber": "draf-claude",
+      "hash": "62f307f6f04c",
+      "ditinjau": false,
+      "pertanyaan": [
+        "berapa janin yang ditahan?",
+        "jumlah janin tidak dibatasi menurut Syafi'i",
+        "ahli waris yang terhalang janin diberi apa?",
+        "bagian yang ditahan untuk bayi",
+        "mitra ashabah janin"
+      ]
+    },
+    "13a/13a-5-taqdir-haml-revisi-2026-11-19": {
+      "sumber": "draf-claude",
+      "hash": "da92a6e487a8",
+      "ditinjau": false,
+      "pertanyaan": [
+        "empat taqdir janin",
+        "taqdir janin laki-laki atau perempuan",
+        "ahli waris yang tidak berubah di semua taqdir",
+        "jumlah taqdir menurut madzhab",
+        "taqdir yang mustahil dilewati"
+      ]
+    },
+    "13a/13a-5-taqdir-haml-revisi-2026-11-19-tiga-kelas-ahli-waris": {
+      "sumber": "draf-claude",
+      "hash": "438027f19aa3",
+      "ditinjau": false,
+      "pertanyaan": [
+        "tiga kelas ahli waris saat ada janin",
+        "ahli waris yang gugur di sebagian taqdir",
+        "ahli waris yang berkurang di sebagian taqdir",
+        "mitra ashabah janin dapat nol",
+        "kelas A B C D ahli waris janin"
+      ]
+    },
+    "13a/13a-6-algoritma-kh": {
+      "sumber": "draf-claude",
+      "hash": "2b8f83f5c9d4",
+      "ditinjau": false,
+      "pertanyaan": [
+        "algoritma janin",
+        "jami'ah taqdir janin",
+        "juz'us sahm janin",
+        "langkah hitung waris dengan janin",
+        "tiap ahli waris diberi menurut kelasnya"
+      ]
+    },
+    "13a/13a-7-contoh-angka-lahim-mode-hnb-baris-syf-turunan-dari-13a-4": {
+      "sumber": "draf-claude",
+      "hash": "8dadf105159a",
+      "ditinjau": false,
+      "pertanyaan": [
+        "contoh kasus ibu hamil dari ayah mayit",
+        "contoh angka Lahim janin",
+        "tabel taqdir janin",
+        "contoh janin dengan saudara kandung",
+        "jami'ah 72 janin"
+      ]
+    },
+    "13b/13b-1-definisi-dan-hukum-asal": {
+      "sumber": "draf-claude",
+      "hash": "1d3d948a099e",
+      "ditinjau": false,
+      "pertanyaan": [
+        "hukum asal orang hilang adalah hidup",
+        "berapa lama menunggu sebelum orang hilang divonis meninggal?",
+        "apa itu istishhab?",
+        "vonis hakim orang hilang",
+        "orang hilang tidak ada kabar, hartanya bagaimana?"
+      ]
+    },
+    "13b/13b-2-mafqud-sebagai-muwarrits": {
+      "sumber": "draf-claude",
+      "hash": "2c1eb4ca37fc",
+      "ditinjau": false,
+      "pertanyaan": [
+        "orang hilang sebagai pewaris",
+        "harta orang hilang ditahan",
+        "ahli waris orang hilang yang wafat sebelum vonis",
+        "terbukti wafat dalam masa menunggu",
+        "siapa mewarisi orang yang divonis meninggal?"
+      ]
+    },
+    "13b/13b-3-mafqud-sebagai-warits": {
+      "sumber": "draf-claude",
+      "hash": "45f9e85839aa",
+      "ditinjau": false,
+      "pertanyaan": [
+        "orang hilang sebagai ahli waris",
+        "bagian untuk orang hilang ditahan",
+        "ahli waris hadir bersama orang hilang",
+        "tiga keadaan ahli waris yang hadir",
+        "orang hilang satu-satunya ahli waris"
+      ]
+    },
+    "13b/13b-4-nasib-bagian-yang-ditahan": {
+      "sumber": "draf-claude",
+      "hash": "48b8780fb72b",
+      "ditinjau": false,
+      "pertanyaan": [
+        "bagian orang hilang kalau terbukti hidup",
+        "bagian yang ditahan kalau ternyata wafat sebelum pewaris",
+        "terbukti wafat sesudah pewaris",
+        "nasib bagian yang ditahan",
+        "orang hilang ternyata meninggal lebih dulu"
+      ]
+    },
+    "13b/13b-5-algoritma-kh": {
+      "sumber": "draf-claude",
+      "hash": "a8f4111ebf06",
+      "ditinjau": false,
+      "pertanyaan": [
+        "algoritma orang hilang",
+        "dua orang hilang jadi berapa taqdir?",
+        "n orang hilang dua pangkat n",
+        "langkah hitung waris orang hilang",
+        "mauquf pada orang hilang"
+      ]
+    },
+    "13b/13b-6-contoh-lahim-semua-madzhab-jumhur-sama": {
+      "sumber": "draf-claude",
+      "hash": "64b048ecf5fd",
+      "ditinjau": false,
+      "pertanyaan": [
+        "contoh ibu dan saudara sebapak yang hilang",
+        "contoh kasus orang hilang",
+        "contoh Lahim orang hilang",
+        "jami'ah 12 orang hilang",
+        "contoh mafqud dengan ayah dan saudara kandung"
+      ]
+    },
+    "13c/13c-1-definisi-dan-jihah": {
+      "sumber": "draf-claude",
+      "hash": "da0f8977a416",
+      "ditinjau": false,
+      "pertanyaan": [
+        "apa itu khuntsa?",
+        "khuntsa mungkin di jihah mana saja?",
+        "khuntsa bisa jadi ayah atau ibu?",
+        "orang berkelamin ganda mewarisi",
+        "pembagian khuntsa menurut Lahim"
+      ]
+    },
+    "13c/13c-2-empat-pola-warisan-khuntsa": {
+      "sumber": "draf-claude",
+      "hash": "7957bafb1305",
+      "ditinjau": false,
+      "pertanyaan": [
+        "empat pola warisan khuntsa",
+        "khuntsa dapat sama kalau laki-laki atau perempuan",
+        "khuntsa dan ahli waris lain diberi berapa?",
+        "khuntsa mewarisi sebagai laki-laki saja",
+        "khilaf khuntsa musykil"
+      ]
+    },
+    "13c/13c-3-algoritma-kh": {
+      "sumber": "draf-claude",
+      "hash": "ce38461bfe21",
+      "ditinjau": false,
+      "pertanyaan": [
+        "algoritma khuntsa",
+        "dua khuntsa jadi berapa taqdir?",
+        "mauquf pada khuntsa",
+        "aqall khuntsa",
+        "langkah hitung waris khuntsa"
+      ]
+    },
+    "13c/13c-4-contoh-lahim-hlm-158-164": {
+      "sumber": "draf-claude",
+      "hash": "4403681c2d13",
+      "ditinjau": false,
+      "pertanyaan": [
+        "contoh ayah, dua anak perempuan, dan cucu khuntsa",
+        "contoh suami, saudari kandung, dan khuntsa",
+        "contoh kasus khuntsa",
+        "contoh Lahim khuntsa",
+        "tabel contoh khuntsa"
+      ]
+    },
+    "13d/13d-1-definisi": {
+      "sumber": "draf-claude",
+      "hash": "1aadd13ff8d5",
+      "ditinjau": false,
+      "pertanyaan": [
+        "apa itu gharqa?",
+        "orang meninggal bersama waktunya tidak jelas",
+        "tenggelam bersama, saling mewarisi?",
+        "istibham waqt al-maut",
+        "wabah dan kecelakaan, beberapa orang meninggal"
+      ]
+    },
+    "13d/13d-2-lima-keadaan": {
+      "sumber": "draf-claude",
+      "hash": "b94558e5450c",
+      "ditinjau": false,
+      "pertanyaan": [
+        "lima keadaan wafat bersama",
+        "meninggal serentak saling mewarisi?",
+        "diketahui yang terakhir wafat",
+        "lupa siapa yang terakhir",
+        "tidak tahu siapa yang lebih dulu wafat"
+      ]
+    },
+    "14/14-1-definisi": {
+      "sumber": "draf-claude",
+      "hash": "200464df6a8d",
+      "ditinjau": false,
+      "pertanyaan": [
+        "apa itu dzawil arham?",
+        "kerabat tanpa fardh dan bukan ashabah",
+        "definisi dzawil arham",
+        "kerabat yang bukan ahli waris utama",
+        "pengertian kerabat rahim"
+      ]
+    },
+    "14/14-10-aul-dalam-bab-dzawil-arham": {
+      "sumber": "draf-claude",
+      "hash": "2b90a9255cf6",
+      "ditinjau": false,
+      "pertanyaan": [
+        "'aul dalam dzawil arham",
+        "ashl maksimal dzawil arham",
+        "kenapa tidak ada ashl 12 pada dzawil arham?",
+        "'aul sampai tujuh pada dzawil arham",
+        "invarian aul dzawil arham"
+      ]
+    },
+    "14/14-2-siapa-saja": {
+      "sumber": "draf-claude",
+      "hash": "db3b6414c1a5",
+      "ditinjau": false,
+      "pertanyaan": [
+        "siapa saja dzawil arham?",
+        "kakek fasid itu siapa?",
+        "bibi dan paman dari ibu termasuk dzawil arham?",
+        "anak dari anak perempuan termasuk dzawil arham?",
+        "keponakan dari saudari termasuk dzawil arham?"
+      ]
+    },
+    "14/14-3-apakah-mereka-mewarisi": {
+      "sumber": "draf-claude",
+      "hash": "5f2073c52c0c",
+      "ditinjau": false,
+      "pertanyaan": [
+        "apakah dzawil arham mewarisi?",
+        "pendapat Syafi'i tentang dzawil arham",
+        "baitul mal tidak tegak maka dzawil arham?",
+        "dzawil arham mewarisi menurut Hanafi dan Hanbali",
+        "harta ke baitul mal atau ke kerabat jauh?"
+      ]
+    },
+    "14/14-4-metode-pewarisan": {
+      "sumber": "draf-claude",
+      "hash": "f8690517be9d",
+      "ditinjau": false,
+      "pertanyaan": [
+        "metode pewarisan dzawil arham",
+        "apa itu ahl at-tanzil?",
+        "metode qarabah dan metode rahim",
+        "Syafi'i hanya mengenal satu metode",
+        "cara membagi untuk kerabat jauh"
+      ]
+    },
+    "14/14-5-langkah-tanzil-default": {
+      "sumber": "draf-claude",
+      "hash": "2a2ba7323db1",
+      "ditinjau": false,
+      "pertanyaan": [
+        "langkah tanzil dzawil arham",
+        "khalah didudukkan sebagai ibu",
+        "bibi dari ayah didudukkan sebagai ayah",
+        "naikkan dzawil arham sampai ahli waris perantara",
+        "siapa lebih dulu sampai ke ahli waris?"
+      ]
+    },
+    "14/14-6-contoh": {
+      "sumber": "draf-claude",
+      "hash": "12a6c18dfed2",
+      "ditinjau": false,
+      "pertanyaan": [
+        "contoh tanzil",
+        "contoh khalah dan 'ammah",
+        "anak perempuan saudara kandung dalam tanzil",
+        "hasil tanzil kasus anak saudari",
+        "contoh pembagian dzawil arham"
+      ]
+    },
+    "14/14-7-cakupan-sabq-dan-hajb-antar-dzawil-arham-bagian-1": {
+      "sumber": "draf-claude",
+      "hash": "8f97a8181c0e",
+      "ditinjau": false,
+      "pertanyaan": [
+        "cakupan sabq antar dzawil arham",
+        "siapa lebih dulu menghalangi siapa antar kerabat jauh",
+        "kaidah sabq ilal warits",
+        "apa itu shinf dan jihah dzawil arham?",
+        "keputusan sabq global"
+      ]
+    },
+    "14/14-7-cakupan-sabq-dan-hajb-antar-dzawil-arham-bagian-2": {
+      "sumber": "draf-claude",
+      "hash": "d13c4276beaa",
+      "ditinjau": false,
+      "pertanyaan": [
+        "anak perempuan dari anak perempuan dan anak perempuan bibi",
+        "contoh sabq antar dzawil arham",
+        "kasus anak bibi dan anak anak perempuan",
+        "Nihayat al-Mathlab dzawil arham",
+        "tabel kasus sabq dzawil arham"
+      ]
+    },
+    "14/14-8-satu-orang-lewat-dua-jalur": {
+      "sumber": "draf-claude",
+      "hash": "e32eddb03c71",
+      "ditinjau": false,
+      "pertanyaan": [
+        "satu orang lewat dua jalur",
+        "orang yang punya dua hubungan nasab",
+        "dua jalur saling menghalangi",
+        "anak laki-laki dari anak laki-laki saudari",
+        "mewarisi dengan dua jalur sekaligus"
+      ]
+    },
+    "14/14-9-bersama-salah-satu-pasangan": {
+      "sumber": "draf-claude",
+      "hash": "f517de5a6269",
+      "ditinjau": false,
+      "pertanyaan": [
+        "dzawil arham bersama suami atau istri",
+        "pasangan mengambil bagian penuh",
+        "suami tidak turun jadi seperempat karena dzawil arham",
+        "istri bersama dzawil arham",
+        "bagian pasangan dari makhrajnya sendiri"
+      ]
+    },
+    "19/19-1-prinsip": {
+      "sumber": "draf-claude",
+      "hash": "4c259dc160a5",
+      "ditinjau": false,
+      "pertanyaan": [
+        "harta suami istri tercampur?",
+        "harta istri milik istri sendiri",
+        "hak istri atas harta suami",
+        "mahar dan nafkah istri",
+        "akad nikah menyatukan harta?"
+      ]
+    },
+    "19/19-2-kerja-sama-usaha-syirkah-per-madzhab-r19-1-r19-4-syf": {
+      "sumber": "draf-claude",
+      "hash": "eade53bc2e9b",
+      "ditinjau": false,
+      "pertanyaan": [
+        "apa itu syirkah?",
+        "syirkah 'inan sah?",
+        "syirkah abdan batal?",
+        "kerja sama usaha suami istri",
+        "syirkah menurut madzhab"
+      ]
+    },
+    "19/19-3-kadd-wa-si-ayah-dan-hak-istri-atas-hasil-kerja": {
+      "sumber": "draf-claude",
+      "hash": "d5ebc869ffdd",
+      "ditinjau": false,
+      "pertanyaan": [
+        "hak istri atas hasil kerja",
+        "apa itu kadd wa si'ayah?",
+        "istri membantu usaha suami dapat bagian?",
+        "pengeluaran non usaha seperti tanah dan mobil",
+        "sengketa harta istri"
+      ]
+    },
+    "19/19-4-implikasi": {
+      "sumber": "draf-claude",
+      "hash": "339d606d4472",
+      "ditinjau": false,
+      "pertanyaan": [
+        "harta gono-gini dalam waris",
+        "bagian pasangan atas harta campuran dipisah dulu",
+        "beda dengan KHI soal harta bersama",
+        "otomatis dibagi dua?",
+        "hitungan faraidh memakai harta pewaris"
+      ]
+    }
+  }
+}

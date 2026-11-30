@@ -3,14 +3,17 @@
 import { createClient } from '@supabase/supabase-js';
 import type { PotonganKb } from './potong';
 
+/** Potongan + kolom pencarian turunan (akar kata, pertanyaan contoh dipisah baris); bukan bagian isi KB. */
+export type PotonganSiapIsi = PotonganKb & { akar: string; pertanyaan_contoh: string };
+
 const UKURAN_BATCH = 100;
 
-export const idKedaluwarsa = (ada: readonly string[], baru: readonly PotonganKb[]): string[] => {
+export const idKedaluwarsa = (ada: readonly string[], baru: readonly Pick<PotonganKb, 'id'>[]): string[] => {
   const dipakai = new Set(baru.map(p => p.id));
   return ada.filter(id => !dipakai.has(id));
 };
 
-export async function isiKbPotongan(url: string, kunciServis: string, potongan: readonly PotonganKb[]): Promise<{ diisi: number; dihapus: number }> {
+export async function isiKbPotongan(url: string, kunciServis: string, potongan: readonly PotonganSiapIsi[]): Promise<{ diisi: number; dihapus: number }> {
   const klien = createClient(url, kunciServis, { auth: { persistSession: false } });
   for (let i = 0; i < potongan.length; i += UKURAN_BATCH) {
     const { error } = await klien.from('kb_potongan').upsert(potongan.slice(i, i + UKURAN_BATCH));

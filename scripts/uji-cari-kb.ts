@@ -3,10 +3,7 @@
 // Pertanyaan alami harus menemukan potongan bab yang relevan; potongan overlay tidak boleh keluar untuk kartu [SYF].
 // Basis lokal harus belum berisi kb_potongan lain (setelah `pnpm db:reset` kosong); bila sudah terisi, hasil bisa bercampur.
 import assert from 'node:assert/strict';
-import { execFileSync } from 'node:child_process';
-import { mkdtempSync, readFileSync } from 'node:fs';
-import { tmpdir } from 'node:os';
-import { join } from 'node:path';
+import { bacaKbSebagaiJson, jalankanSql, sqlCariKb, sqlMuatKb } from './amin-kb/basis-lokal';
 import { perluasPertanyaan } from '../supabase/functions/amin/logika.ts';
 
 const BATAS = 6;
@@ -21,26 +18,16 @@ const KASUS: [string, RegExp][] = [
 ];
 const PERTANYAAN_OVERLAY = 'Apa pendapat Hanbali tentang nenek?';
 
-const env = Object.fromEntries(execFileSync('supabase', ['status', '-o', 'env'], { encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] })
-  .trim().split('\n').map(baris => { const [k, ...v] = baris.split('='); return [k, v.join('=').replace(/^"|"$/g, '')]; }));
-const berkas = join(mkdtempSync(join(tmpdir(), 'kb-')), 'kb.json');
-execFileSync('pnpm', ['amin:kb', '--keluar', berkas], { stdio: 'ignore' });
-const json = readFileSync(berkas, 'utf8');
-assert.ok(!json.includes('$kb$'), 'penanda kutip dolar muncul di KB');
+const json = bacaKbSebagaiJson();
 
 // Kueri yang dikirim ke RPC = hasil perluasPertanyaan (sinonim glosarium) seperti di alur.ts; label hasil memakai pertanyaan asli.
-const literal = (teks: string) => `'${teks.replace(/'/g, "''")}'`;
-const tanya = (q: string, madzhab: string) => `select ${literal(q)} || '|${madzhab}|' || coalesce(string_agg(id || '~' || madzhab, ',' order by peringkat desc, id), '') from cari_kb(${literal(perluasPertanyaan(q))}, ${BATAS}, '${madzhab}');`;
-const sql = `begin;
-insert into kb_potongan (id, bab, judul, isi, refs, madzhab)
-  select id, bab, judul, isi, array(select jsonb_array_elements_text(refs)), madzhab
-  from jsonb_to_recordset($kb$${json}$kb$::jsonb) as x(id text, bab text, judul text, isi text, refs jsonb, madzhab text)
-  on conflict (id) do update set isi = excluded.isi, madzhab = excluded.madzhab, judul = excluded.judul, refs = excluded.refs;
+const tanya = (q: string, madzhab: string) => sqlCariKb(q, perluasPertanyaan(q), BATAS, madzhab);
+const sql = `${sqlMuatKb(json)}
 ${KASUS.map(([q]) => tanya(q, 'SYF')).join('\n')}
 ${tanya(PERTANYAAN_OVERLAY, 'SYF')}
 ${tanya(PERTANYAAN_OVERLAY, 'HNB')}
 rollback;`;
-const keluaran = execFileSync('psql', [env.DB_URL, '-v', 'ON_ERROR_STOP=1', '-qtA'], { input: sql, encoding: 'utf8', maxBuffer: 64 * 1024 * 1024 }).trim().split('\n');
+const keluaran = jalankanSql(sql);
 const hasil = new Map<string, string[][]>(keluaran.filter(b => b.includes('|')).map(b => { const [q = '', m = '', daftar = ''] = b.split('|'); return [`${q}|${m}`, daftar ? daftar.split(',').map(d => d.split('~')) : []]; }));
 
 for (const [q, pola] of KASUS) {

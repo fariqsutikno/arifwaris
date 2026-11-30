@@ -1,0 +1,72 @@
+// `pnpm amin:ukur-kb [--rinci] [--tanpa-perluasan] [--cadangan] [--json <berkas>]`: mengukur akurasi `cari_kb` pada KB NYATA di basis LOKAL
+// (perlu `pnpm db:mulai`). Memuat semua potongan dalam satu transaksi yang di-rollback, menjalankan tiap pertanyaan di pertanyaan.ts lewat RPC
+// asli (dengan perluasPertanyaan seperti di alur.ts), lalu melaporkan recall@5 dan MRR: total dan per jenis. --rinci mencetak butir yang luput;
+// --tanpa-perluasan mengirim pertanyaan apa adanya (tanpa sinonim dan akar kata) untuk memisahkan sumbangan perluasan dari peringkat;
+// --cadangan menjalankan juga tingkat C untuk soal yang pencariannya lemah: butuh secret AMIN_PENYEDIA (shell atau scripts/.env, diisi pemilik),
+// memanggil penyedia sungguhan (satu panggilan murah per soal terpicu) lalu melaporkan angka SESUDAH cadangan.
+import { writeFileSync } from 'node:fs';
+import { bacaKataKunci, bacaPenyedia, gabungHasilCadangan, KB_POTONGAN_MIN, KB_SKOR_RENDAH, pencarianLemah, perluasPertanyaan, SUHU_KATA_KUNCI, susunPesanKataKunci, SUMBER_POTONGAN_MAKS } from '../../supabase/functions/amin/logika.ts';
+import { panggilPenyedia } from '../../supabase/functions/amin/penyedia.ts';
+import { bacaKbSebagaiJson, jalankanSql, sqlCariKb, sqlMuatKb } from '../amin-kb/basis-lokal';
+import { SOAL_UKUR, type SoalUkur } from './pertanyaan';
+import { BATAS_PERINGKAT, harapanTakBertemu, peringkatPertama, ringkas, ukurCadangan, type HasilSoal, type PotonganHasil, type Ringkasan } from './ukur';
+
+const argumen = process.argv.slice(2);
+const kueri = argumen.includes('--tanpa-perluasan') ? (q: string) => q : perluasPertanyaan;
+const json = bacaKbSebagaiJson();
+const kb: PotonganHasil[] = (JSON.parse(json) as PotonganHasil[]).map(({ id, madzhab }) => ({ id, madzhab }));
+const takBertemu = harapanTakBertemu(SOAL_UKUR, kb);
+if (takBertemu.length) throw new Error(`harapan tak cocok ke potongan KB mana pun:\n${takBertemu.join('\n')}`);
+
+/** Satu transaksi (di-rollback) yang menjalankan semua kueri; hasil berurut seperti cari_kb, dengan skor. */
+function cari(daftar: readonly { id: string; teks: string; madzhab: string }[]): Map<string, PotonganHasil[]> {
+  const sql = `${sqlMuatKb(json)}\n${daftar.map(d => sqlCariKb(d.id, d.teks, BATAS_PERINGKAT, d.madzhab)).join('\n')}\nrollback;`;
+  return new Map(jalankanSql(sql).filter(b => b.includes('|')).map(b => {
+    const [id = '', , baris = ''] = b.split('|');
+    return [id, baris ? baris.split(',').map(d => { const [potongan = '', madzhab = '', skor = ''] = d.split('~'); return { id: potongan, madzhab, skor: Number(skor) }; }) : []] as const;
+  }));
+}
+const madzhabSoal = (s: SoalUkur) => s.madzhab ?? 'SYF';
+
+const awal = cari(SOAL_UKUR.map(s => ({ id: s.id, teks: kueri(s.pertanyaan), madzhab: madzhabSoal(s) })));
+const hasil: HasilSoal[] = SOAL_UKUR.map(soal => ({ soal, urutan: awal.get(soal.id) ?? [] }));
+
+const persen = (x: number) => `${(x * 100).toFixed(1)}%`;
+const baris = (nama: string, u: { n: number; recall5: number; mrr: number }) => `${nama.padEnd(10)} n=${String(u.n).padStart(3)}  recall@5 ${persen(u.recall5).padStart(6)}  MRR ${u.mrr.toFixed(3)}`;
+function cetak(judul: string, r: Ringkasan) {
+  console.log(`${judul}\n${baris('SEMUA', r.semua)}`);
+  for (const [jenis, u] of Object.entries(r.perJenis)) console.log(baris(jenis, u));
+  console.log(`tanpa harapan (jawaban tak ada di KB): ${r.tanpaKb.n} soal, ${r.tanpaKb.kosong} tanpa hasil, rata-rata ${r.tanpaKb.rataHasil.toFixed(1)} potongan/soal`);
+}
+
+console.log(`${SOAL_UKUR.length} pertanyaan, ${kb.length} potongan KB`);
+cetak('— pencarian (tingkat A+B)', ringkas(hasil));
+const c = ukurCadangan(hasil, pencarianLemah);
+console.log(`cadangan kata kunci (skor < ${KB_SKOR_RENDAH} atau < ${KB_POTONGAN_MIN} potongan): terpicu ${c.berharapan.terpicu}/${c.berharapan.n} soal berharapan (${c.berharapan.luputTerpicu} dari ${c.berharapan.luput} yang luput dari lima teratas), ${c.tanpaKb.terpicu}/${c.tanpaKb.n} soal tanpa jawaban di KB`);
+
+let akhir = hasil;
+if (argumen.includes('--cadangan')) {
+  await import('../env');   // memuat scripts/.env hanya untuk mode ini
+  const penyedia = bacaPenyedia(process.env.AMIN_PENYEDIA);
+  if (!penyedia.ok) { console.error(`${penyedia.galat}\n--cadangan butuh secret AMIN_PENYEDIA (bentuk: supabase/functions/amin/.env.example).`); process.exit(1); }
+  const terpicu = hasil.filter(h => pencarianLemah({ jumlah: h.urutan.length, skorTertinggi: h.urutan[0]?.skor ?? 0 }));
+  const kataKunci = new Map<string, string[]>();
+  for (const { soal } of terpicu) {
+    const ai = await panggilPenyedia(penyedia.penyedia, susunPesanKataKunci(soal.pertanyaan), SUHU_KATA_KUNCI);
+    const kata = ai.ok ? bacaKataKunci(ai.teks) : null;
+    if (kata) kataKunci.set(soal.id, kata);
+  }
+  const ulang = cari(terpicu.flatMap(({ soal }) => kataKunci.has(soal.id) ? [{ id: soal.id, teks: perluasPertanyaan(kataKunci.get(soal.id)!.join(' ')), madzhab: madzhabSoal(soal) }] : []));
+  akhir = hasil.map(h => ulang.has(h.soal.id) ? { soal: h.soal, urutan: gabungHasilCadangan(ulang.get(h.soal.id)!, h.urutan, SUMBER_POTONGAN_MAKS) } : h);
+  console.log(`\nkata kunci diterima untuk ${kataKunci.size} dari ${terpicu.length} soal terpicu`);
+  cetak('— SESUDAH cadangan kata kunci (tingkat C, penyedia sungguhan)', ringkas(akhir));
+}
+
+if (argumen.includes('--rinci')) {
+  console.log('\nButir yang luput dari lima teratas:');
+  for (const h of akhir.filter(x => x.soal.harapan.length && !((peringkatPertama(x) ?? 99) <= 5))) {
+    console.log(`- ${h.soal.id} (peringkat ${peringkatPertama(h) ?? '>10'}): ${h.soal.pertanyaan}\n    harapan ${h.soal.harapan.join(', ')}\n    dapat   ${h.urutan.slice(0, 5).map(p => p.id).join(', ') || '(kosong)'}`);
+  }
+}
+const tujuan = argumen[argumen.indexOf('--json') + 1];
+if (argumen.includes('--json') && tujuan) writeFileSync(tujuan, JSON.stringify({ ringkasan: ringkas(akhir), hasil: akhir.map(h => ({ id: h.soal.id, peringkat: peringkatPertama(h), urutan: h.urutan.map(p => ({ id: p.id, skor: p.skor })) })) }, null, 2) + '\n');

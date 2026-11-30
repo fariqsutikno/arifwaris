@@ -21,12 +21,13 @@ where peran = 'amin' and isi ->> 'jenis' = 'jawaban' and pada >= now() - interva
 select
   (pada at time zone 'Asia/Jakarta')::date                          as hari,
   count(distinct user_id)                                            as pengguna,
-  count(*)                                                           as permintaan,
+  count(*) filter (where fitur <> 'amin_kata_kunci')                 as permintaan,
   count(*) filter (where token_masuk is null)                        as kalimat_tetap,
-  count(*) filter (where token_masuk is not null and not berhasil)   as gagal_ke_penyedia,
-  count(*) filter (where fitur = 'amin_contoh')                      as panggilan_contoh
+  count(*) filter (where fitur <> 'amin_kata_kunci' and token_masuk is not null and not berhasil) as gagal_ke_penyedia,
+  count(*) filter (where fitur = 'amin_contoh')                      as panggilan_contoh,
+  count(*) filter (where fitur = 'amin_kata_kunci')                  as panggilan_kata_kunci
 from pemakaian_ai
-where fitur in ('amin', 'amin_contoh') and pada >= now() - interval '14 days'
+where fitur in ('amin', 'amin_contoh', 'amin_kata_kunci') and pada >= now() - interval '14 days'
 group by 1
 order by 1;
 

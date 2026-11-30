@@ -167,3 +167,41 @@ describe('review F3: contoh dan tujuan', () => {
     expect(mesin.hitungContoh({ pewaris: 'laki-laki', ahliWaris: [{ kunci: 'ANAK_LK', jumlah: 1 }] }, 'SYF').ok).toBe(true);
   });
 });
+
+describe('cadangan kata kunci AI saat pencarian KB lemah [tingkat C]', () => {
+  const umum = { halaman: 'umum', judul: 'Beranda', rute: 'beranda' };
+  const kataKunci = JSON.stringify({ kata_kunci: ['hajb', 'terhalang', 'anak laki-laki'] });
+  const jawabanHajb = ok('Hajb adalah terhalangnya ahli waris ⟦0⟧.');
+  const tanyaUmum = (opsi: OpsiPalsu, minta: Record<string, unknown> = {}) => tanya(opsi, { kartu: umum, pertanyaan: 'Kenapa istri dapat seperempat?', ...minta });
+
+  test('pencarian lemah: satu panggilan kata kunci dulu, dicatat tersendiri, TIDAK ditagih dan tak menambah hitungan permintaan', async () => {
+    const { hasil, catatan } = tanyaUmum({ keluaran: [kataKunci, ok('Hajb adalah terhalangnya ahli waris ⟦0⟧.')], skorCari: 1 });
+    const { status, badan } = await hasil;
+    expect(status).toBe(200);
+    if (!badan.ok || badan.jenis !== 'jawaban') throw new Error('harus jawaban');
+    expect(catatan.pesanDikirim).toHaveLength(2);
+    expect(catatan.pesanDikirim[0]![1]!.content).toContain('<pertanyaan>Kenapa istri dapat seperempat?</pertanyaan>');
+    expect(catatan.pemakaian.map(p => p.fitur)).toEqual(['amin_kata_kunci', 'amin']);
+    expect(catatan.pemakaian[0]).toMatchObject({ berhasil: true, masuk: 1000, keluar: 500, gratis: false });
+    expect(badan.biaya).toBe(1);                       // sama seperti tanpa cadangan: token kata kunci tidak masuk hitungBiaya
+    expect(catatan.pakaiKoin).toEqual([{ jumlah: 1, pemakaianId: null }]);
+    expect((await buatGerbangPalsu({ keluaran: [''], pemakaianAwal: 0 }).gerbang.permintaanHariIni()).semua).toBe(0);
+  });
+  test('pencarian tak lemah, atau kartu kasus punya refs, atau ada panduan cocok: tanpa panggilan tambahan', async () => {
+    const kuat = tanyaUmum({ keluaran: [jawabanHajb] });
+    await kuat.hasil;
+    expect(kuat.catatan.pesanDikirim).toHaveLength(1);
+    const kartuRefs = { ...kartuHasil, kasus: { ...kartuHasil.kasus, refs: ['R01-2'] } };   // R01-2 ada di potongan KB (01/1-2)
+    const denganRefs = tanya({ keluaran: [jawabanHajb], skorCari: 1 }, { kartu: kartuRefs });
+    await denganRefs.hasil;
+    expect(denganRefs.catatan.pesanDikirim).toHaveLength(1);
+    const denganPanduan = tanyaUmum({ keluaran: [jawabanHajb], skorCari: 1, panduan: [{ judul: 'Menyimpan kasus', isi: 'cara menyimpan kasus', tujuan: 'materi', paramTujuan: 'hajb' }] }, { pertanyaan: 'Bagaimana cara menyimpan kasus?' });
+    await denganPanduan.hasil;
+    expect(denganPanduan.catatan.pesanDikirim).toHaveLength(1);
+  });
+  test('keluaran kata kunci rusak: pakai hasil awal, tetap dijawab, panggilan dicatat gagal', async () => {
+    const { hasil, catatan } = tanyaUmum({ keluaran: ['bukan json', ok('Hajb adalah terhalangnya ahli waris ⟦0⟧.')], skorCari: 1 });
+    expect((await hasil).status).toBe(200);
+    expect(catatan.pemakaian[0]).toMatchObject({ fitur: 'amin_kata_kunci', berhasil: false });
+  });
+});
