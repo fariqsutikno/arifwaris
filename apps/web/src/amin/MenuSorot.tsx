@@ -8,6 +8,8 @@ import { BATAS_KUTIPAN } from '@waris/data';
 
 interface Sorotan { teks: string; atas: number; kiri: number }
 const JARAK_ATAS_PX = 44;
+// Layar sentuh: menu bawaan sistem muncul di atas sorotan, jadi menu kita ditaruh di bawahnya.
+const JARAK_BAWAH_PX = 12;
 const LEBAR_MENU_PX = 220;
 const TEPI_PX = 8;
 
@@ -22,12 +24,15 @@ export function MenuSorot({ saatTanya }: { saatTanya: (kutipan: string) => void 
   if (!sorotan) return null;
   const tutup = () => { window.getSelection()?.removeAllRanges(); setSorotan(null); };
   return (
-    <div className="amin-menu-sorot" role="menu" style={{ top: sorotan.atas, left: sorotan.kiri }} onMouseDown={event => event.preventDefault()}>
-      <button type="button" role="menuitem" onClick={() => { void navigator.clipboard?.writeText(sorotan.teks); tutup(); }}><Ikon nama="salin" ukuran={16} />{t('amin.salin')}</button>
-      <button type="button" role="menuitem" className="utama" onClick={() => { saatTanya(sorotan.teks.slice(0, BATAS_KUTIPAN)); tutup(); }}><Ikon nama="tanya" ukuran={16} />{t('amin.tanya_amin')}</button>
+    <div className="amin-menu-sorot" role="toolbar" aria-label={t('amin.nama')} style={{ top: sorotan.atas, left: sorotan.kiri }}>
+      <button type="button" onPointerDown={aksi(() => { void navigator.clipboard?.writeText(sorotan.teks); tutup(); })}><Ikon nama="salin" ukuran={16} />{t('amin.salin')}</button>
+      <button type="button" className="utama" onPointerDown={aksi(() => { saatTanya(sorotan.teks.slice(0, BATAS_KUTIPAN)); tutup(); })}><Ikon nama="tanya" ukuran={16} />{t('amin.tanya_amin')}</button>
     </div>
   );
 }
+
+/** Di layar sentuh `click` datang setelah sorotan hilang; `pointerdown` + preventDefault menjalankan aksi selagi teks masih terpilih. */
+const aksi = (jalankan: () => void) => (event: React.PointerEvent) => { event.preventDefault(); jalankan(); };
 
 function bacaSorotan(): Sorotan | null {
   const pilihan = window.getSelection();
@@ -38,5 +43,6 @@ function bacaSorotan(): Sorotan | null {
   if (!simpul || simpul.closest('.amin-panel, .amin-menu-sorot, input, textarea, [contenteditable="true"]')) return null;
   const kotak = pilihan.getRangeAt(0).getBoundingClientRect();
   const kiri = Math.min(Math.max(TEPI_PX, kotak.left + kotak.width / 2 - LEBAR_MENU_PX / 2), window.innerWidth - LEBAR_MENU_PX - TEPI_PX);
-  return { teks, atas: Math.max(TEPI_PX, kotak.top - JARAK_ATAS_PX), kiri };
+  const sentuh = window.matchMedia?.('(pointer: coarse)').matches ?? false;
+  return { teks, atas: sentuh ? kotak.bottom + JARAK_BAWAH_PX : Math.max(TEPI_PX, kotak.top - JARAK_ATAS_PX), kiri };
 }

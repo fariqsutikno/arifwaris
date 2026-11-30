@@ -29,11 +29,12 @@ export const BATAS_KUTIPAN = 500;
 export type KodeAhli = 'sengketa' | 'harta_sudah_dibagi' | 'wasiat_hibah' | 'utang' | 'luar_negeri' | 'beda_agama' | 'lainnya';
 export interface DalilAmin { klaim: string; kutipan?: string; sumber: string }
 export interface TujuanAmin { id: IdTujuan; param?: string }
-/** Contoh berangka: baris dihitung engine di server. `ahliWaris` dipakai tautan "Buka di Lab" (kasus baru milik pengguna). */
+/** Contoh berangka, bentuk yang sama dengan keluaran `mesin.hitungContoh` di server (satu baris = satu kunci ahli waris + status).
+ * `ahliWaris` dipakai tautan "Buka di Lab" (kasus baru milik pengguna). `bagian`: pecahan/teks untuk yang mewarisi; teks bebas (diabaikan klien) untuk yang terhalang. */
 export interface TabelContoh {
   madzhab: MadzhabKartu; pewaris: 'L' | 'P';
-  baris: { peran: string; jumlah: number; bagian: string | null; terhalangOleh?: string }[];
   ahliWaris: { kunci: string; jumlah: number }[];
+  baris: { kunci: string; jumlah: number; status: 'mewarisi' | 'mahjub' | 'mamnu'; bagian: string | null }[];
 }
 export type JawabanAmin = {
   jenis: 'jawaban'; idPercakapan: string; idPesan: string; jawaban: string; cakupan: 'waris' | 'aplikasi' | 'belajar';
@@ -43,7 +44,7 @@ export type JawabanAmin = {
 };
 export type BalasanAmin =
   | ({ ok: true; saldo: number } & JawabanAmin)
-  | { ok: true; jenis: 'luar_cakupan' | 'soal_latihan'; biaya: 0; saldo: number }
+  | { ok: true; jenis: 'luar_cakupan' | 'soal_latihan'; biaya: 0; saldo: number; idPercakapan?: string }
   | { ok: false; galat: 'BELUM_MASUK' | 'KOIN_HABIS' | 'TIDAK_SAH' | 'GAGAL_AI'; terisiPada?: string; saldo?: number };
 
 export interface PesanAmin {
@@ -58,7 +59,8 @@ export interface RingkasPercakapan {
 }
 export interface PercakapanAmin extends RingkasPercakapan { pesan: PesanAmin[] }
 export interface MutasiKoin { id: string; jumlah: number; jenis: 'jatah' | 'pakai' | 'koreksi'; pada: string }
-export interface SaldoKoin { saldo: number | null; mutasi: MutasiKoin[] }
+/** `jatah` = isi ulang harian; saldo yang sudah sebesar itu tidak perlu dijanjikan "terisi lagi". */
+export interface SaldoKoin { saldo: number | null; jatah: number | null; mutasi: MutasiKoin[] }
 
 export interface RepositoriAmin {
   /** Tidak melempar: kegagalan jaringan menjadi `{ ok: false, galat: 'GAGAL_AI' }`. */

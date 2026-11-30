@@ -9,16 +9,15 @@ body:has(.bar-bawah) .amin-pintu{bottom:152px}
 .amin-kepala{display:flex;align-items:center;gap:10px;padding:14px 16px;border-bottom:1.5px solid var(--outline)}
 .amin-kepala h2{font:700 16px/1.2 var(--font-sans);margin:0}
 .amin-kepala p{margin:0;font-size:12.5px;color:var(--ink-muted)}
-.amin-lencana{width:34px;height:34px;border-radius:50%;background:#0f3a38;color:#fff;display:grid;place-items:center;flex:none}
-.amin-koin{margin-inline-start:auto;display:inline-flex;gap:5px;align-items:center;font-size:13px;font-weight:600;color:var(--ink-muted);font-variant-numeric:tabular-nums}
+.amin-lencana{width:34px;height:34px;border-radius:50%;background:var(--primary);color:var(--on-primary);display:grid;place-items:center;flex:none}
+.amin-koin{display:inline-flex;gap:5px;align-items:center;font-size:13px;font-weight:600;color:var(--ink-muted);font-variant-numeric:tabular-nums}
 .amin-tutup{border:0;background:none;color:var(--ink-muted);width:36px;height:36px;display:grid;place-items:center;border-radius:50%;cursor:pointer;flex:none}
-.amin-koin + .amin-tutup{margin-inline-start:0}
-.amin-kepala > .amin-tutup:last-child:not(:nth-child(4)){margin-inline-start:auto}
+.amin-kepala > div{flex:1;min-width:0}
 .amin-konteks{font-size:12.5px;color:var(--ink-muted);padding:8px 16px;background:var(--surface);display:flex;gap:6px;align-items:center;flex-wrap:wrap}
 .amin-isi{padding:14px 16px;display:flex;flex-direction:column;gap:12px;flex:1;overflow-y:auto;overscroll-behavior:contain}
 
 .amin-tanya{align-self:flex-end;background:var(--surface);border-radius:16px 16px 4px 16px;padding:9px 13px;max-width:88%}
-.amin-tanya q{display:block;font-size:13px;color:var(--ink-muted);border-inline-start:3px solid #9cc4f2;padding-inline-start:8px;margin-bottom:6px;quotes:none}
+.amin-tanya q{display:block;font-size:13px;color:var(--ink-muted);border-inline-start:3px solid var(--outline);padding-inline-start:8px;margin-bottom:6px;quotes:none}
 .amin-jawab{max-width:96%;line-height:1.6}
 .amin-jawab p{margin:0}
 .amin-jawab p + p{margin-top:8px}
@@ -38,10 +37,10 @@ body:has(.bar-bawah) .amin-pintu{bottom:152px}
 .amin-nilai{display:flex;gap:2px}
 .amin-jempol{width:36px;height:36px;border:0;border-radius:50%;background:none;color:var(--ink-muted);display:grid;place-items:center;cursor:pointer}
 .amin-jempol:hover{background:var(--surface)}
-.amin-jempol[aria-pressed=true]{color:#1f6f5c;background:#dcefe2}
+.amin-jempol[aria-pressed=true]{color:var(--ink);background:var(--primary-soft)}
 .amin-contoh{margin-top:10px;border-radius:16px;background:var(--surface);padding:12px 14px}
 .amin-contoh-kepala{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;font-size:12.5px;color:var(--ink-muted)}
-.amin-contoh-cap{display:inline-flex;gap:5px;align-items:center;font-weight:600;color:#1f6f5c}
+.amin-contoh-cap{display:inline-flex;gap:5px;align-items:center;font-weight:600;color:var(--ink)}
 .amin-contoh table{width:100%;border-collapse:collapse;font-size:14px;margin-top:6px;font-variant-numeric:tabular-nums}
 .amin-contoh td{padding:6px 2px;border-bottom:1.5px solid var(--outline)}
 .amin-contoh tr:last-child td{border-bottom:0}
@@ -54,7 +53,7 @@ body:has(.bar-bawah) .amin-pintu{bottom:152px}
 .amin-sistem p{margin:0}
 .amin-sistem p + p{margin-top:6px}
 .amin-netral{background:var(--surface)}
-.amin-kuning{background:#fff8e6;border:1.5px solid #f1dfae;margin-top:10px}
+.amin-kuning{background:var(--aksen-soft);border:1.5px solid var(--aksen);margin-top:10px}
 .amin-saran{display:flex;flex-direction:column;align-items:flex-start;gap:2px;margin-top:6px}
 .amin-saran .amin-tautan{font-weight:500}
 .amin-sub{font-size:12.5px;color:var(--ink-muted);margin-top:6px}
@@ -62,7 +61,7 @@ body:has(.bar-bawah) .amin-pintu{bottom:152px}
 .amin-menunggu{font-size:13px;color:var(--ink-muted);margin:0}
 
 .amin-kutipan{display:flex;align-items:center;gap:6px;padding:6px 16px;border-top:1.5px solid var(--outline);font-size:13px;color:var(--ink-muted)}
-.amin-kutipan q{flex:1;quotes:none;border-inline-start:3px solid #9cc4f2;padding-inline-start:8px;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.amin-kutipan q{flex:1;quotes:none;border-inline-start:3px solid var(--outline);padding-inline-start:8px;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
 .amin-tulis{border-top:1.5px solid var(--outline);padding:12px 16px 4px;display:flex;gap:8px;align-items:flex-end}
 .amin-tulis textarea{flex:1;resize:none;border:1.5px solid var(--outline);border-radius:14px;padding:10px 12px;font:inherit;font-size:15px;min-height:44px;max-height:120px;background:var(--surface-raised);color:inherit}
 .amin-kirim{border:0;background:var(--primary);color:var(--on-primary);border-radius:999px;min-height:44px;min-width:44px;display:grid;place-items:center;cursor:pointer}
@@ -74,7 +73,7 @@ body:has(.bar-bawah) .amin-pintu{bottom:152px}
 .amin-menu-sorot .utama{background:rgba(255,255,255,.14)}
 
 .amin-pc-aksi{margin:0}
-.amin-bahaya{color:#9a3a22}
+.amin-bahaya{color:var(--danger)}
 .amin-pc-tanggal{font:700 12.5px var(--font-sans);text-transform:uppercase;letter-spacing:.05em;color:var(--ink-muted);margin:16px 0 0}
 .amin-pc-daftar{list-style:none;margin:6px 0 0;padding:0}
 .amin-pc-daftar li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;padding:12px 4px;border-bottom:1.5px solid var(--outline)}

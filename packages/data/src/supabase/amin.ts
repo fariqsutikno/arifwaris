@@ -22,9 +22,10 @@ export function buatAminSupabase(klien: SupabaseClient): RepositoriAmin {
     },
     async bacaDaftarPercakapanAmin() {
       const baris = await hasil(klien.from('percakapan_amin')
-        .select('id, halaman, judul_halaman, dibuat_pada, diperbarui_pada, pesan_amin(peran, isi)')
-        .order('diperbarui_pada', { ascending: false }).limit(BATAS_DAFTAR_PERCAKAPAN)) as any[];
-      return baris.map(isi => keRingkas(isi, isi.pesan_amin ?? []));
+        // Hanya kolom yang dipakai ringkasan (pertanyaan, ada-tidaknya contoh), bukan seluruh isi jawaban.
+        .select('id, halaman, judul_halaman, dibuat_pada, diperbarui_pada, pesan_amin(peran, pertanyaan:isi->>pertanyaan, contoh:isi->contoh)')
+        .order('diperbarui_pada', { ascending: false }).order('pada', { referencedTable: 'pesan_amin' }).limit(BATAS_DAFTAR_PERCAKAPAN)) as any[];
+      return baris.map(isi => keRingkas(isi, (isi.pesan_amin ?? []).map((p: any) => ({ peran: p.peran, isi: { pertanyaan: p.pertanyaan, contoh: p.contoh } }))));
     },
     async bacaPercakapanAmin(id) {
       const baris = await hasil(klien.from('percakapan_amin')
@@ -42,9 +43,11 @@ export function buatAminSupabase(klien: SupabaseClient): RepositoriAmin {
       await hasil(klien.rpc('nilai_pesan_amin', { p_pesan: idPesan, p_nilai: nilai }));
     },
     async bacaSaldoKoin() {
-      const saldo = await hasil(klien.from('saldo_koin').select('saldo').maybeSingle()) as { saldo: number } | null;
+      // saldo_saya() mengisi jatah harian lebih dulu, jadi saldo tidak basi sebelum pertanyaan pertama hari itu.
+      const saldo = await hasil(klien.rpc('saldo_saya')) as number | null;
+      const jatah = await hasil(klien.rpc('jatah_harian')) as number | null;
       const mutasi = await hasil(klien.from('mutasi_koin').select('id, jumlah, jenis, pada').order('pada', { ascending: false }).limit(BATAS_MUTASI)) as any[];
-      return { saldo: saldo?.saldo ?? null, mutasi: mutasi.map(m => ({ id: String(m.id), jumlah: m.jumlah, jenis: m.jenis, pada: m.pada })) };
+      return { saldo, jatah, mutasi: mutasi.map(m => ({ id: String(m.id), jumlah: m.jumlah, jenis: m.jenis, pada: m.pada })) };
     },
   };
 }

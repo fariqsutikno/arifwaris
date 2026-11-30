@@ -38,10 +38,19 @@ interface Props {
   saatSelesaiIsi?: ((jalur: string) => void) | undefined;
 }
 
+const PARAM_PER_TUJUAN: Record<string, keyof OpsiRuntime> = { materi: 'paramMateri', glosarium: 'istilah', rujukan: 'refs', faq: 'paramFaq', 'tanya-jawab': 'paramTanyaJawab' };
+/** Opsi untuk bidang "Yang dituju" menurut tujuan terpilih; undefined = tujuan itu tidak menunjuk entri. */
+function opsiParamTujuan(tujuan: unknown, opsi: OpsiRuntime): Opsi[] | undefined {
+  const sumber = typeof tujuan === 'string' ? PARAM_PER_TUJUAN[tujuan] : undefined;
+  return sumber ? opsi[sumber] ?? [] : undefined;
+}
+
 export type PotonganForm = 'utama' | 'samping' | 'arab';
 
 export function FormKonten({ jenis, form, saatUbah, bacaSaja, galatBidang, opsi, bagian: potongan, identitasTerkunci = false, saatBukaKunci, saatSelesaiIsi }: Props) {
-  const ubah = (jalur: string, nilai: NilaiBidang) => saatUbah({ ...form, nilai: { ...form.nilai, [jalur]: nilai } });
+  // Ganti tujuan = "yang dituju" lama tidak berlaku lagi (daftarnya berbeda, atau bidangnya hilang).
+  const ubah = (jalur: string, nilai: NilaiBidang) =>
+    saatUbah({ ...form, nilai: { ...form.nilai, [jalur]: nilai, ...(jalur === 'tujuan' && jenis === 'panduan_fitur' ? { paramTujuan: '' } : {}) } });
   // Slug hanya untuk pesan galat bacaBlok; istilah untuk sisipan di editor blok.
   const konteks: KonteksEditor = { slug: String(form.nilai.slug || form.nilai.id || form.nilai.kode || jenis), istilah: opsi.istilah ?? [], jenis };
   // Soal kuis dengan penjelasan per pilihan: "Kenapa jawaban ini benar" ditulis di bawah pilihan yang benar (kotak yang
@@ -51,10 +60,13 @@ export function FormKonten({ jenis, form, saatUbah, bacaSaja, galatBidang, opsi,
     if (pembahasanDiPilihan && bidang.jalur === 'pembahasan') return null;
     const terkunci = !!bidang.identitas && identitasTerkunci;
     const otomatis = bidang.identitas?.dari ? identitasOtomatis(jenis, form) : '';
+    // "Yang dituju" hanya ada untuk tujuan yang menunjuk satu entri; daftarnya mengikuti tujuan yang dipilih.
+    const opsiParam = bidang.sumberOpsi === 'paramTujuan' ? opsiParamTujuan(form.nilai.tujuan, opsi) : undefined;
+    if (bidang.sumberOpsi === 'paramTujuan' && !opsiParam) return null;
     const padanan = potongan === 'arab' ? form.nilai[bidang.jalur.replace(/^ar\./, '')] : undefined;
     return (
       <BidangForm key={bidang.jalur} bidang={bidang} nilai={form.nilai[bidang.jalur]} saatUbah={nilai => ubah(bidang.jalur, nilai)}
-        bacaSaja={bacaSaja || terkunci} galat={galatBidang[bidang.jalur]} opsi={bidang.sumberOpsi ? opsi[bidang.sumberOpsi] : undefined}
+        bacaSaja={bacaSaja || terkunci} galat={galatBidang[bidang.jalur]} opsi={opsiParam ?? (bidang.sumberOpsi ? opsi[bidang.sumberOpsi] : undefined)}
         placeholder={otomatis ? `Otomatis: ${otomatis}` : undefined} padananId={typeof padanan === 'string' ? padanan : undefined}
         kunci={terkunci ? { saatBuka: bacaSaja ? undefined : saatBukaKunci } : undefined} konteks={konteks}
         saatSelesai={() => saatSelesaiIsi?.(bidang.jalur)}

@@ -41,6 +41,8 @@ export function PanelAmin(props: Props) {
   const kolom = useRef<HTMLTextAreaElement>(null);
   const terakhirJawab = [...pesan].reverse().find(isi => isi.jenis === 'jawab')?.kunci;
   useEffect(() => { akhir.current?.scrollIntoView?.({ block: 'end' }); }, [pesan.length, menunggu]);
+  // Fokus ke kolom tulis saat panel terpasang (pembaca layar dan pengguna keyboard langsung bisa mengetik) dan saat ada kutipan baru.
+  useEffect(() => { kolom.current?.focus(); }, []);
   useEffect(() => { if (kutipan) kolom.current?.focus(); }, [kutipan]);
   useEffect(() => {
     const tutupDenganEsc = (event: KeyboardEvent) => { if (event.key === 'Escape') props.saatTutup(); };
@@ -52,6 +54,7 @@ export function PanelAmin(props: Props) {
   const kirimTulisan = () => {
     const isi = tulisan.trim() || (kutipan ? t('amin.pertanyaan_bawaan') : '');
     if (isi && !menunggu && !perluMasuk) kirim(isi);
+    else kolom.current?.focus();
   };
 
   return (
@@ -68,10 +71,10 @@ export function PanelAmin(props: Props) {
           : konteks.jenis === 'halaman' ? t('amin.melihat_halaman', { judul: konteks.judul }) : t('amin.hanya_tahu_halaman', { judul: konteks.judul })}</span>
         {konteks.jenis === 'terbatas' && !perluMasuk && <button type="button" className="amin-tautan amin-redup" onClick={props.saatIzinKonteks}>{t('amin.izinkan')}</button>}
       </div>
-      <div className="amin-isi" role="log" aria-live="polite">
+      <div className="amin-isi" role="log">
         {perluMasuk ? <PerluMasuk saatMasuk={props.saatMasuk} /> : pesan.length === 0 && <Kosong saatSaran={kirim} />}
         {!perluMasuk && pesan.map(isi => <Butir key={isi.kunci} butir={isi} terakhir={isi.kunci === terakhirJawab} {...props} />)}
-        {menunggu && <p className="amin-menunggu" role="status">{t('amin.menunggu')}</p>}
+        {menunggu && <p className="amin-menunggu">{t('amin.menunggu')}</p>}
         <div ref={akhir} />
       </div>
       {kutipan && (
@@ -82,7 +85,7 @@ export function PanelAmin(props: Props) {
         <textarea ref={kolom} rows={1} value={tulisan} maxLength={BATAS_PERTANYAAN} disabled={perluMasuk} aria-label={t('amin.pertanyaan_label')}
           placeholder={kutipan ? t('amin.pertanyaan_bawaan') : props.placeholder} onChange={event => setTulisan(event.target.value)}
           onKeyDown={event => { if (event.key === 'Enter' && !event.shiftKey) { event.preventDefault(); kirimTulisan(); } }} />
-        <button type="submit" className="amin-kirim" aria-label={t('amin.kirim')} disabled={menunggu || perluMasuk || (!tulisan.trim() && !kutipan)}><Ikon nama="kirim" ukuran={18} /></button>
+        <button type="submit" className="amin-kirim" aria-label={t('amin.kirim')} aria-disabled={menunggu || perluMasuk || undefined}><Ikon nama="kirim" ukuran={18} /></button>
       </form>
       <a className="amin-tautan amin-redup amin-percakapan" href={tautanAmin()}>{t('amin.percakapanmu')}</a>
     </aside>
@@ -117,7 +120,7 @@ function Butir({ butir, terakhir, ...props }: { butir: PesanTampil; terakhir: bo
     case 'tanya': return <div className="amin-tanya">{butir.kutipan && <q>{butir.kutipan}</q>}{butir.pertanyaan}</div>;
     case 'jawab': return (
       <JawabanAmin jawaban={butir.jawaban} nilai={butir.nilai} saatNilai={nilai => props.saatNilai(butir.jawaban, nilai)}
-        saatLanjutan={terakhir ? props.saatLanjutan : undefined} saatBukaContoh={props.saatBukaContoh} saatIzinKonteks={props.saatIzinKonteks} />
+        saatLanjutan={terakhir && !props.menunggu ? props.saatLanjutan : undefined} saatBukaContoh={props.saatBukaContoh} saatIzinKonteks={props.saatIzinKonteks} />
     );
     case 'tetap': return (
       <div className="amin-sistem amin-netral">
@@ -126,20 +129,25 @@ function Butir({ butir, terakhir, ...props }: { butir: PesanTampil; terakhir: bo
         <p className="amin-sub">{t('amin.tanpa_potong')}</p>
       </div>
     );
-    case 'galat': return <Galat galat={butir.galat} />;
+    case 'galat': return <Galat galat={butir.galat} terisiPada={butir.terisiPada} saatMasuk={props.saatMasuk} />;
   }
 }
 
-function Galat({ galat }: { galat: 'KOIN_HABIS' | 'TIDAK_SAH' | 'GAGAL_AI' }) {
+function Galat({ galat, terisiPada, saatMasuk }: { galat: Extract<PesanTampil, { jenis: 'galat' }>['galat']; terisiPada: string | undefined; saatMasuk: (() => void) | undefined }) {
+  if (galat === 'BELUM_MASUK') return <PerluMasuk saatMasuk={saatMasuk} />;
   if (galat === 'KOIN_HABIS') {
     const bantu = [{ id: 'glosarium' }, { id: 'faq' }, { id: 'tanya-jawab' }] as const;
     return (
       <div className="amin-sistem amin-kuning">
         <h3><Ikon nama="koin" ukuran={18} />{t('amin.habis_judul')}</h3>
-        <p>{t('amin.habis_isi')}</p>
+        <p>{terisiPada ? t('amin.habis_isi_pada', { waktu: waktuIsiUlang(terisiPada) }) : t('amin.habis_isi')}</p>
         <div className="amin-tujuan">{bantu.map(tujuan => <a key={tujuan.id} className="amin-tautan" href={tautanTujuan(tujuan) ?? '#/'}><Ikon nama="buka" ukuran={16} />{labelTujuan(tujuan)}</a>)}</div>
       </div>
     );
   }
-  return <div className="amin-sistem amin-netral" role="alert"><p>{galat === 'TIDAK_SAH' ? t('amin.tidak_sah') : t('amin.gagal')}</p></div>;
+  return <div className="amin-sistem amin-netral" role="alert"><p>{galat === 'TIDAK_SAH' ? t('amin.tidak_sah') : galat === 'IZIN_GAGAL' ? t('amin.izin_gagal') : t('amin.gagal')}</p></div>;
 }
+
+/** Waktu isi ulang dari server, ditampilkan dalam WIB (jatah harian berganti pukul 00.00 WIB). */
+const waktuIsiUlang = (iso: string): string =>
+  new Date(iso).toLocaleString('id-ID', { dateStyle: 'long', timeStyle: 'short', timeZone: 'Asia/Jakarta' }) + ' WIB';
