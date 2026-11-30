@@ -11,13 +11,12 @@ Pola kerja: sesi Sonnet mengerjakan satu fase di branch sendiri, review Opus di 
 | F2 logika murni + `pnpm amin:kb` | Selesai, digabung (review Opus diselesaikan) | #68 |
 | F4 klien | Selesai, digabung; review akhir Opus diselesaikan di #73 | #71 |
 | F5 Percakapan, panduan fitur, `saldo_saya` | Selesai, digabung | #73 |
-| F3 Edge Function `amin` | Review Opus selesai dan diperbaiki; **PR #72 belum digabung**: CONFLICTING dengan `main`, kontrak server↔klien belum dibuktikan lewat uji tipe | #72 |
+| F3 Edge Function `amin` | Selesai, digabung (review Opus diselesaikan, kontrak server↔klien dibuktikan uji tipe) | #72 |
 | F6 | Belum (milik pemilik, lihat bawah) | |
 | F7 | Belum (milik pemilik) | |
 
 ## Yang harus dilakukan berikutnya (urut)
-1. Selesaikan PR #72 (branch `claude/amin-f3-fungsi-3fa23c`): gabungkan `origin/main`, selesaikan konflik (nomor migrasi `kembalikan_koin` vs `saldo_saya`, diksi), tambah uji kontrak yang meng-impor tipe klien dari `packages/data/src/amin.ts`, jalankan `pnpm --filter @waris/skrip test`, tsc, `pnpm fungsi:bundel`, `pnpm db:reset && pnpm db:tes`, lalu gabung.
-2. Paket persiapan F6/F7 (tanpa keputusan pemilik): skrip uji 30 pertanyaan ke penyedia (jalan hanya bila secret diisi), lembar hitung biaya per jawaban dari `pemakaian_ai`, draf teks kebijakan privasi bagian AI dengan placeholder penyedia, daftar langkah deploy berurutan (`amin-checklist-deploy.md`), kueri pemantauan untuk ukuran sukses riset bagian 9.
+1. Paket persiapan F6/F7 (sesi `amin-f67-persiapan`, PR menyusul) (tanpa keputusan pemilik): skrip uji 30 pertanyaan ke penyedia (jalan hanya bila secret diisi), lembar hitung biaya per jawaban dari `pemakaian_ai`, draf teks kebijakan privasi bagian AI dengan placeholder penyedia, daftar langkah deploy berurutan (`amin-checklist-deploy.md`), kueri pemantauan untuk ukuran sukses riset bagian 9.
 
 ## Keputusan pemilik (belum diputuskan)
 - Penyedia: DeepSeek dan Qwen (format OpenAI chat completions) sudah diputuskan; **nilai secret `AMIN_PENYEDIA` diisi pemilik** (placeholder di `.env.example`). Harga koin (`TOKEN_PER_KOIN`, `JATAH_HARIAN`, paket) ditunda sampai bahas model bisnis.
