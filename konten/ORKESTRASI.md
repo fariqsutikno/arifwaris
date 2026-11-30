@@ -35,7 +35,7 @@ Draf ff19642 belum diperiksa dalam siklus ini.
 | 1-2-harta-dibereskan-dulu | lolos-QA | 2 putaran; mesin 0 galat/0 peringatan; QA-1/QA-2 0 WAJIB, rasa setara contoh |
 | 1-3-peta-besar | lolos-QA | 2 putaran; mesin 0 galat/0 peringatan; 0 WAJIB kedua QA, rasa setara contoh |
 | 1-4-hibah-dan-harta-bersama | ditahan (gerbang) | G-Luar: R19-5 ditolak mesin; 2 putaran, kedua QA bersih, rasa setara contoh; cek folder: 3 galat/1 peringatan (termasuk QA.md dibaca sebagai materi) |
-| 2-1-rukun-syarat-sebab | belum | — |
+| 2-1-rukun-syarat-sebab | lolos-QA (sampel, belum dicommit) | 4 pemeriksaan QA-1 (10→7→4→0 temuan, 7→4→2→0 WAJIB) dan 3 QA-2 (1→0→1→0); mesin 0 galat/0 peringatan; rasa setara contoh; berkas konten/materi/modul-02/2-1-rukun-syarat-sebab.md |
 | 2-2-penghalang-waris | belum | — |
 | 2-3-daftar-ahli-waris | belum | — |
 | 2-4-tiga-cara-mewarisi | belum | — |
@@ -238,8 +238,15 @@ Topik wajib soal: `konsep:murtad`, `konsep:lian-dan-zina`, `konsep:laqith`, `kon
 ## Kesalahan berulang
 - Paragraf lebih abstrak/padat daripada contoh (1-1-b1, 1-3-b1, 1-4-b1): panduan-gaya4/8/9. Satu gagasan utama per paragraf; pertahankan syarat, pisahkan perubahan gagasan dan gunakan kata langsung. Tiga pelajaran pernah di bawah contoh karena pola ini.
 - Pencegahan tambahan: istilah Arab perlu arti pertama dan miring bila tanpa tooltip (1-1-b2/b3/b5; panduan-gaya pembuka/5). Bahasa meta penyusun (1-2-b1/b2) diganti penjelasan kepada pelajar.
+- Klaim dari ketiadaan nukilan: "KB belum menemukan nukilan X" JANGAN diubah menjadi "X tidak memasukkannya". Bila perbaikan gaya menuntut menyebut keterbatasan sumber, hapus klaimnya, jangan ditambal diksi. Dasar: QA-2 -33 pada 2-1-rukun-syarat-sebab; KB 02.3 dan 18.4 baris R02-1.
+- Perbaikan satu QA bisa melahirkan temuan QA lain (QA-1 minta frasa laporan dihapus, penggantinya jadi klaim tanpa dasar). Karena itu paragraf yang berubah karena temuan QA-1 dibaca ulang QA-2, dan sebaliknya; ikhtilaf diselesaikan dengan rumusan yang tepat DAN mengalir, atau dengan menghapus klaim (panduan bagian 5).
+- Suara laporan/produk ("kasusnya tetap ditandai", "dalam keterangan yang tersedia", "aplikasi menyembunyikannya") adalah temuan WAJIB berulang, bukan SARAN. Id chip istilah harus slug glosarium bab 15: muwarrits, warits, tirkah, wala, mutiq, ashabah, hawasyi ada; mauruts dan qarabah tidak ada (tulis *miring*). Dasar: QA-1 -4, -16, -25; format-materi bagian 3.
 
 ## Catatan pemilik
+- 2026-12-01: **"lanjut modul 2–15 otomatis, per modul"** (keputusan G-Pilot). Pemilik menilai hasil per modul, bukan per pelajaran; pekerjaan berhenti hanya pada G-KB, G-Luar, G-Revisi, dan G-Gagal.
+- 2026-12-01: ikhtilaf pelajaran 2-1 disetujui. Tiga sebab (nasab, pernikahan, wala') menjadi isi utama; sebab keempat jihat al-Islam disajikan sebagai posisi madzhab Syafi'i dan disebut singkat.
+- 2026-12-01: istilah *fardhu kifayah* pada pelajaran 1-1 **ditunda**. Definisi istilah asing dikumpulkan lebih dahulu dan diputuskan terpusat di akhir, bukan per pelajaran.
+- 2026-12-01: G-Luar dibuka untuk dua perbaikan pemeriksa: mengenali kode `R19-5` (KB bab 19) dan tidak membaca `QA.md` sebagai berkas pelajaran.
 
 ## Riwayat kerja orkestrator
 - 2026-11-30: origin/main sampai 66fe520 digabung ke materi/modul-01; commit draf ff19642 dipertahankan. Langkah 0 dibuat sebelum siklus Penulis baru.
