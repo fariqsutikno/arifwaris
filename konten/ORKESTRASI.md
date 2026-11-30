@@ -31,8 +31,8 @@ Satu cabang dan PR per modul: materi/modul-NN atau soal/modul-NN. Modul N dari c
 Draf ff19642 belum diperiksa dalam siklus ini.
 | Pelajaran | Status | Catatan |
 |---|---|---|
-| 1-1-apa-itu-faraidh | draf | draf lama; menunggu Penulis dan QA |
-| 1-2-harta-dibereskan-dulu | draf | draf lama; menunggu Penulis dan QA |
+| 1-1-apa-itu-faraidh | ditahan (gerbang) | G-KB/G-Revisi: definisi fardhu kifayah tak ada KB; 3 putaran; rasa setara contoh; mesin 0 galat/1 peringatan |
+| 1-2-harta-dibereskan-dulu | QA putaran 2 | b1/b2/b3/k1 diperbaiki; QA-1 dan QA-2 paralel |
 | 1-3-peta-besar | draf | draf lama; menunggu Penulis dan QA |
 | 1-4-hibah-dan-harta-bersama | draf | draf lama; menunggu Penulis dan QA |
 | 2-1-rukun-syarat-sebab | belum | — |
@@ -236,7 +236,7 @@ Fakta wajib benar: 1–2, 16–17.
 Topik wajib soal: `konsep:murtad`, `konsep:lian-dan-zina`, `konsep:laqith`, `konsep:fikih-dan-khi`.
 
 ## Kesalahan berulang
-Belum ada temuan WAJIB dari siklus ini.
+- Istilah Arab muncul tanpa arti atau format miring (1-1-b2/b3/b5): panduan-gaya pembuka/5; untuk Penulis berikutnya periksa setiap istilah pertama. Belum berulang pada dua pelajaran, dicatat sebagai pencegahan; pola resmi akan ditandai bila berulang.
 
 ## Catatan pemilik
 
