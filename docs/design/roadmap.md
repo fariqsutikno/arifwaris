@@ -50,9 +50,9 @@ G3  data server + PDP dasar + soal buta  13–20 hari
       7  verifikasi madzhab   A1–A8 + B0–B5 SELESAI 2026-11-22 (A9–A10 ditutup di luar lingkup, pemilik 2026-11-22; laporan konten di
                               `docs/laporan-verifikasi-konten.md` menunggu persetujuan sebelum disunting di portal):
                               `spec-verifikasi-madzhab-dan-konten.md` (A: 10 butir madzhab, B: 6 butir konten, aturan delegasi agen)
-      7b harta sebagian       riset dan verifikasi bab 11 dulu → KB → engine → UI isian
-      8  KHI                  `docs/kb-khi/`, panel informasi (bukan ruleset)
-      KHI (8) dikerjakan **sebelum G4** (keputusan 2026-11-23, supaya materi lebih kaya); posisi 7b terhadap G4 belum ditegaskan
+      7b harta sebagian       SELESAI 2026-11-30 (KB 11.3/11.4 → engine → kartu sisa hak dan piutang di Hasil)
+      8  KHI                  `docs/kb-khi/`, panel informasi (bukan ruleset); Task 0–6 SELESAI, sisa Task 7 (modul "Fikih dan KHI" + catatan penutup)
+      KHI (8) dikerjakan **sebelum G4** (keputusan 2026-11-23, supaya materi lebih kaya); 7b sudah selesai
 
 G4  lengkapi materi & latihan soal       kode 6–9 hari + konten tim keilmuan
     skema soal penalaran → soal bangkitan + katalog → soal kurasi
