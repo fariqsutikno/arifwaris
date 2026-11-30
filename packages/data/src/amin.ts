@@ -29,11 +29,12 @@ export const BATAS_KUTIPAN = 500;
 export type KodeAhli = 'sengketa' | 'harta_sudah_dibagi' | 'wasiat_hibah' | 'utang' | 'luar_negeri' | 'beda_agama' | 'lainnya';
 export interface DalilAmin { klaim: string; kutipan?: string; sumber: string }
 export interface TujuanAmin { id: IdTujuan; param?: string }
-/** Contoh berangka: baris dihitung engine di server. `ahliWaris` dipakai tautan "Buka di Lab" (kasus baru milik pengguna). */
+/** Contoh berangka, bentuk yang sama dengan keluaran `mesin.hitungContoh` di server (satu baris = satu kunci ahli waris + status).
+ * `ahliWaris` dipakai tautan "Buka di Lab" (kasus baru milik pengguna). `bagian`: pecahan/teks untuk yang mewarisi; teks bebas (diabaikan klien) untuk yang terhalang. */
 export interface TabelContoh {
   madzhab: MadzhabKartu; pewaris: 'L' | 'P';
-  baris: { peran: string; jumlah: number; bagian: string | null; terhalangOleh?: string }[];
   ahliWaris: { kunci: string; jumlah: number }[];
+  baris: { kunci: string; jumlah: number; status: 'mewarisi' | 'mahjub' | 'mamnu'; bagian: string | null }[];
 }
 export type JawabanAmin = {
   jenis: 'jawaban'; idPercakapan: string; idPesan: string; jawaban: string; cakupan: 'waris' | 'aplikasi' | 'belajar';

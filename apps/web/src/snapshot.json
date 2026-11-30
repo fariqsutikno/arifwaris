@@ -31719,6 +31719,20 @@
    "id": "Tutup AMIN",
    "ar": null,
    "versiTerbit": 873
+  },
+  {
+   "kunci": "amin.status_mahjub",
+   "halaman": "amin",
+   "id": "terhalang",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "amin.status_mamnu",
+   "halaman": "amin",
+   "id": "tidak mewarisi",
+   "ar": null,
+   "versiTerbit": 873
   }
  ]
 }

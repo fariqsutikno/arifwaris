@@ -8,8 +8,8 @@ const JEDA_PERCAKAPAN_BARU_MS = 60 * 60 * 1000;
 
 const CONTOH_IBU: TabelContoh = {
   madzhab: 'SYF', pewaris: 'L',
-  baris: [{ peran: 'Ibu', jumlah: 1, bagian: '1/6' }, { peran: 'Ayah', jumlah: 1, bagian: 'sisa (5/6)' },
-    { peran: 'Saudara laki-laki kandung', jumlah: 2, bagian: null, terhalangOleh: 'ayah' }],
+  baris: [{ kunci: 'IBU', jumlah: 1, status: 'mewarisi', bagian: '1/6' }, { kunci: 'AYAH', jumlah: 1, status: 'mewarisi', bagian: 'sisa (5/6)' },
+    { kunci: 'SAUDARA_KANDUNG', jumlah: 2, status: 'mahjub', bagian: null }],
   ahliWaris: [{ kunci: 'AYAH', jumlah: 1 }, { kunci: 'IBU', jumlah: 1 }, { kunci: 'SAUDARA_KANDUNG', jumlah: 2 }],
 };
 

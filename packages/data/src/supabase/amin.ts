@@ -42,9 +42,10 @@ export function buatAminSupabase(klien: SupabaseClient): RepositoriAmin {
       await hasil(klien.rpc('nilai_pesan_amin', { p_pesan: idPesan, p_nilai: nilai }));
     },
     async bacaSaldoKoin() {
-      const saldo = await hasil(klien.from('saldo_koin').select('saldo').maybeSingle()) as { saldo: number } | null;
+      // saldo_saya() mengisi jatah harian lebih dulu, jadi saldo tidak basi sebelum pertanyaan pertama hari itu.
+      const saldo = await hasil(klien.rpc('saldo_saya')) as number | null;
       const mutasi = await hasil(klien.from('mutasi_koin').select('id, jumlah, jenis, pada').order('pada', { ascending: false }).limit(BATAS_MUTASI)) as any[];
-      return { saldo: saldo?.saldo ?? null, mutasi: mutasi.map(m => ({ id: String(m.id), jumlah: m.jumlah, jenis: m.jenis, pada: m.pada })) };
+      return { saldo, mutasi: mutasi.map(m => ({ id: String(m.id), jumlah: m.jumlah, jenis: m.jenis, pada: m.pada })) };
     },
   };
 }

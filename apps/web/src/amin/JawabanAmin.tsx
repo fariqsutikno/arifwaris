@@ -2,6 +2,9 @@
 // Spec AMIN 3.3. Teks jawaban ditampilkan apa adanya sebagai teks (server sudah memeriksa: tanpa URL/HTML).
 
 import type { JawabanAmin as Jawaban, KodeAhli, Lanjutan, TabelContoh, TujuanAmin } from '@waris/data';
+import type { KunciAhliWaris } from '@waris/engine';
+import { jenisDari } from '../checklist';
+import { LABEL_SEHARI } from '../konten/ahliWaris';
 import { Ikon, type NamaIkon } from '../ui/Ikon';
 import { t } from '../terjemah';
 import { labelTujuan, tautanTujuan } from './tujuan';
@@ -64,51 +67,26 @@ const labelLanjutan = (lanjutan: Lanjutan): string =>
 const labelMadzhab = (madzhab: TabelContoh['madzhab']): string =>
   madzhab === 'SYF' ? t('amin.madzhab_syf') : madzhab === 'HNB' ? t('amin.madzhab_hnb') : madzhab === 'HNF' ? t('amin.madzhab_hnf') : t('amin.madzhab_mlk');
 
-function KartuContoh({ contoh }: { contoh: TabelContoh }) {
+export function KartuContoh({ contoh }: { contoh: TabelContoh }) {
   return (
     <div className="amin-contoh">
       <div className="amin-contoh-kepala"><span className="amin-contoh-cap"><Ikon nama="hitung" ukuran={16} />{t('amin.dihitung')}</span><span>{labelMadzhab(contoh.madzhab)}</span></div>
       <table>
         <tbody>
-          {contoh.baris.map((baris, urutan) => (
-            <tr key={urutan} className={baris.bagian === null ? 'gugur' : undefined}>
-              <td>{baris.jumlah > 1 ? `${baris.jumlah} ${baris.peran.toLowerCase()}` : baris.peran}</td>
-              <td>{baris.bagian ?? t('amin.terhalang', { oleh: baris.terhalangOleh ?? '' })}</td>
-            </tr>
-          ))}
+          {contoh.baris.map(baris => {
+            const nama = labelPeran(baris.kunci);
+            const mewarisi = baris.status === 'mewarisi';
+            return (
+              <tr key={`${baris.kunci}|${baris.status}`} className={mewarisi ? undefined : 'gugur'}>
+                <td>{baris.jumlah > 1 ? `${baris.jumlah} ${nama.toLowerCase()}` : nama}</td>
+                <td>{mewarisi ? baris.bagian : baris.status === 'mahjub' ? t('amin.status_mahjub') : t('amin.status_mamnu')}</td>
+              </tr>
+            );
+          })}
         </tbody>
       </table>
     </div>
   );
 }
 
-function Tujuan({ tujuan, contoh, saatBukaContoh, saatIzinKonteks }: { tujuan: TujuanAmin; contoh: TabelContoh | null } & Pick<Props, 'saatBukaContoh' | 'saatIzinKonteks'>) {
-  const isi = <><Ikon nama="buka" ukuran={16} />{tujuan.id === 'lab' && contoh ? t('amin.buka_lab_baru') : labelTujuan(tujuan)}</>;
-  if (tujuan.id === 'lab' && contoh && saatBukaContoh) return <div className="amin-tujuan"><button type="button" className="amin-tautan" onClick={() => saatBukaContoh(contoh)}>{isi}</button></div>;
-  if (tujuan.id === 'izin-konteks') return saatIzinKonteks ? <div className="amin-tujuan"><button type="button" className="amin-tautan" onClick={saatIzinKonteks}>{isi}</button></div> : null;
-  const tautan = tautanTujuan(tujuan);
-  return tautan ? <div className="amin-tujuan"><a className="amin-tautan" href={tautan}>{isi}</a></div> : null;
-}
-
-/** Kotak yang ditambahkan server (bukan ditulis AI): kalimat per kode + arahan tempat bertanya (spec 8a). */
-function KotakAhli({ kode }: { kode: KodeAhli }) {
-  return (
-    <div className="amin-sistem amin-kuning">
-      <h3><Ikon nama="timbang" ukuran={18} />{t('amin.ahli_judul')}</h3>
-      <p>{t('amin.ahli_awal')} {kalimatAhli(kode)} {t('amin.ahli_akhir')}</p>
-      <p>{t('amin.ahli_tempat')}</p>
-    </div>
-  );
-}
-
-function kalimatAhli(kode: KodeAhli): string {
-  switch (kode) {
-    case 'sengketa': return t('amin.ahli_sengketa');
-    case 'harta_sudah_dibagi': return t('amin.ahli_harta_sudah_dibagi');
-    case 'wasiat_hibah': return t('amin.ahli_wasiat_hibah');
-    case 'utang': return t('amin.ahli_utang');
-    case 'luar_negeri': return t('amin.ahli_luar_negeri');
-    case 'beda_agama': return t('amin.ahli_beda_agama');
-    case 'lainnya': return t('amin.ahli_lainnya');
-  }
-}
+const labelPeran = (kunci: string): string => LABEL_SEHARI[kunci as KunciAhliWaris] ?? jenisDari(kunci as KunciAhliWaris)?.label ?? kunci;
