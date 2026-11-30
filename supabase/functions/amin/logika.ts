@@ -1,8 +1,11 @@
-// Logika murni Edge Function amin (tanpa I/O, tanpa impor, tanpa Date/random: jalan di Deno dan dites vitest).
+// Logika murni Edge Function amin (tanpa I/O, tanpa Date/random; satu-satunya impor = daftar tujuan dari packages/content).
+// Dibundel oleh scripts/bundel-fungsi.ts bersama alur.ts, jadi tidak diimpor langsung oleh index.ts.
 // Urutan pemakaian di index.ts (spec-amin bagian 2): bacaPermintaan → saringCepat → pangkasKartu → perluasPertanyaan
 // → rakitSumber → susunPrompt → periksaJawaban (ulang 1× dengan susunPengingat) → tambahKotakAhli → hitungBiaya.
 // Fungsi di sini tidak tahu database, penyedia AI, atau engine: semua data masuk lewat argumen.
 // Aturan fikih tidak ada di sini; jawaban AI hanya boleh bersandar pada sumber yang dikirim (potongan KB + entri rujukan).
+
+import { ID_TUJUAN, TUJUAN_PARAM_BOLEH, TUJUAN_PARAM_WAJIB, type IdTujuan } from '../../../packages/content/src/tujuanAmin.ts';
 
 // ─── Konstanta ───────────────────────────────────────────────────────────────
 
@@ -41,11 +44,7 @@ export type Lanjutan = typeof LANJUTAN[number];
 export const CAKUPAN = ['waris', 'aplikasi', 'belajar', 'luar'] as const;
 export const PERLU_AHLI = ['sengketa', 'harta_sudah_dibagi', 'wasiat_hibah', 'utang', 'luar_negeri', 'beda_agama', 'lainnya'] as const;
 export type PerluAhli = typeof PERLU_AHLI[number];
-// ponytail: daftar ini mestinya satu sumber di packages/content (spec 4.4); disalin dulu karena logika.ts tanpa impor. Satukan di F3 saat bundel.
-export const ID_TUJUAN = ['beranda', 'lab', 'riwayat', 'latihan', 'materi', 'glosarium', 'rujukan', 'faq', 'tanya-jawab', 'privasi', 'amin', 'izin-konteks'] as const;
-export type IdTujuan = typeof ID_TUJUAN[number];
-const TUJUAN_PARAM_WAJIB: readonly IdTujuan[] = ['materi', 'glosarium', 'rujukan'];
-const TUJUAN_PARAM_BOLEH: readonly IdTujuan[] = [...TUJUAN_PARAM_WAJIB, 'faq', 'tanya-jawab'];
+export { ID_TUJUAN, type IdTujuan };
 
 // ─── Tipe ────────────────────────────────────────────────────────────────────
 
@@ -289,7 +288,7 @@ Aturan:
 - Jawab HANYA dari sumber yang dikirim. Bila sumber tidak memuat jawabannya, katakan "${FRASA_TAK_ADA}" dan jangan menebak.
 - Kutip dasar lewat token ⟦n⟧ dari sumber, tulis di bidang "rujukan". Jangan menulis dalil, ayat, hadits, atau kode rujukan sendiri. Jawaban cakupan "waris" wajib punya minimal satu rujukan.
 - Jangan menghitung. Jangan menyebut nominal uang atau bilangan 1.000 ke atas. Pecahan hanya boleh yang tertulis di sumber, kartu, atau hasil kalkulator.
-- Pendapat madzhab selain Syafi'i (bila ada di sumber) harus disebut dengan nama madzhabnya; jangan pernah menyebutnya sebagai pendapat Syafi'i.
+- Pendapat madzhab selain Syafi'i (bila ada di sumber) harus disebut dengan nama madzhabnya; jangan pernah menyebutnya sebagai pendapat Syafi'i. Potongan bertanda pendapat-lain="ya" memuat pendapat madzhab lain: hanya butir bertanda [SYF] atau default yang boleh disebut pendapat Syafi'i.
 - Ini bukan fatwa. Bila pertanyaan menyentuh sengketa, harta yang sudah dibagi, wasiat/hibah, utang, luar negeri, beda agama, atau hal yang tidak bisa dipastikan, isi "perluAhli" dengan kodenya.
 - "contohKasus" hanya bila diminta contoh berangka: isi susunan ahli waris (kunci dan jumlah), tanpa hasil hitung.
 - Tanpa URL, tanpa blok kode, tanpa HTML.
@@ -319,7 +318,7 @@ export interface PesanChat { role: 'system' | 'user' | 'assistant'; content: str
 export function susunPrompt(masukan: MasukanPrompt): { pesan: PesanChat[]; suhu: number } {
   const { permintaan, sumber, panduan = [], riwayat = [], hasilEngine } = masukan;
   const blokSumber = sumber.potongan.map(p => {
-    const sekunder = p.madzhab === 'SYF' ? '' : ` sekunder="${p.madzhab}"`;
+    const sekunder = p.madzhab === 'SYF' ? (memuatPendapatLain(p.isi) ? ' pendapat-lain="ya"' : '') : ` sekunder="${p.madzhab}"`;
     const dalilPotongan = p.dalil.length ? ` dalil="${p.dalil.map(n => `⟦${n}⟧`).join(' ')}"` : '';
     return `<potongan judul="${bersihkanAtribut(p.judul)}"${sekunder}${dalilPotongan}>\n${bersihkanData(p.isi, true)}\n</potongan>`;
   }).join('\n');
@@ -365,6 +364,10 @@ function ringkasKartu(kartu: KartuKonteks): string {
   if (kartu.halaman === 'umum') return `${dasar}; rute: ${kartu.rute}`;
   return 'id' in kartu && kartu.id ? `${dasar}; id: ${kartu.id}` : dasar;
 }
+
+// Potongan dasar yang masih menyebut madzhab lain (butir campuran, spec 6.1): ditandai di prompt supaya pendapatnya tak ditulis sebagai [SYF].
+const POLA_MADZHAB_LAIN = /\[(HNB|HNF|MLK)\]|Hanbali|Hanabilah|Hanafi|Maliki|Malikiyyah/i;
+export const memuatPendapatLain = (isi: string): boolean => POLA_MADZHAB_LAIN.test(isi);
 
 // Data pengguna/sumber tidak boleh memalsukan pembatas blok atau token rujukan.
 // `bolehToken`: sumber server memang membawa ⟦n⟧ sah; masukan pengguna tidak.

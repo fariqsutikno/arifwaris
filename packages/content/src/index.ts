@@ -9,6 +9,7 @@ export {
   type Pelajaran, type Modul, type VersiArab, type Blok, type Potongan, type ContohKasus, type TahapAlur, type TampilPeraga,
   type NilaiBagian, type SimpulPeta, type KeadaanPeraga, type SoalMateri, type NomorBagian,
 } from './materi.js';
+export { ID_TUJUAN, TUJUAN_PARAM_WAJIB, TUJUAN_PARAM_BOLEH, type IdTujuan } from './tujuanAmin.js';
 export { adalahKasusLama, type SoalHitung, type SoalKuis, type Tingkat, type KasusSoal, type BerkasKasus } from './soal.js';
 export type { EntriFaq } from './faq.js';
 export { JENIS_TANYA_JAWAB, type KasusTanyaJawab, type JenisTanyaJawab } from './tanyaJawab.js';
