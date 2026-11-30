@@ -10,6 +10,7 @@
     "db:mulai": "supabase start",
     "db:reset": "supabase db reset",
     "db:tes": "supabase test db",
+    "db:tes:serentak": "node scripts/uji-serentak-koin.mjs",
     "bank:bangun": "vite-node scripts/bank-bangun.ts --",
     "bank:kuis": "vite-node scripts/bank-kuis.ts --",
     "db:refs": "vite-node scripts/daftar-refs.ts",
