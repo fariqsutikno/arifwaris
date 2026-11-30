@@ -9,6 +9,7 @@ import { t } from '../terjemah';
 import type { IsianGharqa, IsianTabel, Jangkar, KeputusanGharqa, PercobaanTabel, SoalGharqa } from '@waris/latihan';
 import { TabelLatihan, type BantuanTabel } from './TabelLatihan';
 import { Tebal } from './Tebal';
+import { bacaIsianSoal, hapusIsianSoal, simpanKeputusanGharqa } from '../isianSoal';
 
 const PILIHAN_KEPUTUSAN: KeputusanGharqa[] = ['terakhirMewarisi', 'tidakSalingMewarisi', 'ditahan'];
 const KOSONG: IsianTabel = { kepala: {}, sel: {} };
@@ -34,7 +35,9 @@ const labelKeputusan = (keputusan: KeputusanGharqa) => ({
 })[keputusan];
 
 export function GharqaLatihan({ soal, namaDari, jangkar, terbuka, saatPercobaan, bantuan, kodeSoal, revisiSoal, saatKosongkan }: Props) {
-  const [dipilih, setDipilih] = useState<KeputusanGharqa | null>(null);
+  // Hanya keputusan yang benar dan meneruskan ke tabel yang disimpan; yang salah atau ditahan sudah selesai sebagai percobaan.
+  const [dipilih, setDipilih] = useState<KeputusanGharqa | null>(() =>
+    (kodeSoal && bacaIsianSoal(kodeSoal, revisiSoal)?.keputusan === soal.keputusan && soal.harta.length > 0 ? soal.keputusan : null));
   const hartaBenar = useRef(new Map<string, boolean>());
   // Isian terakhir tiap harta: server menilai keputusan dan semua tabel dari satu kiriman.
   const isianHarta = useRef(new Map<string, IsianGharqa['harta'][number]>());
@@ -44,12 +47,13 @@ export function GharqaLatihan({ soal, namaDari, jangkar, terbuka, saatPercobaan,
 
   const pilih = (pilihan: KeputusanGharqa) => {
     setDipilih(pilihan);
+    if (kodeSoal && pilihan === soal.keputusan && soal.harta.length > 0) simpanKeputusanGharqa(kodeSoal, pilihan, revisiSoal);
     // Keputusan yang meneruskan ke tabel baru dilaporkan setelah tabel selesai; selebihnya (salah, atau ditahan) selesai di sini.
     if (pilihan !== soal.keputusan || soal.harta.length === 0) {
       saatPercobaan({ mode: 'latihan', aksi: 'periksa', isian: KOSONG, jangkar: null, gharqa: { keputusan: pilihan, harta: [] }, hasilKolom: [], benarSemua: pilihan === soal.keputusan });
     }
   };
-  const kosongkan = () => { setDipilih(null); hartaBenar.current.clear(); isianHarta.current.clear(); };
+  const kosongkan = () => { setDipilih(null); if (kodeSoal) hapusIsianSoal(kodeSoal); hartaBenar.current.clear(); isianHarta.current.clear(); };
   const saatPercobaanHarta = (mayit: string) => (percobaan: PercobaanTabel) => {
     hartaBenar.current.set(mayit, percobaan.benarSemua);
     isianHarta.current.set(mayit, { mayit, isian: percobaan.isian, jangkar: percobaan.jangkar });

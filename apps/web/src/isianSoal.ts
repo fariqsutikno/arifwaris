@@ -1,7 +1,7 @@
 // Tebakan soal hitung yang belum selesai, per kode soal, di perangkat ini (tidak disinkron ke akun).
 // Soal tinggal di Latihan: isian disimpan di sini, bukan di riwayat kasus (spec siklus kasus dan soal, P3).
 
-import type { IsianTabel } from '@waris/latihan';
+import type { IsianTabel, KeputusanGharqa } from '@waris/latihan';
 import { bacaMentah, simpanMentah } from './penyimpanan';
 
 const KUNCI_ISIAN_SOAL = 'arif-waris:isian-soal';
@@ -15,6 +15,8 @@ export interface IsianSoal {
   percobaan?: number;
   /** revisi.id soal saat isian dibuat; isian dari revisi lain dibuang saat dibaca (baris tabel bisa sudah berbeda). */
   revisi?: string;
+  /** Soal gharqa: keputusan yang sudah benar, supaya muat ulang tidak mengulang langkah pertama. Isian tabel tiap harta ada di entri `kode:mayit`. */
+  keputusan?: KeputusanGharqa;
 }
 
 export function bacaSemuaIsianSoal(): Record<string, IsianSoal> {
@@ -35,6 +37,11 @@ export function bacaIsianSoal(kode: string, revisi?: string): IsianSoal | null {
 export function simpanIsianSoal(kode: string, isian: IsianTabel, jumlahKotak = 0, revisi?: string, sekarang = Date.now()): void {
   const percobaan = bacaPercobaanSoal(kode);
   tulis(kode, { isian, diubahPada: sekarang, jumlahKotak, ...(percobaan > 0 ? { percobaan } : {}), ...(revisi ? { revisi } : {}) });
+}
+
+export function simpanKeputusanGharqa(kode: string, keputusan: KeputusanGharqa, revisi?: string, sekarang = Date.now()): void {
+  const percobaan = bacaPercobaanSoal(kode);
+  tulis(kode, { isian: { kepala: {}, sel: {} }, diubahPada: sekarang, jumlahKotak: 0, keputusan, ...(percobaan > 0 ? { percobaan } : {}), ...(revisi ? { revisi } : {}) });
 }
 
 export const bacaPercobaanSoal = (kode: string): number => bacaIsianSoal(kode)?.percobaan ?? 0;

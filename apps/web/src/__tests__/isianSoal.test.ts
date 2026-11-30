@@ -1,5 +1,5 @@
 import { beforeEach, expect, test } from 'vitest';
-import { bacaIsianSoal, bacaPercobaanSoal, hapusIsianSoal, naikkanPercobaanSoal, simpanIsianSoal } from '../isianSoal';
+import { bacaIsianSoal, bacaPercobaanSoal, hapusIsianSoal, naikkanPercobaanSoal, simpanIsianSoal, simpanKeputusanGharqa } from '../isianSoal';
 
 beforeEach(() => localStorage.clear());
 const isian = { kepala: {}, sel: { a: { b: '1/2' } } };
@@ -36,4 +36,12 @@ test('isian dari revisi lain dibuang saat dibaca; isian lama tanpa revisi tetap 
   expect(bacaIsianSoal('K-09', 'rev-2')).toBeNull();
   simpanIsianSoal('K-10', isian, 1);
   expect(bacaIsianSoal('K-10', 'rev-2')?.isian).toEqual(isian);
+});
+
+test('keputusan gharqa tersimpan per revisi dan dibuang bila revisi soal berbeda', () => {
+  simpanKeputusanGharqa('G-01', 'tidakSalingMewarisi', 'rev-1', 1000);
+  expect(bacaIsianSoal('G-01', 'rev-1')?.keputusan).toBe('tidakSalingMewarisi');
+  expect(bacaIsianSoal('G-01', 'rev-2')).toBeNull();
+  hapusIsianSoal('G-01');
+  expect(bacaIsianSoal('G-01')).toBeNull();
 });

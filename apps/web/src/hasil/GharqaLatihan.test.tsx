@@ -35,6 +35,23 @@ describe('GharqaLatihan', () => {
     expect(screen.queryByText('Harta ZAID')).toBeNull();
   });
 
+  it('keputusan benar tersimpan: setelah dirender ulang (muat ulang) tabel langsung muncul tanpa memilih lagi', () => {
+    const soal = soalDari('tidakDiketahui');
+    const render1 = render(<GharqaLatihan soal={soal} namaDari={id => id} jangkar={soal.harta.map(() => null)} terbuka={false} saatPercobaan={saatPercobaan} kodeSoal="G-uji" />);
+    fireEvent.click(screen.getByRole('button', { name: 'Tidak saling mewarisi' }));
+    render1.unmount();
+    render(<GharqaLatihan soal={soal} namaDari={id => id} jangkar={soal.harta.map(() => null)} terbuka={false} saatPercobaan={saatPercobaan} kodeSoal="G-uji" />);
+    expect(screen.getByText('Harta ZAID')).toBeTruthy();
+  });
+
+  it('keputusan salah tidak disimpan', () => {
+    const soal = soalDari('tidakDiketahui');
+    const render1 = render(<GharqaLatihan soal={soal} namaDari={id => id} jangkar={soal.harta.map(() => null)} terbuka={false} saatPercobaan={saatPercobaan} kodeSoal="G-uji2" />);
+    fireEvent.click(screen.getByRole('button', { name: 'Yang terakhir mewarisi' }));
+    render1.unmount();
+    expect(bacaIsianSoal('G-uji2')).toBeNull();
+  });
+
   it('keputusan benar → tabel tiap harta muncul, belum ada percobaan sampai tabel diperiksa', () => {
     tampilkan(soalDari('tidakDiketahui'));
     fireEvent.click(screen.getByRole('button', { name: 'Tidak saling mewarisi' }));
