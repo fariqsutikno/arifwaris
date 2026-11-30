@@ -34,7 +34,7 @@ Draf ff19642 belum diperiksa dalam siklus ini.
 | 1-1-apa-itu-faraidh | ditahan (gerbang) | G-KB/G-Revisi: definisi fardhu kifayah tak ada KB; 3 putaran; rasa setara contoh; mesin 0 galat/1 peringatan |
 | 1-2-harta-dibereskan-dulu | lolos-QA | 2 putaran; mesin 0 galat/0 peringatan; QA-1/QA-2 0 WAJIB, rasa setara contoh |
 | 1-3-peta-besar | lolos-QA | 2 putaran; mesin 0 galat/0 peringatan; 0 WAJIB kedua QA, rasa setara contoh |
-| 1-4-hibah-dan-harta-bersama | QA putaran 1 | G-Luar R19-5 ditolak mesin; QA-1 3 WAJIB/1 SARAN; menunggu QA-2 |
+| 1-4-hibah-dan-harta-bersama | ditahan (gerbang) | G-Luar: R19-5 ditolak mesin; 2 putaran, kedua QA bersih, rasa setara contoh; cek folder: 3 galat/1 peringatan (termasuk QA.md dibaca sebagai materi) |
 | 2-1-rukun-syarat-sebab | belum | — |
 | 2-2-penghalang-waris | belum | — |
 | 2-3-daftar-ahli-waris | belum | — |
@@ -243,3 +243,11 @@ Topik wajib soal: `konsep:murtad`, `konsep:lian-dan-zina`, `konsep:laqith`, `kon
 
 ## Riwayat kerja orkestrator
 - 2026-11-30: origin/main sampai 66fe520 digabung ke materi/modul-01; commit draf ff19642 dipertahankan. Langkah 0 dibuat sebelum siklus Penulis baru.
+
+## Gerbang aktif dan langkah lanjut
+- G-KB/G-Revisi, 1-1-b2: arti fardhu kifayah tidak ada di KB; tidak ditambahkan dari luar. Tiga putaran habis.
+- G-Luar, 1-4: R19-5 sah menurut QA-2 tetapi ditolak mesin; perlu pengenal KB19 di luar konten/.
+- G-Pilot belum terpenuhi; modul2 dan soal tidak dimulai. Tunggu keputusan pemilik pada dua hambatan, tutup temuan/cek mesin, lalu penilaian pilot.
+- Ringkasan: 2/4 lolos-QA; 2 ditahan, rata-rata2,25 putaran; QA-1 10 WAJIB unik, QA-2 1 WAJIB; 0 ditolak; 4 pernah di bawah contoh, 4 terakhir setara contoh.
+
+- Cek akhir oleh Penulis: `pnpm materi:cek konten/materi`, exit1; 5berkas,3galat,1peringatan. R19-5 dua lokasi; QA.md tanpa kepala pelajaran ditolak. Kebutuhan G-Luar tambahan: kecualikan log QA atau revisi kontrak lokasi panduan; jangan membuat kepala pelajaran palsu. Kegagalan R19-5 baru kedua; tidak diulang.

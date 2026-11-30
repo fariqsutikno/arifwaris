@@ -341,3 +341,127 @@ Seluruh peta 42 klaim putaran1 berlaku, dengan pemeriksaan ulang eksplisit:
 - 40: contoh tidak 'aul/radd karena anak mengambil sisa →9.2–4 [R09-3,R09-7].
 
 </details>
+
+## 1-4-hibah-dan-harta-bersama · putaran 1
+Mesin Penulis: 2 galat, 0 peringatan; R19-5 tidak dikenali meskipun ada dalam KB19. G-Luar, tidak mengganti rujukan yang tepat atau mengubah pemeriksa.
+| id | QA | tingkat | lokasi (judul bagian + kutipan ≤ 15 kata) | masalah | dasar | status |
+|----|----|---------|------------------------------------------|---------|-------|--------|
+| 1-4-b1 | QA-1 | WAJIB | Apakah nikah membuat harta otomatis bercampur? · “Kerja istri dalam usaha suami berbeda dari belanja rumah tangga” | Banyak keadaan/syarat tanpa jeda/contoh. Pisah pekerjaan berupah dari konsumsi; usulan1. | panduan-gaya4/8/9; daftar-periksa Bahasa; contoh5-1 Gugur tetapi tetap mengurangi | terbuka |
+| 1-4-b2 | QA-1 | WAJIB | Apakah anak harus mendapat hibah yang sama? · “Jika hibah atau tabarru', yaitu pemberian tanpa imbalan” | Kaidah sakit maut, pekerjaan berupah, konsumsi harian belum diikuti contoh. Tambahkan contoh singkat bersumber KB. | daftar-periksa Menyiapkan: setiap kaidah diikuti contoh | terbuka |
+| 1-4-b3 | QA-1 | WAJIB | Apakah anak harus mendapat hibah yang sama? · “menyamakan hibah antar anak sepatutnya dilakukan” | Antar- harus serangkai: antaranak. | panduan-gaya1 EYD V/KBBI | terbuka |
+| 1-4-b4 | QA-1 | SARAN | Apakah anak harus mendapat hibah yang sama? · “data tentang waktu dan serah terima tidak boleh diabaikan” | Terasa administrasi; ganti tindakan periksa waktu dan penyerahan. | panduan-gaya8/9 | terbuka |
+Hasil: QA-1 3 WAJIB/1 SARAN; QA-2 bersih, 0 WAJIB/0 SARAN; 50 klaim diperiksa. Poin wajib lengkap, fakta16/17 sesuai. R19-5 tepat menurut QA-2, perlu G-Luar untuk pemeriksa. Tidak ada klaim tanpa dasar KB.
+Putusan rasa: di bawah contoh. Pembuka sebanding5-1 Gambaran masalahnya; bagian pasangan lebih berat daripada5-1 Gugur tetapi tetap mengurangi (“Perbedaan hasil tersebut berasal…”). Hibah, soal dan ringkasan umumnya setara; sakit maut masih terasa pendataan.
+<details><summary>Tiga paragraf paling kaku (QA-1)</summary>
+
+1. “Kerja istri dalam usaha suami berbeda dari belanja rumah tangga” → Jika istri bekerja atau mengelola usaha suami, periksa apakah pekerjaan seperti itu lazim diberi upah. Bila upahnya belum ditentukan, ia berhak atas *ujrah mitsl*, yaitu upah yang wajar untuk pekerjaan sejenis.
+
+   Belanja rumah tangga berbeda. Pengeluaran konsumsi harian yang lazim habis tidak menimbulkan hak penggantian. Layanan rumah tangga yang lazim dilakukan istri juga bukan hutang suami.
+2. “Ada keadaan yang perlu diperiksa tersendiri” → Ketentuan hibah saat sehat berbeda dari pemberian ketika seseorang sakit menjelang wafat, atau *sakit maut*. Hibah dan *tabarru'*, yaitu pemberian tanpa imbalan, pada keadaan ini diperhitungkan dari sepertiga seperti wasiat. Karena itu, periksa kapan pemberian dilakukan dan apakah barangnya sudah diserahkan sebelum menentukan harta yang dapat dibagi.
+3. “Kembali ke keluarga Pak Rahmat: modal istrinya dipisahkan…” → Pada keluarga Pak Rahmat, modal istri dipisahkan karena memang miliknya. Ia tidak otomatis memiliki setengah saldo rekening. Setelah hak atas peninggalan suami diselesaikan, ia juga menerima warisan dari harta bersih suaminya.
+
+   Bagian pasti istri dibahas pada [[>3-1-enam-bagian-pasti]], sedangkan cara anak laki-laki mengambil sisa dibahas pada [[>4-1-tiga-jenis-ashabah]]. Saat membuka Lab dari tabel pembuka, perhatikan bahwa angka masukannya sudah berupa harta bersih. Lab tidak menentukan siapa pemilik modal usaha.
+
+</details>
+<details><summary>Peta klaim QA-2 (50 klaim, pengulangan eksplisit)</summary>
+
+1. Alur/pembuka kepemilikan sebelum pembagian →19.4 [R19-5].
+2. Modal istri bukan waris suami →19.1/3butir1/4 [R19-5].
+3. Motor hibah diterima saat sehat dipisah →1.6 [R01-10,R01-11].
+4. Jembatan hak tirkah sebelum waris →1.4 [R01-1].
+5. Kasus istri1/8 karena anak →1.2 [R01-2];4.4 [R04-2].
+6. Anak sisa7/8 →1.2 [R01-3];5.1–2 [R05-1,R05-4].
+7. Ashl8 →9.1 [R09-1].
+8. Istri15juta dari120 →11.1 [R11-1].
+9. Anak105juta →11.1 [R11-1].
+10. Motor milik anak tak dibagi lagi →1.6 [R01-10].
+11. Modal istri tak ikut bagi →19.3–4 [R19-5].
+12. Hibah pindah milik tanpa imbalan semasa hidup →1.6 [R01-10].
+13. Ucapan akan memberi belum cukup →1.6 [R01-10].
+14. Lazim hanya qabdh →1.6/tabel [R01-10].
+15. Qabdh serah terima →1.6 [R01-10].
+16. Sebelum qabdh belum milik penerima →1.6 [R01-10].
+17. Sesudah diterima keluar tirkah →1.6 [R01-10];1.3.
+18. Tirkah harta/hak ditinggal wafat →1.3;glosarium15 Tirkah;[R01-1].
+19. Motor janji beda hibah berlaku →1.6 [R01-10].
+20. Motor diserahkan/dikuasai tak dihitung milik ayah →1.6 [R01-10].
+21. Wasiat digantungkan wafat →1.6 nukilan Raudhah5/364.
+22. Hibah/hadiah/sedekah pemindahan tunai hidup →1.6 Raudhah5/364.
+23. Waktu pemindahan pembeda →1.6 [R01-10],Raudhah5/364.
+24. Dasar pertama definisi/qabdh/beda wasiat →sumber12/14/21–22;[R01-10] tepat.
+25. Taswiyah SYF orangtua sepatutnya adil →1.6 [R01-12],K01-3;18.2 K01-3.
+26. Melebihkan makruh tetapi sah →1.6 [R01-12];18.2 K01-3.
+27. SYF lebih kuat sama laki/perempuan →1.6/tabel [R01-12];18.2 K01-3.
+28. Contoh ayah sehat memberi sama →1.6 [R01-12].
+29. Pendapat kedua SYF2:1 →1.6 [R01-12],K01-3.
+30. Ibu/kakek/nenek seperti ayah →1.6 [R01-12],K01-3.
+31. Waris setelah wafat,hibah hidup →1.3–4 [R01-1],1.6 [R01-10];glosarium15 Irts.
+32. Rasio waris tak otomatis ukuran hibah SYF →1.6 [R01-12];18.2 K01-3.
+33. Sakit maut hibah/tabarru' sepertiga seperti wasiat →1.6 [R01-11].
+34. Waktu/qabdh memengaruhi penentuan →1.6 [R01-10,R01-11].
+35. Dasar kedua taswiyah/sakitmaut →1.6 [R01-11,R01-12] tepat.
+36. Nikah tak otomatis campurharta →19.1 [R19-5].
+37. Tanggungan suami/istri terpisah →19.1 [R19-5].
+38. Istri memperoleh harta saat nikah miliknya →19.1 [R19-5].
+39. Tak otomatis milik suami/setengah bersama →19.1/4 [R19-5].
+40. Kesepakatan/bukti/sumbangan menentukan; sengketa alatbukti syar'i →19.1 [R19-5].
+41. Bagian pasangan dipisah sebelum tirkah →19.4 [R19-5].
+42. Modal dan waris dua kedudukan,hak sebelumwaris →19.1/3–4 [R19-5];1.4 [R01-1].
+43. Lembaga fatwa modern bukan madzhab klasik,Lajnah al-Ijtihad wa al-Fatwa1444H →19.1/tabel [R19-5].
+44. Modal/pembelian tanah,mobil,perabot hak sesuai sumbangan,sengketa pengadilan/penengah →19.3butir1–2 [R19-5].
+45. Kerja usaha suami lazim upah menghasilkan ujrah mitsl bila belum ditentukan →19.3butir3 [R19-5].
+46. Konsumsi habis tak diganti,layanan lazim bukanhutang →19.3butir4 [R19-5].
+47. Dasar ketiga/penutup/kesalahan/cara mengulang kepemilikan,empat sumbangan,qabdh,sakitmaut →19.1/3–4 [R19-5];1.6 [R01-10,R01-11]. Lab bukan penentu pemilik sesuai batas19.
+48. Soal1 qabdh,niat/ucapan takcukup,bukan menungguwafat →1.6 [R01-10],pembeda wasiat/hibah.
+49. Soal2 sama SYF ashahh,bukan wajib2:1,hibah anak sah →1.6 [R01-12],K01-3;18.2 K01-3.
+50. Soal3/ringkasan pisah modal,bukan seluruh/setengah,urutan hak,hibah qabdh bukan tirkah kecualisakitmautsepertiga →19.1/3–4 [R19-5];1.4 [R01-1];1.6 [R01-10,R01-11];token R19-5/R01-1 tepat.
+
+</details>
+
+## 1-4-hibah-dan-harta-bersama · putaran 2
+Penulis: b1/b2/b3/b4 diperbaiki; pekerjaan/upah terpisah konsumsi/layanan, ditambah contoh sakit maut/toko/makanan harian, antaranak, periksa waktu/qabdh, penutup kasus dipisah. Mesin belum diulang pada tahap ini; cek folder penuh dijadwalkan sebagai cek revisi dan akhir modul.
+| id | QA | tingkat | lokasi (judul bagian + kutipan ≤ 15 kata) | masalah | dasar | status |
+|----|----|---------|------------------------------------------|---------|-------|--------|
+| 1-4-b1 | QA-1 | WAJIB | Apakah nikah membuat harta otomatis bercampur? · “Kerja istri dalam usaha suami berbeda dari belanja rumah tangga” | Pekerjaan dipisahkan dari konsumsi/layanan; contoh toko menjelaskan syarat. | panduan-gaya4/8/9; daftar-periksa Bahasa | diperbaiki |
+| 1-4-b2 | QA-1 | WAJIB | Apakah anak harus mendapat hibah yang sama? · “Misalnya, seseorang menyerahkan uang sebagai hibah ketika sakit maut” | Contoh sakit maut, istri mengelola toko dan makanan harian ditambahkan. | daftar-periksa Menyiapkan: tiap kaidah dicontohkan | diperbaiki |
+| 1-4-b3 | QA-1 | WAJIB | Apakah anak harus mendapat hibah yang sama? · “menyamakan hibah antaranak sepatutnya dilakukan” | Antaranak serangkai. | panduan-gaya1 EYD V/KBBI | diperbaiki |
+| 1-4-b4 | QA-1 | SARAN | Apakah anak harus mendapat hibah yang sama? · “periksa kapan pemberian dilakukan dan apakah hartanya sudah diserahkan” | Instruksi abstrak menjadi tindakan konkret. | panduan-gaya8/9 | diperbaiki |
+Putusan rasa: setara contoh. QA-1 membaca seluruh berkas, 0 WAJIB/0 SARAN terbuka, 0 temuan baru. Pembanding5-1 Gugur tetapi tetap mengurangi, keadaan-contoh-perbandingan; sakit maut dibanding5-1 tiga keadaan ayah (“Di antara keempat ahli waris…”). Bagian lain tetap setara.
+<details><summary>Tiga paragraf paling kaku (QA-1)</summary>
+
+1. “Penjelasan harta pasangan ini bersumber dari keputusan lembaga fatwa modern” → Keputusan lembaga fatwa modern yang menjadi sumber penjelasan ini membedakan beberapa bentuk sumbangan istri. Modal usaha dan uang untuk membeli tanah, mobil, atau perabot menjadi dasar hak sesuai harta yang ia sumbangkan. Jika terjadi sengketa, penyelesaiannya melalui pengadilan atau pihak penengah.
+2. “Pada kasus pembuka, modal istri pada rekening usaha perlu dipisahkan…” → Pada kasus pembuka, modal milik istri perlu dipisahkan dari rekening usaha sebelum harta suami dihitung. Harta milik suami kemudian mengikuti urutan hak atas tirkah pada [[>1-2-harta-dibereskan-dulu]]. Setelah itu, istri menerima pula bagian warisnya. Jadi, kedudukannya sebagai pemilik modal berbeda dari kedudukannya sebagai ahli waris.
+3. “Hibah berbeda dari wasiat, yaitu pemberian yang digantungkan pada kematian” → Hibah berbeda dari *wasiat*, yaitu pemberian yang digantungkan pada kematian. Hibah, hadiah, dan sedekah memindahkan milik ketika pemberi masih hidup. Ketentuan jumlah dan penerima wasiat dijelaskan dalam [[>1-2-harta-dibereskan-dulu]]. Karena itu, sebelum menyebut pemberian keluarga sebagai hibah, periksa kapan hak miliknya berpindah. Waktu itulah yang menentukan apakah pemberian tersebut masih masuk ke tirkah.
+
+</details>
+Hasil putaran2: QA-1 bersih, QA-2 bersih; 0 WAJIB/0 SARAN terbuka; 53 klaim diperiksa. Poin wajib lengkap, fakta16/17 sesuai. Hambatan mesin G-Luar tetap terpisah; pelajaran belum lolos-QA karena syarat mesin belum terpenuhi.
+<details><summary>Peta klaim QA-2 putaran 2</summary>
+
+Peta lengkap 50 butir putaran1 tetap berlaku, dengan pembaruan dan tiga klaim baru:
+- 33: hibah dan seluruh tabarru' sakit maut diperhitungkan1/3 seperti wasiat →1.6 [R01-11].
+- 34: periksa waktu pemberian dan penyerahan →1.6 [R01-10,R01-11].
+- 35: antaranak tidak mengubah klaim taswiyah/token →1.6 [R01-11,R01-12].
+- 45: pekerjaan istri lazim berupah, upah belum ditentukan berlaku ujrah mitsl →19.3butir3 [R19-5]; syarat terjaga.
+- 46: konsumsi/layanan terpisah dari pekerjaan berupah →19.3butir4 [R19-5]; hukum tetap.
+- 47: jawaban/tautan/Lab terpisah →19.4 [R19-5];1.4 [R01-1];4.4 [R04-2];5.1–2 [R05-1,R05-4]. Lab bersih, bukan penentu kepemilikan.
+- 51: contoh uang hibah sakit maut diperiksa batas1/3, beda sehat →1.6 [R01-10,R01-11]; tanpa angka/keputusan baru.
+- 52: contoh istri mengelola toko lazim dibayar/upah belum ditentukan, hak tak dianggap nihil →19.3butir3 [R19-5].
+- 53: uang makanan harian konsumsi habis, bukan modal dengan hak sumbangan →19.3butir1/4 [R19-5].
+
+</details>
+
+## Pemeriksaan akhir modul
+
+Penulis menjalankan `pnpm materi:cek konten/materi` sesudah seluruh revisi, tanpa mengubah berkas. Pemanggilan awal tanpa keluaran dihentikan Ctrl-C (exit130). Pemanggilan login:false dengan timeout45 selesai exit1:
+
+```text
+konten/materi/modul-01/1-1-apa-itu-faraidh.md:1: peringatan: durasi 10 menit jauh dari perkiraan 5 menit (901 kata)
+konten/materi/modul-01/1-2-harta-dibereskan-dulu.md: lolos
+konten/materi/modul-01/1-3-peta-besar.md: lolos
+konten/materi/modul-01/1-4-hibah-dan-harta-bersama.md:84: galat: kode rujukan R19-5 tidak ada di tabel "Dasar dan Rujukan" KB
+konten/materi/modul-01/1-4-hibah-dan-harta-bersama.md:132: galat: kode rujukan R19-5 tidak ada di tabel "Dasar dan Rujukan" KB
+konten/materi/modul-01/QA.md:1: galat: berkas harus diawali kepala "---"
+5 berkas, 3 galat, 1 peringatan
+```
+
+G-Luar tambahan: panduan mengharuskan QA.md di folder modul, tetapi pemeriksa menganggapnya pelajaran. Tidak mengubah log menjadi pelajaran palsu atau memindahkannya melanggar panduan. R19-5 telah gagal dua pemanggilan, bukan tiga. Pilot belum lolos syarat mesin.
