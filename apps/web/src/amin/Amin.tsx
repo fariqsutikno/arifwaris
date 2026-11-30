@@ -16,6 +16,7 @@ import { useSoalMateriTampil } from './layarSoal';
 import { MenuSorot } from './MenuSorot';
 import { PanelAmin, type KeadaanKonteks } from './PanelAmin';
 import type { PesanTampil } from './pesanTampil';
+import { cariPercakapanLanjut, kePesanTampil } from './lanjutPercakapan';
 import { PintuAmin } from './PintuAmin';
 import { useSumberAmin } from './sumberAmin';
 
@@ -41,6 +42,7 @@ export function Amin({ rute, sesi, repoAkun, kasusTampil, soalHitungAktif, saatM
   const [saldo, setSaldo] = useState<number | null>(null);
   const [kutipan, setKutipan] = useState<string | null>(null);
   const idPercakapan = useRef<string | undefined>(undefined);
+  const jumlahPesan = useRef(0);
   const urut = useRef(0);
   const kunciBaru = (awalan: string) => `${awalan}${++urut.current}`;
 
@@ -49,9 +51,24 @@ export function Amin({ rute, sesi, repoAkun, kasusTampil, soalHitungAktif, saatM
   // Tanpa izin `ai_konteks` hanya halaman + judul yang boleh keluar dari perangkat (spec AMIN 2 langkah 4); dipangkas di sini juga, bukan hanya di server.
   const kartu: KartuKonteks = sumber.izinKonteks || kartuLengkap.halaman === 'umum' ? kartuLengkap : { halaman: 'umum', judul, rute: rute.halaman };
   const kunciHalaman = `${kartu.halaman}|${judul}`;
+  jumlahPesan.current = pesan.length;
 
   // Pindah halaman = percakapan baru; layar soal menutup panel.
   useEffect(() => { setPesan([]); setKutipan(null); idPercakapan.current = undefined; }, [kunciHalaman]);
+  // Dibuka lagi di halaman yang sama dalam 1 jam: lanjutkan percakapan terakhir (jawaban lama ditampilkan lagi).
+  useEffect(() => {
+    const { repo } = sumber;
+    if (!terbuka || !repo || idPercakapan.current) return;
+    let batal = false;
+    void (async () => {
+      const lanjut = cariPercakapanLanjut(await repo.bacaDaftarPercakapanAmin(), kartu.halaman, judul, Date.now());
+      const isi = lanjut && await repo.bacaPercakapanAmin(lanjut.id);
+      if (batal || !isi || idPercakapan.current || jumlahPesan.current) return;
+      idPercakapan.current = isi.id;
+      setPesan(kePesanTampil(isi));
+    })().catch(() => undefined);
+    return () => { batal = true; };
+  }, [terbuka, sumber.repo, kunciHalaman]);
   // Halaman Percakapan AMIN sudah memuat percakapannya sendiri, jadi panel ikut menutup di sana.
   useEffect(() => { if (!tersedia || rute.halaman === 'amin') setTerbuka(false); }, [tersedia, rute.halaman]);
   useEffect(() => {
