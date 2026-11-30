@@ -18,8 +18,12 @@ untuk tiap modul, berurutan:
   modul 1 = pilot  →  BERHENTI di G-Pilot
 ```
 
-Codex mengatur; ia **tidak menulis dan tidak memeriksa sendiri**. Lolos = pemeriksa mesin 0 galat **dan** 0 temuan
-WAJIB terbuka dari QA-1 dan QA-2.
+Codex mengatur; ia **tidak menulis dan tidak memeriksa sendiri**. Lolos = pemeriksa mesin 0 galat, 0 temuan WAJIB
+terbuka dari QA-1 dan QA-2, **dan** putusan rasa QA-1 "setara contoh".
+
+**Pedoman utama:** fikih dari `docs/kb/`; bahasa dan rasa dari `docs/materi-kit/` (soal: `docs/soal-kit/`). Dua
+contoh jadi di `docs/materi-kit/contoh/` adalah patokan rasa: tulisan yang benar dan rapi tetapi terasa lebih kaku
+daripada contoh **belum lolos**. Pemilik paling tidak ingin materi yang terdengar seperti robot.
 
 ## 1. Tujuan dan batas
 
@@ -65,7 +69,8 @@ Buat dan commit di cabang `materi/modul-01` sebelum menulis satu pelajaran pun. 
    dengan dasarnya. Bagian ini ikut diberikan ke setiap Penulis berikutnya, supaya kesalahan yang sama tidak diulang
    dan putaran revisi makin sedikit.
 6. **Catatan pemilik** (hanya pemilik yang menulis): keputusan gerbang dan selera gaya. Penulis, QA-1, dan QA-2
-   wajib membacanya. Bila bertentangan dengan kit, kit menang untuk fikih, catatan pemilik menang untuk gaya.
+   wajib membacanya. Catatan ini melengkapi kit, bukan menggantinya; bila tampak bertentangan dengan kit, tanya
+   pemilik (G-Luar) dan ikuti kit selama menunggu.
 
 ## 4. Tiga peran
 
@@ -75,10 +80,28 @@ catatan atau alasan Penulis; ia hanya membaca berkas jadi dan acuannya sendiri, 
 | Peran | Membaca | Memeriksa | Menulis |
 |---|---|---|---|
 | **Penulis** | kerangka, bab KB sumber, kit, dua contoh, pelajaran prasyarat, "Kesalahan berulang", "Catatan pemilik" | (menulis, lalu `materi:cek` / `soal:cek` sampai 0 galat) | berkas pelajaran/paket soal |
-| **QA-1 Bahasa & gaya** | berkas jadi, `panduan-gaya.md`, `format-materi.md`, dua contoh di `contoh/`, `daftar-periksa.md` bagian Menyiapkan, Alur, Bahasa, "Catatan pemilik". Soal: `panduan-gaya-soal.md`, `pengecoh.md`, `daftar-periksa.md` bagian Soal yang baik, Bahasa | EYD V/KBBI, nada, alur dan kalimat jembatan, satu istilah satu konsep, kedalaman setara contoh, unsur wajib dan format blok. Soal: mutu pengecoh, pilihan sejajar, alasan tiap pilihan meluruskan | tidak ada; mengembalikan temuan |
+| **QA-1 Rasa bahasa & gaya** | berkas jadi, **dua contoh jadi utuh**, `panduan-gaya.md` (terutama bagian 2, 6, 7, 8, 9), `alur-belajar.md`, `format-materi.md`, `daftar-periksa.md` bagian Menyiapkan, Alur, Bahasa, "Catatan pemilik". Soal: + `panduan-gaya-soal.md`, `pengecoh.md`, contoh di `docs/soal-kit/contoh/`, `daftar-periksa.md` bagian Soal yang baik, Bahasa | **rasa dulu, ejaan belakangan** (cara di bawah tabel): setara contoh atau tidak, gejala tulisan kaku, nada, alur dan jembatan, lalu EYD V/KBBI, satu istilah satu konsep, unsur wajib dan format blok. Soal: + mutu pengecoh, pilihan sejajar, alasan tiap pilihan meluruskan | tidak ada; mengembalikan temuan dan putusan rasa |
 | **QA-2 Kesesuaian KB** | berkas jadi, bab KB di kolom Sumber, `16_kasus_uji.md`, `18_matriks_khilaf.md`, `fakta-wajib-benar.md`, `daftar-periksa.md` bagian Isi (soal: + Angka) | tiap klaim fikih punya dasar di KB; posisi utama [SYF], bukan tarjih Lahim/Ithraa; khilaf menyebut madzhab dan cocok dengan matriks 18; tanpa hikmah/alasan/riwayat/kitab karangan; tanpa titik `[perlu verifikasi lanjut]`; poin wajib kerangka tercakup. Soal: satu jawaban benar yang pasti, alasan tiap pilihan benar menurut KB | tidak ada; mengembalikan temuan dan peta klaim |
 
 QA-1 tidak menilai fikih; QA-2 tidak menilai gaya. Keduanya berjalan **paralel** pada versi yang sama.
+
+**Cara QA-1 memeriksa rasa** (urut; ejaan baru diperiksa di langkah terakhir):
+1. Baca dua contoh jadi sampai habis lebih dulu, supaya patokan rasanya segar.
+2. Baca berkas dari atas ke bawah seperti pelajar, tanpa berhenti untuk ejaan. Tandai paragraf yang membuat ingin
+   berhenti, terasa seperti laporan, atau terdengar seperti terjemahan mesin.
+3. **Uji berdampingan:** untuk tiap bagian utama, ambil satu paragraf dan paragraf sejenis di contoh (pembuka kasus,
+   penjelasan kaidah, pembahasan contoh, kesalahan umum). Baca berurutan. Lebih berat, lebih datar, atau lebih kaku
+   daripada contoh = temuan.
+4. Periksa gejala di `panduan-gaya.md` bagian 9 dan pertanyaan bagian 8 per paragraf.
+5. Baru periksa EYD V/KBBI, istilah, format, dan unsur wajib.
+
+Keluaran QA-1 selalu memuat:
+- **Putusan rasa:** `setara contoh` atau `di bawah contoh`. `di bawah contoh` = temuan WAJIB (dasar: `panduan-gaya.md`
+  bagian 9 dan paragraf contoh pembandingnya).
+- **Tiga paragraf paling kaku**, juga ketika putusannya `setara contoh`, masing-masing dengan **rumusan usulan**. Ini
+  bukti QA-1 benar-benar membaca, dan memberi pemilik gambaran rasa tanpa membaca semuanya.
+- Tiap temuan rasa disertai rumusan usulan. Rumusan usulan sendiri harus alami; QA-1 tidak boleh membetulkan ejaan
+  dengan cara yang membuat kalimat lebih kaku. Penulis boleh memakai rumusannya sendiri asalkan temuannya tertutup.
 
 **Berkas bersama hanya ditulis Codex.** Sub-agen mengembalikan temuan sebagai teks; Codex yang menambahkannya ke
 `QA.md` dan memperbarui `ORKESTRASI.md`. Dengan begitu sub-agen paralel tidak saling menimpa.
@@ -95,7 +118,7 @@ pada pelajaran yang jelas berisi hukum; temuan WAJIB tanpa dasar; QA yang ternya
    diabaikan. Cek mesin lagi.
 4. **Periksa ulang.** QA yang punya temuan memastikan temuannya tertutup **dan** membaca bagian yang berubah
    (perbaikan bisa memunculkan salah baru). QA yang sebelumnya bersih ikut memeriksa ulang bila isi berubah.
-5. **Lolos QA** → commit `materi(modul-NN): <slug> lolos QA`, perbarui papan status. Satu commit per pelajaran, supaya
+5. **Lolos QA** (0 WAJIB terbuka dan putusan rasa `setara contoh`) → commit `materi(modul-NN): <slug> lolos QA`, perbarui papan status. Satu commit per pelajaran, supaya
    pekerjaan bisa dilanjutkan kapan pun.
 
 Sambil QA memeriksa pelajaran k, Penulis boleh mulai pelajaran k+1 (berkas berbeda). Bila revisi pelajaran k mengubah
@@ -111,8 +134,10 @@ aturan tertulis. Tiap WAJIB menyebut dasarnya: butir daftar periksa / bagian pan
   pelajaran berikutnya.
 - Temuan QA-2 tidak boleh ditolak dengan alasan gaya. Bila Penulis yakin QA-2 salah membaca KB, tandai `sengketa-KB`
   dengan kutipan bab KB dari kedua pihak → G-KB. Jangan diputuskan sendiri.
-- QA-1 dan QA-2 bertentangan (kalimat dipersingkat tetapi maknanya bergeser) → **QA-2 menang** (benar secara fikih >
-  keterbacaan, sesuai `AGENTS.md`). Penulis mencari rumusan yang lolos keduanya.
+- QA-1 dan QA-2 bertentangan (kalimat dipersingkat tetapi maknanya bergeser) → **makna dari QA-2 menang** (benar
+  secara fikih > keterbacaan, sesuai `AGENTS.md`), tetapi itu bukan izin untuk kaku: Penulis mencari rumusan yang
+  tepat **dan** setara contoh. Perbaikan dari QA-2 sering menambah syarat dan pengecualian sehingga kalimat menjadi
+  berat; karena itu paragraf yang diubah setelah temuan QA-2 selalu diperiksa ulang oleh QA-1.
 - Tidak ada yang boleh melonggarkan aturan kit supaya lolos; kit yang tampak keliru dicatat di LAPORAN (G-Luar).
 
 **Format `QA.md`** (`konten/<materi|soal>/modul-NN/QA.md`, satu per modul, ditambah ke bawah, tidak ditimpa):
@@ -123,6 +148,10 @@ aturan tertulis. Tiap WAJIB menyebut dasarnya: butir daftar periksa / bagian pan
 |----|----|---------|------------------------------------------|---------|-------|--------|
 | <slug>-<n> | QA-1/QA-2 | WAJIB/SARAN | "<judul bagian>" · "<kutipan>" | <apa yang salah> | <butir daftar periksa / KB bab.subbab [Rxx-y]> | terbuka/diperbaiki/ditolak: <alasan>/sengketa-KB |
 Hasil: QA-1 bersih / N temuan; QA-2 bersih / N temuan; klaim fikih diperiksa: N.
+Putusan rasa: setara contoh / di bawah contoh (pembanding: <contoh>, bagian "<judul>").
+<details><summary>Tiga paragraf paling kaku (QA-1)</summary>
+1. "<kutipan awal paragraf>" → <rumusan usulan>
+</details>
 <details><summary>Peta klaim QA-2</summary>
 - "<klaim ringkas>" → KB bab.subbab [Rxx-y]
 </details>
@@ -180,14 +209,16 @@ Setiap akhir modul atau saat berhenti, ≤ 12 baris, jujur termasuk yang gagal:
 - selesai apa: modul, jumlah pelajaran/soal, cabang, PR;
 - hasil cek mesin: galat, peringatan;
 - hasil QA: putaran rata-rata, jumlah WAJIB per QA, yang `ditolak` beserta alasannya, yang `ditahan`;
+- rasa: berapa pelajaran pernah `di bawah contoh`, gejala kaku yang paling sering (masukkan ke "Kesalahan berulang");
 - butir `fakta-wajib-benar.md` yang tersentuh dan statusnya;
 - hal yang tidak ditemukan di KB dan istilah usulan;
 - yang ditunggu dari pemilik (sebut nama gerbangnya).
 
 ## 11. Yang dilakukan pemilik (bukan Codex)
 
-1. Di G-Pilot: baca satu pelajaran penuh (saran: 1-4) dan `QA.md` modul 1. Nilai juga QA-nya: terlalu longgar atau
-   terlalu rewel? Tulis keputusannya di "Catatan pemilik".
+1. Di G-Pilot: baca satu pelajaran penuh (saran: 1-4) dan `QA.md` modul 1, terutama "Tiga paragraf paling kaku".
+   Nilai juga QA-nya: rumusan usulannya enak? Putusan rasanya sama dengan rasa Anda? Terlalu longgar atau terlalu
+   rewel? Tulis keputusannya di "Catatan pemilik".
 2. Setelah itu cukup baca ringkasan per modul dan temuan yang `ditolak` atau `ditahan`.
 3. Menggabungkan PR berurutan.
 4. Setelah `konten:pulihkan`: `pnpm materi:impor` dan `pnpm soal:impor` (butuh `scripts/.env`).
@@ -212,18 +243,27 @@ Prompt peran di bawah diisi Codex (`<…>`). Untuk soal, ganti acuannya dengan b
 
 > **Penulis.** Baca `docs/materi-kit/SKILL.md` dan berkas yang ia minta, baris `<slug>` di `kerangka-kurikulum.md`,
 > bab KB `<daftar bab>`, pelajaran prasyarat `<daftar>`, serta bagian "Kesalahan berulang" dan "Catatan pemilik" di
-> `konten/ORKESTRASI.md`. Tulis `<berkas>`, jalankan `pnpm materi:cek <berkas>` sampai 0 galat. Ubah hanya berkas itu.
+> `konten/ORKESTRASI.md`. Sebelum menulis, baca dua contoh jadi di `docs/materi-kit/contoh/` sampai habis: rasa
+> bahasanya adalah patokan, dan tulisan yang benar tetapi lebih kaku daripada contoh akan dikembalikan. Hindari semua
+> gejala di `panduan-gaya.md` bagian 9. Tulis `<berkas>`, jalankan `pnpm materi:cek <berkas>` sampai 0 galat, lalu
+> baca ulang dengan pertanyaan `panduan-gaya.md` bagian 8. Ubah hanya berkas itu.
 > Kembalikan: ringkasan isi tiga baris, hasil cek, dan hal yang tidak kamu temukan di KB.
 >
 > *Mode revisi:* tutup setiap temuan WAJIB berikut: `<temuan>`. Untuk tiap temuan jawab `diperbaiki` atau
-> `ditolak: <alasan satu kalimat>`. Temuan QA-2 hanya boleh ditolak dengan kutipan bab KB (`sengketa-KB`).
+> `ditolak: <alasan satu kalimat>`. Temuan QA-2 hanya boleh ditolak dengan kutipan bab KB (`sengketa-KB`). Saat
+> memperbaiki ketepatan fikih, jaga rasa kalimatnya tetap setara contoh.
 
-> **QA-1.** Kamu pemeriksa bahasa dan gaya, bukan penulis. Baca `<berkas>`, lalu bandingkan dengan
-> `docs/materi-kit/panduan-gaya.md`, `format-materi.md`, dua contoh di `docs/materi-kit/contoh/`, `daftar-periksa.md`
-> bagian Menyiapkan, Alur, Bahasa, dan "Catatan pemilik" di `konten/ORKESTRASI.md`. Jangan menilai benar-salah fikih.
-> Jangan mengubah berkas apa pun. Kembalikan temuan dalam baris tabel format `QA.md` (bagian 5 panduan Codex); tiap
-> WAJIB menyebut butir/bagian yang dilanggar. Bila bersih, tulis "QA-1 bersih".
-> *Putaran ulang:* pastikan temuan `<daftar id>` tertutup, lalu periksa bagian yang berubah: `<ringkasan perubahan>`.
+> **QA-1.** Kamu penjaga rasa bahasa, bukan penulis. Pemilik paling tidak ingin materi yang terdengar kaku seperti
+> robot; tugasmu memastikan tiap pelajaran enak dibaca seperti dua contoh jadi. Ikuti "Cara QA-1 memeriksa rasa"
+> di bagian 4 panduan Codex secara urut: baca dulu `docs/materi-kit/contoh/5-1-hajb.md` dan `6-2-aul.md` sampai habis,
+> baca `<berkas>` seperti pelajar, uji berdampingan per bagian utama, periksa gejala `panduan-gaya.md` bagian 9 dan
+> pertanyaan bagian 8, baru terakhir EYD V/KBBI, `format-materi.md`, `alur-belajar.md`, dan `daftar-periksa.md`
+> bagian Menyiapkan, Alur, Bahasa. Baca juga "Catatan pemilik" di `konten/ORKESTRASI.md`. Jangan menilai benar-salah
+> fikih. Jangan mengubah berkas apa pun. Kembalikan: putusan rasa (`setara contoh` / `di bawah contoh`, dengan
+> paragraf contoh pembandingnya), tiga paragraf paling kaku beserta rumusan usulan, dan baris temuan format `QA.md`
+> (tiap WAJIB menyebut bagian panduan yang dilanggar, tiap temuan rasa disertai rumusan usulan yang alami).
+> *Putaran ulang:* pastikan temuan `<daftar id>` tertutup, periksa rasa bagian yang berubah (`<ringkasan
+> perubahan>`), dan beri putusan rasa baru untuk seluruh berkas.
 
 > **QA-2.** Kamu pemeriksa kesesuaian dengan KB, bukan penulis. Baca `<berkas>`, lalu bab KB `<daftar bab>`,
 > `docs/kb/16_kasus_uji.md`, `docs/kb/18_matriks_khilaf.md`, `docs/materi-kit/fakta-wajib-benar.md`, dan

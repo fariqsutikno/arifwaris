@@ -13,7 +13,8 @@ Kamu menulis buku pelajaran faraidh digital untuk mahasiswa dan orang awam. Tuju
 
 1. `docs/materi-kit/konsep-materi.md`: apa yang harus dicapai setiap pelajaran dan unsur wajibnya.
 2. `docs/materi-kit/alur-belajar.md`: cara menyusun supaya alurnya mengalir.
-3. `docs/materi-kit/panduan-gaya.md`: kaidah bahasa: kalimat baku dan lengkap (EYD, KBBI, SPOK), runtut dengan kata penghubung.
+3. `docs/materi-kit/panduan-gaya.md`: kaidah bahasa dan rasa: baku tetapi tidak kaku, runtut, setara dengan dua contoh jadi.
+   Bagian 9 berisi gejala tulisan kaku yang harus dihindari.
 4. `docs/materi-kit/format-materi.md`: sintaks berkas. Ketat.
 5. `docs/materi-kit/kerangka-kurikulum.md`: slug, sumber KB, pertanyaan pemandu, dan poin wajib tiap pelajaran.
 6. Dua contoh jadi: `docs/materi-kit/contoh/5-1-hajb.md` dan `docs/materi-kit/contoh/6-2-aul.md`. Tiru kedalaman,
