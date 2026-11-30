@@ -147,12 +147,15 @@ async function jawabDenganAi({ permintaan, idPercakapan, riwayatMentah, param, g
       const sumberContoh = rakitSumber([...await gerbang.potonganMenurutRefs(hitung.refs, madzhab), ...kandidat], mesin.entriRujukan, madzhab);
       const prompt = susunPrompt({ permintaan: { ...permintaanKartu, lanjutan: 'beri_contoh' }, sumber: sumberContoh, riwayat, hasilEngine: { baris: hitung.barisUntukAi } });
       prompt.pesan[prompt.pesan.length - 1]!.content += `\n${PETUNJUK_CONTOH}`;
+      const pemakaianContoh: { masuk: number | null; keluar: number | null }[] = [];
       const kedua = await tanyaDanPeriksa(gerbang, 'amin_contoh', prompt, {
         jumlahDalil: sumberContoh.dalil.length, jumlahPotongan: sumberContoh.potongan.length, paramAda,
         pecahanSah: himpunanPecahan(teksKartuUntukPecahan(kartu), ...teksSumber(sumberContoh), ...hitung.teksPecahan),
-      }, pemakaian);
-      // Panggilan ke-2 gagal: pakai jawaban pertama tanpa contoh; biaya tetap menghitung kedua panggilan (keputusan pemilik: lihat PR).
+      }, pemakaianContoh);
+      // Keputusan pemilik 2026-12-02: contoh yang gagal/ditolak TIDAK ditagih (pengguna tak menerimanya); jawaban pertama dipakai tanpa contoh
+      // dan biaya hanya panggilan pertama. Pemakaian contoh tetap tercatat di pemakaian_ai (berhasil=false) untuk pemantauan biaya sendiri.
       if (kedua.hasil.jenis === 'jawaban') {
+        pemakaian.push(...pemakaianContoh);
         akhir = { jawaban: { ...kedua.hasil.jawaban, perluAhli: pertama.hasil.jawaban.perluAhli ?? kedua.hasil.jawaban.perluAhli }, sumber: sumberContoh };
         contoh = hitung.tabel;
       }

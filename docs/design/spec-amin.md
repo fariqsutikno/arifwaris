@@ -209,7 +209,7 @@ glosarium, rujukan, Lab, materi, akun, koin AMIN, percakapan AMIN, privasi) dan 
    [Pilihan Claude: batas mencegah kasus raksasa]. Susun `Kasus` dengan pembantu yang sama dengan blok kasus materi
    (`kasusDariSoal`), madzhab = madzhab kartu (bawaan SYF), harta tetap (tidak ditampilkan; contoh hanya pecahan).
 3. `jalankan(kasus)` dari `packages/latihan`. Status bukan OK (`PERLU_INPUT`, `TIDAK_DIDUKUNG`, galat) → contoh dibuang;
-   jawaban pertama dipakai tanpa contoh (biaya hanya panggilan pertama).
+   jawaban pertama dipakai tanpa contoh (biaya hanya panggilan pertama; juga bila panggilan ke-2 ditolak pemeriksa).
 4. OK → panggilan kedua: sumber = jejak engine + potongan KB dari `refs`-nya; AI menjelaskan, aturan angka bagian 8
    berlaku dengan himpunan angka dari hasil engine.
 5. Balasan `contoh: TabelContoh` = baris (peran, bagian atau "terhalang <penghalang>") dari engine, + `kasus` untuk
@@ -280,7 +280,7 @@ create table mutasi_koin (id bigint generated always as identity primary key,
   `JATAH_HARIAN` (tidak menumpuk melebihi jatah) dan catat mutasi `jatah`.
 - `pakai_koin(user, jumlah, pemakaian_id)`: `update saldo_koin set saldo = saldo - least(jumlah, saldo) …` dalam satu
   pernyataan + mutasi `pakai`; tidak pernah minus; mengembalikan saldo baru.
-- Biaya = `ceil((token_masuk + token_keluar) / TOKEN_PER_KOIN)`, minimal 1, dijumlah untuk semua panggilan satu jawaban.
+- Biaya = `ceil((token_masuk + token_keluar) / TOKEN_PER_KOIN)`, minimal 1, dijumlah untuk semua panggilan yang hasilnya sampai ke pengguna; panggilan contoh (7.3) yang gagal/ditolak tidak ditagih (keputusan pemilik 2026-12-02).
   Konstanta bernama di `logika.ts`; **angka ditetapkan F6** (usulan awal `TOKEN_PER_KOIN = 2000`, `JATAH_HARIAN = 20`).
 - Syarat sebelum memanggil AI: **uang muka 1 koin** lewat `pakai_koin` (dibayar 0 → 402 `KOIN_HABIS`); sisa biaya dipotong sesudah jawaban,
   jawaban terakhir boleh menghabiskan sisa (tidak ada utang koin). Jalur 0 koin (GAGAL_AI, di luar cakupan) mengembalikan uang muka lewat
