@@ -20,10 +20,10 @@ export function bacaKbSebagaiJson(): string {
 
 /** Awal transaksi: muat semua potongan. Pemanggil menambah kueri lalu `rollback;`. */
 export const sqlMuatKb = (json: string) => `begin;
-insert into kb_potongan (id, bab, judul, isi, refs, madzhab, akar)
-  select id, bab, judul, isi, array(select jsonb_array_elements_text(refs)), madzhab, akar
-  from jsonb_to_recordset($kb$${json}$kb$::jsonb) as x(id text, bab text, judul text, isi text, refs jsonb, madzhab text, akar text)
-  on conflict (id) do update set isi = excluded.isi, madzhab = excluded.madzhab, judul = excluded.judul, refs = excluded.refs, akar = excluded.akar;`;
+insert into kb_potongan (id, bab, judul, isi, refs, madzhab, akar, pertanyaan_contoh)
+  select id, bab, judul, isi, array(select jsonb_array_elements_text(refs)), madzhab, akar, pertanyaan_contoh
+  from jsonb_to_recordset($kb$${json}$kb$::jsonb) as x(id text, bab text, judul text, isi text, refs jsonb, madzhab text, akar text, pertanyaan_contoh text)
+  on conflict (id) do update set isi = excluded.isi, madzhab = excluded.madzhab, judul = excluded.judul, refs = excluded.refs, akar = excluded.akar, pertanyaan_contoh = excluded.pertanyaan_contoh;`;
 
 /** Satu baris keluaran "label|madzhab|id~madzhab,id~madzhab,..." menurut URUTAN ASLI cari_kb (WITH ORDINALITY, bukan urut ulang). */
 export const sqlCariKb = (label: string, kueri: string, batas: number, madzhab: string) =>

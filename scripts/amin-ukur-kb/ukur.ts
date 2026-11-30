@@ -1,6 +1,6 @@
 // Hitungan murni pengukur pencarian KB: apakah potongan harapan ada di lima teratas (recall@5) dan di urutan berapa (MRR).
 // Menerima urutan id hasil `cari_kb` per soal; tidak tahu database. Pembacaan basis dan pencetakan ada di main.ts.
-import type { JenisSoal, SoalUkur } from './pertanyaan';
+import type { JenisSoal, MadzhabUkur, SoalUkur } from './pertanyaan';
 
 export const K_RECALL = 5;      // recall@5: mendekati SUMBER_POTONGAN_MAKS (6) yang dikirim ke AI; tetap 5 supaya angka antar tingkat sebanding
 export const BATAS_PERINGKAT = 10;   // MRR dihitung sampai peringkat ini; lebih jauh = 0
@@ -16,7 +16,7 @@ export interface Ringkasan {
 }
 
 // Awalan id: "04/4-4" mencakup "04/4-4-istri" tetapi bukan "04/4-40". Overlay hanya sah bila madzhab soal sama.
-export const cocokHarapan = (potongan: PotonganHasil, soal: Pick<SoalUkur, 'harapan' | 'madzhab'>): boolean =>
+export const cocokHarapan = (potongan: PotonganHasil, soal: { harapan: readonly string[]; madzhab?: MadzhabUkur | undefined }): boolean =>
   (potongan.madzhab === 'SYF' || potongan.madzhab === (soal.madzhab ?? 'SYF'))
   && soal.harapan.some(h => potongan.id === h || potongan.id.startsWith(`${h}-`));
 

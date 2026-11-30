@@ -20,9 +20,9 @@ language sql stable security invoker set search_path = public as $$
   ), korpus as (
     select count(*)::float8 as n, avg(dl) as rata from panjang
   ), frekuensi as (
-    -- tf berbobot per (potongan, kata kunci): posisi berbobot A (judul) = 3, B (isi) = 1, selebihnya 0,5.
+    -- tf berbobot per (potongan, kata kunci): posisi berbobot A (judul) = 3, D (pertanyaan contoh) = 2, B (isi) = 1, selebihnya (akar) 0,5.
     select p.id, u.lexeme as t,
-           sum(case w when 'A' then 3.0 when 'B' then 1.0 else 0.5 end) as tf, bool_or(w = 'A') as di_judul
+           sum(case w when 'A' then 3.0 when 'B' then 1.0 when 'D' then 2.0 else 0.5 end) as tf, bool_or(w = 'A') as di_judul
     from kb_potongan p, unnest(p.tsv) as u, unnest(u.weights) as w
     where u.lexeme in (select t from inti)
     group by p.id, u.lexeme

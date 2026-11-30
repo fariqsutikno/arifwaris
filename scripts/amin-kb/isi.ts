@@ -3,12 +3,12 @@
 import { createClient } from '@supabase/supabase-js';
 import type { PotonganKb } from './potong';
 
-/** Potongan + kolom pencarian turunan (akar kata); bukan bagian isi KB. */
-export type PotonganSiapIsi = PotonganKb & { akar: string };
+/** Potongan + kolom pencarian turunan (akar kata, pertanyaan contoh dipisah baris); bukan bagian isi KB. */
+export type PotonganSiapIsi = PotonganKb & { akar: string; pertanyaan_contoh: string };
 
 const UKURAN_BATCH = 100;
 
-export const idKedaluwarsa = (ada: readonly string[], baru: readonly PotonganSiapIsi[]): string[] => {
+export const idKedaluwarsa = (ada: readonly string[], baru: readonly Pick<PotonganKb, 'id'>[]): string[] => {
   const dipakai = new Set(baru.map(p => p.id));
   return ada.filter(id => !dipakai.has(id));
 };

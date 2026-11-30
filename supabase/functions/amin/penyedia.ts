@@ -23,10 +23,10 @@ export async function panggilPenyedia(daftar: readonly Penyedia[], pesan: readon
         body: JSON.stringify({ model, messages: pesan, temperature: suhu, max_tokens: TOKEN_KELUAR_MAKS, response_format: { type: 'json_object' } }),
         signal: AbortSignal.any([tenggat, AbortSignal.timeout(BATAS_WAKTU_PANGGILAN_MS)]),
       });
-      const json = respons.ok ? await respons.json().catch(() => null) : null;
+      const json = (respons.ok ? await respons.json().catch(() => null) : null) as { choices?: { message?: { content?: unknown } }[]; usage?: { prompt_tokens?: number; completion_tokens?: number } } | null;
       const isi = json?.choices?.[0]?.message?.content;
       if (typeof isi === 'string' && isi.trim()) {
-        return { ok: true, teks: isi, masuk: json.usage?.prompt_tokens ?? null, keluar: json.usage?.completion_tokens ?? null };
+        return { ok: true, teks: isi, masuk: json?.usage?.prompt_tokens ?? null, keluar: json?.usage?.completion_tokens ?? null };
       }
       console.warn('amin: penyedia gagal, coba berikutnya', model, respons.status);
     } catch {
