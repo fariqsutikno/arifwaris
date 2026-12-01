@@ -35,9 +35,19 @@ test('dialog persetujuan: Setuju merekam versi kebijakan; tolak = keluar', async
 
 test('halaman kebijakan memuat semua butir dan dan kontak', () => {
   render(<Privasi />);
-  for (const judul of [/data yang kami simpan/i, /untuk apa/i, /berapa lama/i, /di mana data disimpan/i, /pihak yang memproses/i, /hakmu/i, /kontak pengendali data/i]) {
+  for (const judul of [/data yang kami simpan/i, /untuk apa/i, /amin, teman belajar/i, /berapa lama/i, /di mana data disimpan/i, /pihak yang memproses/i, /hakmu/i, /kontak pengendali data/i]) {
     expect(screen.getByRole('heading', { name: judul })).toBeTruthy();
   }
+});
+
+test('bagian AMIN: sebut penyedia, jujur soal pelatihan, tanpa janji, tanpa angka koin', () => {
+  render(<Privasi />);
+  const teks = document.body.textContent ?? '';
+  expect(teks).toMatch(/layanan perantara AI/);
+  expect(teks).toMatch(/DeepSeek/);
+  expect(teks).toMatch(/tidak bisa menjamin/);
+  expect(teks).not.toMatch(/data(mu)? tidak dipakai (untuk )?melatih/i);
+  expect(teks).not.toMatch(/openrouter|rp\s?\d|\d+ koin/i);
 });
 
 test('halaman syarat layanan memuat semua butir', () => {
@@ -81,8 +91,8 @@ test('profil: unduh data berupa berkas JSON; hapus akun minta mengetik kalimat, 
 });
 
 test('kebijakan v2 (S9): akun yang menyetujui v1 diminta setuju ulang; halaman menyebut simpan otomatis di perangkat, retensi 30 hari, dan Hapus kasus ini', () => {
-  expect(VERSI_KEBIJAKAN_PRIVASI).toBe(6);
-  expect(perluSetujuKebijakan([{ jenis: 'kebijakan_privasi', versi: 5, setuju: true }])).toBe(true);
+  expect(VERSI_KEBIJAKAN_PRIVASI).toBe(7);
+  expect(perluSetujuKebijakan([{ jenis: 'kebijakan_privasi', versi: 6, setuju: true }])).toBe(true);
   render(<Privasi />);
   const teks = document.body.textContent ?? '';
   expect(teks).toMatch(/tersimpan otomatis di perangkat ini/);
