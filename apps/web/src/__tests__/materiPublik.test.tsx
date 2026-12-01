@@ -1,7 +1,7 @@
 import { render, screen } from '@testing-library/react';
 import { expect, it } from 'vitest';
 import { jalankan } from '@waris/latihan';
-import { daftarPelajaran } from '../konten/sumber';
+import { daftarPelajaran, daftarModul } from '../konten/sumber';
 import { bacaKasusMateri } from '../konten/materiSementara';
 import { Materi } from '../layar/belajar/Materi';
 import { ContohJadi } from '../layar/belajar/ContohJadi';
@@ -10,6 +10,8 @@ import { kasusBaru, keJson, muatLokal, simpanLokal } from '../kasus';
 it('55 pelajaran tersedia tanpa duplikat dan semuanya berlabel draf', () => {
   const pelajaran = daftarPelajaran();
   expect(pelajaran).toHaveLength(55);
+  expect(daftarModul()).toHaveLength(15);
+  expect(daftarModul().find(modul => modul.nomor === 10)?.judul).toBe('Kakek dan saudara');
   expect(new Set(pelajaran.map(isi => isi.slug)).size).toBe(55);
   expect(new Set(pelajaran.map(isi => isi.modul)).size).toBe(15);
   expect(pelajaran.every(isi => isi.perluCek)).toBe(true);

@@ -291,3 +291,5 @@ Topik wajib soal: `konsep:murtad`, `konsep:lian-dan-zina`, `konsep:laqith`, `kon
 - Materi sementara dari repo mendahului materi dengan slug sama dari snapshot/cache/database. Koreksi publik sementara dilakukan melalui berkas repo dan deploy; hapus penggabungan `materiSementara` setelah jalur terbit portal siap digunakan.
 - Dua belas fixture Lab dibundel dari folder kasus dan dibuka lewat layar contoh hanya-baca. Tidak mengubah kasus pengguna atau database produksi.
 - Cek sebelum push: pemeriksa materi 55 berkas/0 galat/43 peringatan durasi; tes materi, snapshot, blok, dan contoh: 19 lulus; bundel Vite produksi berhasil.
+- Publikasi pertama `93d77db` berhasil di `main`; deploy web dan admin Vercel sukses. Pelajaran 55/55 serta lencana draf terlihat di browser publik.
+- Judul modul publik juga dibaca dari kerangka kurikulum; ringkasan memakai judul pelajaran agar metadata lama snapshot (khususnya modul 10) tidak menyesatkan. Tes terkait sesudah penyesuaian: 65 lulus. Pemeriksaan tipe awal lulus; dua asumsi tes lama tentang materi menyusul/kuis lama sudah diperbarui dan 57 tesnya lulus ulang.

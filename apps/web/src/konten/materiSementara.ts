@@ -1,6 +1,8 @@
 // Materi publik sementara dari repo; hapus penggabungan ini setelah materi diterbitkan lewat portal.
-import { bacaPelajaran, type Pelajaran } from '@waris/content';
+import { bacaPelajaran, type Modul, type Pelajaran } from '@waris/content';
 import { bacaBerkasKasus, type Kasus } from '@waris/latihan';
+
+import kerangka from '../../../../docs/materi-kit/kerangka-kurikulum.md?raw';
 
 const berkasPelajaran = import.meta.glob('../../../../konten/materi/modul-*/*-*.md', { query: '?raw', import: 'default', eager: true });
 const pelajaranSementara = Object.entries(berkasPelajaran).map(([nama, teks]) => ({
@@ -20,4 +22,16 @@ export function bacaKasusMateri(nama: string): Kasus | undefined {
   const bacaan = bacaBerkasKasus(teks);
   if (!bacaan.berhasil) throw bacaan.galat;
   return bacaan.kasus;
+}
+
+export function gabungModulSementara(terbit: Modul[]): Modul[] {
+  const menurutNomor = new Map(terbit.map(modul => [modul.nomor, modul]));
+  for (const cocok of kerangka.matchAll(/^### Modul (\d+) · (.+)$/gm)) {
+    const nomor = Number(cocok[1]);
+    menurutNomor.set(nomor, {
+      nomor, judul: cocok[2]!,
+      ringkas: pelajaranSementara.filter(pelajaran => pelajaran.modul === nomor).map(pelajaran => pelajaran.judul).join(' · '),
+    });
+  }
+  return [...menurutNomor.values()].sort((kiri, kanan) => kiri.nomor - kanan.nomor);
 }
