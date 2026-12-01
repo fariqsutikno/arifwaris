@@ -230,3 +230,65 @@ Mesin: 0 galat, 0 peringatan.
 - Kasus: (240 juta; 3/14/7; ashl 24) cocok kasus 1 bab 16; (4/2, ashl 6); (3/2/1, ashl 6) → 04.5, 04.10, 04.11.
 
 </details>
+
+## 3-4-saudara-saudari · putaran 1
+| id | QA | tingkat | lokasi (judul bagian + kutipan ≤ 15 kata) | masalah | dasar | status |
+|----|----|---------|------------------------------------------|---------|-------|--------|
+| 3-4-saudara-saudari-1 | QA-1 | WAJIB | "Saudari sebapak: pola sama, syarat lebih ketat" · "Saudari sebapak adalah perempuan yang seayah" | Bagian dibuka definisi kamus lalu tabel, tanpa jembatan dari bagian sebelumnya. | panduan-gaya 9; daftar-periksa Alur | diperbaiki |
+| 3-4-saudara-saudari-2 | QA-1 | WAJIB | "Syarat bagian pasti" · "Empat hal harus diperiksa sebelum 1/2 atau 2/3" | Empat syarat ditumpuk dalam satu kalimat pasif. | panduan-gaya 4, 8 | diperbaiki |
+| 3-4-saudara-saudari-3 | QA-1 | WAJIB | "Hal-hal yang menggugurkannya" · "Dua keadaan lain khas saudari sebapak" | Kalimat tanpa predikat jelas lalu penanda urutan. | panduan-gaya 1, 9 | diperbaiki |
+| 3-4-saudara-saudari-4 | QA-1 | WAJIB | "Hal-hal yang menggugurkannya" · "dikenal sebagai *qarib masy'um*" | Istilah glosarium ditulis miring tanpa chip pada kemunculan pertama. | format-materi bagian 3; glosarium 15 | diperbaiki |
+| 3-4-saudara-saudari-5 | QA-1 | SARAN | "Syarat bagian pasti" · "Adapun kakek tidak diperlakukan seperti ayah" | "Adapun" tidak perlu; dua pernyataan rapat. | panduan-gaya 1, 5 | diperbaiki |
+| 3-4-saudara-saudari-6 | QA-1 | SARAN | "Saudari kandung: 1/2 atau 2/3" · "Bandingkan kedua bentuk tadi" | Dua kalimat berpola sama, rujukan tanpa benda jelas. | panduan-gaya 9 | diperbaiki |
+| 3-4-saudara-saudari-7 | QA-1 | SARAN | "Dua kasus yang tampak sama" · "Di kasus pertama … Di kasus kedua" | Paralelisme kaku. | panduan-gaya 4, 9 | diperbaiki |
+| 3-4-saudara-saudari-8 | QA-1 | SARAN | "Ringkasnya" · "Saudari kandung mendapat 1/2 bila tunggal" | Butir ringkasan sepanjang paragraf, mengulang bukan merangkum. | panduan-gaya 6, 9 | diperbaiki |
+| 3-4-1 | QA-2 | WAJIB | "Cara memeriksa saat menghitung" · "saudara kandung, lalu saudara sebapak, lalu saudara seibu" | Saudara seibu ditaruh dalam urutan kedekatan ashabah, terbaca terhijab saudara kandung. | 06.5 [R06-5]; 04.9 [R04-16] | diperbaiki |
+| 3-4-2 | QA-2 | WAJIB | "Menjadi penerima sisa karena keturunan perempuan" · "Saudari kandung mengambil sisa" | Blok `dasar` memakai R04-14 yang tidak memuat ashabah ma'al ghair. | 05.2 [R05-5] | diperbaiki |
+| 3-4-3 | QA-2 | WAJIB | "Cek pemahaman" K-3.4-1 · "rujukan: R04-14" | Kode tidak menopang kunci jawaban (ashabah ma'al ghair). | 05.2 [R05-5] | diperbaiki |
+| 3-4-4 | QA-2 | SARAN | "Hal-hal yang menggugurkannya" · contoh *qarib masy'um* pada kasus Pak Idris | Bukan kasus masy'um: sisa masih ada dan saudari sebapak dapat 1/4. | 04.11; 06.5; kasus 17 | diperbaiki |
+| 3-4-5 | QA-2 | SARAN | "Syarat bagian pasti" · "kakek tidak diperlakukan seperti ayah" | Dinyatakan tanpa khilaf Hanafi dan tanpa kode. | 08.1 [R08-1]; 18 K05-1 | diperbaiki |
+| 3-4-6 | QA-2 | SARAN | "Saudara dan saudari seibu" · "Qira'ah Sa'd bin Abi Waqqash" | Status syadz tidak disebut. | 04 [R04-17] | diperbaiki |
+
+Hasil putaran 1: QA-1 8 temuan (4 WAJIB); QA-2 6 temuan (3 WAJIB); klaim fikih diperiksa: 24.
+Putusan rasa: di bawah contoh (pembanding: `contoh/6-2-aul.md` "Kapan 'aul terjadi"; `contoh/5-1-hajb.md` "Hajb hirman: lima kaidah").
+
+## 3-4-saudara-saudari · putaran 2
+| id | QA | tingkat | lokasi (judul bagian + kutipan ≤ 15 kata) | masalah | dasar | status |
+|----|----|---------|------------------------------------------|---------|-------|--------|
+| 3-4-saudara-saudari-2 | QA-1 | WAJIB | "Syarat bagian pasti" · "Dua syarat pokok… Syarat ketiga" | Susunan menyela satu kali baca; frasa "seperti dijelaskan sesudah ini" pengumuman. | panduan-gaya 4, 9 | diperbaiki |
+| 3-4-saudara-saudari-5 | QA-1 | SARAN | pembuka sub-bagian dua kasus · "Pelajaran ini membahas aturan di balik" | Pengumuman silabus. | panduan-gaya 9 | diperbaiki |
+| N1 | QA-1 | SARAN | pembuka "Saudari sebapak" · "Ia adalah perempuan yang seayah" | Kata rujuk bersaing dengan kalimat sebelumnya. | panduan-gaya 9 | diperbaiki |
+| N2 | QA-1 | SARAN | "Saudari kandung: 1/2 atau 2/3" · "tidak ada ayah, tidak ada kakek, tidak ada" | Pengulangan "tidak ada" tiga kali. | panduan-gaya 4 | diperbaiki |
+
+Hasil putaran 2: QA-2 0 temuan baru (21 klaim diperiksa); QA-1 2 temuan baru (0 WAJIB) dan 2 temuan lama.
+
+## 3-4-saudara-saudari · pemeriksaan 3 (penutup)
+| id | QA | tingkat | lokasi (judul bagian + kutipan ≤ 15 kata) | masalah | dasar | status |
+|----|----|---------|------------------------------------------|---------|-------|--------|
+| 3-4-5 | QA-1 | WAJIB | butir "Kesalahan yang sering terjadi" · "tidak ada anak atau cucu, ayah, kakek" | Butir menempatkan kakek sebagai penghalang 1/2, bertentangan dengan bagian syarat di berkas itu sendiri. | KB 04.12 [R04-14]; fakta wajib 6 | diperbaiki |
+| (tabel) | QA-1 | WAJIB | tabel keadaan "Saudari sebapak" · "Ada saudara laki-laki kandung" | Baris keadaan itu belum ada, padahal prosa dan Ringkasnya menyebutnya. | 04.13 [R04-14] | diperbaiki |
+| (tabel) | QA-2 | WAJIB | tabel keadaan "Saudari sebapak" · "Bersama satu saudari kandung … 1/6" | Belum dibatasi "tanpa saudara laki-laki sebapak"; keadaan dua saudari sebapak bersama satu saudari kandung belum ada barisnya. | 04.13 [R04-14]; 04.14 butir 3 | diperbaiki |
+| (tabel) | QA-2 | WAJIB | tabel keadaan "Saudari sebapak" · "Ada dua saudari kandung atau lebih → Gugur" | Tanpa pengecualian "kecuali ada saudara laki-laki sebapak yang mengashabahkannya"; terbaca mutlak. | 04.13 [R04-14] | diperbaiki |
+
+Hasil: QA-1 putusan rasa akhir **setara contoh**; QA-2 memverifikasi seluruh baris tabel cocok dengan 04.12–04.13; 0 WAJIB terbuka; mesin 0 galat/0 peringatan.
+Catatan: QA-2 mengingatkan bahwa "muqasamah atau 1/3" pada bagian kakek tidak menyebut lantai 1/6 (akdariyyah, 08.3–08.4); berkas sudah menautkan rinciannya ke 10-1, jadi dibiarkan sebagai SARAN terbuka.
+
+<details><summary>Tiga paragraf paling kaku (QA-1, putaran penutup)</summary>
+
+1. "Seorang saudari sebapak bisa kehilangan seluruh bagiannya hanya karena ada saudari kandung…" → "Saudari sebapak adalah perempuan yang seayah dengan almarhum, tetapi berbeda ibu. Bagiannya mengikuti pola yang sama: 1/2, 2/3, sisa, atau gugur. Yang berbeda hanya jumlah kerabat yang harus diperiksa."
+2. "Bila saudara laki-laki kandung hadir, saudari kandung tidak lagi…" → "Bila syarat ketiga tidak terpenuhi, ia tidak lagi menerima bagian pasti, melainkan ikut mengambil sisa ([[#2b]])."
+3. Butir kesalahan 1 → "…tidak ada anak atau cucu, ayah, dan saudara laki-laki kandung; bila ada kakek, pembagian berpindah ke aturan bab 08 ([[#2a]])."
+
+</details>
+<details><summary>Peta klaim QA-2</summary>
+
+- Saudari kandung 1/2, 2/3, syarat, ashabah bil ghair, ashabah ma'al ghair, gugur oleh far'u laki-laki atau ayah → 04.12 [R04-14]; 05.2 [R05-4, R05-5]; 06 [R06-4].
+- Kakek bersama saudara: pembagian berpindah ke bab 08 (muqasamah atau 1/3); khilaf Hanafi menyamakan kakek dengan ayah → 04.6 [R04-6]; 08.1 [R08-1, R08-7]; 18 K05-1.
+- Saudari sebapak: 1/2, 2/3, 1/6 takmilah, sisa bersama saudara sebapak, daftar hijab lengkap, pengecualian mu'ashshib, tanpa qarib mubarak → 04.13 [R04-14, R04-15]; 06.5 [R06-3].
+- *Qarib masy'um* (suami, ibu, saudari kandung, saudara dan saudari sebapak; ashl 7; sebapak nol) → 04.11; 06.5; kasus 17 bab 16.
+- Saudara/saudari seibu 1/6 atau 1/3 rata, kalalah, terhijab far'u warits perempuan → 04.9 [R04-16]; 06.5 [R06-5].
+- Qira'ah Sa'd bin Abi Waqqash syadz, maknanya disepakati → 04.9 [R04-17].
+- Anak laki-laki tidak pernah terhijab hirman → 06.2 [R06-2]; fakta wajib 9.
+- Kasus: (1/2 + 1/2, ashl 2), (istri 1/8, anak pr 1/2, saudari kandung 3/8, ashl 8), (3/1/3, ashl 7), (3/1/1/1, ashl 6) → 04.3, 04.4, 04.7, 04.9, 04.12; kasus 17 bab 16.
+
+</details>
