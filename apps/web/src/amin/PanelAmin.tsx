@@ -129,23 +129,30 @@ function Butir({ butir, terakhir, ...props }: { butir: PesanTampil; terakhir: bo
         <p className="amin-sub">{t('amin.tanpa_potong')}</p>
       </div>
     );
-    case 'galat': return <Galat galat={butir.galat} terisiPada={butir.terisiPada} saatMasuk={props.saatMasuk} />;
+    case 'galat': return <Galat galat={butir.galat} terisiPada={butir.terisiPada} batas={butir.batas === true} saatMasuk={props.saatMasuk} />;
   }
 }
 
-function Galat({ galat, terisiPada, saatMasuk }: { galat: Extract<PesanTampil, { jenis: 'galat' }>['galat']; terisiPada: string | undefined; saatMasuk: (() => void) | undefined }) {
+function Galat({ galat, terisiPada, batas, saatMasuk }: { galat: Extract<PesanTampil, { jenis: 'galat' }>['galat']; terisiPada: string | undefined; batas: boolean; saatMasuk: (() => void) | undefined }) {
   if (galat === 'BELUM_MASUK') return <PerluMasuk saatMasuk={saatMasuk} />;
   if (galat === 'KOIN_HABIS') {
     const bantu = [{ id: 'glosarium' }, { id: 'faq' }, { id: 'tanya-jawab' }] as const;
     return (
       <div className="amin-sistem amin-kuning">
-        <h3><Ikon nama="koin" ukuran={18} />{t('amin.habis_judul')}</h3>
-        <p>{terisiPada ? t('amin.habis_isi_pada', { waktu: waktuIsiUlang(terisiPada) }) : t('amin.habis_isi')}</p>
+        <h3><Ikon nama="koin" ukuran={18} />{batas ? t('amin.batas_judul') : t('amin.habis_judul')}</h3>
+        <p>{isiKoin(batas, terisiPada)}</p>
         <div className="amin-tujuan">{bantu.map(tujuan => <a key={tujuan.id} className="amin-tautan" href={tautanTujuan(tujuan) ?? '#/'}><Ikon nama="buka" ukuran={16} />{labelTujuan(tujuan)}</a>)}</div>
       </div>
     );
   }
   return <div className="amin-sistem amin-netral" role="alert"><p>{galat === 'TIDAK_SAH' ? t('amin.tidak_sah') : galat === 'IZIN_GAGAL' ? t('amin.izin_gagal') : t('amin.gagal')}</p></div>;
+}
+
+// Kunci t() harus literal (cek cakupan diksi), jadi empat kombinasi ditulis eksplisit.
+function isiKoin(batas: boolean, terisiPada: string | undefined): string {
+  if (!terisiPada) return batas ? t('amin.batas_isi') : t('amin.habis_isi');
+  const waktu = waktuIsiUlang(terisiPada);
+  return batas ? t('amin.batas_isi_pada', { waktu }) : t('amin.habis_isi_pada', { waktu });
 }
 
 /** Waktu isi ulang dari server, ditampilkan dalam WIB (jatah harian berganti pukul 00.00 WIB). */

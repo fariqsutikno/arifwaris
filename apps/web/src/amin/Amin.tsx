@@ -117,7 +117,7 @@ export function Amin({ rute, sesi, repoAkun, kasusTampil, soalHitungAktif, saatM
     }
     if (balasan.saldo !== undefined) setSaldo(balasan.saldo);
     const { galat } = balasan;
-    setPesan(daftar => [...daftar, { kunci: kunciBaru('g'), jenis: 'galat', galat, ...(balasan.terisiPada ? { terisiPada: balasan.terisiPada } : {}) }]);
+    setPesan(daftar => [...daftar, { kunci: kunciBaru('g'), jenis: 'galat', galat, ...(balasan.terisiPada ? { terisiPada: balasan.terisiPada } : {}), ...(galat === 'KOIN_HABIS' && (balasan.saldo ?? 0) > 0 ? { batas: true } : {}) }]);
   }, [sumber.repo, kutipan, kartu]);
 
   const nilai = useCallback((jawaban: Jawaban, isi: 1 | -1 | null) => {
