@@ -13,7 +13,7 @@ Satu cabang dan PR per modul: materi/modul-NN atau soal/modul-NN. Modul N dari c
 |---|---|---|---|---|
 | 1 | materi/modul-01 | [draft #69](https://github.com/fariqsutikno/arifwaris/pull/69) | 70 | 0 |
 | 2 | materi/modul-02 | [PR #75](https://github.com/fariqsutikno/arifwaris/pull/75) | 90 | 0 |
-| 3 | materi/modul-03 | belum | 80 | 0 |
+| 3 | materi/modul-03 | [PR #80](https://github.com/fariqsutikno/arifwaris/pull/80) | 80 | 0 |
 | 4 | materi/modul-04 | belum | 70 | 0 |
 | 5 | materi/modul-05 | belum | 90 | 0 |
 | 6 | materi/modul-06 | belum | 60 | 0 |
@@ -36,13 +36,13 @@ Draf ff19642 belum diperiksa dalam siklus ini.
 | 1-3-peta-besar | lolos-QA | 2 putaran; mesin 0 galat/0 peringatan; 0 WAJIB kedua QA, rasa setara contoh |
 | 1-4-hibah-dan-harta-bersama | lolos-QA | 2 putaran; kedua QA bersih, rasa setara contoh; R19-5 kini dikenali pemeriksa (fix 734b942); cek folder 0 galat |
 | 2-1-rukun-syarat-sebab | lolos-QA | commit a65fffc di materi/modul-02; 4 pemeriksaan QA-1 (10→7→4→0 temuan, 7→4→2→0 WAJIB), 3 QA-2 (1→0→1→0); mesin 0 galat; rasa setara contoh |
-| 2-2-penghalang-waris | belum | — |
-| 2-3-daftar-ahli-waris | belum | — |
-| 2-4-tiga-cara-mewarisi | belum | — |
-| 3-1-enam-bagian-pasti | belum | — |
-| 3-2-orang-tua-kakek-nenek | belum | — |
-| 3-3-anak-cucu-saudari | belum | — |
-| 3-4-saudara-saudari | belum | — |
+| 2-2-penghalang-waris | lolos-QA | commit b4cbdcc; QA-1 3 putaran (5→2→0), QA-2 2 (1→0); mesin 0 galat; rasa setara contoh |
+| 2-3-daftar-ahli-waris | lolos-QA | commit b4cbdcc; QA-1 2 putaran (4→0; 4 SARAN terbuka), QA-2 2 (0 WAJIB); mesin 0 galat; rasa setara contoh |
+| 2-4-tiga-cara-mewarisi | lolos-QA | commit 8ea61cf; QA-1 3 putaran (6→2→0), QA-2 3 (2→1→0); mesin 0 galat; rasa setara contoh |
+| 3-1-enam-bagian-pasti | lolos-QA | 3 putaran + 2 verifikasi terbatas; QA-1 12 temuan (5 WAJIB, semua tertutup), QA-2 8 (2 WAJIB); mesin 0 galat/0 peringatan; rasa setara contoh |
+| 3-2-orang-tua-kakek-nenek | lolos-QA | 3 putaran + 1 verifikasi penutup; QA-1 18 temuan (5 WAJIB, tertutup), QA-2 14 (3 WAJIB); mesin 0 galat/0 peringatan; rasa setara contoh; 2 SARAN terbuka (tabel ibu, frasa 'umariyyatain) |
+| 3-3-anak-cucu-saudari | lolos-QA | 3 putaran + 1 verifikasi penutup; QA-1 18 temuan (7 WAJIB), QA-2 8 (1 WAJIB); mesin 0 galat/0 peringatan; rasa setara contoh |
+| 3-4-saudara-saudari | lolos-QA | 3 putaran + 3 verifikasi terbatas; QA-1 14 temuan (6 WAJIB), QA-2 10 (4 WAJIB); mesin 0 galat/0 peringatan; rasa setara contoh |
 | 4-1-tiga-jenis-ashabah | belum | — |
 | 4-2-urutan-ashabah | belum | — |
 | 4-3-ayah-kakek-dan-wala | belum | — |
@@ -241,6 +241,11 @@ Topik wajib soal: `konsep:murtad`, `konsep:lian-dan-zina`, `konsep:laqith`, `kon
 - Klaim dari ketiadaan nukilan: "KB belum menemukan nukilan X" JANGAN diubah menjadi "X tidak memasukkannya". Bila perbaikan gaya menuntut menyebut keterbatasan sumber, hapus klaimnya, jangan ditambal diksi. Dasar: QA-2 -33 pada 2-1-rukun-syarat-sebab; KB 02.3 dan 18.4 baris R02-1.
 - Perbaikan satu QA bisa melahirkan temuan QA lain (QA-1 minta frasa laporan dihapus, penggantinya jadi klaim tanpa dasar). Karena itu paragraf yang berubah karena temuan QA-1 dibaca ulang QA-2, dan sebaliknya; ikhtilaf diselesaikan dengan rumusan yang tepat DAN mengalir, atau dengan menghapus klaim (panduan bagian 5).
 - Suara laporan/produk ("kasusnya tetap ditandai", "dalam keterangan yang tersedia", "aplikasi menyembunyikannya") adalah temuan WAJIB berulang, bukan SARAN. Id chip istilah harus slug glosarium bab 15: muwarrits, warits, tirkah, wala, mutiq, ashabah, hawasyi ada; mauruts dan qarabah tidak ada (tulis *miring*). Dasar: QA-1 -4, -16, -25; format-materi bagian 3.
+- Pembuka bagian yang mengumumkan rencana pelajaran ("Pelajaran ini membahas…", "Perhatian sekarang beralih…") muncul lagi di 3-1, 3-2, dan 3-4 dan selalu jadi WAJIB. Mulai dari keadaan atau pertanyaan yang dijawab bagian itu. Dasar: panduan-gaya 9 "Pembuka bagian yang seragam".
+- Blok `dasar` cenderung memanjang bila satu bagian memuat beberapa klaim: 3-1 (648 karakter), 3-2 (286–295), 3-3 (314 dan 304). Aturan praktis: satu blok satu klaim, 130–260 karakter; klaim kedua dibuat blok sendiri. Dasar: format-materi blok `dasar`; QA-1 3-1-d2, W2.
+- Tabel keadaan ahli waris adalah titik salah yang paling mahal: baris kurang, atau baris tanpa pembatas ("tanpa saudara laki-laki sebapak", "sendirian"), sehingga tabel bertentangan dengan prosa dan Ringkasnya (3-2 tabel ibu, 3-4 tabel saudari sebapak). Periksa tabel lawan prosa dan lawan Ringkasnya sebelum menyerahkan berkas. Dasar: QA-2 3-4 (tiga WAJIB), 3-2-r3-1.
+- Kode rujukan dipakai untuk klaim yang tidak dimuatnya: R04-14 untuk ashabah ma'al ghair (semestinya R05-5), Ibnu al-Mundzir untuk tiga keadaan ayah (semestinya al-Mughni), R04-11 untuk 1/2 anak perempuan tunggal. Baca klaim baris KB sebelum memilih kode. Dasar: QA-2 3-4-2, ortu-1, 3-3-1.
+- Setelah putaran ketiga, sisa temuan biasanya satu paragraf atau satu blok. Verifikasi sempit (hanya bagian yang berubah) menurunkan WAJIB ke nol tanpa memulai ulang seluruh pemeriksaan; pola ini dipakai di 3-1 s.d. 3-4 dan pada 2-1.
 
 ## Catatan pemilik
 - 2026-12-01: **"lanjut modul 2–15 otomatis, per modul"** (keputusan G-Pilot). Pemilik menilai hasil per modul, bukan per pelajaran; pekerjaan berhenti hanya pada G-KB, G-Luar, G-Revisi, dan G-Gagal.
@@ -253,13 +258,16 @@ Topik wajib soal: `konsep:murtad`, `konsep:lian-dan-zina`, `konsep:laqith`, `kon
 - 2026-12-01: sampel 2-1 ditulis, diperiksa (QA-1 4 putaran, QA-2 3 putaran), lolos, dan dibaca pemilik; ikhtilaf sebab waris disetujui.
 - 2026-12-01: G-Luar ditutup: pemeriksa mengenali R19-5 (bab 19 diimpor di refs.ts) dan melewati QA.md; 1-4 lolos, cek folder 0 galat/1 peringatan. Commit 734b942, 125 tes lulus.
 - 2026-12-01: modul 2 selesai di materi/modul-02 (4 pelajaran lolos-QA, LAPORAN ditulis), cabang di-push, PR #75 dibuka bertumpuk pada #69.
+- 2026-12-01: modul 3 selesai di materi/modul-03 (4 pelajaran lolos-QA, QA.md 4 bagian, LAPORAN ditulis), cabang dibuat dari materi/modul-02 lalu di-push dan PR dibuka bertumpuk pada #75. Cek folder: 12 berkas, 0 galat, 1 peringatan (durasi 1-1). Tidak ada WAJIB terbuka, tidak ada sengketa-KB, tidak ada pelajaran ditahan.
 
 ## Gerbang aktif dan langkah lanjut
 - **Modul 1**: 1-2, 1-3, 1-4 lolos-QA; **1-1 ditahan** hanya karena istilah *fardhu kifayah* (keputusan pemilik: diputuskan terpusat di akhir, jangan diubah per pelajaran). PR #69 masih DRAFT.
 - **Modul 2**: selesai, 4/4 lolos-QA, LAPORAN ada, cek folder 0 galat/1 peringatan (peringatan = durasi 1-1). PR #75 (base `materi/modul-01`). Tidak ada WAJIB terbuka, tidak ada sengketa-KB.
 - **G-Luar 2026-12-01 sudah ditutup**: `scripts/materi-periksa.ts` melewati `QA.md`, `packages/content/src/refs.ts` mengimpor bab 19 sehingga `R19-5` dikenali. 125 tes `@waris/content` lulus. Jangan mengubah pemeriksa lagi tanpa persetujuan pemilik.
-- **Berikutnya: modul 3** (KB bab 04, 4 pelajaran: 3-1-enam-bagian-pasti, 3-2-orang-tua-kakek-nenek, 3-3-anak-cucu-saudari, 3-4-saudara-saudari). Cabang `materi/modul-03` dibuat dari `materi/modul-02` (modul 2 belum digabung). Prasyarat 3-1 (2-4) sudah ada, jadi 3-1 boleh ditulis lebih dulu.
-- **Rencana hemat token untuk modul 3**: dua sub-agen Penulis berjalan berurutan karena rantai prasyarat (3-1 → 3-2, lalu 3-3 → 3-4), atau satu Penulis menulis 3-1+3-2 dan satu lagi 3-3+3-4 setelahnya. QA-1 dan QA-2 tetap per pelajaran, konteks bersih. Batasi keluaran sub-agen 1.500–3.000 karakter; laporan panjang terpotong dan memaksa pengulangan.
+- **Modul 3**: selesai, 4/4 lolos-QA, `QA.md` dan `LAPORAN.md` ada, PR #80, cek folder 12 berkas 0 galat/1 peringatan (peringatan = durasi 1-1). PR modul 3 (base `materi/modul-02`). Tidak ada WAJIB terbuka, tidak ada sengketa-KB, tidak ada pelajaran ditahan.
+- **Berikutnya: modul 4** (KB bab 05, 3 pelajaran: 4-1-tiga-jenis-ashabah, 4-2-urutan-ashabah, 4-3-ayah-kakek-dan-wala). Cabang `materi/modul-04` dibuat dari `materi/modul-03` (modul 3 belum digabung). Prasyarat 4-1 (3-4) sudah lolos-QA. Pola kerja: satu Penulis per pelajaran, QA-1 ∥ QA-2 pada versi yang sama, satu commit per pelajaran lolos QA, lalu LAPORAN dan PR.
+- **Calon G-Luar (belum diminta)**: chip `[[...]]` bertooltip di dalam sel tabel tidak dikenali `materi:cek` (escape `\|` terbaca sebagai slug); sementara ini istilah dipindahkan ke prosa. Menunggu keputusan pemilik; pemeriksa tidak diubah.
+- **Catatan koherensi KB untuk pemilik**: 04.8 menulis "sebagian riwayat Hanbali" untuk K04-2, sedangkan 18 menandai [HNB] "tidak terhijab (zhahir madzhab)". Materi mengikuti 04.8.
 - **Jangan lupa**: `scripts/materi-periksa.test.ts` masih untracked (bukan buatan orkestrator); pemilik yang memutuskan mau di-commit atau tidak.
 
 - Cek akhir oleh Penulis: `pnpm materi:cek konten/materi`, exit1; 5berkas,3galat,1peringatan. R19-5 dua lokasi; QA.md tanpa kepala pelajaran ditolak. Kebutuhan G-Luar tambahan: kecualikan log QA atau revisi kontrak lokasi panduan; jangan membuat kepala pelajaran palsu. Kegagalan R19-5 baru kedua; tidak diulang.
