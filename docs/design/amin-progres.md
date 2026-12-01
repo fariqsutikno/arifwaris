@@ -16,7 +16,7 @@ Pola kerja: sesi Sonnet mengerjakan satu fase di branch sendiri, review Opus di 
 | F7 | Rencana pilot dan kueri pemantauan siap (PR #74). **Pilot dan deploy milik pemilik** | #74 |
 
 ## Yang harus dilakukan berikutnya (urut)
-0. Saklar tampilan web sudah ada: di produksi AMIN **mati bawaan** (tak ada jejaknya di UI). Nyalakan dengan `VITE_AMIN_AKTIF=1` di environment Vercel produksi setelah fungsi `amin` dideploy dan uji tangan lulus (detail: panduan deploy butir 0.8).
+0. Saklar fitur ada di database (`pengaturan_fitur.amin`, mati bawaan), bukan variabel build: dibaca web dan fungsi `amin`, diubah admin di portal (menu Pengaturan) atau lewat satu `update` SQL, tanpa deploy. Perlu `supabase db push` (migrasi `20261204000001`) dan deploy ulang fungsi `amin` sekali agar ikut memeriksa saklar. Hidupkan setelah uji tangan lulus (panduan deploy butir 0.8 dan bagian 5).
 1. Pemilik: ikuti `amin-panduan-deploy-dan-pilot.md` (isi secret, jalankan `pnpm amin:uji-penyedia`, putuskan angka di `amin-hitung-biaya.md`, setujui `amin-draf-privasi.md`, deploy per langkah, pilot).
 
 ## Pencarian KB (RAG): selesai A, B, C terkode (PR #77, digabung)
@@ -35,7 +35,7 @@ A+B cukup untuk pilot (recall@5 90,2% pada kumpulan ukur draf buatan Claude: bat
 
 ## Deploy produksi (2026-12-01, dijalankan atas perintah pemilik)
 Selesai: riwayat migrasi produksi diselaraskan (`supabase migration repair`: 6 versi `20261130060900..061354` ditandai reverted, 6 berkas `20261127000001..6` ditandai applied; skema dibandingkan lebih dulu, semua objeknya ada); `supabase db push` menerapkan 7 migrasi AMIN (`20261130000001` s.d. `20261203000004`); fungsi `amin` dideploy (ACTIVE, `verify_jwt` aktif); `kb_potongan` terisi 249 baris (`pnpm amin:kb --upsert --ya`); konten `ahli_waris.*` sudah terbit semua (44).
-Belum: secret `AMIN_PENYEDIA` dan `AMIN_ORIGIN` (pemilik, nilai dari `scripts/.env`); impor 20 panduan fitur (`pnpm panduan:impor` gagal karena login email dimatikan di produksi; skrip hanya memperbarui sandi acak akun impor lama `impor@arif-waris.local`, tidak membuat akun baru); `VITE_AMIN_AKTIF=1` di Vercel; uji curl dan uji tangan; opt-out pelatihan data di penyedia; teks kebijakan privasi versi 5.
+Belum: secret `AMIN_PENYEDIA` dan `AMIN_ORIGIN` (pemilik, nilai dari `scripts/.env`); impor 20 panduan fitur (`pnpm panduan:impor` gagal karena login email dimatikan di produksi; skrip hanya memperbarui sandi acak akun impor lama `impor@arif-waris.local`, tidak membuat akun baru); menghidupkan saklar AMIN (portal admin → Pengaturan); uji curl dan uji tangan; opt-out pelatihan data di penyedia; teks kebijakan privasi versi 5.
 Mode gratis: jatah harian 20 koin untuk semua pengguna, tanpa top up (angka koin dan harga tetap ditunda).
 
 ## Keputusan pemilik (belum diputuskan)
