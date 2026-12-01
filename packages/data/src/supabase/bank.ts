@@ -3,7 +3,7 @@
 // ke tabel bank_soal. RLS: baca semua, tulis admin (peran impor).
 import type { SupabaseClient } from '@supabase/supabase-js';
 import {
-  periksaCariSoal, periksaContohSoal, UKURAN_BATCH_SIMPAN_BANK, type BarisBankSoal, type RepositoriAturanPengecoh, type RepositoriBankSoal,
+  periksaCariSoal, periksaContohSoal, susunRingkasan, UKURAN_BATCH_SIMPAN_BANK, type BarisBankSoal, type BarisRingkasanBank, type RepositoriAturanPengecoh, type RepositoriBankSoal,
 } from '../bank.js';
 
 export function buatBankSupabase(klien: SupabaseClient): RepositoriBankSoal & RepositoriAturanPengecoh {
@@ -38,6 +38,15 @@ export function buatBankSupabase(klien: SupabaseClient): RepositoriBankSoal & Re
       const { data, error } = await klien.rpc('contoh_soal_kuis', { p_aturan: aturan, p_jumlah: jumlah, p_benih: benih });
       if (error) throw new Error(error.message);
       return data as string[];
+    },
+    async ringkasan() {
+      const { data, error } = await klien.from('bank_soal_ringkasan').select('tingkat, modul, jumlah');
+      if (error) throw new Error(error.message);
+      return susunRingkasan(data as BarisRingkasanBank[]);
+    },
+    async segarkanRingkasan() {
+      const { error } = await klien.rpc('segarkan_ringkasan_bank');
+      if (error) throw new Error(error.message);
     },
     async simpan(baris) {
       for (let awal = 0; awal < baris.length; awal += UKURAN_BATCH_SIMPAN_BANK) {

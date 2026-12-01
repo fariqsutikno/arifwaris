@@ -1,7 +1,7 @@
 // packages/data/src/memori/bank.ts
 // Bank soal di memori untuk tes. Kontrak sama dengan RPC cari_soal (filter, batas, determinisme terhadap benih);
 // urutan acaknya TIDAK sama dengan SQL (md5 di SQL, FNV-1a di sini), jadi jangan membandingkan kode antar implementasi.
-import { periksaCariSoal, periksaContohSoal, type BarisBankSoal, type CariSoal, type RepositoriAturanPengecoh, type RepositoriBankSoal } from '../bank.js';
+import { periksaCariSoal, periksaContohSoal, susunRingkasan, type BarisBankSoal, type BarisRingkasanBank, type CariSoal, type RepositoriAturanPengecoh, type RepositoriBankSoal } from '../bank.js';
 
 const BASIS_FNV = 0x811c9dc5;
 const KALI_FNV = 0x01000193;
@@ -37,5 +37,20 @@ export function buatMemoriBank(): RepositoriBankSoal & RepositoriAturanPengecoh 
       return urutAcak([...tabel.values()].filter(baris => baris.bentuk === 'kuis' && (baris.aturan ?? []).includes(aturan)), benih, jumlah);
     },
     async simpan(baris) { for (const isi of baris) tabel.set(isi.kode, { ...isi }); },
+    // Memori selalu dihitung dari isinya sekarang, jadi tidak perlu disegarkan.
+    async ringkasan() {
+      const hitung = new Map<string, BarisRingkasanBank>();
+      const tambah = (tingkat: BarisBankSoal['tingkat'], modul: number) => {
+        const kunci = `${tingkat}|${modul}`;
+        hitung.set(kunci, { tingkat, modul, jumlah: (hitung.get(kunci)?.jumlah ?? 0) + 1 });
+      };
+      for (const baris of tabel.values()) {
+        if ((baris.bentuk ?? 'hitung') !== 'hitung') continue;
+        tambah(baris.tingkat, 0);
+        for (const modul of new Set(baris.modul)) tambah(baris.tingkat, modul);
+      }
+      return susunRingkasan([...hitung.values()]);
+    },
+    async segarkanRingkasan() {},
   };
 }

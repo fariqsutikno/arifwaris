@@ -124,6 +124,8 @@ async function tulisKeBasisData() {
     const ditulis = await tulisBerkasIndeks(repo, BERKAS_INDEKS(keluarga), sudah => process.stderr.write(`\r  ${keluarga}: ${sudah} baris`));
     console.log(`\n${keluarga}: ${ditulis} baris ditulis`);
   }
+  await repo.segarkanRingkasan();
+  console.log('ringkasan bank disegarkan');
 }
 
 async function tulisKuisKeBasisData() {

@@ -37,11 +37,36 @@ export interface CariSoal {
   benih: string;
 }
 
+/** Jumlah soal hitung bank. `perModul` menghitung soal yang punya modul itu, jadi jumlahnya boleh melebihi `total`. */
+export interface RingkasanBank {
+  total: number;
+  perTingkat: Record<TingkatBank, number>;
+  perModul: Record<number, number>;
+}
+
+/** Satu baris tabel bank_soal_ringkasan: `modul` 0 = seluruh soal tingkat itu. */
+export interface BarisRingkasanBank { tingkat: TingkatBank; modul: number; jumlah: number }
+
+export function susunRingkasan(baris: BarisRingkasanBank[]): RingkasanBank {
+  const ringkasan: RingkasanBank = { total: 0, perTingkat: { dasar: 0, menengah: 0, sulit: 0 }, perModul: {} };
+  for (const { tingkat, modul, jumlah } of baris) {
+    if (modul === 0) {
+      ringkasan.perTingkat[tingkat] += jumlah;
+      ringkasan.total += jumlah;
+    } else ringkasan.perModul[modul] = (ringkasan.perModul[modul] ?? 0) + jumlah;
+  }
+  return ringkasan;
+}
+
 export interface RepositoriBankSoal {
   /** Kode soal acak tapi deterministik terhadap benih. Galat masukan = Error berpesan Indonesia. */
   cariSoal(masukan: CariSoal): Promise<string[]>;
   /** Upsert per kode (idempoten), per batch. Hanya peran impor (admin); anon/penulis ditolak RLS. */
   simpan(baris: BarisBankSoal[]): Promise<void>;
+  /** Angka tersimpan sejak penyegaran terakhir (bukan hitung langsung 1 juta baris). Kosong = total 0. */
+  ringkasan(): Promise<RingkasanBank>;
+  /** Hitung ulang ringkasan dari isi bank. Hanya peran impor (admin); dipanggil setelah `simpan`. */
+  segarkanRingkasan(): Promise<void>;
 }
 
 /** Persetujuan aturan pengecoh oleh tim keilmuan (per aturan, bukan per soal) dan contoh soalnya untuk diperiksa. */
