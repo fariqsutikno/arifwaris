@@ -12,8 +12,9 @@ describe('aminTersedia: layar soal = salah', () => {
     expect(tersedia('#/hitung', { soalHitungAktif: true })).toBe(false);
     expect(tersedia('#/hitung/abc/langkah/2', { soalHitungAktif: true })).toBe(false);
   });
-  it('kartu soal di dalam materi', () => {
+  it('kartu soal terlihat di dalam materi: mati; tidak terlihat: tersedia', () => {
     expect(tersedia('#/belajar/1-1-apa-itu-faraidh', { soalMateriTampil: true })).toBe(false);
+    expect(tersedia('#/belajar/1-1-apa-itu-faraidh', { soalMateriTampil: false })).toBe(true);
   });
 });
 

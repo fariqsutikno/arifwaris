@@ -76,8 +76,8 @@ describe('<Amin/> hanya di layar yang boleh', () => {
     rerender(aminDi('#/faq'));
     expect(container.querySelector('.amin-pintu')).not.toBeNull();
   });
-  it('tidak muncul bila kartu soal terpasang, dan panel menutup saat pindah ke layar soal', () => {
-    function KartuSoalPalsu() { useTandaiLayarSoal(); return null; }
+  it('tidak muncul bila kartu soal terlihat, dan panel menutup saat pindah ke layar soal', () => {
+    function KartuSoalPalsu() { const ref = useTandaiLayarSoal<HTMLDivElement>(); return <div ref={ref} />; }
     const { container, rerender } = render(<>{aminDi('#/faq')}</>);
     fireEvent.click(container.querySelector('.amin-pintu')!);
     expect(container.querySelector('.amin-panel')).not.toBeNull();
@@ -193,6 +193,15 @@ describe('<PanelAmin/>', () => {
 });
 
 describe('<MenuSorot/>', () => {
+  const sorot = (id: string) => act(() => { window.getSelection()!.selectAllChildren(document.getElementById(id)!); document.dispatchEvent(new Event('selectionchange')); });
+  it('sorotan di dalam kartu soal tanpa menu; di luarnya ada', () => {
+    Range.prototype.getBoundingClientRect = () => ({ left: 10, top: 100, width: 50, height: 10, right: 60, bottom: 110, x: 10, y: 100, toJSON: () => ({}) });
+    render(<><p id="biasa">paragraf materi</p><fieldset data-kartu-soal=""><p id="soal">pertanyaan kuis</p></fieldset><MenuSorot saatTanya={vi.fn()} /></>);
+    sorot('soal');
+    expect(screen.queryByRole('toolbar')).toBeNull();
+    sorot('biasa');
+    expect(screen.getByRole('toolbar')).toBeTruthy();
+  });
   it('aksi jalan pada pointerdown (sebelum sorotan hilang di layar sentuh)', () => {
     Range.prototype.getBoundingClientRect = () => ({ left: 10, top: 100, width: 50, height: 10, right: 60, bottom: 110, x: 10, y: 100, toJSON: () => ({}) });
     const saatTanya = vi.fn();
@@ -227,5 +236,25 @@ describe('halaman Percakapan AMIN', () => {
     fireEvent.click(screen.getByRole('button', { name: /ya, hapus/i }));
     await waitFor(() => expect(hapusPercakapanAmin).toHaveBeenCalledWith('pc'));
     expect(await screen.findByRole('alert')).toBeTruthy();
+  });
+});
+
+describe('penanda kartu soal terlihat', () => {
+  const asli = globalThis.IntersectionObserver;
+  afterEach(() => { globalThis.IntersectionObserver = asli; });
+  it('hanya terhitung selama terlihat; dua kartu tidak saling menghapus', () => {
+    const pengamat: Array<(masuk: IntersectionObserverEntry[]) => void> = [];
+    globalThis.IntersectionObserver = class { constructor(fn: (m: IntersectionObserverEntry[]) => void) { pengamat.push(fn); } observe() {} disconnect() {} } as unknown as typeof IntersectionObserver;
+    function Kartu() { const ref = useTandaiLayarSoal<HTMLDivElement>(); return <div ref={ref} />; }
+    const { container } = render(<>{aminDi('#/belajar/1-1-apa-itu-faraidh')}<Kartu /><Kartu /></>);
+    const ada = () => container.querySelector('.amin-pintu') !== null;
+    expect(ada()).toBe(true);
+    act(() => pengamat[0]!([{ isIntersecting: true } as IntersectionObserverEntry]));
+    act(() => pengamat[1]!([{ isIntersecting: true } as IntersectionObserverEntry]));
+    expect(ada()).toBe(false);
+    act(() => pengamat[0]!([{ isIntersecting: false } as IntersectionObserverEntry]));
+    expect(ada()).toBe(false);
+    act(() => pengamat[1]!([{ isIntersecting: false } as IntersectionObserverEntry]));
+    expect(ada()).toBe(true);
   });
 });
