@@ -1,5 +1,5 @@
 // Latihan: hero gelap berisi akses cepat (Soal acak di tab Soal hitung, rekomendasi paket di tab Kuis), dua tab.
-//   Soal hitung — daftar kasus per bab (DaftarSoalHitung); Kerjakan membuka kasusnya di kalkulator mode Belajar.
+//   Soal hitung — panel bank soal (SoalBank: ubin per modul dengan kesulitan pilihan) dan riwayat soal yang pernah dikerjakan (RiwayatSoal); soal dibuka di kalkulator mode Belajar.
 //   Kuis konsep — papan kuis (PapanKuis.tsx); sesi kuisnya ada di KuisKonsep.tsx.
 
 import { useEffect, useRef } from 'react';
@@ -8,9 +8,9 @@ import type { Kasus } from '../../kasus';
 import { tautanLatihan, tautanPeringkat } from '../../rute';
 import { useCahayaIkutKursor } from '../../ui/sorotan';
 import { panah, t } from '../../terjemah';
-import { DaftarSoalHitung } from './DaftarSoalHitung';
 import { SesiKuis } from './KuisKonsep';
 import { PapanKuis, RekomendasiKuis } from './PapanKuis';
+import { RiwayatSoal } from './RiwayatSoal';
 import { SoalAcak } from './SoalAcak';
 import { SoalBank } from './SoalBank';
 import { SoalKuisBank } from './SoalKuisBank';
@@ -51,7 +51,7 @@ function HalamanLatihan({ tab, kasusSekarang, saatKerjakan }: Omit<Props, 'paket
           <a className="tab-tautan" href={tautanLatihan('hitung')} aria-current={tab === 'hitung' ? 'page' : undefined}>{t('umum.soal_hitung')}</a>
           <a className="tab-tautan" href={tautanLatihan('kuis')} aria-current={tab === 'kuis' ? 'page' : undefined}>{t('latihan.kuis_konsep')}</a>
         </nav>
-        {tab === 'hitung' ? <DaftarSoalHitung kasusSekarang={kasusSekarang} saatKerjakan={saatKerjakan} /> : <PapanKuis />}
+        {tab === 'hitung' ? <RiwayatSoal kasusSekarang={kasusSekarang} saatKerjakan={saatKerjakan} /> : <PapanKuis />}
       </div>
     </main>
   );

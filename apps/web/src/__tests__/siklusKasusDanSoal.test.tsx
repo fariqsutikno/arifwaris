@@ -1,5 +1,5 @@
 // Siklus kasus dan soal (spec siklus-kasus-dan-soal): soal tinggal di Latihan, kasus di Kasusmu; soal jadi kasus lewat salinan.
-import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react';
+import { cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import { beforeEach, expect, test } from 'vitest';
 import { Aplikasi } from '../Aplikasi';
 import { kasusDariSusunan, SUSUNAN_CEPAT } from '../lab';
@@ -11,6 +11,12 @@ import { catatLatihan } from '../progres';
 import { bacaRiwayat, catatRiwayat } from '../riwayat';
 
 beforeEach(() => { cleanup(); localStorage.clear(); localStorage.setItem('arif-waris:tur:wizard', '1'); window.location.hash = '#/latihan/hitung'; });
+/** Soal belum disentuh tidak ada di daftar; dibuka lewat Soal acak di hero. */
+const bukaSoalAcak = () => {
+  const hero = within(screen.getByRole('region', { name: 'Soal acak' }));
+  fireEvent.click(hero.getByRole('button', { name: 'Acak soal' }));
+  fireEvent.click(hero.getByRole('button', { name: 'Kerjakan' }));
+};
 const kotakPertama = () => document.querySelector<HTMLInputElement | HTMLSelectElement>('.tabel-kitab tbody select, .tabel-kitab tbody input')!;
 
 test('entri lama bersumber latihan/materi tidak muncul di riwayat maupun Kasusmu, tetapi tidak dihapus', () => {
@@ -25,7 +31,7 @@ test('entri lama bersumber latihan/materi tidak muncul di riwayat maupun Kasusmu
 
 test('mengerjakan soal, isi satu kotak, keluar: soal tidak jadi kasus; dibuka lagi dari Latihan, isian kembali', async () => {
   render(<Aplikasi />);
-  fireEvent.click(screen.getAllByRole('button', { name: 'Kerjakan' })[0]!);
+  bukaSoalAcak();
   await waitFor(() => expect(kotakPertama()).not.toBeNull());
   const kotak = kotakPertama();
   const nilai = kotak instanceof HTMLSelectElement ? kotak.options[1]!.value : '1';

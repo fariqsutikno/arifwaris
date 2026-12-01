@@ -37,23 +37,28 @@ export interface CariSoal {
   benih: string;
 }
 
-/** Jumlah soal hitung bank. `perModul` menghitung soal yang punya modul itu, jadi jumlahnya boleh melebihi `total`. */
+/** Jumlah soal hitung bank. Hitungan per modul menghitung soal yang punya modul itu, jadi jumlahnya boleh melebihi `total`. */
 export interface RingkasanBank {
   total: number;
   perTingkat: Record<TingkatBank, number>;
   perModul: Record<number, number>;
+  perModulTingkat: Record<number, Record<TingkatBank, number>>;
 }
 
 /** Satu baris tabel bank_soal_ringkasan: `modul` 0 = seluruh soal tingkat itu. */
 export interface BarisRingkasanBank { tingkat: TingkatBank; modul: number; jumlah: number }
 
 export function susunRingkasan(baris: BarisRingkasanBank[]): RingkasanBank {
-  const ringkasan: RingkasanBank = { total: 0, perTingkat: { dasar: 0, menengah: 0, sulit: 0 }, perModul: {} };
+  const ringkasan: RingkasanBank = { total: 0, perTingkat: { dasar: 0, menengah: 0, sulit: 0 }, perModul: {}, perModulTingkat: {} };
   for (const { tingkat, modul, jumlah } of baris) {
     if (modul === 0) {
       ringkasan.perTingkat[tingkat] += jumlah;
       ringkasan.total += jumlah;
-    } else ringkasan.perModul[modul] = (ringkasan.perModul[modul] ?? 0) + jumlah;
+    } else {
+      ringkasan.perModul[modul] = (ringkasan.perModul[modul] ?? 0) + jumlah;
+      ringkasan.perModulTingkat[modul] ??= { dasar: 0, menengah: 0, sulit: 0 };
+      ringkasan.perModulTingkat[modul][tingkat] += jumlah;
+    }
   }
   return ringkasan;
 }

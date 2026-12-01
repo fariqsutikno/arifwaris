@@ -128,14 +128,15 @@ describe('ringkasan bank', () => {
     const bank = buatMemoriBank();
     const dasar = (n: number, modul: number[], bentuk?: 'kuis'): BarisBankSoal => ({ ...baris(n), tingkat: 'dasar', modul, ...(bentuk ? { bentuk, aturan: [] } : {}) });
     await bank.simpan([dasar(1, [3]), dasar(2, [3, 4]), { ...dasar(3, [4]), tingkat: 'sulit' }, dasar(4, [3], 'kuis')]);
-    expect(await bank.ringkasan()).toEqual({ total: 3, perTingkat: { dasar: 2, menengah: 0, sulit: 1 }, perModul: { 3: 2, 4: 2 } });
+    expect(await bank.ringkasan()).toEqual({ total: 3, perTingkat: { dasar: 2, menengah: 0, sulit: 1 }, perModul: { 3: 2, 4: 2 },
+      perModulTingkat: { 3: { dasar: 2, menengah: 0, sulit: 0 }, 4: { dasar: 1, menengah: 0, sulit: 1 } } });
   });
 
   test('supabase: membaca tabel ringkasan, menyegarkan lewat RPC', async () => {
     const rpc = vi.fn().mockResolvedValue({ error: null });
     const select = vi.fn().mockResolvedValue({ data: [{ tingkat: 'dasar', modul: 0, jumlah: 5 }, { tingkat: 'dasar', modul: 3, jumlah: 5 }], error: null });
     const bank = buatBankSupabase({ rpc, from: vi.fn(() => ({ select })) } as unknown as SupabaseClient);
-    expect(await bank.ringkasan()).toEqual({ total: 5, perTingkat: { dasar: 5, menengah: 0, sulit: 0 }, perModul: { 3: 5 } });
+    expect(await bank.ringkasan()).toEqual({ total: 5, perTingkat: { dasar: 5, menengah: 0, sulit: 0 }, perModul: { 3: 5 }, perModulTingkat: { 3: { dasar: 5, menengah: 0, sulit: 0 } } });
     await bank.segarkanRingkasan();
     expect(rpc).toHaveBeenCalledWith('segarkan_ringkasan_bank');
   });

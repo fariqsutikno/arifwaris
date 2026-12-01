@@ -31929,6 +31929,48 @@
    "id": "{angka} juta",
    "ar": null,
    "versiTerbit": 873
+  },
+  {
+   "kunci": "latihan.bank_acak_soal",
+   "halaman": "latihan",
+   "id": "Acak dari bank",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "latihan.bank_soal",
+   "halaman": "latihan",
+   "id": "soal",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "latihan.bank_dikerjakan",
+   "halaman": "latihan",
+   "id": "Kamu sudah mengerjakan {jumlah}",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "latihan.bank_belum_dikerjakan",
+   "halaman": "latihan",
+   "id": "Belum ada yang kamu kerjakan",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "latihan.bank_kesulitan",
+   "halaman": "latihan",
+   "id": "Kesulitan",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "latihan.riwayat_judul",
+   "halaman": "latihan",
+   "id": "Soal yang pernah kamu kerjakan",
+   "ar": null,
+   "versiTerbit": 873
   }
  ]
 }

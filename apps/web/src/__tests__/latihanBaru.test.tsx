@@ -36,22 +36,6 @@ describe('Soal acak', () => {
   });
 });
 
-describe('daftar soal hitung', () => {
-  it('hanya bab dengan soal berikutnya yang terbuka; mencari membuka bab yang cocok dan menyembunyikan yang lain', () => {
-    const [pertama, kedua] = daftarSoalHitung() as [SoalHitung, SoalHitung];
-    catatLatihan('hitung', pertama.kode, true, null);
-    tampilkan('hitung');
-    const kepalaBab = screen.getAllByRole('button', { expanded: true }).filter(tombol => tombol.className === 'kepala-bab');
-    expect(kepalaBab).toHaveLength(1);
-    fireEvent.change(screen.getByRole('searchbox'), { target: { value: kedua.kode } });
-    // Soal buta: yang belum dikerjakan dicari dan ditampilkan lewat kodenya, bukan judulnya.
-    expect(screen.getByText(`Soal ${kedua.kode}`)).toBeTruthy();
-    expect(screen.getAllByRole('button', { expanded: true }).filter(tombol => tombol.className === 'kepala-bab')).toHaveLength(1);
-    fireEvent.change(screen.getByRole('searchbox'), { target: { value: 'tidak-ada-soal-begini-xyz' } });
-    expect(screen.getByText('Tidak ada soal yang cocok.')).toBeTruthy();
-  });
-});
-
 describe('papan kuis', () => {
   it('menampilkan nilai terbaik dan predikatnya; belum dicoba diberi tahu terus terang', () => {
     simpanSkorPaket('bab-1', '4/5');

@@ -35,16 +35,16 @@ describe('setiap soal hitung terbit bisa dikerjakan sebagai tabel', () => {
 });
 
 describe('halaman latihan', () => {
-  it('soal hitung per bab; Kerjakan membuka soalnya; yang sudah dikerjakan bertanda dan topiknya muncul', () => {
+  it('riwayat soal: hanya yang pernah dikerjakan tampil, dengan topiknya; Pembahasan membuka soalnya', () => {
     const [pertama, kedua] = daftarSoalHitung() as [SoalHitung, SoalHitung];
     catatLatihan('hitung', kedua.kode, true, null);
     const dikerjakan: SoalHitung[] = [];
     const { container } = render(<Latihan tab="hitung" kasusSekarang={null} saatKerjakan={soal => dikerjakan.push(soal)} />);
-    expect(screen.getByRole('heading', { name: new RegExp(`^${judulTopik(pertama.bab)}`) })).toBeTruthy();
+    expect(screen.getByRole('heading', { name: 'Soal yang pernah kamu kerjakan' })).toBeTruthy();
     expect(container.textContent).not.toContain(pertama.topik);
     expect(container.textContent).toContain(kedua.topik);
-    fireEvent.click(screen.getAllByRole('button', { name: 'Kerjakan' })[0]!);
-    expect(dikerjakan).toEqual([pertama]);
+    fireEvent.click(screen.getByRole('button', { name: 'Pembahasan' }));
+    expect(dikerjakan).toEqual([kedua]);
   });
 
   it('kuis: daftar paket per bab + acak; paket acak berisi soal unik', () => {

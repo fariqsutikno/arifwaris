@@ -1,31 +1,38 @@
 // Soal hitung punya alamat #/latihan/soal/<kode>: muat ulang membuka soal yang sama dari bank soal + isianSoal (spec siklus kasus dan soal, B6).
 // Menggantikan pemulihan soal lewat riwayat/progresSoalLokal dari #53.
-import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react';
+import { cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import { beforeEach, expect, test } from 'vitest';
 import { Aplikasi } from '../Aplikasi';
-import { daftarSoalHitung } from '../konten/sumber';
+import { cariSoalHitung, daftarSoalHitung } from '../konten/sumber';
 import { bacaPercobaanSoal, bacaSemuaIsianSoal } from '../isianSoal';
 import { urutanSoalHitung } from '../layar/belajar/KuisKonsep';
 import { catatLatihan } from '../progres';
 import { bacaRiwayat } from '../riwayat';
 
 beforeEach(() => { cleanup(); localStorage.clear(); localStorage.setItem('arif-waris:tur:hasil', '1'); window.location.hash = '#/latihan/hitung'; });
+/** Soal belum disentuh tidak ada di daftar; dibuka lewat Soal acak di hero. */
+const bukaSoalAcak = () => {
+  const hero = within(screen.getByRole('region', { name: 'Soal acak' }));
+  fireEvent.click(hero.getByRole('button', { name: 'Acak soal' }));
+  fireEvent.click(hero.getByRole('button', { name: 'Kerjakan' }));
+};
+const kodeDiAlamat = () => decodeURIComponent(window.location.hash.split('/').pop()!);
 const kotakPertama = () => document.querySelector<HTMLInputElement | HTMLSelectElement>('.tabel-kitab tbody select, .tabel-kitab tbody input')!;
 const urutan = () => urutanSoalHitung(daftarSoalHitung());
 const salinTabel = () => document.querySelector('.tabel-latihan')?.textContent;
 
 test('soal yang dikerjakan beralamat #/latihan/soal/<kode>; muat ulang membuka soal, isian, hero, dan jangkar yang sama', async () => {
   render(<Aplikasi />);
-  fireEvent.click(screen.getAllByRole('button', { name: 'Kerjakan' })[0]!);
+  bukaSoalAcak();
   await waitFor(() => expect(kotakPertama()).not.toBeNull());
-  const [soal] = urutan();
-  expect(window.location.hash).toBe(`#/latihan/soal/${soal!.kode}`);
+  const soal = cariSoalHitung(kodeDiAlamat())!;
+  expect(window.location.hash).toBe(`#/latihan/soal/${soal.kode}`);
   const kotak = kotakPertama();
   const nilai = kotak instanceof HTMLSelectElement ? kotak.options[1]!.value : '1';
   fireEvent.change(kotak, { target: { value: nilai } });
   const hero = document.querySelector('.lok-hero')?.textContent;
   const tabel = salinTabel();
-  expect(hero).toMatch(/Soal 1 dari/);
+  expect(hero).toMatch(/Soal \d+ dari/);
 
   // Muat ulang: hash tetap, komponen dipasang lagi dari nol.
   cleanup();
@@ -34,7 +41,7 @@ test('soal yang dikerjakan beralamat #/latihan/soal/<kode>; muat ulang membuka s
   expect(kotakPertama().value).toBe(nilai);
   expect(document.querySelector('.lok-hero')?.textContent).toBe(hero);
   expect(salinTabel()).toBe(tabel);
-  expect(window.location.hash).toBe(`#/latihan/soal/${soal!.kode}`);
+  expect(window.location.hash).toBe(`#/latihan/soal/${soal.kode}`);
   expect(bacaRiwayat()).toEqual([]);
 });
 
