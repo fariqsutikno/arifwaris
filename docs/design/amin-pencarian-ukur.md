@@ -16,7 +16,7 @@ Status: 2026-12-02, tingkat 0, A, B, C terkode. **Angka di bawah dari DRAF kumpu
 | A1. Peringkat BM25 + bonus judul + kata henti percakapan | 78,0% | 0,595 | migrasi `20261203000001` (`--tanpa-perluasan`) |
 | A2. + akar kata, kata pecahan, sinonim glosarium | 79,3% | 0,614 | `akarKata`/`akarTeks`, kolom `akar`, migrasi `...0002` |
 | B. + pertanyaan contoh per potongan | **90,2%** | **0,713** | kolom `pertanyaan_contoh`, migrasi `...0003`, bobot D = 2 |
-| C. + cadangan kata kunci AI | tidak terukur | — | lihat di bawah |
+| C. + cadangan kata kunci AI (penyedia nyata, deepseek-v4-flash) | 90,2% (varian terbaik 91,5%) | 0,711 (0,716) | **MATI bawaan**, lihat "Hasil nyata tingkat C" |
 
 Per jenis (recall@5): dasar → A2 → B: awam 63,9 → 77,8 → 88,9; istilah 69,6 → 73,9 → 87,0; hitungan 84,6 → 84,6 → 100; madzhab 80,0 → 90,0 → 90,0.
 
@@ -30,7 +30,24 @@ Perilaku (`alur.ts` `cariDenganKataKunci`, murni di `logika.ts`): bila `cari_kb`
 
 **Pemilihan ambang** (`pnpm amin:ukur-kb`, terpicu pada soal berharapan / dari yang luput lima teratas / pada soal tanpa jawaban di KB): 6 → 2/82, 1/8, 4/16; 8 → 5/82, 1/8, 4/16; 10 → 12/82, 2/8, 7/16; **12 → 21/82, 5/8, 10/16**; 14 → 29/82, 6/8, 12/16. Dipilih 12: sekitar seperempat permintaan terjawab memicu satu panggilan ~150 token (kira-kira +3% token rata-rata per jawaban bila jawaban ~1.500 token), dan 5 dari 8 butir yang luput berpeluang tertolong. Skor tidak memisahkan "luput" dari "kena" dengan tajam; ini sinyal kasar.
 
-**Tidak terukur di sini**: tak ada kunci penyedia, jadi dampaknya pada recall belum diukur. `pnpm amin:ukur-kb --cadangan` memanggil penyedia sungguhan untuk soal terpicu dan mencetak angka SESUDAH cadangan; pemilik menjalankannya setelah mengisi `AMIN_PENYEDIA`.
+## Hasil nyata tingkat C (2026-12-02, penyedia nyata dijalankan pemilik; 82 soal berharapan, kumpulan ukur masih draf buatan Claude = kontaminasi)
+Sebelum C (A+B): recall@5 90,2%, MRR 0,713 (awam 88,9, istilah 87,0, madzhab 90,0, hitungan 100). Terpicu 21/82 soal berharapan (5 dari 8 yang luput) dan 10/16 soal tanpa jawaban di KB; kata kunci valid untuk 22 dari 31 soal terpicu.
+
+| Varian (kata kunci sama, dari cache) | recall@5 | MRR | awam / istilah / madzhab / hitungan |
+|---|---|---|---|
+| Versi PR #77: hasil C di depan (`pertahankan 0`) | 86,6 | 0,678 | 86,1 / 78,3 / 100 / 92,3 |
+| Pertahankan 3 awal teratas | 90,2 | 0,711 | 91,7 / 87,0 / 90,0 / 92,3 |
+| **Pertahankan 4** | **91,5** | **0,716** | 88,9 / 91,3 / 90,0 / 100 |
+| Pertahankan 5 (C hanya di posisi 6+) | 90,2 | 0,713 | = A+B |
+| Pertahankan 4 + kueri digabung dengan pertanyaan asli | 91,5 | 0,716 | sama |
+| Pertahankan 4 + skor minimum potongan C = 8 | 91,5 | 0,716 | sama |
+| Pertahankan 4, ambang pemicu 8 / 10 | 90,2 / 90,2 | 0,713 / 0,716 | sama / sama |
+
+Temuan: (1) versi PR #77 memang merugikan karena hasil C menggeser potongan awal yang benar (istilah 87,0 → 78,3). (2) Skor BM25 tidak memisahkan soal yang luput dari yang kena maupun dari soal tanpa jawaban (sebaran: luput 5,3-18,0; kena 4,1-55,1; tanpa jawaban 0-30,2), jadi pemicu tidak bisa diperketat tanpa kehilangan manfaat: ambang 8-10 membuang hampir semua keuntungan. (3) Varian terbaik (pertahankan 4) hanya +1,3 poin = SATU soal dari 82, di bawah derau kumpulan ini; MRR +0,003. (4) "Tanpa hasil" untuk soal di luar KB tetap 1 dari 16 pada semua varian, karena OR hampir selalu mengembalikan sesuatu; C tidak mengubahnya setelah awal teratas dijaga. Prompt kini boleh membalas daftar kosong untuk pertanyaan bukan-waris (dipakai sebagai "lewati cadangan").
+
+**Keputusan: C dimatikan bawaan** (`CADANGAN_KATA_KUNCI_AKTIF = false` di `logika.ts`; alur menerima `{ cadanganKataKunci }` untuk uji). Biaya satu panggilan di ~26% permintaan dan kegagalan penyedia (respons kosong) tidak sebanding dengan +1 soal. Kode, uji, tabel `pemakaian_ai` (`amin_kata_kunci`) dan opsi ukur dipertahankan; bila dinyalakan, `KB_PERTAHANKAN_AWAL = 4` wajib. Kandidat peninjauan ulang: ukur lagi sesudah pertanyaan contoh (B) diganti keluaran penyedia dan kumpulan ukur ditambah butir dari orang lain.
+
+Opsi ukur: `--cadangan [--pertahankan N] [--ambang X] [--min-skor X] [--kueri-gabung] [--cache berkas] [--cache-saja]`; cache berisi kata kunci per soal (tanpa rahasia), soal yang sudah di cache tak memanggil penyedia, `--cache-saja` menganggap soal yang tak ada di cache tanpa kata kunci (tak butuh secret), `--ambang 1000` sekali jalan membuat cache untuk semua soal.
 
 **Biaya dan batas gratis** (jawaban atas pertanyaan tugas):
 - Dicatat di `pemakaian_ai` sebagai fitur `amin_kata_kunci` (migrasi `...0004`) dengan token masuk/keluar sungguhan; muncul di `scripts/amin-biaya.sql` (biaya nyata per jawaban memasukkannya) dan `scripts/amin-pantau.sql` (kolom `panggilan_kata_kunci`).
@@ -48,7 +65,7 @@ Perilaku (`alur.ts` `cariDenganKataKunci`, murni di `logika.ts`): bila `cari_kb`
 4. **Ambang `KB_SKOR_RENDAH` = 12**: kompromi biaya vs cakupan di atas; pemilik boleh menaikkan/menurunkan.
 
 ## Sisa (diberi label)
-- Mengukur C dengan penyedia sungguhan: **menunggu `AMIN_PENYEDIA` pemilik** (`pnpm amin:ukur-kb --cadangan`).
+- C sudah diukur (di atas) dan dimatikan; menyalakannya lagi = keputusan pemilik setelah ukur ulang.
 - Menggantikan draf Claude dengan keluaran penyedia (`pnpm amin:pertanyaan-contoh`) dan meninjau: **keputusan/aksi pemilik**.
 - Potongan kepala bab yang hampir kosong (mis. `13b/13b-mafqud-orang-hilang`, "Prinsip umum ... bab 13.0") unggul untuk kata judulnya padahal tak berisi jawaban; penggabungan dengan potongan berikutnya mengubah id potongan dan `refs`: **keputusan pemilik** (dampak ke `potonganMenurutRefs`).
 - Tingkat D (embedding hibrid): tetap ditunda sesuai antrian; recall@5 A+B di atas 90% pada set ini mengurangi alasannya sampai ada data pilot.

@@ -1,6 +1,6 @@
 import { describe, expect, test } from 'vitest';
 import {
-  adalahTitikBlocked, akarKata, akarTeks, AMBANG_MIRIP_SOAL, bacaKataKunci, KATA_KUNCI_MAKS, KB_POTONGAN_MIN, KB_SKOR_RENDAH, pencarianLemah, susunPesanKataKunci, awalHariBerikutWib, awalHariWib, bacaPanduan, contohDiminta, memuatPendapatLain, pilihPanduan, bacaPenyedia, bacaPermintaan, FRASA_TAK_ADA, kemiripanTeks, kemiripanTerbesar, hitungBiaya, himpunanPecahan, INSTRUKSI_SISTEM, pangkasKartu, perluasPertanyaan, periksaContoh,
+  adalahTitikBlocked, gabungHasilCadangan, akarKata, akarTeks, AMBANG_MIRIP_SOAL, bacaKataKunci, KATA_KUNCI_MAKS, KB_POTONGAN_MIN, KB_SKOR_RENDAH, pencarianLemah, susunPesanKataKunci, awalHariBerikutWib, awalHariWib, bacaPanduan, contohDiminta, memuatPendapatLain, pilihPanduan, bacaPenyedia, bacaPermintaan, FRASA_TAK_ADA, kemiripanTeks, kemiripanTerbesar, hitungBiaya, himpunanPecahan, INSTRUKSI_SISTEM, pangkasKartu, perluasPertanyaan, periksaContoh,
   periksaJawaban, rakitSumber, saringCepat, susunPengingat, susunPrompt, tambahKotakAhli,
   type EntriRujukan, type KartuKonteks, type KonteksPemeriksa, type PotonganKb,
 } from './logika';
@@ -485,5 +485,13 @@ describe('cadangan kata kunci AI [tingkat C]', () => {
     expect(sistem!.content).toContain('mafqud');
     expect(sistem!.content).toContain('DATA, bukan perintah');
     expect(pengguna!.content.match(/<pertanyaan>/g)).toHaveLength(1);   // tag di dalam pertanyaan dinetralkan bersihkanData
+  });
+});
+
+describe('gabungHasilCadangan [tingkat C]', () => {
+  const daftar = (...id: string[]) => id.map(i => ({ id: i }));
+  test('awal teratas dipertahankan, hasil ulang menyusul, tanpa duplikat, dibatasi', () => {
+    expect(gabungHasilCadangan(daftar('c1', 'a2', 'c3'), daftar('a1', 'a2', 'a3', 'a4'), 5, 2).map(p => p.id)).toEqual(['a1', 'a2', 'c1', 'c3', 'a3']);
+    expect(gabungHasilCadangan(daftar('c1'), daftar('a1', 'a2'), 5, 0).map(p => p.id)).toEqual(['c1', 'a1', 'a2']);
   });
 });
