@@ -20,7 +20,6 @@ const jawabanDari = (minta: PermintaanAmin, idPercakapan: string, idPesan: strin
   const sengketa = /gugat|sengketa|menolak bagi/.test(teks);
   const biaya = contoh ? 2 : 1;
   return {
-    aminAktif: async () => true,
     biaya,
     jawaban: {
       jenis: 'jawaban', idPercakapan, idPesan, biaya, cakupan: 'waris',
@@ -35,6 +34,7 @@ const jawabanDari = (minta: PermintaanAmin, idPercakapan: string, idPesan: strin
 
 export function buatAminPalsu(opsi: { jedaMs?: number } = {}): RepositoriAmin {
   let saldo = JATAH_AWAL;
+  let hidup = true;
   let urut = 0;
   const percakapan: PercakapanAmin[] = [];
   const mutasi: MutasiKoin[] = [{ id: 'm0', jumlah: JATAH_AWAL, jenis: 'jatah', pada: new Date().toISOString() }];
@@ -42,6 +42,8 @@ export function buatAminPalsu(opsi: { jedaMs?: number } = {}): RepositoriAmin {
   const idBaru = (awalan: string) => `${awalan}${++urut}`;
 
   return {
+    aminAktif: async () => hidup,
+    aturAminAktif: async aktif => { hidup = aktif; },
     async tanyaAmin(minta): Promise<BalasanAmin> {
       await jeda();
       if (saldo < 1) return { ok: false, galat: 'KOIN_HABIS', saldo, terisiPada: new Date(Date.now() + 24 * 60 * 60 * 1000).toISOString() };

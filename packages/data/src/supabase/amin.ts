@@ -17,6 +17,11 @@ export function buatAminSupabase(klien: SupabaseClient): RepositoriAmin {
       const baris = await hasil(klien.from('pengaturan_fitur').select('aktif').eq('kunci', 'amin').maybeSingle());
       return baris?.aktif === true;
     },
+    async aturAminAktif(aktif) {
+      // Tanpa baris terubah (bukan admin, RLS menyaring diam-diam) = galat, bukan sukses palsu.
+      const baris = await hasil(klien.from('pengaturan_fitur').update({ aktif }).eq('kunci', 'amin').select('kunci'));
+      if (!baris?.length) throw new Error('Hanya admin yang bisa mengubah saklar AMIN.');
+    },
     async tanyaAmin(permintaan) {
       const { data, error } = await klien.functions.invoke('amin', { body: permintaan });
       if (!error) return data as BalasanAmin;

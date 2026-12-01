@@ -32,6 +32,7 @@ const repoAkunDari = (amin: RepositoriAmin, izin = false) => ({
   amin, pengguna: { bacaPersetujuan: async () => (izin ? [{ jenis: 'ai_konteks', setuju: true }] : []), aturPersetujuan: vi.fn().mockResolvedValue(undefined) },
 }) as never;
 const repoAmin = (tambah: Partial<RepositoriAmin> = {}): RepositoriAmin => ({
+  aminAktif: vi.fn().mockResolvedValue(true), aturAminAktif: vi.fn().mockResolvedValue(undefined),
   tanyaAmin: vi.fn().mockResolvedValue({ ok: true, saldo: 10, ...jawaban() }),
   bacaDaftarPercakapanAmin: vi.fn().mockResolvedValue([]), bacaPercakapanAmin: vi.fn().mockResolvedValue(null),
   hapusPercakapanAmin: vi.fn().mockResolvedValue(undefined), nilaiPesanAmin: vi.fn().mockResolvedValue(undefined),

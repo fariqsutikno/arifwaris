@@ -62,9 +62,14 @@ export interface MutasiKoin { id: string; jumlah: number; jenis: 'jatah' | 'paka
 /** `jatah` = isi ulang harian; saldo yang sudah sebesar itu tidak perlu dijanjikan "terisi lagi". */
 export interface SaldoKoin { saldo: number | null; jatah: number | null; mutasi: MutasiKoin[] }
 
-export interface RepositoriAmin {
-  /** Saklar fitur `pengaturan_fitur.amin`; boleh dibaca tanpa masuk. Melempar bila gagal (pemanggil menganggapnya mati). */
+/** Saklar fitur `pengaturan_fitur.amin` (mati bawaan): dibaca siapa saja, diubah hanya admin (RLS). */
+export interface SaklarAmin {
+  /** Melempar bila gagal (pemanggil menganggapnya mati). */
   aminAktif(): Promise<boolean>;
+  aturAminAktif(aktif: boolean): Promise<void>;
+}
+
+export interface RepositoriAmin extends SaklarAmin {
   /** Tidak melempar: kegagalan jaringan menjadi `{ ok: false, galat: 'GAGAL_AI' }`. */
   tanyaAmin(permintaan: PermintaanAmin): Promise<BalasanAmin>;
   bacaDaftarPercakapanAmin(): Promise<RingkasPercakapan[]>;
