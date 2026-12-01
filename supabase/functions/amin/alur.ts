@@ -5,7 +5,7 @@
 // Aturan koin: luar_cakupan, soal_latihan, dan GAGAL_AI = 0 koin (hitungBiaya tidak dipanggil); selain itu biaya = jumlah
 // yang benar-benar terpotong (pakai_koin), bukan taksiran.
 import {
-  adalahTitikBlocked, bacaKataKunci, bacaPanduan, bacaPermintaan, BATAS_GRATIS_BER_AI_HARIAN, BATAS_PERMINTAAN_HARIAN, UANG_MUKA_KOIN, contohDiminta, FITUR_KATA_KUNCI, gabungHasilCadangan, hitungBiaya, himpunanPecahan, JATAH_HARIAN, kemiripanTerbesar,
+  adalahTitikBlocked, bacaKataKunci, CADANGAN_KATA_KUNCI_AKTIF, bacaPanduan, bacaPermintaan, BATAS_GRATIS_BER_AI_HARIAN, BATAS_PERMINTAAN_HARIAN, UANG_MUKA_KOIN, contohDiminta, FITUR_KATA_KUNCI, gabungHasilCadangan, hitungBiaya, himpunanPecahan, JATAH_HARIAN, kemiripanTerbesar,
   pangkasKartu, pencarianLemah, periksaContoh, periksaJawaban, perluasPertanyaan, PETUNJUK_CONTOH, pilihPanduan, rakitSumber, RIWAYAT_PESAN_MAKS,
   saringCepat, SUHU_KATA_KUNCI, SUMBER_POTONGAN_MAKS, susunPengingat, susunPesanKataKunci, susunPrompt, tambahKotakAhli, teksKartuUntukPecahan, awalHariBerikutWib,
   type Dalil, type IdTujuan, type JawabanAmin, type KartuKonteks, type Lanjutan, type Madzhab, type PerluAhli, type PermintaanAmin,
@@ -70,7 +70,9 @@ const tolak = (status: number, galat: 'BELUM_MASUK' | 'KOIN_HABIS' | 'TIDAK_SAH'
 
 // ─── Alur utama ──────────────────────────────────────────────────────────────
 
-export async function jawab(json: unknown, gerbang: Gerbang, mesin: Mesin): Promise<HasilJawab> {
+export interface OpsiJawab { cadanganKataKunci?: boolean }
+
+export async function jawab(json: unknown, gerbang: Gerbang, mesin: Mesin, { cadanganKataKunci = CADANGAN_KATA_KUNCI_AKTIF }: OpsiJawab = {}): Promise<HasilJawab> {
   const baca = bacaPermintaan(json);
   if (!baca.ok) return tolak(400, 'TIDAK_SAH');
   const [param, labelSah] = await Promise.all([gerbang.paramDinamis(), gerbang.labelPeran()]);
@@ -103,7 +105,7 @@ export async function jawab(json: unknown, gerbang: Gerbang, mesin: Mesin): Prom
   if (muka.dibayar < UANG_MUKA_KOIN) return tolak(402, 'KOIN_HABIS', { terisiPada, saldo: muka.saldo });
   const bebasBiaya = () => gerbang.kembalikanKoin(muka.dibayar);
   try {
-    return await jawabDenganAi({ permintaan, idPercakapan, riwayatMentah: riwayatMentah ?? [], param, gerbang, mesin, sisaSaldo: muka.saldo, bebasBiaya });
+    return await jawabDenganAi({ permintaan, idPercakapan, riwayatMentah: riwayatMentah ?? [], param, gerbang, mesin, sisaSaldo: muka.saldo, bebasBiaya, cadanganKataKunci });
   } catch (galat) {
     await bebasBiaya().catch(() => undefined);
     throw galat;
@@ -112,16 +114,16 @@ export async function jawab(json: unknown, gerbang: Gerbang, mesin: Mesin): Prom
 
 interface Konteks {
   permintaan: PermintaanAmin; idPercakapan: string | undefined; riwayatMentah: readonly BarisPesan[]; param: ParamDinamis;
-  gerbang: Gerbang; mesin: Mesin; sisaSaldo: number; bebasBiaya: () => Promise<number>;
+  gerbang: Gerbang; mesin: Mesin; sisaSaldo: number; bebasBiaya: () => Promise<number>; cadanganKataKunci: boolean;
 }
 
-async function jawabDenganAi({ permintaan, idPercakapan, riwayatMentah, param, gerbang, mesin, sisaSaldo, bebasBiaya }: Konteks): Promise<HasilJawab> {
+async function jawabDenganAi({ permintaan, idPercakapan, riwayatMentah, param, gerbang, mesin, sisaSaldo, bebasBiaya, cadanganKataKunci }: Konteks): Promise<HasilJawab> {
   // Tanpa persetujuan ai_konteks isi kartu dibuang; halaman dan judul tetap [spec 2 langkah 4].
   const kartu = (await gerbang.izinKonteks()) ? permintaan.kartu : pangkasKartu(permintaan.kartu);
   const madzhab: Madzhab = 'kasus' in kartu ? kartu.kasus.madzhab : 'SYF';
   const panduan = pilihPanduan((await gerbang.panduanFitur()).flatMap(isi => bacaPanduan(isi) ?? []), permintaan.pertanyaan, PANDUAN_MAKS);
   // Ada panduan yang cocok = pertanyaan cara pakai aplikasi: pencarian KB lemah itu wajar, cadangan kata kunci (berbayar token) dilewati.
-  const kandidat = await kumpulkanKandidat(permintaan, kartu, madzhab, gerbang, panduan.length === 0);
+  const kandidat = await kumpulkanKandidat(permintaan, kartu, madzhab, gerbang, cadanganKataKunci && panduan.length === 0);
   const sumber = rakitSumber(kandidat, mesin.entriRujukan, madzhab);
   const riwayat = bacaRiwayat(riwayatMentah);
   const paramAda = (id: IdTujuan, nilai: string) => paramTujuanAda(id, nilai, param, mesin);

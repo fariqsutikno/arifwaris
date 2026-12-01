@@ -1,6 +1,7 @@
 import { describe, expect, test } from 'vitest';
-import { jawab } from './alur.ts';
+import { jawab, type OpsiJawab } from './alur.ts';
 import { buatGerbangPalsu, type OpsiPalsu } from './gerbangPalsu.ts';
+import { CADANGAN_KATA_KUNCI_AKTIF } from './logika.ts';
 import { mesin } from './mesin.ts';
 
 const kartuHasil = {
@@ -9,9 +10,9 @@ const kartuHasil = {
 const ok = (jawaban = 'Istri mendapat 1/8 karena ada anak ⟦0⟧.', ubah: Record<string, unknown> = {}) => JSON.stringify(
   { cakupan: 'waris', jawaban, rujukan: ['⟦0⟧'], tujuan: null, lanjutan: [], contohKasus: null, perluAhli: null, ...ubah });
 const contohKasus = { pewaris: 'laki-laki', ahliWaris: [{ kunci: 'ISTRI', jumlah: 1 }, { kunci: 'IBU', jumlah: 1 }, { kunci: 'ANAK_PR', jumlah: 2 }] };
-const tanya = (opsi: OpsiPalsu, minta: Record<string, unknown> = {}) => {
+const tanya = (opsi: OpsiPalsu, minta: Record<string, unknown> = {}, opsiJawab: OpsiJawab = {}) => {
   const palsu = buatGerbangPalsu(opsi);
-  return { ...palsu, hasil: jawab({ pertanyaan: 'Kalau ada dua anak perempuan bagaimana?', kartu: kartuHasil, ...minta }, palsu.gerbang, mesin) };
+  return { ...palsu, hasil: jawab({ pertanyaan: 'Kalau ada dua anak perempuan bagaimana?', kartu: kartuHasil, ...minta }, palsu.gerbang, mesin, opsiJawab) };
 };
 
 describe('contoh berangka [spec 7]', () => {
@@ -178,7 +179,7 @@ describe('cadangan kata kunci AI saat pencarian KB lemah [tingkat C]', () => {
   const umum = { halaman: 'umum', judul: 'Beranda', rute: 'beranda' };
   const kataKunci = JSON.stringify({ kata_kunci: ['hajb', 'terhalang', 'anak laki-laki'] });
   const jawabanHajb = ok('Hajb adalah terhalangnya ahli waris ⟦0⟧.');
-  const tanyaUmum = (opsi: OpsiPalsu, minta: Record<string, unknown> = {}) => tanya(opsi, { kartu: umum, pertanyaan: 'Kenapa istri dapat seperempat?', ...minta });
+  const tanyaUmum = (opsi: OpsiPalsu, minta: Record<string, unknown> = {}, nyala = true) => tanya(opsi, { kartu: umum, pertanyaan: 'Kenapa istri dapat seperempat?', ...minta }, { cadanganKataKunci: nyala });
 
   test('pencarian lemah: satu panggilan kata kunci dulu, dicatat tersendiri, TIDAK ditagih dan tak menambah hitungan permintaan', async () => {
     const { hasil, catatan } = tanyaUmum({ keluaran: [kataKunci, ok('Hajb adalah terhalangnya ahli waris ⟦0⟧.')], skorCari: 1 });
@@ -204,6 +205,12 @@ describe('cadangan kata kunci AI saat pencarian KB lemah [tingkat C]', () => {
     const denganPanduan = tanyaUmum({ keluaran: [jawabanHajb], skorCari: 1, panduan: [{ judul: 'Menyimpan kasus', isi: 'cara menyimpan kasus', tujuan: 'materi', paramTujuan: 'hajb' }] }, { pertanyaan: 'Bagaimana cara menyimpan kasus?' });
     await denganPanduan.hasil;
     expect(denganPanduan.catatan.pesanDikirim).toHaveLength(1);
+  });
+  test('mati bawaan: pencarian lemah tidak memanggil penyedia tambahan', async () => {
+    const mati = tanya({ keluaran: [jawabanHajb], skorCari: 1 }, { kartu: umum, pertanyaan: 'Kenapa istri dapat seperempat?' });
+    await mati.hasil;
+    expect(mati.catatan.pesanDikirim).toHaveLength(1);
+    expect(CADANGAN_KATA_KUNCI_AKTIF).toBe(false);
   });
   test('keluaran kata kunci rusak: pakai hasil awal, tetap dijawab, panggilan dicatat gagal', async () => {
     const { hasil, catatan } = tanyaUmum({ keluaran: ['bukan json', ok('Hajb adalah terhalangnya ahli waris ⟦0⟧.')], skorCari: 1 });

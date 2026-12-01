@@ -294,7 +294,9 @@ export const KATA_KUNCI_PANJANG_MAKS = 24;
 export const SUHU_KATA_KUNCI = 0;
 export const FITUR_KATA_KUNCI = 'amin_kata_kunci';   // baris pemakaian_ai tersendiri; tidak dihitung batas harian dan tidak ditagih koin
 
-export const KB_PERTAHANKAN_AWAL = 3;     // potongan awal teratas yang tak boleh tergeser hasil cadangan
+export const KB_PERTAHANKAN_AWAL = 4;     // potongan awal teratas yang tak boleh tergeser hasil cadangan (sapuan 0-5: 4 satu-satunya yang tak menurunkan jenis mana pun)
+/** MATI bawaan: ukur nyata dengan penyedia (docs/design/amin-pencarian-ukur.md) menunjukkan paling banyak +1 soal dari 82; nyalakan dengan mengubah ini, tanpa kode lain. */
+export const CADANGAN_KATA_KUNCI_AKTIF = false;
 export const pencarianLemah = (hasil: { jumlah: number; skorTertinggi: number }, ambang = KB_SKOR_RENDAH): boolean =>
   hasil.jumlah < KB_POTONGAN_MIN || hasil.skorTertinggi < ambang;
 

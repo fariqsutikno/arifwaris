@@ -53,22 +53,29 @@ console.log(`cadangan kata kunci (skor < ${ambang} atau < ${KB_POTONGAN_MIN} pot
 
 let akhir = hasil;
 if (argumen.includes('--cadangan')) {
-  await import('../env');   // memuat scripts/.env hanya untuk mode ini
-  const penyedia = bacaPenyedia(process.env.AMIN_PENYEDIA);
-  if (!penyedia.ok) { console.error(`${penyedia.galat}\n--cadangan butuh secret AMIN_PENYEDIA (bentuk: supabase/functions/amin/.env.example).`); process.exit(1); }
   const terpicu = hasil.filter(h => lemah({ jumlah: h.urutan.length, skorTertinggi: h.urutan[0]?.skor ?? 0 }));
+  // Cache: id → kata kunci ([] = penyedia menolak/bukan topik waris). Soal yang sudah ada di cache tak memanggil penyedia; bila semua terpicu
+  // sudah ada, secret tak dibutuhkan sama sekali (varian dapat disapu offline).
   const kataKunci = new Map<string, string[]>(berkasCache && existsSync(berkasCache) ? Object.entries(JSON.parse(readFileSync(berkasCache, 'utf8')) as Record<string, string[]>) : []);
-  for (const { soal } of terpicu) {
-    if (kataKunci.has(soal.id)) continue;
-    const ai = await panggilPenyedia(penyedia.penyedia, susunPesanKataKunci(soal.pertanyaan), SUHU_KATA_KUNCI);
-    const kata = ai.ok ? bacaKataKunci(ai.teks) : null;
-    if (kata) kataKunci.set(soal.id, kata);
+  const belum = terpicu.filter(h => !kataKunci.has(h.soal.id));
+  if (belum.length && argumen.includes('--cache-saja')) belum.forEach(h => kataKunci.set(h.soal.id, []));   // cache lama tak menyimpan penolakan: anggap tanpa kata kunci
+  else if (belum.length) {
+    await import('../env');   // memuat scripts/.env hanya bila ada soal yang perlu penyedia
+    const penyedia = bacaPenyedia(process.env.AMIN_PENYEDIA);
+    if (!penyedia.ok) {
+      console.error(`${penyedia.galat}\n--cadangan butuh secret AMIN_PENYEDIA, atau --cache yang memuat semua soal terpicu. Belum ada di cache (${belum.length}): ${belum.map(h => h.soal.id).join(', ')}\nUntuk cache lengkap bagi semua varian, jalankan sekali dengan --ambang 1000.`);
+      process.exit(1);
+    }
+    for (const { soal } of belum) {
+      const ai = await panggilPenyedia(penyedia.penyedia, susunPesanKataKunci(soal.pertanyaan), SUHU_KATA_KUNCI);
+      kataKunci.set(soal.id, (ai.ok ? bacaKataKunci(ai.teks) : null) ?? []);
+    }
   }
   if (berkasCache) writeFileSync(berkasCache, JSON.stringify(Object.fromEntries(kataKunci)));
   const gabungKueri = argumen.includes('--kueri-gabung');
-  const ulang = cari(terpicu.flatMap(({ soal }) => kataKunci.has(soal.id) ? [{ id: soal.id, teks: perluasPertanyaan(`${gabungKueri ? `${soal.pertanyaan} ` : ''}${kataKunci.get(soal.id)!.join(' ')}`), madzhab: madzhabSoal(soal) }] : []));
+  const ulang = cari(terpicu.flatMap(({ soal }) => kataKunci.get(soal.id)?.length ? [{ id: soal.id, teks: perluasPertanyaan(`${gabungKueri ? `${soal.pertanyaan} ` : ''}${kataKunci.get(soal.id)!.join(' ')}`), madzhab: madzhabSoal(soal) }] : []));
   akhir = hasil.map(h => ulang.has(h.soal.id) ? { soal: h.soal, urutan: gabungHasilCadangan(ulang.get(h.soal.id)!.filter(p => (p.skor ?? 0) >= minSkor), h.urutan, SUMBER_POTONGAN_MAKS, pertahankan) } : h);
-  console.log(`\nkata kunci diterima untuk ${kataKunci.size} dari ${terpicu.length} soal terpicu`);
+  console.log(`\nkata kunci tersedia untuk ${terpicu.filter(h => kataKunci.get(h.soal.id)?.length).length} dari ${terpicu.length} soal terpicu`);
   cetak('— SESUDAH cadangan kata kunci (tingkat C, penyedia sungguhan)', ringkas(akhir));
 }
 
