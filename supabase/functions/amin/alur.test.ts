@@ -218,3 +218,23 @@ describe('cadangan kata kunci AI saat pencarian KB lemah [tingkat C]', () => {
     expect(catatan.pemakaian[0]).toMatchObject({ fitur: 'amin_kata_kunci', berhasil: false });
   });
 });
+
+describe('saklar AMIN', () => {
+  test.each([
+    ['mati', { aminHidup: false }],
+    ['gagal dibaca = mati', {}],
+  ])('%s: 503 AMIN_MATI, tanpa koin, penyedia, atau pencatatan', async (nama, opsi) => {
+    const palsu = buatGerbangPalsu({ keluaran: [ok()], ...opsi });
+    if (nama.startsWith('gagal')) palsu.gerbang.aminHidup = async () => { throw new Error('basis data mati'); };
+    const { status, badan } = await jawab({ pertanyaan: 'Kenapa istri 1/8?', kartu: kartuHasil }, palsu.gerbang, mesin);
+    expect(status).toBe(503);
+    expect(badan).toEqual({ ok: false, galat: 'AMIN_MATI' });
+    expect(palsu.catatan.pakaiKoin).toEqual([]);
+    expect(palsu.catatan.pesanDikirim).toEqual([]);
+    expect(palsu.catatan.pemakaian).toEqual([]);
+    expect(palsu.catatan.simpan).toEqual([]);
+  });
+  test('hidup: dijawab seperti biasa', async () => {
+    expect((await tanya({ keluaran: [ok()], aminHidup: true }).hasil).status).toBe(200);
+  });
+});

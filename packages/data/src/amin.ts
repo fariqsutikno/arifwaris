@@ -45,7 +45,7 @@ export type JawabanAmin = {
 export type BalasanAmin =
   | ({ ok: true; saldo: number } & JawabanAmin)
   | { ok: true; jenis: 'luar_cakupan' | 'soal_latihan'; biaya: 0; saldo: number; idPercakapan?: string }
-  | { ok: false; galat: 'BELUM_MASUK' | 'KOIN_HABIS' | 'TIDAK_SAH' | 'GAGAL_AI'; terisiPada?: string; saldo?: number };
+  | { ok: false; galat: 'BELUM_MASUK' | 'KOIN_HABIS' | 'TIDAK_SAH' | 'GAGAL_AI' | 'AMIN_MATI'; terisiPada?: string; saldo?: number };
 
 export interface PesanAmin {
   id: string; peran: 'pengguna' | 'amin'; pada: string; biaya: number; nilai: 1 | -1 | null;
@@ -62,7 +62,14 @@ export interface MutasiKoin { id: string; jumlah: number; jenis: 'jatah' | 'paka
 /** `jatah` = isi ulang harian; saldo yang sudah sebesar itu tidak perlu dijanjikan "terisi lagi". */
 export interface SaldoKoin { saldo: number | null; jatah: number | null; mutasi: MutasiKoin[] }
 
-export interface RepositoriAmin {
+/** Saklar fitur `pengaturan_fitur.amin` (mati bawaan): dibaca siapa saja, diubah hanya admin (RLS). */
+export interface SaklarAmin {
+  /** Melempar bila gagal (pemanggil menganggapnya mati). */
+  aminAktif(): Promise<boolean>;
+  aturAminAktif(aktif: boolean): Promise<void>;
+}
+
+export interface RepositoriAmin extends SaklarAmin {
   /** Tidak melempar: kegagalan jaringan menjadi `{ ok: false, galat: 'GAGAL_AI' }`. */
   tanyaAmin(permintaan: PermintaanAmin): Promise<BalasanAmin>;
   bacaDaftarPercakapanAmin(): Promise<RingkasPercakapan[]>;

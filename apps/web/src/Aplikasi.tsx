@@ -18,7 +18,7 @@ import { judulSoalTampil } from './layar/belajar/judulSoal';
 import { t } from './terjemah';
 import { Tur } from './tur/Tur';
 import { Amin } from './amin/Amin';
-import { aminDinyalakan } from './amin/ketersediaan';
+import { muatSaklarAmin, useAminDinyalakan } from './amin/saklar';
 import { PercakapanAmin } from './layar/PercakapanAmin';
 import { AwalHitung } from './layar/AwalHitung';
 import { PintuLab } from './layar/PintuLab';
@@ -64,6 +64,7 @@ import { kasusDariSoal } from '@waris/latihan';
 const JEDA_PERBARUI_BAGIKAN_MS = 1500;
 
 export function Aplikasi() {
+  const aminHidup = useAminDinyalakan();
   // Muat ulang / tautan `#/hitung/<id>/...`: kembali ke kasus dan halaman yang sama, bukan awal Hitung.
   const [pulih] = useState(() => pulihDariUrl(window.location.hash, bacaTujuan()));
   // Muat ulang di `#/latihan/soal/<kode>`: soal dibuka lagi dari bank soal (soal tidak masuk riwayat).
@@ -87,6 +88,7 @@ export function Aplikasi() {
   const [, segarkanData] = useReducer((n: number) => n + 1, 0);
   useEffect(() => {
     void muatRepoAkun().then(async repo => {
+      void muatSaklarAmin(repo && (() => repo.amin.aminAktif()));
       if (repo) setRepoAkun(repo);
       setAkunSiap(true);
       if (!repo) return;
@@ -310,7 +312,7 @@ export function Aplikasi() {
             salinan={adalahKasusPengguna(sumberSesi) || soalAktif ? undefined : { saatJadikanKasus: jadikanKasusSendiri, saatKerjakanUlang: sumberSesi.jenis === 'latihan' ? kerjakanUlangSoal : undefined, soal: sumberSesi.jenis === 'latihan' }} />}
       <Toast isi={toast} saatHilang={() => setToast(null)} />
       <Dok />
-      {aminDinyalakan() && <Amin rute={rute} sesi={sesi} repoAkun={repoAkun} kasusTampil={rute.halaman === 'kalkulator' && layar === 'hasil' && !soalAktif ? kasus ?? undefined : undefined}
+      {aminHidup && <Amin rute={rute} sesi={sesi} repoAkun={repoAkun} kasusTampil={rute.halaman === 'kalkulator' && layar === 'hasil' && !soalAktif ? kasus ?? undefined : undefined}
         soalHitungAktif={!!soalAktif} saatMasuk={masukGoogle} saatBukaDiLab={bukaContohAmin} />}
       <Tur daftar={daftarTur} kunci={layar} sedangBerjalan={turBerjalan} saatSelesai={() => setTurBerjalan(false)} />
     </>

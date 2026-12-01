@@ -1,11 +1,12 @@
 import { act, fireEvent, render, screen, waitFor } from '@testing-library/react';
-import { afterEach, describe, expect, it, vi } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import type { JawabanAmin, PercakapanAmin, RepositoriAmin, TabelContoh } from '@waris/data';
 import { Amin } from '../amin/Amin';
 import { KartuContoh } from '../amin/JawabanAmin';
 import { kasusDariContoh } from '../amin/kasusContoh';
 import { idKasus } from '../amin/kartuKonteks';
 import { useTandaiLayarSoal } from '../amin/layarSoal';
+import { muatSaklarAmin } from '../amin/saklar';
 import { MenuSorot } from '../amin/MenuSorot';
 import { PanelAmin } from '../amin/PanelAmin';
 import { PercakapanAmin as HalamanPercakapan } from '../layar/PercakapanAmin';
@@ -31,6 +32,7 @@ const repoAkunDari = (amin: RepositoriAmin, izin = false) => ({
   amin, pengguna: { bacaPersetujuan: async () => (izin ? [{ jenis: 'ai_konteks', setuju: true }] : []), aturPersetujuan: vi.fn().mockResolvedValue(undefined) },
 }) as never;
 const repoAmin = (tambah: Partial<RepositoriAmin> = {}): RepositoriAmin => ({
+  aminAktif: vi.fn().mockResolvedValue(true), aturAminAktif: vi.fn().mockResolvedValue(undefined),
   tanyaAmin: vi.fn().mockResolvedValue({ ok: true, saldo: 10, ...jawaban() }),
   bacaDaftarPercakapanAmin: vi.fn().mockResolvedValue([]), bacaPercakapanAmin: vi.fn().mockResolvedValue(null),
   hapusPercakapanAmin: vi.fn().mockResolvedValue(undefined), nilaiPesanAmin: vi.fn().mockResolvedValue(undefined),
@@ -40,6 +42,7 @@ const aminDi = (hash: string, sebagian: Partial<Parameters<typeof Amin>[0]> = {}
   <Amin rute={bacaRute(hash)} sesi={sesi} repoAkun={repoAkunDari(repoAmin())} kasusTampil={undefined} soalHitungAktif={false} saatMasuk={undefined} saatBukaDiLab={() => {}} {...sebagian} />
 );
 
+beforeEach(() => muatSaklarAmin(async () => true));
 afterEach(() => { vi.restoreAllMocks(); });
 
 describe('kontrak TabelContoh (bentuk keluaran server)', () => {
