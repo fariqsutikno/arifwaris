@@ -20,12 +20,14 @@ export type BalasanAmin =
   | { ok: true; idPercakapan: string; idPesan: string; jenis: 'jawaban'; jawaban: string; cakupan: 'waris' | 'aplikasi' | 'belajar';
       dalil: Dalil[]; tujuan: Tujuan | null; lanjutan: Lanjutan[]; contoh: TabelContoh | null; perluAhli: PerluAhli | null; biaya: number; saldo: number }
   | { ok: true; idPercakapan: string; idPesan: string; jenis: 'luar_cakupan' | 'soal_latihan'; biaya: 0; saldo: number }
-  | { ok: false; galat: 'BELUM_MASUK' | 'KOIN_HABIS' | 'TIDAK_SAH' | 'GAGAL_AI'; terisiPada?: string; saldo?: number };
+  | { ok: false; galat: GalatAmin; terisiPada?: string; saldo?: number };
 /** Isi `pesan_amin.isi` peran 'amin' yang disimpan (tanpa id dan saldo; id dari kolom). Dijaga scripts/amin-kontrak terhadap tipe klien. */
 export type IsiPesanAmin =
   | { jenis: 'jawaban'; jawaban: string; cakupan: 'waris' | 'aplikasi' | 'belajar'; dalil: Dalil[]; tujuan: Tujuan | null; lanjutan: Lanjutan[];
       contoh: TabelContoh | null; perluAhli: PerluAhli | null; biaya: number }
   | { jenis: 'luar_cakupan' | 'soal_latihan'; biaya: 0 };
+/** AMIN_MATI = saklar `pengaturan_fitur.amin` mati (atau tak terbaca). */
+export type GalatAmin = 'BELUM_MASUK' | 'KOIN_HABIS' | 'TIDAK_SAH' | 'GAGAL_AI' | 'AMIN_MATI';
 export interface HasilJawab { status: number; badan: BalasanAmin }
 
 export interface PanduanFitur { judul: string; isi: string; tujuan?: Tujuan }
@@ -36,6 +38,8 @@ export interface PemakaianAi { fitur: 'amin' | 'amin_contoh' | typeof FITUR_KATA
 // Batas ke dunia luar (diisi index.ts dengan Supabase + penyedia; diisi uji dengan data palsu).
 export interface Gerbang {
   sekarang(): Date;
+  /** Saklar `pengaturan_fitur.amin`. Melempar atau false = AMIN mati. */
+  aminHidup(): Promise<boolean>;
   izinKonteks(): Promise<boolean>;
   /** Label sebutan ahli waris yang sah di kartu (konten teks_edukasi ahli_waris.*); selain itu kartu ditolak (bukan nama orang). */
   labelPeran(): Promise<ReadonlySet<string>>;
@@ -65,7 +69,7 @@ export interface Gerbang {
 const PANDUAN_MAKS = 4;
 const KB_CARI_BATAS = SUMBER_POTONGAN_MAKS;
 
-const tolak = (status: number, galat: 'BELUM_MASUK' | 'KOIN_HABIS' | 'TIDAK_SAH' | 'GAGAL_AI', ekstra: { terisiPada?: string; saldo?: number } = {}): HasilJawab =>
+const tolak = (status: number, galat: GalatAmin, ekstra: { terisiPada?: string; saldo?: number } = {}): HasilJawab =>
   ({ status, badan: { ok: false, galat, ...ekstra } });
 
 // ─── Alur utama ──────────────────────────────────────────────────────────────
@@ -73,6 +77,8 @@ const tolak = (status: number, galat: 'BELUM_MASUK' | 'KOIN_HABIS' | 'TIDAK_SAH'
 export interface OpsiJawab { cadanganKataKunci?: boolean }
 
 export async function jawab(json: unknown, gerbang: Gerbang, mesin: Mesin, { cadanganKataKunci = CADANGAN_KATA_KUNCI_AKTIF }: OpsiJawab = {}): Promise<HasilJawab> {
+  // Paling awal: saklar mati (atau gagal dibaca) menolak sebelum menyentuh koin, penyedia, atau pencatatan pemakaian.
+  if (!(await gerbang.aminHidup().catch(() => false))) return tolak(503, 'AMIN_MATI');
   const baca = bacaPermintaan(json);
   if (!baca.ok) return tolak(400, 'TIDAK_SAH');
   const [param, labelSah] = await Promise.all([gerbang.paramDinamis(), gerbang.labelPeran()]);

@@ -101,6 +101,7 @@ function rakitGerbang(klien: Klien, servis: Klien, userId: string, tanyaAi: unkn
 
   return {
     sekarang: () => new Date(),
+    aminHidup: async () => (await baca<{ aktif: boolean } | null>(servis.from('pengaturan_fitur').select('aktif').eq('kunci', 'amin').maybeSingle(), 'pengaturan_fitur'))?.aktif === true,
     izinKonteks: async () => (await baca<{ jenis: string; setuju: boolean }[]>(klien.rpc('persetujuan_saya'), 'persetujuan')).some(p => p.jenis === 'ai_konteks' && p.setuju),
     labelPeran: () => dariCache('label-peran', async () => new Set<string>([
       'Kerabat',   // label bawaan klien untuk kerabat tanpa peran waris

@@ -116,7 +116,7 @@ export function Amin({ rute, sesi, repoAkun, kasusTampil, soalHitungAktif, saatM
       return;
     }
     if (balasan.saldo !== undefined) setSaldo(balasan.saldo);
-    const { galat } = balasan;
+    const galat = balasan.galat === 'AMIN_MATI' ? 'GAGAL_AI' : balasan.galat;   // saklar dimatikan saat panel terbuka: tampil sebagai AMIN tak tersedia
     setPesan(daftar => [...daftar, { kunci: kunciBaru('g'), jenis: 'galat', galat, ...(balasan.terisiPada ? { terisiPada: balasan.terisiPada } : {}), ...(galat === 'KOIN_HABIS' && (balasan.saldo ?? 0) > 0 ? { batas: true } : {}) }]);
   }, [sumber.repo, kutipan, kartu]);
 
