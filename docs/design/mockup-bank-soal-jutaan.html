@@ -145,7 +145,7 @@ function gambarChip(){chip.innerHTML='';[['Semua modul',TOTAL],...MODUL].forEach
  b.onclick=()=>{aktif=i===0?null:n;gambarChip();acak()};chip.appendChild(b)})}
 function acak(){const pool=POLA.filter(p=>!aktif||p[2]===aktif);const sumber=pool.length>=6?pool:POLA;
  const pilih=[...sumber].sort(()=>Math.random()-.5).slice(0,6);
- document.getElementById('a-kartu').innerHTML=pilih.map(p=>`<button type="button" class="kartu"><span class="kode">${kode()}</span><span class="susunan">${p[0]}</span><span class="meta"><b class="${cls[p[1]]}">${p[1][0].toUpperCase()+p[1].slice(1)}</b> · ${p[2]}</span></button>`).join('')}
+ document.getElementById('a-kartu').innerHTML=pilih.map(p=>`<button type="button" class="kartu"><span class="kode">${kode()}</span><span class="meta"><b class="${cls[p[1]]}">${p[1][0].toUpperCase()+p[1].slice(1)}</b></span></button>`).join('')}
 document.getElementById('a-acak').onclick=acak;gambarChip();acak();
 
 // B

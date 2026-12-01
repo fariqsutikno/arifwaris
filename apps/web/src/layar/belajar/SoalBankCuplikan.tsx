@@ -1,4 +1,5 @@
 // Cuplikan enam soal acak dari bank yang cocok dengan pilihan sekarang: bukti nyata bahwa bank berisi kasus yang beragam.
+// Isi soal (susunan ahli waris, topik) tetap rahasia sampai dikerjakan, sama seperti soal kurasi: kartu hanya kode dan tingkat.
 // Tiap kartu langsung membuka soalnya; "Acak lagi" mengambil jendela soal lain.
 
 import type { SoalHitung } from '@waris/content';
@@ -27,7 +28,6 @@ export function SoalBankCuplikan({ daftar, kasusSekarang, saatKerjakan, saatAcak
           <li key={soal.kode}>
             <TombolBukaKasus kasusSekarang={kasusSekarang} saatBuka={() => saatKerjakan(soal)} varian="ghost" kelas="kartu-bank">
               <span className="kode-bank">{soal.kode}</span>
-              <span className="susunan-bank">{soal.judul}</span>
               <span className={`tingkat tingkat-${soal.tingkat}`}>{TEKS_TINGKAT()[soal.tingkat]}</span>
             </TombolBukaKasus>
           </li>
