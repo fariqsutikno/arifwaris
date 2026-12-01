@@ -5,6 +5,7 @@ import { useEffect, useState } from 'react';
 import { Ikon } from '../ui/Ikon';
 import { t } from '../terjemah';
 import { BATAS_KUTIPAN } from '@waris/data';
+import { ATRIBUT_KARTU_SOAL } from './layarSoal';
 
 interface Sorotan { teks: string; atas: number; kiri: number }
 const JARAK_ATAS_PX = 44;
@@ -40,7 +41,7 @@ function bacaSorotan(): Sorotan | null {
   const teks = pilihan.toString().replace(/\s+/g, ' ').trim();
   if (!teks) return null;
   const simpul = pilihan.anchorNode?.nodeType === Node.ELEMENT_NODE ? pilihan.anchorNode as Element : pilihan.anchorNode?.parentElement;
-  if (!simpul || simpul.closest('.amin-panel, .amin-menu-sorot, input, textarea, [contenteditable="true"]')) return null;
+  if (!simpul || simpul.closest(`.amin-panel, .amin-menu-sorot, input, textarea, [contenteditable="true"], [${ATRIBUT_KARTU_SOAL}]`)) return null;   // sorotan di kartu soal = tanpa menu
   const kotak = pilihan.getRangeAt(0).getBoundingClientRect();
   const kiri = Math.min(Math.max(TEPI_PX, kotak.left + kotak.width / 2 - LEBAR_MENU_PX / 2), window.innerWidth - LEBAR_MENU_PX - TEPI_PX);
   const sentuh = window.matchMedia?.('(pointer: coarse)').matches ?? false;

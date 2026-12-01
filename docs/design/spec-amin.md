@@ -56,7 +56,7 @@ Langkah 3, 4, 5, 8, 10 adalah kode biasa (bukan AI) dan diuji sendiri.
 ### 3.1 Letak kode
 | Berkas | Isi |
 |---|---|
-| `apps/web/src/amin/ketersediaan.ts` | `aminTersedia(rute, keadaan): boolean` murni. **Salah** untuk: rute `kalkulator` dengan `soal`, `latihan` (semua tab, termasuk kuis dan paket), Ujian (G6), blok soal di dalam materi saat sedang dikerjakan. Benar untuk sisanya. |
+| `apps/web/src/amin/ketersediaan.ts` | `aminTersedia(rute, keadaan): boolean` murni. **Salah** untuk: rute `kalkulator` dengan `soal`, `latihan` (semua tab, termasuk kuis dan paket), Ujian (G6), blok soal di dalam materi hanya selama kartunya terlihat di layar (IntersectionObserver, ambang 0,3; kartu di luar layar atau di `<details>` tertutup tidak dihitung, tanpa IntersectionObserver dianggap terlihat); menu sorot "Tanya AMIN" juga tidak muncul untuk sorotan di dalam kartu soal (`data-kartu-soal`). Benar untuk sisanya. |
 | `apps/web/src/amin/kartuKonteks.ts` | `susunKartuKonteks(rute, keadaanLayar): KartuKonteks` murni, satu cabang per jenis halaman |
 | `apps/web/src/amin/PintuAmin.tsx` | ikon pojok; tidak dirender bila `aminTersedia` salah |
 | `apps/web/src/amin/PanelAmin.tsx` | panel/lembar bawah, daftar pesan, kolom tulis; menutup sendiri saat rute berpindah ke layar soal |
