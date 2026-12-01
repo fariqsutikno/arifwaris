@@ -30,6 +30,9 @@ Sisa pemilik/berikutnya: tinjau 124 entri draf pertanyaan contoh dan butir ukur 
 - `BATAS_GRATIS_BER_AI_HARIAN` 10 dan `BATAS_PERMINTAAN_HARIAN` 100 tetap sementara, ditinjau setelah pilot.
 - Angka koin: lihat `amin-hitung-biaya.md` bagian 8 (skenario hitung, asumsi, bukan keputusan).
 
+## Tingkat D (embedding) ditunda
+Cukup A+B untuk pilot; C sedang diperbaiki (ukuran nyata dengan penyedia: C menurunkan recall@5 dari 90,2% ke 87,8%, jadi jangan dinyalakan sebelum terbukti tidak merugikan). Angka 90,2% adalah batas atas (soal ditulis Claude). Sebelum pilot: kumpulkan 20-30 pertanyaan asli dari orang yang belum melihat KB dan cek recall-nya. D dikerjakan bila setelah pilot: banyak "belum ada di materi kami" untuk pertanyaan yang ada di KB (kueri K4), jempol ke bawah menumpuk pada jenis pertanyaan tertentu, atau recall pertanyaan nyata < ~80%. Prasyarat D: model embedding yang paham bahasa Indonesia dan endpoint embedding dari router (cek dulu).
+
 ## Keputusan pemilik (belum diputuskan)
 - Penyedia: DeepSeek dan Qwen (format OpenAI chat completions) sudah diputuskan; **nilai secret `AMIN_PENYEDIA` diisi pemilik** (placeholder di `.env.example`). Harga koin (`TOKEN_PER_KOIN`, `JATAH_HARIAN`, paket) ditunda sampai bahas model bisnis.
 - Filter "terjemahkan" **DIPUTUSKAN pemilik 2026-12-01**: terjemah/alih ke bahasa selain Indonesia ditolak; "sederhanakan/jelaskan lebih mudah" dalam Indonesia boleh; arti istilah dijawab dari glosarium KB bab 15; "terjemahkan dalil ini" dijawab dengan menunjuk terjemah Indonesia di entri rujukan (AI tidak menulis terjemah/dalil sendiri). Perubahan kode: tertunda, dikerjakan bersama perbaikan review ulang F3.
