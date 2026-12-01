@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mockup: bank soal jutaan terlihat nyata</title>
+<style>
+:root{--surface:#eef3e8;--raised:#fff;--sunken:#e4ece1;--outline:#c9d4c6;--divider:#dfe6dc;--ink:#14181a;--muted:#525c57;--primary:#0e0f10;--on-primary:#fff;--soft:#dce8d8;--green:#0a8a4a;--amber:#9a5b00;--red:#c4161c;
+  --display:"Parkinsans",system-ui,sans-serif;--sans:"Host Grotesk",system-ui,sans-serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--surface);color:var(--ink);font:16px/1.5 var(--sans)}
+.bungkus{max-width:980px;margin:0 auto;padding:24px 16px 64px}
+h1{font:700 26px/1.2 var(--display);margin:0 0 6px}
+.catatan{color:var(--muted);max-width:70ch;margin:0 0 24px}
+.varian{margin:0 0 40px}
+.label-varian{display:flex;align-items:baseline;gap:12px;margin:0 0 10px;font:700 15px var(--display)}
+.label-varian span{font:500 14px var(--sans);color:var(--muted)}
+.panel{background:var(--raised);border:1px solid var(--outline);border-radius:24px;padding:24px;display:flex;flex-direction:column;gap:18px}
+.panel h2{display:flex;align-items:center;gap:10px;margin:0;font:600 20px/1.2 var(--display)}
+svg{flex:none}
+.angka{display:flex;flex-direction:column;gap:2px}
+.angka b{font:700 clamp(40px,8vw,64px)/1 var(--display);letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.angka small{color:var(--muted);font-size:14.5px}
+.tingkat{display:flex;flex-direction:column;gap:8px}
+.batang{display:flex;height:12px;border-radius:99px;overflow:hidden;background:var(--sunken)}
+.batang i{display:block}
+.k-dasar{background:var(--green)}.k-menengah{background:#d99a1c}.k-sulit{background:var(--red)}
+.legenda{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:14px;color:var(--muted)}
+.legenda em{font-style:normal;font-weight:700;color:var(--ink)}
+.legenda span::before{content:"";display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px;background:var(--titik)}
+.legenda .a{color:var(--green);--titik:var(--green)}.legenda .b{color:var(--amber);--titik:#d99a1c}.legenda .c{color:var(--red);--titik:var(--red)}
+.legenda .a em,.legenda .b em,.legenda .c em{color:var(--ink)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{display:inline-flex;align-items:baseline;gap:8px;padding:8px 14px;border-radius:99px;border:1px solid var(--outline);background:var(--raised);font:600 14.5px var(--sans);color:var(--ink);cursor:pointer}
+.chip small{font:500 12.5px var(--sans);color:var(--muted);font-variant-numeric:tabular-nums}
+.chip[aria-pressed=true]{background:var(--primary);color:var(--on-primary);border-color:var(--primary)}
+.chip[aria-pressed=true] small{color:#c9d4c6}
+.kartu-baris{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.kartu{display:flex;flex-direction:column;gap:8px;padding:14px;border-radius:16px;background:var(--surface);border:1px solid var(--divider);text-align:left;font:inherit;color:inherit;cursor:pointer}
+.kartu:hover{border-color:var(--ink)}
+.kartu .kode{font:600 12px ui-monospace,monospace;color:var(--muted);word-break:break-all}
+.kartu .susunan{font:600 15px/1.3 var(--sans)}
+.kartu .meta{font-size:13px;color:var(--muted)}
+.kartu .meta b{font-weight:700}
+.kartu .meta .d{color:var(--green)}.kartu .meta .m{color:var(--amber)}.kartu .meta .s{color:var(--red)}
+.baris-aksi{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.utama{height:44px;padding:0 22px;border-radius:99px;border:0;background:var(--primary);color:var(--on-primary);font:600 15px var(--sans);cursor:pointer}
+.tautan{background:none;border:0;padding:0;font:600 15px var(--sans);color:var(--ink);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.kecil{font-size:13.5px;color:var(--muted)}
+/* varian B */
+.ringkas{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.ringkas b{font:700 30px/1 var(--display);font-variant-numeric:tabular-nums}
+.ringkas span{color:var(--muted)}
+.ubin{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px}
+.u{display:flex;flex-direction:column;gap:8px;padding:14px;border-radius:16px;border:1px solid var(--outline);background:var(--raised);text-align:left;font:inherit;color:inherit;cursor:pointer}
+.u:hover{border-color:var(--ink)}
+.u strong{font:600 15px/1.25 var(--sans)}
+.u .n{font:700 22px/1 var(--display);font-variant-numeric:tabular-nums}
+.u .n small{font:500 13px var(--sans);color:var(--muted);margin-left:4px}
+.u .bar{height:6px;border-radius:9px;background:var(--sunken);overflow:hidden}
+.u .bar i{display:block;height:100%;background:var(--primary)}
+.bawah{display:flex;flex-wrap:wrap;gap:6px 18px;align-items:center;color:var(--muted);font-size:14px}
+.pil{display:flex;gap:8px;flex-wrap:wrap}
+@media(max-width:700px){.kartu-baris{grid-template-columns:1fr}.panel{padding:18px}}
+</style>
+</head>
+<body>
+<div class="bungkus">
+  <h1>Bank soal: bikin "jutaan" terlihat nyata</h1>
+  <p class="catatan">Dua tampilan untuk panel "Soal acak dari bank" di Latihan. Total 1.180.175 itu angka nyata dari database; pembagian per tingkat dan per modul di bawah adalah <b>angka contoh</b> (angka asli keluar dari tabel ringkasan saat dibangun). Klik chip, ubin, atau "Acak lagi" untuk mencoba geraknya. Aksi sekunder berupa tautan teks, ikon SVG, tanpa emoji.</p>
+
+  <!-- ============ VARIAN A ============ -->
+  <section class="varian" aria-labelledby="va">
+    <p class="label-varian" id="va">A. Angka besar + cuplikan soal nyata <span>bukti langsung: 6 kasus berbeda tiap kali diacak</span></p>
+    <div class="panel">
+      <h2><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 3h5v5M4 20 21 3M21 16v5h-5M15 15l6 6M4 4l5 5"/></svg>Soal acak dari bank</h2>
+      <div class="angka">
+        <b id="a-total">0</b>
+        <small>soal hitung berbeda. Tiap soal punya kode unik, kunci jawabannya dihitung engine, bukan ditulis tangan.</small>
+      </div>
+      <div class="tingkat">
+        <div class="batang" role="img" aria-label="Sebaran tingkat: dasar 27 persen, menengah 54 persen, sulit 19 persen">
+          <i class="k-dasar" style="width:27%"></i><i class="k-menengah" style="width:54%"></i><i class="k-sulit" style="width:19%"></i>
+        </div>
+        <div class="legenda">
+          <span class="a">Dasar <em>318 ribu</em></span><span class="b">Menengah <em>637 ribu</em></span><span class="c">Sulit <em>225 ribu</em></span>
+        </div>
+      </div>
+      <div>
+        <p class="kecil" style="margin:0 0 8px">Pilih modul</p>
+        <div class="chips" id="a-chip"></div>
+      </div>
+      <div>
+        <p class="kecil" style="margin:0 0 8px">Cuplikan, diambil acak dari bank sekarang</p>
+        <div class="kartu-baris" id="a-kartu"></div>
+      </div>
+      <div class="baris-aksi">
+        <button class="utama" type="button">Mulai soal</button>
+        <button class="tautan" type="button" id="a-acak">Acak lagi</button>
+        <span class="kecil">atau buka kode tertentu: <a href="#" onclick="return false" class="tautan">cari kode</a></span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ VARIAN B ============ -->
+  <section class="varian" aria-labelledby="vb">
+    <p class="label-varian" id="vb">B. Etalase per modul <span>lebih tenang: angka kecil di judul, jutaan terbaca dari ubin modul</span></p>
+    <div class="panel">
+      <h2><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 3h5v5M4 20 21 3M21 16v5h-5M15 15l6 6M4 4l5 5"/></svg>Soal acak dari bank</h2>
+      <div class="ringkas"><b id="b-total">0</b><span>soal hitung berbeda, terbagi ke 10 modul. Ketuk modul untuk langsung mulai.</span></div>
+      <div class="pil" id="b-tingkat"></div>
+      <div class="ubin" id="b-ubin"></div>
+      <div class="bawah">
+        <button class="tautan" type="button">Soal dari semua modul</button>
+        <span>·</span>
+        <span>Bank bertambah saat generator dijalankan ulang; angka di atas selalu dihitung dari database.</span>
+      </div>
+    </div>
+  </section>
+</div>
+
+<script>
+const TOTAL=1180175;
+const MODUL=[['Bagian pasti',212340],['Ashabah',198760],['Hajb',176220],['Menghitung',142900],['Tashih',120380],['Kasus-kasus bernama',96410],['Kakek dan saudara',84300],['Munasakhat',60000],['Prinsip ketidakpastian dan haml',45000],['Mafqud, khuntsa, gharqa',43865]];
+const POLA=[
+ ['Suami, ibu, 2 saudari kandung','dasar','Bagian pasti'],['Istri, 3 anak lk, 1 anak pr, ayah','menengah','Hajb'],
+ ['Ibu, kakek, 2 saudara sebapak, 1 saudari kandung','sulit','Kakek dan saudara'],['Suami, ayah, ibu, anak pr','menengah','Bagian pasti'],
+ ['3 mayit bertumpuk: ayah, anak lk, cucu pr','sulit','Munasakhat'],['Janin dari istri, ibu, 2 saudara kandung','sulit','Prinsip ketidakpastian dan haml'],
+ ['Istri, 2 anak pr, saudara kandung','menengah','Ashabah'],['Ibu, saudari kandung, saudari sebapak','dasar','Menghitung'],
+ ['Mafqud 1 anak lk, istri, ibu','sulit','Mafqud, khuntsa, gharqa'],['Suami, 2 saudari seibu, saudara kandung','menengah','Tashih'],
+ ['Ayah, ibu, 1 anak pr','dasar','Bagian pasti'],['Istri, anak lk, cucu lk dari anak lk wafat','menengah','Hajb']];
+const KODE='0123456789ABCDEFGHJKMNPQRSTVWXYZ';
+const kode=()=>'G1-B-'+Array.from({length:14},()=>KODE[Math.random()*32|0]).join('');
+const fmt=n=>n.toLocaleString('id-ID');
+const ribu=n=>n>=1e6?(n/1e6).toLocaleString('id-ID',{maximumFractionDigits:2})+' juta':n>=1000?Math.round(n/1000)+' ribu':n;
+const cls={dasar:'d',menengah:'m',sulit:'s'};
+function hitungNaik(el,ke){const t0=performance.now(),d=1100;const f=t=>{const p=Math.min((t-t0)/d,1);el.textContent=fmt(Math.round(ke*(1-Math.pow(1-p,3))));if(p<1)requestAnimationFrame(f)};
+ if(matchMedia('(prefers-reduced-motion:reduce)').matches)el.textContent=fmt(ke);else requestAnimationFrame(f)}
+hitungNaik(document.getElementById('a-total'),TOTAL);hitungNaik(document.getElementById('b-total'),TOTAL);
+
+// A
+const chip=document.getElementById('a-chip');let aktif=null;
+function gambarChip(){chip.innerHTML='';[['Semua modul',TOTAL],...MODUL].forEach(([n,j],i)=>{const b=document.createElement('button');b.type='button';b.className='chip';
+ b.setAttribute('aria-pressed',String((aktif===null&&i===0)||aktif===n));b.innerHTML=n+' <small>'+ribu(j)+'</small>';
+ b.onclick=()=>{aktif=i===0?null:n;gambarChip();acak()};chip.appendChild(b)})}
+function acak(){const pool=POLA.filter(p=>!aktif||p[2]===aktif);const sumber=pool.length>=6?pool:POLA;
+ const pilih=[...sumber].sort(()=>Math.random()-.5).slice(0,6);
+ document.getElementById('a-kartu').innerHTML=pilih.map(p=>`<button type="button" class="kartu"><span class="kode">${kode()}</span><span class="susunan">${p[0]}</span><span class="meta"><b class="${cls[p[1]]}">${p[1][0].toUpperCase()+p[1].slice(1)}</b> · ${p[2]}</span></button>`).join('')}
+document.getElementById('a-acak').onclick=acak;gambarChip();acak();
+
+// B
+const maks=Math.max(...MODUL.map(m=>m[1]));
+document.getElementById('b-ubin').innerHTML=MODUL.map(([n,j])=>`<button type="button" class="u"><strong>${n}</strong><span class="n">${fmt(j)}<small>soal</small></span><span class="bar"><i style="width:${Math.max(j/maks*100,6)}%"></i></span></button>`).join('');
+const tg=document.getElementById('b-tingkat');let at='Semua';
+function gTg(){tg.innerHTML='';[['Semua',TOTAL],['Dasar',318000],['Menengah',637000],['Sulit',225000]].forEach(([n,j])=>{const b=document.createElement('button');b.type='button';b.className='chip';b.setAttribute('aria-pressed',String(at===n));b.innerHTML=n+' <small>'+ribu(j)+'</small>';b.onclick=()=>{at=n;gTg()};tg.appendChild(b)})}gTg();
+</script>
+</body>
+</html>
