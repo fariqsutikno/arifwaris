@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mockup: daftar latihan per modul (kurasi + bank)</title>
+<style>
+:root{--surface:#eef3e8;--raised:#fff;--sunken:#e4ece1;--outline:#c9d4c6;--divider:#dfe6dc;--ink:#14181a;--muted:#525c57;--primary:#0e0f10;--on-primary:#fff;--soft:#dce8d8;--green:#0a8a4a;--amber:#9a5b00;--red:#c4161c;--hl:#ffe9df;
+  --display:"Parkinsans",system-ui,sans-serif;--sans:"Host Grotesk",system-ui,sans-serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--surface);color:var(--ink);font:16px/1.5 var(--sans)}
+.bungkus{max-width:980px;margin:0 auto;padding:24px 16px 64px}
+h1{font:700 26px/1.2 var(--display);margin:0 0 6px}
+.catatan{color:var(--muted);max-width:72ch;margin:0 0 24px}
+.varian{margin:0 0 44px}
+.label-varian{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px;margin:0 0 10px;font:700 15px var(--display)}
+.label-varian span{font:500 14px var(--sans);color:var(--muted)}
+.tumpuk{display:flex;flex-direction:column;gap:10px}
+.modul{background:var(--raised);border:1px solid var(--outline);border-radius:20px;overflow:hidden}
+.kepala{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:6px 12px;width:100%;padding:16px 18px;border:0;background:none;text-align:left;font:inherit;color:inherit;cursor:pointer}
+.kepala h3{margin:0;font:600 17px/1.25 var(--display)}
+.kepala .chev{transition:transform .15s}
+.modul.buka .chev{transform:rotate(90deg)}
+.progres{display:flex;flex-direction:column;gap:6px;min-width:170px;align-items:flex-end}
+.progres small{font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums}
+.bar{width:150px;height:6px;border-radius:9px;background:var(--sunken);overflow:hidden}
+.bar i{display:block;height:100%;background:var(--green)}
+.isi{display:none;border-top:1px solid var(--divider);padding:6px 18px 16px}
+.modul.buka .isi{display:block}
+.baris{display:grid;grid-template-columns:28px 1fr auto;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--divider)}
+.baris:last-child{border-bottom:0}
+.status{width:24px;height:24px;border-radius:50%;border:1.5px dashed var(--outline);display:grid;place-items:center}
+.status.ok{background:var(--green);border:0;color:#fff}
+.baris b{display:block;font:600 15px/1.3 var(--sans)}
+.baris small{font-size:13.5px;color:var(--muted)}
+.d{color:var(--green);font-weight:700}.m{color:var(--amber);font-weight:700}.s{color:var(--red);font-weight:700}
+.tombol{height:36px;padding:0 16px;border-radius:99px;border:1px solid var(--ink);background:var(--raised);color:var(--ink);font:600 14px var(--sans);cursor:pointer}
+.tombol.utama{background:var(--primary);color:var(--on-primary)}
+.tautan{background:none;border:0;padding:0;font:600 14.5px var(--sans);color:var(--ink);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.bank{display:flex;flex-wrap:wrap;align-items:center;gap:8px 18px;margin-top:10px;padding:12px 14px;border-radius:14px;background:var(--surface)}
+.bank .stok{font:700 18px var(--display);font-variant-numeric:tabular-nums}
+.bank .kecil{color:var(--muted);font-size:13.5px}
+.bank .jarak{flex:1}
+.kosong-kurasi{margin:12px 0 0;color:var(--muted);font-size:14px}
+/* B */
+.ubin{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:12px}
+.u{display:flex;flex-direction:column;gap:10px;padding:16px;border-radius:20px;background:var(--raised);border:1px solid var(--outline);text-align:left;font:inherit;color:inherit}
+.u h3{margin:0;font:600 16px/1.25 var(--display)}
+.u .dua{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.u .sisi{display:flex;flex-direction:column;gap:4px}
+.u .sisi small{font-size:12.5px;color:var(--muted)}
+.u .sisi b{font:700 20px/1 var(--display);font-variant-numeric:tabular-nums}
+.u .sisi b span{font:500 13px var(--sans);color:var(--muted)}
+.u .aksi{display:flex;gap:16px;align-items:center;flex-wrap:wrap;margin-top:2px}
+@media(max-width:640px){.kepala{grid-template-columns:auto 1fr}.progres{grid-column:1/-1;align-items:stretch}.bar{width:100%}.baris{grid-template-columns:28px 1fr}.baris .tombol{grid-column:2;justify-self:start}}
+</style>
+</head>
+<body>
+<div class="bungkus">
+  <h1>Daftar latihan per modul: kurasi + bank jadi satu</h1>
+  <p class="catatan">Pengganti daftar per bab di bawah panel bank. Satu bagian per modul (judul dari database, bisa diatur di portal admin), memuat soal kurasi <b>dan</b> soal bank. Soal tetap buta: yang belum dikerjakan hanya kode dan tingkat; judul susunan baru tampil setelah selesai. Semua angka di sini <b>contoh</b>; pemetaan nomor bab kurasi ke modul masih harus dicek di kode. Klik kepala modul untuk membuka. Aksi sekunder berupa tautan teks.</p>
+
+  <!-- A -->
+  <section class="varian">
+    <p class="label-varian">A. Daftar lipat per modul <span>paling dekat dengan yang sekarang; dua angka progres di tiap kepala</span></p>
+    <div class="tumpuk" id="a"></div>
+  </section>
+
+  <!-- B -->
+  <section class="varian">
+    <p class="label-varian">B. Ubin per modul, daftar kurasi menyusul di bawah <span>jutaan terbaca dulu, lalu pelajar memilih modul; detail soal dibuka dari ubin</span></p>
+    <div class="ubin" id="b"></div>
+  </section>
+</div>
+
+<script>
+const fmt=n=>n.toLocaleString('id-ID');
+const ribu=n=>n>=1e6?(n/1e6).toLocaleString('id-ID',{maximumFractionDigits:2})+' juta':n>=1000?Math.round(n/1000)+' ribu':String(n);
+// [judul modul, stok bank, kurasi: [kode, tingkat, selesai?, judul bila selesai], bank dikerjakan]
+const MOD=[
+ ['Bagian pasti',212340,[['H-01','dasar',false],['H-02','dasar',true,'Istri, anak perempuan, ayah, ibu'],['H-03','menengah',false],['H-04','sulit',true,'Suami, ibu, saudari kandung, saudara lk & saudari sebapak'],['H-05','menengah',false]],12],
+ ['Ashabah',198760,[['H-06','dasar',true,'Anak lk, anak pr'],['H-07','menengah',false]],3],
+ ['Hajb',176220,[['H-08','menengah',false],['H-09','sulit',false]],0],
+ ['Menghitung',142900,[['H-10','dasar',false],['H-11','menengah',false],['H-12','dasar',false],['H-13','sulit',false]],5],
+ ['Tashih',120380,[['H-14','menengah',false],['H-15','sulit',false]],0],
+ ['Kasus-kasus bernama',96410,[['H-16','sulit',false],['H-17','sulit',false]],1],
+ ['Kakek dan saudara',84300,[['H-18','menengah',false],['H-19','sulit',false]],0],
+ ['Munasakhat',60000,[],0],
+ ['Prinsip ketidakpastian dan haml',45000,[],0],
+ ['Mafqud, khuntsa, dan gharqa',43865,[],2]
+];
+const T={dasar:['d','Dasar'],menengah:['m','Menengah'],sulit:['s','Sulit']};
+const cek='<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"/></svg>';
+const chev='<svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg>';
+const selesai=k=>k.filter(s=>s[2]).length;
+
+function barisKurasi(s){const [kode,t,ok,jd]=s;return `<div class="baris"><span class="status ${ok?'ok':''}">${ok?cek:''}</span><div><b>${ok?jd:'Soal '+kode}</b><small><span class="${T[t][0]}">${T[t][1]}</span>${ok?' · Sudah, benar':''}</small></div><button class="tombol ${ok?'':'utama'}" type="button">${ok?'Pembahasan':'Kerjakan'}</button></div>`}
+
+// A
+document.getElementById('a').innerHTML=MOD.map(([n,stok,kur,dk],i)=>{
+ const s=selesai(kur);
+ return `<section class="modul ${i===0?'buka':''}"><button class="kepala" type="button" aria-expanded="${i===0}">${chev}<h3>${n}</h3>
+  <span class="progres">${kur.length?`<small>Kurasi ${s} dari ${kur.length} selesai</small><span class="bar"><i style="width:${s/kur.length*100}%"></i></span>`:''}<small>Bank ${fmt(dk)} dikerjakan dari ${ribu(stok)}</small></span></button>
+  <div class="isi">
+   ${kur.length?kur.map(barisKurasi).join(''):'<p class="kosong-kurasi">Modul ini belum punya soal kurasi; latihannya dari bank.</p>'}
+   <div class="bank"><span class="stok">${fmt(stok)}</span><span class="kecil">soal bank untuk modul ini${dk?` · kamu sudah mengerjakan ${fmt(dk)}`:''}</span><span class="jarak"></span><button class="tautan" type="button">Acak dari bank modul ini</button></div>
+  </div></section>`}).join('');
+document.querySelectorAll('#a .kepala').forEach(b=>b.onclick=()=>{const m=b.parentElement;const o=m.classList.toggle('buka');b.setAttribute('aria-expanded',o)});
+
+// B
+document.getElementById('b').innerHTML=MOD.map(([n,stok,kur,dk])=>{const s=selesai(kur);
+ return `<div class="u"><h3>${n}</h3><div class="dua">
+  <div class="sisi"><small>Kurasi</small><b>${kur.length?`${s}<span> / ${kur.length}</span>`:'<span>belum ada</span>'}</b>${kur.length?`<span class="bar" style="width:100%"><i style="width:${s/kur.length*100}%"></i></span>`:''}</div>
+  <div class="sisi"><small>Bank</small><b>${ribu(stok)}</b><small>kamu: ${fmt(dk)} dikerjakan</small></div></div>
+  <div class="aksi"><button class="tombol utama" type="button">Acak dari bank</button>${kur.length?'<button class="tautan" type="button">Lihat soal kurasi</button>':''}</div></div>`}).join('');
+</script>
+</body>
+</html>
