@@ -26,7 +26,8 @@ describe('halaman belajar', () => {
     expect(screen.getByLabelText(/^Progres 0%/)).toBeTruthy();
     expect(screen.getAllByRole('heading', { level: 2 }).map(judul => judul.textContent)).toEqual(['Belajar', 'Latihan', 'Cari tahu', 'Cheatsheet']);
     expect(within(screen.getByRole('region', { name: 'Latihan' })).getAllByRole('link')).toHaveLength(3);
-    expect(screen.getByText(/^Segera hadir:/)).toBeTruthy();
+    expect(screen.queryByText(/^Segera hadir:/)).toBeNull();
+    expect(daftarPelajaran()).toHaveLength(55);
   });
 
   it('pelajaran dengan contoh: tabel dari engine, tautan dalil, dan selesai tersimpan', () => {
@@ -50,7 +51,7 @@ describe('halaman belajar', () => {
   });
 
   it('cek pemahaman di materi: pilihan berhuruf, pembahasan muncul setelah memilih', () => {
-    const pelajaran = daftarPelajaran().find(isi => isi.blok.some(blok => blok.jenis === 'kuis'))!;
+    const pelajaran = daftarPelajaran().find(isi => isi.blok.some(blok => blok.jenis === 'soal'))!;
     render(<Materi slug={pelajaran.slug} />);
     const kartu = document.querySelector('fieldset.kartu-kuis') as HTMLElement;
     fireEvent.click(within(kartu).getByRole('button', { name: /^A\. / }));

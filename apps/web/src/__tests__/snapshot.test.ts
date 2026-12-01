@@ -32,6 +32,8 @@ test('glosarium KB mendapat Arab dari glosarium_ar', () => {
 test('pasangSnapshot mengganti isi getter', () => {
   const asli = snapshotTerpasang();
   pasangSnapshot({ versi: 99, konten: [], diksi: [] });
-  expect(daftarPelajaran()).toEqual([]);
+  expect(daftarKonten('materi')).toEqual([]);
+  expect(daftarPelajaran()).toHaveLength(55);
+  expect(daftarPelajaran().every(pelajaran => pelajaran.perluCek)).toBe(true);
   pasangSnapshot(asli);
 });

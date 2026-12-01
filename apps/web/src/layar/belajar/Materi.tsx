@@ -192,8 +192,14 @@ export function BlokMateri({ blok, contoh, kasusSekarang, saatCoba, nomor, soal 
         </div>
       );
     case 'kasus': return <ContohDihitung blok={blok} contoh={contoh} kasusSekarang={kasusSekarang} saatCoba={saatCoba} />;
-    // Kasus berkas (munasakhat dan kasus belum pasti) belum punya sumber di aplikasi (menyusul); sementara tidak dirender.
-    case 'kasusBerkas': case 'videoMenyusul': return null;
+    case 'kasusBerkas': return (
+      <section className="contoh-materi">
+        {blok.judul && <h3>{blok.judul}</h3>}
+        {blok.cerita && <p><Sebaris isi={blok.cerita} /></p>}
+        {contoh && <a className="tautan-aksi" href={tautanContoh(contoh.slug, contoh.indeks)}>{t('belajar.lihat_langkah_lengkapnya_di_lab')}</a>}
+      </section>
+    );
+    case 'videoMenyusul': return null;
     case 'alur': return <Alur blok={blok} />;
     case 'caraBerpikir': return <CaraBerpikir blok={blok} />;
     case 'peraga': return <Peraga blok={blok} />;

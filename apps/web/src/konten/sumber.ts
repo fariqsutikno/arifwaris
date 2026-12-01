@@ -6,8 +6,10 @@ import { GLOSARIUM, type BarisAhwal, type EntriGlosarium, type IsiKonten, type I
 import type { DiksiTerbit, KontenTerbit } from '@waris/data';
 import { saringDiksiValid, saringValid, type Snapshot } from '@waris/data/snapshot';
 import bawaan from '../snapshot.json';
+import { gabungMateriSementara } from './materiSementara';
 
 let terpasang: Snapshot;
+let pelajaranPublik: Pelajaran[] = [];
 let perJenis = new Map<JenisKonten, KontenTerbit[]>();
 let diksi = new Map<string, DiksiTerbit>();
 let glosariumTergabung: EntriGlosarium[] = [];
@@ -19,6 +21,7 @@ export function pasangSnapshot(snapshot: Snapshot): void {
   for (const baris of saringValid(snapshot.konten)) perJenis.set(baris.jenis, [...(perJenis.get(baris.jenis) ?? []), baris]);
   for (const daftar of perJenis.values()) daftar.sort((a, b) => a.urutan - b.urutan || a.slug.localeCompare(b.slug));
   diksi = new Map(saringDiksiValid(snapshot.diksi).map(butir => [butir.kunci, butir]));
+  pelajaranPublik = gabungMateriSementara(daftarKonten('materi'));
   glosariumTergabung = gabungGlosarium();
   istilahMenurutSinonim = new Map(glosariumTergabung.flatMap(entri => entri.sinonim.map(sinonim => [sinonim, entri] as const)));
 }
@@ -27,7 +30,7 @@ export const daftarKonten = <J extends JenisKonten>(jenis: J): IsiKonten[J][] =>
   (perJenis.get(jenis) ?? []).map(baris => baris.isi as IsiKonten[J]);
 
 export const daftarModul = () => daftarKonten('modul');
-export const daftarPelajaran = () => daftarKonten('materi');
+export const daftarPelajaran = () => pelajaranPublik;
 export const daftarSoalKuis = () => daftarKonten('soal_kuis');
 export const daftarSoalHitung = () => daftarKonten('soal_hitung');
 export const daftarFaq = () => daftarKonten('faq');

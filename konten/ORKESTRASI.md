@@ -284,3 +284,10 @@ Topik wajib soal: `konsep:murtad`, `konsep:lian-dan-zina`, `konsep:laqith`, `kon
 - Bank soal terpisah (±990 soal) belum dikerjakan pada gelombang materi ini; soal cek pemahaman dalam pelajaran tetap tersedia.
 - Pemeriksa akhir `pnpm exec vite-node scripts/materi-cek.ts -- konten/materi`: **55 berkas, 0 galat, 43 peringatan durasi**, exit 0. Dari pelajaran baru: 43 berkas, 42 peringatan; satu peringatan lama ada di 1-1. Kelulusan mesin bukan validasi isi atau kelulusan QA.
 - `git diff --check`: bersih. Tidak commit, push, membuka PR baru, atau mengimpor produksi. Berkas tidak terlacak `scripts/materi-periksa.test.ts` sudah ada sebelum gelombang ini dan tidak diubah.
+
+## Publikasi sementara 2026-12-01
+- Pemilik mengizinkan push ke `main` agar seluruh materi dapat dibaca publik sambil dikoreksi. Arahan ini menggantikan larangan push `main` untuk gelombang publikasi ini.
+- Web membundel materi langsung dari `konten/materi/modul-*/*-*.md`, dengan `perluCek: true` untuk seluruh pelajaran. Lencana draf terlihat pada halaman pelajaran; ini tidak mengubah status QA internal.
+- Materi sementara dari repo mendahului materi dengan slug sama dari snapshot/cache/database. Koreksi publik sementara dilakukan melalui berkas repo dan deploy; hapus penggabungan `materiSementara` setelah jalur terbit portal siap digunakan.
+- Dua belas fixture Lab dibundel dari folder kasus dan dibuka lewat layar contoh hanya-baca. Tidak mengubah kasus pengguna atau database produksi.
+- Cek sebelum push: pemeriksa materi 55 berkas/0 galat/43 peringatan durasi; tes materi, snapshot, blok, dan contoh: 19 lulus; bundel Vite produksi berhasil.
