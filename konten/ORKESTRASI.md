@@ -13,7 +13,7 @@ Satu cabang dan PR per modul: materi/modul-NN atau soal/modul-NN. Modul N dari c
 |---|---|---|---|---|
 | 1 | materi/modul-01 | [draft #69](https://github.com/fariqsutikno/arifwaris/pull/69) | 70 | 0 |
 | 2 | materi/modul-02 | [PR #75](https://github.com/fariqsutikno/arifwaris/pull/75) | 90 | 0 |
-| 3 | materi/modul-03 | menyusul | 80 | 0 |
+| 3 | materi/modul-03 | [PR #80](https://github.com/fariqsutikno/arifwaris/pull/80) | 80 | 0 |
 | 4 | materi/modul-04 | belum | 70 | 0 |
 | 5 | materi/modul-05 | belum | 90 | 0 |
 | 6 | materi/modul-06 | belum | 60 | 0 |
@@ -264,7 +264,7 @@ Topik wajib soal: `konsep:murtad`, `konsep:lian-dan-zina`, `konsep:laqith`, `kon
 - **Modul 1**: 1-2, 1-3, 1-4 lolos-QA; **1-1 ditahan** hanya karena istilah *fardhu kifayah* (keputusan pemilik: diputuskan terpusat di akhir, jangan diubah per pelajaran). PR #69 masih DRAFT.
 - **Modul 2**: selesai, 4/4 lolos-QA, LAPORAN ada, cek folder 0 galat/1 peringatan (peringatan = durasi 1-1). PR #75 (base `materi/modul-01`). Tidak ada WAJIB terbuka, tidak ada sengketa-KB.
 - **G-Luar 2026-12-01 sudah ditutup**: `scripts/materi-periksa.ts` melewati `QA.md`, `packages/content/src/refs.ts` mengimpor bab 19 sehingga `R19-5` dikenali. 125 tes `@waris/content` lulus. Jangan mengubah pemeriksa lagi tanpa persetujuan pemilik.
-- **Modul 3**: selesai, 4/4 lolos-QA, `QA.md` dan `LAPORAN.md` ada, cek folder 12 berkas 0 galat/1 peringatan (peringatan = durasi 1-1). PR modul 3 (base `materi/modul-02`). Tidak ada WAJIB terbuka, tidak ada sengketa-KB, tidak ada pelajaran ditahan.
+- **Modul 3**: selesai, 4/4 lolos-QA, `QA.md` dan `LAPORAN.md` ada, PR #80, cek folder 12 berkas 0 galat/1 peringatan (peringatan = durasi 1-1). PR modul 3 (base `materi/modul-02`). Tidak ada WAJIB terbuka, tidak ada sengketa-KB, tidak ada pelajaran ditahan.
 - **Berikutnya: modul 4** (KB bab 05, 3 pelajaran: 4-1-tiga-jenis-ashabah, 4-2-urutan-ashabah, 4-3-ayah-kakek-dan-wala). Cabang `materi/modul-04` dibuat dari `materi/modul-03` (modul 3 belum digabung). Prasyarat 4-1 (3-4) sudah lolos-QA. Pola kerja: satu Penulis per pelajaran, QA-1 ∥ QA-2 pada versi yang sama, satu commit per pelajaran lolos QA, lalu LAPORAN dan PR.
 - **Calon G-Luar (belum diminta)**: chip `[[...]]` bertooltip di dalam sel tabel tidak dikenali `materi:cek` (escape `\|` terbaca sebagai slug); sementara ini istilah dipindahkan ke prosa. Menunggu keputusan pemilik; pemeriksa tidak diubah.
 - **Catatan koherensi KB untuk pemilik**: 04.8 menulis "sebagian riwayat Hanbali" untuk K04-2, sedangkan 18 menandai [HNB] "tidak terhijab (zhahir madzhab)". Materi mengikuti 04.8.
