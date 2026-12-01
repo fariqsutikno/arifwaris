@@ -38,6 +38,13 @@ Selesai: riwayat migrasi produksi diselaraskan (`supabase migration repair`: 6 v
 Belum: secret `AMIN_PENYEDIA` dan `AMIN_ORIGIN` (pemilik, nilai dari `scripts/.env`); impor 20 panduan fitur (`pnpm panduan:impor` gagal karena login email dimatikan di produksi; skrip hanya memperbarui sandi acak akun impor lama `impor@arif-waris.local`, tidak membuat akun baru); menghidupkan saklar AMIN (portal admin → Pengaturan); uji curl dan uji tangan; opt-out pelatihan data di penyedia; teks kebijakan privasi versi 7 (terpasang di PR #83; tinggal opt-out penyedia + tinjau hukum).
 Mode gratis: jatah harian 20 koin untuk semua pengguna, tanpa top up (angka koin dan harga tetap ditunda).
 
+## Uji nyata pertama di produksi (2026-12-01 malam): hasil meleset dari dugaan
+AMIN berjalan di produksi (secret terpasang, fungsi versi 3, saklar hidup) tetapi pemilik menilai mutu jawaban jauh dari dugaan. Rencana poles (mulai 2026-12-02), berurutan:
+1. Kumpulkan 15-20 contoh buruk nyata (pertanyaan + jawaban + yang diharapkan); beri label jenis kegagalan: (a) pencarian meleset / "belum ada" padahal ada di KB, (b) model salah walau bahan benar, (c) madzhab tercampur, (d) pemeriksa terlalu ketat (GAGAL_AI), (e) format/gaya/terlalu panjang.
+2. Tambah jejak diagnosis tanpa isi percakapan: simpan id potongan KB yang terkirim per jawaban (bukan teksnya) supaya kegagalan pencarian bisa ditelusuri.
+3. Perbaiki sesuai jenis: model lebih kuat (ulang `pnpm amin:uji-penyedia` pada contoh buruk), prompt, kualitas potongan KB, pencarian (hibrid/embedding, tingkat D), reranking. Fine-tuning hanya bila masalahnya gaya/format; tidak untuk fakta (fakta harus bisa ditelusuri ke KB).
+4. Jadikan contoh buruk set uji regresi tetap. Sampai itu, sarankan AMIN dimatikan (portal admin, Pengaturan) sebelum teman mencoba.
+
 ## Keputusan pemilik (belum diputuskan)
 - Penyedia: DeepSeek dan Qwen (format OpenAI chat completions) sudah diputuskan; **nilai secret `AMIN_PENYEDIA` diisi pemilik** (placeholder di `.env.example`). Harga koin (`TOKEN_PER_KOIN`, `JATAH_HARIAN`, paket) ditunda sampai bahas model bisnis.
 - Filter "terjemahkan" **DIPUTUSKAN pemilik 2026-12-01**: terjemah/alih ke bahasa selain Indonesia ditolak; "sederhanakan/jelaskan lebih mudah" dalam Indonesia boleh; arti istilah dijawab dari glosarium KB bab 15; "terjemahkan dalil ini" dijawab dengan menunjuk terjemah Indonesia di entri rujukan (AI tidak menulis terjemah/dalil sendiri). Perubahan kode: tertunda, dikerjakan bersama perbaikan review ulang F3.
