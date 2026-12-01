@@ -122,6 +122,19 @@ describe('<Amin/> percakapan', () => {
     fireEvent.click(screen.getByRole('button', { name: /kirim/i }));
     expect(await screen.findByRole('button', { name: /masuk dengan google/i })).toBeTruthy();
   });
+  it.each([
+    ['koin habis (saldo 0)', { ok: false, galat: 'KOIN_HABIS', saldo: 0, terisiPada: '2026-12-02T17:00:00.000Z' }, /koinmu habis untuk hari ini/i],
+    ['batas harian padahal koin masih ada', { ok: false, galat: 'KOIN_HABIS', saldo: 7, terisiPada: '2026-12-02T17:00:00.000Z' }, /batas pertanyaan hari ini tercapai/i],
+    ['GAGAL_AI: koin tidak terpotong, boleh coba lagi', { ok: false, galat: 'GAGAL_AI', saldo: 7 }, /koinmu tidak terpotong/i],
+    ['TIDAK_SAH: minta kalimat lain', { ok: false, galat: 'TIDAK_SAH' }, /kalimat lain/i],
+  ])('galat server tampil dengan pesan yang tidak menyesatkan: %s', async (_nama, balasan, pola) => {
+    const tanyaAmin = vi.fn().mockResolvedValue(balasan);
+    const { container } = render(aminDi('#/faq', { repoAkun: repoAkunDari(repoAmin({ tanyaAmin })), saatMasuk: () => {} }));
+    fireEvent.click(container.querySelector('.amin-pintu')!);
+    fireEvent.change(screen.getByLabelText(/pertanyaan/i), { target: { value: 'halo' } });
+    fireEvent.click(screen.getByRole('button', { name: /kirim/i }));
+    expect(await screen.findByText(pola)).toBeTruthy();
+  });
   it('tautan lanjutan tidak bisa diklik berulang saat menunggu', async () => {
     let selesai: (nilai: unknown) => void = () => {};
     const tanyaAmin = vi.fn()

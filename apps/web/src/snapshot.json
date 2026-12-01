@@ -31845,6 +31845,27 @@
    "id": "Kasus ini punya hal yang belum bisa dipastikan oleh aplikasi.",
    "ar": null,
    "versiTerbit": 873
+  },
+  {
+   "kunci": "amin.batas_judul",
+   "halaman": "amin",
+   "id": "Batas pertanyaan hari ini tercapai",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "amin.batas_isi_pada",
+   "halaman": "amin",
+   "id": "Koinmu masih ada, tetapi pertanyaan ke AMIN dibatasi per hari agar layanan tetap adil. Kamu bisa bertanya lagi {waktu}. Sambil menunggu, jawabannya mungkin sudah ada di sini:",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "amin.batas_isi",
+   "halaman": "amin",
+   "id": "Koinmu masih ada, tetapi pertanyaan ke AMIN dibatasi per hari agar layanan tetap adil. Kamu bisa bertanya lagi besok pukul 00.00 WIB. Sambil menunggu, jawabannya mungkin sudah ada di sini:",
+   "ar": null,
+   "versiTerbit": 873
   }
  ]
 }
