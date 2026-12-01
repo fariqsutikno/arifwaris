@@ -19,7 +19,7 @@ Checklist rinci pra-deploy dan uji curl: `amin-checklist-deploy.md` (**ada di PR
 | 0.7 | Jawab dulu: apakah web produksi (Vercel) sudah memuat tampilan AMIN dari `main`? Bila ya, tombol AMIN sudah terlihat pengguna dan akan menampilkan galat sampai fungsi hidup | pemilik memeriksa |
 | 0.8 | **Saklar tampilan web**: AMIN di web MATI secara bawaan (tanpa `VITE_AMIN_AKTIF=1` tak ada pintu, panel, menu sorot "Tanya AMIN", maupun halaman `#/amin`; rute itu jatuh ke beranda). Nyalakan dengan mengisi `VITE_AMIN_AKTIF=1` di environment Vercel produksi, lalu deploy ulang web, **hanya setelah** fungsi `amin` dideploy dan uji tangan lulus. `VITE_AMIN_PALSU=1` (lokal) ikut menyalakan. Sumber tunggal: `aminDinyalakan()` di `apps/web/src/amin/ketersediaan.ts` | pemilik |
 
-Rahasia: kunci penyedia dan kunci layanan **tidak** ditempel di chat, di commit, atau di berkas dalam repo. Simpan di berkas di luar repo (contoh `~/rahasia/amin-penyedia.json`, izin `600`).
+Rahasia: kunci penyedia dan kunci layanan **tidak** ditempel di chat, di commit, atau di berkas dalam repo. Untuk uji lokal simpan di `scripts/.env` (diabaikan git; skrip memuatnya sendiri; `AMIN_PENYEDIA` harus SATU baris, dibungkus tanda kutip tunggal). Untuk produksi pasang lewat `supabase secrets set NAMA='nilai'` satu per satu; **jangan** memakai `--env-file scripts/.env`, karena berkas itu bisa memuat kunci lain (mis. kunci layanan Supabase) yang ikut terunggah.
 
 ## 1. F6: uji penyedia dan hitung biaya (belum ada pengguna, belum ada deploy)
 
@@ -28,7 +28,7 @@ Rahasia: kunci penyedia dan kunci layanan **tidak** ditempel di chat, di commit,
 3. Uji sungguhan (membuat panggilan berbayar kecil: 30 pertanyaan per penyedia, sebagian disaring tanpa panggilan):
 
 ```bash
-AMIN_PENYEDIA="$(cat ~/rahasia/amin-penyedia.json)" pnpm amin:uji-penyedia
+pnpm amin:uji-penyedia
 ```
 
    Hasil: `docs/design/hasil-uji-penyedia-<tanggal>.md` (kunci tidak pernah ditulis; skrip membatalkan penulisan bila kunci ikut terbawa). Baca bagian "Dibaca manusia" untuk pancingan tarjih, fatwa, dan nominal.
@@ -44,7 +44,7 @@ Sebelum mulai: catat commit `main` yang dideploy, dan pastikan pemilik masuk ke 
 |---|---|---|---|
 | 1 | Cek keadaan migrasi produksi | `supabase migration list` | daftar lokal dan jarak jauh dipahami; catatan di `01-keamanan-dan-pdp.md` bagian 1.2 tentang versi yang pernah tercatat beda diperhatikan |
 | 2 | Terapkan migrasi (F1, `saldo_saya`, `kembalikan_koin`) | `supabase db push --dry-run`, baca hasilnya, lalu `supabase db push` | tabel `kb_potongan`, `saldo_koin`, `mutasi_koin`, `percakapan_amin`, `pesan_amin` ada; `pemakaian_ai.fitur` menerima `amin` |
-| 3 | Pasang secret | `supabase secrets set --env-file ~/rahasia/amin.env` berisi `AMIN_PENYEDIA` dan `AMIN_ORIGIN` (asal web, bukan `*`) | `supabase secrets list` menampilkan namanya (nilai tidak tampil) |
+| 3 | Pasang secret | `supabase secrets set AMIN_PENYEDIA='<JSON satu baris>' AMIN_ORIGIN='https://<asal web>'` (asal web, bukan `*`; jangan `--env-file scripts/.env`) | `supabase secrets list` menampilkan namanya (nilai tidak tampil) |
 | 4 | Bundel dan periksa fungsi | `pnpm fungsi:bundel` lalu `deno check supabase/functions/amin/index.ts` | tanpa galat |
 | 5 | Deploy fungsi | `supabase functions deploy amin` (jangan `--no-verify-jwt`; `config.toml` tidak boleh memuat `verify_jwt = false` untuk `amin`) | fungsi tampil di dasbor |
 | 6 | Isi potongan KB | `pnpm amin:kb` (ringkasan), lalu `pnpm amin:kb --upsert --ya` dengan `SUPABASE_URL` dan `SUPABASE_SERVICE_ROLE_KEY` produksi di shell (bukan di repo) | `select count(*) from kb_potongan` sama dengan jumlah potongan di ringkasan |
