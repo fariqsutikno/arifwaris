@@ -1,5 +1,7 @@
 # AMIN: draf teks kebijakan privasi bagian AI (2026-12-01)
 
+> **STATUS 2026-12-01: sudah dipasang sebagai kebijakan versi 7** (versi di kode sudah 6, bukan 4, jadi naik ke 7). Teks final: `privasi.amin_*` di `apps/web/src/snapshot.json`, salinan baca di `draf-kebijakan-dan-syarat.md`. Keputusan pemilik: penyedia DeepSeek + "layanan perantara AI" tanpa nama router; transfer lintas negara dasar persetujuan; kalimat pelatihan = "kami meminta penyedia tidak memakai data untuk melatih, di luar kendali kami" (opt-out harus dilakukan pemilik di akun penyedia); koin tanpa angka, "gratis dengan jatah harian"; sorotan tetap terkirim tanpa izin konteks (ditulis di teks). Bagian di bawah = draf awal, riwayat saja.
+
 > **DRAF UNTUK PEMILIK. Belum berlaku, belum dipasang di aplikasi.** Dibuat Claude supaya pemilik tinggal meninjau, mengisi, dan memutuskan.
 > Bukan nasihat hukum: sebaiknya ditinjau penasihat hukum yang paham UU PDP sebelum dipasang.
 > Teks di antara **[DIPERIKSA PEMILIK]** adalah klaim yang **belum boleh ditulis sebagai fakta** sebelum pemilik memeriksa syarat layanan penyedia.
@@ -7,7 +9,7 @@
 
 Syarat spec-amin bagian 12: kebijakan menyebut penyedia AI, data yang dikirim, penyimpanan percakapan, dan koin; versi kebijakan naik
 sehingga pengguna diminta menyetujui ulang. Tidak ada kode yang mengirim data pengguna ke penyedia boleh di-deploy sebelum itu selesai.
-Selaras dengan `draf-kebijakan-dan-syarat.md` (kebijakan versi 4) dan `rencana-implementasi-penilaian-kelas/01-keamanan-dan-pdp.md` (bagian 2.1, 2.5, 2.7).
+Selaras dengan `draf-kebijakan-dan-syarat.md` (kebijakan versi 4, kini 7) dan `rencana-implementasi-penilaian-kelas/01-keamanan-dan-pdp.md` (bagian 2.1, 2.5, 2.7).
 
 ## 1. Teks usulan: bagian baru "AMIN, teman belajar (AI)"
 
@@ -64,7 +66,7 @@ Kami tidak menyimpan atau membaca percakapanmu untuk tujuan lain, dan pengelola 
 | Berapa lama | tidak ada percakapan | Tambah retensi percakapan, koin, dan catatan pemakaian AI (bagian 1). |
 | Di mana data disimpan | server Supabase di Mumbai | Tambah: pertanyaan AMIN diproses penyedia AI di [DIPERIKSA PEMILIK: negara]; transfer lintas negara (UU PDP). |
 | Hakmu | unduh, hapus akun | Tambah: hapus percakapan satu per satu. Unduh data sudah memuat percakapan dan koin (`unduh_data_saya`). |
-| Perubahan kebijakan | versi 4 | Naik ke versi 5 (`VERSI_KEBIJAKAN_PRIVASI`): pengguna diminta menyetujui ulang. Izin `ai_konteks` tetap terpisah. |
+| Perubahan kebijakan | versi 4 | Naik ke versi 7 (versi kode sebelumnya sudah 6) (`VERSI_KEBIJAKAN_PRIVASI`): pengguna diminta menyetujui ulang. Izin `ai_konteks` tetap terpisah. |
 
 Syarat layanan (bagian "Fitur pilihan" dan "Masa beta dan layanan berbayar") perlu satu paragraf: AMIN adalah alat belajar, bukan fatwa; jawaban bisa salah;
 koin = kredit pemakaian, bukan uang; batas pemakaian harian; jangan memasukkan data pribadi orang lain; kami boleh membatasi AMIN. Isi dan angka batas **[DIPUTUSKAN PEMILIK]**.

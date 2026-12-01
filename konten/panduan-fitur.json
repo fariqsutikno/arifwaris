@@ -97,25 +97,25 @@
     {
       "slug": "bertanya-ke-amin",
       "judul": "Bertanya ke AMIN",
-      "isi": "AMIN adalah teman belajar di aplikasi ini. Ia membantu soal waris Islam dan cara memakai aplikasi, bukan soal lain. Penjelasannya untuk belajar, bukan fatwa. Kamu bisa memilih teks di halaman lalu bertanya tentangnya. Supaya AMIN bisa melihat isi halaman yang sedang kamu buka, kamu perlu memberi izin dulu; tanpa izin, AMIN hanya tahu judul halamannya.",
+      "isi": "AMIN adalah teman belajar di aplikasi ini. Ia membantu soal waris Islam dan cara memakai aplikasi, bukan soal lain. Penjelasannya untuk belajar, bukan fatwa. Kamu bisa memilih teks di halaman lalu bertanya tentangnya. Supaya AMIN bisa melihat isi halaman yang sedang kamu buka, kamu perlu memberi izin dulu; tanpa izin, AMIN hanya tahu judul halamannya. Pertanyaan dan teks yang kamu sorot dikirim ke layanan AI pihak ketiga di luar negeri, jadi jangan menulis nama orang atau jumlah harta.",
       "tujuan": "izin-konteks"
     },
     {
       "slug": "koin-amin",
       "judul": "Koin AMIN",
-      "isi": "Tiap pertanyaan ke AMIN memakai koin. Saldo koin ada di halaman Percakapan AMIN, bersama riwayat pemakaiannya. Kalau koinmu habis, kamu bisa bertanya lagi besok. Kalau AMIN gagal menjawab, koinmu tidak terpotong.",
+      "isi": "Tiap pertanyaan ke AMIN memakai koin. Saat ini AMIN gratis dengan jatah harian; bila kelak berbayar, kami memberi tahu dulu. Saldo koin ada di halaman Percakapan AMIN, bersama riwayat pemakaiannya. Kalau koinmu habis, kamu bisa bertanya lagi besok. Kalau AMIN gagal menjawab, koinmu tidak terpotong.",
       "tujuan": "amin"
     },
     {
       "slug": "percakapan-amin",
       "judul": "Percakapan AMIN",
-      "isi": "Percakapanmu dengan AMIN disimpan selama akunmu ada, dan hanya kamu yang bisa melihatnya. Di halaman Percakapan AMIN kamu bisa membuka percakapan lama, menghapus satu percakapan atau semuanya, dan menilai jawaban dengan \"Membantu\" atau \"Kurang membantu\".",
+      "isi": "Percakapanmu dengan AMIN disimpan selama akunmu ada, dan hanya kamu yang bisa melihatnya. Di halaman Percakapan AMIN kamu bisa membuka percakapan lama, menghapus satu percakapan atau semuanya, dan menilai jawaban dengan \"Membantu\" atau \"Kurang membantu\". Percakapan ikut terhapus bila kamu menghapus akun, dan ikut dalam Unduh dataku.",
       "tujuan": "amin"
     },
     {
       "slug": "privasi-data",
       "judul": "Data yang disimpan aplikasi",
-      "isi": "Aplikasi menyimpan data akun, progres belajar, riwayat dan kasus, serta percakapan AMIN. Rincian lengkap, termasuk hakmu atas data itu, ada di kebijakan privasi.",
+      "isi": "Aplikasi menyimpan data akun, progres belajar, riwayat dan kasus, serta percakapan AMIN. Pertanyaan ke AMIN dikirim ke layanan AI pihak ketiga di luar negeri. Rincian lengkap, termasuk hakmu atas data itu, ada di kebijakan privasi.",
       "tujuan": "privasi"
     }
   ]
