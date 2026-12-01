@@ -17,7 +17,7 @@ Checklist rinci pra-deploy dan uji curl: `amin-checklist-deploy.md` (**ada di PR
 | 0.5 | 19 panduan fitur ditinjau; entri `privasi-data`, `koin-amin`, `bertanya-ke-amin` diselaraskan dengan teks privasi dan angka koin yang final | pemilik |
 | 0.6 | Keputusan terbuka di `amin-progres.md` sudah dijawab (filter "terjemahkan", AMIN mati di materi berkuis, kutipan tanpa izin konteks, contoh yang gagal ditagih) | **[DIPUTUSKAN PEMILIK]** |
 | 0.7 | Jawab dulu: apakah web produksi (Vercel) sudah memuat tampilan AMIN dari `main`? Bila ya, tombol AMIN sudah terlihat pengguna dan akan menampilkan galat sampai fungsi hidup | pemilik memeriksa |
-| 0.8 | **Saklar tampilan web**: AMIN di web MATI secara bawaan (tanpa `VITE_AMIN_AKTIF=1` tak ada pintu, panel, menu sorot "Tanya AMIN", maupun halaman `#/amin`; rute itu jatuh ke beranda). Nyalakan dengan mengisi `VITE_AMIN_AKTIF=1` di environment Vercel produksi, lalu deploy ulang web, **hanya setelah** fungsi `amin` dideploy dan uji tangan lulus. `VITE_AMIN_PALSU=1` (lokal) ikut menyalakan. Sumber tunggal: `aminDinyalakan()` di `apps/web/src/amin/ketersediaan.ts` | pemilik |
+| 0.8 | **Saklar fitur di database**: AMIN MATI bawaan. Nilainya baris `amin` di tabel `pengaturan_fitur` (migrasi `20261204000001`, harus ikut `supabase db push`). Dibaca web (tanpa deploy ulang; pengguna melihat perubahan saat memuat ulang halaman) dan fungsi `amin` (503 `AMIN_MATI` sebelum menyentuh koin atau penyedia; gagal membaca = mati). Hidupkan **hanya setelah** fungsi `amin` dideploy dan uji tangan lulus: portal admin, menu Pengaturan, "Hidupkan AMIN", atau SQL di bagian 5. Variabel build `VITE_AMIN_AKTIF` sudah dihapus; `VITE_AMIN_PALSU=1` (hanya lokal) tetap ikut menyalakan. Sumber tunggal di web: `aminDinyalakan()` di `apps/web/src/amin/saklar.ts` | pemilik |
 
 Rahasia: kunci penyedia dan kunci layanan **tidak** ditempel di chat, di commit, atau di berkas dalam repo. Untuk uji lokal simpan di `scripts/.env` (diabaikan git; skrip memuatnya sendiri; `AMIN_PENYEDIA` harus SATU baris, dibungkus tanda kutip tunggal). Untuk produksi pasang lewat `supabase secrets set NAMA='nilai'` satu per satu; **jangan** memakai `--env-file scripts/.env`, karena berkas itu bisa memuat kunci lain (mis. kunci layanan Supabase) yang ikut terunggah.
 
@@ -70,7 +70,7 @@ Tujuan: membuktikan ukuran sukses `riset-ux-amin` bagian 9 pada pengguna nyata d
 
 ### Cara membatasi pengguna (belum ada pembatas di kode)
 
-Saat ini AMIN tidak punya daftar putih pengguna maupun saklar fitur. Pilihan tanpa mengubah kode, dari paling sederhana:
+Saat ini AMIN tidak punya daftar putih pengguna (saklar fitur hanya hidup/mati untuk semua). Pilihan tanpa mengubah kode, dari paling sederhana:
 
 | Pilihan | Cara | Kekurangan |
 |---|---|---|
@@ -107,7 +107,13 @@ Kueri yang membaca isi percakapan ada di dalam komentar dan hanya dijalankan bil
 
 ## 5. Rencana mundur (matikan tanpa deploy ulang kode)
 
-Tidak ada saklar fitur di sisi klien maupun di tabel pengaturan (celah yang dicatat; usul tindak lanjut di bagian 6). Tangga dari paling ringan:
+Cara tercepat dan paling ringan: **satu perubahan baris, tanpa deploy dan tanpa bergantung pada hosting web.** Portal admin, menu Pengaturan, tombol "Matikan AMIN", atau SQL (SQL Editor Supabase):
+
+```sql
+update pengaturan_fitur set aktif = false where kunci = 'amin';  -- true untuk menghidupkan
+```
+
+Efek: fungsi `amin` langsung menjawab 503 `AMIN_MATI` (tanpa koin, tanpa penyedia, tanpa catatan pemakaian); web menyembunyikan AMIN saat pengguna memuat ulang halaman (panel yang sedang terbuka menampilkan galat biasa bila ditanya). Bila tabel tak terbaca, keduanya menganggap AMIN mati. Tangga lain dari paling ringan:
 
 | Tingkat | Tindakan | Efek | Perlu deploy kode? |
 |---|---|---|---|
@@ -121,7 +127,7 @@ Pemicu dan siapa yang memutuskan mundur: **[DIPUTUSKAN PEMILIK]** (lihat tabel p
 
 ## 6. Tindak lanjut yang disarankan (belum dikerjakan, keputusan pemilik)
 
-1. Saklar fitur yang bisa dimatikan tanpa deploy, dibaca fungsi dan klien (satu baris pengaturan atau secret `AMIN_AKTIF`).
+1. ~~Saklar fitur tanpa deploy~~ — selesai (`pengaturan_fitur`, bagian 5).
 2. Daftar putih peserta pilot (pilihan C).
 3. Kolom `model` di `pemakaian_ai` supaya biaya nyata per penyedia bisa dihitung, bukan hipotetis.
 4. Mencatat alasan penolakan pemeriksa dan latensi per jawaban (tanpa isi pertanyaan) untuk memantau mutu.

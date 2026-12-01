@@ -16,6 +16,8 @@ const SKOR_CARI_PALSU = 100;   // jauh di atas KB_SKOR_RENDAH: pencarian palsu t
 const KATA_HENTI = new Set(['apakah', 'berapa', 'kalau', 'bagaimana', 'kenapa', 'mengapa', 'dapat', 'tidak', 'dimaksud', 'jelaskan', 'tolong']);
 
 export interface OpsiPalsu {
+  /** Saklar AMIN; bawaan hidup supaya uji lain tak perlu menyalakannya. */
+  aminHidup?: boolean;
   saldo?: number;
   izinKonteks?: boolean;
   riwayat?: BarisPesan[];
@@ -42,6 +44,7 @@ export function buatGerbangPalsu(opsi: OpsiPalsu) {
   let urutKeluaran = 0;
   const gerbang: Gerbang = {
     sekarang: () => new Date('2026-11-30T10:00:00Z'),
+    aminHidup: async () => opsi.aminHidup ?? true,
     izinKonteks: async () => opsi.izinKonteks ?? true,
     labelPeran: async () => new Set(['Istri', 'Anak laki-laki', 'Ibu', 'Suami', 'Kerabat', ...(opsi.labelPeran ?? [])]),
     isiJatah: async () => catatan.saldo,
