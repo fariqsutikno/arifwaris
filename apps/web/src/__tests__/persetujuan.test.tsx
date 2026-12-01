@@ -50,6 +50,11 @@ test('bagian AMIN: sebut penyedia, jujur soal pelatihan, tanpa janji, tanpa angk
   expect(teks).not.toMatch(/openrouter|rp\s?\d|\d+ koin/i);
 });
 
+test('baris versi menampilkan nomor dan tanggal, bukan sisipan mentah', () => {
+  render(<Privasi />);
+  expect(screen.getByText(`Versi ${VERSI_KEBIJAKAN_PRIVASI}, berlaku sejak 1 Desember 2026`)).toBeTruthy();
+});
+
 test('halaman syarat layanan memuat semua butir', () => {
   render(<Syarat />);
   for (const judul of [/hasil hitung bukan fatwa/i, /pemakaian yang wajar/i, /masa beta/i, /hukum dan sengketa/i]) {

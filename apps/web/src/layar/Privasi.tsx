@@ -10,7 +10,7 @@ export function Privasi() {
     <main className="halaman tumpuk">
       <header className="tumpuk-rapat">
         <h1>{t('privasi.judul', SISIPAN_KEBIJAKAN)}</h1>
-        <p className="catatan-info">{t('privasi.versi')}</p>
+        <p className="catatan-info">{t('privasi.versi', SISIPAN_KEBIJAKAN)}</p>
       </header>
       {bagian().map(({ id, judul, isi }) => (
         <section key={id} className="tumpuk-rapat" aria-labelledby={`privasi-${id}`}>
