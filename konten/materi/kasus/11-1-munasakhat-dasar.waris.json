@@ -1,0 +1,54 @@
+{
+  "versi": 4,
+  "jenisKasus": "latihan",
+  "graf": {
+    "idPewaris": "PEWARIS",
+    "orang": {
+      "PEWARIS": {
+        "id": "PEWARIS",
+        "jenisKelamin": "L",
+        "statusHidup": "wafat",
+        "agama": "islam"
+      },
+      "ANAK_1": {
+        "id": "ANAK_1",
+        "jenisKelamin": "L",
+        "statusHidup": "hidup",
+        "agama": "islam",
+        "idAyah": "PEWARIS"
+      },
+      "ANAK_2": {
+        "id": "ANAK_2",
+        "jenisKelamin": "L",
+        "statusHidup": "hidup",
+        "agama": "islam",
+        "idAyah": "PEWARIS"
+      },
+      "ANAK_3": {
+        "id": "ANAK_3",
+        "jenisKelamin": "L",
+        "statusHidup": "hidup",
+        "agama": "islam",
+        "idAyah": "PEWARIS"
+      },
+      "ANAK_4": {
+        "id": "ANAK_4",
+        "jenisKelamin": "L",
+        "statusHidup": "hidup",
+        "agama": "islam",
+        "idAyah": "PEWARIS"
+      }
+    },
+    "pernikahan": []
+  },
+  "tirkah": {
+    "kotor": "120000000",
+    "tajhiz": "0",
+    "hutang": "0",
+    "wasiat": "0"
+  },
+  "satuanPembulatan": "1",
+  "urutanWafat": [
+    "ANAK_1"
+  ]
+}

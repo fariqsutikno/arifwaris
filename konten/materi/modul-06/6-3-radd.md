@@ -1,0 +1,127 @@
+---
+slug: 6-3-radd
+modul: 6
+urutan: 3
+judul: Radd, ketika harta bersisa
+tujuan: Setelah pelajaran ini kamu bisa menentukan penerima radd dan memisahkan bagian pasangan dari sisa yang dikembalikan.
+durasi: 10
+tahap: aul-radd
+prasyarat: 6-2-aul
+singgung: 
+---
+
+```alur
+tahap: aul-radd
+tanya: Jika bagian pasti belum menghabiskan harta dan tidak ada ashabah, siapa menerima sisanya?
+bekal: kaidah pada [[>6-2-aul]]
+hasil: saham akhir setelah radd yang siap diperiksa per orang
+```
+
+## Gambaran masalah
+
+Bu Aminah meninggalkan seorang anak perempuan dan ibu. Bagian pasti keduanya hanya 1/2 dan 1/6. Tidak ada ashabah yang dapat mengambil sisa. Bagaimana sisa 1/3 diperlakukan?
+
+```kasus
+cerita: Anak perempuan dan ibu menerima fardh serta tambahan radd.
+pewaris: L
+ahli waris: ANAK_PR, IBU
+harta: 120.000.000
+harapan: ANAK_PR 3, IBU 1; ashl 4
+```
+
+## Syarat sebelum mengembalikan sisa
+
+[[radd]] adalah pengembalian sisa kepada [[ashabul-furudh]] menurut perbandingan bagian mereka ketika tidak ada [[ashabah]]. Ada tiga syarat yang diperiksa bersamaan: ada pemilik bagian pasti, harta masih bersisa, dan tidak ada penerima sisa.
+
+Jika ada ashabah, sisa menjadi haknya sehingga tidak dilakukan radd. Jika jumlah bagian justru melebihi harta, gunakan [[aul|'aul]] pada [[>6-2-aul]]. Keduanya sama-sama mengubah perbandingan terhadap seluruh harta, tetapi arahnya berlawanan: 'aul mengurangi bagian karena kekurangan, sedangkan radd menambah bagian karena ada sisa.
+
+```dasar
+Radd mengembalikan sisa menurut perbandingan saham pemilik bagian pasti, bukan membagi sisa sama rata kepada semua jenis penerima.
+rujukan: R09-7
+```
+
+## Posisi Syafi'i dan keadaan baitul mal
+
+Asal madzhab Syafi'i menyalurkan sisa kepada baitul mal ketika baitul mal tegak dan dikelola secara adil sesuai syariat. Ketika baitul mal tidak tegak demikian, pendapat al-ashah menurut para muhaqqiq madzhab memberlakukan radd kepada pemilik bagian pasti selain pasangan. Kedua keadaan ini perlu disebut bersama, agar radd tidak disangka semata-mata mengambil pendapat madzhab lain.
+
+Pembagian dalam materi ini memakai radd pada keadaan baitul mal tidak tegak, sesuai pilihan utama sistem. Suami dan istri tidak menerima radd. Ayah dan kakek juga tidak masuk penerima radd karena bila ada sisa mereka sendiri bertindak sebagai ashabah. Pendapat yang mengikutkan pasangan dalam radd tidak dipakai sebagai ketentuan utama.
+
+```dasar
+An-Nawawi membedakan keadaan baitul mal yang tegak dan tidak tegak. Pada keadaan kedua, radd selain kepada pasangan merupakan pendapat al-ashah menurut muhaqqiqin Syafi'iyyah.
+rujukan: R09-8, R09-9
+```
+
+## Tanpa suami atau istri
+
+Pada kasus pembuka, anak perempuan mempunyai 3 saham dan ibu 1 saham dari ashl 6. Jumlah 4 saham menjadi dasar radd: anak perempuan menerima 3/4 dan ibu 1/4. Sisa tidak dibagi sama rata, sebab perbandingan hak awal 3:1 tetap dijaga.
+
+Jika hanya satu orang yang berhak atas radd, ia menerima seluruh harta melalui fardh dan radd. Jika penerimanya beberapa orang dari satu jenis, misalnya tiga anak perempuan, seluruh harta dibagi rata kepada mereka. Jika beberapa jenis, seperti anak perempuan dan ibu pada pembuka, pertahankan perbandingan saham masing-masing jenis.
+
+Bagian anak perempuan berubah dari 1/2 menjadi 3/4 karena tambahan radd. Ini tidak berarti fardh anak perempuan berubah menjadi 3/4. Bedakan hak pasti awal dengan hasil akhir setelah sisa dikembalikan.
+
+```dasar
+Satu penerima mendapat fardh dan seluruh sisa; beberapa penerima berbeda jenis menerima sisa menurut perbandingan saham mereka.
+rujukan: R09-7
+```
+
+## Jika ada pasangan
+
+Suami atau istri mengambil fardh terlebih dahulu dan tidak ikut menerima tambahan. Harta yang tersisa barulah dibagi kepada penerima radd. Jangan mengecilkan penyebut seluruh saham dengan memasukkan saham pasangan bersama penerima radd.
+
+Misalnya, suami bersama anak perempuan dan cucu perempuan: suami tetap mendapat 1/4. Sisa 3/4 dibagi kepada anak perempuan dan cucu perempuan dengan perbandingan fardh 1/2:1/6, yaitu 3:1. Hasil akhirnya suami 4, anak perempuan 9, dan cucu perempuan 3 dari 16. Suami tidak mendapat tambahan, sedangkan kedua penerima radd membagi sisa menurut hak awalnya.
+
+Jika selain pasangan hanya ada satu penerima radd, orang itu mengambil seluruh sisa. Jika beberapa penerima satu jenis, sisa dibagi rata dan mungkin memerlukan tashih. Jika berbeda jenis, buat perbandingan saham mereka dahulu. Lab memperlihatkan bagaimana bagian pasangan dan bagian penerima radd disatukan menjadi penyebut akhir.
+
+```dasar
+Bagian pasangan dipisahkan dari pembagian radd. Penyatuan masalah pasangan dan masalah radd merupakan cara hisab untuk menjaga fardh pasangan tetap.
+rujukan: R09-9, R09-10
+```
+
+## Urutan sisa yang tidak boleh dibalik
+
+```cara-berpikir
+Apakah bagian pasti sudah diberikan? -> hitung sisa yang benar-benar tersedia
+Apakah ada ashabah nasab? -> ia mengambil sisa
+Apakah ada ashabah karena wala'? -> periksa haknya sebelum radd
+Apakah ada pemilik bagian pasti selain pasangan? -> terapkan radd sesuai perbandingan saham mereka
+Apakah hanya pasangan yang mempunyai bagian pasti? -> jangan berikan radd kepadanya; periksa dzawil arham
+Jika tidak ada penerima berikutnya? -> sisa menuju baitul mal
+```
+
+[[dzawil-arham]] adalah kerabat yang bukan pemilik fardh dan bukan ashabah; cara pembagiannya dibahas pada [[>12-1-dzawil-arham]]. Mereka diperiksa setelah hak radd selain pasangan. Karena itu, keberadaan satu anak perempuan yang menerima radd tidak membiarkan sisa langsung dibagikan kepada kerabat jauh.
+
+Kesalahan yang sering terjadi ialah membagi sisa rata kepada ibu dan anak perempuan, mengikutkan pasangan dalam radd, atau melakukan radd padahal ada ashabah. Tiga kesalahan itu dapat dicegah dengan memeriksa penerimanya sebelum melakukan aritmetika.
+
+## Cek pemahaman
+
+```soal
+kode: K-6.3-1
+tingkat: menengah
+tanya: Anak perempuan dan ibu menerima radd. Bagaimana perbandingan akhir mereka?
+* 3:1 | Tepat. Saham awal anak perempuan 3 dan ibu 1 menjadi perbandingan radd.
+- 1:1 | Belum tepat. Radd menjaga perbandingan fardh, bukan membagi rata antarjenis ([[#2]]).
+- 2:1 | Belum tepat. Perbandingan fardh mereka 1/2:1/6 ([[#2]]).
+pembahasan: Saham awal anak perempuan 3 dan ibu 1 menjadi perbandingan radd.
+rujukan: R09-7
+```
+
+```soal
+kode: K-6.3-2
+tingkat: menengah
+tanya: Suami hadir bersama satu anak perempuan tanpa ashabah. Apakah suami ikut mendapat radd?
+* Tidak | Tepat. Suami mengambil fardh, sedangkan sisa dikembalikan kepada penerima radd selain pasangan.
+- Ya, semua ashabul furudh ikut | Belum tepat. Pasangan dikecualikan dari radd menurut ketentuan utama ([[#2]]).
+- Ya, jika suami laki-laki satu-satunya | Belum tepat. Jenis kelamin bukan dasar pengecualian ini ([[#2]]).
+pembahasan: Suami mengambil fardh, sedangkan sisa dikembalikan kepada penerima radd selain pasangan.
+rujukan: R09-9
+```
+
+## Ringkasnya
+
+Radd memerlukan sisa dan tidak adanya ashabah.
+
+- Penerima berbeda jenis mempertahankan perbandingan fardh.
+- Suami dan istri tidak ikut menerima tambahan.
+- Posisi Syafi'i dibedakan menurut keadaan baitul mal.
+
+Penyebut akhir belum selalu memberi saham bulat per orang; [[>7-1-empat-hubungan-bilangan]] menyiapkan cara memilih pengali yang tepat.

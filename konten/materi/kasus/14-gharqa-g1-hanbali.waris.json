@@ -1,0 +1,152 @@
+{
+  "versi": 4,
+  "jenisKasus": "latihan",
+  "graf": {
+    "idPewaris": "ZAID",
+    "orang": {
+      "KAKEK": {
+        "id": "KAKEK",
+        "jenisKelamin": "L",
+        "statusHidup": "wafat",
+        "agama": "islam"
+      },
+      "F": {
+        "id": "F",
+        "jenisKelamin": "L",
+        "statusHidup": "wafat",
+        "agama": "islam",
+        "idAyah": "KAKEK"
+      },
+      "PAMAN": {
+        "id": "PAMAN",
+        "jenisKelamin": "L",
+        "statusHidup": "hidup",
+        "agama": "islam",
+        "idAyah": "KAKEK"
+      },
+      "MZ": {
+        "id": "MZ",
+        "jenisKelamin": "P",
+        "statusHidup": "hidup",
+        "agama": "islam"
+      },
+      "MA": {
+        "id": "MA",
+        "jenisKelamin": "P",
+        "statusHidup": "wafat",
+        "agama": "islam"
+      },
+      "MB": {
+        "id": "MB",
+        "jenisKelamin": "P",
+        "statusHidup": "hidup",
+        "agama": "islam"
+      },
+      "Y": {
+        "id": "Y",
+        "jenisKelamin": "L",
+        "statusHidup": "wafat",
+        "agama": "islam"
+      },
+      "ZAID": {
+        "id": "ZAID",
+        "jenisKelamin": "L",
+        "statusHidup": "wafat",
+        "agama": "islam",
+        "idAyah": "F",
+        "idIbu": "MZ"
+      },
+      "ZD": {
+        "id": "ZD",
+        "jenisKelamin": "P",
+        "statusHidup": "hidup",
+        "agama": "islam",
+        "idAyah": "ZAID"
+      },
+      "AMR": {
+        "id": "AMR",
+        "jenisKelamin": "L",
+        "statusHidup": "wafat",
+        "agama": "islam",
+        "idAyah": "F",
+        "idIbu": "MA"
+      },
+      "AW": {
+        "id": "AW",
+        "jenisKelamin": "P",
+        "statusHidup": "hidup",
+        "agama": "islam"
+      },
+      "AD1": {
+        "id": "AD1",
+        "jenisKelamin": "P",
+        "statusHidup": "hidup",
+        "agama": "islam",
+        "idAyah": "AMR",
+        "idIbu": "AW"
+      },
+      "AD2": {
+        "id": "AD2",
+        "jenisKelamin": "P",
+        "statusHidup": "hidup",
+        "agama": "islam",
+        "idAyah": "AMR",
+        "idIbu": "AW"
+      },
+      "BAKR": {
+        "id": "BAKR",
+        "jenisKelamin": "L",
+        "statusHidup": "wafat",
+        "agama": "islam",
+        "idAyah": "F",
+        "idIbu": "MB"
+      },
+      "SB": {
+        "id": "SB",
+        "jenisKelamin": "L",
+        "statusHidup": "hidup",
+        "agama": "islam",
+        "idAyah": "Y",
+        "idIbu": "MB"
+      }
+    },
+    "pernikahan": [
+      {
+        "idSuami": "AMR",
+        "idIstri": "AW",
+        "status": "utuh"
+      }
+    ]
+  },
+  "tirkah": {
+    "kotor": "72000000",
+    "tajhiz": "0",
+    "hutang": "0",
+    "wasiat": "0"
+  },
+  "satuanPembulatan": "1",
+  "urutanWafat": [],
+  "madzhab": "hanbali",
+  "gharqa": {
+    "anggota": [
+      "ZAID",
+      "AMR",
+      "BAKR"
+    ],
+    "keadaan": "tidakDiketahui",
+    "tirkah": {
+      "AMR": {
+        "kotor": "72000000",
+        "tajhiz": "0",
+        "hutang": "0",
+        "wasiat": "0"
+      },
+      "BAKR": {
+        "kotor": "72000000",
+        "tajhiz": "0",
+        "hutang": "0",
+        "wasiat": "0"
+      }
+    }
+  }
+}

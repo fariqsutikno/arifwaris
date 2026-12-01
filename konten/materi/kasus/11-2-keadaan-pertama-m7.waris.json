@@ -1,0 +1,90 @@
+{
+  "versi": 4,
+  "jenisKasus": "latihan",
+  "graf": {
+    "idPewaris": "D",
+    "orang": {
+      "D": {
+        "id": "D",
+        "jenisKelamin": "P",
+        "statusHidup": "wafat",
+        "agama": "islam",
+        "idAyah": "F1",
+        "idIbu": "M1"
+      },
+      "F1": {
+        "id": "F1",
+        "jenisKelamin": "L",
+        "statusHidup": "wafat",
+        "agama": "islam",
+        "penghubung": true,
+        "idIbu": "JAB"
+      },
+      "M1": {
+        "id": "M1",
+        "jenisKelamin": "P",
+        "statusHidup": "wafat",
+        "agama": "islam",
+        "penghubung": true
+      },
+      "M2": {
+        "id": "M2",
+        "jenisKelamin": "P",
+        "statusHidup": "wafat",
+        "agama": "islam",
+        "penghubung": true
+      },
+      "JAB": {
+        "id": "JAB",
+        "jenisKelamin": "P",
+        "statusHidup": "hidup",
+        "agama": "islam"
+      },
+      "UK": {
+        "id": "UK",
+        "jenisKelamin": "P",
+        "statusHidup": "hidup",
+        "agama": "islam",
+        "idAyah": "F1",
+        "idIbu": "M1"
+      },
+      "UB": {
+        "id": "UB",
+        "jenisKelamin": "P",
+        "statusHidup": "hidup",
+        "agama": "islam",
+        "idAyah": "F1",
+        "idIbu": "M2"
+      },
+      "H": {
+        "id": "H",
+        "jenisKelamin": "L",
+        "statusHidup": "hidup",
+        "agama": "islam"
+      }
+    },
+    "pernikahan": [
+      {
+        "idSuami": "H",
+        "idIstri": "D",
+        "status": "utuh"
+      },
+      {
+        "idSuami": "H",
+        "idIstri": "UB",
+        "status": "utuh"
+      }
+    ]
+  },
+  "tirkah": {
+    "kotor": "576000000",
+    "tajhiz": "0",
+    "hutang": "0",
+    "wasiat": "0"
+  },
+  "satuanPembulatan": "1",
+  "urutanWafat": [
+    "UB"
+  ],
+  "nama": "11-2-keadaan-pertama-m7"
+}

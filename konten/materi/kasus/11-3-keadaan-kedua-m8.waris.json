@@ -1,0 +1,169 @@
+{
+  "versi": 4,
+  "jenisKasus": "latihan",
+  "graf": {
+    "idPewaris": "D",
+    "orang": {
+      "GF": {
+        "id": "GF",
+        "jenisKelamin": "L",
+        "statusHidup": "wafat",
+        "agama": "islam",
+        "penghubung": true
+      },
+      "GM": {
+        "id": "GM",
+        "jenisKelamin": "P",
+        "statusHidup": "wafat",
+        "agama": "islam",
+        "penghubung": true
+      },
+      "F1": {
+        "id": "F1",
+        "jenisKelamin": "L",
+        "statusHidup": "wafat",
+        "agama": "islam",
+        "penghubung": true,
+        "idAyah": "GF",
+        "idIbu": "GM"
+      },
+      "U": {
+        "id": "U",
+        "jenisKelamin": "L",
+        "statusHidup": "hidup",
+        "agama": "islam",
+        "idAyah": "GF",
+        "idIbu": "GM"
+      },
+      "D": {
+        "id": "D",
+        "jenisKelamin": "L",
+        "statusHidup": "wafat",
+        "agama": "islam",
+        "idAyah": "F1"
+      },
+      "W": {
+        "id": "W",
+        "jenisKelamin": "P",
+        "statusHidup": "hidup",
+        "agama": "islam",
+        "idAyah": "WF",
+        "idIbu": "WM"
+      },
+      "WF": {
+        "id": "WF",
+        "jenisKelamin": "L",
+        "statusHidup": "hidup",
+        "agama": "islam"
+      },
+      "WM": {
+        "id": "WM",
+        "jenisKelamin": "P",
+        "statusHidup": "hidup",
+        "agama": "islam"
+      },
+      "MB1": {
+        "id": "MB1",
+        "jenisKelamin": "P",
+        "statusHidup": "hidup",
+        "agama": "islam"
+      },
+      "MB2": {
+        "id": "MB2",
+        "jenisKelamin": "P",
+        "statusHidup": "hidup",
+        "agama": "islam"
+      },
+      "B1": {
+        "id": "B1",
+        "jenisKelamin": "P",
+        "statusHidup": "hidup",
+        "agama": "islam",
+        "idAyah": "D",
+        "idIbu": "MB1"
+      },
+      "B2": {
+        "id": "B2",
+        "jenisKelamin": "P",
+        "statusHidup": "hidup",
+        "agama": "islam",
+        "idAyah": "D",
+        "idIbu": "MB2"
+      },
+      "HB1": {
+        "id": "HB1",
+        "jenisKelamin": "L",
+        "statusHidup": "hidup",
+        "agama": "islam"
+      },
+      "SB1": {
+        "id": "SB1",
+        "jenisKelamin": "L",
+        "statusHidup": "hidup",
+        "agama": "islam",
+        "idAyah": "HB1",
+        "idIbu": "B1"
+      },
+      "HB2": {
+        "id": "HB2",
+        "jenisKelamin": "L",
+        "statusHidup": "wafat",
+        "agama": "islam",
+        "penghubung": true
+      },
+      "SB2": {
+        "id": "SB2",
+        "jenisKelamin": "L",
+        "statusHidup": "hidup",
+        "agama": "islam",
+        "idAyah": "HB2",
+        "idIbu": "B2"
+      },
+      "UW": {
+        "id": "UW",
+        "jenisKelamin": "P",
+        "statusHidup": "hidup",
+        "agama": "islam"
+      },
+      "US": {
+        "id": "US",
+        "jenisKelamin": "L",
+        "statusHidup": "hidup",
+        "agama": "islam",
+        "idAyah": "U",
+        "idIbu": "UW"
+      }
+    },
+    "pernikahan": [
+      {
+        "idSuami": "D",
+        "idIstri": "W",
+        "status": "utuh"
+      },
+      {
+        "idSuami": "HB1",
+        "idIstri": "B1",
+        "status": "utuh"
+      },
+      {
+        "idSuami": "U",
+        "idIstri": "UW",
+        "status": "utuh"
+      }
+    ]
+  },
+  "tirkah": {
+    "kotor": "576000000",
+    "tajhiz": "0",
+    "hutang": "0",
+    "wasiat": "0"
+  },
+  "satuanPembulatan": "1",
+  "urutanWafat": [
+    "B1",
+    "B2",
+    "U",
+    "W"
+  ],
+  "nama": "11-3-keadaan-kedua-m8"
+}
