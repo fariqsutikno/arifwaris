@@ -6,7 +6,7 @@
 // Contoh jadi dari materi: `#/lab/contoh/<slug>/<indeksBlok>`.
 // Segmen ekstra pada `/langkah/3/<n>` (URL lama dari alur Babak) diabaikan.
 
-import { aminDinyalakan } from './amin/ketersediaan';
+import { aminDinyalakan, useAminDinyalakan } from './amin/saklar';
 import { useEffect, useState } from 'react';
 
 export type Rute =
@@ -119,6 +119,9 @@ export function tautanInduk(rute: Rute): string {
 
 export function useRute(): Rute {
   const [rute, setRute] = useState(() => bacaRute(window.location.hash));
+  // Rute #/amin bergantung pada saklar yang dimuat belakangan: baca ulang rute saat saklar berubah.
+  const aminHidup = useAminDinyalakan();
+  useEffect(() => { setRute(bacaRute(window.location.hash)); }, [aminHidup]);
   useEffect(() => {
     // Pindah halaman mulai dari atas, seperti tautan biasa; Glosarium menggulir sendiri ke istilah yang dituju.
     const saatBerubah = () => { window.scrollTo(0, 0); setRute(bacaRute(window.location.hash)); };

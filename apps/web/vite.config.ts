@@ -15,5 +15,5 @@ export default defineConfig({
   plugins: [react()],
   define: { __VERSI_ENGINE__: JSON.stringify(versiEngine()) },
   build: { target: 'es2022' },  // top-level await di main.tsx
-  test: { environment: 'jsdom', globals: true, env: { VITE_SAMARKAN_MEREK: '', VITE_AMIN_AKTIF: '1' } },  // tes selalu mode merek normal; mode samaran diuji di merek.test.ts  // globals: Testing Library membersihkan DOM antar test
+  test: { environment: 'jsdom', globals: true, env: { VITE_SAMARKAN_MEREK: '' } },  // tes selalu mode merek normal; mode samaran diuji di merek.test.ts  // globals: Testing Library membersihkan DOM antar test
 });

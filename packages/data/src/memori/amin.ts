@@ -20,6 +20,7 @@ const jawabanDari = (minta: PermintaanAmin, idPercakapan: string, idPesan: strin
   const sengketa = /gugat|sengketa|menolak bagi/.test(teks);
   const biaya = contoh ? 2 : 1;
   return {
+    aminAktif: async () => true,
     biaya,
     jawaban: {
       jenis: 'jawaban', idPercakapan, idPesan, biaya, cakupan: 'waris',

@@ -13,6 +13,10 @@ export function buatAminSupabase(klien: SupabaseClient): RepositoriAmin {
     return data;
   };
   return {
+    async aminAktif() {
+      const baris = await hasil(klien.from('pengaturan_fitur').select('aktif').eq('kunci', 'amin').maybeSingle());
+      return baris?.aktif === true;
+    },
     async tanyaAmin(permintaan) {
       const { data, error } = await klien.functions.invoke('amin', { body: permintaan });
       if (!error) return data as BalasanAmin;
