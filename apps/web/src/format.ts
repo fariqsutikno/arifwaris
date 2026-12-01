@@ -60,7 +60,7 @@ export function namaOrang(graf: GrafKeluarga, statusOrang: Record<IdOrang, Statu
   return sePeran.length > 1 ? `${label} ${angka(String(sePeran.indexOf(idOrang) + 1))}` : label;
 }
 
-function labelDari(status: StatusOrang | undefined): string {
+export function labelDari(status: StatusOrang | undefined): string {
   if (!status || !('peran' in status)) return 'Kerabat';
   const kunci = status.peran.kunci;
   return kunci === 'DZAWIL_ARHAM' || kunci === 'BUKAN_AHLI_WARIS' ? 'Kerabat' : LABEL_SEHARI[kunci] ?? jenisDari(kunci)?.label ?? 'Kerabat';

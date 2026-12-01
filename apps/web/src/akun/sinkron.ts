@@ -4,7 +4,7 @@
 // lewat antrean, jadi tidak ada yang hilang, dan hapus di perangkat lain tidak hidup lagi).
 // Semua kegagalan jaringan hanya dicatat: web tetap jalan dari data lokal.
 
-import type { RepositoriAkun, RepositoriBagikan, RepositoriPengguna, RepositoriPeringkat, Sesi } from '@waris/data';
+import type { RepositoriAkun, RepositoriAmin, RepositoriBagikan, RepositoriPengguna, RepositoriPeringkat, Sesi } from '@waris/data';
 import { gantiSemuaProgres, semuaProgres } from '../progres';
 import { kumpulPreferensi, terapkanPreferensi } from '../preferensi';
 import { gantiSemuaTersimpan, semuaTersimpan } from '../tersimpan';
@@ -14,7 +14,7 @@ import { gabung, type DataPengguna } from './gabung';
 import { dariBarisServer } from './kiriman';
 import { bacaPercobaan } from '../percobaan';
 
-export interface RepoAkun { akun: RepositoriAkun; pengguna: RepositoriPengguna; peringkat: RepositoriPeringkat; bagikan: RepositoriBagikan }
+export interface RepoAkun { akun: RepositoriAkun; pengguna: RepositoriPengguna; peringkat: RepositoriPeringkat; bagikan: RepositoriBagikan; /** Tanpa ini (uji, tiruan lama) AMIN tidak tersedia. */ amin?: RepositoriAmin }
 const AWALAN_DATA = 'arif-waris:';
 const BATAS_KIRIM_KELUAR_MS = 3000;
 

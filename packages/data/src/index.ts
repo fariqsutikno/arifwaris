@@ -8,3 +8,5 @@ export { gabungSnapshot, keMentah, pilihAwal, sinkronkan, type Snapshot } from '
 export * from './bank.js';
 export { buatMemoriBank } from './memori/bank.js';
 export { buatBankSupabase } from './supabase/bank.js';
+export * from './amin.js';
+export { buatAminSupabase } from './supabase/amin.js';

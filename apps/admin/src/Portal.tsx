@@ -22,6 +22,7 @@ import { AntreanReview } from './layar/AntreanReview';
 import { AjuanSaya } from './layar/AjuanSaya';
 import { KelolaPeran } from './layar/KelolaPeran';
 import { AturanPengecoh } from './layar/AturanPengecoh';
+import { PengaturanFitur } from './layar/PengaturanFitur';
 import { bolehTinggalkan } from './penjaga';
 import { pesanGalat } from './pesanGalat';
 
@@ -120,6 +121,7 @@ function IsiRute({ rute, saatJenisEntri }: { rute: Rute; saatJenisEntri: (jenis:
   if (rute.layar === 'ajuan') return <AjuanSaya />;
   if (rute.layar === 'peran') return peran === 'admin' ? <KelolaPeran /> : <p>Hanya admin.</p>;
   if (rute.layar === 'aturan') return <AturanPengecoh />;
+  if (rute.layar === 'pengaturan') return peran === 'admin' ? <PengaturanFitur /> : <p>Hanya admin.</p>;
   return <Beranda />;
 }
 

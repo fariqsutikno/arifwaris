@@ -6,6 +6,7 @@
 // Contoh jadi dari materi: `#/lab/contoh/<slug>/<indeksBlok>`.
 // Segmen ekstra pada `/langkah/3/<n>` (URL lama dari alur Babak) diabaikan.
 
+import { aminDinyalakan, useAminDinyalakan } from './amin/saklar';
 import { useEffect, useState } from 'react';
 
 export type Rute =
@@ -19,6 +20,7 @@ export type Rute =
   | { halaman: 'tanya-jawab'; slug?: string }
   | { halaman: 'riwayat' }
   | { halaman: 'peringkat' }
+  | { halaman: 'amin' }
   | { halaman: 'privasi' }
   | { halaman: 'syarat' }
   | { halaman: 'dibagikan'; slug: string }
@@ -56,7 +58,7 @@ export function bacaRute(hash: string): Rute {
     return parameter === 'kuis' ? (paket ? { halaman, tab: 'kuis', paket } : { halaman, tab: 'kuis' }) : { halaman, tab: 'hitung' };
   }
   if (halaman === 'k' && parameter) return { halaman: 'dibagikan', slug: parameter };
-  if (halaman === 'riwayat' || halaman === 'peringkat' || halaman === 'privasi' || halaman === 'syarat') return { halaman };
+  if (halaman === 'riwayat' || halaman === 'peringkat' || (halaman === 'amin' && aminDinyalakan()) || halaman === 'privasi' || halaman === 'syarat') return { halaman };
   if (halaman === 'faq') return parameter ? { halaman, id: parameter } : { halaman };
   if (halaman === 'tanya-jawab') return parameter ? { halaman, slug: parameter } : { halaman };
   if (halaman === 'glosarium') return parameter ? { halaman, id: parameter } : { halaman };
@@ -84,6 +86,7 @@ export const alamatBagikan = (slug: string) => `${window.location.origin}${windo
 export const tautanSoal = (kode: string) => `#/latihan/soal/${encodeURIComponent(kode)}`;
 export const tautanRiwayat = () => '#/riwayat';
 export const tautanPeringkat = () => '#/peringkat';
+export const tautanAmin = () => '#/amin';
 export const tautanPrivasi = () => '#/privasi';
 export const tautanSyarat = () => '#/syarat';
 export const tautanFaq = (id?: string) => `#/faq${id ? `/${encodeURIComponent(id)}` : ''}`;
@@ -116,6 +119,9 @@ export function tautanInduk(rute: Rute): string {
 
 export function useRute(): Rute {
   const [rute, setRute] = useState(() => bacaRute(window.location.hash));
+  // Rute #/amin bergantung pada saklar yang dimuat belakangan: baca ulang rute saat saklar berubah.
+  const aminHidup = useAminDinyalakan();
+  useEffect(() => { setRute(bacaRute(window.location.hash)); }, [aminHidup]);
   useEffect(() => {
     // Pindah halaman mulai dari atas, seperti tautan biasa; Glosarium menggulir sendiri ke istilah yang dituju.
     const saatBerubah = () => { window.scrollTo(0, 0); setRute(bacaRute(window.location.hash)); };

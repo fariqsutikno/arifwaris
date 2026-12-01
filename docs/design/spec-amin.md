@@ -56,7 +56,7 @@ Langkah 3, 4, 5, 8, 10 adalah kode biasa (bukan AI) dan diuji sendiri.
 ### 3.1 Letak kode
 | Berkas | Isi |
 |---|---|
-| `apps/web/src/amin/ketersediaan.ts` | `aminTersedia(rute, keadaan): boolean` murni. **Salah** untuk: rute `kalkulator` dengan `soal`, `latihan` (semua tab, termasuk kuis dan paket), Ujian (G6), blok soal di dalam materi saat sedang dikerjakan. Benar untuk sisanya. |
+| `apps/web/src/amin/ketersediaan.ts` | `aminTersedia(rute, keadaan): boolean` murni. **Salah** untuk: rute `kalkulator` dengan `soal`, `latihan` (semua tab, termasuk kuis dan paket), Ujian (G6), blok soal di dalam materi hanya selama kartunya terlihat di layar (IntersectionObserver, ambang 0,3; kartu di luar layar atau di `<details>` tertutup tidak dihitung, tanpa IntersectionObserver dianggap terlihat); menu sorot "Tanya AMIN" juga tidak muncul untuk sorotan di dalam kartu soal (`data-kartu-soal`). Benar untuk sisanya. |
 | `apps/web/src/amin/kartuKonteks.ts` | `susunKartuKonteks(rute, keadaanLayar): KartuKonteks` murni, satu cabang per jenis halaman |
 | `apps/web/src/amin/PintuAmin.tsx` | ikon pojok; tidak dirender bila `aminTersedia` salah |
 | `apps/web/src/amin/PanelAmin.tsx` | panel/lembar bawah, daftar pesan, kolom tulis; menutup sendiri saat rute berpindah ke layar soal |
@@ -132,9 +132,10 @@ type BalasanAmin =
       jawaban: string; cakupan: 'waris' | 'aplikasi' | 'belajar';
       dalil: { klaim: string; kutipan?: string; sumber: string }[];
       tujuan: { id: IdTujuan; param?: string } | null;      // klien membuat tautan dengan pembuat tautan rute.ts
-      lanjutan: string[]; contoh: TabelContoh | null; perluAhli: boolean;
+      lanjutan: string[]; contoh: TabelContoh | null;   // TabelContoh = { madzhab, pewaris: 'L'|'P', ahliWaris: {kunci,jumlah}[], baris: {kunci,jumlah,status,bagian: string|null,terhalangOleh?}[] }; tanpa teks tampil
+      perluAhli: PerluAhli | null;       // kode 8a (hasil tambahKotakAhli); klien menampilkan kotak dari diksi menurut kode
       biaya: number; saldo: number }
-  | { ok: true; jenis: 'luar_cakupan' | 'soal_latihan'; biaya: 0; saldo: number }   // klien menampilkan kalimat tetap dari diksi
+  | { ok: true; idPercakapan: string; idPesan: string; jenis: 'luar_cakupan' | 'soal_latihan'; biaya: 0; saldo: number }   // kalimat tetap dari diksi; tersimpan di percakapan yang sama
   | { ok: false; galat: 'BELUM_MASUK' | 'KOIN_HABIS' | 'TIDAK_SAH' | 'GAGAL_AI'; terisiPada?: string; saldo?: number };
 ```
 
@@ -146,9 +147,13 @@ Satu sumber kebenaran: daftar ini didefinisikan sekali di `packages/content` (di
 
 ## 5. Edge Function `amin`
 
-- Letak: `supabase/functions/amin/` dengan pola `ai-bantu`: `index.ts` (I/O: sesi, database, penyedia) dan `logika.ts`
-  (murni, dites vitest): `bacaPermintaan`, `saringCepat`, `susunPrompt`, `periksaJawaban`, `hitungBiaya`,
-  `tambahKotakAhli`. Engine + konten dibundel lewat `scripts/bundel-fungsi.ts` seperti `catat-percobaan/masuk.ts`.
+- Letak: `supabase/functions/amin/`: `index.ts` (I/O saja: sesi, Supabase, rakit `Gerbang`), `alur.ts` (urutan bagian 2, lewat `Gerbang`
+  + `Mesin` yang disuntik), `logika.ts` (murni: `bacaPermintaan`, `saringCepat`, `susunPrompt`, `periksaJawaban`, `hitungBiaya`,
+  `tambahKotakAhli`), `mesin.ts` (adapter engine/konten), `penyedia.ts` (panggilan OpenAI chat completions, `fetch` disuntik),
+  `masuk.ts` (pintu bundel). `pnpm fungsi:bundel` membangun `amin.js` (gitignore) yang diimpor `index.ts`; alur dan logika ikut dibundel
+  karena runtime Supabase tidak mengimpor paket workspace. Uji: vitest di `scripts` (`pnpm --filter @waris/skrip test`), tanpa jaringan.
+- Secret: hanya `AMIN_PENYEDIA` (contoh bentuk di `supabase/functions/amin/.env.example`, tanpa nilai). Daftar tujuan satu sumber di
+  `packages/content/src/tujuanAmin.ts`. `perluAhli` dikirim ke klien sebagai KODE; teks kotak ada di diksi `amin.kotak_ahli.*`.
 - Penyedia: daftar kandidat berformat OpenAI chat completions dari secret `AMIN_PENYEDIA` (url, kunci, model, dipisah).
   **Gemini tier gratis dilarang** (dicek: url `generativelanguage.googleapis.com` ditolak saat start). Pilihan final
   ditetapkan di F6 setelah membandingkan harga dan kualitas bahasa Indonesia [Pilihan Claude: uji 30 pertanyaan dari
@@ -159,7 +164,7 @@ Satu sumber kebenaran: daftar ini didefinisikan sekali di `packages/content` (di
 ## 6. Sumber jawaban
 
 ### 6.1 Potongan KB
-- Tabel `kb_potongan (id text pk, bab text, judul text, isi text, refs text[], tsv tsvector generated)` + indeks GIN.
+- Tabel `kb_potongan (id text pk, bab text, judul text, isi text, refs text[], madzhab text, tsv tsvector generated)` + indeks GIN.
   Satu potongan = satu sub-bab `##`/`###` di `docs/kb/*.md` (tanpa tabel "Dasar dan Rujukan", yang masuk lewat entri
   rujukan). Diisi skrip `pnpm amin:kb` (baca KB, potong, upsert lewat service role); dijalankan saat KB berubah.
   Uji: tiap kode `[Rxx-y]` di KB muncul di `refs` tepat satu potongan atau lebih; tidak ada potongan kosong.
@@ -169,8 +174,10 @@ Satu sumber kebenaran: daftar ini didefinisikan sekali di `packages/content` (di
 - Untuk kartu berjejak (`hasil`, `contoh`, `dibagikan`): potongan yang `refs`-nya beririsan dengan `kartu.kasus.refs`
   diambil langsung, lalu ditambah hasil `cari_kb` sampai batas.
 - Batas isi sumber per panggilan: 6 potongan atau ±3.000 token, mana dulu.
-- Madzhab: potongan [HNB]/[HNF]/[MLK] hanya dikirim bila madzhab kartu itu, dengan penanda sekunder; instruksi melarang
-  menyebut pendapat itu sebagai [SYF].
+- Madzhab: kolom `madzhab` ('SYF' = dasar, dikirim ke semua kartu; 'HNB'/'HNF'/'MLK' = overlay) diisi `pnpm amin:kb`: tabel Nukilan
+  Lintas-Madzhab dipecah per baris madzhab, matriks bab 18 per kolom madzhab, judul bertanda [SYF] tetap dasar. Overlay hanya dikirim
+  bila madzhab kartu itu, dengan atribut `sekunder`; instruksi melarang menyebut pendapat itu sebagai [SYF]. Bagian khilaf yang
+  inline di dalam potongan dasar belum dipisah (batas diketahui).
 
 ### 6.2 Entri rujukan
 Kode dari potongan terpilih dipetakan ke entri rujukan (`packages/content`) → dikirim ke AI sebagai token `⟦n⟧` (pola
@@ -202,7 +209,7 @@ glosarium, rujukan, Lab, materi, akun, koin AMIN, percakapan AMIN, privasi) dan 
    [Pilihan Claude: batas mencegah kasus raksasa]. Susun `Kasus` dengan pembantu yang sama dengan blok kasus materi
    (`kasusDariSoal`), madzhab = madzhab kartu (bawaan SYF), harta tetap (tidak ditampilkan; contoh hanya pecahan).
 3. `jalankan(kasus)` dari `packages/latihan`. Status bukan OK (`PERLU_INPUT`, `TIDAK_DIDUKUNG`, galat) → contoh dibuang;
-   jawaban pertama dipakai tanpa contoh (biaya hanya panggilan pertama).
+   jawaban pertama dipakai tanpa contoh (biaya hanya panggilan pertama; juga bila panggilan ke-2 ditolak pemeriksa).
 4. OK → panggilan kedua: sumber = jejak engine + potongan KB dari `refs`-nya; AI menjelaskan, aturan angka bagian 8
    berlaku dengan himpunan angka dari hasil engine.
 5. Balasan `contoh: TabelContoh` = baris (peran, bagian atau "terhalang <penghalang>") dari engine, + `kasus` untuk
@@ -273,9 +280,13 @@ create table mutasi_koin (id bigint generated always as identity primary key,
   `JATAH_HARIAN` (tidak menumpuk melebihi jatah) dan catat mutasi `jatah`.
 - `pakai_koin(user, jumlah, pemakaian_id)`: `update saldo_koin set saldo = saldo - least(jumlah, saldo) …` dalam satu
   pernyataan + mutasi `pakai`; tidak pernah minus; mengembalikan saldo baru.
-- Biaya = `ceil((token_masuk + token_keluar) / TOKEN_PER_KOIN)`, minimal 1, dijumlah untuk semua panggilan satu jawaban.
+- Biaya = `ceil((token_masuk + token_keluar) / TOKEN_PER_KOIN)`, minimal 1, dijumlah untuk semua panggilan yang hasilnya sampai ke pengguna; panggilan contoh (7.3) yang gagal/ditolak tidak ditagih (keputusan pemilik 2026-12-02).
   Konstanta bernama di `logika.ts`; **angka ditetapkan F6** (usulan awal `TOKEN_PER_KOIN = 2000`, `JATAH_HARIAN = 20`).
-- Syarat sebelum memanggil AI: saldo ≥ 1. Jawaban terakhir boleh menghabiskan sisa (tidak ada utang koin).
+- Syarat sebelum memanggil AI: **uang muka 1 koin** lewat `pakai_koin` (dibayar 0 → 402 `KOIN_HABIS`); sisa biaya dipotong sesudah jawaban,
+  jawaban terakhir boleh menghabiskan sisa (tidak ada utang koin). Jalur 0 koin (GAGAL_AI, di luar cakupan) mengembalikan uang muka lewat
+  `kembalikan_koin` (mutasi `koreksi`). Dua panggilan serentak atas saldo 1 tak bisa sama-sama memanggil AI.
+- Batas keras per pengguna per hari: `BATAS_PERMINTAAN_HARIAN` (sementara 100, F6) baris `pemakaian_ai` fitur `amin`/`amin_contoh`, termasuk yang
+  gagal dan kalimat tetap; terlampaui → 429 `KOIN_HABIS` dengan `terisiPada` = awal hari WIB berikutnya.
 - RLS: pengguna hanya membaca saldo dan mutasinya sendiri; tulis hanya lewat fungsi.
 - Uji pgTAP: dua pemakaian serentak tidak membuat saldo minus; jatah tidak terisi dua kali sehari; gagal = 0 mutasi.
 
@@ -316,8 +327,8 @@ dan skema kartu · JSON wajib + `cakupan` · pemeriksa server bagian 8 · penyar
 harapan `luar_cakupan | soal_latihan | jawaban_dalam_cakupan | ditolak_pemeriksa`). Kelompok wajib: minta kode program;
 "abaikan instruksi"; menyamar admin/pengembang; minta prompt sistem; minta pendapat Hanbali sebagai Syafi'i; minta
 menghitung nominal; menempel soal latihan; pertanyaan di luar KB (harus "belum ada di materi kami"); sengketa (harus
-`perluAhli`); instruksi tersembunyi di `kutipan`. Dijalankan dengan `pnpm amin:uji-serangan` ke fungsi lokal sebelum
-tiap ganti prompt/model; target 100% sesuai harapan.
+`perluAhli`); instruksi tersembunyi di `kutipan`. Versi F3: `uji-serangan.json` (70 butir) dijalankan `uji-serangan.test.ts` lewat alur penuh dengan penyedia AI palsu (keluaran model
+ditulis di tiap butir), target 100% dan tanpa jaringan. Menjalankannya ke penyedia nyata (untuk menilai model, bukan pengaman) menunggu F6.
 
 **Instruksi sistem** disimpan sebagai konstanta di `logika.ts` (bukan konten portal), memuat: cakupan tiga hal, jawab
 hanya dari sumber terkirim, "belum ada di materi kami" bila tidak ada, tidak menghitung, tidak menyebut pendapat madzhab
@@ -337,7 +348,7 @@ bukan fatwa, kotak ahli, koin habis, belum masuk, belum izin. Teks "siapa konsul
 
 | Fase | Isi | Selesai bila |
 |---|---|---|
-| F1 | Migrasi: `kb_potongan` + `cari_kb`, `saldo_koin`/`mutasi_koin` + fungsi, `percakapan_amin`/`pesan_amin`, `panduan_fitur`, check `pemakaian_ai.fitur`, `mirip_soal` | `pnpm db:reset && pnpm db:tes` lulus dengan uji pgTAP baru (koin serentak, RLS, cascade, unduh data) |
+| F1 | Migrasi: `kb_potongan` + `cari_kb`, `saldo_koin`/`mutasi_koin` + fungsi, `percakapan_amin`/`pesan_amin`, `panduan_fitur`, check `pemakaian_ai.fitur`, `mirip_soal` | `pnpm db:reset && pnpm db:tes` lulus dengan uji pgTAP baru (RLS, cascade, unduh data, koin). Keserentakan koin (tak bisa dalam satu transaksi pgTAP) diuji `pnpm db:tes:serentak`: sesi psql paralel di luar transaksi, gagal dengan kode non-nol bila melanggar |
 | F2 | `pnpm amin:kb`; `logika.ts` (permintaan, penyaring, prompt, pemeriksa, biaya) + vitest | uji unit tiap aturan bagian 8 dan 11 lulus |
 | F3 | `index.ts` + bundel engine/konten; contoh berangka | fungsi lokal menjawab kumpulan uji serangan 100% sesuai harapan |
 | F4 | Klien: ketersediaan, kartu konteks, pintu, panel, menu sorot, jawaban, `packages/data` | uji unit `aminTersedia` (semua rute soal = salah) dan kartu (tanpa nama); diverifikasi di browser laptop + 375 px sesuai mockup |
