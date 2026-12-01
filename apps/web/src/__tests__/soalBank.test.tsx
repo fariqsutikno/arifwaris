@@ -1,4 +1,4 @@
-import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react';
+import { cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import type { SoalHitung } from '@waris/content';
 import { buatMemoriBank } from '@waris/data';
@@ -7,6 +7,7 @@ import { antre, aturAkunLokal, bacaAntrean } from '../akun/antrean';
 import { pulihDariSoal } from '../Aplikasi';
 import { buatBankSampel, KODE_SAMPEL_DEV } from '../bank/sampelDev';
 import { cariSoal, revisiIdSoal } from '../bank/soalBank';
+import { daftarModul } from '../konten/sumber';
 import { Hasil } from '../layar/Hasil';
 import { SoalBank } from '../layar/belajar/SoalBank';
 import { bacaPercobaan } from '../percobaan';
@@ -87,11 +88,11 @@ describe('panel Soal acak dari bank', () => {
     await bank.simpan([]);
     const saatKerjakan = dikerjakan();
     render(<SoalBank kasusSekarang={null} saatKerjakan={saatKerjakan} muatBank={async () => bank} buatBenih={() => 'b'} />);
-    fireEvent.change(screen.getByLabelText('Modul'), { target: { value: '11' } });
-    fireEvent.change(screen.getByLabelText('Tingkat'), { target: { value: 'sulit' } });
+    fireEvent.click(within(screen.getByRole('group', { name: 'Modul' })).getByRole('button', { name: new RegExp(`^${daftarModul().find(isi => isi.nomor === 11)!.judul}`) }));
+    fireEvent.click(within(screen.getByRole('group', { name: 'Tingkat' })).getByRole('button', { name: /^Sulit/ }));
     fireEvent.click(screen.getByRole('button', { name: 'Mulai soal' }));
     await waitFor(() => expect(screen.getByRole('status').textContent).toMatch(/Belum ada soal yang cocok/));
-    expect(cariSpy.mock.calls[0]![0]).toMatchObject({ modul: 11, tingkat: 'sulit', label: { tanpa: ['dzawilArham'] } });
+    expect(cariSpy.mock.calls.find(panggilan => panggilan[0].benih === 'b#0')![0]).toMatchObject({ modul: 11, tingkat: 'sulit', label: { tanpa: ['dzawilArham'] } });
     expect(saatKerjakan).not.toHaveBeenCalled();
   });
 
@@ -114,5 +115,33 @@ describe('panel Soal acak dari bank', () => {
     fireEvent.click(screen.getByRole('button', { name: 'Mulai soal' }));
     await waitFor(() => expect(screen.getByRole('status').textContent).toMatch(/Belum ada soal yang cocok/));
     expect(saatKerjakan).not.toHaveBeenCalled();
+  });
+  it('angka stok dan jumlah per pilihan dari ringkasan bank; bank tanpa ringkasan tampil tanpa angka', async () => {
+    vi.stubGlobal('matchMedia', () => ({ matches: true }));
+    const bank = buatMemoriBank();
+    await bank.simpan([
+      { kode: KODE_BIASA, versiGenerator: 1, keluarga: 'biasa', tingkat: 'dasar', modul: [3], label: [], jumlahMayit: 1, jumlahAhliWaris: 1 },
+      { kode: KODE_MUNASAKHAT, versiGenerator: 1, keluarga: 'munasakhat', tingkat: 'sulit', modul: [13], label: [], jumlahMayit: 2, jumlahAhliWaris: 1 },
+    ]);
+    const { unmount } = render(<SoalBank kasusSekarang={null} saatKerjakan={dikerjakan()} muatBank={async () => bank} />);
+    await screen.findByText('2');
+    expect(within(screen.getByRole('group', { name: 'Tingkat' })).getByRole('button', { name: /^Dasar\s*1$/ })).toBeTruthy();
+    unmount();
+    render(<SoalBank kasusSekarang={null} saatKerjakan={dikerjakan()} muatBank={async () => buatMemoriBank()} />);
+    await waitFor(() => expect(screen.queryByText(/soal hitung berbeda/)).toBeNull());
+    vi.unstubAllGlobals();
+  });
+
+  it('cuplikan menampilkan soal bank; kartu membuka soalnya, "Acak lagi" tak menjalankan soal', async () => {
+    const bank = await buatBankSampel();
+    const saatKerjakan = dikerjakan();
+    render(<SoalBank kasusSekarang={null} saatKerjakan={saatKerjakan} muatBank={async () => bank} buatBenih={() => 'c'} />);
+    const kartu = await screen.findAllByText(/^G1-/);
+    expect(kartu.length).toBeGreaterThan(0);
+    fireEvent.click(screen.getByRole('button', { name: 'Acak lagi' }));
+    expect(saatKerjakan).not.toHaveBeenCalled();
+    fireEvent.click((await screen.findAllByText(/^G1-/))[0]!);
+    await waitFor(() => expect(saatKerjakan).toHaveBeenCalledTimes(1));
+    expect(KODE_SAMPEL_DEV).toContain(saatKerjakan.mock.calls[0]![0].kode);
   });
 });

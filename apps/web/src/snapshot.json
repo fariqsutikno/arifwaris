@@ -31880,6 +31880,55 @@
    "id": "AMIN adalah teman belajar di dalam aplikasi. Kamu bisa bertanya soal waris atau cara memakai aplikasi. Jawabannya dibuat oleh kecerdasan buatan (AI) milik pihak lain, bukan oleh kami.\n\nJawaban AMIN bisa saja kurang tepat. AMIN bukan fatwa dan bukan nasihat hukum. Untuk kasus nyata, tanyakan ke ulama atau ahli yang berwenang.\n\nYang kami kirim ke layanan AI setiap kali kamu bertanya: pertanyaan yang kamu ketik; teks yang kamu sorot di layar bila kamu memakai \"tanya soal ini\" (paling banyak 500 karakter); beberapa potongan materi dan panduan dari kami; dan sampai 6 pesan terakhir di percakapan yang sama. Teks sorotan tetap terkirim walau kamu tidak memberi izin konteks halaman.\n\nBila kamu mengizinkan konteks halaman, kami juga mengirim judul halaman dan, bila kamu sedang melihat hasil hitungan, ringkasannya: madzhab, sebutan ahli waris seperti \"istri\" atau \"anak laki-laki\", jumlahnya, statusnya, dan bagiannya dalam pecahan. Nama orang dan nominal harta tidak ikut dikirim. Tanpa izin ini, AMIN hanya tahu judul halamannya. Izin ini bisa kamu cabut di Profil kapan saja.\n\nYang tidak kami kirim: nama atau email akunmu, foto, dan riwayat belajarmu. Tetapi apa yang kamu ketik atau sorot sendiri ikut terkirim apa adanya, dan kami tidak bisa menyaring semuanya. Jangan menulis nama orang, alamat, nomor identitas, atau jumlah harta di pertanyaanmu.\n\nSiapa yang menerima: pertanyaanmu lewat sebuah layanan perantara AI pihak ketiga, lalu sampai ke penyedia model AI, saat ini DeepSeek. Mereka bukan bagian dari kami. Penyedia dan layanan perantara bisa berganti; bila itu terjadi, kebijakan ini diperbarui dan kamu diminta menyetujuinya lagi.\n\nPelatihan model: kami meminta penyedia agar tidak memakai data kami untuk melatih model mereka. Tetapi kebijakan pihak ketiga ada di luar kendali kami, jadi kami tidak bisa menjamin hal itu. Kami sendiri tidak melatih model AI memakai datamu.\n\nData yang kamu kirim ke AMIN diproses di luar Indonesia. Artinya datamu berpindah lintas negara. Dasarnya persetujuanmu saat menyetujui kebijakan ini dan memakai AMIN, dan kami tetap bertanggung jawab atas pemrosesan itu. Hakmu di bagian \"Hakmu\" tetap berlaku, termasuk menarik persetujuan dengan berhenti memakai AMIN atau menghapus akunmu.\n\nPercakapan yang kami simpan: pertanyaanmu, jawaban AMIN, dan penilaian jempolmu disimpan di akunmu supaya bisa kamu baca lagi di halaman Percakapan AMIN. Hanya kamu yang bisa melihatnya. Kamu bisa menghapus satu percakapan atau semuanya kapan saja, dan percakapan ikut dalam berkas \"Unduh dataku\". Bila kamu menghapus akun, semua percakapan dan catatan koinmu ikut terhapus. Ringkasan hasil hitungan yang dikirim sebagai konteks tidak kami simpan.\n\nBiaya: saat ini AMIN gratis dengan jatah harian, dihitung dengan koin. Koin bukan uang dan tidak bisa dipindah atau diuangkan. Bila kelak AMIN berbayar, kami memberi tahu lebih dulu.",
    "ar": null,
    "versiTerbit": 873
+  },
+  {
+   "kunci": "latihan.bank_jumlah_soal",
+   "halaman": "latihan",
+   "id": "soal hitung berbeda. Tiap soal punya kode unik, kunci jawabannya dihitung engine, bukan ditulis tangan.",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "latihan.bank_sebaran_tingkat",
+   "halaman": "latihan",
+   "id": "Sebaran tingkat soal di bank",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "latihan.bank_pilih_modul",
+   "halaman": "latihan",
+   "id": "Pilih modul",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "latihan.bank_cuplikan",
+   "halaman": "latihan",
+   "id": "Cuplikan, diambil acak dari bank sekarang",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "latihan.bank_acak_lagi",
+   "halaman": "latihan",
+   "id": "Acak lagi",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "latihan.bank_ribu",
+   "halaman": "latihan",
+   "id": "{angka} ribu",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "latihan.bank_juta",
+   "halaman": "latihan",
+   "id": "{angka} juta",
+   "ar": null,
+   "versiTerbit": 873
   }
  ]
 }
