@@ -111,14 +111,14 @@ dan dikunci oleh mesin yang sama, sehingga latihan tidak terbatas dan selalu ben
 | Evaluasi | Cara | Status | Bobot ke reviewer |
 |---|---|---|---|
 | E1. Kebenaran, kasus baku | Regression suite bab 16 KB + kasus klasik (umariyyah, musyarakah, akdariyyah, dll.) | Sudah ada (±260 berkas uji) | Wajib |
-| E2. Kebenaran, benchmark publik | Jalankan mesin pada subset MAWARITH (12.500 kasus, GitHub) yang sesuai [SYF]; bandingkan dengan skor LLM yang dilaporkan | **Belum**, perlu adaptor input | **Paling menaikkan kelas jurnal** |
+| E2. Kebenaran, benchmark publik | Jalankan mesin pada 12.000 kasus berlabel MAWARITH/QIAS 2026; bandingkan dengan skor LLM yang dilaporkan (rincian di Lampiran A) | **Belum**, perlu adaptor input | **Paling menaikkan kelas jurnal** |
 | E3. Konsistensi representasi | Property test: Σ saham = tashih, angka di tabel = narasi = silsilah, untuk kasus acak dari bank soal | Sebagian sudah (invarian) | Menguatkan N1 |
 | E4. Kebergunaan | SUS, 20–30 responden (mahasiswa HKI/santri + umum) | Belum | Wajib untuk jurnal informatika/edukasi |
 | E5. Pemahaman | Pre-test/post-test, idealnya kelompok kontrol (kalkulator biasa vs ARIF) | Belum | Wajib kalau mengklaim manfaat belajar |
 | E6. Validasi ahli | Uji isi oleh 2–3 dosen faraidh | Belum | Menjawab keraguan reviewer syariah |
 
-Catatan E2: periksa dulu madzhab acuan MAWARITH. Kalau tidak sepenuhnya Syafi'i, pakai hanya kasus yang
-hasilnya sama di semua madzhab, atau pakai overlay yang sesuai, dan laporkan kasus yang dikecualikan.
+Catatan E2: sudah dicek 2026-12-08, hasilnya di Lampiran A. Ringkasnya: data berlabel tersedia, acuannya
+jumhur dan cocok dengan [SYF] di titik yang dipakai data, cakupan ahli warisnya ada di dalam cakupan mesin.
 
 ---
 
@@ -231,3 +231,66 @@ menaikkan kelas, karena memberi angka pembanding langsung terhadap LLM, topik ya
 - Daftar jurnal (RESTI S2, Register S1), Perpustakaan Ciputra. https://www.ciputra.ac.id/library/information-system-for-business-2/
 - Samarah. https://jurnal.ar-raniry.ac.id/index.php/samarah
 - Al-Ahwal. https://ejournal.uin-suka.ac.id/syariah/Ahwal/about
+
+---
+
+## Lampiran A. Hasil cek MAWARITH (2026-12-08)
+
+**Sumber yang dicek:** makalah arXiv:2603.07539 v3 (Expert Systems with Applications), repo
+https://gitlab.com/nlpresearcher/mawarith (kode + prediksi model), dan repo data shared task
+https://gitlab.com/islamgpt1/qias_shared_task_2026.
+
+### Ketersediaan data
+| Bagian | Jumlah | Label (jawaban benar) | Isi |
+|---|---|---|---|
+| Train (QIAS 2026) | 11.800 | **Ada** | 572 'aul, 271 radd, sisanya biasa |
+| Dev | 200 | **Ada** | 71 radd, 4 'aul |
+| Test resmi | 500 | **Tidak dipublikasi** | Soalnya ada di berkas prediksi model, labelnya tidak |
+
+Karena mesin kita berbasis aturan dan tidak dilatih dari data, **ke-12.000 kasus berlabel sah dipakai
+sebagai set uji** (tidak ada kebocoran data latih). Ini kelebihan yang perlu ditulis di naskah.
+Untuk perbandingan langsung dengan angka LLM di makalah (yang dihitung pada test 500), label test perlu
+diminta ke penulis (Bouchekif dkk., HBKU). Lisensi data tidak tercantum di kedua repo, jadi saat meminta
+label sekalian tanyakan izin pemakaian untuk publikasi.
+
+### Madzhab acuan
+Makalah menyatakan mengikuti **jumhur**. Titik yang muncul di data dan posisi [SYF] kita:
+
+| Titik | Data MAWARITH | [SYF] kita | Status |
+|---|---|---|---|
+| Jadd ma'al ikhwah | Madzhab Zaid (kakek dapat yang terbaik dari muqasamah, 1/3 sisa, 1/6) | Sama, [R08-6] | Cocok |
+| Radd | Radd ke ashabul furudh, **pasangan tidak ikut** (dicek pada sampel) | `kebijakanSisa` = radd bila baitul mal tidak tegak, pasangan tidak ikut, [K09-1] | Cocok bila opsi radd dipilih |
+| Nenek | Nenek tingkat tiga (mis. أم أم الأم, أم أب الأب) ikut | Semua nenek sah | Perlu dicek per kasus; Hanbali membatasi tiga nenek, jadi kemungkinan ada selisih kecil |
+| Musyarakah, akdariyyah, dzawil arham | Tidak dibahas / tidak ada di data | Didukung | Di luar data, tidak masalah |
+
+### Cakupan ahli waris
+Soal uji memakai sekitar 180 bentuk frasa yang bermuara ke ±36 kategori: anak/cucu/cicit (lk & pr),
+ayah/kakek hingga tingkat tiga, ibu dan nenek hingga tingkat tiga, saudara (kandung/sebapak/seibu),
+keponakan dan anaknya, paman (termasuk paman ayah), sepupu dan anaknya, suami/istri.
+Semuanya terwakili oleh `KunciAhliWaris` + `PosisiKekerabatan` (generasi/kedalaman) di
+`packages/engine/src/types.ts`. **Tidak ada** munasakhat, haml, mafqud, khuntsa, gharqa, dzawil arham,
+wasiat, atau nominal uang, jadi yang diuji adalah inti pipeline (hajb → furudh/ashabah → ashl → 'aul/radd → tashih).
+
+### Format dan cara membandingkan
+- Input: kalimat Arab berpola tetap, mis. «مات وترك: أم و أم أم الأب و أربع أخوات لأب و أب أب الأب».
+  Pola ini bisa diurai dengan aturan sederhana (bilangan + rantai أب/أم/ابن/بنت/أخ/عم + شقيق/لأب/لأم) lalu
+  dibangun menjadi `GrafKeluarga`.
+- Label: `heirs`, `blocked`, `shares`, `awl_or_radd`, `post_tasil.total_shares`, `post_tasil.distribution`
+  (saham per kepala sebagai pecahan).
+- **Bandingkan dengan `post_tasil.distribution`**, bukan `shares`. Isian `shares` tidak konsisten
+  (kadang pecahan sebelum radd, kadang "باقى التركة"), sedangkan distribusi akhir selalu berupa pecahan.
+- Ukuran: (1) ketepatan per kasus (semua ahli waris benar), (2) ketepatan daftar mahjub, (3) ketepatan
+  'aul/radd, (4) skor MIR-E dengan skrip resmi `mire.py`, supaya bisa dibandingkan dengan tabel makalah.
+- Setiap selisih ditinjau manual dan dikelompokkan: salah mesin, salah label, atau khilaf (mis. nenek).
+  Kesalahan label yang ditemukan juga bisa jadi kontribusi kecil untuk komunitas.
+
+### Angka pembanding dari makalah (test 500, zero-shot, MIR-E)
+Gemini-2.5-flash ±0,90; Qwen3-32B ±0,44; GPT-OSS-120B ±0,39; model terbuka lain < 0,45.
+Repo juga memuat prediksi GPT-5.4-think, Gemini-2.5-pro, DeepSeek-R1, dan tiga varian Qwen hasil
+fine-tune, jadi tabel pembanding bisa diperluas tanpa memanggil API.
+
+### Perkiraan kerja
+1. Pengurai frasa Arab → `GrafKeluarga` (+ uji untuk 180 bentuk frasa): 1–2 hari.
+2. Penerjemah keluaran mesin → format `post_tasil`: ½ hari.
+3. Jalankan 12.000 kasus, tinjau selisih: 1–3 hari, tergantung jumlah selisih.
+Skrip ini sebaiknya di luar `packages/engine` (mis. `tools/benchmark-mawarith/`) supaya mesin tetap murni.
