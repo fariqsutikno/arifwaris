@@ -19,13 +19,43 @@ hasil: pembagian langsung yang setara dengan pembagian berantai
 
 ## Nama hilang dari tabel, hak tetap diteruskan
 
+
+```tebak
+tanya: Empat anak menerima sama rata, lalu satu wafat dan hanya meninggalkan tiga saudaranya. Menurutmu, berapa bagian tiap anak yang hidup dari harta ayah?
+jawab: Masing-masing sepertiga. Hak anak yang wafat tidak hilang, hanya diteruskan.
+```
 Empat anak laki-laki semula menerima sama rata dari ayahnya. Setelah satu anak wafat dan hanya meninggalkan tiga saudaranya, setiap anak yang bertahan menerima bagian langsung dari ayah dan tambahan dari saudaranya. Hasilnya sama dengan membagi harta ayah menjadi tiga bagian sama.
 
 Peringkasan ini tidak berarti orang yang wafat kedua tidak pernah mempunyai hak. Ia hanya tidak perlu ditampilkan dalam tabel akhir karena pemindahan hak menghasilkan nisbah yang sama. Syaratnya harus diperiksa; jangan menghapus setiap ahli waris yang wafat begitu saja.
 
 ## Dua syarat utama
 
+
+```peta
+Keadaan pertama | cukup dibagi sekali -> #2
+  Syarat | dua hal harus terpenuhi -> #2
+    Seluruh sisa | penerimanya semua sisa ahli waris pertama -> #2
+    Nisbah tetap | perbandingan bagian tidak berubah -> #2
+  Bentuk bagian | empat bentuk -> #3
+  Kasus M7 | aul tidak harus sama dengan saham mayit kedua -> #4
+```
+
 Keadaan pertama dalam [[munasakhat]] mensyaratkan ahli waris mayit kedua adalah **seluruh sisa** ahli waris mayit pertama, dan nisbah bagian mereka **tidak berubah**. Jika hanya sebagian yang menerima, gunakan keadaan ketiga. Jika semuanya menerima tetapi perbandingan berubah, gunakan keadaan ketiga juga.
+
+```matriks
+kolom: Nisbah tetap | Nisbah berubah
+Seluruh sisa penerima pertama | **Keadaan 1** dapat diringkas | **Keadaan 3** sub-bentuk pertama
+Hanya sebagian penerima | **Keadaan 3** | **Keadaan 3**
+```
+
+
+```ingat
+judul: Cara mengingat: dua syarat dan satu bukti
+- Seluruh | penerima berikutnya adalah seluruh sisa (2)
+- Nisbah | perbandingan bagian tetap sama (2)
+- Setara | hasil langsung harus sama dengan hasil gabungan (5)
+penutup: Daftar nama yang sama belum cukup; **nisbahnya juga harus sama**.
+```
 
 Peringkasan sebelum menghitung gabungan disebut *ikhtishar al-masa'il*. Kita membagi langsung kepada mereka yang masih hidup. Hasilnya harus setara dengan metode [[jamiah|jami'ah]] umum pada [[>11-4-keadaan-ketiga]].
 
@@ -56,6 +86,11 @@ berkas: 11-2-keadaan-pertama-m7.waris.json
 harapan: lihat berkas
 ```
 
+
+```tebak
+tanya: Pada M7, aul menaikkan penyebut dari 6 menjadi 8 (naik 2), sedangkan saham mayit kedua hanya 1. Menurutmu, apakah ikhtishar masih boleh dipakai?
+jawab: Masih boleh. Hasil akhirnya tetap 3 : 3 : 1 dari 7; baca paragraf berikutnya.
+```
 Dalam uraian bentuk fardh saja, terdapat rumusan bahwa kenaikan aul masalah pertama sama dengan saham mayit kedua. Rumusan itu **tidak selalu berlaku**. Pada M7, kenaikan dari 6 menjadi 8 adalah 2, sementara saham mayit kedua hanya 1. Peringkasan tetap sah: hasil akhirnya 3, 3, dan 1 dari 7.
 
 ```dasar
@@ -74,6 +109,16 @@ Apakah hasil langsung sama dengan gabungan yang diringkas? -> pembagian langsung
 ```
 
 Kesalahan yang sering terjadi adalah memeriksa daftar nama tetapi melewati nisbah. Kesalahan lain justru menolak M7 karena kenaikan aul tidak sama dengan saham mayit kedua. Keduanya dihindari dengan menilai pemindahan hak sampai hasil akhirnya.
+
+
+```tebak
+tanya: Jelaskan ke temanmu: mengapa tidak semua ahli waris yang wafat boleh langsung dihapus dari tabel?
+jawab: Karena haknya tetap diteruskan. Ia boleh tidak tampil hanya kalau penerimanya seluruh sisa dan nisbahnya sama.
+```
+
+```video
+menyusul: Video 4 menit bernarasi: empat anak, satu wafat, lalu kotak harta diringkas menjadi tiga bagian sama; kemudian contoh M7 dengan aul.
+```
 
 ## Cek pemahaman
 
@@ -96,6 +141,17 @@ tanya: Pada M7, kenaikan aul 2 sedangkan saham mayit kedua 1. Apakah ikhtishar p
 - Ya, kenaikan aul harus selalu sama | Belum tepat. Rumusan itu tidak selalu berlaku ([[#4]]).
 - Ya, aul tidak boleh muncul dalam munasakhat | Belum tepat. Setiap masalah tetap dapat mengalami aul ([[#4]]).
 pembahasan: M7 mencegah pemutlakan syarat aul pada bentuk fardh saja.
+rujukan: R16-11
+```
+
+```soal
+kode: K-11.2-3
+tingkat: sulit
+tanya: Temanmu berkata, "Pada bentuk fardh saja, ikhtishar hanya sah kalau kenaikan aul masalah pertama sama dengan saham mayit kedua." Bagaimana kamu menilainya?
+- Benar, rumusan itu selalu berlaku | Belum tepat. Rumusan itu tidak selalu berlaku ([[#4]]).
+* Keliru: pada M7 kenaikan aul 2, saham mayit kedua 1, tetapi ikhtishar tetap sah | Tepat. Hasilnya 3 : 3 : 1 dari 7.
+- Keliru: aul tidak mungkin terjadi dalam munasakhat | Belum tepat. Setiap masalah tetap dapat mengalami aul ([[#4]]).
+pembahasan: M7 mencegah pemutlakan syarat aul; yang dinilai adalah kesetaraan hasil akhir.
 rujukan: R16-11
 ```
 
