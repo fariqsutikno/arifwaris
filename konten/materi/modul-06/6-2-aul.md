@@ -29,6 +29,11 @@ dengan [[ashlul-masalah|penyebut bersama]] 6, suami mendapat 3 bagian dan dua sa
 menjadi 7, padahal harta hanya terbagi menjadi 6 bagian. Tidak mungkin semua ahli waris menerima haknya secara
 penuh. Persoalannya, bagian siapakah yang harus dikurangi?
 
+```tebak
+tanya: Hitung dulu: suami 3 bagian dan dua saudari 4 bagian dari harta yang hanya terbagi 6. Menurutmu, siapa yang harus mengalah, suami atau saudari?
+jawab: Tidak ada yang didahulukan. Keputusan 'Umar di bawah ini membuat semuanya mengecil bersama, sesuai perbandingan haknya.
+```
+
 ```peraga
 judul: Lihat persoalannya
 pewaris: P
@@ -42,9 +47,28 @@ Persoalan ini diajukan kepada 'Umar bin al-Khaththab. Beliau memutuskan bahwa ti
 didahulukan. Penyebutnya diperbesar menjadi 7 sehingga bagian semua ahli waris berkurang secara sebanding dengan
 hak masing-masing.
 
+Bagian dua saudari berasal dari ayat kalalah. Cari sendiri kata kuncinya:
+
+```ayat
+sumber: An-Nisa’ 176 (potongan)
+arab: فَإِن كَانَتَا ٱثْنَتَيْنِ فَلَهُمَا ٱلثُّلُثَانِ مِمَّا تَرَكَ
+arti: Tetapi jika saudara perempuan itu dua orang, maka bagi keduanya dua pertiga dari harta yang ditinggalkan.
+terjemah: Kemenag RI
+```
+
+```tebak
+tanya: Temukan di ayat itu bilangan saudari dan bagian mereka. Lalu: pada kasus 'Umar, bagian 2/3 ini ditambah 1/2 milik suami. Berapa jumlahnya dibanding satu harta utuh?
+jawab: Dua saudari, dua pertiga. Dua pertiga ditambah setengah sama dengan tujuh per enam, lebih dari satu harta utuh. Itulah awal persoalan 'aul.
+```
+
 ```dasar
 Ibnu 'Abbas menyatakan bahwa orang pertama yang menerapkan 'aul adalah 'Umar (diriwayatkan oleh al-Hakim dan al-Baihaqi). Para sahabat menyepakati keputusan tersebut. Ibnu 'Abbas menyelisihinya setelah 'Umar wafat, dan ijma' sesudahnya menetapkan berlakunya 'aul.
 rujukan: R09-6
+```
+
+```lipat
+judul: Siapa yang pernah berbeda pendapat tentang 'aul?
+Ibnu 'Abbas menyelisihi keputusan 'Umar setelah 'Umar wafat. Pendapat itu tidak menjadi pegangan, karena ijma' sesudahnya menetapkan berlakunya 'aul.
 ```
 
 ## Pengertian 'aul
@@ -104,6 +128,13 @@ Dari tujuh ashl yang dikenal, yaitu 2, 3, 4, 6, 8, 12, dan 24, hanya tiga yang d
 tujuannya juga terbatas. Batasan ini dapat digunakan untuk memeriksa hasil perhitungan. Jika hasilnya berada di
 luar tabel berikut, berarti ada bagian yang perlu diperiksa kembali.
 
+```peta
+Ashl yang dapat mengalami 'aul | hanya tiga dari tujuh
+  Ashl 6 | naik menjadi 7, 8, 9, atau 10 -> #4a
+  Ashl 12 | naik menjadi 13, 15, atau 17 -> #4b
+  Ashl 24 | hanya naik menjadi 27 -> #4c
+```
+
 ### Ashl 6 dapat naik menjadi 7, 8, 9, atau 10
 
 | Naik menjadi | Contoh ahli waris (pewaris perempuan) | Saham |
@@ -126,6 +157,26 @@ dari kelompok 2/3, 1/3, dan 1/6.
 
 Ashl 12 muncul karena ada bagian 1/4, yang dalam contoh ini merupakan bagian istri ketika almarhum tidak
 mempunyai anak. Perhatikan bahwa angka 'aul dari ashl 12 selalu ganjil.
+
+```peraga
+judul: Lihat 'aul pada ashl 12
+pewaris: L
+tampil: aul
+keadaan: Istri, ibu, dan dua saudari kandung
+ahli waris: ISTRI, IBU, 2 SAUDARI_KANDUNG
+penjelasan: Saham 3 + 2 + 8 = 13 dari penyebut 12. Penyebut naik menjadi 13 dan semua bagian mengecil bersama.
+```
+
+```soal
+kode: K-6.2-4
+tingkat: menengah
+tanya: Hitung dulu: seorang perempuan wafat meninggalkan suami, ibu, dan dua saudari kandung. Ibu 1/6 karena ada dua saudari. Berapa penyebut akhir setelah 'aul?
+- 6 | Belum tepat. Jumlah saham melebihi 6, jadi terjadi 'aul ([[#3]]).
+- 7 | Belum tepat. Angka 7 hanya jika ibu tidak ikut ([[#4a]]).
+* 8 | Tepat. Suami 3 + ibu 1 + dua saudari 4 = 8, jadi 'aul dari 6 ke 8.
+pembahasan: Dari ashl 6, jumlah saham 3 + 1 + 4 = 8 dijadikan penyebut baru.
+rujukan: R09-3, R09-4
+```
 
 ### Ashl 24 hanya dapat naik menjadi 27
 
@@ -170,6 +221,15 @@ keterangan: ISTRI mendapat 1/8, tetapi setelah 'aul bagiannya menjadi 3 dari 27
 keterangan: AYAH mendapat 1/6; bersama anak perempuan ia biasanya masih mengambil sisa, tetapi dalam kasus ini tidak ada sisa
 ```
 
+```peraga
+judul: Lihat al-Minbariyyah
+pewaris: L
+tampil: aul
+keadaan: Istri, ayah, ibu, dua anak perempuan
+ahli waris: ISTRI, AYAH, IBU, 2 ANAK_PR
+penjelasan: Saham 3 + 4 + 4 + 16 = 27 dari penyebut 24. Istri 1/8 menjadi 3/27, yaitu 1/9.
+```
+
 **Asal nama:** kasus ini pernah ditanyakan kepada 'Ali bin Abi Thalib. Beliau langsung menjawab bahwa bagian
 seperdelapan milik istri telah berubah menjadi sepersembilan. Sebagian riwayat menyebutkan bahwa pertanyaan
 tersebut diajukan ketika beliau berada di atas mimbar. Karena itu, kasus ini dikenal sebagai al-Minbariyyah.
@@ -195,6 +255,10 @@ keterangan: IBU mendapat 1/6, bukan 1/3, karena almarhumah mempunyai empat sauda
 **Nama lain:** kasus ini juga disebut asy-Syuraihiyyah. Kasus tersebut merupakan 'aul terbesar yang mungkin
 terjadi pada ashl 6.
 
+```video
+menyusul: Video 4 menit bernarasi: harta digambar sebagai enam potong yang dipaksa menjadi tujuh, lalu semua bagian menyusut bersama pada tiga kasus (7, 27, dan 10).
+```
+
 ## Kesalahan yang sering terjadi
 
 Beberapa kesalahan berikut perlu diperhatikan ketika menyelesaikan kasus 'aul.
@@ -203,6 +267,11 @@ Beberapa kesalahan berikut perlu diperhatikan ketika menyelesaikan kasus 'aul.
 - **'Aul ke angka yang tidak mungkin.** Ashl 12 tidak pernah menjadi 14 atau 16. Jika hal itu terjadi, periksalah kembali bagian ibu dan pastikan tidak ada ahli waris yang seharusnya gugur tetapi ikut dihitung.
 - **Tertukar dengan radd.** 'Aul berlaku untuk saham yang melebihi penyebut, sedangkan radd berlaku untuk saham yang kurang dari penyebut ketika tidak ada ashabah.
 - **Memberikan sisa kepada ashabah padahal tidak ada sisa.** Jika bagian-bagian pasti sudah melebihi harta, ashabah tidak mendapat apa pun.
+
+```tebak
+tanya: Jelaskan ke temanmu: kenapa paman (ashabah) tidak mendapat apa-apa ketika terjadi 'aul?
+jawab: Ashabah hanya mengambil sisa setelah bagian pasti. Pada 'aul bagian pasti sudah melebihi harta, jadi sisanya tidak ada.
+```
 
 ## Cek pemahaman
 
@@ -237,6 +306,17 @@ tanya: Seorang perempuan wafat dan meninggalkan suami, dua saudari kandung, dan 
 - Ia mendapat 1/6 | Belum tepat. Paman tidak memiliki bagian pasti.
 pembahasan: Ashabah hanya mengambil sisa harta, sedangkan dalam kasus 'aul tidak ada sisa harta.
 rujukan: R09-3, R06-7
+```
+
+```soal
+kode: K-6.2-5
+tingkat: sulit
+tanya: Sari berkata, "Ashl 8 juga bisa 'aul menjadi 9 kalau ahli warisnya banyak." Bagaimana menilai pendapat Sari?
+- Benar, 'aul bisa terjadi pada semua ashl | Belum tepat. Hanya ashl 6, 12, dan 24 yang dapat mengalami 'aul ([[#4]]).
+* Salah, ashl 8 tidak pernah mengalami 'aul; hasil 9 menandakan ada bagian yang keliru | Tepat. Ashl 2, 3, 4, dan 8 tidak pernah 'aul, jadi hitungannya perlu diperiksa ulang.
+- Benar, asal ibunya mendapat 1/6 | Belum tepat. Bagian ibu tidak mengubah daftar ashl yang dapat 'aul ([[#4]]).
+pembahasan: Hanya tiga ashl yang dapat 'aul, dengan tujuan terbatas: 6 ke 7 sampai 10, 12 ke 13, 15, 17, dan 24 ke 27.
+rujukan: R09-4
 ```
 
 ## Ringkasnya
