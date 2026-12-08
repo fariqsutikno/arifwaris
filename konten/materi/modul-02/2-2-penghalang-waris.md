@@ -33,6 +33,11 @@ Penghalang waris | keadaan pada diri seseorang yang menutup hak warisnya
 
 Bu Salma wafat karena kecelakaan lalu lintas. Ketika keluarganya menyusun daftar orang yang akan menerima bagian, nama adik laki-lakinya ikut disebut karena hubungan keduanya dekat. Namun, pengadilan menyatakan adik itu lalai sehingga kecelakaan tersebut terjadi.
 
+```tebak
+tanya: Adik itu tidak sengaja; ia hanya lalai. Menurutmu, apakah ia tetap mendapat warisan dari kakaknya?
+jawab: Tidak, menurut madzhab Syafi'i. Kelalaiannya menyebabkan kematian, dan semua bentuk pembunuhan menutup hak waris. Perhatikan tabel berikut: namanya sudah dikeluarkan.
+```
+
 ```kasus
 judul: Daftar ahli waris setelah satu nama dikeluarkan
 cerita: Bu Salma wafat meninggalkan suami, ibu, dan dua saudara laki-laki kandung. Adiknya dikeluarkan dari daftar karena pengadilan menyatakan kelalaiannya menyebabkan kematian Bu Salma. Yang dihitung tinggal suami, ibu, dan seorang saudara.
@@ -80,7 +85,15 @@ rujukan: R02-7
 
 ### Qatl: pembunuhan
 
-*Qatl* adalah pembunuhan. Pembunuh tidak mewarisi harta orang yang dibunuhnya. Larangan ini disebutkan dalam hadits yang sangat singkat, «الْقَاتِلُ لَا يَرِثُ», yaitu "pembunuh tidak mewarisi". Karena redaksinya umum, para ulama berbeda pendapat tentang jenis pembunuhan yang menghalangi warisan.
+*Qatl* adalah pembunuhan. Pembunuh tidak mewarisi harta orang yang dibunuhnya. Larangan ini disebutkan dalam hadits yang sangat singkat:
+
+```ayat
+sumber: Hadits Abu Hurairah (at-Tirmidzi dan Ibnu Majah)
+arab: الْقَاتِلُ لاَ يَرِثُ
+arti: Pembunuh tidak mewarisi.
+```
+
+Perhatikan: hadits itu tidak menyebut pembunuhan jenis apa. Karena redaksinya umum, para ulama berbeda pendapat tentang jenis pembunuhan yang menghalangi warisan.
 
 ```dasar
 Hadits "pembunuh tidak mewarisi" diriwayatkan at-Tirmidzi dan Ibnu Majah dari Abu Hurairah. At-Tirmidzi sendiri menilai hadits ini tidak sahih, sedangkan riwayat Ibnu Majah berstatus hasan. Hadits ini diperkuat riwayat 'Umar dalam Muwaththa' Malik, "tidak ada bagian apa pun bagi pembunuh".
@@ -93,7 +106,26 @@ Rinciannya bergantung pada madzhab yang dipakai.
 - **Madzhab Hanbali** hanya menghalangi bila pembunuhannya tanpa hak, yaitu yang mewajibkan qishash, diyat, atau kafarat. Pembunuhan karena keliru (khatha') tetap termasuk yang menghalangi.
 - **Madzhab Maliki** hanya menghalangi pada pembunuhan sengaja yang zalim. Pembunuhan karena keliru tidak menghalangi warisan harta, tetapi menghalangi warisan diyat.
 
+Bandingkan ketiganya dalam satu tabel:
+
+| Jenis pembunuhan | Syafi'i | Hanbali | Maliki |
+|---|---|---|---|
+| Sengaja dan zalim | Menghalangi | Menghalangi | Menghalangi |
+| Karena keliru (khatha') | Menghalangi | Menghalangi | Tidak menghalangi warisan harta, tetapi menghalangi warisan diyat |
+| Dengan hak (qishash, had, membela diri) | Menghalangi | Tidak menghalangi | Tidak menghalangi |
+
 Selisih pendapat ini tidak mengubah hal yang paling sering ditanyakan orang: pembunuh memang tidak mendapat bagian. Yang berbeda hanyalah batas jenis pembunuhannya.
+
+```soal
+kode: K-2.2-4
+tingkat: menengah
+tanya: Rudi diserang kakaknya dan membela diri, sampai kakaknya wafat. Pengadilan menyatakan Rudi membela diri. Apakah Rudi mewarisi kakaknya menurut madzhab Syafi'i, dan menurut madzhab Hanbali?
+- Mewarisi menurut keduanya, karena ia membela diri | Belum tepat. Madzhab Syafi'i tidak membedakan pembunuhan yang berhak ([[#3b]]).
+* Syafi'i: tidak mewarisi. Hanbali: mewarisi | Tepat. Syafi'i menghalangi semua bentuk pembunuhan; Hanbali hanya yang tanpa hak.
+- Tidak mewarisi menurut keduanya | Belum tepat. Menurut Hanbali, pembunuhan dengan hak seperti membela diri tidak menghalangi.
+pembahasan: Membela diri termasuk pembunuhan dengan hak. Lihat baris terakhir tabel perbandingan.
+rujukan: R02-9
+```
 
 ```dasar
 Madzhab Syafi'i menghalangi warisan pada semua bentuk pembunuhan, termasuk yang dilakukan secara keliru. Ini disebutkan an-Nawawi dalam Raudhah ath-Thalibin.
@@ -104,16 +136,30 @@ Adik Bu Salma pada [[#1|gambaran masalah di awal]] termasuk contoh keadaan ini. 
 
 ### Beda agama
 
-Penghalang ketiga adalah beda agama. Seorang muslim tidak mewarisi harta orang non-muslim, dan orang non-muslim tidak mewarisi harta seorang muslim. Larangan ini berlaku dua arah.
+Penghalang ketiga adalah beda agama. Larangan ini berlaku dua arah:
+
+```ayat
+sumber: Hadits Usamah bin Zaid (al-Bukhari dan Muslim)
+arab: لاَ يَرِثُ الْمُسْلِمُ الْكَافِرَ، وَلاَ الْكَافِرُ الْمُسْلِمَ
+arti: Seorang muslim tidak mewarisi orang kafir, dan orang kafir tidak mewarisi seorang muslim.
+```
 
 ```dasar
 Muslim dan non-muslim tidak saling mewarisi. Haditsnya muttafaq 'alaih, diriwayatkan al-Bukhari dari Usamah bin Zaid.
 rujukan: R02-4
 ```
 
-Yang dinilai adalah agama pewaris dan calon ahli waris **pada saat pewaris wafat**. Seseorang yang berpindah agama setelah pewaris wafat tidak mengubah pembagian yang sudah terjadi, sedangkan yang berpindah agama sebelum saat itu ikut menentukan statusnya.
+Yang dinilai adalah agama pewaris dan calon ahli waris **pada saat pewaris wafat**.
 
+```tebak
+tanya: Pak Hadi, seorang muslim, wafat. Anaknya yang non-muslim masuk Islam seminggu kemudian, sebelum harta dibagi. Apakah anak itu mewarisi?
+jawab: Tidak. Agama dinilai pada saat pewaris wafat, bukan pada saat harta dibagikan. Saat Pak Hadi wafat, agama mereka berbeda.
+```
+
+```lipat
+judul: Bagaimana dengan sesama non-muslim yang berbeda agama?
 Di antara sesama non-muslim, hukumnya bergantung pada millah, yaitu agama yang dianut. Madzhab Hanafi dan Syafi'i berpendapat bahwa kekafiran dianggap satu millah, sehingga pemeluk agama non-muslim yang berbeda tetap saling mewarisi. Madzhab Hanbali dan Maliki berpendapat bahwa beda millah menghalangi warisan.
+```
 
 Satu bentuk lain yang termasuk beda agama adalah murtad, yaitu keluar dari Islam. Orang murtad tidak mewarisi siapa pun dan tidak diwarisi siapa pun. Kedudukan harta dan hak warisnya dibahas tersendiri pada [[>15-1-murtad]].
 
@@ -134,15 +180,23 @@ Dalam keadaan ini, keduanya tidak saling mewarisi. Alasannya, syarat waris menun
 
 ### Daur: warisan yang meniadakan dirinya sendiri
 
-*Daur* adalah keadaan ketika sebuah pembagian warisan justru membatalkan hak orang yang sedang dihitung. Contoh yang biasa disebutkan adalah pengakuan nasab. Bila seseorang mengaku sebagai anak almarhum, lalu pengakuan itu diterima, ia menjadi anak yang menghijab kerabat lain. Padahal kerabat lain itulah yang menjadi dasar pengakuannya.
+*Daur* adalah keadaan ketika sebuah pembagian warisan justru membatalkan hak orang yang sedang dihitung. Keadaan ini jarang muncul dalam kasus nyata, tetapi tetap terdaftar sebagai penghalang karena pembagian yang dihasilkannya tidak dapat dijalankan.
 
-Keadaan ini jarang muncul dalam kasus nyata, tetapi tetap terdaftar sebagai penghalang karena pembagian yang dihasilkannya tidak dapat dijalankan.
+```lipat
+judul: Contoh daur
+Contoh yang biasa disebutkan adalah pengakuan nasab. Bila seseorang mengaku sebagai anak almarhum, lalu pengakuan itu diterima, ia menjadi anak yang menghijab kerabat lain. Padahal kerabat lain itulah yang menjadi dasar pengakuannya.
+```
 
 ## Akibat: dianggap tidak ada
 
 Semua penghalang di atas memiliki akibat yang sama. Orang yang terkena penghalang dikeluarkan dari daftar ahli waris seolah ia tidak pernah ada. Ia tidak mendapat bagian, dan ia juga tidak memengaruhi bagian siapa pun.
 
 Akibat kedua itulah yang membedakannya dari [[hajb]]. Ahli waris yang gugur karena kaidah hajb tetap dihitung sebagai kerabat, sehingga ia masih dapat menurunkan bagian ibu dari 1/3 menjadi 1/6 ([[>5-1-hajb#6]]). Kerabat yang terkena penghalang tidak melakukan itu.
+
+```tebak
+tanya: Dua keluarga di bawah sama-sama berisi ayah, ibu, dan dua saudara kandung, dan di keduanya tidak ada saudara yang mendapat bagian. Sebelum membuka peraga, tebak: apakah bagian ibu di kedua keluarga sama?
+jawab: Tidak sama. Ibu mendapat 1/3 di keluarga pertama dan 1/6 di keluarga kedua. Buka peraganya dan cari tahu sebabnya.
+```
 
 ```peraga
 judul: Studi kasus
@@ -175,13 +229,15 @@ Ada satu keadaan yang sering disangka penghalang waris, padahal bukan. Keadaan i
 
 Pada [[>2-1-rukun-syarat-sebab#4b]] sudah disebutkan bahwa *talak ba'in* mengakhiri sebab waris berupa pernikahan. Karena itu, menurut pendapat yang dipakai dalam madzhab Syafi'i, yaitu qaul jadid, istri yang ditalak *ba'in* tidak mewarisi. Alasannya sederhana: ikatan pernikahan sudah terputus, sedangkan warisan suami-istri berdiri di atas ikatan itu.
 
-Para ulama berbeda pendapat pada keadaan khusus ini.
+Para ulama berbeda pendapat pada keadaan khusus ini. Perhatikan batas yang dipakai tiap pendapat:
 
-- **Madzhab Syafi'i, qaul jadid** yang dipakai: istri tidak mewarisi, karena ikatan nikah sudah terputus.
-- **Madzhab Syafi'i, qaul qadim**: istri tetap mewarisi, sejalan dengan pendapat jumhur.
-- **Madzhab Hanafi**: istri mewarisi bila suami wafat ketika ia masih dalam masa *iddah*.
-- **Madzhab Hanbali**: istri mewarisi selama ia belum menikah lagi, baik masih dalam masa *iddah* maupun sesudahnya.
-- **Madzhab Maliki**: istri tetap mewarisi walaupun sudah menikah lagi.
+| Pendapat | Istri mewarisi? |
+|---|---|
+| Syafi'i, qaul jadid (dipakai) | Tidak, ikatan nikah sudah terputus |
+| Hanafi | Ya, bila suami wafat saat ia masih iddah |
+| Hanbali | Ya, selama ia belum menikah lagi, walau iddah sudah selesai |
+| Maliki | Ya, walaupun sudah menikah lagi |
+| Syafi'i, qaul qadim | Ya, sejalan dengan pendapat jumhur |
 
 ```dasar
 Menurut pendapat yang dipakai madzhab Syafi'i, istri yang ditalak ba'in dalam sakit menjelang wafat tidak mewarisi, karena ikatan pernikahan sudah terputus. Raudhah ath-Thalibin menyebut pewarisan dalam keadaan itu hanya bila dipakai qaul qadim.
@@ -199,6 +255,10 @@ Beberapa kekeliruan berikut muncul ketika pemeriksaan penghalang dilewati atau d
 - **Menyimpulkan jenis pembunuhan dari susunan ahli waris.** Penetapan jenis pembunuhan bergantung pada pembuktian peristiwanya, bukan pada daftar kerabat ([[#3b]]).
 - **Mengira anak laki-laki kebal dari semua penyaringan.** Anak laki-laki memang tidak pernah gugur karena adanya ahli waris lain ([[>5-1-hajb#3]]), tetapi penghalang waris tetap berlaku padanya. Seorang anak laki-laki yang terbukti membunuh ayahnya tidak mewarisi ([[#5]]).
 - **Menilai agama setelah pembagian berjalan.** Status agama dinilai pada saat pewaris wafat, bukan pada saat harta dibagikan ([[#3c]]).
+
+```video
+menyusul: Video 3 menit bernarasi: lima saringan penghalang waris, lalu dua keluarga berdampingan yang memperlihatkan beda "dianggap tidak ada" dan "gugur karena hajb" pada bagian ibu.
+```
 
 ## Cek pemahaman
 
@@ -233,6 +293,17 @@ tanya: Seorang suami menalak ba'in istrinya ketika ia sedang sakit menjelang waf
 - Ia mewarisi hanya bila masih dalam masa iddah | Belum tepat. Batasan itu pendapat madzhab Hanafi; madzhab Hanbali tetap memberinya warisan selama ia belum menikah lagi, termasuk sesudah iddah ([[#6]]).
 pembahasan: Menurut qaul jadid dalam madzhab Syafi'i, talak ba'in memutus sebab waris berupa pernikahan, sehingga istri tidak mewarisi.
 rujukan: R02-3
+```
+
+```soal
+kode: K-2.2-5
+tingkat: sulit
+tanya: Seorang anak laki-laki terbukti membunuh ayahnya. Pamannya berkata, "Anak laki-laki itu tidak pernah gugur, jadi ia tetap mewarisi." Bagaimana kamu menilainya?
+- Benar, karena anak laki-laki tidak pernah gugur | Belum tepat. "Tidak pernah gugur" berlaku pada hajb, bukan pada penghalang waris ([[#5]]).
+* Keliru: penghalang waris diperiksa sebelum hajb dan berlaku pada siapa pun, termasuk anak laki-laki | Tepat. Anak itu dianggap tidak ada, jadi ia tidak mewarisi dan tidak menggugurkan siapa pun.
+- Benar, asalkan pembunuhannya tidak sengaja | Belum tepat. Menurut madzhab Syafi'i, semua bentuk pembunuhan menghalangi ([[#3b]]).
+pembahasan: Hajb mengatur pengaruh ahli waris satu terhadap yang lain; penghalang waris menutup hak seseorang karena keadaan dirinya. Keduanya saringan yang berbeda.
+rujukan: R02-8, R02-9
 ```
 
 ## Ringkasnya
