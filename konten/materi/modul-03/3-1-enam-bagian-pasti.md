@@ -19,7 +19,12 @@ hasil: besar bagian setiap ahli waris dalam bentuk pecahan, siap dijumlahkan pad
 
 ## Berapa bagian istri pada kasus ini?
 
-Pelajaran sebelumnya berhenti pada satu pembedaan: ada ahli waris yang bagiannya sudah ditentukan, ada yang mengambil sisa. Sekarang pembedaan itu dipakai untuk menghitung. Perhatikan kasus berikut, lalu tanyakan satu hal saja: mengapa bagian istri bukan 1/4?
+Pelajaran sebelumnya berhenti pada satu pembedaan: ada ahli waris yang bagiannya sudah ditentukan, ada yang mengambil sisa. Sekarang pembedaan itu dipakai untuk menghitung. Pak Yusuf wafat dan meninggalkan istri, ibunya, serta seorang anak laki-laki.
+
+```tebak
+tanya: Kalau kamu sudah membaca [[>1-1-apa-itu-faraidh]], kamu pernah melihat bagian istri berubah. Tebak: berapa bagian istri Pak Yusuf, 1/4 atau 1/8? Apa alasanmu?
+jawab: 1/8, karena almarhum meninggalkan anak. Tanpa anak, istri mendapat 1/4. Lihat tabelnya di bawah.
+```
 
 ```kasus
 judul: Istri, ibu, dan anak laki-laki
@@ -39,7 +44,14 @@ Pertanyaan seperti inilah yang paling sering muncul ketika orang menghitung wari
 
 ## Enam bagian pasti dan pemiliknya
 
-Bagian yang besarnya sudah ditentukan syariat disebut [[fardh]]; ahli warisnya disebut [[ashabul-furudh]]. Bagian seperti itu hanya enam, dan semuanya muncul di dalam Al-Qur'an.
+Bagian yang besarnya sudah ditentukan syariat disebut [[fardh]]; ahli warisnya disebut [[ashabul-furudh]]. Bagian seperti itu hanya enam, dan semuanya muncul di dalam Al-Qur'an. Enam angka itu mudah diingat kalau dilihat sebagai dua keluarga:
+
+```ingat
+judul: Cara mengingat: dua keluarga pecahan
+- Keluarga setengah | 1/2, lalu dibagi dua jadi 1/4, lalu 1/8
+- Keluarga dua pertiga | 2/3, lalu dibagi dua jadi 1/3, lalu 1/6
+penutup: Tiap keluarga turun dengan cara yang sama: **dibagi dua**. Tidak ada angka ketujuh di Al-Qur'an.
+```
 
 | Bagian | Pemilik |
 |---|---|
@@ -61,7 +73,10 @@ Keenam bagian pasti ini ditetapkan dalam Al-Qur'an, yaitu surah An-Nisa' ayat 11
 rujukan: R04-1
 ```
 
-> **Bagian ketujuh yang bukan dari Al-Qur'an** Di luar keenam bagian itu ada 1/3 sisa, yaitu sepertiga dari harta yang tersisa setelah bagian pasangan diambil. Bagian ini ditetapkan dengan ijtihad sahabat untuk ibu, dan hanya muncul pada kasus yang terdiri atas pasangan, ayah, dan ibu ([[>9-1-umariyyatain]]).
+```lipat
+judul: Ada bagian ketujuh yang bukan dari Al-Qur'an
+Di luar keenam bagian itu ada 1/3 sisa, yaitu sepertiga dari harta yang tersisa setelah bagian pasangan diambil. Bagian ini ditetapkan dengan ijtihad sahabat untuk ibu, dan hanya muncul pada kasus yang terdiri atas pasangan, ayah, dan ibu ([[>9-1-umariyyatain]]).
+```
 
 ## Far'u warits: keturunan yang menurunkan bagian
 
@@ -81,11 +96,30 @@ Far'u warits | keturunan yang berhak mewarisi
     Kedudukannya | dzawil arham
 ```
 
+Coba sendiri. Mulai dari istri dan seorang kakak laki-laki, lalu tambahkan keturunan satu per satu dan perhatikan bagian istri:
+
+```simulasi
+judul: Coba sendiri: keturunan mana yang menurunkan bagian istri?
+pewaris: L
+pilihan: ISTRI, SAUDARA_KANDUNG, ANAK_LK, ANAK_PR, CUCU_LK, CUCU_PR
+awal: ISTRI, SAUDARA_KANDUNG
+tampil: bagian
+```
+
+Tambahkan anak perempuan saja, lalu ganti dengan cucu perempuan saja. Keduanya menurunkan istri ke 1/8, karena keduanya far'u warits. Cucu dari anak perempuan tidak ada di daftar pilihan karena memang bukan ahli waris.
+
 Ada satu hal lagi yang perlu diperhatikan ketika memeriksa pasangan. Far'u warits yang menurunkan bagian suami adalah keturunan **istri**, dari pernikahan dengan suami itu maupun dari suami sebelumnya. Far'u warits yang menurunkan bagian istri adalah keturunan **suami**, dari istri itu maupun dari istri lain. Jadi istri kedua tetap mendapat 1/8 jika suaminya punya anak dari istri pertama.
 
 ## Bagian suami: 1/2 atau 1/4
 
-Suami hanya punya dua kemungkinan, dan tidak ada keadaan lain di antara keduanya.
+Suami hanya punya dua kemungkinan, dan tidak ada keadaan lain di antara keduanya. Baca ayatnya, lalu cari dua kata kuncinya: نِصْفُ (setengah) dan ٱلرُّبُعُ (seperempat).
+
+```ayat
+sumber: An-Nisa’ 12 (potongan)
+arab: وَلَكُمْ نِصْفُ مَا تَرَكَ أَزْوَٰجُكُمْ إِن لَّمْ يَكُن لَّهُنَّ وَلَدٌ ۚ فَإِن كَانَ لَهُنَّ وَلَدٌ فَلَكُمُ ٱلرُّبُعُ مِمَّا تَرَكْنَ
+arti: Dan bagianmu (suami-suami) adalah seperdua dari harta yang ditinggalkan oleh istri-istrimu, jika mereka tidak mempunyai anak. Jika mereka (istri-istrimu) itu mempunyai anak, maka kamu mendapat seperempat dari harta yang ditinggalkannya.
+terjemah: Kemenag RI
+```
 
 | Keadaan | Bagian |
 |---|---|
@@ -161,7 +195,15 @@ rujukan: R04-3
 
 ## Kaidah umum untuk semua bagian pasti
 
-Enam bagian pasti itu tidak berdiri sendiri. Ada empat kaidah yang mengatur cara memakainya, dan keempatnya akan terus dipakai pada pelajaran berikutnya.
+Enam bagian pasti itu tidak berdiri sendiri. Ada empat kaidah yang mengatur cara memakainya, dan keempatnya akan terus dipakai pada pelajaran berikutnya. Pegang dulu empat kata kuncinya, lalu baca rinciannya:
+
+```ingat
+judul: Empat kaidah, empat kata
+- Berganti | bagian pasti bisa berganti menjadi sisa
+- Separuh | perempuan ikut mengambil sisa, separuh bagian laki-laki
+- Berbagi | bagian kelompok dibagi rata di antara anggotanya
+- Bertambah orang | dua perempuan atau lebih: 1/2 menjadi 2/3
+```
 
 ### Kaidah pertama: bagian pasti dapat berganti menjadi bagian sisa
 
@@ -172,6 +214,11 @@ Anak perempuan tidak kehilangan warisan saat ada anak laki-laki. Ia berhenti mem
 Perempuan punya kaidahnya sendiri. Jika laki-laki yang sederajat mengambil sisa, perempuan itu ikut mengambil sisa tersebut, dan bagiannya separuh bagian laki-laki itu. Golongan ini terdiri atas anak perempuan, cucu perempuan, saudari kandung, dan saudari sebapak. Kerabat perempuan lain tidak ikut, misalnya anak perempuan dari saudara laki-laki, anak perempuan dari paman, dan bibi, karena kedudukan mereka dzawil arham.
 
 ### Kaidah ketiga: bagian satu kelompok dibagi rata di antara anggotanya
+
+```tebak
+tanya: Dua anak perempuan bersama-sama mendapat 2/3. Apakah itu berarti masing-masing mendapat 2/3?
+jawab: Tidak, itu mustahil karena jumlahnya melebihi satu harta. Keduanya berbagi 2/3, jadi masing-masing 1/3.
+```
 
 Ada pula bagian yang dimiliki bersama, bukan per orang: 1/8 untuk para istri, 1/6 untuk para nenek, dan 2/3 untuk para anak perempuan. Dua anak perempuan berbagi 2/3, bukan masing-masing 2/3; tiga nenek berbagi 1/6. Angka di tabel [[#2]] adalah jatah kelompok, lalu dibagi rata di antara anggotanya ([[#5a]]).
 
@@ -207,6 +254,10 @@ Apakah istrinya lebih dari satu? -> 1/4 atau 1/8 itu dibagi rata, bukan dikalika
 Pasangan tidak pernah gugur, jadi tidak ada yang perlu diperiksa pada tahap hajb. Yang perlu ditentukan hanyalah besar bagiannya.
 
 ## Kesalahan yang sering terjadi
+
+```video
+menyusul: Video 3 menit bernarasi: dua tangga pecahan (setengah dan dua pertiga) yang turun dengan dibagi dua, lalu kotak harta istri mengecil saat anak hadir.
+```
 
 Beberapa kekeliruan berikut muncul ketika bagian pasangan ditentukan dari ingatan.
 
@@ -250,6 +301,17 @@ tanya: Seorang perempuan wafat dan meninggalkan suami, seorang anak perempuan, d
 - Tidak mendapat bagian karena ada ayah | Belum tepat. Suami tidak pernah gugur, dan ayah tidak menghalanginya ([[#4]]).
 pembahasan: Kehadiran anak, baik laki-laki maupun perempuan, sudah cukup untuk menurunkan bagian suami dari 1/2 menjadi 1/4.
 rujukan: R04-2, R04-11
+```
+
+```soal
+kode: K-3.1-4
+tingkat: sulit
+tanya: Pak Darman wafat meninggalkan dua istri. Istri pertama punya seorang anak dari Pak Darman, sedangkan istri kedua tidak punya anak. Kerabat berkata, "Istri kedua dapat 1/4 karena ia tidak punya anak, istri pertama 1/8." Bagaimana kamu menilainya?
+- Benar, karena bagian dihitung per istri sesuai anaknya | Belum tepat. Yang dilihat keturunan suami, bukan keturunan tiap istri ([[#3]]).
+* Keliru: keduanya berbagi 1/8, karena Pak Darman meninggalkan anak | Tepat. Far'u warits suami, dari istri mana pun, menurunkan bagian semua istri, dan bagian itu dibagi rata.
+- Keliru: keduanya masing-masing 1/8 | Belum tepat. Bagian istri milik satu kelompok, lalu dibagi rata ([[#5a]]).
+pembahasan: Dua hal sekaligus: far'u warits yang menurunkan bagian istri adalah keturunan suami dari istri mana pun, dan 1/8 itu dibagi rata di antara para istri.
+rujukan: R04-2, R04-3
 ```
 
 ## Ringkasnya
