@@ -21,6 +21,11 @@ hasil: cara mewarisi yang tepat sebelum pemeriksaan hajb
 
 Pak Salim meninggalkan istri, ayah, ibu, dan seorang anak perempuan. Ayah menerima bagian yang lebih kecil daripada anak perempuan. Apakah ini bertentangan dengan aturan 2:1?
 
+```tebak
+tanya: Laki-laki mendapat dua kali perempuan, jadi ayah seharusnya mendapat dua kali anak perempuan. Menurutmu, benarkah begitu?
+jawab: Tidak. Ayah dan anak perempuan tidak berbagi dalam satu kelompok ashabah bil ghair, jadi rasio 2:1 tidak berlaku di antara mereka. Lihat tabelnya ([[#3]]).
+```
+
 ```kasus
 cerita: Ayah menerima 1/6 dan sisa; anak perempuan menerima 1/2.
 pewaris: L
@@ -41,6 +46,31 @@ Bagian ayah bergantung pada [[faru-warits|far'u warits]], yaitu keturunan yang b
 
 Pada kasus pembuka, istri mendapat 3 dari 24, ibu 4, dan anak perempuan 12. Ayah mula-mula mendapat 4 sebagai 1/6, lalu mengambil sisa 1. Jumlah ayah menjadi 5 dari 24. Hak mengambil sisa tidak menjamin selalu ada sisa: bila bagian pasti telah menghabiskan harta, ayah tetap hanya mengambil hak pastinya yang telah disesuaikan jika terjadi 'aul.
 
+```peraga
+judul: Coba bandingkan: tiga keadaan ayah
+pengantar: Ibu ikut hadir agar kamu bisa melihat ayah mengambil sisa hanya bila ada sisa.
+pewaris: L
+tampil: kotak-tabel
+keadaan: Ada anak laki-laki
+ahli waris: AYAH, IBU, ANAK_LK
+penjelasan: Ayah hanya mendapat 1/6. Sisanya diambil anak laki-laki.
+keadaan: Hanya anak perempuan
+ahli waris: AYAH, IBU, ANAK_PR
+penjelasan: Ayah mendapat 1/6, lalu mengambil sisa yang tersisa setelah anak perempuan dan ibu.
+keadaan: Tanpa keturunan
+ahli waris: AYAH, IBU
+penjelasan: Ayah mengambil sisa setelah bagian ibu.
+```
+
+```ayat
+sumber: An-Nisa’ 11
+arab: وَلِأَبَوَيْهِ لِكُلِّ وَٰحِدٍ مِّنْهُمَا ٱلسُّدُسُ مِمَّا تَرَكَ إِن كَانَ لَهُۥ وَلَدٌ
+arti: Dan untuk kedua ibu-bapak, bagian masing-masing seperenam dari harta yang ditinggalkan, jika dia (yang meninggal) mempunyai anak.
+terjemah: Kemenag RI
+```
+
+Temukan syaratnya di ayat: bagian 1/6 itu hadir bersama kata "anak". Ayat tidak menyebut jenis kelamin anak; pembedaan tiga keadaan pada tabel di atas berasal dari penjelasan fikih atas ayat ini.
+
 Kakek shahih menggantikan ayah ketika ayah tidak ada. Tiga keadaan dasar tersebut juga berlaku padanya, tetapi pertemuannya dengan saudara kandung atau sebapak memerlukan kaidah khusus pada [[>10-1-kakek-dan-saudara]]. Jangan memberikan seluruh sisa kepada kakek sebelum memeriksa pertemuan itu.
 
 ```dasar
@@ -53,6 +83,12 @@ rujukan: R04-5, R04-6
 Rasio 2:1 dipakai pada kelompok ashabah bil ghair yang telah dibahas pada [[>4-1-tiga-jenis-ashabah]]. Rasio ini tidak berarti setiap laki-laki selalu mendapat dua kali bagian setiap perempuan dalam sebuah keluarga.
 
 Saudara seibu laki-laki dan perempuan berbagi sama. Ayah dan ibu masing-masing mendapat 1/6 ketika bersama anak laki-laki. Pada kasus pembuka, anak perempuan justru mendapat 12 dari 24, sedangkan ayah mendapat 5. Ketiganya tidak sedang berbagi di dalam satu kelompok ashabah bil ghair.
+
+```matriks
+kolom: Ashabah bil ghair (berlaku 2:1) | Bukan ashabah bil ghair (tidak 2:1)
+Contoh | **Anak laki-laki dan anak perempuan** | **Ayah dan anak perempuan**, ayah dan ibu, saudara seibu laki-laki dan perempuan
+Cara berbagi | Laki-laki mendapat dua kali perempuan | Masing-masing menurut bagiannya; saudara seibu berbagi sama
+```
 
 KB menjelaskan hikmah rasio 2:1 melalui kewajiban nafkah, mahar, dan diyat 'aqilah pada laki-laki, sedangkan perempuan berhak atas nafkah dan mahar. Penjelasan hikmah ini menyertai hukum yang ditetapkan nash; ia tidak menjadi rumus untuk mengubah hak seseorang menurut besar pengeluarannya dalam kasus tertentu.
 
@@ -67,7 +103,24 @@ Selain hubungan nasab, ada [[wala|wala']], yaitu hubungan waris karena memerdeka
 
 Menurut Syafi'i, tidak ada bagian pasti dalam wala'. Ayah atau kakek orang yang memerdekakan menerima sebagai ashabah murni; mereka gugur bila ada anak laki-laki orang yang memerdekakan. Ini berbeda dari mewarisi harta anaknya sendiri melalui nasab. Perempuan tidak menerima wala' hanya karena ia termasuk pemilik bagian pasti dari orang yang memerdekakan; perempuan yang memerdekakan sendiri dapat menerimanya.
 
-Masyhur madzhab Hanbali memberi ayah atau kakek mu'tiq 1/6 bersama anak laki-laki mu'tiq. Itu adalah perbedaan madzhab, bukan aturan utama Syafi'i.
+```lipat
+judul: Bagaimana menurut madzhab Hanbali?
+Masyhur madzhab Hanbali memberi ayah atau kakek mu'tiq 1/6 bersama anak laki-laki mu'tiq. Itu adalah perbedaan madzhab, bukan aturan utama Syafi'i, sehingga tidak dipakai pada hitungan [SYF] di aplikasi.
+```
+
+```ayat
+sumber: HR. Bukhari (Kitab al-Fara'id)
+arab: إِنَّمَا الْوَلاَءُ لِمَنْ أَعْتَقَ
+arti: Wala' itu hanyalah milik orang yang memerdekakan.
+```
+
+Cocokkan dengan teks pelajaran: kata "hanya" pada hadits ini menunjuk ke mu'tiq lebih dahulu, baru kepada ashabahnya.
+
+```matriks
+kolom: Lewat nasab | Lewat wala'
+Cara mewarisi | **Ayah dan kakek** bisa 1/6, 1/6 dan sisa, atau sisa | **Ayah dan kakek mu'tiq** hanya sisa, tanpa bagian pasti
+Kalau ada anak laki-laki | Ayah tetap mendapat 1/6 | Ayah mu'tiq **gugur** oleh anak laki-laki mu'tiq
+```
 
 ```dasar
 Dalam Syafi'i, penerima wala' setelah mu'tiq adalah ashabah bi nafsihi-nya. Tidak ada pewarisan dengan fardh dalam wala'.
@@ -80,6 +133,20 @@ Jika ayah mewarisi melalui nasab, adakah keturunan laki-laki? -> ayah mendapat 1
 Jika hanya ada keturunan perempuan? -> ayah mendapat 1/6 dan sisa jika ada
 Jika tidak ada keturunan yang mewarisi? -> ayah mengambil sisa
 Jika kakek hadir bersama saudara kandung atau sebapak? -> periksa kaidah khusus kakek dan saudara
+```
+
+```simulasi
+judul: Coba sendiri: bagian ayah
+pewaris: L
+pilihan: AYAH, IBU, ANAK_LK, ANAK_PR
+awal: AYAH, IBU, ANAK_PR
+tampil: bagian
+```
+
+Biarkan ayah tetap dicentang. Ganti anak perempuan dengan anak laki-laki, lalu hapus anak sama sekali. Tiap kali, tebak dulu apakah ayah mendapat 1/6 saja, 1/6 dan sisa, atau sisa.
+
+```video
+menyusul: Video 3 menit bernarasi: ayah berdiri di tiga keadaan (ada anak laki-laki, hanya anak perempuan, tanpa keturunan), lalu kisah singkat wala' dan mu'tiq.
 ```
 
 Kesalahan pada kasus pembuka berasal dari membandingkan jenis kelamin sebelum mengenali cara mewarisi. Yang harus ditentukan lebih dahulu ialah hak istri, ibu, anak perempuan, dan ayah masing-masing.
@@ -106,6 +173,28 @@ tanya: Ayah mu'tiq hadir bersama anak laki-laki mu'tiq dalam pewarisan wala'. Me
 - Berbagi rata dengan anak laki-laki | Belum tepat. Urutan ashabah mendahulukan anak ([[#2]]).
 pembahasan: Ayah mewarisi wala' sebagai ashabah murni, sehingga anak laki-laki didahulukan.
 rujukan: R05-7, R05-8
+```
+
+```soal
+kode: K-4.3-3
+tingkat: menengah
+tanya: Ibu, ayah, dan dua anak perempuan hadir. Siapa yang mengambil sisa setelah bagian pasti, dan mengapa?
+* Ayah, karena keturunannya hanya perempuan | Tepat. Ayah mendapat 1/6 lalu mengambil sisa bila ada ([[#2]]).
+- Tidak seorang pun, karena sisa tidak pernah ada | Belum tepat. Bagian pasti dihitung dulu; sisa baru diketahui sesudahnya ([[#2]]).
+- Dua anak perempuan, karena 2:1 | Belum tepat. Anak perempuan tidak menjadi ashabah di sini; mereka mendapat bagian pasti ([[#3]]).
+pembahasan: Dua anak perempuan 2/3, ibu 1/6, ayah 1/6; jika masih ada sisa, ayah mengambilnya karena hanya ada keturunan perempuan.
+rujukan: R04-5
+```
+
+```soal
+kode: K-4.3-4
+tingkat: sulit
+tanya: Temanmu berkata, "Rasio 2:1 berarti ayah harus mendapat dua kali anak perempuan." Bagaimana kamu menilainya?
+- Benar, laki-laki selalu dua kali perempuan | Belum tepat. Rasio 2:1 hanya berlaku di dalam kelompok ashabah bil ghair ([[#3]]).
+* Keliru: ayah dan anak perempuan tidak berbagi dalam satu kelompok ashabah bil ghair | Tepat. Pada kasus pembuka ayah mendapat 5 dan anak perempuan 12, dan itu sah.
+- Keliru: ayah selalu mendapat lebih kecil dari anak perempuan | Belum tepat. Tanpa anak, ayah mengambil seluruh sisa ([[#2]]).
+pembahasan: Hikmah nafkah dan mahar menjelaskan nash 2:1, tetapi tidak dipakai sebagai rumus untuk menyamakan ayah dan anak perempuan.
+rujukan: R05-9
 ```
 
 ## Ringkasnya
