@@ -21,12 +21,25 @@ hasil: daftar penerima yang siap ditentukan bagiannya
 
 Dua anak perempuan hadir bersama cucu perempuan dari anak laki-laki. Tanpa cucu laki-laki, cucu perempuan gugur. Jika ada laki-laki yang mengashabahkannya, hasilnya dapat berubah.
 
+```tebak
+tanya: Cucu perempuan itu sebenarnya punya bagian 1/6 jika bersama satu anak perempuan. Menurutmu, apakah ia masih mendapat sesuatu bila anak perempuan ada dua?
+jawab: Tidak, kecuali ada laki-laki yang mengashabahkannya. Dua anak perempuan sudah memenuhi 2/3, jadi tidak ada lagi jatah penyempurna untuknya ([[#3]]).
+```
+
 ```kasus
 cerita: Dua anak perempuan mendapat 2/3, kedua cucu berbagi sisa.
 pewaris: L
-ahli waris: 2 ANAK_PR, CUCU_PR, CUCU_LK
+ahli waris: 2 ANAK_PR, CUCU_PR, CUCU_LK, SAUDARA_KANDUNG
 harta: 120.000.000
 harapan: ANAK_PR 6, CUCU_PR 1, CUCU_LK 2; ashl 9
+```
+
+```peta
+Tabel hajb | periksa dari nama orang yang diperiksa
+  Gugur karena arah | cucu, kakek, nenek, saudara -> #2
+  Kerabat samping jauh | keponakan, paman, sepupu -> #2a
+  Cucu perempuan | bergantung pada anak perempuan dan mu'ashshib -> #3
+  Saudari sebapak | hanya saudara sebapak yang mengashabahkan -> #4
 ```
 
 ## Membaca tabel dari orang yang diperiksa
@@ -45,6 +58,14 @@ harapan: ANAK_PR 6, CUCU_PR 1, CUCU_LK 2; ashl 9
 | Saudara sebapak | Penggugur saudara kandung; saudara kandung; saudari kandung ma'al ghair |
 | Saudari sebapak | Penggugur saudara sebapak; dua saudari kandung atau lebih tanpa saudara sebapak yang mengashabahkannya |
 | Saudara atau saudari seibu | Keturunan yang mewarisi, laki-laki maupun perempuan; ayah; kakek |
+
+```ingat
+judul: Cara mengingat: membaca tabel
+- Nama | mulai dari orang yang diperiksa
+- Penggugur | cari apakah ia hadir
+- Satu cukup | satu penggugur yang sah sudah menggugurkan
+penutup: Jangan menghafal tabel; **tanyakan penggugurnya satu per satu**.
+```
 
 Kakek bersama saudara kandung atau sebapak tidak diselesaikan dengan baris gugur biasa. Menurut Syafi'i mereka mempunyai kaidah pembagian khusus pada [[>10-1-kakek-dan-saudara]]. Rincian nenek dekat dan jauh ada pada [[>3-2-orang-tua-kakek-nenek]].
 
@@ -77,6 +98,32 @@ Cucu laki-laki sederajat membuatnya menjadi ashabah bil ghair. Cucu laki-laki ya
 
 Kasus pembuka menampilkan dua anak perempuan yang menerima 2/3, kemudian cucu perempuan dan cucu laki-laki sederajat membagi sisa 1/3 dengan rasio 1:2. Kehadiran mu'ashshib membuat cucu perempuan yang tadinya gugur ikut mendapat bagian.
 
+```peraga
+judul: Coba bandingkan: nasib cucu perempuan
+pengantar: Saudara kandung ikut hadir sebagai penerima sisa, supaya kamu bisa melihat siapa yang mengambil sisa pada tiap keadaan.
+pewaris: L
+tampil: kotak-tabel
+keadaan: Satu anak perempuan
+ahli waris: ANAK_PR, CUCU_PR, SAUDARA_KANDUNG
+penjelasan: Anak perempuan 1/2, cucu perempuan **1/6** sebagai penyempurna 2/3, saudara mengambil sisa.
+keadaan: Dua anak perempuan, tanpa mu'ashshib
+ahli waris: 2 ANAK_PR, CUCU_PR, SAUDARA_KANDUNG
+penjelasan: Dua anak perempuan sudah mengambil 2/3, sehingga cucu perempuan **gugur**.
+keadaan: Dua anak perempuan, ada cucu laki-laki
+ahli waris: 2 ANAK_PR, CUCU_PR, CUCU_LK, SAUDARA_KANDUNG
+penjelasan: Cucu laki-laki menjadi mu'ashshib: ia dan cucu perempuan membagi sisa dengan rasio 2:1, dan saudara gugur.
+```
+
+```simulasi
+judul: Coba sendiri: cucu perempuan
+pewaris: L
+pilihan: ANAK_PR, CUCU_PR, CUCU_LK, SAUDARA_KANDUNG
+awal: ANAK_PR, CUCU_PR, SAUDARA_KANDUNG
+tampil: bagian
+```
+
+Biarkan saudara tetap dicentang sebagai penerima sisa. Tambahkan cucu laki-laki dan perhatikan siapa yang gugur, lalu coba hapus anak perempuan. Tiap kali, tebak dulu sebelum melihat hasilnya.
+
 ```dasar
 Cucu perempuan mempunyai bagian penyempurna 2/3. Laki-laki yang lebih rendah mengashabahkannya hanya ketika ia membutuhkan.
 rujukan: R04-12, R04-13
@@ -88,6 +135,15 @@ Saudari sebapak bersama satu saudari kandung yang menerima 1/2 dapat menerima 1/
 
 Tetapi menjadi ashabah tidak selalu menambah bagian. Dalam kasus suami, ibu, saudari kandung, saudara sebapak, dan saudari sebapak, bagian pasti menghabiskan harta. Saudara dan saudari sebapak menjadi penerima sisa, tetapi tidak mendapat apa pun. Tanpa saudara sebapak, saudari sebapak menerima 1/6 yang ikut mengalami 'aul. Keadaan laki-laki yang mengubah bagian pasti perempuan menjadi sisa yang ternyata habis disebut [[qarib-masyum]].
 
+```ayat
+sumber: An-Nisa’ 176
+arab: فَإِن كَانَتَا ٱثْنَتَيْنِ فَلَهُمَا ٱلثُّلُثَانِ مِمَّا تَرَكَ ۚ وَإِن كَانُوٓا۟ إِخْوَةً رِّجَالًا وَنِسَآءً فَلِلذَّكَرِ مِثْلُ حَظِّ ٱلْأُنثَيَيْنِ
+arti: Tetapi jika saudara perempuan itu dua orang, maka bagi keduanya dua pertiga dari harta yang ditinggalkan. Dan jika mereka (ahli waris itu terdiri dari) saudara-saudara laki-laki dan perempuan, maka bagian seorang saudara laki-laki sama dengan bagian dua saudari perempuan.
+terjemah: Kemenag RI
+```
+
+Temukan dua angka di ayat: "dua pertiga" dan rasio laki-laki dan perempuan. Angka 2/3 inilah yang membuat dua saudari kandung penuh, sehingga saudari sebapak tidak mendapat jatah lagi tanpa saudara sebapak yang mengashabahkannya.
+
 ```dasar
 Saudari sebapak dapat menerima 1/6 bersama satu saudari kandung atau menjadi ashabah bersama saudara sebapak. Ashabah tidak mendapat bagian jika furudh menghabiskan harta.
 rujukan: R04-15, R06-7
@@ -98,6 +154,10 @@ Apakah penggugur pada baris ahli waris hadir? -> periksa gugurnya sebelum meneta
 Apakah cucu perempuan bersama dua anak perempuan atau lebih? -> cari mu'ashshib yang memenuhi syarat
 Apakah saudari sebapak bersama dua saudari kandung atau lebih? -> hanya saudara sebapak yang dapat mengashabahkannya
 Apakah perempuan berubah menjadi ashabah? -> periksa apakah masih ada sisa, jangan menjamin ia pasti mendapat
+```
+
+```video
+menyusul: Video 4 menit bernarasi: tangga cucu perempuan dan saudari sebapak, tiga keadaan yang diperagakan dengan kotak harta.
 ```
 
 Kesalahan yang sering terjadi ialah menganggap semua laki-laki pada jalur keturunan dapat mengashabahkan semua perempuan di atasnya. Syarat kebutuhan cucu perempuan tetap harus diperiksa. Kesalahan lain ialah menganggap keberadaan mu'ashshib selalu menguntungkan, padahal ia dapat mengubah fardh menjadi hak atas sisa yang sudah habis.
@@ -124,6 +184,28 @@ tanya: Dua saudari kandung hadir bersama saudari sebapak dan anak laki-laki saud
 - Ya, setiap ashabah laki-laki dapat mengashabahkannya | Belum tepat. Mu'ashshib saudari sebapak hanya saudara sebapak ([[#2]]).
 pembahasan: Saudari sebapak tidak mempunyai qarib mubarak dari anak laki-laki saudara.
 rujukan: R04-15
+```
+
+```soal
+kode: K-5.2-3
+tingkat: menengah
+tanya: Satu anak perempuan hadir bersama cucu perempuan, tanpa cucu laki-laki. Berapa bagian cucu perempuan?
+- 1/2 | Belum tepat. Itu bagian bila ia sendirian ([[#3]]).
+* 1/6 | Tepat. Ia menyempurnakan 2/3 bersama satu anak perempuan.
+- Gugur | Belum tepat. Gugur hanya bila anak perempuan dua atau lebih tanpa mu'ashshib ([[#3]]).
+pembahasan: Satu anak perempuan mengambil 1/2, cucu perempuan mengambil 1/6 sehingga genap 2/3.
+rujukan: R04-12
+```
+
+```soal
+kode: K-5.2-4
+tingkat: sulit
+tanya: Temanmu berkata, "Ada cucu laki-laki di bawahnya, jadi cucu perempuan yang sudah mendapat 1/6 pasti ikut menjadi ashabah." Bagaimana kamu menilainya?
+- Benar, laki-laki selalu mengashabahkan perempuan di atasnya | Belum tepat. Kebutuhan tetap diperiksa ([[#3]]).
+* Keliru: bila cucu perempuan sudah mendapat 1/6, laki-laki yang lebih rendah tidak mengubahnya menjadi ashabah | Tepat. Qarib mubarak hanya untuk cucu perempuan yang tidak mendapat bagian pasti.
+- Keliru: cucu laki-laki yang lebih rendah menggugurkannya | Belum tepat. Yang lebih rendah tidak menggugurkan yang di atasnya ([[#3]]).
+pembahasan: Cucu perempuan yang sudah menerima 1/6 tidak membutuhkan mu'ashshib, sehingga laki-laki yang lebih rendah tidak mengubah statusnya.
+rujukan: R04-13
 ```
 
 ## Ringkasnya
