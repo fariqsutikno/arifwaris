@@ -32,6 +32,8 @@ export const SINTAKS_BLOK: SintaksBlok[] = [
     contoh: '```dasar\nDisepakati empat madzhab.\nrujukan: R06-2\n```' },
   { nama: 'tebak', fungsi: 'Pertanyaan sebelum penjelasan; jawabannya dibuka pelajar.',
     contoh: '```tebak\ntanya: Apakah kedua saudara mendapat warisan?\njawab: Tidak, selama ayah ada ([[#5d]]).\n```' },
+  { nama: 'ayat', fungsi: 'Potongan ayat atau matan hadits: teks Arab besar lalu artinya. Ambil teks dan terjemah dari sumber terverifikasi.',
+    contoh: '```ayat\nsumber: An-Nisa’ 12\narab: فَإِن كَانَ لَكُمْ وَلَدٌ فَلَهُنَّ ٱلثُّمُنُ\narti: Jika kamu mempunyai anak, maka para istri memperoleh seperdelapan.\nterjemah: Kemenag RI\n```' },
   { nama: 'lipat', fungsi: 'Isi yang dilipat; baris pertama "judul:", sisanya Markdown biasa (tanpa blok berpagar).',
     contoh: '```lipat\njudul: Tabel lengkap\n| Terhalang | Oleh |\n|---|---|\n| Cucu | Anak laki-laki |\n```' },
   { nama: 'matriks', fungsi: 'Kisi 2x2 atau 2x3 dengan label kolom.',

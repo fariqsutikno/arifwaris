@@ -1,5 +1,5 @@
 // Blok materi yang hanya menyajikan isi berkas (tanpa engine): alur, cara berpikir, peta bab, bandingan, ingat, dasar,
-// tebak, lipat, matriks. Gaya mengikuti preview materi v2 (docs/design/preview-materi-v2.html).
+// tebak, ayat, lipat, matriks. Gaya mengikuti preview materi v2 (docs/design/preview-materi-v2.html).
 import { useLayoutEffect, useRef, useState, type ReactNode } from 'react';
 import { TAHAP_ALUR, type Blok, type NilaiBagian, type SimpulPeta, type TahapAlur } from '@waris/content';
 import { angka, t } from '../../../terjemah';
@@ -164,6 +164,16 @@ export function Tebak({ blok }: { blok: BlokDari<'tebak'> }) {
         {terbuka ? t('belajar.sembunyikan_jawaban') : t('belajar.lihat_jawaban')}
       </button>
     </aside>
+  );
+}
+
+export function Ayat({ blok }: { blok: BlokDari<'ayat'> }) {
+  return (
+    <figure className="blok-materi ayat-materi">
+      <figcaption className="judul-blok">{blok.sumber}</figcaption>
+      <p className="kutipan-arab" lang="ar" dir="rtl">{blok.arab}</p>
+      <p className="arti-ayat"><Sebaris isi={blok.arti} />{blok.terjemah && <span className="keterangan"> ({blok.terjemah})</span>}</p>
+    </figure>
   );
 }
 

@@ -78,6 +78,9 @@ function tulisSatuBlok(blok: Blok): string {
     ]);
     case 'dasar': return pagar('dasar', [tulisPotongan(blok.isi), `rujukan: ${blok.rujukan.join(', ')}`]);
     case 'tebak': return pagar('tebak', [`tanya: ${tulisPotongan(blok.tanya)}`, `jawab: ${tulisPotongan(blok.jawab)}`]);
+    case 'ayat': return pagar('ayat', [
+      `sumber: ${blok.sumber}`, `arab: ${blok.arab}`, `arti: ${tulisPotongan(blok.arti)}`, isianBila('terjemah', blok.terjemah),
+    ]);
     case 'lipat': return pagar('lipat', [`judul: ${blok.judul}`, tulisBlok(blok.blok).trimEnd()]);
     case 'matriks': return pagar('matriks', [`kolom: ${blok.kolom.join(' | ')}`, ...blok.baris.map(baris => [baris.label, ...baris.sel.map(tulisPotongan)].join(' | '))]);
     case 'soal': return pagar('soal', [

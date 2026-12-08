@@ -22,7 +22,7 @@ import { Bagikan } from '../../ui/Bagikan';
 import { Ikon } from '../../ui/Ikon';
 import { Laci } from '../../ui/Laci';
 import { ambilBagian, BilahBaca, idBagian, nomorTampil, RailIsi, useBacaan } from './DaftarIsi';
-import { Alur, Bandingan, CaraBerpikir, Dasar, Ingat, Lipat, Matriks, Peta, Tebak } from './blok/BlokIsi';
+import { Alur, Ayat, Bandingan, CaraBerpikir, Dasar, Ingat, Lipat, Matriks, Peta, Tebak } from './blok/BlokIsi';
 import { labelKunci } from './blok/hitungContoh';
 import { Peraga } from './blok/Peraga';
 import { Simulasi } from './blok/Simulasi';
@@ -209,6 +209,7 @@ export function BlokMateri({ blok, contoh, kasusSekarang, saatCoba, nomor, soal 
     case 'ingat': return <Ingat blok={blok} />;
     case 'dasar': return <Dasar blok={blok} />;
     case 'tebak': return <Tebak blok={blok} />;
+    case 'ayat': return <Ayat blok={blok} />;
     case 'lipat': return <Lipat blok={blok}>{blok.blok.map((isi, urutan) => <BlokMateri key={urutan} blok={isi} />)}</Lipat>;
     case 'matriks': return <Matriks blok={blok} />;
     case 'soal': return <KartuSoalKuis soal={blok.soal} label={t('umum.soal_nomor_dari_total', { nomor: soal?.nomor ?? 1, total: soal?.total ?? 1 })} />;

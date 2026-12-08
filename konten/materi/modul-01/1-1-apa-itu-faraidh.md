@@ -124,7 +124,12 @@ penjelasan: Tanpa anak, bagian istri naik menjadi 1/4. Sisanya diambil kakak lak
 
 Sekarang baca kalimat ayatnya sendiri, lalu cocokkan dengan dua kotak di atas. Bagian kalimat mana yang menjadi keadaan pertama, dan mana yang kedua?
 
-> **An-Nisa’ 12 (potongan)** وَلَهُنَّ ٱلرُّبُعُ مِمَّا تَرَكْتُمْ إِن لَّمْ يَكُن لَّكُمْ وَلَدٌ ۚ فَإِن كَانَ لَكُمْ وَلَدٌ فَلَهُنَّ ٱلثُّمُنُ مِمَّا تَرَكْتُم. Artinya: “Para istri memperoleh seperempat harta yang kamu tinggalkan jika kamu tidak mempunyai anak. Jika kamu mempunyai anak, maka para istri memperoleh seperdelapan dari harta yang kamu tinggalkan.” (Terjemah Kemenag RI)
+```ayat
+sumber: An-Nisa’ 12 (potongan)
+arab: وَلَهُنَّ ٱلرُّبُعُ مِمَّا تَرَكْتُمْ إِن لَّمْ يَكُن لَّكُمْ وَلَدٌ ۚ فَإِن كَانَ لَكُمْ وَلَدٌ فَلَهُنَّ ٱلثُّمُنُ مِمَّا تَرَكْتُم
+arti: Para istri memperoleh seperempat harta yang kamu tinggalkan jika kamu tidak mempunyai anak. Jika kamu mempunyai anak, maka para istri memperoleh seperdelapan dari harta yang kamu tinggalkan.
+terjemah: Kemenag RI
+```
 
 Jadi angka 1/8 bukan milik istri di semua keadaan. Ada syarat yang perlu diperiksa dulu. Sekarang giliranmu bereksperimen:
 
@@ -148,7 +153,11 @@ Siapa yang punya bagian pasti? -> berikan bagian itu lebih dahulu kepada pemilik
 Masih ada sisa harta? -> berikan kepada laki-laki terdekat
 ```
 
-> **Hadits Ibnu ‘Abbas (al-Bukhari dan Muslim)** أَلْحِقُوا الْفَرَائِضَ بِأَهْلِهَا، فَمَا بَقِيَ فَهْوَ لأَوْلَى رَجُلٍ ذَكَرٍ. Artinya: “Berikanlah bagian-bagian pasti kepada pemiliknya. Apa yang tersisa, untuk laki-laki yang paling dekat.”
+```ayat
+sumber: Hadits Ibnu ‘Abbas (al-Bukhari dan Muslim)
+arab: أَلْحِقُوا الْفَرَائِضَ بِأَهْلِهَا، فَمَا بَقِيَ فَهْوَ لأَوْلَى رَجُلٍ ذَكَرٍ
+arti: Berikanlah bagian-bagian pasti kepada pemiliknya. Apa yang tersisa, untuk laki-laki yang paling dekat.
+```
 
 Inilah yang terjadi pada kasus pembuka. Istri menerima 1/8 lebih dahulu, lalu anak laki-laki mengambil sisa 7/8. Cara mewarisi dengan mengambil sisa disebut *ashabah*, yang dibahas dalam [[>4-1-tiga-jenis-ashabah]]. Saat membuka langkah lengkap contoh di Lab, perhatikan urutan ini.
 

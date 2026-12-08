@@ -129,6 +129,7 @@ const blok: z.ZodType<Blok> = z.lazy(() => z.discriminatedUnion('jenis', [
   }),
   z.object({ jenis: z.literal('dasar'), isi: teksPotongan, rujukan: z.array(z.string()) }),
   z.object({ jenis: z.literal('tebak'), tanya: teksPotongan, jawab: teksPotongan }),
+  z.object({ jenis: z.literal('ayat'), sumber: z.string(), arab: z.string(), arti: teksPotongan, terjemah: z.string().optional() }),
   z.object({ jenis: z.literal('lipat'), judul: z.string(), blok: z.array(blok) }),
   z.object({ jenis: z.literal('matriks'), kolom: z.array(z.string()), baris: z.array(z.object({ label: z.string(), sel: z.array(teksPotongan) })) }),
   z.object({ jenis: z.literal('soal'), soal: soalMateri, rujukan: z.array(z.string()) }),

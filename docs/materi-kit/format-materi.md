@@ -277,6 +277,23 @@ jawab: Tidak. Selama ayah masih ada, semua saudara gugur ([[#5d]]).
 ```
 ````
 
+### `ayat` (potongan ayat atau hadits di halaman)
+
+Teks Arab tampil besar di baris sendiri, artinya di bawahnya. Pakai potongan yang sedang dibahas saja, tepat di
+samping peraga atau penjelasan yang memakainya, lalu ajak pelajar mencocokkan. Teks Arab dan terjemah **diambil
+dari sumber terverifikasi** (mushaf Utsmani, terjemah Kemenag; hadits dari kitab aslinya), bukan ditulis dari ingatan.
+
+````markdown
+```ayat
+sumber: An-Nisa’ 12
+arab: وَلَهُنَّ ٱلرُّبُعُ مِمَّا تَرَكْتُمْ إِن لَّمْ يَكُن لَّكُمْ وَلَدٌ
+arti: Para istri memperoleh seperempat harta yang kamu tinggalkan jika kamu tidak mempunyai anak.
+terjemah: Kemenag RI
+```
+````
+
+`sumber`, `arab`, `arti` wajib; `terjemah` (nama penerjemah) boleh dihilangkan.
+
 ### `lipat` (isi yang dilipat)
 
 ````markdown
