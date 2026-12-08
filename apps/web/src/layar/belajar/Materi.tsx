@@ -93,7 +93,8 @@ export function Materi({ slug }: { slug: string }) {
           {pelajaran.singgung && pelajaran.singgung.length > 0 && (
             <p className="singgung">{t('belajar.terkait')} <Sebaris isi={pelajaran.singgung.map((slugLain): Potongan => ({ jenis: 'tautanPelajaran', slug: slugLain }))} /></p>
           )}
-          {pelajaran.blok.map((blok, urutan) => <BlokMateri key={urutan} blok={blok} contoh={{ slug, indeks: urutan }} nomor={nomorJudul.get(urutan)} soal={nomorSoal.get(urutan)} />)}
+          {/* key memuat slug: tanpa itu centangan simulasi dan jawaban tebak terbawa ke pelajaran berikutnya */}
+          {pelajaran.blok.map((blok, urutan) => <BlokMateri key={`${pelajaran.slug}-${urutan}`} blok={blok} contoh={{ slug, indeks: urutan }} nomor={nomorJudul.get(urutan)} soal={nomorSoal.get(urutan)} />)}
         </article>
         <nav ref={ujung} className="navigasi-materi" aria-label={t('belajar.navigasi_pelajaran')}>
           <TautanNavigasi tujuan={sebelumnya} label={`${panahMundur()} ${t('belajar.sebelumnya')}`} />
