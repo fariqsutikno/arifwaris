@@ -33,7 +33,8 @@ pewaris: L
 ahli waris: ISTRI, ANAK_LK
 harta: 120.000.000
 harapan: ISTRI 1, ANAK_LK 7; ashl 8
-keterangan: ISTRI mendapat bagian pasti, sedangkan ANAK_LK mengambil sisa setelah bagian istri.
+keterangan: ISTRI mendapat bagian pasti 1/8.
+keterangan: ANAK_LK mengambil sisa setelah bagian istri.
 ```
 
 Perhatikan kotak dan tabelnya. Istri dan anak tidak berdiri di tempat yang sama: istri menerima bagian yang sudah ditentukan, anak mengambil sisanya. Jadi yang perlu dipelajari bukan cara membagi angka, melainkan **dasar hak** masing-masing orang.
@@ -126,12 +127,12 @@ Jadi angka 1/8 bukan milik istri di semua keadaan. Ada syarat yang perlu diperik
 ```simulasi
 judul: Coba sendiri: siapa mendapat apa?
 pewaris: L
-pilihan: ISTRI, ANAK_LK, ANAK_PR, IBU, AYAH, SAUDARA_KANDUNG
+pilihan: ISTRI, ANAK_LK, IBU, AYAH, SAUDARA_KANDUNG
 awal: ISTRI, ANAK_LK
 tampil: bagian
 ```
 
-Coba tiga hal: hapus anak laki-laki, ganti dengan anak perempuan, lalu tambahkan ayah. Perhatikan bagian siapa yang berubah setiap kali. Kamu belum perlu hafal aturannya; cukup lihat bahwa susunan keluarga mengubah hasil.
+Coba tiga hal: hapus anak laki-laki, tambahkan ayah, lalu kembalikan anak laki-laki. Perhatikan bagian siapa yang berubah setiap kali. Kamu belum perlu hafal aturannya; cukup lihat bahwa susunan keluarga mengubah hasil.
 
 ### Bagian pasti dulu, baru sisa
 
