@@ -17,9 +17,23 @@ bekal: urutan hitung dan konversi nominal ([[>8-2-takharuj]])
 hasil: satu hasil lengkap dengan daftar penerima, saham, dan nominal
 ```
 
+```peta
+Satu kasus utuh | dari harta bersih sampai rupiah
+  Harta dan ahli waris | bersihkan hak atas tirkah -> #2
+  Hajb | siapa gugur -> #3
+  Bagian pasti | 1/8, 1/6, 2/3 -> #3
+  Ashl, aul, tashih | 24, 27, lalu 81 -> #4
+  Nominal | saham ÷ 81 × Rp135.000.000 -> #5
+```
+
 ## Satu daftar keluarga, beberapa keputusan
 
 Pak Hasan meninggalkan harta Rp150.000.000. Setelah biaya jenazah Rp5.000.000 dan utang Rp10.000.000 diselesaikan, harta bersihnya Rp135.000.000. Tidak ada wasiat. Ia meninggalkan istri, ayah, ibu, tiga anak perempuan, dan seorang saudara laki-laki kandung. Semua calon ahli waris yang disebut hidup saat ia wafat dan tidak terkena penghalang waris.
+
+```tebak
+tanya: Sebelum membaca hasilnya, tebak: dari tujuh orang ini, siapa yang menurutmu tidak mendapat apa-apa, dan apakah tiga anak perempuan pasti mendapat bagian yang sama?
+jawab: Saudara kandung tidak mendapat apa-apa karena ada ayah. Tiga anak perempuan mendapat bagian yang sama. Tabel berikut memperlihatkan angkanya.
+```
 
 ```kasus
 judul: Studi kasus
@@ -31,6 +45,15 @@ harapan: ISTRI 9, AYAH 12, IBU 12, ANAK_PR 48; ashl 81
 ```
 
 Daftar tersebut belum dapat langsung diubah menjadi rupiah. Saudara kandung harus diperiksa kedudukannya, jumlah bagian pasti ternyata melebihi harta, dan saham kelompok anak perempuan belum habis dibagi tiga. Ketiganya diputuskan pada tahap yang berbeda.
+
+```ingat
+judul: Cara mengingat: empat gerbang berurutan
+- Saring | siapa yang berhak dan siapa gugur
+- Bagi | bagian pasti dan sisa
+- Samakan | penyebut bersama, 'aul, tashih
+- Rupiahkan | saham menjadi uang
+penutup: Satu gerbang **selesai dulu** sebelum gerbang berikutnya dibuka.
+```
 
 ## Harta dan kelayakan ahli waris
 
@@ -71,6 +94,27 @@ Penyebut bersama untuk 1/8, 1/6, dan 2/3 ialah 24. Sahamnya: istri 3, ayah 4, ib
 
 Namun, 16 saham untuk tiga anak perempuan belum habis dibagi tiga. Diperlukan [[tashih]] dengan pengali 3. Penyebut akhir menjadi 81: istri 9, ayah 12, ibu 12, dan tiga anak perempuan 48 bersama, yakni masing-masing 16. Aul menyesuaikan kelebihan tuntutan bagian, sedangkan tashih memastikan saham setiap orang bulat; keduanya tidak boleh tertukar.
 
+```peraga
+judul: Lihat sendiri kotak yang meluap
+pengantar: Susunan tanpa saudara kandung (yang sudah gugur) memperlihatkan tuntutan bagian yang melebihi harta.
+pewaris: L
+tampil: aul
+keadaan: Tuntutan melebihi harta
+ahli waris: ISTRI, AYAH, IBU, 3 ANAK_PR
+penjelasan: Jumlah bagian 27 dari 24 kotak. Terapkan 'aul untuk melihat tiap bagian disesuaikan ke penyebut 27.
+```
+
+```soal
+kode: K-8.3-3
+tingkat: menengah
+tanya: Saham anak perempuan 16 dari 27 tidak habis dibagi tiga anak. Apa langkah yang tepat?
+- Bulatkan rupiah per anak saja | Belum tepat. Saham harus bulat lebih dahulu, baru nominal ([[#4]]).
+* Tashih: kalikan semua saham dan penyebut dengan 3 | Tepat. Perbandingan terjaga, saham per orang menjadi bulat.
+- Ulangi 'aul menjadi 30 | Belum tepat. 'Aul hanya menyesuaikan kelebihan bagian, bukan pembagian dalam kelompok ([[#4]]).
+pembahasan: Tashih menjadikan saham tiap orang bulat dengan pengali 3, sehingga penyebut akhir 81.
+rujukan: R10-2
+```
+
 ```cara-berpikir
 judul: Pemeriksaan hisab
 Apakah semua bagian memiliki penyebut bersama? -> gunakan ashl 24
@@ -99,6 +143,15 @@ Apakah uang yang diserahkan dan selisih cocok dengan harta bersih? -> Rp134.998.
 
 Buka tautan Lab pada tabel pembuka untuk mengikuti jejak yang sama. Cocokkan alasan saudara gugur, perubahan 24 menjadi 27, dan tashih menjadi 81 sebelum memperhatikan rupiahnya. Dengan begitu, kekeliruan dapat dicari pada tahap asalnya.
 
+```tebak
+tanya: Jelaskan ke temanmu: jika hasil akhir seseorang terasa janggal, mengapa lebih mudah mencari kesalahannya per tahap daripada menghitung ulang dari awal?
+jawab: Setiap tahap punya satu pertanyaan dan satu hasil serah-terima. Jejak per tahap (saudara gugur, 24 menjadi 27, 27 menjadi 81) memperlihatkan di mana angka mulai berbeda.
+```
+
+```video
+menyusul: Video 5 menit bernarasi: kasus Pak Hasan berjalan melewati empat gerbang (saring, bagi, samakan, rupiahkan) dengan papan saham yang berubah di tiap gerbang.
+```
+
 ## Cek pemahaman
 
 ```soal
@@ -120,6 +173,17 @@ tanya: Apa penyebut untuk konversi nominal setelah 24 mengalami aul menjadi 27 l
 - 24 | Belum tepat. Angka ini belum mengakomodasi aul ([[#4]]).
 - 27 | Belum tepat. Angka ini belum membagi saham anak per orang secara bulat ([[#4]]).
 pembahasan: Penyebut nominal harus sama dengan penyebut saham akhir setiap orang.
+rujukan: R11-1
+```
+
+```soal
+kode: K-8.3-4
+tingkat: sulit
+tanya: Temanmu berkata, "Pakai penyebut 27 saja untuk rupiah, karena 27 sudah hasil 'aul." Bagaimana kamu menilainya?
+- Benar, 27 sudah penyebut akhir | Belum tepat. Masih ada tashih sesudah 'aul ([[#4]]).
+* Keliru: setelah tashih penyebut akhirnya 81, dan saham tiap orang harus memakai angka itu | Tepat. Nominal memakai saham dan penyebut terakhir ([[#5]]).
+- Keliru: pakai 24 karena itu ashl | Belum tepat. Ashl sudah berubah oleh 'aul dan tashih ([[#4]]).
+pembahasan: Saham per anak 16 baru bermakna terhadap penyebut 81; penyebut 27 belum melalui tashih.
 rujukan: R11-1
 ```
 
