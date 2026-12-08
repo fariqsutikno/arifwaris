@@ -32,6 +32,11 @@ Siapa yang berhak mewarisi | tiga rukun, tiga syarat, sebab waris
 
 Pak Rahmat wafat dan meninggalkan seorang istri, ibunya, serta seorang anak laki-laki. Ketika keluarganya menyusun daftar orang yang akan menerima bagian, ada dua nama lain yang ikut disebut. Pertama, perempuan yang pernah menjadi istrinya dan telah ia *talak ba'in*, yaitu talak yang memutus ikatan pernikahan, beberapa tahun lalu. Kedua, anak tiri, yaitu anak istrinya dari pernikahan sebelumnya, yang sejak kecil tinggal di rumah Pak Rahmat.
 
+```tebak
+tanya: Tebak dulu: apakah bekas istri yang sudah ditalak ba'in dan anak tiri yang sejak kecil serumah ikut mendapat bagian? Siapa yang menurutmu lebih mungkin mendapat?
+jawab: Keduanya tidak mendapat. Perhatikan tabel di bawah: yang dihitung hanya istri, ibu, dan anak laki-laki. Alasannya berbeda untuk masing-masing, dan itulah isi pelajaran ini.
+```
+
 ```kasus
 judul: Daftar ahli waris yang akhirnya dihitung
 cerita: Setelah harta peninggalan Pak Rahmat dibereskan, harta bersih yang dibagi berasal dari rumah dan tabungannya. Dua nama yang semula ikut didaftarkan akhirnya tidak masuk perhitungan.
@@ -51,7 +56,12 @@ Jawabannya tidak terletak pada kedekatan perasaan, melainkan pada tiga hal yang 
 
 Perpindahan harta dari orang yang wafat kepada keluarganya baru bisa terjadi jika tiga unsur berikut ada seluruhnya. Rukun pertama adalah [[muwarrits]], yaitu pewaris atau orang yang wafat. Kedua, [[warits]], yaitu ahli waris yang masih hidup pada saat pewaris wafat dan memiliki sebab waris. Ketiga, *mauruts*, yaitu harta yang ditinggalkan, atau [[tirkah]].
 
-Ketiganya disebut rukun karena harus lengkap. Kalau orang yang wafat tidak meninggalkan harta, tidak ada yang dapat dibagi. Kalau tidak ada ahli waris yang hidup, harta itu tidak punya tujuan perpindahan. Sebaliknya, ahli waris dan harta tidak berarti tanpa adanya orang yang wafat. Karena itu, bila satu unsur saja tidak ada, warisan tidak berjalan, bukan sekadar berkurang.
+Ketiganya disebut rukun karena harus lengkap.
+
+```tebak
+tanya: Bayangkan tiga keadaan: (a) orang yang wafat tidak meninggalkan harta apa pun, (b) tidak ada ahli waris yang hidup, (c) seorang ayah masih hidup tetapi anak-anaknya sudah membagi hartanya. Pada keadaan mana warisan bisa berjalan?
+jawab: Tidak satu pun. Pada (a) tidak ada yang dapat dibagi, pada (b) harta tidak punya tujuan perpindahan, dan pada (c) belum ada orang yang wafat. Bila satu unsur saja tidak ada, warisan tidak berjalan, bukan sekadar berkurang.
+```
 
 | Rukun | Artinya | Yang perlu dipastikan |
 |---|---|---|
@@ -69,11 +79,29 @@ Rukun menjawab pertanyaan "apa saja yang harus ada", sedangkan syarat menjawab p
 
 Syarat pertama, kematian pewaris harus terbukti. Bukti itu dapat berbentuk tiga macam. Kematian *hakiki* adalah kematian yang disaksikan langsung, misalnya orang yang wafat di rumah sakit dan dimakamkan. Kematian *hukmi* terjadi ketika hakim memutuskan wafatnya orang yang lama hilang tanpa kabar. Kematian *taqdiri* muncul dari keadaan tertentu, misalnya janin yang gugur akibat tindak pidana terhadap ibunya.
 
+```ingat
+judul: Cara mengingat tiga bentuk kematian
+- Hakiki | disaksikan langsung
+- Hukmi | diputuskan hakim
+- Taqdiri | dianggap terjadi karena keadaan tertentu
+```
+
 Pembedaan ini berguna ketika harta mulai dibagi. Kematian hakiki hampir selalu jelas tanggalnya. Untuk dua bentuk lainnya, saat wafat ditentukan oleh putusan atau oleh keadaan yang menyebabkannya, dan saat itulah yang dipakai untuk menilai siapa saja yang masih hidup.
 
 ### Hidupnya ahli waris saat pewaris wafat
 
-Syarat kedua, hidupnya ahli waris pada saat pewaris wafat harus terbukti, meskipun hidupnya hanya sesaat. Seseorang yang wafat beberapa menit sebelum pewaris tidak mewarisi, sedangkan bayi yang lahir hidup lalu wafat sesudah pewaris tetap memenuhi syarat ini.
+Syarat kedua, hidupnya ahli waris pada saat pewaris wafat harus terbukti, meskipun hidupnya hanya sesaat.
+
+```soal
+kode: K-2.1-4
+tingkat: dasar
+tanya: Pak Ali wafat pukul 10.00. Anaknya, Budi, wafat di rumah sakit lain pukul 09.50 di hari yang sama. Cucu Pak Ali yang baru lahir pukul 09.00 wafat pukul 10.30. Siapa yang memenuhi syarat hidup saat Pak Ali wafat?
+- Budi saja, karena ia anak kandung | Belum tepat. Budi wafat sepuluh menit sebelum Pak Ali, jadi tidak hidup saat pewaris wafat.
+* Cucu saja, karena masih hidup pukul 10.00 meski hanya sebentar | Tepat. Hidup sesaat setelah pewaris wafat sudah memenuhi syarat ini.
+- Keduanya, karena wafat di hari yang sama | Belum tepat. Yang dilihat saat wafatnya, bukan harinya.
+pembahasan: Syarat ini memeriksa urutan waktu: ahli waris harus terbukti hidup saat pewaris wafat, walau hanya sesaat. Apakah cucu itu benar-benar mendapat bagian masih bergantung pada tahap berikutnya.
+rujukan: R02-1
+```
 
 Bentuk kehidupan yang diakui ada dua: hakiki dan taqdiri. Yang hakiki adalah kelahiran yang disaksikan, sedangkan yang taqdiri berlaku bagi janin, yang keadaannya belum dapat dipastikan sampai ia lahir ([[>13-2-haml-syarat]]).
 
@@ -91,17 +119,60 @@ Syarat ketiga menyebut tiga jenis hubungan. Ketiganya disebut sebab waris, yaitu
 
 Sebab yang paling banyak dipakai adalah *qarabah*, yaitu kekerabatan nasab. Hubungan ini tersusun ke tiga arah. Ke atas melalui orang tua dan kakek-nenek, ke bawah melalui anak dan cucu, serta ke samping melalui saudara, keponakan, paman, dan sepupu. Kerabat dari arah ke atas disebut *ushul*, dari arah ke bawah *furu'*, dan dari arah samping [[hawasyi]].
 
-Arah hubungan ini penting karena menentukan kedudukan seseorang dalam pembagian. Anak tiri Pak Rahmat pada [[#1|gambaran masalah di awal]] tidak termasuk salah satu dari tiga arah itu. Ia terhubung kepada almarhum hanya melalui ibunya, yaitu istri almarhum, sehingga tidak ada nasab di antara keduanya.
+| Arah | Nama | Contoh |
+|---|---|---|
+| Ke atas | *Ushul* | Ayah, ibu, kakek, nenek |
+| Ke bawah | *Furu'* | Anak, cucu |
+| Ke samping | *Hawasyi* | Saudara, keponakan, paman, sepupu |
+
+```tebak
+tanya: Coba letakkan anak tiri Pak Rahmat ke salah satu dari tiga arah di tabel itu. Bisa?
+jawab: Tidak bisa. Ia terhubung kepada almarhum hanya melalui ibunya, yaitu istri almarhum, sehingga tidak ada nasab di antara keduanya.
+```
+
+Arah hubungan ini penting karena menentukan kedudukan seseorang dalam pembagian. Anak tiri pada [[#1|gambaran masalah di awal]] tidak punya arah sama sekali, jadi pertanyaan kedua sudah terjawab.
 
 ### Pernikahan: akad yang masih berlaku
 
-Sebab kedua adalah pernikahan. Yang menghubungkan suami dan istri adalah akad nikah yang sah, meskipun keduanya belum pernah berkumpul sebagai suami istri.
+Sebab kedua adalah pernikahan. Dasarnya ayat yang sudah kamu kenal sejak [[>1-1-apa-itu-faraidh]]:
+
+```ayat
+sumber: An-Nisa’ 12 (potongan)
+arab: وَلَكُمْ نِصْفُ مَا تَرَكَ أَزْوَٰجُكُمْ إِن لَّمْ يَكُن لَّهُنَّ وَلَدٌ
+arti: Dan bagianmu (suami-suami) adalah seperdua dari harta yang ditinggalkan oleh istri-istrimu, jika mereka tidak mempunyai anak.
+terjemah: Kemenag RI
+```
+
+Yang menghubungkan suami dan istri adalah akad nikah yang sah, meskipun keduanya belum pernah berkumpul sebagai suami istri.
 
 Ikatan itu masih berlaku pada *talak raj'i*, yaitu talak yang membuka jalan rujuk, selama masa *iddah*, yaitu masa tunggu yang wajib dijalani istri. Karena itu, istri yang sedang menjalani *iddah raj'i* masih mewarisi. *Talak ba'in* justru mengakhiri ikatan itu. Akad yang *fasid* atau *batil*, yaitu akad yang tidak memenuhi syarat dan rukunnya, juga tidak menghubungkan waris.
 
+Ringkasnya, inilah keadaan yang perlu dibedakan:
+
+| Keadaan saat suami wafat | Masih mewarisi? |
+|---|---|
+| Akad sah, belum pernah berkumpul | Ya |
+| Sedang iddah dari talak raj'i | Ya |
+| Sudah ditalak ba'in | Tidak |
+| Akadnya fasid atau batil | Tidak |
+
 Ketentuan tentang *talak ba'in* inilah yang menjawab pertanyaan pertama pada [[#1|gambaran masalah]]. Perempuan yang pernah menjadi istri Pak Rahmat dahulu terhubung melalui akad yang sah, tetapi akad itu sudah berakhir dengan *talak ba'in* beberapa tahun sebelum Pak Rahmat wafat. Karena sebab warisnya tidak ada lagi saat itu, ia tidak masuk daftar ahli waris, meskipun hubungan baik keduanya masih terjaga.
 
+```lipat
+judul: Bagaimana kalau talak ba'in dijatuhkan saat sakit menjelang wafat?
 Ada satu keadaan yang perlu diperiksa tersendiri, yaitu *talak ba'in* yang dijatuhkan ketika suami sedang sakit menjelang wafat, dengan dugaan bahwa talak itu dipakai untuk menghalangi istri dari warisan. Menurut madzhab Syafi'i dalam pendapat yang dipakai, istri yang ditalak ba'in dalam keadaan seperti itu tidak mewarisi. Hal seperti itu perlu ditelusuri lebih lanjut, karena tuduhan menghalangi warisan harus dibuktikan ([[>2-2-penghalang-waris]]). Pada kasus Pak Rahmat, talak itu sudah terjadi beberapa tahun sebelum wafat, sehingga keadaan tersebut tidak berlaku.
+```
+
+```soal
+kode: K-2.1-5
+tingkat: menengah
+tanya: Pak Darto wafat. Istrinya, Bu Rini, sedang menjalani iddah karena ditalak raj'i sebulan sebelumnya. Apakah Bu Rini mewarisi?
+* Ya, ikatan pernikahan masih berlaku selama iddah talak raj'i | Tepat. Talak raj'i membuka jalan rujuk, sehingga ikatan masih ada selama iddah ([[#4b]]).
+- Tidak, karena sudah ditalak | Belum tepat. Yang memutus ikatan adalah talak ba'in, bukan talak raj'i yang masih dalam iddah.
+- Ya, tetapi hanya setengah bagian istri | Belum tepat. Selama ia mewarisi sebagai istri, bagiannya tidak dipotong karena talak raj'i.
+pembahasan: Istri dalam iddah talak raj'i masih terhubung melalui pernikahan, jadi masih mewarisi seperti istri biasa.
+rujukan: R02-12
+```
 
 ```dasar
 Suami dan istri saling mewarisi karena ikatan pernikahan, sebagaimana disebutkan dalam An-Nisa' 12.
@@ -110,7 +181,18 @@ rujukan: R02-12
 
 ### Wala': hubungan karena memerdekakan budak
 
-Sebab ketiga adalah [[wala]], yaitu kekerabatan hukmi yang timbul ketika seseorang memerdekakan budaknya. Orang yang memerdekakan, atau [[mutiq|mu'tiq]], menjadi ahli waris bagi orang yang dimerdekakan. Hubungan ini hanya berlaku satu arah: orang yang dimerdekakan tidak mewarisi orang yang memerdekakannya.
+Sebab ketiga adalah [[wala]], yaitu kekerabatan hukmi yang timbul ketika seseorang memerdekakan budaknya. Dasarnya sabda Nabi kepada 'Aisyah dalam kisah Barirah:
+
+```ayat
+sumber: Hadits 'Aisyah (al-Bukhari dan Muslim)
+arab: فَإِنَّمَا الْوَلاَءُ لِمَنْ أَعْتَقَ
+arti: Sesungguhnya wala' itu milik orang yang memerdekakan.
+```
+
+```tebak
+tanya: Perhatikan kata "milik orang yang memerdekakan". Kalau begitu, siapa mewarisi siapa: yang memerdekakan mewarisi yang dimerdekakan, sebaliknya, atau saling mewarisi?
+jawab: Hanya satu arah. Orang yang memerdekakan, atau [[mutiq|mu'tiq]], menjadi ahli waris bagi orang yang dimerdekakan. Orang yang dimerdekakan tidak mewarisi orang yang memerdekakannya.
+```
 
 Kedudukan mu'tiq bukan sebagai penerima bagian pasti, melainkan sebagai penerima sisa, dan ia mengambil sisa itu karena dirinya sendiri. Bila mu'tiq sudah wafat, wala' itu berpindah kepada [[ashabah|'ashabah]]-nya, yaitu kerabat laki-laki yang menerima sisa karena dirinya sendiri, bukan kepada kerabat yang menjadi ashabah karena laki-laki lain.
 
@@ -125,7 +207,12 @@ rujukan: R02-10, R02-11
 
 Menurut madzhab Syafi'i, sebab waris tidak berhenti pada tiga. Ada sebab keempat, yaitu *jihat al-Islam*: baitul mal mewarisi harta orang yang tidak meninggalkan ahli waris, sebagai ashabah kaum muslimin.
 
-Tiga sebab sebelumnya disepakati semua madzhab, sedangkan sebab keempat tidak demikian. Madzhab Maliki juga menyebut jihat al-Islam sebagai sebab yang bersifat umum, sedangkan madzhab Hanafi cukup dengan tiga sebab. Sebab ini muncul dalam pembahasan nanti, ketika kita membicarakan harta yang tidak menemukan penerima di antara kerabat ([[>12-1-dzawil-arham]]).
+```lipat
+judul: Bagaimana menurut madzhab lain?
+Tiga sebab sebelumnya disepakati semua madzhab, sedangkan sebab keempat tidak demikian. Madzhab Maliki juga menyebut jihat al-Islam sebagai sebab yang bersifat umum, sedangkan madzhab Hanafi cukup dengan tiga sebab.
+```
+
+Sebab ini muncul dalam pembahasan nanti, ketika kita membicarakan harta yang tidak menemukan penerima di antara kerabat ([[>12-1-dzawil-arham]]).
 
 ```dasar
 Madzhab Syafi'i menyebut empat sebab waris: qarabah, nikah, wala', dan jihat al-Islam. Raudhah ath-Thalibin menyebut susunan ini sebagai pendapat yang sahih dan masyhur.
@@ -147,6 +234,11 @@ Apakah ada keadaan pada dirinya yang menghalangi waris? -> periksa di tahap peng
 
 ## Kesalahan yang sering terjadi
 
+```tebak
+tanya: Sebelum membaca daftar di bawah, coba jelaskan ke temanmu dalam dua kalimat: mengapa anak tiri yang serumah tidak mewarisi, padahal istri yang belum pernah berkumpul justru mewarisi?
+jawab: Yang dihitung adalah sebab waris, bukan kedekatan. Istri terhubung oleh akad nikah yang sah; anak tiri tidak punya nasab, nikah, atau wala' dengan almarhum.
+```
+
 Kekeliruan berikut biasanya muncul ketika salah satu pertanyaan itu dilewati.
 
 - **Menganggap yang serumah pasti mewarisi.** Tinggal bersama atau memanggil seseorang dengan sebutan ayah tidak menciptakan sebab waris. Yang dihitung adalah nasab, pernikahan, atau wala'.
@@ -154,6 +246,10 @@ Kekeliruan berikut biasanya muncul ketika salah satu pertanyaan itu dilewati.
 - **Menyebut semua kematian sebagai "dianggap wafat".** Kematian yang disaksikan, yang diputuskan hakim, dan yang dianggap terjadi karena sebab tertentu adalah tiga hal berbeda ([[#3a]]).
 - **Tetap menghitung kerabat yang wafat lebih dahulu.** Ahli waris harus terbukti hidup saat pewaris wafat, meski hidupnya hanya sesaat ([[#3b]]).
 - **Membalik arah wala'.** Mu'tiq mewarisi orang yang dimerdekakan, tetapi tidak sebaliknya ([[#4c]]).
+
+```video
+menyusul: Video 3 menit bernarasi: keluarga Pak Rahmat menyusun daftar ahli waris; dua nama dicoret satu per satu dengan alasannya.
+```
 
 ## Cek pemahaman
 
