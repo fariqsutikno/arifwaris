@@ -19,6 +19,11 @@ hasil: hasil ringkas dengan batas cakupan harta yang jelas
 
 ## Angka 56 dapat ditulis sebagai 7
 
+
+```tebak
+tanya: Hasil M7: suami 24, saudari 24, nenek 8 dari 56. Menurutmu, dapatkah ditulis lebih sederhana tanpa mengubah hak siapa pun?
+jawab: Bisa, menjadi 3 : 3 : 1 dari 7. Semua angka dibagi 8.
+```
 Pada M7, hasil gabungan memberi suami 24, saudari 24, dan nenek 8 dari [[jamiah|jami'ah]] 56. Semua angka itu habis dibagi 8. Karena perbandingannya tetap, hasil dapat ditulis sebagai suami 3, saudari 3, dan nenek 1 dari 7.
 
 ```kasus-berkas
@@ -38,6 +43,17 @@ Peringkasan tersebut tidak menambah atau mengurangi warisan. Ia mengganti ukuran
 | Ikhtishar al-jawami | Pada pekerjaan gabungan keadaan 2 dan 3 | Penyatuan masalah melalui metode jami'ah |
 | Ikhtishar as-siham | Sesudah saham akhir didapat | Seluruh saham dan penyebut dibagi faktor bersama |
 
+
+```peta
+Ikhtishar | peringkasan tanpa mengubah hak -> #2
+  Tiga jenis | menurut tempat dipakainya -> #2
+    Ikhtishar al-masail -> #2
+    Ikhtishar al-jawami -> #2
+    Ikhtishar as-siham -> #2
+  Lebih dari dua mayit | ikuti urutan wafat -> #3
+  Batas harta | hanya harta mayit pertama -> #4
+```
+
 *Ikhtishar* berarti peringkasan. Pada bentuk terakhir, carilah [[fpb|FPB]] seluruh saham akhir. Bila lebih dari 1, semua saham dan penyebut boleh dibagi dengan FPB itu. FPB hanya dua penerima belum cukup bila ada penerima lain yang tidak habis dibagi faktor tersebut.
 
 ```dasar
@@ -45,9 +61,29 @@ Lahim menyebut tiga jenis *ikhtishar*. Peringkasan saham sesudah pekerjaan dilak
 rujukan: R12-2, R12-3
 ```
 
+
+```soal
+kode: K-11.5-3
+tingkat: menengah
+tanya: Saham akhir 6, 9, dan 3 dengan penyebut 18. Apa hasil ringkasnya?
+* 2, 3, dan 1 dari 6 | Tepat. Seluruh saham dan penyebut dibagi FPB 3.
+- 2, 3, dan 1 dari 18 | Belum tepat. Penyebut juga harus dibagi faktor yang sama ([[#2]]).
+- 6, 9, dan 3 dari 6 | Belum tepat. Saham tidak boleh dibiarkan, padahal penyebut sudah dibagi ([[#2]]).
+pembahasan: Peringkasan membagi semua saham dan penyebut dengan faktor yang sama.
+rujukan: R12-3
+```
 Pada M7, 24/56 sama dengan 3/7 dan 8/56 sama dengan 1/7. Jadi, pemeriksaan hasil ringkas dapat dilakukan dengan membandingkan pecahan tiap penerima sebelum dan sesudahnya, bukan hanya melihat jumlah saham.
 
 ## Lebih dari dua mayit
+
+
+```ingat
+judul: Cara mengingat: tiga penjaga hasil
+- Faktor | bagi semua saham dan penyebut dengan faktor sama (2)
+- Urutan | ikuti urutan wafat, satu kematian satu masalah (3)
+- Harta | hanya harta mayit pertama yang dihitung (4)
+penutup: Peringkasan hanya mengganti **ukuran satu saham**, bukan hak.
+```
 
 [[munasakhat]] dapat memuat mayit ketiga dan seterusnya. Setelah dua masalah digabung, hasil jami'ah menjadi masalah pertama yang baru. Tentukan siapa yang wafat berikutnya, berapa sahamnya pada hasil berjalan, lalu buat masalah ahli warisnya dan gabungkan kembali.
 
@@ -64,6 +100,13 @@ Apakah pecahan tiap penerima tetap sama? -> pastikan peringkasan hanya mengubah 
 
 ## Hanya harta mayit pertama
 
+
+```matriks
+kolom: Dihitung di tabel munasakhat | Di luar tabel
+Harta | Harta mayit pertama yang sampai kepada penerima akhir | Harta pribadi mayit kedua, dibagi sebagai kasus waris tersendiri
+Kewajiban mayit kedua | Tidak dipotong dalam hitungan penerusan saham ini | Penyelesaiannya dikembalikan kepada ahli warisnya
+```
+
 Angka akhir menunjukkan berapa harta **mayit pertama** yang sampai kepada penerima akhir. Harta pribadi mayit kedua bukan tambahan pada tabel munasakhat ini. Harta itu dibagi sebagai kasus waris tersendiri.
 
 Utang, wasiat, dan biaya jenazah mayit kedua juga tidak dipotong dalam hitungan penerusan saham ini. Penyelesaiannya dikembalikan kepada ahli warisnya. Karena itu, angka yang sampai melalui mayit kedua tidak boleh disebut sebagai hasil pembagian seluruh peninggalannya.
@@ -75,6 +118,16 @@ Ini batas cakupan penghitungan, bukan pernyataan bahwa kewajiban mayit kedua tid
 Menyamakan penyebut kecil dengan hak yang lebih kecil adalah keliru. Suami yang memperoleh 24 dari 56 tetap mempunyai hak sama ketika ditulis 3 dari 7. Sebaliknya, menambahkan harta pribadi setiap mayit ke tabel berjalan akan mengubah harta dasar dan membuat hasil tidak lagi menjelaskan pembagian harta pertama.
 
 Selesainya rangkaian munasakhat juga tidak berarti semua jenis kerabat sudah dibahas. Jika pada salah satu masalah yang tersisa adalah kerabat tanpa fardh dan bukan ashabah, lanjutkan ke [[>12-1-dzawil-arham]] untuk menentukan haknya sebelum masalah digabung.
+
+
+```tebak
+tanya: Jelaskan ke temanmu: apa yang diwakili angka akhir pada tabel munasakhat?
+jawab: Bagian dari harta mayit pertama yang sampai kepada penerima akhir. Harta pribadi mayit kedua dibagi terpisah.
+```
+
+```video
+menyusul: Video 4 menit bernarasi: tabel 24, 24, 8 dari 56 menyusut menjadi 3, 3, 1 dari 7 sambil menunjukkan pecahannya tetap sama.
+```
 
 ## Cek pemahaman
 
@@ -98,6 +151,17 @@ tanya: Apa yang diwakili nominal akhir pada munasakhat ini?
 - Hak setelah semua utang pribadi setiap mayit otomatis dipotong | Belum tepat. Urusan itu tidak dihitung dalam penerusan saham ini ([[#4]]).
 pembahasan: Batas harta perlu disebut agar hasil tidak dianggap pembagian seluruh peninggalan mayit kedua.
 rujukan: R12-1
+```
+
+```soal
+kode: K-11.5-4
+tingkat: sulit
+tanya: Temanmu berkata, "Suami yang dapat 24 dari 56 lebih besar haknya daripada 3 dari 7, jadi peringkasan memperkecil haknya." Bagaimana kamu menilainya?
+- Benar, 24 lebih besar dari 3 | Belum tepat. Angka saham dibandingkan tanpa penyebutnya ([[#1]]).
+* Keliru: 24/56 sama dengan 3/7, jadi haknya tetap | Tepat. Peringkasan hanya mengubah ukuran saham.
+- Keliru: peringkasan sah kalau hanya saham suami yang dibagi 8 | Belum tepat. Seluruh saham dan penyebut dibagi faktor sama ([[#2]]).
+pembahasan: Bandingkan pecahan, bukan angka saham saja.
+rujukan: R12-2
 ```
 
 ## Ringkasnya
