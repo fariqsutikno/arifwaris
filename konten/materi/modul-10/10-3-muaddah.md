@@ -21,6 +21,11 @@ hasil: bagian kakek dan saudara untuk hisab berikutnya
 
 Seorang laki-laki wafat meninggalkan kakek, seorang saudara laki-laki kandung, dan seorang saudara laki-laki sebapak. Jika saudara sebapak dikeluarkan sejak awal, kakek dan saudara kandung akan berbagi setengah-setengah. Namun, pada susunan ini saudara sebapak ikut dihitung terhadap kakek.
 
+```tebak
+tanya: Saudara sebapak ikut dihitung terhadap kakek. Menurutmu, apakah ia juga mendapat bagian? Dan berapa bagian kakek: 1/2 atau 1/3?
+jawab: Ia dihitung tetapi tidak mendapat bagian, dan kakek memperoleh 1/3. Lihat tabelnya.
+```
+
 ```kasus
 judul: Studi kasus
 cerita: Kakek mendapat sepertiga, saudara kandung dua pertiga, saudara sebapak tidak memperoleh bagian.
@@ -30,7 +35,27 @@ harta: 120.000.000
 harapan: KAKEK 1, SAUDARA_KANDUNG 2; ashl 3
 ```
 
+```peraga
+judul: Coba bandingkan: dengan dan tanpa saudara sebapak
+pengantar: Perhatikan bagian kakek ketika saudara sebapak ikut hadir.
+pewaris: L
+tampil: kotak
+keadaan: Tanpa saudara sebapak
+ahli waris: KAKEK, SAUDARA_KANDUNG
+penjelasan: Kakek dan saudara kandung berbagi setengah-setengah.
+keadaan: Ada saudara sebapak
+ahli waris: KAKEK, SAUDARA_KANDUNG, SAUDARA_SEBAPAK
+penjelasan: Bagian kakek turun ke 1/3 karena saudara sebapak ikut dihitung. Saudara sebapak sendiri tidak mendapat apa pun, seluruh bagian saudara jatuh ke saudara kandung.
+```
+
 [[muaddah|Mu'addah]] menjelaskan dua pekerjaan yang harus dipisahkan: menghitung jumlah saudara untuk menentukan hak kakek, kemudian menetapkan penerima bagian saudara. Ikut dalam pekerjaan pertama tidak selalu berarti mendapat pada pekerjaan kedua.
+
+```ingat
+judul: Cara mengingat: dua pekerjaan
+- Hitung | siapa saja ikut dihitung terhadap kakek
+- Terima | siapa yang benar-benar menerima sisa
+penutup: Ikut **dihitung** tidak sama dengan ikut **menerima**.
+```
 
 ## Tetapkan kakek dengan menghitung kedua jenis saudara
 
@@ -38,9 +63,25 @@ Saudara kandung menghitungkan saudara sebapak bersama mereka terhadap kakek. Pad
 
 Sesudah hak kakek ditetapkan, saudara laki-laki kandung mengambil seluruh bagian saudara. Saudara sebapak tidak menerima apa pun. Jadi, bagian 2/3 sesudah kakek bukan dibagi kembali sama rata kepada kandung dan sebapak.
 
+```soal
+kode: K-10.3-3
+tingkat: menengah
+tanya: Kakek, dua saudara laki-laki kandung, dan satu saudara laki-laki sebapak. Siapa yang ikut dihitung terhadap kakek, dan siapa yang menerima bagian saudara?
+- Hanya dua kandung dihitung, sebapak dicoret sejak awal | Belum tepat. Sebapak ikut dihitung terhadap kakek ([[#2]]).
+* Ketiganya dihitung; bagian saudara diterima kandung saja | Tepat. Sebapak dihitung tetapi tidak menerima bagian.
+- Ketiganya dihitung dan menerima sama rata | Belum tepat. Setelah hak kakek ditetapkan, kandung didahulukan atas sebapak ([[#2]]).
+pembahasan: Pekerjaan pertama menghitung semua saudara untuk hak kakek; pekerjaan kedua memberi bagian saudara kepada kandung.
+rujukan: R08-4
+```
+
 ```dasar
 Dalam muaddah, saudara kandung menghitungkan saudara sebapak terhadap kakek. Setelah bagian kakek ditetapkan, saudara kandung didahulukan atas saudara sebapak.
 rujukan: R08-4
+```
+
+```lipat
+judul: Bagaimana dengan madzhab lain?
+Rincian mu'addah ini sejalan dengan Hanbali dan Maliki; keduanya memakai rincian yang sama dengan posisi Syafi'i. Madzhab Hanafi tidak memakainya, sebab kakek menghijab saudara. Pelajaran ini memakai posisi Syafi'i.
 ```
 
 ## Pengecualian satu saudari kandung
@@ -60,12 +101,30 @@ harapan: KAKEK 4, SAUDARI_KANDUNG 5, SAUDARA_SEBAPAK 1; ashl 10
 
 Kata “sampai” perlu diperhatikan. Saudari mengambil hingga batas setengah dari bagian saudara yang tersedia, bukan membuat hak baru yang selalu ditambahkan tanpa melihat sisa. Jangan menyamakan contoh ini dengan saudari yang sendirian tanpa kakek pada [[>3-3-anak-cucu-saudari]].
 
+```matriks
+kolom: Saudara kandung laki-laki | Satu saudari kandung
+Sebapak dihitung terhadap kakek | **Ya**, ikut dihitung | **Ya**, ikut dihitung
+Sebapak menerima bagian | **Tidak**, semua bagian saudara ke kandung | **Bisa**, jika masih ada sisa
+```
+
 ```dasar
 Raudhah ath-Thalibin mengecualikan satu saudari kandung: ia mengambil hingga setengah, dan jika masih ada sisa, sisa itu untuk saudara sebapak.
 rujukan: R08-4
 ```
 
 ## Urutan yang tidak boleh dibalik
+
+Coba sendiri: ubah susunan saudara lalu amati siapa yang mendapat bagian.
+
+```simulasi
+judul: Coba sendiri: siapa dihitung, siapa menerima?
+pewaris: L
+pilihan: KAKEK, SAUDARA_KANDUNG, SAUDARI_KANDUNG, SAUDARA_SEBAPAK, SAUDARI_SEBAPAK
+awal: KAKEK, SAUDARA_KANDUNG, SAUDARA_SEBAPAK
+tampil: bagian
+```
+
+Mulai dari susunan awal, lalu ganti saudara kandung dengan seorang saudari kandung, dan bandingkan nasib saudara sebapak.
 
 ```cara-berpikir
 judul: Dua tahap muaddah
@@ -77,6 +136,15 @@ Jika ada saudara laki-laki kandung, bagaimana sisa saudara? -> bagian saudara di
 ```
 
 Mencoret saudara sebapak terlalu cepat membuat hak kakek keliru. Sebaliknya, memberi saham kepadanya hanya karena ikut dihitung juga dapat keliru. Periksa dahulu tujuan setiap langkah: hak kakek, lalu penerima sisa.
+
+```tebak
+tanya: Jelaskan kepada temanmu dengan kata-katamu sendiri: mengapa saudara sebapak dihitung terhadap kakek padahal ia akhirnya tidak mendapat bagian?
+jawab: Karena menentukan hak kakek dan menentukan penerima bagian saudara adalah dua pekerjaan terpisah. Sebapak ikut dihitung di pekerjaan pertama, tetapi kandung didahulukan di pekerjaan kedua.
+```
+
+```video
+menyusul: Video 4 menit bernarasi: tiga kerabat (kakek, kandung, sebapak) berhitung bersama, lalu sebapak dipersilakan mundur ketika bagian dibagikan.
+```
 
 ## Cek pemahaman
 
@@ -99,6 +167,17 @@ tanya: Kakek, satu saudari kandung, dan satu saudara laki-laki sebapak. Apakah s
 - Ya, tanpa pengecualian | Belum tepat. Ada pengecualian satu saudari kandung ([[#3]]).
 - Tidak, ia selalu mendapat setengah | Belum tepat. Bagiannya bergantung pada sisa ([[#3]]).
 pembahasan: Satu saudari kandung mengambil hingga setengah; sisa bila ada diberikan kepada sebapak.
+rujukan: R08-4
+```
+
+```soal
+kode: K-10.3-4
+tingkat: sulit
+tanya: Temanmu berkata, "Saudara sebapak tidak mendapat bagian, jadi tidak perlu dihitung terhadap kakek." Bagaimana kamu menilainya?
+- Benar, yang tidak mendapat tidak ikut dihitung | Belum tepat. Mencoret sebapak terlalu cepat membuat hak kakek keliru ([[#2]]).
+* Keliru: sebapak tetap dihitung untuk menetapkan hak kakek, walaupun kemudian tidak menerima bagian saudara | Tepat. Dua pekerjaan itu terpisah.
+- Keliru: sebapak harus mendapat bagian sama dengan kandung | Belum tepat. Kandung didahulukan atas sebapak setelah hak kakek ditetapkan ([[#2]]).
+pembahasan: Tanpa menghitung sebapak, kakek akan mendapat 1/2, bukan 1/3. Perhitungan hak kakek dan penerimaan sisa harus dipisah.
 rujukan: R08-4
 ```
 
