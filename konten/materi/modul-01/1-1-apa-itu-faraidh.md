@@ -79,11 +79,11 @@ rujukan: R01-8
 
 Bagian para ahli waris mempunyai dasar dalam Al-Qur’an. Tiga ayat dalam Surah An-Nisa’ mencakup hampir seluruh bagian pasti. Masing-masing membahas susunan keluarga yang berbeda.
 
-| Ayat | Pokok yang dijelaskan |
-|---|---|
-| An-Nisa’ 11 | Anak dan orang tua |
-| An-Nisa’ 12 | Suami, istri, dan saudara seibu |
-| An-Nisa’ 176 | Saudara kandung atau sebapak dalam keadaan [[kalalah]], yakni pewaris tidak meninggalkan anak dan ayah |
+| Ayat | Lafaz pembuka | Pokok yang dijelaskan |
+|---|---|---|
+| An-Nisa’ 11 | يُوصِيكُمُ ٱللَّهُ فِىٓ أَوْلَـٰدِكُمْ | Anak dan orang tua |
+| An-Nisa’ 12 | وَلَكُمْ نِصْفُ مَا تَرَكَ أَزْوَٰجُكُمْ | Suami, istri, dan saudara seibu |
+| An-Nisa’ 176 | يَسْتَفْتُونَكَ قُلِ ٱللَّهُ يُفْتِيكُمْ فِى ٱلْكَلَـٰلَةِ | Saudara kandung atau sebapak dalam keadaan [[kalalah]], yakni pewaris tidak meninggalkan anak dan ayah |
 
 ```ingat
 judul: Cara mengingat tiga ayat
