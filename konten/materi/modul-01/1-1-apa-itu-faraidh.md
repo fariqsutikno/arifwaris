@@ -38,6 +38,10 @@ keterangan: ISTRI mendapat bagian pasti, sedangkan ANAK_LK mengambil sisa setela
 
 Perhatikan kotak dan tabelnya. Istri dan anak tidak berdiri di tempat yang sama: istri menerima bagian yang sudah ditentukan, anak mengambil sisanya. Jadi yang perlu dipelajari bukan cara membagi angka, melainkan **dasar hak** masing-masing orang.
 
+```video
+menyusul: Video 3 menit bernarasi: keluarga Pak Rahmat duduk bersama, usul "bagi dua", lalu kotak harta terbagi 1/8 untuk istri dan sisanya untuk anak.
+```
+
 Urutan lengkapnya akan dipetakan pada [[>1-3-peta-besar]]. Untuk sekarang, pegang satu gagasan: hitungan yang benar baru dimulai setelah kita tahu harta yang dibagi dan orang yang berhak menerimanya.
 
 ## Apa yang sebenarnya dipelajari dalam faraidh?
@@ -191,6 +195,17 @@ pembahasan: Pada contoh ini, istri mendapat 1/8 dan anak laki-laki mengambil sis
 rujukan: R01-2, R01-3
 ```
 
+```soal
+kode: K-1.1-5
+tingkat: sulit
+tanya: Budi menulis di catatannya: "Istri selalu mendapat 1/8." Bagaimana kamu menilai catatan itu?
+- Benar, karena An-Nisa’ 12 menyebut 1/8 untuk istri | Belum tepat. Ayat itu menyebut 1/8 ketika ada anak; tanpa anak bagiannya lain ([[#3]]).
+* Kurang lengkap: 1/8 berlaku ketika almarhum punya anak, tanpa anak istri mendapat 1/4 | Tepat. Peraga dua keluarga memperlihatkan perubahan ini.
+- Salah, istri selalu mendapat 1/4 | Belum tepat. 1/4 hanya berlaku ketika tidak ada anak.
+pembahasan: Bagian pasti melekat pada keadaan keluarga. Sebelum menulis angka, periksa dulu syaratnya.
+rujukan: R01-2
+```
+
 ## Ringkasnya
 
 Ilmu faraidh membantu menentukan siapa yang berhak menerima warisan dan menghitung bagiannya dari tirkah.
@@ -198,5 +213,10 @@ Ilmu faraidh membantu menentukan siapa yang berhak menerima warisan dan menghitu
 - Dasar utamanya An-Nisa 11, 12, dan 176 serta hadits: bagian pasti dulu, sisa untuk laki-laki terdekat.
 - Bagian seseorang bergantung pada susunan keluarga, jadi selalu periksa keadaannya sebelum menulis angka.
 - Hukum mempelajari faraidh adalah *fardhu kifayah*.
+
+```tebak
+tanya: Coba jelaskan ke adik atau temanmu dalam tiga kalimat: kenapa harta Pak Rahmat tidak dibagi dua sama besar? Ucapkan atau tulis dulu, baru buka contohnya.
+jawab: Contoh: "Istri punya bagian pasti dari Al-Qur'an, yaitu 1/8 karena ada anak. Bagian pasti diberikan dulu. Sisanya, 7/8, untuk anak laki-laki sebagai laki-laki terdekat."
+```
 
 Sebelum menentukan siapa yang mewarisi, kita perlu memastikan harta yang siap dibagi; hal itulah yang dibahas dalam [[>1-2-harta-dibereskan-dulu]].
