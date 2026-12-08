@@ -17,9 +17,22 @@ bekal: kaidah pada [[>7-1-empat-hubungan-bilangan]]
 hasil: saham bulat per individu yang siap diubah menjadi rupiah
 ```
 
+```peta
+Tashih | membuat saham setiap orang bulat
+  Kenali inkisar | saham kelompok tidak habis dibagi kepala -> #2
+  Pengali satu kelompok | kepala dibagi FPB -> #3
+  Beberapa kelompok | gabungkan simpanan dengan KPK -> #4
+  Periksa hasil | saham bulat, jumlah cocok -> #5
+```
+
 ## Gambaran masalah
 
 Seorang laki-laki wafat meninggalkan istri dan dua saudara kandung. Dari ashl 4, istri mendapat 1 saham dan para saudara 3 saham. Tiga saham tidak dapat dibagi menjadi bilangan bulat kepada dua orang. Hak mereka benar, tetapi satuan hitungnya perlu diperbesar.
+
+```tebak
+tanya: Hitung dulu: tiga saham harus dibagi rata kepada dua saudara, dan satu saham milik istri harus ikut dikalikan. Seluruh saham dikalikan berapa?
+jawab: Dikalikan 2. Istri 2 saham, dua saudara 6 saham (masing-masing 3), penyebut menjadi 8. Lihat tabelnya.
+```
 
 ```kasus
 cerita: Saham kelompok saudara ditashih agar masing-masing menerima 3.
@@ -36,6 +49,18 @@ harapan: ISTRI 2, SAUDARA_KANDUNG 6; ashl 8
 Pada kasus pembuka, kalikan ashl 4 dan semua saham dengan 2. Hasilnya penyebut 8, istri 2 saham, dan dua saudara bersama-sama 6 saham. Masing-masing saudara menerima 3 saham. Bagian istri 2/8 tetap sama dengan 1/4; masing-masing saudara 3/8.
 
 Tashih dilakukan setelah ashl, 'aul, atau radd diselesaikan. Ia bukan cara mengatasi jumlah bagian yang melebihi harta; persoalan tersebut sudah diselesaikan pada [[>6-2-aul]]. Tashih juga belum menjamin nominal rupiah tanpa pecahan, karena yang dibulatkan pada tahap ini adalah saham.
+
+```peraga
+judul: Bandingkan sebelum dan sesudah tashih
+pewaris: L
+tampil: kotak-tabel
+keadaan: Satu saudara
+ahli waris: ISTRI, SAUDARA_KANDUNG
+penjelasan: Saudara tunggal menerima 3 saham dari ashl 4. Tidak ada saham yang terbagi, jadi tidak perlu tashih.
+keadaan: Dua saudara
+ahli waris: ISTRI, 2 SAUDARA_KANDUNG
+penjelasan: Tiga saham tidak habis dibagi dua orang. Seluruh saham dikalikan 2 sehingga penyebut menjadi 8 dan tiap saudara menerima 3 saham.
+```
 
 ```dasar
 Tashih memperbesar masalah agar bagian tiap orang keluar sebagai bilangan bulat dengan pengali terkecil yang diperlukan.
@@ -58,6 +83,25 @@ Ibu bersama empat paman kandung mempunyai ashl 3: ibu 1 saham, paman 2 saham. Du
 
 Jangan memakai rumus tadakhul “ambil yang besar” pada perbandingan saham 2 dengan kepala 4 ini. Kita sedang mencari kebutuhan pengali satu kelompok, bukan menggabungkan dua bilangan bebas. Pengalinya 2, bukan 4. [[>7-1-empat-hubungan-bilangan]] dipakai pada penggabungan simpanan beberapa kelompok.
 
+```ingat
+judul: Cara mengingat: tiga langkah satu kelompok
+- Habis? | kalau habis dibagi, tidak ada pengali
+- Simpan | kepala dibagi FPB saham dan kepala
+- Gabung | KPK dari semua simpanan
+penutup: Yang dikalikan kemudian adalah **seluruh saham**, bukan satu kelompok saja.
+```
+
+```soal
+kode: K-7.2-3
+tingkat: menengah
+tanya: Hitung dulu: sebuah kelompok menerima 3 saham dan mempunyai 6 kepala. Berapa simpanannya?
+- 6 | Belum tepat. Itu seluruh kepala; kepala harus dibagi FPB ([[#3]]).
+- 1 | Belum tepat. Tiga saham belum habis dibagi enam orang ([[#3]]).
+* 2 | Tepat. FPB 3 dan 6 ialah 3, sehingga simpanannya 6 ÷ 3 = 2.
+pembahasan: Saham 3 dan kepala 6 mempunyai FPB 3; simpanan = 6 ÷ 3 = 2.
+rujukan: R10-2
+```
+
 ```dasar
 Untuk satu kelompok inkisar, pengali adalah jumlah kepala jika tabayun, atau wafq kepala jika mempunyai faktor bersama dengan saham.
 rujukan: R10-2
@@ -67,7 +111,10 @@ rujukan: R10-2
 
 Cari simpanan setiap kelompok dengan cara yang sama, kemudian gabungkan semua simpanan memakai empat hubungan bilangan. Hasil gabungan terkecil, yaitu [[kpk|KPK]], menjadi pengali seluruh masalah. Jangan mengalikan semua simpanan langsung jika sebagian sudah saling membagi atau memiliki faktor bersama.
 
-Contohnya dua nenek dan tiga saudara sebapak. Dari ashl 6, nenek bersama-sama menerima 1 saham dan saudara 5 saham. Kelompok nenek menyimpan 2; kelompok saudara menyimpan 3. Kedua simpanan tabayun, sehingga pengali 6. Tashih menjadi 36: nenek bersama-sama 6, masing-masing 3; saudara bersama-sama 30, masing-masing 10.
+```lipat
+judul: Contoh dua kelompok: dua nenek dan tiga saudara sebapak
+Dari ashl 6, nenek bersama-sama menerima 1 saham dan saudara 5 saham. Kelompok nenek menyimpan 2; kelompok saudara menyimpan 3. Kedua simpanan tabayun, sehingga pengali 6. Tashih menjadi 36: nenek bersama-sama 6, masing-masing 3; saudara bersama-sama 30, masing-masing 10.
+```
 
 Inkisar tidak mungkin melebihi empat kelompok dalam masalah faraidh ini. Batas itu tidak berarti kita harus selalu mencari empat kelompok; satu kelompok saja dapat memerlukan tashih, sementara beberapa kelompok lain sudah habis dibagi.
 
@@ -90,6 +137,15 @@ Hasil yang benar memenuhi tiga pemeriksaan: setiap saham individu bulat, jumlah 
 
 Kesalahan lain ialah mengubah hak satu kelompok saja ketika memperbesar penyebut. Jika penyebut dikali 2, seluruh saham harus dikali 2. Mengalikan saham saudara tetapi membiarkan saham istri tetap 1 akan mengubah hak istri dan membuat jumlah saham tidak sesuai.
 
+```tebak
+tanya: Jelaskan ke temanmu: kenapa setelah tashih, pecahan hak setiap orang tidak berubah?
+jawab: Karena penyebut dan semua saham dikalikan dengan bilangan yang sama. Bagian istri 1/4 menjadi 2/8, nilainya tetap.
+```
+
+```video
+menyusul: Video 4 menit bernarasi: saham tiga dibagi dua orang tidak bisa, lalu seluruh harta dipotong ulang sampai tiap orang memegang potongan utuh.
+```
+
 ## Cek pemahaman
 
 ```soal
@@ -111,6 +167,17 @@ tanya: Dua kelompok menyimpan pengali 3 dan 6. Berapa pengali bersama?
 - 18 | Belum tepat. 3 sudah membagi 6 sehingga perkalian langsung berlebihan ([[#2]]).
 - 3 | Belum tepat. 3 tidak memenuhi kebutuhan kelompok yang menyimpan 6 ([[#2]]).
 pembahasan: Simpanan 3 dan 6 tadakhul; ambil yang besar.
+rujukan: R10-1, R10-4
+```
+
+```soal
+kode: K-7.2-4
+tingkat: sulit
+tanya: Tono berkata, "Dua kelompok menyimpan 2 dan 3, jadi ambil yang besar saja, yaitu 3." Bagaimana menilai pendapat Tono?
+- Benar, karena 3 lebih besar | Belum tepat. Mengambil yang besar hanya berlaku bila yang kecil habis membagi yang besar ([[#4]]).
+* Salah, 2 dan 3 tabayun sehingga pengali bersama 6 | Tepat. Dengan pengali 3 saja, kelompok yang menyimpan 2 belum bulat.
+- Salah, karena harus dijumlahkan menjadi 5 | Belum tepat. Simpanan digabung dengan empat hubungan, bukan dijumlahkan ([[#4]]).
+pembahasan: 2 dan 3 tidak mempunyai faktor bersama (tabayun), jadi digabung dengan perkalian: 2 × 3 = 6.
 rujukan: R10-1, R10-4
 ```
 
