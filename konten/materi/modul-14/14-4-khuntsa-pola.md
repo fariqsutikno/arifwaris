@@ -17,9 +17,25 @@ bekal: urutan keputusan dan hasil pelajaran [[>14-3-khuntsa-jihah]]
 hasil: keputusan mengenai penerima, bagian yang pasti, dan hal yang perlu diselesaikan lebih dahulu
 ```
 
+```peta
+Pola warisan khuntsa
+  Empat pola hasil -> #2
+    Hanya sebagai laki-laki
+    Hanya sebagai perempuan
+    Kedua taqdir berbeda
+    Kedua taqdir sama
+  Contoh cucu bersama ayah dan dua anak perempuan -> #3
+  Beda antar-madzhab -> #4
+```
+
 ## Gambaran masalah
 
 Seorang pewaris meninggalkan ayah, dua anak perempuan, dan seorang cucu melalui anak laki-laki yang berstatus khuntsa musykil. Cucu itu memperoleh sisa jika laki-laki, tetapi dapat gugur jika perempuan.
+
+```tebak
+tanya: Bila dua taqdir (laki-laki dan perempuan) memberi bagian yang sama besar, dibayar penuh atau ditahan?
+jawab: Dibayar penuh, karena tidak ada keraguan dalam besar bagiannya. Penahanan hanya untuk bagian yang bisa berbeda.
+```
 
 ## Empat pola hasil yang perlu dikenali
 
@@ -35,6 +51,12 @@ Pola terakhir dibayar penuh karena tidak ada keraguan dalam besar bagian. Pada t
 ```dasar
 Ketentuan bagian ini mengikuti posisi Syafi’i dan rincian kaidah pada sumber pembahasan ini.
 rujukan: R13-9
+```
+
+```matriks
+kolom: Kedua taqdir sama | Kedua taqdir berbeda
+Dibayar sekarang | Bagian penuh, tanpa keraguan | Bagian terkecil, untuk khuntsa dan setiap ahli waris lain
+Sisanya | Tidak ada yang ditahan | Ditahan sampai jelas atau berdamai
 ```
 
 ## Periksa contoh cucu bersama ayah dan dua anak perempuan
@@ -54,6 +76,17 @@ Ketentuan bagian ini mengikuti posisi Syafi’i dan rincian kaidah pada sumber p
 rujukan: R13-9
 ```
 
+```soal
+kode: K-14.4-3
+tingkat: menengah
+tanya: Pada contoh cucu khuntsa, berapa bagian ayah bila cucu itu ternyata perempuan?
+- 1/6 | Belum tepat. Itu bagian ayah pada taqdir laki-laki ([[#3]]).
+* 2/6 | Tepat. Cucu perempuan gugur oleh dua anak perempuan, sehingga ayah mendapat 1/6 ditambah sisa.
+- 4/6 | Belum tepat. Itu bagian dua anak perempuan ([[#3]]).
+pembahasan: Pada taqdir perempuan cucu gugur; ayah mengambil 1/6 dan sisa 1/6, jumlahnya 2/6.
+rujukan: R13-9
+```
+
 ## Jangan mencampur cara antar-madzhab
 
 Menurut Syafi’i, bagian yang diragukan ditahan sampai jelas atau pihak yang berhak berdamai. Hanbali membedakan yang masih diharapkan jelas dengan yang tidak: pada keadaan kedua digunakan separuh bagian laki-laki ditambah separuh bagian perempuan. Maliki memakai rata-rata, sedangkan Hanafi mengambil taqdir paling merugikan khuntsa.
@@ -63,6 +96,33 @@ Perbedaan ini mengubah pembayaran awal. Memilih angka rata-rata dari dua kolom c
 ```dasar
 Ketentuan bagian ini mengikuti posisi Syafi’i dan rincian kaidah pada sumber pembahasan ini.
 rujukan: R13-9
+```
+
+```lipat
+judul: Cara empat madzhab menyelesaikan khuntsa
+| Madzhab | Cara |
+|---|---|
+| Syafi’i | Bagian terkecil untuk khuntsa dan setiap ahli waris, sisanya ditahan sampai jelas atau berdamai |
+| Hanbali | Bila tidak diharapkan jelas: separuh bagian laki-laki ditambah separuh bagian perempuan |
+| Maliki | Rata-rata |
+| Hanafi | Taqdir yang paling merugikan khuntsa |
+```
+
+```tebak
+tanya: Jelaskan ke temanmu: mengapa mengambil rata-rata dua kolom pada contoh cucu bukan cara Syafi’i, walaupun harta tetap habis?
+jawab: Karena Syafi’i membayar bagian terkecil dan menahan sisa, bukan rata-rata. Pembayaran awalnya berbeda walau jumlah seluruh harta tetap sama.
+```
+
+```cara-berpikir
+judul: Urutan menentukan pola khuntsa
+Hitung taqdir laki-laki dan taqdir perempuan lewat alur biasa -> bandingkan hak setiap orang, bukan hanya khuntsa
+Bagiannya sama di kedua taqdir? -> bayar penuh
+Berbeda, termasuk salah satunya tidak mendapat? -> bayar bagian terkecil kepada tiap orang
+Berapa ditahan? -> penyebut dikurangi yang dibayar, sampai jenis kelamin ditetapkan atau ada perdamaian
+```
+
+```video
+menyusul: Video 5 menit bernarasi: contoh cucu khuntsa dengan dua kolom taqdir berdampingan dan kotak satu saham yang ditahan, lalu kotak itu pindah ke cucu atau ayah menurut hasil penetapan.
 ```
 
 ## Perhatikan keputusan di Lab
@@ -96,6 +156,17 @@ tanya: Pada contoh, satu saham ditahan untuk siapa?
 - Pasti untuk cucu | Belum tepat. Pada taqdir perempuan, cucu gugur. Lihat [[#2]].
 - Pasti untuk dua anak perempuan | Belum tepat. Bagian kedua anak perempuan sudah tetap 4/6. Lihat [[#3]].
 pembahasan: Menunggu hasil; bisa untuk cucu atau tambahan ayah. Keputusan mengikuti hubungan, keadaan, dan ketentuan yang telah dibedakan di atas.
+rujukan: R13-9
+```
+
+```soal
+kode: K-14.4-4
+tingkat: sulit
+tanya: Seseorang menghitung rata-rata dua kolom taqdir pada contoh cucu dan berkata, "Ini cara Syafi’i." Bagaimana kamu menilainya?
+- Benar, karena jumlah seluruh harta tetap habis | Belum tepat. Habis atau tidaknya harta bukan ukuran madzhab ([[#4]]).
+* Keliru: rata-rata adalah cara Maliki; Syafi’i membayar bagian terkecil dan menahan sisanya | Tepat. Label madzhab harus menyertai angka.
+- Keliru: Syafi’i mengambil taqdir yang paling merugikan khuntsa | Belum tepat. Itu cara Hanafi ([[#4]]).
+pembahasan: Setiap madzhab membayar awal dengan cara berbeda; mencampur cara mengubah pembayaran awal.
 rujukan: R13-9
 ```
 
