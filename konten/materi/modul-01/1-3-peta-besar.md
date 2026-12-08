@@ -23,7 +23,12 @@ Pak Rahmat wafat meninggalkan seorang istri, seorang anak laki-laki, ibunya, dan
 
 Seluruh orang yang disebut dalam contoh ini masih hidup setelah Pak Rahmat wafat, beragama Islam seperti almarhum, dan tidak terkena penghalang waris. Pernikahannya sah dan masih berlangsung saat ia wafat. Tidak ada ahli waris lain.
 
-Kita sudah mengetahui jumlah harta dan anggota keluarganya. Apakah sekarang cukup membagi uang itu menjadi empat bagian sama besar? Perhatikan hasil berikut.
+Kita sudah mengetahui jumlah harta dan anggota keluarganya.
+
+```tebak
+tanya: Empat orang, Rp120.000.000. Apakah masing-masing mendapat Rp30.000.000? Kalau tidak, siapa yang menurutmu mendapat paling banyak, dan siapa yang mungkin tidak mendapat apa-apa?
+jawab: Tidak sama besar. Anak laki-laki mendapat paling banyak, dan kakak tidak mendapat apa-apa. Lihat tabelnya di bawah.
+```
 
 ```kasus
 judul: Satu keluarga, dari daftar ahli waris sampai rupiah
@@ -37,7 +42,24 @@ keterangan: ISTRI mendapat 1/8 karena ada anak
 keterangan: IBU mendapat 1/6 karena ada anak
 ```
 
-Ada empat orang dalam daftar keluarga, tetapi hanya tiga yang menerima warisan. Bagian ketiganya pun berbeda. Untuk memahami hasil ini, kita akan mengikuti kasus Pak Rahmat sejak pemeriksaan harta sampai ke rupiah. Belum perlu menguasai semua cara menghitungnya; yang perlu dikenali sekarang adalah pertanyaan pada setiap tahap.
+Ada empat orang dalam daftar keluarga, tetapi hanya tiga yang menerima warisan. Bagian ketiganya pun berbeda. Untuk memahami hasil ini, kita akan mengikuti kasus Pak Rahmat melewati sembilan tahap. Belum perlu menguasai cara menghitungnya; yang perlu dikenali sekarang adalah **pertanyaan pada setiap tahap**. Ketuk tahap mana pun di peta ini untuk melompat ke penjelasannya.
+
+```peta
+Sembilan tahap membagi warisan | dari harta sampai rupiah
+  Harta bersih | berapa yang siap dibagi? -> #2a
+  Siapa ahli waris | apa hubungannya dengan pewaris? -> #2b
+  Penghalang waris | adakah yang tidak dapat mewarisi? -> #2c
+  Hajb | siapa gugur atau berkurang? -> #3a
+  Bagian pasti dan sisa | bagaimana ia mewarisi? -> #3b
+  Penyebut bersama | berapa potongan yang dipakai? -> #4a
+  'Aul atau radd | perlu disesuaikan? -> #4b
+  Tashih | saham setiap orang bulat? -> #4c
+  Ke rupiah | berapa yang diterima? -> #4d
+```
+
+```video
+menyusul: Video 4 menit bernarasi: kasus Pak Rahmat berjalan melewati sembilan tahap, dengan kartu keluarga yang tersisih satu per satu dan kotak harta yang terbagi.
+```
 
 ## Menyiapkan harta dan memeriksa ahli waris
 
@@ -79,7 +101,32 @@ Keempat orang dalam contoh sudah melewati pemeriksaan syarat dan penghalang. Sek
 
 Kakak Pak Rahmat tidak menerima warisan karena ada anak laki-laki. Keadaan ketika seorang ahli waris kehilangan seluruh atau sebagian bagiannya karena ada ahli waris lain disebut [[hajb]]. Jadi, sebab kakak tidak menerima bagian di sini adalah keberadaan anak laki-laki, bukan penghalang pada dirinya sendiri.
 
-Istri, ibu, dan anak laki-laki tetap menjadi penerima. Kehadiran anak juga membuat bagian istri dan ibu lebih kecil daripada bagian mereka dalam keadaan tertentu tanpa anak. Kita akan mengenali besar bagiannya pada tahap berikutnya. Penjelasan tentang gugur dan berkurangnya bagian ada pada [[>5-1-hajb]].
+Istri, ibu, dan anak laki-laki tetap menjadi penerima. Kehadiran anak juga membuat bagian istri dan ibu lebih kecil daripada bagian mereka dalam keadaan tertentu tanpa anak. Bandingkan dua keluarga ini; yang berbeda hanya satu orang:
+
+```peraga
+judul: Satu orang mengubah semuanya
+pengantar: Keluarga Pak Rahmat, dengan dan tanpa anak laki-laki.
+pewaris: L
+tampil: kotak
+keadaan: Ada anak laki-laki
+ahli waris: ISTRI, IBU, ANAK_LK, SAUDARA_KANDUNG
+penjelasan: Kakak gugur (tidak ada kotak untuknya). Istri dan ibu mendapat bagian yang kecil.
+keadaan: Tanpa anak laki-laki
+ahli waris: ISTRI, IBU, SAUDARA_KANDUNG
+penjelasan: Kakak kini mengambil sisa, dan kotak istri serta ibu membesar.
+```
+
+Sekarang coba sendiri. Centang dan hapus kerabat, lalu perhatikan siapa yang gugur dan apa alasannya:
+
+```simulasi
+judul: Coba sendiri: siapa yang gugur?
+pewaris: L
+pilihan: ISTRI, IBU, AYAH, ANAK_LK, ANAK_PR, SAUDARA_KANDUNG, PAMAN_KANDUNG
+awal: ISTRI, IBU, ANAK_LK, SAUDARA_KANDUNG
+tampil: status
+```
+
+Coba hapus anak laki-laki, lalu tambahkan ayah. Siapa yang kini menggugurkan kakak? Penjelasan lengkap tentang gugur dan berkurangnya bagian ada pada [[>5-1-hajb]].
 
 ```dasar
 Gugurnya saudara kandung karena ada anak laki-laki disepakati ulama. Hajb mencakup gugurnya seluruh bagian maupun berkurangnya bagian.
@@ -88,11 +135,25 @@ rujukan: R06-4, R06-1
 
 ### Bagian pasti dan sisa: bagaimana mereka mewarisi?
 
-Setelah mengetahui siapa yang menerima, kita menentukan cara mereka mewarisi. Bagian yang sudah ditentukan besarnya oleh syariat disebut [[fardh]], atau bagian pasti. Dalam kasus Pak Rahmat, istri mendapat 1/8 dan ibu mendapat 1/6 karena almarhum mempunyai anak.
+Setelah mengetahui siapa yang menerima, kita menentukan cara mereka mewarisi. Bagian yang sudah ditentukan besarnya oleh syariat disebut [[fardh]], atau bagian pasti. Dalam kasus Pak Rahmat, istri mendapat 1/8 karena almarhum mempunyai anak; kamu sudah melihat dalilnya di [[>1-1-apa-itu-faraidh]]. Bagaimana dengan ibu? Baca potongan ayat ini dan temukan sendiri bagiannya:
+
+```ayat
+sumber: An-Nisa’ 11 (potongan)
+arab: وَلِأَبَوَيْهِ لِكُلِّ وَٰحِدٍ مِّنْهُمَا ٱلسُّدُسُ مِمَّا تَرَكَ إِن كَانَ لَهُۥ وَلَدٌ
+arti: Dan untuk kedua ibu-bapak, bagian masing-masing seperenam dari harta yang ditinggalkan, jika dia (yang meninggal) mempunyai anak.
+terjemah: Kemenag RI
+```
+
+Pak Rahmat mempunyai anak, jadi ibu mendapat 1/6.
 
 Anak laki-laki mengambil sisa setelah bagian pasti diberikan. Cara mewarisi ini disebut [[ashabah]]: penerimanya tidak memiliki bagian tertentu. Ia mengambil seluruh harta bila sendirian, atau sisa setelah bagian pasti diberikan. Jika bagian pasti menghabiskan harta, penerima sisa tidak memperoleh apa-apa dari sisa tersebut. Pada kasus ini masih ada sisa, sehingga anak laki-laki menerimanya.
 
-Bagian pasti dipelajari dalam [[>3-1-enam-bagian-pasti]] dan bagian ibu dalam [[>3-2-orang-tua-kakek-nenek]]. Cara mengambil sisa dibahas pada [[>4-1-tiga-jenis-ashabah]]. Ada pula susunan yang memerlukan ketentuan khusus, seperti pasangan bersama ayah dan ibu dalam [[>9-1-umariyyatain]], penggabungan saudara dalam [[>9-2-musyarrakah]], serta kakek bersama saudara dalam [[>10-1-kakek-dan-saudara]]. Ketentuan khusus itu tidak diperlukan pada keluarga Pak Rahmat.
+Bagian pasti dipelajari dalam [[>3-1-enam-bagian-pasti]] dan bagian ibu dalam [[>3-2-orang-tua-kakek-nenek]]. Cara mengambil sisa dibahas pada [[>4-1-tiga-jenis-ashabah]].
+
+```lipat
+judul: Ada susunan yang punya ketentuan khusus
+Beberapa susunan keluarga memerlukan ketentuan khusus, seperti pasangan bersama ayah dan ibu dalam [[>9-1-umariyyatain]], penggabungan saudara dalam [[>9-2-musyarrakah]], serta kakek bersama saudara dalam [[>10-1-kakek-dan-saudara]]. Ketentuan khusus itu tidak diperlukan pada keluarga Pak Rahmat.
+```
 
 ```dasar
 Bagian istri ketika ada anak adalah 1/8, sedangkan ibu mendapat 1/6. Bagian pasti diberikan lebih dahulu, lalu sisa diberikan kepada penerima ashabah yang berhak.
@@ -105,7 +166,12 @@ Kita sudah mengetahui siapa yang menerima dan bagaimana mereka mewarisi. Empat t
 
 ### Penyebut bersama: berapa potongan yang dipakai?
 
-Bagian istri 1/8 dan bagian ibu 1/6 perlu ditulis dengan penyebut yang sama. Penyebut bersama terkecil ini disebut [[ashlul-masalah|ashlul mas'alah]]. Pada kasus Pak Rahmat, penyebutnya 24: istri mendapat 3 dari 24 dan ibu mendapat 4 dari 24.
+Bagian istri 1/8 dan bagian ibu 1/6 perlu ditulis dengan penyebut yang sama. Penyebut bersama terkecil ini disebut [[ashlul-masalah|ashlul mas'alah]].
+
+```tebak
+tanya: Ingat pelajaran pecahan di sekolah: berapa penyebut bersama terkecil dari 1/8 dan 1/6? Lalu, 1/8 dan 1/6 menjadi berapa per sekian?
+jawab: 24. Istri 1/8 = 3/24, ibu 1/6 = 4/24.
+```
 
 Jumlah potongan yang diterima disebut [[saham]]. Setelah 3 saham untuk istri dan 4 saham untuk ibu, anak laki-laki mengambil sisa 17 saham. Kita kini mempunyai susunan **3, 4, dan 17 dari 24**, bukan tiga angka rupiah. Cara menentukan penyebut dibahas dalam [[>6-1-ashlul-masalah]].
 
@@ -115,7 +181,22 @@ Sesudah saham ditulis, kita memeriksa apakah jumlah bagian pasti melebihi harta.
 
 Sebaliknya, ada kasus yang masih menyisakan harta tanpa ashabah yang mengambilnya. Sisa itu dikembalikan kepada pemilik bagian pasti sesuai kadar bagian mereka. Pengembalian ini disebut [[radd]].
 
+```lipat
+judul: Pendapat yang dipakai aplikasi untuk radd
 Aplikasi memakai pendapat Syafi'i yang membolehkan radd saat *baitul mal*, yaitu lembaga pengelola harta kaum muslimin, tidak berjalan sesuai syariat. Menurut pendapat ini, pemilik bagian pasti menerima radd, kecuali suami atau istri.
+```
+
+Bagaimana rupa 'aul? Lihat sekilas satu keluarga lain, bukan keluarga Pak Rahmat. Cukup perhatikan kotaknya meluap, lalu ketuk tombolnya:
+
+```peraga
+judul: Sekilas 'aul: bagian pasti melebihi harta
+pengantar: Seorang perempuan wafat meninggalkan suami dan dua saudari kandung.
+pewaris: P
+tampil: aul
+keadaan: Suami dan dua saudari kandung
+ahli waris: SUAMI, 2 SAUDARI_KANDUNG
+penjelasan: Bagian pasti mereka melebihi satu harta utuh, jadi penyebutnya dinaikkan dan semua bagian mengecil secara sebanding. Rinciannya di [[>6-2-aul]].
+```
 
 Pada kasus Pak Rahmat, bagian pasti tidak melebihi harta dan sisanya diambil anak laki-laki. Karena itu, **tidak ada 'aul maupun radd**. Penyebut tetap 24. Kedua penyesuaian ini bukan langkah yang selalu mengubah angka; ada kasus yang cukup diperiksa lalu diteruskan. Pembahasannya ada dalam [[>6-2-aul]] dan [[>6-3-radd]].
 
@@ -132,7 +213,7 @@ Dalam keluarga Pak Rahmat, setiap kelompok hanya berisi satu orang. Istri meneri
 
 ### Ke rupiah: berapa yang diterima setiap orang?
 
-Setelah saham akhir diketahui, barulah kita memakai harta bersih Rp120.000.000 dari tahap pertama. Bagian uang setiap ahli waris mengikuti perbandingan sahamnya terhadap penyebut akhir. Dengan saham 3, 4, dan 17 dari 24, hasilnya sebagai berikut.
+Setelah saham akhir diketahui, barulah kita memakai harta bersih Rp120.000.000 dari tahap pertama. Bagian uang setiap ahli waris mengikuti perbandingan sahamnya terhadap penyebut akhir. Satu saham bernilai Rp120.000.000 ÷ 24 = Rp5.000.000. Dengan saham 3, 4, dan 17 dari 24, hasilnya sebagai berikut.
 
 | Penerima | Saham akhir | Rupiah |
 |---|---|---|
@@ -142,6 +223,17 @@ Setelah saham akhir diketahui, barulah kita memakai harta bersih Rp120.000.000 d
 | Jumlah | 24/24 | Rp120.000.000 |
 
 Kakak tidak muncul sebagai penerima karena sudah gugur pada tahap hajb. Jadi, hasil tabel pembuka berasal dari rangkaian keputusan, bukan dari membagi harta dengan jumlah orang dalam daftar keluarga. Mengubah saham menjadi rupiah akan dibahas dalam [[>8-1-ke-rupiah]].
+
+```soal
+kode: K-1.3-4
+tingkat: menengah
+tanya: Andaikan harta bersih Pak Rahmat ternyata Rp240.000.000, sedangkan keluarganya sama. Berapa yang diterima istri?
+- Rp15.000.000 | Belum tepat. Itu hasil untuk harta Rp120.000.000; harta kini dua kali lipat.
+* Rp30.000.000 | Tepat. Sahamnya tetap 3 dari 24, dan satu saham kini Rp10.000.000.
+- Rp60.000.000 | Belum tepat. Itu 1/4 harta, padahal istri mendapat 1/8 karena ada anak.
+pembahasan: Saham tidak berubah selama susunan keluarga sama. Yang berubah hanya nilai satu saham: harta bersih dibagi penyebut akhir.
+rujukan: R11-1
+```
 
 ```dasar
 Penyebut bersama menyatukan bagian-bagian pasti; tashih memastikan saham individu bulat. Nominal dihitung dari saham ahli waris dibagi penyebut akhir, lalu dikalikan harta bersih.
@@ -153,6 +245,11 @@ rujukan: R09-1, R10-2, R11-1
 Sekarang kita sudah melihat mengapa empat orang dalam daftar awal tidak menerima seperempat harta masing-masing. Gunakan tautan “Lihat langkah lengkapnya di Lab” di bawah tabel kasus pembuka untuk mengikuti kembali keputusannya. Lab Hitung memperlihatkan langkah pembagian sehingga kamu dapat mencocokkan alasan dengan hasilnya.
 
 Saat membukanya, perhatikan tiga hal: kakak gugur karena ada anak laki-laki, istri dan ibu menerima bagian pasti, lalu anak laki-laki mengambil sisa. Setelah itu, cocokkan saham akhir dan rupiahnya. Pelajaran [[>8-3-satu-kasus-utuh]] akan mengajak kita mengikuti seluruh alur lagi setelah cara hitung tiap tahap dipelajari.
+
+```tebak
+tanya: Uji ingatanmu tanpa menggulir ke atas: sebutkan sembilan tahap tadi secara berurutan. Ucapkan atau tulis, lalu buka jawabannya.
+jawab: Harta bersih, siapa ahli waris, penghalang waris, hajb, bagian pasti dan sisa, penyebut bersama, 'aul atau radd, tashih, ke rupiah. Bandingkan dengan daftar pertanyaan di bawah.
+```
 
 ```cara-berpikir
 judul: Sembilan pertanyaan untuk mengikuti satu kasus
@@ -202,6 +299,17 @@ tanya: Saham akhir keluarga Pak Rahmat sudah diketahui: istri 3, ibu 4, anak lak
 * Mengubah saham akhir menjadi rupiah dari harta bersih | Tepat. Keputusan bagian dan pemeriksaan saham sudah selesai.
 pembahasan: Nominal mengikuti saham akhir dan harta bersih, bukan jumlah orang dalam daftar keluarga.
 rujukan: R10-2, R11-1
+```
+
+```soal
+kode: K-1.3-5
+tingkat: sulit
+tanya: Temanmu berkata, "Di kasus Pak Rahmat tidak ada 'aul, radd, dan tashih. Jadi tiga tahap itu boleh dilewati saja kalau kelihatannya tidak perlu." Bagaimana kamu menilainya?
+- Setuju, karena hasilnya sama saja | Belum tepat. Hasilnya sama karena sudah diperiksa, bukan karena dilewati ([[#4b]]).
+* Kurang tepat: tiga tahap itu tetap diperiksa; hanya penyesuaiannya yang tidak diperlukan | Tepat. Tanpa memeriksa, kita tidak tahu apakah bagian pasti melebihi harta atau saham bisa dibagi bulat.
+- Setuju, tetapi hanya untuk 'aul | Belum tepat. Radd dan tashih juga harus diperiksa pada setiap kasus.
+pembahasan: Setiap tahap adalah pertanyaan yang wajib dijawab. Jawabannya boleh "tidak perlu disesuaikan", tetapi pertanyaannya tidak boleh dilompati.
+rujukan: R09-3, R10-2
 ```
 
 ## Ringkasnya
