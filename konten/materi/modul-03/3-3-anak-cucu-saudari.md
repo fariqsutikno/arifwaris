@@ -19,7 +19,12 @@ hasil: bagian anak perempuan dan cucu perempuan dalam bentuk pecahan, siap dijum
 
 ## Mengapa anak perempuan tidak selalu mendapat 1/2?
 
-Pada pelajaran sebelumnya, seorang anak perempuan mendapat 1/2 dari harta. Pada kasus berikut, anak perempuan itu justru tidak menerima 1/2 sama sekali, padahal ia satu-satunya anak perempuan almarhum.
+Pada pelajaran sebelumnya, seorang anak perempuan mendapat 1/2 dari harta. Sekarang Pak Hamdan wafat dan meninggalkan istri, seorang anak laki-laki, serta seorang anak perempuan.
+
+```tebak
+tanya: Anak perempuan Pak Hamdan satu-satunya anak perempuan. Apakah ia tetap mendapat 1/2?
+jawab: Tidak. Karena ada anak laki-laki, ia melepas 1/2 dan ikut mengambil sisa bersama saudaranya, dua banding satu. Lihat tabelnya.
+```
 
 ```kasus
 judul: Istri, anak laki-laki, dan anak perempuan
@@ -39,7 +44,16 @@ Anak perempuan dan cucu perempuan dari anak laki-laki sama-sama memiliki bagian 
 
 ## Anak perempuan: 1/2 bila tunggal, 2/3 bila berbilang
 
-Selama tidak ada anak laki-laki, anak perempuan mendapat bagian pasti. Besarnya bergantung pada jumlahnya, bukan pada harta.
+Selama tidak ada anak laki-laki, anak perempuan mendapat bagian pasti. Besarnya bergantung pada jumlahnya, bukan pada harta. Ketiga ketentuannya ada dalam satu kalimat ayat. Baca, lalu temukan: di mana 2:1, di mana 2/3, dan di mana 1/2?
+
+```ayat
+sumber: An-Nisa’ 11 (potongan)
+arab: يُوصِيكُمُ ٱللَّهُ فِىٓ أَوْلَـٰدِكُمْ ۖ لِلذَّكَرِ مِثْلُ حَظِّ ٱلْأُنثَيَيْنِ ۚ فَإِن كُنَّ نِسَآءً فَوْقَ ٱثْنَتَيْنِ فَلَهُنَّ ثُلُثَا مَا تَرَكَ ۖ وَإِن كَانَتْ وَٰحِدَةً فَلَهَا ٱلنِّصْفُ
+arti: Allah mensyariatkan (mewajibkan) kepadamu tentang (pembagian warisan untuk) anak-anakmu, (yaitu) bagian seorang anak laki-laki sama dengan bagian dua orang anak perempuan. Dan jika anak itu semuanya perempuan yang jumlahnya lebih dari dua, maka bagian mereka dua pertiga dari harta yang ditinggalkan. Jika dia (anak perempuan) itu seorang saja, maka dia memperoleh setengah.
+terjemah: Kemenag RI
+```
+
+Ayat menyebut "lebih dari dua"; bagian 2/3 untuk dua anak perempuan ditetapkan dengan ijma' ([[#2|lihat dasar di bawah]]).
 
 | Keadaan | Bagian |
 |---|---|
@@ -47,7 +61,23 @@ Selama tidak ada anak laki-laki, anak perempuan mendapat bagian pasti. Besarnya 
 | Dua atau lebih, tanpa anak laki-laki | 2/3, dibagi rata |
 | Ada anak laki-laki | Bagian sisa, dua banding satu ([[#3]]) |
 
-Angka 2/3 adalah jatah kelompok, seperti 1/8 untuk para istri dan 1/6 untuk para nenek. Dua anak perempuan berbagi 2/3, bukan masing-masing 2/3, sehingga tiap orang mendapat 1/3. Pelajaran [[>3-1-enam-bagian-pasti|enam bagian pasti]] sudah menyinggung pola ini; di sini pola itu muncul pada kasus yang sebenarnya.
+Angka 2/3 adalah jatah kelompok, seperti 1/8 untuk para istri dan 1/6 untuk para nenek. Dua anak perempuan berbagi 2/3, bukan masing-masing 2/3, sehingga tiap orang mendapat 1/3. Lihat tiga keadaan itu berdampingan, dengan ayah sebagai penerima sisa:
+
+```peraga
+judul: Satu anak perempuan, dua, lalu bersama saudara laki-laki
+pengantar: Perhatikan kotak anak perempuan di tiap keadaan.
+pewaris: L
+tampil: kotak-tabel
+keadaan: Seorang anak perempuan
+ahli waris: AYAH, ANAK_PR
+penjelasan: Anak perempuan mendapat **1/2**.
+keadaan: Dua anak perempuan
+ahli waris: AYAH, 2 ANAK_PR
+penjelasan: Keduanya berbagi **2/3**, jadi masing-masing 1/3.
+keadaan: Bersama anak laki-laki
+ahli waris: AYAH, ANAK_PR, ANAK_LK
+penjelasan: Anak perempuan melepas bagian pasti dan ikut **mengambil sisa**, separuh bagian saudaranya. Ayah turun ke 1/6 saja.
+```
 
 ```kasus
 judul: Dua anak perempuan dan ayah
@@ -95,6 +125,21 @@ Dua syarat pada baris pertama dan kedua bekerja seperti saringan. Selama masih a
 
 ### 1/6 penyempurna 2/3
 
+Bagian ini punya kisah. Abu Musa al-Asy'ari pernah ditanya tentang seorang anak perempuan, seorang cucu perempuan dari anak laki-laki, dan seorang saudari. Ia menjawab: "Untuk anak perempuan setengah, untuk saudari setengah."
+
+```tebak
+tanya: Menurutmu, jawaban Abu Musa itu benar? Cucu perempuan tidak mendapat apa-apa dalam jawabannya.
+jawab: Ibnu Mas'ud menolaknya dan memutuskan sebagaimana keputusan Nabi ﷺ: cucu perempuan mendapat 1/6. Baca riwayatnya di bawah.
+```
+
+```ayat
+sumber: Hadits Ibnu Mas'ud (al-Bukhari, Kitab al-Fara'idh)
+arab: أَقْضِي فِيهَا بِمَا قَضَى النَّبِيُّ صلى الله عليه وسلم لِلاِبْنَةِ النِّصْفُ، وَلاِبْنَةِ ابْنٍ السُّدُسُ تَكْمِلَةَ الثُّلُثَيْنِ، وَمَا بَقِيَ فَلِلأُخْتِ
+arti: Aku memutuskan dalam perkara ini dengan keputusan Nabi ﷺ: untuk anak perempuan setengah, untuk cucu perempuan dari anak laki-laki seperenam sebagai penyempurna dua pertiga, dan sisanya untuk saudari.
+```
+
+Ketika keputusan Ibnu Mas'ud disampaikan kepadanya, Abu Musa berkata, "Jangan bertanya kepadaku selama orang alim ini ada di tengah kalian."
+
 Bagian 1/6 itu bukan bagian yang berdiri sendiri. Ia melengkapi 1/2 milik anak perempuan agar keduanya berjumlah 2/3, sama dengan bagian dua anak perempuan, dan karena itu disebut [[takmilah-tsulutsain|takmilah tsulutsain]]. Angka ini juga jatah kelompok: seorang cucu perempuan mendapat 1/6, dan dua cucu perempuan atau lebih berbagi 1/6 yang sama, bukan masing-masing 1/6.
 
 ```kasus
@@ -137,6 +182,31 @@ Cucu perempuan gugur karena dua anak perempuan atau lebih, kecuali ada laki-laki
 rujukan: R04-13
 ```
 
+```ingat
+judul: Cara mengingat: tiga yang menggugurkan cucu perempuan
+- Anak laki-laki | menutup seluruh keturunan di bawahnya
+- Cucu laki-laki lebih tinggi | lebih dekat menghijab yang lebih jauh
+- Dua anak perempuan | 2/3 sudah habis, tak ada yang disempurnakan
+penutup: Penolongnya: **cucu laki-laki sederajat** menariknya ikut mengambil sisa.
+```
+
+Sekarang coba sendiri. Mulai dari ayah, satu anak perempuan, dan satu cucu perempuan:
+
+```simulasi
+judul: Coba sendiri: nasib cucu perempuan
+pewaris: L
+pilihan: AYAH, ANAK_LK, ANAK_PR, CUCU_LK, CUCU_PR
+awal: AYAH, ANAK_PR, CUCU_PR
+tampil: bagian
+```
+
+Coba tiga hal: tambahkan anak laki-laki (apa yang terjadi pada cucu perempuan?); hapus anak laki-laki lalu tambahkan cucu laki-laki; terakhir hapus cucu laki-laki dan anak perempuan sekaligus. Perhatikan cucu perempuan berganti dari 1/6, gugur, ikut sisa, sampai 1/2.
+
+```lipat
+judul: Qarib mubarak: kerabat yang membawa berkah
+Cucu laki-laki yang lebih rendah derajatnya hanya menjadikan cucu perempuan penerima sisa bila cucu perempuan itu belum mendapat bagian dari 2/3, misalnya ketika anak perempuannya dua. Karena tanpa dia cucu perempuan tidak mendapat apa pun, ia disebut *qarib mubarak*, kerabat yang membawa berkah.
+```
+
 Rincian siapa menggugurkan siapa, termasuk kedudukan cucu perempuan yang bertingkat-tingkat, disusun sebagai tabel pada [[>5-2-tabel-hajb]]. Pola yang sama juga berlaku bagi saudari kandung dan saudari sebapak, dengan syarat tambahan yang dibahas pada [[>3-4-saudara-saudari]].
 
 ## Anak perempuan tidak pernah gugur
@@ -165,6 +235,10 @@ Apakah ada cucu laki-laki lebih rendah dan cucu perempuan belum mendapat bagian 
 Urutan ini penting karena pertanyaan pertama menentukan cara mewarisi seluruh keturunan, sedangkan pertanyaan berikutnya memeriksa cucu perempuan terhadap kerabat yang lebih tinggi darinya. Menukarnya membuat cucu perempuan dihitung padahal seharusnya sudah gugur.
 
 ## Kesalahan yang sering terjadi
+
+```video
+menyusul: Video 4 menit bernarasi: kisah Abu Musa dan Ibnu Mas'ud, lalu kotak 2/3 yang diisi anak perempuan (1/2) dan cucu perempuan (1/6).
+```
 
 Beberapa kekeliruan berikut muncul ketika bagian keturunan ditentukan dari ingatan.
 
@@ -206,6 +280,17 @@ tanya: Seorang perempuan wafat dan meninggalkan dua anak perempuan serta seorang
 - Mendapat 1/2 | Belum tepat. Bagian 1/2 hanya berlaku bila tidak ada anak yang lebih tinggi ([[#4]]).
 * Gugur | Tepat. Dua anak perempuan sudah menghabiskan 2/3, sehingga tidak ada bagian yang dapat disempurnakan.
 pembahasan: Cucu perempuan gugur oleh dua anak perempuan atau lebih, kecuali ada cucu laki-laki yang menjadikannya penerima sisa.
+rujukan: R04-13
+```
+
+```soal
+kode: K-3.3-4
+tingkat: sulit
+tanya: Ahli waris: dua anak perempuan, seorang cucu perempuan, dan seorang cucu laki-laki sederajat (keduanya dari anak laki-laki). Temanmu berkata, "Cucu perempuan gugur karena dua anak perempuan sudah menghabiskan 2/3." Bagaimana kamu menilainya?
+- Benar, dua anak perempuan selalu menggugurkan cucu perempuan | Belum tepat. Ada pengecualiannya ([[#4b]]).
+* Keliru: cucu laki-laki sederajat menariknya ikut mengambil sisa, dua banding satu | Tepat. Cucu laki-laki sederajat adalah mu'ashshib-nya.
+- Keliru: cucu perempuan mendapat 1/6 penyempurna | Belum tepat. 1/6 hanya bila anak perempuannya satu.
+pembahasan: Gugur karena kehabisan 2/3 ditolong oleh mu'ashshib. Bersama cucu laki-laki sederajat, cucu perempuan menjadi penerima sisa.
 rujukan: R04-13
 ```
 
