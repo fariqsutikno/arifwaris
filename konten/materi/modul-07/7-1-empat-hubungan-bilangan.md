@@ -17,9 +17,22 @@ bekal: kaidah pada [[>6-3-radd]]
 hasil: pemahaman hubungan bilangan untuk memilih pengali tashih
 ```
 
+```peta
+Nisab arba' | empat cara membandingkan dua bilangan
+  Tamatsul | kedua bilangan sama -> #3a
+  Tadakhul | yang kecil membagi habis yang besar -> #3b
+  Tawafuq | tidak saling membagi, FPB lebih dari 1 -> #3c
+  Tabayun | FPB sama dengan 1 -> #3d
+```
+
 ## Gambaran masalah
 
 Empat istri berbagi satu saham, sedangkan tiga saudara kandung berbagi tiga saham. Saham saudara sudah bulat per orang; saham para istri belum. Kita perlu memperbesar ukuran hitungan tanpa mengubah hak mereka.
+
+```tebak
+tanya: Hitung dulu: satu saham harus dibagi rata kepada empat istri, dan tiga saham sudah pas untuk tiga saudara. Seluruh saham dikalikan berapa agar semua bulat?
+jawab: Dikalikan 4. Satu saham istri menjadi 4, masing-masing satu. Saham saudara 3 menjadi 12, masing-masing 4. Lihat tabelnya.
+```
 
 ```kasus
 cerita: Empat istri berbagi 1/4; tiga saudara berbagi sisa.
@@ -69,6 +82,36 @@ Dua belas petak dapat dibagi menjadi tiga rangkaian empat atau dua rangkaian ena
 
 Tabel memperlihatkan bahwa dua hubungan berbeda dapat menghasilkan gabungan yang sama. Karena itu, hubungan tidak ditentukan dengan menebak hasil akhir, melainkan dengan memeriksa kedua bilangan asal.
 
+```ingat
+judul: Cara mengingat: empat hubungan
+- Sama | ambil salah satu
+- Masuk | ambil yang besar
+- Faktor | satu bilangan kali wafq
+- Asing | kalikan keduanya
+penutup: Kalau salah satu bilangan **1**, langsung tabayun, sebelum memeriksa yang lain.
+```
+
+```soal
+kode: K-7.1-3
+tingkat: menengah
+tanya: Hitung dulu: dua simpanan pengali adalah 6 dan 9. Berapa gabungan terkecilnya?
+- 54 | Belum tepat. 6 dan 9 sama-sama habis dibagi 3, jadi perkalian langsung berlebihan ([[#3c]]).
+- 9 | Belum tepat. 9 tidak habis dibagi 6 ([[#3b]]).
+* 18 | Tepat. FPB 6 dan 9 ialah 3 (tawafuq); 6 dikali wafq 3 menghasilkan 18.
+pembahasan: 9 dibagi FPB 3 menghasilkan wafq 3; 6 × 3 = 18.
+rujukan: R10-4
+```
+
+```lipat
+judul: Contoh tambahan untuk tiap hubungan
+| Bilangan | Hubungan | Gabungan |
+|---|---|---|
+| 5 dan 5 | Tamatsul | 5 |
+| 2 dan 8 | Tadakhul | 8 |
+| 6 dan 8 | Tawafuq (FPB 2) | 24 |
+| 5 dan 7 | Tabayun | 35 |
+```
+
 ```dasar
 Tamatsul mengambil salah satu bilangan; tadakhul mengambil yang besar; tawafuq memakai wafq; tabayun mengalikan keduanya.
 rujukan: R10-1, R10-4
@@ -79,6 +122,18 @@ rujukan: R10-1, R10-4
 Dalam kaidah hisab ini, setiap bilangan yang bertemu 1 disebut tabayun, termasuk 1 dengan 4. Pemeriksaan ini didahulukan sebelum tadakhul. Walaupun 1 secara aritmetika membagi semua bilangan, istilah yang dipakai di sini tetap tabayun; hasil gabungannya 1 × 4 = 4.
 
 Pada kasus pembuka, saham istri 1 dibandingkan empat kepala. Keduanya tabayun, sehingga diperlukan pengali 4 untuk menjadikan saham tiap istri bulat. Saudara tidak membutuhkan pengali karena tiga saham sudah habis dibagi tiga orang. Penyebut 4 berubah menjadi 16; kelompok istri menerima 4 saham, masing-masing satu.
+
+```peraga
+judul: Lihat apa yang berubah ketika istri menjadi empat
+pewaris: L
+tampil: kotak-tabel
+keadaan: Satu istri
+ahli waris: ISTRI, 3 SAUDARA_KANDUNG
+penjelasan: Satu istri menerima 1/4 utuh, jadi saham istri sudah bulat.
+keadaan: Empat istri
+ahli waris: 4 ISTRI, 3 SAUDARA_KANDUNG
+penjelasan: Satu saham dibagi empat orang tidak bulat. Penyebut diperbesar agar tiap istri memperoleh saham bulat, sedangkan hak kelompok istri tetap 1/4.
+```
 
 ```dasar
 Kaidah hisab mendahulukan ketentuan bahwa setiap bilangan bersama 1 adalah tabayun.
@@ -98,6 +153,15 @@ Jika FPB 1? -> tabayun, kalikan keduanya
 ```
 
 Kesalahan yang sering terjadi ialah selalu mengalikan, menyebut pasangan 1 dan 4 sebagai tadakhul, atau memakai rumus “ambil yang besar” ketika sedang mencari pengali satu kelompok. Periksa tujuan perbandingan lebih dahulu. Rincian yang terakhir akan langsung dipakai pada pelajaran tashih.
+
+```tebak
+tanya: Jelaskan ke temanmu: kenapa 4 dan 6 bergabung di 12, bukan 24, padahal 3 dan 4 bergabung di 12 dengan cara dikali?
+jawab: Karena 4 dan 6 sama-sama habis dibagi 2, sehingga setengah dari perkalian sudah cukup. Pada 3 dan 4 tidak ada faktor bersama, jadi perkalian penuh memang yang terkecil.
+```
+
+```video
+menyusul: Video 3 menit bernarasi: dua deretan petak digabung menjadi satu deretan terkecil pada empat contoh, satu untuk tiap hubungan.
+```
 
 ## Cek pemahaman
 
@@ -121,6 +185,17 @@ tanya: Bagaimana menyebut hubungan 1 dan 4 dalam kaidah ini?
 - Tamatsul | Belum tepat. Keduanya tidak sama ([[#2]]).
 pembahasan: Setiap bilangan bersama 1 disebut tabayun dalam kaidah hisab ini.
 rujukan: R10-5
+```
+
+```soal
+kode: K-7.1-4
+tingkat: sulit
+tanya: Dewi berkata, "Untuk 8 dan 12, ambil saja yang besar, jadi 12." Bagaimana menilai pendapat Dewi?
+- Benar, sebab 12 lebih besar dari 8 | Belum tepat. Mengambil yang besar hanya berlaku bila yang kecil habis membagi yang besar (tadakhul) ([[#3b]]).
+* Kurang tepat, karena 8 dan 12 tawafuq dengan FPB 4, sehingga gabungannya 24 | Tepat. 8 tidak membagi 12, FPB-nya 4, dan 8 × (12 ÷ 4) = 24.
+- Salah, jawabannya 96 karena keduanya dikalikan | Belum tepat. Perkalian langsung berlebihan bila ada faktor bersama ([[#3c]]).
+pembahasan: 12 tidak habis dibagi 8, jadi bukan tadakhul. FPB 4 membuat gabungannya 8 × 3 = 24, bukan 12 dan bukan 96.
+rujukan: R10-1, R10-4
 ```
 
 ## Ringkasnya
