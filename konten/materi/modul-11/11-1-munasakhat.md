@@ -21,6 +21,11 @@ hasil: urutan kematian dan daftar ahli waris setiap mayit untuk pembagian gabung
 
 Pak Hasan wafat meninggalkan empat anak laki-laki. Sebelum hartanya dibagi, seorang anak ikut wafat tanpa ahli waris selain tiga saudaranya. Apakah hak anak yang wafat itu hilang karena belum menerima uang?
 
+
+```tebak
+tanya: Anak yang wafat itu belum sempat menerima uang. Menurutmu, apakah haknya hilang, lalu hartanya dibagi seolah ia tidak pernah ada?
+jawab: Tidak hilang. Haknya diteruskan kepada ahli warisnya; lihat paragraf di bawah kasus ini.
+```
 ```kasus-berkas
 judul: Pembagian berantai
 cerita: Harta bersih mayit pertama Rp120.000.000. Empat anak semula mendapat sama; setelah satu anak wafat, tiga anak yang hidup masing-masing memperoleh sepertiga, yaitu Rp40.000.000.
@@ -37,6 +42,15 @@ rujukan: R12-1
 
 ## Ulangi alur untuk setiap orang yang wafat
 
+
+```peta
+Munasakhat | ahli waris wafat sebelum tirkah dibagi -> #1
+  Keadaan 1 | seluruh sisa ahli waris pertama, nisbah sama -> #3
+  Keadaan 2 | beberapa mayit berikutnya, kelompok terpisah -> #3
+  Keadaan 3 | selain dua pola itu, cara gabungan -> #3
+  Setiap kematian | alur pembagian diulang -> #2
+```
+
 Mayit kedua mempunyai susunan ahli waris sendiri. Orang yang menjadi istri mayit pertama bisa menjadi ibu mayit kedua, atau sama sekali tidak mempunyai hubungan waris dengannya. Karena itu, jangan menyalin kunci hubungan dari tabel pertama ke tabel kedua.
 
 Pada setiap kematian, periksa lagi siapa yang hidup ketika orang itu wafat, sebab waris, penghalang, [[hajb]], bagian pasti dan sisa, penyebut, penyesuaian, serta tashih. Alur yang sudah dipakai pada [[>8-3-satu-kasus-utuh]] dijalankan kembali. Bedanya, yang diteruskan pada rangkaian ini hanya bagian dari harta mayit pertama.
@@ -50,6 +64,15 @@ Jika seorang calon sudah wafat sebelum pewaris pertama, ia tidak menjadi ahli wa
 | Seluruh sisa ahli waris pertama, dengan nisbah bagian yang sama | 1 |
 | Ada lebih dari satu mayit berikutnya dan kelompok ahli waris masing-masing sepenuhnya terpisah | 2 |
 | Selain dua pola itu | 3 |
+
+
+```ingat
+judul: Cara mengingat: tiga pertanyaan
+- Seluruh | apakah penerimanya seluruh sisa ahli waris pertama (3)
+- Nisbah | apakah perbandingan bagian mereka tetap sama (4)
+- Terpisah | apakah kelompok tiap mayit sepenuhnya terpisah (3)
+penutup: Jawaban atas tiga pertanyaan ini menentukan **keadaan 1, 2, atau 3**.
+```
 
 Keadaan 2 mensyaratkan kelompok penerima yang benar-benar terpisah, bukan hanya nama mayitnya berbeda. Bila hanya ada satu mayit kedua dengan ahli waris yang seluruhnya baru, kasusnya tetap keadaan 3 sebagai gabungan dua masalah biasa.
 
@@ -71,6 +94,16 @@ Apakah kelompok ahli waris setiap mayit sepenuhnya terpisah dan mayit berikutnya
 ```
 
 Nisbah berarti perbandingan bagian antarorang yang tersisa. Kesamaan daftar nama belum cukup; perbandingannya juga harus sama agar keadaan 1 dapat diringkas. Metode gabungan dengan [[jamiah|jami'ah]] tetap dapat dipakai bila belum yakin bahwa peringkasan langsung memenuhi syarat.
+
+
+```tebak
+tanya: Jelaskan ke temanmu dengan kata sendiri: apa bedanya keadaan 1, keadaan 2, dan keadaan 3?
+jawab: Keadaan 1: penerimanya seluruh sisa ahli waris pertama dengan nisbah sama. Keadaan 2: lebih dari satu mayit berikutnya dengan kelompok terpisah. Keadaan 3: selain itu, dikerjakan sebagai gabungan masalah.
+```
+
+```video
+menyusul: Video 4 menit bernarasi: pohon keluarga bergerak mengikuti urutan kematian, lalu tiga pertanyaan menentukan keadaannya.
+```
 
 ## Cek pemahaman
 
@@ -94,6 +127,17 @@ tanya: Daftar ahli waris kedua sama dengan seluruh sisa ahli waris pertama, teta
 - Bukan munasakhat | Belum tepat. Ada ahli waris wafat sebelum pembagian ([[#1]]).
 pembahasan: Seluruh sisa dengan nisbah berbeda ialah sub-bentuk pertama keadaan 3.
 rujukan: R12-2
+```
+
+```soal
+kode: K-11.1-3
+tingkat: sulit
+tanya: Temanmu berkata, "Anak itu belum menerima uang, jadi haknya hilang dan harta dibagi tanpa dia." Bagaimana kamu menilainya?
+- Benar, hak baru ada setelah uang diterima | Belum tepat. Hak sudah ada dan diteruskan kepada ahli warisnya ([[#1]]).
+* Keliru: haknya tidak hilang, diteruskan kepada ahli warisnya | Tepat. Pada contoh sederhana, hasil akhirnya dapat diringkas menjadi pembagian kepada tiga anak yang hidup.
+- Keliru: namanya wajib selalu tampil di tabel akhir | Belum tepat. Pada keadaan tertentu namanya tidak perlu tampil karena nisbahnya sama ([[#1]]).
+pembahasan: Munasakhat justru berarti hak orang yang wafat berpindah kepada ahli warisnya.
+rujukan: R12-1
 ```
 
 ## Ringkasnya
