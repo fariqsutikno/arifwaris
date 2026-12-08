@@ -21,20 +21,59 @@ hasil: keputusan mengenai penerima, bagian yang pasti, dan hal yang perlu disele
 
 Seseorang ditemukan ketika masih anak-anak dan kerabatnya tidak diketahui. Orang yang merawatnya kemudian tidak otomatis memperoleh hak waris hanya karena menjadi penemunya.
 
+```tebak
+tanya: Pak Rudi menemukan bayi di depan masjid dan membesarkannya puluhan tahun. Ketika anak itu wafat tanpa keluarga, menurutmu apakah Pak Rudi menjadi ahli warisnya?
+jawab: Tidak. Merawat dan menanggung biaya bukan sebab waris. Sebab waris seperti nasab, perkawinan, dan wala'. Lihat bagian berikutnya.
+```
+
+```peta
+Anak temuan (laqith) | merawat bukan sebab waris
+  Statusnya | merdeka, muslim bila ditemukan di negeri muslim -> #2
+  Penemu | bukan pemilik, tanpa wala', bukan ahli waris -> #2
+  Pasangan dan anaknya | diperiksa lebih dahulu -> #3
+  Tanpa kerabat | harta ke baitul mal -> #3
+  Nasab ditetapkan kemudian | pengakuan yang memenuhi syarat -> #4
+```
+
 ## Bedakan merawat dengan sebab waris
 
 *Laqith* ialah anak temuan yang orang tuanya tidak diketahui dalam pembahasan ini. Ia dihukumi merdeka dan, jika ditemukan di negeri muslim, dihukumi muslim. Penemu tidak menjadi pemiliknya dan tidak memperoleh wala’ atas dirinya.
 
 Hubungan merawat tidak menggantikan sebab waris seperti nasab, perkawinan, dan wala’. Karena itu, ketika orang tersebut wafat, jangan memasukkan penemunya ke daftar ahli waris hanya dengan alasan telah membiayainya.
 
+```ingat
+judul: Cara mengingat: sebab waris dalam pelajaran ini
+- Nasab | hubungan keturunan
+- Perkawinan | suami atau istri
+- Wala' | hubungan karena memerdekakan
+penutup: **Merawat** dan **menemukan** tidak termasuk ketiganya.
+```
+
 ```dasar
 Ketentuan bagian ini mengikuti posisi Syafi’i dan rincian kaidah pada sumber pembahasan ini.
+rujukan: R13-14
+```
+
+```soal
+kode: K-15.3-3
+tingkat: menengah
+tanya: Penemu laqith telah membiayai hidupnya selama bertahun-tahun. Mengapa ia tetap tidak mewarisinya?
+- Karena penemu selalu nonmuslim | Belum tepat. Alasannya bukan agama penemu ([[#2]]).
+* Karena merawat dan membiayai bukan sebab waris; sebabnya seperti nasab, perkawinan, dan wala' | Tepat. Penemu juga tidak memperoleh wala'.
+- Karena laqith tidak punya harta | Belum tepat. Alasannya ialah tidak adanya sebab waris, bukan jumlah harta ([[#2]]).
+pembahasan: Warisan bergantung pada sebab yang sah, bukan pada jasa atau pengasuhan.
 rujukan: R13-14
 ```
 
 ## Periksa pasangan dan keturunannya
 
 Jika kerabat tidak diketahui dan ia tidak mempunyai pasangan atau keturunan, hartanya diarahkan ke baitul mal. Namun status sebagai anak temuan tidak menghalangi kemungkinan ia kelak menikah atau mempunyai anak. Pasangan dan keturunannya harus diperiksa lebih dahulu.
+
+```matriks
+kolom: Penemu | Pasangan dan keturunan laqith
+Mewarisi? | **Tidak**, penemuan bukan sebab waris | **Ya**, diperiksa lebih dahulu seperti ahli waris biasa
+Karena | Hanya merawat, tanpa nasab, perkawinan, atau wala' | Ada perkawinan atau nasab keturunan
+```
 
 Contoh hitung di bawah memperlihatkan seorang yang kelak mempunyai istri dan seorang anak laki-laki. Istri mendapat 1/8 dan anak menerima sisa. Tidak ada tambahan bagian untuk penemu karena status penemuannya.
 
@@ -49,9 +88,26 @@ Jika seseorang mengaku sebagai ayahnya dan pengakuan itu memungkinkan serta meme
 
 Jangan memindahkan ketentuan pengakuan ini begitu saja kepada anak zina. Sumber menyebut perbedaan keduanya. Jika fakta nasab masih belum jelas, selesaikan penetapannya lebih dahulu, lalu susun kembali ahli waris pada waktu wafat yang relevan.
 
+```cara-berpikir
+judul: Urutan memeriksa anak temuan yang wafat
+Apakah ia punya pasangan atau keturunan? -> bila ya, hitung seperti ahli waris biasa
+Apakah ada pengakuan nasab yang memungkinkan dan memenuhi ketentuan? -> bila ya, nasab ditetapkan dulu, lalu susun ulang ahli waris
+Apakah yang mengaku hanya penemunya yang merawat? -> bukan sebab waris; abaikan sebagai ahli waris
+Tidak ada satu pun dari semuanya? -> harta diarahkan ke baitul mal
+```
+
 ```dasar
 Ketentuan bagian ini mengikuti posisi Syafi’i dan rincian kaidah pada sumber pembahasan ini.
 rujukan: R13-14
+```
+
+```tebak
+tanya: Jelaskan kepada temanmu: apa bedanya "pengakuan nasab yang diterima" dengan "keinginan memberi bagian kepada orang yang merawat"?
+jawab: Pengakuan nasab yang memenuhi syarat mengubah fakta hubungan keluarga sehingga timbul saling mewarisi. Keinginan memberi bagian kepada perawat bukan sebab waris dan tidak mengubah daftar ahli waris.
+```
+
+```video
+menyusul: Video 3 menit bernarasi: seorang anak temuan tumbuh dewasa, lalu tiga pintu (nasab, perkawinan, wala') diperiksa satu per satu, sementara pintu "merawat" tidak terbuka.
 ```
 
 ## Contoh pada alur biasa
@@ -85,6 +141,17 @@ tanya: Jika laqith kelak mempunyai istri dan anak?
 - Seluruh harta tetap pasti ke baitul mal | Belum tepat. Pasangan dan keturunan tidak diabaikan. Lihat [[#2]].
 - Seluruh harta milik penemu | Belum tepat. Penemu tidak mempunyai hak waris karena penemuan. Lihat [[#3]].
 pembahasan: Periksa hak pasangan dan keturunannya. Keputusan mengikuti hubungan, keadaan, dan ketentuan yang telah dibedakan di atas.
+rujukan: R13-14
+```
+
+```soal
+kode: K-15.3-4
+tingkat: sulit
+tanya: Temanmu berkata, "Karena penemu laqith sudah seperti ayahnya, otomatis ia ayah yang bisa mewarisi, dan ketentuannya sama dengan anak zina." Bagaimana kamu menilainya?
+- Benar, merawat sama dengan nasab | Belum tepat. Merawat bukan sebab waris ([[#2]]).
+* Keliru: merawat bukan nasab; nasab baru ditetapkan jika ada pengakuan yang memenuhi syarat, dan ketentuannya tidak boleh dipindahkan begitu saja ke anak zina | Tepat. Sumber menyebut perbedaan antara keduanya.
+- Keliru: laqith tidak boleh punya ahli waris sama sekali | Belum tepat. Pasangan dan keturunannya diperiksa lebih dahulu ([[#3]]).
+pembahasan: Penetapan nasab bergantung pada pengakuan yang memenuhi ketentuan, bukan pada pengasuhan, dan berbeda dari anak zina.
 rujukan: R13-14
 ```
 
