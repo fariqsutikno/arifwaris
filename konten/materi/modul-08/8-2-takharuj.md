@@ -17,9 +17,23 @@ bekal: bagian normal dan nominal sebelum kesepakatan ([[>8-1-ke-rupiah]])
 hasil: susunan saham setelah kesepakatan serta harta yang masih dibagikan
 ```
 
+```peta
+Takharuj | keluar dari pembagian dengan imbalan -> #2
+  Dasar | kesepakatan (shulh), bukan akibat susunan keluarga -> #3
+  Sumber imbalan | menentukan ke mana saham pindah -> #4
+    Dari tirkah | saham keluar dihapus, sisa dibagi ulang -> #4
+    Dari harta pribadi | saham pindah ke pembayar, penyebut tetap -> #4
+  Syarat | kerelaan dan kecakapan -> #5
+```
+
 ## Rumah sebagai imbalan
 
 Seorang perempuan wafat meninggalkan suami, ibu, dan paman kandung. Suami mendapat 3, ibu 2, dan paman 1 dari penyebut 6. Mereka kemudian sepakat bahwa suami keluar dari pembagian dengan menerima rumah yang termasuk harta peninggalan.
+
+```tebak
+tanya: Suami sudah keluar dan membawa rumah. Menurutmu, bagaimana sisa harta dibagi antara ibu dan paman: tetap 2/6 dan 1/6, atau berubah?
+jawab: Berubah. Saham suami dihapus, sehingga penyebut sisa menjadi 2 + 1 = 3. Alasannya ada di bagian berikut.
+```
 
 ```kasus
 judul: Studi kasus
@@ -36,11 +50,16 @@ Pembagian semula tetap perlu diketahui. Tanpa itu, tidak jelas hak mana yang dil
 
 [[takharuj]] adalah kesepakatan agar seorang atau beberapa ahli waris keluar dari pembagian dengan menerima imbalan tertentu. Imbalan bisa berasal dari tirkah ataupun harta pribadi ahli waris lain. Ini merupakan *shulh*, yaitu perdamaian berdasarkan kerelaan, sehingga tidak boleh dianggap akibat otomatis dari susunan keluarga.
 
-Dasarnya antara lain atsar tentang Tumadhir, istri 'Abdurrahman bin 'Auf. Setelah 'Utsman menetapkan hak warisnya, para ahli waris berdamai dengannya atas bagiannya dengan imbalan. Riwayat yang dicatat menyebut 80.000, sementara riwayat lain menyebut angka berbeda. Pokok yang dipakai ialah adanya perdamaian atas hak waris, bukan menjadikan nominal riwayat itu sebagai tarif.
+Dasarnya antara lain atsar Tumadhir: ahli waris berdamai atas hak waris dengan imbalan. Pokok yang dipakai ialah adanya perdamaian atas hak waris, bukan nominal riwayat sebagai tarif. Rinciannya ada di kotak lipat berikut.
 
 ```dasar
 Raudhah ath-Thalibin membolehkan perdamaian dan saling memberikan hak di antara ahli waris. Atsar Tumadhir menjadi contoh kesepakatan dengan imbalan; penilaian sanad atsarnya belum diteliti.
 rujukan: R11-2, R11-3
+```
+
+```lipat
+judul: Atsar Tumadhir lebih dekat
+Tumadhir adalah istri 'Abdurrahman bin 'Auf. Setelah 'Utsman menetapkan hak warisnya, para ahli waris berdamai dengannya atas bagiannya dengan imbalan. Riwayat yang dicatat menyebut 80.000, sementara riwayat lain menyebut angka berbeda. Yang dipakai pelajaran ini hanyalah adanya perdamaian atas hak waris; penilaian sanad atsarnya belum diteliti.
 ```
 
 ## Tiga sumber pembayaran
@@ -54,6 +73,25 @@ Sumber imbalan menentukan tempat berpindahnya saham. Perbedaan ini harus dijelas
 | Harta pribadi beberapa ahli waris | Saham orang yang keluar dibagi kepada para pembayar sesuai kesepakatan atau porsi mereka | Penyebut tetap; catat porsi pemindahan hak |
 
 Pada contoh pembuka, suami dibayar dari tirkah, sehingga penyebut sisa saham menjadi 2 + 1 = 3. Jika justru ibu membayar suami dengan harta pribadinya, saham ibu menjadi 2 + 3 = 5 dari 6, sedangkan paman tetap 1 dari 6. Dua hasil itu berbeda karena sumber pembayarannya berbeda, meskipun orang yang keluar sama.
+
+```ingat
+judul: Cara mengingat: dari mana uangnya
+- Tirkah | semua ikut menanggung, sisa dibagi ulang
+- Satu orang | sahamnya naik, penyebut tetap
+- Beberapa orang | saham dibagi sesuai kesepakatan, penyebut tetap
+penutup: Tanya dulu **siapa yang membayar**; baru tentukan ke mana saham pindah.
+```
+
+```soal
+kode: K-8.2-3
+tingkat: menengah
+tanya: Ibu membayar suami dari harta pribadinya. Berapa saham ibu sekarang (dari penyebut 6)?
+- 2 dari 6 | Belum. Saham suami pindah kepada ibu sebagai pembayar ([[#4]]).
+* 5 dari 6 | Benar. 2 + 3 = 5, sedangkan paman tetap 1.
+- 2 dari 3 | Belum. Itu hasil bila imbalan dibayar dari tirkah ([[#4]]).
+pembahasan: Pembayaran dari harta pribadi memindahkan saham kepada pembayar; penyebut tetap 6.
+rujukan: R11-2
+```
 
 ```dasar
 Tiga bentuk takharuj dibedakan menurut asal imbalan dan penerima saham yang dilepas. Bagian normal menjadi dasar perhitungan ulang sesudah kesepakatan.
@@ -74,6 +112,15 @@ Apakah kerelaan dan kecakapan pihak terkait sudah jelas? -> bila belum, jangan m
 ```
 
 Jangan mencoret nama orang yang keluar lalu mengulangi hukum waris seolah ia tidak hidup ketika pewaris wafat. Takharuj memindahkan hak melalui kesepakatan sesudah pembagian normal diketahui; ia berbeda dari [[>5-1-hajb]], yang menentukan gugurnya hak karena ada ahli waris lain.
+
+```tebak
+tanya: Jelaskan ke temanmu: apa bedanya suami yang "keluar" lewat takharuj dengan saudara yang "gugur" lewat hajb?
+jawab: Hajb adalah akibat hukum dari susunan keluarga, tanpa kesepakatan. Takharuj adalah kesepakatan atas hak yang sudah ada, dengan imbalan, dan perlu kerelaan serta kecakapan pihak yang haknya berubah.
+```
+
+```video
+menyusul: Video 4 menit bernarasi: satu pembagian normal, lalu tiga jalur imbalan (tirkah, satu orang, beberapa orang) dengan saham yang bergeser di papan.
+```
 
 ## Cek pemahaman
 
@@ -96,6 +143,17 @@ tanya: Ibu membayar hak suami dari harta pribadinya. Apa yang terjadi pada penye
 - Menjadi 3 seperti pembayaran dari tirkah | Belum tepat. Sumber pembayaran berbeda ([[#3]]).
 - Selalu dihitung ulang tanpa suami menurut hajb | Belum tepat. Takharuj adalah kesepakatan atas hak, bukan hajb ([[#4]]).
 pembahasan: Pembayaran pribadi memindahkan saham kepada pembayar tanpa mengurangi tirkah.
+rujukan: R11-2
+```
+
+```soal
+kode: K-8.2-4
+tingkat: sulit
+tanya: Temanmu berkata, "Karena suami sudah keluar, hitung ulang saja seolah suami tidak pernah ada, hasilnya pasti sama." Bagaimana kamu menilainya?
+- Benar, hasilnya selalu sama | Belum tepat. Hasilnya bergantung pada sumber imbalan ([[#4]]).
+* Keliru: takharuj dihitung dari pembagian normal, lalu hak dipindahkan menurut sumber imbalan | Tepat. Ia kesepakatan atas hak yang sudah diketahui, bukan hajb ([[#5]]).
+- Keliru: takharuj sama dengan hajb | Belum tepat. Hajb terjadi tanpa kesepakatan ([[#5]]).
+pembahasan: Pembagian normal tetap menjadi dasar, lalu hak berpindah sesuai siapa yang membayar imbalan.
 rujukan: R11-2
 ```
 
