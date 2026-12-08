@@ -21,6 +21,13 @@ hasil: cara mewarisi setiap ahli waris, yang siap diisi besar bagiannya pada tah
 
 Pelajaran sebelumnya berhenti pada daftar nama. Daftar itu belum memberi tahu berapa bagian setiap orang, karena satu hal masih belum dibedakan: ada ahli waris yang bagiannya sudah pasti, ada yang mengambil sisa, dan ada yang bisa keduanya. Untuk melihat bedanya, perhatikan kasus berikut.
 
+Pak Salim wafat dan meninggalkan istri, seorang anak laki-laki, ayah, dan ibunya.
+
+```tebak
+tanya: Dari empat orang itu, siapa yang menurutmu menerima pecahan tertentu (misalnya 1/8 atau 1/6), dan siapa yang sekadar menerima sisa?
+jawab: Istri (1/8), ibu (1/6), dan ayah (1/6) menerima pecahan tertentu. Anak laki-laki tidak punya pecahan; ia mengambil sisanya. Cocokkan dengan tabel di bawah.
+```
+
 ```kasus
 judul: Istri, anak laki-laki, ayah, dan ibu
 cerita: Pak Salim wafat dan meninggalkan istri, seorang anak laki-laki, ayah, dan ibunya.
@@ -60,6 +67,17 @@ Perbedaan ketiga kelompok itu, ditambah keadaan tersendiri tadi, dapat dilihat p
 
 Keempat ahli waris perempuan itu menerima bagian pasti dalam satu keadaan dan sisa dalam keadaan lain, tetapi tidak keduanya sekaligus. Cara kerjanya dibahas pada [[>4-1-tiga-jenis-ashabah]].
 
+```soal
+kode: K-2.4-4
+tingkat: dasar
+tanya: Lihat tabel tadi. Siapa laki-laki yang **tidak pernah** mengambil sisa?
+- Paman kandung | Belum tepat. Paman kandung justru hanya menerima sisa.
+* Saudara laki-laki seibu | Tepat. Ia hanya menerima bagian pasti, walaupun laki-laki ([[#3]]).
+- Ayah | Belum tepat. Ayah bisa menerima bagian pasti, sisa, atau keduanya ([[#5]]).
+pembahasan: Di antara laki-laki, hanya suami dan saudara seibu yang tidak pernah mengambil sisa.
+rujukan: R03-6
+```
+
 ```dasar
 Pembagian ahli waris menurut cara mewarisinya disebutkan an-Nawawi dalam Raudhah ath-Thalibin.
 rujukan: R03-6
@@ -91,7 +109,30 @@ Cara sisa itu dibagi di antara beberapa penerima sekaligus, termasuk perbandinga
 
 ## Yang bisa keduanya
 
-Kelompok ketiga hanya berisi dua orang: ayah dan kakek. Keduanya dapat menerima bagian pasti saja, sisa saja, atau keduanya sekaligus dalam satu kasus.
+Kelompok ketiga hanya berisi dua orang: ayah dan kakek. Keduanya dapat menerima bagian pasti saja, sisa saja, atau keduanya sekaligus dalam satu kasus. Lihat ayah berpindah cara dalam tiga keluarga yang sangat sederhana:
+
+```peraga
+judul: Satu ayah, tiga cara
+pengantar: Perhatikan kotak ayah. Yang berubah hanya siapa yang hadir bersamanya.
+pewaris: L
+tampil: kotak-tabel
+keadaan: Bersama anak laki-laki
+ahli waris: AYAH, ANAK_LK
+penjelasan: Ayah menerima **1/6 saja**. Sisanya habis diambil anak laki-laki.
+keadaan: Bersama anak perempuan
+ahli waris: AYAH, ANAK_PR
+penjelasan: Ayah menerima **1/6, lalu menambah dari sisa** setelah anak perempuan mengambil 1/2. Karena itu kotaknya tertulis 1/2: 1/6 bagian pasti ditambah 2/6 sisa.
+keadaan: Bersama istri saja
+ahli waris: AYAH, ISTRI
+penjelasan: Ayah menerima **sisa saja** setelah istri mengambil 1/4.
+```
+
+```tebak
+tanya: Dari tiga keluarga tadi, coba rumuskan sendiri: kapan ayah hanya mendapat 1/6, kapan mendapat sisa saja, dan kapan keduanya?
+jawab: Bersama anak laki-laki: 1/6 saja. Bersama anak perempuan (tanpa anak laki-laki): 1/6 lalu menambah sisa. Tanpa anak sama sekali: sisa saja. Rinciannya ada di [[>3-2-orang-tua-kakek-nenek]].
+```
+
+Sekarang lihat ayah dalam keluarga yang lebih ramai:
 
 ```kasus
 judul: Ayah menerima bagian pasti dan sisa
@@ -114,6 +155,12 @@ Kakek mengikuti cara yang sama ketika tidak ada ayah. Rincian tiga keadaan ayah 
 Ketiga cara di atas dapat diringkas menjadi dua kaidah. Kaidah pertama menyangkut laki-laki: setiap ahli waris laki-laki dapat mewarisi secara ashabah, kecuali suami dan saudara seibu, yang hanya menerima bagian pasti.
 
 Kaidah kedua menyangkut perempuan: hanya *mu'tiqah* yang mewarisi secara ashabah karena dirinya sendiri. Perempuan lain tidak mengambil sisa untuk dirinya sendiri, dan cara mereka ikut mengambil sisa dibahas pada [[>4-1-tiga-jenis-ashabah]].
+
+```matriks
+kolom: Bisa mengambil sisa | Tidak pernah mengambil sisa
+Laki-laki | **Hampir semua**: anak, cucu, ayah, kakek, saudara kandung dan sebapak, keponakan, paman, sepupu, mu'tiq | **Suami, saudara seibu**
+Perempuan | **Mu'tiqah** karena dirinya sendiri; **anak perempuan, cucu perempuan, saudari kandung dan sebapak** bersama orang lain | **Istri, ibu, nenek, saudari seibu**
+```
 
 Kedua kaidah itu hanya berlaku di dalam daftar 25 ahli waris pada [[>2-3-daftar-ahli-waris]]. Kerabat di luar daftar, misalnya cucu dari anak perempuan atau bibi, bukan penerima bagian pasti dan bukan penerima sisa. Mereka disebut [[dzawil-arham]], dan pembagiannya mengikuti cara tersendiri pada [[>12-1-dzawil-arham]].
 
@@ -139,6 +186,11 @@ Periksa satu per satu orangnya, bukan satu kasus. Satu kasus dapat memuat ketiga
 
 ## Kesalahan yang sering terjadi
 
+```tebak
+tanya: Temanmu bingung: "Kenapa saudara seibu tidak dapat sisa, padahal ia laki-laki? Bukankah sisa itu untuk laki-laki terdekat?" Bantu jelaskan dengan memakai matriks di atas.
+jawab: Saudara seibu memang laki-laki, tetapi ia termasuk penerima bagian pasti saja, seperti suami. Sisa diberikan kepada laki-laki yang termasuk penerima sisa, dan saudara seibu tidak termasuk di sana.
+```
+
 Beberapa kekeliruan berikut muncul ketika cara mewarisi ditentukan dari ingatan.
 
 - **Mengira setiap ahli waris punya bagian pasti.** Anak laki-laki, cucu laki-laki, dan paman kandung dan sebapak tidak punya bagian pasti; mereka menerima sisa ([[#4]]).
@@ -146,6 +198,10 @@ Beberapa kekeliruan berikut muncul ketika cara mewarisi ditentukan dari ingatan.
 - **Memberi sisa kepada saudara seibu.** Saudara seibu hanya menerima bagian pasti, walaupun ia laki-laki ([[#3]] dan [[#6]]).
 - **Memasukkan kerabat di luar daftar sebagai penerima sisa.** Bibi dan cucu dari anak perempuan bukan penerima sisa, melainkan dzawil arham ([[#6]]).
 - **Menganggap bagian pasti selalu utuh.** Bagian pasti dapat berkurang bila jumlah seluruh bagian melebihi harta ([[>6-2-aul]]), sedangkan cara mewarisinya tidak berubah.
+
+```video
+menyusul: Video 3 menit bernarasi: kartu 25 ahli waris dipilah ke tiga keranjang (bagian pasti, sisa, keduanya), lalu ayah berpindah keranjang di tiga keluarga.
+```
 
 ## Cek pemahaman
 
@@ -180,6 +236,17 @@ tanya: Seorang laki-laki wafat dan meninggalkan ibu, seorang paman dari pihak ib
 - Keduanya penerima bagian pasti sebesar 1/6 | Belum tepat. Bagian pasti hanya untuk lima ahli waris pada [[#3]].
 pembahasan: Paman dari pihak ibu dan bibi tidak termasuk 25 ahli waris, sehingga cara mewarisinya bukan bagian pasti dan bukan sisa.
 rujukan: R14-4, R14-5
+```
+
+```soal
+kode: K-2.4-5
+tingkat: sulit
+tanya: Seorang pelajar mencatat, "Bagian anak laki-laki adalah 13/24," setelah melihat kasus Pak Salim. Bagaimana kamu menilai catatan itu?
+- Benar, karena itu hasil hitungan kasus Pak Salim | Belum tepat. Itu hasil satu kasus, bukan bagian anak laki-laki ([[#4]]).
+* Keliru: anak laki-laki tidak punya bagian tetap; ia mengambil sisa, yang besarnya bergantung pada ahli waris lain | Tepat. Di kasus lain sisanya bisa lebih besar atau lebih kecil.
+- Keliru, karena bagian anak laki-laki selalu 2/3 | Belum tepat. Anak laki-laki tidak punya pecahan tertentu sama sekali.
+pembahasan: Penerima sisa tidak punya angka tetap. Yang tetap hanyalah caranya: mengambil apa yang tersisa setelah bagian pasti dibagikan.
+rujukan: R03-6
 ```
 
 ## Ringkasnya
