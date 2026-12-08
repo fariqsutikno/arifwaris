@@ -31,6 +31,11 @@ Hajb | terhalang dari seluruh atau sebagian bagian
 
 Sebelum membahas istilah hajb lebih jauh, mari kita mulai dengan memperhatikan kasus berikut.
 
+```tebak
+tanya: Pak Rahmat meninggalkan istri, anak laki-laki, ibu, dan kakak laki-laki kandung. Menurutmu, siapa yang tidak mendapat apa pun, dan bagian siapa yang lebih kecil dari biasanya?
+jawab: Kakak tidak mendapat apa pun, sedangkan istri tetap mendapat tetapi hanya 1/8. Penyebab keduanya sama: ada anak laki-laki.
+```
+
 ```kasus
 cerita: Pak Rahmat wafat. Ia meninggalkan seorang istri, seorang anak laki-laki, ibunya, dan seorang kakak laki-laki kandung.
 pewaris: L
@@ -141,6 +146,15 @@ Di antara keempat ahli waris tersebut, ayah memiliki tiga keadaan. Jika almarhum
 
 Bagian ibu juga turun dari 1/3 menjadi 1/6 jika almarhum memiliki [[jam-min-al-ikhwah|dua saudara atau lebih]], meskipun tidak memiliki anak. Saudara tersebut dapat berupa saudara kandung, sebapak, atau seibu, baik laki-laki maupun perempuan. Bahkan, saudara yang gugur tetap dihitung dalam keadaan ini. Alasannya akan dibahas pada [[#6]].
 
+```ayat
+sumber: An-Nisa’ 11
+arab: فَإِن كَانَ لَهُۥٓ إِخْوَةٌ فَلِأُمِّهِ ٱلسُّدُسُ
+arti: Jika dia (yang meninggal) mempunyai beberapa saudara, maka ibunya mendapat seperenam.
+terjemah: Kemenag RI
+```
+
+Cari kata "saudara" pada ayat ini. Ayat tidak mensyaratkan saudara itu harus mendapat warisan; itulah sebabnya saudara yang gugur karena ayah tetap dihitung.
+
 ### Pemicu ketiga: ada perempuan yang kedudukannya lebih kuat
 
 Ada dua ahli waris perempuan yang bagiannya turun dari 1/2 menjadi 1/6 ketika hadir ahli waris perempuan lain yang kedudukannya lebih kuat.
@@ -244,6 +258,11 @@ keterangan: PAMAN_KANDUNG gugur karena saudara lebih dekat daripada paman ([[#5b
 
 > **Satu bentuk gugur yang lain** Ahli waris yang hanya mengambil sisa juga dapat gugur apabila bagian-bagian pasti telah menghabiskan seluruh harta. Dalam keadaan ini, ia gugur bukan karena ada ahli waris yang lebih dekat, melainkan karena tidak ada lagi sisa harta yang dapat diambil.
 
+```lipat
+judul: Kakek dan saudara menurut madzhab Hanafi
+Dalam madzhab Hanafi, kakek ikut menggugurkan saudara kandung dan sebapak, sebagaimana tercatat dalam Tuhfat al-Muluk. Karena itu pada [HNF] kaidah keempat di atas berubah. Pada [SYF] yang menjadi dasar aplikasi, kakek dan saudara berbagi menurut kaidah khusus pada [[>10-1-kakek-dan-saudara]]. Lima kaidah lain disepakati empat madzhab.
+```
+
 Daftar lengkap mengenai siapa menggugurkan siapa, termasuk kasus cucu perempuan dan saudari sebapak yang lebih rumit, akan dibahas pada [[>5-2-tabel-hajb]].
 
 ## Gugur, tetapi tetap mengurangi
@@ -326,6 +345,17 @@ tanya: Ahli waris terdiri atas ibu, kakek, seorang saudara seibu, dan seorang pa
 * Saudara seibu dan paman | Tepat. Kakek menggugurkan saudara seibu dan kerabat samping yang berada di bawah saudara.
 pembahasan: Jika tidak ada ayah, kakek menempati kedudukan ayah terhadap saudara seibu dan kerabat samping di bawah saudara.
 rujukan: R06-3, R06-5
+```
+
+```soal
+kode: K-5.1-4
+tingkat: sulit
+tanya: Ahli waris terdiri atas ayah, ibu, dan dua saudara kandung. Temanmu berkata, "Kedua saudara gugur karena ayah, jadi dianggap tidak ada. Ibu tetap mendapat 1/3." Bagaimana kamu menilainya?
+- Benar, yang gugur tidak dihitung | Belum tepat. Yang tidak dihitung hanya yang terkena penghalang waris ([[#6]]).
+* Keliru: saudara yang gugur karena orang lain tetap dihitung, sehingga ibu mendapat 1/6 | Tepat. Gugur karena ayah berbeda dari terkena penghalang waris.
+- Keliru: ibu gugur karena ayah | Belum tepat. Ibu termasuk enam yang tidak pernah gugur ([[#3]]).
+pembahasan: Ayah hanya menggugurkan kedua saudara; mereka masih berstatus saudara sehingga menurunkan bagian ibu ke 1/6. Seandainya mereka pembunuh, mereka tidak dihitung dan ibu tetap 1/3.
+rujukan: R06-6
 ```
 
 ## Ringkasnya
