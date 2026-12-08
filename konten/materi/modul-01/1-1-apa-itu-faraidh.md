@@ -19,7 +19,12 @@ hasil: arah kerja pembagian warisan dari harta bersih sampai bagian setiap ahli 
 
 ## Untuk apa keluarga membutuhkan faraidh?
 
-Seorang laki-laki wafat meninggalkan istri dan seorang anak laki-laki. Siapa yang berhak menerima hartanya, dan berapa bagian masing-masing? Keluarga membutuhkan aturan untuk menjawabnya. Ilmu faraidh membantu menentukan siapa yang menerima warisan dan menghitung bagiannya.
+Seorang laki-laki wafat meninggalkan istri dan seorang anak laki-laki. Hartanya Rp120.000.000.
+
+```tebak
+tanya: Menurutmu, apakah hartanya dibagi dua sama besar, Rp60.000.000 untuk istri dan Rp60.000.000 untuk anak?
+jawab: Tidak. Istri mendapat Rp15.000.000 dan anak laki-laki Rp105.000.000. Lihat tabelnya di bawah.
+```
 
 ```kasus
 judul: Dua ahli waris
@@ -31,7 +36,7 @@ harapan: ISTRI 1, ANAK_LK 7; ashl 8
 keterangan: ISTRI mendapat bagian pasti, sedangkan ANAK_LK mengambil sisa setelah bagian istri.
 ```
 
-Istri mendapat Rp15.000.000, sedangkan anak laki-laki mendapat Rp105.000.000. Mengapa harta tidak dibagi dua sama besar? Untuk menjawabnya, kita perlu mengetahui dasar hak masing-masing, bukan hanya cara membagi angka. Pelajaran ini menjelaskan apa yang dipelajari dalam faraidh dan dari mana aturan pembagiannya berasal.
+Mengapa tidak sama besar? Untuk menjawabnya, kita perlu mengetahui dasar hak masing-masing, bukan hanya cara membagi angka. Pelajaran ini menjelaskan apa yang dipelajari dalam faraidh dan dari mana aturan pembagiannya berasal.
 
 Urutan lengkapnya akan dipetakan pada [[>1-3-peta-besar]]. Untuk sekarang, pegang dulu satu gagasan: hitungan yang benar baru dimulai setelah kita tahu harta yang dibagi dan orang yang berhak menerimanya.
 
@@ -60,7 +65,27 @@ Bagian para ahli waris mempunyai dasar dalam Al-Qur’an. Tiga ayat dalam Surah 
 
 Saudara pada ayat 12 adalah saudara seibu. Ia perlu dibedakan dari saudara kandung atau sebapak pada ayat 176 karena ketentuan bagiannya berbeda. Rincian syarat dan bagian mereka akan dipelajari dalam [[>3-4-saudara-saudari]].
 
-Misalnya, kasus pembuka memuat istri dan anak laki-laki. Kehadiran anak memengaruhi bagian istri, lalu anak laki-laki mengambil sisa. Bagian istri dalam contoh itu adalah 1/8 karena almarhum mempunyai anak, sesuai An-Nisa’ 12. Angka 1/8 bukan bagian istri dalam semua keadaan; ada syarat yang perlu diperiksa sebelum menentukan bagiannya.
+```ingat
+judul: Cara mengingat tiga ayat
+- 11 | anak dan orang tua
+- 12 | pasangan dan saudara seibu
+- 176 | saudara kandung atau sebapak saat kalalah
+```
+
+Kembali ke kasus pembuka. Bagian istri di sana 1/8 karena almarhum mempunyai anak, sesuai An-Nisa’ 12. Angka itu bukan bagian istri dalam semua keadaan. Coba ganti keadaannya:
+
+```peraga
+judul: Bagian istri bergantung pada anak
+pengantar: Harta yang sama, keluarga yang sedikit berbeda.
+pewaris: L
+tampil: kotak
+keadaan: Ada anak laki-laki
+ahli waris: ISTRI, ANAK_LK
+penjelasan: Istri mendapat 1/8, anak laki-laki mengambil sisanya.
+keadaan: Tidak ada anak
+ahli waris: ISTRI, SAUDARA_KANDUNG
+penjelasan: Tanpa anak, bagian istri naik menjadi 1/4. Sisanya diambil kakak laki-laki.
+```
 
 Selain ayat-ayat tersebut, ada hadits dasar yang menerangkan urutan pembagian: bagian pasti diberikan lebih dahulu kepada pemiliknya, kemudian sisanya diberikan kepada laki-laki terdekat. Inilah urutan yang terlihat pada contoh pembuka. Istri menerima 1/8 lebih dahulu, lalu anak laki-laki mengambil sisa 7/8. Cara mewarisi dengan mengambil sisa disebut *ashabah*, yang akan dibahas dalam [[>4-1-tiga-jenis-ashabah]]. Saat membuka langkah lengkap contoh di Lab, perhatikan urutan bagian pasti lalu sisa ini.
 
@@ -73,7 +98,10 @@ rujukan: R01-2, R01-3
 
 Aturan pembagian tadi perlu dipahami agar setiap ahli waris menerima haknya. Karena itu, belajar faraidh bukan hanya berlatih menghitung, tetapi juga memahami kaidah waris. Hukum mempelajarinya adalah *fardhu kifayah*.
 
+```lipat
+judul: Bagaimana dengan riwayat “Pelajarilah faraidh”?
 Riwayat “Pelajarilah faraidh dan ajarkanlah” sering disebut ketika membahas hukum mempelajarinya. Riwayat dari Abu Hurairah dalam Ibnu Majah nomor 2719 ini berstatus lemah, atau *dha'if*. Riwayat tersebut hanya menjadi penguat, bukan satu-satunya dasar hukum mempelajari faraidh.
+```
 
 ```dasar
 Hukum mempelajari faraidh adalah *fardhu kifayah*. Riwayat Ibnu Majah 2719 tentang mempelajari dan mengajarkan faraidh berstatus lemah, sehingga hanya menjadi penguat hukum tersebut.
