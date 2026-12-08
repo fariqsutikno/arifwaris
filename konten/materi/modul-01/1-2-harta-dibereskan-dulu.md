@@ -75,11 +75,12 @@ Hak atas barang tertentu | gadai, zakat yang sudah wajib -> #3a
 ```
 
 ```ingat
-judul: Cara mengingat: BeJaHaWa
-- Be(rang) | hak atas barang tertentu
-- Ja(nazah) | biaya pengurusan jenazah
-- Ha(utang) | hutang kepada Allah dan manusia
-- Wa(siat) | wasiat yang sah, lalu sisanya waris
+judul: Cara mengingat: empat pintu sebelum waris
+- Barang | hak yang melekat pada barang tertentu
+- Kafan | biaya pengurusan jenazah
+- Hutang | kepada Allah dan manusia
+- Wasiat | yang sah, paling banyak 1/3
+penutup: Urutannya mengikuti cara mengurus orang yang wafat: barangnya diperiksa, jenazahnya dikafani, hutangnya dilunasi, pesannya ditunaikan. **Sisanya baru dibagi sebagai warisan.**
 ```
 
 ### Hak yang melekat pada barang tertentu
