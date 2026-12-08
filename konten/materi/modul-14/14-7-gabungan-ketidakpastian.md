@@ -17,9 +17,34 @@ bekal: urutan keputusan dan hasil pelajaran [[>14-6-gharqa-hanbali]]
 hasil: keputusan mengenai penerima, bagian yang pasti, dan hal yang perlu diselesaikan lebih dahulu
 ```
 
+```peta
+Ketidakpastian lebih dari satu
+  Gabungkan kemungkinan dulu -> #2
+    Jalankan pembagian biasa tiap gabungan
+    Bandingkan hak, beri bagian terkecil
+  Jumlah taqdir mengikuti madzhab -> #3
+  Batas hitung bukan batas hak -> #4
+```
+
 ## Gambaran masalah
 
 Satu pewaris dapat meninggalkan janin sekaligus orang hilang. Menyelesaikan keduanya secara terpisah lalu menjumlahkan hasilnya dapat memakai harta yang sama dua kali.
+
+```tebak
+tanya: Pewaris meninggalkan janin sekaligus seorang ahli waris yang hilang. Bolehkah dua masalah itu diselesaikan sendiri-sendiri lalu hasilnya dijumlahkan?
+jawab: Jangan. Cara itu dapat memakai harta yang sama dua kali. Gabungkan semua kemungkinan lebih dahulu, baru bandingkan hak.
+```
+
+```soal
+kode: K-14.7-3
+tingkat: menengah
+tanya: Ada dua orang hilang dan dua khuntsa musykil. Berapa kombinasi dasar sebelum penyederhanaan?
+- 8 | Belum tepat. Delapan berasal dari menjumlahkan; pilihan dikalikan ([[#3]]).
+- 6 | Belum tepat. Enam bukan hasil perkalian pilihan yang ada ([[#3]]).
+* 16 | Tepat. Dua orang hilang memberi 4 kombinasi, dua khuntsa memberi 2 × 2 = 4, hasilnya 4 × 4.
+pembahasan: Jumlah kombinasi dasar adalah hasil kali jumlah pilihan tiap sumber ketidakpastian.
+rujukan: R13-4, R13-8, R13-9
+```
 
 ## Gabungkan kemungkinan sebelum membandingkan hak
 
@@ -30,6 +55,12 @@ Dua mafqud mempunyai empat kombinasi: keduanya hidup, pertama hidup dan kedua wa
 ```dasar
 Ketentuan bagian ini mengikuti posisi Syafi’i dan rincian kaidah pada sumber pembahasan ini.
 rujukan: R13-4, R13-8, R13-9
+```
+
+```matriks
+kolom: Syafi’i | Hanbali
+Taqdir haml | Empat bentuk | Enam taqdir
+Gabungan dengan dua mafqud dan satu khuntsa | Tidak ada daftar baku | Contoh operasional: 6 × 4 × 2 = 48
 ```
 
 ## Jumlah bentuk taqdir mengikuti madzhab
@@ -49,6 +80,14 @@ Ketentuan bagian ini mengikuti posisi Syafi’i dan rincian kaidah pada sumber p
 rujukan: R13-4, R13-8, R13-9
 ```
 
+```ingat
+judul: Cara mengingat: tiga larangan
+- Jangan menjumlahkan | dua masalah terpisah dapat memakai harta dua kali
+- Jangan memotong | kemungkinan tidak dihapus sembarang
+- Jangan menyimpulkan | batas hitung bukan bukti kematian
+penutup: Ringkasan boleh menggabungkan hasil yang **identik**, tidak boleh menghapus hasil yang mengubah hak siapa pun.
+```
+
 ## Batas perhitungan bukan batas hak waris
 
 Jumlah kemungkinan dapat bertambah sangat cepat. Jika jumlahnya melewati batas perhitungan aplikasi, data perlu diperjelas atau kasus perlu ditangani lebih lanjut; jangan memotong kemungkinan secara sembarang. Batas teknis tidak boleh dijadikan alasan menganggap seseorang wafat atau mengurangi jumlah janin.
@@ -58,6 +97,24 @@ Penyusunan gabungan merupakan kaidah hisab operasional dari prinsip bagian yang 
 ```dasar
 Ketentuan bagian ini mengikuti posisi Syafi’i dan rincian kaidah pada sumber pembahasan ini.
 rujukan: R13-4, R13-8, R13-9
+```
+
+```cara-berpikir
+judul: Urutan menangani lebih dari satu ketidakpastian
+Apa saja sumber ketidakpastiannya? -> janin, orang hilang, atau khuntsa; tiap sumber punya pilihan menurut madzhabnya
+Sudah digabung? -> jalankan pembagian biasa pada setiap gabungan
+Ada gabungan dengan pembagian identik? -> boleh diringkas
+Berapa dibayar sekarang? -> bagian terkecil yang pasti bagi setiap orang di seluruh gabungan, sisanya ditahan
+Jumlah gabungan melewati batas aplikasi? -> perjelas data atau tangani lebih lanjut, jangan memotong sembarang
+```
+
+```tebak
+tanya: Jelaskan ke temanmu: mengapa jumlah kemungkinan dikalikan, bukan dijumlahkan?
+jawab: Karena tiap pilihan dari satu sumber dapat bertemu dengan setiap pilihan sumber lain. Dua orang hilang memberi 4 kombinasi, ditambah satu khuntsa menjadi 4 × 2 = 8.
+```
+
+```video
+menyusul: Video 4 menit bernarasi: pohon kemungkinan yang bercabang dua di tiap sumber ketidakpastian, lalu cabang berhasil identik digabung dengan syarat tidak ada hak yang hilang.
 ```
 
 ## Perhatikan keputusan di Lab
@@ -91,6 +148,17 @@ tanya: Jika jumlah kemungkinan melewati batas aplikasi?
 - Hapus sebagian kemungkinan secara acak | Belum tepat. Itu dapat menghilangkan hak. Lihat [[#2]].
 - Anggap seluruh mafqud wafat | Belum tepat. Batas hitung bukan bukti kematian. Lihat [[#3]].
 pembahasan: Perjelas data atau tangani kasus lebih lanjut. Keputusan mengikuti hubungan, keadaan, dan ketentuan yang telah dibedakan di atas.
+rujukan: R13-4, R13-8, R13-9
+```
+
+```soal
+kode: K-14.7-4
+tingkat: sulit
+tanya: Seseorang berkata, "Jumlah kemungkinan melewati batas aplikasi, jadi anggap saja dua orang hilang itu wafat agar hitungannya ringan." Bagaimana kamu menilainya?
+- Benar, batas teknis boleh dipakai untuk menyederhanakan kasus | Belum tepat. Batas teknis tidak boleh menjadi alasan menganggap seseorang wafat ([[#4]]).
+* Keliru: perjelas data atau tangani kasus lebih lanjut; batas hitung bukan bukti kematian | Tepat. Jangan mengurangi kemungkinan atau jumlah janin hanya karena batas aplikasi.
+- Keliru: buang saja satu kemungkinan secara acak | Belum tepat. Itu dapat menghilangkan hak seseorang ([[#4]]).
+pembahasan: Batas perhitungan bukan batas hak waris.
 rujukan: R13-4, R13-8, R13-9
 ```
 
