@@ -17,9 +17,23 @@ bekal: urutan keputusan dan hasil pelajaran [[>13-2-haml-syarat]]
 hasil: keputusan mengenai penerima, bagian yang pasti, dan hal yang perlu diselesaikan lebih dahulu
 ```
 
+```peta
+Menahan bagian untuk janin | menurut Syafi’i
+  Empat taqdir | jumlah janin tidak dibatasi -> #2
+  Empat kelas ahli waris | menentukan bayaran sekarang -> #3
+    Tetap, berkurang, atau gugur -> #3
+    Mitra ashabah janin | nol sekarang -> #3
+  Beda dengan Hanbali | enam taqdir -> #4
+```
+
 ## Gambaran masalah
 
 Pak Ali meninggalkan istri hamil dan seorang anak laki-laki. Bagian istri dapat dipastikan 1/8. Apakah anak laki-laki boleh menerima sedikit dari sisa harta sekarang?
+
+```tebak
+tanya: Istri Pak Ali hamil dan ia punya seorang anak laki-laki. Menurutmu, bolehkah anak itu menerima sebagian sisa harta sekarang?
+jawab: Menurut Syafi’i belum. Ia berbagi sisa dengan janin yang jumlahnya tak dibatasi, jadi bagiannya nol dulu. Alasannya ada di bagian ini.
+```
 
 ## Jumlah janin tidak dibatasi menurut Syafii
 
@@ -30,6 +44,15 @@ Pemilik bagian pasti diberi bagian terkecil, termasuk memperhitungkan 'aul terbe
 ```dasar
 Ketentuan bagian ini mengikuti posisi Syafi’i dan rincian kaidah pada sumber pembahasan ini.
 rujukan: R13-3, R13-4, R13-15, R13-20
+```
+
+```ingat
+judul: Cara mengingat: empat kelas
+- Tetap | bagian tidak berubah, dibayar penuh (A)
+- Berkurang | bisa mengecil tetapi tidak gugur, dibayar terkecil (B)
+- Bisa gugur | dibayar nol (C)
+- Mitra janin | berbagi sisa dengan janin, dibayar nol (D)
+penutup: Nol sementara **bukan berarti terhijab**: bagiannya hanya menunggu jumlah janin jelas.
 ```
 
 ## Kelompokkan dampaknya pada ahli waris
@@ -48,6 +71,17 @@ Ketentuan bagian ini mengikuti posisi Syafi’i dan rincian kaidah pada sumber p
 rujukan: R13-3, R13-4, R13-15, R13-20
 ```
 
+```soal
+kode: K-13.3-3
+tingkat: menengah
+tanya: Pak Ali meninggalkan istri yang hamil dan seorang anak laki-laki. Istri dibayar 1/8. Berapa yang ditahan?
+- 1/8 | Belum tepat. 1/8 adalah yang dibayar kepada istri, bukan yang ditahan ([[#3]]).
+- Tidak ada, karena anak laki-laki mengambil seluruh sisa | Belum tepat. Sisa masih menjadi ruang hak janin ([[#2]]).
+* 7/8 | Tepat. Anak laki-laki sebagai mitra ashabah janin dibayar nol sekarang, sehingga seluruh sisa ditahan.
+pembahasan: Istri menerima 1/8; anak laki-laki kelas D menerima nol; sisanya 7/8 ditahan.
+rujukan: R13-3, R13-4, R13-15
+```
+
 ## Bedakan dari model enam taqdir Hanbali
 
 Model Hanbali menggunakan enam kemungkinan: mati, satu laki-laki, satu perempuan, dua laki-laki, dua perempuan, serta satu laki-laki dan satu perempuan. Mitra ashabah masih menerima bagian terkecil menurut model itu.
@@ -57,6 +91,28 @@ Jangan memakai bagian terkecil dari enam kemungkinan tersebut sebagai hasil Syaf
 ```dasar
 Ketentuan bagian ini mengikuti posisi Syafi’i dan rincian kaidah pada sumber pembahasan ini.
 rujukan: R13-3, R13-4, R13-15, R13-20
+```
+
+```lipat
+judul: Pendapat madzhab lain tentang jumlah yang ditahan (sekunder)
+Hanbali: ditahan yang paling menguntungkan janin dari dua laki-laki atau dua perempuan; mitra ashabah janin tetap diberi bagian terkecilnya. Hanafi: fatwa menahan bagian satu anak laki-laki, dengan kafil bila ahli waris yang bagiannya bergantung jumlah janin. Maliki: tidak dibagi sampai lahir.
+```
+
+```tebak
+tanya: Jelaskan ke temanmu: apakah "empat taqdir" berarti janin paling banyak empat?
+jawab: Bukan. Empat itu bentuk perubahan hukum (lahir mati, laki-laki berapa pun, satu perempuan, perempuan berbilang). Jumlah janinnya tidak dibatasi.
+```
+
+```cara-berpikir
+judul: Urutan menentukan pembayaran sekarang saat ada janin
+Apakah bagiannya tidak berubah di semua taqdir? -> bayar penuh
+Apakah bagiannya bisa mengecil tetapi tidak gugur? -> bayar bagian terkecil, termasuk memperhitungkan 'aul terbesar yang mungkin
+Apakah ia bisa gugur di salah satu taqdir? -> bayar nol
+Apakah ia berbagi sisa dengan janin? -> bayar nol menurut Syafi’i, tahan bagiannya
+```
+
+```video
+menyusul: Video 4 menit bernarasi: empat kartu kelas A sampai D dengan kotak harta; tiap kelas dibayar berapa sekarang dan sisa yang masuk kotak ditahan.
 ```
 
 ## Perhatikan keputusan di Lab
@@ -91,6 +147,17 @@ tanya: Apakah empat taqdir berarti maksimal empat janin?
 - Ya, maksimal dua | Belum tepat. Batas dua berkaitan model Hanbali yang berbeda. Lihat [[#3]].
 pembahasan: Tidak; itu empat bentuk perubahan hukum. Keputusan mengikuti hubungan, keadaan, dan ketentuan yang telah dibedakan di atas.
 rujukan: R13-3, R13-4, R13-15, R13-20
+```
+
+```soal
+kode: K-13.3-4
+tingkat: sulit
+tanya: Seseorang berkata, "Syafi’i memakai enam taqdir untuk janin, jadi anak laki-laki mendapat bagian terkecilnya sekarang." Bagaimana kamu menilainya?
+- Benar, karena enam taqdir adalah model Syafi’i | Belum tepat. Enam taqdir adalah model Hanbali ([[#4]]).
+* Keliru: enam taqdir adalah model Hanbali; menurut Syafi’i mitra ashabah janin dibayar nol | Tepat. Label madzhab harus menyertai angka.
+- Keliru: Syafi’i memberi anak laki-laki seluruh sisa | Belum tepat. Sisa menjadi ruang hak janin ([[#2]]).
+pembahasan: Pemilik bagian pasti bisa sama di kedua model, tetapi pembayaran kepada mitra ashabah janin berbeda: nol menurut Syafi’i.
+rujukan: R13-3, R13-15, R13-20
 ```
 
 ## Ringkasnya
