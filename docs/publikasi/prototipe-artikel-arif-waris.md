@@ -1,9 +1,9 @@
-# PROTOTIPE ARTIKEL (v3, berbobot tapi ringan)
+# PROTOTIPE ARTIKEL (v3.1, berbobot tapi ringan)
 
 > **Ini prototipe, bukan naskah final.** Gunanya memberi gambaran bentuk artikel.
 > - Angka bertanda **[CONTOH]** adalah angka rekaan. Ganti dengan data asli.
 > - Rujukan bertanda **‡** adalah rekaan atau belum dicek. Ganti dengan sumber asli sebelum submit.
-> - Dua percobaan di bagian 4.3 (hajb dan 'aul) adalah **hasil asli mesin ARIF**, bukan rekaan.
+> - Dua percobaan di bagian 4.3 (hajb dan munasakhat) adalah **hasil asli mesin ARIF**, bukan rekaan.
 > - Profil dan perilaku pengguna di bagian 4.1 diambil dari riset desain internal (`docs/design/riset-ux-*`). Riset itu belum memakai data pengguna nyata. Di artikel, profil ini ditulis sebagai hasil analisis kebutuhan, jadi **wajib dikonfirmasi** lewat wawancara dan angket (lihat catatan tim di akhir).
 > - Versi sebelumnya: `arsip/prototipe-v1-muluk.md` (v1). v2 ada di riwayat git.
 
@@ -67,18 +67,18 @@ Menampilkan kasus yang sama dalam beberapa bentuk (gambar pohon, tabel, teks lan
 
 ### 2.3 Aplikasi waris yang sudah ada
 
-Tabel 1 merangkum aplikasi dan penelitian yang kami temukan. Setiap aplikasi dicoba dengan satu kasus yang sama: istri, ibu, ayah, dan dua saudara kandung laki-laki.
+Tabel 1 merangkum aplikasi dan penelitian yang kami temukan. Setiap aplikasi dicoba dengan dua kasus yang sama: kasus sederhana (istri, ibu, ayah, dua saudara kandung laki-laki) dan kasus munasakhat pada Percobaan 2.
 
 **Tabel 1.** Perbandingan aplikasi waris
 
-| Aplikasi / penelitian | Hasil bagian | Dalil | Alasan terhalang | Langkah hitung | Ubah keluarga & lihat dampak | Latihan |
-|---|---|---|---|---|---|---|
-| Kalkulator Waris NU Online (2023) | ✓ | sebagian | – | – | – | – |
-| Kalkulator Waris Justika (KHI) | ✓ | – | – | – | – | – |
-| Aplikasi Ilmu Waris (iOS) | ✓ | ✓ | – | – | – | ✓ |
-| Sistem pakar waris (Minarni dkk., 2017) | ✓ | – | sebagian | – | – | – |
-| Aplikasi waris web (Harmen dkk., 2019) | ✓ | – | – | – | – | – |
-| **ARIF Waris** | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
+| Aplikasi / penelitian | Hasil bagian | Dalil | Alasan terhalang | Langkah hitung | Munasakhat | Ubah keluarga & lihat dampak | Latihan |
+|---|---|---|---|---|---|---|---|
+| Kalkulator Waris NU Online (2023) | ✓ | sebagian | – | – | – | – | – |
+| Kalkulator Waris Justika (KHI) | ✓ | – | – | – | – | – | – |
+| Aplikasi Ilmu Waris (iOS) | ✓ | ✓ | – | – | – | – | ✓ |
+| Sistem pakar waris (Minarni dkk., 2017) | ✓ | – | sebagian | – | – | – | – |
+| Aplikasi waris web (Harmen dkk., 2019) | ✓ | – | – | – | – | – | – |
+| **ARIF Waris** | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 
 *Catatan untuk tim: tanda di atas masih perkiraan. Wajib dicek dengan mencoba langsung tiap aplikasi memakai kasus yang sama, lalu tambahkan 2–3 aplikasi Play Store.*
 
@@ -202,15 +202,13 @@ Satu langkah berisi satu ide, paling banyak dua kalimat. Harta digambarkan dulu 
 
 *[Gambar 1: beranda ARIF Waris dengan pintu ke empat ruang.]*
 
-### 4.3 Pengembangan: percobaan di Lab Hitung
+### 4.3 Pengembangan: percobaan di laboratorium
 
-Bagian ini memperlihatkan cara laboratorium bekerja melalui dua percobaan. Angka di bawah adalah keluaran asli mesin ARIF.
+Bagian ini memperlihatkan cara laboratorium bekerja melalui dua percobaan. Percobaan pertama singkat, sebagai pemanasan. Percobaan kedua adalah kasus berlapis yang menjadi kesulitan utama mahasiswa. Semua angka di bawah adalah keluaran asli mesin ARIF.
 
-**Percobaan 1: bagaimana kalau ayahnya masih hidup? (hajb)**
+**Percobaan 1 (pemanasan): bagaimana kalau ayahnya masih hidup?**
 
-Seorang laki-laki wafat meninggalkan istri, ibu, dan dua saudara kandung laki-laki. Hasil di lapis pertama: istri 1/4, ibu 1/6, dan dua saudara berbagi sisa. Di lapis ketiga terlihat bahwa asal masalahnya 12. Sisa untuk kedua saudara (7 dari 12) tidak bisa dibagi dua sama rata, sehingga asal masalah dinaikkan menjadi 24 (tashih).
-
-Pengguna lalu mengubah satu hal: **ayahnya ternyata masih hidup**.
+Seorang laki-laki wafat meninggalkan istri, ibu, dan dua saudara kandung laki-laki. Istri mendapat 1/4, ibu 1/6, dan dua saudara berbagi sisa. Asal masalahnya 12. Sisa 7 tidak bisa dibagi dua sama rata, sehingga asal masalah dinaikkan menjadi 24 (tashih). Pengguna lalu mengubah satu hal: **ayahnya ternyata masih hidup**.
 
 **Tabel 7.** Dampak menambah ayah
 
@@ -222,41 +220,67 @@ Pengguna lalu mengubah satu hal: **ayahnya ternyata masih hidup**.
 | Saudara kandung lk 2 | 7 | terhalang |
 | Ayah | – | 7 (sisa) |
 
-Apa yang dipelajari dari satu percobaan ini?
-- **Siapa menghalangi siapa.** Kedua saudara ditandai "terhalang" dengan alasan satu kalimat: *saudara terhalang oleh ayah*, beserta rujukannya.
-- **Bagian pasti tidak ikut berubah.** Istri tetap 1/4 dan ibu tetap 1/6. Yang berpindah hanya sisa.
-- **Tashih bisa hilang.** Karena sisa 7 kini diambil satu orang, tidak perlu lagi menaikkan asal masalah ke 24. Pelajar melihat langsung bahwa tashih muncul karena ada sisa yang tidak habis dibagi, bukan karena aturan yang dihafal.
+Satu perubahan ini memperlihatkan tiga hal. Kedua saudara terhalang oleh ayah, dan alasannya muncul dalam satu kalimat beserta rujukannya. Bagian istri dan ibu tidak berubah, yang berpindah hanya sisa. Tashih juga hilang, karena sisa kini diambil satu orang. Pelajar jadi melihat bahwa tashih muncul karena ada sisa yang tidak habis dibagi, bukan karena aturan yang harus dihafal.
 
-Bagi keluarga, percobaan yang sama menjawab pertanyaan nyata: "Kalau Bapak masih ada, kami (saudara) dapat atau tidak?" Bagi konsultan, perbandingan sebelum dan sesudah ini dapat langsung ditunjukkan kepada keluarga.
+**Percobaan 2 (utama): seorang anak wafat sebelum harta dibagi (munasakhat)**
 
-*[Gambar 2: tampilan sebelum–sesudah dengan tanda "terhalang" dan alasannya.]*
+Inilah jenis kasus yang paling sering dijumpai keluarga dan paling sulit diikuti mahasiswa. Seorang ayah wafat meninggalkan **istri, seorang anak laki-laki, dan seorang anak perempuan**. Sebelum hartanya dibagi, **anak perempuannya menyusul wafat**. Ia belum menikah, sehingga ahli warisnya adalah ibunya dan saudara laki-lakinya.
 
-**Percobaan 2: apa yang terjadi kalau ahli waris terus ditambah? ('aul)**
+Di kebanyakan kalkulator, kasus seperti ini harus dihitung dua kali secara terpisah, lalu pengguna menggabungkan sendiri hasilnya. Di ruang Periksa, ARIF menampilkannya sebagai cerita dua babak di atas satu pohon keluarga.
 
-Seorang perempuan wafat meninggalkan suami dan dua saudari kandung. Suami mendapat 1/2 dan dua saudari 2/3. Dengan asal masalah 6, bagiannya 3 + 4 = 7, melebihi 6. Harta tidak cukup, sehingga asal masalah dinaikkan ('aul) menjadi 7. Pengguna lalu menambah ahli waris satu per satu.
+*Babak 1: harta ayah.* Pertanyaan pembukanya: siapa saja yang berhak? Istri mendapat 1/8 karena ada anak. Kedua anak mengambil sisa dengan perbandingan laki-laki dua kali perempuan. Asal masalah 8 dinaikkan menjadi 24 supaya sisa 7 dapat dibagi tiga.
 
-**Tabel 8.** Asal masalah naik setiap kali ahli waris ditambah
+| Ahli waris | Bagian | Saham (dari 24) |
+|---|---|---|
+| Istri | 1/8 | 3 |
+| Anak laki-laki | sisa (2 bagian) | 14 |
+| Anak perempuan | sisa (1 bagian) | 7 |
 
-| Langkah | Ahli waris | Jumlah bagian dari 6 | Asal masalah |
+*Babak 2: bagian anak perempuan diteruskan.* Anak perempuan wafat membawa 7 saham. Pertanyaannya: ke mana 7 saham itu? Ahli warisnya ibu (1/3, karena tidak ada anak dan saudaranya hanya seorang) dan saudara laki-laki (sisa). Asal masalahnya 3: ibu 1, saudara 2.
+
+*Menyatukan dua babak.* Muncul masalah baru: 7 saham harus dibagi ke dalam 3 bagian, padahal 7 tidak habis dibagi 3, dan keduanya tidak punya faktor bersama (tabayun). Solusinya, kedua masalah disatukan dalam satu asal masalah gabungan (jami'ah): 24 × 3 = **72**. Saham babak 1 dikalikan 3, dan saham babak 2 dikalikan 7.
+
+**Tabel 8.** Hasil gabungan munasakhat (dari 72)
+
+| Ahli waris | Dari ayah (babak 1 × 3) | Dari anak perempuan (babak 2 × 7) | Total |
 |---|---|---|---|
-| 1 | Suami, 2 saudari kandung | 3 + 4 = 7 | 6 → 7 |
-| 2 | + ibu (1/6) | 3 + 4 + 1 = 8 | 6 → 8 |
-| 3 | + 1 saudara seibu (1/6) | 3 + 4 + 1 + 1 = 9 | 6 → 9 |
-| 4 | + saudara seibu kedua (bersama 1/3) | 3 + 4 + 1 + 2 = 10 | 6 → 10 |
+| Istri / ibu | 3 × 3 = 9 | 1 × 7 = 7 | **16** |
+| Anak laki-laki | 14 × 3 = 42 | 2 × 7 = 14 | **56** |
+| **Jumlah** | 63 | 21 | **72** |
 
-Dari tabel ini pengguna melihat tiga hal sekaligus. Pertama, 'aul terjadi karena jumlah bagian pasti melebihi harta. Kedua, tidak ada yang "dicoret". Semua bagian dikecilkan secara seimbang, karena semuanya bagian pasti. Ketiga, angka "6 bisa 'aul sampai 10" yang biasa dihafal ternyata dapat **dibangun sendiri** langkah demi langkah. Hafalan berubah menjadi pemahaman.
+Jika harta ayah Rp72 juta, istri menerima Rp16 juta dan anak laki-laki Rp56 juta. Hasil ini sama dengan contoh di kitab rujukan [Lahim ‡; bab 12.6 KB].
 
-**Ruang lain.** Di ruang **Periksa**, kematian berlapis ditampilkan sebagai cerita per babak di atas pohon keluarga: harta almarhum pertama dibagi, lalu bagian ahli waris yang menyusul wafat diteruskan ke keluarganya. Setiap orang dapat melihat dari almarhum mana ia menerima bagian dan berapa. Di ruang **Latihan**, mahasiswa mengisi tabel faraidh sendiri. Kesalahan ditandai per kolom. Jika buntu, tersedia bantuan bertahap. Soal latihan diambil dari bank soal yang kunci jawabannya dihasilkan oleh mesin yang sama dengan Lab Hitung, sehingga kunci dan penjelasan tidak pernah bertentangan.
+Apa yang membuat percobaan ini berbeda dari kalkulator biasa?
+- **Aliran harta terlihat.** Istri tahu bahwa 16 sahamnya terdiri dari 9 saham sebagai istri dan 7 saham sebagai ibu dari anak yang menyusul wafat. Ini persis pertanyaan yang muncul di rapat keluarga: "Saya dapat dari siapa saja?"
+- **Langkah tersulit dibuka satu per satu.** Mengapa 72? Mengapa dikali 3 dan 7? Setiap angka diturunkan di layar beserta alasannya, bukan muncul tiba-tiba.
+- **Bisa dicoba.** Pengguna dapat mengubah urutan atau keadaan, misalnya anak perempuan ternyata sudah menikah dan punya suami, lalu melihat bagaimana babak 2 dan jami'ah ikut berubah.
 
-*[Gambar 3: ruang Periksa (linimasa babak). Gambar 4: ruang Latihan (tabel dengan tanda per kolom).]*
+*[Gambar 2: ruang Periksa, pohon keluarga dengan linimasa dua babak dan aliran saham per orang.]*
+
+**Ruang Latihan.** Mahasiswa mengisi tabel faraidh sendiri. Kesalahan ditandai per kolom, dan jika buntu tersedia bantuan bertahap. Kunci jawaban berasal dari mesin yang sama dengan Lab Hitung dan Periksa, sehingga kunci dan penjelasan tidak pernah bertentangan.
+
+*[Gambar 3: ruang Latihan, tabel dengan tanda per kolom.]*
 
 **Ketepatan mesin hitung.** Mesin hitung menggunakan pecahan utuh tanpa pembulatan selama proses, sehingga tidak ada selisih akibat angka desimal. Setiap keputusan dicatat beserta rujukan ke basis pengetahuan fikih yang disusun peneliti. Jika suatu kasus tidak memiliki dasar di basis pengetahuan, aplikasi tidak menebak. Ia menyatakan bahwa kasus itu belum didukung.
 
-**Uji fungsi.** Sebanyak 15 skenario [CONTOH] diuji dengan metode black-box, meliputi kasus dasar, hajb, 'aul, radd, munasakhat, dan input yang tidak lengkap. Seluruh skenario memberi keluaran sesuai harapan [CONTOH]. Selain itu, mesin hitung diuji otomatis dengan kumpulan kasus dari basis pengetahuan fikih.
+**Uji fungsi.** Sebanyak 15 skenario [CONTOH] diuji dengan metode black-box. Skenario sengaja tidak berhenti di kasus dasar, tetapi mencakup kasus yang jarang ditangani aplikasi lain (Tabel 9). Selain itu, mesin hitung diuji otomatis dengan kumpulan kasus dari basis pengetahuan fikih, termasuk contoh-contoh kitab.
+
+**Tabel 9.** Cakupan uji fungsi
+
+| Jenis kasus | Contoh | Hasil |
+|---|---|---|
+| Dasar, hajb, 'aul, radd | Percobaan 1; suami + 2 saudari kandung ('aul 6 → 7) | Sesuai |
+| Munasakhat | Percobaan 2; kematian beruntun lebih dari dua lapis | Sesuai |
+| Gharqa (wafat bersamaan) | Ayah dan anak wafat dalam satu kecelakaan | Sesuai |
+| Dzawil arham | Hanya tersisa kerabat jauh, misalnya cucu dari anak perempuan | Sesuai |
+| Haml (janin dalam kandungan) | Ada ahli waris yang masih dalam kandungan | Sesuai |
+| Input tidak lengkap | Status atau jenis kelamin seseorang belum diisi | Aplikasi bertanya, tidak menebak |
+
+*Catatan tim: hasil "Sesuai" untuk kasus di atas sudah lulus di uji otomatis engine. Uji black-box di aplikasi tetap perlu dijalankan dan dicatat.*
 
 ### 4.4 Validasi ahli
 
-**Tabel 9.** Hasil validasi [CONTOH]
+**Tabel 10.** Hasil validasi [CONTOH]
 
 | Validator | Aspek | Persentase | Kategori |
 |---|---|---|---|
@@ -271,7 +295,7 @@ Dari tabel ini pengguna melihat tiga hal sekaligus. Pertama, 'aul terjadi karena
 | | Konsistensi antartampilan | 83% | Sangat layak |
 | | **Rata-rata** | **85%** | **Sangat layak** |
 
-**Tabel 10.** Masukan ahli dan revisi [CONTOH]
+**Tabel 11.** Masukan ahli dan revisi [CONTOH]
 
 | Masukan | Revisi |
 |---|---|
@@ -282,9 +306,9 @@ Dari tabel ini pengguna melihat tiga hal sekaligus. Pertama, 'aul terjadi karena
 
 ### 4.5 Respon mahasiswa
 
-Uji coba dilakukan dalam satu sesi kelas selama 45 menit [CONTOH]. Mahasiswa mengerjakan Percobaan 1 dan 2 di Lab Hitung, mencoba satu kasus di ruang Periksa, dan mengerjakan tiga soal di ruang Latihan. Setelah itu mereka mengisi angket.
+Uji coba dilakukan dalam satu sesi kelas selama 45 menit [CONTOH]. Mahasiswa mengerjakan Percobaan 1 di Lab Hitung, Percobaan 2 di ruang Periksa, dan mengerjakan tiga soal di ruang Latihan. Setelah itu mereka mengisi angket.
 
-**Tabel 11.** Respon mahasiswa (n = 30) [CONTOH]
+**Tabel 12.** Respon mahasiswa (n = 30) [CONTOH]
 
 | Aspek | Persentase | Kategori |
 |---|---|---|
@@ -296,8 +320,9 @@ Uji coba dilakukan dalam satu sesi kelas selama 45 menit [CONTOH]. Mahasiswa men
 
 Butir dengan skor tertinggi adalah "Saya jadi paham mengapa bagian seseorang berubah" (91% [CONTOH]). Butir terendah adalah "Saya bisa memakai aplikasi tanpa bantuan" (79% [CONTOH]).
 
-Jawaban terbuka mengerucut pada tiga tema [CONTOH]:
+Jawaban terbuka mengerucut pada empat tema [CONTOH]:
 - **Melihat langsung dampak perubahan.** Contohnya: "Baru kali ini saya lihat kenapa saudara bisa hilang bagiannya."
+- **Munasakhat jadi bisa diikuti.** Contohnya: "Biasanya saya bingung kenapa jadi 72, di sini kelihatan dari mana."
 - **Kesalahan per kolom membantu.** Contohnya: "Saya tahu salahnya di tashih, bukan dari awal."
 - **Butuh panduan di awal.** Beberapa mahasiswa bingung harus mulai dari ruang mana.
 
@@ -324,7 +349,7 @@ Tanpa lapisan ini, aplikasi akan terlalu rumit bagi orang awam atau terlalu dang
 
 ### 5.3 Bedanya dengan aplikasi yang ada
 
-Dibandingkan aplikasi pada Tabel 1, perbedaan ARIF Waris bukan pada ketepatan hasil. Kalkulator lain pun dapat memberi hasil yang benar. Perbedaannya ada pada **apa yang bisa dilakukan setelah hasil keluar**. Pengguna dapat bertanya "mengapa?" dan mendapat alasannya, atau bertanya "bagaimana kalau?" dan langsung melihat dampaknya. Kalkulator menjawab satu pertanyaan, sedangkan laboratorium memungkinkan pengguna mengajukan pertanyaan berikutnya.
+Dibandingkan aplikasi pada Tabel 1, perbedaan ARIF Waris bukan pada ketepatan hasil. Kalkulator lain pun dapat memberi hasil yang benar. Perbedaannya ada pada **apa yang bisa dilakukan setelah hasil keluar**. Pengguna dapat bertanya "mengapa?" dan mendapat alasannya, atau bertanya "bagaimana kalau?" dan langsung melihat dampaknya. Kalkulator menjawab satu pertanyaan, sedangkan laboratorium memungkinkan pengguna mengajukan pertanyaan berikutnya. Perbedaan ini paling terasa pada kasus berlapis. Kalkulator biasa memaksa pengguna menghitung dua kali lalu menggabungkannya sendiri, padahal di tahap penggabungan inilah (jami'ah) mahasiswa paling sering salah.
 
 Karena semua ruang memakai satu mesin hitung, angka di penjelasan, tabel, banding madzhab, dan kunci soal selalu sama. Ahli media menilai aspek konsistensi ini sangat layak (83% [CONTOH]). Bagi pelajar, konsistensi ini penting. Jika penjelasan dan kunci jawaban berbeda, pelajar akan ragu kepada keduanya.
 
@@ -362,7 +387,7 @@ Penelitian selanjutnya disarankan untuk: (1) menguji pengaruh ARIF Waris terhada
 
 ## Catatan untuk tim: cara mengambil data paling ringan
 
-1. **Tabel 1 (pembanding aplikasi):** coba 4–6 aplikasi dengan kasus yang sama (istri, ibu, ayah, 2 saudara kandung lk). Catat apa yang tampil. Cukup 1–2 jam.
+1. **Tabel 1 (pembanding aplikasi):** coba 4–6 aplikasi dengan dua kasus yang sama (istri, ibu, ayah, 2 saudara kandung lk; dan munasakhat Percobaan 2). Catat apa yang tampil. Cukup 1–2 jam.
 2. **Bagian 4.1 (perilaku pengguna), bagian terpenting:**
    - Wawancara 15–20 menit dengan 1 dosen dan 1 konsultan/penyuluh. Tanyakan: kapan menghitung waris, alat apa yang dipakai, apa yang terjadi ketika hasil dipertanyakan, dan bagian mana yang paling sulit dijelaskan.
    - Google Form 10–12 butir untuk mahasiswa: kebiasaan belajar (kapan, berapa lama, lewat apa), pernah memakai kalkulator waris dan untuk apa, titik tersulit, serta apa yang dilakukan ketika salah.
