@@ -1,8 +1,9 @@
-# PROTOTIPE ARTIKEL (v3.1, berbobot tapi ringan)
+# PROTOTIPE ARTIKEL (v3.2, uji kegunaan think aloud + SUS)
 
 > **Ini prototipe, bukan naskah final.** Gunanya memberi gambaran bentuk artikel.
 > - Angka bertanda **[CONTOH]** adalah angka rekaan. Ganti dengan data asli.
 > - Rujukan bertanda **‡** adalah rekaan atau belum dicek. Ganti dengan sumber asli sebelum submit.
+> - Hasil uji kegunaan di 4.5 (kutipan, angka SUS, masalah) seluruhnya **[CONTOH]**, hanya contoh bentuk.
 > - Dua percobaan di bagian 4.3 (hajb dan munasakhat) adalah **hasil asli mesin ARIF**, bukan rekaan.
 > - Profil dan perilaku pengguna di bagian 4.1 diambil dari riset desain internal (`docs/design/riset-ux-*`). Riset itu belum memakai data pengguna nyata. Di artikel, profil ini ditulis sebagai hasil analisis kebutuhan, jadi **wajib dikonfirmasi** lewat wawancara dan angket (lihat catatan tim di akhir).
 > - Versi sebelumnya: `arsip/prototipe-v1-muluk.md` (v1). v2 ada di riwayat git.
@@ -17,15 +18,15 @@ Surel: [penulis@kampus.ac.id]
 
 ### Abstrak
 
-Kebanyakan aplikasi waris berhenti pada hasil: siapa mendapat berapa. Sebagian menambahkan dalil, tetapi tidak satu pun menunjukkan bagaimana angka itu dihitung. Padahal ada tiga kelompok pengguna yang justru membutuhkan prosesnya. Pelajar ingin memahami langkahnya. Konsultan ingin cepat menyelesaikan kasus, tetapi tetap bisa memeriksanya. Masyarakat yang sedang menghadapi kasus nyata ingin tahu dari mana angka itu berasal sebelum menjelaskannya kepada keluarga. Penelitian ini mengembangkan ARIF Waris (Aplikasi Representasi Ilmu Faraidh), sebuah laboratorium waris digital berbasis web. Pengguna dapat mengubah susunan keluarga dan langsung melihat dampaknya beserta alasan dan rujukannya, menelusuri kematian berlapis, membandingkan madzhab, dan berlatih soal. Penelitian menggunakan model ADDIE. Kelayakan dinilai oleh dua ahli materi dan dua ahli media, dan respon diambil dari 30 mahasiswa. ARIF Waris dinilai sangat layak oleh ahli materi (88% [CONTOH]) dan ahli media (85% [CONTOH]), dengan respon mahasiswa sangat baik (86% [CONTOH]). Butir dengan skor tertinggi adalah pemahaman tentang mengapa bagian seseorang berubah.
+Kebanyakan aplikasi waris berhenti pada hasil: siapa mendapat berapa. Sebagian menambahkan dalil, tetapi tidak satu pun menunjukkan bagaimana angka itu dihitung. Padahal ada tiga kelompok pengguna yang justru membutuhkan prosesnya. Pelajar ingin memahami langkahnya. Konsultan ingin cepat menyelesaikan kasus, tetapi tetap bisa memeriksanya. Masyarakat yang sedang menghadapi kasus nyata ingin tahu dari mana angka itu berasal sebelum menjelaskannya kepada keluarga. Penelitian ini mengembangkan ARIF Waris (Aplikasi Representasi Ilmu Faraidh), sebuah laboratorium waris digital berbasis web. Pengguna dapat mengubah susunan keluarga dan langsung melihat dampaknya beserta alasan dan rujukannya, menelusuri kematian berlapis, membandingkan madzhab, dan berlatih soal. Penelitian menggunakan model ADDIE. Kelayakan dinilai oleh dua ahli materi dan dua ahli media. Kegunaan diuji secara tatap muka satu per satu dengan enam mahasiswa memakai metode *think aloud* dan System Usability Scale (SUS). ARIF Waris dinilai sangat layak oleh ahli materi (88% [CONTOH]) dan ahli media (85% [CONTOH]). Skor SUS mencapai 78,8 [CONTOH] (kategori *good*), dan 17 dari 18 tugas [CONTOH] diselesaikan tanpa bantuan. *Think aloud* memperlihatkan bahwa momen paham paling sering muncul ketika peserta mengubah keluarga dan melihat alasannya. Tujuh masalah kegunaan yang ditemukan menjadi dasar revisi.
 
-**Kata kunci:** faraidh, laboratorium virtual, media pembelajaran, perilaku pengguna, ADDIE
+**Kata kunci:** faraidh, laboratorium virtual, think aloud, System Usability Scale, ADDIE
 
 ### Abstract
 
-Most inheritance applications stop at the result: who gets how much. Some add the proof texts, yet none show how the numbers are computed. Three groups of users need exactly that process: students who want to understand the steps, consultants who want to solve cases quickly but transparently, and families facing a real case who want to know where the numbers come from. This study developed ARIF Waris, a web-based digital inheritance laboratory in which users change the family composition and immediately see the effect together with its reason and reference, trace multi-layered deaths, compare schools of law, and practise problems. Using the ADDIE model, ARIF Waris was rated very feasible by two subject-matter experts (88% [EXAMPLE]) and two media experts (85% [EXAMPLE]), and received very good responses from 30 students (86% [EXAMPLE]).
+Most inheritance applications stop at the result: who gets how much. Some add the proof texts, yet none show how the numbers are computed. Three groups of users need exactly that process: students who want to understand the steps, consultants who want to solve cases quickly but transparently, and families facing a real case who want to know where the numbers come from. This study developed ARIF Waris, a web-based digital inheritance laboratory in which users change the family composition and immediately see the effect together with its reason and reference, trace multi-layered deaths, compare schools of law, and practise problems. Using the ADDIE model, ARIF Waris was rated very feasible by two subject-matter experts (88% [EXAMPLE]) and two media experts (85% [EXAMPLE]). One-on-one usability sessions with six students using think-aloud and the System Usability Scale yielded a SUS score of 78.8 [EXAMPLE] (good), with 17 of 18 tasks [EXAMPLE] completed unaided; seven usability problems informed the final revision.
 
-**Keywords:** faraidh, virtual laboratory, learning media, user behaviour, ADDIE
+**Keywords:** faraidh, virtual laboratory, think aloud, System Usability Scale, ADDIE
 
 ---
 
@@ -47,7 +48,7 @@ Ketiga kelompok ini tidak cukup dilayani dengan **membaca** hasil. Mereka perlu 
 
 Aplikasi ini kami namai **ARIF Waris (Aplikasi Representasi Ilmu Faraidh)**. Kata "representasi" berarti satu kasus ditampilkan dalam beberapa bentuk yang saling terhubung: pohon keluarga, tabel faraidh, langkah perhitungan, perbandingan madzhab, dan soal latihan. Semuanya berasal dari satu mesin hitung yang sama, sehingga angka di satu tampilan tidak pernah berbeda dengan tampilan lain.
 
-Tujuan penelitian ini adalah: (1) mengembangkan ARIF Waris sebagai laboratorium faraidh berbasis web; (2) mengetahui kelayakannya menurut ahli materi dan ahli media; dan (3) mengetahui respon mahasiswa terhadap aplikasi ini.
+Tujuan penelitian ini adalah: (1) mengembangkan ARIF Waris sebagai laboratorium faraidh berbasis web; (2) mengetahui kelayakannya menurut ahli materi dan ahli media; dan (3) mengetahui kegunaan (*usability*) aplikasi ini menurut mahasiswa.
 
 ## 2. Kajian Pustaka
 
@@ -97,8 +98,8 @@ Penelitian ini adalah penelitian pengembangan (R&D) dengan model ADDIE [Branch, 
 | Analysis | Wawancara dosen faraidh dan seorang konsultan waris; angket kebutuhan mahasiswa; mencoba aplikasi yang ada | Profil pengguna, perilaku, dan kebutuhan |
 | Design | Menerjemahkan kebutuhan menjadi prinsip desain; merancang ruang laboratorium dan mockup | Rancangan fitur dan tampilan |
 | Development | Membangun aplikasi; uji fungsi black-box; validasi ahli; revisi | ARIF Waris versi uji |
-| Implementation | Uji coba ke 30 mahasiswa | Data respon |
-| Evaluation | Revisi berdasarkan masukan | ARIF Waris versi akhir |
+| Implementation | Uji kegunaan 1-on-1 dengan 6 mahasiswa (*think aloud* + SUS) | Keberhasilan tugas, masalah kegunaan, skor SUS |
+| Evaluation | Memperbaiki masalah kegunaan yang ditemukan | ARIF Waris versi akhir |
 
 *Catatan jujur untuk tim: aplikasi dikembangkan lebih dulu, baru analisis kebutuhan formal dilakukan. Tulis bahwa analisis dilakukan untuk menguatkan dan menyesuaikan rancangan. Jangan mengarang tahap yang tidak dilakukan.*
 
@@ -106,20 +107,36 @@ Penelitian ini adalah penelitian pengembangan (R&D) dengan model ADDIE [Branch, 
 
 - **Analisis kebutuhan:** 1 dosen faraidh, 1 konsultan atau penyuluh waris, dan 40 mahasiswa [CONTOH].
 - **Validasi:** 2 ahli materi (dosen faraidh) dan 2 ahli media (dosen informatika atau teknologi pendidikan).
-- **Uji coba:** 30 mahasiswa yang sudah atau sedang mengambil mata kuliah faraidh [CONTOH].
+- **Uji kegunaan:** 6 mahasiswa yang sudah atau sedang mengambil mata kuliah faraidh, dipilih dengan kemampuan beragam (berdasarkan nilai faraidh) [CONTOH]. Jumlah 5–8 peserta lazim untuk uji kegunaan kualitatif, karena sebagian besar masalah kegunaan sudah muncul pada sekitar lima peserta pertama [Nielsen, 2000].
 
 ### 3.3 Instrumen dan analisis
 
-Instrumen berupa pedoman wawancara dan angket skala Likert 1–5:
+**Validasi ahli** memakai angket skala Likert 1–5:
 - **Validasi materi:** ketepatan hukum, kejelasan langkah, rujukan, dan latihan.
 - **Validasi media:** tampilan, kemudahan, interaksi, dan konsistensi antartampilan.
-- **Respon mahasiswa:** kemudahan, kemanfaatan, ketertarikan, dan kejelasan alasan di balik hasil.
 
 Persentase kelayakan dihitung dengan rumus
 
 P = (Σ skor yang diperoleh / Σ skor maksimum) × 100%
 
-lalu dikategorikan menurut Tabel 3 [Arikunto, 2013 ‡]. Jawaban terbuka dikelompokkan berdasarkan tema yang sering muncul.
+lalu dikategorikan menurut Tabel 3 [Arikunto, 2013 ‡].
+
+**Uji kegunaan** dilakukan tatap muka, satu peserta dalam satu sesi (±40 menit), dengan rekaman layar dan suara. Alur setiap sesi:
+
+1. **Pembuka (5 menit).** Peneliti menjelaskan bahwa yang diuji adalah aplikasinya, bukan peserta. Peserta diminta menyuarakan apa pun yang dipikirkan sambil memakai aplikasi (*think aloud*) [Ericsson & Simon, 1993 ‡], lalu berlatih sebentar.
+2. **Tiga tugas (25 menit).** Setiap tugas berupa cerita, bukan instruksi tombol:
+   - T1, Lab Hitung: "Seorang laki-laki wafat meninggalkan istri, ibu, dan dua saudara kandung. Bagaimana pembagiannya kalau ayahnya ternyata masih hidup?"
+   - T2, Periksa: kasus munasakhat pada Percobaan 2. "Berapa bagian ibu, dan dari siapa saja ia menerimanya?"
+   - T3, Latihan: mengerjakan satu soal tabel faraidh.
+   Peneliti tidak membantu. Ia hanya mengingatkan "terus ceritakan yang dipikirkan" bila peserta terdiam.
+3. **SUS (3 menit).** Sepuluh butir baku versi bahasa Indonesia [Brooke, 1996; Sharfina & Santoso, 2016 ‡].
+4. **Wawancara penutup (5 menit).** Tiga pertanyaan: apa yang paling membantu, apa yang membingungkan, dan "setelah mencoba, bisakah kamu jelaskan mengapa bagian ibu menjadi 16?"
+
+Data diolah sebagai berikut:
+- **Keberhasilan tugas:** berhasil tanpa bantuan, berhasil dengan bantuan, atau gagal. Dilaporkan dalam persentase.
+- **Think aloud:** rekaman ditandai pada momen bingung, salah langkah, dan momen paham ("oh, ternyata…"). Momen bingung dikelompokkan menjadi masalah kegunaan, lalu diberi tingkat keparahan: ringan (memperlambat), sedang (perlu mencoba ulang), atau berat (tugas gagal) [Nielsen, 1994 ‡].
+- **SUS:** dihitung dengan rumus baku. Butir ganjil dikurangi 1, butir genap dikurangkan dari 5, lalu jumlahnya dikali 2,5 sehingga skor berada pada rentang 0–100. Skor di atas 68 dianggap di atas rata-rata, dan kategori ditentukan menurut Bangor dkk. (2009). Karena jumlah peserta kecil, skor dilaporkan secara deskriptif.
+- **Wawancara:** dikelompokkan berdasarkan tema.
 
 **Tabel 3.** Kategori kelayakan
 
@@ -304,39 +321,72 @@ Apa yang membuat percobaan ini berbeda dari kalkulator biasa?
 | Sulit kembali ke susunan keluarga awal setelah mencoba | Ditambah tautan "kembalikan susunan awal" |
 | Perbedaan madzhab kurang menonjol | Baris yang berbeda antarmadzhab diberi penanda |
 
-### 4.5 Respon mahasiswa
+### 4.5 Uji kegunaan
 
-Uji coba dilakukan dalam satu sesi kelas selama 45 menit [CONTOH]. Mahasiswa mengerjakan Percobaan 1 di Lab Hitung, Percobaan 2 di ruang Periksa, dan mengerjakan tiga soal di ruang Latihan. Setelah itu mereka mengisi angket.
+Enam sesi dilaksanakan dalam dua hari [CONTOH]. Hasilnya disajikan dari yang paling sederhana (berhasil atau tidak), lalu apa yang terjadi selama tugas, dan terakhir penilaian peserta.
 
-**Tabel 12.** Respon mahasiswa (n = 30) [CONTOH]
+**a. Keberhasilan tugas**
 
-| Aspek | Persentase | Kategori |
-|---|---|---|
-| Kemudahan | 85% | Sangat baik |
-| Kemanfaatan | 88% | Sangat baik |
-| Ketertarikan | 84% | Sangat baik |
-| Kejelasan alasan di balik hasil | 89% | Sangat baik |
-| **Rata-rata** | **86%** | **Sangat baik** |
+**Tabel 12.** Keberhasilan tugas (n = 6) [CONTOH]
 
-Butir dengan skor tertinggi adalah "Saya jadi paham mengapa bagian seseorang berubah" (91% [CONTOH]). Butir terendah adalah "Saya bisa memakai aplikasi tanpa bantuan" (79% [CONTOH]).
+| Tugas | Berhasil tanpa bantuan | Dengan bantuan | Gagal |
+|---|---|---|---|
+| T1 Lab Hitung (menambah ayah) | 6 | 0 | 0 |
+| T2 Periksa (munasakhat) | 5 | 1 | 0 |
+| T3 Latihan (satu soal) | 6 | 0 | 0 |
+| **Jumlah** | **17 dari 18 (94%)** | 1 | 0 |
 
-Jawaban terbuka mengerucut pada empat tema [CONTOH]:
-- **Melihat langsung dampak perubahan.** Contohnya: "Baru kali ini saya lihat kenapa saudara bisa hilang bagiannya."
-- **Munasakhat jadi bisa diikuti.** Contohnya: "Biasanya saya bingung kenapa jadi 72, di sini kelihatan dari mana."
-- **Kesalahan per kolom membantu.** Contohnya: "Saya tahu salahnya di tashih, bukan dari awal."
-- **Butuh panduan di awal.** Beberapa mahasiswa bingung harus mulai dari ruang mana.
+Satu-satunya tugas yang memerlukan bantuan adalah T2. Peserta menemukan hasil akhirnya, tetapi tidak menemukan cara membuka babak kedua untuk melihat asal 7 saham ibu.
+
+**b. Apa yang terjadi selama tugas (*think aloud*)**
+
+Rekaman memperlihatkan pola yang konsisten [CONTOH]. Pada T1, hampir semua peserta berhenti sejenak setelah menambah ayah, lalu berkomentar ketika melihat kedua saudara berubah menjadi "terhalang". P3 berkata, "Oh, saudaranya hilang karena ada ayah. Berarti bapak lebih kuat dari saudara." Lima dari enam peserta [CONTOH] juga menyadari tanpa diminta bahwa bagian istri dan ibu tidak berubah.
+
+Pada T2, momen bingung paling banyak terjadi di penggabungan dua babak. P5: "Kenapa tiba-tiba 72? Oh, ini dikali 3 sama dikali 7… karena 7 nggak bisa dibagi 3." Empat peserta [CONTOH] mencapai pemahaman ini sendiri setelah membuka langkah penggabungan.
+
+Dari keenam sesi ditemukan tujuh masalah kegunaan (Tabel 13).
+
+**Tabel 13.** Masalah kegunaan dari *think aloud* [CONTOH]
+
+| No | Masalah | Peserta | Keparahan |
+|---|---|---|---|
+| 1 | Tidak tahu cara membuka babak kedua di Periksa | 3 dari 6 | Berat |
+| 2 | Tidak yakin harus mulai dari ruang mana di beranda | 4 dari 6 | Sedang |
+| 3 | Istilah "jami'ah" muncul sebelum dijelaskan | 3 dari 6 | Sedang |
+| 4 | Setelah menambah ayah, sulit kembali ke susunan awal | 2 dari 6 | Sedang |
+| 5 | Kolom "saham" di Latihan disangka rupiah | 2 dari 6 | Ringan |
+| 6 | Tanda "terhalang" kurang terlihat di layar ponsel | 2 dari 6 | Ringan |
+| 7 | Tidak sadar umpan balik per kolom bisa disentuh untuk alasan | 1 dari 6 | Ringan |
+
+**c. Skor SUS**
+
+Rata-rata skor SUS adalah **78,8** [CONTOH], dengan rentang 70,0–87,5 [CONTOH]. Skor ini di atas rata-rata 68 dan masuk kategori *good* [Bangor dkk., 2009]. Butir dengan nilai terendah adalah "Saya perlu belajar banyak hal sebelum bisa memakai aplikasi ini", sejalan dengan masalah no. 2 dan 3 di atas.
+
+**d. Wawancara penutup**
+
+Ketika diminta menjelaskan mengapa bagian ibu menjadi 16, lima dari enam peserta [CONTOH] dapat menyebut dua sumbernya: 9 saham sebagai istri dan 7 saham sebagai ibu dari anak yang menyusul wafat. Jawaban tentang apa yang paling membantu mengerucut pada dua hal: melihat langsung akibat perubahan keluarga, dan langkah yang dibuka satu per satu. Hal yang membingungkan seluruhnya sudah tercakup dalam Tabel 13.
 
 ### 4.6 Evaluasi
 
-Berdasarkan uji coba, dilakukan dua perbaikan [CONTOH]. Pertama, panduan singkat ditambahkan pada kunjungan pertama. Kedua, contoh kasus siap pakai disediakan di Lab Hitung, sehingga pengguna baru dapat langsung mencoba tanpa menyusun keluarga dari nol.
+Masalah kegunaan diperbaiki dengan prioritas sesuai tingkat keparahan (Tabel 14).
+
+**Tabel 14.** Masalah dan perbaikan [CONTOH]
+
+| Masalah | Perbaikan |
+|---|---|
+| 1. Babak kedua sulit dibuka | Linimasa babak selalu tampil di atas pohon, dengan tautan "lihat babak berikutnya" |
+| 2. Bingung mulai dari mana | Beranda menampilkan satu ajakan utama: "coba contoh kasus" |
+| 3. "Jami'ah" muncul sebelum dijelaskan | Arti awam ditampilkan dulu: "asal masalah gabungan dua babak" |
+| 4. Sulit kembali ke susunan awal | Ditambah tautan "kembalikan susunan awal" |
+| 5–7. Masalah ringan | Label kolom diperjelas, tanda "terhalang" diperbesar, petunjuk singkat di umpan balik |
 
 ## 5. Pembahasan
 
-### 5.1 Mengapa "alasan" mendapat skor tertinggi
+### 5.1 Momen paham muncul saat mencoba
 
-Hasil validasi dan respon menunjukkan bahwa ARIF Waris layak dipakai. Namun angka kelayakan saja belum menjelaskan banyak. Yang menarik adalah **di mana** skor tertinggi muncul: pada kejelasan alasan, bukan pada tampilan.
+Hasil validasi dan skor SUS menunjukkan bahwa ARIF Waris layak dan mudah dipakai. Namun yang paling banyak bercerita adalah rekaman *think aloud*. Momen paham hampir selalu muncul pada saat yang sama: ketika peserta **mengubah sesuatu dan melihat alasannya**, bukan ketika membaca hasil.
 
-Temuan ini sejalan dengan perilaku yang ditemukan di tahap analisis. Mahasiswa sudah terbiasa mendapat hasil dari kalkulator, dan memakainya untuk mencocokkan jawaban. Yang belum pernah mereka dapat adalah melihat **rantai keputusan** bekerja. Ketika mereka sendiri yang menambah ayah lalu melihat dua saudara terhalang, aturan "saudara terhalang oleh ayah" berhenti menjadi kalimat hafalan dan menjadi sesuatu yang mereka saksikan. Hal ini mendukung gagasan laboratorium virtual bahwa mengubah satu kondisi lalu mengamati akibatnya membantu pelajar membangun pemahaman [de Jong dkk., 2013].
+Temuan ini sejalan dengan perilaku yang ditemukan di tahap analisis. Mahasiswa sudah terbiasa mendapat hasil dari kalkulator, dan memakainya untuk mencocokkan jawaban. Yang belum pernah mereka dapat adalah melihat **rantai keputusan** bekerja. Ketika mereka sendiri yang menambah ayah lalu melihat dua saudara terhalang ("berarti bapak lebih kuat dari saudara"), aturan "saudara terhalang oleh ayah" berhenti menjadi kalimat hafalan dan menjadi sesuatu yang mereka saksikan. Hal ini mendukung gagasan laboratorium virtual bahwa mengubah satu kondisi lalu mengamati akibatnya membantu pelajar membangun pemahaman [de Jong dkk., 2013].
 
 ### 5.2 Satu aplikasi, tiga kebutuhan
 
@@ -355,32 +405,38 @@ Karena semua ruang memakai satu mesin hitung, angka di penjelasan, tabel, bandin
 
 ### 5.4 Keterbatasan
 
-1. Yang diukur adalah kelayakan dan respon, **bukan** peningkatan hasil belajar.
-2. Jumlah subjek kecil dan berasal dari satu kampus.
+1. Yang diukur adalah kelayakan dan kegunaan, **bukan** peningkatan hasil belajar.
+2. Uji kegunaan melibatkan enam mahasiswa dari satu kampus. Jumlah ini cukup untuk menemukan masalah kegunaan, tetapi skor SUS tidak dapat digeneralisasi ke seluruh mahasiswa.
 3. Pendapat madzhab selain Syafi'i masih bersumber dari kitab sekunder. Madzhab Syafi'i sebagai bawaan sudah dicocokkan ke kitab primer.
-4. Skor kemandirian yang paling rendah menunjukkan bahwa pengguna baru masih memerlukan panduan.
+4. Peserta yang berbicara sambil bekerja dapat bekerja sedikit lebih lambat atau lebih hati-hati daripada biasanya, efek yang umum pada metode *think aloud*.
 5. Profil perilaku pengguna disusun dari wawancara dan angket dengan jumlah terbatas, sehingga perlu dikonfirmasi pada pengguna yang lebih luas, terutama konsultan dan masyarakat umum.
 
 ## 6. Kesimpulan
 
-ARIF Waris berhasil dikembangkan dengan model ADDIE sebagai laboratorium waris digital yang terdiri atas empat ruang: Lab Hitung, Periksa, Banding madzhab, dan Latihan. Rancangannya berangkat dari perilaku tiga kelompok pengguna (pelajar, konsultan, dan masyarakat umum) yang sama-sama ingin melihat alasan di balik angka, dengan kedalaman yang berbeda. Aplikasi ini dinilai sangat layak oleh ahli materi (88% [CONTOH]) dan ahli media (85% [CONTOH]), serta mendapat respon sangat baik dari mahasiswa (86% [CONTOH]). Kekuatan utamanya adalah memperlihatkan alasan di balik setiap perubahan bagian waris dan memberi ruang untuk mencoba.
+ARIF Waris berhasil dikembangkan dengan model ADDIE sebagai laboratorium waris digital yang terdiri atas empat ruang: Lab Hitung, Periksa, Banding madzhab, dan Latihan. Rancangannya berangkat dari perilaku tiga kelompok pengguna (pelajar, konsultan, dan masyarakat umum) yang sama-sama ingin melihat alasan di balik angka, dengan kedalaman yang berbeda. Aplikasi ini dinilai sangat layak oleh ahli materi (88% [CONTOH]) dan ahli media (85% [CONTOH]), serta mudah dipakai menurut uji kegunaan (SUS 78,8 [CONTOH], kategori *good*; 94% tugas selesai tanpa bantuan). Kekuatan utamanya adalah memperlihatkan alasan di balik setiap perubahan bagian waris dan memberi ruang untuk mencoba.
 
-Penelitian selanjutnya disarankan untuk: (1) menguji pengaruh ARIF Waris terhadap hasil belajar dengan desain pretest–posttest; (2) melibatkan lebih banyak kampus serta konsultan dan masyarakat umum sebagai responden; dan (3) mengembangkan pendamping AI (AMIN) yang membantu mengubah cerita keluarga menjadi kasus siap hitung, sesuai kebiasaan masyarakat yang datang membawa cerita, bukan rumusan masalah.
+Penelitian selanjutnya disarankan untuk: (1) menguji pengaruh ARIF Waris terhadap hasil belajar dengan desain pretest–posttest; (2) menguji kegunaan pada konsultan dan masyarakat umum, serta pada lebih banyak kampus; dan (3) mengembangkan pendamping AI (AMIN) yang membantu mengubah cerita keluarga menjadi kasus siap hitung, sesuai kebiasaan masyarakat yang datang membawa cerita, bukan rumusan masalah.
 
 ## Daftar Pustaka
 
 - Ainsworth, S. (2006). DeFT: A conceptual framework for considering learning with multiple representations. *Learning and Instruction, 16*(3), 183–198.
 - Arikunto, S. (2013). *Prosedur Penelitian: Suatu Pendekatan Praktik*. Rineka Cipta. ‡
 - Branch, R. M. (2009). *Instructional Design: The ADDIE Approach*. Springer.
+- Bangor, A., Kortum, P., & Miller, J. (2009). Determining what individual SUS scores mean: Adding an adjective rating scale. *Journal of Usability Studies, 4*(3), 114–123.
+- Brooke, J. (1996). SUS: A "quick and dirty" usability scale. Dalam P. W. Jordan dkk. (Ed.), *Usability Evaluation in Industry* (hlm. 189–194). Taylor & Francis.
 - Christensen, C. M., Hall, T., Dillon, K., & Duncan, D. S. (2016). *Competing Against Luck: The Story of Innovation and Customer Choice*. Harper Business. ‡
 - de Jong, T., Linn, M. C., & Zacharia, Z. C. (2013). Physical and virtual laboratories in science and engineering education. *Science, 340*(6130), 305–308.
+- Ericsson, K. A., & Simon, H. A. (1993). *Protocol Analysis: Verbal Reports as Data* (ed. revisi). MIT Press. ‡
 - Harmen, dkk. (2019). [Judul aplikasi waris berbasis web]. *JURIKOM*. ‡
 - Hidayat, A., & Nur, M. (2022). Kesulitan mahasiswa dalam menyelesaikan masalah faraidh. [Jurnal]. ‡
 - Hukumonline. (2021). Mau tahu perhitungan harta waris? Yuk intip kalkulator waris Islam. https://www.hukumonline.com/berita/a/mau-tahu-perhitungan-harta-waris-yuk-intip-kalkulator-waris-islam-lt6078f2b54db33
 - Minarni, dkk. (2017). Aplikasi waris berbasis web dengan forward chaining. *JOIN (Jurnal Online Informatika), 2*(2).
 - NU Online. (2023). NU Online Super App hadirkan fitur baru kalkulator waris. https://nu.or.id/nasional/nu-online-super-app-hadirkan-fitur-baru-kalkulator-waris-iOZ2Y
+- Nielsen, J. (1994). Severity ratings for usability problems. Nielsen Norman Group. ‡
+- Nielsen, J. (2000). Why you only need to test with 5 users. Nielsen Norman Group. https://www.nngroup.com/articles/why-you-only-need-to-test-with-5-users/
 - Pratama, R. (2020). Laboratorium virtual sebagai media pembelajaran. [Jurnal]. ‡
 - Rahmawati, S. (2021). Analisis kesalahan mahasiswa dalam perhitungan waris. [Jurnal]. ‡
+- Sharfina, Z., & Santoso, H. B. (2016). An Indonesian adaptation of the System Usability Scale (SUS). *ICACSIS*. ‡
 - Zufria, I., & Azhari, M. (2017). Sistem pakar pembagian waris. *Query: Jurnal Sistem Informasi*. ‡
 
 ---
@@ -394,6 +450,11 @@ Penelitian selanjutnya disarankan untuk: (1) menguji pengaruh ARIF Waris terhada
    - Kalau sempat, tanyakan 3–5 orang awam yang pernah mengurus waris tentang apa yang paling sulit dijelaskan ke keluarga.
    - Ganti semua angka [CONTOH] dan kutipan di 4.1 dengan hasil asli. Jika ada temuan yang tidak muncul di data, hapus.
 3. **Validasi ahli:** kirim tautan aplikasi + angket ±15 butir ke 2 ahli materi dan 2 ahli media.
-4. **Respon mahasiswa:** satu sesi kelas 45 menit, dengan skenario seperti di 4.5, lalu angket ±15 butir + 2 pertanyaan terbuka.
+4. **Uji kegunaan (1-on-1):**
+   - Rekrut 6 mahasiswa dengan nilai faraidh beragam. Jadwalkan 40 menit per orang, 3 sesi per hari.
+   - Siapkan: laptop atau ponsel dengan perekam layar + suara (OBS, atau rekam Zoom), lembar skenario 3 tugas, SUS versi Indonesia (Google Form), dan lembar catatan berisi kolom tugas | berhasil? | momen bingung (menit + kutipan) | momen paham.
+   - Setelah tiap sesi, langsung tulis 3–5 temuan selagi ingat. Rekaman hanya dibuka ulang untuk mengambil kutipan.
+   - SUS dihitung di spreadsheet dengan rumus baku. Temuan bingung dikumpulkan, digabung yang sama, dihitung berapa peserta yang mengalaminya, lalu diberi tingkat keparahan.
+   - Minta persetujuan rekaman di awal sesi, dan samarkan nama peserta (P1–P6) di artikel.
 5. **Uji fungsi:** jalankan 15 skenario dan isi tabel "diharapkan vs keluar".
 6. Ganti semua [CONTOH] dan ‡ dengan data dan sumber asli.
