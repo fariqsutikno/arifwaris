@@ -89,10 +89,11 @@ export function Peringkat({ sesi, repo }: { sesi: Sesi | null; repo: RepoAkun | 
           </section>
           <div className="kolom-peringkat">
             {pekan.status === 'siap' && pekan.isi.xp > 0 && <AsalXp pekan={pekan.isi} />}
-            <details className="panel-peringkat">
+            {/* Tamu sudah membaca kalimat ini di hero. */}
+            {sesi && <details className="panel-peringkat">
               <summary>{t('akun.cara_mendapat_xp')}</summary>
               <p>{t('akun.xp_dari_pelajaran_soal_dan_kuis')}</p>
-            </details>
+            </details>}
           </div>
         </div>
       )}
