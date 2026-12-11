@@ -173,3 +173,28 @@ Perlu keputusan sebelum mockup:
 2. Boleh memakai data "Sedang" di mockup (pembanding pekan lalu, papan Rutin, rincian XP), dengan catatan butuh kerja backend?
 3. Panel "Cara dapat XP" ditampilkan terbuka atau terlipat?
 4. Posisi di luar 50 besar: tetap angka (#287) atau kelompok ("di atas separuh peserta")?
+
+## 8. Keputusan pemilik (2026-12-11)
+
+1. Mockup boleh memakai data "Sedang" (pembanding pekan lalu, papan Rutin, rincian XP); dicatat sebagai kerja backend.
+2. Panel "Cara dapat XP" **terlipat**.
+3. Posisi di luar 50 besar diserahkan ke UX. Keputusan: angka pasti hanya tampil untuk dirinya sendiri di hero, selalu
+   dengan konteks "dari N peserta"; bila di luar 50 besar, hero mendahulukan pembanding diri (XP pekan ini vs pekan lalu,
+   hari aktif) dan target ambang ("20 XP lagi ke 50 besar"). Daftar publik tetap berhenti di 50, barismu disambung dengan "…".
+4. Arah yang dibuat mockupnya: K1, K2, K4 (usulan, tidak dibantah).
+5. **Papan tidak boleh memandulkan cara belajar** → bagian 9.
+
+## 9. Penjaga cara belajar
+
+Risikonya L3: pengguna mengejar angka, bukan paham. Penjaga yang wajib ada di semua alternatif:
+
+| # | Penjaga | Alasan |
+|---|---|---|
+| B1 | Papan **tidak mengubah aturan XP**: tetap hanya pertama kali benar per konten, bantuan di tangga bantuan tetap mengurangi XP, jawaban salah 0 | Mengulang soal yang sama atau membuka jawaban tidak bisa dipakai menaikkan peringkat |
+| B2 | Ajakan dari papan mengarah ke **langkah belajar berikutnya** milik pengguna (lanjutkan pelajaran yang terbuka, soal berikutnya di modul yang sedang dikerjakan), bukan "kerjakan soal termudah" | Target dekat jadi pintu ke kurikulum, bukan ke pengumpulan poin |
+| B3 | "Cara dapat XP" menyebut bahwa XP ikut tingkat kesulitan dan berkurang bila memakai bantuan, dengan nada netral | Jujur soal aturan; tidak mendorong menghindari bantuan saat memang perlu, cukup memberi tahu |
+| B4 | Papan **tidak tampil** di layar Belajar, Latihan, Kuis, atau Hasil; tidak ada angka peringkat di tengah sesi | Mekanik game hanya di jalur mandiri, tidak menyela saat berpikir |
+| B5 | Tanpa hitung mundur berdetak, tanpa notifikasi baru dari papan, tanpa nama orang dalam target | Tekanan waktu dan sosial mendorong menebak cepat |
+| B6 | Papan Rutin (K4) menghargai hari aktif, yang syaratnya tetap kegiatan belajar terbit (definisi spec) | Konsistensi lebih dekat ke kebiasaan belajar daripada jumlah XP |
+| B7 | Tidak menampilkan soal, topik, atau modul yang dikerjakan orang lain; rincian per jenis hanya untuk diri sendiri | Isi soal rahasia; mencegah "ikut-ikutan soal yang XP-nya besar" |
+| B8 | Rincian XP pribadi menampilkan **jenis kegiatan** (pelajaran, soal, kuis, hari aktif) supaya terlihat bila semua XP dari satu jenis | Pengguna sendiri bisa melihat keseimbangan belajarnya |
