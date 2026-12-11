@@ -91,12 +91,20 @@ details.panel summary{font:600 16px var(--display)}
 .jalur i{display:block;height:100%;background:var(--orange);border-radius:99px;transform-origin:left;animation:isi .9s .2s cubic-bezier(.2,.8,.2,1) both}
 .jalur-ket{display:flex;justify-content:space-between;font-size:13px;color:var(--muted);margin-top:4px}
 
-/* asal XP */
-.asal{display:grid;gap:7px;margin-top:10px}
-.asal div{display:grid;grid-template-columns:7.5em minmax(0,1fr) 3em;gap:10px;align-items:center;font-size:14px}
-.asal .bar{height:8px;border-radius:99px;background:var(--sunken);overflow:hidden}
-.asal .bar i{display:block;height:100%;background:var(--hijau);border-radius:99px;transform-origin:left;animation:isi .8s .2s cubic-bezier(.2,.8,.2,1) both}
-.asal b{text-align:right;font:600 14px var(--display)}
+/* asal XP: satu bar bertumpuk + keterangan warna; warna = gradasi hijau, urut dari terbesar */
+.asal-bar{display:flex;gap:2px;height:14px;border-radius:99px;overflow:hidden;margin-top:12px;transform-origin:left;animation:isi .8s .2s cubic-bezier(.2,.8,.2,1) both}
+.asal-bar i{min-width:4px}
+.asal-ket{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 14px;margin-top:12px;font-size:14px}
+.asal-ket div{display:flex;align-items:center;gap:8px}
+.asal-ket .warna{width:10px;height:10px;border-radius:3px;flex:none}
+.asal-ket b{margin-left:auto;font:600 14px var(--display)}
+.asal-ket .kosong{color:var(--muted)}
+.asal-ket .kosong .warna{background:none!important;border:1.5px dashed var(--outline)}
+
+/* perubahan dari pekan lalu */
+.ubah{display:inline-flex;align-items:center;gap:5px;padding:3px 10px 3px 7px;border-radius:99px;background:rgba(255,255,255,.16);color:#fff;font:600 14px var(--sans)}
+.ubah svg{width:16px;height:16px;flex:none}
+.k1 .kalimat .ubah{margin-right:8px}
 
 /* K1 */
 .k1{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;align-items:end;margin-top:10px}
@@ -165,7 +173,7 @@ details.panel summary{font:600 16px var(--display)}
   .k1 .besar{font-size:48px}
   .k2 h2.judul{font-size:24px}
   .hari i{width:20px;height:20px}
-  .asal div{grid-template-columns:6.5em minmax(0,1fr) 2.6em}
+  .asal-ket{grid-template-columns:1fr}
   .panel .br .hari{display:none} /* di HP nama lebih penting dari tujuh kotak hari */
 }
 </style>
@@ -247,11 +255,21 @@ const caraXp=i=>`<details class="panel masuk" style="--i:${i}"><summary>Cara men
   <tr><td>Pelajaran selesai</td><td class="n" colspan="3">10</td></tr>
   <tr><td>Hari belajar</td><td class="n" colspan="3">2</td></tr></tbody></table>
   <p class="ket-xp">XP hanya dihitung saat pertama kali. Mengulang soal tetap berguna untuk belajar, tapi tidak menambah XP. Bantuan di soal hitung mengurangi XP soal itu.</p></details>`;
+const WARNA_ASAL=["#0f3a38","#1f6f5c","#5fa38c","#a8cfc0"];
 function asalXp(no,total,i){
-  const a=asalUntuk(no,total),maks=Math.max(...a.map(x=>x[1]),1);
-  return `<section class="panel masuk" style="--i:${i}"><h2>Asal XP-mu pekan ini</h2><p class="sub">Hanya terlihat olehmu.</p>
-  <div class="asal">${a.map(([n,x])=>`<div><span>${n}</span><span class="bar"><i style="width:${x/maks*100}%"></i></span><b class="num">${x}</b></div>`).join("")}</div>
-  ${a[1][1]===0?`<p class="ket-xp">Belum ada soal hitung pekan ini. <button class="tautan">Buka Latihan</button></p>`:""}</section>`;
+  const a=asalUntuk(no,total).sort((x,y)=>y[1]-x[1]).map(([n,x],k)=>({n,x,warna:WARNA_ASAL[k]}));
+  const isi=a.filter(o=>o.x>0),kosong=a.filter(o=>o.x===0);
+  return `<section class="panel masuk" style="--i:${i}"><h2>Asal XP-mu pekan ini</h2><p class="sub">${fmt(total)} XP. Hanya terlihat olehmu.</p>
+  <div class="asal-bar" role="img" aria-label="${isi.map(o=>`${o.n} ${o.x} XP`).join(", ")}">${isi.map(o=>`<i style="flex:${o.x};background:${o.warna}"></i>`).join("")}</div>
+  <div class="asal-ket">${[...isi,...kosong].map(o=>`<div${o.x?"":' class="kosong"'}><span class="warna" style="background:${o.warna}"></span><span>${o.n}</span><b class="num">${o.x}</b></div>`).join("")}</div>
+  ${kosong.some(o=>o.n==="Soal hitung")?`<p class="ket-xp">Belum ada soal hitung pekan ini. <button class="tautan">Buka Latihan</button></p>`:""}</section>`;
+}
+// naik = panah atas, turun = panah bawah, tetap = garis; turun sengaja tidak merah supaya tidak terasa hukuman
+const PANAH={naik:'<path d="M8 13V3M3.5 7.5 8 3l4.5 4.5"/>',turun:'<path d="M8 3v10M3.5 8.5 8 13l4.5-4.5"/>',tetap:'<path d="M3 8h10"/>'};
+function ubahPeringkat(lalu,kini){
+  const arah=kini<lalu?"naik":kini>lalu?"turun":"tetap",selisih=Math.abs(lalu-kini);
+  const teks=arah==="tetap"?"Sama seperti pekan lalu":`${arah==="naik"?"Naik":"Turun"} ${selisih} peringkat`;
+  return `<span class="ubah"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${PANAH[arah]}</svg>${teks}</span>`;
 }
 const lanjutBelajar=`<div class="lanjut"><span>Terakhir dibuka: Harta dibereskan dulu, baru dibagi</span><button class="pil">Lanjutkan belajar</button></div>`;
 const tamu=judul=>`<div class="tamu"><h2>${judul}</h2><p>Masuk dengan akun Google untuk mencatat XP dan hari belajarmu di semua perangkat. Kamu bisa memilih tidak tampil di papan.</p><p><button class="pil">Masuk dengan Google</button></p></div>`;
@@ -263,9 +281,7 @@ function k1(kd){
     <div class="isi"><section class="panel masuk"><h2>${JUMLAH} peserta pekan ini</h2><ol class="daftar">${potong(peserta,[1,2,3,4,5])}</ol>
       <details><summary>Sampai peringkat 50</summary><ol class="daftar">${potong(peserta,limaPuluh.slice(5))}</ol></details></section>${caraXp(1)}</div>`;
   const no=+kd,daftar=pasangKamu(no),saya=daftar[no-1],t=targetDekat(daftar,saya),lalu={no:PERINGKAT_PEKAN_LALU[no],xp:Math.round(saya.xp*XP_PEKAN_LALU_RASIO)};
-  const kalimat=no<=50
-    ?`Naik ${lalu.no-no} peringkat dari pekan lalu. XP-mu <b>${saya.xp}</b>, pekan lalu ${lalu.xp}.`
-    :`Pekan ini kamu mengumpulkan <b>${saya.xp} XP</b>, pekan lalu ${lalu.xp}.`;
+  const kalimat=`${ubahPeringkat(lalu.no,no)}XP-mu <b>${saya.xp}</b>, pekan lalu ${lalu.xp}.`;
   return `<header class="hero"><div class="bilah"><h1>Papan peringkat</h1>${segmen}</div>${pekan}
     <div class="k1">
       <div>
