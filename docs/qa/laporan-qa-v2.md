@@ -4,11 +4,11 @@
 |---|---|
 | **Aplikasi** | `apps/web` (Arif Waris), dijalankan lokal di `localhost:5173-5176` |
 | **Tanggal uji** | 11 Desember 2026 |
-| **Penguji** | Sebelas agen: C1 (copywriting, kode), K1 (Latihan, Belajar, Beranda, PWA, kode), L1 dan L1b (Lab: pintu dan wizard), L2 (Hasil), L3 dan L3b (Periksa, kasus khusus, Kasusmu, Bagikan, contoh), S1 (keamanan, kode + katalog Supabase), V1 (sapuan visual), **G2** (konsistensi gaya Logivo, probe `getComputedStyle` 1440 dan 390 + kode), **L4** (Lab Hitung menyeluruh: 22 jenis ahli waris, kondisi, harta, kombinasi, 1024×768) |
-| **Cara uji** | Sebagai **tamu** (tanpa login). Browser untuk L1, L1b, L2, L3, L3b, L4, G2, V1; **tanpa browser** (hanya kode dan teks) untuk C1, K1, S1. Bukti: ✅ terlihat di layar, 🧾 `file:baris`, 👀 belum pasti |
+| **Penguji** | Empat belas agen: C1 (copywriting, kode), K1 (Latihan, Belajar, Beranda, PWA, kode), L1 dan L1b (Lab: pintu dan wizard), L2 (Hasil), L3 dan L3b (Periksa, kasus khusus, Kasusmu, Bagikan, contoh), S1 (keamanan, kode + katalog Supabase), V1 (sapuan visual), **G2** (konsistensi gaya Logivo, probe `getComputedStyle` 1440 dan 390 + kode), **L4** (Lab Hitung menyeluruh: 22 jenis ahli waris, kondisi, harta, kombinasi, 1024×768), **W1** (perjalanan kunci tiga persona: awam di HP 390, pelajar 1440, konsultan 1024), **G1** (PWA di build produksi `localhost:4173`), **R1** (cek ulang butir v1 + menu simpul pohon, Tur, halaman pendukung 360, Hasil 1024) |
+| **Cara uji** | Sebagai **tamu** (tanpa login). Browser untuk L1, L1b, L2, L3, L3b, L4, G2, V1, W1, G1, R1; **tanpa browser** (hanya kode dan teks) untuk C1, K1, S1. Bukti: ✅ terlihat di layar, 🧾 `file:baris`, 👀 belum pasti |
 | **Dasar angka fikih** | Hanya `docs/kb/16_kasus_uji.md` dan `docs/kb/18_matriks_khilaf.md` |
 | **Bahan pembanding** | `laporan-qa-v1.md`, `_artikel-v3.2.md` (klaim laboratorium), `_brief-agen.md` |
-| **Penyusun** | Penggabungan sebelas berkas `docs/qa/temuan/*.md`; duplikat antaragen digabung dan ID asal disebut |
+| **Penyusun** | Penggabungan empat belas berkas `docs/qa/temuan/*.md`; duplikat antaragen digabung dan ID asal disebut |
 
 > **Catatan keamanan penting.** Rahasia `x-cron` untuk pengiriman push pernah tampil di keluaran audit S1 (hasil `select command from cron.job`). Anggap **sudah terekspos**: putar (rotasi) `CRON_RAHASIA` di Supabase, perbarui jadwal cron dan fungsi `kirim-push`, lalu simpan nilainya di Vault. Lihat SEC-001 dan bagian 6. Laporan ini tidak memuat nilainya.
 
@@ -18,46 +18,48 @@
 
 ### 1.1 Jumlah temuan
 
-Sebelum digabung ada **±604 temuan mentah** dari sebelas agen. Setelah duplikat antaragen digabung dan butir 🟡/💡 yang sejenis dikelompokkan, laporan ini memuat **236 butir** (🔴 dan 🟠 hampir semuanya satu baris sendiri; 🟡/💡 sering mewakili beberapa temuan mentah, ID asalnya tercatat di kolom "Asal").
+Sebelum digabung ada **±651 temuan mentah** dari empat belas agen. Setelah duplikat antaragen digabung dan butir 🟡/💡 yang sejenis dikelompokkan, laporan ini memuat **270 butir** (🔴 dan 🟠 hampir semuanya satu baris sendiri; 🟡/💡 sering mewakili beberapa temuan mentah, ID asalnya tercatat di kolom "Asal").
 
 | Prioritas | Artinya | Jumlah butir |
 |---|---|---|
-| 🔴 **Tinggi** | Rusak, data salah, menyesatkan, celah, atau buntu. Perbaiki lebih dulu. | **10** |
-| 🟠 **Sedang** | Mengganggu alur, ada jalan keluar. | **129** |
-| 🟡 **Rendah** | Kurang rapi atau kurang nyaman. | **81** |
-| 💡 **Peluang UX** | Bukan bug; saran dengan alasan perilaku pengguna. | **16** |
+| 🔴 **Tinggi** | Rusak, data salah, menyesatkan, celah, atau buntu. Perbaiki lebih dulu. | **11** |
+| 🟠 **Sedang** | Mengganggu alur, ada jalan keluar. | **138** |
+| 🟡 **Rendah** | Kurang rapi atau kurang nyaman. | **100** |
+| 💡 **Peluang UX** | Bukan bug; saran dengan alasan perilaku pengguna. | **21** |
 
 Verifikasi 🔴: dari **18 temuan 🔴 mentah**, **10 tetap 🔴**, **4 digabung** ke butir lain (L1-051, L3-023, L3-073 ke LAB-001; L2-005 ke LAB-003), dan **4 diturunkan** karena bukti kode tidak sekuat klaim: K1-091 (PWA-001, 👀 belum dibuktikan), L3-001 (PRK-001, hanya terbukti pada berkas impor; wizard punya pertanyaannya), L2-001 (HSL-003, ada jalan lewat wizard), L2-004 (HSL-004, banding madzhab ada di mode Belajar).
 
 **Penambahan G2 dan L4 (11 Desember 2026, sore):** dua agen tambahan menyumbang 68 temuan mentah (G2 konsistensi gaya Logivo 34, L4 Lab Hitung menyeluruh 34; tidak ada 🔴). Sebanyak 12 digabung ke butir lama (tercatat di kolom Asal), sehingga **56 butir baru**: 🟠 21, 🟡 29, 💡 6. L4 menambah 27 butir LAB-052..LAB-078 (bagian 5.1); G2 menambah 29 butir GAY-001..GAY-029 (bagian 5.11).
 
+**Penambahan W1, G1, R1 (11 Desember 2026, malam):** tiga agen tambahan menyumbang 47 temuan mentah (W1 perjalanan tiga persona 20, G1 PWA di build produksi 11, R1 cek ulang v1 dan sisa area 16; baris W1-021 hanya penanda lubang cakupan dan tidak dihitung). Sebanyak 13 digabung ke butir lama (W1-003, 007, 008, 009, 013, 015, 016, 017 dan G1-003, 007, 008, 010, 011; tercatat di kolom Asal), sehingga **34 butir baru**: 🔴 1 (LAB-079, diverifikasi langsung di `komponen.css:1206`), 🟠 10, 🟡 18, 💡 5. Satu butir dipindah: **PWA-001 turun dari 🟠 ke 🟡** karena G1 membantah premis chunk lazy per rute. Dua butir PWA sebagian terbantah (PWA-002: rute luring jalan setelah kunjungan ke-2; PWA-005: ikon maskable aman, nama manifest disengaja). Butir v1 yang dicek ulang R1 tercatat di Lampiran A (90 ID).
+
 ### 1.2 Jumlah per fitur
 
 | Fitur | Kode | 🔴 | 🟠 | 🟡 | 💡 | Total |
 |---|---|---|---|---|---|---|
-| Lab Hitung (pintu, wizard, Kasusmu, impor) | LAB | 3 | 37 | 34 | 4 | 78 |
-| Hasil dan penjelasan | HSL | 2 | 22 | 6 | 1 | 31 |
+| Lab Hitung (pintu, wizard, Kasusmu, impor) | LAB | 4 | 37 | 40 | 5 | 86 |
+| Hasil dan penjelasan | HSL | 2 | 27 | 9 | 3 | 41 |
 | Periksa, kasus khusus, contoh jadi | PRK | 0 | 6 | 3 | 1 | 10 |
-| Latihan | LAT | 0 | 9 | 2 | 1 | 12 |
+| Latihan | LAT | 0 | 10 | 3 | 1 | 14 |
 | Belajar / materi | BLJ | 0 | 4 | 1 | 1 | 6 |
-| Beranda, Peringkat, FAQ, Rujukan, Tur | BRD | 1 | 8 | 4 | 1 | 14 |
-| **Tampilan rusak (360/390/768/1024)** | VIS | 3 | 11 | 2 | 1 | 17 |
+| Beranda, Peringkat, FAQ, Rujukan, Tur | BRD | 1 | 9 | 6 | 2 | 18 |
+| **Tampilan rusak (360/390/768/1024)** | VIS | 3 | 12 | 4 | 1 | 20 |
 | Keamanan dan validasi | SEC | 0 | 6 | 4 | 1 | 11 |
-| PWA dan offline | PWA | 0 | 4 | 2 | 0 | 6 |
+| PWA dan offline | PWA | 0 | 5 | 6 | 1 | 12 |
 | Copywriting | CPY | 1 | 12 | 8 | 1 | 22 |
-| **Konsistensi gaya Logivo** | GAY | 0 | 10 | 15 | 4 | 29 |
-| **Jumlah** | | **10** | **129** | **81** | **16** | **236** |
+| **Konsistensi gaya Logivo** | GAY | 0 | 10 | 16 | 4 | 30 |
+| **Jumlah** | | **11** | **138** | **100** | **21** | **270** |
 
 ### 1.3 Vonis
 
-**Siap uji kegunaan penelitian (think aloud + SUS, tugas T1-T3)? BELUM, tetapi dekat.** Mesinnya benar: 22 dari 24 kasus KB 16 yang bisa dimasukkan tepat sampai ke rupiah; M1-M12 munasakhat cocok; pembulatan eksak. Yang menghalangi bukan angka, melainkan tiga hal:
-1. **Peserta bisa buntu di pintu masuk.** LAB-001 (kartu "saudara kakek" menolak Lanjut pada hampir setiap keluarga yang kakek-neneknya sudah wafat) menghalangi T1 dan semua kasus nyata; LAB-002 ("Belum tahu" dijanjikan boleh, ternyata tak menghasilkan apa pun); LAB-003 (angka ×100 diam-diam).
+**Siap uji kegunaan penelitian (think aloud + SUS, tugas T1-T3)? BELUM, tetapi dekat.** Mesinnya benar: 22 dari 24 kasus KB 16 yang bisa dimasukkan tepat sampai ke rupiah; M1-M12 munasakhat cocok; pembulatan eksak. Uji persona W1 (tanpa petunjuk) menegaskan: semua angka tiga persona cocok hitung tangan dan Tabel 7-8 artikel; T1 selesai dalam 4 klik, T2 benar dengan ±15 aksi, T3 pada percobaan ke-3 (SUS perkiraan ahli ±58 awam HP, ±74 pelajar, ±64 konsultan; bukan skor peserta, lihat bagian 3). Yang menghalangi bukan angka, melainkan tiga hal:
+1. **Peserta bisa buntu di pintu masuk.** LAB-001 (kartu "saudara kakek" menolak Lanjut pada hampir setiap keluarga yang kakek-neneknya sudah wafat) menghalangi T1 dan semua kasus nyata (W1 tidak mengulanginya pada satu jalur awam, jadi seberapa sering terjadi belum pasti); LAB-079 (🔴 baru dari R1: simpul pohon tak bisa diketuk dengan mouse/sentuhan, sehingga tandai wafat, tambah mertua, dan ubah nama lewat pohon di jalur Belajar tak terjangkau); LAB-002 ("Belum tahu" dijanjikan boleh, ternyata tak menghasilkan apa pun); LAB-003 (angka ×100 diam-diam).
 2. **Artikel menjanjikan lebih dari yang ada.** "Bisa dicoba dengan perbandingan sebelum dan sesudah" tidak ada (HSL-001), "kembalikan susunan awal" tidak ada dan percobaan menimpa kasus tersimpan (HSL-002), banding madzhab berdampingan hanya di mode Belajar (HSL-004), jembatan materi ke Lab satu arah (PRK-005). Bagian klaim ini harus diubah atau fiturnya ditambah (bagian 2.2).
 3. **Tampilan di tablet dan HP rusak untuk navigasi dan dialog** (VIS-001..003), dan kanal laporan masalah mengarah ke URL placeholder (BRD-001), padahal peserta akan memakainya.
 
-Syarat minimum sebelum sesi peserta pertama: LAB-001, LAB-002, LAB-003, HSL-002, VIS-001, VIS-002, VIS-003, BRD-001, CPY-001 beres, dan bagian artikel "bisa dicoba / banding madzhab" disesuaikan dengan kenyataan.
+Syarat minimum sebelum sesi peserta pertama: LAB-079, LAB-001, LAB-002, LAB-003, HSL-002, HSL-032 (modal alasan terpotong di HP), VIS-001, VIS-002, VIS-003, BRD-001, CPY-001 beres, dan bagian artikel "bisa dicoba / banding madzhab" disesuaikan dengan kenyataan.
 
-**Layak jual? BELUM.** Selain syarat di atas: (a) lencana "Draf, belum direview tim keilmuan" di hampir setiap layar (HSL-014) membuat produk tampak belum resmi; (b) tautan tim masih "PLACEHOLDER (tebakan)" (BRD-002); (c) klaim privasi di FAQ bertentangan dengan Kebijakan Privasi (CPY-001) dan "isi soal rahasia" tak terjaga di server (SEC-003); (d) offline belum memenuhi janji (PWA-002); (e) mode Arab baru 24% terjemah dan tampak rusak (CPY-014, VIS-012); (f) tak ada cetak (HSL-019); (g) gaya Logivo belum merata: Peringkat, Kebijakan Privasi, Syarat, dan pesan galat `#/k/` masih bergaya lama dan halaman hukum tak punya tautan Kembali atau kaki halaman (GAY-001..005); (h) angka kewajiban yang tak masuk akal (jenazah/hutang/wasiat melebihi harta) tampil tanpa peringatan (LAB-052, LAB-053, LAB-009) dan wala', riqq, murtad, li'an tak punya tempat serta tak disebut "belum didukung" (LAB-055, LAB-056). Nilai jual utamanya (hasil benar, penjelasan berlapis, banding madzhab, munasakhat) kuat; yang kurang adalah kerapian dan kejujuran klaim.
+**Layak jual? BELUM.** Selain syarat di atas: (a) lencana "Draf, belum direview tim keilmuan" di hampir setiap layar (HSL-014) membuat produk tampak belum resmi; (b) tautan tim masih "PLACEHOLDER (tebakan)" (BRD-002); (c) klaim privasi di FAQ bertentangan dengan Kebijakan Privasi (CPY-001) dan "isi soal rahasia" tak terjaga di server (SEC-003); (d) offline baru jalan setelah kunjungan kedua dan tanpa indikator (PWA-002), kunjungan pertama memuat ±770 KB gzip tanpa pemecahan bundel (PWA-007); (e) mode Arab baru 24% terjemah dan tampak rusak (CPY-014, VIS-012); (f) tak ada cetak (HSL-019, dikonfirmasi W1); (g) gaya Logivo belum merata: Peringkat, Kebijakan Privasi, Syarat, dan pesan galat `#/k/` masih bergaya lama dan halaman hukum tak punya tautan Kembali atau kaki halaman (GAY-001..005); (h) angka kewajiban yang tak masuk akal (jenazah/hutang/wasiat melebihi harta) tampil tanpa peringatan (LAB-052, LAB-053, LAB-009) dan wala', riqq, murtad, li'an tak punya tempat serta tak disebut "belum didukung" (LAB-055, LAB-056). Nilai jual utamanya (hasil benar, penjelasan berlapis, banding madzhab, munasakhat) kuat; yang kurang adalah kerapian dan kejujuran klaim.
 
 ---
 
@@ -72,19 +74,19 @@ Skor: ✅ terbukti · ⚠️ sebagian atau dengan syarat · ❌ tidak terbukti.
 | **Empat ruang** (Tabel 6): Lab Hitung, Periksa, Banding madzhab, Latihan | Ruang ada. Nama di UI: "ArifLab", "Lab Hitung", "Bandingkan madzhab" (beda dengan artikel) | ⚠️ | CPY-002 |
 | **Lab Hitung**: "menyusun keluarga ... lalu mengubah anggota dan mengamati dampaknya" | Menyusun keluarga bisa, tetapi buntu pada keluarga yang kakek-neneknya wafat; mengubah anggota di Hasil hanya jumlah jenis yang sudah ada | ⚠️ | LAB-001, HSL-003 |
 | **Periksa**: cerita per babak "di atas pohon" | Ada kisah per babak di `/langkah/4`, tetapi tanpa linimasa/heading, halaman 5.474 px untuk 5 babak; di 360 pohon dulu, cerita di 1.057 px | ⚠️ | PRK-004 |
-| **Banding madzhab**: empat madzhab berdampingan, perbedaan disorot | Hasil biasa hanya membuka dialog "pilih satu"; tabel berdampingan hanya di mode Belajar; kasus radd di Hanbali/Hanafi/Maliki TIDAK_DIDUKUNG | ❌ | HSL-004 |
-| **Latihan**: umpan balik per kolom, bantuan bertahap | Ada (kolom ditandai, petunjuk setelah 2 usaha); keadaan bantuan hilang saat muat ulang | ✅ | LAT-006, LAT-007 |
+| **Banding madzhab**: empat madzhab berdampingan, perbedaan disorot | Hasil biasa hanya membuka dialog "pilih satu"; tabel berdampingan hanya di mode Belajar; kasus radd di Hanbali/Hanafi/Maliki TIDAK_DIDUKUNG | ❌ (dikonfirmasi W1) | HSL-004, HSL-038 |
+| **Latihan**: umpan balik per kolom, bantuan bertahap | Ada (kolom ditandai, petunjuk setelah 2 usaha); keadaan bantuan hilang saat muat ulang | ✅ | LAT-006, LAT-007, LAT-013 |
 | **Prinsip 1 Berlapis** (siapa dapat berapa, alasan satu kalimat, langkah/tabel/rujukan) | Ketiga lapis ada; lapis 3 padat; "Kenapa begitu?" hanya judul rujukan + kode mentah | ⚠️ | HSL-012, HSL-013 |
 | **Prinsip 2 Bisa dicoba** ("ditambah, dihapus, diubah langsung dari hasil ... perbandingan sebelum dan sesudah") | Hanya jumlah jenis yang ada; jenis baru pindah ke wizard; **tak ada** sebelum/sesudah | ❌ | HSL-001, HSL-003 |
 | **Prinsip 3 Arti awam dulu, maks. satu istilah baru per langkah** | Arti awam di kalimat ya; batas satu istilah dilanggar di tashih, radd, bagian awal, mafqud, 1-1, 7-2 | ⚠️ | HSL-012, BLJ-003 |
 | **Prinsip 4 Salah itu informatif** | Latihan ✅; kuis mode langsung membocorkan jawaban tanpa kesempatan kedua; wizard menulis "Pilihan Ya atau Tidak belum dipilih" pada kontrol yang tak ada | ⚠️ | LAT-004, LAB-001 |
 | **Prinsip 5 Satu sumber angka** (pohon, tabel, langkah, banding madzhab, kunci soal) | Daftar, pohon, tabel, langkah, modal, Bagikan sama untuk 22 kasus. Selisih: haml Rp 2 tak dilaporkan; beranda memakai dua sumber (23 soal vs bank); teks Bagikan M2 tak menyebut kasus berlapis | ⚠️ | HSL-024, BRD-003, HSL-023 |
 | **Pola papan tulis** (tanya → aturan → keluarga ini → hitung+alasan → jembatan) | Konsisten di tahap 1-3 dan 5; tashih dan radd menumpuk 3-6 ide | ⚠️ | HSL-012 |
-| **Percobaan 1** (istri, ibu, 2 saudara kandung; ashl 12 → tashih 24; lalu tambah ayah) | Kondisi awal: angka tepat (6/4/7/7), tashih dijelaskan ✅. "Tambah ayah" tidak langsung dari Hasil dan tanpa sebelum/sesudah; wizard bisa buntu | ❌ (angka ✅) | HSL-001, HSL-003, LAB-001 |
-| **Percobaan 2** (munasakhat M2: 24 lalu 3, jami'ah 72, istri 16 = 9 + 7) | Angka cocok KB; penurunan 72 tersaji, tetapi "9 + 7" tidak ditulis di Hasil dan alasan tabayun tidak berarti awam | ⚠️ | HSL-023, PRK-003 |
-| **T1** (menambah ayah di Lab) | Berisiko gagal: jalur wizard buntu bila kakek wafat (L1: TC-A14 Gagal) | ❌ (disimpulkan) | LAB-001 |
-| **T2** (Periksa, "berapa bagian ibu, dari siapa") | 16 terlihat di daftar, dua sumbernya hanya setelah membuka dialog dan menghitung sendiri (TC-A15 Sebagian); Periksa tak berstruktur | ⚠️ | PRK-004, HSL-023 |
-| **T3** (satu soal Latihan) | Alur ada; hanya dibaca dari kode (tanpa uji browser) | ⚠️ (disimpulkan) | LAT-* |
+| **Percobaan 1** (istri, ibu, 2 saudara kandung; ashl 12 → tashih 24; lalu tambah ayah) | Angka tepat (6/4/7/7), tashih dijelaskan ✅. **W1 menjalankannya:** tanpa ayah 12→24, istri 6/24, ibu 4/24, tiap saudara 7/24; dengan ayah 12, istri 3, ibu 2, ayah 7/12, saudara "Terhalang oleh Ayah." (persis Tabel 7) dengan 4 klik (Ubah Ahli waris → Tambah Ayah → Lanjut → Lihat hasil). Tetap tanpa sebelum/sesudah, dan tashih hilang tanpa catatan | ⚠️ (angka ✅) | HSL-001, HSL-003, HSL-040 |
+| **Percobaan 2** (munasakhat M2: 24 lalu 3, jami'ah 72, istri 16 = 9 + 7) | Angka cocok KB; **W1 ✅:** Istri Rp 16.000.000 (2/9), anak laki-laki Rp 56.000.000 (7/9), jami'ah 72, tabel "3·1→16" (Tabel 8). Tetapi "9 + 7" tidak ditulis di Hasil, kata "Ibu" tidak muncul di layar, dan alasan tabayun tidak berarti awam | ⚠️ | HSL-023, PRK-003, PRK-002 |
+| **T1** (menambah ayah di Lab) | **W1 (pelajar, 1440): lulus** dalam 4 klik dari hasil awal, angka sama Tabel 7. Jalur "kasus sungguhan" tidak dicoba W1, jadi risiko buntu LAB-001 belum tertutup; simpul pohon jalur Belajar tak bisa diketuk (LAB-079) | ✅ (jalur Belajar); ⚠️ jalur sungguhan | LAB-001, LAB-079 |
+| **T2** (Periksa, "berapa bagian ibu, dari siapa") | **W1:** sampai Hasil benar (Rp 16 jt dan 56 jt) dalam ±5-6 menit dan ±15 aksi; pertanyaan "ibu" tak bisa dijawab dengan membaca karena label "Istri" (PRK-002); "9 + 7" tak ditulis (HSL-023) | ⚠️ (diuji W1) | PRK-002, PRK-004, HSL-023 |
+| **T3** (satu soal Latihan) | **W1:** soal H-17 selesai pada percobaan ke-3 dengan bantuan petunjuk; jebakan sel gabungan kolom "Asal masalah" vs "akhir" | ⚠️ (diuji W1) | LAT-013, LAT-007 |
 | **Tabel 9** cakupan uji fungsi (dasar, 'aul, radd; munasakhat; gharqa; dzawil arham; haml; input tak lengkap) | Dasar/'aul/radd ✅. Munasakhat ✅ (M1-M12). Gharqa serentak ✅ (impor); gharqa tengah rantai tak bisa dimasukkan. Dzawil arham ✅ mesin, **tak ada pintu di wizard** (B24). Haml ✅ angka masuk akal, selisih Rp 2. **Input tak lengkap: "aplikasi bertanya, tidak menebak" tidak sepenuhnya**: hamil bawaan "Tidak", Sebelum/Sesudah dianggap lengkap, "Belum tahu" tak menghasilkan | ⚠️ | HSL-010, LAB-007, LAB-022, LAB-002, PRK-001 |
 | **Tabel 4 (JTBD)**: tiga kelompok pengguna | Lihat bagian 3 | ⚠️ | |
 | **Orang awam memasukkan kasusnya, semua kerabat tercakup** (L4) | 22 jenis + menu hubungan jauh; wala', riqq, murtad, li'an tak ada; dzawil arham (Bibi) dapat ditambah tetapi tidak dihitung; cicit tampil sebagai "Cucu 2"; mawani' hanya beda agama dan pembunuhan | ⚠️ | LAB-054, LAB-055, LAB-056, HSL-010 |
@@ -109,11 +111,11 @@ Penilaian "awam" = orang yang belum pernah belajar faraidh.
 
 | Ruang | Vonis | Alasan singkat |
 |---|---|---|
-| **Lab Hitung (wizard)** | ⚠️ Layak dengan syarat | Bahasa ramah dan pertanyaan pendek (pujian C1 dan L1), tetapi buntu pada keluarga yang kakek-neneknya wafat (LAB-001) dan "Belum tahu" tak menghasilkan (LAB-002). Di HP pertanyaan di bawah lipatan (VIS-004). Awam tak akan sampai Hasil. |
-| **Hasil** | ✅ Layak, dengan perbaikan | Angka benar, alasan terhalang satu kalimat, modal per orang di tempat, sembunyikan nominal. Kekurangan: "bisa dicoba" tak lengkap; tahap tashih/radd terlalu padat; kode mentah di "Kenapa begitu?". |
+| **Lab Hitung (wizard)** | ⚠️ Layak dengan syarat | Bahasa ramah dan pertanyaan pendek (pujian C1 dan L1), tetapi buntu pada keluarga yang kakek-neneknya wafat (LAB-001) dan "Belum tahu" tak menghasilkan (LAB-002). Di HP pertanyaan di bawah lipatan (VIS-004). Awam tak akan sampai Hasil pada jalur yang buntu; W1: pada jalur awam (ayah dan kakek wafat) Hasil tercapai dalam ±45 ketukan dan 9-11 menit (perkiraan), tetapi simpul pohon tak bisa diketuk pointer (LAB-079). |
+| **Hasil** | ✅ Layak, dengan perbaikan | Angka benar, alasan terhalang satu kalimat, modal per orang di tempat, sembunyikan nominal. Kekurangan: "bisa dicoba" tak lengkap; tahap tashih/radd terlalu padat; kode mentah di "Kenapa begitu?"; di 390 modal alasan terpotong (HSL-032) dan label Istri/Ibu berlawanan sudut pandang (HSL-033). |
 | **Periksa (munasakhat)** | ⚠️ Layak untuk konsultan, berat untuk awam | Angka benar, "Ubah sesuatu" terarah; istilah (jami'ah, tabayun, mas'alah) tanpa arti awam; halaman panjang. |
 | **Banding madzhab** | ❌ Belum | Tak ada tampilan berdampingan di Hasil; radd tak didukung; kode internal bocor di madzhab non-Syafi'i. |
-| **Latihan** | ✅ Layak | Tangga bantuan dan umpan per kolom ada; kelemahan: empat pintu "acak" membingungkan, sesi kuis hilang saat muat ulang, topik soal acak bocor. |
+| **Latihan** | ✅ Layak | Tangga bantuan dan umpan per kolom ada; kelemahan: empat pintu "acak" membingungkan, sesi kuis hilang saat muat ulang, topik soal acak bocor, tabel H-17 menjebak lewat sel gabungan (LAT-013). |
 | **Belajar** | ✅ Layak (pelajaran 1-1 sangat baik) | Konkret sebelum abstrak. 5-1 dan 7-2 melompat ke banyak istilah; durasi tak jujur; prasyarat sebagian tak logis; jargon "KB". |
 | **Mode Arab** | ❌ Tidak layak | 24% terjemah, bidi kacau, pohon Kasusmu kosong. |
 
@@ -121,20 +123,36 @@ Penilaian "awam" = orang yang belum pernah belajar faraidh.
 
 ## 3. Perjalanan Pengguna Kunci per JTBD (Tabel 4 artikel)
 
-Status: **Berhasil / Tersendat / Gagal**. "(diuji)" = ada agen yang menjalankannya di browser. "(disimpulkan)" = disimpulkan dari temuan atau kode, belum diuji langsung. Uji end-to-end dengan persona (W1) **belum dijalankan** (bagian 11).
+Hasil nyata agen **W1**: tamu tanpa login, tanpa membaca kode, persona awam di HP 390×844, pelajar di 1440×900, konsultan di 1024×768, ±200 aksi browser. Status: **Berhasil / Tersendat / Gagal**. Catatan keterbatasan: "waktu" dan hitungan klik adalah **perkiraan ahli** untuk orang yang sungguh membaca (browser latar, animasi masuk menahan tiap layar 1-2 detik), bukan stopwatch; beberapa klik dilakukan lewat skrip. **SUS di bawah juga perkiraan ahli, bukan skor peserta.** Belum dijalankan: Belajar satu materi, 360 dan 768.
 
-| Pengguna | JTBD (Saat ... ingin ...) | Status | Yang terjadi | Butir |
+### 3.1 Tabel JTBD → hasil
+
+| Pengguna | JTBD (Saat ... ingin ...) | Hasil | Yang terjadi | Butir |
 |---|---|---|---|---|
-| Pelajar | Salah soal, ingin tahu langkah yang salah | **Berhasil** (disimpulkan dari kode) | Kolom salah ditandai, kolom benar disebut, petunjuk setelah 2 usaha. Tersendat kecil: hanya satu kolom ditunjuk, bantuan hilang saat muat ulang | LAT-006, LAT-007 |
-| Pelajar | Sudah hafal aturan, ingin lihat dalam kasus utuh | **Tersendat** (diuji) | Contoh jadi dari pelajaran ada tetapi hanya-baca, kadang menulis "Belum ada ahli waris" di atas dua penerima, tanpa "ubah sendiri" | PRK-005 |
-| Konsultan | Hasil dipertanyakan, ingin tunjukkan pecahan, langkah, rujukan | **Tersendat** (diuji) | Pecahan dan langkah ada; rujukan tampil sebagai kode mentah; tak ada cetak/PDF untuk dibawa | HSL-013, HSL-019 |
-| Konsultan | Kasus berlapis, ingin periksa hitungan sendiri cepat | **Tersendat** (diuji) | M1-M12 lewat impor cocok KB; lewat wizard puluhan klik; M3 jami'ah 93.312 tanpa ikhtishar; gharqa tengah rantai tak bisa dimasukkan | LAB-050, PRK-003 |
-| Umum | Rapat keluarga, ingin tahu tiap orang berapa rupiah | **Gagal** pada keluarga umum (diuji), **Berhasil** bila kakek-nenek masih hidup | Wizard buntu bila kakek/nenek wafat (LAB-001). Bila lolos, hasil benar; di HP angka pertama di balik bar bawah (HSL-020) | LAB-001, HSL-020 |
-| Umum | "Kok saya tidak dapat?", ingin alasan satu kalimat | **Berhasil** di layar (diuji), **Tersendat** saat dibagikan | "Terhalang oleh Ayah." jelas; pesan Bagikan tidak memuat yang tak dapat bagian dan tak ada tautan | HSL-018 |
-| Semua | Ragu satu angka, ingin tahu mengapa tanpa kehilangan tempat | **Berhasil** (diuji) dengan catatan | Modal per orang terbuka di tempat; "Langkah demi langkah" menutup layar penuh; tahap tashih terlalu padat | HSL-012 |
-| Semua | Ingin tahu "bagaimana kalau" | **Tersendat** (diuji) | Tidak ada sebelum/sesudah, tidak ada kembali ke awal, coba-coba menimpa kasus tersimpan | HSL-001, HSL-002 |
+| Pelajar | Salah soal, ingin tahu langkah yang salah | **Tersendat** | Hanya kolom yang ditunjuk; 3 percobaan dan 2 petunjuk; sel gabungan menjebak (H-17) | LAT-013, LAT-007 |
+| Pelajar | Sudah hafal aturan, ingin lihat dalam kasus utuh | **Berhasil** | T1 (4 klik) dan T2 (±15 aksi) benar; label "ibu" tak ada di T2 | PRK-002, HSL-040 |
+| Konsultan | Hasil dipertanyakan, ingin tunjukkan pecahan, langkah, rujukan | **Tersendat** | Pecahan dan langkah ada; tak bisa dibawa (tanpa cetak/PDF) | HSL-019 |
+| Konsultan | Kasus berlapis, ingin periksa hitungan sendiri cepat | **Berhasil dengan catatan** | 3 mayit benar; ±25 aksi; impor menghasilkan hasil identik; panel harta sebagian tak mengubah daftar | HSL-035, HSL-037 |
+| Umum | Rapat keluarga, ingin tahu tiap orang berapa rupiah | **Berhasil dengan tersendat** | Angka benar ("Bagianmu, sebagai anak laki-laki Rp 198.333.333"), ±45 ketukan, 9-11 menit; LAB-001 tidak terulang di jalur ini; Bagikan tak memuat utang dan nama | HSL-033, HSL-034, LAB-080 |
+| Umum | "Kok saya tidak dapat?", ingin alasan satu kalimat | **Berhasil** di layar | "Terhalang oleh Ayah." (T1); tidak diuji pada kasus awam karena semua dapat | HSL-018 |
+| Semua | Ragu satu angka, ingin tahu mengapa tanpa kehilangan tempat | **Tersendat di HP** | Modal per orang ada tetapi terpotong di 390 | HSL-032 |
+| Semua | Ingin tahu "bagaimana kalau" | **Tersendat** | Bisa dengan 4 klik, tetapi tanpa sebelum/sesudah dan tanpa kembali ke awal | HSL-001, HSL-002 |
 
----
+### 3.2 Skor SUS perkiraan ahli (bukan skor peserta)
+
+| Persona | SUS perkiraan | Alasan singkat |
+|---|---|---|
+| Awam (HP) | ±58 (di bawah rata-rata) | Hasil benar dan personal, tetapi wizard panjang, penjelasan terpotong, istilah belum diterjemahkan, tanpa cetak |
+| Pelajar | ±74 (di atas rata-rata) | Pola tanya → aturan → hitung dan petunjuk berlapis; kendala di label dan isian |
+| Konsultan | ±64 | Mesin kuat, kasus berlapis dan impor baik; cetak, banding madzhab berdampingan, dan panel harta sebagian lemah |
+
+### 3.3 Jalan tiap persona (ringkas)
+
+- **Awam (HP 390).** Ayah wafat, ibu, istri, tiga anak, harta Rp 750 jt, utang Rp 50 jt: Beranda sampai Hasil ±45 ketukan, 9-11 menit (perkiraan), 13 layar. Dibagi dari Rp 700.000.000; istri 1/8, ibu 1/6, tiap anak laki-laki 17/60, anak perempuan 17/120, sisa pembulatan Rp 2; cocok hitung tangan. Hambatan: pertanyaan wajib "hartanya sudah dibagi?" tersembunyi di bawah dua kotak opsional; penghitung mulai 0 setelah "Ya" (LAB-004); tiap anak minta status sendiri (LAB-080); penjelasan alasan terpotong (HSL-032); label Istri/Ibu berlawanan sudut pandang (HSL-033); Bagikan tak memuat utang (HSL-034); tak ada cetak. Istilah yang tak dipahami tanpa bantuan: ashabah, qismah at-tirkah, tashih, tabayun/tawafuq.
+- **Pelajar (1440).** T1 dalam 4 klik, angka sama Tabel 7. T2 benar (Rp 16 jt dan 56 jt, jami'ah 72) tetapi 5-6 menit dan pertanyaan "ibu" tak terjawab (PRK-002). T3 (H-17) pada percobaan ke-3 (LAT-013). Pintu "Belajar atau latihan soal" lebih cepat daripada pintu sungguhan.
+- **Konsultan (1024).** Munasakhat 3 mayit, harta sebagian, ganti madzhab, ekspor dan impor berjalan; angka benar. Kekurangan: tanpa cetak/PDF, banding madzhab bukan berdampingan (HSL-004, HSL-038), panel harta sebagian tak mengubah daftar (HSL-035), header 1024 masih bertumpuk (VIS-003).
+- **Test case W1:** TC-W1-01, 04, 05, 06, 10 lulus (angka/data); TC-W1-02, 07, 08, 09 sebagian; TC-W1-03 (cetak) gagal; TC-W1-11 tidak diuji penuh.
+
 
 ## 4. Peta Temuan per Bagian
 
@@ -142,17 +160,17 @@ Jumlah butir per severity (🔴 / 🟠 / 🟡 / 💡). Satu butir bisa menyentuh
 
 | Bagian | Rute / layar | 🔴 | 🟠 | 🟡 | 💡 | Butir utama |
 |---|---|---|---|---|---|---|
-| Lab Hitung: pintu, Awal Lab, wizard (Almarhum, Harta, Keluarga, Periksa), Kasusmu, Impor | `#/hitung`, `#/hitung/<id>/langkah/1..4`, `#/riwayat` | 3 | 37 | 34 | 4 | LAB-001..LAB-078 |
-| Hasil, penjelasan, Bagikan, Cetak | `#/hitung/<id>` | 2 | 22 | 6 | 1 | HSL-001..HSL-024 |
+| Lab Hitung: pintu, Awal Lab, wizard (Almarhum, Harta, Keluarga, Periksa), Kasusmu, Impor | `#/hitung`, `#/hitung/<id>/langkah/1..4`, `#/riwayat` | 4 | 37 | 40 | 5 | LAB-001..LAB-086 |
+| Hasil, penjelasan, Bagikan, Cetak | `#/hitung/<id>` | 2 | 27 | 9 | 3 | HSL-001..HSL-041 |
 | Periksa, kasus khusus, contoh jadi | `/langkah/4`, `#/lab/contoh/...`, `#/k/<slug>` | 0 | 6 | 3 | 1 | PRK-001..PRK-010 |
-| Latihan | `#/latihan`, `#/latihan/soal/..`, `#/latihan/kuis` | 0 | 9 | 2 | 1 | LAT-001..LAT-012 |
+| Latihan | `#/latihan`, `#/latihan/soal/..`, `#/latihan/kuis` | 0 | 10 | 3 | 1 | LAT-001..LAT-014 |
 | Belajar | `#/belajar`, pelajaran | 0 | 4 | 1 | 1 | BLJ-001..BLJ-006 |
-| Beranda, Peringkat, FAQ, Rujukan, Tur | `#/`, `#/peringkat`, `#/faq`, `#/rujukan` | 1 | 8 | 4 | 1 | BRD-001..BRD-014 |
-| Header, dialog, pelampung, hero | semua halaman | 3 | 11 | 2 | 1 | VIS-001..VIS-017 |
+| Beranda, Peringkat, FAQ, Rujukan, Tur | `#/`, `#/peringkat`, `#/faq`, `#/rujukan` | 1 | 9 | 6 | 2 | BRD-001..BRD-018 |
+| Header, dialog, pelampung, hero | semua halaman | 3 | 12 | 4 | 1 | VIS-001..VIS-020 |
 | Supabase, edge function, SQL | server | 0 | 6 | 4 | 1 | SEC-001..SEC-011 |
-| Service worker, manifest | PWA | 0 | 4 | 2 | 0 | PWA-001..PWA-006 |
+| Service worker, manifest | PWA | 0 | 5 | 6 | 1 | PWA-001..PWA-012 |
 | Teks di semua layar | seluruh situs | 1 | 12 | 8 | 1 | CPY-001..CPY-023 |
-| Konsistensi gaya Logivo | `#/peringkat`, `#/privasi`, `#/syarat`, `#/faq`, `#/glosarium`, `#/tanya-jawab`, `#/amin`, `#/k/<slug>`, tombol dan token global | 0 | 10 | 15 | 4 | GAY-001..GAY-029 |
+| Konsistensi gaya Logivo | `#/peringkat`, `#/privasi`, `#/syarat`, `#/faq`, `#/glosarium`, `#/tanya-jawab`, `#/amin`, `#/k/<slug>`, tombol dan token global | 0 | 10 | 16 | 4 | GAY-001..GAY-030 |
 
 ---
 
@@ -162,6 +180,8 @@ Urutan di tiap fitur: 🔴 → 🟠 → 🟡 → 💡. **Bagian visual (5.7 VIS)
 
 ### 5.1 LAB: Lab Hitung (pintu, wizard, Kasusmu, impor)
 
+Penambahan W1 dan R1: **LAB-079 🔴** (simpul pohon mati untuk mouse/sentuhan, diverifikasi di kode) dan LAB-080..LAB-086. W1-007/W1-008, W1-009, W1-013, W1-016 digabung ke LAB-007, LAB-022, LAB-027, LAB-040. W1 **tidak** mengulang LAB-001 dan LAB-003 (format titik) pada jalur yang dicoba; keduanya tetap terbuka (lihat kolom Bukti).
+
 Butir L4 (LAB-052..LAB-078) ditambahkan di akhir tabel severity masing-masing; tujuh temuan L4 yang sudah ada digabung ke butir lama dan tercatat di kolom Asal (LAB-003, LAB-005, LAB-009, LAB-034, LAB-038, LAB-042, HSL-010). Hasil test case L4: TC-L4-01 (66 orang, 4 istri + ayah + ibu + 60 anak, harta 240 jt; istri 1/32, ayah dan ibu 1/6, anak 13/1440) **Lulus** dan tampil ±3,7 detik; TC-L4-04 (ganti madzhab lalu Ubah data) dan TC-L4-05 (muat ulang di langkah Keluarga, 13 bagian pulih) **Lulus**; TC-L4-03 (harta sebagian) **Lulus** fungsi, copy bermasalah (LAB-070); TC-L4-02 (cicit) dan TC-B44 varian (wasiat/hutang/jenazah melebihi harta) **Sebagian** (LAB-052, LAB-053, LAB-054); TC-B49 (5 istri) **Sebagian**; TC-B45/B46 (beda agama, membunuh) **Sebagian** (LAB-055); wala' **Gagal** (LAB-056).
 
 Kolom: ID · Asal (ID agen) · Di bagian mana · Masalahnya · Cara memunculkan · Dampak · Saran · Heuristik · Bukti. Bukti: ✅ terlihat di layar, 🧾 file:line, 👀 belum pasti.
@@ -170,38 +190,39 @@ Kolom: ID · Asal (ID agen) · Di bagian mana · Masalahnya · Cara memunculkan 
 
 | ID | Asal | Di bagian mana | Masalahnya | Cara memunculkan | Dampak | Saran | Heuristik | Bukti |
 |---|---|---|---|---|---|---|---|---|
-| LAB-001 🔴 | L1-001, L1-051, L3-023, L3-073, L3-076, V1-026 | Wizard langkah Keluarga, kartu "Saudara laki-laki Kakek dari ayah" (`#/hitung/<id>/langkah/3`) | **Jalan buntu.** Kartu hanya punya penghitung 0/0, tanpa Ya/Tidak, tetapi tombol Lanjut menolak dengan "Pilihan Ya atau Tidak belum dipilih." Muncul begitu seorang kakek/nenek dicatat "Sudah meninggal" (juga pada kasus biasa Istri + Anak). Satu-satunya jalan: mengarang seorang paman, atau mengubah fakta. | Kasus keluarga sungguhan, Ayah wafat sebelum, Kakek "Sudah meninggal", Lanjut dengan 0/0. | Hampir setiap keluarga nyata (kakek-nenek sudah wafat) tidak bisa sampai Hasil. Kasus "tanpa ahli waris" (TC-B52), mafqud dan banyak kasus KB 16 tidak bisa dimasukkan lewat UI. Tugas T1 di artikel bisa buntu. | Anggap 0/0 sebagai jawaban "Tidak", atau tampilkan Ya/Tidak dulu; lewati bagian yang tak memengaruhi hasil. | H1, H3, H5, H9 | ✅ 1440 dan 1024 (diulang beberapa agen); 🧾 `layar/keluarga/KanvasKeluarga.tsx:34` (`BAGIAN_YA_TIDAK` tak memuat `saudaraKakek`) vs `kelompok.ts:174` (`kekuranganBagian` mewajibkan `sudahDijawab`) |
+| LAB-001 🔴 | L1-001, L1-051, L3-023, L3-073, L3-076, V1-026 | Wizard langkah Keluarga, kartu "Saudara laki-laki Kakek dari ayah" (`#/hitung/<id>/langkah/3`) | **Jalan buntu.** Kartu hanya punya penghitung 0/0, tanpa Ya/Tidak, tetapi tombol Lanjut menolak dengan "Pilihan Ya atau Tidak belum dipilih." Muncul begitu seorang kakek/nenek dicatat "Sudah meninggal" (juga pada kasus biasa Istri + Anak). Satu-satunya jalan: mengarang seorang paman, atau mengubah fakta. | Kasus keluarga sungguhan, Ayah wafat sebelum, Kakek "Sudah meninggal", Lanjut dengan 0/0. | Hampir setiap keluarga nyata (kakek-nenek sudah wafat) tidak bisa sampai Hasil. Kasus "tanpa ahli waris" (TC-B52), mafqud dan banyak kasus KB 16 tidak bisa dimasukkan lewat UI. Tugas T1 di artikel bisa buntu. | Anggap 0/0 sebagai jawaban "Tidak", atau tampilkan Ya/Tidak dulu; lewati bagian yang tak memengaruhi hasil. | H1, H3, H5, H9 | ✅ 1440 dan 1024 (diulang beberapa agen); 🧾 `layar/keluarga/KanvasKeluarga.tsx:34` (`BAGIAN_YA_TIDAK` tak memuat `saudaraKakek`) vs `kelompok.ts:174` (`kekuranganBagian` mewajibkan `sudahDijawab`) · W1: **tidak terulang** di jalur awam (Ayah "Sudah meninggal" → Kakek (dari ayah) "Sudah meninggal" → Hal lain → Kamu → Periksa lolos, ✅ 390); jalur lain belum dicoba, butir tetap terbuka |
 | LAB-002 🔴 | L1-024 | Wizard Keluarga → Periksa (`/langkah/4`), orang "Belum tahu" | **Janji palsu + buntu.** Kartu berkata "Tidak apa-apa, pertanyaan ini muncul lagi di Periksa", Periksa berkata "hasil ditampilkan sebagai beberapa kemungkinan". Padahal satu orang "Belum tahu" membuat hasil tak bisa dihitung; satu-satunya tombol utama "Pastikan" hanya menggulir ke pertanyaan. | Ayah wafat sebelum, Ibu "Belum tahu", Kakek hidup, lanjut ke Periksa, klik "Pastikan" tiga kali. | Orang awam yang sungguh tidak tahu (alasan pintu "kasus keluarga sungguhan") tidak pernah mendapat hasil. Teks menjanjikan hal yang tidak ada. | Hitung per kemungkinan (mesin sudah bisa), atau ubah teks jujur ("perlu dijawab dulu") dan beri jalan "tanyakan ke keluarga". | H1, H2, H5 | ✅ 1440; 🧾 `belumPasti.ts` (`bisaDihitungDenganKemungkinan` false bila ada `tidakDiketahui`, dengan komentar bahwa ini belum didukung) dan `statusPeriksa.ts:25` |
-| LAB-003 🔴 | L1-009, L2-005, L4-003 | Wizard langkah Harta, kotak "Total harta peninggalan"; sama di modal "Ubah harta" di Hasil | **Angka salah 100× diam-diam.** Semua non-angka dibuang: tempel "Rp 1.500.000,00" menjadi 150.000.000; "1,5" menjadi 15; "-5000" menjadi 5.000; 20 digit diterima. | Ketik atau tempel nilai itu di kotak harta. | Nominal seluruh ahli waris salah 100× tanpa peringatan; melanggar prinsip "eksak" dan "satu sumber angka". Salin dari rekening/Excel sangat lazim. | Tafsirkan koma sebagai desimal atau tolak dengan pesan; tolak minus; batas digit; tampilkan terbilang ("seratus lima puluh juta") sebagai pembaca terbalik. | H5, H9 | ✅ 1440 (dua agen); 🧾 `layar/wizard/IsianUang.tsx:51` (`value.replace(/\D/g,'')`) |
+| LAB-003 🔴 | L1-009, L2-005, L4-003 | Wizard langkah Harta, kotak "Total harta peninggalan"; sama di modal "Ubah harta" di Hasil | **Angka salah 100× diam-diam.** Semua non-angka dibuang: tempel "Rp 1.500.000,00" menjadi 150.000.000; "1,5" menjadi 15; "-5000" menjadi 5.000; 20 digit diterima. | Ketik atau tempel nilai itu di kotak harta. | Nominal seluruh ahli waris salah 100× tanpa peringatan; melanggar prinsip "eksak" dan "satu sumber angka". Salin dari rekening/Excel sangat lazim. | Tafsirkan koma sebagai desimal atau tolak dengan pesan; tolak minus; batas digit; tampilkan terbilang ("seratus lima puluh juta") sebagai pembaca terbalik. | H5, H9 | ✅ 1440 (dua agen); 🧾 `layar/wizard/IsianUang.tsx:51` (`value.replace(/\D/g,'')`) · W1: tidak terulang untuk format titik ("750.000.000" dan "72000000" benar, ✅ 390/1440); "Rp 1.500.000,00" belum diuji ulang |
+| LAB-079 🔴 | R1-001 | Wizard jalan "Belajar atau latihan soal", langkah 3 Keluarga, pohon di panel kanan (`#/hitung/<id>/langkah/3`) | **Simpul pohon tidak bisa diketuk dengan mouse atau sentuhan.** `.pratinjau-isi{pointer-events:none}` mematikan semua tombol "Buka menu …" di dalamnya; `PratinjauPohon` hanya melepas `inert` bila `interaktif`, tidak menyalakan kembali pointer. Tes jsdom lolos karena `fireEvent` mengabaikan CSS. Lewat keyboard (Tab, Enter) masih bisa. Ini penyebab "klik tidak mengenai" yang dicatat L4 (bagian 11). | Langkah 1-2 diisi; langkah 3 tambah Istri dan satu Anak; klik simpul "Almarhum". Atau `document.elementFromPoint(...)` di tengah tombol mengembalikan `.pratinjau-pohon.murni`. | Petunjuk "Ketuk nama orang untuk menandainya wafat" tidak berfungsi; tambah mertua/saudara, ubah nama, ubah jenis kelamin, hapus, dan tandai wafat lewat pohon tidak terjangkau pengguna mouse atau ponsel. Langkah 3 terasa rusak bagi awam. | Beri `pointer-events:auto` pada tombol di `.pratinjau-pohon:not(.murni) .pratinjau-isi` (atau kelas `interaktif`); uji dengan `elementFromPoint`, bukan `fireEvent`. | H3, H7, H4 | ✅ 1440 dan 360 (`elementFromPoint` pada 5 titik = wadah; klik nyata tidak membuka menu); 🧾 `gaya/komponen.css:1206` (dicek langsung: tak ada `pointer-events:auto` di `wizard.css`/`lab.css`), `hasil/PratinjauPohon.tsx:35-39` |
 
 #### 🟠 Sedang
 
 | ID | Asal | Di bagian mana | Masalahnya | Cara memunculkan | Dampak | Saran | Heuristik | Bukti |
 |---|---|---|---|---|---|---|---|---|
-| LAB-004 🟠 | L1-002, L3-008 | Wizard Keluarga, kartu Istri | Istri sudah "Ya" tetapi jumlah masih 0; pesan yang tampil "Pilihan Ya atau Tidak belum dipilih" padahal Ya sudah dipilih. | Istri Ya, Lanjut tanpa menekan +. | Orang mencari tombol yang sudah ia tekan. | "Isi jumlah istri (minimal 1), atau pilih Tidak." Atau mulai dari 1. | H5, H9 | ✅ 1440 |
+| LAB-004 🟠 | L1-002, L3-008 | Wizard Keluarga, kartu Istri | Istri sudah "Ya" tetapi jumlah masih 0; pesan yang tampil "Pilihan Ya atau Tidak belum dipilih" padahal Ya sudah dipilih. | Istri Ya, Lanjut tanpa menekan +. | Orang mencari tombol yang sudah ia tekan. | "Isi jumlah istri (minimal 1), atau pilih Tidak." Atau mulai dari 1. | H5, H9 | ✅ 1440 · dikonfirmasi W1 (✅ 390) |
 | LAB-005 🟠 | L1-003, L3-074, L4-014 | Penghitung "Paman kandung ayah" | Nama aksesibel tombol −/+ "Tambah/Kurangi Kakak/adik laki-laki kandung" padahal teks terlihat "Paman kandung ayah". | Baca `aria-label` di kartu saudara kakek. | Pembaca layar menyebut kerabat yang salah (WCAG 2.5.3). | Pakai sebutan kartu yang sama. | H4 | ✅ DOM; 🧾 `PenghitungOrang.tsx:22,52` |
 | LAB-006 🟠 | L1-004, L1-025, L3-030, L3-075 | Wizard Keluarga, urutan dan relevansi kartu | Kerabat paling jauh ditanya sebelum yang dekat (saudara kakek, anak paman sebelum kakak/adik). Kakek-nenek, kakak-adik dan kerabat jauh tetap ditanya walau Ayah hidup dan jelas menghalangi mereka; janin "dari suami lain" juga memicu kartu tak relevan. | Istri + Ayah hidup: ada 8 kartu berurutan. | Alur panjang, jawaban asal, dan jalan masuk ke LAB-001. | Tanya kakak/adik dulu; sembunyikan bagian yang tak memengaruhi hasil di semua kemungkinan. | H2, H7, H8 | ✅ 1440 dan 1024 |
-| LAB-007 🟠 | L1-005, L1-026, L3-009 | Kartu orang "Sudah meninggal" | Sebelum/Sesudah tidak dijawab tetapi dianggap lengkap: "Bagian ini sudah lengkap" muncul, Lanjut aktif, dan pohon mini menulis "meninggal sebelum almarhum". | Ayah/Kakek → Sudah meninggal, jangan pilih Sebelum/Sesudah. | Asumsi diam-diam atas fakta yang menentukan siapa mewarisi; melanggar "data kurang, tanya". | Wajibkan pilihan, atau tulis "belum dipilih" di pohon. | H1, H5 | ✅ 1440 |
+| LAB-007 🟠 | L1-005, L1-026, L3-009, W1-007, W1-008 | Kartu orang "Sudah meninggal" | Sebelum/Sesudah tidak dijawab tetapi dianggap lengkap: "Bagian ini sudah lengkap" muncul, Lanjut aktif, dan pohon mini menulis "meninggal sebelum almarhum". | Ayah/Kakek → Sudah meninggal, jangan pilih Sebelum/Sesudah. | Asumsi diam-diam atas fakta yang menentukan siapa mewarisi; melanggar "data kurang, tanya". | Wajibkan pilihan, atau tulis "belum dipilih" di pohon. **W1:** untuk Ayah, Lanjut kini menolak ("Waktu meninggalnya Ayah belum dipilih"), tetapi untuk Kakek Lanjut tetap lolos tanpa jawaban (W1-008); pintu "Belajar atau latihan soal" tak pernah menanyakan Ayah/Kakek, namun pohon di Periksa dan Hasil menggambar "Ayah, meninggal sebelum almarhum" dan "Kerabat 1/2 meninggal sebelum almarhum" (W1-007), padahal itu inti T1. Gambar sebagai garis putus "tidak ditanya". | H1, H5 | ✅ 1440 · dikonfirmasi W1 (✅ 1440, 390; berubah sebagian) |
 | LAB-008 🟠 | L1-007 | Kartu "Kamu" (langkah 3 akhir) | Berlabel "Tidak wajib / boleh kosong" tetapi Selesai ditolak "Pilihan Kamu belum dijawab". | Klik Selesai tanpa memilih. | Wajib atau tidak, bingung. | Pilihan "Lewati" yang jelas. | H4, H5 | ✅ 1440 |
 | LAB-009 🟠 | L1-008, L4-004 | Wizard langkah Harta | Utang Rp 150 jt > harta Rp 100 jt tampil "Hutang −Rp 150.000.000", "Untuk ahli waris Rp 0" tanpa peringatan; Lanjut tetap aktif; pesan wasiat menyesatkan. | Harta 100 jt, utang 150 jt, wasiat 50 jt. | Hasil Rp 0 tanpa penjelasan. | Peringatan "utang melebihi harta"; batasi potongan pada sisa. | H5, H9 | ✅ 1440 |
 | LAB-010 🟠 | L1-010, L3-038 | Awal Lab dan Kasusmu, Hapus kasus yang sedang berjalan | Kasus yang dihapus muncul lagi lewat "Lanjutkan" di `#/hitung` dan kembali ke daftar. Janji "tidak bisa dikembalikan" dilanggar. | Buat kasus, kembali ke Lab, Hapus dari Kasusmu, lihat hero "Lanjutkan". | Penghapusan tidak benar-benar menghapus. | Hapus juga sesi aktif bila id sama. | H1, H5 | ✅ 1440, 1024; 🧾 `BerkasKasus.tsx:48` vs `Aplikasi.tsx` |
 | LAB-011 🟠 | L1-012 | Awal Lab, 6 tombol kartu dan tombol "Buka" | Tombol "Lanjutkan", "Mulai dari nol", 4 templat, dan "Buka" tidak punya nama aksesibel. | `read_page` interaktif di `#/hitung`. | Pembaca layar hanya membaca "tombol" (WCAG 4.1.2, 2.5.3). | `aria-label` berisi judul kartu. | H4 | ✅ 1440 |
 | LAB-012 🟠 | L1-013, L1-018 | Awal Lab, templat "Istri dan anak" dan "Ibu dan saudara" | Kasus dari templat tampil "Lanjutkan, data belum lengkap" sedangkan Hasilnya berstatus "Pasti" dengan harta Rp 0; Ayah/Ibu tidak pernah ditanya padahal bisa menghijab. Ubin tidak menyebut isinya (berapa anak/saudara apa). | Templat → langsung Hasil → kembali ke Lab. | Dua layar bertentangan; Hasil "Pasti" bisa salah. | Templat membuka wizard di Harta dan menanyakan Ayah/Ibu, atau tandai Hasil "perlu data". Sebut rincian templat. | H1, H4, H6 | ✅ 390 dan 1440 |
-| LAB-013 🟠 | L1-014 | Awal Lab, Kasusmu | Kasus yang hanya dibuka otomatis berlabel "Tersimpan" (permanen, ikut akun), padahal teks bilang "tersimpan otomatis 30 hari (Sementara)". Satu label, dua arti. | Buka templat, lihat Kasusmu. | Orang tak tahu mana yang akan hilang. | "Sementara" sampai pengguna menyimpan. | H1, H2 | ✅ 1440 |
+| LAB-013 🟠 | L1-014 | Awal Lab, Kasusmu | Kasus yang hanya dibuka otomatis berlabel "Tersimpan" (permanen, ikut akun), padahal teks bilang "tersimpan otomatis 30 hari (Sementara)". Satu label, dua arti. | Buka templat, lihat Kasusmu. | Orang tak tahu mana yang akan hilang. | "Sementara" sampai pengguna menyimpan. | H1, H2 | ✅ 1440 · dikonfirmasi W1 (✅ 1440) |
 | LAB-014 🟠 | L1-015, L3-011 | Awal Lab, Impor file | Berkas rusak: pesan Inggris teknis ("Expected property name or '}' in JSON...") dengan register gaul, muncul ±970 px di bawah tautan (di luar layar); memilih berkas bernama sama tak memicu apa pun; berkas 12 MB dibaca penuh tanpa batas. | Impor berkas `{bukan json`, kosong, `[]`, 12 MB. | Orang menekan Impor lalu tidak melihat apa pun. | Pesan awam di dekat tautan, batas ukuran, kamus untuk semua galat. | H1, H9 | ✅ 1440; 🧾 `kasus.ts:31-34,154-157` |
 | LAB-015 🟠 | L1-021, L2-056 | URL rekaan `#/hitung/xyz`, `/langkah/99`, `#/asdf` | Membuka kasus lain yang terakhir dipakai dengan URL tetap `xyz`, hanya toast; `#/asdf` berubah diam-diam ke kasus terakhir; langkah 99 dan −1 membuka Hasil tanpa memperbaiki URL. | Ketik URL-nya. | Orang melihat kasus lain di bawah alamat yang salah; tautan tersalin menyesatkan. | Halaman "tidak ditemukan" dengan jalan ke Lab; normalkan URL. | H4, H9 | ✅ 1440 |
 | LAB-016 🟠 | L1-022, L2-055, L3-061 | Seluruh wizard dan "Ubah data" | Langkah memakai `history.replaceState`: Back dari langkah 3 keluar dari Lab; "Ubah data" lalu Back tidak kembali ke Hasil; `/cerita` dan `/langkah/4` dua alamat untuk layar berbeda. | Selesaikan beberapa langkah, tekan Back. | Pengguna HP (Back sistem) kehilangan tempat. | `pushState` per langkah. | H3, H4 | ✅ `history.length`; 🧾 `Aplikasi.tsx:166-172` |
 | LAB-017 🟠 | L1-023, L1-044 | Pintu Lab ("Belajar atau latihan soal" / "Kasus keluarga sungguhan") | Dua `role=radio` tanpa nama aksesibel, `aria-checked` tetap false, dua-duanya `tabindex=0`, panah tak memindahkan fokus; bertingkah seperti tombol. Pintu tidak menjelaskan mulai dari mana dan namanya bercampur dengan menu Belajar/Latihan. | `read_page` di pintu. | Pembaca layar: "radio" kosong; awam bingung memilih pintu. | Tombol biasa atau radio benar; ganti kata menjadi "Coba kasus rekaan" vs "Kasus keluargamu". | H2, H4 | ✅ DOM; 🧾 `PintuLab.tsx:27-30` |
 | LAB-018 🟠 | L1-037 | Langkah 1, nama almarhum | Nama 10.000 karakter diterima; lebar halaman menjadi 114.632 px; nama panjang menembus ke semua kalimat. Nama hanya spasi diterima. | Ketik 10.000 karakter. | Tata letak rusak. | `maxLength` 60, trim, `overflow-wrap:anywhere`. | H5 | ✅ 1440 |
-| LAB-019 🟠 | L1-040 | Langkah Harta, mode "Rinci per jenis" | Galat harta 0 tampil dua kali dengan kalimat berbeda; harta Rp 0 ditolak di wizard tetapi templat masuk Hasil dengan harta 0. Pengguna yang hanya ingin pecahan dipaksa mengarang angka. | Rinci → Lanjut dengan 0. | Aturan tak konsisten. | Izinkan "lewati harta, tampilkan pecahan saja". | H4, H5 | ✅ 1440 |
+| LAB-019 🟠 | L1-040 | Langkah Harta, mode "Rinci per jenis" | Galat harta 0 tampil dua kali dengan kalimat berbeda; harta Rp 0 ditolak di wizard tetapi templat masuk Hasil dengan harta 0. Pengguna yang hanya ingin pecahan dipaksa mengarang angka. | Rinci → Lanjut dengan 0. | Aturan tak konsisten. | Izinkan "lewati harta, tampilkan pecahan saja". | H4, H5 | ✅ 1440 · dikonfirmasi W1 (✅ 1440) |
 | LAB-020 🟠 | L1-041, L3-035 | Dialog "Hapus Suami?", dialog Kasusmu (Beri nama, Hapus) | Fokus tidak terjebak, setelah Esc fokus jatuh ke BODY, elemen lain tidak `inert`. Dialog untuk baris kosong terlalu berat. | Tambah Suami → Hapus → Tab/Esc. | Pengguna keyboard kehilangan posisi (WCAG 2.4.3). | Pengikat fokus, kembalikan fokus, tanpa dialog untuk baris kosong. | H3 | ✅ 1440, 1024 |
 | LAB-021 🟠 | L1-043 | Wizard, kartu Anak setelah Istri hamil | Janin muncul sebagai "Anak laki-laki 1" dengan Ya terpilih dan pilihan keadaan biasa; pohon menggambar janin sebagai anak; salah klik "Sudah meninggal" membuat cabang "Anak dari Anak laki-laki". | Istri Ya → hamil Ya → Belum lahir → Lanjut ke Anak. | Awam mengira ia mengisi anak yang sudah ada; jenis kelamin janin diasumsikan. | Tampilkan "Janin (belum lahir)" dan jangan bawa ke kartu Anak. | H2, H5 | ✅ 1440, 👀 baris itu janin |
-| LAB-022 🟠 | L3-027, L1-030 | Pertanyaan "apakah Ibu/Istri sedang hamil?" | "Tidak" sudah terpilih sebelum menjawab, padahal wizard lain sengaja tanpa jawaban bawaan; 4 istri = 4 pertanyaan hamil. | Ibu/Istri masih hidup. | Kehamilan yang tak diketahui tercatat "Tidak" diam-diam (prinsip "data kurang, tanya"). | Tanpa pilihan awal; tanya sekali per keluarga. | H5 | ✅ 1024, 1440 |
+| LAB-022 🟠 | L3-027, L1-030, W1-009 | Pertanyaan "apakah Ibu/Istri sedang hamil?" | "Tidak" sudah terpilih sebelum menjawab, padahal wizard lain sengaja tanpa jawaban bawaan; 4 istri = 4 pertanyaan hamil. **W1 (meluas):** "hilang tanpa kabar" dan "istri dicerai" juga sudah "Tidak" sebelum dijawab, padahal langkah 1 menulis "Sengaja tanpa jawaban bawaan supaya tidak terlewat"; pesan galat langkah 1 itu sendiri bocor sebagai alasan pengembang dan tampil dua kali (di kartu dan di bar bawah, menimpa tombol AMIN). Saran: ganti galat menjadi "Pilih salah satu." | Ibu/Istri masih hidup. | Kehamilan yang tak diketahui tercatat "Tidak" diam-diam (prinsip "data kurang, tanya"). | Tanpa pilihan awal; tanya sekali per keluarga. | H5 | ✅ 1024, 1440 · dikonfirmasi W1 (✅ 390) |
 | LAB-023 🟠 | L3-028, L3-029 | Dialog "Janin Ibu dari siapa?" | Dibatalkan (Esc/Batal) tetapi pilihan "Ya" tetap tertanda dan ringkasan tetap "Kondisi khusus: Tidak ada". Satu-satunya pilihan "Suami lain"; Ayah tidak ada tanpa penjelasan. | Hamil Ya → Esc. | Tampilan dan model tak sinkron. | Kembalikan ke jawaban lama; tulis alasan atau tampilkan Ayah. | H2, H3 | ✅ 1024 (👀 mungkin disengaja) |
 | LAB-024 🟠 | L3-078, L1-032, L3-082 | Khuntsa dan wafat bersamaan via wizard | "Kelaminnya belum jelas" sejajar "Masih hidup/Sudah meninggal/Belum tahu" (dua hal berbeda dalam satu pertanyaan), tanpa istilah dan alasan; lalu "Sudah dewasa (baligh)?" tanpa alasan. Wafat bersamaan (gharqa) tidak punya pintu (hanya Sebelum/Sesudah). | Anak → Kelaminnya belum jelas. | Kasus khusus hanya terjangkau lewat impor JSON. | Pertanyaan terpisah + satu kalimat alasan; opsi "Bersamaan". | H2, H7 | ✅ 1024; 🧾 `keadaanOrang.ts` |
 | LAB-025 🟠 | L3-024 | Pertanyaan "Ada yang hilang tanpa kabar?" → daftar Ayah/Ibu | Dua kotak centang bernama aksesibel "on", tanpa teks "Siapa yang hilang?". | `read_page`. | Pembaca layar tak tahu siapa. | Beri label dan pertanyaan. | H6 | ✅ |
 | LAB-026 🟠 | L3-026, L1-031 | Pohon mini Keluarga | Setelah Ayah dikembalikan "Masih hidup" atau paman dihapus, pohon tetap menggambar "Ayah/Ibu dari kakek dari ayah" dan "Kerabat 1/2/3" yang tak pernah dimasukkan. | LAB-001 lalu Ubah Orang tua. | Pohon tidak benar (aturan "pohon wajib benar"). | Bersihkan simpul yatim. | H5 | ✅ 1440, 1024 |
-| LAB-027 🟠 | L3-007 | Navigasi Lab Hitung | Saat ada kasus berjalan, "Lab Hitung" dan "Kembali ke Lab Hitung" membuka Hasil kasus itu (URL `#/hitung`); beranda Lab hanya lewat "Reset skenario". | Selesaikan kasus, klik Lab Hitung. | Buntu; "Reset" menakutkan. | Beranda Lab selalu terjangkau. | H3, H7 | ✅ |
+| LAB-027 🟠 | L3-007, W1-013 | Navigasi Lab Hitung | Saat ada kasus berjalan, "Lab Hitung" dan "Kembali ke Lab Hitung" membuka Hasil kasus itu (URL `#/hitung`); beranda Lab hanya lewat "Reset skenario". | Selesaikan kasus, klik Lab Hitung. | Buntu; "Reset" menakutkan. | Beranda Lab selalu terjangkau. | H3, H7 | ✅ · dikonfirmasi W1 (✅ 1440; 👀 sebagian lewat skrip); saran W1: tautan "Kasus baru" di Hasil |
 | LAB-028 🟠 | L3-010 | Kasusmu `#/riwayat` | Teks pohon mini dibaca pembaca layar sebelum judul kartu. | `#/riwayat`. | Urutan baca kacau. | `aria-hidden` pada pohon mini. | WCAG 1.3.1 | ✅ |
 | LAB-029 🟠 | L3-043, L3-044 | Kasusmu, mode العربية | Judul, filter, "Ganti nama", status tetap Indonesia; pohon mini kotak gelap kosong; "قبل 0 ساعات" untuk menit. | Pilih العربية, `#/riwayat` di 360. | Campur bahasa dan pratinjau hilang. | Terjemah penuh atau label "Indonesia saja"; perbaiki penskalaan RTL. | H4 | ✅ 360 |
 | LAB-052 🟠 | L4-005 | Langkah Harta, jumlah kewajiban melebihi harta | Jenazah 60 jt + hutang 50 jt dari harta 100 jt: kedua baris tampil penuh ("−60" dan "−50", total 110 jt) dan "Untuk ahli waris Rp 0". Urutan prioritas (jenazah dulu, hutang hanya dari sisa 40 jt) tidak tampak; hutang yang tidak terlunasi tidak disebut. | Isi tiga angka itu. | Pembaca menjumlah sendiri dan menemukan 110 > 100; tidak tahu bahwa hutang Rp 10 jt tidak terbayar. | Tampilkan "Hutang terbayar Rp 40 jt, kurang Rp 10 jt". | H1, H9 | ✅ 1024 |
@@ -230,7 +251,7 @@ Kolom: ID · Asal (ID agen) · Di bagian mana · Masalahnya · Cara memunculkan 
 | LAB-037 🟡 | L1-038 | Tahun wafat | 5, 12, 1500, 2099 diterima; "-5" menjadi 5. Rentang 1900 sampai tahun ini. | ✅ |
 | LAB-038 🟡 | L1-039, L4-001 | Jawaban "Sudah pernah dibagi" | Tak ada cara menyatakan sebagian/seluruhnya; pesan galat membocorkan alasan desain. Pertanyaan lanjutan + alasan bertanya. | ✅ |
 | LAB-039 🟡 | L1-042 | Semua langkah | Fokus tetap di tombol Lanjut; kartu baru beranimasi menggeser ±50 px sehingga klik berikutnya meleset (data salah mungkin). Fokus ke judul, tunda interaksi. | ✅ |
-| LAB-040 🟡 | L1-047 | Stepper dan tur | Centang pada "Periksa" yang belum terjawab; tur "Empat langkah" vs stepper 5 titik. Samakan hitungan. | ✅ |
+| LAB-040 🟡 | L1-047, W1-016 | Stepper dan tur | Centang pada "Periksa" yang belum terjawab; tur "Empat langkah" vs stepper 5 titik. Samakan hitungan. | ✅ · dikonfirmasi W1: "Periksa ✓" pada kasus baru yang belum sampai Periksa (👀 1440) |
 | LAB-041 🟡 | L1-048 | Teks kontekstual Kakek-nenek | Judul menyebut nenek yang tak selalu ditanya; pertanyaan pintu tanpa alasan; "kandung/satu ayah" tanpa contoh. Satu kalimat alasan per kartu. | ✅ |
 | LAB-042 🟡 | L1-049, L4-022 | Awal Lab dari Hasil | `#/hitung` saat Hasil terbuka tetap Hasil; ketuk "Lab Hitung" di HP menampilkan hero kosong beberapa detik. Sinkronkan rute. | ✅ |
 | LAB-043 🟡 | L1-050 | Nama merek | Lima nama untuk satu produk (lihat CPY). | ✅ |
@@ -258,6 +279,13 @@ Kolom: ID · Asal (ID agen) · Di bagian mana · Masalahnya · Cara memunculkan 
 | LAB-051 💡 | L3-033, L3-064 | Dialog bayi | "Bayinya sudah lahir?" lima pilihan dengan penjelasan awam sudah baik; "Ubah nama/harta/Ahli waris" di Hasil sudah ada. Pertahankan. | ✅ |
 | LAB-077 💡 | L4-027 | Langkah Harta | Hanya rupiah ("Rp"), tanpa pilihan mata uang atau satuan; tak ada keterangan bahwa nilai bukan rupiah (emas, dolar) dikonversi lebih dulu. Saran: Catatan "Masukkan nilai setara rupiah" atau pilihan mata uang. | ✅ 1024 |
 | LAB-078 💡 | L4-034 | Kartu Ibu/Ayah "Sudah meninggal" → "Sesudah" | Sebelum menekan "Sesudah", beri satu kalimat: "Ini menambah 6 bagian karena bagian Ibu diwariskan lagi." Pengguna kini terkejut oleh "10 dari 13 bagian". Saran: Kalimat pratinjau konsekuensi. | ✅ 1024 |
+| LAB-080 🟡 | W1-010 | Wizard Keluarga, urutan layar di 390 | Pohon mini menempati ±40% layar sebelum pertanyaan; dua tombol "Lanjut" sekaligus ("Lanjut: Anak" di kartu, "Lanjut: Periksa" di bar) padahal lima bagian belum selesai; tiap anak wajib satu jawaban "Keadaannya sekarang?" (3 anak = 3 ketukan) tanpa "semua masih hidup". Saran: satu tombol Lanjut; bawaan "masih hidup" dengan galat bila diganti; pohon di bawah. | ✅ 390 (👀 apakah bar "Lanjut: Periksa" menolak saat belum lengkap tidak diuji) |
+| LAB-081 🟡 | R1-005 | Jalan Belajar, menu simpul Istri → Hapus (Istri yang punya anak) | Pohon dan Periksa lalu menulis "Istri, meninggal sebelum almarhum": fakta yang tak pernah dijawab pengguna; di Hasil ia jadi "wafat". Kasus berubah arti diam-diam. Saran: jelaskan di dialog bahwa ia akan tampil wafat dan tanyakan "Apakah istri sudah wafat sebelum almarhum?". | ✅ 1440 |
+| LAB-082 🟡 | R1-006 | Wizard langkah 4, "Beda agama / Ikut menyebabkan" | Mencentang kategori tanpa memilih satu orang pun tetap bisa "Lihat hasil", tanpa pesan, status "Pasti". Saran: pesan "Pilih siapa yang beda agama". | ✅ 1440 |
+| LAB-083 🟡 | R1-008 | Wizard, layar penuh pohon ("Lihat pohon lengkap") | Petunjuk "ketuk orang untuk penjelasannya" dan "roda tetikus atau tombol + dan −"; ketukan simpul tidak membuka apa pun (hanya cincin fokus), padahal di Hasil fungsi yang sama membuka modal. Petunjuk khusus mouse tampil di ponsel. Saran: buka penjelasan ringkas atau ubah petunjuk per layar/perangkat. | ✅ 1440, 360 |
+| LAB-084 🟡 | R1-009 | Dialog "Ubah …" dari menu simpul (jenis kelamin) | Mengganti "Anak laki-laki" ke Perempuan langsung memindahkan orang ke jenis lain dan mengubah hitungan tanpa peringatan dampak (anak perempuan menerima separuh bagian laki-laki). Saran: satu kalimat "Ini mengubah bagian yang diterima". | ✅ 1440 |
+| LAB-085 🟡 | R1-015 | Wizard, "Reset skenario" di langkah 3 (kasus dilanjutkan dari Lab) | Klik tidak memunculkan dialog atau perubahan terlihat; riwayat tetap berisi kasus; tombol terkesan mati (lihat juga LAB-031). Saran: konfirmasi dan umpan. | 👀 satu percobaan 1440 |
+| LAB-086 💡 | R1-016 | Menu simpul pohon | Tombol pemicu tanpa `aria-haspopup="menu"`/`aria-expanded`; label "Buka menu Istri" tidak menyebut isinya (tambah/ubah/hapus). Saran: atribut ARIA dan label "Aksi untuk Istri". | ✅ 1440 (DOM) |
 
 ### 5.2 HSL: Hasil dan penjelasan (inti laboratorium)
 
@@ -267,7 +295,7 @@ Angka layar Hasil dicocokkan dengan `docs/kb/16_kasus_uji.md`: 22 dari 24 kasus 
 
 | ID | Asal | Di bagian mana | Masalahnya | Cara memunculkan | Dampak | Saran | Heuristik | Bukti |
 |---|---|---|---|---|---|---|---|---|
-| HSL-001 🔴 | L2-002 | Hasil setelah "Ubah jumlah" | **Tidak ada perbandingan sebelum/sesudah.** Artikel (Tabel 5 dan 7) menjanjikan "lengkap dengan perbandingan sebelum dan sesudah". Nyatanya setelah "+" pada Istri daftar langsung berubah (1/8 → 1/16) tanpa sorotan; satu-satunya tanda adalah "Tersimpan di perangkat ini". | Buka kasus Istri + Anak, Ubah jumlah Istri "+", Selesai. | Inti "ubah, amati, simpulkan" bergantung pada ingatan pengguna. Klaim artikel tidak terbukti. | Simpan "susunan awal" dan tampilkan strip selisih per orang (1/8 → 1/16, Rp 30 jt → 15 jt) dengan kalimat "yang berubah karena ...". | H1, H6 | ✅ 1440 |
+| HSL-001 🔴 | L2-002 | Hasil setelah "Ubah jumlah" | **Tidak ada perbandingan sebelum/sesudah.** Artikel (Tabel 5 dan 7) menjanjikan "lengkap dengan perbandingan sebelum dan sesudah". Nyatanya setelah "+" pada Istri daftar langsung berubah (1/8 → 1/16) tanpa sorotan; satu-satunya tanda adalah "Tersimpan di perangkat ini". | Buka kasus Istri + Anak, Ubah jumlah Istri "+", Selesai. | Inti "ubah, amati, simpulkan" bergantung pada ingatan pengguna. Klaim artikel tidak terbukti. | Simpan "susunan awal" dan tampilkan strip selisih per orang (1/8 → 1/16, Rp 30 jt → 15 jt) dengan kalimat "yang berubah karena ...". | H1, H6 | ✅ 1440 · dikonfirmasi W1 (✅ 1440) |
 | HSL-002 🔴 | L2-003 | Hasil, "Ubah jumlah" dan "Reset skenario" | **Coba-coba menimpa kasus tersimpan tanpa Urungkan.** Tidak ada "kembalikan susunan awal" (artikel Tabel 14 no. 4 menyatakan sudah ditambah). "Reset skenario" tidak mengembalikan, melainkan membuka kasus baru dan menyimpan isian sekarang sebagai "data belum lengkap". | Buka kasus, tambah satu istri, tutup, muat ulang: kasus asli hilang, tersimpan versi 2 istri. | Kasus nyata keluarga rusak karena coba-coba; pelajar tak bisa kembali. Mengancam keselamatan data. | Dua mode: "Coba-coba" (salinan sementara dengan "Kembali ke awal") dan "Ubah kasus"; atau tombol Urungkan di toast. | H3, H5 | ✅ 1440; 🧾 `Hasil.tsx` (kaki), teks konfirmasi Reset |
 
 #### 🟠 Sedang
@@ -275,27 +303,32 @@ Angka layar Hasil dicocokkan dengan `docs/kb/16_kasus_uji.md`: 22 dari 24 kasus 
 | ID | Asal | Di bagian mana | Masalahnya | Cara memunculkan | Dampak | Saran | Heuristik | Bukti |
 |---|---|---|---|---|---|---|---|---|
 | HSL-003 🟠 | L2-001 | Hasil, modal orang "Ubah jumlah" | Artikel menjanjikan anggota "ditambah, dihapus, atau diubah langsung dari hasil". Nyatanya hanya jumlah jenis yang sudah ada; menambah jenis baru (mis. ayah di Percobaan 1) memaksa ke wizard langkah 3. Diturunkan dari 🔴: ada jalan keluar lewat wizard, tetapi pelajar kehilangan konteks angka sebelumnya. | Kasus Istri + Ibu + 2 saudara, ketuk Ibu → "Ubah jumlah". | "Bagaimana kalau" tidak terjadi di satu layar. | Tombol "Coba tambah/kurangi" untuk seluruh jenis, langsung menghitung ulang. | H3, H7 | ✅ 1440; 🧾 `ModalUbahJumlah.tsx:34`, `Hasil.tsx` |
-| HSL-004 🟠 | L2-004, L2-021, L2-087 | Hasil, kartu "Bandingkan madzhab" | Ruang "Banding madzhab" (artikel Tabel 6) tidak ada di Hasil biasa: kartu membuka dialog pilih satu. Tabel berdampingan hanya di mode Belajar sesudah jawaban terbuka, hanya baris yang nominalnya berbeda, tanpa sumber. Semua kasus radd (B09-B11) di Hanbali/Hanafi/Maliki berujung TIDAK_DIDUKUNG (K09-1 belum punya overlay). Diturunkan dari 🔴: bandingan ada di mode Belajar. | Buka kasus B14, tekan "Bandingkan madzhab". | Khilaf tak terlihat berdampingan; untuk anak perempuan + ibu saja perbandingan gagal. | Tabel 4 kolom di semua kasus dengan sel beda disorot dan sumber; isi overlay radd. | H6, H7 | ✅ 1440; 🧾 `Hasil.tsx:486-489`, `BandingMadzhab.tsx:1-4` |
+| HSL-004 🟠 | L2-004, L2-021, L2-087 | Hasil, kartu "Bandingkan madzhab" | Ruang "Banding madzhab" (artikel Tabel 6) tidak ada di Hasil biasa: kartu membuka dialog pilih satu. Tabel berdampingan hanya di mode Belajar sesudah jawaban terbuka, hanya baris yang nominalnya berbeda, tanpa sumber. Semua kasus radd (B09-B11) di Hanbali/Hanafi/Maliki berujung TIDAK_DIDUKUNG (K09-1 belum punya overlay). Diturunkan dari 🔴: bandingan ada di mode Belajar. | Buka kasus B14, tekan "Bandingkan madzhab". | Khilaf tak terlihat berdampingan; untuk anak perempuan + ibu saja perbandingan gagal. | Tabel 4 kolom di semua kasus dengan sel beda disorot dan sumber; isi overlay radd. | H6, H7 | ✅ 1440; 🧾 `Hasil.tsx:486-489`, `BandingMadzhab.tsx:1-4` · dikonfirmasi W1 (✅ 1024) |
 | HSL-005 🟠 | L2-006, L2-007 | Tabel faraidh, akdariyyah (B12) dan jadd wal ikhwah (B14) | Baris kakek berlabel "2/3 bagian tertentu" (sebenarnya bagian gabungan kakek + saudari) dan "1/4 bagian tertentu" (sebenarnya 1/3 dari sisa). | Buka B12 dan B14. | Awam mengira kakek punya fardh 2/3 atau 1/4. | Label sel gabungan "Kakek + saudari: 2/3 (dibagi 2 : 1)"; "1/3 dari sisa (= 1/4 harta)". | H2, H4 | ✅ |
 | HSL-006 🟠 | L2-008, L2-009, L2-010 | Qarib masy'um (B17) | Dua saudara sebapak yang menerima 0 dihitung "Penerima 5 orang"; tahap 2 menulis "Tidak ada yang terhalang" lalu tahap 3 mereka "tidak mendapat bagian"; modal berjudul "MENERIMA BAGIAN" dengan pertanyaan "Kenapa mendapat sisa?". | Buka B17. | Tiga pernyataan saling bertentangan. | Pindahkan ke "Tidak mendapat bagian" dengan alasan khusus; modal bentuk "tidak mendapat". | H2, H4, H9 | ✅ |
 | HSL-007 🟠 | L2-011, L2-012, L2-023 | Madzhab Hanbali, musyarrakah (B13) | Modal menampilkan teks mesin "Rujukan K07-1 belum tersedia di KB." dan "Urutan ashabah menurut [SYF]"; tahap 2 kontradiksi ("tidak digabung" lalu "5 orang mewarisi"); beda dengan Syafi'i (tasyrik) tak dikatakan; "tiap titik menyebut sumbernya" tak terlihat. | B13 → Hanbali → ketuk saudara kandung → Langkah demi langkah. | Kasus khilaf paling edukatif tanpa penjelasan; kode teknis bocor. | Isi rujukan overlay dan sembunyikan kode; satu kalimat "Syafi'i menggabungkan ...; Hanbali tidak". | H2, H9, H10 | ✅ 🧾 `refs.ts:271` |
 | HSL-008 🟠 | L2-013 | Hasil Hanafi (B04, B12) | 👀 Hanafi menghitung "suami, ibu, kakek" sama dengan Syafi'i dan berstatus "Pasti"; KB 18.4 menandai R04-6 [HNF] belum dikaji; `bagian.ts:218` memberi pengecualian. Perlu keputusan peninjau fikih. | B04 → Hanafi. | Bila keliru, hasil Hanafi salah berlabel pasti. | Putuskan tertulis di KB 18. | H2 | ✅ 1440; 🧾 `rulesets/berlaku.ts:6`, `stages/bagian.ts:218` |
 | HSL-009 🟠 | L2-014, L2-020 | Hero Hasil dan kaki halaman, madzhab non-Syafi'i | Chip tetap "Pasti" padahal sumber sekunder (Lahim, Ithraa); kaki halaman tetap "Hasil ini menurut madzhab Syafi'i." walau hero "Menurut madzhab Hanbali". | B13 → Hanbali, gulir ke bawah. | Dua pernyataan bertentangan; "Pasti" melebih-lebihkan keyakinan. | Nama madzhab aktif di kaki; chip "Sesuai Hanbali (sumber sekunder)". | H1, H4 | ✅ 🧾 `Hasil.tsx:541` |
 | HSL-010 🟠 | L2-015, L2-016, L4-024 | Lab Hitung → Hasil, dzawil arham dan cicit (B24, B18) | Kasus khalah + 'ammah dan cicit tidak bisa dimasukkan lewat checklist (`adaAhliWaris` hanya menghitung checklist). Teks FAQ bilang dzawil arham "belum dihitung" padahal mesin mendukung. | Muat kasus dari kode soal; cari cicit di wizard. | Kasus uji wajib B18/B24 tak bisa direproduksi pelajar. | Tambah bagian kerabat jauh atau samakan teks. | H4, H6 | ✅ 🧾 `layar/wizard/validasi.ts:55`, `grafAhliWaris.ts:24` |
-| HSL-011 🟠 | L2-018, L2-066 | Kartu TIDAK_DIDUKUNG dan PERLU_INPUT | Kode internal tampil: "belum dikaji untuk madzhab Maliki: R09-7"; PERLU_INPUT: "Jika hilang → mafqud (bab 13b)" tanpa menyebut siapa dan "Ubah data" selalu ke langkah 1. | B09 → Maliki; kasus ayah "tidak diketahui". | Melanggar keputusan produk (tanpa kode teknis); orang tak tahu apa yang harus diisi. | "Pembagian sisa (radd) belum tersedia untuk madzhab Maliki"; tunjuk "Ayah" dan lompat ke bagiannya. | H2, H9 | ✅ |
+| HSL-011 🟠 | L2-018, L2-066 | Kartu TIDAK_DIDUKUNG dan PERLU_INPUT | Kode internal tampil: "belum dikaji untuk madzhab Maliki: R09-7"; PERLU_INPUT: "Jika hilang → mafqud (bab 13b)" tanpa menyebut siapa dan "Ubah data" selalu ke langkah 1. | B09 → Maliki; kasus ayah "tidak diketahui". | Melanggar keputusan produk (tanpa kode teknis); orang tak tahu apa yang harus diisi. | "Pembagian sisa (radd) belum tersedia untuk madzhab Maliki"; tunjuk "Ayah" dan lompat ke bagiannya. | H2, H9 | ✅ · dikonfirmasi W1 (✅ 1024, kasus 3 mayit di Hanbali) |
 | HSL-012 🟠 | L2-024, L2-025, L2-026, L2-027, L2-097 | Langkah demi langkah: tashih, bagian awal, radd, mafqud | Satu tahap memuat 3-6 ide dan 3-5 istilah baru (tabayun, ru'us, tashih; fardh, hajb nuqshan, ashabah, kalalah; mauquf, taqdir, jami'ah). Visual radd menulis "2 kotak kosong dibuang (radd)". Melanggar "maks. satu istilah baru per langkah, dua kalimat". | B01 tahap 6; B10 tahap 5; B09 tahap 5. | Beban kognitif tertinggi tepat di tahap tersulit; konsep radd keliru terbawa. | Pecah tashih jadi 3 tahap; pisahkan radd dan tashih; "dikembalikan ke ahli waris". | H2, H8, H10 | ✅ |
 | HSL-013 🟠 | L2-030, L2-084 | "Kenapa begitu?" | Tombol berjanji alasan tetapi yang terbuka hanya judul rujukan dan kode mentah ("shamela:499/2350", "hadits:bukhari:2742"). | Tahap 1 atau 6 → "Kenapa begitu?". | "Mengapa" tak terjawab; identitas teknis bocor. | Satu alasan awam dulu; sumber di ketukan kedua tanpa kode. | H2, H10 | ✅ 1440 |
 | HSL-014 🟠 | L2-032, C1-156 | Modal orang, pelajaran, FAQ, glosarium | Lencana "Draf, menunggu pengecekan tim keilmuan" muncul di setiap modal, pelajaran, FAQ, kuis. | Ketuk siapa pun. | Status internal tampil ke publik; merusak kepercayaan dan menyulitkan klaim "terverifikasi". | Satu pernyataan di Tentang; lencana hanya pada butir yang benar-benar belum diperiksa. | H2, H8 | ✅ 🧾 `materiSementara.ts:9`, `Faq.tsx:33`, `Glosarium.tsx:47`, `ModalOrang.tsx:120` |
 | HSL-015 🟠 | L2-040, L2-041, L2-042, L2-043 | Mode العربية, Hasil dan Langkah | Separuh teks Hasil dan seluruh narasi langkah tetap Indonesia; "Langkah {n} dari {total}" dan tombol tur tak lewat `t()`. | Ganti ke العربية → B07. | Klaim "penjelasan langkah berbahasa Arab" tak terpenuhi. | Selesaikan terjemah atau beri catatan "sebagian". | H2, H4 | ✅ 1440 |
 | HSL-016 🟠 | L2-054 | Hero Hasil, chip "Pasti" | "Pasti" tampil walau harta 0 (nominal ••••••) dan bagian keluarga belum dijawab (templat). | Muat kasus harta 0. | Awam mengira nominal disembunyikan demi privasi, bukan karena belum diisi. | "Isi harta untuk melihat rupiah", status "Menunggu harta". | H1 | ✅ |
 | HSL-017 🟠 | L2-057, L2-102, L3-055 | Tutup modal orang, Bagikan, Pilih madzhab, lapisan Langkah | Fokus kembali ke BODY, bukan ke pemicu; latar tidak `inert`. (Lembar Bagikan sudah benar.) | Ketuk Suami → Esc. | WCAG 2.4.3. | Satu komponen dialog yang mengembalikan fokus. | H3 | ✅ |
-| HSL-018 🟠 | L2-067, L2-068, L3-053, V-02 | Dialog Bagikan (tamu) | "Alasan tiap bagian: buka tautan hasil." tanpa tautan; orang yang tak dapat bagian tidak muncul; tombol merah "Hapus kasus ini" di dalam Bagikan dengan "dari akunmu" untuk tamu. | Tamu, B15 → Bagikan. | Menjanjikan yang tak ada; hapus di tempat tak terduga; "kok saya tidak dapat?" tak terjawab. | Hapus kalimat bila tak ada tautan; cantumkan "Saudara: terhalang oleh ayah"; pindahkan Hapus. | H2, H5 | ✅ 1440, 1024 |
-| HSL-019 🟠 | L2-070, L3-057, L3-054 | Cetak dan Unduh | Tidak ada `@media print`; "Cetak" hanya di menu pohon layar penuh; unduh selalu `kasus-waris.json` tanpa umpan. Belajar menjanjikan "ringkasan satu halaman untuk dicetak". | grep `@media print` kosong. | Konsultan tak bisa membawa hasil ke musyawarah (TC-F03). | Gaya cetak untuk Hasil; nama berkas memuat judul/tanggal. | H7, H10 | 🧾 `PohonLayarPenuh.tsx:124` |
-| HSL-020 🟠 | L2-071, L2-072, L2-073 | Hasil di HP 390/360 | Hero memakan ±580 px; baris jawaban pertama di y=742 dari 844, di balik bar bawah; tabel 482 px di wadah 324 px; "0 tidak mendapat" tampil walau nol. | Buka B07 di 390. | Di rapat keluarga tak satu angka pun terlihat di layar pertama (TC-F05). | Daftar di atas, hero ringkas, kolom nama lengket. | H1, H8 | ✅ 390 |
+| HSL-018 🟠 | L2-067, L2-068, L3-053, V-02 | Dialog Bagikan (tamu) | "Alasan tiap bagian: buka tautan hasil." tanpa tautan; orang yang tak dapat bagian tidak muncul; tombol merah "Hapus kasus ini" di dalam Bagikan dengan "dari akunmu" untuk tamu. | Tamu, B15 → Bagikan. | Menjanjikan yang tak ada; hapus di tempat tak terduga; "kok saya tidak dapat?" tak terjawab. | Hapus kalimat bila tak ada tautan; cantumkan "Saudara: terhalang oleh ayah"; pindahkan Hapus. | H2, H5 | ✅ 1440, 1024 · dikonfirmasi W1 (✅ 390) |
+| HSL-019 🟠 | L2-070, L3-057, L3-054, W1-015 | Cetak dan Unduh | Tidak ada `@media print`; "Cetak" hanya di menu pohon layar penuh; unduh selalu `kasus-waris.json` tanpa umpan. Belajar menjanjikan "ringkasan satu halaman untuk dicetak". | grep `@media print` kosong. | Konsultan tak bisa membawa hasil ke musyawarah (TC-F03). | Gaya cetak untuk Hasil; nama berkas memuat judul/tanggal. | H7, H10 | 🧾 `PohonLayarPenuh.tsx:124` · dikonfirmasi W1: 0 aturan `@media print`, tanpa tombol Cetak/PDF (✅ 390); W1-015: ekspor selalu `kasus-waris.json` tanpa nama/tanggal/madzhab, impor membuka kasus baru tanpa notifikasi (✅ 1024) |
+| HSL-020 🟠 | L2-071, L2-072, L2-073 | Hasil di HP 390/360 | Hero memakan ±580 px; baris jawaban pertama di y=742 dari 844, di balik bar bawah; tabel 482 px di wadah 324 px; "0 tidak mendapat" tampil walau nol. | Buka B07 di 390. | Di rapat keluarga tak satu angka pun terlihat di layar pertama (TC-F05). | Daftar di atas, hero ringkas, kolom nama lengket. | H1, H8 | ✅ 390 · W1: berubah, kartu "Bagianmu, sebagai anak laki-laki" kini muncul di layar pertama; daftar pertama tetap di bawah lipatan (✅ 390) |
 | HSL-021 🟠 | L2-075 | Pohon pratinjau Hasil | Teks simpul 6,5 px dan nominal 5,6 px di semua lebar; hanya layar penuh (13 px) terbaca. | B07 di tiap lebar. | Ikon utama lab tak terbaca. | Batas bawah skala 11 px dan gulir. | H1, H8 | ✅ 6 lebar |
 | HSL-022 🟠 | L2-092, L2-095, L2-096 | Hasil gharqa (TC-B37, B38) | Dua almarhum bernama sama "Anak laki-laki" tanpa nomor ("dari Anak laki-laki dan Anak laki-laki"); enam kolom rupiah dengan judul identik. | Muat `qa-G1`, `qa-G2`. | Kasus berlapis tak terbaca. | Nomor otomatis dan kolom bernomor. | H2, H4, H6 | ✅ 1440 |
 | HSL-023 🟠 | L2-104, L3-052, L3-003 | Hasil munasakhat M2, modal Istri dan teks Bagikan | Janji artikel "16 = 9 + 7" tidak ditulis; modal hanya "3 bagian (3/24)" dan "1 bagian (1/3)"; teks Bagikan hanya Istri dan Anak lk (tanpa menyebut kasus berlapis) sehingga penerima bingung 1/8 vs 2/9. | Muat M2, ketuk Istri; Bagikan. | Aliran harta (nilai jual utama) tak terlihat. | Baris "9 (istri, 3×3) + 7 (ibu, 1×7) = 16"; satu kalimat "Anak perempuan wafat sebelum harta dibagi". | H1, H2, H6 | ✅ |
 | HSL-024 🟠 | L3-080 | Hasil haml (TC-B50) | Jumlah cair 13.333.333 + 17.777.777 + 17.777.777 = 48.888.887 dan ditahan 71.111.111 = 119.999.998; selisih Rp 2 tidak ditulis. | Impor kasus anak dalam kandungan, 120 jt. | Angka tak menutup tanpa penjelasan (prinsip engine #2). | Tampilkan "selisih pembulatan Rp 2". | H1 | ✅ 👀 |
+| HSL-032 🟠 | W1-001 | Hasil, modal penjelasan orang (mis. Anak perempuan), **390** | Isi modal 567 px di wadah 388 px: kalimat "Di keluarga ini" (penjelasan paling awam) terpotong di tepi kanan; blok "Dasar · berlaku untuk semua kasus" pecah tiga kolom sempit (satu kata per baris). Gulir samping `overflow-x:auto` tanpa petunjuk. | 390 → buka kasus apa pun → ketuk "Anak perempuan" → baca ke bawah. | Awam di HP tidak bisa membaca alasan, padahal itu kebutuhan inti ("kok saya segini?"). | Satu kolom, `min-width:0`, `overflow-wrap`; uji di 360/390. | H8, H2 | ✅ 390: `.isi-modal` scrollWidth 567, clientWidth 388 |
+| HSL-033 🟠 | W1-002 | Hasil: daftar, hero, teks Bagikan | Istilah memakai sudut pandang almarhum ("Istri", "Ibu") sedangkan Periksa dan "Bagianmu" memakai sudut pandang pengguna ("ibumu (Istri)", "nenekmu (Ibu)"). Anak almarhum melihat ibunya berlabel "Istri" dan neneknya "Ibu"; pesan Bagikan menulis "Ibu: 1/6" tanpa "almarhum", sehingga anggota grup mengira itu ibu mereka. | Alur awam sampai Hasil → Bagikan. | Salah menunjuk siapa mendapat berapa di rapat keluarga. | "Ibu almarhum", "Istri almarhum"; di pesan Bagikan ikut nama bila diisi. | H2, H4 | ✅ 390: Periksa "ibumu (Istri) … nenekmu (Ibu)"; Bagikan "• Ibu: 1/6 = Rp 116.666.666" |
+| HSL-034 🟠 | W1-005 | Teks Bagikan (tamu), alur awam | Pesan menulis "Harta yang dibagi: Rp 700.000.000" tanpa menyebut harta Rp 750 jt dan utang Rp 50 jt, tanpa nama orang (nama kosong), tanpa sisa pembulatan Rp 2. Menambah HSL-018 dan HSL-030. | Alur awam → Bagikan. | Keluarga yang tahu hartanya 750 jt bertanya "kok 700?"; rapat dimulai dengan salah paham angka. | Baris "Harta Rp 750 jt − utang Rp 50 jt = Rp 700 jt" dan "sisa pembulatan". | H1, H6 | ✅ 390 |
+| HSL-035 🟠 | W1-006 | Hasil, panel "Sudah ada yang menerima sebagian?" (1024) | Mengisi Rp 10 jt untuk anak laki-laki hanya mengisi tabel kecil di panel ("Masih diterima Rp 46.000.000", "Harta yang masih ada Rp 62.000.000"); hero ("Harta dibagi Rp 72.000.000") dan daftar tetap Rp 56.000.000. Pada kasus munasakhat panel hanya memuat lapis pertama dan tak bisa mengisi bagian di lapis berikut. | Kasus 2 mayit → buka panel → isi 10.000.000. | Konsultan membaca dua angka berbeda di satu layar. | Ubah daftar utama, atau tampilkan kolom "Masih diterima" di daftar. | H1, H4 | ✅ 1024 |
+| HSL-036 🟠 | R1-002 | Hasil **1024**, kartu "Siapa dapat berapa?", bagian "Tidak mendapat bagian" | Alasan ("Tidak mewarisi karena berbeda agama dengan almarhum.") dirender dari x=113 sampai 525 dan menumpuk di atas nama "Budi (Anak perempuan)" yang terbungkus tiga baris; "Rp 0" berdempet. | Dua anak perempuan, satu beda agama, buka Hasil di 1024. | Alasan, nilai jual utama Hasil, tak terbaca persis di baris yang dikecualikan. | Lebar minimum kolom nama; alasan di baris sendiri di bawah nama. | H8, H1 | ✅ 1024 (rect alasan l113-r525, t652-b690 menimpa blok nama) |
 
 #### 🟡 Rendah dan 💡 Peluang
 
@@ -305,9 +338,14 @@ Angka layar Hasil dicocokkan dengan `docs/kb/16_kasus_uji.md`: 22 dari 24 kasus 
 | HSL-026 🟡 | L2-019, L2-022 | Kartu TIDAK_DIDUKUNG dan dialog madzhab | Satu-satunya jalan keluar tautan kecil "hitung menurut Syafi'i"; dialog madzhab: fokus di BODY, tiga keterangan identik. | ✅ |
 | HSL-027 🟡 | L2-028, L2-029, L2-036, L2-037, L2-038, L2-039, L2-044, L2-045, L2-046 | Langkah demi langkah | Kalimat dan chip duplikat; chip istilah Arab tanpa arti; asal angka 2, 6, 3 tak dijelaskan; tahap kosong "Pas" di 17 dari 24 kasus; "tahap" vs "langkah"; "Tampilkan semua" tersembunyi di "Lainnya"; kalimat akdariyyah berbelit; "8 ÷ 8 = 1 kotak" tanpa "1/8 = satu dari delapan". | ✅ |
 | HSL-028 🟡 | L2-031, L2-033, L2-034, L2-035, L2-049, L2-050, L2-051, L2-063, L2-064 | Modal, daftar, kontrol | Judul rujukan Arab tanpa arti; satu orang bernama lima cara; "Kakak/adik" menyiratkan usia; "Fardh" menampilkan pecahan akhir; "Putar aliran" tak jelas; "Mayit/Biasa/'adilah"; kapitalisasi tombol; delapan pintu "ubah" tersebar. | ✅ |
-| HSL-029 🟡 | L2-047, L2-048, L2-058, L2-059, L2-060, L2-061, L2-062, L2-076, L2-077, L2-065 | A11y dan struktur | `th role=button` hanya Enter; judul tab selalu "Kalkulator Waris"; dua `nav` bernama sama, tanpa skip link; H1 tak memuat kasus, loncat H2 ke H4; `aria-pressed` ganda; label "Rp 1" menutupi nilai; tautan "‹ Periksa" ambigu; "Ubah jumlah" tanpa umpan; modal "Ubah harta" merujuk langkah Kewajiban dan input tanpa nama. | ✅ DOM |
+| HSL-029 🟡 | L2-047, L2-048, L2-058, L2-059, L2-060, L2-061, L2-062, L2-076, L2-077, L2-065 | A11y dan struktur | `th role=button` hanya Enter; judul tab selalu "Kalkulator Waris"; dua `nav` bernama sama, tanpa skip link; H1 tak memuat kasus, loncat H2 ke H4; `aria-pressed` ganda; label "Rp 1" menutupi nilai; tautan "‹ Periksa" ambigu; "Ubah jumlah" tanpa umpan; modal "Ubah harta" merujuk langkah Kewajiban dan input tanpa nama. | ✅ DOM · judul tab statis → naik jadi PWA-008 (G1-002) |
 | HSL-030 🟡 | L2-052, L2-053, L2-069, L2-074, L2-078, L2-081, L2-093, L2-094, L2-098..L2-101, L2-103, L2-105, L2-106 | Lain-lain | utang/hutang; register gaul; pesan Bagikan tanpa sisa pembulatan; ikon tur 360 menempel tepi; KHI panel sama untuk semua kasus; tur dimulai dari pohon; ringkasan hero urutan beda; istilah mauquf, khuntsa, "Jenis kasus" tanpa arti awam; dua angka untuk Istri di munasakhat; modal tanpa `inert`. | ✅/👀 |
 | HSL-031 💡 | L2-082, L2-083, L2-085, L2-086, L2-088, L2-089, L2-090, L2-091 | Peluang | Chips "Coba: kalau ada ayah? kalau istri 2?"; tombol "Bandingkan dengan awal"; "Bagikan alasan" per orang; Cetak/PDF ringkas; kartu "Tahap tersulit"; kalimat per orang di baris daftar; chip "beda di Hanbali"; terbilang di modal harta. | - |
+| HSL-037 🟡 | W1-011 | Hasil kasus 2/3 mayit, menandai anak wafat (1440) | Instruksi "Ketuk nama orang untuk menandainya wafat", tetapi jalannya ±9 ketukan: nama → menu → Ubah → "Ubah keadaan" → "Sudah wafat" → Lanjut → Sebelum/Sesudah → Lanjut → "sudah dibagi?" → Lanjut; menu tak punya "Wafat". Saran: "Wafat sebelum harta dibagi" langsung di menu. | ✅ 1440 |
+| HSL-038 🟡 | W1-014 | Banding madzhab, kasus yang sama di empat madzhab (1024) | Memilih Hanbali pada kasus yang hasilnya sama tidak memberi kalimat "sama di keempat madzhab"; pilihan madzhab menempel ke penyuntingan berikut sehingga kasus 3 mayit langsung "belum bisa dihitung" saat madzhab masih Hanbali. Saran: ringkasan "Sama di 4 madzhab" atau daftar titik beda. | ✅ 1024 |
+| HSL-039 🟡 | R1-013 | Modal orang di Hasil, kasus radd | Judul "Kenapa 1/2?" sementara "Pecahan 1/1" dan "100%" tampil di atasnya; awam tak tahu 1/2 menjadi 1/1 karena radd. Saran: "Kenapa 1/2, lalu jadi 1/1 setelah radd?". | ✅ 1440 |
+| HSL-040 💡 | W1-018 | Hasil T1 setelah menambah ayah (1440) | Tashih (12 → 24) hilang begitu saja; artikel menjanjikan penjelasan "tashih muncul karena sisa tidak habis dibagi", UI hanya menghapus baris tanpa catatan. Saran: chip "Tashih tak diperlukan: sisa diambil satu orang". | ✅ 1440 |
+| HSL-041 💡 | W1-019 | Langkah demi langkah munasakhat | 15 tahap dengan dua penghitung ("Tahap 1 dari 15 · Langkah 2 dari 5"), ±45 ketukan Lanjut sampai "Menggabungkan"; lompat tahap hanya lewat tombol bernama label aksesibel. Saran: tombol "Langsung ke penggabungan". | ✅ 1440 (daftar tahap lewat DOM) |
 
 ### 5.3 PRK: Periksa (munasakhat), kasus khusus, contoh jadi dari materi
 
@@ -316,7 +354,7 @@ Angka layar Hasil dicocokkan dengan `docs/kb/16_kasus_uji.md`: 22 dari 24 kasus 
 | ID | Asal | Di bagian mana | Masalahnya | Cara memunculkan | Dampak | Saran | Heuristik | Bukti |
 |---|---|---|---|---|---|---|---|---|
 | PRK-001 🟠 | L3-001 | Hasil munasakhat M9 (anak lahir sesudah wafat) | Angka salah diam-diam (67/701, bukan 75/693) bila `dikandungSetelahWafat` tak diisi. Diturunkan dari 🔴: jalur wizard punya pertanyaannya (`keadaanOrang.ts:139`, `silsilah.ts:44`); yang terbukti hanya berkas impor tanpa kolom itu. Tetap serius karena prinsip "data kurang, tanya". | Impor M9 tanpa kolom itu. | Angka salah tampak benar. | Mesin kembalikan PERLU_INPUT bila ada anak dari pernikahan baru. | H5 | ✅ (impor); 👀 jalur wizard |
-| PRK-002 🟠 | L3-002, L3-065, L3-079 | Daftar penerima dan Periksa kasus berlapis | Peran tanpa "dari siapa": "Ayah", "Ibu 1..3", "Kerabat"; M1 "Anak laki-laki" ialah anak suami; kasus 5 babak: tiga "Ibu". Khuntsa/mafqud/janin tampil "Anak laki-laki" biasa. | Impor M1/M8; kasus ≥3 babak. | Pembaca tak bisa memeriksa "apakah ceritanya benar". | "(ayah Istri 1)"; "(belum jelas kelaminnya)". | H2, H6 | ✅ 1440, 1024 |
+| PRK-002 🟠 | L3-002, L3-065, L3-079, W1-003 | Daftar penerima dan Periksa kasus berlapis | Peran tanpa "dari siapa": "Ayah", "Ibu 1..3", "Kerabat"; M1 "Anak laki-laki" ialah anak suami; kasus 5 babak: tiga "Ibu". Khuntsa/mafqud/janin tampil "Anak laki-laki" biasa. | Impor M1/M8; kasus ≥3 babak. | Pembaca tak bisa memeriksa "apakah ceritanya benar". | "(ayah Istri 1)"; "(belum jelas kelaminnya)". | H2, H6 | ✅ 1440, 1024 · dikonfirmasi W1: pada munasakhat T2 orang yang sama (Istri babak 1, ibu anak yang wafat di babak 2) hanya tertulis "Istri"; kata "Ibu" tak muncul di seluruh layar Hasil, sehingga "berapa bagian ibu dan dari siapa" tak terjawab dengan membaca; saran "Istri (juga ibu Anak perempuan)" dan "16 = 9 dari ayah + 7 dari anak" (✅ 1440) |
 | PRK-003 🟠 | L3-004, L3-005, L3-006, L3-003, L3-013 | Tabel munasakhat, dialog Istri, M3, M10-M12 | "× 7", "lama × 3", "tabayun" tanpa arti awam; dialog Istri memuat banyak istilah (far'u warits, hajb nuqshan); M3 jami'ah 93.312 dengan 11 kolom tanpa ikhtishar; dzawil arham berlabel "Sisa (ashabah)". | Impor M2, M3, M12. | Prinsip artikel dilanggar tepat di Percobaan 2. | Arti dulu, satu istilah per langkah; jalan pintas ikhtishar. | H2, H8 | ✅ 1440 |
 | PRK-004 🟠 | L3-065, L3-066, L3-067, L3-068, L3-070 | Periksa `/langkah/4` | Babak bukan heading/daftar (0 `<ol>`), 5.474 px untuk 5 babak, lima tombol "Ubah" tanpa nama pembeda; Esc tak menutup panel dan fokus jatuh ke BODY; di 360 pohon dulu, cerita baru di 1.057 px; pohon mini tak terbaca. Artikel Tabel 6: "cerita per babak di atas pohon". | Impor kasus 5 babak. | T2 bisa tersendat (artikel sendiri mencatat peserta tak menemukan babak kedua). | Linimasa `<ol>` dengan heading per babak, "Ubah <nama babak>", cerita dulu pohon dilipat. | H6, WCAG 1.3.1, 2.4.3, 4.1.2 | ✅ 360, 1024 |
 | PRK-005 🟠 | L3-046, L3-047, L3-048, L3-049, L3-050, TC-F02 | Contoh jadi `#/lab/contoh/<pelajaran>/<n>` | Contoh 12-1 menulis "Belum ada ahli waris" di atas dua penerima "Kerabat 1/2" tanpa hubungan; contoh 15-1 murtad menampilkan Istri + Anak biasa; pita "bagian 5" (indeks internal); jembatan satu arah (hanya hanya-baca, tanpa "Ubah sendiri di Lab"); slug sah tapi indeks salah hanya tautan "← Belajar". | Buka tautan dari pelajaran 12.1, 15.1. | TC-F02 "dan sebaliknya" tak terpenuhi; jembatan materi-lab tak mengajarkan inti pelajaran. | Tulis kerabat; tombol "Ubah sendiri di Lab"; nama bagian. | H2, H7, H9 | ✅ 1024 |
@@ -328,7 +366,7 @@ Angka layar Hasil dicocokkan dengan `docs/kb/16_kasus_uji.md`: 22 dari 24 kasus 
 |---|---|---|---|---|
 | PRK-007 🟡 | L3-014, L3-015, L3-063, L3-081 | Penamaan dan istilah | "Kakak/adik laki-laki kandung" vs "Saudara lk kandung"; "Kerabat 1..5" vs "Kakek dari ayah"; Ringkasan "Tidak ada" padahal wafat sebelum; "Jenis kasus: munasakhat/gharqa" huruf kecil tanpa arti; tab bocor di teks tabel. | ✅ |
 | PRK-008 🟡 | L3-018, L3-019, L3-020 | Status simpan dan "Ubah data" | "Tersimpan di perangkat ini · 01.01" berubah tiap dibuka, tanpa tanggal; satu kasus disimpan tiga kali di localStorage; "Ubah data" selalu ke Langkah 1. | ✅ |
-| PRK-009 🟡 | L3-056, L3-059, L3-060, L3-061, L3-069, L3-071 | Lain-lain | Salin gagal tanpa pilih otomatis; `#/k/<slug>` pesan sama untuk tak-ada dan tak-berhak; judul tab tetap "Kalkulator Waris"; `/cerita` menampilkan Hasil; Hasil 360: ikon kelima terpotong, "Indones"; Periksa mode Arab separuh Indonesia. | ✅ |
+| PRK-009 🟡 | L3-056, L3-059, L3-060, L3-061, L3-069, L3-071 | Lain-lain | Salin gagal tanpa pilih otomatis; `#/k/<slug>` pesan sama untuk tak-ada dan tak-berhak; judul tab tetap "Kalkulator Waris"; `/cerita` menampilkan Hasil; Hasil 360: ikon kelima terpotong, "Indones"; Periksa mode Arab separuh Indonesia. | ✅ · judul tab statis → lihat PWA-008 |
 | PRK-010 💡 | L3-021 | Periksa | "Ubah sesuatu" 2 langkah dan "Kembali ke Periksa" bagus. Pertahankan. | ✅ |
 
 ### 5.4 LAT: Latihan (soal hitung, kuis konsep)
@@ -345,9 +383,10 @@ Seluruh bukti 🧾 (K1 hanya membaca kode; belum ada uji di browser). Visual Lat
 | LAT-004 🟠 | K1-006, K1-021 | Kuis mode "langsung" | Jawaban final satu klik (tombol `disabled`), tanpa undo di HP; pesan "Belum tepat, jawabannya huruf X" langsung membocorkan jawaban tanpa kesempatan kedua (prinsip "salah itu informatif"). | Ketuk pilihan keliru. | Nilai dan catatan salah oleh ketukan tak sengaja. | Undo 3 detik atau tombol "Periksa"; mode "dua kesempatan" dengan petunjuk. | H3, H5 | 🧾 `KartuSoalKuis.tsx:60-79` |
 | LAT-005 🟠 | K1-008 | Soal acak (pratinjau) | Pratinjau menampilkan `judulTopik(terpilih.bab)` sebelum soal dikerjakan. Melanggar keputusan "isi soal rahasia sebelum dikerjakan (kartu hanya kode + tingkat)". | Latihan → Soal hitung → "Acak soal". | Petunjuk topik bocor (mis. "'Aul dan radd"). | Kode + tingkat saja. | Keputusan produk | 🧾 `SoalAcak.tsx:60-62` |
 | LAT-006 🟠 | K1-010, K1-011, K1-014 | Soal hitung, tangga bantuan | Keadaan bantuan (usaha, salah, kolom dibuka) hanya di state; F5 mengembalikannya ke nol sementara isian kembali; penanda XP "bonus mandiri" tetap tampil; klik ganda "Periksa" menaikkan `usaha` dan `salah` dua kali (bonus hangus); draf dibuang diam-diam bila soal direvisi. | Buka petunjuk, F5; klik ganda Periksa. | Informasi XP menyesatkan; kerja hilang. | Simpan keadaan bantuan; abaikan Periksa bila isian tak berubah; tawarkan pulihkan draf. | H1, H3, H5 | 🧾 `TabelLatihan.tsx:106-130`; `bantuanSoal.ts:9`; `isianSoal.ts:38-41` |
-| LAT-007 🟠 | K1-012 | Umpan balik salah | Pesan sama ("kolom X belum tepat") hanya menunjuk kolom pertama; salah di dua kolom hanya terlihat satu; terasa "tebak-tebakan". | Isi dua kolom salah, Periksa. | Frustrasi. | "Mungkin ada kolom lain" atau hitung kolom salah tanpa menyebutnya. | H9 | 🧾 `TabelLatihan.tsx:127,390`; `tanggaBantuan.ts:19-21` |
+| LAT-007 🟠 | K1-012 | Umpan balik salah | Pesan sama ("kolom X belum tepat") hanya menunjuk kolom pertama; salah di dua kolom hanya terlihat satu; terasa "tebak-tebakan". | Isi dua kolom salah, Periksa. | Frustrasi. | "Mungkin ada kolom lain" atau hitung kolom salah tanpa menyebutnya. | H9 | 🧾 `TabelLatihan.tsx:127,390`; `tanggaBantuan.ts:19-21` · W1: berubah, pesan kini menyebut kolom ("Kolom Asal masalah akhir belum tepat semua"), bukan sel (✅ 1440; lihat LAT-013) |
 | LAT-008 🟠 | K1-016 | Penyimpanan progres | `catatLatihan` dan `tandaiPelajaranSelesai` mengabaikan nilai balik `simpanMentah`; mode privat/penuh: progres hilang diam-diam. | Mode privat Safari, selesaikan pelajaran, tutup tab. | Progres hilang tanpa kabar. | Pita peringatan satu kali. | H1, H9 | 🧾 `progres.ts:41,61`; `penyimpanan.ts:17-26` |
 | LAT-009 🟠 | K1-018, K1-025 | Latihan, jalur "acak" dan kode soal | Empat jalur acak/rekomendasi di satu layar tanpa panduan "mulai dari mana" (X-12); kartu hanya menampilkan kode generator tanpa nomor yang bisa disebut. | Buka Latihan sebagai pemula. | Beban kognitif tinggi; sulit membahas soal ke guru. | Satu pintu "Latih aku"; nomor ringkas "Soal 4821". | H2, H8 | 🧾 `Latihan.tsx:43-53`; `SoalBankCuplikan.tsx:40` |
+| LAT-013 🟠 | W1-004 | Latihan soal H-17, tabel isian (1440) | Dua anak perempuan yang berbagi 2/3 digabung satu sel di kolom "Asal masalah" (label "bersama", isi 16), tetapi di "Asal masalah akhir" harus per orang (8 tiap anak) dan sel anak 2 sudah berisi "8" tanpa label. "Cara mengisi" hanya menyebut penggabungan untuk Ashabah, bukan fardh. Umpan "Kolom Asal masalah akhir belum tepat semua" tak menunjuk sel; petunjuk 2 baru menyebut "Anak perempuan 1". Selesai pada percobaan ke-3. Nama aksesibel sel saham "Asal masalah Istri" padahal isinya saham. | Soal H-17: bagian 1/8, 1/6, 2/3, 2/3, 1/6+Ashabah; isi 16 lalu akhir 16. | Pelajar menyalahkan pemahamannya, bukan aturan isian; hilang motivasi. | Samakan penggabungan di kedua kolom; ganti judul kolom "Saham"; tunjuk sel yang salah. | H4, H5, H9 | ✅ 1440 (3 kali Periksa; nilai sel dibaca lewat DOM) |
 
 #### 🟡 dan 💡
 
@@ -356,6 +395,7 @@ Seluruh bukti 🧾 (K1 hanya membaca kode; belum ada uji di browser). Visual Lat
 | LAT-010 🟡 | K1-005, K1-007, K1-013, K1-015, K1-017, K1-019, K1-022, K1-023, K1-024 | Kuis dan kotak isian | Pilihan pecahan dibacakan kosong; "Ulangi yang salah" menaikkan `jumlahCoba` tanpa batas; "1.000" ditolak utuh, pesan jauh dari kotak; peta isian satu kunci ditulis ulang tiap ketikan dan tak dipangkas; entri rusak lolos validasi; tab di bawah hero panel; "Kerjakan lagi" hanya bila semua benar; mode terakhir tak terlihat; durasi ujian bisa berbeda dari janji. | 🧾 |
 | LAT-011 🟡 | K1-009 | Beranda ubin "Lanjutkan soal" | Topik tampil bila soal sudah dimulai (aman); satukan aturan dengan LAT-005. | 🧾 |
 | LAT-012 💡 | K1-026 | Soal hitung | Tak ada mode "satu kolom" untuk pemula; mulai dari kolom sasaran satu per satu. | 🧾 |
+| LAT-014 🟡 | W1-012 | Latihan, awal dan dialog "Buka kasus ini?" | "Kerjakan" pada soal memunculkan "Buka kasus ini? Kasus yang sekarang sudah tersimpan…" (yang dibuka soal); cuplikan bank menampilkan kode mentah "G1-M-G00200000200080CMAQGBA10"; hitung "0 soal hitung berbeda" tak berubah setelah 5 detik (👀 mungkin animasi tertahan di tab latar). Saran: "Buka soal ini?"; sembunyikan kode atau beri alias. | ✅ 1440 (👀 penghitung) |
 
 ### 5.5 BLJ: Belajar dan materi (8 pelajaran dari 55 disampling)
 
@@ -397,6 +437,7 @@ Angka aritmetika 1-1, 4-1, 5-1, 6-2, 7-2, 11-1 dicocokkan ke KB: semua cocok (TC
 | BRD-007 🟠 | C1-120, L2-067 | Teks bagikan WhatsApp | Penutup "Alasan tiap bagian: buka tautan hasil. Mohon dicek ulang ke ustadz." padahal teks tak memuat tautan dan tautan hanya untuk yang masuk. | Tamu → Hasil → Bagikan → Salin teks. | Penerima diminta membuka tautan yang tak ada. | Tambah tautan bila ada; bila tamu: "bisa dilihat di Arif Waris". | H2, H10 | 🧾 `hasil/ringkasanTeks.ts:31` 👀 |
 | BRD-008 🟠 | C1-130 | Rujukan | Kartu kosong tampil placeholder "Arti ayat ini belum diisi. Akan ditambahkan tim keilmuan." Melanggar "kartu tanpa isi tidak dirender". | Rujukan → An-Nisa → ayat tanpa tafsir. | Kabar proses internal ke publik. | Sembunyikan blok bila kosong. | H8 | 🧾 kunci `rujukan.*`; `KartuDalil.tsx:71,74` |
 | BRD-009 🟠 | C1-153 | Rujukan, saring | Chip "Bab 5", "Bab 9", "Saring menurut bab", `aria-label` "Bab KB" memunculkan nomor bab KB. Melanggar "portal publik tanpa kode teknis". | Rujukan → kategori dalil. | Jargon internal. | Saring menurut pokok bahasan. | Keputusan produk | 🧾 `layar/rujukan/Kategori.tsx:72,76` |
+| BRD-015 🟠 | R1-003 | Tur Hasil, langkah 3 "Pelajari langkahnya" | Sorotan langkah 3 berukuran persis sama dengan langkah 2 (x47 y252 w777 h397, daftar pembagian), padahal teksnya "Buka ini untuk melihat cara hitungnya"; kartu "Langkah demi langkah" tidak disorot. | Hasil pertama kali → Tur otomatis → Lanjut dua kali. | Tur menunjuk benda yang salah. | Arahkan target langkah 3 ke kartu "Langkah demi langkah" dan gulirkan ke sana. | H10, H2 | ✅ 1440 (rect lubang 2 dan 3 sama) |
 
 #### 🟡 dan 💡
 
@@ -407,6 +448,9 @@ Angka aritmetika 1-1, 4-1, 5-1, 6-2, 7-2, 11-1 dicocokkan ke KB: semua cocok (TC
 | BRD-012 🟡 | K1-068, K1-069, K1-070 | Tur | "Selesai/Lanjut" tak diterjemahkan; klik tirai = selesai selamanya; tinggi popup tetap 180 px; tanpa `prefers-reduced-motion`, fokus tak dikembalikan, tanpa `aria-modal`. | 🧾 `Tur.tsx:26-91` |
 | BRD-013 🟡 | K1-073, K1-074, K1-076, K1-077, K1-080, K1-081 | Peringkat, FAQ, Rujukan | `tablist` tanpa `aria-controls`/panah; avatar tanpa `onError`; FAQ cari tanpa jumlah hasil, id tak ada diam; lencana draf hanya di FAQ; "12 hasil" tanpa "lihat semua", `role=status` terlalu luas; "{n} dalil" untuk kaidah hisab. | 🧾 |
 | BRD-014 💡 | K1-075, K1-084 | Peringkat dan Beranda | Tak ada keterangan kapan "Minggu ini" direset ("Reset Senin 00.00 WIB"); pengguna baru melihat kartu kosong "Punya kasus sendiri?" sebelum paham: satu contoh interaktif di atas lipatan HP. | 🧾 |
+| BRD-016 🟡 | R1-010 | Glosarium 360 | Tautan istilah setinggi 23 px (273 tautan di bawah 44 px; WCAG 2.5.8 minimal 24 px). Saran: `min-height` 44 px. | ✅ 360 |
+| BRD-017 🟡 | R1-011 | Privasi dan Syarat di 360 | Isi hukum panjang memakai 13 px, padahal dasar persetujuan pengguna. Saran: ≥16 px (lihat juga GAY-002). | ✅ 360 |
+| BRD-018 💡 | W1-020 | Beranda 1440×900 dan 390 | Hero memenuhi lipatan layar; "Mulai dari mana?" hanya mengintip di tepi bawah (1440); di 390 hal pertama ialah isian "Siapa namamu?" sebelum nilai apa pun. Saran: CTA "Mulai hitung" di lipatan pertama. | ✅ 1440, 390 |
 
 ### 5.7 VIS: Tampilan rusak (360, 390, 768, 1024) ⭐ perhatian khusus pemilik
 
@@ -428,7 +472,7 @@ Metode V1: skrip ukur luapan (`scrollWidth` vs lebar layar), posisi elemen, `ele
 |---|---|---|---|---|---|---|---|---|
 | VIS-001 🔴 | V1-001, L1-011, L3-034 | Dialog "Buka/Hapus/Ganti nama kasus ini" di `#/riwayat` dan kartu Kasusmu di Lab, **390×800** (di 1024/1440 dialog terperangkap di dalam kartu) | Dialog `.konfirmasi` (fixed z60) terperangkap di stacking context kartu (leluhur `.lab-berkas` ber-`transform`). Di 390 tombol Batal/Buka (y 709-757) **tertutup nav bawah (z30)** dan dasar dialog melewati layar (bottom 812 > 800); `elementFromPoint` pada kedua tombol = `nav-bawah-item`. Di desktop dialog terpotong di dalam kartu dan scrim hanya menutup satu kartu (kartu lain tetap bisa diklik). | Riwayat/Kasusmu → tekan "Buka" atau "Hapus" pada kartu mana pun (390). | Di HP dialog tidak bisa dikonfirmasi atau dibatalkan dengan sentuhan (hanya Esc yang tak ada di HP). Berlaku juga untuk Ganti nama dan Hapus. | Render dialog lewat portal ke `body` atau hapus `transform`/z-index pada leluhur. | H3, H4 | ✅ 390 (`elementFromPoint`); ✅ 1440, 1024; 🧾 `gaya/lab.css:58,64` (`transform` pada `.lab-rak-daftar .lab-berkas`), `BerkasKasus.tsx:63` |
 | VIS-002 🔴 | V1-010, G-04, G-05 | **Header semua halaman, 768×1024** | Caption "by Prodi HKI STDI Imam Syafi'i" pecah 4 baris di sebelah logo; menu utama hanya muat 1-2 butir (Beranda, Belajar) dengan scrollbar mungil; Lab Hitung, Latihan, Rujukan tersembunyi (di Hasil hanya "Beranda"). | Buka halaman mana pun di 768. | Navigasi utama tak terlihat di tablet potret (iPad, PWA terpasang). | Sembunyikan caption <1100 px atau pakai nav bawah sampai 1100 px. | H1, H4, H8 | ✅ zoom header (dua agen: V1, L1-036); 🧾 `ui/komponen.tsx:127` |
-| VIS-003 🔴 | V1-011, G-01, L1-036, L3-051 | **Header semua halaman, 1024×768 (dan ±800)** | Lonceng notifikasi (x 549-589) menimpa tautan "Rujukan" (x 519-601); dua lingkaran putih menimpa "Latihan/Rujukan" dan tombol "Masuk dengan Google". | Buka Beranda/Belajar/Hitung di 1024. | "Rujukan" tidak bisa diklik; menu terpotong di laptop kecil dan jendela setengah layar (umum). | Beri lebar nav cukup atau pindahkan kontrol ke ujung dengan jarak; atur lipatan menu pada 768-1000. | H4, H8, WCAG 1.4.10 | ✅ ukur rect (V1), ✅ screenshot 800 (L3b) |
+| VIS-003 🔴 | V1-011, G-01, L1-036, L3-051 | **Header semua halaman, 1024×768 (dan ±800)** | Lonceng notifikasi (x 549-589) menimpa tautan "Rujukan" (x 519-601); dua lingkaran putih menimpa "Latihan/Rujukan" dan tombol "Masuk dengan Google". | Buka Beranda/Belajar/Hitung di 1024. | "Rujukan" tidak bisa diklik; menu terpotong di laptop kecil dan jendela setengah layar (umum). | Beri lebar nav cukup atau pindahkan kontrol ke ujung dengan jarak; atur lipatan menu pada 768-1000. | H4, H8, WCAG 1.4.10 | ✅ ukur rect (V1), ✅ screenshot 800 (L3b) · dikonfirmasi W1 (✅ 1024) |
 
 #### 🟠 Sedang
 
@@ -444,7 +488,8 @@ Metode V1: skrip ukur luapan (`scrollWidth` vs lebar layar), posisi elemen, `ele
 | VIS-011 🟠 | V1-014, V1-016, V1-017 | Latihan: tabel isian H-01, kuis, mode ujian, **390** | Tabel "Tabelmu" tergulung horizontal tanpa petunjuk (kolom "Asal masalah" separuh terpotong); pemilih "Tingkat/Modul" memakai select bawaan menempel label; di mode ujian bar sticky menutupi chip nomor soal 1-2 (tombol Keluar) dan 7+ (pil timer). | Soal H-01; halaman kuis; mode ujian + gulir 300 px. | Kolom/nomor soal tak dapat ditekan; tampilan belum selesai. | Kartu per baris di HP atau bayangan tepi; gaya select seragam; baris sendiri untuk chip. | H1, H8 | ✅ 390 |
 | VIS-012 🟠 | V1-019, V1-020, C1-137, L2-041, L3-043 | Mode العربية, Beranda/Hasil/Kasusmu, **390/360** | Campur bahasa; tanda baca lari ke kiri ("!Ahlan", "?Mulai dari mana"), urutan bidi kacau, "jt ٢٤٠ Rp" terbalik; judul kartu terpotong oleh pelampung di sisi kiri; pohon mini Kasusmu kotak gelap kosong. | Pilih العربية lalu buka Hasil/Kasusmu. | Terbaca kacau. | `<bdi>`/`unicode-bidi:isolate` pada teks Indonesia dan angka; padding sisi pelampung pada RTL. | H4 | ✅ 390, 360 |
 | VIS-013 🟠 | L3-068, L3-069 | Periksa dan Hasil, **360** | Periksa: pohon besar dulu, cerita di 1.057 px; stepper "Kelu…"; Hasil: ikon kelima terpotong, label bahasa "Indones", "Ubah nama kasus" 30×30. | `/langkah/4` dan Hasil di 360×740. | Target sentuh kecil; tugas utama tak terlihat. | Cerita dulu, pohon dilipat; lipat tombol ke menu. | WCAG 1.4.3, 2.5.8 | ✅ 360 |
-| VIS-014 🟠 | V1-021, G-19, L2-074 | Toast, hash, ikon header | Toast menimpa nav bawah di 360 (`#/hitung/cepat`); hash bar alamat berubah ke rute baru sementara layar lama tampil (guard "Tinggalkan Lab Hitung?"/kuis); ikon tur menempel tepi kanan 360. | `#/hitung/cepat`; kuis ujian lalu navigasi ke `#/`. | URL dan isi tak cocok; Back bingung. | Kembalikan hash bila dibatalkan; gutter 16 px; toast di atas nav. | H1, H3 | ✅ |
+| VIS-014 🟠 | V1-021, G-19, L2-074 | Toast, hash, ikon header | Toast menimpa nav bawah di 360 (`#/hitung/cepat`); hash bar alamat berubah ke rute baru sementara layar lama tampil (guard "Tinggalkan Lab Hitung?"/kuis); ikon tur menempel tepi kanan 360. | `#/hitung/cepat`; kuis ujian lalu navigasi ke `#/`. | URL dan isi tak cocok; Back bingung. | Kembalikan hash bila dibatalkan; gutter 16 px; toast di atas nav. | H1, H3 | ✅ · dikonfirmasi W1: dialog muncul walau kasus selesai dan tersimpan (✅ 1440, 1024); R1: v1 V-17 berubah (dialog "Tinggalkan Lab Hitung?" kini menahan hash) |
+| VIS-018 🟠 | R1-004 (v1 G-02, G-03) | Beranda dan semua halaman di **1200** dengan panel AMIN terbuka | Konten menyusut ke 785 px tetapi header memakai lebar viewport: "Lab Hitung", "Masuk dengan Google", "Rujukan" saling timpa; breakpoint AMIN kini 1100. Bentuk nyata G-02/G-03 (jendela PWA 900-1300 memakai media query yang sama); serumpun dengan VIS-003. | Beranda 1200 tanpa login → klik ikon AMIN. | Navigasi tak terbaca selama AMIN terbuka (laptop 1100-1300). | Container query atau sembunyikan label nav; samakan dengan VIS-003. | H4, H8 | ✅ 1200 (zoom header); 🧾 `amin.css:8` |
 
 #### 🟡 dan 💡
 
@@ -452,7 +497,9 @@ Metode V1: skrip ukur luapan (`scrollWidth` vs lebar layar), posisi elemen, `ele
 |---|---|---|---|---|
 | VIS-015 🟡 | V1-018, V1-015, V1-026 | Belajar, nav Latihan, wizard | Kartu modul ±160 px tanpa jarak, 12 modul sangat panjang; nav menandai "Lab Hitung" aktif saat membuka soal Latihan; kartu pohon pratinjau sebelum isian harta di langkah 2. | ✅ 390 |
 | VIS-016 🟡 | L1-019, L3-042, L3-070 | Kasusmu dan pohon mini | 1440: kartu miring menindih tepi; 360: 16 kartu ±7.500 px tanpa ringkasan; pohon mini ringkasan kasus berlapis ±20% tak terbaca. | ✅ |
-| VIS-017 💡 | V1-013 | Animasi masuk | Konten muncul 1,5-2 detik setelah rute dibuka; tampilkan bersama hero atau kerangka muat. | ✅ |
+| VIS-017 💡 | V1-013, W1-017 | Animasi masuk | Konten muncul 1,5-2 detik setelah rute dibuka; tampilkan bersama hero atau kerangka muat. | ✅ · dikonfirmasi W1 (✅ 390, 1440; 👀 sebagian karena tab latar); W1 menilai 🟡: layar kosong 1-2 detik tiap rute, dan di Hasil pertama kali tur 4 langkah menggulir ke pohon lalu menutup jawaban |
+| VIS-019 🟡 | R1-012 | Rujukan di 360 | Kotak cari melewati tepi kanan layar (kanan 374 px dari 360), tepi bundar terpotong. Saran: `box-sizing`/`max-width:100%`. | ✅ 360 |
+| VIS-020 🟡 | R1-014 | Layar penuh pohon di 360 | Tombol Perkecil, Perbesar, Pas, Tutup 40×40 (di bawah 44). Saran: 44 px. | ✅ 360 |
 
 ### 5.8 SEC: Keamanan, validasi, integritas data (audit kode + katalog Supabase, tanpa browser)
 
@@ -479,23 +526,29 @@ Tidak ada 🔴. Pagar utama benar (lihat bagian 6). Lihat juga LAB-003, LAB-018 
 | SEC-010 🟡 | S1-017, K-12, M-13 | `tautan_bagikan_tersedia`, papan anon, CORS | Pengguna masuk bisa memeriksa kamus slug; papan memberi nama/XP/avatar ke anon; `Access-Control-Allow-Origin: '*'` di tiga fungsi. | 🧾 |
 | SEC-011 💡 | S1-021 | `papan_peringkat` | Cache papan 30-60 detik di edge menutup K-05 dan SEC-004. | 🧾 |
 
-### 5.9 PWA: aplikasi terpasang, offline, metadata (audit kode; belum diuji di browser)
+### 5.9 PWA: aplikasi terpasang, offline, metadata (audit kode K1 + uji di build produksi G1, `localhost:4173`; luring sungguhan dan pemasangan belum diuji)
 
 #### 🟠 Sedang
 
 | ID | Asal | Di bagian mana | Masalahnya | Cara memunculkan | Dampak | Saran | Heuristik | Bukti |
 |---|---|---|---|---|---|---|---|---|
-| PWA-001 🟠 👀 | K1-091 | Pembaruan versi + `sw.js` | Diturunkan dari 🔴: belum dibuktikan. Setelah deploy, tab lama yang membuka chunk lazy bernama hash lama bisa mendapat 404 bila belum ada di cache SW; `skipWaiting` + `clients.claim` mengganti SW di tengah sesi tanpa pemberitahuan; tak ada penanganan kegagalan `import()` (`BatasGalat` membungkus `Aplikasi`, tetapi galat muat chunk dinamis perlu `vite:preloadError`). Asetnya `cacheDulu` (hanya berkas yang pernah dibuka tersimpan). | Buka app, deploy baru, buka pelajaran yang belum pernah dimuat. | Halaman putih atau galat tak jelas di sesi PWA yang terbuka berhari-hari. | Tangani `vite:preloadError` dengan prompt muat ulang; "Versi baru tersedia". | H9 | 🧾 `public/sw.js:5-6,20-23`; `main.tsx:36-38` |
-| PWA-002 🟠 | K1-092, K1-093, K-31, K1-103 | Offline | Tak ada precache: offline hanya setelah kunjungan daring kedua dan hanya untuk chunk yang pernah dibuka; tak ada indikator luring atau halaman luring; tombol "Pasang aplikasi" tak terlihat di Beranda dan tanpa petunjuk iOS. Kebijakan menjanjikan "tetap jalan tanpa sambungan". | Pasang PWA, mode pesawat, buka Rujukan baru. | Janji tak terpenuhi; belajar di perjalanan gagal tanpa pesan. | Precache aset inti dan snapshot saat `install`; banner "Sedang luring"; tautan "Pasang". | H1, H6 | 🧾 `sw.js:12-34`; `main.tsx:44`; `perangkat.ts:15-20` |
-| PWA-003 🟠 | K1-090 | `main.tsx`, `index.html` | `await bacaCache()` dan `import('./Aplikasi')` sebelum `render`; `#akar` kosong tanpa kerangka muat atau `<noscript>`. | Jaringan 3G lambat; matikan JS. | Layar putih tanpa penanda. | Kerangka di `#akar` dan `<noscript>`. | H1 | 🧾 `main.tsx:36-38`; `index.html:13-14` |
-| PWA-004 🟠 | K1-094 | Font | Noto Kufi Arabic dimuat dari `fonts.googleapis.com` (memblokir render; SW melewatkan lintas origin sehingga tak tersedia offline; IP pengunjung ke Google padahal font lain di-host sendiri). | Offline dengan mode Arab. | Privasi (UU PDP) dan kinerja. | Host sendiri atau `preload` + `font-display:swap`. | H4 | 🧾 `index.html:9-10`; `font.css:3-4`; `sw.js:15` |
+| PWA-002 🟠 | K1-092, K1-093, K-31, K1-103, G1-007, G1-010 | Offline | Tak ada precache: offline hanya setelah kunjungan daring kedua (G1: kunjungan 1 = `caches` kosong, tanpa controller; kunjungan 2 = 15 entri); **G1 membantah** bagian "hanya chunk yang pernah dibuka": semua rute satu chunk, jadi setelah kunjungan ke-2 semua rute hash jalan tanpa jaringan. `ikon-192.png`, `ikon-512.png`, `ikon.svg` tak ikut cache dan `manifest.webmanifest` baru masuk setelah diminta (G1-007); tak ada indikator luring atau halaman luring; tautan "Pasang aplikasi" ada tetapi tersembunyi di lonceng notifikasi (`LonceNotifikasi.tsx:72`, muncul bila `bisaDipasang`; G1-010), tanpa petunjuk iOS ("Bagikan, Tambah ke Layar Utama"). Kebijakan menjanjikan "tetap jalan tanpa sambungan". | Pasang PWA, mode pesawat, buka Rujukan baru. | Janji tak terpenuhi; belajar di perjalanan gagal tanpa pesan. | Precache aset inti dan snapshot saat `install`; banner "Sedang luring"; tautan "Pasang". | H1, H6 | 🧾 `sw.js:12-34`; `main.tsx:44`; `perangkat.ts:15-20` · G1: luring sungguhan belum bisa diuji (server bukan milik G1); ✅ `caches.keys()` dan `sw.js` |
+| PWA-003 🟠 | K1-090 | `main.tsx`, `index.html` | `await bacaCache()` dan `import('./Aplikasi')` sebelum `render`; `#akar` kosong tanpa kerangka muat atau `<noscript>`. | Jaringan 3G lambat; matikan JS. | Layar putih tanpa penanda. | Kerangka di `#akar` dan `<noscript>`. | H1 | 🧾 `main.tsx:36-38`; `index.html:13-14` · dikonfirmasi G1: `index.html` hanya `<div id="akar">`, `<noscript>` = null; render ±270-310 ms dari cache SW (✅ localhost:4173) |
+| PWA-004 🟠 | K1-094 | Font | Noto Kufi Arabic dimuat dari `fonts.googleapis.com` (memblokir render; SW melewatkan lintas origin sehingga tak tersedia offline; IP pengunjung ke Google padahal font lain di-host sendiri). | Offline dengan mode Arab. | Privasi (UU PDP) dan kinerja. | Host sendiri atau `preload` + `font-display:swap`. | H4 | 🧾 `index.html:9-10`; `font.css:3-4`; `sw.js:15` · dikonfirmasi G1: `<link>` Google Fonts memblokir render, 10 `@font-face` Noto Kufi berstatus `unloaded`, `sw.js:15` melewatkan lintas origin (✅ 4173) |
+| PWA-007 🟠 | G1-001 | Bundel `dist/assets` | Tak ada pemecahan per rute: `terjemah` 1.750.618 B (434 KB gzip) dan `Aplikasi` 746.570 B (213 KB gzip) dimuat semua pengunjung saat pertama; total JS awal ±770 KB gzip, CSS 302 KB (54 KB gzip), font TTF 174 KB; Vite memperingatkan dua chunk >500 KB; kamus Arab/Inggris ikut terbawa. | `ls -laS apps/web/dist/assets`; log build. | Kunjungan pertama di 3G/4G lemah lama, padahal pasar utama awam di ponsel; kunjungan pertama juga satu-satunya yang belum dicache. | `React.lazy` per layar (Lab, Latihan, Rujukan), pecah `terjemah` per bahasa. | H7, H8 | ✅ ukuran di atas; 🧾 `vite.config.ts` (tanpa `manualChunks`) |
+| PWA-008 🟠 | G1-002 (juga HSL-029, PRK-009) | Seluruh aplikasi, `document.title` | Judul tab tak pernah berubah per layar: "Kalkulator Waris" di `#/`, `#/rujukan`, `#/belajar/zzz`, `#/k/...`; hanya diisi sekali di `main.tsx:34`. | Buka lima rute lalu baca `document.title`. | WCAG 2.4.2: pembaca layar, riwayat peramban, dan tab ganda tak bisa dibedakan; PWA di task switcher. | Judul per rute ("Rujukan - Arif Waris"). | H1, H4 | ✅ `title` sama di 5 rute; 🧾 `main.tsx:34` |
 
 #### 🟡 dan 💡
 
 | ID | Asal | Bagian | Masalah dan saran singkat | Bukti |
 |---|---|---|---|---|
-| PWA-005 🟡 | K1-095, K1-096, K1-097, K1-098, C1-096, G2-027 | Manifest dan metadata | Ikon maskable memakai berkas yang sama tanpa zona aman; `name/short_name` "Kalkulator Waris" vs "Arif Waris"; tanpa `id/shortcuts/categories`; tanpa `meta description`, `og:*`, `apple-mobile-web-app-*`; tanpa `viewport-fit=cover`; `orientation: portrait` mengunci layar (WCAG 1.3.4); satu `theme-color`. Pratinjau WhatsApp kosong. | 🧾 `manifest.webmanifest:2-13`; `index.html:4-10` |
-| PWA-006 🟡 | K1-099, S1-016, K1-100, K1-101, K1-102 | `sw.js` dan registrasi | `data.json()` tanpa `try/catch`; `tautan` push tak dibatasi origin; cache `arif-waris-v1` tak pernah naik; tanpa `registration.update()`; `jaringanDulu` tanpa batas waktu; `match('./')` tanpa `ignoreSearch`. | 🧾 `sw.js:42-54,30`; `main.tsx:35` |
+| PWA-001 🟡 👀 | K1-091, G1 (PWA-001) | Pembaruan versi + `sw.js` | **Diturunkan lagi dari 🟠 oleh G1.** Premis "chunk lazy per rute" **dibantah**: build hanya 11 berkas JS/CSS; seluruh rute dalam satu chunk `Aplikasi-B8rD3ZFD.js` (746 KB) dan `terjemah` (1,7 MB), keduanya `modulepreload` dan masuk cache pada kunjungan ke-2; yang dimuat malas hanya snapshot data dan supabase, keduanya sudah dimuat saat boot. Yang **masih benar**: tak ada `controllerchange`, `vite:preloadError`, atau `registration.update()`; `skipWaiting` + `clients.claim` mengganti SW di tengah sesi tanpa pemberitahuan; `await import('./Aplikasi')` di `main.tsx:38` tanpa try/catch sebelum `render`, sehingga bila chunk entri gagal dimuat `#akar` tetap kosong. Skew dua build belum bisa dibuktikan. Saran: prompt "Versi baru tersedia" dan penanganan `vite:preloadError`. | 🧾 `public/sw.js:5-6,20-23`; `main.tsx:36-38`; ✅ 11 berkas di `dist` (G1) |
+| PWA-005 🟡 | K1-095, K1-096, K1-097, K1-098, C1-096, G2-027, G1-008, G1-011 | Manifest dan metadata | ~~Ikon maskable tanpa zona aman~~ **dibantah G1**: ikon berlatar penuh `#0a2326` sampai tepi dan glyph (x 104..408, y 66..378 dari 512) di dalam zona aman 80%; `name/short_name` "Kalkulator Waris" vs "Arif Waris" **disengaja** bila `merekDisamarkan` (`terjemah.ts:23`, build ini bermerek samaran) tetapi manifest statis tak mengikuti mode merek; tanpa `id/shortcuts/categories`; tanpa `meta description`, `og:*`, `apple-mobile-web-app-*`; tanpa `viewport-fit=cover` (CSS sudah memakai `safe-area-inset-*` yang jadi selalu 0 di iPhone berponi, G1-008); `orientation: portrait` mengunci layar (WCAG 1.3.4); satu `theme-color` `#0a2326` tanpa varian terang/gelap (G1-011). Pratinjau WhatsApp kosong. | 🧾 `manifest.webmanifest:2-13`; `index.html:4-10` |
+| PWA-006 🟡 | K1-099, S1-016, K1-100, K1-101, K1-102, G1-003 | `sw.js` dan registrasi | `data.json()` tanpa `try/catch`; `tautan` push tak dibatasi origin; cache `arif-waris-v1` tak pernah naik; tanpa `registration.update()`; `jaringanDulu` tanpa batas waktu; `match('./')` tanpa `ignoreSearch`. | 🧾 `sw.js:42-54,30`; `main.tsx:35` · G1-003 (✅ 15 entri, ±3,4 MB per salinan): `activate` hanya menghapus cache bernama lain, jadi tiap deploy menambah aset ber-hash baru dan yang lama menumpuk; saran: nama cache per versi build |
+| PWA-009 🟡 | G1-004 | `#/<rute-tak-dikenal>` | `#/tidak-ada` menampilkan Beranda tanpa pesan, sementara `#/belajar/zzz` dan `#/k/x` memberi "tidak ditemukan"; URL dibiarkan salah. Saran: toast "Halaman tidak ditemukan" lalu ganti ke `#/`. | ✅ 375 px |
+| PWA-010 🟡 | G1-005 | `index.html` dan manifest | `href="./manifest.webmanifest"` relatif sedangkan aset `/assets/...` mutlak; di URL path dalam (`/a/b/`) manifest diminta ke `/a/b/manifest.webmanifest` dan mendapat HTML 200 (preview), jadi tak sah dan pemasangan gagal; `vercel.json` tanpa rewrite sehingga di Vercel 404. Saran: `/manifest.webmanifest`, `/sw.js`, `/ikon.svg` mutlak. | ✅ curl; 🧾 `index.html:7-9`, `vercel.json` |
+| PWA-011 🟡 👀 | G1-006 | `sw.js` `simpanDari` | Tiap respons `ok` untuk `/assets/` disimpan permanen, termasuk balasan fallback SPA; di host yang menjawab 200 HTML untuk aset hilang (preview: `/assets/hilang-abc.js` = `text/html` 200) SW mengunci HTML sebagai "JS" selamanya (`cacheDulu`). Tak terjadi di Vercel statik bila 404 asli. Saran: simpan hanya bila `content-type` bukan `text/html`. | ✅ curl; 🧾 `sw.js:36-39`; 👀 efek di host nyata |
+| PWA-012 💡 | G1-009 | Header cache | Di preview semua berkas `Cache-Control: no-cache`; `vercel.json` tak mengatur header. Aset ber-hash sebaiknya `immutable` setahun, `index.html` dan `sw.js` `no-cache`. Saran: `headers` di `vercel.json` (👀 Vercel mungkin menambah default). | ✅ curl; 🧾 `vercel.json` |
 
 ### 5.10 CPY: Copywriting (162 temuan C1; audit kode dan teks)
 
@@ -609,6 +662,7 @@ Ringkasan: **11 Sudah Logivo, 4 Campuran, 5 Gaya lama** (ditambah satu layar gay
 | GAY-027 💡 | G2-032 | Privasi/Syarat | Ringkasan "dalam 5 butir" di atas (data apa, di mana, hak apa) sebelum teks penuh; lapisan awam dulu. Saran: Kartu ringkas "Intinya" | 🧾 Privasi.tsx:11 |
 | GAY-028 💡 | G2-033 | Satu halaman "Tentang" | Footer Beranda ("tentang-tim") baru terlihat di dasar Beranda; jadikan kaki global + halaman Tentang yang menautkan Privasi, Syarat, Peringkat, Lapor. Saran: Kaki global | 🧾 Beranda.tsx:139 |
 | GAY-029 💡 | G2-034 | Komponen Pesan | Galat/kosong (`#/k/`, contoh, Peringkat, FAQ tak ketemu) sekarang tiga implementasi berbeda; satu komponen "Pesan" dengan ikon + judul + satu aksi menyatukan semuanya. Saran: Komponen bersama | 🧾 KasusDibagikan.tsx:55, ContohJadi.tsx:22, TanyaJawab.tsx:23, Peringkat.tsx:78 |
+| GAY-030 🟡 | R1-007 | Dialog "Ubah …" dari menu simpul pohon | Tombol "Batal" bergaya primer (hitam) dan "Simpan" sekunder: hirarki terbalik, bertentangan dengan keputusan produk (Simpan = aksi utama). Saran: Simpan primer, Batal tautan/sekunder. | ✅ 1440 (`data-batal` pada tombol primer) |
 
 ---
 
@@ -720,30 +774,41 @@ Lab Hitung · kasus · Kasusmu · wafat · utang · almarhum/almarhumah (UI), pe
 
 ## 9. PWA dan Aplikasi: Daftar Cek
 
-Dasar: pembacaan kode (K1); **belum ada Lighthouse atau uji pasang** (bagian 11).
+Dasar: pembacaan kode (K1) dan **uji di build produksi `localhost:4173` (G1)**. Luring sungguhan, pemasangan nyata, dan Lighthouse belum dijalankan (bagian 11).
 
 | Cek | Status | Butir |
 |---|---|---|
-| Manifest ada dan tertaut | ✅ | PWA-005 |
-| Nama manifest sama dengan merek ("Arif Waris") | ❌ "Kalkulator Waris" | PWA-005 |
-| Ikon 192 dan 512, ikon maskable dengan zona aman | ⚠️ berkas sama dengan `any` | PWA-005 |
-| `viewport-fit=cover`, safe-area, tidak mengunci orientasi | ❌ `orientation: portrait` | PWA-005 |
-| Dua `theme-color` (terang/gelap) | ❌ satu | PWA-005 |
+| Manifest ada dan tertaut | ✅ terbaca dan sah (start_url `./`, scope `./`, standalone) | PWA-005 |
+| Manifest memakai path mutlak (sah di URL berpath dalam) | ❌ relatif; di `/a/b/` jadi HTML 200 | PWA-010 |
+| Nama manifest sama dengan merek ("Arif Waris") | ⚠️ "Kalkulator Waris", **sengaja** pada build bermerek samaran (`terjemah.ts:23`); manifest statis tak mengikuti mode merek | PWA-005 |
+| Ikon 192 dan 512, ikon maskable dengan zona aman | ✅ **G1 membantah** temuan lama: latar penuh sampai tepi, glyph di dalam zona aman 80% | PWA-005 |
+| Ikon dan manifest ikut cache luring | ❌ tak ada di cache setelah kunjungan ke-2 | PWA-002 |
+| `viewport-fit=cover`, safe-area, tidak mengunci orientasi | ❌ CSS safe-area ada tetapi tanpa `viewport-fit=cover` (nilainya selalu 0); `orientation: portrait` | PWA-005 |
+| Dua `theme-color` (terang/gelap) | ❌ satu (`#0a2326`) | PWA-005 |
 | `meta description`, `og:*`, `apple-touch-icon` 180 | ❌ | PWA-005 |
-| Service worker terdaftar | ✅ | PWA-001 |
-| Precache aset inti saat install | ❌ | PWA-002 |
-| Offline pada kunjungan pertama | ❌ (butuh kunjungan daring kedua) | PWA-002 |
+| Service worker terdaftar | ✅ (scope `/`, `activated`; hanya build produksi) | PWA-001 |
+| Precache aset inti saat install | ❌ kunjungan 1: `caches` kosong, tanpa controller | PWA-002 |
+| Offline pada kunjungan pertama | ❌ | PWA-002 |
+| Offline setelah kunjungan kedua (semua rute hash) | ✅ 15 entri; satu chunk melayani semua rute (luring sungguhan belum diuji) | PWA-002 |
 | Halaman cadangan/indikator luring | ❌ | PWA-002 |
-| Pembaruan versi dengan prompt "muat ulang" | ❌ (`skipWaiting` + `claim` diam-diam) | PWA-001 |
-| Galat muat chunk lama setelah deploy | 👀 belum diuji (butuh dua build) | PWA-001 |
-| Kerangka muat saat JS belum jalan, `<noscript>` | ❌ | PWA-003 |
-| Font tersedia offline dan tidak bocor IP | ❌ Noto Kufi dari Google Fonts | PWA-004 |
-| Push: payload non-JSON tidak merusak notifikasi; tautan dibatasi origin | ❌ | PWA-006 |
-| Tombol "Pasang aplikasi" kontekstual + petunjuk iOS | ❌ | PWA-002 |
+| Pembaruan versi dengan prompt "muat ulang" | ❌ (`skipWaiting` + `claim` diam-diam; tanpa `controllerchange`/`vite:preloadError`/`update()`) | PWA-001 |
+| Galat muat chunk lama setelah deploy | ⚠️ premis chunk lazy per rute **dibantah**; sisa risiko: `import('./Aplikasi')` tanpa try/catch → `#akar` kosong (👀 butuh dua build) | PWA-001 |
+| Cache lama dibersihkan | ❌ nama cache tetap, aset ber-hash lama menumpuk (±3,4 MB per deploy) | PWA-006 |
+| Respons fallback HTML tak dikunci sebagai aset | ❌ 👀 bergantung host | PWA-011 |
+| Kerangka muat saat JS belum jalan, `<noscript>` | ❌ `noscript` = null | PWA-003 |
+| Font tersedia offline dan tidak bocor IP | ❌ Noto Kufi dari Google Fonts, `<link>` memblokir render | PWA-004 |
+| Ukuran bundel awal wajar | ❌ ±770 KB gzip JS, dua chunk >500 KB | PWA-007 |
+| Judul dokumen per rute | ❌ "Kalkulator Waris" di semua rute | PWA-008 |
+| Rute hash tak dikenal memberi pesan | ⚠️ `#/tidak-ada` diam-diam ke Beranda | PWA-009 |
+| Header cache aset ber-hash `immutable` | ❌ semua `no-cache` | PWA-012 |
+| Push: payload non-JSON tidak merusak notifikasi; tautan dibatasi origin | ❌ (hanya kode) | PWA-006 |
+| Tombol "Pasang aplikasi" kontekstual + petunjuk iOS | ⚠️ ada tetapi di lonceng notifikasi, tanpa petunjuk iOS | PWA-002 |
+| Tanpa scroll horizontal di 375 px, konsol bersih, gambar berukuran | ✅ | |
 | Nav utama terbaca di tablet potret (PWA terpasang) | ❌ | VIS-002 |
 | Kasus tersimpan tetap ada saat mode privat/penuh dengan peringatan | ❌ | LAT-008 |
 
 ---
+
 
 ## 10. Yang Sudah Berjalan Baik ✅
 
@@ -763,6 +828,9 @@ Dasar: pembacaan kode (K1); **belum ada Lighthouse atau uji pasang** (bagian 11)
 | **Bagikan** | Lembar Bagikan: fokus awal, Esc, kembali ke pemicu benar; sembunyikan nominal menyeluruh |
 | **Hitungan skala besar dan kondisi (L4)** | 66 orang (4 istri, ayah, ibu, 60 anak) cocok hitungan tangan, 3,7 detik; 'aul 12→13; Hanbali nenek 1/6 dengan penanda "berbeda dari Syafi'i"; beda agama beralasan satu kalimat; pembulatan Rp 1.000 dan sisa cocok; harta sebagian memvalidasi melebihi; madzhab bertahan setelah Ubah data; muat ulang memulihkan 13 bagian; dialog hamil menjelaskan maksud; pesan "Masih 3 bagian, lanjutkan dari Anak dari Ibu." menunjukkan jalan |
 | **Gaya Logivo di alur utama (G2)** | Beranda, Lab, wizard, Hasil, Kasusmu, Belajar, Materi, Latihan, Rujukan, dialog satu bahasa (hero teal, panel putih, pill hitam, Parkinsans); tema terang konsisten (`color-scheme: light`); font lokal dimuat tanpa internet; token terpusat di `token.css`; tanpa emoji di teks tampil pada 20 rute; tanpa luapan horizontal di 15 rute pada 390; tanpa kode teknis di 20 rute |
+| **Perjalanan persona (W1)** | Semua angka tiga persona cocok hitung tangan dan Tabel 7-8 artikel (Rp 198.333.333 dsb.; sisa pembulatan Rp 2 dilaporkan); kartu "Bagianmu, sebagai anak laki-laki" menjawab "saya dapat berapa"; ahli waris mayit ke-2/ke-3 tersusun otomatis dan Periksa menyaring yang wafat lebih dulu; muat ulang mempertahankan kasus; impor menghasilkan hasil identik; T1 selesai 4 klik; petunjuk bertahap dan XP "+8 kalau tanpa petunjuk" di Latihan; panel "Yang dibagi" menyusun harta bersih dengan jelas |
+| **PWA di build produksi (G1)** | SW terdaftar hanya di produksi; setelah kunjungan ke-2 aset inti masuk cache dan semua rute hash jalan (satu chunk); `modulepreload`, render ±300 ms dari cache; konsol bersih, tanpa scroll horizontal di 375 px, tanpa gambar tanpa ukuran; ikon maskable aman; font Parkinsans dan Host Grotesk di-host sendiri; pesan "tidak ditemukan" untuk kasus dan pelajaran rekaan |
+| **Cek ulang v1 (R1)** | Alasan beda agama muncul dan radd benar (TC-B45: saudari menerima Rp 240.000.000); Esc di Hasil menutup hanya lapisan teratas dan modal orang tampil di atas layar penuh pohon; menu simpul lewat keyboard: Esc menutup, fokus kembali, item 44 px; hapus Istri yang punya anak diberi dialog konsekuensi; G-08, V-13, K-29 sudah beres; halaman pendukung tanpa scroll horizontal di 360 |
 
 ---
 
@@ -770,8 +838,8 @@ Dasar: pembacaan kode (K1); **belum ada Lighthouse atau uji pasang** (bagian 11)
 
 | Yang belum diuji | Kenapa | Yang dibutuhkan |
 |---|---|---|
-| **W1: persona end-to-end** (pelajar, konsultan, umum dari Beranda ke selesai, tanpa petunjuk, T1-T3) | Tidak ada agen yang menjalankannya; bagian 3 sebagian disimpulkan | Satu sesi agen/peserta nyata dengan skrip T1-T3 setelah gelombang 1 |
-| **G1: PWA di build yang tidak dijalankan** (Lighthouse, installability, offline sesudah deploy, galat chunk lama) | K1 hanya membaca kode; tidak ada build produksi atau dua versi | `vite build` + serve (`preview`), Lighthouse PWA, dua build berurutan, mode pesawat |
+| **W1: persona end-to-end**: **sudah dijalankan sebagian** (tiga persona, tamu, T1-T3 selesai, bagian 3) | Belum: Belajar satu materi, kuis dan umpan balik materi; simpan/beri nama lalu buka lagi dari Kasusmu; Back/forward berulang di tengah wizard awam; 360 dan 768; animasi dan penghitung di tab depan (agen memakai tab latar); peserta nyata untuk SUS asli | Putaran pendek khusus W1 dan sesi peserta nyata |
+| **G1: PWA di build produksi**: **sudah dijalankan sebagian** (`localhost:4173`, bagian 5.9 dan 9) | Belum: luring sungguhan (mode pesawat, fetch Supabase saat luring, indikator luring; server bukan milik G1 dan SW tak mau terdaftar di origin lain), skew dua build (PWA-001), pemasangan nyata, tampilan standalone, Lighthouse, push (VAPID), waktu muat 3G (tanpa throttling) | DevTools Network offline atau server sendiri yang bisa didaftari, dua build berurutan, Chrome Android/iOS, Lighthouse CLI |
 | Akun Google: Kasusmu tersimpan di akun, Dialog Bagikan (tautan), kasus dibagikan hanya-baca, hapus akun, opt-in Peringkat, AMIN, koin | Uji hanya sebagai tamu | Akun uji, atau persetujuan pemilik |
 | Konfigurasi Auth produksi (redirect URL, penyedia email, rate limit, password bocor) | Tak terbaca lewat alat yang diizinkan | Akses dasbor Supabase Auth |
 | Freeze akibat angka 150.000 digit (SEC-005) | Butuh browser dan kasus dibagikan | Uji dengan kasus berukuran besar di build lokal |
@@ -784,7 +852,9 @@ Dasar: pembacaan kode (K1); **belum ada Lighthouse atau uji pasang** (bagian 11)
 | Lebar 360/390/768/1024 untuk: Kasusmu 768/1440, Periksa 768, wizard/pohon layar penuh 360, Hasil penuh 1024, FAQ/Glosarium/Privasi layar penuh, grid 1024 Awal Lab, Tur singkat | Sapuan V1 dan L3b tidak sampai | Sapuan lanjutan dengan screenshot |
 | Berkas impor 10 MB, jaringan mati, klik ganda terukur, Tab-trap penuh | Event Tab sintetis tidak memindahkan fokus | Uji manual keyboard |
 | Pembaca layar nyata (NVDA/VoiceOver) | Tidak tersedia | Uji dengan pembaca layar |
-| Menu aksi per simpul pohon ("Buka menu almarhum" tergulir keluar layar), mata uang dan emas, gharqa/mafqud/khuntsa penuh lewat jalan penghitung (L4) | Klik tak mengenai bar di sesi 1024; mata uang tidak ada di UI; gharqa dan mafqud milik L3 | Sesi lanjutan di 1024 dengan menu simpul |
+| Menu aksi per simpul pohon, mata uang dan emas, gharqa/mafqud/khuntsa penuh lewat jalan penghitung (L4) | **Klik tak mengenai simpul sudah dijelaskan R1: LAB-079** (`pointer-events:none`); menu hanya teruji lewat `.click()` JS dan keyboard; mata uang tidak ada di UI; gharqa dan mafqud milik L3 | Ulangi dengan klik nyata dan ketukan 360 setelah LAB-079 diperbaiki |
+| Butir v1 yang butuh akun masuk atau perangkat: V-01, K-26, X-06 (dialog Keluar), K-15 lintas tab; M-06 (keyboard HP) dan S-21 (berkas dari WhatsApp); PWA terpasang di jendela 900-1300 (G-03) | R1 hanya tamu dan tanpa perangkat sungguhan; sebagian dibaca dari kode | Akun Google uji, Chrome Android/iOS |
+| TC-B46 (pembunuh), B48-B52 lewat hasil; TC-R1-02..04 (menu Istri/Anak, Ubah, Hapus) dengan klik asli | Mekanisme sama dengan TC-B45 yang lulus (R1); klik asli terhalang LAB-079 | Uji ulang setelah LAB-079 |
 | Screenshot 390 untuk Belajar, Glosarium, Rujukan detail, Materi, `#/k/`; artikel `#/tanya-jawab/<slug>`; `PilihanMenunggu` (PeriksaCerita); dialog Bagikan/Madzhab/Keadaan; panel AMIN terbuka; Peringkat dan Riwayat kosong sesudah masuk; lebar 360/768/1024 untuk gaya (G2) | Panel browser tidak tampil saat memotret; hanya probe terukur; butuh login atau data khusus | Sapuan lanjutan dengan screenshot dan akun uji |
 | Banding madzhab Maliki/Hanafi lebih luas, R04-6 Hanafi (HSL-008) | Butuh keputusan peninjau fikih | Keputusan tertulis di KB 18 |
 | `docs/qa/test-case.md` kolom hasil | Katalog tidak memuat kolom isian; hasil per TC ada di bagian 2 tiap berkas temuan | (Opsional) salin hasil per TC |
@@ -801,9 +871,12 @@ Semua uji dilakukan sebagai tamu. Tidak ada agen yang menulis ke Supabase (S1 ha
 | Kunci lain `localStorage` | sama | `arif-waris:riwayat`, `kasus`, `tersimpan`, isian soal, progres latihan; kuis diuji tanpa login |
 | Preferensi | sama | Bahasa dikembalikan ke Indonesia oleh V1 dan L3b; tur "sudah dilihat" mungkin tersimpan |
 | Berkas fixture | scratchpad agen L3 (`kasus/*.json`), di luar repo | Boleh dibuang |
+| Kasus uji W1 | `localStorage` dan IndexedDB, origin `localhost:5173` | Kasus awam (ayah wafat, harta 750 jt), T1, T2, 3 mayit, impor; IndexedDB tidak dikosongkan antarpersona sehingga kasus awam masih tampak di Kasusmu |
+| Kasus uji R1 | `arif-waris:riwayat`, origin `localhost:5176` | Id `qa-r1-*` (satu kasus lewat `kasusDariSoal`); entri dan kunci sesi sudah dibersihkan oleh R1 |
+| Service worker dan cache G1 | origin `localhost:4173` | SW terdaftar dan cache `arif-waris-v1` (15 entri); G1 berulang kali `unregister` dan menghapus cache; hapus data situs bila ingin bersih |
 | Rahasia terekspos | Supabase `CRON_RAHASIA` | **Putar nilainya** (bagian awal dan SEC-001) |
 
-Cara membersihkan: buka aplikasi di tiap origin, Kasusmu → "Hapus semua yang sementara", lalu "Hapus" untuk yang bernama; atau hapus data situs untuk `localhost:5173-5176`. Tidak ada data server yang perlu dibersihkan.
+Cara membersihkan: buka aplikasi di tiap origin, Kasusmu → "Hapus semua yang sementara", lalu "Hapus" untuk yang bernama; atau hapus data situs untuk `localhost:4173` dan `localhost:5173-5176`. Tidak ada data server yang perlu dibersihkan.
 
 ---
 
@@ -811,27 +884,27 @@ Cara membersihkan: buka aplikasi di tiap origin, Kasusmu → "Hapus semua yang s
 
 | Gelombang | Isi | Butir | Alasan |
 |---|---|---|---|
-| **1. Buntu, data salah, celah** | Wizard: LAB-001 (saudara kakek), LAB-002 ("Belum tahu"), LAB-003 (×100); kanal lapor BRD-001; FAQ privasi CPY-001; **putar rahasia cron SEC-001**; cabut baca anon yang tak perlu SEC-002, SEC-003 (setidaknya `bank_soal`); hasil salah diam-diam PRK-001; Hapus yang hidup lagi LAB-010; dialog tak terjangkau VIS-001; **angka kewajiban melebihi harta dan janji "setuju semua ahli waris" salah (LAB-009, LAB-052, LAB-053)**; **mawani' dan wala' yang tak didukung diam-diam (LAB-055, LAB-056)** | LAB-001..003, LAB-009, LAB-010, LAB-052, LAB-053, LAB-055, LAB-056, BRD-001, CPY-001, SEC-001..003, PRK-001, VIS-001 | Menghalangi tugas T1 dan membuat data/angka salah atau rahasia terbuka |
-| **2. Laboratorium dan awam** | Sebelum/sesudah dan Urungkan di Hasil (HSL-001, HSL-002, HSL-003); banding madzhab berdampingan di Hasil dan overlay radd (HSL-004); "9 + 7" di Hasil (HSL-023); pecah tahap tashih/radd (HSL-012); "Kenapa begitu?" tanpa kode (HSL-013); lencana draf (HSL-014); cetak (HSL-019); penamaan tunggal, register, utang/wafat (CPY-002..CPY-011); urutan kartu dan hamil bawaan (LAB-006, LAB-007, LAB-022); nama dan alur Keluarga yang menyesatkan (cicit "Cucu 2" LAB-054, "Anak dari Ibu" misterius LAB-061, "Istri" tanpa pemilik LAB-062, enam kartu mendadak LAB-058, Back dari Hasil LAB-060); satu aturan dua jalan masuk (LAB-034, LAB-068);  Periksa berstruktur (PRK-004); jembatan "Ubah sendiri di Lab" (PRK-005); kode teknis bocor (HSL-007, HSL-011, BRD-009, BLJ-004); sesuaikan artikel (2.2) | HSL-001..004, 012..014, 019, 023; LAB-006/007/022; PRK-003..005; CPY-002..013; BRD-006..009 | Menutup jarak antara artikel dan kenyataan dan membuat awam paham |
-| **3. Visual** | Header 768 dan 1024 (VIS-002, VIS-003); satu komponen dialog (portal, `inert`, fokus) menutup VIS-001, VIS-005, LAB-020, HSL-017; pelampung dan nav bawah di wizard/Hasil (VIS-004, VIS-006, VIS-007); pohon terbaca dan pangkas leluhur (VIS-008); stepper, hero, tabel Latihan, kuis ujian (VIS-009..VIS-011); bidi Arab (VIS-012, CPY-014); Periksa 360 (VIS-013); toast/hash (VIS-014) | VIS-001..017 | Pemilik secara khusus peduli; blok tampilan hancur di tablet dan HP |
+| **1. Buntu, data salah, celah** | Wizard: **LAB-079 (simpul pohon tak bisa diketuk; satu aturan CSS)**, LAB-001 (saudara kakek; W1 tak mengulanginya di jalur awam, tetap diperiksa), LAB-002 ("Belum tahu"), LAB-003 (×100); kanal lapor BRD-001; FAQ privasi CPY-001; **putar rahasia cron SEC-001**; cabut baca anon yang tak perlu SEC-002, SEC-003 (setidaknya `bank_soal`); hasil salah diam-diam PRK-001; Hapus yang hidup lagi LAB-010; dialog tak terjangkau VIS-001; **angka kewajiban melebihi harta dan janji "setuju semua ahli waris" salah (LAB-009, LAB-052, LAB-053)**; **mawani' dan wala' yang tak didukung diam-diam (LAB-055, LAB-056)** | LAB-001..003, LAB-079, LAB-009, LAB-010, LAB-052, LAB-053, LAB-055, LAB-056, BRD-001, CPY-001, SEC-001..003, PRK-001, VIS-001 | Menghalangi tugas T1 dan membuat data/angka salah atau rahasia terbuka |
+| **2. Laboratorium dan awam** | Sebelum/sesudah dan Urungkan di Hasil (HSL-001, HSL-002, HSL-003); banding madzhab berdampingan di Hasil dan overlay radd (HSL-004); "9 + 7" di Hasil (HSL-023); pecah tahap tashih/radd (HSL-012); "Kenapa begitu?" tanpa kode (HSL-013); lencana draf (HSL-014); cetak (HSL-019); modal alasan terpotong di HP dan label Istri/Ibu (HSL-032, HSL-033); Bagikan memuat harta, utang, nama (HSL-034); panel harta sebagian (HSL-035); alasan menumpuk di 1024 (HSL-036); sorotan Tur Hasil (BRD-015); sel gabungan Latihan H-17 (LAT-013); penamaan tunggal, register, utang/wafat (CPY-002..CPY-011); urutan kartu dan hamil bawaan (LAB-006, LAB-007, LAB-022); nama dan alur Keluarga yang menyesatkan (cicit "Cucu 2" LAB-054, "Anak dari Ibu" misterius LAB-061, "Istri" tanpa pemilik LAB-062, enam kartu mendadak LAB-058, Back dari Hasil LAB-060); satu aturan dua jalan masuk (LAB-034, LAB-068);  Periksa berstruktur (PRK-004); jembatan "Ubah sendiri di Lab" (PRK-005); kode teknis bocor (HSL-007, HSL-011, BRD-009, BLJ-004); sesuaikan artikel (2.2) | HSL-001..004, 012..014, 019, 023, 032..036; LAT-013; BRD-015; LAB-006/007/022; PRK-003..005; CPY-002..013; BRD-006..009 | Menutup jarak antara artikel dan kenyataan dan membuat awam paham |
+| **3. Visual** | Header 768 dan 1024 (VIS-002, VIS-003); satu komponen dialog (portal, `inert`, fokus) menutup VIS-001, VIS-005, LAB-020, HSL-017; pelampung dan nav bawah di wizard/Hasil (VIS-004, VIS-006, VIS-007); pohon terbaca dan pangkas leluhur (VIS-008); stepper, hero, tabel Latihan, kuis ujian (VIS-009..VIS-011); bidi Arab (VIS-012, CPY-014); Periksa 360 (VIS-013); toast/hash (VIS-014); AMIN terbuka di 1200 menimpa nav (VIS-018) | VIS-001..020 | Pemilik secara khusus peduli; blok tampilan hancur di tablet dan HP |
 | **3b. Gaya lama ke Logivo** (bagian dari gelombang 3) | Urut dampak: Peringkat (GAY-001), Privasi dan Syarat plus Kembali (GAY-002..004), kaki halaman global Privasi/Syarat/Lapor (GAY-005); satukan kepala dan latar halaman (GAY-006) dan hero FAQ/Glosarium/Tanya jawab/AMIN (GAY-007, GAY-020); hapus sisa bayangan offset neobrutalism (GAY-008); satu keluarga tombol `.aw-btn` pill, aksi sekunder jadi tautan (GAY-009, GAY-010, GAY-011, GAY-012); komponen `Pesan` bersama untuk `#/k/`, contoh tak valid, Peringkat (GAY-018, GAY-019, GAY-029); lalu tipografi h1 dan token warna/garis (GAY-016, GAY-021, GAY-022) | GAY-001..GAY-029 | Ujung-ujung yang dilihat orang yang menimbang kepercayaan (privasi, peringkat) paling hambar; murah diselesaikan karena token dan komponen sudah ada |
-| **4. Rapi** | Latihan: LAT-001..012; Belajar: BLJ-001..006; sesi kuis tahan muat ulang; PWA: PWA-001..006 (precache, indikator luring, `vite:preloadError`); SEC rendah (batas laju, grant, header keamanan); ejaan dan tipografi (CPY-015..CPY-023); portal diksi dengan penjaga istilah dan kata terlarang | LAT, BLJ, PWA, SEC-004..011, CPY-015..023, sisa LAB-063..078, GAY rendah | Kerapian dan ketahanan |
+| **4. Rapi** | Latihan: LAT-001..012; Belajar: BLJ-001..006; sesi kuis tahan muat ulang; PWA: PWA-001..012 (pecah bundel PWA-007, judul tab per rute PWA-008, precache, indikator luring, `vite:preloadError`); SEC rendah (batas laju, grant, header keamanan); ejaan dan tipografi (CPY-015..CPY-023); portal diksi dengan penjaga istilah dan kata terlarang | LAT, BLJ, PWA, SEC-004..011, CPY-015..023, sisa LAB-063..078, GAY rendah | Kerapian dan ketahanan |
 
-Setelah gelombang 1 dan 2: jalankan **W1** (persona end-to-end) dan **G1** (PWA di build), lalu sesi uji kegunaan peserta.
+**W1** (persona end-to-end) dan **G1** (PWA di build) sudah dijalankan satu kali (bagian 3, 5.9, 9). Setelah gelombang 1 dan 2: ulangi W1 untuk lubang cakupannya (Belajar satu materi, kuis, tab depan, 360/768) dan G1 lanjutan (luring sungguhan, Lighthouse, dua build), lalu sesi uji kegunaan peserta.
 
 ---
 
 ## Lampiran A. Status semua ID temuan v1
 
-Sumber: bagian 1 tiap file temuan. ID yang tidak disebut agen mana pun ditandai **Tidak dicek**. Bila dua agen berbeda, keduanya ditulis.
+Sumber: bagian 1 tiap file temuan, termasuk R1 (90 ID, kode dan browser; status R1 memakai kode terbaru dan menggantikan status lama). ID yang tidak disebut agen mana pun ditandai **Tidak dicek**. Bila dua agen berbeda, keduanya ditulis ("X/R1").
 
 | ID v1 | Status | Dicek oleh | Catatan |
 |---|---|---|---|
-| A-01 | Tidak dicek | - |  |
-| A-02 | Tidak dicek | - |  |
-| A-03 | Tidak dicek | - |  |
-| A-04 | Tidak dicek | - |  |
-| A-05 | Tidak dicek | - |  |
+| A-01 | Masih ada | R1 | `<h1>` di dalam `<button class="nama-hp">` dengan `aria-label` "Siapa namamu?" yang berbeda dari teks terlihat. 🧾 `SapaHP.tsx:37-39` |
+| A-02 | Masih ada | R1 | `--focus:#f2682a`: kontras 2,74:1 di atas `--surface #eef3e8`, 3,09:1 di putih, 1,95:1 di `--halaman #b9d4c0` (dihitung). 🧾 `token.css:8-11` |
+| A-03 | Berubah | R1 | Panah di ubin sudah `aria-hidden`, tetapi `aksi-status` "{teks} {panah()}" (ubin Latihan, "Semua pertanyaan →") masih dibacakan. 🧾 `Beranda.tsx:113,124` |
+| A-04 | Berubah | R1 | Demo kini grup tombol `aria-pressed` (bukan tab), tanpa live region saat isi berganti; `.judul-contoh-hp` tetap `display:none` di desktop. 🧾 `ContohHidup.tsx:38-40`, `aplikasi.css:77` |
+| A-05 | Masih ada | R1 | "Dari FAQ" tetap `<h2>` (label); `<footer class="tentang-tim">` ada di dalam `<main>` (main baris 68-157, footer baris 139). 🧾 `Beranda.tsx` |
 | B-01 | Tidak bisa dicek | K1 | butuh render atau di luar sampel kode |
 | B-02 | Tidak bisa dicek | K1 | butuh render atau di luar sampel kode |
 | B-03 | Tidak bisa dicek | K1 | butuh render atau di luar sampel kode |
@@ -845,22 +918,22 @@ Sumber: bagian 1 tiap file temuan. ID yang tidak disebut agen mana pun ditandai 
 | B-11 | Tidak bisa dicek | K1 | butuh render atau di luar sampel kode |
 | B-12 | Tidak bisa dicek | K1 | butuh render atau di luar sampel kode |
 | G-01 | Masih ada | V1 |  |
-| G-02 | Tidak dicek | - |  |
-| G-03 | Tidak dicek | - |  |
+| G-02 | Masih ada | R1 | Panel AMIN terbuka di 1200: `body` padding-inline-end 400px, konten 785px, tetapi tata letak membaca lebar viewport; header menumpuk (lihat R1-004). Breakpoint kini 1100. ✅ 1200; 🧾 `amin.css:8` |
+| G-03 | Masih ada | R1 | Sama dengan G-02 (rentang jendela PWA 900-1300 memakai media query viewport yang sama). PWA tidak dijalankan; disimpulkan dari ✅ 1200. |
 | G-04 | Masih ada | V1 |  |
 | G-05 | Masih ada | V1 |  |
 | G-06 | Sudah beres | V1 | dikonfirmasi L2 dan L3b |
 | G-07 | Masih ada | V1 |  |
-| G-08 | Tidak dicek | - |  |
+| G-08 | Sudah beres | R1 | `KuisKonsep` memasang `body.layar-beranda`, yang membuat `.kepala` tidak sticky (`position:relative/absolute`), jadi `.bar-ujian` sticky tidak berebut. 🧾 `KuisKonsep.tsx:302`, `komponen.css:1298`. 👀 belum dilihat di layar |
 | G-09 | Masih ada | V1/L2 |  |
 | G-10 | Tidak bisa dicek | L2 |  |
 | G-11 | Tidak bisa dicek | L2 |  |
 | G-12 | Tidak bisa dicek | L2 |  |
 | G-13 | Tidak bisa dicek | L2 |  |
 | G-14 | Tidak bisa dicek | L2 |  |
-| G-15 | Tidak dicek | - |  |
-| G-16 | Tidak dicek | - |  |
-| G-17 | Tidak dicek | - |  |
+| G-15 | Masih ada | R1 | 1440: `.dok` y 808-880 menimpa `.amin-pintu` y 772-824 (16 px); 1024: tulisan "Nemu masalah? Laporkan" menumpuk di bawah ikon AMIN. ✅ 1440, 1024 |
+| G-16 | Masih ada | R1 | Ikon `tanya` dipakai AMIN (`PintuAmin`, `PanelAmin`), FAQ (`Dok`), Tanya jawab, Tur (`Kepala.tsx:49`), dan petunjuk contoh. 🧾 |
+| G-17 | Masih ada | R1 | `@media (max-width:720px){.dok{display:none}}`: "Nemu masalah?" hilang di HP. 🧾 `komponen.css:1109` |
 | G-18 | Masih ada | V1 |  |
 | G-19 | Masih ada | V1 |  |
 | G-20 | Tidak bisa dicek | K1 | butuh render atau di luar sampel kode |
@@ -869,9 +942,9 @@ Sumber: bagian 1 tiap file temuan. ID yang tidak disebut agen mana pun ditandai 
 | G-23 | Masih ada | K1 |  |
 | G-24 | Tidak bisa dicek | K1 | butuh render atau di luar sampel kode |
 | G-25 | Tidak bisa dicek | K1 | butuh render atau di luar sampel kode |
-| G-26 | Tidak dicek | - |  |
-| G-27 | Tidak dicek | - |  |
-| G-28 | Tidak dicek | - |  |
+| G-26 | Tidak bisa dicek | R1 | 8 aturan `text-overflow:ellipsis` masih ada; apakah tiap elemen punya `title` tidak ditelusuri satu-satu. 🧾 |
+| G-27 | Masih ada | R1 | Kini 24 nilai media query berbeda (v1: 16), dari 440 sampai 1280. 🧾 `grep @media gaya/*.css` |
+| G-28 | Berubah | R1 | Properti logis (`inset-inline`, dst.) kini ±120 pemakaian; masih ada ±33 deklarasi `left/right/margin-*` fisik dan 10 `transform-origin:left/right`; `MenuSorot` memakai `left`. 🧾 |
 | G-29 | Tidak bisa dicek | K1 | butuh render atau di luar sampel kode |
 | G-30 | Tidak bisa dicek | K1 | butuh render atau di luar sampel kode |
 | G-31 | Tidak bisa dicek | K1 | butuh render atau di luar sampel kode |
@@ -928,63 +1001,63 @@ Sumber: bagian 1 tiap file temuan. ID yang tidak disebut agen mana pun ditandai 
 | K-03 | Masih ada | S1 |  |
 | K-04 | Masih ada | S1 |  |
 | K-05 | Masih ada | S1 |  |
-| K-06 | Tidak dicek | - |  |
+| K-06 | Masih ada | R1 | `hari_aktif` menghitung "setiap kejadian percobaan", termasuk `buka`; teks tetap "Selesaikan satu pelajaran, soal, atau kuis". 🧾 `20261121000003_xp_server.sql:55-62`, `20261121000002` |
 | K-07 | Masih ada | S1 |  |
 | K-08 | Masih ada | S1 |  |
 | K-09 | Masih ada | S1 | dipersempit (SEC-006) |
 | K-10 | Sebagian | S1 | UI belum diverifikasi |
 | K-11 | Sebagian | S1 | UI belum diverifikasi |
 | K-12 | Masih ada | S1 |  |
-| K-13 | Tidak dicek | - |  |
+| K-13 | Masih ada | R1 | Tautan "Tampilkan namaku di papan" langsung memanggil `aturPersetujuan('papan_peringkat')` tanpa dialog/penjelasan data yang tampil. 🧾 `Peringkat.tsx:41-48,66-68` |
 | K-14 | Masih ada | S1 |  |
-| K-15 | Tidak dicek | - |  |
+| K-15 | Masih ada | R1 | Tidak ada `onAuthStateChange` maupun pendengar `storage` di `apps/web/src`. 🧾 grep |
 | K-16 | Masih ada | S1 |  |
-| K-17 | Tidak dicek | - |  |
-| K-18 | Tidak dicek | - |  |
-| K-19 | Tidak dicek | - |  |
-| K-20 | Tidak dicek | - |  |
-| K-21 | Tidak dicek | - |  |
-| K-22 | Tidak dicek | - |  |
-| K-23 | Tidak dicek | - |  |
-| K-24 | Tidak dicek | - |  |
-| K-25 | Tidak dicek | - |  |
-| K-26 | Tidak dicek | - |  |
-| K-27 | Tidak dicek | - |  |
-| K-28 | Tidak dicek | - |  |
-| K-29 | Tidak dicek | - |  |
-| K-30 | Tidak dicek | - |  |
+| K-17 | Masih ada | R1 | Hanya `code=` yang dibersihkan dari URL; `?error=access_denied` tak ditangani. 🧾 `Aplikasi.tsx:96` |
+| K-18 | Berubah | R1 | Hapus akun kini wajib mengetik kata kunci (`kataKunci`), tetapi tetap tanpa autentikasi ulang; `revokeObjectURL` masih dipanggil sinkron tepat setelah `click()`; klien tidak mencabut langganan push. 🧾 `ModalProfil.tsx:53-71,136` |
+| K-19 | Masih ada | R1 | Kontak bawaan `cs@arifwaris.com` (bisa diganti `VITE_EMAIL_KONTAK`); Google Fonts dimuat dari `index.html:11-12` tetapi kebijakan hanya menyebut Google sebagai penyedia masuk. 🧾 `persetujuan.ts:19`, snapshot kebijakan |
+| K-20 | Masih ada | R1 | `penandaPekan` memakai `getDay()` lokal lalu `toISOString()` (UTC): di WIB sebelum 07.00 hari Senin penanda jatuh ke Minggu. 🧾 `SumberNotifikasi.tsx:41` |
+| K-21 | Masih ada | R1 | Waktu percobaan = `diterima_pada default now()` di server; fungsi `catat-percobaan` menyatakan "waktu terjadi_pada dari server". 🧾 `20261121000001:21`, `catat-percobaan/index.ts:94` |
+| K-22 | Berubah | R1 | Layar Peringkat kini memakai `pekan_saya()` server, notifikasi pekan masih memakai `papan('minggu')` + penanda pekan lokal: dua sumber tetap ada. 🧾 `Peringkat.tsx:32`, `SumberNotifikasi.tsx:121-146` |
+| K-23 | Masih ada | R1 | XP konten memakai `senin_wib(...)`, hari aktif memakai `zona_waktu` profil. 🧾 `20261121000003:58-81` |
+| K-24 | Berubah | R1 | Bobot XP percobaan kini dibaca dari revisi yang dikerjakan (`bobotXp`), bukan revisi terbit sekarang; jalur kegiatan konten lama tetap memakai tingkat revisi (tidak dilacak lebih jauh). 🧾 `20261121000003:8-10`,... |
+| K-25 | Masih ada | R1 | `useMuatRingkasan` hanya memuat saat login dan `PERISTIWA_KEGIATAN_TERKIRIM`; tanpa `visibilitychange`. 🧾 `ringkasan.ts` |
+| K-26 | Tidak bisa dicek | R1 | Butuh akun masuk dengan streak. Kode memakai `Date.now()` perangkat untuk tujuh hari kartu. 🧾 `SapaHP.tsx:60-66` |
+| K-27 | Masih ada | R1 | `checked={profil.pushStreak ?? true}` dan `pushPeringkat ?? true`: tercentang walau perangkat belum berlangganan. 🧾 `ModalProfil.tsx:101,105` |
+| K-28 | Masih ada | R1 | `hapusSemuaNotifikasi` mengosongkan daftar; efek kasus menggantung memakai id `kasus-${waktu}` yang dibuat ulang tiap muat selama kasus tak diubah >1 hari. 🧾 `gudang.ts:54`, `SumberNotifikasi.tsx:91-102` |
+| K-29 | Sudah beres | R1 | Key kini `peringkat-nama-saya`, ada pemisah celah (`adaCelah`), teks "Pekan ini". 🧾 `Peringkat.tsx:198-215` |
+| K-30 | Masih ada | R1 | Tidak ada streak freeze atau level; pengingat streak mulai 17.00 (`JAM_PENGINGAT_STREAK`) sementara teks UI tak menyebut jam. 🧾 |
 | K-31 | Masih ada | K1 |  |
-| K-32 | Tidak dicek | - |  |
-| K-33 | Tidak dicek | - |  |
-| K-34 | Tidak dicek | - |  |
-| K-35 | Tidak dicek | - |  |
-| L-01 | Tidak dicek | - |  |
-| L-02 | Tidak dicek | - |  |
-| L-03 | Tidak dicek | - |  |
-| L-04 | Tidak dicek | - |  |
-| L-05 | Tidak dicek | - |  |
-| L-06 | Tidak dicek | - |  |
-| L-07 | Tidak dicek | - |  |
-| M-01 | Tidak dicek | - |  |
-| M-02 | Tidak dicek | - |  |
-| M-03 | Tidak dicek | - |  |
-| M-04 | Tidak dicek | - |  |
-| M-05 | Tidak dicek | - |  |
-| M-06 | Tidak dicek | - |  |
-| M-07 | Tidak dicek | - |  |
+| K-32 | Masih ada | R1 | `CACHE='arif-waris-v1'`; `activate` hanya menghapus nama cache lain, jadi aset ber-hash lama menumpuk; semua GET same-origin (termasuk `?code=`) di-cache; font Arab (origin lain) tak dilayani. 🧾 `sw.js:3-23` |
+| K-33 | Masih ada | R1 | `skipWaiting` tanpa pemberitahuan, tidak ada indikator luring, `import('./Aplikasi')` gagal = layar putih (lihat M-18). 🧾 `sw.js:5`, `main.tsx:35` |
+| K-34 | Masih ada | R1 | Manifest tidak berubah: "Kalkulator Waris", tanpa `id`/`shortcuts`/`screenshots`, `orientation:portrait`, ikon maskable = any. 🧾 `manifest.webmanifest` |
+| K-35 | Masih ada | R1 | `kejadian.data.json()` tanpa try/catch, `tag` diabaikan, `navigate()` tanpa penanganan galat. 🧾 `sw.js:41-55` |
+| L-01 | Masih ada | R1 | 1440: paragraf "Tentang ARIF" 619 px dari kolom 1320 px; masih bergaya catatan kaki. ✅ 1440; 🧾 `komponen.css:978` |
+| L-02 | Masih ada | R1 | Ubin Kasus/Belajar/Latihan setinggi 284-296 px untuk ±70-110 karakter isi. ✅ 1440 (👀 selera) |
+| L-03 | Masih ada | R1 | Tiap ubin berisi bulatan panah dan baris "Mulai hitung →" ke tujuan yang sama. ✅ 1440 |
+| L-04 | Masih ada | R1 | FAQ terbuka dari ubin "Semua pertanyaan", tautan "Cari tahu", pelampung `Dok`, dan item di Belajar; FAQ dan Tanya jawab ikon sama. ✅ 1440 |
+| L-05 | Masih ada | R1 | Tidak ada footer situs (Privasi, Syarat, Laporkan, versi); hanya blok "Tentang ARIF". Tautan Privasi/Syarat tak ada di Beranda. ✅ 1440 |
+| L-06 | Berubah | R1 | HP kini menyapa "Ahlan! Siap eksplorasi faraidh?" dengan isian nama; tamu tak melihat label XP, jadi judul tak pecah. ✅ 360 |
+| L-07 | Masih ada | R1 | 360: pilihan bahasa terpotong "Indones…" (lebar 84 px, 12,5 px). ✅ 360; 🧾 `aplikasi.css:87` |
+| M-01 | Masih ada | R1 | "Salin" dan "Tanya AMIN" hanya `onPointerDown`; Esc tak menutup menu. 🧾 `MenuSorot.tsx:29-30` |
+| M-02 | Masih ada | R1 | Sapaan kosong hanya "AMIN menjawab dari materi…"; tak ada peringatan "jawaban AI bisa keliru" atau "jangan tulis nama/nominal" di panel (hanya di kebijakan dan kaki jawaban). 🧾 `amin.sapa_kosong`, `PanelAmin.tsx` |
+| M-03 | Masih ada | R1 | Kebijakan menyebut penyedia model "saat ini DeepSeek"; penyedia cadangan (Qwen) ada di `supabase/functions/amin` tetapi tak disebut. 🧾 snapshot kebijakan, `amin/.env.example` |
+| M-04 | Masih ada | R1 | `tanyaAmin` tanpa batas waktu atau tombol batal di klien. 🧾 `Amin.tsx:101-103` |
+| M-05 | Masih ada | R1 | `tulisan` adalah state `PanelAmin`; panel menutup (Esc, pindah rute) = draf hilang. 🧾 `PanelAmin.tsx:37,51-55` |
+| M-06 | Tidak bisa dicek | R1 | `kolom.focus()` saat panel terpasang tetap ada (🧾 `PanelAmin.tsx:46`), tetapi efek keyboard HP butuh perangkat sungguhan. |
+| M-07 | Masih ada | R1 | `<p>` jawaban tanpa `lang`/`dir`; hanya dalil Arab yang diberi `lang="ar" dir="rtl"`. 🧾 `JawabanAmin.tsx:26,33` |
 | M-08 | Masih ada | S1 | naik 🟠 (SEC-004) |
-| M-09 | Tidak dicek | - |  |
-| M-10 | Tidak dicek | - |  |
+| M-09 | Masih ada | R1 | Jawaban dipecah per paragraf tanpa markdown; jempol memanggil `nilaiPesanAmin(...).catch(() => undefined)`; textarea `rows=1` dengan `maxLength`. 🧾 `JawabanAmin.tsx`, `Amin.tsx`, `PanelAmin.tsx` |
+| M-10 | Masih ada | R1 | Prompt sistem masih "aplikasi Platform Waris"; `PercakapanAmin` tidak memeriksa saklar; `dibagikan` ikut sebagai konteks. 🧾 `logika.ts:398` |
 | M-11 | Masih ada | S1 |  |
 | M-12 | Masih ada | S1 |  |
 | M-13 | Masih ada | S1 |  |
-| M-14 | Tidak dicek | - |  |
-| M-15 | Tidak dicek | - |  |
-| M-16 | Tidak dicek | - |  |
-| M-17 | Tidak dicek | - |  |
-| M-18 | Tidak dicek | - |  |
-| M-19 | Tidak dicek | - |  |
-| M-20 | Tidak dicek | - |  |
+| M-14 | Masih ada | R1 | `esbuild: 0.21.5` di `package.json:36`. 🧾 |
+| M-15 | Masih ada | R1 | `index.html` tanpa meta description, OG, canonical; `public/` hanya ikon, manifest, sw. ✅ berkas |
+| M-16 | Berubah | R1 | `Aplikasi` kini `import()` dinamis (`main.tsx:36`) tetapi `snapshot.json` 795 KB tetap statis, layar tetap statis di `Aplikasi.tsx`, `#akar` kosong saat memuat. 🧾 |
+| M-17 | Masih ada | R1 | `<link rel=stylesheet>` Google Fonts memblokir render untuk semua bahasa. 🧾 `index.html:11-12` |
+| M-18 | Masih ada | R1 | `await import('./Aplikasi')` ada di level modul sebelum `BatasGalat` dipasang. 🧾 `main.tsx:35-37` |
+| M-19 | Masih ada | R1 | `setSesi(await mulaiSinkron(repo, ...))` tanpa catch atau pesan; tampil seperti tamu bila gagal. 🧾 `Aplikasi.tsx:94` |
+| M-20 | Masih ada | R1 | `lang`/`dir` dipasang di efek sesudah render pertama. 🧾 `Aplikasi.tsx:156-160` |
 | M-21 | Masih ada | K1 |  |
 | M-22 | Tidak bisa dicek | K1 | butuh render atau di luar sampel kode |
 | M-23 | Masih ada | K1 |  |
@@ -1021,51 +1094,51 @@ Sumber: bagian 1 tiap file temuan. ID yang tidak disebut agen mana pun ditandai 
 | P-27 | Tidak bisa dicek | K1 | butuh render atau di luar sampel kode |
 | P-28 | Tidak bisa dicek | K1 | butuh render atau di luar sampel kode |
 | S-01 | Masih ada | S1 |  |
-| S-02 | Tidak dicek | - |  |
-| S-03 | Tidak dicek | - |  |
-| S-04 | Tidak dicek | - |  |
+| S-02 | Masih ada | R1 | "Unduh" di lembar Bagikan memanggil `unduhKasus(kasus)` → `keJson` (bukan `keJsonDibagikan`). 🧾 `Hasil.tsx:579`, `berkas.ts:7` |
+| S-03 | Masih ada | R1 | Layar galat menyalin `keJson(kasus)` tanpa toast; tautan lapor `github.com/NAMA-ORG/arif-waris/issues` placeholder. 🧾 `Hasil.tsx:124-131`, `konten/umum.ts:6` |
+| S-04 | Masih ada | R1 | `setGalat(kesalahan.message)` menampilkan pesan mentah penyedia. 🧾 `DialogBagikan.tsx:91` |
 | S-05 | Masih ada | L3b |  |
-| S-06 | Tidak dicek | - |  |
+| S-06 | Masih ada | R1 | Kunci `bagikan.akses_email*` tak menyebut bahwa hanya akun Google yang bisa masuk. 🧾 snapshot diksi |
 | S-07 | Masih ada | L3b |  |
 | S-08 | Masih ada | S1 |  |
-| S-09 | Tidak dicek | - |  |
-| S-10 | Tidak dicek | - |  |
+| S-09 | Masih ada | R1 | Kasus yang gagal dibaca (versi baru) dipetakan ke `tidak_ada` ("salah ketik"). 🧾 `KasusDibagikan.tsx:33-37` |
+| S-10 | Masih ada | R1 | Pembaruan ke server ditunda 1,5 detik per ketikan, galat `catch(() => undefined)`. 🧾 `Aplikasi.tsx:62-66` |
 | S-11 | Masih ada | S1 |  |
-| S-12 | Tidak dicek | - |  |
-| S-13 | Tidak dicek | - |  |
-| S-14 | Tidak dicek | - |  |
-| S-15 | Tidak dicek | - |  |
+| S-12 | Masih ada | R1 | Gagal memuat pengaturan: `setGalat` tetapi formulir tetap tampil dengan slug acak; klik latar (`onMouseDown`) menutup dialog. 🧾 `DialogBagikan.tsx:37-40,103-104` |
+| S-13 | Masih ada | R1 | "Hentikan" langsung memanggil `hentikan(tautan)`, daftar menampilkan `<code>{slug}</code>`. 🧾 `TautanDibagikanSaya.tsx:34-36` |
+| S-14 | Masih ada | R1 | "Salin ke riwayatku" tampil juga untuk pemilik (`milikSendiri`); layar penuh pohon di tampilan penerima memuat tombol "Bagikan". 🧾 `KasusDibagikan.tsx:44-47`; ✅ tombol Bagikan di layar penuh Hasil 1440 |
+| S-15 | Masih ada | R1 | Tanpa `og:*`. 🧾 `index.html` |
 | S-16 | Masih ada | L3 |  |
 | S-17 | Masih ada | L3 |  |
-| S-18 | Tidak dicek | - |  |
+| S-18 | Masih ada | R1 | `file.text()` lalu `dariJson` tanpa batas ukuran berkas. 🧾 `AwalHitung.tsx:48-51` |
 | S-19 | Masih ada | L3 |  |
-| S-20 | Tidak dicek | - |  |
-| S-21 | Tidak dicek | - |  |
-| S-22 | Tidak dicek | - |  |
-| S-23 | Tidak dicek | - |  |
+| S-20 | Masih ada | R1 | "Versi file tidak dikenal. Pakai file dari Arif Waris versi ini." ✅ diksi `hitung.versi_file_tidak_dikenal` |
+| S-21 | Masih ada | R1 | `accept="application/json,.json"` tetap. 🧾 `AwalHitung.tsx:85` |
+| S-22 | Masih ada | R1 | Judul hasil "Ganti nama" disimpan terpisah (`bacaJudulTersimpan`) dari `keJson(kasus)`. 🧾 `Hasil.tsx:382` |
+| S-23 | Masih ada | R1 | Ekspor hanya JSON, teks, dan `.webm` (Chromium); diksi `hitung.ekspor_tabel_lengkap` ("Ekspor tabel lengkap") tidak dipakai kode mana pun. 🧾 |
 | S-24 | Masih ada | L3b |  |
 | S-25 | Berubah | L3b | fokus awal dan Esc baik |
 | S-26 | Berubah | L3b | fokus awal dan Esc baik |
-| S-27 | Tidak dicek | - |  |
-| S-28 | Tidak dicek | - |  |
-| S-29 | Tidak dicek | - |  |
-| V-01 | Tidak dicek | - |  |
+| S-27 | Masih ada | R1 | Salin gagal hanya `setTersalin(false)` dan status "Tautan aktif. Tinggal kirim." tetap; `tak_diketahui` menampilkan `aturan_tautan`; dua `role="status"` (baris 157, 164). 🧾 `DialogBagikan.tsx:66-69,157,164,211` |
+| S-28 | Masih ada | R1 | `LembarBagikan` tanpa perangkap fokus; `<pre class="pratinjau-teks">` tanpa label. 🧾 `LembarBagikan.tsx:41-44` |
+| S-29 | Masih ada | R1 | Diksi: "Yakin mau menyimpan?", langkah2 "Tautan ini bisa langsung dibagikan…" sebelum aktif, "Bagikan kasus ini" vs "Bagikan hasil ini". ✅ diksi |
+| V-01 | Tidak bisa dicek | R1 | Butuh login Google. Kode: tidak ada sinkron lintas tab (K-15). |
 | V-02 | Masih ada | L2 |  |
 | V-03 | Masih ada | L2 |  |
 | V-04 | Berubah | L2 | tombol mata ada, hanya bila harta > 0 |
-| V-05 | Tidak dicek | - |  |
-| V-06 | Tidak dicek | - |  |
+| V-05 | Berubah | R1 | Peringkat tamu (1200): hero menyatu dengan header, ajakan masuk berupa tautan, tab "Pekan ini" kini berisi daftar (data dev); kartu peringkat ±52% lebar, rata kiri. ✅ 1200 |
+| V-06 | Berubah | R1 | Membuka panel tidak menandai dibaca; menutupnya menandai semua (`tutup`). Layout "Hapus semua" dua baris tak bisa diuji (daftar kosong). 🧾 `LonceNotifikasi.tsx:2,40` |
 | V-07 | Masih ada | C1 |  |
 | V-08 | Masih ada | L1 |  |
-| V-09 | Tidak dicek | - |  |
+| V-09 | Masih ada | R1 | Panel tanpa judul; radio Suara berlebar 282/70/61 px; opsi "Otomatis (nyala di Belajar dan Latihan)"; ikon speaker. ✅ 1200 |
 | V-10 | Masih ada | L1/L3/L3b |  |
 | V-11 | Masih ada | L1/L3/L3b |  |
 | V-12 | Masih ada | L1/L3/L3b |  |
-| V-13 | Tidak dicek | - |  |
+| V-13 | Sudah beres | R1 | `.tur-tirai` z 70, `.tur-lubang` 71, `.tur-pop` 72 > `.dok` 25 dan `.amin-pintu` 30. 🧾 `komponen.css:154-156`. 👀 |
 | V-14 | Masih ada | L1/L3/L3b |  |
 | V-15 | Sudah beres | L2 |  |
 | V-16 | Masih ada | L2 |  |
-| V-17 | Tidak dicek | - |  |
+| V-17 | Berubah | R1 | Dari Hasil, mengganti hash ke `#/belajar` atau `#/` kini memunculkan dialog "Tinggalkan Lab Hitung?" (hash dikembalikan sampai dikonfirmasi); sejalan VIS-014. ✅ 1440 |
 | W-01 | Masih ada | C1 |  |
 | W-02 | Masih ada | C1 |  |
 | W-03 | Masih ada | C1 |  |
@@ -1086,15 +1159,15 @@ Sumber: bagian 1 tiap file temuan. ID yang tidak disebut agen mana pun ditandai 
 | W-18 | Masih ada | C1 |  |
 | W-19 | Masih ada | C1 |  |
 | X-01 | Tidak bisa dicek | K1 |  |
-| X-02 | Tidak dicek | - |  |
-| X-03 | Tidak dicek | - |  |
-| X-04 | Tidak dicek | - |  |
+| X-02 | Masih ada | R1 | `#/rujukan` menampilkan "0 Dalil / Masih dikaji"; `#/rujukan/dikaji` hanya menunjukkan penghitung "Masih dikaji 0" tanpa pesan. ✅ 1200 |
+| X-03 | Masih ada | R1 | "Draf, belum direview tim keilmuan" di FAQ (360) dan "Draf, menunggu pengecekan tim keilmuan." di modal orang Hasil. ✅ 360, 1440 |
+| X-04 | Masih ada | R1 | 360: placeholder "mis. anak angkat, wasiat, huk…" terpotong. ✅ 360 |
 | X-05 | Masih ada | S1 |  |
-| X-06 | Tidak dicek | - |  |
-| X-07 | Tidak dicek | - |  |
-| X-08 | Tidak dicek | - |  |
-| X-09 | Tidak dicek | - |  |
-| X-10 | Tidak dicek | - |  |
+| X-06 | Masih ada | R1 | `keluarDanBersihkan` selalu memanggil `bersihkanPerangkat()`; rekor kuis dan isian soal tak disinkron. Dialog Keluar tidak diperiksa (butuh login). 🧾 `sinkron.ts:55-62`, `progres.ts:4` |
+| X-07 | Masih ada | R1 | Penggabungan latihan: `a.diubahPada >= b.diubahPada ? a : b` (terbaru menang), `benar` tak di-OR. 🧾 `gabung.ts:17-18` |
+| X-08 | Masih ada | R1 | `aria-label="•"` pada penanda baru; "Hapus semua" langsung tanpa konfirmasi; `aktifkanPerangkat` meminta izin walau tamu. 🧾 `LonceNotifikasi.tsx:35-38,59,87` |
+| X-09 | Berubah | R1 | Kegagalan papan kini tampil (`role=alert`); tab tetap tanpa tabpanel/`aria-controls`/panah (`Peringkat.tsx:80-82`); teks "Namamu sedang disembunyikan" tampil selama `profil` masih null (`:66`). 🧾 |
+| X-10 | Masih ada | R1 | `.isian-kecil input{font-size:15px}` dipakai kolom nama di Profil dan "Tambah anak". 🧾 `komponen.css:137`, `ModalProfil.tsx:85,108` |
 | X-11 | Tidak bisa dicek | K1 |  |
 | X-12 | Masih ada | K1 |  |
 | X-13 | Berubah | K1 |  |
@@ -1118,4 +1191,4 @@ Sumber: bagian 1 tiap file temuan. ID yang tidak disebut agen mana pun ditandai 
 | X-31 | Tidak bisa dicek | K1 | butuh render atau di luar sampel kode |
 | X-32 | Berubah | C1 | lihat catatan C1 |
 
-Ringkasan status: Berubah 14, Masih ada 113, Sebagian 6, Sudah beres 7, Tidak bisa dicek 60, Tidak dicek 90 (total 290 ID v1).
+Ringkasan status: Berubah 26, Masih ada 184, Sebagian 6, Sudah beres 10, Tidak bisa dicek 64, Tidak dicek 0 (total 290 ID v1). R1 melengkapi 90 ID (sebelumnya "Tidak dicek" atau belum lengkap); W1 dan G1 hanya mengecek butir v2.
