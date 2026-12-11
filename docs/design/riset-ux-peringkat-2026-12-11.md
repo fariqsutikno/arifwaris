@@ -198,3 +198,36 @@ Risikonya L3: pengguna mengejar angka, bukan paham. Penjaga yang wajib ada di se
 | B6 | Papan Rutin (K4) menghargai hari aktif, yang syaratnya tetap kegiatan belajar terbit (definisi spec) | Konsistensi lebih dekat ke kebiasaan belajar daripada jumlah XP |
 | B7 | Tidak menampilkan soal, topik, atau modul yang dikerjakan orang lain; rincian per jenis hanya untuk diri sendiri | Isi soal rahasia; mencegah "ikut-ikutan soal yang XP-nya besar" |
 | B8 | Rincian XP pribadi menampilkan **jenis kegiatan** (pelajaran, soal, kuis, hari aktif) supaya terlihat bila semua XP dari satu jenis | Pengguna sendiri bisa melihat keseimbangan belajarnya |
+
+## 10. Audit mockup v1: AI slop dan data salah (2026-12-11)
+
+Pemilik menilai mockup v1 "terlalu AI slop". Diaudit dengan aturan antislop UI; mockup ditulis ulang jadi v2.
+
+**Ciri AI slop di v1 dan perbaikannya**
+
+| Ciri v1 | Aturan | v2 |
+|---|---|---|
+| Pola titik-titik (dot grid) di atas hero | Background grid | Dihapus; hero memakai gradien Logivo yang sudah disetujui, tanpa tambahan |
+| Kaca + blur di hampir semua permukaan (kartu target, pita, panel, kartu papan) | Glassmorphism berlebih | Tanpa blur. Satu ubin putih padat di hero (pola ubin "kamu" di Hasil); panel putih padat |
+| Gradien di batang progres dan alas panggung, pendar oranye di juara 1 | Glow, gradien tanpa fungsi | Warna rata; juara 1 dibedakan dengan avatar putih dan alas lebih tinggi |
+| Ikon di setiap judul, chip berikon, panah di tombol | Ikon generik, panah di semua tombol | Ikon dihapus; label teks cukup. Hari belajar memakai kotak huruf S S R K J S M yang membawa data |
+| Avatar warna-warni pelangi | Terlalu banyak warna | Satu nada netral; oranye hanya untuk barismu dan batang target |
+| Panah naik/turun di setiap baris, label "perlu backend" di dalam UI | Badge tanpa fungsi bagi pengguna | Naik/turun hanya untuk dirimu, dalam kalimat; catatan backend pindah ke luar bingkai |
+| Angka menghitung naik, semua baris masuk berjenjang | Animasi bertumpuk | Gerak tinggal tiga: panel masuk sekali, batang terisi sekali, alas panggung naik sekali |
+| Garis aksen kiri di barismu | Colored left stripe | Dihapus (sudah di v1.1) |
+| Judul panel bergaya iklan ("XP-mu pekan ini dari mana") | Copy | Kalimat biasa: "Asal XP-mu pekan ini", "Posisimu di papan" |
+
+**Data yang salah di v1**
+
+| Salah | Penyebab | v2 |
+|---|---|---|
+| Rani #23 punya 180 XP, padahal #21 = 171 dan #22 = 156 (urutan terbalik) | XP Rani ditulis tangan, tidak dari daftar | Satu daftar 140 peserta dibangkitkan; Rani disisipkan dengan XP di antara dua tetangganya |
+| "40 XP lagi ke 20 besar" tidak cocok dengan XP peringkat 20 | Target ditulis tangan | Target dihitung: XP peringkat ambang − XP-mu + 1 |
+| Rincian XP (180) tidak cocok dengan XP di hero | Angka terpisah | Asal XP dibagi dari XP Rani, jumlahnya selalu sama |
+| K4: posisimu di papan Rutin #6 muncul lagi sesudah "…" padahal sudah di daftar | Daftar disusun manual | Fungsi potong daftar: nomor unik dan urut, "⋮" hanya di celah sungguhan |
+| Titik hari 7 untuk pekan yang baru berjalan | Tidak membedakan hari yang belum tiba | Kotak hari: terisi = belajar, garis = tidak, putus-putus = belum tiba (hari ini Jumat) |
+| "Lanjutkan Pelajaran 4: Ashabah" | Judul karangan | Judul pelajaran sungguhan dari snapshot: "Harta dibereskan dulu, baru dibagi" |
+| Di HP, papan Rutin menyembunyikan nama karena tujuh kotak hari | Lebar baris | Di bawah 440 px kotak hari di baris disembunyikan, cukup "4 hari" |
+
+Diperiksa di browser: 9 kombinasi (3 alternatif × 3 keadaan) tanpa scroll samping di 362 px; susunan dua kolom di 1200 px;
+urutan XP menurun tegas (tanpa seri), jumlah asal XP = XP di hero.
