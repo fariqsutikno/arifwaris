@@ -3,13 +3,13 @@
 // sama dengan primary key tabel di supabase/migrations/20260926000003_pengguna.sql.
 // Streak/XP/papan dihitung SQL (diuji pgTAP 06_peringkat); di memori hanya nilai yang diset tes lewat aturPeringkat.
 import type {
-  BacaBagikan, BarisPeringkat, KabarPush, Kegiatan, KirimanPercobaan, PersetujuanSaya, LanggananPush, PeriodePeringkat, Preferensi, Profil, ProgresBelajar, ProgresLatihan, RepositoriAkun,
+  BacaBagikan, BarisPeringkat, KabarPush, Kegiatan, PekanSaya, KirimanPercobaan, PersetujuanSaya, LanggananPush, PeriodePeringkat, Preferensi, Profil, ProgresBelajar, ProgresLatihan, RepositoriAkun,
   RepositoriBagikan, RepositoriPengguna, RepositoriPeringkat, RingkasanPeringkat, RiwayatTersimpan,
 } from '../antarmuka.js';
 import { GALAT_TAUTAN_DIPAKAI } from '../antarmuka.js';
 import type { MemoriBersama } from './konten.js';
 
-export interface NilaiPeringkat { ringkasan: RingkasanPeringkat; papan: Record<PeriodePeringkat, BarisPeringkat[]> }
+export interface NilaiPeringkat { ringkasan: RingkasanPeringkat; papan: Record<PeriodePeringkat, BarisPeringkat[]>; pekan?: PekanSaya }
 
 export function buatMemoriPengguna(bersama: MemoriBersama): {
   pengguna: RepositoriPengguna; akun: RepositoriAkun; peringkat: RepositoriPeringkat; bagikan: RepositoriBagikan;
@@ -98,6 +98,12 @@ export function buatMemoriPengguna(bersama: MemoriBersama): {
     async papan(periode, batas = 50) {
       const semua = layanan().papan[periode];
       return semua.filter((baris, urutan) => urutan < batas || baris.saya);
+    },
+    async pekanSaya() {
+      pemilik();
+      const { pekan } = layanan();
+      if (!pekan) throw new Error('layanan peringkat tidak tersedia');
+      return pekan;
     },
   };
 

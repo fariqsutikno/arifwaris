@@ -100,3 +100,20 @@ test('tanpa nama Google: nama bawaan "Pengguna", bukan awalan email', async () =
   fireEvent.click(await screen.findByRole('button', { name: /ubah profil/i }));
   expect(((await screen.findByLabelText(/nama tampilan/i)) as HTMLInputElement).value).toBe('Pengguna');
 });
+
+test('K1: hero memakai peringkat, naik dari pekan lalu, target ambang tanpa nama, dan asal XP yang berjumlah sama', async () => {
+  const papanPekan = Array.from({ length: 25 }, (_, urutan) => ({ ...baris(`P${urutan + 1}`, 500 - urutan * 10), peringkat: urutan + 1 }));
+  papanPekan[22] = { ...baris('Umar', 280, true), peringkat: 23 };
+  const repo = siapkan(SESI, {
+    ...NILAI, papan: { minggu: papanPekan, semua: [] },
+    pekan: { peringkat: 23, peringkatPekanLalu: 31, jumlahPeserta: 140, xp: 280, xpPekanLalu: 200,
+      asalXp: { pelajaran: 100, soal: 0, kuis: 170, hariAktif: 10 }, hariBelajar: [1, 2, 4] },
+  });
+  render(<Peringkat sesi={SESI} repo={repo} />);
+  expect(await screen.findByText('dari 140 peserta')).toBeTruthy();
+  expect(screen.getByText('Naik 8 peringkat')).toBeTruthy();
+  // P20 = 310 XP → 30 XP lagi; tidak ada nama peserta lain di target.
+  expect(screen.getByRole('heading', { name: '30 XP lagi untuk masuk 20 besar' })).toBeTruthy();
+  expect(screen.getByRole('img', { name: /Kuis 170 XP, Pelajaran 100 XP, Hari belajar 10 XP/ })).toBeTruthy();
+  expect(screen.getByText(/Belum ada soal hitung pekan ini/)).toBeTruthy();
+});

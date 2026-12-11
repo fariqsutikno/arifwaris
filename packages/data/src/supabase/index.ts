@@ -282,6 +282,16 @@ export function buatRepositoriSupabase(klien: SupabaseClient) {
           streakSekarang: baris.streak_sekarang, saya: baris.saya,
         }));
     },
+    async pekanSaya() {
+      await userId();
+      const [baris] = await hasil(klien.rpc('pekan_saya')) as any[];
+      return {
+        peringkat: baris.peringkat, peringkatPekanLalu: baris.peringkat_pekan_lalu, jumlahPeserta: baris.jumlah_peserta,
+        xp: baris.xp, xpPekanLalu: baris.xp_pekan_lalu,
+        asalXp: { pelajaran: baris.xp_pelajaran, soal: baris.xp_soal, kuis: baris.xp_kuis, hariAktif: baris.xp_hari },
+        hariBelajar: baris.hari_belajar,
+      };
+    },
   };
 
   const akun: RepositoriAkun = {

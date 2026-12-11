@@ -31971,6 +31971,244 @@
    "id": "Soal yang pernah kamu kerjakan",
    "ar": null,
    "versiTerbit": 873
+  },
+  {
+   "kunci": "akun.peringkatmu_pekan_ini",
+   "halaman": "akun",
+   "id": "Peringkatmu pekan ini",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "akun.xp_mu_pekan_ini",
+   "halaman": "akun",
+   "id": "XP-mu pekan ini",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "akun.dari_jumlah_peserta",
+   "halaman": "akun",
+   "id": "dari {jumlah} peserta",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "akun.naik_peringkat",
+   "halaman": "akun",
+   "id": "Naik {jumlah} peringkat",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "akun.turun_peringkat",
+   "halaman": "akun",
+   "id": "Turun {jumlah} peringkat",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "akun.peringkat_sama_pekan_lalu",
+   "halaman": "akun",
+   "id": "Sama seperti pekan lalu",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "akun.xp_dan_pekan_lalu",
+   "halaman": "akun",
+   "id": "XP-mu {xp}, pekan lalu {lalu}.",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "akun.pekan_lalu_xp",
+   "halaman": "akun",
+   "id": "Pekan lalu {lalu} XP.",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "akun.hari_belajar_dan_streak",
+   "halaman": "akun",
+   "id": "{hari} hari belajar · streak {streak} hari",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "akun.hari_belajar_dari_hari_lewat",
+   "halaman": "akun",
+   "id": "Belajar {jumlah} dari {lewat} hari pekan ini",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "akun.rentang_pekan",
+   "halaman": "akun",
+   "id": "Pekan {rentang}, dihitung ulang Senin pukul 00.00 WIB.",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "akun.target_terdekat",
+   "halaman": "akun",
+   "id": "Target terdekat",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "akun.xp_lagi_masuk_besar",
+   "halaman": "akun",
+   "id": "{xp} XP lagi untuk masuk {ke} besar",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "akun.xp_lagi_peringkat_satu",
+   "halaman": "akun",
+   "id": "{xp} XP lagi untuk ke peringkat 1",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "akun.kamu_peringkat_satu",
+   "halaman": "akun",
+   "id": "Kamu di peringkat 1 pekan ini.",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "akun.langkah_berikutnya",
+   "halaman": "akun",
+   "id": "Langkah berikutnya",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "akun.pelajaran_berikutnya",
+   "halaman": "akun",
+   "id": "Pelajaran berikutnya: {judul}",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "akun.lanjutkan_belajar",
+   "halaman": "akun",
+   "id": "Lanjutkan belajar",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "akun.semua_pelajaran_selesai_asah_latihan",
+   "halaman": "akun",
+   "id": "Semua pelajaran sudah selesai. Asah lagi lewat latihan.",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "akun.buka_latihan",
+   "halaman": "akun",
+   "id": "Buka Latihan",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "akun.namamu_tampil_sebagai",
+   "halaman": "akun",
+   "id": "Di papan, namamu tampil sebagai {nama}.",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "akun.posisimu_di_papan",
+   "halaman": "akun",
+   "id": "Posisimu di papan",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "akun.peringkat_teratas",
+   "halaman": "akun",
+   "id": "Peringkat teratas",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "akun.tampilkan_sampai_peringkat_50",
+   "halaman": "akun",
+   "id": "Tampilkan sampai peringkat 50",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "akun.ringkas_daftar",
+   "halaman": "akun",
+   "id": "Ringkas lagi",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "akun.asal_xp_pekan_ini",
+   "halaman": "akun",
+   "id": "Asal XP-mu pekan ini",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "akun.xp_hanya_terlihat_olehmu",
+   "halaman": "akun",
+   "id": "{jumlah} XP. Hanya terlihat olehmu.",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "akun.asal_pelajaran",
+   "halaman": "akun",
+   "id": "Pelajaran",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "akun.asal_soal_hitung",
+   "halaman": "akun",
+   "id": "Soal hitung",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "akun.asal_kuis",
+   "halaman": "akun",
+   "id": "Kuis",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "akun.asal_hari_belajar",
+   "halaman": "akun",
+   "id": "Hari belajar",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "akun.belum_ada_soal_hitung_pekan_ini",
+   "halaman": "akun",
+   "id": "Belum ada soal hitung pekan ini.",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "akun.cara_mendapat_xp",
+   "halaman": "akun",
+   "id": "Cara mendapat XP",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "akun.pekan_ini",
+   "halaman": "akun",
+   "id": "Pekan ini",
+   "ar": null,
+   "versiTerbit": 873
   }
  ]
 }

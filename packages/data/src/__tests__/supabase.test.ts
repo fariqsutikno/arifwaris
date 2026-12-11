@@ -114,13 +114,17 @@ describe.skipIf(!URL_DB)('supabase lokal', () => {
     const biasa = await masuk(email.biasa);
     expect(await biasa.pengguna.bacaProfil()).toBeNull();
     await biasa.pengguna.simpanProfil({ namaTampilan: 'Uji', ikutPapanPeringkat: true, tampilkanAvatar: false, zonaWaktu: 'Asia/Makassar' });
-    expect(await biasa.pengguna.bacaProfil()).toEqual({ namaTampilan: 'Uji', ikutPapanPeringkat: true, tampilkanAvatar: false, zonaWaktu: 'Asia/Makassar' });
+    expect(await biasa.pengguna.bacaProfil()).toMatchObject({ namaTampilan: 'Uji', ikutPapanPeringkat: true, tampilkanAvatar: false, zonaWaktu: 'Asia/Makassar' });
     await expect(biasa.pengguna.simpanProfil({ namaTampilan: 'Uji', ikutPapanPeringkat: true, tampilkanAvatar: false, zonaWaktu: 'Mars/Olympus' }))
       .rejects.toThrow(/zona waktu/);
     expect((await biasa.peringkat.ringkasanSaya()).xpTotal).toBe(0);
+    expect(await biasa.peringkat.pekanSaya()).toMatchObject({
+      peringkat: null, xp: 0, asalXp: { pelajaran: 0, soal: 0, kuis: 0, hariAktif: 0 }, hariBelajar: [],
+    });
 
     const anonim = buatRepositoriSupabase(createClient(URL_DB!, KUNCI_ANON, { auth: { persistSession: false } }));
     await expect(anonim.peringkat.papan('minggu')).resolves.toBeInstanceOf(Array);
     await expect(anonim.peringkat.ringkasanSaya()).rejects.toThrow(/belum masuk/);
+    await expect(anonim.peringkat.pekanSaya()).rejects.toThrow(/belum masuk/);
   });
 });

@@ -793,13 +793,6 @@ a.aw-btn{text-decoration:none;color:inherit}
 .tautan-streak.redup{opacity:.55}
 .tambahan-xp{font-weight:800;font-size:13px;color:var(--ink)}
 .tambahan-xp:empty{display:none}
-.daftar-peringkat{display:flex;flex-direction:column;gap:8px}
-.baris-peringkat{display:flex;align-items:center;gap:12px;padding:10px 14px;border:var(--border-w) solid var(--outline);border-radius:var(--radius-md);background:var(--surface-raised)}
-.baris-saya{border-color:var(--ink);box-shadow:var(--shadow-pop)}
-.nomor-peringkat{min-width:2.5ch;font:800 16px var(--font-display);text-align:center}
-.avatar-peringkat{display:inline-grid;place-items:center;flex:none;width:36px;height:36px;border-radius:50%;background:var(--sun);font-weight:800;object-fit:cover}
-.nama-peringkat{display:flex;flex-direction:column;flex:1;min-width:0;overflow-wrap:anywhere}
-.xp-peringkat{flex:none;font:800 16px var(--font-display)}
 .pesan-akun{position:absolute;inset-inline-end:0;top:100%;max-width:240px;font-size:12px;color:var(--danger,#b3261e)}
 
 /* Tautan teks di dalam tumpukan flex selebar teksnya saja, supaya stabilo tidak memanjang sampai ujung baris. */
@@ -1155,7 +1148,6 @@ a.kartu-artikel:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
 .merek-samar { filter: blur(10px); opacity: .6; user-select: none; }
 .ikon-api{flex:none}
 .tautan-streak.redup .ikon-api{filter:grayscale(1)}
-.streak-hari{display:inline-flex;align-items:center;gap:3px}
 
 /* ─── Dialog keadaan orang ─── */
 .dialog-langkah{display:flex;flex-direction:column;gap:12px;max-width:480px}

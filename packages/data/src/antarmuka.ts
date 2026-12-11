@@ -171,6 +171,14 @@ export type PeriodePeringkat = 'minggu' | 'semua';
 export interface BarisPeringkat {
   peringkat: number; namaTampilan: string; avatar: string | null; xp: number; streakSekarang: number; saya: boolean;
 }
+/** Pekan ini milik pemanggil (layar Peringkat K1). Peringkat null = tidak tampil di papan pekan itu. */
+export interface PekanSaya {
+  peringkat: number | null; peringkatPekanLalu: number | null; jumlahPeserta: number; xp: number; xpPekanLalu: number;
+  /** Berjumlah sama dengan `xp`. */
+  asalXp: { pelajaran: number; soal: number; kuis: number; hariAktif: number };
+  /** Hari ISO (Senin = 1) yang terhitung hari belajar pekan ini. */
+  hariBelajar: number[];
+}
 
 /** Semua operasi milik pengguna yang sedang masuk; melempar 'belum masuk' bila tanpa sesi. */
 export interface RepositoriPengguna {
@@ -238,6 +246,8 @@ export interface RepositoriPeringkat {
   ringkasanSaya(): Promise<RingkasanPeringkat>;
   /** Tanpa login pun bisa; hanya pengguna yang ikut. Baris pemanggil ditambahkan bila di luar `batas`. */
   papan(periode: PeriodePeringkat, batas?: number): Promise<BarisPeringkat[]>;
+  /** Melempar 'belum masuk' bila tanpa sesi. */
+  pekanSaya(): Promise<PekanSaya>;
 }
 // Bantuan AI lewat Edge Function ai-bantu (supabase/functions/ai-bantu/logika.ts memegang aturan & validasinya).
 export interface RujukanKonteksAi { kode: string; klaim: string; sumber: string; kutipan: string }
