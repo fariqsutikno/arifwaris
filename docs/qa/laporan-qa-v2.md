@@ -823,6 +823,18 @@ Sumber: S2 (server), M1 (kode klien dan 55 materi), X1. Ringkas: **XP dan koin d
 | Batas dan kuota | Jalur kuis tanpa batas laju; tulis tak berbatas; kuota AI hanya hitung sukses | ❌ | SEC-004, SEC-015 |
 | Isi kuis informatif | Modul 1-9 ya; modul 10 dan 12-15 templat | ⚠️ | BLJ-021 |
 
+### 6.6 Header keamanan di produksi (diuji 2026-12-12, `curl -I https://arifwaris.vercel.app/`)
+| Header | Status | Dampak |
+|---|---|---|
+| Strict-Transport-Security | ✅ ada (2 tahun, preload) | HTTPS dipaksa |
+| Content-Security-Policy | ❌ tidak ada (juga tidak lewat `<meta>`) | XSS yang lolos tidak dibatasi |
+| X-Frame-Options / `frame-ancestors` | ❌ tidak ada | clickjacking: situs bisa dibingkai (mengonfirmasi X1-001 di produksi) |
+| X-Content-Type-Options | ❌ tidak ada | MIME sniffing |
+| Referrer-Policy | ❌ tidak ada (bawaan peramban) | URL hash ikut sebagai referrer ke pihak ketiga tertentu |
+| Permissions-Policy | ❌ tidak ada | kamera/mikrofon/lokasi tidak dikunci |
+| Cache-Control `sw.js`, `index.html`, manifest | ✅ `max-age=0, must-revalidate` | pembaruan SW tidak tertahan cache |
+Saran: tambah blok `headers` di `vercel.json` (CSP dengan izin Supabase & Google Fonts, `frame-ancestors 'none'`, `nosniff`, `strict-origin-when-cross-origin`, Permissions-Policy minimal). Domain `arifwaris.com` belum resolve.
+
 ### 6.5 Uji perusakan: yang terbukti aman
 
 Sumber: X1 (browser dev `127.0.0.1:5175`, 11 jenis isian disapu) dan S2 (katalog). Ini bukan temuan, tetapi bukti pagar yang bekerja; jangan dilonggarkan saat memperbaiki butir lain.
