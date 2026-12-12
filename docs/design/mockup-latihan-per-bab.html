@@ -4,101 +4,143 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Mockup: Latihan per bab</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Host+Grotesk:wght@400;500;600;700&family=Parkinsans:wght@500;600;700&display=swap" rel="stylesheet">
 <style>
-:root{--surface:#eef3e8;--raised:#fff;--sunken:#e4ece1;--outline:#c9d4c6;--divider:#dfe6dc;--ink:#14181a;--muted:#525c57;--primary:#0e0f10;--on-primary:#fff;--soft:#dce8d8;--green:#0a8a4a;--amber:#9a5b00;--red:#c4161c;--hl:#ffe9df;
-  --display:"Parkinsans",system-ui,sans-serif;--sans:"Host Grotesk",system-ui,sans-serif}
+/* Gaya Logivo (sama dengan Beranda/Belajar): hero gelap hijau-teal + cahaya jingga, kartu kaca, pil hitam. */
+:root{--page:#b9d4c0;--frame:#eef3e8;--ink:#14181a;--muted:#525c57;--card:rgba(255,255,255,.72);--card-edge:rgba(255,255,255,.95);
+--orange:#f2682a;--orange-soft:#fde6d8;--black:#0e0f10;--line:#dfe6dc;--ok:#1b8a58;--amber:#9a5b00;
+--display:"Parkinsans",system-ui,sans-serif;--font:"Host Grotesk",system-ui,sans-serif}
 *{box-sizing:border-box}
-body{margin:0;background:var(--surface);color:var(--ink);font:16px/1.5 var(--sans)}
-.bungkus{max-width:880px;margin:0 auto;padding:20px 16px 80px}
-.alih{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;font-size:14px;color:var(--muted);margin-bottom:18px;padding:10px 14px;border:1px dashed var(--outline);border-radius:14px}
-.alih label{display:flex;gap:6px;align-items:center;cursor:pointer}
-h1{font:700 32px/1.15 var(--display);margin:8px 0 4px}
-.lead{color:var(--muted);margin:0 0 20px;max-width:60ch}
-.kartu{background:var(--raised);border:1px solid var(--outline);border-radius:20px;padding:18px}
-.lanjut{display:grid;grid-template-columns:1fr auto;gap:4px 16px;align-items:center;margin-bottom:12px;border-color:var(--ink)}
-.lanjut small{color:var(--muted)}
-.lanjut b{font:600 17px var(--display)}
-.utama-blok{display:grid;grid-template-columns:1fr auto;gap:8px 20px;align-items:center;background:var(--primary);color:var(--on-primary);border:0}
-.utama-blok h2{margin:0;font:700 22px/1.2 var(--display)}
-.utama-blok p{margin:0;color:#c9d1cc;font-size:14.5px}
-.utama-blok .pilih{grid-column:1/-1;font-size:14px;color:#c9d1cc}
-.utama-blok .pilih a{color:#fff}
-.tombol{display:inline-flex;align-items:center;gap:8px;height:40px;padding:0 18px;border-radius:99px;border:1px solid var(--ink);background:var(--raised);color:var(--ink);font:600 14.5px var(--sans);cursor:pointer;white-space:nowrap}
-.tombol.besar{height:48px;padding:0 24px;font-size:16px}
-.tombol.terang{background:#fff;color:var(--primary);border-color:#fff}
-.tombol.isi{background:var(--primary);color:var(--on-primary)}
-.tautan{background:none;border:0;padding:0;font:600 14.5px var(--sans);color:var(--ink);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
-h2.bagian{font:700 20px var(--display);margin:32px 0 4px}
-.sub{color:var(--muted);font-size:14.5px;margin:0 0 12px}
-.daftar{display:flex;flex-direction:column;gap:10px}
-.bab{display:grid;grid-template-columns:36px 1fr auto;gap:4px 14px;align-items:center;padding:14px 18px}
-.no{width:32px;height:32px;border-radius:50%;background:var(--sunken);display:grid;place-items:center;font:700 14px var(--display)}
-.bab.ini{border-color:var(--ink);box-shadow:0 0 0 1px var(--ink)}
-.bab h3{margin:0;font:600 16.5px/1.3 var(--display)}
-.bab .ket{font-size:13.5px;color:var(--muted);display:flex;flex-wrap:wrap;gap:2px 14px}
-.lencana{font-size:12px;font-weight:700;padding:2px 8px;border-radius:99px;background:var(--hl);color:#7a2e0e;margin-left:6px;vertical-align:2px}
-.aksi{display:flex;gap:8px}
-.bar{height:6px;border-radius:9px;background:var(--sunken);overflow:hidden;width:120px;display:inline-block;vertical-align:middle;margin-right:6px}
-.bar i{display:block;height:100%;background:var(--green)}
-.baik{color:var(--green);font-weight:700}.cukup{color:var(--amber);font-weight:700}
-.kaki{margin-top:28px;padding:16px 18px;border-radius:16px;background:var(--soft);font-size:14.5px;color:var(--muted)}
+body{margin:0;background:var(--page);color:var(--ink);font:400 15px/1.5 var(--font);padding:28px 16px}
+h1,h2,h3,p{margin:0}
+a{color:inherit;font-weight:600;text-underline-offset:3px}
+:focus-visible{outline:3px solid var(--orange);outline-offset:2px}
+.ik{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;flex:none;transition:transform .25s}
+.frame{max-width:1120px;margin:0 auto;background:var(--frame);border-radius:30px;overflow:hidden;box-shadow:0 20px 50px rgba(20,40,30,.18)}
+
+.alih{max-width:1120px;margin:0 auto 14px;display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;font-size:14px;color:var(--ink)}
+.alih label{display:flex;gap:6px;align-items:center;cursor:pointer;background:rgba(255,255,255,.6);padding:6px 12px;border-radius:99px}
+
+/* hero */
+.hero{position:relative;color:#fff;padding:20px 28px 32px;
+  background:radial-gradient(520px 300px at 78% 60%,rgba(255,150,40,.42),transparent 70%),
+             radial-gradient(420px 260px at 8% 0%,rgba(60,210,170,.35),transparent 70%),
+             linear-gradient(135deg,#0a2326 0%,#0f3a38 55%,#0b2a2b 100%)}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:10px;font:700 18px var(--display)}
+.logo i{width:26px;height:26px;border-radius:50%;background:var(--orange);display:block;box-shadow:inset -6px -4px 0 rgba(0,0,0,.15)}
+.menu{display:flex;gap:4px;font-size:14px;flex-wrap:wrap}
+.menu a{font-weight:500;padding:8px 16px;border-radius:999px;color:rgba(255,255,255,.92);text-decoration:none}
+.menu a[aria-current]{background:rgba(255,255,255,.9);color:var(--ink);font-weight:600}
+.heroBody{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:28px;align-items:center;margin-top:34px}
+.judul h1{font:600 46px/1.05 var(--display);letter-spacing:-.02em}
+.judul p{margin-top:12px;color:rgba(255,255,255,.85);max-width:38ch;font-size:15.5px}
+.kaca{border-radius:22px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.28);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);padding:18px 20px}
+.kaca+.kaca{margin-top:12px}
+.kaca small{font-size:13px;color:rgba(255,255,255,.78)}
+.kaca h2{font:600 22px/1.2 var(--display);margin:2px 0 6px}
+.kaca p{font-size:14.5px;color:rgba(255,255,255,.85)}
+.kaca .baris{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.kaca .baris b{font:600 16px var(--display)}
+.pil{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 20px;border-radius:999px;font:600 14.5px var(--font);background:var(--black);color:#fff;border:0;cursor:pointer;white-space:nowrap}
+.pil.putih{background:#fff;color:var(--ink)}
+.pil.jingga{background:var(--orange);color:var(--black)}
+.pil.garis{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--ink);min-height:38px;padding:0 16px;font-size:14px}
+.pil.isi{min-height:38px;padding:0 16px;font-size:14px}
+.pil:hover .ik{transform:translateX(3px)}
+.mulai{margin-top:14px}
+.kaca .tautan{color:#fff;font-size:14px}
+
+/* isi */
+.isi{padding:28px}
+.kepalaBagian{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+.kepalaBagian h2{font:600 24px var(--display)}
+.kepalaBagian p{color:var(--muted);font-size:14.5px}
+.daftar{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.bab{display:grid;grid-template-columns:40px 1fr;gap:4px 14px;padding:16px 18px;border-radius:22px;background:var(--card);border:1px solid var(--card-edge);box-shadow:0 1px 2px rgba(20,40,30,.05);transition:transform .2s,box-shadow .2s}
+.bab:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(20,40,30,.08)}
+.bab.ini{box-shadow:0 0 0 2px var(--orange),0 10px 24px rgba(242,104,42,.14)}
+.no{width:36px;height:36px;border-radius:50%;background:#fff;display:grid;place-items:center;font:600 14px var(--display);border:1px solid var(--line)}
+.bab.ini .no{background:var(--orange);color:#fff;border:0}
+.bab h3{font:600 16.5px/1.3 var(--display)}
+.lencana{display:inline-block;font:600 12px var(--font);padding:2px 9px;border-radius:99px;background:var(--orange-soft);color:#9a3a0c;margin-top:4px}
+.ket{font-size:13.5px;color:var(--muted);display:flex;flex-wrap:wrap;gap:2px 12px;margin-top:4px}
+.bar{height:6px;border-radius:9px;background:#dfe8dc;overflow:hidden;width:80px;display:inline-block;vertical-align:middle;margin-right:6px}
+.bar i{display:block;height:100%;background:var(--ok)}
+.baik{color:var(--ok);font-weight:700}.cukup{color:var(--amber);font-weight:700}
+.aksi{grid-column:2;display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+.kaki{display:flex;flex-wrap:wrap;gap:8px 20px;align-items:center;margin-top:22px;padding:16px 20px;border-radius:22px;background:rgba(255,255,255,.45);font-size:14.5px;color:var(--muted)}
 .kaki b{color:var(--ink)}
-.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--primary);color:#fff;padding:12px 16px;border-radius:14px;display:none;gap:16px;align-items:center;font-size:14.5px;max-width:92vw}
+.kaki .jarak{flex:1}
+
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--black);color:#fff;padding:12px 16px;border-radius:16px;display:none;gap:16px;align-items:center;font-size:14.5px;max-width:92vw;z-index:9}
 .toast.tampil{display:flex}
-.toast button{background:none;border:0;color:#fff;text-decoration:underline;font:600 14px var(--sans);cursor:pointer}
+.toast button{background:none;border:0;color:#fff;text-decoration:underline;font:600 14px var(--font);cursor:pointer}
 .kosong .hanya-isi{display:none}
 body:not(.kosong) .hanya-kosong{display:none}
-svg{width:18px;height:18px;flex:none}
-@media(max-width:640px){
-  h1{font-size:26px}
-  .utama-blok,.lanjut{grid-template-columns:1fr}
-  .utama-blok .tombol,.lanjut .tombol{justify-self:stretch;justify-content:center}
-  .bab{grid-template-columns:32px 1fr}
-  .aksi{grid-column:1/-1}
-  .aksi .tombol{flex:1;justify-content:center}
+
+@media(max-width:860px){.heroBody,.daftar{grid-template-columns:1fr}}
+@media(max-width:600px){
+  body{padding:0}.frame{border-radius:0}.alih{padding:10px 16px 0}
+  .hero{padding:16px 16px 24px}.isi{padding:20px 16px}
+  .menu{display:none}
+  .judul h1{font-size:34px}
+  .kaca .pil,.mulai{width:100%}
+  .aksi{grid-column:1/-1}.aksi .pil{flex:1}
 }
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
 <body>
-<div class="bungkus">
-  <div class="alih" role="group" aria-label="Keadaan mockup">
-    <b>Mockup</b> · keadaan:
-    <label><input type="radio" name="k" value="isi" checked> Sudah pernah berlatih</label>
-    <label><input type="radio" name="k" value="kosong"> Pertama kali</label>
-  </div>
+<div class="alih" role="group" aria-label="Keadaan mockup">
+  <b>Mockup</b>
+  <label><input type="radio" name="k" value="isi" checked> Sudah pernah berlatih</label>
+  <label><input type="radio" name="k" value="kosong"> Pertama kali</label>
+</div>
 
-  <h1>Latihan</h1>
-  <p class="lead">Kerjakan soal hitung dan kuis untuk tiap bab yang kamu pelajari.</p>
-
-  <!-- Lanjutkan: hanya bila ada soal setengah jalan (Brilliant). Isi soal tetap rahasia: kode + tingkat. -->
-  <div class="kartu lanjut hanya-isi">
-    <div><small>Belum selesai</small><br><b>Soal 4821 · Menengah</b> <small>· bab Ashabah</small></div>
-    <button class="tombol isi" data-m="Membuka Soal 4821 di tempat terakhir kamu berhenti">Lanjutkan</button>
-  </div>
-
-  <!-- Satu aksi utama (Duolingo "latihan pribadi") -->
-  <div class="kartu utama-blok">
-    <div>
-      <h2>Beri aku soal</h2>
-      <p class="hanya-isi">Dipilihkan dari bab yang terakhir kamu pelajari: <b style="color:#fff">Ashabah</b>, tingkat Menengah.</p>
-      <p class="hanya-kosong">Mulai dari soal Dasar bab pertama. Nanti soal menyesuaikan bab yang kamu pelajari.</p>
+<div class="frame">
+  <header class="hero">
+    <div class="nav">
+      <div class="logo"><i></i>Arif Waris</div>
+      <nav class="menu"><a href="#">Beranda</a><a href="#">Belajar</a><a href="#">Lab Hitung</a><a href="#" aria-current="page">Latihan</a><a href="#">Rujukan</a></nav>
     </div>
-    <button class="tombol besar terang" data-m="Membuka satu soal hitung pilihan sistem">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg>Mulai
-    </button>
-    <div class="pilih">Mau pilih sendiri? Pilih bab di bawah.</div>
-  </div>
+    <div class="heroBody">
+      <div class="judul">
+        <h1>Latihan</h1>
+        <p>Kerjakan soal hitung dan kuis untuk tiap bab yang kamu pelajari.</p>
+      </div>
+      <div>
+        <!-- Lanjutkan: hanya bila ada soal setengah jalan. Isi soal rahasia: kode + tingkat saja. -->
+        <div class="kaca hanya-isi">
+          <small>Belum selesai</small>
+          <div class="baris"><b>Soal 4821 · Menengah</b><button class="pil putih" data-m="Membuka Soal 4821 di tempat terakhir kamu berhenti">Lanjutkan</button></div>
+        </div>
+        <div class="kaca">
+          <h2>Beri aku soal</h2>
+          <p class="hanya-isi">Dipilihkan dari bab yang terakhir kamu pelajari: <b>Ashabah</b>, tingkat Menengah.</p>
+          <p class="hanya-kosong">Mulai dari soal Dasar bab pertama. Nanti soal menyesuaikan bab yang kamu pelajari.</p>
+          <button class="pil jingga mulai" data-m="Membuka satu soal hitung pilihan sistem">Mulai
+            <svg class="ik" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+        </div>
+      </div>
+    </div>
+  </header>
 
-  <h2 class="bagian">Per bab</h2>
-  <p class="sub">Urutannya sama dengan Belajar. <span class="hanya-isi">Bab yang baru kamu pelajari ditandai.</span></p>
+  <main class="isi">
+    <div class="kepalaBagian">
+      <h2>Pilih bab sendiri</h2>
+      <p>Urutannya sama dengan Belajar.</p>
+    </div>
+    <div class="daftar" id="daftar"></div>
 
-  <div class="daftar" id="daftar"></div>
-
-  <div class="kaki">
-    <b>Soalnya tidak akan habis.</b> Ada 1,18 juta soal hitung; tiap kali kamu minta, yang muncul soal yang belum pernah kamu lihat.
-    <span class="hanya-isi"><br><a class="tautan" href="#" data-m="Membuka daftar soal yang pernah dikerjakan">Lihat soal yang pernah kamu kerjakan (14)</a> · </span>
-    <a class="tautan" href="#" data-m="Membuka papan peringkat">Papan peringkat</a>
-  </div>
+    <div class="kaki">
+      <span><b>Soalnya tidak akan habis.</b> Ada 1,18 juta soal hitung; yang muncul selalu soal yang belum pernah kamu lihat.</span>
+      <span class="jarak"></span>
+      <a href="#" class="hanya-isi" data-m="Membuka daftar soal yang pernah dikerjakan">Soal yang pernah kamu kerjakan (14)</a>
+      <a href="#" data-m="Membuka papan peringkat">Papan peringkat</a>
+    </div>
+  </main>
 </div>
 
 <div class="toast" id="toast" role="status"><span id="pesan"></span><button id="urung">Urungkan</button></div>
@@ -106,19 +148,19 @@ svg{width:18px;height:18px;flex:none}
 <script>
 // Satu sumber data dummy. Pemetaan bab Belajar ↔ modul bank = ASUMSI, perlu dicek.
 const BAB = [
-  {judul:'Pendahuluan dan hak-hak atas tirkah', hitung:0, kuis:2, nilai:100, soalDikerjakan:0},
-  {judul:'Daftar dan klasifikasi ahli waris', hitung:0, kuis:1, nilai:null, soalDikerjakan:0},
-  {judul:'Bagian pasti (furudh)', hitung:6000, kuis:4, nilai:75, soalDikerjakan:5},
-  {judul:'Ashabah', hitung:328000, kuis:3, nilai:null, soalDikerjakan:3, ini:true},
-  {judul:'Hajb', hitung:937000, kuis:3, nilai:null, soalDikerjakan:0},
-  {judul:'Menghitung asal masalah', hitung:136000, kuis:2, nilai:null, soalDikerjakan:6},
-  {judul:"'Aul, radd, dan tashih", hitung:355000, kuis:3, nilai:null, soalDikerjakan:0},
-  {judul:'Kakek dan saudara', hitung:109000, kuis:2, nilai:null, soalDikerjakan:0},
-  {judul:'Munasakhat', hitung:60000, kuis:2, nilai:null, soalDikerjakan:0},
-  {judul:'Kasus-kasus bernama', hitung:3000, kuis:2, nilai:null, soalDikerjakan:0},
-  {judul:'Haml, mafqud, khuntsa, dan gharqa', hitung:95000, kuis:2, nilai:null, soalDikerjakan:0},
+  {judul:'Pendahuluan dan hak-hak atas tirkah', hitung:0, kuis:2, nilai:100, benar:0},
+  {judul:'Daftar dan klasifikasi ahli waris', hitung:0, kuis:1, nilai:null, benar:0},
+  {judul:'Bagian pasti (furudh)', hitung:6000, kuis:4, nilai:75, benar:5},
+  {judul:'Ashabah', hitung:328000, kuis:3, nilai:null, benar:3, ini:true},
+  {judul:'Hajb', hitung:937000, kuis:3, nilai:null, benar:0},
+  {judul:'Menghitung asal masalah', hitung:136000, kuis:2, nilai:null, benar:6},
+  {judul:"'Aul, radd, dan tashih", hitung:355000, kuis:3, nilai:null, benar:0},
+  {judul:'Kakek dan saudara', hitung:109000, kuis:2, nilai:null, benar:0},
+  {judul:'Munasakhat', hitung:60000, kuis:2, nilai:null, benar:0},
+  {judul:'Kasus-kasus bernama', hitung:3000, kuis:2, nilai:null, benar:0},
+  {judul:'Haml, mafqud, khuntsa, dan gharqa', hitung:95000, kuis:2, nilai:null, benar:0},
 ];
-const ribu = n => n>=1000 ? (n/1000).toLocaleString('id-ID')+' ribu' : n;
+const ribu = n => (n/1000).toLocaleString('id-ID')+' ribu';
 const predikat = n => n>=90?['Sangat baik','baik']:n>=70?['Baik','baik']:n>=50?['Cukup','cukup']:['Perlu diulang','cukup'];
 
 function gambar(){
@@ -127,20 +169,21 @@ function gambar(){
     const ket = [];
     if (b.hitung) ket.push(`${ribu(b.hitung)} soal hitung`);
     ket.push(`kuis ${b.kuis} soal`);
-    if (!kosong && b.soalDikerjakan) ket.push(`<span><span class="bar"><i style="width:${Math.min(100,b.soalDikerjakan*12)}%"></i></span>${b.soalDikerjakan} soal benar</span>`);
+    if (!kosong && b.benar) ket.push(`<span class="bar"><i style="width:${Math.min(100,b.benar*12)}%"></i></span>${b.benar} soal benar`);
     if (!kosong && b.nilai!=null){const [p,c]=predikat(b.nilai); ket.push(`kuis terbaik <span class="${c}">${b.nilai}% · ${p}</span>`);}
     const ini = !kosong && b.ini;
-    return `<div class="kartu bab${ini?' ini':''}">
+    return `<div class="bab${ini?' ini':''}">
       <div class="no">${i+1}</div>
-      <div><h3>${b.judul}${ini?'<span class="lencana">Baru kamu pelajari</span>':''}</h3><div class="ket">${ket.map(k=>`<span>${k}</span>`).join('')}</div></div>
+      <div><h3>${b.judul}</h3>${ini?'<span class="lencana">Baru kamu pelajari</span>':''}
+        <div class="ket">${ket.map(k=>`<span>${k}</span>`).join('')}</div></div>
       <div class="aksi">
-        ${b.hitung?`<button class="tombol${ini?' isi':''}" data-m="Membuka satu soal hitung bab ${b.judul}">Soal hitung</button>`:''}
-        <button class="tombol" data-m="Membuka kuis bab ${b.judul}">Kuis</button>
+        ${b.hitung?`<button class="pil ${ini?'isi':'garis'}" data-m="Membuka satu soal hitung bab ${b.judul}">Soal hitung</button>`:''}
+        <button class="pil garis" data-m="Membuka kuis bab ${b.judul}">Kuis</button>
       </div></div>`;
   }).join('');
 }
 
-document.querySelectorAll('input[name=k]').forEach(r=>r.onchange=()=>{document.body.classList.toggle('kosong',r.value==='kosong'&&r.checked);gambar();});
+document.querySelectorAll('input[name=k]').forEach(r=>r.onchange=()=>{document.body.classList.toggle('kosong',r.value==='kosong');gambar();});
 const toast=document.getElementById('toast');let jeda;
 document.addEventListener('click',e=>{const t=e.target.closest('[data-m]');if(!t)return;e.preventDefault();
   document.getElementById('pesan').textContent='Mockup: '+t.dataset.m;toast.classList.add('tampil');clearTimeout(jeda);jeda=setTimeout(()=>toast.classList.remove('tampil'),3500);});
