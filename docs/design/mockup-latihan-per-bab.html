@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mockup: Latihan per bab</title>
+<style>
+:root{--surface:#eef3e8;--raised:#fff;--sunken:#e4ece1;--outline:#c9d4c6;--divider:#dfe6dc;--ink:#14181a;--muted:#525c57;--primary:#0e0f10;--on-primary:#fff;--soft:#dce8d8;--green:#0a8a4a;--amber:#9a5b00;--red:#c4161c;--hl:#ffe9df;
+  --display:"Parkinsans",system-ui,sans-serif;--sans:"Host Grotesk",system-ui,sans-serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--surface);color:var(--ink);font:16px/1.5 var(--sans)}
+.bungkus{max-width:880px;margin:0 auto;padding:20px 16px 80px}
+.alih{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;font-size:14px;color:var(--muted);margin-bottom:18px;padding:10px 14px;border:1px dashed var(--outline);border-radius:14px}
+.alih label{display:flex;gap:6px;align-items:center;cursor:pointer}
+h1{font:700 32px/1.15 var(--display);margin:8px 0 4px}
+.lead{color:var(--muted);margin:0 0 20px;max-width:60ch}
+.kartu{background:var(--raised);border:1px solid var(--outline);border-radius:20px;padding:18px}
+.lanjut{display:grid;grid-template-columns:1fr auto;gap:4px 16px;align-items:center;margin-bottom:12px;border-color:var(--ink)}
+.lanjut small{color:var(--muted)}
+.lanjut b{font:600 17px var(--display)}
+.utama-blok{display:grid;grid-template-columns:1fr auto;gap:8px 20px;align-items:center;background:var(--primary);color:var(--on-primary);border:0}
+.utama-blok h2{margin:0;font:700 22px/1.2 var(--display)}
+.utama-blok p{margin:0;color:#c9d1cc;font-size:14.5px}
+.utama-blok .pilih{grid-column:1/-1;font-size:14px;color:#c9d1cc}
+.utama-blok .pilih a{color:#fff}
+.tombol{display:inline-flex;align-items:center;gap:8px;height:40px;padding:0 18px;border-radius:99px;border:1px solid var(--ink);background:var(--raised);color:var(--ink);font:600 14.5px var(--sans);cursor:pointer;white-space:nowrap}
+.tombol.besar{height:48px;padding:0 24px;font-size:16px}
+.tombol.terang{background:#fff;color:var(--primary);border-color:#fff}
+.tombol.isi{background:var(--primary);color:var(--on-primary)}
+.tautan{background:none;border:0;padding:0;font:600 14.5px var(--sans);color:var(--ink);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+h2.bagian{font:700 20px var(--display);margin:32px 0 4px}
+.sub{color:var(--muted);font-size:14.5px;margin:0 0 12px}
+.daftar{display:flex;flex-direction:column;gap:10px}
+.bab{display:grid;grid-template-columns:36px 1fr auto;gap:4px 14px;align-items:center;padding:14px 18px}
+.no{width:32px;height:32px;border-radius:50%;background:var(--sunken);display:grid;place-items:center;font:700 14px var(--display)}
+.bab.ini{border-color:var(--ink);box-shadow:0 0 0 1px var(--ink)}
+.bab h3{margin:0;font:600 16.5px/1.3 var(--display)}
+.bab .ket{font-size:13.5px;color:var(--muted);display:flex;flex-wrap:wrap;gap:2px 14px}
+.lencana{font-size:12px;font-weight:700;padding:2px 8px;border-radius:99px;background:var(--hl);color:#7a2e0e;margin-left:6px;vertical-align:2px}
+.aksi{display:flex;gap:8px}
+.bar{height:6px;border-radius:9px;background:var(--sunken);overflow:hidden;width:120px;display:inline-block;vertical-align:middle;margin-right:6px}
+.bar i{display:block;height:100%;background:var(--green)}
+.baik{color:var(--green);font-weight:700}.cukup{color:var(--amber);font-weight:700}
+.kaki{margin-top:28px;padding:16px 18px;border-radius:16px;background:var(--soft);font-size:14.5px;color:var(--muted)}
+.kaki b{color:var(--ink)}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--primary);color:#fff;padding:12px 16px;border-radius:14px;display:none;gap:16px;align-items:center;font-size:14.5px;max-width:92vw}
+.toast.tampil{display:flex}
+.toast button{background:none;border:0;color:#fff;text-decoration:underline;font:600 14px var(--sans);cursor:pointer}
+.kosong .hanya-isi{display:none}
+body:not(.kosong) .hanya-kosong{display:none}
+svg{width:18px;height:18px;flex:none}
+@media(max-width:640px){
+  h1{font-size:26px}
+  .utama-blok,.lanjut{grid-template-columns:1fr}
+  .utama-blok .tombol,.lanjut .tombol{justify-self:stretch;justify-content:center}
+  .bab{grid-template-columns:32px 1fr}
+  .aksi{grid-column:1/-1}
+  .aksi .tombol{flex:1;justify-content:center}
+}
+</style>
+</head>
+<body>
+<div class="bungkus">
+  <div class="alih" role="group" aria-label="Keadaan mockup">
+    <b>Mockup</b> · keadaan:
+    <label><input type="radio" name="k" value="isi" checked> Sudah pernah berlatih</label>
+    <label><input type="radio" name="k" value="kosong"> Pertama kali</label>
+  </div>
+
+  <h1>Latihan</h1>
+  <p class="lead">Kerjakan soal hitung dan kuis untuk tiap bab yang kamu pelajari.</p>
+
+  <!-- Lanjutkan: hanya bila ada soal setengah jalan (Brilliant). Isi soal tetap rahasia: kode + tingkat. -->
+  <div class="kartu lanjut hanya-isi">
+    <div><small>Belum selesai</small><br><b>Soal 4821 · Menengah</b> <small>· bab Ashabah</small></div>
+    <button class="tombol isi" data-m="Membuka Soal 4821 di tempat terakhir kamu berhenti">Lanjutkan</button>
+  </div>
+
+  <!-- Satu aksi utama (Duolingo "latihan pribadi") -->
+  <div class="kartu utama-blok">
+    <div>
+      <h2>Beri aku soal</h2>
+      <p class="hanya-isi">Dipilihkan dari bab yang terakhir kamu pelajari: <b style="color:#fff">Ashabah</b>, tingkat Menengah.</p>
+      <p class="hanya-kosong">Mulai dari soal Dasar bab pertama. Nanti soal menyesuaikan bab yang kamu pelajari.</p>
+    </div>
+    <button class="tombol besar terang" data-m="Membuka satu soal hitung pilihan sistem">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg>Mulai
+    </button>
+    <div class="pilih">Mau pilih sendiri? Pilih bab di bawah.</div>
+  </div>
+
+  <h2 class="bagian">Per bab</h2>
+  <p class="sub">Urutannya sama dengan Belajar. <span class="hanya-isi">Bab yang baru kamu pelajari ditandai.</span></p>
+
+  <div class="daftar" id="daftar"></div>
+
+  <div class="kaki">
+    <b>Soalnya tidak akan habis.</b> Ada 1,18 juta soal hitung; tiap kali kamu minta, yang muncul soal yang belum pernah kamu lihat.
+    <span class="hanya-isi"><br><a class="tautan" href="#" data-m="Membuka daftar soal yang pernah dikerjakan">Lihat soal yang pernah kamu kerjakan (14)</a> · </span>
+    <a class="tautan" href="#" data-m="Membuka papan peringkat">Papan peringkat</a>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status"><span id="pesan"></span><button id="urung">Urungkan</button></div>
+
+<script>
+// Satu sumber data dummy. Pemetaan bab Belajar ↔ modul bank = ASUMSI, perlu dicek.
+const BAB = [
+  {judul:'Pendahuluan dan hak-hak atas tirkah', hitung:0, kuis:2, nilai:100, soalDikerjakan:0},
+  {judul:'Daftar dan klasifikasi ahli waris', hitung:0, kuis:1, nilai:null, soalDikerjakan:0},
+  {judul:'Bagian pasti (furudh)', hitung:6000, kuis:4, nilai:75, soalDikerjakan:5},
+  {judul:'Ashabah', hitung:328000, kuis:3, nilai:null, soalDikerjakan:3, ini:true},
+  {judul:'Hajb', hitung:937000, kuis:3, nilai:null, soalDikerjakan:0},
+  {judul:'Menghitung asal masalah', hitung:136000, kuis:2, nilai:null, soalDikerjakan:6},
+  {judul:"'Aul, radd, dan tashih", hitung:355000, kuis:3, nilai:null, soalDikerjakan:0},
+  {judul:'Kakek dan saudara', hitung:109000, kuis:2, nilai:null, soalDikerjakan:0},
+  {judul:'Munasakhat', hitung:60000, kuis:2, nilai:null, soalDikerjakan:0},
+  {judul:'Kasus-kasus bernama', hitung:3000, kuis:2, nilai:null, soalDikerjakan:0},
+  {judul:'Haml, mafqud, khuntsa, dan gharqa', hitung:95000, kuis:2, nilai:null, soalDikerjakan:0},
+];
+const ribu = n => n>=1000 ? (n/1000).toLocaleString('id-ID')+' ribu' : n;
+const predikat = n => n>=90?['Sangat baik','baik']:n>=70?['Baik','baik']:n>=50?['Cukup','cukup']:['Perlu diulang','cukup'];
+
+function gambar(){
+  const kosong = document.body.classList.contains('kosong');
+  document.getElementById('daftar').innerHTML = BAB.map((b,i)=>{
+    const ket = [];
+    if (b.hitung) ket.push(`${ribu(b.hitung)} soal hitung`);
+    ket.push(`kuis ${b.kuis} soal`);
+    if (!kosong && b.soalDikerjakan) ket.push(`<span><span class="bar"><i style="width:${Math.min(100,b.soalDikerjakan*12)}%"></i></span>${b.soalDikerjakan} soal benar</span>`);
+    if (!kosong && b.nilai!=null){const [p,c]=predikat(b.nilai); ket.push(`kuis terbaik <span class="${c}">${b.nilai}% · ${p}</span>`);}
+    const ini = !kosong && b.ini;
+    return `<div class="kartu bab${ini?' ini':''}">
+      <div class="no">${i+1}</div>
+      <div><h3>${b.judul}${ini?'<span class="lencana">Baru kamu pelajari</span>':''}</h3><div class="ket">${ket.map(k=>`<span>${k}</span>`).join('')}</div></div>
+      <div class="aksi">
+        ${b.hitung?`<button class="tombol${ini?' isi':''}" data-m="Membuka satu soal hitung bab ${b.judul}">Soal hitung</button>`:''}
+        <button class="tombol" data-m="Membuka kuis bab ${b.judul}">Kuis</button>
+      </div></div>`;
+  }).join('');
+}
+
+document.querySelectorAll('input[name=k]').forEach(r=>r.onchange=()=>{document.body.classList.toggle('kosong',r.value==='kosong'&&r.checked);gambar();});
+const toast=document.getElementById('toast');let jeda;
+document.addEventListener('click',e=>{const t=e.target.closest('[data-m]');if(!t)return;e.preventDefault();
+  document.getElementById('pesan').textContent='Mockup: '+t.dataset.m;toast.classList.add('tampil');clearTimeout(jeda);jeda=setTimeout(()=>toast.classList.remove('tampil'),3500);});
+document.getElementById('urung').onclick=()=>toast.classList.remove('tampil');
+gambar();
+</script>
+</body>
+</html>
