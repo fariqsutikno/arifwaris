@@ -76,3 +76,16 @@ Kosakata pengguna → hindari: "soal bab Hajb" (bukan "modul"), "gampang/sedang/
 5. **HMW soal bisa disebut?** Alias pendek "Soal 4821" dari kode (butuh keputusan teknis, 2/2/2).
 
 **Prinsip desain turunan:** satu aksi utama di atas · Lanjutkan selalu di paling atas bila ada · struktur = struktur Belajar (bab) · keadaan kosong ringkas · isi soal tetap rahasia (kode + tingkat saja).
+
+## 6. Keputusan pemilik (2026-12-13) dan perubahan mockup
+
+Masukan: pengguna harus bisa memilih tingkat dan lainnya; harus bisa melihat riwayat per bab; boleh multi-halaman;
+"Beri aku soal" bisa diatur lebih rinci; "belum selesai" jadi bagian sendiri di atas pilihan bab; informasi dipoles.
+
+Mockup `mockup-latihan-per-bab.html` (3 halaman, gaya Logivo):
+- **Latihan**: hero dengan 3 angka (soal benar, bab dikuasai, perlu diulang) + "Beri aku soal" (jenis, tingkat, bab; "Pilihan lain": utamakan, jumlah, bantuan/mode) dengan kalimat ringkasan hasil pilihan. Bagian **Belum kamu selesaikan** (soal hitung + sesi kuis, progres, kapan terakhir, Tutup). **Pilih bab sendiri**: status kata + batang per tingkat.
+- **Halaman bab**: saran langkah berikut, kartu per tingkat (benar dari dicoba, tanpa petunjuk, Kerjakan), kuis (terbaik, percobaan, mode latihan/ujian), soal pilihan tim, riwayat bab.
+- **Riwayat**: saring bab, tingkat, hasil.
+
+Hasil soal memakai 4 kata: Benar sendiri · Benar dengan petunjuk · Melihat jawaban · Belum selesai.
+**Asumsi yang perlu diputuskan:** aturan "Dikuasai" (≥3 benar sendiri di Menengah/Sulit + kuis ≥70%); pemetaan bab ↔ modul bank; nomor pendek "Soal 4821"; menyimpan sesi kuis setengah jalan (sekarang hilang, LAT-002).

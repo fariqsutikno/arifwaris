@@ -7,87 +7,152 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Host+Grotesk:wght@400;500;600;700&family=Parkinsans:wght@500;600;700&display=swap" rel="stylesheet">
 <style>
-/* Gaya Logivo (sama dengan Beranda/Belajar): hero gelap hijau-teal + cahaya jingga, kartu kaca, pil hitam. */
-:root{--page:#b9d4c0;--frame:#eef3e8;--ink:#14181a;--muted:#525c57;--card:rgba(255,255,255,.72);--card-edge:rgba(255,255,255,.95);
---orange:#f2682a;--orange-soft:#fde6d8;--black:#0e0f10;--line:#dfe6dc;--ok:#1b8a58;--amber:#9a5b00;
+/* Gaya Logivo (sama dengan Beranda/Belajar). Tiga halaman lewat hash: #/ (Latihan), #/bab/N, #/riwayat. */
+:root{--page:#b9d4c0;--frame:#eef3e8;--ink:#14181a;--muted:#4c5651;--card:rgba(255,255,255,.72);--card-edge:rgba(255,255,255,.95);
+--orange:#f2682a;--orange-soft:#fde6d8;--black:#0e0f10;--line:#dfe6dc;--ok:#1b7a50;--amber:#8a5200;--bad:#b8321f;
 --display:"Parkinsans",system-ui,sans-serif;--font:"Host Grotesk",system-ui,sans-serif}
 *{box-sizing:border-box}
 body{margin:0;background:var(--page);color:var(--ink);font:400 15px/1.5 var(--font);padding:28px 16px}
 h1,h2,h3,p{margin:0}
-a{color:inherit;font-weight:600;text-underline-offset:3px}
+a{color:inherit;font-weight:600;text-underline-offset:3px;cursor:pointer}
 :focus-visible{outline:3px solid var(--orange);outline-offset:2px}
 .ik{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;flex:none;transition:transform .25s}
 .frame{max-width:1120px;margin:0 auto;background:var(--frame);border-radius:30px;overflow:hidden;box-shadow:0 20px 50px rgba(20,40,30,.18)}
-
-.alih{max-width:1120px;margin:0 auto 14px;display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;font-size:14px;color:var(--ink)}
+.alih{max-width:1120px;margin:0 auto 14px;display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;font-size:14px}
 .alih label{display:flex;gap:6px;align-items:center;cursor:pointer;background:rgba(255,255,255,.6);padding:6px 12px;border-radius:99px}
 
 /* hero */
-.hero{position:relative;color:#fff;padding:20px 28px 32px;
+.hero{position:relative;color:#fff;padding:20px 28px 30px;
   background:radial-gradient(520px 300px at 78% 60%,rgba(255,150,40,.42),transparent 70%),
-             radial-gradient(420px 260px at 8% 0%,rgba(60,210,170,.35),transparent 70%),
+             radial-gradient(420px 260px at 8% 0%,rgba(60,210,170,.3),transparent 70%),
              linear-gradient(135deg,#0a2326 0%,#0f3a38 55%,#0b2a2b 100%)}
 .nav{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
 .logo{display:flex;align-items:center;gap:10px;font:700 18px var(--display)}
 .logo i{width:26px;height:26px;border-radius:50%;background:var(--orange);display:block;box-shadow:inset -6px -4px 0 rgba(0,0,0,.15)}
 .menu{display:flex;gap:4px;font-size:14px;flex-wrap:wrap}
-.menu a{font-weight:500;padding:8px 16px;border-radius:999px;color:rgba(255,255,255,.92);text-decoration:none}
+.menu a{font-weight:500;padding:8px 16px;border-radius:999px;color:#fff;text-decoration:none}
 .menu a[aria-current]{background:rgba(255,255,255,.9);color:var(--ink);font-weight:600}
-.heroBody{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:28px;align-items:center;margin-top:34px}
+.heroBody{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:28px;align-items:start;margin-top:30px}
 .judul h1{font:600 46px/1.05 var(--display);letter-spacing:-.02em}
-.judul p{margin-top:12px;color:rgba(255,255,255,.85);max-width:38ch;font-size:15.5px}
+.judul p{margin-top:12px;color:#e3ece8;max-width:40ch;font-size:15.5px}
+.balik{display:inline-flex;align-items:center;gap:6px;color:#fff;font-size:14px;text-decoration:none;margin-bottom:14px}
+.balik:hover{text-decoration:underline}
+.angka{display:flex;gap:26px;flex-wrap:wrap;margin-top:24px}
+.angka div{display:flex;flex-direction:column}
+.angka b{font:600 26px/1.1 var(--display);font-variant-numeric:tabular-nums}
+.angka span{font-size:13px;color:#d5e2dc}
 .kaca{border-radius:22px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.28);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);padding:18px 20px}
-.kaca+.kaca{margin-top:12px}
-.kaca small{font-size:13px;color:rgba(255,255,255,.78)}
-.kaca h2{font:600 22px/1.2 var(--display);margin:2px 0 6px}
-.kaca p{font-size:14.5px;color:rgba(255,255,255,.85)}
-.kaca .baris{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
-.kaca .baris b{font:600 16px var(--display)}
-.pil{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 20px;border-radius:999px;font:600 14.5px var(--font);background:var(--black);color:#fff;border:0;cursor:pointer;white-space:nowrap}
-.pil.putih{background:#fff;color:var(--ink)}
+.kaca h2{font:600 22px/1.2 var(--display);margin-bottom:4px}
+.kaca p{font-size:14.5px;color:#e3ece8}
+
+/* pilihan pil (chip) */
+.grup{margin-top:14px}
+.grup>span{display:block;font-size:13px;color:#d5e2dc;margin-bottom:6px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{border:0;border-radius:99px;padding:7px 13px;font:500 14px var(--font);cursor:pointer;background:rgba(255,255,255,.14);color:#fff}
+.chip[aria-pressed=true]{background:#fff;color:var(--ink);font-weight:600}
+.terang .chip{background:#fff;color:var(--ink);box-shadow:inset 0 0 0 1px var(--line)}
+.terang .chip[aria-pressed=true]{background:var(--black);color:#fff;box-shadow:none}
+.rinci{display:none;margin-top:6px;padding-top:4px;border-top:1px solid rgba(255,255,255,.2)}
+.rinci.buka{display:block}
+.ringkas{margin-top:16px;padding:12px 14px;border-radius:14px;background:rgba(0,0,0,.22);font-size:14.5px;color:#fff}
+.bawahKaca{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:14px}
+.bawahKaca a{color:#fff;font-size:14px}
+
+.pil{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 20px;border-radius:999px;font:600 14.5px var(--font);background:var(--black);color:#fff;border:0;cursor:pointer;white-space:nowrap;text-decoration:none}
 .pil.jingga{background:var(--orange);color:var(--black)}
+.pil.putih{background:#fff;color:var(--ink)}
 .pil.garis{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--ink);min-height:38px;padding:0 16px;font-size:14px}
-.pil.isi{min-height:38px;padding:0 16px;font-size:14px}
+.pil.kecil{min-height:38px;padding:0 16px;font-size:14px}
 .pil:hover .ik{transform:translateX(3px)}
-.mulai{margin-top:14px}
-.kaca .tautan{color:#fff;font-size:14px}
 
 /* isi */
 .isi{padding:28px}
-.kepalaBagian{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:14px}
-.kepalaBagian h2{font:600 24px var(--display)}
+.bagian+.bagian{margin-top:34px}
+.kepalaBagian{display:flex;align-items:baseline;justify-content:space-between;gap:6px 12px;flex-wrap:wrap;margin-bottom:14px}
+.kepalaBagian h2{font:600 22px var(--display)}
 .kepalaBagian p{color:var(--muted);font-size:14.5px}
-.daftar{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.bab{display:grid;grid-template-columns:40px 1fr;gap:4px 14px;padding:16px 18px;border-radius:22px;background:var(--card);border:1px solid var(--card-edge);box-shadow:0 1px 2px rgba(20,40,30,.05);transition:transform .2s,box-shadow .2s}
+.kartu{border-radius:22px;background:var(--card);border:1px solid var(--card-edge);box-shadow:0 1px 2px rgba(20,40,30,.05)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+
+/* belum selesai */
+.tunda{display:grid;grid-template-columns:44px 1fr auto;gap:4px 14px;align-items:center;padding:14px 18px}
+.ikonBulat{width:44px;height:44px;border-radius:14px;display:grid;place-items:center;background:var(--orange-soft);color:#9a3a0c}
+.ikonBulat.kuis{background:#dcefe4;color:var(--ok)}
+.tunda b{font:600 16px var(--display)}
+.tunda small{display:block;color:var(--muted);font-size:13.5px}
+.mini{height:6px;border-radius:9px;background:#dfe8dc;overflow:hidden;width:110px;display:inline-block;vertical-align:middle;margin-right:6px}
+.mini i{display:block;height:100%;background:var(--orange)}
+.tunda .aksi{display:flex;align-items:center;gap:14px}
+.tunda .aksi a{font-size:14px;color:var(--muted)}
+
+/* bab */
+.bab{display:grid;grid-template-columns:40px 1fr;gap:4px 14px;padding:16px 18px;text-decoration:none;font-weight:400;transition:transform .2s,box-shadow .2s}
 .bab:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(20,40,30,.08)}
 .bab.ini{box-shadow:0 0 0 2px var(--orange),0 10px 24px rgba(242,104,42,.14)}
 .no{width:36px;height:36px;border-radius:50%;background:#fff;display:grid;place-items:center;font:600 14px var(--display);border:1px solid var(--line)}
-.bab.ini .no{background:var(--orange);color:#fff;border:0}
+.bab.ini .no{background:var(--orange);color:var(--black);border:0}
 .bab h3{font:600 16.5px/1.3 var(--display)}
-.lencana{display:inline-block;font:600 12px var(--font);padding:2px 9px;border-radius:99px;background:var(--orange-soft);color:#9a3a0c;margin-top:4px}
-.ket{font-size:13.5px;color:var(--muted);display:flex;flex-wrap:wrap;gap:2px 12px;margin-top:4px}
-.bar{height:6px;border-radius:9px;background:#dfe8dc;overflow:hidden;width:80px;display:inline-block;vertical-align:middle;margin-right:6px}
-.bar i{display:block;height:100%;background:var(--ok)}
-.baik{color:var(--ok);font-weight:700}.cukup{color:var(--amber);font-weight:700}
-.aksi{grid-column:2;display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
-.kaki{display:flex;flex-wrap:wrap;gap:8px 20px;align-items:center;margin-top:22px;padding:16px 20px;border-radius:22px;background:rgba(255,255,255,.45);font-size:14.5px;color:var(--muted)}
-.kaki b{color:var(--ink)}
-.kaki .jarak{flex:1}
+.status{font-size:13px;font-weight:600}
+.s-belum{color:var(--muted)}.s-latih{color:var(--amber)}.s-kuasai{color:var(--ok)}
+.lencana{display:inline-block;font:600 12px var(--font);padding:2px 9px;border-radius:99px;background:var(--orange-soft);color:#8a330a;margin-left:6px}
+.tingkat3{grid-column:2;display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}
+.tk small{display:block;font-size:12.5px;color:var(--muted)}
+.batang{height:6px;border-radius:9px;background:#dfe8dc;overflow:hidden;margin-top:3px}
+.batang i{display:block;height:100%;background:var(--ok)}
+.kaki{display:flex;flex-wrap:wrap;gap:8px 20px;align-items:center;margin-top:28px;padding:16px 20px;border-radius:22px;background:rgba(255,255,255,.45);font-size:14.5px;color:var(--muted)}
+.kaki b{color:var(--ink)}.kaki .jarak{flex:1}
+
+/* halaman bab */
+.tkKartu{padding:18px;display:flex;flex-direction:column;gap:8px}
+.tkKartu h3{font:600 18px var(--display)}
+.tkKartu .besar{font:600 28px/1 var(--display);font-variant-numeric:tabular-nums}
+.tkKartu .besar span{font:500 14px var(--font);color:var(--muted)}
+.tkKartu p{font-size:13.5px;color:var(--muted)}
+.tkKartu .pil{margin-top:auto;align-self:flex-start}
+.kuisBab{display:grid;grid-template-columns:1fr auto;gap:10px 20px;align-items:center;padding:18px}
+.kuisBab b{font:600 18px var(--display)}
+.kuisBab .riwayatKuis{grid-column:1/-1;display:flex;gap:8px;flex-wrap:wrap;font-size:13px;color:var(--muted)}
+.kuisBab .riwayatKuis span{padding:3px 10px;border-radius:99px;background:#fff;border:1px solid var(--line)}
+.saran{padding:14px 18px;border-radius:18px;background:var(--orange-soft);color:#5c2406;font-size:14.5px;display:flex;gap:12px;align-items:flex-start}
+.saran b{color:#3f1904}
+
+/* tabel riwayat */
+.saring{display:flex;flex-wrap:wrap;gap:14px 24px;margin-bottom:12px}
+.saring .grup{margin-top:0}
+.saring .grup>span{color:var(--muted)}
+table{width:100%;border-collapse:collapse;font-size:14.5px}
+th{text-align:left;font:600 13px var(--font);color:var(--muted);padding:12px 16px;border-bottom:1px solid var(--line)}
+td{padding:12px 16px;border-bottom:1px solid var(--line);vertical-align:middle}
+tr:last-child td{border-bottom:0}
+td .pil{min-height:34px;font-size:13.5px}
+.hasil{display:inline-flex;align-items:center;gap:6px;font-weight:600;font-size:13.5px}
+.hasil i{width:8px;height:8px;border-radius:50%;display:block}
+.h-sendiri{color:var(--ok)}.h-sendiri i{background:var(--ok)}
+.h-petunjuk{color:var(--amber)}.h-petunjuk i{background:var(--amber)}
+.h-jawaban{color:var(--bad)}.h-jawaban i{background:var(--bad)}
+.h-belum{color:var(--muted)}.h-belum i{background:transparent;box-shadow:inset 0 0 0 1.5px var(--muted)}
+.kosongTabel{padding:24px;color:var(--muted);text-align:center}
+.keterangan{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:13px;color:var(--muted);margin-top:10px}
 
 .toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--black);color:#fff;padding:12px 16px;border-radius:16px;display:none;gap:16px;align-items:center;font-size:14.5px;max-width:92vw;z-index:9}
 .toast.tampil{display:flex}
 .toast button{background:none;border:0;color:#fff;text-decoration:underline;font:600 14px var(--font);cursor:pointer}
-.kosong .hanya-isi{display:none}
-body:not(.kosong) .hanya-kosong{display:none}
 
-@media(max-width:860px){.heroBody,.daftar{grid-template-columns:1fr}}
+@media(max-width:860px){.heroBody,.grid2,.grid3{grid-template-columns:1fr}}
 @media(max-width:600px){
   body{padding:0}.frame{border-radius:0}.alih{padding:10px 16px 0}
   .hero{padding:16px 16px 24px}.isi{padding:20px 16px}
-  .menu{display:none}
-  .judul h1{font-size:34px}
-  .kaca .pil,.mulai{width:100%}
-  .aksi{grid-column:1/-1}.aksi .pil{flex:1}
+  .menu{display:none}.judul h1{font-size:34px}
+  .bawahKaca .pil{width:100%}
+  .tunda{grid-template-columns:44px 1fr}.tunda .aksi{grid-column:1/-1;justify-content:space-between}
+  .tingkat3{grid-column:1/-1}
+  .kuisBab{grid-template-columns:1fr}
+  thead{display:none}
+  table,tbody,tr,td{display:block}
+  tr{padding:10px 0;border-bottom:1px solid var(--line)}
+  td{border:0;padding:3px 16px}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
@@ -98,95 +163,302 @@ body:not(.kosong) .hanya-kosong{display:none}
   <label><input type="radio" name="k" value="isi" checked> Sudah pernah berlatih</label>
   <label><input type="radio" name="k" value="kosong"> Pertama kali</label>
 </div>
+<div class="frame" id="app"></div>
+<div class="toast" id="toast" role="status"><span id="pesan"></span><button id="urung">Urungkan</button></div>
 
-<div class="frame">
-  <header class="hero">
-    <div class="nav">
-      <div class="logo"><i></i>Arif Waris</div>
-      <nav class="menu"><a href="#">Beranda</a><a href="#">Belajar</a><a href="#">Lab Hitung</a><a href="#" aria-current="page">Latihan</a><a href="#">Rujukan</a></nav>
-    </div>
+<script>
+/* ===== Satu sumber data dummy. Semua angka di layar diturunkan dari sini. =====
+   Pemetaan bab Belajar ↔ modul bank = ASUMSI. Isi soal rahasia: hanya kode + tingkat (+ bab, karena dipilih sendiri). */
+const BAB = [
+  {judul:'Pendahuluan dan hak-hak atas tirkah', bank:0, kuis:2},
+  {judul:'Daftar dan klasifikasi ahli waris', bank:0, kuis:1},
+  {judul:'Bagian pasti (furudh)', bank:6000, kuis:4},
+  {judul:'Ashabah', bank:328000, kuis:3},
+  {judul:'Hajb', bank:937000, kuis:3},
+  {judul:'Menghitung asal masalah', bank:136000, kuis:2},
+  {judul:"'Aul, radd, dan tashih", bank:355000, kuis:3},
+  {judul:'Kakek dan saudara', bank:109000, kuis:2},
+  {judul:'Munasakhat', bank:60000, kuis:2},
+  {judul:'Kasus-kasus bernama', bank:3000, kuis:2},
+  {judul:'Haml, mafqud, khuntsa, dan gharqa', bank:95000, kuis:2},
+];
+const BAB_TERAKHIR_DIPELAJARI = 3; // index → Ashabah
+const TINGKAT = ['Dasar','Menengah','Sulit'];
+// hasil: sendiri | petunjuk | jawaban | belum
+const RIWAYAT = [
+  {kode:'H-17', bab:6, tingkat:'Menengah', hasil:'belum', coba:1, kapan:'Kemarin, 21.40', isi:'2 dari 4 kolom terisi'},
+  {kode:'Soal 4821', bab:3, tingkat:'Menengah', hasil:'belum', coba:0, kapan:'Hari ini, 07.15', isi:'1 dari 4 kolom terisi'},
+  {kode:'Soal 7730', bab:3, tingkat:'Dasar', hasil:'sendiri', coba:1, kapan:'Hari ini, 07.02'},
+  {kode:'Soal 7712', bab:3, tingkat:'Dasar', hasil:'petunjuk', coba:3, kapan:'Hari ini, 06.55'},
+  {kode:'H-06', bab:3, tingkat:'Dasar', hasil:'sendiri', coba:2, kapan:'Kemarin, 21.10'},
+  {kode:'H-05', bab:6, tingkat:'Menengah', hasil:'jawaban', coba:4, kapan:'10 Des'},
+  {kode:'H-03', bab:5, tingkat:'Dasar', hasil:'sendiri', coba:1, kapan:'10 Des'},
+  {kode:'Soal 2210', bab:5, tingkat:'Dasar', hasil:'sendiri', coba:1, kapan:'9 Des'},
+  {kode:'Soal 2244', bab:5, tingkat:'Menengah', hasil:'petunjuk', coba:2, kapan:'9 Des'},
+  {kode:'H-01', bab:2, tingkat:'Dasar', hasil:'sendiri', coba:1, kapan:'8 Des'},
+  {kode:'H-02', bab:2, tingkat:'Dasar', hasil:'sendiri', coba:1, kapan:'8 Des'},
+  {kode:'Soal 1102', bab:2, tingkat:'Menengah', hasil:'sendiri', coba:2, kapan:'8 Des'},
+  {kode:'Soal 1150', bab:2, tingkat:'Sulit', hasil:'petunjuk', coba:3, kapan:'8 Des'},
+  {kode:'Soal 1189', bab:2, tingkat:'Menengah', hasil:'sendiri', coba:1, kapan:'7 Des'},
+];
+const KUIS = [ // percobaan kuis konsep per bab (nilai %)
+  {bab:0, nilai:[50,100]}, {bab:2, nilai:[50,75]}, {bab:3, nilai:[67]},
+];
+const KUIS_TERTUNDA = {bab:4, dijawab:2}; // sesi kuis Hajb setengah jalan
+const KURASI = {2:['H-01','H-02'],3:['H-06','H-07','H-08'],5:['H-03','H-04'],6:['H-05','H-16','H-17'],7:['H-14','H-15'],9:['H-12','H-13']};
+const TINGKAT_KURASI = {'H-01':'Dasar','H-02':'Dasar','H-03':'Dasar','H-04':'Menengah','H-05':'Menengah','H-06':'Dasar','H-07':'Menengah','H-08':'Sulit','H-12':'Sulit','H-13':'Sulit','H-14':'Sulit','H-15':'Sulit','H-16':'Menengah','H-17':'Menengah'};
+const LABEL_HASIL = {sendiri:'Benar sendiri', petunjuk:'Benar dengan petunjuk', jawaban:'Melihat jawaban', belum:'Belum selesai'};
+
+/* ===== Turunan ===== */
+let kosong = false;
+const riwayat = () => kosong ? [] : RIWAYAT;
+const kuis = () => kosong ? [] : KUIS;
+const benar = r => r.hasil==='sendiri' || r.hasil==='petunjuk';
+function statBab(i){
+  const rs = riwayat().filter(r=>r.bab===i);
+  const perTingkat = TINGKAT.map(t=>{const x=rs.filter(r=>r.tingkat===t&&r.hasil!=='belum');return {t,coba:x.length,benar:x.filter(benar).length,sendiri:x.filter(r=>r.hasil==='sendiri').length};});
+  const nilaiKuis = (kuis().find(k=>k.bab===i)||{nilai:[]}).nilai;
+  const terbaik = nilaiKuis.length ? Math.max(...nilaiKuis) : null;
+  const totalBenar = perTingkat.reduce((a,p)=>a+p.benar,0);
+  // ASUMSI aturan "Dikuasai": ≥3 benar sendiri di Menengah/Sulit dan kuis terbaik ≥70%.
+  const sendiriLanjut = perTingkat[1].sendiri + perTingkat[2].sendiri;
+  const lulusKuis = terbaik!=null && terbaik>=70;
+  const status = !rs.length && terbaik==null ? 'belum' : ((BAB[i].bank ? sendiriLanjut>=3 : true) && lulusKuis ? 'kuasai' : 'latih');
+  return {rs, perTingkat, nilaiKuis, terbaik, totalBenar, status};
+}
+const LABEL_STATUS = {belum:'Belum mulai', latih:'Sedang dilatih', kuasai:'Dikuasai'};
+const predikat = n => n>=90?'Sangat baik':n>=70?'Baik':n>=50?'Cukup':'Perlu diulang';
+const ribu = n => n>=1e6 ? (n/1e6).toLocaleString('id-ID',{maximumFractionDigits:2})+' juta' : (n/1000).toLocaleString('id-ID')+' ribu';
+const TOTAL_BANK = 1180000; // satu soal bisa masuk beberapa modul, jadi bukan jumlah per bab
+
+/* ===== Pilihan "Beri aku soal" ===== */
+const pilihan = {jenis:'hitung', tingkat:'auto', bab:'terakhir', babDipilih:new Set([BAB_TERAKHIR_DIPELAJARI]), utamakan:'campur', jumlah:'1', bantuan:'boleh', rinci:false};
+function kalimatPilihan(){
+  const jenis = pilihan.jenis==='hitung' ? 'soal hitung' : 'soal kuis';
+  const n = pilihan.jumlah==='1' ? 'satu' : pilihan.jumlah;
+  const tk = pilihan.tingkat==='auto' ? 'yang tingkatnya disesuaikan dengan hasilmu' : 'tingkat '+pilihan.tingkat;
+  let dari;
+  if (pilihan.bab==='terakhir') dari = kosong ? 'dari bab pertama' : `dari bab yang terakhir kamu pelajari (${BAB[BAB_TERAKHIR_DIPELAJARI].judul})`;
+  else if (pilihan.bab==='semua') dari = 'dari semua bab';
+  else { const xs=[...pilihan.babDipilih].map(i=>BAB[i].judul); dari = xs.length ? 'dari bab '+xs.join(', ') : '— pilih minimal satu bab'; }
+  const ut = {campur:'', baru:', utamakan yang belum pernah kamu lihat', salah:', utamakan jenis yang pernah salah'}[pilihan.utamakan];
+  const bt = pilihan.bantuan==='tanpa' ? (pilihan.jenis==='hitung'?', tanpa petunjuk':', mode ujian berwaktu') : '';
+  return `Kamu akan dapat ${n} ${jenis} ${tk} ${dari}${ut}${bt}.`;
+}
+const chip = (grp,val,label) => `<button class="chip" data-g="${grp}" data-v="${val}" aria-pressed="${pilihan[grp]===val}">${label}</button>`;
+
+/* ===== Halaman ===== */
+const ikonPanah = '<svg class="ik" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
+const ikonKiri = '<svg class="ik" viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>';
+const ikonTabel = '<svg class="ik" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M9 4v16"/></svg>';
+const ikonKuis = '<svg class="ik" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6v.6M12 17h.01"/></svg>';
+const nav = aktif => `<div class="nav"><div class="logo"><i></i>Arif Waris</div>
+  <nav class="menu"><a>Beranda</a><a>Belajar</a><a>Lab Hitung</a><a href="#/" aria-current="page">Latihan</a><a>Rujukan</a></nav></div>`;
+
+function halamanLatihan(){
+  const rs = riwayat();
+  const benarSemua = rs.filter(benar).length;
+  const stat = BAB.map((_,i)=>statBab(i));
+  const dikuasai = stat.filter(s=>s.status==='kuasai').length;
+  const tertunda = rs.filter(r=>r.hasil==='belum');
+  const babSalah = rs.filter(r=>r.hasil==='jawaban');
+  const rinci = pilihan.rinci;
+  return `
+  <header class="hero">${nav()}
     <div class="heroBody">
       <div class="judul">
         <h1>Latihan</h1>
-        <p>Kerjakan soal hitung dan kuis untuk tiap bab yang kamu pelajari.</p>
+        <p>Kerjakan soal hitung dan kuis untuk tiap bab yang kamu pelajari. Kemajuanmu tercatat per bab.</p>
+        ${kosong?'':`<div class="angka">
+          <div><b>${benarSemua}</b><span>soal benar</span></div>
+          <div><b>${dikuasai} dari ${BAB.length}</b><span>bab dikuasai</span></div>
+          <div><b>${babSalah.length}</b><span>soal perlu diulang</span></div>
+        </div>`}
       </div>
-      <div>
-        <!-- Lanjutkan: hanya bila ada soal setengah jalan. Isi soal rahasia: kode + tingkat saja. -->
-        <div class="kaca hanya-isi">
-          <small>Belum selesai</small>
-          <div class="baris"><b>Soal 4821 · Menengah</b><button class="pil putih" data-m="Membuka Soal 4821 di tempat terakhir kamu berhenti">Lanjutkan</button></div>
+      <div class="kaca">
+        <h2>Beri aku soal</h2>
+        <p>Pilih seperlunya. Yang tidak kamu ubah, kami pilihkan.</p>
+        <div class="grup"><span>Jenis</span><div class="chips">${chip('jenis','hitung','Soal hitung')}${chip('jenis','kuis','Kuis konsep')}</div></div>
+        <div class="grup"><span>Tingkat</span><div class="chips">${chip('tingkat','auto','Sesuai hasilku')}${TINGKAT.map(t=>chip('tingkat',t,t)).join('')}</div></div>
+        <div class="grup"><span>Bab</span><div class="chips">${chip('bab','terakhir','Bab terakhir dipelajari')}${chip('bab','pilih','Pilih bab')}${chip('bab','semua','Semua bab')}</div></div>
+        ${pilihan.bab==='pilih'?`<div class="grup"><div class="chips">${BAB.map((b,i)=>`<button class="chip" data-babpilih="${i}" aria-pressed="${pilihan.babDipilih.has(i)}">${i+1}. ${b.judul}</button>`).join('')}</div></div>`:''}
+        <div class="rinci ${rinci?'buka':''}">
+          <div class="grup"><span>Utamakan</span><div class="chips">${chip('utamakan','campur','Campur')}${chip('utamakan','baru','Belum pernah kulihat')}${chip('utamakan','salah','Yang pernah salah')}</div></div>
+          <div class="grup"><span>Jumlah</span><div class="chips">${chip('jumlah','1','1 soal')}${chip('jumlah','5','5 soal')}${chip('jumlah','10','10 soal')}</div></div>
+          <div class="grup"><span>${pilihan.jenis==='hitung'?'Bantuan':'Cara mengerjakan'}</span><div class="chips">${pilihan.jenis==='hitung'
+            ? chip('bantuan','boleh','Boleh minta petunjuk')+chip('bantuan','tanpa','Tanpa petunjuk')
+            : chip('bantuan','boleh','Latihan, langsung tahu benar')+chip('bantuan','tanpa','Ujian berwaktu')}</div></div>
         </div>
-        <div class="kaca">
-          <h2>Beri aku soal</h2>
-          <p class="hanya-isi">Dipilihkan dari bab yang terakhir kamu pelajari: <b>Ashabah</b>, tingkat Menengah.</p>
-          <p class="hanya-kosong">Mulai dari soal Dasar bab pertama. Nanti soal menyesuaikan bab yang kamu pelajari.</p>
-          <button class="pil jingga mulai" data-m="Membuka satu soal hitung pilihan sistem">Mulai
-            <svg class="ik" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+        <div class="ringkas" aria-live="polite">${kalimatPilihan()}</div>
+        <div class="bawahKaca">
+          <a data-aksi="rinci">${rinci?'Sembunyikan pilihan lain':'Pilihan lain: jumlah, bantuan, utamakan'}</a>
+          <button class="pil jingga" data-m="Mulai: ${kalimatPilihan()}">Mulai ${ikonPanah}</button>
         </div>
       </div>
     </div>
   </header>
-
   <main class="isi">
-    <div class="kepalaBagian">
-      <h2>Pilih bab sendiri</h2>
-      <p>Urutannya sama dengan Belajar.</p>
-    </div>
-    <div class="daftar" id="daftar"></div>
-
+    ${tertunda.length||(!kosong&&KUIS_TERTUNDA)?`<section class="bagian">
+      <div class="kepalaBagian"><h2>Belum kamu selesaikan</h2><p>Jawabanmu tersimpan; lanjutkan dari tempat terakhir.</p></div>
+      <div class="grid2">
+        ${tertunda.map(r=>`<div class="kartu tunda">
+          <div class="ikonBulat">${ikonTabel}</div>
+          <div><b>${r.kode} · ${r.tingkat}</b><small>Bab ${BAB[r.bab].judul} · ${r.isi}</small><small>Terakhir dibuka ${r.kapan.toLowerCase()}</small></div>
+          <div class="aksi"><a data-m="Soal ${r.kode} dihapus dari daftar ini">Tutup</a><button class="pil kecil" data-m="Membuka ${r.kode} di tempat terakhir">Lanjutkan</button></div>
+        </div>`).join('')}
+        ${kosong?'':`<div class="kartu tunda">
+          <div class="ikonBulat kuis">${ikonKuis}</div>
+          <div><b>Kuis bab ${BAB[KUIS_TERTUNDA.bab].judul}</b><small><span class="mini"><i style="width:${KUIS_TERTUNDA.dijawab/BAB[KUIS_TERTUNDA.bab].kuis*100}%"></i></span>${KUIS_TERTUNDA.dijawab} dari ${BAB[KUIS_TERTUNDA.bab].kuis} soal dijawab · mode latihan</small></div>
+          <div class="aksi"><a data-m="Sesi kuis dibuang">Tutup</a><button class="pil kecil" data-m="Melanjutkan kuis bab Hajb di soal ${KUIS_TERTUNDA.dijawab+1}">Lanjutkan</button></div>
+        </div>`}
+      </div>
+    </section>`:''}
+    <section class="bagian">
+      <div class="kepalaBagian"><h2>Pilih bab sendiri</h2><p>Urutannya sama dengan Belajar. Ketuk bab untuk melihat tingkat, kuis, dan riwayatnya.</p></div>
+      <div class="grid2">${BAB.map((b,i)=>kartuBab(b,i,stat[i])).join('')}</div>
+    </section>
     <div class="kaki">
-      <span><b>Soalnya tidak akan habis.</b> Ada 1,18 juta soal hitung; yang muncul selalu soal yang belum pernah kamu lihat.</span>
+      <span><b>Soalnya tidak akan habis.</b> ${ribu(TOTAL_BANK)} soal hitung; yang muncul selalu soal yang belum pernah kamu lihat.</span>
       <span class="jarak"></span>
-      <a href="#" class="hanya-isi" data-m="Membuka daftar soal yang pernah dikerjakan">Soal yang pernah kamu kerjakan (14)</a>
-      <a href="#" data-m="Membuka papan peringkat">Papan peringkat</a>
+      ${kosong?'':`<a href="#/riwayat">Semua riwayat (${rs.length})</a>`}
+      <a data-m="Membuka papan peringkat">Papan peringkat</a>
     </div>
-  </main>
-</div>
-
-<div class="toast" id="toast" role="status"><span id="pesan"></span><button id="urung">Urungkan</button></div>
-
-<script>
-// Satu sumber data dummy. Pemetaan bab Belajar ↔ modul bank = ASUMSI, perlu dicek.
-const BAB = [
-  {judul:'Pendahuluan dan hak-hak atas tirkah', hitung:0, kuis:2, nilai:100, benar:0},
-  {judul:'Daftar dan klasifikasi ahli waris', hitung:0, kuis:1, nilai:null, benar:0},
-  {judul:'Bagian pasti (furudh)', hitung:6000, kuis:4, nilai:75, benar:5},
-  {judul:'Ashabah', hitung:328000, kuis:3, nilai:null, benar:3, ini:true},
-  {judul:'Hajb', hitung:937000, kuis:3, nilai:null, benar:0},
-  {judul:'Menghitung asal masalah', hitung:136000, kuis:2, nilai:null, benar:6},
-  {judul:"'Aul, radd, dan tashih", hitung:355000, kuis:3, nilai:null, benar:0},
-  {judul:'Kakek dan saudara', hitung:109000, kuis:2, nilai:null, benar:0},
-  {judul:'Munasakhat', hitung:60000, kuis:2, nilai:null, benar:0},
-  {judul:'Kasus-kasus bernama', hitung:3000, kuis:2, nilai:null, benar:0},
-  {judul:'Haml, mafqud, khuntsa, dan gharqa', hitung:95000, kuis:2, nilai:null, benar:0},
-];
-const ribu = n => (n/1000).toLocaleString('id-ID')+' ribu';
-const predikat = n => n>=90?['Sangat baik','baik']:n>=70?['Baik','baik']:n>=50?['Cukup','cukup']:['Perlu diulang','cukup'];
-
-function gambar(){
-  const kosong = document.body.classList.contains('kosong');
-  document.getElementById('daftar').innerHTML = BAB.map((b,i)=>{
-    const ket = [];
-    if (b.hitung) ket.push(`${ribu(b.hitung)} soal hitung`);
-    ket.push(`kuis ${b.kuis} soal`);
-    if (!kosong && b.benar) ket.push(`<span class="bar"><i style="width:${Math.min(100,b.benar*12)}%"></i></span>${b.benar} soal benar`);
-    if (!kosong && b.nilai!=null){const [p,c]=predikat(b.nilai); ket.push(`kuis terbaik <span class="${c}">${b.nilai}% · ${p}</span>`);}
-    const ini = !kosong && b.ini;
-    return `<div class="bab${ini?' ini':''}">
-      <div class="no">${i+1}</div>
-      <div><h3>${b.judul}</h3>${ini?'<span class="lencana">Baru kamu pelajari</span>':''}
-        <div class="ket">${ket.map(k=>`<span>${k}</span>`).join('')}</div></div>
-      <div class="aksi">
-        ${b.hitung?`<button class="pil ${ini?'isi':'garis'}" data-m="Membuka satu soal hitung bab ${b.judul}">Soal hitung</button>`:''}
-        <button class="pil garis" data-m="Membuka kuis bab ${b.judul}">Kuis</button>
-      </div></div>`;
-  }).join('');
+  </main>`;
 }
 
-document.querySelectorAll('input[name=k]').forEach(r=>r.onchange=()=>{document.body.classList.toggle('kosong',r.value==='kosong');gambar();});
+function kartuBab(b,i,s){
+  const ini = !kosong && i===BAB_TERAKHIR_DIPELAJARI;
+  const sub = [];
+  sub.push(`<span class="status s-${s.status}">${LABEL_STATUS[s.status]}</span>`);
+  if (s.totalBenar) sub.push(`${s.totalBenar} soal benar`);
+  if (s.terbaik!=null) sub.push(`kuis terbaik ${s.terbaik}% (${predikat(s.terbaik)})`);
+  if (!b.bank) sub.push('hanya kuis konsep');
+  return `<a class="kartu bab${ini?' ini':''}" href="#/bab/${i}">
+    <div class="no">${i+1}</div>
+    <div><h3>${b.judul}${ini?'<span class="lencana">Baru kamu pelajari</span>':''}</h3>
+      <div style="font-size:13.5px;color:var(--muted);display:flex;flex-wrap:wrap;gap:2px 12px;margin-top:3px">${sub.map(x=>`<span>${x}</span>`).join('')}</div></div>
+    ${b.bank && s.rs.length ? `<div class="tingkat3">${s.perTingkat.map(p=>`<div class="tk"><small>${p.t} · ${p.coba?p.benar+' dari '+p.coba:'belum'}</small><div class="batang"><i style="width:${p.coba?p.benar/p.coba*100:0}%"></i></div></div>`).join('')}</div>`:''}
+  </a>`;
+}
+
+function halamanBab(i){
+  const b = BAB[i], s = statBab(i);
+  const kurasi = KURASI[i]||[];
+  const lemah = s.perTingkat.find(p=>p.coba && p.sendiri<p.coba);
+  const saran = !b.bank ? null
+    : !s.rs.length ? `Mulai dari <b>Dasar</b>. Setelah 3 soal benar sendiri, coba Menengah.`
+    : lemah ? `Di tingkat <b>${lemah.t}</b> kamu ${lemah.coba-lemah.benar?`belum benar di ${lemah.coba-lemah.benar} soal`:'masih butuh petunjuk'}. Coba satu lagi sebelum naik tingkat.`
+    : `Semua soal yang kamu coba di sini benar. Naikkan tingkat.`;
+  return `
+  <header class="hero">${nav()}
+    <div style="margin-top:22px"><a class="balik" href="#/">${ikonKiri} Semua bab</a></div>
+    <div class="heroBody" style="margin-top:0">
+      <div class="judul">
+        <p style="margin:0 0 6px">Bab ${i+1} dari ${BAB.length} · <span>${LABEL_STATUS[s.status]}</span></p>
+        <h1 style="font-size:40px">${b.judul}</h1>
+        <p><a style="color:#fff" data-m="Membuka materi bab ${b.judul} di Belajar">Baca lagi materinya</a></p>
+      </div>
+      <div class="angka" style="margin-top:6px">
+        <div><b>${s.totalBenar}</b><span>soal benar</span></div>
+        <div><b>${s.rs.filter(r=>r.hasil==='sendiri').length}</b><span>benar tanpa petunjuk</span></div>
+        <div><b>${s.terbaik==null?'Belum':s.terbaik+'%'}</b><span>kuis terbaik</span></div>
+        <div><b>${b.bank?ribu(b.bank):'–'}</b><span>soal tersedia</span></div>
+      </div>
+    </div>
+  </header>
+  <main class="isi">
+    ${saran?`<div class="saran">${ikonPanah}<span>${saran}</span></div>`:''}
+    ${b.bank?`<section class="bagian" style="margin-top:22px">
+      <div class="kepalaBagian"><h2>Soal hitung per tingkat</h2><p>Tiap tombol membuka satu soal baru dari bab ini.</p></div>
+      <div class="grid3">${s.perTingkat.map(p=>`<div class="kartu tkKartu">
+        <h3>${p.t}</h3>
+        <div class="besar">${p.coba?`${p.benar}<span> benar dari ${p.coba} dicoba</span>`:'<span>Belum dicoba</span>'}</div>
+        <div class="batang"><i style="width:${p.coba?p.benar/p.coba*100:0}%"></i></div>
+        <p>${p.coba?`${p.sendiri} tanpa petunjuk`:(p.t==='Dasar'?'Tempat mulai yang baik.':'Coba setelah Dasar lancar.')}</p>
+        <button class="pil ${p.t===(lemah||{}).t||(!s.rs.length&&p.t==='Dasar')?'':'garis'} kecil" data-m="Membuka satu soal ${p.t} bab ${b.judul}">Kerjakan ${p.t}</button>
+      </div>`).join('')}</div>
+    </section>`:''}
+    <section class="bagian">
+      <div class="kepalaBagian"><h2>Kuis konsep</h2><p>${b.kuis} soal pilihan ganda tentang aturan bab ini.</p></div>
+      <div class="kartu kuisBab">
+        <div><b>${s.terbaik==null?'Belum pernah dicoba':`Terbaik ${s.terbaik}% · ${predikat(s.terbaik)}`}</b>
+          <div style="font-size:13.5px;color:var(--muted)">${s.terbaik!=null&&s.terbaik<70?'Butuh 70% untuk Baik.':'Mode latihan langsung memberi tahu benar-salah; mode ujian berwaktu.'}</div></div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="pil kecil" data-m="Mulai kuis mode latihan">Mode latihan</button><button class="pil garis" data-m="Mulai kuis mode ujian">Mode ujian</button></div>
+        ${s.nilaiKuis.length?`<div class="riwayatKuis">Percobaan: ${s.nilaiKuis.map((n,k)=>`<span>Ke-${k+1}: ${n}%</span>`).join('')}</div>`:''}
+      </div>
+    </section>
+    ${kurasi.length?`<section class="bagian">
+      <div class="kepalaBagian"><h2>Soal pilihan</h2><p>Disusun tim, dengan pembahasan langkah demi langkah.</p></div>
+      <div class="kartu">${tabelSoal(kurasi.map(k=>{const r=s.rs.find(x=>x.kode===k);return r||{kode:k,bab:i,tingkat:TINGKAT_KURASI[k],hasil:null};}),false)}</div>
+    </section>`:''}
+    <section class="bagian">
+      <div class="kepalaBagian"><h2>Riwayat di bab ini</h2>${s.rs.length?`<p><a href="#/riwayat?bab=${i}">Saring di semua riwayat</a></p>`:''}</div>
+      <div class="kartu">${s.rs.length?tabelSoal(s.rs,true):`<div class="kosongTabel">Belum ada soal yang kamu kerjakan di bab ini.</div>`}</div>
+      ${s.rs.length?keterangan():''}
+    </section>
+  </main>`;
+}
+
+function tabelSoal(rs,denganWaktu){
+  return `<table><thead><tr><th>Soal</th><th>Tingkat</th><th>Hasil</th>${denganWaktu?'<th>Percobaan</th><th>Kapan</th>':''}<th></th></tr></thead><tbody>
+  ${rs.map(r=>`<tr><td><b>${r.kode}</b>${denganWaktu===2?`<div style="font-size:13px;color:var(--muted)">${BAB[r.bab].judul}</div>`:''}</td><td>${r.tingkat}</td>
+    <td>${r.hasil?`<span class="hasil h-${r.hasil}"><i></i>${LABEL_HASIL[r.hasil]}</span>`:'<span style="color:var(--muted)">Belum dikerjakan</span>'}</td>
+    ${denganWaktu?`<td>${r.hasil==='belum'?'–':r.coba+'×'}</td><td>${r.kapan}</td>`:''}
+    <td style="text-align:right">${aksiSoal(r)}</td></tr>`).join('')}
+  </tbody></table>`;
+}
+const aksiSoal = r => r.hasil==='belum' ? `<button class="pil kecil" data-m="Membuka ${r.kode} di tempat terakhir">Lanjutkan</button>`
+  : !r.hasil ? `<button class="pil kecil" data-m="Membuka ${r.kode}">Kerjakan</button>`
+  : r.hasil==='sendiri' ? `<a data-m="Membuka pembahasan ${r.kode}">Lihat pembahasan</a>`
+  : `<button class="pil garis" data-m="Membuka ${r.kode} dengan tabel kosong">Kerjakan ulang</button>`;
+const keterangan = () => `<div class="keterangan">${Object.entries(LABEL_HASIL).map(([k,v])=>`<span class="hasil h-${k}"><i></i>${v}</span>`).join('')}</div>`;
+
+const saring = {bab:'semua', tingkat:'semua', hasil:'semua'};
+function halamanRiwayat(){
+  const rs = riwayat().filter(r=>(saring.bab==='semua'||r.bab==+saring.bab)&&(saring.tingkat==='semua'||r.tingkat===saring.tingkat)&&(saring.hasil==='semua'||r.hasil===saring.hasil));
+  const c = (g,v,l)=>`<button class="chip" data-s="${g}" data-v="${v}" aria-pressed="${saring[g]==v}">${l}</button>`;
+  const babAda = [...new Set(riwayat().map(r=>r.bab))].sort((a,b)=>a-b);
+  return `
+  <header class="hero">${nav()}
+    <div style="margin-top:22px"><a class="balik" href="#/">${ikonKiri} Latihan</a></div>
+    <div class="judul"><h1 style="font-size:40px">Riwayat latihan</h1>
+      <p>Semua soal hitung yang pernah kamu buka. Kuis konsep tercatat di halaman tiap bab.</p></div>
+  </header>
+  <main class="isi">
+    <div class="saring terang">
+      <div class="grup"><span>Bab</span><div class="chips">${c('bab','semua','Semua')}${babAda.map(i=>c('bab',String(i),BAB[i].judul)).join('')}</div></div>
+      <div class="grup"><span>Tingkat</span><div class="chips">${c('tingkat','semua','Semua')}${TINGKAT.map(t=>c('tingkat',t,t)).join('')}</div></div>
+      <div class="grup"><span>Hasil</span><div class="chips">${c('hasil','semua','Semua')}${Object.entries(LABEL_HASIL).map(([k,v])=>c('hasil',k,v)).join('')}</div></div>
+    </div>
+    <p style="color:var(--muted);font-size:14px;margin-bottom:10px">${rs.length} soal</p>
+    <div class="kartu">${rs.length?tabelSoal(rs,2):`<div class="kosongTabel">${riwayat().length?'Tidak ada soal yang cocok. <a data-reset>Hapus saringan</a>':'Belum ada riwayat. Mulai dari <a href="#/">Beri aku soal</a>.'}</div>`}</div>
+    ${rs.length?keterangan():''}
+  </main>`;
+}
+
+/* ===== Router & interaksi ===== */
+let rute = '/';
+function pergi(h){ rute = h; gambar(); scrollTo(0,0); }
+function gambar(){
+  const h = rute;
+  const app = document.getElementById('app');
+  const m = h.match(/^\/bab\/(\d+)/);
+  const q = h.match(/bab=(\d+)/);
+  if (h.startsWith('/riwayat') && q) saring.bab = q[1];
+  app.innerHTML = m ? halamanBab(+m[1]) : h.startsWith('/riwayat') ? halamanRiwayat() : halamanLatihan();
+}
+document.querySelectorAll('input[name=k]').forEach(r=>r.onchange=()=>{kosong=r.value==='kosong';gambar();});
 const toast=document.getElementById('toast');let jeda;
-document.addEventListener('click',e=>{const t=e.target.closest('[data-m]');if(!t)return;e.preventDefault();
-  document.getElementById('pesan').textContent='Mockup: '+t.dataset.m;toast.classList.add('tampil');clearTimeout(jeda);jeda=setTimeout(()=>toast.classList.remove('tampil'),3500);});
+document.addEventListener('click',e=>{
+  const g=e.target.closest('[data-g]'); if(g){pilihan[g.dataset.g]=g.dataset.v;gambar();return;}
+  const bp=e.target.closest('[data-babpilih]'); if(bp){const i=+bp.dataset.babpilih;pilihan.babDipilih.has(i)?pilihan.babDipilih.delete(i):pilihan.babDipilih.add(i);gambar();return;}
+  const s=e.target.closest('[data-s]'); if(s){saring[s.dataset.s]=s.dataset.v;gambar();return;}
+  if(e.target.closest('[data-reset]')){saring.bab=saring.tingkat=saring.hasil='semua';gambar();return;}
+  if(e.target.closest('[data-aksi=rinci]')){pilihan.rinci=!pilihan.rinci;gambar();return;}
+  const a=e.target.closest('a[href^="#/"]'); if(a){e.preventDefault();pergi(a.getAttribute('href').slice(1));return;}
+  const t=e.target.closest('[data-m]');if(!t)return;e.preventDefault();
+  document.getElementById('pesan').textContent='Mockup: '+t.dataset.m;toast.classList.add('tampil');clearTimeout(jeda);jeda=setTimeout(()=>toast.classList.remove('tampil'),4000);
+});
 document.getElementById('urung').onclick=()=>toast.classList.remove('tampil');
 gambar();
 </script>
