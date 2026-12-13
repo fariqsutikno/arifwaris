@@ -105,9 +105,10 @@ Syarat (angka dari mockup, dijadikan konstanta bernama di satu tempat):
 | Mahir | 3 soal Menengah `mandiri` **dan** kuis bab ≥ 70% | ≥ 70% |
 | Dikuasai | 2 soal Sulit `mandiri` **dan** kuis bab ≥ 90% | ≥ 90% |
 
-- **PERLU KEPUTUSAN (P1).** Modul 8, 9–15 tidak punya kuis (tabel 2.1), jadi Mahir dan Dikuasai **tidak mungkin dicapai**.
-  Usulan: bila bab belum punya kuis, syarat kuis dilewati dan layar tidak menampilkan baris syaratnya. Modul 8, 12, 15
-  tidak punya soal hitung **dan** kuis: tampil "Belum ada latihan" tanpa meter, tidak bisa dibuka "Beri aku soal".
+- **Diputuskan (P1, 2026-12-13):** kuis untuk bab yang belum punya akan ditambah pemilik belakangan; sampai itu, bab
+  tanpa kuis dianggap **belum punya kuis**: syarat kuis dilewati dan baris syaratnya tidak ditampilkan. Begitu kuis bab
+  itu ada, syaratnya otomatis berlaku (dibaca dari ketersediaan kuis, bukan daftar bab yang ditulis tangan). Bab tanpa soal
+  hitung **dan** kuis: tampil "Belum ada latihan" tanpa meter, tidak bisa dibuka "Beri aku soal".
 - **Kuis bab** = sesi kuis dengan tepat satu bab terkunci (dari halaman bab, atau dialog dengan satu bab terpilih).
   Nilai terbaik per bab = persen tertinggi dari sesi kuis bab. Kuis campuran beberapa bab tidak dihitung.
 - Tingkat soal hitung berikutnya ("Soal berikutnya" dan pilihan Otomatis) = `aksiDisarankan` mockup: tingkat syarat
@@ -198,9 +199,8 @@ yang punya soal hitung (3). Bila modul itu tidak punya latihan, ambil modul berl
 ### 4.2 Isi soal tetap rahasia
 Aturan pemilik (isi soal rahasia sebelum dikerjakan): kartu dan daftar **tidak** menampilkan susunan ahli waris, topik,
 atau judul kasus sebelum soal selesai [Fakta, `judulSoal.ts`]. Mockup menampilkan **nama bab** di kartu Lanjutkan dan
-kolom Bab Riwayat untuk soal yang belum selesai. **PERLU KEPUTUSAN (P2)**: usulan, nama bab tampil hanya bila pengguna
-sendiri yang memilih bab itu (halaman bab, "Yang sedang kupelajari", "Pilih sendiri" satu bab); soal dari "Semua bab"
-atau "Yang perlu dilatih" menulis "Acak" sampai selesai.
+kolom Bab Riwayat untuk soal yang belum selesai. **Diputuskan (P2, 2026-12-13):** nama bab **selalu** tampil, termasuk soal
+acak; yang rahasia hanya isi soal (susunan ahli waris, topik, judul kasus).
 
 ---
 
@@ -372,21 +372,28 @@ Komponen baru `layar/profil/HalamanProfil.tsx`, urutan dan isi persis mockup `ha
 ### 9.3 Edit profil
 Dialog persis mockup `gambarEdit()`: Foto profil (Foto akun Google / Inisial nama, pratinjau langsung), Nama lengkap
 (+ "Tampil besar di profilmu dan di sertifikat."), Julukan (+ keterangan papan peringkat), Nama pengguna (awalan
-`arifwaris.id/@`, galat pola, **galat baru "Nama pengguna ini sudah dipakai."**), Peran (Pelajar atau santri, Mahasiswa,
+`<DOMAIN_PUBLIK>/@`, galat pola, **galat baru "Nama pengguna ini sudah dipakai."**), Peran (Pelajar atau santri, Mahasiswa,
 Dosen atau pengajar, Praktisi hukum, Karyawan, Lainnya), Kampus/pesantren/tempat kerja (+ pratinjau "Peran di ..."), Bio
 (maks 160, penghitung), Kelas (bila ada), **Siapa yang bisa melihat profilmu** (Hanya kamu / Siapa pun yang punya
 tautannya). Batal · Simpan.
 
-- Isian lama di `ModalProfil` (ikut papan, push, zona waktu, unduh data, hapus akun, tautan dibagikan) **tidak hilang**:
-  pindah ke halaman/dialog **Pengaturan akun** dari menu akun (navbar). **PERLU KEPUTUSAN (P4)**: letak tepatnya, karena
-  mockup tidak menggambarnya.
+- Foto: satu pilihan untuk profil **dan** papan peringkat (catatan "Dipakai di profil dan papan peringkat."); centang lama
+  "Tampilkan foto profil Google" di papan dihapus.
+- **Diputuskan (P4, 2026-12-13): Pengaturan akun** persis mockup `gambarPengaturan()`. Avatar navbar membuka menu akun
+  (Profil · Pengaturan akun · Papan peringkat · Keluar, menggantikan menu `TombolAkun`). Dialog berisi isian lama
+  `ModalProfil`, dikelompokkan: tautan "Edit profil" di atas; **Papan peringkat** (Tampilkan julukanku di papan peringkat +
+  keterangan, mencatat persetujuan seperti sekarang); **Notifikasi** (dua centang push, hanya bila perangkat mendukung);
+  **Zona waktu** (WIB/WITA/WIT + zona perangkat bila lain, keterangan pukul 00.00/02.00); **Tautan yang sedang dibagikan**
+  (`DaftarTautanDibagikan`, Buka · Hentikan; kosong: "Belum ada kasus yang kamu bagikan."); **Data dan privasi** (Unduh
+  dataku · Kebijakan privasi · Hapus akun). Hapus akun: dialog konfirmasi, ketik `hapus akunku`; tombol tidak dinonaktifkan,
+  salah ketik memunculkan "Ketik persis: hapus akunku". Batal · Simpan.
 - Login pertama: nama lengkap = nama Google, nama pengguna = usulan dari email/nama yang belum dipakai, julukan = nama depan
   (perilaku sekarang [Fakta, `ModalProfil.tsx:1-3`]), profil **pribadi**.
 
 ### 9.4 Bagikan profil
 Dialog persis `gambarBagikan()`: bila pribadi → "Profilmu masih pribadi, jadi tautannya belum bisa dibuka orang lain." +
 **Jadikan publik**; bila publik → kartu pratinjau (foto, nama, peran, peta 15 bab berwarna, XP, bab Mahir ke atas, soal
-hitung selesai, `Arif Waris · arifwaris.id/@nama`) + kolom tautan + **Salin tautan** (Web Share API di HP bila ada).
+hitung selesai, `Arif Waris · <DOMAIN_PUBLIK>/@nama`) + kolom tautan + **Salin tautan** (Web Share API di HP bila ada).
 
 ### 9.5 Yang terlihat pengunjung
 Identitas, Pencapaian, Penguasaan, Rekor waktu, Hasil per tingkat, Hari berlatih. **Tidak** terlihat: Minggu ini, Di
@@ -466,14 +473,14 @@ tidak tersedia" (sama untuk keduanya, supaya nama pengguna tidak bisa ditebak ke
 
 | Kode | Pertanyaan | Usulan | Menghalangi |
 |---|---|---|---|
-| P1 | Bab tanpa kuis (8–15) tidak bisa Mahir/Dikuasai | Lewati syarat kuis untuk bab tanpa kuis; bab tanpa latihan tampil "Belum ada latihan" | T0 |
-| P2 | Nama bab di kartu Lanjutkan/Riwayat untuk soal acak yang belum selesai bocorkan isi? | Tampil hanya bila bab dipilih sendiri, selain itu "Acak" | T1 |
+| P1 | Bab tanpa kuis (8–15) tidak bisa Mahir/Dikuasai | **Diputuskan:** anggap belum punya kuis, syarat kuis dilewati; kuis menyusul dari pemilik | T0 |
+| P2 | Nama bab di kartu Lanjutkan/Riwayat untuk soal acak yang belum selesai bocorkan isi? | **Diputuskan:** nama bab selalu tampil; isi soal tetap rahasia | T1 |
 | P3 | Katalog lencana dan tingkat bab mockup menggantikan D11/D15/D19/D21 rencana lama? | Ya untuk latihan mandiri | T5 |
-| P4 | Letak Pengaturan akun (ikut papan, push, zona waktu, unduh/hapus) | Menu akun di navbar → dialog Pengaturan akun | T4 |
+| P4 | Letak Pengaturan akun (ikut papan, push, zona waktu, unduh/hapus) | **Diputuskan:** menu akun di navbar → dialog Pengaturan akun, persis mockup (9.3) | T4 |
 | P5 | Kuis mesin memberi XP? | Tidak (tetap seperti sekarang) | T3 |
-| P6 | Pemetaan 15 bab ke 5 kelompok radar (9.1) | Seperti tertulis | T4 |
-| P7 | Kebijakan privasi: profil publik memuat nama lengkap, peran, institusi, bio, dan kemajuan belajar | Pembaruan kebijakan + persetujuan saat pertama kali **Jadikan publik**; wajib sebelum T5 rilis | T5 |
-| P8 | Domain tautan: `arifwaris.id/@nama` sudah jadi domain produksi? | Pakai domain produksi yang aktif; teks mengikuti | T5 |
+| P6 | Pemetaan 15 bab ke 5 kelompok radar (9.1) | **Diputuskan:** seperti tertulis | T4 |
+| P7 | Kebijakan privasi: profil publik memuat nama lengkap, peran, institusi, bio, dan kemajuan belajar | **Diputuskan:** perbarui kebijakan + persetujuan saat pertama kali **Jadikan publik**; wajib sebelum T5 rilis | T5 |
+| P8 | Domain tautan belum aktif | **Diputuskan:** satu pintu. `DOMAIN_PUBLIK` dibaca sekali dari env build (`VITE_DOMAIN_PUBLIK`) di modul konfigurasi web, diteruskan ke tautan profil, Bagikan, Salin, awalan Edit profil, OG, dan kartu WA; tidak ada domain tertulis di tempat lain (uji: grep domain di `apps/web/src` hanya kena modul itu). Ganti domain = ganti satu nilai | T5 |
 
 ---
 
