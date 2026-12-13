@@ -353,3 +353,67 @@ Keputusan pemilik yang masih terbuka: daftar dan syarat lencana, apakah radar mi
 - Syarat angka tiap tingkat (3 soal, kuis 70/90%), nilai XP, rata-rata dari 5 soal, pilihan batas waktu 5/10/15 menit: masih asumsi.
 - Kalender 12 minggu, titik 7 hari ala Duolingo, dan "Di sekitarmu minggu ini" (papan peringkat): pola dari produk lain, belum dicek risetnya. Papan peringkat terutama perlu dicek karena bisa menurunkan motivasi pelajar di posisi bawah.
 - Radar di putaran sebelumnya dipilih tanpa riset; putaran ini menunjukkan itu keliru untuk 11–15 bab.
+
+## 13. Putaran 8 (2026-12-13): profil dirombak
+
+### Audit masalah (dari tangkapan layar pemilik)
+
+| # | Masalah | Akibat |
+|---|---|---|
+| 1 | Kepala profil tiga kolom (foto, identitas, tombol) dengan bio dan baris pemilik terpisah di bawah | Mata melompat kiri-kanan-bawah; di HP tombol pindah ke baris sendiri dan terasa "rusak" |
+| 2 | Madzhab tampil di profil | Itu preferensi pribadi, bukan pencapaian; pengunjung tidak butuh |
+| 3 | Minggu ini: angka tanpa satuan ("59", "7"), pembanding "naik 44" tanpa satuan | Pembaca tidak tahu 59 itu soal, XP, atau persen |
+| 4 | Minggu ini: baris di tiap kolom tidak sejajar, ada ruang kosong | Terlihat offset |
+| 5 | Hari berlatih: 7 bulatan 24px berhuruf | Di HP jadi elemen paling besar di kartu, padahal informasi pelengkap |
+| 6 | Lencana: ikon bulat + teks nama + tingkat dalam satu baris | Nama panjang ("Penakluk 'Aul Perunggu") membuat baris patah dan tidak rata |
+| 7 | "Lihat semua lencana" | Terbaca "lencanaku", padahal isinya termasuk yang belum didapat |
+| 8 | Radar dibuang di putaran 7 | Pemilik ingin tetap ada gambaran kemampuan sekilas, bukan hanya daftar ubin |
+| 9 | Rekor waktu: satu baris per bab × 3 tingkat | Dengan 15 bab tabel jadi sangat panjang |
+| 10 | Urutan bagian belum punya alasan | Pemilik meminta dicek secara psikologis dan pedagogis |
+
+### JTBD
+
+- **Pemilik**: "Saat membuka profilku, aku ingin tahu sekilas apakah minggu ini aku maju dan bagian mana yang masih lemah, supaya tahu harus latihan apa berikutnya."
+- **Pengunjung (dosen, teman, calon rekan)**: "Saat menerima tautan profil seseorang, aku ingin tahu siapa dia dan seberapa jauh kemampuannya dalam faraidh, supaya bisa menilai atau mengajaknya belajar."
+
+### HMW
+
+1. Bagaimana kepala profil bisa terbaca dalam satu arah (atas ke bawah) di HP dan desktop, seperti media sosial yang sudah dikenal?
+2. Bagaimana setiap angka langsung menjawab "angka apa ini" tanpa perlu membaca keterangan?
+3. Bagaimana menampilkan kemampuan secara sekilas (radar) tanpa jadi tak terbaca ketika bab bertambah sampai 15?
+4. Bagaimana lencana terlihat seperti benda yang layak dikumpulkan, tetap rapi berapa pun panjang namanya, dan tetap bisa dijelaskan di HP yang tidak punya hover?
+5. Bagaimana rekor waktu 15 bab × 3 tingkat tetap pendek?
+6. Bagaimana tautan ke daftar lencana jujur bahwa isinya termasuk yang belum didapat?
+
+### Riset tambahan putaran ini
+
+| Pertanyaan | Temuan | Sumber |
+|---|---|---|
+| Tooltip untuk info lencana? | Tooltip hanya untuk info tambahan, bukan satu-satunya jalan; di layar sentuh tidak ada hover. Info penting harus bisa dibuka dengan ketuk. | [NN/g: Tooltip guidelines](https://www.nngroup.com/articles/tooltip-guidelines/) |
+| Isi rincian lencana | Lencana digital yang baik membawa **kriteria** (syarat), **bukti** (apa yang sudah dilakukan), dan penerbit. | [Open Badges 3.0 (1EdTech)](https://www.imsglobal.org/spec/ob/v3p0/) |
+| Kemajuan menuju lencana | Pola "X dari Y" dan bilah kemajuan untuk pencapaian yang belum selesai. | [Steam: achievement progress](https://partner.steamgames.com/doc/features/achievements) |
+| Bahaya lencana | Hadiah yang terlalu banyak dan terlalu mudah bisa menggeser motivasi dari belajar ke mengumpulkan (overjustification). Lencana berbasis kinerja nyata dan jumlahnya sedikit lebih aman. | [Deci, Koestner, Ryan 1999](https://doi.org/10.1037/0033-2909.125.6.627), [Hamari 2017](https://doi.org/10.1016/j.chb.2015.03.036) |
+| Radar | Tetap terbaca sampai ~6–8 sumbu; di atas ~10 berdesakan (riset putaran 7). | Lihat bagian 12 |
+| Kepala, KPI, label langsung, load more | Lihat tabel riset bagian 12 | |
+
+### Keputusan
+
+| Bagian | Keputusan | Dasar |
+|---|---|---|
+| Kepala profil | Foto besar di kiri (atas di HP), lalu **satu kolom**: nama, peran di institusi, meta (@nama · bergabung · kelas), bio, lalu baris aksi (Bagikan profil, Edit profil, Lihat sebagai pengunjung, status). Panel angka di bawah garis tipis, tanpa kotak. | HMW 1. Pola LinkedIn/GitHub: semua teks identitas di satu kolom, aksi setelah bio. |
+| Madzhab | Dihapus dari profil dan dari Edit profil. | Permintaan pemilik: preferensi pribadi. Pilihan madzhab tetap di kalkulator. |
+| Satuan di angka | Satuan menempel pada angka: "291 XP", "2/11 bab", "27 soal hitung", "32 hari". Minggu ini: "7 soal", "67 %", "59 XP", "6 dari 7 hari". Pembanding juga bersatuan: "↑ 3 soal", "↑ 42 poin", "↑ 44 XP"; arahkan kursor untuk melihat angka minggu lalu. | HMW 2. Pola kartu KPI: satuan dan periode disebut. Persen dibandingkan dalam "poin" supaya tidak tertukar dengan persen perubahan. |
+| Minggu ini sejajar | Tiap kolom tiga baris tetap: label, angka, pembanding. Di HP berubah jadi daftar: label dan pembanding di kiri, angka besar rata kanan. | Masalah 4 dan 5. |
+| Hari berlatih | Tujuh kotak kecil 14px tanpa huruf (nama hari di title); hari ini diberi cincin. | Masalah 5: pelengkap, bukan pusat perhatian. |
+| Penguasaan: dua mode | **Per kelompok** (bawaan): radar 6 sumbu + daftar kelompok dengan bab di dalamnya. **Per bab**: ubin per bab (putaran 7). Pilihan lewat sakelar kecil. | HMW 3. Radar tetap ada (permintaan pemilik) tapi sumbunya kelompok, jadi tetap 6 walau bab jadi 15. Mode per bab untuk yang ingin rinci. |
+| Lencana bergambar | Segi enam berbingkai logam (perunggu/perak/emas), isi berwarna khas per jenis, ikon putih, pita dengan angka romawi tingkat. Belum didapat = abu-abu. Di profil hanya gambar (tanpa teks), maks 8; nama + tingkat muncul saat diarahkan/difokus; **ketuk membuka rincian**. | HMW 4. Gambar tanpa teks tidak bisa patah. Tooltip hanya tambahan (NN/g); rincian lewat modal supaya jalan di HP. |
+| Rincian lencana | Kriteria tiap tingkat, "Yang sudah kamu lakukan", tangga 3 tingkat, bilah "6 / 20 menuju Emas", tanggal didapat. | Kriteria + bukti (Open Badges), "X dari Y" (Steam). |
+| Kaki lencana | Bilah kecil + "**7** dari 10 lencana didapat" + tautan "Lihat semua, termasuk yang belum didapat" (pengunjung: "Lihat daftar lencana"). Modal berjudul "Semua lencana". | HMW 6 dan masalah 7. |
+| Rekor waktu | Satu tingkat sekali tampil (sakelar Dasar/Menengah/Sulit), 3 bab dulu, lalu "Tampilkan n bab lagi". | HMW 5. 15 bab × 3 tingkat jadi paling banyak 3 baris saat pertama dibuka. |
+| Urutan bagian | Kepala (siapa) → Minggu ini (pemilik: bagaimana kabarku sekarang) → Penguasaan (apa yang dikuasai) → Lencana (apa yang diraih) → Rekor (seberapa cepat dan rapi) → Hasil soal hitung + Hari berlatih (seberapa rajin, rincian) → Di sekitarmu (pemilik) paling akhir. | Dari ringkas ke rinci (*overview first, details on demand*). Umpan balik diri sendiri lebih dulu dari perbandingan sosial: perbandingan dengan orang lain di akhir supaya tidak jadi bingkai pertama (lihat catatan papan peringkat di bagian 12). |
+
+### ASUMSI yang perlu dikonfirmasi pemilik
+
+- **Pengelompokan bab untuk radar**: Dasar-dasar (Tirkah, Ahli waris) · Furudh dan ashabah · Hajb · Hisab (Asal masalah, 'Aul dan radd) · Kasus khusus (Kakek, Kasus bernama, Haml dkk.) · Munasakhat. Nilai kelompok = rata-rata tingkat bab di dalamnya, dibulatkan ke bawah.
+- Jumlah awal rekor waktu (3 bab) dan lencana di profil (8): dipilih supaya pendek di HP, belum diuji.
+- Warna isi tiap lencana dan nama lencana: usulan, bebas diganti.
