@@ -18,14 +18,15 @@ export { angkaLatin } from '@waris/latihan';
 export const panah = (): string => (bahasaArab() ? '←' : '→');
 export const panahMundur = (): string => (bahasaArab() ? '→' : '←');
 
-/** Mode rahasia pra-peluncuran: env VITE_SAMARKAN_MEREK=1 → nama "Arif Waris"/"ArifLab"/"ARIF" diganti nama netral. */
+/** Nama produk = LabWaris (keputusan pemilik 2026-12-14, saran-web W-01); diksi lama masih memuat "Arif Waris"/"ArifLab"/"ARIF".
+ *  Mode rahasia pra-peluncuran: env VITE_SAMARKAN_MEREK=1 → nama netral. */
 export const merekDisamarkan = import.meta.env.VITE_SAMARKAN_MEREK === '1';
-export const NAMA_APLIKASI = merekDisamarkan ? 'Kalkulator Waris' : 'Arif Waris';
-export const NAMA_LAB = merekDisamarkan ? 'Lab Hitung' : 'ArifLab';
+export const NAMA_APLIKASI = merekDisamarkan ? 'Kalkulator Waris' : 'LabWaris';
+export const NAMA_LAB = 'Lab Hitung';
 
 /** Penyaring semua teks tampil; case-sensitive supaya nama orang ("Arif Husnul Khuluq") tidak ikut terganti. */
 export const samarkanMerek = (teks: string): string =>
-  merekDisamarkan ? teks.replace(/Arif Waris/g, NAMA_APLIKASI).replace(/ArifLab/g, NAMA_LAB).replace(/\bARIF\b/g, NAMA_APLIKASI) : teks;
+  teks.replace(/Arif Waris/g, NAMA_APLIKASI).replace(/ArifLab/g, NAMA_LAB).replace(/\bARIF\b/g, NAMA_APLIKASI);
 
 export function t(kunci: string, sisipan: Record<string, string | number | bigint> = {}): string {
   const diksi = cariDiksi(kunci);

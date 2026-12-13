@@ -96,7 +96,7 @@ describe('temuan review akhir', () => {
 
   it('menu Hitung selalu membuka awal Hitung, bukan langsung ke skenario', () => {
     isiKasus();
-    fireEvent.click(screen.getAllByRole('link', { name: 'ArifLab' })[0]!);
+    fireEvent.click(screen.getAllByRole('link', { name: 'Lab Hitung' })[0]!);
     expect(screen.getByRole('button', { name: /mulai dari nol/i })).toBeTruthy();
     expect(screen.getByRole('button', { name: /Lanjutkan/ })).toBeTruthy();
   });

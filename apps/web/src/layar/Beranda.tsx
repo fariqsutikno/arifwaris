@@ -19,7 +19,8 @@ import { pisahKataAkhir, sorotUbin, useCahayaIkutKursor } from '../ui/sorotan';
 import type { Sesi } from '@waris/data';
 import { ContohHidup } from './beranda/ContohHidup';
 import { KartuStreak, SapaHP } from './beranda/SapaHP';
-import { angka, merekDisamarkan, panah, t } from '../terjemah';
+import { angka, panah, t } from '../terjemah';
+import { VERSI_APLIKASI } from '../versi';
 
 const JUMLAH_TANYA = 3;
 // Situs pribadi masih PLACEHOLDER (tebakan), ganti dengan akun asli; nama tanpa situs tampil sebagai teks biasa.
@@ -138,9 +139,6 @@ export function Beranda({ kasusTerakhir, saatKeHitung, saatCoba, saatKerjakanSoa
 
       <footer className="tentang-tim" aria-labelledby="judul-tentang">
         <h2 id="judul-tentang" className="label-langkah">{t('beranda.tentang_arif')}</h2>
-        {!merekDisamarkan && <p>
-          <b>{t('beranda.arif')}</b> {t('beranda.singkatan_dari')} <b>{t('beranda.aplikasi_representasi_ilmu_faraidh')}</b>{t('hitung.tempat_ilmu_waris_islam_dipelajari_lewat')} <b>{t('hitung.ariflab')}</b>{t('hitung.ruang_untuk_mencoba_simulasi_hitung_waris')}
-        </p>}
         <p>
           {t('hitung.aplikasi_ini_berawal_dari_tugas_akhir')} <Nama {...KAMPUS} />.
           {' '}{t('hitung.kami_ingin_ilmu_faraidh_terasa_dekat')}
@@ -153,6 +151,7 @@ export function Beranda({ kasusTerakhir, saatKeHitung, saatCoba, saatKerjakanSoa
             <span key={orang.nama}>{i > 0 && t('umum.dan')}<Nama {...orang} /></span>
           ))}.
         </p>
+        <p className="versi-aplikasi">v{VERSI_APLIKASI}</p>
       </footer>
     </main>
   );

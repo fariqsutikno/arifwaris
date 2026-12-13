@@ -40,7 +40,7 @@ function simpanDari(respons, request, cache) {
 
 self.addEventListener('push', kejadian => {
   const data = kejadian.data ? kejadian.data.json() : {};
-  kejadian.waitUntil(self.registration.showNotification(data.judul ?? 'Arif Waris', {
+  kejadian.waitUntil(self.registration.showNotification(data.judul ?? 'LabWaris', {
     body: data.isi ?? '', icon: './ikon-192.png', badge: './ikon-192.png', data: { tautan: data.tautan ?? './' },
   }));
 });

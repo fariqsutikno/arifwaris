@@ -1,6 +1,6 @@
 {
-  "name": "Kalkulator Waris",
-  "short_name": "Kalkulator Waris",
+  "name": "LabWaris",
+  "short_name": "LabWaris",
   "description": "Kalkulator waris (faraidh) dan tempat belajarnya.",
   "lang": "id",
   "start_url": "./",

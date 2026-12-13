@@ -1949,3 +1949,4 @@ table.faraidh{font-size:15.5px}
 @media (max-width:480px){.tabel-sisa-hak{font-size:13px}.tabel-sisa-hak th,.tabel-sisa-hak td{padding:8px 3px;white-space:normal}}
 
 @media (max-width:480px){.piutang-ahli-waris .kolom-bagian{display:none}}
+.versi-aplikasi { font-size: .8rem; opacity: .7; font-variant-numeric: tabular-nums; }
