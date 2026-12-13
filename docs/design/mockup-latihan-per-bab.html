@@ -204,45 +204,17 @@ table.t td:last-child,table.t th:last-child{text-align:right;padding-right:0}
 .kakiKerja{display:flex;justify-content:flex-end;gap:10px;margin-top:16px;flex-wrap:wrap}
 
 /* profil */
-.identitas{display:flex;gap:18px;align-items:center;margin-top:26px;flex-wrap:wrap}
-.identitas h1{font:600 38px/1.05 var(--display)}
-.identitas p{color:#d5e2dc;margin-top:4px}
-.aksiProfil{display:flex;gap:10px 18px;align-items:center;flex-wrap:wrap;margin-top:20px}
-.aksiProfil a,.aksiProfil label{color:#fff;font-size:14.5px}
 .aksiProfil label{display:flex;gap:8px;align-items:center;font-weight:600;cursor:pointer}
-.statistik{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
-.stat{padding:18px 20px;display:flex;flex-direction:column;gap:6px}
-.stat h3{font:500 14.5px var(--font);color:var(--muted)}
-.stat b{font:600 34px/1 var(--display);font-variant-numeric:tabular-nums}
-.stat b span{font:500 16px var(--font);color:var(--muted)}
 .banding{font-size:14px;font-variant-numeric:tabular-nums}
 .naik{color:var(--ok);font-weight:600}.turun{color:var(--bad);font-weight:600}
-.stat details{font-size:14px}
-.stat details ul{margin:8px 0 0;padding-left:18px;color:var(--muted)}
-.ringkasBab{padding:18px 20px;margin-bottom:14px}
 .tumpuk{display:flex;height:14px;border-radius:9px;overflow:hidden;gap:2px}
 .tumpuk i{display:block;height:100%}
 .legenda{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:10px;font-size:14px}
 .legenda span{display:inline-flex;align-items:center;gap:6px}
 .legenda i{width:10px;height:10px;border-radius:3px;display:block}
-.penguasaan{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:14px}
-.radar{padding:14px;display:flex;align-items:center}
-.radar svg{display:block;width:100%;max-width:520px;margin:0 auto}
-.radar svg text{font:600 16px var(--font);fill:var(--ink)}
-.kuatLemah{display:flex;flex-direction:column;gap:14px}
 .kl>a{justify-self:end}
-.perTingkat{display:grid;grid-template-columns:repeat(3,1fr)}
-.perTingkat{grid-template-rows:1fr auto}
-.perTingkat>div{padding:18px 20px}
-.perTingkat>div+div{border-left:1px solid var(--line)}
-.perTingkat>p{grid-column:1/-1;border-top:1px solid var(--line);padding:10px 20px;font-size:13px;color:var(--muted);display:flex;gap:6px 14px;flex-wrap:wrap}
-.perTingkat>p span,.perTingkat li{display:inline-flex;align-items:center;gap:6px}
-.perTingkat em{width:9px;height:9px;border-radius:50%;display:block;flex:none}
-.perTingkat b{display:block;font:600 34px/1.1 var(--display);font-variant-numeric:tabular-nums;margin:4px 0 10px}
 .porsi{display:flex;height:8px;border-radius:9px;overflow:hidden;gap:2px;background:var(--rest)}
 .porsi i{display:block}
-.perTingkat ul{list-style:none;margin:10px 0 0;padding:0;font-size:14px;font-weight:600;display:flex;gap:4px 12px;flex-wrap:wrap;font-variant-numeric:tabular-nums}
-.perTingkat h3{font:600 15px var(--display)}
 .rekor td b{font:600 16px var(--display)}
 .rekor td small{display:block;color:var(--muted);font-size:12.5px}
 .kalender{padding:18px 20px}
@@ -306,31 +278,52 @@ dialog form{display:flex;flex-direction:column;max-height:calc(100dvh - 24px)}
 .toast.tampil{display:flex}
 .toast button{background:none;border:0;color:#fff;text-decoration:underline;font:600 14px var(--font);cursor:pointer;min-height:32px}
 
+/* halaman bab: fakta kepala */
+.faktaBab{display:flex;flex-wrap:wrap;gap:10px 28px;margin:16px 0 0}
+.faktaBab dt{font-size:13px;color:#cfe0d8}
+.faktaBab dd{margin:2px 0 0;font:600 16px var(--font);display:flex;align-items:center;gap:8px}
+.bentuk{display:inline-flex;gap:3px}
+.bentuk i{width:10px;height:10px;border-radius:50%;display:block}
+.bentuk .h-sendiri{background:#7fdcae}.bentuk .h-petunjuk{background:#f0c070}.bentuk .h-jawaban{background:#ff9a85}
 /* halaman bab: catatan */
 .catatanBab{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:14px}
 .catatanBab.satu{grid-template-columns:minmax(0,1fr)}
 table.catat td:first-child{font-weight:600}
 table.catat td b{font:600 16px var(--display)}
 table.catat small{color:var(--muted);font-size:13px}
-/* profil: kepala */
+/* profil: kepala (pola LinkedIn/GitHub: foto, nama, peran di institusi, meta; lalu bio; lalu angka) */
+.kepalaProfil{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:18px;align-items:center;margin-top:26px}
+.identitas h1{font:600 36px/1.05 var(--display)}
+.judulPeran{font-size:16.5px;color:#fff;margin-top:6px}
+.meta{display:flex;flex-wrap:wrap;gap:2px 18px;margin-top:6px;font-size:14px;color:#cfe0d8}
+.aksiProfil{display:flex;gap:14px;align-items:center;align-self:start}
+.aksiProfil a{display:inline-flex;gap:6px;align-items:center;color:#fff;font-size:14.5px}
+.bio{margin-top:16px;max-width:62ch;color:#e6eeea}
+.angkaProfil{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin:22px 0 0;border-radius:18px;background:rgba(255,255,255,.08);box-shadow:inset 0 0 0 1px rgba(255,255,255,.14)}
+.angkaProfil>div{padding:14px 18px}
+.angkaProfil>div+div{border-left:1px solid rgba(255,255,255,.14)}
+.angkaProfil dd{margin:0;font:600 28px/1.1 var(--display);font-variant-numeric:tabular-nums}
+.angkaProfil dd small{font:500 15px var(--font);color:#cfe0d8}
+.angkaProfil dt{font-size:13.5px;color:#cfe0d8;display:flex;align-items:center;gap:2px;margin-top:2px}
+.barisPemilik{display:flex;flex-wrap:wrap;gap:6px 18px;align-items:center;margin-top:16px;font-size:14px}
+.barisPemilik a{color:#fff}
 .avatar.foto{background:#c9d3cf;color:#7d8a85;overflow:hidden;place-items:end center}
-.bio{margin-top:14px;max-width:62ch;color:#e6eeea;display:flex;flex-direction:column;gap:6px}
-.bio .kelas{display:inline-flex;gap:8px;align-items:center;font-size:14px;color:#d5e2dc}
-.angkaProfil{display:grid;grid-template-columns:repeat(4,max-content);gap:10px 36px;margin:22px 0 0}
-.angkaProfil dt{font-size:13.5px;color:#cfe0d8;display:flex;align-items:center;gap:4px}
-.angkaProfil dd{margin:2px 0 0;font:600 28px/1.1 var(--display);font-variant-numeric:tabular-nums}
-.angkaProfil small{font:500 15px var(--font);color:#cfe0d8}
 .info{background:none;border:0;color:#cfe0d8;padding:0;width:24px;height:24px;display:grid;place-items:center;cursor:pointer;border-radius:50%}
 .info:hover{color:#fff}
-.aksiProfil a{display:inline-flex;gap:6px;align-items:center}
 .status{display:inline-flex;gap:5px;align-items:center;font-size:13.5px;color:#cfe0d8}
 .pop{border:0;border-radius:18px;padding:18px 20px;width:min(360px,calc(100vw - 32px));box-shadow:0 20px 60px rgba(0,0,0,.3);background:var(--frame);color:var(--ink)}
 .pop::backdrop{background:rgba(10,25,25,.35)}
 .pop ul{list-style:none;margin:10px 0 14px;padding:0}
 .pop li{display:flex;justify-content:space-between;gap:16px;padding:8px 0;border-top:1px solid var(--line);font-size:14.5px}
 .pop li b{font-variant-numeric:tabular-nums}
-/* profil: minggu ini */
-.angkaBaris{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+/* profil: minggu ini (satu kartu, kolom sama lebar, baris label/angka/pembanding rata) */
+.mingguIni{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+.mi{padding:16px 20px;display:grid;grid-template-rows:auto auto 1fr;gap:4px;align-content:start}
+.mi+.mi{border-left:1px solid var(--line)}
+.miLabel{font-size:14px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mi>b{font:600 30px/1.1 var(--display);font-variant-numeric:tabular-nums}
+.mi>b small{font:500 15px var(--font);color:var(--muted)}
+.miBawah{min-height:24px;display:flex;align-items:center}
 .beda{display:inline-flex;align-items:center;gap:2px;font:600 14px var(--font);font-variant-numeric:tabular-nums}
 .beda.naik{color:var(--ok)}.beda.turun{color:var(--bad)}.beda.sama{color:var(--muted);font-weight:500}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
@@ -341,27 +334,59 @@ table.catat small{color:var(--muted);font-size:13px}
 .pekan .on i{background:var(--ok)}
 .pekan .kini{color:var(--ink);font-weight:700}
 .pekan .kini i{box-shadow:0 0 0 2px var(--frame),0 0 0 4px var(--ink)}
-/* profil: kuat dan perlu dilatih */
-.klKepala{display:flex;justify-content:space-between;align-items:baseline;padding:16px 20px 4px}
-.kuatLemah .klKepala h3{font:600 19px var(--display);padding:0}
-.klKepala .jml{font-size:13.5px;color:var(--muted)}
-.kl{grid-template-columns:minmax(0,1fr) auto 44px;padding:10px 20px}
-.kl .namaBab{font:400 15px var(--font)}
-.kl>b{font:600 14px var(--font)}
 .lagi{background:none;border:0;padding:6px 20px 14px;font:600 14px var(--font);text-decoration:underline;text-underline-offset:3px;cursor:pointer;color:var(--ink);min-height:44px}
+/* profil: peta bab */
+.petaBab{padding:18px 20px}
+.legenda{margin-bottom:16px}
+.ubinBab{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:8px}
+.ub{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 8px;padding:12px 14px;border-radius:14px;background:var(--frame);text-decoration:none;color:var(--ink);font-weight:400;height:100%}
+a.ub:hover{background:var(--rest)}
+.ubNo{font:600 13px var(--font);color:var(--muted);align-self:baseline}
+.ubNama{font:600 15px var(--font);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ubTk{grid-column:1/-1;display:flex;align-items:center;gap:8px;font-size:13px;white-space:nowrap}
+.ubTk .meter{width:56px}
+/* profil: rekor pribadi */
+.rekorPribadi{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+.rekorPribadi>div{display:flex;gap:12px;align-items:flex-start;padding:16px 20px}
+.rekorPribadi>div+div{border-left:1px solid var(--line)}
+.rpIkon{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;background:var(--orange-soft);color:var(--orange-ink);flex:none}
+.rekorPribadi b{display:block;font:600 22px/1.1 var(--display);font-variant-numeric:tabular-nums}
+.rekorPribadi span:not(.rpIkon){font-size:13.5px;color:var(--muted)}
+/* profil: hasil soal hitung */
+.perTingkat{padding:6px 20px}
+.ptBaris{padding:14px 0}
+.ptBaris+.ptBaris{border-top:1px solid var(--line)}
+.ptAtas{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:8px}
+.ptAtas>b{font:600 17px var(--display)}
+.ptAtas span{color:var(--muted);font-size:14px}.ptAtas span b{font:600 20px var(--display);color:var(--ink)}
+.ptBaris p{display:flex;flex-wrap:wrap;gap:4px 16px;margin-top:8px;font-size:13.5px;color:var(--muted)}
+.ptBaris p span{display:inline-flex;align-items:center;gap:6px}.ptBaris p b{color:var(--ink)}
+.ptBaris em{width:9px;height:9px;border-radius:50%;display:block}
 /* profil: rekor */
 table.rekor td:first-child{font-weight:500}
 table.rekor td:last-child,table.rekor th:last-child{text-align:left}
 table.rekor td b{display:block;font:600 16px var(--display)}
 table.rekor td small{display:block;font-size:12.5px;color:var(--muted)}
-/* lencana */
-/* satu baris yang digeser di layar sempit: tidak pernah ada lencana yatim di baris kedua */
-.lencana{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(160px,1fr);gap:12px;overflow-x:auto;padding-bottom:4px}
-.lnc{padding:16px;display:flex;flex-direction:column;gap:4px}
-.lncIkon{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;background:var(--orange-soft);color:var(--orange-ink);margin-bottom:6px}
-.lncIkon .ik{width:22px;height:22px}
-.lnc.belum .lncIkon{background:var(--rest);color:var(--muted)}
-.lnc.belum b{color:var(--muted)}
+/* lencana: tingkat dibedakan warna cincin ikon */
+.barisLencana{list-style:none;margin:0;padding:14px 16px;display:flex;flex-wrap:wrap;gap:10px 22px}
+.daftarLnc{list-style:none;margin:0 0 4px;padding:0}
+.lnc{display:flex;gap:12px;align-items:flex-start}
+.daftarLnc .lnc{padding:12px 0}.daftarLnc .lnc+.lnc{border-top:1px solid var(--line)}
+.lnc.ringkas{align-items:center}
+.lncTeks{flex:1;min-width:0}
+.lncTeks b{font:600 15px var(--font)}
+.lncTeks .sub{display:block;font-size:13.5px}
+.lncTeks small.sub{font-size:12.5px;margin-top:4px}
+.tier{display:inline-block;margin-left:8px;font:600 12px var(--font);padding:1px 8px;border-radius:99px;background:var(--rest)}
+.lncIkon{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;flex:none;background:#fff;color:var(--muted);box-shadow:inset 0 0 0 3px var(--rest)}
+.lncIkon .ik{width:20px;height:20px}
+.t1 .lncIkon{color:#7a4a1e;box-shadow:inset 0 0 0 3px #c98b52;background:#f7e6d6}.t1 .tier{background:#f7e6d6;color:#7a4a1e}
+.t2 .lncIkon{color:#4a5560;box-shadow:inset 0 0 0 3px #a9b4bd;background:#eef1f3}.t2 .tier{background:#e6eaed;color:#4a5560}
+.t3 .lncIkon{color:#7a5a00;box-shadow:inset 0 0 0 3px #d9ad2b;background:#fbf0cc}.t3 .tier{background:#fbf0cc;color:#7a5a00}
+.t0 .lncTeks b{color:var(--muted)}
+.grupLnc{font:600 16px var(--display);margin:18px 0 4px;display:flex;gap:8px;align-items:baseline}
+.grupLnc span{font:500 13.5px var(--font);color:var(--muted)}
+.lagi{background:none;border:0;padding:6px 0 10px;font:600 14px var(--font);text-decoration:underline;text-underline-offset:3px;cursor:pointer;color:var(--ink);min-height:44px}
 .ambang.kecil{height:6px;margin-top:8px}
 /* dialog profil */
 .fotoPilih{display:flex;gap:16px;align-items:center;flex-wrap:wrap}
@@ -377,18 +402,21 @@ label.tanya{display:block}
 .kartuBagi{margin-top:14px;border-radius:20px;padding:18px;color:#fff;background:linear-gradient(135deg,#0a2326 0%,#0f3a38 55%,#0b2a2b 100%)}
 .kbAtas{display:flex;gap:12px;align-items:center}
 .kbAtas b{display:block;font:600 18px var(--display)}.kbAtas span{font-size:13.5px;color:#cfe0d8}
-.kbIsi{display:grid;grid-template-columns:150px 1fr;gap:14px;align-items:center;margin-top:10px}
-.kbRadar{background:rgba(255,255,255,.92);border-radius:14px;padding:4px}
-.kbRadar svg{display:block;width:100%}.kbRadar text{display:none}
+.kbIsi{display:grid;grid-template-columns:140px 1fr;gap:16px;align-items:center;margin-top:14px}
+.kbPeta{display:grid;grid-template-columns:repeat(5,1fr);gap:4px;padding:8px;border-radius:12px;background:rgba(255,255,255,.1)}
+.kbPeta i{aspect-ratio:1;border-radius:4px;display:block}
 .kbIsi dl{margin:0;display:flex;flex-direction:column;gap:8px}
 .kbIsi dt{font-size:12.5px;color:#cfe0d8}.kbIsi dd{margin:0;font:600 20px var(--display)}
 .kbKaki{display:block;margin-top:12px;font-size:12.5px;color:#cfe0d8}
 
 @media(max-width:900px){
+  .mingguIni{grid-template-columns:1fr 1fr}
+  .mi:nth-child(3){border-left:0}.mi:nth-child(n+3){border-top:1px solid var(--line)}
+  .angkaProfil{grid-template-columns:1fr 1fr}
+  .angkaProfil>div:nth-child(3){border-left:0}.angkaProfil>div:nth-child(n+3){border-top:1px solid rgba(255,255,255,.14)}
+  .rekorPribadi{grid-template-columns:1fr}.rekorPribadi>div+div{border-left:0;border-top:1px solid var(--line)}
   .catatanBab{grid-template-columns:1fr}
-  .angkaProfil{grid-template-columns:repeat(2,max-content)}
-  .statistik{grid-template-columns:1fr 1fr}
-  .penguasaan,.dua{grid-template-columns:1fr}
+  .dua{grid-template-columns:1fr}
   .arti{grid-template-columns:1fr 1fr}
   .heroGrid{grid-template-columns:1fr}
   .lanjut{grid-template-columns:1fr}
@@ -419,18 +447,19 @@ label.tanya{display:block}
   .syarat li{grid-template-columns:1fr}
   .syarat li .pil{justify-self:start}
   .jenis{grid-template-columns:1fr}
-  .statistik{gap:10px}.stat{padding:14px 16px}.stat b{font-size:28px}
-  .perTingkat b{font-size:26px}.perTingkat>div{padding:14px 12px}
-  .kl .meter{display:none}
-  .radar svg text{font-size:19px!important}
   .barKerja{grid-template-columns:1fr auto}
   .barKerja .tengah{grid-column:1;grid-row:2;justify-content:flex-start}
   .barKerja .kanan{grid-column:2;grid-row:1/3}
   .stopwatch{font-size:26px}
-  .identitas h1{font-size:30px}
-  .angkaProfil{grid-template-columns:1fr 1fr;gap:12px 20px}.angkaProfil dd{font-size:24px}
-  .kbIsi{grid-template-columns:110px 1fr}
   table.rekor{font-size:13.5px}
+  .kepalaProfil{grid-template-columns:auto minmax(0,1fr)}
+  .aksiProfil{grid-column:1/-1}
+  .identitas h1{font-size:28px}
+  .avatar.besar{width:64px;height:64px}
+  .mi{padding:14px 16px}.mi>b{font-size:26px}
+  .miLabel{white-space:normal;min-height:2.7em;line-height:1.35}
+  .ubinBab{grid-template-columns:1fr 1fr}
+  .kbIsi{grid-template-columns:110px 1fr}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
@@ -468,8 +497,11 @@ const TINGKAT = ['Dasar','Menengah','Sulit'];
 const KOLOM = ['Bagian','Asal masalah','Saham','Nominal'];
 const MENIT_PER_SOAL_KUIS = 1;
 const PENGGUNA = {nama:'Nur Aisyah', handle:'nur.aisyah', sejak:'Agustus 2026', foto:'google',
-  bio:'Santri tingkat dua. Belajar faraidh supaya bisa membantu keluarga membagi waris dengan benar.',
+  peran:'Mahasiswa', institusi:'Prodi Hukum Keluarga Islam, Sekolah Tinggi Dirasat Islamiyah', madzhab:"Syafi'i",
+  bio:'Belajar faraidh supaya bisa membantu keluarga membagi waris dengan benar.',
   kelas:'Kelas Faraidh Dasar, angkatan 3', tampilkanKelas:true};
+const PERAN = ['Pelajar atau santri','Mahasiswa','Dosen atau pengajar','Praktisi hukum','Karyawan','Lainnya'];
+const MADZHAB = ["Syafi'i","Hanbali","Hanafi","Maliki"];
 // Fitur yang belum siap: tampil hanya bila saklar mockup "Fitur menyusul" dinyalakan.
 const FITUR = {lencana:false, kelas:false};
 const inisial = nama => nama.split(/\s+/).filter(Boolean).slice(0,2).map(k=>k[0].toUpperCase()).join('');
@@ -574,6 +606,10 @@ const I={
   bendera:'<svg class="ik" viewBox="0 0 24 24"><path d="M6 21V4M6 4h11l-2 4 2 4H6"/></svg>',
   kalender:'<svg class="ik" viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/></svg>',
   target:'<svg class="ik" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3.5"/></svg>',
+  kilat:'<svg class="ik" viewBox="0 0 24 24"><path d="M13 3 5 14h6l-1 7 8-11h-6l1-7Z"/></svg>',
+  buku:'<svg class="ik" viewBox="0 0 24 24"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2V5ZM4 19a2 2 0 0 1 2-2h13"/></svg>',
+  kompas:'<svg class="ik" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5 5-2Z"/></svg>',
+  timbang:'<svg class="ik" viewBox="0 0 24 24"><path d="M12 4v16M7 20h10M5 8h14M5 8l-3 6a3 3 0 0 0 6 0L5 8ZM19 8l-3 6a3 3 0 0 0 6 0l-3-6Z"/></svg>',
   gembok:'<svg class="ik" viewBox="0 0 24 24" style="width:14px;height:14px"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>',
 };
 const nav = () => `<div class="nav"><div class="logo"><i></i>Arif Waris</div>
@@ -655,14 +691,11 @@ function halamanBab(i){
       <p class="atas">Bab ${i+1} dari ${BAB.length}</p>
       <h1>${b.judul}</h1>
       <div class="statusHero">${meter(lv)}<b>${LEVEL[lv]}</b></div>
+      ${faktaBab(i)}
       <div class="aksiHero"><button class="pil jingga besar" data-aksi="dialog" data-bab="${i}">Beri aku soal</button><a data-m="Membuka materi bab ${b.pendek} di Belajar">Baca materinya</a></div>
     </div>${kotakNomor()}</div>
   </header>
   <main class="isi">
-    ${riw.length?`<section class="bagian">
-      <div class="kepala"><h2>Catatanmu di bab ini</h2></div>
-      <div class="catatanBab ${b.hitung?'':'satu'}">${b.hitung?catatanHitung(i):''}${catatanKuis(i)}</div>
-    </section>`:''}
     <section class="bagian">
       <div class="kepala"><h2>${lv<4?`Menuju ${LEVEL[lv+1]}`:'Tingkat penguasaan'}</h2></div>
       <div class="kartu menuju">
@@ -671,12 +704,29 @@ function halamanBab(i){
         ${lv<4?daftarSyarat(i,lv+1):''}
       </div>
     </section>
+    ${riw.length?`<section class="bagian">
+      <div class="kepala"><h2>Catatanmu di bab ini</h2></div>
+      <div class="catatanBab ${b.hitung?'':'satu'}">${b.hitung?catatanHitung(i):''}${catatanKuis(i)}</div>
+    </section>`:''}
     <section class="bagian">
       <div class="kepala"><h2>Riwayat di bab ini</h2>${riw.length>5?`<a href="#/riwayat?bab=${i}">Lihat semua (${riw.length})</a>`:''}</div>
       <div class="kartu">${riw.length?tabelRiwayat(riw.slice(0,5),true):'<p class="kosong">Belum ada yang kamu kerjakan di bab ini.</p>'}</div>
     </section>
   </main>`;
 }
+// Tiga fakta kepala bab, sengaja bukan angka yang ada di "Catatanmu": apa berikutnya, bagaimana hasilmu akhir-akhir ini, kapan terakhir.
+const SOAL_TERAKHIR_DILIHAT = 5;
+function faktaBab(i){
+  const h=hariTerakhir(i); if (h==null) return '';
+  const akhir=hitungan().filter(r=>r.bab===i&&r.hasil!=='belum').sort((a,c)=>a.hari-c.hari).slice(0,SOAL_TERAKHIR_DILIHAT).reverse();
+  const nSendiri=akhir.filter(r=>r.hasil==='sendiri').length;
+  return `<dl class="faktaBab">
+    ${BAB[i].hitung?`<div><dt>Soal berikutnya</dt><dd>${tingkatOtomatis(i)}</dd></div>`:''}
+    ${akhir.length?`<div><dt>${akhir.length} soal terakhir</dt><dd><span class="bentuk" aria-hidden="true">${akhir.map(r=>`<i class="h-${r.hasil}"></i>`).join('')}</span>${nSendiri} tanpa petunjuk</dd></div>`:''}
+    <div><dt>Terakhir latihan</dt><dd>${kapan(h)}</dd></div></dl>`;
+}
+// Titik dipakai bila target kecil (bisa dihitung sekilas); di atas itu garis + angka, supaya 20 soal tetap muat.
+const TITIK_MAKS = 5;
 function daftarSyarat(i,k){
   return `<div class="syarat"><h3>Yang perlu kamu lakukan</h3><ul>${syaratNaik(i,k).map(s=>{
     const ok=lulus(s), sisa=s.target-s.nilai;
@@ -686,7 +736,9 @@ function daftarSyarat(i,k){
       teks=`Kuis bab minimal ${s.target}%`; ket=s.nilai?`Nilai terbaikmu ${s.nilai}%`:'Belum pernah dikerjakan';
       tombol=`<button class="pil kecil garis" data-aksi="dialog" data-bab="${i}" data-jenis="kuis">Kerjakan kuis</button>`;
     } else {
-      visual=`<div class="titik" role="img" aria-label="${s.nilai} dari ${s.target}">${Array.from({length:s.target},(_,n)=>`<i class="${n<s.nilai?'on':''}">${n<s.nilai?I.cek:''}</i>`).join('')}</div>`;
+      visual = s.target<=TITIK_MAKS
+        ? `<div class="titik" role="img" aria-label="${s.nilai} dari ${s.target}">${Array.from({length:s.target},(_,n)=>`<i class="${n<s.nilai?'on':''}">${n<s.nilai?I.cek:''}</i>`).join('')}</div>`
+        : `<div><div class="ambang" role="img" aria-label="${s.nilai} dari ${s.target}"><i style="width:${Math.min(100,s.nilai/s.target*100)}%;background:var(--ok)"></i></div><small>${s.nilai} / ${s.target} soal</small></div>`;
       teks = s.jenis==='soal' ? `${sisa} soal ${s.aksi} lagi` : s.jenis==='apaSaja' ? 'Selesaikan 1 soal' : 'Kerjakan kuis bab sekali';
       ket = s.jenis==='soal' ? 'Benar tanpa petunjuk' : '';
       tombol = s.aksi==='kuis' ? `<button class="pil kecil garis" data-aksi="dialog" data-bab="${i}" data-jenis="kuis">Kerjakan kuis</button>` : `<button class="pil kecil garis" data-kerjakan="${3100+i}|${s.aksi}|0">Kerjakan</button>`;
@@ -701,9 +753,9 @@ function catatanHitung(i){
     <h3>Soal hitung</h3>
     <table class="t catat"><thead><tr><th>Tingkat</th><th>Tanpa petunjuk</th><th>Rekor</th><th>Rata-rata</th></tr></thead><tbody>
     ${TINGKAT.map(tk=>{const s=sendiriDi(i,tk).length,c=dicobaDi(i,tk).length,w=waktuDi(i,tk);return `<tr>
-      <td>${tk}</td><td>${c?`<b>${s}</b> dari ${c}`:'<span class="sub">Belum dicoba</span>'}</td>
+      <td>${tk}</td><td>${c?`<b>${s}</b> <span class="sub">dari ${c} soal</span>`:'<span class="sub">Belum dicoba</span>'}</td>
       <td>${w?`<b>${mmss(w.rekor)}</b>`:'<span class="sub">–</span>'}</td>
-      <td>${w?`${mmss(w.rata)}<small> dari ${w.dari} soal</small>`:'<span class="sub">–</span>'}</td></tr>`;}).join('')}
+      <td>${w?`${mmss(w.rata)} <span class="sub">dari ${w.dari} soal</span>`:'<span class="sub">–</span>'}</td></tr>`;}).join('')}
     </tbody></table>
   </div>`;
 }
@@ -799,37 +851,45 @@ function halamanProfil(){
   const pemilik=!lihatPengunjung;
   const jumlahLv=[0,1,2,3,4].map(k=>lv.filter(x=>x===k).length);
   const kelas=FITUR.kelas&&PENGGUNA.tampilkanKelas;
+  const judulPeran=[PENGGUNA.peran,PENGGUNA.institusi].filter(Boolean).join(' di ');
   return `
   <header class="hero">${nav()}
-    <div class="identitas"><span class="avatar besar ${PENGGUNA.foto==='google'?'foto':''}">${isiAvatar()}</span>
-      <div><h1>${PENGGUNA.nama}</h1><p>@${PENGGUNA.handle} · belajar faraidh sejak ${PENGGUNA.sejak}</p></div></div>
-    ${PENGGUNA.bio||kelas?`<div class="bio">${PENGGUNA.bio?`<p>${PENGGUNA.bio}</p>`:''}${kelas?`<p class="kelas">${I.kalender}${PENGGUNA.kelas}</p>`:''}</div>`:''}
-    ${kosong?'':angkaProfil(lv,semua,hitung)}
-    <div class="aksiProfil">
-      ${pemilik?`<button class="pil jingga" data-bagikan>Bagikan profil</button>
-        <span class="status">${profilPublik?'Publik':`${I.gembok}Pribadi`}</span>
-        <a data-editprofil role="button" tabindex="0">${I.pensil}Edit profil</a>`:''}
-      <a data-pengunjung role="button" tabindex="0">${pemilik?'Lihat sebagai pengunjung':'Kembali ke tampilan pemilik'}</a>
+    <div class="kepalaProfil">
+      <span class="avatar besar ${PENGGUNA.foto==='google'?'foto':''}">${isiAvatar()}</span>
+      <div class="identitas">
+        <h1>${PENGGUNA.nama}</h1>
+        ${judulPeran?`<p class="judulPeran">${judulPeran}</p>`:''}
+        <p class="meta"><span>@${PENGGUNA.handle}</span><span>Bergabung ${PENGGUNA.sejak}</span><span>Madzhab ${PENGGUNA.madzhab}</span>${kelas?`<span>${PENGGUNA.kelas}</span>`:''}</p>
+      </div>
+      ${pemilik?`<div class="aksiProfil"><button class="pil jingga" data-bagikan>Bagikan</button><a data-editprofil role="button" tabindex="0">${I.pensil}Edit profil</a></div>`:''}
     </div>
+    ${PENGGUNA.bio?`<p class="bio">${PENGGUNA.bio}</p>`:''}
+    ${kosong?'':angkaProfil(lv,semua,hitung)}
+    <p class="barisPemilik">${pemilik?`<span class="status">${profilPublik?'Profil publik':`${I.gembok}Profil pribadi`}</span>`:''}
+      <a data-pengunjung role="button" tabindex="0">${pemilik?'Lihat sebagai pengunjung':'Kembali ke tampilan pemilik'}</a></p>
   </header>
   <main class="isi">
     ${kosong?`<div class="kartu kosong">Profil terisi setelah kamu menyelesaikan soal pertama. <button class="pil kecil" data-aksi="dialog" style="margin-left:10px">Beri aku soal</button></div>`:`
     ${pemilik?`<section class="bagian">
-      <div class="kepala"><h2>Minggu ini <span class="label pribadi">${I.gembok}Hanya kamu</span></h2><p>Dibandingkan 7 hari sebelumnya</p></div>
-      <div class="statistik">${statistik(semua,hitung)}</div>
+      <div class="kepala"><h2>Minggu ini <span class="label pribadi">${I.gembok}Hanya kamu</span></h2><p>Panah: dibanding 7 hari sebelumnya</p></div>
+      <div class="kartu mingguIni">${statistik(semua,hitung)}</div>
     </section>`:''}
-    ${FITUR.lencana?bagianLencana(pemilik):''}
+    ${FITUR.lencana?bagianLencana():''}
     <section class="bagian">
       <div class="kepala"><h2>Penguasaan bab</h2><details class="lipat" data-arti><summary>Apa arti tiap tingkat?</summary></details></div>
       <div data-artiIsi hidden style="margin-bottom:14px">${artiTingkat()}</div>
-      <div class="kartu ringkasBab">
+      <div class="kartu petaBab">
         <div class="tumpuk" role="img" aria-label="${[4,3,2,1,0].map(k=>`${LEVEL[k]} ${jumlahLv[k]} bab`).join(', ')}">${[4,3,2,1,0].map(k=>jumlahLv[k]?`<i style="flex:${jumlahLv[k]};background:${WARNA_LV[k]}"></i>`:'').join('')}</div>
         <div class="legenda">${[4,3,2,1,0].map(k=>`<span><i style="background:${WARNA_LV[k]}"></i>${LEVEL[k]} <b>${jumlahLv[k]}</b></span>`).join('')}</div>
+        ${petaBab(lv,pemilik)}
       </div>
-      <div class="penguasaan"><div class="kartu radar">${radar(lv)}</div><div class="kuatLemah">${daftarKuatLemah(lv,pemilik)}</div></div>
+    </section>
+    <section class="bagian">
+      <div class="kepala"><h2>Rekor pribadi</h2></div>
+      <div class="kartu rekorPribadi">${rekorPribadi(semua)}</div>
     </section>
     <section class="bagian dua">
-      <div><div class="kepala"><h2>Soal hitung selesai</h2></div>${perTingkat(hitung)}</div>
+      <div><div class="kepala"><h2>Hasil soal hitung</h2></div>${perTingkat(hitung)}</div>
       <div><div class="kepala"><h2>Hari berlatih</h2></div><div class="kartu kalender">${kalender(semua)}</div></div>
     </section>
     <section class="bagian">
@@ -842,27 +902,26 @@ function halamanProfil(){
     </section>`:''}`}
   </main>
   <div popover id="infoXp" class="pop"><b>Cara dapat XP</b><ul>
-    <li><span>Soal hitung benar tanpa petunjuk</span><b>${XP_PER.sendiri}</b></li><li><span>Benar dengan petunjuk</span><b>${XP_PER.petunjuk}</b></li>
-    <li><span>Melihat jawaban</span><b>0</b></li><li><span>Tiap jawaban kuis yang benar</span><b>${XP_KUIS_PER_SOAL_BENAR}</b></li></ul>
+    <li><span>Soal hitung benar tanpa petunjuk</span><b>+${XP_PER.sendiri} XP</b></li><li><span>Soal hitung benar dengan petunjuk</span><b>+${XP_PER.petunjuk} XP</b></li>
+    <li><span>Soal hitung, melihat jawaban</span><b>+0 XP</b></li><li><span>Tiap jawaban kuis yang benar</span><b>+${XP_KUIS_PER_SOAL_BENAR} XP</b></li></ul>
     <button class="pil kecil garis" popovertarget="infoXp" popovertargetaction="hide">Tutup</button></div>`;
 }
-// Angka publik di kepala profil: yang pertama ditanyakan orang saat melihat portofolio.
+// Angka kumulatif (sejak bergabung) untuk pengunjung; "Minggu ini" memuat perubahan, khusus pemilik.
 function ringkasProfil(lv,semua,hitung){
   return {xp:semua.reduce((a,r)=>a+xpDari(r),0), mahir:lv.filter(x=>x>=3).length, hitung:hitung.length, hari:new Set(semua.map(r=>r.hari)).size};
 }
 function angkaProfil(lv,semua,hitung){
   const r=ringkasProfil(lv,semua,hitung), rb=n=>n.toLocaleString('id-ID');
-  return `<dl class="angkaProfil">
-    <div><dt>XP <button class="info" popovertarget="infoXp" aria-label="Cara dapat XP">${I.info}</button></dt><dd>${rb(r.xp)}</dd></div>
-    <div><dt>Bab Mahir ke atas</dt><dd>${r.mahir}<small>/${BAB.length}</small></dd></div>
-    <div><dt>Soal hitung selesai</dt><dd>${r.hitung}</dd></div>
-    <div><dt>Hari berlatih</dt><dd>${r.hari}</dd></div></dl>`;
+  return `<dl class="angkaProfil" aria-label="Sejak bergabung">
+    <div><dd>${rb(r.xp)}</dd><dt>XP <button class="info" popovertarget="infoXp" aria-label="Cara dapat XP">${I.info}</button></dt></div>
+    <div><dd>${r.mahir}<small> / ${BAB.length}</small></dd><dt>bab Mahir ke atas</dt></div>
+    <div><dd>${r.hitung}</dd><dt>soal hitung selesai</dt></div>
+    <div><dd>${r.hari}</dd><dt>hari berlatih</dt></div></dl>`;
 }
-// Selisih ditampilkan sebagai panah + angka; judul bagian sudah menyebut pembandingnya.
 function selisih(a,b,s=''){
-  if (b==null) return '';
-  if (a===b) return `<span class="beda sama" title="Sama dengan minggu lalu">sama</span>`;
-  const naik=a>b; return `<span class="beda ${naik?'naik':'turun'}" title="${naik?'Naik':'Turun'} ${Math.abs(a-b)}${s} dari minggu lalu">${naik?I.naik:I.turun}${Math.abs(a-b)}${s}<span class="sr">${naik?' naik':' turun'} dari minggu lalu</span></span>`;
+  if (b==null) return '<span class="beda sama">belum ada pembanding</span>';
+  if (a===b) return `<span class="beda sama">sama</span>`;
+  const naik=a>b; return `<span class="beda ${naik?'naik':'turun'}">${naik?I.naik:I.turun}${Math.abs(a-b)}${s}<span class="sr">${naik?' naik':' turun'} dari minggu lalu</span></span>`;
 }
 function statistik(semua,hitung){
   const ini=r=>r.hari<7, lalu=r=>r.hari>=7&&r.hari<14;
@@ -873,18 +932,30 @@ function statistik(semua,hitung){
   const hari=new Set(semua.map(r=>r.hari)), aktif7=[6,5,4,3,2,1,0].filter(h=>hari.has(h)).length;
   // Mockup: hari ini Minggu 13 Desember 2026, jadi 7 hari terakhir = Senin sampai Minggu.
   const pekan=['Sen','Sel','Rab','Kam','Jum','Sab','Min'].map((nm,d)=>{const h=6-d;return `<span class="${hari.has(h)?'on':''} ${h===0?'kini':''}"><i>${hari.has(h)?I.cek:''}</i>${nm[0]}</span>`;}).join('');
-  return `
-    <div class="kartu stat"><h3>Soal selesai</h3><div class="angkaBaris"><b>${n1}</b>${selisih(n1,n0)}</div></div>
-    <div class="kartu stat"><h3>Benar tanpa petunjuk</h3><div class="angkaBaris"><b>${p1??'–'}<span>%</span></b>${p1==null?'':selisih(p1,p0,'%')}</div></div>
-    <div class="kartu stat"><h3>XP didapat</h3><div class="angkaBaris"><b>${xp1}</b>${selisih(xp1,xp0)}</div></div>
-    <div class="kartu stat"><h3>Hari berlatih</h3><div class="pekan" role="img" aria-label="Berlatih ${aktif7} dari 7 hari terakhir${hari.has(0)?', termasuk hari ini':', belum hari ini'}">${pekan}</div></div>`;
+  const kolom=(label,angka,bawah)=>`<div class="mi"><span class="miLabel">${label}</span><b>${angka}</b><div class="miBawah">${bawah}</div></div>`;
+  return kolom('Soal dikerjakan',n1,selisih(n1,n0))
+    + kolom('Benar tanpa petunjuk',p1==null?'–':`${p1}<small>%</small>`,p1==null?'':selisih(p1,p0,'%'))
+    + kolom('XP didapat',xp1,selisih(xp1,xp0))
+    + kolom('Hari berlatih',`${aktif7}<small> / 7</small>`,`<div class="pekan" role="img" aria-label="Berlatih ${aktif7} dari 7 hari terakhir${hari.has(0)?', termasuk hari ini':''}">${pekan}</div>`);
 }
+// Satu baris per tingkat, label ditulis langsung di samping warnanya (tanpa legenda terpisah).
 function perTingkat(hitung){
-  const WARNA={sendiri:'var(--ok)',petunjuk:'var(--amber)',jawaban:'var(--bad)'}, PENDEK={sendiri:'Tanpa petunjuk',petunjuk:'Dengan petunjuk',jawaban:'Lihat jawaban'};
+  const WARNA={sendiri:'var(--ok)',petunjuk:'var(--amber)',jawaban:'var(--bad)'}, PENDEK={sendiri:'tanpa petunjuk',petunjuk:'dengan petunjuk',jawaban:'lihat jawaban'};
   return `<div class="kartu perTingkat">${TINGKAT.map(tk=>{const x=hitung.filter(r=>r.tingkat===tk), n=h=>x.filter(r=>r.hasil===h).length;
-    return `<div><h3>${tk}</h3><b>${x.length}</b>${x.length?`<div class="porsi" role="img" aria-label="${Object.keys(WARNA).map(h=>`${PENDEK[h]} ${n(h)}`).join(', ')}">${Object.keys(WARNA).map(h=>n(h)?`<i style="flex:${n(h)};background:${WARNA[h]}"></i>`:'').join('')}</div>
-      <ul>${Object.keys(WARNA).map(h=>`<li><em style="background:${WARNA[h]}"></em>${n(h)}</li>`).join('')}</ul>`:'<span class="sub">Belum ada</span>'}</div>`;}).join('')}
-    <p>${Object.keys(WARNA).map(h=>`<span><em style="background:${WARNA[h]}"></em>${PENDEK[h]}</span>`).join('')}</p></div>`;
+    return `<div class="ptBaris"><div class="ptAtas"><b>${tk}</b><span><b>${x.length}</b> soal</span></div>
+      ${x.length?`<div class="porsi" aria-hidden="true">${Object.keys(WARNA).map(h=>n(h)?`<i style="flex:${n(h)};background:${WARNA[h]}"></i>`:'').join('')}</div>
+      <p>${Object.keys(WARNA).filter(h=>n(h)).map(h=>`<span><em style="background:${WARNA[h]}"></em><b>${n(h)}</b> ${PENDEK[h]}</span>`).join('')}</p>`:'<p class="sub">Belum ada soal di tingkat ini</p>'}</div>`;}).join('')}</div>`;
+}
+// Rekor pribadi ala "personal records": satu angka terbaik per jenis usaha.
+function rekorPribadi(semua){
+  const hari=[...new Set(semua.map(r=>r.hari))].sort((a,b)=>a-b); let terpanjang=0, run=0, sebelum=null;
+  hari.forEach(h=>{run=(sebelum!=null&&h===sebelum+1)?run+1:1; terpanjang=Math.max(terpanjang,run); sebelum=h;});
+  const sulit=hitungan().filter(r=>r.tingkat==='Sulit'&&r.hasil==='sendiri').sort((a,b)=>a.detik-b.detik)[0];
+  const sempurna=kuisan().filter(q=>q.nilai===100).length;
+  const sel=(ikon,angka,label)=>`<div><span class="rpIkon">${ikon}</span><div><b>${angka}</b><span>${label}</span></div></div>`;
+  return sel(I.kalender,`${terpanjang} hari`,'berlatih berturut-turut, terpanjang')
+    + sel(I.kilat,sulit?mmss(sulit.detik):'–',sulit?`soal Sulit tercepat (${BAB[sulit.bab].pendek})`:'soal Sulit tercepat')
+    + sel(I.cek,`${sempurna} kali`,'kuis bab dengan nilai 100%');
 }
 function tabelRekor(){
   const baris=BAB.map((b,i)=>({b,i})).filter(({i})=>TINGKAT.some(tk=>waktuDi(i,tk)));
@@ -893,53 +964,54 @@ function tabelRekor(){
       return `<td>${w?`<b>${mmss(w.rekor)}</b><small>rata-rata ${mmss(w.rata)}</small>`:'<span class="sub">–</span>'}</td>`;}).join('')}</tr>`).join('')}
   </tbody></table>`;
 }
-// Tiap daftar dibatasi 3 baris supaya tingginya sejajar radar; sisanya dibuka atas permintaan.
-const BARIS_KUAT_LEMAH = 3;
-const terbukaKL = {kuat:false, lemah:false};
-function daftarKuatLemah(lv,pemilik){
-  const ada=BAB.map((b,i)=>({i,lv:lv[i],best:terbaik(i)||0})).filter(x=>x.lv>0);
-  const kuat=ada.filter(x=>x.lv>=3).sort((a,b)=>b.lv-a.lv||b.best-a.best);
-  const lemah=ada.filter(x=>x.lv<=2).sort((a,b)=>a.lv-b.lv||a.best-b.best);
-  const baris=(x,latih)=>`<li class="baris kl"><span class="namaBab">${BAB[x.i].pendek}</span>
-    <b class="l${x.lv}">${LEVEL[x.lv]}</b>
-    ${latih&&pemilik?`<a href="#/bab/${x.i}" aria-label="Latih bab ${BAB[x.i].pendek}">Latih</a>`:'<span></span>'}</li>`;
-  const kotak=(kunci,judul,isi,latih,kosongTeks)=>{
-    const buka=terbukaKL[kunci], tampil=buka?isi:isi.slice(0,BARIS_KUAT_LEMAH), sisa=isi.length-BARIS_KUAT_LEMAH;
-    return `<div class="kartu"><div class="klKepala"><h3>${judul}</h3>${isi.length?`<span class="jml">${isi.length} bab</span>`:''}</div>
-      ${isi.length?`<ul class="daftar">${tampil.map(x=>baris(x,latih)).join('')}</ul>
-      ${sisa>0?`<button class="lagi" data-kl="${kunci}" aria-expanded="${buka}">${buka?'Tampilkan lebih sedikit':`${sisa} bab lainnya`}</button>`:''}`:`<p class="kosong">${kosongTeks}</p>`}</div>`;
-  };
-  return kotak('kuat','Kuat',kuat,false,'Belum ada bab di tingkat Mahir.')
-    + kotak('lemah',pemilik?'Perlu dilatih':'Sedang dilatih',lemah,true,'Semua bab yang dimulai sudah Mahir.');
+// Peta bab: satu ubin per bab, urut kurikulum. Tingginya hanya bertambah satu baris tiap 5 bab (11 sekarang, 15 nanti),
+// menggantikan radar yang sulit dibaca di atas ~10 sumbu dan daftar Kuat/Perlu dilatih yang memanjang.
+function petaBab(lv,pemilik){
+  return `<ul class="ubinBab">${BAB.map((b,i)=>{const isi=`<span class="ubNo">${i+1}</span><span class="ubNama">${b.pendek}</span><span class="ubTk">${meter(lv[i])}<b class="l${lv[i]}">${LEVEL[lv[i]]}</b></span>`;
+    return `<li>${pemilik?`<a href="#/bab/${i}" class="ub">${isi}</a>`:`<div class="ub">${isi}</div>`}</li>`;}).join('')}</ul>`;
 }
-// Lencana: disiapkan, tampil hanya bila FITUR.lencana menyala. Pengunjung hanya melihat yang sudah didapat.
+// Lencana: tingkat Perunggu/Perak/Emas per jenis usaha (pola GitHub Achievements). Disiapkan, tampil bila FITUR.lencana.
+const TIER = ['Perunggu','Perak','Emas'];
 const LENCANA = [
-  {nama:'Langkah pertama', syarat:'Selesaikan soal hitung pertama', dapat:'Agu 2026', ikon:'bendera'},
-  {nama:'Tujuh hari', syarat:'Berlatih 7 hari berturut-turut', dapat:'Okt 2026', ikon:'kalender'},
-  {nama:'Rekor pertama', syarat:'Pecahkan rekor waktumu sendiri', dapat:'Nov 2026', ikon:'piala'},
-  {nama:'Tanpa petunjuk', syarat:'10 soal Menengah benar tanpa petunjuk', progres:[6,10], ikon:'target'},
-  {nama:'Bab dikuasai', syarat:'Capai Dikuasai di satu bab', progres:[0,1], ikon:'cek'},
+  {nama:'Istiqamah', ikon:'kalender', ukur:'hari berturut-turut berlatih', batas:[7,30,100], nilai:12},
+  {nama:'Mandiri', ikon:'target', ukur:'soal hitung benar tanpa petunjuk', batas:[10,50,200], nilai:24},
+  {nama:'Kilat', ikon:'kilat', ukur:'kali memecahkan rekor waktumu', batas:[1,5,20], nilai:6},
+  {nama:'Teliti', ikon:'cek', ukur:'kuis bab dengan nilai 100%', batas:[1,5,15], nilai:1},
+  {nama:'Penjelajah', ikon:'kompas', ukur:'bab yang sudah dicoba', batas:[3,7,11], nilai:7},
+  {nama:"Penakluk 'Aul", ikon:'timbang', ukur:"soal 'aul benar tanpa petunjuk", batas:[5,20,50], nilai:3},
+  {nama:'Penuntas Radd', ikon:'timbang', ukur:'soal radd benar tanpa petunjuk', batas:[5,20,50], nilai:0},
+  {nama:'Penguasa Bab', ikon:'buku', ukur:'bab di tingkat Dikuasai', batas:[1,5,11], nilai:2},
+  {nama:'Langkah Pertama', ikon:'bendera', ukur:'soal hitung pertama', batas:[1], nilai:1},
+  {nama:'Penantang', ikon:'piala', ukur:'tantangan teman yang dimenangkan', batas:[1,10,50], nilai:0},
 ];
-function bagianLencana(pemilik){
-  const tampil=LENCANA.filter(l=>pemilik||l.dapat), n=LENCANA.filter(l=>l.dapat).length;
+const LENCANA_PER_MUAT = 4;
+const tierDari = l => l.batas.filter(b=>l.nilai>=b).length; // 0 = belum didapat
+const lencanaTampil = {didapat:LENCANA_PER_MUAT, belum:LENCANA_PER_MUAT};
+function ubinLencana(l,ringkas=false){
+  const t=tierDari(l), lanjut=l.batas[t];
+  return `<li class="lnc t${t}${ringkas?' ringkas':''}">
+    <span class="lncIkon" aria-hidden="true">${I[l.ikon].replace(/ style="[^"]*"/,'')}</span>
+    <div class="lncTeks"><b>${l.nama}</b>${t?`<span class="tier">${l.batas.length>1?TIER[t-1]:'Didapat'}</span>`:''}
+      ${ringkas?'':`<span class="sub">${t?`${l.batas[t-1]} ${l.ukur}`:`Raih ${l.batas[0]} ${l.ukur}`}</span>
+      ${lanjut!=null?`<div class="ambang kecil" role="img" aria-label="${l.nilai} dari ${lanjut}"><i style="width:${l.nilai/lanjut*100}%"></i></div><small class="sub">${l.nilai} / ${lanjut}${t?` menuju ${TIER[t]}`:''}</small>`:''}`}</div></li>`;
+}
+const LENCANA_DI_PROFIL = 6;
+function bagianLencana(){
+  const didapat=LENCANA.filter(l=>tierDari(l)>0).sort((a,b)=>tierDari(b)-tierDari(a));
   return `<section class="bagian">
-    <div class="kepala"><h2>Lencana</h2><p>${n} dari ${LENCANA.length} didapat</p></div>
-    <div class="lencana">${tampil.map(l=>`<div class="kartu lnc ${l.dapat?'':'belum'}">
-      <span class="lncIkon">${I[l.ikon].replace(/style="[^"]*"/,'')}</span>
-      <b>${l.nama}</b><span class="sub">${l.dapat?l.dapat:l.syarat}</span>
-      ${l.progres?`<div class="ambang kecil" role="img" aria-label="${l.progres[0]} dari ${l.progres[1]}"><i style="width:${l.progres[0]/l.progres[1]*100}%"></i></div>`:''}
-    </div>`).join('')}</div>
+    <div class="kepala"><h2>Lencana</h2><a data-daftarlencana role="button" tabindex="0">Lihat semua lencana (${LENCANA.length})</a></div>
+    <ul class="kartu barisLencana">${didapat.slice(0,LENCANA_DI_PROFIL).map(l=>ubinLencana(l,true)).join('')}</ul>
   </section>`;
 }
-function radar(lv){
-  const n=BAB.length,R=150,cx=235,cy=200,pt=(k,r)=>{const a=-Math.PI/2+k*2*Math.PI/n;return [cx+r*Math.cos(a),cy+r*Math.sin(a)];};
-  const r=v=>Math.max(v,.12)*R/4;
-  const cincin=[1,2,3,4].map(s=>`<polygon points="${BAB.map((_,k)=>pt(k,R*s/4).join(',')).join(' ')}" fill="none" stroke="#cfd9cc"/>`).join('');
-  const jari=BAB.map((_,k)=>`<line x1="${cx}" y1="${cy}" x2="${pt(k,R)[0]}" y2="${pt(k,R)[1]}" stroke="#cfd9cc"/>`).join('');
-  const tangga=[1,2,3,4].map(s=>`<text x="${cx+4}" y="${cy-R*s/4+12}" style="font-size:13px;fill:#4c5651;font-weight:500">${LEVEL[s]}</text>`).join('');
-  const bentuk=`<polygon points="${lv.map((v,k)=>pt(k,r(v)).join(',')).join(' ')}" fill="rgba(242,104,42,.22)" stroke="#f2682a" stroke-width="2.5"/>`;
-  const label=BAB.map((b,k)=>{const [x,y]=pt(k,R+24);const a=Math.abs(x-cx)<8?'middle':x>cx?'start':'end';return `<text x="${x}" y="${y+4}" text-anchor="${a}">${b.pendek}</text>`;}).join('');
-  return `<svg viewBox="-85 -6 640 420" role="img" aria-label="Penguasaan per bab: ${BAB.map((b,k)=>b.pendek+' '+LEVEL[lv[k]]).join(', ')}">${cincin}${jari}${tangga}${bentuk}${label}</svg>`;
+function gambarDaftarLencana(){
+  const didapat=LENCANA.filter(l=>tierDari(l)>0).sort((a,b)=>tierDari(b)-tierDari(a)), belum=LENCANA.filter(l=>!tierDari(l));
+  const grup=(kunci,judul,isi)=>{const n=lencanaTampil[kunci], sisa=isi.length-n;
+    return `<h3 class="grupLnc">${judul} <span>${isi.length}</span></h3><ul class="daftarLnc">${isi.slice(0,n).map(l=>ubinLencana(l)).join('')}</ul>
+      ${sisa>0?`<button type="button" class="lagi" data-muatlencana="${kunci}">Tampilkan ${Math.min(sisa,LENCANA_PER_MUAT)} lagi</button>`:''}`;};
+  document.getElementById('dlg2').innerHTML=`<form method="dialog"><div class="dlgIsi">
+    <div class="dlgKepala"><h2 id="dlg2Judul">Lencana</h2><button class="tutup" value="batal" aria-label="Tutup">${I.x}</button></div>
+    ${grup('didapat','Sudah didapat',didapat)}${grup('belum','Belum didapat',belum)}
+  </div></form>`;
 }
 function kalender(semua){
   const MINGGU=12, per={}; semua.forEach(r=>per[r.hari]=(per[r.hari]||0)+1);
@@ -1067,6 +1139,13 @@ function gambarEdit(salah=''){
       <label class="tanya" for="fHandle">Nama pengguna</label>
       <div class="awalan"><span>arifwaris.id/@</span><input id="fHandle" value="${draf.handle}" maxlength="30" autocapitalize="none" spellcheck="false" aria-describedby="salahHandle"></div>
       <p class="catatan ${salah?'salahTeks':''}" id="salahHandle">${salah||'Huruf kecil, angka, titik, atau garis bawah.'}</p>
+      <label class="tanya" for="fPeran">Peran</label>
+      <select class="isianTeks" id="fPeran">${PERAN.map(x=>`<option ${x===draf.peran?'selected':''}>${x}</option>`).join('')}</select>
+      <label class="tanya" for="fInstitusi">Kampus, pesantren, atau tempat kerja</label>
+      <input class="isianTeks" id="fInstitusi" value="${draf.institusi}" maxlength="80" aria-describedby="catInstitusi">
+      <p class="catatan" id="catInstitusi">Tampil di bawah namamu: "${draf.peran} di ...". Boleh dikosongkan.</p>
+      <label class="tanya" for="fMadzhab">Madzhab yang kamu pelajari</label>
+      <select class="isianTeks" id="fMadzhab">${MADZHAB.map(x=>`<option ${x===draf.madzhab?'selected':''}>${x}</option>`).join('')}</select>
       <label class="tanya" for="fBio">Bio</label>
       <textarea class="isianTeks" id="fBio" rows="3" maxlength="${BIO_MAKS}" aria-describedby="sisaBio">${draf.bio}</textarea>
       <p class="catatan" id="sisaBio">${draf.bio.length}/${BIO_MAKS}</p>
@@ -1088,8 +1167,8 @@ function gambarBagikan(){
       <div class="dlgKepala"><h2 id="dlg2Judul">Bagikan profil</h2><button class="tutup" value="batal" aria-label="Tutup">${I.x}</button></div>
       ${profilPublik?`<p class="sub" style="margin-top:6px">Kartu ini yang muncul saat tautanmu dikirim lewat WhatsApp atau media sosial.</p>
       <div class="kartuBagi">
-        <div class="kbAtas"><span class="avatar ${PENGGUNA.foto==='google'?'foto':''}">${isiAvatar()}</span><div><b>${PENGGUNA.nama}</b><span>@${PENGGUNA.handle}</span></div></div>
-        <div class="kbIsi"><div class="kbRadar">${radar(lv)}</div>
+        <div class="kbAtas"><span class="avatar ${PENGGUNA.foto==='google'?'foto':''}">${isiAvatar()}</span><div><b>${PENGGUNA.nama}</b><span>${[PENGGUNA.peran,PENGGUNA.institusi].filter(Boolean).join(' di ')||'@'+PENGGUNA.handle}</span></div></div>
+        <div class="kbIsi"><div class="kbPeta" role="img" aria-label="Penguasaan ${BAB.length} bab">${lv.map(x=>`<i style="background:${WARNA_LV[x]}"></i>`).join('')}</div>
           <dl><div><dt>XP</dt><dd>${r.xp.toLocaleString('id-ID')}</dd></div><div><dt>Bab Mahir ke atas</dt><dd>${r.mahir}/${BAB.length}</dd></div><div><dt>Soal hitung selesai</dt><dd>${r.hitung}</dd></div></dl></div>
         <span class="kbKaki">Arif Waris · ${tautan}</span>
       </div>
@@ -1139,9 +1218,14 @@ document.addEventListener('click',e=>{
     const handle=document.getElementById('fHandle').value.trim().toLowerCase();
     if(!POLA_NAMA_PENGGUNA.test(handle)){ document.getElementById('salahHandle').textContent='Nama pengguna 3 sampai 30 karakter: huruf kecil, angka, titik, atau garis bawah.'; document.getElementById('salahHandle').classList.add('salahTeks'); document.getElementById('fHandle').focus(); return; }
     Object.assign(PENGGUNA,{foto:draf.foto, nama:document.getElementById('fNama').value.trim()||PENGGUNA.nama, handle, bio:document.getElementById('fBio').value.trim(),
+      peran:document.getElementById('fPeran').value, institusi:document.getElementById('fInstitusi').value.trim(), madzhab:document.getElementById('fMadzhab').value,
       tampilkanKelas:document.getElementById('fKelas')?.checked??PENGGUNA.tampilkanKelas});
     profilPublik=draf.publik; dlg2.close(); gambar(); kabar('Profil disimpan'); return; }
-  const kl=e.target.closest('[data-kl]'); if(kl){ terbukaKL[kl.dataset.kl]=!terbukaKL[kl.dataset.kl]; gambar(); document.querySelector(`[data-kl="${kl.dataset.kl}"]`)?.focus({preventScroll:true}); return; }
+  if(e.target.closest('[data-daftarlencana]')){ lencanaTampil.didapat=lencanaTampil.belum=LENCANA_PER_MUAT; gambarDaftarLencana(); dlg2.showModal(); return; }
+  const ml=e.target.closest('[data-muatlencana]'); if(ml){ const k=ml.dataset.muatlencana, isi=dlg2.querySelector('.dlgIsi'), gulir=isi.scrollTop, n=lencanaTampil[k];
+    lencanaTampil[k]+=LENCANA_PER_MUAT; gambarDaftarLencana(); dlg2.querySelector('.dlgIsi').scrollTop=gulir;
+    // Fokus ke lencana pertama yang baru muncul, supaya pembaca layar dan papan ketik melanjutkan dari situ.
+    dlg2.querySelectorAll(`.daftarLnc`)[k==='didapat'?0:1]?.children[n]?.setAttribute('tabindex','-1'); dlg2.querySelectorAll(`.daftarLnc`)[k==='didapat'?0:1]?.children[n]?.focus({preventScroll:true}); return; }
   const s=e.target.closest('[data-s]'); if(s){saring[s.dataset.s]=s.dataset.v; if(s.dataset.s==='hasil'&&s.dataset.v!=='semua')saring.jenis='hitung'; gambar(); return;}
   if(e.target.closest('[data-reset]')){saring.jenis=saring.hasil=saring.bab='semua';gambar();return;}
   const bd=e.target.closest('[data-aksi=dialog]'); if(bd){ const k=bd.dataset.bab;

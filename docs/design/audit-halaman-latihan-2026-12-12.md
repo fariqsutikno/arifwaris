@@ -312,3 +312,44 @@ Saklar mockup **Fitur menyusul: lencana dan kelas** (`FITUR` di kode):
 - **Kelas**: satu baris di bawah bio, bisa disembunyikan dari Edit profil.
 
 Keputusan pemilik yang masih terbuka: daftar dan syarat lencana, apakah radar mini dipakai di kartu bagikan, teks bio contoh.
+
+## 12. Putaran 7 (2026-12-13): riset dulu, baru ubah
+
+### Riset yang dipakai
+
+| Pertanyaan | Temuan | Sumber |
+|---|---|---|
+| Berapa sumbu yang masih terbaca di radar? | Tidak ada angka baku. Kisaran yang disarankan 3–8 sumbu; di atas ~10–12 label berdesakan dan sumbu berdekatan sulit dibedakan. Garis yang menghubungkan titik antarkategori tidak bermakna. Untuk banyak kategori disarankan batang, tabel, atau heatmap/ubin. | [Highcharts](https://www.highcharts.com/blog/tutorials/radar-chart-explained-when-they-work-when-they-fail-and-how-to-use-them-right/), [Flourish](https://flourish.studio/blog/create-online-radar-spider-charts/), [Observable](https://observablehq.com/blog/avoid-radar-charts), [ThoughtSpot](https://www.thoughtspot.com/data-trends/data-visualization/radar-chart-guide) |
+| Khan Academy menampilkan penguasaan bagaimana? | Ikon tingkat di samping tiap keterampilan, ringkasan "n dari total keterampilan Proficient". Satu penanda per keterampilan. | [Khan: mastery levels](https://support.khanacademy.org/hc/en-us/articles/115002552631) |
+| Lencana: berguna atau hiasan? | Eksperimen lapangan 2 tahun (N = 1410 vs 1579): menambahkan lencana menaikkan aktivitas secara signifikan. Hamari juga mencatat bukti tentang *desain* lencana masih tipis. | [Hamari 2017](https://research.utu.fi/converis/portal/detail/Publication/27336812?lang=en_GB) |
+| Bentuk lencana yang lazim | GitHub Achievements: satu lencana per jenis usaha, dengan tingkat perunggu/perak/emas. Duolingo memindahkan lencana ke satu "rak" di profil dan menambahkan rekor pribadi (XP harian tertinggi, beruntun terpanjang). | [daftar komunitas GitHub Achievements](https://github.com/topics/github-achievements), [Duolingo blog](https://blog.duolingo.com/achievement-badges) |
+| Load more vs pagination vs geser | Untuk daftar kecil–sedang, tombol "Tampilkan lagi" lebih baik dari nomor halaman: target klik besar, pengguna menelusuri lebih banyak. | [NN/g](https://www.nngroup.com/articles/alternatives-pagination-listing-pages/), [Baymard via Smashing](https://smashingmagazine.com/2016/03/pagination-infinite-scrolling-load-more-buttons) |
+| Kepala profil profesional | LinkedIn: foto, nama, headline, posisi dan institusi, lokasi, lalu angka koneksi. Posisi saat ini diambil dari bagian Pengalaman. | [LinkedIn Help](https://www.linkedin.com/help/billing/answer/38579), [Duke career guide](https://careerhub.students.duke.edu/resources/linkedin-guide/) |
+| Kartu angka dengan pembanding | Sebut periode pembandingnya dengan kata biasa; satu pembanding per kartu; panah + warna paling dikenali; pada basis kecil, selisih absolut lebih aman dari persen. | [saasui.design](https://www.saasui.design/blog/saas-metric-kpi-card-ux-patterns), [NHS playbook](https://nhsbsa.github.io/nhsbsa-digital-playbook/data/data-visualisation/kpi-cards) |
+| Legenda atau label langsung? | Legenda yang jauh dari data menurunkan pemahaman; label langsung lebih mudah selama tidak berdesakan. | [Springer 2011](https://link.springer.com/article/10.3758/s13414-011-0155-1), [EU data.europa](https://data.europa.eu/apps/data-visualisation-guide/direct-labelling) |
+| Bagikan ala Strava | Strava: stiker statistik transparan untuk Instagram Stories, dan widget sematan untuk web/blog. Hanya aktivitas berprivasi "Everyone" yang bisa disematkan. | [Strava: sticker](https://support.strava.com/en-us/articles/17718841-how-do-i-share-my-strava-activity-to-instagram-stories-as-a-transparent-sticker), [Strava: widget](https://support.strava.com/hc/en-us/articles/216918527-Sharing-your-activities-with-a-Strava-Widget) |
+
+### Keputusan
+
+| Bagian | Keputusan | Dasar |
+|---|---|---|
+| Kepala profil | Urutan ala LinkedIn: foto, **nama**, **peran di institusi** (mis. "Mahasiswa di Prodi ..."), baris meta (@nama, bergabung, madzhab, kelas), lalu bio, lalu panel 4 angka bergaris pemisah. Bagikan dan Edit profil di kanan atas, sejajar nama. Status pribadi/publik dan "Lihat sebagai pengunjung" di baris kecil paling bawah (khusus pemilik). | Pengunjung pertama bertanya "siapa dia dan dari mana", baru "seberapa jauh". Madzhab dicantumkan karena kalkulator multi-madzhab: konteks penting untuk pengajar/kelas. |
+| Angka kepala vs Minggu ini | Kepala = **total sejak bergabung**, publik, tanpa panah. Minggu ini = **7 hari terakhir**, hanya pemilik, tiap angka punya panah pembanding; judulnya menyebut "Panah: dibanding 7 hari sebelumnya". | Satu periode per kelompok angka; pembanding disebut dengan kata biasa. |
+| Minggu ini rata | Satu kartu, 4 kolom sama lebar bergaris pemisah. Tiap kolom tiga baris yang sejajar: label, angka besar, pembanding (panah, atau titik 7 hari untuk Hari berlatih). 2×2 di layar sempit. | Mata membaca satu garis dasar; tidak ada kartu yang lebih tinggi sendiri. |
+| XP | Popover memakai "+10 XP", "+5 XP", "+0 XP", "+2 XP". | Satuan dan tanda plus menjelaskan bahwa ini yang ditambahkan, bukan skor. |
+| Penguasaan bab | **Radar dibuang**, diganti **peta bab**: satu ubin per bab (nomor, nama, meter, tingkat), urut kurikulum, ditaut ke halaman bab untuk pemilik. Daftar Kuat/Perlu dilatih juga dibuang. | 11 bab sudah di batas atas radar dan 15 bab jauh di atasnya. Ubin bertambah satu baris tiap ~4–5 bab, tidak pernah melebar, dan tetap menunjukkan bab mana yang lemah (warna dan kata tingkat). Pola satu penanda per keterampilan ala Khan. |
+| Rekor pribadi (baru) | Tiga angka: beruntun terpanjang, soal Sulit tercepat (dengan babnya), jumlah kuis 100%. | Pola personal records Duolingo; jawaban untuk "apa lagi yang bisa dicantumkan" yang tetap terkait belajar. |
+| Hasil soal hitung | Ganti 3 kolom + legenda bawah menjadi **satu baris per tingkat**: "Dasar ... 17 soal", garis porsi, lalu label langsung "● 12 tanpa petunjuk ● 3 dengan petunjuk ● 2 lihat jawaban". | Label langsung di samping warna; satuan "soal" ditulis. |
+| Lencana | Di profil hanya **yang sudah didapat**, maksimal 6, bentuk ringkas (ikon bercincin + nama + tingkat). "Lihat semua lencana (10)" membuka modal: grup Sudah didapat / Belum didapat, tiap grup 4 dulu lalu "Tampilkan 4 lagi" (menambah di bawah, fokus pindah ke yang baru). Nama per jenis usaha bertingkat Perunggu/Perak/Emas: Istiqamah, Mandiri, Kilat, Teliti, Penjelajah, Penakluk 'Aul, Penuntas Radd, Penguasa Bab, Langkah Pertama, Penantang. Tanpa geser ke samping. | GitHub Achievements (tingkat), Duolingo (rak di profil), NN/g/Baymard (load more). Penantang disiapkan untuk Tantang teman. |
+| Edit profil | Tambah Peran (pilihan), Kampus/pesantren/tempat kerja (teks bebas), Madzhab yang dipelajari. | Field "posisi + institusi" LinkedIn, disederhanakan. |
+| Kartu bagikan | Radar mini diganti kisi ubin berwarna per bab + peran di institusi. | Konsisten dengan peta bab; tetap terbaca untuk 15 bab. |
+| Halaman bab: urutan | Kembali: Menuju [tingkat] → Catatanmu di bab ini → Riwayat. | Permintaan pemilik; langkah berikutnya lebih penting dari arsip angka. |
+| Halaman bab: fakta kepala | Tiga fakta yang **tidak ada di Catatanmu**: Soal berikutnya (tingkat), 5 soal terakhir (titik warna hasil + "n tanpa petunjuk"), Terakhir latihan. | Catatan = kumulatif per tingkat; kepala = keadaan sekarang (apa berikutnya, performa terbaru, jarak sejak latihan terakhir). |
+| Catatanmu | Sel ditulis "**3** dari 3 soal" dan "3:39 dari 3 soal": angka tebal, satuan abu-abu. | Satuan disebut, hierarki tetap di angka. |
+| Syarat naik tingkat | Titik hanya untuk target ≤ 5; di atas itu garis kemajuan + "12 / 20 soal". | Titik bisa dihitung sekilas sampai ~5; 20 titik tidak. |
+
+### Yang sebelumnya belum didukung riset (jujur)
+
+- Syarat angka tiap tingkat (3 soal, kuis 70/90%), nilai XP, rata-rata dari 5 soal, pilihan batas waktu 5/10/15 menit: masih asumsi.
+- Kalender 12 minggu, titik 7 hari ala Duolingo, dan "Di sekitarmu minggu ini" (papan peringkat): pola dari produk lain, belum dicek risetnya. Papan peringkat terutama perlu dicek karena bisa menurunkan motivasi pelajar di posisi bawah.
+- Radar di putaran sebelumnya dipilih tanpa riset; putaran ini menunjukkan itu keliru untuk 11–15 bab.

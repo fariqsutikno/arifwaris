@@ -105,3 +105,10 @@ Belum ada di G3: Poin XP otomatis dari jenis soal, soal bangkitan (G4), hapus ak
 3. Format yang akan diisi banyak konten (format kasus soal, `IdSoal`, `bobotXp`) → final sebelum konten massal.
 4. Fitur yang mengirim data ke pihak ketiga (AMIN) → setelah kebijakan privasi + persetujuan.
 5. Kelas dan SaaS → setelah AMIN, kecuali pilot semester.
+
+## Ide fitur, belum dijadwalkan (dicatat 2026-12-13)
+
+- **Ujian standar / sertifikasi faraidh** (ala TOEFL, dikeluarkan Arif Waris): menunjukkan tingkat pengguna (mis. dasar sampai lanjutan). Sertifikat hanya untuk penguasaan menyeluruh, bukan per bab.
+- **Bagikan ala Strava**: kartu hasil soal (tingkat, waktu, rekor, nomor soal supaya teman bisa mencoba soal yang sama) sebagai gambar/stiker untuk Instagram Stories dan WhatsApp, plus widget profil untuk disematkan di web/blog. Hanya untuk profil publik.
+- **Tantang teman**: konsep di `audit-halaman-latihan-2026-12-12.md` bagian 9; lencana "Penantang" sudah disiapkan.
+- **Lencana dan kelas di profil**: sudah ada di mockup Latihan di balik saklar "Fitur menyusul".
