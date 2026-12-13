@@ -266,3 +266,17 @@ Konsep nanti: tantangan **tidak serentak** (seperti catur harian Chess.com): pen
 - Kalimat penjelas di panel kuis dan soal hitung: mengulang judul.
 - Tautan Profil latihan di Latihan: profil pindah ke avatar.
 - Soal pilihan tim: keputusan pemilik, tidak ditampilkan.
+
+## 10. Putaran 5 (2026-12-13): masukan kecil pemilik
+
+| Masukan | Keputusan | Alasan |
+|---|---|---|
+| "Dilatih 3 hari lalu" kurang jelas | "Terakhir latihan 3 hari lalu" | Subjeknya jelas: kapan pengguna terakhir berlatih di bab itu. |
+| "Yang perlu dilatih" tidak menjelaskan sebabnya | Keterangan opsi: "Tingkatnya paling rendah: Hajb (Dicoba), ..." | Aturan pemilihannya ditampilkan apa adanya, jadi pengguna tahu kenapa bab itu terpilih. |
+| Soal hitung tidak perlu ditanya jumlah | Pertanyaan jumlah hanya untuk kuis; tombol "Mulai soal" | Satu kasus sudah satu sesi utuh. Soal berikutnya ditawarkan setelah selesai. |
+| Klik pilihan di dialog melompat ke atas | Posisi gulir dan fokus dipertahankan saat dialog digambar ulang | Bug, bukan keputusan desain. |
+| "Semua latihan di bab ini" tidak jelas bedanya dengan riwayat | Judul jadi "Mulai soal baru" dan "Yang sudah kamu kerjakan" | Judul menyebut fungsi: memulai soal baru vs melihat yang sudah lewat. Tanpa kalimat penjelas tambahan. |
+| "Hari ini 07.15" terlalu rinci | Waktu relatif: "45 menit lalu", "2 jam lalu", "1 hari lalu" | Untuk memilih kartu mana yang dilanjutkan, cukup tahu kira-kira kapan. |
+| Nomor soal perlu masker | Huruf besar otomatis, O jadi 0, I/L jadi 1, simbol lain dibuang, tanda hubung muncul setelah 3 simbol | Mengikuti aturan Crockford Base32, jadi salah ketik yang umum langsung dibetulkan. |
+
+Tentang lima tingkat penguasaan: susunannya diadaptasi dari tingkat penguasaan Khan Academy (Attempted, Familiar, Proficient, Mastered). Nama Indonesianya dan syarat angka tiap tingkat (jumlah soal, ambang kuis 50/70/90%) masih asumsi mockup, belum diuji ke pengguna; perlu keputusan pemilik.

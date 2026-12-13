@@ -401,9 +401,9 @@ const SELESAI = [
 // Kuis yang selesai: [bab, jumlah soal, nilai %, hari lalu]
 const KUIS = [[0,6,50,70],[0,6,100,66],[1,5,60,64],[2,12,75,45],[2,12,92,31],[5,8,50,15],[3,10,67,2]];
 const TERTUNDA = [
-  {jenis:'hitung', bab:3, tingkat:'Menengah', n:4821, kolom:2, detik:252, disimpan:'Hari ini 07.15'},
-  {jenis:'kuis', bab:4, jumlah:10, dijawab:6, disimpan:'Hari ini 06.40'},
-  {jenis:'hitung', bab:6, tingkat:'Menengah', n:930, kolom:1, detik:418, disimpan:'Kemarin 21.40'},
+  {jenis:'hitung', bab:3, tingkat:'Menengah', n:4821, kolom:2, detik:252, menitLalu:45},
+  {jenis:'kuis', bab:4, jumlah:10, dijawab:6, menitLalu:130},
+  {jenis:'hitung', bab:6, tingkat:'Menengah', n:930, kolom:1, detik:418, menitLalu:1500},
 ];
 const XP_PER = {sendiri:10, petunjuk:5, jawaban:0};
 const XP_KUIS_PER_SOAL_BENAR = 2;
@@ -425,7 +425,7 @@ function cekKode(teks){
 /* ============ Turunan ============ */
 let kosong=false;
 const RIWAYAT_HITUNG = SELESAI.map(([bab,tingkat,hasil,hari,detik],k)=>({jenis:'hitung',kode:kodeSoal(k+11),bab,tingkat,hasil,hari,detik}))
-  .concat(TERTUNDA.filter(t=>t.jenis==='hitung').map(t=>({jenis:'hitung',kode:kodeSoal(t.n),n:t.n,bab:t.bab,tingkat:t.tingkat,hasil:'belum',hari:t.disimpan.startsWith('Hari ini')?0:1,detik:t.detik})));
+  .concat(TERTUNDA.filter(t=>t.jenis==='hitung').map(t=>({jenis:'hitung',kode:kodeSoal(t.n),n:t.n,bab:t.bab,tingkat:t.tingkat,hasil:'belum',hari:t.menitLalu<1440?0:1,detik:t.detik})));
 const RIWAYAT_KUIS = KUIS.map(([bab,jumlah,nilai,hari])=>({jenis:'kuis',bab,jumlah,nilai,hari}));
 const hitungan = () => kosong?[]:RIWAYAT_HITUNG;
 const kuisan = () => kosong?[]:RIWAYAT_KUIS;
@@ -466,6 +466,8 @@ const tingkatOtomatis = i => { const a=aksiDisarankan(i); return a==='kuis'?(lev
 const predikat = n => n>=90?'Sangat baik':n>=70?'Baik':n>=50?'Cukup':'Perlu diulang';
 const xpDari = r => r.jenis==='hitung' ? (XP_PER[r.hasil]||0) : Math.round(r.jumlah*r.nilai/100)*XP_KUIS_PER_SOAL_BENAR;
 const kapan = h => h===0?'Hari ini':h===1?'Kemarin':`${h} hari lalu`;
+// Cukup satu satuan kasar; jam persisnya tidak dibutuhkan untuk memilih kartu mana yang dilanjutkan.
+const sejak = m => m<60?`${m} menit lalu`:m<1440?`${Math.floor(m/60)} jam lalu`:`${Math.floor(m/1440)} hari lalu`;
 const LABEL_HASIL = {sendiri:'Benar tanpa petunjuk', petunjuk:'Benar dengan petunjuk', jawaban:'Melihat jawaban', belum:'Belum selesai'};
 const meter = lv => `<span class="meter" aria-hidden="true">${[1,2,3,4].map(k=>`<i class="${k<=lv?'on':''}"></i>`).join('')}</span>`;
 
@@ -487,7 +489,7 @@ const nav = () => `<div class="nav"><div class="logo"><i></i>Arif Waris</div>
 let pesanNomor=null, nomorSalah=false, isiNomor='';
 const kotakNomor = () => `<form class="nomor" data-nomor>
   <label for="noSoal">Punya nomor soal?</label>
-  <div class="bar"><input id="noSoal" value="${isiNomor}" placeholder="${kodeSoal(4821)}" maxlength="8" autocomplete="off" aria-describedby="pesanNomor"><button class="pil putih kecil">Buka</button></div>
+  <div class="bar"><input id="noSoal" value="${isiNomor}" placeholder="${kodeSoal(4821)}" maxlength="7" autocomplete="off" autocapitalize="characters" spellcheck="false" inputmode="text" aria-describedby="pesanNomor"><button class="pil putih kecil">Buka</button></div>
   <p class="pesan ${nomorSalah?'salah':''}" id="pesanNomor" role="status">${pesanNomor||''}</p></form>`;
 
 /* ============ Halaman: Latihan ============ */
@@ -530,7 +532,7 @@ function kartuLanjut(t){
       <button class="buangX" data-m="Dihapus dari Lanjutkan" aria-label="Buang ${BAB[t.bab].pendek} dari Lanjutkan">${I.x}</button></div>
     <div><div class="langkah" style="grid-template-columns:repeat(${total},1fr)" role="img" aria-label="${sudah} dari ${total} selesai">${segmen}</div></div>
     <div class="statusK"><span>${posisi}</span>${hit?`<span class="jam">${I.jam}${mmss(t.detik)}</span>`:''}</div>
-    <div class="kakiK"><span class="sub" title="Terakhir dikerjakan">${t.disimpan}</span>
+    <div class="kakiK"><span class="sub">${sejak(t.menitLalu)}</span>
       <button class="pil kecil" ${aksi}>Lanjutkan</button></div>
   </article>`;
 }
@@ -538,7 +540,7 @@ function barisBab(b,i){
   const lv=level(i), h=hariTerakhir(i);
   const ket=[ !kosong&&i===BAB_SEDANG_DIPELAJARI?'<span class="label jingga">Sedang dipelajari</span>':'',
     !b.hitung?'<span class="label">Kuis saja</span>':'',
-    h!=null?`<span class="sub">Dilatih ${kapan(h).toLowerCase()}</span>`:'' ].join('');
+    h!=null?`<span class="sub">Terakhir latihan ${kapan(h).toLowerCase()}</span>`:'' ].join('');
   return `<li><a class="baris bab" href="#/bab/${i}">
     <span class="no">${i+1}</span>
     <span><span class="judulBaris">${b.judul}</span>${ket.trim()?`<span class="ket">${ket}</span>`:''}</span>
@@ -572,11 +574,11 @@ function halamanBab(i){
       </div>
     </section>
     <section class="bagian">
-      <div class="kepala"><h2>Semua latihan di bab ini</h2></div>
+      <div class="kepala"><h2>Mulai soal baru</h2></div>
       <div class="dua">${b.hitung?panelHitung(i,aksi):''}${panelKuis(i,aksi)}</div>
     </section>
     <section class="bagian">
-      <div class="kepala"><h2>Riwayat di bab ini</h2>${riw.length>5?`<a href="#/riwayat?bab=${i}">Lihat semua (${riw.length})</a>`:''}</div>
+      <div class="kepala"><h2>Yang sudah kamu kerjakan</h2>${riw.length>5?`<a href="#/riwayat?bab=${i}">Lihat semua (${riw.length})</a>`:''}</div>
       <div class="kartu">${riw.length?tabelRiwayat(riw.slice(0,5),true):'<p class="kosong">Belum ada yang kamu kerjakan di bab ini.</p>'}</div>
     </section>
   </main>`;
@@ -825,8 +827,9 @@ function sekitar(semua){
 }
 
 /* ============ Dialog "Beri aku soal" ============ */
-// Urutan isian mengikuti ketergantungan: jenis -> bab -> tingkat -> jumlah -> pilihan lain.
-const pilihan={jenis:'hitung',bab:'sedang',babDipilih:new Set([BAB_SEDANG_DIPELAJARI]),tingkat:'auto',jumlahH:'1',jumlahK:'10',waktu:'stopwatch',batas:'10',utamakan:'campur',bantuan:'boleh',lainnya:false};
+// Urutan isian mengikuti ketergantungan: jenis -> bab -> tingkat (hitung) / jumlah (kuis) -> pilihan lain.
+// Soal hitung selalu satu per satu: satu kasus sudah satu sesi utuh, soal berikutnya ditawarkan setelah selesai.
+const pilihan={jenis:'hitung',bab:'sedang',babDipilih:new Set([BAB_SEDANG_DIPELAJARI]),tingkat:'auto',jumlahK:'10',waktu:'stopwatch',batas:'10',utamakan:'campur',bantuan:'boleh',lainnya:false};
 // Bab yang sudah dimulai tapi belum Mahir, yang paling rendah dulu.
 const babLemah = (hit=false) => BAB.map((_,i)=>i).filter(i=>{const l=level(i);return l>0&&l<=2&&(!hit||BAB[i].hitung);}).sort((a,b)=>level(a)-level(b)||a-b).slice(0,2);
 function babTerpilih(){
@@ -842,7 +845,7 @@ function gambarDialog(){
   const hit=pilihan.jenis==='hitung', babs=babTerpilih();
   const opsiBab=[
     ['sedang', kosong?'Bab pertama yang ada soal hitungnya':'Yang sedang kupelajari', BAB[kosong?2:BAB_SEDANG_DIPELAJARI].pendek],
-    ...(kosong?[]:[['lemah','Yang perlu dilatih', nama(babLemah(hit))||'Belum ada']]),
+    ...(kosong?[]:[['lemah','Yang perlu dilatih', babLemah(hit).length?`Tingkatnya paling rendah: ${babLemah(hit).map(i=>`${BAB[i].pendek} (${LEVEL[level(i)]})`).join(', ')}`:'Belum ada bab yang tertinggal']]),
     ['pilih','Pilih sendiri', pilihan.bab==='pilih'?(nama(babs)||'Pilih minimal satu bab'):'Satu atau beberapa bab'],
     ['semua','Semua bab', hit?'Acak dari 9 bab yang punya soal hitung':'Acak dari 11 bab'],
   ];
@@ -869,9 +872,9 @@ function gambarDialog(){
       ${hit?`<p class="tanya" id="tTk">Tingkat</p>
       <div class="seg" role="group" aria-labelledby="tTk">${seg('tingkat','auto','Otomatis')}${TINGKAT.map(t=>seg('tingkat',t,t)).join('')}</div>
       ${pilihan.tingkat==='auto'?`<p class="catatan">${otomatis}</p>`:''}`:''}
-      <p class="tanya" id="tJml">${hit?'Berapa soal?':'Berapa soal dalam satu kuis?'}</p>
-      <div class="seg" role="group" aria-labelledby="tJml">${hit?['1','3','5'].map(n=>seg('jumlahH',n,n)).join(''):['5','10','20'].map(n=>seg('jumlahK',n,n)).join('')}</div>
-      <p class="catatan">${hit?'Boleh berhenti kapan saja. Yang belum selesai tersimpan di Lanjutkan.':`Sekitar ${+pilihan.jumlahK*MENIT_PER_SOAL_KUIS} menit.`}</p>
+      ${hit?'':`<p class="tanya" id="tJml">Berapa soal dalam satu kuis?</p>
+      <div class="seg" role="group" aria-labelledby="tJml">${['5','10','20'].map(n=>seg('jumlahK',n,n)).join('')}</div>
+      <p class="catatan">Sekitar ${+pilihan.jumlahK*MENIT_PER_SOAL_KUIS} menit.</p>`}
       <details class="lipat lainnya" ${pilihan.lainnya?'open':''} data-lainnya><summary><b>Pilihan lain</b><span>${ringkasLain}</span></summary>
         ${hit?`<p class="tanya" id="tWkt">Waktu</p>
         <div class="seg" role="group" aria-labelledby="tWkt">${seg('waktu','stopwatch','Stopwatch')}${seg('waktu','batas','Batas waktu')}</div>
@@ -888,8 +891,16 @@ function gambarDialog(){
       </details>
     </div>
     <div class="dlgKaki"><button class="pil garis" value="batal">Batal</button>
-      <button type="button" class="pil jingga" data-mulai>${hit?(pilihan.jumlahH==='1'?'Mulai soal':`Mulai ${pilihan.jumlahH} soal`):'Mulai kuis'}</button></div>
+      <button type="button" class="pil jingga" data-mulai>${hit?'Mulai soal':'Mulai kuis'}</button></div>
   </form>`;
+}
+
+// Gambar ulang tanpa memindah posisi gulir dan fokus, supaya pengguna tidak perlu menggulir lagi.
+function gambarUlangDialog(pemilihFokus){
+  const gulir=document.querySelector('.dlgIsi')?.scrollTop||0;
+  gambarDialog();
+  document.querySelector('.dlgIsi').scrollTop=gulir;
+  document.querySelector(`#dlg ${pemilihFokus}`)?.focus({preventScroll:true});
 }
 
 /* ============ Rute dan interaksi ============ */
@@ -907,8 +918,8 @@ document.querySelectorAll('input[name=k]').forEach(r=>r.onchange=()=>{kosong=r.v
 const toast=document.getElementById('toast'), dlg=document.getElementById('dlg'); let jeda;
 function kabar(t){document.getElementById('pesan').textContent='Mockup: '+t;toast.classList.add('tampil');clearTimeout(jeda);jeda=setTimeout(()=>toast.classList.remove('tampil'),4500);}
 document.addEventListener('click',e=>{
-  const g=e.target.closest('[data-g]'); if(g){pilihan[g.dataset.g]=g.dataset.v;gambarDialog();return;}
-  const bp=e.target.closest('[data-babpilih]'); if(bp){const i=+bp.dataset.babpilih;pilihan.babDipilih.has(i)?pilihan.babDipilih.delete(i):pilihan.babDipilih.add(i);gambarDialog();return;}
+  const g=e.target.closest('[data-g]'); if(g){pilihan[g.dataset.g]=g.dataset.v;gambarUlangDialog(`[data-g="${g.dataset.g}"][data-v="${g.dataset.v}"]`);return;}
+  const bp=e.target.closest('[data-babpilih]'); if(bp){const i=+bp.dataset.babpilih;pilihan.babDipilih.has(i)?pilihan.babDipilih.delete(i):pilihan.babDipilih.add(i);gambarUlangDialog(`[data-babpilih="${i}"]`);return;}
   if(e.target.closest('[data-mulai]')){ const babs=babTerpilih(); if(!babs.length){kabar('Pilih minimal satu bab dulu.');return;} dlg.close();
     if(pilihan.jenis==='kuis'){kabar(`Kuis ${pilihan.jumlahK} soal dimulai`);return;}
     const tk=pilihan.tingkat==='auto'?tingkatOtomatis(babs[0]):pilihan.tingkat;
@@ -934,6 +945,16 @@ document.addEventListener('submit',e=>{ if(!e.target.matches('[data-nomor]'))ret
   const v=document.getElementById('noSoal').value.trim(), salah=cekKode(v);
   if (!salah){ mulaiKerja(4821,'Menengah',0,null); return; }
   nomorSalah=true; pesanNomor=salah; isiNomor=v; gambar(); document.getElementById('noSoal').focus(); });
+// Masker nomor soal: huruf besar, O jadi 0, I/L jadi 1, simbol lain dibuang, tanda hubung muncul sendiri setelah 3 simbol.
+function masker(teks){
+  const t=teks.toUpperCase().replace(/O/g,'0').replace(/[IL]/g,'1').replace(/[^0-9A-Z*~$=]/g,'');
+  const depan=[...t.slice(0,5)].filter(c=>B32.includes(c)).join(''), cek=depan.length===5?t.slice(5).slice(0,1):'';
+  const isi=(depan+cek).slice(0,6);
+  return isi.length>3?isi.slice(0,3)+'-'+isi.slice(3):isi;
+}
+document.addEventListener('input',e=>{ if(e.target.id!=='noSoal')return; const el=e.target, akhir=el.selectionStart===el.value.length;
+  el.value=masker(el.value); if(akhir) el.setSelectionRange(el.value.length,el.value.length);
+  if(nomorSalah){nomorSalah=false; const p=document.getElementById('pesanNomor'); p.textContent=''; p.classList.remove('salah');} });
 document.getElementById('urung').onclick=()=>toast.classList.remove('tampil');
 gambar();
 </script>
