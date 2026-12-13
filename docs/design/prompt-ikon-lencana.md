@@ -11,7 +11,8 @@ Dipakai di Latihan v2 (`mockup-latihan-per-bab-v2.html`, `LENCANA`). Ditulis 202
 
 ## Cara pakai
 
-1. Tempel **Prompt induk** di bawah, lalu minta 3 dulu: Pengembara, Burung Hantu, Penjinak 'Aul. Gaya dipilih dari tiga itu.
+1. Tempel **Prompt induk** di bawah, lalu minta 3 dulu. Uji pertama (Pembuka, Tak Putus, Pengembara, 2026-12-13): Pengembara paling cocok;
+   Pembuka dan Tak Putus tenggelam karena memakai teal tua yang sama dengan latar, jadi prompt sudah direvisi. Ulangi dua itu dulu.
 2. Setelah gaya cocok, lanjutkan per 4 lencana dalam percakapan yang sama, dengan kalimat
    "Same style as before. Next: …" + baris dari tabel.
 3. Simpan sebagai `lencana-<slug>.png` (slug di tabel), 1024×1024, latar transparan.
@@ -27,23 +28,24 @@ Output for every badge:
 - One square PNG, 1024x1024, fully transparent background.
 - Only the central illustration. NO frame, NO border, NO hexagon, NO circle plate, NO ribbon, NO text,
   NO letters, NO numbers. The app draws the hexagon frame and tier metal (bronze/silver/gold) itself.
-- Keep the whole subject inside a centered circle of about 70% of the canvas, with breathing room.
-- The illustration will sit on a dark colored hexagon (I give you the hex code per badge), so use
-  light, warm, high-contrast colors for the subject and a subtle light rim so it reads on dark.
+- Make the subject BIG: it should fill about 85% of the canvas, centered, with only a small margin.
+- The illustration will sit on a DARK colored hexagon (I give you the hex code per badge). The subject
+  must pop on that dark color: use light and warm colors for its main shapes, and NEVER use dark teal,
+  navy, or any color close to the badge's background hex for large areas of the subject.
 
 Style:
 - Flat sticker illustration with soft two-tone cel shading, rounded friendly shapes, slightly playful.
 - Clean dark outline in #14181a, about 2-3% of canvas width, consistent on every badge.
-- Palette built from: cream #eef3e8, sage #b9d4c0, deep teal #0f3a32, warm orange #f2682a,
-  soft gold #e2b23a, plus white. One accent color per badge at most.
-- One clear subject, readable at 44 px. Simple silhouettes, no tiny details, no clutter.
+- Palette for the subject: cream #fbf3df, warm white, sage #b9d4c0, warm orange #f2682a,
+  soft gold #e2b23a, light coral #f6a38a. Dark ink only for outlines and tiny details.
+- One clear subject, readable at 44 px. Big simple silhouettes, few parts (e.g. 7 chain links, not 12), no clutter.
 - Same lighting (soft, from top-left), same outline weight and same level of detail on every badge,
   so the set looks like one family.
 
 Avoid:
 - Religious symbols or worship imagery (no mosque, crescent, lantern, prayer, Arabic script, Quran).
 - Realistic human faces; hands or simple figures are fine. Animals are welcome.
-- Emoji look, 3D render, glossy plastic, heavy gradients, glow, sparkles, stars, magic wands,
+- Emoji look, 3D render, glossy plastic, heavy gradients, glow or light flares, sparkles, stars, magic wands,
   robots, generic trophies, generic AI imagery.
 
 Start with these three so I can approve the style:
@@ -53,8 +55,8 @@ Start with these three so I can approve the style:
 
 | Nama | Slug | Kelompok | Latar | Untuk apa | Ide ilustrasi (tempel kolom ini ke GPT) |
 |---|---|---|---|---|---|
-| Pembuka | pembuka | Perjalanan | #1f4d5c | soal hitung pertama | A notebook cover swinging open with a ribbon bookmark flying out, first page glowing warmly |
-| Tak Putus | tak-putus | Perjalanan | #0f5a4a | hari berlatih berturut-turut | An unbroken paper chain of looped links curling in a circle, each link a different warm tone |
+| Pembuka | pembuka | Perjalanan | #1f4d5c | soal hitung pertama | A cream-colored notebook with an orange cover swinging open, a ribbon bookmark flying out |
+| Tak Putus | tak-putus | Perjalanan | #0f5a4a | hari berlatih berturut-turut | A chunky paper chain of 7 thick links in a gentle arc, cream, orange and gold, no dark links |
 | Pengembara | pengembara | Perjalanan | #0f3a38 | mencoba banyak bab | A brass compass resting on a folded map with a dotted trail winding across it |
 | Penguasa Bab | penguasa-bab | Perjalanan | #5a3d0f | bab sampai Dikuasai | A neat stack of three books with a small orange flag planted on top |
 | Pulang Kampung | pulang-kampung | Perjalanan | #35506b | kembali setelah lama tidak berlatih | A small cozy house with a lit window and a path of footprints leading back to its door |
@@ -73,7 +75,8 @@ Start with these three so I can approve the style:
 | Ayam Jago | ayam-jago | Momen langka | #7a4a12 | benar pukul 04.00–06.00 | A proud rooster crowing on a fence post with the sun just peeking over a hill |
 | Pelari Maraton | pelari-maraton | Momen langka | #7a1f2b | 5 soal Sulit dalam sehari | A running shoe mid-stride breaking through a finish-line ribbon |
 | Pejuang Akhir Pekan | pejuang-akhir-pekan | Momen langka | #264d3a | berlatih tiap Sabtu dan Minggu | A small backpack leaning on two stacked calendar tiles, a pencil tucked in its pocket |
-| Sebulan Penuh | sebulan-penuh | Momen langka | #3b2a5c | 20 hari berlatih dalam sebulan | A monthly calendar sheet with almost every square filled by small check marks |
+| Ramadhan | ramadhan | Momen langka | #3b2a5c | 20 hari berlatih selama Ramadhan | A monthly calendar sheet with most squares checked, a small bowl of dates beside it (no crescent, no lantern) |
+| Musim (tantangan bulanan) | musim-<bulan>-<tahun> | Tantangan bulanan | berbeda per musim | misi satu bulan hijriah | A torn-off calendar page curling at the corner with one small motif of that month's mission (e.g. a tiny balance scale for 'aul/radd). Keep the calendar page the same every month, only the motif and accent color change |
 | Juara Tantangan | juara-tantangan | Bersama teman | #3b3f45 | menang tantangan teman | Two pencils crossed like friendly swords beneath a simple laurel wreath |
 
 ## Pengecekan sebelum dipakai
