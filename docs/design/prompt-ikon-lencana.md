@@ -13,6 +13,8 @@ Dipakai di Latihan v2 (`mockup-latihan-per-bab-v2.html`, `LENCANA`). Ditulis 202
 
 1. Tempel **Prompt induk** di bawah, lalu minta 3 dulu. Uji pertama (Pembuka, Tak Putus, Pengembara, 2026-12-13): Pengembara paling cocok;
    Pembuka dan Tak Putus tenggelam karena memakai teal tua yang sama dengan latar, jadi prompt sudah direvisi. Ulangi dua itu dulu.
+   Uji kedua (prompt revisi): ketiganya lolos, terbaca di latar gelap dan di 44 px. Gaya ini jadi acuan untuk sisa lencana;
+   kode menaruh gambar 58×58 di dalam segi enam (`gambarLencana`), jadi subjek yang memenuhi kanvas memang diharapkan.
 2. Setelah gaya cocok, lanjutkan per 4 lencana dalam percakapan yang sama, dengan kalimat
    "Same style as before. Next: …" + baris dari tabel.
 3. Simpan sebagai `lencana-<slug>.png` (slug di tabel), 1024×1024, latar transparan.
