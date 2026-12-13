@@ -6,6 +6,8 @@
 import type { KasusSoal } from '@waris/content';
 import type { Ruleset } from '@waris/engine';
 import { angkaLatin } from './angka.js';
+import { adalahKodeGenerator } from './bank/kodeSoal.js';
+import { REVISI_SOAL_BANK, soalHitungDariKode } from './bank/soalBank.js';
 import { jalankan, jenisSoalDari } from './jalankan.js';
 import { kasusDariSoal } from './soal.js';
 import type { IsianGharqa, JenisSoal, ModeSoal } from './kejadian.js';
@@ -20,6 +22,7 @@ const PANJANG_ISIAN_MAKS = 40;
 const POLA_UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 const POLA_SOAL_KURASI = /^[A-Za-z0-9-]{1,40}$/;
 const POLA_SOAL_POLA = /^[a-z0-9-]{1,60}@\d{1,4}#\d{1,10}$/;
+const PANJANG_KODE_BANK_MAKS = 200; // sama dengan check `bank_soal.kode`
 const POLA_BULAT = /^\d{0,6}$/;
 const AKSI_SAH = ['buka', 'periksa', 'kirim', 'lihatJawaban', 'petunjuk', 'bukaKolom'] as const;
 const MODE_SAH = ['latihan', 'ujian'] as const;
@@ -31,7 +34,9 @@ const DETIK_AKTIF_MAKS = 86_400; // sehari; sama dengan check `percobaan_soal.de
 
 export type AksiKiriman = (typeof AKSI_SAH)[number];
 export interface Kiriman {
-  id: string; idSesiSoal: string; soalId: string; revisiSoal: string;
+  id: string; idSesiSoal: string; soalId: string;
+  /** null hanya untuk soal bank (kode generator): tak ada baris `revisi`, kasus diurai dari kodenya. Soal kurasi wajib uuid revisi terbit. */
+  revisiSoal: string | null;
   mode: ModeSoal; aksi: AksiKiriman; isian: IsianTabel | null; jangkar: Jangkar | null; gharqa: IsianGharqa | null;
   /** Hanya aksi petunjuk dan bukaKolom (tangga bantuan, mode latihan). */
   bantuan: BantuanKiriman | null; dimulaiPada: string | null;
@@ -56,8 +61,11 @@ export function bacaKiriman(mentah: unknown, ukuranBadan: number): HasilCatat<{ 
   if ('user_id' in mentah || 'userId' in mentah) return tolak('USER_ID_DILARANG');
   if (Object.keys(mentah).some(kunci => !KUNCI_SAH.includes(kunci))) return tolak('KUNCI_TIDAK_DIKENAL');
   const { id, idSesiSoal, revisiSoal, soalId, mode, aksi, isian, jangkar, gharqa, bantuan, dimulaiPada, detikAktif } = mentah;
-  if (!adalahTeks(id, POLA_UUID) || !adalahTeks(idSesiSoal, POLA_UUID) || !adalahTeks(revisiSoal, POLA_UUID)) return tolak('ID_TIDAK_SAH');
-  if (typeof soalId !== 'string' || !(POLA_SOAL_KURASI.test(soalId) || POLA_SOAL_POLA.test(soalId))) return tolak('SOAL_ID_TIDAK_SAH');
+  if (!adalahTeks(id, POLA_UUID) || !adalahTeks(idSesiSoal, POLA_UUID)) return tolak('ID_TIDAK_SAH');
+  const soalBank = typeof soalId === 'string' && soalId.length <= PANJANG_KODE_BANK_MAKS && adalahKodeGenerator(soalId);
+  if (typeof soalId !== 'string' || !(soalBank || POLA_SOAL_KURASI.test(soalId) || POLA_SOAL_POLA.test(soalId))) return tolak('SOAL_ID_TIDAK_SAH');
+  // Soal bank tanpa revisi, soal lain wajib punya (SQL `catat_percobaan` menjaga hal yang sama terhadap `bank_soal`).
+  if (soalBank ? revisiSoal !== undefined && revisiSoal !== null : !adalahTeks(revisiSoal, POLA_UUID)) return tolak('ID_TIDAK_SAH');
   if (!MODE_SAH.includes(mode as ModeSoal)) return tolak('MODE_TIDAK_SAH');
   if (!AKSI_SAH.includes(aksi as AksiKiriman)) return tolak('AKSI_TIDAK_SAH');
   if (dimulaiPada !== undefined && dimulaiPada !== null && (typeof dimulaiPada !== 'string' || Number.isNaN(Date.parse(dimulaiPada)))) return tolak('WAKTU_TIDAK_SAH');
@@ -76,7 +84,7 @@ export function bacaKiriman(mentah: unknown, ukuranBadan: number): HasilCatat<{ 
   // `buka` tidak membawa isian; periksa dan kirim wajib; lihatJawaban boleh tanpa.
   if ((aksi === 'buka' || AKSI_BANTUAN.includes(aksi as AksiKiriman)) && (adaIsian || jangkarSah.nilai !== null)) return tolak('BUKA_TANPA_ISIAN');
   if ((aksi === 'periksa' || aksi === 'kirim') && !adaIsian) return tolak('ISIAN_WAJIB');
-  return { ok: true, kiriman: { id, idSesiSoal, soalId, revisiSoal, mode: mode as ModeSoal, aksi: aksi as AksiKiriman,
+  return { ok: true, kiriman: { id, idSesiSoal, soalId, revisiSoal: soalBank ? null : revisiSoal as string, mode: mode as ModeSoal, aksi: aksi as AksiKiriman,
     isian: isianSah.nilai, jangkar: jangkarSah.nilai, gharqa: gharqaSah.nilai, bantuan: bantuanSah.nilai, dimulaiPada: (dimulaiPada as string | null | undefined) ?? null,
     detikAktif: (detikAktif as number | null | undefined) ?? null } };
 }
@@ -131,6 +139,12 @@ function bacaJangkar(mentah: unknown): HasilCatat<{ nilai: Jangkar | null }> {
 }
 
 export interface SoalDimuat { kasus: KasusSoal; revisiId: string }
+
+/** Soal bank dari kodenya (tanpa basis data); null bila kode tak terbaca, engine tak mendukung, atau soal tak bisa dinilai. */
+export function muatSoalBank(kode: string): SoalDimuat | null {
+  const soal = soalHitungDariKode(kode, () => '');
+  return soal ? { kasus: soal.kasus, revisiId: REVISI_SOAL_BANK } : null;
+}
 export interface Penilaian {
   jenisSoal: JenisSoal;
   ruleset: Ruleset;
