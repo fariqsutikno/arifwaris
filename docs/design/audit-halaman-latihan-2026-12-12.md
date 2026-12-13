@@ -417,3 +417,26 @@ Keputusan pemilik yang masih terbuka: daftar dan syarat lencana, apakah radar mi
 - **Pengelompokan bab untuk radar**: Dasar-dasar (Tirkah, Ahli waris) · Furudh dan ashabah · Hajb · Hisab (Asal masalah, 'Aul dan radd) · Kasus khusus (Kakek, Kasus bernama, Haml dkk.) · Munasakhat. Nilai kelompok = rata-rata tingkat bab di dalamnya, dibulatkan ke bawah.
 - Jumlah awal rekor waktu (3 bab) dan lencana di profil (8): dipilih supaya pendek di HP, belum diuji.
 - Warna isi tiap lencana dan nama lencana: usulan, bebas diganti.
+
+## 14. Putaran 9 (2026-12-13): profil dipoles
+
+| Masalah | Keputusan |
+|---|---|
+| Kepala masih ramai | Angka total di kepala dihapus (sudah ada di Minggu ini dan bagian bawah). Status publik/pribadi digabung ke baris meta, bukan elemen terpisah. Urutan: nama, @nama pengguna + panggilan, peran, bio, meta, aksi. |
+| Nama lengkap, panggilan, dan nama pengguna tertukar | Tiga peran jelas: **nama lengkap** = judul besar (juga di sertifikat); **@nama pengguna** = alamat unik, tampil dalam blok huruf monospace seperti GitHub/X; **nama panggilan** = untuk sapaan ("Dipanggil Aisyah"). Form Edit profil menjelaskan pemakaian tiap nama di bawah isiannya. |
+| Titik hari tanpa nama hari | Huruf S S R K J S M di bawah tiap titik; hari ini ditebalkan. |
+| Radar terlalu besar di HP | Lebar maksimal 320px di HP; viewBox dilebarkan supaya label panjang tidak terpotong. |
+| Modal lencana kurang hidup | Panggung berwarna isi lencana dengan sinar berputar pelan (mati bila pengguna memilih kurangi gerak), lencana muncul dengan animasi singkat, chip tingkat. Bukti ("yang sudah kamu lakukan") jadi angka besar + bilah. Kriteria dan tangga digabung jadi satu daftar bertingkat: Didapat (tanggal) / n lagi / Terkunci. Fokus pindah ke judul, bukan ke tautan "Semua lencana". |
+
+### Usulan pengelompokan radar (pilih lewat panel mockup "Kelompok radar")
+| Usulan | Sumbu | Dasar pemikiran |
+|---|---|---|
+| A. 6 tema materi | Dasar-dasar, Furudh dan ashabah, Hajb, Hisab, Kasus khusus, Munasakhat | Mengikuti tema bab. |
+| B. 5 langkah menghitung | Mengenal ahli waris, Menyaring (hajb), Membagi bagian, Menghitung angka, Kasus lanjutan | Mengikuti urutan kerja pipeline (bab 00.2): orang tahu di langkah mana ia lemah. |
+| C. 4 jenis kemampuan | Memahami konsep, Menentukan bagian, Menghitung, Kasus khusus | Paling ringkas; mirip pembagian ranah kognitif (paham, menerapkan, menganalisis). |
+| D. 8 sumbu rinci | Dasar-dasar, Furudh, Ashabah, Hajb, Hisab, Kakek, Munasakhat, Kasus khusus | Paling dekat ke per bab, masih di bawah batas ~8 sumbu. |
+
+ASUMSI: belum ada yang diuji ke pengguna; pemilik memilih satu, sisanya dihapus.
+
+### Urutan bagian profil (tetap)
+Identitas, Minggu ini, Penguasaan, Lencana, Rekor, Hasil + hari berlatih, Di sekitarmu. Dari yang paling sering dicari (kemajuan terbaru) ke yang rinci; perbandingan sosial terakhir agar tidak jadi kesan pertama (Festinger 1954, teori perbandingan sosial; efek negatif perbandingan ke atas pada motivasi belajar).
