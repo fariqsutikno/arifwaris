@@ -10,7 +10,7 @@ import { susunSoalGharqa } from '../tabel/susunGharqa.js';
 import { susunTabelSoal } from '../tabel/susun.js';
 import { soalDariKode, type SoalDariKode } from './soalDariKode.js';
 
-/** Penanda revisi untuk soal bank: tak ada baris `revisi` (kode bisa diurai); server belum menerima percobaan soal bank. */
+/** Penanda revisi untuk soal bank di perangkat: tak ada baris `revisi` (kode bisa diurai). Ke server dikirim sebagai null (apps/web/src/akun/kiriman.ts). */
 export const REVISI_SOAL_BANK = 'bank';
 
 /** Soal bank tak punya bab KB; layar memakai nama "Soal dari bank" menggantikan judul bab. */

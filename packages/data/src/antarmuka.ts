@@ -132,7 +132,7 @@ export interface Kegiatan {
 
 /** Yang dikirim klien ke `catat-percobaan` (spec 2.6): hanya isian dan klik pelajar; benar, XP, waktu, versi milik server. */
 export interface KirimanPercobaan {
-  id: string; idSesiSoal: string; soalId: string; revisiSoal: string; mode: 'latihan' | 'ujian';
+  id: string; idSesiSoal: string; soalId: string; /** null = soal bank (tak punya baris `revisi`). */ revisiSoal: string | null; mode: 'latihan' | 'ujian';
   aksi: 'buka' | 'periksa' | 'kirim' | 'lihatJawaban' | 'petunjuk' | 'bukaKolom'; isian: unknown; jangkar: unknown; /** Soal gharqa saja (menggantikan isian/jangkar). */ gharqa?: unknown; /** Petunjuk dan bukaKolom saja. */ bantuan?: unknown; dimulaiPada: string;
 }
 export interface HasilPercobaanServer { duplikat: boolean; diterimaPada: string; hasilKolom: unknown; benarSemua: boolean | null }
@@ -144,7 +144,7 @@ export class GalatPercobaan extends Error {
 }
 /** Baris percobaan_soal milik pengguna, apa adanya dari server (camelCase). */
 export interface BarisPercobaanServer {
-  id: string; idSesiSoal: string; soalId: string; revisiSoal: string; jenisSoal: string; mode: 'latihan' | 'ujian'; aksi: string;
+  id: string; idSesiSoal: string; soalId: string; revisiSoal: string | null; jenisSoal: string; mode: 'latihan' | 'ujian'; aksi: string;
   isian: unknown; jangkar: unknown; hasilKolom: unknown; benarSemua: boolean | null; dimulaiPadaKlien: string | null; diterimaPada: string; versi: unknown;
 }
 
