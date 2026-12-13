@@ -163,3 +163,106 @@ Setiap elemen harus menjawab satu pertanyaan nyata pelajar pada saat itu, dan me
 - "Soal pilihan tim": "tim" tidak dikenal pelajar dan pembedaannya tidak dibutuhkan; soal kurasi ikut diberikan lewat "Beri aku soal". **Perlu keputusan pemilik** bila soal kurasi tetap ingin ditonjolkan.
 - "Papan peringkat lengkap": keputusan pemilik, fokus ke kemajuan diri.
 - Rumus XP di kartu: pindah ke "Cara dapat XP" yang dibuka bila perlu.
+
+## 9. Putaran 4 (2026-12-13): skor pemilik 60/100, dasar bentuk, urutan, penempatan
+
+### Masukan pemilik yang diolah
+1. Bentuk (daftar, kisi, chip, kartu), penempatan, dan urutan tiap elemen harus punya alasan, bukan hanya isinya.
+2. Nomor soal bisa dimasukkan langsung di Latihan dan halaman bab, tidak harus lewat Riwayat.
+3. Siapkan jalan untuk fitur **Tantang teman** (battle).
+4. Soal hitung punya **stopwatch** (selalu mencatat) dan pilihan **batas waktu**, diatur di "Beri aku soal". Riwayat menunjukkan lama pengerjaan. Statistik waktu dipisah per bab dan tingkat, ada rekor.
+5. Profil latihan dipindah keluar dari Latihan dan menjadi **profil pengguna** yang bisa dibagikan (portofolio, seperti LinkedIn).
+6. Teks meta seperti "Soal hitung Menengah · 1 dari 4 kolom terisi · Tadi pagi, 07.15", "Soal hitung dan kuis", "Berikutnya: soal Dasar", "10 soal pilihan ganda tentang aturan…" tidak membantu. Kartu harus setara aplikasi yang dikenal rapi.
+7. Soal pilihan tim tidak ditampilkan lagi (keputusan final).
+
+### Riset tambahan
+| Pertanyaan | Temuan | Sumber |
+|---|---|---|
+| Urutan isian di formulir | Urutkan supaya usaha paling kecil: yang dikenal dulu, yang penting dulu, **pertanyaan yang bergantung diletakkan setelah yang menentukannya**, sederhana ke rumit | [NN/g, 4 principles to reduce cognitive load](https://www.nngroup.com/articles/4-principles-reduce-cognitive-load/) |
+| Kapan chip, radio, segmented | Segmented: 2–5 pilihan saling meniadakan dan pendek. Radio: satu pilihan dengan label panjang/penjelasan. Chip: banyak pilihan sekaligus (multi-select) atau saringan; saringan yang kategorinya bebas jangan dibuat segmented | [Apple HIG segmented](https://developer.apple.com/design/human-interface-guidelines/segmented-controls), [SAP chips](https://www.sap.com/design-system/fiori-design-android/v26-4/components/input-and-selection/chips/usage), [Innovaccer](https://design.innovaccer.com/components/segmentedControl/usage/), [Toyota](https://dx-playbook-prev.toyota-europe.com/cds/components/forms/segmented-control/) |
+| Kartu status pesanan (Grab, Gojek) | Inti kartu = status sekarang + perkiraan berikutnya + satu aksi; kartu dipecah jadi bagian tetap (judul, status, kemajuan, aksi) supaya konsisten antar jenis | [Grab Live Activity](https://www.grab.com/inside-grab/stories/live-activities-grab-lock-screen-ios-apple/), [Grab Android](https://noise.getoto.net/2024/09/23/bringing-grabs-live-activity-to-android-enhancing-user-experience-through-custom-notifications/), [JET order tracking](https://medium.com/jetux/redesigning-our-global-order-tracking-experience-1f0fd7c91418) |
+| Cara menulis kemajuan | Orang mempercepat usaha saat jarak ke tujuan makin dekat (goal-gradient); menyebut **sisa** lebih memotivasi daripada menyebut aturan | [Kivetz dkk. 2006](https://business.columbia.edu/faculty/research/goal-gradient-hypothesis-resurrected-purchase-acceleration-illusionary-goal), [Nunes & Drèze 2006](https://msbfile03.usc.edu/digitalmeasures/jnunes/intellcont/Endowed%20Progress%20Effect-1.pdf) |
+| Apakah tekanan waktu merugikan | Latihan berwaktu berisiko rendah tidak banyak menambah cemas dan memperkuat kelancaran, **asal setelah pelajar bisa menghitung dengan benar**; tekanan waktu menaikkan stres saat belajar | [EdWeek 2024](https://www.edweek.org/teaching-learning/do-timed-tasks-really-worsen-math-anxiety/2024/08), [York 2023](https://www.yorku.ca/ncepeda/publications/JWRM2023.pdf), [Frontiers 2017](https://pmc.ncbi.nlm.nih.gov/articles/PMC5585192) |
+| Rekor waktu yang adil | Speedcubing memakai rekor tunggal + rata-rata 5 terakhir (Ao5); Strava memberi rekor per segmen, bukan rekor global. Artinya waktu hanya dibandingkan pada lintasan yang sama | Praktik WCA dan Strava |
+| Profil yang dibagikan | LeetCode: jumlah soal per tingkat kesulitan + kalender kiriman; LinkedIn: "lihat sebagai pengunjung"; Chess.com: tantang teman dari profilnya atau tautan pendek | [Chess.com bantuan](https://support.chess.com/article/1241-how-do-i-play-a-friend) |
+
+### Prinsip menulis teks yang dipakai
+- **Label + nilai**, bukan kalimat, untuk informasi yang dipindai ("Kolom Saham", "4:12"). Kalimat hanya untuk perintah.
+- **Tandai pengecualian, bukan yang biasa.** Sembilan bab punya soal hitung dan kuis; hanya dua yang "Kuis saja" yang diberi tanda.
+- **Sebut sisa, bukan aturan.** "1 soal Dasar lagi" menggantikan "Soal Dasar benar tanpa petunjuk 1 dari 3".
+- Tidak ada teks yang mengulang apa yang sudah terlihat (judul "Kuis bab" sudah berarti pilihan ganda tentang aturan bab itu; arti jenis dijelaskan sekali di dialog lewat contoh).
+
+### Keputusan per elemen: bentuk, letak, urutan
+
+**Seluruh halaman Latihan**
+| Elemen | Bentuk dan alasannya | Letak dan alasannya |
+|---|---|---|
+| Kotak **Nomor soal** | Isian teks + tombol, karena nomornya diketik/ditempel. Divalidasi dengan simbol cek | Di area judul **setiap** halaman Latihan (Latihan, bab, riwayat), di posisi yang sama, seperti kolom cari. Satu komponen di satu posisi tetap = mudah ditemukan ulang (konsistensi, hukum Jakob). Membuka nomor dari Riwayat tidak masuk akal karena nomor itu belum pernah dikerjakan |
+| Avatar di navigasi → **Profil** | Ikon avatar, pola baku letak profil | Kanan atas, tempat yang diharapkan orang; profil bukan bagian Latihan |
+
+**Halaman Latihan**, urutan dari aksi tercepat ke yang paling butuh usaha:
+1. **Judul + Beri aku soal + Nomor soal.** Dua jalan masuk tercepat (satu ketuk, atau satu ketik).
+2. **Lanjutkan** (hanya bila ada). Pekerjaan yang terputus paling mungkin ingin diselesaikan dan biayanya paling kecil (kerja sudah tersimpan).
+3. **Pilih bab.** Paling butuh usaha (memindai 11 bab), jadi paling bawah.
+
+| Elemen | Bentuk dan alasannya |
+|---|---|
+| Lanjutkan | **Kartu** dalam kisi `auto-fit`: tiap item benda tersendiri dengan satu aksi, jumlahnya kecil (maks. 3) dan tidak perlu dibandingkan. `auto-fit` membuat 1 kartu melebar penuh, jadi tidak ada kartu yatim. Isi kartu mengikuti pola kartu pesanan: **apa** (bab) → **jenis dan tingkat** (label, bukan chip yang bisa diklik) → **sampai mana** (garis 4 kolom bernama, "Lanjut di kolom Saham") → **waktu berjalan** → aksi **Lanjutkan**. "Buang" ditaruh sebagai tautan kecil karena jarang dipakai dan merusak |
+| Pilih bab | **Daftar** (11 benda sejenis yang dibandingkan). Urutan tetap = urutan bab di Belajar, supaya posisi bab tidak pindah-pindah dan cocok dengan materi. Baris: nomor → judul → tingkat (meter + kata). Baris kedua hanya bila mengubah keputusan: "Dilatih 3 hari lalu" (jarak latihan menentukan perlu diulang atau tidak), tanda **Kuis saja** (pengecualian), tanda **Sedang dipelajari** (bab yang sedang dibaca di Belajar) |
+| Arti tingkat | Tautan lipat, karena hanya perlu sekali |
+
+**Dialog Beri aku soal**, urutan mengikuti ketergantungan (NN/g): jenis menentukan bab mana yang tersedia (bab 1–2 kuis saja) dan pilihan jumlah; bab menentukan tingkat otomatis; jenis dan tingkat menentukan apakah batas waktu masuk akal.
+| Urutan | Elemen | Bentuk dan alasannya |
+|---|---|---|
+| 1 | Jenis | **Dua kartu pilihan** dengan contoh tampilan soal. Saling meniadakan, dan konsepnya belum dikenal, jadi perlu diperlihatkan (kenali, bukan ingat) |
+| 2 | Bab | **Radio daftar** karena labelnya panjang dan tiap pilihan perlu keterangan; keterangan menyebut hasilnya ("Ashabah", "Hajb, 'Aul dan radd"), jadi pelajar tahu apa yang didapat sebelum memilih. "Pilih sendiri" membuka **chip** bab karena boleh pilih banyak |
+| 3 | Tingkat | **Segmented** (Otomatis, Dasar, Menengah, Sulit): pendek, saling meniadakan, berurutan |
+| 4 | Jumlah | **Segmented** (1/3/5 atau 5/10/20) |
+| 5 | Pilihan lain (terlipat) | Ringkasannya ditulis di judul lipatan ("Stopwatch · boleh petunjuk · campur"), jadi pilihan tersembunyi tetap terlihat nilainya. Isinya: **Waktu** (segmented Stopwatch / Batas waktu → segmented 5/10/15 menit), Petunjuk, Utamakan. Waktu ditaruh di sini karena stopwatch selalu jalan dan batas waktu jarang dipakai |
+| – | Tombol | Batal (garis) + Mulai (jingga) di kaki dialog, tetap terlihat saat isi digulir |
+
+**Halaman bab**, urutan dari "apa yang harus kulakukan" ke "apa saja yang ada" ke "apa yang sudah terjadi" (piramida terbalik):
+| Elemen | Bentuk dan alasannya |
+|---|---|
+| Kepala: nomor bab, judul, tingkat, aksi utama, nomor soal | Satu aksi utama = langkah yang disarankan |
+| **Menuju [tingkat berikut]** | Tangga 1–4 bernomor (posisi) di atas, lalu tiap syarat sebagai baris: **titik-titik** untuk syarat hitungan kecil (●●○, lebih cepat dibaca daripada "1 dari 3"), garis dengan penanda 70% untuk syarat nilai, kalimat sisa ("1 soal Dasar lagi, tanpa petunjuk"), tombol per syarat |
+| **Soal hitung** dan **Kuis bab** berdampingan | Dua jalur setara, dibandingkan, jadi dua kolom sama besar. Soal hitung berbentuk **tabel** (baris = tingkat, kolom = benar tanpa petunjuk, rekor waktu, aksi) karena isinya atribut yang dibandingkan antar tingkat. Kuis bab: meta "10 soal · sekitar 10 menit", nilai terbaik besar, dua cara mengerjakan |
+| Riwayat di bab ini | Tabel ringkas 5 baris, sama dengan halaman Riwayat |
+
+**Riwayat**: tabel karena tiap baris punya atribut yang sama dan dibandingkan. Urutan kolom: nomor soal (identitas) → bab → tingkat → hasil (paling sering dipindai) → **waktu** (soal hitung saja; tanda **Rekor** bila rekor bab dan tingkat itu) → kapan → Buka. Saringan berbentuk **chip** karena kategorinya bebas satu sama lain.
+
+**Mengerjakan soal hitung** (baru, bagian atas layar saja): nomor soal, tingkat, **stopwatch** atau **sisa waktu**, tombol sembunyikan waktu (pelajar yang cemas tetap bisa fokus, waktu tetap dicatat), petunjuk, simpan dan keluar.
+- Stopwatch menghitung **waktu aktif**: berhenti saat halaman ditinggal, supaya rekor tidak rusak karena ditinggal makan.
+- Batas waktu habis tidak menggagalkan soal; soal ditandai "lewat batas" dan boleh diselesaikan (berisiko rendah, sesuai riset).
+- Dialog menyarankan batas waktu hanya untuk tingkat yang sudah Paham.
+
+**Statistik waktu (aturan)**
+- Hanya soal hitung yang **benar tanpa petunjuk** yang masuk rekor dan rata-rata; dengan petunjuk atau melihat jawaban tidak dihitung.
+- Dibandingkan hanya dalam pasangan **bab × tingkat**; tidak ada rata-rata waktu gabungan.
+- Ditampilkan **rekor** (tercepat) dan **rata-rata 5 terakhir** (seperti Ao5), karena satu rekor bisa kebetulan.
+
+**Profil (pengguna, bisa dibagikan)**
+| Urutan | Elemen | Bentuk dan alasannya |
+|---|---|---|
+| 1 | Identitas: nama, @nama, belajar sejak, Bagikan, Lihat sebagai pengunjung | Orang membuka profil untuk tahu "siapa ini" |
+| 2 | **Minggu ini** (hanya terlihat olehmu) | Pertanyaan pertama pemilik; ditandai pribadi |
+| 3 | Penguasaan bab: batang ringkas + radar + daftar Kuat / Perlu dilatih | Pertanyaan pertama pengunjung: "sejauh mana dia menguasai?" |
+| 4 | **Soal hitung selesai per tingkat** (Dasar/Menengah/Sulit) | Pola LeetCode; tingkat kesulitan memberi arti pada jumlah |
+| 5 | **Rekor waktu**: tabel bab × tingkat, isi rekor dan rata-rata 5 | Dua dimensi = tabel |
+| 6 | Hari berlatih (kalender) | Bukti konsistensi |
+| 7 | Di sekitarmu minggu ini (hanya terlihat olehmu) | Dorongan pribadi, tidak pantas di portofolio |
+- Profil publik **mati secara bawaan**; pemilik menyalakannya sendiri (privasi bawaan, UU PDP). Saat fitur ini dibangun, kebijakan privasi wajib diperbarui.
+
+### Persiapan Tantang teman (belum ditampilkan di layar)
+Elemen yang belum berfungsi tidak dipasang (tombol tanpa fungsi = cacat). Yang disiapkan putaran ini:
+1. **Nomor soal deterministik** → dua orang bisa mengerjakan soal yang persis sama.
+2. **Stopwatch waktu aktif** + aturan rekor → pembanding yang adil.
+3. **Profil dengan @nama** → tempat menantang dan menerima tantangan.
+
+Konsep nanti: tantangan **tidak serentak** (seperti catur harian Chess.com): penantang mengerjakan satu soal atau satu paket kuis, membagikan tautan, teman mengerjakan yang sama kapan saja. Pemenang ditentukan **benar dulu, lalu waktu**; memakai petunjuk = tidak ikut dibandingkan. Pintu masuk: layar hasil soal ("Tantang teman dengan soal ini") dan profil teman.
+
+### Dibuang putaran ini
+- Baris kedua "Soal hitung dan kuis", "Berikutnya: soal …" di daftar bab: tidak mengubah pilihan bab.
+- Kalimat penjelas di panel kuis dan soal hitung: mengulang judul.
+- Tautan Profil latihan di Latihan: profil pindah ke avatar.
+- Soal pilihan tim: keputusan pemilik, tidak ditampilkan.
