@@ -2,7 +2,7 @@
 -- Soal bank dicatat di server tanpa revisi (revisi_soal null): hanya untuk kode yang ada di bank_soal; soal kurasi tetap wajib revisi.
 -- hasil_soal mengambil modul/tingkat/label soal itu dari bank_soal.
 begin;
-select plan(11);
+select plan(12);
 
 insert into auth.users (id, email) values ('00000000-0000-0000-0000-0000000000b1', 'bank@tes.local');
 insert into entri_konten (id, jenis, slug) values ('00000000-0000-0000-0000-0000000000b2', 'soal_hitung', 'B-01');
@@ -36,6 +36,9 @@ select is((select h.modul from hasil_soal('00000000-0000-0000-0000-0000000000b1'
   '{3,4}'::smallint[], 'hasil_soal: modul soal bank dari bank_soal');
 select is((select concat_ws('|', h.tingkat, h.label, h.predikat, h.detik_aktif) from hasil_soal('00000000-0000-0000-0000-0000000000b1') h
     where h.soal_id = 'G1-B-000000000004J180'), 'sulit|{aul,radd}|mandiri|45', 'hasil_soal: tingkat, label, predikat mandiri, waktu aktif');
+
+-- XP server soal bank: bobot dari tingkat di bank_soal ('sulit' = 30), benar penuh mandiri = seluruh bobot.
+select is((select sum(xp)::int from xp_soal_baru('00000000-0000-0000-0000-0000000000b1') where soal_id = 'G1-B-000000000004J180'), 30, 'xp_soal_baru: soal bank sulit tanpa revisi = 30 XP');
 
 select * from finish();
 rollback;
