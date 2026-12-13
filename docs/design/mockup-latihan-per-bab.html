@@ -33,6 +33,22 @@ button{font-family:inherit}
 .logo{display:flex;align-items:center;gap:10px;font:700 18px var(--display)}
 .logo i{width:26px;height:26px;border-radius:50%;background:var(--orange);display:block}
 .navKanan{display:flex;align-items:center;gap:8px}
+button.avatar{border:0;cursor:pointer;padding:0}
+.menuAkun{position:fixed;inset:64px 16px auto auto;margin:0;min-width:200px;padding:6px;border:1px solid var(--line);border-radius:14px;background:#fff;box-shadow:0 12px 32px rgba(0,0,0,.14)}
+.menuAkun a,.menuAkun button{display:flex;width:100%;padding:10px 12px;border:0;background:none;border-radius:10px;font:500 15px var(--font);color:var(--ink);text-decoration:none;cursor:pointer;text-align:left}
+.menuAkun a:hover,.menuAkun button:hover,.menuAkun :focus-visible{background:var(--rest)}
+/* dialog pengaturan akun: dikelompokkan per urusan, tiap kelompok satu judul kecil */
+.grupAtur{border-top:1px solid var(--line);margin-top:20px;padding-top:4px}
+.grupAtur:first-of-type{border-top:0;margin-top:6px}
+.grupAtur h3{font:600 13px var(--font);color:var(--muted);text-transform:none;margin:14px 0 10px}
+.grupAtur .cek{margin-top:10px;align-items:flex-start}.grupAtur .cek input{margin-top:3px}
+.grupAtur .cek small{display:block;color:var(--muted);font-size:13px;margin-top:2px}
+.daftarTautan{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.daftarTautan li{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:baseline;font-size:14px}
+.daftarTautan code{font:500 13.5px ui-monospace,SFMono-Regular,Menlo,monospace}
+.tautanData{display:flex;flex-wrap:wrap;gap:8px 20px;font-size:14.5px}
+a.bahaya,.bahaya{color:var(--bad)}
+.pil.merah{background:var(--bad);color:#fff}
 .menu{display:flex;gap:4px;font-size:14px}
 .menu a{font-weight:500;padding:8px 16px;border-radius:999px;color:#fff;text-decoration:none}
 .menu a[aria-current]{background:rgba(255,255,255,.92);color:var(--ink);font-weight:600}
@@ -563,7 +579,14 @@ const PENGGUNA = {nama:'Nur Aisyah Rahmawati', julukan:'PenaWaris', handle:'nur.
   kelas:'Kelas Faraidh Dasar, angkatan 3', tampilkanKelas:true};
 const PERAN = ['Pelajar atau santri','Mahasiswa','Dosen atau pengajar','Praktisi hukum','Karyawan','Lainnya'];
 // Fitur yang belum siap: tampil hanya bila saklar mockup "Fitur menyusul" dinyalakan.
+// Domain publik satu pintu: di aplikasi dibaca sekali dari konfigurasi (DOMAIN_PUBLIK), dipakai tautan profil, bagikan, dan OG.
+const DOMAIN_PUBLIK = 'arifwaris.id';
 const FITUR = {lencana:false, kelas:false};
+// Isian lama dari ModalProfil aplikasi (apps/web/src/akun/ModalProfil.tsx), dipindah ke Pengaturan akun.
+const PENGATURAN = {ikutPapan:true, pushStreak:true, pushPeringkat:true, zona:'Asia/Jakarta'};
+const ZONA = [['Asia/Jakarta','WIB (Jakarta)'],['Asia/Makassar','WITA (Makassar)'],['Asia/Jayapura','WIT (Jayapura)']];
+const TAUTAN_DIBAGIKAN = [{slug:'waris-bapak-ahmad', akses:'Siapa pun yang punya tautan'},{slug:'kasus-nenek-fatimah', akses:'Hanya email tertentu'}];
+const KATA_HAPUS = 'hapus akunku';
 const inisial = nama => nama.split(/\s+/).filter(Boolean).slice(0,2).map(k=>k[0].toUpperCase()).join('');
 // Soal hitung yang selesai: [bab, tingkat, hasil, hari lalu, detik aktif]
 const SELESAI = [
@@ -674,7 +697,12 @@ const I={
 };
 const nav = () => `<div class="nav"><div class="logo"><i></i>Arif Waris</div>
   <div class="navKanan"><nav class="menu" aria-label="Menu utama"><a data-m="Ke Beranda">Beranda</a><a data-m="Ke Belajar">Belajar</a><a data-m="Ke Lab Hitung">Lab Hitung</a><a href="#/" aria-current="page">Latihan</a><a data-m="Ke Rujukan">Rujukan</a></nav>
-  <a class="avatar ${PENGGUNA.foto==='google'?'foto':''}" href="#/profil" aria-label="Profilmu">${isiAvatar()}</a></div></div>`;
+  <button class="avatar ${PENGGUNA.foto==='google'?'foto':''}" popovertarget="menuAkun" aria-label="Menu akun">${isiAvatar()}</button></div></div>
+  <div popover id="menuAkun" class="menuAkun" role="menu">
+    <a href="#/profil" role="menuitem">Profil</a>
+    <button type="button" role="menuitem" data-pengaturan>Pengaturan akun</button>
+    <a role="menuitem" data-m="Ke Papan peringkat">Papan peringkat</a>
+    <a role="menuitem" data-m="Keluar dari akun">Keluar</a></div>`;
 // Mockup belum punya foto asli; siluet abu-abu menandai tempat foto dari akun Google.
 const isiAvatar = (foto=PENGGUNA.foto, nama=PENGGUNA.nama) => foto==='google'?I.orang:inisial(nama);
 let pesanNomor=null, nomorSalah=false, isiNomor='';
@@ -1245,6 +1273,7 @@ function gambarEdit(salah=''){
       <p class="tanya" id="tFoto">Foto profil</p>
       <div class="fotoPilih"><span class="avatar besar ${draf.foto==='google'?'foto':''}" id="pratinjauFoto">${isiAvatar(draf.foto,draf.nama)}</span>
         <div class="seg" role="group" aria-labelledby="tFoto"><button type="button" data-gp="foto" data-v="google" aria-pressed="${draf.foto==='google'}">Foto akun Google</button><button type="button" data-gp="foto" data-v="inisial" aria-pressed="${draf.foto==='inisial'}">Inisial nama</button></div></div>
+      <p class="catatan">Dipakai di profil dan papan peringkat.</p>
       <label class="tanya" for="fNama">Nama lengkap</label>
       <input class="isianTeks" id="fNama" value="${draf.nama}" maxlength="60" autocomplete="name" aria-describedby="catNama">
       <p class="catatan" id="catNama">Tampil besar di profilmu dan di sertifikat.</p>
@@ -1252,7 +1281,7 @@ function gambarEdit(salah=''){
       <input class="isianTeks" id="fJulukan" value="${draf.julukan||''}" maxlength="20" autocomplete="nickname" aria-describedby="catJulukan">
       <p class="catatan" id="catJulukan">Nama bebas yang tampil di papan peringkat dan tantangan, misalnya "SayurJengkol". Nama lengkapmu tidak tampil di sana.</p>
       <label class="tanya" for="fHandle">Nama pengguna</label>
-      <div class="awalan"><span>arifwaris.id/@</span><input id="fHandle" value="${draf.handle}" maxlength="30" autocapitalize="none" spellcheck="false" aria-describedby="salahHandle"></div>
+      <div class="awalan"><span>${DOMAIN_PUBLIK}/@</span><input id="fHandle" value="${draf.handle}" maxlength="30" autocapitalize="none" spellcheck="false" aria-describedby="salahHandle"></div>
       <p class="catatan ${salah?'salahTeks':''}" id="salahHandle">${salah||'Alamat profilmu, unik. Huruf kecil, angka, titik, atau garis bawah.'}</p>
       <label class="tanya" for="fPeran">Peran</label>
       <select class="isianTeks" id="fPeran">${PERAN.map(x=>`<option ${x===draf.peran?'selected':''}>${x}</option>`).join('')}</select>
@@ -1274,7 +1303,7 @@ function gambarEdit(salah=''){
 }
 function gambarBagikan(){
   const lv=BAB.map((_,i)=>level(i)), hitung=hitungan().filter(r=>r.hasil!=='belum'), r=ringkasProfil(lv,hitung.concat(kuisan()),hitung);
-  const tautan=`arifwaris.id/@${PENGGUNA.handle}`;
+  const tautan=`${DOMAIN_PUBLIK}/@${PENGGUNA.handle}`;
   document.getElementById('dlg2').innerHTML=`<form method="dialog">
     <div class="dlgIsi">
       <div class="dlgKepala"><h2 id="dlg2Judul">Bagikan profil</h2><button class="tutup" value="batal" aria-label="Tutup">${I.x}</button></div>
@@ -1291,6 +1320,38 @@ function gambarBagikan(){
     <div class="dlgKaki"><button class="pil garis" value="batal">Batal</button>
       ${profilPublik?`<button type="button" class="pil jingga" data-salin>Salin tautan</button>`:`<button type="button" class="pil jingga" data-jadipublik>Jadikan publik</button>`}</div>
   </form>`;
+}
+
+function gambarPengaturan(){
+  const a=PENGATURAN;
+  document.getElementById('dlg2').innerHTML=`<form method="dialog"><div class="dlgIsi">
+    <div class="dlgKepala"><h2 id="dlg2Judul">Pengaturan akun</h2><button class="tutup" value="batal" aria-label="Tutup">${I.x}</button></div>
+    <p class="sub" style="margin-top:4px">Nama, foto, dan siapa yang bisa melihat profilmu diatur di <a data-keedit role="button" tabindex="0">Edit profil</a>.</p>
+    <section class="grupAtur"><h3>Papan peringkat</h3>
+      <label class="cek"><input type="checkbox" id="aPapan" ${a.ikutPapan?'checked':''}><span>Tampilkan julukanku di papan peringkat<small>Yang tampil hanya julukan, foto, dan XP. Bisa dimatikan kapan saja.</small></span></label></section>
+    <section class="grupAtur"><h3>Notifikasi</h3>
+      <label class="cek"><input type="checkbox" id="aStreak" ${a.pushStreak?'checked':''}><span>Ingatkan saat streakku terancam putus</span></label>
+      <label class="cek"><input type="checkbox" id="aPeringkat" ${a.pushPeringkat?'checked':''}><span>Kabari peringkat mingguanku</span></label></section>
+    <section class="grupAtur"><h3><label for="aZona">Zona waktu</label></h3>
+      <select class="isianTeks" id="aZona" aria-describedby="catZona">${ZONA.map(([z,l])=>`<option value="${z}" ${z===a.zona?'selected':''}>${l}</option>`).join('')}</select>
+      <p class="catatan" id="catZona">Hari berganti pukul 00.00 di zona ini. Kegiatan sebelum pukul 02.00 masih bisa menutup hari kemarin.</p></section>
+    <section class="grupAtur"><h3>Tautan yang sedang dibagikan</h3>
+      ${TAUTAN_DIBAGIKAN.length?`<ul class="daftarTautan">${TAUTAN_DIBAGIKAN.map((t,k)=>`<li><code>${t.slug}</code><span class="sub">${t.akses}</span><a data-m="Membuka kasus ${t.slug}">Buka</a><a class="bahaya" data-hentikan="${k}" role="button" tabindex="0">Hentikan</a></li>`).join('')}</ul>`:'<p class="sub">Belum ada kasus yang kamu bagikan.</p>'}</section>
+    <section class="grupAtur"><h3>Data dan privasi</h3>
+      <p class="tautanData"><a data-m="Mengunduh data-arif-waris.json">Unduh dataku</a><a data-m="Membuka kebijakan privasi">Kebijakan privasi</a><a class="bahaya" data-hapusakun role="button" tabindex="0">Hapus akun</a></p></section>
+  </div>
+  <div class="dlgKaki"><button class="pil garis" value="batal">Batal</button><button type="button" class="pil jingga" data-simpanatur>Simpan</button></div></form>`;
+}
+// Konfirmasi hapus akun di dialog kedua: ketik kalimat dulu, tombol tidak dinonaktifkan; salah ketik diberi tahu.
+function gambarHapusAkun(salah=false){
+  document.getElementById('dlg').innerHTML=`<form method="dialog"><div class="dlgIsi">
+    <div class="dlgKepala"><h2 id="dlgJudul">Hapus akun</h2><button class="tutup" value="batal" aria-label="Tutup">${I.x}</button></div>
+    <p style="margin-top:8px">Akunmu dan semua datamu di server akan dihapus dan tidak bisa dikembalikan. Data di perangkat ini ikut dibersihkan.</p>
+    <label class="tanya" for="kHapus">Ketik <b>${KATA_HAPUS}</b> untuk melanjutkan</label>
+    <input class="isianTeks" id="kHapus" autocomplete="off" aria-describedby="salahHapus">
+    <p class="catatan ${salah?'salahTeks':''}" id="salahHapus" role="status">${salah?`Ketik persis: ${KATA_HAPUS}`:''}</p>
+  </div>
+  <div class="dlgKaki"><button class="pil garis" value="batal">Batal</button><button type="button" class="pil merah" data-yakinhapus>Hapus akun</button></div></form>`;
 }
 
 /* ============ Rute dan interaksi ============ */
@@ -1321,7 +1382,14 @@ document.addEventListener('click',e=>{
   const dlg2=document.getElementById('dlg2');
   if(e.target.closest('[data-bagikan]')){ gambarBagikan(); dlg2.showModal(); return; }
   if(e.target.closest('[data-jadipublik]')){ profilPublik=true; gambarBagikan(); gambar(); return; }
-  if(e.target.closest('[data-salin]')){ dlg2.close(); kabar(`Tautan disalin: arifwaris.id/@${PENGGUNA.handle}`); return; }
+  if(e.target.closest('[data-salin]')){ dlg2.close(); kabar(`Tautan disalin: ${DOMAIN_PUBLIK}/@${PENGGUNA.handle}`); return; }
+  if(e.target.closest('[data-pengaturan]')){ document.getElementById('menuAkun').hidePopover(); gambarPengaturan(); dlg2.showModal(); return; }
+  if(e.target.closest('[data-keedit]')){ draf={...PENGGUNA, publik:profilPublik}; gambarEdit(); return; }
+  const ht=e.target.closest('[data-hentikan]'); if(ht){ const t=TAUTAN_DIBAGIKAN.splice(+ht.dataset.hentikan,1)[0]; gambarPengaturan(); kabar(`Tautan ${t.slug} dihentikan`); return; }
+  if(e.target.closest('[data-hapusakun]')){ gambarHapusAkun(); dlg.showModal(); return; }
+  if(e.target.closest('[data-yakinhapus]')){ if(document.getElementById('kHapus').value.trim().toLowerCase()!==KATA_HAPUS){ gambarHapusAkun(true); document.getElementById('kHapus').focus(); return; } dlg.close(); dlg2.close(); kabar('Akun dihapus'); return; }
+  if(e.target.closest('[data-simpanatur]')){ Object.assign(PENGATURAN,{ikutPapan:document.getElementById('aPapan').checked, pushStreak:document.getElementById('aStreak').checked,
+    pushPeringkat:document.getElementById('aPeringkat').checked, zona:document.getElementById('aZona').value}); dlg2.close(); gambar(); kabar('Pengaturan disimpan'); return; }
   if(e.target.closest('[data-editprofil]')){ draf={...PENGGUNA, publik:profilPublik}; gambarEdit(); dlg2.showModal(); return; }
   const gp=e.target.closest('[data-gp]'); if(gp){ const g=gp.dataset.gp, v=gp.dataset.v;
     if(g==='publik') draf.publik=v==='ya'; else draf.foto=v;
