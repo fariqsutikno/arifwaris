@@ -119,3 +119,47 @@ Masukan pemilik: kartu bab membingungkan (tiga batang tak rata, maksud halaman b
 7. **Nomor soal: Crockford Base32 6 simbol** (5 data + 1 cek), ditulis `7KQ-M4X`. 5 simbol = 33,5 juta kemungkinan, cukup untuk 1,18 juta soal dan pertumbuhan 28×; simbol cek menolak salah ketik sebelum mencari. **Tanpa awalan bab** supaya topik tidak bocor. Soal pilihan tim tetap `H-17`. Alternatif dicatat: angka urut ("Soal 482.113", mudah tapi mudah salah sebut dan menebak urutan generator), suku kata ("bakos-milan", enak diucap, risiko kata tak pantas, perlu daftar larangan).
 
 **Asumsi baru:** syarat tiap tingkat penguasaan (lihat mockup, angka bisa diubah); XP tetap dari sistem sekarang.
+
+## 8. Putaran 3 (2026-12-13): skor pemilik 30/100, desain ulang dari kebutuhan
+
+### Diagnosis (kenapa putaran 2 gagal)
+1. **Elemen tanpa kebutuhan.** Angka di hero Latihan, kalimat "Soalnya tidak akan habis", bagian "Dua jenis latihan", "Soal pilihan tim", "Papan peringkat lengkap": tidak menjawab pertanyaan apa pun yang dimiliki pelajar saat itu.
+2. **Teks berisi aturan sistem, bukan arti bagi pelajar.** "Untuk Mahir: 3 soal Menengah benar sendiri dan kuis bab ≥ 70%" adalah rumus, bukan informasi; "XP · benar sendiri 10…" sama.
+3. **Kartu dipakai untuk daftar.** NN/g: daftar lebih mudah dipindai dan dibandingkan karena posisi elemennya tetap; kartu cocok untuk menjelajah isi yang beragam ([NN/g cards](https://www.nngroup.com/articles/cards-component/), [card vs list](https://www.nngroup.com/videos/card-view-vs-list-view/)). 11 bab dan 3 soal tertunda adalah daftar, dan kartu 2 kolom menyisakan kartu yatim.
+4. **Aksi tidak konsisten.** Tabel memakai "Pembahasan", "Kerjakan ulang", "Lanjutkan" bergantian; pelajar harus membaca tiap baris untuk tahu apa yang terjadi.
+5. **Penjelasan diceritakan, bukan diperlihatkan.** "Satu kasus keluarga, kamu mengisi tabel…" tidak membantu memilih; contoh tampilan soal membantu.
+
+### Aturan kerja putaran ini
+Setiap elemen harus menjawab satu pertanyaan nyata pelajar pada saat itu, dan mengarah ke satu tindakan. Kalau tidak, dibuang.
+
+### Daftar elemen dan dasarnya
+
+| Halaman | Elemen | Pertanyaan pelajar yang dijawab | Dasar |
+|---|---|---|---|
+| Latihan | Tombol **Beri aku soal** (satu-satunya tombol utama) | "Aku mau latihan, mulai dari mana?" | Satu aksi utama per layar; Hick: makin sedikit pilihan, makin cepat memutuskan ([NN/g Hick](https://www.nngroup.com/videos/hicks-law-long-menus/)) |
+| Latihan | Tautan Profil latihan, Riwayat soal | "Aku sudah sejauh mana? Soal yang kemarin mana?" | Pintu ke halaman sendiri, bukan ringkasan yang ditumpuk di hero |
+| Latihan | **Belum selesai** (daftar, hanya bila ada) | "Tadi aku berhenti di mana?" | Duolingo menaruh sesi lanjutan di paling atas ([Practice Hub](https://blog.duolingo.com/guide-to-duolingo-practice-hub/)) |
+| Latihan | **Pilih bab** (daftar 11 baris: nama, tingkat, langkah berikutnya) | "Bab mana yang mau kulatih, dan apa yang harus kulakukan di sana?" | Daftar untuk memindai dan membandingkan (NN/g); satu tingkat per bab ala Khan ([mastery](https://support.khanacademy.org/hc/en-us/articles/115002552631)) |
+| Latihan | Tautan **Arti tingkat** (dibuka bila perlu) | "Paham, Mahir, Dikuasai itu apa?" | Definisi dalam bentuk kemampuan, ditampilkan saat diminta (progressive disclosure) |
+| Dialog | Pilihan jenis dengan **contoh tampilan soal** | "Soal hitung dan kuis konsep bedanya apa?" | Diperlihatkan, bukan diceritakan; keputusan diambil di tempat ini |
+| Dialog | Bab, tingkat, jumlah; sisanya di "Pilihan lain" | "Aku mau soal yang mana?" | Progressive disclosure, satu pintu ke pilihan lanjutan ([NN/g](https://www.nngroup.com/articles/progressive-disclosure/)) |
+| Dialog | Pilihan otomatis langsung dijelaskan ("Ashabah: Menengah") | "Kalau kupilih 'sesuai penguasaanku', aku dapat apa?" | Status sistem terlihat (heuristik Nielsen 1) |
+| Bab | Tombol utama = langkah yang disarankan | "Apa yang sebaiknya kukerjakan sekarang?" | Satu aksi utama |
+| Bab | **Tangga 1–4** + daftar syarat menuju tingkat berikutnya dengan kemajuan ("0 dari 3") dan aksinya | "Aku di mana, dan kurang apa untuk naik?" | Exercism: pelajar mengeluh syarat tidak menunjukkan mana yang sudah dipenuhi ([forum](https://forum.exercism.org/t/make-it-more-obvious-which-exercises-i-havent-done-yet-that-block-me/10230)) |
+| Bab | Dua panel sejajar: **Soal hitung** (per tingkat) dan **Kuis bab** | "Di bab ini aku bisa latihan apa saja?" | Dua jalur yang berbeda dibuat terlihat setara dan terpisah |
+| Bab | Riwayat bab (5 terbaru) dengan satu aksi seragam "Buka" | "Soal di bab ini yang pernah kukerjakan?" | Konsistensi (heuristik 4) |
+| Riwayat | Kotak "Punya nomor soal?" | "Guru memberi nomor soal, di mana kubuka?" | Kebutuhan nyata kelas; nomor Crockford dengan cek salah ketik |
+| Riwayat | Saring jenis dan hasil | "Soal mana yang dulu salah?" | Duolingo: pelajar ingin melihat kesalahannya |
+| Profil | Kalimat ringkas + satu batang 11 bab menurut tingkat | "Secara keseluruhan aku sudah sejauh mana?" | Satu gambaran keseluruhan, bukan tiga angka lepas |
+| Profil | **Minggu ini**: soal selesai, benar tanpa petunjuk, hari beruntun, XP, masing-masing dibanding minggu lalu | "Aku makin rajin dan makin mandiri, atau tidak?" | Kebiasaan harian lebih menentukan daripada jumlah ([Duolingo streak](https://blog.duolingo.com/how-duolingo-streak-builds-habit)); angka tanpa pembanding tidak bermakna |
+| Profil | Grafik laba-laba (sumbu bernama) + daftar **Kuat** dan **Perlu dilatih** dengan aksi | "Aku kuat di mana, lemah di mana, lalu apa?" | Laba-laba hanya untuk kesan keseluruhan; angka pasti dan aksi ada di daftar ([kritik radar](https://observablehq.com/blog/avoid-radar-charts)) |
+| Profil | Kalender ala GitHub (12 minggu, label hari dan bulan, legenda) | "Seberapa rutin aku berlatih?" | Pola baku yang sudah dikenal ([anatomi](https://dev.to/dev48v/i-rebuilt-githubs-contribution-graph-in-css-grid-3faf)) |
+| Profil | 5 orang di sekitar XP-mu minggu ini, tanpa papan lengkap | "Aku perlu dorongan sedikit" | Peringkat bawah menurunkan usaha; peringkat relatif mengurangi efek itu ([TUNI](https://trepo.tuni.fi/bitstream/10024/130150/1/GaLA_Conf_2020_paper_leaderboard.pdf)) |
+
+### Dibuang dan alasannya
+- Angka di hero Latihan: tidak menjawab "mulai dari mana"; pindah ke Profil.
+- "Soalnya tidak akan habis, 1,18 juta…": tidak mengubah keputusan apa pun.
+- Bagian "Dua jenis latihan": diganti contoh tampilan di dialog, tempat keputusan diambil.
+- "Soal pilihan tim": "tim" tidak dikenal pelajar dan pembedaannya tidak dibutuhkan; soal kurasi ikut diberikan lewat "Beri aku soal". **Perlu keputusan pemilik** bila soal kurasi tetap ingin ditonjolkan.
+- "Papan peringkat lengkap": keputusan pemilik, fokus ke kemajuan diri.
+- Rumus XP di kartu: pindah ke "Cara dapat XP" yang dibuka bila perlu.
