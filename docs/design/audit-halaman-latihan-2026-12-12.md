@@ -440,3 +440,15 @@ ASUMSI: belum ada yang diuji ke pengguna; pemilik memilih satu, sisanya dihapus.
 
 ### Urutan bagian profil (tetap)
 Identitas, Minggu ini, Penguasaan, Lencana, Rekor, Hasil + hari berlatih, Di sekitarmu. Dari yang paling sering dicari (kemajuan terbaru) ke yang rinci; perbandingan sosial terakhir agar tidak jadi kesan pertama (Festinger 1954, teori perbandingan sosial; efek negatif perbandingan ke atas pada motivasi belajar).
+
+## 15. Putaran 10 (2026-12-13): kelompok radar B, pencapaian naik, tata identitas
+
+- **Radar**: pemilik memilih usulan B (5 langkah menghitung). Usulan A, C, D dihapus dari kode.
+- **Urutan baru** (usul pemilik): Identitas, Minggu ini (pemilik), **Pencapaian** (Lencana + Rekor pribadi sebaris di laptop, bertumpuk di HP), Penguasaan + Rekor waktu, Hasil + Hari berlatih, Di sekitarmu.
+  Dasar: bagian yang membanggakan (lencana, rekor) adalah alasan orang membagikan profil, dan pengunjung menilai profil dari layar pertama. Minggu ini tetap paling atas untuk pemilik karena jawab "aku sedang di mana". Rekor waktu pindah ke bawah Penguasaan karena ia tabel rinci per bab.
+  Bila lencana mati (fitur menyusul), Rekor pribadi kembali melebar tiga kolom.
+- **Tata identitas**, tiga usulan di panel mockup (ASUMSI, belum diuji):
+  1. Satu kolom: fakta (bergabung, kelas, status) berikon di bawah bio.
+  2. Fakta di samping: panel "tentang" di kanan, pola sidebar GitHub/LinkedIn. Teks utama lebih pendek.
+  3. Rata tengah: foto di tengah, fakta jadi chip; pola profil aplikasi belajar seluler.
+  Di HP ketiganya menjadi satu kolom; tata 2 tetap memakai panel.
