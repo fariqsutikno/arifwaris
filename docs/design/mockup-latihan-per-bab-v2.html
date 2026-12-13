@@ -57,24 +57,21 @@ button.avatar{border:0;cursor:pointer;padding:0}
 .barisAtur a:hover b{text-decoration:underline}
 a.bahaya,.bahaya{color:var(--bad)}
 .pil.merah{background:var(--bad);color:#fff}
-.soalHariIni{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:16px 22px;align-items:center;padding:22px 24px 18px;border-radius:22px;
-  background:radial-gradient(120% 140% at 100% 0%,#1e6b5a 0%,#0f3a32 55%,#0b2a25 100%);color:#fff}
-.shTanggal{width:74px;border-radius:14px;background:#fff;color:var(--ink);text-align:center;overflow:hidden;box-shadow:0 8px 18px rgba(0,0,0,.25)}
-.shTanggal span{display:block;background:var(--orange);color:var(--black);font:600 12px var(--font);padding:4px 0}
-.shTanggal b{display:block;font:700 32px/1 var(--display);padding:8px 0 2px}
-.shTanggal small{display:block;font-size:12px;color:var(--muted);padding-bottom:8px}
-.shTeks h3{font:600 21px/1.25 var(--display);color:#fff;margin:0}
-.shMeta{display:flex;flex-wrap:wrap;gap:4px 0;margin:6px 0 0;font-size:13.5px;color:#f9c3a5}
-.shMeta>*+*::before{content:"·";margin:0 8px;color:#8fb3a8}
-.shMeta code{font:500 13px var(--mono);color:#cfe0d8}
-.shTeks p:last-child{margin:8px 0 0;font-size:14.5px;color:#cfe0d8;max-width:60ch}
-.shBeres{display:inline-flex;gap:6px;align-items:center;font-weight:600;color:#a7e3c0}.shBeres .ik{width:18px;height:18px}
-.soalHariIni.beres .shTanggal span{background:#a7e3c0}
-.shPekan{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;border-top:1px solid rgba(255,255,255,.12);padding-top:14px;font-size:13.5px;color:#cfe0d8}
-.shPekan ol{display:flex;gap:6px;list-style:none;margin:0;padding:0}
-.shPekan li{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font:600 11.5px var(--font);background:rgba(255,255,255,.09);color:#cfe0d8}
-.shPekan li.on{background:var(--orange);color:var(--black)}.shPekan li .ik{width:14px;height:14px;stroke-width:3}
-.shPekan li.kini{box-shadow:inset 0 0 0 2px #fff}
+.soalHariIni{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:14px 18px;align-items:center;padding:18px 20px 16px}
+.shTanggal{width:56px;border-radius:12px;background:#fff;text-align:center;overflow:hidden;box-shadow:inset 0 0 0 1px var(--line)}
+.shTanggal span{display:block;background:var(--orange-soft);color:var(--orange-ink);font:600 11px var(--font);padding:3px 0}
+.shTanggal b{display:block;font:600 22px/1 var(--display);padding:6px 0 6px}
+.shTeks h3{font:600 16px/1.35 var(--font);margin:0}
+.shMeta{display:flex;flex-wrap:wrap;margin:3px 0 0;font-size:13px;color:var(--muted)}
+.shMeta>*+*::before{content:"·";margin:0 7px}
+.shMeta code{font:500 12.5px var(--mono)}
+.shTeks p:last-child{margin:6px 0 0;font-size:14px;color:var(--muted);max-width:62ch}
+.shBeres{display:inline-flex;gap:6px;align-items:center;font-weight:600;font-size:14px;color:var(--ok)}.shBeres .ik{width:16px;height:16px}
+.shPekan{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;border-top:1px solid var(--line);padding-top:12px;font-size:13px;color:var(--muted)}
+.shPekan ol{display:flex;gap:5px;list-style:none;margin:0;padding:0}
+.shPekan li{width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font:600 10.5px var(--font);background:var(--rest);color:var(--muted)}
+.shPekan li.on{background:var(--ok-soft);color:var(--ok)}.shPekan li .ik{width:12px;height:12px;stroke-width:3}
+.shPekan li.kini{box-shadow:inset 0 0 0 1.5px var(--ink)}
 /* v2: level dan kecakapan */
 .levelKartu,.kecakapan{padding:20px}
 .lvAtas{display:flex;gap:14px;align-items:center}
@@ -93,8 +90,8 @@ a.bahaya,.bahaya{color:var(--bad)}
 .titik{display:flex;gap:4px}.titik i{width:10px;height:10px;border-radius:50%;background:var(--rest)}.titik i.on{background:var(--ok)}
 .kcStatus{font-size:13.5px;font-weight:600}.kcStatus.belum{color:var(--muted);font-weight:500}
 @media (max-width:560px){.kecakapan li{grid-template-columns:auto 1fr;gap:4px 10px}.kcNama{grid-column:1/-1}
-  .soalHariIni{grid-template-columns:auto minmax(0,1fr);padding:18px}.soalHariIni>.pil,.soalHariIni>.shBeres{grid-column:1/-1;width:100%;justify-content:center}
-  .shTanggal{width:62px}.shTanggal b{font-size:26px}.shTeks h3{font-size:18px}}
+  .soalHariIni{grid-template-columns:auto minmax(0,1fr);padding:16px}.soalHariIni>.pil,.soalHariIni>.shBeres{grid-column:1/-1;width:100%;justify-content:center}
+  .shTanggal{width:50px}.shTanggal b{font-size:19px}}
 /* v2: lencana langka */
 .langka{display:inline-block;font:600 11px var(--font);font-style:normal;letter-spacing:.02em;padding:2px 7px;border-radius:99px;background:#1d2650;color:#fff;margin-right:6px}
 .lncPorsi{position:relative;display:block;margin-top:6px;font-size:13px;color:var(--muted)}
@@ -810,14 +807,14 @@ let soalHariIniSelesai=false;
 function kartuSoalHariIni(){
   const sh=SOAL_HARI_INI, pekan=[...SOAL_HARI_INI_PEKAN, soalHariIniSelesai], jumlah=pekan.filter(Boolean).length;
   return `<section class="bagian"><div class="kepala"><h2>Soal hari ini</h2><p>Berganti pukul 00.00</p></div>
-    <article class="soalHariIni ${soalHariIniSelesai?'beres':''}">
-      <div class="shTanggal" aria-label="${TANGGAL_HARI_INI.hari}, ${TANGGAL_HARI_INI.tgl} Desember"><span>${TANGGAL_HARI_INI.hari}</span><b>${TANGGAL_HARI_INI.tgl}</b><small>${TANGGAL_HARI_INI.bulan}</small></div>
+    <article class="kartu soalHariIni ${soalHariIniSelesai?'beres':''}">
+      <div class="shTanggal" aria-label="${TANGGAL_HARI_INI.hari}, ${TANGGAL_HARI_INI.tgl} Desember"><span>${TANGGAL_HARI_INI.bulan}</span><b>${TANGGAL_HARI_INI.tgl}</b></div>
       <div class="shTeks">
         <h3>${soalHariIniSelesai?'Beres untuk hari ini':sh.judul}</h3>
         <p class="shMeta"><span>Soal hitung</span><span>${sh.tingkat}</span><code>${sh.kode}</code></p>
         <p>${soalHariIniSelesai?'Benar tanpa petunjuk. Soal berikutnya muncul besok.':sh.alasan}</p>
       </div>
-      ${soalHariIniSelesai?`<span class="shBeres">${I.cek}Selesai</span>`:`<button class="pil jingga" data-kerjakan="97|${sh.tingkat}|0">Kerjakan</button>`}
+      ${soalHariIniSelesai?`<span class="shBeres">${I.cek}Selesai</span>`:`<button class="pil kecil" data-kerjakan="97|${sh.tingkat}|0">Kerjakan</button>`}
       <div class="shPekan"><ol aria-label="Soal hari ini yang dikerjakan minggu ini: ${jumlah} dari 7">${pekan.map((on,d)=>`<li class="${on?'on':''}${d===6?' kini':''}">${on?I.cek:HURUF_HARI[d]}</li>`).join('')}</ol>
         <span>${jumlah} soal hari ini minggu ini</span></div>
     </article></section>`;
