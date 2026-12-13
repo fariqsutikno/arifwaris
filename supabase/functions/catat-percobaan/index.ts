@@ -1,10 +1,10 @@
 // Edge Function catat-percobaan: SATU-SATUNYA pintu tulis `percobaan_soal` (spec 2.6, G3). Klien hanya mengirim isian dan klik;
 // benar/salah, jenis soal, versi, dan waktu ditentukan di sini. Urutan pemeriksaan (berhenti di yang pertama gagal):
-//   identitas (401) → bentuk (400) → soal dan revisi (400) → isian terhadap tabel (400) → catat_percobaan di SQL (laju 429,
+//   identitas (401) → bentuk (400) → soal dan revisi (400; soal bank tanpa revisi, diurai dari kodenya) → isian terhadap tabel (400) → catat_percobaan di SQL (laju 429,
 //   urutan/idempoten 409). Penilaian murni ada di penilai.js (bundel `pnpm fungsi:bundel`); aturan urutan dan laju di SQL.
 // SUPABASE_URL, SUPABASE_ANON_KEY, SUPABASE_SERVICE_ROLE_KEY disediakan Supabase.
 import { createClient } from 'jsr:@supabase/supabase-js@2';
-import { bacaIsi, bacaKiriman, bacaKirimanKegiatan, nilaiKiriman, nilaiKuis, tabelKanonik, VERSI_ENGINE } from './penilai.js';
+import { bacaIsi, bacaKiriman, bacaKirimanKegiatan, muatSoalBank, nilaiKiriman, nilaiKuis, tabelKanonik, VERSI_ENGINE } from './penilai.js';
 
 const CORS = {
   'Access-Control-Allow-Origin': '*',
@@ -51,14 +51,23 @@ Deno.serve(async req => {
   if (POLA_SOAL_POLA.test(kiriman.soalId)) return galat(400, 'SOAL_BANGKITAN_BELUM_ADA');
 
   const servis = createClient(url, Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!, { auth: { persistSession: false } });
-  const { data: revisi } = await servis.from('revisi').select('isi, status, entri_id').eq('id', kiriman.revisiSoal).maybeSingle();
-  // 'disetujui' = pernah terbit; draf dan revisi soal lain tidak boleh dinilai.
-  if (!revisi || revisi.status !== 'disetujui') return galat(400, 'REVISI_TIDAK_TERBIT');
-  const { data: entri } = await servis.from('entri_konten').select('jenis').eq('id', revisi.entri_id).maybeSingle();
-  const isi = entri?.jenis === 'soal_hitung' ? bacaIsi('soal_hitung', revisi.isi) : null;
-  if (!isi?.ok || isi.isi.kode !== kiriman.soalId) return galat(400, 'REVISI_BUKAN_SOAL_INI');
+  // Soal bank (revisiSoal null, dijamin bacaKiriman): kasus diurai dari kodenya; keberadaannya di bank_soal dijaga catat_percobaan.
+  let soal: { kasus: unknown; revisiId: string };
+  if (kiriman.revisiSoal === null) {
+    const soalBank = muatSoalBank(kiriman.soalId);
+    if (!soalBank) return galat(400, 'SOAL_TIDAK_DIDUKUNG');
+    soal = soalBank;
+  } else {
+    const { data: revisi } = await servis.from('revisi').select('isi, status, entri_id').eq('id', kiriman.revisiSoal).maybeSingle();
+    // 'disetujui' = pernah terbit; draf dan revisi soal lain tidak boleh dinilai.
+    if (!revisi || revisi.status !== 'disetujui') return galat(400, 'REVISI_TIDAK_TERBIT');
+    const { data: entri } = await servis.from('entri_konten').select('jenis').eq('id', revisi.entri_id).maybeSingle();
+    const isi = entri?.jenis === 'soal_hitung' ? bacaIsi('soal_hitung', revisi.isi) : null;
+    if (!isi?.ok || isi.isi.kode !== kiriman.soalId) return galat(400, 'REVISI_BUKAN_SOAL_INI');
+    soal = { kasus: isi.isi.kasus, revisiId: kiriman.revisiSoal };
+  }
 
-  const nilai = nilaiKiriman(kiriman, { kasus: isi.isi.kasus, revisiId: kiriman.revisiSoal }, VERSI_ENGINE);
+  const nilai = nilaiKiriman(kiriman, soal, VERSI_ENGINE);
   if (!nilai.ok) return galat(nilai.status, nilai.kode);
   const { penilaian } = nilai;
 
