@@ -16,6 +16,24 @@ const tabel = (() => { const hasil = nilaiKiriman(kirimanDari({ aksi: 'buka' }),
 const isianKunci = () => ({ kepala: Object.fromEntries(tabel.kolom.filter(k => k.kepala !== undefined).map(k => [k.id, String(k.kepala)])),
   sel: Object.fromEntries(tabel.baris.map(b => [b.id, { ...b.kunci }])) });
 
+describe('bacaKiriman: detikAktif (spec latihan per bab 2.5, 10.1 butir 2)', () => {
+  const periksa = { ...dasar, aksi: 'periksa', isian: { kepala: {}, sel: {} } };
+  const detik = (nilai: unknown) => baca({ ...periksa, detikAktif: nilai });
+  test('opsional; tanpa detikAktif = null', () => {
+    const hasil = baca(periksa);
+    expect(hasil.ok && hasil.kiriman.detikAktif).toBeNull();
+  });
+  test('bilangan bulat 0..86400 diterima dan diteruskan', () => {
+    for (const nilai of [0, 252, 86_400]) {
+      const hasil = detik(nilai);
+      expect(hasil.ok && hasil.kiriman.detikAktif).toBe(nilai);
+    }
+  });
+  test('negatif, pecahan, lewat sehari, atau bukan angka → ditolak', () => {
+    for (const nilai of [-1, 1.5, 86_401, '30', Number.NaN, Infinity]) expect(kode(detik(nilai))).toBe('DETIK_AKTIF_TIDAK_SAH');
+  });
+});
+
 describe('bacaKiriman: bentuk (spec 2.6 butir 2)', () => {
   test('kiriman buka yang sah', () => expect(kode(baca(dasar))).toBe('OK'));
   test('user_id di badan → ditolak', () => expect(kode(baca({ ...dasar, user_id: UUID(9) }))).toBe('USER_ID_DILARANG'));

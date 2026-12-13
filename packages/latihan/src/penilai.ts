@@ -23,10 +23,11 @@ const POLA_SOAL_POLA = /^[a-z0-9-]{1,60}@\d{1,4}#\d{1,10}$/;
 const POLA_BULAT = /^\d{0,6}$/;
 const AKSI_SAH = ['buka', 'periksa', 'kirim', 'lihatJawaban', 'petunjuk', 'bukaKolom'] as const;
 const MODE_SAH = ['latihan', 'ujian'] as const;
-const KUNCI_SAH = ['id', 'idSesiSoal', 'soalId', 'revisiSoal', 'mode', 'aksi', 'isian', 'jangkar', 'gharqa', 'bantuan', 'dimulaiPada'];
+const KUNCI_SAH = ['id', 'idSesiSoal', 'soalId', 'revisiSoal', 'mode', 'aksi', 'isian', 'jangkar', 'gharqa', 'bantuan', 'dimulaiPada', 'detikAktif'];
 const KEPUTUSAN_SAH: readonly KeputusanGharqa[] = ['terakhirMewarisi', 'tidakSalingMewarisi', 'ditahan'];
 const HARTA_GHARQA_MAKS = 10;
 const PANJANG_ID_ORANG_MAKS = 60;
+const DETIK_AKTIF_MAKS = 86_400; // sehari; sama dengan check `percobaan_soal.detik_aktif`
 
 export type AksiKiriman = (typeof AKSI_SAH)[number];
 export interface Kiriman {
@@ -34,6 +35,8 @@ export interface Kiriman {
   mode: ModeSoal; aksi: AksiKiriman; isian: IsianTabel | null; jangkar: Jangkar | null; gharqa: IsianGharqa | null;
   /** Hanya aksi petunjuk dan bukaKolom (tangga bantuan, mode latihan). */
   bantuan: BantuanKiriman | null; dimulaiPada: string | null;
+  /** Waktu aktif perangkat (detik); hanya untuk rekor pribadi, tidak dipercaya untuk XP (spec latihan per bab 2.5). */
+  detikAktif: number | null;
 }
 /** `tingkat` hanya untuk petunjuk. `idKolom` = id kolom tabel, atau `pengali` untuk baris pengali munasakhat. */
 export interface BantuanKiriman { idKolom: string; tingkat?: 1 | 2 }
@@ -52,12 +55,13 @@ export function bacaKiriman(mentah: unknown, ukuranBadan: number): HasilCatat<{ 
   if (!adalahObjek(mentah)) return tolak('BENTUK_TIDAK_SAH');
   if ('user_id' in mentah || 'userId' in mentah) return tolak('USER_ID_DILARANG');
   if (Object.keys(mentah).some(kunci => !KUNCI_SAH.includes(kunci))) return tolak('KUNCI_TIDAK_DIKENAL');
-  const { id, idSesiSoal, revisiSoal, soalId, mode, aksi, isian, jangkar, gharqa, bantuan, dimulaiPada } = mentah;
+  const { id, idSesiSoal, revisiSoal, soalId, mode, aksi, isian, jangkar, gharqa, bantuan, dimulaiPada, detikAktif } = mentah;
   if (!adalahTeks(id, POLA_UUID) || !adalahTeks(idSesiSoal, POLA_UUID) || !adalahTeks(revisiSoal, POLA_UUID)) return tolak('ID_TIDAK_SAH');
   if (typeof soalId !== 'string' || !(POLA_SOAL_KURASI.test(soalId) || POLA_SOAL_POLA.test(soalId))) return tolak('SOAL_ID_TIDAK_SAH');
   if (!MODE_SAH.includes(mode as ModeSoal)) return tolak('MODE_TIDAK_SAH');
   if (!AKSI_SAH.includes(aksi as AksiKiriman)) return tolak('AKSI_TIDAK_SAH');
   if (dimulaiPada !== undefined && dimulaiPada !== null && (typeof dimulaiPada !== 'string' || Number.isNaN(Date.parse(dimulaiPada)))) return tolak('WAKTU_TIDAK_SAH');
+  if (detikAktif !== undefined && detikAktif !== null && !(Number.isInteger(detikAktif) && (detikAktif as number) >= 0 && (detikAktif as number) <= DETIK_AKTIF_MAKS)) return tolak('DETIK_AKTIF_TIDAK_SAH');
   const isianSah = bacaIsian(isian);
   const jangkarSah = bacaJangkar(jangkar);
   const gharqaSah = bacaGharqa(gharqa);
@@ -73,7 +77,8 @@ export function bacaKiriman(mentah: unknown, ukuranBadan: number): HasilCatat<{ 
   if ((aksi === 'buka' || AKSI_BANTUAN.includes(aksi as AksiKiriman)) && (adaIsian || jangkarSah.nilai !== null)) return tolak('BUKA_TANPA_ISIAN');
   if ((aksi === 'periksa' || aksi === 'kirim') && !adaIsian) return tolak('ISIAN_WAJIB');
   return { ok: true, kiriman: { id, idSesiSoal, soalId, revisiSoal, mode: mode as ModeSoal, aksi: aksi as AksiKiriman,
-    isian: isianSah.nilai, jangkar: jangkarSah.nilai, gharqa: gharqaSah.nilai, bantuan: bantuanSah.nilai, dimulaiPada: (dimulaiPada as string | null | undefined) ?? null } };
+    isian: isianSah.nilai, jangkar: jangkarSah.nilai, gharqa: gharqaSah.nilai, bantuan: bantuanSah.nilai, dimulaiPada: (dimulaiPada as string | null | undefined) ?? null,
+    detikAktif: (detikAktif as number | null | undefined) ?? null } };
 }
 
 /** Bantuan wajib untuk petunjuk (dengan tingkat 1|2) dan bukaKolom (tanpa tingkat), terlarang untuk aksi lain; hanya mode latihan. */
