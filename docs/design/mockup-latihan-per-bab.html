@@ -184,6 +184,11 @@ table.t td:last-child,table.t th:last-child{text-align:right;padding-right:0}
 .kepalaTabel{font:600 13px var(--font);color:var(--muted);padding:12px 20px 6px}
 .waktuSel{display:flex;gap:6px;align-items:center;font-variant-numeric:tabular-nums}
 .kosong{padding:28px 20px;text-align:center;color:var(--muted)}
+.profilKosong{display:grid;justify-items:center;gap:10px;padding:40px 24px;text-align:center}
+.profilKosong h2{font:600 22px var(--display)}
+.profilKosong p{max-width:40ch;color:var(--muted)}
+.profilKosong .pil{margin-top:6px}
+.pkIkon{display:grid;place-items:center;width:64px;height:64px;border-radius:50%;background:var(--rest);color:var(--ink)}.pkIkon .ik{width:30px;height:30px}
 .saring{display:flex;flex-wrap:wrap;gap:10px 22px;margin-bottom:14px}
 .grupChip{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
 .grupChip>span{font-size:14px;font-weight:600;margin-right:4px}
@@ -930,9 +935,11 @@ function halamanProfil(){
     </div>
   </header>
   <main class="isi">
-    ${kosong?`<div class="kartu kosong">Profil terisi setelah kamu menyelesaikan soal pertama. <button class="pil kecil" data-aksi="dialog" style="margin-left:10px">Beri aku soal</button></div>`:`
+    ${kosong?`<div class="kartu profilKosong"><span class="pkIkon" aria-hidden="true">${I.target}</span>
+      <h2>Profilmu masih kosong</h2><p>Selesaikan satu soal, lalu kemajuan, rekor, dan penguasaan babmu muncul di sini.</p>
+      <button class="pil jingga" data-aksi="dialog">Beri aku soal</button></div>`:`
     ${pemilik?`<section class="bagian">
-      <div class="kepala"><h2>Minggu ini <span class="label pribadi">${I.gembok}Hanya kamu</span></h2><p>7 hari terakhir, panah dibanding 7 hari sebelumnya</p></div>
+      <div class="kepala"><h2>Minggu ini <span class="label pribadi">${I.gembok}Hanya kamu</span></h2><p>Dibanding minggu lalu</p></div>
       <div class="kartu mingguIni">${statistik(semua,hitung)}</div>
     </section>`:''}
     <section class="bagian ${FITUR.lencana?'dua pencapaian':''}">
@@ -1084,7 +1091,7 @@ function bagianLencana(pemilik){
       <ul class="rakLencana">${didapat.slice(0,LENCANA_DI_PROFIL).map(l=>`<li><button type="button" class="lencana" data-lencana="${LENCANA.indexOf(l)}" data-tip="${l.nama} · ${namaTier(l)}" aria-label="${l.nama}, ${namaTier(l)}. Lihat rincian">${gambarLencana(l)}</button></li>`).join('')}</ul>
       <div class="kakiLencana"><div class="ambang kecil" role="img" aria-label="${didapat.length} dari ${LENCANA.length} lencana didapat"><i style="width:${didapat.length/LENCANA.length*100}%"></i></div>
         <span><b>${didapat.length}</b> dari ${LENCANA.length} lencana didapat</span>
-        <a data-daftarlencana role="button" tabindex="0">${pemilik?'Lihat semua, termasuk yang belum didapat':'Lihat daftar lencana'}</a></div>
+        <a data-daftarlencana role="button" tabindex="0">${pemilik?'Lihat semua lencana':'Lihat semua lencana'}</a></div>
     </div>
   </div>`;
 }
