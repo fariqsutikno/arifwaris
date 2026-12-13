@@ -280,3 +280,35 @@ Konsep nanti: tantangan **tidak serentak** (seperti catur harian Chess.com): pen
 | Nomor soal perlu masker | Huruf besar otomatis, O jadi 0, I/L jadi 1, simbol lain dibuang, tanda hubung muncul setelah 3 simbol | Mengikuti aturan Crockford Base32, jadi salah ketik yang umum langsung dibetulkan. |
 
 Tentang lima tingkat penguasaan: susunannya diadaptasi dari tingkat penguasaan Khan Academy (Attempted, Familiar, Proficient, Mastered). Nama Indonesianya dan syarat angka tiap tingkat (jumlah soal, ambang kuis 50/70/90%) masih asumsi mockup, belum diuji ke pengguna; perlu keputusan pemilik.
+
+## 11. Putaran 6 (2026-12-13): halaman bab disamakan, profil jadi portofolio
+
+### Halaman bab
+
+| Masukan | Keputusan | Alasan |
+|---|---|---|
+| "Mulai soal baru" membingungkan, tidak sama dengan "Beri aku soal" di depan | Bagian itu dihapus. Tombol utama di kepala bab = **Beri aku soal**, membuka dialog yang sama dengan bab ini terkunci (judul dialog menyebut babnya, pertanyaan "Dari bab mana?" hilang). Tombol "Kerjakan kuis" di syarat naik tingkat juga membuka dialog ini. | Satu konsep, satu pintu (konsistensi internal, Jakob's law). Pengguna yang sudah paham dialog di depan tidak perlu belajar cara kedua. |
+| Di atas Latihan / Ujian berwaktu perlu tulisan "pilih mode" | Untuk kuis, **Pilih mode** jadi pertanyaan utama di dialog (bukan di "Pilihan lain"), dengan catatan beda keduanya. | Mode mengubah cara kuis berjalan, jadi bukan pilihan sampingan. Label pertanyaan menjawab "ini untuk apa". |
+| Statistik waktu di bagian atas | Bagian pertama setelah kepala: **Catatanmu di bab ini**. Soal hitung: tabel Tingkat, Tanpa petunjuk, Rekor, Rata-rata (5 terakhir). Kuis: nilai terbaik + predikat + berapa kali. Disembunyikan bila belum ada catatan. | Waktu hanya sebanding dalam tingkat yang sama, jadi baris per tingkat. Tabel karena dua dimensi (tingkat × ukuran). Tanpa tombol: memulai soal lewat satu pintu di atas. |
+| Bedanya dengan riwayat | Judul kembali "Riwayat di bab ini". | Sekarang pasangannya jelas: Catatan = ringkasan angka, Riwayat = daftar soal satu per satu. Nama sama dengan halaman Riwayat. |
+
+### Profil
+
+| Masukan | Keputusan | Alasan |
+|---|---|---|
+| "naik dari 4" diganti ikon | Panah naik/turun + selisih, hijau/merah; "sama" bila tidak berubah. Pembandingnya cukup sekali di subjudul bagian. | Pola kartu metrik umum (dashboard): angka besar, selisih kecil di sebelahnya. Teks pembanding tidak diulang di tiap kartu. Pembaca layar tetap dapat "naik dari minggu lalu". |
+| "Hari ini sudah" membingungkan | Kartu **Hari berlatih**: 7 bulatan Senin sampai Minggu, centang bila berlatih, hari ini diberi cincin. | Pola pekan beruntun (Duolingo): dilihat sekilas, tanpa kalimat. |
+| XP dan "Cara dapat XP" mengganggu kartu lain; XP perlu bisa dilihat orang | Total XP pindah ke **kepala profil** (publik) bersama Bab Mahir ke atas, Soal hitung selesai, Hari berlatih. "Cara dapat XP" jadi popover dari ikon (i). "Minggu ini" berisi XP didapat minggu ini. | Angka yang ditanyakan pengunjung ditaruh paling atas, seperti angka pengikut/koneksi di LinkedIn dan statistik di profil LeetCode. Penjelasan aturan hanya dibuka bila dicari, jadi tinggi kartu tidak berubah. |
+| Daftar "Perlu dilatih" bisa memanjang dan menarik kartu radar | Tiap daftar paling banyak 3 baris + jumlah bab di judul + tautan "n bab lainnya" untuk membuka sisanya. | Tinggi tetap kira-kira setara radar apa pun datanya. Radar sudah menampilkan semua bab, jadi daftar cukup menyorot yang terpenting. |
+| Hierarki daftar sama dengan judulnya | Judul kartu 19px Parkinsans tebal + "n bab"; isi baris 15px Host Grotesk biasa; tingkat 14px tebal berwarna. | Beda ukuran, jenis huruf, dan ketebalan sekaligus, supaya judul dan isi tidak terbaca setara. |
+| Rekor waktu | Nama bab teks biasa, rekor tebal, rata-rata kecil abu di bawahnya, semua kolom rata kiri. | Rekor = angka utama, rata-rata = konteks. Kolom terakhir sebelumnya rata kanan sendirian. |
+| Edit profil ala LinkedIn | Tautan **Edit profil** membuka dialog: foto (akun Google atau inisial), nama, nama pengguna (divalidasi), bio maks. 160 karakter dengan penghitung, kelas, dan siapa yang bisa melihat (pindahan centang "Profil publik"). Status Pribadi/Publik tampil di kepala. | Semua pengaturan identitas di satu tempat. Siluet abu menandai tempat foto Google karena mockup tidak memuat foto asli. |
+| Ide representasi yang bisa dibagikan | **Bagikan profil** menampilkan pratinjau kartu yang muncul di WhatsApp/media sosial: nama, radar mini, XP, Bab Mahir ke atas, Soal hitung selesai. Bila profil pribadi, dialog menawarkan "Jadikan publik". | Pengguna melihat apa yang akan dilihat orang sebelum membagikan. |
+
+### Disiapkan, belum dinyalakan
+
+Saklar mockup **Fitur menyusul: lencana dan kelas** (`FITUR` di kode):
+- **Lencana**: satu baris kartu (ikon garis, nama, tanggal didapat; yang belum didapat abu dengan syarat dan garis kemajuan). Pengunjung hanya melihat yang sudah didapat. Di layar sempit digeser ke samping, jadi tidak pernah ada lencana yatim.
+- **Kelas**: satu baris di bawah bio, bisa disembunyikan dari Edit profil.
+
+Keputusan pemilik yang masih terbuka: daftar dan syarat lencana, apakah radar mini dipakai di kartu bagikan, teks bio contoh.
