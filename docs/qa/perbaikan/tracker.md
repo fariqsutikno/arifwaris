@@ -1,0 +1,320 @@
+# Pelacak perbaikan QA v2
+
+Sumber temuan: `docs/qa/laporan-qa-v2.md` (cari ID-nya untuk langkah memunculkan, saran, dan bukti). Cara kerja: `docs/qa/perbaikan/PROMPT-sonnet.md`.
+
+**Status:** `[ ]` belum · `[~]` sedang dikerjakan (sesi terhenti di tengah) · `[x]` selesai · `[!]` butuh keputusan Opus/pemilik dulu · `[p]` ditunda (halaman depan Latihan sedang didesain ulang) · `[o]` dikerjakan pemilik, bukan agen
+
+**Tanda:** 🧠 = menyentuh fikih atau teks hukum. Di gelombang 1/1b (status `[!]`): tunggu baris `Keputusan:` diisi Opus. Di gelombang 2–5: Sonnet boleh mengerjakan bagian tampilan/kode; begitu perlu mengubah aturan, angka hasil, atau kalimat hukum, ubah status jadi `[!]`, tulis pertanyaannya di `Keputusan:`, lanjut tugas berikutnya · 👤 = milik pemilik · ⏸ pada ID = halaman depan Latihan, lewati ID itu
+
+Format baris selesai: `- [x] Txxx ... — commit abc1234 · cek: #/rute langkah singkat`
+
+
+## Gelombang 1: buntu, data salah, celah
+
+- [ ] T001 Simpul pohon di wizard bisa diketuk — LAB-079  
+  Petunjuk: komponen.css:1206 .pratinjau-isi{pointer-events:none}
+- [ ] T002 Kartu 'Saudara laki-laki kakek' tidak buntu: satu sumber daftar bagian — LAB-001, LAB-087  
+  Petunjuk: KanvasKeluarga.tsx:34 BAGIAN_YA_TIDAK vs isianBagian.ts:17
+- [ ] T003 Orang berstatus 'Belum tahu' tidak lolos diam-diam ke Periksa — LAB-002
+- [ ] T004 Nominal harta tidak jadi ×100 — LAB-003  
+  Petunjuk: IsianUang.tsx:51; juga modal 'Ubah harta' di Hasil
+- [ ] T005 Hapus kasus tidak hidup lagi — LAB-010
+- [ ] T006 Kasus hilang tanpa kabar saat penyimpanan penuh — LAB-094
+- [ ] T007 Anggota hilang/ganda tanpa kabar di wizard — LAB-098, LAB-099
+- [ ] T008 Alamat kasus B menampilkan kasus A (cari akar dulu) — LAB-102  
+  Petunjuk: pakai superpowers:systematic-debugging
+- [ ] T009 Panah 'menghalangi' di Langkah demi langkah selalu kosong — HSL-174  
+  Petunjuk: LangkahDemiLangkah.tsx:72 panah: []
+- [ ] T010 Sembunyikan nominal jebol di sinema dan suara — HSL-055
+- [ ] T011 Narasi sinema harta sebagian (keputusan pemilik sudah ada di laporan) — HSL-050  
+  Petunjuk: teks lewat diksi, bukan hardcode
+- [ ] T012 Dialog Kasusmu tak terjangkau di 390 — VIS-001
+- [ ] T013 Kanal 'Laporkan' benar-benar sampai — BRD-001
+- [ ] T014 Jawaban FAQ privasi sesuai kenyataan — CPY-001
+- [!] T015 🧠 Kewajiban melebihi harta + janji 'setuju semua ahli waris' — LAB-009, LAB-052, LAB-053  
+  Petunjuk: teks/aturan fikih: Opus tetapkan dari KB dulu
+  Keputusan: _(belum)_
+- [!] T016 🧠 Mawani' dan wala' yang tak didukung → TIDAK_DIDUKUNG terlihat — LAB-055, LAB-056
+  Keputusan: _(belum)_
+- [!] T017 🧠 Hasil munasakhat M9 salah diam-diam — PRK-001
+  Keputusan: _(belum)_
+- [!] T018 🧠 Kunci soal K-4.3-3 salah (ganti stem atau kunci) — BLJ-017  
+  Petunjuk: 1/6+1/6+2/3=1, tak ada sisa; pemilik pilih opsi
+  Keputusan: _(belum)_
+- [!] T019 🧠 Persetujuan PDP + data keluar sebelum setuju — SEC-012, SEC-013, SEC-018  
+  Petunjuk: Opus bikin spec singkat dulu
+  Keputusan: _(belum)_
+- [o] T020 👤 Cabut baca anon tabel yang tak perlu (bank_soal dll.) — SEC-002, SEC-003  
+  Petunjuk: Sonnet hanya menulis file migrasi; pemilik yang menerapkan ke Supabase
+- [o] T021 👤 Putar CRON_RAHASIA — SEC-001  
+  Petunjuk: dikerjakan pemilik sendiri
+
+## Gelombang 1b: siap sesi penelitian dan lintas peramban
+
+- [!] T022 🧠 Mode sesi penelitian #/sesi?p=P3 — RIS-001  
+  Petunjuk: Opus spec dulu, lalu Sonnet ±40 baris
+  Keputusan: _(belum)_
+- [ ] T023 Layar putih di Safari lama: lookbehind + top-level await + browserslist — KIN-001  
+  Petunjuk: terjemah.ts:38, main.tsx:37-38
+- [ ] T024 Tur Hasil tidak jalan di soal latihan; popup dijepit ke layar — LAT-030  
+  Petunjuk: Tur.tsx hitungPosisiPopup tinggi 180; komponen.css:154
+- [ ] T025 Teks dialog putih tak terlihat + token --aksen-tua tak terdefinisi — LAT-034  
+  Petunjuk: komponen.css:107-109 .konfirmasi-isi; grep --aksen-tua
+- [ ] T026 Disclaimer di Hasil — HSL-194
+- [ ] T027 Kerangka muat + pesan peramban tak didukung — PWA-003
+- [o] T028 👤 Skrip T1-T3 artikel disesuaikan UI — RIS-002, RIS-003, RIS-004, RIS-005  
+  Petunjuk: dokumen artikel, bukan kode; pemilik/Opus
+
+## Gelombang 2: Laboratorium dan awam (🟠)
+
+- [ ] T029 Hasil setelah "Ubah jumlah" / Hasil, "Ubah jumlah" dan "Reset skenario" — HSL-001, HSL-002
+- [ ] T030 🧠 Hasil, modal orang "Ubah jumlah" / Hasil, kartu "Bandingkan madzhab" — HSL-003, HSL-004
+- [ ] T031 Tabel faraidh, akdariyyah (B12) dan jadd wal  / Qarib masy'um (B17) — HSL-005, HSL-006
+- [ ] T032 🧠 Madzhab Hanbali, musyarrakah (B13) / Hasil Hanafi (B04, B12) — HSL-007, HSL-008
+- [ ] T033 🧠 Hero Hasil dan kaki halaman, madzhab non-Syaf / Lab Hitung → Hasil, dzawil arham dan cicit (B — HSL-009, HSL-010
+- [ ] T034 🧠 Kartu TIDAK_DIDUKUNG dan PERLU_INPUT / Langkah demi langkah: tashih, bagian awal, ra — HSL-011, HSL-012
+- [ ] T035 🧠 "Kenapa begitu?" / Modal orang, pelajaran, FAQ, glosarium — HSL-013, HSL-014
+- [ ] T036 Mode العربية, Hasil dan Langkah / Hero Hasil, chip "Pasti" — HSL-015, HSL-016
+- [ ] T037 🧠 Tutup modal orang, Bagikan, Pilih madzhab, la / Dialog Bagikan (tamu) — HSL-017, HSL-018
+- [ ] T038 🧠 Cetak dan Unduh / Hasil di HP 390/360 — HSL-019, HSL-020
+- [ ] T039 Pohon pratinjau Hasil / Hasil gharqa (TC-B37, B38) — HSL-021, HSL-022
+- [ ] T040 Hasil munasakhat M2, modal Istri dan teks Bag / Hasil haml (TC-B50) — HSL-023, HSL-024
+- [ ] T041 Hasil, modal penjelasan orang (mis. Anak pere / Hasil: daftar, hero, teks Bagikan — HSL-032, HSL-033
+- [ ] T042 Teks Bagikan (tamu), alur awam / Hasil, panel "Sudah ada yang menerima sebagia — HSL-034, HSL-035
+- [ ] T043 Hasil **1024**, kartu "Siapa dapat berapa?",  / Langkah demi langkah (Teks/Sinema), #/hitung/ — HSL-036, HSL-042
+- [ ] T044 🧠 Lainnya > "Rekam video" / Rekam video, durasi dan ukuran — HSL-043, HSL-044
+- [ ] T045 Adegan terakhir sinema (tahap rupiah / hasil  / Bar bawah saat sinema diputar — HSL-045, HSL-046
+- [ ] T046 🧠 Papan/takarir istilah Arab / Sinema di 390, tabel bertahap (M2 tahap 7 lan — HSL-047, HSL-048
+- [ ] T047 Bilah kemajuan sinema, 390 / Sinema di ponsel lanskap 844 x 390 (M. t-seba — HSL-049, HSL-051
+- [ ] T048 🧠 Tombol Kembali peramban/Android saat dialog t / Visual pohon di tahap "Siapa yang mewarisi" ( — HSL-052, HSL-053
+- [ ] T049 Putar otomatis dengan suara, bila ucapan gaga / Penyaluran dua pengaturan suara — HSL-054, HSL-056
+- [ ] T050 Sinema, tahap penggabungan munasakhat (M2 tah / Tabel faraidh di Hasil (TabelFaraidh.tsx) — HSL-057, HSL-080
+- [ ] T051 Semua tabel faraidh kecuali tabel Latihan: Ha / Layar penuh: geser dengan keyboard — HSL-081, HSL-086
+- [ ] T052 Layar penuh di layar sentuh / Layar penuh: "Pas ke layar" pada keluarga bes — HSL-087, HSL-089
+- [ ] T053 Membuka Sinema (#/hitung/<id>, Langkah demi l / Seluruh Sinema, papan keyboard — HSL-096, HSL-097
+- [ ] T054 Panel "Lainnya" saat Sinema diputar / Tombol Kembali sampai langkah 1 (Sinema, semu — HSL-098, HSL-099
+- [ ] T055 🧠 Pohon di Sinema, 390 (q-hajb tahap 2 langkah  / Papan/caption utama Sinema, perpindahan antar — HSL-100, HSL-101
+- [ ] T056 🧠 Takarir/suara Sinema, satuan dan nama (q-aul, / Tahap 3 kasus radd (q-radd, langkah 3.2-3.3) — HSL-102, HSL-103
+- [ ] T057 Akdariyyah dan Musyarrakah di Sinema (q-akd,  / Istilah bergaris titik di papan Sinema (mis.  — HSL-104, HSL-105
+- [ ] T058 Pertama kali membuka Sinema (semua kasus) / Urutan Tab di dialog Sinema — HSL-106, HSL-107
+- [ ] T059 🧠 Gambar kotak harta di tahap 'aul dan radd (q- / Lainnya > Rekam video, dibatalkan — HSL-108, HSL-109
+- [ ] T060 Rekam video, dialog ditutup saat menunggu izi / Rekam video, pengguna memakai tombol "Berhent — HSL-110, HSL-111
+- [ ] T061 Lompat tahap dan kasus tanpa langkah / Adegan penutup kasus 60 ahli waris (h3-banyak — HSL-112, HSL-113
+- [ ] T062 🧠 Putar otomatis kasus besar (h3-banyak langkah / Gharqa (wafat bersamaan), tahap "Harta almarh — HSL-114, HSL-115
+- [ ] T063 🧠 Pohon layar penuh, legenda #/hitung/<id> → La / Hasil, pohon, kasus dengan anak mafqud (p2-st — HSL-140, HSL-141
+- [ ] T064 🧠 Hasil dan layar penuh, pewaris dengan ≥2 istr / Pohon Hasil dan contoh materi (#/lab/contoh/5 — HSL-142, HSL-143
+- [ ] T065 Label generasi lintas layar (Wizard langkah 3 / Pohon di Hasil, bacaan pembaca layar — HSL-144, HSL-145
+- [ ] T066 Simpul "Tidak mewarisi" tanpa alasan (dzawil  / Garis pohon poligami: sambungan menumpuk (p2- — HSL-146, HSL-147
+- [ ] T067 🧠 Sinema/Teks, semua kasus non-Syafi'i (#/hitun / Sinema dzawil arham + istri (h4-dza-syafii ta — HSL-157, HSL-161
+- [ ] T068 🧠 Sinema dzawil arham (h4-dza-syafii, 26 langka / Modal orang, Paman terhalang saudara sebapak  — HSL-169, HSL-176
+- [ ] T069 Dialog Langkah demi langkah (Teks atau Sinema / Langkah demi langkah (Teks), istilah bergaris — HSL-177, HSL-180
+- [ ] T070 🧠 Langkah demi langkah, tahap "Supaya bagian ja / Langkah demi langkah → "Kenapa begitu?" → "Li — HSL-182, HSL-183
+- [ ] T071 🧠 Langkah demi langkah, tahap "Harta yang dibag / "Kenapa begitu?" pada langkah dasar "Harta ya — HSL-184, HSL-185
+- [ ] T072 🧠 Langkah demi langkah, tahap "Bagian awal tiap / Modal orang, tab "Hitungan → Rupiah", saat ad — HSL-186, HSL-188
+- [ ] T073 Wizard Keluarga, kartu Istri / Penghitung "Paman kandung ayah" — LAB-004, LAB-005
+- [ ] T074 Wizard Keluarga, urutan dan relevansi kartu / Kartu orang "Sudah meninggal" — LAB-006, LAB-007
+- [ ] T075 Kartu "Kamu" (langkah 3 akhir) / Awal Lab, 6 tombol kartu dan tombol "Buka" — LAB-008, LAB-011
+- [ ] T076 Awal Lab, templat "Istri dan anak" dan "Ibu d / Awal Lab, Kasusmu — LAB-012, LAB-013
+- [ ] T077 Awal Lab, Impor file / URL rekaan #/hitung/xyz, /langkah/99, #/asdf — LAB-014, LAB-015
+- [ ] T078 Seluruh wizard dan "Ubah data" / Pintu Lab ("Belajar atau latihan soal" / "Kas — LAB-016, LAB-017
+- [ ] T079 Langkah 1, nama almarhum / Langkah Harta, mode "Rinci per jenis" — LAB-018, LAB-019
+- [ ] T080 Dialog "Hapus Suami?", dialog Kasusmu (Beri n / Wizard, kartu Anak setelah Istri hamil — LAB-020, LAB-021
+- [ ] T081 Pertanyaan "apakah Ibu/Istri sedang hamil?" / Dialog "Janin Ibu dari siapa?" — LAB-022, LAB-023
+- [ ] T082 Khuntsa dan wafat bersamaan via wizard / Pertanyaan "Ada yang hilang tanpa kabar?" → d — LAB-024, LAB-025
+- [ ] T083 Pohon mini Keluarga / Navigasi Lab Hitung — LAB-026, LAB-027
+- [ ] T084 🧠 Kasusmu #/riwayat / Kasusmu, mode العربية — LAB-028, LAB-029
+- [ ] T085 Jalan "Belajar", menu "Tambah mertua, menantu / Dialog tambah kerabat dari menu hubungan jauh — LAB-054, LAB-057
+- [ ] T086 🧠 Wizard Keluarga, Ibu "Sudah meninggal" lalu " / Hasil, dialog "Pilih madzhab" — LAB-058, LAB-059
+- [ ] T087 🧠 Navigasi Back dari Hasil / Wizard "Kasus keluarga", kartu "Anak dari Ibu — LAB-060, LAB-061
+- [ ] T088 Kartu "Anak dari Ibu" / Pintu cepat "Belajar atau latihan soal", lang — LAB-062, LAB-089
+- [ ] T089 Impor berkas → wizard (#/hitung) / Penyimpanan kasus lintas tab — LAB-092, LAB-097
+- [ ] T090 🧠 Hapus kasus: Hasil (lewat Bagikan) vs Kasusmu / Pintu cepat, langkah 4 Periksa — LAB-103, LAB-106
+- [ ] T091 Wizard langkah 3 "Keluarga", menandai anak wa / Wizard "Hal lain" (hitung.kondisi_*, hitung.k — LAB-109, LAB-111
+- [ ] T092 🧠 Daftar penerima dan Periksa kasus berlapis / Tabel munasakhat, dialog Istri, M3, M10-M12 — PRK-002, PRK-003
+- [ ] T093 Periksa /langkah/4 / Contoh jadi #/lab/contoh/<pelajaran>/<n> — PRK-004, PRK-005
+- [ ] T094 Mafqud via wizard / Hasil kasus berlapis (T2) #/hitung/<id> — PRK-006, PRK-012
+- [ ] T095 🧠 Prasyarat 12-1, 11-1, 6-3 / Durasi dan panjang 5-1 — BLJ-001, BLJ-002
+- [ ] T096 🧠 1-1, 7-2, 12-1 / Pelajaran 4-3, 12-3 — BLJ-003, BLJ-004
+- [ ] T097 Pelajaran dan umpan balik kuis (5-1 tabel 2b, / Kuis inline di pelajaran (1-1) — BLJ-007, BLJ-009
+- [ ] T098 Penandaan selesai / Seluruh bank kuis pelajaran (227 soal, modul  — BLJ-010, BLJ-018
+- [ ] T099 🧠 41 soal di 10-1..10-4 dan modul 12-15 (19 pel / 12-2 tanzil, tabel dan soal ke-3 — BLJ-021, BLJ-022
+- [ ] T100 Soal 14-5, 12-4, 15-x, 10-1, 13-3 / 1-4 hibah dan harta bersama — BLJ-023, BLJ-025
+- [ ] T101 Modul 12-15 (19 pelajaran) / 20 pelajaran berblok kasus-berkas — BLJ-027, BLJ-028
+- [ ] T102 Tabel pelajaran di HP (390), contoh #/belajar / Pohon materi (Belajar 11–15) — BLJ-034, BLJ-036
+- [ ] T103 🧠 Belajar, "Daftar materi" (laci, ≤860 px) / Berkas pelajaran sumber (55) — BLJ-038, BLJ-039
+- [ ] T104 🧠 Pelajaran tahap hitung (7-2, 6-3, 6-1, 6-2, 7 / Pelajaran sumber, tooltip istilah — BLJ-040, BLJ-041
+- [ ] T105 Pelajaran snapshot 1-1 "Apa itu faraidh?" (pe — BLJ-042
+- [ ] T106 Kuis konsep, mode ujian, "Selesaikan" / Sesi kuis, muat ulang — LAT-001, LAT-002
+- [ ] T107 Kuis mode ujian, hasil / Kuis mode "langsung" — LAT-003, LAT-004
+- [ ] T108 🧠 Soal acak (pratinjau) / Soal hitung, tangga bantuan — LAT-005 ⏸, LAT-006
+- [ ] T109 Umpan balik salah / Penyimpanan progres — LAT-007, LAT-008
+- [ ] T110 Latihan, jalur "acak" dan kode soal / Latihan soal H-17, tabel isian (1440) — LAT-009 ⏸, LAT-013
+- [ ] T111 Latihan, paket kuis konsep (#/latihan/kuis) / Soal Hitung H-14 (al-Akdariyyah), Tabelmu dan — LAT-016 ⏸, LAT-020
+- [ ] T112 🧠 Soal Hitung, panel "Cara mengisi" tabel (H-16 / Soal Hitung, kartu "Pembahasan langkah demi l — LAT-021, LAT-022
+- [ ] T113 🧠 Kuis konsep, mode ujian, ringkasan skor dan b / Pembahasan kuis konsep, "Dalil" → "Buka di Ru — LAT-023, LAT-024
+- [ ] T114 Latihan, tab Kuis, filter "Semua tingkat" dan / Kuis konsep #/latihan/kuis/<paket> mode latih — LAT-026 ⏸, LAT-031
+- [ ] T115 🧠 Menu, beranda, AMIN, hasil / Dialog penjaga, riwayat — CPY-002, CPY-003
+- [ ] T116 Seluruh Lab vs Belajar / Belajar, Latihan, Hasil — CPY-004, CPY-005
+- [ ] T117 🧠 Bilah simpan Hasil vs Lab; aksi berkas / Rujukan, Harta, Bagikan, panel KHI — CPY-006, CPY-007
+- [ ] T118 Layar galat mesin, validasi wizard, impor / Modal Ubah harta, Ubah jumlah — CPY-008, CPY-009
+- [ ] T119 🧠 Impor berkas rusak / FAQ madzhab dan cakupan — CPY-010, CPY-011
+- [ ] T120 Panel "Kalau menurut KHI" / Mode العربية seluruh situs — CPY-013, CPY-014
+- [ ] T121 🧠 Hasil PERLU_INPUT dan TIDAK_DIDUKUNG, kartu " / Penjelasan dalil di Hasil/Lab (layar/Penjelas — CPY-028, CPY-029
+- [ ] T122 🧠 Penjelasan hasil (kasus dzawil arham, radd ke / Pintu masuk Lab (hero #/hitung) dan beberapa  — CPY-039, CPY-043
+- [ ] T123 Awal Lab dan awal wizard (Siapa nama almarhum — CPY-044
+- [ ] T124 Beranda "Tentang tim" / Beranda ubin Latihan — BRD-002, BRD-003
+- [ ] T125 Beranda hero / Peringkat, opt-in — BRD-004, BRD-005
+- [ ] T126 🧠 Tanya jawab (fatwa), FAQ madzhab / Teks bagikan WhatsApp — BRD-006, BRD-007
+- [ ] T127 🧠 Rujukan / Rujukan, saring — BRD-008, BRD-009
+- [ ] T128 Tur Hasil, langkah 3 "Pelajari langkahnya" / Beranda tamu 390, di bawah demo — BRD-015, BRD-023
+- [ ] T129 Beranda tamu 390, kesan 5 detik / Streak (header, kartu Beranda, #/peringkat) — BRD-024, BRD-032
+- [ ] T130 Hari aktif dan streak / Bank soal (1,18 juta soal) dan papan mingguan — BRD-033, BRD-034
+- [ ] T131 #/peringkat, tab "Sepanjang waktu", "Peringka / Notifikasi push dan lonceng: streak terancam — BRD-035, BRD-038
+- [ ] T132 Notifikasi peringkat turun (lonceng/push) — BRD-040
+- [ ] T133 🧠 Hasil kasus besar #/hitung/<id> (64 penerima) / Pohon "Layar penuh" di Hasil besar — KIN-002, KIN-003
+- [ ] T134 🧠 Kuis K-03 (pembahasan), R02-8, #/rujukan hadi — DAL-001
+
+## Gelombang 3: Visual dan gaya Logivo
+
+- [ ] T135 **Header semua halaman, 768×1024** / **Header semua halaman, 1024×768 (dan ±800)** / Wizard, **360×640 dan 390×844** — VIS-002, VIS-003, VIS-004
+- [ ] T136 🧠 Dialog "Pilih madzhab" dan panel notifikasi,  / Pelampung "Nemu masalah? Laporkan" di Hasil * / Hasil "Apa yang dipakai di hitungan ini?", ** — VIS-005, VIS-006, VIS-007
+- [ ] T137 🧠 Pohon dan tabel Hasil, **390** (juga 1440-360 / Stepper wizard, **390/360** / Hero Latihan, Belajar, Lab, Riwayat, **390-14 — VIS-008, VIS-009, VIS-010
+- [ ] T138 Latihan: tabel isian H-01, kuis, mode ujian,  / Mode العربية, Beranda/Hasil/Kasusmu, **390/36 / Periksa dan Hasil, **360** — VIS-011, VIS-012, VIS-013
+- [ ] T139 Toast, hash, ikon header / Belajar, nav Latihan, wizard / Kasusmu dan pohon mini — VIS-014, VIS-015, VIS-016
+- [ ] T140 Animasi masuk / Beranda dan semua halaman di **1200** dengan  / Rujukan di 360 — VIS-017, VIS-018, VIS-019
+- [ ] T141 Layar penuh pohon di 360 / Seluruh layout / Hero Beranda, 360 → 1440 — VIS-020, VIS-021, VIS-022
+- [ ] T142 Pelampung "Nemu masalah? Laporkan" (.dok-lapo / Materi, nomor bagian ("01", "02", "03"…) / Beranda (kartu contoh hidup) dan Lab (hero),  — VIS-023, VIS-024, VIS-025
+- [ ] T143 Beranda (pilih contoh), Materi (peta bab dan  / Penggulir horizontal / Semua layar, tepi atas (390) — VIS-026, VIS-027, VIS-028
+- [ ] T144 Peringkat #/peringkat / Kebijakan privasi #/privasi / Syarat layanan #/syarat — GAY-001, GAY-002, GAY-003
+- [ ] T145 Privasi, Syarat / Seluruh aplikasi, kaki halaman / Kepala (nav) lintas halaman — GAY-004, GAY-005, GAY-006
+- [ ] T146 🧠 FAQ, Tanya jawab, Glosarium, AMIN / Gaya global, sisa neobrutalism / Semua tombol .aw-btn — GAY-007, GAY-008, GAY-009
+- [ ] T147 🧠 Belajar (bagian riwayat dan reset) / Aksi sekunder lain berbingkai / Kasusmu (#/riwayat) — GAY-010, GAY-011, GAY-012
+- [ ] T148 Peringkat / Peringkat, keadaan kosong/galat/memuat / Peringkat: ajakan masuk — GAY-013, GAY-014, GAY-015
+- [ ] T149 🧠 Tipografi judul halaman / Kembali dan Bagikan lintas halaman / Pesan di #/k/<slug> (tidak ada/perlu masuk/di — GAY-016, GAY-017, GAY-018
+- [ ] T150 #/lab/contoh/<slug>/<i> tak valid / Percakapan AMIN #/amin / Tebal garis — GAY-019, GAY-020, GAY-021
+- [ ] T151 Warna di luar token / Simbol teks ✓ dan ★ / Mode belajar di Hasil — GAY-022, GAY-023, GAY-024
+- [ ] T152 Confetti / Peringkat / Privasi/Syarat — GAY-025, GAY-026, GAY-027
+- [ ] T153 🧠 Satu halaman "Tentang" / Komponen Pesan / Dialog "Ubah …" dari menu simpul pohon — GAY-028, GAY-029, GAY-030
+- [ ] T154 Chip harta di Periksa (.jeda .harta), chip or / Ubin Lab (.ubin-h.mint), pratinjau bagikan, u / Hero Beranda, Belajar, Materi, Lab, Wizard, L — GAY-031, GAY-032, GAY-033
+- [ ] T155 Benar/berhasil di Latihan, Periksa, keluarga, / CSS global — GAY-034, GAY-035, GAY-036
+- [ ] T156 Seluruh teks / Label dan keterangan kecil / Tombol info kecil (.tombol-info), seluruh UI  — GAY-037, GAY-038, GAY-039
+- [ ] T157 🧠 CSS global / Semua dialog/laci/lembar (Madzhab, Tambah ana / Susunan lapisan — GAY-040, GAY-041, GAY-042
+- [ ] T158 Aksi sekunder berwujud teks (keputusan produk / Hover dan aktif komponen sejenis / Keadaan nonaktif — GAY-043, GAY-044, GAY-045
+- [ ] T159 Fokus keyboard pada baris bagian, alur, info, / Header (semua halaman), Glosarium, Materi, FA / h2 pada halaman-halaman — GAY-046, GAY-047, GAY-048
+- [ ] T160 Pengerasan sistem desain / Komponen bersama / Tipografi dan bentuk — GAY-049, GAY-050, GAY-051
+- [ ] T161 🧠 Semua dialog kecuali dua, Hasil dan Belajar / Dialog Hasil, Lab, Belajar (dua keluarga komp / Hasil, "Ubah harta" (modal-latar); juga Ubah  — GAY-052, GAY-053, GAY-054
+- [ ] T162 🧠 Hasil, "Ubah harta" (dan modal-latar berisian / Pilih madzhab (Hasil); Tambah anak (pohon lay / Penutup dialog — GAY-055, GAY-056, GAY-057
+- [ ] T163 🧠 Seluruh aksi destruktif / Umpan balik simpan/salin/bagikan/unduh/tambah / Pohon layar penuh, menu "Bagikan" — GAY-058, GAY-059, GAY-060
+- [ ] T164 🧠 Seluruh aksi destruktif / Dialog di HP — GAY-061, GAY-062
+
+## Gelombang 4: Rapi (🟡/💡)
+
+- [ ] T165 🧠 Daftar dan tabel / Kartu TIDAK_DIDUKUNG dan dialog madzhab / Langkah demi langkah / Modal, daftar, kontrol — HSL-025, HSL-026, HSL-027, HSL-028
+- [ ] T166 A11y dan struktur / Lain-lain / Peluang / Hasil kasus 2/3 mayit, menandai anak wafat (1 — HSL-029, HSL-030, HSL-031, HSL-037
+- [ ] T167 🧠 Banding madzhab, kasus yang sama di empat mad / Modal orang di Hasil, kasus radd / Hasil T1 setelah menambah ayah (1440) / Langkah demi langkah munasakhat — HSL-038, HSL-039, HSL-040, HSL-041
+- [ ] T168 🧠 Berkas rekaman / Papan sinema (judul 24 px tengah) / Pengucapan suara / Panel Lainnya + kartu Hasil — HSL-058, HSL-059, HSL-060, HSL-061
+- [ ] T169 Kepala dialog di 390 / Struktur semantik sinema / Tombol "Suara: nyala/mati" di Lainnya / "Kecepatan 1×" — HSL-062, HSL-063, HSL-064, HSL-065
+- [ ] T170 Format rupiah di sinema / Sebutan orang di sinema / Tahap 1 (harta) / Sinema di 1440 x 900 — HSL-066, HSL-067, HSL-068, HSL-069
+- [ ] T171 🧠 Tombol Lanjut/Panah kanan di langkah terakhir / Ketahanan ucapkan / Alasan hajb di tahap "Siapa yang mewarisi" (t / Kecepatan dan posisi tak diingat — HSL-070, HSL-071, HSL-072, HSL-073
+- [ ] T172 🧠 Menutup di tengah rekaman / Kontrol Suara/Kecepatan di dalam "Lainnya" / Seluruh sinema / Jeda lalu Putar — HSL-074, HSL-075, HSL-076, HSL-077
+- [ ] T173 🧠 Teks > Lainnya > "Tampilkan semua" / Nama mode "Sinema" / Tabel di sinema vs tabel Hasil (t-dasar) / Tabel Hasil dan sinema, kasus ada selisih pem — HSL-078, HSL-079, HSL-082, HSL-083
+- [ ] T174 Hasil di 360 dengan angka sangat besar / Tabel Hasil, sel bagian / Layar penuh: tombol zoom / Pohon munasakhat (Hasil, qa-munas) — HSL-084, HSL-085, HSL-088, HSL-090
+- [ ] T175 Dialog Bagikan: "Unduh file kasus" / Hasil, simpul "Terhalang" pada cucu / Menu Bagikan layar penuh: semantik / Pohon: peta dan filter — HSL-091, HSL-092, HSL-093, HSL-094
+- [ ] T176 Zoom layar penuh / Pintasan keyboard pemutar / Panggung Sinema, klik/ketuk / Simpul "Terhalang" di pohon Sinema (1024 dan  — HSL-095, HSL-116, HSL-117, HSL-118
+- [ ] T177 🧠 Langkah tanpa visual di Sinema (q-aul 8 dari  / Tempo adegan tanpa suara (lamaBacaMs) / Kesinambungan objek antar-langkah (q-aul taha / Munasakhat di Sinema (q-mnsk, M2, 71 langkah, — HSL-119, HSL-120, HSL-121, HSL-122
+- [ ] T178 Kontrol Sinema: tanpa petunjuk dan penanda ge / Suara saat melangkah manual / Tabel bagian di Sinema untuk kelompok (q-aul  / Awal video rekaman — HSL-123, HSL-124, HSL-125, HSL-126
+- [ ] T179 Unduh video / Penomoran urut di narasi (h3-banyak) / Ganti bahasa saat Sinema terbuka / Gharqa, "Almarhum pertama / kedua" — HSL-127, HSL-128, HSL-129, HSL-130
+- [ ] T180 Tahap "Siapa yang mewarisi", pasangan / Kalimat penutup / Satu ahli waris saja (h3-satu, suami) / Taqdir (khuntsa, haml, mafqud) — HSL-131, HSL-132, HSL-133, HSL-134
+- [ ] T181 🧠 Nada papan dan titik / Tak ada pantauan siklus hidup / findIndex di bilah kemajuan / Arah gerak saat Kembali dan Lanjut — HSL-135, HSL-136, HSL-137, HSL-138
+- [ ] T182 HP: gestur Sinema / Hasil, pohon: label peran di dalam kurung / Pohon Hasil, istilah satu orang dua nama / Modal orang (ketuk simpul) untuk simpul wafat — HSL-139, HSL-148, HSL-149, HSL-150
+- [ ] T183 Wizard langkah 3 dan Hasil, pewaris perempuan / Hasil 1440, kasus sedang (p2-kakek, 11 simpul / Hasil: pembukaan otomatis / Perubahan pohon (tambah/hapus orang) di wizar — HSL-151, HSL-152, HSL-153, HSL-154
+- [ ] T184 🧠 Kasusmu #/riwayat: gambar mini pohon / Pohon: jenis kelamin dan identitas / Sinema tahap "Siapa yang mewarisi", Hanafi, k / Sinema satu ahli waris (h4-kakek-hanafi tahap — HSL-155, HSL-156, HSL-158, HSL-159
+- [ ] T185 🧠 Sinema tahap "Bagian awal tiap orang", kakek  / Sinema dzawil arham tanpa nama (h4-dza-syafii / Takarir taqdir (narasi.taqdir.pembukaan.belum / Takarir 'aul (narasi.langkah.aul.contoh.naras — HSL-160, HSL-162, HSL-163, HSL-164
+- [ ] T186 🧠 Takarir mani' (narasi.langkah.ahli_waris.dasa / Takarir dzawil arham dan radd (narasi.langkah / Sinema terbuka lalu madzhab diganti (lewat la / Sinema radd dengan pasangan (h4-nol tahap 4 l — HSL-165, HSL-166, HSL-167, HSL-168
+- [ ] T187 Sinema, panel "Lainnya" / Rekam video, pesan galat (langkah.rekam_gagal / Rekam video, jalan sukses (aliran tiruan canv / Menu Rekam video di peramban tanpa CropTarget — HSL-170, HSL-171, HSL-172, HSL-173
+- [ ] T188 🧠 Modal orang (ketuk simpul terhalang) di Hasil / Takarir tashih (narasi.langkah.tashih.potong, / Takarir/papan harta (narasi.langkah.harta.das / Langkah demi langkah, peralihan tahap "Memeri — HSL-175, HSL-178, HSL-179, HSL-181
+- [ ] T189 Langkah demi langkah, buka ulang / Pemilih "Sisa pembulatan", opsi Rp 1 / Narasi suara (tombol pemutar di Sinema/Hasil) / Hasil, lembar Bagikan → "Hapus kasus ini" → B — HSL-187, HSL-189, HSL-190, HSL-191
+- [ ] T190 Hasil, daftar, tabel, pohon, Sinema, narasi,  / Langkah demi langkah (teks, Sinema), Hasil, w — HSL-192, HSL-193
+- [ ] T191 🧠 Tombol Lanjut, peta bagian / Dialog penjaga dan "Reset skenario" / Kasusmu di 1440 / Kartu "Hal lain" — LAB-030, LAB-031, LAB-032, LAB-033
+- [ ] T192 Penghitung Istri / Penghitung anak / Kartu dan nama orang / Tahun wafat — LAB-034, LAB-035, LAB-036, LAB-037
+- [ ] T193 Jawaban "Sudah pernah dibagi" / Semua langkah / Stepper dan tur / Teks kontekstual Kakek-nenek — LAB-038, LAB-039, LAB-040, LAB-041
+- [ ] T194 Awal Lab dari Hasil / Nama merek / Mafqud / Kasusmu — LAB-042, LAB-043, LAB-044, LAB-045
+- [ ] T195 Impor berkas valid / Templat "Istri dan anak" / Ganti bahasa / Mafqud — LAB-046, LAB-047, LAB-048, LAB-049
+- [ ] T196 Impor / Dialog bayi / Wizard langkah 1, jawaban "Tidak tahu" / Langkah Harta, tombol "Rinci per jenis" — LAB-050, LAB-051, LAB-063, LAB-064
+- [ ] T197 Wizard, hapus baris (Istri 2) / Jalan "Belajar", bagian "Kerabat lain", tauta / Wizard Keluarga, pertanyaan hamil pada kartu  / Jalan "Belajar", langkah 1 — LAB-065, LAB-066, LAB-067, LAB-068
+- [ ] T198 🧠 Jalan "Belajar", penanda pewaris perempuan / Hasil, "Sudah ada yang menerima sebagian?" / Dialog tambah kerabat dari menu (Bibi vs Cici / Hasil, kasus hanya Suami (K09-1) — LAB-069, LAB-070, LAB-071, LAB-072
+- [ ] T199 Dialog "Siapa yang sedang hamil?" dan "Tambah / Hasil, harta sangat kecil / Panel "Ringkasan kasus" (wizard), label "AHLI / Panel "Ringkasan kasus", "KONDISI KHUSUS" — LAB-073, LAB-074, LAB-075, LAB-076
+- [ ] T200 Langkah Harta / Kartu Ibu/Ayah "Sudah meninggal" → "Sesudah" / Wizard Keluarga, urutan layar di 390 / Jalan Belajar, menu simpul Istri → Hapus (Ist — LAB-077, LAB-078, LAB-080, LAB-081
+- [ ] T201 🧠 Wizard langkah 4, "Beda agama / Ikut menyebab / Wizard, layar penuh pohon ("Lihat pohon lengk / Dialog "Ubah …" dari menu simpul (jenis kelam / Wizard, "Reset skenario" di langkah 3 (kasus  — LAB-082, LAB-083, LAB-084, LAB-085
+- [ ] T202 Menu simpul pohon / Kartu Paman kandung ayah setelah + / Impor berkas kasus — LAB-086, LAB-088, LAB-090, LAB-091
+- [ ] T203 🧠 #/hitung/<id> (Hasil) untuk kasus belum lengk / Isian harta vs tahun wafat / Isian nama (wizard) / Kasusmu #/riwayat pohon mini — LAB-093, LAB-095, LAB-096, LAB-100
+- [ ] T204 🧠 Kasusmu #/riwayat, tombol "Buka" / Wizard "Keluarga": pintu cepat vs wizard sung / Pertanyaan "beda agama / ikut menyebabkan kem / Periksa: pintu cepat vs wizard sungguhan — LAB-101, LAB-104, LAB-105, LAB-107
+- [ ] T205 🧠 Kasusmu, kartu kasus / #/riwayat (Kasusmu kosong) / Alur Lab dan pesan "simpan dan lanjutkan" — LAB-108, LAB-110, LAB-112
+- [ ] T206 Penamaan dan istilah / Status simpan dan "Ubah data" / Lain-lain / Periksa — PRK-007, PRK-008, PRK-009, PRK-010
+- [ ] T207 Halaman "Contoh tidak ditemukan" #/lab/contoh — PRK-011
+- [ ] T208 🧠 Materi 1-1, 5-1, 6-2, 7-2, 11-1, 12-1 / Prasyarat dan "Lanjutkan" / Kuis 1-1 / Widget "Coba sendiri" (1-1) — BLJ-005, BLJ-006, BLJ-008, BLJ-011
+- [ ] T209 🧠 1-1 / #/belajar / Blok dalil di pelajaran / Akhir pelajaran — BLJ-012, BLJ-013, BLJ-014, BLJ-015
+- [ ] T210 🧠 Awal pelajaran / tandaiPelajaranSelesai / 6-3 radd, kasus pembuka / 6-3 radd (dan sebagian modul 4-7) — BLJ-016, BLJ-019, BLJ-020, BLJ-024
+- [ ] T211 🧠 8-1 ke rupiah / Seluruh materi / Blok video (54 blok) / 6-2 aul, kepala berkas — BLJ-026, BLJ-029, BLJ-030, BLJ-031
+- [ ] T212 🧠 Pemeriksa konten pnpm materi:cek / Kuis inline / Tabel pelajaran (3-1, 8-1, 9-1) / Simulasi materi 5.1 — BLJ-032, BLJ-033, BLJ-035, BLJ-037
+- [ ] T213 Pelajaran 2-2 dan kuis K-03 / Pelajaran 15-2 "Anak li'an dan anak zina" — BLJ-043, BLJ-044
+- [ ] T214 Kuis dan kotak isian / Beranda ubin "Lanjutkan soal" / Soal hitung / Latihan, awal dan dialog "Buka kasus ini?" — LAT-010, LAT-011 ⏸, LAT-012, LAT-014 ⏸
+- [ ] T215 Kuis konsep (mode latihan) / Tabel isian Latihan, kotak angka / Tabel isian H-01, kepala kolom vs sel / Modal simpul di soal Latihan (#/latihan/soal/ — LAT-015, LAT-017, LAT-018, LAT-019
+- [ ] T216 Soal Hitung selesai (H-16, H-05), muat ulang / #/latihan, saat dimuat / Soal #/latihan/soal/H-17 / Predikat kuis dan label hasil — LAT-025, LAT-027 ⏸, LAT-028, LAT-029
+- [ ] T217 🧠 Kuis: dialog Dalil, Soal berikutnya / Tabel isian di 390 — LAT-032, LAT-033
+- [ ] T218 🧠 Konsistensi istilah (bagian 3.1) / Untuk awam (jargon, kalimat panjang, angka ta / Hero beranda / Register (gaul) — CPY-015, CPY-016, CPY-017, CPY-018
+- [ ] T219 🧠 Ejaan dan tipografi / Label vs tujuan / Pesan galat dan kosong / Arab dan keputusan produk — CPY-019, CPY-020, CPY-021, CPY-022
+- [ ] T220 🧠 Peluang pencegahan / Wizard Harta (#/hitung/<id>/langkah/2), hero  / Wizard Harta, Hasil, Sinema, Munasakhat / Hasil, Bagikan, Sinema radd/dzawil arham, KHI — CPY-023, CPY-024, CPY-025, CPY-026
+- [ ] T221 🧠 Belajar (daftar modul, kartu cheatsheet) / Lab Hitung, tur, Belajar, Hasil / Judul dan label (Belajar, Harta, cheatsheet,  / Materi 1-2 dan modul "Selanjutnya"; kredit di — CPY-027, CPY-030, CPY-031, CPY-032
+- [ ] T222 🧠 Rujukan (filter "Bab KB"), Belajar / Belajar, Latihan, Hasil / Hasil (kartu bagikan teks, narasi), Belajar / Teks privasi, Lab (daftar kasus), Syarat, Bag — CPY-033, CPY-034, CPY-035, CPY-036
+- [ ] T223 🧠 Glosarium UI usulan (laporan v2 §8.2) / Judul tab, kaki beranda, Syarat vs artikel / Teks pendamping perhitungan (narasi.nisab.*,  / hitung.dasar_aul, narasi.cerita.penyesuaian.a — CPY-037, CPY-038, CPY-040, CPY-041
+- [ ] T224 Kata tak lazim awam: "tegak" (baitul mal "dia / Keadaan janin dan bayi (hitung.janin.*) — CPY-042, CPY-045
+- [ ] T225 🧠 Beranda dan kepala / Ganti bahasa / Tur / Peringkat, FAQ, Rujukan — BRD-010, BRD-011, BRD-012, BRD-013
+- [ ] T226 🧠 Peringkat dan Beranda / Glosarium 360 / Privasi dan Syarat di 360 / Beranda 1440×900 dan 390 — BRD-014, BRD-016, BRD-017, BRD-018
+- [ ] T227 Tur Lab ("Empat langkah saja") / Beranda, ponsel dan tablet saat pengguna belu / Beranda, "Tentang" tim pengembang / Beranda kaki "Tentang Kalkulator Waris" — BRD-019, BRD-020, BRD-021, BRD-022
+- [ ] T228 🧠 Beranda tamu / Beranda, bagian "Tentang" dan header kanan at / Beranda 1440, detik 0-5 / #/peringkat (tamu, 1440) — BRD-025, BRD-026, BRD-027, BRD-028
+- [ ] T229 🧠 #/rujukan (1440) / Notifikasi (lonceng, tamu) / Glosarium, istilah permainan (XP, streak, che / Hero Peringkat untuk peringkat rendah — BRD-029, BRD-030, BRD-031, BRD-036
+- [ ] T230 HariPekan (tujuh kotak Sen–Min) / Jam kirim push / Mematikan notifikasi / Pengingat streak lokal di lonceng — BRD-037, BRD-039, BRD-041, BRD-042
+- [ ] T231 Desain motivasi secara umum — BRD-043
+- [ ] T232 🧠 Hasil T1 vs Tabel 7 artikel — RIS-006
+- [ ] T233 Latihan, "Acak soal" / "Acak lagi" (#/latihan / gaya/komponen.css:121, wizard.css:46 (:has()) / color-mix(in srgb, var(--ink) 74%, transparen / gaya/latihan.css:13,245 — KIN-004, KIN-005, KIN-006, KIN-007
+- [ ] T234 progres.ts:40,62, layar/Hasil.tsx:295-307 (cr / Sinema, suara (narasiSuara.ts:20-31) / Menu "Rekam video" Sinema (iPhone, Firefox, S / Konfigurasi build — KIN-008, KIN-009, KIN-010, KIN-011
+- [ ] T235 Pembaruan versi + sw.js / Manifest dan metadata / sw.js dan registrasi / #/<rute-tak-dikenal> — PWA-001, PWA-005, PWA-006, PWA-009
+- [ ] T236 index.html dan manifest / sw.js simpanDari / Header cache / Service worker (sw.js:3) — PWA-010, PWA-011, PWA-012, PWA-013
+
+## Gelombang 5: Keamanan, PDP, admin, dalil, PWA
+
+- [ ] T237 catat-percobaan jalur kuis/pelajaran, ai-bant / Kasus dibagikan / impor JSON / SQL peringkat_minggu → push "peringkat_pekan" — SEC-004, SEC-005, SEC-006
+- [ ] T238 Edge catat-percobaan, amin / atur_persetujuan, revisiSoal / Grant tabel, Auth, hapus-akun — SEC-007, SEC-008, SEC-009
+- [ ] T239 tautan_bagikan_tersedia, papan anon, CORS / papan_peringkat / Retensi data (semua tabel) — SEC-010, SEC-011, SEC-014
+- [ ] T240 🧠 Tulis langsung pengguna (riwayat_hitung, pref / Streak/XP hari aktif / progres_belajar, progres_latihan (server) dan — SEC-015, SEC-016, SEC-017
+- [ ] T241 Penanganan galat klien / AMIN saringCepat / peran_pengguna — SEC-019, SEC-020, SEC-021
+- [ ] T242 Advisor anon_security_definer_function_execut / Hapus akun vs bukti persetujuan / Seluruh situs (vercel.json, index.html) — SEC-022, SEC-023, SEC-024
+- [ ] T243 🧠 Keluar akun di perangkat bersama / #/privasi bagian "Kontak pengendali data" / Dialog persetujuan pertama masuk (privasi.dia — SEC-025, SEC-026, SEC-027
+- [ ] T244 🧠 Seluruh kebijakan, bagian data / Bagian "Anak di bawah umur", Syarat "Akun" / Bagian "Hakmu" — SEC-028, SEC-029, SEC-030
+- [ ] T245 Transfer luar negeri (privasi.lokasi_isi, pri / Tujuan (privasi.tujuan_isi) / privasi.keamanan_isi vs privasi.pakai_isi — SEC-031, SEC-032, SEC-033
+- [ ] T246 🧠 privasi.hak_isi (portabilitas) / Dialog persetujuan versi baru / Peralatan: kebijakan hanya ada di rute hash # — SEC-034, SEC-035, SEC-036
+- [ ] T247 🧠 Dialog persetujuan, Riwayat, Keluar akun / localStorage seluruh aplikasi (arif-waris:*) / Simpan kasus lintas perangkat (tersimpan.ts:w — SEC-037, SEC-038, SEC-039
+- [ ] T248 gabung.ts kasus tersimpan / gabung.ts kunci id / Antrean (antrean.ts:31,128,140) — SEC-040, SEC-041, SEC-042
+- [ ] T249 sinkron.ts:23-24 akun berbeda tanpa keluar — SEC-043
+- [ ] T250 Gerbang / saat memuat / Layar "Belum punya akses" / Keamanan sisi klien/hosting — ADM-001, ADM-002, ADM-003
+- [ ] T251 Kelola peran #/peran / Antrean review, butir teks aplikasi / Antrean review — ADM-004, ADM-005, ADM-006
+- [ ] T252 Gerbang login — ADM-007, ADM-008, ADM-009
+- [ ] T253 main.tsx / Seluruh portal / Judul halaman — ADM-010, ADM-011, ADM-012
+- [ ] T254 Beranda / Beranda, daftar — ADM-013, ADM-014, ADM-015
+- [ ] T255 🧠 Semua layar yang mengonfirmasi / Kembalikan massal/daftar / Antrean/editor, AksiReview — ADM-016, ADM-017, ADM-018
+- [ ] T256 🧠 Antrean review & editor / Aturan pengecoh / Editor entri (materi panjang) — ADM-019, ADM-020, ADM-021
+- [ ] T257 🧠 Editor materi, mode Markdown / Pemeriksa isi pelajaran / Dialog "Sunting teks" (teks aplikasi) — ADM-022, ADM-023, ADM-024
+- [ ] T258 Dialog "Sunting teks" untuk admin / Dialog "Sunting teks" / Teks aplikasi — ADM-025, ADM-026, ADM-027
+- [ ] T259 Teks aplikasi / Panel Teks — ADM-028, ADM-029, ADM-030
+- [ ] T260 🧠 Menu Teks aplikasi → tab kosong / Editor Entri (Modul, FAQ dst) / Editor entri, jenis ahwal & soal — ADM-031, ADM-032, ADM-033
+- [ ] T261 Editor entri, tab admin "Kode mentah" / "Salin JSON" / Rute — ADM-034, ADM-035, ADM-036
+- [ ] T262 Aksi non-admin pada rute admin / Ajuan saya, lebar 390 / Pesan galat — ADM-037, ADM-038, ADM-039
+- [ ] T263 Panduan konten / Aksi massal / Seluruh portal — ADM-040, ADM-041, ADM-042
+- [ ] T264 🧠 Editor & antrean / Kelola peran / Pengaturan — ADM-043, ADM-044, ADM-045
+- [ ] T265 🧠 Gaya / Konten data / Antrean/ daftar/riwayat — ADM-046, ADM-047, ADM-048
+- [ ] T266 🧠 R13-2 (haml: tanda hidup) / R09-5 Minbariyyah / R14-2 «الخال وارث من لا وارث له» — DAL-002, DAL-003, DAL-004
+- [ ] T267 🧠 Rujukan, kartu ayat An-Nisa 11, 12, 176 (Kart / Teks Arab ayat di syahid dan KB / Rujukan, kartu ayat — DAL-005, DAL-006, DAL-007
+- [ ] T268 🧠 Kartu ayat 12 "Satu saudara seibu mendapat 1/ / Rujukan, catatan "Nomor hadits bisa berbeda a / Dialog Dalil — DAL-008, DAL-009, DAL-010
+- [ ] T269 Offline / Font / Bundel dist/assets — PWA-002, PWA-004, PWA-007
+- [ ] T270 🧠 Seluruh aplikasi, document.title — PWA-008
