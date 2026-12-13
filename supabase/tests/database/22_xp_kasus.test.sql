@@ -1,5 +1,6 @@
 -- supabase/tests/database/22_xp_kasus.test.sql
 -- DIBUAT OTOMATIS dari packages/latihan/src/__tests__/xp-kasus.json oleh scripts/xp-kasus-ke-sql.ts (pnpm db:xp-kasus).
+-- XP per kasus lewat xp_soal_baru.
 begin;
 select plan(20);
 insert into auth.users (id, email) values ('00000000-0000-0000-0000-0000000000e1', 'xp@tes.local');
