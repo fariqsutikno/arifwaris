@@ -89,3 +89,33 @@ Mockup `mockup-latihan-per-bab.html` (3 halaman, gaya Logivo):
 
 Hasil soal memakai 4 kata: Benar sendiri · Benar dengan petunjuk · Melihat jawaban · Belum selesai.
 **Asumsi yang perlu diputuskan:** aturan "Dikuasai" (≥3 benar sendiri di Menengah/Sulit + kuis ≥70%); pemetaan bab ↔ modul bank; nomor pendek "Soal 4821"; menyimpan sesi kuis setengah jalan (sekarang hilang, LAT-002).
+
+## 7. Riset putaran 2 (2026-12-13)
+
+Masukan pemilik: kartu bab membingungkan (tiga batang tak rata, maksud halaman bab tak jelas); "Beri aku soal" cukup tombol lalu modal; jelaskan beda soal hitung dan kuis konsep; kuis = paket dan jumlah soal bisa dipilih; ganti papan peringkat dengan **profil latihan** (kuat di mana, grafik laba-laba, statistik, XP, peringkat kecil); nomor soal untuk 1 juta lebih soal.
+
+### Temuan riset
+
+| Pertanyaan | Temuan | Sumber |
+|---|---|---|
+| Bagaimana platform soal menampilkan daftar? | LeetCode: tabel dengan kolom Status, Judul, Penerimaan, Tingkat; saring per tingkat, status, topik; "Smart List" berbasis aturan; kemajuan study plan tampil di atas daftar. | [LeetCode My List](https://support.leetcode.com/hc/en-us/articles/360013577094-How-to-use-My-List), [catatan rilis](https://leetcode.com/discuss/post/5736503/Feature-Release-Notes/), [study plan](https://leetcode.com/discuss/post/3482910/feature-updates-plan-your-coding-journey-to-achieve-more/) |
+| Profil LeetCode | Jumlah selesai per tingkat (Easy/Medium/Hard) sebagai lingkaran, kalender aktivitas (hari aktif, beruntun), keterampilan dikelompokkan Fundamental/Intermediate/Advanced dengan "×N". | [leetcode-stats-api](https://github.com/JeremyTsaii/leetcode-stats-api), [Leetcode-Metrics-App](https://github.com/qwertykaran/Leetcode-Metrics-App), [contoh profil](https://leetcode.com/u/Sizhe_Fu/) |
+| HackerRank | Lencana keterampilan bertingkat bintang; laporan per tingkat Foundational/Intermediate/Expert. | [rilis Jan 2025](https://www.hackerrank.com/release/january-2025-updates), [SkillUp](https://hackerrank-knowledge-base.help.usepylon.com/articles/4624433684-hackerrank-skillup) |
+| Tingkat penguasaan | Khan Academy: tiap keterampilan punya satu tingkat (Belum mulai, Dicoba, Familiar, Proficient, Mastered); naik bila semua benar; persentase penguasaan = keterampilan di Proficient/Mastered. Satu status per keterampilan, bukan banyak batang. | [Khan: mastery levels](https://support.khanacademy.org/hc/en-us/articles/115002552631), [mastery %](https://support.khanacademy.org/hc/en-us/articles/48411237993357-How-is-my-mastery-percentage-calculated) |
+| Pintu latihan | Duolingo Practice Hub: satu kartu harian di atas ("Today's Review"), lalu koleksi (Kesalahan, dll.); pengguna ingin melihat kesalahan dan melatih yang lemah. | [Duolingo Practice Hub](https://blog.duolingo.com/guide-to-duolingo-practice-hub/), [riset pelajar](https://blog.duolingo.com/how-duolingo-works-with-learners/) |
+| Progressive disclosure | Tampilkan pilihan utama dulu, pindahkan pilihan sekunder ke layar/lapis berikutnya; satu pintu saja ke pilihan lanjutan. | [NN/g](https://www.nngroup.com/articles/progressive-disclosure/) |
+| Grafik laba-laba | Dikritik: sulit dibandingkan antarsumbu, bentuk menyesatkan; pengganti umum = batang. Dibela untuk "kesan keseluruhan satu orang". | [Observable](https://observablehq.com/blog/avoid-radar-charts), [Scott Logic](https://blog.scottlogic.com/2011/09/23/a-critique-of-radar-charts), [Carta](https://carta.com/data/linkedin-radar-charts-should-be-bar-charts/), [StatsBomb](https://blogarchive.statsbomb.com/articles/soccer/revisiting-radars/) |
+| Papan peringkat | Peringkat tinggi memotivasi, peringkat bawah menurunkan usaha; mitigasi: tampilkan peringkat relatif (tetangga terdekat). | [TUNI GaLA 2020](https://trepo.tuni.fi/bitstream/10024/130150/1/GaLA_Conf_2020_paper_leaderboard.pdf), [Wharton](https://knowledge.wharton.upenn.edu/article/why-its-sometimes-better-not-to-tell-employees-where-they-stand/), [Macmillan](https://community.macmillanlearning.com/t5/learning-stories-blog/the-double-edged-sword-of-competition-fueling-student-success-or/m-p/22707) |
+| Kode yang bisa diucap/diketik | Crockford Base32: 32 simbol tanpa I, L, O, U; tanda hubung boleh; simbol cek mod 37 menangkap salah ketik dan tertukar. Proquint: suku kata KVKVK ("lusab-babad"), enak diucap tapi dirancang untuk bunyi Indo-Eropa. | [IETF base32-for-humans](https://datatracker.ietf.org/doc/html/draft-crockford-davis-base32-for-humans-01), [connect2id](https://connect2id.com/blog/how-to-generate-human-friendly-identifiers), [Proquint](https://arxiv.org/html/0901.4016) |
+
+### Keputusan desain yang diturunkan
+
+1. **Kartu bab = satu status penguasaan** (gaya Khan), bukan tiga batang: *Belum mulai → Dicoba → Paham → Mahir → Dikuasai*, ditampilkan sebagai meter 4 ruas + satu kalimat "Lanjut di: Menengah". Tinggi kartu seragam.
+2. **Halaman bab dibuka dengan kalimat tujuan**: "Di sini: soal per tingkat, kuis bab, dan riwayatmu di bab ini", plus syarat naik tingkat yang tertulis.
+3. **"Beri aku soal" = tombol → dialog** dengan dua lapis: jenis + bab + tingkat terlihat; jumlah, utamakan, bantuan di "Pilihan lain" (satu pintu).
+4. **Penjelasan dua jenis latihan** di dialog dan di halaman (kartu kecil): soal hitung = isi tabel pembagian satu kasus; kuis konsep = paket pilihan ganda tentang aturan dan istilah.
+5. **Kuis = paket**; pengguna memilih 5/10/20 soal; per bab tetap ada paket bab.
+6. **Halaman Profil latihan** menggantikan Papan peringkat sebagai pintu: grafik laba-laba per bab **didampingi daftar batang** (angka tepat, ramah pembaca layar), kalimat "kuat di / perlu dilatih", statistik (soal, benar sendiri, tingkat, hari aktif, XP), kalender aktivitas, lalu peringkat **relatif** kecil (5 orang di sekitarmu) dengan opsi sembunyikan nama.
+7. **Nomor soal: Crockford Base32 6 simbol** (5 data + 1 cek), ditulis `7KQ-M4X`. 5 simbol = 33,5 juta kemungkinan, cukup untuk 1,18 juta soal dan pertumbuhan 28×; simbol cek menolak salah ketik sebelum mencari. **Tanpa awalan bab** supaya topik tidak bocor. Soal pilihan tim tetap `H-17`. Alternatif dicatat: angka urut ("Soal 482.113", mudah tapi mudah salah sebut dan menebak urutan generator), suku kata ("bakos-milan", enak diucap, risiko kata tak pantas, perlu daftar larangan).
+
+**Asumsi baru:** syarat tiap tingkat penguasaan (lihat mockup, angka bisa diubah); XP tetap dari sistem sekarang.
