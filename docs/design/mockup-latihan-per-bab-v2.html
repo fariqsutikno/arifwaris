@@ -101,7 +101,16 @@ a.bahaya,.bahaya{color:var(--bad)}
 .judulTangga{font:600 13px var(--font);color:var(--muted);margin:18px 0 4px}
 .stLnc{display:inline-flex;gap:5px;align-items:center;font:600 12.5px var(--font);color:var(--muted);white-space:nowrap}
 .stLnc.ok{color:var(--ok)}.stLnc .ik{width:14px;height:14px}
-.kcSaran{grid-column:1/-1;margin:2px 0 0;font-size:13px;color:var(--muted)}.kcSaran a{font-weight:600}
+.kcStatus small{display:block;font-weight:500;font-size:12px;color:var(--muted)}
+.kcTips{display:flex;gap:12px;margin-top:16px;padding:14px 16px;border-radius:14px;background:var(--amber-soft)}
+.kcTipsIkon{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;background:#fff;color:var(--amber);flex:none}
+.kcTips b{font-size:14px}.kcTips p{margin:4px 0 6px;font-size:14px;line-height:1.5}.kcTips a{font-size:14px}
+.tautanTombol{background:none;border:0;padding:0;font:600 14.5px var(--font);color:inherit;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.pop.jangkar{position:fixed;inset:auto;margin:0;width:300px;padding:14px 16px;border-radius:14px;border:1px solid var(--line);background:#fff;box-shadow:0 12px 32px rgba(0,0,0,.14)}
+.pop.jangkar::backdrop{background:transparent}
+.pop.jangkar p{margin:6px 0 0;font-size:14px}.pop.jangkar .tutupPop{display:none}
+@media (max-width:560px){.pop.jangkar{inset:0;margin:auto;width:min(360px,calc(100vw - 32px));height:fit-content;padding:18px 20px;border-radius:18px}
+  .pop.jangkar::backdrop{background:rgba(10,25,25,.35)}.pop.jangkar p{margin:8px 0 14px}.pop.jangkar .tutupPop{display:inline-flex}}
 .kecakapan .info{color:var(--muted);width:22px;height:22px;vertical-align:middle;margin-left:2px}
 
 .pop p{margin:8px 0 14px;font-size:14.5px;line-height:1.5}
@@ -742,6 +751,7 @@ const meter = lv => `<span class="meter" aria-hidden="true">${[1,2,3,4].map(k=>`
 
 /* ============ Ikon garis ============ */
 const I={
+  lampu:'<svg class="ik" viewBox="0 0 24 24"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3Z"/></svg>',
   bulan:'<svg class="ik" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5Z"/></svg>',
   matahari:'<svg class="ik" viewBox="0 0 24 24"><path d="M7 17a5 5 0 0 1 10 0M3 20h18M12 6v3M5.5 10.5l2 2M18.5 10.5l-2 2"/></svg>',
   ulang:'<svg class="ik" viewBox="0 0 24 24"><path d="M4 12a8 8 0 0 1 14-5.3L20 9M20 4v5h-5M20 12a8 8 0 0 1-14 5.3L4 15M4 20v-5h5"/></svg>',
@@ -1079,7 +1089,7 @@ function halamanProfil(){
     </section>
     <section class="bagian dua">
       <div><div class="kepala"><h2>Level</h2><a data-infolevel role="button" tabindex="0">Cara kerja level</a></div>${kartuLevel(lv)}</div>
-      <div><div class="kepala"><h2>Kecakapan</h2><a role="button" tabindex="0" popovertarget="caraKecakapan">Cara menilai</a></div>${kartuKecakapan(pemilik)}</div>
+      <div><div class="kepala"><h2>Kecakapan</h2><button type="button" class="tautanTombol" popovertarget="caraKecakapan">Cara menilai</button></div>${kartuKecakapan(pemilik)}</div>
     </section>
     <section class="bagian">
       <div class="kepala"><h2>Penguasaan</h2>
@@ -1225,25 +1235,27 @@ function kartuLevel(lv){
 // Penalaran disembunyikan sampai soal penalaran ada (kartu tanpa isi tidak dirender).
 const STATUS_KECAKAPAN = ['Belum cukup bukti','Paham','Mahir','Dikuasai'];
 const KECAKAPAN = [
-  {nama:'Kaidah', status:3, info:'Menentukan siapa yang mendapat bagian dan berapa bagiannya. Dinilai dari kolom Bagian.'},
-  {nama:'Hisab', status:2, info:"Menghitung asal masalah, 'aul, radd, dan tashih. Dinilai dari kolom Asal masalah dan Saham.",
-    saran:{teks:'Paling sering keliru di langkah tashih.', aksi:'Latih tashih'}},
-  {nama:'Prosedur', status:0, info:'Menjalankan langkah berlapis, misalnya munasakhat (ahli waris meninggal sebelum harta dibagi).',
-    saran:{teks:'Baru 1 dari 3 soal yang dibutuhkan untuk menilai.', aksi:'Coba soal munasakhat'}},
-  {nama:'Kelancaran', status:2, info:'Seberapa cepat soal selesai dibanding tingkatnya. Hanya soal yang benar tanpa petunjuk.'},
+  {nama:'Kaidah', status:3, info:'Tahu siapa saja yang mendapat warisan dan berapa bagian masing-masing.'},
+  {nama:'Hisab', status:2, info:"Menghitung angkanya: asal masalah, 'aul, radd, dan tashih."},
+  {nama:'Prosedur', status:0, soal:1, info:'Mengerjakan kasus bertahap, misalnya ada ahli waris yang meninggal sebelum harta dibagi (munasakhat).'},
+  {nama:'Kelancaran', status:2, info:'Seberapa cepat kamu menyelesaikan soal dengan benar. Soal yang memakai petunjuk tidak dihitung.'},
 ];
 const SOAL_MIN_PER_KECAKAPAN = 3; // spec 4A.11: di bawah 3 soal = belum cukup bukti
 const HARI_RENTANG_KECAKAPAN = 30; // ASUMSI: rentang penilaian, belum diputuskan
-const tutupPop = id => `<button class="pil kecil garis" popovertarget="${id}" popovertargetaction="hide">Tutup</button>`;
+// Satu tips, diambil dari kesalahan yang paling sering muncul. Isi tips = konten (KB bab 10, tashih [KH]); ini contoh.
+const TIPS_KECAKAPAN = {judul:'Tips hisab', aksi:'Latih soal tashih',
+  teks:'Sebelum menulis saham akhir, cek dulu: apakah saham tiap kelompok habis dibagi jumlah orangnya? Kalau tidak, asal masalah perlu dikalikan dulu (tashih).'};
+const tutupPop = id => `<button class="pil kecil garis tutupPop" popovertarget="${id}" popovertargetaction="hide">Tutup</button>`;
 function kartuKecakapan(pemilik){
   return `<div class="kartu kecakapan"><ul>${KECAKAPAN.map((c,k)=>`<li>
     <div class="kcNama"><b>${c.nama}</b><button type="button" class="info" popovertarget="kc${k}" aria-label="Apa itu ${c.nama}?">${I.info}</button></div>
     <span class="titik" aria-hidden="true">${[1,2,3].map(j=>`<i class="${j<=c.status?'on':''}"></i>`).join('')}</span>
-    <span class="kcStatus ${c.status?'':'belum'}">${STATUS_KECAKAPAN[c.status]}</span>
-    ${pemilik&&c.saran?`<p class="kcSaran">${c.saran.teks} <a data-m="${c.saran.aksi}">${c.saran.aksi}</a></p>`:''}
-    <div popover id="kc${k}" class="pop"><b>${c.nama}</b><p>${c.info}</p>${tutupPop(`kc${k}`)}</div></li>`).join('')}</ul>
-    <div popover id="caraKecakapan" class="pop"><b>Cara menilai kecakapan</b>
-      <p>Dari jawaban ${HARI_RENTANG_KECAKAPAN} hari terakhir. Hanya kolom yang diisi sendiri; kolom yang jawabannya dibuka tidak dihitung.
+    <span class="kcStatus ${c.status?'':'belum'}">${STATUS_KECAKAPAN[c.status]}${c.status?'':`<small>${c.soal} dari ${SOAL_MIN_PER_KECAKAPAN} soal</small>`}</span>
+    <div popover id="kc${k}" class="pop jangkar"><b>${c.nama}</b><p>${c.info}</p>${tutupPop(`kc${k}`)}</div></li>`).join('')}</ul>
+    ${pemilik?`<div class="kcTips"><span class="kcTipsIkon" aria-hidden="true">${I.lampu}</span><div><b>${TIPS_KECAKAPAN.judul}</b>
+      <p>${TIPS_KECAKAPAN.teks}</p><a data-m="${TIPS_KECAKAPAN.aksi}">${TIPS_KECAKAPAN.aksi}</a></div></div>`:''}
+    <div popover id="caraKecakapan" class="pop jangkar"><b>Cara menilai kecakapan</b>
+      <p>Dari jawaban ${pemilik?'kamu':'dia'} ${HARI_RENTANG_KECAKAPAN} hari terakhir. Hanya kolom yang diisi sendiri; kolom yang jawabannya dibuka tidak dihitung.
       Tiap kemampuan butuh minimal ${SOAL_MIN_PER_KECAKAPAN} soal sebelum diberi tingkat.</p>${tutupPop('caraKecakapan')}</div></div>`;
 }
 // Penjelasan level: aturan naik, tidak turun karena jeda, dan keenam level dengan babnya.
@@ -1267,30 +1279,30 @@ const ANGKA_ROMAWI = ['I','II','III'];
 // dikelompokkan per jenis usaha. persen = porsi pelajar yang sudah mendapatkannya (pola trofi langka), dihitung server.
 const KELOMPOK_LENCANA = ['Perjalanan','Kecermatan','Misi kasus','Momen langka','Bersama teman'];
 const AMBANG_LANGKA_PERSEN = 5;
-// misi(n) = kalimat syarat untuk ambang n; satuan = kata untuk angka kemajuan ("7 bab dicoba").
+// misi(n) = kalimat syarat untuk ambang n.
 const LENCANA = [
   {nama:'Langkah Pertama', kelompok:0, ikon:'bendera', dalam:'#1f4d5c', misi:()=>'Menyelesaikan soal hitung pertama', batas:[1], nilai:1, dapat:['14 Agu 2026'], persen:92},
-  {nama:'Istiqamah', kelompok:0, ikon:'kalender', dalam:'#0f5a4a', misi:n=>`Berlatih ${n} hari berturut-turut`, satuan:'hari berturut-turut', batas:[7,30,100], nilai:12, dapat:['3 Okt 2026'], persen:31},
-  {nama:'Penjelajah', kelompok:0, ikon:'kompas', dalam:'#0f3a38', misi:n=>`Mencoba ${n} bab berbeda`, satuan:'bab dicoba', batas:[3,7,11], nilai:7, dapat:['15 Sep 2026','30 Nov 2026'], persen:44},
-  {nama:'Penguasa Bab', kelompok:0, ikon:'buku', dalam:'#5a3d0f', misi:n=>`Membawa ${n} bab sampai tingkat Dikuasai`, satuan:'bab Dikuasai', batas:[1,5,11], nilai:2, dapat:['12 Nov 2026'], persen:18},
+  {nama:'Istiqamah', kelompok:0, ikon:'kalender', dalam:'#0f5a4a', misi:n=>`Berlatih ${n} hari berturut-turut`, batas:[7,30,100], nilai:12, dapat:['3 Okt 2026'], persen:31},
+  {nama:'Penjelajah', kelompok:0, ikon:'kompas', dalam:'#0f3a38', misi:n=>`Mencoba ${n} bab berbeda`, batas:[3,7,11], nilai:7, dapat:['15 Sep 2026','30 Nov 2026'], persen:44},
+  {nama:'Penguasa Bab', kelompok:0, ikon:'buku', dalam:'#5a3d0f', misi:n=>`Membawa ${n} bab sampai tingkat Dikuasai`, batas:[1,5,11], nilai:2, dapat:['12 Nov 2026'], persen:18},
   {nama:'Kembali Lagi', kelompok:0, ikon:'pintu', dalam:'#35506b', misi:()=>'Kembali berlatih setelah jeda 30 hari atau lebih', batas:[1], nilai:0, dapat:[], persen:9},
-  {nama:'Mandiri', kelompok:1, ikon:'target', dalam:'#16466b', misi:n=>`Menyelesaikan ${n} soal hitung tanpa petunjuk`, satuan:'soal tanpa petunjuk', batas:[10,50,200], nilai:24, dapat:['20 Okt 2026'], persen:38},
-  {nama:'Tanpa Cela', kelompok:1, ikon:'cek', dalam:'#4b2a66', misi:n=>`Benar ${n} soal beruntun di Periksa pertama, tanpa petunjuk`, satuan:'soal beruntun', batas:[10,25,50], nilai:11, dapat:['1 Des 2026'], persen:12},
-  {nama:'Sekali Jadi', kelompok:1, ikon:'sasaran', dalam:'#6b3a12', misi:n=>`Benar di Periksa pertama pada ${n} soal Sulit`, satuan:'soal Sulit', batas:[1,10,25], nilai:2, dapat:['29 Nov 2026'], persen:7},
-  {nama:'Bangkit', kelompok:1, ikon:'ulang', dalam:'#2f4a1c', misi:n=>`${n} kali menyelesaikan soal serupa sendiri setelah melihat jawaban`, satuan:'kali bangkit', batas:[1,10,30], nilai:4, dapat:['5 Nov 2026'], persen:21},
-  {nama:'Kilat', kelompok:1, ikon:'kilat', dalam:'#7a2e12', misi:n=>`Memecahkan rekor waktu sendiri ${n} kali`, satuan:'rekor dipecahkan', batas:[1,5,20], nilai:6, dapat:['2 Sep 2026','29 Nov 2026'], persen:26},
-  {nama:'Teliti', kelompok:1, ikon:'kuis', dalam:'#5c2a4f', misi:n=>`Mendapat nilai 100% di ${n} kuis bab`, satuan:'kuis bernilai 100%', batas:[1,5,15], nilai:1, dapat:['8 Okt 2026'], persen:15},
-  {nama:"Penakluk 'Aul", kelompok:2, ikon:'timbang', dalam:'#6b2440', misi:n=>`Menyelesaikan ${n} soal 'aul tanpa petunjuk`, satuan:"soal 'aul", batas:[5,20,50], nilai:3, dapat:[], persen:14},
-  {nama:'Penuntas Radd', kelompok:2, ikon:'timbang', dalam:'#24504a', misi:n=>`Menyelesaikan ${n} soal radd tanpa petunjuk`, satuan:'soal radd', batas:[5,20,50], nilai:0, dapat:[], persen:11},
-  {nama:'Pengurai Tashih', kelompok:2, ikon:'tabel', dalam:'#3d3a6b', misi:n=>`Menyelesaikan ${n} soal tashih yang melibatkan 3 kelompok ahli waris atau lebih`, satuan:'soal tashih', batas:[1,10,25], nilai:0, dapat:[], persen:6},
-  {nama:'Dua Generasi', kelompok:2, ikon:'generasi', dalam:'#4a3320', misi:n=>`Menyelesaikan ${n} soal munasakhat tanpa petunjuk`, satuan:'soal munasakhat', batas:[1,10,25], nilai:0, dapat:[], persen:4},
-  {nama:'Kolektor Kasus Bernama', kelompok:2, ikon:'koleksi', dalam:'#5a1f1f', misi:n=>`Menyelesaikan ${n} kasus bernama yang berbeda`, satuan:'kasus bernama', batas:[1,3,5], nilai:1, dapat:['22 Nov 2026'], persen:8},
+  {nama:'Mandiri', kelompok:1, ikon:'target', dalam:'#16466b', misi:n=>`Menyelesaikan ${n} soal hitung tanpa petunjuk`, batas:[10,50,200], nilai:24, dapat:['20 Okt 2026'], persen:38},
+  {nama:'Tanpa Cela', kelompok:1, ikon:'cek', dalam:'#4b2a66', misi:n=>`Benar ${n} soal beruntun di Periksa pertama, tanpa petunjuk`, batas:[10,25,50], nilai:11, dapat:['1 Des 2026'], persen:12},
+  {nama:'Sekali Jadi', kelompok:1, ikon:'sasaran', dalam:'#6b3a12', misi:n=>`Benar di Periksa pertama pada ${n} soal Sulit`, batas:[1,10,25], nilai:2, dapat:['29 Nov 2026'], persen:7},
+  {nama:'Bangkit', kelompok:1, ikon:'ulang', dalam:'#2f4a1c', misi:n=>`${n} kali menyelesaikan soal serupa sendiri setelah melihat jawaban`, batas:[1,10,30], nilai:4, dapat:['5 Nov 2026'], persen:21},
+  {nama:'Kilat', kelompok:1, ikon:'kilat', dalam:'#7a2e12', misi:n=>`Memecahkan rekor waktu sendiri ${n} kali`, batas:[1,5,20], nilai:6, dapat:['2 Sep 2026','29 Nov 2026'], persen:26},
+  {nama:'Teliti', kelompok:1, ikon:'kuis', dalam:'#5c2a4f', misi:n=>`Mendapat nilai 100% di ${n} kuis bab`, batas:[1,5,15], nilai:1, dapat:['8 Okt 2026'], persen:15},
+  {nama:"Penakluk 'Aul", kelompok:2, ikon:'timbang', dalam:'#6b2440', misi:n=>`Menyelesaikan ${n} soal 'aul tanpa petunjuk`, batas:[5,20,50], nilai:3, dapat:[], persen:14},
+  {nama:'Penuntas Radd', kelompok:2, ikon:'timbang', dalam:'#24504a', misi:n=>`Menyelesaikan ${n} soal radd tanpa petunjuk`, batas:[5,20,50], nilai:0, dapat:[], persen:11},
+  {nama:'Pengurai Tashih', kelompok:2, ikon:'tabel', dalam:'#3d3a6b', misi:n=>`Menyelesaikan ${n} soal tashih yang melibatkan 3 kelompok ahli waris atau lebih`, batas:[1,10,25], nilai:0, dapat:[], persen:6},
+  {nama:'Dua Generasi', kelompok:2, ikon:'generasi', dalam:'#4a3320', misi:n=>`Menyelesaikan ${n} soal munasakhat tanpa petunjuk`, batas:[1,10,25], nilai:0, dapat:[], persen:4},
+  {nama:'Kolektor Kasus Bernama', kelompok:2, ikon:'koleksi', dalam:'#5a1f1f', misi:n=>`Menyelesaikan ${n} kasus bernama yang berbeda`, batas:[1,3,5], nilai:1, dapat:['22 Nov 2026'], persen:8},
   {nama:'Burung Hantu', kelompok:3, ikon:'bulan', dalam:'#1d2650', misi:()=>'Menjawab benar satu soal antara pukul 00.00 dan 03.00', batas:[1], nilai:1, dapat:['17 Nov 2026'], persen:5},
   {nama:'Fajar', kelompok:3, ikon:'matahari', dalam:'#7a4a12', misi:()=>'Menjawab benar satu soal antara pukul 04.00 dan 06.00', batas:[1], nilai:0, dapat:[], persen:3},
   {nama:'Maraton', kelompok:3, ikon:'api', dalam:'#7a1f2b', misi:()=>'Menyelesaikan 5 soal Sulit tanpa petunjuk dalam satu hari', batas:[1], nilai:0, dapat:[], persen:2},
   {nama:'Akhir Pekan Penuh', kelompok:3, ikon:'kalender', dalam:'#264d3a', misi:()=>'Berlatih tiap Sabtu dan Minggu selama 4 pekan berturut-turut', batas:[1], nilai:0, dapat:[], persen:6},
   {nama:'Ramadhan', kelompok:3, ikon:'lentera', dalam:'#3b2a5c', misi:()=>'Berlatih 20 hari dalam satu bulan Ramadhan', batas:[1], nilai:0, dapat:[], persen:1},
-  {nama:'Penantang', kelompok:4, ikon:'piala', dalam:'#3b3f45', misi:n=>`Memenangkan ${n} tantangan dari teman`, satuan:'tantangan dimenangkan', batas:[1,10,50], nilai:0, dapat:[], persen:10},
+  {nama:'Penantang', kelompok:4, ikon:'piala', dalam:'#3b3f45', misi:n=>`Memenangkan ${n} tantangan dari teman`, batas:[1,10,50], nilai:0, dapat:[], persen:10},
 ];
 const isLangka = l => l.persen < AMBANG_LANGKA_PERSEN;
 const tierDari = l => l.batas.filter(b=>l.nilai>=b).length; // 0 = belum didapat
@@ -1347,8 +1359,7 @@ function gambarDetailLencana(k){
       <p>${pesan}</p>
       <span class="lncPorsi">${isLangka(l)?'<em class="langka">Langka</em>':''}${l.persen}% pelajar sudah mendapatkannya</span>
     </div>
-    ${bertingkat?`<div class="lncBukti"><span>Kemajuan ${dia}</span><p><b>${l.nilai}</b> ${l.satuan}</p></div>
-    <h3 class="judulTangga">Tingkatan</h3><ol class="tanggaLnc">${l.batas.map(baris).join('')}</ol>`:''}
+    ${bertingkat?`<h3 class="judulTangga">Tingkatan</h3><ol class="tanggaLnc">${l.batas.map(baris).join('')}</ol>`:''}
   </div></form>`;
 }
 function kalender(semua){
@@ -1567,10 +1578,18 @@ function gambar(){
     : rute==='/kerjakan'&&kerja?halamanKerjakan() : halamanLatihan();
   if (rute==='/kerjakan') jalankanJam();
 }
-// Popover di top layer tidak ikut letak avatar; letakkan tepat di bawahnya tiap kali dibuka.
-document.addEventListener('beforetoggle',e=>{ if(e.target.id!=='menuAkun'||e.newState!=='open') return;
-  const r=document.querySelector('button.avatar').getBoundingClientRect();
-  Object.assign(e.target.style,{top:`${r.bottom+8}px`,right:`${Math.max(16,innerWidth-r.right)}px`}); },true);
+// Popover di top layer tidak ikut letak pemicunya; letakkan tepat di bawahnya tiap kali dibuka.
+const LEBAR_POP_JANGKAR = 300, TEPI_LAYAR = 16;
+const isLayarHp = () => matchMedia('(max-width:560px)').matches;
+let pemicuPop=null;
+document.addEventListener('click',e=>{ const t=e.target.closest('[popovertarget]'); if(t) pemicuPop=t; },true);
+document.addEventListener('beforetoggle',e=>{ if(e.newState!=='open') return;
+  if(e.target.id==='menuAkun'){ const r=document.querySelector('button.avatar').getBoundingClientRect();
+    Object.assign(e.target.style,{top:`${r.bottom+8}px`,right:`${Math.max(TEPI_LAYAR,innerWidth-r.right)}px`}); return; }
+  if(!e.target.classList.contains('jangkar')||!pemicuPop) return;
+  if(isLayarHp()){ e.target.style.top=e.target.style.left=''; return; }
+  const r=pemicuPop.getBoundingClientRect();
+  Object.assign(e.target.style,{top:`${r.bottom+8}px`,left:`${Math.min(Math.max(TEPI_LAYAR,r.left-12),innerWidth-LEBAR_POP_JANGKAR-TEPI_LAYAR)}px`}); },true);
 document.querySelectorAll('input[name=k]').forEach(r=>r.onchange=()=>{kosong=r.value==='kosong';gambar();});
 const toast=document.getElementById('toast'), dlg=document.getElementById('dlg'); let jeda;
 function kabar(t){document.getElementById('pesan').textContent='Mockup: '+t;toast.classList.add('tampil');clearTimeout(jeda);jeda=setTimeout(()=>toast.classList.remove('tampil'),4500);}
