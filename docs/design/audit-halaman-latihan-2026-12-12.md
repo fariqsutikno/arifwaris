@@ -452,3 +452,9 @@ Identitas, Minggu ini, Penguasaan, Lencana, Rekor, Hasil + hari berlatih, Di sek
   2. Fakta di samping: panel "tentang" di kanan, pola sidebar GitHub/LinkedIn. Teks utama lebih pendek.
   3. Rata tengah: foto di tengah, fakta jadi chip; pola profil aplikasi belajar seluler.
   Di HP ketiganya menjadi satu kolom; tata 2 tetap memakai panel.
+
+## 16. Putaran 11 (2026-12-13): julukan, kepala rata tengah
+
+- **Nama panggilan diganti julukan** (koreksi pemilik): nama bebas ala game ("SayurJengkol"), bukan nama sapaan. Tampil di kepala profil (ikon piala) dan **menggantikan nama di papan peringkat** "Di sekitarmu"; nama lengkap tidak ikut tampil di sana (lebih aman untuk privasi). Bila kosong, papan memakai @nama pengguna.
+  Tiga nama: nama lengkap (judul profil, sertifikat), @nama pengguna (alamat unik), julukan (papan peringkat, tantangan).
+- **Tata identitas rata tengah** dipilih pemilik; tata 1 dan 2 dihapus dari kode. Fakta (bergabung, kelas, status) tampil sebagai chip.
