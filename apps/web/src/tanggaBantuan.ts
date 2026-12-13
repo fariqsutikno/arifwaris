@@ -3,7 +3,7 @@
 //   Memutuskan: kolom sasaran tangga, isian efektif (kolom dibuka dianggap benar), predikat soal, penanda XP.
 //   Menyerahkan: nilai murni ke TabelLatihan dan Hasil; XP sebenarnya tetap dihitung server (xp_soal_baru).
 
-import { pecahXp, type HasilKolom, type IsianTabel, type TabelSoal } from '@waris/latihan';
+import { pecahXp, type HasilKolom, type IsianTabel, type PredikatSoal, type TabelSoal } from '@waris/latihan';
 
 /** Usaha (Periksa salah/belum lengkap) sebelum tautan "Butuh petunjuk?" muncul di kolom pertama. */
 export const USAHA_SEBELUM_PETUNJUK = 2;
@@ -12,7 +12,8 @@ export const SALAH_MAKS_MANDIRI = 3;
 export const KATA_HANGUS = 'hangus';
 export const ID_KOLOM_PENGALI = 'pengali';
 
-export type PredikatSoal = 'mandiri' | 'petunjuk' | 'dibuka';
+// Satu sumber di @waris/latihan (spec latihan per bab 2.3); diekspor ulang supaya impor lama tetap jalan.
+export type { PredikatSoal };
 
 /** Kolom pertama yang belum benar dan belum dibuka; null = tidak ada lagi yang perlu bantuan. */
 export function kolomSasaran(hasil: readonly HasilKolom[], dibuka: ReadonlySet<string>): string | null {
