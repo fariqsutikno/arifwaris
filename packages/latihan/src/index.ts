@@ -21,3 +21,4 @@ export * from './indeksKontras.js';
 export * from './periksaAngkaMateri.js';
 export * from './bank/index.js';
 export * from './periksaAngkaSoal.js';
+export * from './nomor/nomorSoal.js';
