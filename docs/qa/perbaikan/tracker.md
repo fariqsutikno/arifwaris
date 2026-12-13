@@ -31,19 +31,19 @@ Format baris selesai: `- [x] Txxx ... — commit abc1234 · cek: #/rute langkah 
 - [ ] T012 Dialog Kasusmu tak terjangkau di 390 — VIS-001
 - [ ] T013 Kanal 'Laporkan' benar-benar sampai — BRD-001
 - [ ] T014 Jawaban FAQ privasi sesuai kenyataan — CPY-001
-- [!] T015 🧠 Kewajiban melebihi harta + janji 'setuju semua ahli waris' — LAB-009, LAB-052, LAB-053  
+- [ ] T015 🧠 Kewajiban melebihi harta + janji 'setuju semua ahli waris' — LAB-009, LAB-052, LAB-053  
   Petunjuk: teks/aturan fikih: Opus tetapkan dari KB dulu
-  Keputusan: _(belum)_
-- [!] T016 🧠 Mawani' dan wala' yang tak didukung → TIDAK_DIDUKUNG terlihat — LAB-055, LAB-056
-  Keputusan: _(belum)_
-- [!] T017 🧠 Hasil munasakhat M9 salah diam-diam — PRK-001
-  Keputusan: _(belum)_
-- [!] T018 🧠 Kunci soal K-4.3-3 salah (ganti stem atau kunci) — BLJ-017  
+  Keputusan: [R01-1][R01-6] urutan potong tajhiz → hutang → wasiat → waris, **tiap pos dipotong dari sisa sebelumnya dan tidak pernah melebihi sisa itu** (fungsi murni satu sumber, dipakai wizard Harta + modal 'Ubah harta' di Hasil). Tampilkan per pos "terbayar" dan, bila kurang, baris "tidak tertutup tirkah Rp X" (tajhiz atau hutang). Contoh LAB-052: harta 100, jenazah 60, hutang 50 → "Hutang terbayar Rp 40.000.000 · tidak tertutup tirkah Rp 10.000.000". Bila sisa setelah hutang = 0: wasiat terbayar 0, "Untuk ahli waris Rp 0", dan kalimat kuning "Harta habis untuk biaya jenazah dan hutang, jadi tidak ada wasiat dan pembagian waris." [bab 1.5: hutang ≥ tirkah → tidak ada pembagian]. Jangan menulis apa pun tentang siapa yang menanggung sisa hutang (tidak ada di KB). Wasiat [R01-4][R01-9]: terbayar = min(wasiat, 1/3 × sisaSetelahHutang). Kalimat ijazah HANYA muncul bila sisaSetelahHutang > 0 dan wasiat > 1/3 sisa itu, dengan angka kelebihan = min(wasiat, sisaSetelahHutang) − 1/3 × sisaSetelahHutang: "Wasiat dipangkas ke sepertiga. Kelebihan sampai Rp X hanya bisa berlaku bila semua ahli waris menyetujuinya sesudah pewaris wafat; kalkulator ini tidak menghitung persetujuan itu." [K01-1][R01-7]. Bila wasiat > sisaSetelahHutang tambahkan: "Bagian wasiat di atas Rp {sisaSetelahHutang} tidak bisa dipenuhi dari tirkah." Lanjut tetap aktif (bukan galat). Uji: tiga contoh LAB-009/052/053 jadi unit test fungsi potongnya.
+- [ ] T016 🧠 Mawani' dan wala' yang tak didukung → TIDAK_DIDUKUNG terlihat — LAB-055, LAB-056
+  Keputusan: Mesin tidak diubah (mawani' tetap ikhtilaf din + qatl, [R02-4][R02-9]). Kartu "Hal lain" (wizard dan Periksa): kalimat pembuka cukup "Ada yang beda agama, atau ikut menyebabkan kematian almarhum?" lalu di bawah pilihan satu baris teks kecil + tautan ke materi bab 2: "Belum didukung kalkulator ini: perbudakan, murtad, anak li'an atau anak zina, dan wala' (orang yang memerdekakan almarhum). Kalau kasusmu memuat salah satunya, hasil di sini tidak berlaku untuk kasus itu." Rujukan anotasi di kode: riqq [R02-2], murtad 13.5 [R13-13] (butuh putusan resmi), li'an/zina [R13-11][R13-12], wala' [R05-7]. Kalimat yang sama satu kali di menu "Kerabat lain/hubungan jauh" untuk wala' (LAB-056). Tambah lewat diksi, bukan hardcode. Jangan tambah input MUTIQ/riqq/murtad sekarang (fitur baru, bukan perbaikan).
+- [ ] T017 🧠 Hasil munasakhat M9 salah diam-diam — PRK-001
+  Keputusan: Dasar: bab 00 konvensi 4 (data kurang → PERLU_INPUT) + [R13-1] (ahli waris harus sudah ada/dikandung saat mayit wafat). (1) Tipe `dikandungSetelahWafat` jadi `Record<IdOrang, IdOrang | null>`; `null` = sudah dijawab "sudah ada sebelum semua almarhum". `aturDikandung` (keadaanOrang.ts:138) menulis `null`, tidak lagi menghapus kunci; `grafPada` (munasakhat.ts:197) mengabaikan nilai `null`. (2) `hitungMunasakhat` mengembalikan `PERLU_INPUT` (jenis baru `KAPAN_DIKANDUNG`, idOrang) bila ada orang P yang: anak dari pernikahan N, salah satu pasangan di N adalah pasangan dari mayit yang wafat lebih dulu (janda/duda yang menikah lagi, N tidak memuat mayit itu), dan P tidak punya kunci di peta. M9 tanpa kolom → PERLU_INPUT; M9 dengan peta seperti fixture M9 sekarang → 75/693 tetap. (3) UI: PERLU_INPUT ini memunculkan pertanyaan yang sudah ada ("Anak ini sudah ada waktu … wafat?"); impor tanpa kolom ikut lewat jalur yang sama. Regresi: M9 bab 16 + satu uji negatif tanpa kolom.
+- [ ] T018 🧠 Kunci soal K-4.3-3 salah (ganti stem atau kunci) — BLJ-017  
   Petunjuk: 1/6+1/6+2/3=1, tak ada sisa; pemilik pilih opsi
-  Keputusan: _(belum)_
-- [!] T019 🧠 Persetujuan PDP + data keluar sebelum setuju — SEC-012, SEC-013, SEC-018  
+  Keputusan: (pemilik memilih ganti stem, 2026-12-13) Ubah `konten/materi/modul-04/4-3-ayah-kakek-dan-wala.md` soal K-4.3-3: tanya → "Ibu, ayah, dan satu anak perempuan hadir. Siapa yang mengambil sisa setelah bagian pasti, dan mengapa?"; umpan kunci "Ayah…" tetap; umpan pilihan "Tidak seorang pun…" → "Belum tepat. Ibu 1/6, ayah 1/6, anak perempuan 1/2: jumlahnya 5/6, jadi masih ada sisa 1/6 ([[#2]])."; pilihan "Dua anak perempuan, karena 2:1" → "Anak perempuan, karena ia keturunan" dengan umpan "Belum tepat. Anak perempuan sendirian mendapat bagian pasti 1/2, bukan sisa ([[#3]])."; pembahasan → "Anak perempuan 1/2, ibu 1/6, ayah 1/6; sisa 1/6 diambil ayah sebagai ashabah karena keturunan almarhum hanya perempuan. Ayah menerima 1/6 + 1/6 = 1/3."; rujukan → "R04-4, R04-5, R04-11". Cek `pnpm materi:cek` dan hitung ulang lewat engine.
+- [ ] T019 🧠 Persetujuan PDP + data keluar sebelum setuju — SEC-012, SEC-013, SEC-018  
   Petunjuk: Opus bikin spec singkat dulu
-  Keputusan: _(belum)_
+  Keputusan: ikuti `docs/qa/perbaikan/spec-pdp.md` (gerbang usia: "18+ atau izin wali", pilihan pemilik 2026-12-13). Kerjakan per butir spec, satu commit per butir.
 - [o] T020 👤 Cabut baca anon tabel yang tak perlu (bank_soal dll.) — SEC-002, SEC-003  
   Petunjuk: Sonnet hanya menulis file migrasi; pemilik yang menerapkan ke Supabase
 - [o] T021 👤 Putar CRON_RAHASIA — SEC-001  
@@ -51,9 +51,9 @@ Format baris selesai: `- [x] Txxx ... — commit abc1234 · cek: #/rute langkah 
 
 ## Gelombang 1b: siap sesi penelitian dan lintas peramban
 
-- [!] T022 🧠 Mode sesi penelitian #/sesi?p=P3 — RIS-001  
+- [ ] T022 🧠 Mode sesi penelitian #/sesi?p=P3 — RIS-001  
   Petunjuk: Opus spec dulu, lalu Sonnet ±40 baris
-  Keputusan: _(belum)_
+  Keputusan: ikuti `docs/qa/perbaikan/spec-sesi-penelitian.md`.
 - [ ] T023 Layar putih di Safari lama: lookbehind + top-level await + browserslist — KIN-001  
   Petunjuk: terjemah.ts:38, main.tsx:37-38
 - [ ] T024 Tur Hasil tidak jalan di soal latihan; popup dijepit ke layar — LAT-030  
