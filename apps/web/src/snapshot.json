@@ -32510,6 +32510,13 @@
    "id": "Dihitung dengan {aplikasi} versi {versi}, {tanggal}. Madzhab: {madzhab}.",
    "ar": null,
    "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.sebutan_leluhur_jauh",
+   "halaman": "hitung",
+   "id": "{peran} tingkat {tingkat} dari {asal}",
+   "ar": null,
+   "versiTerbit": 873
   }
  ]
 }

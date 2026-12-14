@@ -188,6 +188,13 @@ export function TabelPerHarta({ graf, ringkasan, daftarHarta, sembunyiNominal, s
   );
 }
 
+/** Per harta (bukan hanya total), supaya bagian dari harta kedua tidak terbaca sebagai bagian anak dari harta pertama (saran reviewer U-04). */
+function rincianHarta(harta: HartaRingkas[], id: IdOrang, sembunyiNominal: boolean) {
+  const dapat = harta.filter(h => (h.nominal[id] ?? 0n) > 0n);
+  if (dapat.length < 2) return null;
+  return dapat.map(h => <small key={h.mayit} className="rincian-harta" style={{ display: 'block' }}>{t('hasil.titipan.harta_nama', { nama: h.nama })}: {uangAtau(h.nominal[id]!, sembunyiNominal)}</small>);
+}
+
 /** Gharqa keadaan 3 [R13-10] [SYF]: semua ditahan; total tiap orang per kemungkinan urutan, sebagai bahan musyawarah. */
 export function UbinKemungkinanUrutan({ graf, ringkasan, sembunyiNominal, saatPilih }: Umum) {
   const skenario = ringkasan.gharqa?.skenario ?? [];
@@ -208,7 +215,10 @@ export function UbinKemungkinanUrutan({ graf, ringkasan, sembunyiNominal, saatPi
               return (
                 <tr key={orang.id} {...pemicu} className={className || undefined} {...bisaDipilih(orang.id, saatPilih)}>
                   <td className="kiri">{orang.nama}</td>
-                  {skenario.map((sk, indeks) => <td key={indeks} className="uang">{uangAtau(total(sk.harta, orang.id), sembunyiNominal)}</td>)}
+                  {skenario.map((sk, indeks) => <td key={indeks} className="uang">
+                    {uangAtau(total(sk.harta, orang.id), sembunyiNominal)}
+                    {rincianHarta(sk.harta, orang.id, sembunyiNominal)}
+                  </td>)}
                 </tr>
               );
             })}
