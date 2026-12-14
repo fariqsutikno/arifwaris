@@ -5,6 +5,7 @@ import { jalankan, type HasilMunasakhatOk } from '@waris/latihan';
 import { kasusBaru, type Kasus } from '../kasus';
 import { Hasil } from '../layar/Hasil';
 import { rantaiMunasakhat } from '../hasil/munasakhat';
+import { ringkas } from '../hasil/ringkasan';
 
 const HARTA = 300_000_000n;
 
@@ -20,6 +21,12 @@ function kasusBerlapis(): Kasus {
 }
 
 describe('hasil munasakhat', () => {
+  it("panel Hitungan membaca 'aul/radd dari semua tahap (W-10): kasus tanpa penyesuaian = daftar kosong", () => {
+    const kasus = kasusBerlapis();
+    const { tentang } = ringkas(kasus, jalankan(kasus));
+    expect(tentang.tahapPenyesuaian).toEqual([]);
+  });
+
   it('rantai: kolom jami\'ah terakhir sama dengan engine, harta mengalir ke mayit kedua lalu diteruskan', () => {
     const kasus = kasusBerlapis();
     const tampil = jalankan(kasus);

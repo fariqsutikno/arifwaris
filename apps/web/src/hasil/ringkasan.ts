@@ -47,6 +47,8 @@ export interface TentangKasus {
   aul?: { dari: bigint; menjadi: bigint };
   tashih?: { dari: bigint; jadi: bigint; hubungan?: Nisbah };
   jamiah?: bigint;
+  /** Munasakhat: 'aul/radd bisa terjadi di tahap mana pun, bukan hanya tahap pertama (saran reviewer W-10). */
+  tahapPenyesuaian?: Array<{ tahap: number; aul?: { dari: bigint; menjadi: bigint } }>;
   /** Taqdir: jami'ah semua kemungkinan, yang diberikan sekarang, dan yang ditahan (saham). */
   kemungkinan?: { jumlah: number; jamiah: bigint; diberikan: bigint; mauquf: bigint };
   /** Gharqa: mas'alah (jami'ah) tiap harta. */
@@ -180,6 +182,10 @@ function ringkasMunasakhat(graf: GrafKeluarga, hasil: HasilMunasakhatOk): Ringka
   const terhalang = menurutKelompok(hasil.daftarLangkah.flatMap(({ hasil: hasilMayit }) => daftarTerhalang(graf, hasilMayit.statusOrang))
     .filter((orang, indeks, semua) => !((hasil.saham[orang.id] ?? 0n) > 0n) && !mayit.has(orang.id) && semua.findIndex(lain => lain.id === orang.id) === indeks));
   const pertama = hasil.daftarLangkah[0]!.hasil;
+  const tahapPenyesuaian = hasil.daftarLangkah.flatMap((langkah, indeks) => {
+    const tahap = tentangKasus(langkah.hasil.jejak);
+    return tahap.aul ? [{ tahap: indeks + 1, aul: tahap.aul }] : tahap.kelas === 'raddA' || tahap.kelas === 'raddB' ? [{ tahap: indeks + 1 }] : [];
+  });
   return {
     jenis: 'munasakhat', penerima, terhalang, penyebut: hasil.jamiah,
     daftarSisaKeluar: hasil.sisaKeluar.map(sisa => ({
@@ -188,7 +194,7 @@ function ringkasMunasakhat(graf: GrafKeluarga, hasil: HasilMunasakhatOk): Ringka
     })),
     tirkah: langkahTirkah(pertama.jejak),
     sisaPembulatan: hasil.pembulatan.sisaPembulatan,
-    tentang: { ...tentangKasus(pertama.jejak), jamiah: hasil.jamiah },
+    tentang: { ...tentangKasus(pertama.jejak), jamiah: hasil.jamiah, tahapPenyesuaian },
     statusOrang,
   };
 }

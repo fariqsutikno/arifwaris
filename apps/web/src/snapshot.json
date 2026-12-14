@@ -32216,6 +32216,20 @@
    "id": "Ini memakai pendapat ulama Syafi'iyah belakangan: sisa dikembalikan kepada ahli waris bila baitul mal tidak tertata. Pendapat asal mazhab menyerahkan sisa ke baitul mal.",
    "ar": null,
    "versiTerbit": 873
+  },
+  {
+   "kunci": "hasil.tahap_radd",
+   "halaman": "hasil",
+   "id": "Radd di tahap {tahap}",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hasil.tahap_aul",
+   "halaman": "hasil",
+   "id": "'Aul di tahap {tahap}: {dari} → {menjadi}",
+   "ar": null,
+   "versiTerbit": 873
   }
  ]
 }
