@@ -62,7 +62,8 @@ describe('kasus 10 — mode cerita tanpa nama', () => {
     expect(daftarTeks(e, 4)).toEqual([
       'Jumlah semua bagian 3 + 6 + 2 = 11, padahal ada 12. Masih tersisa 1 bagian, dan tidak ada ahli waris yang berhak atas sisa (ashabah). '
         + 'Sisa itu dikembalikan kepada anak perempuan dan cucu perempuan dari anak laki-laki sesuai besar bagian mereka (radd). '
-        + 'Suami tidak ikut, karena suami/istri tidak menerima radd.',
+        + 'Suami tidak ikut, karena suami/istri tidak menerima radd. '
+        + "Ini memakai pendapat ulama Syafi'iyah belakangan: sisa dikembalikan kepada ahli waris bila baitul mal tidak tertata. Pendapat asal mazhab menyerahkan sisa ke baitul mal.",
       'Pertama, bagian suami diselesaikan dulu: 1/4 berarti dari 4 bagian ia mendapat 1, dan sisanya 3 bagian.',
       'Kedua, anak perempuan dan cucu perempuan dari anak laki-laki berbagi sisa itu dengan perbandingan 3 : 1, totalnya 4 bagian.',
       'Ketiga, 3 bagian tidak bisa dibagi rata menjadi 4, dan keduanya tidak punya faktor bersama (tabayun). '

@@ -11,6 +11,7 @@ import { ID_RINGKAS_SAUDARA, ringkaskanSaudara, type RingkasanSaudara } from '..
 import type { Kasus } from '../../kasus';
 import { keteranganMeninggal, tahunWafat, waktuMeninggal } from '../../penandaMeninggal';
 import { t } from '../../terjemah';
+import { sebutanAlmarhum } from '../../keadaanOrang';
 
 /** Pohon yang bisa diketuk dibiarkan lebih tinggi daripada pratinjau murni supaya tulisan tidak mengecil; halaman yang menggulir. */
 const TINGGI_MAKS_INTERAKTIF = 640;
@@ -45,7 +46,7 @@ export function PohonSusunan({ kasus, skalaMaks, saatPilih, maksPerBaris, labelP
         kelas: id === graf.idPewaris ? 'pewaris' : graf.orang[id]?.penghubung ? 'penghubung' : 'ahli-waris',
         tambahan: kelasKeadaan(kasus, id),
         peran: keteranganDari(kasus, id),
-        nama: id === graf.idPewaris ? t('hitung.almarhum') : sebut(id),
+        nama: id === graf.idPewaris ? sebutanAlmarhum(graf) : sebut(id),
       })} />
     </KemasPratinjau>
   );

@@ -85,11 +85,26 @@ export function hapusAhliWaris(graf: GrafKeluarga, idOrang: IdOrang): GrafKeluar
   const adaKeturunan = Object.values(graf.orang).some(orang => orang.idAyah === idOrang || orang.idIbu === idOrang);
   if (adaKeturunan) return ubahOrang(graf, idOrang, { penghubung: true, statusHidup: 'wafat' });
   const { [idOrang]: _dihapus, ...orangSisa } = graf.orang;
-  return {
+  return bersihkanPenghubungYatim({
     ...graf,
     orang: orangSisa,
     pernikahan: graf.pernikahan.filter(nikah => nikah.idSuami !== idOrang && nikah.idIstri !== idOrang),
-  };
+  });
+}
+
+/** Penghubung dibuat otomatis (mis. orang tua yang dibutuhkan saudara). Bila tak ada lagi yang memakainya selain pewaris, ia ikut hilang,
+ *  supaya menghapus saudara tidak meninggalkan "Ayah dan Ibu sudah wafat" yang tak pernah dijawab pengguna. */
+function bersihkanPenghubungYatim(graf: GrafKeluarga): GrafKeluarga {
+  const yatim = Object.values(graf.orang).filter(orang => orang.penghubung && !orang.idAyah && !orang.idIbu
+    && Object.values(graf.orang).every(lain => (lain.idAyah !== orang.id && lain.idIbu !== orang.id) || lain.id === graf.idPewaris));
+  if (yatim.length === 0) return graf;
+  const hilang = new Set(yatim.map(orang => orang.id));
+  const orang = Object.fromEntries(Object.entries(graf.orang).filter(([id]) => !hilang.has(id)).map(([id, lain]) => {
+    const { idAyah, idIbu, ...inti } = lain;
+    return [id, { ...inti, ...(idAyah && !hilang.has(idAyah) ? { idAyah } : {}), ...(idIbu && !hilang.has(idIbu) ? { idIbu } : {}) }];
+  }));
+  const pernikahan = graf.pernikahan.filter(nikah => !hilang.has(nikah.idSuami) && !hilang.has(nikah.idIstri));
+  return bersihkanPenghubungYatim({ ...graf, orang, pernikahan });
 }
 
 // ─── Membangun orang per jenis ────────────────────────────────────────────────

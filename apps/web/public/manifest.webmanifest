@@ -1,7 +1,7 @@
 {
   "name": "LabWaris",
   "short_name": "LabWaris",
-  "description": "Kalkulator waris (faraidh) dan tempat belajarnya.",
+  "description": "Ruang hitung dan belajar waris (faraidh).",
   "lang": "id",
   "start_url": "./",
   "scope": "./",

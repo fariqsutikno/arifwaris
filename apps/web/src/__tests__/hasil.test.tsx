@@ -38,7 +38,7 @@ const pembagian = () => screen.getByRole('region', { name: /^(Siapa dapat berapa
 describe('layar hasil', () => {
   it('pembagian per orang dan yang terhalang beserta alasannya', () => {
     render(<Uji awal={prototipe()} />);
-    expect(screen.getByRole('heading', { name: 'Nah, ini pembagiannya' })).toBeTruthy();
+    expect(screen.getByRole('heading', { name: 'Ini pembagiannya' })).toBeTruthy();
     expect(within(pembagian()).getAllByText('Rp 16.666.666').length).toBe(2);   // ibu dan ayah
     expect(within(screen.getByRole('region', { name: /^Tidak mendapat bagian/ })).getByText(/Terhalang oleh Anak laki-laki dan Ayah/)).toBeTruthy();
   });
@@ -82,7 +82,7 @@ describe('layar hasil', () => {
 
   it('kasus yang sudah bulat tidak menampilkan kartu pembulatan maupun selisih', () => {
     render(<Uji awal={c1601()} />);
-    expect(screen.queryByText(/nggak bulat/)).toBeNull();
+    expect(screen.queryByText(/tidak bulat/)).toBeNull();
     expect(screen.queryByText(/Selisih/)).toBeNull();
   });
 
@@ -413,7 +413,7 @@ describe('layar hasil', () => {
     expect(semuaTersimpan()).toHaveLength(0);
   });
 
-  it('lembar Bagikan: pratinjau teks, empat aksi (tanpa tautan bila belum masuk), tanpa PDF/PNG; Esc menutup dan fokus kembali', () => {
+  it('lembar Bagikan: pratinjau teks, lima aksi (tanpa tautan bila belum masuk), tanpa PDF/PNG; Esc menutup dan fokus kembali', () => {
     localStorage.clear();
     render(<Uji awal={c1601()} />);
     const tautan = within(document.querySelector('.bilah-hero')!).getByRole('button', { name: 'Bagikan' });
@@ -422,7 +422,7 @@ describe('layar hasil', () => {
     const lembar = screen.getByRole('dialog', { name: 'Bagikan hasil ini' });
     expect(within(lembar).getByText(/Pembagian waris .*\(madzhab Syafi'i\)/)).toBeTruthy();
     expect(within(lembar).getAllByRole('button').map(tombol => tombol.querySelector('b')?.textContent ?? tombol.textContent))
-      .toEqual(['Tutup', 'Kirim ke WhatsApp atau aplikasi lain', 'Salin teks', 'Unduh file kasus']);
+      .toEqual(['Tutup', 'Kirim ke WhatsApp atau aplikasi lain', 'Salin teks', 'Unduh file kasus', 'Cetak hasil']);
     expect(lembar.textContent).not.toMatch(/PDF|PNG|Segera hadir/);
     expect(document.activeElement?.textContent).toBe('Tutup');
     fireEvent.keyDown(lembar, { key: 'Escape' });

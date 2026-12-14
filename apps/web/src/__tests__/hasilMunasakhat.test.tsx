@@ -5,6 +5,7 @@ import { jalankan, type HasilMunasakhatOk } from '@waris/latihan';
 import { kasusBaru, type Kasus } from '../kasus';
 import { Hasil } from '../layar/Hasil';
 import { rantaiMunasakhat } from '../hasil/munasakhat';
+import { ringkas } from '../hasil/ringkasan';
 
 const HARTA = 300_000_000n;
 
@@ -20,6 +21,12 @@ function kasusBerlapis(): Kasus {
 }
 
 describe('hasil munasakhat', () => {
+  it("panel Hitungan membaca 'aul/radd dari semua tahap (W-10): kasus tanpa penyesuaian = daftar kosong", () => {
+    const kasus = kasusBerlapis();
+    const { tentang } = ringkas(kasus, jalankan(kasus));
+    expect(tentang.tahapPenyesuaian).toEqual([]);
+  });
+
   it('rantai: kolom jami\'ah terakhir sama dengan engine, harta mengalir ke mayit kedua lalu diteruskan', () => {
     const kasus = kasusBerlapis();
     const tampil = jalankan(kasus);
@@ -79,5 +86,15 @@ describe('hasil munasakhat', () => {
     expect(baris.length).toBeGreaterThan(0);
     expect(screen.queryByLabelText('Budi')).toBeNull();
     expect(idPenerima).toBeTruthy();
+  });
+
+  it('layar: panel "Apa yang berubah" muncul setelah susunan diubah, tidak muncul di hasil pertama (W-02)', () => {
+    const dasar = kasusBaru('L');
+    const awal: Kasus = { ...dasar, graf: ['ISTRI', 'ANAK_LK'].reduce((g, kunci) => tambahAhliWaris(g, 'PEWARIS', kunci as 'ISTRI'), dasar.graf), tirkah: { kotor: HARTA, tajhiz: 0n, hutang: 0n, wasiat: 0n } };
+    const { rerender } = render(<Hasil kasus={awal} idSesi="uji-perubahan" tujuan="hitung" kirim={() => {}} />);
+    expect(screen.queryByRole('heading', { name: 'Apa yang berubah' })).toBeNull();
+    rerender(<Hasil kasus={{ ...awal, graf: tambahAhliWaris(awal.graf, 'PEWARIS', 'AYAH') }} idSesi="uji-perubahan" tujuan="hitung" kirim={() => {}} />);
+    expect(screen.getByRole('heading', { name: 'Apa yang berubah' })).toBeTruthy();
+    expect(screen.getByText(/Anak laki-laki: 7\/8 → 17\/24/)).toBeTruthy();
   });
 });

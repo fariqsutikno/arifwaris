@@ -7,11 +7,13 @@ import type { Kasus } from '../kasus';
 import { formatRupiah } from '../format';
 import { namaMadzhab } from '../layar/DialogMadzhab';
 import { t } from '../terjemah';
+import { sebutanAlmarhum } from '../keadaanOrang';
 
-interface Opsi { sembunyiNominal: boolean; bentuk: BentukPecahan }
+/** `jejak` (versi aplikasi + tanggal hitung) diberikan pemanggil supaya fungsi ini tetap murni; tanpa itu barisnya tidak muncul. */
+interface Opsi { sembunyiNominal: boolean; bentuk: BentukPecahan; jejak?: { aplikasi: string; versi: string; tanggal: string } }
 
-export function susunTeksRingkasan(ringkasan: RingkasanHasil, kasus: Kasus, { sembunyiNominal, bentuk }: Opsi): string {
-  const nama = kasus.graf.orang[kasus.graf.idPewaris]?.nama?.trim() || t('hitung.almarhum');
+export function susunTeksRingkasan(ringkasan: RingkasanHasil, kasus: Kasus, { sembunyiNominal, bentuk, jejak }: Opsi): string {
+  const nama = kasus.graf.orang[kasus.graf.idPewaris]?.nama?.trim() || sebutanAlmarhum(kasus.graf);
   const uang = (nilai: bigint) => formatRupiah(nilai);
   const baris = ringkasan.penerima.map(orang => {
     // Gharqa: daftar memakai rincian per harta sebagai ganti pecahan.
@@ -28,6 +30,7 @@ export function susunTeksRingkasan(ringkasan: RingkasanHasil, kasus: Kasus, { se
     ...baris,
     ...ditahan,
     '',
+    ...(jejak ? [t('hasil.ringkasan_teks.jejak', jejak)] : []),
     t('hasil.ringkasan_teks.penutup'),
   ].join('\n');
 }

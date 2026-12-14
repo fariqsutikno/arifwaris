@@ -137,7 +137,9 @@ export function KartuPembagian(props: Props) {
             </section>
           )}
           <dl className="penjumlahan">
-            <BarisPenyaring label={labelDiterima} nilai={uang(totalDiterima)} aktif={saring?.kunci === KUNCI_DITERIMA} saatKetuk={() => ketuk(KUNCI_DITERIMA, labelDiterima)} />
+            {ringkasan.penerima.length > 0 && (
+              <BarisPenyaring label={labelDiterima} nilai={uang(totalDiterima)} aktif={saring?.kunci === KUNCI_DITERIMA} saatKetuk={() => ketuk(KUNCI_DITERIMA, labelDiterima)} />
+            )}
             {ringkasan.daftarSisaKeluar.map(sisa => (
               <BarisPenyaring key={sisa.id} label={sisa.judul} nilai={uang(sisa.nominal)} aktif={saring?.kunci === sisa.id} saatKetuk={() => ketuk(sisa.id, sisa.judul)} />
             ))}

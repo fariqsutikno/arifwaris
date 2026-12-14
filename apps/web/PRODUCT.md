@@ -50,7 +50,7 @@ Rencana ke depan: chatbot **AMIN** (*AI Mawaris Interaktif*) yang menjelaskan ul
 Batas yang mengikat produk:
 
 - **Engine memutuskan, bukan AI.** AI di mode cerita hanya menerjemahkan cerita menjadi draf silsilah; pengguna mengonfirmasi pohonnya dan engine yang menentukan siapa dapat berapa. Mode cerita wajib login, berkuota, dan meminta pengguna tanpa nama asli. AMIN kelak hanya menjelaskan ulang penjelasan yang sudah ada, tidak menetapkan hukum atau mengubah hasil hitung.
-- **Hanya hukum yang ada di basis pengetahuan.** Aturan yang belum terverifikasi tidak dikarang; tampil sebagai "sedang dikaji" (contoh: laqith, dan aturan haml khusus Syafi'i di luar yang tercatat). Kombinatorik terlalu besar berakhir "perlu input", bukan macet.
+- **Hanya hukum yang ada di basis pengetahuan.** Aturan yang belum terverifikasi tidak dikarang; tampil sebagai "sedang dikaji" (contoh: aturan haml khusus Syafi'i di luar yang tercatat). Laqith sudah terverifikasi di KB (R13-14, 2026-11-22) tetapi belum dihitung engine; daftar yang belum dihitung ada di halaman "Cakupan dan metode". Kombinatorik terlalu besar berakhir "perlu input", bukan macet.
 - **Sumber bertingkat harus jujur.** Syafi'i adalah yang terverifikasi ke teks primer. Pendapat dari al-Lahim dan Ithraa berstatus sumber sekunder dan UI menyebut sumbernya. Tarjih yang condong Hanbali tidak pernah ditampilkan sebagai posisi Syafi'i.
 - **KHI bukan fikih.** Bila kelak ada, ditandai jelas sebagai hukum positif dan tidak dicampur ke pilihan madzhab.
 - **Uang eksak.** Pembulatan ke bawah per orang ke satuan pilihan pengguna (1 / 100 / 1000); selisih pembulatan dilaporkan terpisah, tidak dibagikan diam-diam.
