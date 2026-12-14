@@ -113,7 +113,7 @@ Format baris selesai: `- [x] Txxx ... — commit abc1234 · cek: #/rute langkah 
 - [!] T036 Mode العربية, Hasil dan Langkah / Hero Hasil, chip "Pasti" — HSL-015, HSL-016
   Selesai HSL-016: d6d09653 · cek: #/hitung → kasus dengan harta 0 → Hasil: chip 'Menunggu harta' (bukan 'Pasti') dan ubin 'Harta dibagi: Belum diisi / Isi harta untuk melihat rupiah'. 3 kunci diksi baru (hasil.status_menunggu_harta, hasil.harta_belum_diisi, hasil.harta_belum_diisi_ket) perlu diterbitkan. Sisa (bagian 'Bagianmu' di hero tetap ••••).
   Keputusan: HSL-015 (mode العربية): separuh Hasil dan seluruh narasi langkah/Sinema tetap Indonesia. Pilih: (a) terjemahkan (butuh teks Arab ratusan kunci, saya tidak mengarang kalimat hukum Arab; perlu paket instruksi GPT seperti materi), atau (b) tampilkan catatan 'sebagian layar belum berbahasa Arab' dan sembunyikan Sinema di mode Arab? Usul saya: (b) dulu.
-- [ ] T037 🧠 Tutup modal orang, Bagikan, Pilih madzhab, la / Dialog Bagikan (tamu) — HSL-017, HSL-018
+- [~] T037 🧠 Tutup modal orang, Bagikan, Pilih madzhab, la / Dialog Bagikan (tamu) — HSL-017, HSL-018
 - [ ] T038 🧠 Cetak dan Unduh / Hasil di HP 390/360 — HSL-019, HSL-020
 - [ ] T039 Pohon pratinjau Hasil / Hasil gharqa (TC-B37, B38) — HSL-021, HSL-022
 - [ ] T040 Hasil munasakhat M2, modal Istri dan teks Bag / Hasil haml (TC-B50) — HSL-023, HSL-024
