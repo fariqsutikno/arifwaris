@@ -19,7 +19,10 @@ describe('susunLinimasa', () => {
     expect(linimasa.tahap.map(tahap => tahap.id)).toEqual(['ahliWaris', 'bagian', 'ashl', 'penyesuaian', 'tashih', 'hasil']);
     const kotak = (id: string) => linimasa.tahap.find(tahap => tahap.id === id)!.langkah[0]!.visual;
     expect(kotak('ashl')).toMatchObject({ jenis: 'kotak', jumlah: 8n, potong: 1n });
-    expect(kotak('tashih')).toMatchObject({ jenis: 'kotak', jumlah: 8n, potong: 3n });
+    // HSL-182: kotak masih utuh di langkah pembuka tashih; potongan baru muncul di langkah "dipotong".
+    expect(kotak('tashih')).toMatchObject({ jenis: 'kotak', jumlah: 8n, potong: 1n });
+    const sesudah = linimasa.tahap.find(tahap => tahap.id === 'tashih')!.langkah.find((langkah, urut) => urut > 0 && langkah.visual?.jenis === 'kotak')!.visual;
+    expect(sesudah).toMatchObject({ jenis: 'kotak', jumlah: 8n, potong: 3n });
     expect(linimasa.tabel[0]!.map(kolom => kolom.kolom)).toEqual(['bagian', 'ashl', 'tashih', 'nominal']);
   });
 

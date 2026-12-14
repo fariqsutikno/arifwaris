@@ -130,6 +130,12 @@ function susunTahap(konteks: Konteks, id: IdTahap, bab: Bab): Tahap {
     langkah[0] = { ...langkah[0]!, visual: { ...visualTahap, isi: [] } };
   } else if (id === 'ahliWaris' && visualTahap?.jenis === 'pohon') {
     bertahapkanPohon(langkah, visualTahap.sorot, konteks.hasil);
+  } else if (id === 'tashih' && visualTahap?.jenis === 'kotak' && langkah[0]) {
+    // HSL-182: kotak masih utuh (satuan sebelum tashih) sampai langkah "dipotong"; baru di situ gambar berganti ke potongan baru.
+    langkah[0] = { ...langkah[0], visual: visualSebelumTashih(konteks.hasil) };
+    const urutanPotong = bab.daftarBaris.findIndex(baris => baris.kotakBaru);
+    if (urutanPotong > 0) langkah[urutanPotong] = { ...langkah[urutanPotong]!, visual: visualTahap };
+    else langkah[0] = { ...langkah[0], visual: visualTahap };
   } else if (visualTahap && langkah[0]) {
     langkah[0] = { ...langkah[0], visual: visualTahap };
     // HSL-108: bingkai lama bertahan sampai langkah "dipotong ulang"/"dibagi menurut perbandingan", lalu gambar berganti ke penyebut baru.
@@ -180,6 +186,11 @@ function visualAwal(konteks: Konteks, id: IdTahap): Visual | undefined {
     return visualKotak(hasil, 'tashih', { jumlah: dasar.jumlah, potong: hasil.tabel.totalKolom.tashih / dasar.jumlah });
   }
   return undefined;
+}
+
+function visualSebelumTashih(hasil: HasilOk): VisualKotak {
+  const kolomDasar = hasil.tabel.totalKolom.aul !== undefined ? 'aul' : hasil.tabel.totalKolom.radd !== undefined ? 'radd' : 'ashl';
+  return visualKotak(hasil, kolomDasar, kotakWakil(hasil.tabel.totalKolom[kolomDasar]!));
 }
 
 function visualHarta(konteks: Konteks): Visual | undefined {

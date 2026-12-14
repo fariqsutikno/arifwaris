@@ -648,8 +648,9 @@ function barisTashih(konteks: Konteks, daftarInkisar: Inkisar[], tashih: Langkah
       daftarBaris.push({ ...buatBaris(kalimatNisab, gabung.refs), jenis: 'logika', papan: kalimatNisab });
     }
   }
-  daftarBaris.push(denganHitungan(langkah(konteks, 'logika', 'tashih.potong', { pengali, dasar: tashih.dasar, hasil: tashih.hasil },
-    { pengali, dasar: tashih.dasar, hasil: tashih.hasil, tashih: istilahUmum(konteks, 'tashih') }, tashih.refs), labelHitung(konteks, 'tashih'), `${tashih.dasar} × ${pengali} = ${tashih.hasil}`));
+  // HSL-182: gambar kotak berganti ke potongan baru mulai di langkah ini; sebelumnya kotak masih utuh.
+  daftarBaris.push({ ...denganHitungan(langkah(konteks, 'logika', 'tashih.potong', { pengali, dasar: tashih.dasar, hasil: tashih.hasil },
+    { pengali, dasar: tashih.dasar, hasil: tashih.hasil, tashih: istilahUmum(konteks, 'tashih') }, tashih.refs), labelHitung(konteks, 'tashih'), `${tashih.dasar} × ${pengali} = ${tashih.hasil}`), kotakBaru: true });
   for (const { satu, siapa } of kelompok) {
     const potongKelompok = satu.a * pengali;
     const sisipan = { saham: satu.a, potong_kelompok: potongKelompok, ruus: satu.b };
