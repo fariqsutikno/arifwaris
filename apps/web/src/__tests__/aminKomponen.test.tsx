@@ -28,7 +28,7 @@ const jawaban = (tambah: Partial<JawabanAmin> = {}): JawabanAmin => ({
 });
 
 const sesi = { userId: 'u', email: 'u@tes.local' };
-const repoAkunDari = (amin: RepositoriAmin, izin = false) => ({
+const repoAkunDari = (amin: RepositoriAmin, izin = true) => ({
   amin, pengguna: { bacaPersetujuan: async () => (izin ? [{ jenis: 'ai_konteks', setuju: true }] : []), aturPersetujuan: vi.fn().mockResolvedValue(undefined) },
 }) as never;
 const repoAmin = (tambah: Partial<RepositoriAmin> = {}): RepositoriAmin => ({
@@ -41,6 +41,12 @@ const repoAmin = (tambah: Partial<RepositoriAmin> = {}): RepositoriAmin => ({
 const aminDi = (hash: string, sebagian: Partial<Parameters<typeof Amin>[0]> = {}) => (
   <Amin rute={bacaRute(hash)} sesi={sesi} repoAkun={repoAkunDari(repoAmin())} kasusTampil={undefined} soalHitungAktif={false} saatMasuk={undefined} saatBukaDiLab={() => {}} {...sebagian} />
 );
+
+// Izin dibaca async dari persetujuan_saya: tunggu blok persetujuan hilang sebelum bertanya.
+const bukaPanelBerizin = async (container: HTMLElement) => {
+  fireEvent.click(container.querySelector('.amin-pintu')!);
+  await waitFor(() => expect(screen.queryByRole('button', { name: /saya setuju/i })).toBeNull());
+};
 
 beforeEach(() => muatSaklarAmin(async () => true));
 afterEach(() => { vi.restoreAllMocks(); });
@@ -89,23 +95,28 @@ describe('<Amin/> hanya di layar yang boleh', () => {
 });
 
 describe('<Amin/> percakapan', () => {
-  it('"Izinkan" tidak menghapus percakapan (kunci halaman dari kartu lengkap)', async () => {
-    const repoAkun = repoAkunDari(repoAmin());
-    const { container } = render(aminDi('#/belajar/1-1-apa-itu-faraidh', { repoAkun }));
+  it('tanpa persetujuan ai_konteks: pertanyaan tidak dikirim; setelah Saya setuju baru terkirim (SEC-018)', async () => {
+    const tanyaAmin = vi.fn().mockResolvedValue({ ok: true, saldo: 10, ...jawaban() });
+    const { container } = render(aminDi('#/belajar/1-1-apa-itu-faraidh', { repoAkun: repoAkunDari(repoAmin({ tanyaAmin }), false) }));
     fireEvent.click(container.querySelector('.amin-pintu')!);
-    fireEvent.change(screen.getByLabelText(/pertanyaan/i), { target: { value: 'apa itu?' } });
+    expect(screen.getByText(/jangan tulis nama asli atau nominal sungguhan/i, { selector: 'p.amin-sub' })).toBeTruthy();
+    fireEvent.change(screen.getByLabelText(/pertanyaan/i), { target: { value: 'ayah saya Budi meninggal' } });
+    fireEvent.click(screen.getByRole('button', { name: /kirim/i }));
+    expect(await screen.findByRole('alert')).toBeTruthy();
+    expect(tanyaAmin).not.toHaveBeenCalled();
+    expect((screen.getByLabelText(/pertanyaan/i) as HTMLTextAreaElement).value).toBe('ayah saya Budi meninggal');
+    fireEvent.click(screen.getByRole('button', { name: /saya setuju/i }));
+    await waitFor(() => expect(screen.queryByRole('button', { name: /saya setuju/i })).toBeNull());
     fireEvent.click(screen.getByRole('button', { name: /kirim/i }));
     expect(await screen.findByText('Ini jawabannya.')).toBeTruthy();
-    fireEvent.click(await screen.findByRole('button', { name: /izinkan/i }));
-    await waitFor(() => expect(screen.queryByRole('button', { name: /izinkan/i })).toBeNull()); // izin tersimpan, kartu jadi lengkap
-    expect(screen.getByText('Ini jawabannya.')).toBeTruthy();
+    expect(tanyaAmin).toHaveBeenCalledTimes(1);
   });
   it('jawaban luar_cakupan membawa idPercakapan: pertanyaan berikutnya melanjutkan percakapan itu', async () => {
     const tanyaAmin = vi.fn()
       .mockResolvedValueOnce({ ok: true, jenis: 'luar_cakupan', biaya: 0, saldo: 10, idPercakapan: 'pc-9' })
       .mockResolvedValueOnce({ ok: true, saldo: 9, ...jawaban({ idPercakapan: 'pc-9' }) });
     const { container } = render(aminDi('#/faq', { repoAkun: repoAkunDari(repoAmin({ tanyaAmin })) }));
-    fireEvent.click(container.querySelector('.amin-pintu')!);
+    await bukaPanelBerizin(container);
     const tanya = async (teks: string) => {
       fireEvent.change(screen.getByLabelText(/pertanyaan/i), { target: { value: teks } });
       fireEvent.click(screen.getByRole('button', { name: /kirim/i }));
@@ -120,7 +131,7 @@ describe('<Amin/> percakapan', () => {
   it('BELUM_MASUK dari server tampil sebagai ajakan masuk di daftar pesan', async () => {
     const tanyaAmin = vi.fn().mockResolvedValue({ ok: false, galat: 'BELUM_MASUK' });
     const { container } = render(aminDi('#/faq', { repoAkun: repoAkunDari(repoAmin({ tanyaAmin })), saatMasuk: () => {} }));
-    fireEvent.click(container.querySelector('.amin-pintu')!);
+    await bukaPanelBerizin(container);
     fireEvent.change(screen.getByLabelText(/pertanyaan/i), { target: { value: 'halo' } });
     fireEvent.click(screen.getByRole('button', { name: /kirim/i }));
     expect(await screen.findByRole('button', { name: /masuk dengan google/i })).toBeTruthy();
@@ -133,7 +144,7 @@ describe('<Amin/> percakapan', () => {
   ])('galat server tampil dengan pesan yang tidak menyesatkan: %s', async (_nama, balasan, pola) => {
     const tanyaAmin = vi.fn().mockResolvedValue(balasan);
     const { container } = render(aminDi('#/faq', { repoAkun: repoAkunDari(repoAmin({ tanyaAmin })), saatMasuk: () => {} }));
-    fireEvent.click(container.querySelector('.amin-pintu')!);
+    await bukaPanelBerizin(container);
     fireEvent.change(screen.getByLabelText(/pertanyaan/i), { target: { value: 'halo' } });
     fireEvent.click(screen.getByRole('button', { name: /kirim/i }));
     expect(await screen.findByText(pola)).toBeTruthy();
@@ -144,7 +155,7 @@ describe('<Amin/> percakapan', () => {
       .mockResolvedValueOnce({ ok: true, saldo: 9, ...jawaban({ lanjutan: ['lebih_rinci'] }) })
       .mockImplementationOnce(() => new Promise(terima => { selesai = terima; }));
     const { container } = render(aminDi('#/faq', { repoAkun: repoAkunDari(repoAmin({ tanyaAmin })) }));
-    fireEvent.click(container.querySelector('.amin-pintu')!);
+    await bukaPanelBerizin(container);
     fireEvent.change(screen.getByLabelText(/pertanyaan/i), { target: { value: 'halo' } });
     fireEvent.click(screen.getByRole('button', { name: /kirim/i }));
     const lanjut = await screen.findByRole('button', { name: /lebih rinci/i });

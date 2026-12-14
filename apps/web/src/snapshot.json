@@ -32300,6 +32300,41 @@
    "id": "Centang dulu pernyataan usia di atas untuk melanjutkan.",
    "ar": null,
    "versiTerbit": 873
+  },
+  {
+   "kunci": "amin.persetujuan_judul",
+   "halaman": "amin",
+   "id": "Setujui dulu sebelum bertanya",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "amin.persetujuan_isi",
+   "halaman": "amin",
+   "id": "AMIN dijawab oleh penyedia AI di luar negeri. Pertanyaan dan isi halaman yang kamu lihat dikirim ke sana. Jangan tulis nama asli atau nominal sungguhan.",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "amin.persetujuan_setuju",
+   "halaman": "amin",
+   "id": "Saya setuju",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "amin.persetujuan_kirim",
+   "halaman": "amin",
+   "id": "Pertanyaanmu belum dikirim. Setujui dulu di atas, lalu kirim lagi.",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "amin.jangan_nama",
+   "halaman": "amin",
+   "id": "Jangan tulis nama asli atau nominal sungguhan.",
+   "ar": null,
+   "versiTerbit": 873
   }
  ]
 }
