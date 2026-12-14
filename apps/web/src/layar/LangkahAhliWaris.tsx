@@ -128,6 +128,8 @@ export function BarisJumlah({ kunci, graf, idMayit, daftarOrang, saatTambah, saa
         </DialogKonfirmasi>
       )}
       {namaTerbuka && jumlah > 0 && (
+        <>
+        <p className="kecil redup">{t('hitung.nama_samaran')}</p>
         <ul className="daftar-nama">
           {daftarOrang.map((idOrang, indeks) => {
             const orang = graf.orang[idOrang]!;
@@ -144,6 +146,7 @@ export function BarisJumlah({ kunci, graf, idMayit, daftarOrang, saatTambah, saa
             );
           })}
         </ul>
+        </>
       )}
     </li>
   );

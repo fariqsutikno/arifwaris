@@ -32342,6 +32342,13 @@
    "id": "Simpan riwayat kasus di akun (bisa dibuka di perangkat lain). Matikan bila ingin riwayat hanya di perangkat ini.",
    "ar": null,
    "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.nama_samaran",
+   "halaman": "hitung",
+   "id": "Boleh pakai nama samaran.",
+   "ar": null,
+   "versiTerbit": 873
   }
  ]
 }
