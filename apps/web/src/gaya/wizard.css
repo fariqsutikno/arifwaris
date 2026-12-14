@@ -68,6 +68,18 @@ body.layar-hasil .halaman-hasil>.kaki-hasil{padding:14px var(--sisi) 0}
   body.layar-hasil .halaman-hasil>.hero-hasil{padding-top:112px}
   body.layar-hasil .kepala{max-width:1320px;margin-top:0;padding-top:28px}
 }
+/* Petunjuk geser tabel hanya di layar sempit, tempat tabel melebihi wadah. */
+.petunjuk-geser{display:none;margin:0 0 6px;font-size:13px;color:var(--ink-muted)}
+/* Hero ringkas di HP (HSL-020): bilah atas tidak pecah tiga baris, ubin harta dua baris, supaya daftar pertama terlihat di layar pertama. */
+@media (max-width:720px){
+  .petunjuk-geser{display:block}
+  body.layar-hasil .bilah-hero{flex-wrap:nowrap;align-items:flex-start}
+  body.layar-hasil .kanan-bilah{flex:1;min-width:0}
+  body.layar-hasil .status-simpan{order:2;flex-basis:100%;justify-content:flex-end}
+  body.layar-hasil .isi-hero{margin-top:8px}
+  body.layar-hasil .ubin-hero .uh.lebar{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 10px;padding:10px 14px}
+  body.layar-hasil .ubin-hero .uh.lebar small{flex-basis:100%}
+}
 @media (max-width:720px){
   /* HP: navbar transparan di atas hero, kontrolnya kaca (sama dengan Beranda) */
   body.layar-hasil .kepala{position:absolute;inset-inline:0;top:0;padding:14px 16px;background:transparent;border:0;color:#fff}

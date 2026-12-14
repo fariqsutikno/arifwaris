@@ -518,6 +518,7 @@ function HasilOkLayar({ kasus, idSesi, tujuan, kirim, saatDikerjakan, soal, urut
               saatPutar={bolehAliran ? () => setPutaranAliran(putaranAliran + 1) : undefined} />
             {!sedangMenebak && <div className="panel-tabel-hasil">
               <h3 id="judul-tabel-faraidh" className="judul-panel">{umumRantai ? t('hasil.munasakhat.tabel_munasakhat') : ringkasan.taqdir ? t('hasil.ditahan.tabel_kemungkinan') : ringkasan.gharqa ? t('hasil.gharqa.tabel_per_harta') : t('hitung.tabel_faraidh')}</h3>
+              <p className="petunjuk-geser">{t('hasil.geser_tabel')}</p>
               <div className="wadah-tabel">{tabel}</div>
             </div>}
           </div>

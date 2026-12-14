@@ -32524,6 +32524,20 @@
    "id": "Dihapus dari perangkat ini. Bisa diurungkan sesaat sesudahnya.",
    "ar": null,
    "versiTerbit": 873
+  },
+  {
+   "kunci": "hasil.geser_tabel",
+   "halaman": "hasil",
+   "id": "Geser ke samping untuk melihat kolom lainnya.",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hasil.ringkas_ahli_waris_semua",
+   "halaman": "hasil",
+   "id": "{penerima} penerima",
+   "ar": null,
+   "versiTerbit": 873
   }
  ]
 }
