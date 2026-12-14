@@ -70,7 +70,7 @@ export function ModalOrang({ id, graf, ringkasan, daftarBab, hasil, bentuk, seda
   const adalahPewaris = id === graf.idPewaris;
   const statusKepala = sedangMenebak || adalahPewaris || !kelompok ? 'netral' : halang ? 'tidak' : 'menerima';
   const labelStatus = adalahPewaris ? t('hitung.almarhum') : sedangMenebak || !kelompok ? peranDariMayit(graf, graf.idPewaris, id) ?? t('hitung.kerabat') : halang ? t('hitung.tidak_mendapat_bagian') : t('hitung.menerima_bagian');
-  const peran = adalahPewaris ? undefined : kelompok ? teksKelompok(kelompok) : undefined;
+  const peran = adalahPewaris ? undefined : kelompok ? teksKelompok(kelompok, kunci) : undefined;
   const orangTerdampak = [...new Set(orangDisebut(barisTerdampak))].filter(lain => lain !== id);
 
   return (

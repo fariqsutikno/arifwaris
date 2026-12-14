@@ -6,7 +6,7 @@
 // Mode Belajar sebelum jawaban terbuka: struktur tabel tetap tampil, semua angka "?" (TabelSoal).
 
 import { useState } from 'react';
-import type { IdOrang, TabelMasalah } from '@waris/engine';
+import type { IdOrang, KunciAhliWaris, TabelMasalah } from '@waris/engine';
 import type { KolomBab } from '@waris/explain';
 import { formatRupiah } from '../format';
 import type { HasilOk } from '@waris/latihan';
@@ -28,8 +28,8 @@ const bisaDipilih = (id: IdOrang, saatPilih: (id: IdOrang) => void) => ({ onClic
 
 const uangAtau = (nilai: bigint, sembunyi: boolean) => (sembunyi ? t('hitung.rp') : formatRupiah(nilai));
 /** Nama + keterangan kelompok di bawahnya (acuan mockup: "Aminah / Istri almarhum"); tanpa kotak warna. */
-const Orang = ({ nama, kelompok, saatPilih }: { nama: string; kelompok?: Kelompok | undefined; saatPilih?: () => void }) => {
-  const isi = <span className="orang-sel"><span>{nama}</span>{kelompok && <small>{teksKelompok(kelompok)}</small>}</span>;
+const Orang = ({ nama, kelompok, kunci, saatPilih }: { nama: string; kelompok?: Kelompok | undefined; kunci?: KunciAhliWaris | undefined; saatPilih?: () => void }) => {
+  const isi = <span className="orang-sel"><span>{nama}</span>{kelompok && <small>{teksKelompok(kelompok, kunci)}</small>}</span>;
   return saatPilih ? <button type="button" className="orang-tombol" onClick={event => { event.stopPropagation(); saatPilih(); }}>{isi}</button> : isi;
 };
 const RAHASIA = <span className="rahasia" aria-label={t('hitung.disembunyikan')}>?</span>;
@@ -165,7 +165,7 @@ function TabelBiasa({ tabel, ringkasan, sembunyi, saatPilih }: {
             const { className, ...pemicuHover } = atribut(id);
             return (
               <tr key={id} {...pemicuHover} className={className || undefined} {...bisaDipilih(id, saatPilih)}>
-                <td role="rowheader" className={kelas('kiri', sel('ahliWaris', [id]))}><Orang nama={orang?.nama ?? id} kelompok={orang?.kelompok} saatPilih={() => saatPilih(id)} /></td>
+                <td role="rowheader" className={kelas('kiri', sel('ahliWaris', [id]))}><Orang nama={orang?.nama ?? id} kelompok={orang?.kelompok} kunci={orang?.kunci} saatPilih={() => saatPilih(id)} /></td>
                 {indeks === 0 && <>
                   {ada('bagian') && <td rowSpan={anggota.length} className={kelas(sel('bagian', anggota), pilih('bagian'))} data-anggota={anggota.join(' ')}>
                     {tertutup('bagian', anggota) ? RAHASIA : adalahDzawilArham(ringkasan.statusOrang[id]) ? (
@@ -241,7 +241,7 @@ function TabelSoal({ ringkasan, saatPilih }: { ringkasan: RingkasanHasil; saatPi
           const { className, ...pemicu } = atribut(orang.id);
           return (
             <tr key={orang.id} {...pemicu} className={className || undefined} {...bisaDipilih(orang.id, saatPilih)}>
-              <td role="rowheader" className="kiri"><Orang nama={orang.nama} kelompok={orang.kelompok} saatPilih={() => saatPilih(orang.id)} /></td>
+              <td role="rowheader" className="kiri"><Orang nama={orang.nama} kelompok={orang.kelompok} kunci={orang.kunci} saatPilih={() => saatPilih(orang.id)} /></td>
               <td className="rahasia">{RAHASIA}</td><td className="angka rahasia">{RAHASIA}</td><td className="angka rahasia">{RAHASIA}</td><td className="uang rahasia">{RAHASIA}</td>
             </tr>
           );
@@ -263,7 +263,7 @@ function TabelMunasakhat({ ringkasan, sembunyi, saatPilih }: { ringkasan: Ringka
           const { className, ...pemicu } = atribut(orang.id);
           return (
             <tr key={orang.id} {...pemicu} className={className || undefined} {...bisaDipilih(orang.id, saatPilih)}>
-              <td role="rowheader" className="kiri"><Orang nama={orang.nama} kelompok={orang.kelompok} saatPilih={() => saatPilih(orang.id)} /></td>
+              <td role="rowheader" className="kiri"><Orang nama={orang.nama} kelompok={orang.kelompok} kunci={orang.kunci} saatPilih={() => saatPilih(orang.id)} /></td>
               <td className="angka">{angkaTampil(String(orang.saham))}</td>
               <td className="uang">{uangAtau(orang.nominal, sembunyi)}</td>
             </tr>

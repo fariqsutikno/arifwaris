@@ -421,6 +421,9 @@ export function kunciDari(status: StatusOrang | undefined): KunciAhliWaris | und
 
 const kelompokDari = (kunci: KunciAhliWaris | undefined): Kelompok => (kunci && jenisDari(kunci)?.kelompok) || 'saudara';
 
+/** HSL-176: paman, keponakan, dan sepupu masuk kelompok "saudara" di checklist, tetapi bukan saudara. */
+const KERABAT_SISI = new Set<KunciAhliWaris>(['KEPONAKAN_KANDUNG', 'KEPONAKAN_SEBAPAK', 'PAMAN_KANDUNG', 'PAMAN_SEBAPAK', 'SEPUPU_KANDUNG', 'SEPUPU_SEBAPAK']);
+
 /** Nama kelompok ahli waris untuk keterangan di bawah nama (tabel, modal orang). */
-export const teksKelompok = (kelompok: Kelompok): string =>
-  ({ pasangan: t('hitung.pasangan'), keturunan: t('hitung.keturunan'), leluhur: t('hitung.leluhur'), saudara: t('hitung.saudara') })[kelompok];
+export const teksKelompok = (kelompok: Kelompok, kunci?: KunciAhliWaris): string =>
+  kelompok === 'saudara' && kunci && KERABAT_SISI.has(kunci) ? t('hitung.kerabat_sisi') : ({ pasangan: t('hitung.pasangan'), keturunan: t('hitung.keturunan'), leluhur: t('hitung.leluhur'), saudara: t('hitung.saudara') })[kelompok];

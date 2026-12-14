@@ -3,7 +3,7 @@ import type { KunciAhliWaris } from '@waris/engine';
 import { tambahAhliWaris } from '../checklist';
 import { kasusBaru, type Kasus } from '../kasus';
 import { jalankan } from '@waris/latihan';
-import { adaTidakPas, pecahanTeks, persenTeks, ringkas } from '../hasil/ringkasan';
+import { adaTidakPas, pecahanTeks, persenTeks, ringkas, teksKelompok } from '../hasil/ringkasan';
 
 const buat = (kunci: KunciAhliWaris[], tirkah: Kasus['tirkah']): Kasus => {
   const kasus = kasusBaru('L');
@@ -80,5 +80,12 @@ describe('label bagian gabungan dan yang tidak kebagian (HSL-005, HSL-006)', () 
     expect(penerima.map(orang => orang.kunci)).not.toContain('SAUDARA_SEBAPAK');
     expect(penerima.every(orang => orang.saham > 0n)).toBe(true);
     expect(terhalang.filter(orang => orang.kunci === 'SAUDARA_SEBAPAK' || orang.kunci === 'SAUDARI_SEBAPAK')).toHaveLength(2);
+  });
+});
+
+describe('teksKelompok (HSL-176)', () => {
+  it('paman tidak berlabel "saudara"; saudara tetap', () => {
+    expect(teksKelompok('saudara', 'PAMAN_KANDUNG')).not.toBe(teksKelompok('saudara'));
+    expect(teksKelompok('saudara', 'SAUDARA_KANDUNG')).toBe(teksKelompok('saudara'));
   });
 });

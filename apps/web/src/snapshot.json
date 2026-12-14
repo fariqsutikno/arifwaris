@@ -32895,6 +32895,13 @@
    "id": "Lihat penjelasan",
    "ar": null,
    "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.kerabat_sisi",
+   "halaman": "hitung",
+   "id": "kerabat dari sisi lain",
+   "ar": null,
+   "versiTerbit": 873
   }
  ]
 }
