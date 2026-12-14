@@ -75,3 +75,17 @@ it('latihan: langkah 3 tertahan selama ada kartu tanpa ahli waris, alasannya men
   kasus = { ...kasus, graf: tambahAhliWaris(kasus.graf, anak, 'ANAK_LK') };
   expect(alasanBelumLengkap(kasus, 3)).toBeNull();
 });
+
+it('T033: kasus berisi hanya khalah dan \'ammah (dzawil arham) boleh ke Hasil dan engine menghitungnya (dzawil arham)', async () => {
+  const { selesaikanJalur } = await import('../hubunganPohon');
+  const { bolehDiHasil } = await import('../layar/wizard/validasi');
+  const ambil = (hasil: ReturnType<typeof selesaikanJalur>) => { if (!('graf' in hasil)) throw new Error(JSON.stringify(hasil)); return hasil.graf; };
+  let graf = kasusBaru('L', 'latihan').graf;
+  graf = ambil(selesaikanJalur(graf, 'PEWARIS', 'bibi', { pilihan: ['ibu'], nama: 'Khalah' }));
+  graf = ambil(selesaikanJalur(graf, 'PEWARIS', 'bibi', { pilihan: ['ayah'], nama: 'Ammah' }));
+  const kasus = { ...kasusBaru('L', 'latihan'), graf, tirkah: { kotor: 9_000_000n, tajhiz: 0n, hutang: 0n, wasiat: 0n } };
+  expect(bolehDiHasil(kasus)).toBe(true);
+  const { jalankan } = await import('@waris/latihan');
+  expect(jalankan(kasus).jenis).toBe('biasa');
+  expect(bolehDiHasil(kasusBaru('L', 'latihan'))).toBe(false);
+});

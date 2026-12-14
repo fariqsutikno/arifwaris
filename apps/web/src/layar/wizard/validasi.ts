@@ -1,7 +1,7 @@
 // Syarat lanjut tiap langkah wizard. Menerima Kasus (null = jenis kelamin belum dipilih);
 // menyerahkan alasan dalam bahasa pengguna, dipakai bar bawah dan untuk membatasi lompatan stepper.
 
-import { hitungIsian } from '../../checklist';
+import { kerabatDari } from '../../keadaanOrang';
 import { labelMayit, mayitTanpaAhliWaris } from '../../latihan';
 import type { Kasus } from '../../kasus';
 import { judulPendek } from '../../ringkasanBagian';
@@ -47,5 +47,6 @@ export function langkahTerjauh(kasus: Kasus | null): number {
 export const bolehDiHasil = (kasus: Kasus | null): boolean =>
   !!kasus && !alasanBelumLengkap(kasus, 1) && adaAhliWaris(kasus);
 
+// Berdasar pohon, bukan daftar jenis checklist: kerabat jauh (khalah, 'ammah, cicit) hanya ada di pohon dan mewarisi lewat dzawil arham.
 export const adaAhliWaris = (kasus: Kasus): boolean =>
-  Object.values(hitungIsian(kasus.graf, kasus.graf.idPewaris)).some(daftar => (daftar?.length ?? 0) > 0);
+  kerabatDari(kasus, kasus.graf.idPewaris).some(id => kasus.graf.orang[id]!.statusHidup !== 'wafat');
