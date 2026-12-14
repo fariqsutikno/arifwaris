@@ -118,8 +118,9 @@ Format baris selesai: `- [x] Txxx ... — commit abc1234 · cek: #/rute langkah 
   Keputusan: HSL-018: (a) kalimat penutup teks Bagikan 'Alasan tiap bagian: buka tautan hasil.' menjanjikan tautan yang tidak ada di teks; saya tidak mengubahnya karena baris itu dan tesnya bentrok dengan branch claude/saran-web-jurnal (yang menambah baris jejak persis di atasnya). Usul: setelah branch itu merge, ganti kalimat jadi 'Mohon dicek ulang ke ustadz.' kalau tautan tidak disertakan. (b) 'Hapus kasus ini' (tombol/tautan merah) dipindah keluar lembar Bagikan ke kaki Hasil? Usul: ya, karena tempatnya tak terduga.
 - [p] T038 🧠 Cetak dan Unduh / Hasil di HP 390/360 — HSL-019, HSL-020
   Selesai HSL-020: 92162600 · cek: 390 → #/hitung → 'Istri dan anak' → Hasil: baris 'Istri' kini di y≈630 (sebelumnya 716, di balik bar bawah); bilah atas dua baris, ubin harta dua baris; di 360 tab Tabel ada petunjuk 'Geser ke samping untuk melihat kolom lainnya.'; 'Ahli waris' di kartu info tak lagi menulis '0 tidak mendapat'. 2 kunci diksi baru: hasil.geser_tabel, hasil.ringkas_ahli_waris_semua. HSL-019 (cetak): [p] menunggu merge branch claude/saran-web-jurnal (sudah menambah gaya/cetak.css dan tombol Cetak di lembar Bagikan); sisa setelah merge: nama berkas unduhan memuat judul/tanggal.
-- [~] T039 Pohon pratinjau Hasil / Hasil gharqa (TC-B37, B38) — HSL-021, HSL-022
-- [ ] T040 Hasil munasakhat M2, modal Istri dan teks Bag / Hasil haml (TC-B50) — HSL-023, HSL-024
+- [x] T039 Pohon pratinjau Hasil / Hasil gharqa (TC-B37, B38) — HSL-021, HSL-022
+  Selesai: d4d70177 · cek: 360/390 → Hasil → pohon pratinjau: skala tidak turun di bawah 0,75 (teks simpul ≥ ±11 px; pohon yang lebih lebar dari panel digeser). Gharqa (dua anak, keduanya 'bersamaan' wafat): kolom 'Harta Anak laki-laki 1/2' dan kalimat 'dari …' bernomor. Tanpa kunci diksi baru.
+- [~] T040 Hasil munasakhat M2, modal Istri dan teks Bag / Hasil haml (TC-B50) — HSL-023, HSL-024
 - [ ] T041 Hasil, modal penjelasan orang (mis. Anak pere / Hasil: daftar, hero, teks Bagikan — HSL-032, HSL-033
 - [ ] T042 Teks Bagikan (tamu), alur awam / Hasil, panel "Sudah ada yang menerima sebagia — HSL-034, HSL-035
 - [ ] T043 Hasil **1024**, kartu "Siapa dapat berapa?",  / Langkah demi langkah (Teks/Sinema), #/hitung/ — HSL-036, HSL-042
