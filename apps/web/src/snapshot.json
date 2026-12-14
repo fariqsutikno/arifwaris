@@ -32636,6 +32636,13 @@
    "id": "{nama} wafat sebelum harta dibagi, jadi bagiannya diteruskan ke ahli warisnya.",
    "ar": null,
    "versiTerbit": 873
+  },
+  {
+   "kunci": "hasil.sisa_hak.hak_penuh",
+   "halaman": "hasil",
+   "id": "Daftar pembagian menunjukkan hak penuh tiap orang, bukan sisa yang masih diterima.",
+   "ar": null,
+   "versiTerbit": 873
   }
  ]
 }

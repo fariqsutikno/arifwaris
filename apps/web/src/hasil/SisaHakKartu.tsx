@@ -45,7 +45,7 @@ export function SisaHakKartu({ sisa, sudahDiterima, saatUbah, penerima }: Props)
       </button>
       {terbuka && (
         <div className="isi-sisa-hak">
-          <p className="sub-kartu">{t('hasil.sisa_hak.petunjuk')}</p>
+          <p className="sub-kartu">{t('hasil.sisa_hak.petunjuk')} {t('hasil.sisa_hak.hak_penuh')}</p>
           <ul className="isian-sisa-hak">
             {penerima.map(orang => (
               <li key={orang.id}>
