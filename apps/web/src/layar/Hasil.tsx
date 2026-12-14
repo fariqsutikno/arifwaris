@@ -612,7 +612,8 @@ function teksHero(ringkasan: RingkasanHasil, daftarMayit: string[], namaPewaris:
   if (ringkasan.gharqa) return { status: t('hasil.status_pasti'), ditahan: false, judul: t('hasil.pembagian_harta_nama', { nama: daftarMayit.join(t('umum.dan')) }), kalimat: t('hasil.titipan.gharqa_pembuka') };
   if (ringkasan.ditahan && ringkasan.ditahan.nominal > 0n) return { status: t('hasil.ditahan.status_sebagian'), ditahan: true, judul: t('hasil.ditahan.judul_sebagian', { nama }), kalimat: t('hasil.ditahan.kalimat_sebagian') };
   return {
-    status: t('hasil.status_pasti'), ditahan: false,
+    // Selain Syafi'i sebagian titik bersumber nukilan sekunder, jadi "Pasti" terlalu kuat (HSL-009).
+    status: madzhab === 'syafii' ? t('hasil.status_pasti') : t('hasil.status_sesuai_madzhab', { nama: namaMadzhab(madzhab) }), ditahan: false,
     judul: namaPewaris ? t('hasil.pembagian_harta_nama', { nama: namaPewaris }) : t('hitung.nah_ini_pembagiannya'),
     kalimat: t('hasil.menurut_madzhab_dibagi', { nama: namaMadzhab(madzhab), jumlah: angka(String(ringkasan.penerima.length)) }),
   };

@@ -32447,6 +32447,13 @@
    "id": "Tidak ada sisa untuknya: seluruh harta sudah dibagi ke pemilik bagian tertentu",
    "ar": null,
    "versiTerbit": 873
+  },
+  {
+   "kunci": "hasil.status_sesuai_madzhab",
+   "halaman": "hasil",
+   "id": "Sesuai {nama}",
+   "ar": null,
+   "versiTerbit": 873
   }
  ]
 }

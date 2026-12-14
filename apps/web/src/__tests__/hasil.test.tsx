@@ -53,6 +53,16 @@ describe('Bandingkan madzhab di Hasil biasa (HSL-004)', () => {
   });
 });
 
+describe('chip status hero menurut madzhab (HSL-009)', () => {
+  it('Syafi\'i: Pasti; madzhab lain: Sesuai <madzhab>', () => {
+    const { unmount } = render(<Uji awal={c1601()} />);
+    expect(screen.getByText('Pasti')).toBeTruthy();
+    unmount();
+    render(<Uji awal={{ ...c1601(), madzhab: 'hanbali' }} />);
+    expect(screen.getByText('Sesuai Hanbali')).toBeTruthy();
+  });
+});
+
 describe('layar hasil', () => {
   it('pembagian per orang dan yang terhalang beserta alasannya', () => {
     render(<Uji awal={prototipe()} />);
