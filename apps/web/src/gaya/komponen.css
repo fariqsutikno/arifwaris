@@ -104,7 +104,7 @@ body{margin:0;font-family:var(--font-sans);background:var(--surface);color:var(-
 .kepala-menu[aria-current=page]{background:var(--sun);color:var(--on-fill)}
 .pengisi{flex:1}
 .konfirmasi{position:fixed;inset:0;z-index:60;display:grid;place-items:center;padding:16px;background:rgba(17,19,34,.5)}
-.konfirmasi-isi{max-width:440px;width:100%;box-sizing:border-box;max-height:calc(100dvh - 32px);overflow-y:auto;background:var(--surface-raised);border:var(--border-w) solid var(--outline);border-radius:var(--radius-lg);box-shadow:var(--shadow-pop);padding:22px;display:flex;flex-direction:column;gap:12px}
+.konfirmasi-isi{color:var(--ink);max-width:440px;width:100%;box-sizing:border-box;max-height:calc(100dvh - 32px);overflow-y:auto;background:var(--surface-raised);border:var(--border-w) solid var(--outline);border-radius:var(--radius-lg);box-shadow:var(--shadow-pop);padding:22px;display:flex;flex-direction:column;gap:12px}
 .konfirmasi-isi h2{font-family:var(--font-display);margin:0;font-size:22px}
 .konfirmasi-isi p{margin:0}
 .halaman-wizard{padding-bottom:120px}
