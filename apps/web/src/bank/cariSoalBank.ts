@@ -36,3 +36,9 @@ export async function cariSoalBank(bank: RepositoriBankSoal, pilihan: PilihanBan
   }
   return undefined;
 }
+
+/** Beberapa kode acak yang bisa dinilai layar, untuk dialog Beri aku soal (yang memilih sendiri di antara kandidat). */
+export async function cariCuplikanKode(bank: RepositoriBankSoal, pilihan: PilihanBank, benih: string): Promise<string[]> {
+  const daftarKode = await bank.cariSoal(saringanBank(pilihan, JUMLAH_KANDIDAT, benih));
+  return daftarKode.filter(kode => cariSoal(kode) !== undefined);
+}

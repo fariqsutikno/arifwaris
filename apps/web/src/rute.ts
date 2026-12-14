@@ -6,6 +6,7 @@
 // Contoh jadi dari materi: `#/lab/contoh/<slug>/<indeksBlok>`.
 // Segmen ekstra pada `/langkah/3/<n>` (URL lama dari alur Babak) diabaikan.
 
+import { JUMLAH_MODUL } from '@waris/content';
 import { aminDinyalakan, useAminDinyalakan } from './amin/saklar';
 import { useEffect, useState } from 'react';
 
@@ -15,7 +16,8 @@ export type Rute =
   | { halaman: 'belajar' }
   | { halaman: 'contoh'; slug: string; /** -1 = bukan bilangan bulat tak negatif (alamat ketikan). */ indeks: number }
   | { halaman: 'materi'; slug: string }
-  | { halaman: 'latihan'; tab: 'hitung' | 'kuis'; paket?: string }
+  /** utama = daftar bab; kuis = sesi paket `paket`; bab = halaman bab 1..15 (T3); riwayat (T3). */
+  | { halaman: 'latihan'; layar: 'utama' | 'riwayat' | 'bab' | 'kuis'; bab?: number; paket?: string }
   | { halaman: 'faq'; id?: string }
   | { halaman: 'tanya-jawab'; slug?: string }
   | { halaman: 'riwayat' }
@@ -54,8 +56,12 @@ export function bacaRute(hash: string): Rute {
   if (halaman === 'latihan') {
     // Soal hitung punya alamat sendiri; ia dikerjakan di kalkulator, jadi rutenya tetap 'kalkulator'. Kode tak dikenal ditangani Aplikasi.
     if (parameter === 'soal' && bagian) return { halaman: 'kalkulator', soal: bagian };
-    const paket = bagian;
-    return parameter === 'kuis' ? (paket ? { halaman, tab: 'kuis', paket } : { halaman, tab: 'kuis' }) : { halaman, tab: 'hitung' };
+    // `#/latihan/kuis` (daftar kuis lama) dialihkan ke Latihan; hanya sesi paket yang punya layar sendiri.
+    if (parameter === 'kuis' && bagian) return { halaman, layar: 'kuis', paket: bagian };
+    if (parameter === 'riwayat') return { halaman, layar: 'riwayat' };
+    // USULAN spec 2026-12-13 §3: nomor bab di luar 1..JUMLAH_MODUL kembali ke Latihan.
+    if (parameter === 'bab' && /^\d+$/.test(bagian ?? '') && Number(bagian) >= 1 && Number(bagian) <= JUMLAH_MODUL) return { halaman, layar: 'bab', bab: Number(bagian) };
+    return { halaman, layar: 'utama' };
   }
   if (halaman === 'k' && parameter) return { halaman: 'dibagikan', slug: parameter };
   if (halaman === 'riwayat' || halaman === 'peringkat' || (halaman === 'amin' && aminDinyalakan()) || halaman === 'privasi' || halaman === 'syarat') return { halaman };
@@ -74,8 +80,10 @@ export function bacaRute(hash: string): Rute {
 export const tautanBelajar = (slug?: string) => `#/belajar${slug ? `/${encodeURIComponent(slug)}` : ''}`;
 /** Contoh jadi dari blok kasus materi: `#/lab/contoh/<slug pelajaran>/<indeks blok>`; kasusnya dibaca dari konten, bukan dari URL. */
 export const tautanContoh = (slug: string, indeksBlok: number) => `#/lab/contoh/${encodeURIComponent(slug)}/${indeksBlok}`;
+/** Tanpa paket = daftar Latihan (daftar kuis lama sudah dilebur ke sana); dengan paket = sesi kuis. */
 export const tautanLatihan = (tab: 'hitung' | 'kuis' = 'hitung', paket?: string) =>
-  (tab === 'kuis' ? `#/latihan/kuis${paket ? `/${encodeURIComponent(paket)}` : ''}` : '#/latihan');
+  (tab === 'kuis' && paket ? `#/latihan/kuis/${encodeURIComponent(paket)}` : '#/latihan');
+export const tautanBabLatihan = (bab: number) => `#/latihan/bab/${bab}`;
 /** Kasus yang dibagikan: `#/k/<slug>`; slug = huruf kecil, angka, strip (sama dengan check di tabel kasus_dibagikan). */
 export const SLUG_BAGIKAN = /^[a-z0-9][a-z0-9-]{1,38}[a-z0-9]$/;
 /** Akses "tautan" hanya dijaga slug, jadi wajib acak 16 karakter (sama dengan check slug_tautan_acak di tabel). */
@@ -112,7 +120,7 @@ export function tautanInduk(rute: Rute): string {
     case 'tanya-jawab': return rute.slug ? tautanTanyaJawab() : tautanBelajar();
     case 'riwayat': return TAUTAN_KALKULATOR;
     case 'rujukan': return rute.kode || rute.kitab !== undefined ? tautanRujukan(rute.kitab !== undefined ? 'kitab' : undefined) : tautanBelajar();
-    case 'latihan': return rute.paket ? tautanLatihan('kuis') : tautanBelajar();
+    case 'latihan': return rute.layar === 'utama' ? tautanBelajar() : tautanLatihan();
     default: return TAUTAN_BERANDA;
   }
 }
