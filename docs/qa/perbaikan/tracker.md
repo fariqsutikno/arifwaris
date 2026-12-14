@@ -240,8 +240,9 @@ Format baris selesai: `- [x] Txxx ... — commit abc1234 · cek: #/rute langkah 
   Selesai HSL-188: 061b9ecf · HSL-186 sudah beres sebelumnya lewat T048 (pohon menampilkan bagian awal "1/2" sampai kolom nominal terisi; kode `kolomPohonTerbuka`) · cek: Istri dan dua anak → Ubah harta Rp120.001.500 → pembulatan Rp1.000 → detail Anak laki-laki → Hitungan → Rupiah: "14/24 × Rp120.001.500 ≈ Rp70.000.875, dibulatkan ke bawah ke kelipatan Rp1.000 menjadi Rp70.000.000". Kunci diksi baru: narasi.langkah.orang.rupiah_kira, narasi.langkah.orang.rupiah_bulat.
 - [x] T073 Wizard Keluarga, kartu Istri / Penghitung "Paman kandung ayah" — LAB-004, LAB-005
   Selesai LAB-004, LAB-005: c0b77ddd · cek: #/hitung → kasus baru langkah Keluarga → Istri: Ya tanpa menekan + → Lanjut: pesan "Isi jumlahnya dengan tombol +, atau pilih Tidak."; kartu saudara kakek: tombol −/+ bernama "…Paman kandung ayah". Kunci diksi baru: hitung.kanvas.kurang_isi_jumlah.
-- [~] T074 Wizard Keluarga, urutan dan relevansi kartu / Kartu orang "Sudah meninggal" — LAB-006, LAB-007
-- [ ] T075 Kartu "Kamu" (langkah 3 akhir) / Awal Lab, 6 tombol kartu dan tombol "Buka" — LAB-008, LAB-011
+- [x] T074 Wizard Keluarga, urutan dan relevansi kartu / Kartu orang "Sudah meninggal" — LAB-006, LAB-007
+  Selesai LAB-007: 9e14125d · LAB-006 sudah beres sebelumnya (Ayah hidup: hanya bagian Pasangan, Anak, Orang tua, Hal lain, Kamu; saudara dan kakek-nenek tidak ditanya; urutan kakek-nenek, saudara, kerabat jauh sudah dari dekat ke jauh), kartu janin 'dari suami lain' tidak diselidiki terpisah · cek: #/hitung → kasus baru → Anak: Tidak → Orang tua: Ayah Sudah meninggal, Ibu Masih hidup → kartu kakek-nenek: Kakek Sudah meninggal tanpa memilih Sebelum/Sesudah → Lanjut menolak. Tanpa kunci diksi.
+- [~] T075 Kartu "Kamu" (langkah 3 akhir) / Awal Lab, 6 tombol kartu dan tombol "Buka" — LAB-008, LAB-011
 - [ ] T076 Awal Lab, templat "Istri dan anak" dan "Ibu d / Awal Lab, Kasusmu — LAB-012, LAB-013
 - [ ] T077 Awal Lab, Impor file / URL rekaan #/hitung/xyz, /langkah/99, #/asdf — LAB-014, LAB-015
 - [ ] T078 Seluruh wizard dan "Ubah data" / Pintu Lab ("Belajar atau latihan soal" / "Kas — LAB-016, LAB-017
