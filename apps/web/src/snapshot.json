@@ -32454,6 +32454,41 @@
    "id": "Sesuai {nama}",
    "ar": null,
    "versiTerbit": 873
+  },
+  {
+   "kunci": "hasil.alasan.belum_tersedia_radd",
+   "halaman": "hasil",
+   "id": "Pembagian sisa (radd) belum tersedia untuk madzhab {nama}.",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hasil.alasan.belum_tersedia_dzawil_arham",
+   "halaman": "hasil",
+   "id": "Pembagian untuk dzawil arham belum tersedia untuk madzhab {nama}.",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hasil.alasan.belum_tersedia_umum",
+   "halaman": "hasil",
+   "id": "Sebagian aturan yang dipakai kasus ini belum tersedia untuk madzhab {nama}.",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hasil.alasan.tanya_masih_hidup",
+   "halaman": "hasil",
+   "id": "Apakah {nama} masih hidup saat {pewaris} wafat?",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hasil.alasan.tanya_agama",
+   "halaman": "hasil",
+   "id": "Agama {nama} belum diisi; beda agama menghalangi waris.",
+   "ar": null,
+   "versiTerbit": 873
   }
  ]
 }

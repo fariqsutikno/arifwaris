@@ -1,0 +1,37 @@
+// Kalimat engine untuk PERLU_INPUT dan TIDAK_DIDUKUNG memuat kode bab dan rujukan; awam tidak perlu melihatnya (HSL-011).
+// Dua kasus terbanyak disusun ulang dari data terstruktur lewat diksi; sisanya hanya dibersihkan dari kode teknis.
+
+import type { Pertanyaan, Ruleset } from '@waris/engine';
+import type { Kasus } from '../kasus';
+import { namaSingkat } from '../keadaanOrang';
+import { namaMadzhab } from '../layar/DialogMadzhab';
+import { t } from '../terjemah';
+
+const KODE_RADD = 'R09-7';
+const KODE_DZAWIL_ARHAM = /^(R14-|K14-|R09-9$)/;
+const POLA_GERBANG = /^Kasus ini menyentuh aturan yang belum dikaji untuk madzhab/;
+
+/** Buang rujukan bab/KB dari kalimat bebas engine: "(bab 2.4)", "(13c.1)", "KB [SYF]", "bab 08". */
+export const bersihkanKodeTeknis = (teks: string): string => teks
+  .replace(/\s*\((?:syarat \d+, )?bab \d+[a-z]?(?:\.\d+)?\)/g, '')
+  .replace(/\s*\(\d+[a-d]\.\d+\)/g, '')
+  .replace(/\s+KB(?: bab \d+)?(?: \[[A-Z]{3}\])?/g, '')
+  .replace(/\s+→ mafqud/g, '');
+
+export function teksPertanyaan(kasus: Kasus, pertanyaan: Pertanyaan): string {
+  const { idOrang, isian } = pertanyaan;
+  const orangLain = idOrang && idOrang !== kasus.graf.idPewaris;
+  if (orangLain && isian === 'statusHidup') {
+    return t('hasil.alasan.tanya_masih_hidup', { nama: namaSingkat(kasus, idOrang), pewaris: namaSingkat(kasus, kasus.graf.idPewaris) });
+  }
+  if (orangLain && isian === 'agama') return t('hasil.alasan.tanya_agama', { nama: namaSingkat(kasus, idOrang) });
+  return bersihkanKodeTeknis(pertanyaan.alasan);
+}
+
+export function teksTidakDidukung(hasil: { alasan: string; refs: string[] }, madzhab: Ruleset): string {
+  if (!POLA_GERBANG.test(hasil.alasan)) return bersihkanKodeTeknis(hasil.alasan);
+  const nama = namaMadzhab(madzhab);
+  if (hasil.refs.includes(KODE_RADD)) return t('hasil.alasan.belum_tersedia_radd', { nama });
+  if (hasil.refs.some(kode => KODE_DZAWIL_ARHAM.test(kode))) return t('hasil.alasan.belum_tersedia_dzawil_arham', { nama });
+  return t('hasil.alasan.belum_tersedia_umum', { nama });
+}

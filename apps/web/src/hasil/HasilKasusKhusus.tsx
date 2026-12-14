@@ -5,6 +5,7 @@ import type { HasilGharqa, HasilTaqdir, Pertanyaan } from '@waris/engine';
 import type { Kasus } from '../kasus';
 import type { Aksi } from '../keadaan';
 import { namaSingkat } from '../keadaanOrang';
+import { teksPertanyaan, teksTidakDidukung } from './teksAlasan';
 import { Tombol } from '../ui/komponen';
 import { t } from '../terjemah';
 
@@ -17,7 +18,7 @@ export function PesanKasusKhusus({ kasus, hasil, kirim }: Props) {
     <main className="halaman tumpuk">
       <div className="kartu kartu-peringatan tumpuk" role="alert">
         {hasil.status === 'PERLU_INPUT' ? <PerluInput kasus={kasus} pertanyaan={hasil.pertanyaan} kirim={kirim} />
-          : <><h1 className="judul-langkah">{t('hitung.kasus_ini_belum_bisa_dihitung_di')}</h1><p>{hasil.alasan}</p></>}
+          : <><h1 className="judul-langkah">{t('hitung.kasus_ini_belum_bisa_dihitung_di')}</h1><p>{teksTidakDidukung(hasil, kasus.madzhab ?? 'syafii')}</p></>}
       </div>
       {ubahData}
     </main>
@@ -42,7 +43,7 @@ function PerluInput({ kasus, pertanyaan, kirim }: { kasus: Kasus; pertanyaan: Pe
             ))}
           </ul>
         </>
-      ) : <ul>{pertanyaan.map((p, indeks) => <li key={indeks}>{p.alasan}</li>)}</ul>}
+      ) : <ul>{pertanyaan.map((p, indeks) => <li key={indeks}>{teksPertanyaan(kasus, p)}</li>)}</ul>}
     </>
   );
 }

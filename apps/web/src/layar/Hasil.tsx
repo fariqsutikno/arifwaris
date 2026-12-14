@@ -18,6 +18,7 @@ import { catatPercobaan, ringkasKunciTabel } from '../percobaan';
 import { VERSI_ENGINE } from '../versi';
 import { useBahasa, type Tujuan } from '../preferensi';
 import { PesanKasusKhusus } from '../hasil/HasilKasusKhusus';
+import { teksPertanyaan, teksTidakDidukung } from '../hasil/teksAlasan';
 import { KelompokDitahan, TabelKemungkinan, TabelPerHarta, TabelSkenarioGharqa, UbinDitahan, UbinKemungkinanUrutan, UbinMenunggu } from '../hasil/Ditahan';
 import { DaftarAksi, UbinJenisMasalah, UbinSelanjutnya, UbinTentang } from '../hasil/KartuLain';
 import { KartuLangkah } from '../hasil/KartuLangkah';
@@ -146,8 +147,8 @@ export function Hasil({ kasus, idSesi, tujuan, kirim, saatDikerjakan, soal, urut
         <div className="kartu kartu-peringatan tumpuk" role="alert">
           <h1 className="judul-langkah">{hasil.status === 'PERLU_INPUT' ? t('hitung.bentar_masih_ada_yang_perlu_diisi') : t('hitung.kasus_ini_belum_bisa_dihitung_di')}</h1>
           {hasil.status === 'PERLU_INPUT'
-            ? <ul>{hasil.pertanyaan.map((pertanyaan, indeks) => <li key={indeks}>{pertanyaan.alasan}</li>)}</ul>
-            : <p>{hasil.alasan}</p>}
+            ? <ul>{hasil.pertanyaan.map((pertanyaan, indeks) => <li key={indeks}>{teksPertanyaan(kasus, pertanyaan)}</li>)}</ul>
+            : <p>{teksTidakDidukung(hasil, kasus.madzhab ?? 'syafii')}</p>}
           {hasil.status === 'TIDAK_DIDUKUNG' && kasus.madzhab && !hanyaBaca && (
             <button type="button" className="tautan-aksi" onClick={() => kirim({ jenis: 'UBAH_KASUS', ubah: k => aturMadzhab(k, 'syafii') })}>{t('hitung.hitung_menurut_syafii')}</button>
           )}
