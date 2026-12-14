@@ -167,6 +167,8 @@ export function Aplikasi() {
   // Hash diambil saat render: efek sinkron URL di bawah menimpanya ke kasus lama sebelum efek pemulihan jalan (LAB-102).
   const hashSaatRender = window.location.hash;
   const idKasusDiUrlSebelumnya = useRef(idKasusDiUrl);
+  const kunciKasusSebelumnya = useRef('');
+  const hashTerakhir = useRef('');
   // URL mengikuti posisi kasus; replaceState tidak memicu hashchange dan tidak menambah riwayat browser.
   useEffect(() => {
     // Hash baru saja pindah ke kasus lain: efek pemulihan di bawah yang memutuskan, jangan ditimpa balik ke kasus lama (LAB-102, T276).
@@ -176,8 +178,25 @@ export function Aplikasi() {
     // Soal punya alamat sendiri (bukan id sesi): sesinya tidak masuk riwayat, jadi muat ulang harus membuka soalnya lagi.
     const tautan = sumberSesi.jenis === 'latihan' && kasus && layar !== 'awal'
       ? tautanSoal(sumberSesi.kode) : tautanKasus(idSesi, { layar, langkah: keadaan.langkah, ada: !!kasus });
-    if (window.location.hash !== tautan) history.replaceState(null, '', tautan);
+    // Pindah langkah/layar di kasus yang sama = satu entri riwayat (Back kembali ke langkah sebelumnya, LAB-016); pindah kasus/halaman menimpa.
+    const kunciKasus = `${diKalkulator}|${idSesi}`;
+    const sekasus = kunciKasusSebelumnya.current === kunciKasus;
+    kunciKasusSebelumnya.current = kunciKasus;
+    // Alamat berubah di luar tulisan kita (Back, ketikan): alamat yang jadi sumber, efek di bawah yang menyesuaikan layar.
+    const alamatDariLuar = !!hashTerakhir.current && window.location.hash !== hashTerakhir.current;
+    hashTerakhir.current = window.location.hash;
+    if (alamatDariLuar && sekasus) return;
+    if (window.location.hash !== tautan) { history[sekasus ? 'pushState' : 'replaceState'](null, '', tautan); hashTerakhir.current = tautan; }
   }, [diKalkulator, idKasusDiUrl, idSesi, sumberSesi, layar, keadaan.langkah, !!kasus]);
+  // Back/Forward atau alamat diubah tangan di kasus yang sama (hashchange; pushState tidak memicunya): layar mengikuti alamat.
+  useEffect(() => {
+    if (!diKalkulator || sumberSesi.jenis === 'latihan' || rute.halaman !== 'kalkulator') return;
+    const tautanSekarang = tautanKasus(idSesi, { layar, langkah: keadaan.langkah, ada: !!kasus });
+    if (window.location.hash === tautanSekarang) return;
+    if (!rute.kasus) { if (layar !== 'pintu') kirimAsli({ jenis: 'KE_LAYAR', layar: 'awal' }); return; }
+    if (rute.kasus.id !== idSesi) return;
+    kirimAsli(rute.kasus.layar === 'wizard' ? { jenis: 'KE_LANGKAH', langkah: rute.kasus.langkah ?? 1 } : { jenis: 'KE_LAYAR', layar: rute.kasus.layar });
+  }, [rute]);
   // Alamat soal di tab yang sama (muat ulang, tautan, tombol mundur): buka soalnya; kode tak dikenal → pesan umum + daftar Latihan.
   const kodeSoalDiUrl = rute.halaman === 'kalkulator' ? rute.soal : undefined;
   useEffect(() => {
