@@ -25,7 +25,7 @@ Format baris selesai: `- [x] Txxx ... — commit abc1234 · cek: #/rute langkah 
 - [p] T008 Alamat kasus B menampilkan kasus A (cari akar dulu) — LAB-102 — ditunda: bentrok dengan branch latihan (apps/web/src/Aplikasi.tsx)  
   AKAR TERBUKTI (tes gagal direproduksi, tersimpan di scratchpad `lab102.test.tsx`): di Aplikasi.tsx, efek sinkron URL (`tautanKasus(idSesi…)` → `history.replaceState`, ±baris 166) berjalan dalam commit yang sama dengan efek `idKasusDiUrl` (±baris 183) saat pindah dari #/riwayat ke #/hitung/B. Karena idSesi masih A, hash ditimpa ke #/hitung/A; efek kedua lalu membaca `window.location.hash` lewat `pulihDariUrl` (sudah A) sehingga memuat A. Perbaikan: (1) efek sinkron URL lewati bila `idKasusDiUrl && idKasusDiUrl !== idSesi`; (2) `pulihDariUrl` memakai id dari rute (`idKasusDiUrl`), bukan membaca ulang hash. Tambahkan tes lab102 ke __tests__.  
   Petunjuk: pakai superpowers:systematic-debugging
-- [ ] T009 Panah 'menghalangi' di Langkah demi langkah selalu kosong — HSL-174  
+- [~] T009 Panah 'menghalangi' di Langkah demi langkah selalu kosong — HSL-174  
   Petunjuk: LangkahDemiLangkah.tsx:72 panah: []
 - [ ] T010 Sembunyikan nominal jebol di sinema dan suara — HSL-055
 - [ ] T011 Narasi sinema harta sebagian (keputusan pemilik sudah ada di laporan) — HSL-050  
