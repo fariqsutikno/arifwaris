@@ -1,5 +1,5 @@
-import { describe, expect, it } from 'vitest';
-import { lamaBacaMs, teksUcapan } from '../hasil/narasiSuara';
+import { afterEach, describe, expect, it, vi } from 'vitest';
+import { lamaBacaMs, teksUcapan, ucapkan } from '../hasil/narasiSuara';
 
 describe('narasiSuara', () => {
   it('rupiah dan pecahan diucapkan sebagai kata', () => {
@@ -9,5 +9,40 @@ describe('narasiSuara', () => {
     expect(lamaBacaMs('hai', 1)).toBe(2200);
     expect(lamaBacaMs('a'.repeat(100), 1)).toBe(5500);
     expect(lamaBacaMs('a'.repeat(100), 2)).toBe(2750);
+  });
+
+  describe('ucapkan bila mesin suara gagal (HSL-054)', () => {
+    let ucapan: { onend?: () => void; onerror?: () => void };
+    const pasangTiruan = () => {
+      vi.useFakeTimers();
+      vi.stubGlobal('SpeechSynthesisUtterance', class { onend?: () => void; onerror?: () => void; constructor() { ucapan = this; } });
+      vi.stubGlobal('speechSynthesis', { getVoices: () => [], cancel: vi.fn(), speak: vi.fn() });
+    };
+    afterEach(() => { vi.useRealTimers(); vi.unstubAllGlobals(); });
+
+    it('galat: lanjut setelah lama baca, bukan macet', () => {
+      pasangTiruan();
+      const lanjut = vi.fn();
+      ucapkan('hai', 1, lanjut);
+      ucapan.onerror!();
+      vi.advanceTimersByTime(2199);
+      expect(lanjut).not.toHaveBeenCalled();
+      vi.advanceTimersByTime(2);
+      expect(lanjut).toHaveBeenCalledTimes(1);
+    });
+    it('tanpa onend maupun onerror: batas cadangan melanjutkan sekali', () => {
+      pasangTiruan();
+      const lanjut = vi.fn();
+      ucapkan('hai', 1, lanjut);
+      vi.advanceTimersByTime(60_000);
+      expect(lanjut).toHaveBeenCalledTimes(1);
+    });
+    it('dibatalkan: tak melanjutkan', () => {
+      pasangTiruan();
+      const lanjut = vi.fn();
+      ucapkan('hai', 1, lanjut)();
+      vi.advanceTimersByTime(60_000);
+      expect(lanjut).not.toHaveBeenCalled();
+    });
   });
 });

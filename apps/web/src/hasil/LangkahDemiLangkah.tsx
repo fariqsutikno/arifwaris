@@ -20,6 +20,7 @@ import { bisaMerekam, mulaiRekam, taksiranMb, unduhVideo, type Rekaman } from '.
 import { babakDi, selSampai, urutanLinimasa, visualTerakhir, type PeragaBabak } from './urutanLinimasa';
 import { bacaMentah, simpanMentah } from '../penyimpanan';
 import { angka, t } from '../terjemah';
+import { suaraAktif } from '../tampilan';
 
 interface Props {
   linimasa: Linimasa;
@@ -33,7 +34,6 @@ interface Props {
 
 type Tampilan = 'teks' | 'sinema';
 const KUNCI_TAMPILAN = 'arif-waris:langkah-tampilan';
-const KUNCI_SUARA_SINEMA = 'arif-waris:langkah-suara';
 const KECEPATAN = [1, 1.25, 1.5, 0.75] as const;
 /** Setelah satu langkah selesai dibacakan, jeda sebentar sebelum langkah berikutnya. */
 const JEDA_ANTAR_LANGKAH_MS = 700;
@@ -50,7 +50,7 @@ export function LangkahDemiLangkah({ linimasa: linimasaAsli, babak, ringkasanAkh
   const [tampilan, setTampilan] = useState<Tampilan>(() => (bacaMentah(KUNCI_TAMPILAN) === 'sinema' ? 'sinema' : 'teks'));
   const [bermain, setBermain] = useState(false);
   const [kecepatan, setKecepatan] = useState<(typeof KECEPATAN)[number]>(1);
-  const [suaraNyala, setSuaraNyala] = useState(() => bacaMentah(KUNCI_SUARA_SINEMA) !== 'mati');
+  const [suaraNyala, setSuaraNyala] = useState(() => suaraAktif('hitung')); // HSL-056: ikut pengaturan suara global; tombol di Lainnya hanya menimpa untuk sesi ini
   const [diam, setDiam] = useState(false);
   const [lapisan, setLapisan] = useState<'pohon' | 'tabel' | null>(null);
   const [merekam, setMerekam] = useState(false);
@@ -134,7 +134,7 @@ export function LangkahDemiLangkah({ linimasa: linimasaAsli, babak, ringkasanAkh
     setTampilan(baru); setSemua(false); setBermain(false);
     simpanMentah(KUNCI_TAMPILAN, baru);
   };
-  const gantiSuara = () => { simpanMentah(KUNCI_SUARA_SINEMA, suaraNyala ? 'mati' : 'nyala'); setSuaraNyala(!suaraNyala); };
+  const gantiSuara = () => setSuaraNyala(!suaraNyala);
   const gantiKecepatan = () => setKecepatan(KECEPATAN[(KECEPATAN.indexOf(kecepatan) + 1) % KECEPATAN.length]!);
   const maju = () => { if (terakhir) saatTutup(); else setIndeks(indeks + 1); };
   const mundur = () => setIndeks(Math.max(0, indeks - 1));
