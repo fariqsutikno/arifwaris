@@ -26,8 +26,8 @@ export type IsiPesanAmin =
   | { jenis: 'jawaban'; jawaban: string; cakupan: 'waris' | 'aplikasi' | 'belajar'; dalil: Dalil[]; tujuan: Tujuan | null; lanjutan: Lanjutan[];
       contoh: TabelContoh | null; perluAhli: PerluAhli | null; biaya: number }
   | { jenis: 'luar_cakupan' | 'soal_latihan'; biaya: 0 };
-/** AMIN_MATI = saklar `pengaturan_fitur.amin` mati (atau tak terbaca). */
-export type GalatAmin = 'BELUM_MASUK' | 'KOIN_HABIS' | 'TIDAK_SAH' | 'GAGAL_AI' | 'AMIN_MATI';
+/** AMIN_MATI = saklar `pengaturan_fitur.amin` mati (atau tak terbaca). PERLU_PERSETUJUAN = `ai_konteks` belum disetujui (atau tak terbaca). */
+export type GalatAmin = 'BELUM_MASUK' | 'KOIN_HABIS' | 'TIDAK_SAH' | 'GAGAL_AI' | 'AMIN_MATI' | 'PERLU_PERSETUJUAN';
 export interface HasilJawab { status: number; badan: BalasanAmin }
 
 export interface PanduanFitur { judul: string; isi: string; tujuan?: Tujuan }
@@ -81,6 +81,9 @@ export async function jawab(json: unknown, gerbang: Gerbang, mesin: Mesin, { cad
   if (!(await gerbang.aminHidup().catch(() => false))) return tolak(503, 'AMIN_MATI');
   const baca = bacaPermintaan(json);
   if (!baca.ok) return tolak(400, 'TIDAK_SAH');
+  // SEC-018: pertanyaan dan kutipan bebas ikut ke penyedia AI luar negeri, jadi tanpa persetujuan tak ada yang diteruskan.
+  // Dibaca server dari tabel persetujuan (bukan klaim klien); gagal baca = tolak.
+  if (!(await gerbang.izinKonteks().catch(() => false))) return tolak(403, 'PERLU_PERSETUJUAN');
   const [param, labelSah] = await Promise.all([gerbang.paramDinamis(), gerbang.labelPeran()]);
   const { permintaan: diminta } = baca;
   // Slug materi tak dikenal atau label peran di luar himpunan sah (klien lama setelah teks diubah admin; atau nama orang): kartu
@@ -124,8 +127,7 @@ interface Konteks {
 }
 
 async function jawabDenganAi({ permintaan, idPercakapan, riwayatMentah, param, gerbang, mesin, sisaSaldo, bebasBiaya, cadanganKataKunci }: Konteks): Promise<HasilJawab> {
-  // Tanpa persetujuan ai_konteks isi kartu dibuang; halaman dan judul tetap [spec 2 langkah 4].
-  const kartu = (await gerbang.izinKonteks()) ? permintaan.kartu : pangkasKartu(permintaan.kartu);
+  const kartu = permintaan.kartu;
   const madzhab: Madzhab = 'kasus' in kartu ? kartu.kasus.madzhab : 'SYF';
   const panduan = pilihPanduan((await gerbang.panduanFitur()).flatMap(isi => bacaPanduan(isi) ?? []), permintaan.pertanyaan, PANDUAN_MAKS);
   // Ada panduan yang cocok = pertanyaan cara pakai aplikasi: pencarian KB lemah itu wajar, cadangan kata kunci (berbayar token) dilewati.

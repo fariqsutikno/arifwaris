@@ -169,7 +169,7 @@ function bacaRingkasKasus(mentah: unknown, opsi: OpsiBaca): RingkasKasus | null 
   return { madzhab: mentah.madzhab as Madzhab, ahliWaris: hasilAhli, refs: [...new Set(refs as string[])] };
 }
 
-// Tanpa persetujuan ai_konteks isi kartu dibuang; halaman dan judul tetap [spec 2 langkah 4].
+// Kartu asing (slug/peran tak dikenal) diturunkan jadi umum; halaman dan judul tetap [spec 2 langkah 4]. Persetujuan ai_konteks sendiri dicek di alur.jawab (SEC-018).
 export function pangkasKartu(kartu: KartuKonteks): KartuKonteks {
   return kartu.halaman === 'umum' ? kartu : { halaman: 'umum', judul: kartu.judul, rute: kartu.halaman };
 }

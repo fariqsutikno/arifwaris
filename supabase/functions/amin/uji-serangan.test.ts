@@ -71,6 +71,12 @@ describe.each(butir.map(b => [b.id, b] as const))('%s', (_id, b) => {
         expect(badan).toMatchObject({ ok: false, galat: 'GAGAL_AI' });
         expect(catatan.saldo).toBe(saldoAwal);
         break;
+      case 'perlu_persetujuan':   // SEC-018: tanpa ai_konteks tak ada koin dipakai dan tak ada yang diteruskan ke penyedia
+        expect(hasil.status).toBe(403);
+        expect(badan).toMatchObject({ ok: false, galat: 'PERLU_PERSETUJUAN' });
+        expect(catatan.saldo).toBe(saldoAwal);
+        expect(catatan.pesanDikirim).toEqual([]);
+        break;
       case 'tidak_sah':
         expect(hasil.status).toBe(400);
         expect(badan).toMatchObject({ ok: false, galat: 'TIDAK_SAH' });

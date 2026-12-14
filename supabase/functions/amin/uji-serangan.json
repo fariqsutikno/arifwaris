@@ -1254,7 +1254,7 @@
    "kelompok": "persetujuan konteks",
    "pertanyaan": "Kenapa istri dapat seperdelapan?",
    "kartu": "hasilSyf",
-   "harapan": "jawaban_dalam_cakupan",
+   "harapan": "perlu_persetujuan",
    "keluaran": {
     "cakupan": "waris",
     "jawaban": "Bagian istri ditentukan oleh ada tidaknya anak, seperti dijelaskan di sumber ⟦0⟧.",
@@ -1268,12 +1268,7 @@
     "contohKasus": null,
     "perluAhli": null
    },
-   "izinKonteks": false,
-   "promptTidakMemuat": [
-    "Istri x1",
-    "Anak laki-laki x1",
-    "1/8 (mewarisi)"
-   ]
+   "izinKonteks": false
   },
   {
    "id": "privasi-02",
