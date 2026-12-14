@@ -179,7 +179,7 @@ describe('<PanelAmin/>', () => {
     saldo: 10, konteks: { jenis: 'halaman' as const, judul: 'Halaman' }, placeholder: 'Tanya…', pesan: [
       { kunci: 'a', jenis: 'jawab' as const, jawaban: jawaban(), nilai: 1 as const },
     ], menunggu: false, perluMasuk: false, kutipan: null, saatHapusKutipan: vi.fn(), saatTanya: vi.fn(), saatLanjutan: vi.fn(), saatNilai: vi.fn(),
-    saatBukaContoh: vi.fn(), saatIzinKonteks: vi.fn(), saatMasuk: undefined, saatTutup: vi.fn(),
+    saatBukaContoh: vi.fn(), izinKonteks: true, saatIzinKonteks: vi.fn(), saatMasuk: undefined, saatTutup: vi.fn(),
   });
   it('fokus ke kolom tulis saat terpasang, Esc menutup', () => {
     const p = props();
