@@ -8,7 +8,8 @@ import { jenisDari } from '../../checklist';
 import { kasusDariSusunan, SUSUNAN_CEPAT } from '../../lab';
 import type { Kasus } from '../../kasus';
 import { Ikon } from '../../ui/Ikon';
-import { angka, panah, t } from '../../terjemah';
+import { LABEL_SEHARI } from '../../konten/ahliWaris';
+import { panah, t } from '../../terjemah';
 
 interface Props { saatPilih: (kasus: Kasus) => void; saatDariNol: () => void; adaKasusBerjalan: boolean; saatImpor: () => void }
 
@@ -36,7 +37,7 @@ export function MulaiCepat({ saatPilih, saatDariNol, adaKasusBerjalan, saatImpor
                 {susunan.ahliWaris.map((kunci, i) => <AvatarOrang key={`${kunci}${i}`} nama={jenisDari(kunci)?.label ?? kunci} ukuran={40} />)}
               </span>
               <b className="judul-ubin">{susunan.label()}</b>
-              <span className="keterangan">{t('hitung.lab_jumlah_ahli_waris', { jumlah: angka(String(susunan.ahliWaris.length)) })}</span>
+              <span className="keterangan">{susunan.ahliWaris.map(kunci => LABEL_SEHARI[kunci] ?? jenisDari(kunci)?.label ?? kunci).join(t('hitung.teks'))}</span>
             </button>
           </li>
         ))}

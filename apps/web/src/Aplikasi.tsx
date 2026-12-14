@@ -51,7 +51,7 @@ import { perluSetujuKebijakan } from './akun/persetujuan';
 import { KasusDibagikan } from './layar/KasusDibagikan';
 import { sudahDibagikan } from './bagikanLokal';
 import { kasusLengkap } from './layar/KonfirmasiKasusBaru';
-import { bolehDiHasil } from './layar/wizard/validasi';
+import { bolehDiHasil, LANGKAH_HASIL, langkahTerjauh } from './layar/wizard/validasi';
 import { TAUTAN_KALKULATOR, bacaRute, tautanKasus, tautanLatihan, tautanSoal, useRute } from './rute';
 import { KepalaHalaman } from './ui/KepalaHalaman';
 import { Dok } from './ui/Dok';
@@ -261,9 +261,12 @@ export function Aplikasi() {
     if (entri) bukaRiwayat(entri);
     else bukaDiHitung(kasusLama, { jenis: 'sendiri' });
   };
-  // Susunan cepat hanya mengisi ahli waris: langsung ke Hasil (saham); harta diisi lewat "Ubah harta" di sana.
+  // Susunan cepat hanya mengisi ahli waris: wizard dibuka di langkah pertama yang belum lengkap (harta, Ayah/Ibu), bukan Hasil
+  // "Pasti" yang berharta Rp 0 [LAB-012]. Kasus yang sudah lengkap (salinan kasus dibagikan) tetap langsung ke Hasil.
   const mulaiDari = (kasusBaru: Kasus) => {
     kirim({ jenis: 'MUAT', kasus: kasusBaru });
+    const langkahKosong = langkahTerjauh(kasusBaru);
+    if (langkahKosong < LANGKAH_HASIL) kirim({ jenis: 'KE_LANGKAH', langkah: langkahKosong });
     setSumberSesi({ jenis: 'sendiri' });
     window.location.hash = TAUTAN_KALKULATOR;
   };
