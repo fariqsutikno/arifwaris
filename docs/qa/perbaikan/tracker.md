@@ -175,7 +175,8 @@ Format baris selesai: `- [x] Txxx ... — commit abc1234 · cek: #/rute langkah 
   Selesai HSL-053 sebagian: 226bb6a3 · cek: Langkah demi langkah (Teks atau Sinema) kasus Istri+Anak, tahap 'Siapa yang mewarisi': pohon hanya menyorot, bagian tampil '?' sampai kolom Bagian terisi, Rp baru setelah Nominal terisi. Tanpa kunci diksi. Belum: H2-008 (pohon q-hajb menarik panah bertahap).
   Keputusan: H2-008 (bagian HSL-053): usul sorot bertahap pohon q-hajb (langkah 1 netral, 'menghalangi' menarik panah, terhalang ditandai sesudahnya). Itu mengubah data visual linimasa di packages/explain, bukan hanya tampilan. Boleh saya ubah urutan sorot linimasa untuk tahap hajb?
   Diputuskan 2026-12-15: boleh mengubah urutan sorot linimasa tahap hajb di packages/explain (data visual, bukan aturan); snapshot emas yang berubah dijelaskan di commit.
-- [~] T049 Putar otomatis dengan suara, bila ucapan gaga / Penyaluran dua pengaturan suara — HSL-054, HSL-056
+- [x] T049 Putar otomatis dengan suara, bila ucapan gaga / Penyaluran dua pengaturan suara — HSL-054, HSL-056
+  Selesai HSL-054, HSL-056: ecef2a04 · cek: Putar sinema dengan suara; galat mesin suara kini lanjut sesudah lama baca (batas cadangan 3x). Suara sinema mengikuti pengaturan global (Hitung kasus + 'ikut' = bisu); tombol Lainnya menimpa sesi ini saja. Tanpa kunci diksi.
 - [ ] T050 Sinema, tahap penggabungan munasakhat (M2 tah / Tabel faraidh di Hasil (TabelFaraidh.tsx) — HSL-057, HSL-080
 - [ ] T051 Semua tabel faraidh kecuali tabel Latihan: Ha / Layar penuh: geser dengan keyboard — HSL-081, HSL-086
 - [ ] T052 Layar penuh di layar sentuh / Layar penuh: "Pas ke layar" pada keluarga bes — HSL-087, HSL-089
