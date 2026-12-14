@@ -18,17 +18,20 @@ export { angkaLatin } from '@waris/latihan';
 export const panah = (): string => (bahasaArab() ? '←' : '→');
 export const panahMundur = (): string => (bahasaArab() ? '→' : '←');
 
-/** Nama produk = LabWaris (keputusan pemilik 2026-12-14, W-01). Diksi lama masih memuat "Arif Waris", "ArifLab", "ARIF"; diganti di sini
- *  supaya satu nama muncul di semua layar. Case-sensitive: nama orang ("Arif Husnul Khuluq") tidak ikut terganti. */
-export const NAMA_APLIKASI = 'LabWaris';
+/** Nama produk = LabWaris (keputusan pemilik 2026-12-14, saran-web W-01); diksi lama masih memuat "Arif Waris"/"ArifLab"/"ARIF".
+ *  Mode rahasia pra-peluncuran: env VITE_SAMARKAN_MEREK=1 → nama netral. */
+export const merekDisamarkan = import.meta.env.VITE_SAMARKAN_MEREK === '1';
+export const NAMA_APLIKASI = merekDisamarkan ? 'Kalkulator Waris' : 'LabWaris';
 export const NAMA_LAB = 'Lab Hitung';
-export const samakanMerek = (teks: string): string =>
+
+/** Penyaring semua teks tampil; case-sensitive supaya nama orang ("Arif Husnul Khuluq") tidak ikut terganti. */
+export const samarkanMerek = (teks: string): string =>
   teks.replace(/Arif Waris/g, NAMA_APLIKASI).replace(/ArifLab/g, NAMA_LAB).replace(/\bARIF\b/g, NAMA_APLIKASI);
 
 export function t(kunci: string, sisipan: Record<string, string | number | bigint> = {}): string {
   const diksi = cariDiksi(kunci);
   const arab = bahasaArab() ? diksi?.ar ?? undefined : undefined;
-  const hasil = samakanMerek(sisipkan(arab ?? diksi?.id ?? kunci, sisipan));
+  const hasil = samarkanMerek(sisipkan(arab ?? diksi?.id ?? kunci, sisipan));
   return arab ? angkaArab(hasil) : hasil;
 }
 
@@ -43,6 +46,6 @@ export const sisipkan = (teks: string, sisipan: Record<string, string | number |
 export function teksEdukasi(slug: string): string {
   const isi = teksEdukasiMentah(slug);
   const arab = bahasaArab() ? isi?.ar : undefined;
-  return samakanMerek(arab ? angkaArab(arab) : isi?.id ?? slug);
+  return samarkanMerek(arab ? angkaArab(arab) : isi?.id ?? slug);
 }
 
