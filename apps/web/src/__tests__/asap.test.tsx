@@ -36,7 +36,7 @@ it('autosave: kasus muncul lagi setelah render ulang', () => {
   expect(screen.getByRole('button', { name: /Lanjutkan/ })).toBeTruthy();
   // Belum lengkap pun tetap masuk riwayat, dengan tombol Lanjut.
   expect(screen.getByText(/Data belum lengkap · dibuka/)).toBeTruthy();
-  expect(screen.getByRole('button', { name: 'Lanjut' })).toBeTruthy();
+  expect(screen.getByRole('button', { name: /^Lanjut /  })).toBeTruthy();
 });
 
 it('beranda: dua aksi utama dan identitas tim', () => {

@@ -11,14 +11,16 @@ interface Props {
   saatBuka: () => void;
   varian?: 'primary' | 'secondary' | 'ghost';
   kelas?: string;
+  /** Nama aksesibel bila teks tombol saja ambigu di antara banyak kartu ("Buka" berulang) [LAB-011]. */
+  namaAksesibel?: string;
   children: ReactNode;
 }
 
-export function TombolBukaKasus({ kasusSekarang, saatBuka, varian = 'secondary', kelas, children }: Props) {
+export function TombolBukaKasus({ kasusSekarang, saatBuka, varian = 'secondary', kelas, namaAksesibel, children }: Props) {
   const [sedangKonfirmasi, setSedangKonfirmasi] = useState(false);
   return (
     <>
-      <Tombol varian={varian} kecil className={kelas} onClick={() => (kasusSekarang ? setSedangKonfirmasi(true) : saatBuka())}>{children}</Tombol>
+      <Tombol varian={varian} kecil className={kelas} aria-label={namaAksesibel} onClick={() => (kasusSekarang ? setSedangKonfirmasi(true) : saatBuka())}>{children}</Tombol>
       {sedangKonfirmasi && kasusSekarang && (
         <KonfirmasiKasusBaru kasus={kasusSekarang} judul="Buka kasus ini?" labelLanjut="Buka" saatBatal={() => setSedangKonfirmasi(false)}
           saatLanjut={() => { setSedangKonfirmasi(false); saatBuka(); }} />

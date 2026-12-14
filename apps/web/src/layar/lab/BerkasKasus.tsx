@@ -31,7 +31,8 @@ export function BerkasKasus({ kasus, kasusSekarang, saatBuka, saatBerubah, bagik
       <h3>{kasus.judul}</h3>
       <p className="keterangan">{kasus.keterangan} · {t('hitung.dibuka_waktu', { waktu: waktuRelatif(kasus.waktu, Date.now()) })}</p>
       <div className="lab-berkas-aksi">
-        <TombolBukaKasus kasusSekarang={kasusSekarang && keJson(kasusSekarang) !== keJson(kasus.kasus) ? kasusSekarang : null} saatBuka={() => saatBuka(kasus)}>
+        <TombolBukaKasus kasusSekarang={kasusSekarang && keJson(kasusSekarang) !== keJson(kasus.kasus) ? kasusSekarang : null} saatBuka={() => saatBuka(kasus)}
+          namaAksesibel={`${kasus.lengkap ? t('hitung.buka') : t('hitung.lanjut')} ${kasus.judul}`}>
           {kasus.lengkap ? t('hitung.buka') : t('hitung.lanjut')}
         </TombolBukaKasus>
         <button type="button" className="tautan-aksi" aria-label={`${kasus.tersimpan ? t('hitung.lab_ganti_nama') : t('hitung.lab_simpan')} ${kasus.judul}`} onClick={() => setDialog('nama')}>

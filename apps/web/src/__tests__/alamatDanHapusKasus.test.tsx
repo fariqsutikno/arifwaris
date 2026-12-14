@@ -42,7 +42,7 @@ it('LAB-010: kasus yang dihapus tidak tersisa di simpanan otomatis dan layar kem
 it('LAB-102 [T276]: alamat kasus yang tak ditemukan tidak ditimpa kembali ke kasus lama', async () => {
   window.location.hash = '#/hitung';
   render(<Aplikasi />);
-  await act(async () => { fireEvent.click(screen.getAllByRole('button', { name: /^Lanjut$/ })[0]!); });
+  await act(async () => { fireEvent.click(screen.getAllByRole('button', { name: /^Lanjut / })[0]!); });
   expect(window.location.hash).toMatch(/^#\/hitung\/./);
   await act(async () => { window.location.hash = '#/hitung/tidak-ada'; });
   expect(window.location.hash).toBe('#/hitung/tidak-ada');

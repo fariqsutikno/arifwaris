@@ -133,7 +133,7 @@ export function KanvasKeluarga({ kasus, ubah, tandaiKurang, fokusBagian, fokusOr
       {daftar.map(bagian => bagian.id === aktif.id
         ? <Fragment key={bagian.id}>
           {aktif.jenis === 'kamu' && <PertanyaanLanjutan kasus={kasus} ubah={ubah} />}
-          <KartuBagian label={aktif.jenis === 'kamu' ? t('hitung.kanvas.boleh_kosong') : judulBagian(kasus, aktif)} pertanyaan={pertanyaanBagian(kasus, aktif)} masuk={animasiMasuk}
+          <KartuBagian label={judulBagian(kasus, aktif)} pertanyaan={pertanyaanBagian(kasus, aktif)} masuk={animasiMasuk}
             pengantar={aktif.jenis === 'kamu' ? t('hitung.kanvas.keterangan_kamu') : awalCabang(kasus, aktif) ? t('hitung.kanvas.pengantar_cabang', { almarhum: namaSingkat(kasus, aktif.milik), pewaris: namaSingkat(kasus, kasus.graf.idPewaris) }) : undefined}
             judulRef={judulRef} lengkap={lengkap} tandai={tandaiLokal || (tandaiKurang && !lengkap)} pesanKurang={lengkap ? '' : ya && adalahYaTidak && anggotaBagian(kasus, aktif).length === 0 ? t('hitung.kanvas.kurang_isi_jumlah') : pesanKekurangan(kasus, aktif)}
             labelLanjut={berikutnya ? t('hitung.kanvas.lanjut_ke', { bagian: judulPendek(kasus, berikutnya) }) : t('hitung.kanvas.selesai_ke_periksa')}
