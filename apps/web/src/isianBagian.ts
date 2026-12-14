@@ -193,13 +193,17 @@ function buangOrang(kasus: Kasus, ids: IdOrang[]): Kasus {
 }
 
 /** Penghubung yang tak lagi menghubungkan siapa pun selain almarhum (mis. ayah yang dibuat demi seorang paman) ikut dibuang. */
-function buangPenghubungYatim(kasus: Kasus): Kasus {
+function buangPenghubungYatim(kasus: Kasus, lewatLeluhur = false): Kasus {
   const almarhum = new Set([kasus.graf.idPewaris, ...kasus.urutanWafat]);
   let graf = kasus.graf;
   for (;;) {
     const daftar = Object.values(graf.orang);
-    const yatim = daftar.find(orang => orang.penghubung
-      && daftar.every(anak => (anak.idAyah !== orang.id && anak.idIbu !== orang.id) || almarhum.has(anak.id)));
+    // Dengan `lewatLeluhur`: kakek-nenek dari ayah hanya berguna bila masih ada kerabat lain di bawahnya (LAB-026). Orang tua langsung almarhum
+    // yang baru dihapus tetap ada supaya bisa dipilih lagi.
+    const garis = lewatLeluhur ? leluhurDan(graf.orang, almarhum) : almarhum;
+    const orangTuaLangsung = new Set([...almarhum].flatMap(id => [graf.orang[id]?.idAyah, graf.orang[id]?.idIbu]));
+    const yatim = daftar.find(orang => orang.penghubung && !(lewatLeluhur && orangTuaLangsung.has(orang.id))
+      && daftar.every(anak => (anak.idAyah !== orang.id && anak.idIbu !== orang.id) || garis.has(anak.id)));
     if (!yatim) return rapikanKeadaan({ ...kasus, graf });
     const lepas = (anak: Orang): Orang => {
       const { idAyah, idIbu, ...sisa } = anak;
@@ -213,8 +217,14 @@ function buangPenghubungYatim(kasus: Kasus): Kasus {
   }
 }
 
+const leluhurDan = (orang: Record<IdOrang, Orang>, awal: Set<IdOrang>): Set<IdOrang> => {
+  const hasil = new Set(awal);
+  for (const id of hasil) for (const induk of [orang[id]?.idAyah, orang[id]?.idIbu]) if (induk) hasil.add(induk);
+  return hasil;
+};
+
 /** Hapus satu per satu: yang masih punya keturunan menjadi penghubung, yang tak lagi berkerabat ikut dibersihkan. */
 function hapusBiasa(kasus: Kasus, ids: IdOrang[]): Kasus {
   const rapi = rapikanKeadaan({ ...kasus, graf: ids.reduce((graf, id) => hapusAhliWaris(graf, id), kasus.graf) });
-  return orangTerputus(kasus, rapi).reduce((k, id) => ({ ...k, graf: hapusAhliWaris(k.graf, id) }), rapi);
+  return buangPenghubungYatim(orangTerputus(kasus, rapi).reduce((k, id) => ({ ...k, graf: hapusAhliWaris(k.graf, id) }), rapi), true);
 }
