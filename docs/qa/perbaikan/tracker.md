@@ -130,7 +130,7 @@ Format baris selesai: `- [x] Txxx ... — commit abc1234 · cek: #/rute langkah 
 - [!] T042 Teks Bagikan (tamu), alur awam / Hasil, panel "Sudah ada yang menerima sebagia — HSL-034, HSL-035
   Selesai HSL-034: b6a4376c · cek: Hasil kasus dengan utang (mis. harta Rp 750 jt, utang Rp 50 jt) → Bagikan → pratinjau: 'Harta yang dibagi: Rp 700.000.000 (dari harta Rp 750.000.000, dikurangi biaya jenazah, utang, dan wasiat Rp 50.000.000)' dan baris 'Sisa pembulatan: Rp …' bila ada. 2 kunci diksi baru: hasil.ringkasan_teks.harta_dipotong, hasil.ringkasan_teks.pembulatan. Nama almarhum kosong: sisa HSL-034 (branch jurnal sudah memakai sebutanAlmarhum).
   Keputusan: HSL-035 (panel 'Sudah ada yang menerima sebagian?'): panel hanya mengisi tabel kecil, hero dan daftar tetap memakai harta penuh. Usul: (a) tambah kolom 'Masih diterima' di daftar utama dan ubin hero 'Masih dibagi', daftar tetap menampilkan hak penuh; atau (b) panel diberi satu kalimat penjelas 'Daftar di bawah menunjukkan hak penuh, bukan sisa'. Saya condong ke (b) dulu (murah, jujur); (a) menyentuh model tampilan dan lapis munasakhat.
-- [ ] T043 Hasil **1024**, kartu "Siapa dapat berapa?",  / Langkah demi langkah (Teks/Sinema), #/hitung/ — HSL-036, HSL-042
+- [~] T043 Hasil **1024**, kartu "Siapa dapat berapa?",  / Langkah demi langkah (Teks/Sinema), #/hitung/ — HSL-036, HSL-042
 - [ ] T044 🧠 Lainnya > "Rekam video" / Rekam video, durasi dan ukuran — HSL-043, HSL-044
 - [ ] T045 Adegan terakhir sinema (tahap rupiah / hasil  / Bar bawah saat sinema diputar — HSL-045, HSL-046
 - [ ] T046 🧠 Papan/takarir istilah Arab / Sinema di 390, tabel bertahap (M2 tahap 7 lan — HSL-047, HSL-048
