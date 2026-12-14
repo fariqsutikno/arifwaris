@@ -31,7 +31,7 @@ Format baris selesai: `- [x] Txxx ... — commit abc1234 · cek: #/rute langkah 
 - [x] T011 Narasi sinema harta sebagian (keputusan pemilik sudah ada di laporan) — HSL-050   — commit ded361df · cek: #/hasil kasus dengan 'Sudah ada yang menerima sebagian?' terisi → Langkah demi langkah → tahap 'Sisa bagian setelah penerimaan di muka': tak ada kalimat 'dihitung dari sisanya', ada baris sisa hak per orang
   Petunjuk: teks lewat diksi, bukan hardcode
 - [x] T012 Dialog Kasusmu tak terjangkau di 390 — VIS-001 — commit 781bd0c5 · cek: #/riwayat atau kartu Kasusmu di 390: Hapus/Ganti nama → dialog menutup layar dan tombolnya bisa disentuh (DialogKonfirmasi dan DialogNama lewat portal ke body)
-- [ ] T013 Kanal 'Laporkan' benar-benar sampai — BRD-001
+- [~] T013 Kanal 'Laporkan' benar-benar sampai — BRD-001
 - [ ] T014 Jawaban FAQ privasi sesuai kenyataan — CPY-001
 - [ ] T015 🧠 Kewajiban melebihi harta + janji 'setuju semua ahli waris' — LAB-009, LAB-052, LAB-053  
   Petunjuk: teks/aturan fikih: Opus tetapkan dari KB dulu
