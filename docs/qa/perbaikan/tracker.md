@@ -53,21 +53,26 @@ Format baris selesai: `- [x] Txxx ... — commit abc1234 · cek: #/rute langkah 
   Petunjuk: Sonnet hanya menulis file migrasi; pemilik yang menerapkan ke Supabase
 - [o] T021 👤 Putar CRON_RAHASIA — SEC-001  
   Petunjuk: dikerjakan pemilik sendiri
-- [ ] T271 Hapus satu digit di isian uang membagi angka 100 — regresi T004 (review gelombang 1)
+- [x] T271 Hapus satu digit di isian uang membagi angka 100 — regresi T004 (review gelombang 1)
   Akar: `bacaRupiah` (apps/web/src/layar/wizard/bacaRupiah.ts:11) membaca `.dd` di ujung sebagai sen, padahal tampilan memakai titik ribuan id-ID. Backspace pada "15.000" → "15.00" → 15n (bukan 1.500); "1.000" → "1.00" → 1n. Terbukti: bacaRupiah('15.00')=15, ('1.0')=1. Perbaikan: titik selalu pemisah ribuan saat mengetik/menghapus; sen hanya `,d`/`,dd` (format id-ID). Bila ingin tetap menerima tempelan gaya Inggris "1000.00", bedakan lewat `event.nativeEvent.inputType === 'insertFromPaste'` di IsianUang.tsx, bukan di bacaRupiah. Tambah uji: '15.00' (hapus) → 1500, '1.00' → 100, 'Rp 1.500.000,00' tetap 1.500.000.
+  Selesai: 45aa2b63 · cek: #/hitung langkah harta: ketik 15000, hapus satu digit → 1.500
 - [ ] T272 🧠 Narasi tirkah (Langkah demi langkah, cerita, ringkas, Arab, KartuLain) belum memakai potongTirkah — LAB-052, LAB-009 (review gelombang 1)
   Akar: jejak TIRKAH (packages/engine/src/types.ts:169) hanya membawa `tajhiz`/`hutang` mentah. explain/skrip.ts:69 `kurangi` memakai nilai mentah → kasus harta 100, jenazah 60, hutang 50 menarasikan "Rp40.000.000 − Rp50.000.000 = −Rp10.000.000". Makna `wasiatButuhIjazah` kini = ijazahKelebihan (dibatasi sisa), jadi bila hutang ≥ harta dan wasiat > 0 nilainya 0 dan cerita.ts:57 jatuh ke `harta.wasiat_dijalankan` ("Wasiat … sebesar Rp0 dijalankan karena tidak melebihi sepertiga harta (Rp0)"); ringkas.ts:38 serupa (`wasiat.cukup`). Perbaikan: tambah `tajhizTerbayar, hutangTerbayar, tajhizTakTertutup, hutangTakTertutup, wasiatTakTerpenuhi` ke jejak TIRKAH dari `potongTirkah` (tirkah.ts:36); skrip/cerita/ringkas/arab memakai nilai terbayar dan, bila sisaSetelahHutang = 0 dengan wasiat > 0, menarasikan "harta habis, tidak ada wasiat" (kunci narasi baru lewat `pnpm diksi:tambah`, isi mengikuti Keputusan T015); KartuLain.tsx:112 dan RingkasanSamping.tsx:14 ikut. Uji emas explain untuk LAB-052, LAB-009, LAB-053 (belum ada kasus emas wasiat > sisa).
-- [ ] T273 🧠 Antrean akun terkirim saat Keluar walau persetujuan belum ada — SEC-013 (review gelombang 1)
+- [x] T273 🧠 Antrean akun terkirim saat Keluar walau persetujuan belum ada — SEC-013 (review gelombang 1)
   Akar: gerbang T019b hanya di `mulaiSinkron`. `kirimSebelumKeluar` (akun/sinkron.ts:56, dipanggil TombolAkun.tsx:38) memanggil `kirimAntrean` tanpa cek. Akun lama yang kini wajib menyetujui `usia_18` masih punya `akunLokal`, jadi `antre()` (antrean.ts:52) terus mengantrekan dan isinya terkirim saat Keluar sebelum Setuju. Perbaikan: `kirimSebelumKeluar` cek `sudahDisetujui(repo.pengguna)` dulu (kembalikan jumlah antrean bila belum), atau `antre()` tak menulis sebelum persetujuan tercatat di sesi ini. Tambah uji di sinkron-akun.test.ts.
-- [ ] T274 Spanduk "penyimpanan penuh" muncul lagi tiap ketikan setelah ditutup — LAB-094 (review gelombang 1)
+  Selesai: db844313 · cek: akun lama belum setuju usia_18 → Keluar tidak mengirim apa pun
+- [x] T274 Spanduk "penyimpanan penuh" muncul lagi tiap ketikan setelah ditutup — LAB-094 (review gelombang 1)
   Akar: `simpanMentah`/`simpanLokal`/`simpanTersimpan` memancarkan PERISTIWA_PENYIMPANAN_PENUH tiap tulisan gagal; PeringatanPenyimpanan.tsx:11 menyalakan lagi `ada` setiap kali. Di mode privat/penyimpanan mati spanduk tak bisa ditutup. Perbaikan: simpan status "sudah ditutup" (state modul) dan hanya tampil lagi setelah ada tulisan yang sempat berhasil, atau sekali per muat halaman.
-- [ ] T275 Hapus kasus: Urungkan tidak mengembalikan kasus berjalan; kasus lain berisi sama ikut direset — LAB-010 (review gelombang 1)
+  Selesai: 765ce936 · cek: mode privat: ketik → spanduk muncul, tutup → tidak muncul lagi
+- [x] T275 Hapus kasus: Urungkan tidak mengembalikan kasus berjalan; kasus lain berisi sama ikut direset — LAB-010 (review gelombang 1)
   Akar: `umumkanKasusDihapus` (kasusmu.ts:90) mengosongkan `arif-waris:kasus` dan Aplikasi.tsx:198 mereset sesi, tetapi `pulihkanKasus` tidak memulihkan keduanya, jadi setelah Urungkan hero Lanjutkan hilang (kasus tetap ada di Kasusmu). Penyaring Aplikasi juga mereset bila JSON sama walau id beda (dua kasus identik). Perbaikan: cadangan menyimpan apakah kasus itu yang berjalan dan `pulihkanKasus` menulis ulang `arif-waris:kasus`; di Aplikasi cocokkan id dulu, JSON hanya bila `idSesi` belum tercatat di riwayat. Aplikasi.tsx: cek bentrok saran-web-jurnal dulu.
-- [ ] T276 Sisa LAB-102: efek sinkron URL masih menimpa hash ke kasus lama sebelum pemulihan — LAB-102 (review gelombang 1)
+  Selesai: 3e480dc5 · cek: #/hitung hasil → Hapus kasus → Urungkan → hero Lanjutkan kembali
+- [x] T276 Sisa LAB-102: efek sinkron URL masih menimpa hash ke kasus lama sebelum pemulihan — LAB-102 (review gelombang 1)
   Akar: T008 hanya mengerjakan poin (2) akar (hashSaatRender). Poin (1) belum: efek sinkron URL (Aplikasi.tsx:170) tetap `replaceState` ke `#/hitung/A` saat hash sudah B. Bila B tak ditemukan, alamat menunjuk A sementara toast "kasus tidak ditemukan"; entri riwayat peramban B tertimpa A. Perbaikan satu baris: `if (!diKalkulator || (idKasusDiUrl && idKasusDiUrl !== idSesi)) return;` dan tambah `idKasusDiUrl` ke dependensi. Aplikasi.tsx: cek bentrok saran-web-jurnal dulu.
 
 ## Gelombang 1b: siap sesi penelitian dan lintas peramban
 
+  Selesai: 3e480dc5 · cek: di kasus A ubah hash ke #/hitung/xyz → alamat tetap, toast tidak ditemukan
 - [x] T022a 🧠 Modul sesi penelitian (tanpa pemasangan) — RIS-001 — commit 331c1fe6 · `apps/web/src/sesiPenelitian.ts` + tes (kode sah, bersihkan penyimpanan+IndexedDB, log tanpa isi input, CSV/nama berkas, unduh).
 - [p] T022b 🧠 Pasang sesi penelitian: rute `#/sesi?p=P3`, layar konfirmasi Mulai/Batal, penanda pojok + menu (Unduh CSV/JSON, Akhiri sesi), `pasangPencatat()` — ditunda: bentrok dengan branch saran-web-jurnal (rute.ts, main.tsx, Aplikasi.tsx). Rencana: setelah branch itu di-merge, tambah rute tersembunyi di rute.ts, komponen `PenandaSesi` dipasang di Aplikasi.tsx (dan panggil `pasangPencatat` di efeknya), teks UI lewat `pnpm diksi:tambah`; ikuti spec-sesi-penelitian.md. Logika sudah siap di sesiPenelitian.ts.
 - [x] T023a Lookbehind di terjemah.ts diganti tangkap-dan-pasang-kembali — KIN-001 — commit 6c8656f1 · cek: tes web hijau; `grep -E '\(\?<[=!]'` di src web tinggal tes diksi.
@@ -78,11 +83,12 @@ Format baris selesai: `- [x] Txxx ... — commit abc1234 · cek: #/rute langkah 
 - [p] T027 Kerangka muat + `<noscript>` + pesan peramban tak didukung — PWA-003 — ditunda: bentrok dengan branch saran-web-jurnal (index.html, main.tsx; sw.js bila perlu). Rencana: kerangka statis + `<noscript>` di `#akar` index.html; skrip deteksi fitur kecil (tanpa sintaks baru) yang menampilkan pesan bila peramban tak mendukung; hilangkan penahan `await bacaCache()` sebelum render (render dulu, pasang snapshot sesudahnya) atau pasang BatasGalat sebelum boot.
 - [o] T028 👤 Skrip T1-T3 artikel disesuaikan UI — RIS-002, RIS-003, RIS-004, RIS-005  
   Petunjuk: dokumen artikel, bukan kode; pemilik/Opus
-- [ ] T277 🧠 Log sesi penelitian memuat nama dan nominal yang diketik peserta — RIS-001 (review gelombang 1b)
+- [x] T277 🧠 Log sesi penelitian memuat nama dan nominal yang diketik peserta — RIS-001 (review gelombang 1b)
   Akar: `teksKlik` (sesiPenelitian.ts:43) mencatat textContent/aria-label tombol. Banyak tombol memuat isian peserta: nama ahli waris ("Hapus Fatimah?", kartu orang, chip pohon) dan nominal ("Rp 40.000.000" di baris Hasil). spec-sesi-penelitian.md:20 melarang nama/nominal yang diketik masuk log. Perbaikan: utamakan atribut statis `data-log` bila ada; selain itu samarkan rupiah dan deret angka (`/Rp\s?[\d.]+/`, `/\d{4,}/` → "…") dan ganti nama orang dari kasus berjalan (`muatLokal()?.graf.orang[*].nama`) dengan peran/"[nama]". Tambah uji di sesiPenelitian.test.ts: tombol "Hapus Fatimah" dengan kasus berisi Fatimah → teks tanpa "Fatimah"; "Rp 40.000.000" → tanpa angka.
 
 ## Gelombang 2: Laboratorium dan awam (🟠)
 
+  Selesai: a01c434a · cek: #/sesi?p=P1, hapus "Fatimah" → log tanpa nama/nominal
 - [ ] T029 Hasil setelah "Ubah jumlah" / Hasil, "Ubah jumlah" dan "Reset skenario" — HSL-001, HSL-002
 - [ ] T030 🧠 Hasil, modal orang "Ubah jumlah" / Hasil, kartu "Bandingkan madzhab" — HSL-003, HSL-004
 - [ ] T031 Tabel faraidh, akdariyyah (B12) dan jadd wal  / Qarib masy'um (B17) — HSL-005, HSL-006
