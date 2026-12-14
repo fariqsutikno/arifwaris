@@ -17,7 +17,9 @@ test('perluSetujuKebijakan: belum pernah, versi lama, atau ditarik → perlu; ve
   expect(perluSetujuKebijakan([])).toBe(true);
   expect(perluSetujuKebijakan([{ jenis: 'kebijakan_privasi', versi: VERSI_KEBIJAKAN_PRIVASI - 1, setuju: true }])).toBe(true);
   expect(perluSetujuKebijakan([{ jenis: 'kebijakan_privasi', versi: VERSI_KEBIJAKAN_PRIVASI, setuju: false }])).toBe(true);
-  expect(perluSetujuKebijakan([{ jenis: 'kebijakan_privasi', versi: VERSI_KEBIJAKAN_PRIVASI, setuju: true }])).toBe(false);
+  const kebijakan = { jenis: 'kebijakan_privasi', versi: VERSI_KEBIJAKAN_PRIVASI, setuju: true } as const;
+  expect(perluSetujuKebijakan([kebijakan])).toBe(true); // usia_18 belum ada (SEC-012)
+  expect(perluSetujuKebijakan([kebijakan, { ...kebijakan, jenis: 'usia_18' }])).toBe(false);
 });
 
 test('dialog persetujuan: Setuju merekam versi kebijakan; tolak = keluar', async () => {
@@ -29,8 +31,16 @@ test('dialog persetujuan: Setuju merekam versi kebijakan; tolak = keluar', async
   fireEvent.click(screen.getByRole('button', { name: /tidak setuju, keluar/i }));
   expect(saatKeluar).toHaveBeenCalled();
   fireEvent.click(screen.getByRole('button', { name: /^setuju$/i }));
+  expect(await screen.findByRole('alert')).toBeTruthy();
+  expect(saatSetuju).not.toHaveBeenCalled();
+  expect(await repo.pengguna.bacaPersetujuan()).toEqual([]);
+  fireEvent.click(screen.getByRole('checkbox', { name: /18 tahun/i }));
+  fireEvent.click(screen.getByRole('button', { name: /^setuju$/i }));
   await waitFor(() => expect(saatSetuju).toHaveBeenCalled());
-  expect(await repo.pengguna.bacaPersetujuan()).toEqual([{ jenis: 'kebijakan_privasi', versi: VERSI_KEBIJAKAN_PRIVASI, setuju: true }]);
+  expect(await repo.pengguna.bacaPersetujuan()).toEqual([
+    { jenis: 'kebijakan_privasi', versi: VERSI_KEBIJAKAN_PRIVASI, setuju: true },
+    { jenis: 'usia_18', versi: VERSI_KEBIJAKAN_PRIVASI, setuju: true },
+  ]);
 });
 
 test('halaman kebijakan memuat semua butir dan dan kontak', () => {

@@ -9,8 +9,12 @@ export const VERSI_KEBIJAKAN_PRIVASI = 7;
 // Berlaku untuk kebijakan privasi dan syarat layanan (satu persetujuan); ganti bersama versi.
 export const TANGGAL_BERLAKU_KEBIJAKAN = '1 Desember 2026';
 
+const sudahSetuju = (daftar: readonly PersetujuanSaya[], jenis: PersetujuanSaya['jenis']): boolean =>
+  daftar.some(butir => butir.jenis === jenis && butir.setuju && butir.versi >= VERSI_KEBIJAKAN_PRIVASI);
+
+// Akun lama tanpa catatan usia_18 ikut ditanya sekali (SEC-012).
 export const perluSetujuKebijakan = (daftar: readonly PersetujuanSaya[]): boolean =>
-  !daftar.some(butir => butir.jenis === 'kebijakan_privasi' && butir.setuju && butir.versi >= VERSI_KEBIJAKAN_PRIVASI);
+  !sudahSetuju(daftar, 'kebijakan_privasi') || !sudahSetuju(daftar, 'usia_18');
 
 // Identitas pengelola di teks kebijakan dan syarat; satu tempat untuk diganti (env saat build, mis. setelah berbadan hukum).
 export const SISIPAN_KEBIJAKAN = {

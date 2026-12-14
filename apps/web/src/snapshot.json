@@ -32286,6 +32286,20 @@
    "id": "Bagian wasiat di atas {sisa} tidak bisa dipenuhi dari tirkah.",
    "ar": null,
    "versiTerbit": 873
+  },
+  {
+   "kunci": "privasi.usia_18",
+   "halaman": "privasi",
+   "id": "Saya berusia 18 tahun ke atas, atau mendapat izin orang tua/wali.",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "privasi.usia_18_wajib",
+   "halaman": "privasi",
+   "id": "Centang dulu pernyataan usia di atas untuk melanjutkan.",
+   "ar": null,
+   "versiTerbit": 873
   }
  ]
 }
