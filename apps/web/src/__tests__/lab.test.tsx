@@ -111,6 +111,9 @@ test('Hapus kasus sementara dan tersimpan: ditanya dulu, lalu hilang dari semua 
   fireEvent.click(screen.getByRole('button', { name: /^Hapus Istri/ }));
   fireEvent.click(within(screen.getByRole('alertdialog')).getByRole('button', { name: 'Hapus' }));
   expect(screen.queryByRole('heading', { level: 3 })).toBeNull();
+  // Sama dengan hapus di Hasil: bisa diurungkan, dan janjinya sama (LAB-103).
+  fireEvent.click(screen.getByRole('button', { name: 'Urungkan' }));
+  expect(screen.getAllByRole('heading', { level: 3 })).toHaveLength(1);
 });
 
 test('ringkas menampilkan 6 terbaru dan tautan ke semua bila lebih banyak', () => {

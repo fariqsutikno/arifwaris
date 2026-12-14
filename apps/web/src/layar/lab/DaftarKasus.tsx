@@ -6,10 +6,11 @@ import { useState } from 'react';
 import type { RepositoriBagikan } from '@waris/data';
 import { BATAS_TAMPIL_CARI, cariEntri } from '../../lab';
 import type { Kasus } from '../../kasus';
-import { bacaKasusKu, hapusSemuaSementara } from '../../kasusmu';
+import { bacaKasusKu, hapusSemuaSementara, pulihkanKasus, type CadanganKasus } from '../../kasusmu';
 import type { EntriRiwayat } from '../../riwayat';
 import { tautanRiwayat } from '../../rute';
 import { DialogKonfirmasi } from '../../ui/Dialog';
+import { Toast, type IsiToast } from '../../ui/Toast';
 import { BerkasKasus } from './BerkasKasus';
 import { angka, t } from '../../terjemah';
 
@@ -23,8 +24,10 @@ export function DaftarKasus({ kasusSekarang, saatBuka, ringkas = false, bagikan 
   const [saring, setSaring] = useState<Saring>('semua');
   const [kata, setKata] = useState('');
   const [hapusSemua, setHapusSemua] = useState(false);
+  const [toast, setToast] = useState<IsiToast | null>(null);
   const segarkan = () => setDaftar(bacaKasusKu());
-  if (daftar.length === 0 && ringkas) return null;
+  const sesudahDihapus = (cadangan: CadanganKasus) => setToast({ teks: t('hasil.hapus_kasus.toast'), aksi: { label: t('hasil.simpan.urungkan'), saat: () => { setToast(null); pulihkanKasus(cadangan); segarkan(); } } });
+  if (daftar.length === 0 && ringkas && !toast) return null;
 
   const jumlahSementara = daftar.filter(kasus => !kasus.tersimpan).length;
   const adaDuaJenis = jumlahSementara > 0 && jumlahSementara < daftar.length;
@@ -32,7 +35,7 @@ export function DaftarKasus({ kasusSekarang, saatBuka, ringkas = false, bagikan 
   const tampil = ringkas ? daftar.slice(0, JUMLAH_RINGKAS) : cariEntri(terpilih, kata);
   const berkas = tampil.map((kasus, urutan) => (
     <li key={kasus.id} className={kasus.tersimpan ? 'lab-berkas tersimpan' : 'lab-berkas'} style={{ ['--urut' as string]: urutan }}>
-      <BerkasKasus kasus={kasus} kasusSekarang={kasusSekarang} saatBuka={saatBuka} saatBerubah={segarkan} bagikan={bagikan} />
+      <BerkasKasus kasus={kasus} kasusSekarang={kasusSekarang} saatBuka={saatBuka} saatBerubah={segarkan} saatDihapus={sesudahDihapus} bagikan={bagikan} />
     </li>
   ));
 
@@ -72,6 +75,7 @@ export function DaftarKasus({ kasusSekarang, saatBuka, ringkas = false, bagikan 
           <p>{t('hitung.lab_hapus_semua_sementara_isi', { jumlah: angka(String(jumlahSementara)) })}</p>
         </DialogKonfirmasi>
       )}
+      <Toast isi={toast} saatHilang={() => setToast(null)} />
     </section>
   );
 }

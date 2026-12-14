@@ -33021,6 +33021,13 @@
    "id": "Muat ulang",
    "ar": null,
    "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.cerita.harta_dibagi_dipotong",
+   "halaman": "hitung",
+   "id": "Harta yang dibagi: harta {pewaris} {kotor} dikurangi biaya jenazah, utang, dan wasiat {potongan}, jadi {bersih}.",
+   "ar": null,
+   "versiTerbit": 873
   }
  ]
 }

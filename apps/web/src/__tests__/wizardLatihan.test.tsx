@@ -24,6 +24,13 @@ function Papan({ kasus, langkah }: { kasus: Kasus; langkah: number }) {
 const status = () => document.querySelector('.bar-bawah [role=status]')!.textContent;
 
 describe('Wizard latihan (rencana 3)', () => {
+  it('Periksa latihan menyebut harta yang benar-benar dibagi bila ada utang (LAB-106)', () => {
+    const { kasus: tanpaKeluarga, anak } = soal();
+    const kasus = tambah(tambah(tanpaKeluarga, anak, 'ISTRI'), 'PEWARIS', 'ANAK_PR');
+    render(<Papan kasus={{ ...kasus, tirkah: { ...kasus.tirkah, kotor: 750_000_000n, hutang: 50_000_000n } }} langkah={4} />);
+    expect(screen.getByText(/dikurangi biaya jenazah, utang, dan wasiat .*50\.000\.000, jadi .*700\.000\.000/)).toBeTruthy();
+  });
+
   it('langkah 3 merender kartu "Mayit pertama", bukan kanvas', () => {
     render(<Papan kasus={soal().kasus} langkah={3} />);
     expect(screen.getByRole('heading', { name: /Mayit pertama/ })).toBeTruthy();
