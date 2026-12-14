@@ -14,7 +14,6 @@ import { jawabLanjutan, pilihKeadaan, type PilihanKeadaan } from '../keadaanBari
 import { bagianLengkap, daftarBagian, type Bagian } from '../kelompok';
 import { KanvasKeluarga } from '../layar/keluarga/KanvasKeluarga';
 import { BarisOrang } from '../layar/keluarga/BarisOrang';
-import { PintuLab } from '../layar/PintuLab';
 import { Wizard } from '../layar/Wizard';
 import { aturTahunWafat, turunkanDariWaktu } from '../silsilah';
 import { keadaanAwal, pengurangKeadaan, type Aksi, type KeadaanAplikasi } from '../keadaan';
@@ -124,10 +123,7 @@ describe('aksesibilitas kanvas (spec kanvas 11.8)', () => {
     return <KanvasKeluarga kasus={kasus} ubah={f => setKasus(k => rapikanKeadaan(f(k)))} tandaiKurang={false} saatSelesai={() => undefined} />;
   };
 
-  it('radiogroup berlabel: Pintu, Ya/Tidak, keadaan', () => {
-    const { unmount } = render(<PintuLab saatPilih={() => undefined} />);
-    expect(screen.getByRole('radiogroup', { name: t('hitung.kanvas.pintu_judul') })).toBeTruthy();
-    unmount();
+  it('radiogroup berlabel: Ya/Tidak, keadaan', () => {
     render(<Papan awal={kasusBaru('L')} />);
     expect(screen.getByRole('radiogroup', { name: 'Waktu almarhum meninggal, apakah beliau punya istri?' })).toBeTruthy();
     fireEvent.click(screen.getByRole('radio', { name: 'Ya' }));

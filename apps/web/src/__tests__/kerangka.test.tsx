@@ -11,7 +11,7 @@ const denganIstri = () => { const k = kasusBaru('L', 'latihan'); return { ...k, 
 const mulai = () => {
   render(<Aplikasi />);
   fireEvent.click(screen.getByRole('button', { name: /Mulai dari nol/ }));
-  fireEvent.click(screen.getByRole('radio', { name: /Belajar atau latihan soal/ }));
+  fireEvent.click(screen.getByRole('button', { name: /Belajar atau latihan soal/ }));
 };
 
 it('skenario baru langsung membuka langkah pewaris tanpa pilihan bawaan', () => {
@@ -90,7 +90,7 @@ describe('temuan review akhir', () => {
     expect(tombol.textContent).toMatch(/tetap ada di Kasusmu/);
     fireEvent.click(tombol);
     expect(screen.getByRole('heading', { name: 'Mau menghitung apa?' })).toBeTruthy();
-    fireEvent.click(screen.getByRole('radio', { name: /Belajar atau latihan soal/ }));
+    fireEvent.click(screen.getByRole('button', { name: /Belajar atau latihan soal/ }));
     expect(screen.getByRole('heading', { name: /laki-laki atau perempuan/i })).toBeTruthy();
   });
 

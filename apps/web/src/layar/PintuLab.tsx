@@ -24,10 +24,10 @@ export function PintuLab({ saatPilih }: { saatPilih: (jenisKasus: JenisKasus) =>
         </div>
       </header>
       <div className="tata-beranda">
-        <ul className="daftar-polos lab-ubin-pintu" role="radiogroup" aria-labelledby="pertanyaan-utama">
+        <ul className="daftar-polos lab-ubin-pintu" aria-labelledby="pertanyaan-utama">
           {daftarPilihan().map(({ jenis, ikon, judul, ket }) => (
-            <li key={jenis} role="none">
-              <button type="button" role="radio" aria-checked={false} className="ubin ubin-lab" onClick={() => saatPilih(jenis)}>
+            <li key={jenis}>
+              <button type="button" className="ubin ubin-lab" onClick={() => saatPilih(jenis)}>
                 <span className="panah-bulat" aria-hidden="true">{panah()}</span>
                 <Ikon nama={ikon} ukuran={40} />
                 <b className="judul-ubin">{judul}</b>
