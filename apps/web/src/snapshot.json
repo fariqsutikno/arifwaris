@@ -32237,6 +32237,13 @@
    "id": "{nama}: bagiannya {bagian}, sudah menerima {diterima}, jadi masih menerima {sisa}.",
    "ar": null,
    "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.batas_anak",
+   "halaman": "hitung",
+   "id": "Paling banyak {jumlah} untuk peran ini.",
+   "ar": null,
+   "versiTerbit": 873
   }
  ]
 }

@@ -114,11 +114,11 @@ describe('BarisOrang dan PenghitungOrang (spec kanvas 5.3, 5.4)', () => {
     expect(terakhir.graf.orang[budi]).toBeDefined();
   });
 
-  it('Belum tahu menampilkan catatan muncul lagi di Periksa', () => {
+  it('Belum tahu menampilkan catatan hasil baru bisa dihitung setelah dijawab di Periksa', () => {
     render(<Uji awal={kasusBaru('L')} bagian={ANAK} kunci="ANAK_LK" />);
     fireEvent.click(screen.getByRole('button', { name: 'Tambah Anak laki-laki' }));
     fireEvent.click(screen.getByRole('radio', { name: 'Belum tahu' }));
-    expect(screen.getByText(/muncul lagi di Periksa/)).toBeTruthy();
+    expect(screen.getByText(/dijawab di Periksa/)).toBeTruthy();
   });
 
   it('aksi pada baris = ikon + teks terlihat; tidak ada menu ⋯', () => {

@@ -164,10 +164,11 @@ export function Aplikasi() {
   const rute = useRute();
   const diKalkulator = rute.halaman === 'kalkulator';
   const idKasusDiUrl = rute.halaman === 'kalkulator' ? rute.kasus?.id : undefined;
+  // Hash diambil saat render: efek sinkron URL di bawah menimpanya ke kasus lama sebelum efek pemulihan jalan (LAB-102).
+  const hashSaatRender = window.location.hash;
   // URL mengikuti posisi kasus; replaceState tidak memicu hashchange dan tidak menambah riwayat browser.
   useEffect(() => {
-    // Alamat kasus lain sedang dibuka (efek pemulihan di bawah): jangan timpa dengan kasus lama (LAB-102).
-    if (!diKalkulator || (idKasusDiUrl && idKasusDiUrl !== idSesi)) return;
+    if (!diKalkulator) return;
     // Soal punya alamat sendiri (bukan id sesi): sesinya tidak masuk riwayat, jadi muat ulang harus membuka soalnya lagi.
     const tautan = sumberSesi.jenis === 'latihan' && kasus && layar !== 'awal'
       ? tautanSoal(sumberSesi.kode) : tautanKasus(idSesi, { layar, langkah: keadaan.langkah, ada: !!kasus });
@@ -185,7 +186,7 @@ export function Aplikasi() {
   // Tautan/hash ke kasus lain di tab yang sama: URL jadi sumber, sama seperti muat ulang.
   useEffect(() => {
     if (!idKasusDiUrl || idKasusDiUrl === idSesi) return;
-    const dariUrl = pulihDariUrl(window.location.hash, bacaTujuan());
+    const dariUrl = pulihDariUrl(hashSaatRender, bacaTujuan());
     if (!dariUrl) { setToast({ teks: t('hitung.kasus_tidak_ditemukan') }); return; }
     if (keadaan.kasus && adalahKasusPengguna(sumberSesi)) catatBilaBelumAda(idSesi, keadaan.kasus, Date.now());
     setSoalAktif(null);

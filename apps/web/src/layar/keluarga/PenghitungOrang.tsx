@@ -4,7 +4,7 @@
 
 import { useState } from 'react';
 import type { KunciAhliWaris } from '@waris/engine';
-import { daftarInduk, INDUK_BARU_WAFAT, jenisDari } from '../../checklist';
+import { MAKS_ANAK, batasJumlah, daftarInduk, INDUK_BARU_WAFAT, jenisDari } from '../../checklist';
 import type { Kasus } from '../../kasus';
 import { LABEL_SEHARI, sebutAlmarhum } from '../../konten/ahliWaris';
 import { kurangiBarisKosong, tambahBaris } from '../../isianBagian';
@@ -27,6 +27,8 @@ export function PenghitungOrang({ kasus, bagian, kunci, label, ubah }: Props) {
     ? idIndukPilihan : calonInduk[0] ?? INDUK_BARU_WAFAT;
 
   const tambah = () => {
+    const batas = batasJumlah(kunci);
+    if (batas === MAKS_ANAK && jumlah >= batas) return setPesan(t('hitung.batas_anak', { jumlah: String(batas) }));
     try {
       const baru = tambahBaris(kasus, bagian, kunci, jenis?.kunciInduk ? { idInduk: indukTerpilih } : {});
       setPesan(null);

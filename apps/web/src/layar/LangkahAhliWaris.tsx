@@ -4,7 +4,7 @@
 
 import { useState } from 'react';
 import type { GrafKeluarga, IdOrang, KunciAhliWaris } from '@waris/engine';
-import { daftarInduk, hitungIsian, INDUK_BARU_WAFAT, jenisDari, kurangiAhliWaris, labelOrangChecklist, tambahAhliWaris, ubahNama } from '../checklist';
+import { MAKS_ANAK, batasJumlah, daftarInduk, hitungIsian, INDUK_BARU_WAFAT, jenisDari, kurangiAhliWaris, labelOrangChecklist, tambahAhliWaris, ubahNama } from '../checklist';
 import { INFO_TIDAK_ADA, KELUARGA_INTI, KERABAT_LAIN, KETERANGAN_HUBUNGAN, LABEL_SEHARI, sebutAlmarhum } from '../konten/ahliWaris';
 import { Arab, TombolIkon } from '../ui/Tooltip';
 import { useBahasa } from '../preferensi';
@@ -95,7 +95,8 @@ export function BarisJumlah({ kunci, graf, idMayit, daftarOrang, saatTambah, saa
   const [konfirmasiKurang, setKonfirmasiKurang] = useState(false);
   const indukTerpilih = idInduk === INDUK_BARU_WAFAT || (idInduk && calonInduk.includes(idInduk)) ? idInduk : calonInduk[0] ?? INDUK_BARU_WAFAT;
   const jumlah = daftarOrang.length;
-  const penuh = jenis?.maksimal !== undefined && jumlah >= jenis.maksimal;
+  const batas = batasJumlah(kunci);
+  const penuh = batas !== undefined && jumlah >= batas;
   // Yang dikurangi selalu yang terakhir; orang yang sudah diberi nama tidak boleh hilang diam-diam (LAB-098).
   const namaTerakhir = graf.orang[daftarOrang.at(-1) ?? '']?.nama;
   const kurangi = () => (namaTerakhir ? setKonfirmasiKurang(true) : saatKurang());
@@ -119,6 +120,7 @@ export function BarisJumlah({ kunci, graf, idMayit, daftarOrang, saatTambah, saa
         <span className="angka-kontrol" aria-live="polite">{jumlah}</span>
         <button type="button" aria-label={t('hitung.tambah_label', { label })} disabled={penuh} onClick={() => saatTambah(jenis?.kunciInduk ? indukTerpilih : undefined)}>+</button>
       </div>
+      {penuh && batas === MAKS_ANAK && <p className="kecil redup" role="status">{t('hitung.batas_anak', { jumlah: String(batas) })}</p>}
       {konfirmasiKurang && namaTerakhir && (
         <DialogKonfirmasi bahaya judul={t('hitung.pohon.hapus_judul', { nama: namaTerakhir })} labelLanjut={t('hitung.pohon.hapus')} labelBatal={t('hitung.pohon.batal')}
           saatBatal={() => setKonfirmasiKurang(false)} saatLanjut={() => { setKonfirmasiKurang(false); saatKurang(); }}>

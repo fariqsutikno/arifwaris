@@ -37,6 +37,13 @@ export const DAFTAR_JENIS: JenisAhliWaris[] = DAFTAR_JENIS_CHECKLIST.map(jenis =
 export const jenisDari = (kunci: KunciAhliWaris): JenisAhliWaris | undefined =>
   DAFTAR_JENIS.find(jenis => jenis.kunci === kunci);
 
+/** Batas anak per peran (anak lk / anak pr), keputusan pemilik 2026-12-14 (LAB-098). Bukan dari engine: bank soal memakai `maksimal` jenis. */
+export const MAKS_ANAK = 30;
+
+/** Batas jumlah satu peran di penghitung: `maksimal` jenisnya (istri 4, ayah 1, ...) atau MAKS_ANAK untuk anak. */
+export const batasJumlah = (kunci: KunciAhliWaris): number | undefined =>
+  kunci === 'ANAK_LK' || kunci === 'ANAK_PR' ? MAKS_ANAK : jenisDari(kunci)?.maksimal;
+
 /** Hubungan ke `idMayit` tanpa nomor ("Anak laki-laki", "Kakek dari ibu"); undefined bila tidak bisa diturunkan dari graf. */
 export function peranDariMayit(graf: GrafKeluarga, idMayit: IdOrang, idOrang: IdOrang, kunci?: KunciAhliWaris, singkat = false): string | undefined {
   const kunciOrang = kunci ?? (Object.entries(hitungIsian(graf, idMayit)).find(([, ids]) => ids!.includes(idOrang))?.[0] as KunciAhliWaris | undefined);
