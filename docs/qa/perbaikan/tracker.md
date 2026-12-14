@@ -272,7 +272,7 @@ Format baris selesai: `- [x] Txxx ... — commit abc1234 · cek: #/rute langkah 
   Selesai LAB-028: 37ec9672 · pratinjau pohon dibungkus aria-hidden, tata letak tak berubah · cek: #/riwayat → pembaca layar membaca judul kartu tanpa daftar simpul pohon. Tanpa kunci diksi baru.
 - [!] T084b 🧠 Kasusmu bahasa Arab (LAB-029)
   Keputusan: judul, filter, 'Ganti nama', dan status di Kasusmu belum punya terjemahan Arab (kunci hitung.lab_*, hitung.lab_status_*). Terjemahan Arab adalah teks keagamaan-istilah yang tidak boleh saya karang. Pilih: (a) tim/pemilik menyediakan terjemahan lalu saya masukkan lewat diksi:tambah, atau (b) tampilkan label 'Indonesia saja' di halaman itu saat bahasa Arab. Keluhan 'قبل 0 ساعات' tidak terlihat di kode (menit memakai satuan minute, jam dibulatkan ≥ 1); skala pohon RTL belum diuji.
-- [ ] T085 Jalan "Belajar", menu "Tambah mertua, menantu / Dialog tambah kerabat dari menu hubungan jauh — LAB-054, LAB-057
+- [~] T085 Jalan "Belajar", menu "Tambah mertua, menantu / Dialog tambah kerabat dari menu hubungan jauh — LAB-054, LAB-057
 - [ ] T086 🧠 Wizard Keluarga, Ibu "Sudah meninggal" lalu " / Hasil, dialog "Pilih madzhab" — LAB-058, LAB-059
 - [ ] T087 🧠 Navigasi Back dari Hasil / Wizard "Kasus keluarga", kartu "Anak dari Ibu — LAB-060, LAB-061
 - [ ] T088 Kartu "Anak dari Ibu" / Pintu cepat "Belajar atau latihan soal", lang — LAB-062, LAB-089
