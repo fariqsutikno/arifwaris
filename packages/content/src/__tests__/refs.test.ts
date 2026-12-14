@@ -76,6 +76,9 @@ describe('dalilFor — lapis 3 per baris penjelasan', () => {
   test('baris tanpa rujukan dan kode yang tidak ada di KB ditandai', () => {
     expect(dalilUntuk([])).toEqual({ daftarEntri: [], catatan: ['Langkah ini belum punya rujukan di KB.'] });
     expect(dalilUntuk(['R99-1'])).toEqual({ daftarEntri: [], catatan: ['Rujukan R99-1 belum tersedia di KB.'] });
+    // HSL-007: kode khilaf tidak memunculkan catatan; penanda [SYF] diganti nama madzhab.
+    expect(dalilUntuk(['K07-1']).catatan).toEqual([]);
+    expect(dalilUntuk(['R05-2']).daftarEntri[0]?.klaim).toBe("Urutan ashabah menurut Syafi'i");
   });
 });
 

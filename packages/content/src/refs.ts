@@ -257,6 +257,11 @@ export interface TampilanDalil {
   peringatan: string[];
 }
 
+const KODE_KHILAF = /^K\d+-\d+$/;
+const NAMA_MADZHAB: Record<string, string> = { SYF: "Syafi'i", HNB: 'Hanbali', HNF: 'Hanafi', MLK: 'Maliki' };
+/** Penanda KB "[SYF]" tidak dipahami awam; ganti dengan nama madzhab. */
+const namaMadzhabDiKlaim = (klaim: string) => klaim.replace(/\[(SYF|HNB|HNF|MLK)\]/g, (_, kode: string) => NAMA_MADZHAB[kode] ?? kode);
+
 /**
  * Engine-contract lapis 3: `KH` dilabeli kaidah hisab, `perluVerifikasi` diberi peringatan,
  * baris tanpa rujukan KB ditandai.
@@ -268,6 +273,8 @@ export function dalilUntuk(daftarKode: string[]): { daftarEntri: TampilanDalil[]
   for (const kode of daftarKode) {
     const rujukan = cariRujukan(kode);
     if (!rujukan) {
+      // Kode khilaf (K07-1 dst.) hidup di matriks KB 18, bukan di tabel "Dasar dan Rujukan"; kalimatnya sudah tampil di baris khilaf.
+      if (KODE_KHILAF.test(kode)) continue;
       catatan.push(`Rujukan ${kode} belum tersedia di KB.`);
       continue;
     }
@@ -285,7 +292,7 @@ export function dalilUntuk(daftarKode: string[]): { daftarEntri: TampilanDalil[]
     const tanpaTeks = ayat.filter(ayatIni => ayatIni.teks === undefined).map(ayatIni => ayatIni.label);
     if (tanpaTeks.length > 0) peringatan.push(`Teks ayat ${tanpaTeks.join(', ')} belum ada di KB.`);
     daftarEntri.push({
-      kode, klaim: rujukan.klaim, label: rujukan.daftarJenis.map(kodeJenis => LABEL_JENIS[kodeJenis]), sumber: rujukan.sumber,
+      kode, klaim: namaMadzhabDiKlaim(rujukan.klaim), label: rujukan.daftarJenis.map(kodeJenis => LABEL_JENIS[kodeJenis]), sumber: rujukan.sumber,
       arab: rujukan.arab, ayat, kutipan: rujukan.kutipan, peringatan,
     });
   }
