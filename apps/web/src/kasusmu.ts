@@ -60,6 +60,8 @@ export interface CadanganKasus {
   id: string;
   entriRiwayat: EntriRiwayat | null;
   tersimpan: { kasus: Kasus; judul: string } | null;
+  /** Kasus ini yang sedang berjalan (simpanan otomatis `arif-waris:kasus`), supaya Urungkan menghidupkan hero Lanjutkan lagi [T275]. */
+  kasusBerjalan: Kasus | null;
 }
 
 /**
@@ -73,10 +75,14 @@ export function hapusKasus(id: string, bagikan?: Pick<RepositoriBagikan, 'berhen
     id,
     entriRiwayat: bacaRiwayat().find(entri => entri.id === id) ?? null,
     tersimpan: tersimpan ? { kasus: tersimpan.kasus, judul: tersimpan.judul } : null,
+    kasusBerjalan: null,
   };
   hapusRiwayat(id);
   hapusTersimpan(id);
-  umumkanKasusDihapus(id, cadangan.entriRiwayat?.kasus ?? cadangan.tersimpan?.kasus ?? null);
+  const kasusDihapus = cadangan.entriRiwayat?.kasus ?? cadangan.tersimpan?.kasus ?? null;
+  const lokal = muatLokal();
+  if (kasusDihapus && lokal && keJson(lokal) === keJson(kasusDihapus)) cadangan.kasusBerjalan = lokal;
+  umumkanKasusDihapus(id, kasusDihapus);
   // Tanpa akses akun tautan belum bisa dihentikan, jadi penandanya dibiarkan agar tidak terlupa.
   if (bagikan && sudahDibagikan(id)) {
     tandaiDibagikan(id, false);
@@ -96,7 +102,8 @@ function umumkanKasusDihapus(id: string, kasus: Kasus | null): void {
 
 /** Urungkan hapusKasus: menulis ulang riwayat dan Tersimpan (ikut antre ke akun lagi). */
 export function pulihkanKasus(cadangan: CadanganKasus): void {
-  const { id, entriRiwayat, tersimpan } = cadangan;
+  const { id, entriRiwayat, tersimpan, kasusBerjalan } = cadangan;
+  if (kasusBerjalan) simpanLokal(kasusBerjalan);
   if (entriRiwayat) catatRiwayat(id, entriRiwayat.kasus, entriRiwayat.waktu, entriRiwayat.sumber);
   if (tersimpan) simpanKasus(id, tersimpan.kasus, tersimpan.judul);
 }

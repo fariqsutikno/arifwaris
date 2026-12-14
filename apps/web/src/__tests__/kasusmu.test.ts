@@ -5,6 +5,7 @@ import { sudahDibagikan, tandaiDibagikan } from '../bagikanLokal';
 import { bacaKasusKu, hapusKasus, hapusSemuaSementara, pulihkanKasus } from '../kasusmu';
 import { kasusDariSusunan, SUSUNAN_CEPAT } from '../lab';
 import { bacaRiwayat, catatRiwayat, hapusRiwayat } from '../riwayat';
+import { muatLokal, simpanLokal } from '../kasus';
 import { semuaTersimpan, simpanKasus } from '../tersimpan';
 
 const HARI = 24 * 60 * 60 * 1000;
@@ -114,4 +115,22 @@ test('pulihkanKasus menulis ulang riwayat, tersimpan (ikut antre ke akun) (S2)',
   expect(bacaRiwayat().map(entri => [entri.id, entri.waktu, entri.sumber])).toEqual([['a', 123, { jenis: 'impor' }]]);
   expect(semuaTersimpan().map(baris => [baris.id, baris.judul])).toEqual([['a', 'Nama A']]);
   expect(bacaAntrean().some(entri => entri.tabel === 'tersimpan')).toBe(true);
+});
+
+test('Urungkan hapus mengembalikan simpanan kasus berjalan bila itu kasus yang dihapus (LAB-010, T275)', () => {
+  catatRiwayat('a', kasusKe(0), 1, sendiri);
+  simpanLokal(kasusKe(0));
+  const cadangan = hapusKasus('a');
+  expect(muatLokal()).toBeNull();
+  pulihkanKasus(cadangan);
+  expect(muatLokal()).toEqual(kasusKe(0));
+});
+
+test('hapus kasus lain tidak menyentuh simpanan kasus berjalan, dan Urungkan tidak menimpanya (T275)', () => {
+  catatRiwayat('a', kasusKe(0), 1, sendiri);
+  simpanLokal(kasusKe(1));
+  const cadangan = hapusKasus('a');
+  simpanLokal(kasusKe(2));
+  pulihkanKasus(cadangan);
+  expect(muatLokal()).toEqual(kasusKe(2));
 });

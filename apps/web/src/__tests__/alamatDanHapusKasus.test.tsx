@@ -1,11 +1,12 @@
 // Dua celah Aplikasi: alamat kasus B tak boleh ditimpa kasus A (LAB-102), dan kasus yang dihapus dari Kasusmu
 // tak boleh tinggal di memori/simpanan otomatis lalu ditawarkan lagi (LAB-010).
-import { act, render, screen } from '@testing-library/react';
+import { act, fireEvent, render, screen } from '@testing-library/react';
 import { beforeEach, expect, it } from 'vitest';
 import { Aplikasi } from '../Aplikasi';
 import { hapusKasus } from '../kasusmu';
 import { kasusDariSusunan, SUSUNAN_CEPAT } from '../lab';
-import { simpanLokal } from '../kasus';
+import { kasusBaru, simpanLokal } from '../kasus';
+import { tambahAhliWaris } from '../checklist';
 import { catatRiwayat } from '../riwayat';
 
 const kasusKe = (i: number) => {
@@ -36,4 +37,27 @@ it('LAB-010: kasus yang dihapus tidak tersisa di simpanan otomatis dan layar kem
   await act(async () => { hapusKasus('a'); });
   expect(localStorage.getItem('arif-waris:kasus')).toBeNull();
   expect(screen.getByRole('button', { name: /Mulai dari nol/ })).toBeTruthy();
+});
+
+it('LAB-102 [T276]: alamat kasus yang tak ditemukan tidak ditimpa kembali ke kasus lama', async () => {
+  window.location.hash = '#/hitung';
+  render(<Aplikasi />);
+  await act(async () => { fireEvent.click(screen.getAllByRole('button', { name: /^Lanjut$/ })[0]!); });
+  expect(window.location.hash).toMatch(/^#\/hitung\/./);
+  await act(async () => { window.location.hash = '#/hitung/tidak-ada'; });
+  expect(window.location.hash).toBe('#/hitung/tidak-ada');
+});
+
+it('LAB-010 [T275]: menghapus kasus lain berisi sama tidak mereset kasus yang sedang dibuka', async () => {
+  const dasar = kasusBaru('L', 'latihan');
+  const lengkap = { ...dasar, tirkah: { ...dasar.tirkah, kotor: 24_000_000n }, graf: tambahAhliWaris(dasar.graf, 'PEWARIS', 'ISTRI') };
+  catatRiwayat('a', lengkap, Date.now(), sendiri);
+  catatRiwayat('c', lengkap, Date.now(), sendiri);
+  simpanLokal(lengkap);
+  window.location.hash = '#/hitung';
+  render(<Aplikasi />);
+  await act(async () => { fireEvent.click(screen.getByRole('button', { name: /Lanjutkan/ })); });
+  expect(document.body.textContent).not.toContain('Mulai kasus baru');
+  await act(async () => { hapusKasus('c'); });
+  expect(document.body.textContent).not.toContain('Mulai kasus baru');
 });

@@ -1,6 +1,6 @@
 // Rangkaian aplikasi: reducer keadaan, autosave, header global, dan pemilihan layar.
 
-import { useEffect, useReducer, useState } from 'react';
+import { useEffect, useReducer, useRef, useState } from 'react';
 import type { SoalHitung } from '@waris/content';
 import type { Sesi } from '@waris/data';
 import { muatRepoAkun, type RepoAkun } from './akun/klien';
@@ -166,14 +166,18 @@ export function Aplikasi() {
   const idKasusDiUrl = rute.halaman === 'kalkulator' ? rute.kasus?.id : undefined;
   // Hash diambil saat render: efek sinkron URL di bawah menimpanya ke kasus lama sebelum efek pemulihan jalan (LAB-102).
   const hashSaatRender = window.location.hash;
+  const idKasusDiUrlSebelumnya = useRef(idKasusDiUrl);
   // URL mengikuti posisi kasus; replaceState tidak memicu hashchange dan tidak menambah riwayat browser.
   useEffect(() => {
-    if (!diKalkulator) return;
+    // Hash baru saja pindah ke kasus lain: efek pemulihan di bawah yang memutuskan, jangan ditimpa balik ke kasus lama (LAB-102, T276).
+    const urlBaruPindah = idKasusDiUrlSebelumnya.current !== idKasusDiUrl;
+    idKasusDiUrlSebelumnya.current = idKasusDiUrl;
+    if (!diKalkulator || (urlBaruPindah && idKasusDiUrl && idKasusDiUrl !== idSesi)) return;
     // Soal punya alamat sendiri (bukan id sesi): sesinya tidak masuk riwayat, jadi muat ulang harus membuka soalnya lagi.
     const tautan = sumberSesi.jenis === 'latihan' && kasus && layar !== 'awal'
       ? tautanSoal(sumberSesi.kode) : tautanKasus(idSesi, { layar, langkah: keadaan.langkah, ada: !!kasus });
     if (window.location.hash !== tautan) history.replaceState(null, '', tautan);
-  }, [diKalkulator, idSesi, sumberSesi, layar, keadaan.langkah, !!kasus]);
+  }, [diKalkulator, idKasusDiUrl, idSesi, sumberSesi, layar, keadaan.langkah, !!kasus]);
   // Alamat soal di tab yang sama (muat ulang, tautan, tombol mundur): buka soalnya; kode tak dikenal → pesan umum + daftar Latihan.
   const kodeSoalDiUrl = rute.halaman === 'kalkulator' ? rute.soal : undefined;
   useEffect(() => {
@@ -198,7 +202,9 @@ export function Aplikasi() {
   useEffect(() => {
     const saatDihapus = (peristiwa: Event) => {
       const { id, json } = (peristiwa as CustomEvent<RincianKasusDihapus>).detail;
-      if (id !== idSesi && !(json && keadaan.kasus && keJson(keadaan.kasus) === json)) return;
+      // Cocokkan id dulu; JSON hanya untuk sesi yang belum masuk riwayat, supaya kasus lain berisi sama tidak ikut direset (T275).
+      const samaIsi = !!json && !!keadaan.kasus && keJson(keadaan.kasus) === json && !bacaRiwayat().some(entri => entri.id === idSesi);
+      if (id !== idSesi && !samaIsi) return;
       simpanLokal(null);
       mulaiSesiBaru();
       kirimAsli({ jenis: 'ULANGI' });
