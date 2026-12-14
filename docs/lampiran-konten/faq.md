@@ -63,7 +63,7 @@ Kasus [[haml|anak dalam kandungan]] dan [[mafqud|orang hilang]] punya aturan khu
 
 ## Apakah data yang saya isi dikirim ke server?
 
-Tidak. Semua hitungan berjalan di perangkatmu. Kasus disimpan otomatis di browser ini saja; untuk memindahkannya, pakai **Simpan file** di layar hasil lalu **Buka file** di beranda.
+Hitungan berjalan di perangkatmu. Bila kamu masuk dengan Google, kasus yang kamu simpan ikut tersimpan di akunmu; saat kamu membagikan tautan atau memakai AMIN, bagian yang terkait dikirim ke server. Tanpa masuk, kasus disimpan otomatis di browser ini saja; untuk memindahkannya, pakai **Simpan file** di layar hasil lalu **Buka file** di beranda.
 
 ## Madzhab apa yang dipakai?
 

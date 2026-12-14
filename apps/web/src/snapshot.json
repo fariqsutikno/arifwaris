@@ -897,7 +897,7 @@
       "isi": [
        {
         "jenis": "teks",
-        "teks": "Tidak. Semua hitungan berjalan di perangkatmu. Kasus disimpan otomatis di browser ini saja; untuk memindahkannya, pakai "
+        "teks": "Hitungan berjalan di perangkatmu. Bila kamu masuk dengan Google, kasus yang kamu simpan ikut tersimpan di akunmu; saat kamu membagikan tautan atau memakai AMIN, bagian yang terkait dikirim ke server. Tanpa masuk, kasus disimpan otomatis di browser ini saja; untuk memindahkannya, pakai "
        },
        {
         "jenis": "tebal",
