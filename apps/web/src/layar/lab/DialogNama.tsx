@@ -2,6 +2,7 @@
 // mengirim nama yang sudah dipangkas (nama kosong ditangani tersimpan.ts: kembali ke ringkasan otomatis).
 
 import { useEffect, useId, useRef, useState } from 'react';
+import { createPortal } from 'react-dom';
 import { BATAS_JUDUL } from '../../tersimpan';
 import { Tombol } from '../../ui/komponen';
 import { t } from '../../terjemah';
@@ -13,7 +14,8 @@ export function DialogNama({ judulAwal, saatSimpan, saatBatal }: Props) {
   const [nama, setNama] = useState(judulAwal);
   const isian = useRef<HTMLInputElement>(null);
   useEffect(() => { isian.current?.select(); }, []);
-  return (
+  // Portal ke body: kartu Kasusmu ber-transform memerangkap dialog fixed (VIS-001).
+  return createPortal(
     <div className="konfirmasi" role="dialog" aria-modal="true" aria-labelledby={`${id}-judul`}
       onKeyDown={event => { if (event.key === 'Escape') saatBatal(); }}>
       <form className="konfirmasi-isi" onSubmit={event => { event.preventDefault(); saatSimpan(nama.trim()); }}>
@@ -28,6 +30,7 @@ export function DialogNama({ judulAwal, saatSimpan, saatBatal }: Props) {
           <Tombol type="submit">{t('umum.simpan')}</Tombol>
         </div>
       </form>
-    </div>
+    </div>,
+    document.body,
   );
 }

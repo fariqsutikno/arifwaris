@@ -3,6 +3,7 @@
 // mengganti tombol lanjut dengan tombol yang harus ditekan-tahan sampai penuh (mouse, sentuh, atau Spasi/Enter).
 
 import { useEffect, useId, useRef, useState, type ReactNode } from 'react';
+import { createPortal } from 'react-dom';
 import { Tombol } from './komponen';
 import { t } from '../terjemah';
 
@@ -28,7 +29,8 @@ export function DialogKonfirmasi({ judul, children, labelLanjut, labelBatal = 'B
   const cocok = !kataKunci || ketikan.trim() === kataKunci;
   const wadah = useRef<HTMLDivElement>(null);
   useEffect(() => { wadah.current?.querySelector<HTMLButtonElement>('[data-batal]')?.focus(); }, []);
-  return (
+  // Lewat portal ke body: dialog fixed di dalam leluhur ber-transform (kartu Kasusmu) terperangkap dan tertutup nav bawah (VIS-001).
+  return createPortal(
     <div className="konfirmasi" role="alertdialog" aria-modal="true" aria-labelledby={`${id}-judul`} aria-describedby={`${id}-isi`}
       ref={wadah} onKeyDown={event => { if (event.key === 'Escape') saatBatal(); }}>
       <div className="konfirmasi-isi">
@@ -48,7 +50,8 @@ export function DialogKonfirmasi({ judul, children, labelLanjut, labelBatal = 'B
             : <Tombol varian={bahaya ? 'danger' : 'secondary'} disabled={!cocok || lanjutNonaktif} onClick={saatLanjut}>{labelLanjut}</Tombol>}
         </div>
       </div>
-    </div>
+    </div>,
+    document.body,
   );
 }
 
