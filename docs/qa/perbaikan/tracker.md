@@ -284,8 +284,9 @@ Format baris selesai: `- [x] Txxx ... — commit abc1234 · cek: #/rute langkah 
   Selesai LAB-062: db19bbb3 · calon hamil dari babak lain disebut dengan pemiliknya ('Istri 1 almarhum atau Istri 2 almarhum') sehingga tidak terbaca istri orang yang sedang ditanya · cek: kartu 'Anak dari Anak laki-laki' → pertanyaan hamil umum. Tanpa kunci diksi baru.
 - [!] T088b 🧠 Kasus tanpa ahli waris di pintu cepat (LAB-089)
   Keputusan: pintu cepat menolak semua penghitung 0 dengan 'Tambahkan minimal satu ahli waris' (validasi.ts:20,31), sama dengan wizard. Mengizinkan berarti Hasil harus menampilkan jalur tanpa ahli waris (baitul mal / dzawil arham), yaitu kalimat hukum dan angka hasil yang belum ada di KB bab 14 untuk tampilan awam. Usul: tetap menolak, tapi ganti pesan dengan penjelasan 'Kasus tanpa ahli waris ditangani lewat dzawil arham/baitul mal, belum didukung di Lab; pakai Latihan atau tanya ahlinya' (kalimat perlu disetujui). Pilih: (a) pesan penjelas itu, (b) buka jalur penuh ke dzawil arham.
-- [~] T089 Impor berkas → wizard (#/hitung) / Penyimpanan kasus lintas tab — LAB-092, LAB-097
-- [ ] T090 🧠 Hapus kasus: Hasil (lewat Bagikan) vs Kasusmu / Pintu cepat, langkah 4 Periksa — LAB-103, LAB-106
+- [x] T089 Impor berkas → wizard (#/hitung) / Penyimpanan kasus lintas tab — LAB-092, LAB-097
+  Selesai LAB-092, LAB-097: 689ee40c · berkas yang dibuka lewat 'Buka berkas' dan sudah berisi ahli waris tetapi tanpa jawaban kelompok dianggap sudah dijawab (langkah 2-5 tidak terkunci); kasus tersimpan setengah terisi tidak terpengaruh. Tab lain menulis kasus tersimpan berbeda → toast 'Kasus ini baru diubah di tab lain.' + 'Muat ulang' · cek: ubah satu berkas ekspor (hapus kelompokDijawab) lalu Buka berkas → langsung ke langkah Harta/Periksa; buka kasus di dua tab, ubah harta di tab A → tab B menampilkan toast. Diksi baru: hitung.kasus_diubah_tab_lain, hitung.kasus_diubah_tab_lain_muat.
+- [~] T090 🧠 Hapus kasus: Hasil (lewat Bagikan) vs Kasusmu / Pintu cepat, langkah 4 Periksa — LAB-103, LAB-106
 - [ ] T091 Wizard langkah 3 "Keluarga", menandai anak wa / Wizard "Hal lain" (hitung.kondisi_*, hitung.k — LAB-109, LAB-111
 - [ ] T092 🧠 Daftar penerima dan Periksa kasus berlapis / Tabel munasakhat, dialog Istri, M3, M10-M12 — PRK-002, PRK-003
 - [ ] T093 Periksa /langkah/4 / Contoh jadi #/lab/contoh/<pelajaran>/<n> — PRK-004, PRK-005
