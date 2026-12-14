@@ -23,6 +23,16 @@ describe('susunLinimasa', () => {
     expect(linimasa.tabel[0]!.map(kolom => kolom.kolom)).toEqual(['bagian', 'ashl', 'tashih', 'nominal']);
   });
 
+  it("C16-05 ('aul): bingkai 6 bertahan sampai langkah potong ulang, lalu kotak jadi 7 tanpa bingkai (HSL-108)", () => {
+    const { linimasa } = linimasaDari(case05.input);
+    const visual = linimasa.tahap.find(tahap => tahap.id === 'penyesuaian')!.langkah.map(langkah => langkah.visual);
+    expect(visual[0]).toMatchObject({ jenis: 'kotak', bingkai: 6n });
+    const berganti = visual.findIndex((satu, urut) => urut > 0 && satu?.jenis === 'kotak');
+    expect(berganti).toBeGreaterThan(0);
+    expect(visual[berganti]).toMatchObject({ jenis: 'kotak', jumlah: 7n });
+    expect((visual[berganti] as { bingkai?: bigint }).bingkai).toBeUndefined();
+  });
+
   it('C16-02: tanpa tashih, tidak ada tahap tashih dan kolomnya', () => {
     const { linimasa } = linimasaDari(case02.input);
     expect(linimasa.tahap.some(tahap => tahap.id === 'tashih')).toBe(false);

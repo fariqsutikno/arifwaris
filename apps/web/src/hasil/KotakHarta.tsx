@@ -1,6 +1,7 @@
 // Visual linimasa untuk dua tampilan: ubin hitungan harta dan kotak wakil (satu kotak = satu penyebut, dibelah bila penyebutnya besar).
 // Warna kotak = warna orang (warnaOrang), supaya sama dengan pohon dan tabel. Semua angka datang dari Visual linimasa.
 
+import { useEffect, useRef } from 'react';
 import type { IdOrang } from '@waris/engine';
 import type { BarisHarta, Visual } from '@waris/explain';
 import { formatRupiah } from '../format';
@@ -39,12 +40,16 @@ export function KotakHarta({ visual, ringkasan, sebutan }: { visual: VisualKotak
   const bergaris = visual.potong > 1n && visual.potong <= BATAS_POTONG_BERGARIS;
   const luar = visual.bingkai !== undefined && visual.jumlah > visual.bingkai ? jumlah - Number(visual.bingkai) : 0;
   const hilang = visual.bingkai !== undefined && visual.jumlah < visual.bingkai ? Number(visual.bingkai - visual.jumlah) : 0;
+  // HSL-108: kotak yang tadinya di luar bingkai 'aul masuk ke bingkai baru; tandai sekali supaya CSS menganimasikannya.
+  const luarSebelumnya = useRef(0);
+  const masuk = luar === 0 ? luarSebelumnya.current : 0;
+  useEffect(() => { luarSebelumnya.current = luar; }, [luar]);
   return (
     <div className="kotak-harta">
       <p className="label-harta">{t('langkah.harta_kotak', { jumlah: angka(String(visual.bingkai ?? visual.jumlah)) })}</p>
       <div className="grid-kotak" style={{ gridTemplateColumns: `repeat(${Math.min(jumlah, 12)}, minmax(0, 1fr))` }}>
         {kotak.map((isi, urut) => (
-          <div key={urut} className={['kt', bergaris && 'potong', urut >= jumlah - luar && luar > 0 && 'luar', isi[0] === 'ditahan' && 'ditahan'].filter(Boolean).join(' ')}
+          <div key={urut} className={['kt', bergaris && 'potong', urut >= jumlah - luar && luar > 0 && 'luar', masuk > 0 && urut >= jumlah - masuk && 'masuk', isi[0] === 'ditahan' && 'ditahan'].filter(Boolean).join(' ')}
             style={bergaris || isi.length === 0 ? undefined : { background: warnaPeraga(ringkasan, isi[0] ?? '', nama(isi[0] ?? '')) }}>
             {bergaris && isi.map((id, bagian) => <span key={bagian} className={id === 'ditahan' ? 'ditahan' : undefined} style={{ background: warnaPeraga(ringkasan, id, nama(id)) }} />)}
           </div>

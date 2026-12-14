@@ -21,7 +21,7 @@ export type Potongan =
  * `penekanan`: `subjudul` = kalimat pembuka kelompok baris sesudahnya; `perhatian` = hal yang perlu disikapi pembaca
  * (mis. selisih pembulatan), supaya UI bisa memisahkannya dari uraian biasa.
  */
-export interface BarisPenjelasan { daftarPotongan: Potongan[]; refs: string[]; subjek?: IdOrang[]; penekanan?: 'subjudul' | 'perhatian'; jenis?: JenisLangkah; papan?: Potongan[]; hitungan?: Hitungan }
+export interface BarisPenjelasan { daftarPotongan: Potongan[]; refs: string[]; subjek?: IdOrang[]; penekanan?: 'subjudul' | 'perhatian'; jenis?: JenisLangkah; papan?: Potongan[]; hitungan?: Hitungan; /** Baris ini mengubah bingkai kotak 'aul/radd menjadi penyebut baru (gambar bergerak mulai di sini). */ kotakBaru?: true }
 
 /** Baris hitungan berlabel di layar ("Aminah" | "24 × 1/8 = 24 ÷ 8 = 3"); `papan` tetap cadangan untuk tampilan tanpa label. */
 export interface Hitungan { label: Potongan[]; isi: Potongan[] }

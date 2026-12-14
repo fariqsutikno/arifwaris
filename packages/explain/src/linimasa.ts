@@ -116,7 +116,15 @@ function susunTahap(konteks: Konteks, id: IdTahap, bab: Bab): Tahap {
     langkah[0] = { ...langkah[0]!, visual: { ...visualTahap, isi: [] } };
   } else if (id === 'ahliWaris' && visualTahap?.jenis === 'pohon') {
     bertahapkanPohon(langkah, visualTahap.sorot, konteks.hasil);
-  } else if (visualTahap && langkah[0]) langkah[0] = { ...langkah[0], visual: visualTahap };
+  } else if (visualTahap && langkah[0]) {
+    langkah[0] = { ...langkah[0], visual: visualTahap };
+    // HSL-108: bingkai lama bertahan sampai langkah "dipotong ulang"/"dibagi menurut perbandingan", lalu gambar berganti ke penyebut baru.
+    const urutanBaru = bab.daftarBaris.findIndex(baris => baris.kotakBaru);
+    if (visualTahap.jenis === 'kotak' && visualTahap.bingkai !== undefined && urutanBaru > 0) {
+      const { bingkai: _lama, ...tanpaBingkai } = visualTahap;
+      langkah[urutanBaru] = { ...langkah[urutanBaru]!, visual: tanpaBingkai };
+    }
+  }
   // Kolom yang dibahas tahap ini terisi penuh sebelum tahap selesai, walau narasinya tidak menyebut tiap orang.
   const terakhir = langkah.at(-1);
   if (kolom && terakhir) {

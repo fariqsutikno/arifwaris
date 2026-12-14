@@ -1609,6 +1609,9 @@ table.faraidh.ringkas{min-width:0}
 .kt.potong{gap:1px;padding:2px;background:#fff;box-shadow:inset 0 0 0 1.5px #b8c4b6}
 .kt.potong span{flex:1;border-radius:3px}
 .kt.luar{outline:2px dashed var(--aksen);outline-offset:-2px}
+.kt.masuk{animation:masuk-kotak .7s ease-out}
+@keyframes masuk-kotak{from{transform:scale(.5);opacity:.3}60%{transform:scale(1.08)}to{transform:none;opacity:1}}
+@media (prefers-reduced-motion:reduce){.kt.masuk{animation:none}}
 .ket-kotak{display:flex;gap:14px;flex-wrap:wrap;margin:10px 0 0;font-size:14px;color:var(--ink-muted)}
 .ket-kotak i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-inline-end:5px;vertical-align:-1px}
 .wadah-tabel{overflow-x:auto}

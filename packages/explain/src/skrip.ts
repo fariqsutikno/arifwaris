@@ -476,8 +476,8 @@ function barisAul(konteks: Konteks, kelas: Langkah<'KELAS_MASALAH'>, rincian: st
       labelHitung(konteks, 'jumlah'), `${rincian}${jumlah} > ${ashl}`),
     langkah(konteks, 'tanya', 'aul.tanya', {}, {}),
     langkah(konteks, 'logika', 'aul.bersama', {}, {}, refs),
-    denganHitungan(langkah(konteks, 'logika', 'aul.potong_ulang', { jumlah, aul: istilahUmum(konteks, 'aul') }, { jumlah, aul: istilahUmum(konteks, 'aul') }, refs),
-      labelHitung(konteks, 'asal_naik'), `${ashl} → ${jumlah}`),
+    { ...denganHitungan(langkah(konteks, 'logika', 'aul.potong_ulang', { jumlah, aul: istilahUmum(konteks, 'aul') }, { jumlah, aul: istilahUmum(konteks, 'aul') }, refs),
+      labelHitung(konteks, 'asal_naik'), `${ashl} → ${jumlah}`), kotakBaru: true },
     langkah(konteks, 'logika', 'aul.contoh', sisipanContoh, { siapa: sisipanContoh.siapa, kotak: sisipanContoh.kotak, ashl, jumlah }, refs),
     ...nilaiTiapKelompok,
     langkah(konteks, 'hitung', 'aul.hasil', { jumlah, rincian: rincianKelompok }, { jumlah }, refs),
@@ -515,7 +515,7 @@ function barisRadd(konteks: Konteks, kelas: Langkah<'KELAS_MASALAH'>, rincian: s
   if (!zawjiyyah) {
     const rincianBagian = rincianRadd(kelompok => radd.raddiyyah.saham[kelompok]!);
     daftarBaris.push(
-      langkah(konteks, 'logika', 'radd.perbandingan', { rincian: rincianBagian, ashl_radd: ashlRadd }, { perbandingan, ashl_radd: ashlRadd }, radd.refs),
+      { ...langkah(konteks, 'logika', 'radd.perbandingan', { rincian: rincianBagian, ashl_radd: ashlRadd }, { perbandingan, ashl_radd: ashlRadd }, radd.refs), kotakBaru: true },
       ...kelompokPenerima.map(kelompok => barisNilai(konteks, kelompok,
         susun(konteks.penyusun, kunciKamus('radd.isi_nilai'), { kotak: radd.raddiyyah.saham[kelompok]!, jumlah: ashlRadd }), radd.refs)),
       denganHitungan(langkah(konteks, 'hitung', 'radd.hasil', { rincian: rincianBagian, ashl_radd: ashlRadd }, { ashl_radd: ashlRadd }, radd.refs),
