@@ -26,3 +26,6 @@ export const LEVEL_PELAJAR: readonly LevelPelajar[] = [
   { kode: 'C1', bisa: 'menyelesaikan munasakhat dan dzawil arham', modul: [11, 12] },
   { kode: 'C2', bisa: 'menyelesaikan kasus haml, mafqud, khuntsa, dan gharqa', modul: [13, 14, 15] },
 ];
+
+/** Modul yang punya soal hitung di bank/kurasi (spec 2.1); modul lain hanya kuis atau belum punya latihan. */
+export const MODUL_BERSOAL_HITUNG: readonly number[] = [3, 4, 5, 6, 7, 9, 10, 11, 13, 14];
