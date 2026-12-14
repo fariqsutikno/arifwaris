@@ -12,7 +12,6 @@ import { buatSebutSimpul } from '../checklist';
 import { formatRupiah, namaOrang } from '../format';
 import { keteranganMeninggal } from '../penandaMeninggal';
 import { AvatarOrang } from './AvatarOrang';
-import { TEKS_SEBAB } from './Ditahan';
 import { warnaOrang } from './warnaOrang';
 import type { BentukPecahan, RingkasanHasil } from './ringkasan';
 import { pecahanTeks } from './ringkasan';
@@ -54,8 +53,7 @@ export function Pohon({ graf, ringkasan, urutanWafat, bentuk, sedangMenebak, sem
     const halang = terhalang.get(id);
     const nama = id === graf.idPewaris ? orang.nama ?? t('hitung.almarhum') : namaOrang(graf, ringkasan.statusOrang, id);
     // C5-2/C5-3: simpul penghubung disebut menurut hubungannya; yang meninggal bergaris abu dengan keterangan, bukan pucat atau dicoret.
-    // HSL-143: penghubung dibuat sistem untuk menyambung generasi; pohon tak menyatakan fakta yang tak diberikan pengguna, jadi bukan "meninggal sebelum almarhum".
-    if (orang.penghubung) return { kelas: 'penghubung', peran: tahunWafat?.(id) ? keteranganMeninggal('lebihDulu', tahunWafat(id)) : t('hitung.pohon.penghubung_tak_disebut'), nama: sebut(id) };
+    if (orang.penghubung) return { kelas: 'penghubung', tambahan: 'meninggal', peran: keteranganMeninggal('lebihDulu', tahunWafat?.(id)), nama: sebut(id) };
     if (id === graf.idPewaris) return { kelas: 'almarhum', peran: orang.nama ? t('hitung.almarhum') : '', nama };
     if (almarhum) return { kelas: 'meninggal', peran: keteranganMeninggal('sesudah', tahunWafat?.(id)), nama };
     if (orang.statusHidup === 'wafat') return { kelas: 'meninggal', peran: keteranganMeninggal('lebihDulu', tahunWafat?.(id)), nama };
@@ -71,15 +69,14 @@ export function Pohon({ graf, ringkasan, urutanWafat, bentuk, sedangMenebak, sem
       isi: <span className="dapat-node"><span className="frac">{pecahanTeks(dapat.saham, ringkasan.penyebut, bentuk)}</span>
         <span className="angka">{sembunyiNominal ? t('hitung.rp') : formatRupiah(dapat.nominal)}</span></span>,
     };
-    // HSL-141: bagian yang ditahan (mafqud, hamil, kepastian) bukan "tidak mewarisi"; simpulnya menyebut sebab menunggu.
-    const tahan = ringkasan.ditahan?.orang.find(orang => orang.id === id);
-    if (tahan) return { kelas: 'putus', peran: t('hasil.ditahan.ditahan'), nama, isi: <span className="alasan-node">{TEKS_SEBAB[tahan.sebab]()}</span> };
     if (halang) return { kelas: 'terhalang', peran: t('hitung.terhalang'), nama, isi: <span className="alasan-node">{halang.alasan}</span> };
     return { kelas: 'putus', peran: '', nama, isi: <span className="alasan-node">{t('hitung.tidak_mewarisi')}</span> };
   };
   const isiNode = (id: IdOrang): IsiNode => {
     const aksi = aksiNode?.(id);
     const dasar = { ...isiNodeDasar(id), warna: warnaOrang(ringkasan, id) };
+    // HSL-143: penghubung dibuat sistem untuk menyambung generasi; pohon tak menyatakan fakta yang tak diberikan pengguna, jadi bukan "meninggal sebelum almarhum".
+    if (graf.orang[id]?.penghubung && !tahunWafat?.(id)) return { ...dasar, tambahan: '', peran: t('hitung.pohon.penghubung_tak_disebut'), ...(aksi && { aksi }) };
     return aksi ? { ...dasar, aksi } : dasar;
   };
   return <PohonDasar graf={graf} isiNode={isiNode} saatPilih={saatPilih} redup={!!langkah && langkah.peran.size > 0} aliran={!!aliran && !langkah} />;
