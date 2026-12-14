@@ -222,12 +222,22 @@ Format baris selesai: `- [x] Txxx ... — commit abc1234 · cek: #/rute langkah 
   Belum dikerjakan (geometri garisPohon/tataLetak; satu garis anak istri 4 berimpit dengan garis istri 3). Bisa digabung dengan T064b bila kurung per ibu disetujui.
 - [!] T066b 🧠 Simpul "Tidak mewarisi" tanpa alasan (dzawil arham, mantan istri) (HSL-146)
   Keputusan: simpul bergaris putus perlu alasan. Mafqud sudah ditangani di T063. Untuk dzawil arham usul kalimat: "Dzawil arham: baru mewarisi bila tidak ada ahli waris pokok" (KB bab 14; mohon cek verbatim). Untuk mantan istri (talak bain) usul "Bukan istri lagi (talak bain), tidak saling mewarisi" (KB bab 2/3, perlu rujukan; khilaf madzhab untuk talak di masa sakit maut). Setujukah?
-- [ ] T067 🧠 Sinema/Teks, semua kasus non-Syafi'i (#/hitun / Sinema dzawil arham + istri (h4-dza-syafii ta — HSL-157, HSL-161
-- [ ] T068 🧠 Sinema dzawil arham (h4-dza-syafii, 26 langka / Modal orang, Paman terhalang saudara sebapak  — HSL-169, HSL-176
-- [ ] T069 Dialog Langkah demi langkah (Teks atau Sinema / Langkah demi langkah (Teks), istilah bergaris — HSL-177, HSL-180
-- [ ] T070 🧠 Langkah demi langkah, tahap "Supaya bagian ja / Langkah demi langkah → "Kenapa begitu?" → "Li — HSL-182, HSL-183
-- [ ] T071 🧠 Langkah demi langkah, tahap "Harta yang dibag / "Kenapa begitu?" pada langkah dasar "Harta ya — HSL-184, HSL-185
-- [ ] T072 🧠 Langkah demi langkah, tahap "Bagian awal tiap / Modal orang, tab "Hitungan → Rupiah", saat ad — HSL-186, HSL-188
+- [x] T067a Film non-Syafi'i menyebut madzhab (HSL-157)
+  Selesai HSL-157: 4bfee71e · cek: #/hitung/<id> madzhab Hanafi/Hanbali/Maliki → Langkah demi langkah (Teks atau Sinema): langkah pertama "Perhitungan ini menurut madzhab …" (kalimat diksi yang sudah ada, dipakai ulang; Syafi'i tidak berubah). Tanpa kunci diksi baru.
+- [!] T067b 🧠 Jembatan gabung pasangan dzawil arham tanpa penjelasan (HSL-161)
+  Keputusan: usul dua langkah "Istri mendapat 1/4, jadi harta dibagi 4 bagian" lalu "3 bagian sisa untuk dzawil arham; 1 + 3 = 4". Itu kalimat penjelas mekanisme penggabungan (pembagi 4), bukan hanya pembacaan angka; mohon cek ke KB bab 14 (R14-3, R09-9) dan setujui redaksinya. Sebutan sumber sekunder (Lahim/Ithraa) di baris madzhab juga belum ditambahkan: perlu kalimat baru, setujukah?
+- [x] T068a Film dzawil arham bergambar; label paman (HSL-169, HSL-176 bagian label)
+  Selesai HSL-169: 5ad625e8 · HSL-176 (label): e6f9d198 · cek: kasus dzawil arham (khalah + 'ammah + istri) → Langkah demi langkah → Sinema tahap 2: pohon tampil, tiap langkah tanzil menyorot kerabat dan perantaranya, lalu kembali ke keadaan akhir; tahap Hasil juga berpohon. Modal Paman terhalang: keterangan di bawah nama "kerabat dari sisi lain" (bukan "saudara"), juga di tabel Hasil. Kunci diksi baru: hitung.kerabat_sisi.
+- [!] T068b 🧠 Modal paman terhalang: Dasar tanpa alasan kedekatan (HSL-176 bagian Dasar)
+  Keputusan: usul kalimat Dasar "Anak laki-laki, ayah, lalu saudara didahulukan dari paman karena lebih dekat ke almarhum" (arah/jihah, R05-3). Itu kalimat hukum baru; mohon cek verbatim ke KB bab 5 dan setujui. Judul dalil "Kaidah jihah → darajah → quwwah" adalah judul KB R05-3 apa adanya; mau diberi arti awam di bawahnya?
+- [x] T069 Dialog Langkah demi langkah: Esc dan lapisan modal (HSL-177, HSL-180)
+  Selesai HSL-177, HSL-180: 65ce5a21 · cek: Langkah demi langkah → ketuk simpul pohon: modal orang kini tampil di atas dialog (z-index 1010 > 1000), Esc menutup modal saja. Fokus istilah bergaris (mis. tirkah) sampai artinya muncul → Esc pertama hanya menutup arti, Esc kedua menutup pembahasan. Tanpa kunci diksi.
+- [x] T070 Tahap tashih: kotak utuh dulu; dialog penjaga terlihat (HSL-182, HSL-183)
+  Selesai HSL-182: ca233ead · HSL-183: 65ce5a21 (z-index sama dengan HSL-177) · cek: hasil "Istri dan dua anak" → Sinema tahap Supaya bagian jadi bulat: kotak 8 masih utuh sampai langkah "dipotong", baru jadi 24 potong (tes emas linimasa C16-01 diperbarui: potong 1 di langkah pembuka, 3 di langkah potong). Salin kasus → Kenapa begitu? → Lihat di halaman Rujukan: dialog "Tinggalkan Lab Hitung?" terlihat di atas pembahasan. Tanpa kunci diksi.
+- [!] T071 🧠 Urutan hak atas tirkah dan dalilnya (HSL-184, HSL-185)
+  Keputusan: HSL-184 butuh peninjau fikih: samakan narasi dasar "Harta yang dibagi" dengan KB 1.4 (hak pada barang dulu, lalu jenazah, hutang, wasiat 1/3 dari sisa) dan kuis K-01; kalimat baru ada di bawah. Usul: "Urutannya: hak yang melekat pada barang, biaya pengurusan jenazah, hutang, lalu wasiat paling banyak 1/3 dari sisa." Setujukah dan bolehkah ditampilkan sama untuk semua madzhab? HSL-185: token teknis "hadits:bukhari:2742" sudah tersaring di Dalil (tanpaTokenTautan), yang tersisa memilih satu rujukan per klaim (R01-1 jenazah, R01-4 wasiat, rujukan urutan?); mohon tetapkan kode rujukannya.
+- [x] T072 Rumus rupiah per orang jujur terhadap pembulatan; pohon vs tahap (HSL-186, HSL-188)
+  Selesai HSL-188: 061b9ecf · HSL-186 sudah beres sebelumnya lewat T048 (pohon menampilkan bagian awal "1/2" sampai kolom nominal terisi; kode `kolomPohonTerbuka`) · cek: Istri dan dua anak → Ubah harta Rp120.001.500 → pembulatan Rp1.000 → detail Anak laki-laki → Hitungan → Rupiah: "14/24 × Rp120.001.500 ≈ Rp70.000.875, dibulatkan ke bawah ke kelipatan Rp1.000 menjadi Rp70.000.000". Kunci diksi baru: narasi.langkah.orang.rupiah_kira, narasi.langkah.orang.rupiah_bulat.
 - [ ] T073 Wizard Keluarga, kartu Istri / Penghitung "Paman kandung ayah" — LAB-004, LAB-005
 - [ ] T074 Wizard Keluarga, urutan dan relevansi kartu / Kartu orang "Sudah meninggal" — LAB-006, LAB-007
 - [ ] T075 Kartu "Kamu" (langkah 3 akhir) / Awal Lab, 6 tombol kartu dan tombol "Buka" — LAB-008, LAB-011
