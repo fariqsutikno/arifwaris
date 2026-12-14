@@ -31,6 +31,15 @@ describe('linimasa dzawil arham', () => {
     expect(jumlah).toBeGreaterThan(5);
   });
 
+  it('DA-01: pohon tampil di tahap dzawil arham dan di hasil, langkah tanzil menyorot kerabat dan perantara (HSL-169)', () => {
+    const linimasa = linimasaDari('DA-01');
+    const arham = linimasa.tahap.find(satu => satu.id === 'dzawilArham')!;
+    expect(arham.langkah[0]!.visual?.jenis).toBe('pohon');
+    const menyorot = arham.langkah.filter(langkah => langkah.visual?.jenis === 'pohon' && Object.keys(langkah.visual.sorot).length === 2);
+    expect(menyorot.length).toBeGreaterThan(0);
+    expect(linimasa.tahap.find(satu => satu.id === 'hasil')!.langkah[0]!.visual?.jenis).toBe('pohon');
+  });
+
   it('DA-01 (khalah dan \'ammah): tanzil, bagi di antara perantara, lalu diturunkan', () => {
     const tahap = linimasaDari('DA-01').tahap.find(satu => satu.id === 'dzawilArham')!;
     const teks = tahap.langkah.map(langkah => keTeksBiasa(langkah.narasi)).join(' ');

@@ -191,7 +191,7 @@ function visualHarta(konteks: Konteks): Visual | undefined {
   return { jenis: 'harta', baris: [{ kode: 'kotor', nilai: tirkah.kotor }, ...potongan.filter(baris => baris.nilai > 0n), { kode: 'bersih', nilai: tirkah.bersih }] };
 }
 
-function visualPohon(hasil: HasilOk): Visual {
+export function visualPohon(hasil: HasilOk): Visual {
   const sorot: Record<IdOrang, PeranPohon> = {};
   for (const [id, status] of Object.entries(hasil.statusOrang)) {
     if (status.jenis === 'ahliWaris') sorot[id] = 'ahliWaris';
