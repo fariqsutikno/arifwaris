@@ -12,6 +12,7 @@ import { hapusSemuaMentah } from '../penyimpanan';
 import { akunLokal, antre, aturAkunLokal, aturPengirim, bacaAntrean, kirimAntrean, versiAntrean } from './antrean';
 import { gabung, type DataPengguna } from './gabung';
 import { dariBarisServer } from './kiriman';
+import { perluSetujuKebijakan } from './persetujuan';
 import { bacaPercobaan } from '../percobaan';
 
 export interface RepoAkun { akun: RepositoriAkun; pengguna: RepositoriPengguna; peringkat: RepositoriPeringkat; bagikan: RepositoriBagikan; /** Tanpa ini (uji, tiruan lama) AMIN tidak tersedia. */ amin?: RepositoriAmin }
@@ -23,8 +24,11 @@ export async function mulaiSinkron(repo: RepoAkun, saatDataBerubah: () => void):
     const sesi = await repo.akun.sesi();
     if (!sesi) return null;
     const pemilikLokal = akunLokal();
-    if (pemilikLokal !== sesi.userId) {
-      if (pemilikLokal) bersihkanPerangkat();
+    // Data akun lain di perangkat ini dibersihkan walau persetujuan belum ada: itu penghapusan lokal, bukan data keluar.
+    if (pemilikLokal && pemilikLokal !== sesi.userId) bersihkanPerangkat();
+    // SEC-013: tak ada data keluar sebelum persetujuan. Galat baca = belum boleh (bukan "boleh"); data tetap di perangkat dan dicoba lagi saat muat berikutnya.
+    if (!(await sudahDisetujui(repo.pengguna))) return sesi;
+    if (akunLokal() !== sesi.userId) {
       const { hasil, kirim } = gabung(dataLokal(), await dataServer(repo.pengguna));
       tulisLokal(hasil);
       aturAkunLokal(sesi.userId);
@@ -45,6 +49,9 @@ export async function mulaiSinkron(repo: RepoAkun, saatDataBerubah: () => void):
     return null;
   }
 }
+
+const sudahDisetujui = (pengguna: RepositoriPengguna): Promise<boolean> =>
+  pengguna.bacaPersetujuan().then(daftar => !perluSetujuKebijakan(daftar)).catch(() => false);
 
 export async function kirimSebelumKeluar(repo: RepoAkun, batasMs = BATAS_KIRIM_KELUAR_MS): Promise<number> {
   const batas = new Promise<number>(selesai => setTimeout(() => selesai(-1), batasMs));

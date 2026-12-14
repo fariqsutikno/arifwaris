@@ -2,7 +2,7 @@
 // Tidak setuju = keluar dari akun; kalkulator dan belajar tanpa akun tetap jalan.
 
 import { useState } from 'react';
-import type { RepoAkun } from './sinkron';
+import { mulaiSinkron, type RepoAkun } from './sinkron';
 import { VERSI_KEBIJAKAN_PRIVASI } from './persetujuan';
 import { tautanPrivasi, tautanSyarat } from '../rute';
 import { t } from '../terjemah';
@@ -23,6 +23,8 @@ export function DialogPersetujuan({ repo, saatSetuju, saatKeluar }: Props) {
       await repo.pengguna.aturPersetujuan('kebijakan_privasi', true, VERSI_KEBIJAKAN_PRIVASI);
       await repo.pengguna.aturPersetujuan('usia_18', true, VERSI_KEBIJAKAN_PRIVASI);
       saatSetuju();
+      // Sinkron yang ditahan sejak masuk baru boleh jalan sekarang (SEC-013); daftar yang sudah terbuka segar setelah pindah halaman.
+      void mulaiSinkron(repo, () => undefined);
     } catch {
       setGalat(true);
       setSedangSimpan(false);

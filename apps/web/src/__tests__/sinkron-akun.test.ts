@@ -1,5 +1,6 @@
 import { beforeEach, expect, test, vi } from 'vitest';
 import { buatMemori, buatMemoriPengguna } from '@waris/data';
+import { VERSI_KEBIJAKAN_PRIVASI } from '../akun/persetujuan';
 import { akunLokal, bacaAntrean, kirimAntrean } from '../akun/antrean';
 import { bacaIsianSoal, simpanIsianSoal } from '../isianSoal';
 import { keluarDanBersihkan, kirimSebelumKeluar, mulaiSinkron } from '../akun/sinkron';
@@ -7,9 +8,15 @@ import { bacaPelajaranSelesai, bacaProgresLatihan, catatLatihan, resetProgresBel
 
 const A = { userId: 'a', email: 'a@tes.local' };
 const B = { userId: 'b', email: 'b@tes.local' };
+const setujui = (repo: ReturnType<typeof buatMemoriPengguna>) => {
+  void repo.pengguna.aturPersetujuan('kebijakan_privasi', true, VERSI_KEBIJAKAN_PRIVASI);
+  void repo.pengguna.aturPersetujuan('usia_18', true, VERSI_KEBIJAKAN_PRIVASI);
+};
 const siapkan = (sesi: typeof A | null) => {
   const bersama = buatMemori({ sesi });
-  return { bersama, repo: buatMemoriPengguna(bersama) };
+  const repo = buatMemoriPengguna(bersama);
+  if (sesi) setujui(repo);   // uji lain mengandaikan persetujuan sudah ada
+  return { bersama, repo };
 };
 beforeEach(() => localStorage.clear());
 
@@ -46,6 +53,7 @@ test('akun lain masuk tanpa keluar: data akun lama dibersihkan, tidak digabung',
   tandaiPelajaranSelesai('milik-a');
   await mulaiSinkron(repo, vi.fn());
   bersama.masukSebagai(B);
+  setujui(repo);
   await mulaiSinkron(repo, vi.fn());
   expect(bacaPelajaranSelesai().has('milik-a')).toBe(false);
   expect(await repo.pengguna.bacaProgresBelajar()).toEqual([]);
@@ -120,4 +128,19 @@ test('reset progres menghapus latihan di akun: tidak muncul lagi setelah sinkron
   await mulaiSinkron(repo, vi.fn());
   expect(bacaProgresLatihan('kuis')).toEqual({});
   expect((await repo.pengguna.bacaProgresLatihan()).map(baris => baris.soalSlug)).toEqual(['H-01']);
+});
+
+test('SEC-013: belum setuju, atau galat baca persetujuan → tidak ada yang dibaca/ditulis ke server, data lokal utuh', async () => {
+  const { repo } = siapkan(A);
+  const jejak = [vi.spyOn(repo.pengguna, 'simpanRiwayat'), vi.spyOn(repo.pengguna, 'bacaRiwayat'), vi.spyOn(repo.pengguna, 'simpanProgresBelajar')];
+  tandaiPelajaranSelesai('lokal');
+
+  repo.pengguna.bacaPersetujuan = vi.fn().mockResolvedValue([]);
+  expect(await mulaiSinkron(repo, vi.fn())).toEqual(A);
+  repo.pengguna.bacaPersetujuan = vi.fn().mockRejectedValue(new Error('putus'));
+  expect(await mulaiSinkron(repo, vi.fn())).toEqual(A);
+
+  jejak.forEach(mata => expect(mata).not.toHaveBeenCalled());
+  expect(akunLokal()).toBeNull();
+  expect(bacaPelajaranSelesai().has('lokal')).toBe(true);
 });
