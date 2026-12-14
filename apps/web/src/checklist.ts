@@ -110,6 +110,7 @@ function jalurKeLeluhur(graf: GrafKeluarga, idDari: IdOrang, idLeluhur: IdOrang,
   return null;
 }
 const BATAS_TINGKAT_LELUHUR = 8;
+const TINGKAT_CICIT = 3;
 
 /** Jalur [orang tua, ..., leluhur]: "Ayah", "Kakek dari ayah", lebih jauh "Ayah dari kakek dari ayah". */
 function sebutLeluhur(graf: GrafKeluarga, jalur: IdOrang[]): string {
@@ -130,8 +131,12 @@ export function labelBawaan(graf: GrafKeluarga, idMayit: IdOrang, idOrang: IdOra
 function labelDasar(graf: GrafKeluarga, idMayit: IdOrang, idOrang: IdOrang, kunci?: KunciAhliWaris, singkat = false): { label: string; bernomor: string } {
   const isian = hitungIsian(graf, idMayit);
   const kunciOrang = kunci ?? (Object.entries(isian).find(([, ids]) => ids!.includes(idOrang))?.[0] as KunciAhliWaris | undefined);
-  const label = hubunganKeMayit(graf, idMayit, idOrang, kunciOrang, singkat) ?? t('hitung.kerabat');
-  const sePeran = kunciOrang ? isian[kunciOrang] ?? [] : [];
+  // Cicit (tiga tingkat di bawah mayit) memegang peran cucu di engine; sebutannya tetap "Cicit" supaya tidak terbaca cucu kedua (LAB-054).
+  const adalahCicit = (id: IdOrang) => (kunciOrang === 'CUCU_LK' || kunciOrang === 'CUCU_PR') && jalurKeLeluhur(graf, id, idMayit)?.length === TINGKAT_CICIT;
+  const cicit = adalahCicit(idOrang);
+  const label = cicit ? (kunciOrang === 'CUCU_LK' ? t('hitung.cicit_laki_laki') : t('hitung.cicit_perempuan'))
+    : hubunganKeMayit(graf, idMayit, idOrang, kunciOrang, singkat) ?? t('hitung.kerabat');
+  const sePeran = (kunciOrang ? isian[kunciOrang] ?? [] : []).filter(id => adalahCicit(id) === cicit);
   return { label, bernomor: sePeran.length > 1 ? `${label} ${sePeran.indexOf(idOrang) + 1}` : label };
 }
 

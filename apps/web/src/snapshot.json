@@ -32965,6 +32965,41 @@
    "id": "Jenis harta \"{kategori}\" tidak dikenal.",
    "ar": null,
    "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.cicit_laki_laki",
+   "halaman": "hitung",
+   "id": "Cicit laki-laki",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.cicit_perempuan",
+   "halaman": "hitung",
+   "id": "Cicit perempuan",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.pohon.tambah_dulu_pasangan",
+   "halaman": "hitung",
+   "id": "Tambah pasangan dulu",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.pohon.tambah_dulu_anak",
+   "halaman": "hitung",
+   "id": "Tambah anak dulu",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.pohon.tambah_dulu_saudara",
+   "halaman": "hitung",
+   "id": "Tambah saudara dulu",
+   "ar": null,
+   "versiTerbit": 873
   }
  ]
 }

@@ -125,6 +125,14 @@ describe('PohonKeluarga: nama hubungan', () => {
     fireEvent.click(screen.getByRole('button', { name: 'Menantu' }));
     expect(screen.getByText(/Tambahkan anaknya dulu/)).toBeTruthy();
   });
+  it('Cicit tanpa cucu: pesan disertai tautan "Tambah anak dulu" yang membuka dialog tambah anak (LAB-057)', () => {
+    render(<Uji awal={kasusAnak()} />);
+    fireEvent.click(screen.getByRole('button', { name: /Tambah mertua, menantu, ipar/ }));
+    fireEvent.click(screen.getByRole('button', { name: 'Cicit' }));
+    expect(screen.queryByRole('alert')).toBeNull();
+    fireEvent.click(screen.getByRole('button', { name: 'Tambah anak dulu' }));
+    expect(screen.getByRole('heading', { name: /Tambah anak/i })).toBeTruthy();
+  });
   it('kata "kerabat" tidak muncul di menu, tautan, atau dialog', () => {
     render(<Uji awal={kasusBaru('L')} />);
     expect(document.body.textContent).not.toMatch(/kerabat/i);

@@ -10,9 +10,14 @@ import { DialogKonfirmasi } from '../../ui/Dialog';
 import { Pilihan } from './DialogTambahOrang';
 import { t } from '../../terjemah';
 
-interface Props { kasus: Kasus; idPusat: IdOrang; hubungan: KunciHubungan; saatSelesai: (graf: GrafKeluarga) => void; saatBatal: () => void }
+// Kunci t() harus literal (dijaga tes diksi).
+const TAUTAN_TAMBAH_DULU = { pasangan: () => t('hitung.pohon.tambah_dulu_pasangan'), anak: () => t('hitung.pohon.tambah_dulu_anak'), saudara: () => t('hitung.pohon.tambah_dulu_saudara') };
 
-export function DialogTambahHubungan({ kasus, idPusat, hubungan, saatSelesai, saatBatal }: Props) {
+interface Props { kasus: Kasus; idPusat: IdOrang; hubungan: KunciHubungan; saatSelesai: (graf: GrafKeluarga) => void; saatBatal: () => void;
+  /** Perantara belum ada: tutup dialog ini dan buka dialog tambah perantara itu. */
+  saatTambahDulu?: (idOrang: IdOrang, aksi: 'pasangan' | 'anak' | 'saudara') => void }
+
+export function DialogTambahHubungan({ kasus, idPusat, hubungan, saatSelesai, saatBatal, saatTambahDulu }: Props) {
   const jalur = HUBUNGAN[hubungan];
   const [nama, setNama] = useState('');
   const [jenisKelamin, setJenisKelamin] = useState<'L' | 'P' | null>(null);
@@ -38,7 +43,14 @@ export function DialogTambahHubungan({ kasus, idPusat, hubungan, saatSelesai, sa
         <Pilihan label={hasil.pertanyaan.judul} nilai={pilihan[hasil.pertanyaan.indeks] ?? null} daftar={hasil.pertanyaan.pilihan}
           saatPilih={nilai => jawab(hasil.pertanyaan.indeks, nilai)} />
       )}
-      {galat && <p role="alert" className="isian-salah">{galat}</p>}
+      {galat && (
+        <p role="status">
+          {galat}
+          {'perluDulu' in hasil && hasil.perluDulu && saatTambahDulu && (
+            <> <button type="button" className="tautan-teks" onClick={() => saatTambahDulu(hasil.perluDulu!.idOrang, hasil.perluDulu!.aksi)}>{TAUTAN_TAMBAH_DULU[hasil.perluDulu.aksi]()}</button></>
+          )}
+        </p>
+      )}
     </DialogKonfirmasi>
   );
 }

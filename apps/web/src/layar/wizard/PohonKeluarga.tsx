@@ -64,7 +64,7 @@ export function PohonKeluarga({ kasus, ubah, maksPerBaris }: Props) {
       )}
       {hubungan && (
         <DialogTambahHubungan kasus={kasus} idPusat={kasus.graf.orang[pusat] ? pusat : kasus.graf.idPewaris} hubungan={hubungan}
-          saatBatal={() => setHubungan(null)} saatSelesai={graf => { ubah(k => ({ ...k, graf })); setHubungan(null); }} />
+          saatBatal={() => setHubungan(null)} saatTambahDulu={(id, aksi) => { setHubungan(null); setAksiDipilih({ id, aksi }); }} saatSelesai={graf => { ubah(k => ({ ...k, graf })); setHubungan(null); }} />
       )}
       {aksiDipilih?.aksi === 'hapus' && (
         <KonfirmasiHapus kasus={kasus} idOrang={aksiDipilih.id} saatBatal={selesai}
