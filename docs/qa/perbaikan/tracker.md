@@ -266,7 +266,8 @@ Format baris selesai: `- [x] Txxx ... — commit abc1234 · cek: #/rute langkah 
   LAB-025 sudah beres sebelumnya: tiap kotak centang berlabel nama orangnya ('Anak laki-laki 1', 'Ayah', 'Ibu'), grup ber-aria-labelledby pertanyaannya · cek: #/hitung → templat Ayah, ibu, dan anak → Keluarga → 'Ada yang hilang tanpa kabar?' Ya → pembaca layar membacakan nama tiap centang. Bagian 'Tidak sudah terpilih' ikut T081b.
 - [!] T082b 🧠 Khuntsa dan wafat bersamaan lewat wizard (LAB-024)
   Keputusan: temuan meminta (1) memisahkan 'Kelaminnya belum jelas' dari pilihan hidup/wafat dengan satu kalimat alasan (istilah khuntsa dan alasan 'baligh') dan (2) pintu 'Bersamaan' (gharqa/hadmā) di wizard. Kalimat alasan itu kalimat hukum baru di luar KB verbatim, dan pintu bersamaan menambah jalur masuk ke aturan gharqa. Setujukah, dan boleh kalimat alasan diambil dari docs/kb (bab 13 khuntsa, bab 12 gharqa) yang Anda tunjuk?
-- [~] T083 Pohon mini Keluarga / Navigasi Lab Hitung — LAB-026, LAB-027
+- [x] T083 Pohon mini Keluarga / Navigasi Lab Hitung — LAB-026, LAB-027
+  Selesai LAB-026 (sebagian): f9b4d1ed · menghapus paman membuang kakek-nenek penghubung yatim dari graf dan pohon (tes penghubungYatim.test.ts); keluhan 'Ayah dikembalikan hidup' tidak bisa direproduksi sebagai cacat: paman yang masih dimasukkan memang menuntut penghubungnya, jadi dibiarkan. LAB-027 beres lewat T078b: klik 'Lab Hitung' saat kasus berjalan kini membuka Awal Lab (alamat #/hitung), Back kembali ke kasus · cek: #/hitung → templat Istri dan anak → Keluarga → klik 'Lab Hitung' di nav: Awal Lab; tombol Back peramban: kembali ke langkah 3. Tanpa kunci diksi baru.
 - [ ] T084 🧠 Kasusmu #/riwayat / Kasusmu, mode العربية — LAB-028, LAB-029
 - [ ] T085 Jalan "Belajar", menu "Tambah mertua, menantu / Dialog tambah kerabat dari menu hubungan jauh — LAB-054, LAB-057
 - [ ] T086 🧠 Wizard Keluarga, Ibu "Sudah meninggal" lalu " / Hasil, dialog "Pilih madzhab" — LAB-058, LAB-059
