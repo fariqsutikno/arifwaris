@@ -32538,6 +32538,20 @@
    "id": "{penerima} penerima",
    "ar": null,
    "versiTerbit": 873
+  },
+  {
+   "kunci": "hasil.ringkasan_teks.harta_dipotong",
+   "halaman": "hasil",
+   "id": "Harta yang dibagi: {rupiah} (dari harta {kotor}, dikurangi biaya jenazah, utang, dan wasiat {potongan})",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hasil.ringkasan_teks.pembulatan",
+   "halaman": "hasil",
+   "id": "Sisa pembulatan: {rupiah}",
+   "ar": null,
+   "versiTerbit": 873
   }
  ]
 }

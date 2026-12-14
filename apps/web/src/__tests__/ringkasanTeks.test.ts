@@ -59,4 +59,10 @@ describe('teks ringkasan untuk grup keluarga', () => {
     const kasus = dengan(['AYAH', 'IBU', 'SAUDARA_KANDUNG'], { kotor: 60_000_000n, tajhiz: 0n, hutang: 0n, wasiat: 0n });
     expect(teks(kasus)).toContain('• Kakak/adik laki-laki kandung: tidak mendapat bagian. Terhalang oleh Ayah.');
   });
+  it('harta dipotong utang: menyebut harta kotor dan potongan; sisa pembulatan ikut disebut', () => {
+    const kasus = dengan(['ISTRI', 'ANAK_LK', 'ANAK_PR'], { kotor: 750_000_000n, tajhiz: 0n, hutang: 50_000_000n, wasiat: 0n });
+    const isi = teks(kasus);
+    expect(isi).toContain('Harta yang dibagi: Rp 700.000.000 (dari harta Rp 750.000.000, dikurangi biaya jenazah, utang, dan wasiat Rp 50.000.000)');
+    expect(isi).toMatch(/Sisa pembulatan: Rp \d/);
+  });
 });
