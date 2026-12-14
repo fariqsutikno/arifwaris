@@ -2,9 +2,10 @@
 // tetap; pratinjau "yang dibagi" dari hitungTirkah engine. Batal = tidak ada yang berubah.
 
 import { useEffect, useRef, useState } from 'react';
-import { hitungTirkah } from '@waris/engine';
+import { potongTirkah } from '@waris/engine';
 import { formatRupiah } from '../format';
 import type { Kasus } from '../kasus';
+import { CatatanPotongan } from '../layar/wizard/CatatanPotongan';
 import { IsianUang } from '../layar/wizard/IsianUang';
 import { t } from '../terjemah';
 
@@ -14,7 +15,7 @@ export function ModalUbahHarta({ kasus, saatSimpan, saatTutup, saatBukaKewajiban
   const [kotor, setKotor] = useState(kasus.tirkah.kotor);
   const wadah = useRef<HTMLDivElement>(null);
   useEffect(() => { wadah.current?.querySelector<HTMLInputElement>('input')?.focus(); }, []);
-  const { jejak } = hitungTirkah({ ...kasus.tirkah, kotor });
+  const potongan = potongTirkah({ ...kasus.tirkah, kotor });
 
   return (
     <div className="modal-latar" onClick={event => { if (event.target === event.currentTarget) saatTutup(); }}>
@@ -25,16 +26,16 @@ export function ModalUbahHarta({ kasus, saatSimpan, saatTutup, saatBukaKewajiban
           <IsianUang id="ubah-harta" label={t('hitung.harta_peninggalan')} nilai={kotor} saatUbah={setKotor} besar />
           {kasus.rincianHarta && <p className="catatan-info">{t('hitung.rincian_per_jenis_akan_diganti_dengan')}</p>}
           <div className="hitungan-berjalan">
-            <div className="potongan"><span>{t('hitung.pengurusan_jenazah')}</span><span>−{formatRupiah(jejak.tajhiz)}</span></div>
-            <div className="potongan"><span>{t('hitung.hutang')}</span><span>−{formatRupiah(jejak.hutang)}</span></div>
-            <div className="potongan"><span>{t('hitung.wasiat')}</span><span>−{formatRupiah(jejak.wasiatDipakai)}</span></div>
-            <div className="garis-total"><b>{t('hitung.dibagi_ke_ahli_waris')}</b><b className="hitungan-total">{formatRupiah(jejak.bersih)}</b></div>
+            <div className="potongan"><span>{t('hitung.pengurusan_jenazah')}</span><span>−{formatRupiah(potongan.tajhizTerbayar)}</span></div>
+            <div className="potongan"><span>{t('hitung.hutang')}</span><span>−{formatRupiah(potongan.hutangTerbayar)}</span></div>
+            <div className="potongan"><span>{t('hitung.wasiat')}</span><span>−{formatRupiah(potongan.wasiatTerbayar)}</span></div>
+            <div className="garis-total"><b>{t('hitung.dibagi_ke_ahli_waris')}</b><b className="hitungan-total">{formatRupiah(potongan.bersih)}</b></div>
           </div>
           <p className="caption-isian">
             {t('hitung.biaya_jenazah_hutang_dan_wasiat_tidak')}{' '}
             <button type="button" className="tautan-teks" onClick={saatBukaKewajiban}>{t('hitung.mau_ubah_juga_buka_langkah_kewajiban')}</button>
           </p>
-          {jejak.bersih === 0n && kotor > 0n && <p className="peringatan-isian" role="status">{t('hitung.hutang_dan_biaya_jenazah_menghabiskan_seluruh_harta')}</p>}
+          <CatatanPotongan potongan={potongan} />
         </div>
         <footer className="kaki-modal">
           <button type="button" className="aw-btn aw-btn-ghost aw-btn-sm" onClick={saatTutup}>{t('umum.batal')}</button>

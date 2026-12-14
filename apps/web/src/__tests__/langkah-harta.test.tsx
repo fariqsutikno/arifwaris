@@ -71,6 +71,30 @@ it('kewajiban: hitungan berjalan dari engine, wasiat lebih dari 1/3 dipangkas', 
   const awal = { ...kasusBaru('L'), tirkah: { kotor: 90_000_000n, tajhiz: 0n, hutang: 0n, wasiat: 0n } };
   render(<Uji Langkah={LangkahKewajiban} awal={awal} />);
   fireEvent.change(screen.getByLabelText('Wasiat'), { target: { value: '60000000' } });
-  expect(screen.getByRole('status').textContent).toMatch(/dipangkas jadi Rp 30.000.000/);
+  expect(screen.getByRole('status').textContent).toMatch(/dipangkas ke sepertiga\. Kelebihan sampai Rp 30\.000\.000 hanya bisa berlaku bila semua ahli waris menyetujuinya sesudah pewaris wafat/);
   expect(screen.getByText('Rp 60.000.000', { selector: '.hitungan-total' })).toBeTruthy();
+});
+
+const JT = 1_000_000n;
+const tirkahUji = (kotor: bigint, tajhiz: bigint, hutang: bigint, wasiat: bigint) => ({ ...kasusBaru('L'), tirkah: { kotor: kotor * JT, tajhiz: tajhiz * JT, hutang: hutang * JT, wasiat: wasiat * JT } });
+const teksCatatan = () => screen.queryAllByRole('status').map(el => el.textContent).join(' | ');
+
+it('kewajiban melebihi harta [LAB-052]: hutang hanya dari sisa setelah jenazah, selisih disebut', () => {
+  render(<Uji Langkah={LangkahKewajiban} awal={tirkahUji(100n, 60n, 50n, 0n)} />);
+  expect(teksCatatan()).toContain('Hutang terbayar Rp 40.000.000 · tidak tertutup tirkah Rp 10.000.000');
+  expect(teksCatatan()).toContain('Harta habis untuk biaya jenazah dan hutang, jadi tidak ada wasiat dan pembagian waris.');
+  expect(screen.getByText('−Rp 40.000.000')).toBeTruthy();
+});
+
+it('hutang melebihi harta [LAB-009]: wasiat tak terbayar dan tanpa janji persetujuan ahli waris', () => {
+  render(<Uji Langkah={LangkahKewajiban} awal={tirkahUji(100n, 0n, 150n, 50n)} />);
+  expect(teksCatatan()).toContain('Hutang terbayar Rp 100.000.000 · tidak tertutup tirkah Rp 50.000.000');
+  expect(teksCatatan()).not.toMatch(/menyetujuinya/);
+  expect(screen.getByText('Rp 0', { selector: '.hitungan-total' })).toBeTruthy();
+});
+
+it('wasiat melebihi harta [LAB-053]: kelebihan hanya sampai sisa, bagian di atas sisa tak terpenuhi', () => {
+  render(<Uji Langkah={LangkahKewajiban} awal={tirkahUji(100n, 0n, 0n, 200n)} />);
+  expect(teksCatatan()).toContain('Kelebihan sampai Rp 66.666.667 hanya bisa berlaku');
+  expect(teksCatatan()).toContain('Bagian wasiat di atas Rp 100.000.000 tidak bisa dipenuhi dari tirkah.');
 });

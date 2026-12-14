@@ -32258,6 +32258,34 @@
    "id": "Baca pelajaran penghalang waris",
    "ar": null,
    "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.kewajiban.tak_tertutup",
+   "halaman": "hitung",
+   "id": "{pos} terbayar {terbayar} · tidak tertutup tirkah {kurang}",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.kewajiban.harta_habis",
+   "halaman": "hitung",
+   "id": "Harta habis untuk biaya jenazah dan hutang, jadi tidak ada wasiat dan pembagian waris.",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.kewajiban.ijazah",
+   "halaman": "hitung",
+   "id": "Wasiat dipangkas ke sepertiga. Kelebihan sampai {lebih} hanya bisa berlaku bila semua ahli waris menyetujuinya sesudah pewaris wafat; kalkulator ini tidak menghitung persetujuan itu.",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.kewajiban.wasiat_melebihi_sisa",
+   "halaman": "hitung",
+   "id": "Bagian wasiat di atas {sisa} tidak bisa dipenuhi dari tirkah.",
+   "ar": null,
+   "versiTerbit": 873
   }
  ]
 }
