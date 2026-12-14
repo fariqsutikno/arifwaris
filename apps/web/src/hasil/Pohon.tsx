@@ -54,7 +54,8 @@ export function Pohon({ graf, ringkasan, urutanWafat, bentuk, sedangMenebak, sem
     const halang = terhalang.get(id);
     const nama = id === graf.idPewaris ? orang.nama ?? t('hitung.almarhum') : namaOrang(graf, ringkasan.statusOrang, id);
     // C5-2/C5-3: simpul penghubung disebut menurut hubungannya; yang meninggal bergaris abu dengan keterangan, bukan pucat atau dicoret.
-    if (orang.penghubung) return { kelas: 'penghubung', tambahan: 'meninggal', peran: keteranganMeninggal('lebihDulu', tahunWafat?.(id)), nama: sebut(id) };
+    // HSL-143: penghubung dibuat sistem untuk menyambung generasi; pohon tak menyatakan fakta yang tak diberikan pengguna, jadi bukan "meninggal sebelum almarhum".
+    if (orang.penghubung) return { kelas: 'penghubung', peran: tahunWafat?.(id) ? keteranganMeninggal('lebihDulu', tahunWafat(id)) : t('hitung.pohon.penghubung_tak_disebut'), nama: sebut(id) };
     if (id === graf.idPewaris) return { kelas: 'almarhum', peran: orang.nama ? t('hitung.almarhum') : '', nama };
     if (almarhum) return { kelas: 'meninggal', peran: keteranganMeninggal('sesudah', tahunWafat?.(id)), nama };
     if (orang.statusHidup === 'wafat') return { kelas: 'meninggal', peran: keteranganMeninggal('lebihDulu', tahunWafat?.(id)), nama };

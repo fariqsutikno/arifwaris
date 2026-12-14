@@ -32881,6 +32881,13 @@
    "id": "Tidak mewarisi",
    "ar": null,
    "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.pohon.penghubung_tak_disebut",
+   "halaman": "hitung",
+   "id": "tidak disebut di kasus ini",
+   "ar": null,
+   "versiTerbit": 873
   }
  ]
 }
