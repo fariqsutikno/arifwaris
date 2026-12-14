@@ -8,6 +8,7 @@ import { createPortal } from 'react-dom';
 import { keTeksBiasa, type Linimasa } from '@waris/explain';
 import { Ikon } from '../ui/Ikon';
 import { lamaBacaMs, ucapkan, useAdaSuaraIndonesia } from './narasiSuara';
+import { tutupRupiah } from './tutupRupiah';
 import { TabelLangkah } from './TabelLangkah';
 import { TampilanSinema } from './TampilanSinema';
 import { TampilanTeks } from './TampilanTeks';
@@ -37,8 +38,9 @@ const KECEPATAN = [1, 1.25, 1.5, 0.75] as const;
 const JEDA_ANTAR_LANGKAH_MS = 700;
 const DIAM_SEBELUM_MEMUDAR_MS = 3000;
 
-export function LangkahDemiLangkah({ linimasa, babak, ringkasanAkhir, dataPeran, sembunyiNominal, pohon, saatTutup }: Props) {
+export function LangkahDemiLangkah({ linimasa: linimasaAsli, babak, ringkasanAkhir, dataPeran, sembunyiNominal, pohon, saatTutup }: Props) {
   const wadah = useRef<HTMLDivElement>(null);
+  const linimasa = useMemo(() => (sembunyiNominal ? tutupRupiah(linimasaAsli) : linimasaAsli), [linimasaAsli, sembunyiNominal]);
   const urutan = useMemo(() => urutanLinimasa(linimasa), [linimasa]);
   const [indeks, setIndeks] = useState(0);
   const [semua, setSemua] = useState(false);

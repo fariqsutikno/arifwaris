@@ -32223,6 +32223,13 @@
    "id": "Penyimpanan di perangkat ini penuh atau dimatikan, jadi perubahan terbaru tidak tersimpan dan bisa hilang saat halaman dimuat ulang. Unduh berkas kasus dari layar Hasil, atau kosongkan ruang penyimpanan peramban.",
    "ar": null,
    "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.nominal_dalam_narasi_disembunyikan",
+   "halaman": "hitung",
+   "id": "sejumlah itu",
+   "ar": null,
+   "versiTerbit": 873
   }
  ]
 }
