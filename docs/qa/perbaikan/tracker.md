@@ -28,9 +28,9 @@ Format baris selesai: `- [x] Txxx ... — commit abc1234 · cek: #/rute langkah 
 - [x] T009 Panah 'menghalangi' di Langkah demi langkah selalu kosong — HSL-174   — commit 1b367e2c · cek: Hasil kasus ayah+ibu+2 saudara kandung → Langkah demi langkah → tahap "Siapa yang mewarisi": label "menghalangi" dan panah di pohon
   Petunjuk: LangkahDemiLangkah.tsx:72 panah: []
 - [x] T010 Sembunyikan nominal jebol di sinema dan suara — HSL-055 — commit 990c29e5 · cek: #/hasil → Sembunyikan nominal → Langkah demi langkah (Teks, Sinema, Tampilkan semua): tak ada 'RpNN', narasi memakai 'sejumlah itu', suara tak mengucapkan angka
-- [~] T011 Narasi sinema harta sebagian (keputusan pemilik sudah ada di laporan) — HSL-050  
+- [x] T011 Narasi sinema harta sebagian (keputusan pemilik sudah ada di laporan) — HSL-050   — commit ded361df · cek: #/hasil kasus dengan 'Sudah ada yang menerima sebagian?' terisi → Langkah demi langkah → tahap 'Sisa bagian setelah penerimaan di muka': tak ada kalimat 'dihitung dari sisanya', ada baris sisa hak per orang
   Petunjuk: teks lewat diksi, bukan hardcode
-- [ ] T012 Dialog Kasusmu tak terjangkau di 390 — VIS-001
+- [~] T012 Dialog Kasusmu tak terjangkau di 390 — VIS-001
 - [ ] T013 Kanal 'Laporkan' benar-benar sampai — BRD-001
 - [ ] T014 Jawaban FAQ privasi sesuai kenyataan — CPY-001
 - [ ] T015 🧠 Kewajiban melebihi harta + janji 'setuju semua ahli waris' — LAB-009, LAB-052, LAB-053  
