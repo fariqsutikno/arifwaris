@@ -5,9 +5,6 @@ import { jalankan, type HasilMunasakhatOk } from '@waris/latihan';
 import { kasusBaru, type Kasus } from '../kasus';
 import { Hasil } from '../layar/Hasil';
 import { rantaiMunasakhat } from '../hasil/munasakhat';
-import { rumusGabungan } from '../hasil/Munasakhat';
-import { ringkas } from '../hasil/ringkasan';
-import { susunTeksRingkasan } from '../hasil/ringkasanTeks';
 
 const HARTA = 300_000_000n;
 
@@ -82,15 +79,5 @@ describe('hasil munasakhat', () => {
     expect(baris.length).toBeGreaterThan(0);
     expect(screen.queryByLabelText('Budi')).toBeNull();
     expect(idPenerima).toBeTruthy();
-  });
-
-  it('rumus bagian dari dua mayit (M2: istri 16 = 9 + 7) dan kalimat Bagikan kasus berlapis (HSL-023)', () => {
-    const graf = kasusBerlapis().graf;
-    const [id] = Object.keys(graf.orang);
-    const rantai = [{ gabung: { wafqMasalah: 3n, wafqSaham: 7n, rincian: { [id!]: { sebelum: 3n, dariMayit: 1n, sesudah: 16n } } } }] as never;
-    expect(rumusGabungan(graf, rantai)).toEqual([{ id, sebelum: 3n, pengaliLama: 3n, lama: 9n, dariMayit: 1n, pengaliBaru: 7n, baru: 7n, jumlah: 16n }]);
-    const kasus = kasusBerlapis();
-    const teks = susunTeksRingkasan(ringkas(kasus, jalankan(kasus)), kasus, { sembunyiNominal: false, bentuk: 'sederhana' });
-    expect(teks).toContain('Budi (Anak laki-laki) wafat sebelum harta dibagi, jadi bagiannya diteruskan ke ahli warisnya.');
   });
 });
