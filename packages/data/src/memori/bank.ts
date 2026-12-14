@@ -11,8 +11,13 @@ function hashFnv(teks: string): number {
   return nilai >>> 0;
 }
 
-export function buatMemoriBank(): RepositoriBankSoal & RepositoriAturanPengecoh {
+/**
+ * `urutanDariNomor` = terjemahan teks nomor ke urutan (@waris/latihan; paket data tidak mengimpornya). Tanpa itu `soalDariNomor`
+ * selalu null, seperti nomor yang belum pernah diberikan.
+ */
+export function buatMemoriBank(urutanDariNomor: (teks: string) => number | null = () => null): RepositoriBankSoal & RepositoriAturanPengecoh {
   const tabel = new Map<string, BarisBankSoal>();
+  const nomor: string[] = [];
   const disetujui = new Set<string>();
   const urutAcak = (daftar: BarisBankSoal[], benih: string, jumlah: number) => daftar
     .map(baris => ({ kode: baris.kode, urut: hashFnv(benih + '|' + baris.kode) }))
@@ -52,5 +57,14 @@ export function buatMemoriBank(): RepositoriBankSoal & RepositoriAturanPengecoh 
       return susunRingkasan([...hitung.values()]);
     },
     async segarkanRingkasan() {},
+    async soalDariNomor(teks) {
+      const urutan = urutanDariNomor(teks);
+      return urutan === null ? null : nomor[urutan - 1] ?? null;
+    },
+    async urutanNomorSoal(soalId) {
+      if (!tabel.has(soalId)) return null;
+      if (!nomor.includes(soalId)) nomor.push(soalId);
+      return nomor.indexOf(soalId) + 1;
+    },
   };
 }
