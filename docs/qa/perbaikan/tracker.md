@@ -252,7 +252,10 @@ Format baris selesai: `- [x] Txxx ... — commit abc1234 · cek: #/rute langkah 
   Selesai LAB-017: 40246824 · cek: #/hitung (kasus baru) → Pintu 'Mau menghitung apa?': dua tombol biasa (bukan radio), Tab menjangkau keduanya, Enter memilih. Penggantian kata 'Coba kasus rekaan' vs 'Kasus keluargamu' tidak dilakukan (mengubah teks yang sudah ada; usul untuk pemilik). Tanpa kunci diksi baru.
 - [ ] T078b Back per langkah wizard dan alamat langkah sinkron (LAB-016)
   Sisa LAB-016: `history.replaceState` di Aplikasi.tsx:179 diganti `pushState` saat layar/langkah berubah, plus efek hashchange untuk id yang sama (langkah/layar dari URL → KE_LANGKAH/KE_LAYAR) supaya Back/ubah alamat di langkah yang sama mengubah layar; butuh uji di browser.
-- [~] T079 Langkah 1, nama almarhum / Langkah Harta, mode "Rinci per jenis" — LAB-018, LAB-019
+- [x] T079a Nama almarhum dibatasi; galat harta 0 satu kalimat (LAB-018, LAB-019 sebagian)
+  Selesai LAB-018, LAB-019 (galat ganda): 20d3c391 · cek: #/hitung → langkah 1: ketik/tempel 10.000 huruf di nama → terpotong 60, halaman tidak melebar; nama hanya spasi dianggap kosong; kolom nama orang di Keluarga juga maks 60. Langkah Harta (Total atau Rinci) kosong → Lanjut: kalimat galat inline sama dengan bar bawah. Tanpa kunci diksi baru (kunci hitung.harta_wajib_isi tidak lagi dipakai)
+- [!] T079b 🧠 Izinkan melewati harta (tampilkan pecahan saja) (LAB-019 sisa)
+  Keputusan: temuan menyarankan 'lewati harta, tampilkan pecahan saja' karena pengguna yang hanya ingin pecahan dipaksa mengarang angka, sementara templat sudah boleh masuk Hasil dengan harta Rp 0. Itu mengubah aturan wizard (harta wajib > 0) dan Hasil tanpa kolom nominal. Setujukah, dan bagaimana Hasil memberi tahu bahwa nominal tidak dihitung?
 - [ ] T080 Dialog "Hapus Suami?", dialog Kasusmu (Beri n / Wizard, kartu Anak setelah Istri hamil — LAB-020, LAB-021
 - [ ] T081 Pertanyaan "apakah Ibu/Istri sedang hamil?" / Dialog "Janin Ibu dari siapa?" — LAB-022, LAB-023
 - [ ] T082 Khuntsa dan wafat bersamaan via wizard / Pertanyaan "Ada yang hilang tanpa kabar?" → d — LAB-024, LAB-025
