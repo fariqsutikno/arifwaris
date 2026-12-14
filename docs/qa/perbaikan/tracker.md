@@ -11,11 +11,11 @@ Format baris selesai: `- [x] Txxx ... — commit abc1234 · cek: #/rute langkah 
 
 ## Gelombang 1: buntu, data salah, celah
 
-- [~] T001 Simpul pohon di wizard bisa diketuk — LAB-079  
+- [x] T001 Simpul pohon di wizard bisa diketuk — LAB-079 — commit f740c006 · cek: #/hitung jalan Belajar, langkah 3: ketuk simpul pohon membuka menu
   Petunjuk: komponen.css:1206 .pratinjau-isi{pointer-events:none}
-- [~] T002 Kartu 'Saudara laki-laki kakek' tidak buntu: satu sumber daftar bagian — LAB-001, LAB-087  
+- [x] T002 Kartu 'Saudara laki-laki kakek' tidak buntu: satu sumber daftar bagian — LAB-001, LAB-087 — commit a0d85675 · cek: #/hitung langkah 3, kakek dari ayah wafat: kartu saudara kakek kini punya Ya/Tidak
   Petunjuk: KanvasKeluarga.tsx:34 BAGIAN_YA_TIDAK vs isianBagian.ts:17
-- [ ] T003 Orang berstatus 'Belum tahu' tidak lolos diam-diam ke Periksa — LAB-002
+- [~] T003 Orang berstatus 'Belum tahu' tidak lolos diam-diam ke Periksa — LAB-002
 - [ ] T004 Nominal harta tidak jadi ×100 — LAB-003  
   Petunjuk: IsianUang.tsx:51; juga modal 'Ubah harta' di Hasil
 - [ ] T005 Hapus kasus tidak hidup lagi — LAB-010
