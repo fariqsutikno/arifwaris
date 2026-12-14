@@ -8,6 +8,7 @@ import { KATEGORI_HARTA_TEKS, TEKS_HARTA } from '../../konten/harta';
 import { DialogKonfirmasi } from '../../ui/Dialog';
 import { IsianUang } from './IsianUang';
 import { t } from '../../terjemah';
+import { alasanBelumLengkap } from './validasi';
 
 interface Props { kasus: Kasus; ubah: (fungsiUbah: (kasus: Kasus) => Kasus) => void; tandaiKurang?: boolean }
 
@@ -17,7 +18,8 @@ export function LangkahHarta({ kasus, ubah, tandaiKurang = false }: Props) {
   const [cara, setCara] = useState<'total' | 'rinci'>(kasus.rincianHarta ? 'rinci' : 'total');
   const [tanyaKosongkan, setTanyaKosongkan] = useState(false);
   const [ketukan, setKetukan] = useState<{ kali: number; tambahan: bigint; total: bigint }>();
-  const galatTotal = tandaiKurang && kasus.tirkah.kotor <= 0n ? t('hitung.harta_wajib_isi') : undefined;
+  // Kalimat yang sama dengan bar bawah (satu sumber: validasi), supaya galat harta 0 tidak tampil dua versi [LAB-019].
+  const galatTotal = (tandaiKurang && alasanBelumLengkap(kasus, 2)) || undefined;
   // Ketikan atau kosongkan membuat baris "sekarang ..." basi, jadi dibuang.
   const ketikTotal = (kotor: bigint) => { setKetukan(undefined); aturTotal(kotor); };
   const tambahCepat = (nilai: bigint) => {

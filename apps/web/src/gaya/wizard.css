@@ -1,6 +1,6 @@
 /* Wizard ArifLab: kerangka hero gelap (dari beranda.css) + lembar krem yang menimpa hero, seperti sesi kuis Latihan.
    Stepper bulat berhubung garis di dalam hero; panggung pohon gelap di samping isian. Gerak hanya transform/opacity. */
-.halaman-wizard{--sisi:16px;padding:0 0 120px}
+.halaman-wizard{--sisi:16px;padding:0 0 120px;overflow-wrap:anywhere}
 @media (min-width:981px){.halaman-wizard{--sisi:max(24px,calc((100% - 1320px)/2))}}
 
 .halaman-wizard>.hero-wizard{display:block;padding:92px var(--sisi) 64px}

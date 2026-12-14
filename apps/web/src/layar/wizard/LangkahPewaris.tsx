@@ -8,6 +8,7 @@ import type { Kasus, Pintu, TanggalKira } from '../../kasus';
 import { namaSingkat } from '../../keadaanOrang';
 import { IsianTahun } from '../keluarga/IsianTahun';
 import { PertanyaanPintu } from './PertanyaanPintu';
+import { BATAS_NAMA_HURUF } from '../../pewaris';
 import { t } from '../../terjemah';
 
 interface Props {
@@ -60,7 +61,7 @@ export function LangkahPewaris({ kasus, saatPilih, saatGantiDanKosongkan, saatUb
 export function IsianNamaAlmarhum({ nama, saatUbah }: { nama: string; saatUbah: (nama: string) => void }) {
   return (
     <label className="isian isian-nama-almarhum"><span>{t('hitung.nama_almarhum_tanya')} <span className="opsional">{t('hitung.boleh_dikosongkan')}</span></span>
-      <input value={nama} autoComplete="off" onChange={event => saatUbah(event.target.value)} />
+      <input value={nama} maxLength={BATAS_NAMA_HURUF} autoComplete="off" onChange={event => saatUbah(event.target.value)} />
     </label>
   );
 }
