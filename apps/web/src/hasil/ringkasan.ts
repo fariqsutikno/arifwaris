@@ -101,7 +101,8 @@ export function persenTeks(saham: bigint, penyebut: bigint): string {
 /** Kartu pembulatan hanya muncul bila pembagian dengan pembulatan Rp 1 masih menyisakan sisa (tidak habis dibagi). */
 export function adaTidakPas(kasus: Kasus): boolean {
   const tampil = jalankan({ ...kasus, satuanPembulatan: 1n });
-  if ((tampil.jenis !== 'biasa' && tampil.jenis !== 'munasakhat') || tampil.hasil.status !== 'OK') return false;
+  // Taqdir (haml, mafqud, khuntsa) ikut: bagian yang cair dan yang ditahan harus menutup ke total harta (HSL-024).
+  if ((tampil.jenis !== 'biasa' && tampil.jenis !== 'munasakhat' && tampil.jenis !== 'taqdir') || tampil.hasil.status !== 'OK') return false;
   return tampil.hasil.pembulatan.sisaPembulatan > 0n;
 }
 
