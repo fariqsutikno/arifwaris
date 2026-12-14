@@ -1631,7 +1631,7 @@ table.faraidh.ringkas{min-width:0}
 .kemajuan-ldl .ruas i.lewat{background:var(--aksen)}.kemajuan-ldl .ruas i.kini{background:#ffb08a}
 .kontrol-ldl{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:4px}
 .tautan-ldl{background:none;border:0;padding:0;font:600 14px var(--font-sans);text-decoration:underline;text-underline-offset:3px;cursor:pointer;color:inherit}
-.tautan-ldl:disabled{opacity:.3;cursor:default}
+.tautan-ldl:disabled,.tautan-ldl[aria-disabled=true]{opacity:.3;cursor:default}
 .kontrol-ldl .tautan-ldl{min-height:44px;padding:0 10px}
 .lainnya-ldl{position:absolute;inset-inline:0;bottom:0;z-index:2;background:var(--surface-raised);border-radius:22px 22px 0 0;box-shadow:0 -12px 40px rgba(0,0,0,.25);padding:14px 18px 20px;max-height:80%;overflow:auto}
 .atas-lainnya{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;color:var(--ink)}

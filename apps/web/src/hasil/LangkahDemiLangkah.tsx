@@ -70,7 +70,8 @@ export function LangkahDemiLangkah({ linimasa: linimasaAsli, babak, ringkasanAkh
   useEffect(() => {
     const semula = document.body.style.overflow;
     document.body.style.overflow = 'hidden';
-    wadah.current?.querySelector<HTMLButtonElement>('[data-tutup]')?.focus();
+    // HSL-096: fokus awal di aksi yang diharapkan Spasi/Enter (Putar di Sinema, Lanjut di Teks), bukan Tutup yang menutup layar tanpa pesan.
+    wadah.current?.querySelector<HTMLButtonElement>(sinema ? '.tombol-putar' : '.aw-btn-primary')?.focus();
     return () => { document.body.style.overflow = semula; };
   }, []);
 
@@ -85,7 +86,8 @@ export function LangkahDemiLangkah({ linimasa: linimasaAsli, babak, ringkasanAkh
 
   // Putar otomatis: bacakan narasi (atau tunggu lama baca bila tak ada suara Indonesia), jeda, lanjut ke langkah berikut.
   useEffect(() => {
-    if (!sinema || !bermain) return;
+    // HSL-098: film berhenti selama panel Lainnya atau lapisan Pohon/Tabel terbuka, lanjut (dari awal langkah itu) saat ditutup.
+    if (!sinema || !bermain || lainnyaTerbuka || lapisan) return;
     const teks = keTeksBiasa(linimasa.tahap[posisi.tahap]!.langkah[posisi.langkah]!.narasi);
     let jedaBerikut = 0;
     const lanjutkan = () => {
@@ -97,7 +99,7 @@ export function LangkahDemiLangkah({ linimasa: linimasaAsli, babak, ringkasanAkh
     if (suaraNyala && adaSuara && !merekam) batalUcap = ucapkan(teks, kecepatan, lanjutkan);
     else tungguBaca = window.setTimeout(lanjutkan, lamaBacaMs(teks, kecepatan));
     return () => { batalUcap?.(); window.clearTimeout(tungguBaca); window.clearTimeout(jedaBerikut); };
-  }, [sinema, bermain, indeks, kecepatan, suaraNyala, adaSuara, merekam, linimasa, posisi.tahap, posisi.langkah, terakhir]);
+  }, [sinema, bermain, indeks, kecepatan, suaraNyala, adaSuara, merekam, lainnyaTerbuka, lapisan, linimasa, posisi.tahap, posisi.langkah, terakhir]);
 
   // Bar bawah memudar setelah diam, hanya saat diputar; gerak atau ketukan memunculkannya lagi.
   useEffect(() => {
@@ -145,7 +147,11 @@ export function LangkahDemiLangkah({ linimasa: linimasaAsli, babak, ringkasanAkh
   };
   // Di `document` (bukan akar dialog) agar Esc dan panah tetap bekerja walau fokus jatuh di luar; Tab dijebak di dalam dialog (WCAG 2.4.3).
   const saatKunci = (event: KeyboardEvent) => {
-    if (event.key === 'Escape') { if (lapisan) setLapisan(null); else if (lainnyaTerbuka) setLainnyaTerbuka(false); else saatTutup(); }
+    const dibelakangPanel = lainnyaTerbuka || !!lapisan;
+    const diTombol = event.target instanceof HTMLElement && !!event.target.closest('button, a, input, select, textarea');
+    if (event.key === ' ' && sinema && !semua && !dibelakangPanel && !diTombol) { event.preventDefault(); setBermain(!bermain); }
+    else if (event.key === 'Escape') { if (lapisan) setLapisan(null); else if (lainnyaTerbuka) setLainnyaTerbuka(false); else saatTutup(); }
+    else if (dibelakangPanel && event.key.startsWith('Arrow')) return;
     else if (event.key === 'ArrowRight' && !semua) maju();
     else if (event.key === 'ArrowLeft' && !semua) mundur();
     else if (event.key === 'Tab') jebakTab(event, wadah.current);
@@ -194,7 +200,7 @@ export function LangkahDemiLangkah({ linimasa: linimasaAsli, babak, ringkasanAkh
           <div className="kontrol-ldl"><button type="button" className="tautan-ldl" onClick={() => setSemua(false)}>{t('langkah.satu_per_satu')}</button></div>
         ) : (
           <div className="kontrol-ldl">
-            <button type="button" className="tautan-ldl" disabled={indeks === 0} onClick={mundur}>{t('umum.kembali')}</button>
+            <button type="button" className="tautan-ldl" aria-disabled={indeks === 0} onClick={mundur}>{t('umum.kembali')}</button>
             {sinema && (
               <button type="button" className="tombol-putar" onClick={() => setBermain(!bermain)} aria-pressed={bermain}
                 aria-label={bermain ? t('langkah.jeda_otomatis') : t('langkah.putar_otomatis')}><Ikon nama={bermain ? 'jeda' : 'putar'} /></button>
