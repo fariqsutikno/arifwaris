@@ -1751,6 +1751,13 @@ button.baris-bagian>svg{color:var(--ink-muted)}
 
 /* Kepala kolom tabel bisa diketuk (acuan mockup): kolom terpilih oranye, hitungannya di kotak bawah tabel. Prosa "Dasar" menunggu rujukan KB. */
 .faraidh th.kolom-ketuk{cursor:pointer}
+/* Tombol/teks yang hanya dibaca pembaca layar dan tetap bisa difokus (tampil bergaris saat fokus pada induknya). */
+.hanya-pembaca{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+.faraidh th{position:relative}
+.faraidh th:focus-within{outline:3px solid var(--primary);outline-offset:-3px}
+.faraidh .orang-tombol{display:block;width:100%;padding:0;border:0;background:none;color:inherit;font:inherit;text-align:start;cursor:pointer}
+.faraidh .orang-tombol:focus-visible{outline:3px solid var(--primary);outline-offset:2px;border-radius:4px}
+.tabel-materi tbody th{background:none;font-weight:600}
 .faraidh th.kolom-ketuk.dipilih{background:var(--aksen-soft,#fdeadf);box-shadow:inset 0 -3px 0 var(--aksen)}
 .kotak-kolom{margin-top:10px;padding:12px 14px;border:1px solid var(--divider);border-radius:14px;background:var(--surface-raised);font-size:14.5px;line-height:1.5}
 .kotak-kolom p{margin:4px 0 0}
@@ -1975,11 +1982,3 @@ table.faraidh{font-size:15.5px}
 
 @media (max-width:480px){.piutang-ahli-waris .kolom-bagian{display:none}}
 .versi-aplikasi { font-size: .8rem; opacity: .7; font-variant-numeric: tabular-nums; }
-
-/* Tombol/teks yang hanya dibaca pembaca layar dan tetap bisa difokus (tampil bergaris saat fokus pada induknya). */
-.hanya-pembaca{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
-.faraidh th{position:relative}
-.faraidh th:focus-within{outline:3px solid var(--primary);outline-offset:-3px}
-.faraidh .orang-tombol{display:block;width:100%;padding:0;border:0;background:none;color:inherit;font:inherit;text-align:start;cursor:pointer}
-.faraidh .orang-tombol:focus-visible{outline:3px solid var(--primary);outline-offset:2px;border-radius:4px}
-.tabel-materi tbody th{background:none;font-weight:600}
