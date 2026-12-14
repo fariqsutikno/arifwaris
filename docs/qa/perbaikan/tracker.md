@@ -92,7 +92,7 @@ Format baris selesai: `- [x] Txxx ... — commit abc1234 · cek: #/rute langkah 
   Selesai: a01c434a · cek: #/sesi?p=P1, hapus "Fatimah" → log tanpa nama/nominal
 - [!] T029 Hasil setelah "Ubah jumlah" / Hasil, "Ubah jumlah" dan "Reset skenario" — HSL-001, HSL-002
   Keputusan: HSL-001 sudah dikerjakan di branch claude/saran-web-jurnal (hasil/perubahan.ts + PanelPerubahan + tautan 'Kembali' di Hasil.tsx, W-02), belum ter-merge ke sini; mengerjakannya lagi akan bentrok di Hasil.tsx. Pertanyaan: (a) tunggu merge branch itu lalu kerjakan sisa HSL-002 (susunan awal bertahan setelah muat ulang/tutup kasus — panel itu hanya hidup di memori halaman; 'Reset skenario' tetap membuka kasus baru dan menyimpan isian sekarang sebagai 'data belum lengkap'), atau (b) saya duplikasi di sini? Usul saya: (a).
-- [ ] T030 🧠 Hasil, modal orang "Ubah jumlah" / Hasil, kartu "Bandingkan madzhab" — HSL-003, HSL-004
+- [~] T030 🧠 Hasil, modal orang "Ubah jumlah" / Hasil, kartu "Bandingkan madzhab" — HSL-003, HSL-004
 - [ ] T031 Tabel faraidh, akdariyyah (B12) dan jadd wal  / Qarib masy'um (B17) — HSL-005, HSL-006
 - [ ] T032 🧠 Madzhab Hanbali, musyarrakah (B13) / Hasil Hanafi (B04, B12) — HSL-007, HSL-008
 - [ ] T033 🧠 Hero Hasil dan kaki halaman, madzhab non-Syaf / Lab Hitung → Hasil, dzawil arham dan cicit (B — HSL-009, HSL-010
