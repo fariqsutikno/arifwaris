@@ -58,7 +58,7 @@ Format baris selesai: `- [x] Txxx ... — commit abc1234 · cek: #/rute langkah 
 
 - [x] T022a 🧠 Modul sesi penelitian (tanpa pemasangan) — RIS-001 — commit 331c1fe6 · `apps/web/src/sesiPenelitian.ts` + tes (kode sah, bersihkan penyimpanan+IndexedDB, log tanpa isi input, CSV/nama berkas, unduh).
 - [p] T022b 🧠 Pasang sesi penelitian: rute `#/sesi?p=P3`, layar konfirmasi Mulai/Batal, penanda pojok + menu (Unduh CSV/JSON, Akhiri sesi), `pasangPencatat()` — ditunda: bentrok dengan branch saran-web-jurnal (rute.ts, main.tsx, Aplikasi.tsx). Rencana: setelah branch itu di-merge, tambah rute tersembunyi di rute.ts, komponen `PenandaSesi` dipasang di Aplikasi.tsx (dan panggil `pasangPencatat` di efeknya), teks UI lewat `pnpm diksi:tambah`; ikuti spec-sesi-penelitian.md. Logika sudah siap di sesiPenelitian.ts.
-- [x] T023a Lookbehind di terjemah.ts diganti tangkap-dan-pasang-kembali — KIN-001 — commit HASH_B · cek: tes web hijau; `grep -E '\(\?<[=!]'` di src web tinggal tes diksi.
+- [x] T023a Lookbehind di terjemah.ts diganti tangkap-dan-pasang-kembali — KIN-001 — commit 6c8656f1 · cek: tes web hijau; `grep -E '\(\?<[=!]'` di src web tinggal tes diksi.
 - [p] T023b Top-level await main.tsx + `build.target`/browserslist — ditunda: bentrok dengan branch saran-web-jurnal (main.tsx, vite.config.ts). Rencana: bungkus boot di fungsi `async function mulai()` (tanpa TLA), turunkan target ke `['es2020','safari14']`, uji WebKit/BrowserStack sebelum peserta ponsel.
 - [ ] T024 Tur Hasil tidak jalan di soal latihan; popup dijepit ke layar — LAT-030  
   Petunjuk: Tur.tsx hitungPosisiPopup tinggi 180; komponen.css:154
