@@ -64,7 +64,7 @@ export function TampilanSinema({ linimasa, urutan, indeks, babak, ringkasanAkhir
           {meja && <MejaTaqdir visual={meja} ringkasan={ringkasanAkhir} sebutan={linimasa.nama} />}
           {harta && <HartaTabel baris={harta.baris} sembunyiNominal={sembunyiNominal} />}
           {kotak && <div className={adaTabel ? 'kotak-mini' : undefined}><KotakHarta visual={kotak} ringkasan={ringkasanTahap} sebutan={tahap.babak === undefined ? linimasa.nama : undefined} /></div>}
-          {pohonAktif && <div className="pohon-sinema">{pohon}</div>}
+          {pohonAktif && <PohonMuat>{pohon}</PohonMuat>}
           {adaTabel && (
             <div className="wadah-tabel">
               <TabelLangkah kolom={linimasa.tabel[nomorBabak]!} hasil={babak[nomorBabak]!.hasil} ringkasan={babak[nomorBabak]!.ringkasan} sembunyiNominal={sembunyiNominal} terbuka={terbuka} kini={kini} />
@@ -73,7 +73,33 @@ export function TampilanSinema({ linimasa, urutan, indeks, babak, ringkasanAkhir
         </div>
         <p className="papan-sinema" key={`langkah-${indeks}`} aria-live="polite"><Baris baris={langkah.papan} /></p>
       </main>
-      {takarir !== papan && <p className="takarir">{takarir}</p>}
+      {/* Slot takarir selalu ada (kosong bila sama dengan papan) supaya panggung dan papan tak bergeser antar-langkah (HSL-101). */}
+      <p className="takarir">{takarir !== papan && takarir}</p>
     </div>
   );
+}
+
+/** Pohon lebih lebar dari panggung (390 px) dikecilkan sampai muat, bukan dipotong: langkah ini justru menyatakan siapa yang mewarisi (HSL-100). Garis pohon digambar di ruang lokal, jadi ikut mengecil. */
+const SKALA_POHON_MINIMUM = 0.5;
+function PohonMuat({ children }: { children: ReactNode }) {
+  const luar = useRef<HTMLDivElement>(null);
+  const dalam = useRef<HTMLDivElement>(null);
+  useLayoutEffect(() => {
+    const wadah = luar.current, isi = dalam.current;
+    if (!wadah || !isi) return;
+    const sesuaikan = () => {
+      isi.style.transform = ''; wadah.style.height = ''; wadah.style.overflow = '';
+      const lebarAsli = isi.scrollWidth;
+      if (!lebarAsli || !wadah.clientWidth) return;
+      const skala = Math.max(SKALA_POHON_MINIMUM, Math.min(1, wadah.clientWidth / lebarAsli));
+      if (skala === 1) return;
+      isi.style.transform = `scale(${skala})`;
+      wadah.style.height = `${isi.offsetHeight * skala}px`;
+      wadah.style.overflow = 'hidden'; // tata letak asli masih selebar isi; tanpa ini muncul bilah gulir
+    };
+    sesuaikan();
+    window.addEventListener('resize', sesuaikan);
+    return () => window.removeEventListener('resize', sesuaikan);
+  });
+  return <div className="pohon-sinema" ref={luar}><div className="pohon-sinema-isi" ref={dalam}>{children}</div></div>;
 }

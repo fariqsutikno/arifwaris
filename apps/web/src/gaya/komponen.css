@@ -1667,21 +1667,24 @@ table.faraidh.ringkas{min-width:0}
 .langkah-demi-langkah.sinema.diam .bawah-ldl{opacity:.3}
 .langkah-demi-langkah.sinema.diam .bawah-ldl:focus-within,.langkah-demi-langkah.sinema.diam .bawah-ldl:hover{opacity:1}
 .sinema-isi{display:flex;flex-direction:column;gap:12px;height:100%;padding:0 18px 8px}
-.panggung{flex:1;background:var(--surface);color:var(--ink);border-radius:20px;padding:24px;display:flex;flex-direction:column;justify-content:center;gap:22px;min-height:300px;overflow:auto}
-.visual-sinema{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;min-height:150px}
-.visual-sinema>*{width:100%;max-width:760px;animation:muncul-ldl .45s both}
+.panggung{flex:1;background:var(--surface);color:var(--ink);border-radius:20px;padding:24px;display:flex;flex-direction:column;justify-content:center;gap:22px;min-height:300px;overflow:hidden}
+.visual-sinema{display:flex;flex-direction:column;align-items:center;justify-content:safe center;gap:14px;min-height:0;flex:1;overflow:auto}
+.visual-sinema>*{width:100%;max-width:760px;animation:muncul-ldl .45s backwards}
 .pohon-sinema{overflow-x:auto}
+.pohon-sinema-isi{width:max-content;min-width:100%;transform-origin:top left}
 .kotak-mini .kt{max-height:30px}
-.papan-sinema{margin:0 auto;text-align:center;font:600 24px/1.3 var(--font-display);max-width:760px;font-variant-numeric:tabular-nums;animation:muncul-ldl .45s both}
-.takarir{margin:0;text-align:center;font-size:16px;line-height:1.45;color:#f1f6f2}
+.papan-sinema{margin:0 auto;text-align:center;font:600 24px/1.3 var(--font-display);max-width:760px;font-variant-numeric:tabular-nums;min-height:4.2em;animation:muncul-papan .3s backwards}
+.takarir{margin:0;text-align:center;font-size:16px;line-height:1.45;color:#f1f6f2;min-height:4.4em}
 .tombol-putar{min-width:48px;height:48px;padding:0 18px;gap:8px;border-radius:999px;border:0;background:var(--aksen);color:#fff;display:inline-flex;align-items:center;justify-content:center;font:700 15px var(--font-sans);cursor:pointer}
 .catatan-rekam{margin:0 18px 8px;padding:8px 12px;border-radius:10px;background:var(--surface-raised);color:var(--ink);font-size:14px}
 .petunjuk-putar{margin:4px 0 0;text-align:center;font-size:13px;color:var(--ink-muted)}
+.sinema .petunjuk-putar{color:#b9c9c1}
 .bawah-ldl{display:flex;flex-direction:column}.kemajuan-ldl{order:-1}
 .kontrol-ldl .tombol-putar{margin-inline-start:auto}
 .lapisan-ldl{position:absolute;inset:0;z-index:3;background:var(--surface);color:var(--ink);padding:16px 18px;overflow:auto}
 .catatan-lainnya{margin:0 0 8px;font-size:13px;color:var(--ink-muted)}
 .baris-lainnya[aria-pressed]{justify-content:space-between}
+@keyframes muncul-papan{from{opacity:.2}to{opacity:1}}
 @keyframes muncul-ldl{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){.visual-sinema>*,.papan-sinema{animation:none}.bawah-ldl{transition:none}}
 @media (max-width:820px){
@@ -1699,9 +1702,9 @@ table.faraidh.ringkas{min-width:0}
   .kemajuan-ldl{display:none}.bawah-ldl{padding:2px 12px 4px}.kontrol-ldl{margin-top:0}
   .tombol-putar{min-width:40px;height:40px}
   .sinema-isi{height:auto;padding:0 10px 4px}
-  .panggung{flex:none;min-height:0;padding:10px 14px;gap:8px}
-  .visual-sinema{min-height:0}
-  .papan-sinema{font-size:17px}.takarir{font-size:13px}
+  .panggung{flex:none;min-height:0;padding:10px 14px;gap:8px;overflow:auto}
+  .visual-sinema{flex:none;min-height:0;overflow:visible}
+  .papan-sinema{font-size:17px;min-height:0}.takarir{font-size:13px;min-height:0}
 }
 
 /* Meja taqdir */

@@ -63,10 +63,10 @@ describe('rekam video', () => {
     fireEvent.click(screen.getByRole('button', { name: /Dari 1 sampai selesai/ }));
     const mode = screen.getByRole('dialog', { name: 'Langkah demi langkah' });
     fireEvent.click(within(mode).getByRole('button', { name: 'Sinema' }));
-    const putar = within(mode).getByRole('button', { name: 'Putar otomatis' });
+    const putar = within(mode).getByRole('button', { name: 'Putar otomatis' }) as HTMLButtonElement;
     expect(putar.textContent).toContain('Putar');
     expect(within(mode).getByText(/Tekan Putar agar film berjalan sendiri/)).toBeTruthy();
-    const tombol = [...mode.querySelectorAll('button')];
+    const tombol: HTMLButtonElement[] = [...mode.querySelectorAll('button')];
     const ruasPertama = tombol.findIndex(satu => satu.classList.contains('ruas'));
     expect(tombol.indexOf(putar)).toBeLessThan(ruasPertama);
   });
