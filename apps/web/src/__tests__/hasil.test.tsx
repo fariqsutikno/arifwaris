@@ -49,7 +49,7 @@ describe('Bandingkan madzhab di Hasil biasa (HSL-004)', () => {
   it('radd (anak perempuan + ibu): kolom Syafi\'i terisi, tiga madzhab lain \'Belum didukung\' (T030)', () => {
     const dialog = buka(buat(['ANAK_PR', 'IBU'], { kotor: 12_000_000n, tajhiz: 0n, hutang: 0n, wasiat: 0n }));
     expect(within(dialog).getAllByText('Belum didukung')).toHaveLength(3 * 2);
-    expect(within(dialog).getByText('Madzhab Hanbali dan Hanafi dan Maliki belum bisa menghitung kasus ini.')).toBeTruthy();
+    expect(within(dialog).getByText('Madzhab Hanbali, Hanafi, dan Maliki belum bisa menghitung kasus ini.')).toBeTruthy();
   });
 
   it('kasus yang sama di keempat madzhab: dijelaskan, bukan dialog pilih satu', () => {
@@ -501,13 +501,11 @@ describe('layar hasil', () => {
   it('"Hapus kasus ini": dialog menjelaskan dan hanya konfirmasi yang memanggil saatHapusKasus; batal tidak', () => {
     const hapus = vi.fn();
     render(<Uji awal={prototipe()} idSesi="sesi-hapus" saatHapusKasus={hapus} />);
-    fireEvent.click(within(document.querySelector('.bilah-hero')!).getByRole('button', { name: 'Bagikan' }));
     fireEvent.click(screen.getByRole('button', { name: 'Hapus kasus ini' }));
     expect(screen.getByRole('alertdialog').textContent).toMatch(/dihapus dari perangkat ini dan dari akunmu/);
     expect(screen.getByRole('alertdialog').textContent).not.toMatch(/Tautan bagikannya/);
     fireEvent.click(within(screen.getByRole('alertdialog')).getByRole('button', { name: 'Batal' }));
     expect(hapus).not.toHaveBeenCalled();
-    fireEvent.click(within(document.querySelector('.bilah-hero')!).getByRole('button', { name: 'Bagikan' }));
     fireEvent.click(screen.getByRole('button', { name: 'Hapus kasus ini' }));
     fireEvent.click(within(screen.getByRole('alertdialog')).getByRole('button', { name: 'Hapus' }));
     expect(hapus).toHaveBeenCalledOnce();
@@ -517,7 +515,6 @@ describe('layar hasil', () => {
     localStorage.clear();
     tandaiDibagikan('sesi-dibagikan', true);
     render(<Uji awal={prototipe()} idSesi="sesi-dibagikan" saatHapusKasus={() => undefined} bagikan={{ berhenti: async () => undefined } as never} />);
-    fireEvent.click(within(document.querySelector('.bilah-hero')!).getByRole('button', { name: 'Bagikan' }));
     fireEvent.click(screen.getByRole('button', { name: 'Hapus kasus ini' }));
     expect(screen.getByRole('alertdialog').textContent).toMatch(/Tautan bagikannya juga dihentikan/);
   });
@@ -534,7 +531,6 @@ describe('layar hasil', () => {
 
   it('tampilan penerima tautan (hanyaBaca) tidak menawarkan Hapus kasus ini', () => {
     render(<Hasil kasus={prototipe()} idSesi="x" tujuan="hitung" kirim={() => undefined} hanyaBaca saatHapusKasus={() => undefined} />);
-    // Penerima tautan tidak punya lembar Bagikan, jadi tidak ada jalan ke Hapus kasus ini.
     expect(screen.queryByRole('button', { name: 'Bagikan' })).toBeNull();
     expect(screen.queryByRole('button', { name: 'Hapus kasus ini' })).toBeNull();
   });
