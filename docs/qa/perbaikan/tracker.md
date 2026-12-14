@@ -177,7 +177,9 @@ Format baris selesai: `- [x] Txxx ... — commit abc1234 · cek: #/rute langkah 
   Diputuskan 2026-12-15: boleh mengubah urutan sorot linimasa tahap hajb di packages/explain (data visual, bukan aturan); snapshot emas yang berubah dijelaskan di commit.
 - [x] T049 Putar otomatis dengan suara, bila ucapan gaga / Penyaluran dua pengaturan suara — HSL-054, HSL-056
   Selesai HSL-054, HSL-056: ecef2a04 · cek: Putar sinema dengan suara; galat mesin suara kini lanjut sesudah lama baca (batas cadangan 3x). Suara sinema mengikuti pengaturan global (Hitung kasus + 'ikut' = bisu); tombol Lainnya menimpa sesi ini saja. Tanpa kunci diksi.
-- [ ] T050 Sinema, tahap penggabungan munasakhat (M2 tah / Tabel faraidh di Hasil (TabelFaraidh.tsx) — HSL-057, HSL-080
+- [x] T050 Sinema, tahap penggabungan munasakhat (M2 tah / Tabel faraidh di Hasil (TabelFaraidh.tsx) — HSL-057, HSL-080
+  Selesai HSL-080 (lewat T051, hash 1 commit 'tabel faraidh bersemantik'): kepala kolom tetap <th scope=col> dengan tombol di dalamnya, baris tanpa tabIndex, nama orang = tombol. HSL-057 dipecah ke T050b (takarir tahap penggabungan munasakhat butuh kalimat narasi baru + golden explain + Arab; >1 jam).
+- [ ] T050b Sinema, tahap penggabungan munasakhat (M2 tahap 14): takarir asal angka pengali (3, 7) dan tabel jami'ah bertahap — HSL-057 (packages/explain skripMunasakhat.ts babSambungSkrip; kalimat baru lewat diksi:tambah, perbarui emas.json)
 - [x] T051 Semua tabel faraidh kecuali tabel Latihan: Ha / Layar penuh: geser dengan keyboard — HSL-081, HSL-086
   Selesai HSL-080, HSL-081: a9af9ef0; HSL-086: e2d181a7 · cek: #/hitung/<id> → tabel: Tab ke nama orang (tombol) + Enter/Spasi membuka penjelasan; kepala kolom punya tombol tersembunyi (Tab) yang menyorot penjelasan kolom; pembaca layar: tabel bernama 'Tabel faraidh', kolom/baris bersemantik. Materi: kepala scope=col, kolom pertama th scope=row. Pohon layar penuh: fokus awal di panggung, panah menggeser. Belum: <caption> terlihat untuk tabel materi (tak ada judul per tabel di data). Tanpa kunci diksi.
 - [x] T052 Layar penuh di layar sentuh / Layar penuh: "Pas ke layar" pada keluarga bes — HSL-087, HSL-089
