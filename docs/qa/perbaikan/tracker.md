@@ -90,7 +90,7 @@ Format baris selesai: `- [x] Txxx ... — commit abc1234 · cek: #/rute langkah 
 ## Gelombang 2: Laboratorium dan awam (🟠)
 
   Selesai: a01c434a · cek: #/sesi?p=P1, hapus "Fatimah" → log tanpa nama/nominal
-- [ ] T029 Hasil setelah "Ubah jumlah" / Hasil, "Ubah jumlah" dan "Reset skenario" — HSL-001, HSL-002
+- [~] T029 Hasil setelah "Ubah jumlah" / Hasil, "Ubah jumlah" dan "Reset skenario" — HSL-001, HSL-002
 - [ ] T030 🧠 Hasil, modal orang "Ubah jumlah" / Hasil, kartu "Bandingkan madzhab" — HSL-003, HSL-004
 - [ ] T031 Tabel faraidh, akdariyyah (B12) dan jadd wal  / Qarib masy'um (B17) — HSL-005, HSL-006
 - [ ] T032 🧠 Madzhab Hanbali, musyarrakah (B13) / Hasil Hanafi (B04, B12) — HSL-007, HSL-008
