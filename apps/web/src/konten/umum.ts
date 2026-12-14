@@ -2,8 +2,8 @@
 
 import { NAMA_LAB, teksEdukasi } from '../terjemah';
 
-/** Ganti dengan URL repo sungguhan saat dipublikasikan. */
-export const TAUTAN_LAPORAN = 'https://github.com/NAMA-ORG/arif-waris/issues';
+/** Repo publik proyek; tautan ini membuka daftar laporan yang bisa dibaca tanpa akun (menulis laporan perlu akun GitHub). */
+export const TAUTAN_LAPORAN = 'https://github.com/fariqsutikno/arifwaris/issues';
 
 export const TEKS_HITUNG = {
   judul: NAMA_LAB,

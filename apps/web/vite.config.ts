@@ -11,10 +11,11 @@ function versiEngine(): string {
   }
 }
 
-// Versi aplikasi yang tampil di layar (saran-web W-06): commit build + tanggalnya, supaya pengamat dan ahli mencatat versi yang sama.
+// Versi aplikasi yang tampil di Beranda (W-06): commit + tanggal commit. Vercel menyediakan sha lewat env; lokal dari git.
 function versiAplikasi(): string {
   try {
-    return execSync('git log -1 --format=%h·%cs', { encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] }).trim() || 'tak-diketahui';
+    const [sha, tanggal] = execSync('git log -1 --format=%h%n%cs', { encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] }).trim().split('\n');
+    return `${(process.env.VERCEL_GIT_COMMIT_SHA ?? sha).slice(0, 7)} · ${tanggal}`;
   } catch {
     return 'tak-diketahui';
   }
@@ -24,5 +25,5 @@ export default defineConfig({
   plugins: [react()],
   define: { __VERSI_ENGINE__: JSON.stringify(versiEngine()), __VERSI_APLIKASI__: JSON.stringify(versiAplikasi()) },
   build: { target: 'es2022' },  // top-level await di main.tsx
-  test: { environment: 'jsdom', globals: true, env: { VITE_SAMARKAN_MEREK: '' } },  // tes selalu mode merek normal; mode samaran diuji di merek.test.ts  // globals: Testing Library membersihkan DOM antar test
+  test: { environment: 'jsdom', globals: true, },  // globals: Testing Library membersihkan DOM antar test
 });

@@ -19,7 +19,7 @@ import { pisahKataAkhir, sorotUbin, useCahayaIkutKursor } from '../ui/sorotan';
 import type { Sesi } from '@waris/data';
 import { ContohHidup } from './beranda/ContohHidup';
 import { KartuStreak, SapaHP } from './beranda/SapaHP';
-import { angka, panah, t } from '../terjemah';
+import { angka, NAMA_APLIKASI, panah, t } from '../terjemah';
 import { VERSI_APLIKASI } from '../versi';
 
 const JUMLAH_TANYA = 3;
@@ -151,7 +151,7 @@ export function Beranda({ kasusTerakhir, saatKeHitung, saatCoba, saatKerjakanSoa
             <span key={orang.nama}>{i > 0 && t('umum.dan')}<Nama {...orang} /></span>
           ))}.
         </p>
-        <p className="versi-aplikasi">v{VERSI_APLIKASI}</p>
+        <p className="versi-aplikasi">{NAMA_APLIKASI} · versi {VERSI_APLIKASI}</p>
       </footer>
     </main>
   );
