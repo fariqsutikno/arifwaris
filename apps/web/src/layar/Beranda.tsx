@@ -13,7 +13,7 @@ import type { Kasus } from '../kasus';
 import { bacaAktivitas } from '../preferensi';
 import { bacaPelajaranSelesai, bacaProgresLatihan } from '../progres';
 import { bacaRiwayat, ringkasKasus, type EntriRiwayat } from '../riwayat';
-import { TAUTAN_KALKULATOR, tautanBelajar, tautanFaq, tautanTanyaJawab, tautanGlosarium, tautanLatihan, tautanRujukan } from '../rute';
+import { TAUTAN_KALKULATOR, tautanBelajar, tautanFaq, tautanTanyaJawab, tautanGlosarium, tautanLatihan, tautanRujukan, tautanCakupan, tautanPrivasi, tautanSyarat } from '../rute';
 import { Ikon } from '../ui/Ikon';
 import { pisahKataAkhir, sorotUbin, useCahayaIkutKursor } from '../ui/sorotan';
 import type { Sesi } from '@waris/data';
@@ -151,6 +151,9 @@ export function Beranda({ kasusTerakhir, saatKeHitung, saatCoba, saatKerjakanSoa
           {' '}{t('hitung.semuanya_berjalan_di_bawah_bimbingan')} {PEMBIMBING.map((orang, i) => (
             <span key={orang.nama}>{i > 0 && t('umum.dan')}<Nama {...orang} /></span>
           ))}.
+        </p>
+        <p className="tautan-kebijakan">
+          <a href={tautanCakupan()}>{t('beranda.tautan_cakupan')}</a> · <a href={tautanPrivasi()}>{t('beranda.tautan_privasi')}</a> · <a href={tautanSyarat()}>{t('beranda.tautan_syarat')}</a>
         </p>
         <p className="versi-aplikasi">{NAMA_APLIKASI} · versi {VERSI_APLIKASI}{modeUji() && <> · <button type="button" className="tautan-aksi" onClick={hapusDataPerangkat}>{t('beranda.hapus_data_perangkat')}</button></>}</p>
       </footer>

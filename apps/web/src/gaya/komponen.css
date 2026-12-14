@@ -1958,3 +1958,5 @@ table.faraidh{font-size:15.5px}
 
 /* Mode uji (?uji=1, W-05): gamifikasi disembunyikan supaya tidak mengalihkan peserta dari tugas */
 html[data-uji] .streak-kepala, html[data-uji] .kartu-streak { display: none; }
+.tautan-kebijakan{margin:0;font:500 13px var(--font-sans);color:var(--ink-muted)}
+.tautan-kebijakan a{color:inherit;text-decoration:underline}

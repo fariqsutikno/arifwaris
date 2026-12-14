@@ -32300,6 +32300,118 @@
    "id": "Butir",
    "ar": null,
    "versiTerbit": 873
+  },
+  {
+   "kunci": "cakupan.judul",
+   "halaman": "cakupan",
+   "id": "Cakupan dan metode",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "cakupan.pembuka",
+   "halaman": "cakupan",
+   "id": "Halaman ini menyebut apa yang bisa dihitung, apa yang belum, dari mana aturannya berasal, dan bagaimana hitungannya diuji.",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "cakupan.didukung_judul",
+   "halaman": "cakupan",
+   "id": "Yang sudah dihitung",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "cakupan.didukung_isi",
+   "halaman": "cakupan",
+   "id": "Pembagian waris biasa: hajb, bagian pasti (furudh), ashabah, 'aul, radd, dan tashih.\n\nKakek bersama saudara (jadd wal ikhwah).\n\nHutang dan wasiat sebelum harta dibagi.\n\nBeberapa kematian berantai (munasakhat), dengan penjelasan tiap tahap.\n\nKeadaan yang belum pasti: janin (haml), orang hilang (mafqud), khuntsa, dan orang yang wafat bersamaan atau tak diketahui urutannya (gharqa).\n\nDzawil arham, dengan cara tanzil.",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "cakupan.belum_judul",
+   "halaman": "cakupan",
+   "id": "Yang belum dihitung",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "cakupan.belum_isi",
+   "halaman": "cakupan",
+   "id": "Takharuj (kesepakatan satu ahli waris keluar dari pembagian).\n\nAnak temuan (laqith).\n\nPewaris yang murtad.\n\nAnak li'an atau anak zina.\n\nPewaris non-muslim.\n\nAhli waris yang punya dua hubungan sekaligus (misalnya pasangan sekaligus kerabat), dan kekerabatan ganda lewat leluhur pewaris.\n\nNenek dengan dua jalur kerabat yang berkumpul dengan nenek lain di madzhab yang tidak punya dalilnya.\n\nBila kasusmu termasuk ini, aplikasi menyebutnya dan tidak memberi angka. Tanyakan ke ahli faraidh.",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "cakupan.madzhab_judul",
+   "halaman": "cakupan",
+   "id": "Madzhab dan sumbernya",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "cakupan.madzhab_isi",
+   "halaman": "cakupan",
+   "id": "Syafi'i adalah bawaan, dan satu-satunya yang aturannya sudah dicek ke teks primer (kitab Raudhah). Pada radd, aplikasi memakai pendapat ulama Syafi'iyah belakangan: sisa dikembalikan kepada ahli waris bila baitul mal tidak tertata. Pendapat asal madzhab menyerahkan sisa ke baitul mal, dan hasil menyebut hal ini.\n\nHanbali, Hanafi, dan Maliki hanya memakai aturan yang berbeda dari Syafi'i. Sebagian besar titiknya sudah bersumber kitab madzhab itu sendiri; sebagian kecil masih bersumber nukilan dari buku rujukan sekunder (Lahim dan Ithraa). Tiap titik di hasil menyebut sumbernya.\n\nKHI (hukum positif Indonesia) hanya tampil sebagai catatan pembanding \"kalau menurut KHI\". Aplikasi tidak menghitung bagian menurut KHI.",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "cakupan.metode_judul",
+   "halaman": "cakupan",
+   "id": "Cara hitungan diuji",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "cakupan.metode_isi",
+   "halaman": "cakupan",
+   "id": "Semua hitungan memakai pecahan eksak (bilangan bulat besar), tanpa pembulatan di tengah jalan. Pembulatan rupiah baru dilakukan di akhir, dan selisihnya dilaporkan terpisah.\n\nTiap tahap (hajb, bagian pasti, ashabah, ashl, 'aul dan radd, tashih, nominal) berupa fungsi tersendiri dengan ujinya sendiri. Kasus uji dari knowledge base fikih, termasuk uji nominal dan uji negatif, dijalankan ulang tiap perubahan kode.\n\nAda juga uji sifat untuk aturan yang tidak boleh dilanggar, misalnya jumlah saham sama dengan hasil tashih dan semua saham bulat. Bila aturan itu terlanggar, aplikasi berhenti dan melaporkan galat, bukan menampilkan angka yang keliru.\n\nTiap keputusan fikih di hasil mencantumkan rujukannya. Aturan yang tidak ada di knowledge base atau belum diverifikasi tidak dikarang: aplikasi menolak menghitung dan memberi tahu.",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "cakupan.batas_judul",
+   "halaman": "cakupan",
+   "id": "Batas penggunaan",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "cakupan.batas_isi",
+   "halaman": "cakupan",
+   "id": "Hasil ini alat bantu belajar dan perhitungan awal, bukan fatwa atau putusan pengadilan. Untuk pembagian nyata, musyawarahkan dengan ahli faraidh atau ustadz setempat.",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "beranda.tautan_privasi",
+   "halaman": "beranda",
+   "id": "Kebijakan privasi",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "beranda.tautan_syarat",
+   "halaman": "beranda",
+   "id": "Syarat layanan",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "beranda.tautan_cakupan",
+   "halaman": "beranda",
+   "id": "Cakupan dan metode",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hasil.kaki_menurut_madzhab",
+   "halaman": "hasil",
+   "id": "Hasil ini menurut madzhab {nama}. Untuk pembagian nyata, musyawarahkan dengan ahli faraidh atau ustadz setempat.",
+   "ar": null,
+   "versiTerbit": 873
   }
  ]
 }

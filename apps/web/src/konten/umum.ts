@@ -2,8 +2,11 @@
 
 import { NAMA_LAB, teksEdukasi } from '../terjemah';
 
-/** Repo publik proyek; tautan ini membuka daftar laporan yang bisa dibaca tanpa akun (menulis laporan perlu akun GitHub). */
-export const TAUTAN_LAPORAN = 'https://github.com/fariqsutikno/arifwaris/issues';
+/**
+ * Tujuan laporan pengguna, diatur saat build lewat VITE_TAUTAN_LAPORAN (mis. `mailto:...`, `https://t.me/...`, atau formulir).
+ * Kosong = tautan "Laporkan" tidak ditampilkan, daripada mengarah ke alamat contoh.
+ */
+export const TAUTAN_LAPORAN: string | undefined = import.meta.env.VITE_TAUTAN_LAPORAN || undefined;
 
 export const TEKS_HITUNG = {
   judul: NAMA_LAB,
