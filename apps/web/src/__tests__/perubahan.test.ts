@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { amatiHasil, bandingkanBagian, type PotretBagian } from '../hasil/perubahan';
+import { amatiHasil, bandingkanBagian, kasusSebelumnya, type PotretBagian } from '../hasil/perubahan';
+import { kasusBaru } from '../kasus';
 
 const potret = (penerima: PotretBagian['penerima'], terhalang: PotretBagian['terhalang'] = []): PotretBagian => ({ penerima, terhalang });
 const orang = (id: string, nama: string, bagian: string, nominal: bigint) => ({ id, nama, bagian, nominal });
@@ -37,5 +38,16 @@ describe('amatiHasil: perubahan bertahan selama kasus sama, hilang untuk kasus l
     expect(amatiHasil('kasus-1', b)).toHaveLength(1);
     expect(amatiHasil('kasus-1', b)).toHaveLength(1);
     expect(amatiHasil('kasus-2', b)).toEqual([]);
+  });
+});
+
+describe('kasusSebelumnya: jalan kembali ke susunan sebelum perubahan', () => {
+  it('menyerahkan kasus sebelum perubahan hanya selama ada perubahan', () => {
+    const lama = kasusBaru('L');
+    const baru = kasusBaru('P');
+    amatiHasil('kasus-undo', potret([orang('i', 'Ibu', '1/6', 100n)]), lama);
+    expect(kasusSebelumnya()).toBeUndefined();
+    amatiHasil('kasus-undo', potret([orang('i', 'Ibu', '1/3', 200n)]), baru);
+    expect(kasusSebelumnya()).toBe(lama);
   });
 });

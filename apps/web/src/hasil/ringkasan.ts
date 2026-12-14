@@ -37,7 +37,7 @@ export interface OrangDitahan { id: IdOrang; nama: string; kunci: KunciAhliWaris
 export type JenisBelumPasti = 'haml' | 'mafqud' | 'khuntsa';
 
 /** Satu harta anggota gharqa, dibagi sendiri (13d). */
-export interface HartaRingkas { mayit: IdOrang; nama: string; bersih: bigint; jamiah: bigint; saham: Record<string, bigint>; nominal: Record<string, bigint>; nominalMauquf: bigint }
+export interface HartaRingkas { mayit: IdOrang; nama: string; /** Sebutan peran menurut mayit pemilik harta ini (bukan menurut almarhum pertama). */ statusOrang: Record<IdOrang, StatusOrang>; bersih: bigint; jamiah: bigint; saham: Record<string, bigint>; nominal: Record<string, bigint>; nominalMauquf: bigint }
 
 export interface Terhalang { id: IdOrang; nama: string; kunci: KunciAhliWaris | undefined; kelompok: Kelompok; alasan: string }
 
@@ -80,7 +80,7 @@ export const bisaDiringkas = (tampil: HasilTampil): boolean =>
 
 export function ringkas(kasus: Kasus, tampil: HasilTampil): RingkasanHasil {
   if (tampil.jenis === 'biasa' && tampil.hasil.status === 'OK') return ringkasBiasa(kasus.graf, tampil.hasil);
-  if (tampil.jenis === 'munasakhat' && tampil.hasil.status === 'OK') return ringkasMunasakhat(kasus.graf, tampil.hasil);
+  if (tampil.jenis === 'munasakhat' && tampil.hasil.status === 'OK') return ringkasMunasakhat(kasus, tampil.hasil);
   if ((tampil.jenis === 'taqdir' || tampil.jenis === 'menunggu') && tampil.hasil.status === 'OK') return ringkasTaqdir(kasus, tampil.hasil, tampil.jenis);
   if (tampil.jenis === 'gharqa' && (tampil.hasil.status === 'OK' || tampil.hasil.status === 'MAUQUF')) return ringkasGharqa(kasus, tampil.hasil);
   throw new Error('ringkas hanya untuk hasil OK');
@@ -167,20 +167,24 @@ function asalInduk(graf: GrafKeluarga, statusOrang: Record<IdOrang, StatusOrang>
 
 // ─── Munasakhat ───────────────────────────────────────────────────────────────
 
-function ringkasMunasakhat(graf: GrafKeluarga, hasil: HasilMunasakhatOk): RingkasanHasil {
+function ringkasMunasakhat(kasus: Kasus, hasil: HasilMunasakhatOk): RingkasanHasil {
+  const { graf } = kasus;
   // Tiap orang dinamai dari mayit tempat ia pertama kali menjadi ahli waris (bukan "kerabat" mayit lain).
   const statusOrang = gabungStatus(hasil.daftarLangkah.map(langkah => langkah.hasil.statusOrang));
+  // Satu nama per orang dari formulir sampai hasil: "Cucu laki-laki 2" di formulir tidak boleh jadi "Anak laki-laki 2" di hasil (saran reviewer W-10).
+  const namaTahap = (id: IdOrang) => (graf.orang[id]?.nama ? namaOrang(graf, statusOrang, id) : namaSingkat(kasus, id));
   const penerima = menurutKelompok(Object.entries(hasil.saham).filter(([, saham]) => saham > 0n).map(([id, saham]): Penerima => {
     const kunci = kunciDari(statusOrang[id]);
     return {
-      id, nama: namaOrang(graf, statusOrang, id), kunci, kelompok: kelompokDari(kunci), saham,
+      id, nama: namaTahap(id), kunci, kelompok: kelompokDari(kunci), saham,
       nominal: hasil.nominal[id] ?? 0n, keterangan: t('hitung.saham_dari_jamiah_saham_jami_ah', { saham, jamiah: hasil.jamiah }), ashabah: false,
     };
   }));
   // Terhalang di satu mas'alah tapi menerima dari mayit lain (mis. cucu dari harta kakek, anak dari harta ayahnya) bukan "tidak mendapat".
   const mayit = new Set(hasil.daftarLangkah.map(langkah => langkah.mayit));
   const terhalang = menurutKelompok(hasil.daftarLangkah.flatMap(({ hasil: hasilMayit }) => daftarTerhalang(graf, hasilMayit.statusOrang))
-    .filter((orang, indeks, semua) => !((hasil.saham[orang.id] ?? 0n) > 0n) && !mayit.has(orang.id) && semua.findIndex(lain => lain.id === orang.id) === indeks));
+    .filter((orang, indeks, semua) => !((hasil.saham[orang.id] ?? 0n) > 0n) && !mayit.has(orang.id) && semua.findIndex(lain => lain.id === orang.id) === indeks)
+    .map(orang => ({ ...orang, nama: namaTahap(orang.id) })));
   const pertama = hasil.daftarLangkah[0]!.hasil;
   const tahapPenyesuaian = hasil.daftarLangkah.flatMap((langkah, indeks) => {
     const tahap = tentangKasus(langkah.hasil.jejak);
@@ -190,7 +194,7 @@ function ringkasMunasakhat(graf: GrafKeluarga, hasil: HasilMunasakhatOk): Ringka
     jenis: 'munasakhat', penerima, terhalang, penyebut: hasil.jamiah,
     daftarSisaKeluar: hasil.sisaKeluar.map(sisa => ({
       id: `sisaKeluar:${sisa.mayit}`, saham: sisa.saham, nominal: sisa.nominal,
-      judul: TEKS_SISA_KELUAR[sisa.tujuan].judul, keterangan: t('hitung.dari_nama', { nama: namaOrang(graf, statusOrang, sisa.mayit) }),
+      judul: TEKS_SISA_KELUAR[sisa.tujuan].judul, keterangan: t('hitung.dari_nama', { nama: namaTahap(sisa.mayit) }),
     })),
     tirkah: langkahTirkah(pertama.jejak),
     sisaPembulatan: hasil.pembulatan.sisaPembulatan,
@@ -264,7 +268,7 @@ function ringkasGharqa(kasus: Kasus, hasil: GharqaSelesai): RingkasanHasil {
   const namaMayit = (id: IdOrang) => namaSingkat(kasus, id);
   const tirkahMayit = (id: IdOrang) => hitungTirkah(tirkahGharqa(kasus, id)).jejak;
   const susun = (harta: HartaGharqa): HartaRingkas => ({
-    mayit: harta.mayit, nama: namaMayit(harta.mayit), bersih: tirkahMayit(harta.mayit).bersih, jamiah: harta.jamiah,
+    mayit: harta.mayit, nama: namaMayit(harta.mayit), statusOrang: harta.daftarStatus.find(mas => mas.mayit === harta.mayit)?.statusOrang ?? statusOrang, bersih: tirkahMayit(harta.mayit).bersih, jamiah: harta.jamiah,
     saham: harta.saham, nominal: harta.nominal, nominalMauquf: harta.nominalMauquf,
   });
   const anggota = kasus.gharqa?.anggota ?? [];

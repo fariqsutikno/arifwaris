@@ -1,0 +1,10 @@
+/* Cetak hasil (saran reviewer D-06): hanya isi hasil; menu, bantuan, dan tombol disembunyikan, keterangan versi dicetak. */
+.hanya-cetak { display: none; }
+@media print {
+  .kepala, .nav-bawah, .dok, .aksi-kaki, .lembar-bagikan, .modal-latar, .panel-perubahan,
+  [class^="amin"], .toast, button.tautan-aksi, .sakelar-hp { display: none !important; }
+  .hanya-cetak { display: block; margin-top: 1rem; font-size: 0.85rem; }
+  body { background: #fff; color: #000; }
+  .halaman, main { max-width: none; padding: 0; }
+  table, .kartu-utama, .ubin-h { break-inside: avoid; }
+}

@@ -1,6 +1,7 @@
 // "Apa yang berubah": membandingkan hasil kasus yang sama sebelum dan sesudah susunan keluarga atau harta diubah
 // (saran reviewer W-02; kemampuan ke-2 "laboratorium": melihat apa yang berubah). Murni: tanpa I/O, tanpa aturan fikih;
 // semua angka sudah dihitung engine dan datang lewat ringkas().
+import type { Kasus } from '../kasus';
 import type { RingkasanHasil } from './ringkasan';
 import { pecahanTeks } from './ringkasan';
 
@@ -41,18 +42,21 @@ export function bandingkanBagian(sebelum: PotretBagian, sesudah: PotretBagian): 
 
 // Ingatan satu kasus di memori halaman: hasil Hasil dibuka ulang setelah "Ubah", jadi perbandingan harus selamat dari pemasangan ulang
 // layarnya. Tidak disimpan ke penyimpanan: muat ulang halaman = mulai bersih, dan data kasus tidak ikut tertinggal di perangkat lain.
-let ingatan: { kunci: string; sekarang: string; potret: PotretBagian; perubahan: PerubahanBagian[] } | undefined;
+let ingatan: { kunci: string; sekarang: string; potret: PotretBagian; perubahan: PerubahanBagian[]; kasus?: Kasus | undefined; sebelum?: Kasus | undefined } | undefined;
 
 const kunciPotret = (potret: PotretBagian): string =>
   JSON.stringify(potret, (_nama, nilai: unknown) => (typeof nilai === 'bigint' ? `${nilai}n` : nilai));
 
 /** Idempoten: dipanggil tiap render dengan hasil yang sama mengembalikan daftar perubahan yang sama. */
-export function amatiHasil(kunciKasus: string, potret: PotretBagian): PerubahanBagian[] {
+export function amatiHasil(kunciKasus: string, potret: PotretBagian, kasus?: Kasus): PerubahanBagian[] {
   const kunci = kunciPotret(potret);
-  if (!ingatan || ingatan.kunci !== kunciKasus) ingatan = { kunci: kunciKasus, sekarang: kunci, potret, perubahan: [] };
-  else if (ingatan.sekarang !== kunci) ingatan = { kunci: kunciKasus, sekarang: kunci, potret, perubahan: bandingkanBagian(ingatan.potret, potret) };
+  if (!ingatan || ingatan.kunci !== kunciKasus) ingatan = { kunci: kunciKasus, sekarang: kunci, potret, perubahan: [], kasus };
+  else if (ingatan.sekarang !== kunci) ingatan = { kunci: kunciKasus, sekarang: kunci, potret, perubahan: bandingkanBagian(ingatan.potret, potret), kasus, sebelum: ingatan.kasus };
   return ingatan.perubahan;
 }
+
+/** Susunan kasus sebelum perubahan yang sedang ditampilkan panel; kosong bila tak ada perubahan atau kasusnya tak diingat. */
+export const kasusSebelumnya = (): Kasus | undefined => (ingatan && ingatan.perubahan.length > 0 ? ingatan.sebelum : undefined);
 
 export function tutupPerubahan(): void {
   if (ingatan) ingatan = { ...ingatan, perubahan: [] };

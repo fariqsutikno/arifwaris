@@ -32440,6 +32440,76 @@
    "id": "Dihitung dengan {aplikasi} versi {versi}, {tanggal}.",
    "ar": null,
    "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.pohon.meninggal_urutan_lupa",
+   "halaman": "hitung",
+   "id": "wafat, urutannya tidak diketahui",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.pohon.ditahan",
+   "halaman": "hitung",
+   "id": "Bagian ditahan",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.nama.janin",
+   "halaman": "hitung",
+   "id": "Janin",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.nama.anak_khuntsa",
+   "halaman": "hitung",
+   "id": "Anak (kelamin belum jelas)",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.kanvas.jumlah_wafat",
+   "halaman": "hitung",
+   "id": "{n} di antaranya sudah wafat",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hasil.perubahan.kembali",
+   "halaman": "hasil",
+   "id": "Kembali ke susunan sebelumnya",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hasil.gharqa.total_semua_harta",
+   "halaman": "hasil",
+   "id": "Angka tiap orang adalah jumlah dari semua harta almarhum. Rincian per harta ada di Tabel per harta di bawah.",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hasil.bagikan_lembar.cetak",
+   "halaman": "hasil",
+   "id": "Cetak hasil",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hasil.bagikan_lembar.cetak_ket",
+   "halaman": "hasil",
+   "id": "Halaman cetak memuat hasil, versi aplikasi, dan madzhab",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hasil.cetak_jejak",
+   "halaman": "hasil",
+   "id": "Dihitung dengan {aplikasi} versi {versi}, {tanggal}. Madzhab: {madzhab}.",
+   "ar": null,
+   "versiTerbit": 873
   }
  ]
 }

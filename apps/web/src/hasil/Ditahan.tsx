@@ -174,7 +174,7 @@ export function TabelPerHarta({ graf, ringkasan, daftarHarta, sembunyiNominal, s
               const { className, ...pemicu } = atribut(id);
               return (
                 <tr key={id} {...pemicu} className={className || undefined} {...bisaDipilih(id, saatPilih)}>
-                  <td className="kiri">{namaOrang(graf, ringkasan.statusOrang, id)}</td>
+                  <td className="kiri">{namaOrang(graf, harta.statusOrang, id)}</td>
                   <td className="angka">{angka(String(saham))}</td>
                   <td className="uang">{uangAtau(harta.nominal[id] ?? 0n, sembunyiNominal)}</td>
                 </tr>
@@ -215,6 +215,7 @@ export function UbinKemungkinanUrutan({ graf, ringkasan, sembunyiNominal, saatPi
           </tbody>
         </table>
       </div>
+      <p className="sub-kartu">{t('hasil.gharqa.total_semua_harta')}</p>
     </section>
   );
 }

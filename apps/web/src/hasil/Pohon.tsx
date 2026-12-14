@@ -10,7 +10,7 @@ import { useLayoutEffect, useRef, useState, type CSSProperties, type ReactNode }
 import type { GrafKeluarga, IdOrang } from '@waris/engine';
 import { buatSebutSimpul } from '../checklist';
 import { formatRupiah, namaOrang } from '../format';
-import { keteranganMeninggal } from '../penandaMeninggal';
+import { keteranganMeninggal, type WaktuMeninggal } from '../penandaMeninggal';
 import { AvatarOrang } from './AvatarOrang';
 import { warnaOrang } from './warnaOrang';
 import type { BentukPecahan, RingkasanHasil } from './ringkasan';
@@ -38,12 +38,15 @@ interface Props {
   aksiNode?: (id: IdOrang) => ReactNode;
   /** Tahun meninggal bila diketahui; tanpa ini keterangan hanya "lebih dulu"/"sesudah almarhum". */
   tahunWafat?: (id: IdOrang) => number | undefined;
+  /** Waktu meninggal menurut kasus (bersamaan, urutan terlupa, sesudah, lebih dulu); tanpa ini dianggap sebelum/sesudah menurut urutan wafat. */
+  waktuMeninggal?: (id: IdOrang) => WaktuMeninggal | null;
 }
 
-export function Pohon({ graf, ringkasan, urutanWafat, bentuk, sedangMenebak, sembunyiNominal, saatPilih, aliran, aksiNode, tahunWafat }: Props) {
+export function Pohon({ graf, ringkasan, urutanWafat, bentuk, sedangMenebak, sembunyiNominal, saatPilih, aliran, aksiNode, tahunWafat, waktuMeninggal }: Props) {
   const penerima = new Map(ringkasan.penerima.map(orang => [orang.id, orang]));
   const urutan = new Map(ringkasan.penerima.map((orang, indeks) => [orang.id, indeks]));
   const terhalang = new Map(ringkasan.terhalang.map(orang => [orang.id, orang]));
+  const ditahan = new Set((ringkasan.ditahan?.orang ?? []).map(orang => orang.id));
   const { langkah } = useSorot();
   const sebut = buatSebutSimpul(graf);
   const isiNodeDasar = (id: IdOrang): IsiNode => {
@@ -55,8 +58,8 @@ export function Pohon({ graf, ringkasan, urutanWafat, bentuk, sedangMenebak, sem
     // C5-2/C5-3: simpul penghubung disebut menurut hubungannya; yang meninggal bergaris abu dengan keterangan, bukan pucat atau dicoret.
     if (orang.penghubung) return { kelas: 'penghubung', tambahan: 'meninggal', peran: keteranganMeninggal('lebihDulu', tahunWafat?.(id)), nama: sebut(id) };
     if (id === graf.idPewaris) return { kelas: 'almarhum', peran: orang.nama ? t('hitung.almarhum') : '', nama };
-    if (almarhum) return { kelas: 'meninggal', peran: keteranganMeninggal('sesudah', tahunWafat?.(id)), nama };
-    if (orang.statusHidup === 'wafat') return { kelas: 'meninggal', peran: keteranganMeninggal('lebihDulu', tahunWafat?.(id)), nama };
+    if (almarhum) return { kelas: 'meninggal', peran: keteranganMeninggal(waktuMeninggal?.(id) ?? 'sesudah', tahunWafat?.(id)), nama };
+    if (orang.statusHidup === 'wafat') return { kelas: 'meninggal', peran: keteranganMeninggal(waktuMeninggal?.(id) ?? 'lebihDulu', tahunWafat?.(id)), nama };
     if (sedangMenebak) return { kelas: dapat || halang ? `g-${(dapat ?? halang)!.kelompok}` : 'putus', peran: '', nama };
     const ubah = langkah?.ubah?.get(id);
     if (ubah) return { kelas: dapat ? `g-${dapat.kelompok}` : 'terhalang', peran: '', nama, isi: <UbahNode key={langkah!.ketukan} ubah={ubah} /> };
@@ -69,6 +72,7 @@ export function Pohon({ graf, ringkasan, urutanWafat, bentuk, sedangMenebak, sem
       isi: <span className="dapat-node"><span className="frac">{pecahanTeks(dapat.saham, ringkasan.penyebut, bentuk)}</span>
         <span className="angka">{sembunyiNominal ? t('hitung.rp') : formatRupiah(dapat.nominal)}</span></span>,
     };
+    if (ditahan.has(id)) return { kelas: 'putus', peran: '', nama, isi: <span className="alasan-node">{t('hitung.pohon.ditahan')}</span> };
     if (halang) return { kelas: 'terhalang', peran: t('hitung.terhalang'), nama, isi: <span className="alasan-node">{halang.alasan}</span> };
     return { kelas: 'putus', peran: '', nama, isi: <span className="alasan-node">{t('hitung.tidak_mewarisi')}</span> };
   };

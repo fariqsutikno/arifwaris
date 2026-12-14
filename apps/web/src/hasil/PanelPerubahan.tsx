@@ -18,14 +18,17 @@ function teksPerubahan(p: PerubahanBagian, tampilkanUang: boolean): string {
   }
 }
 
-export function PanelPerubahan({ daftar, tampilkanUang, saatTutup }: { daftar: PerubahanBagian[]; tampilkanUang: boolean; saatTutup: () => void }) {
+export function PanelPerubahan({ daftar, tampilkanUang, saatTutup, saatKembali }: { daftar: PerubahanBagian[]; tampilkanUang: boolean; saatTutup: () => void; saatKembali?: (() => void) | undefined }) {
   if (daftar.length === 0) return null;
   return (
     <section className="panel-perubahan" aria-labelledby="judul-perubahan">
       <h2 id="judul-perubahan">{t('hasil.perubahan.judul')}</h2>
       <p>{t('hasil.perubahan.ket')}</p>
       <ul>{daftar.map(p => <li key={`${p.jenis}-${p.nama}`}>{teksPerubahan(p, tampilkanUang)}</li>)}</ul>
-      <button type="button" className="tautan-aksi" onClick={saatTutup}>{t('hasil.perubahan.tutup')}</button>
+      <p>
+        {saatKembali && <button type="button" className="tautan-aksi" onClick={saatKembali}>{t('hasil.perubahan.kembali')}</button>}
+        {' '}<button type="button" className="tautan-aksi" onClick={saatTutup}>{t('hasil.perubahan.tutup')}</button>
+      </p>
     </section>
   );
 }
