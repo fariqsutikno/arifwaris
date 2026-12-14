@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { kasusBaru, type Kasus, type Kelompok } from '../kasus';
-import { anggotaBagian, awalCabang, bagianDariOrang, bagianDilewati, bagianLengkap, daftarBagian } from '../kelompok';
+import { anggotaBagian, awalCabang, bagianDariOrang, bagianDilewati, bagianLengkap, daftarBagian, orangDiBaris } from '../kelompok';
 import { isiBarisTetap, tambahBaris } from '../isianBagian';
 import { statusKeluarga } from '../statusKeluarga';
 import { jalankan } from '@waris/latihan';
@@ -236,4 +236,17 @@ it('bagianDariOrang: Dewi → pasangan:{budi}; orang tak dikenal → null', () =
   const { kasus, budi, dewi } = keluargaKarto();
   expect(bagianDariOrang(kasus, dewi)?.id).toBe(`pasangan:${budi}`);
   expect(bagianDariOrang(kasus, 'tidak-ada')).toBeNull();
+});
+
+it('janin tidak menjadi anggota atau baris kartu Anak (LAB-021)', async () => {
+  const { tambahAhliWaris } = await import('../checklist');
+  const { tambahJanin } = await import('../keadaanOrang');
+  const { kasusBaru } = await import('../kasus');
+  let kasus = kasusBaru('L');
+  kasus = { ...kasus, graf: tambahAhliWaris(kasus.graf, 'PEWARIS', 'ISTRI') };
+  const idIstri = Object.keys(kasus.graf.orang).find(id => id !== 'PEWARIS')!;
+  kasus = tambahJanin(kasus, idIstri);
+  const bagian = { id: 'anak:PEWARIS', milik: 'PEWARIS', jenis: 'anak' } as const;
+  expect(anggotaBagian(kasus, bagian)).toEqual([]);
+  expect(orangDiBaris(kasus, bagian, 'ANAK_LK')).toEqual([]);
 });

@@ -85,6 +85,8 @@ export function PertanyaanHamil({ kasus, idMayit, ubah, kartu, kecuali }: Props)
   };
   const mulaiDariKartu = () => (janinBabak.length === 0 && kartu ? ke({ jenis: 'dariSiapa', idIbu: kartu }) : undefined);
   const pilihAda = () => { setAda(true); mulaiDariKartu(); };
+  // Dialog dibatalkan sebelum ada janin: jawaban kembali ke "Tidak", bukan "Ya" tanpa janin (LAB-023).
+  const batalDialog = () => { ke(null); if (kartu && janinBabak.length === 0) setAda(false); };
   const pilihTidakAda = () => (janinBabak.length > 0 ? setKonfirmasiHapus(true) : setAda(false));
 
   const opsi = (daftar: Array<[string, string, string?]>) => (
@@ -123,13 +125,13 @@ export function PertanyaanHamil({ kasus, idMayit, ubah, kartu, kecuali }: Props)
     const bisaLanjut = pilihan !== null || (layar.jenis === 'jenisKelamin' && layar.anak.length > 0);
     return (
       <div className="konfirmasi" role="dialog" aria-modal="true" aria-labelledby={`${id}-tanya`} ref={wadah}
-        onKeyDown={event => { if (event.key === 'Escape') ke(null); }}>
+        onKeyDown={event => { if (event.key === 'Escape') batalDialog(); }}>
         <div className="konfirmasi-isi dialog-langkah">
           <h2 id={`${id}-tanya`}>{isi.tanya}</h2>
           {isi.keterangan && <p className="keterangan">{isi.keterangan}</p>}
           {isi.badan}
           <div className="aksi-konfirmasi">
-            <button type="button" className="tautan" onClick={() => ke(null)}>{t('umum.batal')}</button>
+            <button type="button" className="tautan" onClick={batalDialog}>{t('umum.batal')}</button>
             <Tombol disabled={!bisaLanjut} onClick={lanjut}>{t('umum.lanjut')}</Tombol>
           </div>
         </div>

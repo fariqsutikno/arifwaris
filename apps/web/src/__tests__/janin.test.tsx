@@ -73,3 +73,13 @@ it('pilihan ayah janin menyebut almarhum, bukan "Kerabat"', () => {
   expect(screen.getByRole('radio', { name: 'Almarhum' })).toBeTruthy();
   expect(screen.queryByRole('radio', { name: 'Kerabat' })).toBeNull();
 });
+
+it('dialog janin dibatalkan di kartu: jawaban kembali ke Tidak (LAB-023)', () => {
+  const kasus = keluargaAhmad();
+  const idIstri = Object.keys(kasus.graf.orang).find(id => kasus.graf.orang[id]!.jenisKelamin === 'P')!;
+  render(<PertanyaanHamil kasus={kasus} idMayit="PEWARIS" kartu={idIstri} ubah={() => undefined} />);
+  fireEvent.click(screen.getByRole('radio', { name: /^Ya$/ }));
+  expect(screen.getByRole('radio', { name: /^Ya$/ }).getAttribute('aria-checked')).toBe('true');
+  fireEvent.click(screen.getByRole('button', { name: /Batal/ }));
+  expect(screen.getByRole('radio', { name: /^Tidak$/ }).getAttribute('aria-checked')).toBe('true');
+});

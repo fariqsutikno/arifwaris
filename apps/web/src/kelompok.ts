@@ -103,9 +103,9 @@ export function jauhLangsung(kasus: Kasus, milik: IdOrang): IdOrang[] {
   return semua.filter(id => !lewatKakek.includes(id) && ![orang[id]?.idAyah, orang[id]?.idIbu].some(induk => induk !== undefined && semua.includes(induk)));
 }
 
-/** Orang di baris `kunci` bagian itu; di kerabat jauh hanya yang langsung. */
+/** Orang di baris `kunci` bagian itu; di kerabat jauh hanya yang langsung. Janin tidak punya baris: ia dikelola pertanyaan hamil ibunya (LAB-021). */
 export const orangDiBaris = (kasus: Kasus, bagian: Bagian, kunci: KunciAhliWaris): IdOrang[] => {
-  const semua = orangDenganKunci(kasus, bagian.milik, kunci);
+  const semua = orangDenganKunci(kasus, bagian.milik, kunci).filter(id => kasus.graf.orang[id]!.statusHidup !== 'dalamKandungan');
   if (bagian.jenis !== 'jauh') return semua;
   const langsung = jauhLangsung(kasus, bagian.milik);
   return semua.filter(id => langsung.includes(id));
@@ -117,7 +117,7 @@ export function anggotaBagian(kasus: Kasus, bagian: Bagian): IdOrang[] {
     .filter(orang => !orang.penghubung && (orang.idAyah === idOrangTua || orang.idIbu === idOrangTua));
   switch (bagian.jenis) {
     case 'pasangan': return pasanganDari(kasus, bagian.milik).filter(id => adalahOrangNyata(kasus, id));
-    case 'anak': return anakDari(bagian.milik).map(orang => orang.id);
+    case 'anak': return anakDari(bagian.milik).filter(orang => orang.statusHidup !== 'dalamKandungan').map(orang => orang.id);   // janin: lewat pertanyaan hamil (LAB-021)
     // Anak pewaris bersama pemilik cabang; anak pewaris dari pasangan lain bukan anggota cabang ini.
     case 'anakBersama': return anakDari(graf.idPewaris)
       .filter(orang => orang.idAyah === bagian.milik || orang.idIbu === bagian.milik).map(orang => orang.id);
