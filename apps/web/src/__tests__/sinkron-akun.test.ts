@@ -145,6 +145,15 @@ test('SEC-013: belum setuju, atau galat baca persetujuan → tidak ada yang diba
   expect(bacaPelajaranSelesai().has('lokal')).toBe(true);
 });
 
+test('SEC-013 [T273]: Keluar sebelum setuju tidak mengirim antrean', async () => {
+  const { repo } = siapkan(A);
+  tandaiPelajaranSelesai('lokal');
+  const kirim = vi.spyOn(repo.pengguna, 'simpanProgresBelajar');
+  repo.pengguna.bacaPersetujuan = vi.fn().mockResolvedValue([]);
+  expect(await kirimSebelumKeluar(repo, 50)).toBeGreaterThan(0);
+  expect(kirim).not.toHaveBeenCalled();
+});
+
 test('SEC-013: sakelar "simpan riwayat di akun" mati → riwayat tidak diantrekan dan yang menunggu dibatalkan', async () => {
   const { repo } = siapkan(A);
   await mulaiSinkron(repo, vi.fn());

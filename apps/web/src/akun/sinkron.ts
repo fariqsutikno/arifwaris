@@ -54,6 +54,8 @@ const sudahDisetujui = (pengguna: RepositoriPengguna): Promise<boolean> =>
   pengguna.bacaPersetujuan().then(daftar => !perluSetujuKebijakan(daftar)).catch(() => false);
 
 export async function kirimSebelumKeluar(repo: RepoAkun, batasMs = BATAS_KIRIM_KELUAR_MS): Promise<number> {
+  // SEC-013: Keluar pun tak boleh mengirim sebelum persetujuan; antrean tetap di perangkat lalu dibersihkan oleh keluarDanBersihkan [T273].
+  if (!(await sudahDisetujui(repo.pengguna))) return Math.max(1, bacaAntrean().length);
   const batas = new Promise<number>(selesai => setTimeout(() => selesai(-1), batasMs));
   const sisa = await Promise.race([kirimAntrean(repo.pengguna, repo.bagikan), batas]);
   return sisa === -1 ? Math.max(1, bacaAntrean().length) : sisa;
