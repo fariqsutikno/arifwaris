@@ -278,9 +278,13 @@ Format baris selesai: `- [x] Txxx ... — commit abc1234 · cek: #/rute langkah 
   Selesai LAB-058 (bagian nama ganda), LAB-059: 5da2c8f9 · bagian "Anak" ganda di peta hilang (pewaris tak lagi dianggap anak yang wafat sebelum ibunya); tiap radio madzhab ber-aria-label · cek: #/hitung → Ayah hidup, Ibu Sudah meninggal → Sesudah → peta bagian hanya satu "Anak"; Hasil → Pilih madzhab: pembaca layar membaca nama madzhab. Tanpa kunci diksi baru.
 - [!] T086b 🧠 Isi otomatis jawaban "Suami Ibu" dari kartu Ayah (LAB-058)
   Keputusan: kartu "Suami Ibu" bertanya ulang padahal Ayah (suaminya) sudah dijawab Masih hidup. Mengisi otomatis berarti mengubah aturan kelengkapan wizard (siapa dianggap sudah dijawab). Usul: bila Ayah hidup dan bukan pewaris, "Suami Ibu" otomatis Ya dengan baris Ayah, bagian dilewati dari antrean. Setujui atau tolak?
-- [~] T087 🧠 Navigasi Back dari Hasil / Wizard "Kasus keluarga", kartu "Anak dari Ibu — LAB-060, LAB-061
-- [ ] T088 Kartu "Anak dari Ibu" / Pintu cepat "Belajar atau latihan soal", lang — LAB-062, LAB-089
-- [ ] T089 Impor berkas → wizard (#/hitung) / Penyimpanan kasus lintas tab — LAB-092, LAB-097
+- [x] T087 🧠 Navigasi Back dari Hasil / Wizard "Kasus keluarga", kartu "Anak dari Ibu — LAB-060, LAB-061
+  Selesai LAB-061: db19bbb3 · baris pewaris di kartu 'Anak dari Ibu' kini 'Almarhum sendiri (pemilik harta yang dibagi)' tanpa pilihan keadaan dan tanpa Hapus. LAB-060 sudah beres lewat T078b (pushState per langkah): Back dari Hasil kembali ke langkah sebelumnya kasus yang sama; diuji lewat riwayat di peramban, Back dari kasus B kembali ke Kasusmu, tidak membuka kasus lain · cek: #/hitung → Ayah hidup, Ibu Sudah meninggal Sesudah → kartu 'Anak dari Ibu' memuat baris 'Almarhum sendiri'. Diksi baru: hitung.kanvas.almarhum_sendiri.
+- [x] T088a Kartu "Anak dari Ibu" pertanyaan hamil (LAB-062)
+  Selesai LAB-062: db19bbb3 · calon hamil dari babak lain disebut dengan pemiliknya ('Istri 1 almarhum atau Istri 2 almarhum') sehingga tidak terbaca istri orang yang sedang ditanya · cek: kartu 'Anak dari Anak laki-laki' → pertanyaan hamil umum. Tanpa kunci diksi baru.
+- [!] T088b 🧠 Kasus tanpa ahli waris di pintu cepat (LAB-089)
+  Keputusan: pintu cepat menolak semua penghitung 0 dengan 'Tambahkan minimal satu ahli waris' (validasi.ts:20,31), sama dengan wizard. Mengizinkan berarti Hasil harus menampilkan jalur tanpa ahli waris (baitul mal / dzawil arham), yaitu kalimat hukum dan angka hasil yang belum ada di KB bab 14 untuk tampilan awam. Usul: tetap menolak, tapi ganti pesan dengan penjelasan 'Kasus tanpa ahli waris ditangani lewat dzawil arham/baitul mal, belum didukung di Lab; pakai Latihan atau tanya ahlinya' (kalimat perlu disetujui). Pilih: (a) pesan penjelas itu, (b) buka jalur penuh ke dzawil arham.
+- [~] T089 Impor berkas → wizard (#/hitung) / Penyimpanan kasus lintas tab — LAB-092, LAB-097
 - [ ] T090 🧠 Hapus kasus: Hasil (lewat Bagikan) vs Kasusmu / Pintu cepat, langkah 4 Periksa — LAB-103, LAB-106
 - [ ] T091 Wizard langkah 3 "Keluarga", menandai anak wa / Wizard "Hal lain" (hitung.kondisi_*, hitung.k — LAB-109, LAB-111
 - [ ] T092 🧠 Daftar penerima dan Periksa kasus berlapis / Tabel munasakhat, dialog Istri, M3, M10-M12 — PRK-002, PRK-003
