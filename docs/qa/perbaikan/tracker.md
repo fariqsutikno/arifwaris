@@ -202,12 +202,12 @@ Format baris selesai: `- [x] Txxx ... — commit abc1234 · cek: #/rute langkah 
   Selesai HSL-108, HSL-109: cc0ead0d (HSL-108), 643636a0 (HSL-109) · cek: Sinema 'aul (suami + 2 saudari kandung) tahap Penyesuaian: kotak tetap 6 berbingkai + 1 kotak putus-putus sampai langkah 'dipotong ulang', lalu label jadi 'Harta = 7 kotak', outline putus-putus hilang dan kotak ke-7 masuk dengan gerak; radd tanpa pasangan: label berganti ke penyebut baru di langkah perbandingan. Rekam video lalu Batal di dialog peramban: pesan 'Rekaman tidak bisa dimulai...' tampil di badan dialog. Tanpa kunci diksi baru. Belum: sisa kotak radd mengalir ke penerima.
 - [x] T060 Rekam video, dialog ditutup saat menunggu izi / Rekam video, pengguna memakai tombol "Berhent — HSL-110, HSL-111
   Selesai HSL-110, HSL-111: 643636a0 · cek (diuji dengan tiruan peramban, bukan dialog izin sungguhan): menutup dialog sebelum memilih tab lalu menyetujui langsung melepas tangkapan; tombol 'Berhenti berbagi' peramban menghentikan film, mengakhiri rekaman, dan menampilkan 'Rekaman dihentikan sebelum selesai. Berkas yang diunduh hanya sampai bagian ini.' Kunci diksi baru: langkah.rekam_dihentikan.
-- [ ] T061 Lompat tahap dan kasus tanpa langkah / Adegan penutup kasus 60 ahli waris (h3-banyak — HSL-112, HSL-113
-- [ ] T062 🧠 Putar otomatis kasus besar (h3-banyak langkah / Gharqa (wafat bersamaan), tahap "Harta almarh — HSL-114, HSL-115
-- [ ] T063 🧠 Pohon layar penuh, legenda #/hitung/<id> → La / Hasil, pohon, kasus dengan anak mafqud (p2-st — HSL-140, HSL-141
-- [ ] T064 🧠 Hasil dan layar penuh, pewaris dengan ≥2 istr / Pohon Hasil dan contoh materi (#/lab/contoh/5 — HSL-142, HSL-143
-- [ ] T065 Label generasi lintas layar (Wizard langkah 3 / Pohon di Hasil, bacaan pembaca layar — HSL-144, HSL-145
-- [ ] T066 Simpul "Tidak mewarisi" tanpa alasan (dzawil  / Garis pohon poligami: sambungan menumpuk (p2- — HSL-146, HSL-147
+- [~] T061 Lompat tahap dan kasus tanpa langkah / Adegan penutup kasus 60 ahli waris (h3-banyak — HSL-112, HSL-113
+- [~] T062 🧠 Putar otomatis kasus besar (h3-banyak langkah / Gharqa (wafat bersamaan), tahap "Harta almarh — HSL-114, HSL-115
+- [~] T063 🧠 Pohon layar penuh, legenda #/hitung/<id> → La / Hasil, pohon, kasus dengan anak mafqud (p2-st — HSL-140, HSL-141
+- [~] T064 🧠 Hasil dan layar penuh, pewaris dengan ≥2 istr / Pohon Hasil dan contoh materi (#/lab/contoh/5 — HSL-142, HSL-143
+- [~] T065 Label generasi lintas layar (Wizard langkah 3 / Pohon di Hasil, bacaan pembaca layar — HSL-144, HSL-145
+- [~] T066 Simpul "Tidak mewarisi" tanpa alasan (dzawil  / Garis pohon poligami: sambungan menumpuk (p2- — HSL-146, HSL-147
 - [ ] T067 🧠 Sinema/Teks, semua kasus non-Syafi'i (#/hitun / Sinema dzawil arham + istri (h4-dza-syafii ta — HSL-157, HSL-161
 - [ ] T068 🧠 Sinema dzawil arham (h4-dza-syafii, 26 langka / Modal orang, Paman terhalang saudara sebapak  — HSL-169, HSL-176
 - [ ] T069 Dialog Langkah demi langkah (Teks atau Sinema / Langkah demi langkah (Teks), istilah bergaris — HSL-177, HSL-180
