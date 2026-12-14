@@ -191,7 +191,13 @@ export function Aplikasi() {
   useEffect(() => {
     if (!idKasusDiUrl || idKasusDiUrl === idSesi) return;
     const dariUrl = pulihDariUrl(hashSaatRender, bacaTujuan());
-    if (!dariUrl) { setToast({ teks: t('hitung.kasus_tidak_ditemukan') }); return; }
+    // Alamat rekaan: kasus lain tidak dibuka di bawah alamat yang salah; kembali ke Awal Lab dengan alamat bersih [LAB-015].
+    if (!dariUrl) {
+      setToast({ teks: t('hitung.kasus_tidak_ditemukan') });
+      kirim({ jenis: 'KE_LAYAR', layar: 'awal' });
+      window.location.hash = TAUTAN_KALKULATOR;
+      return;
+    }
     if (keadaan.kasus && adalahKasusPengguna(sumberSesi)) catatBilaBelumAda(idSesi, keadaan.kasus, Date.now());
     setSoalAktif(null);
     setIdSesi(dariUrl.id);

@@ -39,13 +39,14 @@ it('LAB-010: kasus yang dihapus tidak tersisa di simpanan otomatis dan layar kem
   expect(screen.getByRole('button', { name: /Mulai dari nol/ })).toBeTruthy();
 });
 
-it('LAB-102 [T276]: alamat kasus yang tak ditemukan tidak ditimpa kembali ke kasus lama', async () => {
+it('LAB-102 [T276], LAB-015: alamat kasus yang tak ditemukan tidak ditimpa ke kasus lama; dinormalkan ke Awal Lab', async () => {
   window.location.hash = '#/hitung';
   render(<Aplikasi />);
   await act(async () => { fireEvent.click(screen.getAllByRole('button', { name: /^Lanjut / })[0]!); });
   expect(window.location.hash).toMatch(/^#\/hitung\/./);
-  await act(async () => { window.location.hash = '#/hitung/tidak-ada'; });
-  expect(window.location.hash).toBe('#/hitung/tidak-ada');
+  await act(async () => { window.location.hash = '#/hitung/tidak-ada'; await new Promise(selesai => setTimeout(selesai, 30)); });   // jsdom mengirim hashchange sesudah tugas berikutnya
+  expect(window.location.hash).toBe('#/hitung');
+  expect(screen.getByRole('button', { name: /Mulai dari nol/ })).toBeTruthy();
 });
 
 it('LAB-010 [T275]: menghapus kasus lain berisi sama tidak mereset kasus yang sedang dibuka', async () => {
