@@ -95,7 +95,7 @@ Format baris selesai: `- [x] Txxx ... — commit abc1234 · cek: #/rute langkah 
 - [!] T030 🧠 Hasil, modal orang "Ubah jumlah" / Hasil, kartu "Bandingkan madzhab" — HSL-003, HSL-004
   Selesai bagian tampilan: 1378262a · cek: #/hitung → kasus apa pun → kartu 'Bandingkan madzhab' (bawah 'Pelajari cara menghitungnya') → tabel empat madzhab bila ada beda, atau kalimat 'Keempat madzhab memberi pembagian yang sama' / 'belum bisa dihitung di semua madzhab'; ketuk Ahli waris → 'Ubah jumlah' → 'Tambah atau kurangi jenis ahli waris lain' → tambah Ayah, hasil langsung berubah. 3 kunci diksi baru (hitung.banding_madzhab_sama, _tak_lengkap, hitung.ubah_jenis_lain) perlu diterbitkan ke DB.
   Keputusan: sisa HSL-004 menyentuh fikih: kasus radd (B09-B11) di Hanbali/Hanafi/Maliki tetap TIDAK_DIDUKUNG sehingga tabel banding tak muncul ('belum bisa dihitung di semua madzhab'). Isi overlay radd untuk tiga madzhab itu butuh keputusan/KB (K09-1): dikerjakan sebagai tugas engine tersendiri, atau cukup tampilkan kolom yang bisa dihitung saja dan tandai kolom sisanya 'belum didukung'? Saya belum mengubah apa pun di engine.
-- [ ] T031 Tabel faraidh, akdariyyah (B12) dan jadd wal  / Qarib masy'um (B17) — HSL-005, HSL-006
+- [~] T031 Tabel faraidh, akdariyyah (B12) dan jadd wal  / Qarib masy'um (B17) — HSL-005, HSL-006
 - [ ] T032 🧠 Madzhab Hanbali, musyarrakah (B13) / Hasil Hanafi (B04, B12) — HSL-007, HSL-008
 - [ ] T033 🧠 Hero Hasil dan kaki halaman, madzhab non-Syaf / Lab Hitung → Hasil, dzawil arham dan cicit (B — HSL-009, HSL-010
 - [ ] T034 🧠 Kartu TIDAK_DIDUKUNG dan PERLU_INPUT / Langkah demi langkah: tashih, bagian awal, ra — HSL-011, HSL-012
