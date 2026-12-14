@@ -6,7 +6,7 @@ import { Fragment, useEffect, useRef, useState } from 'react';
 import type { IdOrang } from '@waris/engine';
 import type { Kasus } from '../../kasus';
 import { namaSingkat } from '../../keadaanOrang';
-import { dampakAdaKeTidak, jawabAdaTidak, tambahBaris } from '../../isianBagian';
+import { BAGIAN_YA_TIDAK, dampakAdaKeTidak, jawabAdaTidak, tambahBaris } from '../../isianBagian';
 import { anggotaBagian, awalCabang, bagianDijawab, bagianDilewati, bagianLengkap, daftarBagian, type Bagian, type BagianDilewati } from '../../kelompok';
 import { judulBagian, judulPendek, pertanyaanBagian, pesanKekurangan, ringkasanBagian } from '../../ringkasanBagian';
 import { t } from '../../terjemah';
@@ -29,9 +29,6 @@ interface Props {
   fokusOrang?: { id: IdOrang; kali: number };
   saatSelesai: () => void;
 }
-
-/** Bagian yang dijawab Ya/Tidak di kartunya; bagian lain punya pertanyaan sendiri (Tugas 8 dan 9). */
-const BAGIAN_YA_TIDAK = ['pasangan', 'anak', 'saudara', 'jauh'];
 
 /** Bagian saudara/jauh/kakek-nenek yang ditambahkan pengguna lewat "Tetap isi kerabat lain"; `setelah` = pemilik yang kelompoknya dilewati. */
 interface Tambahan { bagian: Bagian; setelah: IdOrang }
@@ -117,7 +114,7 @@ export function KanvasKeluarga({ kasus, ubah, tandaiKurang, fokusBagian, fokusOr
   };
   const saatPilihTidak = (bagian: Bagian) => (dampakAdaKeTidak(kasus, bagian).length > 0 ? setKonfirmasiTidak(bagian) : jawabTidak(bagian));
 
-  const adalahYaTidak = BAGIAN_YA_TIDAK.includes(aktif.jenis);
+  const adalahYaTidak = BAGIAN_YA_TIDAK.some(jenis => jenis === aktif.jenis);
   const ya = !adalahYaTidak || anggotaBagian(kasus, aktif).length > 0 || yaSementara.has(aktif.id);
   const selesai = daftar.filter(bagian => bagian.id !== aktif.id && dikunjungi.has(bagian.id) && bagianLengkap(kasus, bagian));
   const ringkasan = (bagian: Bagian) => (

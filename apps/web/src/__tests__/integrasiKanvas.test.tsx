@@ -7,7 +7,7 @@ import { beforeEach, describe, expect, it } from 'vitest';
 import type { IdOrang } from '@waris/engine';
 import { ubahNama } from '../checklist';
 import { jawabHalLain } from '../halLain';
-import { isiBarisTetap, jawabAdaTidak, jawabAnakBersama, jawabKamu, slotTetap, tambahBaris } from '../isianBagian';
+import { BAGIAN_YA_TIDAK, isiBarisTetap, jawabAdaTidak, jawabAnakBersama, jawabKamu, slotTetap, tambahBaris } from '../isianBagian';
 import { jalankan, keInputEngine } from '@waris/latihan';
 import { dariJson, kasusBaru, keJson, rapikanKeadaan, type Kasus } from '../kasus';
 import { jawabLanjutan, pilihKeadaan, type PilihanKeadaan } from '../keadaanBaris';
@@ -174,5 +174,21 @@ describe('aksesibilitas kanvas (spec kanvas 11.8)', () => {
     for (const kunci of ['hitung.kanvas.tertahan', 'hitung.kanvas.ke_baris', 'hitung.kanvas.lanjut_ke', 'hitung.kanvas.kd_hidup']) {
       expect(t(kunci)).not.toBe(kunci);
     }
+  });
+});
+
+describe('bagian saudara kakek: Ya/Tidak (LAB-001)', () => {
+  it('kartu saudara kakek yang diminta pemeriksa kekurangan punya Ya/Tidak dan lengkap setelah "Tidak"', () => {
+    let kasus: Kasus = { ...kasusBaru('L'), tirkah: { kotor: HARTA, tajhiz: 0n, hutang: 0n, wasiat: 0n } };
+    kasus = aturTahunWafat(kasus, 'PEWARIS', { tahun: 2000, kiraKira: false });
+    for (let putaran = 0; putaran < 10; putaran++) {
+      const bagian = daftarBagian(kasus).find(satu => !bagianLengkap(kasus, satu) && ['orangTua', 'kakekNenek'].includes(satu.jenis));
+      if (!bagian) break;
+      kasus = orangTuaSudahWafat(kasus, bagian);
+    }
+    const saudaraKakek = daftarBagian(kasus).find(bagian => bagian.jenis === 'saudaraKakek' && !bagianLengkap(kasus, bagian))!;
+    expect(saudaraKakek).toBeTruthy();
+    expect(BAGIAN_YA_TIDAK).toContain(saudaraKakek.jenis);
+    expect(bagianLengkap(jawabAdaTidak(kasus, saudaraKakek, false), saudaraKakek)).toBe(true);
   });
 });

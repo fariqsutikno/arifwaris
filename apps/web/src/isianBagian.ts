@@ -14,7 +14,8 @@ export { kunciBagian, orangDenganKunci, slotTetap };
 /** Menghapus anggota bagian ini ikut menghapus keturunannya dan menantunya (cabang); pasangan tidak: anak tetap ada. */
 const BAGIAN_BERCABANG: Kelompok[] = ['anak', 'saudara', 'jauh', 'saudaraKakek'];
 const BAGIAN_TETAP: Kelompok[] = ['orangTua', 'kakekNenek'];
-const BAGIAN_YA_TIDAK: Kelompok[] = ['pasangan', 'anak', 'saudara', 'jauh', 'saudaraKakek'];
+/** Satu-satunya daftar bagian ber-Ya/Tidak; kartu dan pemeriksa kekurangan memakainya bersama [LAB-001]. */
+export const BAGIAN_YA_TIDAK: Kelompok[] = ['pasangan', 'anak', 'saudara', 'jauh', 'saudaraKakek'];
 
 export const adalahBagianTetap = (bagian: Bagian): boolean => BAGIAN_TETAP.some(jenis => jenis === bagian.jenis);
 
