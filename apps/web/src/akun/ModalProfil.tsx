@@ -9,6 +9,7 @@ import { tautanPrivasi } from '../rute';
 import { t } from '../terjemah';
 import { DialogKonfirmasi } from '../ui/Dialog';
 import { VERSI_KEBIJAKAN_PRIVASI } from './persetujuan';
+import { aturSimpanRiwayatDiAkun, simpanRiwayatDiAkun } from './antrean';
 import { keluarDanBersihkan } from './sinkron';
 import { DaftarTautanDibagikan } from './TautanDibagikanSaya';
 import type { RepoAkun } from './sinkron';
@@ -28,6 +29,7 @@ export function ModalProfil({ sesi, repo, saatTutup, saatTersimpan }: Props) {
   const [galat, setGalat] = useState<'muat' | 'simpan' | null>(null);
   const [sedangSimpan, setSedangSimpan] = useState(false);
   const [ikutAwal, setIkutAwal] = useState(false);
+  const [riwayatDiAkun, setRiwayatDiAkun] = useState(simpanRiwayatDiAkun);
   const [konfirmasiHapus, setKonfirmasiHapus] = useState(false);
   const [galatAkun, setGalatAkun] = useState<'unduh' | 'hapus' | 'penulis' | null>(null);
   useEffect(() => {
@@ -105,6 +107,10 @@ export function ModalProfil({ sesi, repo, saatTutup, saatTersimpan }: Props) {
                 <input type="checkbox" checked={profil.pushPeringkat ?? true} onChange={event => ubah({ pushPeringkat: event.target.checked })} />
                 <span>{t('akun.push_peringkat')}</span>
               </label>}
+              <label className="isian-centang">
+                <input type="checkbox" checked={riwayatDiAkun} onChange={event => { aturSimpanRiwayatDiAkun(event.target.checked); setRiwayatDiAkun(event.target.checked); }} />
+                <span>{t('akun.simpan_riwayat_di_akun')}</span>
+              </label>
               <label className="isian isian-kecil">
                 <span>{t('akun.zona_waktu')}</span>
                 <select value={profil.zonaWaktu} onChange={event => ubah({ zonaWaktu: event.target.value })}>

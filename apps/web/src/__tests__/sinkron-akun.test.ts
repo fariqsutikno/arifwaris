@@ -1,7 +1,7 @@
 import { beforeEach, expect, test, vi } from 'vitest';
 import { buatMemori, buatMemoriPengguna } from '@waris/data';
 import { VERSI_KEBIJAKAN_PRIVASI } from '../akun/persetujuan';
-import { akunLokal, bacaAntrean, kirimAntrean } from '../akun/antrean';
+import { akunLokal, antre, aturSimpanRiwayatDiAkun, bacaAntrean, kirimAntrean } from '../akun/antrean';
 import { bacaIsianSoal, simpanIsianSoal } from '../isianSoal';
 import { keluarDanBersihkan, kirimSebelumKeluar, mulaiSinkron } from '../akun/sinkron';
 import { bacaPelajaranSelesai, bacaProgresLatihan, catatLatihan, resetProgresBelajar, tandaiPelajaranSelesai } from '../progres';
@@ -143,4 +143,19 @@ test('SEC-013: belum setuju, atau galat baca persetujuan → tidak ada yang diba
   jejak.forEach(mata => expect(mata).not.toHaveBeenCalled());
   expect(akunLokal()).toBeNull();
   expect(bacaPelajaranSelesai().has('lokal')).toBe(true);
+});
+
+test('SEC-013: sakelar "simpan riwayat di akun" mati → riwayat tidak diantrekan dan yang menunggu dibatalkan', async () => {
+  const { repo } = siapkan(A);
+  await mulaiSinkron(repo, vi.fn());
+  repo.pengguna.simpanRiwayat = vi.fn().mockRejectedValue(new Error('luring'));
+  const baris = { id: 'k1', kasus: {}, judul: 'x', disimpanPada: '2026-09-27T00:00:00.000Z' };
+  antre({ tabel: 'tersimpan', baris });
+  expect(bacaAntrean()).toHaveLength(1);
+  aturSimpanRiwayatDiAkun(false);
+  expect(bacaAntrean()).toEqual([]);
+  antre({ tabel: 'tersimpan', baris });
+  antre({ tabel: 'belajar', baris: { pelajaranSlug: 'x', selesai: true, diubahPada: baris.disimpanPada } });
+  expect(bacaAntrean().map(entri => entri.tabel)).toEqual(['belajar']);
+  aturSimpanRiwayatDiAkun(true);
 });

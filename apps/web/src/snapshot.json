@@ -32335,6 +32335,13 @@
    "id": "Jangan tulis nama asli atau nominal sungguhan.",
    "ar": null,
    "versiTerbit": 873
+  },
+  {
+   "kunci": "akun.simpan_riwayat_di_akun",
+   "halaman": "akun",
+   "id": "Simpan riwayat kasus di akun (bisa dibuka di perangkat lain). Matikan bila ingin riwayat hanya di perangkat ini.",
+   "ar": null,
+   "versiTerbit": 873
   }
  ]
 }

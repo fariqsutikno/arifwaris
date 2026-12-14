@@ -41,8 +41,18 @@ export const aturAkunLokal = (userId: string | null): void => { if (userId) simp
 /** Dipasang sinkron.ts: dipanggil tiap ada entri baru supaya langsung dicoba kirim. */
 export const aturPengirim = (kirim: (() => void) | null): void => { pengirim = kirim; };
 
+// Sakelar per perangkat "Simpan riwayat kasus di akun" (SEC-013); bawaan nyala karena sudah disetujui lewat kebijakan privasi.
+const KUNCI_SIMPAN_RIWAYAT = 'arif-waris:simpan-riwayat-akun';
+export const simpanRiwayatDiAkun = (): boolean => bacaMentah(KUNCI_SIMPAN_RIWAYAT) !== '0';
+export function aturSimpanRiwayatDiAkun(nyala: boolean): void {
+  simpanMentah(KUNCI_SIMPAN_RIWAYAT, nyala ? '1' : '0');
+  if (!nyala) tulis(bacaAntrean().filter(entri => entri.tabel !== 'tersimpan'));   // yang sudah menunggu ikut dibatalkan
+}
+
 export function antre(entri: EntriAntrean): void {
   if (!akunLokal()) return;
+  // Bagikan kasus lewat bagikan.ts, aksi eksplisit pengguna, tidak lewat jalur ini.
+  if (entri.tabel === 'tersimpan' && !simpanRiwayatDiAkun()) return;
   // Server belum menilai soal bank (tak ada baris revisi); dikirim hanya akan ditolak. Tetap tercatat di perangkat (percobaan.ts).
   if (entri.tabel === 'percobaan' && adalahKodeGenerator(entri.baris.soalId)) return;
   jumlahAntre++;
