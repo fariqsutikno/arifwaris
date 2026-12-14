@@ -38,7 +38,7 @@ const pembagian = () => screen.getByRole('region', { name: /^(Siapa dapat berapa
 describe('layar hasil', () => {
   it('pembagian per orang dan yang terhalang beserta alasannya', () => {
     render(<Uji awal={prototipe()} />);
-    expect(screen.getByRole('heading', { name: 'Nah, ini pembagiannya' })).toBeTruthy();
+    expect(screen.getByRole('heading', { name: 'Ini pembagiannya' })).toBeTruthy();
     expect(within(pembagian()).getAllByText('Rp 16.666.666').length).toBe(2);   // ibu dan ayah
     expect(within(screen.getByRole('region', { name: /^Tidak mendapat bagian/ })).getByText(/Terhalang oleh Anak laki-laki dan Ayah/)).toBeTruthy();
   });
@@ -82,7 +82,7 @@ describe('layar hasil', () => {
 
   it('kasus yang sudah bulat tidak menampilkan kartu pembulatan maupun selisih', () => {
     render(<Uji awal={c1601()} />);
-    expect(screen.queryByText(/nggak bulat/)).toBeNull();
+    expect(screen.queryByText(/tidak bulat/)).toBeNull();
     expect(screen.queryByText(/Selisih/)).toBeNull();
   });
 

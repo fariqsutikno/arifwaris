@@ -17,6 +17,7 @@ import type { BentukPecahan, RingkasanHasil } from './ringkasan';
 import { pecahanTeks, persenTeks, teksKelompok } from './ringkasan';
 import { Ikon } from '../ui/Ikon';
 import { angka, bahasaArab, t } from '../terjemah';
+import { sebutanAlmarhum } from '../keadaanOrang';
 
 interface Props {
   id: IdOrang;
@@ -67,7 +68,7 @@ export function ModalOrang({ id, graf, ringkasan, daftarBab, hasil, bentuk, seda
 
   const adalahPewaris = id === graf.idPewaris;
   const statusKepala = sedangMenebak || adalahPewaris || !kelompok ? 'netral' : halang ? 'tidak' : 'menerima';
-  const labelStatus = adalahPewaris ? t('hitung.almarhum') : sedangMenebak || !kelompok ? peranDariMayit(graf, graf.idPewaris, id) ?? t('hitung.kerabat') : halang ? t('hitung.tidak_mendapat_bagian') : t('hitung.menerima_bagian');
+  const labelStatus = adalahPewaris ? sebutanAlmarhum(graf) : sedangMenebak || !kelompok ? peranDariMayit(graf, graf.idPewaris, id) ?? t('hitung.kerabat') : halang ? t('hitung.tidak_mendapat_bagian') : t('hitung.menerima_bagian');
   const peran = adalahPewaris ? undefined : kelompok ? teksKelompok(kelompok) : undefined;
   const orangTerdampak = [...new Set(orangDisebut(barisTerdampak))].filter(lain => lain !== id);
 

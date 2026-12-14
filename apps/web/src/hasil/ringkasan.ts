@@ -246,7 +246,9 @@ function orangDitahan(graf: GrafKeluarga, daftarDunia: DuniaTaqdir[], diberikan:
   const sumber = Object.keys(daftarDunia[0]?.taqdir ?? {});
   const punyaBagian = [...new Set(daftarDunia.flatMap(dunia => Object.keys(dunia.saham).filter(id => dunia.saham[id]! > 0n)))];
   // Sumber ketidakpastian selalu disebut (mis. khuntsa/mafqud yang sudah diberi aqall tetap menunggu sisanya).
-  return [...new Set([...sumber, ...punyaBagian.filter(id => !((diberikan[id] ?? 0n) > 0n))])].filter(id => orangNyata(graf, id)).map(id => ({
+  // Bagiannya berubah antar kemungkinan: ikut menunggu walau sudah menerima sebagian (mis. saudara ketika khuntsa terbukti laki-laki atau perempuan).
+  const berubah = (id: string) => new Set(daftarDunia.map(dunia => dunia.saham[id] ?? 0n)).size > 1;
+  return [...new Set([...sumber, ...punyaBagian.filter(id => !((diberikan[id] ?? 0n) > 0n) || berubah(id))])].filter(id => orangNyata(graf, id)).map(id => ({
     id,
     sebab: graf.orang[id]?.statusHidup === 'dalamKandungan' ? 'bayi' : graf.orang[id]?.statusHidup === 'mafqud' ? 'kabar'
       // [R13-15] [SYF] mitra ashabah haml tidak diberi apa pun (13a.4).

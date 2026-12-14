@@ -7663,7 +7663,7 @@
    "urutan": 35,
    "revisiId": "ef9f780f-4f4f-4295-8f69-2322a7820d54",
    "isi": {
-    "id": "Kok kakek dari ibu, cucu dari anak perempuan, atau bibi tidak ada?",
+    "id": "Mengapa kakek dari ibu, cucu dari anak perempuan, atau bibi tidak ada?",
     "ar": "لماذا لا يوجد أبو الأم وأولاد البنت والعمة؟"
    },
    "refs": [],
@@ -8077,7 +8077,7 @@
    "urutan": 65,
    "revisiId": "86437781-b3d2-43d4-a503-9b3db7b24d45",
    "isi": {
-    "id": "Nggak ada? Biarkan kosong, dihitung Rp 0.",
+    "id": "Tidak ada? Biarkan kosong, dihitung Rp 0.",
     "ar": "لا يوجد؟ اتركها فارغة، تحسب صفرا."
    },
    "refs": [],
@@ -8272,7 +8272,7 @@
    "urutan": 80,
    "revisiId": "53475ebe-5b2b-45af-a9a8-7f1a06a25d47",
    "isi": {
-    "id": "Habis ini ngapain?",
+    "id": "Langkah selanjutnya",
     "ar": "ماذا بعد؟"
    },
    "refs": [],
@@ -8298,7 +8298,7 @@
    "urutan": 82,
    "revisiId": "ee88ed47-edb4-42b5-8471-3c729ad0e7dc",
    "isi": {
-    "id": "Ruang buat nyoba simulasi hitung waris. Masukin kasusnya, ikutin langkahnya, tiap angka dijelasin lengkap sama alasannya.",
+    "id": "Ruang untuk mencoba simulasi hitung waris. Masukkan kasusnya, ikuti langkahnya, dan tiap angka dijelaskan lengkap dengan alasannya.",
     "ar": "مساحة لتجربة حساب المواريث: أدخل المسألة، واتبع الخطوات، وكل رقم مشروح بعلته."
    },
    "refs": [],
@@ -8519,7 +8519,7 @@
    "urutan": 99,
    "revisiId": "16a007cd-d406-4339-901d-a9b2c4205811",
    "isi": {
-    "id": "Opsional. Kebanyakan kasus nggak butuh ini.",
+    "id": "Opsional. Kebanyakan kasus tidak membutuhkannya.",
     "ar": "اختياري. أكثر المسائل لا تحتاجه."
    },
    "refs": [],
@@ -8545,7 +8545,7 @@
    "urutan": 100,
    "revisiId": "6e3b0cca-00b2-4689-afb0-0b7122e92a96",
    "isi": {
-    "id": "Pastikan biaya jenazah dan hutang sudah beres.",
+    "id": "Pastikan biaya jenazah dan hutang sudah diselesaikan.",
     "ar": "تأكدوا من سداد مؤن التجهيز والديون."
    },
    "refs": [],
@@ -9127,7 +9127,7 @@
   {
    "kunci": "belajar.semua_pelajaran_sudah_selesai_mantap",
    "halaman": "belajar",
-   "id": "Semua pelajaran sudah selesai. Mantap!",
+   "id": "Semua pelajaran sudah selesai. Selamat!",
    "ar": "أتممت جميع الدروس. أحسنت!",
    "versiTerbit": 268
   },
@@ -9512,7 +9512,7 @@
   {
    "kunci": "hitung.ada_angka_yang_nggak_bulat_dibulatkan",
    "halaman": "hitung",
-   "id": "Ada angka yang nggak bulat · dibulatkan ke {satuan}",
+   "id": "Ada angka yang tidak bulat · dibulatkan ke {satuan}",
    "ar": "أرقام غير صحيحة · تقرب إلى {satuan}",
    "versiTerbit": 323
   },
@@ -9869,7 +9869,7 @@
   {
    "kunci": "hitung.bentar_masih_ada_yang_perlu_diisi",
    "halaman": "hitung",
-   "id": "Bentar, masih ada yang perlu diisi",
+   "id": "Sebentar, masih ada yang perlu diisi",
    "ar": "مهلا، بقي ما يجب إدخاله",
    "versiTerbit": 373
   },
@@ -10170,7 +10170,7 @@
   {
    "kunci": "hitung.file_nya_nggak_bisa_dibuka_pesan",
    "halaman": "hitung",
-   "id": "File-nya nggak bisa dibuka: {pesan}",
+   "id": "Berkas tidak bisa dibuka: {pesan}",
    "ar": "تعذر فتح الملف: {pesan}",
    "versiTerbit": 413
   },
@@ -10240,7 +10240,7 @@
   {
    "kunci": "hitung.habis_ini_ngapain",
    "halaman": "hitung",
-   "id": "Habis ini ngapain?",
+   "id": "Langkah selanjutnya",
    "ar": "ماذا بعد؟",
    "versiTerbit": 422
   },
@@ -10506,7 +10506,7 @@
   {
    "kunci": "hitung.kamu_belum_nyoba_jawab_sama_sekali",
    "halaman": "hitung",
-   "id": "Kamu belum nyoba jawab sama sekali. Sekali coba dulu, yuk.",
+   "id": "Kamu belum mencoba menjawab sama sekali. Coba sekali dulu.",
    "ar": "لم تجرب الإجابة بعد. جرب مرة واحدة.",
    "versiTerbit": 461
   },
@@ -10982,7 +10982,7 @@
   {
    "kunci": "hitung.nah_ini_pembagiannya",
    "halaman": "hitung",
-   "id": "Nah, ini pembagiannya",
+   "id": "Ini pembagiannya",
    "ar": "هذه هي القسمة",
    "versiTerbit": 529
   },
@@ -11514,7 +11514,7 @@
   {
    "kunci": "hitung.semua_jawaban_langsung_kebuka_kamu_nggak",
    "halaman": "hitung",
-   "id": "Semua jawaban langsung kebuka, kamu nggak bisa nebak kasus ini lagi.",
+   "id": "Semua jawaban sudah terbuka, jadi kasus ini tidak bisa ditebak lagi.",
    "ar": "ستفتح كل الإجابات، ولن تستطيع تخمين هذه المسألة مرة أخرى.",
    "versiTerbit": 602
   },
@@ -12046,7 +12046,7 @@
   {
    "kunci": "hitung.urutin_dari_yang_wafat_duluan",
    "halaman": "hitung",
-   "id": "Urutin dari yang wafat duluan.",
+   "id": "Urutkan dari yang wafat lebih dulu.",
    "ar": "رتبهم من الأسبق موتا.",
    "versiTerbit": 681
   },
@@ -12060,7 +12060,7 @@
   {
    "kunci": "hitung.waduh_ada_yang_nggak_beres_di",
    "halaman": "hitung",
-   "id": "Waduh, ada yang nggak beres di mesin hitungnya",
+   "id": "Maaf, ada yang tidak beres di mesin hitungnya",
    "ar": "عذرا، حدث خلل في محرك الحساب",
    "versiTerbit": 682
   },
@@ -13152,7 +13152,7 @@
   {
    "kunci": "umum.oke_paham",
    "halaman": "umum",
-   "id": "Oke, paham",
+   "id": "Paham",
    "ar": "حسنا، فهمت",
    "versiTerbit": 832
   },
@@ -17625,7 +17625,7 @@
   {
    "kunci": "hitung.hilang.pasti_wafat_tak_tahu_kapan",
    "halaman": "hitung",
-   "id": "Ternyata sudah pasti meninggal, tapi tidak tahu kapan",
+   "id": "Ternyata sudah pasti meninggal, tetapi tidak tahu kapan",
    "ar": null,
    "versiTerbit": 873
   },
@@ -17667,7 +17667,7 @@
   {
    "kunci": "hitung.bersamaan.pernah_tahu_lupa",
    "halaman": "hitung",
-   "id": "Pernah tahu, tapi sekarang lupa",
+   "id": "Pernah tahu, tetapi sekarang lupa",
    "ar": null,
    "versiTerbit": 873
   },
@@ -19011,7 +19011,7 @@
   {
    "kunci": "beranda.sapa_ajakan",
    "halaman": "beranda",
-   "id": "Siap eksplorasi faraidh?",
+   "id": "Mau menghitung faraidh hari ini?",
    "ar": null,
    "versiTerbit": 873
   },
@@ -25248,7 +25248,7 @@
   {
    "kunci": "narasi.langkah.bagian.jembatan.ada_sisa.narasi",
    "halaman": "narasi",
-   "id": "Bagian pasti sudah ketemu, tapi \"sisa\" belum berupa angka. Supaya bisa dihitung, harta dipotong dulu.",
+   "id": "Bagian pasti sudah diketahui, tetapi \"sisa\" belum berupa angka. Supaya bisa dihitung, harta dipotong dulu.",
    "ar": null,
    "versiTerbit": 873
   },
@@ -25738,7 +25738,7 @@
   {
    "kunci": "narasi.langkah.aul.potong_ulang.narasi",
    "halaman": "narasi",
-   "id": "Jalan keluarnya: harta yang sama dipotong ulang menjadi {jumlah}. Kotaknya lebih kecil, tapi semua bagian muat. Ini disebut {aul}.",
+   "id": "Jalan keluarnya: harta yang sama dipotong ulang menjadi {jumlah}. Kotaknya lebih kecil, tetapi semua bagian muat. Ini disebut {aul}.",
    "ar": null,
    "versiTerbit": 873
   },
@@ -25955,14 +25955,14 @@
   {
    "kunci": "narasi.langkah.radd.nisab.tawafuq.narasi",
    "halaman": "narasi",
-   "id": "Tapi {sisa} kotak tidak habis dibagi {ashl_radd} bagian, walau keduanya sama-sama bisa dibagi {fpb} ({tawafuq}). Jadi semua kotak dipotong {pengali}: harta menjadi {hasil} potong.",
+   "id": "Tetapi {sisa} kotak tidak habis dibagi {ashl_radd} bagian, walau keduanya sama-sama bisa dibagi {fpb} ({tawafuq}). Jadi semua kotak dipotong {pengali}: harta menjadi {hasil} potong.",
    "ar": null,
    "versiTerbit": 873
   },
   {
    "kunci": "narasi.langkah.radd.nisab.tabayun.narasi",
    "halaman": "narasi",
-   "id": "Tapi {sisa} kotak tidak habis dibagi {ashl_radd} bagian, dan keduanya tidak punya faktor bersama ({tabayun}). Jadi semua kotak dipotong {ashl_radd}: harta menjadi {hasil} potong.",
+   "id": "Tetapi {sisa} kotak tidak habis dibagi {ashl_radd} bagian, dan keduanya tidak punya faktor bersama ({tabayun}). Jadi semua kotak dipotong {ashl_radd}: harta menjadi {hasil} potong.",
    "ar": null,
    "versiTerbit": 873
   },
@@ -26039,7 +26039,7 @@
   {
    "kunci": "narasi.langkah.orang.aul",
    "halaman": "narasi",
-   "id": "{kotak} dari {ashl} menjadi {kotak} dari {aul}: kotaknya tetap {kotak}, tapi bingkai kini diisi {aul} kotak",
+   "id": "{kotak} dari {ashl} menjadi {kotak} dari {aul}: kotaknya tetap {kotak}, tetapi bingkai kini diisi {aul} kotak",
    "ar": null,
    "versiTerbit": 873
   },
@@ -26249,7 +26249,7 @@
   {
    "kunci": "narasi.langkah.bagian.musyarrakah.dasar.narasi",
    "halaman": "narasi",
-   "id": "Ada satu kasus khusus: suami, ibu, dua saudara seibu atau lebih, dan saudara laki-laki kandung. Bagian pasti sudah menghabiskan harta, tapi saudara kandung digabung dengan saudara seibu karena sama-sama anak ibu. Ini disebut {musyarrakah}.",
+   "id": "Ada satu kasus khusus: suami, ibu, dua saudara seibu atau lebih, dan saudara laki-laki kandung. Bagian pasti sudah menghabiskan harta, tetapi saudara kandung digabung dengan saudara seibu karena sama-sama anak ibu. Ini disebut {musyarrakah}.",
    "ar": null,
    "versiTerbit": 873
   },
@@ -26277,7 +26277,7 @@
   {
    "kunci": "narasi.langkah.bagian.jam_ikhwah.dasar.narasi",
    "halaman": "narasi",
-   "id": "{subjek} mendapat {dari}, tapi turun menjadi {pecahan} bila {pewaris} punya dua saudara atau lebih, termasuk saudara yang terhalang.",
+   "id": "{subjek} mendapat {dari}, tetapi turun menjadi {pecahan} bila {pewaris} punya dua saudara atau lebih, termasuk saudara yang terhalang.",
    "ar": null,
    "versiTerbit": 873
   },
@@ -26396,7 +26396,7 @@
   {
    "kunci": "narasi.langkah.bagian.akdariyyah.dasar.narasi",
    "halaman": "narasi",
-   "id": "Ada satu kasus khusus: suami, ibu, kakek, dan satu saudari kandung atau sebapak. Biasanya saudari tidak diberi bagian pasti bersama kakek, tapi di sini ia diberi, lalu bagiannya digabung dengan bagian kakek dan dibagi ulang. Ini disebut {akdariyyah}.",
+   "id": "Ada satu kasus khusus: suami, ibu, kakek, dan satu saudari kandung atau sebapak. Biasanya saudari tidak diberi bagian pasti bersama kakek, tetapi di sini ia diberi, lalu bagiannya digabung dengan bagian kakek dan dibagi ulang. Ini disebut {akdariyyah}.",
    "ar": null,
    "versiTerbit": 873
   },
@@ -26760,7 +26760,7 @@
   {
    "kunci": "narasi.langkah.munasakhat.sambung.tanya.narasi",
    "halaman": "narasi",
-   "id": "{siapa} mendapat {saham} dari {sebelum} bagian, tapi pembagian ahli warisnya memakai {masalah} bagian. Bagaimana menyambungkannya?",
+   "id": "{siapa} mendapat {saham} dari {sebelum} bagian, tetapi pembagian ahli warisnya memakai {masalah} bagian. Bagaimana menyambungkannya?",
    "ar": null,
    "versiTerbit": 873
   },
@@ -31499,7 +31499,7 @@
   {
    "kunci": "amin.pertanyaan_bawaan",
    "halaman": "amin",
-   "id": "Ini maksudnya gimana?",
+   "id": "Maksudnya bagaimana?",
    "ar": null,
    "versiTerbit": 873
   },

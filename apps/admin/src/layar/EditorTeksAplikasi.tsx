@@ -55,7 +55,7 @@ const SLUG_MATERI_CONTOH = snapshotTerpasang().konten.find(baris => baris.jenis 
 
 // Nama kelompok teks untuk manusia (awalan kunci teks edukasi / halaman diksi).
 const NAMA_KELOMPOK: Record<string, string> = {
-  harta: 'Langkah harta', ahli_waris: 'Nama ahli waris', wizard: 'Langkah kalkulator', selanjutnya: 'Habis ini ngapain',
+  harta: 'Langkah harta', ahli_waris: 'Nama ahli waris', wizard: 'Langkah kalkulator', selanjutnya: 'Langkah selanjutnya',
   tur: 'Tur pengenalan', umum: 'Umum', hitung: 'Kalkulator', beranda: 'Beranda', belajar: 'Belajar', latihan: 'Latihan',
   akun: 'Akun', rujukan: 'Rujukan', glosarium: 'Glosarium', faq: 'FAQ', tanya_jawab: 'Tanya jawab',
 };

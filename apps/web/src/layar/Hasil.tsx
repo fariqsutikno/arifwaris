@@ -37,7 +37,7 @@ import { Pohon } from '../hasil/Pohon';
 import { tahunWafat as tahunWafatKasus, waktuMeninggal } from '../penandaMeninggal';
 import { bisaTambahAnak } from '../kelompok';
 import { tambahAnakBernama } from '../isianBagian';
-import { namaSingkat } from '../keadaanOrang';
+import { namaSingkat, sebutanAlmarhum } from '../keadaanOrang';
 import { DialogTambahAnak } from './DialogTambahAnak';
 import { PohonLayarPenuh } from '../hasil/PohonLayarPenuh';
 import { adaTidakPas, adalahDzawilArham, pecahanTeks, persenTeks, ringkas, ringkasBiasa, type RingkasanHasil } from '../hasil/ringkasan';
@@ -374,8 +374,8 @@ function HasilOkLayar({ kasus, idSesi, tujuan, kirim, saatDikerjakan, soal, urut
   const kamu = kasus.saya ? ringkasan.penerima.find(orang => orang.id === kasus.saya) : undefined;
   const peranKamu = kamu?.kunci && jenisDari(kamu.kunci)?.label.toLowerCase();
   const namaMayit = (id: IdOrang) => namaSingkat(kasus, id);
-  const daftarMayit = ringkasan.gharqa ? ringkasan.gharqa.anggota.map(namaMayit) : [namaPewaris || t('hitung.almarhum'), ...kasus.urutanWafat.map(namaMayit)];
-  const hero = teksHero(ringkasan, daftarMayit, namaPewaris, madzhab);
+  const daftarMayit = ringkasan.gharqa ? ringkasan.gharqa.anggota.map(namaMayit) : [namaPewaris || sebutanAlmarhum(kasus.graf), ...kasus.urutanWafat.map(namaMayit)];
+  const hero = teksHero(ringkasan, daftarMayit, namaPewaris, kasus.graf, madzhab);
   const teksRingkasan = susunTeksRingkasan(ringkasan, kasus, {
     sembunyiNominal, bentuk: pengaturan.bentuk,
     jejak: { aplikasi: NAMA_APLIKASI, versi: VERSI_APLIKASI, tanggal: new Date(waktuHitung).toLocaleDateString('id-ID', { day: 'numeric', month: 'long', year: 'numeric' }) },
@@ -617,8 +617,8 @@ function HasilOkLayar({ kasus, idSesi, tujuan, kirim, saatDikerjakan, soal, urut
 }
 
 /** Status, judul, dan kalimat hero menurut jenis kasus (acuan-hasil-final.html: Pasti / Sebagian ditahan / Ditunda / Ditahan). */
-function teksHero(ringkasan: RingkasanHasil, daftarMayit: string[], namaPewaris: string, madzhab: Ruleset): { status: string; ditahan: boolean; judul: string; kalimat: string } {
-  const nama = namaPewaris || t('hitung.almarhum');
+function teksHero(ringkasan: RingkasanHasil, daftarMayit: string[], namaPewaris: string, graf: Kasus['graf'], madzhab: Ruleset): { status: string; ditahan: boolean; judul: string; kalimat: string } {
+  const nama = namaPewaris || sebutanAlmarhum(graf);
   if (ringkasan.jenis === 'menunggu') return { status: t('hasil.ditahan.status_ditunda'), ditahan: true, judul: t('hasil.ditahan.judul_menunggu'), kalimat: t('hasil.titipan.menunggu_isi') };
   if (ringkasan.gharqa?.skenario) return { status: t('hasil.ditahan.ditahan'), ditahan: true, judul: t('hasil.gharqa.judul_ditahan'), kalimat: t('hasil.titipan.gharqa_ditahan') };
   if (ringkasan.gharqa) return { status: t('hasil.status_pasti'), ditahan: false, judul: t('hasil.pembagian_harta_nama', { nama: daftarMayit.join(t('umum.dan')) }), kalimat: t('hasil.titipan.gharqa_pembuka') };

@@ -1,6 +1,6 @@
 // Mode uji (saran reviewer W-05): tim membuka situs dengan ?uji=1 untuk validasi ahli dan uji pengguna. Isinya: AMIN mati,
 // streak/XP disembunyikan (CSS `html[data-uji]`), dan ada tautan "Hapus semua data di perangkat ini" di Beranda supaya kasus
-// peserta sebelumnya tidak terlihat peserta berikutnya. Berlaku per tab (sessionStorage), jadi peserta biasa tidak terpengaruh.
+// peserta sebelumnya tidak terlihat peserta berikutnya; tur layar juga tidak muncul. Berlaku per tab (sessionStorage), jadi peserta biasa tidak terpengaruh.
 const KUNCI_MODE_UJI = 'labwaris.uji';
 
 export function modeUji(): boolean {

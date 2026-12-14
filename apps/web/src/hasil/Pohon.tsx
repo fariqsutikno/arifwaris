@@ -20,6 +20,7 @@ import { jalurDariRuas, susunBingkai, susunGaris, type Bingkai } from './garisPo
 import { kelompokSaudara } from './saudara';
 import { BATAS_PER_BARIS, jumlahPerBaris, tataLetak, type TataLetak } from './tataLetak';
 import { angka, panah, t } from '../terjemah';
+import { sebutanAlmarhum } from '../keadaanOrang';
 
 /** Avatar di kotak pohon; hanya tampil di pohon bergaya kaca (hero dan layar penuh), disembunyikan CSS di tempat lain. */
 const UKURAN_AVATAR_NODE = 30;
@@ -54,10 +55,10 @@ export function Pohon({ graf, ringkasan, urutanWafat, bentuk, sedangMenebak, sem
     const almarhum = id === graf.idPewaris || urutanWafat.includes(id);
     const dapat = penerima.get(id);
     const halang = terhalang.get(id);
-    const nama = id === graf.idPewaris ? orang.nama ?? t('hitung.almarhum') : namaOrang(graf, ringkasan.statusOrang, id);
+    const nama = id === graf.idPewaris ? orang.nama ?? sebutanAlmarhum(graf) : namaOrang(graf, ringkasan.statusOrang, id);
     // C5-2/C5-3: simpul penghubung disebut menurut hubungannya; yang meninggal bergaris abu dengan keterangan, bukan pucat atau dicoret.
     if (orang.penghubung) return { kelas: 'penghubung', tambahan: 'meninggal', peran: keteranganMeninggal('lebihDulu', tahunWafat?.(id)), nama: sebut(id) };
-    if (id === graf.idPewaris) return { kelas: 'almarhum', peran: orang.nama ? t('hitung.almarhum') : '', nama };
+    if (id === graf.idPewaris) return { kelas: 'almarhum', peran: orang.nama ? sebutanAlmarhum(graf) : '', nama };
     if (almarhum) return { kelas: 'meninggal', peran: keteranganMeninggal(waktuMeninggal?.(id) ?? 'sesudah', tahunWafat?.(id)), nama };
     if (orang.statusHidup === 'wafat') return { kelas: 'meninggal', peran: keteranganMeninggal(waktuMeninggal?.(id) ?? 'lebihDulu', tahunWafat?.(id)), nama };
     if (sedangMenebak) return { kelas: dapat || halang ? `g-${(dapat ?? halang)!.kelompok}` : 'putus', peran: '', nama };
