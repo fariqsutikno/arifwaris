@@ -4,6 +4,7 @@
 // Menggantikan modal lama FokusLangkah (docs/design/rencana-integrasi-langkah-demi-langkah.md bagian 4).
 
 import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
+import { useKembalikanFokus } from '../ui/fokus';
 import { createPortal } from 'react-dom';
 import { keTeksBiasa, type Linimasa } from '@waris/explain';
 import { Ikon } from '../ui/Ikon';
@@ -19,7 +20,6 @@ import { bisaMerekam, mulaiRekam, unduhVideo, type Rekaman } from './rekamVideo'
 import { babakDi, selSampai, urutanLinimasa, visualTerakhir, type PeragaBabak } from './urutanLinimasa';
 import { bacaMentah, simpanMentah } from '../penyimpanan';
 import { angka, t } from '../terjemah';
-import { useKembalikanFokus } from '../ui/fokus';
 
 interface Props {
   linimasa: Linimasa;

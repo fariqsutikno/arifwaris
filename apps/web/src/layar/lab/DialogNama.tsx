@@ -2,11 +2,11 @@
 // mengirim nama yang sudah dipangkas (nama kosong ditangani tersimpan.ts: kembali ke ringkasan otomatis).
 
 import { useEffect, useId, useRef, useState } from 'react';
+import { useKembalikanFokus } from '../../ui/fokus';
 import { createPortal } from 'react-dom';
 import { BATAS_JUDUL } from '../../tersimpan';
 import { Tombol } from '../../ui/komponen';
 import { t } from '../../terjemah';
-import { useKembalikanFokus } from '../../ui/fokus';
 
 interface Props { judulAwal: string; saatSimpan: (nama: string) => void; saatBatal: () => void }
 

@@ -5,6 +5,7 @@
 // Menyimpan menyalin tautan otomatis. Klik di luar menutup.
 
 import { useEffect, useId, useState } from 'react';
+import { useKembalikanFokus } from '../ui/fokus';
 import type { AksesBagikan, PengaturanBagikan, RepositoriBagikan } from '@waris/data';
 import { keJsonDibagikan, type Kasus } from '../kasus';
 import { SLUG_BAGIKAN, SLUG_BAGIKAN_TAUTAN, alamatBagikan, tautanBagikan } from '../rute';
@@ -13,7 +14,6 @@ import { tandaiDibagikan } from '../bagikanLokal';
 import { Ikon, type NamaIkon } from '../ui/Ikon';
 import { Tombol } from '../ui/komponen';
 import { t } from '../terjemah';
-import { useKembalikanFokus } from '../ui/fokus';
 
 interface Props { idRiwayat: string; kasus: Kasus; repo: RepositoriBagikan; saatTutup: () => void }
 type StatusNama = 'sendiri' | 'memeriksa' | 'tersedia' | 'dipakai' | 'tidak_sah' | 'tak_diketahui';

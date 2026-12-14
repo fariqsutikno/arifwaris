@@ -31,6 +31,6 @@ export function susunTeksRingkasan(ringkasan: RingkasanHasil, kasus: Kasus, { se
     ...terhalang,
     ...ditahan,
     '',
-    t('hasil.ringkasan_teks.penutup_tanpa_tautan'),
+    t('hasil.ringkasan_teks.penutup'),
   ].join('\n');
 }

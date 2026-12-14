@@ -3,10 +3,10 @@
 // mengganti tombol lanjut dengan tombol yang harus ditekan-tahan sampai penuh (mouse, sentuh, atau Spasi/Enter).
 
 import { useEffect, useId, useRef, useState, type ReactNode } from 'react';
+import { useKembalikanFokus } from './fokus';
 import { createPortal } from 'react-dom';
 import { Tombol } from './komponen';
 import { t } from '../terjemah';
-import { useKembalikanFokus } from './fokus';
 
 interface Props {
   judul: string;

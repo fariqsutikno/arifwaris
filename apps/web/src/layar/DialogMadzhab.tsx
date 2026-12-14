@@ -2,10 +2,10 @@
 // Syafi'i = bawaan; tiga lainnya mayoritas sudah primer, sisanya nukilan Lahim/Ithraa; tiap titik menyebut sumbernya di hasil.
 
 import { useId, useState } from 'react';
+import { useKembalikanFokus } from '../ui/fokus';
 import type { Ruleset } from '@waris/engine';
 import { Tombol } from '../ui/komponen';
 import { t } from '../terjemah';
-import { useKembalikanFokus } from '../ui/fokus';
 
 const DAFTAR_MADZHAB: Ruleset[] = ['syafii', 'hanbali', 'hanafi', 'maliki'];
 

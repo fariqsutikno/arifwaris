@@ -3,12 +3,12 @@
 // Tautan di kaki membuka daftar semua jenis (komponen langkah Ahli waris) supaya jenis baru bisa dicoba tanpa meninggalkan hasil.
 
 import { useState } from 'react';
+import { useKembalikanFokus } from '../ui/fokus';
 import type { GrafKeluarga, KunciAhliWaris } from '@waris/engine';
 import { hitungIsian, kurangiAhliWaris, tambahAhliWaris, ubahNama } from '../checklist';
 import { LABEL_SEHARI } from '../konten/ahliWaris';
 import { BarisJumlah, LangkahAhliWaris } from '../layar/LangkahAhliWaris';
 import { t } from '../terjemah';
-import { useKembalikanFokus } from '../ui/fokus';
 
 interface Props { kunci: KunciAhliWaris; graf: GrafKeluarga; ubahGraf: (ubah: (graf: GrafKeluarga) => GrafKeluarga) => void; saatTutup: () => void }
 

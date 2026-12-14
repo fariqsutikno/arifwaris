@@ -4,6 +4,7 @@
 // keadaan di keluarga ini → hitungan. Terlipat dengan jumlahnya: ahli waris lain yang terdampak. Ubah jumlah lewat tautan di kaki (modal kecil − n +).
 
 import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
+import { useKembalikanFokus } from '../ui/fokus';
 import type { GrafKeluarga, IdOrang, KunciAhliWaris } from '@waris/engine';
 import type { HasilOk } from '@waris/latihan';
 import { jelaskanOrang, type PenjelasanOrang } from '@waris/explain';
@@ -17,7 +18,6 @@ import type { BentukPecahan, RingkasanHasil } from './ringkasan';
 import { pecahanTeks, persenTeks, teksKelompok } from './ringkasan';
 import { Ikon } from '../ui/Ikon';
 import { angka, bahasaArab, t } from '../terjemah';
-import { useKembalikanFokus } from '../ui/fokus';
 
 interface Props {
   id: IdOrang;

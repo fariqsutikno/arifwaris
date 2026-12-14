@@ -2,13 +2,13 @@
 // tetap; pratinjau "yang dibagi" dari hitungTirkah engine. Batal = tidak ada yang berubah.
 
 import { useEffect, useRef, useState } from 'react';
+import { useKembalikanFokus } from '../ui/fokus';
 import { potongTirkah } from '@waris/engine';
 import { formatRupiah } from '../format';
 import type { Kasus } from '../kasus';
 import { CatatanPotongan } from '../layar/wizard/CatatanPotongan';
 import { IsianUang } from '../layar/wizard/IsianUang';
 import { t } from '../terjemah';
-import { useKembalikanFokus } from '../ui/fokus';
 
 interface Props { kasus: Kasus; saatSimpan: (kotor: bigint) => void; saatTutup: () => void; saatBukaKewajiban: () => void }
 
