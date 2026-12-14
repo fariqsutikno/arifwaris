@@ -32566,6 +32566,20 @@
    "id": "Berhenti merekam",
    "ar": null,
    "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.banding_madzhab_belum_didukung",
+   "halaman": "hitung",
+   "id": "Belum didukung",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.banding_madzhab_sebagian",
+   "halaman": "hitung",
+   "id": "Madzhab {daftar} belum bisa menghitung kasus ini.",
+   "ar": null,
+   "versiTerbit": 873
   }
  ]
 }
