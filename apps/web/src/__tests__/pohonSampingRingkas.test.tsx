@@ -38,3 +38,10 @@ describe('pohon samping: saudara diringkas (B)', () => {
     expect(screen.queryByText(/^Saudara: /)).toBeNull();
   });
 });
+
+describe('pratinjau pohon: pointer [LAB-079]', () => {
+  it('isi pratinjau interaktif menerima pointer (CSS mematikannya untuk pratinjau murni)', () => {
+    const { container } = render(<PanggungPohon kasus={kasusDenganSaudara(['AYAH'])} saatPilihOrang={() => undefined} />);
+    expect((container.querySelector('.pratinjau-isi') as HTMLElement).style.pointerEvents).toBe('auto');
+  });
+});
