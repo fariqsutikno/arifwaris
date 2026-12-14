@@ -78,6 +78,8 @@ describe('dalilFor — lapis 3 per baris penjelasan', () => {
     expect(dalilUntuk(['R99-1'])).toEqual({ daftarEntri: [], catatan: ['Rujukan R99-1 belum tersedia di KB.'] });
     // HSL-007: kode khilaf tidak memunculkan catatan; penanda [SYF] diganti nama madzhab.
     expect(dalilUntuk(['K07-1']).catatan).toEqual([]);
+    // HSL-013: identitas teknis tidak tampil.
+    expect(dalilUntuk(['R01-4']).daftarEntri[0]?.sumber).toBe("Al-Bukhari no. 2742; Muslim no. 1628, hadits Sa'd bin Abi Waqqash");
     expect(dalilUntuk(['R05-2']).daftarEntri[0]?.klaim).toBe("Urutan ashabah menurut Syafi'i");
   });
 });

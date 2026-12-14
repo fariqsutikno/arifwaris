@@ -257,6 +257,8 @@ export interface TampilanDalil {
   peringatan: string[];
 }
 
+/** Token mesin (shamela:499/2307, hadits:bukhari:2742) milik tautan, bukan bacaan awam. */
+const tanpaTokenTautan = (sumber: string) => sumber.replace(/\b(?:shamela|hadits|quran|islamqa):\S+/g, '').replace(/\s*·\s*$/, '').replace(/\s{2,}/g, ' ').trim();
 const KODE_KHILAF = /^K\d+-\d+$/;
 const NAMA_MADZHAB: Record<string, string> = { SYF: "Syafi'i", HNB: 'Hanbali', HNF: 'Hanafi', MLK: 'Maliki' };
 /** Penanda KB "[SYF]" tidak dipahami awam; ganti dengan nama madzhab. */
@@ -292,7 +294,7 @@ export function dalilUntuk(daftarKode: string[]): { daftarEntri: TampilanDalil[]
     const tanpaTeks = ayat.filter(ayatIni => ayatIni.teks === undefined).map(ayatIni => ayatIni.label);
     if (tanpaTeks.length > 0) peringatan.push(`Teks ayat ${tanpaTeks.join(', ')} belum ada di KB.`);
     daftarEntri.push({
-      kode, klaim: namaMadzhabDiKlaim(rujukan.klaim), label: rujukan.daftarJenis.map(kodeJenis => LABEL_JENIS[kodeJenis]), sumber: rujukan.sumber,
+      kode, klaim: namaMadzhabDiKlaim(rujukan.klaim), label: rujukan.daftarJenis.map(kodeJenis => LABEL_JENIS[kodeJenis]), sumber: tanpaTokenTautan(rujukan.sumber),
       arab: rujukan.arab, ayat, kutipan: rujukan.kutipan, peringatan,
     });
   }
