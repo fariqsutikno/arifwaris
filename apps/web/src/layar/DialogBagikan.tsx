@@ -13,6 +13,7 @@ import { tandaiDibagikan } from '../bagikanLokal';
 import { Ikon, type NamaIkon } from '../ui/Ikon';
 import { Tombol } from '../ui/komponen';
 import { t } from '../terjemah';
+import { useKembalikanFokus } from '../ui/fokus';
 
 interface Props { idRiwayat: string; kasus: Kasus; repo: RepositoriBagikan; saatTutup: () => void }
 type StatusNama = 'sendiri' | 'memeriksa' | 'tersedia' | 'dipakai' | 'tidak_sah' | 'tak_diketahui';
@@ -21,6 +22,7 @@ const BATAS_EMAIL = 50;
 const JEDA_CEK_NAMA_MS = 400;
 
 export function DialogBagikan({ idRiwayat, kasus, repo, saatTutup }: Props) {
+  useKembalikanFokus();
   const id = useId();
   const [memuat, setMemuat] = useState(true);
   const [tersimpan, setTersimpan] = useState<PengaturanBagikan | null>(null);

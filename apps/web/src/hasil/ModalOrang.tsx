@@ -17,6 +17,7 @@ import type { BentukPecahan, RingkasanHasil } from './ringkasan';
 import { pecahanTeks, persenTeks, teksKelompok } from './ringkasan';
 import { Ikon } from '../ui/Ikon';
 import { angka, bahasaArab, t } from '../terjemah';
+import { useKembalikanFokus } from '../ui/fokus';
 
 interface Props {
   id: IdOrang;
@@ -33,6 +34,7 @@ interface Props {
 }
 
 export function ModalOrang({ id, graf, ringkasan, daftarBab, hasil, bentuk, sedangMenebak, sembunyiNominal, saatTutup, saatUbah }: Props) {
+  useKembalikanFokus();
   const wadah = useRef<HTMLDivElement>(null);
   useEffect(() => { wadah.current?.querySelector<HTMLButtonElement>('[data-tutup]')?.focus(); }, []);
   // Esc menutup dari mana pun fokus berada (bukan hanya di dalam modal).

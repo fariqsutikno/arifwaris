@@ -6,10 +6,12 @@ import { createPortal } from 'react-dom';
 import { BATAS_JUDUL } from '../../tersimpan';
 import { Tombol } from '../../ui/komponen';
 import { t } from '../../terjemah';
+import { useKembalikanFokus } from '../../ui/fokus';
 
 interface Props { judulAwal: string; saatSimpan: (nama: string) => void; saatBatal: () => void }
 
 export function DialogNama({ judulAwal, saatSimpan, saatBatal }: Props) {
+  useKembalikanFokus();
   const id = useId();
   const [nama, setNama] = useState(judulAwal);
   const isian = useRef<HTMLInputElement>(null);

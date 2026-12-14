@@ -32510,6 +32510,27 @@
    "id": "Isi harta untuk melihat rupiah",
    "ar": null,
    "versiTerbit": 873
+  },
+  {
+   "kunci": "hasil.ringkasan_teks.baris_terhalang",
+   "halaman": "hasil",
+   "id": "• {nama}: tidak mendapat bagian. {alasan}",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hasil.ringkasan_teks.penutup_tanpa_tautan",
+   "halaman": "hasil",
+   "id": "Mohon dicek ulang ke ustadz.",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hasil.bagikan_lembar.hapus_kasus_ket_perangkat",
+   "halaman": "hasil",
+   "id": "Dihapus dari perangkat ini. Bisa diurungkan sesaat sesudahnya.",
+   "ar": null,
+   "versiTerbit": 873
   }
  ]
 }

@@ -19,6 +19,7 @@ import { bisaMerekam, mulaiRekam, unduhVideo, type Rekaman } from './rekamVideo'
 import { babakDi, selSampai, urutanLinimasa, visualTerakhir, type PeragaBabak } from './urutanLinimasa';
 import { bacaMentah, simpanMentah } from '../penyimpanan';
 import { angka, t } from '../terjemah';
+import { useKembalikanFokus } from '../ui/fokus';
 
 interface Props {
   linimasa: Linimasa;
@@ -39,6 +40,7 @@ const JEDA_ANTAR_LANGKAH_MS = 700;
 const DIAM_SEBELUM_MEMUDAR_MS = 3000;
 
 export function LangkahDemiLangkah({ linimasa: linimasaAsli, babak, ringkasanAkhir, dataPeran, sembunyiNominal, pohon, saatTutup }: Props) {
+  useKembalikanFokus();
   const wadah = useRef<HTMLDivElement>(null);
   const linimasa = useMemo(() => (sembunyiNominal ? tutupRupiah(linimasaAsli) : linimasaAsli), [linimasaAsli, sembunyiNominal]);
   const urutan = useMemo(() => urutanLinimasa(linimasa), [linimasa]);

@@ -8,10 +8,12 @@ import type { Kasus } from '../kasus';
 import { CatatanPotongan } from '../layar/wizard/CatatanPotongan';
 import { IsianUang } from '../layar/wizard/IsianUang';
 import { t } from '../terjemah';
+import { useKembalikanFokus } from '../ui/fokus';
 
 interface Props { kasus: Kasus; saatSimpan: (kotor: bigint) => void; saatTutup: () => void; saatBukaKewajiban: () => void }
 
 export function ModalUbahHarta({ kasus, saatSimpan, saatTutup, saatBukaKewajiban }: Props) {
+  useKembalikanFokus();
   const [kotor, setKotor] = useState(kasus.tirkah.kotor);
   const wadah = useRef<HTMLDivElement>(null);
   useEffect(() => { wadah.current?.querySelector<HTMLInputElement>('input')?.focus(); }, []);

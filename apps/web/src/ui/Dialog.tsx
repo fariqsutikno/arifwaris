@@ -6,6 +6,7 @@ import { useEffect, useId, useRef, useState, type ReactNode } from 'react';
 import { createPortal } from 'react-dom';
 import { Tombol } from './komponen';
 import { t } from '../terjemah';
+import { useKembalikanFokus } from './fokus';
 
 interface Props {
   judul: string;
@@ -24,6 +25,7 @@ interface Props {
 }
 
 export function DialogKonfirmasi({ judul, children, labelLanjut, labelBatal = 'Batal', saatLanjut, saatBatal, tahan, kataKunci, lanjutNonaktif, bahaya }: Props) {
+  useKembalikanFokus();
   const id = useId();
   const [ketikan, setKetikan] = useState('');
   const cocok = !kataKunci || ketikan.trim() === kataKunci;

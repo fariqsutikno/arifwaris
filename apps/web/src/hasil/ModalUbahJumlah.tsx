@@ -8,10 +8,12 @@ import { hitungIsian, kurangiAhliWaris, tambahAhliWaris, ubahNama } from '../che
 import { LABEL_SEHARI } from '../konten/ahliWaris';
 import { BarisJumlah, LangkahAhliWaris } from '../layar/LangkahAhliWaris';
 import { t } from '../terjemah';
+import { useKembalikanFokus } from '../ui/fokus';
 
 interface Props { kunci: KunciAhliWaris; graf: GrafKeluarga; ubahGraf: (ubah: (graf: GrafKeluarga) => GrafKeluarga) => void; saatTutup: () => void }
 
 export function ModalUbahJumlah({ kunci, graf, ubahGraf, saatTutup }: Props) {
+  useKembalikanFokus();
   const [pesan, setPesan] = useState<string | null>(null);
   const [semuaJenis, setSemuaJenis] = useState(false);
   const idMayit = graf.idPewaris;

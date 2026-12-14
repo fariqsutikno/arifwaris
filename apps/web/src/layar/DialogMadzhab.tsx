@@ -5,6 +5,7 @@ import { useId, useState } from 'react';
 import type { Ruleset } from '@waris/engine';
 import { Tombol } from '../ui/komponen';
 import { t } from '../terjemah';
+import { useKembalikanFokus } from '../ui/fokus';
 
 const DAFTAR_MADZHAB: Ruleset[] = ['syafii', 'hanbali', 'hanafi', 'maliki'];
 
@@ -15,6 +16,7 @@ export const namaMadzhab = (ruleset: Ruleset): string =>
 interface Props { awal: Ruleset; saatPakai: (ruleset: Ruleset) => void; saatBatal: () => void }
 
 export function DialogMadzhab({ awal, saatPakai, saatBatal }: Props) {
+  useKembalikanFokus();
   const id = useId();
   const [pilihan, setPilihan] = useState<Ruleset>(awal);
   return (

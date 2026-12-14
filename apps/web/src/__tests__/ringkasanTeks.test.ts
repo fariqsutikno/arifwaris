@@ -25,7 +25,7 @@ describe('teks ringkasan untuk grup keluarga', () => {
       • Anak laki-laki: 7/12 = Rp 140.000.000
       • Anak perempuan: 7/24 = Rp 70.000.000
 
-      Alasan tiap bagian: buka tautan hasil. Mohon dicek ulang ke ustadz."
+      Mohon dicek ulang ke ustadz."
     `);
   });
   it('nominal tersembunyi: tanpa rupiah sama sekali', () => {
@@ -37,7 +37,7 @@ describe('teks ringkasan untuk grup keluarga', () => {
       • Anak laki-laki: 7/12
       • Anak perempuan: 7/24
 
-      Alasan tiap bagian: buka tautan hasil. Mohon dicek ulang ke ustadz."
+      Mohon dicek ulang ke ustadz."
     `);
   });
   it('kasus ditahan: baris Ditahan sesudah daftar penerima', () => {
@@ -52,7 +52,11 @@ describe('teks ringkasan untuk grup keluarga', () => {
       • Anak laki-laki 2: 7/16 = Rp 525.000
       Ditahan: Rp 525.000
 
-      Alasan tiap bagian: buka tautan hasil. Mohon dicek ulang ke ustadz."
+      Mohon dicek ulang ke ustadz."
     `);
+  });
+  it('orang yang terhalang disebut dengan alasannya', () => {
+    const kasus = dengan(['AYAH', 'IBU', 'SAUDARA_KANDUNG'], { kotor: 60_000_000n, tajhiz: 0n, hutang: 0n, wasiat: 0n });
+    expect(teks(kasus)).toContain('• Kakak/adik laki-laki kandung: tidak mendapat bagian. Terhalang oleh Ayah.');
   });
 });

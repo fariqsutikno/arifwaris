@@ -19,6 +19,8 @@ export function susunTeksRingkasan(ringkasan: RingkasanHasil, kasus: Kasus, { se
     return sembunyiNominal ? t('hasil.ringkasan_teks.baris_tanpa_nominal', { nama: orang.nama, bagian })
       : t('hasil.ringkasan_teks.baris', { nama: orang.nama, bagian, rupiah: uang(orang.nominal) });
   });
+  // Orang yang tidak mendapat bagian ikut disebut, supaya penerima pesan tahu mereka tidak terlewat (HSL-018).
+  const terhalang = ringkasan.terhalang.map(orang => t('hasil.ringkasan_teks.baris_terhalang', { nama: orang.nama, alasan: orang.alasan }));
   const ditahan = ringkasan.ditahan && ringkasan.ditahan.nominal > 0n && !sembunyiNominal
     ? [t('hasil.ringkasan_teks.ditahan', { rupiah: uang(ringkasan.ditahan.nominal) })] : [];
   return [
@@ -26,8 +28,9 @@ export function susunTeksRingkasan(ringkasan: RingkasanHasil, kasus: Kasus, { se
     sembunyiNominal ? t('hasil.ringkasan_teks.harta_tersembunyi') : t('hasil.ringkasan_teks.harta', { rupiah: uang(ringkasan.tirkah.bersih) }),
     '',
     ...baris,
+    ...terhalang,
     ...ditahan,
     '',
-    t('hasil.ringkasan_teks.penutup'),
+    t('hasil.ringkasan_teks.penutup_tanpa_tautan'),
   ].join('\n');
 }

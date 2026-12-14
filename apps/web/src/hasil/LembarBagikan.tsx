@@ -52,7 +52,7 @@ export function LembarBagikan({ teks, tautan, saatHapusKasus, saatKirim, saatSal
         {saatHapusKasus && <>
           <hr />
           <button type="button" className="tautan tautan-bahaya" onClick={saatHapusKasus}>{t('hasil.bagikan_lembar.hapus_kasus')}</button>
-          <p className="sub-lembar">{t('hasil.bagikan_lembar.hapus_kasus_ket')}</p>
+          <p className="sub-lembar">{t(tautan ? 'hasil.bagikan_lembar.hapus_kasus_ket' : 'hasil.bagikan_lembar.hapus_kasus_ket_perangkat')}</p>
         </>}
       </div>
     </div>
