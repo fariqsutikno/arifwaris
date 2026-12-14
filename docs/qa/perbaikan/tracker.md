@@ -180,8 +180,10 @@ Format baris selesai: `- [x] Txxx ... — commit abc1234 · cek: #/rute langkah 
 - [ ] T050 Sinema, tahap penggabungan munasakhat (M2 tah / Tabel faraidh di Hasil (TabelFaraidh.tsx) — HSL-057, HSL-080
 - [ ] T051 Semua tabel faraidh kecuali tabel Latihan: Ha / Layar penuh: geser dengan keyboard — HSL-081, HSL-086
 - [ ] T052 Layar penuh di layar sentuh / Layar penuh: "Pas ke layar" pada keluarga bes — HSL-087, HSL-089
-- [~] T053 Membuka Sinema (#/hitung/<id>, Langkah demi l / Seluruh Sinema, papan keyboard — HSL-096, HSL-097
-- [~] T054 Panel "Lainnya" saat Sinema diputar / Tombol Kembali sampai langkah 1 (Sinema, semu — HSL-098, HSL-099
+- [x] T053 Membuka Sinema (#/hitung/<id>, Langkah demi l / Seluruh Sinema, papan keyboard — HSL-096, HSL-097
+  Selesai HSL-096, HSL-097: 5c7b4458 (HSL-097 sudah beres di 226bb6a3: pintasan di document) · cek: Sinema → fokus awal di Putar (teks: Lanjut), Spasi memutar/jeda, klik area kosong lalu Panah/Esc tetap bekerja. Tanpa kunci diksi.
+- [x] T054 Panel "Lainnya" saat Sinema diputar / Tombol Kembali sampai langkah 1 (Sinema, semu — HSL-098, HSL-099
+  Selesai HSL-098, HSL-099: 5c7b4458 · cek: Sinema → Putar → Lainnya: film berhenti, panah diabaikan, lanjut saat ditutup (juga lapisan Pohon/Tabel); Kembali di langkah 1 tetap fokus (aria-disabled), pintasan panah hidup. Tanpa kunci diksi.
 - [ ] T055 🧠 Pohon di Sinema, 390 (q-hajb tahap 2 langkah  / Papan/caption utama Sinema, perpindahan antar — HSL-100, HSL-101
 - [ ] T056 🧠 Takarir/suara Sinema, satuan dan nama (q-aul, / Tahap 3 kasus radd (q-radd, langkah 3.2-3.3) — HSL-102, HSL-103
 - [ ] T057 Akdariyyah dan Musyarrakah di Sinema (q-akd,  / Istilah bergaris titik di papan Sinema (mis.  — HSL-104, HSL-105
