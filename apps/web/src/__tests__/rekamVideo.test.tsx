@@ -7,10 +7,11 @@ import { Hasil } from '../layar/Hasil';
 
 const berhenti = vi.fn(async () => new Blob(['x'], { type: 'video/webm' }));
 const unduh = vi.fn();
+const dihentikan = vi.hoisted(() => ({ panggil: undefined as (() => void) | undefined }));
 vi.mock('../hasil/rekamVideo', () => ({
   bisaMerekam: () => true,
   taksiranMb: () => 3,
-  mulaiRekam: vi.fn(async () => ({ berhenti })),
+  mulaiRekam: vi.fn(async (_elemen: HTMLElement, saatDihentikan?: () => void) => { dihentikan.panggil = saatDihentikan; return { berhenti }; }),
   unduhVideo: (...argumen: unknown[]) => unduh(...argumen),
 }));
 
@@ -33,5 +34,40 @@ describe('rekam video', () => {
     expect(berhenti).toHaveBeenCalled();
     expect(unduh).toHaveBeenCalledWith(expect.any(Blob), 'langkah-demi-langkah.webm');
     expect(mode().classList.contains('merekam')).toBe(false);
+  });
+
+  // HSL-111: "Berhenti berbagi" milik peramban menghentikan film dan memberi tahu pengguna; HSL-109: pesan tampil di badan dialog.
+  it('peramban menghentikan berbagi: film berhenti, rekaman diakhiri, pesan tampil', async () => {
+    berhenti.mockClear(); unduh.mockClear();
+    let kasus = kasusBaru('L');
+    kasus = { ...kasus, tirkah: { kotor: 24_000_000n, tajhiz: 0n, hutang: 0n, wasiat: 0n } };
+    for (const kunci of ['ISTRI', 'ANAK_LK'] as const) kasus = { ...kasus, graf: tambahAhliWaris(kasus.graf, 'PEWARIS', kunci) };
+    render(<Hasil kasus={kasus} idSesi="uji-rekam-henti" tujuan="hitung" kirim={() => {}} />);
+    fireEvent.click(screen.getByRole('button', { name: /Dari 1 sampai selesai/ }));
+    const mode = () => screen.getByRole('dialog', { name: 'Langkah demi langkah' });
+    fireEvent.click(within(mode()).getByRole('button', { name: 'Lainnya' }));
+    await act(async () => { fireEvent.click(within(mode()).getByRole('button', { name: /Rekam video/ })); await new Promise(selesai => setTimeout(selesai, 50)); });
+    expect(mode().classList.contains('merekam')).toBe(true);
+    await act(async () => { dihentikan.panggil?.(); await new Promise(selesai => setTimeout(selesai, 20)); });
+    expect(within(mode()).getByRole('alert').textContent).toContain('Rekaman dihentikan');
+    expect(berhenti).toHaveBeenCalled();
+    expect(mode().classList.contains('merekam')).toBe(false);
+  });
+
+  // HSL-106, HSL-107: Putar berlabel kata dan ada petunjuk; kontrol utama mendahului ruas tahap di urutan Tab.
+  it('Putar berlabel kata, petunjuk tampil, dan kontrol mendahului ruas tahap', () => {
+    let kasus = kasusBaru('L');
+    kasus = { ...kasus, tirkah: { kotor: 24_000_000n, tajhiz: 0n, hutang: 0n, wasiat: 0n } };
+    for (const kunci of ['ISTRI', 'ANAK_LK'] as const) kasus = { ...kasus, graf: tambahAhliWaris(kasus.graf, 'PEWARIS', kunci) };
+    render(<Hasil kasus={kasus} idSesi="uji-putar" tujuan="hitung" kirim={() => {}} />);
+    fireEvent.click(screen.getByRole('button', { name: /Dari 1 sampai selesai/ }));
+    const mode = screen.getByRole('dialog', { name: 'Langkah demi langkah' });
+    fireEvent.click(within(mode).getByRole('button', { name: 'Sinema' }));
+    const putar = within(mode).getByRole('button', { name: 'Putar otomatis' });
+    expect(putar.textContent).toContain('Putar');
+    expect(within(mode).getByText(/Tekan Putar agar film berjalan sendiri/)).toBeTruthy();
+    const tombol = [...mode.querySelectorAll('button')];
+    const ruasPertama = tombol.findIndex(satu => satu.classList.contains('ruas'));
+    expect(tombol.indexOf(putar)).toBeLessThan(ruasPertama);
   });
 });

@@ -55,7 +55,10 @@ export function LangkahDemiLangkah({ linimasa: linimasaAsli, babak, ringkasanAkh
   const [lapisan, setLapisan] = useState<'pohon' | 'tabel' | null>(null);
   const [merekam, setMerekam] = useState(false);
   const [menungguRekam, setMenungguRekam] = useState(false);
-  const [galatRekam, setGalatRekam] = useState(false);
+  // HSL-109, HSL-111: pesan rekam tampil di badan dialog (panel Lainnya sudah tertutup saat rekam dimulai).
+  const [pesanRekam, setPesanRekam] = useState<'gagal' | 'dihentikan' | null>(null);
+  const [sudahDiputar, setSudahDiputar] = useState(false);
+  const terpasang = useRef(true);
   const rekaman = useRef<Rekaman | null>(null);
   const adaSuara = useAdaSuaraIndonesia();
   const { setLangkah } = useSorot();
@@ -115,22 +118,30 @@ export function LangkahDemiLangkah({ linimasa: linimasaAsli, babak, ringkasanAkh
   }, [sinema, bermain, lainnyaTerbuka]);
 
   // Rekam: sinema diputar dari awal; rekaman berhenti sendiri di akhir lalu mengunduh .webm. Menutup mode menghentikan tangkapan.
-  const mulaiMerekam = () => { setLainnyaTerbuka(false); setGalatRekam(false); pilihTampilan('sinema'); setMenungguRekam(true); };
+  const mulaiMerekam = () => { setLainnyaTerbuka(false); setPesanRekam(null); pilihTampilan('sinema'); setMenungguRekam(true); };
   // Tangkapan dimulai setelah sinema benar-benar tampil (elemen bingkai ada).
   useEffect(() => {
     if (!menungguRekam || !sinema) return;
     setMenungguRekam(false);
     const bingkai = wadah.current?.querySelector<HTMLElement>('.sinema-isi');
     if (!bingkai) return;
-    mulaiRekam(bingkai).then(berjalan => { rekaman.current = berjalan; setIndeks(0); setMerekam(true); setBermain(true); }, () => setGalatRekam(true));
+    const dihentikanPeramban = () => { setBermain(false); setPesanRekam('dihentikan'); void akhiriRekamanTerbaru.current(); };
+    mulaiRekam(bingkai, dihentikanPeramban).then(berjalan => {
+      // HSL-110: dialog sudah ditutup selagi menunggu izin; tangkapan yang baru jadi harus langsung dilepas.
+      if (!terpasang.current) { void berjalan.berhenti(); return; }
+      rekaman.current = berjalan; setIndeks(0); setMerekam(true); setBermain(true);
+    }, () => { if (terpasang.current) setPesanRekam('gagal'); });
   }, [menungguRekam, sinema]);
   const akhiriRekaman = async () => {
     const berjalan = rekaman.current;
     rekaman.current = null; setMerekam(false);
     if (berjalan) unduhVideo(await berjalan.berhenti(), 'langkah-demi-langkah.webm');
   };
+  const akhiriRekamanTerbaru = useRef(akhiriRekaman);
+  akhiriRekamanTerbaru.current = akhiriRekaman;
   useEffect(() => { if (merekam && terakhir && !bermain) void akhiriRekaman(); }); // eslint-disable-line react-hooks/exhaustive-deps
-  useEffect(() => () => { void rekaman.current?.berhenti(); }, []);
+  useEffect(() => () => { terpasang.current = false; void rekaman.current?.berhenti(); }, []);
+  useEffect(() => { if (bermain) setSudahDiputar(true); }, [bermain]);
 
   const pilihTampilan = (baru: Tampilan) => {
     setTampilan(baru); setSemua(false); setBermain(false);
@@ -179,12 +190,28 @@ export function LangkahDemiLangkah({ linimasa: linimasaAsli, babak, ringkasanAkh
         <button type="button" className="tombol-lainnya" aria-label={t('langkah.lainnya')} onClick={() => setLainnyaTerbuka(true)} aria-haspopup="dialog"><Ikon nama="lainnya" /><span>{t('langkah.lainnya')}</span></button>
         <button type="button" className="tutup-ldl" data-tutup onClick={saatTutup} aria-label={t('umum.tutup')}><Ikon nama="salah" ukuran={22} /></button>
       </header>
+      {pesanRekam && <p className="catatan-rekam" role="alert">{pesanRekam === 'gagal' ? t('langkah.rekam_gagal') : t('langkah.rekam_dihentikan')}</p>}
       <div className="badan-ldl">
         {sinema
           ? <TampilanSinema linimasa={linimasa} urutan={urutan} indeks={indeks} babak={babak} ringkasanAkhir={ringkasanAkhir} sembunyiNominal={sembunyiNominal} pohon={pohon} />
           : <TampilanTeks linimasa={linimasa} urutan={urutan} indeks={indeks} semua={semua} babak={babak} ringkasanAkhir={ringkasanAkhir} sembunyiNominal={sembunyiNominal} pohon={pohon} />}
       </div>
       <footer className="bawah-ldl">
+        {sinema && !sudahDiputar && !semua && <p className="petunjuk-putar">{t('langkah.petunjuk_putar')}</p>}
+        {semua ? (
+          <div className="kontrol-ldl"><button type="button" className="tautan-ldl" onClick={() => setSemua(false)}>{t('langkah.satu_per_satu')}</button></div>
+        ) : (
+          <div className="kontrol-ldl">
+            <button type="button" className="tautan-ldl" aria-disabled={indeks === 0} onClick={mundur}>{t('umum.kembali')}</button>
+            {sinema && (
+              <button type="button" className="tombol-putar" onClick={() => setBermain(!bermain)} aria-pressed={bermain}
+                title={bermain ? t('langkah.jeda_otomatis') : t('langkah.putar_otomatis')}
+                aria-label={bermain ? t('langkah.jeda_otomatis') : t('langkah.putar_otomatis')}><Ikon nama={bermain ? 'jeda' : 'putar'} /><span aria-hidden="true">{bermain ? t('langkah.jeda_label') : t('langkah.putar_label')}</span></button>
+            )}
+            {merekam && <button type="button" className="tautan-ldl" onClick={() => { setBermain(false); void akhiriRekaman(); }}>{t('langkah.rekam_berhenti')}</button>}
+            <button type="button" className="aw-btn aw-btn-primary" onClick={maju}>{terakhir ? t('langkah.selesai') : t('umum.lanjut')}</button>
+          </div>
+        )}
         <div className="kemajuan-ldl">
           {linimasa.tahap.map((satu, nomor) => (
             <button key={nomor} type="button" className="ruas" style={{ flex: satu.langkah.length }} onClick={() => keTahap(nomor)}
@@ -196,19 +223,6 @@ export function LangkahDemiLangkah({ linimasa: linimasaAsli, babak, ringkasanAkh
             </button>
           ))}
         </div>
-        {semua ? (
-          <div className="kontrol-ldl"><button type="button" className="tautan-ldl" onClick={() => setSemua(false)}>{t('langkah.satu_per_satu')}</button></div>
-        ) : (
-          <div className="kontrol-ldl">
-            <button type="button" className="tautan-ldl" aria-disabled={indeks === 0} onClick={mundur}>{t('umum.kembali')}</button>
-            {sinema && (
-              <button type="button" className="tombol-putar" onClick={() => setBermain(!bermain)} aria-pressed={bermain}
-                aria-label={bermain ? t('langkah.jeda_otomatis') : t('langkah.putar_otomatis')}><Ikon nama={bermain ? 'jeda' : 'putar'} /></button>
-            )}
-            {merekam && <button type="button" className="tautan-ldl" onClick={() => { setBermain(false); void akhiriRekaman(); }}>{t('langkah.rekam_berhenti')}</button>}
-            <button type="button" className="aw-btn aw-btn-primary" onClick={maju}>{terakhir ? t('langkah.selesai') : t('umum.lanjut')}</button>
-          </div>
-        )}
       </footer>
       {lapisan && (
         <div className="lapisan-ldl" role="dialog" aria-label={lapisan === 'pohon' ? t('langkah.pohon_keluarga') : t('langkah.tabel_faraidh')}>
@@ -228,7 +242,6 @@ export function LangkahDemiLangkah({ linimasa: linimasaAsli, babak, ringkasanAkh
             ))}
           </div>
           {bisaMerekam() && <button type="button" className="baris-lainnya" onClick={mulaiMerekam}>{t('langkah.rekam')}<small>{t('langkah.rekam_taksiran', { menit: angka(String(Math.max(1, Math.round(lamaRekamMs / 60_000)))), mb: angka(String(taksiranMb(lamaRekamMs))) })}</small></button>}
-          {galatRekam && <p className="catatan-lainnya" role="alert">{t('langkah.rekam_gagal')}</p>}
           {!sinema && <button type="button" className="baris-lainnya" onClick={() => { setSemua(true); setLainnyaTerbuka(false); }}>{t('langkah.tampilkan_semua')}</button>}
           {sinema && <>
             <button type="button" className="baris-lainnya" onClick={gantiKecepatan}>{t('langkah.kecepatan', { kali: angka(String(kecepatan)) })}</button>

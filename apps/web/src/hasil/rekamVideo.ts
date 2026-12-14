@@ -19,8 +19,9 @@ export const taksiranMb = (durasiMs: number): number => Math.max(1, Math.round((
 
 export interface Rekaman { berhenti: () => Promise<Blob> }
 
-/** Meminta izin menangkap tab ini (dialog peramban), memotong ke `elemen`, lalu mulai merekam. Menolak bila pengguna membatalkan. */
-export async function mulaiRekam(elemen: HTMLElement): Promise<Rekaman> {
+/** Meminta izin menangkap tab ini (dialog peramban), memotong ke `elemen`, lalu mulai merekam. Menolak bila pengguna membatalkan.
+ *  `saatDihentikanPeramban`: pengguna menekan "Berhenti berbagi" milik peramban (HSL-111). */
+export async function mulaiRekam(elemen: HTMLElement, saatDihentikanPeramban?: () => void): Promise<Rekaman> {
   const aliran = await navigator.mediaDevices.getDisplayMedia({ video: true, audio: false, preferCurrentTab: true } as DisplayMediaStreamOptions);
   try {
     const [jalur] = aliran.getVideoTracks() as [TrackCrop];
@@ -29,6 +30,7 @@ export async function mulaiRekam(elemen: HTMLElement): Promise<Rekaman> {
     aliran.getTracks().forEach(satu => satu.stop());
     throw galat;
   }
+  aliran.getVideoTracks()[0]?.addEventListener('ended', () => saatDihentikanPeramban?.());
   const potongan: Blob[] = [];
   const perekam = new MediaRecorder(aliran, { mimeType: TIPE_VIDEO, videoBitsPerSecond: BITRATE_BPS });
   perekam.ondataavailable = event => { if (event.data.size > 0) potongan.push(event.data); };

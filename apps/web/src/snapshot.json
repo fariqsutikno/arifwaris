@@ -32720,6 +32720,34 @@
    "id": "{siapa}: hanya menerima dari {mayit} sebanyak {dari_mayit}, dikali {wafq_saham} jadi {sesudah}. Ia tidak punya bagian semula.",
    "ar": null,
    "versiTerbit": 873
+  },
+  {
+   "kunci": "langkah.rekam_dihentikan",
+   "halaman": "langkah",
+   "id": "Rekaman dihentikan sebelum selesai. Berkas yang diunduh hanya sampai bagian ini.",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "langkah.putar_label",
+   "halaman": "langkah",
+   "id": "Putar",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "langkah.jeda_label",
+   "halaman": "langkah",
+   "id": "Jeda",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "langkah.petunjuk_putar",
+   "halaman": "langkah",
+   "id": "Tekan Putar agar film berjalan sendiri dengan suara. Atau tekan Lanjut untuk maju selangkah.",
+   "ar": null,
+   "versiTerbit": 873
   }
  ]
 }

@@ -1674,7 +1674,10 @@ table.faraidh.ringkas{min-width:0}
 .kotak-mini .kt{max-height:30px}
 .papan-sinema{margin:0 auto;text-align:center;font:600 24px/1.3 var(--font-display);max-width:760px;font-variant-numeric:tabular-nums;animation:muncul-ldl .45s both}
 .takarir{margin:0;text-align:center;font-size:16px;line-height:1.45;color:#f1f6f2}
-.tombol-putar{width:48px;height:48px;border-radius:50%;border:0;background:var(--aksen);color:#fff;display:grid;place-items:center;cursor:pointer}
+.tombol-putar{min-width:48px;height:48px;padding:0 18px;gap:8px;border-radius:999px;border:0;background:var(--aksen);color:#fff;display:inline-flex;align-items:center;justify-content:center;font:700 15px var(--font-sans);cursor:pointer}
+.catatan-rekam{margin:0 18px 8px;padding:8px 12px;border-radius:10px;background:var(--surface-raised);color:var(--ink);font-size:14px}
+.petunjuk-putar{margin:4px 0 0;text-align:center;font-size:13px;color:var(--ink-muted)}
+.bawah-ldl{display:flex;flex-direction:column}.kemajuan-ldl{order:-1}
 .kontrol-ldl .tombol-putar{margin-inline-start:auto}
 .lapisan-ldl{position:absolute;inset:0;z-index:3;background:var(--surface);color:var(--ink);padding:16px 18px;overflow:auto}
 .catatan-lainnya{margin:0 0 8px;font-size:13px;color:var(--ink-muted)}
@@ -1694,7 +1697,7 @@ table.faraidh.ringkas{min-width:0}
 @media (max-height:480px){
   .kepala-ldl{padding:4px 12px}.judul-ldl p{display:none}
   .kemajuan-ldl{display:none}.bawah-ldl{padding:2px 12px 4px}.kontrol-ldl{margin-top:0}
-  .tombol-putar{width:40px;height:40px}
+  .tombol-putar{min-width:40px;height:40px}
   .sinema-isi{height:auto;padding:0 10px 4px}
   .panggung{flex:none;min-height:0;padding:10px 14px;gap:8px}
   .visual-sinema{min-height:0}
