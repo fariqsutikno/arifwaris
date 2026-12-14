@@ -260,6 +260,7 @@ export function barisFardh(konteks: Konteks, satu: Langkah<'FARDH'>, pewaris: Po
         return [
           baris('bagian.akdariyyah.dasar', { akdariyyah: istilahKasus(konteks, 'akdariyyah') }, {}, 'dasar'),
           baris('bagian.akdariyyah.kakek', { kakek, pecahan }, { kakek, pecahan }),
+          baris('bagian.akdariyyah.alasan', {}, {}, 'logika'), // [R08-5] alasan: saudari tak melebihi kakek tapi tak gugur
         ];
       }
       const saudari = sebutSemua(konteks, anggota.filter(id => !adalahKakek(id)));
@@ -282,6 +283,7 @@ export function barisFardh(konteks: Konteks, satu: Langkah<'FARDH'>, pewaris: Po
     case 'MUSYARRAKAH':
       return [
         baris('bagian.musyarrakah.dasar', { musyarrakah: istilahKasus(konteks, 'musyarrakah') }, {}, 'dasar'),
+        baris('bagian.musyarrakah.alasan', {}, {}, 'logika'), // [R07-2] tanpa tasyrik saudara kandung gugur
         baris('bagian.musyarrakah.bagian', { subjek, pecahan }, { subjek, pecahan }),
       ];
   }

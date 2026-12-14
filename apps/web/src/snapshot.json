@@ -32818,6 +32818,34 @@
    "id": "{subjek}: {pecahan} · tanpa {muashshib}",
    "ar": null,
    "versiTerbit": 873
+  },
+  {
+   "kunci": "narasi.langkah.bagian.musyarrakah.alasan.narasi",
+   "halaman": "narasi",
+   "id": "Alasannya: tanpa aturan ini saudara kandung tidak mendapat apa-apa, sebab bagian pasti sudah menghabiskan harta. Padahal ia sama-sama anak ibu dengan saudara seibu, jadi ia ikut berbagi bagian mereka.",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "narasi.langkah.bagian.musyarrakah.alasan.papan",
+   "halaman": "narasi",
+   "id": "Tanpa aturan ini: saudara kandung dapat 0",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "narasi.langkah.bagian.akdariyyah.alasan.narasi",
+   "halaman": "narasi",
+   "id": "Alasannya: saudari tidak boleh mendapat bagian pasti lebih besar dari kakek yang menjadikannya ashabah, tetapi ia juga tidak boleh gugur karena harta sudah habis. Maka ia diberi bagian pasti dulu, lalu bagiannya digabung dengan bagian kakek dan dibagi ulang.",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "narasi.langkah.bagian.akdariyyah.alasan.papan",
+   "halaman": "narasi",
+   "id": "Saudari tak boleh melebihi kakek, tapi tak boleh gugur",
+   "ar": null,
+   "versiTerbit": 873
   }
  ]
 }

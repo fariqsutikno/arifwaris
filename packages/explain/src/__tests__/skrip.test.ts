@@ -127,6 +127,7 @@ describe('skrip belajar kasus biasa', () => {
     expect(teks).toContain('punya dua saudara atau lebih');
     expect(teks).toContain('Ini disebut al-Musyarrakah');
     expect(teks).toContain('sama rata per orang');
+    expect(teks).toContain('tanpa aturan ini saudara kandung tidak mendapat apa-apa'); // HSL-104
   });
 
   it('C16-12 (akdariyyah): dasar kasus khusus, kakek 1/6, saudari 1/2, gabungan dibagi 2 : 1', () => {
@@ -136,6 +137,7 @@ describe('skrip belajar kasus biasa', () => {
     expect(teks).toContain('Kakek diberi 1/6.');
     expect(teks).toContain('1/6 + 1/2 = 2/3');
     expect(teks).toContain('dua kali bagian saudari');
+    expect(teks).toContain('tetapi ia juga tidak boleh gugur'); // HSL-104
     expect(bagian.every(satu => satu.jenis)).toBe(true);
   });
 
