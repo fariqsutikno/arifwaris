@@ -178,8 +178,10 @@ Format baris selesai: `- [x] Txxx ... — commit abc1234 · cek: #/rute langkah 
 - [x] T049 Putar otomatis dengan suara, bila ucapan gaga / Penyaluran dua pengaturan suara — HSL-054, HSL-056
   Selesai HSL-054, HSL-056: ecef2a04 · cek: Putar sinema dengan suara; galat mesin suara kini lanjut sesudah lama baca (batas cadangan 3x). Suara sinema mengikuti pengaturan global (Hitung kasus + 'ikut' = bisu); tombol Lainnya menimpa sesi ini saja. Tanpa kunci diksi.
 - [ ] T050 Sinema, tahap penggabungan munasakhat (M2 tah / Tabel faraidh di Hasil (TabelFaraidh.tsx) — HSL-057, HSL-080
-- [~] T051 Semua tabel faraidh kecuali tabel Latihan: Ha / Layar penuh: geser dengan keyboard — HSL-081, HSL-086
-- [~] T052 Layar penuh di layar sentuh / Layar penuh: "Pas ke layar" pada keluarga bes — HSL-087, HSL-089
+- [x] T051 Semua tabel faraidh kecuali tabel Latihan: Ha / Layar penuh: geser dengan keyboard — HSL-081, HSL-086
+  Selesai HSL-080, HSL-081: a9af9ef0; HSL-086: e2d181a7 · cek: #/hitung/<id> → tabel: Tab ke nama orang (tombol) + Enter/Spasi membuka penjelasan; kepala kolom punya tombol tersembunyi (Tab) yang menyorot penjelasan kolom; pembaca layar: tabel bernama 'Tabel faraidh', kolom/baris bersemantik. Materi: kepala scope=col, kolom pertama th scope=row. Pohon layar penuh: fokus awal di panggung, panah menggeser. Belum: <caption> terlihat untuk tabel materi (tak ada judul per tabel di data). Tanpa kunci diksi.
+- [x] T052 Layar penuh di layar sentuh / Layar penuh: "Pas ke layar" pada keluarga bes — HSL-087, HSL-089
+  Selesai HSL-087, HSL-089 sebagian: e2d181a7 · cek: pohon → Layar penuh: cubit dua jari memperbesar tanpa menggeser (diuji dengan peristiwa pointer sintetis, bukan jari sungguhan); 'Pas ke layar' tak lebih kecil dari skala 0,7 (pohon lebih besar digeser, mulai dari kiri atas). Kunci diksi baru: hitung.petunjuk_pohon_layar_penuh_sentuh. Belum: HSL-089 'ringkas alasan terhalang' dan 'lipat cabang per istri/anak' (tata letak pohon, Pohon.tsx diubah branch jurnal).
 - [x] T053 Membuka Sinema (#/hitung/<id>, Langkah demi l / Seluruh Sinema, papan keyboard — HSL-096, HSL-097
   Selesai HSL-096, HSL-097: 5c7b4458 (HSL-097 sudah beres di 226bb6a3: pintasan di document) · cek: Sinema → fokus awal di Putar (teks: Lanjut), Spasi memutar/jeda, klik area kosong lalu Panah/Esc tetap bekerja. Tanpa kunci diksi.
 - [x] T054 Panel "Lainnya" saat Sinema diputar / Tombol Kembali sampai langkah 1 (Sinema, semu — HSL-098, HSL-099
