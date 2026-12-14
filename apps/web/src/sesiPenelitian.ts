@@ -2,6 +2,7 @@
 // Mode sesi penelitian (RIS-001): peneliti membuka #/sesi?p=P3, data perangkat dibersihkan, lalu klik dan rute dicatat
 // ke log yang bisa diunduh. Fitur peneliti di perangkat sendiri, bukan engine; jam perangkat dipakai apa adanya.
 import { NAMA_DB } from './konten/cache';
+import { muatLokal } from './kasus';
 
 export const KUNCI_SESI = 'arif-waris:sesi';
 export const KUNCI_LOG = 'arif-waris:sesi-log';
@@ -38,11 +39,21 @@ export const bacaLog = (): CatatanLog[] => {
   try { return JSON.parse(localStorage.getItem(KUNCI_LOG) ?? '[]') as CatatanLog[]; } catch { return []; }
 };
 
-/** Hanya label tombol/tautan yang dicatat (aria-label atau teks), tidak pernah nilai isian. */
+const NAMA_MINIMAL = 2;
+
+/** Label tombol/tautan tanpa isian peserta: atribut statis `data-log` dipakai bila ada; selain itu nominal dan nama orang di kasus berjalan disamarkan [T277]. */
 export function teksKlik(sasaran: Element | null): string {
   const elemen = sasaran?.closest('button, a, [role="button"], summary, label');
   if (!elemen || sasaran?.closest('input, textarea, select')) return '';
-  return (elemen.getAttribute('aria-label') ?? elemen.textContent ?? '').trim().replace(/\s+/g, ' ').slice(0, PANJANG_TEKS_KLIK);
+  const statis = elemen.closest('[data-log]')?.getAttribute('data-log');
+  const teks = statis ?? samarkanIsianPeserta(elemen.getAttribute('aria-label') ?? elemen.textContent ?? '');
+  return teks.trim().replace(/\s+/g, ' ').slice(0, PANJANG_TEKS_KLIK);
+}
+
+function samarkanIsianPeserta(teks: string): string {
+  const nama = Object.values(muatLokal()?.graf.orang ?? {}).map(orang => orang.nama?.trim() ?? '').filter(isi => isi.length >= NAMA_MINIMAL);
+  const tanpaNama = nama.reduce((sisa, isi) => sisa.replace(new RegExp(isi.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'gi'), '[nama]'), teks);
+  return tanpaNama.replace(/Rp\s?[\d.,]+/g, 'Rp …').replace(/\d{4,}/g, '…');
 }
 
 export function catatLog(aksi: CatatanLog['aksi'], sekarang: number, rute: string, teks?: string): void {
