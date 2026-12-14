@@ -100,7 +100,7 @@ Format baris selesai: `- [x] Txxx ... — commit abc1234 · cek: #/rute langkah 
 - [!] T032 🧠 Madzhab Hanbali, musyarrakah (B13) / Hasil Hanafi (B04, B12) — HSL-007, HSL-008
   Selesai bagian HSL-007 (tampilan): 5423fd2c · cek: kasus B13 (suami, ibu, 2 saudara seibu, saudara kandung) → madzhab Hanbali → ketuk saudara kandung → Langkah → 'Kenapa begitu?': tak ada lagi 'Rujukan K07-1 belum tersedia di KB.', dan 'Urutan ashabah menurut Syafi'i' (bukan '[SYF]'); sama untuk Hanafi kakek (K05-1). Kalimat khilaf 'Menurut madzhab Hanbali, saudara kandung tidak digabung…' sudah ada. Tidak ada kunci diksi baru. Belum: kalimat pembanding eksplisit 'Syafi'i menggabungkan…' dan tahap 2 'tidak digabung' lalu '5 orang mewarisi' (saudara kandung ahli waris dengan bagian 0; wording tahap 2 menyentuh narasi).
   Keputusan: HSL-008: Hanafi menghitung suami+ibu+kakek sama dengan Syafi'i dan berlabel 'Pasti', sedangkan KB 18.4 menandai R04-6 [HNF] belum dikaji (bagian.ts:218). Pertanyaan: (a) Hanafi pada kasus ini dikembalikan TIDAK_DIDUKUNG / diberi lencana 'belum dikaji', atau (b) dibiarkan sama dengan Syafi'i dan KB 18 ditulis ulang? Butuh peninjau fikih.
-- [ ] T033 🧠 Hero Hasil dan kaki halaman, madzhab non-Syaf / Lab Hitung → Hasil, dzawil arham dan cicit (B — HSL-009, HSL-010
+- [~] T033 🧠 Hero Hasil dan kaki halaman, madzhab non-Syaf / Lab Hitung → Hasil, dzawil arham dan cicit (B — HSL-009, HSL-010
 - [ ] T034 🧠 Kartu TIDAK_DIDUKUNG dan PERLU_INPUT / Langkah demi langkah: tashih, bagian awal, ra — HSL-011, HSL-012
 - [ ] T035 🧠 "Kenapa begitu?" / Modal orang, pelajaran, FAQ, glosarium — HSL-013, HSL-014
 - [ ] T036 Mode العربية, Hasil dan Langkah / Hero Hasil, chip "Pasti" — HSL-015, HSL-016
