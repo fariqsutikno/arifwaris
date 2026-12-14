@@ -162,7 +162,7 @@ export function LangkahDemiLangkah({ linimasa: linimasaAsli, babak, ringkasanAkh
     const dibelakangPanel = lainnyaTerbuka || !!lapisan;
     const diTombol = event.target instanceof HTMLElement && !!event.target.closest('button, a, input, select, textarea');
     if (event.key === ' ' && sinema && !semua && !dibelakangPanel && !diTombol) { event.preventDefault(); setBermain(!bermain); }
-    else if (event.key === 'Escape') { if (lapisan) setLapisan(null); else if (lainnyaTerbuka) setLainnyaTerbuka(false); else saatTutup(); }
+    else if (event.key === 'Escape') { if (document.querySelector('.modal-latar, .konfirmasi')) return; /* modal di atas pembahasan menutup dirinya dulu (HSL-177) */ if (lapisan) setLapisan(null); else if (lainnyaTerbuka) setLainnyaTerbuka(false); else saatTutup(); }
     else if (dibelakangPanel && event.key.startsWith('Arrow')) return;
     else if (event.key === 'ArrowRight' && !semua) maju();
     else if (event.key === 'ArrowLeft' && !semua) mundur();

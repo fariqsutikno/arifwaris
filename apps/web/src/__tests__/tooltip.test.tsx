@@ -34,3 +34,18 @@ it('ketukan di HP (mouseenter + focus + click) tetap membuka tooltip', () => {
   fireEvent.click(pemicu);
   expect(screen.getByRole('tooltip')).toBeTruthy();
 });
+
+it('Esc menutup tooltip dan tidak merambat ke lapisan di bawahnya (HSL-180); Esc kedua merambat', () => {
+  let sampai = 0;
+  const dengar = () => { sampai++; };
+  document.addEventListener('keydown', dengar);
+  render(<Istilah id="tashih">tashih</Istilah>);
+  const pemicu = screen.getByText('tashih');
+  fireEvent.focus(pemicu);
+  fireEvent.keyDown(pemicu, { key: 'Escape' });
+  expect(screen.queryByRole('tooltip')).toBeNull();
+  expect(sampai).toBe(0);
+  fireEvent.keyDown(pemicu, { key: 'Escape' });
+  expect(sampai).toBe(1);
+  document.removeEventListener('keydown', dengar);
+});
