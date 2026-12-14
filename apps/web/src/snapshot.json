@@ -32209,6 +32209,13 @@
    "id": "Pekan ini",
    "ar": null,
    "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.isian_uang_tolak",
+   "halaman": "hitung",
+   "id": "Isi bilangan bulat rupiah saja, tanpa koma, minus, atau huruf, paling banyak 15 angka.",
+   "ar": null,
+   "versiTerbit": 873
   }
  ]
 }

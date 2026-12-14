@@ -21,11 +21,18 @@ it('titik ribuan muncul langsung saat mengetik, dengan prefix Rp', () => {
   expect(screen.getAllByText('Rp').length).toBeGreaterThan(0);
 });
 
-it('huruf dibuang, bukan disimpan', () => {
+it('teks yang akan mengubah angka (huruf, desimal, minus) ditolak dengan pesan, bukan dibaca diam-diam [LAB-003]', () => {
   render(<Uji Langkah={LangkahHarta} awal={kasusBaru('L')} />);
   const isian = screen.getByLabelText('Total harta peninggalan') as HTMLInputElement;
-  fireEvent.change(isian, { target: { value: '12a3' } });
-  expect(isian.value).toBe('123');
+  fireEvent.change(isian, { target: { value: '12' } });
+  for (const teks of ['12a3', '1,5', '-5000']) {
+    fireEvent.change(isian, { target: { value: teks } });
+    expect(isian.value).toBe('12');
+    expect(screen.getByText(/bilangan bulat rupiah/)).toBeTruthy();
+  }
+  fireEvent.change(isian, { target: { value: 'Rp 1.500.000,00' } });
+  expect(isian.value).toBe('1.500.000');
+  expect(screen.queryByText(/bilangan bulat rupiah/)).toBeNull();
 });
 
 it('tambah cepat menambah ke total', () => {
