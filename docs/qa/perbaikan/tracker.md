@@ -248,8 +248,11 @@ Format baris selesai: `- [x] Txxx ... — commit abc1234 · cek: #/rute langkah 
   Selesai LAB-012: 3cb84a05 · LAB-013 sudah beres sebelumnya (kasus yang hanya dibuka berlabel 'Sementara · N hari lagi', hanya yang disimpan berlabel 'Tersimpan'; tes kasusmu.test.ts) · cek: #/hitung → ubin 'Istri dan anak': ubin menyebut 'Istri, Anak laki-laki, Anak perempuan', klik → wizard terbuka di langkah Harta (bukan Hasil 'Pasti' berharta Rp 0); salinan kasus dibagikan yang lengkap tetap ke Hasil. Tanpa kunci diksi baru.
 - [x] T077 Awal Lab, Impor file / URL rekaan #/hitung/xyz, /langkah/99, #/asdf — LAB-014, LAB-015
   Selesai LAB-014: 8e898cb1, LAB-015: 22fff4f6 · cek: #/hitung → Impor berkas → pilih berkas `{bukan json`: pesan 'Berkas ini bukan berkas kasus …' langsung di bawah tautan Impor (tanpa pesan Inggris); berkas >2 MB: 'terlalu besar'; memilih berkas bernama sama lagi memicu ulang. Ketik #/hitung/xyz: toast 'Kasus ini tidak ada lagi…' dan layar Awal Lab dengan alamat #/hitung (bukan kasus lain di bawah alamat xyz). Langkah 99 / NaN sudah dinormalkan efek sinkron URL; #/asdf = Beranda sesuai rute. Kunci diksi baru: hitung.berkas_bukan_kasus, berkas_terlalu_besar, berkas_orang_tua_tidak_ada, berkas_bagian_rusak, berkas_nilai_bukan_bulat, berkas_jenis_harta_tidak_dikenal.
-- [~] T078 Seluruh wizard dan "Ubah data" / Pintu Lab ("Belajar atau latihan soal" / "Kas — LAB-016, LAB-017
-- [ ] T079 Langkah 1, nama almarhum / Langkah Harta, mode "Rinci per jenis" — LAB-018, LAB-019
+- [x] T078a Pintu Lab: dua tombol, bukan radio (LAB-017)
+  Selesai LAB-017: 40246824 · cek: #/hitung (kasus baru) → Pintu 'Mau menghitung apa?': dua tombol biasa (bukan radio), Tab menjangkau keduanya, Enter memilih. Penggantian kata 'Coba kasus rekaan' vs 'Kasus keluargamu' tidak dilakukan (mengubah teks yang sudah ada; usul untuk pemilik). Tanpa kunci diksi baru.
+- [ ] T078b Back per langkah wizard dan alamat langkah sinkron (LAB-016)
+  Sisa LAB-016: `history.replaceState` di Aplikasi.tsx:179 diganti `pushState` saat layar/langkah berubah, plus efek hashchange untuk id yang sama (langkah/layar dari URL → KE_LANGKAH/KE_LAYAR) supaya Back/ubah alamat di langkah yang sama mengubah layar; butuh uji di browser.
+- [~] T079 Langkah 1, nama almarhum / Langkah Harta, mode "Rinci per jenis" — LAB-018, LAB-019
 - [ ] T080 Dialog "Hapus Suami?", dialog Kasusmu (Beri n / Wizard, kartu Anak setelah Istri hamil — LAB-020, LAB-021
 - [ ] T081 Pertanyaan "apakah Ibu/Istri sedang hamil?" / Dialog "Janin Ibu dari siapa?" — LAB-022, LAB-023
 - [ ] T082 Khuntsa dan wafat bersamaan via wizard / Pertanyaan "Ada yang hilang tanpa kabar?" → d — LAB-024, LAB-025
