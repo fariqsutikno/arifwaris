@@ -156,8 +156,14 @@ function hitunganOrang(konteks: Konteks, idOrang: IdOrang, kelompok: string): Ba
   daftar.push({ label: label('bagian'), isi: susun(penyusun, kunci('bagian'), { saham: orang.saham, penyebut: konteks.penyebutAkhir }) });
   const [tirkah] = konteks.daftarLangkah('TIRKAH');
   if (konteks.tampilkanNominal && tirkah && pembulatan) {
-    daftar.push({ label: label('rupiah'), isi: susun(penyusun, kunci('rupiah'),
-      { saham: orang.saham, penyebut: konteks.penyebutAkhir, bersih: rupiah(tirkah.bersih), nominal: rupiah(orang.nominal) }) });
+    // HSL-188: hasil kali yang belum bulat tidak boleh ditulis sama dengan nominal yang sudah dibulatkan ke bawah.
+    const pembilang = orang.saham * tirkah.bersih;
+    const hasilKali = pembilang / konteks.penyebutAkhir;
+    const tepat = hasilKali * konteks.penyebutAkhir === pembilang && hasilKali === orang.nominal;
+    const dasar = { saham: orang.saham, penyebut: konteks.penyebutAkhir, bersih: rupiah(tirkah.bersih), nominal: rupiah(orang.nominal) };
+    const bulat = { ...dasar, hasil_kali: rupiah(hasilKali), satuan: rupiah(pembulatan.satuan) };
+    const [kunciRupiah, sisipan] = tepat ? ['rupiah', dasar] as const : hasilKali === orang.nominal ? ['rupiah_kira', dasar] as const : ['rupiah_bulat', bulat] as const;
+    daftar.push({ label: label('rupiah'), isi: susun(penyusun, kunci(kunciRupiah), sisipan) });
   }
   return daftar;
 }

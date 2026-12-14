@@ -32902,6 +32902,20 @@
    "id": "kerabat dari sisi lain",
    "ar": null,
    "versiTerbit": 873
+  },
+  {
+   "kunci": "narasi.langkah.orang.rupiah_kira",
+   "halaman": "narasi",
+   "id": "{saham}/{penyebut} × {bersih} ≈ {nominal}",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "narasi.langkah.orang.rupiah_bulat",
+   "halaman": "narasi",
+   "id": "{saham}/{penyebut} × {bersih} ≈ {hasil_kali}, dibulatkan ke bawah ke kelipatan {satuan} menjadi {nominal}",
+   "ar": null,
+   "versiTerbit": 873
   }
  ]
 }
