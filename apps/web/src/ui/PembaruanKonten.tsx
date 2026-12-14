@@ -4,6 +4,7 @@ import { useEffect, useState } from 'react';
 import { PERISTIWA_KONTEN_BARU } from '../konten/sinkron';
 import { t } from '../terjemah';
 import { Ikon } from './Ikon';
+import { PeringatanPenyimpanan } from './PeringatanPenyimpanan';
 
 export function PembaruanKonten() {
   const [ada, setAda] = useState(false);
@@ -12,8 +13,10 @@ export function PembaruanKonten() {
     window.addEventListener(PERISTIWA_KONTEN_BARU, tandai);
     return () => window.removeEventListener(PERISTIWA_KONTEN_BARU, tandai);
   }, []);
-  if (!ada) return null;
+  if (!ada) return <PeringatanPenyimpanan />;
   return (
+    <>
+    <PeringatanPenyimpanan />
     <div className="pembaruan-konten" role="alert">
       <Ikon nama="segarkan" />
       <p>
@@ -22,5 +25,6 @@ export function PembaruanKonten() {
       </p>
       <button type="button" className="pembaruan-tutup" aria-label={t('umum.tutup')} onClick={() => setAda(false)}><Ikon nama="salah" ukuran={16} /></button>
     </div>
+    </>
   );
 }

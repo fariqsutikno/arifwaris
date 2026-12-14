@@ -10,6 +10,7 @@ import { formatRupiah } from './format';
 import { dariJson, keJson, type Kasus } from './kasus';
 import { LABEL_SEHARI } from './konten/ahliWaris';
 import { perluPeriksaCerita } from './keadaanOrang';
+import { laporPenyimpananPenuh } from './penyimpanan';
 import { LANGKAH_HASIL, langkahTerjauh } from './layar/wizard/validasi';
 import { angka, bahasaArab, t } from './terjemah';
 
@@ -91,7 +92,8 @@ function simpanTersimpan(daftar: EntriTersimpan[]): void {
   try {
     localStorage.setItem(KUNCI_RIWAYAT, JSON.stringify(daftar));
   } catch {
-    // Mode privat / penyimpanan penuh: riwayat tidak disimpan, aplikasi tetap jalan.
+    // Mode privat / penyimpanan penuh: riwayat tidak disimpan, aplikasi tetap jalan, pengguna diberi tahu.
+    laporPenyimpananPenuh();
   }
 }
 

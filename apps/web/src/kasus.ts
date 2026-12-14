@@ -2,6 +2,7 @@
 // @waris/latihan (murni, dipakai juga server); berkas ini meneruskan namanya karena puluhan layar mengimpor dari sini.
 
 import { bacaBerkasKasus, keJson, type GalatKasus, type Kasus } from '@waris/latihan';
+import { laporPenyimpananPenuh } from './penyimpanan';
 import { t } from './terjemah';
 
 export {
@@ -42,7 +43,8 @@ export function simpanLokal(kasus: Kasus | null): void {
     if (kasus) localStorage.setItem(KUNCI_PENYIMPANAN, keJson(kasus));
     else localStorage.removeItem(KUNCI_PENYIMPANAN);
   } catch {
-    // Mode privat / penyimpanan penuh: aplikasi tetap jalan tanpa autosave.
+    // Mode privat / penyimpanan penuh: aplikasi tetap jalan tanpa autosave, tapi pengguna diberi tahu.
+    if (kasus) laporPenyimpananPenuh();
   }
 }
 

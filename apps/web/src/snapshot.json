@@ -32216,6 +32216,13 @@
    "id": "Isi bilangan bulat rupiah saja, tanpa koma, minus, atau huruf, paling banyak 15 angka.",
    "ar": null,
    "versiTerbit": 873
+  },
+  {
+   "kunci": "umum.penyimpanan_penuh",
+   "halaman": "umum",
+   "id": "Penyimpanan di perangkat ini penuh atau dimatikan, jadi perubahan terbaru tidak tersimpan dan bisa hilang saat halaman dimuat ulang. Unduh berkas kasus dari layar Hasil, atau kosongkan ruang penyimpanan peramban.",
+   "ar": null,
+   "versiTerbit": 873
   }
  ]
 }
