@@ -645,13 +645,15 @@ function ubinHero(ringkasan: RingkasanHasil, sembunyi: boolean, hartaKosong: boo
   return [{ label: t('hasil.harta_dibagi'), nilai: sembunyi ? t('hitung.rp') : formatRupiah(ringkasan.tirkah.bersih), kecil: t('hasil.sudah_bersih_utang_wasiat'), lebar: true }];
 }
 
-/** Tiga keadaan kotak di pohon kaca: wafat (garis putus), menerima (hijau), tidak menerima (redup). */
+/** Lima keadaan kotak di pohon kaca; gaya tiap swatch sama dengan kotaknya (komponen.css, blok "pohon kaca") (HSL-140). */
 function Legenda() {
   return (
     <div className="legenda" aria-label={t('hitung.keterangan_pohon')}>
-      <span><i className="kotak almarhum" />{t('hitung.legenda_wafat')}</span>
+      <span><i className="kotak almarhum" />{t('hitung.legenda_pewaris')}</span>
+      <span><i className="kotak meninggal" />{t('hitung.legenda_wafat')}</span>
       <span><i className="kotak menerima" />{t('hitung.legenda_menerima')}</span>
-      <span><i className="kotak putus" />{t('hitung.legenda_tidak_menerima')}</span>
+      <span><i className="kotak terhalang" />{t('hitung.legenda_terhalang')}</span>
+      <span><i className="kotak putus" />{t('hitung.legenda_tidak_mewarisi')}</span>
     </div>
   );
 }

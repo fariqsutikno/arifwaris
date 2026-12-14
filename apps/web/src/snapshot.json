@@ -32860,6 +32860,27 @@
    "id": "{siapa}: masing-masing {saham} potong",
    "ar": null,
    "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.legenda_pewaris",
+   "halaman": "hitung",
+   "id": "Almarhum (pewaris)",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.legenda_terhalang",
+   "halaman": "hitung",
+   "id": "Terhalang",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.legenda_tidak_mewarisi",
+   "halaman": "hitung",
+   "id": "Tidak mewarisi",
+   "ar": null,
+   "versiTerbit": 873
   }
  ]
 }

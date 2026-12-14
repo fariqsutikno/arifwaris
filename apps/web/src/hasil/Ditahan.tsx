@@ -17,7 +17,7 @@ const bisaDipilih = (id: IdOrang, saatPilih: (id: IdOrang) => void) => ({
   tabIndex: 0, onClick: () => saatPilih(id), onKeyDown: (event: React.KeyboardEvent) => { if (event.key === 'Enter') saatPilih(id); },
 });
 
-const TEKS_SEBAB: Record<SebabDitahan, () => string> = {
+export const TEKS_SEBAB: Record<SebabDitahan, () => string> = {
   bayi: () => t('hasil.titipan.menunggu_bayi'),
   kabar: () => t('hasil.titipan.menunggu_kabar'),
   bersamaBayi: () => t('hasil.ditahan.berbagi_dengan_bayi'),

@@ -1208,9 +1208,11 @@ body.layar-hasil{background:var(--halaman)}
 .kaki-pohon{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 12px;padding:10px 4px 0;font-size:12.5px;color:rgba(255,255,255,.9)}
 .kaki-pohon .legenda,.pohon-penuh-legenda .legenda{border:0;padding:0;gap:6px 14px;font-weight:400;color:inherit}
 .kaki-pohon .legenda .kotak,.pohon-penuh-legenda .legenda .kotak{width:12px;height:12px;border:1.5px solid rgba(255,255,255,.8);border-radius:3px;background:none}
-.kaki-pohon .legenda .kotak.almarhum,.pohon-penuh-legenda .legenda .kotak.almarhum{border-style:dashed}
+.kaki-pohon .legenda .kotak.almarhum,.pohon-penuh-legenda .legenda .kotak.almarhum{border-color:#fff;background:rgba(255,255,255,.2)}
+.kaki-pohon .legenda .kotak.meninggal,.pohon-penuh-legenda .legenda .kotak.meninggal{border-color:rgba(255,255,255,.4);background:var(--meninggal)}
 .kaki-pohon .legenda .kotak.menerima,.pohon-penuh-legenda .legenda .kotak.menerima{background:rgba(110,235,170,.45)}
-.kaki-pohon .legenda .kotak.putus,.pohon-penuh-legenda .legenda .kotak.putus{border-style:solid;opacity:.55}
+.kaki-pohon .legenda .kotak.terhalang,.pohon-penuh-legenda .legenda .kotak.terhalang{border-color:rgba(255,255,255,.4);background:rgba(255,255,255,.12);opacity:.72}
+.kaki-pohon .legenda .kotak.putus,.pohon-penuh-legenda .legenda .kotak.putus{border-style:dashed;opacity:.72}
 
 /* pohon kaca: hanya di hero (pratinjau) dan layar penuh; mode fokus tetap memakai pohon terang */
 .avatar-orang{display:grid;place-items:center;flex:none;border-radius:50%;font-family:var(--font-display);font-weight:700;color:#fff}
@@ -1227,8 +1229,9 @@ body.layar-hasil{background:var(--halaman)}
 :is(.pratinjau-isi,.pohon-penuh-isi) .node-orang .peran-node{grid-column:2;grid-row:2;min-height:0;padding:0;background:none;font:500 11px/1.2 var(--font-sans);letter-spacing:0;text-transform:none;opacity:1;color:rgba(255,255,255,.9)}
 :is(.pratinjau-isi,.pohon-penuh-isi) .node-orang[class*="g-"]{background:rgba(110,235,170,.26);border-color:rgba(150,255,200,.85)}
 :is(.pratinjau-isi,.pohon-penuh-isi) .node-orang.meninggal{background:var(--meninggal);border:1.3px solid rgba(255,255,255,.4);color:var(--on-meninggal)}
-:is(.pratinjau-isi,.pohon-penuh-isi) .node-orang.almarhum{background:rgba(255,255,255,.08);border:1.3px dashed rgba(255,255,255,.6);color:#fff}
+:is(.pratinjau-isi,.pohon-penuh-isi) .node-orang.almarhum{background:rgba(255,255,255,.2);border:1.3px solid #fff;color:#fff}
 :is(.pratinjau-isi,.pohon-penuh-isi) .node-orang:is(.putus,.terhalang){opacity:.72;background:rgba(255,255,255,.12);border:1.3px solid rgba(255,255,255,.4);color:#fff}
+:is(.pratinjau-isi,.pohon-penuh-isi) .node-orang.putus{border-style:dashed}
 :is(.pratinjau-isi,.pohon-penuh-isi) .alasan-node{font-size:11px;line-height:1.3;font-weight:400;color:rgba(255,255,255,.9)}
 :is(.pratinjau-isi,.pohon-penuh-isi) .dapat-node{justify-content:flex-start;gap:6px;font:700 12px/1 var(--font-sans);color:#9bf0c3}
 :is(.pratinjau-isi,.pohon-penuh-isi) .dapat-node .frac{height:20px;padding:0 7px;border:0;border-radius:var(--radius-pill);background:rgba(255,255,255,.18);color:#fff;font:600 11px/1 var(--font-sans)}

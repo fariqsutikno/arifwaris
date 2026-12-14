@@ -12,6 +12,7 @@ import { buatSebutSimpul } from '../checklist';
 import { formatRupiah, namaOrang } from '../format';
 import { keteranganMeninggal } from '../penandaMeninggal';
 import { AvatarOrang } from './AvatarOrang';
+import { TEKS_SEBAB } from './Ditahan';
 import { warnaOrang } from './warnaOrang';
 import type { BentukPecahan, RingkasanHasil } from './ringkasan';
 import { pecahanTeks } from './ringkasan';
@@ -69,6 +70,9 @@ export function Pohon({ graf, ringkasan, urutanWafat, bentuk, sedangMenebak, sem
       isi: <span className="dapat-node"><span className="frac">{pecahanTeks(dapat.saham, ringkasan.penyebut, bentuk)}</span>
         <span className="angka">{sembunyiNominal ? t('hitung.rp') : formatRupiah(dapat.nominal)}</span></span>,
     };
+    // HSL-141: bagian yang ditahan (mafqud, hamil, kepastian) bukan "tidak mewarisi"; simpulnya menyebut sebab menunggu.
+    const tahan = ringkasan.ditahan?.orang.find(orang => orang.id === id);
+    if (tahan) return { kelas: 'putus', peran: t('hasil.ditahan.ditahan'), nama, isi: <span className="alasan-node">{TEKS_SEBAB[tahan.sebab]()}</span> };
     if (halang) return { kelas: 'terhalang', peran: t('hitung.terhalang'), nama, isi: <span className="alasan-node">{halang.alasan}</span> };
     return { kelas: 'putus', peran: '', nama, isi: <span className="alasan-node">{t('hitung.tidak_mewarisi')}</span> };
   };
