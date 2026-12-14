@@ -22,6 +22,8 @@ describe('skrip munasakhat', () => {
     expect(jenis('menyambung')[0]).toBe('tanya');
     expect(jenis('menyambung').at(-1)).toBe('jembatan');
     expect(teks('menyambung')).toContain('menjadi 72');
+    // Takarir tiap orang menyebut asal angka pengali (HSL-057).
+    expect(teks('menyambung')).toMatch(/bagian semula \d+ dikali \d+ jadi \d+, ditambah bagian dari .+ \d+ dikali \d+ jadi \d+\. Jumlahnya \d+/);
     expect(jenis('hasilAkhir')[0]).toBe('tanya');
     expect(jenis('hasilAkhir').at(-1)).toBe('ringkas');
     expect(teks('hasilAkhir')).toContain('istri 2/9 dan anak laki-laki 7/9');

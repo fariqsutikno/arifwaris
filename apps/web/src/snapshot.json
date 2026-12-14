@@ -32699,6 +32699,27 @@
    "id": "Seret untuk menggerakkan, cubit dengan dua jari atau tombol + dan − untuk zoom, ketuk orang untuk penjelasannya.",
    "ar": null,
    "versiTerbit": 873
+  },
+  {
+   "kunci": "narasi.langkah.munasakhat.sambung.orang_dua.narasi",
+   "halaman": "narasi",
+   "id": "{siapa}: bagian semula {sebelum} dikali {wafq_masalah} jadi {semula_kali}, ditambah bagian dari {mayit} {dari_mayit} dikali {wafq_saham} jadi {dari_kali}. Jumlahnya {sesudah}.",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "narasi.langkah.munasakhat.sambung.orang_semula.narasi",
+   "halaman": "narasi",
+   "id": "{siapa}: hanya punya bagian semula {sebelum}, dikali {wafq_masalah} jadi {sesudah}. Ia tidak menerima dari {mayit}.",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "narasi.langkah.munasakhat.sambung.orang_dari.narasi",
+   "halaman": "narasi",
+   "id": "{siapa}: hanya menerima dari {mayit} sebanyak {dari_mayit}, dikali {wafq_saham} jadi {sesudah}. Ia tidak punya bagian semula.",
+   "ar": null,
+   "versiTerbit": 873
   }
  ]
 }

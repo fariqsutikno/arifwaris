@@ -67,8 +67,16 @@ export function babSambungSkrip(gabungan: LangkahGabungan, sebut: Sebut, penyusu
         ...(rincian.dariMayit > 0n ? [`${rincian.dariMayit} × ${wafqSaham}`] : []),
       ];
       const siapaIni = sebutPenerima(penyusun, id, sebut);
-      const kalimatOrang = kalimat`${siapaIni}: ${bagian.join(' + ')} = ${rincian.sesudah}.`;
-      return denganHitungan({ ...buatBaris(kalimatOrang), jenis: 'hitung' as const, papan: kalimatOrang }, siapaIni, `${bagian.join(' + ')} = ${rincian.sesudah}`);
+      const papanOrang = kalimat`${siapaIni}: ${bagian.join(' + ')} = ${rincian.sesudah}.`;
+      // Takarir menyebut asal tiap angka (bagian semula × pengali pembagi, bagian dari mayit × pengali saham) supaya awam tahu 3 dan 7 itu dari mana.
+      const jenisOrang = rincian.sebelum > 0n ? (rincian.dariMayit > 0n ? 'orang_dua' : 'orang_semula') : 'orang_dari';
+      const semula = { sebelum: rincian.sebelum, wafq_masalah: wafqMasalah };
+      const dari = { mayit: siapa, dari_mayit: rincian.dariMayit, wafq_saham: wafqSaham };
+      const sisipanOrang: Record<string, Sisipan> = jenisOrang === 'orang_dua'
+        ? { siapa: siapaIni, ...semula, semula_kali: rincian.sebelum * wafqMasalah, ...dari, dari_kali: rincian.dariMayit * wafqSaham, sesudah: rincian.sesudah }
+        : jenisOrang === 'orang_semula' ? { siapa: siapaIni, ...semula, mayit: siapa, sesudah: rincian.sesudah } : { siapa: siapaIni, ...dari, sesudah: rincian.sesudah };
+      const narasiOrang = susun(penyusun, `narasi.langkah.munasakhat.sambung.${jenisOrang}.narasi`, sisipanOrang);
+      return denganHitungan({ ...buatBaris(narasiOrang, refs), jenis: 'hitung' as const, papan: papanOrang }, siapaIni, `${bagian.join(' + ')} = ${rincian.sesudah}`);
     }),
     berikut
       ? langkah(penyusun, 'jembatan', 'sambung.jembatan_berikut', { berikut: sebut(berikut) }, { berikut: sebut(berikut) })
