@@ -55,7 +55,7 @@ import { useSimpanOtomatis } from '../hasil/useSimpanOtomatis';
 import { Toast, type IsiToast } from '../ui/Toast';
 import { DialogNama } from './lab/DialogNama';
 import { DialogBagikan } from './DialogBagikan';
-import { BandingMadzhab } from './BandingMadzhab';
+import { BandingMadzhab, ModalBandingMadzhab } from './BandingMadzhab';
 import { catatanKhiUntuk } from '../hasil/catatanKhi';
 import { PanelKhi } from '../hasil/PanelKhi';
 import { DialogMadzhab, namaMadzhab } from './DialogMadzhab';
@@ -224,6 +224,7 @@ function HasilOkLayar({ kasus, idSesi, tujuan, kirim, saatDikerjakan, soal, urut
   const [konfirmasiUlangi, setKonfirmasiUlangi] = useState(false);
   const [konfirmasiHapus, setKonfirmasiHapus] = useState(false);
   const [madzhabTerbuka, setMadzhabTerbuka] = useState(false);
+  const [bandingTerbuka, setBandingTerbuka] = useState(false);
   const madzhab = kasus.madzhab ?? 'syafii';
   const catatanKhi = useMemo(() => catatanKhiUntuk(kasus, tampil), [kasus, tampil]);
   const [khiTerbuka, setKhiTerbuka] = useState(false);
@@ -526,7 +527,7 @@ function HasilOkLayar({ kasus, idSesi, tujuan, kirim, saatDikerjakan, soal, urut
           <p className="sub-kartu">{t('hasil.pelajari_sub')}</p>
           <KartuLangkah daftarBab={daftarBab} dataPeran={dataPeran} ringkasan={ringkasan} sembunyiNominal={sembunyiNominal} terkunci={sedangMenebak} adalahBelajar={adalahBelajar} pohon={pohon} linimasa={linimasa} babak={babakLinimasa} />
           {!adalahBelajar && bolehUbah && <DaftarAksi daftar={[
-            { ikon: 'rujukan', judul: t('hasil.bandingkan_madzhab'), keterangan: t('hasil.bandingkan_madzhab_ket'), saatPilih: () => setMadzhabTerbuka(true) },
+            { ikon: 'rujukan', judul: t('hasil.bandingkan_madzhab'), keterangan: t('hasil.bandingkan_madzhab_ket'), saatPilih: () => setBandingTerbuka(true) },
           ]} />}
         </section>
       </div>
@@ -552,6 +553,8 @@ function HasilOkLayar({ kasus, idSesi, tujuan, kirim, saatDikerjakan, soal, urut
           saatLanjut={() => { setKonfirmasiUlangi(false); kirim({ jenis: 'ULANGI' }); }} />
       )}
 
+      {bandingTerbuka && <ModalBandingMadzhab kasus={kasus} aktif={madzhab} sembunyiNominal={sembunyiNominal} saatTutup={() => setBandingTerbuka(false)}
+        saatPilih={ruleset => { setBandingTerbuka(false); kirim({ jenis: 'UBAH_KASUS', ubah: k => aturMadzhab(k, ruleset) }); }} />}
       {khiTerbuka && <PanelKhi daftar={catatanKhi} madzhab={madzhab} saatTutup={() => setKhiTerbuka(false)} />}
       {madzhabTerbuka && <DialogMadzhab awal={madzhab} saatBatal={() => setMadzhabTerbuka(false)}
         saatPakai={ruleset => { setMadzhabTerbuka(false); kirim({ jenis: 'UBAH_KASUS', ubah: k => aturMadzhab(k, ruleset) }); }} />}

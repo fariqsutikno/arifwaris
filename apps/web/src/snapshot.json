@@ -32405,6 +32405,27 @@
    "id": "Wasiat di atas {sisa} tidak terpenuhi",
    "ar": null,
    "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.banding_madzhab_sama",
+   "halaman": "hitung",
+   "id": "Keempat madzhab memberi pembagian yang sama untuk kasus ini.",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.banding_madzhab_tak_lengkap",
+   "halaman": "hitung",
+   "id": "Kasus ini belum bisa dihitung di semua madzhab, jadi perbandingannya belum bisa ditampilkan. Kamu masih bisa memilih satu madzhab lewat Ganti madzhab.",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.ubah_jenis_lain",
+   "halaman": "hitung",
+   "id": "Tambah atau kurangi jenis ahli waris lain",
+   "ar": null,
+   "versiTerbit": 873
   }
  ]
 }

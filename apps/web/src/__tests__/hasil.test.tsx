@@ -35,6 +35,24 @@ function Uji({ awal, idSesi = 'sesi-uji', tujuan = 'hitung', saatDikerjakan, tan
 }
 const kotorTersimpan = () => (semuaTersimpan()[0]!.kasus as { tirkah: { kotor: string } }).tirkah.kotor;
 const pembagian = () => screen.getByRole('region', { name: /^(Siapa dapat berapa\?|Jawabanmu|Kunci jawaban)$/ });
+describe('Bandingkan madzhab di Hasil biasa (HSL-004)', () => {
+  const buka = (awal: Kasus) => { render(<Uji awal={awal} />); fireEvent.click(screen.getByRole('button', { name: /Bandingkan madzhab/ })); return screen.getByRole('dialog', { name: 'Kata madzhab lain' }); };
+
+  it('kasus yang beda antar madzhab: tabel empat kolom, nama madzhab bisa dipilih', () => {
+    const dialog = buka(buat(['KAKEK', 'SAUDARA_KANDUNG'], { kotor: 12_000_000n, tajhiz: 0n, hutang: 0n, wasiat: 0n }));
+    expect(within(dialog).getAllByRole('columnheader').map(kolom => kolom.textContent)).toContain('Hanafi');
+    fireEvent.click(within(dialog).getByRole('button', { name: 'Hanafi' }));
+    expect(aksiTerakhir?.jenis).toBe('UBAH_KASUS');
+    expect(screen.queryByRole('dialog', { name: 'Kata madzhab lain' })).toBeNull();
+  });
+
+  it('kasus yang sama di keempat madzhab: dijelaskan, bukan dialog pilih satu', () => {
+    const dialog = buka(c1601());
+    expect(within(dialog).getByText('Keempat madzhab memberi pembagian yang sama untuk kasus ini.')).toBeTruthy();
+    expect(within(dialog).queryByRole('radio')).toBeNull();
+  });
+});
+
 describe('layar hasil', () => {
   it('pembagian per orang dan yang terhalang beserta alasannya', () => {
     render(<Uji awal={prototipe()} />);
@@ -226,6 +244,17 @@ describe('layar hasil', () => {
     fireEvent.click(within(modal).getByRole('button', { name: 'Kurangi Anak perempuan' }));
     fireEvent.click(within(modal).getByRole('button', { name: 'Kurangi Anak perempuan' }));
     expect(within(pembagian()).queryByText(/^Anak perempuan/)).toBeNull();
+  });
+
+  it('HSL-003: dari modal Ubah jumlah, jenis lain (ayah) bisa ditambah tanpa meninggalkan hasil', () => {
+    render(<Uji awal={buat(['ISTRI', 'ANAK_PR'], { kotor: 24_000_000n, tajhiz: 0n, hutang: 0n, wasiat: 0n })} />);
+    fireEvent.click(within(pembagian()).getByRole('button', { name: /Anak perempuan/ }));
+    fireEvent.click(within(screen.getByRole('dialog')).getByRole('button', { name: 'Ubah jumlah' }));
+    const modal = screen.getByRole('dialog', { name: /Ubah jumlah Anak perempuan/ });
+    fireEvent.click(within(modal).getByRole('button', { name: 'Tambah atau kurangi jenis ahli waris lain' }));
+    fireEvent.click(within(modal).getByRole('button', { name: 'Tambah Ayah' }));
+    expect(within(pembagian()).getAllByText(/^Ayah/).length).toBe(1);
+    expect(aksiTerakhir).not.toEqual({ jenis: 'KE_LANGKAH', langkah: 3 });
   });
 
   it('modal orang: kenapa segitu hanya tentang dia, pengaruhnya ke orang lain dipisah', () => {
