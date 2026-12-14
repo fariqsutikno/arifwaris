@@ -124,8 +124,10 @@ Format baris selesai: `- [x] Txxx ... — commit abc1234 · cek: #/rute langkah 
   Selesai HSL-024: 3264b557 · cek: Lab Hitung → ahli waris + anak dalam kandungan, 'hitung sekarang', harta bukan kelipatan (mis. Rp 1.200.007) → Hasil: baris 'Sisa pembulatan' tampil di bawah 'Ditahan' sehingga daftar menutup ke total. Tanpa kunci diksi baru.
   Ditunda HSL-023 (munasakhat M2): perlu baris baru 'istri 9 (3×3) + ibu 7 (1×7) = 16' dan modal Istri/teks Bagikan yang menjelaskan kasus berlapis, yaitu kalimat penjelasan baru di Munasakhat.tsx/modal; lebih dari ±1 jam, belum dikerjakan.
   Keputusan: HSL-023: boleh saya tulis rumus 'bagian dari mayit pertama × pengali + bagian dari mayit kedua × pengali' sebagai kalimat tampilan murni dari angka tabel munasakhat (tanpa aturan baru)? Usul: ya, satu baris di ubin 'Urutan pembagian' + satu kalimat di teks Bagikan ('Anak perempuan wafat sebelum harta dibagi').
-- [~] T041 Hasil, modal penjelasan orang (mis. Anak pere / Hasil: daftar, hero, teks Bagikan — HSL-032, HSL-033
-- [ ] T042 Teks Bagikan (tamu), alur awam / Hasil, panel "Sudah ada yang menerima sebagia — HSL-034, HSL-035
+- [!] T041 Hasil, modal penjelasan orang (mis. Anak pere / Hasil: daftar, hero, teks Bagikan — HSL-032, HSL-033
+  Selesai HSL-032: 99dcb670 · cek: 390 → kasus apa pun → ketuk 'Anak perempuan' → modal: tak ada gulir samping (isi 388/388), blok 'Dasar' satu kolom penuh. Akar: kelas .dasar dari materi.css (display:flex) menempel ke li.titik-modal.dasar, ditambah grid .isi-modal tanpa minmax(0,1fr). Tanpa kunci diksi baru.
+  Keputusan: HSL-033 (label sudut pandang): daftar/Bagikan menulis 'Istri', 'Ibu' menurut mayit, sedangkan Periksa menurut pengguna. Pilih (a) tambah kata 'almarhum' di label daftar dan teks Bagikan ('Ibu almarhum', 'Istri almarhum'), atau (b) pakai nama bila diisi dan 'Ibu (dari almarhum)'? Mengubah label berdampak ke banyak snapshot/tes dan satu baris pesan Bagikan yang juga diubah branch claude/saran-web-jurnal, jadi saya tunda sampai merge dan keputusan.
+- [~] T042 Teks Bagikan (tamu), alur awam / Hasil, panel "Sudah ada yang menerima sebagia — HSL-034, HSL-035
 - [ ] T043 Hasil **1024**, kartu "Siapa dapat berapa?",  / Langkah demi langkah (Teks/Sinema), #/hitung/ — HSL-036, HSL-042
 - [ ] T044 🧠 Lainnya > "Rekam video" / Rekam video, durasi dan ukuran — HSL-043, HSL-044
 - [ ] T045 Adegan terakhir sinema (tahap rupiah / hasil  / Bar bawah saat sinema diputar — HSL-045, HSL-046
