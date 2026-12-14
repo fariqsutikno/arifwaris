@@ -56,7 +56,7 @@ Format baris selesai: `- [x] Txxx ... — commit abc1234 · cek: #/rute langkah 
 
 ## Gelombang 1b: siap sesi penelitian dan lintas peramban
 
-- [x] T022a 🧠 Modul sesi penelitian (tanpa pemasangan) — RIS-001 — commit HASH_A · `apps/web/src/sesiPenelitian.ts` + tes (kode sah, bersihkan penyimpanan+IndexedDB, log tanpa isi input, CSV/nama berkas, unduh).
+- [x] T022a 🧠 Modul sesi penelitian (tanpa pemasangan) — RIS-001 — commit 331c1fe6 · `apps/web/src/sesiPenelitian.ts` + tes (kode sah, bersihkan penyimpanan+IndexedDB, log tanpa isi input, CSV/nama berkas, unduh).
 - [p] T022b 🧠 Pasang sesi penelitian: rute `#/sesi?p=P3`, layar konfirmasi Mulai/Batal, penanda pojok + menu (Unduh CSV/JSON, Akhiri sesi), `pasangPencatat()` — ditunda: bentrok dengan branch saran-web-jurnal (rute.ts, main.tsx, Aplikasi.tsx). Rencana: setelah branch itu di-merge, tambah rute tersembunyi di rute.ts, komponen `PenandaSesi` dipasang di Aplikasi.tsx (dan panggil `pasangPencatat` di efeknya), teks UI lewat `pnpm diksi:tambah`; ikuti spec-sesi-penelitian.md. Logika sudah siap di sesiPenelitian.ts.
 - [ ] T023 Layar putih di Safari lama: lookbehind + top-level await + browserslist — KIN-001  
   Petunjuk: terjemah.ts:38, main.tsx:37-38
