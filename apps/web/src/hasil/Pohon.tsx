@@ -118,7 +118,7 @@ export function PohonDasar({ graf, isiNode, saatPilih, redup = false, aliran = f
   return (
     <div className="pohon-wadah">
       {redup && <LegendaSorot />}
-      <div className={['pohon', redup && 'redup', aliran && 'aliran'].filter(Boolean).join(' ')} ref={wadah}>
+      <div className={['pohon', redup && 'redup', aliran && 'aliran'].filter(Boolean).join(' ')} ref={wadah} role="group" aria-label={t('hitung.pohon_keluarga')}>
         {garis.bingkai.map(({ kiri, atas, lebar, tinggi, label }) => (
           <div key={`${kiri}-${atas}`} className="bingkai-saudara" aria-hidden="true" style={{ left: kiri, top: atas, width: lebar, height: tinggi }}>{label && <span>{label}</span>}</div>
         ))}
@@ -154,12 +154,13 @@ export function PohonDasar({ graf, isiNode, saatPilih, redup = false, aliran = f
               }
               const tombolNode = (
                 <button key={id} type="button" {...pemicu} className={['node-orang', node.kelas, node.tambahan, className].filter(Boolean).join(' ')} style={styleUrut(node)}
-                  aria-label={labelPilih ? labelPilih(node.nama) : t('hitung.nama_lihat_penjelasan', { nama: node.nama })}
+                  {...(labelPilih && { 'aria-label': labelPilih(node.nama) })}
                   onClick={() => saatPilih?.(id)}>
                   {node.kelas !== 'penghubung' && !node.tanpaAvatar && <AvatarOrang nama={node.nama} warna={node.warna} ukuran={UKURAN_AVATAR_NODE} />}
                   {node.peran && <span className="peran-node">{node.peran}</span>}
                   <b>{node.nama}</b>
                   {node.isi}
+                  {!labelPilih && <span className="sembunyi-visual">. {t('hitung.pohon.petunjuk_lihat_penjelasan')}</span>}
                 </button>
               );
               // Tombol tidak boleh bersarang: aksi diletakkan di samping tombol node.

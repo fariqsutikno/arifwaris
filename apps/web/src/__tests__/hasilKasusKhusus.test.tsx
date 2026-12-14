@@ -25,7 +25,7 @@ describe('hasil kasus khusus (kerangka Hasil v6)', () => {
     expect(screen.getAllByText('Sebagian ditahan').length).toBeGreaterThan(0);
     expect(screen.getByRole('region', { name: /Uang ditahan/ })).toBeTruthy();
     expect(screen.getByRole('heading', { name: /^Ditahan/ })).toBeTruthy();
-    expect(screen.getByText(/menunggu kabar/)).toBeTruthy();
+    expect(screen.getAllByText(/menunggu kabar/).length).toBeGreaterThan(0); // daftar Ditahan dan simpul pohon
     expect(screen.getByRole('heading', { name: 'Tabel kemungkinan' })).toBeTruthy();
     expect(screen.getAllByText(/masih hidup|sudah wafat/).length).toBeGreaterThan(0);
   });
@@ -33,7 +33,7 @@ describe('hasil kasus khusus (kerangka Hasil v6)', () => {
     const kasus = dengan(k => janin(k));
     render(<Hasil kasus={kasus} idSesi="s" tujuan="hitung" kirim={() => {}} />);
     expect(screen.getAllByText(/berbagi sisa dengan bayi/).length).toBeGreaterThan(0);
-    expect(screen.getByText(/menunggu bayi lahir/)).toBeTruthy();
+    expect(screen.getAllByText(/menunggu bayi lahir/).length).toBeGreaterThan(0);
   });
   it('gharqa serentak: tidak saling mewarisi, total dengan rincian per harta, tabel per harta', () => {
     render(<Hasil kasus={bersamaan('serentak')} idSesi="s" tujuan="hitung" kirim={() => {}} />);
