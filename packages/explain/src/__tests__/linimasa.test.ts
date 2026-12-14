@@ -137,3 +137,14 @@ describe('pohon bertahap di tahap ahli waris (H2-008)', () => {
   });
 });
 
+
+describe('pembukaan madzhab (HSL-157)', () => {
+  it('non-Syafi\'i: langkah pertama film menyebut madzhab; Syafi\'i tidak', () => {
+    const pembuka = (ruleset: 'syafii' | 'hanafi') => {
+      const { linimasa } = linimasaDari({ ...case01.input, ruleset });
+      return JSON.stringify(linimasa.tahap[0]!.langkah[0]!.papan);
+    };
+    expect(pembuka('hanafi')).toContain('madzhab');
+    expect(pembuka('syafii')).not.toContain('Perhitungan ini menurut madzhab');
+  });
+});

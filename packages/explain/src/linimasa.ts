@@ -6,7 +6,7 @@
 // Belum: templat tanya/logika/jembatan per tahap, munasakhat, taqdir, gharqa (PR berikutnya di rencana).
 
 import type { GrafKeluarga, IdOrang } from '@waris/engine';
-import { babAhliWaris, babBagian, babHarta, babHasil, babPembulatan, babPenyebut, babPenyesuaian, persamaanKotakAshl, type Bab } from './cerita.js';
+import { babAhliWaris, babBagian, pembukaanMadzhab, babHarta, babHasil, babPembulatan, babPenyebut, babPenyesuaian, persamaanKotakAshl, type Bab } from './cerita.js';
 import { buatKonteks, type HasilOk, type Konteks } from './context.js';
 import { adaDzawilArham } from './dzawilArham.js';
 import { babSisaHakDariKonteks } from './sisaHak.js';
@@ -54,8 +54,12 @@ export const BATAS_KOTAK = 24n;
 
 export function susunLinimasa(hasil: HasilOk, graf: GrafKeluarga, opsi: { kamus: Kamus }): Linimasa {
   // Dzawil arham: pembagi dari tanzil, bukan pipeline fardh/ashl; linimasanya sendiri (tanpa tabel bertahap).
-  if (adaDzawilArham(hasil)) return susunLinimasaDzawilArham(hasil, graf, opsi);
   const konteks = buatKonteks(hasil, graf, { kamus: opsi.kamus, bahasa: 'id' });
+  if (adaDzawilArham(hasil)) {
+    const linimasa = susunLinimasaDzawilArham(hasil, graf, opsi);
+    sebutMadzhab(linimasa.tahap, konteks);
+    return linimasa;
+  }
   const tahap = tahapBiasa(konteks, 0);
   const [pertama] = tahap;
   const [langkahPertama] = pertama?.langkah ?? [];
@@ -64,7 +68,17 @@ export function susunLinimasa(hasil: HasilOk, graf: GrafKeluarga, opsi: { kamus:
     // Visual tahap pertama sudah tampil sejak langkah pembuka.
     pertama.langkah.unshift({ bagian: 'hitung', jenis: 'peta', narasi: peta, papan: papanDari(peta), refs: [], ...(langkahPertama.visual ? { visual: langkahPertama.visual } : {}) });
   }
+  sebutMadzhab(tahap, konteks);
   return { tahap: jelaskanIstilahPertama(tahap, konteks.penyusun), tabel: [kolomTabel(hasil)] };
+}
+
+/** HSL-157: film non-[SYF] dibuka dengan langkah yang menyebut madzhabnya (sama dengan baris pembuka mode cerita). */
+function sebutMadzhab(tahap: Tahap[], konteks: Konteks): void {
+  const [pertama] = tahap;
+  const pembuka = pembukaanMadzhab(konteks.penyusun, konteks.hasil.ruleset);
+  if (!pertama || !pembuka) return;
+  const visual = pertama.langkah[0]?.visual;
+  pertama.langkah.unshift({ bagian: 'hitung', jenis: 'peta', narasi: pembuka, papan: papanDari(pembuka), refs: [], ...(visual ? { visual } : {}) });
 }
 
 const pilihBab = (skrip: HasilSkrip, lama: () => Bab | undefined): Bab | undefined => (skrip === LAMA ? lama() : skrip);
