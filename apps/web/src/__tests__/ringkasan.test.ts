@@ -54,3 +54,31 @@ it('ada tidak pas: hanya bila pembagian dengan pembulatan Rp 1 menyisakan sisa',
   // Angka tidak kelipatan ribuan tapi habis dibagi tanpa sisa: tidak perlu ditawari pembulatan.
   expect(adaTidakPas(buat(['ISTRI', 'ANAK_LK'], { kotor: 8_000_008n, tajhiz: 0n, hutang: 0n, wasiat: 0n }))).toBe(false);
 });
+
+describe('label bagian gabungan dan yang tidak kebagian (HSL-005, HSL-006)', () => {
+  const HARTA = { kotor: 27_000_000n, tajhiz: 0n, hutang: 0n, wasiat: 0n };
+  const dari = (jenisKelamin: 'L' | 'P', kunci: KunciAhliWaris[]) => {
+    const dasar = kasusBaru(jenisKelamin);
+    const kasus = { ...dasar, tirkah: HARTA, graf: kunci.reduce((graf, k) => tambahAhliWaris(graf, 'PEWARIS', k), dasar.graf) };
+    return ringkas(kasus, jalankan(kasus));
+  };
+
+  it('akdariyyah: kakek dan saudari berbagi bagian gabungan, bukan "bagian tertentu 2/3" masing-masing', () => {
+    const { penerima } = dari('P', ['SUAMI', 'IBU', 'KAKEK', 'SAUDARI_KANDUNG']);
+    expect(penerima.find(orang => orang.kunci === 'KAKEK')!.keterangan).toMatch(/^Bagian gabungan 2\/3, dibagi dengan /);
+    expect(penerima.find(orang => orang.kunci === 'SAUDARI_KANDUNG')!.keterangan).toMatch(/^Bagian gabungan 2\/3, dibagi dengan Kakek/);
+  });
+
+  it('jadd wal ikhwah (tsulutsul baqi): kakek ditulis sepertiga sisa, bukan "bagian tertentu 1/4"', () => {
+    const { penerima } = dari('L', ['ISTRI', 'KAKEK', 'SAUDARA_KANDUNG', 'SAUDARA_KANDUNG', 'SAUDARA_KANDUNG']);
+    const kakek = penerima.find(orang => orang.kunci === 'KAKEK')!;
+    expect(kakek.keterangan).toBe('Sepertiga dari sisa, yaitu 1/4 dari seluruh harta');
+  });
+
+  it("qarib masy'um: saudara sebapak yang kebagian 0 bukan penerima, masuk daftar tidak mendapat bagian", () => {
+    const { penerima, terhalang } = dari('P', ['SUAMI', 'IBU', 'SAUDARI_KANDUNG', 'SAUDARA_SEBAPAK', 'SAUDARI_SEBAPAK']);
+    expect(penerima.map(orang => orang.kunci)).not.toContain('SAUDARA_SEBAPAK');
+    expect(penerima.every(orang => orang.saham > 0n)).toBe(true);
+    expect(terhalang.filter(orang => orang.kunci === 'SAUDARA_SEBAPAK' || orang.kunci === 'SAUDARI_SEBAPAK')).toHaveLength(2);
+  });
+});

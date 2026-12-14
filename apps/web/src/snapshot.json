@@ -32426,6 +32426,27 @@
    "id": "Tambah atau kurangi jenis ahli waris lain",
    "ar": null,
    "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.bagian_gabungan_fardh",
+   "halaman": "hitung",
+   "id": "Bagian gabungan {fardh}, dibagi dengan {dengan}",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.sepertiga_sisa_fardh",
+   "halaman": "hitung",
+   "id": "Sepertiga dari sisa, yaitu {fardh} dari seluruh harta",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.tidak_ada_sisa_untuknya",
+   "halaman": "hitung",
+   "id": "Tidak ada sisa untuknya: seluruh harta sudah dibagi ke pemilik bagian tertentu",
+   "ar": null,
+   "versiTerbit": 873
   }
  ]
 }

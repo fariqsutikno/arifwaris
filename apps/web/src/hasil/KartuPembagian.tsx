@@ -132,7 +132,7 @@ export function KartuPembagian(props: Props) {
             <section aria-labelledby="judul-tidak-dapat">
               <JudulKelompok id="judul-tidak-dapat" judul={t('hitung.tidak_mendapat_bagian')} jumlah={ringkasan.terhalang.length} />
               <ul className="daftar-bagian">
-                {ringkasan.terhalang.map(orang => <BarisOrang key={orang.id} orang={orang} redup saatPilih={props.saatPilihOrang} uang={uang(0n)} pecahan={orang.alasan} />)}
+                {ringkasan.terhalang.map(orang => <BarisOrang key={orang.id} orang={orang} berbeda={!!props.idBerbeda?.has(orang.id)} redup saatPilih={props.saatPilihOrang} uang={uang(0n)} pecahan={orang.alasan} />)}
               </ul>
             </section>
           )}

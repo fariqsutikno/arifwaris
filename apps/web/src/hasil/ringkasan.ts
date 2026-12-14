@@ -133,11 +133,15 @@ const menurutKelompok = <T extends { kelompok: Kelompok }>(daftar: T[]): T[] =>
 export function ringkasBiasa(graf: GrafKeluarga, hasil: HasilOk): RingkasanHasil {
   const penyebut = penyebutAkhir(hasil.tabel);
   const alasanPerKelompok = new Map(hasil.jejak.flatMap(langkah => (langkah.jenis === 'FARDH' ? [[langkah.kelompok, langkah.alasan.kode] as const] : [])));
-  const penerima = urutkanBaris(hasil.tabel.baris, hasil.statusOrang).flatMap(baris => Object.entries(baris.perOrang).map(([id, { saham, nominal }]): Penerima => {
+  const jadd = new Map(hasil.jejak.flatMap(langkah => (langkah.jenis === 'FARDH' && langkah.alasan.kode === 'JADD_WAL_IKHWAH' ? [[langkah.kelompok, langkah.alasan.terpilih] as const] : [])));
+  const barisUrut = urutkanBaris(hasil.tabel.baris, hasil.statusOrang);
+  // [R08-3][R04-7] ashabah yang tidak kebagian (qarib masy'um, 'aul): bukan penerima, dicatat di daftar tidak mendapat bagian.
+  const tanpaBagian = (baris: { perOrang: Record<IdOrang, { saham: bigint }> }) => Object.entries(baris.perOrang).filter(([, { saham }]) => saham === 0n).map(([id]) => id);
+  const penerima = barisUrut.flatMap(baris => Object.entries(baris.perOrang).filter(([, { saham }]) => saham > 0n).map(([id, { saham, nominal }]): Penerima => {
     const kunci = kunciDari(hasil.statusOrang[id]);
     return {
       id, nama: namaOrang(graf, hasil.statusOrang, id), kunci, kelompok: kelompokDari(kunci), saham, nominal,
-      keterangan: (baris.fardh ? t('hitung.bagian_tertentu_fardh', { fardh: angka(`${baris.fardh.n}/${baris.fardh.d}`) }) : adalahDzawilArham(hasil.statusOrang[id]) ? t('hitung.dzawil_arham') : t('hitung.sisa_ashabah')) + asalInduk(graf, hasil.statusOrang, id, kunci),
+      keterangan: keteranganBagian(graf, hasil.statusOrang, baris, id, jadd.get(baris.kelompok)) + asalInduk(graf, hasil.statusOrang, id, kunci),
       ...(baris.fardh ? { fardh: { n: baris.fardh.n, d: baris.fardh.d } } : {}),
       ashabah: !!baris.ashabah,
       ...(alasanPerKelompok.has(baris.kelompok) ? { kodeAlasan: alasanPerKelompok.get(baris.kelompok)! } : {}),
@@ -145,7 +149,13 @@ export function ringkasBiasa(graf: GrafKeluarga, hasil: HasilOk): RingkasanHasil
   }));
   return {
     jenis: 'biasa', penerima, penyebut,
-    terhalang: menurutKelompok(daftarTerhalang(graf, hasil.statusOrang)),
+    terhalang: menurutKelompok([
+      ...daftarTerhalang(graf, hasil.statusOrang),
+      ...barisUrut.flatMap(tanpaBagian).map((id): Terhalang => {
+        const kunci = kunciDari(hasil.statusOrang[id]);
+        return { id, nama: namaOrang(graf, hasil.statusOrang, id), kunci, kelompok: kelompokDari(kunci), alasan: t('hitung.tidak_ada_sisa_untuknya') };
+      }),
+    ]),
     tirkah: langkahTirkah(hasil.jejak),
     sisaPembulatan: hasil.pembulatan.sisaPembulatan,
     daftarSisaKeluar: hasil.sisaKeluar
@@ -153,6 +163,16 @@ export function ringkasBiasa(graf: GrafKeluarga, hasil: HasilOk): RingkasanHasil
     tentang: tentangKasus(hasil.jejak),
     statusOrang: hasil.statusOrang,
   };
+}
+
+/** Baris yang menggabungkan jenis berbeda (akdariyyah, musyarrakah) memberi bagian bersama; kakek di jadd wal ikhwah 'tsulutsul baqi' = 1/3 sisa. */
+function keteranganBagian(graf: GrafKeluarga, statusOrang: Record<IdOrang, StatusOrang>, baris: HasilOk['tabel']['baris'][number], id: IdOrang, pilihanJadd: string | undefined): string {
+  if (!baris.fardh) return adalahDzawilArham(statusOrang[id]) ? t('hitung.dzawil_arham') : t('hitung.sisa_ashabah');
+  const fardh = angka(`${baris.fardh.n}/${baris.fardh.d}`);
+  const lain = baris.anggota.filter(idLain => idLain !== id && kunciDari(statusOrang[idLain]) !== kunciDari(statusOrang[id]));
+  if (lain.length > 0) return t('hitung.bagian_gabungan_fardh', { fardh, dengan: lain.map(idLain => namaOrang(graf, statusOrang, idLain)).join(t('umum.dan')) });
+  if (pilihanJadd === 'tsulutsBaqi') return t('hitung.sepertiga_sisa_fardh', { fardh });
+  return t('hitung.bagian_tertentu_fardh', { fardh });
 }
 
 /** Cucu/keponakan/sepupu: " · dari Ahmad" supaya jelas dari cabang mana, termasuk induk yang sudah wafat. */

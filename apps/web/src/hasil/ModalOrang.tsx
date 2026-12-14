@@ -96,7 +96,8 @@ export function ModalOrang({ id, graf, ringkasan, daftarBab, hasil, bentuk, seda
           )}
           {!sedangMenebak && (
             <>
-              {penjelasan && <h3 className="pertanyaan-modal"><Baris baris={{ daftarPotongan: penjelasan.pertanyaan, refs: [] }} /></h3>}
+              {/* Ahli waris yang kebagian 0 (qarib masy'um): pertanyaan "kenapa mendapat sisa" tidak berlaku. */}
+              {penjelasan && !(halang && ringkasan.statusOrang[id]?.jenis === 'ahliWaris') && <h3 className="pertanyaan-modal"><Baris baris={{ daftarPotongan: penjelasan.pertanyaan, refs: [] }} /></h3>}
               <ol className="alur-modal">
                 {(ahwal || penjelasan) && (
                   <Titik jenis="dasar" judul={penjelasan ? t('langkah.label_dasar') : t('hitung.kapan_dapat_berapa')}>
