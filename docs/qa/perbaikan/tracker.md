@@ -110,7 +110,7 @@ Format baris selesai: `- [x] Txxx ... — commit abc1234 · cek: #/rute langkah 
 - [!] T035 🧠 "Kenapa begitu?" / Modal orang, pelajaran, FAQ, glosarium — HSL-013, HSL-014
   Selesai bagian tampilan: 834f1acd · cek: Hasil → ketuk orang → 'Kenapa begitu?' → dalil: sumber tampil 'Al-Bukhari no. 2742; Muslim no. 1628, …' tanpa 'hadits:bukhari:…'/'shamela:…'; lencana draf di modal orang, pelajaran, FAQ, kuis, glosarium kini satu redaksi 'Draf, belum direview tim keilmuan'. Tanpa kunci diksi baru.
   Keputusan: HSL-014: lencana 'tim keilmuan' masih tampil di mana-mana. Pilih: (a) hapus lencana dari modal/pelajaran/FAQ/glosarium dan taruh satu pernyataan di Tentang, atau (b) tetap tapi ganti klaim 'tim keilmuan' (alur itu tidak ada, materi ditulis GPT dan dikoreksi tim pemilik) menjadi mis. 'Draf, belum diperiksa ulang'? Ini soal klaim status ke publik. Juga HSL-013 sisa: 'satu alasan awam dulu' di atas sumber butuh isi penjelasan per rujukan (konten, bukan kode).
-- [ ] T036 Mode العربية, Hasil dan Langkah / Hero Hasil, chip "Pasti" — HSL-015, HSL-016
+- [~] T036 Mode العربية, Hasil dan Langkah / Hero Hasil, chip "Pasti" — HSL-015, HSL-016
 - [ ] T037 🧠 Tutup modal orang, Bagikan, Pilih madzhab, la / Dialog Bagikan (tamu) — HSL-017, HSL-018
 - [ ] T038 🧠 Cetak dan Unduh / Hasil di HP 390/360 — HSL-019, HSL-020
 - [ ] T039 Pohon pratinjau Hasil / Hasil gharqa (TC-B37, B38) — HSL-021, HSL-022
