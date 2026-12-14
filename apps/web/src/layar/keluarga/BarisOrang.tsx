@@ -61,6 +61,8 @@ export function BarisOrang({ kasus, id, kunci, milik, ubah, tandaiKurang, disoro
   const ikutTerhapus = akanHapus ? orangYangHilang(kasus, hapusBaris(kasus, id)).filter(lain => lain !== id) : [];
   const dampak = dampakHapus(kasus.graf, id);
   const nama = orang.nama || peran;
+  // Baris yang belum diisi apa pun dan tidak menarik orang lain ikut terhapus: langsung dihapus, tanpa dialog (LAB-020).
+  const barisKosong = !orang.nama && terpilih === null && !dampak.menjadiPenghubung && orangYangHilang(kasus, hapusBaris(kasus, id)).every(lain => lain === id);
 
   return (
     <div className={`orang${alasan ? ' kurang' : ''}${disorot ? ' sorot-baris' : ''}`} id={`baris-${id}`} data-baris-orang={id}
@@ -84,7 +86,7 @@ export function BarisOrang({ kasus, id, kunci, milik, ubah, tandaiKurang, disoro
         {alasan && <span className="salah" id={`${idLabel}-salah`}>{alasan}</span>}
       </div>
       {bisaHapus && (
-        <button type="button" className="aksi-teks hapus" aria-label={t('hitung.hapus_judul', { judul: nama })} onClick={() => setAkanHapus(true)}>
+        <button type="button" className="aksi-teks hapus" aria-label={t('hitung.hapus_judul', { judul: nama })} onClick={() => (barisKosong ? ubah(k => hapusBaris(k, id)) : setAkanHapus(true))}>
           <Ikon nama="sampah" ukuran={15} />{t('umum.hapus')}
         </button>
       )}

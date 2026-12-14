@@ -3,7 +3,7 @@
 // mengganti tombol lanjut dengan tombol yang harus ditekan-tahan sampai penuh (mouse, sentuh, atau Spasi/Enter).
 
 import { useEffect, useId, useRef, useState, type ReactNode } from 'react';
-import { useKembalikanFokus } from './fokus';
+import { jebakTab, useKembalikanFokus } from './fokus';
 import { createPortal } from 'react-dom';
 import { Tombol } from './komponen';
 import { t } from '../terjemah';
@@ -34,7 +34,7 @@ export function DialogKonfirmasi({ judul, children, labelLanjut, labelBatal = 'B
   // Lewat portal ke body: dialog fixed di dalam leluhur ber-transform (kartu Kasusmu) terperangkap dan tertutup nav bawah (VIS-001).
   return createPortal(
     <div className="konfirmasi" role="alertdialog" aria-modal="true" aria-labelledby={`${id}-judul`} aria-describedby={`${id}-isi`}
-      ref={wadah} onKeyDown={event => { if (event.key === 'Escape') saatBatal(); }}>
+      ref={wadah} onKeyDown={event => { if (event.key === 'Escape') saatBatal(); jebakTab(event); }}>
       <div className="konfirmasi-isi">
         <h2 id={`${id}-judul`}>{judul}</h2>
         <div id={`${id}-isi`} className="isi-konfirmasi">{children}</div>

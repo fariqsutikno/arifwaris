@@ -34,3 +34,18 @@ function useTutupLewatKembali(saatTutup: (() => void) | undefined): void {
     };
   }, [ikut]);
 }
+
+const BISA_DIFOKUS = 'button:not([disabled]), input:not([disabled]), a[href], [tabindex]:not([tabindex="-1"])';
+
+/** Pasang di onKeyDown dialog modal: Tab dan Shift+Tab berputar di dalam dialog, tidak keluar ke halaman di belakangnya (WCAG 2.4.3). */
+export function jebakTab(event: { key: string; shiftKey: boolean; currentTarget: HTMLElement; preventDefault: () => void }): void {
+  if (event.key !== 'Tab') return;
+  const daftar = [...event.currentTarget.querySelectorAll<HTMLElement>(BISA_DIFOKUS)];
+  const pertama = daftar[0];
+  const terakhir = daftar[daftar.length - 1];
+  if (!pertama || !terakhir) return;
+  const aktif = document.activeElement;
+  if (event.shiftKey && aktif === pertama) { event.preventDefault(); terakhir.focus(); }
+  else if (!event.shiftKey && aktif === terakhir) { event.preventDefault(); pertama.focus(); }
+  else if (!event.currentTarget.contains(aktif)) { event.preventDefault(); pertama.focus(); }
+}
