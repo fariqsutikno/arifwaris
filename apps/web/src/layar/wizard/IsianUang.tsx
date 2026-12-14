@@ -4,7 +4,7 @@
 import { useLayoutEffect, useRef, useState, type ReactNode } from 'react';
 import { InfoTip } from '../../ui/Tooltip';
 import { angkaLatin, t } from '../../terjemah';
-import { bacaRupiah } from './bacaRupiah';
+import { bacaRupiah, bacaRupiahTempelan } from './bacaRupiah';
 
 const ANGKA_INDONESIA = new Intl.NumberFormat('id-ID');
 
@@ -50,7 +50,7 @@ export function IsianUang({ id, label, nilai, saatUbah, keterangan, info, besar,
           onChange={event => {
             const { selectionStart } = event.target;
             const value = angkaLatin(event.target.value);
-            const diterima = bacaRupiah(value);
+            const diterima = (event.nativeEvent as InputEvent).inputType === 'insertFromPaste' ? bacaRupiahTempelan(value) : bacaRupiah(value);
             setDitolak(diterima === null);
             if (diterima === null) return;
             digitSebelumKursor.current = value.slice(0, selectionStart ?? value.length).replace(/\D/g, '').length;
