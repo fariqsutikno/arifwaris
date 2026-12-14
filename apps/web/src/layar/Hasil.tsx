@@ -51,6 +51,8 @@ import { PanelPohon } from '../hasil/PanelPohon';
 import { TabelFaraidh } from '../hasil/TabelFaraidh';
 import { bacaJudulTersimpan, ubahJudul } from '../tersimpan';
 import { susunTeksRingkasan } from '../hasil/ringkasanTeks';
+import { amatiHasil, potretDari, tutupPerubahan } from '../hasil/perubahan';
+import { PanelPerubahan } from '../hasil/PanelPerubahan';
 import { useSimpanOtomatis } from '../hasil/useSimpanOtomatis';
 import { Toast, type IsiToast } from '../ui/Toast';
 import { DialogNama } from './lab/DialogNama';
@@ -208,6 +210,8 @@ function HasilOkLayar({ kasus, idSesi, tujuan, kirim, saatDikerjakan, soal, urut
   // Susunan cepat belum punya harta: rupiah tersembunyi sampai "Ubah harta" diisi, jadi tidak tampil "Rp 0".
   const hartaKosong = kasus.tirkah.kotor <= 0n;
   const sembunyiNominal = sembunyiManual || hartaKosong;
+  // W-02: bandingkan dengan hasil kasus ini sebelum diubah; soal latihan dan contoh bacaan tidak punya "sebelum".
+  const perubahan = bolehUbah && !soal && !adalahBelajar ? amatiHasil(idSesi, potretDari(ringkasan)) : [];
   const setSembunyiNominal = setSembunyiManual;
   const [namaTerbuka, setNamaTerbuka] = useState(false);
   const [waktuHitung] = useState(() => Date.now());
@@ -450,6 +454,7 @@ function HasilOkLayar({ kasus, idSesi, tujuan, kirim, saatDikerjakan, soal, urut
 
       {/* Bento (acuan-hasil-final.html): daftar + kolom info → pohon & tabel → bagikan · selanjutnya · pelajari.
           Ubin yang tidak ada isinya untuk kasus ini tidak dirender. HP: satu kolom, urutan = urutan DOM. */}
+      <PanelPerubahan daftar={perubahan} tampilkanUang={!sembunyiNominal} saatTutup={() => { tutupPerubahan(); segarkan(); }} />
       <div className="tata-hasil">
         {soalGharqa && <GharqaLatihan soal={soalGharqa} namaDari={namaTabel} jangkar={jangkarGharqa} terbuka={jawabanTerbuka} bantuan={bantuanTabel}
           kodeSoal={soal?.id} revisiSoal={soal?.revisiId} saatKosongkan={saatKosongkanTabel} saatPercobaan={saatPercobaanTabel} />}

@@ -32230,6 +32230,62 @@
    "id": "'Aul di tahap {tahap}: {dari} → {menjadi}",
    "ar": null,
    "versiTerbit": 873
+  },
+  {
+   "kunci": "hasil.perubahan.judul",
+   "halaman": "hasil",
+   "id": "Apa yang berubah",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hasil.perubahan.ket",
+   "halaman": "hasil",
+   "id": "Dibandingkan dengan hasil sebelum kamu mengubah susunan keluarga atau harta.",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hasil.perubahan.berubah",
+   "halaman": "hasil",
+   "id": "{nama}: {lama} → {baru}",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hasil.perubahan.baru",
+   "halaman": "hasil",
+   "id": "{nama}: sekarang mendapat {baru}",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hasil.perubahan.terhalang",
+   "halaman": "hasil",
+   "id": "{nama}: {lama} → tidak mendapat bagian ({alasan})",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hasil.perubahan.dihapus",
+   "halaman": "hasil",
+   "id": "{nama}: dikeluarkan dari susunan (sebelumnya {lama})",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hasil.perubahan.selisih",
+   "halaman": "hasil",
+   "id": "selisih {uang}",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hasil.perubahan.tutup",
+   "halaman": "hasil",
+   "id": "Tutup",
+   "ar": null,
+   "versiTerbit": 873
   }
  ]
 }
