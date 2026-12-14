@@ -32643,6 +32643,55 @@
    "id": "Daftar pembagian menunjukkan hak penuh tiap orang, bukan sisa yang masih diterima.",
    "ar": null,
    "versiTerbit": 873
+  },
+  {
+   "kunci": "narasi.umum.istilah_arti.klausa",
+   "halaman": "narasi",
+   "id": " (artinya {arti})",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "narasi.umum.istilah_arti.kalalah",
+   "halaman": "narasi",
+   "id": "almarhum tidak meninggalkan anak maupun ayah",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "narasi.umum.istilah_arti.hajb_nuqshan",
+   "halaman": "narasi",
+   "id": "bagiannya tetap ada tetapi mengecil karena ada ahli waris lain",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "narasi.umum.istilah_arti.muashshib",
+   "halaman": "narasi",
+   "id": "saudara laki-laki yang membuat saudarinya ikut mengambil sisa harta bersamanya",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "narasi.umum.istilah_arti.ruus",
+   "halaman": "narasi",
+   "id": "jumlah orang dalam satu kelompok; bila laki-laki dan perempuan berbagi sisa, laki-laki dihitung dua",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "narasi.umum.istilah_arti.tabayun",
+   "halaman": "narasi",
+   "id": "dua angka yang tidak punya faktor bersama selain 1, misalnya 3 dan 4; keduanya dikalikan",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "narasi.umum.istilah_arti.tadakhul",
+   "halaman": "narasi",
+   "id": "angka yang besar sudah habis dibagi angka yang kecil, misalnya 3 dan 6; cukup pakai yang besar",
+   "ar": null,
+   "versiTerbit": 873
   }
  ]
 }

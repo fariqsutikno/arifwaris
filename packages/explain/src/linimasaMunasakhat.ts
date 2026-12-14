@@ -3,6 +3,7 @@
 // Kalimat dari bab munasakhat (munasakhat.ts, templat diksi `narasi.munasakhat.*`); visual penyambungan dan hasil akhir = kotak
 // wakil berpenyebut jami'ah, isinya `rincian.sesudah` dari jejak MUNASAKHAT atau saham akhir engine. Tidak ada hitungan fikih di sini.
 
+import { jelaskanIstilahPertama } from './istilahPertama.js';
 import type { GrafKeluarga, IdOrang } from '@waris/engine';
 import type { Bab } from './cerita.js';
 import { buatKonteks } from './context.js';
@@ -39,7 +40,7 @@ export function susunLinimasaMunasakhat(hasil: HasilMunasakhatOk, graf: GrafKelu
   const idDalamRantai = new Set<string>([...Object.keys(hasil.saham), ...daftarGabungan.flatMap(satu => Object.keys(satu.rincian)), ...hasil.daftarLangkah.map(satu => satu.mayit)]);
   const nama = Object.fromEntries([...idDalamRantai].map(id => [id, id.startsWith(AWALAN_SISA)
     ? sebutPenerima(penyusun, id, sebut).map(potongan => potongan.teks).join('') : sebut(id).teks]));
-  return { tahap, tabel: hasil.daftarLangkah.map((langkah, urutan) => kolomTabel(langkah.hasil).filter(kolom => urutan === 0 || kolom.kolom !== 'nominal')), nama };
+  return { tahap: jelaskanIstilahPertama(tahap, penyusun), tabel: hasil.daftarLangkah.map((langkah, urutan) => kolomTabel(langkah.hasil).filter(kolom => urutan === 0 || kolom.kolom !== 'nominal')), nama };
 }
 
 // ─── Tahap ────────────────────────────────────────────────────────────────────

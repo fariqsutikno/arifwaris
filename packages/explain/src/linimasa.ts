@@ -10,6 +10,7 @@ import { babAhliWaris, babBagian, babHarta, babHasil, babPembulatan, babPenyebut
 import { buatKonteks, type HasilOk, type Konteks } from './context.js';
 import { adaDzawilArham } from './dzawilArham.js';
 import { babSisaHakDariKonteks } from './sisaHak.js';
+import { jelaskanIstilahPertama } from './istilahPertama.js';
 import { susunLinimasaDzawilArham } from './linimasaDzawilArham.js';
 import { LAMA, babAhliWarisSkrip, babBagianSkrip, babHartaSkrip, babHasilSkrip, babPembulatanSkrip, babPenyebutSkrip, babPenyesuaianSkrip, langkahPeta, type HasilSkrip } from './skrip.js';
 import { papanDari, type BarisPenjelasan, type Hitungan, type JenisLangkah, type Kamus } from './segments.js';
@@ -63,7 +64,7 @@ export function susunLinimasa(hasil: HasilOk, graf: GrafKeluarga, opsi: { kamus:
     // Visual tahap pertama sudah tampil sejak langkah pembuka.
     pertama.langkah.unshift({ bagian: 'hitung', jenis: 'peta', narasi: peta, papan: papanDari(peta), refs: [], ...(langkahPertama.visual ? { visual: langkahPertama.visual } : {}) });
   }
-  return { tahap, tabel: [kolomTabel(hasil)] };
+  return { tahap: jelaskanIstilahPertama(tahap, konteks.penyusun), tabel: [kolomTabel(hasil)] };
 }
 
 const pilihBab = (skrip: HasilSkrip, lama: () => Bab | undefined): Bab | undefined => (skrip === LAMA ? lama() : skrip);

@@ -95,3 +95,18 @@ describe('kotakWakil', () => {
     expect(kotakWakil(288n)).toEqual({ jumlah: 24n, potong: 12n });
   });
 });
+
+describe('arti istilah di papan (HSL-047)', () => {
+  it('klausa "artinya" muncul sekali per istilah dan hanya di papan khusus', () => {
+    const papan = BAB16_FIXTURES.flatMap(kasus => {
+      const hasil = hitung(kasus.input);
+      if (hasil.status !== 'OK') return [];
+      const semua = susunLinimasa(hasil, kasus.input.graf, { kamus: kamusSnapshot }).tahap.flatMap(tahap => tahap.langkah.map(langkah => langkah.papan.daftarPotongan.map(potongan => potongan.teks).join('')));
+      const dengan = semua.filter(teks => teks.includes('(artinya'));
+      expect(dengan.length).toBeLessThanOrEqual(6);
+      return dengan;
+    });
+    expect(papan.length).toBeGreaterThan(0);
+  });
+});
+
