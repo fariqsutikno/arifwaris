@@ -36,7 +36,7 @@ export function BagianKeluarga({ kasus, bagian, ubah, tandaiKurang, disorot, ya 
   ));
   const kelompokPeran = (kunci: KunciAhliWaris, label?: string, sebutan?: string) => (
     <div className="kelompok-peran" key={kunci}>
-      <PenghitungOrang kasus={kasus} bagian={bagian} kunci={kunci} ubah={ubah} {...(label ? { label } : {})} />
+      <PenghitungOrang kasus={kasus} bagian={bagian} kunci={kunci} ubah={ubah} {...(label ? { label } : {})} {...(sebutan ? { namaTombol: sebutan } : {})} />
       {barisDi(kunci, sebutan)}
     </div>
   );

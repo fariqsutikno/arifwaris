@@ -32916,6 +32916,13 @@
    "id": "{saham}/{penyebut} × {bersih} ≈ {hasil_kali}, dibulatkan ke bawah ke kelipatan {satuan} menjadi {nominal}",
    "ar": null,
    "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.kanvas.kurang_isi_jumlah",
+   "halaman": "hitung",
+   "id": "Isi jumlahnya dengan tombol +, atau pilih Tidak.",
+   "ar": null,
+   "versiTerbit": 873
   }
  ]
 }

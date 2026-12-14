@@ -12,14 +12,14 @@ import { orangDiBaris, type Bagian } from '../../kelompok';
 import { t } from '../../terjemah';
 import { PilihInduk } from './PilihInduk';
 
-interface Props { kasus: Kasus; bagian: Bagian; kunci: KunciAhliWaris; label?: string; ubah: (f: (k: Kasus) => Kasus) => void }
+interface Props { kasus: Kasus; bagian: Bagian; kunci: KunciAhliWaris; label?: string; namaTombol?: string; ubah: (f: (k: Kasus) => Kasus) => void }
 
-export function PenghitungOrang({ kasus, bagian, kunci, label, ubah }: Props) {
+export function PenghitungOrang({ kasus, bagian, kunci, label, namaTombol, ubah }: Props) {
   const [pesan, setPesan] = useState<string | null>(null);
   const [idIndukPilihan, setIdIndukPilihan] = useState<string | undefined>(undefined);
   const jenis = jenisDari(kunci);
   // Label tampil boleh berupa pertanyaan (Berapa istri?); tombolnya tetap menyebut perannya.
-  const peran = sebutAlmarhum(LABEL_SEHARI[kunci] ?? jenis?.label ?? kunci, kasus.graf.orang[bagian.milik]?.jenisKelamin ?? 'L');
+  const peran = namaTombol ?? sebutAlmarhum(LABEL_SEHARI[kunci] ?? jenis?.label ?? kunci, kasus.graf.orang[bagian.milik]?.jenisKelamin ?? 'L'); // [LAB-005] sebutan terlihat = nama aksesibel
   const nama = label ?? peran;
   const jumlah = orangDiBaris(kasus, bagian, kunci).length;
   const calonInduk = jenis?.kunciInduk ? daftarInduk(kasus.graf, bagian.milik, jenis.kunciInduk) : [];

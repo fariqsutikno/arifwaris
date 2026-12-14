@@ -53,6 +53,14 @@ describe('KanvasKeluarga (spec kanvas 5.1, 5.5)', () => {
     expect(screen.getByText('Pilihan Ya atau Tidak belum dipilih.')).toBeTruthy();
   });
 
+  it('Ya tanpa jumlah: pesan menyuruh mengisi jumlah, bukan memilih Ya/Tidak lagi (LAB-004)', () => {
+    render(<Uji awal={kasusBaru('L')} />);
+    fireEvent.click(screen.getByRole('radio', { name: 'Ya' }));
+    fireEvent.click(screen.getByRole('button', { name: /Lanjut: Anak/ }));
+    expect(screen.getByText('Isi jumlahnya dengan tombol +, atau pilih Tidak.')).toBeTruthy();
+    expect(screen.queryByText('Pilihan Ya atau Tidak belum dipilih.')).toBeNull();
+  });
+
   it('pulih ke bagian pertama yang belum lengkap (Review Focus 5)', () => {
     const { kasus, rina } = keluargaKarto();
     const awal = { ...dijawab(kasus, { PEWARIS: ['pasangan', 'anak'] }), belumDiisi: [rina] };
