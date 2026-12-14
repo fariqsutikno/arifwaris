@@ -244,8 +244,9 @@ Format baris selesai: `- [x] Txxx ... — commit abc1234 · cek: #/rute langkah 
   Selesai LAB-007: 9e14125d · LAB-006 sudah beres sebelumnya (Ayah hidup: hanya bagian Pasangan, Anak, Orang tua, Hal lain, Kamu; saudara dan kakek-nenek tidak ditanya; urutan kakek-nenek, saudara, kerabat jauh sudah dari dekat ke jauh), kartu janin 'dari suami lain' tidak diselidiki terpisah · cek: #/hitung → kasus baru → Anak: Tidak → Orang tua: Ayah Sudah meninggal, Ibu Masih hidup → kartu kakek-nenek: Kakek Sudah meninggal tanpa memilih Sebelum/Sesudah → Lanjut menolak. Tanpa kunci diksi.
 - [x] T075 Kartu "Kamu" (langkah 3 akhir) / Awal Lab, 6 tombol kartu dan tombol "Buka" — LAB-008, LAB-011
   Selesai LAB-008, LAB-011: b4566a66 · LAB-008: label 'tidak wajib' dihapus (jawaban memang wajib, ada pilihan 'Saya bukan ahli waris, hanya membantu mengisi' sebagai jalan keluar); LAB-011: ubin dan tombol hero sudah bernama dari teksnya, yang ambigu hanya 'Buka'/'Lanjut' di kartu Kasusmu, kini 'Buka <judul>' · cek: #/hitung langkah Kamu: judul kartu 'Kamu' tanpa 'tidak wajib'; Kasusmu: nama tombol 'Buka <judul kasus>'. Tanpa kunci diksi baru.
-- [~] T076 Awal Lab, templat "Istri dan anak" dan "Ibu d / Awal Lab, Kasusmu — LAB-012, LAB-013
-- [ ] T077 Awal Lab, Impor file / URL rekaan #/hitung/xyz, /langkah/99, #/asdf — LAB-014, LAB-015
+- [x] T076 Awal Lab, templat "Istri dan anak" dan "Ibu d / Awal Lab, Kasusmu — LAB-012, LAB-013
+  Selesai LAB-012: 3cb84a05 · LAB-013 sudah beres sebelumnya (kasus yang hanya dibuka berlabel 'Sementara · N hari lagi', hanya yang disimpan berlabel 'Tersimpan'; tes kasusmu.test.ts) · cek: #/hitung → ubin 'Istri dan anak': ubin menyebut 'Istri, Anak laki-laki, Anak perempuan', klik → wizard terbuka di langkah Harta (bukan Hasil 'Pasti' berharta Rp 0); salinan kasus dibagikan yang lengkap tetap ke Hasil. Tanpa kunci diksi baru.
+- [~] T077 Awal Lab, Impor file / URL rekaan #/hitung/xyz, /langkah/99, #/asdf — LAB-014, LAB-015
 - [ ] T078 Seluruh wizard dan "Ubah data" / Pintu Lab ("Belajar atau latihan soal" / "Kas — LAB-016, LAB-017
 - [ ] T079 Langkah 1, nama almarhum / Langkah Harta, mode "Rinci per jenis" — LAB-018, LAB-019
 - [ ] T080 Dialog "Hapus Suami?", dialog Kasusmu (Beri n / Wizard, kartu Anak setelah Istri hamil — LAB-020, LAB-021
