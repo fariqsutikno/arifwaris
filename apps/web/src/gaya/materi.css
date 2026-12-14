@@ -240,3 +240,5 @@ a.simpul:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
 .keterangan-kasus{margin:10px 0 0;padding-left:20px;font-size:14.5px}
 
 @media (prefers-reduced-motion:reduce){.grid-peraga .kotak,.isi-batang{transition:none}}
+.tabel-materi tbody th{background:none;font-weight:600;text-align:start}
+.tabel-materi tbody tr:last-child th{border-bottom:0}

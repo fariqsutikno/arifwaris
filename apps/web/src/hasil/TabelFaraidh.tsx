@@ -23,17 +23,15 @@ type KolomTabel = KolomHitungan | 'perOrang' | 'nominal';
 
 interface Props { hasil: HasilOk | null; ringkasan: RingkasanHasil; sembunyiNominal: boolean; sedangMenebak: boolean; saatPilih: (id: IdOrang) => void }
 
-/** Baris bisa diklik atau ditekan Enter untuk membuka penjelasan orang itu. */
-const bisaDipilih = (id: IdOrang, saatPilih: (id: IdOrang) => void) => ({
-  tabIndex: 0, onClick: () => saatPilih(id),
-  onKeyDown: (event: React.KeyboardEvent) => { if (event.key === 'Enter') saatPilih(id); },
-});
+/** Seluruh baris bisa diklik (mouse); jalur keyboard dan pembaca layar adalah tombol di sel nama (HSL-080), jadi baris tak perlu fokus. */
+const bisaDipilih = (id: IdOrang, saatPilih: (id: IdOrang) => void) => ({ onClick: () => saatPilih(id) });
 
 const uangAtau = (nilai: bigint, sembunyi: boolean) => (sembunyi ? t('hitung.rp') : formatRupiah(nilai));
 /** Nama + keterangan kelompok di bawahnya (acuan mockup: "Aminah / Istri almarhum"); tanpa kotak warna. */
-const Orang = ({ nama, kelompok }: { nama: string; kelompok?: Kelompok | undefined }) => (
-  <span className="orang-sel"><span>{nama}</span>{kelompok && <small>{teksKelompok(kelompok)}</small>}</span>
-);
+const Orang = ({ nama, kelompok, saatPilih }: { nama: string; kelompok?: Kelompok | undefined; saatPilih?: () => void }) => {
+  const isi = <span className="orang-sel"><span>{nama}</span>{kelompok && <small>{teksKelompok(kelompok)}</small>}</span>;
+  return saatPilih ? <button type="button" className="orang-tombol" onClick={event => { event.stopPropagation(); saatPilih(); }}>{isi}</button> : isi;
+};
 const RAHASIA = <span className="rahasia" aria-label={t('hitung.disembunyikan')}>?</span>;
 const kelas = (...daftar: Array<string | false | undefined>) => daftar.filter(Boolean).join(' ') || undefined;
 
@@ -97,10 +95,9 @@ function TabelBiasa({ tabel, ringkasan, sembunyi, saatPilih }: {
     setTersembunyi(lama => { const baru = new Set(lama); if (!baru.delete(kolom)) baru.add(kolom); return baru; });
     if (kolomDipilih === kolom) setKolomDipilih(null);
   };
-  const ketukKolom = (kolom: KolomHitungan) => ({
-    onClick: () => setKolomDipilih(kolomDipilih === kolom ? null : kolom), 'aria-pressed': kolomDipilih === kolom, tabIndex: 0, role: 'button' as const,
-    onKeyDown: (event: React.KeyboardEvent) => { if (event.key === 'Enter') setKolomDipilih(kolomDipilih === kolom ? null : kolom); },
-  });
+  // Kepala kolom tetap <th>; tombol tersembunyi-visual di dalamnya untuk keyboard/pembaca layar, kliknya menggelembung ke <th> (HSL-080).
+  const ketukKolom = (kolom: KolomHitungan) => ({ scope: 'col' as const, onClick: () => setKolomDipilih(kolomDipilih === kolom ? null : kolom) });
+  const tombolKolom = (kolom: KolomHitungan, judul: string) => <button type="button" className="hanya-pembaca" aria-label={judul} aria-pressed={kolomDipilih === kolom} />;
   const hitungan = (kolom: KolomHitungan) => {
     const bagian = urutkanBaris(tabel.baris, ringkasan.statusOrang).map(baris => {
       const daftar = Object.keys(baris.perOrang).map(id => nama.get(id)?.nama ?? id).join(' + ');
@@ -140,24 +137,24 @@ function TabelBiasa({ tabel, ringkasan, sembunyi, saatPilih }: {
         ))}
       </div>
     </details>
-    <table className="faraidh">
+    <table className="faraidh" aria-label={t('hitung.tabel_faraidh')}>
       <thead>
         <tr>
-          <th className={kelas('kiri', kepala('ahliWaris'))}>{t('hitung.ahli_waris')}</th>
-          {ada('bagian') && <th className={kelas('kolom-ketuk', kolomDipilih === 'bagian' && 'dipilih', kepala('bagian'))} {...ketukKolom('bagian')}>{t('hitung.bagian')}</th>}
-          {ada('ashl') && <th className={kelas('kolom-ketuk', kolomDipilih === 'ashl' && 'dipilih', kepala('ashl'))} {...ketukKolom('ashl')}><Istilah id="ashlul-masalah">{t('hitung.asal_masalah')}</Istilah><small>{angka('ashl', ashl)}</small></th>}
+          <th scope="col" className={kelas('kiri', kepala('ahliWaris'))}>{t('hitung.ahli_waris')}</th>
+          {ada('bagian') && <th className={kelas('kolom-ketuk', kolomDipilih === 'bagian' && 'dipilih', kepala('bagian'))} {...ketukKolom('bagian')}>{t('hitung.bagian')}{tombolKolom('bagian', t('hitung.bagian'))}</th>}
+          {ada('ashl') && <th className={kelas('kolom-ketuk', kolomDipilih === 'ashl' && 'dipilih', kepala('ashl'))} {...ketukKolom('ashl')}><Istilah id="ashlul-masalah">{t('hitung.asal_masalah')}</Istilah><small>{angka('ashl', ashl)}</small>{tombolKolom('ashl', t('hitung.asal_masalah'))}</th>}
           {penyesuaian && ada('penyesuaian') && (
             <th className={kelas('kolom-ketuk', kolomDipilih === 'penyesuaian' && 'dipilih', kepala('penyesuaian'))} {...ketukKolom('penyesuaian')}><Istilah id={penyesuaian.kunci}>{penyesuaian.judul}</Istilah>
               <small>{langkah?.kolom === 'penyesuaian' && ashl !== undefined
                 ? <span className="ubah-angka"><s>{angkaTampil(String(ashl))}</s> {panah()} <AngkaMasuk teks={angkaTampil(String(penyesuaian.nilai))} pemicu={langkah.ketukan} /></span>
-                : angka('penyesuaian', penyesuaian.nilai)}</small></th>
+                : angka('penyesuaian', penyesuaian.nilai)}</small>{tombolKolom('penyesuaian', penyesuaian.judul)}</th>
           )}
           {tashih !== undefined && ada('tashih') && (
             <th className={kelas('kolom-ketuk', kolomDipilih === 'tashih' && 'dipilih', kepala('tashih'))} {...ketukKolom('tashih')}><Istilah id="tashih">{t('hitung.tashih')}</Istilah><small>{angka('tashih', tashih)}</small>
-              {langkah?.kolom === 'tashih' && dasarTashih !== undefined && dasarTashih > 0n && tashih % dasarTashih === 0n && <span className="pengali-tashih">{angkaTampil(String(dasarTashih))} × {angkaTampil(String(tashih / dasarTashih))}</span>}</th>
+              {langkah?.kolom === 'tashih' && dasarTashih !== undefined && dasarTashih > 0n && tashih % dasarTashih === 0n && <span className="pengali-tashih">{angkaTampil(String(dasarTashih))} × {angkaTampil(String(tashih / dasarTashih))}</span>}{tombolKolom('tashih', t('hitung.tashih'))}</th>
           )}
-          {ada('perOrang') && <th>{t('hitung.per_orang')}<small><Istilah arti={t('hitung.bagian_tiap_orang_dihitung_dalam_satuan')}>{t('hitung.saham')}</Istilah></small></th>}
-          {ada('nominal') && <th className={kepala('nominal')}>{t('hitung.nominal')}<small>{sembunyi ? uangAtau(ringkasan.tirkah.bersih, true) : <AngkaMasuk teks={formatRupiah(ringkasan.tirkah.bersih)} pemicu={pemicu('nominal', [])} />}</small></th>}
+          {ada('perOrang') && <th scope="col">{t('hitung.per_orang')}<small><Istilah arti={t('hitung.bagian_tiap_orang_dihitung_dalam_satuan')}>{t('hitung.saham')}</Istilah></small></th>}
+          {ada('nominal') && <th scope="col" className={kepala('nominal')}>{t('hitung.nominal')}<small>{sembunyi ? uangAtau(ringkasan.tirkah.bersih, true) : <AngkaMasuk teks={formatRupiah(ringkasan.tirkah.bersih)} pemicu={pemicu('nominal', [])} />}</small></th>}
         </tr>
       </thead>
       <tbody>
@@ -168,7 +165,7 @@ function TabelBiasa({ tabel, ringkasan, sembunyi, saatPilih }: {
             const { className, ...pemicuHover } = atribut(id);
             return (
               <tr key={id} {...pemicuHover} className={className || undefined} {...bisaDipilih(id, saatPilih)}>
-                <td className={kelas('kiri', sel('ahliWaris', [id]))}><Orang nama={orang?.nama ?? id} kelompok={orang?.kelompok} /></td>
+                <td role="rowheader" className={kelas('kiri', sel('ahliWaris', [id]))}><Orang nama={orang?.nama ?? id} kelompok={orang?.kelompok} saatPilih={() => saatPilih(id)} /></td>
                 {indeks === 0 && <>
                   {ada('bagian') && <td rowSpan={anggota.length} className={kelas(sel('bagian', anggota), pilih('bagian'))} data-anggota={anggota.join(' ')}>
                     {tertutup('bagian', anggota) ? RAHASIA : adalahDzawilArham(ringkasan.statusOrang[id]) ? (
@@ -190,7 +187,7 @@ function TabelBiasa({ tabel, ringkasan, sembunyi, saatPilih }: {
         })}
         {sisaKeluar && (
           <tr className="baris-sisa">
-            <td className="kiri"><Orang nama={sisaKeluar.judul} /></td>
+            <td role="rowheader" className="kiri"><Orang nama={sisaKeluar.judul} /></td>
             {ada('bagian') && <td><span className="bagian-sel">{t('hitung.sisa_3')}<small>{t('hitung.bukan_untuk_ahli_waris')}</small></span></td>}
             {ada('ashl') && <td className="angka">{angka('ashl', sisaKeluar.saham * ashl! / ringkasan.penyebut)}</td>}
             {penyesuaian && ada('penyesuaian') && <td className="angka">-</td>}
@@ -204,7 +201,7 @@ function TabelBiasa({ tabel, ringkasan, sembunyi, saatPilih }: {
       </tbody>
       <tfoot>
         <tr>
-          <td className="kiri">{t('umum.jumlah')}</td>
+          <td role="rowheader" className="kiri">{t('umum.jumlah')}</td>
           {ada('bagian') && <td>-</td>}
           {ada('ashl') && <td className="angka">{angka('ashl', ashl)}</td>}
           {penyesuaian && ada('penyesuaian') && <td className="angka">{angka('penyesuaian', penyesuaian.nilai)}</td>}
@@ -232,11 +229,11 @@ function TabelSoal({ ringkasan, saatPilih }: { ringkasan: RingkasanHasil; saatPi
   const atribut = useAtributOrang();
   const daftarOrang = [...ringkasan.penerima, ...ringkasan.terhalang];
   return (
-    <table className="faraidh tabel-soal">
+    <table className="faraidh tabel-soal" aria-label={t('hitung.tabel_faraidh')}>
       <thead>
         <tr>
-          <th className="kiri">{t('hitung.ahli_waris')}</th><th>{t('hitung.bagian')}</th><th><Istilah id="ashlul-masalah">{t('hitung.asal_masalah')}</Istilah><small>{RAHASIA}</small></th>
-          <th>{t('hitung.per_orang')}<small>{t('hitung.saham')}</small></th><th>{t('hitung.nominal')}<small>{formatRupiah(ringkasan.tirkah.bersih)}</small></th>
+          <th scope="col" className="kiri">{t('hitung.ahli_waris')}</th><th scope="col">{t('hitung.bagian')}</th><th scope="col"><Istilah id="ashlul-masalah">{t('hitung.asal_masalah')}</Istilah><small>{RAHASIA}</small></th>
+          <th scope="col">{t('hitung.per_orang')}<small>{t('hitung.saham')}</small></th><th scope="col">{t('hitung.nominal')}<small>{formatRupiah(ringkasan.tirkah.bersih)}</small></th>
         </tr>
       </thead>
       <tbody>
@@ -244,7 +241,7 @@ function TabelSoal({ ringkasan, saatPilih }: { ringkasan: RingkasanHasil; saatPi
           const { className, ...pemicu } = atribut(orang.id);
           return (
             <tr key={orang.id} {...pemicu} className={className || undefined} {...bisaDipilih(orang.id, saatPilih)}>
-              <td className="kiri"><Orang nama={orang.nama} kelompok={orang.kelompok} /></td>
+              <td role="rowheader" className="kiri"><Orang nama={orang.nama} kelompok={orang.kelompok} saatPilih={() => saatPilih(orang.id)} /></td>
               <td className="rahasia">{RAHASIA}</td><td className="angka rahasia">{RAHASIA}</td><td className="angka rahasia">{RAHASIA}</td><td className="uang rahasia">{RAHASIA}</td>
             </tr>
           );
@@ -257,16 +254,16 @@ function TabelSoal({ ringkasan, saatPilih }: { ringkasan: RingkasanHasil; saatPi
 function TabelMunasakhat({ ringkasan, sembunyi, saatPilih }: { ringkasan: RingkasanHasil; sembunyi: boolean; saatPilih: (id: IdOrang) => void }) {
   const atribut = useAtributOrang();
   return (
-    <table className="faraidh">
+    <table className="faraidh" aria-label={t('hitung.tabel_faraidh')}>
       <thead>
-        <tr><th className="kiri">{t('hitung.ahli_waris')}</th><th><Istilah id="jamiah">{t('hitung.saham_jami_ah')}</Istilah><small>{angkaTampil(String(ringkasan.penyebut))}</small></th><th>{t('hitung.nominal')}<small>{uangAtau(ringkasan.tirkah.bersih, sembunyi)}</small></th></tr>
+        <tr><th scope="col" className="kiri">{t('hitung.ahli_waris')}</th><th scope="col"><Istilah id="jamiah">{t('hitung.saham_jami_ah')}</Istilah><small>{angkaTampil(String(ringkasan.penyebut))}</small></th><th scope="col">{t('hitung.nominal')}<small>{uangAtau(ringkasan.tirkah.bersih, sembunyi)}</small></th></tr>
       </thead>
       <tbody>
         {ringkasan.penerima.map(orang => {
           const { className, ...pemicu } = atribut(orang.id);
           return (
             <tr key={orang.id} {...pemicu} className={className || undefined} {...bisaDipilih(orang.id, saatPilih)}>
-              <td className="kiri"><Orang nama={orang.nama} kelompok={orang.kelompok} /></td>
+              <td role="rowheader" className="kiri"><Orang nama={orang.nama} kelompok={orang.kelompok} saatPilih={() => saatPilih(orang.id)} /></td>
               <td className="angka">{angkaTampil(String(orang.saham))}</td>
               <td className="uang">{uangAtau(orang.nominal, sembunyi)}</td>
             </tr>
@@ -283,7 +280,7 @@ function BarisTerhalang({ id, nama, kelompok, alasan, kolom, saatPilih }: { id: 
   const { className, ...pemicu } = atribut(id);
   return (
     <tr {...pemicu} className={['mahjub', className].filter(Boolean).join(' ')} {...bisaDipilih(id, saatPilih)}>
-      <td className="kiri"><Orang nama={nama} kelompok={kelompok as Kelompok} /></td>
+      <td role="rowheader" className="kiri"><Orang nama={nama} kelompok={kelompok as Kelompok} saatPilih={() => saatPilih(id)} /></td>
       <td colSpan={kolom} className="ket-mahjub">{alasan}</td>
     </tr>
   );

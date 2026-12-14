@@ -186,8 +186,8 @@ export function BlokMateri({ blok, contoh, kasusSekarang, saatCoba, nomor, soal 
       return (
         <div className="wadah-tabel-materi">
           <table className="tabel-materi">
-            <thead><tr>{blok.kepala.map((sel, urutan) => <th key={urutan}><Sebaris isi={sel} /></th>)}</tr></thead>
-            <tbody>{blok.baris.map((baris, urutan) => <tr key={urutan}>{baris.map((sel, kolom) => <td key={kolom}><Sebaris isi={sel} /></td>)}</tr>)}</tbody>
+            <thead><tr>{blok.kepala.map((sel, urutan) => <th key={urutan} scope="col"><Sebaris isi={sel} /></th>)}</tr></thead>
+            <tbody>{blok.baris.map((baris, urutan) => <tr key={urutan}>{baris.map((sel, kolom) => (kolom === 0 ? <th key={kolom} scope="row"><Sebaris isi={sel} /></th> : <td key={kolom}><Sebaris isi={sel} /></td>))}</tr>)}</tbody>
           </table>
         </div>
       );

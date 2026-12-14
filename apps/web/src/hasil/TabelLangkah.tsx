@@ -45,12 +45,12 @@ export function TabelLangkah({ kolom, hasil, ringkasan, sembunyiNominal, terbuka
   const kolomAktif = new Set([...kini].map(kode => kode.split(':')[0]));
 
   return (
-    <table className="tabel-langkah">
+    <table className="tabel-langkah" aria-label={t('langkah.tabel_faraidh')}>
       <thead>
         <tr>
-          <th>{t('hitung.ahli_waris')}</th>
+          <th scope="col">{t('hitung.ahli_waris')}</th>
           {tampil.map(satu => (
-            <th key={satu.kolom} className={kolomAktif.has(satu.kolom) ? 'aktif' : undefined}>
+            <th key={satu.kolom} scope="col" className={kolomAktif.has(satu.kolom) ? 'aktif' : undefined}>
               {judul(satu)}{satu.total !== undefined && <big>{angka(String(satu.total))}</big>}
             </th>
           ))}
@@ -59,7 +59,7 @@ export function TabelLangkah({ kolom, hasil, ringkasan, sembunyiNominal, terbuka
       <tbody>
         {urutkanBaris(hasil.tabel.baris, ringkasan.statusOrang).flatMap(baris => baris.anggota.map((id, urut) => (
           <tr key={id}>
-            <td><span className="sw" style={{ background: warnaOrang(ringkasan, id) }} />{nama(id)}</td>
+            <td role="rowheader"><span className="sw" style={{ background: warnaOrang(ringkasan, id) }} />{nama(id)}</td>
             {tampil.map(satu => {
               const satuPerOrang = satu.kolom === 'nominal';
               if (!satuPerOrang && urut > 0) return null;
@@ -76,7 +76,7 @@ export function TabelLangkah({ kolom, hasil, ringkasan, sembunyiNominal, terbuka
         )))}
         {ringkasan.terhalang.map(orang => (
           <tr key={orang.id} className="halang">
-            <td><span className="sw" />{orang.nama}</td>
+            <td role="rowheader"><span className="sw" />{orang.nama}</td>
             <td colSpan={tampil.length}>{orang.alasan}</td>
           </tr>
         ))}

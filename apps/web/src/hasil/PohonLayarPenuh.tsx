@@ -159,7 +159,7 @@ export function PohonLayarPenuh({ pohon, zoomAwal = 1, legenda, sembunyiNominal,
         onPointerDown={mulaiSeret} onPointerMove={gerakSeret} onPointerUp={selesaiSeret} onPointerCancel={selesaiSeret}>
         <div className="pohon-penuh-isi" ref={isi} style={{ transform: `translate(${pos.x}px, ${pos.y}px) scale(${pos.z})` }}>{pohon}</div>
         {legenda && <div className="pohon-penuh-legenda">{legenda}</div>}
-        <p className="pohon-penuh-petunjuk">{t(layarSentuh() ? 'hitung.petunjuk_pohon_layar_penuh_sentuh' : 'hitung.petunjuk_pohon_layar_penuh')}</p>
+        <p className="pohon-penuh-petunjuk">{layarSentuh() ? t('hitung.petunjuk_pohon_layar_penuh_sentuh') : t('hitung.petunjuk_pohon_layar_penuh')}</p>
       </div>
     </div>
   );
