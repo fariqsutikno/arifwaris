@@ -108,7 +108,7 @@ describe('kartu "Anak dari Anak laki-laki 2" di kanvas (B1, B3, B4)', () => {
   it('pertanyaan hamil umum menyebut calon yang belum punya kartu', () => {
     const { kasus, anak2, cucu } = skenarioPemilik();
     bukaKartuAnak({ ...kasus, belumDiisi: [cucu] }, anak2);
-    expect(screen.getByText('Waktu Anak laki-laki 2 meninggal, apakah Istri 1 atau Istri 2 sedang hamil?')).toBeTruthy();
+    expect(screen.getByText('Waktu Anak laki-laki 2 meninggal, apakah Istri 1 almarhum atau Istri 2 almarhum sedang hamil?')).toBeTruthy();
   });
 });
 

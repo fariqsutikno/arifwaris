@@ -250,3 +250,17 @@ it('janin tidak menjadi anggota atau baris kartu Anak (LAB-021)', async () => {
   expect(anggotaBagian(kasus, bagian)).toEqual([]);
   expect(orangDiBaris(kasus, bagian, 'ANAK_LK')).toEqual([]);
 });
+
+describe('pewaris sebagai anak ibunya yang wafat sesudah (LAB-058)', () => {
+  it('tidak melahirkan bagian "Anak" kedua milik pewaris', async () => {
+    const { kasusBaru } = await import('../kasus');
+    const { tambahAhliWaris } = await import('../checklist');
+    const { terapkanKeadaan } = await import('../keadaanOrang');
+    let kasus = kasusBaru('L');
+    kasus = { ...kasus, graf: tambahAhliWaris(tambahAhliWaris(kasus.graf, 'PEWARIS', 'AYAH'), 'PEWARIS', 'IBU') };
+    const ibu = Object.values(kasus.graf.orang).find(o => o.id !== 'PEWARIS' && o.jenisKelamin === 'P')!.id;
+    kasus = terapkanKeadaan(kasus, ibu, { jenis: 'wafatSesudah', hartaSudahDibagi: false });
+    const id = daftarBagian(kasus).map(bagian => bagian.id);
+    expect(new Set(id).size).toBe(id.length);
+  });
+});

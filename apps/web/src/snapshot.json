@@ -33000,6 +33000,13 @@
    "id": "Tambah saudara dulu",
    "ar": null,
    "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.kanvas.almarhum_sendiri",
+   "halaman": "hitung",
+   "id": "Almarhum sendiri (pemilik harta yang dibagi)",
+   "ar": null,
+   "versiTerbit": 873
   }
  ]
 }

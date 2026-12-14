@@ -49,6 +49,12 @@ export function BarisOrang({ kasus, id, kunci, milik, ubah, tandaiKurang, disoro
   const [akanHapus, setAkanHapus] = useState(false);
   const orang = kasus.graf.orang[id];
   if (!orang) return null;
+  // Pewaris ikut tercatat sebagai anak orang tuanya yang wafat sesudah; jangan tampil sebagai orang lain yang bisa diubah atau dihapus (LAB-061).
+  if (id === kasus.graf.idPewaris) {
+    return <div className="orang" id={`baris-${id}`} data-baris-orang={id} role="group" aria-label={t('hitung.kanvas.almarhum_sendiri')} tabIndex={-1}>
+      <div className="kol-orang"><span className="peran">{orang.nama ? `${orang.nama} · ` : ''}{t('hitung.kanvas.almarhum_sendiri')}</span></div>
+    </div>;
+  }
 
   const peran = labelPeran(kasus, id, kunci, milik, sebutan);
   const sebutanMu = sebutanDariSaya(kasus, id);

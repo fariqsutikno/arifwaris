@@ -26,7 +26,7 @@ export function DialogMadzhab({ awal, saatPakai, saatBatal }: Props) {
         <h2 id={`${id}-judul`}>{t('hitung.pilih_madzhab')}</h2>
         {DAFTAR_MADZHAB.map(ruleset => (
           <label key={ruleset} className="pilihan-madzhab">
-            <input type="radio" name={`${id}-madzhab`} checked={pilihan === ruleset} onChange={() => setPilihan(ruleset)} />
+            <input type="radio" aria-label={namaMadzhab(ruleset)} name={`${id}-madzhab`} checked={pilihan === ruleset} onChange={() => setPilihan(ruleset)} />
             <span><b>{namaMadzhab(ruleset)}</b>
               <small>{ruleset === 'syafii' ? t('hitung.madzhab_bawaan') : t('hitung.madzhab_sumber_per_titik')}</small></span>
           </label>

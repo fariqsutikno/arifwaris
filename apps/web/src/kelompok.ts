@@ -49,7 +49,8 @@ export const bagianDariOrang = (kasus: Kasus, id: IdOrang): Bagian | null =>
 function wafatSebelum(kasus: Kasus, ids: IdOrang[]): IdOrang[] {
   const diUrutan = new Set(kasus.urutanWafat);
   const bersamaPewaris = new Set(kasus.gharqa?.anggota ?? []);
-  return ids.filter(id => kasus.graf.orang[id]?.statusHidup === 'wafat' && !diUrutan.has(id) && !bersamaPewaris.has(id));
+  // Pewaris sendiri ikut terdaftar sebagai anak ibu/ayahnya yang wafat sesudah; ia punya bagian 'Anak' sendiri, jangan dibuatkan lagi (LAB-058).
+  return ids.filter(id => id !== kasus.graf.idPewaris && kasus.graf.orang[id]?.statusHidup === 'wafat' && !diUrutan.has(id) && !bersamaPewaris.has(id));
 }
 
 /** Anak `milik` yang wafat sebelum harta dibagi. */

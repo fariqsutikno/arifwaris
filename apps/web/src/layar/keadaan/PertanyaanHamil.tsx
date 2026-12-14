@@ -7,7 +7,7 @@ import { useEffect, useId, useRef, useState } from 'react';
 import type { IdOrang } from '@waris/engine';
 import { hapusAhliWaris } from '../../checklist';
 import type { Kasus } from '../../kasus';
-import { calonIbuJanin, janinLahir, namaSingkat, tambahJanin } from '../../keadaanOrang';
+import { babakAsal, calonIbuJanin, janinLahir, namaJelas, namaSingkat, tambahJanin } from '../../keadaanOrang';
 import { Tombol } from '../../ui/komponen';
 import { DialogKonfirmasi } from '../../ui/Dialog';
 import { DialogKeadaan } from './DialogKeadaan';
@@ -29,6 +29,12 @@ type LayarJanin =
 
 /** "Istri 1 atau Istri 2", "A, B, atau C". */
 const gabungAtau = (nama: string[]) => (nama.length <= 1 ? nama.join('') : `${nama.slice(0, -1).join(', ')} ${t('hitung.atau')} ${nama.at(-1)}`);
+
+/** Calon dari babak lain disebut dengan pemiliknya ('Istri almarhum'), supaya tidak terbaca istri {mayit} (LAB-062). */
+const namaCalon = (kasus: Kasus, idIbu: IdOrang, idMayit: IdOrang) => {
+  const asal = babakAsal(kasus, idIbu);
+  return asal && asal !== idMayit ? namaJelas(kasus, idIbu) : namaSingkat(kasus, idIbu);
+};
 
 export function PertanyaanHamil({ kasus, idMayit, ubah, kartu, kecuali }: Props) {
   const id = useId();
@@ -153,7 +159,7 @@ export function PertanyaanHamil({ kasus, idMayit, ubah, kartu, kecuali }: Props)
       )}
       <section className="penutup-babak" aria-labelledby={`${id}-hamil`}>
         <h3 id={`${id}-hamil`} className={kartu ? 'keadaan-label' : 'pertanyaan-bagian'}>
-          {kartu ? t('hitung.janin.tanya_kartu', { mayit, nama: namaSingkat(kasus, kartu) }) : kecuali ? t('hitung.janin.tanya_calon', { mayit, calon: gabungAtau(calon.map(c => namaSingkat(kasus, c.idIbu))) }) : t('hitung.janin.tanya', { mayit })}
+          {kartu ? t('hitung.janin.tanya_kartu', { mayit, nama: namaSingkat(kasus, kartu) }) : kecuali ? t('hitung.janin.tanya_calon', { mayit, calon: gabungAtau(calon.map(c => namaCalon(kasus, c.idIbu, idMayit))) }) : t('hitung.janin.tanya', { mayit })}
         </h3>
         <p className={kartu ? 'keterangan-kartu' : 'keterangan'}>{kartu ? t('hitung.janin.tanya_kartu_ket') : t('hitung.janin.tanya_ket')}</p>
         <div className="ya-tidak" role="radiogroup" aria-labelledby={`${id}-hamil`}>
