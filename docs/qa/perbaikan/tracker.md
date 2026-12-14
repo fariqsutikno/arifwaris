@@ -120,8 +120,11 @@ Format baris selesai: `- [x] Txxx ... — commit abc1234 · cek: #/rute langkah 
   Selesai HSL-020: 92162600 · cek: 390 → #/hitung → 'Istri dan anak' → Hasil: baris 'Istri' kini di y≈630 (sebelumnya 716, di balik bar bawah); bilah atas dua baris, ubin harta dua baris; di 360 tab Tabel ada petunjuk 'Geser ke samping untuk melihat kolom lainnya.'; 'Ahli waris' di kartu info tak lagi menulis '0 tidak mendapat'. 2 kunci diksi baru: hasil.geser_tabel, hasil.ringkas_ahli_waris_semua. HSL-019 (cetak): [p] menunggu merge branch claude/saran-web-jurnal (sudah menambah gaya/cetak.css dan tombol Cetak di lembar Bagikan); sisa setelah merge: nama berkas unduhan memuat judul/tanggal.
 - [x] T039 Pohon pratinjau Hasil / Hasil gharqa (TC-B37, B38) — HSL-021, HSL-022
   Selesai: d4d70177 · cek: 360/390 → Hasil → pohon pratinjau: skala tidak turun di bawah 0,75 (teks simpul ≥ ±11 px; pohon yang lebih lebar dari panel digeser). Gharqa (dua anak, keduanya 'bersamaan' wafat): kolom 'Harta Anak laki-laki 1/2' dan kalimat 'dari …' bernomor. Tanpa kunci diksi baru.
-- [~] T040 Hasil munasakhat M2, modal Istri dan teks Bag / Hasil haml (TC-B50) — HSL-023, HSL-024
-- [ ] T041 Hasil, modal penjelasan orang (mis. Anak pere / Hasil: daftar, hero, teks Bagikan — HSL-032, HSL-033
+- [!] T040 Hasil munasakhat M2, modal Istri dan teks Bag / Hasil haml (TC-B50) — HSL-023, HSL-024
+  Selesai HSL-024: 3264b557 · cek: Lab Hitung → ahli waris + anak dalam kandungan, 'hitung sekarang', harta bukan kelipatan (mis. Rp 1.200.007) → Hasil: baris 'Sisa pembulatan' tampil di bawah 'Ditahan' sehingga daftar menutup ke total. Tanpa kunci diksi baru.
+  Ditunda HSL-023 (munasakhat M2): perlu baris baru 'istri 9 (3×3) + ibu 7 (1×7) = 16' dan modal Istri/teks Bagikan yang menjelaskan kasus berlapis, yaitu kalimat penjelasan baru di Munasakhat.tsx/modal; lebih dari ±1 jam, belum dikerjakan.
+  Keputusan: HSL-023: boleh saya tulis rumus 'bagian dari mayit pertama × pengali + bagian dari mayit kedua × pengali' sebagai kalimat tampilan murni dari angka tabel munasakhat (tanpa aturan baru)? Usul: ya, satu baris di ubin 'Urutan pembagian' + satu kalimat di teks Bagikan ('Anak perempuan wafat sebelum harta dibagi').
+- [~] T041 Hasil, modal penjelasan orang (mis. Anak pere / Hasil: daftar, hero, teks Bagikan — HSL-032, HSL-033
 - [ ] T042 Teks Bagikan (tamu), alur awam / Hasil, panel "Sudah ada yang menerima sebagia — HSL-034, HSL-035
 - [ ] T043 Hasil **1024**, kartu "Siapa dapat berapa?",  / Langkah demi langkah (Teks/Sinema), #/hitung/ — HSL-036, HSL-042
 - [ ] T044 🧠 Lainnya > "Rekam video" / Rekam video, durasi dan ukuran — HSL-043, HSL-044
