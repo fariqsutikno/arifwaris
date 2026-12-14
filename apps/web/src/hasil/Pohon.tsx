@@ -77,7 +77,7 @@ export function Pohon({ graf, ringkasan, urutanWafat, bentuk, sedangMenebak, sem
     const dasar = { ...isiNodeDasar(id), warna: warnaOrang(ringkasan, id) };
     return aksi ? { ...dasar, aksi } : dasar;
   };
-  return <PohonDasar graf={graf} isiNode={isiNode} saatPilih={saatPilih} redup={!!langkah} aliran={!!aliran && !langkah} />;
+  return <PohonDasar graf={graf} isiNode={isiNode} saatPilih={saatPilih} redup={!!langkah && langkah.peran.size > 0} aliran={!!aliran && !langkah} />;
 }
 
 /** Bagian sebelum dijadikan saham: "1/8", "1/6 + sisa", atau "sisa". */

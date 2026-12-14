@@ -11,7 +11,7 @@ import { t } from '../../terjemah';
 interface Props { judulAwal: string; saatSimpan: (nama: string) => void; saatBatal: () => void }
 
 export function DialogNama({ judulAwal, saatSimpan, saatBatal }: Props) {
-  useKembalikanFokus();
+  useKembalikanFokus(saatBatal);
   const id = useId();
   const [nama, setNama] = useState(judulAwal);
   const isian = useRef<HTMLInputElement>(null);

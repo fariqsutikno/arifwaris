@@ -32552,6 +32552,20 @@
    "id": "Sisa pembulatan: {rupiah}",
    "ar": null,
    "versiTerbit": 873
+  },
+  {
+   "kunci": "langkah.rekam_taksiran",
+   "halaman": "langkah",
+   "id": "tanpa suara · ±{menit} menit · ±{mb} MB, berhenti sendiri",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "langkah.rekam_berhenti",
+   "halaman": "langkah",
+   "id": "Berhenti merekam",
+   "ar": null,
+   "versiTerbit": 873
   }
  ]
 }

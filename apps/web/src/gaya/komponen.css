@@ -1376,6 +1376,8 @@ body.layar-hasil{background:var(--halaman)}
 .jumlah-bagian{text-align:end}
 .jumlah-bagian .angka{font:600 17px/1.2 var(--font-sans)}
 .jumlah-bagian small{display:block;margin-top:2px;font-size:12.5px;color:var(--ink-muted);white-space:normal}
+/* Alasan panjang (baris tak mendapat bagian) wrap di kolom sempit, tak mendorong nama jadi tiga baris (HSL-036). */
+.baris-bagian .jumlah-bagian{min-width:0;max-width:clamp(120px,32vw,240px)}
 .penjumlahan{margin:12px 0 0;padding:12px 14px;border-radius:16px;background:rgba(20,24,26,.035);font-variant-numeric:tabular-nums}
 .penjumlahan div{display:flex;justify-content:space-between;gap:12px;padding:3px 0;font-size:14px}
 .penjumlahan dt{color:var(--ink-muted)}
@@ -1621,12 +1623,13 @@ table.faraidh.ringkas{min-width:0}
 .angka-terbang{position:fixed;left:0;top:0;z-index:1100;pointer-events:none;background:var(--aksen);color:#fff;font:600 14px var(--font-sans);padding:4px 10px;border-radius:999px;box-shadow:0 4px 12px rgba(20,30,25,.25);white-space:nowrap}
 .bawah-ldl{padding:8px 18px 12px;border-top:1px solid var(--divider);background:var(--surface-raised)}
 .kemajuan-ldl{display:flex;gap:6px}
-.kemajuan-ldl .ruas{display:flex;gap:2px;background:none;border:0;padding:6px 0;cursor:pointer}
+.kemajuan-ldl .ruas{display:flex;align-items:center;gap:2px;min-height:28px;background:none;border:0;padding:0;cursor:pointer}
 .kemajuan-ldl .ruas i{flex:1;height:4px;border-radius:2px;background:var(--outline)}
 .kemajuan-ldl .ruas i.lewat{background:var(--aksen)}.kemajuan-ldl .ruas i.kini{background:#ffb08a}
 .kontrol-ldl{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:4px}
 .tautan-ldl{background:none;border:0;padding:0;font:600 14px var(--font-sans);text-decoration:underline;text-underline-offset:3px;cursor:pointer;color:inherit}
 .tautan-ldl:disabled{opacity:.3;cursor:default}
+.kontrol-ldl .tautan-ldl{min-height:44px;padding:0 10px}
 .lainnya-ldl{position:absolute;inset-inline:0;bottom:0;z-index:2;background:var(--surface-raised);border-radius:22px 22px 0 0;box-shadow:0 -12px 40px rgba(0,0,0,.25);padding:14px 18px 20px;max-height:80%;overflow:auto}
 .atas-lainnya{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;color:var(--ink)}
 .atas-lainnya b{font:700 18px var(--font-display)}
@@ -1656,7 +1659,9 @@ table.faraidh.ringkas{min-width:0}
 .sinema .kemajuan-ldl .ruas i{background:#2b3c37}.sinema .kemajuan-ldl .ruas i.lewat{background:var(--aksen)}.sinema .kemajuan-ldl .ruas i.kini{background:#ffb08a}
 .sinema .aw-btn-primary{background:#fff;color:#0e0f10}
 .bawah-ldl{transition:opacity .4s,transform .4s}
-.langkah-demi-langkah.sinema.diam .bawah-ldl{opacity:0;transform:translateY(14px);pointer-events:none}
+/* Redup, bukan hilang: tombol tetap bisa diketuk dan fokus keyboard tak pernah tersembunyi (HSL-046). */
+.langkah-demi-langkah.sinema.diam .bawah-ldl{opacity:.3}
+.langkah-demi-langkah.sinema.diam .bawah-ldl:focus-within,.langkah-demi-langkah.sinema.diam .bawah-ldl:hover{opacity:1}
 .sinema-isi{display:flex;flex-direction:column;gap:12px;height:100%;padding:0 18px 8px}
 .panggung{flex:1;background:var(--surface);color:var(--ink);border-radius:20px;padding:24px;display:flex;flex-direction:column;justify-content:center;gap:22px;min-height:300px;overflow:auto}
 .visual-sinema{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;min-height:150px}
@@ -1677,6 +1682,19 @@ table.faraidh.ringkas{min-width:0}
   .panggung{padding:18px 14px;gap:16px;min-height:260px}
   .papan-sinema{font-size:19px}.takarir{font-size:14.5px}
   .pilih-tampilan button{padding:6px 10px}
+}
+
+/* Ruas tahap terlalu sempit untuk jari di ponsel (15 tahap di 390 px): jadi penanda saja, lompat tahap lewat Lainnya (HSL-049). */
+@media (max-width:560px){.kemajuan-ldl .ruas{pointer-events:none}}
+/* Layar pendek (ponsel lanskap, zoom 200%): rapatkan kepala dan bar, panggung boleh digulir, bukan terpotong di balik bar (HSL-051). */
+@media (max-height:480px){
+  .kepala-ldl{padding:4px 12px}.judul-ldl p{display:none}
+  .kemajuan-ldl{display:none}.bawah-ldl{padding:2px 12px 4px}.kontrol-ldl{margin-top:0}
+  .tombol-putar{width:40px;height:40px}
+  .sinema-isi{height:auto;padding:0 10px 4px}
+  .panggung{flex:none;min-height:0;padding:10px 14px;gap:8px}
+  .visual-sinema{min-height:0}
+  .papan-sinema{font-size:17px}.takarir{font-size:13px}
 }
 
 /* Meja taqdir */

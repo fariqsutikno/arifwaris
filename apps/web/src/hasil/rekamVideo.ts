@@ -3,7 +3,8 @@
 // Seluruh perekaman terjadi di perangkat; tidak ada yang diunggah.
 
 const TIPE_VIDEO = 'video/webm';
-const BITRATE_BPS = 4_000_000;
+// Panggung sinema hampir statis (teks dan bidang datar), jadi 1,5 Mbps cukup tajam; 4 Mbps menghasilkan ±120-190 MB per kasus (HSL-044).
+const BITRATE_BPS = 1_500_000;
 
 interface CropTargetStatik { fromElement: (elemen: Element) => Promise<unknown> }
 type TrackCrop = MediaStreamTrack & { cropTo?: (target: unknown) => Promise<void> };
@@ -12,6 +13,9 @@ const cropTarget = (): CropTargetStatik | undefined => (window as unknown as { C
 
 export const bisaMerekam = (): boolean =>
   typeof window !== 'undefined' && !!cropTarget() && !!navigator.mediaDevices?.getDisplayMedia && typeof MediaRecorder !== 'undefined';
+
+/** Taksiran ukuran berkas (MB) untuk rekaman selama `durasiMs`. */
+export const taksiranMb = (durasiMs: number): number => Math.max(1, Math.round((durasiMs / 1000) * BITRATE_BPS / 8 / 1_000_000));
 
 export interface Rekaman { berhenti: () => Promise<Blob> }
 

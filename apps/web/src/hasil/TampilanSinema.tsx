@@ -35,13 +35,19 @@ export function TampilanSinema({ linimasa, urutan, indeks, babak, ringkasanAkhir
   const harta = visualTerakhir(linimasa, urutan, indeks, 'harta', true);
   const kotak = visualTerakhir(linimasa, urutan, indeks, 'kotak', true);
   const meja = visualTerakhir(linimasa, urutan, indeks, 'meja', true);
-  const pohonAktif = !harta && !kotak && !meja && !langkah.sel && visualTerakhir(linimasa, urutan, indeks, 'pohon', true);
-  const adaTabel = !!langkah.sel && tahap.babak !== undefined;
+  // Adegan penutup memuat tabel babak terakhir apa adanya (nama, bagian, Rp): jawaban "siapa dapat berapa" tak boleh hanya kalimat pecahan.
+  const adeganPenutup = indeks === urutan.length - 1 && babak.length > 0;
+  const adaTabel = (!!langkah.sel && tahap.babak !== undefined) || adeganPenutup;
+  const pohonAktif = !harta && !kotak && !meja && !adaTabel && !langkah.sel && visualTerakhir(linimasa, urutan, indeks, 'pohon', true);
   const papan = keTeksBiasa(langkah.papan), takarir = keTeksBiasa(langkah.narasi);
 
   useLayoutEffect(() => {
     const akar = panggung.current;
     if (!akar) return;
+    // Di layar sempit tabel menggulir ke samping; bawa kolom yang sedang terisi ke tengah pandangan (HSL-048).
+    const kolomAktif = akar.querySelector<HTMLElement>('th.aktif');
+    const gulir = kolomAktif?.closest<HTMLElement>('.wadah-tabel');
+    if (kolomAktif && gulir) gulir.scrollLeft += kolomAktif.getBoundingClientRect().left - gulir.getBoundingClientRect().left - (gulir.clientWidth - kolomAktif.offsetWidth) / 2;
     const sel = [...akar.querySelectorAll<HTMLElement>('td.kini > span:not(.rahasia)')];
     const keteranganKotak = [...akar.querySelectorAll<HTMLElement>('.ket-kotak span[data-orang]')];
     const papanEl = akar.querySelector<HTMLElement>('.papan-sinema');

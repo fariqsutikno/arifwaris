@@ -16,7 +16,7 @@ import { TampilanTeks } from './TampilanTeks';
 import type { RingkasanHasil } from './ringkasan';
 import { sorotKetukan, type DataPeran } from './ketukan';
 import { useSorot, type SorotLangkah } from './sorot';
-import { bisaMerekam, mulaiRekam, unduhVideo, type Rekaman } from './rekamVideo';
+import { bisaMerekam, mulaiRekam, taksiranMb, unduhVideo, type Rekaman } from './rekamVideo';
 import { babakDi, selSampai, urutanLinimasa, visualTerakhir, type PeragaBabak } from './urutanLinimasa';
 import { bacaMentah, simpanMentah } from '../penyimpanan';
 import { angka, t } from '../terjemah';
@@ -40,7 +40,7 @@ const JEDA_ANTAR_LANGKAH_MS = 700;
 const DIAM_SEBELUM_MEMUDAR_MS = 3000;
 
 export function LangkahDemiLangkah({ linimasa: linimasaAsli, babak, ringkasanAkhir, dataPeran, sembunyiNominal, pohon, saatTutup }: Props) {
-  useKembalikanFokus();
+  useKembalikanFokus(saatTutup);
   const wadah = useRef<HTMLDivElement>(null);
   const linimasa = useMemo(() => (sembunyiNominal ? tutupRupiah(linimasaAsli) : linimasaAsli), [linimasaAsli, sembunyiNominal]);
   const urutan = useMemo(() => urutanLinimasa(linimasa), [linimasa]);
@@ -60,6 +60,8 @@ export function LangkahDemiLangkah({ linimasa: linimasaAsli, babak, ringkasanAkh
   const adaSuara = useAdaSuaraIndonesia();
   const { setLangkah } = useSorot();
   const sinema = tampilan === 'sinema';
+  const lamaRekamMs = useMemo(() => urutan.reduce((jumlah, satu) => jumlah
+    + lamaBacaMs(keTeksBiasa(linimasa.tahap[satu.tahap]!.langkah[satu.langkah]!.narasi), kecepatan) + JEDA_ANTAR_LANGKAH_MS / kecepatan, 0), [urutan, linimasa, kecepatan]);
   const posisi = urutan[indeks]!;
   const tahap = linimasa.tahap[posisi.tahap]!;
   const terakhir = indeks === urutan.length - 1;
@@ -73,9 +75,11 @@ export function LangkahDemiLangkah({ linimasa: linimasaAsli, babak, ringkasanAkh
   }, []);
 
   // Pohon menyorot orang menurut visual pohon terakhir; PeranPohon memakai nama yang sama dengan PeranSorot.
+  // Bagian dan rupiah di pohon baru tampil setelah kolomnya terisi di tabel (HSL-053): jawaban tak boleh mendahului pertanyaannya.
   useEffect(() => {
     const pohonTerakhir = visualTerakhir(linimasa, urutan, semua ? urutan.length - 1 : indeks, 'pohon');
-    setLangkah(pohonTerakhir ? { peran: new Map(Object.entries(pohonTerakhir.sorot)), kolom: undefined, panah: panahLangkah(linimasa, urutan[indeks]!, dataPeran, indeks), ketukan: indeks } : null);
+    const kolomTerbuka = semua ? undefined : kolomPohonTerbuka(linimasa, urutan, indeks);
+    setLangkah({ peran: new Map(Object.entries(pohonTerakhir?.sorot ?? {})), kolom: undefined, panah: pohonTerakhir ? panahLangkah(linimasa, urutan[indeks]!, dataPeran, indeks) : [], ketukan: indeks, ...(kolomTerbuka && { kolomTerbuka }) });
   }, [linimasa, urutan, indeks, semua, dataPeran, setLangkah]);
   useEffect(() => () => setLangkah(null), [setLangkah]);
 
@@ -89,10 +93,11 @@ export function LangkahDemiLangkah({ linimasa: linimasaAsli, babak, ringkasanAkh
     };
     let batalUcap: (() => void) | undefined;
     let tungguBaca = 0;
-    if (suaraNyala && adaSuara) batalUcap = ucapkan(teks, kecepatan, lanjutkan);
+    // Rekaman bisu (tangkapan tab tak membawa suara), jadi saat merekam tak ada narasi yang diucapkan; lama tiap langkah = lama baca.
+    if (suaraNyala && adaSuara && !merekam) batalUcap = ucapkan(teks, kecepatan, lanjutkan);
     else tungguBaca = window.setTimeout(lanjutkan, lamaBacaMs(teks, kecepatan));
     return () => { batalUcap?.(); window.clearTimeout(tungguBaca); window.clearTimeout(jedaBerikut); };
-  }, [sinema, bermain, indeks, kecepatan, suaraNyala, adaSuara, linimasa, posisi.tahap, posisi.langkah, terakhir]);
+  }, [sinema, bermain, indeks, kecepatan, suaraNyala, adaSuara, merekam, linimasa, posisi.tahap, posisi.langkah, terakhir]);
 
   // Bar bawah memudar setelah diam, hanya saat diputar; gerak atau ketukan memunculkannya lagi.
   useEffect(() => {
@@ -138,14 +143,23 @@ export function LangkahDemiLangkah({ linimasa: linimasaAsli, babak, ringkasanAkh
     setSemua(false);
     setLainnyaTerbuka(false);
   };
-  const saatKunci = (event: React.KeyboardEvent) => {
+  // Di `document` (bukan akar dialog) agar Esc dan panah tetap bekerja walau fokus jatuh di luar; Tab dijebak di dalam dialog (WCAG 2.4.3).
+  const saatKunci = (event: KeyboardEvent) => {
     if (event.key === 'Escape') { if (lapisan) setLapisan(null); else if (lainnyaTerbuka) setLainnyaTerbuka(false); else saatTutup(); }
     else if (event.key === 'ArrowRight' && !semua) maju();
     else if (event.key === 'ArrowLeft' && !semua) mundur();
+    else if (event.key === 'Tab') jebakTab(event, wadah.current);
   };
+  const saatKunciTerbaru = useRef(saatKunci);
+  saatKunciTerbaru.current = saatKunci;
+  useEffect(() => {
+    const dengar = (event: KeyboardEvent) => saatKunciTerbaru.current(event);
+    document.addEventListener('keydown', dengar);
+    return () => document.removeEventListener('keydown', dengar);
+  }, []);
 
   return createPortal(
-    <div className={['langkah-demi-langkah', sinema && 'sinema', diam && 'diam', merekam && 'merekam'].filter(Boolean).join(' ')} role="dialog" aria-modal="true" aria-label={t('hasil.langkah_demi_langkah')} ref={wadah} onKeyDown={saatKunci}>
+    <div className={['langkah-demi-langkah', sinema && 'sinema', diam && 'diam', merekam && 'merekam'].filter(Boolean).join(' ')} role="dialog" aria-modal="true" aria-label={t('hasil.langkah_demi_langkah')} ref={wadah}>
       <header className="kepala-ldl">
         <div className="judul-ldl">
           <p>{semua ? t('langkah.semua_tahap')
@@ -185,6 +199,7 @@ export function LangkahDemiLangkah({ linimasa: linimasaAsli, babak, ringkasanAkh
               <button type="button" className="tombol-putar" onClick={() => setBermain(!bermain)} aria-pressed={bermain}
                 aria-label={bermain ? t('langkah.jeda_otomatis') : t('langkah.putar_otomatis')}><Ikon nama={bermain ? 'jeda' : 'putar'} /></button>
             )}
+            {merekam && <button type="button" className="tautan-ldl" onClick={() => { setBermain(false); void akhiriRekaman(); }}>{t('langkah.rekam_berhenti')}</button>}
             <button type="button" className="aw-btn aw-btn-primary" onClick={maju}>{terakhir ? t('langkah.selesai') : t('umum.lanjut')}</button>
           </div>
         )}
@@ -206,7 +221,7 @@ export function LangkahDemiLangkah({ linimasa: linimasaAsli, babak, ringkasanAkh
               <button key={nomor} type="button" aria-current={!semua && nomor === posisi.tahap} onClick={() => keTahap(nomor)}>{angka(String(nomor + 1))}. {satu.judul}</button>
             ))}
           </div>
-          {bisaMerekam() && <button type="button" className="baris-lainnya" onClick={mulaiMerekam}>{t('langkah.rekam')}<small>{t('langkah.rekam_ket')}</small></button>}
+          {bisaMerekam() && <button type="button" className="baris-lainnya" onClick={mulaiMerekam}>{t('langkah.rekam')}<small>{t('langkah.rekam_taksiran', { menit: angka(String(Math.max(1, Math.round(lamaRekamMs / 60_000)))), mb: angka(String(taksiranMb(lamaRekamMs))) })}</small></button>}
           {galatRekam && <p className="catatan-lainnya" role="alert">{t('langkah.rekam_gagal')}</p>}
           {!sinema && <button type="button" className="baris-lainnya" onClick={() => { setSemua(true); setLainnyaTerbuka(false); }}>{t('langkah.tampilkan_semua')}</button>}
           {sinema && <>
@@ -229,4 +244,26 @@ function panahLangkah(linimasa: Linimasa, posisi: { tahap: number; langkah: numb
   if (tahap.id !== 'ahliWaris' && tahap.id !== 'bagian') return [];
   const bab = { judul: tahap.judul, kolom: tahap.id === 'ahliWaris' ? 'ahliWaris' as const : 'bagian' as const, daftarBaris: [tahap.langkah[posisi.langkah]!.narasi] };
   return sorotKetukan(bab, 0, dataPeran, indeks).panah;
+}
+
+const FOKUSABEL = 'button:not([disabled]), a[href], input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])';
+
+/** Tab dari elemen terakhir kembali ke pertama (dan sebaliknya); fokus yang sudah di luar dialog ditarik masuk. */
+function jebakTab(event: KeyboardEvent, akar: HTMLElement | null): void {
+  const daftar = [...(akar?.querySelectorAll<HTMLElement>(FOKUSABEL) ?? [])].filter(satu => satu.offsetParent !== null);
+  if (daftar.length === 0) return;
+  const pertama = daftar[0]!;
+  const terakhir = daftar[daftar.length - 1]!;
+  const aktif = document.activeElement;
+  if (!akar!.contains(aktif)) { event.preventDefault(); (event.shiftKey ? terakhir : pertama).focus(); }
+  else if (event.shiftKey && aktif === pertama) { event.preventDefault(); terakhir.focus(); }
+  else if (!event.shiftKey && aktif === terakhir) { event.preventDefault(); pertama.focus(); }
+}
+
+function kolomPohonTerbuka(linimasa: Linimasa, urutan: ReturnType<typeof urutanLinimasa>, indeks: number): NonNullable<SorotLangkah['kolomTerbuka']> {
+  const { terbuka } = selSampai(linimasa, urutan, indeks, babakDi(linimasa, urutan, indeks));
+  const kolom = new Set<string>(['ahliWaris']);
+  for (const kode of terbuka) kolom.add(kode.split(':')[0]!);
+  if (kolom.has('nominal')) kolom.add('perOrang');
+  return kolom as NonNullable<SorotLangkah['kolomTerbuka']>;
 }

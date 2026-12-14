@@ -16,7 +16,7 @@ export const namaMadzhab = (ruleset: Ruleset): string =>
 interface Props { awal: Ruleset; saatPakai: (ruleset: Ruleset) => void; saatBatal: () => void }
 
 export function DialogMadzhab({ awal, saatPakai, saatBatal }: Props) {
-  useKembalikanFokus();
+  useKembalikanFokus(saatBatal);
   const id = useId();
   const [pilihan, setPilihan] = useState<Ruleset>(awal);
   return (

@@ -9,6 +9,7 @@ const berhenti = vi.fn(async () => new Blob(['x'], { type: 'video/webm' }));
 const unduh = vi.fn();
 vi.mock('../hasil/rekamVideo', () => ({
   bisaMerekam: () => true,
+  taksiranMb: () => 3,
   mulaiRekam: vi.fn(async () => ({ berhenti })),
   unduhVideo: (...argumen: unknown[]) => unduh(...argumen),
 }));
@@ -25,6 +26,7 @@ describe('rekam video', () => {
     vi.useFakeTimers();
     await act(async () => { fireEvent.click(within(mode()).getByRole('button', { name: /Rekam video/ })); await vi.advanceTimersByTimeAsync(50); });
     expect(mode().classList.contains('merekam')).toBe(true);
+    expect(within(mode()).getByRole('button', { name: 'Berhenti merekam' })).toBeTruthy();
     // Tiap langkah menjadwalkan langkah berikutnya setelah render ulang, jadi waktu dimajukan per langkah.
     for (let langkah = 0; langkah < 80; langkah++) await act(async () => { await vi.advanceTimersByTimeAsync(4000); });
     vi.useRealTimers();

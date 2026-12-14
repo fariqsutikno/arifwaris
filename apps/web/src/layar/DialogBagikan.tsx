@@ -22,7 +22,7 @@ const BATAS_EMAIL = 50;
 const JEDA_CEK_NAMA_MS = 400;
 
 export function DialogBagikan({ idRiwayat, kasus, repo, saatTutup }: Props) {
-  useKembalikanFokus();
+  useKembalikanFokus(saatTutup);
   const id = useId();
   const [memuat, setMemuat] = useState(true);
   const [tersimpan, setTersimpan] = useState<PengaturanBagikan | null>(null);

@@ -13,7 +13,7 @@ import { t } from '../terjemah';
 interface Props { kasus: Kasus; saatSimpan: (kotor: bigint) => void; saatTutup: () => void; saatBukaKewajiban: () => void }
 
 export function ModalUbahHarta({ kasus, saatSimpan, saatTutup, saatBukaKewajiban }: Props) {
-  useKembalikanFokus();
+  useKembalikanFokus(saatTutup);
   const [kotor, setKotor] = useState(kasus.tirkah.kotor);
   const wadah = useRef<HTMLDivElement>(null);
   useEffect(() => { wadah.current?.querySelector<HTMLInputElement>('input')?.focus(); }, []);

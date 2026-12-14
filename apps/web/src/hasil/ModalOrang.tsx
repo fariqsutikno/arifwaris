@@ -34,7 +34,7 @@ interface Props {
 }
 
 export function ModalOrang({ id, graf, ringkasan, daftarBab, hasil, bentuk, sedangMenebak, sembunyiNominal, saatTutup, saatUbah }: Props) {
-  useKembalikanFokus();
+  useKembalikanFokus(saatTutup);
   const wadah = useRef<HTMLDivElement>(null);
   useEffect(() => { wadah.current?.querySelector<HTMLButtonElement>('[data-tutup]')?.focus(); }, []);
   // Esc menutup dari mana pun fokus berada (bukan hanya di dalam modal).
