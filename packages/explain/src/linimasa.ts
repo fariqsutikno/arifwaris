@@ -114,6 +114,8 @@ function susunTahap(konteks: Konteks, id: IdTahap, bab: Bab): Tahap {
     });
     langkah.splice(Math.max(langkah.length - 1, 0), 0, ...bertahap);
     langkah[0] = { ...langkah[0]!, visual: { ...visualTahap, isi: [] } };
+  } else if (id === 'ahliWaris' && visualTahap?.jenis === 'pohon') {
+    bertahapkanPohon(langkah, visualTahap.sorot, konteks.hasil);
   } else if (visualTahap && langkah[0]) langkah[0] = { ...langkah[0], visual: visualTahap };
   // Kolom yang dibahas tahap ini terisi penuh sebelum tahap selesai, walau narasinya tidak menyebut tiap orang.
   const terakhir = langkah.at(-1);
@@ -123,6 +125,24 @@ function susunTahap(konteks: Konteks, id: IdTahap, bab: Bab): Tahap {
     if (sisa.length) langkah[langkah.length - 1] = { ...terakhir, sel: [...(terakhir.sel ?? []), ...sisa] };
   }
   return { id, judul: bab.judul, langkah };
+}
+
+/**
+ * Tahap "siapa yang mewarisi": pohon mulai netral (semua kerabat), orang terkena mani' ditandai di barisnya, dan yang terhalang
+ * baru ditandai sesudah baris "menghalangi" (panah) lewat, yaitu di baris hitung pertama (HSL-053/H2-008). Hanya urutan sorot;
+ * keadaan akhir sama dengan `visualPohon` (jejak engine).
+ */
+function bertahapkanPohon(langkah: Langkah[], akhir: Record<IdOrang, PeranPohon>, hasil: HasilOk): void {
+  let sorot: Record<IdOrang, PeranPohon> = Object.fromEntries(Object.keys(akhir).map(id => [id, 'ahliWaris' as const]));
+  let tampil = '';
+  langkah.forEach((satu, indeks) => {
+    const subjek = satu.narasi.subjek ?? [];
+    if (satu.jenis === 'keluarga') for (const id of subjek) if (hasil.statusOrang[id]?.jenis === 'mamnu') sorot = { ...sorot, [id]: 'bukan' };
+    if (satu.jenis === 'hitung' || indeks === langkah.length - 1) sorot = akhir;
+    const kunci = JSON.stringify(sorot);
+    if (indeks === 0 || kunci !== tampil) langkah[indeks] = { ...satu, visual: { jenis: 'pohon', sorot } };
+    tampil = kunci;
+  });
 }
 
 function visualAwal(konteks: Konteks, id: IdTahap): Visual | undefined {

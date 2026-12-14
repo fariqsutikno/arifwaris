@@ -110,3 +110,20 @@ describe('arti istilah di papan (HSL-047)', () => {
   });
 });
 
+describe('pohon bertahap di tahap ahli waris (H2-008)', () => {
+  it('terhalang baru ditandai sesudah baris "menghalangi"; tahap berakhir dengan sorot akhir', () => {
+    let diperiksa = 0;
+    for (const kasus of BAB16_FIXTURES) {
+      const hasil = hitung(kasus.input);
+      if (hasil.status !== 'OK' || !Object.values(hasil.statusOrang).some(status => status.jenis === 'mahjub')) continue;
+      const tahap = susunLinimasa(hasil, kasus.input.graf, { kamus: kamusSnapshot }).tahap.find(satu => satu.id === 'ahliWaris');
+      const pohon = tahap?.langkah.flatMap(langkah => (langkah.visual?.jenis === 'pohon' ? [Object.values(langkah.visual.sorot)] : [])) ?? [];
+      if (!pohon.length) continue;
+      expect(pohon[0]).not.toContain('mahjub');
+      expect(pohon.at(-1)).toContain('mahjub');
+      diperiksa++;
+    }
+    expect(diperiksa).toBeGreaterThan(0);
+  });
+});
+

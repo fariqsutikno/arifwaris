@@ -8,7 +8,6 @@ import { semuaTersimpan, simpanKasus } from '../tersimpan';
 
 // Susunan cepat: harta 0 dan bagian lain belum ditanya, tapi dibuka langsung di Hasil (kasus tersulit untuk Urungkan).
 const kasusLengkap = () => kasusDariSusunan(SUSUNAN_CEPAT[0]!);
-const bukaLembar = () => fireEvent.click(within(document.querySelector('.bilah-hero')!).getByRole('button', { name: 'Bagikan' }));
 
 beforeEach(() => {
   localStorage.clear();
@@ -20,14 +19,12 @@ beforeEach(() => {
 
 it('tautan "Jangan simpan kasus ini" tidak ada lagi; "Hapus kasus ini" menggantikannya', () => {
   render(<Aplikasi />);
-  bukaLembar();
   expect(screen.queryByRole('button', { name: 'Jangan simpan kasus ini' })).toBeNull();
   expect(screen.getByRole('button', { name: 'Hapus kasus ini' })).toBeTruthy();
 });
 
 it('hapus → konfirmasi → semua simpanan hilang, kembali ke Awal Hitung dengan toast; Urungkan mengembalikan dan membuka lagi', () => {
   render(<Aplikasi />);
-  bukaLembar();
   fireEvent.click(screen.getByRole('button', { name: 'Hapus kasus ini' }));
   const dialog = screen.getByRole('alertdialog');
   expect(within(dialog).getByText('Hapus kasus ini?')).toBeTruthy();
@@ -47,7 +44,6 @@ it('hapus → konfirmasi → semua simpanan hilang, kembali ke Awal Hitung denga
 
 it('Batal di dialog tidak menghapus apa pun', () => {
   render(<Aplikasi />);
-  bukaLembar();
   fireEvent.click(screen.getByRole('button', { name: 'Hapus kasus ini' }));
   fireEvent.click(within(screen.getByRole('alertdialog')).getByRole('button', { name: 'Batal' }));
   expect(bacaRiwayat()).toHaveLength(1);
