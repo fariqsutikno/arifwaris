@@ -81,7 +81,6 @@ export function Materi({ slug }: { slug: string }) {
         </div>
         <p className="label-langkah">{t('belajar.modul_nomor_judul_pelajaran_indeks_dari', { nomor: pelajaran.modul, judul: modul?.judul ?? '', indeks: indeks + 1, total: daftarPelajaran().length })}</p>
         <h1>{pelajaran.judul}</h1>
-        {pelajaran.perluCek && <p className="lencana-draf">{t('umum.draf_belum_direview_tim_keilmuan')}</p>}
         <p className="lead">{pelajaran.tujuan}</p>
         {pelajaran.durasi && <p className="meta-materi"><Ikon nama="jam" ukuran={16} />{t('belajar.durasi_menit', { menit: angka(String(pelajaran.durasi)) })}</p>}
       </header>

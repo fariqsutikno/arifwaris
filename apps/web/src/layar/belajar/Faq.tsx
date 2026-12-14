@@ -30,7 +30,6 @@ export function Faq({ id, kasusSekarang, saatCoba }: Props) {
   return (
     <main className="halaman tumpuk halaman-faq">
       <HeroMini judul={t('umum.faq')} keterangan={t('faq.pertanyaan_yang_sering_muncul_soal_hukum')} ikon="tanya" />
-      <p className="lencana-draf">{t('umum.draf_belum_direview_tim_keilmuan')}</p>
       <label className="isian">
         {t('faq.cari_pertanyaan')}
         <input type="search" value={kataKunci} onChange={event => setKataKunci(event.target.value)} placeholder={t('faq.mis_anak_angkat_wasiat_hutang')} />

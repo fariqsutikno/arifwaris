@@ -32608,6 +32608,13 @@
    "id": "Kerabat lain, seperti bibi atau cicit? Ketuk seseorang di pohon, lalu Tambah hubungan.",
    "ar": null,
    "versiTerbit": 873
+  },
+  {
+   "kunci": "beranda.tentang_materi_ai",
+   "halaman": "beranda",
+   "id": "Materi, soal, dan penjelasan di ARIF disusun dengan bantuan AI, lalu dikoreksi tim pengembang. Aturan hukumnya dirujuk ke knowledge base proyek dan bisa ditelusuri lewat Rujukan.",
+   "ar": null,
+   "versiTerbit": 873
   }
  ]
 }

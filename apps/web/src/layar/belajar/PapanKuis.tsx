@@ -55,7 +55,6 @@ export function PapanKuis() {
   return (
     <section className="papan-kuis" aria-labelledby="judul-papan">
       <h2 id="judul-papan" className="judul-bagian">{t('latihan.nilai_terbaik_per_paket')}</h2>
-      <p className="lencana-draf">{t('umum.draf_belum_direview_tim_keilmuan')}</p>
       <div className="kepala-papan" aria-hidden="true"><span>{t('latihan.paket')}</span><span>{t('latihan.nilai_terbaik')}</span></div>
       <ul className="daftar-polos">
         {daftarPaket().map(paket => <BarisPaket key={paket.kode} paket={paket} rekor={rekor[paket.kode]} />)}

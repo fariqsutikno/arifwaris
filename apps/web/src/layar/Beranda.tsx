@@ -151,6 +151,7 @@ export function Beranda({ kasusTerakhir, saatKeHitung, saatCoba, saatKerjakanSoa
             <span key={orang.nama}>{i > 0 && t('umum.dan')}<Nama {...orang} /></span>
           ))}.
         </p>
+        <p>{t('beranda.tentang_materi_ai')}</p>
         <p className="versi-aplikasi">v{VERSI_APLIKASI}</p>
       </footer>
     </main>

@@ -44,7 +44,7 @@ export function Glosarium({ id }: { id?: string | undefined }) {
             <dd>
               {entri.artiAwam && <p>{entri.artiAwam}</p>}
               <p className="keterangan">{entri.artiAwam ? `${t('glosarium.makna_teknis')}: ` : ''}{entri.makna}</p>
-              {entri.contoh && <p className="contoh-istilah"><b>{t('umum.contoh')}</b> {entri.contoh} <span className="keterangan">{t('umum.draf_belum_direview_tim_keilmuan')}</span></p>}
+              {entri.contoh && <p className="contoh-istilah"><b>{t('umum.contoh')}</b> {entri.contoh}</p>}
               {(DIPAKAI_DI.get(entri.id) ?? []).length > 0 && (
                 <p className="dipakai-di">
                   <span className="keterangan">{t('glosarium.dipakai_di')} </span>

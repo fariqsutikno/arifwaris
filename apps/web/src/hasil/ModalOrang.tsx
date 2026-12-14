@@ -120,7 +120,6 @@ export function ModalOrang({ id, graf, ringkasan, daftarBab, hasil, bentuk, seda
                         </tbody>
                       </table>
                     )}
-                    {ahwal && <p className="caption-isian">{t('umum.draf_belum_direview_tim_keilmuan')}</p>}
                   </Titik>
                 )}
                 {penjelasan ? (
