@@ -12,7 +12,8 @@ import { TabelLangkah } from './TabelLangkah';
 import { TampilanSinema } from './TampilanSinema';
 import { TampilanTeks } from './TampilanTeks';
 import type { RingkasanHasil } from './ringkasan';
-import { useSorot } from './sorot';
+import { sorotKetukan, type DataPeran } from './ketukan';
+import { useSorot, type SorotLangkah } from './sorot';
 import { bisaMerekam, mulaiRekam, unduhVideo, type Rekaman } from './rekamVideo';
 import { babakDi, selSampai, urutanLinimasa, visualTerakhir, type PeragaBabak } from './urutanLinimasa';
 import { bacaMentah, simpanMentah } from '../penyimpanan';
@@ -22,6 +23,7 @@ interface Props {
   linimasa: Linimasa;
   babak: PeragaBabak[];
   ringkasanAkhir: RingkasanHasil;
+  dataPeran: DataPeran;
   sembunyiNominal: boolean;
   pohon: ReactNode;
   saatTutup: () => void;
@@ -35,7 +37,7 @@ const KECEPATAN = [1, 1.25, 1.5, 0.75] as const;
 const JEDA_ANTAR_LANGKAH_MS = 700;
 const DIAM_SEBELUM_MEMUDAR_MS = 3000;
 
-export function LangkahDemiLangkah({ linimasa, babak, ringkasanAkhir, sembunyiNominal, pohon, saatTutup }: Props) {
+export function LangkahDemiLangkah({ linimasa, babak, ringkasanAkhir, dataPeran, sembunyiNominal, pohon, saatTutup }: Props) {
   const wadah = useRef<HTMLDivElement>(null);
   const urutan = useMemo(() => urutanLinimasa(linimasa), [linimasa]);
   const [indeks, setIndeks] = useState(0);
@@ -69,8 +71,8 @@ export function LangkahDemiLangkah({ linimasa, babak, ringkasanAkhir, sembunyiNo
   // Pohon menyorot orang menurut visual pohon terakhir; PeranPohon memakai nama yang sama dengan PeranSorot.
   useEffect(() => {
     const pohonTerakhir = visualTerakhir(linimasa, urutan, semua ? urutan.length - 1 : indeks, 'pohon');
-    setLangkah(pohonTerakhir ? { peran: new Map(Object.entries(pohonTerakhir.sorot)), kolom: undefined, panah: [], ketukan: indeks } : null);
-  }, [linimasa, urutan, indeks, semua, setLangkah]);
+    setLangkah(pohonTerakhir ? { peran: new Map(Object.entries(pohonTerakhir.sorot)), kolom: undefined, panah: panahLangkah(linimasa, urutan[indeks]!, dataPeran, indeks), ketukan: indeks } : null);
+  }, [linimasa, urutan, indeks, semua, dataPeran, setLangkah]);
   useEffect(() => () => setLangkah(null), [setLangkah]);
 
   // Putar otomatis: bacakan narasi (atau tunggu lama baca bila tak ada suara Indonesia), jeda, lanjut ke langkah berikut.
@@ -215,4 +217,12 @@ export function LangkahDemiLangkah({ linimasa, babak, ringkasanAkhir, sembunyiNo
     </div>,
     document.body,
   );
+}
+
+/** Panah penyebab → terdampak ("menghalangi", pengurangan bagian) hanya dari baris tahap ahli waris dan bagian; aturannya sama dengan ketukan di panel. */
+function panahLangkah(linimasa: Linimasa, posisi: { tahap: number; langkah: number }, dataPeran: DataPeran, indeks: number): SorotLangkah['panah'] {
+  const tahap = linimasa.tahap[posisi.tahap]!;
+  if (tahap.id !== 'ahliWaris' && tahap.id !== 'bagian') return [];
+  const bab = { judul: tahap.judul, kolom: tahap.id === 'ahliWaris' ? 'ahliWaris' as const : 'bagian' as const, daftarBaris: [tahap.langkah[posisi.langkah]!.narasi] };
+  return sorotKetukan(bab, 0, dataPeran, indeks).panah;
 }

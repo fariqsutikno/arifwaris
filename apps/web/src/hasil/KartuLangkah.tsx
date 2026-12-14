@@ -77,7 +77,7 @@ export function KartuLangkah({ daftarBab, dataPeran, ringkasan, sembunyiNominal,
         {terkunci && <span className="lencana-kunci"><Ikon nama="kunci" ukuran={14} /> {t('umum.terkunci')}</span>}
         <span className="panah-lipat" aria-hidden="true" />
       </button>
-      {modeBaru && linimasa && babak && <LangkahDemiLangkah linimasa={linimasa} babak={babak} ringkasanAkhir={ringkasan} sembunyiNominal={sembunyiNominal} pohon={pohon} saatTutup={() => setModeBaru(false)} />}
+      {modeBaru && linimasa && babak && <LangkahDemiLangkah linimasa={linimasa} babak={babak} ringkasanAkhir={ringkasan} dataPeran={dataPeran} sembunyiNominal={sembunyiNominal} pohon={pohon} saatTutup={() => setModeBaru(false)} />}
       {terbuka && (terkunci ? (
         <div className="isi-kartu-sisi">
           <div className="langkah-terkunci">
