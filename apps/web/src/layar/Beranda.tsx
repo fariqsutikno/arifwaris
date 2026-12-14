@@ -143,6 +143,7 @@ export function Beranda({ kasusTerakhir, saatKeHitung, saatCoba, saatKerjakanSoa
           {t('hitung.aplikasi_ini_berawal_dari_tugas_akhir')} <Nama {...KAMPUS} />.
           {' '}{t('hitung.kami_ingin_ilmu_faraidh_terasa_dekat')}
         </p>
+        <p>{t('beranda.tentang_materi_ai')}</p>
         <p>
           {TIM.map((orang, i) => (
             <span key={orang.nama}>{i > 0 && (i === TIM.length - 1 ? t('hitung.dan_2') : t('hitung.teks'))}<Nama {...orang} /> {orang.peran}</span>
@@ -151,7 +152,6 @@ export function Beranda({ kasusTerakhir, saatKeHitung, saatCoba, saatKerjakanSoa
             <span key={orang.nama}>{i > 0 && t('umum.dan')}<Nama {...orang} /></span>
           ))}.
         </p>
-        <p>{t('beranda.tentang_materi_ai')}</p>
         <p className="versi-aplikasi">v{VERSI_APLIKASI}</p>
       </footer>
     </main>
