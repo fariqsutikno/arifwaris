@@ -110,7 +110,6 @@ function jalurKeLeluhur(graf: GrafKeluarga, idDari: IdOrang, idLeluhur: IdOrang,
   return null;
 }
 const BATAS_TINGKAT_LELUHUR = 8;
-const TINGKAT_CICIT = 3;
 
 /** Jalur [orang tua, ..., leluhur]: "Ayah", "Kakek dari ayah", lebih jauh "Ayah dari kakek dari ayah". */
 function sebutLeluhur(graf: GrafKeluarga, jalur: IdOrang[]): string {
@@ -127,6 +126,8 @@ function sebutLeluhur(graf: GrafKeluarga, jalur: IdOrang[]): string {
 export function labelBawaan(graf: GrafKeluarga, idMayit: IdOrang, idOrang: IdOrang, kunci?: KunciAhliWaris): string {
   return labelDasar(graf, idMayit, idOrang, kunci).bernomor;
 }
+
+const TINGKAT_CICIT = 3;
 
 function labelDasar(graf: GrafKeluarga, idMayit: IdOrang, idOrang: IdOrang, kunci?: KunciAhliWaris, singkat = false): { label: string; bernomor: string } {
   const isian = hitungIsian(graf, idMayit);
