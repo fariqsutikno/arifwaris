@@ -60,12 +60,10 @@ Format baris selesai: `- [x] Txxx ... — commit abc1234 · cek: #/rute langkah 
 - [p] T022b 🧠 Pasang sesi penelitian: rute `#/sesi?p=P3`, layar konfirmasi Mulai/Batal, penanda pojok + menu (Unduh CSV/JSON, Akhiri sesi), `pasangPencatat()` — ditunda: bentrok dengan branch saran-web-jurnal (rute.ts, main.tsx, Aplikasi.tsx). Rencana: setelah branch itu di-merge, tambah rute tersembunyi di rute.ts, komponen `PenandaSesi` dipasang di Aplikasi.tsx (dan panggil `pasangPencatat` di efeknya), teks UI lewat `pnpm diksi:tambah`; ikuti spec-sesi-penelitian.md. Logika sudah siap di sesiPenelitian.ts.
 - [x] T023a Lookbehind di terjemah.ts diganti tangkap-dan-pasang-kembali — KIN-001 — commit 6c8656f1 · cek: tes web hijau; `grep -E '\(\?<[=!]'` di src web tinggal tes diksi.
 - [p] T023b Top-level await main.tsx + `build.target`/browserslist — ditunda: bentrok dengan branch saran-web-jurnal (main.tsx, vite.config.ts). Rencana: bungkus boot di fungsi `async function mulai()` (tanpa TLA), turunkan target ke `['es2020','safari14']`, uji WebKit/BrowserStack sebelum peserta ponsel.
-- [ ] T024 Tur Hasil tidak jalan di soal latihan; popup dijepit ke layar — LAT-030  
-  Petunjuk: Tur.tsx hitungPosisiPopup tinggi 180; komponen.css:154
-- [ ] T025 Teks dialog putih tak terlihat + token --aksen-tua tak terdefinisi — LAT-034  
-  Petunjuk: komponen.css:107-109 .konfirmasi-isi; grep --aksen-tua
-- [ ] T026 Disclaimer di Hasil — HSL-194
-- [ ] T027 Kerangka muat + pesan peramban tak didukung — PWA-003
+- [x] T024 Tur Hasil tidak jalan di rute latihan; popup dijepit ke viewport dengan tinggi nyata — LAT-030 — commit 63730b04 · cek: hapus `arif-waris:tur:hasil`, buka `#/latihan/soal/<kode>` → tak ada tirai, klik pertama langsung bekerja; di Lab tur tetap jalan dan tombol Lanjut/Lewati di dalam layar 1440x900.
+- [x] T025 `.konfirmasi-isi` pakai `color:var(--ink)`; token `--aksen-tua` (#a8420f) didefinisikan di token.css — LAT-034 — commit 060a6f20 · cek: `#/latihan` → Soal acak → Kerjakan saat ada kasus berjalan → teks dialog "Buka kasus ini?" terbaca.
+- [p] T026 Disclaimer di Hasil — HSL-194 — ditunda: bentrok dengan branch saran-web-jurnal (layar/Hasil.tsx). Rencana: pita satu baris di bawah judul "Nah, ini pembagiannya": "Perhitungan awal menurut madzhab Syafi'i, bukan fatwa. Cocokkan dengan ustadz/pengadilan agama sebelum membagi." + tautan ke Syarat; teks lewat `pnpm diksi:tambah`.
+- [p] T027 Kerangka muat + `<noscript>` + pesan peramban tak didukung — PWA-003 — ditunda: bentrok dengan branch saran-web-jurnal (index.html, main.tsx; sw.js bila perlu). Rencana: kerangka statis + `<noscript>` di `#akar` index.html; skrip deteksi fitur kecil (tanpa sintaks baru) yang menampilkan pesan bila peramban tak mendukung; hilangkan penahan `await bacaCache()` sebelum render (render dulu, pasang snapshot sesudahnya) atau pasang BatasGalat sebelum boot.
 - [o] T028 👤 Skrip T1-T3 artikel disesuaikan UI — RIS-002, RIS-003, RIS-004, RIS-005  
   Petunjuk: dokumen artikel, bukan kode; pemilik/Opus
 
