@@ -262,7 +262,10 @@ Format baris selesai: `- [x] Txxx ... — commit abc1234 · cek: #/rute langkah 
   Selesai LAB-023: 4990c17a · Batal/Esc di dialog janin dari kartu mengembalikan jawaban ke Tidak · cek: Keluarga → Istri → hamil Ya → Esc: Tidak terpilih. Penjelasan 'Ayah tidak ada' tidak ditambah (butuh kalimat baru; temuan sendiri menyebut mungkin disengaja). Tanpa kunci diksi baru.
 - [!] T081b 🧠 Pertanyaan hamil tanpa jawaban bawaan (LAB-022)
   Keputusan: sekarang 'Tidak' sudah terpilih sebelum dijawab, dan jawaban tidak disimpan di kasus (hanya ada janin atau tidak). Menjadikannya belum terjawab berarti kasus perlu menyimpan 'sudah ditanya' per ibu dan Lanjut menahan sampai dijawab (mengubah aturan kelengkapan wizard dan hasil kasus lama). Setujukah, dan kasus lama dianggap sudah dijawab Tidak? Usul: ikut pola tandaiDijawab (isianBagian) seperti bagian lain.
-- [~] T082 Khuntsa dan wafat bersamaan via wizard / Pertanyaan "Ada yang hilang tanpa kabar?" → d — LAB-024, LAB-025
+- [x] T082a Pertanyaan "Ada yang hilang tanpa kabar?" (LAB-025)
+  LAB-025 sudah beres sebelumnya: tiap kotak centang berlabel nama orangnya ('Anak laki-laki 1', 'Ayah', 'Ibu'), grup ber-aria-labelledby pertanyaannya · cek: #/hitung → templat Ayah, ibu, dan anak → Keluarga → 'Ada yang hilang tanpa kabar?' Ya → pembaca layar membacakan nama tiap centang. Bagian 'Tidak sudah terpilih' ikut T081b.
+- [!] T082b 🧠 Khuntsa dan wafat bersamaan lewat wizard (LAB-024)
+  Keputusan: temuan meminta (1) memisahkan 'Kelaminnya belum jelas' dari pilihan hidup/wafat dengan satu kalimat alasan (istilah khuntsa dan alasan 'baligh') dan (2) pintu 'Bersamaan' (gharqa/hadmā) di wizard. Kalimat alasan itu kalimat hukum baru di luar KB verbatim, dan pintu bersamaan menambah jalur masuk ke aturan gharqa. Setujukah, dan boleh kalimat alasan diambil dari docs/kb (bab 13 khuntsa, bab 12 gharqa) yang Anda tunjuk?
 - [ ] T083 Pohon mini Keluarga / Navigasi Lab Hitung — LAB-026, LAB-027
 - [ ] T084 🧠 Kasusmu #/riwayat / Kasusmu, mode العربية — LAB-028, LAB-029
 - [ ] T085 Jalan "Belajar", menu "Tambah mertua, menantu / Dialog tambah kerabat dari menu hubungan jauh — LAB-054, LAB-057
