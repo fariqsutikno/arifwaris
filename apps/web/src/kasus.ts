@@ -1,7 +1,7 @@
 // Sisi web dari Kasus: penyimpanan lokal dan pesan galat berbahasa. Tipe, pembuatan, dan validasi berkas ada di
 // @waris/latihan (murni, dipakai juga server); berkas ini meneruskan namanya karena puluhan layar mengimpor dari sini.
 
-import { bacaBerkasKasus, keJson, type GalatKasus, type Kasus } from '@waris/latihan';
+import { bacaBerkasKasus, keJson, KELOMPOK, type GalatKasus, type Kasus } from '@waris/latihan';
 import { laporPenyimpananPenuh } from './penyimpanan';
 import { t } from './terjemah';
 
@@ -12,11 +12,26 @@ export type {
   Kasus, KategoriHarta, JenisKasus, Pintu, Kelompok, TanggalKira, Peristiwa, HalBelumPasti, GharqaKasus,
 } from '@waris/latihan';
 
-const KUNCI_PENYIMPANAN = 'arif-waris:kasus';
+export const KUNCI_PENYIMPANAN = 'arif-waris:kasus';
 
 export function dariJson(teks: string): { berhasil: true; kasus: Kasus } | { berhasil: false; pesan: string } {
   const hasil = bacaBerkasKasus(teks);
   return hasil.berhasil ? hasil : { berhasil: false, pesan: pesanGalat(hasil.galat) };
+}
+
+/**
+ * Berkas yang dibuka pengguna lewat "Buka berkas". Berkas yang sudah berisi ahli waris tetapi tanpa jawaban kelompok (dibuat di luar wizard)
+ * dianggap sudah dijawab semuanya seperti migrasi berkas lama, supaya langkah 2-5 tidak terkunci dan jawaban tidak diulang (LAB-092).
+ * Hanya di jalur impor: kasus tersimpan yang setengah terisi tidak boleh dianggap selesai.
+ */
+export function dariBerkas(teks: string): ReturnType<typeof dariJson> {
+  const hasil = dariJson(teks);
+  if (!hasil.berhasil || hasil.kasus.kelompokDijawab) return hasil;
+  const { graf, urutanWafat } = hasil.kasus;
+  const adaAhliWaris = Object.values(graf.orang).some(orang => orang.id !== graf.idPewaris && !orang.penghubung);
+  if (!adaAhliWaris) return hasil;
+  const kelompokDijawab = Object.fromEntries([graf.idPewaris, ...urutanWafat].map(id => [id, [...KELOMPOK]]));
+  return { berhasil: true, kasus: { ...hasil.kasus, kelompokDijawab } };
 }
 
 function pesanGalat({ kode, param }: GalatKasus): string {

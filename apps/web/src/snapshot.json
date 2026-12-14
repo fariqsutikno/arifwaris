@@ -33007,6 +33007,20 @@
    "id": "Almarhum sendiri (pemilik harta yang dibagi)",
    "ar": null,
    "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.kasus_diubah_tab_lain",
+   "halaman": "hitung",
+   "id": "Kasus ini baru diubah di tab lain.",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.kasus_diubah_tab_lain_muat",
+   "halaman": "hitung",
+   "id": "Muat ulang",
+   "ar": null,
+   "versiTerbit": 873
   }
  ]
 }

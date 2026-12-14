@@ -10,7 +10,7 @@ import { type SoalHitung, type Tingkat } from '@waris/content';
 import type { RepositoriBagikan } from '@waris/data';
 import { daftarSoalHitung } from '../konten/sumber';
 import { TEKS_HITUNG } from '../konten/umum';
-import { dariJson, type Kasus } from '../kasus';
+import { dariBerkas, type Kasus } from '../kasus';
 import type { Aksi } from '../keadaan';
 import { bacaSemuaIsianSoal } from '../isianSoal';
 import { bacaProgresLatihan } from '../progres';
@@ -50,7 +50,7 @@ export function AwalHitung({ kasusTersimpan, kirim, saatLanjut, saatBukaRiwayat,
   const saatPilihFile = async (file: File | undefined) => {
     if (!file) return;
     if (file.size > BATAS_BERKAS_BYTE) return setPesan(t('hitung.berkas_terlalu_besar'));
-    const hasil = dariJson(await file.text());
+    const hasil = dariBerkas(await file.text());
     if (hasil.berhasil) { setPesan(null); saatImpor(hasil.kasus); }
     else setPesan(hasil.pesan);
   };

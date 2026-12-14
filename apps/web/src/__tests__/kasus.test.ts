@@ -1,7 +1,18 @@
 import { describe, expect, it } from 'vitest';
 import { tambahAhliWaris, hitungIsian, kurangiAhliWaris } from '../checklist';
 import { bacaBerkasKasus } from '@waris/latihan';
-import { dariJson, kasusBaru, keJson, keJsonDibagikan, rapikanKeadaan, type Kasus } from '../kasus';
+import { dariBerkas, dariJson, kasusBaru, keJson, keJsonDibagikan, rapikanKeadaan, type Kasus } from '../kasus';
+
+describe('impor berkas v4 tanpa jawaban kelompok (LAB-092)', () => {
+  it('berkas berisi ahli waris tetapi tanpa kelompokDijawab dianggap sudah dijawab; kasus kosong tidak', () => {
+    const tanpaJawaban = (kasus: Kasus) => { const { kelompokDijawab: _k, ...sisa } = kasus; return keJson(sisa as Kasus); };
+    const berisi = { ...kasusBaru('L'), graf: tambahAhliWaris(kasusBaru('L').graf, 'PEWARIS', 'ANAK_LK') };
+    const hasil = dariBerkas(tanpaJawaban(berisi));
+    expect(hasil.berhasil && hasil.kasus.kelompokDijawab?.PEWARIS).toContain('anak');
+    const kosong = dariBerkas(tanpaJawaban(kasusBaru('L')));
+    expect(kosong.berhasil && kosong.kasus.kelompokDijawab).toBeUndefined();
+  });
+});
 
 describe('kasus', () => {
   it('round-trip JSON menjaga bigint', () => {

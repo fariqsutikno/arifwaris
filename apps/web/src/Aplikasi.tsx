@@ -9,7 +9,7 @@ import { StreakKepala } from './akun/StreakKepala';
 import { TombolAkun } from './akun/TombolAkun';
 import { LonceNotifikasi } from './notifikasi/LonceNotifikasi';
 import { SumberNotifikasi } from './notifikasi/SumberNotifikasi';
-import { keJson, keJsonDibagikan, muatLokal, simpanLokal, type Kasus } from './kasus';
+import { keJson, keJsonDibagikan, KUNCI_PENYIMPANAN, muatLokal, simpanLokal, type Kasus } from './kasus';
 import { TOTAL_LANGKAH, keadaanAwal, pengurangKeadaan, type Aksi, type KeadaanAplikasi } from './keadaan';
 import { TUR } from './konten/tur';
 import { bacaTujuan, catatAktivitas, simpanTujuan, sudahLihatTur, bacaBahasa, type Tujuan } from './preferensi';
@@ -138,6 +138,17 @@ export function Aplikasi() {
 
   // Soal dan contoh materi bukan "kasus terakhir": Lab Hitung tidak menawarkannya lagi lewat Lanjutkan.
   useEffect(() => { if (keadaan.kasus && adalahKasusPengguna(sumberSesi)) simpanLokal(keadaan.kasus); }, [keadaan.kasus, sumberSesi]);
+  // Tab lain menulis kasus tersimpan yang berbeda dari yang tampil di sini: terakhir menulis menang, jadi beri tahu dan tawarkan muat ulang (LAB-097).
+  const isiKasusSaatIni = useRef('');
+  isiKasusSaatIni.current = keadaan.kasus ? keJson(keadaan.kasus) : '';
+  useEffect(() => {
+    const saatTabLainMenulis = (peristiwa: StorageEvent) => {
+      if (peristiwa.key !== KUNCI_PENYIMPANAN || !peristiwa.newValue || peristiwa.newValue === isiKasusSaatIni.current || !isiKasusSaatIni.current) return;
+      setToast({ teks: t('hitung.kasus_diubah_tab_lain'), aksi: { label: t('hitung.kasus_diubah_tab_lain_muat'), saat: () => window.location.reload() } });
+    };
+    window.addEventListener('storage', saatTabLainMenulis);
+    return () => window.removeEventListener('storage', saatTabLainMenulis);
+  }, []);
   // Kasus yang sedang dibagikan: isi di server mengikuti perubahan pemilik (ditunda supaya tidak tiap ketikan).
   useEffect(() => {
     if (!keadaan.kasus || !sesi || !repoAkun || !sudahDibagikan(idSesi)) return;

@@ -1,5 +1,5 @@
 // "Hapus kasus ini" menggantikan "Jangan simpan kasus ini": hapus tuntas + Urungkan, dari layar Hasil (S1, S2, S6).
-import { fireEvent, render, screen, within } from '@testing-library/react';
+import { act, fireEvent, render, screen, within } from '@testing-library/react';
 import { beforeEach, expect, it } from 'vitest';
 import { Aplikasi } from '../Aplikasi';
 import { kasusDariSusunan, SUSUNAN_CEPAT } from '../lab';
@@ -47,4 +47,11 @@ it('Batal di dialog tidak menghapus apa pun', () => {
   fireEvent.click(screen.getByRole('button', { name: 'Hapus kasus ini' }));
   fireEvent.click(within(screen.getByRole('alertdialog')).getByRole('button', { name: 'Batal' }));
   expect(bacaRiwayat()).toHaveLength(1);
+});
+
+it('tab lain menulis kasus tersimpan yang berbeda: muncul pemberitahuan dengan tautan Muat ulang (LAB-097)', () => {
+  render(<Aplikasi />);
+  act(() => { window.dispatchEvent(new StorageEvent('storage', { key: 'arif-waris:kasus', newValue: '{"dari":"tab lain"}' })); });
+  expect(screen.getByText('Kasus ini baru diubah di tab lain.')).toBeTruthy();
+  expect(screen.getByRole('button', { name: 'Muat ulang' })).toBeTruthy();
 });
