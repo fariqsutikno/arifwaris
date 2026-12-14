@@ -63,6 +63,15 @@ describe('chip status hero menurut madzhab (HSL-009)', () => {
   });
 });
 
+describe('harta belum diisi (HSL-016)', () => {
+  it('chip Menunggu harta dan ubin Belum diisi, bukan Pasti dan titik-titik', () => {
+    render(<Uji awal={buat(['ISTRI', 'ANAK_LK'], { kotor: 0n, tajhiz: 0n, hutang: 0n, wasiat: 0n })} />);
+    expect(screen.getByText('Menunggu harta')).toBeTruthy();
+    expect(screen.getByText('Isi harta untuk melihat rupiah')).toBeTruthy();
+    expect(screen.queryByText('Pasti')).toBeNull();
+  });
+});
+
 describe('layar hasil', () => {
   it('pembagian per orang dan yang terhalang beserta alasannya', () => {
     render(<Uji awal={prototipe()} />);

@@ -32489,6 +32489,27 @@
    "id": "Agama {nama} belum diisi; beda agama menghalangi waris.",
    "ar": null,
    "versiTerbit": 873
+  },
+  {
+   "kunci": "hasil.status_menunggu_harta",
+   "halaman": "hasil",
+   "id": "Menunggu harta",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hasil.harta_belum_diisi",
+   "halaman": "hasil",
+   "id": "Belum diisi",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hasil.harta_belum_diisi_ket",
+   "halaman": "hasil",
+   "id": "Isi harta untuk melihat rupiah",
+   "ar": null,
+   "versiTerbit": 873
   }
  ]
 }
