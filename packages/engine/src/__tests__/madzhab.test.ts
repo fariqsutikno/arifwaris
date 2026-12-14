@@ -138,3 +138,32 @@ describe('Jejak KHILAF_MADZHAB', () => {
     for (const kasus of KASUS_MADZHAB) expect(khilaf(kasus.id, 'syafii'), kasus.id).toEqual([]);
   });
 });
+
+describe('T032 (HSL-008): kakek bersama ibu / ibunya ayah', () => {
+  const penghubung = { statusHidup: 'wafat', penghubung: true } as const;
+
+  test('B04 (suami, ibu, kakek) [HNF]: tetap OK dan ibu 1/3 penuh membawa R07-1', () => {
+    const hasil = hitung(denganRuleset(BAB16_FIXTURES.find(fixture => fixture.id === 'C16-04')!.input, 'hanafi'));
+    expect(hasil.status).toBe('OK');
+    if (hasil.status !== 'OK') return;
+    const langkahIbu = hasil.jejak.find(langkah => langkah.jenis === 'FARDH' && langkah.kelompok === 'IBU');
+    expect(langkahIbu?.refs).toEqual(['R04-4', 'R07-1']);
+  });
+
+  test('kakek + ibunya ayah + anak lk: [SYF]/[HNB] OK, [HNF] TIDAK_DIDUKUNG R04-6 butir 3', () => {
+    const graf = {
+      idPewaris: 'PW',
+      orang: {
+        PW: p('PW', 'L', { statusHidup: 'wafat', idAyah: 'A' }),
+        A: p('A', 'L', { ...penghubung, idAyah: 'K', idIbu: 'N' }),
+        K: p('K', 'L'),
+        N: p('N', 'P'),
+        AL: p('AL', 'L', { idAyah: 'PW' }),
+      },
+      pernikahan: [],
+    };
+    expect(hitung(denganRuleset(input(graf), 'syafii')).status).toBe('OK');
+    expect(hitung(denganRuleset(input(graf), 'hanbali')).status).toBe('OK');
+    expect(hitung(denganRuleset(input(graf), 'hanafi'))).toMatchObject({ status: 'TIDAK_DIDUKUNG', refs: ['R04-6'] });
+  });
+});

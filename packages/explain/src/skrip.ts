@@ -126,7 +126,8 @@ export function babAhliWarisSkrip(konteks: Konteks): HasilSkrip {
   const daftarKhilaf = konteks.daftarLangkah('KHILAF_MADZHAB');
   if (kelompokHajb.size === 0 && daftarMani.length === 0 && daftarKhilaf.length === 0) {
     daftarBaris.push(denganHitungan(langkah(konteks, 'keluarga', [`ahli_waris.tidak_terhalang.${bentuk}.narasi`, 'ahli_waris.tidak_terhalang.papan'], {}, {}),
-      labelHitung(konteks, 'mewarisi'), sebutSemua(konteks, idAhliWaris)), jembatan);
+      labelHitung(konteks, 'mewarisi'), sebutSemua(konteks, idAhliWaris)));
+    daftarBaris.push(...barisTanpaBagian(konteks, idAhliWaris), jembatan);
     return { judul: judulSkrip(konteks, 'ahli_waris.judul'), daftarBaris, kolom: 'ahliWaris' };
   }
 
@@ -144,9 +145,15 @@ export function babAhliWarisSkrip(konteks: Konteks): HasilSkrip {
     };
     const kalimatKhilaf = susun(konteks.penyusun, 'narasi.cerita.ahli_waris.khilaf', sisipan);
     daftarBaris.push({ ...buatBaris(kalimatKhilaf, khilaf.refs, khilaf.idOrang), jenis: 'keluarga', papan: kalimatKhilaf });
+    // [K07-1] yang tidak menggabung (Hanbali/Hanafi) dipertentangkan dengan Syafi'i dan Maliki yang menggabung.
+    if (khilaf.kode === 'K07-1') {
+      const kalimatBanding = susun(konteks.penyusun, 'narasi.cerita.ahli_waris.isi_khilaf.k07_1_banding', {});
+      daftarBaris.push({ ...buatBaris(kalimatBanding, khilaf.refs, khilaf.idOrang), jenis: 'keluarga', papan: kalimatBanding });
+    }
   }
   const daftar = sebutSemua(konteks, idAhliWaris);
   daftarBaris.push(denganHitungan(langkah(konteks, 'hitung', 'ahli_waris.tinggal', { jumlah: idAhliWaris.length, daftar }, { daftar }), labelHitung(konteks, 'mewarisi'), daftar));
+  daftarBaris.push(...barisTanpaBagian(konteks, idAhliWaris));
   for (const { mahjub, hajib } of kelompokHajb.values()) {
     const sebutMahjub = sebutSemua(konteks, mahjub);
     const sebutHajib = sebutSemua(konteks, hajib);
@@ -414,6 +421,15 @@ export function babPenyesuaianSkrip(konteks: Konteks): HasilSkrip {
     case 'raddA': case 'raddB':
       return barisRadd(konteks, kelas, rincian, tanya);
   }
+}
+
+/** Ahli waris yang tidak terhalang tetapi sahamnya 0 karena sisa sudah habis dibagi ashabul furudh [R05-1]. */
+function barisTanpaBagian(konteks: Konteks, idAhliWaris: IdOrang[]): BarisPenjelasan[] {
+  const { baris } = konteks.hasil.tabel;
+  const tanpaBagian = idAhliWaris.filter(id => !baris.some(barisTabel => (barisTabel.perOrang[id]?.saham ?? 0n) > 0n));
+  if (tanpaBagian.length === 0) return [];
+  const nama = sebutSemua(konteks, tanpaBagian);
+  return [langkah(konteks, 'keluarga', 'ahli_waris.tanpa_bagian', { nama }, { nama }, ['R05-1'], tanpaBagian)];
 }
 
 /** Hanya pasangan yang mewarisi [R09-9] (atau kebijakan baitul mal [R09-8]): sisa keluar dari ahli waris, tidak di-radd. */

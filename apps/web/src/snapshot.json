@@ -32580,6 +32580,27 @@
    "id": "Madzhab {daftar} belum bisa menghitung kasus ini.",
    "ar": null,
    "versiTerbit": 873
+  },
+  {
+   "kunci": "narasi.cerita.ahli_waris.isi_khilaf.k07_1_banding",
+   "halaman": "narasi",
+   "id": "Menurut madzhab Syafi'i dan Maliki, saudara kandung digabung dengan saudara seibu dalam sepertiga (musyarrakah).",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "narasi.langkah.ahli_waris.tanpa_bagian.narasi",
+   "halaman": "narasi",
+   "id": "{nama} tidak terhalang, tetapi tidak mendapat bagian karena harta habis dibagi kepada ashabul furudh.",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "narasi.langkah.ahli_waris.tanpa_bagian.papan",
+   "halaman": "narasi",
+   "id": "{nama} tidak mendapat bagian",
+   "ar": null,
+   "versiTerbit": 873
   }
  ]
 }

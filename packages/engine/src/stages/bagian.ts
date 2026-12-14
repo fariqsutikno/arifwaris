@@ -99,7 +99,9 @@ function bagianIbu(penyusun: Penyusun, fardhPasangan: Pecahan): void {
   const alasan: AlasanFardh = faruWarits.length > 0 ? { kode: 'ADA_FARU_WARITS', oleh: ids(faruWarits) }
     : penyebabTurun.length > 0 ? { kode: 'JAM_IKHWAH', oleh: ids(ikhwah) }
     : { kode: 'TANPA_FARU_WARITS_DAN_IKHWAH' };
-  penyusun.tambahFardh('IBU', ibu, penyebabTurun.length > 0 ? SUDUS : TSULUTS, alasan, ['R04-4']);
+  // [R07-1] dengan kakek ibu tetap 1/3 penuh (bukan 'umariyyatain); 18.4: ya untuk [HNF], jadi ref ini menjaga gerbang dan jejak jujur.
+  const sepertigaPenuhBersamaKakek = penyebabTurun.length === 0 && fardhPasangan.n > 0n && penyusun.dari('KAKEK').length > 0;
+  penyusun.tambahFardh('IBU', ibu, penyebabTurun.length > 0 ? SUDUS : TSULUTS, alasan, sepertigaPenuhBersamaKakek ? ['R04-4', 'R07-1'] : ['R04-4']);
   if (penyebabTurun.length > 0) penyusun.catatNuqshan(ibu, TSULUTS, SUDUS, penyebabTurun, ['R04-4', 'R06-6']);
 }
 
@@ -112,6 +114,9 @@ function bagianNenek(penyusun: Penyusun): void {
   // jadi nenek dua qarabah sendirian (M1) tetap 1/6 utuh.
   const bobot = Object.fromEntries(nenek.map(n => [n.idOrang, n.bobotNenek ?? 1n]));
   const refs = nenek.some(n => n.bobotNenek !== undefined) ? ['R04-7', 'R04-8', 'K04-3'] : ['R04-7', 'R04-8'];
+  // [R04-6] butir 3: kakek tidak menghijab ibunya ayah. Butir ini belum dikaji untuk [HNF]/[MLK] (18.4), jadi refnya memicu gerbang.
+  const adaKakek = penyusun.dari('KAKEK').length > 0;
+  if (adaKakek && nenek.some(n => n.kunci === 'NENEK_DARI_AYAH')) refs.push('R04-6');
   if (nenek.length > 0) penyusun.tambahFardh('JADDAH', nenek, SUDUS, { kode: 'NENEK_TANPA_IBU', banyaknya: nenek.length }, refs, bobot);
 }
 
@@ -215,7 +220,7 @@ function bagianKakek(penyusun: Penyusun, kakek: AhliWaris, aturan: AturanMadzhab
   }
 
   if (saudaraBersamaKakek.length === 0) {
-    // [K05-1] [HNF] kakek = ayah; R04-6 berbeda hanya pada butir saudara, yang sudah dihijab di tahap hajb.
+    // [K05-1] [HNF] kakek = ayah; R04-6 berbeda hanya pada butir saudara, yang sudah dihijab di tahap hajb; ibu 1/3 penuh bersama kakek ikut R07-1 (18.4: ya untuk [HNF]).
     bagianAyahAtauKakek(penyusun, 'KAKEK', kakek, [aturan.kakekMenghijabSaudara ? 'K05-1' : 'R04-6']);
     return undefined;
   }

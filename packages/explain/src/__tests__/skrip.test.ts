@@ -182,6 +182,16 @@ describe('skrip belajar kasus biasa', () => {
     expect(jumlahKhilaf).toBeGreaterThan(0);
   });
 
+  it('T032: musyarrakah [HNB] menambah kalimat pembanding K07-1 dan mencatat saudara kandung tanpa bagian', () => {
+    const kasus = KASUS_MADZHAB.find(satu => satu.id === 'MZ8')!;
+    const masukan = { ...inputBab16(kasus.graf), ruleset: 'hanbali' as const };
+    const hasil = hitung(masukan);
+    if (hasil.status !== 'OK') throw new Error('kasus tidak OK');
+    const teks = susunLinimasa(hasil, masukan.graf, { kamus: kamusSnapshot }).tahap.find(tahap => tahap.id === 'ahliWaris')!.langkah.map(teksNarasi).join(' ');
+    expect(teks).toContain("Menurut madzhab Syafi'i dan Maliki, saudara kandung digabung dengan saudara seibu dalam sepertiga (musyarrakah).");
+    expect(teks).toContain('tidak terhalang, tetapi tidak mendapat bagian karena harta habis dibagi kepada ashabul furudh.');
+  });
+
   it('hanya suami yang mewarisi: sisa keluar dijelaskan, bukan di-radd', () => {
     const graf = { idPewaris: 'D', orang: { D: orangBab16('D', 'P', { statusHidup: 'wafat' }), H1: orangBab16('H1', 'L') }, pernikahan: [{ idSuami: 'H1', idIstri: 'D', status: 'utuh' as const }] };
     const hasil = hitung(inputBab16(graf));
