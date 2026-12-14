@@ -18,7 +18,7 @@ Format baris selesai: `- [x] Txxx ... — commit abc1234 · cek: #/rute langkah 
 - [x] T003 Orang berstatus 'Belum tahu' tidak lolos diam-diam ke Periksa — LAB-002 — commit 9857dbc6 · cek: #/hitung langkah 3, tandai orang Belum tahu: catatan kartu kini jujur; Periksa: keterangan tidak lagi menjanjikan kemungkinan
 - [x] T004 Nominal harta tidak jadi ×100 — LAB-003 — commit 232f9282 · cek: #/hitung langkah 2 (Harta): tempel "Rp 1.500.000,00" jadi 1.500.000; ketik "1,5" atau "-5" muncul pesan, angka tak berubah; modal Ubah harta di Hasil sama
   Petunjuk: IsianUang.tsx:51; juga modal 'Ubah harta' di Hasil
-- [ ] T005 Hapus kasus tidak hidup lagi — LAB-010
+- [~] T005 Hapus kasus tidak hidup lagi — LAB-010
 - [ ] T006 Kasus hilang tanpa kabar saat penyimpanan penuh — LAB-094
 - [ ] T007 Anggota hilang/ganda tanpa kabar di wizard — LAB-098, LAB-099
 - [ ] T008 Alamat kasus B menampilkan kasus A (cari akar dulu) — LAB-102  
