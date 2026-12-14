@@ -9,7 +9,7 @@ import { formatRupiah } from '../format';
 import { jalankan } from '@waris/latihan';
 import type { Kasus } from '../kasus';
 import { pecahanTeks, ringkas } from '../hasil/ringkasan';
-import { t } from '../terjemah';
+import { bahasaArab, t } from '../terjemah';
 import { namaMadzhab } from './DialogMadzhab';
 
 const DAFTAR_MADZHAB: Ruleset[] = ['syafii', 'hanbali', 'hanafi', 'maliki'];
@@ -102,7 +102,7 @@ function TabelBanding({ baris, belumDidukung, aktif, saatPilih, sembunyiNominal 
           </tbody>
         </table>
       </div>
-      {belumDidukung.length > 0 && <p className="catatan-madzhab">{t('hitung.banding_madzhab_sebagian', { daftar: belumDidukung.map(namaMadzhab).join(' dan ') })}</p>}
+      {belumDidukung.length > 0 && <p className="catatan-madzhab">{t('hitung.banding_madzhab_sebagian', { daftar: new Intl.ListFormat(bahasaArab() ? 'ar' : 'id').format(belumDidukung.map(namaMadzhab)) })}</p>}
       <p className="catatan-madzhab">{t('hitung.banding_madzhab_sumber_kitab')}</p>
     </section>
   );
