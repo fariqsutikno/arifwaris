@@ -103,7 +103,7 @@ Format baris selesai: `- [x] Txxx ... — commit abc1234 · cek: #/rute langkah 
 - [!] T033 🧠 Hero Hasil dan kaki halaman, madzhab non-Syaf / Lab Hitung → Hasil, dzawil arham dan cicit (B — HSL-009, HSL-010
   Selesai HSL-009 (chip): f0f96ad0 · cek: kasus apa pun → ganti madzhab Hanbali → hero chip 'Sesuai Hanbali' (Syafi'i tetap 'Pasti'). Kaki 'Hasil ini menurut madzhab Syafi'i' sudah diperbaiki di branch claude/saran-web-jurnal (kunci hasil.kaki_menurut_madzhab, baris yang sama di Hasil.tsx), tidak diduplikasi di sini: [p] menunggu merge. 1 kunci diksi baru: hasil.status_sesuai_madzhab.
   Keputusan: HSL-010: (a) kerabat jauh (khalah, 'ammah, cicit) tak bisa dimasukkan di wizard: fitur baru (bagian kerabat jauh di Keluarga + jalur dzawil arham di hasil), apakah dikerjakan sebagai tugas fitur tersendiri? (b) FAQ 'Kasus apa yang belum bisa dihitung?' (slug kasus-apa-yang-belum-bisa-dihitung) dan entri R03-7 masih menyebut anak dalam kandungan, orang hilang, khuntsa, wafat bersamaan, dzawil arham 'belum dihitung', padahal engine sudah mendukung haml/mafqud/khuntsa/gharqa: itu isi DB (admin), bukan kode; mohon pemilik merevisi lewat portal admin.
-- [ ] T034 🧠 Kartu TIDAK_DIDUKUNG dan PERLU_INPUT / Langkah demi langkah: tashih, bagian awal, ra — HSL-011, HSL-012
+- [~] T034 🧠 Kartu TIDAK_DIDUKUNG dan PERLU_INPUT / Langkah demi langkah: tashih, bagian awal, ra — HSL-011, HSL-012
 - [ ] T035 🧠 "Kenapa begitu?" / Modal orang, pelajaran, FAQ, glosarium — HSL-013, HSL-014
 - [ ] T036 Mode العربية, Hasil dan Langkah / Hero Hasil, chip "Pasti" — HSL-015, HSL-016
 - [ ] T037 🧠 Tutup modal orang, Bagikan, Pilih madzhab, la / Dialog Bagikan (tamu) — HSL-017, HSL-018
