@@ -27,7 +27,8 @@ export function BerkasKasus({ kasus, kasusSekarang, saatBuka, saatBerubah, bagik
       <span className={kasus.tersimpan ? 'lab-status tersimpan' : 'lab-status'}>
         {kasus.tersimpan ? t('hitung.lab_status_tersimpan') : `${t('hitung.lab_status_sementara')} · ${t('hitung.lab_sisa_hari', { jumlah: angka(String(kasus.sisaHari)) })}`}
       </span>
-      <PohonSusunan kasus={kasus.kasus} skalaMaks={SKALA_BERKAS} />
+      {/* Pratinjau saja; teks simpulnya tidak dibacakan sebelum judul kartu (LAB-028). */}
+      <div style={{ display: 'contents' }} aria-hidden="true"><PohonSusunan kasus={kasus.kasus} skalaMaks={SKALA_BERKAS} /></div>
       <h3>{kasus.judul}</h3>
       <p className="keterangan">{kasus.keterangan} · {t('hitung.dibuka_waktu', { waktu: waktuRelatif(kasus.waktu, Date.now()) })}</p>
       <div className="lab-berkas-aksi">
