@@ -4,7 +4,7 @@
 // Semua kalimat = templat diksi `narasi.cerita.*` (label umum: `narasi.umum.*`); kode hanya memilih kunci & sisipan.
 
 import type { AlasanFardh, PilihanJadd, IdOrang, KodeKhilafOverlay, Ruleset, TujuanSisa } from '@waris/engine';
-import { sebutKelompok, sebutSemua, type Konteks, type Langkah } from './context.js';
+import { hartaHabis, sebutKelompok, sebutSemua, type Konteks, type Langkah } from './context.js';
 import { rupiah } from './format.js';
 import { babSisaHakDariKonteks } from './sisaHak.js';
 import {
@@ -40,17 +40,18 @@ export function babHarta(konteks: Konteks): Bab | undefined {
   const [langkahTirkah] = konteks.daftarLangkah('TIRKAH');
   if (!langkahTirkah || langkahTirkah.kotor === 0n) return undefined;
   const daftarBaris: BarisPenjelasan[] = [];
-  const setelahHutang = langkahTirkah.bersih + langkahTirkah.wasiatDipakai;
+  const habis = hartaHabis(langkahTirkah);
   if (langkahTirkah.tajhiz > 0n || langkahTirkah.hutang > 0n) {
     daftarBaris.push(buatBaris([
       ...cerita(konteks, 'harta.biaya_dan_hutang', {
-        tirkah: istilahUmum(konteks, 'tirkah'), kotor: rupiah(langkahTirkah.kotor), tajhiz: rupiah(langkahTirkah.tajhiz),
-        hutang: rupiah(langkahTirkah.hutang), tersisa: rupiah(setelahHutang),
+        tirkah: istilahUmum(konteks, 'tirkah'), kotor: rupiah(langkahTirkah.kotor), tajhiz: rupiah(langkahTirkah.tajhizTerbayar),
+        hutang: rupiah(langkahTirkah.hutangTerbayar), tersisa: rupiah(langkahTirkah.sisaSetelahHutang),
       }),
-      ...(setelahHutang === 0n ? sambung(cerita(konteks, 'harta.hutang_menghabiskan')) : []),
     ], langkahTirkah.refs));
   }
-  if (langkahTirkah.wasiatButuhIjazah > 0n) {
+  if (habis) {
+    daftarBaris.push(buatBaris(cerita(konteks, 'harta.habis'), langkahTirkah.refs));
+  } else if (langkahTirkah.wasiatButuhIjazah > 0n) {
     daftarBaris.push(tekankan(buatBaris(cerita(konteks, 'harta.wasiat_melebihi', {
       pewaris: konteks.sebutan.pewaris(), diminta: rupiah(langkahTirkah.wasiatDiminta), batas: rupiah(langkahTirkah.wasiatBatas),
       dipakai: rupiah(langkahTirkah.wasiatDipakai), kelebihan: rupiah(langkahTirkah.wasiatButuhIjazah),
@@ -59,6 +60,9 @@ export function babHarta(konteks: Konteks): Bab | undefined {
     daftarBaris.push(buatBaris(cerita(konteks, 'harta.wasiat_dijalankan', {
       pewaris: konteks.sebutan.pewaris(), dipakai: rupiah(langkahTirkah.wasiatDipakai), batas: rupiah(langkahTirkah.wasiatBatas),
     }), ['R01-4']));
+  }
+  if (langkahTirkah.wasiatTakTerpenuhi > 0n && !habis) {
+    daftarBaris.push(buatBaris(cerita(konteks, 'harta.wasiat_melebihi_sisa', { sisa: rupiah(langkahTirkah.sisaSetelahHutang) }), ['R01-4']));
   }
   daftarBaris.push(buatBaris(cerita(konteks, 'harta.dibagi', { bersih: rupiah(langkahTirkah.bersih) }), ['R11-1']));
   return { judul: judulCerita(konteks, 'harta.judul'), daftarBaris, kolom: 'nominal' };

@@ -4,7 +4,7 @@
 
 import type { AlasanFardh, PilihanJadd, IdOrang } from '@waris/engine';
 import { ceritaSisaKeluar, type Bab } from './cerita.js';
-import { sebutKelompok, sebutSemua, type Konteks } from './context.js';
+import { hartaHabis, sebutKelompok, sebutSemua, type Konteks } from './context.js';
 import { rupiah } from './format.js';
 import { babSisaHakDariKonteks } from './sisaHak.js';
 import { narasiNisab } from './nisab.js';
@@ -30,15 +30,20 @@ function babHarta(konteks: Konteks): Bab | undefined {
   const daftarBaris: BarisPenjelasan[] = [];
   if (langkahTirkah.tajhiz > 0n || langkahTirkah.hutang > 0n) {
     daftarBaris.push(buatBaris(ringkas(konteks, 'harta.potongan', {
-      tirkah: istilahUmum(konteks, 'tirkah'), kotor: rupiah(langkahTirkah.kotor), tajhiz: rupiah(langkahTirkah.tajhiz),
-      hutang: rupiah(langkahTirkah.hutang), tersisa: rupiah(langkahTirkah.bersih + langkahTirkah.wasiatDipakai),
+      tirkah: istilahUmum(konteks, 'tirkah'), kotor: rupiah(langkahTirkah.kotor), tajhiz: rupiah(langkahTirkah.tajhizTerbayar),
+      hutang: rupiah(langkahTirkah.hutangTerbayar), tersisa: rupiah(langkahTirkah.sisaSetelahHutang),
     }), langkahTirkah.refs));
   }
-  if (langkahTirkah.wasiatDiminta > 0n) {
+  if (hartaHabis(langkahTirkah)) {
+    daftarBaris.push(buatBaris(ringkas(konteks, 'harta.habis'), langkahTirkah.refs));
+  } else if (langkahTirkah.wasiatDiminta > 0n) {
     const sisipan = { diminta: rupiah(langkahTirkah.wasiatDiminta), batas: rupiah(langkahTirkah.wasiatBatas), dipakai: rupiah(langkahTirkah.wasiatDipakai) };
     daftarBaris.push(buatBaris(langkahTirkah.wasiatButuhIjazah > 0n
       ? ringkas(konteks, 'harta.wasiat.lebih', { ...sisipan, kelebihan: rupiah(langkahTirkah.wasiatButuhIjazah) })
       : ringkas(konteks, 'harta.wasiat.cukup', sisipan), ['R01-4']));
+    if (langkahTirkah.wasiatTakTerpenuhi > 0n) {
+      daftarBaris.push(buatBaris(ringkas(konteks, 'harta.wasiat.melebihi_sisa', { sisa: rupiah(langkahTirkah.sisaSetelahHutang) }), ['R01-4']));
+    }
   }
   daftarBaris.push(buatBaris(ringkas(konteks, 'harta.bersih', { bersih: rupiah(langkahTirkah.bersih) }), ['R11-1']));
   return { judul: judulRingkas(konteks, 'harta.judul'), daftarBaris };

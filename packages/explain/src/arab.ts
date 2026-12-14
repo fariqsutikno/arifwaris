@@ -7,7 +7,7 @@
 import type { AlasanFardh, GrafKeluarga, IdOrang, KodeKhilafOverlay, KunciAhliWaris, PilihanJadd, Ruleset, TujuanSisa } from '@waris/engine';
 import type { Pecahan } from '@waris/math';
 import type { Bab } from './cerita.js';
-import type { Konteks, Langkah } from './context.js';
+import { hartaHabis, type Konteks, type Langkah } from './context.js';
 import { kalimat, susun, teksKamus, type BarisPenjelasan, type Penyusun, type Potongan, type Sisipan } from './segments.js';
 import { istilah, type IdIstilah } from './terms.js';
 
@@ -103,11 +103,12 @@ function babTirkah(konteks: Konteks): Bab | undefined {
   const daftarBaris: BarisPenjelasan[] = [];
   if (tirkah.tajhiz > 0n || tirkah.hutang > 0n) {
     daftarBaris.push(baris(arab(penyusun, 'tirkah.potongan', {
-      tirkah: istilahArab(penyusun, 'tirkah', 'tirkah'), kotor: uang(penyusun, tirkah.kotor), tajhiz: uang(penyusun, tirkah.tajhiz),
-      hutang: uang(penyusun, tirkah.hutang), tersisa: uang(penyusun, tirkah.bersih + tirkah.wasiatDipakai),
+      tirkah: istilahArab(penyusun, 'tirkah', 'tirkah'), kotor: uang(penyusun, tirkah.kotor), tajhiz: uang(penyusun, tirkah.tajhizTerbayar),
+      hutang: uang(penyusun, tirkah.hutangTerbayar), tersisa: uang(penyusun, tirkah.sisaSetelahHutang),
     }), tirkah.refs));
   }
-  if (tirkah.wasiatDiminta > 0n) {
+  // ponytail: kalimat Arab untuk harta habis / wasiat melebihi sisa belum ada (butuh redaksi dari tim keilmuan); wasiat tidak ditulis bila harta habis.
+  if (tirkah.wasiatDiminta > 0n && !hartaHabis(tirkah)) {
     const sisipan = { diminta: uang(penyusun, tirkah.wasiatDiminta), batas: uang(penyusun, tirkah.wasiatBatas), dipakai: uang(penyusun, tirkah.wasiatDipakai) };
     daftarBaris.push(baris(tirkah.wasiatButuhIjazah > 0n
       ? arab(penyusun, 'tirkah.wasiat.lebih', { ...sisipan, kelebihan: uang(penyusun, tirkah.wasiatButuhIjazah) })

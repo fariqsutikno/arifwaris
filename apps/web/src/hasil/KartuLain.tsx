@@ -108,7 +108,7 @@ export function UbinTentang({ namaMadzhab, ringkasan, satuanPembulatan, sembunyi
         <BarisInfo label={t('hasil.madzhab')} nilai={namaMadzhab ?? t('hasil.syafii')} keterangan={namaMadzhab ? t('hitung.madzhab_sumber_kitab', { nama: namaMadzhab }) : t('hasil.syafii_ket')}
           ubah={saatUbahMadzhab && { nama: t('hitung.ganti_madzhab'), saat: saatUbahMadzhab }} />
         <BarisInfo label={t('hitung.harta_yang_dibagi')} nilai={uang(tirkah.bersih)} ubah={saatUbahHarta && { nama: t('hitung.ubah_harta'), saat: saatUbahHarta }}
-          keterangan={<>{t('hasil.rincian_harta', { kotor: uang(tirkah.kotor), jenazah: uang(tirkah.tajhiz), hutang: uang(tirkah.hutang), wasiat: uang(tirkah.wasiatDipakai) })}
+          keterangan={<>{t('hasil.rincian_harta', { kotor: uang(tirkah.kotor), jenazah: uang(tirkah.tajhizTerbayar), hutang: uang(tirkah.hutangTerbayar), wasiat: uang(tirkah.wasiatDipakai) })}
             {tirkah.wasiatButuhIjazah > 0n && <> · {t('hitung.wasiat_dipangkas_ke_batas_1_3', { lebih: uang(tirkah.wasiatButuhIjazah) })}</>}</>} />
         <BarisInfo label={t('hitung.ahli_waris')} nilai={t('hasil.ringkas_ahli_waris', { penerima: angka(String(ringkasan.penerima.length)), tidak: angka(String(ringkasan.terhalang.length)) })}
           ubah={saatUbahAhliWaris && { nama: t('hasil.ubah_baris', { nama: t('hitung.ahli_waris') }), saat: saatUbahAhliWaris }} />

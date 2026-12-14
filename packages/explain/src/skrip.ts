@@ -6,7 +6,7 @@
 
 import type { AlasanFardh, IdOrang } from '@waris/engine';
 import { PERAN_BERPENDAHULU, ceritaArba, opsiKakek, persamaanKotakAshl, teksTujuanSisa, type Bab } from './cerita.js';
-import { sebutKelompok, sebutSemua, type Konteks, type Langkah } from './context.js';
+import { hartaHabis, sebutKelompok, sebutSemua, type Konteks, type Langkah } from './context.js';
 import { rupiah, tulisPecahan } from './format.js';
 import { barisSkrip, buatBaris, denganHitungan, gabungDan, kalimat, labelHitung as labelHitungDiksi, susun, teksKamus, tekankan, type BarisPenjelasan, type JenisLangkah, type Potongan, type Sisipan } from './segments.js';
 import { istilah, istilahNarasi, type IdIstilah } from './terms.js';
@@ -72,14 +72,18 @@ export function babHartaSkrip(konteks: Konteks): HasilSkrip {
     daftarBaris.push(denganHitungan(langkah(konteks, 'hitung', 'harta.kurangi', { ...sisipan, apa: namaApa }, sisipan, refs), namaApa, `${sisipan.sebelum} − ${sisipan.nilai} = ${sisipan.sisa}`));
     sisa -= nilai;
   };
-  if (tirkah.tajhiz > 0n) kurangi('tajhiz', tirkah.tajhiz, tirkah.refs);
-  if (tirkah.hutang > 0n) kurangi('hutang', tirkah.hutang, tirkah.refs);
-  if (sisa === 0n && tirkah.hutang > 0n) daftarBaris.push(langkah(konteks, 'keluarga', 'harta.hutang_habis', {}, {}, tirkah.refs));
-  if (tirkah.wasiatButuhIjazah > 0n) {
+  if (tirkah.tajhizTerbayar > 0n) kurangi('tajhiz', tirkah.tajhizTerbayar, tirkah.refs);
+  if (tirkah.hutangTerbayar > 0n) kurangi('hutang', tirkah.hutangTerbayar, tirkah.refs);
+  if (hartaHabis(tirkah)) daftarBaris.push(langkah(konteks, 'keluarga', 'harta.habis', {}, {}, tirkah.refs));
+  else if (tirkah.wasiatButuhIjazah > 0n) {
     const sisipan = { diminta: rupiah(tirkah.wasiatDiminta), batas: rupiah(tirkah.wasiatBatas), dipakai: rupiah(tirkah.wasiatDipakai) };
     daftarBaris.push(tekankan(langkah(konteks, 'keluarga', 'harta.wasiat_melebihi', { pewaris, ...sisipan, kelebihan: rupiah(tirkah.wasiatButuhIjazah) }, sisipan, ['R01-4']), 'perhatian'));
   }
   if (tirkah.wasiatDipakai > 0n) kurangi('wasiat', tirkah.wasiatDipakai, ['R01-4']);
+  if (tirkah.wasiatTakTerpenuhi > 0n && !hartaHabis(tirkah)) {
+    const sisa = rupiah(tirkah.sisaSetelahHutang);
+    daftarBaris.push(langkah(konteks, 'keluarga', 'harta.wasiat_melebihi_sisa', { sisa }, { sisa }, ['R01-4']));
+  }
   const bersih = rupiah(tirkah.bersih);
   daftarBaris.push(
     denganHitungan(langkah(konteks, 'hitung', 'harta.jadi', { bersih }, { bersih }, ['R11-1']), labelHitung(konteks, 'harta_dibagi'), bersih),

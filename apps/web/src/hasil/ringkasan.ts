@@ -314,7 +314,8 @@ export const tirkahGharqa = (kasus: Kasus, mayit: IdOrang): InputTirkah =>
 function jumlahTirkah(daftar: LangkahTirkah[]): LangkahTirkah {
   const [pertama, ...lain] = daftar;
   if (!pertama) throw new Error('invarian gharqa: tanpa anggota');
-  const BIDANG = ['kotor', 'tajhiz', 'hutang', 'wasiatDiminta', 'wasiatBatas', 'wasiatDipakai', 'wasiatButuhIjazah', 'bersih'] as const;
+  const BIDANG = ['kotor', 'tajhiz', 'hutang', 'wasiatDiminta', 'wasiatBatas', 'wasiatDipakai', 'wasiatButuhIjazah', 'bersih',
+    'tajhizTerbayar', 'tajhizTakTertutup', 'hutangTerbayar', 'hutangTakTertutup', 'sisaSetelahHutang', 'wasiatTakTerpenuhi'] as const;
   return lain.reduce((jumlah, satu) => ({ ...jumlah, ...Object.fromEntries(BIDANG.map(bidang => [bidang, jumlah[bidang] + satu[bidang]])) }), pertama!);
 }
 

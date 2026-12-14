@@ -153,6 +153,37 @@ describe('kasus 12 — akdariyyah', () => {
   });
 });
 
+describe('potongan tirkah melebihi harta (LAB-052, LAB-009, LAB-053)', () => {
+  const JUTA = 1_000_000n;
+  const denganTirkah = (tirkah: { kotor: bigint; tajhiz: bigint; hutang: bigint; wasiat: bigint }) => ({ ...bab16.caseNominal.input, tirkah });
+  const harta = (tirkah: Parameters<typeof denganTirkah>[0], mode?: 'ringkas') => jelaskanKasus(denganTirkah(tirkah), mode).daftarBab[0]!.daftarBaris.map(keTeksBiasa);
+
+  test('LAB-052: hutang terbayar dibatasi sisa, harta habis, tanpa angka negatif', () => {
+    const teks = harta({ kotor: 100n * JUTA, tajhiz: 60n * JUTA, hutang: 50n * JUTA, wasiat: 0n });
+    expect(teks).toEqual([
+      'Sebelum dibagi, harta peninggalan (tirkah) Rp100.000.000 dipakai dulu untuk biaya pengurusan jenazah Rp60.000.000 dan melunasi hutang Rp40.000.000, sehingga tersisa Rp0.',
+      'Harta habis untuk biaya jenazah dan hutang, jadi tidak ada wasiat dan pembagian waris.',
+      'Harta yang dibagi kepada ahli waris: Rp0.',
+    ]);
+  });
+
+  test('LAB-009: hutang melebihi harta, wasiat tidak dijalankan', () => {
+    const teks = harta({ kotor: 100n * JUTA, tajhiz: 0n, hutang: 150n * JUTA, wasiat: 50n * JUTA });
+    expect(teks.join(' ')).not.toMatch(/Rp150|dijalankan karena/);
+    expect(teks[1]).toBe('Harta habis untuk biaya jenazah dan hutang, jadi tidak ada wasiat dan pembagian waris.');
+    expect(harta({ kotor: 100n * JUTA, tajhiz: 0n, hutang: 150n * JUTA, wasiat: 50n * JUTA }, 'ringkas').join(' ')).not.toMatch(/Rp150|dijalankan/);
+  });
+
+  test('LAB-053: wasiat melebihi sisa, ijazah hanya sampai sisa', () => {
+    expect(harta({ kotor: 100n * JUTA, tajhiz: 0n, hutang: 0n, wasiat: 200n * JUTA })).toEqual([
+      'Wasiat almarhum sebesar Rp200.000.000 melebihi batas sepertiga harta (Rp33.333.333), jadi yang dijalankan hanya Rp33.333.333. '
+        + 'Kelebihan Rp66.666.667 baru boleh dijalankan jika semua ahli waris menyetujuinya (ijazah).',
+      'Bagian wasiat di atas Rp100.000.000 tidak bisa dipenuhi dari tirkah.',
+      'Harta yang dibagi kepada ahli waris: Rp66.666.667.',
+    ]);
+  });
+});
+
 describe('nominal dan selisih pembulatan', () => {
   const e = jelaskanKasus({ ...bab16.caseNominal.input, pembulatan: { satuan: 1000n } });
 

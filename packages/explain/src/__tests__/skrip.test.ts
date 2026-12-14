@@ -19,6 +19,23 @@ function langkahDari(fixture: typeof case01, idTahap: string): Langkah[] {
 const jenisDari = (daftar: Langkah[]) => daftar.map(satu => satu.jenis);
 const teksNarasi = (satu: Langkah) => keTeksBiasa(satu.narasi);
 
+describe('skrip harta: potongan melebihi harta (LAB-052, LAB-053)', () => {
+  const dengan = (tirkah: { kotor: bigint; tajhiz: bigint; hutang: bigint; wasiat: bigint }) => ({ ...caseNominal, input: { ...caseNominal.input, tirkah } });
+  const JUTA = 1_000_000n;
+
+  it('LAB-052: pengurangan memakai nilai terbayar, tanpa sisa negatif, lalu kalimat harta habis', () => {
+    const teks = langkahDari(dengan({ kotor: 100n * JUTA, tajhiz: 60n * JUTA, hutang: 50n * JUTA, wasiat: 0n }), 'harta').map(teksNarasi).join('\n');
+    expect(teks).not.toContain('−');
+    expect(teks).toContain('Harta Rp40.000.000 dikurangi hutang Rp40.000.000, tersisa Rp0.');
+    expect(teks).toContain('Harta habis untuk biaya jenazah dan hutang, jadi tidak ada wasiat dan pembagian waris.');
+  });
+
+  it('LAB-053: wasiat di atas sisa disebut tak terpenuhi', () => {
+    const teks = langkahDari(dengan({ kotor: 100n * JUTA, tajhiz: 0n, hutang: 0n, wasiat: 200n * JUTA }), 'harta').map(teksNarasi).join('\n');
+    expect(teks).toContain('Bagian wasiat di atas Rp100.000.000 tidak bisa dipenuhi dari tirkah.');
+  });
+});
+
 describe('skrip belajar kasus biasa', () => {
   it('C16-01: tiap tahap berpola pertanyaan, dasar, keluarga, logika, hitungan, jembatan', () => {
     expect(jenisDari(langkahDari(case01, 'ahliWaris'))).toEqual(['peta', 'tanya', 'keluarga', 'jembatan']);

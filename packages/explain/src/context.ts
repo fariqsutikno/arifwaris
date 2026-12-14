@@ -8,6 +8,10 @@ import { gabungDan, type Penyusun, type Potongan } from './segments.js';
 export type HasilOk = Extract<HasilEngine, { status: 'OK' }>;
 export type Langkah<K extends LangkahJejak['jenis']> = Extract<LangkahJejak, { jenis: K }>;
 
+/** [R01-1] bab 1.5: jenazah dan hutang menghabiskan tirkah → tidak ada wasiat dan pembagian. */
+export const hartaHabis = (tirkah: Langkah<'TIRKAH'>): boolean =>
+  tirkah.sisaSetelahHutang === 0n && (tirkah.tajhiz > 0n || tirkah.hutang > 0n);
+
 export interface Konteks {
   hasil: HasilOk;
   /** Kamus diksi + bahasa; semua kalimat bab disusun lewat ini. */

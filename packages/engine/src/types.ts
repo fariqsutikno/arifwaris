@@ -165,8 +165,11 @@ export type LangkahJejak = { tahap: Tahap; refs: string[] } & (
   | { jenis: 'KASUS_KHUSUS'; nama: 'umariyyatain' | 'musyarrakah' | 'akdariyyah' | 'muaddah' }
   // Cabang overlay madzhab yang hasilnya berbeda dari [SYF] untuk orang itu; refs = [kode].
   | { jenis: 'KHILAF_MADZHAB'; kode: KodeKhilafOverlay; ruleset: Ruleset; idOrang: IdOrang[] }
+  // tajhiz/hutang/wasiatDiminta = isian pengguna; *Terbayar dan seterusnya = hasil potongTirkah (tiap pos dibatasi sisa sebelumnya).
   | { jenis: 'TIRKAH'; kotor: Uang; tajhiz: Uang; hutang: Uang; wasiatDiminta: Uang; wasiatBatas: Uang;
-      wasiatDipakai: Uang; wasiatButuhIjazah: Uang; bersih: Uang }
+      wasiatDipakai: Uang; wasiatButuhIjazah: Uang; bersih: Uang;
+      tajhizTerbayar: Uang; tajhizTakTertutup: Uang; hutangTerbayar: Uang; hutangTakTertutup: Uang;
+      sisaSetelahHutang: Uang; wasiatTakTerpenuhi: Uang }
   // ashl/juzSahm: nisab arba' (a = hasil sejauh ini, b = bilangan berikutnya).
   // inkisar: a = saham kelompok, b = ru'us, hasil = simpanan (ru'us ÷ FPB; 1 bila habis).
   // raddVsSisa: a = sisa zawjiyyah, b = ashl radd, hasil = ashl akhir.

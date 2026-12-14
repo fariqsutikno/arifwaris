@@ -42,6 +42,9 @@ export function hitungTirkah(tirkah: InputTirkah): { bersih: Uang; jejak: Extrac
       kotor: tirkah.kotor, tajhiz: tirkah.tajhiz, hutang: tirkah.hutang,
       wasiatDiminta: tirkah.wasiat, wasiatBatas: potongan.sisaSetelahHutang / 3n, wasiatDipakai: potongan.wasiatTerbayar,
       wasiatButuhIjazah: potongan.ijazahKelebihan, bersih: potongan.bersih,
+      tajhizTerbayar: potongan.tajhizTerbayar, tajhizTakTertutup: potongan.tajhizTakTertutup,
+      hutangTerbayar: potongan.hutangTerbayar, hutangTakTertutup: potongan.hutangTakTertutup,
+      sisaSetelahHutang: potongan.sisaSetelahHutang, wasiatTakTerpenuhi: potongan.wasiatTakTerpenuhi,
     },
   };
 }

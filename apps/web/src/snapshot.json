@@ -32349,6 +32349,62 @@
    "id": "Boleh pakai nama samaran.",
    "ar": null,
    "versiTerbit": 873
+  },
+  {
+   "kunci": "narasi.cerita.harta.habis",
+   "halaman": "narasi",
+   "id": "Harta habis untuk biaya jenazah dan hutang, jadi tidak ada wasiat dan pembagian waris.",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "narasi.cerita.harta.wasiat_melebihi_sisa",
+   "halaman": "narasi",
+   "id": "Bagian wasiat di atas {sisa} tidak bisa dipenuhi dari tirkah.",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "narasi.ringkas.harta.habis",
+   "halaman": "narasi",
+   "id": "Harta habis untuk biaya jenazah dan hutang, jadi tidak ada wasiat dan pembagian waris.",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "narasi.ringkas.harta.wasiat.melebihi_sisa",
+   "halaman": "narasi",
+   "id": "Bagian wasiat di atas {sisa} tidak bisa dipenuhi dari tirkah.",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "narasi.langkah.harta.habis.narasi",
+   "halaman": "narasi",
+   "id": "Harta habis untuk biaya jenazah dan hutang, jadi tidak ada wasiat dan pembagian waris.",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "narasi.langkah.harta.habis.papan",
+   "halaman": "narasi",
+   "id": "Tidak ada yang dibagi",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "narasi.langkah.harta.wasiat_melebihi_sisa.narasi",
+   "halaman": "narasi",
+   "id": "Bagian wasiat di atas {sisa} tidak bisa dipenuhi dari tirkah.",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "narasi.langkah.harta.wasiat_melebihi_sisa.papan",
+   "halaman": "narasi",
+   "id": "Wasiat di atas {sisa} tidak terpenuhi",
+   "ar": null,
+   "versiTerbit": 873
   }
  ]
 }
