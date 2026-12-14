@@ -30,7 +30,9 @@ export function KartuMayit({ kasus, idMayit, nomor, ubah }: Props) {
       </h2>
       {nomor > 1 && <p className="keterangan">{t('hitung.latihan.wafat_sesudah_sebelumnya')}</p>}
       <LangkahAhliWaris graf={kasus.graf} idMayit={idMayit} ubahGraf={ubahGraf => ubah(k => ({ ...k, graf: ubahGraf(k.graf) }))} />
-      <div className="chip-orang">
+      <h3 id={`judul-wafat-${idMayit}`} className="judul-bagian-kecil">{t('hitung.latihan.wafat_sebelum_judul')}</h3>
+      <p className="keterangan">{t('hitung.latihan.wafat_sebelum_petunjuk')}</p>
+      <div className="chip-orang" role="group" aria-labelledby={`judul-wafat-${idMayit}`}>
         {labelOrangDiKartu(kasus, idMayit).map(({ id, label }) => {
           const bertanda = kasus.urutanWafat.includes(id);
           return (

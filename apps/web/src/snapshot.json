@@ -33028,6 +33028,20 @@
    "id": "Harta yang dibagi: harta {pewaris} {kotor} dikurangi biaya jenazah, utang, dan wasiat {potongan}, jadi {bersih}.",
    "ar": null,
    "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.latihan.wafat_sebelum_judul",
+   "halaman": "hitung",
+   "id": "Ada yang wafat sebelum harta dibagi?",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.latihan.wafat_sebelum_petunjuk",
+   "halaman": "hitung",
+   "id": "Ketuk nama orangnya untuk menandai. Keluarganya lalu muncul sebagai kartu baru di bawah.",
+   "ar": null,
+   "versiTerbit": 873
   }
  ]
 }
