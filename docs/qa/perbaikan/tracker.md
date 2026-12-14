@@ -178,8 +178,8 @@ Format baris selesai: `- [x] Txxx ... — commit abc1234 · cek: #/rute langkah 
 - [x] T049 Putar otomatis dengan suara, bila ucapan gaga / Penyaluran dua pengaturan suara — HSL-054, HSL-056
   Selesai HSL-054, HSL-056: ecef2a04 · cek: Putar sinema dengan suara; galat mesin suara kini lanjut sesudah lama baca (batas cadangan 3x). Suara sinema mengikuti pengaturan global (Hitung kasus + 'ikut' = bisu); tombol Lainnya menimpa sesi ini saja. Tanpa kunci diksi.
 - [ ] T050 Sinema, tahap penggabungan munasakhat (M2 tah / Tabel faraidh di Hasil (TabelFaraidh.tsx) — HSL-057, HSL-080
-- [ ] T051 Semua tabel faraidh kecuali tabel Latihan: Ha / Layar penuh: geser dengan keyboard — HSL-081, HSL-086
-- [ ] T052 Layar penuh di layar sentuh / Layar penuh: "Pas ke layar" pada keluarga bes — HSL-087, HSL-089
+- [~] T051 Semua tabel faraidh kecuali tabel Latihan: Ha / Layar penuh: geser dengan keyboard — HSL-081, HSL-086
+- [~] T052 Layar penuh di layar sentuh / Layar penuh: "Pas ke layar" pada keluarga bes — HSL-087, HSL-089
 - [x] T053 Membuka Sinema (#/hitung/<id>, Langkah demi l / Seluruh Sinema, papan keyboard — HSL-096, HSL-097
   Selesai HSL-096, HSL-097: 5c7b4458 (HSL-097 sudah beres di 226bb6a3: pintasan di document) · cek: Sinema → fokus awal di Putar (teks: Lanjut), Spasi memutar/jeda, klik area kosong lalu Panah/Esc tetap bekerja. Tanpa kunci diksi.
 - [x] T054 Panel "Lainnya" saat Sinema diputar / Tombol Kembali sampai langkah 1 (Sinema, semu — HSL-098, HSL-099
