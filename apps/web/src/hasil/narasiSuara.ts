@@ -9,7 +9,10 @@ const MIN_BACA_MS = 2200;
 /** Batas cadangan: mesin suara yang macet tanpa `onend` tak boleh mengunci putar otomatis (HSL-054). */
 const BATAS_UCAPAN_KALI_BACA = 3;
 
-export const lamaBacaMs = (teks: string, kecepatan: number): number => Math.max(MIN_BACA_MS, teks.length * MS_PER_HURUF) / kecepatan;
+/** Batas atas: kalimat yang amat panjang tak boleh menahan layar berpuluh detik (HSL-114). */
+const MAKS_BACA_MS = 20_000;
+
+export const lamaBacaMs = (teks: string, kecepatan: number): number => Math.min(MAKS_BACA_MS, Math.max(MIN_BACA_MS, teks.length * MS_PER_HURUF)) / kecepatan;
 
 /** Rupiah dan pecahan diucapkan sebagai kata ("Rp37.500.000" → "37.500.000 rupiah", "9/72" → "9 per 72"). */
 export const teksUcapan = (teks: string): string =>
@@ -21,19 +24,26 @@ const suaraIndonesia = (): SpeechSynthesisVoice | undefined => mesin()?.getVoice
 /** `saatSelesai` dipanggil sekali: saat ucapan tuntas, saat mesin suara melapor galat (menunggu selama lama baca), atau saat batas cadangan habis. Dibatalkan = tak dipanggil. Mengembalikan pembatal. */
 export function ucapkan(teks: string, kecepatan: number, saatSelesai: () => void): () => void {
   const suara = suaraIndonesia();
-  const ucapan = new SpeechSynthesisUtterance(teksUcapan(teks));
-  ucapan.lang = BAHASA_SUARA;
-  ucapan.rate = kecepatan;
-  if (suara) ucapan.voice = suara;
+  // HSL-114: suara jaringan Chrome berhenti sekitar 15 detik tanpa `onend`, jadi teks panjang diucapkan per kalimat, masing-masing dengan batas cadangan sendiri.
+  const kalimat = teksUcapan(teks).split(/(?<=[.!?])\s+/).filter(Boolean);
   let batal = false;
   let waktu = 0;
   const selesai = () => { window.clearTimeout(waktu); if (!batal) { batal = true; saatSelesai(); } };
-  const bacaMs = lamaBacaMs(teks, kecepatan);
-  ucapan.onend = selesai;
-  ucapan.onerror = () => { if (!batal) { window.clearTimeout(waktu); waktu = window.setTimeout(selesai, bacaMs); } };
-  waktu = window.setTimeout(selesai, bacaMs * BATAS_UCAPAN_KALI_BACA);
+  const ucapkanKe = (urut: number) => {
+    if (urut >= kalimat.length) { selesai(); return; }
+    const ucapan = new SpeechSynthesisUtterance(kalimat[urut]);
+    ucapan.lang = BAHASA_SUARA;
+    ucapan.rate = kecepatan;
+    if (suara) ucapan.voice = suara;
+    const bacaMs = lamaBacaMs(kalimat[urut]!, kecepatan);
+    const berikut = () => { window.clearTimeout(waktu); if (!batal) ucapkanKe(urut + 1); };
+    ucapan.onend = berikut;
+    ucapan.onerror = () => { if (!batal) { window.clearTimeout(waktu); waktu = window.setTimeout(berikut, bacaMs); } };
+    waktu = window.setTimeout(berikut, bacaMs * BATAS_UCAPAN_KALI_BACA);
+    mesin()!.speak(ucapan);
+  };
   mesin()!.cancel();
-  mesin()!.speak(ucapan);
+  ucapkanKe(0);
   return () => { batal = true; window.clearTimeout(waktu); mesin()?.cancel(); };
 }
 
