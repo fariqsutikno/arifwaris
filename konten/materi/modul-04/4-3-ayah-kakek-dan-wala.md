@@ -178,12 +178,12 @@ rujukan: R05-7, R05-8
 ```soal
 kode: K-4.3-3
 tingkat: menengah
-tanya: Ibu, ayah, dan dua anak perempuan hadir. Siapa yang mengambil sisa setelah bagian pasti, dan mengapa?
+tanya: Ibu, ayah, dan satu anak perempuan hadir. Siapa yang mengambil sisa setelah bagian pasti, dan mengapa?
 * Ayah, karena keturunannya hanya perempuan | Tepat. Ayah mendapat 1/6 lalu mengambil sisa bila ada ([[#2]]).
-- Tidak seorang pun, karena sisa tidak pernah ada | Belum tepat. Bagian pasti dihitung dulu; sisa baru diketahui sesudahnya ([[#2]]).
-- Dua anak perempuan, karena 2:1 | Belum tepat. Anak perempuan tidak menjadi ashabah di sini; mereka mendapat bagian pasti ([[#3]]).
-pembahasan: Dua anak perempuan 2/3, ibu 1/6, ayah 1/6; jika masih ada sisa, ayah mengambilnya karena hanya ada keturunan perempuan.
-rujukan: R04-5
+- Tidak seorang pun, karena sisa tidak pernah ada | Belum tepat. Ibu 1/6, ayah 1/6, anak perempuan 1/2: jumlahnya 5/6, jadi masih ada sisa 1/6 ([[#2]]).
+- Anak perempuan, karena ia keturunan | Belum tepat. Anak perempuan sendirian mendapat bagian pasti 1/2, bukan sisa ([[#3]]).
+pembahasan: Anak perempuan 1/2, ibu 1/6, ayah 1/6; sisa 1/6 diambil ayah sebagai ashabah karena keturunan almarhum hanya perempuan. Ayah menerima 1/6 + 1/6 = 1/3.
+rujukan: R04-4, R04-5, R04-11
 ```
 
 ```soal
