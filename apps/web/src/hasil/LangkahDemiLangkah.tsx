@@ -152,7 +152,8 @@ export function LangkahDemiLangkah({ linimasa: linimasaAsli, babak, ringkasanAkh
   const maju = () => { if (terakhir) saatTutup(); else setIndeks(indeks + 1); };
   const mundur = () => setIndeks(Math.max(0, indeks - 1));
   const keTahap = (nomorTahap: number) => {
-    setIndeks(urutan.findIndex(satu => satu.tahap === nomorTahap));
+    const tujuan = urutan.findIndex(satu => satu.tahap === nomorTahap);
+    if (tujuan >= 0) setIndeks(tujuan); // HSL-112: tahap tanpa langkah tak punya tujuan
     setSemua(false);
     setLainnyaTerbuka(false);
   };
@@ -213,7 +214,7 @@ export function LangkahDemiLangkah({ linimasa: linimasaAsli, babak, ringkasanAkh
           </div>
         )}
         <div className="kemajuan-ldl">
-          {linimasa.tahap.map((satu, nomor) => (
+          {linimasa.tahap.map((satu, nomor) => satu.langkah.length > 0 && (
             <button key={nomor} type="button" className="ruas" style={{ flex: satu.langkah.length }} onClick={() => keTahap(nomor)}
               aria-label={`${t('langkah.tahap_dari', { nomor: angka(String(nomor + 1)), total: angka(String(linimasa.tahap.length)) })}: ${satu.judul}`}>
               {satu.langkah.map((_, langkah) => {
@@ -237,7 +238,7 @@ export function LangkahDemiLangkah({ linimasa: linimasaAsli, babak, ringkasanAkh
           <div className="atas-lainnya"><b>{t('langkah.lainnya')}</b><button type="button" className="tautan-ldl" onClick={() => setLainnyaTerbuka(false)}>{t('umum.tutup')}</button></div>
           <p className="sub-lainnya">{t('langkah.lompat_ke_tahap')}</p>
           <div className="tahapan-lainnya">
-            {linimasa.tahap.map((satu, nomor) => (
+            {linimasa.tahap.map((satu, nomor) => satu.langkah.length > 0 && (
               <button key={nomor} type="button" aria-current={!semua && nomor === posisi.tahap} onClick={() => keTahap(nomor)}>{angka(String(nomor + 1))}. {satu.judul}</button>
             ))}
           </div>

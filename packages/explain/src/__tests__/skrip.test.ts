@@ -36,6 +36,21 @@ describe('skrip harta: potongan melebihi harta (LAB-052, LAB-053)', () => {
   });
 });
 
+describe('skrip hasil: keluarga besar (HSL-113)', () => {
+  it('orang bersaham sama (≥5) disebut sekali dengan "masing-masing"; di bawah itu tetap satu per satu', () => {
+    const anak = (jumlah: number) => {
+      const daftar = Array.from({ length: jumlah }, (_, urut) => orangBab16(`S${urut}`, 'L', { idAyah: 'D' }));
+      const graf = { idPewaris: 'D', orang: { D: orangBab16('D', 'L', { statusHidup: 'wafat' }), ...Object.fromEntries(daftar.map(orang => [orang.id, orang])) }, pernikahan: [] };
+      const hasil = hitung(inputBab16(graf));
+      if (hasil.status !== 'OK') throw new Error('kasus tidak OK');
+      return susunLinimasa(hasil, graf, { kamus: kamusSnapshot });
+    };
+    const ringkas = (jumlah: number) => anak(jumlah).tahap.find(tahap => tahap.id === 'hasil')!.langkah.at(-1)!;
+    expect(teksNarasi(ringkas(6))).toMatch(/masing-masing 1\/6/);
+    expect(teksNarasi(ringkas(3))).not.toMatch(/masing-masing/);
+  });
+});
+
 describe('skrip belajar kasus biasa', () => {
   it('C16-01: tiap tahap berpola pertanyaan, dasar, keluarga, logika, hitungan, jembatan', () => {
     expect(jenisDari(langkahDari(case01, 'ahliWaris'))).toEqual(['peta', 'tanya', 'keluarga', 'jembatan']);

@@ -32846,6 +32846,20 @@
    "id": "Saudari tak boleh melebihi kakek, tapi tak boleh gugur",
    "ar": null,
    "versiTerbit": 873
+  },
+  {
+   "kunci": "narasi.langkah.hasil.ringkas_banyak",
+   "halaman": "narasi",
+   "id": "{siapa}, masing-masing {saham}/{penyebut}",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "narasi.langkah.tashih.rincian_banyak_titik",
+   "halaman": "narasi",
+   "id": "{siapa}: masing-masing {saham} potong",
+   "ar": null,
+   "versiTerbit": 873
   }
  ]
 }

@@ -673,8 +673,8 @@ function barisTashih(konteks: Konteks, daftarInkisar: Inkisar[], tashih: Langkah
   for (const { satu, anggota, siapa, satuan } of kelompok) {
     const barisKelompok = konteks.hasil.tabel.baris.find(barisTabel => barisTabel.kelompok === satu.kelompok)!;
     const total = satu.a * pengali;
-    const rincian = gabungDan(penyusun, anggota.map(id =>
-      susun(penyusun, kunciKamus('tashih.rincian_orang_titik'), { siapa: konteks.sebutan.sebut([id]), saham: barisKelompok.perOrang[id]!.saham })));
+    const perOrangKelompok = Object.fromEntries(anggota.map(id => [id, barisKelompok.perOrang[id]!]));
+    const rincian = gabungDan(penyusun, ringkasPerSaham(konteks, perOrangKelompok, 'tashih.rincian_orang_titik', 'tashih.rincian_banyak_titik'));
     daftarBaris.push(denganHitungan(langkah(konteks, 'hitung', 'tashih.dibagi', { kelompok: siapa, saham: satu.a, pengali, total, ruus: satu.b, satuan, per: total / satu.b, rincian },
       { total, ruus: satu.b, per: total / satu.b, satuan }, tashih.refs), siapa, `${total} ÷ ${satu.b} = ${total / satu.b}`));
   }
@@ -685,6 +685,17 @@ function barisTashih(konteks: Konteks, daftarInkisar: Inkisar[], tashih: Langkah
 }
 
 // ─── Hasil akhir dan ringkasan ────────────────────────────────────────────────
+
+/** Mulai sebanyak ini orang bersaham sama, kalimat ringkasan menyebut mereka sekali ("30 anak laki-laki masing-masing 14/712"), supaya keluarga besar tetap terbaca (HSL-113). */
+const MIN_ORANG_DIRINGKAS_SEKALIGUS = 5;
+
+function ringkasPerSaham(konteks: Konteks, perOrang: Record<string, { saham: bigint }>, kunciSatu: string, kunciBanyak: string, penyebut?: bigint): Potongan[][] {
+  const perSaham = new Map<bigint, string[]>();
+  for (const [id, { saham }] of Object.entries(perOrang)) perSaham.set(saham, [...(perSaham.get(saham) ?? []), id]);
+  return [...perSaham].flatMap(([saham, ids]) => ids.length >= MIN_ORANG_DIRINGKAS_SEKALIGUS
+    ? [susun(konteks.penyusun, kunciKamus(kunciBanyak), { siapa: konteks.sebutan.sebut(ids), saham, ...(penyebut && { penyebut }) })]
+    : ids.map(id => susun(konteks.penyusun, kunciKamus(kunciSatu), { siapa: konteks.sebutan.sebut([id]), saham, ...(penyebut && { penyebut }) })));
+}
 
 export function babHasilSkrip(konteks: Konteks): HasilSkrip {
   const { tabel, pembulatan, sisaKeluar } = konteks.hasil;
@@ -697,11 +708,10 @@ export function babHasilSkrip(konteks: Konteks): HasilSkrip {
     daftarBaris.push(denganHitungan(langkah(konteks, 'hitung', 'hasil.satu_potong', sisipan, sisipan, ['R11-1']),
       labelHitung(konteks, 'satu_potong'), `${bersih} ÷ ${penyebut} = ${sisipan.nilai}`));
   }
-  const ringkasan: Potongan[][] = [];
+  const ringkasan: Potongan[][] = tabel.baris.flatMap(barisTabel => ringkasPerSaham(konteks, barisTabel.perOrang, 'hasil.ringkas_orang', 'hasil.ringkas_banyak', penyebut));
   for (const barisTabel of tabel.baris) {
     for (const [id, { saham, nominal }] of Object.entries(barisTabel.perOrang)) {
       const siapa = konteks.sebutan.sebut([id]);
-      ringkasan.push(susun(konteks.penyusun, kunciKamus('hasil.ringkas_orang'), { siapa, saham, penyebut }));
       if (saham === 0n) {
         const nol = susun(konteks.penyusun, 'narasi.cerita.hasil.orang_nol', { siapa });
         daftarBaris.push({ ...buatBaris(nol, ['R11-1'], [id]), jenis: 'hitung', papan: nol });
