@@ -20,6 +20,8 @@
     "konten:ekspor": "pnpm --filter @waris/skrip ekspor",
     "konten:pulihkan": "pnpm --filter @waris/skrip pulihkan",
     "diksi:tambah": "pnpm --filter @waris/skrip diksi:tambah",
+    "diksi:ar-impor": "pnpm --filter @waris/skrip diksi:ar-impor",
+    "diksi-ar:paket": "pnpm --filter @waris/skrip diksi-ar:paket",
     "materi:cek": "vite-node scripts/materi-cek.ts --",
     "soal:cek": "vite-node scripts/soal-cek.ts --",
     "soal:impor": "vite-node scripts/soal-impor/main.ts --",
