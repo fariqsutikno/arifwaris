@@ -5,11 +5,15 @@
 import type { RepositoriBagikan } from '@waris/data';
 import { antre } from './akun/antrean';
 import { sudahDibagikan, tandaiDibagikan } from './bagikanLokal';
-import type { Kasus } from './kasus';
+import { keJson, muatLokal, simpanLokal, type Kasus } from './kasus';
 import { MASA_SIMPAN, bacaRiwayat, catatRiwayat, hapusRiwayat, ringkasKasus, type EntriRiwayat, type SumberRiwayat } from './riwayat';
 import { bacaTersimpan, hapusTersimpan, simpanKasus } from './tersimpan';
 
 const HARI = 24 * 60 * 60 * 1000;
+
+/** Pemberitahuan ke Aplikasi: kasus ini baru dihapus, jadi salinannya di memori tidak boleh ditawarkan lagi (LAB-010). */
+export const PERISTIWA_KASUS_DIHAPUS = 'arif-waris:kasus-dihapus';
+export interface RincianKasusDihapus { id: string; json: string | null }
 
 export interface KasusKu {
   id: string;
@@ -72,6 +76,7 @@ export function hapusKasus(id: string, bagikan?: Pick<RepositoriBagikan, 'berhen
   };
   hapusRiwayat(id);
   hapusTersimpan(id);
+  umumkanKasusDihapus(id, cadangan.entriRiwayat?.kasus ?? cadangan.tersimpan?.kasus ?? null);
   // Tanpa akses akun tautan belum bisa dihentikan, jadi penandanya dibiarkan agar tidak terlupa.
   if (bagikan && sudahDibagikan(id)) {
     tandaiDibagikan(id, false);
@@ -79,6 +84,14 @@ export function hapusKasus(id: string, bagikan?: Pick<RepositoriBagikan, 'berhen
     bagikan.berhenti(id).catch(() => antre({ tabel: 'hentikan_bagikan', idRiwayat: id }));
   }
   return cadangan;
+}
+
+// Simpanan otomatis kasus berjalan (`arif-waris:kasus`) ikut dibersihkan bila isinya kasus yang dihapus, kalau tidak hero Lanjutkan menawarkannya lagi.
+function umumkanKasusDihapus(id: string, kasus: Kasus | null): void {
+  const json = kasus ? keJson(kasus) : null;
+  const lokal = muatLokal();
+  if (json && lokal && keJson(lokal) === json) simpanLokal(null);
+  window.dispatchEvent(new CustomEvent<RincianKasusDihapus>(PERISTIWA_KASUS_DIHAPUS, { detail: { id, json } }));
 }
 
 /** Urungkan hapusKasus: menulis ulang riwayat dan Tersimpan (ikut antre ke akun lagi). */

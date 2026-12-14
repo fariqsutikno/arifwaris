@@ -56,7 +56,7 @@ import { TAUTAN_KALKULATOR, bacaRute, tautanKasus, tautanLatihan, tautanSoal, us
 import { KepalaHalaman } from './ui/KepalaHalaman';
 import { Dok } from './ui/Dok';
 import { Toast, type IsiToast } from './ui/Toast';
-import { hapusKasus, pulihkanKasus } from './kasusmu';
+import { PERISTIWA_KASUS_DIHAPUS, hapusKasus, pulihkanKasus, type RincianKasusDihapus } from './kasusmu';
 import { usePenjaga } from './ui/Penjaga';
 import { PembaruanKonten } from './ui/PembaruanKonten';
 import { kasusDariSoal } from '@waris/latihan';
@@ -163,9 +163,11 @@ export function Aplikasi() {
   const kasusTerakhir = adalahKasusPengguna(sumberSesi) ? muatLokalAtau(kasus) : muatLokal();
   const rute = useRute();
   const diKalkulator = rute.halaman === 'kalkulator';
+  const idKasusDiUrl = rute.halaman === 'kalkulator' ? rute.kasus?.id : undefined;
   // URL mengikuti posisi kasus; replaceState tidak memicu hashchange dan tidak menambah riwayat browser.
   useEffect(() => {
-    if (!diKalkulator) return;
+    // Alamat kasus lain sedang dibuka (efek pemulihan di bawah): jangan timpa dengan kasus lama (LAB-102).
+    if (!diKalkulator || (idKasusDiUrl && idKasusDiUrl !== idSesi)) return;
     // Soal punya alamat sendiri (bukan id sesi): sesinya tidak masuk riwayat, jadi muat ulang harus membuka soalnya lagi.
     const tautan = sumberSesi.jenis === 'latihan' && kasus && layar !== 'awal'
       ? tautanSoal(sumberSesi.kode) : tautanKasus(idSesi, { layar, langkah: keadaan.langkah, ada: !!kasus });
@@ -181,7 +183,6 @@ export function Aplikasi() {
     window.location.hash = tautanLatihan('hitung');
   }, [kodeSoalDiUrl]);
   // Tautan/hash ke kasus lain di tab yang sama: URL jadi sumber, sama seperti muat ulang.
-  const idKasusDiUrl = rute.halaman === 'kalkulator' ? rute.kasus?.id : undefined;
   useEffect(() => {
     if (!idKasusDiUrl || idKasusDiUrl === idSesi) return;
     const dariUrl = pulihDariUrl(window.location.hash, bacaTujuan());
@@ -192,6 +193,18 @@ export function Aplikasi() {
     setSumberSesi(dariUrl.sumber);
     kirimAsli({ jenis: 'PULIHKAN', keadaan: dariUrl.keadaan });
   }, [idKasusDiUrl]);
+  // Kasus dihapus dari Kasusmu: salinannya di memori ikut dibuang supaya Beranda/Hitung tidak menawarkannya lagi (LAB-010).
+  useEffect(() => {
+    const saatDihapus = (peristiwa: Event) => {
+      const { id, json } = (peristiwa as CustomEvent<RincianKasusDihapus>).detail;
+      if (id !== idSesi && !(json && keadaan.kasus && keJson(keadaan.kasus) === json)) return;
+      simpanLokal(null);
+      mulaiSesiBaru();
+      kirimAsli({ jenis: 'ULANGI' });
+    };
+    window.addEventListener(PERISTIWA_KASUS_DIHAPUS, saatDihapus);
+    return () => window.removeEventListener(PERISTIWA_KASUS_DIHAPUS, saatDihapus);
+  }, [idSesi, keadaan.kasus]);
   const daftarTur = diKalkulator ? TUR[layar] ?? [] : [];
   // Keluar dari Hitung saat ada kasus di wizard/hasil: tanya dulu, dan beri tahu di mana kasusnya bisa dilanjutkan.
   const belumSelesai = !!kasus && layar !== 'awal' && layar !== 'hasil' && !kasusLengkap(kasus);
