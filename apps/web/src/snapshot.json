@@ -32244,6 +32244,20 @@
    "id": "Paling banyak {jumlah} untuk peran ini.",
    "ar": null,
    "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.kanvas.belum_didukung",
+   "halaman": "hitung",
+   "id": "Belum didukung kalkulator ini: perbudakan, murtad, anak li'an atau anak zina, dan wala' (orang yang memerdekakan almarhum). Kalau kasusmu memuat salah satunya, hasil di sini tidak berlaku untuk kasus itu.",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.kanvas.belum_didukung_tautan",
+   "halaman": "hitung",
+   "id": "Baca pelajaran penghalang waris",
+   "ar": null,
+   "versiTerbit": 873
   }
  ]
 }

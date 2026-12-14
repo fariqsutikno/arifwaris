@@ -8,6 +8,7 @@ import type { Kasus } from '../../kasus';
 import { namaSingkat } from '../../keadaanOrang';
 import { bagianDijawab, type Bagian } from '../../kelompok';
 import { t } from '../../terjemah';
+import { CatatanBelumDidukung } from './CatatanBelumDidukung';
 
 interface Props { kasus: Kasus; bagian: Bagian; ubah: (f: (k: Kasus) => Kasus) => void }
 
@@ -32,6 +33,7 @@ export function BagianHalLain({ kasus, bagian, ubah }: Props) {
             tercentang={id => !!kasus.graf.orang[id]!.membunuhPewaris} saatUbah={(id, nilai) => ubah(k => tandaiTerlibat(k, id, nilai))} />
         </>
       )}
+      <CatatanBelumDidukung />
     </>
   );
 }

@@ -11,6 +11,7 @@ import { namaSingkat } from '../../keadaanOrang';
 import { anggotaBagian, bagianDijawab, daftarBagian, KUNCI_PER_KELOMPOK, orangDiBaris, type Bagian } from '../../kelompok';
 import { t } from '../../terjemah';
 import { PertanyaanHamil } from '../keadaan/PertanyaanHamil';
+import { CatatanBelumDidukung } from './CatatanBelumDidukung';
 import { BagianHalLain } from './BagianHalLain';
 import { BagianKamu } from './BagianKamu';
 import { BagianUrutan } from './BagianUrutan';
@@ -63,7 +64,7 @@ export function BagianKeluarga({ kasus, bagian, ubah, tandaiKurang, disorot, ya 
         tandaiKurang={tandaiKurang} disorot={disorot} />)}{bingung(slotTetap(kasus, bagian))}</>;
     case 'saudara': case 'jauh': {
       const daftar = KUNCI_PER_KELOMPOK[bagian.jenis] ?? [];
-      return !ya ? null : <>{daftar.map(kunci => kelompokPeran(kunci))}{bingung(daftar)}</>;
+      return !ya ? null : <>{daftar.map(kunci => kelompokPeran(kunci))}{bingung(daftar)}{bagian.jenis === 'jauh' && <CatatanBelumDidukung />}</>;
     }
     case 'saudaraKakek': {
       const daftar = KUNCI_PER_KELOMPOK.saudaraKakek ?? [];

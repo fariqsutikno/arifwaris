@@ -101,4 +101,11 @@ describe('BagianHalLain (spec kanvas 5.2)', () => {
     expect(terakhir.kelompokDijawab?.PEWARIS).toContain('halLain');
     expect(dewi).toBeTruthy();
   });
+
+  it('menyebut yang belum didukung (perbudakan, murtad, li\'an, wala\') dengan tautan ke materi bab 2 [R02-2][R13-13][R13-11][R05-7]', () => {
+    const { kasus } = keluargaKarto();
+    render(<Uji awal={kasus} bagian={ambil(kasus, 'halLain:PEWARIS')} Isi={BagianHalLain} />);
+    expect(screen.getByText(/Belum didukung kalkulator ini: perbudakan, murtad/)).toBeTruthy();
+    expect(screen.getByRole('link', { name: /penghalang waris/ }).getAttribute('href')).toBe('#/belajar/2-2-penghalang-waris');
+  });
 });
