@@ -69,7 +69,7 @@ describe('skrip belajar kasus biasa', () => {
   it('C16-01: angka tashih sama dengan tabel (21 potong, 14 dan 7, jumlah 24)', () => {
     const teks = langkahDari(case01, 'tashih').map(teksNarasi).join(' ');
     expect(teks).toContain('8 × 3 = 24 potong');
-    expect(teks).toContain('anak laki-laki 14 potong dan anak perempuan 7 potong');
+    expect(teks).toContain('anak laki-laki: 14 potong dan anak perempuan: 7 potong');
     expect(teks).toContain('Jumlahnya 24');
   });
 
@@ -83,6 +83,12 @@ describe('skrip belajar kasus biasa', () => {
   it('C16-09 (radd tanpa pasangan): sisa ditanyakan, dasar radd, lalu dipotong ulang', () => {
     expect(jenisDari(langkahDari(case09, 'penyesuaian'))).toEqual(['tanya', 'hitung', 'tanya', 'dasar', 'keluarga', 'logika', 'hitung', 'hitung', 'hitung']);
     expect(teksNarasi(langkahDari(case09, 'penyesuaian').at(-1)!)).toContain('dari 4 kotak');
+  });
+
+  it("papan 'tanpa mu'ashshib' menyebut kata tanpa, bukan istilah telanjang yang tampak seperti ada mu'ashshib (HSL-103)", () => {
+    const papan = langkahDari(case09, 'bagian').map(satu => keTeksBiasa(satu.papan));
+    expect(papan.some(teks => teks.includes("tanpa mu'ashshib"))).toBe(true);
+    expect(papan.some(teks => /· mu'ashshib/.test(teks))).toBe(false);
   });
 
   it('C16-10 (radd dengan pasangan): pasangan dikunci, sisa dibagi, hasil 16 potong', () => {
@@ -238,7 +244,7 @@ describe('skrip belajar kasus biasa', () => {
 
   it('kasus bernominal: ada langkah rupiah per orang dan pembukanya menyebut rupiah', () => {
     const hasil = langkahDari(caseNominal, 'hasil');
-    expect(hasil.some(satu => teksNarasi(satu).includes('potong: Rp'))).toBe(true);
+    expect(hasil.some(satu => teksNarasi(satu).includes('potong, jadi Rp'))).toBe(true);
     expect(teksNarasi(langkahDari(caseNominal, 'harta')[0]!)).toContain('tiga hal');
   });
 

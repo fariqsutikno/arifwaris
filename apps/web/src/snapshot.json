@@ -32748,6 +32748,76 @@
    "id": "Tekan Putar agar film berjalan sendiri dengan suara. Atau tekan Lanjut untuk maju selangkah.",
    "ar": null,
    "versiTerbit": 873
+  },
+  {
+   "kunci": "narasi.langkah.hasil.orang_rupiah_titik.narasi",
+   "halaman": "narasi",
+   "id": "{siapa}: {saham} potong, jadi {nominal}.",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "narasi.langkah.hasil.orang_rupiah_titik.papan",
+   "halaman": "narasi",
+   "id": "{siapa}: {saham}/{penyebut} = {nominal}",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "narasi.langkah.hasil.orang_saham_titik.narasi",
+   "halaman": "narasi",
+   "id": "{siapa}: mendapat {saham} dari {penyebut} potong.",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "narasi.langkah.hasil.orang_saham_titik.papan",
+   "halaman": "narasi",
+   "id": "{siapa}: {saham}/{penyebut}",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "narasi.langkah.tashih.rincian_orang_titik",
+   "halaman": "narasi",
+   "id": "{siapa}: {saham} potong",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "narasi.langkah.aul.rincian_kelompok_titik",
+   "halaman": "narasi",
+   "id": "{siapa}: {saham} kotak",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "narasi.langkah.radd.rincian_penerima_titik",
+   "halaman": "narasi",
+   "id": "{siapa}: {saham} kotak",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "narasi.langkah.radd.rincian_pasangan_titik",
+   "halaman": "narasi",
+   "id": "{siapa}: {saham} kotak (tetap {fardh})",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "narasi.langkah.ashl.jatah_orang_titik",
+   "halaman": "narasi",
+   "id": "{siapa}: {jatah} jatah",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "narasi.langkah.bagian.tanpa_muashshib.papan_tanpa",
+   "halaman": "narasi",
+   "id": "{subjek}: {pecahan} · tanpa {muashshib}",
+   "ar": null,
+   "versiTerbit": 873
   }
  ]
 }
