@@ -32209,6 +32209,734 @@
    "id": "Pekan ini",
    "ar": null,
    "versiTerbit": 873
+  },
+  {
+   "kunci": "latihan.hero_lead",
+   "halaman": "latihan",
+   "id": "Kami pilihkan soal dari bab yang sedang kamu pelajari, sesuai tingkatmu.",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "latihan.hero_lead_pemula",
+   "halaman": "latihan",
+   "id": "Mulai dengan satu soal. Kami pilihkan yang cocok untuk pemula.",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "latihan.beri_aku_soal",
+   "halaman": "latihan",
+   "id": "Beri aku soal",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "latihan.nomor_label",
+   "halaman": "latihan",
+   "id": "Punya nomor soal?",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "latihan.nomor_buka",
+   "halaman": "latihan",
+   "id": "Buka",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "latihan.nomor_kosong",
+   "halaman": "latihan",
+   "id": "Ketik nomor soalnya dulu.",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "latihan.nomor_panjang",
+   "halaman": "latihan",
+   "id": "Nomor soal terdiri dari 6 huruf dan angka.",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "latihan.nomor_simbol",
+   "halaman": "latihan",
+   "id": "Ada huruf yang tidak dipakai di nomor soal.",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "latihan.nomor_tidak_ada",
+   "halaman": "latihan",
+   "id": "Nomor ini tidak ada. Mungkin ada huruf yang tertukar.",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "latihan.nomor_butuh_internet",
+   "halaman": "latihan",
+   "id": "Butuh internet untuk membuka nomor soal.",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "latihan.lanjutkan_judul",
+   "halaman": "latihan",
+   "id": "Lanjutkan",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "latihan.lanjut_buang",
+   "halaman": "latihan",
+   "id": "Buang {judul} dari Lanjutkan",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "latihan.lanjut_dihapus",
+   "halaman": "latihan",
+   "id": "Dihapus dari Lanjutkan",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "latihan.lanjut_isian",
+   "halaman": "latihan",
+   "id": "Sudah terisi {terisi} dari {total} isian",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "latihan.lanjut_mulai_diisi",
+   "halaman": "latihan",
+   "id": "Sudah mulai diisi",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "latihan.lanjut_progres_aria",
+   "halaman": "latihan",
+   "id": "{sudah} dari {total} terisi",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "latihan.sejak_baru",
+   "halaman": "latihan",
+   "id": "Baru saja",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "latihan.sejak_menit",
+   "halaman": "latihan",
+   "id": "{jumlah} menit lalu",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "latihan.sejak_jam",
+   "halaman": "latihan",
+   "id": "{jumlah} jam lalu",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "latihan.sejak_hari",
+   "halaman": "latihan",
+   "id": "{jumlah} hari lalu",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "latihan.kapan_hari_ini",
+   "halaman": "latihan",
+   "id": "hari ini",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "latihan.kapan_kemarin",
+   "halaman": "latihan",
+   "id": "kemarin",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "latihan.kapan_hari_lalu",
+   "halaman": "latihan",
+   "id": "{jumlah} hari lalu",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "latihan.pilih_bab_judul",
+   "halaman": "latihan",
+   "id": "Pilih bab",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "latihan.arti_tingkat_ringkas",
+   "halaman": "latihan",
+   "id": "Apa arti Dicoba, Paham, Mahir, Dikuasai?",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "latihan.tingkat_bab_0",
+   "halaman": "latihan",
+   "id": "Belum mulai",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "latihan.tingkat_bab_1",
+   "halaman": "latihan",
+   "id": "Dicoba",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "latihan.tingkat_bab_2",
+   "halaman": "latihan",
+   "id": "Paham",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "latihan.tingkat_bab_3",
+   "halaman": "latihan",
+   "id": "Mahir",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "latihan.tingkat_bab_4",
+   "halaman": "latihan",
+   "id": "Dikuasai",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "latihan.arti_bab_1",
+   "halaman": "latihan",
+   "id": "Sudah mulai berlatih di bab ini.",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "latihan.arti_bab_2",
+   "halaman": "latihan",
+   "id": "Bisa menyelesaikan soal Dasar tanpa petunjuk.",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "latihan.arti_bab_3",
+   "halaman": "latihan",
+   "id": "Bisa soal Menengah tanpa petunjuk dan paham aturannya.",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "latihan.arti_bab_4",
+   "halaman": "latihan",
+   "id": "Bisa soal Sulit tanpa petunjuk dan hampir tidak salah di kuis.",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "latihan.arti_bab_kuis_saja",
+   "halaman": "latihan",
+   "id": "Bab {daftar} hanya punya kuis, jadi tingkatnya dari nilai kuis: Paham {paham}%, Mahir {mahir}%, Dikuasai {dikuasai}%.",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "latihan.sedang_dipelajari",
+   "halaman": "latihan",
+   "id": "Sedang dipelajari",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "latihan.kuis_saja",
+   "halaman": "latihan",
+   "id": "Kuis saja",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "latihan.terakhir_latihan",
+   "halaman": "latihan",
+   "id": "Terakhir latihan {kapan}",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "latihan.belum_ada_latihan",
+   "halaman": "latihan",
+   "id": "Belum ada latihan",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "latihan.meter_aria",
+   "halaman": "latihan",
+   "id": "Tingkat penguasaan: {nama}",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "latihan.dlg_judul",
+   "halaman": "latihan",
+   "id": "Beri aku soal",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "latihan.dlg_bab_terkunci",
+   "halaman": "latihan",
+   "id": "Bab {nomor} · {judul}",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "latihan.dlg_tutup",
+   "halaman": "latihan",
+   "id": "Tutup",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "latihan.dlg_mau_apa",
+   "halaman": "latihan",
+   "id": "Mau latihan apa?",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "latihan.dlg_hitung_ket",
+   "halaman": "latihan",
+   "id": "Hitung bagian tiap ahli waris.",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "latihan.dlg_kuis_ket",
+   "halaman": "latihan",
+   "id": "Pilihan ganda tentang aturan, tanpa menghitung.",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "latihan.dlg_contoh_bagian",
+   "halaman": "latihan",
+   "id": "Bagian",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "latihan.dlg_contoh_saham",
+   "halaman": "latihan",
+   "id": "Saham",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "latihan.dlg_contoh_istri",
+   "halaman": "latihan",
+   "id": "Istri",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "latihan.dlg_contoh_ibu",
+   "halaman": "latihan",
+   "id": "Ibu",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "latihan.dlg_contoh_tanya",
+   "halaman": "latihan",
+   "id": "Siapa yang mendapat sisa harta?",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "latihan.dlg_contoh_a",
+   "halaman": "latihan",
+   "id": "Pilihan A",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "latihan.dlg_contoh_b",
+   "halaman": "latihan",
+   "id": "Pilihan B",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "latihan.dlg_dari_bab",
+   "halaman": "latihan",
+   "id": "Dari bab mana?",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "latihan.dlg_bab_sedang",
+   "halaman": "latihan",
+   "id": "Yang sedang kupelajari",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "latihan.dlg_bab_sedang_kosong",
+   "halaman": "latihan",
+   "id": "Bab pertama yang ada soal hitungnya",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "latihan.dlg_bab_lemah",
+   "halaman": "latihan",
+   "id": "Yang perlu dilatih",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "latihan.dlg_bab_lemah_ket",
+   "halaman": "latihan",
+   "id": "Tingkatnya paling rendah: {daftar}",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "latihan.dlg_bab_lemah_kosong",
+   "halaman": "latihan",
+   "id": "Belum ada bab yang tertinggal",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "latihan.dlg_bab_pilih",
+   "halaman": "latihan",
+   "id": "Pilih sendiri",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "latihan.dlg_bab_pilih_ket",
+   "halaman": "latihan",
+   "id": "Satu atau beberapa bab",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "latihan.dlg_bab_pilih_kosong",
+   "halaman": "latihan",
+   "id": "Pilih minimal satu bab",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "latihan.dlg_bab_semua_hitung",
+   "halaman": "latihan",
+   "id": "Acak dari {jumlah} bab yang punya soal hitung",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "latihan.dlg_bab_semua_kuis",
+   "halaman": "latihan",
+   "id": "Acak dari {jumlah} bab yang punya kuis",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "latihan.dlg_tingkat",
+   "halaman": "latihan",
+   "id": "Tingkat",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "latihan.dlg_tingkat_auto",
+   "halaman": "latihan",
+   "id": "Otomatis",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "latihan.dlg_tingkat_dasar",
+   "halaman": "latihan",
+   "id": "Dasar",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "latihan.dlg_tingkat_menengah",
+   "halaman": "latihan",
+   "id": "Menengah",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "latihan.dlg_tingkat_sulit",
+   "halaman": "latihan",
+   "id": "Sulit",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "latihan.dlg_tingkat_auto_semua",
+   "halaman": "latihan",
+   "id": "Tiap bab diberi tingkat sesuai penguasaanmu di bab itu.",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "latihan.dlg_mode",
+   "halaman": "latihan",
+   "id": "Pilih mode",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "latihan.dlg_mode_latihan",
+   "halaman": "latihan",
+   "id": "Latihan",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "latihan.dlg_mode_ujian",
+   "halaman": "latihan",
+   "id": "Ujian berwaktu",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "latihan.dlg_mode_latihan_ket",
+   "halaman": "latihan",
+   "id": "Tiap jawaban langsung diperiksa dan dibahas.",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "latihan.dlg_mode_ujian_ket",
+   "halaman": "latihan",
+   "id": "Berwaktu, nilai dan pembahasan keluar di akhir.",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "latihan.dlg_berapa_soal",
+   "halaman": "latihan",
+   "id": "Berapa soal?",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "latihan.dlg_sekitar_menit",
+   "halaman": "latihan",
+   "id": "Sekitar {menit} menit.",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "latihan.dlg_kuis_bab_jumlah",
+   "halaman": "latihan",
+   "id": "{jumlah} soal, sekitar {menit} menit.",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "latihan.dlg_pilihan_lain",
+   "halaman": "latihan",
+   "id": "Pilihan lain",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "latihan.dlg_waktu",
+   "halaman": "latihan",
+   "id": "Waktu",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "latihan.dlg_stopwatch",
+   "halaman": "latihan",
+   "id": "Stopwatch",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "latihan.dlg_batas_waktu",
+   "halaman": "latihan",
+   "id": "Batas waktu",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "latihan.dlg_batas_aria",
+   "halaman": "latihan",
+   "id": "Batas waktu tiap soal",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "latihan.dlg_batas_menit",
+   "halaman": "latihan",
+   "id": "{jumlah} menit",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "latihan.dlg_ringkas_batas",
+   "halaman": "latihan",
+   "id": "Batas {jumlah} menit",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "latihan.dlg_batas_paham",
+   "halaman": "latihan",
+   "id": "Waktu habis tidak menggagalkan soal; kamu tetap boleh menyelesaikannya.",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "latihan.dlg_batas_belum_paham",
+   "halaman": "latihan",
+   "id": "Batas waktu lebih berguna setelah kamu Paham di bab ini. Untuk sekarang, stopwatch saja sudah cukup.",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "latihan.dlg_stopwatch_ket",
+   "halaman": "latihan",
+   "id": "Lama pengerjaan dicatat untuk rekormu. Angkanya bisa disembunyikan saat mengerjakan.",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "latihan.dlg_petunjuk",
+   "halaman": "latihan",
+   "id": "Petunjuk",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "latihan.dlg_petunjuk_boleh",
+   "halaman": "latihan",
+   "id": "Boleh minta",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "latihan.dlg_petunjuk_tanpa",
+   "halaman": "latihan",
+   "id": "Tanpa petunjuk",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "latihan.dlg_ringkas_boleh",
+   "halaman": "latihan",
+   "id": "Boleh petunjuk",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "latihan.dlg_utamakan",
+   "halaman": "latihan",
+   "id": "Utamakan",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "latihan.dlg_campur",
+   "halaman": "latihan",
+   "id": "Campur",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "latihan.dlg_baru",
+   "halaman": "latihan",
+   "id": "Belum pernah dilihat",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "latihan.dlg_salah",
+   "halaman": "latihan",
+   "id": "Pernah salah",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "latihan.dlg_batal",
+   "halaman": "latihan",
+   "id": "Batal",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "latihan.dlg_mulai_soal",
+   "halaman": "latihan",
+   "id": "Mulai soal",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "latihan.dlg_mulai_kuis",
+   "halaman": "latihan",
+   "id": "Mulai kuis",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "latihan.dlg_pilih_bab_dulu",
+   "halaman": "latihan",
+   "id": "Pilih minimal satu bab dulu.",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "latihan.dlg_tanpa_kuis",
+   "halaman": "latihan",
+   "id": "Belum ada kuis untuk bab ini.",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "latihan.dlg_semua_pernah_dilihat",
+   "halaman": "latihan",
+   "id": "Semua soal di sini pernah kamu lihat.",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "latihan.dlg_belum_ada_yang_salah",
+   "halaman": "latihan",
+   "id": "Belum ada soal yang pernah salah di sini. Dipilihkan soal lain.",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "latihan.dlg_mencari",
+   "halaman": "latihan",
+   "id": "Mencari soal…",
+   "ar": null,
+   "versiTerbit": 873
   }
  ]
 }
