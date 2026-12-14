@@ -275,7 +275,12 @@ function ringkasGharqa(kasus: Kasus, hasil: GharqaSelesai): RingkasanHasil {
   const semuaHarta = hasil.status === 'OK' ? hasil.harta : hasil.skenario.flatMap(skenario => skenario.harta);
   const statusOrang = gabungStatus(semuaHarta.flatMap(harta => harta.daftarStatus.map(mas => mas.statusOrang)));
   const orang = (id: IdOrang) => { const kunci = kunciDari(statusOrang[id]); return { id, nama: namaOrang(graf, statusOrang, id), kunci, kelompok: kelompokDari(kunci) }; };
-  const namaMayit = (id: IdOrang) => namaSingkat(kasus, id);
+  // Dua mayit tanpa nama dengan peran sama ("Anak laki-laki") diberi nomor supaya kolom dan kalimat harta tidak kembar (HSL-022).
+  const namaMayit = (id: IdOrang) => {
+    const nama = namaSingkat(kasus, id);
+    const kembar = (kasus.gharqa?.anggota ?? []).filter(lain => namaSingkat(kasus, lain) === nama);
+    return kembar.length > 1 ? `${nama} ${kembar.indexOf(id) + 1}` : nama;
+  };
   const tirkahMayit = (id: IdOrang) => hitungTirkah(tirkahGharqa(kasus, id)).jejak;
   const susun = (harta: HartaGharqa): HartaRingkas => ({
     mayit: harta.mayit, nama: namaMayit(harta.mayit), bersih: tirkahMayit(harta.mayit).bersih, jamiah: harta.jamiah,

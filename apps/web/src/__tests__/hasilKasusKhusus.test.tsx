@@ -42,6 +42,14 @@ describe('hasil kasus khusus (kerangka Hasil v6)', () => {
     expect(screen.getAllByRole('columnheader', { name: /^Harta / }).length).toBe(2);
     expect(screen.getAllByText(/ dari /).length).toBeGreaterThan(0);
   });
+  it('gharqa dua anak tanpa nama: kolom harta diberi nomor, tidak kembar (HSL-022)', () => {
+    const kasus = dengan((k) => Object.values(k.graf.orang).filter(o => o.idAyah === 'PEWARIS').reduce((hasil, anak) =>
+      terapkanKeadaan(hasil, anak.id, { jenis: 'bersamaan', keadaan: 'serentak', tirkah: { kotor: 300_000n, tajhiz: 0n, hutang: 0n, wasiat: 0n } }), k));
+    render(<Hasil kasus={kasus} idSesi="s" tujuan="hitung" kirim={() => {}} />);
+    const judul = screen.getAllByRole('columnheader', { name: /^Harta / }).map(kolom => kolom.textContent);
+    expect(new Set(judul).size).toBe(judul.length);
+    expect(judul.some(nama => /Anak laki-laki 1/.test(nama ?? ''))).toBe(true);
+  });
   it('gharqa terlupakan [SYF]: semua ditahan, dua kemungkinan urutan', () => {
     render(<Hasil kasus={bersamaan('terlupakan')} idSesi="s" tujuan="hitung" kirim={() => {}} />);
     expect(screen.getByRole('heading', { name: 'Semua harta ditahan dulu' })).toBeTruthy();
