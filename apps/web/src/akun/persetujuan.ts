@@ -9,6 +9,7 @@ export const VERSI_KEBIJAKAN_PRIVASI = 7;
 // Berlaku untuk kebijakan privasi dan syarat layanan (satu persetujuan); ganti bersama versi.
 export const TANGGAL_BERLAKU_KEBIJAKAN = '1 Desember 2026';
 
+// 'kelas_berbagi_nilai' ada di CHECK DB tetapi belum ditulis klien: fitur kelas belum ada. Saat kelas mulai, tulis di sana dan perbarui kebijakan (memori: kebijakan-kelas-menyusul).
 const sudahSetuju = (daftar: readonly PersetujuanSaya[], jenis: PersetujuanSaya['jenis']): boolean =>
   daftar.some(butir => butir.jenis === jenis && butir.setuju && butir.versi >= VERSI_KEBIJAKAN_PRIVASI);
 

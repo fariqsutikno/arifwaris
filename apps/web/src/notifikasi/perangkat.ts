@@ -3,6 +3,7 @@
 // tanpa kunci VITE_VAPID_PUBLIK atau tanpa login, hanya notifikasi lokal (tampil di perangkat saat aplikasi terbuka di latar).
 // Modul ini diimpor dari main.tsx supaya event beforeinstallprompt tidak terlewat.
 
+import { VERSI_KEBIJAKAN_PRIVASI } from '../akun/persetujuan';
 import type { RepoAkun } from '../akun/sinkron';
 import { bacaMentah, hapusMentah, simpanMentah } from '../penyimpanan';
 import type { Notifikasi } from './gudang';
@@ -76,6 +77,8 @@ export async function sinkronkanLangganan(repo: Pick<RepoAkun, 'pengguna'>, baha
       ?? await pendaftaran.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: dariBase64Url(kunci) as BufferSource });
     const { endpoint, keys } = langganan.toJSON();
     if (!endpoint || !keys?.p256dh || !keys.auth) return false;
+    // Catatan persetujuan lebih dulu dari langganan; gagal catat = langganan tidak disimpan (SEC-012). Sekali per perangkat, bukan tiap masuk.
+    if (!pushAktif()) await repo.pengguna.aturPersetujuan('push', true, VERSI_KEBIJAKAN_PRIVASI);
     await repo.pengguna.simpanLangganan({ endpoint, p256dh: keys.p256dh, auth: keys.auth, bahasa });
     simpanMentah(KUNCI_PUSH_AKTIF, '1');
     return true;
@@ -90,6 +93,7 @@ export async function cabutLangganan(repo: Pick<RepoAkun, 'pengguna'>): Promise<
   try {
     const langganan = await (await navigator.serviceWorker?.getRegistration())?.pushManager.getSubscription();
     if (langganan) {
+      await repo.pengguna.aturPersetujuan('push', false, VERSI_KEBIJAKAN_PRIVASI).catch(() => undefined);
       await repo.pengguna.hapusLangganan(langganan.endpoint).catch(() => undefined);
       await langganan.unsubscribe();
     }
