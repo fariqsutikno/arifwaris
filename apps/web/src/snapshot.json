@@ -32692,6 +32692,13 @@
    "id": "angka yang besar sudah habis dibagi angka yang kecil, misalnya 3 dan 6; cukup pakai yang besar",
    "ar": null,
    "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.petunjuk_pohon_layar_penuh_sentuh",
+   "halaman": "hitung",
+   "id": "Seret untuk menggerakkan, cubit dengan dua jari atau tombol + dan − untuk zoom, ketuk orang untuk penjelasannya.",
+   "ar": null,
+   "versiTerbit": 873
   }
  ]
 }

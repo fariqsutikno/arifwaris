@@ -1242,6 +1242,7 @@ body.layar-hasil{background:var(--halaman)}
 .alat-teks{background:none;border:0;color:#fff;font:600 14px var(--font-sans);text-decoration:underline;text-underline-offset:3px;cursor:pointer;padding:8px}
 .pohon-penuh-panggung{position:relative;flex:1;min-height:0;overflow:hidden;touch-action:none;cursor:grab}
 .pohon-penuh-panggung.diseret{cursor:grabbing}
+.pohon-penuh-panggung:focus-visible{outline:2px solid #fff;outline-offset:-4px}
 .pohon-penuh-isi{position:absolute;left:0;top:0;width:max-content;transform-origin:0 0}
 .pohon-penuh-petunjuk{position:absolute;inset-inline-start:16px;bottom:12px;margin:0;font-size:12.5px;color:rgba(255,255,255,.92);pointer-events:none}
 .pohon-penuh-legenda{position:absolute;inset-inline-start:12px;bottom:40px;max-width:calc(100% - 24px);padding:8px 12px;border-radius:14px;background:rgba(10,35,38,.7);backdrop-filter:blur(6px);font-size:12.5px}
