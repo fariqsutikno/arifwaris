@@ -15,6 +15,10 @@ const REFS_SISA_HAK = ['R11-5', 'KH'];
 export function babSisaHak(langkah: LangkahSisaHak, sebut: (id: IdOrang) => Potongan, penyusun: Penyusun): BabPenjelasan {
   const daftarBaris = [
     buatBaris(susun(penyusun, 'narasi.sisa_hak.ringkasan', { sisa: rupiah(langkah.sisaKas) }), REFS_SISA_HAK),
+    // Fakta penerimaan di muka tiap orang yang tidak berlebih ikut diceritakan, supaya "dikurangkan" bisa diikuti angkanya.
+    ...Object.entries(langkah.perOrang).filter(([id, isi]) => isi.sudahDiterima > 0n && !langkah.kelebihan.includes(id)).map(([id, isi]) => buatBaris(
+      susun(penyusun, 'narasi.sisa_hak.sisa_orang', { nama: sebut(id), bagian: rupiah(isi.nominal), diterima: rupiah(isi.sudahDiterima), sisa: rupiah(isi.sisaHak) }),
+      REFS_SISA_HAK, [id])),
     ...langkah.kelebihan.map(id => buatBaris(
       susun(penyusun, 'narasi.sisa_hak.kelebihan', {
         nama: sebut(id),

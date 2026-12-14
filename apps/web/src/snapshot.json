@@ -30435,7 +30435,7 @@
   {
    "kunci": "narasi.sisa_hak.ringkasan",
    "halaman": "narasi",
-   "id": "Sebagian harta sudah diterima di muka, jadi bagian tiap orang dihitung dari sisanya. Harta yang masih dibagi: {sisa}.",
+   "id": "Sebagian harta sudah diterima di muka. Bagian tiap orang tetap dihitung dari seluruh harta; yang sudah diterima dikurangkan dari bagian orangnya. Harta yang masih ada: {sisa}.",
    "ar": null,
    "versiTerbit": 873
   },
@@ -32228,6 +32228,13 @@
    "kunci": "hitung.nominal_dalam_narasi_disembunyikan",
    "halaman": "hitung",
    "id": "sejumlah itu",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "narasi.sisa_hak.sisa_orang",
+   "halaman": "narasi",
+   "id": "{nama}: bagiannya {bagian}, sudah menerima {diterima}, jadi masih menerima {sisa}.",
    "ar": null,
    "versiTerbit": 873
   }
