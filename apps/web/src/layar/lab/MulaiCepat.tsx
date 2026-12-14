@@ -11,9 +11,9 @@ import { Ikon } from '../../ui/Ikon';
 import { LABEL_SEHARI } from '../../konten/ahliWaris';
 import { panah, t } from '../../terjemah';
 
-interface Props { saatPilih: (kasus: Kasus) => void; saatDariNol: () => void; adaKasusBerjalan: boolean; saatImpor: () => void }
+interface Props { saatPilih: (kasus: Kasus) => void; saatDariNol: () => void; adaKasusBerjalan: boolean; saatImpor: () => void; pesanImpor: string | null }
 
-export function MulaiCepat({ saatPilih, saatDariNol, adaKasusBerjalan, saatImpor }: Props) {
+export function MulaiCepat({ saatPilih, saatDariNol, adaKasusBerjalan, saatImpor, pesanImpor }: Props) {
   return (
     <section className="bagian-lab" aria-labelledby="judul-lab-cepat">
       <h2 id="judul-lab-cepat" className="judul-bagian">{t('hitung.lab_mulai_cepat')}</h2>
@@ -43,6 +43,7 @@ export function MulaiCepat({ saatPilih, saatDariNol, adaKasusBerjalan, saatImpor
         ))}
       </ul>
       <button type="button" className="tautan-cari lab-impor" onClick={saatImpor}><Ikon nama="berkas" ukuran={20} />{t('hitung.lab_impor')}</button>
+      {pesanImpor && <p className="isian-salah" role="alert">{pesanImpor}</p>}
     </section>
   );
 }

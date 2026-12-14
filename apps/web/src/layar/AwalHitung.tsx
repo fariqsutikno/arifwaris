@@ -41,15 +41,18 @@ interface Props {
 }
 
 const JUMLAH_SOAL_PINTASAN = 3;
+/** Kasus terbesar yang wajar hanya puluhan KB; lebih dari ini pasti bukan berkas kasus. */
+const BATAS_BERKAS_BYTE = 2 * 1024 * 1024;
 
 export function AwalHitung({ kasusTersimpan, kirim, saatLanjut, saatBukaRiwayat, saatImpor, saatKerjakanSoal, saatMulaiDari, bagikan }: Props) {
   const inputFile = useRef<HTMLInputElement>(null);
   const [pesan, setPesan] = useState<string | null>(null);
   const saatPilihFile = async (file: File | undefined) => {
     if (!file) return;
+    if (file.size > BATAS_BERKAS_BYTE) return setPesan(t('hitung.berkas_terlalu_besar'));
     const hasil = dariJson(await file.text());
-    if (hasil.berhasil) saatImpor(hasil.kasus);
-    else setPesan(t('hitung.file_nya_nggak_bisa_dibuka_pesan', { pesan: hasil.pesan }));
+    if (hasil.berhasil) { setPesan(null); saatImpor(hasil.kasus); }
+    else setPesan(hasil.pesan);
   };
   // Kasus yang sedang ada sudah tercatat di riwayat, jadi aman ditinggal tanpa dialog.
   const mulaiBaru = () => {
@@ -79,11 +82,10 @@ export function AwalHitung({ kasusTersimpan, kirim, saatLanjut, saatBukaRiwayat,
       </header>
 
       <div className="tata-beranda" onPointerMove={sorotUbin}>
-        <MulaiCepat saatPilih={mulaiDariSusunan} saatDariNol={mulaiBaru} adaKasusBerjalan={!!kasusTersimpan} saatImpor={() => inputFile.current?.click()} />
+        <MulaiCepat saatPilih={mulaiDariSusunan} saatDariNol={mulaiBaru} adaKasusBerjalan={!!kasusTersimpan} saatImpor={() => inputFile.current?.click()} pesanImpor={pesan} />
         <DaftarKasus kasusSekarang={kasusTersimpan} saatBuka={saatBukaRiwayat} ringkas bagikan={bagikan} />
         <PintasanSoal saatKerjakan={saatKerjakanSoal} />
-        <input ref={inputFile} type="file" accept="application/json,.json" hidden onChange={event => void saatPilihFile(event.target.files?.[0])} />
-        {pesan && <p className="isian-salah" role="alert">{pesan}</p>}
+        <input ref={inputFile} type="file" accept="application/json,.json" hidden onChange={event => { void saatPilihFile(event.target.files?.[0]); event.target.value = ''; }} />
       </div>
     </main>
   );

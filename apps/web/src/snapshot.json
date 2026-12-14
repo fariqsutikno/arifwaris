@@ -32923,6 +32923,48 @@
    "id": "Isi jumlahnya dengan tombol +, atau pilih Tidak.",
    "ar": null,
    "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.berkas_bukan_kasus",
+   "halaman": "hitung",
+   "id": "Berkas ini bukan berkas kasus Arif Waris.",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.berkas_terlalu_besar",
+   "halaman": "hitung",
+   "id": "Berkas terlalu besar untuk berkas kasus (paling besar 2 MB).",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.berkas_orang_tua_tidak_ada",
+   "halaman": "hitung",
+   "id": "Orang tua {id} tidak ada di berkas.",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.berkas_bagian_rusak",
+   "halaman": "hitung",
+   "id": "Bagian {nama} di berkas rusak.",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.berkas_nilai_bukan_bulat",
+   "halaman": "hitung",
+   "id": "Nilai {nama} harus angka bulat, tidak negatif.",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.berkas_jenis_harta_tidak_dikenal",
+   "halaman": "hitung",
+   "id": "Jenis harta \"{kategori}\" tidak dikenal.",
+   "ar": null,
+   "versiTerbit": 873
   }
  ]
 }

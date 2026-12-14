@@ -30,11 +30,12 @@ function pesanGalat({ kode, param }: GalatKasus): string {
     case 'PEWARIS_TIDAK_ADA': return t('hitung.pewaris_tidak_ada_di_file');
     case 'DATA_PERNIKAHAN_RUSAK': return t('hitung.data_pernikahan_rusak');
     case 'DATA_ORANG_RUSAK': return t('hitung.data_orang_rusak', { id: param.id! });
-    case 'ORANG_TUA_TIDAK_ADA': return `Orang tua ${param.id} tidak ada di file.`;
-    case 'BAGIAN_RUSAK': return `Bagian ${param.nama} rusak.`;
-    case 'NILAI_BUKAN_BULAT': return `Nilai ${param.nama} harus angka bulat tidak negatif.`;
-    case 'JENIS_HARTA_TIDAK_DIKENAL': return `Jenis harta "${param.kategori}" tidak dikenal.`;
-    default: return param.pesan || t('hitung.file_tidak_bisa_dibaca');
+    case 'ORANG_TUA_TIDAK_ADA': return t('hitung.berkas_orang_tua_tidak_ada', { id: param.id! });
+    case 'BAGIAN_RUSAK': return t('hitung.berkas_bagian_rusak', { nama: param.nama! });
+    case 'NILAI_BUKAN_BULAT': return t('hitung.berkas_nilai_bukan_bulat', { nama: param.nama! });
+    case 'JENIS_HARTA_TIDAK_DIKENAL': return t('hitung.berkas_jenis_harta_tidak_dikenal', { kategori: param.kategori! });
+    // Pesan mentah parser (Inggris, teknis) tidak ditampilkan ke pengguna [LAB-014].
+    default: return t('hitung.berkas_bukan_kasus');
   }
 }
 

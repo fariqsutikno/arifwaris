@@ -176,3 +176,15 @@ test('Kasusmu muncul di awal lab hanya bila ada kasus', () => {
   render(<AwalHitung {...propsAwal} />);
   expect(screen.getByRole('heading', { name: 'Kasusmu' })).toBeTruthy();
 });
+
+test('berkas impor rusak: pesan awam tanpa pesan mentah parser, tepat di bawah tautan Impor (LAB-014)', async () => {
+  const { container } = render(<AwalHitung {...propsAwal} />);
+  const input = container.querySelector('input[type=file]') as HTMLInputElement;
+  const berkas = new File(['{bukan json'], 'rusak.json', { type: 'application/json' });
+  berkas.text = async () => '{bukan json';   // jsdom belum punya File.text
+  fireEvent.change(input, { target: { files: [berkas] } });
+  const pesan = await screen.findByRole('alert');
+  expect(pesan.textContent).toMatch(/Berkas ini bukan berkas kasus/);
+  expect(pesan.textContent).not.toMatch(/Expected|JSON/);
+  expect(pesan.previousElementSibling?.textContent).toContain('Impor');
+});
