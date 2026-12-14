@@ -113,3 +113,16 @@ describe('KanvasKeluarga (spec kanvas 5.1, 5.5)', () => {
     expect(screen.getByText('Pilihan Kamu belum dijawab.')).toBeTruthy();
   });
 });
+
+describe('Kakek wafat tanpa Sebelum/Sesudah (LAB-007)', () => {
+  it('bagian kakek-nenek belum lengkap sampai waktu wafatnya dijawab', async () => {
+    const { isiBarisTetap } = await import('../isianBagian');
+    const { buatBagian, kekuranganBagian } = await import('../kelompok');
+    const kasus = kasusBaru('L');
+    const idPewaris = kasus.graf.idPewaris;
+    const denganAyahWafat = isiBarisTetap(kasus, buatBagian('orangTua', idPewaris), 'AYAH', 'wafat');
+    const bagian = buatBagian('kakekNenek', idPewaris);
+    const denganKakekWafat = isiBarisTetap(denganAyahWafat, bagian, 'KAKEK', 'wafat');
+    expect(kekuranganBagian(denganKakekWafat, bagian).some(kurang => kurang.jenis === 'orang')).toBe(true);
+  });
+});

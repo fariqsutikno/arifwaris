@@ -125,7 +125,10 @@ export function anggotaBagian(kasus: Kasus, bagian: Bagian): IdOrang[] {
       .filter((id): id is IdOrang => adalahOrangNyata(kasus, id));
     case 'jauh': return jauhLangsung(kasus, bagian.milik).filter(id => graf.orang[id]!.statusHidup !== 'wafat');
     case 'saudaraKakek': return saudaraKakek(kasus, bagian.milik).filter(id => graf.orang[id]!.statusHidup !== 'wafat');
-    case 'kakekNenek': case 'saudara': {
+    // Seperti orang tua: yang sudah wafat tetap anggota, supaya "Sebelum/Sesudah" yang belum dijawab menahan Lanjut [LAB-007].
+    case 'kakekNenek': return [...new Set((KUNCI_PER_KELOMPOK.kakekNenek ?? []).flatMap(kunci => orangDenganKunci(kasus, bagian.milik, kunci)))]
+      .filter(id => adalahOrangNyata(kasus, id));
+    case 'saudara': {
       const isian = hitungIsian(graf, bagian.milik);
       return (KUNCI_PER_KELOMPOK[bagian.jenis] ?? []).flatMap(kunci => isian[kunci] ?? []).filter(id => adalahOrangNyata(kasus, id));
     }
