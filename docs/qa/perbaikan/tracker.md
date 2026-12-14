@@ -238,7 +238,7 @@ Format baris selesai: `- [x] Txxx ... — commit abc1234 · cek: #/rute langkah 
   Keputusan: HSL-184 butuh peninjau fikih: samakan narasi dasar "Harta yang dibagi" dengan KB 1.4 (hak pada barang dulu, lalu jenazah, hutang, wasiat 1/3 dari sisa) dan kuis K-01; kalimat baru ada di bawah. Usul: "Urutannya: hak yang melekat pada barang, biaya pengurusan jenazah, hutang, lalu wasiat paling banyak 1/3 dari sisa." Setujukah dan bolehkah ditampilkan sama untuk semua madzhab? HSL-185: token teknis "hadits:bukhari:2742" sudah tersaring di Dalil (tanpaTokenTautan), yang tersisa memilih satu rujukan per klaim (R01-1 jenazah, R01-4 wasiat, rujukan urutan?); mohon tetapkan kode rujukannya.
 - [x] T072 Rumus rupiah per orang jujur terhadap pembulatan; pohon vs tahap (HSL-186, HSL-188)
   Selesai HSL-188: 061b9ecf · HSL-186 sudah beres sebelumnya lewat T048 (pohon menampilkan bagian awal "1/2" sampai kolom nominal terisi; kode `kolomPohonTerbuka`) · cek: Istri dan dua anak → Ubah harta Rp120.001.500 → pembulatan Rp1.000 → detail Anak laki-laki → Hitungan → Rupiah: "14/24 × Rp120.001.500 ≈ Rp70.000.875, dibulatkan ke bawah ke kelipatan Rp1.000 menjadi Rp70.000.000". Kunci diksi baru: narasi.langkah.orang.rupiah_kira, narasi.langkah.orang.rupiah_bulat.
-- [ ] T073 Wizard Keluarga, kartu Istri / Penghitung "Paman kandung ayah" — LAB-004, LAB-005
+- [~] T073 Wizard Keluarga, kartu Istri / Penghitung "Paman kandung ayah" — LAB-004, LAB-005
 - [ ] T074 Wizard Keluarga, urutan dan relevansi kartu / Kartu orang "Sudah meninggal" — LAB-006, LAB-007
 - [ ] T075 Kartu "Kamu" (langkah 3 akhir) / Awal Lab, 6 tombol kartu dan tombol "Buka" — LAB-008, LAB-011
 - [ ] T076 Awal Lab, templat "Istri dan anak" dan "Ibu d / Awal Lab, Kasusmu — LAB-012, LAB-013
