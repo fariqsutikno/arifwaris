@@ -21937,7 +21937,7 @@
   {
    "kunci": "hitung.kanvas.belum_tahu_catatan",
    "halaman": "hitung",
-   "id": "Tidak apa-apa. Pertanyaan ini muncul lagi di Periksa dan bisa dikirim ke keluarga.",
+   "id": "Boleh dilewati dulu, tetapi hasil baru bisa dihitung setelah ini dijawab di Periksa. Pertanyaannya bisa dikirim ke keluarga.",
    "ar": null,
    "versiTerbit": 873
   },
@@ -22315,7 +22315,7 @@
   {
    "kunci": "hitung.periksa.belum_keterangan",
    "halaman": "hitung",
-   "id": "Jawab di sini kalau sudah tahu. Kalau belum, hasil ditampilkan sebagai beberapa kemungkinan.",
+   "id": "Jawab di sini kalau sudah tahu. Hasil belum bisa dihitung sebelum semuanya terjawab; kirim pertanyaannya ke keluarga bila perlu.",
    "ar": null,
    "versiTerbit": 873
   },
