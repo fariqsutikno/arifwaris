@@ -26,12 +26,14 @@ import { pilihAwal, type Snapshot } from '@waris/data/snapshot';
 import { bacaCache, simpanCache } from './konten/cache';
 import { modulBerubah, muatRepoSupabase, PERISTIWA_KONTEN_BARU, sinkronLatar } from './konten/sinkron';
 import { pasangSnapshot, snapshotTerpasang } from './konten/sumber';
+import { mulaiModeUji } from './modeUji';
 import { mulaiTampilan } from './tampilan';
 import { NAMA_APLIKASI } from './terjemah';
 import { daftarkanServiceWorker } from './notifikasi/perangkat';
 import { BatasGalat } from './ui/BatasGalat';
 
 document.title = NAMA_APLIKASI;
+mulaiModeUji();
 mulaiTampilan();
 daftarkanServiceWorker();
 pasangSnapshot(pilihAwal(snapshotTerpasang(), await bacaCache()));

@@ -21,6 +21,7 @@ import { ContohHidup } from './beranda/ContohHidup';
 import { KartuStreak, SapaHP } from './beranda/SapaHP';
 import { angka, NAMA_APLIKASI, panah, t } from '../terjemah';
 import { VERSI_APLIKASI } from '../versi';
+import { hapusDataPerangkat, modeUji } from '../modeUji';
 
 const JUMLAH_TANYA = 3;
 // Situs pribadi masih PLACEHOLDER (tebakan), ganti dengan akun asli; nama tanpa situs tampil sebagai teks biasa.
@@ -151,7 +152,7 @@ export function Beranda({ kasusTerakhir, saatKeHitung, saatCoba, saatKerjakanSoa
             <span key={orang.nama}>{i > 0 && t('umum.dan')}<Nama {...orang} /></span>
           ))}.
         </p>
-        <p className="versi-aplikasi">{NAMA_APLIKASI} · versi {VERSI_APLIKASI}</p>
+        <p className="versi-aplikasi">{NAMA_APLIKASI} · versi {VERSI_APLIKASI}{modeUji() && <> · <button type="button" className="tautan-aksi" onClick={hapusDataPerangkat}>{t('beranda.hapus_data_perangkat')}</button></>}</p>
       </footer>
     </main>
   );

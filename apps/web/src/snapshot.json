@@ -32286,6 +32286,20 @@
    "id": "Tutup",
    "ar": null,
    "versiTerbit": 873
+  },
+  {
+   "kunci": "beranda.hapus_data_perangkat",
+   "halaman": "beranda",
+   "id": "Hapus semua data di perangkat ini",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "rujukan.butir",
+   "halaman": "rujukan",
+   "id": "Butir",
+   "ar": null,
+   "versiTerbit": 873
   }
  ]
 }
