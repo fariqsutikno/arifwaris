@@ -107,7 +107,7 @@ Format baris selesai: `- [x] Txxx ... — commit abc1234 · cek: #/rute langkah 
   Selesai: 7452ee8f · cek: B09 → madzhab Maliki → 'Pembagian sisa (radd) belum tersedia untuk madzhab Maliki.' (tanpa R09-7); kasus ayah 'belum tahu' hidup/wafat → 'Apakah Ayah masih hidup saat … wafat?' tanpa '(bab 13b)'. 5 kunci diksi baru (hasil.alasan.belum_tersedia_radd, _dzawil_arham, _umum, tanya_masih_hidup, tanya_agama) perlu diterbitkan. Belum: tombol 'Ubah data' masih ke langkah 1, bukan lompat ke bagian orang itu; kalimat engine lain hanya dibersihkan lewat regex (bersihkanKodeTeknis), idealnya dipindah ke diksi (CPY-028).
 - [ ] T034b 🧠 Pecah narasi tashih/radd/bagian awal jadi tahap lebih ringan (maks. satu istilah baru per tahap) — HSL-012
   Ditunda: perubahan skrip explain + snapshot emas, lebih dari ±1 jam dan menyentuh urutan penjelasan hukum; kerjakan terpisah.
-- [ ] T035 🧠 "Kenapa begitu?" / Modal orang, pelajaran, FAQ, glosarium — HSL-013, HSL-014
+- [~] T035 🧠 "Kenapa begitu?" / Modal orang, pelajaran, FAQ, glosarium — HSL-013, HSL-014
 - [ ] T036 Mode العربية, Hasil dan Langkah / Hero Hasil, chip "Pasti" — HSL-015, HSL-016
 - [ ] T037 🧠 Tutup modal orang, Bagikan, Pilih madzhab, la / Dialog Bagikan (tamu) — HSL-017, HSL-018
 - [ ] T038 🧠 Cetak dan Unduh / Hasil di HP 390/360 — HSL-019, HSL-020
