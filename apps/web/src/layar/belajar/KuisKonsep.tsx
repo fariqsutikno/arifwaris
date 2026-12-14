@@ -17,6 +17,7 @@ import { Ikon } from '../../ui/Ikon';
 import { usePenjaga } from '../../ui/Penjaga';
 import { hurufPilihan, KartuSoalKuis, PembahasanTambahan, type ModePembahasan } from './KartuSoalKuis';
 import { Sebaris } from './Sebaris';
+import { bacaPaketCampur, soalKuisCampur } from '../latihanSoal/paketKuis';
 import { angka, t } from '../../terjemah';
 
 /** Kelompokkan per bab KB, urut nomor bab. */
@@ -46,21 +47,25 @@ const formatDurasi = (detik: number) => {
 const jamDigital = (detik: number) => angka(`${Math.floor(detik / 60)}:${String(detik % 60).padStart(2, '0')}`);
 const DETIK_PERINGATAN = 30;
 
-export function soalPaket(paket: string, acak: () => number = Math.random): SoalKuis[] {
-  if (paket === PAKET_ACAK) {
-    // Fisher–Yates; urutan acak hanya di UI, bukan di engine.
-    const salinan = [...daftarSoalKuis()];
-    for (let indeks = salinan.length - 1; indeks > 0; indeks--) {
-      const tukar = Math.floor(acak() * (indeks + 1));
-      [salinan[indeks], salinan[tukar]] = [salinan[tukar]!, salinan[indeks]!];
-    }
-    return salinan.slice(0, JUMLAH_SOAL_ACAK);
+/** Fisher–Yates; urutan acak hanya di UI, bukan di engine. */
+function kocok(daftar: readonly SoalKuis[], acak: () => number): SoalKuis[] {
+  const salinan = [...daftar];
+  for (let indeks = salinan.length - 1; indeks > 0; indeks--) {
+    const tukar = Math.floor(acak() * (indeks + 1));
+    [salinan[indeks], salinan[tukar]] = [salinan[tukar]!, salinan[indeks]!];
   }
+  return salinan;
+}
+
+export function soalPaket(paket: string, acak: () => number = Math.random): SoalKuis[] {
+  if (paket === PAKET_ACAK) return kocok(daftarSoalKuis(), acak).slice(0, JUMLAH_SOAL_ACAK);
+  const campur = bacaPaketCampur(paket);
+  if (campur) return kocok(soalKuisCampur(campur.babKb), acak).slice(0, campur.jumlah);
   return daftarSoalKuis().filter(soal => kodePaketBab(soal.bab) === paket);
 }
 
 const judulPaket = (paket: string) => {
-  if (paket === PAKET_ACAK) return t('umum.kuis_acak');
+  if (paket === PAKET_ACAK || bacaPaketCampur(paket)) return t('umum.kuis_acak');
   const bab = Number(paket.replace('bab-', ''));
   return judulTopik(bab);
 };

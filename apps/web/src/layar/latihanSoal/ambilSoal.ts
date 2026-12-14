@@ -76,7 +76,7 @@ export function tingkatUntukBab(pilihan: PilihanTingkat, rekap: RekapBab): Tingk
 }
 
 export type CatatanAmbil = 'semuaPernahDilihat' | 'tidakAdaYangSalah';
-export type HasilAmbil = { soal?: SoalHitung; catatan?: CatatanAmbil } | { galat: 'tidakTerhubung' | 'tidakAda' };
+export interface HasilAmbil { soal?: SoalHitung; catatan?: CatatanAmbil; galat?: 'tidakTerhubung' | 'tidakAda' }
 
 const sama = (modul: number, tingkat: Tingkat) => (kode: string): boolean => {
   const info = infoSoalDariKode(kode);

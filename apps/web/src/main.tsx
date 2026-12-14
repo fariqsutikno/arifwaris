@@ -13,6 +13,7 @@ import './gaya/materi.css';
 import './gaya/lab.css';
 import './gaya/rujukan.css';
 import './gaya/latihan.css';
+import './gaya/latihanSoal.css';
 import './gaya/peringkat.css';
 import './gaya/wizard.css';
 import './gaya/keluarga.css';
