@@ -32615,6 +32615,27 @@
    "id": "Materi, soal, dan penjelasan di ARIF disusun dengan bantuan AI, lalu dikoreksi tim pengembang. Aturan hukumnya dirujuk ke knowledge base proyek dan bisa ditelusuri lewat Rujukan.",
    "ar": null,
    "versiTerbit": 873
+  },
+  {
+   "kunci": "hasil.munasakhat.rumus_judul",
+   "halaman": "hasil",
+   "id": "Bagian yang datang dari dua mayit",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hasil.munasakhat.rumus_baris",
+   "halaman": "hasil",
+   "id": "{nama}: {lama} ({sebelum}×{pengaliLama}) + {baru} ({dariMayit}×{pengaliBaru}) = {jumlah} saham",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hasil.ringkasan_teks.meninggal_sebelum_dibagi",
+   "halaman": "hasil",
+   "id": "{nama} wafat sebelum harta dibagi, jadi bagiannya diteruskan ke ahli warisnya.",
+   "ar": null,
+   "versiTerbit": 873
   }
  ]
 }

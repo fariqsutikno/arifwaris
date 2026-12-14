@@ -1460,6 +1460,9 @@ table.faraidh.ringkas{min-width:0}
 .rute-munasakhat .ke{color:var(--ink-muted)}
 .blok-langkah{margin-top:14px;padding-inline-start:14px;border-inline-start:3px solid var(--aksen)}
 .blok-langkah h3{margin:0;font:600 16px var(--font-sans)}
+.rumus-munasakhat{margin-top:14px}
+.rumus-munasakhat h3{margin:0 0 4px;font:600 14px var(--font-sans)}
+.rumus-munasakhat ul{margin:0;padding-inline-start:18px;font-size:14px;line-height:1.6}
 .masuk-langkah{margin:4px 0 8px;font-size:14px;color:var(--ink-muted)}
 .masuk-langkah b{color:var(--ink)}
 .tabel-langkah{width:100%;border-collapse:collapse;font-size:14px}

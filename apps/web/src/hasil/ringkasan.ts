@@ -61,6 +61,8 @@ export interface RingkasanHasil {
   penyebut: bigint;
   tirkah: LangkahTirkah;
   sisaPembulatan: bigint;
+  /** Munasakhat: nama mayit kedua dan seterusnya (wafat sebelum harta dibagi). */
+  meninggalSebelumDibagi?: string[];
   /** Hanya pasangan yang mewarisi: sisa harta keluar dari ahli waris (engine `sisaKeluar`). Munasakhat: satu per mayit. */
   /** `ditahan`: bagian mauquf (13.0b); tidak jadi baris di daftar (orangnya ada di kelompok Ditahan), hanya di penjumlahan. */
   daftarSisaKeluar: Array<{ id: string; saham: bigint; nominal: bigint; judul: string; keterangan: string; ditahan?: true }>;
@@ -211,6 +213,7 @@ function ringkasMunasakhat(graf: GrafKeluarga, hasil: HasilMunasakhatOk): Ringka
     sisaPembulatan: hasil.pembulatan.sisaPembulatan,
     tentang: { ...tentangKasus(pertama.jejak), jamiah: hasil.jamiah },
     statusOrang,
+    meninggalSebelumDibagi: hasil.daftarLangkah.slice(1).map(langkah => namaOrang(graf, statusOrang, langkah.mayit)),
   };
 }
 

@@ -24,6 +24,8 @@ export function susunTeksRingkasan(ringkasan: RingkasanHasil, kasus: Kasus, { se
   const pembulatan = ringkasan.sisaPembulatan > 0n && !sembunyiNominal ? [t('hasil.ringkasan_teks.pembulatan', { rupiah: uang(ringkasan.sisaPembulatan) })] : [];
   const ditahan = ringkasan.ditahan && ringkasan.ditahan.nominal > 0n && !sembunyiNominal
     ? [t('hasil.ringkasan_teks.ditahan', { rupiah: uang(ringkasan.ditahan.nominal) })] : [];
+  const berlapis = ringkasan.meninggalSebelumDibagi?.length
+    ? [t('hasil.ringkasan_teks.meninggal_sebelum_dibagi', { nama: new Intl.ListFormat('id').format(ringkasan.meninggalSebelumDibagi) })] : [];
   return [
     t('hasil.ringkasan_teks.judul', { nama, madzhab: namaMadzhab(kasus.madzhab ?? 'syafii') }),
     sembunyiNominal ? t('hasil.ringkasan_teks.harta_tersembunyi') : teksHarta(ringkasan),
@@ -32,6 +34,7 @@ export function susunTeksRingkasan(ringkasan: RingkasanHasil, kasus: Kasus, { se
     ...terhalang,
     ...ditahan,
     ...pembulatan,
+    ...berlapis,
     '',
     t('hasil.ringkasan_teks.penutup'),
   ].join('\n');

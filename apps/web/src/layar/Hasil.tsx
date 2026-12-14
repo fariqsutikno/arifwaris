@@ -183,7 +183,7 @@ function HasilOkLayar({ kasus, idSesi, tujuan, kirim, saatDikerjakan, soal, urut
   useEffect(() => { document.body.classList.add('layar-hasil'); return () => document.body.classList.remove('layar-hasil'); }, []);
   const bolehUbah = !hanyaBaca && !(terkunci && adalahBelajar);
   const ubahData = () => kirim({ jenis: 'KE_LANGKAH', langkah: 1 });
-  // Di kaki halaman semua mode: tempat yang terduga, bukan di dalam lembar Bagikan (HSL-018).
+  // Di kaki halaman semua mode: tempat yang terduga (HSL-018). Salinannya di lembar Bagikan dicabut setelah branch jurnal merge.
   const hapusDiKaki = !hanyaBaca && !!saatHapusKasus;
 
   const [jawabanTerbuka, setJawabanTerbuka] = useState(!adalahBelajar);
@@ -582,7 +582,8 @@ function HasilOkLayar({ kasus, idSesi, tujuan, kirim, saatDikerjakan, soal, urut
       {lembarTerbuka && (
         <LembarBagikan teks={teksRingkasan} saatTutup={() => setLembarTerbuka(false)}
           saatKirim={() => void kirimTeks()} saatSalin={() => void salinTeks()} saatUnduh={() => unduhKasus(kasus)}
-          tautan={bagikan && bolehUbah ? { judul: sudahDibagikan(idSesi) ? t('bagikan.kelola') : t('hasil.bagikan_tautan'), saatPilih: () => { setLembarTerbuka(false); setBagikanTerbuka(true); } } : undefined} />
+          tautan={bagikan && bolehUbah ? { judul: sudahDibagikan(idSesi) ? t('bagikan.kelola') : t('hasil.bagikan_tautan'), saatPilih: () => { setLembarTerbuka(false); setBagikanTerbuka(true); } } : undefined}
+          saatHapusKasus={!hanyaBaca && saatHapusKasus ? () => { setLembarTerbuka(false); setKonfirmasiHapus(true); } : undefined} />
       )}
       {konfirmasiHapus && (
         <DialogKonfirmasi judul={t('hitung.hapus_kasus_ini')} labelLanjut={t('umum.hapus')} bahaya saatBatal={() => setKonfirmasiHapus(false)}

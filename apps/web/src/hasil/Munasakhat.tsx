@@ -58,6 +58,7 @@ export function UbinUrutanPembagian({ graf, ringkasan, rantai, sembunyiNominal, 
       {angka(`${indeks + 1}. `)}{nama(rantai[indeks]!.mayit)} · {sembunyiNominal ? t('hitung.rp') : formatRupiahRingkas(rantai[indeks]!.nominalMasuk)}
     </button>
   );
+  const rumus = rumusGabungan(graf, rantai);
   const indeksTampil = ruteTerbuka ? rantai.map((_, indeks) => indeks) : [0, 1, rantai.length - 1];
   return (
     <section className="ubin-h bento-s12 ubin-urutan" aria-labelledby="judul-urutan">
@@ -97,8 +98,27 @@ export function UbinUrutanPembagian({ graf, ringkasan, rantai, sembunyiNominal, 
           </table>
         </div>
       </div>
+      {rumus.length > 0 && (
+        <div className="rumus-munasakhat">
+          <h3>{t('hasil.munasakhat.rumus_judul')}</h3>
+          <ul>{rumus.map(baris => <li key={baris.id}>{t('hasil.munasakhat.rumus_baris', {
+            nama: nama(baris.id), jumlah: angka(String(baris.jumlah)), lama: angka(String(baris.lama)), sebelum: angka(String(baris.sebelum)),
+            pengaliLama: angka(String(baris.pengaliLama)), baru: angka(String(baris.baru)), dariMayit: angka(String(baris.dariMayit)), pengaliBaru: angka(String(baris.pengaliBaru)),
+          })}</li>)}</ul>
+        </div>
+      )}
     </section>
   );
+}
+
+/** Orang yang bagiannya datang dari dua mayit di penggabungan terakhir: sebelum × pengali jami'ah lama + dari mayit × pengali saham = sesudah [R12-2]. */
+export function rumusGabungan(graf: GrafKeluarga, rantai: LangkahRantai[]) {
+  const gabung = rantai.filter(langkah => langkah.gabung).at(-1)?.gabung;
+  if (!gabung) return [];
+  return Object.entries(gabung.rincian).filter(([id, rincian]) => graf.orang[id] && rincian.sebelum > 0n && rincian.dariMayit > 0n).map(([id, rincian]) => ({
+    id, sebelum: rincian.sebelum, pengaliLama: gabung.wafqMasalah, lama: rincian.sebelum * gabung.wafqMasalah,
+    dariMayit: rincian.dariMayit, pengaliBaru: gabung.wafqSaham, baru: rincian.dariMayit * gabung.wafqSaham, jumlah: rincian.sesudah,
+  }));
 }
 
 /** Tabel munasakhat ala kitab (KB 12.3): kolom mas'alah tiap mayit (pengali di atasnya) lalu kolom jami'ah sesudahnya. */

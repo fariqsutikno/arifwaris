@@ -11,13 +11,14 @@ interface Props {
   /** Tanpa ini baris "Bagikan tautan" tidak tampil. */
   tautan?: { judul: string; saatPilih: () => void } | undefined;
   /** Tanpa ini bagian "Hapus kasus ini" tidak tampil (tampilan penerima tautan). */
+  saatHapusKasus?: (() => void) | undefined;
   saatKirim: () => void;
   saatSalin: () => void;
   saatUnduh: () => void;
   saatTutup: () => void;
 }
 
-export function LembarBagikan({ teks, tautan, saatKirim, saatSalin, saatUnduh, saatTutup }: Props) {
+export function LembarBagikan({ teks, tautan, saatHapusKasus, saatKirim, saatSalin, saatUnduh, saatTutup }: Props) {
   const id = useId();
   const tombolTutup = useRef<HTMLButtonElement>(null);
   useEffect(() => {
@@ -48,6 +49,11 @@ export function LembarBagikan({ teks, tautan, saatKirim, saatSalin, saatUnduh, s
             </button>
           ))}
         </div>
+        {saatHapusKasus && <>
+          <hr />
+          <button type="button" className="tautan tautan-bahaya" onClick={saatHapusKasus}>{t('hasil.bagikan_lembar.hapus_kasus')}</button>
+          <p className="sub-lembar">{tautan ? t('hasil.bagikan_lembar.hapus_kasus_ket') : t('hasil.bagikan_lembar.hapus_kasus_ket_perangkat')}</p>
+        </>}
       </div>
     </div>
   );
