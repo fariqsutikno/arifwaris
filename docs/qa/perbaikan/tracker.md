@@ -18,9 +18,10 @@ Format baris selesai: `- [x] Txxx ... — commit abc1234 · cek: #/rute langkah 
 - [x] T003 Orang berstatus 'Belum tahu' tidak lolos diam-diam ke Periksa — LAB-002 — commit 9857dbc6 · cek: #/hitung langkah 3, tandai orang Belum tahu: catatan kartu kini jujur; Periksa: keterangan tidak lagi menjanjikan kemungkinan
 - [x] T004 Nominal harta tidak jadi ×100 — LAB-003 — commit 232f9282 · cek: #/hitung langkah 2 (Harta): tempel "Rp 1.500.000,00" jadi 1.500.000; ketik "1,5" atau "-5" muncul pesan, angka tak berubah; modal Ubah harta di Hasil sama
   Petunjuk: IsianUang.tsx:51; juga modal 'Ubah harta' di Hasil
-- [~] T005 Hapus kasus tidak hidup lagi — LAB-010
-- [ ] T006 Kasus hilang tanpa kabar saat penyimpanan penuh — LAB-094
-- [ ] T007 Anggota hilang/ganda tanpa kabar di wizard — LAB-098, LAB-099
+- [p] T005 Hapus kasus tidak hidup lagi — LAB-010 — ditunda: bentrok dengan branch latihan (apps/web/src/Aplikasi.tsx)
+  Akar: kasus yang dihapus dari Kasusmu masih ada di state memori Aplikasi (`kasus`) dan di localStorage `arif-waris:kasus`, jadi hero Lanjutkan/Beranda (`kasusTerakhir = kasus ?? muatLokal()`, Aplikasi.tsx:163) menawarkannya lagi. Perbaikan: `hapusKasus` (kasusmu.ts) kosongkan `arif-waris:kasus` bila isinya sama dengan kasus yang dihapus, dan Aplikasi mereset state bila `keJson(kasus)` sama (prop `saatHapus` ke HalamanRiwayat/AwalHitung → DaftarKasus → BerkasKasus). Hunk Aplikasi tidak menimpa perubahan branch latihan.
+- [x] T006 Kasus hilang tanpa kabar saat penyimpanan penuh — LAB-094 — commit d92c465c · cek: di konsol `Storage.prototype.setItem=()=>{throw new DOMException('x','QuotaExceededError')}` lalu ubah isian di #/hitung: spanduk 'Penyimpanan ... penuh' muncul
+- [~] T007 Anggota hilang/ganda tanpa kabar di wizard — LAB-098, LAB-099
 - [ ] T008 Alamat kasus B menampilkan kasus A (cari akar dulu) — LAB-102  
   Petunjuk: pakai superpowers:systematic-debugging
 - [ ] T009 Panah 'menghalangi' di Langkah demi langkah selalu kosong — HSL-174  
