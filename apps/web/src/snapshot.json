@@ -32412,6 +32412,27 @@
    "id": "Hasil ini menurut madzhab {nama}. Untuk pembagian nyata, musyawarahkan dengan ahli faraidh atau ustadz setempat.",
    "ar": null,
    "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.cerita.bersamaan_terlupa",
+   "halaman": "hitung",
+   "id": "{daftar} meninggal dalam kejadian yang sama, dan urutan wafatnya terlupa. Harta tiap orang dihitung sendiri-sendiri; hasilnya mengikuti madzhab yang dipilih.",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.cerita.bersamaan_tak_diketahui",
+   "halaman": "hitung",
+   "id": "{daftar} meninggal dalam kejadian yang sama, dan tidak diketahui siapa yang wafat lebih dulu. Harta tiap orang dihitung sendiri-sendiri; hasilnya mengikuti madzhab yang dipilih.",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hasil.dasar_hukum",
+   "halaman": "hasil",
+   "id": "Dasar hukumnya",
+   "ar": null,
+   "versiTerbit": 873
   }
  ]
 }

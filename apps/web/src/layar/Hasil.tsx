@@ -61,6 +61,7 @@ import { BandingMadzhab } from './BandingMadzhab';
 import { catatanKhiUntuk } from '../hasil/catatanKhi';
 import { PanelKhi } from '../hasil/PanelKhi';
 import { DialogMadzhab, namaMadzhab } from './DialogMadzhab';
+import { DasarKeadaan } from '../hasil/DasarKeadaan';
 import { sudahDibagikan } from '../bagikanLokal';
 import { ringkasKasus } from '../riwayat';
 import { formatRupiah, formatRupiahRingkas, namaOrang } from '../format';
@@ -487,6 +488,7 @@ function HasilOkLayar({ kasus, idSesi, tujuan, kirim, saatDikerjakan, soal, urut
           {hasilBiasa && !hartaKosong && !menunggu && !gharqaDitahan && !adalahBelajar && (
             <PiutangKartu hasil={hasilBiasa} bersih={ringkasan.tirkah.bersih} penerima={ringkasan.penerima.map(({ id, nama }) => ({ id, nama }))} />
           )}
+          <DasarKeadaan ringkasan={ringkasan} />
           {madzhab !== 'syafii' && <p className="catatan-madzhab">{t('hitung.madzhab_sumber_kitab', { nama: namaMadzhab(madzhab) })}</p>}
           {adalahBelajar && !sedangMenebak && (
             <BandingMadzhab kasus={kasus} aktif={madzhab} sembunyiNominal={sembunyiNominal}
