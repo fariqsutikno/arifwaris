@@ -10,12 +10,18 @@ import { t } from '../terjemah';
 interface Props { daftar: LangkahTur[]; kunci: string; sedangBerjalan: boolean; saatSelesai: () => void }
 
 const JARAK_SOROT = 6;
+const TINGGI_POPUP_AWAL_PX = 180;
+const JARAK_LAYAR_PX = 16;
+/** Soal latihan memakai ulang layar Hasil, tetapi tur "Pohon keluarga" tak relevan di sana dan tirainya menelan klik pertama (LAT-030). */
+const RUTE_TANPA_TUR = '#/latihan';
 
-export function Tur({ daftar, kunci, sedangBerjalan, saatSelesai }: Props) {
+export function Tur({ daftar, kunci, sedangBerjalan: diminta, saatSelesai }: Props) {
+  const sedangBerjalan = diminta && !location.hash.startsWith(RUTE_TANPA_TUR);
   const tersedia = useTersedia(daftar, sedangBerjalan);
   const [indeks, setIndeks] = useState(0);
   const [kotak, setKotak] = useState<DOMRect | null>(null);
   const popup = useRef<HTMLDivElement>(null);
+  const [tinggiPopup, setTinggiPopup] = useState(TINGGI_POPUP_AWAL_PX);
   const langkahIni = tersedia[indeks];
 
   const selesai = useCallback(() => { tandaiTurDilihat(kunci); setIndeks(0); saatSelesai(); }, [kunci, saatSelesai]);
@@ -29,6 +35,7 @@ export function Tur({ daftar, kunci, sedangBerjalan, saatSelesai }: Props) {
     window.addEventListener('scroll', ukur, { passive: true });
     window.addEventListener('resize', ukur);
     popup.current?.querySelector<HTMLButtonElement>('[data-utama]')?.focus();
+    if (popup.current) setTinggiPopup(popup.current.offsetHeight);
     return () => { window.removeEventListener('scroll', ukur); window.removeEventListener('resize', ukur); };
   }, [sedangBerjalan, langkahIni]);
 
@@ -41,7 +48,7 @@ export function Tur({ daftar, kunci, sedangBerjalan, saatSelesai }: Props) {
 
   if (!sedangBerjalan || !langkahIni) return null;
   const adalahTerakhir = indeks === tersedia.length - 1;
-  const posisiPopup = hitungPosisiPopup(kotak);
+  const posisiPopup = hitungPosisiPopup(kotak, tinggiPopup);
 
   return (
     <>
@@ -81,11 +88,13 @@ function useTersedia(daftar: LangkahTur[], sedangBerjalan: boolean): LangkahTur[
   return tersedia;
 }
 
-function hitungPosisiPopup(kotak: DOMRect | null): { top: number; left: number } {
-  if (!kotak) return { top: 80, left: 16 };
-  const tinggiPopup = 180, lebarPopup = 320, jarak = 14;
+/** Popup dijepit ke dalam viewport memakai tinggi nyata, supaya tombolnya tak jatuh di luar layar (LAT-030). */
+function hitungPosisiPopup(kotak: DOMRect | null, tinggiPopup: number): { top: number; left: number } {
+  const lebarPopup = 320, jarak = 14;
+  const batasBawah = window.innerHeight - tinggiPopup - JARAK_LAYAR_PX;
+  if (!kotak) return { top: Math.min(80, Math.max(JARAK_LAYAR_PX, batasBawah)), left: JARAK_LAYAR_PX };
   const muatDiBawah = kotak.bottom + jarak + tinggiPopup < window.innerHeight - 80;
-  const top = muatDiBawah ? kotak.bottom + jarak : Math.max(16, kotak.top - tinggiPopup - jarak);
-  const left = Math.max(16, Math.min(kotak.left, window.innerWidth - lebarPopup - 16));
-  return { top, left };
+  const top = muatDiBawah ? kotak.bottom + jarak : kotak.top - tinggiPopup - jarak;
+  const left = Math.max(JARAK_LAYAR_PX, Math.min(kotak.left, window.innerWidth - lebarPopup - JARAK_LAYAR_PX));
+  return { top: Math.max(JARAK_LAYAR_PX, Math.min(top, batasBawah)), left };
 }
