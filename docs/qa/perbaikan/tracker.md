@@ -13,7 +13,7 @@ Format baris selesai: `- [x] Txxx ... — commit abc1234 · cek: #/rute langkah 
 
 - [~] T001 Simpul pohon di wizard bisa diketuk — LAB-079  
   Petunjuk: komponen.css:1206 .pratinjau-isi{pointer-events:none}
-- [ ] T002 Kartu 'Saudara laki-laki kakek' tidak buntu: satu sumber daftar bagian — LAB-001, LAB-087  
+- [~] T002 Kartu 'Saudara laki-laki kakek' tidak buntu: satu sumber daftar bagian — LAB-001, LAB-087  
   Petunjuk: KanvasKeluarga.tsx:34 BAGIAN_YA_TIDAK vs isianBagian.ts:17
 - [ ] T003 Orang berstatus 'Belum tahu' tidak lolos diam-diam ke Periksa — LAB-002
 - [ ] T004 Nominal harta tidak jadi ×100 — LAB-003  
