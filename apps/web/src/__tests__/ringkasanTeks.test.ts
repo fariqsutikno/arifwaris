@@ -56,3 +56,13 @@ describe('teks ringkasan untuk grup keluarga', () => {
     `);
   });
 });
+
+describe('jejak versi di teks ringkasan', () => {
+  it('menambah baris versi dan tanggal sebelum penutup bila jejak diberikan', () => {
+    const kasus = biasa();
+    const hasil = susunTeksRingkasan(ringkas(kasus, jalankan(kasus)), kasus, {
+      sembunyiNominal: false, bentuk: 'sederhana', jejak: { aplikasi: 'LabWaris', versi: 'abc1234', tanggal: '14 Desember 2026' },
+    });
+    expect(hasil).toContain('Dihitung dengan LabWaris versi abc1234, 14 Desember 2026.\nAlasan tiap bagian');
+  });
+});

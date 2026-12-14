@@ -77,7 +77,8 @@ import { bacaProgresLatihan } from '../progres';
 import { Ikon } from '../ui/Ikon';
 import { KonfirmasiKasusBaru } from './KonfirmasiKasusBaru';
 import { daftarBabDari } from './Penjelasan';
-import { angka, t } from '../terjemah';
+import { angka, NAMA_APLIKASI, t } from '../terjemah';
+import { VERSI_APLIKASI } from '../versi';
 
 interface Props {
   kasus: Kasus;
@@ -374,7 +375,10 @@ function HasilOkLayar({ kasus, idSesi, tujuan, kirim, saatDikerjakan, soal, urut
   const namaMayit = (id: IdOrang) => namaSingkat(kasus, id);
   const daftarMayit = ringkasan.gharqa ? ringkasan.gharqa.anggota.map(namaMayit) : [namaPewaris || t('hitung.almarhum'), ...kasus.urutanWafat.map(namaMayit)];
   const hero = teksHero(ringkasan, daftarMayit, namaPewaris, madzhab);
-  const teksRingkasan = susunTeksRingkasan(ringkasan, kasus, { sembunyiNominal, bentuk: pengaturan.bentuk });
+  const teksRingkasan = susunTeksRingkasan(ringkasan, kasus, {
+    sembunyiNominal, bentuk: pengaturan.bentuk,
+    jejak: { aplikasi: NAMA_APLIKASI, versi: VERSI_APLIKASI, tanggal: new Date(waktuHitung).toLocaleDateString('id-ID', { day: 'numeric', month: 'long', year: 'numeric' }) },
+  });
   const salinTeks = async () => {
     try { await navigator.clipboard.writeText(teksRingkasan); setToast({ teks: t('hasil.bagikan_lembar.teks_disalin') }); }
     catch { setToast({ teks: t('hasil.bagikan_lembar.gagal_salin') }); }

@@ -37,7 +37,7 @@ describe('hasil kasus khusus (kerangka Hasil v6)', () => {
   });
   it('gharqa serentak: tidak saling mewarisi, total dengan rincian per harta, tabel per harta', () => {
     render(<Hasil kasus={bersamaan('serentak')} idSesi="s" tujuan="hitung" kirim={() => {}} />);
-    expect(screen.getByText(/tidak saling mewarisi/)).toBeTruthy();
+    expect(screen.getByText(/Mereka tidak saling mewarisi/)).toBeTruthy();
     expect(screen.getByRole('heading', { name: 'Tabel per harta' })).toBeTruthy();
     expect(screen.getAllByRole('columnheader', { name: /^Harta / }).length).toBe(2);
     expect(screen.getAllByText(/ dari /).length).toBeGreaterThan(0);
