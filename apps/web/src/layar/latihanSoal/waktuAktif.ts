@@ -6,6 +6,8 @@ import { useEffect, useRef, useState } from 'react';
 const MS_PER_DETIK = 1000;
 const DETIK_PER_MENIT = 60;
 const TIK_MS = 500;
+/** Sama dengan check `percobaan_soal.detik_aktif` dan penilai kiriman. */
+export const DETIK_AKTIF_MAKS = 86_400;
 
 export interface KeadaanWaktu { ms: number; terakhir: number }
 

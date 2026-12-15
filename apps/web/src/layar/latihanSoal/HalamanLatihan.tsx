@@ -16,6 +16,7 @@ import { bacaAktivitas, simpanPilihan } from '../../preferensi';
 import { bacaProgresLatihan } from '../../progres';
 import { tautanLatihan } from '../../rute';
 import { useCahayaIkutKursor } from '../../ui/sorotan';
+import { ambilPesanTitipan, simpanPengaturanKerja, type PengaturanKerja } from './pengaturanKerja';
 import { Toast, type IsiToast } from '../../ui/Toast';
 import { t } from '../../terjemah';
 import { KonfirmasiKasusBaru } from '../KonfirmasiKasusBaru';
@@ -62,7 +63,7 @@ export function HalamanLatihan({ kasusSekarang, saatKerjakan, muatBank = muatBan
   const [versi, setVersi] = useState(0);
   const ringkasan = useMemo(bacaPenguasaanPerangkat, [versi]);
   const [dialog, setDialog] = useState(false);
-  const [toast, setToast] = useState<IsiToast | null>(null);
+  const [toast, setToast] = useState<IsiToast | null>(() => { const teks = ambilPesanTitipan(); return teks ? { teks } : null; });
   const [menunggu, setMenunggu] = useState<SoalHitung | null>(null);
   const [sedangMencari, setSedangMencari] = useState(false);
   const modulDariSlug = (slug: string) => daftarPelajaran().find(pelajaran => pelajaran.slug === slug)?.modul;
@@ -76,8 +77,9 @@ export function HalamanLatihan({ kasusSekarang, saatKerjakan, muatBank = muatBan
     .slice(0, KARTU_LANJUT_MAKS);
 
   // Soal yang akan dibuka; bila kalkulator sedang memuat kasus lain, tanya dulu (sama dengan TombolBukaKasus).
-  const bukaSoal = (soal: SoalHitung) => {
+  const bukaSoal = (soal: SoalHitung, kerja?: PengaturanKerja) => {
     setDialog(false);
+    if (kerja) simpanPengaturanKerja(soal.kode, kerja);
     if (kasusSekarang) { setMenunggu(soal); return; }
     saatKerjakan(soal);
     // Nomor soal diberikan saat soal pertama kali dibuka siapa pun; gagal tidak mengganggu soalnya.
@@ -110,7 +112,7 @@ export function HalamanLatihan({ kasusSekarang, saatKerjakan, muatBank = muatBan
         return setToast({ teks: hasil.galat === 'tidakTerhubung' ? t('latihan.bank_tidak_terhubung') : t('latihan.bank_tidak_ada_cocok') });
       }
       if (hasil.catatan) setToast({ teks: hasil.catatan === 'semuaPernahDilihat' ? t('latihan.dlg_semua_pernah_dilihat') : t('latihan.dlg_belum_ada_yang_salah') });
-      if (hasil.soal) bukaSoal(hasil.soal);
+      if (hasil.soal) bukaSoal(hasil.soal, { batasMenit: pilihan.waktu === 'batas' ? pilihan.batasMenit : null, tanpaPetunjuk: pilihan.bantuan === 'tanpa' });
     } finally {
       setSedangMencari(false);
     }
@@ -134,7 +136,7 @@ export function HalamanLatihan({ kasusSekarang, saatKerjakan, muatBank = muatBan
           <p className="lead">{kosong ? t('latihan.hero_lead_pemula') : t('latihan.hero_lead')}</p>
           <div className="ls-aksi-hero"><button type="button" className="ls-pil ls-pil-jingga ls-pil-besar" onClick={() => setDialog(true)}>{t('latihan.beri_aku_soal')}</button></div>
         </div>
-        <KotakNomorSoal saatBuka={bukaSoal} muatBank={muatBank} />
+        <KotakNomorSoal saatBuka={soal => bukaSoal(soal)} muatBank={muatBank} />
       </header>
 
       <div className="ls-isi">

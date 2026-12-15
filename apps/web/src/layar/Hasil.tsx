@@ -13,7 +13,7 @@ import type { RepositoriBagikan } from '@waris/data';
 import { acakDariBenih } from '../acakBerbenih';
 import { keJson, type Kasus } from '../kasus';
 import { TOTAL_LANGKAH, type Aksi } from '../keadaan';
-import { jalankan, jenisSoalDari, konteksDariTampil, namaKasusDariJejak, pilihJangkar, susunSoalGharqa, susunTabelSoal, type HasilOk, type IdSoal, type KejadianPercobaan, type NamaKasus, type PercobaanTabel } from '@waris/latihan';
+import { jalankan, jenisSoalDari, nomorDariUrutan, konteksDariTampil, namaKasusDariJejak, pilihJangkar, susunSoalGharqa, susunTabelSoal, type HasilOk, type IdSoal, type KejadianPercobaan, type NamaKasus, type PercobaanTabel } from '@waris/latihan';
 import { catatPercobaan, ringkasKunciTabel } from '../percobaan';
 import { VERSI_ENGINE } from '../versi';
 import { useBahasa, type Tujuan } from '../preferensi';
@@ -65,7 +65,12 @@ import { formatRupiah, formatRupiahRingkas, namaOrang } from '../format';
 import { Tombol } from '../ui/komponen';
 import { DialogKonfirmasi } from '../ui/Dialog';
 import { tautanLatihan } from '../rute';
-import { bacaPercobaanSoal, hapusIsianSoal, naikkanPercobaanSoal } from '../isianSoal';
+import { bacaIsianSoal, bacaPercobaanSoal, hapusIsianSoal, hitungTerisi, naikkanPercobaanSoal, simpanDetikAktif } from '../isianSoal';
+import { BarKerja } from './latihanSoal/BarKerja';
+import { bacaPengaturanKerja, bacaTampilWaktu, simpanTampilWaktu, titipPesan } from './latihanSoal/pengaturanKerja';
+import { infoSoalDariKode } from './latihanSoal/penguasaanPerangkat';
+import { DETIK_AKTIF_MAKS, teksMenitDetik, useWaktuAktif } from './latihanSoal/waktuAktif';
+import { muatBankSoal } from '../bank/klienBank';
 import { bacaBantuanSoal, catatPredikatSoal, tandaiXpHangus } from '../bantuanSoal';
 import { predikatDari, semuaKolomTabel, type PredikatSoal } from '../tanggaBantuan';
 import { PenutupSoal } from '../hasil/PenutupSoal';
@@ -114,6 +119,7 @@ const aturMadzhab = (kasus: Kasus, ruleset: Ruleset): Kasus => {
 
 /** Pohon lebih besar dari ini cukup tampil diam. */
 const BATAS_ALIRAN = 40;
+const JEDA_SIMPAN_DETIK_MS = 5000;
 
 export function Hasil({ kasus, idSesi, tujuan, kirim, saatDikerjakan, soal, urutanLatihan, terkunci, hanyaBaca, bagikan, tanpaSimpan, saatHapusKasus, salinan, pita }: Props) {
   const tampil = useMemo(() => jalankan(kasus), [kasus]);
@@ -191,7 +197,7 @@ function HasilOkLayar({ kasus, idSesi, tujuan, kirim, saatDikerjakan, soal, urut
   // Bantuan yang dipakai pada percobaan ini; direset saat Kosongkan. XP hangus bertahan lintas percobaan (jejak lokal + server).
   const bantuanPercobaan = useRef({ petunjuk: false, dibuka: 0 });
   const [xpHangus, setXpHangus] = useState(() => !!soal && bacaBantuanSoal(soal.id).xpHangus);
-  const [penutup, setPenutup] = useState<{ predikat: PredikatSoal; kolomMandiri: number; kolomTotal: number; namaKasus: NamaKasus[] } | null>(null);
+  const [penutup, setPenutup] = useState<{ predikat: PredikatSoal; kolomMandiri: number; kolomTotal: number; namaKasus: NamaKasus[]; detik?: number } | null>(null);
   const [tebakanBenar, setTebakanBenar] = useState(false);
   // Soal selesai: benar sendiri, dengan petunjuk, atau dengan kolom dibuka (tanpa XP). Kolom dibuka tidak dihitung "benar" di progres.
   const selesaiSoal = () => {
@@ -199,7 +205,7 @@ function HasilOkLayar({ kasus, idSesi, tujuan, kirim, saatDikerjakan, soal, urut
     const predikat = predikatDari({ petunjuk, dibuka: dibuka > 0 });
     const kolomTotal = tabelSoal ? semuaKolomTabel(tabelSoal).length : soalGharqa?.harta.reduce((jumlah, harta) => jumlah + semuaKolomTabel(harta.tabel).length, 0) ?? 0;
     if (soal) { hapusIsianSoal(soal.id); soalGharqa?.harta.forEach(harta => hapusIsianSoal(`${soal.id}:${harta.mayit}`)); catatPredikatSoal(soal.id, predikat); }
-    setPenutup({ predikat, kolomMandiri: Math.max(kolomTotal - dibuka, 0), kolomTotal, namaKasus: tampil.jenis === 'biasa' && tampil.hasil.status === 'OK' ? namaKasusDariJejak(tampil.hasil.jejak) : [] });
+    setPenutup({ predikat, kolomMandiri: Math.max(kolomTotal - dibuka, 0), kolomTotal, namaKasus: tampil.jenis === 'biasa' && tampil.hasil.status === 'OK' ? namaKasusDariJejak(tampil.hasil.jejak) : [], ...(kerjaAktif ? { detik: detikKerja() } : {}) });
     setTebakanBenar(dibuka === 0);
     setJawabanTerbuka(true);
     saatDikerjakan?.(dibuka === 0);
@@ -299,9 +305,39 @@ function HasilOkLayar({ kasus, idSesi, tujuan, kirim, saatDikerjakan, soal, urut
   // ── Kejadian percobaan (S4): satu sesi per soal yang dibuka; Periksa berulang berbagi id sesi.
   // Kosongkan yang memulai percobaan baru = sesi baru (id + waktu mulai), supaya server tidak mencampur dua percobaan.
   const sesiSoal = useRef({ id: crypto.randomUUID(), mulai: waktuHitung });
+  // Bar kerja (T2): hanya selama soal bertabel sedang ditebak. Waktu aktif diteruskan dari isian tersimpan (Lanjutkan).
+  const kerjaAktif = !!soal && adaTabelSoal && sedangMenebak;
+  const pengaturanKerja = useMemo(() => (soal ? bacaPengaturanKerja(soal.id) : null), [soal?.id]); // eslint-disable-line react-hooks/exhaustive-deps
+  const [awalDetik] = useState(() => (soal ? bacaIsianSoal(soal.id)?.detikAktif ?? 0 : 0));
+  const waktu = useWaktuAktif(awalDetik, kerjaAktif);
+  const detikKerja = () => Math.min(waktu.ambilTerakhir(), DETIK_AKTIF_MAKS);
+  const [tampilWaktu, setTampilWaktu] = useState(bacaTampilWaktu);
+  const [petunjukDibuka, setPetunjukDibuka] = useState(false);
+  const [nomorSoal, setNomorSoal] = useState<string | null>(null);
+  useEffect(() => {
+    if (!soal || !adaTabelSoal) return;
+    void muatBankSoal().then(bank => bank?.urutanNomorSoal(soal.id)).then(urutan => { if (urutan != null) setNomorSoal(nomorDariUrutan(urutan)); }).catch(() => {});
+  }, [soal?.id, adaTabelSoal]); // eslint-disable-line react-hooks/exhaustive-deps
+  // Isian disimpan TabelLatihan tiap berubah; detiknya menyusul tiap beberapa detik dan saat layar ditutup.
+  const ambilDetik = useRef(detikKerja);
+  ambilDetik.current = detikKerja;
+  useEffect(() => {
+    if (!kerjaAktif || !soal) return;
+    const simpan = () => simpanDetikAktif(soal.id, ambilDetik.current());
+    const id = setInterval(simpan, JEDA_SIMPAN_DETIK_MS);
+    return () => { clearInterval(id); simpan(); };
+  }, [kerjaAktif, soal?.id]); // eslint-disable-line react-hooks/exhaustive-deps
+  const simpanDanKeluar = () => {
+    if (soal) {
+      const tersimpan = bacaIsianSoal(soal.id);
+      simpanDetikAktif(soal.id, detikKerja());
+      if (tersimpan && hitungTerisi(tersimpan.isian) > 0) titipPesan(t('kerja.tersimpan', { waktu: teksMenitDetik(detikKerja()) }));
+    }
+    window.location.hash = tautanLatihan('hitung');
+  };
   const kunciTabel = useRef('');
   const sudahDibuka = useRef(false);
-  const catat = (aksi: KejadianPercobaan['aksi'], bagian: Partial<Pick<KejadianPercobaan, 'isian' | 'jangkar' | 'hasilKolom' | 'benarSemua' | 'bantuan'>> = {}) => {
+  const catat = (aksi: KejadianPercobaan['aksi'], bagian: Partial<Pick<KejadianPercobaan, 'isian' | 'jangkar' | 'hasilKolom' | 'benarSemua' | 'bantuan' | 'detikAktif'>> = {}) => {
     if (!soal) return;
     catatPercobaan({
       id: crypto.randomUUID(), idSesiSoal: sesiSoal.current.id, soalId: soal.id, revisiSoal: soal.revisiId, jenisSoal: jenisSoalDari(kasus, tampil),
@@ -314,11 +350,11 @@ function HasilOkLayar({ kasus, idSesi, tujuan, kirim, saatDikerjakan, soal, urut
   };
   // Tangga bantuan: server menghitung XP dari kejadian ini (petunjuk melepas bonus, buka kolom menghanguskan XP soal).
   // Tanpa `soal` (kasus sendiri di mode belajar) tidak ada XP yang dipertaruhkan: tangga tetap ada, tanpa dialog hangus dan penanda XP.
-  const bantuanTabel: BantuanTabel | undefined = adaTabelSoal ? {
+  const bantuanTabel: BantuanTabel | undefined = adaTabelSoal && !pengaturanKerja?.tanpaPetunjuk ? {
     konteks: konteksDariTampil(tampil),
     // Soal bank belum mendapat XP server (percobaannya hanya tercatat lokal), jadi tidak menjanjikan XP.
     xp: soal && adalahSoalBank(soal.id) ? { bobot: 0, masihAda: false, hangus: false } : { bobot: soal?.bobotXp ?? 0, masihAda: !!soal && !bacaProgresLatihan('hitung')[soal.id], hangus: xpHangus },
-    saatPetunjuk: (idKolom, tingkat) => { bantuanPercobaan.current.petunjuk = true; catat('petunjuk', { bantuan: { idKolom, tingkat } }); },
+    saatPetunjuk: (idKolom, tingkat) => { bantuanPercobaan.current.petunjuk = true; setPetunjukDibuka(true); catat('petunjuk', { bantuan: { idKolom, tingkat } }); },
     saatBukaKolom: idKolom => {
       bantuanPercobaan.current.dibuka += 1;
       if (soal) { tandaiXpHangus(soal.id); setXpHangus(true); }
@@ -336,7 +372,7 @@ function HasilOkLayar({ kasus, idSesi, tujuan, kirim, saatDikerjakan, soal, urut
     return () => { batal = true; };
   }, [soal?.id, adalahBelajar, tabelSoal]); // eslint-disable-line react-hooks/exhaustive-deps
   const saatPercobaanTabel = (percobaan: PercobaanTabel) => {
-    catat(percobaan.aksi, { ...(percobaan.gharqa ? { gharqa: percobaan.gharqa } : { isian: percobaan.isian, jangkar: percobaan.jangkar }), hasilKolom: percobaan.hasilKolom, benarSemua: percobaan.benarSemua });
+    catat(percobaan.aksi, { ...(percobaan.gharqa ? { gharqa: percobaan.gharqa } : { isian: percobaan.isian, jangkar: percobaan.jangkar }), hasilKolom: percobaan.hasilKolom, benarSemua: percobaan.benarSemua, ...(percobaan.benarSemua && kerjaAktif ? { detikAktif: detikKerja() } : {}) });
     if (percobaan.benarSemua) selesaiSoal();
   };
   const hasilMunasakhat = tampil.jenis === 'munasakhat' && tampil.hasil.status === 'OK' ? tampil.hasil : null;
@@ -390,7 +426,10 @@ function HasilOkLayar({ kasus, idSesi, tujuan, kirim, saatDikerjakan, soal, urut
     <main className={adalahBelajar ? 'halaman-hasil mode-belajar' : 'halaman-hasil'}>
       <header className="hero-hasil">
         <div className="bilah-hero">
-          {adalahBelajar && urutanLatihan && adaTabelSoal
+          {kerjaAktif && soal
+            ? <BarKerja nomor={nomorSoal} tingkat={infoSoalDariKode(soal.id)?.tingkat ?? 'dasar'} detik={waktu.detik} batasMenit={pengaturanKerja?.batasMenit ?? null}
+                tampilWaktu={tampilWaktu} saatUbahTampil={() => { simpanTampilWaktu(!tampilWaktu); setTampilWaktu(!tampilWaktu); }} saatSimpanKeluar={simpanDanKeluar} />
+            : adalahBelajar && urutanLatihan && adaTabelSoal
             ? <a className="tautan-hero" href={tautanLatihan('hitung')}><Ikon nama="kembali" ukuran={18} />{t('umum.latihan')}</a>
             : adalahBelajar
             ? <p className="lok-hero">{sedangMenebak ? t('hitung.soal') : t('hitung.pembahasan')}</p>
@@ -406,6 +445,7 @@ function HasilOkLayar({ kasus, idSesi, tujuan, kirim, saatDikerjakan, soal, urut
             </div>
           )}
         </div>
+        {kerjaAktif && petunjukDibuka && <p className="lok-hero" role="status">{t('kerja.petunjuk_dicatat')}</p>}
         <div className="isi-hero">
           <div className="judul-soal">
             {pita && <p className="lok-hero">{pita}</p>}
