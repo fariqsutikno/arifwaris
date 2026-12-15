@@ -551,13 +551,13 @@ function HasilOkLayar({ kasus, idSesi, tujuan, kirim, saatDikerjakan, soal, urut
         {(bolehUbah || hapusDiKaki) && (
           <div className="aksi-kaki">
             {bolehUbah && <button type="button" className="tautan-aksi" onClick={ubahData}>{t('hitung.ubah_data_2')}</button>}
-            {bolehUbah && <button type="button" className="tautan-aksi" onClick={() => setKonfirmasiUlangi(true)}>{t('umum.reset')}{t('hitung.skenario')}</button>}
+            {bolehUbah && <button type="button" className="tautan-aksi" onClick={() => setKonfirmasiUlangi(true)}>{t('umum.reset_skenario_2')}</button>}
             {hapusDiKaki && <button type="button" className="tautan-aksi tautan-bahaya" onClick={() => setKonfirmasiHapus(true)}>{t('hasil.bagikan_lembar.hapus_kasus')}</button>}
           </div>
         )}
       </footer>
       {konfirmasiUlangi && (
-        <KonfirmasiKasusBaru kasus={kasus} judul={t('umum.reset_skenario')} labelLanjut={t('umum.reset')} saatBatal={() => setKonfirmasiUlangi(false)}
+        <KonfirmasiKasusBaru kasus={kasus} saatBatal={() => setKonfirmasiUlangi(false)}
           saatLanjut={() => { setKonfirmasiUlangi(false); kirim({ jenis: 'ULANGI' }); }} />
       )}
 

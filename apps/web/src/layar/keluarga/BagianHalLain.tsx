@@ -42,13 +42,15 @@ function KelompokCentang({ judul, keterangan, anggota, kasus, tercentang, saatUb
   judul: string; keterangan: string; anggota: IdOrang[]; kasus: Kasus;
   tercentang: (id: IdOrang) => boolean; saatUbah: (id: IdOrang, nilai: boolean) => void;
 }) {
+  // Tertutup bila belum ada yang dicentang: tujuh nama tak jadi empat belas kotak sekaligus (LAB-033). Nilai awal saja, agar tak menutup sendiri saat centang terakhir dilepas.
+  const [terbukaAwal] = useState(() => anggota.some(tercentang));
   return (
-    <fieldset className="kelompok-centang">
-      <legend><b>{judul}</b><small>{keterangan}</small></legend>
+    <details className="kelompok-centang" open={terbukaAwal || undefined}>
+      <summary><b>{judul}</b><small>{keterangan}</small></summary>
       {anggota.map(id => (
         <label key={id} className="centang"><input type="checkbox" checked={tercentang(id)} onChange={event => saatUbah(id, event.target.checked)} />
           <span>{namaSingkat(kasus, id)}</span></label>
       ))}
-    </fieldset>
+    </details>
   );
 }

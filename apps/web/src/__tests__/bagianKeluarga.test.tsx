@@ -25,7 +25,7 @@ describe('isi bagian keluarga (spec kanvas 5.2)', () => {
     expect(document.querySelectorAll('[data-baris-orang]')).toHaveLength(4);
     klik('Tambah Istri');
     expect(document.querySelectorAll('[data-baris-orang]')).toHaveLength(4);
-    expect(screen.getByText(/maksimal 4/)).toBeTruthy();
+    expect(screen.getByText(/Paling banyak 4/)).toBeTruthy();
     unmount();
     render(<Uji awal={kasusBaru('P')} />);
     radio('Ya');

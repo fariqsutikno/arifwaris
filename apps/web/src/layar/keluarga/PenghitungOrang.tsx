@@ -4,7 +4,7 @@
 
 import { useState } from 'react';
 import type { KunciAhliWaris } from '@waris/engine';
-import { MAKS_ANAK, batasJumlah, daftarInduk, INDUK_BARU_WAFAT, jenisDari } from '../../checklist';
+import { batasJumlah, daftarInduk, INDUK_BARU_WAFAT, jenisDari } from '../../checklist';
 import type { Kasus } from '../../kasus';
 import { LABEL_SEHARI, sebutAlmarhum } from '../../konten/ahliWaris';
 import { kurangiBarisKosong, tambahBaris } from '../../isianBagian';
@@ -26,9 +26,10 @@ export function PenghitungOrang({ kasus, bagian, kunci, label, namaTombol, ubah 
   const indukTerpilih = idIndukPilihan === INDUK_BARU_WAFAT || (idIndukPilihan && calonInduk.includes(idIndukPilihan))
     ? idIndukPilihan : calonInduk[0] ?? INDUK_BARU_WAFAT;
 
+  const batas = batasJumlah(kunci);
+  const penuh = batas !== undefined && jumlah >= batas;
   const tambah = () => {
-    const batas = batasJumlah(kunci);
-    if (batas === MAKS_ANAK && jumlah >= batas) return setPesan(t('hitung.batas_anak', { jumlah: String(batas) }));
+    if (batas !== undefined && jumlah >= batas) return setPesan(t('hitung.batas_anak', { jumlah: String(batas) }));
     try {
       const baru = tambahBaris(kasus, bagian, kunci, jenis?.kunciInduk ? { idInduk: indukTerpilih } : {});
       setPesan(null);
@@ -53,7 +54,7 @@ export function PenghitungOrang({ kasus, bagian, kunci, label, namaTombol, ubah 
         <span className="hitung" role="group" aria-label={nama}>
           <button type="button" aria-label={t('hitung.kurangi_label', { label: peran })} onClick={kurangi}>−</button>
           <b aria-live="polite">{jumlah}</b>
-          <button type="button" aria-label={t('hitung.tambah_label', { label: peran })} onClick={tambah}>+</button>
+          <button type="button" aria-label={t('hitung.tambah_label', { label: peran })} aria-disabled={penuh ? true : undefined} onClick={tambah}>+</button>
         </span>
       </div>
       {pesan && <p className="kecil redup" role="status">{pesan}</p>}

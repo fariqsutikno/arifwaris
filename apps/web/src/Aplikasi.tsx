@@ -252,12 +252,11 @@ export function Aplikasi() {
   const daftarTur = diKalkulator ? TUR[layar] ?? [] : [];
   // Keluar dari Hitung saat ada kasus di wizard/hasil: tanya dulu, dan beri tahu di mana kasusnya bisa dilanjutkan.
   const belumSelesai = !!kasus && layar !== 'awal' && layar !== 'hasil' && !kasusLengkap(kasus);
-  // Soal yang sedang ditebak punya isian tersimpan; kasus sendiri ada di riwayat. Pembahasan dan contoh materi tidak menyimpan apa-apa.
-  usePenjaga(diKalkulator && !!kasus && layar !== 'awal' && (!!soalAktif || adalahKasusPengguna(sumberSesi)), {
+  // Hanya isian yang belum selesai atau soal yang sedang ditebak yang ditanyakan; kasus lengkap sudah aman di Kasusmu (LAB-031).
+  usePenjaga(diKalkulator && !!kasus && layar !== 'awal' && (!!soalAktif || (belumSelesai && adalahKasusPengguna(sumberSesi))), {
     berlaku: href => !['kalkulator', 'riwayat'].includes(bacaRute(href).halaman),
     judul: belumSelesai ? t('umum.tinggalkan_isian') : t('umum.tinggalkan_ariflab'),
-    isi: <p>{belumSelesai ? t('umum.isian_belum_selesai_tersimpan') : soalAktif ? t('umum.tebakanmu_tersimpan_lanjutkan_dari_latihan')
-      : t('umum.kasusmu_tersimpan_di_riwayat_hitung_buka')}</p>,
+    isi: <p>{belumSelesai ? t('umum.isian_belum_selesai_tersimpan') : t('umum.tebakanmu_tersimpan_lanjutkan_dari_latihan')}</p>,
     labelTetap: belumSelesai ? t('umum.lanjut_mengisi') : t('umum.tetap_di_sini'),
     labelPergi: belumSelesai ? t('umum.tinggalkan_saja') : t('umum.pindah'),
   });

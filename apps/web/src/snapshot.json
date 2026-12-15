@@ -13194,7 +13194,7 @@
   {
    "kunci": "umum.reset_skenario_2",
    "halaman": "umum",
-   "id": "Reset skenario",
+   "id": "Mulai kasus baru",
    "ar": "إعادة المسألة",
    "versiTerbit": 836
   },
@@ -23057,7 +23057,7 @@
   {
    "kunci": "hitung.kanvas.pendek_saudara_kakek",
    "halaman": "hitung",
-   "id": "Saudara kakek",
+   "id": "Saudara laki-laki",
    "ar": null,
    "versiTerbit": 873
   },
@@ -33355,6 +33355,13 @@
    "kunci": "langkah.rekam_tak_tersedia",
    "halaman": "langkah",
    "id": "Peramban ini belum bisa merekam video dari sini. Pakai perekam layar bawaan perangkat, lalu putar Sinema dari awal dengan Putar otomatis.",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.kanvas.tahun_di_luar_rentang",
+   "halaman": "hitung",
+   "id": "Isi tahun antara {awal} dan {akhir}.",
    "ar": null,
    "versiTerbit": 873
   }

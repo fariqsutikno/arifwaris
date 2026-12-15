@@ -102,7 +102,7 @@ describe('layar hasil', () => {
     const judul = [...document.querySelectorAll('.tata-hasil h2')].map(isi => isi.textContent);
     expect(judul).toEqual(['Siapa dapat berapa?', 'Kasus ini termasuk apa?', 'Apa yang dipakai di hitungan ini?', 'Bagaimana keluarga ini dibagi?', 'Langkah selanjutnya', 'Pelajari cara menghitungnya']);
     expect(document.querySelector('.bar-bawah')).toBeNull();
-    expect(within(document.querySelector('.kaki-hasil')!).getByRole('button', { name: 'Reset skenario' })).toBeTruthy();
+    expect(within(document.querySelector('.kaki-hasil')!).getByRole('button', { name: 'Mulai kasus baru' })).toBeTruthy();
     expect(within(document.querySelector('.hero-hasil')!).getByText('Rp 100.000.000')).toBeTruthy();   // ubin Harta dibagi lebar penuh: nominal utuh
   });
 

@@ -58,7 +58,7 @@ it('LAB-010 [T275]: menghapus kasus lain berisi sama tidak mereset kasus yang se
   window.location.hash = '#/hitung';
   render(<Aplikasi />);
   await act(async () => { fireEvent.click(screen.getByRole('button', { name: /Lanjutkan/ })); });
-  expect(document.body.textContent).not.toContain('Mulai kasus baru');
+  expect(screen.queryByRole('button', { name: /Mulai dari nol/ })).toBeNull();
   await act(async () => { hapusKasus('c'); });
-  expect(document.body.textContent).not.toContain('Mulai kasus baru');
+  expect(screen.queryByRole('button', { name: /Mulai dari nol/ })).toBeNull();
 });

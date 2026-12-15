@@ -135,7 +135,7 @@ export function Wizard({ keadaan, kirim }: { keadaan: KeadaanAplikasi; kirim: (a
         </>}
       </KerangkaLangkah>
       {sedangReset && kasus && (
-        <KonfirmasiKasusBaru kasus={kasus} judul={t('umum.reset_skenario')} labelLanjut={t('umum.reset')} saatBatal={() => setSedangReset(false)}
+        <KonfirmasiKasusBaru kasus={kasus} saatBatal={() => setSedangReset(false)}
           saatLanjut={() => { setSedangReset(false); kirim({ jenis: 'ULANGI' }); }} />
       )}
       <BarBawah saatKembali={saatKembali} status={statusBar} aksi={aksiLanjut} />
