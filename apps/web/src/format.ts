@@ -4,12 +4,15 @@ import { fpb } from '@waris/math';
 import type { GrafKeluarga, IdOrang, StatusOrang, TabelMasalah } from '@waris/engine';
 import { jenisDari } from './checklist';
 import { LABEL_SEHARI } from './konten/ahliWaris';
-import { angka, angkaLatin, t } from './terjemah';
+import { angka, angkaLatin, bahasaArab, t } from './terjemah';
 
 const ANGKA_INDONESIA = new Intl.NumberFormat('id-ID');
 const URUTAN_PENYEBUT = ['ashl', 'aul', 'radd', 'tashih'] as const;
 
-export const formatRupiah = (nilai: bigint): string => angka(`Rp ${ANGKA_INDONESIA.format(nilai)}`);
+/** Mode kanan-ke-kiri: nominal diisolasi kiri-ke-kanan supaya "Rp 240 jt" tidak terbalik jadi "jt ٢٤٠ Rp" (VIS-012). */
+const isolasiNominal = (teks: string): string => (bahasaArab() ? `\u2066${teks}\u2069` : teks);
+
+export const formatRupiah = (nilai: bigint): string => isolasiNominal(angka(`Rp ${ANGKA_INDONESIA.format(nilai)}`));
 
 // Kunci diksi ditulis literal (tes diksi menolak kunci dinamis), jadi tiap satuan membawa pembuat teksnya sendiri.
 const SATUAN_RINGKAS: Array<[bigint, (nilai: string) => string]> = [
@@ -24,7 +27,7 @@ export function formatRupiahRingkas(nilai: bigint): string {
     if (nilai < batas) continue;
     const perSeratus = nilai * 100n / batas;
     const desimal = String(perSeratus % 100n).padStart(2, '0').replace(/0+$/, '');
-    return angka(teks(`${ANGKA_INDONESIA.format(perSeratus / 100n)}${desimal ? `,${desimal}` : ''}`));
+    return isolasiNominal(angka(teks(`${ANGKA_INDONESIA.format(perSeratus / 100n)}${desimal ? `,${desimal}` : ''}`)));
   }
   return formatRupiah(nilai);
 }

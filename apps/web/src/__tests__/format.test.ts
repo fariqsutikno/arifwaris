@@ -1,4 +1,5 @@
-import { expect, it } from 'vitest';
+import { afterEach, expect, it } from 'vitest';
+import { simpanBahasa } from '../preferensi';
 import { bacaInputUang, formatRupiah, teksPecahan } from '../format';
 
 it('format rupiah bigint besar tanpa kehilangan presisi', () => {
@@ -12,4 +13,9 @@ it('baca input uang: titik ribuan boleh, selain digit ditolak', () => {
 });
 it('teks pecahan', () => {
   expect(teksPecahan({ n: 1n, d: 8n })).toBe('1/8');
+});
+afterEach(() => simpanBahasa('id'));
+it('mode Arab: nominal diisolasi kiri-ke-kanan supaya tidak terbalik (VIS-012)', () => {
+  simpanBahasa('ar');
+  expect(formatRupiah(240000000n)).toBe('\u2066Rp ٢٤٠.٠٠٠.٠٠٠\u2069');
 });

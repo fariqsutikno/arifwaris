@@ -224,3 +224,21 @@ body.layar-hasil .halaman-hasil>.kaki-hasil{padding:14px var(--sisi) 0}
 @media (max-width:560px){
   .wadah-tabel table.faraidh :is(th,td):first-child,.wadah-tabel-materi table :is(th,td):first-child{position:sticky;inset-inline-start:0;z-index:1;background:var(--surface-raised)}
 }
+
+/* [VIS-011][VIS-026][VIS-027] Penggulir horizontal bertanda: bayangan tepi muncul hanya di sisi yang masih bisa digulir
+   (teknik background-attachment:local; penutup = warna kartu). */
+.wadah-tabel,.wadah-tabel-materi,.wadah-tabel-latihan{
+  background:
+    linear-gradient(to right,var(--surface-raised) 30%,transparent) left center/32px 100% no-repeat local,
+    linear-gradient(to left,var(--surface-raised) 30%,transparent) right center/32px 100% no-repeat local,
+    radial-gradient(farthest-side at 0 50%,rgba(20,24,26,.22),rgba(20,24,26,0)) left center/12px 100% no-repeat scroll,
+    radial-gradient(farthest-side at 100% 50%,rgba(20,24,26,.22),rgba(20,24,26,0)) right center/12px 100% no-repeat scroll;
+}
+
+/* [VIS-012] Mode العربية: teks Indonesia di tengah tata letak kanan-ke-kiri menentukan arahnya sendiri, jadi tanda baca
+   ("Ahlan!", "Mulai dari mana?") tidak lari ke sisi yang salah. */
+[dir=rtl] :is(h1,h2,h3,h4,p,small,figcaption,summary){unicode-bidi:plaintext}
+
+/* [VIS-013] Pensil "Ubah nama kasus" 30 px: area sentuh diperluas ke 44 px tanpa mengubah tampilan. */
+.pensil-nama{position:relative}
+.pensil-nama::after{content:"";position:absolute;inset:-7px}
