@@ -3,23 +3,11 @@
 
 import { SISIPAN_KEBIJAKAN } from '../akun/persetujuan';
 import { t } from '../terjemah';
+import { HalamanHukum } from '../ui/HalamanHukum';
 
 
 export function Privasi() {
-  return (
-    <main className="halaman tumpuk">
-      <header className="tumpuk-rapat">
-        <h1>{t('privasi.judul', SISIPAN_KEBIJAKAN)}</h1>
-        <p className="catatan-info">{t('privasi.versi', SISIPAN_KEBIJAKAN)}</p>
-      </header>
-      {bagian().map(({ id, judul, isi }) => (
-        <section key={id} className="tumpuk-rapat" aria-labelledby={`privasi-${id}`}>
-          <h2 id={`privasi-${id}`}>{judul}</h2>
-          {isi.split('\n\n').map(paragraf => <p key={paragraf}>{paragraf}</p>)}
-        </section>
-      ))}
-    </main>
-  );
+  return <HalamanHukum awalan="privasi" judul={t('privasi.judul', SISIPAN_KEBIJAKAN)} versi={t('privasi.versi', SISIPAN_KEBIJAKAN)} bagian={bagian()} />;
 }
 
 // Kunci ditulis literal (bukan disusun dari teks) supaya uji cakupan diksi bisa memeriksanya.

@@ -244,3 +244,12 @@ a.simpul:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
 @media (prefers-reduced-motion:reduce){.grid-peraga .kotak,.isi-batang{transition:none}}
 .tabel-materi tbody th{background:none;font-weight:600;text-align:start}
 .tabel-materi tbody tr:last-child th{border-bottom:0}
+
+/* Halaman hukum (Privasi, Syarat): daftar isi berjangkar, lalu satu panel putih per bagian. */
+.halaman-hukum .isi-hukum{display:flex;flex-direction:column;gap:14px;max-width:760px;margin:0 auto;padding:28px var(--sisi) 72px;min-width:0}
+.daftar-isi-hukum{padding:16px 20px;border-radius:20px;background:var(--surface-raised);border:1px solid var(--divider)}
+.daftar-isi-hukum ol{margin:0;padding-inline-start:22px;display:grid;gap:4px}
+.daftar-isi-hukum a{display:inline-block;padding:4px 0;color:var(--ink);background:none;font-weight:500;text-decoration:underline;text-underline-offset:3px}
+.panel-hukum{padding:20px 22px;border-radius:20px;background:var(--surface-raised);border:1px solid var(--divider);scroll-margin-top:80px}
+.panel-hukum h2{margin:0;font:600 20px/1.25 var(--font-display)}
+.panel-hukum p{margin:0;line-height:1.6;white-space:pre-line}
