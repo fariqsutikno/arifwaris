@@ -129,3 +129,11 @@ test('ikut papan: klik ganda saat menyimpan hanya sekali; gagal tersimpan tampil
   expect(await screen.findByRole('alert')).toBeTruthy();
   expect(jumlahPanggil).toBe(1);
 });
+
+test('kartu streak Beranda: menampilkan terpanjang dan tanpa kata "menjaga" yang berbingkai ancaman (BRD-032)', async () => {
+  const { KartuStreak } = await import('../layar/beranda/SapaHP');
+  const repo = siapkan(SESI, { ...NILAI, ringkasan: { ...RINGKASAN, streakSekarang: 2, streakTerpanjang: 12 } });
+  render(<><StreakKepala sesi={SESI} repo={repo} /><KartuStreak sesi={SESI} adaKegiatanBelajar /></>);
+  expect(await screen.findByText('Terpanjangmu 12 hari')).toBeTruthy();
+  expect(screen.getByText('Satu kegiatan hari ini melanjutkannya')).toBeTruthy();
+});

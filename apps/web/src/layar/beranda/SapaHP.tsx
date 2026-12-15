@@ -75,6 +75,7 @@ export function KartuStreak({ sesi, saatMasuk, adaKegiatanBelajar }: { sesi: Ses
           <div>
             <b className="angka-streak">{ringkasan.streakSekarang > 0 ? t('beranda.streak_hari', { jumlah: angka(String(ringkasan.streakSekarang)) }) : t('beranda.streak_mulai')}</b>
             <span>{ringkasan.streakSekarang === 0 ? t('beranda.streak_belum_mulai') : ringkasan.aktifHariIni ? t('beranda.streak_aman') : t('beranda.streak_belum_aman')}</span>
+            {ringkasan.streakTerpanjang > ringkasan.streakSekarang && <span>{t('beranda.streak_terpanjang', { jumlah: angka(String(ringkasan.streakTerpanjang)) })}</span>}
           </div>
           <span className="xp-streak">{t('beranda.xp_pekan', { xp: angka(String(ringkasan.xpMingguIni)) })}</span>
         </div>

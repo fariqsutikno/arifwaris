@@ -13348,7 +13348,7 @@
   {
    "kunci": "akun.belajar_hari_ini_untuk_menjaga_streak",
    "halaman": "akun",
-   "id": "Selesaikan satu pelajaran, soal, atau kuis hari ini untuk menjaga streak.",
+   "id": "Satu pelajaran, soal, atau kuis hari ini melanjutkan streak.",
    "ar": null,
    "versiTerbit": 873
   },
@@ -18766,14 +18766,14 @@
   {
    "kunci": "beranda.streak_aman",
    "halaman": "beranda",
-   "id": "Hari ini sudah aman",
+   "id": "Hari ini sudah tercatat",
    "ar": null,
    "versiTerbit": 873
   },
   {
    "kunci": "beranda.streak_belum_aman",
    "halaman": "beranda",
-   "id": "Belajar hari ini untuk menjaganya",
+   "id": "Satu kegiatan hari ini melanjutkannya",
    "ar": null,
    "versiTerbit": 873
   },
@@ -33173,6 +33173,13 @@
    "kunci": "beranda.coba_contoh_kasus",
    "halaman": "beranda",
    "id": "Coba contoh kasus",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "beranda.streak_terpanjang",
+   "halaman": "beranda",
+   "id": "Terpanjangmu {jumlah} hari",
    "ar": null,
    "versiTerbit": 873
   }
