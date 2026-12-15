@@ -42,7 +42,7 @@ describe('pilihan madzhab di hasil', () => {
   it('ganti madzhab lewat dialog: Hanbali tampil di hero, catatan sumber, label per orang; kembali ke Syafi\'i menghapus field', () => {
     tidakDidukung.aktif = false;
     render(<Uji awal={musyarrakah()} />);
-    fireEvent.click(screen.getByRole('button', { name: 'ganti madzhab' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Ubah madzhab' }));
     const dialog = screen.getByRole('dialog', { name: 'Pilih madzhab' });
     expect((within(dialog).getByRole('radio', { name: /Syafi'i/ }) as HTMLInputElement).checked).toBe(true);
     fireEvent.click(within(dialog).getByRole('radio', { name: /Hanbali/ }));
@@ -52,7 +52,7 @@ describe('pilihan madzhab di hasil', () => {
     expect(screen.getAllByText(/Madzhab Hanbali di sini mengikuti kitab madzhab itu sendiri/).length).toBeGreaterThan(0);
     expect(screen.getAllByText("berbeda dari Syafi'i").length).toBeGreaterThan(0);
 
-    fireEvent.click(screen.getByRole('button', { name: 'ganti madzhab' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Ubah madzhab' }));
     const lagi = screen.getByRole('dialog', { name: 'Pilih madzhab' });
     fireEvent.click(within(lagi).getByRole('radio', { name: /Syafi'i/ }));
     fireEvent.click(within(lagi).getByRole('button', { name: 'Pakai' }));
@@ -63,7 +63,7 @@ describe('pilihan madzhab di hasil', () => {
   it('Batal tidak mengubah madzhab', () => {
     tidakDidukung.aktif = false;
     render(<Uji awal={musyarrakah()} />);
-    fireEvent.click(screen.getByRole('button', { name: 'ganti madzhab' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Ubah madzhab' }));
     const dialog = screen.getByRole('dialog', { name: 'Pilih madzhab' });
     fireEvent.click(within(dialog).getByRole('radio', { name: /Maliki/ }));
     fireEvent.click(within(dialog).getByRole('button', { name: 'Batal' }));
@@ -73,7 +73,7 @@ describe('pilihan madzhab di hasil', () => {
   it('mode Belajar tidak punya tautan ganti madzhab', () => {
     tidakDidukung.aktif = false;
     render(<Uji awal={musyarrakah()} tujuan="belajar" />);
-    expect(screen.queryByRole('button', { name: 'ganti madzhab' })).toBeNull();
+    expect(screen.queryByRole('button', { name: 'Ubah madzhab' })).toBeNull();
   });
 
   it('TIDAK_DIDUKUNG: alasan tampil; di madzhab lain ada tautan hitung menurut Syafi\'i yang menghapus madzhab', () => {

@@ -33294,6 +33294,27 @@
    "id": "Suara",
    "ar": null,
    "versiTerbit": 873
+  },
+  {
+   "kunci": "hasil.ubah_pembulatan_sekarang",
+   "halaman": "hasil",
+   "id": "Ubah pembulatan (sekarang {satuan})",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hasil.total_diterima",
+   "halaman": "hasil",
+   "id": "Total yang diterima",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.madzhab_sumber_per_titik_semua",
+   "halaman": "hitung",
+   "id": "Di madzhab selain Syafi'i, sumbernya disebut di tiap titik yang berbeda.",
+   "ar": null,
+   "versiTerbit": 873
   }
  ]
 }

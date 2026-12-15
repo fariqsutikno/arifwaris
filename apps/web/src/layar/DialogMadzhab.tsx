@@ -28,9 +28,10 @@ export function DialogMadzhab({ awal, saatPakai, saatBatal }: Props) {
           <label key={ruleset} className="pilihan-madzhab">
             <input type="radio" autoFocus={ruleset === awal} aria-label={namaMadzhab(ruleset)} name={`${id}-madzhab`} checked={pilihan === ruleset} onChange={() => setPilihan(ruleset)} />
             <span><b>{namaMadzhab(ruleset)}</b>
-              <small>{ruleset === 'syafii' ? t('hitung.madzhab_bawaan') : t('hitung.madzhab_sumber_per_titik')}</small></span>
+              {ruleset === 'syafii' && <small>{t('hitung.madzhab_bawaan')}</small>}</span>
           </label>
         ))}
+        <p className="sub-kartu">{t('hitung.madzhab_sumber_per_titik_semua')}</p>
         <div className="aksi-konfirmasi">
           <Tombol type="button" varian="secondary" onClick={saatBatal}>{t('umum.batal')}</Tombol>
           <Tombol type="submit">{t('hitung.madzhab_pakai')}</Tombol>

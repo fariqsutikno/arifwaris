@@ -108,7 +108,7 @@ describe('layar hasil', () => {
 
   it('pembulatan: kartu muncul bila tidak pas, pilihan Rp 1.000 menghitung ulang lewat engine', () => {
     render(<Uji awal={prototipe()} />);
-    fireEvent.click(within(pembagian()).getByRole('button', { name: 'Ubah pembulatan' }));
+    fireEvent.click(within(pembagian()).getByRole('button', { name: /Ubah pembulatan/ }));
     fireEvent.click(within(screen.getByRole('dialog', { name: /dibulatkan ke/ })).getByRole('radio', { name: /Rp 1.000/ }));
     expect(screen.queryByRole('dialog', { name: /dibulatkan ke/ })).toBeNull();
     expect(within(pembagian()).getAllByText('Rp 16.666.000').length).toBe(2);
@@ -353,7 +353,7 @@ describe('layar hasil', () => {
 
   it('pintasan "Ubah ahli waris" membuka langkah ahli waris', () => {
     render(<Uji awal={prototipe()} />);
-    fireEvent.click(screen.getByRole('button', { name: 'Ubah Ahli waris' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Ubah ahli waris' }));
     expect(aksiTerakhir).toEqual({ jenis: 'KE_LANGKAH', langkah: 3 });
   });
 

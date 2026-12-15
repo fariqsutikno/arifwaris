@@ -70,8 +70,9 @@ export function KartuPembagian(props: Props) {
   const ketuk = (kunci: string, label: string) => setSaring(saring?.kunci === kunci ? null : { kunci, label });
   const tampil = (kunci: string) => !saring || saring.kunci === kunci;
   const tampilPenerima = tampil(KUNCI_DITERIMA);
-  const labelDiterima = t('hasil.diterima_jumlah_penerima', { jumlah: angka(String(ringkasan.penerima.length)) });
+  const labelDiterima = t('hasil.total_diterima');
   const labelTerhalang = t('hasil.tidak_mendapat_jumlah', { jumlah: angka(String(ringkasan.terhalang.length)) });
+  const judulSatuan = PILIHAN_PEMBULATAN.find(pilihan => pilihan.satuan === props.satuanPembulatan)?.judul ?? formatRupiah(props.satuanPembulatan);
   const adaDaftarPenerima = tampilPenerima || ringkasan.daftarSisaKeluar.some(sisa => tampil(sisa.id));
 
   return (
@@ -147,8 +148,8 @@ export function KartuPembagian(props: Props) {
             )}
             {props.tampilPembulatan && (
               <div data-tur="pembulatan"><dt>{t('hasil.sisa_pembulatan')}
-                <button type="button" className="pil-bulat" aria-label={t('hasil.ubah_pembulatan')} onClick={() => setBukaBulat(true)}>
-                  {PILIHAN_PEMBULATAN.find(pilihan => pilihan.satuan === props.satuanPembulatan)?.judul ?? formatRupiah(props.satuanPembulatan)}<Ikon nama="bawah" ukuran={15} />
+                <button type="button" className="pil-bulat" aria-label={t('hasil.ubah_pembulatan_sekarang', { satuan: judulSatuan })} onClick={() => setBukaBulat(true)}>
+                  {judulSatuan}<Ikon nama="bawah" ukuran={15} />
                 </button></dt><dd>{uang(ringkasan.sisaPembulatan)}</dd></div>
             )}
             <div className="hasil-jumlah"><dt>{t('hitung.harta_yang_dibagi')}</dt><dd>{uang(totalDiterima + totalSisaKeluar + ringkasan.sisaPembulatan)}</dd></div>
