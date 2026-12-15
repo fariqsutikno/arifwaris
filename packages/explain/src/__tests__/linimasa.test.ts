@@ -116,7 +116,7 @@ describe('arti istilah di papan (HSL-047)', () => {
       if (hasil.status !== 'OK') return [];
       const semua = susunLinimasa(hasil, kasus.input.graf, { kamus: kamusSnapshot }).tahap.flatMap(tahap => tahap.langkah.map(langkah => langkah.papan.daftarPotongan.map(potongan => potongan.teks).join('')));
       const dengan = semua.filter(teks => teks.includes('(artinya'));
-      expect(dengan.length).toBeLessThanOrEqual(6);
+      expect(dengan.length).toBeLessThanOrEqual(7);
       return dengan;
     });
     expect(papan.length).toBeGreaterThan(0);

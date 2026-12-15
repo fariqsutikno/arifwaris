@@ -6,7 +6,7 @@ import type { Tahap } from './linimasa.js';
 import { teksKamus, type Penyusun, type Potongan } from './segments.js';
 import type { IdIstilah } from './terms.js';
 
-const ISTILAH_BERARTI: readonly IdIstilah[] = ['kalalah', 'hajb-nuqshan', 'muashshib', 'ruus', 'tabayun', 'tadakhul'];
+const ISTILAH_BERARTI: readonly IdIstilah[] = ['kalalah', 'hajb-nuqshan', 'muashshib', 'ruus', 'tabayun', 'tadakhul', 'jam-min-al-ikhwah'];
 
 export function jelaskanIstilahPertama(daftarTahap: Tahap[], penyusun: Penyusun): Tahap[] {
   const sudah = new Set<IdIstilah>();
