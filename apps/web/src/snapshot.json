@@ -33161,6 +33161,20 @@
    "id": "Digabung lalu dibagi ulang {rasio}; dari {total} bagian {rincian}.",
    "ar": null,
    "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.pohon.alasan_dzawil_arham",
+   "halaman": "hitung",
+   "id": "Kerabat ini (dzawil arham) baru mewarisi bila tidak ada ashabah dan tidak ada pemilik bagian pasti yang menerima radd, selain suami/istri.",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.pohon.alasan_talak_bain",
+   "halaman": "hitung",
+   "id": "Sudah ditalak ba'in, ikatan nikah terputus, jadi tidak mewarisi.",
+   "ar": null,
+   "versiTerbit": 873
   }
  ]
 }

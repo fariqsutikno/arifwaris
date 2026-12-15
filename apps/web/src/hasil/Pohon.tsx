@@ -7,7 +7,7 @@
 // Mode fokus membangun tabel bertahap: node menampilkan pecahan fardh dulu, saham/nominal baru di hasil akhir.
 
 import { useLayoutEffect, useRef, useState, type CSSProperties, type ReactNode } from 'react';
-import type { GrafKeluarga, IdOrang } from '@waris/engine';
+import type { GrafKeluarga, IdOrang, StatusOrang } from '@waris/engine';
 import { buatSebutSimpul } from '../checklist';
 import { formatRupiah, namaOrang } from '../format';
 import { keteranganMeninggal } from '../penandaMeninggal';
@@ -70,7 +70,7 @@ export function Pohon({ graf, ringkasan, urutanWafat, bentuk, sedangMenebak, sem
         <span className="angka">{sembunyiNominal ? t('hitung.rp') : formatRupiah(dapat.nominal)}</span></span>,
     };
     if (halang) return { kelas: 'terhalang', peran: t('hitung.terhalang'), nama, isi: <span className="alasan-node">{halang.alasan}</span> };
-    return { kelas: 'putus', peran: '', nama, isi: <span className="alasan-node">{t('hitung.tidak_mewarisi')}</span> };
+    return { kelas: 'putus', peran: '', nama, isi: <span className="alasan-node">{alasanTidakMewarisi(ringkasan.statusOrang[id])}</span> };
   };
   const isiNode = (id: IdOrang): IsiNode => {
     const aksi = aksiNode?.(id);
@@ -80,6 +80,13 @@ export function Pohon({ graf, ringkasan, urutanWafat, bentuk, sedangMenebak, sem
     return aksi ? { ...dasar, aksi } : dasar;
   };
   return <PohonDasar graf={graf} isiNode={isiNode} saatPilih={saatPilih} redup={!!langkah && langkah.peran.size > 0} aliran={!!aliran && !langkah} />;
+}
+
+/** HSL-146: simpul bergaris putus menyebut alasannya bila engine memberi: talak ba'in [R02-3], atau dzawil arham yang kalah dari ahli waris pokok [R14-1..R14-5]. */
+export function alasanTidakMewarisi(status: StatusOrang | undefined): string {
+  if (status?.jenis !== 'bukanAhliWaris') return t('hitung.tidak_mewarisi');
+  if (status.rujukanAturan === 'R02-3') return t('hitung.pohon.alasan_talak_bain');
+  return status.alasan === 'dzawil arham' ? t('hitung.pohon.alasan_dzawil_arham') : t('hitung.tidak_mewarisi');
 }
 
 /** Bagian sebelum dijadikan saham: "1/8", "1/6 + sisa", atau "sisa". */
