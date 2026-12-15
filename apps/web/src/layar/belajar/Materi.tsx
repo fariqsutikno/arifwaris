@@ -55,6 +55,8 @@ export function Materi({ slug }: { slug: string }) {
     return <main className="halaman tumpuk"><a href={tautanBelajar()}>{panahMundur()} {t('umum.belajar')}</a><p role="alert">{t('belajar.pelajaran_ini_tidak_ditemukan')}</p></main>;
   }
   const indeks = daftarPelajaran().indexOf(pelajaran);
+  // Prasyarat hanya saran, bukan gerbang; yang belum ditandai selesai disebut supaya pelajar tahu urutannya (BLJ-006).
+  const prasyaratBelum = (pelajaran.prasyarat ?? []).filter(slugLain => !bacaPelajaranSelesai().has(slugLain) && cariPelajaran(slugLain));
   const sebelumnya = daftarPelajaran()[indeks - 1];
   const berikutnya = daftarPelajaran()[indeks + 1];
   const modul = daftarModul().find(modulIni => modulIni.nomor === pelajaran.modul);
@@ -75,6 +77,9 @@ export function Materi({ slug }: { slug: string }) {
         <p className="label-langkah">{t('belajar.modul_nomor_judul_pelajaran_indeks_dari', { nomor: pelajaran.modul, judul: modul?.judul ?? '', indeks: indeks + 1, total: daftarPelajaran().length })}</p>
         <h1>{pelajaran.judul}</h1>
         <p className="lead">{pelajaran.tujuan}</p>
+        {prasyaratBelum.length > 0 && (
+          <p className="meta-materi">{t('belajar.sebaiknya_dibaca_dulu')} <Sebaris isi={prasyaratBelum.map((slugLain): Potongan => ({ jenis: 'tautanPelajaran', slug: slugLain }))} /></p>
+        )}
         {pelajaran.durasi && <p className="meta-materi"><Ikon nama="jam" ukuran={16} />{t('belajar.durasi_menit', { menit: angka(String(pelajaran.durasi)) })}</p>}
       </header>
       <div className="tata-materi">
@@ -82,11 +87,12 @@ export function Materi({ slug }: { slug: string }) {
       <SidebarMateri key={pelajaran.slug} aktif={pelajaran} />
       <main className="konten-materi tumpuk">
         <article className="isi-materi" ref={artikel}>
+          {/* key memuat slug: tanpa itu centangan simulasi dan jawaban tebak terbawa ke pelajaran berikutnya */}
+          {pelajaran.blok.map((blok, urutan) => <BlokMateri key={`${pelajaran.slug}-${urutan}`} blok={blok} contoh={{ slug, indeks: urutan }} nomor={nomorJudul.get(urutan)} soal={nomorSoal.get(urutan)} judulTabel={judulTabel.get(urutan)} />)}
+          {/* Di akhir, bukan sebelum kalimat pertama: lima tautan pelajaran lain tidak mendorong isi ke bawah lipatan (BLJ-016). */}
           {pelajaran.singgung && pelajaran.singgung.length > 0 && (
             <p className="singgung">{t('belajar.terkait')} <Sebaris isi={pelajaran.singgung.map((slugLain): Potongan => ({ jenis: 'tautanPelajaran', slug: slugLain }))} /></p>
           )}
-          {/* key memuat slug: tanpa itu centangan simulasi dan jawaban tebak terbawa ke pelajaran berikutnya */}
-          {pelajaran.blok.map((blok, urutan) => <BlokMateri key={`${pelajaran.slug}-${urutan}`} blok={blok} contoh={{ slug, indeks: urutan }} nomor={nomorJudul.get(urutan)} soal={nomorSoal.get(urutan)} judulTabel={judulTabel.get(urutan)} />)}
         </article>
         <nav className="navigasi-materi" aria-label={t('belajar.navigasi_pelajaran')}>
           <TautanNavigasi tujuan={sebelumnya} label={`${panahMundur()} ${t('belajar.sebelumnya')}`} />

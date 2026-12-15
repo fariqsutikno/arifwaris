@@ -149,7 +149,7 @@ export function Dasar({ blok }: { blok: BlokDari<'dasar'> }) {
   return (
     <p className="dasar">
       <Ikon nama="rujukan" ukuran={16} />
-      <span><Sebaris isi={blok.isi} /> {blok.rujukan.map(kode => <ChipDalil key={kode} kode={kode} />)}</span>
+      <span><Sebaris isi={blok.isi} /> {[...new Set(blok.rujukan)].map(kode => <ChipDalil key={kode} kode={kode} />)}</span>
     </p>
   );
 }

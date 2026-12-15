@@ -118,15 +118,16 @@ export function Belajar() {
           <a className="tautan-cari" href={tautanRujukan()}><Ikon nama="rujukan" ukuran={20} />{t('umum.rujukan')}</a>
         </nav>
 
-        <nav className="cari-tahu" aria-labelledby="judul-cheatsheet">
-          <h2 id="judul-cheatsheet" className="label-langkah">{t('belajar.cheatsheet')}</h2>
-          {daftarCheatsheet().map(lembar => {
-            const judul = bahasaArab() && lembar.judulAr ? lembar.judulAr : lembar.judul;
-            return lembar.tautan
-              ? <a key={lembar.judul} className="tautan-cari" href={lembar.tautan} target="_blank" rel="noopener"><Ikon nama="unduh" ukuran={20} />{judul}</a>
-              : <span key={lembar.judul} className="tautan-cari menyusul" aria-disabled="true"><Ikon nama="unduh" ukuran={20} />{judul} · {t('umum.segera_hadir')}</span>;
-          })}
-        </nav>
+        {/* Lembar yang belum punya berkas tidak dirender: kartu tanpa isi hanya menambah kebisingan (BLJ-013). */}
+        {daftarCheatsheet().some(lembar => lembar.tautan) && (
+          <nav className="cari-tahu" aria-labelledby="judul-cheatsheet">
+            <h2 id="judul-cheatsheet" className="label-langkah">{t('belajar.cheatsheet')}</h2>
+            {daftarCheatsheet().filter(lembar => lembar.tautan).map(lembar => {
+              const judul = bahasaArab() && lembar.judulAr ? lembar.judulAr : lembar.judul;
+              return <a key={lembar.judul} className="tautan-cari" href={lembar.tautan ?? undefined} target="_blank" rel="noopener"><Ikon nama="unduh" ukuran={20} />{judul}</a>;
+            })}
+          </nav>
+        )}
 
       {aktivitas.length > 0 && (
         <section className="bagian-belajar tumpuk-rapat" aria-labelledby="judul-jejak">

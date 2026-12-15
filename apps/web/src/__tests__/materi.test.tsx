@@ -19,12 +19,12 @@ describe('contoh kasus di materi = hasil engine', () => {
 });
 
 describe('halaman belajar', () => {
-  it('beranda belajar: lanjutkan pelajaran pertama, lalu kelompok Belajar → Latihan → Cari tahu → Cheatsheet', () => {
+  it('beranda belajar: lanjutkan pelajaran pertama, lalu kelompok Belajar → Latihan → Cari tahu (Cheatsheet hanya bila ada berkasnya)', () => {
     render(<Belajar />);
     const lanjut = screen.getByRole('link', { name: new RegExp(daftarPelajaran()[0]!.judul) });
     expect(lanjut.getAttribute('href')).toBe(`#/belajar/${daftarPelajaran()[0]!.slug}`);
     expect(screen.getByLabelText(/^Progres 0%/)).toBeTruthy();
-    expect(screen.getAllByRole('heading', { level: 2 }).map(judul => judul.textContent)).toEqual(['Belajar', 'Latihan', 'Cari tahu', 'Cheatsheet']);
+    expect(screen.getAllByRole('heading', { level: 2 }).map(judul => judul.textContent)).toEqual(['Belajar', 'Latihan', 'Cari tahu']);   // BLJ-013: lembar tanpa berkas tak dirender
     expect(within(screen.getByRole('region', { name: 'Latihan' })).getAllByRole('link')).toHaveLength(3);
     expect(screen.queryByText(/^Segera hadir:/)).toBeNull();
     expect(daftarPelajaran()).toHaveLength(55);
