@@ -87,3 +87,11 @@ details.panel-peringkat p{margin:0;font-size:14.5px;color:var(--ink-muted)}
   .jalur-target span,.bar-asal{animation:none}
   .halaman-peringkat .aw-btn:hover{transform:none}
 }
+
+/* ajakan masuk tamu (satu pil di ubin putih) dan kerangka muat papan */
+.ajakan-masuk{align-items:flex-start}
+.ajakan-masuk p{margin:0}
+.kerangka-peringkat{display:flex;flex-direction:column;gap:8px}
+.kerangka-peringkat i{height:48px;border-radius:14px;background:var(--surface-sunken);animation:denyut-kerangka 1.2s ease-in-out infinite alternate}
+@keyframes denyut-kerangka{to{opacity:.5}}
+@media (prefers-reduced-motion:reduce){.kerangka-peringkat i{animation:none}}

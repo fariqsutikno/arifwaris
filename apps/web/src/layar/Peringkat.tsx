@@ -88,9 +88,9 @@ export function Peringkat({ sesi, repo }: { sesi: Sesi | null; repo: RepoAkun | 
                 <button type="button" role="tab" aria-selected={periode === 'semua'} onClick={() => setPeriode('semua')}>{t('akun.sepanjang_waktu')}</button>
               </div>
             </div>
-            {papanTampil.status === 'memuat' ? <p className="keterangan" role="status">{t('akun.memuat')}</p>
+            {papanTampil.status === 'memuat' ? <div className="kerangka-peringkat" role="status" aria-label={t('akun.memuat')}><i /><i /><i /></div>
               : papanTampil.status === 'gagal' ? <p className="peringatan-isian" role="alert">{t('akun.papan_gagal_dimuat')}</p>
-              : papanTampil.isi.length === 0 ? <p className="keterangan">{periode === 'minggu' ? t('akun.belum_ada_xp_minggu_ini') : t('akun.belum_ada_peserta')}</p>
+              : papanTampil.isi.length === 0 ? <p className="keterangan">{periode === 'minggu' ? t('akun.belum_ada_xp_minggu_ini') : t('akun.belum_ada_peserta')} <a href={tautanLatihan()}>{t('akun.buka_latihan')}</a></p>
               : <DaftarPeringkat key={periode} daftar={papanTampil.isi} />}
           </section>
           <div className="kolom-peringkat">
@@ -114,10 +114,10 @@ export function Peringkat({ sesi, repo }: { sesi: Sesi | null; repo: RepoAkun | 
 function HeroTamu({ repo }: { repo: RepoAkun }) {
   const [galatMasuk, setGalatMasuk] = useState(false);
   return (
-    <div className="sapa-peringkat">
-      <p className="lead">{t('akun.xp_dari_pelajaran_soal_dan_kuis')}</p>
+    <div className="ubin-target ajakan-masuk">
+      <p className="label-ubin">{t('akun.xp_dari_pelajaran_soal_dan_kuis')}</p>
       <p>
-        <button type="button" className="tautan-teks" onClick={() => void repo.akun.masukGoogle(window.location.href).catch(() => setGalatMasuk(true))}>
+        <button type="button" className="aw-btn aw-btn-primary" onClick={() => void repo.akun.masukGoogle(window.location.href).catch(() => setGalatMasuk(true))}>
           {t('akun.masuk_untuk_ikut_papan_peringkat')}
         </button>
         {galatMasuk && <span role="alert" className="peringatan-isian"> {t('umum.layanan_akun_tidak_tersedia')}</span>}

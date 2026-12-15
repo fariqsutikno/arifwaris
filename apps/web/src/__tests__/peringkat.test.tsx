@@ -59,7 +59,7 @@ test('streak header: layanan gagal → tidak tampil', async () => {
 test('papan: terbaca tanpa login, ajakan masuk berupa teks; ganti periode memuat ulang', async () => {
   render(<Peringkat sesi={null} repo={siapkan(null)} />);
   expect(await screen.findByText('Zaid')).toBeTruthy();
-  expect(screen.getByRole('button', { name: /masuk dengan google untuk mengumpulkan xp/i }).className).toContain('tautan-teks');
+  expect(screen.getByRole('button', { name: /masuk dengan google untuk mengumpulkan xp/i }).className).toContain('aw-btn-primary');
   fireEvent.click(screen.getByRole('tab', { name: /sepanjang waktu/i }));
   expect(await screen.findByText('90 XP')).toBeTruthy();
 });
