@@ -133,7 +133,7 @@ function orangTerhalang(konteks: Konteks, idOrang: IdOrang): PenjelasanOrang | u
 }
 
 /** [R05-3] HSL-176: paman terhalang karena urutan arah (jihah), bukan karena "lebih dekat"; [HNF] kakek satu arah dengan ayah [K05-1]. */
-function barisUrutanArahPaman(konteks: Konteks, idOrang: IdOrang, sebutMahjub: Potongan[], refs: string[]): BarisPenjelasan[] {
+function barisUrutanArahPaman(konteks: Konteks, idOrang: IdOrang, sebutMahjub: Potongan, refs: string[]): BarisPenjelasan[] {
   const kunciPeran = konteks.sebutan.peranDari(idOrang)?.kunci;
   if (!refs.includes('R05-3') || (kunciPeran !== 'PAMAN_KANDUNG' && kunciPeran !== 'PAMAN_SEBAPAK')) return [];
   const hanafi = konteks.hasil.ruleset === 'hanafi';
