@@ -32937,6 +32937,76 @@
    "id": "Mencari soal…",
    "ar": null,
    "versiTerbit": 873
+  },
+  {
+   "kunci": "kerja.simpan_keluar",
+   "halaman": "kerja",
+   "id": "Simpan dan keluar",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "kerja.sembunyikan",
+   "halaman": "kerja",
+   "id": "Sembunyikan",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "kerja.tampilkan_waktu",
+   "halaman": "kerja",
+   "id": "Tampilkan waktu",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "kerja.waktu_aktif",
+   "halaman": "kerja",
+   "id": "waktu aktif",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "kerja.sisa_waktu",
+   "halaman": "kerja",
+   "id": "sisa waktu",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "kerja.lewat_batas",
+   "halaman": "kerja",
+   "id": "lewat batas, lanjutkan saja",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "kerja.nomor_soal_aria",
+   "halaman": "kerja",
+   "id": "Nomor soal {nomor}",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "kerja.tersimpan",
+   "halaman": "kerja",
+   "id": "Tersimpan di Lanjutkan, waktu {waktu}",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "kerja.petunjuk_dicatat",
+   "halaman": "kerja",
+   "id": "Hasil soal ini dicatat 'dengan petunjuk' dan tidak masuk rekor waktu",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.selesai.waktumu",
+   "halaman": "hitung",
+   "id": "Waktumu {waktu}.",
+   "ar": null,
+   "versiTerbit": 873
   }
  ]
 }
