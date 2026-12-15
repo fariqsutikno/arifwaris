@@ -1,7 +1,7 @@
 // Penjelasan per orang (modal): Dasar → Di keluarga ini → Hitungan, dari jejak dan tabel engine.
 import { hitung, hitungDzawilArham } from '@waris/engine';
 import { describe, expect, it } from 'vitest';
-import { BAB16_FIXTURES, case01, case12, caseNominal } from '../../../engine/src/__tests__/fixtures/bab16.js';
+import { BAB16_FIXTURES, case01, case12, case19, caseNominal } from '../../../engine/src/__tests__/fixtures/bab16.js';
 import { DZAWIL_ARHAM_FIXTURES } from '../../../engine/src/__tests__/fixtures/dzawilArham.js';
 import { jelaskanOrang } from '../orang.js';
 import { KASUS_KAKEK } from './kasusKakek.js';
@@ -111,5 +111,24 @@ describe('jelaskanOrang', () => {
         expect(penjelasan.keluarga.length, `${fixture.id} ${id}`).toBeGreaterThan(0);
       }
     }
+  });
+});
+
+describe('paman terhalang: dasar urutan arah (HSL-176, T068b)', () => {
+  const dasarPaman = (ruleset: 'syafii' | 'hanafi') => {
+    const input = { ...case19.input, ruleset };
+    const hasil = hitung(input);
+    if (hasil.status !== 'OK') throw new Error('kasus tidak OK');
+    return jelaskanOrang(hasil, input.graf, 'AM1', { kamus: kamusSnapshot })!.dasar.map(keTeksBiasa).join(' ');
+  };
+
+  it('Syafi\'i: urutan arah, bukan "lebih dekat"', () => {
+    const teks = dasarPaman('syafii');
+    expect(teks).toContain('terhalang karena arah kekerabatannya ada di urutan belakang: anak, lalu ayah, lalu kakek dan saudara, lalu anak saudara, baru paman.');
+    expect(teks).toContain('Arah yang lebih awal didahulukan walaupun orangnya lebih jauh.');
+  });
+
+  it('Hanafi: ayah dan kakek satu arah (K05-1)', () => {
+    expect(dasarPaman('hanafi')).toContain('anak, lalu ayah dan kakek, lalu saudara, baru paman.');
   });
 });

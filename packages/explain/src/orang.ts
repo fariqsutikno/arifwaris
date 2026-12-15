@@ -123,10 +123,21 @@ function orangTerhalang(konteks: Konteks, idOrang: IdOrang): PenjelasanOrang | u
   const sebutHajib = konteks.sebutan.sebut(hajb.hajib);
   return {
     pertanyaan: susun(penyusun, kunci('pertanyaan.terhalang')),
-    dasar: [barisSkrip(penyusun, 'dasar', 'ahli_waris.dasar_hajb', { hajb_hirman: istilahNarasi(penyusun, 'hajb-hirman') }, {}, hajb.refs)],
+    dasar: [
+      barisSkrip(penyusun, 'dasar', 'ahli_waris.dasar_hajb', { hajb_hirman: istilahNarasi(penyusun, 'hajb-hirman') }, {}, hajb.refs),
+      ...barisUrutanArahPaman(konteks, idOrang, sebutMahjub, hajb.refs),
+    ],
     keluarga: [barisSkrip(penyusun, 'keluarga', 'ahli_waris.terhalang', { mahjub: sebutMahjub, hajib: sebutHajib }, { hajib: sebutHajib, mahjub: sebutMahjub }, hajb.refs, [idOrang])],
     hitungan: [],
   };
+}
+
+/** [R05-3] HSL-176: paman terhalang karena urutan arah (jihah), bukan karena "lebih dekat"; [HNF] kakek satu arah dengan ayah [K05-1]. */
+function barisUrutanArahPaman(konteks: Konteks, idOrang: IdOrang, sebutMahjub: Potongan[], refs: string[]): BarisPenjelasan[] {
+  const kunciPeran = konteks.sebutan.peranDari(idOrang)?.kunci;
+  if (!refs.includes('R05-3') || (kunciPeran !== 'PAMAN_KANDUNG' && kunciPeran !== 'PAMAN_SEBAPAK')) return [];
+  const hanafi = konteks.hasil.ruleset === 'hanafi';
+  return [barisSkrip(konteks.penyusun, 'dasar', hanafi ? 'ahli_waris.dasar_paman_arah_hanafi' : 'ahli_waris.dasar_paman_arah', { siapa: sebutMahjub }, { siapa: sebutMahjub }, hanafi ? ['R05-3', 'K05-1'] : ['R05-3'])];
 }
 
 /** Rantai angka orang ini: potongan asal masalah → ('aul/radd) → tashih → bagian akhir → rupiah. Hanya hisab; tidak ada aturan baru. */

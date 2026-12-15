@@ -33203,6 +33203,41 @@
    "id": "{bagian_pasangan} + {sisa} = {penyebut}",
    "ar": null,
    "versiTerbit": 873
+  },
+  {
+   "kunci": "narasi.langkah.ahli_waris.dasar_paman_arah.narasi",
+   "halaman": "narasi",
+   "id": "{siapa} terhalang karena arah kekerabatannya ada di urutan belakang: anak, lalu ayah, lalu kakek dan saudara, lalu anak saudara, baru paman. Arah yang lebih awal didahulukan walaupun orangnya lebih jauh.",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "narasi.langkah.ahli_waris.dasar_paman_arah.papan",
+   "halaman": "narasi",
+   "id": "{siapa}: arah kekerabatannya di urutan belakang",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "narasi.langkah.ahli_waris.dasar_paman_arah_hanafi.narasi",
+   "halaman": "narasi",
+   "id": "{siapa} terhalang karena arah kekerabatannya ada di urutan belakang: anak, lalu ayah dan kakek, lalu saudara, baru paman. Arah yang lebih awal didahulukan walaupun orangnya lebih jauh.",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "narasi.langkah.ahli_waris.dasar_paman_arah_hanafi.papan",
+   "halaman": "narasi",
+   "id": "{siapa}: arah kekerabatannya di urutan belakang",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.dalil.arti_jihah_darajah_quwwah",
+   "halaman": "hitung",
+   "id": "arah, lalu kedekatan, lalu kekuatan hubungan",
+   "ar": null,
+   "versiTerbit": 873
   }
  ]
 }
