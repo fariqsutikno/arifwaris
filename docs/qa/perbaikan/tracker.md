@@ -508,21 +508,28 @@ Format baris selesai: `- [x] Txxx ... — commit abc1234 · cek: #/rute langkah 
 - [!] T150b 🧠 GAY-021 (tebal garis 1,5 px literal 79× vs token --border-w 1 px)
   Keputusan: samakan ke 1 px (garis kartu tampak lebih tipis di banyak layar) atau naikkan token jadi 1,5 px (garis 1 px 201× jadi lebih tebal)? Pilih satu, lalu saya ganti serentak.
 - [ ] T151 Warna di luar token / Simbol teks ✓ dan ★ / Mode belajar di Hasil — GAY-022, GAY-023, GAY-024
+  Sesi 2026-12-16: GAY-022 sebagian (47692616: hex kembar --primary/--ink/--sun/--lime di aplikasi, beranda, belajar, lab, rujukan, wizard jadi var()). Sisa: komponen.css (bentrok branch jurnal), khi.css, latihan.css, abu/ungu non-token.
   Sebagian: GAY-024 selesai (9c64f763, garis putus mode belajar jadi solid), GAY-023 selesai (1013e920, ✓/★ jadi Ikon benar/peringkat; cek: wizard stepper, Belajar ubin modul, Materi sidebar, langkah demi langkah). Sisa GAY-022 (warna di luar token, refactor besar).
-- [ ] T152 Confetti / Peringkat / Privasi/Syarat — GAY-025, GAY-026, GAY-027
+- [!] T152 Confetti / Peringkat / Privasi/Syarat — GAY-025, GAY-026, GAY-027
+  Keputusan: GAY-026 (podium tiga teratas di hero Peringkat) dan GAY-027 (kartu 'Intinya' lima butir di Privasi/Syarat; isinya klaim hukum/privasi perlu redaksi yang disetujui). Mau dikerjakan? Untuk 027 tolong beri/setujui lima butirnya.
   Sebagian: GAY-025 selesai (9c64f763, tepi confetti dibuang). Sisa GAY-026, GAY-027 (💡).
-- [ ] T153 🧠 Satu halaman "Tentang" / Komponen Pesan / Dialog "Ubah …" dari menu simpul pohon — GAY-028, GAY-029, GAY-030
+- [!] T153 🧠 Satu halaman "Tentang" / Komponen Pesan / Dialog "Ubah …" dari menu simpul pohon — GAY-028, GAY-029, GAY-030
+  Keputusan: GAY-028 halaman 'Tentang' baru (kaki global + tautan Privasi/Syarat/Peringkat/Lapor): perlu? GAY-029 sudah sebagian (Pesan di #/k/ dan contoh tak valid memakai kartu ikon + satu pil; TanyaJawab/Peringkat belum). GAY-030: dialog konfirmasi menaruh Batal (fokus awal, primer) dan lanjut sekunder dengan sengaja demi aman; balik jadi Simpan primer, Batal tautan, fokus awal tetap Batal? (sekeluarga T161-T164)
 - [ ] T154 Chip harta di Periksa (.jeda .harta), chip or / Ubin Lab (.ubin-h.mint), pratinjau bagikan, u / Hero Beranda, Belajar, Materi, Lab, Wizard, L — GAY-031, GAY-032, GAY-033
+  Sebagian: GAY-031 sudah beres (--aksen-tua ada di token.css). GAY-032 selesai (fbcc3752: token --mint, --ink-soft di token.css, fallback hex dibuang di tabelLatihan.css). Sisa GAY-033 (gradien hero 11 salinan, 8 berkas termasuk komponen.css; variasi titik henti perlu keputusan visual).
 - [ ] T155 Benar/berhasil di Latihan, Periksa, keluarga, / CSS global — GAY-034, GAY-035, GAY-036
+  Sebagian: token --sukses (#0b6b3a) ada (fbcc3752) dan dipakai tabelLatihan.css; empat hijau lain di latihan.css/komponen.css/periksa/keluarga belum diseragamkan (menyentuh Latihan + bentrok jurnal). GAY-035/036 (skala radius dan bayangan) mengubah tampilan luas: perlu keputusan skala.
 - [ ] T156 Seluruh teks / Label dan keterangan kecil / Tombol info kecil (.tombol-info), seluruh UI  — GAY-037, GAY-038, GAY-039
 - [ ] T157 🧠 CSS global / Semua dialog/laci/lembar (Madzhab, Tambah ana / Susunan lapisan — GAY-040, GAY-041, GAY-042
 - [ ] T158 Aksi sekunder berwujud teks (keputusan produk / Hover dan aktif komponen sejenis / Keadaan nonaktif — GAY-043, GAY-044, GAY-045
 - [ ] T159 Fokus keyboard pada baris bagian, alur, info, / Header (semua halaman), Glosarium, Materi, FA / h2 pada halaman-halaman — GAY-046, GAY-047, GAY-048
+  Sebagian: GAY-047 selesai (9838eb4c: aturan :focus-visible dasar spesifisitas 0 di aplikasi.css; cek: Tab di header, Glosarium, FAQ, Materi memunculkan cincin oranye 3 px). Sisa GAY-046, GAY-048.
 - [ ] T160 Pengerasan sistem desain / Komponen bersama / Tipografi dan bentuk — GAY-049, GAY-050, GAY-051
-- [ ] T161 🧠 Semua dialog kecuali dua, Hasil dan Belajar / Dialog Hasil, Lab, Belajar (dua keluarga komp / Hasil, "Ubah harta" (modal-latar); juga Ubah  — GAY-052, GAY-053, GAY-054
-- [ ] T162 🧠 Hasil, "Ubah harta" (dan modal-latar berisian / Pilih madzhab (Hasil); Tambah anak (pohon lay / Penutup dialog — GAY-055, GAY-056, GAY-057
-- [ ] T163 🧠 Seluruh aksi destruktif / Umpan balik simpan/salin/bagikan/unduh/tambah / Pohon layar penuh, menu "Bagikan" — GAY-058, GAY-059, GAY-060
-- [ ] T164 🧠 Seluruh aksi destruktif / Dialog di HP — GAY-061, GAY-062
+- [!] T161 🧠 Semua dialog kecuali dua, Hasil dan Belajar / Dialog Hasil, Lab, Belajar (dua keluarga komp / Hasil, "Ubah harta" (modal-latar); juga Ubah  — GAY-052, GAY-053, GAY-054
+  Keputusan: keluarga T161-T164 (dialog/modal/aksi destruktif) menyentuh hierarki Batal/lanjut, markup dialog ≥8 wadah, dan Hasil/pohon yang bentrok dengan branch jurnal. Setujui aturan baku dialog (lanjut = pil primer, Batal = tautan teks, bahaya = pil merah; fokus awal tetap pada aksi aman), dikerjakan lewat ui/Dialog.tsx sebagai pintu tunggal?
+- [!] T162 🧠 Hasil, "Ubah harta" (dan modal-latar berisian / Pilih madzhab (Hasil); Tambah anak (pohon lay / Penutup dialog — GAY-055, GAY-056, GAY-057
+- [!] T163 🧠 Seluruh aksi destruktif / Umpan balik simpan/salin/bagikan/unduh/tambah / Pohon layar penuh, menu "Bagikan" — GAY-058, GAY-059, GAY-060
+- [!] T164 🧠 Seluruh aksi destruktif / Dialog di HP — GAY-061, GAY-062
 
 ## Gelombang 4: Rapi (🟡/💡)
 
