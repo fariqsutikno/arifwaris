@@ -242,7 +242,7 @@ export function SesiKuis({ paket }: { paket: string }) {
       <KartuSoalKuis key={`${soal.kode}-${posisi}`} soal={soal} label={t('latihan.soal_nomor', { nomor: posisi + 1 })} sembunyikanLabel mode={mode} saatDijawab={jawab} dipilihAwal={pilihan[posisi]} />
       <div className="nav-langkah">
         {posisi > 0
-          ? <button type="button" className="aw-btn aw-btn-secondary" onClick={() => setPosisi(posisi - 1)}>{t('latihan.soal_sebelumnya')}</button>
+          ? <button type="button" className="tautan-aksi" onClick={() => setPosisi(posisi - 1)}>{t('latihan.soal_sebelumnya')}</button>
           : <span />}
         <button type="button" className="aw-btn aw-btn-primary" disabled={!sudahDijawab} onClick={() => (terakhir ? selesaikan() : setPosisi(posisi + 1))}>
           {terakhir ? (mode === 'akhir' ? t('latihan.selesaikan') : t('hitung.lihat_hasil')) : t('latihan.soal_berikutnya')}

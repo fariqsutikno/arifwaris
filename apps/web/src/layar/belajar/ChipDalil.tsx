@@ -40,7 +40,7 @@ function LembarDalil({ kode, klaim, saatTutup }: { kode: string; klaim: string; 
           {rujukan && rujukan.arab.length === 0 && rujukan.kutipan && <p>{rujukan.kutipan}</p>}
         </div>
         <footer className="kaki-modal">
-          <a className="aw-btn aw-btn-secondary aw-btn-sm" href={tautanRujukan(kode)} onClick={saatTutup}>{t('rujukan.buka_di_rujukan')}</a>
+          <a className="tautan-aksi" href={tautanRujukan(kode)} onClick={saatTutup}>{t('rujukan.buka_di_rujukan')}</a>
         </footer>
       </div>
     </div>

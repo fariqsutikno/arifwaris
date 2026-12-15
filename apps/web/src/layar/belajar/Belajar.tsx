@@ -139,11 +139,11 @@ export function Belajar() {
                   <b>{isi.judul}</b>
                   <span className="keterangan">{LABEL[isi.jenis]}{isi.hasil ? ` · ${t('belajar.skor')} ${angka(isi.hasil)}` : ''} · {waktuRelatif(isi.waktu, sekarang)}</span>
                 </a>
-                <button type="button" className="aw-btn aw-btn-secondary aw-btn-sm" onClick={() => setAkanDihapus(isi)} aria-label={t('belajar.hapus_judul_dari_riwayat', { judul: isi.judul })} title={t('belajar.hapus_dari_riwayat')}><Ikon nama="salah" ukuran={18} /></button>
+                <button type="button" className="tautan-aksi tautan-bahaya" onClick={() => setAkanDihapus(isi)} aria-label={t('belajar.hapus_judul_dari_riwayat', { judul: isi.judul })}>{t('belajar.hapus_dari_riwayat')}</button>
               </li>
             ))}
           </ul>
-          <button type="button" className="aw-btn aw-btn-secondary aw-btn-sm tombol-hapus-semua" onClick={() => setAkanDihapus('semua')}><Ikon nama="sampah" ukuran={18} />{t('belajar.hapus_semua_riwayat_belajar')}</button>
+          <button type="button" className="tautan-aksi tautan-bahaya tombol-hapus-semua" onClick={() => setAkanDihapus('semua')}><Ikon nama="sampah" ukuran={18} />{t('belajar.hapus_semua_riwayat_belajar')}</button>
         </section>
       )}
 
@@ -153,7 +153,7 @@ export function Belajar() {
             <h2 id="judul-reset">{t('belajar.reset_progres_belajar')}</h2>
             <p className="keterangan">{t('belajar.pelajaran_selesai_soal_hitung_skor_kuis')}</p>
           </div>
-          <button type="button" className="aw-btn aw-btn-secondary aw-btn-sm" onClick={() => setAkanDihapus('reset')}>{t('belajar.reset_progres')}</button>
+          <button type="button" className="tautan-aksi tautan-bahaya" onClick={() => setAkanDihapus('reset')}>{t('belajar.reset_progres')}</button>
         </section>
       )}
       </div>

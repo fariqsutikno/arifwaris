@@ -71,7 +71,7 @@ export function KartuSoalKuis({ soal, label = soal.kode, sembunyikanLabel, mode 
       )}
       {sudahMenjawab && !saatDijawab && (
         <div className="aksi-pembahasan">
-          <button type="button" className="aw-btn aw-btn-secondary aw-btn-sm" onClick={() => setDipilih(null)}>{t('latihan.coba_lagi')}</button>
+          <button type="button" className="tautan-aksi" onClick={() => setDipilih(null)}>{t('latihan.coba_lagi')}</button>
         </div>
       )}
     </fieldset>
