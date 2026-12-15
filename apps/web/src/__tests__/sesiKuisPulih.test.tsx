@@ -29,4 +29,15 @@ describe('sesi kuis mode ujian', () => {
     expect(screen.getByRole('button', { name: /^B\. / }).getAttribute('aria-pressed')).toBe('true');
     expect(soal.length).toBeGreaterThan(1);
   });
+
+  it('hasil: fokus pindah ke judul skor dan nilai memakai %', () => {
+    const jumlah = soalPaket(PAKET).length;
+    mulaiUjian();
+    for (let urutan = 0; urutan < jumlah; urutan++) {
+      pilih('A');
+      fireEvent.click(screen.getByRole('button', { name: urutan + 1 < jumlah ? 'Soal berikutnya' : 'Selesaikan' }));
+    }
+    expect(document.activeElement?.tagName).toBe('H1');
+    expect(document.querySelector('.rincian-skor')?.textContent).toMatch(/\d+%/);
+  });
 });

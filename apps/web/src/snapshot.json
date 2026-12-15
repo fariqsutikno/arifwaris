@@ -33091,6 +33091,13 @@
    "id": "{saham}/{jamiah} = {lama} dari pembagian sebelumnya + {baru} dari {mayit}",
    "ar": null,
    "versiTerbit": 873
+  },
+  {
+   "kunci": "latihan.waktu_hampir_habis",
+   "halaman": "latihan",
+   "id": "Sisa waktu kurang dari {durasi}",
+   "ar": null,
+   "versiTerbit": 873
   }
  ]
 }

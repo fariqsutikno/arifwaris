@@ -46,6 +46,8 @@ const formatDurasi = (detik: number) => {
 };
 const jamDigital = (detik: number) => angka(`${Math.floor(detik / 60)}:${String(detik % 60).padStart(2, '0')}`);
 const DETIK_PERINGATAN = 30;
+/** Pembaca layar hanya diberi tahu saat waktu melewati ambang ini, bukan tiap detik (WCAG 4.1.3). */
+const AMBANG_PENGUMUMAN_DETIK = [60, 30, 10];
 
 export function soalPaket(paket: string, acak: () => number = Math.random): SoalKuis[] {
   if (paket === PAKET_ACAK) {
@@ -138,10 +140,14 @@ export function SesiKuis({ paket }: { paket: string }) {
   };
 
   const judulTampil = ulangiSalah ? t('latihan.judul_ulangi_yang_salah', { judul }) : judul;
+  const ambangTerlewat = sisaDetik === null ? undefined : AMBANG_PENGUMUMAN_DETIK.filter(ambang => sisaDetik <= ambang).pop();
   const penandaWaktu = tahap === 'mengerjakan' && sisaDetik !== null && (
-    <span className={sisaDetik <= DETIK_PERINGATAN ? 'sisa-waktu hampir' : 'sisa-waktu'} role="timer" aria-label={t('latihan.sisa_waktu_durasi', { durasi: formatDurasi(sisaDetik) || t('latihan.jumlah_detik', { jumlah: 0 }) })}>
-      <Ikon nama="jam" ukuran={16} /> {jamDigital(sisaDetik)}
-    </span>
+    <>
+      <span className={sisaDetik <= DETIK_PERINGATAN ? 'sisa-waktu hampir' : 'sisa-waktu'} role="timer">
+        <Ikon nama="jam" ukuran={16} /> {jamDigital(sisaDetik)}
+      </span>
+      <span className="sembunyi-visual" aria-live="polite" aria-atomic="true">{ambangTerlewat ? t('latihan.waktu_hampir_habis', { durasi: formatDurasi(ambangTerlewat) }) : ''}</span>
+    </>
   );
   const kepala = (
     <div className="bar-ujian">
@@ -252,9 +258,12 @@ function HasilKuis({ kepala, daftarSoal, pilihan, capaian, ulangiSalah, saatUlan
 }) {
   const benar = daftarSoal.filter((soal, urutan) => pilihan[urutan] === soal.indeksBenar).length;
   const persen = persenBulat({ benar, total: daftarSoal.length });
+  // Fokus ke judul skor supaya pembaca layar langsung membaca hasil (LAT-003).
+  const judulSkor = useRef<HTMLHeadingElement>(null);
+  useEffect(() => { judulSkor.current?.focus(); }, []);
   return (
-    <Rangka kepala={kepala} hero={<div className="judul-hero-sesi"><h1>{t('latihan.skor')}</h1></div>}>
-      <div className="kartu ringkasan-kuis" aria-live="polite">
+    <Rangka kepala={kepala} hero={<div className="judul-hero-sesi"><h1 ref={judulSkor} tabIndex={-1}>{t('latihan.skor')}</h1></div>}>
+      <div className="kartu ringkasan-kuis">
         <div>
           <p className="label-langkah">{t('latihan.skor')}</p>
           <p className="skor-besar">{angka(String(benar))}<small>/{angka(String(daftarSoal.length))}</small></p>
@@ -262,7 +271,7 @@ function HasilKuis({ kepala, daftarSoal, pilihan, capaian, ulangiSalah, saatUlan
         <dl className="rincian-skor">
           <div className="skor-benar"><dt>{t('latihan.benar')}</dt><dd>{angka(String(benar))}</dd></div>
           <div className="skor-salah"><dt>{t('latihan.salah')}</dt><dd>{angka(String(daftarSoal.length - benar))}</dd></div>
-          <div><dt>{t('latihan.nilai')}</dt><dd>{angka(String(persen))}</dd></div>
+          <div><dt>{t('latihan.nilai')}</dt><dd>{angka(String(persen))}%</dd></div>
         </dl>
         {capaian && <CapaianKuis capaian={capaian} />}
         {ulangiSalah && <p className="capaian-kuis keterangan">{t('latihan.nilai_terbaik_paket_tidak_berubah')}</p>}
