@@ -51,4 +51,12 @@ describe('Sinema: keyboard dan Lainnya', () => {
     fireEvent.keyDown(document.body, { key: 'ArrowRight' });
     expect(kemajuan(mode)).toBe(sebelum);
   });
+
+  it('panah kanan di langkah terakhir tak menutup dialog; Putar di sana mengulang dari awal (HSL-070)', () => {
+    const mode = bukaSinema();
+    for (let langkah = 0; langkah < 300; langkah++) fireEvent.keyDown(document.body, { key: 'ArrowRight' });
+    expect(screen.queryByRole('dialog', { name: 'Langkah demi langkah' })).toBeTruthy();
+    fireEvent.click(within(mode).getByRole('button', { name: /Putar/ }));
+    expect(kemajuan(mode).endsWith(':0')).toBe(true);
+  });
 });

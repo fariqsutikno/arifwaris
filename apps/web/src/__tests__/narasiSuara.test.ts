@@ -41,6 +41,14 @@ describe('narasiSuara', () => {
       vi.advanceTimersByTime(60_000);
       expect(lanjut).toHaveBeenCalledTimes(1);
     });
+    it('speak melempar galat: tak naik ke layar, lanjut setelah lama baca (HSL-071)', () => {
+      pasangTiruan();
+      vi.stubGlobal('speechSynthesis', { getVoices: () => [], cancel: vi.fn(), speak: () => { throw new Error('suara tak valid'); } });
+      const lanjut = vi.fn();
+      expect(() => ucapkan('hai', 1, lanjut)).not.toThrow();
+      vi.advanceTimersByTime(2201);
+      expect(lanjut).toHaveBeenCalledTimes(1);
+    });
     it('dibatalkan: tak melanjutkan', () => {
       pasangTiruan();
       const lanjut = vi.fn();

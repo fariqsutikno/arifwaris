@@ -34,6 +34,7 @@ interface Props {
 
 type Tampilan = 'teks' | 'sinema';
 const KUNCI_TAMPILAN = 'arif-waris:langkah-tampilan';
+const KUNCI_KECEPATAN = 'arif-waris:langkah-kecepatan';
 const KECEPATAN = [1, 1.25, 1.5, 0.75] as const;
 /** Setelah satu langkah selesai dibacakan, jeda sebentar sebelum langkah berikutnya. */
 const JEDA_ANTAR_LANGKAH_MS = 700;
@@ -49,7 +50,7 @@ export function LangkahDemiLangkah({ linimasa: linimasaAsli, babak, ringkasanAkh
   const [lainnyaTerbuka, setLainnyaTerbuka] = useState(false);
   const [tampilan, setTampilan] = useState<Tampilan>(() => (bacaMentah(KUNCI_TAMPILAN) === 'sinema' ? 'sinema' : 'teks'));
   const [bermain, setBermain] = useState(false);
-  const [kecepatan, setKecepatan] = useState<(typeof KECEPATAN)[number]>(1);
+  const [kecepatan, setKecepatan] = useState<(typeof KECEPATAN)[number]>(() => KECEPATAN.find(nilai => String(nilai) === bacaMentah(KUNCI_KECEPATAN)) ?? 1); // HSL-073
   const [suaraNyala, setSuaraNyala] = useState(() => suaraAktif('hitung')); // HSL-056: ikut pengaturan suara global; tombol di Lainnya hanya menimpa untuk sesi ini
   const [diam, setDiam] = useState(false);
   const [lapisan, setLapisan] = useState<'pohon' | 'tabel' | null>(null);
@@ -145,7 +146,13 @@ export function LangkahDemiLangkah({ linimasa: linimasaAsli, babak, ringkasanAkh
     simpanMentah(KUNCI_TAMPILAN, baru);
   };
   const gantiSuara = () => setSuaraNyala(!suaraNyala);
-  const gantiKecepatan = () => setKecepatan(KECEPATAN[(KECEPATAN.indexOf(kecepatan) + 1) % KECEPATAN.length]!);
+  const gantiKecepatan = () => {
+    const baru = KECEPATAN[(KECEPATAN.indexOf(kecepatan) + 1) % KECEPATAN.length]!;
+    setKecepatan(baru);
+    simpanMentah(KUNCI_KECEPATAN, String(baru));
+  };
+  // HSL-070: Putar di langkah terakhir memutar ulang dari awal, bukan mengulang satu kalimat.
+  const alihPutar = () => { if (!bermain && terakhir) setIndeks(0); setBermain(!bermain); };
   const maju = () => { if (terakhir) saatTutup(); else setIndeks(indeks + 1); };
   const mundur = () => setIndeks(Math.max(0, indeks - 1));
   const keTahap = (nomorTahap: number) => {
@@ -158,10 +165,10 @@ export function LangkahDemiLangkah({ linimasa: linimasaAsli, babak, ringkasanAkh
   const saatKunci = (event: KeyboardEvent) => {
     const dibelakangPanel = lainnyaTerbuka || !!lapisan;
     const diTombol = event.target instanceof HTMLElement && !!event.target.closest('button, a, input, select, textarea');
-    if (event.key === ' ' && sinema && !semua && !dibelakangPanel && !diTombol) { event.preventDefault(); setBermain(!bermain); }
+    if (event.key === ' ' && sinema && !semua && !dibelakangPanel && !diTombol) { event.preventDefault(); alihPutar(); }
     else if (event.key === 'Escape') { if (document.querySelector('.modal-latar, .konfirmasi')) return; /* modal di atas pembahasan menutup dirinya dulu (HSL-177) */ if (lapisan) setLapisan(null); else if (lainnyaTerbuka) setLainnyaTerbuka(false); else saatTutup(); }
     else if (dibelakangPanel && event.key.startsWith('Arrow')) return;
-    else if (event.key === 'ArrowRight' && !semua) maju();
+    else if (event.key === 'ArrowRight' && !semua) { if (!terakhir) maju(); } // HSL-070: panah tak menutup dialog di langkah terakhir
     else if (event.key === 'ArrowLeft' && !semua) mundur();
     else if (event.key === 'Tab') jebakTab(event, wadah.current);
   };
@@ -202,7 +209,7 @@ export function LangkahDemiLangkah({ linimasa: linimasaAsli, babak, ringkasanAkh
           <div className="kontrol-ldl">
             <button type="button" className="tautan-ldl" aria-disabled={indeks === 0} onClick={mundur}>{t('umum.kembali')}</button>
             {sinema && (
-              <button type="button" className="tombol-putar" onClick={() => setBermain(!bermain)}
+              <button type="button" className="tombol-putar" onClick={alihPutar}
                 title={bermain ? t('langkah.jeda_otomatis') : t('langkah.putar_otomatis')}
                 aria-label={bermain ? t('langkah.jeda_otomatis') : t('langkah.putar_otomatis')}><Ikon nama={bermain ? 'jeda' : 'putar'} /><span aria-hidden="true">{bermain ? t('langkah.jeda_label') : t('langkah.putar_label')}</span></button>
             )}

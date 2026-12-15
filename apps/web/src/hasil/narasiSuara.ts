@@ -37,20 +37,26 @@ export function ucapkan(teks: string, kecepatan: number, saatSelesai: () => void
   const selesai = () => { window.clearTimeout(waktu); if (!batal) { batal = true; saatSelesai(); } };
   const ucapkanKe = (urut: number) => {
     if (urut >= kalimat.length) { selesai(); return; }
-    const ucapan = new SpeechSynthesisUtterance(kalimat[urut]);
-    ucapan.lang = BAHASA_SUARA;
-    ucapan.rate = kecepatan;
-    if (suara) ucapan.voice = suara;
     const bacaMs = lamaBacaMs(kalimat[urut]!, kecepatan);
     const berikut = () => { window.clearTimeout(waktu); if (!batal) ucapkanKe(urut + 1); };
-    ucapan.onend = berikut;
-    ucapan.onerror = () => { if (!batal) { window.clearTimeout(waktu); waktu = window.setTimeout(berikut, bacaMs); } };
-    waktu = window.setTimeout(berikut, bacaMs * BATAS_UCAPAN_KALI_BACA);
-    mesin()!.speak(ucapan);
+    // HSL-071: galat mesin suara tak boleh menjatuhkan layar; turun ke menunggu lama baca.
+    try {
+      const ucapan = new SpeechSynthesisUtterance(kalimat[urut]);
+      ucapan.lang = BAHASA_SUARA;
+      ucapan.rate = kecepatan;
+      if (suara) ucapan.voice = suara;
+      ucapan.onend = berikut;
+      ucapan.onerror = () => { if (!batal) { window.clearTimeout(waktu); waktu = window.setTimeout(berikut, bacaMs); } };
+      waktu = window.setTimeout(berikut, bacaMs * BATAS_UCAPAN_KALI_BACA);
+      mesin()!.speak(ucapan);
+    } catch {
+      window.clearTimeout(waktu);
+      waktu = window.setTimeout(berikut, bacaMs);
+    }
   };
-  mesin()!.cancel();
+  try { mesin()!.cancel(); } catch { /* lanjut: ucapkanKe turun ke lama baca */ }
   ucapkanKe(0);
-  return () => { batal = true; window.clearTimeout(waktu); mesin()?.cancel(); };
+  return () => { batal = true; window.clearTimeout(waktu); try { mesin()?.cancel(); } catch { /* sudah dibatalkan */ } };
 }
 
 export function useAdaSuaraIndonesia(): boolean {
