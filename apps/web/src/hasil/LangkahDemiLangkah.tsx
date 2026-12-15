@@ -71,11 +71,8 @@ export function LangkahDemiLangkah({ linimasa: linimasaAsli, babak, ringkasanAkh
   const nomorBabak = babakDi(linimasa, urutan, indeks);
 
   useEffect(() => {
-    const semula = document.body.style.overflow;
-    document.body.style.overflow = 'hidden';
     // HSL-096: fokus awal di aksi yang diharapkan Spasi/Enter (Putar di Sinema, Lanjut di Teks), bukan Tutup yang menutup layar tanpa pesan.
     wadah.current?.querySelector<HTMLButtonElement>(sinema ? '.tombol-putar' : '.aw-btn-primary')?.focus();
-    return () => { document.body.style.overflow = semula; };
   }, []);
 
   // Pohon menyorot orang menurut visual pohon terakhir; PeranPohon memakai nama yang sama dengan PeranSorot.

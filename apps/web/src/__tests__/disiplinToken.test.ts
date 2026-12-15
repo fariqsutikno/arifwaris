@@ -6,6 +6,8 @@ import { describe, expect, it } from 'vitest';
 
 const FOLDER_GAYA = join(__dirname, '..', 'gaya');
 const BATAS_HEX_DI_LUAR_TOKEN = 439;
+// Hex di TS/TSX. Palet avatar (hasil/warnaOrang.ts, 11 hex) sengaja tetap: warnanya data per orang, bukan token tema.
+const BATAS_HEX_DI_KODE = 29;
 
 const berkasCss = readdirSync(FOLDER_GAYA).filter((nama) => nama.endsWith('.css'));
 const isi = (nama: string) => readFileSync(join(FOLDER_GAYA, nama), 'utf8');
@@ -27,5 +29,13 @@ describe('disiplin token CSS', () => {
     const jumlah = berkasCss.filter((nama) => nama !== 'token.css')
       .reduce((total, nama) => total + (isi(nama).match(/#[0-9a-fA-F]{3,8}\b/g)?.length ?? 0), 0);
     expect(jumlah).toBeLessThanOrEqual(BATAS_HEX_DI_LUAR_TOKEN);
+  });
+
+  it('hex di berkas TS/TSX tidak melebihi batas (T164d)', () => {
+    const akar = join(__dirname, '..');
+    const jumlah = readdirSync(akar, { recursive: true, encoding: 'utf8' })
+      .filter((nama) => /\.tsx?$/.test(nama) && !/\.test\.tsx?$/.test(nama) && !nama.includes('__tests__'))
+      .reduce((total, nama) => total + (readFileSync(join(akar, nama), 'utf8').match(/#[0-9a-fA-F]{3,8}\b/g)?.length ?? 0), 0);
+    expect(jumlah).toBeLessThanOrEqual(BATAS_HEX_DI_KODE);
   });
 });

@@ -2,10 +2,10 @@
 // perlu, (3) tautannya. Bawaan "Hanya saya" = tidak dibagikan, jadi tautan baru muncul setelah memilih untuk membagikan.
 // Memilih "Hanya saya" lalu menyimpan = menghentikan pembagian. Setiap simpan lewat konfirmasi yang menjelaskan akibatnya.
 // Akses email: nama tautan diketik dengan cek "tersedia / sudah dipakai". Akses tautan: slug acak hanya-baca (tidak bisa ditebak).
-// Menyimpan menyalin tautan otomatis. Klik di luar menutup.
+// Menyimpan menyalin tautan otomatis. Klik di luar tidak menutup (dialog berisian).
 
-import { useEffect, useId, useState } from 'react';
-import { useKembalikanFokus } from '../ui/fokus';
+import { useEffect, useId, useRef, useState } from 'react';
+import { jebakTab, useFokusAwal, useKembalikanFokus } from '../ui/fokus';
 import type { AksesBagikan, PengaturanBagikan, RepositoriBagikan } from '@waris/data';
 import { keJsonDibagikan, type Kasus } from '../kasus';
 import { SLUG_BAGIKAN, SLUG_BAGIKAN_TAUTAN, alamatBagikan, tautanBagikan } from '../rute';
@@ -24,6 +24,8 @@ const JEDA_CEK_NAMA_MS = 400;
 export function DialogBagikan({ idRiwayat, kasus, repo, saatTutup }: Props) {
   useKembalikanFokus(saatTutup);
   const id = useId();
+  const wadah = useRef<HTMLDivElement>(null);
+  useFokusAwal(wadah);
   const [memuat, setMemuat] = useState(true);
   const [tersimpan, setTersimpan] = useState<PengaturanBagikan | null>(null);
   const [akses, setAkses] = useState<AksesBagikan>('privat');
@@ -32,6 +34,7 @@ export function DialogBagikan({ idRiwayat, kasus, repo, saatTutup }: Props) {
   const [galat, setGalat] = useState('');
   const [sibuk, setSibuk] = useState(false);
   const [tersalin, setTersalin] = useState(false);
+  const [gagalSalin, setGagalSalin] = useState(false);
   const [baruDisimpan, setBaruDisimpan] = useState(false);
   const [konfirmasi, setKonfirmasi] = useState(false);
   const [statusNama, setStatusNama] = useState<StatusNama>('tersedia');
@@ -68,9 +71,9 @@ export function DialogBagikan({ idRiwayat, kasus, repo, saatTutup }: Props) {
   const bisaSimpan = !sibuk && berubah && (!membagikan || (statusNama !== 'dipakai' && statusNama !== 'tidak_sah' && (akses !== 'email' || emailSah)));
   const siapSalin = dibagikanSekarang && slug === tersimpan.slug;
 
-  // Gagal menyalin (mis. izin ditolak) tidak apa-apa: tautan tetap tampil dan bisa dipilih manual.
+  // Gagal menyalin (mis. izin ditolak) tidak fatal: tautan tetap tampil dan bisa dipilih manual, dan kegagalannya disebut (GAY-059).
   const salin = async (slugTarget: string) => {
-    try { await navigator.clipboard.writeText(alamatBagikan(slugTarget)); setTersalin(true); } catch { setTersalin(false); }
+    try { await navigator.clipboard.writeText(alamatBagikan(slugTarget)); setTersalin(true); setGagalSalin(false); } catch { setTersalin(false); setGagalSalin(true); }
   };
   const simpan = async () => {
     setKonfirmasi(false);
@@ -96,7 +99,7 @@ export function DialogBagikan({ idRiwayat, kasus, repo, saatTutup }: Props) {
     }
   };
   // Mengubah apa pun membuat status "baru disimpan/tersalin" tidak berlaku lagi.
-  const ubah = (aksi: () => void) => { aksi(); setBaruDisimpan(false); setTersalin(false); setGalat(''); setKonfirmasi(false); };
+  const ubah = (aksi: () => void) => { aksi(); setBaruDisimpan(false); setTersalin(false); setGagalSalin(false); setGalat(''); setKonfirmasi(false); };
   // Slug lama yang bukan acak (nama bebas dari akses email/privat) tidak boleh ikut ke akses tautan: diganti baru.
   const pilihAksesBaru = (baru: AksesBagikan) => {
     setAkses(baru);
@@ -105,8 +108,8 @@ export function DialogBagikan({ idRiwayat, kasus, repo, saatTutup }: Props) {
   const tautanLamaBerubah = dibagikanSekarang && membagikan && slug !== tersimpan.slug;
 
   return (
-    <div className="konfirmasi" role="dialog" aria-modal="true" aria-labelledby={`${id}-judul`}
-      onKeyDown={event => { if (event.key === 'Escape') saatTutup(); }} onMouseDown={event => { if (event.target === event.currentTarget) saatTutup(); }}>
+    <div className="konfirmasi" role="dialog" aria-modal="true" aria-labelledby={`${id}-judul`} ref={wadah}
+      onKeyDown={event => { if (event.key === 'Escape') saatTutup(); jebakTab(event); }}>
       <form className="konfirmasi-isi form-bagikan" onSubmit={event => { event.preventDefault(); if (!berubah) saatTutup(); else if (bisaSimpan) setKonfirmasi(true); }}>
         <header className="kepala-bagikan">
           <span className="lencana-bagikan" aria-hidden="true"><Ikon nama="bagikan" ukuran={22} /></span>
@@ -156,6 +159,7 @@ export function DialogBagikan({ idRiwayat, kasus, repo, saatTutup }: Props) {
                     <Ikon nama={tersalin ? 'benar' : 'salin'} ukuran={16} /> {tersalin ? t('bagikan.tersalin_pendek') : t('bagikan.salin')}
                   </Tombol>
                 </div>
+                {gagalSalin && <p className="catatan-kolom salah" role="status">{t('bagikan.gagal_salin_tautan')}</p>}
                 <p id={`${id}-status-nama`} className={`catatan-kolom ${statusNama === 'dipakai' || statusNama === 'tidak_sah' ? 'salah' : statusNama === 'tersedia' ? 'bagus' : ''}`} role="status">
                   {akses === 'tautan' && statusNama !== 'memeriksa' ? t('bagikan.tautan_acak_info') : teksStatusNama(statusNama)}
                 </p>

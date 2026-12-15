@@ -657,9 +657,6 @@ a.isi-soal:hover b{text-decoration:underline}
 .status-simpan{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:700;color:var(--ink-muted)}
 .aksi-konfirmasi{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:4px}
 .aksi-konfirmasi .aw-btn{justify-content:center}
-.aksi-konfirmasi.bahaya{display:flex;justify-content:space-between;align-items:center}
-.tautan-batal{min-height:44px;padding:0 4px;border:0;background:none;color:var(--ink);font:600 15px var(--font-sans);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
-.tautan-batal:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
 .aw-btn:disabled{opacity:.45;cursor:not-allowed;box-shadow:none;transform:none}
 .isi-konfirmasi p{margin:0;line-height:1.55}
 .isian-kata-kunci{font-weight:600;font-size:14px}

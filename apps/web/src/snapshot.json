@@ -33280,6 +33280,13 @@
    "id": "hilang, belum diketahui kabarnya",
    "ar": null,
    "versiTerbit": 873
+  },
+  {
+   "kunci": "bagikan.gagal_salin_tautan",
+   "halaman": "bagikan",
+   "id": "Tautan belum tersalin. Pilih tautan di kotak lalu salin sendiri.",
+   "ar": null,
+   "versiTerbit": 873
   }
  ]
 }

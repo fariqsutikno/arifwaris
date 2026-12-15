@@ -22,7 +22,7 @@ export function HalamanHukum({ awalan, judul, versi, bagian }: Props) {
       </header>
       <div className="isi-hukum">
         <nav className="daftar-isi-hukum" aria-label={t('belajar.di_halaman_ini')}>
-          <ol>{bagian.map(({ id, judul: judulBagian }) => <li key={id}><a href={`#${awalan}-${id}`} onClick={event => { event.preventDefault(); document.getElementById(`${awalan}-${id}`)?.scrollIntoView({ block: 'start' }); }}>{judulBagian}</a></li>)}</ol>
+          <ol>{bagian.map(({ id, judul: judulBagian }) => <li key={id}><button type="button" onClick={() => document.getElementById(`${awalan}-${id}`)?.scrollIntoView({ block: 'start' })}>{judulBagian}</button></li>)}</ol>
         </nav>
         {bagian.map(({ id, judul: judulBagian, isi }) => (
           <section key={id} className="panel-hukum tumpuk-rapat" aria-labelledby={`${awalan}-${id}`}>

@@ -2,8 +2,8 @@
 // Isinya satu baris "− n +" yang sama dengan langkah Ahli waris; perubahan langsung dihitung ulang.
 // Tautan di kaki membuka daftar semua jenis (komponen langkah Ahli waris) supaya jenis baru bisa dicoba tanpa meninggalkan hasil.
 
-import { useState } from 'react';
-import { useKembalikanFokus } from '../ui/fokus';
+import { useRef, useState } from 'react';
+import { useFokusAwal, useKembalikanFokus } from '../ui/fokus';
 import type { GrafKeluarga, KunciAhliWaris } from '@waris/engine';
 import { hitungIsian, kurangiAhliWaris, tambahAhliWaris, ubahNama } from '../checklist';
 import { LABEL_SEHARI } from '../konten/ahliWaris';
@@ -14,6 +14,8 @@ interface Props { kunci: KunciAhliWaris; graf: GrafKeluarga; ubahGraf: (ubah: (g
 
 export function ModalUbahJumlah({ kunci, graf, ubahGraf, saatTutup }: Props) {
   useKembalikanFokus(saatTutup);
+  const wadah = useRef<HTMLDivElement>(null);
+  useFokusAwal(wadah);
   const [pesan, setPesan] = useState<string | null>(null);
   const [semuaJenis, setSemuaJenis] = useState(false);
   const idMayit = graf.idPewaris;
@@ -27,7 +29,7 @@ export function ModalUbahJumlah({ kunci, graf, ubahGraf, saatTutup }: Props) {
   };
   return (
     <div className="modal-latar" onClick={event => { if (event.target === event.currentTarget) saatTutup(); }}>
-      <div className="modal-orang modal-kecil" role="dialog" aria-modal="true" aria-label={t('hitung.ubah_jumlah_label', { label: LABEL_SEHARI[kunci] ?? '' })}
+      <div className="modal-orang modal-kecil" role="dialog" aria-modal="true" aria-label={t('hitung.ubah_jumlah_label', { label: LABEL_SEHARI[kunci] ?? '' })} ref={wadah}
         onKeyDown={event => { if (event.key === 'Escape') saatTutup(); }}>
         <header className="kepala-modal netral"><div><h2>{semuaJenis ? t('hitung.ahli_waris') : t('hitung.ubah_jumlah')}</h2></div></header>
         <div className="isi-modal">

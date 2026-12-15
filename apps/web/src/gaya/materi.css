@@ -249,13 +249,7 @@ a.simpul:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
 .halaman-hukum .isi-hukum{display:flex;flex-direction:column;gap:14px;max-width:760px;margin:0 auto;padding:28px var(--sisi) 72px;min-width:0}
 .daftar-isi-hukum{padding:16px 20px;border-radius:20px;background:var(--surface-raised);border:1px solid var(--divider)}
 .daftar-isi-hukum ol{margin:0;padding-inline-start:22px;display:grid;gap:4px}
-.daftar-isi-hukum a{display:inline-block;padding:4px 0;color:var(--ink);background:none;font-weight:500;text-decoration:underline;text-underline-offset:3px}
+.daftar-isi-hukum button{display:inline-block;padding:4px 0;border:0;color:var(--ink);background:none;font-family:var(--font-sans);font-size:inherit;font-weight:500;text-align:start;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
 .panel-hukum{padding:20px 22px;border-radius:20px;background:var(--surface-raised);border:1px solid var(--divider);scroll-margin-top:80px}
 .panel-hukum h2{margin:0;font:600 20px/1.25 var(--font-display)}
 .panel-hukum p{margin:0;line-height:1.6;white-space:pre-line}
-
-/* Kaki global: dua tautan hukum; disembunyikan di wizard (bar Kembali/Lanjut memakai dasar layar). */
-.kaki-global{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 20px;padding:8px var(--sisi) 28px;font-size:13px}
-.kaki-global a{padding:10px 0;color:var(--ink-muted);text-decoration:underline;text-underline-offset:3px}
-.kaki-global a:hover{color:var(--ink)}
-body:has(.bar-bawah) .kaki-global{display:none}

@@ -3,6 +3,7 @@
 // Fokus pindah ke tautan Tutup saat dibuka dan kembali ke pemicu saat ditutup; Esc dan ketuk latar menutup.
 
 import { useEffect, useId, useRef } from 'react';
+import { useKunciGulir } from '../ui/fokus';
 import { Ikon, type NamaIkon } from '../ui/Ikon';
 import { t } from '../terjemah';
 
@@ -21,6 +22,7 @@ interface Props {
 export function LembarBagikan({ teks, tautan, saatHapusKasus, saatKirim, saatSalin, saatUnduh, saatTutup }: Props) {
   const id = useId();
   const tombolTutup = useRef<HTMLButtonElement>(null);
+  useKunciGulir();
   useEffect(() => {
     const pemicu = document.activeElement as HTMLElement | null;
     tombolTutup.current?.focus();

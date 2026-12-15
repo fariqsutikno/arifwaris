@@ -8,6 +8,7 @@ import { pushDidukung } from '../notifikasi/perangkat';
 import { tautanPrivasi } from '../rute';
 import { t } from '../terjemah';
 import { DialogKonfirmasi } from '../ui/Dialog';
+import { useKembalikanFokus } from '../ui/fokus';
 import { VERSI_KEBIJAKAN_PRIVASI } from './persetujuan';
 import { aturSimpanRiwayatDiAkun, simpanRiwayatDiAkun } from './antrean';
 import { keluarDanBersihkan } from './sinkron';
@@ -25,6 +26,7 @@ interface Props {
 }
 
 export function ModalProfil({ sesi, repo, saatTutup, saatTersimpan }: Props) {
+  useKembalikanFokus(saatTutup);
   const [profil, setProfil] = useState<Profil | null>(null);
   const [galat, setGalat] = useState<'muat' | 'simpan' | null>(null);
   const [sedangSimpan, setSedangSimpan] = useState(false);
@@ -76,7 +78,7 @@ export function ModalProfil({ sesi, repo, saatTutup, saatTersimpan }: Props) {
   const ubah = (sebagian: Partial<Profil>) => setProfil(lama => lama && { ...lama, ...sebagian });
 
   return (
-    <div className="modal-latar" onClick={event => { if (event.target === event.currentTarget) saatTutup(); }}>
+    <div className="modal-latar">
       <div className="modal-orang modal-kecil" role="dialog" aria-modal="true" aria-label={t('akun.profil')}
         onKeyDown={event => { if (event.key === 'Escape') saatTutup(); }}>
         <header className="kepala-modal netral"><div><h2>{t('akun.profil')}</h2></div></header>

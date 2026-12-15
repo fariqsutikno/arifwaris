@@ -61,11 +61,11 @@ describe('C2 komponen seragam', () => {
     expect(document.getElementById('tanya-kewajiban')!.closest('.grup-isian')).toBeTruthy();
   });
 
-  it('dialog bahaya: Hapus merah di kanan, Batal tautan di kiri dan berfokus awal', () => {
+  it('dialog bahaya: Hapus merah di kanan, Batal tombol sekunder di kiri dan berfokus awal', () => {
     render(<DialogKonfirmasi bahaya judul="Hapus Budi?" labelLanjut="Hapus" saatLanjut={() => undefined} saatBatal={() => undefined}><p>x</p></DialogKonfirmasi>);
     const [batal, hapus] = Array.from(document.querySelectorAll('.aksi-konfirmasi button'));
     expect(batal!.textContent).toBe('Batal');
-    expect(batal!.className).toBe('tautan-batal');
+    expect(batal!.className).toContain('aw-btn-secondary');
     expect(hapus!.className).toContain('aw-btn-danger');
     expect(document.activeElement).toBe(batal);
   });

@@ -29,13 +29,10 @@ export function Laci({ id, label, judul, children, ringkasan }: Props) {
     tombolTutup.current?.focus();
     const saatTombol = (event: KeyboardEvent) => { if (event.key === 'Escape') setTerbuka(false); };
     document.addEventListener('keydown', saatTombol);
-    // Laci menutupi layar: gulir latar dikunci, dan fokus kembali ke tombol pemicu saat laci menutup (BLJ-038).
-    const overflowSemula = document.body.style.overflow;
-    document.body.style.overflow = 'hidden';
+    // Fokus kembali ke tombol pemicu saat laci menutup (BLJ-038); gulir latar dikunci oleh useKembalikanFokus.
     const pemicu = tombolBuka.current;
     return () => {
       document.removeEventListener('keydown', saatTombol);
-      document.body.style.overflow = overflowSemula;
       pemicu?.focus();
     };
   }, [terbuka]);

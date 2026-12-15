@@ -17,6 +17,7 @@ import { pecahanTeks, persenTeks } from './ringkasan';
 import { Confetti } from '../ui/Confetti';
 import { UmpanBalikBenar } from './UmpanBalikBenar';
 import { useAtributOrang } from './sorot';
+import { useKunciGulir } from '../ui/fokus';
 import { Ikon } from '../ui/Ikon';
 import { angka, t } from '../terjemah';
 
@@ -187,6 +188,7 @@ function BarisPenyaring({ label, nilai, aktif, saatKetuk }: { label: string; nil
 }
 
 export function ModalPembulatan({ satuan, saatPilih, saatTutup }: { satuan: bigint; saatPilih: (satuan: bigint) => void; saatTutup: () => void }) {
+  useKunciGulir();
   const kotak = useRef<HTMLDivElement>(null);
   useEffect(() => {
     const pemicu = document.activeElement as HTMLElement | null;

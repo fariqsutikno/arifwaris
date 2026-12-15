@@ -1,5 +1,7 @@
-// Dialog konfirmasi di halaman (tanpa window.confirm). Dua tombol sejajar selebar sama: Batal (fokus awal) dan
-// aksi lanjut. Esc = Batal. Untuk aksi yang sengaja dibuat berat (membuka jawaban di mode Belajar), `tahan`
+// Dialog konfirmasi di halaman (tanpa window.confirm). Aturan baku semua dialog (GAY-052..GAY-062): dua tombol sejajar
+// selebar sama, Batal sekunder (fokus awal, aksi aman) dan aksi lanjut primer, merah bila `bahaya`. Esc = Batal. Gulir
+// latar dikunci dan fokus kembali ke pemicu (ui/fokus.ts). Klik di latar hanya menutup dialog baca-saja; dialog berisian
+// atau pengambil keputusan tidak, supaya ketukan nyasar tak membuang isian. Untuk aksi yang sengaja dibuat berat (membuka jawaban di mode Belajar), `tahan`
 // mengganti tombol lanjut dengan tombol yang harus ditekan-tahan sampai penuh (mouse, sentuh, atau Spasi/Enter).
 
 import { useEffect, useId, useRef, useState, type ReactNode } from 'react';
@@ -20,7 +22,7 @@ interface Props {
   kataKunci?: string;
   /** Tombol lanjut nonaktif selama isian belum lengkap. */
   lanjutNonaktif?: boolean;
-  /** Aksi merusak (hapus): tombol lanjut merah di kanan, Batal berupa tautan di kiri. */
+  /** Aksi merusak (hapus, reset): tombol lanjut merah. */
   bahaya?: boolean;
 }
 
@@ -44,12 +46,10 @@ export function DialogKonfirmasi({ judul, children, labelLanjut, labelBatal = 'B
             <input value={ketikan} onChange={event => setKetikan(event.target.value)} autoComplete="off" spellCheck={false} />
           </label>
         )}
-        <div className={bahaya ? 'aksi-konfirmasi bahaya' : 'aksi-konfirmasi'}>
-          {bahaya
-            ? <button type="button" className="tautan-batal" data-batal onClick={saatBatal}>{labelBatal}</button>
-            : <Tombol data-batal onClick={saatBatal}>{labelBatal}</Tombol>}
+        <div className="aksi-konfirmasi">
+          <Tombol varian="secondary" data-batal onClick={saatBatal}>{labelBatal}</Tombol>
           {tahan ? <TombolTahan label={labelLanjut} saatSelesai={saatLanjut} />
-            : <Tombol varian={bahaya ? 'danger' : 'secondary'} disabled={!cocok || lanjutNonaktif} onClick={saatLanjut}>{labelLanjut}</Tombol>}
+            : <Tombol varian={bahaya ? 'danger' : 'primary'} disabled={!cocok || lanjutNonaktif} onClick={saatLanjut}>{labelLanjut}</Tombol>}
         </div>
       </div>
     </div>,

@@ -3,6 +3,7 @@
 // Bagikan: cetak, atau buka dialog Ekspor yang sudah ada. Escape menutup, kecuali ada modal di atasnya.
 
 import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from 'react';
+import { useKunciGulir } from '../ui/fokus';
 import { Ikon } from '../ui/Ikon';
 import { t } from '../terjemah';
 
@@ -38,6 +39,7 @@ interface Props {
 }
 
 export function PohonLayarPenuh({ pohon, zoomAwal = 1, legenda, sembunyiNominal, saatSembunyi, saatEkspor, saatTutup }: Props) {
+  useKunciGulir();
   const panggung = useRef<HTMLDivElement>(null);
   const isi = useRef<HTMLDivElement>(null);
   const [pos, setPos] = useState<Posisi>({ z: 1, x: 0, y: 0 });
@@ -67,12 +69,11 @@ export function PohonLayarPenuh({ pohon, zoomAwal = 1, legenda, sembunyiNominal,
     // eslint-disable-next-line react-hooks/exhaustive-deps -- hanya saat dibuka
   }, []);
 
-  // Kunci gulir halaman, fokus ke panggung (HSL-086: panah langsung menggeser), kembalikan fokus saat ditutup.
+  // Fokus ke panggung (HSL-086: panah langsung menggeser), kembalikan fokus saat ditutup.
   useEffect(() => {
     const sebelumnya = document.activeElement as HTMLElement | null;
-    document.body.style.overflow = 'hidden';
     panggung.current?.focus();
-    return () => { document.body.style.overflow = ''; sebelumnya?.focus?.(); };
+    return () => { sebelumnya?.focus?.(); };
   }, []);
 
   useEffect(() => {

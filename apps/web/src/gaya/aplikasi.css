@@ -151,7 +151,16 @@ html[data-gerak="kurang"] .confetti{display:none}
 .pesan-halaman .aw-btn{border-radius:var(--radius-pill);box-shadow:none;text-decoration:none}
 
 /* cincin fokus dasar (spesifisitas 0): kelas yang punya aturan sendiri tetap menang, sisanya tak lagi jatuh ke cincin bawaan peramban */
-:where(a,button,summary,select,input,textarea,[tabindex]):focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+:where(a,button,summary,select,input,textarea,[tabindex]:not([tabindex="-1"])):focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+/* tabindex=-1 hanya target fokus terprogram (judul, kartu): tanpa cincin; baris orang yang kurang isi memang perlu ditandai */
+.orang[aria-invalid="true"]:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
 
 /* nonaktif: komponen tombol yang belum punya gaya sendiri ikut idiom .aw-btn:disabled (pudar, tak bisa diklik) */
 :where(.pil-hero,.amin-btn,.tombol-hukum,.aksi-kecil,.tombol-ikon,.aksi-teks):is(:disabled,[aria-disabled=true]){opacity:.45;cursor:not-allowed;box-shadow:none;transform:none}
+
+/* Kaki global: dua tautan hukum; disembunyikan di wizard (bar Kembali/Lanjut memakai dasar layar). */
+.kaki-global{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 20px;padding:8px var(--sisi) 28px;font-size:13px}
+.kaki-global a{padding:10px 0;color:var(--ink-muted);text-decoration:underline;text-underline-offset:3px}
+.kaki-global a:hover{color:var(--ink)}
+body:has(.bar-bawah) .kaki-global{display:none}
+@media (max-width:1099px){.kaki-global{padding-bottom:calc(28px + var(--tinggi-nav-bawah) + env(safe-area-inset-bottom,0px))}}

@@ -162,7 +162,7 @@ export function Belajar() {
         <DialogKonfirmasi
           judul={akanDihapus === 'reset' ? t('belajar.reset_semua_progres_belajar') : akanDihapus === 'semua' ? t('belajar.hapus_semua_riwayat_belajar_2') : t('belajar.hapus_dari_riwayat_belajar')}
           labelLanjut={akanDihapus === 'reset' ? t('belajar.reset_progres') : t('umum.hapus')}
-          {...(akanDihapus === 'reset' ? { kataKunci: KATA_RESET } : {})}
+          {...(akanDihapus === 'reset' ? { kataKunci: KATA_RESET, bahaya: true } : {})}
           saatBatal={() => setAkanDihapus(null)} saatLanjut={jalankanHapus}>
           <p>
             {akanDihapus === 'reset' ? t('belajar.pelajaran_pelajaran_selesai_soal_soal_hitung', { pelajaran: jumlahSelesai, soal: soalSelesai })
