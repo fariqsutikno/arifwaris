@@ -33084,6 +33084,13 @@
    "id": "Contoh dari pelajaran {pelajaran}, bagian “{judul}”.",
    "ar": null,
    "versiTerbit": 873
+  },
+  {
+   "kunci": "hasil.munasakhat.rincian_bagian",
+   "halaman": "hasil",
+   "id": "{saham}/{jamiah} = {lama} dari pembagian sebelumnya + {baru} dari {mayit}",
+   "ar": null,
+   "versiTerbit": 873
   }
  ]
 }

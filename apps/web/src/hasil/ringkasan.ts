@@ -191,10 +191,17 @@ function asalInduk(graf: GrafKeluarga, statusOrang: Record<IdOrang, StatusOrang>
 function ringkasMunasakhat(graf: GrafKeluarga, hasil: HasilMunasakhatOk): RingkasanHasil {
   // Tiap orang dinamai dari mayit tempat ia pertama kali menjadi ahli waris (bukan "kerabat" mayit lain).
   const statusOrang = gabungStatus(hasil.daftarLangkah.map(langkah => langkah.hasil.statusOrang));
+  const gabungAkhir = hasil.jejak.find((langkah): langkah is Extract<LangkahJejak, { jenis: 'MUNASAKHAT' }> =>
+    langkah.jenis === 'MUNASAKHAT' && langkah.mayit === hasil.daftarLangkah.at(-1)!.mayit);
   const penerima = menurutKelompok(Object.entries(hasil.saham).filter(([, saham]) => saham > 0n).map(([id, saham]): Penerima => {
     const kunci = kunciDari(statusOrang[id]);
+    // Orang yang menerima dari dua mayit: tampilkan asal angkanya, mis. "16/72 = 9 + 7" (PRK-012). Hanya merangkai angka engine.
+    const dua = gabungAkhir?.rincian[id];
+    const rincian = dua && dua.sebelum > 0n && dua.dariMayit > 0n
+      ? t('hasil.munasakhat.rincian_bagian', { saham, jamiah: hasil.jamiah, lama: dua.sebelum * gabungAkhir!.wafqMasalah, baru: dua.dariMayit * gabungAkhir!.wafqSaham, mayit: graf.orang[gabungAkhir!.mayit]?.nama || namaOrang(graf, statusOrang, gabungAkhir!.mayit) })
+      : undefined;
     return {
-      id, nama: namaDenganPeranLain(graf, hasil, statusOrang, id), kunci, kelompok: kelompokDari(kunci), saham,
+      id, nama: namaDenganPeranLain(graf, hasil, statusOrang, id), kunci, kelompok: kelompokDari(kunci), saham, ...(rincian && { rincian }),
       nominal: hasil.nominal[id] ?? 0n, keterangan: t('hitung.saham_dari_jamiah_saham_jami_ah', { saham, jamiah: hasil.jamiah }), ashabah: false,
     };
   }));

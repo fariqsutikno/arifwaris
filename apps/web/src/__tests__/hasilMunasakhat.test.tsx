@@ -49,6 +49,8 @@ describe('hasil munasakhat', () => {
     expect(screen.getAllByText(/Jami'ah akhir/).length).toBeGreaterThan(0);
     // PRK-002: istri pewaris juga ibu mayit kedua, dan itu tertulis di daftar.
     expect(screen.getAllByText(/Istri 1 \(juga Ibu dari Budi\)/).length).toBeGreaterThan(0);
+    // PRK-012: asal angka orang yang menerima dari dua mayit tertulis di daftar.
+    expect(screen.getAllByText(/= \d+ dari pembagian sebelumnya \+ \d+ dari Budi/).length).toBeGreaterThan(0);
   });
 
   it('langkah demi langkah: tahap per mayit, menyambung bagian, hasil akhir sampai Selesai', () => {
