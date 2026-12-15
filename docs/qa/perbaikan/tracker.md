@@ -670,8 +670,9 @@ Format baris selesai: `- [x] Txxx ... — commit abc1234 · cek: #/rute langkah 
 - [!] T210a Tautan 'Tandai belum selesai' per pelajaran — BLJ-019
   Keputusan: membatalkan selesai lalu menandai lagi akan mengantre kegiatan 'pelajaran' lagi (tandaiPelajaranSelesai), jadi 10 XP bisa diulang. Setujukah membatalkan hanya mengubah tampilan progres lokal tanpa mengantre kegiatan baru saat ditandai ulang (perlu penanda 'sudah pernah dapat XP' di server), atau tidak ditambah?
 - [ ] T211 🧠 8-1 ke rupiah / Seluruh materi / Blok video (54 blok) / 6-2 aul, kepala berkas — BLJ-026, BLJ-029, BLJ-030, BLJ-031
-- [ ] T212 🧠 Pemeriksa konten pnpm materi:cek / Kuis inline / Tabel pelajaran (3-1, 8-1, 9-1) / Simulasi materi 5.1 — BLJ-032, BLJ-033, BLJ-035, BLJ-037
-- [ ] T213 Pelajaran 2-2 dan kuis K-03 / Pelajaran 15-2 "Anak li'an dan anak zina" — BLJ-043, BLJ-044
+- [x] T212 🧠 Pemeriksa konten pnpm materi:cek / Kuis inline / Tabel pelajaran (3-1, 8-1, 9-1) / Simulasi materi 5.1 — BLJ-032, BLJ-033, BLJ-035, BLJ-037 — commit ac774c75 · cek: #/belajar/5-1-hajb: Simulasi menulis 'Terhalang oleh Ayah' (tanpa 'gugur:'), peraga memakai 'terhalang'
+  Catatan: Diksi diubah teksnya: belajar.gugur ('gugur' → 'terhalang'). BLJ-035 sudah beres (ringkasKolomPerOrang menyembunyikan kolom Per orang bila tiap baris satu orang). BLJ-032 dan BLJ-033 (💡: pemeriksa kunci soal, antrean ulang kuis inline) tidak dikerjakan; BLJ-032 menyentuh scripts/materi-cek.ts dan butuh keputusan pemeriksa mana yang jadi sumber kebenaran
+- [!] T213 Pelajaran 2-2 dan kuis K-03 / Pelajaran 15-2 "Anak li'an dan anak zina" — BLJ-043, BLJ-044
 - [ ] T214 Kuis dan kotak isian / Beranda ubin "Lanjutkan soal" / Soal hitung / Latihan, awal dan dialog "Buka kasus ini?" — LAT-010, LAT-011 ⏸, LAT-012, LAT-014 ⏸
 - [ ] T215 Kuis konsep (mode latihan) / Tabel isian Latihan, kotak angka / Tabel isian H-01, kepala kolom vs sel / Modal simpul di soal Latihan (#/latihan/soal/ — LAT-015, LAT-017, LAT-018, LAT-019
 - [ ] T216 Soal Hitung selesai (H-16, H-05), muat ulang / #/latihan, saat dimuat / Soal #/latihan/soal/H-17 / Predikat kuis dan label hasil — LAT-025, LAT-027 ⏸, LAT-028, LAT-029
