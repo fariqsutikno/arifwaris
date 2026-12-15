@@ -50,3 +50,22 @@ describe('linimasa dzawil arham', () => {
     expect(tahap.langkah.map(langkah => langkah.jenis)).toContain('jembatan');
   });
 });
+
+describe('gabung pasangan dua langkah (HSL-161, KB 14.9)', () => {
+  const teksArham = (id: string) => linimasaDari(id).tahap.find(satu => satu.id === 'dzawilArham')!.langkah.map(langkah => keTeksBiasa(langkah.narasi)).join(' ');
+
+  it('DA-09 istri + anak saudari: fardh penuh dari 4 bagian, lalu sisa 3 untuk dzawil arham; 1 + 3 = 4', () => {
+    const teks = teksArham('DA-09');
+    expect(teks).toContain('mendapat 1/4 penuh dari 4 bagian, tanpa dikurangi.');
+    expect(teks).toContain('3 bagian sisanya untuk dzawil arham; 1 + 3 = 4.');
+  });
+
+  it('DA-08 suami: 1/2 penuh dari 2 bagian', () => {
+    expect(teksArham('DA-08')).toMatch(/mendapat 1\/2 penuh dari 2 bagian/);
+  });
+
+  it('DA-10 empat istri (tashih zaujiyyah): tetap kalimat perbandingan lama, tanpa klaim 1/4 penuh', () => {
+    expect(teksArham('DA-10')).not.toContain('penuh dari');
+    expect(teksArham('DA-10')).toContain('sehingga pembaginya menjadi 16.');
+  });
+});

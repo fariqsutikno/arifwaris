@@ -82,6 +82,27 @@ export function babDzawilArhamSkrip(konteks: Konteks, sebut: SebutArab): Bab {
     daftarBaris.push(dariKalimat('keluarga', lama(konteks, 'dua_jalur', { siapa: sebut([duaJalur.idOrang]), perantara: sebut(duaJalur.perantara) }), duaJalur.refs, [duaJalur.idOrang]));
   }
   const [gabung] = konteks.daftarLangkah('DZAWIL_ARHAM_GABUNG_PASANGAN');
-  if (gabung) daftarBaris.push(dariKalimat('hitung', lama(konteks, 'gabung_pasangan', { saham: gabung.saham, masalah: gabung.masalah, jamiah: gabung.jamiah }), gabung.refs));
+  if (gabung) daftarBaris.push(...barisGabungPasangan(konteks, gabung, sebut));
   return { judul: teksKamus(penyusun, 'narasi.langkah.dzawil_arham.judul'), daftarBaris, kolom: 'bagian' };
+}
+
+/**
+ * [R14-12] KB 14.9 (istri + anak saudari: 4 → 1, 3): pasangan mengambil fardh penuh dari mas'alah zaujiyyah, sisanya jadi mas'alah dzawil arham.
+ * Dua langkah; kalimat "dibandingkan ... pembaginya menjadi" tetap hanya bila jami'ah akhir berbeda dari penyebut fardh pasangan (kelipatan, bukan sama).
+ */
+function barisGabungPasangan(konteks: Konteks, gabung: Langkah<'DZAWIL_ARHAM_GABUNG_PASANGAN'>, sebut: SebutArab): BarisPenjelasan[] {
+  const barisPasangan = konteks.hasil.tabel.baris.find(barisTabel => barisTabel.fardh
+    && barisTabel.anggota.every(id => konteks.sebutan.peranDari(id)?.kunci === 'SUAMI' || konteks.sebutan.peranDari(id)?.kunci === 'ISTRI'));
+  const fardh = barisPasangan?.fardh;
+  if (!barisPasangan || !fardh || fardh.d - fardh.n !== gabung.saham) {
+    return [dariKalimat('hitung', lama(konteks, 'gabung_pasangan', { saham: gabung.saham, masalah: gabung.masalah, jamiah: gabung.jamiah }), gabung.refs)];
+  }
+  const sisipanFardh = { pasangan: sebut(barisPasangan.anggota), fardh, penyebut: fardh.d };
+  const sisipanSisa = { bagian_pasangan: fardh.n, sisa: gabung.saham, penyebut: fardh.d };
+  const dua = [
+    langkah(konteks, 'hitung', 'gabung_pasangan_fardh', sisipanFardh, sisipanFardh, gabung.refs),
+    langkah(konteks, 'hitung', 'gabung_pasangan_sisa', sisipanSisa, sisipanSisa, gabung.refs),
+  ];
+  return gabung.jamiah === fardh.d ? dua
+    : [...dua, dariKalimat('hitung', lama(konteks, 'gabung_pasangan', { saham: gabung.saham, masalah: gabung.masalah, jamiah: gabung.jamiah }), gabung.refs)];
 }

@@ -33175,6 +33175,34 @@
    "id": "Sudah ditalak ba'in, ikatan nikah terputus, jadi tidak mewarisi.",
    "ar": null,
    "versiTerbit": 873
+  },
+  {
+   "kunci": "narasi.langkah.dzawil_arham.gabung_pasangan_fardh.narasi",
+   "halaman": "narasi",
+   "id": "{pasangan} mendapat {fardh} penuh dari {penyebut} bagian, tanpa dikurangi.",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "narasi.langkah.dzawil_arham.gabung_pasangan_fardh.papan",
+   "halaman": "narasi",
+   "id": "{pasangan} {fardh} dari {penyebut} bagian",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "narasi.langkah.dzawil_arham.gabung_pasangan_sisa.narasi",
+   "halaman": "narasi",
+   "id": "{sisa} bagian sisanya untuk dzawil arham; {bagian_pasangan} + {sisa} = {penyebut}.",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "narasi.langkah.dzawil_arham.gabung_pasangan_sisa.papan",
+   "halaman": "narasi",
+   "id": "{bagian_pasangan} + {sisa} = {penyebut}",
+   "ar": null,
+   "versiTerbit": 873
   }
  ]
 }
