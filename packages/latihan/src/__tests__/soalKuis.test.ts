@@ -294,7 +294,8 @@ describe('diksi soal_kuis', () => {
   const direktori = new URL('../bank/kuis/', import.meta.url);
   const sumber = readdirSync(direktori).filter(nama => nama.endsWith('.ts')).map(nama => readFileSync(new URL(nama, direktori), 'utf8')).join('\n');
   const dipakai = new Set([...sumber.matchAll(/'(soal_kuis\.[a-z0-9_.]+)'/g)].map(cocok => cocok[1]!));
-  const diSnapshot = snapshot.diksi.map(butir => butir.kunci).filter(kunci => kunci.startsWith('soal_kuis.'));
+  // soal_kuis.aturan.* dipakai apps/admin (AturanPengecoh.tsx), bukan bank/kuis.
+  const diSnapshot = snapshot.diksi.map(butir => butir.kunci).filter(kunci => kunci.startsWith('soal_kuis.') && !kunci.startsWith('soal_kuis.aturan.'));
 
   test('setiap kunci di kode ada di snapshot dan sebaliknya', () => {
     expect([...dipakai].filter(kunci => !petaDiksi.has(kunci))).toEqual([]);
