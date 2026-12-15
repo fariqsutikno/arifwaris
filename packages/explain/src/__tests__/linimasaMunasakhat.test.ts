@@ -44,7 +44,14 @@ describe('susunLinimasaMunasakhat', () => {
       expect(linimasa.tahap.filter(tahap => tahap.id === 'menyambung').length).toBe(hasil.daftarLangkah.length - 1);
       // Kotak jami'ah: Σ isi = jumlah × potong, dan kotak hasil akhir berpenyebut jami'ah.
       const kotak = linimasa.tahap.flatMap(tahap => tahap.langkah.flatMap(langkah => (langkah.visual?.jenis === 'kotak' && ['menyambung', 'hasilAkhir'].includes(tahap.id) ? [langkah.visual] : [])));
-      for (const satu of kotak) expect(satu.isi.reduce((total, isi) => total + isi.jumlah, 0n)).toBe(satu.jumlah * satu.potong);
+      const terisi = (satu: (typeof kotak)[number]) => satu.isi.reduce((total, isi) => total + isi.jumlah, 0n);
+      // T287: kotak penyambung terisi bertahap (mulai kosong); yang penuh hanya kotak terakhir tiap tahap dan hasil akhir.
+      for (const satu of kotak) expect(terisi(satu)).toBeLessThanOrEqual(satu.jumlah * satu.potong);
+      for (const tahap of linimasa.tahap.filter(satu => satu.id === 'menyambung')) {
+        const visual = tahap.langkah.flatMap(langkah => (langkah.visual?.jenis === 'kotak' ? [langkah.visual] : []));
+        expect(terisi(visual[0]!)).toBe(0n);
+        expect(terisi(visual.at(-1)!)).toBe(visual.at(-1)!.jumlah * visual.at(-1)!.potong);
+      }
       const akhir = linimasa.tahap.at(-1)!.langkah[0]!.visual;
       expect(akhir).toMatchObject({ jenis: 'kotak' });
       if (akhir?.jenis === 'kotak') expect(akhir.jumlah * akhir.potong).toBe(hasil.ikhtishar.jamiah);

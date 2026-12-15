@@ -53,11 +53,19 @@ function tahapDariBab(id: Tahap['id'], bab: Bab): Tahap {
   return { id, judul: bab.judul, langkah: bab.daftarBaris.map(langkahDariBaris) };
 }
 
-/** "Menyambung bagian": kotak jami'ah baru berisi `sesudah` tiap orang (jami'ah sebelumnya × wafq mas'alah + saham mayit × wafq saham). */
+/**
+ * "Menyambung bagian": kotak jami'ah mulai kosong dan terisi satu orang per baris hasil gabungan (T287/HSL-057), isinya `sesudah` tiap orang
+ * (jami'ah sebelumnya × wafq mas'alah + saham mayit × wafq saham). Baris orang = baris tepat sebelum jembatan, sebanyak penerima.
+ */
 function tahapPenyambung(bab: Bab, gabungan: LangkahGabungan): Tahap {
   const langkah = bab.daftarBaris.map(langkahDariBaris);
   const isi = Object.entries(gabungan.rincian).map(([id, rincian]): IsiKotak => ({ kelompok: id, anggota: [id], jumlah: rincian.sesudah }));
-  langkah[0] = { ...langkah[0]!, visual: kotakJamiah(gabungan.jamiah, isi) };
+  const awalOrang = langkah.length - 1 - isi.length;
+  langkah[0] = { ...langkah[0]!, visual: { jenis: 'kotak', ...kotakWakil(gabungan.jamiah), isi: [] } };
+  isi.forEach((_, urut) => {
+    const sampai = isi.slice(0, urut + 1);
+    langkah[awalOrang + urut] = { ...langkah[awalOrang + urut]!, visual: urut === isi.length - 1 ? kotakJamiah(gabungan.jamiah, sampai) : { jenis: 'kotak', ...kotakWakil(gabungan.jamiah), isi: sampai } };
+  });
   return { id: 'menyambung', judul: bab.judul, langkah };
 }
 
