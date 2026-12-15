@@ -8,6 +8,8 @@
 .tombol-lonceng:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
 .tombol-lonceng[aria-expanded=true] svg{animation:goyang .6s}
 .titik-lonceng{position:absolute;top:-4px;inset-inline-end:-4px;min-width:19px;height:19px;padding:0 5px;display:grid;place-items:center;border-radius:var(--radius-pill);background:var(--aksen);color:#fff;font:700 11px/1 var(--font-sans);box-shadow:0 0 0 2px var(--surface-raised);animation:denyut 2.4s ease-out infinite}
+/* [VIS-005] Panel notifikasi terbuka: header (dan tirainya) naik di atas dok bawah dan pelampung supaya ikut digelapkan. */
+.kepala:has(.tirai-lonceng){z-index:60}
 .tirai-lonceng{position:fixed;inset:0;z-index:58;background:rgba(10,35,38,.35);animation:muncul .2s both}
 .panel-lonceng{position:absolute;inset-inline-end:0;top:calc(100% + 12px);z-index:59;width:min(380px,calc(100vw - 24px));max-height:min(520px,72vh);overflow:auto;display:flex;flex-direction:column;border:1px solid rgba(20,40,30,.08);border-radius:24px;background:var(--surface-raised);color:var(--ink);box-shadow:0 22px 50px rgba(20,40,30,.28);transform-origin:top right;animation:menu-buka .25s cubic-bezier(.2,.8,.2,1) both}
 .kepala-panel{position:sticky;top:0;z-index:1;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 18px 12px;background:var(--surface-raised)}

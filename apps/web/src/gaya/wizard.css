@@ -207,3 +207,10 @@ body.layar-hasil .halaman-hasil>.kaki-hasil{padding:14px var(--sisi) 0}
   .hero-wizard .stepper-item+.stepper-item::before{inset-inline-start:-12px;width:8px}
   .hero-wizard .stepper-item b{width:32px;height:32px}
 }
+
+/* [VIS-007] Hasil, "Apa yang dipakai": di HP label ditumpuk di atas nilai, supaya nilai tak jadi menara sempit. */
+@media (max-width:480px){
+  .baris-info{grid-template-columns:1fr}
+  .baris-info .lbl{grid-row:auto}
+  .baris-info small{grid-column:1}
+}

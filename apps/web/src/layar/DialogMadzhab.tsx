@@ -2,7 +2,7 @@
 // Syafi'i = bawaan; tiga lainnya mayoritas sudah primer, sisanya nukilan Lahim/Ithraa; tiap titik menyebut sumbernya di hasil.
 
 import { useId, useState } from 'react';
-import { useKembalikanFokus } from '../ui/fokus';
+import { jebakTab, useKembalikanFokus } from '../ui/fokus';
 import type { Ruleset } from '@waris/engine';
 import { Tombol } from '../ui/komponen';
 import { t } from '../terjemah';
@@ -21,12 +21,12 @@ export function DialogMadzhab({ awal, saatPakai, saatBatal }: Props) {
   const [pilihan, setPilihan] = useState<Ruleset>(awal);
   return (
     <div className="konfirmasi" role="dialog" aria-modal="true" aria-labelledby={`${id}-judul`}
-      onKeyDown={event => { if (event.key === 'Escape') saatBatal(); }}>
+      onKeyDown={event => { if (event.key === 'Escape') saatBatal(); jebakTab(event); }}>
       <form className="konfirmasi-isi" onSubmit={event => { event.preventDefault(); saatPakai(pilihan); }}>
         <h2 id={`${id}-judul`}>{t('hitung.pilih_madzhab')}</h2>
         {DAFTAR_MADZHAB.map(ruleset => (
           <label key={ruleset} className="pilihan-madzhab">
-            <input type="radio" aria-label={namaMadzhab(ruleset)} name={`${id}-madzhab`} checked={pilihan === ruleset} onChange={() => setPilihan(ruleset)} />
+            <input type="radio" autoFocus={ruleset === awal} aria-label={namaMadzhab(ruleset)} name={`${id}-madzhab`} checked={pilihan === ruleset} onChange={() => setPilihan(ruleset)} />
             <span><b>{namaMadzhab(ruleset)}</b>
               <small>{ruleset === 'syafii' ? t('hitung.madzhab_bawaan') : t('hitung.madzhab_sumber_per_titik')}</small></span>
           </label>
