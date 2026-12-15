@@ -42,6 +42,9 @@ export function langkahPeta(konteks: Konteks): BarisPenjelasan {
 
 // ─── Harta ────────────────────────────────────────────────────────────────────
 
+/** HSL-185: satu rujukan per klaim: urutan (R01-1), utang sebelum wasiat (R01-6), batas 1/3 (R01-4). Butir hak pada barang (K01-2) tidak dimodelkan engine. */
+const URUTAN_HAK_TIRKAH = ['R01-1', 'R01-6', 'R01-4'];
+
 export function babHartaSkrip(konteks: Konteks): HasilSkrip {
   const [tirkah] = konteks.daftarLangkah('TIRKAH');
   if (!tirkah || tirkah.kotor === 0n) return undefined;
@@ -53,7 +56,7 @@ export function babHartaSkrip(konteks: Konteks): HasilSkrip {
     const hitungHarta = denganHitungan(langkah(konteks, 'hitung', 'harta.tanpa_potongan', { pewaris, kotor }, { kotor }, ['R11-1']), labelHitung(konteks, 'harta'), kotor);
     return { judul, kolom: 'nominal', daftarBaris: [
       langkah(konteks, 'tanya', 'harta.tanya', { pewaris }, {}),
-      langkah(konteks, 'dasar', 'harta.dasar', { tirkah: istilahUmum(konteks, 'tirkah') }, {}, ['R01-4']),
+      langkah(konteks, 'dasar', 'harta.dasar', {}, {}, URUTAN_HAK_TIRKAH),
       langkah(konteks, 'keluarga', 'harta.tidak_ada_potongan', {}, {}, ['R01-4']),
       hitungHarta,
       denganHitungan(langkah(konteks, 'hitung', 'harta.tanpa_potongan_dikurangi', {}, {}, ['R01-4']), labelHitung(konteks, 'dikurangi'), `${nolRupiah} + ${nolRupiah} + ${nolRupiah}`),
@@ -63,7 +66,7 @@ export function babHartaSkrip(konteks: Konteks): HasilSkrip {
   }
   const daftarBaris = [
     langkah(konteks, 'tanya', 'harta.tanya', { pewaris }, {}),
-    langkah(konteks, 'dasar', 'harta.dasar', { tirkah: istilahUmum(konteks, 'tirkah') }, {}, ['R01-4']),
+    langkah(konteks, 'dasar', 'harta.dasar', {}, {}, URUTAN_HAK_TIRKAH),
   ];
   let sisa = tirkah.kotor;
   const kurangi = (apa: 'tajhiz' | 'hutang' | 'wasiat', nilai: bigint, refs: string[]) => {

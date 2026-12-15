@@ -279,3 +279,11 @@ describe('skrip belajar kasus biasa', () => {
     }
   });
 });
+
+describe('bab harta: urutan hak atas tirkah (HSL-184, HSL-185)', () => {
+  it('dasar menyebut urutan jenazah, utang, wasiat dari sisa; rujukan R01-1, R01-6, R01-4', () => {
+    const dasar = langkahDari(caseNominal, 'harta').find(satu => satu.jenis === 'dasar')!;
+    expect(teksNarasi(dasar)).toContain('Urutannya: biaya pengurusan jenazah, utang, lalu wasiat paling banyak 1/3 dari sisa.');
+    expect(dasar.refs).toEqual(['R01-1', 'R01-6', 'R01-4']);
+  });
+});
