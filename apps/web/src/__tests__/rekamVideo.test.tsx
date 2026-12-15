@@ -4,6 +4,7 @@ import { describe, expect, it, vi } from 'vitest';
 import { tambahAhliWaris } from '../checklist';
 import { kasusBaru } from '../kasus';
 import { Hasil } from '../layar/Hasil';
+import { mulaiRekam } from '../hasil/rekamVideo';
 
 const berhenti = vi.fn(async () => new Blob(['x'], { type: 'video/webm' }));
 const unduh = vi.fn();
@@ -53,6 +54,20 @@ describe('rekam video', () => {
     expect(within(mode()).getByRole('alert').textContent).toContain('Rekaman dihentikan');
     expect(berhenti).toHaveBeenCalled();
     expect(mode().classList.contains('merekam')).toBe(false);
+  });
+
+  // HSL-171: izin ditolak/dibatalkan punya pesan sendiri, bukan saran "pilih tab ini" saja.
+  it('izin tangkap layar ditolak: pesan menyebut izin situs', async () => {
+    vi.mocked(mulaiRekam).mockRejectedValueOnce(new DOMException('ditolak', 'NotAllowedError'));
+    let kasus = kasusBaru('L');
+    kasus = { ...kasus, tirkah: { kotor: 24_000_000n, tajhiz: 0n, hutang: 0n, wasiat: 0n } };
+    for (const kunci of ['ISTRI', 'ANAK_LK'] as const) kasus = { ...kasus, graf: tambahAhliWaris(kasus.graf, 'PEWARIS', kunci) };
+    render(<Hasil kasus={kasus} idSesi="uji-rekam-tolak" tujuan="hitung" kirim={() => {}} />);
+    fireEvent.click(screen.getByRole('button', { name: /Dari 1 sampai selesai/ }));
+    const mode = () => screen.getByRole('dialog', { name: 'Langkah demi langkah' });
+    fireEvent.click(within(mode()).getByRole('button', { name: 'Lainnya' }));
+    await act(async () => { fireEvent.click(within(mode()).getByRole('button', { name: /Rekam video/ })); await new Promise(selesai => setTimeout(selesai, 50)); });
+    expect(within(mode()).getByRole('alert').textContent).toContain('izin');
   });
 
   // HSL-106, HSL-107: Putar berlabel kata dan ada petunjuk; kontrol utama mendahului ruas tahap di urutan Tab.

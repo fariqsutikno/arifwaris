@@ -17072,7 +17072,7 @@
   {
    "kunci": "narasi.taqdir.pembukaan.belum_pasti",
    "halaman": "narasi",
-   "id": "Keadaan {siapa} belum pasti. Karena itu dibuat satu mas'alah untuk setiap kemungkinan ({jumlah} kemungkinan), lalu semuanya disamakan dalam satu {jamiah}.",
+   "id": "Keadaan {siapa} belum pasti. Karena itu dibuat satu perhitungan untuk setiap kemungkinan ({jumlah} kemungkinan), lalu semuanya disamakan dalam satu {jamiah}.",
    "ar": null,
    "versiTerbit": 873
   },
@@ -25423,14 +25423,14 @@
   {
    "kunci": "narasi.langkah.tashih.potong.narasi",
    "halaman": "narasi",
-   "id": "Jalan keluarnya: setiap kotak dipotong {pengali}. Semua kotak ikut dipotong, bukan hanya kotak yang tidak habis dibagi. Kalau hanya satu kotak dipotong, ukuran potongnya tidak sama dengan kotak lain. Sekarang ada {dasar} × {pengali} = {hasil} potong.",
+   "id": "Jalan keluarnya: setiap kotak dipotong menjadi {pengali} potong kecil. Semua kotak ikut dipotong, bukan hanya kotak yang tidak habis dibagi. Kalau hanya satu kotak dipotong, ukuran potongnya tidak sama dengan kotak lain. Sekarang ada {dasar} × {pengali} = {hasil} potong.",
    "ar": null,
    "versiTerbit": 873
   },
   {
    "kunci": "narasi.langkah.tashih.potong.papan",
    "halaman": "narasi",
-   "id": "Tiap kotak dipotong {pengali} · {dasar} × {pengali} = {hasil} potong · {tashih}",
+   "id": "Tiap kotak dipotong menjadi {pengali} · {dasar} × {pengali} = {hasil} potong · {tashih}",
    "ar": null,
    "versiTerbit": 873
   },
@@ -25724,7 +25724,7 @@
   {
    "kunci": "narasi.langkah.aul.contoh.narasi",
    "halaman": "narasi",
-   "id": "Lihat {siapa}: tetap {kotak} kotak, tetapi sekarang {kotak} dari {jumlah}, bukan {kotak} dari {ashl}. Bagiannya mengecil sedikit, sama seperti semua orang lainnya.",
+   "id": "Lihat {siapa}: tetap {kotak} kotak, tetapi sekarang {kotak} dari {jumlah}, bukan {kotak} dari {ashl}. Bagiannya mengecil, sebanding dengan semua orang lainnya.",
    "ar": null,
    "versiTerbit": 873
   },
@@ -26935,7 +26935,7 @@
   {
    "kunci": "narasi.langkah.taqdir.kemungkinan.dasar.narasi",
    "halaman": "narasi",
-   "id": "Tiap keadaan yang mungkin dihitung sebagai satu masalah tersendiri, seolah-olah sudah pasti. Ini disebut taqdir.",
+   "id": "Tiap keadaan yang mungkin dihitung sebagai satu perhitungan tersendiri, seolah-olah sudah pasti. Ini disebut taqdir.",
    "ar": null,
    "versiTerbit": 873
   },
@@ -26949,7 +26949,7 @@
   {
    "kunci": "narasi.langkah.taqdir.kemungkinan.banyak.narasi",
    "halaman": "narasi",
-   "id": "Ada {jumlah} kemungkinan, jadi ada {jumlah} masalah yang dihitung sendiri-sendiri, dengan asal masalah {daftar}. Semuanya disamakan memakai kelipatan persekutuan terkecilnya, {angka}, yang disebut {jamiah}.",
+   "id": "Ada {jumlah} kemungkinan, jadi ada {jumlah} perhitungan yang berjalan sendiri-sendiri, dengan asal masalah {daftar}. Semuanya disamakan memakai kelipatan persekutuan terkecilnya, {angka}, yang disebut {jamiah}.",
    "ar": null,
    "versiTerbit": 873
   },
@@ -33341,6 +33341,20 @@
    "kunci": "narasi.umum.selisih_pembulatan_rupiah",
    "halaman": "narasi",
    "id": "Selisih pembulatan {selisih}, belum dibagikan.",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "langkah.rekam_ditolak",
+   "halaman": "langkah",
+   "id": "Rekaman dibatalkan atau izin menangkap layar ditolak. Coba lagi, pilih tab ini saat ditanya, dan periksa izin situs ini di pengaturan peramban.",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "langkah.rekam_tak_tersedia",
+   "halaman": "langkah",
+   "id": "Peramban ini belum bisa merekam video dari sini. Pakai perekam layar bawaan perangkat, lalu putar Sinema dari awal dengan Putar otomatis.",
    "ar": null,
    "versiTerbit": 873
   }

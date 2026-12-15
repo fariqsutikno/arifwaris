@@ -39,6 +39,7 @@ const KECEPATAN = [1, 1.25, 1.5, 0.75, 0.5] as const; // HSL-120: 0,5x untuk lan
 /** Setelah satu langkah selesai dibacakan, jeda sebentar sebelum langkah berikutnya. */
 const JEDA_ANTAR_LANGKAH_MS = 700;
 const DIAM_SEBELUM_MEMUDAR_MS = 3000;
+const PESAN_REKAM = { gagal: 'langkah.rekam_gagal', ditolak: 'langkah.rekam_ditolak', dihentikan: 'langkah.rekam_dihentikan' } as const;
 
 export function LangkahDemiLangkah({ linimasa: linimasaAsli, babak, ringkasanAkhir, dataPeran, sembunyiNominal, pohon, saatTutup }: Props) {
   useKembalikanFokus(saatTutup);
@@ -59,7 +60,7 @@ export function LangkahDemiLangkah({ linimasa: linimasaAsli, babak, ringkasanAkh
   const [merekam, setMerekam] = useState(false);
   const [menungguRekam, setMenungguRekam] = useState(false);
   // HSL-109, HSL-111: pesan rekam tampil di badan dialog (panel Lainnya sudah tertutup saat rekam dimulai).
-  const [pesanRekam, setPesanRekam] = useState<'gagal' | 'dihentikan' | null>(null);
+  const [pesanRekam, setPesanRekam] = useState<'gagal' | 'ditolak' | 'dihentikan' | null>(null);
   const [sudahDiputar, setSudahDiputar] = useState(false);
   const terpasang = useRef(true);
   const rekaman = useRef<Rekaman | null>(null);
@@ -145,7 +146,7 @@ export function LangkahDemiLangkah({ linimasa: linimasaAsli, babak, ringkasanAkh
       // HSL-110: dialog sudah ditutup selagi menunggu izin; tangkapan yang baru jadi harus langsung dilepas.
       if (!terpasang.current) { void berjalan.berhenti(); return; }
       rekaman.current = berjalan; setMerekam(true); setBermain(true);
-    }, () => { if (terpasang.current) setPesanRekam('gagal'); });
+    }, galat => { if (terpasang.current) setPesanRekam(galat instanceof DOMException && galat.name === 'NotAllowedError' ? 'ditolak' : 'gagal'); }); // HSL-171
   }, [menungguRekam, sinema]);
   const akhiriRekaman = async () => {
     const berjalan = rekaman.current;
@@ -222,7 +223,7 @@ export function LangkahDemiLangkah({ linimasa: linimasaAsli, babak, ringkasanAkh
         <button type="button" className="tombol-lainnya" aria-label={t('langkah.lainnya')} title={t('langkah.lainnya')} onClick={() => setLainnyaTerbuka(true)} aria-haspopup="dialog"><Ikon nama="lainnya" /><span>{t('langkah.lainnya')}</span></button>
         <button type="button" className="tutup-ldl" data-tutup onClick={saatTutup} aria-label={t('umum.tutup')} title={t('umum.tutup')}><Ikon nama="salah" ukuran={22} /></button>
       </header>
-      {pesanRekam && <p className="catatan-rekam" role="alert">{pesanRekam === 'gagal' ? t('langkah.rekam_gagal') : t('langkah.rekam_dihentikan')}</p>}
+      {pesanRekam && <p className="catatan-rekam" role="alert">{t(PESAN_REKAM[pesanRekam])}</p>}
       <div className="badan-ldl">
         {sinema
           ? <TampilanSinema linimasa={linimasa} urutan={urutan} indeks={indeks} babak={babak} ringkasanAkhir={ringkasanAkhir} sembunyiNominal={sembunyiNominal} pohon={pohon} />
@@ -273,6 +274,7 @@ export function LangkahDemiLangkah({ linimasa: linimasaAsli, babak, ringkasanAkh
               <button key={nomor} type="button" aria-current={!semua && nomor === posisi.tahap} onClick={() => keTahap(nomor)}>{angka(String(nomor + 1))}. {satu.judul}</button>
             ))}
           </div>
+          {!bisaMerekam() && <p className="catatan-lainnya">{t('langkah.rekam_tak_tersedia')}</p>} {/* HSL-173 */}
           {bisaMerekam() && <button type="button" className="baris-lainnya" onClick={mulaiMerekam}>{t('langkah.rekam')}<small>{t('langkah.rekam_taksiran', { menit: angka(String(Math.max(1, Math.round(lamaRekamMs / 60_000)))), mb: angka(String(taksiranMb(lamaRekamMs))) })}</small></button>}
           {!sinema && <button type="button" className="baris-lainnya" onClick={() => { setSemua(true); setLainnyaTerbuka(false); }}>{t('langkah.tampilkan_semua')}</button>}
           {sinema && <>
