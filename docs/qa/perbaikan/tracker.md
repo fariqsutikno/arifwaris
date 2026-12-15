@@ -431,22 +431,31 @@ Format baris selesai: `- [x] Txxx ... — commit abc1234 · cek: #/rute langkah 
   Selesai: 6976764e · cek: kasus anak mafqud + anak hidup + saudari seibu → Hasil: alasan terhalang hanya menyebut penghalang yang tetap di semua kemungkinan (anak mafqud tidak disebut). Tanpa kunci diksi baru. Catatan: legenda/pohon mafqud 'ditahan' sudah di branch jurnal (HSL-141).
 - [x] T284 Uji `dariBerkas` (T089): berkas impor tanpa `kelompokDijawab` kini dianggap semua kelompok dijawab. Tambah tes bahwa orang berstatus belum pasti (hidup/wafat "belum tahu", agama kosong) tetap menghasilkan PERLU_INPUT di Hasil, sehingga jalan pintas ini tidak menelan pertanyaan wajib (CLAUDE.md prinsip 5).
   Selesai: bbc16aff · tes di apps/web/src/__tests__/kasus.test.ts: berkas impor tanpa kelompokDijawab dengan orang 'belum tahu hidup/wafat' atau 'hidup tanpa agama' tetap PERLU_INPUT. Tanpa perubahan kode.
-- [ ] T285 Tombol "Ubah data" di kartu PERLU_INPUT/TIDAK_DIDUKUNG lompat ke bagian orang yang ditanya, bukan langkah 1 (sisa T034).
-- [ ] T286 Pohon q-hajb di Langkah demi langkah menarik panah hajb bertahap (H2-008, sisa HSL-053).
-- [ ] T287 Sinema munasakhat: tabel jami'ah muncul bertahap per langkah (sisa T050b/HSL-057).
-- [ ] T288 Tabel materi diberi `<caption>` (judul per tabel di data materi; sisa T051/HSL-081).
+- [x] T285 Tombol "Ubah data" di kartu PERLU_INPUT/TIDAK_DIDUKUNG lompat ke bagian orang yang ditanya, bukan langkah 1 (sisa T034).
+  Selesai: 3f24a7be · cek: kasus ayah/ibu 'belum tahu' hidup/wafat → PERLU_INPUT → Ubah data → langkah Keluarga, fokus ke orang yang ditanya (bukan langkah 1); soal harta/pembulatan → langkah Harta; tanpa orang spesifik tetap langkah 1. Tautan 'Pastikan' di kartu terlalu banyak kemungkinan ikut fokus per orang. Tanpa kunci diksi.
+- [x] T286 Pohon q-hajb di Langkah demi langkah menarik panah hajb bertahap (H2-008, sisa HSL-053).
+  Sudah beres sebelumnya: sorot bertahap 15795cad (T048) + panah 'menghalangi' 1b367e2c (HSL-174, tes panahHajbLangkah lulus). Tidak ada perubahan baru.
+- [x] T287 Sinema munasakhat: tabel jami'ah muncul bertahap per langkah (sisa T050b/HSL-057).
+  Selesai: 17e7942b · cek: Sinema kasus munasakhat M2, tahap 'Menyambung bagian': kotak jami'ah kosong di langkah 1 dan terisi satu orang per baris hingga penuh di baris orang terakhir. Tes linimasaMunasakhat disesuaikan. Tanpa kunci diksi.
+- [x] T288 Tabel materi diberi `<caption>` (judul per tabel di data materi; sisa T051/HSL-081).
+  Selesai: e16e5e05 · cek: #/belajar/<pelajaran dengan tabel> → pembaca layar membaca tabel bernama judul bagian di atasnya (caption tersembunyi, tampilan tak berubah). Judul diambil dari heading terdekat, data materi tak diubah. Tanpa kunci diksi.
 - [ ] T289 Pohon layar penuh: ringkas alasan terhalang dan lipat cabang per istri/anak (sisa T052/HSL-089; Pohon.tsx juga diubah branch jurnal, kerjakan sesudah merge).
 - [ ] T290 Sinema: silang-pudar teks papan lama-baru dan gulir otomatis pohon ke orang yang dibahas (sisa T055/HSL-100).
 - [!] T291 🧠 Satuan awam "kotak / potong / bagian" di Sinema (sisa T056/HSL-102). Pertanyaan pemilik: pakai usul "kotak" sampai tashih, "potong" sesudah tashih/'aul, dijelaskan sekali di tahap penyebut?
 - [ ] T292 Sinema tahap tashih: istilah baru dipecah satu per langkah (sisa T057/HSL-105).
 - [ ] T293 Sinema radd: sisa kotak mengalir ke penerima radd (sisa T059/HSL-109).
-- [ ] T294 Legenda pohon: keadaan cerai/iddah dan mahjub (sisa T063/HSL-140; kalimat cerai ikut Keputusan T066b).
+- [x] T294 Legenda pohon: keadaan cerai/iddah dan mahjub (sisa T063/HSL-140; kalimat cerai ikut Keputusan T066b).
+  Sudah beres lewat T063 + T066b: legenda 5 entri sudah memuat Terhalang (mahjub) dan Tidak mewarisi; mantan istri talak ba'in = Tidak mewarisi dengan alasan (850db125); raj'i dalam iddah tetap ahli waris (Menerima). Tak ada entri baru yang perlu.
 - [ ] T295 Lab: ketuk simpul pohon langsung menandai "wafat sebelum harta dibagi" (sisa T091a/LAB-109).
-- [ ] T296 Label "belum jelas kelaminnya" untuk khuntsa/mafqud/janin di daftar penerima munasakhat (sisa T092a/PRK-002).
+- [x] T296 Label "belum jelas kelaminnya" untuk khuntsa/mafqud/janin di daftar penerima munasakhat (sisa T092a/PRK-002).
+  Selesai: aa11628f · cek: penerima munasakhat berstatus khuntsa/janin/mafqud tampil 'Anak (belum jelas kelaminnya)' / '(masih dalam kandungan)' / '(hilang, belum diketahui kabarnya)'. Hanya tampil bila engine mengizinkan kombinasinya. Kunci diksi baru: hasil.munasakhat.status_khuntsa, status_janin, status_mafqud.
 - [!] T297 Penandaan selesai pelajaran lewat kuis lulus, "dibaca" vs "dikuasai", XP setengah (sisa T098a/BLJ-010). Pertanyaan pemilik: dipakai atau tidak?
-- [ ] T298 Laci "Daftar materi": Back peramban menutup laci (entri riwayat) dan jebakan Tab (sisa T103a/BLJ-038; ikut komponen Dialog GAY-052..060).
-- [ ] T299 🧠 Arti awam "jam' min al-ikhwah" di papan Sinema (sisa T046/HSL-047): ambil dari Makna glosarium KB 15 yang sudah ada, tanpa kalimat baru.
-- [ ] T300 Hasil: latar dialog `inert` / jebakan fokus penuh (sisa T040, HSL-042) — tutup bila HSL-042 sudah punya ID sendiri.
+- [x] T298 Laci "Daftar materi": Back peramban menutup laci (entri riwayat) dan jebakan Tab (sisa T103a/BLJ-038; ikut komponen Dialog GAY-052..060).
+  Selesai: 811781ae · cek: 390 px #/belajar/<pelajaran> → Daftar materi → tombol Kembali peramban: laci tertutup, halaman tetap, fokus kembali ke tombol; Tab berputar di dalam laci. Tanpa kunci diksi.
+- [x] T299 🧠 Arti awam "jam' min al-ikhwah" di papan Sinema (sisa T046/HSL-047): ambil dari Makna glosarium KB 15 yang sudah ada, tanpa kalimat baru.
+  Selesai: 11e11542 · cek: Sinema/Teks kasus ibu + 2 saudara, papan 'jam' min al-ikhwah' kemunculan pertama memuat '(artinya dua saudara atau lebih, laki-laki atau perempuan, termasuk yang terhalang)' dari Makna glosarium KB 15. Kunci diksi baru: narasi.umum.istilah_arti.jam_min_al_ikhwah.
+- [x] T300 Hasil: latar dialog `inert` / jebakan fokus penuh (sisa T040, HSL-042) — tutup bila HSL-042 sudah punya ID sendiri.
+  Sudah beres lewat T043 (HSL-042 punya ID sendiri): jebakan Tab + Esc/panah di document sudah ada (226bb6a3). Latar belum diberi inert (portal dialog), jebakan fokus cukup; tak ada perubahan baru.
 
 ## Gelombang 3: Visual dan gaya Logivo
 
