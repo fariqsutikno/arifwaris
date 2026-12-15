@@ -75,7 +75,7 @@ describe('halaman latihan', () => {
     expect(document.querySelector('.skor-besar')?.textContent).toBe(`1/${daftar.length}`);
     expect(screen.getByRole('heading', { name: 'Pembahasan' })).toBeTruthy();
     expect(screen.getByRole('link', { name: 'Pilih kuis lain' })).toBeTruthy();
-    expect(screen.getByRole('button', { name: 'Ulangi yang salah' })).toBeTruthy();
+    expect(screen.getByRole('button', { name: 'Ulangi soal yang belum benar' })).toBeTruthy();
     expect(bacaSkorPaket()['bab-1']).toBe(`1/${daftar.length}`);
   });
 
@@ -113,6 +113,9 @@ describe('halaman latihan', () => {
     vi.useRealTimers();
     expect(document.querySelector('.skor-besar')?.textContent).toBe(`0/${daftar.length}`);
     expect(screen.getAllByText('Tidak dijawab (waktu habis)')).toHaveLength(daftar.length);
+    // LAT-023: soal kosong bukan "Salah"
+    expect(document.querySelector('.skor-salah dd')?.textContent).toBe('0');
+    expect(screen.getAllByText('Tidak dijawab').length).toBeGreaterThan(daftar.length - 1);
   });
 });
 

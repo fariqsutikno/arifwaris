@@ -33098,6 +33098,20 @@
    "id": "Sisa waktu kurang dari {durasi}",
    "ar": null,
    "versiTerbit": 873
+  },
+  {
+   "kunci": "latihan.tidak_dijawab",
+   "halaman": "latihan",
+   "id": "Tidak dijawab",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "latihan.ulangi_soal_belum_benar",
+   "halaman": "latihan",
+   "id": "Ulangi soal yang belum benar",
+   "ar": null,
+   "versiTerbit": 873
   }
  ]
 }

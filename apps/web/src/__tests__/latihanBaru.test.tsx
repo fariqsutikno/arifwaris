@@ -73,7 +73,7 @@ describe('ulangi yang salah', () => {
       fireEvent.click(screen.getByRole('button', { name: /Soal berikutnya|Lihat hasil/ }));
     });
     const rekorSebelum = localStorage.getItem('arif-waris:rekor-paket');
-    fireEvent.click(screen.getByRole('button', { name: 'Ulangi yang salah' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Ulangi soal yang belum benar' }));
     expect(screen.getByText(`Soal 1 dari ${daftar.length}`)).toBeTruthy();
     daftar.forEach(soal => {
       fireEvent.click(screen.getByRole('button', { name: new RegExp(`^${'ABCD'[soal.indeksBenar]}\\. `) }));
@@ -81,6 +81,6 @@ describe('ulangi yang salah', () => {
     });
     expect(screen.getByText(/Nilai terbaik paket tidak berubah/)).toBeTruthy();
     expect(localStorage.getItem('arif-waris:rekor-paket')).toBe(rekorSebelum);
-    expect(screen.queryByRole('button', { name: 'Ulangi yang salah' })).toBeNull();
+    expect(screen.queryByRole('button', { name: 'Ulangi soal yang belum benar' })).toBeNull();
   });
 });

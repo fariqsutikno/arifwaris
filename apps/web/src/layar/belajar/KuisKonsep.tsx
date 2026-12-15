@@ -207,8 +207,8 @@ export function SesiKuis({ paket }: { paket: string }) {
   saatWaktuHabis.current = selesaikan;
   const terakhir = posisi + 1 === daftarSoal.length;
 
-  // Mode latihan maju satu arah (jawaban langsung dibuka), jadi kotak nomor hanya bisa dipakai loncat di mode ujian.
-  const bolehLoncat = (urutan: number) => mode === 'akhir' && (urutan <= posisi || pilihan[urutan - 1] !== undefined);
+  // Soal yang sudah dijawab boleh dibuka lagi di kedua mode (mode latihan menampilkan pembahasannya lagi); soal berikutnya baru terbuka setelah soal sebelumnya dijawab.
+  const bolehLoncat = (urutan: number) => urutan <= posisi || pilihan[urutan - 1] !== undefined;
   const jenisNomor = (urutan: number) => {
     const dipilih = pilihan[urutan];
     if (dipilih === undefined) return undefined;
@@ -241,7 +241,7 @@ export function SesiKuis({ paket }: { paket: string }) {
     </>}>
       <KartuSoalKuis key={`${soal.kode}-${posisi}`} soal={soal} label={t('latihan.soal_nomor', { nomor: posisi + 1 })} sembunyikanLabel mode={mode} saatDijawab={jawab} dipilihAwal={pilihan[posisi]} />
       <div className="nav-langkah">
-        {mode === 'akhir' && posisi > 0
+        {posisi > 0
           ? <button type="button" className="aw-btn aw-btn-secondary" onClick={() => setPosisi(posisi - 1)}>{t('latihan.soal_sebelumnya')}</button>
           : <span />}
         <button type="button" className="aw-btn aw-btn-primary" disabled={!sudahDijawab} onClick={() => (terakhir ? selesaikan() : setPosisi(posisi + 1))}>
@@ -258,6 +258,7 @@ function HasilKuis({ kepala, daftarSoal, pilihan, capaian, ulangiSalah, saatUlan
 }) {
   const benar = daftarSoal.filter((soal, urutan) => pilihan[urutan] === soal.indeksBenar).length;
   const persen = persenBulat({ benar, total: daftarSoal.length });
+  const tidakDijawab = daftarSoal.filter((_, urutan) => pilihan[urutan] === undefined).length;
   // Fokus ke judul skor supaya pembaca layar langsung membaca hasil (LAT-003).
   const judulSkor = useRef<HTMLHeadingElement>(null);
   useEffect(() => { judulSkor.current?.focus(); }, []);
@@ -270,14 +271,15 @@ function HasilKuis({ kepala, daftarSoal, pilihan, capaian, ulangiSalah, saatUlan
         </div>
         <dl className="rincian-skor">
           <div className="skor-benar"><dt>{t('latihan.benar')}</dt><dd>{angka(String(benar))}</dd></div>
-          <div className="skor-salah"><dt>{t('latihan.salah')}</dt><dd>{angka(String(daftarSoal.length - benar))}</dd></div>
+          <div className="skor-salah"><dt>{t('latihan.salah')}</dt><dd>{angka(String(daftarSoal.length - benar - tidakDijawab))}</dd></div>
+          {tidakDijawab > 0 && <div><dt>{t('latihan.tidak_dijawab')}</dt><dd>{angka(String(tidakDijawab))}</dd></div>}
           <div><dt>{t('latihan.nilai')}</dt><dd>{angka(String(persen))}%</dd></div>
         </dl>
         {capaian && <CapaianKuis capaian={capaian} />}
         {ulangiSalah && <p className="capaian-kuis keterangan">{t('latihan.nilai_terbaik_paket_tidak_berubah')}</p>}
         <div className="aksi-hasil">
           {benar < daftarSoal.length
-            ? <button type="button" className="aw-btn aw-btn-primary" onClick={saatUlangiSalah}>{t('latihan.ulangi_yang_salah')}</button>
+            ? <button type="button" className="aw-btn aw-btn-primary" onClick={saatUlangiSalah}>{t('latihan.ulangi_soal_belum_benar')}</button>
             : <button type="button" className="aw-btn aw-btn-primary" onClick={saatUlang}>{t('latihan.kerjakan_lagi')}</button>}
           <a className="tautan-aksi" href={tautanLatihan('kuis')}>{t('latihan.pilih_kuis_lain')}</a>
         </div>
@@ -293,7 +295,7 @@ function HasilKuis({ kepala, daftarSoal, pilihan, capaian, ulangiSalah, saatUlan
               <li key={soal.kode}>
                 <details className={tepat ? 'butir-pembahasan benar' : 'butir-pembahasan salah'} open={!tepat}>
                   <summary>
-                    <span className="status-butir"><Ikon nama={tepat ? 'benar' : 'salah'} ukuran={16} />{tepat ? t('latihan.benar') : t('latihan.salah')}</span>
+                    <span className="status-butir"><Ikon nama={tepat ? 'benar' : 'salah'} ukuran={16} />{tepat ? t('latihan.benar') : dipilih === undefined ? t('latihan.tidak_dijawab') : t('latihan.salah')}</span>
                     <span className="soal-butir"><b>{t('latihan.soal_nomor_2', { nomor: urutan + 1 })}</b> <Sebaris isi={soal.pertanyaan} /></span>
                     <Ikon nama="kembali" ukuran={18} />
                   </summary>
