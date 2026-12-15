@@ -15,6 +15,7 @@ import { capaianKuis, persenBulat, predikatDari, type Capaian } from '../../skor
 import { teksPredikat, teksTarget } from './teksSkor';
 import { Ikon } from '../../ui/Ikon';
 import { usePenjaga } from '../../ui/Penjaga';
+import { bacaDraf, hapusDraf, simpanDraf } from './drafSesiKuis';
 import { hurufPilihan, KartuSoalKuis, PembahasanTambahan, type ModePembahasan } from './KartuSoalKuis';
 import { Sebaris } from './Sebaris';
 import { angka, t } from '../../terjemah';
@@ -73,18 +74,28 @@ export const judulTopik = (bab: number) => (JUDUL_BAB[bab] ?? '').replace(/\s*\(
 
 type Tahap = 'awal' | 'mengerjakan' | 'hasil';
 
+/** Draf tersimpan dipulihkan hanya bila semua soalnya masih ada di bank (soal bisa direvisi/dihapus antar versi). */
+function pulihDraf(paket: string) {
+  const draf = bacaDraf(paket);
+  const semua = daftarSoalKuis();
+  const soal = draf?.kodeSoal.map(kode => semua.find(isi => isi.kode === kode));
+  if (!draf || !soal || soal.some(isi => !isi)) return null;
+  return { draf, soal: soal as SoalKuis[] };
+}
+
 export function SesiKuis({ paket }: { paket: string }) {
-  const [daftarSoal, setDaftarSoal] = useState(() => soalPaket(paket));
-  const [tahap, setTahap] = useState<Tahap>('awal');
-  const [mode, setMode] = useState<ModePembahasan>(() => (bacaPilihan(KUNCI_MODE) === 'akhir' ? 'akhir' : 'langsung'));
-  const [posisi, setPosisi] = useState(0);
-  const [capaian, setCapaian] = useState<Capaian | null>(null);
+  const [pulih] = useState(() => pulihDraf(paket));
+  const [daftarSoal, setDaftarSoal] = useState(() => pulih?.soal ?? soalPaket(paket));
+  const [tahap, setTahap] = useState<Tahap>(pulih?.draf.tahap ?? 'awal');
+  const [mode, setMode] = useState<ModePembahasan>(() => pulih?.draf.mode ?? (bacaPilihan(KUNCI_MODE) === 'akhir' ? 'akhir' : 'langsung'));
+  const [posisi, setPosisi] = useState(pulih?.draf.posisi ?? 0);
+  const [capaian, setCapaian] = useState<Capaian | null>(pulih?.draf.capaian ?? null);
   // Sesi "ulangi yang salah" hanya melatih; nilai terbaik paket tidak disentuh.
-  const [ulangiSalah, setUlangiSalah] = useState(false);
+  const [ulangiSalah, setUlangiSalah] = useState(pulih?.draf.ulangiSalah ?? false);
   // Indeks = nomor soal; kosong = belum dijawab.
-  const [pilihan, setPilihan] = useState<Array<number | undefined>>([]);
+  const [pilihan, setPilihan] = useState<Array<number | undefined>>(() => pulih?.draf.pilihan.map(indeks => indeks ?? undefined) ?? []);
   const judul = judulPaket(paket);
-  const [batasWaktu, setBatasWaktu] = useState<number | null>(null);
+  const [batasWaktu, setBatasWaktu] = useState<number | null>(pulih?.draf.batasWaktu ?? null);
   const saatWaktuHabis = useRef<() => void>(() => {});
   const sisaDetik = useHitungMundur(tahap === 'mengerjakan' ? batasWaktu : null, () => saatWaktuHabis.current());
 
@@ -94,7 +105,14 @@ export function SesiKuis({ paket }: { paket: string }) {
     isi: <p>{t('latihan.jawabanmu_di_sesi_ini_terjawab_dari', { terjawab: pilihan.filter(isi => isi !== undefined).length, total: daftarSoal.length })}</p>,
     labelTetap: t('latihan.lanjut_mengerjakan'),
     labelPergi: t('latihan.keluar'),
+    saatPergi: hapusDraf,
   });
+
+  useEffect(() => {
+    if (tahap === 'awal') return;
+    simpanDraf({ paket, tahap, mode, kodeSoal: daftarSoal.map(soal => soal.kode), pilihan: daftarSoal.map((_, urutan) => pilihan[urutan] ?? null),
+      posisi, batasWaktu, ulangiSalah, capaian });
+  }, [paket, tahap, mode, daftarSoal, pilihan, posisi, batasWaktu, ulangiSalah, capaian]);
 
   if (daftarSoal.length === 0) return <p role="alert">{t('latihan.kuis_ini_tidak_ada')} <a href={tautanLatihan('kuis')}>{t('latihan.kembali_ke_daftar_kuis')}</a></p>;
 
@@ -182,6 +200,7 @@ export function SesiKuis({ paket }: { paket: string }) {
   };
   saatWaktuHabis.current = selesaikan;
   const terakhir = posisi + 1 === daftarSoal.length;
+
   // Mode latihan maju satu arah (jawaban langsung dibuka), jadi kotak nomor hanya bisa dipakai loncat di mode ujian.
   const bolehLoncat = (urutan: number) => mode === 'akhir' && (urutan <= posisi || pilihan[urutan - 1] !== undefined);
   const jenisNomor = (urutan: number) => {

@@ -12,6 +12,8 @@ export interface Penjaga {
   isi: ReactNode;
   labelTetap: string;
   labelPergi: string;
+  /** Dipanggil saat pengguna memilih pergi (mis. membuang draf sesi). */
+  saatPergi?: () => void;
 }
 
 const KonteksPenjaga = createContext<(penjaga: Penjaga | null) => void>(() => {});
@@ -47,7 +49,7 @@ export function PenyediaPenjaga({ children }: { children: ReactNode }) {
       {penjaga && tujuan !== null && (
         <DialogKonfirmasi judul={penjaga.judul} labelBatal={penjaga.labelTetap} labelLanjut={penjaga.labelPergi}
           saatBatal={() => setTujuan(null)}
-          saatLanjut={() => { setPenjaga(null); setTujuan(null); window.location.hash = tujuan; }}>
+          saatLanjut={() => { penjaga.saatPergi?.(); setPenjaga(null); setTujuan(null); window.location.hash = tujuan; }}>
           {penjaga.isi}
         </DialogKonfirmasi>
       )}
@@ -66,6 +68,7 @@ export function usePenjaga(aktif: boolean, penjaga: Penjaga): void {
       berlaku: href => terbaru.current.berlaku(href),
       get judul() { return terbaru.current.judul; }, get isi() { return terbaru.current.isi; },
       get labelTetap() { return terbaru.current.labelTetap; }, get labelPergi() { return terbaru.current.labelPergi; },
+      saatPergi: () => terbaru.current.saatPergi?.(),
     });
     return () => pasang(null);
   }, [aktif, pasang]);

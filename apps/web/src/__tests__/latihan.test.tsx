@@ -1,5 +1,5 @@
 import { act, fireEvent, render, screen } from '@testing-library/react';
-import { describe, expect, it, vi } from 'vitest';
+import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { type SoalHitung } from '@waris/content';
 import { daftarSoalHitung, daftarSoalKuis } from '../konten/sumber';
 import { ringkas } from '../hasil/ringkasan';
@@ -8,6 +8,9 @@ import { revisiIdSoalHitung } from '../konten/sumber';
 import { Latihan } from '../layar/belajar/Latihan';
 import { PAKET_ACAK, durasiUjian, judulTopik, soalPaket } from '../layar/belajar/KuisKonsep';
 import { bacaSkorPaket, catatLatihan } from '../progres';
+
+// Draf sesi kuis disimpan di localStorage; tiap tes mulai bersih.
+beforeEach(() => localStorage.clear());
 
 describe('kunci soal hitung = hasil engine', () => {
   it.each(daftarSoalHitung().map(soal => [soal.kode, soal] as const))('%s', (_kode, soal) => {
