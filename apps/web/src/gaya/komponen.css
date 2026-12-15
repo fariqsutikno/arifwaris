@@ -1361,6 +1361,10 @@ body.layar-hasil{background:var(--halaman)}
 .tata-hasil{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:12px;align-items:start}
 .tata-hasil>*{min-width:0}
 .bento-s7{grid-column:span 7}.bento-s5{grid-column:span 5;display:grid;gap:12px}.bento-s12{grid-column:span 12}.bento-s4,.bento-s6{display:grid;align-self:stretch;align-content:start}
+/* Hasil kasus besar (KIN-002): bagian di bawah lipatan baru dilukis saat mendekati layar; layar penuh pohon tak menimbang ulang halaman (KIN-003). */
+.ubin-pohon-tabel,.ubin-pelajari{content-visibility:auto;contain-intrinsic-size:auto 640px}
+@media print{.ubin-pohon-tabel,.ubin-pelajari{content-visibility:visible}}
+.pohon-penuh-panggung{contain:layout paint}.pohon-penuh-isi{will-change:transform}
 .bento-s4{grid-column:span 4}.bento-s6{grid-column:span 6}
 .mode-belajar .tata-hasil .bento-s7{grid-column:span 12}
 .ubin-h{min-width:0;padding:18px;border-radius:24px;background:var(--kartu);border:1px solid var(--kartu-tepi);box-shadow:0 1px 2px rgba(20,40,30,.06),0 6px 18px rgba(20,40,30,.07)}
