@@ -34,6 +34,7 @@ import { ModalUbahHarta } from '../hasil/ModalUbahHarta';
 import { ModalUbahJumlah } from '../hasil/ModalUbahJumlah';
 import { KelompokMeninggal, KotakYangDibagi, TabelMunasakhatKitab, UbinUrutanPembagian } from '../hasil/Munasakhat';
 import { rantaiMunasakhat } from '../hasil/munasakhat';
+import { lengkapiPenerimaMunasakhat } from '../hasil/penerimaMunasakhat';
 import { Pohon } from '../hasil/Pohon';
 import { tahunWafat as tahunWafatKasus } from '../penandaMeninggal';
 import { bisaTambahAnak } from '../kelompok';
@@ -164,7 +165,10 @@ export function Hasil({ kasus, idSesi, tujuan, kirim, saatDikerjakan, soal, urut
 function HasilOkLayar({ kasus, idSesi, tujuan, kirim, saatDikerjakan, soal, urutanLatihan, terkunci, hanyaBaca, bagikan, tanpaSimpan, saatHapusKasus, salinan, pita }: Props) {
   const [, segarkan] = useReducer((n: number) => n + 1, 0);
   const tampil = useMemo(() => jalankan(kasus), [kasus]);
-  const ringkasan = useMemo(() => ringkas(kasus, tampil), [kasus, tampil]);
+  const ringkasan = useMemo(() => {
+    const dasar = ringkas(kasus, tampil);
+    return tampil.jenis === 'munasakhat' && tampil.hasil.status === 'OK' ? lengkapiPenerimaMunasakhat(dasar, kasus.graf, tampil.hasil) : dasar;
+  }, [kasus, tampil]);
   const bahasa = useBahasa();
   const tampilPembulatan = useMemo(() => adaTidakPas(kasus), [kasus]);
   // Mafqud punya tabel faraidh isian; haml, khuntsa, menunggu kelahiran, dan gharqa belum punya mode Belajar: selalu tampil sebagai hasil hitung.
