@@ -464,24 +464,47 @@ Format baris selesai: `- [x] Txxx ... — commit abc1234 · cek: #/rute langkah 
 
 ## Gelombang 3: Visual dan gaya Logivo
 
-- [ ] T135 **Header semua halaman, 768×1024** / **Header semua halaman, 1024×768 (dan ±800)** / Wizard, **360×640 dan 390×844** — VIS-002, VIS-003, VIS-004
-- [ ] T136 🧠 Dialog "Pilih madzhab" dan panel notifikasi,  / Pelampung "Nemu masalah? Laporkan" di Hasil * / Hasil "Apa yang dipakai di hitungan ini?", ** — VIS-005, VIS-006, VIS-007
-- [ ] T137 🧠 Pohon dan tabel Hasil, **390** (juga 1440-360 / Stepper wizard, **390/360** / Hero Latihan, Belajar, Lab, Riwayat, **390-14 — VIS-008, VIS-009, VIS-010
-- [ ] T138 Latihan: tabel isian H-01, kuis, mode ujian,  / Mode العربية, Beranda/Hasil/Kasusmu, **390/36 / Periksa dan Hasil, **360** — VIS-011, VIS-012, VIS-013
-- [ ] T139 Toast, hash, ikon header / Belajar, nav Latihan, wizard / Kasusmu dan pohon mini — VIS-014, VIS-015, VIS-016
-- [ ] T140 Animasi masuk / Beranda dan semua halaman di **1200** dengan  / Rujukan di 360 — VIS-017, VIS-018, VIS-019
-- [ ] T141 Layar penuh pohon di 360 / Seluruh layout / Hero Beranda, 360 → 1440 — VIS-020, VIS-021, VIS-022
-- [ ] T142 Pelampung "Nemu masalah? Laporkan" (.dok-lapo / Materi, nomor bagian ("01", "02", "03"…) / Beranda (kartu contoh hidup) dan Lab (hero),  — VIS-023, VIS-024, VIS-025
-- [ ] T143 Beranda (pilih contoh), Materi (peta bab dan  / Penggulir horizontal / Semua layar, tepi atas (390) — VIS-026, VIS-027, VIS-028
-- [ ] T144 Peringkat #/peringkat / Kebijakan privasi #/privasi / Syarat layanan #/syarat — GAY-001, GAY-002, GAY-003
-- [ ] T145 Privasi, Syarat / Seluruh aplikasi, kaki halaman / Kepala (nav) lintas halaman — GAY-004, GAY-005, GAY-006
-- [ ] T146 🧠 FAQ, Tanya jawab, Glosarium, AMIN / Gaya global, sisa neobrutalism / Semua tombol .aw-btn — GAY-007, GAY-008, GAY-009
-- [ ] T147 🧠 Belajar (bagian riwayat dan reset) / Aksi sekunder lain berbingkai / Kasusmu (#/riwayat) — GAY-010, GAY-011, GAY-012
+- [x] T135 **Header semua halaman, 768×1024** / **Header semua halaman, 1024×768 (dan ±800)** / Wizard, **360×640 dan 390×844** — VIS-002, VIS-003, VIS-004
+  Selesai: 2fb047c6 · cek: 768 dan 1024 (≤1099 px) header hanya logo + lonceng/suara/bahasa, menu utama di dok bawah, pelampung dok-lapor/FAQ disembunyikan; wizard di 360×640: dok bawah disembunyikan (bar Kembali/Lanjut jadi navigasi), hero dipadatkan sehingga kartu pertanyaan terlihat di layar pertama; stepper 360 menampilkan nama langkah aktif saja dan muat 5 butir (VIS-009). Batas 1100 px sama dengan breakpoint AMIN. Tanpa kunci diksi.
+- [x] T136 🧠 Dialog "Pilih madzhab" dan panel notifikasi,  / Pelampung "Nemu masalah? Laporkan" di Hasil * / Hasil "Apa yang dipakai di hitungan ini?", ** — VIS-005, VIS-006, VIS-007
+  Selesai: 95831416 · cek: Hasil → ganti madzhab: fokus masuk ke dialog sehingga Esc menutup dan Tab berputar di dalam; 390 px lonceng → scrim menggelapkan dok bawah; 'Apa yang dipakai di hitungan ini?' di ≤480 px label ditumpuk di atas nilai. VIS-006: pelampung disembunyikan ≤1099 px (lihat T135); di ≥1100 tetap pojok kanan bawah. Tanpa kunci diksi, tanpa teks fikih.
+- [x] T137a Pohon layar penuh di HP dan tabel lebar — VIS-008 (sebagian), VIS-009, VIS-020
+  Selesai: 9a3dfb0b (+ 2fb047c6 untuk stepper) · cek: Hasil 390 px → Pohon → Layar penuh: legenda di atas kalimat petunjuk (tak menimpa), tombol alat 44×44; tabel faraidh/materi di ≤560 px: kolom pertama lengket saat digeser. 'Pas ke layar' sudah ≥0,7 (T052). Tanpa kunci diksi.
+- [ ] T137b Sisa VIS-008 (pangkas leluhur meninggal tak relevan di pohon; header layar penuh 3 baris di 390) dan VIS-010 (hero Belajar/Lab/Riwayat 45-65% tinggi layar; hero Latihan ⏸). Pangkas pohon menyentuh Pohon.tsx (bentrok jurnal, lihat T289 [p]); hero: perlu keputusan tampilan.
+- [x] T138 Latihan: tabel isian H-01, kuis, mode ujian,  / Mode العربية, Beranda/Hasil/Kasusmu, **390/36 / Periksa dan Hasil, **360** — VIS-011, VIS-012, VIS-013
+  Selesai: 845fa003 · cek: tabel lebar (H-01, Materi, Hasil) memberi bayangan tepi di sisi yang masih bisa digulir; pemilih tingkat/modul sudah berupa tombol pil (bukan select) dan chip nomor ujian sudah bermasker di baris sendiri (diperiksa di kode, tidak dibuka di layar); mode العربية: nominal 'Rp 240 jt' diisolasi LTR (tes format.test.ts) dan h1-h4/p/small memakai unicode-bidi:plaintext; 'Ubah nama kasus' area sentuh 44 px. Belum: urutan Periksa 360 (cerita dulu, pohon dilipat) dan ikon kelima header Hasil (header 360 terukur muat dengan gutter 16). Tanpa kunci diksi.
+- [x] T139a Toast dan menu aktif — VIS-014, VIS-015 (sebagian)
+  Selesai: ee88820a · cek: 360 toast naik di atas dok bawah/bar wizard; hash guard 'Tinggalkan Lab Hitung?' sudah menahan hash (R1); ikon tur kini berjarak 16 px dari tepi; soal Latihan (#/latihan/soal/..) menyalakan menu Latihan, bukan Lab Hitung. Tanpa kunci diksi.
+- [ ] T139b Sisa VIS-015 (kartu modul Belajar ±160 px tanpa jarak, pohon pratinjau sebelum isian harta langkah 2) dan VIS-016 (Kasusmu: kartu miring 1440, 16 kartu tanpa ringkasan di 360, pohon mini berlapis).
+- [x] T140 Animasi masuk / Beranda dan semua halaman di **1200** dengan  / Rujukan di 360 — VIS-017, VIS-018, VIS-019
+  Selesai: 39e2be2a · cek: #/belajar kartu modul: jeda animasi maksimal 0,8 s (dulu sampai >1,3 s); 1200 px dengan AMIN terbuka tidak ada tumpang tindih (menu utama bisa digulir di header); #/rujukan 360/390: kotak cari tidak melewati tepi (box-sizing). Tanpa kunci diksi.
+- [x] T141a Layar penuh pohon di 360 / Hero Beranda, 360 → 1440 — VIS-020, VIS-022
+  Selesai: 9a3dfb0b (VIS-020), 39e2be2a (VIS-022) · cek: Beranda h1 satu klem clamp(32px,5vw+8px,56px), tanpa lompatan turun di 560→561. Tanpa kunci diksi.
+- [ ] T141b VIS-021 Seluruh layout: 24 kueri media tanpa skala (usul tiga titik 560/900/1200 dalam satu berkas). Refactor besar lintas CSS, kerjakan terpisah.
+- [x] T142 Pelampung "Nemu masalah? Laporkan" (.dok-lapor / Materi, nomor bagian ("01", "02", "03"…) / Beranda (kartu contoh hidup) dan Lab (hero),  — VIS-023, VIS-024, VIS-025
+  Selesai: 39e2be2a · cek: ≥1100 px tautan Laporkan 14 px, tinggi 44, opasitas penuh; Materi nomor bagian pakai --aksen-tua (kontras ≥4,5:1); avatar netral (WARNA_NETRAL) digelapkan supaya huruf putih ≥4,5:1; avatar contoh sudah memakai palet gelap (pastel hanya pada pita bagian tanpa teks). Tanpa kunci diksi.
+- [x] T143 Beranda (pilih contoh), Materi (peta bab dan  / Penggulir horizontal / Semua layar, tepi atas (390) — VIS-026, VIS-027, VIS-028
+  Selesai: 145c91af · cek: peta bab Materi dan tabel lebar punya bayangan tepi sisi yang bisa digulir (pilih contoh Beranda sudah bermasker); spanduk 'Ada pembaruan konten' hilang sendiri setelah 15 detik (SPANDUK_HILANG_MS). Tanpa kunci diksi.
+- [x] T144 Peringkat #/peringkat / Kebijakan privasi #/privasi / Syarat layanan #/syarat — GAY-001, GAY-002, GAY-003
+  Selesai: 771302eb · cek: #/privasi dan #/syarat: hero gelap dengan Kembali, judul, versi; daftar isi berjangkar; satu panel per bagian (ui/HalamanHukum.tsx dipakai keduanya, GAY-004 ikut beres). GAY-001: Peringkat sudah memakai hero 'Pekanmu' (K1), tidak ada perubahan. Tanpa kunci diksi.
+- [x] T145 Privasi, Syarat / Seluruh aplikasi, kaki halaman / Kepala (nav) lintas halaman — GAY-004, GAY-005, GAY-006 (GAY-006 ditunda)
+  Selesai GAY-004 (T144) dan GAY-005: 82f2b98c · cek: semua halaman (kecuali wizard) berkaki 'Kebijakan privasi · Syarat layanan' (ui/KakiGlobal.tsx, kunci akun.kebijakan_privasi dan syarat.judul yang sudah ada). Belum: GAY-006 (kepala transparan vs putih berganti rupa; keputusan desain: semua halaman ber-hero atau satu kepala) dan kalimat U1-002 di langkah Harta/Keluarga (teks baru).
+- [!] T145b GAY-006 Kepala (nav) berganti rupa antar halaman
+  Keputusan: pilih satu — (a) semua halaman utama ber-hero teal dengan kepala transparan (FAQ, Glosarium, Tanya jawab, AMIN, Privasi sudah/akan memakai hero), atau (b) satu kepala putih solid di semua halaman, hero tanpa kepala menyatu?
+- [x] T146a Gaya global, sisa neobrutalism — GAY-008
+  Selesai: 9c64f763 · cek: arahkan kursor ke aw-btn, chip Dalil, node orang, pelampung FAQ: angkat lembut (translateY + shadow-pop-sm), tekan tanpa bergoyang 4 px; mode belajar Hasil tanpa bayangan offset. Tanpa kunci diksi.
+- [!] T146b 🧠 GAY-007 (FAQ, Tanya jawab, Glosarium, AMIN: hero-mini hijau muda → hero teal) dan GAY-009 (dua keluarga tombol .aw-btn persegi vs pil; satu aksi utama per ubin Latihan ⏸)
+  Keputusan: GAY-007 mengubah tata letak empat halaman dan GAY-009 menyentuh tombol di depan Latihan (sedang didesain ulang). Setujui: hero-mini dinaikkan ke hero-materi teal (seperti Rujukan) dan .aw-btn ikut --radius-pill tanpa garis/bayangan, kecuali halaman depan Latihan?
+- [x] T147 🧠 Belajar (bagian riwayat dan reset) / Aksi sekunder lain berbingkai / Kasusmu (#/riwayat) — GAY-010, GAY-011, GAY-012
+  Selesai: caaf2d8f · cek: #/belajar → riwayat: 'Hapus dari riwayat', 'Hapus semua riwayat belajar', 'Reset progres' berupa tautan teks merah (dialog konfirmasi tetap); 'Soal sebelumnya' (kuis), 'Coba lagi', 'Buka di Rujukan', 'Beranda belajar' jadi tautan teks. GAY-012: Kasusmu sudah satu pil + dua tautan, tidak diubah. Tanpa kunci diksi.
 - [ ] T148 Peringkat / Peringkat, keadaan kosong/galat/memuat / Peringkat: ajakan masuk — GAY-013, GAY-014, GAY-015
+  GAY-013 sudah beres sebelumnya (pemilih periode 'segmen-peringkat' pada hero K1). Sisa GAY-014 (skeleton/keadaan kosong beraksi) dan GAY-015 (panel ajakan masuk dengan satu pil).
 - [ ] T149 🧠 Tipografi judul halaman / Kembali dan Bagikan lintas halaman / Pesan di #/k/<slug> (tidak ada/perlu masuk/di — GAY-016, GAY-017, GAY-018
 - [ ] T150 #/lab/contoh/<slug>/<i> tak valid / Percakapan AMIN #/amin / Tebal garis — GAY-019, GAY-020, GAY-021
 - [ ] T151 Warna di luar token / Simbol teks ✓ dan ★ / Mode belajar di Hasil — GAY-022, GAY-023, GAY-024
+  Sebagian: GAY-024 selesai (9c64f763, garis putus mode belajar jadi solid). Sisa GAY-022, GAY-023.
 - [ ] T152 Confetti / Peringkat / Privasi/Syarat — GAY-025, GAY-026, GAY-027
+  Sebagian: GAY-025 selesai (9c64f763, tepi confetti dibuang). Sisa GAY-026, GAY-027 (💡).
 - [ ] T153 🧠 Satu halaman "Tentang" / Komponen Pesan / Dialog "Ubah …" dari menu simpul pohon — GAY-028, GAY-029, GAY-030
 - [ ] T154 Chip harta di Periksa (.jeda .harta), chip or / Ubin Lab (.ubin-h.mint), pratinjau bagikan, u / Hero Beranda, Belajar, Materi, Lab, Wizard, L — GAY-031, GAY-032, GAY-033
 - [ ] T155 Benar/berhasil di Latihan, Periksa, keluarga, / CSS global — GAY-034, GAY-035, GAY-036
