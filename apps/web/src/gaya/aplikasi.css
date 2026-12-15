@@ -149,3 +149,6 @@ html[data-gerak="kurang"] .confetti{display:none}
 .pesan-halaman{align-items:flex-start;padding:24px;border-radius:24px}
 .pesan-halaman a.aw-btn-primary{color:var(--on-primary)}
 .pesan-halaman .aw-btn{border-radius:var(--radius-pill);box-shadow:none;text-decoration:none}
+
+/* cincin fokus dasar (spesifisitas 0): kelas yang punya aturan sendiri tetap menang, sisanya tak lagi jatuh ke cincin bawaan peramban */
+:where(a,button,summary,select,input,textarea,[tabindex]):focus-visible{outline:3px solid var(--focus);outline-offset:2px}
