@@ -27,6 +27,7 @@ import { DialogBeriSoal } from './DialogBeriSoal';
 import { KartuLanjut } from './KartuLanjut';
 import { KotakNomorSoal } from './KotakNomorSoal';
 import { MeterBab } from './MeterBab';
+import { artiTingkatBab, namaTingkatBab } from './teksTingkat';
 import { paketKuis } from './paketKuis';
 import { bacaPenguasaanPerangkat } from './penguasaanPerangkat';
 
@@ -108,7 +109,7 @@ export function HalamanLatihan({ kasusSekarang, saatKerjakan, muatBank = muatBan
         setDialog(false);
         return setToast({ teks: hasil.galat === 'tidakTerhubung' ? t('latihan.bank_tidak_terhubung') : t('latihan.bank_tidak_ada_cocok') });
       }
-      if (hasil.catatan) setToast({ teks: t(hasil.catatan === 'semuaPernahDilihat' ? 'latihan.dlg_semua_pernah_dilihat' : 'latihan.dlg_belum_ada_yang_salah') });
+      if (hasil.catatan) setToast({ teks: hasil.catatan === 'semuaPernahDilihat' ? t('latihan.dlg_semua_pernah_dilihat') : t('latihan.dlg_belum_ada_yang_salah') });
       if (hasil.soal) bukaSoal(hasil.soal);
     } finally {
       setSedangMencari(false);
@@ -155,7 +156,7 @@ export function HalamanLatihan({ kasusSekarang, saatKerjakan, muatBank = muatBan
               <summary>{t('latihan.arti_tingkat_ringkas')}</summary>
               <div className="ls-arti">
                 {([1, 2, 3, 4] as const).map(tingkat => (
-                  <div key={tingkat}><MeterBab tingkat={tingkat} /><b>{t(`latihan.tingkat_bab_${tingkat}`)}</b><p>{t(`latihan.arti_bab_${tingkat}`)}</p></div>
+                  <div key={tingkat}><MeterBab tingkat={tingkat} /><b>{namaTingkatBab(tingkat)}</b><p>{artiTingkatBab(tingkat)}</p></div>
                 ))}
               </div>
               {modulKuisSaja.length > 0 && (

@@ -8,9 +8,8 @@ import { cariSoal } from '../../bank/soalBank';
 import { muatBankSoal } from '../../bank/klienBank';
 import { t } from '../../terjemah';
 
-const KUNCI_GALAT: Record<GalatNomor, string> = {
-  kosong: 'latihan.nomor_kosong', panjang: 'latihan.nomor_panjang', simbol: 'latihan.nomor_simbol', cek: 'latihan.nomor_tidak_ada',
-};
+const teksGalat = (galat: GalatNomor): string =>
+  ({ kosong: t('latihan.nomor_kosong'), panjang: t('latihan.nomor_panjang'), simbol: t('latihan.nomor_simbol'), cek: t('latihan.nomor_tidak_ada') })[galat];
 const PANJANG_TERTULIS = 7; // 6 simbol + 1 tanda hubung
 const CONTOH_NOMOR = '4X2-9KZ';
 
@@ -24,7 +23,7 @@ export function KotakNomorSoal({ saatBuka, muatBank = muatBankSoal }: Props) {
   const kirim = async (kejadian: FormEvent) => {
     kejadian.preventDefault();
     const galat = periksaNomor(isi);
-    if (galat) return setPesan(t(KUNCI_GALAT[galat]));
+    if (galat) return setPesan(teksGalat(galat));
     try {
       const bank = await muatBank();
       if (!bank) return setPesan(t('latihan.nomor_butuh_internet'));

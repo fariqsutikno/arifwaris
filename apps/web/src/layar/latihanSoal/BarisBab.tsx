@@ -5,6 +5,7 @@ import { PENDEK_MODUL } from '@waris/content';
 import { Ikon } from '../../ui/Ikon';
 import { t } from '../../terjemah';
 import { tautanBabLatihan } from '../../rute';
+import { namaTingkatBab } from './teksTingkat';
 import { MeterBab } from './MeterBab';
 import type { BabRingkas } from './penguasaanPerangkat';
 import { teksKapan } from './teksWaktu';
@@ -18,7 +19,7 @@ export function BarisBab({ bab, judul, sedangDipelajari, sekarang }: Props) {
     !bab.rekap.adaSoalHitung && adaLatihan && <span key="kuis" className="ls-label">{t('latihan.kuis_saja')}</span>,
     bab.terakhir !== null && <span key="terakhir" className="ls-sub">{t('latihan.terakhir_latihan', { kapan: teksKapan(bab.terakhir, sekarang) })}</span>,
   ].filter(Boolean);
-  const nama = t(`latihan.tingkat_bab_${bab.tingkat}`);
+  const nama = namaTingkatBab(bab.tingkat);
   return (
     <li>
       <a className="ls-baris" href={tautanBabLatihan(bab.modul)} data-pendek={PENDEK_MODUL[bab.modul]}>

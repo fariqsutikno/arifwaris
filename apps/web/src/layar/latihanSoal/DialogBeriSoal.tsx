@@ -11,6 +11,7 @@ import { Ikon } from '../../ui/Ikon';
 import { t } from '../../terjemah';
 import { babLemah, babTerpilih, PILIHAN_BAWAAN, tingkatUntukBab, type CaraBab, type PilihanDialog, type RiwayatPengguna } from './ambilSoal';
 import { jumlahKuisModul } from './paketKuis';
+import { namaTingkatBab, namaTingkatSoal, namaUtamakan } from './teksTingkat';
 import type { BabRingkas } from './penguasaanPerangkat';
 
 const KUNCI_PILIHAN = 'beri-soal';
@@ -76,18 +77,18 @@ export function DialogBeriSoal({ ringkasan, babSedang, riwayat, kunci, saatMulai
   const opsiBab: Array<[CaraBab, string, string]> = [
     ['sedang', kosong ? t('latihan.dlg_bab_sedang_kosong') : t('latihan.dlg_bab_sedang'), pendek(babSedang)],
     ...(kosong ? [] : [['lemah', t('latihan.dlg_bab_lemah'), lemah.length
-      ? t('latihan.dlg_bab_lemah_ket', { daftar: lemah.map(modul => `${pendek(modul)} (${t(`latihan.tingkat_bab_${rekapDi(modul).tingkat}`)})`).join(', ') })
+      ? t('latihan.dlg_bab_lemah_ket', { daftar: lemah.map(modul => `${pendek(modul)} (${namaTingkatBab(rekapDi(modul).tingkat)})`).join(', ') })
       : t('latihan.dlg_bab_lemah_kosong')] as [CaraBab, string, string]]),
     ['pilih', t('latihan.dlg_bab_pilih'), p.bab === 'pilih' ? (babTerhitung.map(pendek).join(', ') || t('latihan.dlg_bab_pilih_kosong')) : t('latihan.dlg_bab_pilih_ket')],
     ['semua', t('latihan.semua_bab'), hitung ? t('latihan.dlg_bab_semua_hitung', { jumlah: modulHitung }) : t('latihan.dlg_bab_semua_kuis', { jumlah: modulKuis })],
   ];
   const otomatis = babTerhitung.length > 0 && babTerhitung.length <= 3
-    ? babTerhitung.map(modul => <span key={modul}>{pendek(modul)} <b>{t(`latihan.dlg_tingkat_${tingkatUntukBab('auto', rekapDi(modul).rekap)}`)}</b></span>)
+    ? babTerhitung.map(modul => <span key={modul}>{pendek(modul)} <b>{namaTingkatSoal(tingkatUntukBab('auto', rekapDi(modul).rekap))}</b></span>)
     : null;
   const ringkasLain = [
     hitung ? (p.waktu === 'stopwatch' ? t('latihan.dlg_stopwatch') : t('latihan.dlg_ringkas_batas', { jumlah: p.batasMenit })) : null,
     hitung ? (p.bantuan === 'boleh' ? t('latihan.dlg_ringkas_boleh') : t('latihan.dlg_petunjuk_tanpa')) : null,
-    t(`latihan.dlg_${p.utamakan}`),
+    namaUtamakan(p.utamakan),
   ].filter(Boolean).join(' · ');
 
   const tekanTombol = (kejadian: KeyboardEvent) => {
