@@ -3,7 +3,7 @@
 // tampilan tidak menggeser posisi. Sinema memutar otomatis dengan suara (narasiSuara.ts); bar bawah memudar saat diputar dan diam.
 // Menggantikan modal lama FokusLangkah (docs/design/rencana-integrasi-langkah-demi-langkah.md bagian 4).
 
-import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
+import { useEffect, useMemo, useRef, useState, type MouseEvent, type ReactNode } from 'react';
 import { useKembalikanFokus } from '../ui/fokus';
 import { createPortal } from 'react-dom';
 import { keTeksBiasa, type Linimasa } from '@waris/explain';
@@ -104,6 +104,14 @@ export function LangkahDemiLangkah({ linimasa: linimasaAsli, babak, ringkasanAkh
     return () => { batalUcap?.(); window.clearTimeout(tungguBaca); window.clearTimeout(jedaBerikut); };
   }, [sinema, bermain, indeks, kecepatan, suaraNyala, adaSuara, merekam, lainnyaTerbuka, lapisan, linimasa, posisi.tahap, posisi.langkah, terakhir]);
 
+  // HSL-124: melangkah manual (Lanjut, Kembali, panah, lompat tahap) juga dibacakan bila suara nyala; saat memutar, efek di atas yang mengucap.
+  const sudahMelangkah = useRef(false);
+  useEffect(() => {
+    if (!sudahMelangkah.current) { sudahMelangkah.current = true; return; }
+    if (!sinema || bermain || merekam || !suaraNyala || !adaSuara) return;
+    return ucapkan(keTeksBiasa(linimasa.tahap[posisi.tahap]!.langkah[posisi.langkah]!.narasi), kecepatan, () => undefined);
+  }, [indeks]); // eslint-disable-line react-hooks/exhaustive-deps
+
   // HSL-136: tab di latar tak boleh terus bersuara; merekam dikecualikan (tangkapan tab tetap berjalan sampai selesai).
   useEffect(() => {
     const jedaBilaTersembunyi = () => { if (document.hidden && !rekaman.current) setBermain(false); };
@@ -125,7 +133,7 @@ export function LangkahDemiLangkah({ linimasa: linimasaAsli, babak, ringkasanAkh
   }, [sinema, bermain, lainnyaTerbuka]);
 
   // Rekam: sinema diputar dari awal; rekaman berhenti sendiri di akhir lalu mengunduh .webm. Menutup mode menghentikan tangkapan.
-  const mulaiMerekam = () => { setLainnyaTerbuka(false); setPesanRekam(null); pilihTampilan('sinema'); setMenungguRekam(true); };
+  const mulaiMerekam = () => { setLainnyaTerbuka(false); setPesanRekam(null); pilihTampilan('sinema'); setIndeks(0); setMenungguRekam(true); }; // HSL-126: bingkai pertama = langkah 1, bukan posisi terakhir
   // Tangkapan dimulai setelah sinema benar-benar tampil (elemen bingkai ada).
   useEffect(() => {
     if (!menungguRekam || !sinema) return;
@@ -136,7 +144,7 @@ export function LangkahDemiLangkah({ linimasa: linimasaAsli, babak, ringkasanAkh
     mulaiRekam(bingkai, dihentikanPeramban).then(berjalan => {
       // HSL-110: dialog sudah ditutup selagi menunggu izin; tangkapan yang baru jadi harus langsung dilepas.
       if (!terpasang.current) { void berjalan.berhenti(); return; }
-      rekaman.current = berjalan; setIndeks(0); setMerekam(true); setBermain(true);
+      rekaman.current = berjalan; setMerekam(true); setBermain(true);
     }, () => { if (terpasang.current) setPesanRekam('gagal'); });
   }, [menungguRekam, sinema]);
   const akhiriRekaman = async () => {
@@ -167,6 +175,15 @@ export function LangkahDemiLangkah({ linimasa: linimasaAsli, babak, ringkasanAkh
   const keTahap = (nomorTahap: number) => {
     const tujuan = urutan.findIndex(satu => satu.tahap === nomorTahap);
     if (tujuan >= 0) setIndeks(tujuan); // HSL-112: tahap tanpa langkah tak punya tujuan
+    setSemua(false);
+    setLainnyaTerbuka(false);
+  };
+  // HSL-123: ketuk ruas = langkah terdekat di ruas itu (posisi ketukan), bukan selalu awal tahap; Enter/Spasi (tanpa posisi) tetap ke awal tahap.
+  const keRuas = (nomorTahap: number, event: MouseEvent<HTMLButtonElement>) => {
+    const { left, width } = event.currentTarget.getBoundingClientRect();
+    const jumlah = linimasa.tahap[nomorTahap]!.langkah.length;
+    const urut = width > 0 && event.clientX > 0 ? Math.min(jumlah - 1, Math.max(0, Math.floor(((event.clientX - left) / width) * jumlah))) : 0;
+    setIndeks(nomorDatarLangkah.get(`${nomorTahap}:${urut}`) ?? 0);
     setSemua(false);
     setLainnyaTerbuka(false);
   };
@@ -229,7 +246,7 @@ export function LangkahDemiLangkah({ linimasa: linimasaAsli, babak, ringkasanAkh
         )}
         <div className="kemajuan-ldl">
           {linimasa.tahap.map((satu, nomor) => satu.langkah.length > 0 && (
-            <button key={nomor} type="button" className="ruas" style={{ flex: satu.langkah.length }} onClick={() => keTahap(nomor)}
+            <button key={nomor} type="button" className="ruas" style={{ flex: satu.langkah.length }} onClick={event => keRuas(nomor, event)} title={satu.judul}
               aria-label={`${t('langkah.tahap_dari', { nomor: angka(String(nomor + 1)), total: angka(String(linimasa.tahap.length)) })}: ${satu.judul}`}>
               {satu.langkah.map((_, langkah) => {
                 const nomorDatar = nomorDatarLangkah.get(`${nomor}:${langkah}`)!;

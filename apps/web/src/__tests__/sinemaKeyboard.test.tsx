@@ -77,4 +77,30 @@ describe('Sinema: keyboard dan Lainnya', () => {
     Object.defineProperty(document, 'hidden', { configurable: true, get: () => false });
     expect(within(mode).getByRole('button', { name: /Putar/ })).toBeTruthy();
   });
+  it('ketuk tengah ruas tahap melompat ke langkah di posisi itu, bukan awal tahap (HSL-123)', () => {
+    const mode = bukaSinema();
+    const ruas = [...mode.querySelectorAll<HTMLElement>('.kemajuan-ldl .ruas')].find(satu => satu.querySelectorAll('i').length >= 3)!;
+    ruas.getBoundingClientRect = () => ({ left: 0, width: 300, right: 300, top: 0, bottom: 10, height: 10, x: 0, y: 0, toJSON: () => ({}) });
+    fireEvent.click(ruas, { clientX: 299 });
+    const dalamRuas = [...ruas.querySelectorAll('i')];
+    expect(dalamRuas[dalamRuas.length - 1]!.classList.contains('kini')).toBe(true);
+    expect(ruas.getAttribute('title')).toBeTruthy();
+  });
+
+  it('melangkah manual membacakan narasi bila suara Indonesia nyala (HSL-124)', () => {
+    const ucap = vi.fn();
+    const awal = window.speechSynthesis;
+    Object.defineProperty(window, 'speechSynthesis', { configurable: true, value: { getVoices: () => [{ lang: 'id-ID' }], speak: ucap, cancel: vi.fn(), addEventListener: vi.fn(), removeEventListener: vi.fn() } });
+    vi.stubGlobal('SpeechSynthesisUtterance', function (this: { text: string }, teks: string) { this.text = teks; });
+    localStorage.setItem('arif-waris:suara', 'nyala');
+    try {
+      bukaSinema();
+      expect(ucap).not.toHaveBeenCalled();
+      fireEvent.keyDown(document.body, { key: 'ArrowRight' });
+      expect(ucap).toHaveBeenCalled();
+    } finally {
+      Object.defineProperty(window, 'speechSynthesis', { configurable: true, value: awal });
+      vi.unstubAllGlobals();
+    }
+  });
 });

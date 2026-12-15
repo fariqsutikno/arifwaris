@@ -24975,7 +24975,7 @@
   {
    "kunci": "narasi.langkah.ahli_waris.tanya.jamak.papan",
    "halaman": "narasi",
-   "id": "{jumlah} kerabat. Semuanya mendapat?",
+   "id": "{jumlah} ahli waris. Semuanya mendapat?",
    "ar": null,
    "versiTerbit": 873
   },
@@ -24989,7 +24989,7 @@
   {
    "kunci": "narasi.langkah.ahli_waris.tanya.mufrad.papan",
    "halaman": "narasi",
-   "id": "1 kerabat. Mendapat bagian?",
+   "id": "1 ahli waris. Mendapat bagian?",
    "ar": null,
    "versiTerbit": 873
   },
@@ -25647,7 +25647,7 @@
   {
    "kunci": "narasi.langkah.hasil.ringkas.narasi",
    "halaman": "narasi",
-   "id": "Jadi {rincian}, dari seluruh harta.",
+   "id": "Jadi {rincian}, dari harta yang dibagi.",
    "ar": null,
    "versiTerbit": 873
   },
