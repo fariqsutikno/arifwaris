@@ -18619,14 +18619,14 @@
   {
    "kunci": "notifikasi.streak_ingat_judul",
    "halaman": "notifikasi",
-   "id": "Streak {jumlah} harimu belum aman",
+   "id": "Kamu sudah {jumlah} hari belajar berturut-turut",
    "ar": null,
    "versiTerbit": 873
   },
   {
    "kunci": "notifikasi.streak_ingat_isi",
    "halaman": "notifikasi",
-   "id": "Selesaikan satu pelajaran atau soal hari ini untuk menjaganya.",
+   "id": "Satu soal singkat hari ini melanjutkannya, atau lewati; tidak apa-apa.",
    "ar": null,
    "versiTerbit": 873
   },

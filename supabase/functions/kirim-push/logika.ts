@@ -19,8 +19,8 @@ export const KUNCI_DIKSI = [
 
 /** Cadangan bila kunci belum terbit di DB (salinan snapshot web); diksi terbit selalu menang. */
 export const TEKS_BAWAAN: Teks = {
-  'notifikasi.streak_ingat_judul': { id: 'Streak {jumlah} harimu belum aman' },
-  'notifikasi.streak_ingat_isi': { id: 'Selesaikan satu pelajaran atau soal hari ini untuk menjaganya.' },
+  'notifikasi.streak_ingat_judul': { id: 'Kamu sudah {jumlah} hari belajar berturut-turut' },
+  'notifikasi.streak_ingat_isi': { id: 'Satu soal singkat hari ini melanjutkannya, atau lewati; tidak apa-apa.' },
   'notifikasi.pekan_judul': { id: 'Peringkatmu pekan lalu: {peringkat}' },
   'notifikasi.pekan_naik': { id: 'Naik {selisih} peringkat dari pekan sebelumnya.' },
   'notifikasi.pekan_turun': { id: 'Turun {selisih} peringkat dari pekan sebelumnya.' },
