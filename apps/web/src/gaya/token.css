@@ -14,6 +14,8 @@
   --radius-sm:10px;--radius-md:16px;--radius-lg:24px;--radius-pill:999px;
   --shadow-pop:0 8px 24px rgba(20,40,30,.12);--shadow-pop-sm:0 2px 8px rgba(20,40,30,.10);--border-w:1px;
   --lebar-konten:1200px;
+  /* lapisan paling atas: di atas dialog (1010), Sinema (1000) dan angka terbang (1100) supaya toast/tooltip dari dalamnya tak tertutup */
+  --z-confetti:1150;--z-toast:1190;--z-tooltip:1200;
   --halaman:#b9d4c0;--kartu:rgba(255,255,255,.72);--kartu-tepi:rgba(255,255,255,.95);
   /* Warna sinar sorotan langkah perhitungan, satu per peran; sama di pohon, tabel, dan legenda. */
   --sorot-pewaris:#5d6487;--sorot-ahli-waris:#2f5bff;--sorot-penyebab:#f07800;--sorot-mahjub:#d62f33;

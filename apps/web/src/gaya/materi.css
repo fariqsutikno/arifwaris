@@ -83,7 +83,7 @@ summary.judul-modul-sidebar:focus-visible{outline:3px solid var(--focus);outline
 .tautan-bagian:hover{background:var(--surface-sunken);color:var(--ink)}
 .tautan-bagian[aria-current=location]{background:var(--surface-sunken);color:var(--ink);font-weight:700}
 .tautan-bagian:focus-visible{outline:3px solid var(--focus);outline-offset:-3px}
-.nomor-bagian{flex:none;font:700 11px var(--font-sans);letter-spacing:.08em;color:var(--aksen-tua);font-variant-numeric:tabular-nums}
+.nomor-bagian{flex:none;font:700 12px var(--font-sans);letter-spacing:.08em;color:var(--aksen-tua);font-variant-numeric:tabular-nums}
 .rail-isi{display:none}
 
 @media (min-width:1280px){

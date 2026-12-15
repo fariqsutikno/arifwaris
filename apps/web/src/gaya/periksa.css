@@ -1,7 +1,7 @@
 /* Periksa nyata (rencana 4): belum dipastikan, salin WA. Mengikuti mockup v5. */
 .belum-baris{display:flex;flex-direction:column;gap:8px;padding:12px 0;border-top:1px solid var(--divider)}
 .belum-baris .deret{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
-.terjawab{color:#1b7a4c;font-weight:600;font-size:13.5px;margin:0}
+.terjawab{color:var(--sukses);font-weight:600;font-size:13.5px;margin:0}
 .terjawab:empty{display:none}
 .wa{white-space:pre-wrap;font-size:14px;background:#fff;border:1px solid var(--divider);border-radius:16px 16px 16px 4px;padding:12px 14px;max-width:440px}
 
@@ -10,7 +10,7 @@
 .linimasa::before{content:"";position:absolute;left:11px;top:8px;bottom:8px;width:2px;background:var(--outline)}
 .babak{position:relative;display:flex;flex-direction:column;gap:10px;padding:16px 18px;border-radius:22px;background:#fff;border:1px solid var(--divider)}
 .babak::before{content:"";position:absolute;left:-29px;top:20px;width:14px;height:14px;border-radius:50%;background:#fff;border:3px solid var(--ink)}
-.babak.kini::before{background:var(--keturunan);border-color:#1b7a4c}
+.babak.kini::before{background:var(--keturunan);border-color:var(--sukses)}
 .babak-kepala{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
 .babak .tahun-besar{font:500 30px/1 var(--font-display);letter-spacing:-.02em}
 .babak .penanda-kini{font:600 12px var(--font-sans);letter-spacing:.04em;text-transform:uppercase;color:var(--ink-muted)}

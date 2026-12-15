@@ -42,7 +42,7 @@ body.layar-beranda{background:var(--krem)}
 .ringkasan-contoh{display:flex;flex-direction:column;gap:12px;margin-top:4px;padding:16px;border-radius:18px;background:rgba(0,0,0,.18);border:1px solid rgba(255,255,255,.14);animation:ganti-contoh .5s cubic-bezier(.2,.7,.2,1) both}
 .baris-harta{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:10px 16px}
 .harta-contoh{display:flex;flex-direction:column;gap:2px}
-.harta-contoh span{font:700 11.5px/1 var(--font-sans);letter-spacing:.08em;text-transform:uppercase;color:rgba(255,255,255,.72)}
+.harta-contoh span{font:700 12px/1 var(--font-sans);letter-spacing:.08em;text-transform:uppercase;color:rgba(255,255,255,.72)}
 .harta-contoh b{font:600 clamp(30px,3vw,40px)/1.05 var(--font-display);letter-spacing:-.02em;font-variant-numeric:tabular-nums}
 .penanda-contoh{display:flex;gap:8px;margin:0}
 .penanda-contoh li{display:flex;align-items:center;gap:8px;padding:6px 14px 6px 8px;border-radius:var(--radius-pill);background:rgba(255,255,255,.12);font-size:13px;color:rgba(255,255,255,.92)}

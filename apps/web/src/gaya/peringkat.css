@@ -22,7 +22,7 @@
 .chip-perubahan{display:inline-flex;align-items:center;gap:5px;padding:3px 11px 3px 8px;border-radius:var(--radius-pill);background:rgba(255,255,255,.16);font-weight:600;font-size:14px;color:#fff}
 .baris-hari{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin:4px 0 0;font-size:13.5px;color:rgba(255,255,255,.78)}
 .hari-pekan{display:inline-flex;gap:4px}
-.hari-pekan i{display:grid;place-items:center;width:24px;height:24px;border:1.5px solid rgba(255,255,255,.55);border-radius:7px;font:600 11px var(--font-sans);font-style:normal;color:rgba(255,255,255,.75)}
+.hari-pekan i{display:grid;place-items:center;width:24px;height:24px;border:1.5px solid rgba(255,255,255,.55);border-radius:7px;font:600 12px var(--font-sans);font-style:normal;color:rgba(255,255,255,.75)}
 .hari-pekan i.belajar{border-color:#fff;background:#fff;color:#0f3a38}
 .hari-pekan i.nanti{border-style:dashed;border-color:rgba(255,255,255,.3);color:rgba(255,255,255,.4)}
 

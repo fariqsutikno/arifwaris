@@ -7,7 +7,7 @@
 .tombol-lonceng:hover{background:var(--surface-sunken)}
 .tombol-lonceng:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
 .tombol-lonceng[aria-expanded=true] svg{animation:goyang .6s}
-.titik-lonceng{position:absolute;top:-4px;inset-inline-end:-4px;min-width:19px;height:19px;padding:0 5px;display:grid;place-items:center;border-radius:var(--radius-pill);background:var(--aksen);color:#fff;font:700 11px/1 var(--font-sans);box-shadow:0 0 0 2px var(--surface-raised);animation:denyut 2.4s ease-out infinite}
+.titik-lonceng{position:absolute;top:-4px;inset-inline-end:-4px;min-width:19px;height:19px;padding:0 5px;display:grid;place-items:center;border-radius:var(--radius-pill);background:var(--aksen);color:#fff;font:700 12px/1 var(--font-sans);box-shadow:0 0 0 2px var(--surface-raised);animation:denyut 2.4s ease-out infinite}
 /* [VIS-005] Panel notifikasi terbuka: header (dan tirainya) naik di atas dok bawah dan pelampung supaya ikut digelapkan. */
 .kepala:has(.tirai-lonceng){z-index:60}
 .tirai-lonceng{position:fixed;inset:0;z-index:58;background:rgba(10,35,38,.35);animation:muncul .2s both}
@@ -116,7 +116,7 @@ a.butir-notif:focus-visible{outline:3px solid var(--focus);outline-offset:-3px}
 .api-streak.redup svg:not(.ikon-api){color:rgba(255,255,255,.85)}
 .xp-streak{padding:6px 12px;border-radius:var(--radius-pill);background:rgba(255,255,255,.14);font:600 12.5px var(--font-sans);white-space:nowrap}
 .hari-streak{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin:0}
-.hari-streak li{display:flex;flex-direction:column;align-items:center;gap:6px;font-size:11.5px;color:rgba(255,255,255,.75)}
+.hari-streak li{display:flex;flex-direction:column;align-items:center;gap:6px;font-size:12px;color:rgba(255,255,255,.75)}
 .hari-streak i{display:grid;place-items:center;width:30px;height:30px;border:1.5px solid rgba(255,255,255,.3);border-radius:50%;color:#fff;font-style:normal}
 .hari-streak .aktif i{border-color:transparent;background:var(--aksen);box-shadow:0 0 14px rgba(242,104,42,.55)}
 .hari-streak .hari-ini i{outline:2px solid #fff;outline-offset:2px}
@@ -152,3 +152,6 @@ html[data-gerak="kurang"] .confetti{display:none}
 
 /* cincin fokus dasar (spesifisitas 0): kelas yang punya aturan sendiri tetap menang, sisanya tak lagi jatuh ke cincin bawaan peramban */
 :where(a,button,summary,select,input,textarea,[tabindex]):focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+
+/* nonaktif: komponen tombol yang belum punya gaya sendiri ikut idiom .aw-btn:disabled (pudar, tak bisa diklik) */
+:where(.pil-hero,.amin-btn,.tombol-hukum,.aksi-kecil,.tombol-ikon,.aksi-teks):is(:disabled,[aria-disabled=true]){opacity:.45;cursor:not-allowed;box-shadow:none;transform:none}
