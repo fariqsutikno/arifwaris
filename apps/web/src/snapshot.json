@@ -33476,6 +33476,13 @@
    "id": "Berkas ini tidak bisa dibuka karena memuat lebih dari {batas} istri yang masih sah. Periksa status pernikahannya.",
    "ar": null,
    "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.kasus_belum_lengkap_untuk_hasil",
+   "halaman": "hitung",
+   "id": "Kasus ini belum lengkap, jadi hasilnya belum bisa dibuka. Lengkapi isiannya dulu.",
+   "ar": null,
+   "versiTerbit": 873
   }
  ]
 }

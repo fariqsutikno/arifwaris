@@ -40,7 +40,7 @@ export function aksiTersedia(graf: GrafKeluarga, idOrang: IdOrang): Aksi[] {
 
 export function tambahDariOrang(graf: GrafKeluarga, idOrang: IdOrang, masukan: Masukan): Hasil {
   const hasil = bangunDari(graf, idOrang, masukan);
-  return masukan.nama?.trim() ? { ...hasil, graf: ubahNama(hasil.graf, hasil.idBaru, masukan.nama) } : hasil;
+  return masukan.nama?.trim() ? { ...hasil, graf: ubahNama(hasil.graf, hasil.idBaru, masukan.nama.trim()) } : hasil;
 }
 
 function bangunDari(graf: GrafKeluarga, idOrang: IdOrang, masukan: Masukan): Hasil {

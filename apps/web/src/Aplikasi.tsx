@@ -207,6 +207,7 @@ export function Aplikasi() {
     if (window.location.hash === tautanSekarang) return;
     if (!rute.kasus) { if (layar !== 'pintu') kirimAsli({ jenis: 'KE_LAYAR', layar: 'awal' }); return; }
     if (rute.kasus.id !== idSesi) return;
+    if (rute.kasus.layar === 'hasil' && !bolehDiHasil(kasus)) setToast({ teks: t('hitung.kasus_belum_lengkap_untuk_hasil') });   // LAB-093
     kirimAsli(rute.kasus.layar === 'wizard' ? { jenis: 'KE_LANGKAH', langkah: rute.kasus.langkah ?? 1 } : { jenis: 'KE_LAYAR', layar: rute.kasus.layar });
   }, [rute]);
   // Alamat soal di tab yang sama (muat ulang, tautan, tombol mundur): buka soalnya; kode tak dikenal → pesan umum + daftar Latihan.

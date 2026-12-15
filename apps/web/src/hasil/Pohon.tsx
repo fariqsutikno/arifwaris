@@ -123,12 +123,12 @@ export function PohonDasar({ graf, isiNode, saatPilih, redup = false, aliran = f
     <div className="pohon-wadah">
       {redup && <LegendaSorot />}
       <div className={['pohon', redup && 'redup', aliran && 'aliran'].filter(Boolean).join(' ')} ref={wadah} role="group" aria-label={t('hitung.pohon_keluarga')}>
-        {garis.bingkai.map(({ kiri, atas, lebar, tinggi, label }) => (
-          <div key={`${kiri}-${atas}`} className="bingkai-saudara" aria-hidden="true" style={{ left: kiri, top: atas, width: lebar, height: tinggi }}>{label && <span>{label}</span>}</div>
+        {garis.bingkai.map(({ kiri, atas, lebar, tinggi, label }, urutan) => (
+          <div key={`${kiri}-${atas}-${urutan}`} className="bingkai-saudara" aria-hidden="true" style={{ left: kiri, top: atas, width: lebar, height: tinggi }}>{label && <span>{label}</span>}</div>
         ))}
         <svg className="garis-pohon" aria-hidden="true">
           <path d={garis.jalur} pathLength={1} />
-          {garis.cincin.map(([x, y]) => <circle key={`${x}-${y}`} cx={x} cy={y} r={5} />)}
+          {garis.cincin.map(([x, y], urutan) => <circle key={`${x}-${y}-${urutan}`} cx={x} cy={y} r={5} />)}
         </svg>
         {panah.length > 0 && (
           <svg className="panah-pohon" aria-hidden="true" key={langkah?.ketukan}>

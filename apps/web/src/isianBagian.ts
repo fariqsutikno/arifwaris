@@ -51,7 +51,7 @@ export function tambahBaris(kasus: Kasus, bagian: Bagian, kunci: KunciAhliWaris,
 export function tambahAnakBernama(kasus: Kasus, idOrangTua: IdOrang, jenisKelamin: 'L' | 'P', nama: string): Kasus {
   const hasil = tambahBaris(kasus, buatBagian('anak', idOrangTua), jenisKelamin === 'L' ? 'ANAK_LK' : 'ANAK_PR');
   const id = orangBaruDi(kasus.graf, hasil.graf);
-  return id ? { ...hasil, graf: ubahNama(hasil.graf, id, nama) } : hasil;
+  return id ? { ...hasil, graf: ubahNama(hasil.graf, id, nama.trim()) } : hasil;
 }
 
 /** Membuang baris kosong terakhir (tanpa nama dan tanpa keadaan); null bila tidak ada yang kosong. */

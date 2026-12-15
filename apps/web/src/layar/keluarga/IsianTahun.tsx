@@ -4,7 +4,7 @@
 
 import { useState } from 'react';
 import type { TanggalKira } from '../../kasus';
-import { t } from '../../terjemah';
+import { angkaLatin, t } from '../../terjemah';
 
 const PANJANG_TAHUN = 4;
 const TAHUN_TERAWAL = 1900;
@@ -14,7 +14,7 @@ interface Props { label: string; petunjuk?: string; contoh?: string; fokus?: boo
 export function IsianTahun({ label, petunjuk, contoh, fokus, nilai, saatUbah }: Props) {
   const [teks, setTeks] = useState(nilai ? String(nilai.tahun) : '');
   const ubahTeks = (mentah: string) => {
-    const angka = mentah.replace(/\D/g, '').slice(0, PANJANG_TAHUN);
+    const angka = angkaLatin(mentah).replace(/\D/g, '').slice(0, PANJANG_TAHUN);
     setTeks(angka);
     saatUbah(tahunWajar(angka) ? { tahun: Number(angka), kiraKira: false } : undefined);
   };

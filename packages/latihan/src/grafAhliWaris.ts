@@ -96,11 +96,17 @@ export function hapusAhliWaris(graf: GrafKeluarga, idOrang: IdOrang): GrafKeluar
 
 export type Hasil = { graf: GrafKeluarga; idOrang: IdOrang };
 
-/** Nama opsional seseorang; string kosong menghapus nama. */
+/** Karakter kontrol dan penimpa arah tulis (U+202A-202E, U+2066-2069): tak terlihat, bisa menipu tampilan nama [LAB-096]. */
+const KARAKTER_TAK_TERLIHAT = /[\u0000-\u001F\u007F-\u009F\u200E\u200F\u202A-\u202E\u2066-\u2069]/g;
+
+/**
+ * Nama opsional seseorang; string kosong atau hanya spasi menghapus nama. Spasi di ujung dibiarkan supaya orang bisa mengetik
+ * "Ahmad Fulan" (nilai kotak isian kembali dari sini, jadi spasi yang dipangkas hilang sebelum huruf berikutnya).
+ */
 export function ubahNama(graf: GrafKeluarga, idOrang: IdOrang, nama: string): GrafKeluarga {
   const { nama: _lama, ...tanpaNama } = graf.orang[idOrang]!;
-  const namaBersih = nama.trim();
-  return { ...graf, orang: { ...graf.orang, [idOrang]: namaBersih ? { ...tanpaNama, nama: namaBersih } : tanpaNama } };
+  const namaBersih = nama.replace(KARAKTER_TAK_TERLIHAT, '');
+  return { ...graf, orang: { ...graf.orang, [idOrang]: namaBersih.trim() ? { ...tanpaNama, nama: namaBersih } : tanpaNama } };
 }
 
 /** `sebagaiPenghubung`: dipakai saat jenis ini hanya dibutuhkan sebagai induk/orang tua. */
