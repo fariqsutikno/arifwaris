@@ -11493,7 +11493,7 @@
   {
    "kunci": "hitung.selesai_total_soal_hitung",
    "halaman": "hitung",
-   "id": "{selesai}/{total} soal hitung",
+   "id": "{selesai}/{total} soal pilihan",
    "ar": "{selesai}/{total} تمارين",
    "versiTerbit": 598
   },
@@ -33138,6 +33138,13 @@
    "kunci": "umum.terjemah_sebagian",
    "halaman": "umum",
    "id": "terjemahan sebagian",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "beranda.soal_bank_dikerjakan",
+   "halaman": "beranda",
+   "id": "{jumlah} soal dari bank sudah dikerjakan.",
    "ar": null,
    "versiTerbit": 873
   }

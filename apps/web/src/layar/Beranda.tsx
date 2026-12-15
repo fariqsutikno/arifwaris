@@ -5,6 +5,7 @@
 import { useEffect, useRef, type CSSProperties } from 'react';
 import { daftarFaq, daftarPelajaran, daftarSoalHitung } from '../konten/sumber';
 import { bacaSemuaIsianSoal, hitungTerisi } from '../isianSoal';
+import { hitungDikerjakanBank } from '../bank/dikerjakanBank';
 import { judulSoalTampil } from './belajar/judulSoal';
 import { judulTopik } from './belajar/KuisKonsep';
 import { soalTerputus } from './belajar/statusSoal';
@@ -23,17 +24,17 @@ import { angka, panah, t } from '../terjemah';
 import { VERSI_APLIKASI } from '../versi';
 
 const JUMLAH_TANYA = 3;
-// Situs pribadi masih PLACEHOLDER (tebakan), ganti dengan akun asli; nama tanpa situs tampil sebagai teks biasa.
+// Hanya tautan yang sudah terverifikasi boleh diberi `situs`; tautan pribadi tebakan dicabut (BRD-002), nama tanpa situs tampil teks biasa.
 const KAMPUS = { nama: "STDI Imam Syafi'i Jember", situs: 'https://stdiis.ac.id' };
 const TIM: { nama: string; peran: string; situs?: string }[] = [
-  { nama: t('beranda.fariq_bin_sutikno'), peran: t('beranda.menulis_kodenya'), situs: 'https://github.com/fariqsutikno' },
-  { nama: t('beranda.ridha_ar_rasyid'), peran: 'mengujinya', situs: 'https://www.linkedin.com/in/ridha-ar-rasyid' },
-  { nama: t('beranda.muhammad_fatih_ikhsan'), peran: t('beranda.menjaga_ilmunya'), situs: 'https://www.instagram.com/muhammadfatihikhsan' },
-  { nama: t('beranda.riyan_maulana_sidiq'), peran: t('beranda.menjaga_ilmunya'), situs: 'https://www.instagram.com/riyanmaulanasidiq' },
+  { nama: t('beranda.fariq_bin_sutikno'), peran: t('beranda.menulis_kodenya') },
+  { nama: t('beranda.ridha_ar_rasyid'), peran: 'mengujinya' },
+  { nama: t('beranda.muhammad_fatih_ikhsan'), peran: t('beranda.menjaga_ilmunya') },
+  { nama: t('beranda.riyan_maulana_sidiq'), peran: t('beranda.menjaga_ilmunya') },
 ];
 const PEMBIMBING: { nama: string; situs?: string }[] = [
-  { nama: t('beranda.ustaz_muhammad_yassir_m_h'), situs: 'https://www.instagram.com/muhammadyassir' },
-  { nama: t('beranda.ustaz_arif_husnul_khuluq_m_h'), situs: 'https://www.instagram.com/arifhusnulkhuluq' },
+  { nama: t('beranda.ustaz_muhammad_yassir_m_h') },
+  { nama: t('beranda.ustaz_arif_husnul_khuluq_m_h') },
 ];
 
 interface PropsBeranda {
@@ -52,6 +53,7 @@ export function Beranda({ kasusTerakhir, saatKeHitung, saatCoba, saatKerjakanSoa
   const jumlahSelesai = daftarPelajaran().filter(pelajaran => selesai.has(pelajaran.slug)).length;
   const berikutnya = daftarPelajaran().find(pelajaran => !selesai.has(pelajaran.slug));
   const soalSelesai = daftarSoalHitung().filter(soal => bacaProgresLatihan('hitung')[soal.kode]).length;
+  const soalBankSelesai = hitungDikerjakanBank(bacaProgresLatihan('hitung')).total;
   const isianSoal = bacaSemuaIsianSoal();
   const soalTerputusTerbaru = soalTerputus(daftarSoalHitung(), bacaProgresLatihan('hitung'), isianSoal)[0];
   const kuisTerakhir = bacaAktivitas().find(aktivitas => aktivitas.jenis === 'kuis');
@@ -115,8 +117,9 @@ export function Beranda({ kasusTerakhir, saatKeHitung, saatCoba, saatKerjakanSoa
           <span className="label-langkah">{t('umum.latihan')}</span>
           <b className="judul-ubin">{t('hitung.selesai_total_soal_hitung', { selesai: soalSelesai, total: daftarSoalHitung().length })}</b>
           <span className="bar-progres" aria-hidden="true"><span style={{ width: `${(soalSelesai / Math.max(1, daftarSoalHitung().length)) * 100}%` }} /></span>
+          {soalBankSelesai > 0 && <span className="keterangan">{t('beranda.soal_bank_dikerjakan', { jumlah: angka(String(soalBankSelesai)) })}</span>}
           <span className="keterangan">{kuisTerakhir ? t('hitung.kuis_terakhir_judul_skor_skor', { judul: kuisTerakhir.judul, skor: kuisTerakhir.hasil ?? '' }) : t('beranda.belum_ada_kuis_yang_dikerjakan')}</span>
-          <span className="aksi-status">{soalSelesai === 0 && !kuisTerakhir ? t('beranda.mulai_latihan') : t('beranda.lanjutkan_latihan')} {panah()}</span>
+          <span className="aksi-status">{soalSelesai === 0 && soalBankSelesai === 0 && !kuisTerakhir ? t('beranda.mulai_latihan') : t('beranda.lanjutkan_latihan')} {panah()}</span>
         </a>
         <section className="ubin ubin-tanya" style={{ '--i': 3 } as CSSProperties} aria-labelledby="judul-tanya">
           <h2 id="judul-tanya" className="label-langkah">{t('beranda.dari_faq')}</h2>
