@@ -313,13 +313,28 @@ Format baris selesai: `- [x] Txxx ... — commit abc1234 · cek: #/rute langkah 
 - [x] T098a Penandaan selesai pelajaran (BLJ-010)
   Selesai: fab025d5 · gulir ke dasar dan 'Berikutnya' tidak lagi menandai selesai; tautan teks 'Tandai pelajaran ini selesai' di bawah navigasi · cek: #/belajar/<pelajaran> → Berikutnya → kembali: belum selesai; klik Tandai → sidebar bertambah. Diksi baru: belajar.tandai_selesai, belajar.sudah_ditandai_selesai. Belum: selesai juga lewat kuis lulus, pemisahan 'dibaca' vs 'dikuasai', XP setengah (usul laporan, keputusan produk).
 - [ ] T098b 🧠 Bank kuis 227 soal: sebar kunci, 4 pilihan untuk menengah ke atas, acak urutan pilihan (BLJ-018). Menyentuh penilaian server per indeks dan teks pembahasan; butuh rancangan dulu
-- [ ] T099 🧠 41 soal di 10-1..10-4 dan modul 12-15 (19 pel / 12-2 tanzil, tabel dan soal ke-3 — BLJ-021, BLJ-022
-- [ ] T100 Soal 14-5, 12-4, 15-x, 10-1, 13-3 / 1-4 hibah dan harta bersama — BLJ-023, BLJ-025
-- [ ] T101 Modul 12-15 (19 pelajaran) / 20 pelajaran berblok kasus-berkas — BLJ-027, BLJ-028
-- [ ] T102 Tabel pelajaran di HP (390), contoh #/belajar / Pohon materi (Belajar 11–15) — BLJ-034, BLJ-036
-- [ ] T103 🧠 Belajar, "Daftar materi" (laci, ≤860 px) / Berkas pelajaran sumber (55) — BLJ-038, BLJ-039
-- [ ] T104 🧠 Pelajaran tahap hitung (7-2, 6-3, 6-1, 6-2, 7 / Pelajaran sumber, tooltip istilah — BLJ-040, BLJ-041
-- [ ] T105 Pelajaran snapshot 1-1 "Apa itu faraidh?" (pe — BLJ-042
+- [x] T099a Paman seibu di 12-1 dan 12-2 (BLJ-022)
+  Selesai: 3a2d4bd4, 4a541d37 · 'saudara seibu dari ayah (paman seibu)' pada kemunculan pertama dan di tabel/soal ke-3 12-2 · cek: konten/materi/modul-12/12-2-tanzil.md
+- [!] T099b 🧠 Tulis ulang umpan dan pembahasan templat 37 soal modul 10 dan 12-15, hapus blok `dasar` generik, tujuan/ringkasan per pelajaran (BLJ-021)
+  Keputusan: Perlu kalimat alasan fikih baru per soal (±37 soal, 17 berkas) yang tidak tertulis verbatim di docs/kb. Usul: Opus/GPT menulis satu kalimat alasan per soal dari bab KB di `rujukan:` masing-masing, pemilik meninjau; Sonnet lalu memasukkan ke md dan menjalankan `pnpm materi:cek`. Setuju pembagian ini?
+- [x] T100 Stem soal fragmen dan istilah tanpa definisi, 1-4 gono-gini (BLJ-023, BLJ-025)
+  Selesai: 92b74be7 · stem 14-5 (2), 12-4, 13-3, 15-2, 15-3 jadi kalimat tanya lengkap; 10-1 mendefinisikan unit saudara; 7-1 mendefinisikan simpanan; 1-4 punya paragraf gono-gini + KHI 96-97 (kalimat dari docs/kb/19 baris 36-37, ditandai 'hukum positif, bukan fikih'). Kelas D sudah didefinisikan di 13-3.
+- [x] T101a Glosarium modul 12-15 dan tooltip (BLJ-027)
+  Selesai: 553ce849, c7d38b1d, 70001e82 · docs/kb/15_glosarium.md + gharqa, tharif, taqdir, laqith, sabq, jihah (arti awam dari bab 13a-13d, 14, 05) dan sinonim 'khuntsa'; tooltip pertama per pelajaran di modul 12-15 (12 pelajaran tanpa tooltip kini punya). Tes content hijau, materi:cek 0 peringatan. Catatan: padanan Arab entri baru perlu dicek pemilik.
+- [ ] T101b Angka hasil contoh `kasus-berkas` tak tampil di teks, contoh dipakai ulang (BLJ-028; 20 pelajaran, tabel angka per pelajaran dicocokkan ke engine)
+- [x] T102a Tabel pelajaran di HP (BLJ-034, BLJ-035)
+  Selesai: 7a468101 · kolom 'Per orang' disembunyikan awalnya di tabel contoh pelajaran bila semua kelompok satu orang; tabel dipadatkan ≤480 px · cek: 390 px #/belajar/8-1-ke-rupiah: tabel muat (274/276 px), kolom Nominal terlihat; 9-1 sama; 5-1 285/276; tabel dengan kelompok bersama tetap 324/276 (kolom Per orang perlu).
+- [ ] T102b Pohon mini hanya-baca di blok contoh dan Simulasi 55 pelajaran, peraga di 11.x-14.x (BLJ-036, BLJ-037; fitur baru, butuh rancangan)
+- [x] T103a Laci 'Daftar materi' (BLJ-038)
+  Selesai: 64897aaf · laci terbuka = role dialog + aria-modal, gulir latar terkunci, fokus kembali ke tombol 'Daftar materi' setelah Esc/tirai/tutup · cek: 390 px #/belajar/1-1-apa-itu-faraidh → Daftar materi → Esc: fokus di tombol pemicu. Belum: Back dari laci terbuka (butuh entri riwayat; akan ikut komponen Dialog GAY-052..060) dan jebakan Tab.
+- [!] T103b 🧠 Pecah kalimat >25 kata di 62 paragraf berkas pelajaran sumber (BLJ-039)
+  Keputusan: Menulis ulang prosa 2-1, 2-3, 3-1, 3-3, 3-4, 4-2, 6-2, 11-4 bisa menggeser makna hukum; belum disentuh. Usul: dikerjakan per pelajaran oleh Opus/GPT dengan diff ditinjau pemilik. Setuju?
+- [x] T104a Tooltip istilah di pelajaran sumber (BLJ-041)
+  Selesai: c7d38b1d, 70001e82, acc2f353 · 12 pelajaran (12-4, 13-3, 14-2..14-7, 15-1..15-4) kini bertooltip; tahap hitung 6-1..6-3, 7-1, 7-2 juga ditambah.
+- [!] T104b 🧠 Kepadatan istilah tahap hitung: satu istilah baru per paragraf di 7-2, 6-3, 6-1, 6-2, 7-1 (BLJ-040 sisa)
+  Keputusan: Tooltip sudah ditambah (acc2f353); mengurangi kepadatan butuh penulisan ulang paragraf. Usul: Opus menulis ulang paragraf pembuka 7-2 dan 6-x per istilah dulu sebagai contoh, pemilik menilai gayanya. Setuju?
+- [o] T105 Pelajaran snapshot 1-1 'Apa itu faraidh?' (BLJ-042)
+  Dikerjakan pemilik: `apps/web/src/snapshot.json` adalah ekspor DB (isi lama: video placeholder, 'Faraidh adalah bentuk jamak…', perluCek). Berkas sumber `konten/materi/modul-01/1-1-apa-itu-faraidh.md` sudah membuka dengan kisah keluarga (+ T096a). Perlu `pnpm materi:impor` ke DB lalu terbitkan ulang snapshot; agen tidak menulis ke Supabase.
 - [ ] T106 Kuis konsep, mode ujian, "Selesaikan" / Sesi kuis, muat ulang — LAT-001, LAT-002
 - [ ] T107 Kuis mode ujian, hasil / Kuis mode "langsung" — LAT-003, LAT-004
 - [ ] T108 🧠 Soal acak (pratinjau) / Soal hitung, tangga bantuan — LAT-005 ⏸, LAT-006
