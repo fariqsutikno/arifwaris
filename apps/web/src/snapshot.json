@@ -18631,34 +18631,6 @@
    "versiTerbit": 873
   },
   {
-   "kunci": "notifikasi.peringkat_naik_judul",
-   "halaman": "notifikasi",
-   "id": "Kamu naik ke peringkat {peringkat}",
-   "ar": null,
-   "versiTerbit": 873
-  },
-  {
-   "kunci": "notifikasi.peringkat_naik_isi",
-   "halaman": "notifikasi",
-   "id": "Sebelumnya peringkat {dulu} di papan pekan ini.",
-   "ar": null,
-   "versiTerbit": 873
-  },
-  {
-   "kunci": "notifikasi.peringkat_turun_judul",
-   "halaman": "notifikasi",
-   "id": "Peringkatmu turun ke {peringkat}",
-   "ar": null,
-   "versiTerbit": 873
-  },
-  {
-   "kunci": "notifikasi.peringkat_turun_isi",
-   "halaman": "notifikasi",
-   "id": "Sebelumnya peringkat {dulu} di papan pekan ini. Satu soal lagi bisa mengejarnya.",
-   "ar": null,
-   "versiTerbit": 873
-  },
-  {
    "kunci": "notifikasi.konten_judul",
    "halaman": "notifikasi",
    "id": "Ada konten baru",
