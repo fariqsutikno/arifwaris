@@ -89,3 +89,14 @@ describe('teksKelompok (HSL-176)', () => {
     expect(teksKelompok('saudara', 'SAUDARA_KANDUNG')).toBe(teksKelompok('saudara'));
   });
 });
+
+describe('terhalang pada kasus mafqud (T283)', () => {
+  it('anak mafqud bukan penghalang: yang menghalangi hanya anak yang pasti hidup', () => {
+    const dasar = buat(['ISTRI', 'ANAK_LK', 'ANAK_LK', 'SAUDARI_SEIBU'], { kotor: 100_000_000n, tajhiz: 0n, hutang: 0n, wasiat: 0n });
+    const [idMafqud] = Object.values(dasar.graf.orang).filter(orang => orang.idAyah === 'PEWARIS' && orang.jenisKelamin === 'L').map(orang => orang.id);
+    const kasus = { ...dasar, graf: { ...dasar.graf, orang: { ...dasar.graf.orang, [idMafqud!]: { ...dasar.graf.orang[idMafqud!]!, nama: 'Si Hilang', statusHidup: 'mafqud' as const } } } };
+    const saudari = ringkas(kasus, jalankan(kasus)).terhalang.find(orang => orang.kunci === 'SAUDARI_SEIBU');
+    expect(saudari).toBeDefined();
+    expect(saudari!.alasan).not.toMatch(/Si Hilang/);
+  });
+});

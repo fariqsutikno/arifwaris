@@ -235,7 +235,7 @@ function ringkasTaqdir(kasus: Kasus, hasil: TaqdirOk, jenis: 'taqdir' | 'menungg
   return {
     jenis, penerima, penyebut: hasil.jamiah,
     // Terhalang hanya bila terhalang di semua kemungkinan.
-    terhalang: menurutKelompok(daftarTerhalang(graf, hasil.daftarDunia[0]!.statusOrang).filter(o => !tidakMenerima.has(o.id)
+    terhalang: menurutKelompok(daftarTerhalang(graf, hasil.daftarDunia[0]!.statusOrang, hasil.daftarDunia.map(dunia => dunia.statusOrang)).filter(o => !tidakMenerima.has(o.id)
       && hasil.daftarDunia.every(dunia => ['mahjub', 'mamnu'].includes(dunia.statusOrang[o.id]?.jenis ?? '')))),
     tirkah: langkahTirkah(hasil.jejak),
     sisaPembulatan: hasil.pembulatan.sisaPembulatan,
@@ -393,12 +393,16 @@ function langkahTirkah(jejak: LangkahJejak[]): LangkahTirkah {
   return langkah;
 }
 
-function daftarTerhalang(graf: GrafKeluarga, statusOrang: Record<IdOrang, StatusOrang>): Terhalang[] {
+/** `semuaKemungkinan`: pada taqdir, penghalang hanya yang menghalangi di semua kemungkinan; orang yang belum pasti (mafqud, haml) bukan penghalang, bagiannya ditahan (13.0b). */
+function daftarTerhalang(graf: GrafKeluarga, statusOrang: Record<IdOrang, StatusOrang>, semuaKemungkinan: Array<Record<IdOrang, StatusOrang>> = [statusOrang]): Terhalang[] {
   return Object.entries(statusOrang).flatMap(([id, status]): Terhalang[] => {
     if (graf.orang[id]?.penghubung || (status.jenis !== 'mahjub' && status.jenis !== 'mamnu')) return [];
     const kunci = kunciDari(status);
+    const penghalangTetap = status.jenis === 'mahjub'
+      ? status.oleh.filter(idLain => semuaKemungkinan.every(dunia => { const lain = dunia[id]; return lain?.jenis === 'mahjub' && lain.oleh.includes(idLain); }))
+      : [];
     const alasan = status.jenis === 'mahjub'
-      ? t('hitung.terhalang_oleh_oleh', { oleh: status.oleh.map(idLain => namaOrang(graf, statusOrang, idLain)).join(t('umum.dan')) })
+      ? t('hitung.terhalang_oleh_oleh', { oleh: (penghalangTetap.length ? penghalangTetap : status.oleh).map(idLain => namaOrang(graf, statusOrang, idLain)).join(t('umum.dan')) })
       : t('hitung.tidak_mewarisi_karena_alasan', { alasan: ALASAN_MANI[status.mani] });
     return [{ id, nama: namaOrang(graf, statusOrang, id), kunci, kelompok: kelompokDari(kunci), alasan }];
   });
