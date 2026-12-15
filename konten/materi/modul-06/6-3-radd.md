@@ -71,9 +71,9 @@ rujukan: R09-8, R09-9
 
 ## Tanpa suami atau istri
 
-Pada kasus pembuka, anak perempuan mempunyai 3 saham dan ibu 1 saham dari ashl 6. Jumlah 4 saham menjadi dasar radd: anak perempuan menerima 3/4 dan ibu 1/4. Sisa tidak dibagi sama rata, sebab perbandingan hak awal 3:1 tetap dijaga.
+Pada kasus pembuka, anak perempuan mempunyai 3 [[saham|saham]] dan ibu 1 saham dari ashl 6. Jumlah 4 saham menjadi dasar radd: anak perempuan menerima 3/4 dan ibu 1/4. Sisa tidak dibagi sama rata, sebab perbandingan hak awal 3:1 tetap dijaga.
 
-Jika hanya satu orang yang berhak atas radd, ia menerima seluruh harta melalui fardh dan radd. Jika penerimanya beberapa orang dari satu jenis, misalnya tiga anak perempuan, seluruh harta dibagi rata kepada mereka. Jika beberapa jenis, seperti anak perempuan dan ibu pada pembuka, pertahankan perbandingan saham masing-masing jenis.
+Jika hanya satu orang yang berhak atas radd, ia menerima seluruh harta melalui [[fardh|fardh]] dan radd. Jika penerimanya beberapa orang dari satu jenis, misalnya tiga anak perempuan, seluruh harta dibagi rata kepada mereka. Jika beberapa jenis, seperti anak perempuan dan ibu pada pembuka, pertahankan perbandingan saham masing-masing jenis.
 
 Bagian anak perempuan berubah dari 1/2 menjadi 3/4 karena tambahan radd. Ini tidak berarti fardh anak perempuan berubah menjadi 3/4. Bedakan hak pasti awal dengan hasil akhir setelah sisa dikembalikan.
 
@@ -88,7 +88,7 @@ Suami atau istri mengambil fardh terlebih dahulu dan tidak ikut menerima tambaha
 
 Misalnya, suami bersama anak perempuan dan cucu perempuan: suami tetap mendapat 1/4. Sisa 3/4 dibagi kepada anak perempuan dan cucu perempuan dengan perbandingan fardh 1/2:1/6, yaitu 3:1. Hasil akhirnya suami 4, anak perempuan 9, dan cucu perempuan 3 dari 16. Suami tidak mendapat tambahan, sedangkan kedua penerima radd membagi sisa menurut hak awalnya.
 
-Jika selain pasangan hanya ada satu penerima radd, orang itu mengambil seluruh sisa. Jika beberapa penerima satu jenis, sisa dibagi rata dan mungkin memerlukan tashih. Jika berbeda jenis, buat perbandingan saham mereka dahulu. Lab memperlihatkan bagaimana bagian pasangan dan bagian penerima radd disatukan menjadi penyebut akhir.
+Jika selain pasangan hanya ada satu penerima radd, orang itu mengambil seluruh sisa. Jika beberapa penerima satu jenis, sisa dibagi rata dan mungkin memerlukan [[tashih|tashih]]. Jika berbeda jenis, buat perbandingan saham mereka dahulu. Lab memperlihatkan bagaimana bagian pasangan dan bagian penerima radd disatukan menjadi penyebut akhir.
 
 ```peraga
 judul: Bandingkan sebelum dan sesudah radd

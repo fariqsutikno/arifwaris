@@ -47,7 +47,7 @@ Persoalan ini diajukan kepada 'Umar bin al-Khaththab. Beliau memutuskan bahwa ti
 didahulukan. Penyebutnya diperbesar menjadi 7 sehingga bagian semua ahli waris berkurang secara sebanding dengan
 hak masing-masing.
 
-Bagian dua saudari berasal dari ayat kalalah. Cari sendiri kata kuncinya:
+Bagian dua saudari berasal dari ayat [[kalalah|kalalah]]. Cari sendiri kata kuncinya:
 
 ```ayat
 sumber: An-Nisa’ 176 (potongan)
@@ -75,7 +75,7 @@ Ibnu 'Abbas menyelisihi keputusan 'Umar setelah 'Umar wafat. Pendapat itu tidak 
 
 ### Definisi
 
-Secara istilah, [[aul|'aul]] adalah keadaan ketika jumlah saham melebihi penyebut bersama sehingga bagian setiap
+Secara istilah, [[aul|'aul]] adalah keadaan ketika jumlah [[saham|saham]] melebihi penyebut bersama sehingga bagian setiap
 ahli waris berkurang secara sebanding. Cara menyelesaikannya adalah dengan menjumlahkan seluruh saham, lalu
 menjadikan hasilnya sebagai penyebut baru. Saham setiap ahli waris tetap, sedangkan penyebutnya berubah.
 
@@ -232,7 +232,7 @@ penjelasan: Saham 3 + 4 + 4 + 16 = 27 dari penyebut 24. Istri 1/8 menjadi 3/27, 
 
 **Asal nama:** kasus ini pernah ditanyakan kepada 'Ali bin Abi Thalib. Beliau langsung menjawab bahwa bagian
 seperdelapan milik istri telah berubah menjadi sepersembilan. Sebagian riwayat menyebutkan bahwa pertanyaan
-tersebut diajukan ketika beliau berada di atas mimbar. Karena itu, kasus ini dikenal sebagai al-Minbariyyah.
+tersebut diajukan ketika beliau berada di atas mimbar. Karena itu, kasus ini dikenal sebagai al-[[minbariyyah|Minbariyyah]].
 
 ```dasar
 Fatwa 'Ali diriwayatkan oleh al-Baihaqi dan Ibnu Abi Syaibah tanpa menyebut mimbar. Keterangan tentang mimbar terdapat pada sebagian jalur riwayat dan disebutkan dalam Raudhah ath-Thalibin.

@@ -27,7 +27,7 @@ Nisab arba' | empat cara membandingkan dua bilangan
 
 ## Gambaran masalah
 
-Empat istri berbagi satu saham, sedangkan tiga saudara kandung berbagi tiga saham. Saham saudara sudah bulat per orang; saham para istri belum. Kita perlu memperbesar ukuran hitungan tanpa mengubah hak mereka.
+Empat istri berbagi satu [[saham|saham]], sedangkan tiga saudara kandung berbagi tiga saham. Saham saudara sudah bulat per orang; saham para istri belum. Kita perlu memperbesar ukuran hitungan tanpa mengubah hak mereka.
 
 ```tebak
 tanya: Hitung dulu: satu saham harus dibagi rata kepada empat istri, dan tiga saham sudah pas untuk tiga saudara. Seluruh saham dikalikan berapa agar semua bulat?
@@ -142,7 +142,7 @@ rujukan: R10-5
 
 ## Memakai hubungan di tempat yang tepat
 
-Empat hubungan tidak hanya muncul pada tashih. Pada [[>6-1-ashlul-masalah]], kita menggabungkan penyebut bagian pasti untuk menemukan ashl. Pada [[>6-3-radd]], penyebut bagian pasangan dan perbandingan penerima radd juga perlu disatukan. Hak fikihnya telah ditentukan lebih dahulu; hubungan bilangan menjaga hitungannya tepat dan sekecil mungkin.
+Empat hubungan tidak hanya muncul pada tashih. Pada [[>6-1-ashlul-masalah]], kita menggabungkan penyebut bagian pasti untuk menemukan ashl. Pada [[>6-3-radd]], penyebut bagian pasangan dan perbandingan penerima [[radd|radd]] juga perlu disatukan. Hak fikihnya telah ditentukan lebih dahulu; hubungan bilangan menjaga hitungannya tepat dan sekecil mungkin.
 
 ```cara-berpikir
 Apakah salah satu bilangan 1? -> gunakan kaidah tabayun

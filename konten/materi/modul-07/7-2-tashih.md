@@ -27,7 +27,7 @@ Tashih | membuat saham setiap orang bulat
 
 ## Gambaran masalah
 
-Seorang laki-laki wafat meninggalkan istri dan dua saudara kandung. Dari ashl 4, istri mendapat 1 saham dan para saudara 3 saham. Tiga saham tidak dapat dibagi menjadi bilangan bulat kepada dua orang. Hak mereka benar, tetapi satuan hitungnya perlu diperbesar.
+Seorang laki-laki wafat meninggalkan istri dan dua saudara kandung. Dari ashl 4, istri mendapat 1 [[saham|saham]] dan para saudara 3 saham. Tiga saham tidak dapat dibagi menjadi bilangan bulat kepada dua orang. Hak mereka benar, tetapi satuan hitungnya perlu diperbesar.
 
 ```tebak
 tanya: Hitung dulu: tiga saham harus dibagi rata kepada dua saudara, dan satu saham milik istri harus ikut dikalikan. Seluruh saham dikalikan berapa?
@@ -48,7 +48,7 @@ harapan: ISTRI 2, SAUDARA_KANDUNG 6; ashl 8
 
 Pada kasus pembuka, kalikan ashl 4 dan semua saham dengan 2. Hasilnya penyebut 8, istri 2 saham, dan dua saudara bersama-sama 6 saham. Masing-masing saudara menerima 3 saham. Bagian istri 2/8 tetap sama dengan 1/4; masing-masing saudara 3/8.
 
-Tashih dilakukan setelah ashl, 'aul, atau radd diselesaikan. Ia bukan cara mengatasi jumlah bagian yang melebihi harta; persoalan tersebut sudah diselesaikan pada [[>6-2-aul]]. Tashih juga belum menjamin nominal rupiah tanpa pecahan, karena yang dibulatkan pada tahap ini adalah saham.
+Tashih dilakukan setelah ashl, [[aul|'aul]], atau [[radd|radd]] diselesaikan. Ia bukan cara mengatasi jumlah bagian yang melebihi harta; persoalan tersebut sudah diselesaikan pada [[>6-2-aul]]. Tashih juga belum menjamin nominal rupiah tanpa pecahan, karena yang dibulatkan pada tahap ini adalah saham.
 
 ```peraga
 judul: Bandingkan sebelum dan sesudah tashih
@@ -69,7 +69,7 @@ rujukan: R10-2
 
 ## Mencari pengali satu kelompok
 
-Bandingkan saham kelompok dengan [[ruus|ru'us]], yaitu jumlah kepala yang membagi saham tersebut. Pada kelompok sejenis yang berbagi rata, kepala sama dengan jumlah orang. Pada ashabah bil ghair, satu laki-laki dihitung dua dan satu perempuan dihitung satu; rasio 2:1 tetap dijaga.
+Bandingkan saham kelompok dengan [[ruus|ru'us]], yaitu jumlah kepala yang membagi saham tersebut. Pada kelompok sejenis yang berbagi rata, kepala sama dengan jumlah orang. Pada ashabah [[bil-ghair|bil ghair]], satu laki-laki dihitung dua dan satu perempuan dihitung satu; rasio 2:1 tetap dijaga.
 
 Jika pembagian sudah habis, kelompok itu tidak menyimpan pengali. Jika tidak habis, cari [[fpb|FPB]] saham dan kepala, lalu simpan kepala dibagi FPB. Bilangan simpanan itulah pengali minimal yang dibutuhkan kelompok.
 
@@ -81,7 +81,7 @@ Pada istri dan dua saudara, saham saudara 3 dan kepala 2 mempunyai FPB 1. Simpan
 
 Ibu bersama empat paman kandung mempunyai ashl 3: ibu 1 saham, paman 2 saham. Dua saham tidak habis dibagi empat orang. FPB 2 dan 4 adalah 2, sehingga simpan 4 ÷ 2 = 2. Tashih menjadi 6: ibu 2 saham, paman 4 saham, masing-masing satu.
 
-Jangan memakai rumus tadakhul “ambil yang besar” pada perbandingan saham 2 dengan kepala 4 ini. Kita sedang mencari kebutuhan pengali satu kelompok, bukan menggabungkan dua bilangan bebas. Pengalinya 2, bukan 4. [[>7-1-empat-hubungan-bilangan]] dipakai pada penggabungan simpanan beberapa kelompok.
+Jangan memakai rumus [[tadakhul|tadakhul]] “ambil yang besar” pada perbandingan saham 2 dengan kepala 4 ini. Kita sedang mencari kebutuhan pengali satu kelompok, bukan menggabungkan dua bilangan bebas. Pengalinya 2, bukan 4. [[>7-1-empat-hubungan-bilangan]] dipakai pada penggabungan simpanan beberapa kelompok.
 
 ```ingat
 judul: Cara mengingat: tiga langkah satu kelompok
