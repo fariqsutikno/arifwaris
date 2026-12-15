@@ -214,3 +214,13 @@ body.layar-hasil .halaman-hasil>.kaki-hasil{padding:14px var(--sisi) 0}
   .baris-info .lbl{grid-row:auto}
   .baris-info small{grid-column:1}
 }
+
+/* [VIS-008][VIS-020] Pohon layar penuh di HP: legenda di atas kalimat petunjuk (bukan menimpanya) dan tombol alat 44 px. */
+@media (max-width:560px){
+  .pohon-penuh-panggung .pohon-penuh-legenda{bottom:64px}
+  .pohon-penuh-atas .alat-bulat{width:44px;height:44px}
+}
+/* [VIS-008] Tabel lebar di HP: kolom nama tetap terlihat saat tabel digeser ke samping. */
+@media (max-width:560px){
+  .wadah-tabel table.faraidh :is(th,td):first-child,.wadah-tabel-materi table :is(th,td):first-child{position:sticky;inset-inline-start:0;z-index:1;background:var(--surface-raised)}
+}
