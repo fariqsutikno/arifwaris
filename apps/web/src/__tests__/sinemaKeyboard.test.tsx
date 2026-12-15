@@ -67,4 +67,14 @@ describe('Sinema: keyboard dan Lainnya', () => {
     fireEvent.keyDown(document.body, { key: 'Home' });
     expect(kemajuan(mode).endsWith(':0')).toBe(true);
   });
+
+  it('tab tersembunyi menjeda putar otomatis (HSL-136)', () => {
+    const mode = bukaSinema();
+    fireEvent.click(within(mode).getByRole('button', { name: /Putar/ }));
+    expect(within(mode).getByRole('button', { name: /Jeda/ })).toBeTruthy();
+    Object.defineProperty(document, 'hidden', { configurable: true, get: () => true });
+    act(() => { document.dispatchEvent(new Event('visibilitychange')); });
+    Object.defineProperty(document, 'hidden', { configurable: true, get: () => false });
+    expect(within(mode).getByRole('button', { name: /Putar/ })).toBeTruthy();
+  });
 });

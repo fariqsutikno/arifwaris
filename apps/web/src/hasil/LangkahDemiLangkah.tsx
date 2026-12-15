@@ -45,6 +45,8 @@ export function LangkahDemiLangkah({ linimasa: linimasaAsli, babak, ringkasanAkh
   const wadah = useRef<HTMLDivElement>(null);
   const linimasa = useMemo(() => (sembunyiNominal ? tutupRupiah(linimasaAsli) : linimasaAsli), [linimasaAsli, sembunyiNominal]);
   const urutan = useMemo(() => urutanLinimasa(linimasa), [linimasa]);
+  // HSL-137: peta sekali per linimasa, bukan findIndex tiap ruas tiap render.
+  const nomorDatarLangkah = useMemo(() => new Map(urutan.map((satu, nomor) => [`${satu.tahap}:${satu.langkah}`, nomor])), [urutan]);
   const [indeks, setIndeks] = useState(0);
   const [semua, setSemua] = useState(false);
   const [lainnyaTerbuka, setLainnyaTerbuka] = useState(false);
@@ -101,6 +103,13 @@ export function LangkahDemiLangkah({ linimasa: linimasaAsli, babak, ringkasanAkh
     else tungguBaca = window.setTimeout(lanjutkan, lamaBacaMs(teks, kecepatan));
     return () => { batalUcap?.(); window.clearTimeout(tungguBaca); window.clearTimeout(jedaBerikut); };
   }, [sinema, bermain, indeks, kecepatan, suaraNyala, adaSuara, merekam, lainnyaTerbuka, lapisan, linimasa, posisi.tahap, posisi.langkah, terakhir]);
+
+  // HSL-136: tab di latar tak boleh terus bersuara; merekam dikecualikan (tangkapan tab tetap berjalan sampai selesai).
+  useEffect(() => {
+    const jedaBilaTersembunyi = () => { if (document.hidden && !rekaman.current) setBermain(false); };
+    document.addEventListener('visibilitychange', jedaBilaTersembunyi);
+    return () => document.removeEventListener('visibilitychange', jedaBilaTersembunyi);
+  }, []);
 
   // Bar bawah memudar setelah diam, hanya saat diputar; gerak atau ketukan memunculkannya lagi.
   useEffect(() => {
@@ -223,7 +232,7 @@ export function LangkahDemiLangkah({ linimasa: linimasaAsli, babak, ringkasanAkh
             <button key={nomor} type="button" className="ruas" style={{ flex: satu.langkah.length }} onClick={() => keTahap(nomor)}
               aria-label={`${t('langkah.tahap_dari', { nomor: angka(String(nomor + 1)), total: angka(String(linimasa.tahap.length)) })}: ${satu.judul}`}>
               {satu.langkah.map((_, langkah) => {
-                const nomorDatar = urutan.findIndex(p => p.tahap === nomor && p.langkah === langkah);
+                const nomorDatar = nomorDatarLangkah.get(`${nomor}:${langkah}`)!;
                 return <i key={langkah} className={nomorDatar < indeks ? 'lewat' : nomorDatar === indeks ? 'kini' : undefined} />;
               })}
             </button>
