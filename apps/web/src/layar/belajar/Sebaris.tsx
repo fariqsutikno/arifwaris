@@ -1,17 +1,21 @@
 // Potongan sebaris materi → elemen React: istilah jadi tooltip glosarium, kode rujukan jadi chip Dalil (buka lembar dalil),
 // tautan antarpelajaran jadi chip bernomor + judul tujuan, tautan bagian jadi chip nomor yang menggeser ke bagian itu.
 
-import { Fragment } from 'react';
+import { createContext, Fragment, useContext } from 'react';
 import type { Potongan } from '@waris/content';
 import { cariPelajaran } from '../../konten/sumber';
 import { tautanBelajar } from '../../rute';
-import { angka } from '../../terjemah';
+import { angka, t } from '../../terjemah';
 import { Ikon } from '../../ui/Ikon';
 import { Istilah } from '../../ui/Tooltip';
 import { ChipDalil } from './ChipDalil';
 import { idBagian, keBagian, nomorTampil } from './DaftarIsi';
 
+/** Judul bagian pelajaran yang sedang dibuka (nomor → judul), supaya tautan bagian terbaca "bagian Hirman", bukan kode "05" (BLJ-007). */
+export const JudulBagianKonteks = createContext<ReadonlyMap<string, string>>(new Map());
+
 export function Sebaris({ isi }: { isi: Potongan[] }) {
+  const judulBagian = useContext(JudulBagianKonteks);
   return (
     <>
       {isi.map((potongan, urutan) => {
@@ -25,7 +29,9 @@ export function Sebaris({ isi }: { isi: Potongan[] }) {
           case 'tautanBagian': return (
             <a key={urutan} className="tautan-bab tautan-bagian-sebaris" href={`#${idBagian(potongan.bagian)}`}
               onClick={kejadian => { kejadian.preventDefault(); keBagian(idBagian(potongan.bagian)); }}>
-              {potongan.teks ?? angka(nomorTampil(potongan.bagian))}
+              {potongan.teks ?? (judulBagian.has(potongan.bagian)
+                ? t('belajar.lihat_bagian_judul', { judul: judulBagian.get(potongan.bagian)! })
+                : t('belajar.lihat_bagian_nomor', { nomor: angka(nomorTampil(potongan.bagian)) }))}
             </a>
           );
         }

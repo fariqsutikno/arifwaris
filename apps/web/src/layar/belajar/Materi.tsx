@@ -16,7 +16,7 @@ import { bacaPelajaranSelesai, tandaiPelajaranSelesai } from '../../progres';
 import { tautanBelajar, tautanContoh } from '../../rute';
 import { KartuSoalKuis } from './KartuSoalKuis';
 import { angka, panah, panahMundur, t } from '../../terjemah';
-import { Sebaris } from './Sebaris';
+import { JudulBagianKonteks, Sebaris } from './Sebaris';
 import { TombolBukaKasus } from './TombolBukaKasus';
 import { Bagikan } from '../../ui/Bagikan';
 import { Ikon } from '../../ui/Ikon';
@@ -61,8 +61,10 @@ export function Materi({ slug }: { slug: string }) {
   // Nomor bagian (2, 2b) dari satu fungsi yang sama dengan pemeriksa materi; jadi jangkar dan label judul.
   const nomorJudul = new Map(nomorBagian(pelajaran.blok).map(bagian => [bagian.indeksBlok, bagian.nomor]));
   const nomorSoal = nomorUrutSoal(pelajaran.blok);
+  const judulBagian = new Map(nomorBagian(pelajaran.blok).map(bagian => [bagian.nomor, bagian.judul.map(potongan => ('teks' in potongan ? potongan.teks ?? '' : '')).join('')]));
 
   return (
+    <JudulBagianKonteks.Provider value={judulBagian}>
     <div className="halaman-beranda halaman-materi">
       <header className="hero-materi" ref={banner}>
         <div className="baris-hero-materi">
@@ -97,6 +99,7 @@ export function Materi({ slug }: { slug: string }) {
       <RailIsi bagian={bagian} aktif={posisi.aktif} />
       </div>
     </div>
+    </JudulBagianKonteks.Provider>
   );
 }
 

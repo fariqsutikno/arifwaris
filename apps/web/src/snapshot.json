@@ -33056,6 +33056,20 @@
    "id": "Pelajaran ini sudah kamu tandai selesai.",
    "ar": null,
    "versiTerbit": 873
+  },
+  {
+   "kunci": "belajar.lihat_bagian_judul",
+   "halaman": "belajar",
+   "id": "bagian {judul}",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "belajar.lihat_bagian_nomor",
+   "halaman": "belajar",
+   "id": "bagian {nomor}",
+   "ar": null,
+   "versiTerbit": 873
   }
  ]
 }
