@@ -34,7 +34,7 @@ export function DialogTambahOrang({ kasus, idOrang, aksi, saatSelesai, saatBatal
   };
   return (
     <DialogKonfirmasi judul={judul(aksi, namaSingkat(kasus, idOrang))} labelLanjut={t('hitung.pohon.simpan')} labelBatal={t('hitung.pohon.batal')}
-      lanjutNonaktif={!lengkap} saatLanjut={simpan} saatBatal={saatBatal}>
+      lanjutNonaktif={!lengkap} alasanNonaktif={t('umum.lengkapi_dulu')} saatLanjut={simpan} saatBatal={saatBatal}>
       <label className="isian isian-kecil">
         <span>{t('hitung.pohon.nama_orang_opsional')}</span>
         <input type="text" value={nama} onChange={e => setNama(e.target.value)} autoComplete="off" />

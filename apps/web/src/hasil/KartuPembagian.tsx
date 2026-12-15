@@ -154,6 +154,9 @@ export function KartuPembagian(props: Props) {
             )}
             <div className="hasil-jumlah"><dt>{t('hitung.harta_yang_dibagi')}</dt><dd>{uang(totalDiterima + totalSisaKeluar + ringkasan.sisaPembulatan)}</dd></div>
           </dl>
+          {props.tampilPembulatan && totalDiterima === 0n && ringkasan.sisaPembulatan > 0n && (
+            <p className="catatan-info" role="status">{t('hasil.harta_lebih_kecil_dari_satuan', { satuan: judulSatuan })}</p>
+          )}
           {bukaBulat && <ModalPembulatan satuan={props.satuanPembulatan} saatPilih={satuan => { props.saatUbahPembulatan(satuan); setBukaBulat(false); }} saatTutup={() => setBukaBulat(false)} />}
         </>
       )}

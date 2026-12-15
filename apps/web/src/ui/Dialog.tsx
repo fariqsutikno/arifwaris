@@ -22,11 +22,13 @@ interface Props {
   kataKunci?: string;
   /** Tombol lanjut nonaktif selama isian belum lengkap. */
   lanjutNonaktif?: boolean;
+  /** Kalimat di atas tombol selama lanjut nonaktif, supaya tombol abu-abu tidak membisu (LAB-073). */
+  alasanNonaktif?: string;
   /** Aksi merusak (hapus, reset): tombol lanjut merah. */
   bahaya?: boolean;
 }
 
-export function DialogKonfirmasi({ judul, children, labelLanjut, labelBatal = 'Batal', saatLanjut, saatBatal, tahan, kataKunci, lanjutNonaktif, bahaya }: Props) {
+export function DialogKonfirmasi({ judul, children, labelLanjut, labelBatal = 'Batal', saatLanjut, saatBatal, tahan, kataKunci, lanjutNonaktif, alasanNonaktif, bahaya }: Props) {
   useKembalikanFokus();
   const id = useId();
   const [ketikan, setKetikan] = useState('');
@@ -46,6 +48,7 @@ export function DialogKonfirmasi({ judul, children, labelLanjut, labelBatal = 'B
             <input value={ketikan} onChange={event => setKetikan(event.target.value)} autoComplete="off" spellCheck={false} />
           </label>
         )}
+        {lanjutNonaktif && alasanNonaktif && <p className="kecil redup" role="status">{alasanNonaktif}</p>}
         <div className="aksi-konfirmasi">
           <Tombol varian="secondary" data-batal onClick={saatBatal}>{labelBatal}</Tombol>
           {tahan ? <TombolTahan label={labelLanjut} saatSelesai={saatLanjut} />

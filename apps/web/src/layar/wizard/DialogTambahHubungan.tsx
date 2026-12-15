@@ -30,7 +30,7 @@ export function DialogTambahHubungan({ kasus, idPusat, hubungan, saatSelesai, sa
   const jawab = (indeks: number, nilai: string) => setPilihan([...pilihan.slice(0, indeks), nilai]);
   return (
     <DialogKonfirmasi judul={t('hitung.pohon.judul_hubungan', { hubungan: jalur.label, nama: namaSingkat(kasus, idPusat) })} labelLanjut={t('hitung.pohon.simpan')} labelBatal={t('hitung.pohon.batal')}
-      lanjutNonaktif={!bisaSimpan} saatLanjut={() => { if ('graf' in hasil) saatSelesai(hasil.graf); }} saatBatal={saatBatal}>
+      lanjutNonaktif={!bisaSimpan} alasanNonaktif={t('umum.lengkapi_dulu')} saatLanjut={() => { if ('graf' in hasil) saatSelesai(hasil.graf); }} saatBatal={saatBatal}>
       <label className="isian isian-kecil">
         <span>{jalur.wajibNama ? t('hitung.pohon.nama_wajib') : t('hitung.pohon.nama_orang_opsional')}</span>
         <input type="text" value={nama} onChange={e => setNama(e.target.value)} autoComplete="off" />

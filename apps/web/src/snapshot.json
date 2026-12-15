@@ -33385,6 +33385,55 @@
    "id": "Nomor di bawahnya ikut bergeser: {dasar} {lama} menjadi {dasar} {baru}.",
    "ar": null,
    "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.ringkasan_keluarga_diisi",
+   "halaman": "hitung",
+   "id": "Keluarga yang diisi",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.ringkasan_kejadian_khusus",
+   "halaman": "hitung",
+   "id": "Ada kejadian khusus (dicek di Periksa)",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.ringkasan_beda_agama",
+   "halaman": "hitung",
+   "id": "{nama}: beda agama",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.ringkasan_ikut_menyebabkan",
+   "halaman": "hitung",
+   "id": "{nama}: ikut menyebabkan kematian",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hasil.harta_lebih_kecil_dari_satuan",
+   "halaman": "hasil",
+   "id": "Bagian tiap orang lebih kecil dari satuan pembulatan ({satuan}), jadi semuanya menjadi sisa pembulatan. Ganti satuan di atas bila perlu.",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "umum.lengkapi_dulu",
+   "halaman": "umum",
+   "id": "Lengkapi isian di atas dulu supaya bisa disimpan.",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.janin.pilih_dulu",
+   "halaman": "hitung",
+   "id": "Pilih salah satu dulu untuk lanjut.",
+   "ar": null,
+   "versiTerbit": 873
   }
  ]
 }
