@@ -170,6 +170,7 @@ export function LangkahDemiLangkah({ linimasa: linimasaAsli, babak, ringkasanAkh
     else if (dibelakangPanel && event.key.startsWith('Arrow')) return;
     else if (event.key === 'ArrowRight' && !semua) { if (!terakhir) maju(); } // HSL-070: panah tak menutup dialog di langkah terakhir
     else if (event.key === 'ArrowLeft' && !semua) mundur();
+    else if ((event.key === 'Home' || event.key === 'End') && !semua && !diTombol) { event.preventDefault(); setIndeks(event.key === 'Home' ? 0 : urutan.length - 1); } // HSL-116
     else if (event.key === 'Tab') jebakTab(event, wadah.current);
   };
   const saatKunciTerbaru = useRef(saatKunci);
@@ -192,8 +193,8 @@ export function LangkahDemiLangkah({ linimasa: linimasaAsli, babak, ringkasanAkh
           <button type="button" aria-pressed={!sinema} onClick={() => pilihTampilan('teks')}>{t('langkah.teks')}</button>
           <button type="button" aria-pressed={sinema} onClick={() => pilihTampilan('sinema')}>{t('langkah.sinema')}</button>
         </div>
-        <button type="button" className="tombol-lainnya" aria-label={t('langkah.lainnya')} onClick={() => setLainnyaTerbuka(true)} aria-haspopup="dialog"><Ikon nama="lainnya" /><span>{t('langkah.lainnya')}</span></button>
-        <button type="button" className="tutup-ldl" data-tutup onClick={saatTutup} aria-label={t('umum.tutup')}><Ikon nama="salah" ukuran={22} /></button>
+        <button type="button" className="tombol-lainnya" aria-label={t('langkah.lainnya')} title={t('langkah.lainnya')} onClick={() => setLainnyaTerbuka(true)} aria-haspopup="dialog"><Ikon nama="lainnya" /><span>{t('langkah.lainnya')}</span></button>
+        <button type="button" className="tutup-ldl" data-tutup onClick={saatTutup} aria-label={t('umum.tutup')} title={t('umum.tutup')}><Ikon nama="salah" ukuran={22} /></button>
       </header>
       {pesanRekam && <p className="catatan-rekam" role="alert">{pesanRekam === 'gagal' ? t('langkah.rekam_gagal') : t('langkah.rekam_dihentikan')}</p>}
       <div className="badan-ldl">

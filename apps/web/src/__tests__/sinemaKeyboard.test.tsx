@@ -59,4 +59,12 @@ describe('Sinema: keyboard dan Lainnya', () => {
     fireEvent.click(within(mode).getByRole('button', { name: /Putar/ }));
     expect(kemajuan(mode).endsWith(':0')).toBe(true);
   });
+
+  it('Home dan End melompat ke awal dan akhir film (HSL-116)', () => {
+    const mode = bukaSinema();
+    fireEvent.keyDown(document.body, { key: 'End' });
+    expect(Number(kemajuan(mode).split(':')[1])).toBe(mode.querySelectorAll('.kemajuan-ldl i').length - 1);
+    fireEvent.keyDown(document.body, { key: 'Home' });
+    expect(kemajuan(mode).endsWith(':0')).toBe(true);
+  });
 });

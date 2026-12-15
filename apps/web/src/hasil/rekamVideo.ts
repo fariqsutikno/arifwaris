@@ -43,11 +43,13 @@ export async function mulaiRekam(elemen: HTMLElement, saatDihentikanPeramban?: (
   };
 }
 
+const CABUT_ALAMAT_MS = 1000;
+
 export function unduhVideo(video: Blob, nama: string): void {
   const alamat = URL.createObjectURL(video);
   const tautan = Object.assign(document.createElement('a'), { href: alamat, download: nama });
   tautan.click();
-  URL.revokeObjectURL(alamat);
+  setTimeout(() => URL.revokeObjectURL(alamat), CABUT_ALAMAT_MS); // HSL-127
 }
 
 /** "arif-waris-langkah-2026-12-16-0430.webm": tanggal dan jam membedakan unduhan berulang (HSL-058). */
