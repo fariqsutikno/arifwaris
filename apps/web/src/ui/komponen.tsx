@@ -4,9 +4,9 @@
 // ResultCard→KartuHasil, NavBar→BilahNavigasi, Logo, Motif. Kelas CSS tetap `aw-*` (komponen.css).
 
 import { useId, type ButtonHTMLAttributes, type ReactNode } from 'react';
+import { Ikon } from './Ikon';
 import type { Kelompok } from '../checklist';
 import { merekDisamarkan, t } from '../terjemah';
-import { Ikon } from './Ikon';
 
 const gabungKelas = (...daftar: Array<string | false | undefined>) => daftar.filter(Boolean).join(' ');
 const LABEL_KELOMPOK: Record<Kelompok, string> = { pasangan: 'Pasangan', keturunan: 'Keturunan', leluhur: 'Leluhur', saudara: 'Saudara' };
