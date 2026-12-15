@@ -16,22 +16,31 @@ interface Props {
 export function Laci({ id, label, judul, children, ringkasan }: Props) {
   const [terbuka, setTerbuka] = useState(false);
   const tombolTutup = useRef<HTMLButtonElement>(null);
+  const tombolBuka = useRef<HTMLButtonElement>(null);
   useEffect(() => {
     if (!terbuka) return;
     tombolTutup.current?.focus();
     const saatTombol = (event: KeyboardEvent) => { if (event.key === 'Escape') setTerbuka(false); };
     document.addEventListener('keydown', saatTombol);
-    return () => document.removeEventListener('keydown', saatTombol);
+    // Laci menutupi layar: gulir latar dikunci, dan fokus kembali ke tombol pemicu saat laci menutup (BLJ-038).
+    const overflowSemula = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    const pemicu = tombolBuka.current;
+    return () => {
+      document.removeEventListener('keydown', saatTombol);
+      document.body.style.overflow = overflowSemula;
+      pemicu?.focus();
+    };
   }, [terbuka]);
   return (
     <>
-      <button type="button" className="tombol-laci" aria-expanded={terbuka} aria-controls={id} onClick={() => setTerbuka(true)}>
+      <button ref={tombolBuka} type="button" className="tombol-laci" aria-expanded={terbuka} aria-controls={id} onClick={() => setTerbuka(true)}>
         <span className="ikon-tombol-laci"><Ikon nama="daftar" ukuran={18} /></span>
         <span className="teks-tombol-laci"><small>{label}</small>{ringkasan && <b>{ringkasan}</b>}</span>
         <span className="panah-tombol-laci" aria-hidden="true">›</span>
       </button>
       {terbuka && <div className="tirai-laci" onClick={() => setTerbuka(false)} />}
-      <aside id={id} className={terbuka ? 'sidebar-materi terbuka' : 'sidebar-materi'} aria-label={label}>
+      <aside id={id} className={terbuka ? 'sidebar-materi terbuka' : 'sidebar-materi'} aria-label={label} {...(terbuka && { role: 'dialog', 'aria-modal': true })}>
         <div className="kepala-sidebar-materi">
           <div className="judul-laci">{judul}</div>
           <button ref={tombolTutup} type="button" className="tombol-tutup-laci" onClick={() => setTerbuka(false)} aria-label={t('hitung.tutup_label', { label: label.toLowerCase() })}>
