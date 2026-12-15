@@ -84,7 +84,7 @@ describe('halaman latihan', () => {
     render(<Latihan tab="kuis" paket="bab-2" kasusSekarang={null} saatKerjakan={() => {}} />);
     fireEvent.click(screen.getByRole('radio', { name: /Mode ujian/ }));
     fireEvent.click(screen.getByRole('button', { name: 'Mulai kuis' }));
-    expect(screen.getByRole('button', { name: daftar.length > 1 ? 'Soal berikutnya' : 'Selesaikan' }).hasAttribute('disabled')).toBe(true);
+    expect(screen.getByRole('button', { name: daftar.length > 1 ? 'Soal berikutnya' : 'Selesaikan' }).getAttribute('aria-disabled')).toBe('true');
     daftar.forEach((soal, indeks) => {
       if (indeks === 1) {
         fireEvent.click(screen.getByRole('button', { name: 'Soal sebelumnya' }));

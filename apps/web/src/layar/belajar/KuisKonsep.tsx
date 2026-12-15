@@ -91,6 +91,9 @@ export function SesiKuis({ paket }: { paket: string }) {
   const [tahap, setTahap] = useState<Tahap>(pulih?.draf.tahap ?? 'awal');
   const [mode, setMode] = useState<ModePembahasan>(() => pulih?.draf.mode ?? (bacaPilihan(KUNCI_MODE) === 'akhir' ? 'akhir' : 'langsung'));
   const [posisi, setPosisi] = useState(pulih?.draf.posisi ?? 0);
+  // Tombol lanjut tidak dimatikan membisu: ditekan sebelum menjawab, ia menjelaskan apa yang kurang (LAT-015).
+  const [mintaJawab, setMintaJawab] = useState(false);
+  useEffect(() => setMintaJawab(false), [posisi]);
   const [capaian, setCapaian] = useState<Capaian | null>(pulih?.draf.capaian ?? null);
   // Sesi "ulangi yang salah" hanya melatih; nilai terbaik paket tidak disentuh.
   const [ulangiSalah, setUlangiSalah] = useState(pulih?.draf.ulangiSalah ?? false);
@@ -244,10 +247,11 @@ export function SesiKuis({ paket }: { paket: string }) {
         {posisi > 0
           ? <button type="button" className="tautan-aksi" onClick={() => setPosisi(posisi - 1)}>{t('latihan.soal_sebelumnya')}</button>
           : <span />}
-        <button type="button" className="aw-btn aw-btn-primary" disabled={!sudahDijawab} onClick={() => (terakhir ? selesaikan() : setPosisi(posisi + 1))}>
+        <button type="button" className="aw-btn aw-btn-primary" aria-disabled={!sudahDijawab || undefined} onClick={() => (!sudahDijawab ? setMintaJawab(true) : terakhir ? selesaikan() : setPosisi(posisi + 1))}>
           {terakhir ? (mode === 'akhir' ? t('latihan.selesaikan') : t('hitung.lihat_hasil')) : t('latihan.soal_berikutnya')}
         </button>
       </div>
+      {mintaJawab && !sudahDijawab && <p className="kecil redup" role="status">{t('latihan.pilih_jawaban_dulu')}</p>}
     </Rangka>
   );
 }

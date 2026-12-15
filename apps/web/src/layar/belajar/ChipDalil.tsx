@@ -6,7 +6,7 @@ import { useState } from 'react';
 import { createPortal } from 'react-dom';
 import { cariRujukan } from '@waris/content';
 import { tautanRujukan } from '../../rute';
-import { useKunciGulir } from '../../ui/fokus';
+import { useKembalikanFokus } from '../../ui/fokus';
 import { Ikon } from '../../ui/Ikon';
 import { Dalil } from '../Penjelasan';
 import { t } from '../../terjemah';
@@ -25,7 +25,7 @@ export function ChipDalil({ kode }: { kode: string }) {
 }
 
 function LembarDalil({ kode, klaim, saatTutup }: { kode: string; klaim: string; saatTutup: () => void }) {
-  useKunciGulir();
+  useKembalikanFokus(saatTutup);   // fokus kembali ke chip pemicu saat lembar ditutup (LAT-032)
   const rujukan = cariRujukan(kode);
   return (
     <div className="modal-latar" onClick={event => { if (event.target === event.currentTarget) saatTutup(); }}>

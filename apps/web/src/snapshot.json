@@ -12361,7 +12361,7 @@
   {
    "kunci": "latihan.salah",
    "halaman": "latihan",
-   "id": "Salah",
+   "id": "Belum tepat",
    "ar": "خطأ",
    "versiTerbit": 723
   },
@@ -19459,7 +19459,7 @@
   {
    "kunci": "latihan.predikat_perlu_diulang",
    "halaman": "latihan",
-   "id": "Perlu diulang",
+   "id": "Belum cukup",
    "ar": null,
    "versiTerbit": 873
   },
@@ -33516,6 +33516,20 @@
    "kunci": "belajar.sebaiknya_dibaca_dulu",
    "halaman": "belajar",
    "id": "Sebaiknya dibaca dulu:",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "latihan.pilih_jawaban_dulu",
+   "halaman": "latihan",
+   "id": "Pilih satu jawaban dulu.",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.tabel.paling_banyak_angka",
+   "halaman": "hitung",
+   "id": "Paling banyak {jumlah} angka.",
    "ar": null,
    "versiTerbit": 873
   }

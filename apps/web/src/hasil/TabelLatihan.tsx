@@ -57,7 +57,8 @@ export interface BantuanTabel {
   saatBukaKolom: (idKolom: string) => void;
 }
 
-const BATAS_DIGIT = /^\d{0,6}$/;
+const MAKS_DIGIT_ISIAN = 6;
+const BATAS_DIGIT = new RegExp(`^\\d{0,${MAKS_DIGIT_ISIAN}}$`);
 const BAGIAN_TERHALANG = 'Terhalang';
 const adalahAshabah = (bagian: string | undefined) => bagian === 'Ashabah' || bagian === '1/6 + Ashabah';
 
@@ -101,7 +102,7 @@ export function TabelLatihan({ tabel, mode, jangkar, saatPercobaan, terbuka, ban
   const [isian, setIsian] = useState<IsianTabel>(() => (kodeSoal && bacaIsianSoal(kodeSoal, revisiSoal)?.isian) || { kepala: {}, sel: {} });
   const isianAwal = useRef(isian);
   const [hasil, setHasil] = useState<HasilNilai | null>(null);
-  const [tolakBulat, setTolakBulat] = useState(false);
+  const [tolakBulat, setTolakBulat] = useState<'bukanBulat' | 'terlaluPanjang' | false>(false);
   const sudahBergabung = useRef(new Set<string>());
 
   // Setiap perubahan isian disimpan; kosong = hapus. Soal benar / jawaban dibuka dihapus oleh Hasil.
@@ -173,7 +174,10 @@ export function TabelLatihan({ tabel, mode, jangkar, saatPercobaan, terbuka, ban
   // Hanya bilangan bulat (B2): ketikan lain ditolak utuh, kotak kembali ke isi terakhir yang sah.
   const isiAngka = (teks: string, simpan: (nilai: string) => void) => {
     const latin = angkaLatin(teks);
-    if (BATAS_DIGIT.test(latin)) simpan(latin); else setTolakBulat(true);
+    if (BATAS_DIGIT.test(latin)) simpan(latin);
+    // Bilangan bulat yang kepanjangan dipotong dengan pesan batasnya; pesan 'hanya bilangan bulat' hanya untuk ketikan lain (LAT-017).
+    else if (/^\d+$/.test(latin)) { simpan(latin.slice(0, MAKS_DIGIT_ISIAN)); setTolakBulat('terlaluPanjang'); }
+    else setTolakBulat('bukanBulat');
   };
 
   const namaBaris = (baris: BarisSoal) => (baris.id === ID_BARIS_MAUQUF ? t('hitung.tabel.ditahan') : baris.nama);
@@ -353,7 +357,7 @@ export function TabelLatihan({ tabel, mode, jangkar, saatPercobaan, terbuka, ban
             </tbody>
           </table>
         </div>
-        {tolakBulat && <p className="petunjuk-bulat" role="status">{t('hitung.tabel.hanya_bilangan_bulat')}</p>}
+        {tolakBulat && <p className="petunjuk-bulat" role="status">{tolakBulat === 'terlaluPanjang' ? t('hitung.tabel.paling_banyak_angka', { jumlah: MAKS_DIGIT_ISIAN }) : t('hitung.tabel.hanya_bilangan_bulat')}</p>}
         {!selesai && !semuaKunci && (
           <div className="aksi-tabel">
             <button type="button" className="aw-btn aw-btn-primary" onClick={periksa}>{t('hitung.langkah_periksa')}</button>
