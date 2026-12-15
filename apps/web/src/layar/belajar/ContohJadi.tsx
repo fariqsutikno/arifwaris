@@ -24,6 +24,7 @@ export function ContohJadi({ slug, indeks }: { slug: string; indeks: number }) {
       <main className="halaman tumpuk">
         <section className="kartu tumpuk-rapat pesan-halaman">
           <Ikon nama="info" ukuran={28} />
+          <h1>{t('belajar.contoh_tidak_ditemukan_judul')}</h1>
           <p role="alert">{t('belajar.contoh_tidak_ditemukan')}</p>
           <a className="aw-btn aw-btn-primary" href={tautanBelajar()}>{panahMundur()} {t('umum.belajar')}</a>
         </section>
