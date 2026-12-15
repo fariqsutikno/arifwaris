@@ -14,7 +14,7 @@ body.layar-beranda{background:var(--krem)}
 .hero-beranda::before{inset:0;border-radius:0;filter:none;background:radial-gradient(520px circle at var(--mx,72%) var(--my,58%),rgba(255,150,40,.5),transparent 70%)}
 .hero-beranda::after{width:460px;height:300px;left:-90px;top:-80px;background:radial-gradient(closest-side,rgba(60,210,170,.38),transparent);animation:melayang 20s ease-in-out infinite alternate-reverse}
 .sapa-beranda{display:flex;flex-direction:column;align-items:flex-start;gap:20px;min-width:0}
-.hero-beranda h1{margin:0;font:500 clamp(34px,4.4vw,56px)/1.04 var(--font-display);letter-spacing:-.03em;text-wrap:balance;animation:naik .7s cubic-bezier(.2,.7,.2,1) both}
+.hero-beranda h1{margin:0;font:500 clamp(32px,5vw + 8px,56px)/1.04 var(--font-display);letter-spacing:-.03em;text-wrap:balance;animation:naik .7s cubic-bezier(.2,.7,.2,1) both}
 .hero-beranda .lead{max-width:42ch;margin:0;font-size:17px;color:rgba(255,255,255,.9);animation:naik .7s .12s cubic-bezier(.2,.7,.2,1) both}
 .hero-beranda .aksi-hero{animation:naik .7s .24s cubic-bezier(.2,.7,.2,1) both}
 /* kata terakhir judul: sorot hangat yang tergambar dari kiri */
@@ -65,7 +65,7 @@ body.layar-beranda{background:var(--krem)}
 .tata-beranda{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:14px;padding:26px var(--sisi) 0}
 .judul-bagian{grid-column:1/-1;margin:6px 4px 0;font:600 26px/1.2 var(--font-display);letter-spacing:-.02em}
 .ubin{position:relative;isolation:isolate;overflow:hidden;display:flex;flex-direction:column;gap:8px;min-width:0;min-height:230px;padding:26px;border:1px solid rgba(20,40,30,.08);border-radius:28px;background:var(--surface-raised);color:var(--ink);text-decoration:none;
-  animation:naik .6s calc(.1s*var(--i,0) + .3s) cubic-bezier(.2,.7,.2,1) both;transition:transform .3s cubic-bezier(.2,.7,.2,1),box-shadow .3s}
+  animation:naik .6s calc(.1s*min(var(--i,0),5) + .3s) cubic-bezier(.2,.7,.2,1) both;transition:transform .3s cubic-bezier(.2,.7,.2,1),box-shadow .3s}
 .ubin>*{position:relative}
 .ubin::before{content:"";position:absolute;inset:0;z-index:0;border-radius:inherit;background:radial-gradient(280px circle at var(--px,50%) var(--py,0%),rgba(255,255,255,.7),transparent 70%);opacity:0;transition:opacity .35s;pointer-events:none}
 a.ubin:hover::before{opacity:1}
@@ -141,7 +141,6 @@ button.ubin-soal-terputus:hover{transform:translateY(-4px);box-shadow:0 18px 40p
 }
 @media (max-width:560px){
   .halaman-beranda{overflow-x:clip}
-  .hero-beranda h1{font-size:clamp(32px,9.5vw,40px)}
   .sapa-beranda .lead{font-size:16px}
   .hero-beranda .aksi-hero{gap:6px 20px}
   .contoh-hidup{padding:12px}

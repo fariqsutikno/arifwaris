@@ -7,7 +7,7 @@
 .label-status{display:inline-block;padding:3px 12px;border-radius:999px;background:var(--primary-soft);color:var(--ink);font-size:13px;font-weight:700;white-space:nowrap}
 
 /* cari di banner */
-.panel-cari-rujukan{display:flex;flex-direction:column;gap:10px;width:min(100%,620px);margin-top:10px;padding:14px;border-radius:28px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.16);backdrop-filter:blur(10px)}
+.panel-cari-rujukan{box-sizing:border-box;display:flex;flex-direction:column;gap:10px;width:min(100%,620px);margin-top:10px;padding:14px;border-radius:28px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.16);backdrop-filter:blur(10px)}
 .kolom-cari-rujukan{width:100%;box-sizing:border-box;padding:14px 20px;border:0;border-radius:999px;font:inherit;background:#fff;color:#0e0f10}
 .kolom-cari-rujukan:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
 .hasil-cari-rujukan{color:#fff;max-height:300px;overflow:auto;padding:0 6px}
