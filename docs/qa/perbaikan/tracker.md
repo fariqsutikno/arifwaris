@@ -355,15 +355,30 @@ Format baris selesai: `- [x] Txxx ... — commit abc1234 · cek: #/rute langkah 
 - [x] T113 🧠 Kuis konsep, mode ujian, ringkasan skor dan butir pembahasan / Kembali dari Rujukan — LAT-023, LAT-024 — commit dada3871 (draf: 4f8880fe) · cek: #/latihan/kuis/bab-2 → Mode ujian → biarkan waktu habis: skor menulis Tidak dijawab, bukan Salah; tombol "Ulangi soal yang belum benar". Buka pembahasan → Dalil → Buka di Rujukan → Back: skor/sesi kembali (hasil dipulihkan 15 menit)
   Tidak ada kalimat hukum atau kunci soal diubah; hanya label dan penghitung.
 - [x] T114 Kuis konsep, mode latihan, nomor soal tak bisa dipencet — LAT-031 (LAT-026 ⏸) — commit dada3871 · cek: #/latihan/kuis/bab-1 mode latihan → jawab soal 1, lanjut, klik nomor 1: pembahasan soal 1 tampil lagi; nomor yang belum terbuka tetap nonaktif; "Soal sebelumnya" tersedia di kedua mode
-- [ ] T115 🧠 Menu, beranda, AMIN, hasil / Dialog penjaga, riwayat — CPY-002, CPY-003
-- [ ] T116 Seluruh Lab vs Belajar / Belajar, Latihan, Hasil — CPY-004, CPY-005
-- [ ] T117 🧠 Bilah simpan Hasil vs Lab; aksi berkas / Rujukan, Harta, Bagikan, panel KHI — CPY-006, CPY-007
-- [ ] T118 Layar galat mesin, validasi wizard, impor / Modal Ubah harta, Ubah jumlah — CPY-008, CPY-009
-- [ ] T119 🧠 Impor berkas rusak / FAQ madzhab dan cakupan — CPY-010, CPY-011
-- [ ] T120 Panel "Kalau menurut KHI" / Mode العربية seluruh situs — CPY-013, CPY-014
-- [ ] T121 🧠 Hasil PERLU_INPUT dan TIDAK_DIDUKUNG, kartu " / Penjelasan dalil di Hasil/Lab (layar/Penjelas — CPY-028, CPY-029
-- [ ] T122 🧠 Penjelasan hasil (kasus dzawil arham, radd ke / Pintu masuk Lab (hero #/hitung) dan beberapa  — CPY-039, CPY-043
-- [ ] T123 Awal Lab dan awal wizard (Siapa nama almarhum — CPY-044
+- [x] T115 🧠 Menu, beranda, AMIN, hasil / Dialog penjaga, riwayat — CPY-002, CPY-003 — commit fe743c3a · cek: #/ (beranda) tautan hero 'Coba di Lab Hitung'; isi wizard sebagian lalu klik menu Belajar: dialog menyebut 'Kasusmu' dan 'Lab Hitung'
+  Hanya penamaan UI (bukan hukum). Nama produk sudah LabWaris dan 'ArifLab' sudah disaring jadi 'Lab Hitung' (saran-web W-01); sisa teks sumber dan 'Riwayat hitung' diganti.
+- [x] T116a Seluruh Lab vs Belajar — CPY-004 (hanya ejaan 'hutang' → 'utang') — commit fe743c3a · cek: #/hitung wizard langkah Harta dan Hasil → 'Utang', 'sudah bersih dari utang dan wasiat'
+  Diubah: 36 kunci diksi + 6 teks_edukasi UI. Tidak diubah: materi/FAQ/soal kuis (konten GPT, 28 kemunculan, dikoreksi tim) dan nama kolom data.
+- [ ] T116b Seluruh Lab vs Belajar / Belajar, Latihan, Hasil — CPY-004 sisa (wafat vs meninggal 80x/376x, ashl vs asal masalah vs penyebut), CPY-005 (bab/modul/pelajaran, lima nama soal acak, 'mode'). Ditunda: perubahan massal istilah lintas materi; nama soal acak di halaman depan Latihan dilarang disentuh.
+- [x] T117 🧠 Bilah simpan Hasil vs Lab; aksi berkas / Rujukan, Harta, Bagikan, panel KHI — CPY-006, CPY-007 — commit fe743c3a · cek: #/hitung → hasil kasus baru: bilah bawah 'Disimpan otomatis, sementara (30 hari)'; lembar Bagikan 'Simpan berkas kasus'; Lab 'Buka berkas kasus'; #/rujukan kategori: 'Pokok bahasan'
+  Hanya label. Catatan: nama 'Ekspor' (menu pohon) dan 'Salin data kasus' dibiarkan karena aksinya berbeda (gambar pohon, salin teks). Chip 'Bab 5' di Rujukan belum diganti.
+- [x] T118 Layar galat mesin, validasi wizard, impor / Modal Ubah harta, Ubah jumlah — CPY-008, CPY-009 — commit fe743c3a · cek: impor berkas acak di #/hitung → pesan baku tanpa 'nggak'; Hasil → Ubah harta → 'Buka langkah Harta'
+- [x] T119a Impor berkas rusak — CPY-010 — commit fe743c3a · cek: #/hitung → Buka berkas kasus → .waris.json tanpa orang tua: 'Berkas ini tidak bisa dibuka karena data keluarga tidak lengkap…' tanpa ID mentah
+  Detail teknis di lipatan tidak dibuat (kode galat tidak ditampilkan sama sekali).
+- [!] T119b 🧠 FAQ madzhab dan cakupan — CPY-011
+  Keputusan: tiga jawaban FAQ (`madzhab-syafii-saja...`, `kasus-apa-yang-belum-bisa-dihitung`, kartu mayit berantai `ahli_waris.mereka_baru_mewarisi_kalau_tidak_ada`) mengklaim cakupan hukum aplikasi. Usul: (1) 'Hasil bawaan memakai madzhab Syafi\'i; Hanbali, Hanafi, dan Maliki bisa dipilih di layar Hasil dan dibandingkan di Banding madzhab.' (2) 'Kasus yang belum bisa dihitung otomatis: perbudakan, murtad, anak li\'an atau anak zina, dan wala\'.' (daftar sama dengan `hitung.kanvas.belum_didukung`) (3) 'KHI tampil sebagai informasi pembanding (hukum positif), bukan hasil hitung.' Setuju kalimat dan daftar cakupannya?
+- [x] T120 Panel "Kalau menurut KHI" / Mode العربية seluruh situs — CPY-013, CPY-014 (sebagian) — commit fe743c3a · cek: Hasil → Kalau menurut KHI: pengantar menyebut 'hukum positif, bukan fikih, dan tidak ada hasil hitung KHI'; menu bahasa memuat 'العربية (terjemahan sebagian)'
+  Lencana 'Hukum positif, bukan fikih' sudah tampil di kepala panel sebelumnya (bukan hanya setelah 'Lihat sumbernya'). Penerjemahan sisa 76% kunci Arab dan `lang` per teks Indonesia tidak dikerjakan (ditunda, butuh terjemah).
+- [x] T121a Penjelasan dalil di Hasil/Lab — CPY-029 — commit fe743c3a · cek: #/rujukan/<kode perlu verifikasi> atau modal dalil: 'Dasar ini belum dicek ke teks aslinya.' tanpa 'KB' dan 'bab 17.4'
+  Teks tetap di `refs.ts` (bukan diksi, karena paket content tak membaca diksi); jargon dibuang. Pemindahan ke diksi (terjemah Arab) belum.
+- [!] T121b 🧠 Kalimat mesin bernomor bab/KB di Hasil PERLU_INPUT dan TIDAK_DIDUKUNG — CPY-028
+  Keputusan: delapan literal `alasan` di engine memuat 'KB', 'bab 2.4', 'R13-10' dll. (taqdir.ts:85,148; dzawilArham.ts:131; validasi.ts:22,33,35; jaddWalIkhwah.ts:32; munasakhat.ts:183; gerbang.ts:41). Mengganti kalimat = kalimat hukum/penolakan baru. Usul: buang nomor bab dan 'KB' dari tiap kalimat (kode tetap di `refs`), mis. validasi.ts:33 'Jika hilang, kasus ini masuk bahasan orang hilang (mafqud).'; ganti 'belum diatur KB [SYF]' jadi 'belum ada aturannya di aplikasi ini untuk madzhab Syafi\'i'. Setuju daftar kalimat sesudah saya tulis ulang, atau kerjakan lewat pemilik?
+- [x] T122a Pintu masuk Lab (hero #/hitung) dan pesan Lab — CPY-043 — commit fe743c3a · cek: #/hitung hero 'Ruang untuk mencoba simulasi hitung waris…'; tak ada 'nggak/nyoba/waduh' di Lab
+  Sebelas teks gaul diganti ke register baku (Lab, wizard, AMIN, Belajar). Belum ada tes diksi yang menolak daftar kata gaul.
+- [!] T122b 🧠 Penjelasan hasil, kalimat > 25 kata — CPY-039
+  Keputusan: sepuluh teks (`narasi.dzawil_arham.pembuka` 33 kata, `narasi.gharqa.metode.tilad` 32, dst.) berisi kalimat hukum; memecahnya memuat kalimat baru. Usul: pemilik/GPT memecah per kalimat tanpa mengubah isi, lalu saya tambah uji panjang kalimat. Setuju?
+- [x] T123 Awal Lab dan awal wizard (Siapa nama almarhum) — CPY-044 (wizard saja) — commit fe743c3a · cek: #/hitung → Mulai kasus baru: catatan 'Semoga Allah merahmati almarhum atau almarhumah…' + tautan Tutup; ditutup sekali tidak muncul lagi
+  Hero Lab untuk pengguna baru belum diberi sapaan (ditunda, cukup satu tempat dulu).
 - [ ] T124 Beranda "Tentang tim" / Beranda ubin Latihan — BRD-002, BRD-003
 - [ ] T125 Beranda hero / Peringkat, opt-in — BRD-004, BRD-005
 - [ ] T126 🧠 Tanya jawab (fatwa), FAQ madzhab / Teks bagikan WhatsApp — BRD-006, BRD-007
