@@ -52,7 +52,7 @@ penutup: Jangan menukar satu lapis dengan lapis lain; **KHI bukan fikih**.
 
 Pasal 185 menyebut ahli waris yang wafat lebih dahulu dapat digantikan anaknya, kecuali yang terkena ketentuan penghalang pada Pasal 173. Bagian pengganti tidak boleh melebihi bagian ahli waris yang sederajat dengan yang diganti. Praktik SEMA 3/2015 yang menjadi pegangan bahan pembanding membatasi pengganti sampai cucu; hakim menilai kasusnya.
 
-Dalam fikih, cucu melalui anak laki-laki mengikuti bagian dan hajb menurut hubungannya sendiri. Cucu melalui anak perempuan termasuk dzawil arham sebagaimana [[>12-1-dzawil-arham]]. Ia tidak otomatis mengambil bagian yang seandainya diterima orang tuanya.
+Dalam fikih, cucu melalui anak laki-laki mengikuti bagian dan [[hajb|hajb]] menurut hubungannya sendiri. Cucu melalui anak perempuan termasuk [[dzawil-arham|dzawil arham]] sebagaimana [[>12-1-dzawil-arham]]. Ia tidak otomatis mengambil bagian yang seandainya diterima orang tuanya.
 
 ```matriks
 kolom: Menurut fikih Syafi'i | Menurut KHI dan praktik PA (informasi saja)
@@ -90,7 +90,7 @@ rujukan: R19-5
 
 Wasiat sukarela kepada non-ahli waris dapat direncanakan semasa hidup dengan batas sepertiga. Wasiat kepada ahli waris atau kelebihan dari sepertiga memerlukan persetujuan ahli waris setelah pewaris wafat menurut Syafi’i. Jangan menjadikan persetujuan semasa hidup sebagai pengganti persetujuan tersebut.
 
-Setelah tiap ahli waris mengetahui haknya, perdamaian atau takharuj dapat dibicarakan sesuai [[>8-2-takharuj]]. Hibah semasa hidup memerlukan serah terima sesuai ketentuannya. Untuk harta yang bercampur, tulis kesepakatan mengenai kepemilikan agar hak yang dibagi tidak hanya diduga. Jangan menganggap setiap keadaan otomatis dapat diselesaikan dengan menyamakan hasil fikih dan KHI.
+Setelah tiap ahli waris mengetahui haknya, perdamaian atau [[takharuj|takharuj]] dapat dibicarakan sesuai [[>8-2-takharuj]]. Hibah semasa hidup memerlukan serah terima sesuai ketentuannya. Untuk harta yang bercampur, tulis kesepakatan mengenai kepemilikan agar hak yang dibagi tidak hanya diduga. Jangan menganggap setiap keadaan otomatis dapat diselesaikan dengan menyamakan hasil fikih dan KHI.
 
 Pada layar Hasil, buka panel “Kalau menurut KHI” untuk membaca informasi pembanding. Panel tersebut tidak menghasilkan angka KHI. Hitungan contoh berikut tetap hitungan fikih biasa, yang memperlihatkan cucu terhijab oleh anak laki-laki, bukan hitungan ahli waris pengganti.
 

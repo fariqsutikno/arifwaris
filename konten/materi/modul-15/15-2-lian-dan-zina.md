@@ -72,7 +72,7 @@ rujukan: R13-11
 
 ## Ashabah ibu tidak otomatis menjadi ashabah anak
 
-Menurut Syafi’i, kerabat ashabah ibu tidak otomatis menjadi ashabah anak ini. Jika tidak ada ashabah yang sah, sisa dikembalikan dengan radd kepada penerimanya, seperti ibu atau saudara seibu, ketika baitul mal tidak teratur. Jika baitul mal syar’i tegak, berlaku arah ke baitul mal sesuai ketentuan radd.
+Menurut Syafi’i, kerabat ashabah ibu tidak otomatis menjadi ashabah anak ini. Jika tidak ada ashabah yang sah, sisa dikembalikan dengan [[radd|radd]] kepada penerimanya, seperti ibu atau saudara seibu, ketika baitul mal tidak teratur. Jika baitul mal syar’i tegak, berlaku arah ke baitul mal sesuai ketentuan radd.
 
 Rumusan itu tidak berarti anak tersebut sepanjang hidupnya mustahil mempunyai ashabah: keturunannya sendiri atau hubungan wala’ tetap mempunyai ketentuan masing-masing. Yang ditolak ialah menjadikan ashabah ibu sebagai ashabahnya hanya karena hubungan dengan ibu.
 

@@ -39,7 +39,7 @@ jawab: Tidak. Pada penyebut 12 ibu mendapat 2 bila yang hilang hidup, dan 4 bila
 
 ## Susun dua keadaan
 
-Buat satu taqdir mafqud hidup dan satu taqdir ia wafat sebelum pewaris. Hitung masing-masing melalui alur biasa dan samakan penyebut. Menurut Syafi’i, tiap ahli waris yang hadir diberi bagian yang paling sedikit, bukan bagian berdasarkan anggapan yang paling disukai keluarga.
+Buat satu [[taqdir|taqdir]] [[mafqud|mafqud]] hidup dan satu taqdir ia wafat sebelum pewaris. Hitung masing-masing melalui alur biasa dan samakan penyebut. Menurut Syafi’i, tiap ahli waris yang hadir diberi bagian yang paling sedikit, bukan bagian berdasarkan anggapan yang paling disukai keluarga.
 
 | Taqdir, penyebut 12 | Ibu | Saudara hadir | Mafqud |
 |---|---|---|---|
@@ -47,7 +47,7 @@ Buat satu taqdir mafqud hidup dan satu taqdir ia wafat sebelum pewaris. Hitung m
 | Mafqud wafat lebih dahulu | 4 | 8 | 0 |
 | Dibayar sekarang | 2 | 5 | Ditahan |
 
-Dari 12 saham, 7 dibayar dan 5 ditahan. Jika mafqud satu-satunya ahli waris, seluruh harta ditahan. Orang yang gugur di salah satu taqdir menerima nol sekarang.
+Dari 12 [[saham|saham]], 7 dibayar dan 5 ditahan. Jika mafqud satu-satunya ahli waris, seluruh harta ditahan. Orang yang gugur di salah satu taqdir menerima nol sekarang.
 
 ```dasar
 Ketentuan bagian ini mengikuti posisi Syafi’i dan rincian kaidah pada sumber pembahasan ini.
@@ -77,7 +77,7 @@ rujukan: R13-8, R13-18
 
 Jika terbukti hidup, bagian untuknya diserahkan kepadanya. Jika terbukti wafat sebelum pewaris, hitung ulang tanpa dirinya; pada contoh, ibu menerima tambahan 2 dan saudara yang hadir tambahan 3.
 
-Jika ia wafat sesudah pewaris atau kemudian divonis mati, bagian yang memang untuk mafqud menjadi harta peninggalannya sendiri dan dibagi kepada ahli warisnya melalui munasakhat. Jika akhirnya kematiannya terbukti tetapi urutan wafat dengan pewaris tidak diketahui, masuk pembahasan gharqa. Jangan mengembalikan semuanya kepada ahli waris pewaris tanpa memeriksa urutannya.
+Jika ia wafat sesudah pewaris atau kemudian divonis mati, bagian yang memang untuk mafqud menjadi harta peninggalannya sendiri dan dibagi kepada ahli warisnya melalui [[munasakhat|munasakhat]]. Jika akhirnya kematiannya terbukti tetapi urutan wafat dengan pewaris tidak diketahui, masuk pembahasan [[gharqa|gharqa]]. Jangan mengembalikan semuanya kepada ahli waris pewaris tanpa memeriksa urutannya.
 
 ```dasar
 Ketentuan bagian ini mengikuti posisi Syafi’i dan rincian kaidah pada sumber pembahasan ini.
@@ -92,7 +92,7 @@ Alasan | Ia ahli waris | Ia tidak ada saat pewaris wafat | Ia hidup saat pewaris
 
 ## Pisahkan bagian mafqud dari sengketa yang lain
 
-Bagian mauquf yang bukan untuk mafqud dapat diselesaikan dengan perdamaian pihak yang berhak. Tanpa kesepakatan, bagian itu tetap ditahan sampai jelas atau ada vonis. Jika mafqud muncul hidup setelah vonis, ia menagih haknya dari pihak yang memegangnya.
+Bagian [[mauquf|mauquf]] yang bukan untuk mafqud dapat diselesaikan dengan perdamaian pihak yang berhak. Tanpa kesepakatan, bagian itu tetap ditahan sampai jelas atau ada vonis. Jika mafqud muncul hidup setelah vonis, ia menagih haknya dari pihak yang memegangnya.
 
 Pada contoh ibu dan dua saudara, seluruh 5 saham ditahan mempunyai hasil akhir yang perlu dicatat menurut taqdir. Menyimpan tabel kemungkinan menjaga agar pembayaran awal tidak dianggap sebagai pembagian akhir.
 

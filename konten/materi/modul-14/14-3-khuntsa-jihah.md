@@ -55,7 +55,7 @@ Cara menghitung | Ikuti jenis kelamin yang telah ditetapkan | Menurut Syafi’i:
 
 ## Empat arah yang mungkin
 
-Khuntsa dapat muncul pada arah keturunan, saudara, paman dan keturunannya, serta wala’. Ia tidak ditempatkan sebagai ayah atau kakek, ibu atau nenek, suami atau istri dalam pembahasan ini.
+[[khuntsa-musykil|Khuntsa]] dapat muncul pada arah keturunan, saudara, paman dan keturunannya, serta wala’. Ia tidak ditempatkan sebagai ayah atau kakek, ibu atau nenek, suami atau istri dalam pembahasan ini.
 
 | Arah | Contoh hubungan yang diperiksa |
 |---|---|
@@ -95,7 +95,7 @@ rujukan: R13-9
 
 Sumber menyebut tanda biologis sebagai dasar penentuan; pemeriksaan medis merupakan petunjuk yang dipertimbangkan, dan penetapan yang sesuai diperlukan. Menurut Syafi’i, pengakuan khuntsa sendiri diterima sebagaimana nukilan sumber. Pelajar tidak diminta menetapkan kondisi seseorang hanya dari cerita singkat.
 
-Setelah hubungan dan status musykilnya jelas, susun taqdir laki-laki dan perempuan. Keempat pola hasil dan cara menahan bagian dibahas pada [[>14-4-khuntsa-pola]].
+Setelah hubungan dan status musykilnya jelas, susun [[taqdir|taqdir]] laki-laki dan perempuan. Keempat pola hasil dan cara menahan bagian dibahas pada [[>14-4-khuntsa-pola]].
 
 ```dasar
 Ketentuan bagian ini mengikuti posisi Syafi’i dan rincian kaidah pada sumber pembahasan ini.

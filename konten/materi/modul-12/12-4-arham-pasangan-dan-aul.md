@@ -28,7 +28,7 @@ jawab: Tidak. Suami tetap mendapat 1/2 penuh, sebab dzawil arham tidak menurunka
 
 ## Keluarkan bagian pasangan terlebih dahulu
 
-Dzawil arham tidak menurunkan bagian suami atau istri. Suami mendapat 1/2 penuh dan istri mendapat 1/4 penuh. Pasangan juga tidak ikut dikurangi oleh 'aul dalam pembagian antarperantara dzawil arham. Ini berbeda dari anak atau cucu melalui anak laki-laki yang merupakan keturunan ahli waris.
+[[dzawil-arham|Dzawil arham]] tidak menurunkan bagian suami atau istri. Suami mendapat 1/2 penuh dan istri mendapat 1/4 penuh. Pasangan juga tidak ikut dikurangi oleh [[aul|'aul]] dalam pembagian antarperantara dzawil arham. Ini berbeda dari anak atau cucu melalui anak laki-laki yang merupakan keturunan ahli waris.
 
 
 ```peta
@@ -39,7 +39,7 @@ Dzawil arham bersama pasangan | -> #1
   Batas aul | antarperantara hanya 6 menjadi 7 -> #4
 ```
 
-Setelah bagian pasangan dikeluarkan, sisa harta menjadi satu keseluruhan baru untuk dibagi dengan tanzil. Dalam contoh pembuka, suami memperoleh 1 dari 2, cucu melalui anak perempuan memperoleh 1 dari 2. Jangan memasukkan suami ke hitungan perantara lalu menguranginya.
+Setelah bagian pasangan dikeluarkan, sisa harta menjadi satu keseluruhan baru untuk dibagi dengan [[tanzil|tanzil]]. Dalam contoh pembuka, suami memperoleh 1 dari 2, cucu melalui anak perempuan memperoleh 1 dari 2. Jangan memasukkan suami ke hitungan perantara lalu menguranginya.
 
 ```dasar
 Ketentuan bagian ini mengikuti posisi Syafi’i dan rincian kaidah pada sumber pembahasan ini.
@@ -53,7 +53,7 @@ rujukan: R14-12, R14-13
 tanya: Seorang istri bersama anak saudari kandung. Tebak bagian istri dan bagian dzawil arham.
 jawab: Istri 1/4 dan dzawil arham 3/4; lihat tabel di bawah.
 ```
-Susun masalah pasangan dari penyebut bagiannya, kemudian susun masalah dzawil arham atas sisa harta. Hubungkan keduanya seperti [[>11-4-keadaan-ketiga|munasakhat keadaan ketiga]]: bandingkan saham sisa dengan penyebut pembagian berikutnya, lalu lakukan penyatuan jika diperlukan.
+Susun masalah pasangan dari penyebut bagiannya, kemudian susun masalah dzawil arham atas sisa harta. Hubungkan keduanya seperti [[>11-4-keadaan-ketiga|munasakhat keadaan ketiga]]: bandingkan [[saham|saham]] sisa dengan penyebut pembagian berikutnya, lalu lakukan penyatuan jika diperlukan.
 
 | Susunan | Bagian pasangan | Bagian dzawil arham |
 |---|---|---|
@@ -70,7 +70,7 @@ judul: Cara mengingat: tiga langkah
 penutup: Jumlah istri memengaruhi **tashih**, bukan besar bagian kelompok pasangan.
 ```
 
-Pada baris terakhir, seperempat milik kelompok istri dibagi lagi kepada empat orang. Jumlah istri memengaruhi tashih, bukan besar bagian kelompok pasangan.
+Pada baris terakhir, seperempat milik kelompok istri dibagi lagi kepada empat orang. Jumlah istri memengaruhi [[tashih|tashih]], bukan besar bagian kelompok pasangan.
 
 ```dasar
 Ketentuan bagian ini mengikuti posisi Syafi’i dan rincian kaidah pada sumber pembahasan ini.

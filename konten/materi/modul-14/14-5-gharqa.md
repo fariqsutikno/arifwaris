@@ -50,7 +50,7 @@ jawab: Belum tentu. Yang menentukan adalah bukti urutan wafatnya, bukan tempat k
 | Pasti berurutan, tidak tahu siapa | Menurut Syafi’i tidak saling mewarisi |
 | Tidak diketahui sama sekali | Menurut Syafi’i tidak saling mewarisi |
 
-Keadaan kedua memakai munasakhat biasa. Jangan memasukkannya ke kelompok tidak saling mewarisi hanya karena kedua orang wafat dalam musibah yang sama.
+Keadaan kedua memakai [[munasakhat|munasakhat]] biasa. Jangan memasukkannya ke kelompok tidak saling mewarisi hanya karena kedua orang wafat dalam musibah yang sama.
 
 ```dasar
 Ketentuan bagian ini mengikuti posisi Syafi’i dan rincian kaidah pada sumber pembahasan ini.
@@ -103,7 +103,7 @@ jawab: Karena urutannya pasti. Anak mewarisi ayah, lalu bagiannya masuk harta an
 
 Apabila pihak masing-masing mengklaim pewarisnya wafat belakangan, penetapan memerlukan bukti. Tanpa bukti atau ketika bukti bertentangan, sumber menyebut sumpah timbal balik, lalu tidak saling mewarisi. Ini penyelesaian sengketa, bukan pilihan angka di tabel.
 
-Hanbali mempunyai metode tilad–tharif untuk keadaan samar tertentu tanpa sengketa. Pembahasan [[>14-6-gharqa-hanbali]] menjelaskan metode itu dengan label madzhab yang tegas, agar tidak dianggap sebagai cara Syafi’i.
+Hanbali mempunyai metode [[tilad|tilad]]–[[tharif|tharif]] untuk keadaan samar tertentu tanpa sengketa. Pembahasan [[>14-6-gharqa-hanbali]] menjelaskan metode itu dengan label madzhab yang tegas, agar tidak dianggap sebagai cara Syafi’i.
 
 ```dasar
 Ketentuan bagian ini mengikuti posisi Syafi’i dan rincian kaidah pada sumber pembahasan ini.

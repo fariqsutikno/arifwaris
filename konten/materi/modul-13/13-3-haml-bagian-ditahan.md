@@ -37,9 +37,9 @@ jawab: Menurut Syafi’i belum. Ia berbagi sisa dengan janin yang jumlahnya tak 
 
 ## Jumlah janin tidak dibatasi menurut Syafii
 
-Posisi Syafi’i tidak menetapkan batas jumlah janin untuk pembagian sementara. Empat bentuk taqdir ialah janin lahir mati, laki-laki berapa pun, satu perempuan, dan perempuan berbilang. Bentuk-bentuk ini mewakili perubahan hukum, bukan batas bahwa janin paling banyak empat.
+Posisi Syafi’i tidak menetapkan batas jumlah janin untuk pembagian sementara. Empat bentuk [[taqdir|taqdir]] ialah janin lahir mati, laki-laki berapa pun, satu perempuan, dan perempuan berbilang. Bentuk-bentuk ini mewakili perubahan hukum, bukan batas bahwa janin paling banyak empat.
 
-Pemilik bagian pasti diberi bagian terkecil, termasuk memperhitungkan 'aul terbesar yang mungkin. Jika seseorang berbagi ashabah dengan janin, bagiannya bergantung pada jumlah janin yang belum dibatasi. Karena itu, ia **belum diberi apa pun**, walaupun dalam setiap hasil kelahiran tertentu ia kelak mendapat bagian.
+Pemilik bagian pasti diberi bagian terkecil, termasuk memperhitungkan [[aul|'aul]] terbesar yang mungkin. Jika seseorang berbagi ashabah dengan janin, bagiannya bergantung pada jumlah janin yang belum dibatasi. Karena itu, ia **belum diberi apa pun**, walaupun dalam setiap hasil kelahiran tertentu ia kelak mendapat bagian.
 
 ```dasar
 Ketentuan bagian ini mengikuti posisi Syafi’i dan rincian kaidah pada sumber pembahasan ini.

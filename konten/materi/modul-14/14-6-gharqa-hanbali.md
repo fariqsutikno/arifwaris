@@ -67,7 +67,7 @@ rujukan: R13-19
 
 Untuk setiap orang, anggap ia wafat lebih dahulu. Susun ahli warisnya, termasuk rekan musibah yang berhak. Bagian tiap rekan lalu dibagi kepada ahli waris rekan tersebut yang hidup, tanpa memasukkan kembali rekan musibah.
 
-Hubungkan penyebut lanjutan dengan saham pemiliknya sebagaimana munasakhat. Setiap pemilik tilad mempunyai penyebut gabungan sendiri. Jangan menyatukan penyebut semua tilad menjadi satu pembagian atas harta campuran.
+Hubungkan penyebut lanjutan dengan [[saham|saham]] pemiliknya sebagaimana [[munasakhat|munasakhat]]. Setiap pemilik [[tilad|tilad]] mempunyai penyebut gabungan sendiri. Jangan menyatukan penyebut semua tilad menjadi satu pembagian atas harta campuran.
 
 ```dasar
 Ketentuan bagian ini mengikuti madzhab Hanbali, dengan tata kerja yang dijelaskan Lahim.

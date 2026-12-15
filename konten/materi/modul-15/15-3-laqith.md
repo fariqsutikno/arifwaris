@@ -37,7 +37,7 @@ Anak temuan (laqith) | merawat bukan sebab waris
 
 ## Bedakan merawat dengan sebab waris
 
-*Laqith* ialah anak temuan yang orang tuanya tidak diketahui dalam pembahasan ini. Ia dihukumi merdeka dan, jika ditemukan di negeri muslim, dihukumi muslim. Penemu tidak menjadi pemiliknya dan tidak memperoleh wala’ atas dirinya.
+[[laqith|Laqith]] ialah anak temuan yang orang tuanya tidak diketahui dalam pembahasan ini. Ia dihukumi merdeka dan, jika ditemukan di negeri muslim, dihukumi muslim. Penemu tidak menjadi pemiliknya dan tidak memperoleh wala’ atas dirinya.
 
 Hubungan merawat tidak menggantikan sebab waris seperti nasab, perkawinan, dan wala’. Karena itu, ketika orang tersebut wafat, jangan memasukkan penemunya ke daftar ahli waris hanya dengan alasan telah membiayainya.
 

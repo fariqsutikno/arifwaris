@@ -50,7 +50,7 @@ rujukan: R13-4, R13-8, R13-9
 
 Setiap sumber ketidakpastian menghasilkan pilihan menurut madzhabnya. Gabungkan semua pilihan yang relevan, lalu pada tiap gabungan jalankan pembagian biasa. Untuk Syafi’i, bandingkan hak setiap orang di seluruh hasil gabungan dan berikan bagian terkecil yang pasti; sisanya ditahan.
 
-Dua mafqud mempunyai empat kombinasi: keduanya hidup, pertama hidup dan kedua wafat, pertama wafat dan kedua hidup, serta keduanya wafat. Jika ditambah satu khuntsa, setiap kombinasi mempunyai dua taqdir jenis kelamin sehingga menjadi delapan sebelum penyederhanaan.
+Dua [[mafqud|mafqud]] mempunyai empat kombinasi: keduanya hidup, pertama hidup dan kedua wafat, pertama wafat dan kedua hidup, serta keduanya wafat. Jika ditambah satu [[khuntsa-musykil|khuntsa]], setiap kombinasi mempunyai dua [[taqdir|taqdir]] jenis kelamin sehingga menjadi delapan sebelum penyederhanaan.
 
 ```dasar
 Ketentuan bagian ini mengikuti posisi Syafi’i dan rincian kaidah pada sumber pembahasan ini.
@@ -65,7 +65,7 @@ Gabungan dengan dua mafqud dan satu khuntsa | Tidak ada daftar baku | Contoh ope
 
 ## Jumlah bentuk taqdir mengikuti madzhab
 
-Empat bentuk taqdir haml Syafi’i dibahas pada [[>13-3-haml-bagian-ditahan]]. Pada Hanbali, enam taqdir haml bersama dua mafqud dan satu khuntsa menghasilkan 6 × 4 × 2 = 48 kombinasi. Angka 48 itu contoh operasional Hanbali, bukan daftar baku Syafi’i.
+Empat bentuk taqdir [[haml|haml]] Syafi’i dibahas pada [[>13-3-haml-bagian-ditahan]]. Pada Hanbali, enam taqdir haml bersama dua mafqud dan satu khuntsa menghasilkan 6 × 4 × 2 = 48 kombinasi. Angka 48 itu contoh operasional Hanbali, bukan daftar baku Syafi’i.
 
 | Sumber contoh | Jumlah pilihan |
 |---|---|

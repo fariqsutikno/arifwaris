@@ -30,7 +30,7 @@ Pola warisan khuntsa
 
 ## Gambaran masalah
 
-Seorang pewaris meninggalkan ayah, dua anak perempuan, dan seorang cucu melalui anak laki-laki yang berstatus khuntsa musykil. Cucu itu memperoleh sisa jika laki-laki, tetapi dapat gugur jika perempuan.
+Seorang pewaris meninggalkan ayah, dua anak perempuan, dan seorang cucu melalui anak laki-laki yang berstatus [[khuntsa-musykil|khuntsa musykil]]. Cucu itu memperoleh sisa jika laki-laki, tetapi dapat gugur jika perempuan.
 
 ```tebak
 tanya: Bila dua taqdir (laki-laki dan perempuan) memberi bagian yang sama besar, dibayar penuh atau ditahan?
@@ -69,7 +69,7 @@ Jika cucu itu laki-laki, ayah menerima 1/6, dua anak perempuan 4/6, dan cucu men
 | Dua anak perempuan | 4/6 | 4/6 | 4/6 |
 | Cucu khuntsa | 1/6 | 0 | 0 |
 
-Lima dari enam saham dibayar, satu saham ditahan. Jika jenis kelamin laki-laki ditetapkan, satu saham itu untuk cucu. Jika perempuan, satu saham menjadi tambahan ayah.
+Lima dari enam [[saham|saham]] dibayar, satu saham ditahan. Jika jenis kelamin laki-laki ditetapkan, satu saham itu untuk cucu. Jika perempuan, satu saham menjadi tambahan ayah.
 
 ```dasar
 Ketentuan bagian ini mengikuti posisi Syafi’i dan rincian kaidah pada sumber pembahasan ini.
@@ -89,7 +89,7 @@ rujukan: R13-9
 
 ## Jangan mencampur cara antar-madzhab
 
-Menurut Syafi’i, bagian yang diragukan ditahan sampai jelas atau pihak yang berhak berdamai. Hanbali membedakan yang masih diharapkan jelas dengan yang tidak: pada keadaan kedua digunakan separuh bagian laki-laki ditambah separuh bagian perempuan. Maliki memakai rata-rata, sedangkan Hanafi mengambil taqdir paling merugikan khuntsa.
+Menurut Syafi’i, bagian yang diragukan ditahan sampai jelas atau pihak yang berhak berdamai. Hanbali membedakan yang masih diharapkan jelas dengan yang tidak: pada keadaan kedua digunakan separuh bagian laki-laki ditambah separuh bagian perempuan. Maliki memakai rata-rata, sedangkan Hanafi mengambil [[taqdir|taqdir]] paling merugikan khuntsa.
 
 Perbedaan ini mengubah pembayaran awal. Memilih angka rata-rata dari dua kolom contoh di atas tidak lagi menyajikan cara Syafi’i, walaupun jumlah seluruh harta tetap habis.
 

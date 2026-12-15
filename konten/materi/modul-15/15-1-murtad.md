@@ -36,7 +36,7 @@ Murtad dan warisan | dua posisi yang tidak boleh tertukar
 
 ## Pisahkan status orang dari perhitungan bagiannya
 
-Murtad tidak mewarisi siapa pun, baik muslim maupun nonmuslim. Ketentuan ini berada pada tahap penghalang waris, sebelum hajb dan penentuan bagian. Orang yang terkena penghalang tidak boleh tetap dimasukkan seolah hanya ahli waris yang mendapat nol karena ada kerabat lebih dekat.
+Murtad tidak mewarisi siapa pun, baik muslim maupun nonmuslim. Ketentuan ini berada pada tahap penghalang waris, sebelum [[hajb|hajb]] dan penentuan bagian. Orang yang terkena penghalang tidak boleh tetap dimasukkan seolah hanya ahli waris yang mendapat nol karena ada kerabat lebih dekat.
 
 Sistem memerlukan putusan resmi mengenai status murtad. Selama syarat penetapan itu belum tersedia, jangan mengubah label agama atau hak seseorang berdasarkan dugaan. Ketidaklengkapan fakta perlu diselesaikan sebelum menghitung.
 
