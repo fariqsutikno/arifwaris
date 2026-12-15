@@ -90,7 +90,7 @@ Contoh | **Anak laki-laki dan anak perempuan** | **Ayah dan anak perempuan**, ay
 Cara berbagi | Laki-laki mendapat dua kali perempuan | Masing-masing menurut bagiannya; saudara seibu berbagi sama
 ```
 
-KB menjelaskan hikmah rasio 2:1 melalui kewajiban nafkah, mahar, dan diyat 'aqilah pada laki-laki, sedangkan perempuan berhak atas nafkah dan mahar. Penjelasan hikmah ini menyertai hukum yang ditetapkan nash; ia tidak menjadi rumus untuk mengubah hak seseorang menurut besar pengeluarannya dalam kasus tertentu.
+Kitab rujukan menjelaskan hikmah rasio 2:1 melalui kewajiban nafkah, mahar, dan diyat 'aqilah pada laki-laki, sedangkan perempuan berhak atas nafkah dan mahar. Penjelasan hikmah ini menyertai hukum yang ditetapkan nash; ia tidak menjadi rumus untuk mengubah hak seseorang menurut besar pengeluarannya dalam kasus tertentu.
 
 ```dasar
 Rasio 2:1 ditetapkan nash untuk keadaan yang bersangkutan. Kewajiban nafkah dan mahar disebut sebagai penjelasan hikmah, bukan dalil pengganti.
@@ -105,7 +105,7 @@ Menurut Syafi'i, tidak ada bagian pasti dalam wala'. Ayah atau kakek orang yang 
 
 ```lipat
 judul: Bagaimana menurut madzhab Hanbali?
-Masyhur madzhab Hanbali memberi ayah atau kakek mu'tiq 1/6 bersama anak laki-laki mu'tiq. Itu adalah perbedaan madzhab, bukan aturan utama Syafi'i, sehingga tidak dipakai pada hitungan [SYF] di aplikasi.
+Masyhur madzhab Hanbali memberi ayah atau kakek mu'tiq 1/6 bersama anak laki-laki mu'tiq. Itu adalah perbedaan madzhab, bukan aturan utama Syafi'i, sehingga tidak dipakai pada hitungan madzhab Syafi'i di aplikasi.
 ```
 
 ```ayat

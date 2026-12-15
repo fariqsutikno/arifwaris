@@ -84,7 +84,7 @@ Pindah ke tilad berikutnya? -> penyebut gabungannya sendiri, jangan disatukan de
 
 ## Contoh tilad Zaid
 
-Dalam contoh KB, Zaid, Amr, dan Bakr adalah saudara laki-laki sebapak yang wafat bersama. Paman hidup. Zaid meninggalkan ibu dan anak perempuan; Amr meninggalkan istri dan dua anak perempuan; Bakr meninggalkan ibu dan saudara seibu. Dari tilad Zaid, hasil Hanbali ialah:
+Dalam contoh dari kitab rujukan, Zaid, Amr, dan Bakr adalah saudara laki-laki sebapak yang wafat bersama. Paman hidup. Zaid meninggalkan ibu dan anak perempuan; Amr meninggalkan istri dan dua anak perempuan; Bakr meninggalkan ibu dan saudara seibu. Dari tilad Zaid, hasil Hanbali ialah:
 
 | Penerima hidup | Saham dari 144 |
 |---|---|

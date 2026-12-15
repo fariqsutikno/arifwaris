@@ -177,7 +177,7 @@ Aturan pembagian tadi perlu dipahami agar setiap ahli waris menerima haknya. Kar
 
 ```lipat
 judul: Bagaimana dengan riwayat “Pelajarilah faraidh”?
-Riwayat “Pelajarilah faraidh dan ajarkanlah” sering disebut ketika membahas hukum mempelajarinya. Riwayat dari Abu Hurairah dalam Ibnu Majah nomor 2719 ini berstatus lemah, atau *dha'if*. Riwayat tersebut hanya menjadi penguat, bukan satu-satunya dasar hukum mempelajari faraidh.
+Riwayat “Pelajarilah faraidh dan ajarkanlah” sering disebut ketika membahas hukum mempelajarinya. Riwayat dari Abu Hurairah dalam Ibnu Majah nomor 2719 ini berstatus lemah. Riwayat tersebut hanya menjadi penguat, bukan satu-satunya dasar hukum mempelajari faraidh.
 ```
 
 ```dasar

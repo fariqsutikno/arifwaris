@@ -94,7 +94,7 @@ rujukan: R13-1, R13-5
 
 ```lipat
 judul: Batas maksimal kehamilan di madzhab lain (sekunder)
-Batas minimal enam bulan disepakati. Untuk batas maksimal, [SYF] memakai empat tahun. Nukilan sekunder: Hanbali empat tahun, Hanafi dua tahun, Maliki empat tahun (masyhur) atau lima tahun (yang diamalkan). Putusan hakim tetap dapat menimpa angka ini.
+Batas minimal enam bulan disepakati. Untuk batas maksimal, madzhab Syafi'i memakai empat tahun. Nukilan sekunder: Hanbali empat tahun, Hanafi dua tahun, Maliki empat tahun (masyhur) atau lima tahun (yang diamalkan). Putusan hakim tetap dapat menimpa angka ini.
 ```
 
 ## Menunggu atau membayar bagian yang pasti

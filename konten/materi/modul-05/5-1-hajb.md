@@ -260,7 +260,7 @@ keterangan: PAMAN_KANDUNG gugur karena saudara lebih dekat daripada paman ([[#5b
 
 ```lipat
 judul: Kakek dan saudara menurut madzhab Hanafi
-Dalam madzhab Hanafi, kakek ikut menggugurkan saudara kandung dan sebapak, sebagaimana tercatat dalam Tuhfat al-Muluk. Karena itu pada [HNF] kaidah keempat di atas berubah. Pada [SYF] yang menjadi dasar aplikasi, kakek dan saudara berbagi menurut kaidah khusus pada [[>10-1-kakek-dan-saudara]]. Lima kaidah lain disepakati empat madzhab.
+Dalam madzhab Hanafi, kakek ikut menggugurkan saudara kandung dan sebapak, sebagaimana tercatat dalam Tuhfat al-Muluk. Karena itu pada madzhab Hanafi kaidah keempat di atas berubah. Pada madzhab Syafi'i yang menjadi dasar aplikasi, kakek dan saudara berbagi menurut kaidah khusus pada [[>10-1-kakek-dan-saudara]]. Lima kaidah lain disepakati empat madzhab.
 ```
 
 Daftar lengkap mengenai siapa menggugurkan siapa, termasuk kasus cucu perempuan dan saudari sebapak yang lebih rumit, akan dibahas pada [[>5-2-tabel-hajb]].
