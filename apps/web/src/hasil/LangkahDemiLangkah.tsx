@@ -155,6 +155,14 @@ export function LangkahDemiLangkah({ linimasa: linimasaAsli, babak, ringkasanAkh
   };
   const akhiriRekamanTerbaru = useRef(akhiriRekaman);
   akhiriRekamanTerbaru.current = akhiriRekaman;
+  // HSL-167: hasil berubah di latar (mis. ganti madzhab): film diawali ulang dari langkah 1, rekaman yang berjalan diakhiri, supaya tak loncat atau campur dua hasil.
+  const linimasaTerakhir = useRef(linimasaAsli);
+  useEffect(() => {
+    if (linimasaTerakhir.current === linimasaAsli) return;
+    linimasaTerakhir.current = linimasaAsli;
+    setIndeks(0); setBermain(false); setSemua(false);
+    if (rekaman.current) void akhiriRekamanTerbaru.current();
+  }, [linimasaAsli]);
   useEffect(() => { if (merekam && terakhir && !bermain) void akhiriRekaman(); }); // eslint-disable-line react-hooks/exhaustive-deps
   useEffect(() => () => { terpasang.current = false; void rekaman.current?.berhenti(); }, []);
   useEffect(() => { if (bermain) setSudahDiputar(true); }, [bermain]);

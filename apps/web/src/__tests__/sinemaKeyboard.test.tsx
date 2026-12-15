@@ -103,4 +103,15 @@ describe('Sinema: keyboard dan Lainnya', () => {
       vi.unstubAllGlobals();
     }
   });
+  it('hasil berubah selagi terbuka: film diawali ulang dari langkah 1 (HSL-167)', () => {
+    localStorage.setItem('arif-waris:langkah-tampilan', 'sinema');
+    const { rerender } = render(<Hasil kasus={kasus()} idSesi="s-sinema" tujuan="hitung" kirim={() => {}} />);
+    fireEvent.click(screen.getByRole('button', { name: /Dari 1 sampai selesai/ }));
+    const mode = screen.getByRole('dialog', { name: 'Langkah demi langkah' });
+    for (let langkah = 0; langkah < 4; langkah++) fireEvent.keyDown(document.body, { key: 'ArrowRight' });
+    expect(kemajuan(mode).endsWith(':4')).toBe(true);
+    const lain = kasus();
+    rerender(<Hasil kasus={{ ...lain, graf: tambahAhliWaris(lain.graf, 'PEWARIS', 'ANAK_PR') }} idSesi="s-sinema" tujuan="hitung" kirim={() => {}} />);
+    expect(kemajuan(screen.getByRole('dialog', { name: 'Langkah demi langkah' })).endsWith(':0')).toBe(true);
+  });
 });
