@@ -39,7 +39,7 @@ export function PercakapanAmin({ sesi, repoAkun, saatMasuk }: { sesi: Sesi | nul
       {!repo ? (
         <section className="kartu tumpuk-rapat">
           <p>{t('amin.pc_belum_masuk')}</p>
-          {saatMasuk && <p><button type="button" className="tautan-teks" onClick={saatMasuk}>{t('amin.masuk_tombol')}</button></p>}
+          {saatMasuk && <p><button type="button" className="aw-btn aw-btn-primary" onClick={saatMasuk}>{t('amin.masuk_tombol')}</button></p>}
         </section>
       ) : dibuka ? <Detail repo={repo} id={dibuka} gagalHapus={gagalHapus} saatKembali={() => { setDibuka(null); setGagalHapus(false); }} saatHapus={() => void hapus(dibuka)} />
         : data.status === 'memuat' ? <p role="status">{t('amin.pc_memuat')}</p>

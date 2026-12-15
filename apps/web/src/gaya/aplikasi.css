@@ -144,3 +144,8 @@ html[data-gerak="kurang"] .confetti{display:none}
 .panel-tampilan small{color:var(--ink-muted)}
 .kontrol-tampilan .tombol-lonceng[aria-expanded=true] svg{animation:none}
 @media (max-width:560px){.panel-tampilan{position:fixed;inset-inline:16px;top:68px;min-width:0}}
+
+/* pesan layar penuh (#/k/ tak ada, perlu masuk, belum lengkap): ikon, judul, satu pil */
+.pesan-halaman{align-items:flex-start;padding:24px;border-radius:24px}
+.pesan-halaman a.aw-btn-primary{color:var(--on-primary)}
+.pesan-halaman .aw-btn{border-radius:var(--radius-pill);box-shadow:none;text-decoration:none}

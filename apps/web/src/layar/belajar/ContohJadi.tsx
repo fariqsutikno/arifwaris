@@ -11,6 +11,7 @@ import { rapikanKeadaan } from '../../kasus';
 import type { Aksi } from '../../keadaan';
 import { tautanBelajar } from '../../rute';
 import { panahMundur, t } from '../../terjemah';
+import { Ikon } from '../../ui/Ikon';
 import { Hasil } from '../Hasil';
 import { pelajaranPratinjau } from './pratinjauMateri';
 
@@ -19,7 +20,15 @@ export function ContohJadi({ slug, indeks }: { slug: string; indeks: number }) {
   const blok = pelajaran?.blok[indeks];
   const kasus = blok?.jenis === 'kasus' ? kasusDariSoal(blok.kasus) : blok?.jenis === 'kasusBerkas' ? bacaKasusMateri(blok.berkas) : undefined;
   if (!pelajaran || !kasus) {
-    return <main className="halaman tumpuk"><a href={tautanBelajar()}>{panahMundur()} {t('umum.belajar')}</a><p role="alert">{t('belajar.contoh_tidak_ditemukan')}</p></main>;
+    return (
+      <main className="halaman tumpuk">
+        <section className="kartu tumpuk-rapat pesan-halaman">
+          <Ikon nama="info" ukuran={28} />
+          <p role="alert">{t('belajar.contoh_tidak_ditemukan')}</p>
+          <a className="aw-btn aw-btn-primary" href={tautanBelajar()}>{panahMundur()} {t('umum.belajar')}</a>
+        </section>
+      </main>
+    );
   }
   // Bagian disebut dengan judulnya; nomor bagian hanya indeks internal materi (PRK-005).
   const judulBagian = nomorBagian(pelajaran.blok).filter(isi => isi.tingkat === 2 && isi.indeksBlok < indeks).at(-1)?.judul

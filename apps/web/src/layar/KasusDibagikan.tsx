@@ -11,6 +11,7 @@ import { Hasil } from './Hasil';
 import { kasusLengkap } from './KonfirmasiKasusBaru';
 import { TAUTAN_BERANDA } from '../rute';
 import { t } from '../terjemah';
+import { Ikon } from '../ui/Ikon';
 
 interface Props { slug: string; repo: RepoAkun | null; /** Repositori akun masih dimuat (async). */ menunggu: boolean; saatMasuk?: (() => void) | undefined; saatSalin: (kasus: Kasus) => void }
 
@@ -52,15 +53,21 @@ export function KasusDibagikan({ slug, repo, menunggu, saatMasuk, saatSalin }: P
   );
 }
 
+// Satu aksi utama berupa pil: "Masuk" bila bisa, kalau tidak "Ke beranda" (aksi sekunder jadi tautan teks).
 function Pesan({ judul, isi, saatMasuk }: { judul: string; isi?: string | undefined; saatMasuk?: (() => void) | undefined }) {
   return (
     <main className="halaman tumpuk">
-      <div className="kartu tumpuk">
+      <section className="kartu tumpuk-rapat pesan-halaman">
+        <Ikon nama="info" ukuran={28} />
         <h1 className="judul-langkah">{judul}</h1>
         {isi && <p>{isi}</p>}
-        {saatMasuk && <button type="button" className="tautan-aksi" onClick={saatMasuk}>{t('bagikan.masuk_google')}</button>}
-        <a className="tautan-aksi" href={TAUTAN_BERANDA}>{t('bagikan.ke_beranda')}</a>
-      </div>
+        {saatMasuk ? (
+          <>
+            <button type="button" className="aw-btn aw-btn-primary" onClick={saatMasuk}>{t('bagikan.masuk_google')}</button>
+            <a className="tautan-teks" href={TAUTAN_BERANDA}>{t('bagikan.ke_beranda')}</a>
+          </>
+        ) : <a className="aw-btn aw-btn-primary" href={TAUTAN_BERANDA}>{t('bagikan.ke_beranda')}</a>}
+      </section>
     </main>
   );
 }
