@@ -19774,7 +19774,7 @@
   {
    "kunci": "hitung.tur_empat_langkah",
    "halaman": "hitung",
-   "id": "Empat langkah saja",
+   "id": "Empat langkah, lalu hasil",
    "ar": null,
    "versiTerbit": 873
   },
@@ -21307,7 +21307,7 @@
   {
    "kunci": "hitung.kanvas.pintu_belum_dijawab",
    "halaman": "hitung",
-   "id": "Pilih salah satu. Sengaja tanpa jawaban bawaan supaya tidak terlewat.",
+   "id": "Pilih salah satu jawaban.",
    "ar": null,
    "versiTerbit": 873
   },
