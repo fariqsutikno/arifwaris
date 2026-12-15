@@ -379,17 +379,35 @@ Format baris selesai: `- [x] Txxx ... — commit abc1234 · cek: #/rute langkah 
   Keputusan: sepuluh teks (`narasi.dzawil_arham.pembuka` 33 kata, `narasi.gharqa.metode.tilad` 32, dst.) berisi kalimat hukum; memecahnya memuat kalimat baru. Usul: pemilik/GPT memecah per kalimat tanpa mengubah isi, lalu saya tambah uji panjang kalimat. Setuju?
 - [x] T123 Awal Lab dan awal wizard (Siapa nama almarhum) — CPY-044 (wizard saja) — commit fe743c3a · cek: #/hitung → Mulai kasus baru: catatan 'Semoga Allah merahmati almarhum atau almarhumah…' + tautan Tutup; ditutup sekali tidak muncul lagi
   Hero Lab untuk pengguna baru belum diberi sapaan (ditunda, cukup satu tempat dulu).
-- [ ] T124 Beranda "Tentang tim" / Beranda ubin Latihan — BRD-002, BRD-003
-- [ ] T125 Beranda hero / Peringkat, opt-in — BRD-004, BRD-005
-- [ ] T126 🧠 Tanya jawab (fatwa), FAQ madzhab / Teks bagikan WhatsApp — BRD-006, BRD-007
-- [ ] T127 🧠 Rujukan / Rujukan, saring — BRD-008, BRD-009
-- [ ] T128 Tur Hasil, langkah 3 "Pelajari langkahnya" / Beranda tamu 390, di bawah demo — BRD-015, BRD-023
-- [ ] T129 Beranda tamu 390, kesan 5 detik / Streak (header, kartu Beranda, #/peringkat) — BRD-024, BRD-032
-- [ ] T130 Hari aktif dan streak / Bank soal (1,18 juta soal) dan papan mingguan — BRD-033, BRD-034
-- [ ] T131 #/peringkat, tab "Sepanjang waktu", "Peringka / Notifikasi push dan lonceng: streak terancam — BRD-035, BRD-038
-- [ ] T132 Notifikasi peringkat turun (lonceng/push) — BRD-040
-- [ ] T133 🧠 Hasil kasus besar #/hitung/<id> (64 penerima) / Pohon "Layar penuh" di Hasil besar — KIN-002, KIN-003
-- [ ] T134 🧠 Kuis K-03 (pembahasan), R02-8, #/rujukan hadi — DAL-001
+- [x] T124 Beranda "Tentang tim" / Beranda ubin Latihan — BRD-002, BRD-003 — commit 0293354b · cek: #/ kaki halaman: nama tim tanpa tautan; ubin Latihan '0/23 soal pilihan' + baris '{n} soal dari bank sudah dikerjakan' bila ada
+  Tautan pribadi tebakan (GitHub/LinkedIn/Instagram tim dan pembimbing) dicabut; pemilik bisa memasang kembali yang terverifikasi lewat field `situs` di Beranda.tsx (TIM/PEMBIMBING). Tes baru: __tests__/beranda.test.tsx.
+- [x] T125 Beranda hero / Peringkat, opt-in — BRD-004, BRD-005 — commit 1828dde7, 55f1b8d8, c9065a8c · cek: #/ tombol hero 'Coba hitung waris'; #/peringkat (masuk): 'Tampilkan namaku di papan' menampilkan data yang tampil, 'Menyimpan…' saat berjalan, klik ganda sekali, kabar bila gagal; tamu: 'Masuk dengan Google untuk…'
+  Teks `beranda.sapa_ajakan` ('faraidh' di sapaan HP) SENGAJA tidak diubah di sini: branch claude/saran-web-jurnal sudah mengubahnya ('Mau menghitung faraidh hari ini?'), jadi istilah 'faraidh' tanpa arti awam di sapaan itu tetap ada sampai merge; ganti ke 'Mau menghitung warisan hari ini?' sesudah merge.
+- [!] T126a 🧠 Tanya jawab (fatwa), FAQ madzhab — BRD-006
+  Keputusan: (1) madzhab tiap entri fatwa/saran ustadz tidak ada di data (`KasusTanyaJawab` hanya punya jenis dan sumber); memberi label 'Madzhab: …' berarti menentukan madzhab sumber, itu keputusan keilmuan. Usul: tim keilmuan mengisi field `madzhab` per entri (34 entri), saya tambah label di kartu dan artikel. (2) Jawaban FAQ `madzhab-apa-yang-dipakai` ('Madzhab Syafi'i saja… KHI belum dipakai') adalah konten DB; usul kalimat baru: 'Hasil utama memakai madzhab Syafi'i. Hanbali, Hanafi, dan Maliki bisa dibandingkan lewat "Bandingkan madzhab" di Hasil. Panel "Kalau menurut KHI" hanya informasi hukum positif, bukan hasil hitung.' Setuju? Kalau ya, ubah lewat portal admin.
+- [p] T126b Teks bagikan WhatsApp — BRD-007 — ditunda: penutup `hasil.ringkasan_teks.penutup` ('Alasan tiap bagian: buka tautan hasil…') dipakai tes baru di claude/saran-web-jurnal (ringkasanTeks.test.ts memeriksa '…\nAlasan tiap bagian'); mengubahnya sekarang mematahkan tes itu setelah merge. Rencana: sesudah merge ubah teks ke 'Dihitung di Arif Waris. Mohon dicek ulang ke ustadz.' (tamu tanpa tautan) dan perbarui 3 snapshot inline + tes jejak.
+- [x] T127 🧠 Rujukan / Rujukan, saring — BRD-008, BRD-009 — commit 5fda12d5 · cek: #/rujukan/sunnah: chip saringan memakai judul pokok bahasan (bukan 'Bab 5'), label 'Saring menurut pokok bahasan' + 'Semua'
+  BRD-008 sudah tidak terjadi (KartuAyat tak merender blok arti/tafsir kosong; dua kunci diksi `rujukan.arti_ayat_ini_belum_diisi_akan`/`tafsir_…` tak terpakai). Tak ada teks hukum diubah.
+- [x] T128 Tur Hasil, langkah 3 "Pelajari langkahnya" / Beranda tamu 390, di bawah demo — BRD-015, BRD-023 — commit feea6a0f · cek: #/ Beranda baru di 390: tak ada kartu 'Mulai streak-mu' sebelum ada kegiatan belajar; kartu streak kini di bawah ubin 'Mulai dari mana?'
+  BRD-015 sudah beres sebelumnya: diukur di 1440, sorotan langkah 3 kini tepat di kartu 'Langkah demi langkah' (616x63), terpisah dari langkah 2.
+- [x] T129a Beranda tamu 390, kesan 5 detik — BRD-024 — commit feea6a0f · cek: #/ penyimpanan kosong di 390: 'Hitung pembagian warisan, lengkap dengan alasannya' + satu tombol 'Coba contoh kasus'; isian nama baru muncul sesudah ada kegiatan
+- [x] T129b Streak (header, kartu Beranda, #/peringkat), bagian tampilan — BRD-032 — commit c3ae2b60 · cek: Beranda masuk: kartu streak menampilkan 'Terpanjangmu N hari' bila lebih panjang dari streak sekarang; 'Satu kegiatan hari ini melanjutkannya' menggantikan 'menjaganya'
+- [!] T129c 🧠 Hari jeda per pekan untuk streak — BRD-032
+  Keputusan: aturan streak dihitung server (`streak_pada`, migrasi xp_server/peringkat); 'satu hari jeda per pekan yang otomatis menyelamatkan streak' mengubah angka streak semua pengguna. Usul: setujui aturan (1 jeda per pekan Senin–Minggu, hanya menyelamatkan bila hari sebelum dan sesudahnya aktif), lalu saya tulis migrasi baru + tes pgTAP (tanpa menerapkannya). Setuju?
+- [!] T130a Hari aktif dan streak — BRD-033
+  Keputusan: `hari_aktif` (20261121000003_xp_server.sql) sengaja menghitung setiap kejadian percobaan 'spec 3.1 butir 7', termasuk 'lihat jawaban'. Usul: hanya aksi `periksa` dan `kirim` yang menandai hari aktif (membuka jawaban tidak), lewat migrasi baru yang mengganti fungsi `hari_aktif`; menyentuh `percobaan_soal` yang juga diubah branch latihan, jadi diberi stempel waktu sesudah migrasi branch itu. Setuju?
+- [p] T130b Bank soal (1,18 juta soal) dan papan mingguan — BRD-034 — ditunda: branch claude/latihan-t0-09dbc4 sudah memutuskan bank memberi XP (migrasi 20261213000006_xp_soal_bank, bobot dari tingkat) tetapi tanpa plafon harian. Rencana: sesudah merge, tambah plafon harian soal bank di `xp_soal_baru` (migrasi baru) dan tampilkan 'paling rutin' di papan; butuh angka plafon dari pemilik (usul 3 soal bank berbobot XP per hari).
+- [x] T131a Notifikasi push dan lonceng: streak terancam, bagian salinan — BRD-038 — commit c3a28934 · cek: salinan 'Kamu sudah {n} hari belajar berturut-turut' / 'Satu soal singkat hari ini melanjutkannya, atau lewati; tidak apa-apa.' di snapshot, bawaan Edge Function kirim-push (logika.ts) dan tesnya
+- [!] T131b 🧠 #/peringkat, tab "Sepanjang waktu"; urgensi push streak — BRD-035, BRD-038 (sisa)
+  Keputusan: (1) BRD-035: pilihan produk, bukan bug: usul menyembunyikan tab 'Sepanjang waktu' dan kalimat target 'N XP lagi untuk masuk N besar' (hero K1 'Pekanmu' dari docs/design/riset-ux-peringkat sengaja memakainya). Setuju dicabut? (2) BRD-038 sisa: `kandidat_push` (20261002000001_push.sql) memberi `mendesak=true` (urgency high, lepas dari batas harian) dan kunci per hari; usul `mendesak=false` + sekali per nilai streak. Mengubahnya memerlukan migrasi baru dan pembaruan tes 14_push.test.sql yang tidak bisa saya jalankan di sini (`pnpm db:tes`). Setuju?
+- [x] T132a Notifikasi peringkat turun (lonceng/push), kunci mati — BRD-040 — commit 4047dc74 · cek: portal admin teks aplikasi: tak ada lagi 'notifikasi.peringkat_turun_*' / 'peringkat_naik_*'
+  Empat kunci tak terpakai dibuang dari snapshot (perlu `konten:pulihkan`/penghapusan di DB oleh pemilik bila ingin hilang juga dari portal).
+- [!] T132b Kabar Senin peringkat — BRD-040 (sisa)
+  Keputusan: usul kabar Senin hanya 'Pekan lalu kamu belajar {n} hari dan mengumpulkan {xp} XP' dan kabar 'turun' tidak dikirim (sekarang `notifikasi.pekan_turun` datar tetap terkirim lewat `kandidat_push`). Perubahan = salinan + migrasi server; setuju?
+- [x] T133 🧠 Hasil kasus besar #/hitung/<id> (64 penerima) / Pohon "Layar penuh" di Hasil besar — KIN-002, KIN-003 — commit 160a006f · cek: #/hitung/<id> Hasil: tampilan sama seperti biasa; bagian 'Bagaimana ini dibagi' dan 'Pelajari cara menghitungnya' memakai content-visibility:auto; Layar penuh pohon memakai contain/will-change
+  CATATAN: belum diukur pada kasus 64 penerima (tak ada cara menyuntik kasus sebesar itu dari sini); hanya diverifikasi tampil benar pada kasus kecil dan semua tes. Ukur ulang di perangkat: KIN-002 (waktu buka Hasil) dan KIN-003 (klik Layar penuh). Tak ada aturan fikih disentuh.
+- [!] T134 🧠 Kuis K-03 (pembahasan), R02-8, #/rujukan hadits — DAL-001
+  Keputusan: derajat «القاتل لا يرث» (Abu Hurairah) menurut laporan: sanad dha'if, dikuatkan jalur lain (Baihaqi, `shamela:148486/7010`). Mengisi derajat adalah kalimat dalil dan `docs/kb` tidak boleh saya ubah. Usul: pemilik/tim keilmuan menambahkan '(dha'if sanadnya, dikuatkan jalur lain)' di R02-8 pada KB; `KartuHadits` otomatis memberi lencana bila KB memuat '(dha'if)'. Kuis K-03 cukup menyebut 'kaidah yang disepakati'. Setuju?
 
 ## Gelombang 3: Visual dan gaya Logivo
 
