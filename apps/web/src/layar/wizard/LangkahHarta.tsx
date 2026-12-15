@@ -88,6 +88,7 @@ export function LangkahHarta({ kasus, ubah, tandaiKurang = false }: Props) {
           </div>
         )}
 
+        <p className="catatan-info">{t('hitung.harta_dalam_rupiah')}</p>
         <p className="catatan-info">{TEKS_HARTA.gonoGini}</p>
       </section>
 

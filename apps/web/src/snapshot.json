@@ -33434,6 +33434,13 @@
    "id": "Pilih salah satu dulu untuk lanjut.",
    "ar": null,
    "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.harta_dalam_rupiah",
+   "halaman": "hitung",
+   "id": "Semua jumlah dalam rupiah. Untuk emas, dolar, atau barang lain, isi nilai setaranya dalam rupiah.",
+   "ar": null,
+   "versiTerbit": 873
   }
  ]
 }
