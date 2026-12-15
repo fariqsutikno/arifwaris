@@ -60,6 +60,7 @@ export function Beranda({ kasusTerakhir, saatKeHitung, saatCoba, saatKerjakanSoa
   // Tanpa kasus yang sedang dimuat (misal sesudah reset), tetap tunjukkan entri riwayat terbaru,
   // supaya Beranda tidak bilang "belum ada" sementara Riwayat berisi.
   const terakhir = kasusTerakhir ? ringkasKasus(kasusTerakhir) : entriTerbaru();
+  const adaKegiatanBelajar = jumlahSelesai > 0 || soalSelesai > 0 || soalBankSelesai > 0 || !!terakhir;
   // Penanda halaman: latar sage, bingkai krem, nav menyatu dengan hero (CSS body.layar-beranda).
   useEffect(() => { document.body.classList.add('layar-beranda'); return () => document.body.classList.remove('layar-beranda'); }, []);
   const [judulAwal, kataTekanan] = pisahKataAkhir(t('beranda.waris_itu_gampang_asal_tahu_urutannya'));
@@ -78,13 +79,12 @@ export function Beranda({ kasusTerakhir, saatKeHitung, saatCoba, saatKerjakanSoa
             <a className="tautan-lanjut" href={berikutnya ? tautanBelajar(berikutnya.slug) : tautanBelajar()}>{jumlahSelesai === 0 ? t('beranda.mulai_belajar') : t('beranda.lanjut_belajar')}<span className="panah-kecil" aria-hidden="true">{panah()}</span></a>
           </div>
         </div>
-        <SapaHP sesi={sesi} />
+        <SapaHP sesi={sesi} tawarkanNama={adaKegiatanBelajar} />
         <h2 className="judul-contoh-hp">{t('beranda.contoh_judul')}</h2>
         <ContohHidup saatCoba={saatCoba} />
       </header>
 
       <div className="tata-beranda" onPointerMove={sorotUbin}>
-        <KartuStreak sesi={sesi} saatMasuk={saatMasuk} />
         <h2 className="judul-bagian">{t('beranda.mulai_dari_mana')}</h2>
         <a className="ubin ubin-kasus" style={{ '--i': 0 } as CSSProperties} href={TAUTAN_KALKULATOR} onClick={saatKeHitung}>
           <Ikon nama="hitung" ukuran={150} /><span className="panah-bulat" aria-hidden="true">{panah()}</span>
@@ -121,6 +121,7 @@ export function Beranda({ kasusTerakhir, saatKeHitung, saatCoba, saatKerjakanSoa
           <span className="keterangan">{kuisTerakhir ? t('hitung.kuis_terakhir_judul_skor_skor', { judul: kuisTerakhir.judul, skor: kuisTerakhir.hasil ?? '' }) : t('beranda.belum_ada_kuis_yang_dikerjakan')}</span>
           <span className="aksi-status">{soalSelesai === 0 && soalBankSelesai === 0 && !kuisTerakhir ? t('beranda.mulai_latihan') : t('beranda.lanjutkan_latihan')} {panah()}</span>
         </a>
+        <KartuStreak sesi={sesi} saatMasuk={saatMasuk} adaKegiatanBelajar={adaKegiatanBelajar} />
         <section className="ubin ubin-tanya" style={{ '--i': 3 } as CSSProperties} aria-labelledby="judul-tanya">
           <h2 id="judul-tanya" className="label-langkah">{t('beranda.dari_faq')}</h2>
           <ol className="daftar-polos daftar-tanya">

@@ -16,3 +16,12 @@ test('ubin Latihan menyebut soal pilihan, bukan "soal hitung" yang mengesankan s
   tampil();
   expect(screen.getByText(/\/\d+ soal pilihan/)).toBeTruthy();
 });
+
+test('tamu baru: sapaan menyebut apa ini + satu ajakan; tanpa isian nama dan tanpa ajakan streak (BRD-023, BRD-024)', () => {
+  localStorage.clear();
+  render(<Beranda kasusTerakhir={null} saatKeHitung={() => {}} saatCoba={() => {}} saatMasuk={() => {}} />);
+  expect(screen.getByText('Hitung pembagian warisan, lengkap dengan alasannya')).toBeTruthy();
+  expect(screen.getByRole('button', { name: 'Coba contoh kasus' })).toBeTruthy();
+  expect(screen.queryByLabelText('Siapa namamu?')).toBeNull();
+  expect(screen.queryByText(/mulai streak/i)).toBeNull();
+});

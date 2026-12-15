@@ -33161,6 +33161,20 @@
    "id": "Pilihan belum tersimpan. Periksa koneksi lalu coba lagi.",
    "ar": null,
    "versiTerbit": 873
+  },
+  {
+   "kunci": "beranda.sapa_tamu_judul",
+   "halaman": "beranda",
+   "id": "Hitung pembagian warisan, lengkap dengan alasannya",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "beranda.coba_contoh_kasus",
+   "halaman": "beranda",
+   "id": "Coba contoh kasus",
+   "ar": null,
+   "versiTerbit": 873
   }
  ]
 }
