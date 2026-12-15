@@ -38,7 +38,7 @@ jawab: Nol. Ia berbagi sisa dengan janin yang jumlahnya belum diketahui. Lihat t
 
 ## Empat taqdir pada satu penyebut
 
-Menurut Syafi’i, hasil pada penyebut bersama 18 dapat ditulis sebagai berikut. Saham bersama tidak boleh dipecah per kepala ketika jumlah janin belum diketahui.
+Menurut Syafi’i, hasil pada penyebut bersama 18 dapat ditulis sebagai berikut. [[saham|Saham]] bersama tidak boleh dipecah per kepala ketika jumlah janin belum diketahui.
 
 | Taqdir | Ibu | Saudara yang hadir | Janin |
 |---|---|---|---|

@@ -19,7 +19,7 @@ hasil: keputusan mengenai penerima, bagian yang pasti, dan hal yang perlu disele
 
 ## Gambaran masalah
 
-Seorang cucu perempuan melalui anak perempuan berkumpul dengan anak perempuan bibi dari ayah. Keduanya dzawil arham. Apakah keduanya langsung dibagi menurut perantaranya?
+Seorang cucu perempuan melalui anak perempuan berkumpul dengan anak perempuan bibi dari ayah. Keduanya [[dzawil-arham|dzawil arham]]. Apakah keduanya langsung dibagi menurut perantaranya?
 
 ```tebak
 tanya: Cucu perempuan melalui anak perempuan berkumpul dengan anak perempuan bibi dari ayah. Menurutmu, siapa yang mendapat harta?
@@ -59,7 +59,7 @@ rujukan: R14-10, R14-11
 
 ## Jika sama cepat, periksa hajb perantara
 
-Sabq yang sama belum berarti semua mendapat. Sesudah yang lebih lambat dikeluarkan, anggap para perantara berkumpul sebagai ahli waris. Terapkan [[hajb]] di antara mereka.
+[[sabq|Sabq]] yang sama belum berarti semua mendapat. Sesudah yang lebih lambat dikeluarkan, anggap para perantara berkumpul sebagai ahli waris. Terapkan [[hajb]] di antara mereka.
 
 
 ```matriks
@@ -89,7 +89,7 @@ jawab: Dua kali (seolah dua orang) bila kedua jalur tidak saling menghijab.
 ```
 Gambarkan garis ayah dan ibu secara terpisah agar dua jalur itu mungkin secara nasab. Jika keduanya tidak saling menghijab, orang tersebut menerima melalui keduanya, seolah ada dua orang. Jika satu jalur menghijab yang lain, hanya jalur yang menghijab dipakai.
 
-Contoh dari kitab rujukan ialah seorang yang melalui ayahnya menjadi anak laki-laki dari anak laki-laki saudari kandung, dan melalui ibunya menjadi anak laki-laki dari anak perempuan saudara seibu. Bersama cucu laki-laki saudari sebapak, hasilnya 4:1: orang pertama mengumpulkan 3 saham jalur kandung dan 1 saham jalur seibu. Jangan menggambar dua jalur yang menuntut seseorang mempunyai dua ibu.
+Contoh dari kitab rujukan ialah seorang yang melalui ayahnya menjadi anak laki-laki dari anak laki-laki saudari kandung, dan melalui ibunya menjadi anak laki-laki dari anak perempuan saudara seibu. Bersama cucu laki-laki saudari sebapak, hasilnya 4:1: orang pertama mengumpulkan 3 [[saham|saham]] jalur kandung dan 1 saham jalur seibu. Jangan menggambar dua jalur yang menuntut seseorang mempunyai dua ibu.
 
 ```dasar
 Ketentuan bagian ini mengikuti posisi Syafi’i dan rincian kaidah pada sumber pembahasan ini.

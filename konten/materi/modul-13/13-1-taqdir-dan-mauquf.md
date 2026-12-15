@@ -38,7 +38,7 @@ jawab: Tidak aman. Kalau yang hilang ternyata hidup, hartanya ikut terambil. Tet
 
 *Taqdir* adalah penyusunan masalah untuk setiap kemungkinan status yang memengaruhi pembagian. [[mauquf|Mauquf]] ialah bagian yang ditahan karena belum pasti penerimanya. Taqdir bukan dugaan tentang kemungkinan yang paling besar; semua kemungkinan relevan harus mendapat tempat.
 
-Pada setiap kemungkinan, jalankan alur biasa: tentukan ahli waris, penghalang, hajb, bagian, penyebut, penyesuaian, dan tashih. Setelah hasilnya sebanding pada satu penyebut, bandingkan hak orang yang sama antarkemungkinan.
+Pada setiap kemungkinan, jalankan alur biasa: tentukan ahli waris, penghalang, [[hajb|hajb]], bagian, penyebut, penyesuaian, dan [[tashih|tashih]]. Setelah hasilnya sebanding pada satu penyebut, bandingkan hak orang yang sama antarkemungkinan.
 
 ```dasar
 Ketentuan bagian ini mengikuti posisi Syafi’i dan rincian kaidah pada sumber pembahasan ini.
