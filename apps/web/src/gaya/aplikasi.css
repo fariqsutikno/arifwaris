@@ -67,9 +67,9 @@ a.butir-notif:focus-visible{outline:3px solid var(--focus);outline-offset:-3px}
     transition:flex-grow .45s cubic-bezier(.2,.8,.2,1),background .3s,color .3s,box-shadow .3s,gap .3s}
   .nav-bawah-item .ikon{box-sizing:content-box;padding:0;border-radius:0;background:none;transition:transform .3s cubic-bezier(.2,.8,.2,1)}
   .nav-bawah-item:active .ikon{transform:scale(.88)}
-  .nav-bawah-item[aria-current=page]{flex-grow:2.4;gap:8px;color:#0e0f10;font:700 13px/1 var(--font-sans);white-space:nowrap;
+  .nav-bawah-item[aria-current=page]{flex-grow:2.4;gap:8px;color:var(--primary);font:700 13px/1 var(--font-sans);white-space:nowrap;
     background:linear-gradient(135deg,#fff,#d9fbe9);box-shadow:0 0 0 1px rgba(255,255,255,.5),0 6px 22px rgba(110,235,170,.4)}
-  .nav-bawah-item[aria-current=page] .ikon{background:none;color:#0e0f10}
+  .nav-bawah-item[aria-current=page] .ikon{background:none;color:var(--primary)}
   /* Lab Hitung di tengah: tombol utama yang menyala */
   .nav-bawah-item:nth-child(3):not([aria-current=page]) .ikon{padding:11px;border-radius:50%;color:#fff;background:linear-gradient(135deg,#f2682a,#ff9b3d);box-shadow:0 0 22px rgba(242,104,42,.6)}
   .nav-bawah-item:focus-visible{outline:3px solid var(--focus);outline-offset:-3px}
@@ -87,7 +87,7 @@ a.butir-notif:focus-visible{outline:3px solid var(--focus);outline-offset:-3px}
   body.layar-beranda .kepala{position:absolute;inset-inline:0;top:0;padding:14px 16px;background:transparent;border:0;color:#fff}
   body.layar-beranda .kepala :is(.tombol-kepala,.pilih-bahasa,.tombol-lonceng){border:0;background:rgba(255,255,255,.16);color:#fff;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
   body.layar-beranda .kepala .pilih-bahasa{width:84px;font-size:12.5px}
-  body.layar-beranda .kepala .pilih-bahasa option{color:#14181a}
+  body.layar-beranda .kepala .pilih-bahasa option{color:var(--ink)}
   body.layar-beranda .kepala .titik-lonceng{box-shadow:0 0 0 2px #0f3a38}
   body.layar-beranda .kepala .streak-kepala{display:none}
   .salam-hp{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}

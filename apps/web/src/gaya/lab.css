@@ -29,8 +29,8 @@ button.ubin:hover::before{opacity:1}
 button.ubin:hover .panah-bulat{transform:rotate(-45deg) scale(1.08);background:var(--aksen)}
 button.ubin:focus-visible{outline:3px solid var(--focus);outline-offset:3px}
 .ubin-lab{flex:1;min-height:200px;border-color:transparent;background:radial-gradient(240px 180px at 100% 0%,rgba(255,255,255,.6),transparent 70%),linear-gradient(135deg,var(--a),var(--b))}
-li:nth-child(5n+1)>.ubin-lab,.lab-berkas:nth-child(5n+1){--a:#d3ebaa;--b:#b7de80}
-li:nth-child(5n+2)>.ubin-lab,.lab-berkas:nth-child(5n+2){--a:#fde6d8;--b:#f8c7a6}
+li:nth-child(5n+1)>.ubin-lab,.lab-berkas:nth-child(5n+1){--a:var(--lime);--b:#b7de80}
+li:nth-child(5n+2)>.ubin-lab,.lab-berkas:nth-child(5n+2){--a:var(--sun);--b:#f8c7a6}
 li:nth-child(5n+3)>.ubin-lab,.lab-berkas:nth-child(5n+3){--a:#d6e2fb;--b:#b4c8f1}
 li:nth-child(5n+4)>.ubin-lab,.lab-berkas:nth-child(5n+4){--a:#fbdbe4;--b:#f1b4c6}
 li:nth-child(5n+5)>.ubin-lab,.lab-berkas:nth-child(5n+5){--a:#fde7c9;--b:#f6c68a}
@@ -39,7 +39,7 @@ li:nth-child(5n+5)>.ubin-lab,.lab-berkas:nth-child(5n+5){--a:#fde7c9;--b:#f6c68a
 /* "Mulai dari nol": ubin gelap, satu-satunya yang berbeda, supaya jelas ini pilihan dasar dan yang lain pintasan */
 .ubin-nol{color:#fff;background:radial-gradient(320px 220px at 85% 110%,rgba(255,150,40,.45),transparent 70%),linear-gradient(135deg,#0a2326,#0f3a38 60%,#0b2a2b)!important}
 .ubin-nol .keterangan{color:rgba(255,255,255,.8)}
-.ubin-nol .panah-bulat{background:#fff;color:#0e0f10}
+.ubin-nol .panah-bulat{background:#fff;color:var(--primary)}
 .ubin-nol>svg.ikon{position:static;opacity:1;stroke-width:1.6;transform:none;margin-top:2px}
 .lab-avatar-deret{display:flex;padding-top:2px}
 .lab-avatar-deret .avatar-orang{box-shadow:0 0 0 3px rgba(255,255,255,.85)}

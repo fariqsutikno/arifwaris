@@ -20,7 +20,7 @@ body.layar-beranda{background:var(--krem)}
 /* kata terakhir judul: sorot hangat yang tergambar dari kiri */
 .tekanan{position:relative;display:inline-block;white-space:nowrap}
 .tekanan::after{content:"";position:absolute;inset-inline:-.04em;bottom:.04em;height:.2em;z-index:-1;border-radius:99px;background:var(--aksen);opacity:.85;transform:scaleX(0);transform-origin:left;animation:gambar .8s .7s cubic-bezier(.3,.8,.2,1) forwards}
-.pil-terang{background:#fff;color:#0e0f10;text-decoration:none;transition:transform .2s,box-shadow .2s}
+.pil-terang{background:#fff;color:var(--primary);text-decoration:none;transition:transform .2s,box-shadow .2s}
 .pil-terang:hover{box-shadow:0 8px 22px rgba(0,0,0,.28)}
 .pil-terang:hover{transform:translateY(-2px)}
 /* ajakan kedua di hero: teks dengan panah dalam lingkaran kaca, tanpa garis bawah dan tanpa bingkai */
@@ -35,7 +35,7 @@ body.layar-beranda{background:var(--krem)}
 .pilih-contoh{display:flex;flex-wrap:wrap;gap:2px;padding:3px;border-radius:var(--radius-pill);background:rgba(255,255,255,.14);align-self:flex-start}
 .pilih-contoh button{min-height:40px;padding:0 16px;border:0;border-radius:var(--radius-pill);background:transparent;color:#fff;font:600 13.5px var(--font-sans);cursor:pointer;transition:background .25s,color .25s}
 .pilih-contoh button:hover{background:rgba(255,255,255,.16)}
-.pilih-contoh button[aria-pressed=true]{background:rgba(255,255,255,.94);color:#14181a}
+.pilih-contoh button[aria-pressed=true]{background:rgba(255,255,255,.94);color:var(--ink)}
 .pilih-contoh button:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
 .panggung-contoh{animation:ganti-contoh .5s cubic-bezier(.2,.7,.2,1) both}
 .contoh-hidup .pratinjau-pohon{cursor:default}
@@ -46,7 +46,7 @@ body.layar-beranda{background:var(--krem)}
 .harta-contoh b{font:600 clamp(30px,3vw,40px)/1.05 var(--font-display);letter-spacing:-.02em;font-variant-numeric:tabular-nums}
 .penanda-contoh{display:flex;gap:8px;margin:0}
 .penanda-contoh li{display:flex;align-items:center;gap:8px;padding:6px 14px 6px 8px;border-radius:var(--radius-pill);background:rgba(255,255,255,.12);font-size:13px;color:rgba(255,255,255,.92)}
-.penanda-contoh b{display:grid;place-items:center;min-width:28px;height:28px;padding:0 6px;border-radius:var(--radius-pill);background:#fff;color:#0e0f10;font:700 14px var(--font-display)}
+.penanda-contoh b{display:grid;place-items:center;min-width:28px;height:28px;padding:0 6px;border-radius:var(--radius-pill);background:#fff;color:var(--primary);font:700 14px var(--font-display)}
 .penanda-contoh .redup b{background:rgba(255,255,255,.28);color:#fff}
 /* pita bagian: seluruh harta, tiap ruas = bagian satu orang (lebar dari saham engine) */
 .pita-bagian{display:flex;gap:3px;height:14px}
@@ -87,11 +87,11 @@ a.ubin:hover>svg.ikon{transform:rotate(0) scale(1.08);opacity:.16}
 .ubin-kasus::before{background:radial-gradient(300px circle at var(--px,50%) var(--py,0%),rgba(255,170,80,.4),transparent 70%)}
 .ubin-kasus .label-langkah,.ubin-kasus .keterangan{color:rgba(255,255,255,.8)}
 .ubin-kasus .judul-ubin{max-width:80%;font-size:clamp(26px,2.8vw,38px)}
-.ubin-kasus .panah-bulat{background:#fff;color:#0e0f10}
+.ubin-kasus .panah-bulat{background:#fff;color:var(--primary)}
 .ubin-kasus>svg.ikon{opacity:.08}
-.ubin-belajar{grid-column:span 5;flex-direction:row;align-items:center;gap:22px;border-color:transparent;background:radial-gradient(260px 200px at 100% 0%,rgba(255,255,255,.6),transparent 70%),linear-gradient(135deg,#d3ebaa,#b7de80)}
+.ubin-belajar{grid-column:span 5;flex-direction:row;align-items:center;gap:22px;border-color:transparent;background:radial-gradient(260px 200px at 100% 0%,rgba(255,255,255,.6),transparent 70%),linear-gradient(135deg,var(--lime),#b7de80)}
 .isi-ubin{display:flex;flex-direction:column;gap:8px;flex:1;align-self:stretch;min-width:0;padding-top:34px}
-.ubin-latihan{grid-column:span 4;border-color:transparent;background:radial-gradient(240px 180px at 100% 0%,rgba(255,255,255,.6),transparent 70%),linear-gradient(135deg,#fde6d8,#f8c7a6)}
+.ubin-latihan{grid-column:span 4;border-color:transparent;background:radial-gradient(240px 180px at 100% 0%,rgba(255,255,255,.6),transparent 70%),linear-gradient(135deg,var(--sun),#f8c7a6)}
 .ubin-belajar .label-langkah,.ubin-belajar .keterangan,.ubin-latihan .label-langkah,.ubin-latihan .keterangan{color:color-mix(in srgb,var(--ink) 74%,transparent)}
 .ubin-latihan .judul-ubin{max-width:80%}
 .ubin-latihan .bar-progres{height:10px;background:rgba(255,255,255,.75)}

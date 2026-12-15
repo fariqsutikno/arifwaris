@@ -86,7 +86,7 @@ body.layar-hasil .halaman-hasil>.kaki-hasil{padding:14px var(--sisi) 0}
   body.layar-hasil .kepala{position:absolute;inset-inline:0;top:0;padding:14px 16px;background:transparent;border:0;color:#fff}
   body.layar-hasil .kepala :is(.tombol-kepala,.pilih-bahasa,.tombol-lonceng){border:0;background:rgba(255,255,255,.16);color:#fff;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
   body.layar-hasil .kepala .pilih-bahasa{width:84px;font-size:12.5px}
-  body.layar-hasil .kepala .pilih-bahasa option{color:#14181a}
+  body.layar-hasil .kepala .pilih-bahasa option{color:var(--ink)}
   body.layar-hasil .kepala .streak-kepala{display:none}
 }
 

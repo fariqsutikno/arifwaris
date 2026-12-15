@@ -10,7 +10,7 @@
 .hero-pusat .cincin-progres figcaption{gap:3px}
 .hero-pusat .cincin-progres figcaption b{color:#fff;font-size:26px}
 .hero-pusat .cincin-progres figcaption span{max-width:none;white-space:nowrap;font:600 10.5px/1.2 var(--font-sans);color:rgba(255,255,255,.8)}
-.kartu-lanjut-hero{position:relative;flex:1;min-width:0;display:flex;flex-direction:column;gap:6px;margin:0;padding:18px 72px 18px 20px;border-radius:22px;text-decoration:none;color:#0e0f10}
+.kartu-lanjut-hero{position:relative;flex:1;min-width:0;display:flex;flex-direction:column;gap:6px;margin:0;padding:18px 72px 18px 20px;border-radius:22px;text-decoration:none;color:var(--primary)}
 .kartu-lanjut-hero b{font:600 20px/1.25 var(--font-display);letter-spacing:-.01em}
 .kartu-tuntas{flex-direction:row;align-items:center;gap:14px;padding-inline-end:20px}
 .ikon-tuntas{display:grid;place-items:center;flex:none;width:44px;height:44px;border-radius:50%;background:var(--sorot-fardh);color:#fff}
@@ -28,8 +28,8 @@ a.kartu-lanjut-hero:focus-visible{outline:3px solid var(--focus);outline-offset:
 .jalur-modul{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:14px;margin:0;padding:0}
 .jalur-modul>li{display:flex}
 .ubin-modul{flex:1;min-height:190px;border-color:transparent;background:radial-gradient(240px 180px at 100% 0%,rgba(255,255,255,.6),transparent 70%),linear-gradient(135deg,var(--a),var(--b))}
-.jalur-modul>li:nth-child(5n+1) .ubin-modul{--a:#d3ebaa;--b:#b7de80}
-.jalur-modul>li:nth-child(5n+2) .ubin-modul{--a:#fde6d8;--b:#f8c7a6}
+.jalur-modul>li:nth-child(5n+1) .ubin-modul{--a:var(--lime);--b:#b7de80}
+.jalur-modul>li:nth-child(5n+2) .ubin-modul{--a:var(--sun);--b:#f8c7a6}
 .jalur-modul>li:nth-child(5n+3) .ubin-modul{--a:#d6e2fb;--b:#b4c8f1}
 .jalur-modul>li:nth-child(5n+4) .ubin-modul{--a:#fbdbe4;--b:#f1b4c6}
 .jalur-modul>li:nth-child(5n+5) .ubin-modul{--a:#fde7c9;--b:#f6c68a}
@@ -42,12 +42,12 @@ a.kartu-lanjut-hero:focus-visible{outline:3px solid var(--focus);outline-offset:
 /* latihan */
 .deret-ubin{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
 .deret-ubin .ubin{min-height:210px;justify-content:flex-end}
-.ubin-soal{border-color:transparent;background:radial-gradient(240px 180px at 100% 0%,rgba(255,255,255,.6),transparent 70%),linear-gradient(135deg,#fde6d8,#f8c7a6)}
+.ubin-soal{border-color:transparent;background:radial-gradient(240px 180px at 100% 0%,rgba(255,255,255,.6),transparent 70%),linear-gradient(135deg,var(--sun),#f8c7a6)}
 .ubin-kuis{border-color:transparent;background:radial-gradient(240px 180px at 100% 0%,rgba(255,255,255,.6),transparent 70%),linear-gradient(135deg,#d6e2fb,#b4c8f1)}
 .ubin-acak{color:#fff;border-color:transparent;background:radial-gradient(420px 260px at 85% 110%,rgba(255,150,40,.5),transparent 70%),radial-gradient(360px 220px at 0% 0%,rgba(60,210,170,.3),transparent 70%),linear-gradient(135deg,#0a2326,#0f3a38 60%,#0b2a2b)}
 .ubin-acak::before{background:radial-gradient(300px circle at var(--px,50%) var(--py,0%),rgba(255,170,80,.4),transparent 70%)}
 .ubin-acak .keterangan{color:rgba(255,255,255,.8)}
-.ubin-acak .panah-bulat{background:#fff;color:#0e0f10}
+.ubin-acak .panah-bulat{background:#fff;color:var(--primary)}
 .ubin-acak>svg.ikon{opacity:.08}
 .ubin .angka-besar{font:600 clamp(40px,4vw,54px)/1 var(--font-display);letter-spacing:-.03em;font-variant-numeric:tabular-nums}
 .ubin .angka-besar small{font-size:.45em;color:inherit;opacity:.6;letter-spacing:0}
