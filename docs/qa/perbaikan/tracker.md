@@ -502,7 +502,7 @@ Format baris selesai: `- [x] Txxx ... — commit abc1234 · cek: #/rute langkah 
 - [ ] T149 🧠 Tipografi judul halaman / Kembali dan Bagikan lintas halaman / Pesan di #/k/<slug> (tidak ada/perlu masuk/di — GAY-016, GAY-017, GAY-018
 - [ ] T150 #/lab/contoh/<slug>/<i> tak valid / Percakapan AMIN #/amin / Tebal garis — GAY-019, GAY-020, GAY-021
 - [ ] T151 Warna di luar token / Simbol teks ✓ dan ★ / Mode belajar di Hasil — GAY-022, GAY-023, GAY-024
-  Sebagian: GAY-024 selesai (9c64f763, garis putus mode belajar jadi solid). Sisa GAY-022, GAY-023.
+  Sebagian: GAY-024 selesai (9c64f763, garis putus mode belajar jadi solid), GAY-023 selesai (1013e920, ✓/★ jadi Ikon benar/peringkat; cek: wizard stepper, Belajar ubin modul, Materi sidebar, langkah demi langkah). Sisa GAY-022 (warna di luar token, refactor besar).
 - [ ] T152 Confetti / Peringkat / Privasi/Syarat — GAY-025, GAY-026, GAY-027
   Sebagian: GAY-025 selesai (9c64f763, tepi confetti dibuang). Sisa GAY-026, GAY-027 (💡).
 - [ ] T153 🧠 Satu halaman "Tentang" / Komponen Pesan / Dialog "Ubah …" dari menu simpul pohon — GAY-028, GAY-029, GAY-030
