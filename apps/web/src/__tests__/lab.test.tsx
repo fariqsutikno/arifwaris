@@ -155,7 +155,7 @@ test('awal lab bersih: tiga bagian berbeda tujuan, tanpa Kasusmu, "Mulai dari no
   expect(screen.getByRole('heading', { name: 'Berlatih dengan soal' })).toBeTruthy();
   expect(screen.queryByRole('heading', { name: 'Kasusmu' })).toBeNull();
   expect(screen.getByRole('button', { name: /Mulai dari nol/ })).toBeTruthy();
-  expect(screen.getByRole('button', { name: /Impor file/ })).toBeTruthy();
+  expect(screen.getByRole('button', { name: /Buka berkas kasus/ })).toBeTruthy();
 });
 
 test('ada kasus berjalan: muncul "Mulai dari nol" yang menegaskan kasusnya tetap ada', () => {
@@ -189,5 +189,5 @@ test('berkas impor rusak: pesan awam tanpa pesan mentah parser, tepat di bawah t
   const pesan = await screen.findByRole('alert');
   expect(pesan.textContent).toMatch(/Berkas ini bukan berkas kasus/);
   expect(pesan.textContent).not.toMatch(/Expected|JSON/);
-  expect(pesan.previousElementSibling?.textContent).toContain('Impor');
+  expect(pesan.previousElementSibling?.textContent).toContain('Buka berkas kasus');
 });

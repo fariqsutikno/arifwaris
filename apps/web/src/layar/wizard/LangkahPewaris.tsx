@@ -10,6 +10,7 @@ import { IsianTahun } from '../keluarga/IsianTahun';
 import { PertanyaanPintu } from './PertanyaanPintu';
 import { BATAS_NAMA_HURUF } from '../../pewaris';
 import { t } from '../../terjemah';
+import { bacaMentah, simpanMentah } from '../../penyimpanan';
 
 interface Props {
   kasus: Kasus | null;
@@ -33,6 +34,7 @@ export function LangkahPewaris({ kasus, saatPilih, saatGantiDanKosongkan, saatUb
   };
   return (
     <>
+      <SapaanDuka />
       <div className="kartu-pilihan-deret" role="radiogroup" aria-labelledby="pertanyaan-utama">
         {pilihan.map(([jenisKelamin, label, keterangan]) => (
           <button key={jenisKelamin} type="button" role="radio" aria-checked={pewaris?.jenisKelamin === jenisKelamin}
@@ -54,6 +56,20 @@ export function LangkahPewaris({ kasus, saatPilih, saatGantiDanKosongkan, saatUb
         <KonfirmasiGanti saatBatal={() => setTertunda(null)} saatLanjut={() => { saatGantiDanKosongkan(tertunda); setTertunda(null); }} />
       )}
     </>
+  );
+}
+
+const KUNCI_DUKA_DILIHAT = 'arif-waris:duka-dilihat';
+
+/** Sapaan satu kali di kartu pertama wizard (CPY-044): bisa ditutup dan tidak muncul lagi. */
+function SapaanDuka() {
+  const [terlihat, setTerlihat] = useState(() => bacaMentah(KUNCI_DUKA_DILIHAT) !== '1');
+  if (!terlihat) return null;
+  return (
+    <p className="caption-isian sapaan-duka">
+      {t('hitung.sapaan_duka')}{' '}
+      <button type="button" className="tautan" onClick={() => { simpanMentah(KUNCI_DUKA_DILIHAT, '1'); setTerlihat(false); }}>{t('umum.tutup')}</button>
+    </p>
   );
 }
 

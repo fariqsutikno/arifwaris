@@ -74,8 +74,8 @@ describe('dalilFor — lapis 3 per baris penjelasan', () => {
   });
 
   test('baris tanpa rujukan dan kode yang tidak ada di KB ditandai', () => {
-    expect(dalilUntuk([])).toEqual({ daftarEntri: [], catatan: ['Langkah ini belum punya rujukan di KB.'] });
-    expect(dalilUntuk(['R99-1'])).toEqual({ daftarEntri: [], catatan: ['Rujukan R99-1 belum tersedia di KB.'] });
+    expect(dalilUntuk([])).toEqual({ daftarEntri: [], catatan: ['Langkah ini belum punya rujukan.'] });
+    expect(dalilUntuk(['R99-1'])).toEqual({ daftarEntri: [], catatan: ['Rujukan R99-1 belum tersedia.'] });
     // HSL-007: kode khilaf tidak memunculkan catatan; penanda [SYF] diganti nama madzhab.
     expect(dalilUntuk(['K07-1']).catatan).toEqual([]);
     // HSL-013: identitas teknis tidak tampil.
@@ -106,7 +106,7 @@ describe('teks ayat dari KB bab 1.2', () => {
     expect(r042!.ayat).toEqual([{ label: "An-Nisa' 12", teks: DAFTAR_AYAT[1]!.teks }]);
     const [r141] = dalilUntuk(['R14-1']).daftarEntri;
     expect(r141!.ayat).toEqual([{ label: 'Al-Anfal 75' }, { label: 'Al-Ahzab 6' }]);
-    expect(r141!.peringatan).toContain('Teks ayat Al-Anfal 75, Al-Ahzab 6 belum ada di KB.');
+    expect(r141!.peringatan).toContain('Teks ayat Al-Anfal 75, Al-Ahzab 6 belum tersedia.');
     expect(dalilUntuk(['R09-1']).daftarEntri[0]!.ayat).toEqual([]);   // bukan dalil Al-Qur'an
   });
 });

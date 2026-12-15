@@ -7947,7 +7947,7 @@
    "urutan": 55,
    "revisiId": "8b5187dd-f456-44b5-8927-c46342f9c5c1",
    "isi": {
-    "id": "Harta bersama suami-istri (gono-gini) diatur KHI, belum dihitung di sini. Masukkan bagian milik almarhum saja.",
+    "id": "Harta bersama suami-istri (gono-gini) diatur KHI (hukum positif), belum dihitung di sini. Masukkan bagian milik almarhum saja.",
     "ar": "المال المشترك بين الزوجين تنظمه مدونة الأحكام الإندونيسية، ولا يحسب هنا. أدخل ملك الميت فقط."
    },
    "refs": [],
@@ -8025,7 +8025,7 @@
    "urutan": 61,
    "revisiId": "d641acd6-16ec-423d-baf5-2557c3387644",
    "isi": {
-    "id": "Hutang",
+    "id": "Utang",
     "ar": "الديون"
    },
    "refs": [],
@@ -8064,7 +8064,7 @@
    "urutan": 64,
    "revisiId": "a78e0e2b-7f4e-4a84-9278-a9450226fc67",
    "isi": {
-    "id": "Maksimal 1/3 dari sisa harta setelah hutang. Kalau lebih, otomatis dipangkas.",
+    "id": "Maksimal 1/3 dari sisa harta setelah utang. Kalau lebih, otomatis dipangkas.",
     "ar": "أقصاها ثلث الباقي بعد الدين، وما زاد يرد تلقائيا."
    },
    "refs": [],
@@ -8077,7 +8077,7 @@
    "urutan": 65,
    "revisiId": "86437781-b3d2-43d4-a503-9b3db7b24d45",
    "isi": {
-    "id": "Nggak ada? Biarkan kosong, dihitung Rp 0.",
+    "id": "Tidak ada? Biarkan kosong, dihitung Rp 0.",
     "ar": "لا يوجد؟ اتركها فارغة، تحسب صفرا."
    },
    "refs": [],
@@ -8298,7 +8298,7 @@
    "urutan": 82,
    "revisiId": "ee88ed47-edb4-42b5-8471-3c729ad0e7dc",
    "isi": {
-    "id": "Ruang buat nyoba simulasi hitung waris. Masukin kasusnya, ikutin langkahnya, tiap angka dijelasin lengkap sama alasannya.",
+    "id": "Ruang untuk mencoba simulasi hitung waris. Masukkan kasusnya, ikuti langkahnya, dan lihat tiap angka dijelaskan lengkap dengan alasannya.",
     "ar": "مساحة لتجربة حساب المواريث: أدخل المسألة، واتبع الخطوات، وكل رقم مشروح بعلته."
    },
    "refs": [],
@@ -8324,7 +8324,7 @@
    "urutan": 84,
    "revisiId": "9458e25e-0afc-4fc3-abf9-a94f10b9ba9b",
    "isi": {
-    "id": "Buka file .json hasil ekspor dari aplikasi ini.",
+    "id": "Buka berkas kasus yang disimpan dari aplikasi ini.",
     "ar": "افتح ملف ‎.json‎ المصدر من هذا التطبيق."
    },
    "refs": [],
@@ -8441,7 +8441,7 @@
    "urutan": 93,
    "revisiId": "718961d7-882b-41ed-b428-239f5249a321",
    "isi": {
-    "id": "Sebelum dibagi, harta dipakai dulu untuk mengurus jenazah, melunasi hutang, lalu menunaikan wasiat.",
+    "id": "Sebelum dibagi, harta dipakai dulu untuk mengurus jenazah, melunasi utang, lalu menunaikan wasiat.",
     "ar": "قبل القسمة يخرج من التركة مؤن التجهيز، ثم الديون، ثم الوصية."
    },
    "refs": [],
@@ -8519,7 +8519,7 @@
    "urutan": 99,
    "revisiId": "16a007cd-d406-4339-901d-a9b2c4205811",
    "isi": {
-    "id": "Opsional. Kebanyakan kasus nggak butuh ini.",
+    "id": "Opsional. Kebanyakan kasus tidak membutuhkan ini.",
     "ar": "اختياري. أكثر المسائل لا تحتاجه."
    },
    "refs": [],
@@ -8532,7 +8532,7 @@
    "urutan": 100,
    "revisiId": "688bc924-696b-4f1c-b3ea-8fc228af4fc7",
    "isi": {
-    "id": "Termasuk hutang yang belum tercatat, misalnya zakat atau nazar.",
+    "id": "Termasuk utang yang belum tercatat, misalnya zakat atau nazar.",
     "ar": "ومنها ديون غير مكتوبة كالزكاة أو النذر."
    },
    "refs": [],
@@ -8545,7 +8545,7 @@
    "urutan": 100,
    "revisiId": "6e3b0cca-00b2-4689-afb0-0b7122e92a96",
    "isi": {
-    "id": "Pastikan biaya jenazah dan hutang sudah beres.",
+    "id": "Pastikan biaya jenazah dan utang sudah beres.",
     "ar": "تأكدوا من سداد مؤن التجهيز والديون."
    },
    "refs": [],
@@ -8558,7 +8558,7 @@
    "urutan": 102,
    "revisiId": "eea7b306-7bc9-4773-8337-e1588eb66681",
    "isi": {
-    "id": "Maksimal 1/3 dari sisa harta setelah hutang.",
+    "id": "Maksimal 1/3 dari sisa harta setelah utang.",
     "ar": "أقصاها ثلث الباقي بعد الدين."
    },
    "refs": [],
@@ -8584,7 +8584,7 @@
    "urutan": 104,
    "revisiId": "2ea163b0-d052-482d-8d56-3a5faad671fe",
    "isi": {
-    "id": "Bagikan file kasus atau tunjukkan layar ini supaya semua melihat angka yang sama.",
+    "id": "Bagikan berkas kasus atau tunjukkan layar ini supaya semua melihat angka yang sama.",
     "ar": "شارك ملف المسألة أو اعرض هذه الشاشة ليرى الجميع الأرقام نفسها."
    },
    "refs": [],
@@ -9057,8 +9057,8 @@
   {
    "kunci": "belajar.pelajaran_selesai_soal_hitung_skor_kuis",
    "halaman": "belajar",
-   "id": "Pelajaran selesai, soal hitung, skor kuis, dan riwayat belajar dikosongkan. Riwayat hitung tidak ikut terhapus.",
-   "ar": "تصفّر الدروس المنتهية والمسائل الحسابية ونتائج الاختبارات وسجل التعلم. أما سجل الحساب فلا يحذف.",
+   "id": "Pelajaran selesai, soal hitung, skor kuis, dan riwayat belajar dikosongkan. Kasusmu tidak ikut terhapus.",
+   "ar": null,
    "versiTerbit": 258
   },
   {
@@ -9127,8 +9127,8 @@
   {
    "kunci": "belajar.semua_pelajaran_sudah_selesai_mantap",
    "halaman": "belajar",
-   "id": "Semua pelajaran sudah selesai. Mantap!",
-   "ar": "أتممت جميع الدروس. أحسنت!",
+   "id": "Semua pelajaran sudah selesai. Selamat!",
+   "ar": null,
    "versiTerbit": 268
   },
   {
@@ -9211,8 +9211,8 @@
   {
    "kunci": "beranda.coba_di_ariflab",
    "halaman": "beranda",
-   "id": "Coba di ArifLab",
-   "ar": "جرب في ArifLab",
+   "id": "Coba di Lab Hitung",
+   "ar": null,
    "versiTerbit": 280
   },
   {
@@ -9316,8 +9316,8 @@
   {
    "kunci": "beranda.mulai_hitung",
    "halaman": "beranda",
-   "id": "Mulai hitung",
-   "ar": "ابدأ الحساب",
+   "id": "Mulai di Lab Hitung",
+   "ar": null,
    "versiTerbit": 295
   },
   {
@@ -9414,7 +9414,7 @@
   {
    "kunci": "faq.mis_anak_angkat_wasiat_hutang",
    "halaman": "faq",
-   "id": "mis. anak angkat, wasiat, hutang",
+   "id": "mis. anak angkat, wasiat, utang",
    "ar": "مثال: ابن متبنى، وصية، دين",
    "versiTerbit": 309
   },
@@ -9512,8 +9512,8 @@
   {
    "kunci": "hitung.ada_angka_yang_nggak_bulat_dibulatkan",
    "halaman": "hitung",
-   "id": "Ada angka yang nggak bulat · dibulatkan ke {satuan}",
-   "ar": "أرقام غير صحيحة · تقرب إلى {satuan}",
+   "id": "Ada angka yang tidak bulat · dibulatkan ke {satuan}",
+   "ar": null,
    "versiTerbit": 323
   },
   {
@@ -9666,8 +9666,8 @@
   {
    "kunci": "hitung.ariflab",
    "halaman": "hitung",
-   "id": "ArifLab",
-   "ar": "ArifLab",
+   "id": "Lab Hitung",
+   "ar": null,
    "versiTerbit": 345
   },
   {
@@ -9869,8 +9869,8 @@
   {
    "kunci": "hitung.bentar_masih_ada_yang_perlu_diisi",
    "halaman": "hitung",
-   "id": "Bentar, masih ada yang perlu diisi",
-   "ar": "مهلا، بقي ما يجب إدخاله",
+   "id": "Masih ada yang perlu diisi.",
+   "ar": null,
    "versiTerbit": 373
   },
   {
@@ -9925,15 +9925,15 @@
   {
    "kunci": "hitung.biaya_jenazah_hutang_dan_wasiat_tidak",
    "halaman": "hitung",
-   "id": "Biaya jenazah, hutang, dan wasiat tidak ikut berubah.",
+   "id": "Biaya jenazah, utang, dan wasiat tidak ikut berubah.",
    "ar": "مؤن التجهيز والدين والوصية لا تتغير.",
    "versiTerbit": 381
   },
   {
    "kunci": "hitung.bisa_dibuka_lagi_di_aplikasi_ini",
    "halaman": "hitung",
-   "id": "Bisa dibuka lagi di aplikasi ini lewat Impor.",
-   "ar": "يمكن فتحه مرة أخرى في هذا التطبيق عبر الاستيراد.",
+   "id": "Bisa dibuka lagi di aplikasi ini lewat Buka berkas kasus.",
+   "ar": null,
    "versiTerbit": 382
   },
   {
@@ -10037,7 +10037,7 @@
   {
    "kunci": "hitung.daftar_wafat_berisi_orang_tidak_ada",
    "halaman": "hitung",
-   "id": "Daftar yang wafat berisi orang yang tidak ada.",
+   "id": "Berkas ini tidak bisa dibuka karena daftar yang wafat memuat orang yang tidak ada.",
    "ar": null,
    "versiTerbit": 868
   },
@@ -10093,14 +10093,14 @@
   {
    "kunci": "hitung.data_orang_rusak",
    "halaman": "hitung",
-   "id": "Data orang {id} rusak.",
+   "id": "Berkas ini tidak bisa dibuka karena data salah satu orang di dalamnya rusak.",
    "ar": null,
    "versiTerbit": 873
   },
   {
    "kunci": "hitung.data_pernikahan_rusak",
    "halaman": "hitung",
-   "id": "Data pernikahan rusak.",
+   "id": "Berkas ini tidak bisa dibuka karena data pernikahan di dalamnya rusak.",
    "ar": null,
    "versiTerbit": 872
   },
@@ -10170,8 +10170,8 @@
   {
    "kunci": "hitung.file_nya_nggak_bisa_dibuka_pesan",
    "halaman": "hitung",
-   "id": "File-nya nggak bisa dibuka: {pesan}",
-   "ar": "تعذر فتح الملف: {pesan}",
+   "id": "Berkas tidak bisa dibuka. {pesan} Pastikan berkas disimpan dari aplikasi ini.",
+   "ar": null,
    "versiTerbit": 413
   },
   {
@@ -10289,7 +10289,7 @@
   {
    "kunci": "hitung.harta_tidak_langsung_dibagi_dipakai_dulu",
    "halaman": "hitung",
-   "id": "Harta tidak langsung dibagi. Dipakai dulu untuk mengurus jenazah, lalu melunasi hutang, lalu menunaikan wasiat. Sisanya baru hak ahli waris.",
+   "id": "Harta tidak langsung dibagi. Dipakai dulu untuk mengurus jenazah, lalu melunasi utang, lalu menunaikan wasiat. Sisanya baru hak ahli waris.",
    "ar": "لا تقسم التركة فورا: يخرج منها التجهيز، ثم الدين، ثم الوصية، والباقي حق الورثة.",
    "versiTerbit": 429
   },
@@ -10317,8 +10317,8 @@
   {
    "kunci": "hitung.hasil_langsung_dihitung_ulang_untuk_kerabat",
    "halaman": "hitung",
-   "id": "Hasil langsung dihitung ulang. Untuk kerabat lain, buka langkah Ahli waris (ikon pensil di atas pohon).",
-   "ar": "تعاد النتيجة فورا. ولأقارب آخرين افتح خطوة الورثة (أيقونة القلم فوق الشجرة).",
+   "id": "Hasil langsung dihitung ulang. Untuk kerabat lain, buka langkah Keluarga.",
+   "ar": null,
    "versiTerbit": 433
   },
   {
@@ -10331,21 +10331,21 @@
   {
    "kunci": "hitung.hitung_kasus",
    "halaman": "hitung",
-   "id": "Hitung kasus",
-   "ar": "حساب المسألة",
+   "id": "Lab Hitung",
+   "ar": null,
    "versiTerbit": 435
   },
   {
    "kunci": "hitung.hutang",
    "halaman": "hitung",
-   "id": "Hutang",
+   "id": "Utang",
    "ar": "الديون",
    "versiTerbit": 436
   },
   {
    "kunci": "hitung.hutang_dan_biaya_jenazah_menghabiskan_seluruh_harta",
    "halaman": "hitung",
-   "id": "Hutang dan biaya jenazah menghabiskan seluruh harta; tidak ada yang dibagi.",
+   "id": "Utang dan biaya jenazah menghabiskan seluruh harta; tidak ada yang dibagi.",
    "ar": null,
    "versiTerbit": 864
   },
@@ -10359,8 +10359,8 @@
   {
    "kunci": "hitung.impor_file",
    "halaman": "hitung",
-   "id": "Impor file",
-   "ar": "استيراد ملف",
+   "id": "Dari berkas kasus",
+   "ar": null,
    "versiTerbit": 438
   },
   {
@@ -10387,8 +10387,8 @@
   {
    "kunci": "hitung.isian_yang_sekarang_tersimpan_di_riwayat",
    "halaman": "hitung",
-   "id": "Isian yang sekarang tersimpan di Riwayat hitung sebagai data belum lengkap. Kamu bisa melanjutkannya kapan saja.",
-   "ar": "ما أدخلته محفوظ في سجل الحساب كبيانات غير مكتملة، ويمكنك إكماله متى شئت.",
+   "id": "Isian yang sekarang tersimpan di Kasusmu sebagai data belum lengkap. Kamu bisa melanjutkannya kapan saja.",
+   "ar": null,
    "versiTerbit": 443
   },
   {
@@ -10506,8 +10506,8 @@
   {
    "kunci": "hitung.kamu_belum_nyoba_jawab_sama_sekali",
    "halaman": "hitung",
-   "id": "Kamu belum nyoba jawab sama sekali. Sekali coba dulu, yuk.",
-   "ar": "لم تجرب الإجابة بعد. جرب مرة واحدة.",
+   "id": "Kamu belum mencoba menjawab sama sekali. Coba sekali dulu.",
+   "ar": null,
    "versiTerbit": 461
   },
   {
@@ -10562,8 +10562,8 @@
   {
    "kunci": "hitung.kasus_yang_sekarang_sudah_tersimpan_di",
    "halaman": "hitung",
-   "id": "Kasus yang sekarang sudah tersimpan di Riwayat hitung, jadi bisa kamu buka lagi kapan saja.",
-   "ar": "المسألة الحالية محفوظة في سجل الحساب، فيمكنك فتحها متى شئت.",
+   "id": "Kasus yang sekarang sudah tersimpan di Kasusmu, jadi bisa kamu buka lagi kapan saja.",
+   "ar": null,
    "versiTerbit": 468
   },
   {
@@ -10863,7 +10863,7 @@
   {
    "kunci": "hitung.maks_batas_1_3_dari_sisa",
    "halaman": "hitung",
-   "id": "Maks. {batas} (1/3 dari sisa setelah hutang).",
+   "id": "Maks. {batas} (1/3 dari sisa setelah utang).",
    "ar": "الحد {batas} (ثلث الباقي بعد الدين).",
    "versiTerbit": 511
   },
@@ -10891,8 +10891,8 @@
   {
    "kunci": "hitung.mau_ubah_juga_buka_langkah_kewajiban",
    "halaman": "hitung",
-   "id": "Mau ubah juga? Buka langkah Kewajiban.",
-   "ar": "تريد التعديل؟ افتح خطوة الحقوق.",
+   "id": "Mau ubah juga? Buka langkah Harta.",
+   "ar": null,
    "versiTerbit": 516
   },
   {
@@ -11031,8 +11031,8 @@
   {
    "kunci": "hitung.nemu_yang_janggal",
    "halaman": "hitung",
-   "id": "Nemu yang janggal?",
-   "ar": "وجدت شيئا غريبا؟",
+   "id": "Menemukan yang janggal?",
+   "ar": null,
    "versiTerbit": 536
   },
   {
@@ -11087,7 +11087,7 @@
   {
    "kunci": "hitung.orang_tercatat_wafat_dua_kali",
    "halaman": "hitung",
-   "id": "Ada orang yang tercatat wafat dua kali.",
+   "id": "Berkas ini tidak bisa dibuka karena ada orang yang tercatat wafat dua kali.",
    "ar": null,
    "versiTerbit": 870
   },
@@ -11248,7 +11248,7 @@
   {
    "kunci": "hitung.pewaris_tidak_ada_di_file",
    "halaman": "hitung",
-   "id": "Pewaris tidak ada di file.",
+   "id": "Berkas ini tidak bisa dibuka karena data almarhum tidak ada di dalamnya.",
    "ar": null,
    "versiTerbit": 871
   },
@@ -11269,8 +11269,8 @@
   {
    "kunci": "hitung.pindah_ke_hitung_kasus",
    "halaman": "hitung",
-   "id": "Pindah ke Hitung kasus?",
-   "ar": "الانتقال إلى حساب المسألة؟",
+   "id": "Pindah ke Lab Hitung?",
+   "ar": null,
    "versiTerbit": 567
   },
   {
@@ -11346,15 +11346,15 @@
   {
    "kunci": "hitung.riwayat_hitung",
    "halaman": "hitung",
-   "id": "Riwayat hitung",
-   "ar": "سجل الحساب",
+   "id": "Kasusmu",
+   "ar": null,
    "versiTerbit": 578
   },
   {
    "kunci": "hitung.riwayat_hitung_masih_kosong",
    "halaman": "hitung",
-   "id": "Riwayat hitung masih kosong",
-   "ar": "سجل الحساب فارغ",
+   "id": "Kasusmu masih kosong",
+   "ar": null,
    "versiTerbit": 579
   },
   {
@@ -11423,7 +11423,7 @@
   {
    "kunci": "hitung.satuan_pembulatan_harus_1_100_1000",
    "halaman": "hitung",
-   "id": "Satuan pembulatan harus 1, 100, atau 1000.",
+   "id": "Berkas ini tidak bisa dibuka karena satuan pembulatannya harus 1, 100, atau 1000.",
    "ar": null,
    "versiTerbit": 867
   },
@@ -11514,8 +11514,8 @@
   {
    "kunci": "hitung.semua_jawaban_langsung_kebuka_kamu_nggak",
    "halaman": "hitung",
-   "id": "Semua jawaban langsung kebuka, kamu nggak bisa nebak kasus ini lagi.",
-   "ar": "ستفتح كل الإجابات، ولن تستطيع تخمين هذه المسألة مرة أخرى.",
+   "id": "Semua jawaban sudah terbuka, jadi kasus ini tidak bisa ditebak lagi.",
+   "ar": null,
    "versiTerbit": 602
   },
   {
@@ -12046,22 +12046,22 @@
   {
    "kunci": "hitung.urutin_dari_yang_wafat_duluan",
    "halaman": "hitung",
-   "id": "Urutin dari yang wafat duluan.",
-   "ar": "رتبهم من الأسبق موتا.",
+   "id": "Urutkan dari yang wafat lebih dulu.",
+   "ar": null,
    "versiTerbit": 681
   },
   {
    "kunci": "hitung.versi_file_tidak_dikenal",
    "halaman": "hitung",
-   "id": "Versi file tidak dikenal. Pakai file dari Arif Waris versi ini.",
+   "id": "Berkas ini berasal dari versi lain dan tidak bisa dibuka. Pakai berkas yang disimpan dari aplikasi ini.",
    "ar": null,
    "versiTerbit": 866
   },
   {
    "kunci": "hitung.waduh_ada_yang_nggak_beres_di",
    "halaman": "hitung",
-   "id": "Waduh, ada yang nggak beres di mesin hitungnya",
-   "ar": "عذرا، حدث خلل في محرك الحساب",
+   "id": "Maaf, perhitungan tidak bisa diselesaikan.",
+   "ar": null,
    "versiTerbit": 682
   },
   {
@@ -13026,8 +13026,8 @@
   {
    "kunci": "umum.kasusmu_tersimpan_di_riwayat_hitung_buka",
    "halaman": "umum",
-   "id": "Kasusmu tersimpan di Riwayat hitung. Buka menu ArifLab kapan saja untuk melanjutkan.",
-   "ar": "مسألتك محفوظة في سجل الحساب. افتح ArifLab متى شئت لتكملها.",
+   "id": "Kasusmu tersimpan. Buka Lab Hitung kapan saja untuk melanjutkan.",
+   "ar": null,
    "versiTerbit": 818
   },
   {
@@ -13145,8 +13145,8 @@
   {
    "kunci": "umum.nemu_masalah_laporkan",
    "halaman": "umum",
-   "id": "Nemu masalah? Laporkan",
-   "ar": "وجدت خطأ؟ أبلغنا",
+   "id": "Menemukan masalah? Laporkan",
+   "ar": null,
    "versiTerbit": 831
   },
   {
@@ -13320,8 +13320,8 @@
   {
    "kunci": "umum.tinggalkan_ariflab",
    "halaman": "umum",
-   "id": "Tinggalkan ArifLab?",
-   "ar": "مغادرة ArifLab؟",
+   "id": "Tinggalkan Lab Hitung?",
+   "ar": null,
    "versiTerbit": 853
   },
   {
@@ -14286,14 +14286,14 @@
   {
    "kunci": "narasi.cerita.harta.biaya_dan_hutang",
    "halaman": "narasi",
-   "id": "Sebelum dibagi, harta peninggalan ({tirkah}) {kotor} dipakai dulu untuk biaya pengurusan jenazah {tajhiz} dan melunasi hutang {hutang}, sehingga tersisa {tersisa}.",
+   "id": "Sebelum dibagi, harta peninggalan ({tirkah}) {kotor} dipakai dulu untuk biaya pengurusan jenazah {tajhiz} dan melunasi utang {hutang}, sehingga tersisa {tersisa}.",
    "ar": null,
    "versiTerbit": 873
   },
   {
    "kunci": "narasi.cerita.harta.hutang_menghabiskan",
    "halaman": "narasi",
-   "id": "Hutang menghabiskan seluruh harta, sehingga tidak ada yang dibagi sebagai warisan.",
+   "id": "Utang menghabiskan seluruh harta, sehingga tidak ada yang dibagi sebagai warisan.",
    "ar": null,
    "versiTerbit": 873
   },
@@ -15175,7 +15175,7 @@
   {
    "kunci": "narasi.ringkas.harta.potongan",
    "halaman": "narasi",
-   "id": "{tirkah} {kotor} − tajhiz {tajhiz} − hutang {hutang} = {tersisa}.",
+   "id": "{tirkah} {kotor} − tajhiz {tajhiz} − utang {hutang} = {tersisa}.",
    "ar": null,
    "versiTerbit": 873
   },
@@ -16239,7 +16239,7 @@
   {
    "kunci": "narasi.arab.tirkah.potongan",
    "halaman": "narasi",
-   "id": "{tirkah} {kotor}, dikurangi biaya pengurusan jenazah {tajhiz} dan hutang {hutang}, tersisa {tersisa}.",
+   "id": "{tirkah} {kotor}, dikurangi biaya pengurusan jenazah {tajhiz} dan utang {hutang}, tersisa {tersisa}.",
    "ar": "{tirkah} {kotor}، يخرج منها مؤن التجهيز {tajhiz} والدين {hutang}، فيبقى {tersisa}.",
    "versiTerbit": 873
   },
@@ -16820,7 +16820,7 @@
   {
    "kunci": "narasi.munasakhat.pembukaan.hanya_bagian",
    "halaman": "narasi",
-   "id": "Yang diteruskan hanyalah bagian dari harta {pewaris} yang sampai kepada mereka, bukan pembagian waris atas seluruh harta mereka. Hutang, wasiat, dan harta lain milik mereka diselesaikan oleh ahli warisnya masing-masing.",
+   "id": "Yang diteruskan hanyalah bagian dari harta {pewaris} yang sampai kepada mereka, bukan pembagian waris atas seluruh harta mereka. Utang, wasiat, dan harta lain milik mereka diselesaikan oleh ahli warisnya masing-masing.",
    "ar": null,
    "versiTerbit": 873
   },
@@ -17422,7 +17422,7 @@
   {
    "kunci": "hitung.data_keadaan_rusak",
    "halaman": "hitung",
-   "id": "Data keadaan orang di file ini rusak.",
+   "id": "Berkas ini tidak bisa dibuka karena data keadaan orang di dalamnya rusak.",
    "ar": null,
    "versiTerbit": 873
   },
@@ -18493,7 +18493,7 @@
   {
    "kunci": "beranda.coba_kasus_ini",
    "halaman": "beranda",
-   "id": "Coba kasus ini di ArifLab",
+   "id": "Coba kasus ini di Lab Hitung",
    "ar": null,
    "versiTerbit": 873
   },
@@ -19102,7 +19102,7 @@
   {
    "kunci": "hitung.lab_impor",
    "halaman": "hitung",
-   "id": "Punya berkas kasus? Impor file",
+   "id": "Punya berkas kasus? Buka berkas kasus",
    "ar": null,
    "versiTerbit": 873
   },
@@ -19550,7 +19550,7 @@
   {
    "kunci": "rujukan.saring_bab",
    "halaman": "rujukan",
-   "id": "Bab KB",
+   "id": "Pokok bahasan",
    "ar": null,
    "versiTerbit": 873
   },
@@ -19711,7 +19711,7 @@
   {
    "kunci": "rujukan.dipakai_untuk_ket",
    "halaman": "rujukan",
-   "id": "Klaim fikih di aplikasi yang bersandar pada dalil jenis ini, dikelompokkan per bab KB.",
+   "id": "Aturan di aplikasi ini yang berdasar pada dalil jenis ini, dikelompokkan menurut pokok bahasan.",
    "ar": null,
    "versiTerbit": 873
   },
@@ -19837,7 +19837,7 @@
   {
    "kunci": "hitung.kewajiban_pengantar",
    "halaman": "hitung",
-   "id": "Sebelum dibagi ke ahli waris, harta almarhum dipakai dulu untuk menyelesaikan urusannya: biaya pengurusan jenazah, lalu hutang, lalu wasiat. Yang dibagikan hanya sisanya.",
+   "id": "Sebelum dibagi ke ahli waris, harta almarhum dipakai dulu untuk menyelesaikan urusannya: biaya pengurusan jenazah, lalu utang, lalu wasiat. Yang dibagikan hanya sisanya.",
    "ar": null,
    "versiTerbit": 873
   },
@@ -19949,7 +19949,7 @@
   {
    "kunci": "umum.isian_belum_selesai_tersimpan",
    "halaman": "umum",
-   "id": "Kamu belum menyelesaikan perhitungan ini. Isian yang sudah ada tersimpan di Riwayat hitung, jadi bisa dilanjutkan lewat menu ArifLab.",
+   "id": "Kamu belum menyelesaikan perhitungan ini. Isian yang sudah ada tersimpan di Kasusmu, jadi bisa dilanjutkan kapan saja lewat Lab Hitung.",
    "ar": null,
    "versiTerbit": 873
   },
@@ -23750,7 +23750,7 @@
   {
    "kunci": "hasil.rincian_harta",
    "halaman": "hasil",
-   "id": "Kotor {kotor} − jenazah {jenazah} − hutang {hutang} − wasiat {wasiat}",
+   "id": "Kotor {kotor} − jenazah {jenazah} − utang {hutang} − wasiat {wasiat}",
    "ar": null,
    "versiTerbit": 873
   },
@@ -23834,7 +23834,7 @@
   {
    "kunci": "hasil.simpan_file_kasus",
    "halaman": "hasil",
-   "id": "Simpan file kasus",
+   "id": "Simpan berkas kasus",
    "ar": null,
    "versiTerbit": 873
   },
@@ -24625,7 +24625,7 @@
   {
    "kunci": "langkah.harta_hutang",
    "halaman": "langkah",
-   "id": "Hutang",
+   "id": "Utang",
    "ar": null,
    "versiTerbit": 873
   },
@@ -26088,14 +26088,14 @@
   {
    "kunci": "narasi.langkah.harta.dasar.narasi",
    "halaman": "narasi",
-   "id": "Harta peninggalan ({tirkah}) dikurangi dulu untuk biaya pengurusan jenazah, lalu hutang, lalu wasiat yang paling banyak 1/3.",
+   "id": "Harta peninggalan ({tirkah}) dikurangi dulu untuk biaya pengurusan jenazah, lalu utang, lalu wasiat yang paling banyak 1/3.",
    "ar": null,
    "versiTerbit": 873
   },
   {
    "kunci": "narasi.langkah.harta.dasar.papan",
    "halaman": "narasi",
-   "id": "Jenazah → hutang → wasiat (maks. 1/3)",
+   "id": "Jenazah → utang → wasiat (maks. 1/3)",
    "ar": null,
    "versiTerbit": 873
   },
@@ -26109,7 +26109,7 @@
   {
    "kunci": "narasi.langkah.harta.apa.hutang",
    "halaman": "narasi",
-   "id": "hutang",
+   "id": "utang",
    "ar": null,
    "versiTerbit": 873
   },
@@ -26137,7 +26137,7 @@
   {
    "kunci": "narasi.langkah.harta.hutang_habis.narasi",
    "halaman": "narasi",
-   "id": "Hutang menghabiskan seluruh harta, jadi tidak ada yang dibagi sebagai warisan.",
+   "id": "Utang menghabiskan seluruh harta, jadi tidak ada yang dibagi sebagai warisan.",
    "ar": null,
    "versiTerbit": 873
   },
@@ -26648,7 +26648,7 @@
   {
    "kunci": "narasi.langkah.munasakhat.pembukaan.batas.narasi",
    "halaman": "narasi",
-   "id": "Yang diteruskan hanya bagian dari harta {pewaris} yang sampai kepada orang yang wafat itu. Hutang, wasiat, dan harta lain miliknya diselesaikan oleh ahli warisnya sendiri.",
+   "id": "Yang diteruskan hanya bagian dari harta {pewaris} yang sampai kepada orang yang wafat itu. Utang, wasiat, dan harta lain miliknya diselesaikan oleh ahli warisnya sendiri.",
    "ar": null,
    "versiTerbit": 873
   },
@@ -27565,7 +27565,7 @@
   {
    "kunci": "hasil.bagikan_lembar.unduh",
    "halaman": "hasil",
-   "id": "Unduh file kasus",
+   "id": "Simpan berkas kasus",
    "ar": null,
    "versiTerbit": 873
   },
@@ -28559,21 +28559,21 @@
   {
    "kunci": "narasi.langkah.harta.tidak_ada_potongan.narasi",
    "halaman": "narasi",
-   "id": "Tidak ada biaya jenazah, hutang, atau wasiat.",
+   "id": "Tidak ada biaya jenazah, utang, atau wasiat.",
    "ar": null,
    "versiTerbit": 873
   },
   {
    "kunci": "narasi.langkah.harta.tidak_ada_potongan.papan",
    "halaman": "narasi",
-   "id": "Tidak ada biaya jenazah, hutang, atau wasiat",
+   "id": "Tidak ada biaya jenazah, utang, atau wasiat",
    "ar": null,
    "versiTerbit": 873
   },
   {
    "kunci": "narasi.langkah.harta.tanpa_potongan_dikurangi.narasi",
    "halaman": "narasi",
-   "id": "Yang dikurangi: biaya jenazah, hutang, dan wasiat, semuanya nol.",
+   "id": "Yang dikurangi: biaya jenazah, utang, dan wasiat, semuanya nol.",
    "ar": null,
    "versiTerbit": 873
   },
@@ -29056,8 +29056,8 @@
   {
    "kunci": "hasil.simpan.di_perangkat",
    "halaman": "hasil",
-   "id": "Tersimpan di perangkat ini",
-   "ar": "محفوظة على هذا الجهاز",
+   "id": "Disimpan otomatis, sementara (30 hari)",
+   "ar": null,
    "versiTerbit": 873
   },
   {
@@ -29070,8 +29070,8 @@
   {
    "kunci": "hasil.simpan.tersimpan_perangkat",
    "halaman": "hasil",
-   "id": "Tersimpan di perangkat ini · {jam}",
-   "ar": "محفوظة على هذا الجهاز · {jam}",
+   "id": "Disimpan otomatis, sementara (30 hari) · {jam}",
+   "ar": null,
    "versiTerbit": 873
   },
   {
@@ -29322,7 +29322,7 @@
   {
    "kunci": "hasil.khi.pengantar",
    "halaman": "hasil",
-   "id": "Pengadilan Agama memakai Kompilasi Hukum Islam (KHI). Berikut yang berbeda atau perlu diketahui dibanding hasil fikih madzhab {madzhab} di layar ini.",
+   "id": "Pengadilan Agama memakai Kompilasi Hukum Islam (KHI). Berikut yang berbeda atau perlu diketahui dibanding hasil fikih madzhab {madzhab} di layar ini. KHI adalah hukum positif, bukan fikih, dan tidak ada hasil hitung KHI di sini.",
    "ar": null,
    "versiTerbit": 873
   },
@@ -30330,28 +30330,28 @@
   {
    "kunci": "hasil.piutang.tautan",
    "halaman": "hasil",
-   "id": "Ada ahli waris yang punya hutang ke almarhum?",
+   "id": "Ada ahli waris yang punya utang ke almarhum?",
    "ar": null,
    "versiTerbit": 873
   },
   {
    "kunci": "hasil.piutang.petunjuk",
    "halaman": "hasil",
-   "id": "Isi hutang tiap ahli waris kepada almarhum. Jumlah harta di atas harus sudah termasuk piutang itu. Pembagian saham tidak berubah; yang dihitung ulang hanya uang yang diterima.",
+   "id": "Isi utang tiap ahli waris kepada almarhum. Jumlah harta di atas harus sudah termasuk piutang itu. Pembagian saham tidak berubah; yang dihitung ulang hanya uang yang diterima.",
    "ar": null,
    "versiTerbit": 873
   },
   {
    "kunci": "hasil.piutang.label_hutang",
    "halaman": "hasil",
-   "id": "Hutang {nama} ke almarhum",
+   "id": "Utang {nama} ke almarhum",
    "ar": null,
    "versiTerbit": 873
   },
   {
    "kunci": "hasil.piutang.tanya_setuju",
    "halaman": "hasil",
-   "id": "{nama} setuju hutangnya dipotong dari bagiannya?",
+   "id": "{nama} setuju utangnya dipotong dari bagiannya?",
    "ar": null,
    "versiTerbit": 873
   },
@@ -30379,35 +30379,35 @@
   {
    "kunci": "hasil.piutang.perlu_setuju",
    "halaman": "hasil",
-   "id": "{nama}: pilih dulu apakah setuju hutangnya dipotong.",
+   "id": "{nama}: pilih dulu apakah setuju utangnya dipotong.",
    "ar": null,
    "versiTerbit": 873
   },
   {
    "kunci": "hasil.piutang.galat_harta",
    "halaman": "hasil",
-   "id": "Jumlah hutang melebihi harta yang dibagi. Periksa lagi angkanya.",
+   "id": "Jumlah utang melebihi harta yang dibagi. Periksa lagi angkanya.",
    "ar": null,
    "versiTerbit": 873
   },
   {
    "kunci": "hasil.piutang.keadaan_sama",
    "halaman": "hasil",
-   "id": "Bagian {nama} ({bagian}) sama dengan hutangnya, jadi habis untuk melunasi hutang. {nama} tidak menerima apa pun dan tidak perlu membayar; barang dibagi atas saham yang lain.",
+   "id": "Bagian {nama} ({bagian}) sama dengan utangnya, jadi habis untuk melunasi utang. {nama} tidak menerima apa pun dan tidak perlu membayar; barang dibagi atas saham yang lain.",
    "ar": null,
    "versiTerbit": 873
   },
   {
    "kunci": "hasil.piutang.keadaan_lebih",
    "halaman": "hasil",
-   "id": "Bagian {nama} ({bagian}) lebih besar dari hutangnya ({hutang}). Hutang dipotong dari bagiannya, sisanya {sisa} diambil dari barang.",
+   "id": "Bagian {nama} ({bagian}) lebih besar dari utangnya ({hutang}). Utang dipotong dari bagiannya, sisanya {sisa} diambil dari barang.",
    "ar": null,
    "versiTerbit": 873
   },
   {
    "kunci": "hasil.piutang.keadaan_kurang",
    "halaman": "hasil",
-   "id": "Bagian {nama} ({bagian}) lebih kecil dari hutangnya ({hutang}). Seluruh bagiannya habis, dan {nama} masih harus membayar {kurang}, dibagikan ke ahli waris lain sesuai saham mereka. Barang dibagi atas saham yang lain.",
+   "id": "Bagian {nama} ({bagian}) lebih kecil dari utangnya ({hutang}). Seluruh bagiannya habis, dan {nama} masih harus membayar {kurang}, dibagikan ke ahli waris lain sesuai saham mereka. Barang dibagi atas saham yang lain.",
    "ar": null,
    "versiTerbit": 873
   },
@@ -30540,7 +30540,7 @@
   {
    "kunci": "soal_kuis.pertanyaan.kasus",
    "halaman": "soal_kuis",
-   "id": "Seorang {pewaris} wafat dan meninggalkan ahli waris berikut: {daftar}. Tidak ada hutang maupun wasiat.",
+   "id": "Seorang {pewaris} wafat dan meninggalkan ahli waris berikut: {daftar}. Tidak ada utang maupun wasiat.",
    "ar": null,
    "versiTerbit": 873
   },
@@ -31499,7 +31499,7 @@
   {
    "kunci": "amin.pertanyaan_bawaan",
    "halaman": "amin",
-   "id": "Ini maksudnya gimana?",
+   "id": "Bisa dijelaskan maksud bagian ini?",
    "ar": null,
    "versiTerbit": 873
   },
@@ -32269,7 +32269,7 @@
   {
    "kunci": "hitung.kewajiban.harta_habis",
    "halaman": "hitung",
-   "id": "Harta habis untuk biaya jenazah dan hutang, jadi tidak ada wasiat dan pembagian waris.",
+   "id": "Harta habis untuk biaya jenazah dan utang, jadi tidak ada wasiat dan pembagian waris.",
    "ar": null,
    "versiTerbit": 873
   },
@@ -32353,7 +32353,7 @@
   {
    "kunci": "narasi.cerita.harta.habis",
    "halaman": "narasi",
-   "id": "Harta habis untuk biaya jenazah dan hutang, jadi tidak ada wasiat dan pembagian waris.",
+   "id": "Harta habis untuk biaya jenazah dan utang, jadi tidak ada wasiat dan pembagian waris.",
    "ar": null,
    "versiTerbit": 873
   },
@@ -32367,7 +32367,7 @@
   {
    "kunci": "narasi.ringkas.harta.habis",
    "halaman": "narasi",
-   "id": "Harta habis untuk biaya jenazah dan hutang, jadi tidak ada wasiat dan pembagian waris.",
+   "id": "Harta habis untuk biaya jenazah dan utang, jadi tidak ada wasiat dan pembagian waris.",
    "ar": null,
    "versiTerbit": 873
   },
@@ -32381,7 +32381,7 @@
   {
    "kunci": "narasi.langkah.harta.habis.narasi",
    "halaman": "narasi",
-   "id": "Harta habis untuk biaya jenazah dan hutang, jadi tidak ada wasiat dan pembagian waris.",
+   "id": "Harta habis untuk biaya jenazah dan utang, jadi tidak ada wasiat dan pembagian waris.",
    "ar": null,
    "versiTerbit": 873
   },
@@ -32927,7 +32927,7 @@
   {
    "kunci": "hitung.berkas_bukan_kasus",
    "halaman": "hitung",
-   "id": "Berkas ini bukan berkas kasus Arif Waris.",
+   "id": "Berkas ini bukan berkas kasus Arif Waris. Pastikan berkas disimpan dari aplikasi ini.",
    "ar": null,
    "versiTerbit": 873
   },
@@ -32941,28 +32941,28 @@
   {
    "kunci": "hitung.berkas_orang_tua_tidak_ada",
    "halaman": "hitung",
-   "id": "Orang tua {id} tidak ada di berkas.",
+   "id": "Berkas ini tidak bisa dibuka karena data keluarga tidak lengkap: ada orang tua yang tidak tercatat.",
    "ar": null,
    "versiTerbit": 873
   },
   {
    "kunci": "hitung.berkas_bagian_rusak",
    "halaman": "hitung",
-   "id": "Bagian {nama} di berkas rusak.",
+   "id": "Berkas ini tidak bisa dibuka karena ada bagian datanya yang rusak.",
    "ar": null,
    "versiTerbit": 873
   },
   {
    "kunci": "hitung.berkas_nilai_bukan_bulat",
    "halaman": "hitung",
-   "id": "Nilai {nama} harus angka bulat, tidak negatif.",
+   "id": "Berkas ini tidak bisa dibuka karena ada nilai yang bukan angka bulat atau bernilai negatif.",
    "ar": null,
    "versiTerbit": 873
   },
   {
    "kunci": "hitung.berkas_jenis_harta_tidak_dikenal",
    "halaman": "hitung",
-   "id": "Jenis harta \"{kategori}\" tidak dikenal.",
+   "id": "Berkas ini tidak bisa dibuka karena memuat jenis harta yang tidak dikenal.",
    "ar": null,
    "versiTerbit": 873
   },
@@ -33124,6 +33124,20 @@
    "kunci": "hitung.ke_tabelmu",
    "halaman": "hitung",
    "id": "Ke Tabelmu",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.sapaan_duka",
+   "halaman": "hitung",
+   "id": "Semoga Allah merahmati almarhum atau almarhumah dan menguatkan keluarga. Isi seperlunya; kasus tersimpan otomatis dan bisa dilanjutkan kapan saja.",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "umum.terjemah_sebagian",
+   "halaman": "umum",
+   "id": "terjemahan sebagian",
    "ar": null,
    "versiTerbit": 873
   }

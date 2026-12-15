@@ -31,7 +31,7 @@ describe('M2 — penjelasan munasakhat', () => {
       'Susunan ahli warisnya berubah dari satu kematian ke kematian berikutnya (keadaan ketiga), jadi bagian tiap orang yang wafat '
         + 'diteruskan satu per satu.',
       'Yang diteruskan hanyalah bagian dari harta almarhum yang sampai kepada mereka, bukan pembagian waris atas seluruh harta '
-        + 'mereka. Hutang, wasiat, dan harta lain milik mereka diselesaikan oleh ahli warisnya masing-masing.',
+        + 'mereka. Utang, wasiat, dan harta lain milik mereka diselesaikan oleh ahli warisnya masing-masing.',
     ]);
   });
 

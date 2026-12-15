@@ -63,7 +63,7 @@ it('kewajiban: tiap isian punya ikon info, batas wasiat tertulis', () => {
   const awal = { ...kasusBaru('L'), tirkah: { kotor: 90_000_000n, tajhiz: 0n, hutang: 0n, wasiat: 0n } };
   render(<Uji Langkah={LangkahKewajiban} awal={awal} />);
   expect(screen.getByRole('button', { name: 'Tentang Wasiat' })).toBeTruthy();
-  expect(screen.getByRole('button', { name: 'Tentang Hutang' })).toBeTruthy();
+  expect(screen.getByRole('button', { name: 'Tentang Utang' })).toBeTruthy();
   expect(screen.getByText(/Maks\. Rp 30\.000\.000/)).toBeTruthy();
 });
 
@@ -81,14 +81,14 @@ const teksCatatan = () => screen.queryAllByRole('status').map(el => el.textConte
 
 it('kewajiban melebihi harta [LAB-052]: hutang hanya dari sisa setelah jenazah, selisih disebut', () => {
   render(<Uji Langkah={LangkahKewajiban} awal={tirkahUji(100n, 60n, 50n, 0n)} />);
-  expect(teksCatatan()).toContain('Hutang terbayar Rp 40.000.000 · tidak tertutup tirkah Rp 10.000.000');
-  expect(teksCatatan()).toContain('Harta habis untuk biaya jenazah dan hutang, jadi tidak ada wasiat dan pembagian waris.');
+  expect(teksCatatan()).toContain('Utang terbayar Rp 40.000.000 · tidak tertutup tirkah Rp 10.000.000');
+  expect(teksCatatan()).toContain('Harta habis untuk biaya jenazah dan utang, jadi tidak ada wasiat dan pembagian waris.');
   expect(screen.getByText('−Rp 40.000.000')).toBeTruthy();
 });
 
 it('hutang melebihi harta [LAB-009]: wasiat tak terbayar dan tanpa janji persetujuan ahli waris', () => {
   render(<Uji Langkah={LangkahKewajiban} awal={tirkahUji(100n, 0n, 150n, 50n)} />);
-  expect(teksCatatan()).toContain('Hutang terbayar Rp 100.000.000 · tidak tertutup tirkah Rp 50.000.000');
+  expect(teksCatatan()).toContain('Utang terbayar Rp 100.000.000 · tidak tertutup tirkah Rp 50.000.000');
   expect(teksCatatan()).not.toMatch(/menyetujuinya/);
   expect(screen.getByText('Rp 0', { selector: '.hitungan-total' })).toBeTruthy();
 });

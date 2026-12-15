@@ -161,8 +161,8 @@ describe('potongan tirkah melebihi harta (LAB-052, LAB-009, LAB-053)', () => {
   test('LAB-052: hutang terbayar dibatasi sisa, harta habis, tanpa angka negatif', () => {
     const teks = harta({ kotor: 100n * JUTA, tajhiz: 60n * JUTA, hutang: 50n * JUTA, wasiat: 0n });
     expect(teks).toEqual([
-      'Sebelum dibagi, harta peninggalan (tirkah) Rp100.000.000 dipakai dulu untuk biaya pengurusan jenazah Rp60.000.000 dan melunasi hutang Rp40.000.000, sehingga tersisa Rp0.',
-      'Harta habis untuk biaya jenazah dan hutang, jadi tidak ada wasiat dan pembagian waris.',
+      'Sebelum dibagi, harta peninggalan (tirkah) Rp100.000.000 dipakai dulu untuk biaya pengurusan jenazah Rp60.000.000 dan melunasi utang Rp40.000.000, sehingga tersisa Rp0.',
+      'Harta habis untuk biaya jenazah dan utang, jadi tidak ada wasiat dan pembagian waris.',
       'Harta yang dibagi kepada ahli waris: Rp0.',
     ]);
   });
@@ -170,7 +170,7 @@ describe('potongan tirkah melebihi harta (LAB-052, LAB-009, LAB-053)', () => {
   test('LAB-009: hutang melebihi harta, wasiat tidak dijalankan', () => {
     const teks = harta({ kotor: 100n * JUTA, tajhiz: 0n, hutang: 150n * JUTA, wasiat: 50n * JUTA });
     expect(teks.join(' ')).not.toMatch(/Rp150|dijalankan karena/);
-    expect(teks[1]).toBe('Harta habis untuk biaya jenazah dan hutang, jadi tidak ada wasiat dan pembagian waris.');
+    expect(teks[1]).toBe('Harta habis untuk biaya jenazah dan utang, jadi tidak ada wasiat dan pembagian waris.');
     expect(harta({ kotor: 100n * JUTA, tajhiz: 0n, hutang: 150n * JUTA, wasiat: 50n * JUTA }, 'ringkas').join(' ')).not.toMatch(/Rp150|dijalankan/);
   });
 
@@ -190,7 +190,7 @@ describe('nominal dan selisih pembulatan', () => {
   test('harta yang dibagi', () => {
     expect(daftarTeks(e, 1)).toEqual([
       'Sebelum dibagi, harta peninggalan (tirkah) Rp150.000.000 dipakai dulu untuk biaya pengurusan jenazah Rp5.000.000 dan melunasi '
-        + 'hutang Rp25.000.000, sehingga tersisa Rp120.000.000.',
+        + 'utang Rp25.000.000, sehingga tersisa Rp120.000.000.',
       'Wasiat almarhum sebesar Rp50.000.000 melebihi batas sepertiga harta (Rp40.000.000), jadi yang dijalankan hanya Rp40.000.000. '
         + 'Kelebihan Rp10.000.000 baru boleh dijalankan jika semua ahli waris menyetujuinya (ijazah).',
       'Harta yang dibagi kepada ahli waris: Rp80.000.000.',

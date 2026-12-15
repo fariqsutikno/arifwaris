@@ -48,3 +48,17 @@ describe('LangkahPewaris kasus nyata (spec kanvas 4)', () => {
     expect(screen.queryByRole('radiogroup', { name: /hartanya sudah dibagi/ })).toBeNull();
   });
 });
+
+describe('sapaan duka (CPY-044)', () => {
+  it('tampil sekali; Tutup menyembunyikan dan tidak muncul lagi', () => {
+    localStorage.clear();
+    const { unmount } = render(<LangkahPewaris kasus={kasusBaru('L')} {...props()} />);
+    expect(screen.getByText(/Semoga Allah merahmati almarhum/)).toBeTruthy();
+    fireEvent.click(screen.getByRole('button', { name: 'Tutup' }));
+    expect(screen.queryByText(/Semoga Allah merahmati almarhum/)).toBeNull();
+    unmount();
+    render(<LangkahPewaris kasus={kasusBaru('L')} {...props()} />);
+    expect(screen.queryByText(/Semoga Allah merahmati almarhum/)).toBeNull();
+    localStorage.clear();
+  });
+});

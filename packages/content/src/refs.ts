@@ -269,7 +269,7 @@ const namaMadzhabDiKlaim = (klaim: string) => klaim.replace(/\[(SYF|HNB|HNF|MLK)
  * baris tanpa rujukan KB ditandai.
  */
 export function dalilUntuk(daftarKode: string[]): { daftarEntri: TampilanDalil[]; catatan: string[] } {
-  if (daftarKode.length === 0) return { daftarEntri: [], catatan: ['Langkah ini belum punya rujukan di KB.'] };
+  if (daftarKode.length === 0) return { daftarEntri: [], catatan: ['Langkah ini belum punya rujukan.'] };
   const daftarEntri: TampilanDalil[] = [];
   const catatan: string[] = [];
   for (const kode of daftarKode) {
@@ -277,13 +277,13 @@ export function dalilUntuk(daftarKode: string[]): { daftarEntri: TampilanDalil[]
     if (!rujukan) {
       // Kode khilaf (K07-1 dst.) hidup di matriks KB 18, bukan di tabel "Dasar dan Rujukan"; kalimatnya sudah tampil di baris khilaf.
       if (KODE_KHILAF.test(kode)) continue;
-      catatan.push(`Rujukan ${kode} belum tersedia di KB.`);
+      catatan.push(`Rujukan ${kode} belum tersedia.`);
       continue;
     }
     const peringatan: string[] = [];
     if (rujukan.daftarJenis.length === 1 && rujukan.daftarJenis[0] === 'KH') peringatan.push("Kaidah hisab (cara menghitung), bukan dalil syar'i.");
     if (rujukan.daftarJenis.length === 0) peringatan.push('Keterangan tambahan, bukan dalil.');
-    if (rujukan.status === 'perluVerifikasi') peringatan.push('Dasar ini belum dicek ke teks aslinya (bab 17.4).');
+    if (rujukan.status === 'perluVerifikasi') peringatan.push('Dasar ini belum dicek ke teks aslinya.');
     if (rujukan.dhaif) peringatan.push("Sanad hadits ini dha'if (lemah).");
     const ayat = rujukan.daftarJenis.includes('Q')
       ? rujukanAyat(rujukan.sumber).map(({ surah, ayat: nomor }) => {
@@ -292,7 +292,7 @@ export function dalilUntuk(daftarKode: string[]): { daftarEntri: TampilanDalil[]
       })
       : [];
     const tanpaTeks = ayat.filter(ayatIni => ayatIni.teks === undefined).map(ayatIni => ayatIni.label);
-    if (tanpaTeks.length > 0) peringatan.push(`Teks ayat ${tanpaTeks.join(', ')} belum ada di KB.`);
+    if (tanpaTeks.length > 0) peringatan.push(`Teks ayat ${tanpaTeks.join(', ')} belum tersedia.`);
     daftarEntri.push({
       kode, klaim: namaMadzhabDiKlaim(rujukan.klaim), label: rujukan.daftarJenis.map(kodeJenis => LABEL_JENIS[kodeJenis]), sumber: tanpaTokenTautan(rujukan.sumber),
       arab: rujukan.arab, ayat, kutipan: rujukan.kutipan, peringatan,

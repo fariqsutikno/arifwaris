@@ -26,8 +26,8 @@ describe('skrip harta: potongan melebihi harta (LAB-052, LAB-053)', () => {
   it('LAB-052: pengurangan memakai nilai terbayar, tanpa sisa negatif, lalu kalimat harta habis', () => {
     const teks = langkahDari(dengan({ kotor: 100n * JUTA, tajhiz: 60n * JUTA, hutang: 50n * JUTA, wasiat: 0n }), 'harta').map(teksNarasi).join('\n');
     expect(teks).not.toContain('−');
-    expect(teks).toContain('Harta Rp40.000.000 dikurangi hutang Rp40.000.000, tersisa Rp0.');
-    expect(teks).toContain('Harta habis untuk biaya jenazah dan hutang, jadi tidak ada wasiat dan pembagian waris.');
+    expect(teks).toContain('Harta Rp40.000.000 dikurangi utang Rp40.000.000, tersisa Rp0.');
+    expect(teks).toContain('Harta habis untuk biaya jenazah dan utang, jadi tidak ada wasiat dan pembagian waris.');
   });
 
   it('LAB-053: wasiat di atas sisa disebut tak terpenuhi', () => {

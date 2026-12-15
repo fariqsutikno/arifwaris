@@ -43,7 +43,7 @@ export function Kepala({ halaman, adaTur, saatKeHitung, saatTur, akun }: Props) 
         <KontrolTampilan />
         {/* Mode santri: padanan Arab untuk istilah, atau penjelasan berbahasa Arab. */}
         <select className="pilih-bahasa" aria-label={t('umum.bahasa')} value={bahasa} onChange={e => { simpanBahasa(e.target.value as Bahasa); window.location.reload(); }}>
-          {DAFTAR_BAHASA.map(pilihan => <option key={pilihan.nilai} value={pilihan.nilai}>{pilihan.label}</option>)}
+          {DAFTAR_BAHASA.map(pilihan => <option key={pilihan.nilai} value={pilihan.nilai}>{pilihan.nilai === 'ar' ? `${pilihan.label} (${t('umum.terjemah_sebagian')})` : pilihan.label}</option>)}
         </select>
         {/* Di layar sempit hanya ikon (label tetap dibaca pembaca layar lewat aria-label). */}
         {adaTur && <Tombol varian="secondary" kecil className="tombol-kepala tombol-tur" aria-label={t('umum.tur_singkat')} title={t('umum.tur_singkat')} onClick={saatTur}><Ikon nama="tanya" ukuran={18} /><span className="label-lebar">{t('umum.tur_singkat')}</span></Tombol>}

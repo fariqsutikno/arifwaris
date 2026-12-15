@@ -237,7 +237,7 @@ describe('layar hasil', () => {
   it('Apa yang dipakai di hitungan ini? merinci harta kotor dikurangi potongan sampai harta yang dibagi', () => {
     render(<Uji awal={prototipe()} />);
     const tentang = screen.getByRole('region', { name: 'Apa yang dipakai di hitungan ini?' });
-    expect(tentang.textContent).toMatch(/Kotor Rp 110\.000\.000 − jenazah Rp 2\.000\.000 − hutang Rp 3\.000\.000/);
+    expect(tentang.textContent).toMatch(/Kotor Rp 110\.000\.000 − jenazah Rp 2\.000\.000 − utang Rp 3\.000\.000/);
     expect(within(tentang).getAllByText('Rp 100.000.000').length).toBeGreaterThan(0);
   });
 
@@ -439,7 +439,7 @@ describe('layar hasil', () => {
     render(<Uji awal={prototipe()} idSesi="sesi-simpan" />);
     expect(semuaTersimpan()).toHaveLength(1);
     expect(semuaTersimpan()[0]!.id).toBe('sesi-simpan');
-    expect(screen.getByText(/^Tersimpan di perangkat ini · \d{2}\.\d{2}$/)).toBeTruthy();
+    expect(screen.getByText(/^Disimpan otomatis, sementara \(30 hari\) · \d{2}\.\d{2}$/)).toBeTruthy();
     expect(screen.queryByRole('button', { name: /Simpan, lanjut nanti/ })).toBeNull();
   });
 
@@ -476,7 +476,7 @@ describe('layar hasil', () => {
     const lembar = screen.getByRole('dialog', { name: 'Bagikan hasil ini' });
     expect(within(lembar).getByText(/Pembagian waris .*\(madzhab Syafi'i\)/)).toBeTruthy();
     expect(within(lembar).getAllByRole('button').map(tombol => tombol.querySelector('b')?.textContent ?? tombol.textContent))
-      .toEqual(['Tutup', 'Kirim ke WhatsApp atau aplikasi lain', 'Salin teks', 'Unduh file kasus']);
+      .toEqual(['Tutup', 'Kirim ke WhatsApp atau aplikasi lain', 'Salin teks', 'Simpan berkas kasus']);
     expect(lembar.textContent).not.toMatch(/PDF|PNG|Segera hadir/);
     expect(document.activeElement?.textContent).toBe('Tutup');
     fireEvent.keyDown(lembar, { key: 'Escape' });
