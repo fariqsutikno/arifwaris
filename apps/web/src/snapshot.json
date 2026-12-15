@@ -33042,6 +33042,20 @@
    "id": "Ketuk nama orangnya untuk menandai. Keluarganya lalu muncul sebagai kartu baru di bawah.",
    "ar": null,
    "versiTerbit": 873
+  },
+  {
+   "kunci": "belajar.tandai_selesai",
+   "halaman": "belajar",
+   "id": "Tandai pelajaran ini selesai",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "belajar.sudah_ditandai_selesai",
+   "halaman": "belajar",
+   "id": "Pelajaran ini sudah kamu tandai selesai.",
+   "ar": null,
+   "versiTerbit": 873
   }
  ]
 }

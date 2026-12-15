@@ -1,7 +1,7 @@
 // Satu pelajaran, tata letak e-learning: sidebar (progres + daftar modul & pelajaran) di kiri, isi di kanan.
 // Di HP sidebar jadi laci dari kanan, dibuka lewat tombol yang menempel di tepi layar.
 // Isi = blok Markdown terbatas dari packages/content: teks, tabel, video YouTube, contoh kasus dihitung engine,
-// dan kuis cek pemahaman. Pelajaran ditandai selesai saat dibaca sampai bawah atau saat lanjut ke berikutnya.
+// dan kuis cek pemahaman. Pelajaran selesai hanya bila pembaca menandainya sendiri (BLJ-010): menggulir atau lanjut tidak lagi dihitung selesai.
 // Navigasi bawah: Sebelumnya · Beranda belajar · Berikutnya, gayanya setara.
 
 import { useEffect, useMemo, useRef, useState } from 'react';
@@ -30,7 +30,6 @@ import { pelajaranPratinjau } from './pratinjauMateri';
 
 export function Materi({ slug }: { slug: string }) {
   const pelajaran = cariPelajaran(slug) ?? pelajaranPratinjau(slug);
-  const ujung = useRef<HTMLElement>(null);
   const banner = useRef<HTMLElement>(null);
   const artikel = useRef<HTMLElement>(null);
   const bagian = useMemo(() => pelajaran ? ambilBagian(pelajaran.blok) : [], [pelajaran]);
@@ -50,15 +49,6 @@ export function Materi({ slug }: { slug: string }) {
   useEffect(() => {
     if (!pelajaran) return;
     catatAktivitas({ jenis: 'pelajaran', kode: pelajaran.slug, judul: pelajaran.judul, waktu: Date.now() });
-    // Dibaca sampai bawah = selesai. Tanpa IntersectionObserver (browser lama, jsdom) cukup lewat tombol Berikutnya.
-    if (!ujung.current || typeof IntersectionObserver === 'undefined') return;
-    const pengamat = new IntersectionObserver(([isi]) => {
-      if (!isi?.isIntersecting || bacaPelajaranSelesai().has(pelajaran.slug)) return;
-      tandaiPelajaranSelesai(pelajaran.slug);
-      setVersiProgres(versi => versi + 1);
-    });
-    pengamat.observe(ujung.current);
-    return () => pengamat.disconnect();
   }, [pelajaran]);
 
   if (!pelajaran) {
@@ -95,11 +85,14 @@ export function Materi({ slug }: { slug: string }) {
           {/* key memuat slug: tanpa itu centangan simulasi dan jawaban tebak terbawa ke pelajaran berikutnya */}
           {pelajaran.blok.map((blok, urutan) => <BlokMateri key={`${pelajaran.slug}-${urutan}`} blok={blok} contoh={{ slug, indeks: urutan }} nomor={nomorJudul.get(urutan)} soal={nomorSoal.get(urutan)} />)}
         </article>
-        <nav ref={ujung} className="navigasi-materi" aria-label={t('belajar.navigasi_pelajaran')}>
+        <nav className="navigasi-materi" aria-label={t('belajar.navigasi_pelajaran')}>
           <TautanNavigasi tujuan={sebelumnya} label={`${panahMundur()} ${t('belajar.sebelumnya')}`} />
           <a className="aw-btn aw-btn-secondary" href={tautanBelajar()}><Ikon nama="rumah" /> {t('belajar.beranda_belajar')}</a>
-          <TautanNavigasi tujuan={berikutnya} label={`${t('belajar.berikutnya')} ${panah()}`} utama saatKlik={() => tandaiPelajaranSelesai(pelajaran.slug)} />
+          <TautanNavigasi tujuan={berikutnya} label={`${t('belajar.berikutnya')} ${panah()}`} utama />
         </nav>
+        {bacaPelajaranSelesai().has(pelajaran.slug)
+          ? <p className="kecil redup"><Ikon nama="benar" ukuran={15} /> {t('belajar.sudah_ditandai_selesai')}</p>
+          : <button type="button" className="aksi-teks" onClick={() => { tandaiPelajaranSelesai(pelajaran.slug); setVersiProgres(versi => versi + 1); }}>{t('belajar.tandai_selesai')}</button>}
       </main>
       <RailIsi bagian={bagian} aktif={posisi.aktif} />
       </div>
@@ -107,9 +100,9 @@ export function Materi({ slug }: { slug: string }) {
   );
 }
 
-function TautanNavigasi({ tujuan, label, saatKlik, utama }: { tujuan: Pelajaran | undefined; label: string; saatKlik?: () => void; utama?: boolean }) {
+function TautanNavigasi({ tujuan, label, utama }: { tujuan: Pelajaran | undefined; label: string; utama?: boolean }) {
   if (!tujuan) return null;
-  return <a className={utama ? 'aw-btn aw-btn-secondary berikutnya' : 'aw-btn aw-btn-secondary'} href={tautanBelajar(tujuan.slug)} onClick={saatKlik} title={tujuan.judul}>{label}</a>;
+  return <a className={utama ? 'aw-btn aw-btn-secondary berikutnya' : 'aw-btn aw-btn-secondary'} href={tautanBelajar(tujuan.slug)} title={tujuan.judul}>{label}</a>;
 }
 
 /** Sidebar: progres keseluruhan dan daftar modul; di HP jadi laci (dipasang ulang tiap pindah pelajaran, jadi tertutup lagi). */

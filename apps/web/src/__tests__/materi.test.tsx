@@ -45,8 +45,11 @@ describe('halaman belajar', () => {
     expect(screen.queryByRole('button', { name: 'Buka di Hitung' })).toBeNull();
     const navigasi = screen.getByRole('navigation', { name: 'Navigasi pelajaran' });
     expect(within(navigasi).getByRole('link', { name: 'Beranda belajar' }).getAttribute('href')).toBe('#/belajar');
-    fireEvent.click(within(navigasi).getByRole('link', { name: 'Berikutnya →' }));
+    // Lanjut ke pelajaran berikutnya saja tidak menandai selesai (BLJ-010); hanya tombol tandai.
+    expect(bacaPelajaranSelesai().has(pelajaran.slug)).toBe(false);
+    fireEvent.click(screen.getByRole('button', { name: 'Tandai pelajaran ini selesai' }));
     expect(bacaPelajaranSelesai().has(pelajaran.slug)).toBe(true);
+    expect(screen.getByText('Pelajaran ini sudah kamu tandai selesai.')).toBeTruthy();
     expect(within(screen.getByRole('complementary', { name: 'Daftar materi' })).getByRole('link', { current: 'page' }).textContent).toContain(pelajaran.judul);
   });
 
