@@ -21,7 +21,11 @@ type KolomHitungan = 'bagian' | 'ashl' | 'penyesuaian' | 'tashih';
 /** Semua kolom yang bisa disembunyikan lewat "Atur kolom"; Ahli waris selalu tampil. */
 type KolomTabel = KolomHitungan | 'perOrang' | 'nominal';
 
-interface Props { hasil: HasilOk | null; ringkasan: RingkasanHasil; sembunyiNominal: boolean; sedangMenebak: boolean; saatPilih: (id: IdOrang) => void }
+interface Props {
+  hasil: HasilOk | null; ringkasan: RingkasanHasil; sembunyiNominal: boolean; sedangMenebak: boolean; saatPilih: (id: IdOrang) => void;
+  /** Pelajaran: kolom "Per orang" disembunyikan awalnya bila tak ada kelompok bersama, sebab isinya sama dengan kolom terakhir (BLJ-035). */
+  ringkasKolomPerOrang?: boolean;
+}
 
 /** Seluruh baris bisa diklik (mouse); jalur keyboard dan pembaca layar adalah tombol di sel nama (HSL-080), jadi baris tak perlu fokus. */
 const bisaDipilih = (id: IdOrang, saatPilih: (id: IdOrang) => void) => ({ onClick: () => saatPilih(id) });
@@ -35,9 +39,9 @@ const Orang = ({ nama, kelompok, kunci, saatPilih }: { nama: string; kelompok?: 
 const RAHASIA = <span className="rahasia" aria-label={t('hitung.disembunyikan')}>?</span>;
 const kelas = (...daftar: Array<string | false | undefined>) => daftar.filter(Boolean).join(' ') || undefined;
 
-export function TabelFaraidh({ hasil, ringkasan, sembunyiNominal, sedangMenebak, saatPilih }: Props) {
+export function TabelFaraidh({ hasil, ringkasan, sembunyiNominal, sedangMenebak, saatPilih, ringkasKolomPerOrang }: Props) {
   if (sedangMenebak) return <TabelSoal ringkasan={ringkasan} saatPilih={saatPilih} />;
-  return hasil ? <TabelBiasa tabel={hasil.tabel} ringkasan={ringkasan} sembunyi={sembunyiNominal} saatPilih={saatPilih} />
+  return hasil ? <TabelBiasa tabel={hasil.tabel} ringkasan={ringkasan} sembunyi={sembunyiNominal} saatPilih={saatPilih} ringkasKolomPerOrang={ringkasKolomPerOrang} />
     : <TabelMunasakhat ringkasan={ringkasan} sembunyi={sembunyiNominal} saatPilih={saatPilih} />;
 }
 
@@ -63,8 +67,8 @@ function useSorotTabel() {
   return { langkah, tertutup, kepala, sel, pemicu, tunda };
 }
 
-function TabelBiasa({ tabel, ringkasan, sembunyi, saatPilih }: {
-  tabel: TabelMasalah; ringkasan: RingkasanHasil; sembunyi: boolean; saatPilih: (id: IdOrang) => void;
+function TabelBiasa({ tabel, ringkasan, sembunyi, saatPilih, ringkasKolomPerOrang }: {
+  tabel: TabelMasalah; ringkasan: RingkasanHasil; sembunyi: boolean; saatPilih: (id: IdOrang) => void; ringkasKolomPerOrang?: boolean | undefined;
 }) {
   const atribut = useAtributOrang();
   const { langkah, tertutup, kepala, sel, pemicu, tunda } = useSorotTabel();
@@ -82,7 +86,7 @@ function TabelBiasa({ tabel, ringkasan, sembunyi, saatPilih }: {
       : <AngkaMasuk teks={formatRupiah(nilai)} pemicu={pemicu('nominal', daftarId)} tunda={tunda(daftarId)} />;
   const dasarTashih = penyesuaian?.nilai ?? ashl;
   const [kolomDipilih, setKolomDipilih] = useState<KolomHitungan | null>(null);
-  const [tersembunyi, setTersembunyi] = useState<ReadonlySet<KolomTabel>>(new Set());
+  const [tersembunyi, setTersembunyi] = useState<ReadonlySet<KolomTabel>>(() => new Set(ringkasKolomPerOrang && tabel.baris.every(baris => Object.keys(baris.perOrang).length === 1) ? ['perOrang'] : []));
   const ada = (kolom: KolomTabel) => !tersembunyi.has(kolom);
   const pilih = (kolom: KolomHitungan) => (kolomDipilih === kolom ? 'dipilih-sel' : false);
   const daftarKolom: Array<{ kunci: KolomTabel; judul: string }> = [

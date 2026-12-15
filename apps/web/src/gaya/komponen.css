@@ -561,6 +561,8 @@ summary.kepala-bulat::-webkit-details-marker{display:none}
 .tabel-materi th{background:var(--surface-sunken)}
 .contoh-kasus{margin:8px 0 20px;padding:16px;border:var(--border-w) solid var(--outline);border-radius:var(--radius-md);background:var(--surface-raised);display:flex;flex-direction:column;gap:8px;align-items:flex-start;max-width:100%;box-sizing:border-box}
 .contoh-kasus .wadah-tabel{padding:0;width:100%;box-sizing:border-box}
+/* BLJ-034: tabel contoh di HP dipadatkan supaya kolom Nominal ikut terlihat tanpa geser. */
+@media (max-width:480px){.contoh-kasus{padding:12px}.contoh-kasus .faraidh th,.contoh-kasus .faraidh td{padding:8px 3px}.contoh-kasus .faraidh td small{font-size:11.5px}.contoh-kasus table.faraidh{font-size:13px}.contoh-kasus .faraidh td.uang{font-size:12.5px}.contoh-kasus .faraidh thead th{font-size:12px}.contoh-kasus .faraidh thead th small{font-size:14px}.contoh-kasus .faraidh td.angka{font-size:15px}}
 
 /* Latihan */
 .daftar-soal{border:var(--border-w) solid var(--outline);border-radius:var(--radius-md);background:var(--surface-raised);overflow:hidden}

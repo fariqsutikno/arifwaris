@@ -237,7 +237,7 @@ function ContohDihitung({ blok, contoh, kasusSekarang, saatCoba }: { blok: Extra
       <figcaption className="label-langkah">{blok.judul ?? t('belajar.dihitung_otomatis')}</figcaption>
       {blok.cerita && <p className="cerita-kasus"><Sebaris isi={blok.cerita} /></p>}
       <div className="wadah-tabel">
-        <TabelFaraidh sedangMenebak={false} hasil={tampil.hasil as HasilOk} ringkasan={ringkas(kasus, tampil)} sembunyiNominal={false} saatPilih={() => {}} />
+        <TabelFaraidh sedangMenebak={false} hasil={tampil.hasil as HasilOk} ringkasan={ringkas(kasus, tampil)} sembunyiNominal={false} saatPilih={() => {}} ringkasKolomPerOrang />
       </div>
       {blok.keterangan && (
         <ul className="keterangan-kasus">
