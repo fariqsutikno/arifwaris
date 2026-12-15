@@ -673,10 +673,16 @@ Format baris selesai: `- [x] Txxx ... — commit abc1234 · cek: #/rute langkah 
 - [x] T212 🧠 Pemeriksa konten pnpm materi:cek / Kuis inline / Tabel pelajaran (3-1, 8-1, 9-1) / Simulasi materi 5.1 — BLJ-032, BLJ-033, BLJ-035, BLJ-037 — commit ac774c75 · cek: #/belajar/5-1-hajb: Simulasi menulis 'Terhalang oleh Ayah' (tanpa 'gugur:'), peraga memakai 'terhalang'
   Catatan: Diksi diubah teksnya: belajar.gugur ('gugur' → 'terhalang'). BLJ-035 sudah beres (ringkasKolomPerOrang menyembunyikan kolom Per orang bila tiap baris satu orang). BLJ-032 dan BLJ-033 (💡: pemeriksa kunci soal, antrean ulang kuis inline) tidak dikerjakan; BLJ-032 menyentuh scripts/materi-cek.ts dan butuh keputusan pemeriksa mana yang jadi sumber kebenaran
 - [!] T213 Pelajaran 2-2 dan kuis K-03 / Pelajaran 15-2 "Anak li'an dan anak zina" — BLJ-043, BLJ-044
-- [ ] T214 Kuis dan kotak isian / Beranda ubin "Lanjutkan soal" / Soal hitung / Latihan, awal dan dialog "Buka kasus ini?" — LAT-010, LAT-011 ⏸, LAT-012, LAT-014 ⏸
-- [ ] T215 Kuis konsep (mode latihan) / Tabel isian Latihan, kotak angka / Tabel isian H-01, kepala kolom vs sel / Modal simpul di soal Latihan (#/latihan/soal/ — LAT-015, LAT-017, LAT-018, LAT-019
-- [ ] T216 Soal Hitung selesai (H-16, H-05), muat ulang / #/latihan, saat dimuat / Soal #/latihan/soal/H-17 / Predikat kuis dan label hasil — LAT-025, LAT-027 ⏸, LAT-028, LAT-029
-- [ ] T217 🧠 Kuis: dialog Dalil, Soal berikutnya / Tabel isian di 390 — LAT-032, LAT-033
+- [!] T214 Kuis dan kotak isian / Beranda ubin "Lanjutkan soal" / Soal hitung / Latihan, awal dan dialog "Buka kasus ini?" — LAT-010, LAT-011 ⏸, LAT-012, LAT-014 ⏸
+- [x] T215 Kuis konsep (mode latihan) / Tabel isian Latihan, kotak angka / Tabel isian H-01, kepala kolom vs sel / Modal simpul di soal Latihan (#/latihan/soal/ — LAT-015, LAT-017, LAT-018, LAT-019 — commit 02ee188a · cek: #/latihan/kuis → mulai kuis → ketuk 'Soal berikutnya' sebelum menjawab: 'Pilih satu jawaban dulu.'; tabel isian: ketik 1234567 → 'Paling banyak 6 angka.'
+  Catatan: Diksi baru: latihan.pilih_jawaban_dulu, hitung.tabel.paling_banyak_angka. Tombol kini aria-disabled (tes disesuaikan). LAT-018 dan LAT-019 → T215a
+- [ ] T215a LAT-018 (aria-label sel saham 'Saham Istri', 9 tes ikut berubah), LAT-019 (modal soal Latihan: kalimat pewaris dan nama kelompok)
+- [x] T216 Soal Hitung selesai (H-16, H-05), muat ulang / #/latihan, saat dimuat / Soal #/latihan/soal/H-17 / Predikat kuis dan label hasil — LAT-025, LAT-027 ⏸, LAT-028, LAT-029 — commit 02ee188a · cek: #/latihan/kuis: hasil kuis berpredikat 'Belum cukup' (bukan 'Perlu diulang'), butir yang keliru berlabel 'Belum tepat'
+  Catatan: Diksi diubah teksnya: latihan.salah ('Salah' → 'Belum tepat'), latihan.predikat_perlu_diulang ('Perlu diulang' → 'Belum cukup'). Ambang predikat (50/70/90%) tidak diubah. LAT-025 dan LAT-028 → T216a (butuh plumbing sesi/keadaan di Aplikasi.tsx dan Hasil.tsx)
+- [ ] T216a LAT-025 (soal selesai dimuat ulang: tampilkan jawaban terakhir), LAT-028 (XP untuk tamu: 'masuk untuk menyimpan XP')
+- [x] T217 🧠 Kuis: dialog Dalil, Soal berikutnya / Tabel isian di 390 — LAT-032, LAT-033 — commit 02ee188a · cek: kuis: buka lembar Dalil lalu Esc → fokus kembali ke chip Dalil
+  Catatan: LAT-033 (tabel isian 390: kolom nama sticky menutup select) → T217a; LAT-032 bagian 'fokus ke judul soal baru' belum
+- [ ] T217a LAT-033 (kolom nama sticky menutup select di 390), LAT-032 sisa (fokus ke soal baru)
 - [ ] T218 🧠 Konsistensi istilah (bagian 3.1) / Untuk awam (jargon, kalimat panjang, angka ta / Hero beranda / Register (gaul) — CPY-015, CPY-016, CPY-017, CPY-018
 - [ ] T219 🧠 Ejaan dan tipografi / Label vs tujuan / Pesan galat dan kosong / Arab dan keputusan produk — CPY-019, CPY-020, CPY-021, CPY-022
 - [ ] T220 🧠 Peluang pencegahan / Wizard Harta (#/hitung/<id>/langkah/2), hero  / Wizard Harta, Hasil, Sinema, Munasakhat / Hasil, Bagikan, Sinema radd/dzawil arham, KHI — CPY-023, CPY-024, CPY-025, CPY-026
