@@ -98,3 +98,11 @@ it('wasiat melebihi harta [LAB-053]: kelebihan hanya sampai sisa, bagian di atas
   expect(teksCatatan()).toContain('Kelebihan sampai Rp 66.666.667 hanya bisa berlaku');
   expect(teksCatatan()).toContain('Bagian wasiat di atas Rp 100.000.000 tidak bisa dipenuhi dari tirkah.');
 });
+
+it('LAB-064: pindah ke rinci membawa total yang sudah ada ke "Lainnya", bukan kolom kosong', () => {
+  render(<Uji Langkah={LangkahHarta} awal={{ ...kasusBaru('L'), tirkah: { ...kasusBaru('L').tirkah, kotor: 100_000_000n } }} />);
+  fireEvent.click(screen.getByRole('tab', { name: 'Rinci per jenis' }));
+  expect(terakhir.rincianHarta).toEqual({ lainnya: 100_000_000n });
+  fireEvent.change(screen.getByLabelText('Tabungan & kas'), { target: { value: '30000000' } });
+  expect(terakhir.tirkah.kotor).toBe(130_000_000n);
+});

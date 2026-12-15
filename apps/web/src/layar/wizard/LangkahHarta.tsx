@@ -38,6 +38,12 @@ export function LangkahHarta({ kasus, ubah, tandaiKurang = false }: Props) {
     return { ...k, rincianHarta, tirkah: { ...k.tirkah, kotor } };
   });
 
+  // Total yang sudah diisi tidak boleh tampak utuh tetapi kolomnya kosong: ia ditaruh di "Lainnya" sampai dirinci (LAB-064).
+  const pindahKeRinci = () => {
+    setCara('rinci');
+    if (!kasus.rincianHarta && kasus.tirkah.kotor > 0n) ubah(k => ({ ...k, rincianHarta: { lainnya: k.tirkah.kotor } }));
+  };
+
   return (
     <>
       <section className="grup-isian" aria-labelledby="judul-total-harta">
@@ -45,7 +51,7 @@ export function LangkahHarta({ kasus, ubah, tandaiKurang = false }: Props) {
           <h2 id="judul-total-harta">{t('hitung.total_harta')}</h2>
           <div className="tab-kecil" role="tablist" aria-label={t('hitung.cara_mengisi_harta')}>
             <button type="button" role="tab" aria-selected={cara === 'total'} onClick={() => setCara('total')}>{t('hitung.total_langsung')}</button>
-            <button type="button" role="tab" aria-selected={cara === 'rinci'} onClick={() => setCara('rinci')}>{t('hitung.rinci_per_jenis')}</button>
+            <button type="button" role="tab" aria-selected={cara === 'rinci'} onClick={pindahKeRinci}>{t('hitung.rinci_per_jenis')}</button>
           </div>
         </div>
 
