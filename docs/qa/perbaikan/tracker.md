@@ -656,8 +656,9 @@ Format baris selesai: `- [x] Txxx ... — commit abc1234 · cek: #/rute langkah 
   Keputusan: kalimat sekarang berbeda antara pintu cepat ('ikut menyebabkan kematian almarhum') dan wizard ('terlibat dalam kematiannya'); keduanya terasa menuduh. Usul kalimat tunggal (menyangkut syarat mawani' pembunuhan, bab 02 KB): 'Ada ahli waris yang beda agama dengan almarhum, atau yang menyebabkan kematiannya?' dengan keterangan 'Jawab Tidak bila belum ada putusan atau fakta yang jelas.' Setujukah, dan di mana syarat pembunuhan (sengaja/tidak) perlu disebut?
 - [x] T205 🧠 Kasusmu, kartu kasus / #/riwayat (Kasusmu kosong) / Alur Lab dan pesan "simpan dan lanjutkan" — LAB-108, LAB-110, LAB-112 — commit e8e34cbf · cek: #/riwayat: kartu menulis 'Dibagi Rp …' (harta setelah hutang, sama dengan Hasil); hapus semua kasus → 'Belum ada kasus. Hitung kasus pertamamu'
   Catatan: Diksi baru: hitung.kasusmu_dibagi, hitung.kasusmu_kosong_ajakan, hitung.kasusmu_hitung_pertama. LAB-112 (baris 'berhenti kapan saja' di wizard) tidak dikerjakan: penempatan di hero wizard adalah keputusan visual; usul teks: 'Boleh berhenti kapan saja. Isianmu kami simpan 30 hari di perangkat ini.' (angka dari MASA_SIMPAN). Penjelasan Tersimpan/Sementara saat kasus pertama muncul belum ditambah
-- [ ] T206 Penamaan dan istilah / Status simpan dan "Ubah data" / Lain-lain / Periksa — PRK-007, PRK-008, PRK-009, PRK-010
-- [ ] T207 Halaman "Contoh tidak ditemukan" #/lab/contoh — PRK-011
+- [!] T206 Penamaan dan istilah / Status simpan dan "Ubah data" / Lain-lain / Periksa — PRK-007, PRK-008, PRK-009, PRK-010
+- [x] T207 Halaman "Contoh tidak ditemukan" #/lab/contoh — PRK-011 — commit 5d5a3477 · cek: #/lab/contoh/tidak-ada/0: judul 'Contoh tidak ditemukan' sebagai h1
+  Catatan: Diksi baru: belajar.contoh_tidak_ditemukan_judul
 - [ ] T208 🧠 Materi 1-1, 5-1, 6-2, 7-2, 11-1, 12-1 / Prasyarat dan "Lanjutkan" / Kuis 1-1 / Widget "Coba sendiri" (1-1) — BLJ-005, BLJ-006, BLJ-008, BLJ-011
 - [ ] T209 🧠 1-1 / #/belajar / Blok dalil di pelajaran / Akhir pelajaran — BLJ-012, BLJ-013, BLJ-014, BLJ-015
 - [ ] T210 🧠 Awal pelajaran / tandaiPelajaranSelesai / 6-3 radd, kasus pembuka / 6-3 radd (dan sebagian modul 4-7) — BLJ-016, BLJ-019, BLJ-020, BLJ-024
