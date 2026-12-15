@@ -61,6 +61,7 @@ export function Materi({ slug }: { slug: string }) {
   // Nomor bagian (2, 2b) dari satu fungsi yang sama dengan pemeriksa materi; jadi jangkar dan label judul.
   const nomorJudul = new Map(nomorBagian(pelajaran.blok).map(bagian => [bagian.indeksBlok, bagian.nomor]));
   const nomorSoal = nomorUrutSoal(pelajaran.blok);
+  const judulTabel = judulTiapTabel(pelajaran.blok);
   const judulBagian = new Map(nomorBagian(pelajaran.blok).map(bagian => [bagian.nomor, bagian.judul.map(potongan => ('teks' in potongan ? potongan.teks ?? '' : '')).join('')]));
 
   return (
@@ -85,7 +86,7 @@ export function Materi({ slug }: { slug: string }) {
             <p className="singgung">{t('belajar.terkait')} <Sebaris isi={pelajaran.singgung.map((slugLain): Potongan => ({ jenis: 'tautanPelajaran', slug: slugLain }))} /></p>
           )}
           {/* key memuat slug: tanpa itu centangan simulasi dan jawaban tebak terbawa ke pelajaran berikutnya */}
-          {pelajaran.blok.map((blok, urutan) => <BlokMateri key={`${pelajaran.slug}-${urutan}`} blok={blok} contoh={{ slug, indeks: urutan }} nomor={nomorJudul.get(urutan)} soal={nomorSoal.get(urutan)} />)}
+          {pelajaran.blok.map((blok, urutan) => <BlokMateri key={`${pelajaran.slug}-${urutan}`} blok={blok} contoh={{ slug, indeks: urutan }} nomor={nomorJudul.get(urutan)} soal={nomorSoal.get(urutan)} judulTabel={judulTabel.get(urutan)} />)}
         </article>
         <nav className="navigasi-materi" aria-label={t('belajar.navigasi_pelajaran')}>
           <TautanNavigasi tujuan={sebelumnya} label={`${panahMundur()} ${t('belajar.sebelumnya')}`} />
@@ -148,6 +149,17 @@ function SidebarMateri({ aktif }: { aktif: Pelajaran }) {
 }
 
 /** Soal sebaris diberi nomor "Soal n dari total" di seluruh pelajaran. */
+/** Tiap tabel dinamai judul terdekat di atasnya (data materi tak punya judul per tabel). */
+function judulTiapTabel(daftarBlok: Blok[]): Map<number, Potongan[]> {
+  const hasil = new Map<number, Potongan[]>();
+  let judul: Potongan[] | undefined;
+  daftarBlok.forEach((blok, indeks) => {
+    if (blok.jenis === 'judul') judul = blok.isi;
+    else if (blok.jenis === 'tabel' && judul) hasil.set(indeks, judul);
+  });
+  return hasil;
+}
+
 function nomorUrutSoal(daftarBlok: Blok[]): Map<number, { nomor: number; total: number }> {
   const indeksSoal = daftarBlok.flatMap((blok, indeks) => (blok.jenis === 'soal' ? [indeks] : []));
   return new Map(indeksSoal.map((indeks, urutan) => [indeks, { nomor: urutan + 1, total: indeksSoal.length }]));
@@ -163,9 +175,11 @@ interface PropsBlok {
   /** Nomor bagian untuk blok judul (2, 2b). */
   nomor?: string | undefined;
   soal?: { nomor: number; total: number } | undefined;
+  /** Judul bagian di atas tabel: dibacakan sebagai <caption> (T288). */
+  judulTabel?: Potongan[] | undefined;
 }
 
-export function BlokMateri({ blok, contoh, kasusSekarang, saatCoba, nomor, soal }: PropsBlok) {
+export function BlokMateri({ blok, contoh, kasusSekarang, saatCoba, nomor, soal, judulTabel }: PropsBlok) {
   switch (blok.jenis) {
     case 'judul':
       if (!nomor) return blok.tingkat === 2 ? <h2><Sebaris isi={blok.isi} /></h2> : <h3><Sebaris isi={blok.isi} /></h3>;
@@ -182,6 +196,7 @@ export function BlokMateri({ blok, contoh, kasusSekarang, saatCoba, nomor, soal 
       return (
         <div className="wadah-tabel-materi">
           <table className="tabel-materi">
+            {judulTabel && <caption className="hanya-pembaca"><Sebaris isi={judulTabel} /></caption>}
             <thead><tr>{blok.kepala.map((sel, urutan) => <th key={urutan} scope="col"><Sebaris isi={sel} /></th>)}</tr></thead>
             <tbody>{blok.baris.map((baris, urutan) => <tr key={urutan}>{baris.map((sel, kolom) => (kolom === 0 ? <th key={kolom} scope="row"><Sebaris isi={sel} /></th> : <td key={kolom}><Sebaris isi={sel} /></td>))}</tr>)}</tbody>
           </table>
