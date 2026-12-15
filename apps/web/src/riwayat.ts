@@ -4,7 +4,7 @@
 // di layar hasil memperbarui entri sesinya. Tiap entri mencatat sumbernya. Entri yang tidak dibuka lebih dari 30
 // hari dibuang. Beda dengan tersimpan.ts: hanya yang disimpan manual lewat tombol Simpan, tanpa kedaluwarsa.
 
-import type { KunciAhliWaris } from '@waris/engine';
+import { hitungTirkah, type KunciAhliWaris } from '@waris/engine';
 import { hitungIsian, jenisDari } from './checklist';
 import { formatRupiah } from './format';
 import { dariJson, keJson, type Kasus } from './kasus';
@@ -76,7 +76,7 @@ export function ringkasKasus(kasus: Kasus): { judul: string; keterangan: string;
   }).join(t('hitung.teks')) || t('hitung.belum_ada_ahli_waris');
   if (langkahTerjauh(kasus) !== LANGKAH_HASIL) return { judul, keterangan: t('hitung.data_belum_lengkap'), lengkap: false };
   const munasakhat = perluPeriksaCerita(kasus) ? t('hitung.penutup.ada_kondisi_khusus') : '';
-  return { judul, keterangan: `${formatRupiah(kasus.tirkah.kotor)}${munasakhat}`, lengkap: true };
+  return { judul, keterangan: `${t('hitung.kasusmu_dibagi', { jumlah: formatRupiah(hitungTirkah(kasus.tirkah).jejak.bersih) })}${munasakhat}`, lengkap: true };
 }
 
 function bacaTersimpan(): EntriTersimpan[] {

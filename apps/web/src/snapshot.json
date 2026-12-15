@@ -33483,6 +33483,27 @@
    "id": "Kasus ini belum lengkap, jadi hasilnya belum bisa dibuka. Lengkapi isiannya dulu.",
    "ar": null,
    "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.kasusmu_dibagi",
+   "halaman": "hitung",
+   "id": "Dibagi {jumlah}",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.kasusmu_kosong_ajakan",
+   "halaman": "hitung",
+   "id": "Belum ada kasus.",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.kasusmu_hitung_pertama",
+   "halaman": "hitung",
+   "id": "Hitung kasus pertamamu",
+   "ar": null,
+   "versiTerbit": 873
   }
  ]
 }

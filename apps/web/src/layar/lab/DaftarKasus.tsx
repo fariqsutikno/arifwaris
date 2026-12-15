@@ -8,7 +8,7 @@ import { BATAS_TAMPIL_CARI, cariEntri } from '../../lab';
 import type { Kasus } from '../../kasus';
 import { bacaKasusKu, hapusSemuaSementara, pulihkanKasus, type CadanganKasus } from '../../kasusmu';
 import type { EntriRiwayat } from '../../riwayat';
-import { tautanRiwayat } from '../../rute';
+import { TAUTAN_KALKULATOR, tautanRiwayat } from '../../rute';
 import { DialogKonfirmasi } from '../../ui/Dialog';
 import { Toast, type IsiToast } from '../../ui/Toast';
 import { BerkasKasus } from './BerkasKasus';
@@ -65,7 +65,9 @@ export function DaftarKasus({ kasusSekarang, saatBuka, ringkas = false, bagikan 
           {jumlahSementara > 0 && <button type="button" className="tautan-aksi" onClick={() => setHapusSemua(true)}>{t('hitung.lab_hapus_semua_sementara')}</button>}
         </div>
       )}
-      {daftar.length === 0 && <p className="keterangan">{t('hitung.lab_kasusmu_kosong')}</p>}
+      {daftar.length === 0 && (ringkas
+        ? <p className="keterangan">{t('hitung.lab_kasusmu_kosong')}</p>
+        : <p className="keterangan">{t('hitung.kasusmu_kosong_ajakan')} <a className="tautan-aksi" href={TAUTAN_KALKULATOR}>{t('hitung.kasusmu_hitung_pertama')}</a></p>)}
       {daftar.length > 0 && tampil.length === 0 && (
         <p className="keterangan">{t('hitung.lab_tidak_ketemu')} <button type="button" className="tautan-aksi" onClick={() => { setKata(''); setSaring('semua'); }}>{t('hitung.lab_tampilkan_semua')}</button></p>
       )}
