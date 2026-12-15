@@ -4,7 +4,7 @@ modul: 14
 urutan: 1
 judul: Orang hilang sebagai pewaris
 tujuan: Setelah pelajaran ini kamu bisa menentukan keputusan pembagian dan batas penerapannya pada kasus yang dibahas.
-durasi: 10
+durasi: 7
 tahap: lanjutan
 prasyarat: 13-4-haml-contoh
 singgung: 14-2-mafqud-ahli-waris

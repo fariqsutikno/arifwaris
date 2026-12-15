@@ -4,7 +4,7 @@ modul: 15
 urutan: 1
 judul: Murtad
 tujuan: Setelah pelajaran ini kamu bisa menentukan keputusan pembagian dan batas penerapannya pada kasus yang dibahas.
-durasi: 10
+durasi: 6
 tahap: penghalang
 prasyarat: 14-7-gabungan-ketidakpastian
 singgung: 15-2-lian-dan-zina

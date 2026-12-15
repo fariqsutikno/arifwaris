@@ -4,7 +4,7 @@ modul: 14
 urutan: 4
 judul: Khuntsa: empat pola warisan
 tujuan: Setelah pelajaran ini kamu bisa menentukan keputusan pembagian dan batas penerapannya pada kasus yang dibahas.
-durasi: 10
+durasi: 6
 tahap: lanjutan
 prasyarat: 14-3-khuntsa-jihah
 singgung: 14-5-gharqa

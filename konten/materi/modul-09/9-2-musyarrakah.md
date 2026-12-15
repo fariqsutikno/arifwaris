@@ -4,7 +4,7 @@ modul: 9
 urutan: 2
 judul: Al-Musyarrakah
 tujuan: Setelah pelajaran ini kamu bisa mengenali syarat musyarrakah dan membagi sepertiga secara rata menurut madzhab Syafi'i.
-durasi: 10
+durasi: 7
 tahap: bagian
 prasyarat: 9-1-umariyyatain
 singgung: 10-1-kakek-dan-saudara

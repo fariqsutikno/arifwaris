@@ -4,7 +4,7 @@ modul: 15
 urutan: 2
 judul: Anak li'an dan anak zina
 tujuan: Setelah pelajaran ini kamu bisa menentukan keputusan pembagian dan batas penerapannya pada kasus yang dibahas.
-durasi: 10
+durasi: 7
 tahap: ahli-waris
 prasyarat: 15-1-murtad
 singgung: 15-3-laqith

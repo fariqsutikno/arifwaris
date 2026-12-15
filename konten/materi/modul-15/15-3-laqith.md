@@ -4,7 +4,7 @@ modul: 15
 urutan: 3
 judul: Anak temuan (laqith)
 tujuan: Setelah pelajaran ini kamu bisa menentukan keputusan pembagian dan batas penerapannya pada kasus yang dibahas.
-durasi: 10
+durasi: 6
 tahap: ahli-waris
 prasyarat: 15-2-lian-dan-zina
 singgung: 15-4-fikih-dan-khi

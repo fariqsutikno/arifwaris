@@ -6,14 +6,14 @@ judul: Radd, ketika harta bersisa
 tujuan: Setelah pelajaran ini kamu bisa menentukan penerima radd dan memisahkan bagian pasangan dari sisa yang dikembalikan.
 durasi: 10
 tahap: aul-radd
-prasyarat: 6-2-aul
+prasyarat: 6-1-ashlul-masalah
 singgung: 
 ---
 
 ```alur
 tahap: aul-radd
 tanya: Jika bagian pasti belum menghabiskan harta dan tidak ada ashabah, siapa menerima sisanya?
-bekal: kaidah pada [[>6-2-aul]]
+bekal: cara mencari asal masalah pada [[>6-1-ashlul-masalah]]
 hasil: saham akhir setelah radd yang siap diperiksa per orang
 ```
 

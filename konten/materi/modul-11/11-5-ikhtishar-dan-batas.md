@@ -4,7 +4,7 @@ modul: 11
 urutan: 5
 judul: Meringkas hasil dan batas munasakhat
 tujuan: Setelah pelajaran ini kamu bisa meringkas saham dengan faktor bersama dan menjelaskan harta mana yang dicakup munasakhat.
-durasi: 10
+durasi: 7
 tahap: lanjutan
 prasyarat: 11-4-keadaan-ketiga
 singgung: 12-1-dzawil-arham

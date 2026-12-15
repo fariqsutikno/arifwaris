@@ -4,7 +4,7 @@ modul: 10
 urutan: 1
 judul: Titik khilaf dan muqasamah
 tujuan: Setelah pelajaran ini kamu bisa memilih bagian terbaik bagi kakek bersama saudara tanpa pemilik bagian pasti.
-durasi: 10
+durasi: 7
 tahap: bagian
 prasyarat: 9-2-musyarrakah
 singgung: 10-2-kakek-bersama-furudh

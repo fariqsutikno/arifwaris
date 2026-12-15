@@ -4,7 +4,7 @@ modul: 14
 urutan: 3
 judul: Khuntsa: pengertian dan arah warisnya
 tujuan: Setelah pelajaran ini kamu bisa menentukan keputusan pembagian dan batas penerapannya pada kasus yang dibahas.
-durasi: 10
+durasi: 6
 tahap: lanjutan
 prasyarat: 14-2-mafqud-ahli-waris
 singgung: 14-4-khuntsa-pola

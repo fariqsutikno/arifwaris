@@ -4,7 +4,7 @@ modul: 4
 urutan: 3
 judul: Ayah, kakek, hikmah 2:1, dan wala'
 tujuan: Setelah pelajaran ini kamu bisa menentukan cara ayah dan kakek mewarisi serta membedakan ashabah nasab dan wala'.
-durasi: 10
+durasi: 8
 tahap: bagian
 prasyarat: 4-2-urutan-ashabah
 singgung: 

@@ -4,7 +4,7 @@ modul: 15
 urutan: 4
 judul: Fikih dan KHI: hukum positif di Indonesia
 tujuan: Setelah pelajaran ini kamu bisa membedakan hasil hitung fikih dari informasi KHI dan menentukan hal yang perlu dipisahkan sebelum pembagian.
-durasi: 10
+durasi: 8
 tahap: semua
 prasyarat: 15-3-laqith
 singgung: 8-3-satu-kasus-utuh

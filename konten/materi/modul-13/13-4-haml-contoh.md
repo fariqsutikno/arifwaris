@@ -4,7 +4,7 @@ modul: 13
 urutan: 4
 judul: Janin: contoh dan setelah lahir
 tujuan: Setelah pelajaran ini kamu bisa menentukan keputusan pembagian dan batas penerapannya pada kasus yang dibahas.
-durasi: 10
+durasi: 6
 tahap: lanjutan
 prasyarat: 13-3-haml-bagian-ditahan
 singgung: 14-1-mafqud-pewaris

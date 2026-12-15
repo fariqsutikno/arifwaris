@@ -4,16 +4,16 @@ modul: 12
 urutan: 1
 judul: Siapa dzawil arham, dan kapan mereka mewarisi
 tujuan: Setelah pelajaran ini kamu bisa menentukan keputusan pembagian dan batas penerapannya pada kasus yang dibahas.
-durasi: 10
+durasi: 7
 tahap: lanjutan
-prasyarat: 11-5-ikhtishar-dan-batas
+prasyarat: 6-3-radd, 2-3-daftar-ahli-waris
 singgung: 12-2-tanzil
 ---
 
 ```alur
 tahap: lanjutan
 tanya: Apa yang perlu dipastikan sebelum bagian pada kasus ini dapat diserahkan?
-bekal: urutan keputusan dan hasil pelajaran [[>11-5-ikhtishar-dan-batas]]
+bekal: pembagian radd ([[>6-3-radd]]) dan daftar ahli waris ([[>2-3-daftar-ahli-waris]])
 hasil: keputusan mengenai penerima, bagian yang pasti, dan hal yang perlu diselesaikan lebih dahulu
 ```
 

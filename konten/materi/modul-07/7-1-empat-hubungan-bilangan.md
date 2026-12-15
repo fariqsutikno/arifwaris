@@ -4,7 +4,7 @@ modul: 7
 urutan: 1
 judul: Empat hubungan bilangan
 tujuan: Setelah pelajaran ini kamu bisa membandingkan dua bilangan dan memilih bilangan gabungan terkecil.
-durasi: 10
+durasi: 8
 tahap: tashih
 prasyarat: 6-3-radd
 singgung: 

@@ -4,7 +4,7 @@ modul: 7
 urutan: 2
 judul: Tashih, agar saham setiap orang bulat
 tujuan: Setelah pelajaran ini kamu bisa menemukan kelompok inkisar dan memilih pengali terkecil yang membulatkan saham setiap orang.
-durasi: 10
+durasi: 8
 tahap: tashih
 prasyarat: 7-1-empat-hubungan-bilangan
 singgung: 

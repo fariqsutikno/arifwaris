@@ -4,7 +4,7 @@ modul: 10
 urutan: 4
 judul: Al-Akdariyyah
 tujuan: Setelah pelajaran ini kamu bisa menyelesaikan akdariyyah melalui aul dan penggabungan bagian kakek dengan saudari.
-durasi: 10
+durasi: 7
 tahap: bagian
 prasyarat: 10-3-muaddah
 singgung: 11-1-munasakhat

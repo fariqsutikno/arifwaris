@@ -4,7 +4,7 @@ modul: 4
 urutan: 2
 judul: Urutan ashabah
 tujuan: Setelah pelajaran ini kamu bisa memilih ashabah yang didahulukan menurut arah, kedekatan, dan kekuatan hubungan.
-durasi: 10
+durasi: 7
 tahap: bagian
 prasyarat: 4-1-tiga-jenis-ashabah
 singgung: 

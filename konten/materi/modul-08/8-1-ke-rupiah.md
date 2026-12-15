@@ -4,7 +4,7 @@ modul: 8
 urutan: 1
 judul: Dari saham ke rupiah
 tujuan: Setelah pelajaran ini kamu bisa mengubah saham akhir menjadi nominal per orang dan melaporkan selisih pembulatan.
-durasi: 10
+durasi: 7
 tahap: nominal
 prasyarat: 7-2-tashih
 singgung: 8-2-takharuj

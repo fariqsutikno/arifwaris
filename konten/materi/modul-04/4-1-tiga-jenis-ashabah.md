@@ -4,7 +4,7 @@ modul: 4
 urutan: 1
 judul: Tiga jenis ashabah
 tujuan: Setelah pelajaran ini kamu bisa membedakan tiga jenis ashabah dan menentukan siapa mengambil sisa.
-durasi: 10
+durasi: 8
 tahap: bagian
 prasyarat: 3-4-saudara-saudari
 singgung: 

@@ -4,7 +4,7 @@ modul: 14
 urutan: 7
 judul: Jika ketidakpastian lebih dari satu
 tujuan: Setelah pelajaran ini kamu bisa menentukan keputusan pembagian dan batas penerapannya pada kasus yang dibahas.
-durasi: 10
+durasi: 6
 tahap: lanjutan
 prasyarat: 14-6-gharqa-hanbali
 singgung: 15-1-murtad

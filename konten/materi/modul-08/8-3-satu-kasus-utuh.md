@@ -4,7 +4,7 @@ modul: 8
 urutan: 3
 judul: Satu kasus dari awal sampai rupiah
 tujuan: Setelah pelajaran ini kamu bisa menjalankan satu pembagian dari harta bersih sampai nominal per orang.
-durasi: 10
+durasi: 8
 tahap: semua
 prasyarat: 8-2-takharuj
 singgung: 9-1-umariyyatain

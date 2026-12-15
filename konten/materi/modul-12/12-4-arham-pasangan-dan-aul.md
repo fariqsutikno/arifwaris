@@ -4,7 +4,7 @@ modul: 12
 urutan: 4
 judul: Dzawil arham bersama pasangan, dan 'aul
 tujuan: Setelah pelajaran ini kamu bisa menentukan keputusan pembagian dan batas penerapannya pada kasus yang dibahas.
-durasi: 10
+durasi: 6
 tahap: lanjutan
 prasyarat: 12-3-arham-sabq-dan-dua-jalur
 singgung: 13-1-taqdir-dan-mauquf

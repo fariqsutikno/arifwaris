@@ -4,7 +4,7 @@ modul: 11
 urutan: 4
 judul: Keadaan ketiga dan metode jami'ah
 tujuan: Setelah pelajaran ini kamu bisa menggabungkan dua masalah dan menjumlahkan hak orang yang menerima dari keduanya.
-durasi: 10
+durasi: 7
 tahap: lanjutan
 prasyarat: 11-3-keadaan-kedua
 singgung: 11-5-ikhtishar-dan-batas

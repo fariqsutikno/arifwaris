@@ -4,7 +4,7 @@ modul: 9
 urutan: 1
 judul: Al-'Umariyyatain
 tujuan: Setelah pelajaran ini kamu bisa menentukan bagian ibu pada dua susunan umariyyatain dan membedakannya dari susunan dengan kakek.
-durasi: 10
+durasi: 7
 tahap: bagian
 prasyarat: 8-3-satu-kasus-utuh
 singgung: 9-2-musyarrakah

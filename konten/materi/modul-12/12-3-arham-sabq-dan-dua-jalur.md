@@ -4,7 +4,7 @@ modul: 12
 urutan: 3
 judul: Siapa didahulukan di antara dzawil arham
 tujuan: Setelah pelajaran ini kamu bisa menentukan keputusan pembagian dan batas penerapannya pada kasus yang dibahas.
-durasi: 10
+durasi: 7
 tahap: lanjutan
 prasyarat: 12-2-tanzil
 singgung: 12-4-arham-pasangan-dan-aul

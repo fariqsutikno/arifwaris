@@ -4,7 +4,7 @@ modul: 11
 urutan: 2
 judul: Keadaan pertama: cukup dibagi sekali
 tujuan: Setelah pelajaran ini kamu bisa menentukan kapan rantai munasakhat dapat diringkas menjadi pembagian langsung.
-durasi: 10
+durasi: 7
 tahap: lanjutan
 prasyarat: 11-1-munasakhat
 singgung: 11-3-keadaan-kedua

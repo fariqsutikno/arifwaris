@@ -4,7 +4,7 @@ modul: 14
 urutan: 5
 judul: Wafat bersamaan atau urutannya samar
 tujuan: Setelah pelajaran ini kamu bisa menentukan keputusan pembagian dan batas penerapannya pada kasus yang dibahas.
-durasi: 10
+durasi: 6
 tahap: lanjutan
 prasyarat: 14-4-khuntsa-pola
 singgung: 14-6-gharqa-hanbali

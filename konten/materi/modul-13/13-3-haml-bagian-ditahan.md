@@ -4,7 +4,7 @@ modul: 13
 urutan: 3
 judul: Janin: berapa yang ditahan
 tujuan: Setelah pelajaran ini kamu bisa menentukan keputusan pembagian dan batas penerapannya pada kasus yang dibahas.
-durasi: 10
+durasi: 7
 tahap: lanjutan
 prasyarat: 13-2-haml-syarat
 singgung: 13-4-haml-contoh

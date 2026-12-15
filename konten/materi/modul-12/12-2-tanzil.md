@@ -4,7 +4,7 @@ modul: 12
 urutan: 2
 judul: Metode tanzil
 tujuan: Setelah pelajaran ini kamu bisa menentukan keputusan pembagian dan batas penerapannya pada kasus yang dibahas.
-durasi: 10
+durasi: 6
 tahap: lanjutan
 prasyarat: 12-1-dzawil-arham
 singgung: 12-3-arham-sabq-dan-dua-jalur

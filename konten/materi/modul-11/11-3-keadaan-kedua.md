@@ -4,7 +4,7 @@ modul: 11
 urutan: 3
 judul: Keadaan kedua: ahli waris tiap mayit terpisah
 tujuan: Setelah pelajaran ini kamu bisa mengenali kelompok penerima yang terpisah dan menyusun satu jami'ah bersama.
-durasi: 10
+durasi: 7
 tahap: lanjutan
 prasyarat: 11-2-keadaan-pertama
 singgung: 11-4-keadaan-ketiga

@@ -4,7 +4,7 @@ modul: 13
 urutan: 2
 judul: Janin: syarat dan waktu pembagian
 tujuan: Setelah pelajaran ini kamu bisa menentukan keputusan pembagian dan batas penerapannya pada kasus yang dibahas.
-durasi: 10
+durasi: 8
 tahap: lanjutan
 prasyarat: 13-1-taqdir-dan-mauquf
 singgung: 13-3-haml-bagian-ditahan

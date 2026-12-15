@@ -4,7 +4,7 @@ modul: 10
 urutan: 2
 judul: Kakek bersama saudara dan ashabul furudh
 tujuan: Setelah pelajaran ini kamu bisa membandingkan tiga pilihan bagian kakek setelah bagian pasti diberikan.
-durasi: 10
+durasi: 7
 tahap: bagian
 prasyarat: 10-1-kakek-dan-saudara
 singgung: 10-3-muaddah

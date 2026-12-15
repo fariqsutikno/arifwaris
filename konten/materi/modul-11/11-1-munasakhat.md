@@ -4,16 +4,16 @@ modul: 11
 urutan: 1
 judul: Ahli waris wafat sebelum harta dibagi
 tujuan: Setelah pelajaran ini kamu bisa mengenali munasakhat dan mengelompokkan hubungan ahli waris dalam tiga keadaan.
-durasi: 10
+durasi: 7
 tahap: lanjutan
-prasyarat: 10-4-akdariyyah
+prasyarat: 8-3-satu-kasus-utuh
 singgung: 11-2-keadaan-pertama
 ---
 
 ```alur
 tahap: lanjutan
 tanya: Siapa mewarisi bagian orang yang wafat sesudah pewaris tetapi sebelum pembagian?
-bekal: kemampuan menjalankan pembagian setiap susunan ahli waris ([[>10-4-akdariyyah]])
+bekal: kemampuan menjalankan pembagian satu susunan ahli waris sampai rupiah ([[>8-3-satu-kasus-utuh]])
 hasil: urutan kematian dan daftar ahli waris setiap mayit untuk pembagian gabungan
 ```
 

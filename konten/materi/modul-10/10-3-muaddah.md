@@ -4,7 +4,7 @@ modul: 10
 urutan: 3
 judul: Al-Mu'addah
 tujuan: Setelah pelajaran ini kamu bisa memperhitungkan saudara sebapak saat membandingkan bagian kakek dan menetapkan siapa menerima sisa.
-durasi: 10
+durasi: 7
 tahap: bagian
 prasyarat: 10-2-kakek-bersama-furudh
 singgung: 10-4-akdariyyah

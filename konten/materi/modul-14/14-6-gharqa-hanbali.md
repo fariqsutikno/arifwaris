@@ -4,7 +4,7 @@ modul: 14
 urutan: 6
 judul: Gharqa menurut madzhab Hanbali
 tujuan: Setelah pelajaran ini kamu bisa menentukan keputusan pembagian dan batas penerapannya pada kasus yang dibahas.
-durasi: 10
+durasi: 7
 tahap: lanjutan
 prasyarat: 14-5-gharqa
 singgung: 14-7-gabungan-ketidakpastian

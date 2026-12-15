@@ -4,7 +4,7 @@ modul: 8
 urutan: 2
 judul: Takharuj, keluar dengan kesepakatan
 tujuan: Setelah pelajaran ini kamu bisa membedakan tiga bentuk takharuj dan menentukan saham yang dipakai sesudah kesepakatan.
-durasi: 10
+durasi: 7
 tahap: nominal
 prasyarat: 8-1-ke-rupiah
 singgung: 8-3-satu-kasus-utuh

@@ -4,7 +4,7 @@ modul: 6
 urutan: 1
 judul: Penyebut bersama (ashlul mas'alah)
 tujuan: Setelah pelajaran ini kamu bisa menentukan penyebut bersama dari bagian pasti atau kepala ashabah.
-durasi: 10
+durasi: 8
 tahap: ashl
 prasyarat: 5-2-tabel-hajb
 singgung: 

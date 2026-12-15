@@ -4,7 +4,7 @@ modul: 14
 urutan: 2
 judul: Orang hilang sebagai ahli waris
 tujuan: Setelah pelajaran ini kamu bisa menentukan keputusan pembagian dan batas penerapannya pada kasus yang dibahas.
-durasi: 10
+durasi: 7
 tahap: lanjutan
 prasyarat: 14-1-mafqud-pewaris
 singgung: 14-3-khuntsa-jihah

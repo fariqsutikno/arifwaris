@@ -4,7 +4,7 @@ modul: 13
 urutan: 1
 judul: Memperkirakan dan menahan bagian
 tujuan: Setelah pelajaran ini kamu bisa menentukan keputusan pembagian dan batas penerapannya pada kasus yang dibahas.
-durasi: 10
+durasi: 7
 tahap: lanjutan
 prasyarat: 12-4-arham-pasangan-dan-aul
 singgung: 13-2-haml-syarat
