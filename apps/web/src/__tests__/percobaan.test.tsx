@@ -141,7 +141,7 @@ describe('hero soal latihan (B8)', () => {
   it('bilah Latihan + posisi soal; h1 Isi tabel; tombol Soal berikutnya hanya sesudah jawaban dibuka', () => {
     const berikutnya = vi.fn();
     render(<Uji awal={c1601()} urutanLatihan={{ ...hero, saatBerikutnya: berikutnya }} />);
-    expect(screen.getByRole('link', { name: 'Latihan' }).getAttribute('href')).toBe('#/latihan');
+    expect(screen.getByRole('button', { name: 'Simpan dan keluar' })).toBeTruthy(); // bar kerja menggantikan tautan Latihan (T2)
     expect(screen.getByText('Soal 2 dari 5 · Aul dan radd')).toBeTruthy();
     expect(screen.getByRole('heading', { level: 1 }).textContent).toBe('Isi tabel pembagiannya');
     expect(screen.queryByRole('button', { name: /Soal berikutnya/ })).toBeNull();
