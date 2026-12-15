@@ -102,7 +102,7 @@ export function KartuLangkah({ daftarBab, dataPeran, ringkasan, sembunyiNominal,
                   {daftarBab.map((bab, nomor) => (
                     <button key={nomor} type="button" aria-current={nomor === indeks ? 'step' : undefined}
                       className={dibaca.has(nomor) && nomor !== indeks ? 'kelar' : undefined} onClick={() => keLangkah(nomor)}>
-                      <b aria-hidden="true">{dibaca.has(nomor) && nomor !== indeks ? '✓' : nomor + 1}</b><span>{tanpaNomor(bab.bab.judul)}</span>
+                      <b aria-hidden="true">{dibaca.has(nomor) && nomor !== indeks ? <Ikon nama="benar" ukuran={14} /> : nomor + 1}</b><span>{tanpaNomor(bab.bab.judul)}</span>
                     </button>
                   ))}
                 </nav>

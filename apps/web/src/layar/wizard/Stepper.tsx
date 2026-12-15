@@ -1,6 +1,7 @@
 // Stepper: nama semua langkah + Hasil. Langkah yang sudah boleh dibuka bisa diklik; sisanya nonaktif.
 
 import { LANGKAH_WIZARD } from '../../konten/wizard';
+import { Ikon } from '../../ui/Ikon';
 import { LANGKAH_HASIL } from './validasi';
 import { angka, t } from '../../terjemah';
 
@@ -17,7 +18,7 @@ export function Stepper({ langkahAktif, terjauh, saatPilih }: Props) {
         return (
           <button key={nama} type="button" className={sudahLengkap ? 'stepper-item kelar' : 'stepper-item'} disabled={langkah > terjauh}
             aria-current={adalahAktif ? 'step' : undefined} onClick={() => saatPilih(langkah)}>
-            <b aria-hidden="true">{sudahLengkap ? '✓' : langkah === LANGKAH_HASIL ? '★' : angka(String(langkah))}</b><span className="nama-langkah">{nama}</span>
+            <b aria-hidden="true">{sudahLengkap ? <Ikon nama="benar" ukuran={16} /> : langkah === LANGKAH_HASIL ? <Ikon nama="peringkat" ukuran={16} /> : angka(String(langkah))}</b><span className="nama-langkah">{nama}</span>
           </button>
         );
       })}

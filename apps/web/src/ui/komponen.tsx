@@ -6,6 +6,7 @@
 import { useId, type ButtonHTMLAttributes, type ReactNode } from 'react';
 import type { Kelompok } from '../checklist';
 import { merekDisamarkan, t } from '../terjemah';
+import { Ikon } from './Ikon';
 
 const gabungKelas = (...daftar: Array<string | false | undefined>) => daftar.filter(Boolean).join(' ');
 const LABEL_KELOMPOK: Record<Kelompok, string> = { pasangan: 'Pasangan', keturunan: 'Keturunan', leluhur: 'Leluhur', saudara: 'Saudara' };
@@ -71,7 +72,7 @@ export function LangkahHitung({ nomor, judul, pengantar, kenapa, sudahDibaca, ch
 }) {
   return (
     <div className={gabungKelas('aw-step', sudahDibaca && 'aw-step-done')}>
-      <div className="aw-step-n">{sudahDibaca ? '✓' : nomor}</div>
+      <div className="aw-step-n">{sudahDibaca ? <Ikon nama="benar" ukuran={18} /> : nomor}</div>
       <div>
         {pengantar ? <div className="aw-step-k">{pengantar}{sudahDibaca ? <Stiker warna="lime" miringKanan>{t('umum.kelar')}</Stiker> : null}</div> : null}
         <h4>{judul}</h4>

@@ -81,7 +81,7 @@ export function Belajar() {
                 <li key={modul.nomor} style={{ gridColumn: `span ${lebar}` }}>
                   <a className="ubin ubin-modul" style={{ '--i': urutan } as CSSProperties} href={tautanBelajar(tujuan!.slug)} title={modul.ringkas}>
                     <span className="panah-bulat" aria-hidden="true">{panah()}</span>
-                    <span className="nomor-ubin" aria-hidden="true">{beres === daftar.length && daftar.length > 0 ? '✓' : angka(String(modul.nomor))}</span>
+                    <span className="nomor-ubin" aria-hidden="true">{beres === daftar.length && daftar.length > 0 ? <Ikon nama="benar" ukuran={18} /> : angka(String(modul.nomor))}</span>
                     <b className="judul-ubin">{modul.judul}</b>
                     <span className="keterangan">{t('hitung.selesai_total_pelajaran', { selesai: beres, total: daftar.length })}</span>
                     <span className="bar-progres" aria-hidden="true"><span style={{ width: `${(beres / daftar.length) * 100}%` }} /></span>
