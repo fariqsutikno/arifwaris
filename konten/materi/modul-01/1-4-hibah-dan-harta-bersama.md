@@ -109,6 +109,8 @@ jawab: Tidak. Akad nikah tidak dengan sendirinya mencampurkan harta suami dan is
 
 Akad nikah tidak dengan sendirinya mencampurkan harta suami dan istri. Tanggungan harta keduanya terpisah, dan harta yang diperoleh istri selama pernikahan adalah miliknya. Jadi, kita tidak boleh memulai dengan anggapan bahwa seluruh harta yang ada selama perkawinan pasti milik suami, atau pasti milik bersama dengan porsi setengah-setengah.
 
+Di Indonesia, harta yang diperoleh selama pernikahan biasa disebut harta gono-gini atau harta bersama. Dalam hitungan faraidh di sini, bagian pasangan atas harta campuran dipisahkan lebih dahulu menurut kepemilikan atau kesepakatan, bukan otomatis separuh. Itu berbeda dari Kompilasi Hukum Islam (KHI) Pasal 96–97, hukum positif di Indonesia dan bukan fikih, yang membagi harta bersama separuh-separuh. Perbandingan lengkapnya ada di [[>15-4-fikih-dan-khi]].
+
 Lalu bagaimana jika suami dan istri menggabungkan uang untuk usaha atau membeli rumah? Mereka melihat kesepakatan yang dibuat, bukti kepemilikan, dan sumbangan masing-masing. Jika mereka bersengketa tanpa kesepakatan dan bukti, alat bukti syar'i dipakai untuk menentukan sumbangan serta besar hak masing-masing. Barulah bagian yang memang milik pewaris dapat masuk ke tirkah.
 
 Pada kasus pembuka, modal istri pada rekening usaha perlu dipisahkan sebelum harta suami dihitung. Setelah bagian milik istri keluar, sisa milik suami mengikuti urutan hak atas tirkah yang telah dibahas pada [[>1-2-harta-dibereskan-dulu]]. Hanya sesudah itu istri hadir lagi sebagai ahli waris dan menerima bagiannya sebagai istri. Dua kedudukan itu perlu dipisahkan: ia dapat lebih dahulu memiliki harta sendiri, lalu juga mewarisi dari suaminya.

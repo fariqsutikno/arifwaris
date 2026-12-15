@@ -129,7 +129,7 @@ harapan: lihat berkas
 ```soal
 kode: K-14.5-1
 tingkat: dasar
-tanya: Jika pasti anak wafat sesudah ayah?
+tanya: Jika dipastikan anak wafat sesudah ayah, bagaimana harta ayah mengalir?
 * Anak mewarisi ayah, lalu bagiannya masuk harta anak | Tepat. Perhatikan syarat dan akibatnya pada penjelasan pelajaran ini.
 - Keduanya tidak saling mewarisi | Belum tepat. Urutan sudah pasti, sehingga memakai munasakhat. Lihat [[#2]].
 - Ayah mewarisi anak | Belum tepat. Yang lebih dahulu wafat tidak mewarisi yang belakangan. Lihat [[#3]].
@@ -140,7 +140,7 @@ rujukan: R13-10
 ```soal
 kode: K-14.5-2
 tingkat: dasar
-tanya: Siapa terakhir diketahui lalu terlupakan menurut Syafi’i?
+tanya: Menurut Syafi’i, apa yang dilakukan bila pernah diketahui siapa yang wafat lebih dulu, tetapi kemudian terlupakan?
 * Ditahan sampai jelas atau berdamai | Tepat. Perhatikan syarat dan akibatnya pada penjelasan pelajaran ini.
 - Langsung pakai tilad–tharif | Belum tepat. Itu metode Hanbali untuk keadaan yang dibahas terpisah. Lihat [[#2]].
 - Dianggap pasti serentak | Belum tepat. Lupa urutan bukan bukti wafat serentak. Lihat [[#3]].

@@ -124,7 +124,7 @@ Tabel ini menghitung unit saudara saja. Jangan memasukkan dua unit kakek saat me
 ```soal
 kode: K-10.1-3
 tingkat: menengah
-tanya: Kakek bersama satu saudara laki-laki dan dua saudari kandung, tanpa ashabul furudh lain. Berapa unit saudara, dan apa pilihan kakek?
+tanya: Kakek bersama satu saudara laki-laki dan dua saudari kandung, tanpa ashabul furudh lain. Saudara laki-laki dihitung dua unit dan saudari satu unit. Berapa jumlah unit saudara, dan apa pilihan kakek?
 - Tiga unit, kakek memilih muqasamah | Belum tepat. Laki-laki dihitung dua unit dan perempuan satu unit, jadi unit saudara empat ([[#3]]).
 * Empat unit, muqasamah dan sepertiga sama besar | Tepat. Dua ditambah dua sama dengan empat, batas kesamaan kedua pilihan.
 - Enam unit, kakek memilih sepertiga | Belum tepat. Dua unit kakek tidak ikut dihitung saat membandingkan dengan batas empat ([[#3]]).

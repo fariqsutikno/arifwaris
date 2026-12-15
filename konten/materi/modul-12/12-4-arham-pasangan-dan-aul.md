@@ -133,7 +133,7 @@ rujukan: R14-12, R14-13
 ```soal
 kode: K-12.4-2
 tingkat: dasar
-tanya: Batas aul masalah dzawil arham?
+tanya: Pada masalah antarperantara dzawil arham, aul paling jauh dari berapa menjadi berapa?
 * 6 menjadi 7 | Tepat. Perhatikan syarat dan akibatnya pada penjelasan pelajaran ini.
 - 12 menjadi 13 | Belum tepat. Pasangan dikeluarkan ke masalah tersendiri. Lihat [[#2]].
 - 24 menjadi 27 | Belum tepat. Itu batas aul pada masalah biasa, bukan masalah antarperantara dzawil arham. Lihat [[#3]].

@@ -136,7 +136,7 @@ rujukan: R13-14
 ```soal
 kode: K-15.3-2
 tingkat: dasar
-tanya: Jika laqith kelak mempunyai istri dan anak?
+tanya: Jika laqith kelak mempunyai istri dan anak lalu wafat, apa yang diperiksa lebih dulu?
 * Periksa hak pasangan dan keturunannya | Tepat. Perhatikan syarat dan akibatnya pada penjelasan pelajaran ini.
 - Seluruh harta tetap pasti ke baitul mal | Belum tepat. Pasangan dan keturunan tidak diabaikan. Lihat [[#2]].
 - Seluruh harta milik penemu | Belum tepat. Penemu tidak mempunyai hak waris karena penemuan. Lihat [[#3]].

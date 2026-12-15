@@ -130,7 +130,7 @@ harapan: lihat berkas
 ```soal
 kode: K-13.3-1
 tingkat: dasar
-tanya: Anak laki-laki berbagi ashabah dengan janin menurut Syafi’i menerima sekarang?
+tanya: Menurut Syafi’i, berapa bagian yang diterima sekarang oleh anak laki-laki yang berbagi ashabah dengan janin?
 * Nol, sampai jumlah dan keadaan kelahiran jelas | Tepat. Perhatikan syarat dan akibatnya pada penjelasan pelajaran ini.
 - Sisa setelah istri | Belum tepat. Sisa masih menjadi ruang hak janin. Lihat [[#2]].
 - Bagian terkecil dari enam taqdir | Belum tepat. Itu model Hanbali, bukan Syafi’i. Lihat [[#3]].

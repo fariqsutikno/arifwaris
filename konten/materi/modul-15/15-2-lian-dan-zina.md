@@ -135,7 +135,7 @@ harapan: IBU 1; ashl 1
 ```soal
 kode: K-15.2-1
 tingkat: dasar
-tanya: Dengan siapa jalur nasab waris tetap ada?
+tanya: Setelah nasab ke ayah terputus karena li’an, dengan siapa jalur nasab waris anak itu tetap ada?
 * Ibu dan kerabat ibu menurut hubungan masing-masing | Tepat. Perhatikan syarat dan akibatnya pada penjelasan pelajaran ini.
 - Seluruh kerabat ayah biologis | Belum tepat. Jalur ayah yang dibahas terputus. Lihat [[#2]].
 - Tidak ada kerabat sama sekali | Belum tepat. Hubungan dengan ibu tetap ada. Lihat [[#3]].

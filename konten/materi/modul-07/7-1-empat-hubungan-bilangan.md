@@ -94,7 +94,7 @@ penutup: Kalau salah satu bilangan **1**, langsung tabayun, sebelum memeriksa ya
 ```soal
 kode: K-7.1-3
 tingkat: menengah
-tanya: Hitung dulu: dua simpanan pengali adalah 6 dan 9. Berapa gabungan terkecilnya?
+tanya: Hitung dulu: pengali minimal (simpanan) dua kelompok adalah 6 dan 9. Berapa gabungan terkecilnya?
 - 54 | Belum tepat. 6 dan 9 sama-sama habis dibagi 3, jadi perkalian langsung berlebihan ([[#3c]]).
 - 9 | Belum tepat. 9 tidak habis dibagi 6 ([[#3b]]).
 * 18 | Tepat. FPB 6 dan 9 ialah 3 (tawafuq); 6 dikali wafq 3 menghasilkan 18.
@@ -168,7 +168,7 @@ menyusul: Video 3 menit bernarasi: dua deretan petak digabung menjadi satu deret
 ```soal
 kode: K-7.1-1
 tingkat: menengah
-tanya: Dua simpanan pengali adalah 4 dan 6. Berapa gabungan terkecil?
+tanya: Pengali minimal (simpanan) dua kelompok adalah 4 dan 6. Berapa gabungan terkecil?
 * 12 | Tepat. 4 dan 6 tawafuq; 6 dikali wafq 4 menghasilkan 12.
 - 24 | Belum tepat. Keduanya memiliki FPB 2 sehingga perkalian langsung berlebihan ([[#2]]).
 - 6 | Belum tepat. 6 tidak habis dibagi 4 ([[#2]]).
