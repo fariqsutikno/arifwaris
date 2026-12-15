@@ -564,7 +564,9 @@ Format baris selesai: `- [x] Txxx ... — commit abc1234 · cek: #/rute langkah 
 - [ ] T166 A11y dan struktur / Lain-lain / Peluang / Hasil kasus 2/3 mayit, menandai anak wafat (1 — HSL-029, HSL-030, HSL-031, HSL-037
 - [ ] T167 🧠 Banding madzhab, kasus yang sama di empat mad / Modal orang di Hasil, kasus radd / Hasil T1 setelah menambah ayah (1440) / Langkah demi langkah munasakhat — HSL-038, HSL-039, HSL-040, HSL-041
 - [ ] T168 🧠 Berkas rekaman / Papan sinema (judul 24 px tengah) / Pengucapan suara / Panel Lainnya + kartu Hasil — HSL-058, HSL-059, HSL-060, HSL-061
-- [ ] T169 Kepala dialog di 390 / Struktur semantik sinema / Tombol "Suara: nyala/mati" di Lainnya / "Kecepatan 1×" — HSL-062, HSL-063, HSL-064, HSL-065
+- [x] T169 Kepala dialog di 390 / Struktur semantik sinema / Tombol "Suara: nyala/mati" di Lainnya / "Kecepatan 1×" — HSL-062, HSL-063, HSL-064, HSL-065
+  Selesai (sebagian) add8baab: HSL-063 (panggung Sinema jadi <section>, wadah aria-live tetap + aria-atomic, isi papan yang berganti) dan HSL-064 (label Suara statis lewat diksi langkah.suara_nama, status lewat aria-pressed; Putar/Jeda tanpa aria-pressed ganda). cek: #/hasil → Langkah demi langkah → Sinema → Lainnya: pembaca layar membaca 'Suara, tombol tekan'.
+- [ ] T169a HSL-062 (judul tahap di dialog 390 terpotong dan berawal huruf kecil: teks dari packages/explain) dan HSL-065 (urutan kecepatan 1→1,25→1,5→0,75: butuh pilihan visual).
 - [ ] T170 Format rupiah di sinema / Sebutan orang di sinema / Tahap 1 (harta) / Sinema di 1440 x 900 — HSL-066, HSL-067, HSL-068, HSL-069
 - [ ] T171 🧠 Tombol Lanjut/Panah kanan di langkah terakhir / Ketahanan ucapkan / Alasan hajb di tahap "Siapa yang mewarisi" (t / Kecepatan dan posisi tak diingat — HSL-070, HSL-071, HSL-072, HSL-073
 - [ ] T172 🧠 Menutup di tengah rekaman / Kontrol Suara/Kecepatan di dalam "Lainnya" / Seluruh sinema / Jeda lalu Putar — HSL-074, HSL-075, HSL-076, HSL-077
