@@ -60,6 +60,7 @@
       },
       "KL1": {
         "id": "KL1",
+        "nama": "Khalah (bibi dari ibu)",
         "jenisKelamin": "P",
         "statusHidup": "hidup",
         "agama": "islam",
@@ -68,6 +69,7 @@
       },
       "AM1": {
         "id": "AM1",
+        "nama": "'Ammah (bibi dari ayah)",
         "jenisKelamin": "P",
         "statusHidup": "hidup",
         "agama": "islam",

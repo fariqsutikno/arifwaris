@@ -21,9 +21,11 @@ export function ContohJadi({ slug, indeks }: { slug: string; indeks: number }) {
   if (!pelajaran || !kasus) {
     return <main className="halaman tumpuk"><a href={tautanBelajar()}>{panahMundur()} {t('umum.belajar')}</a><p role="alert">{t('belajar.contoh_tidak_ditemukan')}</p></main>;
   }
-  const bagian = nomorBagian(pelajaran.blok).filter(isi => isi.indeksBlok < indeks).at(-1)?.nomor;
+  // Bagian disebut dengan judulnya; nomor bagian hanya indeks internal materi (PRK-005).
+  const judulBagian = nomorBagian(pelajaran.blok).filter(isi => isi.tingkat === 2 && isi.indeksBlok < indeks).at(-1)?.judul
+    .map(potongan => ('teks' in potongan ? potongan.teks ?? '' : '')).join('');
   const nomorPelajaran = `${pelajaran.modul}.${pelajaran.urutan}`;
-  const asal = bagian ? t('belajar.contoh_dari_pelajaran_bagian', { pelajaran: nomorPelajaran, bagian }) : t('belajar.contoh_dari_pelajaran', { pelajaran: nomorPelajaran });
+  const asal = judulBagian ? t('belajar.contoh_dari_pelajaran_judul', { pelajaran: nomorPelajaran, judul: judulBagian }) : t('belajar.contoh_dari_pelajaran', { pelajaran: nomorPelajaran });
   const pita = <>{asal} <a className="tautan-hero" href={tautanBelajar(slug)}>{t('belajar.kembali_ke_pelajaran')}</a></>;
   return <KasusContoh key={`${slug}/${indeks}`} slug={slug} indeks={indeks} awal={kasus} pita={pita} />;
 }

@@ -1,7 +1,7 @@
 // Satu babak kisah: tahun besar, judul, narasi fakta (siapa ditinggalkan, siapa sudah tiada, siapa belum pasti), pohon kecil
 // saat itu, dan panel "Ubah" bertahap. Tidak menyebut siapa mendapat apa (spec kanvas 7.3). Perubahan lewat ubah()/kirim().
 
-import { useState, type ReactNode } from 'react';
+import { useEffect, useRef, useState, type ReactNode } from 'react';
 import type { IdOrang } from '@waris/engine';
 import { geserUrutan, urutanDariTahun } from '../../antreanUrutan';
 import type { Kasus } from '../../kasus';
@@ -28,16 +28,24 @@ export function BabakKisah({ kasus, babak, ubah, kirim, terbuka, saatBuka, saatT
   const nama = namaSingkat(kasus, babak.idMayit);
   const pemilik = namaSingkat(kasus, kasus.graf.idPewaris);
   const idJudul = `judul-babak-${babak.idMayit}`;
+  const tombolUbah = useRef<HTMLButtonElement>(null);
+  const pernahTerbuka = useRef(false);
+  // Panel ditutup (Esc atau Selesai): fokus kembali ke tombol Ubah babak ini, bukan jatuh ke BODY (PRK-004).
+  useEffect(() => {
+    if (terbuka) pernahTerbuka.current = true;
+    else if (pernahTerbuka.current) { pernahTerbuka.current = false; tombolUbah.current?.focus(); }
+  }, [terbuka]);
+  const judulBabak = t('hitung.periksa.babak_wafat', { nama });
   return (
     <article className="babak" id={`babak-${babak.idMayit}`} aria-labelledby={idJudul}>
       <div className="babak-kepala">
         <div>
           {babak.tahun ? <div className="tahun-besar">{babak.tahun.tahun}</div>
             : (babak.nomor > 0 || kematianSebelum(kasus).length > 0) && <div className="label-urutan">{t('hitung.periksa.label_lalu')}</div>}
-          <div className="judul-babak" id={idJudul}>{t('hitung.periksa.babak_wafat', { nama })}
-            {babak.urutanBelumPasti && !babak.tahun && <> <span className="lencana-urutan">{t('hitung.periksa.urutan_belum_pasti')}</span></>}</div>
+          <h3 className="judul-babak" id={idJudul}>{judulBabak}
+            {babak.urutanBelumPasti && !babak.tahun && <> <span className="lencana-urutan">{t('hitung.periksa.urutan_belum_pasti')}</span></>}</h3>
         </div>
-        {!terbuka && <button type="button" className="aksi-teks" onClick={saatBuka}><Ikon nama="pensil" ukuran={15} />{t('hitung.periksa.ubah')}</button>}
+        {!terbuka && <button type="button" ref={tombolUbah} className="aksi-teks" aria-label={`${t('hitung.periksa.ubah')} ${judulBabak}`} onClick={saatBuka}><Ikon nama="pensil" ukuran={15} />{t('hitung.periksa.ubah')}</button>}
       </div>
       <div className="tubuh">
         <p data-testid="narasi">{narasi(kasus, babak, nama, pemilik)}</p>
@@ -78,7 +86,7 @@ function Sunting({ kasus, babak, ubah, kirim, saatTutup }: Pick<Props, 'kasus' |
     <button key={kunci} type="button" className="opsi-urutan" onClick={() => setApa(kunci)}>{judul}{ket && <small>{ket}</small>}</button>
   );
   return (
-    <div className="sunting-babak">
+    <div className="sunting-babak" onKeyDown={kejadian => { if (kejadian.key === 'Escape') { kejadian.stopPropagation(); saatTutup(); } }}>
       {apa === null && <>
         <span className="langkah-ubah">{t('hitung.periksa.babak_keliru')}</span>
         <div className="pilihan-urutan">

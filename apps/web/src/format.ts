@@ -55,7 +55,8 @@ export function penyebutAkhir(tabel: TabelMasalah): bigint {
 export function namaOrang(graf: GrafKeluarga, statusOrang: Record<IdOrang, StatusOrang>, idOrang: IdOrang): string {
   const nama = graf.orang[idOrang]?.nama;
   const label = labelDari(statusOrang[idOrang]);
-  if (nama) return `${nama} (${label})`;
+  // "Kerabat" tak menambah apa pun pada nama, jadi nama orang yang bernama cukup sendiri (PRK-005).
+  if (nama) return label === 'Kerabat' ? nama : `${nama} (${label})`;
   const sePeran = Object.keys(statusOrang).filter(id => labelDari(statusOrang[id]) === label && !graf.orang[id]?.penghubung);
   return sePeran.length > 1 ? `${label} ${angka(String(sePeran.indexOf(idOrang) + 1))}` : label;
 }

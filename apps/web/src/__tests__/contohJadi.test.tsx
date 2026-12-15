@@ -48,7 +48,7 @@ describe('layar contoh jadi', () => {
     expect(container.querySelector('.mode-belajar')).toBeNull();
     expect(container.querySelector('table.faraidh input')).toBeNull();
     expect(screen.queryByRole('alertdialog')).toBeNull();
-    expect(container.querySelector('.isi-hero .lok-hero')?.textContent).toMatch(/^Contoh dari pelajaran 5\.1, bagian \d+/);
+    expect(container.querySelector('.isi-hero .lok-hero')?.textContent).toMatch(/^Contoh dari pelajaran 5\.1, bagian “[^”]+”/);
     expect(screen.getByRole('link', { name: 'Kembali ke pelajaran' }).getAttribute('href')).toBe(`#/belajar/${SLUG}`);
 
     expect(keJson(muatLokal()!)).toBe(sebelum);

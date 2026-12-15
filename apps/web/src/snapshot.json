@@ -33077,6 +33077,13 @@
    "id": "juga {peran} dari {mayit}",
    "ar": null,
    "versiTerbit": 873
+  },
+  {
+   "kunci": "belajar.contoh_dari_pelajaran_judul",
+   "halaman": "belajar",
+   "id": "Contoh dari pelajaran {pelajaran}, bagian “{judul}”.",
+   "ar": null,
+   "versiTerbit": 873
   }
  ]
 }

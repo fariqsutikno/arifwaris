@@ -37,12 +37,12 @@ export function KisahHarta({ kasus, ubah, kirim, babakDisunting, saatSunting, pe
   return (
     <section className="kartu tumpuk" aria-labelledby="judul-kisah">
       <h2 id="judul-kisah" className="judul-bagian-kecil">{t('hitung.periksa.kisah_judul', { nama: pemilik })}</h2>
-      <div className="linimasa">
+      <div className="linimasa" role="list">
         {kematianSebelum(kasus).map(id => (
           <div key={id} className="jeda sebelum"><div><small>{labelSebelum(tahunWafat(id), pemilik)}</small>{t('hitung.periksa.sebelum_pemilik', { nama: nama(id) })}</div></div>
         ))}
         {babak.map((satu, indeks) => (
-          <div key={satu.idMayit} className="langkah-kisah">
+          <div key={satu.idMayit} className="langkah-kisah" role="listitem">
             {indeks > 0 && <Jeda kata={kataJeda(jedaTahun(babak[indeks - 1]!.tahun, satu.tahun))} harta={harta} />}
             <BabakKisah kasus={kasus} babak={satu} ubah={ubah} kirim={kirim} terbuka={disunting === satu.idMayit}
               saatBuka={() => sunting(satu.idMayit)} saatTutup={() => sunting(null)} />
