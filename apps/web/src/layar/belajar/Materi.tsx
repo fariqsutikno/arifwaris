@@ -208,7 +208,7 @@ export function BlokMateri({ blok, contoh, kasusSekarang, saatCoba, nomor, soal 
     case 'ayat': return <Ayat blok={blok} />;
     case 'lipat': return <Lipat blok={blok}>{blok.blok.map((isi, urutan) => <BlokMateri key={urutan} blok={isi} />)}</Lipat>;
     case 'matriks': return <Matriks blok={blok} />;
-    case 'soal': return <KartuSoalKuis soal={blok.soal} label={t('umum.soal_nomor_dari_total', { nomor: soal?.nomor ?? 1, total: soal?.total ?? 1 })} />;
+    case 'soal': return <KartuSoalKuis simpanJawaban soal={blok.soal} label={t('umum.soal_nomor_dari_total', { nomor: soal?.nomor ?? 1, total: soal?.total ?? 1 })} />;
     case 'video': return (
       <figure className="video-materi">
         <iframe src={`https://www.youtube-nocookie.com/embed/${blok.idYoutube}`} title={blok.judul} loading="lazy"
@@ -219,7 +219,7 @@ export function BlokMateri({ blok, contoh, kasusSekarang, saatCoba, nomor, soal 
     case 'kuis': return (
       <div className="tumpuk-rapat">
         {blok.daftarKode.map(kode => daftarSoalKuis().find(soal => soal.kode === kode)).filter(soal => soal !== undefined)
-          .map((soal, urutan, semua) => <KartuSoalKuis key={soal.kode} soal={soal} label={t('umum.soal_nomor_dari_total', { nomor: urutan + 1, total: semua.length })} />)}
+          .map((soal, urutan, semua) => <KartuSoalKuis simpanJawaban key={soal.kode} soal={soal} label={t('umum.soal_nomor_dari_total', { nomor: urutan + 1, total: semua.length })} />)}
       </div>
     );
   }

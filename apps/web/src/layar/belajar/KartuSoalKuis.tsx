@@ -5,6 +5,7 @@
 import { useState } from 'react';
 import type { SoalKuis } from '@waris/content';
 import { ATRIBUT_KARTU_SOAL, useTandaiLayarSoal } from '../../amin/layarSoal';
+import { bacaProgresLatihan, catatLatihan } from '../../progres';
 import { putar } from '../../suara';
 import { Ikon } from '../../ui/Ikon';
 import { Sebaris } from './Sebaris';
@@ -26,16 +27,19 @@ interface Props {
   saatDijawab?: (indeks: number) => void;
   /** Jawaban yang sudah dipilih sebelumnya (kembali ke soal di mode ujian). */
   dipilihAwal?: number | undefined;
+  /** Kuis di dalam pelajaran: pilihan terakhir disimpan per soal dan dipulihkan saat halaman dibuka lagi (BLJ-009). */
+  simpanJawaban?: boolean;
 }
 
-export function KartuSoalKuis({ soal, label = soal.kode, sembunyikanLabel, mode = 'langsung', saatDijawab, dipilihAwal }: Props) {
+export function KartuSoalKuis({ soal, label = soal.kode, sembunyikanLabel, mode = 'langsung', saatDijawab, dipilihAwal, simpanJawaban }: Props) {
   const ref = useTandaiLayarSoal<HTMLFieldSetElement>();   // AMIN mati selama ada kartu soal terlihat (spec AMIN 3.1)
-  const [dipilih, setDipilih] = useState<number | null>(dipilihAwal ?? null);
+  const [dipilih, setDipilih] = useState<number | null>(() => dipilihAwal ?? (simpanJawaban ? jawabanTersimpan(soal) : null));
   const sudahMenjawab = dipilih !== null;
   const tampilkanNilai = sudahMenjawab && mode === 'langsung';
   const benar = dipilih === soal.indeksBenar;
   const pilih = (indeks: number) => {
     setDipilih(indeks);
+    if (simpanJawaban) catatLatihan('kuis', soal.kode, indeks === soal.indeksBenar, indeks);
     saatDijawab?.(indeks);
     // Mode ujian tidak membocorkan benar/salah; hanya ketukan.
     putar(mode === 'langsung' ? (indeks === soal.indeksBenar ? 'benar' : 'salah') : 'ketuk', 'belajar');
@@ -73,6 +77,11 @@ export function KartuSoalKuis({ soal, label = soal.kode, sembunyikanLabel, mode 
     </fieldset>
   );
 }
+
+const jawabanTersimpan = (soal: SoalKuis): number | null => {
+  const terakhir = bacaProgresLatihan('kuis')[soal.kode]?.jawabanTerakhir;
+  return typeof terakhir === 'number' && terakhir < soal.pilihan.length ? terakhir : null;
+};
 
 /** Bagian opsional pembahasan, dipakai juga di hasil kuis konsep: penjelasan pilihan yang dijawab langsung tampil,
  * penjelasan pilihan lain bisa dibuka; lalu catatan. Penjelasan pilihan yang benar = pembahasan (sudah tampil), jadi

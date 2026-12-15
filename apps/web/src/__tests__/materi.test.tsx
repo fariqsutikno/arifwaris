@@ -53,6 +53,15 @@ describe('halaman belajar', () => {
     expect(within(screen.getByRole('complementary', { name: 'Daftar materi' })).getByRole('link', { current: 'page' }).textContent).toContain(pelajaran.judul);
   });
 
+  it('jawaban kuis di pelajaran dipulihkan setelah halaman dibuka lagi (BLJ-009)', () => {
+    const pelajaran = daftarPelajaran().find(isi => isi.blok.some(blok => blok.jenis === 'soal'))!;
+    const pertama = render(<Materi slug={pelajaran.slug} />);
+    fireEvent.click(within(document.querySelector('fieldset.kartu-kuis') as HTMLElement).getByRole('button', { name: /^A\. / }));
+    pertama.unmount();
+    render(<Materi slug={pelajaran.slug} />);
+    expect(within(document.querySelector('fieldset.kartu-kuis') as HTMLElement).getByRole('status').textContent).toMatch(/Benar|Belum tepat/);
+  });
+
   it('cek pemahaman di materi: pilihan berhuruf, pembahasan muncul setelah memilih', () => {
     const pelajaran = daftarPelajaran().find(isi => isi.blok.some(blok => blok.jenis === 'soal'))!;
     render(<Materi slug={pelajaran.slug} />);
