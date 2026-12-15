@@ -292,13 +292,27 @@ Format baris selesai: `- [x] Txxx ... — commit abc1234 · cek: #/rute langkah 
   Selesai LAB-109 (sebagian): 6ab685da · chip 'wafat sebelum harta dibagi' kini berjudul 'Ada yang wafat sebelum harta dibagi?' dengan petunjuk tepat di atasnya; kalimat lama yang menyebut kartu 'di bawah' dihapus dari puncak layar. Belum: ketukan simpul pohon yang langsung menandai wafat (menu simpul kini lewat 'Ubah → keadaan'). Cek: Belajar → soal → langkah 3 → judul di atas deretan nama. Diksi baru: hitung.latihan.wafat_sebelum_judul, hitung.latihan.wafat_sebelum_petunjuk.
 - [!] T091b 🧠 Pengantar pertanyaan 'terlibat dalam penyebab kematian' (LAB-111)
   Keputusan: usul laporan menulis kalimat hukum baru ('pembunuhan menghalangi hak waris menurut fikih', 'dinyatakan bersalah menyebabkan kematian'). Kalimat itu mengubah syarat mawani' (pembunuhan yang menghalangi berbeda antar-madzhab) dan tidak tertulis verbatim di KB. Mohon: (a) tunjuk kutipan KB bab mawani' yang boleh dipakai sebagai pengantar, atau (b) setujui pengantar netral tanpa hukum: 'Pertanyaan ini hanya dipakai untuk menghitung bagian waris. Jawab Tidak bila tidak ada kejadian seperti itu.' Sisa LAB-109: ketukan simpul pohon menandai wafat (tampilan, bisa saya kerjakan setelah keputusan UI: menu simpul menambah 'Tandai wafat'?).
-- [~] T092 🧠 Daftar penerima dan Periksa kasus berlapis / Tabel munasakhat, dialog Istri, M3, M10-M12 — PRK-002, PRK-003
-- [ ] T093 Periksa /langkah/4 / Contoh jadi #/lab/contoh/<pelajaran>/<n> — PRK-004, PRK-005
-- [ ] T094 Mafqud via wizard / Hasil kasus berlapis (T2) #/hitung/<id> — PRK-006, PRK-012
-- [ ] T095 🧠 Prasyarat 12-1, 11-1, 6-3 / Durasi dan panjang 5-1 — BLJ-001, BLJ-002
-- [ ] T096 🧠 1-1, 7-2, 12-1 / Pelajaran 4-3, 12-3 — BLJ-003, BLJ-004
-- [ ] T097 Pelajaran dan umpan balik kuis (5-1 tabel 2b, / Kuis inline di pelajaran (1-1) — BLJ-007, BLJ-009
-- [ ] T098 Penandaan selesai / Seluruh bank kuis pelajaran (227 soal, modul  — BLJ-010, BLJ-018
+- [x] T092a Daftar penerima munasakhat memuat peran lain (PRK-002 sebagian)
+  Selesai PRK-002 (sebagian): d0b5b9eb · penerima yang juga ahli waris mayit berikutnya ditulis 'Istri 1 (juga Ibu dari Budi)' di daftar, tabel urutan, dan tabel munasakhat; angka tidak berubah. Belum: label 'belum jelas kelaminnya' untuk khuntsa/mafqud/janin (tampilan, sisa) · cek: impor kasus munasakhat → Hasil → daftar Penerima. Diksi baru: hasil.munasakhat.peran_lain.
+- [!] T092b 🧠 Istilah awam di tabel munasakhat, dialog Istri, M3, dzawil arham (PRK-003)
+  Keputusan: PRK-003 meminta arti awam untuk '× 7', 'lama × 3', 'tabayun', istilah dialog Istri (far'u warits, hajb nuqshan), ikhtisar M3 11 kolom, dan label 'Sisa (ashabah)' untuk dzawil arham. Semua butuh kalimat penjelas hukum/hitung baru yang tak tertulis verbatim di KB. Usul: (a) '× 7' dibaca 'dikali 7 supaya bagian tiap orang bulat' di tooltip kolom; (b) 'tabayun' = 'tidak ada faktor bersama (bilangan sudah saling asing)'; (c) 'Sisa (ashabah)' untuk dzawil arham diganti 'Bagian kerabat (dzawil arham)'. Setujui, ubah, atau tunjuk kutipan KB?
+- [x] T093a Periksa langkah 4 dan contoh jadi (PRK-004, PRK-005 sebagian)
+  Selesai: f98763e7 · judul babak h3, linimasa berperan daftar, tombol 'Ubah' bernama ('Ubah <babak>'), tinggi sentuh ≥32 px, Esc menutup panel dan fokus kembali ke tombol; pita contoh jadi menyebut judul bagian (bukan 'bagian 5'); kerabat bernama tanpa '(Kerabat)', contoh 12 memakai nama Khalah/'Ammah · cek: #/hitung/<id>/langkah/4 dengan kasus 3 babak → Tab ke Ubah, Esc; #/lab/contoh/12-1-dzawil-arham/<n>. Diksi baru: belajar.contoh_dari_pelajaran_judul.
+- [ ] T093b Sisa PRK-004/PRK-005: pohon mini dilipat di bawah cerita, tombol 'Ubah sendiri di Lab' (jembatan dua arah), teks 'Belum ada ahli waris' di contoh 12, contoh 15-1 murtad
+- [x] T094a Mafqud via wizard sudah beres; rincian angka di Hasil berlapis (PRK-006, PRK-012 sebagian)
+  Selesai: f103d78b · PRK-006 sudah beres sebelumnya (T002/LAB-001): ayah hilang dari wizard menghasilkan 5 bagian dan hasil taqdir OK. PRK-012: baris penerima dari dua mayit menulis '16/72 = 9 dari pembagian sebelumnya + 7 dari Budi' · cek: kasus munasakhat → Hasil → baris istri. Diksi baru: hasil.munasakhat.rincian_bagian.
+- [ ] T094b Linimasa dua babak dekat judul Hasil berlapis dan judul 'dibagi ke N orang' (PRK-012 sisa, perlu desain)
+- [x] T095a Prasyarat 12-1, 11-1, 6-3 dan durasi semua pelajaran (BLJ-001, BLJ-002 sebagian)
+  Selesai: e2c9bbf7 · 12-1 butuh 6-3 dan 2-3, 11-1 butuh 8-3, 6-3 butuh 6-1; durasi 39 pelajaran = perkiraan baca (kata/180) + 2 menit latihan; materi:cek 0 peringatan, tes content hijau.
+- [ ] T095b 🧠 Pecah pelajaran 5-1 (±3.400 kata, nuqshan/hirman/6 yang tak gugur) menjadi dua pelajaran (BLJ-002 sisa; perubahan struktur kurikulum, jumlah pelajaran 55 dipakai tes)
+- [x] T096a Jargon internal di pelajaran dan istilah baru 1-1 (BLJ-004, BLJ-003 sebagian)
+  Selesai: e77d3468 · 'KB', '[SYF]', '[HNF]', 'Contoh KB' diganti 'kitab rujukan' dan nama madzhab di 4-3, 5-1, 13-2, 14-6, 12-3; 'dha'if' tak lagi istilah baru di 1-1.
+- [ ] T096b 🧠 Sisa BLJ-003: tunda kalalah/fardhu kifayah di 1-1, istilah inkisar/ru'us/FPB/tabayun/wafq di 7-2, jembatan 'tanpa radd' vs 'dilengkapi radd' di 12-1 (butuh penulisan ulang isi)
+- [x] T097 Kode bagian di umpan balik kuis dan jawaban kuis inline hilang — BLJ-007, BLJ-009
+  Selesai BLJ-007, BLJ-009: 9ac31ec0, 6f1b60e5 · tautan bagian di pelajaran dan pembahasan kuis kini 'bagian <judul>' (bukan '03'/'5d'); jawaban kuis inline tersimpan lewat catatLatihan dan dipulihkan saat halaman dibuka lagi · cek: #/belajar/<pelajaran> → jawab soal → muat ulang → pilihan dan pembahasan tetap. Diksi baru: belajar.lihat_bagian_judul, belajar.lihat_bagian_nomor.
+- [x] T098a Penandaan selesai pelajaran (BLJ-010)
+  Selesai: fab025d5 · gulir ke dasar dan 'Berikutnya' tidak lagi menandai selesai; tautan teks 'Tandai pelajaran ini selesai' di bawah navigasi · cek: #/belajar/<pelajaran> → Berikutnya → kembali: belum selesai; klik Tandai → sidebar bertambah. Diksi baru: belajar.tandai_selesai, belajar.sudah_ditandai_selesai. Belum: selesai juga lewat kuis lulus, pemisahan 'dibaca' vs 'dikuasai', XP setengah (usul laporan, keputusan produk).
+- [ ] T098b 🧠 Bank kuis 227 soal: sebar kunci, 4 pilihan untuk menengah ke atas, acak urutan pilihan (BLJ-018). Menyentuh penilaian server per indeks dan teks pembahasan; butuh rancangan dulu
 - [ ] T099 🧠 41 soal di 10-1..10-4 dan modul 12-15 (19 pel / 12-2 tanzil, tabel dan soal ke-3 — BLJ-021, BLJ-022
 - [ ] T100 Soal 14-5, 12-4, 15-x, 10-1, 13-3 / 1-4 hibah dan harta bersama — BLJ-023, BLJ-025
 - [ ] T101 Modul 12-15 (19 pelajaran) / 20 pelajaran berblok kasus-berkas — BLJ-027, BLJ-028
