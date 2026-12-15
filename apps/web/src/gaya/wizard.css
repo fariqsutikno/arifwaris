@@ -242,3 +242,7 @@ body.layar-hasil .halaman-hasil>.kaki-hasil{padding:14px var(--sisi) 0}
 /* [VIS-013] Pensil "Ubah nama kasus" 30 px: area sentuh diperluas ke 44 px tanpa mengubah tampilan. */
 .pensil-nama{position:relative}
 .pensil-nama::after{content:"";position:absolute;inset:-7px}
+
+/* [VIS-014] Toast naik di atas dok bawah (dan bar Kembali/Lanjut wizard) supaya tak menimpanya. */
+.toast{bottom:calc(var(--tinggi-nav-bawah) + 20px + env(safe-area-inset-bottom,0px))}
+body:has(.bar-bawah) .toast{bottom:calc(var(--tinggi-nav-bawah) + 92px + env(safe-area-inset-bottom,0px))}

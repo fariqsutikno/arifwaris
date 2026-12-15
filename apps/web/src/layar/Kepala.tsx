@@ -12,19 +12,21 @@ import { NAMA_LAB, t } from '../terjemah';
 
 interface Props {
   halaman: Rute['halaman'];
+  /** Soal Latihan dikerjakan di kalkulator: yang menyala menu Latihan, bukan Lab Hitung (VIS-015). */
+  soalLatihan?: boolean;
   adaTur: boolean;
   saatKeHitung: () => void;
   saatTur: () => void;
   akun: ReactNode;
 }
 
-export function Kepala({ halaman, adaTur, saatKeHitung, saatTur, akun }: Props) {
+export function Kepala({ halaman, soalLatihan = false, adaTur, saatKeHitung, saatTur, akun }: Props) {
   const bahasa = useBahasa();
   const menu: Array<{ label: string; ikon: NamaIkon; tautan: string; aktif: boolean; saatKlik?: () => void }> = [
     { label: t('umum.beranda'), ikon: 'rumah', tautan: TAUTAN_BERANDA, aktif: halaman === 'beranda' },
     { label: t('umum.belajar'), ikon: 'pelajaran', tautan: tautanBelajar(), aktif: ['belajar', 'materi', 'glosarium', 'faq', 'tanya-jawab'].includes(halaman) },
-    { label: NAMA_LAB, ikon: 'hitung', tautan: TAUTAN_KALKULATOR, aktif: halaman === 'kalkulator' || halaman === 'riwayat' || halaman === 'contoh', saatKlik: saatKeHitung },
-    { label: t('umum.latihan'), ikon: 'kuis', tautan: tautanLatihan(), aktif: halaman === 'latihan' },
+    { label: NAMA_LAB, ikon: 'hitung', tautan: TAUTAN_KALKULATOR, aktif: (halaman === 'kalkulator' && !soalLatihan) || halaman === 'riwayat' || halaman === 'contoh', saatKlik: saatKeHitung },
+    { label: t('umum.latihan'), ikon: 'kuis', tautan: tautanLatihan(), aktif: halaman === 'latihan' || (halaman === 'kalkulator' && soalLatihan) },
     { label: t('umum.rujukan'), ikon: 'rujukan', tautan: tautanRujukan(), aktif: halaman === 'rujukan' },
   ];
   const tautanMenu = (kelas: string, denganIkon: boolean) => menu.map(item => (

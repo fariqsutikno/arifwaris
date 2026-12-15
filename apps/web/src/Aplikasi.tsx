@@ -333,7 +333,7 @@ export function Aplikasi() {
   }, [layar, diKalkulator]);
   return (
     <>
-      <Kepala halaman={rute.halaman}
+      <Kepala halaman={rute.halaman} soalLatihan={!!soalAktif}
         adaTur={daftarTur.length > 0} saatKeHitung={keAwalHitung} saatTur={() => setTurBerjalan(true)} akun={<><StreakKepala sesi={sesi} repo={repoAkun} /><LonceNotifikasi sesi={sesi} repo={repoAkun} /><TombolAkun sesi={sesi} repo={repoAkun} /></>} />
       {perluSetuju && repoAkun && rute.halaman !== 'privasi' && rute.halaman !== 'syarat' && (
         <DialogPersetujuan repo={repoAkun} saatSetuju={() => setPerluSetuju(false)}
