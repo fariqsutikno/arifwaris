@@ -39,7 +39,6 @@ const KECEPATAN = [1, 1.25, 1.5, 0.75, 0.5] as const; // HSL-120: 0,5x untuk lan
 /** Setelah satu langkah selesai dibacakan, jeda sebentar sebelum langkah berikutnya. */
 const JEDA_ANTAR_LANGKAH_MS = 700;
 const DIAM_SEBELUM_MEMUDAR_MS = 3000;
-const PESAN_REKAM = { gagal: 'langkah.rekam_gagal', ditolak: 'langkah.rekam_ditolak', dihentikan: 'langkah.rekam_dihentikan' } as const;
 
 export function LangkahDemiLangkah({ linimasa: linimasaAsli, babak, ringkasanAkhir, dataPeran, sembunyiNominal, pohon, saatTutup }: Props) {
   useKembalikanFokus(saatTutup);
@@ -231,7 +230,7 @@ export function LangkahDemiLangkah({ linimasa: linimasaAsli, babak, ringkasanAkh
         <button type="button" className="tombol-lainnya" aria-label={t('langkah.lainnya')} title={t('langkah.lainnya')} onClick={() => setLainnyaTerbuka(true)} aria-haspopup="dialog"><Ikon nama="lainnya" /><span>{t('langkah.lainnya')}</span></button>
         <button type="button" className="tutup-ldl" data-tutup onClick={saatTutup} aria-label={t('umum.tutup')} title={t('umum.tutup')}><Ikon nama="salah" ukuran={22} /></button>
       </header>
-      {pesanRekam && <p className="catatan-rekam" role="alert">{t(PESAN_REKAM[pesanRekam])}</p>}
+      {pesanRekam && <p className="catatan-rekam" role="alert">{pesanRekam === 'gagal' ? t('langkah.rekam_gagal') : pesanRekam === 'ditolak' ? t('langkah.rekam_ditolak') : t('langkah.rekam_dihentikan')}</p>}
       <div className="badan-ldl">
         {sinema
           ? <TampilanSinema linimasa={linimasa} urutan={urutan} indeks={indeks} babak={babak} ringkasanAkhir={ringkasanAkhir} sembunyiNominal={sembunyiNominal} pohon={pohon} />
