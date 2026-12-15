@@ -669,7 +669,7 @@ Format baris selesai: `- [x] Txxx ... — commit abc1234 · cek: #/rute langkah 
   Catatan: BLJ-016 selesai. BLJ-019 ('batalkan selesai') → T210a: membuka celah XP ganda (tandai ulang menambah kegiatan 'pelajaran'). BLJ-020, BLJ-024 ikut T208a
 - [!] T210a Tautan 'Tandai belum selesai' per pelajaran — BLJ-019
   Keputusan: membatalkan selesai lalu menandai lagi akan mengantre kegiatan 'pelajaran' lagi (tandaiPelajaranSelesai), jadi 10 XP bisa diulang. Setujukah membatalkan hanya mengubah tampilan progres lokal tanpa mengantre kegiatan baru saat ditandai ulang (perlu penanda 'sudah pernah dapat XP' di server), atau tidak ditambah?
-- [ ] T211 🧠 8-1 ke rupiah / Seluruh materi / Blok video (54 blok) / 6-2 aul, kepala berkas — BLJ-026, BLJ-029, BLJ-030, BLJ-031
+- [!] T211 🧠 8-1 ke rupiah / Seluruh materi / Blok video (54 blok) / 6-2 aul, kepala berkas — BLJ-026, BLJ-029, BLJ-030, BLJ-031
 - [x] T212 🧠 Pemeriksa konten pnpm materi:cek / Kuis inline / Tabel pelajaran (3-1, 8-1, 9-1) / Simulasi materi 5.1 — BLJ-032, BLJ-033, BLJ-035, BLJ-037 — commit ac774c75 · cek: #/belajar/5-1-hajb: Simulasi menulis 'Terhalang oleh Ayah' (tanpa 'gugur:'), peraga memakai 'terhalang'
   Catatan: Diksi diubah teksnya: belajar.gugur ('gugur' → 'terhalang'). BLJ-035 sudah beres (ringkasKolomPerOrang menyembunyikan kolom Per orang bila tiap baris satu orang). BLJ-032 dan BLJ-033 (💡: pemeriksa kunci soal, antrean ulang kuis inline) tidak dikerjakan; BLJ-032 menyentuh scripts/materi-cek.ts dan butuh keputusan pemeriksa mana yang jadi sumber kebenaran
 - [!] T213 Pelajaran 2-2 dan kuis K-03 / Pelajaran 15-2 "Anak li'an dan anak zina" — BLJ-043, BLJ-044
