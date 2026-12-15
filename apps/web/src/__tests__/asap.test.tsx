@@ -42,7 +42,7 @@ it('autosave: kasus muncul lagi setelah render ulang', () => {
 it('beranda: dua aksi utama dan identitas tim', () => {
   window.location.hash = '#/';
   render(<Aplikasi />);
-  expect(screen.getByRole('link', { name: /^Coba di Lab Hitung/ }).getAttribute('href')).toBe('#/hitung');
+  expect(screen.getByRole('link', { name: /^Coba hitung waris/ }).getAttribute('href')).toBe('#/hitung');
   expect(screen.getByRole('link', { name: /^Mulai belajar/ })).toBeTruthy();
   expect(screen.getByRole('contentinfo', { name: 'Tentang LabWaris' }).textContent).toMatch(/Imam Syafi'i Jember/);
 });
