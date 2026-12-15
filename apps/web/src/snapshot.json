@@ -9211,7 +9211,7 @@
   {
    "kunci": "beranda.coba_di_ariflab",
    "halaman": "beranda",
-   "id": "Coba di Lab Hitung",
+   "id": "Coba hitung waris",
    "ar": null,
    "versiTerbit": 280
   },
@@ -13383,7 +13383,7 @@
   {
    "kunci": "akun.ikut_papan_hanya_menampilkan_nama",
    "halaman": "akun",
-   "id": "Yang tampil hanya nama tampilan, XP, dan streak. Bisa dimatikan kapan saja.",
+   "id": "Yang tampil: nama tampilan, XP, dan hari beruntunmu. Bisa dimatikan kapan saja.",
    "ar": null,
    "versiTerbit": 873
   },
@@ -13418,7 +13418,7 @@
   {
    "kunci": "akun.masuk_untuk_ikut_papan_peringkat",
    "halaman": "akun",
-   "id": "Masuk untuk mengumpulkan XP dan ikut papan peringkat.",
+   "id": "Masuk dengan Google untuk mengumpulkan XP dan ikut papan peringkat.",
    "ar": null,
    "versiTerbit": 873
   },
@@ -19011,7 +19011,7 @@
   {
    "kunci": "beranda.sapa_ajakan",
    "halaman": "beranda",
-   "id": "Siap eksplorasi faraidh?",
+   "id": "Siap menghitung warisan?",
    "ar": null,
    "versiTerbit": 873
   },
@@ -33145,6 +33145,20 @@
    "kunci": "beranda.soal_bank_dikerjakan",
    "halaman": "beranda",
    "id": "{jumlah} soal dari bank sudah dikerjakan.",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "akun.menyimpan",
+   "halaman": "akun",
+   "id": "Menyimpan…",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "akun.pilihan_gagal_disimpan",
+   "halaman": "akun",
+   "id": "Pilihan belum tersimpan. Periksa koneksi lalu coba lagi.",
    "ar": null,
    "versiTerbit": 873
   }

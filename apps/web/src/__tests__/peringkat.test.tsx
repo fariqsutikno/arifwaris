@@ -59,7 +59,7 @@ test('streak header: layanan gagal → tidak tampil', async () => {
 test('papan: terbaca tanpa login, ajakan masuk berupa teks; ganti periode memuat ulang', async () => {
   render(<Peringkat sesi={null} repo={siapkan(null)} />);
   expect(await screen.findByText('Zaid')).toBeTruthy();
-  expect(screen.getByRole('button', { name: /masuk untuk mengumpulkan xp/i }).className).toContain('tautan-teks');
+  expect(screen.getByRole('button', { name: /masuk dengan google untuk mengumpulkan xp/i }).className).toContain('tautan-teks');
   fireEvent.click(screen.getByRole('tab', { name: /sepanjang waktu/i }));
   expect(await screen.findByText('90 XP')).toBeTruthy();
 });
@@ -116,4 +116,16 @@ test('K1: hero memakai peringkat, naik dari pekan lalu, target ambang tanpa nama
   expect(screen.getByRole('heading', { name: '30 XP lagi untuk masuk 20 besar' })).toBeTruthy();
   expect(screen.getByRole('img', { name: /Kuis 170 XP, Pelajaran 100 XP, Hari belajar 10 XP/ })).toBeTruthy();
   expect(screen.getByText(/Belum ada soal hitung pekan ini/)).toBeTruthy();
+});
+
+test('ikut papan: klik ganda saat menyimpan hanya sekali; gagal tersimpan tampil kabar (BRD-005)', async () => {
+  const repo = siapkan(SESI);
+  let jumlahPanggil = 0;
+  repo.pengguna.aturPersetujuan = async () => { jumlahPanggil += 1; throw new Error('putus'); };
+  render(<Peringkat sesi={SESI} repo={repo} />);
+  const tombol = await screen.findByRole('button', { name: /tampilkan namaku/i });
+  fireEvent.click(tombol);
+  fireEvent.click(tombol);
+  expect(await screen.findByRole('alert')).toBeTruthy();
+  expect(jumlahPanggil).toBe(1);
 });

@@ -25,6 +25,8 @@ export function Peringkat({ sesi, repo }: { sesi: Sesi | null; repo: RepoAkun | 
   const [profil, setProfil] = useState<Profil | null>(null);
   const [modalTerbuka, setModalTerbuka] = useState(false);
   const [versi, setVersi] = useState(0);
+  const [sedangMenyimpan, setSedangMenyimpan] = useState(false);
+  const [gagalMenyimpan, setGagalMenyimpan] = useState(false);
   const muatUlang = () => setVersi(lama => lama + 1);
 
   // Papan pekan ini selalu dimuat karena target di hero dihitung darinya, apa pun tab yang dibuka.
@@ -38,13 +40,16 @@ export function Peringkat({ sesi, repo }: { sesi: Sesi | null; repo: RepoAkun | 
     if (sesi && repo) repo.pengguna.bacaProfil().then(setProfil).catch(() => setProfil(null));
   }, [repo, sesi?.userId]);
 
+  // Klik kedua saat penyimpanan berjalan diabaikan: dulu dua klik beruntun menyalakan lalu mencabut persetujuan (BRD-005).
   const aturIkut = async (ikut: boolean) => {
-    if (!repo) return;
+    if (!repo || sedangMenyimpan) return;
+    setSedangMenyimpan(true);
+    setGagalMenyimpan(false);
     try {
       await repo.pengguna.aturPersetujuan('papan_peringkat', ikut, VERSI_KEBIJAKAN_PRIVASI);
       setProfil(await repo.pengguna.bacaProfil());
       muatUlang();
-    } catch { /* tautan tetap; coba lagi */ }
+    } catch { setGagalMenyimpan(true); } finally { setSedangMenyimpan(false); }
   };
   const tersimpan = (baru: Profil) => { setProfil(baru); setModalTerbuka(false); muatUlang(); };
   const papanTampil = periode === 'minggu' ? papanPekan : papanSemua;
@@ -63,11 +68,12 @@ export function Peringkat({ sesi, repo }: { sesi: Sesi | null; repo: RepoAkun | 
           : <HeroPekan pekan={pekan.isi} papanPekan={papanPekan.status === 'siap' ? papanPekan.isi : []} />}
         {repo && sesi && (
           <p className="privasi-peringkat">
-            {profil?.ikutPapanPeringkat ? t('akun.namamu_tampil_sebagai', { nama: profil.namaTampilan }) : t('akun.namamu_disembunyikan_dari_papan')}{' '}
-            <button type="button" className="tautan-teks" onClick={() => void aturIkut(!profil?.ikutPapanPeringkat)}>
-              {profil?.ikutPapanPeringkat ? t('akun.sembunyikan_namaku_dari_papan') : t('akun.tampilkan_namaku_di_papan')}
+            {profil?.ikutPapanPeringkat ? t('akun.namamu_tampil_sebagai', { nama: profil.namaTampilan }) : `${t('akun.namamu_disembunyikan_dari_papan')} ${t('akun.ikut_papan_hanya_menampilkan_nama')}`}{' '}
+            <button type="button" className="tautan-teks" aria-busy={sedangMenyimpan} onClick={() => void aturIkut(!profil?.ikutPapanPeringkat)}>
+              {sedangMenyimpan ? t('akun.menyimpan') : profil?.ikutPapanPeringkat ? t('akun.sembunyikan_namaku_dari_papan') : t('akun.tampilkan_namaku_di_papan')}
             </button>{' '}
             <button type="button" className="tautan-teks" onClick={() => setModalTerbuka(true)}>{t('akun.ubah_profil')}</button>
+            {gagalMenyimpan && <span role="alert" className="peringatan-isian"> {t('akun.pilihan_gagal_disimpan')}</span>}
           </p>
         )}
       </header>
