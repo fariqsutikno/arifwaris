@@ -13,6 +13,7 @@ import { tandaiDibagikan } from '../bagikanLokal';
 import { jalankan } from '@waris/latihan';
 import { dataPeranDari } from '../hasil/ketukan';
 import { ringkas } from '../hasil/ringkasan';
+import { aksiUbahData } from '../hasil/teksAlasan';
 
 // Jangkar soal berbenih idSesi; tes yang butuh sel jangkar tertentu menetapkan nilai acaknya di sini.
 const nilaiAcak = vi.hoisted(() => ({ nilai: 0.5 }));
@@ -546,5 +547,18 @@ describe("qarib masy'um di Hasil (HSL-006)", () => {
     const dialog = screen.getByRole('dialog');
     expect(within(dialog).getByText('Tidak mendapat bagian', { selector: '.peran-modal' })).toBeTruthy();
     expect(within(dialog).queryByText('Kenapa mendapat sisa?')).toBeNull();
+  });
+});
+
+describe('aksiUbahData (T285)', () => {
+  const kasus = prototipe();
+  const ahli = Object.values(kasus.graf.orang).find(o => o.id !== kasus.graf.idPewaris)!.id;
+  it('pertanyaan tentang orang lain: lompat ke Keluarga, fokus ke orang itu', () => {
+    const aksi = aksiUbahData(kasus, [{ idOrang: ahli, isian: 'statusHidup', alasan: '' }]);
+    expect(aksi).toMatchObject({ jenis: 'KE_LANGKAH', langkah: 3, fokus: ahli });
+  });
+  it('tanpa orang tertentu: langkah 1; soal harta: langkah 2', () => {
+    expect(aksiUbahData(kasus)).toEqual({ jenis: 'KE_LANGKAH', langkah: 1 });
+    expect(aksiUbahData(kasus, [{ isian: 'pembulatan', alasan: '' }])).toEqual({ jenis: 'KE_LANGKAH', langkah: 2 });
   });
 });

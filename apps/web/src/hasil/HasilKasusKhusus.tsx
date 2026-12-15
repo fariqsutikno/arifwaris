@@ -5,7 +5,7 @@ import type { HasilGharqa, HasilTaqdir, Pertanyaan } from '@waris/engine';
 import type { Kasus } from '../kasus';
 import type { Aksi } from '../keadaan';
 import { namaSingkat } from '../keadaanOrang';
-import { teksPertanyaan, teksTidakDidukung } from './teksAlasan';
+import { aksiUbahData, teksPertanyaan, teksTidakDidukung } from './teksAlasan';
 import { Tombol } from '../ui/komponen';
 import { t } from '../terjemah';
 
@@ -13,7 +13,7 @@ type HasilBelumSelesai = Extract<HasilTaqdir | HasilGharqa, { status: 'PERLU_INP
 interface Props { kasus: Kasus; hasil: HasilBelumSelesai; kirim: (aksi: Aksi) => void }
 
 export function PesanKasusKhusus({ kasus, hasil, kirim }: Props) {
-  const ubahData = <Tombol varian="secondary" onClick={() => kirim({ jenis: 'KE_LANGKAH', langkah: 3 })}>{t('hitung.ubah_data')}</Tombol>;
+  const ubahData = <Tombol varian="secondary" onClick={() => kirim(aksiUbahData(kasus, hasil.status === 'PERLU_INPUT' ? hasil.pertanyaan : undefined))}>{t('hitung.ubah_data')}</Tombol>;
   return (
     <main className="halaman tumpuk">
       <div className="kartu kartu-peringatan tumpuk" role="alert">
@@ -38,7 +38,7 @@ function PerluInput({ kasus, pertanyaan, kirim }: { kasus: Kasus; pertanyaan: Pe
             {pertanyaan.map(p => (
               <li key={p.idOrang} className="baris-kerabat">
                 <b>{namaSingkat(kasus, p.idOrang!)}</b>
-                <button type="button" className="tautan" onClick={() => kirim({ jenis: 'KE_LANGKAH', langkah: 3 })}>{t('hasil.titipan.pastikan')}</button>
+                <button type="button" className="tautan" onClick={() => kirim(aksiUbahData(kasus, [p]))}>{t('hasil.titipan.pastikan')}</button>
               </li>
             ))}
           </ul>

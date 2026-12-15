@@ -7,7 +7,7 @@
 
 import { adalahSoalBank } from '../bank/soalBank';
 import { useEffect, useMemo, useReducer, useRef, useState, type ReactNode } from 'react';
-import { hitungSisaHak, type IdOrang, type KunciAhliWaris, type Ruleset } from '@waris/engine';
+import { hitungSisaHak, type IdOrang, type Pertanyaan, type KunciAhliWaris, type Ruleset } from '@waris/engine';
 import { TAUTAN_LAPORAN } from '../konten/umum';
 import type { RepositoriBagikan } from '@waris/data';
 import { acakDariBenih } from '../acakBerbenih';
@@ -18,7 +18,7 @@ import { catatPercobaan, ringkasKunciTabel } from '../percobaan';
 import { VERSI_ENGINE } from '../versi';
 import { useBahasa, type Tujuan } from '../preferensi';
 import { PesanKasusKhusus } from '../hasil/HasilKasusKhusus';
-import { teksPertanyaan, teksTidakDidukung } from '../hasil/teksAlasan';
+import { aksiUbahData, teksPertanyaan, teksTidakDidukung } from '../hasil/teksAlasan';
 import { KelompokDitahan, TabelKemungkinan, TabelPerHarta, TabelSkenarioGharqa, UbinDitahan, UbinKemungkinanUrutan, UbinMenunggu } from '../hasil/Ditahan';
 import { DaftarAksi, UbinJenisMasalah, UbinSelanjutnya, UbinTentang } from '../hasil/KartuLain';
 import { KartuLangkah } from '../hasil/KartuLangkah';
@@ -119,7 +119,7 @@ const BATAS_ALIRAN = 40;
 
 export function Hasil({ kasus, idSesi, tujuan, kirim, saatDikerjakan, soal, urutanLatihan, terkunci, hanyaBaca, bagikan, tanpaSimpan, saatHapusKasus, salinan, pita }: Props) {
   const tampil = useMemo(() => jalankan(kasus), [kasus]);
-  const tombolUbah = <Tombol varian="secondary" onClick={() => kirim({ jenis: 'KE_LANGKAH', langkah: 1 })}>{t('hitung.ubah_data')}</Tombol>;
+  const tombolUbah = (pertanyaan?: Pertanyaan[]) => <Tombol varian="secondary" onClick={() => kirim(aksiUbahData(kasus, pertanyaan))}>{t('hitung.ubah_data')}</Tombol>;
 
   if (tampil.jenis === 'galat') {
     return (
@@ -133,7 +133,7 @@ export function Hasil({ kasus, idSesi, tujuan, kirim, saatDikerjakan, soal, urut
             <a className="aw-btn aw-btn-ghost" href={TAUTAN_LAPORAN} target="_blank" rel="noopener">{t('umum.laporkan_ke_pengembang')}</a>
           </div>
         </div>
-        {tombolUbah}
+        {tombolUbah()}
       </main>
     );
   }
@@ -154,7 +154,7 @@ export function Hasil({ kasus, idSesi, tujuan, kirim, saatDikerjakan, soal, urut
             <button type="button" className="tautan-aksi" onClick={() => kirim({ jenis: 'UBAH_KASUS', ubah: k => aturMadzhab(k, 'syafii') })}>{t('hitung.hitung_menurut_syafii')}</button>
           )}
         </div>
-        {tombolUbah}
+        {tombolUbah(hasil.status === 'PERLU_INPUT' ? hasil.pertanyaan : undefined)}
       </main>
     );
   }
