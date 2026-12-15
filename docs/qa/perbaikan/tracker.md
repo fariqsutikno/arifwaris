@@ -335,7 +335,7 @@ Format baris selesai: `- [x] Txxx ... — commit abc1234 · cek: #/rute langkah 
   Keputusan: Tooltip sudah ditambah (acc2f353); mengurangi kepadatan butuh penulisan ulang paragraf. Usul: Opus menulis ulang paragraf pembuka 7-2 dan 6-x per istilah dulu sebagai contoh, pemilik menilai gayanya. Setuju?
 - [o] T105 Pelajaran snapshot 1-1 'Apa itu faraidh?' (BLJ-042)
   Dikerjakan pemilik: `apps/web/src/snapshot.json` adalah ekspor DB (isi lama: video placeholder, 'Faraidh adalah bentuk jamak…', perluCek). Berkas sumber `konten/materi/modul-01/1-1-apa-itu-faraidh.md` sudah membuka dengan kisah keluarga (+ T096a). Perlu `pnpm materi:impor` ke DB lalu terbitkan ulang snapshot; agen tidak menulis ke Supabase.
-- [ ] T106 Kuis konsep, mode ujian, "Selesaikan" / Sesi kuis, muat ulang — LAT-001, LAT-002
+- [~] T106 Kuis konsep, mode ujian, "Selesaikan" / Sesi kuis, muat ulang — LAT-001, LAT-002
 - [ ] T107 Kuis mode ujian, hasil / Kuis mode "langsung" — LAT-003, LAT-004
 - [ ] T108 🧠 Soal acak (pratinjau) / Soal hitung, tangga bantuan — LAT-005 ⏸, LAT-006
 - [ ] T109 Umpan balik salah / Penyimpanan progres — LAT-007, LAT-008
