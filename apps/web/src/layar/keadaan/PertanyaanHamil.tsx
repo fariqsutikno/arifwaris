@@ -49,6 +49,8 @@ export function PertanyaanHamil({ kasus, idMayit, ubah, kartu, kecuali }: Props)
   const wadah = useRef<HTMLDivElement>(null);
   useEffect(() => { wadah.current?.querySelector<HTMLElement>('[role=radio]')?.focus(); }, [layar?.jenis]);
   const mayit = namaSingkat(kasus, idMayit);
+  // Kartu orang tak bernama di babak almarhum selain pewaris disebut dengan pemiliknya ("Istri Anak laki-laki"), bukan "Istri" saja (LAB-067).
+  const namaKartu = (idKartu: IdOrang) => (!kasus.graf.orang[idKartu]?.nama && idMayit !== kasus.graf.idPewaris ? `${namaSingkat(kasus, idKartu)} ${mayit}` : namaSingkat(kasus, idKartu));
 
   const hapusJanin = (daftar: IdOrang[]) => ubah(k => ({ ...k, graf: daftar.reduce((graf, idJanin) => hapusAhliWaris(graf, idJanin), k.graf) }));
   const ke = (berikut: LayarJanin | null) => { setLayar(berikut); setPilihan(null); };
@@ -159,7 +161,7 @@ export function PertanyaanHamil({ kasus, idMayit, ubah, kartu, kecuali }: Props)
       )}
       <section className="penutup-babak" aria-labelledby={`${id}-hamil`}>
         <h3 id={`${id}-hamil`} className={kartu ? 'keadaan-label' : 'pertanyaan-bagian'}>
-          {kartu ? t('hitung.janin.tanya_kartu', { mayit, nama: namaSingkat(kasus, kartu) }) : kecuali ? t('hitung.janin.tanya_calon', { mayit, calon: gabungAtau(calon.map(c => namaCalon(kasus, c.idIbu, idMayit))) }) : t('hitung.janin.tanya', { mayit })}
+          {kartu ? t('hitung.janin.tanya_kartu', { mayit, nama: namaKartu(kartu) }) : kecuali ? t('hitung.janin.tanya_calon', { mayit, calon: gabungAtau(calon.map(c => namaCalon(kasus, c.idIbu, idMayit))) }) : t('hitung.janin.tanya', { mayit })}
         </h3>
         <p className={kartu ? 'keterangan-kartu' : 'keterangan'}>{kartu ? t('hitung.janin.tanya_kartu_ket') : t('hitung.janin.tanya_ket')}</p>
         <div className="ya-tidak" role="radiogroup" aria-labelledby={`${id}-hamil`}>

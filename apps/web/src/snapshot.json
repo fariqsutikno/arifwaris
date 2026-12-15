@@ -33378,6 +33378,13 @@
    "id": "{jumlah}/{batas}. Kosongkan untuk memakai nama otomatis.",
    "ar": null,
    "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.kanvas.nomor_bergeser",
+   "halaman": "hitung",
+   "id": "Nomor di bawahnya ikut bergeser: {dasar} {lama} menjadi {dasar} {baru}.",
+   "ar": null,
+   "versiTerbit": 873
   }
  ]
 }

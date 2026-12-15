@@ -66,6 +66,11 @@ export function BarisOrang({ kasus, id, kunci, milik, ubah, tandaiKurang, disoro
   const pilih = (nilai: PilihanKeadaan) => ubah(k => pilihKeadaan(k, id, nilai, milik));
   const ikutTerhapus = akanHapus ? orangYangHilang(kasus, hapusBaris(kasus, id)).filter(lain => lain !== id) : [];
   const dampak = dampakHapus(kasus.graf, id);
+  // Peran bernomor: menghapus satu menggeser nomor yang di bawahnya (Istri 3 jadi Istri 2); disebut di dialog, tidak diam-diam (LAB-065).
+  const kembar = adalahPeranTunggal(kunci) ? [] : orangDenganKunci(kasus, milik, kunci);
+  const urutanDiBawah = kembar.indexOf(id) >= 0 ? kembar.slice(kembar.indexOf(id) + 1).map((_, j) => kembar.indexOf(id) + 2 + j) : [];
+  const nomorBergeser = urutanDiBawah.length > 0
+    ? t('hitung.kanvas.nomor_bergeser', { dasar: peran.replace(/ \d+$/, ''), lama: urutanDiBawah.join(' dan '), baru: urutanDiBawah.map(nomor => nomor - 1).join(' dan ') }) : null;
   const nama = orang.nama || peran;
   // Baris yang belum diisi apa pun dan tidak menarik orang lain ikut terhapus: langsung dihapus, tanpa dialog (LAB-020).
   const barisKosong = !orang.nama && terpilih === null && !dampak.menjadiPenghubung && orangYangHilang(kasus, hapusBaris(kasus, id)).every(lain => lain === id);
@@ -100,6 +105,7 @@ export function BarisOrang({ kasus, id, kunci, milik, ubah, tandaiKurang, disoro
         <DialogKonfirmasi bahaya judul={t('hitung.pohon.hapus_judul', { nama })} labelLanjut={t('hitung.pohon.hapus')} labelBatal={t('umum.batal')}
           saatBatal={() => setAkanHapus(false)} saatLanjut={() => { setAkanHapus(false); ubah(k => hapusBaris(k, id)); }}>
           <p>{dampak.menjadiPenghubung ? t('hitung.pohon.hapus_penghubung', { nama }) : t('hitung.pohon.hapus_biasa', { nama })}</p>
+          {nomorBergeser && <p>{nomorBergeser}</p>}
           {ikutTerhapus.length > 0 && <p>{t('hitung.kanvas.konfirmasi_tidak_isi', { nama: ikutTerhapus.map(lain => namaSingkat(kasus, lain)).join(', ') })}</p>}
         </DialogKonfirmasi>
       )}
