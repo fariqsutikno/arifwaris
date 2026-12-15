@@ -33287,6 +33287,13 @@
    "id": "Tautan belum tersalin. Pilih tautan di kotak lalu salin sendiri.",
    "ar": null,
    "versiTerbit": 873
+  },
+  {
+   "kunci": "langkah.suara_nama",
+   "halaman": "langkah",
+   "id": "Suara",
+   "ar": null,
+   "versiTerbit": 873
   }
  ]
 }

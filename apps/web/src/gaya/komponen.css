@@ -1688,6 +1688,7 @@ table.faraidh.ringkas{min-width:0}
 .pohon-sinema{overflow-x:auto}
 .pohon-sinema-isi{width:max-content;min-width:100%;transform-origin:top left}
 .kotak-mini .kt{max-height:30px}
+.live-sinema{display:contents}
 .papan-sinema{margin:0 auto;text-align:center;font:600 24px/1.3 var(--font-display);max-width:760px;font-variant-numeric:tabular-nums;min-height:4.2em;animation:muncul-papan .3s backwards}
 .takarir{margin:0;text-align:center;font-size:16px;line-height:1.45;color:#f1f6f2;min-height:4.4em}
 .tombol-putar{min-width:48px;height:48px;padding:0 18px;gap:8px;border-radius:999px;border:0;background:var(--aksen);color:#fff;display:inline-flex;align-items:center;justify-content:center;font:700 15px var(--font-sans);cursor:pointer}

@@ -59,7 +59,7 @@ export function TampilanSinema({ linimasa, urutan, indeks, babak, ringkasanAkhir
 
   return (
     <div className="sinema-isi">
-      <main className="panggung" ref={panggung}>
+      <section className="panggung" ref={panggung}>
         <div className="visual-sinema" key={`tahap-${posisi.tahap}`}>
           {meja && <MejaTaqdir visual={meja} ringkasan={ringkasanAkhir} sebutan={linimasa.nama} />}
           {harta && <HartaTabel baris={harta.baris} sembunyiNominal={sembunyiNominal} />}
@@ -71,8 +71,9 @@ export function TampilanSinema({ linimasa, urutan, indeks, babak, ringkasanAkhir
             </div>
           )}
         </div>
-        <p className="papan-sinema" key={`langkah-${indeks}`} aria-live="polite"><Baris baris={langkah.papan} /></p>
-      </main>
+        {/* Wadah live tetap; hanya isinya yang berganti, supaya pembaca layar membacakannya (HSL-063). */}
+        <div className="live-sinema" aria-live="polite" aria-atomic="true"><p className="papan-sinema" key={`langkah-${indeks}`}><Baris baris={langkah.papan} /></p></div>
+      </section>
       {/* Slot takarir selalu ada (kosong bila sama dengan papan) supaya panggung dan papan tak bergeser antar-langkah (HSL-101). */}
       <p className="takarir">{takarir !== papan && takarir}</p>
     </div>

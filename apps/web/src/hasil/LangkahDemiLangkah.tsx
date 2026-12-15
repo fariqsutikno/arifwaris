@@ -202,7 +202,7 @@ export function LangkahDemiLangkah({ linimasa: linimasaAsli, babak, ringkasanAkh
           <div className="kontrol-ldl">
             <button type="button" className="tautan-ldl" aria-disabled={indeks === 0} onClick={mundur}>{t('umum.kembali')}</button>
             {sinema && (
-              <button type="button" className="tombol-putar" onClick={() => setBermain(!bermain)} aria-pressed={bermain}
+              <button type="button" className="tombol-putar" onClick={() => setBermain(!bermain)}
                 title={bermain ? t('langkah.jeda_otomatis') : t('langkah.putar_otomatis')}
                 aria-label={bermain ? t('langkah.jeda_otomatis') : t('langkah.putar_otomatis')}><Ikon nama={bermain ? 'jeda' : 'putar'} /><span aria-hidden="true">{bermain ? t('langkah.jeda_label') : t('langkah.putar_label')}</span></button>
             )}
@@ -243,7 +243,7 @@ export function LangkahDemiLangkah({ linimasa: linimasaAsli, babak, ringkasanAkh
           {!sinema && <button type="button" className="baris-lainnya" onClick={() => { setSemua(true); setLainnyaTerbuka(false); }}>{t('langkah.tampilkan_semua')}</button>}
           {sinema && <>
             <button type="button" className="baris-lainnya" onClick={gantiKecepatan}>{t('langkah.kecepatan', { kali: angka(String(kecepatan)) })}</button>
-            <button type="button" className="baris-lainnya" aria-pressed={suaraNyala} onClick={gantiSuara}>{suaraNyala ? t('langkah.suara_nyala') : t('langkah.suara_mati')}</button>
+            <button type="button" className="baris-lainnya" aria-pressed={suaraNyala} aria-label={t('langkah.suara_nama')} onClick={gantiSuara}>{suaraNyala ? t('langkah.suara_nyala') : t('langkah.suara_mati')}</button>
             {!adaSuara && <p className="catatan-lainnya">{t('langkah.suara_tak_ada')}</p>}
             <button type="button" className="baris-lainnya" onClick={() => { setLapisan('pohon'); setLainnyaTerbuka(false); }}>{t('langkah.lihat_pohon')}</button>
             {babak.length > 0 && <button type="button" className="baris-lainnya" onClick={() => { setLapisan('tabel'); setLainnyaTerbuka(false); }}>{t('langkah.lihat_tabel')}</button>}
