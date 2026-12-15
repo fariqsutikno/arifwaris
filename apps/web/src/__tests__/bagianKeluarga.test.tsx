@@ -41,7 +41,7 @@ describe('isi bagian keluarga (spec kanvas 5.2)', () => {
     expect(screen.getByText('Laki-laki')).toBeTruthy();
     expect(screen.getByText('Perempuan')).toBeTruthy();
     klik('Tambah Anak laki-laki');
-    expect(screen.getByRole('group', { name: 'Anak laki-laki 1' })).toBeTruthy();
+    expect(screen.getByRole('group', { name: 'Anak laki-laki' })).toBeTruthy();
     expect(document.querySelector('[aria-labelledby]')).toBeTruthy();
     expect(screen.queryByText(/hamil|kandungan/i)).toBeNull();
   });

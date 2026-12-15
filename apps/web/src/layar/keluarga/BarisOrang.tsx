@@ -125,7 +125,9 @@ export function labelPeran(kasus: Kasus, id: IdOrang, kunci: KunciAhliWaris, mil
   const { idPewaris } = kasus.graf;
   if (!sebutan && milik !== idPewaris && peranDariMayit(kasus.graf, idPewaris, id)) return labelBawaan(kasus.graf, idPewaris, id);
   const dasar = sebutan ?? namaPeran(kasus, kunci, milik);
-  return adalahPeranTunggal(kunci) ? dasar : `${dasar} ${orangDenganKunci(kasus, milik, kunci).indexOf(id) + 1}`;
+  // Nomor hanya bila ada dua atau lebih dengan peran yang sama; satu-satunya anak perempuan tetap "Anak perempuan", sama dengan pohon dan Hasil (LAB-104).
+  const sepeken = orangDenganKunci(kasus, milik, kunci);
+  return adalahPeranTunggal(kunci) || sepeken.length < 2 ? dasar : `${dasar} ${sepeken.indexOf(id) + 1}`;
 }
 
 type Segmen = Array<[string, string]>;
