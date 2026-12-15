@@ -8298,7 +8298,7 @@
    "urutan": 82,
    "revisiId": "ee88ed47-edb4-42b5-8471-3c729ad0e7dc",
    "isi": {
-    "id": "Ruang untuk mencoba simulasi hitung waris. Masukkan kasusnya, ikuti langkahnya, dan lihat tiap angka dijelaskan lengkap dengan alasannya.",
+    "id": "Ruang buat nyoba simulasi hitung waris. Masukin kasusnya, ikutin langkahnya, tiap angka dijelasin lengkap sama alasannya.",
     "ar": "مساحة لتجربة حساب المواريث: أدخل المسألة، واتبع الخطوات، وكل رقم مشروح بعلته."
    },
    "refs": [],
@@ -8519,7 +8519,7 @@
    "urutan": 99,
    "revisiId": "16a007cd-d406-4339-901d-a9b2c4205811",
    "isi": {
-    "id": "Opsional. Kebanyakan kasus tidak membutuhkan ini.",
+    "id": "Opsional. Kebanyakan kasus nggak butuh ini.",
     "ar": "اختياري. أكثر المسائل لا تحتاجه."
    },
    "refs": [],
@@ -8545,7 +8545,7 @@
    "urutan": 100,
    "revisiId": "6e3b0cca-00b2-4689-afb0-0b7122e92a96",
    "isi": {
-    "id": "Pastikan biaya jenazah dan utang sudah beres.",
+    "id": "Pastikan biaya jenazah dan hutang sudah beres.",
     "ar": "تأكدوا من سداد مؤن التجهيز والديون."
    },
    "refs": [],
@@ -9127,8 +9127,8 @@
   {
    "kunci": "belajar.semua_pelajaran_sudah_selesai_mantap",
    "halaman": "belajar",
-   "id": "Semua pelajaran sudah selesai. Selamat!",
-   "ar": null,
+   "id": "Semua pelajaran sudah selesai. Mantap!",
+   "ar": "أتممت جميع الدروس. أحسنت!",
    "versiTerbit": 268
   },
   {
@@ -9512,8 +9512,8 @@
   {
    "kunci": "hitung.ada_angka_yang_nggak_bulat_dibulatkan",
    "halaman": "hitung",
-   "id": "Ada angka yang tidak bulat · dibulatkan ke {satuan}",
-   "ar": null,
+   "id": "Ada angka yang nggak bulat · dibulatkan ke {satuan}",
+   "ar": "أرقام غير صحيحة · تقرب إلى {satuan}",
    "versiTerbit": 323
   },
   {
@@ -9869,8 +9869,8 @@
   {
    "kunci": "hitung.bentar_masih_ada_yang_perlu_diisi",
    "halaman": "hitung",
-   "id": "Masih ada yang perlu diisi.",
-   "ar": null,
+   "id": "Bentar, masih ada yang perlu diisi",
+   "ar": "مهلا، بقي ما يجب إدخاله",
    "versiTerbit": 373
   },
   {
@@ -10170,8 +10170,8 @@
   {
    "kunci": "hitung.file_nya_nggak_bisa_dibuka_pesan",
    "halaman": "hitung",
-   "id": "Berkas tidak bisa dibuka. {pesan} Pastikan berkas disimpan dari aplikasi ini.",
-   "ar": null,
+   "id": "File-nya nggak bisa dibuka: {pesan}",
+   "ar": "تعذر فتح الملف: {pesan}",
    "versiTerbit": 413
   },
   {
@@ -10506,8 +10506,8 @@
   {
    "kunci": "hitung.kamu_belum_nyoba_jawab_sama_sekali",
    "halaman": "hitung",
-   "id": "Kamu belum mencoba menjawab sama sekali. Coba sekali dulu.",
-   "ar": null,
+   "id": "Kamu belum nyoba jawab sama sekali. Sekali coba dulu, yuk.",
+   "ar": "لم تجرب الإجابة بعد. جرب مرة واحدة.",
    "versiTerbit": 461
   },
   {
@@ -11514,8 +11514,8 @@
   {
    "kunci": "hitung.semua_jawaban_langsung_kebuka_kamu_nggak",
    "halaman": "hitung",
-   "id": "Semua jawaban sudah terbuka, jadi kasus ini tidak bisa ditebak lagi.",
-   "ar": null,
+   "id": "Semua jawaban langsung kebuka, kamu nggak bisa nebak kasus ini lagi.",
+   "ar": "ستفتح كل الإجابات، ولن تستطيع تخمين هذه المسألة مرة أخرى.",
    "versiTerbit": 602
   },
   {
@@ -12046,8 +12046,8 @@
   {
    "kunci": "hitung.urutin_dari_yang_wafat_duluan",
    "halaman": "hitung",
-   "id": "Urutkan dari yang wafat lebih dulu.",
-   "ar": null,
+   "id": "Urutin dari yang wafat duluan.",
+   "ar": "رتبهم من الأسبق موتا.",
    "versiTerbit": 681
   },
   {
@@ -12060,8 +12060,8 @@
   {
    "kunci": "hitung.waduh_ada_yang_nggak_beres_di",
    "halaman": "hitung",
-   "id": "Maaf, perhitungan tidak bisa diselesaikan.",
-   "ar": null,
+   "id": "Waduh, ada yang nggak beres di mesin hitungnya",
+   "ar": "عذرا، حدث خلل في محرك الحساب",
    "versiTerbit": 682
   },
   {
@@ -27565,7 +27565,7 @@
   {
    "kunci": "hasil.bagikan_lembar.unduh",
    "halaman": "hasil",
-   "id": "Simpan berkas kasus",
+   "id": "Unduh file kasus",
    "ar": null,
    "versiTerbit": 873
   },
@@ -31499,7 +31499,7 @@
   {
    "kunci": "amin.pertanyaan_bawaan",
    "halaman": "amin",
-   "id": "Bisa dijelaskan maksud bagian ini?",
+   "id": "Ini maksudnya gimana?",
    "ar": null,
    "versiTerbit": 873
   },

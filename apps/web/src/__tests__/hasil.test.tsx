@@ -476,7 +476,7 @@ describe('layar hasil', () => {
     const lembar = screen.getByRole('dialog', { name: 'Bagikan hasil ini' });
     expect(within(lembar).getByText(/Pembagian waris .*\(madzhab Syafi'i\)/)).toBeTruthy();
     expect(within(lembar).getAllByRole('button').map(tombol => tombol.querySelector('b')?.textContent ?? tombol.textContent))
-      .toEqual(['Tutup', 'Kirim ke WhatsApp atau aplikasi lain', 'Salin teks', 'Simpan berkas kasus']);
+      .toEqual(['Tutup', 'Kirim ke WhatsApp atau aplikasi lain', 'Salin teks', 'Unduh file kasus']);
     expect(lembar.textContent).not.toMatch(/PDF|PNG|Segera hadir/);
     expect(document.activeElement?.textContent).toBe('Tutup');
     fireEvent.keyDown(lembar, { key: 'Escape' });
