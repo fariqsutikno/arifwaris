@@ -28,12 +28,12 @@ jawab: Tidak sama: 1/3 untuk bibi dari ibu dan 2/3 untuk bibi dari ayah; lihat b
 
 ## Tempatkan pada perantaranya
 
-[[tanzil|Tanzil]] mendudukkan dzawil arham pada posisi ahli waris yang menjadi perantaranya. Bibi dan paman dari ibu ditempatkan sebagai ibu; bibi dari ayah dan paman seibu ditempatkan sebagai ayah. Kerabat lain dinaikkan melalui jalurnya hingga mencapai ahli waris bagian pasti atau ashabah.
+[[tanzil|Tanzil]] mendudukkan dzawil arham pada posisi ahli waris yang menjadi perantaranya. Bibi dan paman dari ibu ditempatkan sebagai ibu; bibi dari ayah dan saudara seibu dari ayah (paman seibu) ditempatkan sebagai ayah. Kerabat lain dinaikkan melalui jalurnya hingga mencapai ahli waris bagian pasti atau ashabah.
 
 
 ```matriks
 kolom: Ditempatkan sebagai ibu | Ditempatkan sebagai ayah
-Kerabat | **Bibi dan paman dari ibu** | **Bibi dari ayah dan paman seibu**
+Kerabat | **Bibi dan paman dari ibu** | **Bibi dari ayah dan saudara seibu dari ayah (paman seibu)**
 Bagian di kasus pembuka | Bibi dari ibu: 1/3 | Bibi dari ayah: 2/3
 ```
 
@@ -50,7 +50,7 @@ rujukan: R14-6, R14-8
 ```peta
 Tanzil | tempatkan kerabat pada perantaranya -> #2
   Sebagai ibu | bibi dan paman dari ibu -> #2
-  Sebagai ayah | bibi dari ayah, paman seibu -> #2
+  Sebagai ayah | bibi dari ayah, saudara seibu dari ayah (paman seibu) -> #2
   Bagi antarperantara | lebih dahulu -> #3
   Turun ke cabang | 2:1, kecuali perantara sama rata -> #3
 ```
@@ -144,7 +144,7 @@ rujukan: R14-6, R14-8
 ```soal
 kode: K-12.2-3
 tingkat: menengah
-tanya: Pewaris tidak meninggalkan pasangan, dan satu-satunya kerabatnya adalah paman seibu (syarat pewarisan dzawil arham terpenuhi). Bagaimana ia ditempatkan dan berapa bagiannya?
+tanya: Pewaris tidak meninggalkan pasangan, dan satu-satunya kerabatnya adalah saudara seibu dari ayahnya (paman seibu) (syarat pewarisan dzawil arham terpenuhi). Bagaimana ia ditempatkan dan berapa bagiannya?
 * Sebagai ayah, mengambil seluruh harta | Tepat. Satu dzawil arham tanpa pasangan mengambil seluruh harta.
 - Sebagai ibu, mendapat 1/3 | Belum tepat. Paman seibu ditempatkan sebagai ayah ([[#2]]).
 - Sebagai ayah, mendapat 2/3 saja | Belum tepat. Tanpa pasangan dan tanpa perantara lain, ia mengambil seluruhnya ([[#4]]).
