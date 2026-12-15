@@ -499,8 +499,14 @@ Format baris selesai: `- [x] Txxx ... — commit abc1234 · cek: #/rute langkah 
   Selesai: caaf2d8f · cek: #/belajar → riwayat: 'Hapus dari riwayat', 'Hapus semua riwayat belajar', 'Reset progres' berupa tautan teks merah (dialog konfirmasi tetap); 'Soal sebelumnya' (kuis), 'Coba lagi', 'Buka di Rujukan', 'Beranda belajar' jadi tautan teks. GAY-012: Kasusmu sudah satu pil + dua tautan, tidak diubah. Tanpa kunci diksi.
 - [x] T148 Peringkat / Peringkat, keadaan kosong/galat/memuat / Peringkat: ajakan masuk — GAY-013, GAY-014, GAY-015
   GAY-013 sudah beres sebelumnya (pemilih periode 'segmen-peringkat' pada hero K1).   Selesai: 17338cda · cek: #/peringkat tanpa masuk → ubin putih dengan satu pil 'Masuk'; papan memuat tampil 3 baris kerangka; papan kosong ada tautan 'Buka latihan'. Tanpa kunci diksi.
-- [ ] T149 🧠 Tipografi judul halaman / Kembali dan Bagikan lintas halaman / Pesan di #/k/<slug> (tidak ada/perlu masuk/di — GAY-016, GAY-017, GAY-018
-- [ ] T150 #/lab/contoh/<slug>/<i> tak valid / Percakapan AMIN #/amin / Tebal garis — GAY-019, GAY-020, GAY-021
+- [x] T149 🧠 (sebagian) Pesan di #/k/<slug> — GAY-018
+  Selesai: d79cee98 · cek: #/k/tidak-ada (butuh layanan akun): kartu dengan ikon info, judul, satu pil 'Ke beranda' (atau 'Masuk dengan Google' + tautan 'Ke beranda'). Tanpa kunci diksi.
+- [!] T149b 🧠 GAY-016 (satukan ukuran/keluarga h1 lintas halaman) dan GAY-017 (satu komponen Kembali dua varian)
+  Keputusan: GAY-016 mengubah h1 di semua halaman (komponen.css). Setujui h1 hero 37 px Parkinsans bobot 500 untuk semua halaman bertema hero (termasuk Peringkat), dan halaman datar (FAQ, Glosarium, Privasi, Syarat, AMIN) 28 px Parkinsans 600? Untuk GAY-017: pilih varian di-hero = pill kaca putih, di-halaman = tautan teks dengan panah?
+- [x] T150 (sebagian) #/lab/contoh/<slug>/<i> tak valid / Percakapan AMIN #/amin / Tebal garis — GAY-019, GAY-020, GAY-021
+  Selesai: d79cee98 · cek: #/lab/contoh/tidak-ada/0 → kartu ikon + pil 'Belajar' (GAY-019, sorotan nav tetap 'Lab Hitung', belum diubah); #/amin tanpa masuk → tombol 'Masuk' berupa pil (GAY-020 sebagian; hero teal menunggu T146b). Tanpa kunci diksi.
+- [!] T150b 🧠 GAY-021 (tebal garis 1,5 px literal 79× vs token --border-w 1 px)
+  Keputusan: samakan ke 1 px (garis kartu tampak lebih tipis di banyak layar) atau naikkan token jadi 1,5 px (garis 1 px 201× jadi lebih tebal)? Pilih satu, lalu saya ganti serentak.
 - [ ] T151 Warna di luar token / Simbol teks ✓ dan ★ / Mode belajar di Hasil — GAY-022, GAY-023, GAY-024
   Sebagian: GAY-024 selesai (9c64f763, garis putus mode belajar jadi solid), GAY-023 selesai (1013e920, ✓/★ jadi Ikon benar/peringkat; cek: wizard stepper, Belajar ubin modul, Materi sidebar, langkah demi langkah). Sisa GAY-022 (warna di luar token, refactor besar).
 - [ ] T152 Confetti / Peringkat / Privasi/Syarat — GAY-025, GAY-026, GAY-027
