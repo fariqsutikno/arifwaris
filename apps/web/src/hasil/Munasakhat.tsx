@@ -22,6 +22,9 @@ const uangAtau = (nilai: bigint, sembunyi: boolean) => (sembunyi ? t('hitung.rp'
 const namaDi = (graf: GrafKeluarga, ringkasan: RingkasanHasil, id: IdOrang) =>
   (id === graf.idPewaris ? graf.orang[id]?.nama?.trim() || t('hitung.almarhum') : namaOrang(graf, ringkasan.statusOrang, id));
 
+/** Penerima diberi nama lengkap dari ringkasan (termasuk peran lain di mayit berikutnya, PRK-002). */
+const namaPenerima = (graf: GrafKeluarga, ringkasan: RingkasanHasil, id: IdOrang) => ringkasan.penerima.find(orang => orang.id === id)?.nama ?? namaDi(graf, ringkasan, id);
+
 export function KotakYangDibagi({ graf, ringkasan }: { graf: GrafKeluarga; ringkasan: RingkasanHasil }) {
   return (
     <p className="kotak-dibagi">
@@ -87,7 +90,7 @@ export function UbinUrutanPembagian({ graf, ringkasan, rantai, sembunyiNominal, 
             <tbody>
               {langkah.daftarBagian.map(bagian => (
                 <tr key={bagian.id} tabIndex={0} onClick={() => saatPilih(bagian.id)} onKeyDown={event => { if (event.key === 'Enter') saatPilih(bagian.id); }}>
-                  <td><b>{nama(bagian.id)}</b><small>{bagian.fardh ? t('hitung.bagian_tertentu_fardh', { fardh: angka(`${bagian.fardh.n}/${bagian.fardh.d}`) }) : t('hitung.sisa_ashabah')}</small></td>
+                  <td><b>{namaPenerima(graf, ringkasan, bagian.id)}</b><small>{bagian.fardh ? t('hitung.bagian_tertentu_fardh', { fardh: angka(`${bagian.fardh.n}/${bagian.fardh.d}`) }) : t('hitung.sisa_ashabah')}</small></td>
                   <td className="uang">{uangAtau(bagian.nominal, sembunyiNominal)}
                     {bagian.diteruskanDiLangkah
                     ? <span className="terus">{t('hasil.munasakhat.dibagi_lagi_di_langkah', { langkah: angka(String(bagian.diteruskanDiLangkah)) })}</span>
@@ -128,7 +131,7 @@ export function TabelMunasakhatKitab({ graf, ringkasan, rantai, nominal, sembuny
   const daftarId = [...new Set(rantai.flatMap(langkah => langkah.daftarBagian.map(bagian => bagian.id)))];
   const judulSisa = new Map(ringkasan.daftarSisaKeluar.map(sisa => [sisa.id, `${sisa.judul} ${sisa.keterangan}`]));
   const idSisa = [...new Set(rantai.flatMap(langkah => Object.keys(langkah.gabung?.rincian ?? {}).filter(id => judulSisa.has(id))))];
-  const nama = (id: string) => judulSisa.get(id) ?? namaDi(graf, ringkasan, id);
+  const nama = (id: string) => judulSisa.get(id) ?? namaPenerima(graf, ringkasan, id);
   const sahamMasalah = (langkah: LangkahRantai, id: string) => langkah.daftarBagian.find(bagian => bagian.id === id)?.saham;
   const angkaSel = (nilai: bigint | undefined) => (nilai === undefined ? '' : angka(String(nilai)));
   return (

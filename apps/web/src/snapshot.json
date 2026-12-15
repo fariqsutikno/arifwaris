@@ -33070,6 +33070,13 @@
    "id": "bagian {nomor}",
    "ar": null,
    "versiTerbit": 873
+  },
+  {
+   "kunci": "hasil.munasakhat.peran_lain",
+   "halaman": "hasil",
+   "id": "juga {peran} dari {mayit}",
+   "ar": null,
+   "versiTerbit": 873
   }
  ]
 }

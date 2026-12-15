@@ -4,7 +4,7 @@
 import { hitungTirkah, type DuniaTaqdir, type GrafKeluarga, type HartaGharqa, type HasilGharqa, type HasilTaqdir, type IdOrang, type InputTirkah, type KeadaanGharqa, type KunciAhliWaris, type LangkahJejak, type StatusOrang } from '@waris/engine';
 import { fpb } from '@waris/math';
 import { jenisDari, type Kelompok } from '../checklist';
-import { formatRupiahRingkas, namaOrang, penyebutAkhir } from '../format';
+import { formatRupiahRingkas, labelDari, namaOrang, penyebutAkhir } from '../format';
 import { jalankan, type HasilMunasakhatOk, type HasilOk, type HasilTampil } from '@waris/latihan';
 import type { Kasus } from '../kasus';
 import { namaSingkat } from '../keadaanOrang';
@@ -194,7 +194,7 @@ function ringkasMunasakhat(graf: GrafKeluarga, hasil: HasilMunasakhatOk): Ringka
   const penerima = menurutKelompok(Object.entries(hasil.saham).filter(([, saham]) => saham > 0n).map(([id, saham]): Penerima => {
     const kunci = kunciDari(statusOrang[id]);
     return {
-      id, nama: namaOrang(graf, statusOrang, id), kunci, kelompok: kelompokDari(kunci), saham,
+      id, nama: namaDenganPeranLain(graf, hasil, statusOrang, id), kunci, kelompok: kelompokDari(kunci), saham,
       nominal: hasil.nominal[id] ?? 0n, keterangan: t('hitung.saham_dari_jamiah_saham_jami_ah', { saham, jamiah: hasil.jamiah }), ashabah: false,
     };
   }));
@@ -215,6 +215,18 @@ function ringkasMunasakhat(graf: GrafKeluarga, hasil: HasilMunasakhatOk): Ringka
     statusOrang,
     meninggalSebelumDibagi: hasil.daftarLangkah.slice(1).map(langkah => namaOrang(graf, statusOrang, langkah.mayit)),
   };
+}
+
+/** "Istri (juga Ibu dari Anak laki-laki)": orang yang juga menerima dari mayit lain dengan hubungan berbeda (PRK-002). Hanya penamaan, angka tidak berubah. */
+function namaDenganPeranLain(graf: GrafKeluarga, hasil: HasilMunasakhatOk, statusOrang: Record<IdOrang, StatusOrang>, id: IdOrang): string {
+  const dasar = namaOrang(graf, statusOrang, id);
+  const labelAwal = labelDari(statusOrang[id]);
+  const peranLain = hasil.daftarLangkah.slice(1).flatMap(({ mayit, hasil: hasilMayit }) => {
+    const menerima = hasilMayit.tabel.baris.some(baris => (baris.perOrang[id]?.saham ?? 0n) > 0n);
+    const label = labelDari(hasilMayit.statusOrang[id]);
+    return menerima && label !== labelAwal ? [t('hasil.munasakhat.peran_lain', { peran: label, mayit: graf.orang[mayit]?.nama || namaOrang(graf, statusOrang, mayit) })] : [];
+  });
+  return peranLain.length ? `${dasar} (${[...new Set(peranLain)].join('; ')})` : dasar;
 }
 
 // ─── Taqdir dan menunggu kelahiran (13a–c) ────────────────────────────────────
