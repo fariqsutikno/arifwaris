@@ -28,7 +28,17 @@ export function lengkapiPenerimaMunasakhat(ringkasan: RingkasanHasil, graf: Graf
       const rincian = dua && dua.sebelum > 0n && dua.dariMayit > 0n
         ? t('hasil.munasakhat.rincian_bagian', { saham: orang.saham, jamiah: hasil.jamiah, lama: dua.sebelum * gabungAkhir!.wafqMasalah, baru: dua.dariMayit * gabungAkhir!.wafqSaham, mayit: namaMayit(gabungAkhir!.mayit) })
         : undefined;
-      return { ...orang, nama: peranLain.length ? `${orang.nama} (${[...new Set(peranLain)].join('; ')})` : orang.nama, ...(rincian && { rincian }) };
+      const keterangan = [...new Set(peranLain), ...keadaanKhusus(graf, orang.id)];
+      return { ...orang, nama: keterangan.length ? `${orang.nama} (${keterangan.join('; ')})` : orang.nama, ...(rincian && { rincian }) };
     }),
   };
+}
+
+/** Khuntsa, janin, dan mafqud tampil sebagai "Anak laki-laki" biasa bila tak ditandai (PRK-002). */
+function keadaanKhusus(graf: GrafKeluarga, id: IdOrang): string[] {
+  const orang = graf.orang[id];
+  if (!orang) return [];
+  if (orang.khuntsa) return [t('hasil.munasakhat.status_khuntsa')];
+  if (orang.statusHidup === 'dalamKandungan') return [t('hasil.munasakhat.status_janin')];
+  return orang.statusHidup === 'mafqud' ? [t('hasil.munasakhat.status_mafqud')] : [];
 }

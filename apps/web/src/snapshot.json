@@ -33259,6 +33259,27 @@
    "id": "dua saudara atau lebih, laki-laki atau perempuan, termasuk yang terhalang",
    "ar": null,
    "versiTerbit": 873
+  },
+  {
+   "kunci": "hasil.munasakhat.status_khuntsa",
+   "halaman": "hasil",
+   "id": "belum jelas kelaminnya",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hasil.munasakhat.status_janin",
+   "halaman": "hasil",
+   "id": "masih dalam kandungan",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hasil.munasakhat.status_mafqud",
+   "halaman": "hasil",
+   "id": "hilang, belum diketahui kabarnya",
+   "ar": null,
+   "versiTerbit": 873
   }
  ]
 }
