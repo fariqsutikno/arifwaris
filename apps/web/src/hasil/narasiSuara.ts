@@ -14,9 +14,15 @@ const MAKS_BACA_MS = 20_000;
 
 export const lamaBacaMs = (teks: string, kecepatan: number): number => Math.min(MAKS_BACA_MS, Math.max(MIN_BACA_MS, teks.length * MS_PER_HURUF)) / kecepatan;
 
-/** Rupiah dan pecahan diucapkan sebagai kata ("Rp37.500.000" → "37.500.000 rupiah", "9/72" → "9 per 72"). */
+/** Pecahan satuan yang lazim diucapkan satu kata ("1/6" → "seperenam"); selainnya "a per b". */
+const PECAHAN_SATUAN: Record<string, string> = { 2: 'setengah', 3: 'sepertiga', 4: 'seperempat', 6: 'seperenam', 8: 'seperdelapan', 12: 'seperduabelas' };
+const LAFAL_OPERATOR: Array<[RegExp, string]> = [[/ × /g, ' kali '], [/ ÷ /g, ' dibagi '], [/ = /g, ' sama dengan '], [/ − /g, ' dikurangi '], [/ \+ /g, ' ditambah '], [/ ≈ /g, ' sekitar ']];
+
+/** Rupiah, pecahan, dan operator diucapkan sebagai kata ("Rp 37.500.000" → "37.500.000 rupiah", "1/6" → "seperenam", "2 × 3" → "2 kali 3"). Tanggal "12/12/2026" tak disentuh. */
 export const teksUcapan = (teks: string): string =>
-  teks.replace(/Rp\s?(\d(?:[\d.]*\d)?)/g, '$1 rupiah').replace(/(\d+)\/(\d+)/g, '$1 per $2');
+  LAFAL_OPERATOR.reduce((hasil, [pola, kata]) => hasil.replace(pola, kata),
+    teks.replace(/Rp\s?(\d(?:[\d.]*\d)?)/g, '$1 rupiah')
+      .replace(/(?<![\d/])(\d+)\/(\d+)(?![\d/])/g, (_, atas: string, bawah: string) => (atas === '1' && PECAHAN_SATUAN[bawah]) || `${atas} per ${bawah}`));
 
 const mesin = (): SpeechSynthesis | undefined => (typeof window === 'undefined' ? undefined : window.speechSynthesis);
 const suaraIndonesia = (): SpeechSynthesisVoice | undefined => mesin()?.getVoices().find(suara => suara.lang.toLowerCase().startsWith('id'));

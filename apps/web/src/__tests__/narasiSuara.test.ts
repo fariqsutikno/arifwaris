@@ -3,7 +3,11 @@ import { lamaBacaMs, teksUcapan, ucapkan } from '../hasil/narasiSuara';
 
 describe('narasiSuara', () => {
   it('rupiah dan pecahan diucapkan sebagai kata', () => {
-    expect(teksUcapan('Istri: 9/72 = Rp37.500.000.')).toBe('Istri: 9 per 72 = 37.500.000 rupiah.');
+    expect(teksUcapan('Istri: 9/72 = Rp 37.500.000.')).toBe('Istri: 9 per 72 sama dengan 37.500.000 rupiah.');
+  });
+  it('pecahan satuan, operator, dan tanggal (HSL-060)', () => {
+    expect(teksUcapan('Kakek 1/6 + 1/2 = 2/3, 2 × 3 = 6.')).toBe('Kakek seperenam ditambah setengah sama dengan 2 per 3, 2 kali 3 sama dengan 6.');
+    expect(teksUcapan('Pada 12/12/2026')).toBe('Pada 12/12/2026');
   });
   it('lama baca punya batas bawah dan mengikuti kecepatan', () => {
     expect(lamaBacaMs('hai', 1)).toBe(2200);

@@ -37,6 +37,12 @@ export function Kepala({ halaman, soalLatihan = false, adaTur, saatKeHitung, saa
   ));
   return (
     <>
+      {/* Rute memakai hash, jadi tautan #jangkar tak bisa dipakai: tombol memindahkan fokus ke <main>. */}
+      <button type="button" className="lewati-ke-isi" onClick={() => {
+        const isi = document.querySelector<HTMLElement>('main');
+        isi?.setAttribute('tabindex', '-1');
+        isi?.focus();
+      }}>{t('umum.lewati_ke_isi')}</button>
       <header className="kepala" role="banner">
         <Logo saatKlik={() => { window.location.hash = TAUTAN_BERANDA; }} />
         <nav aria-label={t('umum.menu_utama')} className="kepala-nav">{tautanMenu('kepala-menu', false)}</nav>
@@ -50,7 +56,7 @@ export function Kepala({ halaman, soalLatihan = false, adaTur, saatKeHitung, saa
         {/* Di layar sempit hanya ikon (label tetap dibaca pembaca layar lewat aria-label). */}
         {adaTur && <Tombol varian="secondary" kecil className="tombol-kepala tombol-tur" aria-label={t('umum.tur_singkat')} title={t('umum.tur_singkat')} onClick={saatTur}><Ikon nama="tanya" ukuran={18} /><span className="label-lebar">{t('umum.tur_singkat')}</span></Tombol>}
       </header>
-      <nav aria-label={t('umum.menu_utama')} className="nav-bawah">{tautanMenu('nav-bawah-item', true)}</nav>
+      <nav aria-label={t('umum.menu_bawah')} className="nav-bawah">{tautanMenu('nav-bawah-item', true)}</nav>
     </>
   );
 }

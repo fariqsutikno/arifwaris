@@ -49,3 +49,9 @@ export function unduhVideo(video: Blob, nama: string): void {
   tautan.click();
   URL.revokeObjectURL(alamat);
 }
+
+/** "arif-waris-langkah-2026-12-16-0430.webm": tanggal dan jam membedakan unduhan berulang (HSL-058). */
+export const namaBerkasRekaman = (sekarang: Date): string => {
+  const iso = sekarang.toISOString();
+  return `arif-waris-langkah-${iso.slice(0, 10)}-${iso.slice(11, 16).replace(':', '')}.webm`;
+};

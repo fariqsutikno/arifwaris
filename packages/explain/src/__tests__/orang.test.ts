@@ -51,7 +51,7 @@ describe('jelaskanOrang', () => {
   it('kasus bernominal: baris rupiah di ujung hitungan', () => {
     const istri = penjelasanKelompok(caseNominal, 'ISTRI')!;
     expect(istri.hitungan.at(-1)!.label).toBe('Rupiah');
-    expect(teks(istri.hitungan.at(-1)!.isi)).toContain('3/24 × Rp80.000.000 =');
+    expect(teks(istri.hitungan.at(-1)!.isi)).toContain('3/24 × Rp 80.000.000 =');
   });
 
   it('HSL-188: hasil kali yang belum bulat ditulis apa adanya lalu dibulatkan, bukan disamakan dengan nominal', () => {
@@ -60,7 +60,7 @@ describe('jelaskanOrang', () => {
     if (hasil.status !== 'OK') throw new Error('kasus tidak OK');
     const idAnak = Object.keys(hasil.statusOrang).find(id => { const status = hasil.statusOrang[id]!; return 'peran' in status && status.peran.kunci === 'ANAK_LK'; })!;
     const baris = jelaskanOrang(hasil, masukan.graf, idAnak, { kamus: kamusSnapshot })!.hitungan.at(-1)!;
-    expect(teks(baris.isi)).toMatch(/≈ Rp[\d.]+, dibulatkan ke bawah ke kelipatan Rp1\.000 menjadi Rp/);
+    expect(teks(baris.isi)).toMatch(/≈ Rp [\d.]+, dibulatkan ke bawah ke kelipatan Rp 1\.000 menjadi Rp/);
   });
 
   it('kasus kakek dan semua-ashabah: setiap orang yang diterangkan punya pertanyaan dan keluarga', () => {

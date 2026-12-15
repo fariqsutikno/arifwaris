@@ -11,9 +11,9 @@ const orang = { jenis: 'orang' as const, daftarIdOrang: ['a'], teks: 'istri' };
 
 describe('susun', () => {
   test('sisipan teks, istilah, orang; teks bersebelahan digabung', () => {
-    expect(susun({ kamus, bahasa: 'id' }, 'narasi.tes.harta', { tirkah: istilah('tirkah', 'tirkah'), jumlah: 'Rp10', orang })).toEqual([
+    expect(susun({ kamus, bahasa: 'id' }, 'narasi.tes.harta', { tirkah: istilah('tirkah', 'tirkah'), jumlah: 'Rp 10', orang })).toEqual([
       { jenis: 'teks', teks: 'Harta (' }, { jenis: 'istilah', istilah: 'tirkah', teks: 'tirkah' },
-      { jenis: 'teks', teks: ') Rp10 untuk ' }, orang, { jenis: 'teks', teks: '.' },
+      { jenis: 'teks', teks: ') Rp 10 untuk ' }, orang, { jenis: 'teks', teks: '.' },
     ]);
   });
   test('bahasa ar memakai ar; ar kosong → id', () => {

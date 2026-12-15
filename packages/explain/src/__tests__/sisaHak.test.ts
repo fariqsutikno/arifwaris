@@ -31,14 +31,14 @@ describe('babSisaHak — narasi jejak sisa_hak', () => {
     const bab = babSisaHak(langkahBuatan({ kelebihan: [], perOrang: { M1: { nominal: 40n * JUTA, sudahDiterima: 0n, sisaHak: 40n * JUTA } } }), sebutTes, penyusun);
     expect(teksBab(bab)).toEqual([
       'Sisa bagian setelah penerimaan di muka',
-      'Sebagian harta sudah diterima di muka. Bagian tiap orang tetap dihitung dari seluruh harta; yang sudah diterima dikurangkan dari bagian orangnya. Harta yang masih ada: Rp90.000.000.',
+      'Sebagian harta sudah diterima di muka. Bagian tiap orang tetap dihitung dari seluruh harta; yang sudah diterima dikurangkan dari bagian orangnya. Harta yang masih ada: Rp 90.000.000.',
     ]);
   });
 
   test('satu baris per kelebihan, disebut dengan nama dan angka rupiah', () => {
     const bab = babSisaHak(langkahBuatan(), sebutTes, penyusun);
     expect(bab.daftarBaris.map(keTeksBiasa)[1]).toBe(
-      'H1 sudah menerima Rp30.000.000, lebih dari bagiannya Rp20.000.000. Kelebihan ini perlu disepakati keluarga atau ditanyakan ke pengadilan.',
+      'H1 sudah menerima Rp 30.000.000, lebih dari bagiannya Rp 20.000.000. Kelebihan ini perlu disepakati keluarga atau ditanyakan ke pengadilan.',
     );
     expect(bab.daftarBaris[1]!.subjek).toEqual(['H1']);
   });
@@ -47,7 +47,7 @@ describe('babSisaHak — narasi jejak sisa_hak', () => {
     const bab = babSisaHak(langkahBuatan({
       perOrang: { H1: { nominal: 20n * JUTA, sudahDiterima: 10n * JUTA, sisaHak: 10n * JUTA }, M1: { nominal: 40n * JUTA, sudahDiterima: 0n, sisaHak: 40n * JUTA } }, kelebihan: [],
     }), sebutTes, penyusun);
-    expect(bab.daftarBaris.map(keTeksBiasa)[1]).toBe('H1: bagiannya Rp20.000.000, sudah menerima Rp10.000.000, jadi masih menerima Rp10.000.000.');
+    expect(bab.daftarBaris.map(keTeksBiasa)[1]).toBe('H1: bagiannya Rp 20.000.000, sudah menerima Rp 10.000.000, jadi masih menerima Rp 10.000.000.');
     expect(bab.daftarBaris).toHaveLength(2);
   });
 

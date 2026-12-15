@@ -33,10 +33,10 @@ describe('Penjelasan taqdir', () => {
     expect(penjelasan.daftarBagian[1]!.daftarBab).toHaveLength(4);
     expect(teksBagian(penjelasan, 1)[0]).toBe('Jika janin yang dikandung ibu lahir tidak hidup:');
     expect(teksBagian(penjelasan, 2)).toEqual([
-      'Ibu menerima bagian terkecilnya: 3/18 = Rp1.200.000.',
+      'Ibu menerima bagian terkecilnya: 3/18 = Rp 1.200.000.',
       'Saudara laki-laki kandung belum menerima apa pun: ia berbagi ashabah dengan janin yang jumlahnya tidak dibatasi, jadi bagiannya belum dapat dipastikan.',
       'Bagian janin yang dikandung ibu ditahan seluruhnya.',
-      'Ditahan (mauquf): 15/18 = Rp6.000.000.',
+      'Ditahan (mauquf): 15/18 = Rp 6.000.000.',
     ]);
   });
 
@@ -48,7 +48,7 @@ describe('Penjelasan taqdir', () => {
   });
 
   test('X5b [MLK]: setengah-setengah — "menerima", bukan "bagian terkecilnya"', () => {
-    expect(teksBagian(taqdir('X5b-MLK'), 1)[0]).toBe('Suami menerima: 21/48 = Rp3.150.000.');
+    expect(teksBagian(taqdir('X5b-MLK'), 1)[0]).toBe('Suami menerima: 21/48 = Rp 3.150.000.');
   });
 
   test('F1: mafqud ditahan; pembuka menyebut hukum asal hidup', () => {
@@ -87,7 +87,7 @@ describe('Penjelasan gharqa × taqdir (13.0b)', () => {
   test('[SYF] harta yang memuat haml menyebut bagian yang ditahan', () => {
     const teks = teksBagian(jelaskan('syafii'), 1);
     expect(teks).toContain('Bagian janin yang dikandung istri dari almarhum ditahan seluruhnya.');
-    expect(teks).toContain('Ditahan (mauquf): 63/72 = Rp6.300.000.');
+    expect(teks).toContain('Ditahan (mauquf): 63/72 = Rp 6.300.000.');
     expect(teks.some(baris => baris.includes('Kerabat'))).toBe(false);
   });
 

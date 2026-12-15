@@ -11,6 +11,7 @@ const dihentikan = vi.hoisted(() => ({ panggil: undefined as (() => void) | unde
 vi.mock('../hasil/rekamVideo', () => ({
   bisaMerekam: () => true,
   taksiranMb: () => 3,
+  namaBerkasRekaman: () => 'arif-waris-langkah-2026-12-16-0430.webm',
   mulaiRekam: vi.fn(async (_elemen: HTMLElement, saatDihentikan?: () => void) => { dihentikan.panggil = saatDihentikan; return { berhenti }; }),
   unduhVideo: (...argumen: unknown[]) => unduh(...argumen),
 }));
@@ -32,7 +33,7 @@ describe('rekam video', () => {
     for (let langkah = 0; langkah < 80; langkah++) await act(async () => { await vi.advanceTimersByTimeAsync(4000); });
     vi.useRealTimers();
     expect(berhenti).toHaveBeenCalled();
-    expect(unduh).toHaveBeenCalledWith(expect.any(Blob), 'langkah-demi-langkah.webm');
+    expect(unduh).toHaveBeenCalledWith(expect.any(Blob), 'arif-waris-langkah-2026-12-16-0430.webm');
     expect(mode().classList.contains('merekam')).toBe(false);
   });
 

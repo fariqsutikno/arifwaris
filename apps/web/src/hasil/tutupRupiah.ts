@@ -1,4 +1,4 @@
-// Mode "Sembunyikan nominal": narasi linimasa disusun di packages/explain sebagai teks jadi berisi "Rp120.000.000".
+// Mode "Sembunyikan nominal": narasi linimasa disusun di packages/explain sebagai teks jadi berisi "Rp 120.000.000".
 // Sebelum diputar (teks, sinema, takarir, suara), rupiah di semua kalimat diganti kata netral, supaya tak terbaca maupun terucap.
 
 import type { BarisPenjelasan, Linimasa, Potongan } from '@waris/explain';

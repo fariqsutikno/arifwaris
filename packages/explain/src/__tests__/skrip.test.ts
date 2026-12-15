@@ -26,13 +26,13 @@ describe('skrip harta: potongan melebihi harta (LAB-052, LAB-053)', () => {
   it('LAB-052: pengurangan memakai nilai terbayar, tanpa sisa negatif, lalu kalimat harta habis', () => {
     const teks = langkahDari(dengan({ kotor: 100n * JUTA, tajhiz: 60n * JUTA, hutang: 50n * JUTA, wasiat: 0n }), 'harta').map(teksNarasi).join('\n');
     expect(teks).not.toContain('−');
-    expect(teks).toContain('Harta Rp40.000.000 dikurangi utang Rp40.000.000, tersisa Rp0.');
+    expect(teks).toContain('Harta Rp 40.000.000 dikurangi utang Rp 40.000.000, tersisa Rp 0.');
     expect(teks).toContain('Harta habis untuk biaya jenazah dan utang, jadi tidak ada wasiat dan pembagian waris.');
   });
 
   it('LAB-053: wasiat di atas sisa disebut tak terpenuhi', () => {
     const teks = langkahDari(dengan({ kotor: 100n * JUTA, tajhiz: 0n, hutang: 0n, wasiat: 200n * JUTA }), 'harta').map(teksNarasi).join('\n');
-    expect(teks).toContain('Bagian wasiat di atas Rp100.000.000 tidak bisa dipenuhi dari tirkah.');
+    expect(teks).toContain('Bagian wasiat di atas Rp 100.000.000 tidak bisa dipenuhi dari tirkah.');
   });
 });
 
@@ -117,9 +117,9 @@ describe('skrip belajar kasus biasa', () => {
     const harta = langkahDari(caseNominal, 'harta');
     expect(jenisDari(harta)).toEqual(['peta', 'tanya', 'dasar', 'hitung', 'hitung', 'keluarga', 'hitung', 'hitung', 'jembatan']);
     const teks = harta.map(teksNarasi).join(' ');
-    expect(teks).toContain('Harta Rp150.000.000 dikurangi biaya jenazah Rp5.000.000, tersisa Rp145.000.000');
+    expect(teks).toContain('Harta Rp 150.000.000 dikurangi biaya jenazah Rp 5.000.000, tersisa Rp 145.000.000');
     expect(teks).toContain('melebihi batas 1/3');
-    expect(teks).toContain('Jadi yang dibagi kepada ahli waris: Rp80.000.000');
+    expect(teks).toContain('Jadi yang dibagi kepada ahli waris: Rp 80.000.000');
   });
 
   it('C16-23 (tashih dua kelompok): pengali bersama dicari, tiap kelompok dibagi', () => {

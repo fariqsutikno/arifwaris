@@ -33315,6 +33315,27 @@
    "id": "Di madzhab selain Syafi'i, sumbernya disebut di tiap titik yang berbeda.",
    "ar": null,
    "versiTerbit": 873
+  },
+  {
+   "kunci": "umum.lewati_ke_isi",
+   "halaman": "umum",
+   "id": "Lewati ke isi halaman",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "umum.menu_bawah",
+   "halaman": "umum",
+   "id": "Menu bawah",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "langkah.suara_tidak_tersedia",
+   "halaman": "langkah",
+   "id": "Suara: tidak tersedia",
+   "ar": null,
+   "versiTerbit": 873
   }
  ]
 }

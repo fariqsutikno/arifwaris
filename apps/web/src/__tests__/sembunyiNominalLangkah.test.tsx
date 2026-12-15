@@ -23,7 +23,7 @@ describe('Langkah demi langkah: sembunyikan nominal', () => {
     return teks;
   };
   it('rupiah tampil bila tidak disembunyikan, tak satu pun bila disembunyikan', () => {
-    expect(semuaTeks(false)).toMatch(/Rp\d/);
+    expect(semuaTeks(false)).toMatch(/Rp\s?\d/);
     expect(semuaTeks(true)).not.toMatch(/Rp\s?\d/);
   });
 });

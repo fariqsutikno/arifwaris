@@ -16,7 +16,7 @@ import { TampilanTeks } from './TampilanTeks';
 import type { RingkasanHasil } from './ringkasan';
 import { sorotKetukan, type DataPeran } from './ketukan';
 import { useSorot, type SorotLangkah } from './sorot';
-import { bisaMerekam, mulaiRekam, taksiranMb, unduhVideo, type Rekaman } from './rekamVideo';
+import { bisaMerekam, mulaiRekam, taksiranMb, unduhVideo, namaBerkasRekaman, type Rekaman } from './rekamVideo';
 import { babakDi, selSampai, urutanLinimasa, visualTerakhir, type PeragaBabak } from './urutanLinimasa';
 import { bacaMentah, simpanMentah } from '../penyimpanan';
 import { angka, t } from '../terjemah';
@@ -132,7 +132,7 @@ export function LangkahDemiLangkah({ linimasa: linimasaAsli, babak, ringkasanAkh
   const akhiriRekaman = async () => {
     const berjalan = rekaman.current;
     rekaman.current = null; setMerekam(false);
-    if (berjalan) unduhVideo(await berjalan.berhenti(), 'langkah-demi-langkah.webm');
+    if (berjalan) unduhVideo(await berjalan.berhenti(), namaBerkasRekaman(new Date()));
   };
   const akhiriRekamanTerbaru = useRef(akhiriRekaman);
   akhiriRekamanTerbaru.current = akhiriRekaman;
@@ -243,7 +243,7 @@ export function LangkahDemiLangkah({ linimasa: linimasaAsli, babak, ringkasanAkh
           {!sinema && <button type="button" className="baris-lainnya" onClick={() => { setSemua(true); setLainnyaTerbuka(false); }}>{t('langkah.tampilkan_semua')}</button>}
           {sinema && <>
             <button type="button" className="baris-lainnya" onClick={gantiKecepatan}>{t('langkah.kecepatan', { kali: angka(String(kecepatan)) })}</button>
-            <button type="button" className="baris-lainnya" aria-pressed={suaraNyala} aria-label={t('langkah.suara_nama')} onClick={gantiSuara}>{suaraNyala ? t('langkah.suara_nyala') : t('langkah.suara_mati')}</button>
+            <button type="button" className="baris-lainnya" aria-pressed={suaraNyala} aria-label={t('langkah.suara_nama')} onClick={gantiSuara}>{!adaSuara ? t('langkah.suara_tidak_tersedia') : suaraNyala ? t('langkah.suara_nyala') : t('langkah.suara_mati')}</button>
             {!adaSuara && <p className="catatan-lainnya">{t('langkah.suara_tak_ada')}</p>}
             <button type="button" className="baris-lainnya" onClick={() => { setLapisan('pohon'); setLainnyaTerbuka(false); }}>{t('langkah.lihat_pohon')}</button>
             {babak.length > 0 && <button type="button" className="baris-lainnya" onClick={() => { setLapisan('tabel'); setLainnyaTerbuka(false); }}>{t('langkah.lihat_tabel')}</button>}

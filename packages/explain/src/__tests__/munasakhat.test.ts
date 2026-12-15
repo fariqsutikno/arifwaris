@@ -63,7 +63,7 @@ describe('M2 — penjelasan munasakhat', () => {
 
   test('nominal hanya dari harta mayit pertama', () => {
     const e2 = jelaskanKasus({ ...M2.input, dasar: { ...M2.input.dasar, tirkah: { kotor: 72_000_000n, tajhiz: 0n, hutang: 0n, wasiat: 0n } } });
-    expect(daftarTeks(e2, 3).slice(1)).toEqual(['Istri: 16/72 (diringkas 2/9) = Rp16.000.000.', 'Anak laki-laki: 56/72 (diringkas 7/9) = Rp56.000.000.']);
+    expect(daftarTeks(e2, 3).slice(1)).toEqual(['Istri: 16/72 (diringkas 2/9) = Rp 16.000.000.', 'Anak laki-laki: 56/72 (diringkas 7/9) = Rp 56.000.000.']);
     expect(e2.daftarBagian[2]!.daftarBab.some(babIni => babIni.judul.includes('Menghitung harta'))).toBe(false);
   });
 });
