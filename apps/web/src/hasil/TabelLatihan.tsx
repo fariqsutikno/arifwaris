@@ -7,6 +7,7 @@
 
 import { Fragment, useEffect, useRef, useState } from 'react';
 import { Confetti } from '../ui/Confetti';
+import { fpb } from '@waris/math';
 import { DialogKonfirmasi } from '../ui/Dialog';
 import { BantuanKolom } from './BantuanKolom';
 import { kalimatPetunjuk } from './kalimatPetunjuk';
@@ -17,6 +18,13 @@ import { jenisDari } from '../checklist';
 import { bacaIsianSoal, hapusIsianSoal, hitungTerisi, simpanIsianSoal } from '../isianSoal';
 import { LABEL_SEHARI } from '../konten/ahliWaris';
 import { ID_BARIS_MAUQUF, INDEKS_KONTRAS, nilaiSemuaKolom, petunjukKolom, PILIHAN_BAGIAN, putusanLatihan, type BarisSoal, type HasilNilai, type IsianTabel, type Jangkar, type KolomSoal, type KonteksPetunjuk, type ModeSoal, type PercobaanTabel, type TabelSoal } from '@waris/latihan';
+
+// Id kolom tabel soal biasa (packages/latihan/src/tabel/susunBiasa.ts).
+const ID_KOLOM_BAGIAN = 'bagian';
+const ID_KOLOM_ASHL = 'ashl';
+const ID_KOLOM_AKHIR = 'akhir';
+// Nama kelompok dari engine untuk akdariyyah (packages/engine, tabel.baris[].kelompok).
+const KELOMPOK_AKDARIYYAH = 'AKDARIYYAH';
 
 interface Props {
   tabel: TabelSoal;
@@ -183,19 +191,24 @@ export function TabelLatihan({ tabel, mode, jangkar, saatPercobaan, terbuka, ban
   };
 
   // B4: baris berurutan yang satu kelompok engine dan dipilih sama oleh pelajar bergabung langsung.
+  // LAT-020: setelah kuncinya terbuka, kolom Bagian ikut bergabung (akdariyyah: 2/3 satu sel bersama kakek dan saudari), kelompoknya sama dengan kolom Asal masalah.
+  // Saat masih diisi, tiap baris punya pilihannya sendiri, jadi tidak digabung.
   const rentangGabung = (kolom: KolomSoal): Map<number, number> => {
     const rentang = new Map<number, number>();
-    if (!kolom.gabungDari) return rentang;
+    const kolomBagian = kolom.id === ID_KOLOM_BAGIAN;
+    const idPilihan = kolom.gabungDari ?? (kolomBagian && kolomTerbuka(kolom.id) ? kolom.id : undefined);
+    if (!idPilihan) return rentang;
+    const idKelompok = kolomBagian ? ID_KOLOM_ASHL : kolom.id;
     const kelas = (baris: BarisSoal) => {
-      const bagian = bagianDipilih(baris, kolom.gabungDari!);
+      const bagian = bagianDipilih(baris, idPilihan);
       return !bagian || bagian === BAGIAN_TERHALANG ? undefined : adalahAshabah(bagian) ? 'ashabah' : bagian;
     };
     for (let awal = 0; awal < tabel.baris.length; awal++) {
-      const kelompok = tabel.baris[awal]!.kelompok[kolom.id];
+      const kelompok = tabel.baris[awal]!.kelompok[idKelompok];
       const jenis = kelas(tabel.baris[awal]!);
       if (kelompok === undefined || jenis === undefined) continue;
       let akhir = awal + 1;
-      while (akhir < tabel.baris.length && tabel.baris[akhir]!.kelompok[kolom.id] === kelompok && kelas(tabel.baris[akhir]!) === jenis) akhir++;
+      while (akhir < tabel.baris.length && tabel.baris[akhir]!.kelompok[idKelompok] === kelompok && kelas(tabel.baris[akhir]!) === jenis) akhir++;
       if (akhir - awal > 1) { rentang.set(awal, akhir - awal); awal = akhir - 1; }
     }
     return rentang;
@@ -242,6 +255,19 @@ export function TabelLatihan({ tabel, mode, jangkar, saatPercobaan, terbuka, ban
     return <>{kotakAngka(diisi, gabung ? `${judul(kolom)} ${t('hitung.tabel.bersama')}` : label, nilai => isiPilihan(baris.id, kolom.id, nilai))}{bersama}</>;
   }
 
+  /** [R08-5] akdariyyah: 2/3 digabung lalu dibagi ulang 2 : 1 antara kakek dan saudari; angka dari kolom saham akhir. */
+  function catatanAkdariyyah(kolom: KolomSoal, indeks: number, span: number) {
+    const kolomAkhir = tabel.kolom.find(lain => lain.id === ID_KOLOM_AKHIR);
+    const anggota = tabel.baris.slice(indeks, indeks + span);
+    if (kolom.id !== ID_KOLOM_BAGIAN || !kolomTerbuka(kolom.id) || anggota[0]!.kelompok[ID_KOLOM_ASHL] !== KELOMPOK_AKDARIYYAH || kolomAkhir?.kepala === undefined) return null;
+    const saham = anggota.map(baris => BigInt(baris.kunci[ID_KOLOM_AKHIR]!));
+    const faktor = saham.reduce((a, b) => fpb(a, b));
+    return <span className="bersama">{t('hitung.tabel.akdariyyah_dibagi_ulang', {
+      rasio: saham.map(isi => String(isi / faktor)).join(' : '), total: String(kolomAkhir.kepala),
+      rincian: anggota.map((baris, urut) => `${namaBaris(baris)} ${saham[urut]}`).join(', '),
+    })}</span>;
+  }
+
   function sel(kolom: KolomSoal, indeks: number, rentang: Map<number, number>, terlewat: Set<number>) {
     if (terlewat.has(indeks)) return null;
     const span = rentang.get(indeks) ?? 1;
@@ -250,7 +276,7 @@ export function TabelLatihan({ tabel, mode, jangkar, saatPercobaan, terbuka, ban
     const kunciGabung = `${kolom.id}|${indeks}|${span}`;
     const baru = span > 1 && !sudahBergabung.current.has(kunciGabung);
     const kelas = [tandai.has(`${kolom.id}|${baris.id}`) && 'keliru', baru && 'baru-gabung'].filter(Boolean).join(' ');
-    return <td key={kolom.id} className={kelas || undefined} rowSpan={span > 1 ? span : undefined}>{isiSel(baris, kolom, span > 1)}</td>;
+    return <td key={kolom.id} className={kelas || undefined} rowSpan={span > 1 ? span : undefined}>{isiSel(baris, kolom, span > 1)}{span > 1 && catatanAkdariyyah(kolom, indeks, span)}</td>;
   }
 
   const rentangPerKolom = new Map(tabel.kolom.map(kolom => [kolom.id, rentangGabung(kolom)]));

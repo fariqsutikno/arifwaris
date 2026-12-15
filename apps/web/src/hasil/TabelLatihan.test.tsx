@@ -22,6 +22,11 @@ const tabelTerhalang = tabelDari({ idPewaris: 'D', pernikahan: [], orang: {
   D: orang('D', 'L', { statusHidup: 'wafat', idAyah: 'A', idIbu: 'I' }), A: orang('A', 'L'), I: orang('I', 'P'),
   K: orang('K', 'L', { idAyah: 'A', idIbu: 'I' }) } });
 
+// Akdariyyah: suami, ibu, kakek, saudari kandung; kakek dan saudari berbagi 2/3 (R08-5).
+const tabelAkdariyyah = tabelDari({ idPewaris: 'D', pernikahan: [{ idSuami: 'H', idIstri: 'D', status: 'utuh' }], orang: {
+  D: orang('D', 'P', { statusHidup: 'wafat', idAyah: 'A', idIbu: 'I' }), H: orang('H', 'L'), I: orang('I', 'P'),
+  A: orang('A', 'L', { statusHidup: 'wafat', idAyah: 'K' }), K: orang('K', 'L'), S: orang('S', 'P', { idAyah: 'A', idIbu: 'I' }) } });
+
 const saatPercobaan = vi.fn(), saatPetunjuk = vi.fn(), saatBukaKolom = vi.fn();
 const percobaanKe = (n: number) => saatPercobaan.mock.calls[n]![0] as PercobaanTabel;
 // Acak = 0 → jangkar = sel "Asal masalah" Istri (calon pertama): terisi 1.
@@ -216,6 +221,15 @@ describe('TabelLatihan — soal biasa', () => {
     expect(gabung).toBeTruthy();
     expect(gabung.textContent).toContain('bersama');
     expect(gabung.classList.contains('baru-gabung')).toBe(true);
+  });
+
+  it('LAT-020: kunci terbuka, bagian bersama kakek dan saudari satu sel 2/3 berlabel bersama', () => {
+    tampilkan(tabelAkdariyyah, true);
+    const gabung = [...document.querySelectorAll('td[rowspan="2"]')].filter(sel => sel.textContent?.includes('2/3'));
+    expect(gabung).toHaveLength(1);
+    expect(gabung[0]!.textContent).toContain('bersama');
+    expect(document.body.textContent?.match(/2\/3/g)).toHaveLength(1);
+    expect(gabung[0]!.textContent).toMatch(/Digabung lalu dibagi ulang 2 : 1; dari 27 bagian .+ 8, .+ 4\./);
   });
 
   it('Terhalang → saham 0 otomatis dan tak bisa diisi', () => {

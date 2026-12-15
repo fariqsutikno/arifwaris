@@ -33154,6 +33154,13 @@
    "id": "Terpanjangmu {jumlah} hari",
    "ar": null,
    "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.tabel.akdariyyah_dibagi_ulang",
+   "halaman": "hitung",
+   "id": "Digabung lalu dibagi ulang {rasio}; dari {total} bagian {rincian}.",
+   "ar": null,
+   "versiTerbit": 873
   }
  ]
 }
