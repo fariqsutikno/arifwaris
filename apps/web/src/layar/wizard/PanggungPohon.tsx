@@ -46,7 +46,7 @@ export function PanggungPohon({ kasus, ubah, maksPerBaris, saatPilihOrang }: Pro
       )}
       <RingkasanSamping kasus={kasus} />
       {/* Portal ke body: bar bawah dan dok wizard punya konteks tumpukan sendiri dan akan menutupi dialog bila ikut di dalamnya. */}
-      {kasus && lengkap && createPortal(<PohonLayarPenuh pohon={<PohonSusunan kasus={kasus} skalaMaks={1} maksPerBaris={MAKS_PER_BARIS_LENGKAP} tanpaPratinjau />} saatTutup={() => setLengkap(false)} />, document.body)}
+      {kasus && lengkap && createPortal(<PohonLayarPenuh pohon={<PohonSusunan kasus={kasus} skalaMaks={1} maksPerBaris={MAKS_PER_BARIS_LENGKAP} tanpaPratinjau />} saatTutup={() => setLengkap(false)} bisaKetukOrang={false} />, document.body)}
     </>
   );
 }

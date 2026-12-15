@@ -33441,6 +33441,34 @@
    "id": "Semua jumlah dalam rupiah. Untuk emas, dolar, atau barang lain, isi nilai setaranya dalam rupiah.",
    "ar": null,
    "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.kondisi_pilih_orang",
+   "halaman": "hitung",
+   "id": "Belum ada orang yang dicentang, jadi pilihan ini tidak berpengaruh. Centang orangnya, atau hilangkan centang di atas.",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.petunjuk_pohon_layar_penuh_baca",
+   "halaman": "hitung",
+   "id": "Geser untuk menggerakkan, roda tetikus atau tombol + dan − untuk zoom.",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.petunjuk_pohon_layar_penuh_sentuh_baca",
+   "halaman": "hitung",
+   "id": "Seret untuk menggerakkan, cubit dengan dua jari atau tombol + dan − untuk zoom.",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.pohon.kelamin_berdampak",
+   "halaman": "hitung",
+   "id": "Mengubah jenis kelamin dapat mengubah bagian yang diterima orang ini dan ahli waris lain.",
+   "ar": null,
+   "versiTerbit": 873
   }
  ]
 }

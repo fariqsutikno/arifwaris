@@ -112,6 +112,7 @@ function DialogUbahOrang({ kasus, idOrang, saatBatal, saatSelesai }: { kasus: Ka
           ))}
         </div>
       )}
+      {jenisKelamin !== orang.jenisKelamin && <p className="kecil redup" role="status">{t('hitung.pohon.kelamin_berdampak')}</p>}
       {!orang.penghubung && <button type="button" className="tautan-teks" onClick={() => setDiKeadaan(true)}>{t('hitung.pohon.ubah_keadaan')}</button>}
     </DialogKonfirmasi>
   );

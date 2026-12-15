@@ -36,9 +36,11 @@ interface Props {
   saatSembunyi?: () => void;
   saatEkspor?: () => void;
   saatTutup: () => void;
+  /** false bila ketukan pada orang tidak membuka apa pun (pohon di wizard): petunjuk tak menjanjikannya (LAB-083). */
+  bisaKetukOrang?: boolean;
 }
 
-export function PohonLayarPenuh({ pohon, zoomAwal = 1, legenda, sembunyiNominal, saatSembunyi, saatEkspor, saatTutup }: Props) {
+export function PohonLayarPenuh({ pohon, zoomAwal = 1, legenda, sembunyiNominal, saatSembunyi, saatEkspor, saatTutup, bisaKetukOrang = true }: Props) {
   useKunciGulir();
   const panggung = useRef<HTMLDivElement>(null);
   const isi = useRef<HTMLDivElement>(null);
@@ -160,7 +162,9 @@ export function PohonLayarPenuh({ pohon, zoomAwal = 1, legenda, sembunyiNominal,
         onPointerDown={mulaiSeret} onPointerMove={gerakSeret} onPointerUp={selesaiSeret} onPointerCancel={selesaiSeret}>
         <div className="pohon-penuh-isi" ref={isi} style={{ transform: `translate(${pos.x}px, ${pos.y}px) scale(${pos.z})` }}>{pohon}</div>
         {legenda && <div className="pohon-penuh-legenda">{legenda}</div>}
-        <p className="pohon-penuh-petunjuk">{layarSentuh() ? t('hitung.petunjuk_pohon_layar_penuh_sentuh') : t('hitung.petunjuk_pohon_layar_penuh')}</p>
+        <p className="pohon-penuh-petunjuk">{layarSentuh()
+          ? (bisaKetukOrang ? t('hitung.petunjuk_pohon_layar_penuh_sentuh') : t('hitung.petunjuk_pohon_layar_penuh_sentuh_baca'))
+          : (bisaKetukOrang ? t('hitung.petunjuk_pohon_layar_penuh') : t('hitung.petunjuk_pohon_layar_penuh_baca'))}</p>
       </div>
     </div>
   );
