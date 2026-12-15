@@ -35,7 +35,7 @@ interface Props {
 type Tampilan = 'teks' | 'sinema';
 const KUNCI_TAMPILAN = 'arif-waris:langkah-tampilan';
 const KUNCI_KECEPATAN = 'arif-waris:langkah-kecepatan';
-const KECEPATAN = [1, 1.25, 1.5, 0.75] as const;
+const KECEPATAN = [1, 1.25, 1.5, 0.75, 0.5] as const; // HSL-120: 0,5x untuk langkah berangka padat
 /** Setelah satu langkah selesai dibacakan, jeda sebentar sebelum langkah berikutnya. */
 const JEDA_ANTAR_LANGKAH_MS = 700;
 const DIAM_SEBELUM_MEMUDAR_MS = 3000;

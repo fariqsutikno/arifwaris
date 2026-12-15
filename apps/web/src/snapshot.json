@@ -16764,7 +16764,7 @@
   {
    "kunci": "narasi.munasakhat.judul.hasil_akhir",
    "halaman": "narasi",
-   "id": "Hasil akhir",
+   "id": "Hasil akhir seluruh keluarga",
    "ar": null,
    "versiTerbit": 873
   },
@@ -33334,6 +33334,13 @@
    "kunci": "langkah.suara_tidak_tersedia",
    "halaman": "langkah",
    "id": "Suara: tidak tersedia",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "narasi.umum.selisih_pembulatan_rupiah",
+   "halaman": "narasi",
+   "id": "Selisih pembulatan {selisih}, belum dibagikan.",
    "ar": null,
    "versiTerbit": 873
   }

@@ -9,7 +9,7 @@ import { rupiah } from './format.js';
 import { jelaskan, type BabPenjelasan } from './narasi.js';
 import { labelPeran, urutanKe } from './people.js';
 import {
-  gabungDan, buatBaris, kalimat, susun, tekankan, teksKamus, type BarisPenjelasan, type Kamus, type Penyusun, type Potongan, type Sisipan,
+  gabungDan, kalimatSelisihPembulatan, buatBaris, kalimat, susun, tekankan, teksKamus, type BarisPenjelasan, type Kamus, type Penyusun, type Potongan, type Sisipan,
 } from './segments.js';
 import { istilahNarasi } from './terms.js';
 
@@ -173,9 +173,7 @@ export function hasilAkhir(hasil: HasilOk, sebut: (id: IdOrang) => Potongan, pen
       .concat(kalimat`${teksTujuanSisa(penyusun, sisa.tujuan)}.`), ['R09-9']), 'perhatian'));
   }
   if (tampilkanNominal && pembulatan.sisaPembulatan > 0n) {
-    daftarBaris.push(buatBaris(susun(penyusun, 'narasi.umum.selisih_pembulatan', {
-      selisih: rupiah(pembulatan.sisaPembulatan), satuan: rupiah(pembulatan.satuan),
-    })));
+    daftarBaris.push(buatBaris(kalimatSelisihPembulatan(penyusun, pembulatan)));
   }
   return { judul: judulMunasakhat(penyusun, 'judul.hasil_akhir'), daftarBab: [{ judul: judulMunasakhat(penyusun, 'judul.bagian_akhir'), daftarBaris }] };
 }

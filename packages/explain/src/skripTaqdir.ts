@@ -9,7 +9,7 @@ import {
   JENIS_SUMBER, adaKemungkinanLuar, barisPemberian, daftarSumber, namaMadzhab, refsPemberian, teksTaqdir, type TaqdirOk,
 } from './kasusKhusus.js';
 import { sebutPenerima } from './munasakhat.js';
-import { barisSkrip, buatBaris, denganHitungan, gabungDan, kalimat, labelHitung, susun, teksKamus, tekankan, type BarisPenjelasan, type JenisLangkah, type Penyusun, type Potongan, type Sisipan } from './segments.js';
+import { barisSkrip, buatBaris, kalimatSelisihPembulatan, denganHitungan, gabungDan, kalimat, labelHitung, susun, teksKamus, tekankan, type BarisPenjelasan, type JenisLangkah, type Penyusun, type Potongan, type Sisipan } from './segments.js';
 import { istilahNarasi } from './terms.js';
 
 type Sebut = (id: IdOrang) => Potongan;
@@ -90,7 +90,7 @@ export function babPemberianSkrip(hasil: TaqdirOk, sebut: Sebut, penyusun: Penyu
     daftarBaris.push(tekankan({ ...buatBaris(kalimatTahan, refsPemberian(hasil)), jenis: 'hitung', papan: kalimatTahan }, 'perhatian'));
   }
   if (tampilkanNominal && hasil.pembulatan.sisaPembulatan > 0n) {
-    const kalimatSelisih = susun(penyusun, 'narasi.umum.selisih_pembulatan', { selisih: rupiah(hasil.pembulatan.sisaPembulatan), satuan: rupiah(hasil.pembulatan.satuan) });
+    const kalimatSelisih = kalimatSelisihPembulatan(penyusun, hasil.pembulatan);
     daftarBaris.push(denganHitungan({ ...buatBaris(kalimatSelisih), jenis: 'hitung', papan: kalimatSelisih }, labelHitung(penyusun, 'selisih_pembulatan'), rupiah(hasil.pembulatan.sisaPembulatan)));
   }
   const sisipan = { diberikan: hasil.jamiah - hasil.mauquf, ditahan: hasil.mauquf, jamiah: hasil.jamiah };

@@ -8,7 +8,7 @@ import { rupiah } from './format.js';
 import {
   AWALAN_SISA, sebutPenerima, urutanWafatSebenarnya, type HasilMunasakhatOk, type LangkahGabungan,
 } from './munasakhat.js';
-import { barisSkrip, buatBaris, denganHitungan, gabungDan, kalimat, labelHitung, susun, teksKamus, tekankan, type BarisPenjelasan, type JenisLangkah, type Penyusun, type Potongan, type Sisipan } from './segments.js';
+import { barisSkrip, buatBaris, kalimatSelisihPembulatan, denganHitungan, gabungDan, kalimat, labelHitung, susun, teksKamus, tekankan, type BarisPenjelasan, type JenisLangkah, type Penyusun, type Potongan, type Sisipan } from './segments.js';
 import { istilahNarasi } from './terms.js';
 
 type Sebut = (id: IdOrang) => Potongan;
@@ -135,7 +135,7 @@ export function babAkhirSkrip(hasil: HasilMunasakhatOk, sebut: Sebut, penyusun: 
     daftarBaris.push(tekankan({ ...buatBaris(kalimatSisa, ['R09-9']), jenis: 'hitung', papan: kalimatSisa }, 'perhatian'));
   }
   if (tampilkanNominal && pembulatan.sisaPembulatan > 0n) {
-    const kalimatSelisih = susun(penyusun, 'narasi.umum.selisih_pembulatan', { selisih: rupiah(pembulatan.sisaPembulatan), satuan: rupiah(pembulatan.satuan) });
+    const kalimatSelisih = kalimatSelisihPembulatan(penyusun, pembulatan);
     daftarBaris.push(denganHitungan({ ...buatBaris(kalimatSelisih), jenis: 'hitung', papan: kalimatSelisih }, labelHitung(penyusun, 'selisih_pembulatan'), rupiah(pembulatan.sisaPembulatan)));
   }
   const rincian = gabungDan(penyusun, Object.entries(diringkas ? ikhtishar.saham : hasil.saham).filter(([, saham]) => saham > 0n)

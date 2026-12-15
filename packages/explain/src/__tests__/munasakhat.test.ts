@@ -20,7 +20,7 @@ describe('M2 — penjelasan munasakhat', () => {
 
   test('susunan bagian: pembukaan, tiap mayit, hasil akhir', () => {
     expect(e.daftarBagian.map(potonganIni => potonganIni.judul)).toEqual([
-      'Kematian berantai', 'Pembagian harta almarhum', 'Bagian anak perempuan diteruskan', 'Hasil akhir',
+      'Kematian berantai', 'Pembagian harta almarhum', 'Bagian anak perempuan diteruskan', 'Hasil akhir seluruh keluarga',
     ]);
   });
 

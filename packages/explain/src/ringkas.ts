@@ -8,7 +8,7 @@ import { hartaHabis, sebutKelompok, sebutSemua, type Konteks } from './context.j
 import { rupiah } from './format.js';
 import { babSisaHakDariKonteks } from './sisaHak.js';
 import { narasiNisab } from './nisab.js';
-import { buatBaris, kalimat, susun, teksKamus, type BarisPenjelasan, type Potongan, type Sisipan } from './segments.js';
+import { buatBaris, kalimatSelisihPembulatan, kalimat, susun, teksKamus, type BarisPenjelasan, type Potongan, type Sisipan } from './segments.js';
 import { istilah, istilahNarasi, type IdIstilah } from './terms.js';
 
 export function babRingkas(konteks: Konteks): Bab[] {
@@ -200,9 +200,7 @@ function babHasil(konteks: Konteks): Bab {
     }
   }
   if (konteks.tampilkanNominal && pembulatan.sisaPembulatan > 0n) {
-    daftarBaris.push(buatBaris(susun(konteks.penyusun, 'narasi.umum.selisih_pembulatan', {
-      selisih: rupiah(pembulatan.sisaPembulatan), satuan: rupiah(pembulatan.satuan),
-    })));
+    daftarBaris.push(buatBaris(kalimatSelisihPembulatan(konteks.penyusun, pembulatan)));
   }
   return { judul: judulRingkas(konteks, 'hasil.judul'), daftarBaris };
 }

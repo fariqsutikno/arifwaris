@@ -5,6 +5,7 @@
 
 import type { IdOrang } from '@waris/engine';
 import type { Pecahan } from '@waris/math';
+import { rupiah } from './format.js';
 import type { IdIstilah } from './terms.js';
 
 /**
@@ -93,6 +94,14 @@ export function susun(penyusun: Penyusun, kunci: string, sisipan: Record<string,
   const daftarTeks = bagian.filter((_, i) => i % 2 === 0);
   const daftarSisipan = bagian.filter((_, i) => i % 2 === 1).map(nama => sisipan[nama]!);
   return kalimat(Object.assign([...daftarTeks], { raw: daftarTeks }) as TemplateStringsArray, ...daftarSisipan);
+}
+
+/** Satuan 1 = pembulatan ke rupiah: "(per Rp1)" tak bermakna bagi awam (HSL-122), jadi dibuang. */
+export function kalimatSelisihPembulatan(penyusun: Penyusun, pembulatan: { sisaPembulatan: bigint; satuan: bigint }): Potongan[] {
+  const selisih = rupiah(pembulatan.sisaPembulatan);
+  return pembulatan.satuan > 1n
+    ? susun(penyusun, 'narasi.umum.selisih_pembulatan', { selisih, satuan: rupiah(pembulatan.satuan) })
+    : susun(penyusun, 'narasi.umum.selisih_pembulatan_rupiah', { selisih });
 }
 
 /** Teks polos dari kamus (judul bab, label, penggalan yang dipilih kode). */

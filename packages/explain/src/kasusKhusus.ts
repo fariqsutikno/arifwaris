@@ -8,7 +8,7 @@ import type { DuniaTaqdir, GrafKeluarga, HartaGharqa, HasilGharqa, HasilTaqdir, 
 import { rupiah } from './format.js';
 import type { BagianMunasakhat } from './munasakhat.js';
 import { labelPeran, urutanKe } from './people.js';
-import { buatBaris, gabungDan, kalimat, susun, tekankan, teksKamus, type BarisPenjelasan, type Kamus, type Penyusun, type Potongan, type Sisipan } from './segments.js';
+import { buatBaris, kalimatSelisihPembulatan, gabungDan, kalimat, susun, tekankan, teksKamus, type BarisPenjelasan, type Kamus, type Penyusun, type Potongan, type Sisipan } from './segments.js';
 import { istilahNarasi } from './terms.js';
 
 export type TaqdirOk = Extract<HasilTaqdir, { status: 'OK' }>;
@@ -85,7 +85,7 @@ function pembagianSekarang(hasil: TaqdirOk, sebut: Sebut, penyusun: Penyusun): B
     ? taqdir(penyusun, 'pemberian.mauquf', { mauquf: istilahNarasi(penyusun, 'mauquf') }).concat(kalimat` ${hasil.mauquf}/${hasil.jamiah}${teksNominal(hasil.nominalMauquf)}.`)
     : taqdir(penyusun, 'pemberian.tanpa_mauquf'), refsPemberian(hasil)), 'perhatian'));
   if (tampilkanNominal && hasil.pembulatan.sisaPembulatan > 0n) {
-    daftarBaris.push(buatBaris(susun(penyusun, 'narasi.umum.selisih_pembulatan', { selisih: rupiah(hasil.pembulatan.sisaPembulatan), satuan: rupiah(hasil.pembulatan.satuan) })));
+    daftarBaris.push(buatBaris(kalimatSelisihPembulatan(penyusun, hasil.pembulatan)));
   }
   return { judul: teksKamus(penyusun, 'narasi.taqdir.judul.dibagi_sekarang'), daftarBab: [{ judul: teksKamus(penyusun, 'narasi.taqdir.judul.bagian_sekarang'), daftarBaris }] };
 }
