@@ -805,7 +805,8 @@ a.aw-btn{text-decoration:none;color:inherit}
 /* Nav bawah (HP): lima menu utama selalu satu ketukan jempol; bar aksi layar ikut naik di atasnya. */
 :root{--tinggi-nav-bawah:0px}
 .nav-bawah{display:none}
-@media (max-width:720px){
+/* [VIS-002/003] Di bawah 1100px (<=1099) menu utama tidak muat di header (tablet potret, laptop kecil): pakai dok bawah. */
+@media (max-width:1099px){
   :root{--tinggi-nav-bawah:64px}
   body{padding-bottom:calc(var(--tinggi-nav-bawah) + env(safe-area-inset-bottom,0px))}
   .kepala-nav{display:none}
@@ -1110,7 +1111,7 @@ summary.kepala-bulat::after{position:absolute;top:12px;inset-inline-end:14px}
 .dok-faq:hover{transform:translate(-1px,-1px);box-shadow:3px 3px 0 var(--outline)}
 .dok a:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
 body:has(.bar-bawah) .dok{bottom:88px}   /* di atas bar bawah wizard, tidak menutup tombol Lanjut */
-@media (max-width:720px){.dok{display:none}}
+@media (max-width:1099px){.dok{display:none}}
 .dok-lapor{padding:2px 6px;border-radius:6px;background:var(--surface-raised);color:var(--ink-muted);font:600 12px var(--font-sans);text-decoration:underline;opacity:.85}
 .dok-lapor:hover{color:var(--ink);opacity:1}
 

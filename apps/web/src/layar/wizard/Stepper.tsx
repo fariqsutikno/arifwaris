@@ -17,7 +17,7 @@ export function Stepper({ langkahAktif, terjauh, saatPilih }: Props) {
         return (
           <button key={nama} type="button" className={sudahLengkap ? 'stepper-item kelar' : 'stepper-item'} disabled={langkah > terjauh}
             aria-current={adalahAktif ? 'step' : undefined} onClick={() => saatPilih(langkah)}>
-            <b aria-hidden="true">{sudahLengkap ? '✓' : langkah === LANGKAH_HASIL ? '★' : angka(String(langkah))}</b>{nama}
+            <b aria-hidden="true">{sudahLengkap ? '✓' : langkah === LANGKAH_HASIL ? '★' : angka(String(langkah))}</b><span className="nama-langkah">{nama}</span>
           </button>
         );
       })}
