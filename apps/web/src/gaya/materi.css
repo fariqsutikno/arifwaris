@@ -141,6 +141,8 @@ a.tautan-bab:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
 
 /* peta bab: pohon bercabang di layar lebar, menurun di HP */
 .peta-bab{margin:0 0 28px;padding:20px 16px;border-radius:24px;background:var(--krem);overflow-x:auto}
+/* [VIS-026] bayangan tepi: sisi yang masih bisa digulir kelihatan */
+.peta-bab:not(.menurun){background:linear-gradient(to right,var(--krem) 30%,transparent) left center/32px 100% no-repeat local,linear-gradient(to left,var(--krem) 30%,transparent) right center/32px 100% no-repeat local,radial-gradient(farthest-side at 0 50%,rgba(20,24,26,.2),transparent) left center/12px 100% no-repeat scroll,radial-gradient(farthest-side at 100% 50%,rgba(20,24,26,.2),transparent) right center/12px 100% no-repeat scroll,var(--krem)}
 .pohon,.pohon ul{margin:0;padding:0;list-style:none}
 .pohon{display:flex;width:max-content;min-width:100%;justify-content:center;margin:0 auto}
 .pohon ul{position:relative;display:flex;justify-content:center;padding-top:22px}

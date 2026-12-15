@@ -6,6 +6,9 @@ import { t } from '../terjemah';
 import { Ikon } from './Ikon';
 import { PeringatanPenyimpanan } from './PeringatanPenyimpanan';
 
+/** Spanduk menimpa konten layar; sesudah ini hilang sendiri (kontennya sudah di cache, muat berikutnya otomatis memakainya). VIS-028 */
+const SPANDUK_HILANG_MS = 15_000;
+
 export function PembaruanKonten() {
   const [ada, setAda] = useState(false);
   useEffect(() => {
@@ -13,6 +16,11 @@ export function PembaruanKonten() {
     window.addEventListener(PERISTIWA_KONTEN_BARU, tandai);
     return () => window.removeEventListener(PERISTIWA_KONTEN_BARU, tandai);
   }, []);
+  useEffect(() => {
+    if (!ada) return;
+    const jam = window.setTimeout(() => setAda(false), SPANDUK_HILANG_MS);
+    return () => window.clearTimeout(jam);
+  }, [ada]);
   if (!ada) return <PeringatanPenyimpanan />;
   return (
     <>
