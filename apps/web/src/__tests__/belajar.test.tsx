@@ -2,6 +2,7 @@ import { fireEvent, render, screen } from '@testing-library/react';
 import { expect, it } from 'vitest';
 import { RUJUKAN } from '@waris/content';
 import { glosarium } from '../konten/sumber';
+import { judulBab } from '../konten/judulBab';
 import { Glosarium } from '../layar/belajar/Glosarium';
 import { KATEGORI_RUJUKAN, Rujukan } from '../layar/rujukan/Rujukan';
 
@@ -84,9 +85,9 @@ it('rujukan: kategori memakai baris tab (tanpa sidebar); filter bab menyempitkan
   const bab = [...new Set(dalil.map(isi => isi.bab))].sort((a, b) => a - b);
   const tautan = () => container.querySelectorAll('a[href^="#/rujukan/R"]').length;
   expect(tautan()).toBe(dalil.length);
-  fireEvent.click(screen.getByRole('button', { name: `Bab ${bab[0]}` }));
+  fireEvent.click(screen.getByRole('button', { name: judulBab(bab[0]!) }));
   expect(tautan()).toBe(dalil.filter(isi => isi.bab === bab[0]).length);
-  fireEvent.click(screen.getByRole('button', { name: 'Semua bab' }));
+  fireEvent.click(screen.getByRole('button', { name: 'Semua' }));
   expect(tautan()).toBe(dalil.length);
 });
 

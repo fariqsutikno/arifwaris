@@ -73,7 +73,7 @@ function DalilPerBab({ daftar }: { daftar: EntriRujukan[] }) {
         <span className="label-saring">{t('rujukan.saring_menurut_bab')}</span>
         <button type="button" className="pil-saring" aria-pressed={bab === undefined} onClick={() => setBab(undefined)}>{t('rujukan.semua_bab')}</button>
         {daftarBabDi(daftar).map(isi => (
-          <button key={isi} type="button" className="pil-saring" aria-pressed={bab === isi} onClick={() => setBab(isi)}>{`Bab ${angka(String(isi))}`}</button>
+          <button key={isi} type="button" className="pil-saring" aria-pressed={bab === isi} onClick={() => setBab(isi)}>{judulBab(isi)}</button>
         ))}
       </div>
       <div className="deret-bab">

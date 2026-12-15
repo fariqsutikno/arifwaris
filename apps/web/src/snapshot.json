@@ -19543,7 +19543,7 @@
   {
    "kunci": "rujukan.semua_bab",
    "halaman": "rujukan",
-   "id": "Semua bab",
+   "id": "Semua",
    "ar": null,
    "versiTerbit": 873
   },
@@ -19718,7 +19718,7 @@
   {
    "kunci": "rujukan.saring_menurut_bab",
    "halaman": "rujukan",
-   "id": "Saring menurut bab",
+   "id": "Saring menurut pokok bahasan",
    "ar": null,
    "versiTerbit": 873
   },
