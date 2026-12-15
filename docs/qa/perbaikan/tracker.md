@@ -560,7 +560,8 @@ Format baris selesai: `- [x] Txxx ... — commit abc1234 · cek: #/rute langkah 
 
 ## Gelombang 4: Rapi (🟡/💡)
 
-- [ ] T165 🧠 Daftar dan tabel / Kartu TIDAK_DIDUKUNG dan dialog madzhab / Langkah demi langkah / Modal, daftar, kontrol — HSL-025, HSL-026, HSL-027, HSL-028
+- [x] T165 🧠 Daftar dan tabel / Kartu TIDAK_DIDUKUNG dan dialog madzhab / Langkah demi langkah / Modal, daftar, kontrol — HSL-025, HSL-026, HSL-027, HSL-028
+  Selesai (sebagian) dfc92439: HSL-025 label pil pembulatan memuat nilai ('Ubah pembulatan (sekarang Rp 1)') dan 'Diterima N penerima' diganti 'Total yang diterima'; HSL-026 dialog madzhab satu keterangan sumber (bukan tiga) + fokus awal sudah dari T162; HSL-028 aksi pensil 'Ubah ahli waris/pembulatan/madzhab' huruf kecil seragam. Sisa: sel '-' Jumlah, tautan tambahan di kartu TIDAK_DIDUKUNG (butuh pilihan visual), HSL-027 (teks explain tahap 'Pas', chip Arab, 'tahap' vs 'langkah'), HSL-028 judul rujukan Arab, 'Fardh atau Saham' (🧠 label). cek: #/hasil → Pembagian: pil pembulatan dibaca bernilai; pensil madzhab/ahli waris dibaca 'Ubah ...' huruf kecil
 - [ ] T166 A11y dan struktur / Lain-lain / Peluang / Hasil kasus 2/3 mayit, menandai anak wafat (1 — HSL-029, HSL-030, HSL-031, HSL-037
 - [ ] T167 🧠 Banding madzhab, kasus yang sama di empat mad / Modal orang di Hasil, kasus radd / Hasil T1 setelah menambah ayah (1440) / Langkah demi langkah munasakhat — HSL-038, HSL-039, HSL-040, HSL-041
 - [ ] T168 🧠 Berkas rekaman / Papan sinema (judul 24 px tengah) / Pengucapan suara / Panel Lainnya + kartu Hasil — HSL-058, HSL-059, HSL-060, HSL-061
