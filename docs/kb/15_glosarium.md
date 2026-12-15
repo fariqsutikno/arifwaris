@@ -67,10 +67,16 @@ tags: [istilah, glosarium, definisi]
 | Takmilah tsulutsain | تكملة الثلثين | 1/6 penyempurna 2/3 | Bagian 1/6 sebagai pelengkap agar jumlahnya genap 2/3. | Kasus 16.8: anak pr 1/2 (3 dari 6) dan cucu pr 1/6 (1 dari 6) sebagai pelengkap 2/3. |
 | Mafqud | المفقود | Orang hilang tanpa kabar | Orang hilang yang tidak diketahui hidup atau wafatnya. | |
 | Haml | الحمل | Janin | Janin dalam kandungan. | |
-| Khuntsa musykil | الخنثى المشكل | Orang dengan status jenis kelamin tidak jelas | Orang yang jenis kelaminnya tidak dapat dipastikan. | |
+| Khuntsa musykil / Khuntsa | الخنثى المشكل | Orang dengan status jenis kelamin tidak jelas | Orang yang jenis kelaminnya tidak dapat dipastikan. | |
 | Mauquf | الموقوف | Bagian yang ditangguhkan | Bagian yang ditahan dulu sampai keadaannya jelas. | |
 | Dzawil arham | ذوو الأرحام | Kerabat tanpa fardh dan bukan ashabah | Kerabat yang tidak punya bagian pasti dan bukan penerima sisa, misalnya paman dari ibu atau bibi. | Kasus 16.24: khalah (bibi dari pihak ibu) dan 'ammah (bibi dari pihak ayah), tanpa ahli waris lain. |
 | Tanzil | التنزيل | Menempatkan dzawil arham di posisi perantaranya | Cara membagi untuk dzawil arham: tiap orang ditempatkan di posisi kerabat yang menghubungkannya. | Kasus 16.24: dengan tanzil, dari 3 bagian khalah mendapat 1 dan 'ammah 2. |
 | Wala' | الولاء | Kekerabatan hukmi karena memerdekakan budak | Hubungan waris karena dulu memerdekakan budak. | |
 | Mu'tiq | المعتِق | Yang memerdekakan | Orang yang memerdekakan budak. | |
 | Tilad | التلاد | Harta asli (bukan hasil warisan dari yang wafat bersamanya) | Harta asli milik seseorang, bukan hasil warisan dari orang yang wafat bersamanya. | |
+| Tharif | الطريف | Harta yang diwarisi dari rekan yang wafat bersamanya | Harta yang didapat seseorang sebagai warisan dari rekan yang wafat bersamanya dalam satu musibah. | |
+| Gharqa | الغرقى | Orang yang saling mewarisi dan waktu wafatnya samar | Dua orang atau lebih yang saling mewarisi dan wafat dalam satu musibah (tenggelam, runtuh, kecelakaan), sehingga tidak jelas siapa yang wafat lebih dulu. | |
+| Taqdir | التقدير | Pengandaian keadaan pada hal yang belum pasti | Satu kemungkinan keadaan yang dihitung tersendiri ketika ada yang belum pasti, misalnya orang hilang itu hidup atau sudah wafat. | |
+| Laqith | اللقيط | Anak temuan | Anak yang ditemukan dan tidak diketahui kerabatnya. | |
+| Sabq | السبق | Pendahuluan karena lebih dulu sampai ke ahli waris perantara | Pada dzawil arham: kerabat yang lebih dulu sampai ke ahli waris perantara didahulukan, walaupun lebih jauh dari mayit. | |
+| Jihah | الجهة | Arah kekerabatan ashabah | Golongan kekerabatan penerima sisa menurut arahnya, misalnya anak, ayah, atau saudara; golongan yang lebih dahulu didahulukan. | |
