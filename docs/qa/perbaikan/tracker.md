@@ -659,9 +659,16 @@ Format baris selesai: `- [x] Txxx ... — commit abc1234 · cek: #/rute langkah 
 - [!] T206 Penamaan dan istilah / Status simpan dan "Ubah data" / Lain-lain / Periksa — PRK-007, PRK-008, PRK-009, PRK-010
 - [x] T207 Halaman "Contoh tidak ditemukan" #/lab/contoh — PRK-011 — commit 5d5a3477 · cek: #/lab/contoh/tidak-ada/0: judul 'Contoh tidak ditemukan' sebagai h1
   Catatan: Diksi baru: belajar.contoh_tidak_ditemukan_judul
-- [ ] T208 🧠 Materi 1-1, 5-1, 6-2, 7-2, 11-1, 12-1 / Prasyarat dan "Lanjutkan" / Kuis 1-1 / Widget "Coba sendiri" (1-1) — BLJ-005, BLJ-006, BLJ-008, BLJ-011
-- [ ] T209 🧠 1-1 / #/belajar / Blok dalil di pelajaran / Akhir pelajaran — BLJ-012, BLJ-013, BLJ-014, BLJ-015
-- [ ] T210 🧠 Awal pelajaran / tandaiPelajaranSelesai / 6-3 radd, kasus pembuka / 6-3 radd (dan sebagian modul 4-7) — BLJ-016, BLJ-019, BLJ-020, BLJ-024
+- [x] T208 🧠 Materi 1-1, 5-1, 6-2, 7-2, 11-1, 12-1 / Prasyarat dan "Lanjutkan" / Kuis 1-1 / Widget "Coba sendiri" (1-1) — BLJ-005, BLJ-006, BLJ-008, BLJ-011 — commit 4320f356 · cek: #/belajar/12-1-…: di bawah judul 'Sebaiknya dibaca dulu:' memuat prasyarat yang belum ditandai selesai
+  Catatan: Diksi baru: belajar.sebaiknya_dibaca_dulu. BLJ-008 ikut T098b (acak/sebar kunci kuis, butuh rancangan); BLJ-005 dan BLJ-011 (isi md materi dan widget Coba sendiri) → T208a
+- [!] T208a 🧠 Isi materi md: nama tokoh 1-1, 12-1, sisa 3/4 di widget, 6-3 'Bu Aminah' pewaris L, istilah 6-3, 8-1 contoh umariyyatain — BLJ-005, BLJ-011, BLJ-012, BLJ-020, BLJ-024, BLJ-026
+  Keputusan: butir ini mengubah teks materi di konten/materi/*.md (dan perlu materi:impor + versi snapshot supaya sampai ke aplikasi) serta sebagian menyentuh contoh hitung. Bolehkah Sonnet menyunting md untuk perbaikan non-hukum (konsistensi nama, penjelasan istilah) dan menjalankan impor, sementara perubahan contoh hitung/angka tetap [!]?
+- [x] T209 🧠 1-1 / #/belajar / Blok dalil di pelajaran / Akhir pelajaran — BLJ-012, BLJ-013, BLJ-014, BLJ-015 — commit 4320f356 · cek: #/belajar: tanpa kartu 'Segera hadir' untuk cheatsheet; blok dasar tidak menampilkan chip Dalil ganda
+  Catatan: BLJ-013, BLJ-014 selesai. BLJ-012 (nama 1-1) ikut T208a. BLJ-015 (tautan 'Latih bab ini') ditunda: penempatan tombol/tautan di akhir pelajaran adalah keputusan tampilan dan Latihan sedang didesain ulang
+- [x] T210 🧠 Awal pelajaran / tandaiPelajaranSelesai / 6-3 radd, kasus pembuka / 6-3 radd (dan sebagian modul 4-7) — BLJ-016, BLJ-019, BLJ-020, BLJ-024 — commit 4320f356 · cek: #/belajar/<pelajaran dengan Terkait>: daftar Terkait ada di bawah isi, bukan sebelum kalimat pertama
+  Catatan: BLJ-016 selesai. BLJ-019 ('batalkan selesai') → T210a: membuka celah XP ganda (tandai ulang menambah kegiatan 'pelajaran'). BLJ-020, BLJ-024 ikut T208a
+- [!] T210a Tautan 'Tandai belum selesai' per pelajaran — BLJ-019
+  Keputusan: membatalkan selesai lalu menandai lagi akan mengantre kegiatan 'pelajaran' lagi (tandaiPelajaranSelesai), jadi 10 XP bisa diulang. Setujukah membatalkan hanya mengubah tampilan progres lokal tanpa mengantre kegiatan baru saat ditandai ulang (perlu penanda 'sudah pernah dapat XP' di server), atau tidak ditambah?
 - [ ] T211 🧠 8-1 ke rupiah / Seluruh materi / Blok video (54 blok) / 6-2 aul, kepala berkas — BLJ-026, BLJ-029, BLJ-030, BLJ-031
 - [ ] T212 🧠 Pemeriksa konten pnpm materi:cek / Kuis inline / Tabel pelajaran (3-1, 8-1, 9-1) / Simulasi materi 5.1 — BLJ-032, BLJ-033, BLJ-035, BLJ-037
 - [ ] T213 Pelajaran 2-2 dan kuis K-03 / Pelajaran 15-2 "Anak li'an dan anak zina" — BLJ-043, BLJ-044
