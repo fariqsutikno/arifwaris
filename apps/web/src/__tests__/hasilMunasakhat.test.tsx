@@ -47,6 +47,11 @@ describe('hasil munasakhat', () => {
     expect(within(urutan).getByRole('heading', { name: /Budi .*meninggal/ })).toBeTruthy();
     expect(screen.getByRole('heading', { name: 'Tabel munasakhat' })).toBeTruthy();
     expect(screen.getAllByText(/Jami'ah akhir/).length).toBeGreaterThan(0);
+    // PRK-003: pengali kolom punya arti awam di tooltip.
+    const pengali = [...document.querySelectorAll('.tabel-munasakhat .pengali')].map(kolom => kolom.closest('.istilah')!);
+    expect(pengali.length).toBeGreaterThan(0);
+    fireEvent.focus(pengali[0]!);
+    expect(screen.getByRole('tooltip').textContent).toMatch(/^dikali \d+ supaya bagian tiap orang bulat$/);
     // PRK-002: istri pewaris juga ibu mayit kedua, dan itu tertulis di daftar.
     expect(screen.getAllByText(/Istri 1 \(juga Ibu dari Budi\)/).length).toBeGreaterThan(0);
     // PRK-012: asal angka orang yang menerima dari dua mayit tertulis di daftar.
