@@ -49,6 +49,16 @@ it('Batal di dialog tidak menghapus apa pun', () => {
   expect(bacaRiwayat()).toHaveLength(1);
 });
 
+it('Batal di konfirmasi yang dibuka dari lembar Bagikan mengembalikan lembar itu (HSL-191)', () => {
+  render(<Aplikasi />);
+  fireEvent.click(within(document.querySelector('.bilah-hero')!).getByRole('button', { name: 'Bagikan' }));
+  const lembar = screen.getByRole('dialog', { name: 'Bagikan hasil ini' });
+  fireEvent.click(within(lembar).getByRole('button', { name: 'Hapus kasus ini' }));
+  expect(screen.queryByRole('dialog', { name: 'Bagikan hasil ini' })).toBeNull();
+  fireEvent.click(within(screen.getByRole('alertdialog')).getByRole('button', { name: 'Batal' }));
+  expect(screen.getByRole('dialog', { name: 'Bagikan hasil ini' })).toBeTruthy();
+});
+
 it('tab lain menulis kasus tersimpan yang berbeda: muncul pemberitahuan dengan tautan Muat ulang (LAB-097)', () => {
   render(<Aplikasi />);
   act(() => { window.dispatchEvent(new StorageEvent('storage', { key: 'arif-waris:kasus', newValue: '{"dari":"tab lain"}' })); });

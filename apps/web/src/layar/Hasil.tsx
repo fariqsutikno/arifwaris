@@ -224,6 +224,8 @@ function HasilOkLayar({ kasus, idSesi, tujuan, kirim, saatDikerjakan, soal, urut
   const [kunciDiubah, setKunciDiubah] = useState<KunciAhliWaris | null>(null);
   const [ubahHartaTerbuka, setUbahHartaTerbuka] = useState(false);
   const [lembarTerbuka, setLembarTerbuka] = useState(false);
+  /** HSL-191: hapus dimulai dari lembar Bagikan, jadi Batal mengembalikan lembar itu. */
+  const [hapusDariLembar, setHapusDariLembar] = useState(false);
   const [bagikanTerbuka, setBagikanTerbuka] = useState(false);
   const [toast, setToast] = useState<IsiToast | null>(null);
   const [konfirmasiUlangi, setKonfirmasiUlangi] = useState(false);
@@ -587,11 +589,11 @@ function HasilOkLayar({ kasus, idSesi, tujuan, kirim, saatDikerjakan, soal, urut
         <LembarBagikan teks={teksRingkasan} saatTutup={() => setLembarTerbuka(false)}
           saatKirim={() => void kirimTeks()} saatSalin={() => void salinTeks()} saatUnduh={() => unduhKasus(kasus)}
           tautan={bagikan && bolehUbah ? { judul: sudahDibagikan(idSesi) ? t('bagikan.kelola') : t('hasil.bagikan_tautan'), saatPilih: () => { setLembarTerbuka(false); setBagikanTerbuka(true); } } : undefined}
-          saatHapusKasus={!hanyaBaca && saatHapusKasus ? () => { setLembarTerbuka(false); setKonfirmasiHapus(true); } : undefined} />
+          saatHapusKasus={!hanyaBaca && saatHapusKasus ? () => { setLembarTerbuka(false); setHapusDariLembar(true); setKonfirmasiHapus(true); } : undefined} />
       )}
       {konfirmasiHapus && (
-        <DialogKonfirmasi judul={t('hitung.hapus_kasus_ini')} labelLanjut={t('umum.hapus')} bahaya saatBatal={() => setKonfirmasiHapus(false)}
-          saatLanjut={() => { setKonfirmasiHapus(false); saatHapusKasus?.(); }}>
+        <DialogKonfirmasi judul={t('hitung.hapus_kasus_ini')} labelLanjut={t('umum.hapus')} bahaya saatBatal={() => { setKonfirmasiHapus(false); if (hapusDariLembar) setLembarTerbuka(true); setHapusDariLembar(false); }}
+          saatLanjut={() => { setKonfirmasiHapus(false); setHapusDariLembar(false); saatHapusKasus?.(); }}>
           <p>{tanpaSimpan ? t('hasil.hapus_kasus.isi_latihan') : t('hasil.hapus_kasus.isi')}</p>
           {bagikan && sudahDibagikan(idSesi) && <p>{t('hitung.hapus_kasus_tautan_dihentikan')}</p>}
         </DialogKonfirmasi>
