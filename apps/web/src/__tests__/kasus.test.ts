@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { tambahAhliWaris, hitungIsian, kurangiAhliWaris } from '../checklist';
 import { bacaBerkasKasus } from '@waris/latihan';
+import { jalankan } from '@waris/latihan';
 import { dariBerkas, dariJson, kasusBaru, keJson, keJsonDibagikan, rapikanKeadaan, type Kasus } from '../kasus';
 
 describe('impor berkas v4 tanpa jawaban kelompok (LAB-092)', () => {
@@ -11,6 +12,22 @@ describe('impor berkas v4 tanpa jawaban kelompok (LAB-092)', () => {
     expect(hasil.berhasil && hasil.kasus.kelompokDijawab?.PEWARIS).toContain('anak');
     const kosong = dariBerkas(tanpaJawaban(kasusBaru('L')));
     expect(kosong.berhasil && kosong.kasus.kelompokDijawab).toBeUndefined();
+  });
+
+  // CLAUDE.md prinsip 5: jalan pintas impor tidak boleh menelan pertanyaan wajib; engine tetap bertanya.
+  it.each([
+    ['hidup/wafat belum tahu', { statusHidup: 'tidakDiketahui' as const }],
+    ['hidup tetapi agama kosong', { statusHidup: 'hidup' as const, agama: 'tidakDiketahui' as const }],
+  ])('orang berstatus belum pasti (%s) tetap menghasilkan PERLU_INPUT', (_nama, ubahan) => {
+    const awal = kasusBaru('L');
+    const graf = tambahAhliWaris(awal.graf, 'PEWARIS', 'ANAK_LK');
+    const [idAnak] = hitungIsian(graf, 'PEWARIS').ANAK_LK!;
+    const berkas = { ...awal, graf: { ...graf, orang: { ...graf.orang, [idAnak!]: { ...graf.orang[idAnak!]!, ...ubahan } } } };
+    const { kelompokDijawab: _k, ...tanpaJawaban } = berkas;
+    const dibuka = dariBerkas(keJson(tanpaJawaban as Kasus));
+    expect(dibuka.berhasil && dibuka.kasus.kelompokDijawab?.PEWARIS).toContain('anak');
+    const tampil = dibuka.berhasil && jalankan(dibuka.kasus);
+    expect(tampil && tampil.jenis === 'biasa' && tampil.hasil.status).toBe('PERLU_INPUT');
   });
 });
 
