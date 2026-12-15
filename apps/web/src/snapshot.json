@@ -33364,6 +33364,20 @@
    "id": "Isi tahun antara {awal} dan {akhir}.",
    "ar": null,
    "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.lab_tampilkan_semua",
+   "halaman": "hitung",
+   "id": "Tampilkan semua",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.lab_nama_petunjuk",
+   "halaman": "hitung",
+   "id": "{jumlah}/{batas}. Kosongkan untuk memakai nama otomatis.",
+   "ar": null,
+   "versiTerbit": 873
   }
  ]
 }

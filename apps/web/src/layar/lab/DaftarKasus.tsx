@@ -66,7 +66,9 @@ export function DaftarKasus({ kasusSekarang, saatBuka, ringkas = false, bagikan 
         </div>
       )}
       {daftar.length === 0 && <p className="keterangan">{t('hitung.lab_kasusmu_kosong')}</p>}
-      {daftar.length > 0 && tampil.length === 0 && <p className="keterangan">{t('hitung.lab_tidak_ketemu')}</p>}
+      {daftar.length > 0 && tampil.length === 0 && (
+        <p className="keterangan">{t('hitung.lab_tidak_ketemu')} <button type="button" className="tautan-aksi" onClick={() => { setKata(''); setSaring('semua'); }}>{t('hitung.lab_tampilkan_semua')}</button></p>
+      )}
       {berkas.length > 0 && <ul className={ringkas ? 'daftar-polos lab-rak-daftar' : 'daftar-polos lab-berkas-grid'}>{berkas}</ul>}
       {ringkas && daftar.length > JUMLAH_RINGKAS && <a className="tautan-cari" href={tautanRiwayat()}>{t('hitung.lab_lihat_semua', { jumlah: angka(String(daftar.length)) })}</a>}
       {hapusSemua && (

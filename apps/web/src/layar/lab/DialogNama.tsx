@@ -27,6 +27,7 @@ export function DialogNama({ judulAwal, saatSimpan, saatBatal }: Props) {
           <input ref={isian} value={nama} maxLength={BATAS_JUDUL} placeholder={t('hitung.lab_nama_contoh')} autoComplete="off"
             onChange={event => setNama(event.target.value)} />
         </label>
+        <small className="redup">{t('hitung.lab_nama_petunjuk', { jumlah: String(nama.length), batas: String(BATAS_JUDUL) })}</small>
         <div className="aksi-konfirmasi">
           <Tombol type="button" varian="secondary" onClick={saatBatal}>{t('umum.batal')}</Tombol>
           <Tombol type="submit">{t('umum.simpan')}</Tombol>

@@ -62,3 +62,12 @@ it('LAB-010 [T275]: menghapus kasus lain berisi sama tidak mereset kasus yang se
   await act(async () => { hapusKasus('c'); });
   expect(screen.queryByRole('button', { name: /Mulai dari nol/ })).toBeNull();
 });
+
+it('LAB-042: #/hitung saat Hasil terbuka membuka Awal Lab, tidak tertinggal di Hasil', async () => {
+  window.location.hash = '#/hitung';
+  render(<Aplikasi />);
+  await act(async () => { fireEvent.click(screen.getAllByRole('button', { name: /^Lanjut / })[0]!); });
+  expect(window.location.hash).toMatch(/^#\/hitung\/./);
+  await act(async () => { window.location.hash = '#/hitung'; await new Promise(selesai => setTimeout(selesai, 30)); });
+  expect(screen.getByRole('button', { name: /Mulai dari nol/ })).toBeTruthy();
+});
