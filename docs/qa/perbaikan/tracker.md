@@ -335,15 +335,26 @@ Format baris selesai: `- [x] Txxx ... — commit abc1234 · cek: #/rute langkah 
   Keputusan: Tooltip sudah ditambah (acc2f353); mengurangi kepadatan butuh penulisan ulang paragraf. Usul: Opus menulis ulang paragraf pembuka 7-2 dan 6-x per istilah dulu sebagai contoh, pemilik menilai gayanya. Setuju?
 - [o] T105 Pelajaran snapshot 1-1 'Apa itu faraidh?' (BLJ-042)
   Dikerjakan pemilik: `apps/web/src/snapshot.json` adalah ekspor DB (isi lama: video placeholder, 'Faraidh adalah bentuk jamak…', perluCek). Berkas sumber `konten/materi/modul-01/1-1-apa-itu-faraidh.md` sudah membuka dengan kisah keluarga (+ T096a). Perlu `pnpm materi:impor` ke DB lalu terbitkan ulang snapshot; agen tidak menulis ke Supabase.
-- [~] T106 Kuis konsep, mode ujian, "Selesaikan" / Sesi kuis, muat ulang — LAT-001, LAT-002
-- [ ] T107 Kuis mode ujian, hasil / Kuis mode "langsung" — LAT-003, LAT-004
-- [ ] T108 🧠 Soal acak (pratinjau) / Soal hitung, tangga bantuan — LAT-005 ⏸, LAT-006
-- [ ] T109 Umpan balik salah / Penyimpanan progres — LAT-007, LAT-008
-- [ ] T110 Latihan, jalur "acak" dan kode soal / Latihan soal H-17, tabel isian (1440) — LAT-009 ⏸, LAT-013
-- [ ] T111 Latihan, paket kuis konsep (#/latihan/kuis) / Soal Hitung H-14 (al-Akdariyyah), Tabelmu dan — LAT-016 ⏸, LAT-020
-- [ ] T112 🧠 Soal Hitung, panel "Cara mengisi" tabel (H-16 / Soal Hitung, kartu "Pembahasan langkah demi l — LAT-021, LAT-022
-- [ ] T113 🧠 Kuis konsep, mode ujian, ringkasan skor dan b / Pembahasan kuis konsep, "Dalil" → "Buka di Ru — LAT-023, LAT-024
-- [ ] T114 Latihan, tab Kuis, filter "Semua tingkat" dan / Kuis konsep #/latihan/kuis/<paket> mode latih — LAT-026 ⏸, LAT-031
+- [x] T106 Kuis konsep, mode ujian, "Selesaikan" / Sesi kuis, muat ulang — LAT-001, LAT-002 — commit 4f8880fe · cek: #/latihan/kuis/bab-2 → Mode ujian → jawab 1 soal → F5: sesi, jawaban, dan timer tetap; Keluar (dialog) membuang draf
+  LAT-001 tidak terjadi (sudah beres sebelumnya): soal berikutnya baru terbuka setelah soal ini dijawab, jadi "Selesaikan" tak pernah aktif dengan soal kosong (hanya waktu habis). LAT-002: draf sesi di localStorage (`layar/belajar/drafSesiKuis.ts`, soal acak ikut tersimpan), `Penjaga.saatPergi` membuang draf bila pengguna memilih Keluar.
+- [x] T107a Kuis mode ujian, hasil — LAT-003 — commit 5ab0da43 · cek: #/latihan/kuis/bab-2 → Mode ujian → selesaikan: fokus ke judul Skor, Nilai berakhiran %; timer tak lagi mengubah label tiap detik, pembaca layar diberi tahu di 60/30/10 detik
+- [!] T107b 🧠 Kuis mode "langsung": jawaban final satu klik (LAT-004) dan waktu tambahan ujian (sisa LAT-003, WCAG 2.2.1)
+  Keputusan: Ini keputusan pedagogi/produk, bukan bug murni. Usul LAT-004: mode latihan memakai tombol "Periksa" (pilih dulu, periksa kemudian; pilihan masih bisa diganti sebelum Periksa), tanpa kesempatan kedua. Usul waktu tambahan: tautan "Tambah 1 menit" di mode ujian yang dihitung di rekor. Setuju?
+- [p] T108 🧠 Soal acak (pratinjau) / Soal hitung, tangga bantuan — LAT-005 ⏸, LAT-006
+  ditunda: bentrok dengan branch latihan (`apps/web/src/tanggaBantuan.ts`, `akun/kiriman.ts`, `packages/latihan/src/penilai.ts`: penilaian, XP, dan bantuan sedang dirombak). Rencana: setelah branch latihan masuk, simpan `usaha/salah/kolom dibuka` ke localStorage lewat `bantuanSoal.ts` (kunci per soal+revisi), abaikan Periksa bila isian tak berubah, lalu pulihkan draf saat revisi soal berubah dengan tawaran.
+- [x] T109a Penyimpanan progres — LAT-008 — commit d92c465c (sudah beres sebelumnya lewat T006/LAB-094) · cek: konsol `Storage.prototype.setItem=()=>{throw new DOMException('x','QuotaExceededError')}` lalu selesaikan pelajaran/soal: spanduk penyimpanan penuh muncul (`simpanMentah` melapor di `catatLatihan` dan `tandaiPelajaranSelesai`)
+- [p] T109b Umpan balik salah — LAT-007
+  ditunda: bentrok dengan branch latihan (`apps/web/src/tanggaBantuan.ts`, `packages/latihan/src/penilai.ts`, penilaian per sel sedang dirombak). Rencana: setelah merge, umpan menyebut jumlah kolom salah ("2 kolom belum tepat") tanpa menunjuk kolom ke-2.
+- [!] T110 🧠 Latihan, jalur "acak" dan kode soal / Latihan soal H-17, tabel isian (1440) — LAT-009 ⏸, LAT-013
+  Keputusan: LAT-013 mengubah aturan penggabungan sel dua kolom (Asal masalah vs Asal masalah akhir) dan kunci isian soal H-17; itu menyentuh format kunci, bukan hanya tampilan. Usul: (1) kolom "Asal masalah akhir" memakai penggabungan yang sama dengan "Asal masalah" (satu sel bersama, isi 16, lalu dibagi 8 tiap anak dengan keterangan), atau (2) kedua kolom per orang. Pilih mana? Bagian umpan yang menunjuk sel menunggu T109b.
+- [!] T111 🧠 Soal Hitung H-14 (al-Akdariyyah), Tabelmu dan pembahasan — LAT-020 (LAT-016 ⏸)
+  Keputusan: kolom "Bagian" menampilkan 2/3 dua kali untuk kakek dan saudari. Usul tampilan: satu sel 2/3 berjangkau dua baris (`rowSpan`) berlabel "bersama" memakai `bersama` yang sudah ada; usul keterangan baru (kalimat hukum, perlu persetujuan): "Digabung lalu dibagi ulang; hasil akhir kakek 8/27, saudari 4/27". Setuju kalimat dan penempatannya?
+- [x] T112a Soal Hitung, kartu "Pembahasan langkah demi langkah" terkunci — LAT-022 — commit 0fdb26ac · cek: #/latihan/soal/H-03 (390 px) → buka kartu Pembahasan sebelum mengisi: pesan "Isi Tabelmu, lalu pilih Periksa…" + tautan Ke Tabelmu menggulir ke tabel
+- [!] T112b 🧠 Panduan "Tanpa tashih: asal masalah akhir sama dengan asal masalah" keliru bila ada 'aul — LAT-021
+  Keputusan: Kalimat `hitung.tabel.cara.biasa_4` (snapshot.json) berbunyi "Tanpa tashih: asal masalah akhir **sama** dengan asal masalah." dan bertentangan dengan kunci H-16 (6 -> 7) dan H-05 (6 -> 8). Usul pengganti (kalimat hukum, perlu persetujuan): "Tanpa 'aul, radd, atau tashih, asal masalah akhir **sama** dengan asal masalah. Jika jumlah saham melebihi asal masalah karena 'aul, isi jumlah saham itu (H-16: 7)." Rujukan: KB bab 09 [R09-4]. Setuju?
+- [x] T113 🧠 Kuis konsep, mode ujian, ringkasan skor dan butir pembahasan / Kembali dari Rujukan — LAT-023, LAT-024 — commit dada3871 (draf: 4f8880fe) · cek: #/latihan/kuis/bab-2 → Mode ujian → biarkan waktu habis: skor menulis Tidak dijawab, bukan Salah; tombol "Ulangi soal yang belum benar". Buka pembahasan → Dalil → Buka di Rujukan → Back: skor/sesi kembali (hasil dipulihkan 15 menit)
+  Tidak ada kalimat hukum atau kunci soal diubah; hanya label dan penghitung.
+- [x] T114 Kuis konsep, mode latihan, nomor soal tak bisa dipencet — LAT-031 (LAT-026 ⏸) — commit dada3871 · cek: #/latihan/kuis/bab-1 mode latihan → jawab soal 1, lanjut, klik nomor 1: pembahasan soal 1 tampil lagi; nomor yang belum terbuka tetap nonaktif; "Soal sebelumnya" tersedia di kedua mode
 - [ ] T115 🧠 Menu, beranda, AMIN, hasil / Dialog penjaga, riwayat — CPY-002, CPY-003
 - [ ] T116 Seluruh Lab vs Belajar / Belajar, Latihan, Hasil — CPY-004, CPY-005
 - [ ] T117 🧠 Bilah simpan Hasil vs Lab; aksi berkas / Rujukan, Harta, Bagikan, panel KHI — CPY-006, CPY-007
