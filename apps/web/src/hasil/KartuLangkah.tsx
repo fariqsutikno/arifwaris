@@ -82,7 +82,8 @@ export function KartuLangkah({ daftarBab, dataPeran, ringkasan, sembunyiNominal,
         <div className="isi-kartu-sisi">
           <div className="langkah-terkunci">
             <b>{t('hitung.jawab_soalnya_dulu')}</b>
-            <p>{t('hitung.langkah_perhitungan_terbuka_setelah_jawabanmu_di')} <i>{t('hitung.jawabanmu')}</i> {t('hitung.benar_atau_setelah_kamu_membuka_jawabannya')}</p>
+            <p>{t('hitung.langkah_terkunci_isi')}</p>
+            <button type="button" className="tautan-aksi" onClick={() => document.getElementById('judul-tabel-latihan')?.scrollIntoView({ block: 'center' })}>{t('hitung.ke_tabelmu')}</button>
           </div>
         </div>
       ) : (

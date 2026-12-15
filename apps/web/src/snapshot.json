@@ -33112,6 +33112,20 @@
    "id": "Ulangi soal yang belum benar",
    "ar": null,
    "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.langkah_terkunci_isi",
+   "halaman": "hitung",
+   "id": "Isi Tabelmu, lalu pilih Periksa. Pembahasan terbuka setelah tabel benar. Jika buntu, tautan Butuh petunjuk? muncul setelah beberapa kali Periksa.",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.ke_tabelmu",
+   "halaman": "hitung",
+   "id": "Ke Tabelmu",
+   "ar": null,
+   "versiTerbit": 873
   }
  ]
 }
