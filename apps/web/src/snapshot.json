@@ -33469,6 +33469,13 @@
    "id": "Mengubah jenis kelamin dapat mengubah bagian yang diterima orang ini dan ahli waris lain.",
    "ar": null,
    "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.berkas_istri_melebihi_batas",
+   "halaman": "hitung",
+   "id": "Berkas ini tidak bisa dibuka karena memuat lebih dari {batas} istri yang masih sah. Periksa status pernikahannya.",
+   "ar": null,
+   "versiTerbit": 873
   }
  ]
 }

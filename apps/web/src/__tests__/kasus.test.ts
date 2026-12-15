@@ -31,6 +31,23 @@ describe('impor berkas v4 tanpa jawaban kelompok (LAB-092)', () => {
   });
 });
 
+describe('impor berkas dengan istri melebihi batas (LAB-091)', () => {
+  it('lima istri sah ditolak saat dibuka, empat diterima', () => {
+    let graf = kasusBaru('L').graf;
+    for (let i = 0; i < 4; i++) graf = tambahAhliWaris(graf, 'PEWARIS', 'ISTRI');
+    const empat = { ...kasusBaru('L'), graf };
+    expect(dariBerkas(keJson(empat)).berhasil).toBe(true);
+    const nikahTerakhir = graf.pernikahan.at(-1)!;
+    const orangTerakhir = graf.orang[nikahTerakhir.idIstri]!;
+    const lima = { ...empat, graf: { ...graf,
+      orang: { ...graf.orang, ISTRI5: { ...orangTerakhir, id: 'ISTRI5' } },
+      pernikahan: [...graf.pernikahan, { ...nikahTerakhir, idIstri: 'ISTRI5' }] } };
+    const ditolak = dariBerkas(keJson(lima));
+    expect(ditolak.berhasil).toBe(false);
+    expect(!ditolak.berhasil && ditolak.pesan).toContain('lebih dari 4 istri');
+  });
+});
+
 describe('kasus', () => {
   it('round-trip JSON menjaga bigint', () => {
     const kasus = { ...kasusBaru('L'), tirkah: { kotor: 123456789012345678901n, tajhiz: 5n, hutang: 0n, wasiat: 1n }, satuanPembulatan: 1000n };

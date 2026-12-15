@@ -2,6 +2,7 @@
 // @waris/latihan (murni, dipakai juga server); berkas ini meneruskan namanya karena puluhan layar mengimpor dari sini.
 
 import { bacaBerkasKasus, keJson, KELOMPOK, type GalatKasus, type Kasus } from '@waris/latihan';
+import { batasJumlah } from './checklist';
 import { laporPenyimpananPenuh } from './penyimpanan';
 import { t } from './terjemah';
 
@@ -26,12 +27,19 @@ export function dariJson(teks: string): { berhasil: true; kasus: Kasus } | { ber
  */
 export function dariBerkas(teks: string): ReturnType<typeof dariJson> {
   const hasil = dariJson(teks);
+  if (hasil.berhasil && istriMelebihiBatas(hasil.kasus)) return { berhasil: false, pesan: t('hitung.berkas_istri_melebihi_batas', { batas: batasJumlah('ISTRI')! }) };
   if (!hasil.berhasil || hasil.kasus.kelompokDijawab) return hasil;
   const { graf, urutanWafat } = hasil.kasus;
   const adaAhliWaris = Object.values(graf.orang).some(orang => orang.id !== graf.idPewaris && !orang.penghubung);
   if (!adaAhliWaris) return hasil;
   const kelompokDijawab = Object.fromEntries([graf.idPewaris, ...urutanWafat].map(id => [id, [...KELOMPOK]]));
   return { berhasil: true, kasus: { ...hasil.kasus, kelompokDijawab } };
+}
+
+/** Mesin menolak lebih dari 4 istri yang masih sah [R04-3]; berkas seperti itu ditolak sejak dibuka, bukan baru di Hasil (LAB-091). */
+function istriMelebihiBatas({ graf }: Kasus): boolean {
+  const istriSah = graf.pernikahan.filter(nikah => nikah.idSuami === graf.idPewaris && nikah.status !== 'talakBain' && graf.orang[nikah.idIstri]?.statusHidup !== 'wafat');
+  return istriSah.length > batasJumlah('ISTRI')!;
 }
 
 function pesanGalat({ kode, param }: GalatKasus): string {
