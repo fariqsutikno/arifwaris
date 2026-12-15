@@ -497,8 +497,8 @@ Format baris selesai: `- [x] Txxx ... — commit abc1234 · cek: #/rute langkah 
   Keputusan: GAY-007 mengubah tata letak empat halaman dan GAY-009 menyentuh tombol di depan Latihan (sedang didesain ulang). Setujui: hero-mini dinaikkan ke hero-materi teal (seperti Rujukan) dan .aw-btn ikut --radius-pill tanpa garis/bayangan, kecuali halaman depan Latihan?
 - [x] T147 🧠 Belajar (bagian riwayat dan reset) / Aksi sekunder lain berbingkai / Kasusmu (#/riwayat) — GAY-010, GAY-011, GAY-012
   Selesai: caaf2d8f · cek: #/belajar → riwayat: 'Hapus dari riwayat', 'Hapus semua riwayat belajar', 'Reset progres' berupa tautan teks merah (dialog konfirmasi tetap); 'Soal sebelumnya' (kuis), 'Coba lagi', 'Buka di Rujukan', 'Beranda belajar' jadi tautan teks. GAY-012: Kasusmu sudah satu pil + dua tautan, tidak diubah. Tanpa kunci diksi.
-- [ ] T148 Peringkat / Peringkat, keadaan kosong/galat/memuat / Peringkat: ajakan masuk — GAY-013, GAY-014, GAY-015
-  GAY-013 sudah beres sebelumnya (pemilih periode 'segmen-peringkat' pada hero K1). Sisa GAY-014 (skeleton/keadaan kosong beraksi) dan GAY-015 (panel ajakan masuk dengan satu pil).
+- [x] T148 Peringkat / Peringkat, keadaan kosong/galat/memuat / Peringkat: ajakan masuk — GAY-013, GAY-014, GAY-015
+  GAY-013 sudah beres sebelumnya (pemilih periode 'segmen-peringkat' pada hero K1).   Selesai: 17338cda · cek: #/peringkat tanpa masuk → ubin putih dengan satu pil 'Masuk'; papan memuat tampil 3 baris kerangka; papan kosong ada tautan 'Buka latihan'. Tanpa kunci diksi.
 - [ ] T149 🧠 Tipografi judul halaman / Kembali dan Bagikan lintas halaman / Pesan di #/k/<slug> (tidak ada/perlu masuk/di — GAY-016, GAY-017, GAY-018
 - [ ] T150 #/lab/contoh/<slug>/<i> tak valid / Percakapan AMIN #/amin / Tebal garis — GAY-019, GAY-020, GAY-021
 - [ ] T151 Warna di luar token / Simbol teks ✓ dan ★ / Mode belajar di Hasil — GAY-022, GAY-023, GAY-024
