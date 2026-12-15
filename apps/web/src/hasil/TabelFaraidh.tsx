@@ -176,7 +176,7 @@ function TabelBiasa({ tabel, ringkasan, sembunyi, saatPilih, ringkasKolomPerOran
                       <span className="bagian-sel"><Istilah id="dzawil-arham">{t('hitung.dzawil_arham')}</Istilah><small>{t('hitung.menurut_tanzil')}</small></span>
                     ) : (
                       <span className="bagian-sel">{baris.fardh ? angkaTampil(`${baris.fardh.n}/${baris.fardh.d}`) : <Istilah id="ashabah">{t('hitung.ashabah')}</Istilah>}
-                        <small>{baris.fardh ? (baris.ashabah ? t('hitung.bagian_tertentu_sisa') : t('hitung.bagian_tertentu')) : anggota.length > 1 ? t('hitung.sisa_dibagi_bersama') : 'sisa'}</small></span>
+                        <small>{baris.fardh ? (baris.ashabah ? t('hitung.bagian_tertentu_sisa') : t('hitung.bagian_tertentu')) : anggota.length > 1 ? t('hitung.sisa_dibagi_bersama') : t('hitung.sisa_2')}</small></span>
                     )}
                   </td>}
                   {ada('ashl') && <td rowSpan={anggota.length} className={kelas('angka', sel('ashl', anggota), pilih('ashl'))}>{angka('ashl', baris.sel.ashl, anggota)}</td>}

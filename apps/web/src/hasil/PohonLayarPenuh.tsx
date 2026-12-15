@@ -136,8 +136,8 @@ export function PohonLayarPenuh({ pohon, zoomAwal = 1, legenda, sembunyiNominal,
       <div className="pohon-penuh-atas">
         <h2>{t('hitung.pohon_keluarga')}</h2>
         <div className="pohon-penuh-alat">
-          <button type="button" className="alat-bulat" aria-label={t('hitung.perkecil')} onClick={() => zoomDi(1 / LANGKAH_ZOOM)}><Ikon nama="zoomKeluar" /></button>
-          <button type="button" className="alat-bulat" aria-label={t('hitung.perbesar')} onClick={() => zoomDi(LANGKAH_ZOOM)}><Ikon nama="zoomMasuk" /></button>
+          <button type="button" className="alat-bulat" aria-label={t('hitung.perkecil')} aria-disabled={pos.z <= ZOOM_MIN} onClick={() => zoomDi(1 / LANGKAH_ZOOM)}><Ikon nama="zoomKeluar" /></button>
+          <button type="button" className="alat-bulat" aria-label={t('hitung.perbesar')} aria-disabled={pos.z >= ZOOM_MAKS} onClick={() => zoomDi(LANGKAH_ZOOM)}><Ikon nama="zoomMasuk" /></button>
           <button type="button" className="alat-bulat" aria-label={t('hitung.pas_ke_layar')} title={t('hitung.pas_ke_layar')} onClick={pas}><Ikon nama="fokus" /></button>
           {saatSembunyi && <button type="button" className="alat-teks" onClick={saatSembunyi}>{sembunyiNominal ? t('hitung.tampilkan_nominal') : t('hitung.sembunyikan_nominal')}</button>}
         </div>
