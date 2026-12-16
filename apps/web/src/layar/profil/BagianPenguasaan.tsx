@@ -1,7 +1,7 @@
 // Penguasaan (spec §9.1 butir 4): saklar Per kelompok (radar) / Per bab (bar tumpuk + ubin 15 bab) dan kartu Rekor waktu soal hitung.
 // Menerima ringkasan 15 bab (tingkat sudah termasuk capaian tersimpan) dan rekor dari rekap server. Ubin bab = tautan ke halaman bab (pemilik).
 
-import { useState } from 'react';
+import { useState, type ReactNode } from 'react';
 import { PENDEK_MODUL, type Tingkat } from '@waris/content';
 import type { RekapLatihanServer } from '@waris/data';
 import { tautanBabLatihan } from '../../rute';
@@ -17,10 +17,10 @@ const namaKelompok = (kunci: KunciKelompok) => ({
   mengenal: t('profil.kel_mengenal'), menyaring: t('profil.kel_menyaring'), membagi: t('profil.kel_membagi'), menghitung: t('profil.kel_menghitung'), lanjutan: t('profil.kel_lanjutan'),
 })[kunci];
 const TINGKAT_DARI_ATAS = [4, 3, 2, 1, 0] as const;
-const WARNA_TINGKAT = ['#c8d2c6', '#e0b25c', '#a7d5b9', '#4fa877', '#1b5e3d'] as const;
+export const WARNA_TINGKAT = ['#c8d2c6', '#e0b25c', '#a7d5b9', '#4fa877', '#1b5e3d'] as const;
 const URUTAN_TINGKAT_SOAL: readonly Tingkat[] = ['dasar', 'menengah', 'sulit'];
 
-export function BagianPenguasaan({ ringkasan, rekor }: { ringkasan: readonly BabRingkas[]; rekor: RekapLatihanServer['rekor'] }) {
+export function BagianPenguasaan({ ringkasan, rekor, pengunjung = false }: { ringkasan: readonly BabRingkas[]; rekor: RekapLatihanServer['rekor']; pengunjung?: boolean }) {
   const [mode, setMode] = useState<'radar' | 'bab'>('radar');
   return (
     <section className="ls-bagian" aria-labelledby="pf-judul-penguasaan">
@@ -31,7 +31,7 @@ export function BagianPenguasaan({ ringkasan, rekor }: { ringkasan: readonly Bab
           <button type="button" aria-pressed={mode === 'bab'} onClick={() => setMode('bab')}>{t('profil.per_bab')}</button>
         </div>
       </div>
-      <div className="ls-kartu pf-penguasaan">{mode === 'radar' ? <PerKelompok ringkasan={ringkasan} /> : <PerBab ringkasan={ringkasan} />}</div>
+      <div className="ls-kartu pf-penguasaan">{mode === 'radar' ? <PerKelompok ringkasan={ringkasan} /> : <PerBab ringkasan={ringkasan} pengunjung={pengunjung} />}</div>
       <RekorWaktu rekor={rekor} />
     </section>
   );
@@ -57,7 +57,7 @@ function PerKelompok({ ringkasan }: { ringkasan: readonly BabRingkas[] }) {
   );
 }
 
-function PerBab({ ringkasan }: { ringkasan: readonly BabRingkas[] }) {
+function PerBab({ ringkasan, pengunjung }: { ringkasan: readonly BabRingkas[]; pengunjung: boolean }) {
   const jumlah = TINGKAT_DARI_ATAS.map(tingkat => ringkasan.filter(bab => bab.tingkat === tingkat).length);
   const urutan = (tingkat: number) => jumlah[TINGKAT_DARI_ATAS.indexOf(tingkat as (typeof TINGKAT_DARI_ATAS)[number])]!;
   return (
@@ -69,10 +69,12 @@ function PerBab({ ringkasan }: { ringkasan: readonly BabRingkas[] }) {
       <ul className="pf-ubin">
         {ringkasan.map(bab => (
           <li key={bab.modul}>
-            <a className="pf-ub" href={tautanBabLatihan(bab.modul)}>
-              <span className="pf-ub-no">{bab.modul}</span><span className="pf-ub-nama">{PENDEK_MODUL[bab.modul]}</span>
-              <span className="pf-ub-tk"><MeterBab tingkat={bab.tingkat} /><b className={`pf-l${bab.tingkat}`}>{namaTingkatBab(bab.tingkat)}</b></span>
-            </a>
+            {/* Ubin pengunjung bukan tautan: halaman bab memuat riwayat pemilik (spec §9.1 butir 4). */}
+            {(pengunjung ? (isi: ReactNode) => <div className="pf-ub">{isi}</div> : (isi: ReactNode) => <a className="pf-ub" href={tautanBabLatihan(bab.modul)}>{isi}</a>)(
+              <>
+                <span className="pf-ub-no">{bab.modul}</span><span className="pf-ub-nama">{PENDEK_MODUL[bab.modul]}</span>
+                <span className="pf-ub-tk"><MeterBab tingkat={bab.tingkat} /><b className={`pf-l${bab.tingkat}`}>{namaTingkatBab(bab.tingkat)}</b></span>
+              </>)}
           </li>
         ))}
       </ul>

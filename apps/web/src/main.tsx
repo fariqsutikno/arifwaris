@@ -29,10 +29,12 @@ import { bacaCache, simpanCache } from './konten/cache';
 import { modulBerubah, muatRepoSupabase, PERISTIWA_KONTEN_BARU, sinkronLatar } from './konten/sinkron';
 import { pasangSnapshot, snapshotTerpasang } from './konten/sumber';
 import { mulaiTampilan } from './tampilan';
+import { alihkanAlamatProfil } from './rute';
 import { NAMA_APLIKASI } from './terjemah';
 import { daftarkanServiceWorker } from './notifikasi/perangkat';
 import { BatasGalat } from './ui/BatasGalat';
 
+alihkanAlamatProfil(window.location, window.history);
 document.title = NAMA_APLIKASI;
 mulaiTampilan();
 daftarkanServiceWorker();

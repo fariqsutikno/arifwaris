@@ -21,6 +21,6 @@ export function judulLayar(rute: Rute, kasusTampil: boolean): string {
     case 'privasi': case 'syarat': return t('amin.judul_kebijakan');
     case 'amin': return t('amin.judul_amin');
     case 'latihan': return t('amin.judul_belajar');
-    case 'profil': return t('amin.judul_peringkat');
+    case 'profil': case 'profil-publik': return t('amin.judul_peringkat');
   }
 }

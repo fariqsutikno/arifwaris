@@ -105,3 +105,14 @@
 .pf-baris-atur{list-style:none;margin:0;padding:0}.pf-baris-atur li+li{border-top:1px solid var(--divider)}
 .pf-baris-atur button,.pf-baris-atur a{display:flex;justify-content:space-between;align-items:center;gap:12px;width:100%;min-height:52px;padding:8px 0;border:0;background:none;color:inherit;text-align:left;text-decoration:none;cursor:pointer;font:inherit}
 .pf-baris-atur small{display:block;color:var(--ink-muted);font-size:12.5px}.pf-baris-atur .bahaya b{color:var(--danger)}
+
+/* T5: persetujuan publik, kartu Bagikan, pratinjau pengunjung */
+.pf-setuju{display:grid;gap:8px;margin:12px 0;font-size:14.5px}.pf-setuju p{margin:0}.pf-setuju .cek{display:flex;gap:10px;align-items:flex-start;min-height:44px;line-height:1.4}.pf-setuju .cek input{margin-top:3px}
+.pf-kartu-bagi{border:1.5px solid var(--divider);border-radius:16px;padding:16px;display:grid;gap:12px;margin:12px 0;background:var(--surface,#fff)}
+.pf-kb-atas{display:flex;gap:12px;align-items:center}.pf-kb-atas b{display:block}.pf-kb-atas span:not(.pf-avatar){color:var(--ink-muted);font-size:13.5px}
+.pf-avatar-kecil{width:44px;height:44px;font-size:16px;flex:none;box-shadow:none}
+.pf-kb-peta{display:grid;grid-template-columns:repeat(15,1fr);gap:3px}.pf-kb-peta i{height:18px;border-radius:4px;display:block}
+.pf-kartu-bagi dl{display:flex;gap:24px;margin:0;flex-wrap:wrap}.pf-kartu-bagi dt{color:var(--ink-muted);font-size:12.5px}.pf-kartu-bagi dd{margin:0;font:700 18px var(--font-display)}
+.pf-tautan-profil{width:100%;box-sizing:border-box;min-height:44px;border:1.5px solid var(--divider);border-radius:12px;padding:0 12px;font:500 14px ui-monospace,monospace;background:transparent;color:inherit}
+.pf-catatan-pratinjau{display:flex;gap:6px;align-items:center}
+@media (max-width:560px){.pf-kb-peta{gap:2px}}

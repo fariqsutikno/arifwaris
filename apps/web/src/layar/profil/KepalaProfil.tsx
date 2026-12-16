@@ -1,7 +1,8 @@
 // Kepala profil pemilik (spec 2026-12-13 §9.1 butir 1, mockup `halamanProfil`): foto, nama lengkap, @nama pengguna + julukan, peran di
-// institusi, bio, chip fakta (Level, Bergabung, status), aksi. Menerima: profil tersimpan + sesi + indeks level. Tidak memuat data sendiri.
-// Aksi Bagikan profil, Lihat sebagai pengunjung, dan Jadikan publik menunggu T5 (persetujuan P7): tidak dirender di sini.
+// institusi, bio, chip fakta (Level, Bergabung, status), aksi. Menerima: identitas + indeks level. Tidak memuat data sendiri.
+// Dipakai pemilik (aksi: Bagikan, Edit, Lihat sebagai pengunjung) dan pengunjung (tanpa status dan aksi pemilik).
 
+import type { ReactNode } from 'react';
 import type { Profil, Sesi } from '@waris/data';
 import { LEVEL_PELAJAR } from '@waris/content';
 import { t } from '../../terjemah';
@@ -20,33 +21,44 @@ export function inisialDari(nama: string): string {
   return ((kata[0]?.[0] ?? '') + (kata.length > 1 ? kata.at(-1)![0]! : '')).toUpperCase() || '?';
 }
 
-interface Props { sesi: Sesi; profil: Profil | null; indeksLevel: number; saatEdit: () => void }
+/** Yang dibutuhkan kepala: sama untuk pemilik (dari sesi + profil) dan pengunjung (dari `profil_publik`). */
+export interface IdentitasKepala {
+  nama: string; namaPengguna: string | null; julukan?: string | null; peran: NonNullable<Profil['peran']> | null; institusi: string | null; bio: string | null;
+  foto: string | null; bergabung: string | null;
+}
 
-export function KepalaProfil({ sesi, profil, indeksLevel, saatEdit }: Props) {
-  const nama = profil?.namaLengkap?.trim() || sesi.nama?.trim() || profil?.namaTampilan || sesi.email;
-  const peranInstitusi = [profil?.peran ? namaPeran(profil.peran) : null, profil?.institusi].filter(Boolean).join(t('profil.peran_di'));
-  const sejak = sesi.dibuatPada ? new Date(sesi.dibuatPada) : null;
-  const foto = profil?.tampilkanAvatar && sesi.avatar ? sesi.avatar : null;
+export function identitasPemilik(sesi: Sesi, profil: Profil | null): IdentitasKepala {
+  return {
+    nama: profil?.namaLengkap?.trim() || sesi.nama?.trim() || profil?.namaTampilan || sesi.email, namaPengguna: profil?.namaPengguna ?? null,
+    julukan: profil?.namaTampilan ?? null, peran: profil?.peran ?? null, institusi: profil?.institusi ?? null, bio: profil?.bio ?? null,
+    foto: profil?.tampilkanAvatar && sesi.avatar ? sesi.avatar : null, bergabung: sesi.dibuatPada ?? null,
+  };
+}
+
+/** `status` hanya diberikan untuk pemilik; pengunjung tidak melihat status. `aksi` = baris aksi (pemilik) atau tautan kembali (pratinjau). */
+interface Props { identitas: IdentitasKepala; indeksLevel: number; status?: 'publik' | 'pribadi'; aksi?: ReactNode }
+
+export function KepalaProfil({ identitas, indeksLevel, status, aksi }: Props) {
+  const peranInstitusi = [identitas.peran ? namaPeran(identitas.peran) : null, identitas.institusi].filter(Boolean).join(t('profil.peran_di'));
+  const sejak = identitas.bergabung ? new Date(identitas.bergabung) : null;
   return (
     <div className="pf-kepala">
-      <span className="pf-avatar" aria-hidden="true">{foto ? <img src={foto} alt="" referrerPolicy="no-referrer" /> : inisialDari(nama)}</span>
+      <span className="pf-avatar" aria-hidden="true">{identitas.foto ? <img src={identitas.foto} alt="" referrerPolicy="no-referrer" /> : inisialDari(identitas.nama)}</span>
       <div className="pf-identitas">
-        <h1>{nama}</h1>
+        <h1>{identitas.nama}</h1>
         <p className="pf-baris-nama">
-          {profil?.namaPengguna && <span className="pf-handle" title={t('profil.nama_pengguna')}>@{profil.namaPengguna}</span>}
-          {profil?.namaTampilan && <span className="pf-julukan" title={t('profil.julukan_tampil_di_papan')}><Ikon nama="piala" ukuran={15} />{profil.namaTampilan}</span>}
+          {identitas.namaPengguna && <span className="pf-handle" title={t('profil.nama_pengguna')}>@{identitas.namaPengguna}</span>}
+          {identitas.julukan && <span className="pf-julukan" title={t('profil.julukan_tampil_di_papan')}><Ikon nama="piala" ukuran={15} />{identitas.julukan}</span>}
         </p>
         {peranInstitusi && <p className="pf-peran">{peranInstitusi}</p>}
-        {profil?.bio && <p className="pf-bio">{profil.bio}</p>}
+        {identitas.bio && <p className="pf-bio">{identitas.bio}</p>}
       </div>
       <ul className="pf-fakta" aria-label={t('profil.tentang_profil')}>
         {indeksLevel >= 0 && <li><Ikon nama="target" ukuran={16} />{t('profil.level_kode', { kode: LEVEL_PELAJAR[indeksLevel]!.kode })}</li>}
         {sejak && !Number.isNaN(sejak.getTime()) && <li><Ikon nama="kalender" ukuran={16} />{t('profil.bergabung', { bulan: NAMA_BULAN()[sejak.getUTCMonth()]!, tahun: sejak.getUTCFullYear() })}</li>}
-        <li><Ikon nama="gembok" ukuran={16} />{t('profil.profil_pribadi')}</li>
+        {status && <li><Ikon nama={status === 'publik' ? 'kompas' : 'gembok'} ukuran={16} />{status === 'publik' ? t('profil.profil_publik') : t('profil.profil_pribadi')}</li>}
       </ul>
-      <div className="pf-aksi">
-        <button type="button" className="ls-tautan-terang pf-aksi-teks" onClick={saatEdit}><Ikon nama="pensil" ukuran={15} />{t('profil.edit_profil')}</button>
-      </div>
+      {aksi && <div className="pf-aksi">{aksi}</div>}
     </div>
   );
 }

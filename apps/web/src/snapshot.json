@@ -34897,6 +34897,195 @@
    "id": "Ketik persis: {kata}",
    "ar": null,
    "versiTerbit": 873
+  },
+  {
+   "kunci": "profil.lihat_sebagai_pengunjung",
+   "halaman": "profil",
+   "id": "Lihat sebagai pengunjung",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "profil.kembali_ke_pemilik",
+   "halaman": "profil",
+   "id": "Kembali ke tampilan pemilik",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "profil.bagikan_profil",
+   "halaman": "profil",
+   "id": "Bagikan profil",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "profil.profil_publik",
+   "halaman": "profil",
+   "id": "Profil publik",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "profil.pratinjau_pengunjung",
+   "halaman": "profil",
+   "id": "Ini tampilan yang dilihat pengunjung profilmu.",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "profil.tidak_tersedia_judul",
+   "halaman": "profil",
+   "id": "Profil ini tidak tersedia",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "profil.tidak_tersedia_isi",
+   "halaman": "profil",
+   "id": "Alamatnya mungkin salah ketik, atau profil ini tidak dibuka untuk umum.",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "profil.bagikan_masih_pribadi",
+   "halaman": "profil",
+   "id": "Profilmu masih pribadi, jadi tautannya belum bisa dibuka orang lain.",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "profil.bagikan_kartu_ket",
+   "halaman": "profil",
+   "id": "Ringkasan profilmu seperti yang dilihat orang lain.",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "profil.jadikan_publik",
+   "halaman": "profil",
+   "id": "Jadikan publik",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "profil.tautan_profil",
+   "halaman": "profil",
+   "id": "Tautan profil",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "profil.kartu_bab_mahir",
+   "halaman": "profil",
+   "id": "Bab Mahir ke atas",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "profil.kartu_soal_selesai",
+   "halaman": "profil",
+   "id": "Soal hitung selesai",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "profil.kartu_peta_aria",
+   "halaman": "profil",
+   "id": "Penguasaan {jumlah} bab",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "profil.publik_terlihat_judul",
+   "halaman": "profil",
+   "id": "Yang akan terlihat orang lain",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "profil.publik_terlihat",
+   "halaman": "profil",
+   "id": "Nama lengkap, peran, institusi, dan bio. Kemajuan belajar per bab, level, kecakapan, rekor pribadi, dan kalender berlatih.",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "profil.publik_tersembunyi",
+   "halaman": "profil",
+   "id": "Tidak terlihat: Minggu ini, Di sekitarmu, tips kecakapan, riwayat soal, dan emailmu.",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "profil.publik_setuju",
+   "halaman": "profil",
+   "id": "Aku setuju data di atas bisa dilihat siapa pun yang punya tautan profilku. Aku bisa menjadikannya pribadi lagi kapan saja.",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "profil.publik_setuju_wajib",
+   "halaman": "profil",
+   "id": "Centang persetujuan dulu untuk menjadikan profilmu publik.",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "profil.publik_perlu_nama",
+   "halaman": "profil",
+   "id": "Isi nama pengguna lewat Edit profil dulu, lalu jadikan profilmu publik.",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "profil.publik_gagal",
+   "halaman": "profil",
+   "id": "Belum berhasil. Coba lagi sebentar lagi.",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "profil.baca_kebijakan",
+   "halaman": "profil",
+   "id": "Baca kebijakan privasi",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "profil.siapa_melihat",
+   "halaman": "profil",
+   "id": "Siapa yang bisa melihat profilmu",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "profil.lihat_hanya_kamu_ket",
+   "halaman": "profil",
+   "id": "Tautan profil tidak bisa dibuka orang lain.",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "profil.lihat_siapa_pun",
+   "halaman": "profil",
+   "id": "Siapa pun yang punya tautannya",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "profil.lihat_siapa_pun_ket",
+   "halaman": "profil",
+   "id": "Bagian bertanda “Hanya kamu” tetap tersembunyi.",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "profil.alamat_profilmu",
+   "halaman": "profil",
+   "id": "Alamat profilmu: {tautan}",
+   "ar": null,
+   "versiTerbit": 873
   }
  ]
 }

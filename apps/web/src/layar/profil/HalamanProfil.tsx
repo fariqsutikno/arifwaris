@@ -1,10 +1,10 @@
 // Halaman profil pemilik `#/profil` (spec 2026-12-13 §9.1; urutan: kepala → Minggu ini → Pencapaian → Level + Kecakapan → Penguasaan →
 // Hasil + Hari berlatih → Di sekitarmu). Tamu: ajakan masuk. Belum pernah menyelesaikan soal: kartu "Profilmu masih kosong".
-// Rak lencana menunggu T6 (Rekor pribadi memakai lebar penuh); profil publik, Bagikan, dan pratinjau pengunjung menunggu T5.
+// Rak lencana menunggu T6 (Rekor pribadi memakai lebar penuh). Aksi: Bagikan profil, Edit profil, Lihat sebagai pengunjung (T5).
 
 import { useEffect, useMemo, useState } from 'react';
 import type { BarisSekitar, Profil, RekapProfilSaya, Sesi } from '@waris/data';
-import { DialogEditProfil } from '../../akun/DialogEditProfil';
+import { DialogEditProfil, profilAwal } from '../../akun/DialogEditProfil';
 import { VERSI_KEBIJAKAN_PRIVASI } from '../../akun/persetujuan';
 import type { RepoAkun } from '../../akun/sinkron';
 import { tautanLatihan } from '../../rute';
@@ -15,7 +15,9 @@ import { bacaPenguasaanPerangkat } from '../latihanSoal/penguasaanPerangkat';
 import { HasilPerTingkat, KalenderBerlatih } from './BagianHasil';
 import { MingguIni, RekorPribadi } from './BagianMingguIni';
 import { BagianPenguasaan } from './BagianPenguasaan';
-import { KepalaProfil } from './KepalaProfil';
+import { DialogBagikanProfil } from './DialogBagikanProfil';
+import { identitasPemilik, KepalaProfil } from './KepalaProfil';
+import { TampilanPengunjung } from './TampilanPengunjung';
 import { DialogCaraNilai, KartuKecakapan } from './KartuKecakapan';
 import { DialogInfoLevel, KartuLevel } from './KartuLevel';
 import { KartuSekitar } from './KartuSekitar';
@@ -26,7 +28,8 @@ export function HalamanProfil({ sesi, repo, masuk }: { sesi: Sesi | null; repo: 
   const [profil, setProfil] = useState<Profil | null>(null);
   const [sekitar, setSekitar] = useState<BarisSekitar[]>([]);
   const [gagal, setGagal] = useState(false);
-  const [dialog, setDialog] = useState<'edit' | 'level' | 'nilai' | null>(null);
+  const [dialog, setDialog] = useState<'edit' | 'level' | 'nilai' | 'bagikan' | null>(null);
+  const [pratinjau, setPratinjau] = useState(false);
   const [versi, setVersi] = useState(0);
   useEffect(() => { document.body.classList.add('layar-beranda'); return () => document.body.classList.remove('layar-beranda'); }, []);
   useEffect(() => {
@@ -50,6 +53,24 @@ export function HalamanProfil({ sesi, repo, masuk }: { sesi: Sesi | null; repo: 
   }
   const indeksLevel = levelDariBab(ringkasan);
   const kosong = !!rekap && rekap.rekap.perTingkat.every(isi => isi.mandiri + isi.petunjuk + isi.dibuka === 0) && rekap.mingguIni.soal === 0;
+  const jumlahSelesai = rekap?.rekap.perTingkat.reduce((jumlah, isi) => jumlah + isi.mandiri + isi.petunjuk + isi.dibuka, 0) ?? 0;
+  const aksiPemilik = (
+    <>
+      <button type="button" className="ls-pil ls-pil-jingga" onClick={() => setDialog('bagikan')}>{t('profil.bagikan_profil')}</button>
+      <button type="button" className="ls-tautan-terang pf-aksi-teks" onClick={() => setDialog('edit')}><Ikon nama="pensil" ukuran={15} />{t('profil.edit_profil')}</button>
+      <button type="button" className="ls-tautan-terang pf-aksi-teks" onClick={() => setPratinjau(true)}><Ikon nama="mata" ukuran={15} />{t('profil.lihat_sebagai_pengunjung')}</button>
+    </>
+  );
+  // Pratinjau = persis tampilan pengunjung, disusun dari data pemilik yang sama (tanpa Minggu ini, tips, dan aksi).
+  if (pratinjau && rekap) {
+    const identitas = identitasPemilik(sesi, profil);
+    return (
+      <TampilanPengunjung hariIni={rekap.mingguIni.hariIni} catatan={t('profil.pratinjau_pengunjung')}
+        data={{ namaLengkap: identitas.nama, namaPengguna: profil?.namaPengguna ?? '', peran: identitas.peran, institusi: identitas.institusi, bio: identitas.bio, foto: identitas.foto,
+          bergabung: identitas.bergabung ?? '', rekap: rekap.rekap, kecakapan: rekap.kecakapan, rekorPribadi: rekap.rekorPribadi }}
+        aksi={<button type="button" className="ls-tautan-terang pf-aksi-teks" onClick={() => setPratinjau(false)}>{t('profil.kembali_ke_pemilik')}</button>} />
+    );
+  }
   const aturPapan = async (ikut: boolean) => {
     try { await repo.pengguna.aturPersetujuan('papan_peringkat', ikut, VERSI_KEBIJAKAN_PRIVASI); setVersi(lama => lama + 1); } catch { setGagal(true); }
   };
@@ -57,7 +78,7 @@ export function HalamanProfil({ sesi, repo, masuk }: { sesi: Sesi | null; repo: 
   return (
     <main className="halaman-beranda halaman-latihan ls-halaman pf-halaman">
       <header className="hero-beranda ls-hero pf-hero">
-        <KepalaProfil sesi={sesi} profil={profil} indeksLevel={indeksLevel} saatEdit={() => setDialog('edit')} />
+        <KepalaProfil identitas={identitasPemilik(sesi, profil)} indeksLevel={indeksLevel} status={profil?.publik ? 'publik' : 'pribadi'} aksi={aksiPemilik} />
       </header>
       <div className="ls-isi">
         {gagal && <p role="alert" className="peringatan-isian">{t('profil.gagal_dimuat')}</p>}
@@ -95,6 +116,8 @@ export function HalamanProfil({ sesi, repo, masuk }: { sesi: Sesi | null; repo: 
         ))}
       </div>
       {dialog === 'edit' && <DialogEditProfil sesi={sesi} repo={repo} profil={profil} saatTutup={() => setDialog(null)} saatTersimpan={baru => { setProfil(baru); setDialog(null); }} />}
+      {dialog === 'bagikan' && <DialogBagikanProfil sesi={sesi} repo={repo} profil={profilAwal(sesi, profil)} ringkasan={ringkasan} soalSelesai={jumlahSelesai}
+        saatTutup={() => setDialog(null)} saatBerubah={setProfil} />}
       {dialog === 'level' && <DialogInfoLevel indeksLevel={indeksLevel} saatTutup={() => setDialog(null)} />}
       {dialog === 'nilai' && <DialogCaraNilai saatTutup={() => setDialog(null)} />}
     </main>

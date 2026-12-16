@@ -94,6 +94,13 @@ const bacaCapaianTersimpan = (): Record<number, TingkatBab> => {
   try { return JSON.parse(bacaMentah(KUNCI_CAPAIAN_BAB) ?? '{}') as Record<number, TingkatBab>; } catch { return {}; }
 };
 
+const modulBerkuis = (): ReadonlySet<number> =>
+  new Set(daftarSoalKuis().map(soal => MODUL_DARI_BAB_KB[soal.bab]).filter((modul): modul is number => modul !== undefined));
+
+/** 15 bab tanpa jejak perangkat: dasar bagi profil orang lain, yang tidak boleh bercampur dengan data peramban ini. */
+export const ringkasBabKosong = (): BabRingkas[] =>
+  ringkasBabPerangkat({ progresHitung: {}, bantuan: {}, isian: {}, rekorPaket: {}, tersimpan: {}, infoSoal: () => null, modulBerkuis: modulBerkuis() });
+
 /** Membaca perangkat, menyimpan tingkat yang naik, dan mengembalikan 15 ringkasan bab. */
 export function bacaPenguasaanPerangkat(): BabRingkas[] {
   const tersimpan = bacaCapaianTersimpan();
@@ -101,7 +108,7 @@ export function bacaPenguasaanPerangkat(): BabRingkas[] {
     progresHitung: bacaProgresLatihan('hitung'), bantuan: bacaSemuaBantuanSoal(), isian: bacaSemuaIsianSoal(),
     rekorPaket: bacaRekorPaket(), tersimpan, infoSoal: infoSoalDariKode,
     sesiKuisSelesai: bacaSesiKuisSelesai().map(sesi => ({ modulTerkunci: sesi.modulTerkunci, persen: sesi.jumlah > 0 ? Math.floor((sesi.benar * 100) / sesi.jumlah) : 0 })),
-    modulBerkuis: new Set(daftarSoalKuis().map(soal => MODUL_DARI_BAB_KB[soal.bab]).filter((modul): modul is number => modul !== undefined)),
+    modulBerkuis: modulBerkuis(),
   });
   if (daftar.some(bab => bab.baru)) simpanMentah(KUNCI_CAPAIAN_BAB, JSON.stringify(Object.fromEntries(daftar.map(bab => [bab.modul, bab.tingkat]))));
   return daftar;

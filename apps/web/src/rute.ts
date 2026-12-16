@@ -23,6 +23,8 @@ export type Rute =
   | { halaman: 'riwayat' }
   | { halaman: 'peringkat' }
   | { halaman: 'profil' }
+  /** Profil orang lain, dibuka lewat `/@nama` (dipindah ke `#/@nama`). */
+  | { halaman: 'profil-publik'; nama: string }
   | { halaman: 'amin' }
   | { halaman: 'privasi' }
   | { halaman: 'syarat' }
@@ -71,6 +73,7 @@ export function bacaRute(hash: string): Rute {
     if (parameter === 'bab' && /^\d+$/.test(bagian ?? '') && Number(bagian) >= 1 && Number(bagian) <= JUMLAH_MODUL) return { halaman, layar: 'bab', bab: Number(bagian) };
     return { halaman, layar: 'utama' };
   }
+  if (halaman?.startsWith('@') && halaman.length > 1) return { halaman: 'profil-publik', nama: halaman.slice(1) };
   if (halaman === 'k' && parameter) return { halaman: 'dibagikan', slug: parameter };
   if (halaman === 'riwayat' || halaman === 'peringkat' || halaman === 'profil' || (halaman === 'amin' && aminDinyalakan()) || halaman === 'privasi' || halaman === 'syarat') return { halaman };
   if (halaman === 'faq') return parameter ? { halaman, id: parameter } : { halaman };
@@ -108,6 +111,11 @@ export const tautanSoal = (kode: string) => `#/latihan/soal/${encodeURIComponent
 export const tautanRiwayat = () => '#/riwayat';
 export const tautanPeringkat = () => '#/peringkat';
 export const tautanProfil = () => '#/profil';
+/** Alamat `/@nama` hanya pintu masuk (rewrite ke index.html); aplikasi membaca hash, jadi dipindahkan sebelum render. */
+export function alihkanAlamatProfil(lokasi: { pathname: string }, riwayat: { replaceState: (data: null, judul: string, alamat: string) => void }): void {
+  const cocok = /^\/@([^/]+)\/?$/.exec(lokasi.pathname);
+  if (cocok) riwayat.replaceState(null, '', `/#/@${cocok[1]}`);
+}
 export const tautanAmin = () => '#/amin';
 export const tautanPrivasi = () => '#/privasi';
 export const tautanSyarat = () => '#/syarat';

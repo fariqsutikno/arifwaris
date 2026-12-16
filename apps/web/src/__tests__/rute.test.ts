@@ -1,5 +1,5 @@
-import { expect, it } from 'vitest';
-import { TAUTAN_BERANDA, TAUTAN_KALKULATOR, bacaRute, tautanKasus, tautanPeringkat, tautanInduk, tautanBelajar, tautanFaq, tautanTanyaJawab, tautanLatihan, tautanBabLatihan, tautanGlosarium, tautanRujukan, tautanSoal } from '../rute';
+import { describe, expect, it, vi } from 'vitest';
+import { TAUTAN_BERANDA, TAUTAN_KALKULATOR, bacaRute, tautanKasus, tautanPeringkat, tautanInduk, tautanBelajar, tautanFaq, tautanTanyaJawab, tautanLatihan, tautanBabLatihan, tautanGlosarium, tautanRujukan, tautanSoal, alihkanAlamatProfil } from '../rute';
 
 it('hash dibaca jadi rute; yang tak dikenal jatuh ke beranda', () => {
   expect(bacaRute('')).toEqual({ halaman: 'beranda' });
@@ -81,4 +81,23 @@ it('alamat soal tanpa kode jatuh ke daftar Latihan; % rusak tidak melempar', () 
   expect(bacaRute('#/latihan/soal')).toEqual({ halaman: 'latihan', layar: 'utama' });
   expect(bacaRute('#/latihan/soal/')).toEqual({ halaman: 'latihan', layar: 'utama' });
   expect(bacaRute('#/latihan/soal/%E0')).toEqual({ halaman: 'kalkulator', soal: '%E0' });
+});
+
+describe('profil publik /@nama (spec §3, §9.5)', () => {
+  it('hash #/@nama → profil-publik; nama dipakai apa adanya (server yang menolak)', () => {
+    expect(bacaRute('#/@siti.aminah')).toEqual({ halaman: 'profil-publik', nama: 'siti.aminah' });
+    expect(bacaRute('#/@')).toEqual({ halaman: 'beranda' });
+  });
+  it('alamat /@nama dipindah ke hash; alamat lain dibiarkan', () => {
+    const pindah = (path: string) => { const r = { replaceState: vi.fn() }; alihkanAlamatProfil({ pathname: path }, r); return r.replaceState.mock.calls[0]?.[2]; };
+    expect(pindah('/@siti.aminah')).toBe('/#/@siti.aminah');
+    expect(pindah('/@siti.aminah/')).toBe('/#/@siti.aminah');
+    expect(pindah('/')).toBeUndefined();
+    expect(pindah('/@a/b')).toBeUndefined();
+  });
+  it('DOMAIN_PUBLIK hanya dibaca di satu modul', () => {
+    const berkas = import.meta.glob('../**/*.{ts,tsx}', { query: '?raw', import: 'default', eager: true }) as Record<string, string>;
+    const pemakai = Object.entries(berkas).filter(([, isi]) => isi.includes('VITE_DOMAIN_PUBLIK')).map(([jalur]) => jalur).filter(j => !j.includes('rute.test'));
+    expect(pemakai).toEqual(['../domainPublik.ts']);
+  });
 });
