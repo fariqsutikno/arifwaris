@@ -64,6 +64,7 @@ export function buatMemoriPengguna(bersama: MemoriBersama): {
         dimulaiPadaKlien: baris.dimulaiPada, diterimaPada: baris.diterimaPada, versi: {} }));
     },
     // Rekap dan riwayat dihitung SQL dari percobaan_soal (diuji pgTAP); memori hanya menyediakan bentuk kosong.
+    async bacaSoalHariIni() { pemilik(); throw new Error('soal hari ini butuh server'); },
     async bacaRekapLatihan() { pemilik(); return { perModul: [], rekor: [], perTingkat: [], perHari: [], capaianBab: [] }; },
     async bacaRekapProfil() {
       pemilik();

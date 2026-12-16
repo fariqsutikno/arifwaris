@@ -7,7 +7,7 @@ import type { SupabaseClient } from '@supabase/supabase-js';
 import { bacaIsi, keJson, type IsiKonten, type JenisKonten, type Peran } from '@waris/content';
 import { BATAS_AJUAN_SAYA, GALAT_TAUTAN_DIPAKAI, GalatPercobaan, type PersetujuanSaya } from '../antarmuka.js';
 import type {
-  HasilAi, HasilPercobaanServer, RepositoriAi,
+  HasilAi, HasilPercobaanServer, SoalHariIniServer, RepositoriAi,
   BacaBagikan, BarisPeringkat, PeranPengguna, RepositoriBagikan, RepositoriAkun, RepositoriDiksi, RepositoriEditorial, RepositoriKonten, RepositoriPengguna,
   RepositoriPeringkat,
 } from '../antarmuka.js';
@@ -228,6 +228,12 @@ export function buatRepositoriSupabase(klien: SupabaseClient) {
     async bacaRekapLatihan() {
       await userId();
       return keRekapLatihan(await hasil(klien.rpc('rekap_latihan_saya')) as any);
+    },
+    async bacaSoalHariIni(bab) {
+      await userId();
+      const { data, error } = await klien.functions.invoke(`soal-hari-ini?bab=${bab}`, { method: 'GET' });
+      if (error) throw error;
+      return data as SoalHariIniServer;
     },
     async bacaRekapProfil() {
       await userId();

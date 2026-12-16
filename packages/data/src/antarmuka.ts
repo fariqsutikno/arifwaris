@@ -152,6 +152,14 @@ export interface BarisPercobaanServer {
 
 /** Baca `rekap_latihan_saya` (spec latihan per bab §10.1): angka per bab dihitung server dari kejadian yang ditulisnya sendiri. */
 export type TingkatSoalServer = 'dasar' | 'menengah' | 'sulit';
+/** Jawaban edge function `soal-hari-ini` (spec latihan per bab 4.3). `pekan` = Senin–Minggu minggu ini menurut zona profil. */
+export interface SoalHariIniServer {
+  tanggal: string; soalId: string; urutan: number;
+  alasan: 'pulihkan' | 'menujuMahir' | 'lanjutan'; kemarin: boolean;
+  modul: number; tingkat: TingkatSoalServer; selesai: boolean;
+  pekan: Array<{ tanggal: string; ada: boolean; selesai: boolean }>;
+}
+
 export interface RekapLatihanServer {
   perModul: Array<{
     modul: number; selesai: number; mandiri: Record<TingkatSoalServer, number>; dicoba: Record<TingkatSoalServer, number>;
@@ -263,6 +271,8 @@ export interface RepositoriPengguna {
   bacaPercobaan(): Promise<BarisPercobaanServer[]>;
   /** Melempar 'belum masuk' bila tanpa sesi. */
   bacaRekapLatihan(): Promise<RekapLatihanServer>;
+  /** Soal hari ini (tetap sepanjang hari); `bab` = bab yang sedang dipelajari. Melempar bila tanpa sesi atau tak ada soal cocok. */
+  bacaSoalHariIni(bab: number): Promise<SoalHariIniServer>;
   /** Terbaru dulu; halaman berikutnya = `sebelum` diisi `waktu` baris terakhir. Melempar 'belum masuk' bila tanpa sesi. */
   bacaRiwayatLatihan(sebelum?: string, batas?: number): Promise<BarisRiwayatServer[]>;
   /** Melempar 'belum masuk' bila tanpa sesi. */
