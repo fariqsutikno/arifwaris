@@ -621,7 +621,7 @@ Format baris selesai: `- [x] Txxx ... — commit abc1234 · cek: #/rute langkah 
 - [p] T164e Review G3: z-index literal di luar skala masih tersebar (komponen.css 1000/1001/1010/1100, aplikasi.css 58/59/60 untuk tirai/panel/kepala lonceng). Masukkan ke skala --z-* saat GAY-040 (T157) dikerjakan; jangan tambah literal baru.
   Ditunda: sepaket GAY-040/T157 yang [p] sampai jurnal digabung; tak ada literal z-index baru ditambahkan.
 - [p] T163a GAY-060: menu "Bagikan" di pohon layar penuh ber-role=menu tanpa perilaku menu, label beda dengan isinya (hasil/PohonLayarPenuh.tsx). Ditunda: bentrok jurnal pada alur Hasil/pohon.
-- [ ] T164f GAY-057: satu pola penutup dialog (X pojok untuk dialog bergulir, Batal di kaki untuk formulir, tautan Tutup dibuang?). Keputusan: setujui pola itu? Hari ini tiga cara: X ikon (Modal orang, Lembar dalil, Langkah, Pohon, Laci, Bagikan), tautan Tutup (Lembar Bagikan, KHI, Pembulatan), hanya Batal/Selesai (Ubah harta, Ubah jumlah, konfirmasi).
+- [~] T164f GAY-057: satu pola penutup dialog (X pojok untuk dialog bergulir, Batal di kaki untuk formulir, tautan Tutup dibuang?). Keputusan: setujui pola itu? Hari ini tiga cara: X ikon (Modal orang, Lembar dalil, Langkah, Pohon, Laci, Bagikan), tautan Tutup (Lembar Bagikan, KHI, Pembulatan), hanya Batal/Selesai (Ubah harta, Ubah jumlah, konfirmasi).
   Keputusan: Default Opus 2026-12-16: setuju pola: X pojok untuk dialog bergulir, Batal di kaki untuk formulir, tautan Tutup dibuang.
 
 ## Gelombang 4: Rapi (🟡/💡)
