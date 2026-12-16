@@ -148,6 +148,24 @@ export interface BarisPercobaanServer {
   isian: unknown; jangkar: unknown; hasilKolom: unknown; benarSemua: boolean | null; dimulaiPadaKlien: string | null; diterimaPada: string; versi: unknown;
 }
 
+/** Baca `rekap_latihan_saya` (spec latihan per bab §10.1): angka per bab dihitung server dari kejadian yang ditulisnya sendiri. */
+export type TingkatSoalServer = 'dasar' | 'menengah' | 'sulit';
+export interface RekapLatihanServer {
+  perModul: Array<{
+    modul: number; selesai: number; mandiri: Record<TingkatSoalServer, number>; dicoba: Record<TingkatSoalServer, number>;
+    /** Persen sesi kuis bab terbaik; null = belum pernah. */
+    kuisTerbaik: number | null; kuisJumlah: number; terakhirPada: string | null;
+  }>;
+  rekor: Array<{ modul: number; tingkat: TingkatSoalServer; rekor: number; rata: number; dari: number }>;
+  /** Tingkat tertinggi yang pernah dicapai per bab (`capaian_bab`); tidak pernah turun. */
+  capaianBab: Array<{ modul: number; tingkat: 1 | 2 | 3 | 4; dicapaiPada: string }>;
+}
+/** Satu baris `riwayat_latihan_saya`: soal hitung (predikat null = belum selesai) atau sesi kuis (`soalId` = id sesi). */
+export interface BarisRiwayatServer {
+  jenis: 'hitung' | 'kuis'; soalId: string; modul: number[]; tingkat: TingkatSoalServer | null; predikat: 'mandiri' | 'petunjuk' | 'dibuka' | null;
+  detikAktif: number | null; waktu: string; jumlahSoal: number | null; persen: number | null;
+}
+
 /** Persetujuan terekam (UU PDP): append-only di server; keadaan efektif = pilihan terakhir per jenis. */
 export type JenisPersetujuan = 'kebijakan_privasi' | 'papan_peringkat' | 'push' | 'ai_konteks' | 'usia_18' | 'kelas_berbagi_nilai';
 export interface PersetujuanSaya { jenis: JenisPersetujuan; versi: number; setuju: boolean }
@@ -198,6 +216,10 @@ export interface RepositoriPengguna {
   /** Melempar GalatPercobaan. Idempoten per id. */
   kirimPercobaan(kiriman: KirimanPercobaan): Promise<HasilPercobaanServer>;
   bacaPercobaan(): Promise<BarisPercobaanServer[]>;
+  /** Melempar 'belum masuk' bila tanpa sesi. */
+  bacaRekapLatihan(): Promise<RekapLatihanServer>;
+  /** Terbaru dulu; halaman berikutnya = `sebelum` diisi `waktu` baris terakhir. Melempar 'belum masuk' bila tanpa sesi. */
+  bacaRiwayatLatihan(sebelum?: string, batas?: number): Promise<BarisRiwayatServer[]>;
   /** `versi` = versi kebijakan yang dibaca saat memilih. Menarik persetujuan (setuju = false) langsung berlaku di server. */
   aturPersetujuan(jenis: JenisPersetujuan, setuju: boolean, versi: number): Promise<void>;
   bacaPersetujuan(): Promise<PersetujuanSaya[]>;

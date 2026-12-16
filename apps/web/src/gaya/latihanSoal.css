@@ -42,7 +42,7 @@
 .ls-langkah{display:grid;gap:4px}
 .ls-langkah i{height:6px;border-radius:9px;background:var(--ls-rest);display:block}
 .ls-langkah i.on{background:var(--aksen)}
-.ls-lanjut-status{display:flex;justify-content:space-between;gap:8px;font-size:14px}
+.ls-lanjut-status{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 8px;font-size:14px}
 .ls-lanjut-kaki{display:flex;justify-content:space-between;align-items:center;gap:10px;border-top:1px solid var(--divider);padding-top:12px;margin-top:auto}
 .ls-buang{border:0;background:none;width:44px;height:44px;margin:-10px -10px 0 0;border-radius:50%;display:grid;place-items:center;color:var(--ink-muted);cursor:pointer;flex:none}
 .ls-buang:hover{background:var(--ls-rest);color:var(--ink)}

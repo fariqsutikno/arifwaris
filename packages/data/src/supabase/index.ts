@@ -16,13 +16,15 @@ import { buatAminSupabase } from './amin.js';
 import { buatBankSupabase } from './bank.js';
 import {
   keDiksiTerbit, keJejak, keProgresBelajar, keProgresLatihan, keRevisi, keRevisiDiksi, keRingkasanEntri, keRingkasanKunciDiksi,
-  keRiwayat, keTerbitMentah, keBarisPercobaan,
+  keRiwayat, keTerbitMentah, keBarisPercobaan, keRekapLatihan, keBarisRiwayatLatihan,
 } from './peta.js';
 
 const RELASI_TERBIT = 'revisi_terbit:revisi!entri_konten_revisi_terbit_id_fkey(id, isi, refs, hapus)';
 const RELASI_TERBIT_DIKSI = 'revisi_terbit:revisi_diksi!diksi_revisi_terbit_id_fkey(id_teks, ar_teks)';
 
 const UKURAN_HALAMAN = 1000;
+/** Satu halaman Riwayat (spec §8: 30 baris pertama + "Tampilkan 30 lagi"). */
+const BATAS_RIWAYAT_LATIHAN = 30;
 
 export function buatRepositoriSupabase(klien: SupabaseClient) {
   const hasil = async <T>(janji: PromiseLike<{ data: T; error: { message: string } | null }>): Promise<T> => {
@@ -223,6 +225,14 @@ export function buatRepositoriSupabase(klien: SupabaseClient) {
     },
     // ponytail: satu halaman (1000 baris bawaan PostgREST); tambah paging bila seorang pelajar melewatinya.
     async bacaPercobaan() { return (await hasil(klien.from('percobaan_soal').select('*').order('diterima_pada')) as any[]).map(keBarisPercobaan); },
+    async bacaRekapLatihan() {
+      await userId();
+      return keRekapLatihan(await hasil(klien.rpc('rekap_latihan_saya')) as any);
+    },
+    async bacaRiwayatLatihan(sebelum, batas = BATAS_RIWAYAT_LATIHAN) {
+      await userId();
+      return (await hasil(klien.rpc('riwayat_latihan_saya', { p_sebelum: sebelum ?? null, p_batas: batas })) as any[]).map(keBarisRiwayatLatihan);
+    },
     async aturPersetujuan(jenis, setuju, versi) { await hasil(klien.rpc('atur_persetujuan', { p_jenis: jenis, p_setuju: setuju, p_versi: versi })); },
     async bacaPersetujuan() { return await hasil(klien.rpc('persetujuan_saya')) as PersetujuanSaya[]; },
     async unduhDataSaya() { return await hasil(klien.rpc('unduh_data_saya')); },

@@ -63,6 +63,9 @@ export function buatMemoriPengguna(bersama: MemoriBersama): {
         jenisSoal: 'biasa', mode: baris.mode, aksi: baris.aksi, isian: baris.isian, jangkar: baris.jangkar, hasilKolom: null, benarSemua: null,
         dimulaiPadaKlien: baris.dimulaiPada, diterimaPada: baris.diterimaPada, versi: {} }));
     },
+    // Rekap dan riwayat dihitung SQL dari percobaan_soal (diuji pgTAP); memori hanya menyediakan bentuk kosong.
+    async bacaRekapLatihan() { pemilik(); return { perModul: [], rekor: [], capaianBab: [] }; },
+    async bacaRiwayatLatihan() { pemilik(); return []; },
     async aturPersetujuan(jenis, setuju, versi) {
       persetujuan.set(kunci(jenis), { jenis, setuju, versi });
       if (jenis === 'papan_peringkat') {

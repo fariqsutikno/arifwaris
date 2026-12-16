@@ -3,7 +3,7 @@
 import type { JenisKonten } from '@waris/content';
 import type { BarisTerbitMentah } from '../saring.js';
 import type {
-  BarisPercobaanServer, DiksiTerbit, JejakEntri, ProgresBelajar, ProgresLatihan, RingkasanEntri, RingkasanKunciDiksi, RingkasanRevisi, RingkasanRevisiDiksi, RiwayatTersimpan,
+  BarisPercobaanServer, BarisRiwayatServer, DiksiTerbit, JejakEntri, ProgresBelajar, ProgresLatihan, RingkasanEntri, RingkasanKunciDiksi, RingkasanRevisi, RingkasanRevisiDiksi, RiwayatTersimpan, RekapLatihanServer,
 } from '../antarmuka.js';
 
 type Baris = Record<string, any>;
@@ -68,4 +68,18 @@ export const keBarisPercobaan = (baris: Baris): BarisPercobaanServer => ({
   id: baris.id, idSesiSoal: baris.id_sesi_soal, soalId: baris.soal_id, revisiSoal: baris.revisi_soal, jenisSoal: baris.jenis_soal, mode: baris.mode,
   aksi: baris.aksi, isian: baris.isian, jangkar: baris.jangkar, hasilKolom: baris.hasil_kolom, benarSemua: baris.benar_semua,
   dimulaiPadaKlien: baris.dimulai_pada_klien, diterimaPada: baris.diterima_pada, versi: baris.versi,
+});
+
+/** `rekap_latihan_saya` (jsonb): kunci snake_case → bentuk antarmuka. */
+export const keRekapLatihan = (baris: Baris): RekapLatihanServer => ({
+  perModul: (baris.per_modul ?? []).map((m: Baris) => ({
+    modul: m.modul, selesai: m.selesai, mandiri: m.mandiri, dicoba: m.dicoba, kuisTerbaik: m.kuis_terbaik ?? null, kuisJumlah: m.kuis_jumlah ?? 0, terakhirPada: m.terakhir_pada ?? null,
+  })),
+  rekor: (baris.rekor ?? []).map((r: Baris) => ({ modul: r.modul, tingkat: r.tingkat, rekor: r.rekor, rata: r.rata, dari: r.dari })),
+  capaianBab: (baris.capaian_bab ?? []).map((c: Baris) => ({ modul: c.modul, tingkat: c.tingkat, dicapaiPada: c.dicapai_pada })),
+});
+
+export const keBarisRiwayatLatihan = (baris: Baris): BarisRiwayatServer => ({
+  jenis: baris.jenis, soalId: baris.soal_id, modul: baris.modul ?? [], tingkat: baris.tingkat ?? null, predikat: baris.predikat ?? null,
+  detikAktif: baris.detik_aktif ?? null, waktu: baris.waktu, jumlahSoal: baris.jumlah_soal ?? null, persen: baris.persen ?? null,
 });
