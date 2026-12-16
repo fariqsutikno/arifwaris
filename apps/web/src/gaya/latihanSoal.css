@@ -246,3 +246,26 @@
   .ls-syarat li{grid-template-columns:1fr}
   .ls-syarat li .ls-pil{justify-self:start}
 }
+
+/* Soal hari ini (spec §4.3, mockup v2 .soalHariIni): kartu biasa, tenang. */
+.ls-kepala-ket{margin:0;font-size:14px;color:var(--ink-muted)}
+.ls-sh{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:14px 18px;align-items:center;padding:18px 20px 16px}
+.ls-sh-tanggal{width:56px;border-radius:12px;background:#fff;text-align:center;overflow:hidden;box-shadow:inset 0 0 0 1px var(--kartu-tepi)}
+.ls-sh-tanggal span{display:block;background:var(--aksen-soft);color:var(--ls-jingga-tinta);font:600 11px var(--font-sans);padding:3px 0}
+.ls-sh-tanggal b{display:block;font:600 22px/1 var(--font-display);padding:6px 0}
+.ls-sh-teks h3{font:600 16px/1.35 var(--font-sans);margin:0}
+.ls-sh-meta{display:flex;flex-wrap:wrap;margin:3px 0 0;font-size:13px;color:var(--ink-muted)}
+.ls-sh-meta>*+*::before{content:"·";margin:0 7px}
+.ls-sh-meta code{font:500 12.5px var(--font-mono,monospace)}
+.ls-sh-teks p:last-child{margin:6px 0 0;font-size:14px;color:var(--ink-muted);max-width:62ch}
+.ls-sh-selesai{display:inline-flex;gap:6px;align-items:center;font-weight:600;font-size:14px;color:var(--ls-ok)}
+.ls-sh-pekan{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;border-top:1px solid var(--kartu-tepi);padding-top:12px;font-size:13px;color:var(--ink-muted)}
+.ls-sh-pekan ol{display:flex;gap:5px;list-style:none;margin:0;padding:0}
+.ls-sh-pekan li{width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font:600 10.5px var(--font-sans);background:var(--ls-rest);color:var(--ink-muted)}
+.ls-sh-pekan li.on{background:var(--ls-ok-soft);color:var(--ls-ok)}
+.ls-sh-pekan li.kini{box-shadow:inset 0 0 0 1.5px var(--ink)}
+@media(max-width:560px){
+  .ls-sh{grid-template-columns:auto minmax(0,1fr);padding:16px}
+  .ls-sh>.ls-pil,.ls-sh>.ls-sh-selesai{grid-column:1/-1;width:100%;justify-content:center}
+  .ls-sh-tanggal{width:50px}.ls-sh-tanggal b{font-size:19px}
+}

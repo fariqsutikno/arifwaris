@@ -35569,6 +35569,139 @@
    "id": "III",
    "ar": null,
    "versiTerbit": 873
+  },
+  {
+   "kunci": "latihan.soal_hari_ini",
+   "halaman": "latihan",
+   "id": "Soal hari ini",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "latihan.soal_hari_ini_berganti",
+   "halaman": "latihan",
+   "id": "Berganti pukul 00.00",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "latihan.soal_hari_ini_judul_pulihkan",
+   "halaman": "latihan",
+   "id": "Soal serupa di bab {modul}",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "latihan.soal_hari_ini_judul_menuju_mahir",
+   "halaman": "latihan",
+   "id": "Satu langkah menuju Mahir di bab {modul}",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "latihan.soal_hari_ini_judul_lanjutan",
+   "halaman": "latihan",
+   "id": "Soal berikutnya di bab {modul}",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "latihan.soal_hari_ini_alasan_kemarin",
+   "halaman": "latihan",
+   "id": "Kemarin kamu melihat jawaban di bab ini. Selesaikan yang serupa supaya benar-benar paham.",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "latihan.soal_hari_ini_alasan_lalu",
+   "halaman": "latihan",
+   "id": "Beberapa hari lalu kamu melihat jawaban di bab ini. Selesaikan yang serupa supaya benar-benar paham.",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "latihan.soal_hari_ini_alasan_menuju_mahir",
+   "halaman": "latihan",
+   "id": "Kamu sudah Paham di bab ini. Soal Menengah tanpa petunjuk membawamu ke Mahir.",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "latihan.soal_hari_ini_alasan_lanjutan",
+   "halaman": "latihan",
+   "id": "Lanjutan dari bab yang sedang kamu pelajari.",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "latihan.soal_hari_ini_kerjakan",
+   "halaman": "latihan",
+   "id": "Kerjakan",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "latihan.soal_hari_ini_beres",
+   "halaman": "latihan",
+   "id": "Beres untuk hari ini",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "latihan.soal_hari_ini_beres_mandiri",
+   "halaman": "latihan",
+   "id": "Benar tanpa petunjuk. Soal berikutnya muncul besok.",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "latihan.soal_hari_ini_beres_petunjuk",
+   "halaman": "latihan",
+   "id": "Benar dengan petunjuk. Soal berikutnya muncul besok.",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "latihan.soal_hari_ini_beres_dibuka",
+   "halaman": "latihan",
+   "id": "Jawabannya sudah kamu lihat. Soal berikutnya muncul besok.",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "latihan.soal_hari_ini_selesai",
+   "halaman": "latihan",
+   "id": "Selesai",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "latihan.soal_hari_ini_pekan",
+   "halaman": "latihan",
+   "id": "{n} soal hari ini minggu ini",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "latihan.soal_hari_ini_pekan_aria",
+   "halaman": "latihan",
+   "id": "Soal hari ini yang dikerjakan minggu ini: {n} dari 7",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "latihan.soal_hari_ini_tanggal_aria",
+   "halaman": "latihan",
+   "id": "{hari}, {tanggal} {bulan}",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "latihan.soal_hari_ini_gagal_buka",
+   "halaman": "latihan",
+   "id": "Soal hari ini belum bisa dibuka. Coba lagi sebentar lagi.",
+   "ar": null,
+   "versiTerbit": 873
   }
  ]
 }

@@ -2,7 +2,7 @@
 // daftar 15 bab dengan tingkat penguasaan. Satu pintu memulai latihan: dialog Beri aku soal. Soal dibuka lewat `saatKerjakan`
 // (kalkulator mode Belajar), kuis lewat alamat paketnya.
 // Lanjutkan memuat soal hitung dan sesi kuis terputus. Akun: tingkat bab digabung dengan rekap server (useRekapServer).
-// Menyusul: Soal hari ini (T7).
+// Soal hari ini (T7) di atas Lanjutkan, hanya untuk yang sudah pernah menyelesaikan soal.
 
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { PENDEK_MODUL, type SoalHitung } from '@waris/content';
@@ -33,6 +33,8 @@ import { useMulaiLatihan } from './useMulaiLatihan';
 import { KartuLanjutKuis } from './KartuLanjutKuis';
 import { bacaSesiKuisTertunda, hapusSesiKuisTertunda, simpanSesiKuisTertunda, type SesiKuisTertunda } from './sesiKuisLokal';
 import { useRekapServer } from './useDataAkun';
+import { KartuSoalHariIni } from './KartuSoalHariIni';
+import { useSoalHariIni } from './useSoalHariIni';
 
 /** USULAN spec 2026-12-13 §4 butir 2: paling banyak 6 kartu Lanjutkan; sisanya di Riwayat (saringan Belum selesai). */
 const KARTU_LANJUT_MAKS = 6;
@@ -63,6 +65,7 @@ export function HalamanLatihan({ kasusSekarang, sesi, repo, saatKerjakan, muatBa
   const judulModul = new Map(daftarModul().map(isi => [isi.nomor, isi.judul]));
   const kosong = ringkasan.every(bab => bab.rekap.soalSelesai === 0 && bab.rekap.kuisDikerjakan === 0);
   const waktuSekarang = sekarang();
+  const soalHariIni = useSoalHariIni({ aktif: !kosong, sesi, repo, ringkasan, babSedang, muatBank, sekarang });
   const mulaiLatihan = useMulaiLatihan({ ringkasan, babSedang, kasusSekarang, saatKerjakan, muatBank });
 
   const isian = bacaSemuaIsianSoal();
@@ -111,6 +114,14 @@ export function HalamanLatihan({ kasusSekarang, sesi, repo, saatKerjakan, muatBa
       </header>
 
       <div className="ls-isi">
+        {soalHariIni && (
+          <KartuSoalHariIni data={soalHariIni} judulModul={judulModul.get(soalHariIni.modul) ?? PENDEK_MODUL[soalHariIni.modul] ?? ''}
+            saatKerjakan={() => {
+              const soal = cariSoal(soalHariIni.kode);
+              if (soal) mulaiLatihan.bukaSoal(soal); else mulaiLatihan.tampilkanToast({ teks: t('latihan.soal_hari_ini_gagal_buka') });
+            }} />
+        )}
+
         {kartuLanjut.length > 0 && (
           <section className="ls-bagian" aria-labelledby="ls-judul-lanjut">
             <div className="ls-kepala">
