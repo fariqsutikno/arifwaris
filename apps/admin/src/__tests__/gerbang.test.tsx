@@ -13,6 +13,13 @@ test('sesi tanpa peran → belum punya akses + tombol keluar', async () => {
   render(<Portal repo={m} />);
   expect(await screen.findByText(/belum punya akses/i)).toBeTruthy();
   expect(screen.getByRole('button', { name: /keluar/i })).toBeTruthy();
+  expect(screen.getByText('a@x.id')).toBeTruthy();
+});
+test('selama memuat tampil keterangan, bukan layar kosong (ADM-001)', () => {
+  const m = buatMemori();
+  m.akun.sesi = () => new Promise(() => {});
+  render(<Portal repo={m} />);
+  expect(screen.getByRole('status').textContent).toMatch(/menyiapkan konten/i);
 });
 test('peran reviewer → navigasi tanpa menu Peran', async () => {
   const m = buatMemori({ sesi: { userId: 'u1', email: 'a@x.id' }, peran: { u1: 'reviewer' } });

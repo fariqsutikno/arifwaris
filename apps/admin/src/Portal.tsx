@@ -55,7 +55,9 @@ export function Portal({ repo }: { repo: RepoPortal }) {
     return () => { dibatalkan = true; };
   }, [repo]);
 
-  if (status.tahap === 'memuat') return null;
+  if (status.tahap === 'memuat') {
+    return <LayarGerbang><p role="status" className="text-sm text-muted-foreground">Menyiapkan konten terbaru…</p></LayarGerbang>;
+  }
   if (status.tahap === 'galat') {
     return <LayarGerbang><Alert variant="destructive" role="alert"><AlertDescription>{status.pesan}</AlertDescription></Alert></LayarGerbang>;
   }
@@ -69,8 +71,8 @@ export function Portal({ repo }: { repo: RepoPortal }) {
   if (status.tahap === 'tanpaPeran') {
     return (
       <LayarGerbang>
-        <p className="text-sm">Belum punya akses. Hubungi admin untuk diberi peran.</p>
-        <Button variant="outline" className="w-full" onClick={() => void repo.akun.keluar().then(() => setStatus({ tahap: 'tamu' }))}>Keluar</Button>
+        <p className="text-sm">Belum punya akses. Kamu masuk sebagai <b>{status.sesi.email}</b>. Bila ini bukan akun yang dimaksud, pakai akun lain; bila benar, minta admin memberi peran untuk email ini.</p>
+        <Button variant="outline" className="w-full" onClick={() => void repo.akun.keluar().then(() => setStatus({ tahap: 'tamu' }))}>Keluar dan pakai akun lain</Button>
       </LayarGerbang>
     );
   }
