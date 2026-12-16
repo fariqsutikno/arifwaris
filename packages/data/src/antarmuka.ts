@@ -181,6 +181,13 @@ export interface RekapProfilSaya {
   kolomTersulit: string | null;
   rekorPribadi: { streakTerpanjang: number; sulitTercepat: { detik: number; modul: number } | null; kuisPenuh: number };
 }
+/** `profil_publik` (spec §9.5): hanya yang boleh dilihat pengunjung. Tanpa Minggu ini, tips kecakapan, zona waktu, dan riwayat. */
+export interface ProfilPublik {
+  namaLengkap: string | null; namaPengguna: string; peran: PeranProfil | null; institusi: string | null; bio: string | null;
+  /** URL foto Google; null bila pemilik tidak menampilkannya. */
+  foto: string | null; bergabung: string;
+  rekap: RekapLatihanServer; kecakapan: RekapProfilSaya['kecakapan']; rekorPribadi: RekapProfilSaya['rekorPribadi'];
+}
 /** Satu baris `sekitar_saya`: peringkat pekan ini di sekitar pemanggil (2 di atas, saya, 2 di bawah). */
 export interface BarisSekitar { peringkat: number; namaTampilan: string; xp: number; saya: boolean }
 
@@ -191,7 +198,7 @@ export interface BarisRiwayatServer {
 }
 
 /** Persetujuan terekam (UU PDP): append-only di server; keadaan efektif = pilihan terakhir per jenis. */
-export type JenisPersetujuan = 'kebijakan_privasi' | 'papan_peringkat' | 'push' | 'ai_konteks' | 'usia_18' | 'kelas_berbagi_nilai';
+export type JenisPersetujuan = 'kebijakan_privasi' | 'papan_peringkat' | 'push' | 'ai_konteks' | 'usia_18' | 'kelas_berbagi_nilai' | 'profil_publik';
 export interface PersetujuanSaya { jenis: JenisPersetujuan; versi: number; setuju: boolean }
 /** Kode galat dari hapus-akun: akun penulis/pemeriksa konten tidak bisa dihapus sendiri (jejak editorial). */
 export const GALAT_AKUN_PENULIS = 'AKUN_PENULIS';
@@ -200,7 +207,8 @@ export const GALAT_AKUN_PENULIS = 'AKUN_PENULIS';
 export const PERAN_PROFIL = ['pelajar', 'mahasiswa', 'dosen', 'praktisi_hukum', 'karyawan', 'lainnya'] as const;
 export type PeranProfil = (typeof PERAN_PROFIL)[number];
 export interface Profil {
-  /** Identitas profil (spec §9.3); kosong = belum diisi. `publik` belum diubah dari klien sampai T5 (persetujuan P7). */
+  /** Identitas profil (spec §9.3); kosong = belum diisi. `publik` hanya diterima server bila persetujuan 'profil_publik' terakhir = setuju (P7). */
+  publik?: boolean;
   namaLengkap?: string | null; namaPengguna?: string | null; peran?: PeranProfil | null; institusi?: string | null; bio?: string | null;
   namaTampilan: string; ikutPapanPeringkat: boolean; tampilkanAvatar: boolean; zonaWaktu: string;
   /** Sakelar push per jenis (bawaan menyala di server); tidak ada = tidak diubah. */
@@ -296,6 +304,8 @@ export interface RepositoriBagikan {
   tautanTersedia(slug: string, idRiwayat: string): Promise<boolean>;
   /** Tanpa login pun bisa; hasilnya bergantung akses dan email pengguna. */
   baca(slug: string): Promise<BacaBagikan>;
+  /** Tanpa login pun bisa. null = profil pribadi atau nama tidak ada (keduanya tak dapat dibedakan, supaya nama tidak bisa ditebak). */
+  bacaProfilPublik(namaPengguna: string): Promise<ProfilPublik | null>;
 }
 
 /** Streak, XP & papan dihitung server dari log_kegiatan (supabase/migrations/20260927000006_peringkat.sql). */

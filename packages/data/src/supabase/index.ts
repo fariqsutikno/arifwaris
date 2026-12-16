@@ -16,7 +16,7 @@ import { buatAminSupabase } from './amin.js';
 import { buatBankSupabase } from './bank.js';
 import {
   keDiksiTerbit, keJejak, keProgresBelajar, keProgresLatihan, keRevisi, keRevisiDiksi, keRingkasanEntri, keRingkasanKunciDiksi,
-  keRiwayat, keTerbitMentah, keBarisPercobaan, keRekapLatihan, keRekapProfil, keBarisRiwayatLatihan,
+  keRiwayat, keTerbitMentah, keBarisPercobaan, keRekapLatihan, keProfilPublik, keRekapProfil, keBarisRiwayatLatihan,
 } from './peta.js';
 
 const RELASI_TERBIT = 'revisi_terbit:revisi!entri_konten_revisi_terbit_id_fkey(id, isi, refs, hapus)';
@@ -261,7 +261,7 @@ export function buatRepositoriSupabase(klien: SupabaseClient) {
         namaTampilan: baris.nama_tampilan, ikutPapanPeringkat: baris.ikut_papan_peringkat,
         tampilkanAvatar: baris.tampilkan_avatar, zonaWaktu: baris.zona_waktu,
         pushStreak: baris.push_streak, pushPeringkat: baris.push_peringkat,
-        namaLengkap: baris.nama_lengkap, namaPengguna: baris.nama_pengguna, peran: baris.peran, institusi: baris.institusi, bio: baris.bio,
+        namaLengkap: baris.nama_lengkap, namaPengguna: baris.nama_pengguna, peran: baris.peran, institusi: baris.institusi, bio: baris.bio, publik: baris.publik,
       };
     },
     async simpanProfil(profil) {
@@ -274,6 +274,7 @@ export function buatRepositoriSupabase(klien: SupabaseClient) {
         ...(profil.peran === undefined ? {} : { peran: profil.peran || null }),
         ...(profil.institusi === undefined ? {} : { institusi: profil.institusi?.trim() || null }),
         ...(profil.bio === undefined ? {} : { bio: profil.bio?.trim() || null }),
+        ...(profil.publik === undefined ? {} : { publik: profil.publik }),
         ...(profil.pushStreak === undefined ? {} : { push_streak: profil.pushStreak }),
         ...(profil.pushPeringkat === undefined ? {} : { push_peringkat: profil.pushPeringkat }),
       }));
@@ -379,6 +380,10 @@ export function buatRepositoriSupabase(klien: SupabaseClient) {
     async baca(slug) {
       const baris = await hasil(klien.rpc('baca_kasus_dibagikan', { p_slug: slug })) as any;
       return baris.status === 'ok' ? { status: 'ok', kasus: baris.kasus, akses: baris.akses, milikSendiri: baris.pemilik } : { status: baris.status };
+    },
+    async bacaProfilPublik(namaPengguna) {
+      const baris = await hasil(klien.rpc('profil_publik', { p_nama_pengguna: namaPengguna })) as any;
+      return baris ? keProfilPublik(baris) : null;
     },
   };
 

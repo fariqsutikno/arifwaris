@@ -83,6 +83,9 @@ export function buatMemoriPengguna(bersama: MemoriBersama): {
       if (jenis === 'papan_peringkat') {
         const lama = profil.get(kunci());
         if (lama || setuju) profil.set(kunci(), { namaTampilan: 'Pengguna', tampilkanAvatar: false, zonaWaktu: 'Asia/Jakarta', ...lama, ikutPapanPeringkat: setuju });
+      } else if (jenis === 'profil_publik' && !setuju) {
+        const lama = profil.get(kunci());
+        if (lama) profil.set(kunci(), { ...lama, publik: false });
       }
     },
     async bacaPersetujuan() { return milikSaya(persetujuan); },
@@ -97,7 +100,13 @@ export function buatMemoriPengguna(bersama: MemoriBersama): {
       }
     },
     async bacaProfil() { return profil.get(kunci()) ?? null; },
-    async simpanProfil(baris) { profil.set(kunci(), { ...baris, namaTampilan: baris.namaTampilan.trim() }); },
+    async simpanProfil(baris) {
+      // Meniru trigger publik_wajib_setuju (diuji pgTAP 43).
+      const lama = profil.get(kunci());
+      const publik = baris.publik ?? lama?.publik;
+      if (publik && (!(baris.namaPengguna ?? lama?.namaPengguna) || !persetujuan.get(kunci('profil_publik'))?.setuju)) throw new Error('PUBLIK_BELUM_DISETUJUI');
+      profil.set(kunci(), { ...lama, ...baris, ...(publik === undefined ? {} : { publik }), namaTampilan: baris.namaTampilan.trim() });
+    },
     async simpanLangganan(baris) { langgananPush.set(kunci(baris.endpoint), baris); },
     async hapusLangganan(endpoint) { langgananPush.delete(kunci(endpoint)); },
     async bacaKabarPush(sejak) { return (kabarPush.get(pemilik()) ?? []).filter(isi => isi.dikirimPada > sejak); },
@@ -146,6 +155,13 @@ export function buatMemoriPengguna(bersama: MemoriBersama): {
     async berhenti(idRiwayat) { dibagikan.delete(kunci(idRiwayat)); },
     async tautanTersedia(slug, idRiwayat) {
       return ![...dibagikan.values()].some(baris => baris.slug === slug && !(baris.pemilik === pemilik() && baris.idRiwayat === idRiwayat));
+    },
+    async bacaProfilPublik(namaPengguna) {
+      const baris = [...profil.values()].find(isi => isi.publik && isi.namaPengguna === namaPengguna.toLowerCase());
+      if (!baris) return null;
+      return { namaLengkap: baris.namaLengkap ?? null, namaPengguna: baris.namaPengguna!, peran: baris.peran ?? null, institusi: baris.institusi ?? null, bio: baris.bio ?? null,
+        foto: null, bergabung: new Date(0).toISOString(), rekap: { perModul: [], rekor: [], perTingkat: [], perHari: [], capaianBab: [] }, kecakapan: [],
+        rekorPribadi: { streakTerpanjang: 0, sulitTercepat: null, kuisPenuh: 0 } };
     },
     async baca(slug): Promise<BacaBagikan> {
       const sesi = bersama.sesiSekarang();

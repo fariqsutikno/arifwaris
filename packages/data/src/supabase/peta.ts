@@ -3,7 +3,7 @@
 import type { JenisKonten } from '@waris/content';
 import type { BarisTerbitMentah } from '../saring.js';
 import type {
-  BarisPercobaanServer, BarisRiwayatServer, DiksiTerbit, JejakEntri, ProgresBelajar, ProgresLatihan, RingkasanEntri, RingkasanKunciDiksi, RingkasanRevisi, RingkasanRevisiDiksi, RiwayatTersimpan, RekapLatihanServer, RekapProfilSaya,
+  BarisPercobaanServer, BarisRiwayatServer, DiksiTerbit, JejakEntri, ProgresBelajar, ProgresLatihan, RingkasanEntri, RingkasanKunciDiksi, RingkasanRevisi, RingkasanRevisiDiksi, RiwayatTersimpan, RekapLatihanServer, RekapProfilSaya, ProfilPublik,
 } from '../antarmuka.js';
 
 type Baris = Record<string, any>;
@@ -96,6 +96,18 @@ export const keRekapProfil = (baris: Baris): RekapProfilSaya => ({
     hari: baris.minggu_ini.hari ?? [], hariLalu: baris.minggu_ini.hari_lalu ?? 0, hariIni: baris.minggu_ini.hari_ini,
   },
   kolomTersulit: baris.kolom_tersulit ?? null,
+  rekorPribadi: {
+    streakTerpanjang: baris.rekor_pribadi.streak_terpanjang ?? 0, kuisPenuh: baris.rekor_pribadi.kuis_penuh ?? 0,
+    sulitTercepat: baris.rekor_pribadi.sulit_tercepat ?? null,
+  },
+});
+
+/** `profil_publik` (jsonb) → bentuk antarmuka. */
+export const keProfilPublik = (baris: Baris): ProfilPublik => ({
+  namaLengkap: baris.nama_lengkap ?? null, namaPengguna: baris.nama_pengguna, peran: baris.peran ?? null, institusi: baris.institusi ?? null,
+  bio: baris.bio ?? null, foto: baris.foto ?? null, bergabung: baris.bergabung,
+  rekap: keRekapLatihan(baris.rekap ?? {}),
+  kecakapan: (baris.kecakapan ?? []).map((k: Baris) => ({ dimensi: k.dimensi, status: k.status, jumlahSoal: k.jumlah_soal })),
   rekorPribadi: {
     streakTerpanjang: baris.rekor_pribadi.streak_terpanjang ?? 0, kuisPenuh: baris.rekor_pribadi.kuis_penuh ?? 0,
     sulitTercepat: baris.rekor_pribadi.sulit_tercepat ?? null,

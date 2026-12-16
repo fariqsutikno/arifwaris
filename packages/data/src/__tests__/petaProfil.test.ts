@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { keRekapProfil } from '../supabase/peta.js';
+import { keProfilPublik, keRekapProfil } from '../supabase/peta.js';
 
 describe('keRekapProfil: jsonb rekap_profil_saya → RekapProfilSaya', () => {
   it('memetakan Minggu ini, kecakapan, rekor pribadi, dan rekap latihan', () => {
@@ -16,5 +16,20 @@ describe('keRekapProfil: jsonb rekap_profil_saya → RekapProfilSaya', () => {
     expect(hasil.mingguIni).toEqual({ soal: 3, soalLalu: 1, persenMandiri: 67, persenMandiriLalu: null, xp: 40, xpLalu: 10, hari: ['2026-12-12'], hariLalu: 1, hariIni: '2026-12-16' });
     expect(hasil.kolomTersulit).toBe('pengali');
     expect(hasil.rekorPribadi).toEqual({ streakTerpanjang: 4, sulitTercepat: { detik: 90, modul: 4 }, kuisPenuh: 2 });
+  });
+});
+
+describe('keProfilPublik: jsonb profil_publik → ProfilPublik', () => {
+  it('memetakan identitas, foto, rekap, kecakapan, rekor pribadi; tanpa Minggu ini dan tips', () => {
+    const hasil = keProfilPublik({
+      nama_lengkap: 'Siti Aminah', nama_pengguna: 'siti.aminah', peran: 'mahasiswa', institusi: 'UIN', bio: null, foto: null, bergabung: '2026-01-05T00:00:00Z',
+      rekap: { per_modul: [], rekor: [], per_tingkat: [], per_hari: [], capaian_bab: [{ modul: 3, tingkat: 2, dicapai_pada: '2026-12-01T00:00:00Z' }] },
+      kecakapan: [{ dimensi: 'hisab', status: 1, jumlah_soal: 4 }],
+      rekor_pribadi: { streak_terpanjang: 2, sulit_tercepat: null, kuis_penuh: 0 },
+    });
+    expect(hasil).toMatchObject({ namaLengkap: 'Siti Aminah', namaPengguna: 'siti.aminah', bio: null, foto: null, institusi: 'UIN' });
+    expect(hasil.rekap.capaianBab).toEqual([{ modul: 3, tingkat: 2, dicapaiPada: '2026-12-01T00:00:00Z' }]);
+    expect(hasil.kecakapan).toEqual([{ dimensi: 'hisab', status: 1, jumlahSoal: 4 }]);
+    expect(Object.keys(hasil).sort()).toEqual(['bergabung', 'bio', 'foto', 'institusi', 'kecakapan', 'namaLengkap', 'namaPengguna', 'peran', 'rekap', 'rekorPribadi']);
   });
 });

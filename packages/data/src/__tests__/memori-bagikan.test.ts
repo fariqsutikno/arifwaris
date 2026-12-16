@@ -31,3 +31,21 @@ it('akses email: anon diminta masuk, email terdaftar boleh, lain ditolak; privat
   bersama.masukSebagai({ userId: 'asing', email: 'asing@tes.local' });
   expect(await bagikan.baca('kasus-a')).toEqual({ status: 'tidak_boleh' });
 });
+
+it('profil publik: tanpa persetujuan ditolak; setelah setuju terbaca tanpa login; pribadi = tidak ada; tarik persetujuan = pribadi', async () => {
+  const bersama = buatMemori();
+  const { pengguna, bagikan } = buatMemoriPengguna(bersama);
+  bersama.masukSebagai({ userId: 'p1', email: 'p1@tes.local' });
+  const dasar = { namaTampilan: 'Satu', ikutPapanPeringkat: false, tampilkanAvatar: false, zonaWaktu: 'Asia/Jakarta', namaPengguna: 'siti.aminah', namaLengkap: 'Siti' };
+  await expect(pengguna.simpanProfil({ ...dasar, publik: true })).rejects.toThrow('PUBLIK_BELUM_DISETUJUI');
+  await pengguna.simpanProfil({ ...dasar, publik: false });
+  expect(await bagikan.bacaProfilPublik('siti.aminah')).toBeNull();
+  await pengguna.aturPersetujuan('profil_publik', true, 8);
+  await pengguna.simpanProfil({ ...dasar, publik: true });
+  bersama.masukSebagai(null);
+  expect((await bagikan.bacaProfilPublik('SITI.aminah'))?.namaLengkap).toBe('Siti');
+  expect(await bagikan.bacaProfilPublik('tidak.ada')).toBeNull();
+  bersama.masukSebagai({ userId: 'p1', email: 'p1@tes.local' });
+  await pengguna.aturPersetujuan('profil_publik', false, 8);
+  expect(await bagikan.bacaProfilPublik('siti.aminah')).toBeNull();
+});
