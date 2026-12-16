@@ -33630,6 +33630,27 @@
    "id": "Lihat pohon keluarga babak ini",
    "ar": null,
    "versiTerbit": 873
+  },
+  {
+   "kunci": "langkah.buang_rekaman_judul",
+   "halaman": "langkah",
+   "id": "Buang rekaman?",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "langkah.buang_rekaman_isi",
+   "halaman": "langkah",
+   "id": "Rekaman yang sedang berjalan akan dibuang dan tidak diunduh. Untuk menyimpannya, pilih Batal lalu Berhenti dan simpan.",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "langkah.buang_rekaman_lanjut",
+   "halaman": "langkah",
+   "id": "Buang rekaman",
+   "ar": null,
+   "versiTerbit": 873
   }
  ]
 }

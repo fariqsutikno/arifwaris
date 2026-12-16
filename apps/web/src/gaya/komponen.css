@@ -1707,6 +1707,9 @@ table.faraidh.ringkas{min-width:0}
 .sinema .petunjuk-putar{color:#b9c9c1}
 .bawah-ldl{display:flex;flex-direction:column}.kemajuan-ldl{order:-1}
 .kontrol-ldl .tombol-putar{margin-inline-start:auto}
+.kontrol-putar-ldl{display:inline-flex;gap:4px}
+.tombol-bilah{min-width:44px;height:44px;border:0;border-radius:999px;background:transparent;color:inherit;display:inline-flex;align-items:center;justify-content:center;font:600 15px var(--font-sans);cursor:pointer}
+.tombol-bilah[aria-pressed=false]{opacity:.55}
 .lapisan-ldl{position:absolute;inset:0;z-index:3;background:var(--surface);color:var(--ink);padding:16px 18px;overflow:auto}
 .catatan-lainnya{margin:0 0 8px;font-size:13px;color:var(--ink-muted)}
 .baris-lainnya[aria-pressed]{justify-content:space-between}

@@ -11,6 +11,7 @@ import { Ikon } from '../ui/Ikon';
 import { lamaBacaMs, ucapkan, useAdaSuaraIndonesia } from './narasiSuara';
 import { tutupRupiah } from './tutupRupiah';
 import { TabelLangkah } from './TabelLangkah';
+import { DialogKonfirmasi } from '../ui/Dialog';
 import { TampilanSinema } from './TampilanSinema';
 import { TampilanTeks } from './TampilanTeks';
 import type { RingkasanHasil } from './ringkasan';
@@ -58,6 +59,7 @@ export function LangkahDemiLangkah({ linimasa: linimasaAsli, babak, ringkasanAkh
   const [lapisan, setLapisan] = useState<'pohon' | 'tabel' | null>(null);
   const [merekam, setMerekam] = useState(false);
   const [menungguRekam, setMenungguRekam] = useState(false);
+  const [konfirmasiBuang, setKonfirmasiBuang] = useState(false);
   // HSL-109, HSL-111: pesan rekam tampil di badan dialog (panel Lainnya sudah tertutup saat rekam dimulai).
   const [pesanRekam, setPesanRekam] = useState<'gagal' | 'ditolak' | 'dihentikan' | null>(null);
   const [sudahDiputar, setSudahDiputar] = useState(false);
@@ -178,7 +180,9 @@ export function LangkahDemiLangkah({ linimasa: linimasaAsli, babak, ringkasanAkh
   };
   // HSL-070: Putar di langkah terakhir memutar ulang dari awal, bukan mengulang satu kalimat.
   const alihPutar = () => { if (!bermain && terakhir) setIndeks(0); setBermain(!bermain); };
-  const maju = () => { if (terakhir) saatTutup(); else setIndeks(indeks + 1); };
+  // HSL-074: menutup di tengah rekaman membuang rekaman, jadi ditanya dulu; "Berhenti dan simpan" ada di bilah kontrol.
+  const tutup = () => (rekaman.current ? setKonfirmasiBuang(true) : saatTutup());
+  const maju = () => { if (terakhir) tutup(); else setIndeks(indeks + 1); };
   const mundur = () => setIndeks(Math.max(0, indeks - 1));
   const keTahap = (nomorTahap: number) => {
     const tujuan = urutan.findIndex(satu => satu.tahap === nomorTahap);
@@ -200,7 +204,7 @@ export function LangkahDemiLangkah({ linimasa: linimasaAsli, babak, ringkasanAkh
     const dibelakangPanel = lainnyaTerbuka || !!lapisan;
     const diTombol = event.target instanceof HTMLElement && !!event.target.closest('button, a, input, select, textarea');
     if (event.key === ' ' && sinema && !semua && !dibelakangPanel && !diTombol) { event.preventDefault(); alihPutar(); }
-    else if (event.key === 'Escape') { if (document.querySelector('.modal-latar, .konfirmasi')) return; /* modal di atas pembahasan menutup dirinya dulu (HSL-177) */ if (lapisan) setLapisan(null); else if (lainnyaTerbuka) setLainnyaTerbuka(false); else saatTutup(); }
+    else if (event.key === 'Escape') { if (document.querySelector('.modal-latar, .konfirmasi')) return; /* modal di atas pembahasan menutup dirinya dulu (HSL-177) */ if (lapisan) setLapisan(null); else if (lainnyaTerbuka) setLainnyaTerbuka(false); else tutup(); }
     else if (dibelakangPanel && event.key.startsWith('Arrow')) return;
     else if (event.key === 'ArrowRight' && !semua) { if (!terakhir) maju(); } // HSL-070: panah tak menutup dialog di langkah terakhir
     else if (event.key === 'ArrowLeft' && !semua) mundur();
@@ -220,7 +224,7 @@ export function LangkahDemiLangkah({ linimasa: linimasaAsli, babak, ringkasanAkh
       <header className="kepala-ldl">
         <div className="judul-ldl">
           <p>{semua ? t('langkah.semua_tahap')
-            : `${t('langkah.tahap_dari', { nomor: angka(String(posisi.tahap + 1)), total: angka(String(linimasa.tahap.length)) })} · ${t('langkah.langkah_dari', { nomor: angka(String(posisi.langkah + 1)), total: angka(String(tahap.langkah.length)) })}`}</p>
+            : `${t('langkah.tahap_dari', { nomor: angka(String(posisi.tahap + 1)), total: angka(String(linimasa.tahap.length)) })} · ${t('langkah.langkah_dari', { nomor: angka(String(indeks + 1)), total: angka(String(urutan.length)) })}`}</p>
           <h1>{semua ? t('langkah.judul_semua') : tahap.judul}</h1>
         </div>
         <div className="pilih-tampilan" role="group" aria-label={t('langkah.tampilan')}>
@@ -228,7 +232,7 @@ export function LangkahDemiLangkah({ linimasa: linimasaAsli, babak, ringkasanAkh
           <button type="button" aria-pressed={sinema} onClick={() => pilihTampilan('sinema')}>{t('langkah.sinema')}</button>
         </div>
         <button type="button" className="tombol-lainnya" aria-label={t('langkah.lainnya')} title={t('langkah.lainnya')} onClick={() => setLainnyaTerbuka(true)} aria-haspopup="dialog"><Ikon nama="lainnya" /><span>{t('langkah.lainnya')}</span></button>
-        <button type="button" className="tutup-ldl" data-tutup onClick={saatTutup} aria-label={t('umum.tutup')} title={t('umum.tutup')}><Ikon nama="salah" ukuran={22} /></button>
+        <button type="button" className="tutup-ldl" data-tutup onClick={tutup} aria-label={t('umum.tutup')} title={t('umum.tutup')}><Ikon nama="salah" ukuran={22} /></button>
       </header>
       {pesanRekam && <p className="catatan-rekam" role="alert">{pesanRekam === 'gagal' ? t('langkah.rekam_gagal') : pesanRekam === 'ditolak' ? t('langkah.rekam_ditolak') : t('langkah.rekam_dihentikan')}</p>}
       <div className="badan-ldl">
@@ -248,6 +252,10 @@ export function LangkahDemiLangkah({ linimasa: linimasaAsli, babak, ringkasanAkh
                 title={bermain ? t('langkah.jeda_otomatis') : t('langkah.putar_otomatis')}
                 aria-label={bermain ? t('langkah.jeda_otomatis') : t('langkah.putar_otomatis')}><Ikon nama={bermain ? 'jeda' : 'putar'} /><span aria-hidden="true">{bermain ? t('langkah.jeda_label') : t('langkah.putar_label')}</span></button>
             )}
+            {sinema && <span className="kontrol-putar-ldl">
+              {adaSuara && <button type="button" className="tombol-bilah" aria-pressed={suaraNyala} aria-label={t('langkah.suara_nama')} title={suaraNyala ? t('langkah.suara_nyala') : t('langkah.suara_mati')} onClick={gantiSuara}><Ikon nama="suara" ukuran={20} /></button>}
+              <button type="button" className="tombol-bilah" aria-label={t('langkah.kecepatan', { kali: angka(String(kecepatan)) })} title={t('langkah.kecepatan', { kali: angka(String(kecepatan)) })} onClick={gantiKecepatan}>{angka(String(kecepatan))}×</button>
+            </span>}
             {merekam && <button type="button" className="tautan-ldl" onClick={() => { setBermain(false); void akhiriRekaman(); }}>{t('langkah.rekam_berhenti')}</button>}
             <button type="button" className="aw-btn aw-btn-primary" onClick={maju}>{terakhir ? t('langkah.selesai') : t('umum.lanjut')}</button>
           </div>
@@ -271,6 +279,12 @@ export function LangkahDemiLangkah({ linimasa: linimasaAsli, babak, ringkasanAkh
             <div className="wadah-tabel"><TabelLangkah kolom={linimasa.tabel[nomorBabak]!} hasil={babak[nomorBabak]!.hasil} ringkasan={babak[nomorBabak]!.ringkasan} sembunyiNominal={sembunyiNominal} {...selSampai(linimasa, urutan, indeks, nomorBabak)} kini={new Set()} /></div>
           )}
         </div>
+      )}
+      {konfirmasiBuang && (
+        <DialogKonfirmasi judul={t('langkah.buang_rekaman_judul')} labelLanjut={t('langkah.buang_rekaman_lanjut')} bahaya saatBatal={() => setKonfirmasiBuang(false)}
+          saatLanjut={() => { setKonfirmasiBuang(false); saatTutup(); }}>
+          <p>{t('langkah.buang_rekaman_isi')}</p>
+        </DialogKonfirmasi>
       )}
       {lainnyaTerbuka && (
         <div className="lainnya-ldl" role="dialog" aria-label={t('langkah.lainnya')}>
