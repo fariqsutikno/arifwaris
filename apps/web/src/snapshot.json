@@ -33588,6 +33588,20 @@
    "id": "Halaman ini baru tersedia dalam bahasa Indonesia.",
    "ar": null,
    "versiTerbit": 873
+  },
+  {
+   "kunci": "notifikasi.pekan_ringkas_judul",
+   "halaman": "notifikasi",
+   "id": "Ringkasan pekan lalu",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "notifikasi.pekan_ringkas_isi",
+   "halaman": "notifikasi",
+   "id": "Pekan lalu kamu belajar {hari} hari dan mengumpulkan {xp} XP.",
+   "ar": null,
+   "versiTerbit": 873
   }
  ]
 }

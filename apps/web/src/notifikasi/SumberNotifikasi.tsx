@@ -119,7 +119,8 @@ export function SumberNotifikasi({ sesi, repo }: { sesi: Sesi | null; repo: Repo
   }, [ringkasan]);
 
   // Ringkasan peringkat mingguan: saat pekan baru dibuka pertama kali, kabarkan peringkat terakhir pekan lalu
-  // (posisi pada kunjungan terakhir) dan selisihnya dari pekan sebelumnya. Tidak ada kabar tiap posisi bergeser.
+  // (posisi pada kunjungan terakhir) dan selisihnya dari pekan sebelumnya. Tidak ada kabar tiap posisi bergeser, dan
+  // peringkat yang turun tidak dikabarkan (BRD-040).
   useEffect(() => {
     if (!sesi || !repo) return;
     let masihDipakai = true;
@@ -136,9 +137,7 @@ export function SumberNotifikasi({ sesi, repo }: { sesi: Sesi | null; repo: Repo
           catatNotifikasi({ id, jenis: 'peringkat', prioritas: PRIORITAS.peringkatPekan, judul, isi: t('notifikasi.pekan_awal'), tautan: tautanPeringkat() });
         } else if (selisih > 0) {
           catatNotifikasi({ id, jenis: 'peringkat', prioritas: PRIORITAS.peringkatPekan, judul, isi: t('notifikasi.pekan_naik', { selisih }), tautan: tautanPeringkat() });
-        } else if (selisih < 0) {
-          catatNotifikasi({ id, jenis: 'peringkat', prioritas: PRIORITAS.peringkatPekan, judul, isi: t('notifikasi.pekan_turun', { selisih: -selisih }), tautan: tautanPeringkat() });
-        } else {
+        } else if (selisih === 0) {
           catatNotifikasi({ id, jenis: 'peringkat', prioritas: PRIORITAS.peringkatPekan, judul, isi: t('notifikasi.pekan_sama'), tautan: tautanPeringkat() });
         }
         simpanMentah(KUNCI_PERINGKAT_PEKAN, JSON.stringify({ pekan, peringkat: saya.peringkat, sebelum: simpanan.peringkat }));

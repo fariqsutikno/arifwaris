@@ -20,12 +20,9 @@ test('diksi terbit menang atas bawaan, dan bahasa Arab dipakai bila ada (selain 
   expect(susunKabar(kandidat({}), {}, 'ar').judul).toBe('Kamu sudah 5 hari belajar berturut-turut');
 });
 
-test('peringkat pekan: isi mengikuti arah', () => {
-  const pekan = (parameter: Kandidat['parameter']) => susunKabar(kandidat({ jenis: 'peringkat_pekan', mendesak: false, parameter, tautan: '#/peringkat' }), {}, 'id');
-  expect(pekan({ peringkat: 3, arah: 'naik', selisih: 2 })).toMatchObject({ judul: 'Peringkatmu pekan lalu: 3', isi: 'Naik 2 peringkat dari pekan sebelumnya.' });
-  expect(pekan({ peringkat: 5, arah: 'turun', selisih: 4 }).isi).toBe('Turun 4 peringkat dari pekan sebelumnya.');
-  expect(pekan({ peringkat: 1, arah: 'sama', selisih: 0 }).isi).toBe('Sama dengan pekan sebelumnya.');
-  expect(pekan({ peringkat: 1, arah: 'awal', selisih: 0 }).isi).toBe('Pekan baru sudah dimulai. Kumpulkan XP untuk naik peringkat.');
+test('ringkasan pekan lalu: hari belajar dan XP, tanpa arah peringkat (BRD-040)', () => {
+  const pekan = susunKabar(kandidat({ jenis: 'peringkat_pekan', mendesak: false, parameter: { hari: 4, xp: 120 }, tautan: '#/peringkat' }), {}, 'id');
+  expect(pekan).toMatchObject({ judul: 'Ringkasan pekan lalu', isi: 'Pekan lalu kamu belajar 4 hari dan mengumpulkan 120 XP.' });
 });
 
 test('pilihPerBatas: semua mendesak lolos, kabar biasa hanya satu per pengguna', () => {

@@ -1,6 +1,6 @@
 -- supabase/tests/database/14_push.test.sql
--- Spec push notifikasi: siapa dikirimi apa, kapan. Streak terancam (>= 3 hari, hari ini belum aktif, 17:00-19:59 lokal, mendesak,
--- tanpa batas harian) dan peringkat mingguan (Senin 08:00-09:59 lokal, maksimal satu kabar biasa per hari). Kunci unik mencegah dobel,
+-- Spec push notifikasi: siapa dikirimi apa, kapan. Streak terancam (>= 3 hari, hari ini belum aktif, 17:00-19:59 lokal; bukan mendesak,
+-- kunci per hari) dan ringkasan mingguan (Senin 08:00-09:59 lokal, maksimal satu kabar biasa per hari). Kunci unik mencegah dobel,
 -- sakelar profil dan langganan menentukan siapa yang masuk, dan hanya service role yang boleh memilih kandidat.
 -- Waktu acuan: Kamis 2026-10-01 18:00 WIB (streak) dan Senin 2026-10-05 08:30 WIB (peringkat pekan lalu = minggu 09-28).
 begin;
@@ -51,7 +51,7 @@ from unnest(array['00000000-0000-0000-0000-0000000000f1', '00000000-0000-0000-00
 
 -- ===== streak terancam =====
 select results_eq($$select user_id, jenis, kunci, parameter, tautan, mendesak from kandidat_push('2026-10-01 18:00+07') where jenis = 'streak_terancam'$$,
-  $$values ('00000000-0000-0000-0000-0000000000f1'::uuid, 'streak_terancam', 'streak_terancam:2026-10-01', '{"jumlah": 3}'::jsonb, '#/belajar', true)$$,
+  $$values ('00000000-0000-0000-0000-0000000000f1'::uuid, 'streak_terancam', 'streak_terancam:2026-10-01', '{"jumlah": 3}'::jsonb, '#/belajar', false)$$,
   'hanya f1: streak 3, belum aktif, jam 18 WIB; f3 sudah aktif, f4 mematikan sakelar, f5 tanpa langganan, f6 sudah jam 20 di WIT');
 select results_eq($$select user_id from kandidat_push('2026-10-01 16:00+07')$$, $$values ('00000000-0000-0000-0000-0000000000f6'::uuid)$$,
   'jam 16 WIB = 18 WIT: hanya f6, jendela jam mengikuti zona waktu profil');
@@ -61,13 +61,14 @@ select is((select count(*) from kandidat_push('2026-10-01 12:00+07')), 0::bigint
 -- Streak 2 hari tidak diingatkan: f2 hanya aktif 09-29.
 select is((select count(*) from kandidat_push('2026-10-01 18:00+07') where user_id = '00000000-0000-0000-0000-0000000000f2'), 0::bigint, 'streak di bawah 3 hari tidak diingatkan');
 
--- Kabar mendesak tidak terkena batas harian: kabar biasa hari ini tidak menghalanginya.
+-- Pengingat streak kini kabar biasa (BRD-038): kabar biasa lain pada hari yang sama menghalanginya.
 insert into kirim_push (user_id, jenis, kunci, judul, isi, mendesak, dikirim_pada) values
   ('00000000-0000-0000-0000-0000000000f1', 'peringkat_pekan', 'peringkat_pekan:2026-09-28', 'j', 'i', false, '2026-10-01 10:00+07');
-select is((select count(*) from kandidat_push('2026-10-01 18:00+07') where user_id = '00000000-0000-0000-0000-0000000000f1'), 1::bigint,
-  'kabar biasa hari ini tidak menghalangi kabar mendesak');
+select is((select count(*) from kandidat_push('2026-10-01 18:00+07') where user_id = '00000000-0000-0000-0000-0000000000f1'), 0::bigint,
+  'kabar biasa lain hari ini menghalangi pengingat streak (tidak lagi mendesak)');
+delete from kirim_push where kunci = 'peringkat_pekan:2026-09-28';
 insert into kirim_push (user_id, jenis, kunci, judul, isi, mendesak, dikirim_pada) values
-  ('00000000-0000-0000-0000-0000000000f1', 'streak_terancam', 'streak_terancam:2026-10-01', 'j', 'i', true, '2026-10-01 18:00+07');
+  ('00000000-0000-0000-0000-0000000000f1', 'streak_terancam', 'streak_terancam:2026-10-01', 'j', 'i', false, '2026-10-01 18:00+07');
 select is((select count(*) from kandidat_push('2026-10-01 18:15+07') where user_id = '00000000-0000-0000-0000-0000000000f1'), 0::bigint,
   'kunci yang sudah dikirim tidak dikirim lagi walau jadwal berjalan tiap 15 menit');
 select is((select count(*) from kandidat_push('2026-10-02 18:00+07') where user_id = '00000000-0000-0000-0000-0000000000f1'), 0::bigint,
@@ -75,13 +76,13 @@ select is((select count(*) from kandidat_push('2026-10-02 18:00+07') where user_
 
 -- ===== peringkat mingguan =====
 -- Minggu 09-28: f1, f4, f5, f6 masing-masing 36 XP (peringkat 1, seri); f2 12 XP (peringkat 5); f3 tidak ikut papan.
--- Minggu 09-21: hanya f2 (12 XP, peringkat 1) -> turun 4. f1 tanpa pekan sebelumnya -> awal.
+-- f1: 3 hari belajar; f2: 1 hari. Tidak ada kabar arah peringkat lagi.
 select results_eq($$select user_id, jenis, kunci, parameter, tautan, mendesak from kandidat_push('2026-10-05 08:30+07')
     where user_id in ('00000000-0000-0000-0000-0000000000f1', '00000000-0000-0000-0000-0000000000f2') order by user_id$$,
-  $$values ('00000000-0000-0000-0000-0000000000f1'::uuid, 'peringkat_pekan', 'peringkat_pekan:2026-10-05', '{"peringkat": 1, "arah": "awal", "selisih": 0}'::jsonb, '#/peringkat', false),
-           ('00000000-0000-0000-0000-0000000000f2', 'peringkat_pekan', 'peringkat_pekan:2026-10-05', '{"peringkat": 5, "arah": "turun", "selisih": 4}', '#/peringkat', false)$$,
-  'Senin pagi: peringkat pekan lalu, dengan arah dan selisih dari pekan sebelumnya');
-select is((select count(*) from kandidat_push('2026-10-05 08:30+07') where user_id = '00000000-0000-0000-0000-0000000000f3'), 0::bigint, 'yang tidak ikut papan tidak dikirimi peringkat');
+  $$values ('00000000-0000-0000-0000-0000000000f1'::uuid, 'peringkat_pekan', 'peringkat_pekan:2026-10-05', '{"hari": 3, "xp": 36}'::jsonb, '#/peringkat', false),
+           ('00000000-0000-0000-0000-0000000000f2', 'peringkat_pekan', 'peringkat_pekan:2026-10-05', '{"hari": 1, "xp": 12}', '#/peringkat', false)$$,
+  'Senin pagi: ringkasan pekan lalu (hari belajar dan XP), tanpa arah naik/turun (BRD-040)');
+select is((select count(*) from kandidat_push('2026-10-05 08:30+07') where user_id = '00000000-0000-0000-0000-0000000000f3'), 1::bigint, 'ringkasan pekan tidak bergantung pada ikut papan: f3 (tidak ikut, ber-XP) tetap dikirimi');
 select is((select count(*) from kandidat_push('2026-10-05 08:30+07') where user_id = '00000000-0000-0000-0000-0000000000f5'), 0::bigint, 'tanpa langganan tidak dikirimi');
 select is((select count(*) from kandidat_push('2026-10-06 08:30+07') where jenis = 'peringkat_pekan'), 0::bigint, 'hanya Senin');
 select is((select count(*) from kandidat_push('2026-10-05 11:00+07') where jenis = 'peringkat_pekan'), 0::bigint, 'hanya jam 08:00-09:59');
