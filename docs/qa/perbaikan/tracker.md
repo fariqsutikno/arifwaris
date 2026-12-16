@@ -223,7 +223,7 @@ Format baris selesai: `- [x] Txxx ... — commit abc1234 · cek: #/rute langkah 
 - [!] T065b Label generasi lintas layar (HSL-144)
   Sisa: Hasil memakai peran terhadap mayit tiap babak ("Anak laki-laki"), wizard/Ringkasan terhadap pewaris utama ("Cucu laki-laki"). Perlu satu kamus peran lintas layar (namaOrang/ringkasan/checklist/kisah); belum disentuh karena menyebar ke banyak layar dan tes.
   Keputusan (2026-12-16, Sonnet): Hasil per babak memakai peran terhadap mayit babak itu (benar untuk babaknya), wizard/Ringkasan memakai peran terhadap pewaris utama; menyatukan berarti memilih satu sudut pandang atau menulis dua (mis. 'Cucu laki-laki · anak Budi'). Pertanyaan: pakai usul temuan (selalu hubungan ke pewaris utama + baris kedua 'anak dari <nama>' di Hasil munasakhat/gharqa), atau biarkan Hasil relatif per babak dan hanya tambahkan penanda babak? Menyentuh namaOrang/ringkasan/checklist/kisah dan banyak tes.
-- [ ] T066a Garis pohon poligami: sambungan menumpuk (HSL-147)
+- [~] T066a Garis pohon poligami: sambungan menumpuk (HSL-147)
   Belum dikerjakan (geometri garisPohon/tataLetak; satu garis anak istri 4 berimpit dengan garis istri 3). Bisa digabung dengan T064b bila kurung per ibu disetujui.
 - [x] T066b 🧠 Simpul "Tidak mewarisi" tanpa alasan (dzawil arham, mantan istri) (HSL-146)
   Keputusan: simpul bergaris putus perlu alasan. Mafqud sudah ditangani di T063. Untuk dzawil arham usul kalimat: "Dzawil arham: baru mewarisi bila tidak ada ahli waris pokok" (KB bab 14; mohon cek verbatim). Untuk mantan istri (talak bain) usul "Bukan istri lagi (talak bain), tidak saling mewarisi" (KB bab 2/3, perlu rujukan; khilaf madzhab untuk talak di masa sakit maut). Setujukah?
