@@ -128,6 +128,8 @@ export interface Kegiatan {
   id: string; jenis: 'pelajaran' | 'soal' | 'kuis'; slug: string; benar: boolean | null;
   /** Pilihan pelajar pada kuis; server yang menilai benar/salahnya (spec 2.6). Tanpa ini kuis tidak dikirim. */
   indeksPilihan?: number;
+  /** Sesi kuis tempat jawaban ini (kejadian kuis server, spec latihan per bab 10.3). `tutup` = sesi selesai. */
+  sesi?: { id: string; kodePaket: string; modulTerkunci: number | null; jumlahSoal: number; mode: 'langsung' | 'akhir'; tutup: boolean };
 }
 
 /** Yang dikirim klien ke `catat-percobaan` (spec 2.6): hanya isian dan klik pelajar; benar, XP, waktu, versi milik server. */

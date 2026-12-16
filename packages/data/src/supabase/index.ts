@@ -216,7 +216,7 @@ export function buatRepositoriSupabase(klien: SupabaseClient) {
       // 'soal' tabel kini lewat kirimPercobaan; entri lama dan kuis tanpa pilihan tidak bisa dinilai server → dibuang.
       if (baris.jenis === 'soal' || (baris.jenis === 'kuis' && baris.indeksPilihan === undefined)) return;
       await panggilCatat(baris.jenis === 'kuis'
-        ? { jenis: 'kuis', id: baris.id, slug: baris.slug, indeksPilihan: baris.indeksPilihan }
+        ? { jenis: 'kuis', id: baris.id, slug: baris.slug, indeksPilihan: baris.indeksPilihan, ...(baris.sesi ? { sesi: baris.sesi } : {}) }
         : { jenis: 'pelajaran', id: baris.id, slug: baris.slug });
     },
     async kirimPercobaan(kiriman) {

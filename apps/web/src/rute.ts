@@ -17,7 +17,7 @@ export type Rute =
   | { halaman: 'contoh'; slug: string; /** -1 = bukan bilangan bulat tak negatif (alamat ketikan). */ indeks: number }
   | { halaman: 'materi'; slug: string }
   /** utama = daftar bab; kuis = sesi paket `paket`; bab = halaman bab 1..15 (T3); riwayat (T3). */
-  | { halaman: 'latihan'; layar: 'utama' | 'riwayat' | 'bab' | 'kuis'; bab?: number; paket?: string }
+  | { halaman: 'latihan'; layar: 'utama' | 'riwayat' | 'bab' | 'kuis'; bab?: number; paket?: string; /** Kuis: teruskan sesi tertunda. */ lanjut?: boolean }
   | { halaman: 'faq'; id?: string }
   | { halaman: 'tanya-jawab'; slug?: string }
   | { halaman: 'riwayat' }
@@ -36,6 +36,12 @@ export interface PosisiKasus { id: string; layar: 'hasil' | 'cerita' | 'wizard';
 const dekodeSegmen = (segmen: string): string => {
   try { return decodeURIComponent(segmen); } catch { return segmen; }
 };
+
+/** `riwayat?bab=3` → bab 3 (di luar 1..JUMLAH_MODUL diabaikan). */
+function babDariQuery(parameter: string): { bab?: number } {
+  const bab = Number(new URLSearchParams(parameter.split('?')[1] ?? '').get('bab'));
+  return Number.isInteger(bab) && bab >= 1 && bab <= JUMLAH_MODUL ? { bab } : {};
+}
 
 export function bacaRute(hash: string): Rute {
   const segmen = hash.replace(/^#\/?/, '').split('/').map(dekodeSegmen);
@@ -57,8 +63,8 @@ export function bacaRute(hash: string): Rute {
     // Soal hitung punya alamat sendiri; ia dikerjakan di kalkulator, jadi rutenya tetap 'kalkulator'. Kode tak dikenal ditangani Aplikasi.
     if (parameter === 'soal' && bagian) return { halaman: 'kalkulator', soal: bagian };
     // `#/latihan/kuis` (daftar kuis lama) dialihkan ke Latihan; hanya sesi paket yang punya layar sendiri.
-    if (parameter === 'kuis' && bagian) return { halaman, layar: 'kuis', paket: bagian };
-    if (parameter === 'riwayat') return { halaman, layar: 'riwayat' };
+    if (parameter === 'kuis' && bagian) return { halaman, layar: 'kuis', paket: bagian, ...(langkah === 'lanjut' ? { lanjut: true } : {}) };
+    if (parameter === 'riwayat' || parameter?.startsWith('riwayat?')) return { halaman, layar: 'riwayat', ...babDariQuery(parameter) };
     // USULAN spec 2026-12-13 §3: nomor bab di luar 1..JUMLAH_MODUL kembali ke Latihan.
     if (parameter === 'bab' && /^\d+$/.test(bagian ?? '') && Number(bagian) >= 1 && Number(bagian) <= JUMLAH_MODUL) return { halaman, layar: 'bab', bab: Number(bagian) };
     return { halaman, layar: 'utama' };
@@ -84,6 +90,9 @@ export const tautanContoh = (slug: string, indeksBlok: number) => `#/lab/contoh/
 export const tautanLatihan = (tab: 'hitung' | 'kuis' = 'hitung', paket?: string) =>
   (tab === 'kuis' && paket ? `#/latihan/kuis/${encodeURIComponent(paket)}` : '#/latihan');
 export const tautanBabLatihan = (bab: number) => `#/latihan/bab/${bab}`;
+export const tautanRiwayatLatihan = (bab?: number) => `#/latihan/riwayat${bab ? `?bab=${bab}` : ''}`;
+/** Teruskan sesi kuis yang tertunda di paket ini. */
+export const tautanLanjutKuis = (paket: string) => `#/latihan/kuis/${encodeURIComponent(paket)}/lanjut`;
 /** Kasus yang dibagikan: `#/k/<slug>`; slug = huruf kecil, angka, strip (sama dengan check di tabel kasus_dibagikan). */
 export const SLUG_BAGIKAN = /^[a-z0-9][a-z0-9-]{1,38}[a-z0-9]$/;
 /** Akses "tautan" hanya dijaga slug, jadi wajib acak 16 karakter (sama dengan check slug_tautan_acak di tabel). */

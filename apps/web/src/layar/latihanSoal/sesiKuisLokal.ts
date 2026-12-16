@@ -24,6 +24,8 @@ export interface SesiKuisSelesai {
 }
 
 export interface SesiKuisTertunda {
+  /** Id sesi di server; Lanjutkan meneruskan sesi yang sama. */
+  idSesi: string;
   paket: string;
   modulTerkunci: number | null;
   mode: ModeKuisLokal;

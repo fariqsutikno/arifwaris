@@ -18,6 +18,9 @@ it('hash dibaca jadi rute; yang tak dikenal jatuh ke beranda', () => {
   expect(bacaRute('#/latihan/bab/0')).toEqual({ halaman: 'latihan', layar: 'utama' });
   expect(bacaRute('#/latihan/bab/x')).toEqual({ halaman: 'latihan', layar: 'utama' });
   expect(bacaRute('#/latihan/riwayat')).toEqual({ halaman: 'latihan', layar: 'riwayat' });
+  expect(bacaRute('#/latihan/riwayat?bab=4')).toEqual({ halaman: 'latihan', layar: 'riwayat', bab: 4 });
+  expect(bacaRute('#/latihan/riwayat?bab=99')).toEqual({ halaman: 'latihan', layar: 'riwayat' });
+  expect(bacaRute('#/latihan/kuis/bab-4/lanjut')).toEqual({ halaman: 'latihan', layar: 'kuis', paket: 'bab-4', lanjut: true });
   expect(bacaRute(tautanLatihan('kuis', 'bab-4'))).toEqual({ halaman: 'latihan', layar: 'kuis', paket: 'bab-4' });
   expect(bacaRute(tautanBelajar())).toEqual({ halaman: 'belajar' });
   expect(bacaRute(tautanBelajar('1-1-apa-itu-faraidh'))).toEqual({ halaman: 'materi', slug: '1-1-apa-itu-faraidh' });

@@ -13,8 +13,8 @@ test('sesi selesai tersimpan, terbaru dulu, dan dibatasi jumlahnya', () => {
 
 test('sesi tertunda: simpan, baca, hapus; satu paket satu sesi', () => {
   expect(bacaSesiKuisTertunda()).toEqual([]);
-  simpanSesiKuisTertunda({ paket: 'bab-4', modulTerkunci: 3, mode: 'akhir', kodeSoal: ['K-1', 'K-2'], pilihan: [1, null], posisi: 1, diubahPada: 5 });
-  simpanSesiKuisTertunda({ paket: 'bab-4', modulTerkunci: 3, mode: 'akhir', kodeSoal: ['K-1', 'K-2'], pilihan: [1, 0], posisi: 1, diubahPada: 9 });
+  simpanSesiKuisTertunda({ idSesi: 'u', paket: 'bab-4', modulTerkunci: 3, mode: 'akhir', kodeSoal: ['K-1', 'K-2'], pilihan: [1, null], posisi: 1, diubahPada: 5 });
+  simpanSesiKuisTertunda({ idSesi: 'u', paket: 'bab-4', modulTerkunci: 3, mode: 'akhir', kodeSoal: ['K-1', 'K-2'], pilihan: [1, 0], posisi: 1, diubahPada: 9 });
   expect(bacaSesiKuisTertunda()).toHaveLength(1);
   expect(bacaSesiKuisTertunda()[0]!.pilihan).toEqual([1, 0]);
   hapusSesiKuisTertunda('bab-4');
