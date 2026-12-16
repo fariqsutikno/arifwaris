@@ -28,7 +28,7 @@ const JUMLAH_TANYA = 3;
 const KAMPUS = { nama: "STDI Imam Syafi'i Jember", situs: 'https://stdiis.ac.id' };
 const TIM: { nama: string; peran: string; situs?: string }[] = [
   { nama: t('beranda.fariq_bin_sutikno'), peran: t('beranda.menulis_kodenya') },
-  { nama: t('beranda.ridha_ar_rasyid'), peran: 'mengujinya' },
+  { nama: t('beranda.ridha_ar_rasyid'), peran: t('beranda.mengujinya') },
   { nama: t('beranda.muhammad_fatih_ikhsan'), peran: t('beranda.menjaga_ilmunya') },
   { nama: t('beranda.riyan_maulana_sidiq'), peran: t('beranda.menjaga_ilmunya') },
 ];

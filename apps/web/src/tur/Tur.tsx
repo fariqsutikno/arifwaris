@@ -23,11 +23,16 @@ export function Tur({ daftar, kunci, sedangBerjalan: diminta, saatSelesai }: Pro
   const popup = useRef<HTMLDivElement>(null);
   const [tinggiPopup, setTinggiPopup] = useState(TINGGI_POPUP_AWAL_PX);
   const langkahIni = tersedia[indeks];
+  const pemicu = useRef<HTMLElement | null>(null); // fokus kembali ke sini saat tur ditutup (BRD-012)
 
-  const selesai = useCallback(() => { tandaiTurDilihat(kunci); setIndeks(0); saatSelesai(); }, [kunci, saatSelesai]);
+  const selesai = useCallback(() => {
+    tandaiTurDilihat(kunci); setIndeks(0); saatSelesai();
+    pemicu.current?.focus?.(); pemicu.current = null;
+  }, [kunci, saatSelesai]);
 
   useLayoutEffect(() => {
     if (!sedangBerjalan || !langkahIni) return;
+    pemicu.current ??= document.activeElement instanceof HTMLElement ? document.activeElement : null;
     const elemen = document.querySelector(`[data-tur="${langkahIni.sasaran}"]`);
     elemen?.scrollIntoView?.({ block: 'center' });
     const ukur = () => setKotak(elemen?.getBoundingClientRect() ?? null);
@@ -59,7 +64,7 @@ export function Tur({ daftar, kunci, sedangBerjalan: diminta, saatSelesai }: Pro
           width: kotak.width + JARAK_SOROT * 2, height: kotak.height + JARAK_SOROT * 2,
         }} />
       )}
-      <div ref={popup} className="tur-pop" role="dialog" aria-label={t('umum.tur_singkat')} style={posisiPopup}>
+      <div ref={popup} className="tur-pop" role="dialog" aria-modal="true" aria-label={t('umum.tur_singkat')} style={posisiPopup}>
         <small>{indeks + 1} / {tersedia.length}</small>
         <h4>{langkahIni.judul}</h4>
         <p>{langkahIni.isi}</p>
@@ -67,7 +72,7 @@ export function Tur({ daftar, kunci, sedangBerjalan: diminta, saatSelesai }: Pro
           <Tombol varian="ghost" kecil onClick={selesai}>{t('hitung.lewati')}</Tombol>
           <span className="pengisi" />
           <Tombol varian="sun" kecil data-utama onClick={() => (adalahTerakhir ? selesai() : setIndeks(indeks + 1))}>
-            {adalahTerakhir ? 'Selesai' : 'Lanjut'}
+            {adalahTerakhir ? t('umum.selesai_2') : t('hitung.lanjut')}
           </Tombol>
         </div>
       </div>

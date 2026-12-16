@@ -33532,6 +33532,13 @@
    "id": "Paling banyak {jumlah} angka.",
    "ar": null,
    "versiTerbit": 873
+  },
+  {
+   "kunci": "beranda.mengujinya",
+   "halaman": "beranda",
+   "id": "mengujinya",
+   "ar": null,
+   "versiTerbit": 873
   }
  ]
 }

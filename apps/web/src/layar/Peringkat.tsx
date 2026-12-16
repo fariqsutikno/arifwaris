@@ -225,14 +225,21 @@ function DaftarPeringkat({ daftar }: { daftar: readonly BarisPeringkat[] }) {
   );
 }
 
+/** Foto profil yang gagal dimuat (diblokir, kedaluwarsa) jatuh ke huruf awal nama, bukan kotak rusak (BRD-013). */
+function AvatarBaris({ avatar, nama }: { avatar: string | null; nama: string }) {
+  const [gagal, setGagal] = useState(false);
+  return avatar && !gagal
+    ? <img className="avatar-peringkat" src={avatar} alt="" referrerPolicy="no-referrer" onError={() => setGagal(true)} />
+    : <span className="avatar-peringkat" aria-hidden="true">{nama.slice(0, 1).toUpperCase()}</span>;
+}
+
 function BarisDaftar({ baris, adaCelah }: { baris: BarisPeringkat; adaCelah: boolean }) {
   return (
     <>
       {adaCelah && <li className="celah-peringkat" aria-hidden="true">⋮</li>}
       <li className={baris.saya ? 'baris-peringkat baris-saya' : 'baris-peringkat'} aria-current={baris.saya ? 'true' : undefined}>
         <span className="nomor-peringkat">{baris.peringkat}</span>
-        {baris.avatar ? <img className="avatar-peringkat" src={baris.avatar} alt="" referrerPolicy="no-referrer" />
-          : <span className="avatar-peringkat" aria-hidden="true">{baris.namaTampilan.slice(0, 1).toUpperCase()}</span>}
+        <AvatarBaris avatar={baris.avatar} nama={baris.namaTampilan} />
         <span className="nama-peringkat">{baris.namaTampilan}{baris.saya && <small> {t('akun.kamu')}</small>}</span>
         <b className="xp-peringkat">{t('akun.jumlah_xp', { jumlah: baris.xp })}</b>
       </li>
