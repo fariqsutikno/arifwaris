@@ -485,7 +485,7 @@ Format baris selesai: `- [x] Txxx ... — commit abc1234 · cek: #/rute langkah 
   Keputusan: istilah tashih (inkisar, tamatsul, tabayun, dst.) dipecah satu per langkah memerlukan kalimat pengantar per istilah. Boleh memakai Makna glosarium KB 15 verbatim saja, satu istilah per langkah?
   Keputusan: Default Opus 2026-12-16: setuju: satu istilah per langkah, pengantar memakai kolom Makna glosarium KB 15 verbatim.
   Selesai HSL-105 (sisa): abf8fabe · cek: Sinema kasus akdariyyah/'aul+tashih (q-akd), tahap 'Supaya bagian jadi bulat': papan memberi '(artinya …)' sekali untuk ru'us, tabayun/tawafuq, tashih, masing-masing di langkahnya; tak pernah dua arti di satu langkah. Arti = kolom Makna glosarium KB 15 apa adanya. 2 kunci diksi baru: narasi.umum.istilah_arti.tashih/.tawafuq (perlu diterbitkan ke DB, T282). Tamatsul/inkisar tak muncul sebagai istilah di papan, jadi tak ditambah.
-- [ ] T293 Sinema radd: sisa kotak mengalir ke penerima radd (sisa T059/HSL-109).
+- [~] T293 Sinema radd: sisa kotak mengalir ke penerima radd (sisa T059/HSL-109).
   Keputusan: animasi kotak sisa mengalir ke penerima radd perlu kalimat penjelas arah aliran ('sisa dikembalikan ke ...'). Boleh memakai narasi radd yang sudah ada tanpa kalimat baru, atau perlu kalimat baru dari KB bab 9.4?
   Keputusan: Default Opus 2026-12-16: pakai narasi radd yang sudah ada, tanpa kalimat baru.
 - [x] T294 Legenda pohon: keadaan cerai/iddah dan mahjub (sisa T063/HSL-140; kalimat cerai ikut Keputusan T066b).
