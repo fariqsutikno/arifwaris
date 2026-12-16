@@ -15175,7 +15175,7 @@
   {
    "kunci": "narasi.ringkas.harta.potongan",
    "halaman": "narasi",
-   "id": "{tirkah} {kotor} − tajhiz {tajhiz} − utang {hutang} = {tersisa}.",
+   "id": "{tirkah} {kotor} − biaya jenazah {tajhiz} − utang {hutang} = {tersisa}.",
    "ar": null,
    "versiTerbit": 873
   },
@@ -15196,7 +15196,7 @@
   {
    "kunci": "narasi.ringkas.harta.bersih",
    "halaman": "narasi",
-   "id": "Tirkah bersih: {bersih}.",
+   "id": "Harta yang dibagi: {bersih}.",
    "ar": null,
    "versiTerbit": 873
   },
@@ -16897,14 +16897,14 @@
   {
    "kunci": "narasi.dzawil_arham.pembuka",
    "halaman": "narasi",
-   "id": "Tidak ada ashabul furudh atau ashabah yang menerima sisa, dan baitul mal dianggap tidak tegak, maka harta diwarisi dzawil arham dengan cara tanzil: tiap orang didudukkan pada posisi ahli waris yang menjadi perantaranya.",
+   "id": "Tidak ada ashabul furudh atau ashabah yang menerima sisa, dan baitul mal dianggap tidak teratur, maka harta diwarisi dzawil arham dengan cara tanzil: tiap orang diperlakukan seperti ahli waris yang menjadi perantaranya.",
    "ar": "لم يوجد صاحب فرض يُرَدّ عليه ولا عاصب، وبيت المال غير منتظم، فيرث ذوو الأرحام على مذهب أهل التنزيل: يُنزَّل كلٌّ منهم منزلة من أدلى به.",
    "versiTerbit": 873
   },
   {
    "kunci": "narasi.dzawil_arham.tanzil",
    "halaman": "narasi",
-   "id": "{siapa} didudukkan sebagai {perantara} ({langkah} derajat).",
+   "id": "{siapa} diperlakukan seperti {perantara} ({langkah} derajat).",
    "ar": "{siapa} يُنزَّل منزلة {perantara} ({langkah} درجة).",
    "versiTerbit": 873
   },
@@ -17877,7 +17877,7 @@
   {
    "kunci": "hitung.janin.tanpa_kehidupan",
    "halaman": "hitung",
-   "id": "Lahir sudah meninggal",
+   "id": "Lahir tanpa tanda kehidupan",
    "ar": null,
    "versiTerbit": 873
   },
@@ -27124,7 +27124,7 @@
   {
    "kunci": "narasi.langkah.dzawil_arham.dasar.narasi",
    "halaman": "narasi",
-   "id": "Bila tidak ada ahli waris utama yang menerima sisa dan baitul mal dianggap tidak tegak, harta diwarisi dzawil arham.",
+   "id": "Bila tidak ada ahli waris utama yang menerima sisa dan baitul mal dianggap tidak teratur, harta diwarisi dzawil arham.",
    "ar": null,
    "versiTerbit": 873
   },
