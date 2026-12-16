@@ -45,6 +45,15 @@ test('antrean menampilkan butir konten & diksi dengan perbandingan per bidang', 
   expect(within(diksi).getByText('Bahasa Indonesia')).toBeTruthy();
 });
 
+test('revisi yatim (entri tak ditemukan) dilewati dengan peringatan; butir lain tetap tampil (ADM-006)', async () => {
+  const { m } = await siapkan();
+  m.konten.daftarEntri = async () => [];
+  tampilkan(m);
+  await butir(/^Kalkulator Waris/);
+  expect((await screen.findByRole('status')).textContent).toMatch(/1 revisi tidak ditampilkan/);
+  expect(screen.queryByRole('alert')).toBeNull();
+});
+
 test('Setujui butir konten → hilang dari antrean dan terbit', async () => {
   const { m } = await siapkan();
   tampilkan(m);

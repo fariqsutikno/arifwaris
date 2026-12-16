@@ -67,6 +67,9 @@ export function KelolaPeran() {
 
   async function ubahPeran(baris: PeranPengguna, peran: Peran) {
     if (peran === baris.peran) return;
+    // Naik atau turun dari Admin mengubah siapa yang boleh mengatur peran; salah pilih tak boleh langsung tersimpan (ADM-004).
+    if ((peran === 'admin' || baris.peran === 'admin')
+      && !window.confirm(`Ubah ${baris.email} dari ${LABEL_PERAN[baris.peran]} menjadi ${LABEL_PERAN[peran]}? ${peran === 'admin' ? 'Admin boleh mengatur semua peran.' : 'Akun ini kehilangan hak mengatur peran.'}`)) return;
     await atur(baris.email, peran, `${baris.email} sekarang ${LABEL_PERAN[peran]}.`);
   }
 

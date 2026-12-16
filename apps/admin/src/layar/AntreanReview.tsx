@@ -47,6 +47,7 @@ export function AntreanReview() {
   const [daftar, setDaftar] = useState<Butir[] | null>(null);
   const [daftarKuis, setDaftarKuis] = useState<ButirKuis[]>([]);
   const [galat, setGalat] = useState<string | null>(null);
+  const [dilewati, setDilewati] = useState(0);
   const [muatUlang, setMuatUlang] = useState(0);
 
   useEffect(() => {
@@ -60,9 +61,10 @@ export function AntreanReview() {
       const revisiDiksi = peran === 'keilmuan' ? [] : antreanDiksi;
       // Entri & kunci hanya dimuat bila ada butir umum; antrean soal kuis tidak membutuhkannya.
       const [kunciDiksi, entri] = revisiKonten.length + revisiDiksi.length === 0 ? [[], []] as const : await Promise.all([repo.diksi.daftarKunci(), repo.konten.daftarEntri()]);
-      const butirKonten = await Promise.all(revisiKonten.map(async (revisi): Promise<Butir> => {
+      const butirKontenMentah = await Promise.all(revisiKonten.map(async (revisi): Promise<Butir | null> => {
         const e = entri.find(x => x.entriId === revisi.entriId);
-        if (!e) throw new Error(`entri ${revisi.entriId} tidak ditemukan`);
+        // Revisi yatim (entri terhapus atau tak terbaca) dilewati dan dihitung, bukan menggagalkan seluruh antrean (ADM-006).
+        if (!e) return null;
         const basis = await basisTerbit(e);
         return {
           id: revisi.id, jenis: LABEL_ISI[e.jenis], judul: judulEntri(e, revisi.hapus ? e.revisiTerakhir?.isi : revisi.isi),
@@ -74,6 +76,7 @@ export function AntreanReview() {
           kembalikan: catatan => repo.editorial.kembalikan(revisi.id, catatan),
         };
       }));
+      const butirKonten = butirKontenMentah.filter((butir): butir is Butir => butir !== null);
       const butirDiksi = revisiDiksi.map((revisi): Butir => {
         const terbit = kunciDiksi.find(k => k.kunci === revisi.kunci)?.terbit ?? null;
         return {
@@ -86,6 +89,7 @@ export function AntreanReview() {
         };
       });
       if (dibatalkan) return;
+      setDilewati(butirKontenMentah.length - butirKonten.length);
       setDaftarKuis(kuis.map(({ id, entriId, status, dibuatOleh, dibuatPada, refs, isi }) => ({ id, entriId, status, dibuatOleh, dibuatPada, refs, isi })));
       setDaftar([...butirKonten, ...butirDiksi].sort((a, b) => a.dibuatPada.localeCompare(b.dibuatPada)));
     })().catch(e => { if (!dibatalkan) setGalat(pesanGalat(e)); });
@@ -105,6 +109,7 @@ export function AntreanReview() {
           ? <p className="text-sm text-muted-foreground">{daftar.length + daftarKuis.length} revisi menunggu diperiksa{daftar.length > 0 ? ', terlama di atas' : ''}.</p> : null}
       </div>
       {galat ? <Alert variant="destructive" role="alert"><AlertDescription>{galat}</AlertDescription></Alert> : null}
+      {dilewati > 0 ? <Alert role="status"><AlertDescription>{dilewati} revisi tidak ditampilkan karena entrinya tidak ditemukan. Beri tahu admin.</AlertDescription></Alert> : null}
       {!daftar && !galat ? <Skeleton className="h-48" /> : null}
       {daftar && daftar.length + daftarKuis.length === 0 ? <p className="rounded-lg border border-dashed p-8 text-center text-muted-foreground">Antrean review kosong.</p> : null}
       {daftarKuis.length > 0 ? <AntreanSoalKuis daftar={daftarKuis} muatUlang={() => setMuatUlang(n => n + 1)} /> : null}

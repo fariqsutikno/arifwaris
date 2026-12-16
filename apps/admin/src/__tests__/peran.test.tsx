@@ -59,6 +59,21 @@ test('ubah peran langsung di baris; peran diri sendiri terkunci', async () => {
   expect((await m.akun.daftarPeran()).find(p => p.email === 'rev@x.id')!.peran).toBe('penulis');
 });
 
+test('menaikkan ke Admin meminta konfirmasi; ditolak = peran tak berubah (ADM-004)', async () => {
+  const m = siapkan();
+  await m.akun.aturPeran('rev@x.id', 'reviewer');
+  render_(m);
+  await screen.findByText('rev@x.id');
+  const konfirmasi = vi.spyOn(window, 'confirm').mockReturnValue(false);
+  fireEvent.change(screen.getByLabelText('Peran rev@x.id'), { target: { value: 'admin' } });
+  expect(konfirmasi).toHaveBeenCalledTimes(1);
+  expect((await m.akun.daftarPeran()).find(p => p.email === 'rev@x.id')!.peran).toBe('reviewer');
+  konfirmasi.mockReturnValue(true);
+  fireEvent.change(screen.getByLabelText('Peran rev@x.id'), { target: { value: 'admin' } });
+  await screen.findByText('rev@x.id sekarang Admin.');
+  konfirmasi.mockRestore();
+});
+
 test('email tak dikenal → pesan tampil, tabel tidak berubah', async () => {
   const m = siapkan();
   render_(m);
