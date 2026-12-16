@@ -35702,6 +35702,55 @@
    "id": "Soal hari ini belum bisa dibuka. Coba lagi sebentar lagi.",
    "ar": null,
    "versiTerbit": 873
+  },
+  {
+   "kunci": "profil.og_judul",
+   "halaman": "profil",
+   "id": "{nama} di Arif Waris",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "profil.og_deskripsi",
+   "halaman": "profil",
+   "id": "{mahir} dari {jumlah} bab sudah Mahir ke atas, {soal} soal hitung selesai.",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "profil.og_umum_judul",
+   "halaman": "profil",
+   "id": "Arif Waris",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "profil.og_umum_deskripsi",
+   "halaman": "profil",
+   "id": "Belajar dan menghitung waris dengan runut, langkah demi langkah.",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "profil.og_kartu_alt",
+   "halaman": "profil",
+   "id": "Kartu profil {nama}",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "profil.og_kartu_mahir",
+   "halaman": "profil",
+   "id": "Bab Mahir ke atas",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "profil.og_kartu_soal",
+   "halaman": "profil",
+   "id": "Soal hitung selesai",
+   "ar": null,
+   "versiTerbit": 873
   }
  ]
 }
