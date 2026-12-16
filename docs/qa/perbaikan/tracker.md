@@ -220,7 +220,7 @@ Format baris selesai: `- [x] Txxx ... — commit abc1234 · cek: #/rute langkah 
   Keputusan: Default Opus 2026-12-16 untuk (1) saja: kurung/warna per ibu, rel tetap. (2) label talak bain/iddah tetap menunggu pemilik.
 - [x] T065a Pohon di Hasil, bacaan pembaca layar (HSL-145)
   Selesai HSL-145: 5b61a987 · cek: #/hitung/<id>, pembaca layar/inspeksi: simpul bernama aksesibel "peran, nama, bagian, Rp ..., status, alasan. Lihat penjelasan" (tak lagi hanya nama); wadah pohon role=group berlabel "Pohon keluarga". Kunci diksi baru: hitung.pohon.petunjuk_lihat_penjelasan.
-- [ ] T065b Label generasi lintas layar (HSL-144)
+- [~] T065b Label generasi lintas layar (HSL-144)
   Sisa: Hasil memakai peran terhadap mayit tiap babak ("Anak laki-laki"), wizard/Ringkasan terhadap pewaris utama ("Cucu laki-laki"). Perlu satu kamus peran lintas layar (namaOrang/ringkasan/checklist/kisah); belum disentuh karena menyebar ke banyak layar dan tes.
 - [ ] T066a Garis pohon poligami: sambungan menumpuk (HSL-147)
   Belum dikerjakan (geometri garisPohon/tataLetak; satu garis anak istri 4 berimpit dengan garis istri 3). Bisa digabung dengan T064b bila kurung per ibu disetujui.
