@@ -48,3 +48,21 @@ function untukLanjutan(bab: readonly BabUntukRencana[], babSedang: number): Perm
   const disarankan = aksi ? aksiDisarankan(aksi) : null;
   return { modul: babSedang, tingkat: disarankan && disarankan !== 'kuis' ? disarankan : 'dasar', alasan: 'lanjutan', kemarin: false };
 }
+
+// Kolom `soal_hari_ini.alasan` memuat juga "kemarin" supaya kalimat alasan tetap sama sepanjang hari walau rencananya tak dihitung ulang.
+const KEMARIN_TERSIMPAN = 'pulihkan_kemarin';
+export const alasanTersimpan = (rencana: PermintaanSoalHariIni): string => (rencana.alasan === 'pulihkan' && rencana.kemarin ? KEMARIN_TERSIMPAN : rencana.alasan);
+export function alasanDariTersimpan(teks: string): { alasan: AlasanSoalHariIni; kemarin: boolean } | null {
+  if (teks === KEMARIN_TERSIMPAN) return { alasan: 'pulihkan', kemarin: true };
+  return teks === 'pulihkan' || teks === 'menujuMahir' || teks === 'lanjutan' ? { alasan: teks, kemarin: false } : null;
+}
+
+/** Satu baris `hasil_soal(p_user)` dari server. */
+export interface BarisHasilSoal {
+  soal_id: string; modul: number[]; tingkat: Tingkat; label: string[]; predikat: HasilSoal['predikat']; detik_aktif: number | null;
+  selesai_pada: string | null; periksa_pertama_benar: boolean; ada_periksa_salah: boolean; terakhir_disentuh: string;
+}
+export const hasilSoalDariBaris = (baris: BarisHasilSoal): HasilSoal => ({
+  soalId: baris.soal_id, modul: baris.modul, tingkat: baris.tingkat, label: baris.label, predikat: baris.predikat, detikAktif: baris.detik_aktif,
+  selesaiPada: baris.selesai_pada, terakhirDisentuh: baris.terakhir_disentuh, periksaPertamaBenar: baris.periksa_pertama_benar, adaPeriksaSalah: baris.ada_periksa_salah,
+});

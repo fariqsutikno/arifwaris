@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { rencanaSoalHariIni, type BabUntukRencana } from '../soalHariIni.js';
+import { alasanDariTersimpan, alasanTersimpan, hasilSoalDariBaris, rencanaSoalHariIni, type BabUntukRencana } from '../soalHariIni.js';
 import type { RekapBab, TingkatBab } from '../penguasaan/tingkatBab.js';
 import type { HasilSoal } from '../penguasaan/tipe.js';
 
@@ -65,5 +65,27 @@ describe('rencanaSoalHariIni', () => {
   it('deterministik: masukan sama, keluaran sama', () => {
     const masukan = [soal({ predikat: 'dibuka', selesaiPada: '2026-12-10T05:00:00Z' })];
     expect(rencanaSoalHariIni(masukan, [bab(3, 1)], 3, TANGGAL)).toEqual(rencanaSoalHariIni(masukan, [bab(3, 1)], 3, TANGGAL));
+  });
+});
+
+describe('alasan tersimpan (kolom soal_hari_ini.alasan)', () => {
+  it('pulihkan kemarin dibedakan dari pulihkan lama; lainnya apa adanya', () => {
+    expect(alasanTersimpan({ modul: 3, tingkat: 'dasar', alasan: 'pulihkan', kemarin: true })).toBe('pulihkan_kemarin');
+    expect(alasanTersimpan({ modul: 3, tingkat: 'dasar', alasan: 'pulihkan', kemarin: false })).toBe('pulihkan');
+    expect(alasanTersimpan({ modul: 3, tingkat: 'dasar', alasan: 'lanjutan', kemarin: false })).toBe('lanjutan');
+  });
+  it('bolak-balik; nilai tak dikenal null', () => {
+    expect(alasanDariTersimpan('pulihkan_kemarin')).toEqual({ alasan: 'pulihkan', kemarin: true });
+    expect(alasanDariTersimpan('menujuMahir')).toEqual({ alasan: 'menujuMahir', kemarin: false });
+    expect(alasanDariTersimpan('acak')).toBeNull();
+  });
+});
+
+describe('hasilSoalDariBaris (baris hasil_soal server → HasilSoal)', () => {
+  it('memetakan kolom snake_case', () => {
+    expect(hasilSoalDariBaris({ soal_id: 'k', modul: [3], tingkat: 'dasar', label: ['a'], predikat: 'dibuka', detik_aktif: null, selesai_pada: '2026-12-10T05:00:00Z',
+      periksa_pertama_benar: false, ada_periksa_salah: true, terakhir_disentuh: '2026-12-10T06:00:00Z' }))
+      .toEqual({ soalId: 'k', modul: [3], tingkat: 'dasar', label: ['a'], predikat: 'dibuka', detikAktif: null, selesaiPada: '2026-12-10T05:00:00Z',
+        terakhirDisentuh: '2026-12-10T06:00:00Z', periksaPertamaBenar: false, adaPeriksaSalah: true });
   });
 });
