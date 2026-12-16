@@ -130,7 +130,7 @@ export function ModalProfil({ sesi, repo, saatTutup, saatTersimpan }: Props) {
       </div>
       {editTerbuka && profil && <DialogEditProfil sesi={sesi} repo={repo} profil={profil} saatTutup={() => setEditTerbuka(false)} saatTersimpan={baruProfil => { setProfil(baruProfil); setEditTerbuka(false); }} />}
       {konfirmasiHapus && (
-        <DialogKonfirmasi judul={t('akun.hapus_akun')} labelLanjut={t('akun.hapus_akun')} bahaya kataKunci={t('akun.hapus_akun_ketik')}
+        <DialogKonfirmasi judul={t('akun.hapus_akun')} labelLanjut={t('akun.hapus_akun')} bahaya tanpaNonaktif kataKunci={t('akun.hapus_akun_ketik')}
           saatBatal={() => setKonfirmasiHapus(false)} saatLanjut={() => void hapusAkun()}>
           <p>{t('akun.hapus_akun_isi')}</p>
         </DialogKonfirmasi>

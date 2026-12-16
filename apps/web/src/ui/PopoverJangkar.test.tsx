@@ -13,7 +13,7 @@ describe('posisiJangkar (spec §9.8)', () => {
 });
 
 describe('PopoverJangkar', () => {
-  const tampil = () => render(<PopoverJangkar label="Apa itu Kaidah?" judul="Kaidah">Tahu siapa yang mewarisi.</PopoverJangkar>);
+  const tampil = () => render(<PopoverJangkar label="Apa itu Kaidah?" judul="Kaidah">{'Tahu siapa yang mewarisi.'}</PopoverJangkar>);
   it('tertutup di awal; tombol (i) membuka isi, Tutup/Esc menutup dan fokus kembali ke pemicu', () => {
     tampil();
     const pemicu = screen.getByRole('button', { name: 'Apa itu Kaidah?' });
