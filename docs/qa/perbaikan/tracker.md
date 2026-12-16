@@ -723,7 +723,7 @@ Format baris selesai: `- [x] Txxx ... — commit abc1234 · cek: #/rute langkah 
   Keputusan: BRD-043 adalah usulan desain besar (ukuran penguasaan, jeda, tujuan pribadi, papan kelompok, notifikasi tenang; laporan bagian 4), bukan perbaikan. Usul: masuk rencana desain terpisah lewat JTBD/HMW; tidak ada kode sesi ini.
 - [o] T232 🧠 Hasil T1 vs Tabel 7 artikel — RIS-006 — dikerjakan pemilik
   RIS-006 menyangkut kriteria skenario penelitian/artikel (memakai angka saham yang hanya ada di tab Saham), bukan kode aplikasi. Usul untuk pemilik: tulis kriteria dengan angka yang tampil di tab Pembagian (rupiah dan pecahan), atau minta peserta membuka tab Saham.
-- [ ] T233 Latihan, "Acak soal" / "Acak lagi" (#/latihan / gaya/komponen.css:121, wizard.css:46 (:has()) / color-mix(in srgb, var(--ink) 74%, transparen / gaya/latihan.css:13,245 — KIN-004, KIN-005, KIN-006, KIN-007
+- [~] T233 Latihan, "Acak soal" / "Acak lagi" (#/latihan / gaya/komponen.css:121, wizard.css:46 (:has()) / color-mix(in srgb, var(--ink) 74%, transparen / gaya/latihan.css:13,245 — KIN-004, KIN-005, KIN-006, KIN-007
 - [ ] T234 progres.ts:40,62, layar/Hasil.tsx:295-307 (cr / Sinema, suara (narasiSuara.ts:20-31) / Menu "Rekam video" Sinema (iPhone, Firefox, S / Konfigurasi build — KIN-008, KIN-009, KIN-010, KIN-011
 - [ ] T235 Pembaruan versi + sw.js / Manifest dan metadata / sw.js dan registrasi / #/<rute-tak-dikenal> — PWA-001, PWA-005, PWA-006, PWA-009
 - [ ] T236 index.html dan manifest / sw.js simpanDari / Header cache / Service worker (sw.js:3) — PWA-010, PWA-011, PWA-012, PWA-013
