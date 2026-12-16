@@ -33609,6 +33609,20 @@
    "id": "Tandai wafat sebelum harta dibagi",
    "ar": null,
    "versiTerbit": 873
+  },
+  {
+   "kunci": "narasi.umum.istilah_arti.tashih",
+   "halaman": "narasi",
+   "id": "memperbesar angka pembagi agar bagian setiap orang menjadi bilangan bulat",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "narasi.umum.istilah_arti.tawafuq",
+   "halaman": "narasi",
+   "id": "dua angka yang tidak saling membagi habis tetapi sama-sama bisa dibagi angka lain selain 1, misalnya 4 dan 6 (sama-sama bisa dibagi 2)",
+   "ar": null,
+   "versiTerbit": 873
   }
  ]
 }

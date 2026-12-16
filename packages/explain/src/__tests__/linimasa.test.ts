@@ -116,10 +116,24 @@ describe('arti istilah di papan (HSL-047)', () => {
       if (hasil.status !== 'OK') return [];
       const semua = susunLinimasa(hasil, kasus.input.graf, { kamus: kamusSnapshot }).tahap.flatMap(tahap => tahap.langkah.map(langkah => langkah.papan.daftarPotongan.map(potongan => potongan.teks).join('')));
       const dengan = semua.filter(teks => teks.includes('(artinya'));
-      expect(dengan.length).toBeLessThanOrEqual(7);
+      expect(dengan.length).toBeLessThanOrEqual(9);
       return dengan;
     });
     expect(papan.length).toBeGreaterThan(0);
+  });
+});
+
+describe('satu istilah baru per langkah (HSL-105)', () => {
+  it('tak ada papan dengan dua klausa "artinya"; tashih dan tawafuq ikut diberi arti', () => {
+    const teksPapan = BAB16_FIXTURES.flatMap(kasus => {
+      const hasil = hitung(kasus.input);
+      if (hasil.status !== 'OK') return [];
+      return susunLinimasa(hasil, kasus.input.graf, { kamus: kamusSnapshot }).tahap.flatMap(tahap => tahap.langkah.map(langkah => langkah.papan.daftarPotongan.map(potongan => potongan.teks).join('')));
+    });
+    expect(teksPapan.filter(teks => teks.split('(artinya').length > 2)).toEqual([]);
+    for (const arti of ['memperbesar angka pembagi', 'sama-sama bisa dibagi angka lain']) {
+      expect(teksPapan.some(teks => teks.includes(arti)), arti).toBe(true);
+    }
   });
 });
 
