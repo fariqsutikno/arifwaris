@@ -11,7 +11,7 @@ import { rapikanKeadaan } from '../../kasus';
 import type { Aksi } from '../../keadaan';
 import { tautanBelajar } from '../../rute';
 import { panahMundur, t } from '../../terjemah';
-import { Ikon } from '../../ui/Ikon';
+import { PesanHalaman } from '../../ui/PesanHalaman';
 import { Hasil } from '../Hasil';
 import { pelajaranPratinjau } from './pratinjauMateri';
 
@@ -20,16 +20,7 @@ export function ContohJadi({ slug, indeks, saatUbahSendiri }: { slug: string; in
   const blok = pelajaran?.blok[indeks];
   const kasus = blok?.jenis === 'kasus' ? kasusDariSoal(blok.kasus) : blok?.jenis === 'kasusBerkas' ? bacaKasusMateri(blok.berkas) : undefined;
   if (!pelajaran || !kasus) {
-    return (
-      <main className="halaman tumpuk">
-        <section className="kartu tumpuk-rapat pesan-halaman">
-          <Ikon nama="info" ukuran={28} />
-          <h1>{t('belajar.contoh_tidak_ditemukan_judul')}</h1>
-          <p role="alert">{t('belajar.contoh_tidak_ditemukan')}</p>
-          <a className="aw-btn aw-btn-primary" href={tautanBelajar()}>{panahMundur()} {t('umum.belajar')}</a>
-        </section>
-      </main>
-    );
+    return <PesanHalaman judul={t('belajar.contoh_tidak_ditemukan_judul')} isi={t('belajar.contoh_tidak_ditemukan')} aksi={<a className="aw-btn aw-btn-primary" href={tautanBelajar()}>{panahMundur()} {t('umum.belajar')}</a>} />;
   }
   // Bagian disebut dengan judulnya; nomor bagian hanya indeks internal materi (PRK-005).
   const judulBagian = nomorBagian(pelajaran.blok).filter(isi => isi.tingkat === 2 && isi.indeksBlok < indeks).at(-1)?.judul

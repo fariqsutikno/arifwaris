@@ -12,6 +12,7 @@ import { Bagikan } from '../../ui/Bagikan';
 import { HeroMini } from '../../ui/Hero';
 import { BlokMateri } from './Materi';
 import { t } from '../../terjemah';
+import { PesanHalaman } from '../../ui/PesanHalaman';
 
 const TEKS_JENIS = (): Record<JenisTanyaJawab, string> => ({ 'Saran ustadz': t('tanya_jawab.saran_ustadz'), Fatwa: t('tanya_jawab.fatwa') });
 
@@ -20,7 +21,7 @@ interface Props { slug?: string | undefined; kasusSekarang: Kasus | null; saatCo
 export function TanyaJawab({ slug, kasusSekarang, saatCoba }: Props) {
   if (!slug) return <DaftarTanyaJawab />;
   const entri = daftarTanyaJawab().find(kasus => kasus.slug === slug);
-  if (!entri) return <main className="halaman tumpuk"><p role="alert">{t('tanya_jawab.kasus_ini_tidak_ditemukan')}</p><a href={tautanTanyaJawab()}>{t('tanya_jawab.semua_kasus')}</a></main>;
+  if (!entri) return <PesanHalaman judul={t('tanya_jawab.kasus_ini_tidak_ditemukan')} aksi={<a className="aw-btn aw-btn-primary" href={tautanTanyaJawab()}>{t('tanya_jawab.semua_kasus')}</a>} />;
   return <ArtikelTanyaJawab entri={entri} kasusSekarang={kasusSekarang} saatCoba={saatCoba} />;
 }
 
