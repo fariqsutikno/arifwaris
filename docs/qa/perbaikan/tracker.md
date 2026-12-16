@@ -811,10 +811,12 @@ Format baris selesai: `- [x] Txxx ... — commit abc1234 · cek: #/rute langkah 
   Tidak dikerjakan: SEC-023 (log bukti persetujuan berhash setelah hapus akun: keputusan privasi/hukum). Sisa [!]: SEC-023 apakah bukti persetujuan perlu bertahan setelah akun dihapus (hash user + jenis + versi + waktu)? Permissions-Policy tidak ditambah (fitur rekam layar/mikrofon belum dipetakan).
 - [ ] T243 🧠 Keluar akun di perangkat bersama / #/privasi bagian "Kontak pengendali data" / Dialog persetujuan pertama masuk (privasi.dia — SEC-025, SEC-026, SEC-027
 - [ ] T244 🧠 Seluruh kebijakan, bagian data / Bagian "Anak di bawah umur", Syarat "Akun" / Bagian "Hakmu" — SEC-028, SEC-029, SEC-030
-- [~] T245 Transfer luar negeri (privasi.lokasi_isi, pri / Tujuan (privasi.tujuan_isi) / privasi.keamanan_isi vs privasi.pakai_isi — SEC-031, SEC-032, SEC-033
+- [!] T245 Transfer luar negeri (privasi.lokasi_isi, pri / Tujuan (privasi.tujuan_isi) / privasi.keamanan_isi vs privasi.pakai_isi — SEC-031, SEC-032, SEC-033
+  Selesai: SEC-033 (commit 88225e0a, kalimat awal privasi.keamanan_isi diganti: akses pengelola dan penerima tautan merujuk bagian 'Bagaimana datamu dipakai…'; kunci diksi yang teksnya berubah: privasi.keamanan_isi).
+  Keputusan: SEC-031 butuh tautan DPA/kebijakan tiap penyedia AI dan daftar model aktif yang tak ada di repo (jangan dikarang): siapa penyedia aktif sekarang, dan tautan resmi masing-masing? SEC-032 menunggu hasil T240 (SEC-016/017): lunakkan klaim 'tidak bisa diubah dari sisi pengguna' atau perbaiki mekanismenya?
 - [ ] T246 🧠 privasi.hak_isi (portabilitas) / Dialog persetujuan versi baru / Peralatan: kebijakan hanya ada di rute hash # — SEC-034, SEC-035, SEC-036
 - [ ] T247 🧠 Dialog persetujuan, Riwayat, Keluar akun / localStorage seluruh aplikasi (arif-waris:*) / Simpan kasus lintas perangkat (tersimpan.ts:w — SEC-037, SEC-038, SEC-039
-- [ ] T248 gabung.ts kasus tersimpan / gabung.ts kunci id / Antrean (antrean.ts:31,128,140) — SEC-040, SEC-041, SEC-042
+- [~] T248 gabung.ts kasus tersimpan / gabung.ts kunci id / Antrean (antrean.ts:31,128,140) — SEC-040, SEC-041, SEC-042
 - [ ] T249 sinkron.ts:23-24 akun berbeda tanpa keluar — SEC-043
 - [ ] T250 Gerbang / saat memuat / Layar "Belum punya akses" / Keamanan sisi klien/hosting — ADM-001, ADM-002, ADM-003
 - [ ] T251 Kelola peran #/peran / Antrean review, butir teks aplikasi / Antrean review — ADM-004, ADM-005, ADM-006
