@@ -710,7 +710,7 @@ Format baris selesai: `- [x] Txxx ... — commit abc1234 · cek: #/rute langkah 
 - [x] T226 🧠 Peringkat dan Beranda / Glosarium 360 / Privasi dan Syarat di 360 / Beranda 1440×900 dan 390 — BRD-014, BRD-016, BRD-017, BRD-018 — sebagian, commit 72f8693b · cek: #/glosarium di 390: tautan istilah 44 px, chip pelajaran 36 px; #/privasi dan #/syarat: isi 16 px
   Selesai: BRD-014 (sudah beres sebelumnya: akun.rentang_pekan memuat 'dihitung ulang Senin pukul 00.00 WIB'; kartu kosong Beranda sudah ditangani sesi lain), BRD-016, BRD-017.
   [!] BRD-018 (CTA 'Mulai hitung' di lipatan pertama Beranda 1440 dan 390): keputusan visual hero Beranda; usul: hero dipendekkan (tinggi maks 70svh) dan tombol utama 'Coba hitung waris' naik ke dalam hero; isian 'Siapa namamu?' di 390 turun di bawah ajakan. Setuju?
-- [ ] T227 Tur Lab ("Empat langkah saja") / Beranda, ponsel dan tablet saat pengguna belu / Beranda, "Tentang" tim pengembang / Beranda kaki "Tentang Kalkulator Waris" — BRD-019, BRD-020, BRD-021, BRD-022
+- [~] T227 Tur Lab ("Empat langkah saja") / Beranda, ponsel dan tablet saat pengguna belu / Beranda, "Tentang" tim pengembang / Beranda kaki "Tentang Kalkulator Waris" — BRD-019, BRD-020, BRD-021, BRD-022
 - [ ] T228 🧠 Beranda tamu / Beranda, bagian "Tentang" dan header kanan at / Beranda 1440, detik 0-5 / #/peringkat (tamu, 1440) — BRD-025, BRD-026, BRD-027, BRD-028
 - [ ] T229 🧠 #/rujukan (1440) / Notifikasi (lonceng, tamu) / Glosarium, istilah permainan (XP, streak, che / Hero Peringkat untuk peringkat rendah — BRD-029, BRD-030, BRD-031, BRD-036
 - [ ] T230 HariPekan (tujuh kotak Sen–Min) / Jam kirim push / Mematikan notifikasi / Pengingat streak lokal di lonceng — BRD-037, BRD-039, BRD-041, BRD-042
