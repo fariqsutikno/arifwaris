@@ -129,14 +129,16 @@ function HeroTamu({ repo }: { repo: RepoAkun }) {
 function HeroPekan({ pekan, papanPekan }: { pekan: PekanSaya; papanPekan: readonly BarisPeringkat[] }) {
   const streak = useRingkasanSaya()?.streakSekarang ?? 0;
   const perubahan = perubahanPeringkat(pekan.peringkatPekanLalu, pekan.peringkat);
+  // BRD-036: di separuh bawah papan, XP sendiri jadi angka besar dan peringkat teks kecil, supaya bukan 'peringkat 140 dari 140' yang pertama terbaca.
+  const tampilkanXp = pekan.peringkat === null || pekan.peringkat * 2 > pekan.jumlahPeserta;
   const target = pekan.peringkat === null ? null : targetTerdekat(papanPekan, pekan.peringkat, pekan.xp);
   return (
     <div className="isi-hero-peringkat">
       <div className="sapa-peringkat">
-        <p className="label-hero">{pekan.peringkat === null ? t('akun.xp_mu_pekan_ini') : t('akun.peringkatmu_pekan_ini')}</p>
+        <p className="label-hero">{tampilkanXp ? t('akun.xp_mu_pekan_ini') : t('akun.peringkatmu_pekan_ini')}</p>
         <p className="angka-hero">
-          {pekan.peringkat ?? pekan.xp}
-          <small>{pekan.peringkat === null ? 'XP' : t('akun.dari_jumlah_peserta', { jumlah: pekan.jumlahPeserta })}</small>
+          {tampilkanXp ? pekan.xp : pekan.peringkat}
+          <small>{tampilkanXp ? 'XP' : t('akun.dari_jumlah_peserta', { jumlah: pekan.jumlahPeserta })}</small>
         </p>
         <p className="kalimat-hero">
           {perubahan && (
@@ -147,7 +149,8 @@ function HeroPekan({ pekan, papanPekan }: { pekan: PekanSaya; papanPekan: readon
                 : t('akun.turun_peringkat', { jumlah: perubahan.selisih })}
             </span>
           )}
-          {pekan.peringkat === null ? t('akun.pekan_lalu_xp', { lalu: pekan.xpPekanLalu }) : t('akun.xp_dan_pekan_lalu', { xp: pekan.xp, lalu: pekan.xpPekanLalu })}
+          {pekan.peringkat !== null && tampilkanXp && `${t('akun.peringkat_kecil', { peringkat: pekan.peringkat, jumlah: pekan.jumlahPeserta })} `}
+          {tampilkanXp ? t('akun.pekan_lalu_xp', { lalu: pekan.xpPekanLalu }) : t('akun.xp_dan_pekan_lalu', { xp: pekan.xp, lalu: pekan.xpPekanLalu })}
         </p>
         <p className="baris-hari">
           <HariPekan hariBelajar={pekan.hariBelajar} />

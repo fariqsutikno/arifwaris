@@ -38,7 +38,7 @@ export function Awal() {
     )}>
       <h2 className="judul-bagian-rujukan">{t('rujukan.jelajah_kategori')}</h2>
       <ul className="daftar-polos deret-ubin-rujukan">
-        {DAFTAR_KATEGORI.map((kategori, urutan) => (
+        {DAFTAR_KATEGORI.filter(kategori => jumlahDi(kategori) > 0).map((kategori, urutan) => ( // BRD-029: kartu kosong tak ditampilkan
           <li key={kategori.id}>
             <a className="ubin ubin-rujukan" style={{ '--i': urutan } as CSSProperties} href={tautanRujukan(kategori.id)}>
               <Ikon nama="rujukan" ukuran={120} />

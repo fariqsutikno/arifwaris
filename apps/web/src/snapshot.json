@@ -33539,6 +33539,13 @@
    "id": "mengujinya",
    "ar": null,
    "versiTerbit": 873
+  },
+  {
+   "kunci": "akun.peringkat_kecil",
+   "halaman": "akun",
+   "id": "Peringkat {peringkat} dari {jumlah} peserta.",
+   "ar": null,
+   "versiTerbit": 873
   }
  ]
 }

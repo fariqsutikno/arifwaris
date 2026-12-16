@@ -4,6 +4,7 @@ import { RUJUKAN } from '@waris/content';
 import { glosarium } from '../konten/sumber';
 import { judulBab } from '../konten/judulBab';
 import { Glosarium } from '../layar/belajar/Glosarium';
+import { DAFTAR_KATEGORI, jumlahDi } from '../layar/rujukan/Kategori';
 import { KATEGORI_RUJUKAN, Rujukan } from '../layar/rujukan/Rujukan';
 
 it('glosarium menampilkan semua istilah dan bisa dicari lewat arti awam', () => {
@@ -30,10 +31,10 @@ it('rujukan: tiap dalil KB bisa dicapai dari salah satu kategori; detail menampi
   expect(screen.getByRole('heading', { level: 1 }).textContent).toBe(RUJUKAN.find(r => r.kode === 'R09-4')!.klaim);
 });
 
-it('rujukan tanpa kategori membuka Awal: ubin tiap kategori dan kolom cari', () => {
+it('rujukan tanpa kategori membuka Awal: ubin tiap kategori yang berisi (yang kosong tak ditampilkan) dan kolom cari', () => {
   render(<Rujukan />);
   expect(screen.getByRole('searchbox', { name: 'Cari dalil, surah, atau kitab' })).toBeTruthy();
-  for (const kategori of KATEGORI_RUJUKAN) expect(document.querySelector(`a[href="#/rujukan/${kategori}"]`), kategori).toBeTruthy();
+  for (const kategori of DAFTAR_KATEGORI) expect(!!document.querySelector(`a[href="#/rujukan/${kategori.id}"]`), kategori.id).toBe(jumlahDi(kategori) > 0);
 });
 
 it('rujukan: kata cari menampilkan hasil bertaut; tanpa hasil → pesan', () => {
