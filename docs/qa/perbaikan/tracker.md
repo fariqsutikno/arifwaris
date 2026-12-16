@@ -540,10 +540,10 @@ Format baris selesai: `- [x] Txxx ... — commit abc1234 · cek: #/rute langkah 
   Selesai: 771302eb · cek: #/privasi dan #/syarat: hero gelap dengan Kembali, judul, versi; daftar isi berjangkar; satu panel per bagian (ui/HalamanHukum.tsx dipakai keduanya, GAY-004 ikut beres). GAY-001: Peringkat sudah memakai hero 'Pekanmu' (K1), tidak ada perubahan. Tanpa kunci diksi.
 - [x] T145 Privasi, Syarat / Seluruh aplikasi, kaki halaman / Kepala (nav) lintas halaman — GAY-004, GAY-005, GAY-006 (GAY-006 ditunda)
   Selesai GAY-004 (T144) dan GAY-005: 82f2b98c · cek: semua halaman (kecuali wizard) berkaki 'Kebijakan privasi · Syarat layanan' (ui/KakiGlobal.tsx, kunci akun.kebijakan_privasi dan syarat.judul yang sudah ada). Belum: GAY-006 (kepala transparan vs putih berganti rupa; keputusan desain: semua halaman ber-hero atau satu kepala) dan kalimat U1-002 di langkah Harta/Keluarga (teks baru).
-- [ ] T145b GAY-006 Kepala (nav) berganti rupa antar halaman
+- [x] T145b GAY-006 Kepala (nav) berganti rupa antar halaman
   Keputusan: pilih satu — (a) semua halaman utama ber-hero teal dengan kepala transparan (FAQ, Glosarium, Tanya jawab, AMIN, Privasi sudah/akan memakai hero), atau (b) satu kepala putih solid di semua halaman, hero tanpa kepala menyatu?
   Keputusan: Default Opus 2026-12-16: (a) halaman utama ber-hero teal dengan kepala transparan.
-  Ditunda sesi 2026-12-17 (belum dikerjakan, default Opus tetap berlaku): kepala transparan di atas hero menuntut tata letak ulang tiap halaman (FAQ, Glosarium, Tanya jawab, AMIN, Privasi); kerjakan bersama pemeriksaan visual per halaman.
+  Selesai: f824d6a9 · HeroMini kini pita teal selebar layar berisi Kembali+Bagikan, body.layar-beranda; cek: #/faq, #/glosarium, #/tanya-jawab di 390 dan desktop: kepala transparan di atas hero. (Dulu ditunda: kepala transparan di atas hero menuntut tata letak ulang tiap halaman (FAQ, Glosarium, Tanya jawab, AMIN, Privasi); kerjakan bersama pemeriksaan visual per halaman.
 - [x] T146a Gaya global, sisa neobrutalism — GAY-008
   Selesai: 9c64f763 · cek: arahkan kursor ke aw-btn, chip Dalil, node orang, pelampung FAQ: angkat lembut (translateY + shadow-pop-sm), tekan tanpa bergoyang 4 px; mode belajar Hasil tanpa bayangan offset. Tanpa kunci diksi.
 - [x] T146b 🧠 GAY-007 (FAQ, Tanya jawab, Glosarium, AMIN: hero-mini hijau muda → hero teal) dan GAY-009 (dua keluarga tombol .aw-btn persegi vs pil; satu aksi utama per ubin Latihan ⏸)
@@ -556,10 +556,10 @@ Format baris selesai: `- [x] Txxx ... — commit abc1234 · cek: #/rute langkah 
   GAY-013 sudah beres sebelumnya (pemilih periode 'segmen-peringkat' pada hero K1).   Selesai: 17338cda · cek: #/peringkat tanpa masuk → ubin putih dengan satu pil 'Masuk'; papan memuat tampil 3 baris kerangka; papan kosong ada tautan 'Buka latihan'. Tanpa kunci diksi.
 - [x] T149 🧠 (sebagian) Pesan di #/k/<slug> — GAY-018
   Selesai: d79cee98 · cek: #/k/tidak-ada (butuh layanan akun): kartu dengan ikon info, judul, satu pil 'Ke beranda' (atau 'Masuk dengan Google' + tautan 'Ke beranda'). Tanpa kunci diksi.
-- [ ] T149b 🧠 GAY-016 (satukan ukuran/keluarga h1 lintas halaman) dan GAY-017 (satu komponen Kembali dua varian)
+- [x] T149b 🧠 GAY-016 (satukan ukuran/keluarga h1 lintas halaman) dan GAY-017 (satu komponen Kembali dua varian)
   Keputusan: GAY-016 mengubah h1 di semua halaman (komponen.css). Setujui h1 hero 37 px Parkinsans bobot 500 untuk semua halaman bertema hero (termasuk Peringkat), dan halaman datar (FAQ, Glosarium, Privasi, Syarat, AMIN) 28 px Parkinsans 600? Untuk GAY-017: pilih varian di-hero = pill kaca putih, di-halaman = tautan teks dengan panah?
   Keputusan: Default Opus 2026-12-16: setuju usul h1 (hero 37/500, datar 28/600 Parkinsans); Kembali: di hero pil kaca, di halaman tautan teks berpanah.
-  Ditunda sesi 2026-12-17 (belum dikerjakan, default Opus tetap berlaku): ukuran h1 tersebar di ±15 aturan (komponen.css, materi.css, beranda.css, peringkat.css) dengan clamp berbeda; perlu sesi khusus dengan cek visual tiap halaman.
+  Selesai: f824d6a9 · token --h1-hero (37/500: materi, rujukan, Hasil, Riwayat, Peringkat), --h1-datar (28/600: FAQ, Glosarium, Tanya jawab, AMIN, Privasi, Syarat), --h1-sapaan (display Beranda/Belajar/Lab, pengecualian bernama); Kembali = ui/TombolKembali.tsx. Latihan tak disentuh. cek: #/faq, #/belajar/1-1-apa-itu-faraidh, #/riwayat, #/peringkat. (Dulu ditunda: ukuran h1 tersebar di ±15 aturan (komponen.css, materi.css, beranda.css, peringkat.css) dengan clamp berbeda; perlu sesi khusus dengan cek visual tiap halaman.
 - [x] T150 (sebagian) #/lab/contoh/<slug>/<i> tak valid / Percakapan AMIN #/amin / Tebal garis — GAY-019, GAY-020, GAY-021
   Selesai: d79cee98 · cek: #/lab/contoh/tidak-ada/0 → kartu ikon + pil 'Belajar' (GAY-019, sorotan nav tetap 'Lab Hitung', belum diubah); #/amin tanpa masuk → tombol 'Masuk' berupa pil (GAY-020 sebagian; hero teal menunggu T146b). Tanpa kunci diksi.
 - [x] T150b 🧠 GAY-021 (tebal garis 1,5 px literal 79× vs token --border-w 1 px) — sebagian, commit 27041547 · cek: kartu/garis pemisah di Hasil, Glosarium, wizard tampak 1 px (tak 1,5 px)
