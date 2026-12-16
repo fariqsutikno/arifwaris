@@ -4,7 +4,7 @@
 import { useEffect } from 'react';
 import { TAUTAN_BERANDA } from '../rute';
 import { t } from '../terjemah';
-import { Ikon } from './Ikon';
+import { TombolKembali } from './TombolKembali';
 
 interface BagianHukum { id: string; judul: string; isi: string }
 interface Props { awalan: string; judul: string; versi: string; bagian: BagianHukum[] }
@@ -15,7 +15,7 @@ export function HalamanHukum({ awalan, judul, versi, bagian }: Props) {
     <main className="halaman-beranda halaman-materi halaman-hukum">
       <header className="hero-materi">
         <div className="baris-hero-materi">
-          <a className="tombol-kembali" href={TAUTAN_BERANDA}><Ikon nama="kembali" ukuran={18} />{t('umum.kembali_2')}</a>
+          <TombolKembali href={TAUTAN_BERANDA} />
         </div>
         <p className="label-langkah">{versi}</p>
         <h1>{judul}</h1>

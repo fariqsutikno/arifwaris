@@ -949,13 +949,8 @@ a.aw-btn{text-decoration:none;color:inherit}
 }
 
 /* Hero mini (Hitung, Latihan, Rujukan): sama dengan hero Belajar; judul dan kalimat satu grup rapat. */
-.tata-materi>.hero-mini{grid-column:1/-1}
 .judul-kategori{margin:0;font:700 28px/1.2 var(--font-display)}
 .hero-mini .tumpuk-rapat{gap:8px}
-.hero-mini h1{line-height:1.2}
-.hero-mini .lead{font-size:17px;line-height:1.55}
-.hero-mini>svg{flex:none;color:var(--primary)}
-@media (max-width:640px){.hero-mini>svg{display:none}}
 
 /* Keadaan kosong: kartu bergaris putus, ikon, judul, satu kalimat. */
 .kartu-kosong{display:flex;flex-direction:column;align-items:center;gap:8px;padding:28px 20px;text-align:center;border:var(--border-w) dashed var(--divider);border-radius:var(--radius-md);color:var(--ink-muted)}
@@ -1195,7 +1190,7 @@ body.layar-hasil{background:var(--halaman)}
 .hero-hasil .judul-soal{min-width:0;gap:8px}
 .hero-hasil .judul-soal p{color:rgba(255,255,255,.9)}
 .hero-hasil .judul-soal .lok-hero{font-size:14px}
-.hero-hasil .judul-hasil h1{flex:none;margin:0;color:#fff;font:500 clamp(30px,3.6vw,42px)/1.05 var(--font-display);letter-spacing:-.02em;text-wrap:balance}
+.hero-hasil .judul-hasil h1{flex:none;margin:0;color:#fff;font:500 var(--h1-hero)/1.1 var(--font-display);letter-spacing:-.02em;text-wrap:balance}
 .aksi-hero{display:flex;flex-wrap:wrap;align-items:center;gap:8px 18px}
 .pil-hero{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 20px;border:0;border-radius:var(--radius-pill);background:var(--primary);color:var(--on-primary);font:600 14px var(--font-sans);cursor:pointer}
 .tautan-hero{min-height:44px;padding:0 2px;border:0;background:none;color:#fff;font:600 14px var(--font-sans);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
@@ -1345,7 +1340,7 @@ body.layar-hasil{background:var(--halaman)}
 .pensil-nama:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
 .isi-hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:22px;align-items:end;margin-top:16px}
 .hero-hasil .judul-soal{display:flex;flex-direction:column;align-items:flex-start;gap:0}
-.hero-hasil .judul-soal h1{margin:0;color:#fff;font:500 clamp(28px,3.4vw,36px)/1.1 var(--font-display);letter-spacing:-.02em;max-width:22ch;text-wrap:balance}
+.hero-hasil .judul-soal h1{margin:0;color:#fff;font:500 var(--h1-hero)/1.1 var(--font-display);letter-spacing:-.02em;max-width:22ch;text-wrap:balance}
 .hero-hasil .kalimat-hero{margin:10px 0 0;font-size:15.5px;color:rgba(255,255,255,.93)}
 .fakta-hero{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
 .fakta-hero span{padding:4px 10px;border-radius:var(--radius-pill);background:rgba(255,255,255,.12);font-size:13px}

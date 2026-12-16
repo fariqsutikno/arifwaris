@@ -28,6 +28,7 @@ import { labelKunci } from './blok/hitungContoh';
 import { Peraga } from './blok/Peraga';
 import { Simulasi } from './blok/Simulasi';
 import { pelajaranPratinjau } from './pratinjauMateri';
+import { TombolKembali } from '../../ui/TombolKembali';
 
 export function Materi({ slug }: { slug: string }) {
   const pelajaran = cariPelajaran(slug) ?? pelajaranPratinjau(slug);
@@ -72,7 +73,7 @@ export function Materi({ slug }: { slug: string }) {
     <div className="halaman-beranda halaman-materi">
       <header className="hero-materi" ref={banner}>
         <div className="baris-hero-materi">
-          <a className="tombol-kembali" href={tautanBelajar()}><Ikon nama="kembali" ukuran={18} />{t('umum.kembali_2')}</a>
+          <TombolKembali href={tautanBelajar()} />
           <Bagikan judul={pelajaran.judul} tautan={window.location.hash} />
         </div>
         <p className="label-langkah">{t('belajar.modul_nomor_judul_pelajaran_indeks_dari', { nomor: pelajaran.modul, judul: modul?.judul ?? '', indeks: indeks + 1, total: daftarPelajaran().length })}</p>

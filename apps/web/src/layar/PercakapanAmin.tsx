@@ -34,8 +34,9 @@ export function PercakapanAmin({ sesi, repoAkun, saatMasuk }: { sesi: Sesi | nul
   };
 
   return (
-    <main className="halaman tumpuk">
+    <main className="halaman-beranda halaman-materi">
       <HeroMini judul={t('amin.pc_judul')} keterangan={t('amin.pc_ket')} ikon="tanya" />
+      <div className="halaman tumpuk">
       {!repo ? (
         <section className="kartu tumpuk-rapat">
           <p>{t('amin.pc_belum_masuk')}</p>
@@ -79,6 +80,7 @@ export function PercakapanAmin({ sesi, repoAkun, saatMasuk }: { sesi: Sesi | nul
             <Koin koin={data.koin} />
           </>
         )}
+      </div>
     </main>
   );
 }

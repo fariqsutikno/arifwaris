@@ -10,7 +10,7 @@
 /* hero */
 .hero-peringkat{grid-template-columns:1fr;align-items:stretch;gap:18px}
 .bilah-peringkat{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:4px 16px}
-.hero-beranda.hero-peringkat h1{font-size:clamp(26px,3vw,34px)}
+.hero-beranda:is(.hero-peringkat,.hero-kasusmu) h1{font:500 var(--h1-hero)/1.1 var(--font-display);letter-spacing:-.02em}
 .bilah-peringkat p,.privasi-peringkat{margin:0;font-size:13.5px;color:rgba(255,255,255,.75)}
 .privasi-peringkat .tautan-teks,.sapa-peringkat .tautan-teks{color:#fff;font-size:13.5px;font-weight:600}
 .isi-hero-peringkat{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:end}

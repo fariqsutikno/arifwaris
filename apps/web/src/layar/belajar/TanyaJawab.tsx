@@ -31,8 +31,9 @@ function DaftarTanyaJawab() {
   const cari = normal(kataKunci.trim());
   const cocok = daftarTanyaJawab().filter(entri => (!jenis || entri.jenis === jenis) && normal(teksCari(entri)).includes(cari));
   return (
-    <main className="halaman tumpuk halaman-faq">
+    <main className="halaman-beranda halaman-materi halaman-faq">
       <HeroMini judul={t('umum.tanya_jawab')} keterangan={t('tanya_jawab.kasus_waris_sungguhan_seperti_sengketa_keluarga')} ikon="tanya" />
+      <div className="halaman tumpuk">
       <label className="isian">
         {t('tanya_jawab.cari_kasus')}
         <input type="search" value={kataKunci} onChange={event => setKataKunci(event.target.value)} placeholder={t('tanya_jawab.mis_rumah_sengketa_anak_tiri')} />
@@ -55,6 +56,7 @@ function DaftarTanyaJawab() {
           </li>
         ))}
       </ul>
+      </div>
     </main>
   );
 }

@@ -14,7 +14,7 @@ body.layar-beranda{background:var(--krem)}
 .hero-beranda::before{inset:0;border-radius:0;filter:none;background:radial-gradient(520px circle at var(--mx,72%) var(--my,58%),rgba(255,150,40,.5),transparent 70%)}
 .hero-beranda::after{width:460px;height:300px;left:-90px;top:-80px;background:radial-gradient(closest-side,rgba(60,210,170,.38),transparent);animation:melayang 20s ease-in-out infinite alternate-reverse}
 .sapa-beranda{display:flex;flex-direction:column;align-items:flex-start;gap:20px;min-width:0}
-.hero-beranda h1{margin:0;font:500 clamp(32px,5vw + 8px,56px)/1.04 var(--font-display);letter-spacing:-.03em;text-wrap:balance;animation:naik .7s cubic-bezier(.2,.7,.2,1) both}
+.hero-beranda h1{margin:0;font:500 var(--h1-sapaan)/1.04 var(--font-display);letter-spacing:-.03em;text-wrap:balance;animation:naik .7s cubic-bezier(.2,.7,.2,1) both}
 .hero-beranda .lead{max-width:42ch;margin:0;font-size:17px;color:rgba(255,255,255,.9);animation:naik .7s .12s cubic-bezier(.2,.7,.2,1) both}
 .hero-beranda .aksi-hero{animation:naik .7s .24s cubic-bezier(.2,.7,.2,1) both}
 /* kata terakhir judul: sorot hangat yang tergambar dari kiri */
