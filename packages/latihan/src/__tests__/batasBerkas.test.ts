@@ -11,11 +11,11 @@ const galat = (isi: unknown) => { const hasil = baca(isi); return hasil.berhasil
 describe('batas masukan berkas kasus', () => {
   it('kasus biasa tetap terbaca', () => expect(baca(dasar()).berhasil).toBe(true));
 
-  it('harta 19 digit ditolak, 18 digit diterima', () => {
+  it('harta 25 digit ditolak, 24 digit diterima', () => {
     const berkas = dasar();
-    berkas.tirkah.kotor = '9'.repeat(19);
+    berkas.tirkah.kotor = '9'.repeat(25);
     expect(galat(berkas)).toBe('NILAI_BUKAN_BULAT');
-    berkas.tirkah.kotor = '9'.repeat(18);
+    berkas.tirkah.kotor = '9'.repeat(24);
     expect(baca(berkas).berhasil).toBe(true);
   });
 

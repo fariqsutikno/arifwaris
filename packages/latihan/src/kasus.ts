@@ -96,7 +96,7 @@ export function keJsonDibagikan(kasus: Kasus): string {
 }
 
 // Batas masukan dari berkas/tautan yang tak tepercaya (SEC-005): angka terlalu panjang dan keluarga terlalu besar membekukan mesin hitung.
-const MAKS_DIGIT_UANG = 18;
+const MAKS_DIGIT_UANG = 24;
 const MAKS_ORANG = 100;
 const MAKS_HURUF_NAMA = 80;
 
