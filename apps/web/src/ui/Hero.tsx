@@ -1,11 +1,11 @@
 // Hero mini di kepala halaman utama tiap menu (Hitung, Latihan, Rujukan, FAQ, Glosarium, Tanya jawab): judul dan satu kalimat sebagai satu grup,
-// ikon menu di kanan. Gayanya sama dengan hero Pusat belajar.
+// ikon menu di kanan. Gayanya sama dengan hero teal Rujukan (GAY-007).
 
 import { Ikon, type NamaIkon } from './Ikon';
 
 export function HeroMini({ judul, keterangan, ikon }: { judul: string; keterangan: string; ikon: NamaIkon }) {
   return (
-    <section className="hero-belajar hero-mini">
+    <section className="hero-materi hero-mini">
       <div className="tumpuk-rapat">
         <h1>{judul}</h1>
         <p className="lead">{keterangan}</p>

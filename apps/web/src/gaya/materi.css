@@ -8,6 +8,8 @@
 .hero-materi .tombol-kembali,.hero-materi .tombol-bagikan{color:#fff;border-radius:var(--radius-pill);background:rgba(255,255,255,.14)}
 .hero-materi .tombol-kembali:hover,.hero-materi .tombol-bagikan:hover{background:rgba(255,255,255,.28)}
 .hero-materi h1{margin:0;max-width:24ch;font:500 clamp(30px,4vw,52px)/1.08 var(--font-display);letter-spacing:-.03em;text-wrap:balance}
+.hero-materi.hero-mini{flex-direction:row;align-items:center;justify-content:space-between;gap:24px;padding:24px;border-radius:var(--radius-lg)}
+.hero-materi.hero-mini>svg{color:rgba(255,255,255,.85)}
 .hero-materi .lead{max-width:62ch;margin:0;font-size:17px;color:rgba(255,255,255,.88)}
 .hero-materi .label-langkah{color:rgba(255,255,255,.75)}
 .hero-materi .lencana-draf{color:#fff;padding:4px 12px;border-radius:99px;background:rgba(255,255,255,.16)}

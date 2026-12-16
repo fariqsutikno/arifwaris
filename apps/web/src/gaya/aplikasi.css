@@ -172,3 +172,8 @@ body:has(.bar-bawah) .kaki-global{display:none}
 :is(a,button):is(.tautan-aksi,.tautan-teks,.tautan,.aksi-teks,.tautan-ldl,.tautan-hero):not(.tautan-sebaris){font-size:15px;font-weight:600}
 :not(p)>:is(a,button):is(.tautan-aksi,.tautan-teks,.tautan,.aksi-teks,.tautan-ldl,.tautan-hero):not(.tautan-sebaris){min-height:44px}
 :is(a,button):is(.tautan-aksi,.tautan-teks,.tautan,.aksi-teks,.tautan-ldl,.tautan-hero):is(:hover,:focus-visible){text-decoration-thickness:2px}
+
+/* GAY-009: satu keluarga tombol berupa pil, tanpa garis dan bayangan. Halaman depan Latihan menunggu desain ulang, jadi tidak ikut. */
+.aw-btn:not(.halaman-latihan .aw-btn){border-radius:var(--radius-pill);border-color:transparent;box-shadow:none}
+.aw-btn:not(.halaman-latihan .aw-btn):hover{transform:none;box-shadow:none;filter:brightness(.94)}
+.aw-btn-secondary:not(.halaman-latihan .aw-btn){background:var(--surface-sunken)}
