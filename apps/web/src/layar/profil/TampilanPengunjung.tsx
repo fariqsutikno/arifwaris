@@ -1,15 +1,15 @@
-// Profil seperti yang dilihat pengunjung (spec 2026-12-13 §9.5): kepala, Rekor pribadi, Level + Kecakapan (tanpa tips), Penguasaan, Hasil
+// Profil seperti yang dilihat pengunjung (spec 2026-12-13 §9.5): kepala, Lencana + Rekor pribadi, Level + Kecakapan (tanpa tips), Penguasaan, Hasil
 // soal hitung + Hari berlatih. Menerima: `ProfilPublik` (dari `profil_publik`, atau disusun dari data pemilik untuk pratinjau).
 // Tanpa Minggu ini, Di sekitarmu, status, riwayat, atau data perangkat ini: ringkasan bab hanya dari rekap yang dikirim server.
 
 import type { ReactNode } from 'react';
-import type { ProfilPublik } from '@waris/data';
+import type { PorsiLencanaServer, ProfilPublik } from '@waris/data';
 import { t } from '../../terjemah';
 import { Ikon } from '../../ui/Ikon';
 import { gabungDenganServer } from '../latihanSoal/penguasaanAkun';
 import { ringkasBabKosong } from '../latihanSoal/penguasaanPerangkat';
 import { HasilPerTingkat, KalenderBerlatih } from './BagianHasil';
-import { RekorPribadi } from './BagianMingguIni';
+import { PencapaianProfil } from './PencapaianProfil';
 import { BagianPenguasaan } from './BagianPenguasaan';
 import { DialogCaraNilai, KartuKecakapan } from './KartuKecakapan';
 import { DialogInfoLevel, KartuLevel } from './KartuLevel';
@@ -17,9 +17,9 @@ import { KepalaProfil } from './KepalaProfil';
 import { levelDariBab } from './profil';
 import { useState } from 'react';
 
-interface Props { data: ProfilPublik; hariIni: string; /** Baris aksi di kepala (mis. kembali ke tampilan pemilik). */ aksi?: ReactNode; /** Catatan di atas isi, untuk pratinjau pemilik. */ catatan?: string }
+interface Props { data: ProfilPublik; porsi?: PorsiLencanaServer | null; hariIni: string; /** Baris aksi di kepala (mis. kembali ke tampilan pemilik). */ aksi?: ReactNode; /** Catatan di atas isi, untuk pratinjau pemilik. */ catatan?: string }
 
-export function TampilanPengunjung({ data, hariIni, aksi, catatan }: Props) {
+export function TampilanPengunjung({ data, porsi = null, hariIni, aksi, catatan }: Props) {
   const [dialog, setDialog] = useState<'level' | 'nilai' | null>(null);
   const ringkasan = gabungDenganServer(ringkasBabKosong(), data.rekap);
   const indeksLevel = levelDariBab(ringkasan);
@@ -34,10 +34,7 @@ export function TampilanPengunjung({ data, hariIni, aksi, catatan }: Props) {
         {catatan && <p className="ls-sub pf-catatan-pratinjau"><Ikon nama="mata" ukuran={15} /> {catatan}</p>}
         {adaIsi && (
           <>
-            <section className="ls-bagian" aria-labelledby="pf-j-rekor">
-              <div className="ls-kepala"><h2 id="pf-j-rekor">{t('profil.rekor_pribadi')}</h2></div>
-              <RekorPribadi rekor={data.rekorPribadi} />
-            </section>
+            <PencapaianProfil rekor={data.rekorPribadi} lencana={data.lencana} porsi={porsi} />
             <section className="ls-bagian pf-dua">
               <div><div className="ls-kepala"><h2>{t('profil.level')}</h2><button type="button" className="ls-tautan" onClick={() => setDialog('level')}>{t('profil.cara_kerja_level')}</button></div>
                 <KartuLevel indeksLevel={indeksLevel} ringkasan={ringkasan} /></div>

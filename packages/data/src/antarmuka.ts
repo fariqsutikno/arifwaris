@@ -166,6 +166,13 @@ export interface RekapLatihanServer {
   /** Tingkat tertinggi yang pernah dicapai per bab (`capaian_bab`); tidak pernah turun. */
   capaianBab: Array<{ modul: number; tingkat: 1 | 2 | 3 | 4; dicapaiPada: string }>;
 }
+/** Lencana pengguna (`lencana_pengguna`): yang sudah didapat per tingkat dan nilai kemajuan terakhir tiap lencana yang sudah dimulai. */
+export interface LencanaServer {
+  didapat: Array<{ kunci: string; tingkat: 1 | 2 | 3; didapatPada: string }>;
+  kemajuan: Array<{ kunci: string; nilai: number }>;
+}
+/** `porsi_lencana`: persen pelajar per lencana dan tingkat; `pelajar` = penyebutnya (layar menyembunyikan porsi bila terlalu sedikit). */
+export interface PorsiLencanaServer { pelajar: number; porsi: Array<{ kunci: string; tingkat: number; persen: number }> }
 export type DimensiKecakapanServer = 'kaidah' | 'hisab' | 'prosedur' | 'kelancaran';
 /** `rekap_profil_saya` (spec §9.1): rekap latihan + kecakapan + Minggu ini + rekor pribadi, khusus pemilik. */
 export interface RekapProfilSaya {
@@ -180,6 +187,7 @@ export interface RekapProfilSaya {
   /** `idJudul` kolom dengan sel salah terbanyak (30 hari terakhir), untuk tips; null = tidak ada. */
   kolomTersulit: string | null;
   rekorPribadi: { streakTerpanjang: number; sulitTercepat: { detik: number; modul: number } | null; kuisPenuh: number };
+  lencana: LencanaServer;
 }
 /** `profil_publik` (spec §9.5): hanya yang boleh dilihat pengunjung. Tanpa Minggu ini, tips kecakapan, zona waktu, dan riwayat. */
 export interface ProfilPublik {
@@ -187,6 +195,7 @@ export interface ProfilPublik {
   /** URL foto Google; null bila pemilik tidak menampilkannya. */
   foto: string | null; bergabung: string;
   rekap: RekapLatihanServer; kecakapan: RekapProfilSaya['kecakapan']; rekorPribadi: RekapProfilSaya['rekorPribadi'];
+  lencana: LencanaServer;
 }
 /** Satu baris `sekitar_saya`: peringkat pekan ini di sekitar pemanggil (2 di atas, saya, 2 di bawah). */
 export interface BarisSekitar { peringkat: number; namaTampilan: string; xp: number; saya: boolean }
@@ -306,6 +315,8 @@ export interface RepositoriBagikan {
   baca(slug: string): Promise<BacaBagikan>;
   /** Tanpa login pun bisa. null = profil pribadi atau nama tidak ada (keduanya tak dapat dibedakan, supaya nama tidak bisa ditebak). */
   bacaProfilPublik(namaPengguna: string): Promise<ProfilPublik | null>;
+  /** Tanpa login pun bisa; tanpa data per orang. */
+  bacaPorsiLencana(): Promise<PorsiLencanaServer>;
 }
 
 /** Streak, XP & papan dihitung server dari log_kegiatan (supabase/migrations/20260927000006_peringkat.sql). */

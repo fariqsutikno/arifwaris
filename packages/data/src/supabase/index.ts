@@ -16,7 +16,7 @@ import { buatAminSupabase } from './amin.js';
 import { buatBankSupabase } from './bank.js';
 import {
   keDiksiTerbit, keJejak, keProgresBelajar, keProgresLatihan, keRevisi, keRevisiDiksi, keRingkasanEntri, keRingkasanKunciDiksi,
-  keRiwayat, keTerbitMentah, keBarisPercobaan, keRekapLatihan, keProfilPublik, keRekapProfil, keBarisRiwayatLatihan,
+  keRiwayat, keTerbitMentah, keBarisPercobaan, keRekapLatihan, keProfilPublik, kePorsiLencana, keRekapProfil, keBarisRiwayatLatihan,
 } from './peta.js';
 
 const RELASI_TERBIT = 'revisi_terbit:revisi!entri_konten_revisi_terbit_id_fkey(id, isi, refs, hapus)';
@@ -381,6 +381,7 @@ export function buatRepositoriSupabase(klien: SupabaseClient) {
       const baris = await hasil(klien.rpc('baca_kasus_dibagikan', { p_slug: slug })) as any;
       return baris.status === 'ok' ? { status: 'ok', kasus: baris.kasus, akses: baris.akses, milikSendiri: baris.pemilik } : { status: baris.status };
     },
+    async bacaPorsiLencana() { return kePorsiLencana(await hasil(klien.rpc('porsi_lencana')) as any); },
     async bacaProfilPublik(namaPengguna) {
       const baris = await hasil(klien.rpc('profil_publik', { p_nama_pengguna: namaPengguna })) as any;
       return baris ? keProfilPublik(baris) : null;

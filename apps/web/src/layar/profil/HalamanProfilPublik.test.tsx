@@ -14,8 +14,9 @@ const publik = (): ProfilPublik => ({
   rekap: { perModul: [], rekor: [{ modul: 3, tingkat: 'dasar', rekor: 20, rata: 30, dari: 4 }], perTingkat: [{ tingkat: 'dasar', mandiri: 2, petunjuk: 1, dibuka: 0 }],
     perHari: [{ tanggal: '2026-12-16', jumlah: 3 }], capaianBab: [] },
   kecakapan: [{ dimensi: 'kaidah', status: 2, jumlahSoal: 5 }], rekorPribadi: { streakTerpanjang: 4, sulitTercepat: { detik: 90, modul: 4 }, kuisPenuh: 2 },
+  lencana: { didapat: [], kemajuan: [] },
 });
-const repoPengunjung = (baca: (nama: string) => unknown) => ({ bagikan: { bacaProfilPublik: baca } }) as unknown as RepoAkun;
+const repoPengunjung = (baca: (nama: string) => unknown) => ({ bagikan: { bacaProfilPublik: baca, bacaPorsiLencana: async () => ({ pelajar: 0, porsi: [] }) } }) as unknown as RepoAkun;
 
 describe('profil publik untuk pengunjung', () => {
   it('menampilkan identitas dan bagian yang boleh dilihat; tanpa Minggu ini, Di sekitarmu, tips, aksi pemilik', async () => {
@@ -54,7 +55,7 @@ describe('profil publik untuk pengunjung', () => {
 describe('pemilik: Bagikan, Jadikan publik, Lihat sebagai pengunjung', () => {
   const sesi: Sesi = { userId: 'u1', email: 'nur@tes.id', nama: 'Nur Aisyah', avatar: null, dibuatPada: '2026-08-10T00:00:00Z' };
   const rekap = (): RekapProfilSaya => ({
-    rekap: publik().rekap, kecakapan: publik().kecakapan, kolomTersulit: 'pengali', rekorPribadi: publik().rekorPribadi,
+    rekap: publik().rekap, kecakapan: publik().kecakapan, kolomTersulit: 'pengali', rekorPribadi: publik().rekorPribadi, lencana: publik().lencana,
     mingguIni: { soal: 3, soalLalu: 1, persenMandiri: 67, persenMandiriLalu: null, xp: 40, xpLalu: 10, hari: ['2026-12-16'], hariLalu: 1, hariIni: '2026-12-16' },
   });
   const buatRepo = (awal: { publik: boolean; namaPengguna?: string | null }) => {
@@ -62,7 +63,7 @@ describe('pemilik: Bagikan, Jadikan publik, Lihat sebagai pengunjung', () => {
       namaPengguna: 'nur.aisyah', ...awal };
     const aturPersetujuan = vi.fn(async () => {});
     const simpanProfil = vi.fn(async (baru: typeof profil) => { Object.assign(profil, baru); });
-    const repo = { pengguna: { bacaRekapProfil: async () => rekap(), bacaSekitarSaya: async () => [], bacaProfil: async () => ({ ...profil }), aturPersetujuan, simpanProfil } } as unknown as RepoAkun;
+    const repo = { bagikan: { bacaPorsiLencana: async () => ({ pelajar: 0, porsi: [] }) }, pengguna: { bacaRekapProfil: async () => rekap(), bacaSekitarSaya: async () => [], bacaProfil: async () => ({ ...profil }), aturPersetujuan, simpanProfil } } as unknown as RepoAkun;
     return { repo, aturPersetujuan, simpanProfil };
   };
 

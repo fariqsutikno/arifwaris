@@ -35086,6 +35086,489 @@
    "id": "Alamat profilmu: {tautan}",
    "ar": null,
    "versiTerbit": 873
+  },
+  {
+   "kunci": "lencana.pembuka.nama",
+   "halaman": "lencana",
+   "id": "Pembuka",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "lencana.pembuka.misi",
+   "halaman": "lencana",
+   "id": "Menyelesaikan soal hitung pertama",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "lencana.tak_putus.nama",
+   "halaman": "lencana",
+   "id": "Tak Putus",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "lencana.tak_putus.misi",
+   "halaman": "lencana",
+   "id": "Berlatih {n} hari berturut-turut",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "lencana.pengembara.nama",
+   "halaman": "lencana",
+   "id": "Pengembara",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "lencana.pengembara.misi",
+   "halaman": "lencana",
+   "id": "Mencoba {n} bab berbeda",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "lencana.penguasa_bab.nama",
+   "halaman": "lencana",
+   "id": "Penguasa Bab",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "lencana.penguasa_bab.misi",
+   "halaman": "lencana",
+   "id": "Membawa {n} bab sampai tingkat Dikuasai",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "lencana.pulang_kampung.nama",
+   "halaman": "lencana",
+   "id": "Pulang Kampung",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "lencana.pulang_kampung.misi",
+   "halaman": "lencana",
+   "id": "Kembali berlatih setelah jeda 30 hari atau lebih",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "lencana.berdikari.nama",
+   "halaman": "lencana",
+   "id": "Berdikari",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "lencana.berdikari.misi",
+   "halaman": "lencana",
+   "id": "Menyelesaikan {n} soal hitung tanpa petunjuk",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "lencana.tangan_dingin.nama",
+   "halaman": "lencana",
+   "id": "Tangan Dingin",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "lencana.tangan_dingin.misi",
+   "halaman": "lencana",
+   "id": "Benar {n} soal beruntun di Periksa pertama, tanpa petunjuk",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "lencana.penembak_jitu.nama",
+   "halaman": "lencana",
+   "id": "Penembak Jitu",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "lencana.penembak_jitu.misi",
+   "halaman": "lencana",
+   "id": "Benar di Periksa pertama pada {n} soal Sulit",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "lencana.pantang_menyerah.nama",
+   "halaman": "lencana",
+   "id": "Pantang Menyerah",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "lencana.pantang_menyerah.misi",
+   "halaman": "lencana",
+   "id": "{n} kali menyelesaikan soal serupa sendiri setelah melihat jawaban",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "lencana.kilat.nama",
+   "halaman": "lencana",
+   "id": "Kilat",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "lencana.kilat.misi",
+   "halaman": "lencana",
+   "id": "Memecahkan rekor waktu sendiri {n} kali",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "lencana.perfeksionis.nama",
+   "halaman": "lencana",
+   "id": "Perfeksionis",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "lencana.perfeksionis.misi",
+   "halaman": "lencana",
+   "id": "Mendapat nilai 100% di {n} kuis bab",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "lencana.penjinak_aul.nama",
+   "halaman": "lencana",
+   "id": "Penjinak 'Aul",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "lencana.penjinak_aul.misi",
+   "halaman": "lencana",
+   "id": "Menyelesaikan {n} soal 'aul tanpa petunjuk",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "lencana.ahli_radd.nama",
+   "halaman": "lencana",
+   "id": "Ahli Radd",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "lencana.ahli_radd.misi",
+   "halaman": "lencana",
+   "id": "Menyelesaikan {n} soal radd tanpa petunjuk",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "lencana.lintas_generasi.nama",
+   "halaman": "lencana",
+   "id": "Lintas Generasi",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "lencana.lintas_generasi.misi",
+   "halaman": "lencana",
+   "id": "Menyelesaikan {n} soal munasakhat tanpa petunjuk",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "lencana.kolektor_kasus.nama",
+   "halaman": "lencana",
+   "id": "Kolektor Kasus Masyhur",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "lencana.kolektor_kasus.misi",
+   "halaman": "lencana",
+   "id": "Menyelesaikan {n} kasus bernama yang berbeda",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "lencana.burung_hantu.nama",
+   "halaman": "lencana",
+   "id": "Burung Hantu",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "lencana.burung_hantu.misi",
+   "halaman": "lencana",
+   "id": "Menjawab benar satu soal antara pukul 00.00 dan 03.00",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "lencana.ayam_jago.nama",
+   "halaman": "lencana",
+   "id": "Ayam Jago",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "lencana.ayam_jago.misi",
+   "halaman": "lencana",
+   "id": "Menjawab benar satu soal antara pukul 04.00 dan 06.00",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "lencana.pelari_maraton.nama",
+   "halaman": "lencana",
+   "id": "Pelari Maraton",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "lencana.pelari_maraton.misi",
+   "halaman": "lencana",
+   "id": "Menyelesaikan 5 soal Sulit tanpa petunjuk dalam satu hari",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "lencana.pejuang_akhir_pekan.nama",
+   "halaman": "lencana",
+   "id": "Pejuang Akhir Pekan",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "lencana.pejuang_akhir_pekan.misi",
+   "halaman": "lencana",
+   "id": "Berlatih tiap Sabtu dan Minggu selama 4 pekan berturut-turut",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "lencana.judul",
+   "halaman": "lencana",
+   "id": "Lencana",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "lencana.dari_total",
+   "halaman": "lencana",
+   "id": " dari {total} lencana didapat",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "lencana.lihat_semua",
+   "halaman": "lencana",
+   "id": "Lihat semua lencana",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "lencana.semua",
+   "halaman": "lencana",
+   "id": "Semua lencana",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "lencana.semua_sub",
+   "halaman": "lencana",
+   "id": "{didapat} dari {total} sudah didapat. Pilih lencana untuk melihat cara mendapatkannya.",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "lencana.kelompok_perjalanan",
+   "halaman": "lencana",
+   "id": "Perjalanan",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "lencana.kelompok_kecermatan",
+   "halaman": "lencana",
+   "id": "Kecermatan",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "lencana.kelompok_misi_kasus",
+   "halaman": "lencana",
+   "id": "Misi kasus",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "lencana.kelompok_momen_langka",
+   "halaman": "lencana",
+   "id": "Momen langka",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "lencana.tingkat_1",
+   "halaman": "lencana",
+   "id": "Perunggu",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "lencana.tingkat_2",
+   "halaman": "lencana",
+   "id": "Perak",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "lencana.tingkat_3",
+   "halaman": "lencana",
+   "id": "Emas",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "lencana.status_didapat",
+   "halaman": "lencana",
+   "id": "Didapat",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "lencana.status_belum",
+   "halaman": "lencana",
+   "id": "Belum didapat",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "lencana.langka",
+   "halaman": "lencana",
+   "id": "Langka",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "lencana.porsi",
+   "halaman": "lencana",
+   "id": "{persen}% pelajar sudah mendapatkannya",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "lencana.tooltip",
+   "halaman": "lencana",
+   "id": "{nama} · {tingkat}",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "lencana.aria_rak",
+   "halaman": "lencana",
+   "id": "{nama}, {tingkat}. Lihat rincian",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "lencana.chip",
+   "halaman": "lencana",
+   "id": "{tingkat} · {tanggal}",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "lencana.misi_awal",
+   "halaman": "lencana",
+   "id": "Misi: {misi}.",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "lencana.misi_berikutnya",
+   "halaman": "lencana",
+   "id": "Berikutnya: {misi}.",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "lencana.misi_sekali",
+   "halaman": "lencana",
+   "id": "{misi}.",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "lencana.semua_tingkat",
+   "halaman": "lencana",
+   "id": "Semua tingkat sudah didapat.",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "lencana.tingkatan",
+   "halaman": "lencana",
+   "id": "Tingkatan",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "lencana.n_lagi",
+   "halaman": "lencana",
+   "id": "{sisa} lagi",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "lencana.terkunci",
+   "halaman": "lencana",
+   "id": "Terkunci",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "lencana.aria_kemajuan",
+   "halaman": "lencana",
+   "id": "{nilai} dari {batas}",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "lencana.aria_jumlah",
+   "halaman": "lencana",
+   "id": "{didapat} dari {total} lencana didapat",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "lencana.romawi_1",
+   "halaman": "lencana",
+   "id": "I",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "lencana.romawi_2",
+   "halaman": "lencana",
+   "id": "II",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "lencana.romawi_3",
+   "halaman": "lencana",
+   "id": "III",
+   "ar": null,
+   "versiTerbit": 873
   }
  ]
 }

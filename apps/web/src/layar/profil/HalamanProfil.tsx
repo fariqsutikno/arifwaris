@@ -1,9 +1,9 @@
 // Halaman profil pemilik `#/profil` (spec 2026-12-13 §9.1; urutan: kepala → Minggu ini → Pencapaian → Level + Kecakapan → Penguasaan →
 // Hasil + Hari berlatih → Di sekitarmu). Tamu: ajakan masuk. Belum pernah menyelesaikan soal: kartu "Profilmu masih kosong".
-// Rak lencana menunggu T6 (Rekor pribadi memakai lebar penuh). Aksi: Bagikan profil, Edit profil, Lihat sebagai pengunjung (T5).
+// Pencapaian = Lencana + Rekor pribadi (Rekor melebar bila belum ada lencana). Aksi: Bagikan profil, Edit profil, Lihat sebagai pengunjung (T5).
 
 import { useEffect, useMemo, useState } from 'react';
-import type { BarisSekitar, Profil, RekapProfilSaya, Sesi } from '@waris/data';
+import type { BarisSekitar, PorsiLencanaServer, Profil, RekapProfilSaya, Sesi } from '@waris/data';
 import { DialogEditProfil, profilAwal } from '../../akun/DialogEditProfil';
 import { VERSI_KEBIJAKAN_PRIVASI } from '../../akun/persetujuan';
 import type { RepoAkun } from '../../akun/sinkron';
@@ -13,7 +13,8 @@ import { Ikon } from '../../ui/Ikon';
 import { gabungDenganServer } from '../latihanSoal/penguasaanAkun';
 import { bacaPenguasaanPerangkat } from '../latihanSoal/penguasaanPerangkat';
 import { HasilPerTingkat, KalenderBerlatih } from './BagianHasil';
-import { MingguIni, RekorPribadi } from './BagianMingguIni';
+import { MingguIni } from './BagianMingguIni';
+import { PencapaianProfil } from './PencapaianProfil';
 import { BagianPenguasaan } from './BagianPenguasaan';
 import { DialogBagikanProfil } from './DialogBagikanProfil';
 import { identitasPemilik, KepalaProfil } from './KepalaProfil';
@@ -27,6 +28,7 @@ export function HalamanProfil({ sesi, repo, masuk }: { sesi: Sesi | null; repo: 
   const [rekap, setRekap] = useState<RekapProfilSaya | null>(null);
   const [profil, setProfil] = useState<Profil | null>(null);
   const [sekitar, setSekitar] = useState<BarisSekitar[]>([]);
+  const [porsi, setPorsi] = useState<PorsiLencanaServer | null>(null);
   const [gagal, setGagal] = useState(false);
   const [dialog, setDialog] = useState<'edit' | 'level' | 'nilai' | 'bagikan' | null>(null);
   const [pratinjau, setPratinjau] = useState(false);
@@ -35,8 +37,8 @@ export function HalamanProfil({ sesi, repo, masuk }: { sesi: Sesi | null; repo: 
   useEffect(() => {
     if (!sesi || !repo) return;
     let hidup = true;
-    Promise.all([repo.pengguna.bacaRekapProfil(), repo.pengguna.bacaProfil(), repo.pengguna.bacaSekitarSaya().catch(() => [])])
-      .then(([r, p, s]) => { if (hidup) { setRekap(r); setProfil(p); setSekitar(s); setGagal(false); } })
+    Promise.all([repo.pengguna.bacaRekapProfil(), repo.pengguna.bacaProfil(), repo.pengguna.bacaSekitarSaya().catch(() => []), repo.bagikan.bacaPorsiLencana().catch(() => null)])
+      .then(([r, p, s, porsiLencana]) => { if (hidup) { setRekap(r); setProfil(p); setSekitar(s); setPorsi(porsiLencana); setGagal(false); } })
       .catch(() => { if (hidup) setGagal(true); });
     return () => { hidup = false; };
   }, [sesi?.userId, repo, versi]);
@@ -67,7 +69,7 @@ export function HalamanProfil({ sesi, repo, masuk }: { sesi: Sesi | null; repo: 
     return (
       <TampilanPengunjung hariIni={rekap.mingguIni.hariIni} catatan={t('profil.pratinjau_pengunjung')}
         data={{ namaLengkap: identitas.nama, namaPengguna: profil?.namaPengguna ?? '', peran: identitas.peran, institusi: identitas.institusi, bio: identitas.bio, foto: identitas.foto,
-          bergabung: identitas.bergabung ?? '', rekap: rekap.rekap, kecakapan: rekap.kecakapan, rekorPribadi: rekap.rekorPribadi }}
+          bergabung: identitas.bergabung ?? '', rekap: rekap.rekap, kecakapan: rekap.kecakapan, rekorPribadi: rekap.rekorPribadi, lencana: rekap.lencana }} porsi={porsi}
         aksi={<button type="button" className="ls-tautan-terang pf-aksi-teks" onClick={() => setPratinjau(false)}>{t('profil.kembali_ke_pemilik')}</button>} />
     );
   }
@@ -92,10 +94,7 @@ export function HalamanProfil({ sesi, repo, masuk }: { sesi: Sesi | null; repo: 
               <div className="ls-kepala"><h2 id="pf-j-minggu">{t('profil.minggu_ini')} <span className="ls-label"><Ikon nama="gembok" ukuran={13} />{t('profil.hanya_kamu')}</span></h2><p className="ls-sub">{t('profil.dibanding_minggu_lalu')}</p></div>
               <MingguIni minggu={rekap.mingguIni} />
             </section>
-            <section className="ls-bagian" aria-labelledby="pf-j-rekor">
-              <div className="ls-kepala"><h2 id="pf-j-rekor">{t('profil.rekor_pribadi')}</h2></div>
-              <RekorPribadi rekor={rekap.rekorPribadi} />
-            </section>
+            <PencapaianProfil rekor={rekap.rekorPribadi} lencana={rekap.lencana} porsi={porsi} />
             <section className="ls-bagian pf-dua">
               <div><div className="ls-kepala"><h2>{t('profil.level')}</h2><button type="button" className="ls-tautan" onClick={() => setDialog('level')}>{t('profil.cara_kerja_level')}</button></div>
                 <KartuLevel indeksLevel={indeksLevel} ringkasan={ringkasan} /></div>

@@ -69,7 +69,7 @@ export function buatMemoriPengguna(bersama: MemoriBersama): {
       pemilik();
       return { rekap: { perModul: [], rekor: [], perTingkat: [], perHari: [], capaianBab: [] }, kecakapan: [],
         mingguIni: { soal: 0, soalLalu: 0, persenMandiri: null, persenMandiriLalu: null, xp: 0, xpLalu: 0, hari: [], hariLalu: 0, hariIni: new Date().toISOString().slice(0, 10) },
-        kolomTersulit: null, rekorPribadi: { streakTerpanjang: 0, sulitTercepat: null, kuisPenuh: 0 } };
+        kolomTersulit: null, rekorPribadi: { streakTerpanjang: 0, sulitTercepat: null, kuisPenuh: 0 }, lencana: { didapat: [], kemajuan: [] } };
     },
     async bacaSekitarSaya() { pemilik(); return []; },
     async namaPenggunaTersedia(nama) {
@@ -161,8 +161,9 @@ export function buatMemoriPengguna(bersama: MemoriBersama): {
       if (!baris) return null;
       return { namaLengkap: baris.namaLengkap ?? null, namaPengguna: baris.namaPengguna!, peran: baris.peran ?? null, institusi: baris.institusi ?? null, bio: baris.bio ?? null,
         foto: null, bergabung: new Date(0).toISOString(), rekap: { perModul: [], rekor: [], perTingkat: [], perHari: [], capaianBab: [] }, kecakapan: [],
-        rekorPribadi: { streakTerpanjang: 0, sulitTercepat: null, kuisPenuh: 0 } };
+        rekorPribadi: { streakTerpanjang: 0, sulitTercepat: null, kuisPenuh: 0 }, lencana: { didapat: [], kemajuan: [] } };
     },
+    async bacaPorsiLencana() { return { pelajar: 0, porsi: [] }; },
     async baca(slug): Promise<BacaBagikan> {
       const sesi = bersama.sesiSekarang();
       const baris = [...dibagikan.values()].find(isi => isi.slug === slug);

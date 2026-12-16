@@ -3,7 +3,7 @@
 import type { JenisKonten } from '@waris/content';
 import type { BarisTerbitMentah } from '../saring.js';
 import type {
-  BarisPercobaanServer, BarisRiwayatServer, DiksiTerbit, JejakEntri, ProgresBelajar, ProgresLatihan, RingkasanEntri, RingkasanKunciDiksi, RingkasanRevisi, RingkasanRevisiDiksi, RiwayatTersimpan, RekapLatihanServer, RekapProfilSaya, ProfilPublik,
+  BarisPercobaanServer, BarisRiwayatServer, DiksiTerbit, JejakEntri, ProgresBelajar, ProgresLatihan, RingkasanEntri, RingkasanKunciDiksi, RingkasanRevisi, RingkasanRevisiDiksi, RiwayatTersimpan, RekapLatihanServer, RekapProfilSaya, ProfilPublik, LencanaServer, PorsiLencanaServer,
 } from '../antarmuka.js';
 
 type Baris = Record<string, any>;
@@ -86,6 +86,12 @@ export const keBarisRiwayatLatihan = (baris: Baris): BarisRiwayatServer => ({
   detikAktif: baris.detik_aktif ?? null, waktu: baris.waktu, jumlahSoal: baris.jumlah_soal ?? null, persen: baris.persen ?? null,
 });
 
+export const keLencana = (baris: Baris | undefined): LencanaServer => ({
+  didapat: (baris?.didapat ?? []).map((l: Baris) => ({ kunci: l.kunci, tingkat: l.tingkat, didapatPada: l.didapat_pada })),
+  kemajuan: (baris?.kemajuan ?? []).map((l: Baris) => ({ kunci: l.kunci, nilai: l.nilai })),
+});
+export const kePorsiLencana = (baris: Baris | null): PorsiLencanaServer => ({ pelajar: baris?.pelajar ?? 0, porsi: baris?.porsi ?? [] });
+
 /** `rekap_profil_saya` (jsonb) → bentuk antarmuka. */
 export const keRekapProfil = (baris: Baris): RekapProfilSaya => ({
   rekap: keRekapLatihan(baris.rekap ?? {}),
@@ -96,6 +102,7 @@ export const keRekapProfil = (baris: Baris): RekapProfilSaya => ({
     hari: baris.minggu_ini.hari ?? [], hariLalu: baris.minggu_ini.hari_lalu ?? 0, hariIni: baris.minggu_ini.hari_ini,
   },
   kolomTersulit: baris.kolom_tersulit ?? null,
+  lencana: keLencana(baris.lencana),
   rekorPribadi: {
     streakTerpanjang: baris.rekor_pribadi.streak_terpanjang ?? 0, kuisPenuh: baris.rekor_pribadi.kuis_penuh ?? 0,
     sulitTercepat: baris.rekor_pribadi.sulit_tercepat ?? null,
@@ -107,6 +114,7 @@ export const keProfilPublik = (baris: Baris): ProfilPublik => ({
   namaLengkap: baris.nama_lengkap ?? null, namaPengguna: baris.nama_pengguna, peran: baris.peran ?? null, institusi: baris.institusi ?? null,
   bio: baris.bio ?? null, foto: baris.foto ?? null, bergabung: baris.bergabung,
   rekap: keRekapLatihan(baris.rekap ?? {}),
+  lencana: keLencana(baris.lencana),
   kecakapan: (baris.kecakapan ?? []).map((k: Baris) => ({ dimensi: k.dimensi, status: k.status, jumlahSoal: k.jumlah_soal })),
   rekorPribadi: {
     streakTerpanjang: baris.rekor_pribadi.streak_terpanjang ?? 0, kuisPenuh: baris.rekor_pribadi.kuis_penuh ?? 0,

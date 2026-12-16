@@ -12,16 +12,17 @@ const sesi: Sesi = { userId: 'u1', email: 'nur@tes.id', nama: 'Nur Aisyah', avat
 const rekapKosong = (): RekapProfilSaya => ({
   rekap: { perModul: [], rekor: [], perTingkat: [], perHari: [], capaianBab: [] }, kecakapan: [],
   mingguIni: { soal: 0, soalLalu: 0, persenMandiri: null, persenMandiriLalu: null, xp: 0, xpLalu: 0, hari: [], hariLalu: 0, hariIni: '2026-12-16' },
-  kolomTersulit: null, rekorPribadi: { streakTerpanjang: 0, sulitTercepat: null, kuisPenuh: 0 },
+  kolomTersulit: null, rekorPribadi: { streakTerpanjang: 0, sulitTercepat: null, kuisPenuh: 0 }, lencana: { didapat: [], kemajuan: [] },
 });
 const rekapIsi = (): RekapProfilSaya => ({
   rekap: { perModul: [], rekor: [{ modul: 3, tingkat: 'dasar', rekor: 20, rata: 30, dari: 4 }],
     perTingkat: [{ tingkat: 'dasar', mandiri: 2, petunjuk: 1, dibuka: 0 }], perHari: [{ tanggal: '2026-12-16', jumlah: 3 }], capaianBab: [] },
   kecakapan: [{ dimensi: 'kaidah', status: 2, jumlahSoal: 5 }],
   mingguIni: { soal: 3, soalLalu: 1, persenMandiri: 67, persenMandiriLalu: null, xp: 40, xpLalu: 10, hari: ['2026-12-12', '2026-12-16'], hariLalu: 1, hariIni: '2026-12-16' },
-  kolomTersulit: 'pengali', rekorPribadi: { streakTerpanjang: 4, sulitTercepat: { detik: 90, modul: 4 }, kuisPenuh: 2 },
+  kolomTersulit: 'pengali', rekorPribadi: { streakTerpanjang: 4, sulitTercepat: { detik: 90, modul: 4 }, kuisPenuh: 2 }, lencana: { didapat: [], kemajuan: [] },
 });
 const repoDengan = (rekap: RekapProfilSaya) => ({
+  bagikan: { bacaPorsiLencana: async () => ({ pelajar: 0, porsi: [] }) },
   pengguna: {
     bacaRekapProfil: async () => rekap, bacaSekitarSaya: async () => [], aturPersetujuan: async () => {},
     bacaProfil: async () => ({ namaTampilan: 'PenaWaris', ikutPapanPeringkat: false, tampilkanAvatar: false, zonaWaktu: 'Asia/Jakarta', namaLengkap: 'Nur Aisyah Rahmawati', namaPengguna: 'nur.aisyah', peran: 'mahasiswa', institusi: 'UIN', bio: 'Belajar faraidh' }),
