@@ -68,6 +68,8 @@ async function soalHariIni(servis: Servis, userId: string, babSedang: number) {
     tanggal, soalId: baris.soal_id, urutan: Number(urutan), alasan: alasan?.alasan ?? 'lanjutan', kemarin: alasan?.kemarin ?? false,
     modul: info?.modul[0] ?? babSedang, tingkat: info?.tingkat ?? 'dasar',
     selesai: pekan.find(hari => hari.tanggal === tanggal)?.selesai ?? false,
+    // Hanya bermakna bila selesai: kalimat "Beres untuk hari ini" mengikuti predikat.
+    predikat: hasil.find(isi => isi.soalId === baris.soal_id)?.predikat ?? null,
     pekan: pekan.map(hari => ({ tanggal: hari.tanggal, ada: hari.ada, selesai: hari.selesai })),
   };
 }

@@ -156,7 +156,7 @@ export type TingkatSoalServer = 'dasar' | 'menengah' | 'sulit';
 export interface SoalHariIniServer {
   tanggal: string; soalId: string; urutan: number;
   alasan: 'pulihkan' | 'menujuMahir' | 'lanjutan'; kemarin: boolean;
-  modul: number; tingkat: TingkatSoalServer; selesai: boolean;
+  modul: number; tingkat: TingkatSoalServer; selesai: boolean; predikat: 'mandiri' | 'petunjuk' | 'dibuka' | null;
   pekan: Array<{ tanggal: string; ada: boolean; selesai: boolean }>;
 }
 
