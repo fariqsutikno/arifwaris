@@ -35,7 +35,7 @@ li:nth-child(5n+3)>.ubin-lab,.lab-berkas:nth-child(5n+3){--a:#d6e2fb;--b:#b4c8f1
 li:nth-child(5n+4)>.ubin-lab,.lab-berkas:nth-child(5n+4){--a:#fbdbe4;--b:#f1b4c6}
 li:nth-child(5n+5)>.ubin-lab,.lab-berkas:nth-child(5n+5){--a:#fde7c9;--b:#f6c68a}
 .ubin-lab .judul-ubin{margin-top:auto}
-.ubin-lab .keterangan{color:color-mix(in srgb,var(--ink) 74%,transparent)}
+.ubin-lab .keterangan{color:var(--ink-muted);color:color-mix(in srgb,var(--ink) 74%,transparent)}
 /* "Mulai dari nol": ubin gelap, satu-satunya yang berbeda, supaya jelas ini pilihan dasar dan yang lain pintasan */
 .ubin-nol{color:#fff;background:radial-gradient(320px 220px at 85% 110%,rgba(255,150,40,.45),transparent 70%),linear-gradient(135deg,#0a2326,#0f3a38 60%,#0b2a2b)!important}
 .ubin-nol .keterangan{color:rgba(255,255,255,.8)}
@@ -60,7 +60,7 @@ li:nth-child(5n+5)>.ubin-lab,.lab-berkas:nth-child(5n+5){--a:#fde7c9;--b:#f6c68a
 .lab-rak-daftar .lab-berkas:hover,.lab-rak-daftar .lab-berkas:focus-within{z-index:5;transform:translateY(-8px);box-shadow:0 24px 46px rgba(20,40,30,.24)}
 .lab-berkas .pratinjau-pohon{padding:8px;border-radius:16px;background:linear-gradient(135deg,#0a2326,#0f3a38 60%,#0b2a2b);cursor:default}
 .lab-berkas h3{margin:6px 4px 0;font:600 19px/1.25 var(--font-display);letter-spacing:-.01em;overflow-wrap:anywhere}
-.lab-berkas .keterangan{margin:0 4px;font-size:14px;color:color-mix(in srgb,var(--ink) 74%,transparent)}
+.lab-berkas .keterangan{margin:0 4px;font-size:14px;color:var(--ink-muted);color:color-mix(in srgb,var(--ink) 74%,transparent)}
 .lab-berkas-aksi{display:flex;flex-wrap:wrap;align-items:center;gap:2px 12px;margin:4px 4px 0}
 .lab-berkas-aksi .tautan-aksi{font-size:13.5px}
 /* status: Tersimpan = pil gelap penuh; Sementara = pil bergaris, dengan sisa harinya */

@@ -35,7 +35,7 @@ a.kartu-lanjut-hero:focus-visible{outline:3px solid var(--focus);outline-offset:
 .jalur-modul>li:nth-child(5n+5) .ubin-modul{--a:#fde7c9;--b:#f6c68a}
 .nomor-ubin{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:rgba(255,255,255,.75);font:700 18px var(--font-display)}
 .ubin-modul .judul-ubin{max-width:calc(100% - 56px);margin-top:auto}
-.ubin-modul .keterangan,.ubin-soal .keterangan,.ubin-kuis .keterangan{color:color-mix(in srgb,var(--ink) 74%,transparent)}
+.ubin-modul .keterangan,.ubin-soal .keterangan,.ubin-kuis .keterangan{color:var(--ink-muted);color:color-mix(in srgb,var(--ink) 74%,transparent)}
 .ubin .bar-progres{height:10px;background:rgba(255,255,255,.75)}
 .ubin .bar-progres>span{background:var(--aksen);transform-origin:left;animation:isi-bar 1s .8s cubic-bezier(.3,.8,.2,1) both}
 

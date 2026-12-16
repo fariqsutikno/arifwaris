@@ -118,7 +118,7 @@ body{margin:0;font-family:var(--font-sans);background:var(--surface);color:var(-
 .stepper-item:disabled b{background:var(--surface-sunken);color:var(--ink)}
 .stepper-item:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
 .kerangka-langkah{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:24px;align-items:start;margin-top:12px}
-.kerangka-langkah:not(:has(.kerangka-samping)){grid-template-columns:minmax(0,1fr)}
+.kerangka-langkah.tanpa-samping{grid-template-columns:minmax(0,1fr)} /* KIN-005: kelas dari React, bukan :has() */
 .kerangka-utama{display:flex;flex-direction:column;gap:10px;max-width:720px}
 .label-langkah{margin:0;font:800 12px/1 var(--font-sans);letter-spacing:.06em;text-transform:uppercase;color:var(--ink-muted)}
 .pertanyaan-utama{margin:0;font-family:var(--font-display);font-weight:700;font-size:clamp(28px,4vw,38px);line-height:1.1;letter-spacing:-1px;text-wrap:balance}

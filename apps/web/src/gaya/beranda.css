@@ -92,7 +92,7 @@ a.ubin:hover>svg.ikon{transform:rotate(0) scale(1.08);opacity:.16}
 .ubin-belajar{grid-column:span 5;flex-direction:row;align-items:center;gap:22px;border-color:transparent;background:radial-gradient(260px 200px at 100% 0%,rgba(255,255,255,.6),transparent 70%),linear-gradient(135deg,var(--lime),#b7de80)}
 .isi-ubin{display:flex;flex-direction:column;gap:8px;flex:1;align-self:stretch;min-width:0;padding-top:34px}
 .ubin-latihan{grid-column:span 4;border-color:transparent;background:radial-gradient(240px 180px at 100% 0%,rgba(255,255,255,.6),transparent 70%),linear-gradient(135deg,var(--sun),#f8c7a6)}
-.ubin-belajar .label-langkah,.ubin-belajar .keterangan,.ubin-latihan .label-langkah,.ubin-latihan .keterangan{color:color-mix(in srgb,var(--ink) 74%,transparent)}
+.ubin-belajar .label-langkah,.ubin-belajar .keterangan,.ubin-latihan .label-langkah,.ubin-latihan .keterangan{color:var(--ink-muted);color:color-mix(in srgb,var(--ink) 74%,transparent)}
 .ubin-latihan .judul-ubin{max-width:80%}
 .ubin-latihan .bar-progres{height:10px;background:rgba(255,255,255,.75)}
 .ubin-latihan .bar-progres>span{background:var(--aksen);transform-origin:left;animation:isi-bar 1s .9s cubic-bezier(.3,.8,.2,1) both}

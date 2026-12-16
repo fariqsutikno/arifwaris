@@ -28,7 +28,7 @@ export function KerangkaLangkah({ langkah, children, ringkasan, subjudul, steppe
         </div>
       </div>
       <div className="lembar-wizard">
-        <div className="kerangka-langkah">
+        <div className={ringkasan ? 'kerangka-langkah' : 'kerangka-langkah tanpa-samping'}>
           <section className="kerangka-utama" aria-labelledby="pertanyaan-utama"><div className="tumpuk">{children}</div></section>
           {ringkasan && <aside className="kerangka-samping" aria-label={t('hitung.ringkasan_kasus')}>{ringkasan}</aside>}
         </div>
