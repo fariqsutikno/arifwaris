@@ -847,5 +847,8 @@ Format baris selesai: `- [x] Txxx ... — commit abc1234 · cek: #/rute langkah 
 - [ ] T266 🧠 R13-2 (haml: tanda hidup) / R09-5 Minbariyyah / R14-2 «الخال وارث من لا وارث له» — DAL-002, DAL-003, DAL-004
 - [ ] T267 🧠 Rujukan, kartu ayat An-Nisa 11, 12, 176 (Kart / Teks Arab ayat di syahid dan KB / Rujukan, kartu ayat — DAL-005, DAL-006, DAL-007
 - [ ] T268 🧠 Kartu ayat 12 "Satu saudara seibu mendapat 1/ / Rujukan, catatan "Nomor hadits bisa berbeda a / Dialog Dalil — DAL-008, DAL-009, DAL-010
-- [ ] T269 Offline / Font / Bundel dist/assets — PWA-002, PWA-004, PWA-007
+- [x] T269 Offline / Font / Bundel dist/assets — PWA-002, PWA-004, PWA-007 — sebagian, commit 2635cc59 · cek: build produksi, kunjungan 1 lalu mode pesawat: DevTools > Application > Cache Storage 'arif-waris-v3' berisi ikon, manifest, /assets/*; spanduk 'Sedang luring…' muncul saat offline (👀 belum diuji di peramban nyata)
+  Selesai: PWA-002 (precache inti saat install + halaman menyerahkan daftar /assets/ ke sw.js setelah load, spanduk luring; kunci diksi baru umum.sedang_luring; tanpa teks Arab). PWA-004 sebagian: link font Arab tak memblokir render (media=print+onload), sw.js menyajikan font Google dari cache; font TETAP dari Google (IP ke Google belum hilang; host sendiri menunggu izin pemilik T156, privasi.prosesor_isi ikut T245).
+  Sisa [!] PWA-007 (T269b): 'terjemah' 1,75 MB ternyata snapshot.json (seluruh konten+diksi), bukan kamus bahasa; memecahnya = muat konten per layar (desain besar) dan React.lazy per layar di Aplikasi.tsx (file jurnal, banyak tes sinkron). Perlu keputusan: pecah snapshot per jenis konten, atau cukup lazy layar saja?
+  Tes admin lama diperbaiki: identitas slug cheatsheet (judul '&'→'dan' sejak 6c9bb8fe, slug kunci stabil, kini pengecualian eksplisit) dan 2 pratinjau (akar: materi berkas repo menimpa pratinjau; sumber.ts kini mempertahankan slug pratinjau, commit b6ad70d2)
 - [ ] T270 🧠 Seluruh aplikasi, document.title — PWA-008
