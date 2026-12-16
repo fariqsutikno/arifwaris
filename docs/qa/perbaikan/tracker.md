@@ -693,7 +693,7 @@ Format baris selesai: `- [x] Txxx ... — commit abc1234 · cek: #/rute langkah 
   Keputusan: bagian dan sub-pertanyaan mafqud menentukan isian untuk engine (haml/mafqud, bab 13). Bagian mana yang boleh digabung atau diisi bawaan tanpa mengubah hasil? Usul: tampilkan satu kartu 'Orang hilang' dengan pertanyaan sebelum/sesudah hanya untuk kakek-nenek yang terdampak.
 - [x] T195 Impor berkas valid / Templat "Istri dan anak" / Ganti bahasa / Mafqud — LAB-046, LAB-047, LAB-048, LAB-049 — commit 926d78bd · cek: #/hitung: teks di bawah 'Mulai dari nol' tidak lagi menjanjikan 'tinggal isi harta'
   Catatan: LAB-046 sudah beres lewat dariBerkas (LAB-092): berkas tanpa jawaban kelompok dianggap terjawab. LAB-049 dipindah ke T194a. LAB-048 (ganti bahasa tanpa muat ulang) ditunda ke T195a. Diksi diubah teksnya: hitung.lab_mulai_baru_ket
-- [ ] T195a Ganti bahasa tanpa muat ulang — LAB-048, BRD-009
+- [~] T195a Ganti bahasa tanpa muat ulang — LAB-048, BRD-009
   Keputusan: Kepala.tsx memakai location.reload() karena kamus dan arah halaman dipasang sekali saat mulai. Bolehkah ganti bahasa memuat ulang halaman (dengan posisi gulir dan rute tetap), atau perlu store bahasa yang membuat ulang seluruh pohon React? Usul: tetap muat ulang tetapi simpan posisi gulir dan tutup dialog dulu.
   Keputusan: Default Opus 2026-12-16: setuju usul: tetap muat ulang, simpan posisi gulir dan rute, tutup dialog dulu.
 - [x] T196 Impor / Dialog bayi / Wizard langkah 1, jawaban "Tidak tahu" / Langkah Harta, tombol "Rinci per jenis" — LAB-050, LAB-051, LAB-063, LAB-064 — commit c094b13e · cek: #/hitung langkah 1 pilih 'Tidak tahu' → catatan 'Kita tanyakan keadaan tiap orang'; langkah Harta: isi 100 jt lalu 'Rinci per jenis' → 100 jt tampil di Lainnya, isi Tabungan 30 jt → total 130 jt
