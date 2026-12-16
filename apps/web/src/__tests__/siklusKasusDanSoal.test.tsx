@@ -53,12 +53,13 @@ test('mengerjakan soal, isi satu kotak, keluar: soal tidak jadi kasus; dibuka la
   expect(screen.queryByRole('button', { name: 'Jadikan kasus sendiri' })).toBeNull();
 });
 
-// Pembahasan soal selesai dibuka dari Riwayat (T3); daftar riwayat lama sudah diganti kartu Lanjutkan.
-test.skip('soal selesai dibuka sebagai pembahasan; Jadikan kasus sendiri menyalin ke Kasusmu', async () => {
+// Pembahasan soal selesai dibuka dari Riwayat (`#/latihan/riwayat`, tombol Buka); daftar riwayat lama sudah diganti kartu Lanjutkan.
+test('soal selesai dibuka dari Riwayat sebagai pembahasan; Jadikan kasus sendiri menyalin ke Kasusmu', async () => {
   const [soal] = urutanSoalHitung(daftarSoalHitung());
   catatLatihan('hitung', soal!.kode, true, null);
+  window.location.hash = '#/latihan/riwayat';
   render(<Aplikasi />);
-  fireEvent.click(screen.getAllByRole('button', { name: 'Pembahasan' })[0]!);
+  fireEvent.click(screen.getByRole('button', { name: `Buka ${soal!.kode}` }));
   expect(await screen.findByRole('button', { name: 'Kerjakan ulang' })).toBeTruthy();
   expect(document.querySelector('.tabel-latihan')).toBeNull();
   expect(bacaKasusKu()).toEqual([]);
@@ -66,11 +67,12 @@ test.skip('soal selesai dibuka sebagai pembahasan; Jadikan kasus sendiri menyali
   expect(bacaKasusKu().map(kasus => kasus.sumber.jenis)).toEqual(['sendiri']);
 });
 
-test.skip('Kerjakan ulang membuka tebakan baru dengan isian kosong', async () => {
+test('Kerjakan ulang membuka tebakan baru dengan isian kosong', async () => {
   const [soal] = urutanSoalHitung(daftarSoalHitung());
   catatLatihan('hitung', soal!.kode, true, null);
+  window.location.hash = '#/latihan/riwayat';
   render(<Aplikasi />);
-  fireEvent.click(screen.getAllByRole('button', { name: 'Pembahasan' })[0]!);
+  fireEvent.click(screen.getByRole('button', { name: `Buka ${soal!.kode}` }));
   fireEvent.click(await screen.findByRole('button', { name: 'Kerjakan ulang' }));
   await waitFor(() => expect(document.querySelector('.tabel-latihan')).not.toBeNull());
   expect(kotakPertama().value).toBe('');
