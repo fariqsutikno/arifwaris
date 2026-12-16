@@ -40,7 +40,7 @@ describe('C1-2/C1-3 Lanjut tertahan menandai isian', () => {
     const isian = screen.getByLabelText('Total harta peninggalan');
     expect(isian.getAttribute('aria-invalid')).toBe('true');
     expect(document.querySelector('.kotak-uang')!.className).toContain('galat');
-    expect(screen.getAllByText(/Isi total harta peninggalan dulu, harus lebih dari Rp 0/).length).toBeGreaterThan(0);
+    expect(screen.getAllByText(/Isi total harta, harus lebih dari Rp 0/).length).toBeGreaterThan(0);
     expect(document.activeElement).toBe(isian);
     expect(lanjut.hasAttribute('disabled')).toBe(false);
   });

@@ -9841,7 +9841,7 @@
   {
    "kunci": "hitung.belum_ada_kasus_tersimpan",
    "halaman": "hitung",
-   "id": "Belum ada kasus yang disimpan. Tekan Simpan di layar hasil.",
+   "id": "Belum ada kasus yang disimpan. Kasus yang kamu mulai tersimpan otomatis di sini.",
    "ar": null,
    "versiTerbit": 653
   },
@@ -10380,7 +10380,7 @@
   {
    "kunci": "hitung.isi_total_harta_peninggalan_dulu_harus",
    "halaman": "hitung",
-   "id": "Isi total harta peninggalan dulu, harus lebih dari Rp 0.",
+   "id": "Isi total harta, harus lebih dari Rp 0.",
    "ar": "أدخل مجموع التركة أولا، ويجب أن يزيد على الصفر.",
    "versiTerbit": 442
   },
@@ -13159,7 +13159,7 @@
   {
    "kunci": "umum.pembaruan_konten",
    "halaman": "umum",
-   "id": "Ada pembaruan konten.",
+   "id": "Ada pembaruan materi.",
    "ar": "يوجد تحديث للمحتوى.",
    "versiTerbit": 873
   },
@@ -13467,7 +13467,7 @@
   {
    "kunci": "akun.papan_gagal_dimuat",
    "halaman": "akun",
-   "id": "Papan peringkat belum bisa dimuat. Coba lagi nanti.",
+   "id": "Papan peringkat belum bisa dimuat. Periksa sambunganmu, lalu coba lagi.",
    "ar": null,
    "versiTerbit": 873
   },
@@ -13495,7 +13495,7 @@
   {
    "kunci": "akun.profil_gagal_dimuat",
    "halaman": "akun",
-   "id": "Profil belum bisa dimuat. Coba lagi nanti.",
+   "id": "Profil belum bisa dimuat. Periksa sambunganmu, lalu coba lagi.",
    "ar": null,
    "versiTerbit": 873
   },
@@ -13523,7 +13523,7 @@
   {
    "kunci": "akun.streak_hari",
    "halaman": "akun",
-   "id": "🔥 {jumlah} hari beruntun",
+   "id": "{jumlah} hari beruntun",
    "ar": null,
    "versiTerbit": 873
   },
@@ -13600,7 +13600,7 @@
   {
    "kunci": "akun.mulai_streak",
    "halaman": "akun",
-   "id": "🔥 Mulai streak",
+   "id": "Mulai streak",
    "ar": null,
    "versiTerbit": 873
   },
@@ -13628,7 +13628,7 @@
   {
    "kunci": "akun.streak_singkat",
    "halaman": "akun",
-   "id": "🔥 {jumlah}",
+   "id": "{jumlah}",
    "ar": null,
    "versiTerbit": 873
   },
@@ -18808,7 +18808,7 @@
   {
    "kunci": "umum.halaman_gagal_ditampilkan",
    "halaman": "umum",
-   "id": "Halaman gagal ditampilkan.",
+   "id": "Halaman gagal ditampilkan. Isianmu di perangkat ini tidak hilang; muat ulang halaman ini.",
    "ar": "تعذر عرض الصفحة.",
    "versiTerbit": 873
   },
@@ -28188,14 +28188,14 @@
   {
    "kunci": "akun.hapus_akun_gagal",
    "halaman": "akun",
-   "id": "Akun belum bisa dihapus. Coba lagi nanti.",
+   "id": "Akun belum bisa dihapus. Periksa sambunganmu, lalu coba lagi.",
    "ar": null,
    "versiTerbit": 873
   },
   {
    "kunci": "akun.unduh_data_gagal",
    "halaman": "akun",
-   "id": "Data belum bisa diunduh. Coba lagi nanti.",
+   "id": "Data belum bisa diunduh. Periksa sambunganmu, lalu coba lagi.",
    "ar": null,
    "versiTerbit": 873
   },
