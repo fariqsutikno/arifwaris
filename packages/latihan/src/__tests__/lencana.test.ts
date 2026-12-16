@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { evaluasiLencana, KATALOG_LENCANA, type RekapLencana } from '../lencana/index.js';
+import { evaluasiLencana, KATALOG_LENCANA, rekapLencanaDariBahan, tulisanLencana, type RekapLencana } from '../lencana/index.js';
 import type { HasilSoal } from '../penguasaan/tipe.js';
 
 const WIB = 'Asia/Jakarta';
@@ -197,5 +197,26 @@ describe('Pejuang Akhir Pekan: 4 pekan berturut-turut Sabtu dan Minggu', () => {
   });
   it('hanya Sabtu tanpa Minggu tidak cukup', () => {
     expect(tingkatDari('pejuang-akhir-pekan', { hariAktif: ['2026-12-05', '2026-12-12', '2026-12-19', '2026-12-26'] })).toBe(0);
+  });
+});
+
+describe('dariServer: bahan_lencana (snake_case) → RekapLencana', () => {
+  it('memetakan semua bidang', () => {
+    const rekap = rekapLencanaDariBahan({
+      zona: 'Asia/Makassar', kuis_penuh: 2, streak_terpanjang: 9, hari_aktif: ['2026-12-01'], capaian: [{ modul: 3, tingkat: 2 }],
+      hasil: [{ soal_id: 'Q1', modul: [3], tingkat: 'dasar', label: ['radd'], predikat: 'mandiri', detik_aktif: 20, selesai_pada: '2026-12-01T03:00:00+00:00',
+        periksa_pertama_benar: true, terakhir_disentuh: '2026-12-01T03:00:00+00:00' }],
+    });
+    expect(rekap).toEqual({ zonaWaktu: 'Asia/Makassar', kuisPenuh: 2, streakTerpanjang: 9, hariAktif: ['2026-12-01'], capaian: [{ modul: 3, tingkat: 2 }],
+      hasil: [{ soalId: 'Q1', modul: [3], tingkat: 'dasar', label: ['radd'], predikat: 'mandiri', detikAktif: 20, selesaiPada: '2026-12-01T03:00:00+00:00',
+        terakhirDisentuh: '2026-12-01T03:00:00+00:00', periksaPertamaBenar: true, adaPeriksaSalah: false }] });
+  });
+});
+
+describe('tulisanLencana: yang ditulis ke tabel', () => {
+  it('tingkat 2 menulis tingkat 1 dan 2; kemajuan semua lencana', () => {
+    const tulisan = tulisanLencana([{ kunci: 'berdikari', tingkat: 2, nilai: 55 }, { kunci: 'kilat', tingkat: 0, nilai: 0 }, { kunci: 'pembuka', tingkat: 1, nilai: 1 }]);
+    expect(tulisan.didapat).toEqual([{ kunci: 'berdikari', tingkat: 1 }, { kunci: 'berdikari', tingkat: 2 }, { kunci: 'pembuka', tingkat: 1 }]);
+    expect(tulisan.kemajuan).toEqual([{ kunci: 'berdikari', nilai: 55 }, { kunci: 'pembuka', nilai: 1 }]);
   });
 });

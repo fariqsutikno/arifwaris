@@ -1,8 +1,8 @@
 // Pembaruan capaian pengguna sesudah soal selesai atau sesi kuis ditutup (spec latihan per bab 10.1 butir 13).
 // Urutan: rekap server (rekap_latihan) → tingkat bab per modul (capaianBaru) → tulis `capaian_bab` (tidak pernah turun)
-// → bahan_kecakapan → profilKecakapan → tulis `kecakapan_pengguna`. Lencana menyusul (T6).
+// → bahan_kecakapan → profilKecakapan → tulis `kecakapan_pengguna` → bahan_lencana → evaluasiLencana → tulis `lencana_didapat` + `kemajuan_lencana`.
 // Gagal di sini tidak menggagalkan pencatatan percobaan: pemanggil mencatat ke log, dicoba lagi pada penyelesaian berikutnya.
-import { capaianBaru, MODUL_BERSOAL_HITUNG, MODUL_DARI_BAB_KB, profilKecakapan, soalKecakapanDariBahan } from './penilai.js';
+import { capaianBaru, evaluasiLencana, MODUL_BERSOAL_HITUNG, MODUL_DARI_BAB_KB, profilKecakapan, rekapLencanaDariBahan, soalKecakapanDariBahan, tulisanLencana } from './penilai.js';
 
 // Klien service role; tipe longgar karena fungsi edge tidak memuat tipe supabase-js (lihat hasil-spike-edge.md).
 // deno-lint-ignore no-explicit-any
@@ -38,6 +38,7 @@ export async function perbaruiCapaianPengguna(servis: KlienServis, userId: strin
     if (error) throw new Error(error.message);
   }
   await perbaruiKecakapan(servis, userId);
+  await perbaruiLencana(servis, userId);
 }
 
 // Kecakapan memakai 30 hari sebelum penyelesaian terakhir (P10), jadi pengguna yang berhenti berlatih tetap melihat status terakhirnya.
@@ -51,3 +52,20 @@ async function perbaruiKecakapan(servis: KlienServis, userId: string): Promise<v
   if (galatTulis) throw new Error(galatTulis.message);
 }
 
+
+// Lencana tidak pernah dicabut: baris baru ditulis `on conflict do nothing`, kemajuan ditimpa. `didapat_pada` = saat evaluasi, yaitu sesaat sesudah kejadian pemicu.
+// Dibaca sesudah `capaian_bab` ditulis di atas, supaya Pengembara dan Penguasa Bab memakai capaian terbaru.
+async function perbaruiLencana(servis: KlienServis, userId: string): Promise<void> {
+  const { data, error } = await servis.rpc('bahan_lencana', { p_user: userId });
+  if (error) throw new Error(error.message);
+  const { didapat, kemajuan } = tulisanLencana(evaluasiLencana(rekapLencanaDariBahan(data)));
+  if (didapat.length > 0) {
+    const { error: galat } = await servis.from('lencana_didapat').upsert(didapat.map(baris => ({ user_id: userId, ...baris })), { onConflict: 'user_id,kunci,tingkat', ignoreDuplicates: true });
+    if (galat) throw new Error(galat.message);
+  }
+  if (kemajuan.length > 0) {
+    const sekarang = new Date().toISOString();
+    const { error: galat } = await servis.from('kemajuan_lencana').upsert(kemajuan.map(baris => ({ user_id: userId, ...baris, diperbarui: sekarang })), { onConflict: 'user_id,kunci' });
+    if (galat) throw new Error(galat.message);
+  }
+}
