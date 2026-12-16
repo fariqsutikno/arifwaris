@@ -306,7 +306,7 @@
    "urutan": 0,
    "revisiId": "84492500-ece1-4ba8-ac20-860078e61209",
    "isi": {
-    "judul": "Tabel furudh & ahli waris",
+    "judul": "Tabel furudh dan ahli waris",
     "deskripsi": "",
     "tautan": null
    },
@@ -334,7 +334,7 @@
    "urutan": 2,
    "revisiId": "4254ec6b-5215-4f5d-8a1c-b7c9a433a304",
    "isi": {
-    "judul": "Ashl, 'aul & radd",
+    "judul": "Ashl, 'aul, dan radd",
     "deskripsi": "",
     "tautan": null
    },
@@ -7715,7 +7715,7 @@
    "urutan": 39,
    "revisiId": "119a8d3e-1880-438c-9c06-ab0a7244ee07",
    "isi": {
-    "id": "Kakek & nenek",
+    "id": "Kakek dan nenek",
     "ar": "الأجداد والجدات"
    },
    "refs": [],
@@ -7754,7 +7754,7 @@
    "urutan": 42,
    "revisiId": "3435f7c0-3ce2-408b-a71f-495701f0529a",
    "isi": {
-    "id": "Paman & sepupu dari pihak ayah",
+    "id": "Paman dan sepupu dari pihak ayah",
     "ar": "الأعمام وأبناؤهم"
    },
    "refs": [],
@@ -7780,7 +7780,7 @@
    "urutan": 44,
    "revisiId": "9d14422e-c110-4e90-8db0-3448a9fa8f45",
    "isi": {
-    "id": "Tabungan & kas",
+    "id": "Tabungan dan kas",
     "ar": "المدخرات والنقد"
    },
    "refs": [],
@@ -7818,7 +7818,7 @@
    "urutan": 46,
    "revisiId": "29937a88-2bd4-4164-9fbe-d71f912a6723",
    "isi": {
-    "id": "Tanah & bangunan",
+    "id": "Tanah dan bangunan",
     "ar": "الأراضي والمباني"
    },
    "refs": [],
@@ -7856,7 +7856,7 @@
    "urutan": 48,
    "revisiId": "bf46598c-54a9-4cc2-a8f0-671719e97cb6",
    "isi": {
-    "id": "Emas & perhiasan",
+    "id": "Emas dan perhiasan",
     "ar": "الذهب والحلي"
    },
    "refs": [],
@@ -8038,7 +8038,7 @@
    "urutan": 62,
    "revisiId": "380f333a-e1ac-4204-b843-af20497e415a",
    "isi": {
-    "id": "Termasuk kewajiban yang tertunda, misalnya zakat yang belum dibayar, haji yang sudah dinazarkan, atau cicilan.",
+    "id": "Termasuk kewajiban yang tertunda, misalnya zakat yang belum dibayar, haji yang sudah dinadzarkan, atau cicilan.",
     "ar": "ومنها الحقوق المؤجلة كزكاة لم تؤد، أو حج منذور، أو أقساط."
    },
    "refs": [],
@@ -8181,7 +8181,7 @@
    "urutan": 73,
    "revisiId": "dfaf59db-e211-437f-9d6b-7dda3399a990",
    "isi": {
-    "id": "Warna menunjukkan kelompok, garis putus-putus berarti tidak dapat bagian. Klik siapa pun untuk penjelasannya.",
+    "id": "Warna menunjukkan kelompok, garis putus-putus berarti tidak dapat bagian. Ketuk siapa pun untuk penjelasannya.",
     "ar": "اللون يدل على الفئة، والخط المتقطع يعني لا نصيب له. انقر على أي شخص لشرح حاله."
    },
    "refs": [],
@@ -8532,7 +8532,7 @@
    "urutan": 100,
    "revisiId": "688bc924-696b-4f1c-b3ea-8fc228af4fc7",
    "isi": {
-    "id": "Termasuk utang yang belum tercatat, misalnya zakat atau nazar.",
+    "id": "Termasuk utang yang belum tercatat, misalnya zakat atau nadzar.",
     "ar": "ومنها ديون غير مكتوبة كالزكاة أو النذر."
    },
    "refs": [],
@@ -8756,98 +8756,98 @@
   {
    "kunci": "bab.asas_kewarisan_syarat_rukun_asbab_mawani",
    "halaman": "bab",
-   "id": "Asas Kewarisan (Syarat, Rukun, Asbab, Mawani')",
+   "id": "Asas kewarisan (syarat, rukun, asbab, mawani')",
    "ar": "أسس الميراث (الشروط والأركان والأسباب والموانع)",
    "versiTerbit": 215
   },
   {
    "kunci": "bab.ashabul_furudh_furudh_muqaddarah_dan_11",
    "halaman": "bab",
-   "id": "Ashabul Furudh (Furudh Muqaddarah dan 11 Ahli Waris)",
+   "id": "Ashabul furudh (furudh muqaddarah dan 11 ahli waris)",
    "ar": "أصحاب الفروض (الفروض المقدرة وأصحابها الأحد عشر)",
    "versiTerbit": 216
   },
   {
    "kunci": "bab.daftar_dan_klasifikasi_ahli_waris",
    "halaman": "bab",
-   "id": "Daftar dan Klasifikasi Ahli Waris",
+   "id": "Daftar dan klasifikasi ahli waris",
    "ar": "قائمة الورثة وتصنيفهم",
    "versiTerbit": 217
   },
   {
    "kunci": "bab.dzawil_arham",
    "halaman": "bab",
-   "id": "Dzawil Arham",
+   "id": "Dzawil arham",
    "ar": "ذوو الأرحام",
    "versiTerbit": 218
   },
   {
    "kunci": "bab.hajb_penghalangan",
    "halaman": "bab",
-   "id": "Hajb (Penghalangan)",
+   "id": "Hajb (penghalangan)",
    "ar": "الحجب",
    "versiTerbit": 219
   },
   {
    "kunci": "bab.hisab_ashlul_mas_alah_aul_radd",
    "halaman": "bab",
-   "id": "Hisab (Ashlul Mas'alah, 'Aul, Radd)",
+   "id": "Hisab (ashlul mas'alah, 'aul, radd)",
    "ar": "الحساب (أصل المسألة والعول والرد)",
    "versiTerbit": 220
   },
   {
    "kunci": "bab.kakek_bersama_saudara_al_jadd_wal",
    "halaman": "bab",
-   "id": "Kakek Bersama Saudara (al-Jadd wal-Ikhwah)",
+   "id": "Kakek bersama saudara (al-jadd wal-ikhwah)",
    "ar": "الجد والإخوة",
    "versiTerbit": 221
   },
   {
    "kunci": "bab.kasus_khusus_haml_mafqud_khuntsa_gharqa",
    "halaman": "bab",
-   "id": "Kasus Khusus (Haml, Mafqud, Khuntsa, Gharqa, Murtad, Anak Li'an/Zina, Laqith)",
+   "id": "Kasus khusus (haml, mafqud, khuntsa, gharqa, murtad, anak li'an/zina, laqith)",
    "ar": "حالات خاصة (الحمل والمفقود والخنثى والغرقى والمرتد وولد اللعان والزنا واللقيط)",
    "versiTerbit": 222
   },
   {
    "kunci": "bab.kasus_uji_test_cases_terverifikasi",
    "halaman": "bab",
-   "id": "Kasus Uji (Test Cases) Terverifikasi",
+   "id": "Kasus uji (test cases) terverifikasi",
    "ar": "مسائل الاختبار الموثقة",
    "versiTerbit": 223
   },
   {
    "kunci": "bab.masalah_khusus_furudh_umariyyatain_dan_musyarrakah",
    "halaman": "bab",
-   "id": "Masalah Khusus Furudh ('Umariyyatain dan Musyarrakah)",
+   "id": "Masalah khusus furudh ('umariyyatain dan musyarrakah)",
    "ar": "مسائل خاصة في الفروض (العمريتان والمشرّكة)",
    "versiTerbit": 224
   },
   {
    "kunci": "bab.munasakhat_kematian_berantai",
    "halaman": "bab",
-   "id": "Munasakhat (Kematian Berantai)",
+   "id": "Munasakhat (kematian berantai)",
    "ar": "المناسخات",
    "versiTerbit": 225
   },
   {
    "kunci": "bab.pembagian_tirkah_qismah_dan_takharuj",
    "halaman": "bab",
-   "id": "Pembagian Tirkah (Qismah) dan Takharuj",
+   "id": "Pembagian tirkah (qismah) dan takharuj",
    "ar": "قسمة التركة والتخارج",
    "versiTerbit": 226
   },
   {
    "kunci": "bab.pendahuluan_dan_hak_hak_atas_tirkah",
    "halaman": "bab",
-   "id": "Pendahuluan dan Hak-hak atas Tirkah",
+   "id": "Pendahuluan dan hak-hak atas tirkah",
    "ar": "مقدمة والحقوق المتعلقة بالتركة",
    "versiTerbit": 227
   },
   {
    "kunci": "bab.tashih_koreksi_pembagian",
    "halaman": "bab",
-   "id": "Tashih (Koreksi Pembagian)",
+   "id": "Tashih (koreksi pembagian)",
    "ar": "تصحيح المسائل",
    "versiTerbit": 228
   },
@@ -9001,7 +9001,7 @@
   {
    "kunci": "belajar.menyusul",
    "halaman": "belajar",
-   "id": "menyusul",
+   "id": "Segera hadir",
    "ar": "قريبا",
    "versiTerbit": 250
   },

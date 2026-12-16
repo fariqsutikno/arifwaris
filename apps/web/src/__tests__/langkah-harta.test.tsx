@@ -46,8 +46,8 @@ it('tambah cepat menambah ke total', () => {
 it('rinci per jenis menjumlahkan otomatis ke total', () => {
   render(<Uji Langkah={LangkahHarta} awal={kasusBaru('L')} />);
   fireEvent.click(screen.getByRole('tab', { name: 'Rinci per jenis' }));
-  fireEvent.change(screen.getByLabelText('Tabungan & kas'), { target: { value: '5000000' } });
-  fireEvent.change(screen.getByLabelText('Emas & perhiasan'), { target: { value: '2000000' } });
+  fireEvent.change(screen.getByLabelText('Tabungan dan kas'), { target: { value: '5000000' } });
+  fireEvent.change(screen.getByLabelText('Emas dan perhiasan'), { target: { value: '2000000' } });
   expect(terakhir.tirkah.kotor).toBe(7_000_000n);
   expect(terakhir.rincianHarta).toEqual({ tabungan: 5_000_000n, emas: 2_000_000n });
   expect(screen.getByText('Rp 7.000.000')).toBeTruthy();
@@ -103,6 +103,6 @@ it('LAB-064: pindah ke rinci membawa total yang sudah ada ke "Lainnya", bukan ko
   render(<Uji Langkah={LangkahHarta} awal={{ ...kasusBaru('L'), tirkah: { ...kasusBaru('L').tirkah, kotor: 100_000_000n } }} />);
   fireEvent.click(screen.getByRole('tab', { name: 'Rinci per jenis' }));
   expect(terakhir.rincianHarta).toEqual({ lainnya: 100_000_000n });
-  fireEvent.change(screen.getByLabelText('Tabungan & kas'), { target: { value: '30000000' } });
+  fireEvent.change(screen.getByLabelText('Tabungan dan kas'), { target: { value: '30000000' } });
   expect(terakhir.tirkah.kotor).toBe(130_000_000n);
 });

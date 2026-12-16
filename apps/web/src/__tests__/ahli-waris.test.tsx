@@ -70,7 +70,7 @@ it('urutan kerabat lain: kakek-nenek, cucu, kakak/adik, paman, keponakan', () =>
   render(<Uji />);
   bukaKerabatLain();
   const judul = [...document.querySelectorAll('h3')].map(h => h.textContent);
-  expect(judul).toEqual(['Keluarga inti', 'Kakek & nenek', 'Cucu', 'Kakak/adik almarhum', 'Paman & sepupu dari pihak ayah', 'Keponakan']);
+  expect(judul).toEqual(['Keluarga inti', 'Kakek dan nenek', 'Cucu', 'Kakak/adik almarhum', 'Paman dan sepupu dari pihak ayah', 'Keponakan']);
 });
 
 it('cucu dengan dua anak laki-laki: pilih dari siapa', () => {

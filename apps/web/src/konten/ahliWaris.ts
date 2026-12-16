@@ -41,7 +41,7 @@ export const KELUARGA_INTI: KunciAhliWaris[] = ['SUAMI', 'ISTRI', 'ANAK_LK', 'AN
 
 export interface KelompokKerabat { judul: string; pilihan: KunciAhliWaris[] }
 
-/** Kerabat lain, urut silsilah: kakek-nenek, cucu, kakak/adik, paman & sepupu, keponakan. */
+/** Kerabat lain, urut silsilah: kakek-nenek, cucu, kakak/adik, paman dan sepupu, keponakan. */
 export const KERABAT_LAIN: KelompokKerabat[] = [
   { judul: teksEdukasi('ahli_waris.kakek_nenek'), pilihan: ['KAKEK', 'NENEK_DARI_AYAH', 'NENEK_DARI_IBU'] },
   { judul: teksEdukasi('ahli_waris.cucu'), pilihan: ['CUCU_LK', 'CUCU_PR'] },
