@@ -64,6 +64,8 @@ body.layar-beranda{background:var(--krem)}
 /* ubin: tiap ubin punya warna dan watak sendiri; titik sorot mengikuti kursor (--px/--py) */
 .tata-beranda{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:14px;padding:26px var(--sisi) 0}
 .judul-bagian{grid-column:1/-1;margin:6px 4px 0;font:600 28px/1.2 var(--font-display);letter-spacing:-.02em}
+/* h2 bagian satu tingkat (GAY-048); judul papan di halaman Latihan sengaja dilewati (area Latihan). */
+.halaman-beranda:not(.halaman-latihan) h2.judul-bagian{font:var(--h2-bagian);letter-spacing:-.01em}
 .ubin{position:relative;isolation:isolate;overflow:hidden;display:flex;flex-direction:column;gap:8px;min-width:0;min-height:230px;padding:26px;border:1px solid rgba(20,40,30,.08);border-radius:var(--radius-lg);background:var(--surface-raised);color:var(--ink);text-decoration:none;
   animation:naik .6s calc(.1s*min(var(--i,0),5) + .3s) cubic-bezier(.2,.7,.2,1) both;transition:transform .3s cubic-bezier(.2,.7,.2,1),box-shadow .3s}
 .ubin>*{position:relative}

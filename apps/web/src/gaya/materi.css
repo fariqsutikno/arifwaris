@@ -23,7 +23,7 @@
 
 /* lembar baca */
 .tata-materi>.konten-materi{padding:36px 40px;border:1px solid rgba(20,40,30,.08);border-radius:var(--radius-lg);background:var(--surface-raised)}
-.isi-materi h2{margin:36px 0 10px;font:600 22px/1.25 var(--font-display);letter-spacing:-.02em}
+ .isi-materi h2{margin:36px 0 10px;font:var(--h2-bagian);letter-spacing:-.02em}
 .isi-materi>:first-child{margin-top:0}
 .catatan-materi{padding:14px 18px;border-radius:var(--radius-md);background:var(--aksen-soft)}
 .wadah-tabel-materi{border:1px solid var(--divider);border-radius:var(--radius-md)}
@@ -255,5 +255,5 @@ a.simpul:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
 .daftar-isi-hukum ol{margin:0;padding-inline-start:22px;display:grid;gap:4px}
 .daftar-isi-hukum button{display:inline-block;padding:4px 0;border:0;color:var(--ink);background:none;font-family:var(--font-sans);font-size:inherit;font-weight:500;text-align:start;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
 .panel-hukum{padding:20px 22px;border-radius:var(--radius-lg);background:var(--surface-raised);border:1px solid var(--divider);scroll-margin-top:80px}
-.panel-hukum h2{margin:0;font:600 22px/1.25 var(--font-display)}
+.panel-hukum h2{margin:0;font:var(--h2-bagian)}
 .panel-hukum p{margin:0;font-size:max(16px,1rem);line-height:1.6;white-space:pre-line} /* BRD-017: isi hukum tak kurang dari 16px */

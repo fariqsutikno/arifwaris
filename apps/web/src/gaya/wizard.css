@@ -91,7 +91,7 @@ body.layar-hasil .halaman-hasil>.kaki-hasil{padding:14px var(--sisi) 0}
 }
 
 /* pertanyaan pendamping di dalam langkah (kewajiban, kondisi khusus): setingkat judul bagian, bukan label kecil */
-.lembar-wizard h2.judul-bagian-kecil{margin:10px 0 0;color:var(--ink);font:600 22px/1.25 var(--font-display);letter-spacing:-.01em;text-transform:none}
+.lembar-wizard h2.judul-bagian-kecil{margin:10px 0 0;color:var(--ink);font:var(--h2-bagian);letter-spacing:-.01em;text-transform:none}
 
 /* pertanyaan pendamping bergaya sama dengan pertanyaan lain di langkah (17px semibold) */
 .pertanyaan-bagian{margin:10px 0 0;color:var(--ink);font:600 18px/1.35 var(--font-sans);letter-spacing:0;text-transform:none}

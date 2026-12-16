@@ -123,7 +123,7 @@ export function Beranda({ kasusTerakhir, saatKeHitung, saatCoba, saatKerjakanSoa
         </a>
         <KartuStreak sesi={sesi} saatMasuk={saatMasuk} adaKegiatanBelajar={adaKegiatanBelajar} />
         <section className="ubin ubin-tanya" style={{ '--i': 3 } as CSSProperties} aria-labelledby="judul-tanya">
-          <h2 id="judul-tanya" className="label-langkah">{t('beranda.dari_faq')}</h2>
+          <p id="judul-tanya" className="label-langkah">{t('beranda.dari_faq')}</p>
           <ol className="daftar-polos daftar-tanya">
             {daftarFaq().slice(0, JUMLAH_TANYA).map((entri, urutan) => (
               <li key={entri.id}><a className="baris-tanya" href={tautanFaq(entri.id)}><span className="nomor-tanya" aria-hidden="true">{angka(String(urutan + 1))}</span><b>{entri.pertanyaan}</b></a></li>
@@ -133,7 +133,7 @@ export function Beranda({ kasusTerakhir, saatKeHitung, saatCoba, saatKerjakanSoa
         </section>
 
         <nav className="cari-tahu" aria-labelledby="judul-cari">
-          <h2 id="judul-cari" className="label-langkah">{t('beranda.cari_tahu')}</h2>
+          <p id="judul-cari" className="label-langkah">{t('beranda.cari_tahu')}</p>
           <a className="tautan-cari" href={tautanGlosarium()}><Ikon nama="glosarium" ukuran={20} />{t('umum.glosarium')}</a>
           <a className="tautan-cari" href={tautanRujukan()}><Ikon nama="rujukan" ukuran={20} />{t('umum.rujukan')}</a>
           <a className="tautan-cari" href={tautanFaq()}><Ikon nama="tanya" ukuran={20} />{t('umum.faq')}</a>
@@ -142,7 +142,7 @@ export function Beranda({ kasusTerakhir, saatKeHitung, saatCoba, saatKerjakanSoa
       </div>
 
       <footer className="tentang-tim" aria-labelledby="judul-tentang">
-        <h2 id="judul-tentang" className="label-langkah">{t('beranda.tentang_arif')}</h2>
+        <p id="judul-tentang" className="label-langkah">{t('beranda.tentang_arif')}</p>
         <p>
           {t('hitung.aplikasi_ini_berawal_dari_tugas_akhir')} <Nama {...KAMPUS} />.
           {' '}{t('hitung.kami_ingin_ilmu_faraidh_terasa_dekat')}

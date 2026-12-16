@@ -31,7 +31,7 @@
 @media(prefers-reduced-motion:no-preference){.grup.masuk{animation:grup-muncul .35s cubic-bezier(.2,.7,.2,1)}}
 @keyframes grup-muncul{from{opacity:0;transform:translateY(8px)}}
 .grup .label{font:600 12px var(--font-sans);text-transform:uppercase;letter-spacing:.06em;color:var(--ink-muted)}
-.grup h2{margin:0;font:500 22px/1.25 var(--font-display);letter-spacing:-.015em}
+.grup h2{margin:0;font:var(--h2-bagian);letter-spacing:-.015em}
 .grup h2:focus-visible{outline:2px solid var(--focus);outline-offset:4px;border-radius:var(--radius-sm)}
 .pengantar{margin:0;font-size:14px;background:var(--surface);border-radius:var(--radius-kartu);padding:10px 12px}
 .kaki-grup{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;border-top:1px solid var(--divider);padding-top:14px}

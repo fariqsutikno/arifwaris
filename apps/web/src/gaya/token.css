@@ -17,6 +17,8 @@
   --shadow-kartu:0 2px 8px rgba(20,40,30,.10);--shadow-dialog:0 8px 24px rgba(20,40,30,.12);--shadow-pop:var(--shadow-dialog);--shadow-pop-sm:var(--shadow-kartu);--border-w:1px;
   --lebar-konten:1200px;
   /* Judul h1 (GAY-016): hero = halaman bertema hero; datar = kartu hero-mini dan halaman hukum; sapaan = kalimat pembuka Beranda/Belajar/Lab. */
+  /* h2 dua tingkat (GAY-048): bagian = judul bagian/dialog; kartu = judul di dalam kartu/panel. */
+  --h2-bagian:600 22px/1.25 var(--font-display);--h2-kartu:600 18px/1.25 var(--font-display);
   --h1-hero:clamp(28px,4vw,37px);--h1-datar:28px;--h1-sapaan:clamp(32px,5vw + 8px,56px);
   /* lapisan paling atas: di atas dialog (1010), Sinema (1000) dan angka terbang (1100) supaya toast/tooltip dari dalamnya tak tertutup */
   --z-confetti:1150;--z-toast:1190;--z-tooltip:1200;

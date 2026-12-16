@@ -3,7 +3,7 @@
 .halaman-rujukan .isi-rujukan{display:flex;flex-direction:column;gap:22px;padding:28px var(--sisi) 80px;min-width:0}
 .halaman-rujukan .hero-materi .label-status{background:rgba(255,255,255,.16);color:#fff}
 .baris-label{display:flex;flex-wrap:wrap;gap:8px;margin:0}
-.judul-bagian-rujukan{margin:0 4px;font:600 28px/1.2 var(--font-display);letter-spacing:-.02em}
+.judul-bagian-rujukan{margin:0 4px;font:var(--h2-bagian);letter-spacing:-.01em}
 .label-status{display:inline-block;padding:3px 12px;border-radius:var(--radius-pill);background:var(--primary-soft);color:var(--ink);font-size:14px;font-weight:700;white-space:nowrap}
 
 /* cari di banner */
@@ -42,7 +42,7 @@ li:nth-child(5n+5)>.ubin-rujukan{--a:#fde7c9;--b:#f6c68a}
 .susunan-kartu{display:flex;flex-direction:column;gap:16px;margin:0;padding:0;list-style:none}
 .kartu-dalil{display:flex;flex-direction:column;gap:14px;margin:0;padding:24px 26px;border:1px solid rgba(20,40,30,.08);border-radius:var(--radius-lg);background:#fff}
 .kartu-dalil p{margin:0;line-height:1.65}
-.kartu-dalil h2{margin:0;font:600 22px/1.3 var(--font-display);letter-spacing:-.01em}
+.kartu-dalil h2{margin:0;font:var(--h2-bagian);letter-spacing:-.01em}
 .kepala-kartu{display:flex;align-items:center;justify-content:space-between;gap:12px}
 .kartu-dalil .kutipan-arab{margin:0;padding:22px 24px;border-radius:var(--radius-lg);background:#eef6e2;font:400 clamp(21px,2.2vw,26px)/2.2 var(--font-arab);transition:color .2s}
 .kartu-dalil .kutipan-arab.ada-sorot{color:#6b7570}
@@ -76,7 +76,7 @@ button.pil-hukum:focus-visible{outline:3px solid var(--focus);outline-offset:2px
 .kartu-kitab:nth-child(5n+5){--b:#bf861c;--b2:#e3ac4a}
 .punggung-kitab{border-radius:var(--radius-sm) 0 0 var(--radius-sm);background:var(--b);box-shadow:inset -4px 0 0 rgba(0,0,0,.14)}
 .sampul-kitab{display:flex;flex-direction:column;gap:10px;min-width:0;padding:24px 28px 22px 24px}
-.sampul-kitab h2{margin:0;font:600 22px/1.28 var(--font-display);letter-spacing:-.01em;text-wrap:balance}
+.sampul-kitab h2{margin:0;font:var(--h2-bagian);letter-spacing:-.01em;text-wrap:balance}
 .sampul-kitab p{margin:0}
 .penulis-kitab{color:var(--ink-muted);font-size:14px}
 .keterangan-kitab{line-height:1.65}
@@ -85,7 +85,7 @@ button.pil-hukum:focus-visible{outline:3px solid var(--focus);outline-offset:2px
 
 /* dalil per bab */
 .bagian-bab{display:flex;flex-direction:column;gap:14px}
-.kepala-bagian-bab h2{margin:0 0 4px;font:600 28px/1.2 var(--font-display);letter-spacing:-.02em}
+.kepala-bagian-bab h2{margin:0 0 4px;font:var(--h2-bagian);letter-spacing:-.02em}
 .kepala-bagian-bab p{margin:0}
 .saring-bab{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
 .label-saring{margin-inline-end:4px;color:var(--ink-muted);font-size:14px;font-weight:600}
