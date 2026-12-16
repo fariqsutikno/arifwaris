@@ -82,7 +82,7 @@ export function hitungTaqdir(input: InputEngine, opsi: OpsiTaqdir = {}): HasilTa
   const kelasD = input.ruleset === 'syafii' ? new Set(mentah.flatMap(dunia => [...dunia.mitraAshabahHaml])) : new Set<IdOrang>();
   const mitraFardh = mentah.flatMap(dunia => [...dunia.mitraFardhHaml]).filter(id => !kelasD.has(id));
   if (input.ruleset === 'syafii' && mitraFardh.length > 0) {
-    return { status: 'TIDAK_DIDUKUNG', alasan: `Berbagi fardh sekelompok dengan janin (${[...new Set(mitraFardh)].join(', ')}) belum diatur KB [SYF].`, refs: ['R13-4', 'R13-15'] };
+    return { status: 'TIDAK_DIDUKUNG', alasan: `Berbagi fardh sekelompok dengan janin (${[...new Set(mitraFardh)].join(', ')}) belum ada aturannya di aplikasi ini untuk madzhab Syafi'i.`, refs: ['R13-4', 'R13-15'] };
   }
 
   const jamiah = mentah.reduce((hasil, dunia) => kpk(hasil, dunia.masalah), 1n);
@@ -145,7 +145,7 @@ function kumpulkanSumber(input: InputEngine, daftarMayit: IdOrang[]): Sumber[] |
   }
   // [K13c-1] [HNF] "paling merugikan" hanya dikenal untuk satu khuntsa; gabungan beberapa khuntsa tidak ada di KB.
   if (sumber.filter(sumberIni => sumberIni.pemberian === 'terburuk').length > 1) {
-    return { status: 'TIDAK_DIDUKUNG', alasan: 'Lebih dari satu khuntsa dalam madzhab Hanafi belum diatur KB.', refs: ['K13c-1'] };
+    return { status: 'TIDAK_DIDUKUNG', alasan: 'Lebih dari satu khuntsa dalam madzhab Hanafi belum ada aturannya di aplikasi ini.', refs: ['K13c-1'] };
   }
   return sumber;
 }

@@ -29,7 +29,7 @@ export function jaddWalIkhwah(
   if (adaFaruMuannats && !daftarSaudara.some(adalahLakiLaki)) {
     return {
       status: 'TIDAK_DIDUKUNG',
-      alasan: "Kakek bersama saudari yang menjadi ashabah ma'al ghair (ada anak/cucu pr) belum dirinci KB bab 08.",
+      alasan: "Kakek bersama saudari yang menjadi ashabah ma'al ghair (ada anak/cucu pr) belum ada rinciannya di aplikasi ini.",
       refs: ['R08-3'],
     };
   }
