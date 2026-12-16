@@ -4,6 +4,8 @@
 // memberi saran kelengkapan. Hanya draf soal kuis yang boleh dibuat AI, dengan rujukan dari bab itu saja, dan wajib review.
 
 export const KUOTA_HARIAN = 50;
+/** Semua panggilan (berhasil atau gagal) per pengguna per hari. */
+export const BATAS_PANGGILAN_HARIAN = KUOTA_HARIAN * 3;
 export const BATAS_PANJANG = 20_000;
 const JUMLAH_PILIHAN = 4;
 

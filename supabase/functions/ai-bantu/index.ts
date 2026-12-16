@@ -5,7 +5,7 @@
 // Secret: GEMINI_API_KEY + GEMINI_MODELS, SUMOPOD_API_KEY + SUMOPOD_MODELS (daftar dipisah koma; minimal satu kunci).
 // SUPABASE_URL, SUPABASE_ANON_KEY, SUPABASE_SERVICE_ROLE_KEY disediakan Supabase.
 import { createClient } from 'jsr:@supabase/supabase-js@2';
-import { awalHariWib, bacaPermintaan, KUOTA_HARIAN, olahJawaban, susunPrompt, type Permintaan } from './logika.ts';
+import { awalHariWib, bacaPermintaan, BATAS_PANGGILAN_HARIAN, KUOTA_HARIAN, olahJawaban, susunPrompt, type Permintaan } from './logika.ts';
 
 interface Kandidat { penyedia: string; alamat: string; kunci: string; model: string }
 const daftarModel = (nama: string, bawaan: string) => (Deno.env.get(nama) ?? bawaan).split(',').map(m => m.trim()).filter(Boolean);
@@ -50,8 +50,12 @@ Deno.serve(async req => {
   if (peran !== 'admin' && peran !== 'penulis') return balas(403, { galat: 'AI hanya untuk penulis dan admin.' });
 
   const servis = createClient(url, Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!, { auth: { persistSession: false } });
-  const { count } = await servis.from('pemakaian_ai').select('id', { count: 'exact', head: true })
-    .eq('user_id', user.id).in('fitur', ['rapikan', 'drafKuis', 'saran']).eq('berhasil', true).gte('pada', awalHariWib(new Date()));
+  const pemakaianHariIni = () => servis.from('pemakaian_ai').select('id', { count: 'exact', head: true })
+    .eq('user_id', user.id).in('fitur', ['rapikan', 'drafKuis', 'saran']).gte('pada', awalHariWib(new Date()));
+  const { count } = await pemakaianHariIni().eq('berhasil', true);
+  // Panggilan gagal tidak memakai kuota, tetapi tetap berbiaya: plafon terpisah supaya pengulangan gagal tak tanpa batas (SEC-004).
+  const { count: semuaPanggilan } = await pemakaianHariIni();
+  if ((semuaPanggilan ?? 0) >= BATAS_PANGGILAN_HARIAN) return balas(429, { galat: 'Terlalu banyak permintaan AI hari ini. Coba lagi besok.' });
   if ((count ?? 0) >= KUOTA_HARIAN) return balas(429, { galat: `Kuota AI hari ini (${KUOTA_HARIAN} kali) sudah habis. Coba lagi besok.` });
 
   const baca = bacaPermintaan(await req.json().catch(() => null));

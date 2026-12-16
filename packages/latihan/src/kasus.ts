@@ -95,6 +95,11 @@ export function keJsonDibagikan(kasus: Kasus): string {
   return keJson(tanpaSaya as Kasus);
 }
 
+// Batas masukan dari berkas/tautan yang tak tepercaya (SEC-005): angka terlalu panjang dan keluarga terlalu besar membekukan mesin hitung.
+const MAKS_DIGIT_UANG = 18;
+const MAKS_ORANG = 100;
+const MAKS_HURUF_NAMA = 80;
+
 export type KodeGalatKasus =
   | 'VERSI_TIDAK_DIKENAL' | 'SATUAN_PEMBULATAN_SALAH' | 'DATA_KEADAAN_RUSAK' | 'ORANG_WAFAT_DUA_KALI'
   | 'DAFTAR_WAFAT_ORANG_TIDAK_ADA' | 'PEWARIS_DI_DAFTAR_WAFAT' | 'PEWARIS_TIDAK_ADA' | 'DATA_PERNIKAHAN_RUSAK'
@@ -201,7 +206,7 @@ function bacaKasus(data: unknown): Kasus {
   const tambahanV4 = objek.versi === 4 ? bacaTambahanV4(objek, graf) : migrasiKeV4(graf, urutanWafat);
   const semuaDaftar = [...urutanWafat, ...(gharqa?.anggota.filter(id => id !== graf.idPewaris) ?? []), ...(wafatSesudahDibagi ?? [])];
   if (new Set(semuaDaftar).size !== semuaDaftar.length) throw new GalatKasus('ORANG_WAFAT_DUA_KALI');
-  if (objek.nama !== undefined && typeof objek.nama !== 'string') throw new GalatKasus('DATA_KEADAAN_RUSAK');
+  if (objek.nama !== undefined && (typeof objek.nama !== 'string' || objek.nama.length > MAKS_HURUF_NAMA)) throw new GalatKasus('DATA_KEADAAN_RUSAK');
   const sudahDiterima = objek.sudahDiterima === undefined ? undefined : bacaSudahDiterima(objek.sudahDiterima, graf);
   const kasus: Kasus = {
     versi: 4, ...tambahanV4, graf, tirkah, satuanPembulatan, urutanWafat,
@@ -223,7 +228,7 @@ function migrasiKeV4(graf: GrafKeluarga, urutanWafat: IdOrang[]): Pick<Kasus, 'j
 
 function bacaTambahanV4(objek: Record<string, unknown>, graf: GrafKeluarga): Partial<Kasus> & { jenisKasus: JenisKasus } {
   const salah = () => new GalatKasus('DATA_KEADAAN_RUSAK');
-  const adaDiGraf = (id: unknown): id is IdOrang => typeof id === 'string' && !!graf.orang[id];
+  const adaDiGraf = (id: unknown): id is IdOrang => typeof id === 'string' && Object.hasOwn(graf.orang, id);
   if (!JENIS_KASUS.includes(objek.jenisKasus as JenisKasus)) throw salah();
   const hasil: Partial<Kasus> & { jenisKasus: JenisKasus } = { jenisKasus: objek.jenisKasus as JenisKasus };
   if (objek.madzhab !== undefined) {
@@ -310,21 +315,21 @@ function bacaGharqa(nilai: unknown, graf: GrafKeluarga): GharqaKasus {
 }
 
 function bacaDaftarOrang(nilai: unknown, graf: GrafKeluarga): IdOrang[] {
-  if (!Array.isArray(nilai) || !nilai.every(id => typeof id === 'string' && graf.orang[id])) throw new GalatKasus('DAFTAR_WAFAT_ORANG_TIDAK_ADA');
+  if (!Array.isArray(nilai) || !nilai.every(id => typeof id === 'string' && Object.hasOwn(graf.orang, id))) throw new GalatKasus('DAFTAR_WAFAT_ORANG_TIDAK_ADA');
   return nilai as IdOrang[];
 }
 
 function bacaDikandung(nilai: unknown, graf: GrafKeluarga, almarhum: IdOrang[]): Record<IdOrang, IdOrang> {
   const objek = wajibObjek(nilai, 'anak yang lahir belakangan');
   for (const [anak, mayit] of Object.entries(objek)) {
-    if (!graf.orang[anak] || typeof mayit !== 'string' || !almarhum.includes(mayit)) throw new GalatKasus('DATA_KEADAAN_RUSAK');
+    if (!Object.hasOwn(graf.orang, anak) || typeof mayit !== 'string' || !almarhum.includes(mayit)) throw new GalatKasus('DATA_KEADAAN_RUSAK');
   }
   return objek as Record<IdOrang, IdOrang>;
 }
 
 function bacaUrutanWafat(nilai: unknown, graf: GrafKeluarga): IdOrang[] {
   const salah = new GalatKasus('DAFTAR_WAFAT_ORANG_TIDAK_ADA');
-  if (!Array.isArray(nilai) || !nilai.every(id => typeof id === 'string' && graf.orang[id])) throw salah;
+  if (!Array.isArray(nilai) || !nilai.every(id => typeof id === 'string' && Object.hasOwn(graf.orang, id))) throw salah;
   if (nilai.includes(graf.idPewaris)) throw new GalatKasus('PEWARIS_DI_DAFTAR_WAFAT');
   if (new Set(nilai).size !== nilai.length) throw new GalatKasus('ORANG_WAFAT_DUA_KALI');
   return nilai as IdOrang[];
@@ -334,7 +339,7 @@ function bacaSudahDiterima(nilai: unknown, graf: GrafKeluarga): Record<IdOrang, 
   const isi = wajibObjek(nilai, 'sudah diterima');
   const diterima: Record<IdOrang, bigint> = {};
   for (const [id, jumlah] of Object.entries(isi)) {
-    if (!graf.orang[id]) throw new GalatKasus('DATA_KEADAAN_RUSAK');
+    if (!Object.hasOwn(graf.orang, id)) throw new GalatKasus('DATA_KEADAAN_RUSAK');
     diterima[id] = bacaUang(jumlah, 'sudah diterima');
   }
   return diterima;
@@ -353,14 +358,16 @@ function bacaRincianHarta(nilai: unknown): Partial<Record<KategoriHarta, bigint>
 function bacaGraf(data: unknown): GrafKeluarga {
   const objek = wajibObjek(data, 'graf');
   const orangMentah = wajibObjek(objek.orang, 'daftar orang');
+  if (Object.keys(orangMentah).length > MAKS_ORANG) throw new GalatKasus('BAGIAN_RUSAK', { nama: 'daftar orang' });
   const orang: Record<IdOrang, Orang> = {};
-  for (const [id, isi] of Object.entries(orangMentah)) orang[id] = bacaOrang(id, isi);
+  // defineProperty: kunci "__proto__" dari JSON harus jadi data biasa, bukan mengganti prototipe.
+  for (const [id, isi] of Object.entries(orangMentah)) Object.defineProperty(orang, id, { value: bacaOrang(id, isi), enumerable: true, writable: true, configurable: true });
   for (const orangIni of Object.values(orang)) {
     for (const idOrangTua of [orangIni.idAyah, orangIni.idIbu]) {
-      if (idOrangTua !== undefined && !orang[idOrangTua]) throw new GalatKasus('ORANG_TUA_TIDAK_ADA', { id: idOrangTua });
+      if (idOrangTua !== undefined && !Object.hasOwn(orang, idOrangTua)) throw new GalatKasus('ORANG_TUA_TIDAK_ADA', { id: idOrangTua });
     }
   }
-  if (typeof objek.idPewaris !== 'string' || !orang[objek.idPewaris]) throw new GalatKasus('PEWARIS_TIDAK_ADA');
+  if (typeof objek.idPewaris !== 'string' || !Object.hasOwn(orang, objek.idPewaris)) throw new GalatKasus('PEWARIS_TIDAK_ADA');
   if (!Array.isArray(objek.pernikahan)) throw new GalatKasus('DATA_PERNIKAHAN_RUSAK');
   const pernikahan = objek.pernikahan.map(isi => bacaPernikahan(isi, orang));
   return { idPewaris: objek.idPewaris, orang, pernikahan };
@@ -376,6 +383,7 @@ function bacaOrang(id: string, data: unknown): Orang {
   for (const kunci of ['idAyah', 'idIbu', 'nama'] as const) {
     if (objek[kunci] !== undefined && typeof objek[kunci] !== 'string') throw salah();
   }
+  if (typeof objek.nama === 'string' && objek.nama.length > MAKS_HURUF_NAMA) throw salah();
   if (objek.khuntsa !== undefined && !KHUNTSA.includes(objek.khuntsa as never)) throw salah();
   for (const kunci of ['membunuhPewaris', 'penghubung'] as const) {
     if (objek[kunci] !== undefined && typeof objek[kunci] !== 'boolean') throw salah();
@@ -386,7 +394,7 @@ function bacaOrang(id: string, data: unknown): Orang {
 function bacaPernikahan(data: unknown, orang: Record<IdOrang, Orang>): Pernikahan {
   const objek = wajibObjek(data, 'pernikahan');
   const statusSah = ['utuh', 'talakRajiIddah', 'talakBain'];
-  if (typeof objek.idSuami !== 'string' || typeof objek.idIstri !== 'string' || !orang[objek.idSuami] || !orang[objek.idIstri]
+  if (typeof objek.idSuami !== 'string' || typeof objek.idIstri !== 'string' || !Object.hasOwn(orang, objek.idSuami) || !Object.hasOwn(orang, objek.idIstri)
     || !statusSah.includes(objek.status as string)) {
     throw new GalatKasus('DATA_PERNIKAHAN_RUSAK');
   }
@@ -394,7 +402,7 @@ function bacaPernikahan(data: unknown, orang: Record<IdOrang, Orang>): Pernikaha
 }
 
 function bacaUang(nilai: unknown, nama: string): bigint {
-  if (typeof nilai !== 'string' || !/^\d+$/.test(nilai)) throw new GalatKasus('NILAI_BUKAN_BULAT', { nama });
+  if (typeof nilai !== 'string' || !/^\d+$/.test(nilai) || nilai.length > MAKS_DIGIT_UANG) throw new GalatKasus('NILAI_BUKAN_BULAT', { nama });
   return BigInt(nilai);
 }
 
