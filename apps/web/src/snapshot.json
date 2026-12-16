@@ -33567,6 +33567,20 @@
    "id": "Penomoran: Shahih al-Bukhari dan Shahih Muslim mengikuti cetakan Muhammad Fu'ad 'Abdul Baqi; kitab Sunan memakai penomoran umum.",
    "ar": null,
    "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.kanvas.hal_lain_pengantar",
+   "halaman": "hitung",
+   "id": "Pertanyaan ini hanya dipakai untuk menghitung bagian waris. Jawab Tidak bila tidak ada kejadian seperti itu.",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.pintu_cepat_tanpa_ahli_waris",
+   "halaman": "hitung",
+   "id": "Kasus tanpa ahli waris belum bisa dihitung lewat pintu cepat.",
+   "ar": null,
+   "versiTerbit": 873
   }
  ]
 }

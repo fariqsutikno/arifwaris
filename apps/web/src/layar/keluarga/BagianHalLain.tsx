@@ -21,6 +21,7 @@ export function BagianHalLain({ kasus, bagian, ubah }: Props) {
   const pilih = (nilai: boolean) => { setAdaSementara(nilai); ubah(k => jawabHalLain(k, bagian.milik, nilai)); };
   return (
     <>
+      <p className="petunjuk-daftar">{t('hitung.kanvas.hal_lain_pengantar')}</p>
       <div className="ya-tidak" role="radiogroup" aria-labelledby="judul-bagian-aktif">
         <button type="button" role="radio" aria-checked={tidakAda} onClick={() => pilih(false)}>{t('umum.tidak_ada')}</button>
         <button type="button" role="radio" aria-checked={ada} onClick={() => pilih(true)}>{t('umum.ada')}</button>

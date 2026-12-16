@@ -17,7 +17,7 @@ export function alasanBelumLengkap(kasus: Kasus | null, langkah: number): string
   if (langkah === 2 && kasus.tirkah.kotor <= 0n) return t('hitung.isi_total_harta_peninggalan_dulu_harus');
   if (langkah === 3 && kasus.jenisKasus === 'nyata') return alasanKanvasBelumLengkap(kasus);
   if (langkah === 3) {
-    if (!adaAhliWaris(kasus)) return t('hitung.tambahkan_minimal_satu_ahli_waris');
+    if (!adaAhliWaris(kasus)) return t('hitung.pintu_cepat_tanpa_ahli_waris');
     const kartuKurang = mayitTanpaAhliWaris(kasus);
     if (kartuKurang) return t('hitung.latihan.kartu_tanpa_ahli_waris', { nama: labelMayit(kasus, kartuKurang) });
   }
