@@ -23,7 +23,7 @@ export const PANDUAN_JENIS: Partial<Record<JenisKonten, readonly string[]>> = {
   ],
   soal_hitung: [
     'Judul menyebut susunan ahli waris dalam bahasa sehari-hari, tanpa membocorkan topik atau jawaban.',
-    'Kasus yang belum bisa dibentuk di kalkulator (cicit, dzawil arham, kasus khusus bab 13) belum bisa dijadikan soal.',
+    'Kasus yang belum bisa dibentuk di kalkulator (cicit, dzawil arham, kasus khusus) belum bisa dijadikan soal.',
   ],
   tanya_jawab: ['Hanya isi dengan jawaban yang sumbernya jelas (ustadz atau lembaga fatwa), dan sebut sumbernya.'],
   faq: [

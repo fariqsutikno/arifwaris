@@ -110,6 +110,7 @@ export function DaftarKonten({ jenis, menuMateri = false, saringAwal = SARING_AW
   const [modePilih, setModePilih] = useState(false);
   const [terpilih, setTerpilih] = useState<ReadonlySet<string>>(new Set());
   const [sibukMassal, setSibukMassal] = useState<AksiDaftar | null>(null);
+  const [kemajuan, setKemajuan] = useState(0);
   const [hasilMassal, setHasilMassal] = useState<{ jenis: 'sukses' | 'galat'; teks: string } | null>(null);
   // Mode atur urutan: urutanDraf = susunan lokal yang belum dikirim; null = mode mati. Semua seret/naik/turun hanya
   // mengubah susunan lokal; "Simpan urutan" mengirim satu kali (atur_urutan langsung terbit = satu versi konten).
@@ -222,6 +223,7 @@ export function DaftarKonten({ jenis, menuMateri = false, saringAwal = SARING_AW
     const catatan = mintaCatatan(aksi, sasaran.length);
     if (catatan === null) return;
     setSibukMassal(aksi);
+    setKemajuan(0);
     setHasilMassal(null);
     const gagal: string[] = [];
     for (const entri of sasaran) {
@@ -230,10 +232,11 @@ export function DaftarKonten({ jenis, menuMateri = false, saringAwal = SARING_AW
       } catch (e) {
         gagal.push(`${judulEntri(entri)}: ${pesanGalat(e)}`);
       }
+      setKemajuan(n => n + 1);
     }
     const berhasil = sasaran.length - gagal.length;
     setHasilMassal(gagal.length
-      ? { jenis: 'galat', teks: `${berhasil} ${HASIL_AKSI[aksi]}, ${gagal.length} gagal. ${gagal.join(' · ')}` }
+      ? { jenis: 'galat', teks: `${berhasil} ${HASIL_AKSI[aksi]}, ${gagal.length} gagal:\n${gagal.join('\n')}` }
       : { jenis: 'sukses', teks: `${berhasil} entri ${HASIL_AKSI[aksi]}.` });
     setTerpilih(new Set());
     setSibukMassal(null);
@@ -325,7 +328,7 @@ export function DaftarKonten({ jenis, menuMateri = false, saringAwal = SARING_AW
                     <li key={aksi} className="grid justify-items-start gap-0.5">
                       <Button size="sm" variant={aksi === 'sampah' ? 'ghost' : 'secondary'} className={aksi === 'sampah' ? 'text-destructive' : undefined}
                         disabled={!!sibukMassal || bisa.length === 0} onClick={() => void jalankanMassal(aksi, bisa)}>
-                        {sibukMassal === aksi ? 'Memproses…' : `${LABEL_AKSI[aksi]} (${bisa.length})`}
+                        {sibukMassal === aksi ? `Memproses ${kemajuan}/${bisa.length}…` : `${LABEL_AKSI[aksi]} (${bisa.length})`}
                       </Button>
                       {alasan ? <span className="text-xs text-muted-foreground">{alasan}</span> : null}
                     </li>
@@ -338,7 +341,7 @@ export function DaftarKonten({ jenis, menuMateri = false, saringAwal = SARING_AW
       )}
       {hasilMassal ? (
         <Alert variant={hasilMassal.jenis === 'galat' ? 'destructive' : 'default'} role={hasilMassal.jenis === 'galat' ? 'alert' : 'status'}>
-          <AlertDescription>{hasilMassal.teks}</AlertDescription>
+          <AlertDescription className="whitespace-pre-line">{hasilMassal.teks}</AlertDescription>
         </Alert>
       ) : null}
       {daftar.length === 0 && !menuMateri ? (
