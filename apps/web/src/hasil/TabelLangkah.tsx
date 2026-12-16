@@ -2,6 +2,7 @@
 // belum terisi "?", sel yang baru terisi di langkah ini menyala (`kini`) dan menunggu angka terbang. Susunan sel sama dengan
 // TabelFaraidh (sel kelompok digabung, baris terhalang diarsir); angka dari tabel engine, bukan dihitung ulang di sini.
 
+import { Fragment } from 'react';
 import type { IdOrang } from '@waris/engine';
 import type { KodeSel, KolomLinimasa, KolomTabel } from '@waris/explain';
 import { formatRupiah } from '../format';
@@ -42,6 +43,12 @@ export function TabelLangkah({ kolom, hasil, ringkasan, sembunyiNominal, terbuka
   };
   const terisi = (satu: KolomLinimasa, anggota: IdOrang[]) => anggota.some(id => terbuka.has(kodeSel(satu, id)));
   const menyala = (satu: KolomLinimasa, anggota: IdOrang[]) => anggota.some(id => kini.has(kodeSel(satu, id)));
+  // HSL-082: bagian satu kelompok digabung, jadi "per orang" (saham tiap orang, angka engine) ditulis sebelum nominal bila ada kelompok bersama.
+  const adaKelompok = hasil.tabel.baris.some(baris => baris.anggota.length > 1);
+  const nominalTampil = tampil.some(satu => satu.kolom === 'nominal');
+  const tampilPerOrang = adaKelompok && nominalTampil;
+  // HSL-083: sisa yang tak terbagi karena pembulatan ditulis di kaki tabel, angkanya dari engine.
+  const sisaPembulatan = nominalTampil && !sembunyiNominal && ringkasan.sisaPembulatan > 0n && [...terbuka].some(kode => kode.startsWith('nominal:'));
   const kolomAktif = new Set([...kini].map(kode => kode.split(':')[0]));
 
   return (
@@ -50,9 +57,12 @@ export function TabelLangkah({ kolom, hasil, ringkasan, sembunyiNominal, terbuka
         <tr>
           <th scope="col">{t('hitung.ahli_waris')}</th>
           {tampil.map(satu => (
-            <th key={satu.kolom} scope="col" className={kolomAktif.has(satu.kolom) ? 'aktif' : undefined}>
-              {judul(satu)}{satu.total !== undefined && <big>{angka(String(satu.total))}</big>}
-            </th>
+            <Fragment key={satu.kolom}>
+              {tampilPerOrang && satu.kolom === 'nominal' && <th scope="col">{t('hitung.per_orang')}</th>}
+              <th scope="col" className={kolomAktif.has(satu.kolom) ? 'aktif' : undefined}>
+                {judul(satu)}{satu.total !== undefined && <big>{angka(String(satu.total))}</big>}
+              </th>
+            </Fragment>
           ))}
         </tr>
       </thead>
@@ -66,18 +76,29 @@ export function TabelLangkah({ kolom, hasil, ringkasan, sembunyiNominal, terbuka
               const anggota = satuPerOrang ? [id] : baris.anggota;
               const isi = terisi(satu.kolom, anggota);
               return (
-                <td key={satu.kolom} rowSpan={satuPerOrang ? 1 : baris.anggota.length} data-orang={id}
+                <Fragment key={satu.kolom}>
+                {tampilPerOrang && satuPerOrang && <td className="angka" data-orang={id}>{isi ? angka(String(baris.perOrang[id]!.saham)) : <span className="rahasia" aria-label={t('hitung.disembunyikan')}>?</span>}</td>}
+                <td rowSpan={satuPerOrang ? 1 : baris.anggota.length} data-orang={id}
                   className={[satu.kolom === 'nominal' && 'rp', menyala(satu.kolom, anggota) && 'kini'].filter(Boolean).join(' ') || undefined}>
                   {isi ? <span>{isiSel(satu.kolom, baris, id)}</span> : <span className="rahasia" aria-label={t('hitung.disembunyikan')}>?</span>}
                 </td>
+                </Fragment>
               );
             })}
           </tr>
         )))}
+        {sisaPembulatan && (
+          <tr className="baris-sisa">
+            <td role="rowheader"><span className="sw" />{t('narasi.langkah.label.selisih_pembulatan')}</td>
+            {tampil.map(satu => satu.kolom === 'nominal'
+              ? <Fragment key={satu.kolom}>{tampilPerOrang && <td />}<td className="rp"><span>{formatRupiah(ringkasan.sisaPembulatan)}</span></td></Fragment>
+              : <td key={satu.kolom} />)}
+          </tr>
+        )}
         {ringkasan.terhalang.map(orang => (
           <tr key={orang.id} className="halang">
             <td role="rowheader"><span className="sw" />{orang.nama}</td>
-            <td colSpan={tampil.length}>{orang.alasan}</td>
+            <td colSpan={tampil.length + (tampilPerOrang ? 1 : 0)}>{orang.alasan}</td>
           </tr>
         ))}
       </tbody>

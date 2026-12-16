@@ -16,7 +16,6 @@ describe('Langkah demi langkah: sembunyikan nominal', () => {
     if (sembunyi) fireEvent.click(screen.getAllByRole('button', { name: /Sembunyikan nominal/ })[0]!);
     fireEvent.click(screen.getByRole('button', { name: /Dari 1 sampai selesai/ }));
     const mode = screen.getByRole('dialog', { name: 'Langkah demi langkah' });
-    fireEvent.click(within(mode).getByRole('button', { name: 'Lainnya' }));
     fireEvent.click(screen.getByRole('button', { name: /Tampilkan semua/ }));
     const teks = mode.textContent ?? '';
     unmount();

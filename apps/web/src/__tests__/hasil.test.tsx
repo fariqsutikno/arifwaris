@@ -335,7 +335,6 @@ describe('layar hasil', () => {
     render(<Uji awal={kasus} />);
     fireEvent.click(screen.getByRole('button', { name: /Dari 1 sampai selesai/ }));
     const mode = () => screen.getByRole('dialog', { name: 'Langkah demi langkah' });
-    fireEvent.click(within(mode()).getByRole('button', { name: 'Lainnya' }));
     fireEvent.click(within(mode()).getByRole('button', { name: 'Tampilkan semua langkah' }));
     expect(within(mode()).getByText('Semua tahap')).toBeTruthy();
     expect(mode().querySelector('.kartu-tahap')).toBeTruthy();
@@ -379,7 +378,6 @@ describe('layar hasil', () => {
     expect(mode().textContent).not.toBe(awal);
     fireEvent.click(within(mode()).getByRole('button', { name: /Kembali/ }));
     expect(within(mode()).getByText(/Langkah 1 dari/)).toBeTruthy();
-    fireEvent.click(within(mode()).getByRole('button', { name: 'Lainnya' }));
     fireEvent.click(within(mode()).getByRole('button', { name: 'Tampilkan semua langkah' }));
     expect(within(mode()).getByText('Semua tahap')).toBeTruthy();
     fireEvent.click(within(mode()).getByRole('button', { name: 'Tutup' }));

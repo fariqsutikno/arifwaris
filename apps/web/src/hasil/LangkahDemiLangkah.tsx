@@ -231,6 +231,8 @@ export function LangkahDemiLangkah({ linimasa: linimasaAsli, babak, ringkasanAkh
           <button type="button" aria-pressed={!sinema} onClick={() => pilihTampilan('teks')}>{t('langkah.teks')}</button>
           <button type="button" aria-pressed={sinema} onClick={() => pilihTampilan('sinema')}>{t('langkah.sinema')}</button>
         </div>
+        {/* HSL-078: "Baca semuanya" cukup satu ketuk dari kepala, bukan dua ketuk lewat Lainnya. */}
+        {!sinema && !semua && <button type="button" className="tautan-ldl" onClick={() => setSemua(true)}>{t('langkah.tampilkan_semua')}</button>}
         <button type="button" className="tombol-lainnya" aria-label={t('langkah.lainnya')} title={t('langkah.lainnya')} onClick={() => setLainnyaTerbuka(true)} aria-haspopup="dialog"><Ikon nama="lainnya" /><span>{t('langkah.lainnya')}</span></button>
         <button type="button" className="tutup-ldl" data-tutup onClick={tutup} aria-label={t('umum.tutup')} title={t('umum.tutup')}><Ikon nama="salah" ukuran={22} /></button>
       </header>
@@ -297,7 +299,6 @@ export function LangkahDemiLangkah({ linimasa: linimasaAsli, babak, ringkasanAkh
           </div>
           {!bisaMerekam() && <p className="catatan-lainnya">{t('langkah.rekam_tak_tersedia')}</p>} {/* HSL-173 */}
           {bisaMerekam() && <button type="button" className="baris-lainnya" onClick={mulaiMerekam}>{t('langkah.rekam')}<small>{t('langkah.rekam_taksiran', { menit: angka(String(Math.max(1, Math.round(lamaRekamMs / 60_000)))), mb: angka(String(taksiranMb(lamaRekamMs))) })}</small></button>}
-          {!sinema && <button type="button" className="baris-lainnya" onClick={() => { setSemua(true); setLainnyaTerbuka(false); }}>{t('langkah.tampilkan_semua')}</button>}
           {sinema && <>
             <button type="button" className="baris-lainnya" onClick={gantiKecepatan}>{t('langkah.kecepatan', { kali: angka(String(kecepatan)) })}</button>
             <button type="button" className="baris-lainnya" aria-pressed={suaraNyala} aria-label={t('langkah.suara_nama')} onClick={gantiSuara}>{!adaSuara ? t('langkah.suara_tidak_tersedia') : suaraNyala ? t('langkah.suara_nyala') : t('langkah.suara_mati')}</button>
