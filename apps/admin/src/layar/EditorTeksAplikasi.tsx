@@ -116,6 +116,7 @@ export function EditorTeksAplikasi() {
   const [versiLayar, setVersiLayar] = useState(0);
   const [dipilih, setDipilih] = useState<{ sumber: SumberTeks[]; simpul: Text | null } | null>(null);
   const [diLayar, setDiLayar] = useState<string[]>([]);
+  const [layarMemuat, setLayarMemuat] = useState(true);
   const [sorot, setSorot] = useState<string | null>(null);
   const pencocok = useMemo(() => buatPencocok(daftarSumber), [daftarSumber]);
 
@@ -162,7 +163,7 @@ export function EditorTeksAplikasi() {
       <div className="grid items-start gap-4 lg:grid-cols-[minmax(0,1fr)_22rem]">
         <Card className="gap-0 overflow-hidden py-0">
           <PenjagaGalat key={`${bagian.id}-${versiLayar}`}>
-            <LayarBisaDisunting pencocok={pencocok} aktif={modeSunting} sorot={sorot} saatKotak={setDiLayar}
+            <LayarBisaDisunting pencocok={pencocok} aktif={modeSunting} sorot={sorot} saatKotak={setDiLayar} saatMemuat={setLayarMemuat}
               saatPilih={(sumber, simpul) => setDipilih({ sumber, simpul })}>
               {bagian.layar()}
             </LayarBisaDisunting>
@@ -170,7 +171,7 @@ export function EditorTeksAplikasi() {
         </Card>
         <Card className="gap-2 p-4 lg:sticky lg:top-4 lg:max-h-[calc(100svh-2rem)] lg:overflow-auto">
           {data ? (
-            <PanelTeks data={data} diLayar={diLayar} saatSorot={setSorot} saatBerubah={setelahSimpan}
+            <PanelTeks data={data} diLayar={diLayar} memuat={layarMemuat} saatSorot={setSorot} saatBerubah={setelahSimpan}
               saatSunting={butir => setDipilih({ sumber: [butir], simpul: null })} />
           ) : <Skeleton className="h-24" />}
         </Card>
@@ -185,8 +186,10 @@ export function EditorTeksAplikasi() {
   );
 }
 
-export function LayarBisaDisunting({ pencocok, aktif, sorot, saatKotak, saatPilih, children }: {
+export function LayarBisaDisunting({ pencocok, aktif, sorot, saatKotak, saatMemuat, saatPilih, children }: {
   pencocok: PencocokTeks; aktif: boolean; sorot: string | null; saatKotak: (kunci: string[]) => void;
+  /** true sampai ukuran pertama selesai, supaya panel tidak menampilkan "belum ada teks" selagi layar dimuat. */
+  saatMemuat?: (memuat: boolean) => void;
   saatPilih: (sumber: SumberTeks[], simpul: Text) => void; children: ReactNode;
 }) {
   // Callback ref: isi baru terpasang setelah iframe BingkaiWeb siap, jadi efek harus jalan ulang saat wadah muncul.
@@ -199,9 +202,9 @@ export function LayarBisaDisunting({ pencocok, aktif, sorot, saatKotak, saatPili
 
   useLayoutEffect(() => {
     const el = wadah;
-    if (!el || !aktif) { setKotak([]); return; }
+    if (!el || !aktif) { setKotak([]); saatMemuat?.(aktif); return; }
     let bingkai = 0;
-    const ukur = () => { cancelAnimationFrame(bingkai); bingkai = requestAnimationFrame(() => setKotak(kumpulkanKotak(el, pencocok))); };
+    const ukur = () => { cancelAnimationFrame(bingkai); bingkai = requestAnimationFrame(() => { setKotak(kumpulkanKotak(el, pencocok)); saatMemuat?.(false); }); };
     ukur();
     const jendela = el.ownerDocument.defaultView ?? window;
     const pengamat = new jendela.MutationObserver(ukur);
@@ -209,7 +212,7 @@ export function LayarBisaDisunting({ pencocok, aktif, sorot, saatKotak, saatPili
     const pengamatUkuran = new (jendela.ResizeObserver ?? ResizeObserver)(ukur);
     pengamatUkuran.observe(el);
     return () => { pengamat.disconnect(); pengamatUkuran.disconnect(); cancelAnimationFrame(bingkai); };
-  }, [pencocok, aktif, wadah]);
+  }, [pencocok, aktif, wadah, saatMemuat]);
 
   return (
     // Layar web di iframe (BingkaiWeb) supaya tata letaknya persis web; kotak bergaris ikut di dalam iframe, jadi gayanya

@@ -62,11 +62,11 @@ test('tanpa cari: teks di layar ini; cari: semua teks dari dua sumber tanpa kunc
   expect(screen.getByText('Hitung warisan dengan tenang')).toBeTruthy();
   expect(screen.queryByText('Utang dilunasi sebelum harta dibagi.')).toBeNull();
   cari('e');
-  expect(screen.getByText('Utang dilunasi sebelum harta dibagi.')).toBeTruthy();
-  expect(screen.queryByText('Kembali')).toBeNull();
+  expect(screen.getByRole('article', { name: 'Utang dilunasi sebelum harta dibagi.' })).toBeTruthy();
+  expect(screen.queryByRole('article', { name: 'Kembali' })).toBeNull();
   expect(screen.queryByText(/beranda\.judul|harta\.penjelasan/)).toBeNull();
   fireEvent.click(screen.getByLabelText(/Tampilkan juga label pendek/));
-  expect(screen.getByText('Kembali')).toBeTruthy();
+  expect(screen.getByRole('article', { name: 'Kembali' })).toBeTruthy();
 });
 
 test('penulis: sunting teks → diajukan untuk review', async () => {
