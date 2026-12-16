@@ -534,7 +534,7 @@ summary.kepala-bulat::-webkit-details-marker{display:none}
 .entri-istilah{padding:16px;scroll-margin-top:80px}
 .entri-istilah.terpilih{background:var(--primary-soft);box-shadow:var(--shadow-pop)}
 .entri-istilah dt{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:4px 12px;font:700 18px/1.3 var(--font-display)}
-.entri-istilah dt a{color:inherit}
+.entri-istilah dt a{color:inherit;display:inline-flex;align-items:center;min-height:44px} /* BRD-016: sasaran sentuh */
 .entri-istilah dd{margin:6px 0 0}
 .entri-istilah dd p{margin:0 0 4px}
 .teks-arab{font:500 19px/1.9 var(--font-arab)}
@@ -931,9 +931,9 @@ a.aw-btn{text-decoration:none;color:inherit}
 
 /* Glosarium: contoh dan pelajaran yang memakai istilah. */
 .contoh-istilah{padding:8px 12px;border-radius:var(--radius-sm);background:var(--surface-sunken)}
-.dipakai-di{display:flex;flex-wrap:wrap;align-items:center;gap:4px;font-size:14px}
+.dipakai-di{display:flex;flex-wrap:wrap;align-items:center;gap:8px 6px;font-size:14px}
 /* Chip kecil, bukan stabilo: pelajaran mudah dikenali tanpa menenggelamkan arti istilah. */
-.dipakai-di a.chip-pelajaran{display:inline-flex;align-items:center;min-height:22px;padding:0 8px;border:1px solid var(--divider);border-radius:999px;background:var(--surface-sunken);background-image:none;color:var(--ink-muted);font:600 12px/1 var(--font-sans);text-decoration:none}
+.dipakai-di a.chip-pelajaran{display:inline-flex;align-items:center;min-height:36px;padding:0 8px;border:1px solid var(--divider);border-radius:999px;background:var(--surface-sunken);background-image:none;color:var(--ink-muted);font:600 12px/1 var(--font-sans);text-decoration:none}
 .dipakai-di a.chip-pelajaran:hover{border-color:var(--outline);color:var(--ink)}
 .entri-istilah dd>*+*{margin-top:8px}
 .aksi-dasbor .kartu-pilihan,.pilihan-mulai .kartu-pilihan{min-height:0}
