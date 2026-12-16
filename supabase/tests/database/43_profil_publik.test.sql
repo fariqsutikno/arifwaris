@@ -37,7 +37,7 @@ set local role anon;
 select isnt((select profil_publik('siti.aminah')), null, 'anon: profil publik terbaca');
 select is((select profil_publik('SITI.Aminah') ->> 'nama_pengguna'), 'siti.aminah', 'pencarian tak peka huruf besar');
 select is((select array_agg(k order by k) from jsonb_object_keys(profil_publik('siti.aminah')) k),
-  array['bergabung', 'bio', 'foto', 'institusi', 'kecakapan', 'nama_lengkap', 'nama_pengguna', 'peran', 'rekap', 'rekor_pribadi'],
+  array['bergabung', 'bio', 'foto', 'institusi', 'kecakapan', 'lencana', 'nama_lengkap', 'nama_pengguna', 'peran', 'rekap', 'rekor_pribadi'],
   'kunci jawaban = daftar 9.5 saja (tanpa email, user_id, zona waktu, minggu_ini, tips)');
 select is(profil_publik('siti.aminah')::text ~ '(rahasia-d1|00000000-0000-0000-0000-0000000000d1|Asia/Makassar|Julukan Satu|kolom_tersulit|minggu_ini|terakhir_pada)', false,
   'jawaban tidak memuat email, user_id, zona waktu, julukan, tips, Minggu ini, waktu terakhir berlatih');
