@@ -862,3 +862,12 @@ Format baris selesai: `- [x] Txxx ... — commit abc1234 · cek: #/rute langkah 
   Tes admin lama diperbaiki: identitas slug cheatsheet (judul '&'→'dan' sejak 6c9bb8fe, slug kunci stabil, kini pengecualian eksplisit) dan 2 pratinjau (akar: materi berkas repo menimpa pratinjau; sumber.ts kini mempertahankan slug pratinjau, commit b6ad70d2)
 - [p] T270 🧠 Seluruh aplikasi, document.title — PWA-008
   Ditunda: perlu hook judul di Aplikasi.tsx + rute.ts + amin/judulLayar.ts, ketiganya diubah branch claude/saran-web-jurnal (jurnal juga mengganti <title> index.html). Rencana setelah merge: judul tab '<layar> · LabWaris' dari diksi per halaman rute.
+
+### Temuan review gelombang 5 (Opus, 2026-12-16)
+
+- [ ] T270b Tes pgTAP `43_admin_tak_mencabut_diri.test.sql` butir 4 kemungkinan gagal: sesudah `reset role`, `request.jwt.claims` masih berisi sub admin1, jadi `auth.uid()` tetap admin1 dan trigger `cegah_admin_cabut_diri` menolak cascade hapus akun. Tambah `select set_config('request.jwt.claims', '', true);` sebelum butir 4, lalu jalankan `pnpm db:tes` (42–44 belum pernah dijalankan di DB).
+- [ ] T270c Celah kecil trigger SEC-021: admin masih bisa `update peran_pengguna set user_id = <orang lain>` pada barisnya sendiri (peran tetap 'admin', jadi lolos) dan kehilangan aksesnya. Tolak juga `new.user_id is distinct from old.user_id` di `cegah_admin_cabut_diri` (migrasi baru, bukan menyunting 20261216000002 bila sudah dijalankan) + satu butir tes.
+- [ ] T270d 👀 CSP `frame-ancestors 'none'` + `X-Frame-Options: DENY` di `apps/admin/vercel.json`: pratinjau portal (`BingkaiWeb.tsx`, iframe) harus dicek tetap tampil sesudah deploy; bila memakai `src` ke web/admin, ubah web ke `frame-ancestors` origin portal, bukan 'none'.
+- [ ] T270e `sw.js` pesan `simpanBerkas` menerima semua alamat se-origin, bukan hanya `/assets/`: batasi ke `pathname.startsWith('/assets/')` supaya klien tak bisa mengunci URL lain di cache (pertahanan lapis kedua; lintas-origin sudah ditolak).
+- [ ] T270f ai-bantu: cek kuota lalu insert terpisah (hitung → panggil AI → catat), jadi permintaan paralel bisa melewati KUOTA_HARIAN/BATAS_PANGGILAN_HARIAN sebanyak jumlah panggilan serentak. Rendah (hanya penulis/admin); bila perlu, catat baris "berjalan" sebelum memanggil AI. Edge function juga belum dideploy.
+

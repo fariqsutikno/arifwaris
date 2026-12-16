@@ -45,6 +45,14 @@ Istilah fikih baku (tirkah, ashabah, 'aul, radd, tashih, dan lainnya) tidak dite
 - T223: kata "bila" dan "kenapa" mengikuti yang paling banyak dipakai. Nama produk LabWaris.
 - T230: pengingat dikirim pukul 15.30–17.30 WIB, dengan tautan "Atur notifikasi" dan "Jeda 7 hari".
 - T152: podium di Peringkat tidak dibuat.
+- T238: versi kebijakan yang dikirim saat menyetujui diterima apa adanya. Tidak dibuat tabel versi terbit di server.
+- T242: header keamanan dasar dipasang. Aturan keamanan konten yang lengkap (CSP penuh) dan pembatasan kamera/mikrofon ditunda sampai skrip dan font dipetakan, supaya aplikasi tidak tampil kosong.
+- T248: kalau kasus yang sama tersimpan dua kali, yang dipakai yang paling baru disimpan. Salinan lama hanya disembunyikan, tidak dihapus di server. Profil menampilkan "N perubahan belum terkirim. Coba lagi saat tersambung."
+- T249: sebelum masuk dengan akun lain, muncul peringatan "Ada N perubahan akun sebelumnya yang belum terkirim. Bila lanjut, perubahan itu hilang." dengan pilihan Lanjut masuk atau Batal.
+- T257: tombol Markdown di editor materi tetap ada, karena materi format baru hanya bisa disunting lewat Markdown. Bantuan sintaks hanya untuk admin.
+- T263 (ADM-040): panduan konten di portal ditulis ulang di satu tempat (panduan.ts). Dokumen panduan tim keilmuan menyusul dari situ.
+- T265 (ADM-047): blok "Contoh video (placeholder)" di materi "Apa itu faraidh?" dibuang lewat revisi biasa yang ditinjau pemilik.
+- T269b: berkas besar dipecah per layar dulu (layar dimuat saat dibuka). Pemecahan isi konten per jenis ditunda.
 
 ## 2. Perlu jawaban fikih
 
@@ -58,6 +66,10 @@ Istilah fikih baku (tirkah, ashabah, 'aul, radd, tashih, dan lainnya) tidak dite
 8. T198a: apakah pilihan "sisa ke baitul mal atau radd" ditampilkan sebagai sakelar di Hasil, atau cukup sebagai catatan? Pilihan ini mengubah hasil hitung.
 9. T204a: kalimat tunggal untuk beda agama dan pembunuhan. Usul: "Ada ahli waris yang beda agama dengan almarhum, atau yang menyebabkan kematiannya?", ditambah "Jawab Tidak bila belum ada putusan atau fakta yang jelas." Perlukah syarat sengaja/tidak disebut?
 10. T213: isi pelajaran 2-2 (dengan kuis K-03) dan 15-2 (anak li'an dan anak zina). Kalimatnya perlu dicek tim pemilik.
+11. T260 (ADM-033): kode alasan di soal ahwal belum punya nama yang mudah dibaca. Dari mana namanya diambil? Usul: dari glosarium (bab 15), ditambah pemilik bila belum ada.
+12. T266: bolehkah tiga keterangan derajat hadits di basis pengetahuan diperbaiki? (tanda hidup bayi pada haml, jalur al-Harits pada Minbariyyah, hadits "paman dari ibu mewarisi" yang diperselisihkan). Usul: pakai usulan dari laporan, dengan tanda "perlu verifikasi lanjut" untuk yang belum pasti.
+13. T267: bolehkah kutipan ayat An-Nisa 11, 12, 176 di bab 1 diganti ayat utuh dalam rasm Utsmani? Terjemah mana yang dipakai? Usul: terjemah Kemenag.
+14. T268: bolehkah kartu ayat 12 diberi catatan bahwa kata "seibu" tidak ada di teks ayat, dan dasarnya ijma' serta qira'ah Sa'd [R04-17]?
 
 ## 3. Perlu izin (ya/tidak)
 
@@ -68,3 +80,7 @@ Istilah fikih baku (tirkah, ashabah, 'aul, radd, tashih, dan lainnya) tidak dite
 - T297: menandai pelajaran selesai lewat kuis lulus ("dibaca" dan "dikuasai")?
 - T231: membuat rencana desain motivasi terpisah?
 - T152: isi lima butir "Intinya" untuk Privasi/Syarat (perlu redaksi dari pemilik).
+- T239: berapa lama data disimpan sebelum dihapus otomatis? Usul: laporan kirim notifikasi 90 hari, pemakaian AI 1 tahun, pesan AMIN 12 bulan, tautan bagikan yang tak pernah dibuka 1 tahun. Angka ini juga ditulis di halaman Privasi.
+- T240: batas jumlah simpanan per akun: 200 riwayat hitung dan 50 tautan bagikan? Usul: riwayat ke-201 menggeser yang paling lama; tautan ke-51 ditolak dengan pesan.
+- T242: perlukah bukti persetujuan tetap disimpan (tanpa nama, hanya kode acak) setelah akun dihapus? Usul: ya, untuk bukti hukum.
+- T245: siapa penyedia AI yang aktif sekarang, dan apa tautan resmi kebijakan datanya? Halaman Privasi tidak boleh menebak.
