@@ -2,7 +2,7 @@
 -- Latihan per bab T6 (spec 2026-12-13 9.2, 10.1 butir 5, 7, 9): lencana_didapat, kemajuan_lencana, bahan_lencana, lencana_pengguna, porsi_lencana,
 -- lencana di rekap_profil_saya dan profil_publik, unduh data saya, hapus akun.
 begin;
-select plan(30);
+select plan(29);
 
 insert into auth.users (id, email, raw_user_meta_data) values
   ('00000000-0000-0000-0000-0000000000e1', 'rahasia-e1@tes.local', '{}'),
