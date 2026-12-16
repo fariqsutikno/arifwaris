@@ -6,11 +6,13 @@ const CONTOH: Rute[] = [
   { layar: 'entriBaru', jenis: 'faq' }, { layar: 'review' }, { layar: 'peran' },
 ];
 test.each(CONTOH)('bolak-balik %o', rute => expect(bacaRute(tulisRute(rute))).toEqual(rute));
-test('hash kosong / tak dikenal / jenis tak sah → beranda', () => {
+test('hash kosong → beranda; alamat tak dikenal / jenis tak sah → tidakAda (bukan Beranda diam-diam)', () => {
   expect(bacaRute('')).toEqual({ layar: 'beranda' });
-  expect(bacaRute('#/konten/faq')).toEqual({ layar: 'beranda' });
-  expect(bacaRute('#/baru/bukan_jenis')).toEqual({ layar: 'beranda' });
-  expect(bacaRute('#/menu/bukan')).toEqual({ layar: 'beranda' });
+  expect(bacaRute('#/')).toEqual({ layar: 'beranda' });
+  expect(bacaRute('#/konten/faq')).toEqual({ layar: 'tidakAda' });
+  expect(bacaRute('#/baru/bukan_jenis')).toEqual({ layar: 'tidakAda' });
+  expect(bacaRute('#/menu/bukan')).toEqual({ layar: 'tidakAda' });
+  expect(bacaRute('#/entri')).toEqual({ layar: 'tidakAda' });
 });
 test('menu tanpa tab / tab bukan miliknya → tab bawaan', () => {
   expect(bacaRute('#/menu/aplikasi')).toEqual({ layar: 'menu', menu: 'aplikasi', tab: 'layar' });

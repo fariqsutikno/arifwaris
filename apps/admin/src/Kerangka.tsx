@@ -27,6 +27,7 @@ const LABEL_PERAN = { admin: 'Admin', penulis: 'Penulis', reviewer: 'Reviewer', 
 export function menuAktif(rute: Rute, jenisEntri: JenisKonten | null): KunciAktif {
   switch (rute.layar) {
     case 'beranda': case 'review': case 'ajuan': case 'peran': case 'aturan': case 'pengaturan': return rute.layar;
+    case 'tidakAda': return null;
     case 'menu': return rute.menu;
     case 'entriBaru': return menuUntukJenis(rute.jenis).kunci;
     case 'entri': return jenisEntri ? menuUntukJenis(jenisEntri).kunci : null;

@@ -1,5 +1,5 @@
 // Editor entri: memuat entri beserta semua revisinya, menampilkan isi sebagai form per jenis (FormKonten; admin juga
-// punya tab JSON sebagai bagian lanjutan) + PemilihRefs. Keadaan layar (bisa disunting, menunggu review, terkunci
+// punya tab JSON hanya di build pengembangan, KODE_MENTAH_TERSEDIA) + PemilihRefs. Keadaan layar (bisa disunting, menunggu review, terkunci
 // beserta alasannya, atau di Sampah) diputuskan keadaanSunting; di sini hanya ditampilkan sebagai banner dua jalur
 // ("tayang di web" & "perubahan Anda") dan satu tombol utama per peran: penulis "Kirim untuk review", admin
 // "Terbitkan sekarang", dengan "Simpan draf" sebagai tombol kedua dan satu baris keterangan beda keduanya. Suntingan pertama membuat salinan kerja, berikutnya memperbaruinya.
@@ -68,6 +68,9 @@ const ENTRI_BARU: EntriSunting = { revisiTerbitId: null, dihapus: false, dibuang
 
 // basis = revisi yang isinya dimuat ke form (revisiBasis). entriId null = entri baru yang belum pernah disimpan.
 interface Muatan { jenis: JenisKonten; slug: string | null; entriId: string | null; entri: EntriSunting; basis: RingkasanRevisi | null }
+
+// Tab JSON memperlihatkan bentuk data mentah (slug, id video, dst): bukan bahasa penulis, jadi hanya untuk pengembang.
+const KODE_MENTAH_TERSEDIA = import.meta.env.DEV;
 
 export function EditorEntri(props: { entriId: string; saatJenisDiketahui?: (jenis: JenisKonten) => void } | { jenis: JenisKonten; awal?: Kueri | undefined }) {
   const { repo, sesi, peran } = usePortal();
@@ -143,7 +146,7 @@ export function EditorEntri(props: { entriId: string; saatJenisDiketahui?: (jeni
     // ponytail: memuat semua entri untuk menemukan jenis/slug satu entri; ganti dengan repo.konten.bacaEntri(entriId) bila jumlah entri besar.
     const semua = await repo.konten.daftarEntri();
     const ringkasan = semua.find(e => e.entriId === entriId);
-    if (!ringkasan) throw new Error(`entri ${entriId} tidak ditemukan`);
+    if (!ringkasan) throw new Error('Entri ini tidak ditemukan. Mungkin sudah dihapus atau alamatnya keliru.');
     const entri: EntriSunting = {
       revisiTerbitId: ringkasan.revisiTerbitId, dihapus: ringkasan.dihapus, dibuang: ringkasan.dibuang, diarsipkan: ringkasan.diarsipkan,
       semuaRevisi: await repo.konten.daftarRevisi(entriId),
@@ -270,7 +273,14 @@ export function EditorEntri(props: { entriId: string; saatJenisDiketahui?: (jeni
     void jalankan(async () => { await repo.editorial.buangEntri(muatan!.entriId!, alasan); });
   }
 
-  if (!muatan || !bentuk || !keadaan) return galat ? <Alert variant="destructive" role="alert"><AlertDescription>{galat}</AlertDescription></Alert> : null;
+  if (!muatan || !bentuk || !keadaan) {
+    return galat ? (
+      <div className="grid max-w-md gap-2">
+        <Alert variant="destructive" role="alert"><AlertDescription>{galat}</AlertDescription></Alert>
+        <a className="text-sm text-primary underline-offset-4 hover:underline" href={tulisRute({ layar: 'beranda' })}>Kembali ke Beranda</a>
+      </div>
+    ) : null;
+  }
   const sekarang = new Date();
   const relatif = (iso: string) => waktuRelatif(iso, sekarang);
   const terakhir = muatan.entri.semuaRevisi.at(-1) ?? null;
@@ -283,6 +293,7 @@ export function EditorEntri(props: { entriId: string; saatJenisDiketahui?: (jeni
   const bolehKirim = !sibuk && (kotor || !!salinanKerjaId || !muatan.entriId);
   const cara = muatan.entriId && keadaan.jenis !== 'sampah' ? caraBuang(muatan.entri, { peran, userId: sesi.userId, namaDari }) : null;
   const adaArab = punyaVersiArab(muatan.jenis);
+  const adaJson = peran === 'admin' && KODE_MENTAH_TERSEDIA;
   const judul = muatan.slug ? judulEntri({ slug: muatan.slug, revisiTerakhir: muatan.basis }) : `${LABEL_ISI[muatan.jenis]} baru`;
   const revisiTayang = muatan.entri.semuaRevisi.find(r => r.id === muatan.entri.revisiTerbitId) ?? null;
   const dikembalikan = keadaan.jenis === 'sunting' && !salinanKerjaId && terakhir?.status === 'dikembalikan' && !terakhir.hapus && !terakhir.diabaikan ? terakhir : null;
@@ -347,13 +358,13 @@ export function EditorEntri(props: { entriId: string; saatJenisDiketahui?: (jeni
         <div className={pratinjau ? 'grid gap-4' : 'contents'}>
         <Card>
           <CardContent>
-            {adaArab || peran === 'admin' || muatan.entriId ? (
+            {adaArab || adaJson || muatan.entriId ? (
               <Tabs value={tab} onValueChange={gantiTab}>
                 <TabsList>
                   <TabsTrigger value="form">Bahasa Indonesia</TabsTrigger>
                   {adaArab ? <TabsTrigger value="arab">Bahasa Arab</TabsTrigger> : null}
                   {muatan.entriId ? <TabsTrigger value="riwayat">Riwayat</TabsTrigger> : null}
-                  {peran === 'admin' ? <TabsTrigger value="json">Kode mentah</TabsTrigger> : null}
+                  {adaJson ? <TabsTrigger value="json">Kode mentah</TabsTrigger> : null}
                 </TabsList>
                 <TabsContent value="form" className="grid gap-3 pt-2">{isiUtama}</TabsContent>
                 {adaArab ? <TabsContent value="arab" className="pt-2">{formKonten('arab')}</TabsContent> : null}
@@ -687,14 +698,19 @@ async function muatOpsi(repo: ReturnType<typeof usePortal>['repo']): Promise<Ops
 /** Tautan teks (aksi sekunder) untuk menyalin JSON entri ke papan klip. */
 function TautanSalin({ teks }: { teks: string }) {
   const [tersalin, setTersalin] = useState(false);
+  const [gagal, setGagal] = useState(false);
   const salin = async () => {
-    await navigator.clipboard.writeText(teks);
-    setTersalin(true);
-    setTimeout(() => setTersalin(false), 2000);
+    try {
+      await navigator.clipboard.writeText(teks);
+      setTersalin(true);
+      setTimeout(() => setTersalin(false), 2000);
+    } catch {
+      setGagal(true);
+    }
   };
   return (
     <button type="button" className="shrink-0 text-xs text-primary underline-offset-4 hover:underline" onClick={() => void salin()}>
-      {tersalin ? 'Tersalin' : 'Salin JSON'}
+      {tersalin ? 'Tersalin' : gagal ? 'Tidak bisa menyalin; blok teksnya lalu salin manual' : 'Salin JSON'}
     </button>
   );
 }

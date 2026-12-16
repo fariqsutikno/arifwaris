@@ -14,7 +14,7 @@ import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Kerangka } from './Kerangka';
 import { KonteksRepo, usePortal, type RepoPortal } from './repo';
-import { bacaRute, type Rute } from './rute';
+import { bacaRute, tulisRute, type Rute } from './rute';
 import { LayarMenu } from './layar/DaftarKonten';
 import { EditorEntri } from './layar/EditorEntri';
 import { Beranda } from './layar/Beranda';
@@ -135,10 +135,22 @@ function IsiRute({ rute, saatJenisEntri }: { rute: Rute; saatJenisEntri: (jenis:
   if (rute.layar === 'entriBaru') return <EditorEntri key={`baru-${rute.jenis}-${JSON.stringify(rute.kueri ?? {})}`} jenis={rute.jenis} awal={rute.kueri} />;
   if (rute.layar === 'review') return <AntreanReview />;
   if (rute.layar === 'ajuan') return <AjuanSaya />;
-  if (rute.layar === 'peran') return peran === 'admin' ? <KelolaPeran /> : <p>Hanya admin.</p>;
+  if (rute.layar === 'peran') return peran === 'admin' ? <KelolaPeran /> : <PesanLayar judul="Khusus admin" isi="Layar ini hanya bisa dibuka admin." />;
   if (rute.layar === 'aturan') return <AturanPengecoh />;
-  if (rute.layar === 'pengaturan') return peran === 'admin' ? <PengaturanFitur /> : <p>Hanya admin.</p>;
+  if (rute.layar === 'pengaturan') return peran === 'admin' ? <PengaturanFitur /> : <PesanLayar judul="Khusus admin" isi="Layar ini hanya bisa dibuka admin." />;
+  if (rute.layar === 'tidakAda') return <PesanLayar judul="Halaman tidak ditemukan" isi="Alamat ini tidak dikenal. Mungkin tautannya keliru atau sudah berubah." />;
   return <Beranda />;
+}
+
+/** Pesan satu layar dengan jalan pulang ke Beranda (rute tak dikenal, layar khusus admin). */
+function PesanLayar({ judul, isi }: { judul: string; isi: string }) {
+  return (
+    <div className="grid max-w-md gap-2" role="status">
+      <h2 className="text-lg font-semibold">{judul}</h2>
+      <p className="text-sm text-muted-foreground">{isi}</p>
+      <a className="text-sm text-primary underline-offset-4 hover:underline" href={tulisRute({ layar: 'beranda' })}>Kembali ke Beranda</a>
+    </div>
+  );
 }
 
 // Logo Google resmi (lucide tidak menyediakan ikon merek).

@@ -1,6 +1,6 @@
 // Tes KelolaPeran: tabel nama+email+peran, form "Beri peran" menambah baris, email tak dikenal menampilkan
 // pesan tanpa mengubah tabel, "Cabut" (window.confirm) menghapus baris dan tombolnya nonaktif untuk diri
-// sendiri; plus Portal merender "hanya admin" untuk non-admin di rute #/peran.
+// sendiri; plus Portal merender pesan khusus admin untuk non-admin di rute #/peran.
 import { fireEvent, render, screen, waitForElementToBeRemoved, within } from '@testing-library/react';
 import { expect, test, vi } from 'vitest';
 import { buatMemori } from '@waris/data';
@@ -110,5 +110,14 @@ test('rute #/peran untuk non-admin → "hanya admin"', async () => {
   m.daftarkanPengguna({ userId: 'u-rev', email: 'rev@x.id', nama: 'Ustadz' });
   location.hash = '#/peran';
   render(<Portal repo={m} />);
-  await screen.findByText(/hanya admin/i);
+  await screen.findByText(/hanya bisa dibuka admin/i);
+  expect(screen.getByRole("link", { name: "Kembali ke Beranda" })).toBeTruthy();
+});
+
+test('alamat tak dikenal → "Halaman tidak ditemukan" dengan tautan ke Beranda', async () => {
+  const m = siapkan();
+  location.hash = '#/baru/xyz';
+  render(<Portal repo={m} />);
+  await screen.findByText('Halaman tidak ditemukan');
+  expect(screen.getByRole('link', { name: 'Kembali ke Beranda' })).toBeTruthy();
 });
