@@ -49,7 +49,8 @@ export function BabakKisah({ kasus, babak, ubah, kirim, terbuka, saatBuka, saatT
       </div>
       <div className="tubuh">
         <p data-testid="narasi">{narasi(kasus, babak, nama, pemilik)}</p>
-        <div className="mini-pohon"><PohonKecil kasus={kasus} babak={babak} /></div>
+        {/* Cerita dulu, pohon dilipat di bawahnya (PRK-004): yang dicari di Periksa adalah kisahnya. */}
+        <details className="mini-pohon"><summary>{t('hitung.periksa.lihat_pohon_babak')}</summary><PohonKecil kasus={kasus} babak={babak} /></details>
       </div>
       {terbuka && <Sunting kasus={kasus} babak={babak} ubah={ubah} kirim={kirim} saatTutup={saatTutup} />}
     </article>

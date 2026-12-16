@@ -347,7 +347,7 @@ export function Aplikasi() {
           saatMasuk={masukGoogle} />
         : rute.halaman === 'belajar' ? <Belajar />
         : rute.halaman === 'materi' ? <Materi slug={rute.slug} />
-        : rute.halaman === 'contoh' ? <ContohJadi slug={rute.slug} indeks={rute.indeks} />
+        : rute.halaman === 'contoh' ? <ContohJadi slug={rute.slug} indeks={rute.indeks} saatUbahSendiri={bukaContohAmin} />
         : rute.halaman === 'latihan' ? <Latihan tab={rute.tab} paket={rute.paket} kasusSekarang={kasus} saatKerjakan={soal => kerjakanSoal(soal)} />
         : rute.halaman === 'peringkat' ? <Peringkat sesi={sesi} repo={repoAkun} />
         : rute.halaman === 'amin' ? <PercakapanAmin sesi={sesi} repoAkun={repoAkun} saatMasuk={masukGoogle} />

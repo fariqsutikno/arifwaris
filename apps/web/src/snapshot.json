@@ -33616,6 +33616,20 @@
    "id": "Lanjutkan",
    "ar": null,
    "versiTerbit": 873
+  },
+  {
+   "kunci": "belajar.ubah_sendiri_di_lab",
+   "halaman": "belajar",
+   "id": "Ubah sendiri di Lab",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.periksa.lihat_pohon_babak",
+   "halaman": "hitung",
+   "id": "Lihat pohon keluarga babak ini",
+   "ar": null,
+   "versiTerbit": 873
   }
  ]
 }

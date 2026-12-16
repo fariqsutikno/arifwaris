@@ -29,6 +29,8 @@
 .ikon-bawah{display:inline-flex;transform:rotate(-90deg)}
 .ubah-panel{display:flex;flex-direction:column;gap:12px}
 /* Pohon kecil selebar kartu (di bawah kalimat), tata letak sama dengan pohon samping; kotak diperkecil, keterangan meninggal di bawah nama. */
+details.mini-pohon>summary{cursor:pointer;font-size:14px;font-weight:600;color:var(--ink-muted);padding:6px 0;list-style-position:inside}
+details.mini-pohon[open]>summary{margin-bottom:6px}
 .mini-pohon .pohon{--lebar-node:128px;--jarak-node:14px;padding:18px 10px 22px;gap:52px}
 .mini-pohon .pohon-baris{row-gap:14px}
 .mini-pohon .node-orang{gap:3px;padding:7px 8px;cursor:default}

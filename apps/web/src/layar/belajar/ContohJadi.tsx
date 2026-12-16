@@ -15,7 +15,7 @@ import { Ikon } from '../../ui/Ikon';
 import { Hasil } from '../Hasil';
 import { pelajaranPratinjau } from './pratinjauMateri';
 
-export function ContohJadi({ slug, indeks }: { slug: string; indeks: number }) {
+export function ContohJadi({ slug, indeks, saatUbahSendiri }: { slug: string; indeks: number; saatUbahSendiri?: (kasus: Kasus) => void }) {
   const pelajaran = cariPelajaran(slug) ?? pelajaranPratinjau(slug);
   const blok = pelajaran?.blok[indeks];
   const kasus = blok?.jenis === 'kasus' ? kasusDariSoal(blok.kasus) : blok?.jenis === 'kasusBerkas' ? bacaKasusMateri(blok.berkas) : undefined;
@@ -36,7 +36,9 @@ export function ContohJadi({ slug, indeks }: { slug: string; indeks: number }) {
     .map(potongan => ('teks' in potongan ? potongan.teks ?? '' : '')).join('');
   const nomorPelajaran = `${pelajaran.modul}.${pelajaran.urutan}`;
   const asal = judulBagian ? t('belajar.contoh_dari_pelajaran_judul', { pelajaran: nomorPelajaran, judul: judulBagian }) : t('belajar.contoh_dari_pelajaran', { pelajaran: nomorPelajaran });
-  const pita = <>{asal} <a className="tautan-hero" href={tautanBelajar(slug)}>{t('belajar.kembali_ke_pelajaran')}</a></>;
+  // Jembatan dua arah (PRK-005): dari contoh bisa lanjut mengubahnya sendiri di Lab, sebagai kasus baru; contoh asli tak berubah.
+  const pita = <>{asal} <a className="tautan-hero" href={tautanBelajar(slug)}>{t('belajar.kembali_ke_pelajaran')}</a>
+    {saatUbahSendiri && <> <button type="button" className="tautan-hero" onClick={() => saatUbahSendiri(kasus)}>{t('belajar.ubah_sendiri_di_lab')}</button></>}</>;
   return <KasusContoh key={`${slug}/${indeks}`} slug={slug} indeks={indeks} awal={kasus} pita={pita} />;
 }
 

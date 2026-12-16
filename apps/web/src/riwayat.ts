@@ -68,13 +68,19 @@ export function labelSumber(sumber: SumberRiwayat): string {
   }
 }
 
+/** Kerabat jauh (dzawil arham) tak punya kunci isian baku; judulnya memakai nama yang diisi, bukan "Belum ada ahli waris" (PRK-005). */
+function namaKerabat(kasus: Kasus): string {
+  const { graf } = kasus;
+  return Object.values(graf.orang).filter(orang => orang.id !== graf.idPewaris && !orang.penghubung && orang.nama).map(orang => orang.nama).join(t('hitung.teks'));
+}
+
 /** "Istri, 2 Anak perempuan, Ayah" dan "Rp 120.000.000" (atau "Data belum lengkap"). */
 export function ringkasKasus(kasus: Kasus): { judul: string; keterangan: string; lengkap: boolean } {
   const isian = hitungIsian(kasus.graf, kasus.graf.idPewaris);
   const judul = Object.entries(isian).map(([kunci, daftar]) => {
     const label = LABEL_SEHARI[kunci as KunciAhliWaris] ?? jenisDari(kunci as KunciAhliWaris)?.label ?? kunci;
     return daftar!.length > 1 ? `${angka(String(daftar!.length))} ${label}` : label;
-  }).join(t('hitung.teks')) || t('hitung.belum_ada_ahli_waris');
+  }).join(t('hitung.teks')) || namaKerabat(kasus) || t('hitung.belum_ada_ahli_waris');
   if (langkahTerjauh(kasus) !== LANGKAH_HASIL) return { judul, keterangan: t('hitung.data_belum_lengkap'), lengkap: false };
   const munasakhat = perluPeriksaCerita(kasus) ? t('hitung.penutup.ada_kondisi_khusus') : '';
   return { judul, keterangan: `${t('hitung.kasusmu_dibagi', { jumlah: formatRupiah(hitungTirkah(kasus.tirkah).jejak.bersih) })}${munasakhat}`, lengkap: true };
