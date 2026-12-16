@@ -823,8 +823,10 @@ Format baris selesai: `- [x] Txxx ... — commit abc1234 · cek: #/rute langkah 
 - [x] T250 Gerbang / saat memuat / Layar "Belum punya akses" / Keamanan sisi klien/hosting — ADM-001, ADM-002, ADM-003 — commit b80bfff2 · cek: portal #/ saat memuat menampilkan 'Menyiapkan konten terbaru…'; akun tanpa peran melihat email + 'Keluar dan pakai akun lain'; header di apps/admin/vercel.json (👀 curl -I sesudah deploy)
 - [x] T251 Kelola peran #/peran / Antrean review, butir teks aplikasi / Antrean review — ADM-004, ADM-005, ADM-006 — sebagian, commit 3c4d907f · cek: #/peran ubah dropdown peran orang lain ke Admin: muncul konfirmasi; antrean review tetap tampil bila ada revisi yatim, dengan peringatan
   Selesai: ADM-004, ADM-006. Sisa: ADM-005 (tautan butir teks aplikasi ke layar/teks yang tepat + 'Tampil di'): peta kunci diksi ke layar belum ada di portal dan kunci teknis tak boleh tampil; butuh rancangan.
-- [~] T252 Gerbang login — ADM-007, ADM-008, ADM-009
-- [ ] T253 main.tsx / Seluruh portal / Judul halaman — ADM-010, ADM-011, ADM-012
+- [x] T252 Gerbang login — ADM-007, ADM-008, ADM-009 — sebagian, commit 8f8a7c21 · cek: buka portal tanpa masuk: judul tab 'Portal Konten' + ikon; buka #/review lewat tautan lalu masuk Google: kembali ke #/review
+  Selesai: ADM-008, ADM-009. Sisa 👀: ADM-007 (cincin fokus tombol Google: laporan menduga artefak jendela tak berfokus; cek manual Tab di jendela aktif).
+- [x] T253 main.tsx / Seluruh portal / Judul halaman — ADM-010, ADM-011, ADM-012 — sebagian, commit 94d54558 · cek: jalankan portal tanpa VITE_SUPABASE_URL: pesan ramah di tengah layar
+  Selesai: ADM-010. Sisa [!]: ADM-011 (tombol sekunder admin jadi link/teks, ±10 file) dan ADM-012 (judul ganda; ganti tab jadi 'Teks layar') ikut keputusan T255/T265 (pola konfirmasi dan gaya admin) supaya tak dikerjakan dua kali.
 - [ ] T254 Beranda / Beranda, daftar — ADM-013, ADM-014, ADM-015
 - [ ] T255 🧠 Semua layar yang mengonfirmasi / Kembalikan massal/daftar / Antrean/editor, AksiReview — ADM-016, ADM-017, ADM-018
 - [ ] T256 🧠 Antrean review & editor / Aturan pengecoh / Editor entri (materi panjang) — ADM-019, ADM-020, ADM-021
