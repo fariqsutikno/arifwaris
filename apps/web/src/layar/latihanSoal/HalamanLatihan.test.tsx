@@ -8,6 +8,7 @@ import { cariSoal } from '../../bank/soalBank';
 import { simpanDetikAktif, simpanIsianSoal } from '../../isianSoal';
 import { daftarModul, daftarSoalHitung } from '../../konten/sumber';
 import { catatLatihan } from '../../progres';
+import { simpanSesiKuisTertunda, bacaSesiKuisTertunda } from './sesiKuisLokal';
 import { HalamanLatihan } from './HalamanLatihan';
 
 beforeEach(() => { localStorage.clear(); aturAkunLokal(null); window.location.hash = ''; });
@@ -71,6 +72,42 @@ describe('kartu Lanjutkan: posisi dan waktu', () => {
     const { container } = tampil();
     expect(container.textContent).toMatch(/Lanjut di kolom \S+/);
     expect(screen.getByText('Waktu aktif 1:05')).toBeTruthy();
+  });
+});
+
+describe('kartu Lanjutkan kuis', () => {
+  const sesiTertunda = { idSesi: 'u1', paket: 'bab-4', modulTerkunci: 3, mode: 'langsung' as const, kodeSoal: ['K-1', 'K-2', 'K-3', 'K-4'], pilihan: [0, 1, null, null], posisi: 2, diubahPada: Date.now() };
+  it('menampilkan bab, jenis, progres, "Lanjut di soal n dari m" dan tautan lanjut', () => {
+    simpanSesiKuisTertunda(sesiTertunda);
+    tampil();
+    expect(screen.getByRole('heading', { name: 'Lanjutkan' })).toBeTruthy();
+    expect(screen.getByText('Kuis')).toBeTruthy();
+    expect(screen.getByRole('img', { name: '2 dari 4 soal terjawab' })).toBeTruthy();
+    expect(document.querySelector('.ls-lanjut-status')!.textContent).toBe('Lanjut di soal 3 dari 4');
+    expect(screen.getByRole('link', { name: 'Lanjutkan' }).getAttribute('href')).toBe('#/latihan/kuis/bab-4/lanjut');
+  });
+  it('Buang menghapus sesi tertunda dan Urungkan mengembalikannya', () => {
+    simpanSesiKuisTertunda(sesiTertunda);
+    tampil();
+    fireEvent.click(screen.getByRole('button', { name: /^Buang .* dari Lanjutkan$/ }));
+    expect(bacaSesiKuisTertunda()).toEqual([]);
+    fireEvent.click(screen.getByRole('button', { name: 'Urungkan' }));
+    expect(bacaSesiKuisTertunda()).toHaveLength(1);
+  });
+});
+
+describe('akun: tingkat bab dari server', () => {
+  it('rekap server menentukan tingkat bab yang tampil', async () => {
+    const dasar3 = { modul: 3, selesai: 3, mandiri: { dasar: 3, menengah: 0, sulit: 0 }, dicoba: { dasar: 3, menengah: 0, sulit: 0 }, kuisTerbaik: null, kuisJumlah: 0, terakhirPada: null };
+    const repo = { pengguna: { bacaRekapLatihan: async () => ({ perModul: [dasar3], rekor: [], capaianBab: [] }) } };
+    render(<HalamanLatihan kasusSekarang={null} sesi={{ userId: 'u', email: 'a@b.c' }} repo={repo as never} saatKerjakan={() => {}} muatBank={() => buatBankSampel()} sekarang={() => Date.now()} />);
+    await waitFor(() => expect(document.querySelectorAll('.ls-daftar > li')[2]!.textContent).toContain('Paham'));
+    expect(document.querySelectorAll('.ls-daftar > li')[3]!.textContent).not.toContain('Paham');
+  });
+  it('gagal memuat dari server: layar tetap memakai data perangkat', async () => {
+    const repo = { pengguna: { bacaRekapLatihan: async () => { throw new Error('mati'); } } };
+    render(<HalamanLatihan kasusSekarang={null} sesi={{ userId: 'u', email: 'a@b.c' }} repo={repo as never} saatKerjakan={() => {}} muatBank={() => buatBankSampel()} sekarang={() => Date.now()} />);
+    expect(document.querySelectorAll('.ls-daftar > li')).toHaveLength(15);
   });
 });
 

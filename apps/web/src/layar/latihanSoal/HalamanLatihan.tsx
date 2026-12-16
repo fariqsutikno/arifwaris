@@ -1,10 +1,12 @@
 // Layar Latihan (`#/latihan`, spec 2026-12-13 §4): hero "Beri aku soal" + kotak nomor soal, Lanjutkan (soal hitung terputus),
 // daftar 15 bab dengan tingkat penguasaan. Satu pintu memulai latihan: dialog Beri aku soal. Soal dibuka lewat `saatKerjakan`
 // (kalkulator mode Belajar), kuis lewat alamat paketnya.
-// Menyusul: Soal hari ini (T7), kartu Lanjutkan kuis dan halaman bab/Riwayat (T3).
+// Lanjutkan memuat soal hitung dan sesi kuis terputus. Akun: tingkat bab digabung dengan rekap server (useRekapServer).
+// Menyusul: Soal hari ini (T7).
 
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { PENDEK_MODUL, type SoalHitung } from '@waris/content';
+import type { Sesi } from '@waris/data';
 import { ATURAN_TINGKAT_BAB } from '@waris/latihan';
 import { cariSoal } from '../../bank/soalBank';
 import { muatBankSoal } from '../../bank/klienBank';
@@ -14,10 +16,11 @@ import { daftarModul, daftarPelajaran } from '../../konten/sumber';
 import type { Kasus } from '../../kasus';
 import { bacaAktivitas, simpanPilihan } from '../../preferensi';
 import { bacaProgresLatihan } from '../../progres';
-import { tautanLatihan } from '../../rute';
+import { tautanLatihan, tautanRiwayatLatihan } from '../../rute';
 import { useCahayaIkutKursor } from '../../ui/sorotan';
 import { ambilPesanTitipan, simpanPengaturanKerja, type PengaturanKerja } from './pengaturanKerja';
 import { Toast, type IsiToast } from '../../ui/Toast';
+import type { RepoAkun } from '../../akun/sinkron';
 import { t } from '../../terjemah';
 import { KonfirmasiKasusBaru } from '../KonfirmasiKasusBaru';
 import { soalTerputus } from '../belajar/statusSoal';
@@ -32,13 +35,20 @@ import { MeterBab } from './MeterBab';
 import { artiTingkatBab, namaTingkatBab } from './teksTingkat';
 import { paketKuis } from './paketKuis';
 import { bacaPenguasaanPerangkat } from './penguasaanPerangkat';
+import { gabungDenganServer } from './penguasaanAkun';
+import { KartuLanjutKuis } from './KartuLanjutKuis';
+import { bacaSesiKuisTertunda, hapusSesiKuisTertunda, simpanSesiKuisTertunda, type SesiKuisTertunda } from './sesiKuisLokal';
+import { useRekapServer } from './useDataAkun';
 
-/** USULAN spec 2026-12-13 §4 butir 2: paling banyak 6 kartu Lanjutkan; sisanya menunggu halaman Riwayat (T3). */
+/** USULAN spec 2026-12-13 §4 butir 2: paling banyak 6 kartu Lanjutkan; sisanya di Riwayat (saringan Belum selesai). */
 const KARTU_LANJUT_MAKS = 6;
 const KUNCI_MODE_PEMBAHASAN = 'mode-pembahasan';
 
 interface Props {
   kasusSekarang: Kasus | null;
+  /** Akun: tingkat bab dibaca juga dari server. Tamu: kosong. */
+  sesi?: Sesi | null | undefined;
+  repo?: RepoAkun | null | undefined;
   saatKerjakan: (soal: SoalHitung) => void;
   /** Disuntik uji; bawaan = klien bank. */
   muatBank?: typeof muatBankSoal;
@@ -55,14 +65,15 @@ function riwayatPengguna(): RiwayatPengguna {
   };
 }
 
-export function HalamanLatihan({ kasusSekarang, saatKerjakan, muatBank = muatBankSoal, sekarang = Date.now }: Props) {
+export function HalamanLatihan({ kasusSekarang, sesi, repo, saatKerjakan, muatBank = muatBankSoal, sekarang = Date.now }: Props) {
   const hero = useRef<HTMLElement>(null);
   useCahayaIkutKursor(hero);
   // Header transparan melayang di atas hero gelap (sama seperti Belajar).
   useEffect(() => { document.body.classList.add('layar-beranda'); return () => document.body.classList.remove('layar-beranda'); }, []);
 
   const [versi, setVersi] = useState(0);
-  const ringkasan = useMemo(bacaPenguasaanPerangkat, [versi]);
+  const rekapServer = useRekapServer(sesi, repo);
+  const ringkasan = useMemo(() => gabungDenganServer(bacaPenguasaanPerangkat(), rekapServer), [versi, rekapServer]);
   const [dialog, setDialog] = useState(false);
   const [toast, setToast] = useState<IsiToast | null>(() => { const teks = ambilPesanTitipan(); return teks ? { teks } : null; });
   const [menunggu, setMenunggu] = useState<SoalHitung | null>(null);
@@ -74,8 +85,13 @@ export function HalamanLatihan({ kasusSekarang, saatKerjakan, muatBank = muatBan
   const waktuSekarang = sekarang();
 
   const isian = bacaSemuaIsianSoal();
-  const terputus = soalTerputus(Object.keys(isian).map(cariSoal).filter((soal): soal is SoalHitung => soal !== undefined), bacaProgresLatihan('hitung'), isian)
-    .slice(0, KARTU_LANJUT_MAKS);
+  const terputusHitung = soalTerputus(Object.keys(isian).map(cariSoal).filter((soal): soal is SoalHitung => soal !== undefined), bacaProgresLatihan('hitung'), isian);
+  const terputusKuis = bacaSesiKuisTertunda();
+  // Soal hitung dan sesi kuis bercampur, terbaru dulu.
+  const kartuLanjut = [
+    ...terputusHitung.map(soal => ({ jenis: 'hitung' as const, soal, waktu: isian[soal.kode]!.diubahPada })),
+    ...terputusKuis.map(kuis => ({ jenis: 'kuis' as const, kuis, waktu: kuis.diubahPada })),
+  ].sort((a, b) => b.waktu - a.waktu).slice(0, KARTU_LANJUT_MAKS);
 
   // Soal yang akan dibuka; bila kalkulator sedang memuat kasus lain, tanya dulu (sama dengan TombolBukaKasus).
   const bukaSoal = (soal: SoalHitung, kerja?: PengaturanKerja) => {
@@ -98,6 +114,15 @@ export function HalamanLatihan({ kasusSekarang, saatKerjakan, muatBank = muatBan
         setToast(null);
         setVersi(nilai => nilai + 1);
       } },
+    });
+  };
+
+  const buangKuis = (kuis: SesiKuisTertunda) => {
+    hapusSesiKuisTertunda(kuis.paket);
+    setVersi(nilai => nilai + 1);
+    setToast({
+      teks: t('latihan.lanjut_dihapus'),
+      aksi: { label: t('hasil.simpan.urungkan'), saat: () => { simpanSesiKuisTertunda(kuis); setToast(null); setVersi(nilai => nilai + 1); } },
     });
   };
 
@@ -141,13 +166,16 @@ export function HalamanLatihan({ kasusSekarang, saatKerjakan, muatBank = muatBan
       </header>
 
       <div className="ls-isi">
-        {terputus.length > 0 && (
+        {kartuLanjut.length > 0 && (
           <section className="ls-bagian" aria-labelledby="ls-judul-lanjut">
-            <div className="ls-kepala"><h2 id="ls-judul-lanjut">{t('latihan.lanjutkan_judul')}</h2></div>
-            <div className="ls-lanjut" style={{ ['--n' as string]: terputus.length }}>
-              {terputus.map(soal => (
-                <KartuLanjut key={soal.kode} soal={soal} isian={isian[soal.kode]!} kolom={kolomLanjutDariSoal(soal, isian[soal.kode]!.isian)} sekarang={waktuSekarang} saatLanjut={() => bukaSoal(soal)} saatBuang={() => buang(soal)} />
-              ))}
+            <div className="ls-kepala">
+              <h2 id="ls-judul-lanjut">{t('latihan.lanjutkan_judul')}</h2>
+              {terputusHitung.length + terputusKuis.length > KARTU_LANJUT_MAKS && <a href={tautanRiwayatLatihan()}>{t('latihan.lanjut_semua_riwayat')}</a>}
+            </div>
+            <div className="ls-lanjut" style={{ ['--n' as string]: kartuLanjut.length }}>
+              {kartuLanjut.map(kartu => (kartu.jenis === 'kuis'
+                ? <KartuLanjutKuis key={`kuis-${kartu.kuis.paket}`} sesi={kartu.kuis} sekarang={waktuSekarang} saatBuang={() => buangKuis(kartu.kuis)} />
+                : <KartuLanjut key={kartu.soal.kode} soal={kartu.soal} isian={isian[kartu.soal.kode]!} kolom={kolomLanjutDariSoal(kartu.soal, isian[kartu.soal.kode]!.isian)} sekarang={waktuSekarang} saatLanjut={() => bukaSoal(kartu.soal)} saatBuang={() => buang(kartu.soal)} />))}
             </div>
           </section>
         )}
