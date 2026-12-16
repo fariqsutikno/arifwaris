@@ -159,9 +159,29 @@ export interface RekapLatihanServer {
     kuisTerbaik: number | null; kuisJumlah: number; terakhirPada: string | null;
   }>;
   rekor: Array<{ modul: number; tingkat: TingkatSoalServer; rekor: number; rata: number; dari: number }>;
+  /** Soal hitung selesai per tingkat menurut predikat (bukan per bab: soal berlabel dua bab dihitung sekali). */
+  perTingkat: Array<{ tingkat: TingkatSoalServer; mandiri: number; petunjuk: number; dibuka: number }>;
+  /** Soal selesai per tanggal (zona profil), 12 minggu terakhir; `tanggal` = YYYY-MM-DD. */
+  perHari: Array<{ tanggal: string; jumlah: number }>;
   /** Tingkat tertinggi yang pernah dicapai per bab (`capaian_bab`); tidak pernah turun. */
   capaianBab: Array<{ modul: number; tingkat: 1 | 2 | 3 | 4; dicapaiPada: string }>;
 }
+export type DimensiKecakapanServer = 'kaidah' | 'hisab' | 'prosedur' | 'kelancaran';
+/** `rekap_profil_saya` (spec §9.1): rekap latihan + kecakapan + Minggu ini + rekor pribadi, khusus pemilik. */
+export interface RekapProfilSaya {
+  rekap: RekapLatihanServer;
+  kecakapan: Array<{ dimensi: DimensiKecakapanServer; status: 0 | 1 | 2 | 3; jumlahSoal: number }>;
+  /** Tujuh hari terakhir termasuk hari ini (zona profil) dan pembandingnya; persen null = belum ada soal. */
+  mingguIni: {
+    soal: number; soalLalu: number; persenMandiri: number | null; persenMandiriLalu: number | null; xp: number; xpLalu: number;
+    /** Tanggal (YYYY-MM-DD) hari berlatih di jendela; `hariIni` = tanggal hari ini menurut zona profil. */
+    hari: string[]; hariLalu: number; hariIni: string;
+  };
+  rekorPribadi: { streakTerpanjang: number; sulitTercepat: { detik: number; modul: number } | null; kuisPenuh: number };
+}
+/** Satu baris `sekitar_saya`: peringkat pekan ini di sekitar pemanggil (2 di atas, saya, 2 di bawah). */
+export interface BarisSekitar { peringkat: number; namaTampilan: string; xp: number; saya: boolean }
+
 /** Satu baris `riwayat_latihan_saya`: soal hitung (predikat null = belum selesai) atau sesi kuis (`soalId` = id sesi). */
 export interface BarisRiwayatServer {
   jenis: 'hitung' | 'kuis'; soalId: string; modul: number[]; tingkat: TingkatSoalServer | null; predikat: 'mandiri' | 'petunjuk' | 'dibuka' | null;
@@ -175,7 +195,11 @@ export interface PersetujuanSaya { jenis: JenisPersetujuan; versi: number; setuj
 export const GALAT_AKUN_PENULIS = 'AKUN_PENULIS';
 
 /** Profil untuk papan peringkat (spec tahap 5). Tanpa baris = tidak ikut papan, zona Asia/Jakarta. */
+export const PERAN_PROFIL = ['pelajar', 'mahasiswa', 'dosen', 'praktisi_hukum', 'karyawan', 'lainnya'] as const;
+export type PeranProfil = (typeof PERAN_PROFIL)[number];
 export interface Profil {
+  /** Identitas profil (spec §9.3); kosong = belum diisi. `publik` belum diubah dari klien sampai T5 (persetujuan P7). */
+  namaLengkap?: string | null; namaPengguna?: string | null; peran?: PeranProfil | null; institusi?: string | null; bio?: string | null;
   namaTampilan: string; ikutPapanPeringkat: boolean; tampilkanAvatar: boolean; zonaWaktu: string;
   /** Sakelar push per jenis (bawaan menyala di server); tidak ada = tidak diubah. */
   pushStreak?: boolean; pushPeringkat?: boolean;
@@ -222,6 +246,12 @@ export interface RepositoriPengguna {
   bacaRekapLatihan(): Promise<RekapLatihanServer>;
   /** Terbaru dulu; halaman berikutnya = `sebelum` diisi `waktu` baris terakhir. Melempar 'belum masuk' bila tanpa sesi. */
   bacaRiwayatLatihan(sebelum?: string, batas?: number): Promise<BarisRiwayatServer[]>;
+  /** Melempar 'belum masuk' bila tanpa sesi. */
+  bacaRekapProfil(): Promise<RekapProfilSaya>;
+  /** Kosong bila bukan peserta papan atau belum ber-XP pekan ini. */
+  bacaSekitarSaya(): Promise<BarisSekitar[]>;
+  /** Nama yang sah, tidak terlarang, dan tidak dipakai orang lain (nama milik sendiri tetap tersedia). */
+  namaPenggunaTersedia(nama: string): Promise<boolean>;
   /** Jawaban satu sesi kuis (untuk membuka hasilnya dari Riwayat di perangkat lain). `indeksPilihan` null = tidak dijawab. */
   bacaJawabanKuis(idSesi: string): Promise<Array<{ soalKode: string; indeksPilihan: number | null }>>;
   /** `versi` = versi kebijakan yang dibaca saat memilih. Menarik persetujuan (setuju = false) langsung berlaku di server. */

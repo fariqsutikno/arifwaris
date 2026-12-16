@@ -3,7 +3,7 @@
 import type { JenisKonten } from '@waris/content';
 import type { BarisTerbitMentah } from '../saring.js';
 import type {
-  BarisPercobaanServer, BarisRiwayatServer, DiksiTerbit, JejakEntri, ProgresBelajar, ProgresLatihan, RingkasanEntri, RingkasanKunciDiksi, RingkasanRevisi, RingkasanRevisiDiksi, RiwayatTersimpan, RekapLatihanServer,
+  BarisPercobaanServer, BarisRiwayatServer, DiksiTerbit, JejakEntri, ProgresBelajar, ProgresLatihan, RingkasanEntri, RingkasanKunciDiksi, RingkasanRevisi, RingkasanRevisiDiksi, RiwayatTersimpan, RekapLatihanServer, RekapProfilSaya,
 } from '../antarmuka.js';
 
 type Baris = Record<string, any>;
@@ -76,10 +76,27 @@ export const keRekapLatihan = (baris: Baris): RekapLatihanServer => ({
     modul: m.modul, selesai: m.selesai, mandiri: m.mandiri, dicoba: m.dicoba, kuisTerbaik: m.kuis_terbaik ?? null, kuisJumlah: m.kuis_jumlah ?? 0, terakhirPada: m.terakhir_pada ?? null,
   })),
   rekor: (baris.rekor ?? []).map((r: Baris) => ({ modul: r.modul, tingkat: r.tingkat, rekor: r.rekor, rata: r.rata, dari: r.dari })),
+  perTingkat: baris.per_tingkat ?? [],
+  perHari: baris.per_hari ?? [],
   capaianBab: (baris.capaian_bab ?? []).map((c: Baris) => ({ modul: c.modul, tingkat: c.tingkat, dicapaiPada: c.dicapai_pada })),
 });
 
 export const keBarisRiwayatLatihan = (baris: Baris): BarisRiwayatServer => ({
   jenis: baris.jenis, soalId: baris.soal_id, modul: baris.modul ?? [], tingkat: baris.tingkat ?? null, predikat: baris.predikat ?? null,
   detikAktif: baris.detik_aktif ?? null, waktu: baris.waktu, jumlahSoal: baris.jumlah_soal ?? null, persen: baris.persen ?? null,
+});
+
+/** `rekap_profil_saya` (jsonb) → bentuk antarmuka. */
+export const keRekapProfil = (baris: Baris): RekapProfilSaya => ({
+  rekap: keRekapLatihan(baris.rekap ?? {}),
+  kecakapan: (baris.kecakapan ?? []).map((k: Baris) => ({ dimensi: k.dimensi, status: k.status, jumlahSoal: k.jumlah_soal })),
+  mingguIni: {
+    soal: baris.minggu_ini.soal, soalLalu: baris.minggu_ini.soal_lalu, persenMandiri: baris.minggu_ini.persen_mandiri ?? null,
+    persenMandiriLalu: baris.minggu_ini.persen_mandiri_lalu ?? null, xp: baris.minggu_ini.xp ?? 0, xpLalu: baris.minggu_ini.xp_lalu ?? 0,
+    hari: baris.minggu_ini.hari ?? [], hariLalu: baris.minggu_ini.hari_lalu ?? 0, hariIni: baris.minggu_ini.hari_ini,
+  },
+  rekorPribadi: {
+    streakTerpanjang: baris.rekor_pribadi.streak_terpanjang ?? 0, kuisPenuh: baris.rekor_pribadi.kuis_penuh ?? 0,
+    sulitTercepat: baris.rekor_pribadi.sulit_tercepat ?? null,
+  },
 });

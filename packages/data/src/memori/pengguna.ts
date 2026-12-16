@@ -64,7 +64,18 @@ export function buatMemoriPengguna(bersama: MemoriBersama): {
         dimulaiPadaKlien: baris.dimulaiPada, diterimaPada: baris.diterimaPada, versi: {} }));
     },
     // Rekap dan riwayat dihitung SQL dari percobaan_soal (diuji pgTAP); memori hanya menyediakan bentuk kosong.
-    async bacaRekapLatihan() { pemilik(); return { perModul: [], rekor: [], capaianBab: [] }; },
+    async bacaRekapLatihan() { pemilik(); return { perModul: [], rekor: [], perTingkat: [], perHari: [], capaianBab: [] }; },
+    async bacaRekapProfil() {
+      pemilik();
+      return { rekap: { perModul: [], rekor: [], perTingkat: [], perHari: [], capaianBab: [] }, kecakapan: [],
+        mingguIni: { soal: 0, soalLalu: 0, persenMandiri: null, persenMandiriLalu: null, xp: 0, xpLalu: 0, hari: [], hariLalu: 0, hariIni: new Date().toISOString().slice(0, 10) },
+        rekorPribadi: { streakTerpanjang: 0, sulitTercepat: null, kuisPenuh: 0 } };
+    },
+    async bacaSekitarSaya() { pemilik(); return []; },
+    async namaPenggunaTersedia(nama) {
+      pemilik();
+      return ![...profil.entries()].some(([kunciBaris, isi]) => isi.namaPengguna === nama && kunciBaris !== kunci());
+    },
     async bacaRiwayatLatihan() { pemilik(); return []; },
     async bacaJawabanKuis() { pemilik(); return []; },
     async aturPersetujuan(jenis, setuju, versi) {

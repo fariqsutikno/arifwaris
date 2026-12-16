@@ -16,7 +16,7 @@ import { buatAminSupabase } from './amin.js';
 import { buatBankSupabase } from './bank.js';
 import {
   keDiksiTerbit, keJejak, keProgresBelajar, keProgresLatihan, keRevisi, keRevisiDiksi, keRingkasanEntri, keRingkasanKunciDiksi,
-  keRiwayat, keTerbitMentah, keBarisPercobaan, keRekapLatihan, keBarisRiwayatLatihan,
+  keRiwayat, keTerbitMentah, keBarisPercobaan, keRekapLatihan, keRekapProfil, keBarisRiwayatLatihan,
 } from './peta.js';
 
 const RELASI_TERBIT = 'revisi_terbit:revisi!entri_konten_revisi_terbit_id_fkey(id, isi, refs, hapus)';
@@ -229,6 +229,15 @@ export function buatRepositoriSupabase(klien: SupabaseClient) {
       await userId();
       return keRekapLatihan(await hasil(klien.rpc('rekap_latihan_saya')) as any);
     },
+    async bacaRekapProfil() {
+      await userId();
+      return keRekapProfil(await hasil(klien.rpc('rekap_profil_saya')) as any);
+    },
+    async bacaSekitarSaya() {
+      await userId();
+      return (await hasil(klien.rpc('sekitar_saya')) as any[]).map(b => ({ peringkat: b.peringkat, namaTampilan: b.nama_tampilan, xp: b.xp, saya: b.saya }));
+    },
+    async namaPenggunaTersedia(nama) { await userId(); return await hasil(klien.rpc('nama_pengguna_tersedia', { p_nama: nama })) as boolean; },
     async bacaRiwayatLatihan(sebelum, batas = BATAS_RIWAYAT_LATIHAN) {
       await userId();
       return (await hasil(klien.rpc('riwayat_latihan_saya', { p_sebelum: sebelum ?? null, p_batas: batas })) as any[]).map(keBarisRiwayatLatihan);
@@ -252,12 +261,19 @@ export function buatRepositoriSupabase(klien: SupabaseClient) {
         namaTampilan: baris.nama_tampilan, ikutPapanPeringkat: baris.ikut_papan_peringkat,
         tampilkanAvatar: baris.tampilkan_avatar, zonaWaktu: baris.zona_waktu,
         pushStreak: baris.push_streak, pushPeringkat: baris.push_peringkat,
+        namaLengkap: baris.nama_lengkap, namaPengguna: baris.nama_pengguna, peran: baris.peran, institusi: baris.institusi, bio: baris.bio,
       };
     },
     async simpanProfil(profil) {
       await hasil(klien.from('profil').upsert({
         user_id: await userId(), nama_tampilan: profil.namaTampilan.trim(), ikut_papan_peringkat: profil.ikutPapanPeringkat,
         tampilkan_avatar: profil.tampilkanAvatar, zona_waktu: profil.zonaWaktu,
+        // Identitas: undefined = tidak diubah; kosong/null = dikosongkan (null di kolom).
+        ...(profil.namaLengkap === undefined ? {} : { nama_lengkap: profil.namaLengkap?.trim() || null }),
+        ...(profil.namaPengguna === undefined ? {} : { nama_pengguna: profil.namaPengguna?.trim().toLowerCase() || null }),
+        ...(profil.peran === undefined ? {} : { peran: profil.peran || null }),
+        ...(profil.institusi === undefined ? {} : { institusi: profil.institusi?.trim() || null }),
+        ...(profil.bio === undefined ? {} : { bio: profil.bio?.trim() || null }),
         ...(profil.pushStreak === undefined ? {} : { push_streak: profil.pushStreak }),
         ...(profil.pushPeringkat === undefined ? {} : { push_peringkat: profil.pushPeringkat }),
       }));
