@@ -28,3 +28,4 @@ export * from './penguasaan/capaianBab.js';
 export * from './penguasaan/rekorWaktu.js';
 export * from './penguasaan/levelPelajar.js';
 export * from './kecakapan/profilKecakapan.js';
+export * from './lencana/index.js';
