@@ -717,7 +717,7 @@ Format baris selesai: `- [x] Txxx ... — commit abc1234 · cek: #/rute langkah 
   Sisa [p]: BRD-025 (kartu tur 'bukan fatwa': perlu sasaran data-tur dan teks_edukasi baru; usul kalimat 'Hasil ini alat bantu belajar menurut madzhab Syafi'i, bukan fatwa.'), BRD-026 (peringatan 'jangan tulis nama atau nominal asli' di panel tamu sudah ada di amin-sub), BRD-028 (data papan: akun uji perlu disembunyikan di DB, bukan kode).
 - [x] T229 🧠 #/rujukan (1440) / Notifikasi (lonceng, tamu) / Glosarium, istilah permainan (XP, streak, che / Hero Peringkat untuk peringkat rendah — BRD-029, BRD-030, BRD-031, BRD-036 — sebagian, commit c1f5866d · cek: #/rujukan: kartu 'Masih dikaji' (0) tak tampil; #/peringkat dengan peringkat 140 dari 140: angka besar = XP, 'Peringkat 140 dari 140 peserta.' teks kecil
   Diksi baru: akun.peringkat_kecil. Sisa [p]: BRD-030 (lonceng: 'Notifikasi diblokir' hanya tampil bila izin 'denied', sudah benar menurut kode; ajakan 'Nyalakan pengingat' butuh desain), BRD-031 (tooltip XP/streak di header: kunci istilah baru + peran Tooltip; usul kata 'poin belajar' belum diputuskan).
-- [ ] T230 HariPekan (tujuh kotak Sen–Min) / Jam kirim push / Mematikan notifikasi / Pengingat streak lokal di lonceng — BRD-037, BRD-039, BRD-041, BRD-042
+- [~] T230 HariPekan (tujuh kotak Sen–Min) / Jam kirim push / Mematikan notifikasi / Pengingat streak lokal di lonceng — BRD-037, BRD-039, BRD-041, BRD-042
 - [ ] T231 Desain motivasi secara umum — BRD-043
 - [ ] T232 🧠 Hasil T1 vs Tabel 7 artikel — RIS-006
 - [ ] T233 Latihan, "Acak soal" / "Acak lagi" (#/latihan / gaya/komponen.css:121, wizard.css:46 (:has()) / color-mix(in srgb, var(--ink) 74%, transparen / gaya/latihan.css:13,245 — KIN-004, KIN-005, KIN-006, KIN-007
