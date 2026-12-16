@@ -831,12 +831,17 @@ Format baris selesai: `- [x] Txxx ... — commit abc1234 · cek: #/rute langkah 
 - [ ] T255 🧠 Semua layar yang mengonfirmasi / Kembalikan massal/daftar / Antrean/editor, AksiReview — ADM-016, ADM-017, ADM-018
 - [ ] T256 🧠 Antrean review & editor / Aturan pengecoh / Editor entri (materi panjang) — ADM-019, ADM-020, ADM-021
 - [ ] T257 🧠 Editor materi, mode Markdown / Pemeriksa isi pelajaran / Dialog "Sunting teks" (teks aplikasi) — ADM-022, ADM-023, ADM-024
-- [ ] T258 Dialog "Sunting teks" untuk admin / Dialog "Sunting teks" / Teks aplikasi — ADM-025, ADM-026, ADM-027
-- [ ] T259 Teks aplikasi / Panel Teks — ADM-028, ADM-029, ADM-030
+- [x] T258 Dialog "Sunting teks" untuk admin / Dialog "Sunting teks" / Teks aplikasi — ADM-025, ADM-026, ADM-027 — commit b9a95d61 · cek: portal #/menu/aplikasi/layar (Teks aplikasi) → klik teks → admin: Simpan & terbitkan menampilkan Sekarang/Menjadi dan tombol Terbitkan sekarang; sisipan tampil «nama», bukan {kunci}
+  Kunci teks portal bukan diksi web (portal hardcode Indonesia seperti seluruh apps/admin); tak ada kunci diksi baru. Hunk NAMA_KELOMPOK milik branch jurnal tidak disentuh.
+- [x] T259 Teks aplikasi / Panel Teks — ADM-028, ADM-029, ADM-030 — commit a9ded2fd · cek: portal Teks aplikasi: panel kanan menulis "Memuat layar…" lalu daftar; cari kata umum: kata disorot dan ada "Tampilkan 50 teks lagi"
+  ADM-029 (💡 pratinjau lebar/dialog samping) tidak dikerjakan: peluang desain, bukan cacat.
 - [ ] T260 🧠 Menu Teks aplikasi → tab kosong / Editor Entri (Modul, FAQ dst) / Editor entri, jenis ahwal & soal — ADM-031, ADM-032, ADM-033
-- [ ] T261 Editor entri, tab admin "Kode mentah" / "Salin JSON" / Rute — ADM-034, ADM-035, ADM-036
-- [ ] T262 Aksi non-admin pada rute admin / Ajuan saya, lebar 390 / Pesan galat — ADM-037, ADM-038, ADM-039
-- [ ] T263 Panduan konten / Aksi massal / Seluruh portal — ADM-040, ADM-041, ADM-042
+- [x] T261 Editor entri, tab admin "Kode mentah" / "Salin JSON" / Rute — ADM-034, ADM-035, ADM-036 — commit 1036a9b5 · cek: portal: entri admin tanpa tab "Kode mentah" di build produksi (hanya pnpm dev); buka #/baru/xyz → "Halaman tidak ditemukan" + tautan Beranda
+  Selesai: ADM-034 (tab JSON memakai KODE_MENTAH_TERSEDIA = import.meta.env.DEV), ADM-035, ADM-036 (rute tidakAda; #/entri/xyz kini kalimat awam + tautan Beranda).
+- [x] T262 Aksi non-admin pada rute admin / Ajuan saya, lebar 390 / Pesan galat — ADM-037, ADM-038, ADM-039 — commit 1036a9b5, 9089ccb8 · cek: non-admin buka #/peran: "Khusus admin" + tautan Beranda; 👀 #/ajuan di 390: tab membungkus (h-auto flex-wrap), tak ada scroll samping
+  Selesai: ADM-037, ADM-038 (👀 belum diukur di layar: portal butuh login), ADM-039 (galat berkode Postgres/PostgREST jadi kalimat umum; timeout dan uuid tidak sah diterjemahkan).
+- [x] T263 Panduan konten / Aksi massal / Seluruh portal — ADM-040, ADM-041, ADM-042 — commit 9089ccb8 + commit sesudahnya · cek: portal: pilih >1 entri → aksi massal menampilkan "Memproses 3/10…" dan galat per baris
+  Sebagian: ADM-041 (kemajuan + galat per baris; tombol batal belum), ADM-040 hanya nomor bab internal dibuang; satu sumber panduan.ts vs docs/panduan-tim-keilmuan.md belum (perlu keputusan format: impor md atau tulis ulang). ADM-042 💡 tidak dikerjakan.
 - [ ] T264 🧠 Editor & antrean / Kelola peran / Pengaturan — ADM-043, ADM-044, ADM-045
 - [ ] T265 🧠 Gaya / Konten data / Antrean/ daftar/riwayat — ADM-046, ADM-047, ADM-048
 - [ ] T266 🧠 R13-2 (haml: tanda hidup) / R09-5 Minbariyyah / R14-2 «الخال وارث من لا وارث له» — DAL-002, DAL-003, DAL-004
