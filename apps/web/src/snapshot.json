@@ -33588,6 +33588,34 @@
    "id": "dua angka yang tidak saling membagi habis tetapi sama-sama bisa dibagi angka lain selain 1, misalnya 4 dan 6 (sama-sama bisa dibagi 2)",
    "ar": null,
    "versiTerbit": 873
+  },
+  {
+   "kunci": "notifikasi.atur",
+   "halaman": "notifikasi",
+   "id": "Atur notifikasi",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "notifikasi.jeda_7_hari",
+   "halaman": "notifikasi",
+   "id": "Jeda 7 hari",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "notifikasi.dijeda_sampai",
+   "halaman": "notifikasi",
+   "id": "Dijeda sampai {tanggal}",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "notifikasi.lanjutkan",
+   "halaman": "notifikasi",
+   "id": "Lanjutkan",
+   "ar": null,
+   "versiTerbit": 873
   }
  ]
 }

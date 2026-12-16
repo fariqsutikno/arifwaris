@@ -20,14 +20,13 @@ import { bacaBahasa } from '../preferensi';
 import { t } from '../terjemah';
 import { catatNotifikasi, PERISTIWA_NOTIFIKASI_BARU, type Notifikasi } from './gudang';
 import { kabarKeNotifikasi } from './dariPush';
-import { pushDidukung, sinkronkanLangganan, tampilkanDiPerangkat } from './perangkat';
+import { dalamJendelaPengingatStreak, pushDidukung, sinkronkanLangganan, tampilkanDiPerangkat } from './perangkat';
 
 const KUNCI_STREAK_TERAKHIR = 'arif-waris:streak-terakhir';
 const KUNCI_PERINGKAT_PEKAN = 'arif-waris:peringkat-pekan';
 const KUNCI_KASUS_TERAKHIR = 'arif-waris:kasus-terakhir-diubah';
 const KUNCI_PUSH_TERAKHIR = 'arif-waris:push-terakhir';
 const HARI_KABAR_PUSH_AWAL = 7;
-const JAM_PENGINGAT_STREAK = 17;
 const STREAK_MINIMAL_DIINGATKAN = 3;
 // Streak hanya dikabarkan di tonggak ini; kenaikan harian cukup terlihat di kartu streak.
 const TONGGAK_STREAK = [7, 14, 30, 60, 100, 200, 365];
@@ -111,7 +110,7 @@ export function SumberNotifikasi({ sesi, repo }: { sesi: Sesi | null; repo: Repo
         judul: t('notifikasi.streak_tonggak_judul', { jumlah: tonggak }), isi: t('notifikasi.streak_tonggak_isi'), tautan: tautanPeringkat() });
     }
     simpanMentah(KUNCI_STREAK_TERAKHIR, String(ringkasan.streakSekarang));
-    if (!ringkasan.aktifHariIni && ringkasan.streakSekarang >= STREAK_MINIMAL_DIINGATKAN && new Date().getHours() >= JAM_PENGINGAT_STREAK) {
+    if (!ringkasan.aktifHariIni && ringkasan.streakSekarang >= STREAK_MINIMAL_DIINGATKAN && dalamJendelaPengingatStreak(new Date())) {
       catatNotifikasi({ id: `streak-ingat-${hariIni()}`, jenis: 'streak', prioritas: PRIORITAS.streakTerancam, mendesak: true,
         judul: t('notifikasi.streak_ingat_judul', { jumlah: ringkasan.streakSekarang }), isi: t('notifikasi.streak_ingat_isi'), tautan: tautanBelajar() });
     }

@@ -154,7 +154,7 @@ function HeroPekan({ pekan, papanPekan }: { pekan: PekanSaya; papanPekan: readon
         </p>
         <p className="baris-hari">
           <HariPekan hariBelajar={pekan.hariBelajar} />
-          <span>{t('akun.hari_belajar_dan_streak', { hari: pekan.hariBelajar.length, streak })}</span>
+          {pekan.hariBelajar.length > 0 && <span>{t('akun.hari_belajar_dan_streak', { hari: pekan.hariBelajar.length, streak })}</span>}
         </p>
       </div>
       <div className="ubin-target">
@@ -187,7 +187,7 @@ function LanjutBelajar() {
   );
 }
 
-/** Tujuh kotak Senin–Minggu: terisi = belajar, garis = tidak, putus-putus = belum tiba. */
+/** Tujuh kotak Senin–Minggu: terisi putih = belajar, kotak redup bertitik = terlewat, putus-putus = belum tiba. */
 function HariPekan({ hariBelajar }: { hariBelajar: readonly number[] }) {
   const { senin, hariKe } = pekanPapan(new Date());
   const hurufHari = new Intl.DateTimeFormat(bahasaArab() ? 'ar' : 'id', { weekday: 'narrow', timeZone: 'UTC' });

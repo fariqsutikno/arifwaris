@@ -159,6 +159,8 @@ export interface Profil {
   namaTampilan: string; ikutPapanPeringkat: boolean; tampilkanAvatar: boolean; zonaWaktu: string;
   /** Sakelar push per jenis (bawaan menyala di server); tidak ada = tidak diubah. */
   pushStreak?: boolean; pushPeringkat?: boolean;
+  /** Jeda push sampai waktu ini (ISO); null = dilanjutkan; tidak ada = tidak diubah (BRD-041). */
+  pushJedaSampai?: string | null;
 }
 /** Langganan Web Push satu perangkat; endpoint rahasia, hanya pemiliknya yang boleh membaca. */
 export interface LanggananPush { endpoint: string; p256dh: string; auth: string; bahasa: 'id' | 'ar' }

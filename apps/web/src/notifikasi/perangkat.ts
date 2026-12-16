@@ -39,6 +39,14 @@ export async function mintaIzinNotifikasi(): Promise<NotificationPermission | 't
   return Notification.requestPermission();
 }
 
+const MENIT_AWAL_PENGINGAT_STREAK = 15 * 60 + 30;
+const MENIT_AKHIR_PENGINGAT_STREAK = 17 * 60 + 30;
+/** Satu jendela dengan push server (kandidat_push): 15.30 sampai sebelum 17.30 waktu lokal, sebelum Maghrib di WIB/WITA/WIT (BRD-039, BRD-042). */
+export function dalamJendelaPengingatStreak(waktu: Date): boolean {
+  const menit = waktu.getHours() * 60 + waktu.getMinutes();
+  return menit >= MENIT_AWAL_PENGINGAT_STREAK && menit < MENIT_AKHIR_PENGINGAT_STREAK;
+}
+
 const KUNCI_PUSH_AKTIF = 'arif-waris:push-aktif';
 /** Perangkat ini sudah terdaftar menerima push server; kabar streak/peringkat tidak perlu ditampilkan dua kali. */
 export const pushAktif = (): boolean => bacaMentah(KUNCI_PUSH_AKTIF) === '1';

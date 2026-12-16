@@ -1,6 +1,7 @@
 import { beforeEach, expect, test } from 'vitest';
 import { bacaNotifikasi, catatNotifikasi, type NotifikasiBaru } from '../notifikasi/gudang';
 import { modulBerubah } from '../konten/sinkron';
+import { dalamJendelaPengingatStreak } from '../notifikasi/perangkat';
 
 const kabar = (id: string, prioritas: number, mendesak = false): NotifikasiBaru => ({ id, jenis: 'streak', judul: id, isi: '', prioritas, mendesak });
 const PAGI = new Date(2026, 9, 2, 8).getTime();
@@ -52,4 +53,9 @@ test('kabar push memakai id yang sama dengan pemasok lokal, jadi tidak tercatat 
   expect(kabarKeNotifikasi(pekan)).not.toHaveProperty('tautan');
   expect(catatNotifikasi(kabarKeNotifikasi(streak), PAGI)).toBe(true);
   expect(catatNotifikasi({ id: 'streak-ingat-2026-10-01', jenis: 'streak', judul: 'lokal', isi: '', prioritas: 70, mendesak: true }, SORE)).toBe(false);
+});
+
+test('pengingat streak lokal hanya 15.30 sampai sebelum 17.30, sama dengan push server (BRD-042)', () => {
+  const jam = (j: number, m: number) => new Date(2026, 9, 2, j, m);
+  expect([jam(15, 29), jam(15, 30), jam(17, 29), jam(17, 30), jam(20, 0)].map(dalamJendelaPengingatStreak)).toEqual([false, true, true, false, false]);
 });

@@ -34,8 +34,19 @@ const simpan = (daftar: Notifikasi[]) => {
 
 const sehari = (a: number, b: number): boolean => new Date(a).toDateString() === new Date(b).toDateString();
 
-/** Mengembalikan true bila notifikasi baru dicatat (false: id sudah ada, atau kalah penting dari kabar hari ini). */
+const KUNCI_JEDA = 'arif-waris:notif-jeda-sampai';
+/** Batas jeda yang masih berlaku (ms epoch), atau null bila tidak sedang dijeda. */
+export function bacaJedaSampai(sekarang = Date.now()): number | null {
+  const sampai = Number(bacaMentah(KUNCI_JEDA) ?? 0);
+  return sampai > sekarang ? sampai : null;
+}
+export function aturJeda(sampai: number | null): void {
+  if (sampai === null) hapusMentah(KUNCI_JEDA); else simpanMentah(KUNCI_JEDA, String(sampai));
+}
+
+/** Mengembalikan true bila notifikasi baru dicatat (false: sedang dijeda, id sudah ada, atau kalah penting dari kabar hari ini). */
 export function catatNotifikasi(baru: NotifikasiBaru, sekarang = Date.now()): boolean {
+  if (bacaJedaSampai(sekarang)) return false;
   let daftar = bacaNotifikasi();
   if (daftar.some(ini => ini.id === baru.id)) return false;
   const kabarHariIni = baru.mendesak ? undefined : daftar.find(ini => !ini.mendesak && sehari(ini.waktu, sekarang));

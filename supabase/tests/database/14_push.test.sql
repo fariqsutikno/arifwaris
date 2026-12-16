@@ -1,10 +1,10 @@
 -- supabase/tests/database/14_push.test.sql
--- Spec push notifikasi: siapa dikirimi apa, kapan. Streak terancam (>= 3 hari, hari ini belum aktif, 17:00-19:59 lokal; bukan mendesak,
+-- Spec push notifikasi: siapa dikirimi apa, kapan. Streak terancam (>= 3 hari, hari ini belum aktif, 15:30-17:29 lokal; bukan mendesak,
 -- kunci per hari) dan ringkasan mingguan (Senin 08:00-09:59 lokal, maksimal satu kabar biasa per hari). Kunci unik mencegah dobel,
 -- sakelar profil dan langganan menentukan siapa yang masuk, dan hanya service role yang boleh memilih kandidat.
--- Waktu acuan: Kamis 2026-10-01 18:00 WIB (streak) dan Senin 2026-10-05 08:30 WIB (peringkat pekan lalu = minggu 09-28).
+-- Waktu acuan: Kamis 2026-10-01 16:00 WIB (streak) dan Senin 2026-10-05 08:30 WIB (peringkat pekan lalu = minggu 09-28).
 begin;
-select plan(22);
+select plan(23);
 
 insert into auth.users (id, email) values
   ('00000000-0000-0000-0000-0000000000f1', 'p1@tes.local'), ('00000000-0000-0000-0000-0000000000f2', 'p2@tes.local'),
@@ -50,28 +50,29 @@ from unnest(array['00000000-0000-0000-0000-0000000000f1', '00000000-0000-0000-00
   '00000000-0000-0000-0000-0000000000f4', '00000000-0000-0000-0000-0000000000f6']::uuid[]) as u;
 
 -- ===== streak terancam =====
-select results_eq($$select user_id, jenis, kunci, parameter, tautan, mendesak from kandidat_push('2026-10-01 18:00+07') where jenis = 'streak_terancam'$$,
+select results_eq($$select user_id, jenis, kunci, parameter, tautan, mendesak from kandidat_push('2026-10-01 16:00+07') where jenis = 'streak_terancam'$$,
   $$values ('00000000-0000-0000-0000-0000000000f1'::uuid, 'streak_terancam', 'streak_terancam:2026-10-01', '{"jumlah": 3}'::jsonb, '#/belajar', false)$$,
-  'hanya f1: streak 3, belum aktif, jam 18 WIB; f3 sudah aktif, f4 mematikan sakelar, f5 tanpa langganan, f6 sudah jam 20 di WIT');
-select results_eq($$select user_id from kandidat_push('2026-10-01 16:00+07')$$, $$values ('00000000-0000-0000-0000-0000000000f6'::uuid)$$,
-  'jam 16 WIB = 18 WIT: hanya f6, jendela jam mengikuti zona waktu profil');
+  'hanya f1: streak 3, belum aktif, jam 16 WIB; f3 sudah aktif, f4 mematikan sakelar, f5 tanpa langganan, f6 sudah jam 18 di WIT');
+select results_eq($$select user_id from kandidat_push('2026-10-01 14:00+07')$$, $$values ('00000000-0000-0000-0000-0000000000f6'::uuid)$$,
+  'jam 14 WIB = 16 WIT: hanya f6, jendela jam mengikuti zona waktu profil');
 select is((select count(*) from kandidat_push('2026-10-01 20:00+07') where user_id = '00000000-0000-0000-0000-0000000000f1'), 0::bigint, 'jam 20 lokal sudah lewat jendela');
-select is((select count(*) from kandidat_push('2026-10-01 12:00+07')), 0::bigint, 'sebelum jam 17 tidak ada kiriman');
+select is((select count(*) from kandidat_push('2026-10-01 12:00+07')), 0::bigint, 'sebelum 15.30 tidak ada kiriman');
+select is((select count(*) from kandidat_push('2026-10-01 17:45+07') where user_id = '00000000-0000-0000-0000-0000000000f1'), 0::bigint, 'sore menjelang Maghrib (17.30 ke atas) tidak dikirimi');
 
 -- Streak 2 hari tidak diingatkan: f2 hanya aktif 09-29.
-select is((select count(*) from kandidat_push('2026-10-01 18:00+07') where user_id = '00000000-0000-0000-0000-0000000000f2'), 0::bigint, 'streak di bawah 3 hari tidak diingatkan');
+select is((select count(*) from kandidat_push('2026-10-01 16:00+07') where user_id = '00000000-0000-0000-0000-0000000000f2'), 0::bigint, 'streak di bawah 3 hari tidak diingatkan');
 
 -- Pengingat streak kini kabar biasa (BRD-038): kabar biasa lain pada hari yang sama menghalanginya.
 insert into kirim_push (user_id, jenis, kunci, judul, isi, mendesak, dikirim_pada) values
   ('00000000-0000-0000-0000-0000000000f1', 'peringkat_pekan', 'peringkat_pekan:2026-09-28', 'j', 'i', false, '2026-10-01 10:00+07');
-select is((select count(*) from kandidat_push('2026-10-01 18:00+07') where user_id = '00000000-0000-0000-0000-0000000000f1'), 0::bigint,
+select is((select count(*) from kandidat_push('2026-10-01 16:00+07') where user_id = '00000000-0000-0000-0000-0000000000f1'), 0::bigint,
   'kabar biasa lain hari ini menghalangi pengingat streak (tidak lagi mendesak)');
 delete from kirim_push where kunci = 'peringkat_pekan:2026-09-28';
 insert into kirim_push (user_id, jenis, kunci, judul, isi, mendesak, dikirim_pada) values
-  ('00000000-0000-0000-0000-0000000000f1', 'streak_terancam', 'streak_terancam:2026-10-01', 'j', 'i', false, '2026-10-01 18:00+07');
-select is((select count(*) from kandidat_push('2026-10-01 18:15+07') where user_id = '00000000-0000-0000-0000-0000000000f1'), 0::bigint,
+  ('00000000-0000-0000-0000-0000000000f1', 'streak_terancam', 'streak_terancam:2026-10-01', 'j', 'i', false, '2026-10-01 16:00+07');
+select is((select count(*) from kandidat_push('2026-10-01 16:15+07') where user_id = '00000000-0000-0000-0000-0000000000f1'), 0::bigint,
   'kunci yang sudah dikirim tidak dikirim lagi walau jadwal berjalan tiap 15 menit');
-select is((select count(*) from kandidat_push('2026-10-02 18:00+07') where user_id = '00000000-0000-0000-0000-0000000000f1'), 0::bigint,
+select is((select count(*) from kandidat_push('2026-10-02 16:00+07') where user_id = '00000000-0000-0000-0000-0000000000f1'), 0::bigint,
   'besoknya streak f1 sudah putus (kemarin tidak aktif), jadi tidak ada kiriman');
 
 -- ===== peringkat mingguan =====

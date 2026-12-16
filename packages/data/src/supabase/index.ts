@@ -240,7 +240,7 @@ export function buatRepositoriSupabase(klien: SupabaseClient) {
       return baris && {
         namaTampilan: baris.nama_tampilan, ikutPapanPeringkat: baris.ikut_papan_peringkat,
         tampilkanAvatar: baris.tampilkan_avatar, zonaWaktu: baris.zona_waktu,
-        pushStreak: baris.push_streak, pushPeringkat: baris.push_peringkat,
+        pushStreak: baris.push_streak, pushPeringkat: baris.push_peringkat, pushJedaSampai: baris.push_jeda_sampai,
       };
     },
     async simpanProfil(profil) {
@@ -249,6 +249,7 @@ export function buatRepositoriSupabase(klien: SupabaseClient) {
         tampilkan_avatar: profil.tampilkanAvatar, zona_waktu: profil.zonaWaktu,
         ...(profil.pushStreak === undefined ? {} : { push_streak: profil.pushStreak }),
         ...(profil.pushPeringkat === undefined ? {} : { push_peringkat: profil.pushPeringkat }),
+        ...(profil.pushJedaSampai === undefined ? {} : { push_jeda_sampai: profil.pushJedaSampai }),
       }));
     },
     async simpanLangganan(langganan) {
