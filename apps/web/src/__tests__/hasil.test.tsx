@@ -474,10 +474,10 @@ describe('layar hasil', () => {
     fireEvent.click(tautan);
     const lembar = screen.getByRole('dialog', { name: 'Bagikan hasil ini' });
     expect(within(lembar).getByText(/Pembagian waris .*\(madzhab Syafi'i\)/)).toBeTruthy();
-    expect(within(lembar).getAllByRole('button').map(tombol => tombol.querySelector('b')?.textContent ?? tombol.textContent))
+    expect(within(lembar).getAllByRole('button').map(tombol => tombol.querySelector('b')?.textContent ?? tombol.getAttribute('aria-label') ?? tombol.textContent))
       .toEqual(['Tutup', 'Kirim ke WhatsApp atau aplikasi lain', 'Salin teks', 'Unduh file kasus']);
     expect(lembar.textContent).not.toMatch(/PDF|PNG|Segera hadir/);
-    expect(document.activeElement?.textContent).toBe('Tutup');
+    expect(document.activeElement?.getAttribute('aria-label')).toBe('Tutup');
     fireEvent.keyDown(lembar, { key: 'Escape' });
     expect(screen.queryByRole('dialog', { name: 'Bagikan hasil ini' })).toBeNull();
     expect(document.activeElement).toBe(tautan);

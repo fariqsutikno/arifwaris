@@ -40,7 +40,7 @@ export function LembarBagikan({ teks, tautan, saatHapusKasus, saatKirim, saatSal
         onKeyDown={event => { if (event.key === 'Escape') { event.stopPropagation(); saatTutup(); } }}>
         <div className="kepala-lembar">
           <h2 id={`${id}-judul`}>{t('hasil.bagikan_lembar.judul')}</h2>
-          <button type="button" className="tautan" ref={tombolTutup} onClick={saatTutup}>{t('umum.tutup')}</button>
+          <button type="button" className="tombol-ikon" ref={tombolTutup} aria-label={t('umum.tutup')} onClick={saatTutup}><Ikon nama="salah" ukuran={18} /></button>
         </div>
         <p className="sub-lembar">{t('hasil.bagikan_lembar.pratinjau')}</p>
         <pre className="pratinjau-teks">{teks}</pre>

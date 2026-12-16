@@ -33,7 +33,7 @@ export function PanelKhi({ daftar, madzhab, saatTutup }: Props) {
         <div className="kepala-panel-khi">
           <div className="baris-judul-khi">
             <h2 id={`${id}-judul`}>{t('hasil.khi.judul')}</h2>
-            <button type="button" className="tautan" ref={tombolTutup} onClick={saatTutup}>{t('umum.tutup')}</button>
+            <button type="button" className="tombol-ikon" ref={tombolTutup} aria-label={t('umum.tutup')} onClick={saatTutup}><Ikon nama="salah" ukuran={18} /></button>
           </div>
           {penanda && <span className="penanda-khi"><Ikon nama="info" ukuran={16} />{penanda}</span>}
           <p className="pengantar-khi">{t('hasil.khi.pengantar', { madzhab: namaMadzhab(madzhab) })}</p>

@@ -210,7 +210,7 @@ export function ModalPembulatan({ satuan, saatPilih, saatTutup }: { satuan: bigi
     // Portal ke body: position:fixed terkurung bila ada induk ber-transform/filter di dalam ubin.
     createPortal(<div className="modal-latar" onClick={event => { if (event.target === event.currentTarget) saatTutup(); }}>
       <div ref={kotak} className="modal-orang modal-kecil" role="dialog" aria-modal="true" aria-label={t('hasil.pembulatan_judul')} onKeyDown={jagaFokus}>
-        <header className="kepala-modal netral"><div><h2>{t('hasil.pembulatan_judul')}</h2><p className="sub-kartu">{t('hasil.pembulatan_sub')}</p></div></header>
+        <header className="kepala-modal netral"><div><h2>{t('hasil.pembulatan_judul')}</h2><p className="sub-kartu">{t('hasil.pembulatan_sub')}</p></div><button type="button" className="tombol-ikon" aria-label={t('umum.tutup')} onClick={saatTutup}><Ikon nama="salah" ukuran={18} /></button></header>
         <div className="isi-modal">
           <div className="pilihan-bulat tegak" role="radiogroup" aria-label={t('hasil.pembulatan_judul')}>
             {PILIHAN_PEMBULATAN.map(pilihan => (
@@ -220,7 +220,6 @@ export function ModalPembulatan({ satuan, saatPilih, saatTutup }: { satuan: bigi
             ))}
           </div>
         </div>
-        <footer className="kaki-modal"><span className="pengisi" /><button type="button" className="tautan-aksi" onClick={saatTutup}>{t('umum.tutup')}</button></footer>
       </div>
     </div>, document.body)
   );
