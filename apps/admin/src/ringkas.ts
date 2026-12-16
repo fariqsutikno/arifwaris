@@ -195,9 +195,14 @@ export const tanggalLengkap = (iso: string): string => formatTanggal.format(new 
 const SATUAN_WAKTU: [Intl.RelativeTimeFormatUnit, number][] = [['day', 86_400], ['hour', 3_600], ['minute', 60]];
 const formatWaktu = new Intl.RelativeTimeFormat('id', { numeric: 'auto' });
 
+const BATAS_RELATIF_DETIK = 30 * 86_400;
+const formatTanggalSaja = new Intl.DateTimeFormat('id', { day: 'numeric', month: 'short', year: 'numeric' });
+
+/** Lebih dari ±30 hari ditulis tanggal ("345 hari yang lalu" sulit dibaca); tooltip tetap memuat tanggal lengkap (ADM-015). */
 export function waktuRelatif(iso: string, sekarang: Date): string {
   const detik = Math.round((new Date(iso).getTime() - sekarang.getTime()) / 1000);
   if (Math.abs(detik) < 60) return 'baru saja';
+  if (Math.abs(detik) > BATAS_RELATIF_DETIK) return formatTanggalSaja.format(new Date(iso));
   const [satuan, besar] = SATUAN_WAKTU.find(([, ukuran]) => Math.abs(detik) >= ukuran)!;
   return formatWaktu.format(Math.round(detik / besar), satuan);
 }

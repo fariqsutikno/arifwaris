@@ -36,7 +36,7 @@ export function Beranda() {
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="text-2xl font-bold">Assalamu'alaikum, {sesi.email.split('@')[0]}</h1>
+        <h1 className="text-2xl font-bold">Assalamu'alaikum, {sesi.nama?.trim() || sesi.email.split('@')[0]}</h1>
         <p className="text-muted-foreground">{LABEL_PERAN[peran]}</p>
       </div>
       {galat ? <PesanGalat pesan={galat} onCobaLagi={() => setMuatUlang(n => n + 1)} /> : null}
@@ -72,10 +72,10 @@ function IsiBeranda({ ringkasan, peran }: { ringkasan: RingkasanBeranda; peran: 
     <>
       <section aria-label="Ringkasan" className="grid grid-cols-2 gap-3 md:grid-cols-4">
         <KartuAngka label="Draf saya" angka={ringkasan.drafSaya} />
-        <KartuAngka label="Menunggu review" angka={ringkasan.menungguReview} />
+        <KartuAngka label="Menunggu review (semua)" angka={ringkasan.menungguReview} />
         <KartuAngka label="Dikembalikan ke saya" angka={ringkasan.dikembalikanKeSaya} peringatan={ringkasan.dikembalikanKeSaya > 0}
           href={menulis ? tulisRute({ layar: 'ajuan' }) : undefined} />
-        <KartuAngka label="Terbit" angka={ringkasan.terbit} />
+        <KartuAngka label="Terbit (semua)" angka={ringkasan.terbit} />
       </section>
       <div className="grid gap-4 md:grid-cols-[3fr_2fr]">
         <div className="grid gap-4">
