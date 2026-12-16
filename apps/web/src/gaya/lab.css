@@ -44,7 +44,7 @@ li:nth-child(5n+5)>.ubin-lab,.lab-berkas:nth-child(5n+5){--a:#fde7c9;--b:#f6c68a
 .lab-avatar-deret{display:flex;padding-top:2px}
 .lab-avatar-deret .avatar-orang{box-shadow:0 0 0 3px rgba(255,255,255,.85)}
 .lab-avatar-deret .avatar-orang+.avatar-orang{margin-inline-start:-10px}
-.ubin-lab-soal .tingkat{font-size:13px;letter-spacing:.02em}
+.ubin-lab-soal .tingkat{font-size:14px;letter-spacing:.02em}
 .lab-impor{align-self:flex-start}
 
 /* Kasusmu di Awal Lab: berkas berwarna berjajar lurus tanpa tumpang tindih (target ketuk tak saling menutup, LAB-032); disentuh, ia terangkat */
@@ -59,10 +59,10 @@ li:nth-child(5n+5)>.ubin-lab,.lab-berkas:nth-child(5n+5){--a:#fde7c9;--b:#f6c68a
 .lab-rak-daftar .lab-berkas+.lab-berkas{margin-inline-start:14px}
 .lab-rak-daftar .lab-berkas:hover,.lab-rak-daftar .lab-berkas:focus-within{z-index:5;transform:translateY(-8px);box-shadow:var(--shadow-dialog)}
 .lab-berkas .pratinjau-pohon{padding:8px;border-radius:var(--radius-md);background:linear-gradient(135deg,#0a2326,#0f3a38 60%,#0b2a2b);cursor:default}
-.lab-berkas h3{margin:6px 4px 0;font:600 19px/1.25 var(--font-display);letter-spacing:-.01em;overflow-wrap:anywhere}
+.lab-berkas h3{margin:6px 4px 0;font:600 18px/1.25 var(--font-display);letter-spacing:-.01em;overflow-wrap:anywhere}
 .lab-berkas .keterangan{margin:0 4px;font-size:14px;color:var(--ink-muted);color:color-mix(in srgb,var(--ink) 74%,transparent)}
 .lab-berkas-aksi{display:flex;flex-wrap:wrap;align-items:center;gap:2px 12px;margin:4px 4px 0}
-.lab-berkas-aksi .tautan-aksi{font-size:13.5px}
+.lab-berkas-aksi .tautan-aksi{font-size:14px}
 /* status: Tersimpan = pil gelap penuh; Sementara = pil bergaris, dengan sisa harinya */
 .lab-status{align-self:flex-start;margin:2px 4px 0;padding:4px 10px;border:1px solid rgba(20,24,26,.35);border-radius:var(--radius-pill);font:700 12px var(--font-sans);color:var(--ink)}
 .lab-status.tersimpan{border-color:transparent;background:rgba(20,24,26,.9);color:#fff}
@@ -73,7 +73,7 @@ li:nth-child(5n+5)>.ubin-lab,.lab-berkas:nth-child(5n+5){--a:#fde7c9;--b:#f6c68a
 .lab-alat{display:flex;flex-wrap:wrap;align-items:center;gap:10px 22px}
 .lab-alat .isian{flex:1 1 220px;max-width:340px}
 .lab-filter{display:flex;gap:2px;padding:3px;border-radius:var(--radius-pill);background:rgba(20,40,30,.08)}
-.lab-filter button{min-height:40px;padding:0 16px;border:0;border-radius:var(--radius-pill);background:transparent;color:var(--ink);font:600 13.5px var(--font-sans);cursor:pointer;transition:background .25s,color .25s}
+.lab-filter button{min-height:40px;padding:0 16px;border:0;border-radius:var(--radius-pill);background:transparent;color:var(--ink);font:600 14px var(--font-sans);cursor:pointer;transition:background .25s,color .25s}
 .lab-filter button[aria-pressed=true]{background:var(--primary);color:var(--on-primary)}
 .lab-filter button:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
 button.tautan-cari{padding:0;border:0;background:none;cursor:pointer}
@@ -85,7 +85,7 @@ button.tautan-cari{padding:0;border:0;background:none;cursor:pointer}
   .lab-ubin-soal{grid-template-columns:1fr}
   .ubin-lab{min-height:150px;padding:18px}
   .ubin-lab .panah-bulat{top:14px;inset-inline-end:14px;width:38px;height:38px}
-  .lab-avatar-deret .avatar-orang{width:30px!important;height:30px!important;font-size:13px!important}
+  .lab-avatar-deret .avatar-orang{width:30px!important;height:30px!important;font-size:14px!important}
   .lab-avatar-deret .avatar-orang+.avatar-orang{margin-inline-start:-8px}
   .panel-lab{padding:14px}
 }
