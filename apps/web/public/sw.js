@@ -28,24 +28,40 @@ async function cacheDulu(request) {
   return (respons.headers.get('content-type') ?? '').includes('text/html') ? respons : simpanDari(respons, request, cache);
 }
 
+// Hanya navigasi dan berkas statis yang dikenal disimpan; URL lain (mis. API same-origin atau query acak) lewat tanpa dicache (T236f).
+const BERKAS_STATIS = /\.(?:webmanifest|png|svg|ico|json|woff2?)$/;
+
 async function jaringanDulu(request) {
   const cache = await caches.open(CACHE);
+  const bolehSimpan = request.mode === 'navigate' || BERKAS_STATIS.test(new URL(request.url).pathname);
   try {
-    return simpanDari(await jaringanDenganBatas(request), request, cache);
+    const respons = await jaringanDenganBatas(request);
+    return bolehSimpan ? simpanDari(respons, request, cache) : respons;
   } catch (galat) {
-    const cadangan = (await cache.match(request)) ?? (request.mode === 'navigate' ? await cache.match('./', { ignoreSearch: true }) : undefined);
+    const cadangan = (await cache.match(request, { ignoreSearch: true })) ?? (request.mode === 'navigate' ? await cache.match('./', { ignoreSearch: true }) : undefined);
     if (cadangan) return cadangan;
     throw galat;
   }
 }
 
-/** Jaringan yang menggantung (sinyal lemah) jatuh ke cache setelah batas, bukan menahan halaman tanpa akhir. */
-function jaringanDenganBatas(request) {
-  return Promise.race([fetch(request), new Promise((_, tolak) => setTimeout(() => tolak(new Error('jaringan lambat')), BATAS_JARINGAN_MS))]);
+/** Jaringan yang menggantung (sinyal lemah) dibatalkan setelah batas dan jatuh ke cache, bukan menahan halaman tanpa akhir. */
+async function jaringanDenganBatas(request) {
+  const pembatal = new AbortController();
+  const pewaktu = setTimeout(() => pembatal.abort(), BATAS_JARINGAN_MS);
+  try {
+    return await fetch(request, { signal: pembatal.signal });
+  } finally {
+    clearTimeout(pewaktu);
+  }
 }
 
+// Navigasi disimpan tanpa query supaya tiap ?param tidak menambah satu entri baru.
 function simpanDari(respons, request, cache) {
-  if (respons.ok) void cache.put(request, respons.clone());
+  if (respons.ok) {
+    const alamat = new URL(request.url);
+    const kunci = request.mode === 'navigate' ? alamat.origin + alamat.pathname : request;
+    void cache.put(kunci, respons.clone());
+  }
   return respons;
 }
 
