@@ -481,9 +481,10 @@ Format baris selesai: `- [x] Txxx ... — commit abc1234 · cek: #/rute langkah 
 - [!] T291 🧠 Satuan awam "kotak / potong / bagian" di Sinema (sisa T056/HSL-102). Pertanyaan pemilik: pakai usul "kotak" sampai tashih, "potong" sesudah tashih/'aul, dijelaskan sekali di tahap penyebut?
   Keputusan: Default Opus 2026-12-16: kotak tetap sebagai gambar; di teks dipakai istilah baku 'saham' dengan arti awam sekali di tahap penyebut (glosarium KB 15); 'potong' sesudah tashih/'aul dipertahankan seperti narasi sekarang.
   Keputusan (2026-12-16, Sonnet): default Opus butuh menulis ulang ±100 kunci diksi narasi.langkah.* / narasi.cerita.* (kotak → saham, 'saham {n} saham', 'Harta = {ashl} saham', dst.), memuat kalimat hukum tashih/'aul/radd dan emas.json penuh. Pertanyaan: setuju rewrite massal itu (saya kerjakan per tahap: ashl, aul, radd, tashih) atau cukup gambar tetap 'kotak' dan teks tetap 'kotak/potong' dengan satu kalimat penjelas sekali di tahap penyebut?
-- [~] T292 Sinema tahap tashih: istilah baru dipecah satu per langkah (sisa T057/HSL-105).
+- [x] T292 Sinema tahap tashih: istilah baru dipecah satu per langkah (sisa T057/HSL-105).
   Keputusan: istilah tashih (inkisar, tamatsul, tabayun, dst.) dipecah satu per langkah memerlukan kalimat pengantar per istilah. Boleh memakai Makna glosarium KB 15 verbatim saja, satu istilah per langkah?
   Keputusan: Default Opus 2026-12-16: setuju: satu istilah per langkah, pengantar memakai kolom Makna glosarium KB 15 verbatim.
+  Selesai HSL-105 (sisa): abf8fabe · cek: Sinema kasus akdariyyah/'aul+tashih (q-akd), tahap 'Supaya bagian jadi bulat': papan memberi '(artinya …)' sekali untuk ru'us, tabayun/tawafuq, tashih, masing-masing di langkahnya; tak pernah dua arti di satu langkah. Arti = kolom Makna glosarium KB 15 apa adanya. 2 kunci diksi baru: narasi.umum.istilah_arti.tashih/.tawafuq (perlu diterbitkan ke DB, T282). Tamatsul/inkisar tak muncul sebagai istilah di papan, jadi tak ditambah.
 - [ ] T293 Sinema radd: sisa kotak mengalir ke penerima radd (sisa T059/HSL-109).
   Keputusan: animasi kotak sisa mengalir ke penerima radd perlu kalimat penjelas arah aliran ('sisa dikembalikan ke ...'). Boleh memakai narasi radd yang sudah ada tanpa kalimat baru, atau perlu kalimat baru dari KB bab 9.4?
   Keputusan: Default Opus 2026-12-16: pakai narasi radd yang sudah ada, tanpa kalimat baru.
