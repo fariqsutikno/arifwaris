@@ -52,7 +52,7 @@ test('bagian AMIN: sebut penyedia, jujur soal pelatihan, tanpa janji, tanpa angk
 
 test('baris versi menampilkan nomor dan tanggal, bukan sisipan mentah', () => {
   render(<Privasi />);
-  expect(screen.getByText(`Versi ${VERSI_KEBIJAKAN_PRIVASI}, berlaku sejak 1 Desember 2026`)).toBeTruthy();
+  expect(screen.getByText(`Versi ${VERSI_KEBIJAKAN_PRIVASI}, berlaku sejak 17 Desember 2026`)).toBeTruthy();
 });
 
 test('halaman syarat layanan memuat semua butir', () => {
@@ -98,7 +98,7 @@ test('profil: unduh data berupa berkas JSON; hapus akun minta mengetik kalimat, 
 });
 
 test('kebijakan v2 (S9): akun yang menyetujui v1 diminta setuju ulang; halaman menyebut simpan otomatis di perangkat, retensi 30 hari, dan Hapus kasus ini', () => {
-  expect(VERSI_KEBIJAKAN_PRIVASI).toBe(7);
+  expect(VERSI_KEBIJAKAN_PRIVASI).toBe(8);
   expect(perluSetujuKebijakan([{ jenis: 'kebijakan_privasi', versi: 6, setuju: true }])).toBe(true);
   render(<Privasi />);
   const teks = document.body.textContent ?? '';

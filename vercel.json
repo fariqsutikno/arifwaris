@@ -2,6 +2,10 @@
   "installCommand": "pnpm install --frozen-lockfile",
   "buildCommand": "pnpm --filter @waris/web build",
   "outputDirectory": "apps/web/dist",
+  "headers": [
+    { "source": "/@:nama", "headers": [{ "key": "X-Robots-Tag", "value": "noindex" }] },
+    { "source": "/api/profil(.*)", "headers": [{ "key": "X-Robots-Tag", "value": "noindex" }] }
+  ],
   "rewrites": [
     {
       "source": "/@:nama",

@@ -50,7 +50,7 @@ export function htmlMeta(meta: MetaProfil): string {
     ...(meta.gambar ? [['twitter:image', meta.gambar]] : []),
   ] as const;
   return `<!doctype html><html lang="id"><head><meta charset="utf-8"><title>${escape(meta.judul)}</title>`
-    + `<meta name="description" content="${escape(meta.deskripsi)}">`
+    + `<meta name="description" content="${escape(meta.deskripsi)}"><meta name="robots" content="noindex">`
     + butir.map(([nama, isi]) => `<meta property="${nama}" name="${nama}" content="${escape(isi)}">`).join('')
     + `</head><body></body></html>`;
 }
