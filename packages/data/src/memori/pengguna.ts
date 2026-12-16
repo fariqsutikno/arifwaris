@@ -66,6 +66,7 @@ export function buatMemoriPengguna(bersama: MemoriBersama): {
     // Rekap dan riwayat dihitung SQL dari percobaan_soal (diuji pgTAP); memori hanya menyediakan bentuk kosong.
     async bacaRekapLatihan() { pemilik(); return { perModul: [], rekor: [], capaianBab: [] }; },
     async bacaRiwayatLatihan() { pemilik(); return []; },
+    async bacaJawabanKuis() { pemilik(); return []; },
     async aturPersetujuan(jenis, setuju, versi) {
       persetujuan.set(kunci(jenis), { jenis, setuju, versi });
       if (jenis === 'papan_peringkat') {

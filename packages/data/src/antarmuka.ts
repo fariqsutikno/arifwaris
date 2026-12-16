@@ -222,6 +222,8 @@ export interface RepositoriPengguna {
   bacaRekapLatihan(): Promise<RekapLatihanServer>;
   /** Terbaru dulu; halaman berikutnya = `sebelum` diisi `waktu` baris terakhir. Melempar 'belum masuk' bila tanpa sesi. */
   bacaRiwayatLatihan(sebelum?: string, batas?: number): Promise<BarisRiwayatServer[]>;
+  /** Jawaban satu sesi kuis (untuk membuka hasilnya dari Riwayat di perangkat lain). `indeksPilihan` null = tidak dijawab. */
+  bacaJawabanKuis(idSesi: string): Promise<Array<{ soalKode: string; indeksPilihan: number | null }>>;
   /** `versi` = versi kebijakan yang dibaca saat memilih. Menarik persetujuan (setuju = false) langsung berlaku di server. */
   aturPersetujuan(jenis: JenisPersetujuan, setuju: boolean, versi: number): Promise<void>;
   bacaPersetujuan(): Promise<PersetujuanSaya[]>;

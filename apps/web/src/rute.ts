@@ -17,7 +17,7 @@ export type Rute =
   | { halaman: 'contoh'; slug: string; /** -1 = bukan bilangan bulat tak negatif (alamat ketikan). */ indeks: number }
   | { halaman: 'materi'; slug: string }
   /** utama = daftar bab; kuis = sesi paket `paket`; bab = halaman bab 1..15 (T3); riwayat (T3). */
-  | { halaman: 'latihan'; layar: 'utama' | 'riwayat' | 'bab' | 'kuis'; bab?: number; paket?: string; /** Kuis: teruskan sesi tertunda. */ lanjut?: boolean }
+  | { halaman: 'latihan'; layar: 'utama' | 'riwayat' | 'bab' | 'kuis' | 'hasil-kuis'; bab?: number; paket?: string; /** hasil-kuis: id sesi yang dibuka dari Riwayat. */ sesiId?: string; /** Kuis: teruskan sesi tertunda. */ lanjut?: boolean }
   | { halaman: 'faq'; id?: string }
   | { halaman: 'tanya-jawab'; slug?: string }
   | { halaman: 'riwayat' }
@@ -63,6 +63,7 @@ export function bacaRute(hash: string): Rute {
     // Soal hitung punya alamat sendiri; ia dikerjakan di kalkulator, jadi rutenya tetap 'kalkulator'. Kode tak dikenal ditangani Aplikasi.
     if (parameter === 'soal' && bagian) return { halaman: 'kalkulator', soal: bagian };
     // `#/latihan/kuis` (daftar kuis lama) dialihkan ke Latihan; hanya sesi paket yang punya layar sendiri.
+    if (parameter === 'kuis' && bagian === 'hasil' && langkah) return { halaman, layar: 'hasil-kuis', sesiId: langkah };
     if (parameter === 'kuis' && bagian) return { halaman, layar: 'kuis', paket: bagian, ...(langkah === 'lanjut' ? { lanjut: true } : {}) };
     if (parameter === 'riwayat' || parameter?.startsWith('riwayat?')) return { halaman, layar: 'riwayat', ...babDariQuery(parameter) };
     // USULAN spec 2026-12-13 §3: nomor bab di luar 1..JUMLAH_MODUL kembali ke Latihan.
@@ -90,6 +91,8 @@ export const tautanContoh = (slug: string, indeksBlok: number) => `#/lab/contoh/
 export const tautanLatihan = (tab: 'hitung' | 'kuis' = 'hitung', paket?: string) =>
   (tab === 'kuis' && paket ? `#/latihan/kuis/${encodeURIComponent(paket)}` : '#/latihan');
 export const tautanBabLatihan = (bab: number) => `#/latihan/bab/${bab}`;
+/** Hasil satu sesi kuis (skor dan pembahasan tiap soal), dibuka dari Riwayat. */
+export const tautanHasilKuis = (idSesi: string) => `#/latihan/kuis/hasil/${encodeURIComponent(idSesi)}`;
 export const tautanRiwayatLatihan = (bab?: number) => `#/latihan/riwayat${bab ? `?bab=${bab}` : ''}`;
 /** Teruskan sesi kuis yang tertunda di paket ini. */
 export const tautanLanjutKuis = (paket: string) => `#/latihan/kuis/${encodeURIComponent(paket)}/lanjut`;

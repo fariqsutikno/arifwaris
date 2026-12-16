@@ -233,6 +233,10 @@ export function buatRepositoriSupabase(klien: SupabaseClient) {
       await userId();
       return (await hasil(klien.rpc('riwayat_latihan_saya', { p_sebelum: sebelum ?? null, p_batas: batas })) as any[]).map(keBarisRiwayatLatihan);
     },
+    async bacaJawabanKuis(idSesi) {
+      const baris = await hasil(klien.from('jawaban_kuis').select('soal_kode, indeks_pilihan').eq('id_sesi', idSesi).order('diterima_pada')) as any[];
+      return baris.map(isi => ({ soalKode: isi.soal_kode, indeksPilihan: isi.indeks_pilihan ?? null }));
+    },
     async aturPersetujuan(jenis, setuju, versi) { await hasil(klien.rpc('atur_persetujuan', { p_jenis: jenis, p_setuju: setuju, p_versi: versi })); },
     async bacaPersetujuan() { return await hasil(klien.rpc('persetujuan_saya')) as PersetujuanSaya[]; },
     async unduhDataSaya() { return await hasil(klien.rpc('unduh_data_saya')); },
