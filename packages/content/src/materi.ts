@@ -96,7 +96,7 @@ export interface Pelajaran {
   ar?: VersiArab;
 }
 
-export interface Modul { nomor: number; judul: string; ringkas: string; ar?: { judul: string; ringkas: string } }
+export interface Modul { nomor: number; judul: string; ringkas: string; pendek?: string; ar?: { judul: string; ringkas: string } }
 
 // ─── Kepala berkas ────────────────────────────────────────────────────────────
 

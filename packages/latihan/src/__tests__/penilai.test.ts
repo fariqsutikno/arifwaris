@@ -1,7 +1,7 @@
 import { describe, expect, test } from 'vitest';
 import type { KasusSoal } from '@waris/content';
 import type { GrafKeluarga, Orang } from '@waris/engine';
-import { bacaKiriman, calonJangkar, keJson, kasusBaru, nilaiKiriman, type IsianGharqa, type IsianTabel, type Kiriman, type TabelSoal } from '../index.js';
+import { bacaKiriman, calonJangkar, keJson, kasusBaru, muatSoalBank, nilaiKiriman, type IsianGharqa, type IsianTabel, type Kiriman, type TabelSoal } from '../index.js';
 
 // Bab 16.1: istri 1/8, anak lk + anak pr ashabah bil ghair; tashih 8 → 24.
 const soal = { kasus: { pewaris: 'L', ahliWaris: ['ISTRI', 'ANAK_LK', 'ANAK_PR'], harta: 24_000_000n, harapan: { saham: {}, ashlAkhir: 24n } } as KasusSoal, revisiId: 'r' };
@@ -15,6 +15,58 @@ const kirimanDari = (bagian: Partial<Kiriman>): Kiriman => ({ ...dasar, mode: 'l
 const tabel = (() => { const hasil = nilaiKiriman(kirimanDari({ aksi: 'buka' }), soal, 'uji'); if (!hasil.ok) throw new Error(hasil.kode); return hasil.penilaian.daftarTabel[0]!; })();
 const isianKunci = () => ({ kepala: Object.fromEntries(tabel.kolom.filter(k => k.kepala !== undefined).map(k => [k.id, String(k.kepala)])),
   sel: Object.fromEntries(tabel.baris.map(b => [b.id, { ...b.kunci }])) });
+
+describe('bacaKiriman: detikAktif (spec latihan per bab 2.5, 10.1 butir 2)', () => {
+  const periksa = { ...dasar, aksi: 'periksa', isian: { kepala: {}, sel: {} } };
+  const detik = (nilai: unknown) => baca({ ...periksa, detikAktif: nilai });
+  test('opsional; tanpa detikAktif = null', () => {
+    const hasil = baca(periksa);
+    expect(hasil.ok && hasil.kiriman.detikAktif).toBeNull();
+  });
+  test('bilangan bulat 0..86400 diterima dan diteruskan', () => {
+    for (const nilai of [0, 252, 86_400]) {
+      const hasil = detik(nilai);
+      expect(hasil.ok && hasil.kiriman.detikAktif).toBe(nilai);
+    }
+  });
+  test('negatif, pecahan, lewat sehari, atau bukan angka → ditolak', () => {
+    for (const nilai of [-1, 1.5, 86_401, '30', Number.NaN, Infinity]) expect(kode(detik(nilai))).toBe('DETIK_AKTIF_TIDAK_SAH');
+  });
+});
+
+describe('bacaKiriman: soal bank tanpa revisi (soal bank dicatat di server)', () => {
+  const KODE_BANK = 'G1-B-000000000004J180';
+  const bank = { ...dasar, soalId: KODE_BANK };
+  test('soal bank dengan revisiSoal null atau tanpa revisiSoal diterima; revisi menjadi null', () => {
+    for (const revisiSoal of [null, undefined]) {
+      const hasil = baca({ ...bank, revisiSoal });
+      expect(hasil.ok && hasil.kiriman.revisiSoal).toBeNull();
+    }
+  });
+  test('soal bank dengan uuid revisi atau penanda lama "bank" → ditolak', () => {
+    expect(kode(baca(bank))).toBe('ID_TIDAK_SAH');
+    expect(kode(baca({ ...bank, revisiSoal: 'bank' }))).toBe('ID_TIDAK_SAH');
+  });
+  test('soal kurasi tanpa revisi → ditolak; dengan uuid tetap diterima', () => {
+    expect(kode(baca({ ...dasar, revisiSoal: null }))).toBe('ID_TIDAK_SAH');
+    expect(kode(baca({ ...dasar, revisiSoal: undefined }))).toBe('ID_TIDAK_SAH');
+    const hasil = baca(dasar);
+    expect(hasil.ok && hasil.kiriman.revisiSoal).toBe(UUID(3));
+  });
+  test('soal pola `slug@v#benih` bukan soal bank: tetap wajib revisi', () => {
+    expect(kode(baca({ ...dasar, soalId: 'pola-a@1#7', revisiSoal: null }))).toBe('ID_TIDAK_SAH');
+  });
+  test('kode bank dinilai tanpa revisi: muatSoalBank mengurai kasus dari kodenya', () => {
+    const dimuat = muatSoalBank(KODE_BANK);
+    expect(dimuat).not.toBeNull();
+    const hasil = nilaiKiriman(kirimanDari({ soalId: KODE_BANK, revisiSoal: null, aksi: 'buka' }), dimuat!, 'uji');
+    expect(hasil.ok && hasil.penilaian.daftarTabel).toHaveLength(1);
+  });
+  test('kode yang tak terbaca atau tak bisa dinilai → muatSoalBank null', () => {
+    expect(muatSoalBank('G1-B-0000000000000040')).toBeNull(); // sisa pasangan keluar: tabel biasa belum ada
+    expect(muatSoalBank('G9-B-000000000004J180')).toBeNull(); // versi generator tak dikenal
+  });
+});
 
 describe('bacaKiriman: bentuk (spec 2.6 butir 2)', () => {
   test('kiriman buka yang sah', () => expect(kode(baca(dasar))).toBe('OK'));

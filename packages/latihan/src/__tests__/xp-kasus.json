@@ -14,7 +14,8 @@
         "benar": true
       }
     ],
-    "xp": 10
+    "xp": 10,
+    "predikat": "mandiri"
   },
   {
     "nama": "lihat jawaban sebelum benar = 0 selamanya",
@@ -36,7 +37,8 @@
         "benar": true
       }
     ],
-    "xp": 0
+    "xp": 0,
+    "predikat": "dibuka"
   },
   {
     "nama": "lihat jawaban sesudah benar tidak mencabut",
@@ -53,7 +55,8 @@
         "benar": false
       }
     ],
-    "xp": 10
+    "xp": 10,
+    "predikat": "mandiri"
   },
   {
     "nama": "ulang soal yang sudah benar = 0 tambahan",
@@ -70,7 +73,8 @@
         "benar": true
       }
     ],
-    "xp": 20
+    "xp": 20,
+    "predikat": "mandiri"
   },
   {
     "nama": "hanya buka = 0",
@@ -82,7 +86,8 @@
         "benar": false
       }
     ],
-    "xp": 0
+    "xp": 0,
+    "predikat": null
   },
   {
     "nama": "Ujian parsial lalu Latihan benar menambah sisa",
@@ -100,7 +105,8 @@
         "benar": true
       }
     ],
-    "xp": 40
+    "xp": 40,
+    "predikat": "mandiri"
   },
   {
     "nama": "Ujian parsial lalu lihat jawaban membakar sisa",
@@ -123,7 +129,8 @@
         "benar": true
       }
     ],
-    "xp": 10
+    "xp": 10,
+    "predikat": "dibuka"
   },
   {
     "nama": "Ujian ulang parsial tidak menaikkan XP",
@@ -142,7 +149,8 @@
         "kolomTotal": 4
       }
     ],
-    "xp": 20
+    "xp": 20,
+    "predikat": null
   },
   {
     "nama": "lihat jawaban sebelum Kirim Ujian = 0",
@@ -160,7 +168,8 @@
         "kolomTotal": 4
       }
     ],
-    "xp": 0
+    "xp": 0,
+    "predikat": "dibuka"
   },
   {
     "nama": "Ujian benar penuh langsung memberi bobot penuh",
@@ -173,7 +182,8 @@
         "kolomTotal": 4
       }
     ],
-    "xp": 30
+    "xp": 30,
+    "predikat": "mandiri"
   },
   {
     "nama": "benar tanpa bantuan = dasar + bonus mandiri",
@@ -185,7 +195,8 @@
         "benar": true
       }
     ],
-    "xp": 20
+    "xp": 20,
+    "predikat": "mandiri"
   },
   {
     "nama": "tiga Periksa salah masih mandiri",
@@ -212,7 +223,8 @@
         "benar": true
       }
     ],
-    "xp": 20
+    "xp": 20,
+    "predikat": "mandiri"
   },
   {
     "nama": "empat Periksa salah melepas bonus, dasar tetap",
@@ -244,7 +256,8 @@
         "benar": true
       }
     ],
-    "xp": 12
+    "xp": 12,
+    "predikat": "mandiri"
   },
   {
     "nama": "petunjuk melepas bonus tanpa potongan lain",
@@ -260,7 +273,8 @@
         "benar": true
       }
     ],
-    "xp": 12
+    "xp": 12,
+    "predikat": "petunjuk"
   },
   {
     "nama": "petunjuk berapa pun sama dengan satu",
@@ -284,7 +298,8 @@
         "benar": true
       }
     ],
-    "xp": 12
+    "xp": 12,
+    "predikat": "petunjuk"
   },
   {
     "nama": "buka kolom sebelum benar = 0 selamanya",
@@ -300,7 +315,8 @@
         "benar": true
       }
     ],
-    "xp": 0
+    "xp": 0,
+    "predikat": "dibuka"
   },
   {
     "nama": "buka kolom sesudah benar tidak mencabut",
@@ -316,7 +332,8 @@
         "mode": "latihan"
       }
     ],
-    "xp": 20
+    "xp": 20,
+    "predikat": "mandiri"
   },
   {
     "nama": "bobot ganjil: dasar dibulatkan ke bawah, bonus sisanya",
@@ -332,7 +349,8 @@
         "benar": true
       }
     ],
-    "xp": 9
+    "xp": 9,
+    "predikat": "petunjuk"
   },
   {
     "nama": "petunjuk sesudah benar tidak mengubah",
@@ -348,7 +366,8 @@
         "mode": "latihan"
       }
     ],
-    "xp": 20
+    "xp": 20,
+    "predikat": "mandiri"
   },
   {
     "nama": "Ujian parsial lalu Latihan benar dengan petunjuk: total ke dasar",
@@ -370,6 +389,7 @@
         "benar": true
       }
     ],
-    "xp": 24
+    "xp": 24,
+    "predikat": "petunjuk"
   }
 ]

@@ -21,3 +21,8 @@ export * from './indeksKontras.js';
 export * from './periksaAngkaMateri.js';
 export * from './bank/index.js';
 export * from './periksaAngkaSoal.js';
+export * from './nomor/nomorSoal.js';
+export * from './penguasaan/tipe.js';
+export * from './penguasaan/tingkatBab.js';
+export * from './penguasaan/rekorWaktu.js';
+export * from './penguasaan/levelPelajar.js';
