@@ -140,7 +140,7 @@ describe('kasus 12 — akdariyyah', () => {
   test('\'aul lalu pembulatan', () => {
     expect(e.daftarBab.map(babIni => babIni.judul)).toContain('Langkah 4 — Bagiannya melebihi harta');
     expect(daftarTeks(e, 4)).toEqual([
-      "Jumlah semua bagian 3 + 2 + 4 = 9, lebih besar dari 6. Supaya adil, penyebutnya dinaikkan menjadi 9 ('aul): setiap orang tetap "
+      "Jumlah semua bagian 3 + 2 + 4 = 9, lebih besar dari 6. Supaya adil, penyebutnya dinaikkan menjadi 9 ('aul). Setiap orang tetap "
         + 'mendapat jumlah bagian yang sama, tetapi karena harta sekarang dibagi 9, semua bagian berkurang secara sebanding.',
     ]);
     expect(daftarTeks(e, 5)).toEqual([

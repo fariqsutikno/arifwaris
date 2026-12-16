@@ -79,3 +79,12 @@ it('isian uang dengan angka Arab dibaca sama dengan angka Latin', async () => {
   const { bacaInputUang } = await import('../format');
   expect(bacaInputUang('١٢٠٬٠٠٠')).toBe(120000n);
 });
+
+/** Batas keterbacaan CPY-039: kalimat penjelasan hasil yang lebih panjang dari ini sulit diikuti awam. */
+const KATA_MAKS_PER_KALIMAT = 25;
+
+test('tiap kalimat teks penjelasan hasil (narasi, hasil, AMIN) paling banyak 25 kata', () => {
+  const terlalu = snapshotTerpasang().diksi.filter(d => /^(narasi|hasil|amin)\./.test(d.kunci)).flatMap(d =>
+    d.id.split(/(?<=[.!?])\s+/).filter(kalimat => (kalimat.match(/\p{L}+|\p{N}+/gu) ?? []).length > KATA_MAKS_PER_KALIMAT).map(kalimat => `${d.kunci}: ${kalimat}`));
+  expect(terlalu).toEqual([]);
+});
