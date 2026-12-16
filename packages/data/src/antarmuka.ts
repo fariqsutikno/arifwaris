@@ -177,6 +177,8 @@ export interface RekapProfilSaya {
     /** Tanggal (YYYY-MM-DD) hari berlatih di jendela; `hariIni` = tanggal hari ini menurut zona profil. */
     hari: string[]; hariLalu: number; hariIni: string;
   };
+  /** `idJudul` kolom dengan sel salah terbanyak (30 hari terakhir), untuk tips; null = tidak ada. */
+  kolomTersulit: string | null;
   rekorPribadi: { streakTerpanjang: number; sulitTercepat: { detik: number; modul: number } | null; kuisPenuh: number };
 }
 /** Satu baris `sekitar_saya`: peringkat pekan ini di sekitar pemanggil (2 di atas, saya, 2 di bawah). */

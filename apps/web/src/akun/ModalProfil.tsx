@@ -11,6 +11,8 @@ import { DialogKonfirmasi } from '../ui/Dialog';
 import { VERSI_KEBIJAKAN_PRIVASI } from './persetujuan';
 import { keluarDanBersihkan } from './sinkron';
 import { DaftarTautanDibagikan } from './TautanDibagikanSaya';
+import { DialogEditProfil } from './DialogEditProfil';
+import { Ikon } from '../ui/Ikon';
 import type { RepoAkun } from './sinkron';
 
 const PANJANG_NAMA_MAKS = 40;
@@ -29,6 +31,7 @@ export function ModalProfil({ sesi, repo, saatTutup, saatTersimpan }: Props) {
   const [sedangSimpan, setSedangSimpan] = useState(false);
   const [ikutAwal, setIkutAwal] = useState(false);
   const [konfirmasiHapus, setKonfirmasiHapus] = useState(false);
+  const [editTerbuka, setEditTerbuka] = useState(false);
   const [galatAkun, setGalatAkun] = useState<'unduh' | 'hapus' | 'penulis' | null>(null);
   useEffect(() => {
     repo.pengguna.bacaProfil()
@@ -82,43 +85,36 @@ export function ModalProfil({ sesi, repo, saatTutup, saatTersimpan }: Props) {
           {galat === 'muat' && <p role="alert" className="peringatan-isian">{t('akun.profil_gagal_dimuat')}</p>}
           {profil && (
             <>
-              <label className="isian isian-kecil">
-                <span>{t('akun.nama_tampilan')}</span>
-                <input value={profil.namaTampilan} maxLength={PANJANG_NAMA_MAKS} autoComplete="nickname"
-                  onChange={event => ubah({ namaTampilan: event.target.value })} />
-              </label>
-              {!nama && <p className="isian-salah">{t('akun.nama_tampilan_wajib_diisi')}</p>}
-              <label className="isian-centang">
-                <input type="checkbox" checked={profil.ikutPapanPeringkat} onChange={event => ubah({ ikutPapanPeringkat: event.target.checked })} />
-                <span>{t('akun.tampilkan_namaku_di_papan_peringkat')}</span>
-              </label>
-              <label className="isian-centang">
-                <input type="checkbox" checked={profil.tampilkanAvatar} disabled={!profil.ikutPapanPeringkat}
-                  onChange={event => ubah({ tampilkanAvatar: event.target.checked })} />
-                <span>{t('akun.tampilkan_foto_google')}</span>
-              </label>
-              {pushDidukung() && <label className="isian-centang">
-                <input type="checkbox" checked={profil.pushStreak ?? true} onChange={event => ubah({ pushStreak: event.target.checked })} />
-                <span>{t('akun.push_streak')}</span>
-              </label>}
-              {pushDidukung() && <label className="isian-centang">
-                <input type="checkbox" checked={profil.pushPeringkat ?? true} onChange={event => ubah({ pushPeringkat: event.target.checked })} />
-                <span>{t('akun.push_peringkat')}</span>
-              </label>}
-              <label className="isian isian-kecil">
-                <span>{t('akun.zona_waktu')}</span>
-                <select value={profil.zonaWaktu} onChange={event => ubah({ zonaWaktu: event.target.value })}>
-                  {pilihanZona(profil.zonaWaktu).map(zona => <option key={zona} value={zona}>{labelZona(zona)}</option>)}
-                </select>
-                <small className="caption-isian">{t('akun.hari_berganti_pukul_00_00_di_zona_ini')}</small>
-              </label>
+              <button type="button" className="ls-tautan pf-set-edit" onClick={() => setEditTerbuka(true)}><Ikon nama="pensil" ukuran={15} />{t('profil.edit_profil')}</button>
+              <section className="pf-set"><h3>{t('profil.set_papan')}</h3>
+                <label className="isian-centang">
+                  <input type="checkbox" checked={profil.ikutPapanPeringkat} onChange={event => ubah({ ikutPapanPeringkat: event.target.checked })} />
+                  <span>{t('akun.tampilkan_namaku_di_papan_peringkat')}</span>
+                </label></section>
+              {pushDidukung() && <section className="pf-set"><h3>{t('profil.set_notifikasi')}</h3>
+                <label className="isian-centang">
+                  <input type="checkbox" checked={profil.pushStreak ?? true} onChange={event => ubah({ pushStreak: event.target.checked })} />
+                  <span>{t('akun.push_streak')}</span>
+                </label>
+                <label className="isian-centang">
+                  <input type="checkbox" checked={profil.pushPeringkat ?? true} onChange={event => ubah({ pushPeringkat: event.target.checked })} />
+                  <span>{t('akun.push_peringkat')}</span>
+                </label></section>}
+              <section className="pf-set"><h3>{t('profil.set_zona')}</h3>
+                <label className="isian isian-kecil">
+                  <select value={profil.zonaWaktu} aria-label={t('profil.set_zona')} onChange={event => ubah({ zonaWaktu: event.target.value })}>
+                    {pilihanZona(profil.zonaWaktu).map(zona => <option key={zona} value={zona}>{labelZona(zona)}</option>)}
+                  </select>
+                  <small className="caption-isian">{t('akun.hari_berganti_pukul_00_00_di_zona_ini')}</small>
+                </label></section>
               {galat === 'simpan' && <p role="alert" className="peringatan-isian">{t('akun.profil_gagal_disimpan')}</p>}
-              <DaftarTautanDibagikan repo={repo.bagikan} />
-              <p className="keterangan">
-                <button type="button" className="tautan-teks" onClick={() => void unduhData()}>{t('akun.unduh_dataku')}</button>{' '}
-                <a className="tautan-teks" href={tautanPrivasi()} target="_blank" rel="noreferrer">{t('akun.kebijakan_privasi')}</a>{' '}
-                <button type="button" className="tautan-teks tautan-bahaya" onClick={() => setKonfirmasiHapus(true)}>{t('akun.hapus_akun')}</button>
-              </p>
+              <section className="pf-set"><h3>{t('profil.set_tautan')}</h3><DaftarTautanDibagikan repo={repo.bagikan} /></section>
+              <section className="pf-set"><h3>{t('profil.set_data')}</h3>
+                <ul className="pf-baris-atur">
+                  <li><button type="button" onClick={() => void unduhData()}><span><b>{t('akun.unduh_dataku')}</b><small>{t('profil.set_unduh_ket')}</small></span><Ikon nama="kanan" ukuran={16} /></button></li>
+                  <li><a href={tautanPrivasi()} target="_blank" rel="noreferrer"><span><b>{t('akun.kebijakan_privasi')}</b><small>{t('profil.set_privasi_ket')}</small></span><Ikon nama="kanan" ukuran={16} /></a></li>
+                  <li className="bahaya"><button type="button" onClick={() => setKonfirmasiHapus(true)}><span><b>{t('akun.hapus_akun')}</b><small>{t('profil.set_hapus_ket')}</small></span><Ikon nama="kanan" ukuran={16} /></button></li>
+                </ul></section>
               {galatAkun === 'unduh' && <p role="alert" className="peringatan-isian">{t('akun.unduh_data_gagal')}</p>}
               {galatAkun === 'hapus' && <p role="alert" className="peringatan-isian">{t('akun.hapus_akun_gagal')}</p>}
               {galatAkun === 'penulis' && <p role="alert" className="peringatan-isian">{t('akun.hapus_akun_penulis')}</p>}
@@ -128,10 +124,11 @@ export function ModalProfil({ sesi, repo, saatTutup, saatTersimpan }: Props) {
         <footer className="kaki-modal">
           <button type="button" className="aw-btn aw-btn-ghost aw-btn-sm" onClick={saatTutup}>{t('umum.batal')}</button>
           <span className="pengisi" />
-          <button type="button" className="aw-btn aw-btn-primary aw-btn-sm" disabled={!profil || !nama || sedangSimpan}
+          <button type="button" className="aw-btn aw-btn-primary aw-btn-sm" aria-busy={sedangSimpan}
             onClick={() => void simpan()}>{t('umum.simpan')}</button>
         </footer>
       </div>
+      {editTerbuka && profil && <DialogEditProfil sesi={sesi} repo={repo} profil={profil} saatTutup={() => setEditTerbuka(false)} saatTersimpan={baruProfil => { setProfil(baruProfil); setEditTerbuka(false); }} />}
       {konfirmasiHapus && (
         <DialogKonfirmasi judul={t('akun.hapus_akun')} labelLanjut={t('akun.hapus_akun')} bahaya kataKunci={t('akun.hapus_akun_ketik')}
           saatBatal={() => setKonfirmasiHapus(false)} saatLanjut={() => void hapusAkun()}>

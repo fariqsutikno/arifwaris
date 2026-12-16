@@ -69,7 +69,7 @@ export function buatMemoriPengguna(bersama: MemoriBersama): {
       pemilik();
       return { rekap: { perModul: [], rekor: [], perTingkat: [], perHari: [], capaianBab: [] }, kecakapan: [],
         mingguIni: { soal: 0, soalLalu: 0, persenMandiri: null, persenMandiriLalu: null, xp: 0, xpLalu: 0, hari: [], hariLalu: 0, hariIni: new Date().toISOString().slice(0, 10) },
-        rekorPribadi: { streakTerpanjang: 0, sulitTercepat: null, kuisPenuh: 0 } };
+        kolomTersulit: null, rekorPribadi: { streakTerpanjang: 0, sulitTercepat: null, kuisPenuh: 0 } };
     },
     async bacaSekitarSaya() { pemilik(); return []; },
     async namaPenggunaTersedia(nama) {

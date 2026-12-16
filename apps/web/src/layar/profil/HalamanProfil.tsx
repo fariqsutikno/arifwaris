@@ -79,7 +79,7 @@ export function HalamanProfil({ sesi, repo, masuk }: { sesi: Sesi | null; repo: 
               <div><div className="ls-kepala"><h2>{t('profil.level')}</h2><button type="button" className="ls-tautan" onClick={() => setDialog('level')}>{t('profil.cara_kerja_level')}</button></div>
                 <KartuLevel indeksLevel={indeksLevel} ringkasan={ringkasan} /></div>
               <div><div className="ls-kepala"><h2>{t('profil.kecakapan')}</h2><button type="button" className="ls-tautan" onClick={() => setDialog('nilai')}>{t('profil.cara_menilai')}</button></div>
-                <KartuKecakapan kecakapan={rekap.kecakapan} /></div>
+                <KartuKecakapan kecakapan={rekap.kecakapan} kolomTersulit={rekap.kolomTersulit} /></div>
             </section>
             <BagianPenguasaan ringkasan={ringkasan} rekor={rekap.rekap.rekor} />
             <section className="ls-bagian pf-dua">

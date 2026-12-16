@@ -95,3 +95,13 @@
   .pf-kecakapan li{grid-template-columns:auto 1fr;gap:4px 10px}.pf-kc-nama{grid-column:1/-1}
   .pf-radar-isi{grid-template-columns:1fr}.pf-radar{max-width:320px}.pf-radar text{font-size:20px}.pf-ubin{grid-template-columns:1fr 1fr}
 }
+
+.pf-tips{display:flex;gap:12px;margin-top:16px;padding:14px 16px;border-radius:14px;background:#fdf1d8}
+.pf-tips-ikon{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;background:#fff;color:#b27a0c;flex:none}
+.pf-tips b{font-size:14px}.pf-tips p{margin:4px 0 6px;font-size:14px;line-height:1.5}.pf-tips a{font-size:14px}
+
+.pf-set{display:grid;gap:8px;padding-top:12px;border-top:1px solid var(--divider)}.pf-set h3{margin:0;font:600 15px var(--font-display)}
+.pf-set-edit{display:inline-flex;gap:6px;align-items:center;justify-self:start}
+.pf-baris-atur{list-style:none;margin:0;padding:0}.pf-baris-atur li+li{border-top:1px solid var(--divider)}
+.pf-baris-atur button,.pf-baris-atur a{display:flex;justify-content:space-between;align-items:center;gap:12px;width:100%;min-height:52px;padding:8px 0;border:0;background:none;color:inherit;text-align:left;text-decoration:none;cursor:pointer;font:inherit}
+.pf-baris-atur small{display:block;color:var(--ink-muted);font-size:12.5px}.pf-baris-atur .bahaya b{color:var(--danger)}

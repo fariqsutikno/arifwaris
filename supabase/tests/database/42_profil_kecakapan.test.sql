@@ -2,7 +2,7 @@
 -- Latihan per bab T4 (spec 2026-12-13 10.1 butir 1, 5, 7, 12): kolom profil baru, kecakapan_pengguna, bahan_kecakapan, rekap_profil,
 -- sekitar_saya, nama_pengguna_tersedia, unduh data. Acuan waktu: Rabu 2026-12-16 10:00 WIB (03:00 UTC).
 begin;
-select plan(33);
+select plan(37);
 
 insert into auth.users (id, email) values
   ('00000000-0000-0000-0000-0000000000c1', 'c1@tes.local'), ('00000000-0000-0000-0000-0000000000c2', 'c2@tes.local'),
@@ -70,6 +70,11 @@ select is((profil_c1() -> 'rekor_pribadi' ->> 'kuis_penuh')::int, 0, 'belum ada 
 insert into kecakapan_pengguna (user_id, dimensi, status, jumlah_soal) values ('00000000-0000-0000-0000-0000000000c1', 'kaidah', 2, 5);
 select is(profil_c1() -> 'kecakapan', '[{"dimensi": "kaidah", "status": 2, "jumlah_soal": 5}]'::jsonb, 'kecakapan tersimpan ikut rekap');
 
+-- ===== kolom_tersulit (tips kecakapan) =====
+select is(kolom_tersulit('00000000-0000-0000-0000-0000000000c1'), 'bagian', 'kolom dengan sel salah terbanyak (percobaan pertama Q1)');
+select is(kolom_tersulit('00000000-0000-0000-0000-0000000000c2'), null, 'tanpa kesalahan: null');
+select is(kolom_tersulit('00000000-0000-0000-0000-0000000000c3'), null, 'tanpa soal: null');
+
 -- ===== sekitar_saya =====
 select catat('Q4', 'periksa', '2026-12-15 03:00+00', true, hasil(true), null, 50, 'c2');
 create function sekitar(p_user text) returns table (peringkat int, nama_tampilan text, xp int, saya boolean) language sql as $$
@@ -89,6 +94,7 @@ select throws_ok($$insert into kecakapan_pengguna (user_id, dimensi, status, jum
 select is((select count(*)::int from kecakapan_pengguna), 0, 'pengguna lain tidak melihat kecakapan orang');
 select throws_ok($$select bahan_kecakapan('00000000-0000-0000-0000-0000000000c1')$$, '42501', null, 'klien tidak bisa memanggil bahan_kecakapan');
 select ok(unduh_data_saya() ? 'kecakapan_pengguna', 'unduh data memuat kecakapan_pengguna');
+select is(rekap_profil_saya() ->> 'kolom_tersulit', null, 'rekap_profil_saya memuat kolom_tersulit (c2 tanpa kesalahan)');
 reset role;
 
 select * from finish();

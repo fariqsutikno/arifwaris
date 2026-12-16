@@ -34834,6 +34834,69 @@
    "id": "XP didapat",
    "ar": null,
    "versiTerbit": 873
+  },
+  {
+   "kunci": "profil.set_papan",
+   "halaman": "profil",
+   "id": "Papan peringkat",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "profil.set_notifikasi",
+   "halaman": "profil",
+   "id": "Notifikasi",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "profil.set_zona",
+   "halaman": "profil",
+   "id": "Zona waktu",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "profil.set_tautan",
+   "halaman": "profil",
+   "id": "Tautan yang sedang dibagikan",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "profil.set_data",
+   "halaman": "profil",
+   "id": "Data dan privasi",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "profil.set_unduh_ket",
+   "halaman": "profil",
+   "id": "Salinan semua datamu dalam satu berkas",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "profil.set_privasi_ket",
+   "halaman": "profil",
+   "id": "Apa yang kami simpan dan untuk apa",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "profil.set_hapus_ket",
+   "halaman": "profil",
+   "id": "Akun dan semua datamu dihapus, tidak bisa dikembalikan",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "profil.ketik_persis",
+   "halaman": "profil",
+   "id": "Ketik persis: {kata}",
+   "ar": null,
+   "versiTerbit": 873
   }
  ]
 }

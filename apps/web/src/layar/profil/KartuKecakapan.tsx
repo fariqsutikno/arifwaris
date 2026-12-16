@@ -1,8 +1,10 @@
 // Kartu Kecakapan (spec §9.7, mockup `kartuKecakapan`) dan dialog Cara menilai. Menerima status 0–3 per dimensi dari `kecakapan_pengguna`
-// (dihitung server oleh `profilKecakapan`); Penalaran tidak dirender sampai ada soalnya. Kotak Tips menunggu konten tim pemilik
-// (`tipsKolom`) dan agregat kolom salah dari server: belum dirender (lihat catatan T4).
+// (dihitung server oleh `profilKecakapan`); Penalaran tidak dirender sampai ada soalnya. Kotak Tips (hanya pemilik) dari kolom tersulit
+// server + konten `TIPS_KOLOM`; tanpa entri atau tanpa kesalahan tidak dirender.
 
+import { TIPS_KOLOM } from '@waris/content';
 import type { RekapProfilSaya } from '@waris/data';
+import { tautanBabLatihan } from '../../rute';
 import { ATURAN_KECAKAPAN } from '@waris/latihan';
 import { t } from '../../terjemah';
 import { DialogInfo } from '../../ui/DialogInfo';
@@ -15,7 +17,8 @@ const info = (dimensi: (typeof DIMENSI)[number]) => ({ kaidah: t('profil.kc_info
 const status = (nilai: 0 | 1 | 2 | 3) => [t('profil.kc_status_0'), t('profil.kc_status_1'), t('profil.kc_status_2'), t('profil.kc_status_3')][nilai]!;
 const TITIK = [1, 2, 3] as const;
 
-export function KartuKecakapan({ kecakapan }: { kecakapan: RekapProfilSaya['kecakapan'] }) {
+export function KartuKecakapan({ kecakapan, kolomTersulit = null }: { kecakapan: RekapProfilSaya['kecakapan']; kolomTersulit?: string | null }) {
+  const tips = kolomTersulit ? TIPS_KOLOM[kolomTersulit] : undefined;
   return (
     <div className="ls-kartu pf-kecakapan">
       <ul>
@@ -32,6 +35,10 @@ export function KartuKecakapan({ kecakapan }: { kecakapan: RekapProfilSaya['keca
           );
         })}
       </ul>
+      {tips && (
+        <div className="pf-tips"><span className="pf-tips-ikon" aria-hidden="true"><Ikon nama="lampu" ukuran={18} /></span>
+          <div><b>{tips.judul}</b><p>{tips.teks}</p><a href={tautanBabLatihan(tips.modul)}>{tips.aksi}</a></div></div>
+      )}
     </div>
   );
 }
