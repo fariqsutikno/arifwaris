@@ -52,6 +52,18 @@ describe('Sinema: keyboard dan Lainnya', () => {
     expect(kemajuan(mode)).toBe(sebelum);
   });
 
+  it('berpindah langkah menahan papan lama sebentar untuk silang-pudar, tersembunyi dari pembaca layar (HSL-100)', () => {
+    vi.useFakeTimers();
+    const mode = bukaSinema();
+    expect(mode.querySelector('.papan-lama')).toBeNull();
+    fireEvent.keyDown(document.body, { key: 'ArrowRight' });
+    const lama = mode.querySelector('.papan-lama')!;
+    expect(lama.getAttribute('aria-hidden')).toBe('true');
+    expect(mode.querySelector('.live-sinema .papan-lama')).toBeNull();
+    act(() => { vi.advanceTimersByTime(250); });
+    expect(mode.querySelector('.papan-lama')).toBeNull();
+  });
+
   it('panah kanan di langkah terakhir tak menutup dialog; Putar di sana mengulang dari awal (HSL-070)', () => {
     const mode = bukaSinema();
     for (let langkah = 0; langkah < 300; langkah++) fireEvent.keyDown(document.body, { key: 'ArrowRight' });
