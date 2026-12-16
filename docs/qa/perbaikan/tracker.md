@@ -816,9 +816,11 @@ Format baris selesai: `- [x] Txxx ... — commit abc1234 · cek: #/rute langkah 
   Keputusan: SEC-031 butuh tautan DPA/kebijakan tiap penyedia AI dan daftar model aktif yang tak ada di repo (jangan dikarang): siapa penyedia aktif sekarang, dan tautan resmi masing-masing? SEC-032 menunggu hasil T240 (SEC-016/017): lunakkan klaim 'tidak bisa diubah dari sisi pengguna' atau perbaiki mekanismenya?
 - [ ] T246 🧠 privasi.hak_isi (portabilitas) / Dialog persetujuan versi baru / Peralatan: kebijakan hanya ada di rute hash # — SEC-034, SEC-035, SEC-036
 - [ ] T247 🧠 Dialog persetujuan, Riwayat, Keluar akun / localStorage seluruh aplikasi (arif-waris:*) / Simpan kasus lintas perangkat (tersimpan.ts:w — SEC-037, SEC-038, SEC-039
-- [~] T248 gabung.ts kasus tersimpan / gabung.ts kunci id / Antrean (antrean.ts:31,128,140) — SEC-040, SEC-041, SEC-042
-- [ ] T249 sinkron.ts:23-24 akun berbeda tanpa keluar — SEC-043
-- [ ] T250 Gerbang / saat memuat / Layar "Belum punya akses" / Keamanan sisi klien/hosting — ADM-001, ADM-002, ADM-003
+- [!] T248 gabung.ts kasus tersimpan / gabung.ts kunci id / Antrean (antrean.ts:31,128,140) — SEC-040, SEC-041, SEC-042
+  Keputusan: Perlu pemilik (perilaku sinkron + teks UI baru, jangan diubah diam-diam). SEC-041: kasus identik beda id disatukan; mana yang dipertahankan (usul: yang disimpanPada terbaru) dan apakah salinan lain dihapus juga di server atau hanya disembunyikan? SEC-040: gabung per kolom (judul dari yang terbaru, kasus dari yang terbaru) atau tanyakan pengguna? SEC-042: tampilkan 'n perubahan tak terkirim' di Profil (kalimat baru lewat diksi:tambah; setuju usul teks 'N perubahan belum terkirim. Coba lagi saat tersambung.')?
+- [!] T249 sinkron.ts:23-24 akun berbeda tanpa keluar — SEC-043
+  Keputusan: Perlu pemilik. SEC-043: peringatan sebelum bersihkanPerangkat() bila antrean akun A belum kosong: dialog konfirmasi baru (kalimat usul: 'Ada N perubahan akun sebelumnya yang belum terkirim. Bila lanjut, perubahan itu hilang.' tombol Lanjut masuk / Batal)? Menyentuh sinkron.ts dan alur masuk.
+- [~] T250 Gerbang / saat memuat / Layar "Belum punya akses" / Keamanan sisi klien/hosting — ADM-001, ADM-002, ADM-003
 - [ ] T251 Kelola peran #/peran / Antrean review, butir teks aplikasi / Antrean review — ADM-004, ADM-005, ADM-006
 - [ ] T252 Gerbang login — ADM-007, ADM-008, ADM-009
 - [ ] T253 main.tsx / Seluruh portal / Judul halaman — ADM-010, ADM-011, ADM-012
