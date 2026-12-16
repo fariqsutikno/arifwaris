@@ -11,8 +11,10 @@
   --danger:#c53a28;--on-danger:#ffffff;--danger-soft:#fbe0da;--focus:#f2682a;--aksen:#f2682a;--aksen-soft:#fde6d8;--aksen-tua:#a8420f;
   --mint:#dcefe2;--ink-soft:#6b6f68;--sukses:#0b6b3a;
   --font-display:"Parkinsans",system-ui,sans-serif;--font-sans:"Host Grotesk",system-ui,sans-serif;--font-arab:"Noto Kufi Arabic",serif;
-  --radius-sm:10px;--radius-md:16px;--radius-lg:24px;--radius-pill:999px;
-  --shadow-pop:0 8px 24px rgba(20,40,30,.12);--shadow-pop-sm:0 2px 8px rgba(20,40,30,.10);--border-w:1px;
+  /* Skala radius (GAY-035): 4 / 8 / 12 / 16 / 24 / pill. Nilai di luar skala tidak dipakai. */
+  --radius-xs:4px;--radius-sm:8px;--radius-kartu:12px;--radius-md:16px;--radius-lg:24px;--radius-pill:999px;
+  /* Bayangan tiga tingkat (GAY-036): datar = none, kartu, dialog. Nama --shadow-pop* tetap untuk Latihan sampai halamannya selesai didesain ulang. */
+  --shadow-kartu:0 2px 8px rgba(20,40,30,.10);--shadow-dialog:0 8px 24px rgba(20,40,30,.12);--shadow-pop:var(--shadow-dialog);--shadow-pop-sm:var(--shadow-kartu);--border-w:1px;
   --lebar-konten:1200px;
   /* Judul h1 (GAY-016): hero = halaman bertema hero; datar = kartu hero-mini dan halaman hukum; sapaan = kalimat pembuka Beranda/Belajar/Lab. */
   --h1-hero:clamp(28px,4vw,37px);--h1-datar:28px;--h1-sapaan:clamp(32px,5vw + 8px,56px);

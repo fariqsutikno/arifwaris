@@ -8,7 +8,7 @@
 .bagian-lab>.keterangan{margin:-6px 4px 0}
 
 /* hero: panel kaca berisi pohon kasus terakhir dan satu aksi utama */
-.panel-lab{display:flex;flex-direction:column;gap:14px;min-width:0;padding:18px;border-radius:28px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.16);
+.panel-lab{display:flex;flex-direction:column;gap:14px;min-width:0;padding:18px;border-radius:var(--radius-lg);background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.16);
   backdrop-filter:blur(10px);animation:naik .8s .18s cubic-bezier(.2,.7,.2,1) both}
 .panel-lab-kosong{padding:22px}
 .lab-panggung{display:flex;flex-direction:column;gap:12px;min-width:0;padding:6px 6px 0}
@@ -24,7 +24,7 @@
 .lab-ubin-soal{grid-template-columns:repeat(3,minmax(0,1fr))}
 .lab-ubin-cepat>li,.lab-ubin-soal>li{display:flex}
 button.ubin{width:100%;font:inherit;text-align:start;cursor:pointer}
-button.ubin:hover{transform:translateY(-4px);box-shadow:0 18px 40px rgba(20,40,30,.16)}
+button.ubin:hover{transform:translateY(-4px);box-shadow:var(--shadow-dialog)}
 button.ubin:hover::before{opacity:1}
 button.ubin:hover .panah-bulat{transform:rotate(-45deg) scale(1.08);background:var(--aksen)}
 button.ubin:focus-visible{outline:3px solid var(--focus);outline-offset:3px}
@@ -52,13 +52,13 @@ li:nth-child(5n+5)>.ubin-lab,.lab-berkas:nth-child(5n+5){--a:#fde7c9;--b:#f6c68a
   /* tepi memudar, bukan terpotong keras: berkas yang terpotong di pinggir terlihat masuk dan keluar dengan halus */
   -webkit-mask-image:linear-gradient(to right,transparent 0,#000 30px,#000 calc(100% - 30px),transparent 100%);mask-image:linear-gradient(to right,transparent 0,#000 30px,#000 calc(100% - 30px),transparent 100%)}
 .lab-rak-daftar::-webkit-scrollbar{display:none}
-.lab-berkas{position:relative;display:flex;flex-direction:column;gap:8px;padding:12px 30px 16px 12px;border:1px solid rgba(20,40,30,.08);border-radius:24px;
-  background:linear-gradient(135deg,var(--a),var(--b));box-shadow:0 10px 26px rgba(20,40,30,.14);
+.lab-berkas{position:relative;display:flex;flex-direction:column;gap:8px;padding:12px 30px 16px 12px;border:1px solid rgba(20,40,30,.08);border-radius:var(--radius-lg);
+  background:linear-gradient(135deg,var(--a),var(--b));box-shadow:var(--shadow-kartu);
   transition:transform .35s cubic-bezier(.2,.7,.2,1),box-shadow .35s;animation:lab-naik .5s calc(var(--urut,0)*70ms) cubic-bezier(.2,.7,.2,1) both}
 .lab-rak-daftar .lab-berkas{flex:0 0 min(292px,82vw);scroll-snap-align:center;}
 .lab-rak-daftar .lab-berkas+.lab-berkas{margin-inline-start:14px}
-.lab-rak-daftar .lab-berkas:hover,.lab-rak-daftar .lab-berkas:focus-within{z-index:5;transform:translateY(-8px);box-shadow:0 24px 46px rgba(20,40,30,.24)}
-.lab-berkas .pratinjau-pohon{padding:8px;border-radius:16px;background:linear-gradient(135deg,#0a2326,#0f3a38 60%,#0b2a2b);cursor:default}
+.lab-rak-daftar .lab-berkas:hover,.lab-rak-daftar .lab-berkas:focus-within{z-index:5;transform:translateY(-8px);box-shadow:var(--shadow-dialog)}
+.lab-berkas .pratinjau-pohon{padding:8px;border-radius:var(--radius-md);background:linear-gradient(135deg,#0a2326,#0f3a38 60%,#0b2a2b);cursor:default}
 .lab-berkas h3{margin:6px 4px 0;font:600 19px/1.25 var(--font-display);letter-spacing:-.01em;overflow-wrap:anywhere}
 .lab-berkas .keterangan{margin:0 4px;font-size:14px;color:var(--ink-muted);color:color-mix(in srgb,var(--ink) 74%,transparent)}
 .lab-berkas-aksi{display:flex;flex-wrap:wrap;align-items:center;gap:2px 12px;margin:4px 4px 0}
