@@ -715,7 +715,7 @@ Format baris selesai: `- [x] Txxx ... — commit abc1234 · cek: #/rute langkah 
 - [x] T228 🧠 Beranda tamu / Beranda, bagian "Tentang" dan header kanan at / Beranda 1440, detik 0-5 / #/peringkat (tamu, 1440) — BRD-025, BRD-026, BRD-027, BRD-028 — sebagian, commit 323272a4 · cek: tombol AMIN (aria-label 'Buka AMIN, asisten AI') dan subjudul panel 'Teman belajar waris (AI)'
   Kunci teks berubah: amin.buka, amin.sub. BRD-027 sudah beres sebelumnya (animasi hero 0,7 s dengan jeda 0,12/0,24 s di beranda.css, bukan 5 s).
   Sisa [p]: BRD-025 (kartu tur 'bukan fatwa': perlu sasaran data-tur dan teks_edukasi baru; usul kalimat 'Hasil ini alat bantu belajar menurut madzhab Syafi'i, bukan fatwa.'), BRD-026 (peringatan 'jangan tulis nama atau nominal asli' di panel tamu sudah ada di amin-sub), BRD-028 (data papan: akun uji perlu disembunyikan di DB, bukan kode).
-- [ ] T229 🧠 #/rujukan (1440) / Notifikasi (lonceng, tamu) / Glosarium, istilah permainan (XP, streak, che / Hero Peringkat untuk peringkat rendah — BRD-029, BRD-030, BRD-031, BRD-036
+- [~] T229 🧠 #/rujukan (1440) / Notifikasi (lonceng, tamu) / Glosarium, istilah permainan (XP, streak, che / Hero Peringkat untuk peringkat rendah — BRD-029, BRD-030, BRD-031, BRD-036
 - [ ] T230 HariPekan (tujuh kotak Sen–Min) / Jam kirim push / Mematikan notifikasi / Pengingat streak lokal di lonceng — BRD-037, BRD-039, BRD-041, BRD-042
 - [ ] T231 Desain motivasi secara umum — BRD-043
 - [ ] T232 🧠 Hasil T1 vs Tabel 7 artikel — RIS-006
