@@ -28685,7 +28685,7 @@
   {
    "kunci": "privasi.keamanan_isi",
    "halaman": "privasi",
-   "id": "Datamu hanya bisa dibaca dan diubah oleh akunmu sendiri; aturan akses basis data membatasinya per pengguna. Percobaan soal hanya ditulis oleh server setelah diperiksa, bukan oleh aplikasi di perangkatmu. Kunci rahasia layanan tidak ada di aplikasi, dan kunci langganan notifikasimu tidak ikut dalam berkas unduhan.\n\nTidak ada sistem yang sepenuhnya aman. Bila terjadi kegagalan pelindungan data pribadi, kami memberi tahu kamu dan lembaga berwenang secara tertulis dalam waktu yang ditetapkan UU PDP (paling lama 3x24 jam sejak kami mengetahuinya), disertai data yang terungkap, waktu dan penyebab kejadian, dan langkah penanganannya.",
+   "id": "Aturan akses basis data membatasi datamu per akun; pengelola dan penerima tautan kasus yang kamu bagikan punya akses sebatas yang dijelaskan di bagian \"Bagaimana datamu dipakai dan siapa yang bisa melihatnya\". Percobaan soal hanya ditulis oleh server setelah diperiksa, bukan oleh aplikasi di perangkatmu. Kunci rahasia layanan tidak ada di aplikasi, dan kunci langganan notifikasimu tidak ikut dalam berkas unduhan.\n\nTidak ada sistem yang sepenuhnya aman. Bila terjadi kegagalan pelindungan data pribadi, kami memberi tahu kamu dan lembaga berwenang secara tertulis dalam waktu yang ditetapkan UU PDP (paling lama 3x24 jam sejak kami mengetahuinya), disertai data yang terungkap, waktu dan penyebab kejadian, dan langkah penanganannya.",
    "ar": null,
    "versiTerbit": 873
   },
