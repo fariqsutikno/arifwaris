@@ -8,6 +8,7 @@ import type { Peran } from '@waris/content';
 import { KonteksRepo } from '../repo';
 import { AntreanReview } from '../layar/AntreanReview';
 import { soalKuisUji } from './contoh';
+import { jawabDialog } from './dialog';
 
 const PENULIS = { userId: 'u-p', email: 'p@x.id' };
 
@@ -92,6 +93,7 @@ test('alur dua tahap: reviewer memeriksa, keilmuan hanya melihat yang diperiksa 
   expect(within(kartu).queryByRole('button', { name: 'Periksa' })).toBeNull();
   expect(screen.queryByLabelText('Status')).toBeNull();
   fireEvent.click(within(kartu).getByRole('button', { name: 'Setujui' }));
+  await jawabDialog('Setujui');
   await waitFor(() => expect(screen.queryByRole('article')).toBeNull());
   expect((await m.konten.bacaTerbit({ jenis: 'soal_kuis' })).map(t => t.revisiId)).toEqual([revisi[0]]);
 });

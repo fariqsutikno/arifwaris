@@ -9,6 +9,7 @@ import type { Peran } from '@waris/content';
 import { KonteksRepo } from '../repo';
 import { kalimatRevisi, RiwayatRevisi, susunLinimasa } from '../layar/RiwayatRevisi';
 import { DAFTAR_FAQ_UJI } from './contoh';
+import { jawabDialog } from './dialog';
 
 async function siapkan() {
   const m = buatMemori({ refs: ['R09-7'], sesi: { userId: 'u-p', email: 'p@x.id' }, peran: { 'u-p': 'penulis', 'u-r': 'reviewer', 'u-a': 'admin' } });
@@ -40,7 +41,6 @@ function tampilkan(m: Memori, entriId: string, revisiTerbitId: string | null, pe
 test('reviewer: kalimat bernama, r2 berlabel Tayang, r1 bisa ditayangkan lagi', async () => {
   const { m, entriId, r1, r2 } = await siapkan();
   const saatBerubah = vi.fn();
-  vi.spyOn(window, 'confirm').mockReturnValue(true);
   tampilkan(m, entriId, r2, 'reviewer', 'u-r', saatBerubah);
   const barisR2 = await screen.findByLabelText(`revisi ${r2.slice(0, 8)}`);
   await within(barisR2).findByText(/Anda menyetujui perubahan dari Aisyah/);
@@ -48,8 +48,8 @@ test('reviewer: kalimat bernama, r2 berlabel Tayang, r1 bisa ditayangkan lagi', 
   expect(within(barisR2).queryByRole('button', { name: 'Tayangkan lagi' })).toBeNull();
   const barisR1 = screen.getByLabelText(`revisi ${r1.slice(0, 8)}`);
   fireEvent.click(within(barisR1).getByRole('button', { name: 'Tayangkan lagi' }));
+  await jawabDialog('Tayangkan lagi');
   await waitFor(() => expect(saatBerubah).toHaveBeenCalled());
-  expect(window.confirm).toHaveBeenCalled();
 });
 
 test('penulis: tombol Tayangkan lagi tidak tampil', async () => {

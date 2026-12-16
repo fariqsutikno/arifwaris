@@ -8,6 +8,7 @@ import { KonteksRepo } from '../repo';
 import { LayarMenu } from '../layar/DaftarKonten';
 import type { IsiMenu, KunciMenu } from '../navigasi';
 import { DAFTAR_FAQ_UJI, PELAJARAN_UJI } from './contoh';
+import { jawabDialog } from './dialog';
 
 async function siapkan() {
   const m = buatMemori({ refs: ['R05-1'], sesi: { userId: 'u1', email: 'a@x.id' }, peran: { u1: 'admin' } });
@@ -146,7 +147,6 @@ test('aksi massal reviewer: Setujui setelah konfirmasi; yang gagal dilaporkan', 
   await m.editorial.ajukan(kedua!.revisiTerakhir!.id);
   m.aturPeranLangsung('u2', 'reviewer');
   m.masukSebagai({ userId: 'u2', email: 'r@x.id' });
-  vi.spyOn(window, 'confirm').mockReturnValue(true);
   render(
     <KonteksRepo.Provider value={{ repo: m, sesi: { userId: 'u2', email: 'r@x.id' }, peran: 'reviewer' }}>
       <LayarMenu menu="faq" tab="faq" />
@@ -156,6 +156,7 @@ test('aksi massal reviewer: Setujui setelah konfirmasi; yang gagal dilaporkan', 
   fireEvent.click(await screen.findByLabelText('Pilih Siapa ashabah?'));
   expect(screen.queryByRole('button', { name: /^Kirim untuk review/ })).toBeNull();
   fireEvent.click(screen.getByRole('button', { name: 'Setujui (1)' }));
+  await jawabDialog('Setujui');
   await screen.findByText('1 entri disetujui.');
   expect((await m.konten.bacaTerbit({ jenis: 'faq' })).map(t => t.slug).sort()).toEqual(['apa-itu-tirkah', 'siapa-ashabah']);
   vi.restoreAllMocks();
@@ -167,7 +168,6 @@ test('menu ⋯ baris: Kembalikan meminta catatan lalu mengembalikan revisi', asy
   await m.editorial.ajukan(kedua!.revisiTerakhir!.id);
   m.aturPeranLangsung('u2', 'reviewer');
   m.masukSebagai({ userId: 'u2', email: 'r@x.id' });
-  vi.spyOn(window, 'prompt').mockReturnValue('perbaiki dalil');
   render(
     <KonteksRepo.Provider value={{ repo: m, sesi: { userId: 'u2', email: 'r@x.id' }, peran: 'reviewer' }}>
       <LayarMenu menu="faq" tab="faq" />
@@ -176,6 +176,7 @@ test('menu ⋯ baris: Kembalikan meminta catatan lalu mengembalikan revisi', asy
   fireEvent.click(await screen.findByRole('button', { name: 'Aksi untuk Siapa ashabah?' }));
   expect(screen.queryByRole('button', { name: 'Pindahkan ke Sampah' })).toBeNull();
   fireEvent.click(await screen.findByRole('button', { name: 'Kembalikan' }));
+  await jawabDialog('Kirim pengembalian', 'perbaiki dalil');
   await screen.findByText('1 entri dikembalikan.');
   const revisi = (await m.konten.daftarEntri('faq')).find(e => e.slug === 'siapa-ashabah')!.revisiTerakhir!;
   expect([revisi.status, revisi.catatanReview]).toEqual(['dikembalikan', 'perbaiki dalil']);

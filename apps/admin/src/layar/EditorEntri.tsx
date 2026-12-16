@@ -44,6 +44,7 @@ import { AksiReview } from './AksiReview';
 import { Perbandingan } from './Perbandingan';
 import { bidangBanding, daftarPerubahan, type PerubahanBidang } from '../editor/banding';
 import { RiwayatRevisi } from './RiwayatRevisi';
+import { tanya } from '../konfirmasi';
 import { lepasPenjaga, usePenjagaPerubahan } from '../penjaga';
 import { pesanGalat } from '../pesanGalat';
 
@@ -63,7 +64,7 @@ const OPSI_STATIS: OpsiRuntime = {
   kitab: DAFTAR_KITAB.map(({ judul }) => ({ nilai: judul, label: judul })),
   tujuanAmin: [{ nilai: '', label: 'Tanpa tujuan' }, ...ID_TUJUAN.map(id => ({ nilai: id, label: LABEL_TUJUAN[id] }))],
 };
-const PESAN_BUKA_KUNCI = 'Identitas ini dipakai di tautan yang sudah dibagikan dan progres belajar pengguna. Mengubahnya bisa memutus keduanya. Tetap buka kunci?';
+const PESAN_BUKA_KUNCI = 'Identitas ini dipakai di tautan yang sudah dibagikan dan progres belajar pengguna. Mengubahnya bisa memutus keduanya.';
 const ENTRI_BARU: EntriSunting = { revisiTerbitId: null, dihapus: false, dibuang: false, diarsipkan: false, semuaRevisi: [] };
 
 // basis = revisi yang isinya dimuat ke form (revisiBasis). entriId null = entri baru yang belum pernah disimpan.
@@ -265,12 +266,12 @@ export function EditorEntri(props: { entriId: string; saatJenisDiketahui?: (jeni
   const tarik = (revisiId: string) => jalankan(() => repo.editorial.tarik(revisiId));
   const abaikan = (revisiId: string) => jalankan(() => repo.editorial.abaikan(revisiId));
   const pulihkan = () => jalankan(() => repo.editorial.pulihkanEntri(muatan!.entriId!));
-  function buang(cara: 'langsung' | 'ajukan') {
-    const alasan = window.prompt(cara === 'ajukan'
-      ? 'Ajukan pemindahan ke Sampah? Entri tetap tampil di web sampai reviewer menyetujui.\nAlasan (opsional):'
-      : 'Pindahkan entri ini ke Sampah? Entri tidak tampil di web dan bisa dipulihkan kapan saja.\nAlasan (opsional):', '');
-    if (alasan === null) return;
-    void jalankan(async () => { await repo.editorial.buangEntri(muatan!.entriId!, alasan); });
+  async function buang(cara: 'langsung' | 'ajukan') {
+    const jawaban = await tanya(cara === 'ajukan'
+      ? { judul: 'Ajukan pemindahan ke Sampah?', isi: 'Entri tetap tampil di web sampai reviewer menyetujui.', labelLanjut: 'Ajukan', bahaya: true, alasan: { label: 'Alasan' } }
+      : { judul: 'Pindahkan entri ini ke Sampah?', isi: 'Entri tidak tampil di web dan bisa dipulihkan kapan saja.', labelLanjut: 'Pindahkan ke Sampah', bahaya: true, alasan: { label: 'Alasan' } });
+    if (!jawaban) return;
+    void jalankan(async () => { await repo.editorial.buangEntri(muatan!.entriId!, jawaban.alasan); });
   }
 
   if (!muatan || !bentuk || !keadaan) {
@@ -474,11 +475,13 @@ export function EditorEntri(props: { entriId: string; saatJenisDiketahui?: (jeni
   );
 
   /** Isi versi lama → salinan kerja (dibuat atau diganti); versi tayang tidak berubah sampai diterbitkan lagi. */
-  function pakaiSebagaiDraf(revisi: RingkasanRevisi) {
-    const pesan = salinanKerjaId || kotor
-      ? 'Draf Anda yang belum dikirim akan diganti isi versi ini. Lanjutkan?'
-      : 'Buat draf baru dari isi versi ini? Versi yang tayang di web tidak berubah sampai draf diterbitkan.';
-    if (!window.confirm(pesan)) return;
+  async function pakaiSebagaiDraf(revisi: RingkasanRevisi) {
+    const menimpa = salinanKerjaId || kotor;
+    if (!await tanya({
+      judul: menimpa ? 'Ganti draf Anda dengan isi versi ini?' : 'Buat draf baru dari isi versi ini?',
+      isi: menimpa ? 'Draf Anda yang belum dikirim akan diganti.' : 'Versi yang tayang di web tidak berubah sampai draf diterbitkan.',
+      labelLanjut: menimpa ? 'Ganti draf' : 'Buat draf', bahaya: !!menimpa,
+    })) return;
     void jalankan(async () => {
       const isi = bacaIsi(muatan!.jenis, revisi.isi);
       if (!isi.ok) throw new Error(`Isi versi ini tidak bisa dibaca: ${isi.galat}`);
@@ -489,8 +492,9 @@ export function EditorEntri(props: { entriId: string; saatJenisDiketahui?: (jeni
   }
 
   /** Draf AI menggantikan pertanyaan, pilihan, dan pembahasan di form (belum disimpan); dalilnya ditambahkan ke rujukan. */
-  function terapkanDrafAi(draf: DrafKuisAi, bab: number) {
-    if (String(bentuk!.nilai.pertanyaan ?? '').trim() && !window.confirm('Pertanyaan, pilihan, dan pembahasan di form akan diganti draf AI. Lanjutkan?')) return;
+  async function terapkanDrafAi(draf: DrafKuisAi, bab: number) {
+    if (String(bentuk!.nilai.pertanyaan ?? '').trim()
+      && !await tanya({ judul: 'Ganti isi form dengan draf AI?', isi: 'Pertanyaan, pilihan, dan pembahasan di form akan diganti.', labelLanjut: 'Ganti', bahaya: true })) return;
     setBentuk({
       ...bentuk!,
       dasar: { ...bentuk!.dasar, dibantuAi: true },
@@ -530,7 +534,7 @@ export function EditorEntri(props: { entriId: string; saatJenisDiketahui?: (jeni
   }
 
   function formKonten(bagian: PotonganForm) {
-    const bukaKunciIdentitas = peran === 'admin' ? () => { if (window.confirm(PESAN_BUKA_KUNCI)) setBukaKunci(true); } : undefined;
+    const bukaKunciIdentitas = peran === 'admin' ? async () => { if (await tanya({ judul: 'Buka kunci identitas?', isi: PESAN_BUKA_KUNCI, labelLanjut: 'Buka kunci', bahaya: true })) setBukaKunci(true); } : undefined;
     return (
       <FormKonten jenis={muatan!.jenis} form={bentuk!} saatUbah={setBentuk} bacaSaja={!bisaSunting} galatBidang={galatBidang} opsi={opsi}
         bagian={bagian} identitasTerkunci={!!muatan!.entri.revisiTerbitId && !bukaKunci} saatBukaKunci={bukaKunciIdentitas}
@@ -545,8 +549,8 @@ export function EditorEntri(props: { entriId: string; saatJenisDiketahui?: (jeni
     return daftarKelengkapan(muatan!.jenis, bentuk!, semuaGalatBidang, rujukanWajib ? refs.length === 0 : null);
   }
 
-  function batalkanPerubahan() {
-    if (!window.confirm('Buang semua perubahan yang belum disimpan dan kembali ke versi tersimpan terakhir?')) return;
+  async function batalkanPerubahan() {
+    if (!await tanya({ judul: 'Buang semua perubahan?', isi: 'Perubahan yang belum disimpan dibuang dan isi kembali ke versi tersimpan terakhir.', labelLanjut: 'Buang perubahan', bahaya: true })) return;
     setBentuk(bentukAwal);
     setRefs(refsAwal);
     setTeksJson(teksJsonAwal);

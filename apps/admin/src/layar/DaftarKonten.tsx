@@ -34,6 +34,7 @@ import { usePortal } from '../repo';
 import { teksRujukan } from '../editor/rujukan';
 import { aksiPeran, alasanTolak, HASIL_AKSI, LABEL_AKSI, ringkasAlasan, type AksiDaftar } from '../editor/aksiDaftar';
 import { lepasPenjaga, usePenjagaPerubahan } from '../penjaga';
+import { tanya, type OpsiTanya } from '../konfirmasi';
 import { useNamaTim } from '../hooks/useNamaTim';
 import { tulisRute, type Kueri } from '../rute';
 import { ChipStatus, PesanGalat } from './Beranda';
@@ -182,8 +183,8 @@ export function DaftarKonten({ jenis, menuMateri = false, saringAwal = SARING_AW
     }
   }
 
-  function batalAturUrutan() {
-    if (urutanBerubah && !window.confirm('Buang perubahan urutan?')) return;
+  async function batalAturUrutan() {
+    if (urutanBerubah && !await tanya({ judul: 'Buang perubahan urutan?', labelLanjut: 'Buang', bahaya: true })) return;
     setUrutanDraf(null);
     setGalatUrutan(null);
   }
@@ -206,21 +207,22 @@ export function DaftarKonten({ jenis, menuMateri = false, saringAwal = SARING_AW
   }
 
   /** Konfirmasi / catatan sebelum aksi; null = dibatalkan pengguna. Kembalikan wajib bercatatan (satu untuk semua). */
-  function mintaCatatan(aksi: AksiDaftar, jumlah: number): string | null {
+  async function mintaCatatan(aksi: AksiDaftar, jumlah: number): Promise<string | null> {
     const sasaran = jumlah === 1 ? 'entri ini' : `${jumlah} entri`;
-    if (aksi === 'terbitkan' || aksi === 'setujui') return window.confirm(`${LABEL_AKSI[aksi]} ${sasaran}? Langsung tampil di web.`) ? '' : null;
-    if (aksi === 'sampah') return window.prompt(`Pindahkan ${sasaran} ke Sampah? Bisa dipulihkan kapan saja. Entri yang sudah terbit diajukan dulu bila Anda penulis.\nAlasan (opsional):`, '');
-    if (aksi === 'arsipkan') return window.prompt(`Arsipkan ${sasaran}? Ditarik dari web tapi tidak dibuang; bisa dikeluarkan dari Arsip kapan saja.\nAlasan (opsional):`, '');
-    if (aksi === 'kembalikan') {
-      const catatan = window.prompt(`Kembalikan ${sasaran} ke penulisnya. Catatan untuk penulis (wajib):`, '');
-      return catatan?.trim() ? catatan : null;
-    }
-    return '';
+    const alasanOpsional = { label: 'Alasan' };
+    const opsi: OpsiTanya | null =
+      aksi === 'terbitkan' || aksi === 'setujui' ? { judul: `${LABEL_AKSI[aksi]} ${sasaran}?`, isi: 'Langsung tampil di web.', labelLanjut: LABEL_AKSI[aksi] }
+      : aksi === 'sampah' ? { judul: `Pindahkan ${sasaran} ke Sampah?`, isi: 'Bisa dipulihkan kapan saja. Entri yang sudah terbit diajukan dulu bila Anda penulis.', labelLanjut: 'Pindahkan ke Sampah', bahaya: true, alasan: alasanOpsional }
+      : aksi === 'arsipkan' ? { judul: `Arsipkan ${sasaran}?`, isi: 'Ditarik dari web tapi tidak dibuang; bisa dikeluarkan dari Arsip kapan saja.', labelLanjut: 'Arsipkan', alasan: alasanOpsional }
+      : aksi === 'kembalikan' ? { judul: `Kembalikan ${sasaran} ke penulisnya?`, labelLanjut: 'Kirim pengembalian', alasan: { label: 'Catatan untuk penulis', wajib: true } }
+      : null;
+    if (!opsi) return '';
+    return (await tanya(opsi))?.alasan ?? null;
   }
 
   // Dijalankan berurutan supaya satu kegagalan tidak membatalkan yang lain; hasilnya diringkas dalam satu pesan.
   async function jalankanMassal(aksi: AksiDaftar, sasaran: RingkasanEntri[]) {
-    const catatan = mintaCatatan(aksi, sasaran.length);
+    const catatan = await mintaCatatan(aksi, sasaran.length);
     if (catatan === null) return;
     setSibukMassal(aksi);
     setKemajuan(0);

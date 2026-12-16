@@ -14,6 +14,7 @@ import { bidangBanding, daftarPerubahan } from '../editor/banding';
 import { useNamaTim } from '../hooks/useNamaTim';
 import { waktuRelatif } from '../ringkas';
 import { usePortal, type RepoPortal } from '../repo';
+import { tanya } from '../konfirmasi';
 import { pesanGalat } from '../pesanGalat';
 import { Perbandingan } from './Perbandingan';
 
@@ -125,7 +126,7 @@ function BarisRevisi(props: {
   const [galat, setGalat] = useState<string | null>(null);
 
   async function tayangkanLagi() {
-    if (!window.confirm('Tayangkan lagi versi ini? Versi yang sekarang tayang di web akan digantikan.')) return;
+    if (!await tanya({ judul: 'Tayangkan lagi versi ini?', isi: 'Versi yang sekarang tayang di web akan digantikan.', labelLanjut: 'Tayangkan lagi' })) return;
     setGalat(null);
     try {
       await props.repo.editorial.terbitkanUlang(revisi.id);

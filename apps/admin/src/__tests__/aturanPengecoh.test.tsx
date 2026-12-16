@@ -7,6 +7,7 @@ import { buatMemori, type BarisBankSoal } from '@waris/data';
 import type { Peran } from '@waris/content';
 import { KonteksRepo } from '../repo';
 import { AturanPengecoh } from '../layar/AturanPengecoh';
+import { jawabDialog } from './dialog';
 
 afterEach(cleanup);
 
@@ -60,12 +61,15 @@ test('Setujui lalu Cabut persetujuan: status berganti dan soal kuis di bank ikut
   const cari = () => m.bank.cariSoal({ jumlah: 10, benih: 'x', bentuk: 'kuis' });
   expect(await cari()).toEqual([]);
   fireEvent.click(within(aul).getByRole('button', { name: 'Setujui' }));
+  await jawabDialog('Setujui');
   expect(await within(aul).findByText('Disetujui')).toBeTruthy();
   // Semua soal contoh juga memakai pasanganTertukar, jadi baru tampil setelah aturan itu disetujui.
   expect(await cari()).toEqual([]);
   fireEvent.click(within(await kartu('Bagian suami atau istri tertukar')).getByRole('button', { name: 'Setujui' }));
+  await jawabDialog('Setujui');
   await waitFor(async () => expect((await cari()).length).toBe(6));
   fireEvent.click(within(aul).getByRole('button', { name: 'Cabut persetujuan' }));
+  await jawabDialog('Cabut');
   expect(await within(aul).findByText('Belum disetujui')).toBeTruthy();
   expect(await cari()).toEqual([]);
 });

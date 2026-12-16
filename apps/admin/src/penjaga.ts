@@ -3,8 +3,9 @@
 // (beforeunload), dan pindah rute di portal (LayarRute) bertanya dulu lewat bolehTinggalkan(). Pesan kilat
 // meneruskan satu pesan (sukses/galat) melewati pindah rute (mis. entri baru tersimpan → editor entri yang baru dipasang).
 import { useEffect } from 'react';
+import { tanya } from './konfirmasi';
 
-const PESAN_TINGGALKAN = 'Ada perubahan yang belum disimpan. Tinggalkan halaman ini?';
+const PESAN_TINGGALKAN = 'Ada perubahan yang belum disimpan dan akan hilang.';
 const penjagaAktif = new Set<symbol>();
 export type Kilat = { jenis: 'sukses' | 'galat'; teks: string };
 let pesanKilat: Kilat | null = null;
@@ -27,10 +28,12 @@ export function usePenjagaPerubahan(berubah: boolean) {
   }, [berubah]);
 }
 
+export const penjagaAktifSekarang = () => penjagaAktif.size > 0;
+
 /** true bila tidak ada perubahan tertunda, atau pengguna setuju meninggalkannya. */
-export function bolehTinggalkan(): boolean {
+export async function bolehTinggalkan(): Promise<boolean> {
   if (penjagaAktif.size === 0) return true;
-  if (!window.confirm(PESAN_TINGGALKAN)) return false;
+  if (!await tanya({ judul: 'Tinggalkan halaman ini?', isi: PESAN_TINGGALKAN, labelLanjut: 'Tinggalkan', bahaya: true })) return false;
   lepasPenjaga();
   return true;
 }

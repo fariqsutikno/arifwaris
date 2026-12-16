@@ -23,7 +23,7 @@ import { AjuanSaya } from './layar/AjuanSaya';
 import { KelolaPeran } from './layar/KelolaPeran';
 import { AturanPengecoh } from './layar/AturanPengecoh';
 import { PengaturanFitur } from './layar/PengaturanFitur';
-import { bolehTinggalkan } from './penjaga';
+import { bolehTinggalkan, penjagaAktifSekarang } from './penjaga';
 import { pesanGalat } from './pesanGalat';
 
 // OAuth membuang hash; tautan dalam (#/review, #/entri/…) disimpan sebelum redirect dan dipulihkan setelah masuk (ADM-009).
@@ -114,8 +114,13 @@ function LayarRute({ onKeluar }: { onKeluar: () => void }) {
   useEffect(() => {
     // Pindah rute saat ada perubahan belum disimpan: tanya dulu; batal → hash dikembalikan tanpa memicu
     // hashchange lagi (replaceState), rute tetap.
-    const nyalakan = (event: HashChangeEvent) => {
-      if (!bolehTinggalkan()) { history.replaceState(null, '', new URL(event.oldURL).hash); return; }
+    const nyalakan = async (event: HashChangeEvent) => {
+      if (penjagaAktifSekarang()) {
+        const tujuan = new URL(event.newURL).hash;
+        history.replaceState(null, '', new URL(event.oldURL).hash);
+        if (!await bolehTinggalkan()) return;
+        history.replaceState(null, '', tujuan);
+      }
       setRute(bacaRute(location.hash));
     };
     window.addEventListener('hashchange', nyalakan);
