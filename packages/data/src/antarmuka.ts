@@ -178,6 +178,8 @@ export interface PekanSaya {
   asalXp: { pelajaran: number; soal: number; kuis: number; hariAktif: number };
   /** Hari ISO (Senin = 1) yang terhitung hari belajar pekan ini. */
   hariBelajar: number[];
+  /** Jumlah hari belajar pekan lalu (bahan kabar Senin). */
+  hariPekanLalu: number;
 }
 
 /** Semua operasi milik pengguna yang sedang masuk; melempar 'belum masuk' bila tanpa sesi. */

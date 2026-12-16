@@ -18827,41 +18827,6 @@
    "versiTerbit": 873
   },
   {
-   "kunci": "notifikasi.pekan_judul",
-   "halaman": "notifikasi",
-   "id": "Peringkatmu pekan lalu: {peringkat}",
-   "ar": null,
-   "versiTerbit": 873
-  },
-  {
-   "kunci": "notifikasi.pekan_naik",
-   "halaman": "notifikasi",
-   "id": "Naik {selisih} peringkat dari pekan sebelumnya.",
-   "ar": null,
-   "versiTerbit": 873
-  },
-  {
-   "kunci": "notifikasi.pekan_turun",
-   "halaman": "notifikasi",
-   "id": "Turun {selisih} peringkat dari pekan sebelumnya.",
-   "ar": null,
-   "versiTerbit": 873
-  },
-  {
-   "kunci": "notifikasi.pekan_sama",
-   "halaman": "notifikasi",
-   "id": "Sama dengan pekan sebelumnya.",
-   "ar": null,
-   "versiTerbit": 873
-  },
-  {
-   "kunci": "notifikasi.pekan_awal",
-   "halaman": "notifikasi",
-   "id": "Pekan baru sudah dimulai. Kumpulkan XP untuk naik peringkat.",
-   "ar": null,
-   "versiTerbit": 873
-  },
-  {
    "kunci": "akun.push_streak",
    "halaman": "akun",
    "id": "Ingatkan saat streakku terancam putus",

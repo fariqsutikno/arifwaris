@@ -107,7 +107,7 @@ test('K1: hero memakai peringkat, naik dari pekan lalu, target ambang tanpa nama
   const repo = siapkan(SESI, {
     ...NILAI, papan: { minggu: papanPekan, semua: [] },
     pekan: { peringkat: 23, peringkatPekanLalu: 31, jumlahPeserta: 140, xp: 280, xpPekanLalu: 200,
-      asalXp: { pelajaran: 100, soal: 0, kuis: 170, hariAktif: 10 }, hariBelajar: [1, 2, 4] },
+      asalXp: { pelajaran: 100, soal: 0, kuis: 170, hariAktif: 10 }, hariBelajar: [1, 2, 4], hariPekanLalu: 3 },
   });
   render(<Peringkat sesi={SESI} repo={repo} />);
   expect(await screen.findByText('dari 140 peserta')).toBeTruthy();

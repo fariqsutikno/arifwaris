@@ -292,7 +292,7 @@ export function buatRepositoriSupabase(klien: SupabaseClient) {
         peringkat: baris.peringkat, peringkatPekanLalu: baris.peringkat_pekan_lalu, jumlahPeserta: baris.jumlah_peserta,
         xp: baris.xp, xpPekanLalu: baris.xp_pekan_lalu,
         asalXp: { pelajaran: baris.xp_pelajaran, soal: baris.xp_soal, kuis: baris.xp_kuis, hariAktif: baris.xp_hari },
-        hariBelajar: baris.hari_belajar,
+        hariBelajar: baris.hari_belajar, hariPekanLalu: baris.hari_pekan_lalu,
       };
     },
   };

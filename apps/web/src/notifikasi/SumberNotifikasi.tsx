@@ -31,7 +31,6 @@ const JAM_PENGINGAT_STREAK = 17;
 const STREAK_MINIMAL_DIINGATKAN = 3;
 // Streak hanya dikabarkan di tonggak ini; kenaikan harian cukup terlihat di kartu streak.
 const TONGGAK_STREAK = [7, 14, 30, 60, 100, 200, 365];
-const BATAS_PAPAN = 100;
 const MS_HARI = 86_400_000;
 // Urutan kepentingan bila beberapa kabar jatuh di hari yang sama (gudang menyisakan satu).
 const PRIORITAS = { modul: 90, tonggak: 80, streakTerancam: 70, peringkatPekan: 50, materiBaru: 40, kasus: 30 } as const;
@@ -118,32 +117,21 @@ export function SumberNotifikasi({ sesi, repo }: { sesi: Sesi | null; repo: Repo
     }
   }, [ringkasan]);
 
-  // Ringkasan peringkat mingguan: saat pekan baru dibuka pertama kali, kabarkan peringkat terakhir pekan lalu
-  // (posisi pada kunjungan terakhir) dan selisihnya dari pekan sebelumnya. Tidak ada kabar tiap posisi bergeser, dan
-  // peringkat yang turun tidak dikabarkan (BRD-040).
+  // Ringkasan pekan lalu (hari belajar + XP), sekali saat pekan baru dibuka pertama kali; sama dengan isi push Senin.
+  // Tanpa arah naik/turun peringkat (BRD-040), dan pekan tanpa XP tidak dikabarkan.
   useEffect(() => {
     if (!sesi || !repo) return;
     let masihDipakai = true;
-    void repo.peringkat.papan('minggu', BATAS_PAPAN).then(papan => {
-      const saya = papan.find(baris => baris.saya);
-      if (!masihDipakai || !saya) return;
-      const pekan = penandaPekan();
-      const simpanan = JSON.parse(bacaMentah(KUNCI_PERINGKAT_PEKAN) ?? 'null') as { pekan: string; peringkat: number; sebelum?: number } | null;
-      if (simpanan && simpanan.pekan !== pekan) {
-        const id = `peringkat-pekan-${pekan}`;
-        const judul = t('notifikasi.pekan_judul', { peringkat: simpanan.peringkat });
-        const selisih = simpanan.sebelum === undefined ? 0 : simpanan.sebelum - simpanan.peringkat;
-        if (simpanan.sebelum === undefined) {
-          catatNotifikasi({ id, jenis: 'peringkat', prioritas: PRIORITAS.peringkatPekan, judul, isi: t('notifikasi.pekan_awal'), tautan: tautanPeringkat() });
-        } else if (selisih > 0) {
-          catatNotifikasi({ id, jenis: 'peringkat', prioritas: PRIORITAS.peringkatPekan, judul, isi: t('notifikasi.pekan_naik', { selisih }), tautan: tautanPeringkat() });
-        } else if (selisih === 0) {
-          catatNotifikasi({ id, jenis: 'peringkat', prioritas: PRIORITAS.peringkatPekan, judul, isi: t('notifikasi.pekan_sama'), tautan: tautanPeringkat() });
-        }
-        simpanMentah(KUNCI_PERINGKAT_PEKAN, JSON.stringify({ pekan, peringkat: saya.peringkat, sebelum: simpanan.peringkat }));
-      } else {
-        simpanMentah(KUNCI_PERINGKAT_PEKAN, JSON.stringify({ ...(simpanan ?? {}), pekan, peringkat: saya.peringkat }));
+    const pekan = penandaPekan();
+    const simpanan = JSON.parse(bacaMentah(KUNCI_PERINGKAT_PEKAN) ?? 'null') as { pekan: string } | null;
+    if (simpanan?.pekan === pekan) return;
+    void repo.peringkat.pekanSaya().then(saya => {
+      if (!masihDipakai) return;
+      if (simpanan && saya.xpPekanLalu > 0) {
+        catatNotifikasi({ id: `ringkasan-pekan-${pekan}`, jenis: 'peringkat', prioritas: PRIORITAS.peringkatPekan, judul: t('notifikasi.pekan_ringkas_judul'),
+          isi: t('notifikasi.pekan_ringkas_isi', { hari: saya.hariPekanLalu, xp: saya.xpPekanLalu }), tautan: tautanPeringkat() });
       }
+      simpanMentah(KUNCI_PERINGKAT_PEKAN, JSON.stringify({ pekan }));
     }).catch(() => undefined);
     return () => { masihDipakai = false; };
   }, [sesi?.userId, repo]);
