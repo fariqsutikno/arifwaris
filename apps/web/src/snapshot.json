@@ -938,7 +938,7 @@
       "isi": [
        {
         "jenis": "teks",
-        "teks": "Madzhab Syafi'i saja. Pendapat lain di kitab rujukan hanya dicatat sebagai perbandingan. Kompilasi Hukum Islam (hukum positif) belum dipakai."
+        "teks": "Hasil bawaan memakai madzhab Syafi'i; Hanbali, Hanafi, dan Maliki bisa dipilih di layar Hasil dan dibandingkan di Banding madzhab. KHI tampil sebagai informasi pembanding (hukum positif), bukan hasil hitung."
        }
       ]
      }
@@ -1013,7 +1013,7 @@
       "isi": [
        {
         "jenis": "teks",
-        "teks": "Anak dalam kandungan, orang hilang, khuntsa, korban yang wafat bersamaan, dan pembagian untuk dzawil arham. Kalkulator akan memberi tahu bila kasusmu termasuk yang belum didukung."
+        "teks": "Kasus yang belum bisa dihitung otomatis: perbudakan, murtad, anak li'an atau anak zina, dan wala'. Kalkulator akan memberi tahu bila kasusmu termasuk yang belum didukung."
        }
       ]
      }
