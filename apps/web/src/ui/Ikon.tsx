@@ -54,6 +54,14 @@ const JALUR = {
   koin: <><circle cx="12" cy="12" r="8" /><path d="M12 8v8M9.5 10.5h5" /></>,
   larang: <><circle cx="12" cy="12" r="8" /><path d="M6.5 6.5l11 11" /></>,
   jam: <><circle cx="12" cy="12" r="9" /><path d="M12 7v5l3 2" /></>,
+  // Ikon profil (mockup v2 `I`): target level, kalender, piala julukan, lampu tips, gembok pribadi, kompas publik, kilat rekor.
+  target: <><circle cx="12" cy="12" r="8" /><circle cx="12" cy="12" r="3.5" /></>,
+  kalender: <><rect x="4" y="5" width="16" height="15" rx="2" /><path d="M4 10h16M9 3v4M15 3v4" /></>,
+  piala: <path d="M8 4h8v5a4 4 0 0 1-8 0V4ZM8 6H5a3 3 0 0 0 3 4M16 6h3a3 3 0 0 1-3 4M12 13v4M9 20h6" />,
+  lampu: <path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3Z" />,
+  gembok: <><rect x="5" y="11" width="14" height="9" rx="2" /><path d="M8 11V8a4 4 0 0 1 8 0v3" /></>,
+  kompas: <><circle cx="12" cy="12" r="9" /><path d="m15.5 8.5-2 5-5 2 2-5 5-2Z" /></>,
+  kilat: <path d="M13 3 5 14h6l-1 7 8-11h-6l1-7Z" />,
 } as const;
 
 export type NamaIkon = keyof typeof JALUR;

@@ -3,7 +3,7 @@
 import type { IsiKonten, JenisKonten, Peran, StatusRevisi } from '@waris/content';
 
 /** `nama` & `avatar` dari metadata Google, hanya untuk nilai bawaan profil (spec tahap 5). */
-export interface Sesi { userId: string; email: string; nama?: string | null; avatar?: string | null }
+export interface Sesi { userId: string; email: string; nama?: string | null; avatar?: string | null; /** Waktu akun dibuat (ISO), untuk "Bergabung …" di profil. */ dibuatPada?: string | null }
 export interface KontenTerbit<J extends JenisKonten = JenisKonten> {
   entriId: string; jenis: J; slug: string; urutan: number; revisiId: string; isi: IsiKonten[J]; refs: string[]; versiTerbit: number;
 }

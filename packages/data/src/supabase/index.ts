@@ -330,7 +330,7 @@ export function buatRepositoriSupabase(klien: SupabaseClient) {
       const meta = data.user?.user_metadata ?? {};
       return data.user ? {
         userId: data.user.id, email: data.user.email ?? '',
-        nama: meta.full_name ?? meta.name ?? null, avatar: meta.avatar_url ?? meta.picture ?? null,
+        nama: meta.full_name ?? meta.name ?? null, avatar: meta.avatar_url ?? meta.picture ?? null, dibuatPada: data.user.created_at ?? null,
       } : null;
     },
     async masukGoogle(alamatKembali) {

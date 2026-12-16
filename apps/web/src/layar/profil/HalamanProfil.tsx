@@ -1,0 +1,102 @@
+// Halaman profil pemilik `#/profil` (spec 2026-12-13 §9.1; urutan: kepala → Minggu ini → Pencapaian → Level + Kecakapan → Penguasaan →
+// Hasil + Hari berlatih → Di sekitarmu). Tamu: ajakan masuk. Belum pernah menyelesaikan soal: kartu "Profilmu masih kosong".
+// Rak lencana menunggu T6 (Rekor pribadi memakai lebar penuh); profil publik, Bagikan, dan pratinjau pengunjung menunggu T5.
+
+import { useEffect, useMemo, useState } from 'react';
+import type { BarisSekitar, Profil, RekapProfilSaya, Sesi } from '@waris/data';
+import { DialogEditProfil } from '../../akun/DialogEditProfil';
+import { VERSI_KEBIJAKAN_PRIVASI } from '../../akun/persetujuan';
+import type { RepoAkun } from '../../akun/sinkron';
+import { tautanLatihan } from '../../rute';
+import { t } from '../../terjemah';
+import { Ikon } from '../../ui/Ikon';
+import { gabungDenganServer } from '../latihanSoal/penguasaanAkun';
+import { bacaPenguasaanPerangkat } from '../latihanSoal/penguasaanPerangkat';
+import { HasilPerTingkat, KalenderBerlatih } from './BagianHasil';
+import { MingguIni, RekorPribadi } from './BagianMingguIni';
+import { BagianPenguasaan } from './BagianPenguasaan';
+import { KepalaProfil } from './KepalaProfil';
+import { DialogCaraNilai, KartuKecakapan } from './KartuKecakapan';
+import { DialogInfoLevel, KartuLevel } from './KartuLevel';
+import { KartuSekitar } from './KartuSekitar';
+import { levelDariBab } from './profil';
+
+export function HalamanProfil({ sesi, repo, masuk }: { sesi: Sesi | null; repo: RepoAkun | null; masuk?: (() => void) | undefined }) {
+  const [rekap, setRekap] = useState<RekapProfilSaya | null>(null);
+  const [profil, setProfil] = useState<Profil | null>(null);
+  const [sekitar, setSekitar] = useState<BarisSekitar[]>([]);
+  const [gagal, setGagal] = useState(false);
+  const [dialog, setDialog] = useState<'edit' | 'level' | 'nilai' | null>(null);
+  const [versi, setVersi] = useState(0);
+  useEffect(() => { document.body.classList.add('layar-beranda'); return () => document.body.classList.remove('layar-beranda'); }, []);
+  useEffect(() => {
+    if (!sesi || !repo) return;
+    let hidup = true;
+    Promise.all([repo.pengguna.bacaRekapProfil(), repo.pengguna.bacaProfil(), repo.pengguna.bacaSekitarSaya().catch(() => [])])
+      .then(([r, p, s]) => { if (hidup) { setRekap(r); setProfil(p); setSekitar(s); setGagal(false); } })
+      .catch(() => { if (hidup) setGagal(true); });
+    return () => { hidup = false; };
+  }, [sesi?.userId, repo, versi]);
+
+  const ringkasan = useMemo(() => gabungDenganServer(bacaPenguasaanPerangkat(), rekap?.rekap ?? null), [rekap]);
+  if (!sesi || !repo) {
+    return (
+      <main className="halaman-beranda halaman-latihan ls-halaman"><div className="ls-isi">
+        <div className="ls-kartu pf-kosong"><span className="pf-kosong-ikon"><Ikon nama="profil" ukuran={30} /></span>
+          <h1>{t('profil.tamu_judul')}</h1><p>{t('profil.tamu_isi')}</p>
+          {masuk && <button type="button" className="ls-pil ls-pil-jingga" onClick={masuk}>{t('umum.masuk_dengan_google')}</button>}</div>
+      </div></main>
+    );
+  }
+  const indeksLevel = levelDariBab(ringkasan);
+  const kosong = !!rekap && rekap.rekap.perTingkat.every(isi => isi.mandiri + isi.petunjuk + isi.dibuka === 0) && rekap.mingguIni.soal === 0;
+  const aturPapan = async (ikut: boolean) => {
+    try { await repo.pengguna.aturPersetujuan('papan_peringkat', ikut, VERSI_KEBIJAKAN_PRIVASI); setVersi(lama => lama + 1); } catch { setGagal(true); }
+  };
+
+  return (
+    <main className="halaman-beranda halaman-latihan ls-halaman pf-halaman">
+      <header className="hero-beranda ls-hero pf-hero">
+        <KepalaProfil sesi={sesi} profil={profil} indeksLevel={indeksLevel} saatEdit={() => setDialog('edit')} />
+      </header>
+      <div className="ls-isi">
+        {gagal && <p role="alert" className="peringatan-isian">{t('profil.gagal_dimuat')}</p>}
+        {rekap && (kosong ? (
+          <div className="ls-kartu pf-kosong"><span className="pf-kosong-ikon"><Ikon nama="target" ukuran={30} /></span>
+            <h2>{t('profil.kosong_judul')}</h2><p>{t('profil.kosong_isi')}</p>
+            <a className="ls-pil ls-pil-jingga" href={tautanLatihan()}>{t('latihan.beri_aku_soal')}</a></div>
+        ) : (
+          <>
+            <section className="ls-bagian" aria-labelledby="pf-j-minggu">
+              <div className="ls-kepala"><h2 id="pf-j-minggu">{t('profil.minggu_ini')} <span className="ls-label"><Ikon nama="gembok" ukuran={13} />{t('profil.hanya_kamu')}</span></h2><p className="ls-sub">{t('profil.dibanding_minggu_lalu')}</p></div>
+              <MingguIni minggu={rekap.mingguIni} />
+            </section>
+            <section className="ls-bagian" aria-labelledby="pf-j-rekor">
+              <div className="ls-kepala"><h2 id="pf-j-rekor">{t('profil.rekor_pribadi')}</h2></div>
+              <RekorPribadi rekor={rekap.rekorPribadi} />
+            </section>
+            <section className="ls-bagian pf-dua">
+              <div><div className="ls-kepala"><h2>{t('profil.level')}</h2><button type="button" className="ls-tautan" onClick={() => setDialog('level')}>{t('profil.cara_kerja_level')}</button></div>
+                <KartuLevel indeksLevel={indeksLevel} ringkasan={ringkasan} /></div>
+              <div><div className="ls-kepala"><h2>{t('profil.kecakapan')}</h2><button type="button" className="ls-tautan" onClick={() => setDialog('nilai')}>{t('profil.cara_menilai')}</button></div>
+                <KartuKecakapan kecakapan={rekap.kecakapan} /></div>
+            </section>
+            <BagianPenguasaan ringkasan={ringkasan} rekor={rekap.rekap.rekor} />
+            <section className="ls-bagian pf-dua">
+              <div><div className="ls-kepala"><h2>{t('profil.hasil_soal_hitung')}</h2></div><HasilPerTingkat perTingkat={rekap.rekap.perTingkat} /></div>
+              <div><div className="ls-kepala"><h2>{t('profil.hari_berlatih')}</h2></div><KalenderBerlatih perHari={rekap.rekap.perHari} hariIni={rekap.mingguIni.hariIni} /></div>
+            </section>
+            <section className="ls-bagian" aria-labelledby="pf-j-sekitar">
+              <div className="ls-kepala"><h2 id="pf-j-sekitar">{t('profil.sekitar_judul')} <span className="ls-label"><Ikon nama="gembok" ukuran={13} />{t('profil.hanya_kamu')}</span></h2>
+                {profil?.ikutPapanPeringkat && <button type="button" className="ls-tautan" onClick={() => void aturPapan(false)}>{t('profil.sembunyikan_namaku')}</button>}</div>
+              <KartuSekitar baris={sekitar} ikutPapan={!!profil?.ikutPapanPeringkat} saatAtur={ikut => void aturPapan(ikut)} />
+            </section>
+          </>
+        ))}
+      </div>
+      {dialog === 'edit' && <DialogEditProfil sesi={sesi} repo={repo} profil={profil} saatTutup={() => setDialog(null)} saatTersimpan={baru => { setProfil(baru); setDialog(null); }} />}
+      {dialog === 'level' && <DialogInfoLevel indeksLevel={indeksLevel} saatTutup={() => setDialog(null)} />}
+      {dialog === 'nilai' && <DialogCaraNilai saatTutup={() => setDialog(null)} />}
+    </main>
+  );
+}

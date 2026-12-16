@@ -26,7 +26,7 @@ describe('catatan hitung per tingkat dari baris riwayat (tamu)', () => {
 describe('catatan dari rekap server (akun)', () => {
   const server: RekapLatihanServer = {
     perModul: [{ modul: 3, selesai: 9, mandiri: { dasar: 5, menengah: 1, sulit: 0 }, dicoba: { dasar: 6, menengah: 3, sulit: 0 }, kuisTerbaik: 80, kuisJumlah: 2, terakhirPada: null }],
-    rekor: [{ modul: 3, tingkat: 'dasar', rekor: 44, rata: 70, dari: 5 }], capaianBab: [],
+    rekor: [{ modul: 3, tingkat: 'dasar', rekor: 44, rata: 70, dari: 5 }], perTingkat: [], perHari: [], capaianBab: [],
   };
   it('jumlah dan rekor dari server, bukan dari halaman riwayat yang termuat', () => {
     const { hitung: tabel } = catatanBab(3, [], server);

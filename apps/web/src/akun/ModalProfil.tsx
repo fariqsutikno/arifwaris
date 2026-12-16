@@ -75,9 +75,9 @@ export function ModalProfil({ sesi, repo, saatTutup, saatTersimpan }: Props) {
 
   return (
     <div className="modal-latar" onClick={event => { if (event.target === event.currentTarget) saatTutup(); }}>
-      <div className="modal-orang modal-kecil" role="dialog" aria-modal="true" aria-label={t('akun.profil')}
+      <div className="modal-orang modal-kecil" role="dialog" aria-modal="true" aria-label={t('profil.pengaturan_akun')}
         onKeyDown={event => { if (event.key === 'Escape') saatTutup(); }}>
-        <header className="kepala-modal netral"><div><h2>{t('akun.profil')}</h2></div></header>
+        <header className="kepala-modal netral"><div><h2>{t('profil.pengaturan_akun')}</h2></div></header>
         <div className="isi-modal tumpuk-rapat">
           {galat === 'muat' && <p role="alert" className="peringatan-isian">{t('akun.profil_gagal_dimuat')}</p>}
           {profil && (

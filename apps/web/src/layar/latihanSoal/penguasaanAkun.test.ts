@@ -8,7 +8,7 @@ const kosong = (modul: number, lebih: Partial<RekapBab> = {}, tingkat: BabRingka
   modul, tingkat, baru: false, terakhir: null,
   rekap: { adaSoalHitung: true, adaKuis: false, soalSelesai: 0, mandiri: { dasar: 0, menengah: 0, sulit: 0 }, kuisDikerjakan: 0, kuisTerbaik: null, ...lebih },
 });
-const server = (lebih: Partial<RekapLatihanServer> = {}): RekapLatihanServer => ({ perModul: [], rekor: [], capaianBab: [], ...lebih });
+const server = (lebih: Partial<RekapLatihanServer> = {}): RekapLatihanServer => ({ perModul: [], rekor: [], perTingkat: [], perHari: [], capaianBab: [], ...lebih });
 const dasar = (jumlah: number) => ({ selesai: jumlah, mandiri: { dasar: jumlah, menengah: 0, sulit: 0 }, dicoba: { dasar: jumlah, menengah: 0, sulit: 0 }, kuisJumlah: 0, kuisTerbaik: null });
 
 it('tanpa data server, ringkasan perangkat apa adanya', () => {

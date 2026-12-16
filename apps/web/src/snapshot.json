@@ -33588,6 +33588,1252 @@
    "id": "Hasil kuis ini tidak ditemukan di perangkat atau akunmu.",
    "ar": null,
    "versiTerbit": 873
+  },
+  {
+   "kunci": "profil.apa_itu",
+   "halaman": "profil",
+   "id": "Apa itu {nama}?",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "profil.aturan_naik",
+   "halaman": "profil",
+   "id": "Naik bila semua bab di level itu dan di bawahnya minimal Paham, dan sebagian besar bab di level itu Mahir.",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "profil.aturan_tampil_di_profil",
+   "halaman": "profil",
+   "id": "Levelmu tampil di profil, termasuk bila profilmu publik.",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "profil.aturan_tidak_turun",
+   "halaman": "profil",
+   "id": "Tidak turun hanya karena lama tidak berlatih.",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "profil.banyak",
+   "halaman": "profil",
+   "id": "Banyak",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "profil.belum_ada_level",
+   "halaman": "profil",
+   "id": "Belum ada level. Capai Paham di bab A1 dan Mahir di sebagian besarnya.",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "profil.belum_ada_pembanding",
+   "halaman": "profil",
+   "id": "belum ada pembanding",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "profil.belum_ada_rekor",
+   "halaman": "profil",
+   "id": "Belum ada rekor di tingkat {tingkat}.",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "profil.belum_ada_soal_tingkat",
+   "halaman": "profil",
+   "id": "Belum ada soal di tingkat ini",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "profil.benar_tanpa_petunjuk",
+   "halaman": "profil",
+   "id": "Benar tanpa petunjuk",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "profil.bergabung",
+   "halaman": "profil",
+   "id": "Bergabung {bulan} {tahun}",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "profil.berlatih",
+   "halaman": "profil",
+   "id": "berlatih",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "profil.berlatih_berturut_terpanjang",
+   "halaman": "profil",
+   "id": "berlatih berturut-turut, terpanjang",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "profil.berlatih_n_dari_7",
+   "halaman": "profil",
+   "id": "Berlatih {jumlah} dari 7 hari terakhir",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "profil.berlatih_n_dari_7_hari_ini",
+   "halaman": "profil",
+   "id": "Berlatih {jumlah} dari 7 hari terakhir, termasuk hari ini",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "profil.bio",
+   "halaman": "profil",
+   "id": "Bio",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "profil.bisa",
+   "halaman": "profil",
+   "id": "Bisa {isi}.",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "profil.bisa_dialog",
+   "halaman": "profil",
+   "id": "Bisa {isi}",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "profil.bln_1",
+   "halaman": "profil",
+   "id": "Jan",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "profil.bln_10",
+   "halaman": "profil",
+   "id": "Okt",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "profil.bln_11",
+   "halaman": "profil",
+   "id": "Nov",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "profil.bln_12",
+   "halaman": "profil",
+   "id": "Des",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "profil.bln_2",
+   "halaman": "profil",
+   "id": "Feb",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "profil.bln_3",
+   "halaman": "profil",
+   "id": "Mar",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "profil.bln_4",
+   "halaman": "profil",
+   "id": "Apr",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "profil.bln_5",
+   "halaman": "profil",
+   "id": "Mei",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "profil.bln_6",
+   "halaman": "profil",
+   "id": "Jun",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "profil.bln_7",
+   "halaman": "profil",
+   "id": "Jul",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "profil.bln_8",
+   "halaman": "profil",
+   "id": "Agu",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "profil.bln_9",
+   "halaman": "profil",
+   "id": "Sep",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "profil.bulan_1",
+   "halaman": "profil",
+   "id": "Januari",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "profil.bulan_10",
+   "halaman": "profil",
+   "id": "Oktober",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "profil.bulan_11",
+   "halaman": "profil",
+   "id": "November",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "profil.bulan_12",
+   "halaman": "profil",
+   "id": "Desember",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "profil.bulan_2",
+   "halaman": "profil",
+   "id": "Februari",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "profil.bulan_3",
+   "halaman": "profil",
+   "id": "Maret",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "profil.bulan_4",
+   "halaman": "profil",
+   "id": "April",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "profil.bulan_5",
+   "halaman": "profil",
+   "id": "Mei",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "profil.bulan_6",
+   "halaman": "profil",
+   "id": "Juni",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "profil.bulan_7",
+   "halaman": "profil",
+   "id": "Juli",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "profil.bulan_8",
+   "halaman": "profil",
+   "id": "Agustus",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "profil.bulan_9",
+   "halaman": "profil",
+   "id": "September",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "profil.cara_kerja_level",
+   "halaman": "profil",
+   "id": "Cara kerja level",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "profil.cara_kerja_level_sub",
+   "halaman": "profil",
+   "id": "Enam level, dari A1 sampai C2, meniru tingkatan kemampuan bahasa. Tiap level mencakup beberapa bab.",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "profil.cara_menilai",
+   "halaman": "profil",
+   "id": "Cara menilai",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "profil.cara_menilai_kecakapan",
+   "halaman": "profil",
+   "id": "Cara menilai kecakapan",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "profil.cn_bertahap",
+   "halaman": "profil",
+   "id": "Naik bertahap",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "profil.cn_bertahap_isi",
+   "halaman": "profil",
+   "id": "Makin sering benar tanpa bantuan, makin naik: Paham, Mahir, lalu Dikuasai.",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "profil.cn_minimal",
+   "halaman": "profil",
+   "id": "Minimal {jumlah} soal",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "profil.cn_minimal_isi",
+   "halaman": "profil",
+   "id": "Tingkat baru muncul setelah {jumlah} soal untuk kemampuan itu.",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "profil.cn_sebulan",
+   "halaman": "profil",
+   "id": "Sebulan terakhir",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "profil.cn_sebulan_isi",
+   "halaman": "profil",
+   "id": "Yang dihitung hanya soal yang kamu kerjakan dalam {hari} hari terakhir.",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "profil.cn_sendiri",
+   "halaman": "profil",
+   "id": "Hasil kerja sendiri",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "profil.cn_sendiri_isi",
+   "halaman": "profil",
+   "id": "Langkah yang jawabannya kamu lihat tidak ikut dihitung.",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "profil.dari_7_hari",
+   "halaman": "profil",
+   "id": "dari 7 hari",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "profil.dari_n_soal",
+   "halaman": "profil",
+   "id": "dari {jumlah} soal",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "profil.dibanding_minggu_lalu",
+   "halaman": "profil",
+   "id": "Dibanding minggu lalu",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "profil.edit_profil",
+   "halaman": "profil",
+   "id": "Edit profil",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "profil.enam_level",
+   "halaman": "profil",
+   "id": "Enam level",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "profil.foto_dipakai_di",
+   "halaman": "profil",
+   "id": "Dipakai di profil dan papan peringkat.",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "profil.foto_google",
+   "halaman": "profil",
+   "id": "Foto akun Google",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "profil.foto_inisial",
+   "halaman": "profil",
+   "id": "Inisial nama",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "profil.foto_profil",
+   "halaman": "profil",
+   "id": "Foto profil",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "profil.gagal_dimuat",
+   "halaman": "profil",
+   "id": "Profil belum bisa dimuat. Coba lagi sebentar lagi.",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "profil.hanya_kamu",
+   "halaman": "profil",
+   "id": "Hanya kamu",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "profil.hari_berlatih",
+   "halaman": "profil",
+   "id": "Hari berlatih",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "profil.hari_jumat",
+   "halaman": "profil",
+   "id": "Jumat",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "profil.hari_kamis",
+   "halaman": "profil",
+   "id": "Kamis",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "profil.hari_minggu",
+   "halaman": "profil",
+   "id": "Minggu",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "profil.hari_rabu",
+   "halaman": "profil",
+   "id": "Rabu",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "profil.hari_sabtu",
+   "halaman": "profil",
+   "id": "Sabtu",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "profil.hari_selasa",
+   "halaman": "profil",
+   "id": "Selasa",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "profil.hari_senin",
+   "halaman": "profil",
+   "id": "Senin",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "profil.hasil_dengan_petunjuk",
+   "halaman": "profil",
+   "id": "dengan petunjuk",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "profil.hasil_lihat_jawaban",
+   "halaman": "profil",
+   "id": "lihat jawaban",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "profil.hasil_soal_hitung",
+   "halaman": "profil",
+   "id": "Hasil soal hitung",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "profil.hasil_tanpa_petunjuk",
+   "halaman": "profil",
+   "id": "tanpa petunjuk",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "profil.hr_jumat",
+   "halaman": "profil",
+   "id": "Jum",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "profil.hr_minggu",
+   "halaman": "profil",
+   "id": "Min",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "profil.hr_rabu",
+   "halaman": "profil",
+   "id": "Rab",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "profil.hr_senin",
+   "halaman": "profil",
+   "id": "Sen",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "profil.huruf_jumat",
+   "halaman": "profil",
+   "id": "J",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "profil.huruf_kamis",
+   "halaman": "profil",
+   "id": "K",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "profil.huruf_minggu",
+   "halaman": "profil",
+   "id": "M",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "profil.huruf_rabu",
+   "halaman": "profil",
+   "id": "R",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "profil.huruf_sabtu",
+   "halaman": "profil",
+   "id": "S",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "profil.huruf_selasa",
+   "halaman": "profil",
+   "id": "S",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "profil.huruf_senin",
+   "halaman": "profil",
+   "id": "S",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "profil.ikut_papan",
+   "halaman": "profil",
+   "id": "Ikut papan peringkat",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "profil.institusi",
+   "halaman": "profil",
+   "id": "Kampus, pesantren, atau tempat kerja",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "profil.julukan",
+   "halaman": "profil",
+   "id": "Julukan",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "profil.julukan_ket",
+   "halaman": "profil",
+   "id": "Tampil di papan peringkat.",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "profil.julukan_tampil_di_papan",
+   "halaman": "profil",
+   "id": "Julukan, tampil di papan peringkat",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "profil.kalender_aria",
+   "halaman": "profil",
+   "id": "{soal} soal dalam {hari} hari, 12 minggu terakhir",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "profil.kal_ringkas",
+   "halaman": "profil",
+   "id": "{soal} soal dalam {hari} hari",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "profil.kal_sel_title",
+   "halaman": "profil",
+   "id": "{tanggal}: {jumlah} soal",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "profil.kc_hisab",
+   "halaman": "profil",
+   "id": "Hisab",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "profil.kc_info_hisab",
+   "halaman": "profil",
+   "id": "Menghitung angkanya: asal masalah, 'aul, radd, dan tashih.",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "profil.kc_info_kaidah",
+   "halaman": "profil",
+   "id": "Tahu siapa saja yang mendapat warisan dan berapa bagian masing-masing.",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "profil.kc_info_kelancaran",
+   "halaman": "profil",
+   "id": "Seberapa cepat kamu menyelesaikan soal dengan benar. Soal yang memakai petunjuk tidak dihitung.",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "profil.kc_info_prosedur",
+   "halaman": "profil",
+   "id": "Mengerjakan kasus bertahap, misalnya ada ahli waris yang meninggal sebelum harta dibagi (munasakhat).",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "profil.kc_kaidah",
+   "halaman": "profil",
+   "id": "Kaidah",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "profil.kc_kelancaran",
+   "halaman": "profil",
+   "id": "Kelancaran",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "profil.kc_prosedur",
+   "halaman": "profil",
+   "id": "Prosedur",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "profil.kc_status_0",
+   "halaman": "profil",
+   "id": "Belum cukup bukti",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "profil.kc_status_1",
+   "halaman": "profil",
+   "id": "Paham",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "profil.kc_status_2",
+   "halaman": "profil",
+   "id": "Mahir",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "profil.kc_status_3",
+   "halaman": "profil",
+   "id": "Dikuasai",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "profil.kecakapan",
+   "halaman": "profil",
+   "id": "Kecakapan",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "profil.kel_lanjutan",
+   "halaman": "profil",
+   "id": "Kasus lanjutan",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "profil.kel_membagi",
+   "halaman": "profil",
+   "id": "Membagi bagian",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "profil.kel_mengenal",
+   "halaman": "profil",
+   "id": "Mengenal ahli waris",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "profil.kel_menghitung",
+   "halaman": "profil",
+   "id": "Menghitung angka",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "profil.kel_menyaring",
+   "halaman": "profil",
+   "id": "Menyaring (hajb)",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "profil.kol_bab",
+   "halaman": "profil",
+   "id": "Bab",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "profil.kol_rata",
+   "halaman": "profil",
+   "id": "Rata-rata",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "profil.kol_rekor",
+   "halaman": "profil",
+   "id": "Rekor",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "profil.kosong_isi",
+   "halaman": "profil",
+   "id": "Selesaikan satu soal, lalu kemajuan, rekor, dan penguasaan babmu muncul di sini.",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "profil.kosong_judul",
+   "halaman": "profil",
+   "id": "Profilmu masih kosong",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "profil.kuis_bab_100",
+   "halaman": "profil",
+   "id": "kuis bab dengan nilai 100%",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "profil.lebih_banyak",
+   "halaman": "profil",
+   "id": " lebih banyak dari minggu lalu",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "profil.lebih_sedikit",
+   "halaman": "profil",
+   "id": " lebih sedikit dari minggu lalu",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "profil.level",
+   "halaman": "profil",
+   "id": "Level",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "profil.level_kode",
+   "halaman": "profil",
+   "id": "Level {kode}",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "profil.levelmu",
+   "halaman": "profil",
+   "id": "Levelmu",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "profil.menuju",
+   "halaman": "profil",
+   "id": "Menuju {kode}",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "profil.minggu_ini",
+   "halaman": "profil",
+   "id": "Minggu ini",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "profil.minggu_lalu_title",
+   "halaman": "profil",
+   "id": "Minggu lalu: {nilai} {satuan}",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "profil.nama_kamu",
+   "halaman": "profil",
+   "id": "{nama} (kamu)",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "profil.nama_lengkap",
+   "halaman": "profil",
+   "id": "Nama lengkap",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "profil.nama_lengkap_ket",
+   "halaman": "profil",
+   "id": "Tampil besar di profilmu dan di sertifikat.",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "profil.nama_pengguna",
+   "halaman": "profil",
+   "id": "Nama pengguna",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "profil.nama_pengguna_dipakai",
+   "halaman": "profil",
+   "id": "Nama pengguna ini sudah dipakai.",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "profil.nama_pengguna_pola",
+   "halaman": "profil",
+   "id": "Pakai 3–30 huruf kecil, angka, titik, atau garis bawah.",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "profil.n_bab_tingkat",
+   "halaman": "profil",
+   "id": "{tingkat} {jumlah} bab",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "profil.n_dari_m_soal",
+   "halaman": "profil",
+   "id": "{jumlah} dari {min} soal",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "profil.n_hari",
+   "halaman": "profil",
+   "id": "{jumlah} hari",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "profil.n_kali",
+   "halaman": "profil",
+   "id": "{jumlah} kali",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "profil.n_soal",
+   "halaman": "profil",
+   "id": "{jumlah} soal",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "profil.n_xp",
+   "halaman": "profil",
+   "id": "{jumlah} XP",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "profil.pengaturan_akun",
+   "halaman": "profil",
+   "id": "Pengaturan akun",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "profil.penguasaan",
+   "halaman": "profil",
+   "id": "Penguasaan",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "profil.penguasaan_per_kelompok_aria",
+   "halaman": "profil",
+   "id": "Penguasaan per kelompok: {isi}",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "profil.peran",
+   "halaman": "profil",
+   "id": "Peran",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "profil.peran_di",
+   "halaman": "profil",
+   "id": " di ",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "profil.peran_dosen",
+   "halaman": "profil",
+   "id": "Dosen atau pengajar",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "profil.peran_karyawan",
+   "halaman": "profil",
+   "id": "Karyawan",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "profil.peran_kosong",
+   "halaman": "profil",
+   "id": "Belum dipilih",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "profil.peran_lainnya",
+   "halaman": "profil",
+   "id": "Lainnya",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "profil.peran_mahasiswa",
+   "halaman": "profil",
+   "id": "Mahasiswa",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "profil.peran_pelajar",
+   "halaman": "profil",
+   "id": "Pelajar atau santri",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "profil.peran_praktisi_hukum",
+   "halaman": "profil",
+   "id": "Praktisi hukum",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "profil.per_bab",
+   "halaman": "profil",
+   "id": "Per bab",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "profil.per_kelompok",
+   "halaman": "profil",
+   "id": "Per kelompok",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "profil.perlu_sekarang",
+   "halaman": "profil",
+   "id": "perlu {perlu}, sekarang {sekarang}",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "profil.profil_pribadi",
+   "halaman": "profil",
+   "id": "Profil pribadi",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "profil.rekor_pribadi",
+   "halaman": "profil",
+   "id": "Rekor pribadi",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "profil.rekor_waktu",
+   "halaman": "profil",
+   "id": "Rekor waktu soal hitung",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "profil.rekor_waktu_ket",
+   "halaman": "profil",
+   "id": "Hanya soal yang benar tanpa petunjuk. Waktu dibandingkan dalam tingkat yang sama.",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "profil.sama_seperti_minggu_lalu",
+   "halaman": "profil",
+   "id": "sama seperti minggu lalu",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "profil.satuan_poin",
+   "halaman": "profil",
+   "id": "poin",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "profil.satuan_soal",
+   "halaman": "profil",
+   "id": "soal",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "profil.satuan_xp",
+   "halaman": "profil",
+   "id": "XP",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "profil.sedikit",
+   "halaman": "profil",
+   "id": "Sedikit",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "profil.sekitar_ajakan",
+   "halaman": "profil",
+   "id": "Ikut papan peringkat untuk melihat siapa yang berlatih di sekitarmu minggu ini.",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "profil.sekitar_judul",
+   "halaman": "profil",
+   "id": "Di sekitarmu minggu ini",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "profil.sekitar_kosong",
+   "halaman": "profil",
+   "id": "Belum ada peringkat minggu ini. Selesaikan soal untuk masuk daftar.",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "profil.sembunyikan_namaku",
+   "halaman": "profil",
+   "id": "Sembunyikan namaku dari orang lain",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "profil.soal_dikerjakan",
+   "halaman": "profil",
+   "id": "Soal dikerjakan",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "profil.sulit_tercepat",
+   "halaman": "profil",
+   "id": "soal Sulit tercepat",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "profil.sulit_tercepat_bab",
+   "halaman": "profil",
+   "id": "soal Sulit tercepat ({bab})",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "profil.tampilan_penguasaan",
+   "halaman": "profil",
+   "id": "Tampilan penguasaan",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "profil.tampilkan_n_bab_lagi",
+   "halaman": "profil",
+   "id": "Tampilkan {jumlah} bab lagi",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "profil.tamu_isi",
+   "halaman": "profil",
+   "id": "Masuk untuk menyimpan kemajuanmu dan punya profil.",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "profil.tamu_judul",
+   "halaman": "profil",
+   "id": "Profil menunggumu",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "profil.tentang_profil",
+   "halaman": "profil",
+   "id": "Tentang profil",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "profil.tingkat",
+   "halaman": "profil",
+   "id": "Tingkat",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "profil.xp_didapat",
+   "halaman": "profil",
+   "id": "XP didapat",
+   "ar": null,
+   "versiTerbit": 873
   }
  ]
 }
