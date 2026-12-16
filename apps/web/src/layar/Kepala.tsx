@@ -2,10 +2,11 @@
 // hero wizard dan kaki Hasil. Di HP menu utama pindah ke nav bawah.
 // Tidak memuat tombol simpan (spec: Navigasi global).
 
-import type { ReactNode } from 'react';
+import { useEffect, type ReactNode } from 'react';
 import { Logo, Tombol } from '../ui/komponen';
 import { Ikon, type NamaIkon } from '../ui/Ikon';
 import { KontrolTampilan } from '../ui/KontrolTampilan';
+import { muatUlangDenganPosisi, pulihkanPosisiMuatUlang } from '../muatUlang';
 import { DAFTAR_BAHASA, simpanBahasa, useBahasa, type Bahasa } from '../preferensi';
 import { TAUTAN_BERANDA, TAUTAN_KALKULATOR, tautanBelajar, tautanLatihan, tautanRujukan, type Rute } from '../rute';
 import { NAMA_LAB, t } from '../terjemah';
@@ -22,6 +23,7 @@ interface Props {
 
 export function Kepala({ halaman, soalLatihan = false, adaTur, saatKeHitung, saatTur, akun }: Props) {
   const bahasa = useBahasa();
+  useEffect(pulihkanPosisiMuatUlang, []);
   const menu: Array<{ label: string; ikon: NamaIkon; tautan: string; aktif: boolean; saatKlik?: () => void }> = [
     { label: t('umum.beranda'), ikon: 'rumah', tautan: TAUTAN_BERANDA, aktif: halaman === 'beranda' },
     { label: t('umum.belajar'), ikon: 'pelajaran', tautan: tautanBelajar(), aktif: ['belajar', 'materi', 'glosarium', 'faq', 'tanya-jawab'].includes(halaman) },
@@ -50,7 +52,7 @@ export function Kepala({ halaman, soalLatihan = false, adaTur, saatKeHitung, saa
         {akun}
         <KontrolTampilan />
         {/* Mode santri: padanan Arab untuk istilah, atau penjelasan berbahasa Arab. */}
-        <select className="pilih-bahasa" aria-label={t('umum.bahasa')} value={bahasa} onChange={e => { simpanBahasa(e.target.value as Bahasa); window.location.reload(); }}>
+        <select className="pilih-bahasa" aria-label={t('umum.bahasa')} value={bahasa} onChange={e => { simpanBahasa(e.target.value as Bahasa); muatUlangDenganPosisi(); }}>
           {DAFTAR_BAHASA.map(pilihan => <option key={pilihan.nilai} value={pilihan.nilai}>{pilihan.nilai === 'ar' ? `${pilihan.label} (${t('umum.terjemah_sebagian')})` : pilihan.label}</option>)}
         </select>
         {/* Di layar sempit hanya ikon (label tetap dibaca pembaca layar lewat aria-label). */}
