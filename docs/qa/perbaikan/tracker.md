@@ -827,7 +827,7 @@ Format baris selesai: `- [x] Txxx ... — commit abc1234 · cek: #/rute langkah 
   Selesai: ADM-008, ADM-009. Sisa 👀: ADM-007 (cincin fokus tombol Google: laporan menduga artefak jendela tak berfokus; cek manual Tab di jendela aktif).
 - [x] T253 main.tsx / Seluruh portal / Judul halaman — ADM-010, ADM-011, ADM-012 — sebagian, commit 94d54558 · cek: jalankan portal tanpa VITE_SUPABASE_URL: pesan ramah di tengah layar
   Selesai: ADM-010. Sisa [!]: ADM-011 (tombol sekunder admin jadi link/teks, ±10 file) dan ADM-012 (judul ganda; ganti tab jadi 'Teks layar') ikut keputusan T255/T265 (pola konfirmasi dan gaya admin) supaya tak dikerjakan dua kali.
-- [ ] T254 Beranda / Beranda, daftar — ADM-013, ADM-014, ADM-015
+- [x] T254 Beranda / Beranda, daftar — ADM-013, ADM-014, ADM-015 — commit d30cee08 · cek: portal #/ sapaan memakai nama akun, kartu 'Menunggu review (semua)' dan 'Terbit (semua)', entri lama menampilkan tanggal bukan '345 hari yang lalu'
 - [ ] T255 🧠 Semua layar yang mengonfirmasi / Kembalikan massal/daftar / Antrean/editor, AksiReview — ADM-016, ADM-017, ADM-018
 - [ ] T256 🧠 Antrean review & editor / Aturan pengecoh / Editor entri (materi panjang) — ADM-019, ADM-020, ADM-021
 - [ ] T257 🧠 Editor materi, mode Markdown / Pemeriksa isi pelajaran / Dialog "Sunting teks" (teks aplikasi) — ADM-022, ADM-023, ADM-024
