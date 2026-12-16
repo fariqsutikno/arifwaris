@@ -1,4 +1,4 @@
-// Membangun bundel edge function `catat-percobaan` (penilai.js) dan `amin` (amin.js): `pnpm fungsi:bundel`, jalankan sebelum `supabase functions deploy`.
+// Membangun bundel edge function `catat-percobaan` (penilai.js), `amin` (amin.js), dan `soal-hari-ini` (rencana.js): `pnpm fungsi:bundel`, jalankan sebelum `supabase functions deploy`.
 // Versi engine = commit terakhir yang mengubah engine/math (sama dengan build web), ditanam sebagai VERSI_ENGINE.
 import { execSync } from 'node:child_process';
 import { readFileSync } from 'node:fs';
@@ -20,7 +20,7 @@ const teksMentah = {
   },
 };
 
-for (const { fungsi, keluaran } of [{ fungsi: 'catat-percobaan', keluaran: 'penilai.js' }, { fungsi: 'amin', keluaran: 'amin.js' }]) {
+for (const { fungsi, keluaran } of [{ fungsi: 'catat-percobaan', keluaran: 'penilai.js' }, { fungsi: 'amin', keluaran: 'amin.js' }, { fungsi: 'soal-hari-ini', keluaran: 'rencana.js' }]) {
   await build({
     entryPoints: [`supabase/functions/${fungsi}/masuk.ts`],
     outfile: `supabase/functions/${fungsi}/${keluaran}`,

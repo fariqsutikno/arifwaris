@@ -2,31 +2,18 @@
 // Urutan: rekap server (rekap_latihan) → tingkat bab per modul (capaianBaru) → tulis `capaian_bab` (tidak pernah turun)
 // → bahan_kecakapan → profilKecakapan → tulis `kecakapan_pengguna` → bahan_lencana → evaluasiLencana → tulis `lencana_didapat` + `kemajuan_lencana`.
 // Gagal di sini tidak menggagalkan pencatatan percobaan: pemanggil mencatat ke log, dicoba lagi pada penyelesaian berikutnya.
+import { modulBerkuis } from '../_shared/modulBerkuis.ts';
 import { capaianBaru, evaluasiLencana, MODUL_BERSOAL_HITUNG, MODUL_DARI_BAB_KB, profilKecakapan, rekapLencanaDariBahan, soalKecakapanDariBahan, tulisanLencana } from './penilai.js';
 
 // Klien service role; tipe longgar karena fungsi edge tidak memuat tipe supabase-js (lihat hasil-spike-edge.md).
 // deno-lint-ignore no-explicit-any
 type KlienServis = any;
 
-/** Modul yang punya kuis terbit: dibaca dari ketersediaan (P1), bukan daftar bab tertulis. */
-async function modulBerkuis(servis: KlienServis): Promise<Set<number>> {
-  const { data, error } = await servis.from('entri_konten')
-    .select('revisi_terbit:revisi!entri_konten_revisi_terbit_id_fkey(isi)').eq('jenis', 'soal_kuis').not('revisi_terbit_id', 'is', null);
-  if (error) throw new Error(error.message);
-  const modul = new Set<number>();
-  for (const baris of data as Array<{ revisi_terbit: { isi: { bab?: number } } | null }>) {
-    const bab = baris.revisi_terbit?.isi?.bab;
-    const asal = typeof bab === 'number' ? MODUL_DARI_BAB_KB[bab] : undefined;
-    if (asal !== undefined) modul.add(asal);
-  }
-  return modul;
-}
-
 export async function perbaruiCapaianPengguna(servis: KlienServis, userId: string): Promise<void> {
   const [rekap, tersimpan, berkuis] = await Promise.all([
     servis.rpc('rekap_latihan', { p_user: userId }),
     servis.from('capaian_bab').select('modul, tingkat').eq('user_id', userId),
-    modulBerkuis(servis),
+    modulBerkuis(servis, MODUL_DARI_BAB_KB),
   ]);
   if (rekap.error) throw new Error(rekap.error.message);
   if (tersimpan.error) throw new Error(tersimpan.error.message);
