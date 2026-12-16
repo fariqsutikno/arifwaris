@@ -15,14 +15,14 @@ const format = (tanggal: string, pilihan: Intl.DateTimeFormatOptions) => new Int
 
 function judulDan(data: SoalHariIni, judulModul: string) {
   switch (data.alasan) {
-    case 'pulihkan': return { judul: t('latihan.soal_hari_ini_judul_pulihkan', { modul: judulModul }), alasan: t(data.kemarin ? 'latihan.soal_hari_ini_alasan_kemarin' : 'latihan.soal_hari_ini_alasan_lalu') };
+    case 'pulihkan': return { judul: t('latihan.soal_hari_ini_judul_pulihkan', { modul: judulModul }), alasan: data.kemarin ? t('latihan.soal_hari_ini_alasan_kemarin') : t('latihan.soal_hari_ini_alasan_lalu') };
     case 'menujuMahir': return { judul: t('latihan.soal_hari_ini_judul_menuju_mahir', { modul: judulModul }), alasan: t('latihan.soal_hari_ini_alasan_menuju_mahir') };
     case 'lanjutan': return { judul: t('latihan.soal_hari_ini_judul_lanjutan', { modul: judulModul }), alasan: t('latihan.soal_hari_ini_alasan_lanjutan') };
   }
 }
 
 const kalimatBeres = (predikat: SoalHariIni['predikat']) =>
-  t(predikat === 'dibuka' ? 'latihan.soal_hari_ini_beres_dibuka' : predikat === 'petunjuk' ? 'latihan.soal_hari_ini_beres_petunjuk' : 'latihan.soal_hari_ini_beres_mandiri');
+  predikat === 'dibuka' ? t('latihan.soal_hari_ini_beres_dibuka') : predikat === 'petunjuk' ? t('latihan.soal_hari_ini_beres_petunjuk') : t('latihan.soal_hari_ini_beres_mandiri');
 
 interface Props { data: SoalHariIni; judulModul: string; saatKerjakan: () => void }
 
