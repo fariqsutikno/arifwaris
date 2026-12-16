@@ -14,7 +14,7 @@
 // langsung di sini (AksiReview, sama dengan Antrean review).
 import { useEffect, useMemo, useState, type ReactNode } from 'react';
 import { CircleAlert, CircleCheck, CircleDashed, Globe, PencilLine } from 'lucide-react';
-import { bacaIsi, bolehAbaikanRevisi, DAFTAR_KITAB, GLOSARIUM, ID_TUJUAN, JUDUL_BAB, keJson, periksaRefs, type IdTujuan, type IsiKonten, type JenisKonten } from '@waris/content';
+import { bacaIsi, bolehAbaikanRevisi, DAFTAR_KITAB, GLOSARIUM, ID_TUJUAN, JENIS_FIKIH, JUDUL_BAB, keJson, periksaRefs, type IdTujuan, type IsiKonten, type JenisKonten } from '@waris/content';
 import { KUNCI_CONTOH } from '@waris/web/contoh';
 import type { DrafKuisAi, RingkasanRevisi } from '@waris/data';
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
@@ -333,7 +333,7 @@ export function EditorEntri(props: { entriId: string; saatJenisDiketahui?: (jeni
           <AlertDescription>{dikembalikan.catatanReview} · Perbaiki di bawah lalu kirim lagi.
             {bolehBuangPerubahan ? (
               <span className="mt-2 flex flex-wrap items-center gap-2">
-                <Button variant="outline" size="sm" disabled={sibuk} onClick={() => void abaikan(dikembalikan.id)}>Buang perubahan ini</Button>
+                <Button variant="link" size="sm" disabled={sibuk} onClick={() => void abaikan(dikembalikan.id)}>Buang perubahan ini</Button>
                 <span className="text-muted-foreground">Kembali ke versi tayang tanpa menyunting.</span>
               </span>
             ) : null}
@@ -398,7 +398,8 @@ export function EditorEntri(props: { entriId: string; saatJenisDiketahui?: (jeni
             {tab === 'json'
               ? <p className="text-sm text-muted-foreground">Selama di tab Kode mentah, info entri diubah lewat kode.</p>
               : formKonten('samping')}
-            <PemilihRefs nilai={refs} saatUbah={setRefs} bacaSaja={!bisaSunting} />
+            {/* Jenis tanpa klaim fikih (modul, kitab, cheatsheet, ...) tak butuh dalil; tetap tampil bila sudah terlanjur berisi (ADM-032). */}
+            {JENIS_FIKIH.includes(muatan.jenis) || refs.length > 0 ? <PemilihRefs nilai={refs} saatUbah={setRefs} bacaSaja={!bisaSunting} /> : null}
           </CardContent>
         </Card>
         </div>
@@ -414,10 +415,10 @@ export function EditorEntri(props: { entriId: string; saatJenisDiketahui?: (jeni
         {ajuanSaya ? <Button disabled={sibuk || !kotor} onClick={() => void simpanDulu()}>Simpan perubahan ajuan</Button> : null}
         {bisaSunting && !ajuanSaya && terbitLangsung ? <Button disabled={!bolehKirim} onClick={() => mintaKonfirmasi('terbitkan')}>Terbitkan sekarang</Button> : null}
         {bisaSunting && !ajuanSaya && !terbitLangsung ? <Button disabled={!bolehKirim} onClick={() => mintaKonfirmasi('kirim')}>Kirim untuk review</Button> : null}
-        {bisaSunting && !ajuanSaya ? <Button variant="outline" disabled={sibuk || (!kotor && !!muatan.entriId)} onClick={() => void simpanDulu()}>Simpan draf</Button> : null}
+        {bisaSunting && !ajuanSaya ? <Button variant="link" disabled={sibuk || (!kotor && !!muatan.entriId)} onClick={() => void simpanDulu()}>Simpan draf</Button> : null}
         {kotor ? <Button variant="link" disabled={sibuk} onClick={batalkanPerubahan}>Batalkan perubahan</Button> : null}
         {keadaan.jenis === 'menungguReview' && keadaan.bolehTarik ? (
-          <Button variant="outline" disabled={sibuk} onClick={() => void tarik(keadaan.revisi.id)}>
+          <Button variant="link" disabled={sibuk} onClick={() => void tarik(keadaan.revisi.id)}>
             {keadaan.revisi.hapus ? 'Batalkan pengajuan' : 'Tarik kembali'}
           </Button>
         ) : null}

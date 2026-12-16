@@ -129,7 +129,7 @@ export function KelolaPeran() {
                       </NativeSelect>
                     </TableCell>
                     <TableCell className="text-right">
-                      <Button variant="outline" size="sm" onClick={() => void cabut(baris)} disabled={sibuk || diriSendiri}
+                      <Button variant="link" size="sm" onClick={() => void cabut(baris)} disabled={sibuk || diriSendiri}
                         title={diriSendiri ? ALASAN_DIRI_SENDIRI : undefined}>Cabut</Button>
                     </TableCell>
                   </TableRow>

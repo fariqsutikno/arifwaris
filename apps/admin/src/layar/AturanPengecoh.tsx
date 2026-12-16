@@ -77,7 +77,7 @@ function KartuAturan({ aturan, status, saatUbah }: { aturan: KunciAturan; status
         </div>
         {status === null ? null : <Badge variant={status ? 'secondary' : 'outline'}>{status ? t('soal_kuis.aturan.status_disetujui') : t('soal_kuis.aturan.status_belum')}</Badge>}
         {status === null ? null : status
-          ? <Button variant="outline" size="sm" onClick={() => saatUbah(false)}>{t('soal_kuis.aturan.cabut')}</Button>
+          ? <Button variant="link" size="sm" onClick={() => saatUbah(false)}>{t('soal_kuis.aturan.cabut')}</Button>
           : <Button size="sm" onClick={() => saatUbah(true)}>{t('soal_kuis.aturan.setujui')}</Button>}
       </CardHeader>
       <CardContent>

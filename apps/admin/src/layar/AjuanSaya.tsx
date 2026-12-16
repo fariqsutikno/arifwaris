@@ -109,7 +109,7 @@ export function AjuanSaya() {
                     <div className="flex flex-wrap gap-2">
                       <TautanAksi butir={butir} bukaTeks={bukaTeks} />
                       {bolehBuang(butir) ? (
-                        <Button variant="outline" size="sm" onClick={() => void buang(butir)}>Buang perubahan ini</Button>
+                        <Button variant="link" size="sm" onClick={() => void buang(butir)}>Buang perubahan ini</Button>
                       ) : null}
                     </div>
                   </CardContent>

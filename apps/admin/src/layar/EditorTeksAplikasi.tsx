@@ -375,7 +375,7 @@ export function DialogSunting({ pilihan, data, bacaSaja, layarSekarang, saatTutu
             </p>
             {bolehBuang ? (
               <div className="flex flex-wrap items-center gap-2">
-                <Button variant="outline" size="sm" disabled={sibuk} onClick={() => void buangPerubahan()}>Buang perubahan ini</Button>
+                <Button variant="link" size="sm" disabled={sibuk} onClick={() => void buangPerubahan()}>Buang perubahan ini</Button>
                 <span className="text-sm text-muted-foreground">Kembali ke teks yang tayang tanpa menyunting.</span>
               </div>
             ) : null}

@@ -68,7 +68,7 @@ export function AntreanReview() {
         const basis = await basisTerbit(e);
         return {
           id: revisi.id, jenis: LABEL_ISI[e.jenis], judul: judulEntri(e, revisi.hapus ? e.revisiTerakhir?.isi : revisi.isi),
-          tautan: tulisRute({ layar: 'entri', entriId: e.entriId }), dibuatPada: revisi.dibuatPada, status: revisi.status, dibuatOleh: revisi.dibuatOleh, hapus: revisi.hapus,
+          tautan: tulisRute({ layar: 'entri', entriId: e.entriId, slug: e.slug }), dibuatPada: revisi.dibuatPada, status: revisi.status, dibuatOleh: revisi.dibuatOleh, hapus: revisi.hapus,
           perubahan: revisi.hapus ? null : daftarPerubahan(basis && bidangBanding(e.jenis, basis.isi, basis.refs), bidangBanding(e.jenis, revisi.isi, revisi.refs)),
           baru: basis === null,
           konten: revisi.hapus ? null : { jenis: e.jenis, slug: e.slug, isi: revisi.isi },
@@ -142,7 +142,7 @@ function ButirReview({ butir, saatSelesai }: { butir: Butir; saatSelesai: () => 
       <CardContent className="space-y-3">
         {butir.hapus ? <p className="text-sm text-muted-foreground">Bila disetujui, entri pindah ke Sampah dan hilang dari web. Bisa dipulihkan kapan saja.</p> : null}
         {butir.perubahan ? <Perbandingan perubahan={butir.perubahan} keterangan={butir.baru ? 'Entri baru: semua isi ditambahkan.' : 'Dibandingkan dengan versi yang tayang.'} /> : null}
-        {butir.konten ? <Button variant="outline" size="sm" onClick={() => setPratinjau(true)}>Pratinjau</Button> : null}
+        {butir.konten ? <Button variant="link" size="sm" onClick={() => setPratinjau(true)}>Pratinjau</Button> : null}
         {pratinjau && butir.konten ? <PratinjauButir {...butir.konten} saatTutup={() => setPratinjau(false)} /> : null}
         <AksiReview pembuatId={butir.dibuatOleh} status={butir.status} setujui={butir.setujui} kembalikan={butir.kembalikan} saatSelesai={saatSelesai} />
       </CardContent>

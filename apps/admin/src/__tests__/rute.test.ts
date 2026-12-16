@@ -24,3 +24,8 @@ test('kueri saring pada menu & isian awal entri baru ikut bolak-balik', () => {
   expect(bacaRute('#/baru/materi?modul=3')).toEqual({ layar: 'entriBaru', jenis: 'materi', kueri: { modul: '3' } });
   expect(tulisRute({ layar: 'menu', menu: 'faq', tab: 'faq', kueri: {} })).toBe('#/menu/faq/faq');
 });
+
+test('tautan entri membawa slug sebagai pemanis; dibaca tetap entriId (ADM-048)', () => {
+  expect(tulisRute({ layar: 'entri', entriId: 'm-81', slug: 'apa-itu-faraidh' })).toBe('#/entri/m-81/apa-itu-faraidh');
+  expect(bacaRute('#/entri/m-81/apa-itu-faraidh')).toEqual({ layar: 'entri', entriId: 'm-81' });
+});

@@ -50,7 +50,7 @@ export function PesanGalat({ pesan, onCobaLagi }: { pesan: string; onCobaLagi: (
   return (
     <Alert variant="destructive" role="alert">
       <AlertDescription className="flex items-center justify-between gap-3">
-        {pesan}<Button variant="outline" size="sm" onClick={onCobaLagi}>Coba lagi</Button>
+        {pesan}<Button variant="link" size="sm" onClick={onCobaLagi}>Coba lagi</Button>
       </AlertDescription>
     </Alert>
   );
@@ -133,7 +133,7 @@ function BarisBeranda({ entri, sekarang }: { entri: RingkasanEntri; sekarang: Da
   return (
     <li className="flex items-center gap-3 py-2">
       <span className="min-w-0 flex-1">
-        <a className="font-semibold hover:underline" href={tulisRute({ layar: 'entri', entriId: entri.entriId })}>{judulEntri(entri)}</a>
+        <a className="font-semibold hover:underline" href={tulisRute({ layar: 'entri', entriId: entri.entriId, slug: entri.slug })}>{judulEntri(entri)}</a>
         <span className="block text-sm text-muted-foreground">{LABEL_ISI[entri.jenis]}</span>
         {catatan ? <span className="block text-sm text-muted-foreground">{catatan}</span> : null}
       </span>

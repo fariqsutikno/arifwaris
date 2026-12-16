@@ -77,7 +77,7 @@ test('menu materi: grup per modul dengan tautan edit modul', async () => {
   pasang(m, 'materi', 'materi');
   const grup = await screen.findByRole('region', { name: `Modul ${PELAJARAN_UJI.modul}: Pengantar` });
   expect(within(grup).getByText(PELAJARAN_UJI.judul)).toBeTruthy();
-  expect(within(grup).getByRole('link', { name: 'Edit modul Pengantar' }).getAttribute('href')).toBe(`#/entri/${modul}`);
+  expect(within(grup).getByRole('link', { name: 'Edit modul Pengantar' }).getAttribute('href')).toBe(`#/entri/${modul}/pengantar`);
   expect(screen.getByRole('link', { name: '+ Modul baru' })).toBeTruthy();
 });
 

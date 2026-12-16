@@ -7,7 +7,8 @@ import { menuDari, type IsiMenu, type KunciMenu } from './navigasi';
 export type Rute =
   | { layar: 'beranda' }
   | { layar: 'menu'; menu: KunciMenu; tab: IsiMenu; kueri?: Kueri }
-  | { layar: 'entri'; entriId: string }
+  /** `slug` hanya pemanis tautan (ADM-048): dibaca-lalu-diabaikan, entri tetap dicari lewat entriId. */
+  | { layar: 'entri'; entriId: string; slug?: string | undefined }
   | { layar: 'entriBaru'; jenis: JenisKonten; kueri?: Kueri }
   | { layar: 'review' }
   | { layar: 'ajuan' }
@@ -51,7 +52,7 @@ export function tulisRute(rute: Rute): string {
   switch (rute.layar) {
     case 'beranda': return '#/';
     case 'menu': return `#/menu/${rute.menu}/${rute.tab}${tulisKueri(rute.kueri)}`;
-    case 'entri': return `#/entri/${rute.entriId}`;
+    case 'entri': return `#/entri/${rute.entriId}${rute.slug ? `/${encodeURIComponent(rute.slug)}` : ''}`;
     case 'entriBaru': return `#/baru/${rute.jenis}${tulisKueri(rute.kueri)}`;
     case 'review': return '#/review';
     case 'ajuan': return '#/ajuan';

@@ -90,7 +90,7 @@ export function AksiReview({ pembuatId, status, setujui, kembalikan, saatSelesai
             ? <Button disabled={sibuk} onClick={() => void jalankan(soalKuis!.periksa)}>Periksa</Button> : null}
           {bolehPeriksa && !ceklisLengkap(butirDicentang)
             ? <p className="self-center text-sm text-muted-foreground">Centang {sisaButir} butir lagi di checklist sebelum memeriksa.</p> : null}
-          {tersedia ? <Button variant="outline" disabled={sibuk} onClick={() => setMengembalikan(true)}>Kembalikan</Button> : null}
+          {tersedia ? <Button variant="link" disabled={sibuk} onClick={() => setMengembalikan(true)}>Kembalikan</Button> : null}
         </div>
       )}
     </div>

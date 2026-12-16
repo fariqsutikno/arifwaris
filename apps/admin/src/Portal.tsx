@@ -86,7 +86,7 @@ export function Portal({ repo }: { repo: RepoPortal }) {
     return (
       <LayarGerbang>
         <p className="text-sm">Belum punya akses. Kamu masuk sebagai <b>{status.sesi.email}</b>. Bila ini bukan akun yang dimaksud, pakai akun lain; bila benar, minta admin memberi peran untuk email ini.</p>
-        <Button variant="outline" className="w-full" onClick={() => void repo.akun.keluar().then(() => setStatus({ tahap: 'tamu' }))}>Keluar dan pakai akun lain</Button>
+        <Button variant="link" className="w-full" onClick={() => void repo.akun.keluar().then(() => setStatus({ tahap: 'tamu' }))}>Keluar dan pakai akun lain</Button>
       </LayarGerbang>
     );
   }

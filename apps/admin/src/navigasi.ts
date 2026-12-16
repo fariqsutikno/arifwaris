@@ -25,8 +25,11 @@ export const MENU_PORTAL: readonly Menu[] = [
 export const LABEL_ISI: Record<IsiMenu, string> = {
   modul: 'Modul', materi: 'Materi', soal_kuis: 'Soal kuis', soal_hitung: 'Soal hitung', tanya_jawab: 'Kasus tanya jawab',
   faq: 'FAQ', kitab: 'Kitab', syahid: 'Syahid', glosarium_ar: 'Glosarium', ahwal: 'Ahwal', teks_edukasi: 'Teks aplikasi',
-  cheatsheet: 'Cheatsheet', panduan_fitur: 'Panduan fitur (untuk AMIN)', layar: 'Teks aplikasi', penjelasan: 'Penjelasan hasil',
+  cheatsheet: 'Cheatsheet', panduan_fitur: 'Panduan fitur AMIN', layar: 'Teks layar', penjelasan: 'Penjelasan hasil',
 };
+
+/** Label di tengah kalimat: huruf kecil, kecuali singkatan AMIN (ADM-031). */
+export const labelKalimat = (jenis: IsiMenu) => LABEL_ISI[jenis].replace(/^\w/, huruf => huruf.toLowerCase());
 
 export const menuDari = (kunci: string): Menu | undefined => MENU_PORTAL.find(menu => menu.kunci === kunci);
 

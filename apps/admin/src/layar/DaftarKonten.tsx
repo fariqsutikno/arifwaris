@@ -24,7 +24,7 @@ import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover
 import { NativeSelect, NativeSelectOption } from '@/components/ui/native-select';
 import { Skeleton } from '@/components/ui/skeleton';
 import { Tabs, TabsList, TabsTrigger } from '@/components/ui/tabs';
-import { LABEL_ISI, menuDari, type IsiMenu, type KunciMenu } from '../navigasi';
+import { LABEL_ISI, labelKalimat, menuDari, type IsiMenu, type KunciMenu } from '../navigasi';
 import {
   bacaSaring, saringTanpaStatus, diSampah, indeksSeret, jumlahPerTab, judulEntri, kelompokkanPerModul, LABEL_TAB, LABEL_URUTAN, nilaiBerbeda,
   nilaiIsi, pindahkan, SARING_AWAL, statusTampil, TAB_STATUS, tanggalLengkap, terapkanSaring, tulisSaring, waktuRelatif,
@@ -348,7 +348,7 @@ export function DaftarKonten({ jenis, menuMateri = false, saringAwal = SARING_AW
       ) : null}
       {daftar.length === 0 && !menuMateri ? (
         <p className="rounded-lg border border-dashed p-8 text-center text-muted-foreground">
-          Belum ada {LABEL_ISI[jenis].toLowerCase()}. Buat entri pertama lewat tombol di atas.
+          Belum ada {labelKalimat(jenis)}. Buat entri pertama lewat tombol di atas.
         </p>
       ) : null}
       {daftar.length > 0 && tampil.length === 0 ? (
@@ -470,7 +470,7 @@ function MenuBaris({ entri, aksi, bacaSaja, saatAksi }: {
         <Button variant="ghost" size="icon-sm" aria-label={`Aksi untuk ${judul}`}><Ellipsis /></Button>
       </PopoverTrigger>
       <PopoverContent align="end" className="grid w-56 gap-0.5 p-1 text-sm">
-        <a className="rounded-sm px-2 py-1.5 hover:bg-muted" href={tulisRute({ layar: 'entri', entriId: entri.entriId })}>{bacaSaja ? 'Buka' : 'Sunting'}</a>
+        <a className="rounded-sm px-2 py-1.5 hover:bg-muted" href={tulisRute({ layar: 'entri', entriId: entri.entriId, slug: entri.slug })}>{bacaSaja ? 'Buka' : 'Sunting'}</a>
         {aksi.map(a => (
           <button key={a} type="button" className={cn('rounded-sm px-2 py-1.5 text-left hover:bg-muted', a === 'sampah' && 'text-destructive')}
             onClick={() => pilih(a)}>{LABEL_AKSI[a]}</button>
@@ -498,7 +498,7 @@ function GrupMateri({ grup, baris, bolehSeret, saatPindah, bolehBuat }: {
       <div className="flex items-center gap-3 bg-muted px-4 py-2">
         <Badge variant="outline">{grup.nomor ?? '–'}</Badge>
         {grup.modul ? (
-          <a className="font-semibold hover:underline" href={tulisRute({ layar: 'entri', entriId: grup.modul.entriId })} aria-label={`Edit modul ${grup.judul}`}>{grup.judul}</a>
+          <a className="font-semibold hover:underline" href={tulisRute({ layar: 'entri', entriId: grup.modul.entriId, slug: grup.modul.slug })} aria-label={`Edit modul ${grup.judul}`}>{grup.judul}</a>
         ) : <b>{grup.judul}</b>}
         <span className="text-sm text-muted-foreground">{grup.materi.length} materi</span>
         <span className="ml-auto flex gap-1">
@@ -582,7 +582,7 @@ function BarisEntri({ entri, baris, pegangan }: { entri: RingkasanEntri; baris: 
       ) : null}
       {pegangan}
       <span className="min-w-0 flex-1">
-        <a className="font-semibold hover:underline" href={tulisRute({ layar: 'entri', entriId: entri.entriId })}>{judul}</a>
+        <a className="font-semibold hover:underline" href={tulisRute({ layar: 'entri', entriId: entri.entriId, slug: entri.slug })}>{judul}</a>
         <span className="flex flex-wrap items-center gap-x-2 text-xs text-muted-foreground">
           {info.join(' · ')}
           {isi?.perluCek === true ? <Badge variant="outline" className="h-4 px-1 text-[10px]">Perlu dicek</Badge> : null}
