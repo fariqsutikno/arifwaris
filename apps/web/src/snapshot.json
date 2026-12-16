@@ -9232,7 +9232,7 @@
   {
    "kunci": "beranda.hitung_pembagian_warisan_menurut_madzhab_syafi",
    "halaman": "beranda",
-   "id": "Hitung pembagian warisan menurut madzhab Syafi'i, bisa dibandingkan dengan Hanbali, Hanafi, dan Maliki, lengkap dengan alasan tiap angkanya, dan pelajari ilmunya pelan-pelan.",
+   "id": "Hitung pembagian warisan menurut madzhab Syafi'i, lengkap dengan alasan tiap angkanya. Bisa dibandingkan dengan madzhab Hanbali, Hanafi, dan Maliki. Pelajari ilmunya pelan-pelan.",
    "ar": "احسب قسمة التركة على مذهب الشافعي مع تعليل كل رقم، وتعلم العلم خطوة خطوة.",
    "versiTerbit": 283
   },
@@ -9386,7 +9386,7 @@
   {
    "kunci": "beranda.waris_itu_gampang_asal_tahu_urutannya",
    "halaman": "beranda",
-   "id": "Waris itu gampang, asal tahu urutannya.",
+   "id": "Waris jadi mudah dipahami, asal tahu urutannya.",
    "ar": "الميراث سهل إذا عرفت ترتيبه.",
    "versiTerbit": 305
   },
@@ -9498,7 +9498,7 @@
   {
    "kunci": "hitung.12_72_26_72_gampang_dibandingkan",
    "halaman": "hitung",
-   "id": "12/72 · 26/72, gampang dibandingkan",
+   "id": "12/72 · 26/72, mudah dibandingkan",
    "ar": "١٢/٧٢ · ٢٦/٧٢، سهل المقارنة",
    "versiTerbit": 321
   },
@@ -10016,14 +10016,14 @@
   {
    "kunci": "hitung.cucu_laki_laki_dari_anak_lk",
    "halaman": "hitung",
-   "id": "Cucu laki-laki (dari anak lk)",
+   "id": "Cucu laki-laki (dari anak laki-laki)",
    "ar": "ابن الابن",
    "versiTerbit": 394
   },
   {
    "kunci": "hitung.cucu_perempuan_dari_anak_lk",
    "halaman": "hitung",
-   "id": "Cucu perempuan (dari anak lk)",
+   "id": "Cucu perempuan (dari anak laki-laki)",
    "ar": "بنت الابن",
    "versiTerbit": 395
   },
@@ -10576,7 +10576,7 @@
   {
    "kunci": "hitung.kehalang_mahjub",
    "halaman": "hitung",
-   "id": "Kehalang (mahjub)",
+   "id": "Terhalang (mahjub)",
    "ar": "محجوب",
    "versiTerbit": 470
   },
@@ -10604,14 +10604,14 @@
   {
    "kunci": "hitung.keponakan_lk_dari_saudara_kandung",
    "halaman": "hitung",
-   "id": "Keponakan lk (dari saudara kandung)",
+   "id": "Keponakan laki-laki (dari saudara kandung)",
    "ar": "ابن الأخ الشقيق",
    "versiTerbit": 474
   },
   {
    "kunci": "hitung.keponakan_lk_dari_saudara_sebapak",
    "halaman": "hitung",
-   "id": "Keponakan lk (dari saudara sebapak)",
+   "id": "Keponakan laki-laki (dari saudara sebapak)",
    "ar": "ابن الأخ لأب",
    "versiTerbit": 475
   },
@@ -11444,21 +11444,21 @@
   {
    "kunci": "hitung.saudara_lk_kandung",
    "halaman": "hitung",
-   "id": "Saudara lk kandung",
+   "id": "Saudara laki-laki kandung",
    "ar": "الأخ الشقيق",
    "versiTerbit": 591
   },
   {
    "kunci": "hitung.saudara_lk_sebapak",
    "halaman": "hitung",
-   "id": "Saudara lk sebapak",
+   "id": "Saudara laki-laki sebapak",
    "ar": "الأخ لأب",
    "versiTerbit": 592
   },
   {
    "kunci": "hitung.saudara_lk_seibu",
    "halaman": "hitung",
-   "id": "Saudara lk seibu",
+   "id": "Saudara laki-laki seibu",
    "ar": "الأخ لأم",
    "versiTerbit": 593
   },
@@ -11542,14 +11542,14 @@
   {
    "kunci": "hitung.sepupu_lk_dari_paman_kandung",
    "halaman": "hitung",
-   "id": "Sepupu lk (dari paman kandung)",
+   "id": "Sepupu laki-laki (dari paman kandung)",
    "ar": "ابن العم الشقيق",
    "versiTerbit": 606
   },
   {
    "kunci": "hitung.sepupu_lk_dari_paman_sebapak",
    "halaman": "hitung",
-   "id": "Sepupu lk (dari paman sebapak)",
+   "id": "Sepupu laki-laki (dari paman sebapak)",
    "ar": "ابن العم لأب",
    "versiTerbit": 607
   },
@@ -11633,14 +11633,14 @@
   {
    "kunci": "hitung.skenario_baru",
    "halaman": "hitung",
-   "id": "Skenario baru",
+   "id": "Kasus baru",
    "ar": "مسألة جديدة",
    "versiTerbit": 618
   },
   {
    "kunci": "hitung.skenario_pribadi",
    "halaman": "hitung",
-   "id": "Skenario pribadi",
+   "id": "Kasus pribadi",
    "ar": "مسألة خاصة",
    "versiTerbit": 619
   },
@@ -11878,7 +11878,7 @@
   {
    "kunci": "hitung.tiap_kasus_yang_kamu_mulai_dari",
    "halaman": "hitung",
-   "id": "Tiap kasus yang kamu mulai, dari skenario sendiri, latihan, atau materi, otomatis tersimpan di sini selama 30 hari.",
+   "id": "Tiap kasus yang kamu mulai, dari isian sendiri, latihan, atau materi, otomatis tersimpan di sini selama 30 hari.",
    "ar": "كل مسألة تبدؤها، من إدخالك أو من التمارين أو الدروس، تحفظ هنا تلقائيا لمدة ٣٠ يوما.",
    "versiTerbit": 656
   },
@@ -13187,7 +13187,7 @@
   {
    "kunci": "umum.reset_skenario",
    "halaman": "umum",
-   "id": "Reset skenario?",
+   "id": "Mulai kasus baru?",
    "ar": "إعادة المسألة؟",
    "versiTerbit": 835
   },
@@ -18367,21 +18367,21 @@
   {
    "kunci": "hitung.rp_ringkas_juta",
    "halaman": "hitung",
-   "id": "Rp {nilai} jt",
+   "id": "Rp {nilai} juta",
    "ar": null,
    "versiTerbit": 873
   },
   {
    "kunci": "hitung.rp_ringkas_miliar",
    "halaman": "hitung",
-   "id": "Rp {nilai} M",
+   "id": "Rp {nilai} miliar",
    "ar": null,
    "versiTerbit": 873
   },
   {
    "kunci": "hitung.rp_ringkas_triliun",
    "halaman": "hitung",
-   "id": "Rp {nilai} T",
+   "id": "Rp {nilai} triliun",
    "ar": null,
    "versiTerbit": 873
   },
@@ -18885,7 +18885,7 @@
   {
    "kunci": "hitung.lab_mulai_baru",
    "halaman": "hitung",
-   "id": "Mulai skenario baru",
+   "id": "Mulai kasus baru",
    "ar": null,
    "versiTerbit": 873
   },
@@ -19823,7 +19823,7 @@
   {
    "kunci": "hitung.keluarga_beri_nama",
    "halaman": "hitung",
-   "id": "Tips: beri nama tiap anggota keluarga lewat tombol Nama di barisnya, supaya gampang dikenali di hasil dan penjelasan. Boleh dikosongkan.",
+   "id": "Tips: beri nama tiap anggota keluarga lewat tombol Nama di barisnya, supaya mudah dikenali di hasil dan penjelasan. Boleh dikosongkan.",
    "ar": null,
    "versiTerbit": 873
   },
@@ -20082,7 +20082,7 @@
   {
    "kunci": "hitung.pohon.hub_saudara_tiri",
    "halaman": "hitung",
-   "id": "Saudara tiri (tidak seayah dan tidak seibu)",
+   "id": "Saudara tiri (tidak sebapak dan tidak seibu)",
    "ar": null,
    "versiTerbit": 873
   },
@@ -23421,7 +23421,7 @@
   {
    "kunci": "hitung.pohon.saudara_lk_kandung",
    "halaman": "hitung",
-   "id": "Saudara lk kandung",
+   "id": "Saudara laki-laki kandung",
    "ar": null,
    "versiTerbit": 873
   },
@@ -23435,21 +23435,21 @@
   {
    "kunci": "hitung.pohon.saudara_lk_seayah",
    "halaman": "hitung",
-   "id": "Saudara lk seayah",
+   "id": "Saudara laki-laki sebapak",
    "ar": null,
    "versiTerbit": 873
   },
   {
    "kunci": "hitung.pohon.saudari_seayah",
    "halaman": "hitung",
-   "id": "Saudari seayah",
+   "id": "Saudari sebapak",
    "ar": null,
    "versiTerbit": 873
   },
   {
    "kunci": "hitung.pohon.saudara_lk_seibu",
    "halaman": "hitung",
-   "id": "Saudara lk seibu",
+   "id": "Saudara laki-laki seibu",
    "ar": null,
    "versiTerbit": 873
   },
@@ -23470,7 +23470,7 @@
   {
    "kunci": "hitung.pohon.bingkai_seayah",
    "halaman": "hitung",
-   "id": "seayah",
+   "id": "sebapak",
    "ar": null,
    "versiTerbit": 873
   },
@@ -23498,7 +23498,7 @@
   {
    "kunci": "hitung.pohon.n_seayah",
    "halaman": "hitung",
-   "id": "{n} seayah",
+   "id": "{n} sebapak",
    "ar": null,
    "versiTerbit": 873
   },
@@ -23722,7 +23722,7 @@
   {
    "kunci": "hasil.rincian_harta",
    "halaman": "hasil",
-   "id": "Kotor {kotor} − jenazah {jenazah} − utang {hutang} − wasiat {wasiat}",
+   "id": "Harta kotor {kotor}, dikurangi biaya jenazah {jenazah}, utang {hutang}, dan wasiat {wasiat}",
    "ar": null,
    "versiTerbit": 873
   },
@@ -30764,7 +30764,7 @@
   {
    "kunci": "soal_kuis.aturan.halaman_pengantar",
    "halaman": "soal_kuis",
-   "id": "Tiap pilihan yang salah di soal kuis lahir dari satu kesalahpahaman yang umum. Periksa lima contoh soal untuk tiap aturan. Setelah Anda setujui, semua soal yang memakai aturan itu boleh tampil ke pelajar; soal yang masih memuat aturan yang belum disetujui tidak ditampilkan.",
+   "id": "Tiap pilihan yang salah di soal kuis lahir dari satu kesalahpahaman yang umum. Periksa lima contoh soal untuk tiap aturan. Setelah kamu setujui, semua soal yang memakai aturan itu boleh tampil ke pelajar; soal yang masih memuat aturan yang belum disetujui tidak ditampilkan.",
    "ar": null,
    "versiTerbit": 873
   },
@@ -32584,7 +32584,7 @@
   {
    "kunci": "beranda.tentang_materi_ai",
    "halaman": "beranda",
-   "id": "Materi, soal, dan penjelasan di ARIF disusun dengan bantuan AI, lalu dikoreksi tim pengembang. Aturan hukumnya dirujuk ke knowledge base proyek dan bisa ditelusuri lewat Rujukan.",
+   "id": "Materi, soal, dan penjelasan di ARIF disusun dengan bantuan AI, lalu dikoreksi tim pengembang. Aturan hukumnya dirujuk ke kumpulan sumber proyek dan bisa ditelusuri lewat Rujukan.",
    "ar": null,
    "versiTerbit": 873
   },

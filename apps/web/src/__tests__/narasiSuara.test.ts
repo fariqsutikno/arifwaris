@@ -9,6 +9,7 @@ describe('narasiSuara', () => {
     expect(teksUcapan('Kakek 1/6 + 1/2 = 2/3, 2 × 3 = 6.')).toBe('Kakek seperenam ditambah setengah sama dengan 2 per 3, 2 kali 3 sama dengan 6.');
     expect(teksUcapan('Pada 12/12/2026')).toBe('Pada 12/12/2026');
     expect(teksUcapan('Rp 10,37 M dan Rp 37,5 jt dari Ahmad')).toBe('10,37 miliar rupiah dan 37,5 juta rupiah dari Ahmad'); // HSL-190
+    expect(teksUcapan('Rp 10,37 miliar dan Rp 37,5 juta')).toBe('10,37 miliar rupiah dan 37,5 juta rupiah'); // CPY-016: satuan ditulis utuh
   });
   it('lama baca punya batas bawah dan mengikuti kecepatan', () => {
     expect(lamaBacaMs('hai', 1)).toBe(2200);
