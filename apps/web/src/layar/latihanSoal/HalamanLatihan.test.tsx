@@ -5,7 +5,7 @@ import { nomorDariUrutan } from '@waris/latihan';
 import { aturAkunLokal } from '../../akun/antrean';
 import { buatBankSampel } from '../../bank/sampelDev';
 import { cariSoal } from '../../bank/soalBank';
-import { simpanIsianSoal } from '../../isianSoal';
+import { simpanDetikAktif, simpanIsianSoal } from '../../isianSoal';
 import { daftarModul, daftarSoalHitung } from '../../konten/sumber';
 import { catatLatihan } from '../../progres';
 import { HalamanLatihan } from './HalamanLatihan';
@@ -60,6 +60,17 @@ describe('halaman Latihan', () => {
     dasar.forEach(soal => { catatLatihan('hitung', soal.kode, true, null); localStorage.setItem('arif-waris:bantuan-soal', JSON.stringify({ ...JSON.parse(localStorage.getItem('arif-waris:bantuan-soal') ?? '{}'), [soal.kode]: { xpHangus: false, predikat: 'mandiri' } })); });
     tampil();
     expect(document.querySelector('.ls-daftar')!.textContent).toMatch(/Dicoba|Paham/);
+  });
+});
+
+describe('kartu Lanjutkan: posisi dan waktu', () => {
+  it('menyebut kolom tempat melanjutkan dan waktu aktif tersimpan', () => {
+    const soal = daftarSoalHitung()[0]!;
+    simpanIsianSoal(soal.kode, { kepala: {}, sel: { x: { y: '1/2' } } }, 6);
+    simpanDetikAktif(soal.kode, 65);
+    const { container } = tampil();
+    expect(container.textContent).toMatch(/Lanjut di kolom \S+/);
+    expect(screen.getByText('Waktu aktif 1:05')).toBeTruthy();
   });
 });
 

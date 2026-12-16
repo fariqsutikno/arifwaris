@@ -26,6 +26,7 @@ import { babSedangDipelajari } from './babSedang';
 import { BarisBab } from './BarisBab';
 import { DialogBeriSoal } from './DialogBeriSoal';
 import { KartuLanjut } from './KartuLanjut';
+import { kolomLanjutDariSoal } from './kolomLanjut';
 import { KotakNomorSoal } from './KotakNomorSoal';
 import { MeterBab } from './MeterBab';
 import { artiTingkatBab, namaTingkatBab } from './teksTingkat';
@@ -145,7 +146,7 @@ export function HalamanLatihan({ kasusSekarang, saatKerjakan, muatBank = muatBan
             <div className="ls-kepala"><h2 id="ls-judul-lanjut">{t('latihan.lanjutkan_judul')}</h2></div>
             <div className="ls-lanjut" style={{ ['--n' as string]: terputus.length }}>
               {terputus.map(soal => (
-                <KartuLanjut key={soal.kode} soal={soal} isian={isian[soal.kode]!} sekarang={waktuSekarang} saatLanjut={() => bukaSoal(soal)} saatBuang={() => buang(soal)} />
+                <KartuLanjut key={soal.kode} soal={soal} isian={isian[soal.kode]!} kolom={kolomLanjutDariSoal(soal, isian[soal.kode]!.isian)} sekarang={waktuSekarang} saatLanjut={() => bukaSoal(soal)} saatBuang={() => buang(soal)} />
               ))}
             </div>
           </section>
