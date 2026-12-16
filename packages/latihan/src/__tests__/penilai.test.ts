@@ -138,6 +138,27 @@ describe('kuis dan pelajaran lewat server', () => {
     expect(nilaiKuis({ pilihan: [1, 2, 3], indeksBenar: 2 }, 0)).toBe(false);
     expect(nilaiKuis({ pilihan: [1, 2, 3], indeksBenar: 2 }, 7)).toBeNull();
   });
+  describe('kuis bersesi (kejadian kuis server, spec 10.3)', () => {
+    const sesi = { id: UUID(9), kodePaket: 'bab-4', modulTerkunci: 3, jumlahSoal: 5, mode: 'langsung', tutup: true };
+    const kuis = (lebih: object = {}) => ({ jenis: 'kuis', id: UUID(1), slug: 'K-01', indeksPilihan: 2, sesi, ...lebih });
+    test('sesi sah ikut terbaca; kuis campuran tanpa modul terkunci', () => {
+      expect(bacaKirimanKegiatan(kuis(), 10)).toMatchObject({ ok: true, kegiatan: { sesi: { id: UUID(9), kodePaket: 'bab-4', modulTerkunci: 3, jumlahSoal: 5, mode: 'langsung', tutup: true } } });
+      expect(bacaKirimanKegiatan(kuis({ sesi: { ...sesi, modulTerkunci: null } }), 10)).toMatchObject({ ok: true, kegiatan: { sesi: { modulTerkunci: null } } });
+    });
+    test('tanpa sesi tetap sah (kuis lama)', () => {
+      const { sesi: _sesi, ...tanpa } = kuis();
+      expect(bacaKirimanKegiatan(tanpa, 10)).toMatchObject({ ok: true });
+    });
+    test.each([
+      ['id bukan uuid', { id: 'x' }], ['modul di luar 1..15', { modulTerkunci: 16 }], ['jumlah soal 0', { jumlahSoal: 0 }], ['jumlah soal terlalu besar', { jumlahSoal: 101 }],
+      ['mode asing', { mode: 'cepat' }], ['kode paket kosong', { kodePaket: '' }], ['tutup bukan boolean', { tutup: 'ya' }], ['kunci asing', { benar: true }],
+    ])('sesi ditolak: %s', (_nama, ubah) => {
+      expect(bacaKirimanKegiatan(kuis({ sesi: { ...sesi, ...ubah } }), 10)).toMatchObject({ ok: false, kode: 'SESI_TIDAK_SAH' });
+    });
+    test('pelajaran tidak boleh membawa sesi', () => {
+      expect(bacaKirimanKegiatan({ jenis: 'pelajaran', id: UUID(1), slug: 'ashabah-1', sesi }, 10)).toMatchObject({ ok: false, kode: 'KUNCI_TIDAK_DIKENAL' });
+    });
+  });
   test('pelajaran sah; indeks pilihan karangan ditolak', () => {
     expect(bacaKirimanKegiatan({ jenis: 'pelajaran', id: UUID(1), slug: 'ashabah-1' }, 10)).toMatchObject({ ok: true });
     expect(bacaKirimanKegiatan({ jenis: 'kuis', id: UUID(1), slug: 'K-01', indeksPilihan: -1 }, 10)).toMatchObject({ ok: false, kode: 'PILIHAN_TIDAK_SAH' });
