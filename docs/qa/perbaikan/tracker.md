@@ -529,7 +529,8 @@ Format baris selesai: `- [x] Txxx ... — commit abc1234 · cek: #/rute langkah 
   Keputusan: Default Opus 2026-12-16: setuju usul h1 (hero 37/500, datar 28/600 Parkinsans); Kembali: di hero pil kaca, di halaman tautan teks berpanah.
 - [x] T150 (sebagian) #/lab/contoh/<slug>/<i> tak valid / Percakapan AMIN #/amin / Tebal garis — GAY-019, GAY-020, GAY-021
   Selesai: d79cee98 · cek: #/lab/contoh/tidak-ada/0 → kartu ikon + pil 'Belajar' (GAY-019, sorotan nav tetap 'Lab Hitung', belum diubah); #/amin tanpa masuk → tombol 'Masuk' berupa pil (GAY-020 sebagian; hero teal menunggu T146b). Tanpa kunci diksi.
-- [ ] T150b 🧠 GAY-021 (tebal garis 1,5 px literal 79× vs token --border-w 1 px)
+- [x] T150b 🧠 GAY-021 (tebal garis 1,5 px literal 79× vs token --border-w 1 px) — sebagian, commit 27041547 · cek: kartu/garis pemisah di Hasil, Glosarium, wizard tampak 1 px (tak 1,5 px)
+  Sisa [p]: latihan.css, latihanIsian.css, tabelLatihan.css (area Latihan, 13 literal); 2 inset box-shadow 1,5 px sengaja tetap.
   Keputusan: samakan ke 1 px (garis kartu tampak lebih tipis di banyak layar) atau naikkan token jadi 1,5 px (garis 1 px 201× jadi lebih tebal)? Pilih satu, lalu saya ganti serentak.
   Keputusan: Default Opus 2026-12-16: satu token 1 px: literal 1,5 px diganti var(--border-w).
 - [ ] T151 Warna di luar token / Simbol teks ✓ dan ★ / Mode belajar di Hasil — GAY-022, GAY-023, GAY-024
