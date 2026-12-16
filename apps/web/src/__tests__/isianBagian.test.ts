@@ -4,7 +4,7 @@ import { kasusBaru, type Kasus } from '../kasus';
 import { bagianLengkap, daftarBagian, type Bagian } from '../kelompok';
 import { jawabLanjutan, keadaanTerpilih } from '../keadaanBaris';
 import {
-  calonKamu, dampakAdaKeTidak, hapusBaris, isiBarisTetap, jawabAdaTidak, jawabAnakBersama, jawabKamu, kunciBagian, kurangiBarisKosong, slotTetap, tambahBaris, tandaiAnakBersama,
+  calonKamu, dampakAdaKeTidak, hapusBaris, isiBarisTetap, jawabAdaTidak, jawabAnakBersama, jawabKamu, kunciBagian, kurangiBarisKosong, orangDenganKunci, slotTetap, tambahBaris, tandaiAnakBersama,
 } from '../isianBagian';
 import { keluargaKarto, tambah } from './fixtures/kanvas';
 
@@ -206,5 +206,26 @@ describe('baris tetap dan penghubung (review P3)', () => {
     expect(kasus.graf.orang.PEWARIS!.idAyah).toBeUndefined();
     kasus = isiBarisTetap(kasus, ORANG_TUA, 'AYAH', 'hidup');
     expect(keadaanTerpilih(kasus, idAyah(kasus))).toBe('hidup');
+  });
+});
+
+describe('Suami Ibu dari kartu Ayah (LAB-058)', () => {
+  it('Ayah hidup dan Ibu wafat sesudah: Ayah otomatis suami Ibu dan bagian "Suami Ibu" tidak ditanya', () => {
+    let kasus = isiBarisTetap(kasusBaru('L'), ORANG_TUA, 'AYAH', 'hidup');
+    kasus = isiBarisTetap(kasus, ORANG_TUA, 'IBU', 'wafat');
+    const ayah = orangDenganKunci(kasus, 'PEWARIS', 'AYAH')[0]!;
+    const ibu = orangDenganKunci(kasus, 'PEWARIS', 'IBU')[0]!;
+    kasus = jawabLanjutan(kasus, ibu, 'PEWARIS', { jenis: 'wafat', waktu: 'sesudah' });
+    expect(kasus.graf.pernikahan).toEqual([{ idSuami: ayah, idIstri: ibu, status: 'utuh' }]);
+    expect(daftarBagian(kasus).map(b => b.id)).not.toContain(`pasangan:${ibu}`);
+    expect(daftarBagian(kasus).map(b => b.id)).toContain(`anak:${ibu}`);
+  });
+
+  it('Ayah wafat: Suami Ibu tetap ditanya', () => {
+    let kasus = isiBarisTetap(kasusBaru('L'), ORANG_TUA, 'AYAH', 'wafat');
+    kasus = isiBarisTetap(kasus, ORANG_TUA, 'IBU', 'wafat');
+    const ibu = orangDenganKunci(kasus, 'PEWARIS', 'IBU')[0]!;
+    kasus = jawabLanjutan(kasus, ibu, 'PEWARIS', { jenis: 'wafat', waktu: 'sesudah' });
+    expect(daftarBagian(kasus).map(b => b.id)).toContain(`pasangan:${ibu}`);
   });
 });

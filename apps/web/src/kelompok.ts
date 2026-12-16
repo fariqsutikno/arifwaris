@@ -28,12 +28,27 @@ export function daftarBagian(kasus: Kasus): Bagian[] {
   for (const idAlmarhum of kasus.urutanWafat) {
     // Cabang: orang yang wafat sesudah pewaris, sebelum harta dibagi (spec 5.2).
     const istriPewaris = pasanganDari(kasus, idPewaris).includes(idAlmarhum);
-    const jenis: JenisBagian[] = istriPewaris ? ['anakBersama', 'orangTua', 'halLain'] : ['pasangan', 'anak', 'halLain'];
+    const jenis: JenisBagian[] = istriPewaris ? ['anakBersama', 'orangTua', 'halLain'] : suamiIbuSudahDiketahui(kasus, idAlmarhum) ? ['anak', 'halLain'] : ['pasangan', 'anak', 'halLain'];
     daftar.push(...jenis.map(j => buatBagian(j, idAlmarhum)));
   }
   if (kasus.urutanWafat.length >= MINIMAL_ALMARHUM_UNTUK_URUTAN) daftar.push(buatBagian('urutan', idPewaris));
   daftar.push(buatBagian('kamu', idPewaris));
   return daftar.flatMap(bagian => [bagian, ...bagianTurunan(kasus, bagian)]);
+}
+
+/** Ayah pewaris bila `idIbu` ibu pewaris dan Ayah masih hidup (bukan bagian urutan wafat); selain itu undefined. */
+export function ayahHidupBagiIbu(kasus: Kasus, idIbu: IdOrang): IdOrang | undefined {
+  const pewaris = kasus.graf.orang[kasus.graf.idPewaris];
+  const idAyah = pewaris?.idAyah;
+  const masihHidup = !!idAyah && kasus.graf.orang[idAyah]?.statusHidup === 'hidup' && !kasus.urutanWafat.includes(idAyah);
+  return masihHidup && pewaris.idIbu === idIbu ? idAyah : undefined;
+}
+
+/** [LAB-058] Ibu wafat sesudah, Ayah hidup dan sudah tercatat satu-satunya suaminya: "Suami Ibu" tak ditanya lagi, jawabannya dari kartu Ayah. */
+export function suamiIbuSudahDiketahui(kasus: Kasus, idIbu: IdOrang): boolean {
+  const idAyah = ayahHidupBagiIbu(kasus, idIbu);
+  const suami = pasanganDari(kasus, idIbu);
+  return !!idAyah && suami.length === 1 && suami[0] === idAyah;
 }
 
 /** Orang wafat (bukan pewaris) yang bagian "Anak X"-nya tampil: di situ anaknya bisa ditambah langsung dari pohon. */

@@ -5,8 +5,8 @@
 
 import type { IdOrang, KunciAhliWaris } from '@waris/engine';
 import type { Kasus, TanggalKira } from './kasus';
-import { alasanTidakDidukung, daftarAlmarhum, KHUNTSA_MUNGKIN, keadaanOrang, namaSingkat, terapkanKeadaan, type JawabanKeadaan } from './keadaanOrang';
-import { anggotaBagian, daftarBagian, kunciBagian, orangDiBaris, type Bagian, type JenisBagian } from './kelompok';
+import { alasanTidakDidukung, daftarAlmarhum, KHUNTSA_MUNGKIN, keadaanOrang, namaSingkat, nikahkan, terapkanKeadaan, type JawabanKeadaan } from './keadaanOrang';
+import { anggotaBagian, ayahHidupBagiIbu, daftarBagian, kunciBagian, orangDiBaris, type Bagian, type JenisBagian } from './kelompok';
 import { aturTahunWafat, waktuRelatif } from './silsilah';
 import { t } from './terjemah';
 
@@ -97,7 +97,7 @@ export function jawabLanjutan(kasus: Kasus, id: IdOrang, milik: IdOrang, jawaban
       const sesudah: JawabanKeadaan = { jenis: 'wafatSesudah', hartaSudahDibagi: false };
       // Kasus yang belum didukung engine (gharqa lain) dibiarkan tertunda; barisnya menampilkan alasan lewat alasanWafatSesudahDitolak.
       if (alasanTidakDidukung(denganTahun, id, sesudah)) return denganTahun;
-      return tandaiBelumDiisi(terapkanKeadaan(denganTahun, id, sesudah), id, false);
+      return nikahkanAyahDenganIbu(tandaiBelumDiisi(terapkanKeadaan(denganTahun, id, sesudah), id, false), id);
     }
     // [R13-18] butir 3: sudah ada putusan = diperlakukan seperti wafat, kapan wafatnya masih ditanya.
     case 'putusan': return jawaban.ada ? terapkanKeadaan(kasus, id, { jenis: 'wafatSebelum' }) : tandaiBelumDiisi(kasus, id, false);
@@ -105,6 +105,14 @@ export function jawabLanjutan(kasus: Kasus, id: IdOrang, milik: IdOrang, jawaban
     case 'baligh': return tandaiBelumDiisi(
       terapkanKeadaan(kasus, id, { jenis: 'khuntsa', keadaan: jawaban.sudah ? 'tidakDiharapkanJelas' : 'diharapkanJelas' }), id, false);
   }
+}
+
+/** [LAB-058] Ibu pewaris wafat sesudah sementara Ayah masih hidup: Ayah dicatat sebagai suaminya dan "Suami Ibu" dianggap sudah dijawab. */
+function nikahkanAyahDenganIbu(kasus: Kasus, idIbu: IdOrang): Kasus {
+  const idAyah = ayahHidupBagiIbu(kasus, idIbu);
+  if (!idAyah || kasus.graf.pernikahan.some(nikah => nikah.idIstri === idIbu)) return kasus;   // sudah ada suami tercatat: pengguna yang menentukan
+  const menikah = nikahkan(kasus, idAyah, idIbu);
+  return { ...menikah, kelompokDijawab: { ...menikah.kelompokDijawab, [idIbu]: [...(menikah.kelompokDijawab?.[idIbu] ?? []), 'pasangan'] } };
 }
 
 /** Teks alasan baris belum lengkap, null bila lengkap. `milik` = almarhum pemilik bagian (untuk "sebelum/sesudah {milik}"). */
