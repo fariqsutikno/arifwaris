@@ -15,7 +15,7 @@ self.addEventListener('install', kejadian => {
 
 self.addEventListener('message', kejadian => {
   if (kejadian.data?.jenis !== 'simpanBerkas' || !Array.isArray(kejadian.data.alamat)) return;
-  const sah = kejadian.data.alamat.filter(alamat => typeof alamat === 'string' && new URL(alamat, self.location.href).origin === self.location.origin);
+  const sah = kejadian.data.alamat.filter(alamat => typeof alamat === 'string' && (u => u.origin === self.location.origin && u.pathname.includes('/assets/'))(new URL(alamat, self.location.href)));
   kejadian.waitUntil(caches.open(CACHE).then(cache => Promise.allSettled(sah.map(alamat => cache.add(alamat)))));
 });
 self.addEventListener('activate', kejadian => {

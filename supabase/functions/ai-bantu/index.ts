@@ -60,12 +60,15 @@ Deno.serve(async req => {
 
   const baca = bacaPermintaan(await req.json().catch(() => null));
   if (!baca.ok) return balas(400, { galat: baca.galat });
+  // Baris "berjalan" (berhasil=false) dicatat SEBELUM memanggil AI: permintaan paralel langsung melihatnya di plafon
+  // BATAS_PANGGILAN_HARIAN, bukan baru sesudah panggilan selesai (T270f). Celah tersisa hanya jarak cek→insert (milidetik).
+  const { data: baris } = await servis.from('pemakaian_ai')
+    .insert({ user_id: user.id, fitur: baca.permintaan.fitur, berhasil: false }).select('id').single();
   const jawaban = await tanyaAi(baca.permintaan, kandidat);
   const hasil = jawaban.ok ? olahJawaban(baca.permintaan, jawaban.teks) : jawaban;
-  await servis.from('pemakaian_ai').insert({
-    user_id: user.id, fitur: baca.permintaan.fitur, berhasil: hasil.ok,
-    token_masuk: jawaban.ok ? jawaban.tokenMasuk : null, token_keluar: jawaban.ok ? jawaban.tokenKeluar : null,
-  });
+  if (baris) await servis.from('pemakaian_ai').update({
+    berhasil: hasil.ok, token_masuk: jawaban.ok ? jawaban.tokenMasuk : null, token_keluar: jawaban.ok ? jawaban.tokenKeluar : null,
+  }).eq('id', baris.id);
   // Kuota hanya berkurang bila bantuan berhasil sampai ke pengguna.
   const sisaKuota = KUOTA_HARIAN - (count ?? 0) - (hasil.ok ? 1 : 0);
   return hasil.ok ? balas(200, { hasil: hasil.hasil, sisaKuota }) : balas(422, { galat: hasil.galat, sisaKuota });
