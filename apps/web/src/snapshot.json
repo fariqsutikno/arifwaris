@@ -33602,6 +33602,13 @@
    "id": "Pekan lalu kamu belajar {hari} hari dan mengumpulkan {xp} XP.",
    "ar": null,
    "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.pohon.tandai_wafat_sebelum",
+   "halaman": "hitung",
+   "id": "Tandai wafat sebelum harta dibagi",
+   "ar": null,
+   "versiTerbit": 873
   }
  ]
 }

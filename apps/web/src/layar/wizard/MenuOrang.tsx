@@ -6,10 +6,10 @@ import type { Aksi } from '../../kerabatPohon';
 import { useTutupDiLuar } from '../../ui/tutupDiLuar';
 import { t } from '../../terjemah';
 
-export type AksiMenu = Aksi | 'ubah' | 'hapus';
+export type AksiMenu = Aksi | 'ubah' | 'hapus' | 'wafatSebelum';
 const LABEL: Record<AksiMenu, string> = {
   orangTua: t('hitung.pohon.tambah_orang_tua'), pasangan: t('hitung.pohon.tambah_pasangan'), anak: t('hitung.pohon.tambah_anak'),
-  saudara: t('hitung.pohon.tambah_saudara'), ubah: t('hitung.pohon.ubah'), hapus: t('hitung.pohon.hapus'),
+  saudara: t('hitung.pohon.tambah_saudara'), ubah: t('hitung.pohon.ubah'), hapus: t('hitung.pohon.hapus'), wafatSebelum: t('hitung.pohon.tandai_wafat_sebelum'),
 };
 const JARAK = 6;
 

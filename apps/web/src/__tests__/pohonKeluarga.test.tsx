@@ -27,6 +27,18 @@ describe('PohonKeluarga: menu orang', () => {
     fireEvent.click(screen.getAllByRole('button', { name: /Buka menu/ })[0]!);
     expect(within(screen.getByRole('menu')).queryByRole('menuitem', { name: /Hapus/ })).toBeNull();
   });
+  it('anak hidup punya "Tandai wafat sebelum harta dibagi"; memilihnya mencatat urutan wafat (LAB-109)', () => {
+    render(<Uji awal={kasusAnak()} />);
+    const tombol = screen.getAllByRole('button', { name: /Buka menu/ });
+    fireEvent.click(tombol[tombol.length - 1]!);
+    pilihMenu(/Tandai wafat sebelum harta dibagi/);
+    expect(kasusTerakhir().urutanWafat).toHaveLength(1);
+  });
+  it('pewaris tidak punya tanda wafat sebelum dibagi', () => {
+    render(<PohonKeluarga kasus={kasusAnak()} ubah={() => {}} />);
+    fireEvent.click(screen.getAllByRole('button', { name: /Buka menu/ })[0]!);
+    expect(within(screen.getByRole('menu')).queryByRole('menuitem', { name: /Tandai wafat/ })).toBeNull();
+  });
   it('anak punya Ubah dan Hapus', () => {
     render(<PohonKeluarga kasus={kasusAnak()} ubah={() => {}} />);
     const tombol = screen.getAllByRole('button', { name: /Buka menu/ });

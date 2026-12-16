@@ -9,6 +9,7 @@ import { HUBUNGAN, type KunciHubungan } from '../../hubunganPohon';
 import { aksiTersedia, bolehHapus, dampakHapus } from '../../kerabatPohon';
 import type { Kasus } from '../../kasus';
 import { namaSingkat } from '../../keadaanOrang';
+import { tandaiWafatSebelumDibagi } from '../../latihan';
 import { DialogKonfirmasi } from '../../ui/Dialog';
 import { DialogKeadaan } from '../keadaan/DialogKeadaan';
 import { PohonSusunan } from '../lab/PohonSusunan';
@@ -38,6 +39,7 @@ export function PohonKeluarga({ kasus, ubah, maksPerBaris }: Props) {
   const aksiUntuk = (id: IdOrang): AksiMenu[] => [
     ...aksiTersedia(kasus.graf, id),
     ...(id === kasus.graf.idPewaris ? [] : ['ubah' as const]),
+    ...(bolehTandaiWafat(kasus, id) ? ['wafatSebelum' as const] : []),
     ...(bolehHapus(kasus.graf, id) ? ['hapus' as const] : []),
   ];
   const selesai = () => { setAksiDipilih(null); pemicu.current?.focus(); };
@@ -56,9 +58,13 @@ export function PohonKeluarga({ kasus, ubah, maksPerBaris }: Props) {
       </div>
       {terbuka && (
         <MenuOrang jangkar={terbuka.jangkar} aksi={aksiUntuk(terbuka.id)} judul={namaSingkat(kasus, terbuka.id)}
-          saatPilih={aksi => { setAksiDipilih({ id: terbuka.id, aksi }); setTerbuka(null); }} saatTutup={tutup} />
+          saatPilih={aksi => {
+            setTerbuka(null);
+            if (aksi === 'wafatSebelum') { ubah(k => tandaiWafatSebelumDibagi(k, terbuka.id, true)); pemicu.current?.focus(); return; }
+            setAksiDipilih({ id: terbuka.id, aksi });
+          }} saatTutup={tutup} />
       )}
-      {aksiDipilih && aksiDipilih.aksi !== 'ubah' && aksiDipilih.aksi !== 'hapus' && (
+      {aksiDipilih && aksiDipilih.aksi !== 'ubah' && aksiDipilih.aksi !== 'hapus' && aksiDipilih.aksi !== 'wafatSebelum' && (
         <DialogTambahOrang kasus={kasus} idOrang={aksiDipilih.id} aksi={aksiDipilih.aksi} saatBatal={selesai}
           saatSelesai={graf => { ubah(k => ({ ...k, graf })); selesai(); }} />
       )}
@@ -76,6 +82,12 @@ export function PohonKeluarga({ kasus, ubah, maksPerBaris }: Props) {
     </div>
   );
 }
+
+/** Ahli waris yang masih hidup dan bukan penghubung boleh ditandai wafat sebelum harta dibagi (ketuk simpul, LAB-109). */
+const bolehTandaiWafat = (kasus: Kasus, id: IdOrang): boolean => {
+  const orang = kasus.graf.orang[id]!;
+  return id !== kasus.graf.idPewaris && orang.statusHidup === 'hidup' && !orang.penghubung;
+};
 
 function KonfirmasiHapus({ kasus, idOrang, saatBatal, saatLanjut }: { kasus: Kasus; idOrang: IdOrang; saatBatal: () => void; saatLanjut: () => void }) {
   const nama = namaSingkat(kasus, idOrang);
