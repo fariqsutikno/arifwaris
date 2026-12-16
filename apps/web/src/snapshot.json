@@ -33581,6 +33581,13 @@
    "id": "Bab ini belum punya soal latihan.",
    "ar": null,
    "versiTerbit": 873
+  },
+  {
+   "kunci": "latihan.riw_hasil_tidak_ada",
+   "halaman": "latihan",
+   "id": "Hasil kuis ini tidak ditemukan di perangkat atau akunmu.",
+   "ar": null,
+   "versiTerbit": 873
   }
  ]
 }

@@ -6,7 +6,7 @@ import type { PredikatSoal } from './tanggaBantuan';
 
 const KUNCI_BANTUAN_SOAL = 'arif-waris:bantuan-soal';
 
-export interface BantuanSoal { xpHangus: boolean; predikat?: PredikatSoal }
+export interface BantuanSoal { xpHangus: boolean; predikat?: PredikatSoal; /** Waktu aktif penyelesaian terakhir (detik), untuk kolom Waktu di Riwayat tamu. */ detikAktif?: number | undefined }
 
 function bacaSemua(): Record<string, BantuanSoal> {
   try {
@@ -25,5 +25,6 @@ const ubah = (kode: string, bagian: Partial<BantuanSoal>): void => {
 };
 
 export const tandaiXpHangus = (kode: string): void => ubah(kode, { xpHangus: true });
-export const catatPredikatSoal = (kode: string, predikat: PredikatSoal): void => ubah(kode, { predikat });
+/** Penyelesaian baru menggantikan waktu penyelesaian lama (undefined = soal tak dihitung waktunya). */
+export const catatPredikatSoal = (kode: string, predikat: PredikatSoal, detikAktif?: number): void => ubah(kode, { predikat, detikAktif });
 export const hapusSemuaBantuanSoal = (): void => { simpanMentah(KUNCI_BANTUAN_SOAL, '{}'); };

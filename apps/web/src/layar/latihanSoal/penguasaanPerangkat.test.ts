@@ -78,3 +78,18 @@ describe('ringkasBabPerangkat', () => {
     expect(modul(hasil, 4).terakhir).toBeNull();
   });
 });
+
+describe('kuis bab dari sesi tersimpan di perangkat', () => {
+  it('sesi selesai dengan satu modul terkunci dihitung (terbaik dan jumlah); kuis campuran tidak', () => {
+    const hasil = ringkasBabPerangkat(masukan({ sesiKuisSelesai: [{ modulTerkunci: 1, persen: 80 }, { modulTerkunci: 1, persen: 50 }, { modulTerkunci: null, persen: 100 }] }));
+    expect(modul(hasil, 1).rekap).toMatchObject({ kuisDikerjakan: 2, kuisTerbaik: 80 });
+    expect(modul(hasil, 1).tingkat).toBe(3); // bab kuis saja: 80% ≥ 70% = Mahir
+    expect(modul(hasil, 2).rekap.kuisDikerjakan).toBe(0);
+  });
+  it('rekor paket lama dipakai bila modul itu belum punya sesi tersimpan, tidak digandakan bila sudah', () => {
+    const rekorPaket = { 'bab-1': { terbaik: '3/4', jumlahCoba: 2 } };
+    expect(modul(ringkasBabPerangkat(masukan({ rekorPaket })), 1).rekap).toMatchObject({ kuisDikerjakan: 2, kuisTerbaik: 75 });
+    const dua = ringkasBabPerangkat(masukan({ rekorPaket, sesiKuisSelesai: [{ modulTerkunci: 1, persen: 100 }] }));
+    expect(modul(dua, 1).rekap).toMatchObject({ kuisDikerjakan: 1, kuisTerbaik: 100 });
+  });
+});

@@ -204,7 +204,7 @@ function HasilOkLayar({ kasus, idSesi, tujuan, kirim, saatDikerjakan, soal, urut
     const { petunjuk, dibuka } = bantuanPercobaan.current;
     const predikat = predikatDari({ petunjuk, dibuka: dibuka > 0 });
     const kolomTotal = tabelSoal ? semuaKolomTabel(tabelSoal).length : soalGharqa?.harta.reduce((jumlah, harta) => jumlah + semuaKolomTabel(harta.tabel).length, 0) ?? 0;
-    if (soal) { hapusIsianSoal(soal.id); soalGharqa?.harta.forEach(harta => hapusIsianSoal(`${soal.id}:${harta.mayit}`)); catatPredikatSoal(soal.id, predikat); }
+    if (soal) { hapusIsianSoal(soal.id); soalGharqa?.harta.forEach(harta => hapusIsianSoal(`${soal.id}:${harta.mayit}`)); catatPredikatSoal(soal.id, predikat, kerjaAktif ? detikKerja() : undefined); }
     setPenutup({ predikat, kolomMandiri: Math.max(kolomTotal - dibuka, 0), kolomTotal, namaKasus: tampil.jenis === 'biasa' && tampil.hasil.status === 'OK' ? namaKasusDariJejak(tampil.hasil.jejak) : [], ...(kerjaAktif ? { detik: detikKerja() } : {}) });
     setTebakanBenar(dibuka === 0);
     setJawabanTerbuka(true);
