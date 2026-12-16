@@ -6,6 +6,7 @@
 
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { nomorBagian, type Blok, type ContohKasus, type Pelajaran, type Potongan } from '@waris/content';
+import { bacaKasusMateri } from '../../konten/materiSementara';
 import { cariPelajaran, daftarModul, daftarPelajaran, daftarSoalKuis } from '../../konten/sumber';
 import { TabelFaraidh } from '../../hasil/TabelFaraidh';
 import { ringkas } from '../../hasil/ringkasan';
@@ -213,6 +214,7 @@ export function BlokMateri({ blok, contoh, kasusSekarang, saatCoba, nomor, soal,
       <section className="contoh-materi">
         {blok.judul && <h3>{blok.judul}</h3>}
         {blok.cerita && <p><Sebaris isi={blok.cerita} /></p>}
+        <AngkaContohBerkas berkas={blok.berkas} />
         {contoh && <a className="tautan-aksi" href={tautanContoh(contoh.slug, contoh.indeks)}>{t('belajar.lihat_langkah_lengkapnya_di_lab')}</a>}
       </section>
     );
@@ -244,6 +246,18 @@ export function BlokMateri({ blok, contoh, kasusSekarang, saatCoba, nomor, soal,
       </div>
     );
   }
+}
+
+/** Angka hasil contoh berkas ditulis di halaman (BLJ-028); dihitung engine, jadi tak bisa menyimpang dari Lab. Kasus yang bukan hitungan biasa hanya ditautkan. */
+function AngkaContohBerkas({ berkas }: { berkas: string }) {
+  const kasus = useMemo(() => { try { return bacaKasusMateri(berkas); } catch { return undefined; } }, [berkas]);
+  const tampil = useMemo(() => (kasus ? jalankan(kasus) : undefined), [kasus]);
+  if (!kasus || !tampil || tampil.jenis !== 'biasa' || tampil.hasil.status !== 'OK') return null;
+  return (
+    <div className="wadah-tabel">
+      <TabelFaraidh sedangMenebak={false} hasil={tampil.hasil as HasilOk} ringkasan={ringkas(kasus, tampil)} sembunyiNominal={false} saatPilih={() => {}} ringkasKolomPerOrang />
+    </div>
+  );
 }
 
 function ContohDihitung({ blok, contoh, kasusSekarang, saatCoba }: { blok: Extract<Blok, { jenis: 'kasus' }> } & Pick<PropsBlok, 'contoh' | 'kasusSekarang' | 'saatCoba'>) {
