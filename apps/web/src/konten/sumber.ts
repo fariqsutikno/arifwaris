@@ -22,7 +22,8 @@ export function pasangSnapshot(snapshot: Snapshot): void {
   for (const baris of saringValid(snapshot.konten)) perJenis.set(baris.jenis, [...(perJenis.get(baris.jenis) ?? []), baris]);
   for (const daftar of perJenis.values()) daftar.sort((a, b) => a.urutan - b.urutan || a.slug.localeCompare(b.slug));
   diksi = new Map(saringDiksiValid(snapshot.diksi).map(butir => [butir.kunci, butir]));
-  pelajaranPublik = gabungMateriSementara(daftarKonten('materi'));
+  const sedangDipratinjau = new Set((perJenis.get('materi') ?? []).filter(baris => baris.revisiId === 'pratinjau').map(baris => baris.slug));
+  pelajaranPublik = gabungMateriSementara(daftarKonten('materi'), sedangDipratinjau);
   modulPublik = gabungModulSementara(daftarKonten('modul'));
   glosariumTergabung = gabungGlosarium();
   istilahMenurutSinonim = new Map(glosariumTergabung.flatMap(entri => entri.sinonim.map(sinonim => [sinonim, entri] as const)));

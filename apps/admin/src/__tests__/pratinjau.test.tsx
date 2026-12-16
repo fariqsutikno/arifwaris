@@ -19,7 +19,8 @@ import { dokumenWeb, layarWeb } from './layarWeb';
 afterEach(cleanup);
 
 test('pratinjau materi: judul diubah tampil, snapshot asal pulih setelah tutup', () => {
-  const judulAsal = PELAJARAN_UJI.judul;
+  // Yang dibandingkan judul yang tampil sebelum pratinjau (materi di repo menimpa snapshot, lihat materiSementara).
+  const judulAsal = cariPelajaran(PELAJARAN_UJI.slug)?.judul;
   const pelajaranDiubah = { ...PELAJARAN_UJI, judul: 'JUDUL PRATINJAU' };
   const { unmount } = render(
     <Pratinjau jenis="materi" slug={PELAJARAN_UJI.slug} isi={pelajaranDiubah} saatTutup={() => {}} />,
@@ -30,7 +31,8 @@ test('pratinjau materi: judul diubah tampil, snapshot asal pulih setelah tutup',
 });
 
 test('pratinjau materi di StrictMode: judul tampil, snapshot asal tetap pulih setelah tutup', () => {
-  const judulAsal = PELAJARAN_UJI.judul;
+  // Yang dibandingkan judul yang tampil sebelum pratinjau (materi di repo menimpa snapshot, lihat materiSementara).
+  const judulAsal = cariPelajaran(PELAJARAN_UJI.slug)?.judul;
   const pelajaranDiubah = { ...PELAJARAN_UJI, judul: 'JUDUL PRATINJAU' };
   const { unmount } = render(
     <StrictMode>
