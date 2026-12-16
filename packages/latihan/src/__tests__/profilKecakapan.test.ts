@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { profilKecakapan, type SoalKecakapan } from '../kecakapan/profilKecakapan.js';
+import { profilKecakapan, soalKecakapanDariBahan, type BarisBahanKecakapan, type SoalKecakapan } from '../kecakapan/profilKecakapan.js';
 
 const TERAKHIR = '2026-12-15T10:00:00Z';
 const sel = (benar: boolean, benarEcf = benar) => ({ benar, benarEcf });
@@ -76,4 +76,25 @@ describe('profilKecakapan: kelancaran', () => {
     expect(profilKecakapan(ulang(3, { detikAktif: null })).kelancaran.jumlahSoal).toBe(0);
   });
   it('kurang dari 3 soal = belum cukup bukti', () => expect(profilKecakapan(lancar(30).slice(0, 2)).kelancaran).toEqual({ status: 0, jumlahSoal: 2 }));
+});
+
+describe('soalKecakapanDariBahan: baris bahan_kecakapan (SQL) → SoalKecakapan', () => {
+  const kolom = (idKolom: string, idJudul: string) => ({ idKolom, idJudul, status: 'salah', sel: [{ idBaris: 'a', benar: false, benarEcf: true, kosong: false }] });
+  const baris = (nilai: Partial<BarisBahanKecakapan> = {}): BarisBahanKecakapan => ({
+    soal_id: 'Q1', tingkat: 'dasar', predikat: 'mandiri', detik_aktif: 20, selesai_pada: TERAKHIR,
+    hasil_kolom: [kolom('k1', 'bagian'), kolom('k2', 'asalMasalah')], kolom_dibuka: [], jawaban_dilihat: false, ...nilai,
+  });
+  it('memetakan kolom dan sel', () => {
+    const [satu] = soalKecakapanDariBahan([baris()]);
+    expect(satu).toMatchObject({ tingkat: 'dasar', predikat: 'mandiri', detikAktif: 20, selesaiPada: TERAKHIR });
+    expect(satu!.kolom).toEqual([
+      { idJudul: 'bagian', dibuka: false, sel: [{ benar: false, benarEcf: true }] },
+      { idJudul: 'asalMasalah', dibuka: false, sel: [{ benar: false, benarEcf: true }] }]);
+  });
+  it('kolom yang dibuka ditandai menurut id kolom, bukan judul', () =>
+    expect(soalKecakapanDariBahan([baris({ kolom_dibuka: ['k2'] })])[0]!.kolom.map(k => k.dibuka)).toEqual([false, true]));
+  it('jawaban dilihat menandai semua kolom', () =>
+    expect(soalKecakapanDariBahan([baris({ jawaban_dilihat: true })])[0]!.kolom.every(k => k.dibuka)).toBe(true));
+  it('soal tanpa hasil_kolom (tidak pernah dinilai) dilewati', () =>
+    expect(soalKecakapanDariBahan([baris({ hasil_kolom: null })])).toEqual([]));
 });

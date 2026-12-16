@@ -3,6 +3,7 @@
 // Murni, tanpa I/O dan tanpa jam: rentang menempel pada penyelesaian terakhir, jadi berhenti berlatih tidak menurunkan status.
 
 import type { Tingkat } from '@waris/content';
+import type { HasilKolom } from '../tabel/model.js';
 import { qDari } from '../tabel/qMatriks.js';
 
 export type DimensiKecakapan = 'kaidah' | 'hisab' | 'prosedur' | 'kelancaran';
@@ -90,4 +91,24 @@ function median(angka: readonly number[]): number {
   const urut = [...angka].sort((a, b) => a - b);
   const tengah = Math.floor(urut.length / 2);
   return urut.length % 2 === 1 ? urut[tengah]! : (urut[tengah - 1]! + urut[tengah]!) / 2;
+}
+
+/** Satu baris `bahan_kecakapan` (SQL), apa adanya. */
+export interface BarisBahanKecakapan {
+  soal_id: string; tingkat: Tingkat; predikat: PredikatKecakapan; detik_aktif: number | null; selesai_pada: string;
+  hasil_kolom: ReadonlyArray<Pick<HasilKolom, 'idKolom' | 'idJudul' | 'sel'>> | null;
+  /** Id kolom (bukan judul) yang dibuka lewat "Buka kolom". */
+  kolom_dibuka: readonly string[];
+  jawaban_dilihat: boolean;
+}
+
+export function soalKecakapanDariBahan(bahan: readonly BarisBahanKecakapan[]): SoalKecakapan[] {
+  return bahan.flatMap(baris => baris.hasil_kolom === null ? [] : [{
+    tingkat: baris.tingkat, predikat: baris.predikat, detikAktif: baris.detik_aktif, selesaiPada: baris.selesai_pada,
+    kolom: baris.hasil_kolom.map(kolom => ({
+      idJudul: kolom.idJudul,
+      dibuka: baris.jawaban_dilihat || baris.kolom_dibuka.includes(kolom.idKolom),
+      sel: kolom.sel.map(({ benar, benarEcf }) => ({ benar, benarEcf })),
+    })),
+  }]);
 }
