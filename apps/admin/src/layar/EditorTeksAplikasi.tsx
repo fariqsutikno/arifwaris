@@ -41,6 +41,7 @@ import { Label } from '@/components/ui/label';
 import { Skeleton } from '@/components/ui/skeleton';
 import { Textarea } from '@/components/ui/textarea';
 import { buatPencocok, rapikan, type PencocokTeks, type SumberTeks } from '../editor/teksLayar';
+import { tanya } from '../konfirmasi';
 import { usePortal } from '../repo';
 import { pesanGalat } from '../pesanGalat';
 import { contohSisipan, namaSisipan, simpanSisipan, sisipanBerubah, sisipanDari, tampilkanSisipan } from '../editor/penjelasanHasil';
@@ -343,7 +344,7 @@ export function DialogSunting({ pilihan, data, bacaSaja, layarSekarang, saatTutu
   }
 
   return (
-    <Dialog open onOpenChange={buka => { if (!buka) saatTutup(); }}>
+    <Dialog open onOpenChange={async buka => { if (!buka && (!berubah || terkunci || await tanya({ judul: 'Buang ketikan Anda?', isi: 'Teks yang Anda ubah belum disimpan.', labelLanjut: 'Buang', bahaya: true }))) saatTutup(); }}>
       <DialogContent>
         <DialogHeader>
           <DialogTitle>Sunting teks</DialogTitle>

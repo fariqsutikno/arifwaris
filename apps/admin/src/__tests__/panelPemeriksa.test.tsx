@@ -5,7 +5,7 @@ import { fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { expect, test } from 'vitest';
 import { buatMemori } from '@waris/data';
 import { KonteksRepo } from '../repo';
-import { EditorBlok } from '../layar/EditorBlok';
+import { EditorBlok, KonteksKode } from '../layar/EditorBlok';
 
 const ALUR = '```alur\ntahap: hajb\ntanya: Siapa yang gugur?\nhasil: daftar ahli waris\n```';
 const PENUTUP = '## Cek pemahaman\n\nSilakan menjawab.\n\n## Ringkasnya\n\nSingkat saja.\n';
@@ -48,11 +48,18 @@ test('tautan Sintaks blok membuka dan menutup panel', async () => {
 
 test('isi gaya lama tidak diperiksa', async () => {
   render(<Uji awal={'## Masalahnya\n\nSatu paragraf.\n'} />);
-  expect(await screen.findByText(/Isi gaya lama/)).toBeTruthy();
+  expect(await screen.findByText(/ditulis dengan cara lama/)).toBeTruthy();
   expect(screen.queryByRole('list', { name: 'Temuan pemeriksa' })).toBeNull();
 });
 
 test('tanpa prop periksa panel tidak muncul', () => {
   render(<Uji awal={`${ALUR}\n`} periksa={false} />);
   expect(screen.queryByLabelText('Pemeriksa isi pelajaran')).toBeNull();
+});
+
+test('non-admin: tanpa tautan Sintaks blok dan tanpa bantuan kode (ADM-022)', async () => {
+  render(<KonteksKode.Provider value={false}><Uji awal={`${ALUR}\n`} /></KonteksKode.Provider>);
+  await screen.findByRole('textbox', { name: 'Isi (Markdown)' });
+  expect(screen.queryByRole('button', { name: 'Sintaks blok' })).toBeNull();
+  expect(screen.queryByText(/\[\[id-istilah\]\]/)).toBeNull();
 });

@@ -33,6 +33,7 @@ import { bidangIdentitas, punyaVersiArab } from '../editor/formulir';
 import { kodeBerikutnya, lengkapiIdentitas, slugEntri } from '../editor/identitas';
 import { opsiRujukan } from '../editor/rujukan';
 import { daftarKelengkapan, type ButirKelengkapan } from '../editor/kelengkapan';
+import { KonteksKode } from './EditorBlok';
 import { FormKonten, type OpsiRuntime, type PotonganForm } from './FormKonten';
 import { usePortal } from '../repo';
 import { tulisRute, type Kueri } from '../rute';
@@ -408,7 +409,8 @@ export function EditorEntri(props: { entriId: string; saatJenisDiketahui?: (jeni
           </div>
         ) : null}
       </div>
-      <div className="flex flex-wrap gap-2">
+      {/* Lengket di dasar layar: materi panjang tak perlu digulir jauh untuk menyimpan (ADM-021). */}
+      <div className="sticky bottom-0 z-10 -mx-1 flex flex-wrap gap-2 border-t bg-background/95 px-1 py-2 backdrop-blur">
         {ajuanSaya ? <Button disabled={sibuk || !kotor} onClick={() => void simpanDulu()}>Simpan perubahan ajuan</Button> : null}
         {bisaSunting && !ajuanSaya && terbitLangsung ? <Button disabled={!bolehKirim} onClick={() => mintaKonfirmasi('terbitkan')}>Terbitkan sekarang</Button> : null}
         {bisaSunting && !ajuanSaya && !terbitLangsung ? <Button disabled={!bolehKirim} onClick={() => mintaKonfirmasi('kirim')}>Kirim untuk review</Button> : null}
@@ -536,9 +538,11 @@ export function EditorEntri(props: { entriId: string; saatJenisDiketahui?: (jeni
   function formKonten(bagian: PotonganForm) {
     const bukaKunciIdentitas = peran === 'admin' ? async () => { if (await tanya({ judul: 'Buka kunci identitas?', isi: PESAN_BUKA_KUNCI, labelLanjut: 'Buka kunci', bahaya: true })) setBukaKunci(true); } : undefined;
     return (
-      <FormKonten jenis={muatan!.jenis} form={bentuk!} saatUbah={setBentuk} bacaSaja={!bisaSunting} galatBidang={galatBidang} opsi={opsi}
-        bagian={bagian} identitasTerkunci={!!muatan!.entri.revisiTerbitId && !bukaKunci} saatBukaKunci={bukaKunciIdentitas}
-        saatSelesaiIsi={jalur => setDisentuh(lama => (lama.has(jalur) ? lama : new Set(lama).add(jalur)))} />
+      <KonteksKode.Provider value={peran === 'admin'}>
+        <FormKonten jenis={muatan!.jenis} form={bentuk!} saatUbah={setBentuk} bacaSaja={!bisaSunting} galatBidang={galatBidang} opsi={opsi}
+          bagian={bagian} identitasTerkunci={!!muatan!.entri.revisiTerbitId && !bukaKunci} saatBukaKunci={bukaKunciIdentitas}
+          saatSelesaiIsi={jalur => setDisentuh(lama => (lama.has(jalur) ? lama : new Set(lama).add(jalur)))} />
+      </KonteksKode.Provider>
     );
   }
 
