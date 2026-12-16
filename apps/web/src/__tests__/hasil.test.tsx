@@ -440,7 +440,7 @@ describe('layar hasil', () => {
     render(<Uji awal={prototipe()} idSesi="sesi-simpan" />);
     expect(semuaTersimpan()).toHaveLength(1);
     expect(semuaTersimpan()[0]!.id).toBe('sesi-simpan');
-    expect(screen.getByText(/^Disimpan otomatis, sementara \(30 hari\) · \d{2}\.\d{2}$/)).toBeTruthy();
+    expect(screen.getByText(/^Disimpan otomatis, sementara \(30 hari\) · \d{1,2} \S+ \d{2}\.\d{2}$/)).toBeTruthy();
     expect(screen.queryByRole('button', { name: /Simpan, lanjut nanti/ })).toBeNull();
   });
 

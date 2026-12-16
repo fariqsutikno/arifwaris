@@ -380,7 +380,12 @@ function HasilOkLayar({ kasus, idSesi, tujuan, kirim, saatDikerjakan, soal, urut
   const teksRingkasan = susunTeksRingkasan(ringkasan, kasus, { sembunyiNominal, bentuk: pengaturan.bentuk });
   const salinTeks = async () => {
     try { await navigator.clipboard.writeText(teksRingkasan); setToast({ teks: t('hasil.bagikan_lembar.teks_disalin') }); }
-    catch { setToast({ teks: t('hasil.bagikan_lembar.gagal_salin') }); }
+    catch {
+      // Papan klip ditolak: pratinjau langsung terpilih supaya bisa disalin dengan Ctrl+C atau tekan lama (PRK-009).
+      const pratinjau = document.querySelector('.pratinjau-teks');
+      if (pratinjau) window.getSelection()?.selectAllChildren(pratinjau);
+      setToast({ teks: t('hasil.bagikan_lembar.gagal_salin') });
+    }
   };
   const kirimTeks = async () => {
     // Dibatalkan pengguna = bukan galat; tanpa menu bagikan perangkat, teks disalin (pola ui/Bagikan.tsx).
@@ -392,7 +397,7 @@ function HasilOkLayar({ kasus, idSesi, tujuan, kirim, saatDikerjakan, soal, urut
   const labelSimpan = (jam: string | null) => jam ? (bagikan ? t('hasil.simpan.tersimpan_akun', { jam }) : t('hasil.simpan.tersimpan_perangkat', { jam }))
     : statusSimpan.jenis === 'tidak' ? t('hasil.simpan.di_perangkat') : t('hasil.simpan.tidak_disimpan');
   const jamSimpan = statusSimpan.jenis === 'tersimpan'
-    ? angka(statusSimpan.pada.toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' })) : null;
+    ? angka(statusSimpan.pada.toLocaleString('id-ID', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' }).replace(',', '')) : null;
 
   return (
     <main className={adalahBelajar ? 'halaman-hasil mode-belajar' : 'halaman-hasil'}>
