@@ -4,11 +4,11 @@
 import { useEffect } from 'react';
 import type { RepositoriBagikan } from '@waris/data';
 import type { Kasus } from '../kasus';
-import type { EntriRiwayat } from '../riwayat';
+import { HARI_SIMPAN, type EntriRiwayat } from '../riwayat';
 import { tautanInduk } from '../rute';
 import { Ikon } from '../ui/Ikon';
 import { DaftarKasus } from './lab/DaftarKasus';
-import { t } from '../terjemah';
+import { angka, t } from '../terjemah';
 
 interface Props { kasusSekarang: Kasus | null; saatBuka: (entri: EntriRiwayat) => void; bagikan?: Pick<RepositoriBagikan, 'berhenti'> | undefined }
 
@@ -20,7 +20,7 @@ export function HalamanRiwayat({ kasusSekarang, saatBuka, bagikan }: Props) {
       <header className="hero-beranda hero-kasusmu">
         <div className="sapa-pusat">
           <h1>{t('hitung.lab_kasusmu')}</h1>
-          <p className="lead">{t('hitung.lab_halaman_ket')}</p>
+          <p className="lead">{t('hitung.lab_halaman_ket', { hari: angka(String(HARI_SIMPAN)) })}</p>
           <a className="tautan-lanjut" href={tautanInduk({ halaman: 'riwayat' })}><span className="panah-kecil" aria-hidden="true"><Ikon nama="kembali" ukuran={16} /></span>{t('hitung.lab_kembali')}</a>
         </div>
       </header>

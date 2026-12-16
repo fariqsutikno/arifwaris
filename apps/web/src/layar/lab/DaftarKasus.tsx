@@ -7,7 +7,7 @@ import type { RepositoriBagikan } from '@waris/data';
 import { BATAS_TAMPIL_CARI, cariEntri } from '../../lab';
 import type { Kasus } from '../../kasus';
 import { bacaKasusKu, hapusSemuaSementara, pulihkanKasus, type CadanganKasus } from '../../kasusmu';
-import type { EntriRiwayat } from '../../riwayat';
+import { HARI_SIMPAN, type EntriRiwayat } from '../../riwayat';
 import { TAUTAN_KALKULATOR, tautanRiwayat } from '../../rute';
 import { DialogKonfirmasi } from '../../ui/Dialog';
 import { Toast, type IsiToast } from '../../ui/Toast';
@@ -44,7 +44,7 @@ export function DaftarKasus({ kasusSekarang, saatBuka, ringkas = false, bagikan 
       {ringkas && (
         <>
           <h2 id="judul-kasusmu" className="judul-bagian">{t('hitung.lab_kasusmu')}</h2>
-          <p className="keterangan">{t('hitung.lab_kasusmu_ket')}</p>
+          <p className="keterangan">{t('hitung.lab_kasusmu_ket', { hari: angka(String(HARI_SIMPAN)) })}</p>
         </>
       )}
       {!ringkas && daftar.length > 0 && (

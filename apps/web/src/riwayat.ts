@@ -16,7 +16,8 @@ import { angka, bahasaArab, t } from './terjemah';
 
 const KUNCI_RIWAYAT = 'arif-waris:riwayat';
 const HARI = 24 * 60 * 60 * 1000;
-export const MASA_SIMPAN = 30 * HARI;
+export const HARI_SIMPAN = 30;
+export const MASA_SIMPAN = HARI_SIMPAN * HARI;
 /** Beranda Hitung menampilkan riwayat dua pekan terakhir; sisanya di halaman Riwayat. */
 export const MASA_BERANDA = 14 * HARI;
 
