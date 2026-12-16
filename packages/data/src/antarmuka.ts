@@ -3,7 +3,7 @@
 import type { IsiKonten, JenisKonten, Peran, StatusRevisi } from '@waris/content';
 
 /** `nama` & `avatar` dari metadata Google, hanya untuk nilai bawaan profil (spec tahap 5). */
-export interface Sesi { userId: string; email: string; nama?: string | null; avatar?: string | null }
+export interface Sesi { userId: string; email: string; nama?: string | null; avatar?: string | null; /** Waktu akun dibuat (ISO), untuk "Bergabung …" di profil. */ dibuatPada?: string | null }
 export interface KontenTerbit<J extends JenisKonten = JenisKonten> {
   entriId: string; jenis: J; slug: string; urutan: number; revisiId: string; isi: IsiKonten[J]; refs: string[]; versiTerbit: number;
 }
@@ -128,12 +128,14 @@ export interface Kegiatan {
   id: string; jenis: 'pelajaran' | 'soal' | 'kuis'; slug: string; benar: boolean | null;
   /** Pilihan pelajar pada kuis; server yang menilai benar/salahnya (spec 2.6). Tanpa ini kuis tidak dikirim. */
   indeksPilihan?: number;
+  /** Sesi kuis tempat jawaban ini (kejadian kuis server, spec latihan per bab 10.3). `tutup` = sesi selesai. */
+  sesi?: { id: string; kodePaket: string; modulTerkunci: number | null; jumlahSoal: number; mode: 'langsung' | 'akhir'; tutup: boolean };
 }
 
 /** Yang dikirim klien ke `catat-percobaan` (spec 2.6): hanya isian dan klik pelajar; benar, XP, waktu, versi milik server. */
 export interface KirimanPercobaan {
   id: string; idSesiSoal: string; soalId: string; /** null = soal bank (tak punya baris `revisi`). */ revisiSoal: string | null; mode: 'latihan' | 'ujian';
-  aksi: 'buka' | 'periksa' | 'kirim' | 'lihatJawaban' | 'petunjuk' | 'bukaKolom'; isian: unknown; jangkar: unknown; /** Soal gharqa saja (menggantikan isian/jangkar). */ gharqa?: unknown; /** Petunjuk dan bukaKolom saja. */ bantuan?: unknown; dimulaiPada: string;
+  aksi: 'buka' | 'periksa' | 'kirim' | 'lihatJawaban' | 'petunjuk' | 'bukaKolom'; isian: unknown; jangkar: unknown; /** Soal gharqa saja (menggantikan isian/jangkar). */ gharqa?: unknown; /** Petunjuk dan bukaKolom saja. */ bantuan?: unknown; dimulaiPada: string; /** Detik aktif perangkat; server hanya menyimpannya untuk rekor. */ detikAktif?: number;
 }
 export interface HasilPercobaanServer { duplikat: boolean; diterimaPada: string; hasilKolom: unknown; benarSemua: boolean | null }
 /** `status` 0 = jaringan/fungsi tak terjangkau; 400/409 = kiriman ditolak (tidak akan pernah lolos); 401/429/5xx = coba lagi nanti. */
@@ -148,14 +150,83 @@ export interface BarisPercobaanServer {
   isian: unknown; jangkar: unknown; hasilKolom: unknown; benarSemua: boolean | null; dimulaiPadaKlien: string | null; diterimaPada: string; versi: unknown;
 }
 
+/** Baca `rekap_latihan_saya` (spec latihan per bab §10.1): angka per bab dihitung server dari kejadian yang ditulisnya sendiri. */
+export type TingkatSoalServer = 'dasar' | 'menengah' | 'sulit';
+/** Jawaban edge function `soal-hari-ini` (spec latihan per bab 4.3). `pekan` = Senin–Minggu minggu ini menurut zona profil. */
+export interface SoalHariIniServer {
+  tanggal: string; soalId: string; urutan: number;
+  alasan: 'pulihkan' | 'menujuMahir' | 'lanjutan'; kemarin: boolean;
+  modul: number; tingkat: TingkatSoalServer; selesai: boolean; predikat: 'mandiri' | 'petunjuk' | 'dibuka' | null;
+  pekan: Array<{ tanggal: string; ada: boolean; selesai: boolean }>;
+}
+
+export interface RekapLatihanServer {
+  perModul: Array<{
+    modul: number; selesai: number; mandiri: Record<TingkatSoalServer, number>; dicoba: Record<TingkatSoalServer, number>;
+    /** Persen sesi kuis bab terbaik; null = belum pernah. */
+    kuisTerbaik: number | null; kuisJumlah: number; terakhirPada: string | null;
+  }>;
+  rekor: Array<{ modul: number; tingkat: TingkatSoalServer; rekor: number; rata: number; dari: number }>;
+  /** Soal hitung selesai per tingkat menurut predikat (bukan per bab: soal berlabel dua bab dihitung sekali). */
+  perTingkat: Array<{ tingkat: TingkatSoalServer; mandiri: number; petunjuk: number; dibuka: number }>;
+  /** Soal selesai per tanggal (zona profil), 12 minggu terakhir; `tanggal` = YYYY-MM-DD. */
+  perHari: Array<{ tanggal: string; jumlah: number }>;
+  /** Tingkat tertinggi yang pernah dicapai per bab (`capaian_bab`); tidak pernah turun. */
+  capaianBab: Array<{ modul: number; tingkat: 1 | 2 | 3 | 4; dicapaiPada: string }>;
+}
+/** Lencana pengguna (`lencana_pengguna`): yang sudah didapat per tingkat dan nilai kemajuan terakhir tiap lencana yang sudah dimulai. */
+export interface LencanaServer {
+  didapat: Array<{ kunci: string; tingkat: 1 | 2 | 3; didapatPada: string }>;
+  kemajuan: Array<{ kunci: string; nilai: number }>;
+}
+/** `porsi_lencana`: persen pelajar per lencana dan tingkat; `pelajar` = penyebutnya (layar menyembunyikan porsi bila terlalu sedikit). */
+export interface PorsiLencanaServer { pelajar: number; porsi: Array<{ kunci: string; tingkat: number; persen: number }> }
+export type DimensiKecakapanServer = 'kaidah' | 'hisab' | 'prosedur' | 'kelancaran';
+/** `rekap_profil_saya` (spec §9.1): rekap latihan + kecakapan + Minggu ini + rekor pribadi, khusus pemilik. */
+export interface RekapProfilSaya {
+  rekap: RekapLatihanServer;
+  kecakapan: Array<{ dimensi: DimensiKecakapanServer; status: 0 | 1 | 2 | 3; jumlahSoal: number }>;
+  /** Tujuh hari terakhir termasuk hari ini (zona profil) dan pembandingnya; persen null = belum ada soal. */
+  mingguIni: {
+    soal: number; soalLalu: number; persenMandiri: number | null; persenMandiriLalu: number | null; xp: number; xpLalu: number;
+    /** Tanggal (YYYY-MM-DD) hari berlatih di jendela; `hariIni` = tanggal hari ini menurut zona profil. */
+    hari: string[]; hariLalu: number; hariIni: string;
+  };
+  /** `idJudul` kolom dengan sel salah terbanyak (30 hari terakhir), untuk tips; null = tidak ada. */
+  kolomTersulit: string | null;
+  rekorPribadi: { streakTerpanjang: number; sulitTercepat: { detik: number; modul: number } | null; kuisPenuh: number };
+  lencana: LencanaServer;
+}
+/** `profil_publik` (spec §9.5): hanya yang boleh dilihat pengunjung. Tanpa Minggu ini, tips kecakapan, zona waktu, dan riwayat. */
+export interface ProfilPublik {
+  namaLengkap: string | null; namaPengguna: string; peran: PeranProfil | null; institusi: string | null; bio: string | null;
+  /** URL foto Google; null bila pemilik tidak menampilkannya. */
+  foto: string | null; bergabung: string;
+  rekap: RekapLatihanServer; kecakapan: RekapProfilSaya['kecakapan']; rekorPribadi: RekapProfilSaya['rekorPribadi'];
+  lencana: LencanaServer;
+}
+/** Satu baris `sekitar_saya`: peringkat pekan ini di sekitar pemanggil (2 di atas, saya, 2 di bawah). */
+export interface BarisSekitar { peringkat: number; namaTampilan: string; xp: number; saya: boolean }
+
+/** Satu baris `riwayat_latihan_saya`: soal hitung (predikat null = belum selesai) atau sesi kuis (`soalId` = id sesi). */
+export interface BarisRiwayatServer {
+  jenis: 'hitung' | 'kuis'; soalId: string; modul: number[]; tingkat: TingkatSoalServer | null; predikat: 'mandiri' | 'petunjuk' | 'dibuka' | null;
+  detikAktif: number | null; waktu: string; jumlahSoal: number | null; persen: number | null;
+}
+
 /** Persetujuan terekam (UU PDP): append-only di server; keadaan efektif = pilihan terakhir per jenis. */
-export type JenisPersetujuan = 'kebijakan_privasi' | 'papan_peringkat' | 'push' | 'ai_konteks' | 'usia_18' | 'kelas_berbagi_nilai';
+export type JenisPersetujuan = 'kebijakan_privasi' | 'papan_peringkat' | 'push' | 'ai_konteks' | 'usia_18' | 'kelas_berbagi_nilai' | 'profil_publik';
 export interface PersetujuanSaya { jenis: JenisPersetujuan; versi: number; setuju: boolean }
 /** Kode galat dari hapus-akun: akun penulis/pemeriksa konten tidak bisa dihapus sendiri (jejak editorial). */
 export const GALAT_AKUN_PENULIS = 'AKUN_PENULIS';
 
 /** Profil untuk papan peringkat (spec tahap 5). Tanpa baris = tidak ikut papan, zona Asia/Jakarta. */
+export const PERAN_PROFIL = ['pelajar', 'mahasiswa', 'dosen', 'praktisi_hukum', 'karyawan', 'lainnya'] as const;
+export type PeranProfil = (typeof PERAN_PROFIL)[number];
 export interface Profil {
+  /** Identitas profil (spec §9.3); kosong = belum diisi. `publik` hanya diterima server bila persetujuan 'profil_publik' terakhir = setuju (P7). */
+  publik?: boolean;
+  namaLengkap?: string | null; namaPengguna?: string | null; peran?: PeranProfil | null; institusi?: string | null; bio?: string | null;
   namaTampilan: string; ikutPapanPeringkat: boolean; tampilkanAvatar: boolean; zonaWaktu: string;
   /** Sakelar push per jenis (bawaan menyala di server); tidak ada = tidak diubah. */
   pushStreak?: boolean; pushPeringkat?: boolean;
@@ -198,6 +269,20 @@ export interface RepositoriPengguna {
   /** Melempar GalatPercobaan. Idempoten per id. */
   kirimPercobaan(kiriman: KirimanPercobaan): Promise<HasilPercobaanServer>;
   bacaPercobaan(): Promise<BarisPercobaanServer[]>;
+  /** Melempar 'belum masuk' bila tanpa sesi. */
+  bacaRekapLatihan(): Promise<RekapLatihanServer>;
+  /** Soal hari ini (tetap sepanjang hari); `bab` = bab yang sedang dipelajari. Melempar bila tanpa sesi atau tak ada soal cocok. */
+  bacaSoalHariIni(bab: number): Promise<SoalHariIniServer>;
+  /** Terbaru dulu; halaman berikutnya = `sebelum` diisi `waktu` baris terakhir. Melempar 'belum masuk' bila tanpa sesi. */
+  bacaRiwayatLatihan(sebelum?: string, batas?: number): Promise<BarisRiwayatServer[]>;
+  /** Melempar 'belum masuk' bila tanpa sesi. */
+  bacaRekapProfil(): Promise<RekapProfilSaya>;
+  /** Kosong bila bukan peserta papan atau belum ber-XP pekan ini. */
+  bacaSekitarSaya(): Promise<BarisSekitar[]>;
+  /** Nama yang sah, tidak terlarang, dan tidak dipakai orang lain (nama milik sendiri tetap tersedia). */
+  namaPenggunaTersedia(nama: string): Promise<boolean>;
+  /** Jawaban satu sesi kuis (untuk membuka hasilnya dari Riwayat di perangkat lain). `indeksPilihan` null = tidak dijawab. */
+  bacaJawabanKuis(idSesi: string): Promise<Array<{ soalKode: string; indeksPilihan: number | null }>>;
   /** `versi` = versi kebijakan yang dibaca saat memilih. Menarik persetujuan (setuju = false) langsung berlaku di server. */
   aturPersetujuan(jenis: JenisPersetujuan, setuju: boolean, versi: number): Promise<void>;
   bacaPersetujuan(): Promise<PersetujuanSaya[]>;
@@ -238,6 +323,10 @@ export interface RepositoriBagikan {
   tautanTersedia(slug: string, idRiwayat: string): Promise<boolean>;
   /** Tanpa login pun bisa; hasilnya bergantung akses dan email pengguna. */
   baca(slug: string): Promise<BacaBagikan>;
+  /** Tanpa login pun bisa. null = profil pribadi atau nama tidak ada (keduanya tak dapat dibedakan, supaya nama tidak bisa ditebak). */
+  bacaProfilPublik(namaPengguna: string): Promise<ProfilPublik | null>;
+  /** Tanpa login pun bisa; tanpa data per orang. */
+  bacaPorsiLencana(): Promise<PorsiLencanaServer>;
 }
 
 /** Streak, XP & papan dihitung server dari log_kegiatan (supabase/migrations/20260927000006_peringkat.sql). */

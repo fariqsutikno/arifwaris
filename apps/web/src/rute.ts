@@ -6,6 +6,7 @@
 // Contoh jadi dari materi: `#/lab/contoh/<slug>/<indeksBlok>`.
 // Segmen ekstra pada `/langkah/3/<n>` (URL lama dari alur Babak) diabaikan.
 
+import { JUMLAH_MODUL } from '@waris/content';
 import { aminDinyalakan, useAminDinyalakan } from './amin/saklar';
 import { useEffect, useState } from 'react';
 
@@ -15,11 +16,15 @@ export type Rute =
   | { halaman: 'belajar' }
   | { halaman: 'contoh'; slug: string; /** -1 = bukan bilangan bulat tak negatif (alamat ketikan). */ indeks: number }
   | { halaman: 'materi'; slug: string }
-  | { halaman: 'latihan'; tab: 'hitung' | 'kuis'; paket?: string }
+  /** utama = daftar bab; kuis = sesi paket `paket`; bab = halaman bab 1..15 (T3); riwayat (T3). */
+  | { halaman: 'latihan'; layar: 'utama' | 'riwayat' | 'bab' | 'kuis' | 'hasil-kuis'; bab?: number; paket?: string; /** hasil-kuis: id sesi yang dibuka dari Riwayat. */ sesiId?: string; /** Kuis: teruskan sesi tertunda. */ lanjut?: boolean }
   | { halaman: 'faq'; id?: string }
   | { halaman: 'tanya-jawab'; slug?: string }
   | { halaman: 'riwayat' }
   | { halaman: 'peringkat' }
+  | { halaman: 'profil' }
+  /** Profil orang lain, dibuka lewat `/@nama` (dipindah ke `#/@nama`). */
+  | { halaman: 'profil-publik'; nama: string }
   | { halaman: 'amin' }
   | { halaman: 'privasi' }
   | { halaman: 'syarat' }
@@ -34,6 +39,12 @@ export interface PosisiKasus { id: string; layar: 'hasil' | 'cerita' | 'wizard';
 const dekodeSegmen = (segmen: string): string => {
   try { return decodeURIComponent(segmen); } catch { return segmen; }
 };
+
+/** `riwayat?bab=3` → bab 3 (di luar 1..JUMLAH_MODUL diabaikan). */
+function babDariQuery(parameter: string): { bab?: number } {
+  const bab = Number(new URLSearchParams(parameter.split('?')[1] ?? '').get('bab'));
+  return Number.isInteger(bab) && bab >= 1 && bab <= JUMLAH_MODUL ? { bab } : {};
+}
 
 export function bacaRute(hash: string): Rute {
   const segmen = hash.replace(/^#\/?/, '').split('/').map(dekodeSegmen);
@@ -54,11 +65,17 @@ export function bacaRute(hash: string): Rute {
   if (halaman === 'latihan') {
     // Soal hitung punya alamat sendiri; ia dikerjakan di kalkulator, jadi rutenya tetap 'kalkulator'. Kode tak dikenal ditangani Aplikasi.
     if (parameter === 'soal' && bagian) return { halaman: 'kalkulator', soal: bagian };
-    const paket = bagian;
-    return parameter === 'kuis' ? (paket ? { halaman, tab: 'kuis', paket } : { halaman, tab: 'kuis' }) : { halaman, tab: 'hitung' };
+    // `#/latihan/kuis` (daftar kuis lama) dialihkan ke Latihan; hanya sesi paket yang punya layar sendiri.
+    if (parameter === 'kuis' && bagian === 'hasil' && langkah) return { halaman, layar: 'hasil-kuis', sesiId: langkah };
+    if (parameter === 'kuis' && bagian) return { halaman, layar: 'kuis', paket: bagian, ...(langkah === 'lanjut' ? { lanjut: true } : {}) };
+    if (parameter === 'riwayat' || parameter?.startsWith('riwayat?')) return { halaman, layar: 'riwayat', ...babDariQuery(parameter) };
+    // USULAN spec 2026-12-13 §3: nomor bab di luar 1..JUMLAH_MODUL kembali ke Latihan.
+    if (parameter === 'bab' && /^\d+$/.test(bagian ?? '') && Number(bagian) >= 1 && Number(bagian) <= JUMLAH_MODUL) return { halaman, layar: 'bab', bab: Number(bagian) };
+    return { halaman, layar: 'utama' };
   }
+  if (halaman?.startsWith('@') && halaman.length > 1) return { halaman: 'profil-publik', nama: halaman.slice(1) };
   if (halaman === 'k' && parameter) return { halaman: 'dibagikan', slug: parameter };
-  if (halaman === 'riwayat' || halaman === 'peringkat' || (halaman === 'amin' && aminDinyalakan()) || halaman === 'privasi' || halaman === 'syarat') return { halaman };
+  if (halaman === 'riwayat' || halaman === 'peringkat' || halaman === 'profil' || (halaman === 'amin' && aminDinyalakan()) || halaman === 'privasi' || halaman === 'syarat') return { halaman };
   if (halaman === 'faq') return parameter ? { halaman, id: parameter } : { halaman };
   if (halaman === 'tanya-jawab') return parameter ? { halaman, slug: parameter } : { halaman };
   if (halaman === 'glosarium') return parameter ? { halaman, id: parameter } : { halaman };
@@ -74,8 +91,15 @@ export function bacaRute(hash: string): Rute {
 export const tautanBelajar = (slug?: string) => `#/belajar${slug ? `/${encodeURIComponent(slug)}` : ''}`;
 /** Contoh jadi dari blok kasus materi: `#/lab/contoh/<slug pelajaran>/<indeks blok>`; kasusnya dibaca dari konten, bukan dari URL. */
 export const tautanContoh = (slug: string, indeksBlok: number) => `#/lab/contoh/${encodeURIComponent(slug)}/${indeksBlok}`;
+/** Tanpa paket = daftar Latihan (daftar kuis lama sudah dilebur ke sana); dengan paket = sesi kuis. */
 export const tautanLatihan = (tab: 'hitung' | 'kuis' = 'hitung', paket?: string) =>
-  (tab === 'kuis' ? `#/latihan/kuis${paket ? `/${encodeURIComponent(paket)}` : ''}` : '#/latihan');
+  (tab === 'kuis' && paket ? `#/latihan/kuis/${encodeURIComponent(paket)}` : '#/latihan');
+export const tautanBabLatihan = (bab: number) => `#/latihan/bab/${bab}`;
+/** Hasil satu sesi kuis (skor dan pembahasan tiap soal), dibuka dari Riwayat. */
+export const tautanHasilKuis = (idSesi: string) => `#/latihan/kuis/hasil/${encodeURIComponent(idSesi)}`;
+export const tautanRiwayatLatihan = (bab?: number) => `#/latihan/riwayat${bab ? `?bab=${bab}` : ''}`;
+/** Teruskan sesi kuis yang tertunda di paket ini. */
+export const tautanLanjutKuis = (paket: string) => `#/latihan/kuis/${encodeURIComponent(paket)}/lanjut`;
 /** Kasus yang dibagikan: `#/k/<slug>`; slug = huruf kecil, angka, strip (sama dengan check di tabel kasus_dibagikan). */
 export const SLUG_BAGIKAN = /^[a-z0-9][a-z0-9-]{1,38}[a-z0-9]$/;
 /** Akses "tautan" hanya dijaga slug, jadi wajib acak 16 karakter (sama dengan check slug_tautan_acak di tabel). */
@@ -86,6 +110,12 @@ export const alamatBagikan = (slug: string) => `${window.location.origin}${windo
 export const tautanSoal = (kode: string) => `#/latihan/soal/${encodeURIComponent(kode)}`;
 export const tautanRiwayat = () => '#/riwayat';
 export const tautanPeringkat = () => '#/peringkat';
+export const tautanProfil = () => '#/profil';
+/** Alamat `/@nama` hanya pintu masuk (rewrite ke index.html); aplikasi membaca hash, jadi dipindahkan sebelum render. */
+export function alihkanAlamatProfil(lokasi: { pathname: string }, riwayat: { replaceState: (data: null, judul: string, alamat: string) => void }): void {
+  const cocok = /^\/@([^/]+)\/?$/.exec(lokasi.pathname);
+  if (cocok) riwayat.replaceState(null, '', `/#/@${cocok[1]}`);
+}
 export const tautanAmin = () => '#/amin';
 export const tautanPrivasi = () => '#/privasi';
 export const tautanSyarat = () => '#/syarat';
@@ -112,7 +142,7 @@ export function tautanInduk(rute: Rute): string {
     case 'tanya-jawab': return rute.slug ? tautanTanyaJawab() : tautanBelajar();
     case 'riwayat': return TAUTAN_KALKULATOR;
     case 'rujukan': return rute.kode || rute.kitab !== undefined ? tautanRujukan(rute.kitab !== undefined ? 'kitab' : undefined) : tautanBelajar();
-    case 'latihan': return rute.paket ? tautanLatihan('kuis') : tautanBelajar();
+    case 'latihan': return rute.layar === 'utama' ? tautanBelajar() : tautanLatihan();
     default: return TAUTAN_BERANDA;
   }
 }

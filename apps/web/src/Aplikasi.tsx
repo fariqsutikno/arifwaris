@@ -32,6 +32,8 @@ import { Faq } from './layar/belajar/Faq';
 import { TanyaJawab } from './layar/belajar/TanyaJawab';
 import { Glosarium } from './layar/belajar/Glosarium';
 import { Latihan } from './layar/belajar/Latihan';
+import { HalamanProfil } from './layar/profil/HalamanProfil';
+import { HalamanProfilPublik } from './layar/profil/HalamanProfilPublik';
 import { Materi } from './layar/belajar/Materi';
 import { ContohJadi } from './layar/belajar/ContohJadi';
 import { daftarSoalHitung } from './konten/sumber';
@@ -282,13 +284,15 @@ export function Aplikasi() {
       )}
       <PembaruanKonten />
       <SumberNotifikasi sesi={sesi} repo={repoAkun} />
-      {!['beranda', 'kalkulator', 'belajar', 'materi', 'contoh', 'riwayat', 'latihan', 'rujukan', 'dibagikan', 'privasi', 'syarat', 'peringkat'].includes(rute.halaman) && <KepalaHalaman rute={rute} />}
+      {!['beranda', 'kalkulator', 'belajar', 'materi', 'contoh', 'riwayat', 'latihan', 'rujukan', 'dibagikan', 'privasi', 'syarat', 'peringkat', 'profil', 'profil-publik'].includes(rute.halaman) && <KepalaHalaman rute={rute} />}
       {rute.halaman === 'beranda' ? <Beranda kasusTerakhir={kasusTerakhir} saatKeHitung={keAwalHitung} saatCoba={cobaDiKalkulator} saatKerjakanSoal={soal => kerjakanSoal(soal)} sesi={sesi}
           saatMasuk={masukGoogle} />
         : rute.halaman === 'belajar' ? <Belajar />
         : rute.halaman === 'materi' ? <Materi slug={rute.slug} />
         : rute.halaman === 'contoh' ? <ContohJadi slug={rute.slug} indeks={rute.indeks} />
-        : rute.halaman === 'latihan' ? <Latihan tab={rute.tab} paket={rute.paket} kasusSekarang={kasus} saatKerjakan={soal => kerjakanSoal(soal)} />
+        : rute.halaman === 'latihan' ? <Latihan layar={rute.layar} bab={rute.bab} sesiId={rute.sesiId} paket={rute.layar === 'kuis' ? rute.paket : undefined} lanjut={rute.layar === 'kuis' && rute.lanjut === true} kasusSekarang={kasus} sesi={sesi} repo={repoAkun} saatKerjakan={soal => kerjakanSoal(soal)} />
+        : rute.halaman === 'profil' ? <HalamanProfil sesi={sesi} repo={repoAkun} masuk={masukGoogle} />
+        : rute.halaman === 'profil-publik' ? <HalamanProfilPublik nama={rute.nama} repo={repoAkun} />
         : rute.halaman === 'peringkat' ? <Peringkat sesi={sesi} repo={repoAkun} />
         : rute.halaman === 'amin' ? <PercakapanAmin sesi={sesi} repoAkun={repoAkun} saatMasuk={masukGoogle} />
         : rute.halaman === 'privasi' ? <Privasi />

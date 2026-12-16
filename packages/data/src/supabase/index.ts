@@ -7,7 +7,7 @@ import type { SupabaseClient } from '@supabase/supabase-js';
 import { bacaIsi, keJson, type IsiKonten, type JenisKonten, type Peran } from '@waris/content';
 import { BATAS_AJUAN_SAYA, GALAT_TAUTAN_DIPAKAI, GalatPercobaan, type PersetujuanSaya } from '../antarmuka.js';
 import type {
-  HasilAi, HasilPercobaanServer, RepositoriAi,
+  HasilAi, HasilPercobaanServer, SoalHariIniServer, RepositoriAi,
   BacaBagikan, BarisPeringkat, PeranPengguna, RepositoriBagikan, RepositoriAkun, RepositoriDiksi, RepositoriEditorial, RepositoriKonten, RepositoriPengguna,
   RepositoriPeringkat,
 } from '../antarmuka.js';
@@ -16,13 +16,15 @@ import { buatAminSupabase } from './amin.js';
 import { buatBankSupabase } from './bank.js';
 import {
   keDiksiTerbit, keJejak, keProgresBelajar, keProgresLatihan, keRevisi, keRevisiDiksi, keRingkasanEntri, keRingkasanKunciDiksi,
-  keRiwayat, keTerbitMentah, keBarisPercobaan,
+  keRiwayat, keTerbitMentah, keBarisPercobaan, keRekapLatihan, keProfilPublik, kePorsiLencana, keRekapProfil, keBarisRiwayatLatihan,
 } from './peta.js';
 
 const RELASI_TERBIT = 'revisi_terbit:revisi!entri_konten_revisi_terbit_id_fkey(id, isi, refs, hapus)';
 const RELASI_TERBIT_DIKSI = 'revisi_terbit:revisi_diksi!diksi_revisi_terbit_id_fkey(id_teks, ar_teks)';
 
 const UKURAN_HALAMAN = 1000;
+/** Satu halaman Riwayat (spec §8: 30 baris pertama + "Tampilkan 30 lagi"). */
+const BATAS_RIWAYAT_LATIHAN = 30;
 
 export function buatRepositoriSupabase(klien: SupabaseClient) {
   const hasil = async <T>(janji: PromiseLike<{ data: T; error: { message: string } | null }>): Promise<T> => {
@@ -214,7 +216,7 @@ export function buatRepositoriSupabase(klien: SupabaseClient) {
       // 'soal' tabel kini lewat kirimPercobaan; entri lama dan kuis tanpa pilihan tidak bisa dinilai server → dibuang.
       if (baris.jenis === 'soal' || (baris.jenis === 'kuis' && baris.indeksPilihan === undefined)) return;
       await panggilCatat(baris.jenis === 'kuis'
-        ? { jenis: 'kuis', id: baris.id, slug: baris.slug, indeksPilihan: baris.indeksPilihan }
+        ? { jenis: 'kuis', id: baris.id, slug: baris.slug, indeksPilihan: baris.indeksPilihan, ...(baris.sesi ? { sesi: baris.sesi } : {}) }
         : { jenis: 'pelajaran', id: baris.id, slug: baris.slug });
     },
     async kirimPercobaan(kiriman) {
@@ -223,6 +225,33 @@ export function buatRepositoriSupabase(klien: SupabaseClient) {
     },
     // ponytail: satu halaman (1000 baris bawaan PostgREST); tambah paging bila seorang pelajar melewatinya.
     async bacaPercobaan() { return (await hasil(klien.from('percobaan_soal').select('*').order('diterima_pada')) as any[]).map(keBarisPercobaan); },
+    async bacaRekapLatihan() {
+      await userId();
+      return keRekapLatihan(await hasil(klien.rpc('rekap_latihan_saya')) as any);
+    },
+    async bacaSoalHariIni(bab) {
+      await userId();
+      const { data, error } = await klien.functions.invoke(`soal-hari-ini?bab=${bab}`, { method: 'GET' });
+      if (error) throw error;
+      return data as SoalHariIniServer;
+    },
+    async bacaRekapProfil() {
+      await userId();
+      return keRekapProfil(await hasil(klien.rpc('rekap_profil_saya')) as any);
+    },
+    async bacaSekitarSaya() {
+      await userId();
+      return (await hasil(klien.rpc('sekitar_saya')) as any[]).map(b => ({ peringkat: b.peringkat, namaTampilan: b.nama_tampilan, xp: b.xp, saya: b.saya }));
+    },
+    async namaPenggunaTersedia(nama) { await userId(); return await hasil(klien.rpc('nama_pengguna_tersedia', { p_nama: nama })) as boolean; },
+    async bacaRiwayatLatihan(sebelum, batas = BATAS_RIWAYAT_LATIHAN) {
+      await userId();
+      return (await hasil(klien.rpc('riwayat_latihan_saya', { p_sebelum: sebelum ?? null, p_batas: batas })) as any[]).map(keBarisRiwayatLatihan);
+    },
+    async bacaJawabanKuis(idSesi) {
+      const baris = await hasil(klien.from('jawaban_kuis').select('soal_kode, indeks_pilihan').eq('id_sesi', idSesi).order('diterima_pada')) as any[];
+      return baris.map(isi => ({ soalKode: isi.soal_kode, indeksPilihan: isi.indeks_pilihan ?? null }));
+    },
     async aturPersetujuan(jenis, setuju, versi) { await hasil(klien.rpc('atur_persetujuan', { p_jenis: jenis, p_setuju: setuju, p_versi: versi })); },
     async bacaPersetujuan() { return await hasil(klien.rpc('persetujuan_saya')) as PersetujuanSaya[]; },
     async unduhDataSaya() { return await hasil(klien.rpc('unduh_data_saya')); },
@@ -238,12 +267,20 @@ export function buatRepositoriSupabase(klien: SupabaseClient) {
         namaTampilan: baris.nama_tampilan, ikutPapanPeringkat: baris.ikut_papan_peringkat,
         tampilkanAvatar: baris.tampilkan_avatar, zonaWaktu: baris.zona_waktu,
         pushStreak: baris.push_streak, pushPeringkat: baris.push_peringkat,
+        namaLengkap: baris.nama_lengkap, namaPengguna: baris.nama_pengguna, peran: baris.peran, institusi: baris.institusi, bio: baris.bio, publik: baris.publik,
       };
     },
     async simpanProfil(profil) {
       await hasil(klien.from('profil').upsert({
         user_id: await userId(), nama_tampilan: profil.namaTampilan.trim(), ikut_papan_peringkat: profil.ikutPapanPeringkat,
         tampilkan_avatar: profil.tampilkanAvatar, zona_waktu: profil.zonaWaktu,
+        // Identitas: undefined = tidak diubah; kosong/null = dikosongkan (null di kolom).
+        ...(profil.namaLengkap === undefined ? {} : { nama_lengkap: profil.namaLengkap?.trim() || null }),
+        ...(profil.namaPengguna === undefined ? {} : { nama_pengguna: profil.namaPengguna?.trim().toLowerCase() || null }),
+        ...(profil.peran === undefined ? {} : { peran: profil.peran || null }),
+        ...(profil.institusi === undefined ? {} : { institusi: profil.institusi?.trim() || null }),
+        ...(profil.bio === undefined ? {} : { bio: profil.bio?.trim() || null }),
+        ...(profil.publik === undefined ? {} : { publik: profil.publik }),
         ...(profil.pushStreak === undefined ? {} : { push_streak: profil.pushStreak }),
         ...(profil.pushPeringkat === undefined ? {} : { push_peringkat: profil.pushPeringkat }),
       }));
@@ -300,7 +337,7 @@ export function buatRepositoriSupabase(klien: SupabaseClient) {
       const meta = data.user?.user_metadata ?? {};
       return data.user ? {
         userId: data.user.id, email: data.user.email ?? '',
-        nama: meta.full_name ?? meta.name ?? null, avatar: meta.avatar_url ?? meta.picture ?? null,
+        nama: meta.full_name ?? meta.name ?? null, avatar: meta.avatar_url ?? meta.picture ?? null, dibuatPada: data.user.created_at ?? null,
       } : null;
     },
     async masukGoogle(alamatKembali) {
@@ -349,6 +386,11 @@ export function buatRepositoriSupabase(klien: SupabaseClient) {
     async baca(slug) {
       const baris = await hasil(klien.rpc('baca_kasus_dibagikan', { p_slug: slug })) as any;
       return baris.status === 'ok' ? { status: 'ok', kasus: baris.kasus, akses: baris.akses, milikSendiri: baris.pemilik } : { status: baris.status };
+    },
+    async bacaPorsiLencana() { return kePorsiLencana(await hasil(klien.rpc('porsi_lencana')) as any); },
+    async bacaProfilPublik(namaPengguna) {
+      const baris = await hasil(klien.rpc('profil_publik', { p_nama_pengguna: namaPengguna })) as any;
+      return baris ? keProfilPublik(baris) : null;
     },
   };
 

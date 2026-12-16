@@ -3,7 +3,7 @@
 import type { JenisKonten } from '@waris/content';
 import type { BarisTerbitMentah } from '../saring.js';
 import type {
-  BarisPercobaanServer, DiksiTerbit, JejakEntri, ProgresBelajar, ProgresLatihan, RingkasanEntri, RingkasanKunciDiksi, RingkasanRevisi, RingkasanRevisiDiksi, RiwayatTersimpan,
+  BarisPercobaanServer, BarisRiwayatServer, DiksiTerbit, JejakEntri, ProgresBelajar, ProgresLatihan, RingkasanEntri, RingkasanKunciDiksi, RingkasanRevisi, RingkasanRevisiDiksi, RiwayatTersimpan, RekapLatihanServer, RekapProfilSaya, ProfilPublik, LencanaServer, PorsiLencanaServer,
 } from '../antarmuka.js';
 
 type Baris = Record<string, any>;
@@ -68,4 +68,56 @@ export const keBarisPercobaan = (baris: Baris): BarisPercobaanServer => ({
   id: baris.id, idSesiSoal: baris.id_sesi_soal, soalId: baris.soal_id, revisiSoal: baris.revisi_soal, jenisSoal: baris.jenis_soal, mode: baris.mode,
   aksi: baris.aksi, isian: baris.isian, jangkar: baris.jangkar, hasilKolom: baris.hasil_kolom, benarSemua: baris.benar_semua,
   dimulaiPadaKlien: baris.dimulai_pada_klien, diterimaPada: baris.diterima_pada, versi: baris.versi,
+});
+
+/** `rekap_latihan_saya` (jsonb): kunci snake_case → bentuk antarmuka. */
+export const keRekapLatihan = (baris: Baris): RekapLatihanServer => ({
+  perModul: (baris.per_modul ?? []).map((m: Baris) => ({
+    modul: m.modul, selesai: m.selesai, mandiri: m.mandiri, dicoba: m.dicoba, kuisTerbaik: m.kuis_terbaik ?? null, kuisJumlah: m.kuis_jumlah ?? 0, terakhirPada: m.terakhir_pada ?? null,
+  })),
+  rekor: (baris.rekor ?? []).map((r: Baris) => ({ modul: r.modul, tingkat: r.tingkat, rekor: r.rekor, rata: r.rata, dari: r.dari })),
+  perTingkat: baris.per_tingkat ?? [],
+  perHari: baris.per_hari ?? [],
+  capaianBab: (baris.capaian_bab ?? []).map((c: Baris) => ({ modul: c.modul, tingkat: c.tingkat, dicapaiPada: c.dicapai_pada })),
+});
+
+export const keBarisRiwayatLatihan = (baris: Baris): BarisRiwayatServer => ({
+  jenis: baris.jenis, soalId: baris.soal_id, modul: baris.modul ?? [], tingkat: baris.tingkat ?? null, predikat: baris.predikat ?? null,
+  detikAktif: baris.detik_aktif ?? null, waktu: baris.waktu, jumlahSoal: baris.jumlah_soal ?? null, persen: baris.persen ?? null,
+});
+
+export const keLencana = (baris: Baris | undefined): LencanaServer => ({
+  didapat: (baris?.didapat ?? []).map((l: Baris) => ({ kunci: l.kunci, tingkat: l.tingkat, didapatPada: l.didapat_pada })),
+  kemajuan: (baris?.kemajuan ?? []).map((l: Baris) => ({ kunci: l.kunci, nilai: l.nilai })),
+});
+export const kePorsiLencana = (baris: Baris | null): PorsiLencanaServer => ({ pelajar: baris?.pelajar ?? 0, porsi: baris?.porsi ?? [] });
+
+/** `rekap_profil_saya` (jsonb) → bentuk antarmuka. */
+export const keRekapProfil = (baris: Baris): RekapProfilSaya => ({
+  rekap: keRekapLatihan(baris.rekap ?? {}),
+  kecakapan: (baris.kecakapan ?? []).map((k: Baris) => ({ dimensi: k.dimensi, status: k.status, jumlahSoal: k.jumlah_soal })),
+  mingguIni: {
+    soal: baris.minggu_ini.soal, soalLalu: baris.minggu_ini.soal_lalu, persenMandiri: baris.minggu_ini.persen_mandiri ?? null,
+    persenMandiriLalu: baris.minggu_ini.persen_mandiri_lalu ?? null, xp: baris.minggu_ini.xp ?? 0, xpLalu: baris.minggu_ini.xp_lalu ?? 0,
+    hari: baris.minggu_ini.hari ?? [], hariLalu: baris.minggu_ini.hari_lalu ?? 0, hariIni: baris.minggu_ini.hari_ini,
+  },
+  kolomTersulit: baris.kolom_tersulit ?? null,
+  lencana: keLencana(baris.lencana),
+  rekorPribadi: {
+    streakTerpanjang: baris.rekor_pribadi.streak_terpanjang ?? 0, kuisPenuh: baris.rekor_pribadi.kuis_penuh ?? 0,
+    sulitTercepat: baris.rekor_pribadi.sulit_tercepat ?? null,
+  },
+});
+
+/** `profil_publik` (jsonb) → bentuk antarmuka. */
+export const keProfilPublik = (baris: Baris): ProfilPublik => ({
+  namaLengkap: baris.nama_lengkap ?? null, namaPengguna: baris.nama_pengguna, peran: baris.peran ?? null, institusi: baris.institusi ?? null,
+  bio: baris.bio ?? null, foto: baris.foto ?? null, bergabung: baris.bergabung,
+  rekap: keRekapLatihan(baris.rekap ?? {}),
+  lencana: keLencana(baris.lencana),
+  kecakapan: (baris.kecakapan ?? []).map((k: Baris) => ({ dimensi: k.dimensi, status: k.status, jumlahSoal: k.jumlah_soal })),
+  rekorPribadi: {
+    streakTerpanjang: baris.rekor_pribadi.streak_terpanjang ?? 0, kuisPenuh: baris.rekor_pribadi.kuis_penuh ?? 0,
+    sulitTercepat: baris.rekor_pribadi.sulit_tercepat ?? null,
+  },
 });

@@ -9,7 +9,7 @@ import { DialogKonfirmasi } from '../ui/Dialog';
 import { Tombol } from '../ui/komponen';
 import { Ikon } from '../ui/Ikon';
 import { useTutupDiLuar } from '../ui/tutupDiLuar';
-import { tautanPeringkat } from '../rute';
+import { tautanPeringkat, tautanProfil } from '../rute';
 import { ModalProfil } from './ModalProfil';
 import { cabutLangganan } from '../notifikasi/perangkat';
 import { keluarDanBersihkan, kirimSebelumKeluar, type RepoAkun } from './sinkron';
@@ -60,7 +60,8 @@ export function TombolAkun({ sesi, repo }: { sesi: Sesi | null; repo: RepoAkun |
             <span className="avatar-menu" aria-hidden="true">{sesi.email.slice(0, 1).toUpperCase()}</span>
             <span className="email-menu">{sesi.email}</span>
           </div>
-          <button type="button" role="menuitem" onClick={() => { setMenuTerbuka(false); setProfilTerbuka(true); }}><Ikon nama="profil" ukuran={18} />{t('akun.profil')}</button>
+          <a className="butir-menu" role="menuitem" href={tautanProfil()} onClick={() => setMenuTerbuka(false)}><Ikon nama="profil" ukuran={18} />{t('akun.profil')}</a>
+          <button type="button" role="menuitem" onClick={() => { setMenuTerbuka(false); setProfilTerbuka(true); }}><Ikon nama="daftar" ukuran={18} />{t('profil.pengaturan_akun')}</button>
           <a className="butir-menu" role="menuitem" href={tautanPeringkat()} onClick={() => setMenuTerbuka(false)}><Ikon nama="peringkat" ukuran={18} />{t('akun.papan_peringkat')}</a>
           <button type="button" role="menuitem" className="butir-keluar" onClick={() => void cobaKeluar()}><Ikon nama="keluar" ukuran={18} />{t('umum.keluar')}</button>
         </div>

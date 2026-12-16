@@ -9,6 +9,7 @@ export const keKiriman = (kejadian: KejadianPercobaan): KirimanPercobaan => ({
   id: kejadian.id, idSesiSoal: kejadian.idSesiSoal, soalId: kejadian.soalId,
   revisiSoal: kejadian.revisiSoal === REVISI_SOAL_BANK ? null : kejadian.revisiSoal, mode: kejadian.mode,
   aksi: kejadian.aksi, isian: kejadian.isian, jangkar: kejadian.jangkar, ...(kejadian.gharqa ? { gharqa: kejadian.gharqa } : {}), ...(kejadian.bantuan ? { bantuan: kejadian.bantuan } : {}), dimulaiPada: kejadian.dimulaiPada,
+  ...(kejadian.detikAktif !== undefined ? { detikAktif: kejadian.detikAktif } : {}),
 });
 
 const keCamel = (teks: string) => teks.replace(/_([a-z])/g, (_, huruf: string) => huruf.toUpperCase());

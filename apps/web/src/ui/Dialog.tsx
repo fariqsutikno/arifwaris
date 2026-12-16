@@ -20,12 +20,15 @@ interface Props {
   lanjutNonaktif?: boolean;
   /** Aksi merusak (hapus): tombol lanjut merah di kanan, Batal berupa tautan di kiri. */
   bahaya?: boolean;
+  /** Salah ketik tidak menonaktifkan tombol lanjut: tombol tetap aktif dan memunculkan pesan (aturan produk: tombol tidak pernah nonaktif). */
+  tanpaNonaktif?: boolean;
 }
 
-export function DialogKonfirmasi({ judul, children, labelLanjut, labelBatal = 'Batal', saatLanjut, saatBatal, tahan, kataKunci, lanjutNonaktif, bahaya }: Props) {
+export function DialogKonfirmasi({ judul, children, labelLanjut, labelBatal = 'Batal', saatLanjut, saatBatal, tahan, kataKunci, lanjutNonaktif, bahaya, tanpaNonaktif }: Props) {
   const id = useId();
   const [ketikan, setKetikan] = useState('');
   const cocok = !kataKunci || ketikan.trim() === kataKunci;
+  const [salahKetik, setSalahKetik] = useState(false);
   const wadah = useRef<HTMLDivElement>(null);
   useEffect(() => { wadah.current?.querySelector<HTMLButtonElement>('[data-batal]')?.focus(); }, []);
   return (
@@ -37,7 +40,8 @@ export function DialogKonfirmasi({ judul, children, labelLanjut, labelBatal = 'B
         {kataKunci && (
           <label className="isian isian-kecil">
             <span>{t('umum.ketik')} <b>{kataKunci}</b> {t('hitung.untuk_melanjutkan')}</span>
-            <input value={ketikan} onChange={event => setKetikan(event.target.value)} autoComplete="off" spellCheck={false} />
+            <input value={ketikan} onChange={event => { setKetikan(event.target.value); setSalahKetik(false); }} autoComplete="off" spellCheck={false} />
+            {salahKetik && <small className="isian-salah" role="alert">{t('profil.ketik_persis', { kata: kataKunci })}</small>}
           </label>
         )}
         <div className={bahaya ? 'aksi-konfirmasi bahaya' : 'aksi-konfirmasi'}>
@@ -45,7 +49,7 @@ export function DialogKonfirmasi({ judul, children, labelLanjut, labelBatal = 'B
             ? <button type="button" className="tautan-batal" data-batal onClick={saatBatal}>{labelBatal}</button>
             : <Tombol data-batal onClick={saatBatal}>{labelBatal}</Tombol>}
           {tahan ? <TombolTahan label={labelLanjut} saatSelesai={saatLanjut} />
-            : <Tombol varian={bahaya ? 'danger' : 'secondary'} disabled={!cocok || lanjutNonaktif} onClick={saatLanjut}>{labelLanjut}</Tombol>}
+            : <Tombol varian={bahaya ? 'danger' : 'secondary'} disabled={tanpaNonaktif ? lanjutNonaktif : !cocok || lanjutNonaktif} onClick={() => (cocok ? saatLanjut() : setSalahKetik(true))}>{labelLanjut}</Tombol>}
         </div>
       </div>
     </div>

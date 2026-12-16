@@ -6,17 +6,21 @@
 
 import { putar } from '../../suara';
 import { useEffect, useRef, useState } from 'react';
-import { JUDUL_BAB, type SoalHitung, type SoalKuis } from '@waris/content';
+import { JUDUL_BAB, MODUL_DARI_BAB_KB, type SoalHitung, type SoalKuis } from '@waris/content';
 import { daftarSoalKuis } from '../../konten/sumber';
 import { bacaPilihan, catatAktivitas, simpanPilihan } from '../../preferensi';
 import { bacaRekorPaket, catatLatihan, simpanSkorPaket } from '../../progres';
-import { tautanLatihan } from '../../rute';
+import { tautanLatihan, tautanRiwayatLatihan } from '../../rute';
 import { capaianKuis, persenBulat, predikatDari, type Capaian } from '../../skorKuis';
 import { teksPredikat, teksTarget } from './teksSkor';
+import type { Sesi } from '@waris/data';
+import type { RepoAkun } from '../../akun/sinkron';
 import { Ikon } from '../../ui/Ikon';
 import { usePenjaga } from '../../ui/Penjaga';
 import { hurufPilihan, KartuSoalKuis, PembahasanTambahan, type ModePembahasan } from './KartuSoalKuis';
 import { Sebaris } from './Sebaris';
+import { bacaPaketCampur, soalKuisCampur } from '../latihanSoal/paketKuis';
+import { bacaSesiKuisSelesai, bacaSesiKuisTertunda, catatSesiKuisSelesai, hapusSesiKuisTertunda, simpanSesiKuisTertunda } from '../latihanSoal/sesiKuisLokal';
 import { angka, t } from '../../terjemah';
 
 /** Kelompokkan per bab KB, urut nomor bab. */
@@ -46,21 +50,25 @@ const formatDurasi = (detik: number) => {
 const jamDigital = (detik: number) => angka(`${Math.floor(detik / 60)}:${String(detik % 60).padStart(2, '0')}`);
 const DETIK_PERINGATAN = 30;
 
-export function soalPaket(paket: string, acak: () => number = Math.random): SoalKuis[] {
-  if (paket === PAKET_ACAK) {
-    // Fisher–Yates; urutan acak hanya di UI, bukan di engine.
-    const salinan = [...daftarSoalKuis()];
-    for (let indeks = salinan.length - 1; indeks > 0; indeks--) {
-      const tukar = Math.floor(acak() * (indeks + 1));
-      [salinan[indeks], salinan[tukar]] = [salinan[tukar]!, salinan[indeks]!];
-    }
-    return salinan.slice(0, JUMLAH_SOAL_ACAK);
+/** Fisher–Yates; urutan acak hanya di UI, bukan di engine. */
+function kocok(daftar: readonly SoalKuis[], acak: () => number): SoalKuis[] {
+  const salinan = [...daftar];
+  for (let indeks = salinan.length - 1; indeks > 0; indeks--) {
+    const tukar = Math.floor(acak() * (indeks + 1));
+    [salinan[indeks], salinan[tukar]] = [salinan[tukar]!, salinan[indeks]!];
   }
+  return salinan;
+}
+
+export function soalPaket(paket: string, acak: () => number = Math.random): SoalKuis[] {
+  if (paket === PAKET_ACAK) return kocok(daftarSoalKuis(), acak).slice(0, JUMLAH_SOAL_ACAK);
+  const campur = bacaPaketCampur(paket);
+  if (campur) return kocok(soalKuisCampur(campur.babKb), acak).slice(0, campur.jumlah);
   return daftarSoalKuis().filter(soal => kodePaketBab(soal.bab) === paket);
 }
 
 const judulPaket = (paket: string) => {
-  if (paket === PAKET_ACAK) return t('umum.kuis_acak');
+  if (paket === PAKET_ACAK || bacaPaketCampur(paket)) return t('umum.kuis_acak');
   const bab = Number(paket.replace('bab-', ''));
   return judulTopik(bab);
 };
@@ -73,18 +81,35 @@ export const judulTopik = (bab: number) => (JUDUL_BAB[bab] ?? '').replace(/\s*\(
 
 type Tahap = 'awal' | 'mengerjakan' | 'hasil';
 
-export function SesiKuis({ paket }: { paket: string }) {
-  const [daftarSoal, setDaftarSoal] = useState(() => soalPaket(paket));
-  const [tahap, setTahap] = useState<Tahap>('awal');
-  const [mode, setMode] = useState<ModePembahasan>(() => (bacaPilihan(KUNCI_MODE) === 'akhir' ? 'akhir' : 'langsung'));
-  const [posisi, setPosisi] = useState(0);
+/** Kuis bab = paket satu bab KB utuh; hanya itu yang punya modul terkunci (spec 2026-12-13 §2.4). */
+export const modulTerkunciPaket = (paket: string): number | null => {
+  const cocok = /^bab-(\d+)$/.exec(paket);
+  return cocok ? MODUL_DARI_BAB_KB[Number(cocok[1])] ?? null : null;
+};
+
+/** Sesi tertunda paket ini yang soalnya masih dikenal; selain itu null (mulai baru). */
+function pulihkanSesi(paket: string) {
+  const sesi = bacaSesiKuisTertunda().find(lama => lama.paket === paket);
+  const semua = daftarSoalKuis();
+  const soal = sesi?.kodeSoal.map(kode => semua.find(isi => isi.kode === kode));
+  return sesi && soal?.every((isi): isi is SoalKuis => isi !== undefined) ? { sesi, soal } : null;
+}
+
+export function SesiKuis({ paket, lanjut = false }: { paket: string; lanjut?: boolean }) {
+  const pulih = useRef(lanjut ? pulihkanSesi(paket) : null).current;
+  const [daftarSoal, setDaftarSoal] = useState(() => pulih?.soal ?? soalPaket(paket));
+  const [tahap, setTahap] = useState<Tahap>(pulih ? 'mengerjakan' : 'awal');
+  const [mode, setMode] = useState<ModePembahasan>(() => pulih?.sesi.mode ?? (bacaPilihan(KUNCI_MODE) === 'akhir' ? 'akhir' : 'langsung'));
+  const [idSesi, setIdSesi] = useState(() => pulih?.sesi.idSesi ?? crypto.randomUUID());
+  const [posisi, setPosisi] = useState(pulih?.sesi.posisi ?? 0);
   const [capaian, setCapaian] = useState<Capaian | null>(null);
   // Sesi "ulangi yang salah" hanya melatih; nilai terbaik paket tidak disentuh.
   const [ulangiSalah, setUlangiSalah] = useState(false);
   // Indeks = nomor soal; kosong = belum dijawab.
-  const [pilihan, setPilihan] = useState<Array<number | undefined>>([]);
+  const [pilihan, setPilihan] = useState<Array<number | undefined>>(() => pulih?.sesi.pilihan.map(isi => isi ?? undefined) ?? []);
   const judul = judulPaket(paket);
-  const [batasWaktu, setBatasWaktu] = useState<number | null>(null);
+  // Mode ujian yang dilanjutkan mendapat waktu penuh lagi (USULAN: sisa waktu tidak disimpan).
+  const [batasWaktu, setBatasWaktu] = useState<number | null>(() => (pulih?.sesi.mode === 'akhir' ? Date.now() + durasiUjian(pulih.soal.length) * 1000 : null));
   const saatWaktuHabis = useRef<() => void>(() => {});
   const sisaDetik = useHitungMundur(tahap === 'mengerjakan' ? batasWaktu : null, () => saatWaktuHabis.current());
 
@@ -96,6 +121,15 @@ export function SesiKuis({ paket }: { paket: string }) {
     labelPergi: t('latihan.keluar'),
   });
 
+  // Sesi yang sedang dikerjakan tersimpan di perangkat supaya muncul di kartu Lanjutkan (sesi "ulangi yang salah" tidak).
+  useEffect(() => {
+    if (tahap !== 'mengerjakan' || ulangiSalah) return;
+    simpanSesiKuisTertunda({
+      idSesi, paket, modulTerkunci: modulTerkunciPaket(paket), mode, kodeSoal: daftarSoal.map(soal => soal.kode),
+      pilihan: daftarSoal.map((_soal, urutan) => pilihan[urutan] ?? null), posisi, diubahPada: Date.now(),
+    });
+  }, [tahap, ulangiSalah, idSesi, paket, mode, daftarSoal, pilihan, posisi]);
+
   if (daftarSoal.length === 0) return <p role="alert">{t('latihan.kuis_ini_tidak_ada')} <a href={tautanLatihan('kuis')}>{t('latihan.kembali_ke_daftar_kuis')}</a></p>;
 
   const mulai = (modeBaru: ModePembahasan) => {
@@ -105,6 +139,7 @@ export function SesiKuis({ paket }: { paket: string }) {
     setPosisi(0);
     setPilihan([]);
     setBatasWaktu(modeBaru === 'akhir' ? Date.now() + durasiUjian(daftarSoal.length) * 1000 : null);
+    setIdSesi(crypto.randomUUID());
     setUlangiSalah(false);
     setTahap('mengerjakan');
   };
@@ -168,8 +203,17 @@ export function SesiKuis({ paket }: { paket: string }) {
   // Penilaian dicatat saat sesi diselesaikan, karena di mode ujian jawaban masih bisa diganti sampai saat itu.
   const selesaikan = () => {
     putar('selesai', 'belajar');
-    daftarSoal.forEach((soalIni, urutan) => catatLatihan('kuis', soalIni.kode, pilihan[urutan] === soalIni.indeksBenar, pilihan[urutan] ?? null));
+    // Jawaban membawa sesinya (kejadian kuis server); sesi "ulangi yang salah" hanya melatih, tidak jadi sesi.
+    const sesiServer = ulangiSalah ? undefined : { id: idSesi, kodePaket: paket, modulTerkunci: modulTerkunciPaket(paket), jumlahSoal: daftarSoal.length, mode, tutup: true };
+    daftarSoal.forEach((soalIni, urutan) => catatLatihan('kuis', soalIni.kode, pilihan[urutan] === soalIni.indeksBenar, pilihan[urutan] ?? null, sesiServer));
     const skor = `${benarSejauhIni}/${daftarSoal.length}`;
+    if (!ulangiSalah) {
+      hapusSesiKuisTertunda(paket);
+      catatSesiKuisSelesai({
+        id: idSesi, paket, modulTerkunci: modulTerkunciPaket(paket), mode, jumlah: daftarSoal.length, benar: benarSejauhIni, selesai: Date.now(),
+        jawaban: daftarSoal.map((soalIni, urutan) => ({ kode: soalIni.kode, pilihan: pilihan[urutan] ?? null })),
+      });
+    }
     if (ulangiSalah) {
       setCapaian(null);
     } else {
@@ -227,9 +271,11 @@ export function SesiKuis({ paket }: { paket: string }) {
   );
 }
 
-function HasilKuis({ kepala, daftarSoal, pilihan, capaian, ulangiSalah, saatUlang, saatUlangiSalah }: {
+function HasilKuis({ kepala, daftarSoal, pilihan, capaian, ulangiSalah, saatUlang, saatUlangiSalah, tinjau }: {
   kepala: React.ReactNode; daftarSoal: SoalKuis[]; pilihan: Array<number | undefined>; capaian: Capaian | null; ulangiSalah: boolean;
   saatUlang: () => void; saatUlangiSalah: () => void;
+  /** Hasil sesi lama dari Riwayat: tanpa tombol ulang; hanya tautan ke kuisnya. */
+  tinjau?: { tautanUlang: string };
 }) {
   const benar = daftarSoal.filter((soal, urutan) => pilihan[urutan] === soal.indeksBenar).length;
   const persen = persenBulat({ benar, total: daftarSoal.length });
@@ -248,10 +294,12 @@ function HasilKuis({ kepala, daftarSoal, pilihan, capaian, ulangiSalah, saatUlan
         {capaian && <CapaianKuis capaian={capaian} />}
         {ulangiSalah && <p className="capaian-kuis keterangan">{t('latihan.nilai_terbaik_paket_tidak_berubah')}</p>}
         <div className="aksi-hasil">
-          {benar < daftarSoal.length
-            ? <button type="button" className="aw-btn aw-btn-primary" onClick={saatUlangiSalah}>{t('latihan.ulangi_yang_salah')}</button>
-            : <button type="button" className="aw-btn aw-btn-primary" onClick={saatUlang}>{t('latihan.kerjakan_lagi')}</button>}
-          <a className="tautan-aksi" href={tautanLatihan('kuis')}>{t('latihan.pilih_kuis_lain')}</a>
+          {tinjau
+            ? <a className="tautan-aksi" href={tinjau.tautanUlang}>{t('latihan.kerjakan_lagi')}</a>
+            : benar < daftarSoal.length
+              ? <button type="button" className="aw-btn aw-btn-primary" onClick={saatUlangiSalah}>{t('latihan.ulangi_yang_salah')}</button>
+              : <button type="button" className="aw-btn aw-btn-primary" onClick={saatUlang}>{t('latihan.kerjakan_lagi')}</button>}
+          <a className="tautan-aksi" href={tinjau ? tautanRiwayatLatihan() : tautanLatihan('kuis')}>{tinjau ? t('latihan.riw_judul') : t('latihan.pilih_kuis_lain')}</a>
         </div>
       </div>
 
@@ -294,6 +342,34 @@ function HasilKuis({ kepala, daftarSoal, pilihan, capaian, ulangiSalah, saatUlan
         </ol>
       </section>
     </Rangka>
+  );
+}
+
+/**
+ * Hasil satu sesi kuis yang sudah selesai (skor + pembahasan tiap soal), dibuka dari Riwayat. Jawaban dari perangkat bila ada,
+ * selain itu dari server (akun). Soal yang tak lagi dikenal dilewati.
+ */
+export function TinjauSesiKuis({ idSesi, sesi, repo }: { idSesi: string; sesi?: Sesi | null | undefined; repo?: RepoAkun | null | undefined }) {
+  const lokal = bacaSesiKuisSelesai().find(isi => isi.id === idSesi);
+  const [dariServer, setDariServer] = useState<Array<{ kode: string; pilihan: number | null }> | null>(null);
+  const [gagal, setGagal] = useState(false);
+  useEffect(() => {
+    if (lokal || !sesi || !repo) return;
+    let dipakai = true;
+    repo.pengguna.bacaJawabanKuis(idSesi).then(baris => { if (dipakai) setDariServer(baris.map(isi => ({ kode: isi.soalKode, pilihan: isi.indeksPilihan }))); })
+      .catch(() => { if (dipakai) setGagal(true); });
+    return () => { dipakai = false; };
+  }, [idSesi, lokal, sesi?.userId, repo]);
+  const jawaban = lokal?.jawaban ?? dariServer;
+  const semua = daftarSoalKuis();
+  const gabung = (jawaban ?? []).flatMap(isi => { const soal = semua.find(lain => lain.kode === isi.kode); return soal ? [{ soal, pilihan: isi.pilihan ?? undefined }] : []; });
+  const kepala = <div className="bar-ujian"><a className="keluar-ujian" href={tautanRiwayatLatihan()}><Ikon nama="kembali" ukuran={18} />{t('latihan.riw_judul')}</a></div>;
+  if (gabung.length === 0) {
+    return <Rangka kepala={kepala} hero={<div className="judul-hero-sesi"><h1>{t('latihan.skor')}</h1></div>}><p role={gagal || jawaban ? 'alert' : 'status'}>{t('latihan.riw_hasil_tidak_ada')}</p></Rangka>;
+  }
+  return (
+    <HasilKuis kepala={kepala} daftarSoal={gabung.map(isi => isi.soal)} pilihan={gabung.map(isi => isi.pilihan)} capaian={null} ulangiSalah={false}
+      saatUlang={() => {}} saatUlangiSalah={() => {}} tinjau={{ tautanUlang: lokal ? tautanLatihan('kuis', lokal.paket) : tautanLatihan() }} />
   );
 }
 

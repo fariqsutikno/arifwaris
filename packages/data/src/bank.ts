@@ -72,6 +72,10 @@ export interface RepositoriBankSoal {
   ringkasan(): Promise<RingkasanBank>;
   /** Hitung ulang ringkasan dari isi bank. Hanya peran impor (admin); dipanggil setelah `simpan`. */
   segarkanRingkasan(): Promise<void>;
+  /** Terjemahan nomor soal pendek (teks ketikan, boleh huruf kecil/tanpa strip) ke id soal; null bila nomor tidak sah atau belum pernah diberikan. */
+  soalDariNomor(teks: string): Promise<string | null>;
+  /** Urutan nomor soal (teks nomornya dibuat @waris/latihan `nomorDariUrutan`); diberikan saat soal pertama kali dibuka siapa pun. Null bila soal tidak dikenal. */
+  urutanNomorSoal(soalId: string): Promise<number | null>;
 }
 
 /** Persetujuan aturan pengecoh oleh tim keilmuan (per aturan, bukan per soal) dan contoh soalnya untuk diperiksa. */

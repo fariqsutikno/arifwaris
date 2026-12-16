@@ -44,6 +44,18 @@ export function buatBankSupabase(klien: SupabaseClient): RepositoriBankSoal & Re
       if (error) throw new Error(error.message);
       return susunRingkasan(data as BarisRingkasanBank[]);
     },
+    async soalDariNomor(teks) {
+      const { data, error } = await klien.rpc('soal_dari_nomor', { p_teks: teks });
+      if (error) throw new Error(error.message);
+      return (data as string | null) ?? null;
+    },
+    async urutanNomorSoal(soalId) {
+      // Lewat edge function karena pembatas lajunya (60 per menit) ada di sana; RPC-nya hanya untuk service_role.
+      const { data, error } = await klien.functions.invoke('nomor-soal', { body: { soalId } });
+      if (error) throw new Error(error.message);
+      const urutan = (data as { urutan?: unknown } | null)?.urutan;
+      return typeof urutan === 'number' ? urutan : null;
+    },
     async segarkanRingkasan() {
       const { error } = await klien.rpc('segarkan_ringkasan_bank');
       if (error) throw new Error(error.message);

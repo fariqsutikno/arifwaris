@@ -141,3 +141,23 @@ describe('ringkasan bank', () => {
     expect(rpc).toHaveBeenCalledWith('segarkan_ringkasan_bank');
   });
 });
+
+describe('memori bank: nomor soal', () => {
+  const urutanDariNomor = (teks: string) => (/^N(\d+)$/.test(teks) ? Number(teks.slice(1)) : null);
+  test('urutan diberikan berurutan, tetap untuk soal yang sama, null untuk soal tak dikenal', async () => {
+    const bank = buatMemoriBank(urutanDariNomor);
+    await bank.simpan([baris(1), baris(2)]);
+    expect(await bank.urutanNomorSoal('G1-B-2')).toBe(1);
+    expect(await bank.urutanNomorSoal('G1-B-1')).toBe(2);
+    expect(await bank.urutanNomorSoal('G1-B-2')).toBe(1);
+    expect(await bank.urutanNomorSoal('G1-B-99')).toBeNull();
+  });
+  test('soalDariNomor: terjemahan balik; nomor belum diberikan atau tak sah = null', async () => {
+    const bank = buatMemoriBank(urutanDariNomor);
+    await bank.simpan([baris(1)]);
+    await bank.urutanNomorSoal('G1-B-1');
+    expect(await bank.soalDariNomor('N1')).toBe('G1-B-1');
+    expect(await bank.soalDariNomor('N2')).toBeNull();
+    expect(await bank.soalDariNomor('salah')).toBeNull();
+  });
+});

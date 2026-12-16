@@ -31,4 +31,5 @@ export {
 export { periksaMateri, kodeSoalGanda, type Temuan, type KonteksPeriksa, type HasilPeriksa } from './periksaMateri.js';
 export { bacaPaketSoal, periksaPaketSoal, kodeSoalPaketGanda, type PaketSoal, type ButirPaket, type KasusPaket, type HasilPeriksaPaket } from './paketSoal.js';
 export { ID_TUJUAN, TUJUAN_WAJIB_PARAM, TUJUAN_PARAM_BOLEH, type IdTujuan } from './tujuanAmin.js';
-export { JUMLAH_MODUL, PENDEK_MODUL, MODUL_DARI_BAB_KB, LEVEL_PELAJAR, type LevelPelajar } from './kurikulum.js';
+export { JUMLAH_MODUL, PENDEK_MODUL, MODUL_DARI_BAB_KB, MODUL_BERSOAL_HITUNG, LEVEL_PELAJAR, type LevelPelajar } from './kurikulum.js';
+export * from './tipsKolom.js';

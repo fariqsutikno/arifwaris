@@ -52,7 +52,7 @@ test('bagian AMIN: sebut penyedia, jujur soal pelatihan, tanpa janji, tanpa angk
 
 test('baris versi menampilkan nomor dan tanggal, bukan sisipan mentah', () => {
   render(<Privasi />);
-  expect(screen.getByText(`Versi ${VERSI_KEBIJAKAN_PRIVASI}, berlaku sejak 1 Desember 2026`)).toBeTruthy();
+  expect(screen.getByText(`Versi ${VERSI_KEBIJAKAN_PRIVASI}, berlaku sejak 17 Desember 2026`)).toBeTruthy();
 });
 
 test('halaman syarat layanan memuat semua butir', () => {
@@ -85,18 +85,20 @@ test('profil: unduh data berupa berkas JSON; hapus akun minta mengetik kalimat, 
   await waitFor(() => expect(klik).toHaveBeenCalled());
   expect(unduh).toHaveBeenCalled();
 
-  fireEvent.click(screen.getByRole('button', { name: /^hapus akun$/i }));
+  fireEvent.click(screen.getByRole('button', { name: /^hapus akun akun dan semua/i }));
   const lanjut = screen.getAllByRole('button', { name: /^hapus akun$/i }).at(-1) as HTMLButtonElement;
-  expect(lanjut.disabled).toBe(true);
+  expect(lanjut.disabled).toBe(false); // tombol tidak pernah nonaktif; salah ketik memunculkan pesan
+  fireEvent.click(lanjut);
+  expect(await screen.findByText('Ketik persis: hapus akunku')).toBeTruthy();
+  expect(hapus).not.toHaveBeenCalled();
   fireEvent.change(screen.getByRole('textbox', { name: /ketik/i }), { target: { value: 'hapus akunku' } });
-  expect(lanjut.disabled).toBe(false);
   hapus.mockRejectedValueOnce(new Error(GALAT_AKUN_PENULIS));
   fireEvent.click(lanjut);
   expect(await screen.findByText(/akun penulis tidak bisa dihapus sendiri/i)).toBeTruthy();
 });
 
 test('kebijakan v2 (S9): akun yang menyetujui v1 diminta setuju ulang; halaman menyebut simpan otomatis di perangkat, retensi 30 hari, dan Hapus kasus ini', () => {
-  expect(VERSI_KEBIJAKAN_PRIVASI).toBe(7);
+  expect(VERSI_KEBIJAKAN_PRIVASI).toBe(8);
   expect(perluSetujuKebijakan([{ jenis: 'kebijakan_privasi', versi: 6, setuju: true }])).toBe(true);
   render(<Privasi />);
   const teks = document.body.textContent ?? '';

@@ -10,11 +10,10 @@ import { catatLatihan } from '../progres';
 import { bacaRiwayat } from '../riwayat';
 
 beforeEach(() => { cleanup(); localStorage.clear(); localStorage.setItem('arif-waris:tur:hasil', '1'); window.location.hash = '#/latihan/hitung'; });
-/** Soal belum disentuh tidak ada di daftar; dibuka lewat Soal acak di hero. */
+/** Soal belum disentuh dibuka lewat dialog Beri aku soal (bab dan tingkat bawaan). */
 const bukaSoalAcak = () => {
-  const hero = within(screen.getByRole('region', { name: 'Soal acak' }));
-  fireEvent.click(hero.getByRole('button', { name: 'Acak soal' }));
-  fireEvent.click(hero.getByRole('button', { name: 'Kerjakan' }));
+  fireEvent.click(screen.getByRole('button', { name: 'Beri aku soal' }));
+  fireEvent.click(within(screen.getByRole('dialog')).getByRole('button', { name: 'Mulai soal' }));
 };
 const kodeDiAlamat = () => decodeURIComponent(window.location.hash.split('/').pop()!);
 const kotakPertama = () => document.querySelector<HTMLInputElement | HTMLSelectElement>('.tabel-kitab tbody select, .tabel-kitab tbody input')!;

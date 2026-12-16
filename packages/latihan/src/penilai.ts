@@ -241,9 +241,11 @@ function periksaIsian(tabel: TabelSoal, isian: IsianTabel, jangkar: Jangkar | nu
 }
 
 // ── Kuis konsep dan pelajaran lewat fungsi yang sama (spec 2.6 akhir; audit T2): benar/salah kuis dihitung server. ──
-const KUNCI_KEGIATAN = { kuis: ['jenis', 'id', 'slug', 'indeksPilihan'], pelajaran: ['jenis', 'id', 'slug'] } as const;
+const KUNCI_KEGIATAN = { kuis: ['jenis', 'id', 'slug', 'indeksPilihan', 'sesi'], pelajaran: ['jenis', 'id', 'slug'] } as const;
 const POLA_SLUG = /^[A-Za-z0-9-]{1,60}$/;
-export type KirimanKegiatan = { jenis: 'kuis'; id: string; slug: string; indeksPilihan: number } | { jenis: 'pelajaran'; id: string; slug: string };
+/** Sesi kuis tempat jawaban ini (spec 10.3); `tutup` = sesi selesai, dikirim bersama jawaban-jawabannya. */
+export interface SesiKuisKiriman { id: string; kodePaket: string; modulTerkunci: number | null; jumlahSoal: number; mode: 'langsung' | 'akhir'; tutup: boolean }
+export type KirimanKegiatan = { jenis: 'kuis'; id: string; slug: string; indeksPilihan: number; sesi?: SesiKuisKiriman } | { jenis: 'pelajaran'; id: string; slug: string };
 
 /** Mengenali kiriman kuis/pelajaran (`jenis` ada); kiriman soal tabel tidak punya kunci `jenis` → null. */
 export function bacaKirimanKegiatan(mentah: unknown, ukuranBadan: number): HasilCatat<{ kegiatan: KirimanKegiatan }> | null {
@@ -257,7 +259,25 @@ export function bacaKirimanKegiatan(mentah: unknown, ukuranBadan: number): Hasil
   if (jenis === 'pelajaran') return { ok: true, kegiatan: { jenis, id: mentah.id, slug: mentah.slug } };
   const indeks = mentah.indeksPilihan;
   if (typeof indeks !== 'number' || !Number.isInteger(indeks) || indeks < 0 || indeks > 9) return tolak('PILIHAN_TIDAK_SAH');
-  return { ok: true, kegiatan: { jenis, id: mentah.id, slug: mentah.slug, indeksPilihan: indeks } };
+  const sesi = mentah.sesi === undefined ? undefined : bacaSesiKuis(mentah.sesi);
+  if (sesi === null) return tolak('SESI_TIDAK_SAH');
+  return { ok: true, kegiatan: { jenis, id: mentah.id, slug: mentah.slug, indeksPilihan: indeks, ...(sesi ? { sesi } : {}) } };
+}
+
+const KUNCI_SESI_KUIS = ['id', 'kodePaket', 'modulTerkunci', 'jumlahSoal', 'mode', 'tutup'];
+const MODUL_KURIKULUM_MAKS = 15;
+const KODE_PAKET_MAKS = 80;
+const JUMLAH_SOAL_SESI_MAKS = 100;
+
+function bacaSesiKuis(mentah: unknown): SesiKuisKiriman | null {
+  if (!adalahObjek(mentah) || Object.keys(mentah).some(kunci => !KUNCI_SESI_KUIS.includes(kunci))) return null;
+  const { id, kodePaket, modulTerkunci, jumlahSoal, mode, tutup } = mentah;
+  if (!adalahTeks(id, POLA_UUID) || typeof kodePaket !== 'string' || kodePaket.length < 1 || kodePaket.length > KODE_PAKET_MAKS) return null;
+  if (modulTerkunci !== null && !(Number.isInteger(modulTerkunci) && (modulTerkunci as number) >= 1 && (modulTerkunci as number) <= MODUL_KURIKULUM_MAKS)) return null;
+  if (!Number.isInteger(jumlahSoal) || (jumlahSoal as number) < 1 || (jumlahSoal as number) > JUMLAH_SOAL_SESI_MAKS) return null;
+  if (mode !== 'langsung' && mode !== 'akhir') return null;
+  if (typeof tutup !== 'boolean') return null;
+  return { id, kodePaket, modulTerkunci: modulTerkunci as number | null, jumlahSoal: jumlahSoal as number, mode, tutup };
 }
 
 /** Null bila indeks di luar daftar pilihan (kiriman karangan, ditolak). */
