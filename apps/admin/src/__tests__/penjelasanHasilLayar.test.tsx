@@ -37,12 +37,14 @@ test('sunting: sisipan yang hilang ditolak dengan nama manusiawi, "Sisipkan" mem
   const kolom = await screen.findByLabelText('Bahasa Indonesia');
   fireEvent.change(kolom, { target: { value: 'Harta {tirkah} dibagi untuk {siapa}.' } });
   fireEvent.click(screen.getByRole('button', { name: 'Simpan & terbitkan' }));
+  fireEvent.click(await screen.findByRole('button', { name: 'Terbitkan sekarang' }));
   expect((await screen.findByRole('alert')).textContent).toMatch(/hilang: nama almarhum/);
   expect((await m.diksi.daftarKunci()).find(k => k.kunci === 'narasi.cerita.harta.pembuka')!.revisiTerakhir!.idTeks).toBe(TEMPLAT);
   fireEvent.click(screen.getByRole('button', { name: 'nama almarhum' }));
-  expect((kolom as HTMLTextAreaElement).value).toBe('Harta {tirkah} dibagi untuk {siapa}. {pewaris}');
+  expect((kolom as HTMLTextAreaElement).value).toBe('Harta {tirkah} dibagi untuk {siapa}. «nama almarhum»');
   expect(screen.getByText('Pratinjau:', { exact: false }).parentElement!.textContent).toContain('Budi');
   fireEvent.click(screen.getByRole('button', { name: 'Simpan & terbitkan' }));
+  fireEvent.click(await screen.findByRole('button', { name: 'Terbitkan sekarang' }));
   await waitFor(async () => expect((await m.diksi.bacaTerbit()).find(t => t.kunci === 'narasi.cerita.harta.pembuka')?.id)
     .toBe('Harta {tirkah} dibagi untuk {siapa}. {pewaris}'));
 });

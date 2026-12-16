@@ -18,6 +18,7 @@ test('cari teks → sunting → Simpan & terbitkan membuat revisi terbit', async
   );
   await sunting('kendaraan', 'Kendaraan', 'Kendaraan bermotor');
   fireEvent.click(screen.getByRole('button', { name: 'Simpan & terbitkan' }));
+  fireEvent.click(await screen.findByRole('button', { name: 'Terbitkan sekarang' }));
   await waitFor(async () => {
     const [entri] = await m.konten.daftarEntri('teks_edukasi');
     expect(entri!.revisiTerakhir).toMatchObject({ status: 'disetujui', isi: { id: 'Kendaraan bermotor' } });
@@ -52,6 +53,7 @@ test('admin: diksi langsung terbit; layar web dipasang ulang dengan teks baru da
   pasang(m, ADMIN, 'admin');
   await sunting('mulai hitung', 'Mulai hitung', 'Hitung sekarang');
   fireEvent.click(screen.getByRole('button', { name: 'Simpan & terbitkan' }));
+  fireEvent.click(await screen.findByRole('button', { name: 'Terbitkan sekarang' }));
   await waitFor(async () => expect((await m.diksi.bacaTerbit()).find(d => d.kunci === 'beranda.mulai_hitung')?.id).toBe('Hitung sekarang'));
   expect(await layarWeb().findByText(/Hitung sekarang/, { selector: '.aksi-status' })).toBeTruthy();
   await cari('hitung sekarang');

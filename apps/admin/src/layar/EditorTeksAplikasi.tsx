@@ -43,7 +43,7 @@ import { Textarea } from '@/components/ui/textarea';
 import { buatPencocok, rapikan, type PencocokTeks, type SumberTeks } from '../editor/teksLayar';
 import { usePortal } from '../repo';
 import { pesanGalat } from '../pesanGalat';
-import { contohSisipan, namaSisipan, sisipanBerubah, sisipanDari } from '../editor/penjelasanHasil';
+import { contohSisipan, namaSisipan, simpanSisipan, sisipanBerubah, sisipanDari, tampilkanSisipan } from '../editor/penjelasanHasil';
 import { kasusDariSoal } from '@waris/latihan';
 
 const tanpaAksi = () => {};
@@ -259,7 +259,8 @@ export function DialogSunting({ pilihan, data, bacaSaja, layarSekarang, saatTutu
   const [indeks, setIndeks] = useState(0);
   const sumber = pilihan[indeks]!;
   const keadaan = keadaanSumber(sumber, data);
-  const [teksId, setTeksId] = useState(keadaan.id);
+  const [teksId, setTeksId] = useState(tampilkanSisipan(keadaan.id));
+  const [periksa, setPeriksa] = useState(false);
   const [teksAr, setTeksAr] = useState(keadaan.ar ?? '');
   const [galat, setGalat] = useState<string | null>(null);
   const [sibuk, setSibuk] = useState(false);
@@ -268,7 +269,8 @@ export function DialogSunting({ pilihan, data, bacaSaja, layarSekarang, saatTutu
   const perbaruiAjuan = menunggu && !!keadaan.revisi
     && bolehPerbaruiAjuan({ peran, pelakuId: sesi.userId, pembuatId: keadaan.revisi.dibuatOleh, status: 'diajukan' });
   const terkunci = bacaSaja || (menunggu && !perbaruiAjuan);
-  const berubah = teksId !== keadaan.id || teksAr !== (keadaan.ar ?? '');
+  const teksTersimpan = simpanSisipan(teksId, keadaan.id);
+  const berubah = teksTersimpan !== keadaan.id || teksAr !== (keadaan.ar ?? '');
   // Revisi dikembalikan boleh dibuang pembuatnya tanpa disunting; tanpa teks tayang tidak ada yang bisa dikembalikan.
   const punyaTayang = sumber.sumber === 'diksi'
     ? !!data.diksi.find(k => k.kunci === sumber.kunci)?.terbit : !!data.entri.find(e => e.slug === sumber.kunci)?.revisiTerbitId;
@@ -280,7 +282,8 @@ export function DialogSunting({ pilihan, data, bacaSaja, layarSekarang, saatTutu
   function ganti(i: number) {
     const lain = keadaanSumber(pilihan[i]!, data);
     setIndeks(i);
-    setTeksId(lain.id);
+    setTeksId(tampilkanSisipan(lain.id));
+    setPeriksa(false);
     setTeksAr(lain.ar ?? '');
   }
 
@@ -299,10 +302,11 @@ export function DialogSunting({ pilihan, data, bacaSaja, layarSekarang, saatTutu
   }
 
   async function simpan() {
-    const { hilang, baru } = sisipanBerubah(keadaan.id, teksId);
+    const { hilang, baru } = sisipanBerubah(keadaan.id, teksTersimpan);
     if (hilang.length || baru.length) {
+      setPeriksa(false);
       setGalat([hilang.length ? `Bagian yang diisi otomatis hilang: ${hilang.join(', ')}. Tambahkan lagi lewat "Sisipkan".` : '',
-        baru.length ? `Ada bagian isian yang tidak dikenal aplikasi: ${baru.join(', ')}. Hapus kurung kurawalnya.` : ''].filter(Boolean).join(' '));
+        baru.length ? `Ada bagian isian yang tidak dikenal aplikasi: ${baru.join(', ')}. Hapus bagian itu.` : ''].filter(Boolean).join(' '));
       return;
     }
     setSibuk(true);
@@ -311,15 +315,15 @@ export function DialogSunting({ pilihan, data, bacaSaja, layarSekarang, saatTutu
       const ar = teksAr.trim() || null;
       if (perbaruiAjuan) {
         await (sumber.sumber === 'diksi'
-          ? repo.diksi.perbaruiAjuan(keadaan.revisi!.id, teksId, ar)
-          : repo.editorial.perbaruiAjuan(keadaan.revisi!.id, 'teks_edukasi', ar ? { id: teksId, ar } : { id: teksId }, []));
+          ? repo.diksi.perbaruiAjuan(keadaan.revisi!.id, teksTersimpan, ar)
+          : repo.editorial.perbaruiAjuan(keadaan.revisi!.id, 'teks_edukasi', ar ? { id: teksTersimpan, ar } : { id: teksTersimpan }, []));
       } else if (sumber.sumber === 'diksi') {
-        const revisiId = await repo.diksi.buatDraf(sumber.kunci, teksId, ar, null);
+        const revisiId = await repo.diksi.buatDraf(sumber.kunci, teksTersimpan, ar, null);
         await (langsungTerbit ? repo.diksi.terbitkanLangsung(revisiId) : repo.diksi.ajukan(revisiId));
       } else {
         const entri = data.entri.find(e => e.slug === sumber.kunci);
-        if (!entri) throw new Error('Teks ini belum ada di database; minta admin menambahkannya.');
-        const isi: IsiTeksEdukasi = ar ? { id: teksId, ar } : { id: teksId };
+        if (!entri) throw new Error('Teks ini belum bisa disunting dari sini. Minta admin menambahkannya dulu.');
+        const isi: IsiTeksEdukasi = ar ? { id: teksTersimpan, ar } : { id: teksTersimpan };
         const terakhir = entri.revisiTerakhir;
         const revisiId = terakhir?.status === 'draf' && terakhir.dibuatOleh === sesi.userId
           ? (await repo.editorial.ubahDraf(terakhir.id, 'teks_edukasi', isi, []), terakhir.id)
@@ -379,7 +383,7 @@ export function DialogSunting({ pilihan, data, bacaSaja, layarSekarang, saatTutu
         </Label>
         {teksId.trim() ? (
           <div className="rounded-md bg-muted/50 px-3 py-2 text-sm">
-            <span className="text-xs text-muted-foreground">Pratinjau: </span><PratinjauTeks teks={teksId} />
+            <span className="text-xs text-muted-foreground">Pratinjau: </span><PratinjauTeks teks={teksTersimpan} />
           </div>
         ) : null}
         {sisipanDari(keadaan.id).length ? (
@@ -390,7 +394,7 @@ export function DialogSunting({ pilihan, data, bacaSaja, layarSekarang, saatTutu
                 Sisipkan:
                 {sisipanDari(keadaan.id).map(kunci => (
                   <button key={kunci} type="button" className="text-primary underline underline-offset-2"
-                    onClick={() => setTeksId(teks => `${teks}${teks && !/\s$/.test(teks) ? ' ' : ''}{${kunci}}`)}>{namaSisipan(kunci)}</button>
+                    onClick={() => setTeksId(teks => `${teks}${teks && !/\s$/.test(teks) ? ' ' : ''}«${namaSisipan(kunci)}»`)}>{namaSisipan(kunci)}</button>
                 ))}
               </p>
             )}
@@ -401,10 +405,20 @@ export function DialogSunting({ pilihan, data, bacaSaja, layarSekarang, saatTutu
           <Textarea rows={3} dir="rtl" lang="ar" value={teksAr} readOnly={terkunci} onChange={e => setTeksAr(e.target.value)} />
         </Label>
         {galat ? <p role="alert" className="text-sm text-destructive">{galat}</p> : null}
+        {periksa ? (
+          <div role="group" aria-label="Periksa sebelum terbit" className="grid gap-1.5 rounded-md border px-3 py-2 text-sm">
+            <p className="font-medium">Terbitkan perubahan ini sekarang? Teks di aplikasi langsung berganti.</p>
+            <p><span className="text-xs text-muted-foreground">Sekarang: </span><PratinjauTeks teks={keadaan.id} /></p>
+            <p><span className="text-xs text-muted-foreground">Menjadi: </span><PratinjauTeks teks={teksTersimpan} /></p>
+          </div>
+        ) : null}
         <DialogFooter>
-          <Button variant="ghost" onClick={saatTutup}>Batal</Button>
-          {terkunci ? null : (
-            <Button disabled={!berubah || !teksId.trim() || sibuk} onClick={() => void simpan()}>
+          {periksa ? <Button variant="ghost" onClick={() => setPeriksa(false)}>Kembali menyunting</Button> : <Button variant="ghost" onClick={saatTutup}>Batal</Button>}
+          {terkunci ? null : periksa ? (
+            <Button disabled={sibuk} onClick={() => void simpan()}>{sibuk ? 'Menerbitkan…' : 'Terbitkan sekarang'}</Button>
+          ) : (
+            <Button disabled={!berubah || !teksId.trim() || sibuk}
+              onClick={() => (langsungTerbit ? setPeriksa(true) : void simpan())}>
               {sibuk ? 'Menyimpan…' : perbaruiAjuan ? 'Simpan perubahan ajuan' : langsungTerbit ? 'Simpan & terbitkan' : 'Simpan & ajukan'}
             </Button>
           )}
@@ -419,7 +433,9 @@ function teksLokasi(sumber: SumberTeks, layarSekarang: string | undefined): stri
   const lokasi = new Set(lokasiTeks[sumber.kunci] ?? []);
   if (layarSekarang) lokasi.add(layarSekarang);
   if (lokasi.size) return [...lokasi].join(' · ');
-  return sumber.kunci.startsWith('narasi.') ? 'Penjelasan hasil' : `belum diketahui (kelompok ${namaKelompok(sumber)})`;
+  if (sumber.kunci.startsWith('narasi.')) return 'Penjelasan hasil';
+  const kelompok = namaKelompok(sumber);
+  return kelompok === 'Lainnya' ? 'belum diketahui' : `${kelompok} (layar tepatnya belum diketahui)`;
 }
 
 /** Kalimat dengan nilai contoh (mis. "Ahmad", "1/6"); sisipan tanpa contoh tampil sebagai namanya, rujukan sebagai "rujukan". */
