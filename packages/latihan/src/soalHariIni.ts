@@ -1,0 +1,50 @@
+// Soal hari ini (spec latihan per bab 4.3): memutuskan soal macam apa yang diminta hari ini, bukan soal mana (itu `cari_soal` di server).
+// Menerima: hasil soal pengguna, tingkat+rekap tiap bab, bab sedang dipelajari, tanggal hari ini (zona profil, YYYY-MM-DD).
+// Memutuskan: satu permintaan menurut prioritas pulihkan → menujuMahir → lanjutan. Murni; dipakai server (akun) dan klien (tamu).
+
+import type { Tingkat } from '@waris/content';
+import { aksiDisarankan, type RekapBab, type TingkatBab } from './penguasaan/tingkatBab.js';
+import type { HasilSoal } from './penguasaan/tipe.js';
+
+export type AlasanSoalHariIni = 'pulihkan' | 'menujuMahir' | 'lanjutan';
+export interface PermintaanSoalHariIni { modul: number; tingkat: Tingkat; labelUtama?: string; alasan: AlasanSoalHariIni; kemarin: boolean }
+export interface BabUntukRencana { modul: number; tingkat: TingkatBab; rekap: RekapBab }
+
+const ZONA_BAWAAN = 'Asia/Jakarta';
+const MS_PER_HARI = 86_400_000;
+const TINGKAT_PAHAM: TingkatBab = 2;
+
+export function rencanaSoalHariIni(hasil: readonly HasilSoal[], bab: readonly BabUntukRencana[], babSedang: number, tanggal: string, zona = ZONA_BAWAAN): PermintaanSoalHariIni {
+  return untukPulihkan(hasil, tanggal, zona) ?? untukMenujuMahir(bab) ?? untukLanjutan(bab, babSedang);
+}
+
+// Tanggal kalender di zona profil (en-CA = YYYY-MM-DD).
+const tanggalDi = (iso: string, zona: string) => new Intl.DateTimeFormat('en-CA', { timeZone: zona }).format(new Date(iso));
+const selisihHari = (dari: string, sampai: string) => Math.round((Date.parse(sampai) - Date.parse(dari)) / MS_PER_HARI);
+const waktuSentuh = (soal: HasilSoal) => soal.selesaiPada ?? soal.terakhirDisentuh;
+
+function untukPulihkan(hasil: readonly HasilSoal[], tanggal: string, zona: string): PermintaanSoalHariIni | null {
+  // Soal yang "tidak beres": jawabannya dilihat, atau Periksa salah lalu ditinggal.
+  const kandidat = hasil
+    .filter(soal => soal.predikat === 'dibuka' || (soal.predikat === null && soal.adaPeriksaSalah))
+    .filter(soal => selisihHari(tanggalDi(waktuSentuh(soal), zona), tanggal) >= 1)
+    .sort((a, b) => Date.parse(waktuSentuh(b)) - Date.parse(waktuSentuh(a)));
+  const belumPulih = kandidat.find(soal => !hasil.some(lain => lain.predikat === 'mandiri' && lain.selesaiPada !== null
+    && Date.parse(lain.selesaiPada) > Date.parse(waktuSentuh(soal)) && lain.modul[0] === soal.modul[0] && lain.label[0] === soal.label[0]));
+  if (!belumPulih) return null;
+  return {
+    modul: belumPulih.modul[0]!, tingkat: belumPulih.tingkat, ...(belumPulih.label[0] ? { labelUtama: belumPulih.label[0] } : {}),
+    alasan: 'pulihkan', kemarin: selisihHari(tanggalDi(waktuSentuh(belumPulih), zona), tanggal) === 1,
+  };
+}
+
+function untukMenujuMahir(bab: readonly BabUntukRencana[]): PermintaanSoalHariIni | null {
+  const sasaran = [...bab].sort((a, b) => a.modul - b.modul).find(isi => isi.tingkat === TINGKAT_PAHAM && isi.rekap.adaSoalHitung);
+  return sasaran ? { modul: sasaran.modul, tingkat: 'menengah', alasan: 'menujuMahir', kemarin: false } : null;
+}
+
+function untukLanjutan(bab: readonly BabUntukRencana[], babSedang: number): PermintaanSoalHariIni {
+  const aksi = bab.find(isi => isi.modul === babSedang)?.rekap;
+  const disarankan = aksi ? aksiDisarankan(aksi) : null;
+  return { modul: babSedang, tingkat: disarankan && disarankan !== 'kuis' ? disarankan : 'dasar', alasan: 'lanjutan', kemarin: false };
+}

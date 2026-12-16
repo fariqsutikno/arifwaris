@@ -29,3 +29,4 @@ export * from './penguasaan/rekorWaktu.js';
 export * from './penguasaan/levelPelajar.js';
 export * from './kecakapan/profilKecakapan.js';
 export * from './lencana/index.js';
+export * from './soalHariIni.js';
