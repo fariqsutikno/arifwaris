@@ -330,7 +330,7 @@ Format baris selesai: `- [x] Txxx ... — commit abc1234 · cek: #/rute langkah 
   Keputusan: Default Opus 2026-12-16: cukup judul kolom, tanpa tooltip; tugas ditutup setelah dicek.
 - [x] T093a Periksa langkah 4 dan contoh jadi (PRK-004, PRK-005 sebagian)
   Selesai: f98763e7 · judul babak h3, linimasa berperan daftar, tombol 'Ubah' bernama ('Ubah <babak>'), tinggi sentuh ≥32 px, Esc menutup panel dan fokus kembali ke tombol; pita contoh jadi menyebut judul bagian (bukan 'bagian 5'); contoh 12 memakai nama Khalah/'Ammah (tampil 'Khalah (bibi dari ibu) (Kerabat)'; menghilangkan '(Kerabat)' menunggu cabang saran-web-jurnal karena format.ts bentrok) · cek: #/hitung/<id>/langkah/4 dengan kasus 3 babak → Tab ke Ubah, Esc; #/lab/contoh/12-1-dzawil-arham/<n>. Diksi baru: belajar.contoh_dari_pelajaran_judul.
-- [ ] T093b Sisa PRK-004/PRK-005: pohon mini dilipat di bawah cerita, tombol 'Ubah sendiri di Lab' (jembatan dua arah), teks 'Belum ada ahli waris' di contoh 12, contoh 15-1 murtad
+- [~] T093b Sisa PRK-004/PRK-005: pohon mini dilipat di bawah cerita, tombol 'Ubah sendiri di Lab' (jembatan dua arah), teks 'Belum ada ahli waris' di contoh 12, contoh 15-1 murtad
 - [x] T094a Mafqud via wizard sudah beres; rincian angka di Hasil berlapis (PRK-006, PRK-012 sebagian)
   Selesai: 930e2e9a · PRK-006 sudah beres sebelumnya (T002/LAB-001): ayah hilang dari wizard menghasilkan 5 bagian dan hasil taqdir OK. PRK-012: baris penerima dari dua mayit menulis '16/72 = 9 dari pembagian sebelumnya + 7 dari Budi' · cek: kasus munasakhat → Hasil → baris istri. Diksi baru: hasil.munasakhat.rincian_bagian.
 - [ ] T094b Linimasa dua babak dekat judul Hasil berlapis dan judul 'dibagi ke N orang' (PRK-012 sisa, perlu desain)
