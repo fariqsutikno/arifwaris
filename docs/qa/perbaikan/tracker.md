@@ -727,7 +727,7 @@ Format baris selesai: `- [x] Txxx ... — commit abc1234 · cek: #/rute langkah 
   Sisa [p]: KIN-004 (indikator 'Mencari soal…' pada Acak soal) dan KIN-007 (-webkit-backdrop-filter di gaya/latihan.css): area Latihan; KIN-005 sisa: wizard.css:47 dan lima :has() lain dibiarkan (degradasi aman: ringkasan tampil di HP Firefox ESR).
 - [x] T234 progres.ts:40,62, layar/Hasil.tsx:295-307 (cr / Sinema, suara (narasiSuara.ts:20-31) / Menu "Rekam video" Sinema (iPhone, Firefox, S / Konfigurasi build — KIN-008, KIN-009, KIN-010, KIN-011 — sebagian, commit 43a67848 · cek: tes idAcak (tanpa crypto.randomUUID tetap UUID v4); catat kegiatan pelajaran/kuis lewat http://IP-LAN tidak melempar galat
   Selesai: KIN-008 untuk progres.ts (modul baru apps/web/src/idAcak.ts). Sisa [p]: KIN-008 di layar/Hasil.tsx:303-315 (sesi soal Latihan, area Latihan dan file bentrok jurnal; ganti crypto.randomUUID() dengan idAcak()); KIN-009 (suara 'ada tapi diam': perlu pantau onstart ±1,5 s di narasiSuara.ucapkan dan indikator UI); KIN-010 (petunjuk 'Rekam layar bawaan HP' di Sinema untuk Safari/Firefox: teks dan tata letak baru); KIN-011 (build.target/browserslist: vite.config.ts juga diubah claude/saran-web-jurnal, target es2022 dipilih karena top-level await).
-- [ ] T235 Pembaruan versi + sw.js / Manifest dan metadata / sw.js dan registrasi / #/<rute-tak-dikenal> — PWA-001, PWA-005, PWA-006, PWA-009
+- [~] T235 Pembaruan versi + sw.js / Manifest dan metadata / sw.js dan registrasi / #/<rute-tak-dikenal> — PWA-001, PWA-005, PWA-006, PWA-009
 - [ ] T236 index.html dan manifest / sw.js simpanDari / Header cache / Service worker (sw.js:3) — PWA-010, PWA-011, PWA-012, PWA-013
 
 ## Gelombang 5: Keamanan, PDP, admin, dalil, PWA
