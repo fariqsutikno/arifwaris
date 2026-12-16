@@ -8,12 +8,13 @@ import { SesiKuis } from './KuisKonsep';
 
 interface Props {
   paket?: string | undefined;
+  lanjut?: boolean | undefined;
   kasusSekarang: Kasus | null;
   saatKerjakan: (soal: SoalHitung) => void;
 }
 
-export function Latihan({ paket, kasusSekarang, saatKerjakan }: Props) {
+export function Latihan({ paket, lanjut, kasusSekarang, saatKerjakan }: Props) {
   // Saat mengerjakan satu paket kuis, halaman fokus ke soal: tanpa hero Latihan.
-  if (paket) return <SesiKuis key={paket} paket={paket} />;
+  if (paket) return <SesiKuis key={paket} paket={paket} lanjut={lanjut ?? false} />;
   return <HalamanLatihan kasusSekarang={kasusSekarang} saatKerjakan={saatKerjakan} />;
 }

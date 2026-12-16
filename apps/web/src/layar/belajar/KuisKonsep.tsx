@@ -6,7 +6,7 @@
 
 import { putar } from '../../suara';
 import { useEffect, useRef, useState } from 'react';
-import { JUDUL_BAB, type SoalHitung, type SoalKuis } from '@waris/content';
+import { JUDUL_BAB, MODUL_DARI_BAB_KB, type SoalHitung, type SoalKuis } from '@waris/content';
 import { daftarSoalKuis } from '../../konten/sumber';
 import { bacaPilihan, catatAktivitas, simpanPilihan } from '../../preferensi';
 import { bacaRekorPaket, catatLatihan, simpanSkorPaket } from '../../progres';
@@ -18,6 +18,7 @@ import { usePenjaga } from '../../ui/Penjaga';
 import { hurufPilihan, KartuSoalKuis, PembahasanTambahan, type ModePembahasan } from './KartuSoalKuis';
 import { Sebaris } from './Sebaris';
 import { bacaPaketCampur, soalKuisCampur } from '../latihanSoal/paketKuis';
+import { bacaSesiKuisTertunda, catatSesiKuisSelesai, hapusSesiKuisTertunda, simpanSesiKuisTertunda } from '../latihanSoal/sesiKuisLokal';
 import { angka, t } from '../../terjemah';
 
 /** Kelompokkan per bab KB, urut nomor bab. */
@@ -78,18 +79,35 @@ export const judulTopik = (bab: number) => (JUDUL_BAB[bab] ?? '').replace(/\s*\(
 
 type Tahap = 'awal' | 'mengerjakan' | 'hasil';
 
-export function SesiKuis({ paket }: { paket: string }) {
-  const [daftarSoal, setDaftarSoal] = useState(() => soalPaket(paket));
-  const [tahap, setTahap] = useState<Tahap>('awal');
-  const [mode, setMode] = useState<ModePembahasan>(() => (bacaPilihan(KUNCI_MODE) === 'akhir' ? 'akhir' : 'langsung'));
-  const [posisi, setPosisi] = useState(0);
+/** Kuis bab = paket satu bab KB utuh; hanya itu yang punya modul terkunci (spec 2026-12-13 §2.4). */
+export const modulTerkunciPaket = (paket: string): number | null => {
+  const cocok = /^bab-(\d+)$/.exec(paket);
+  return cocok ? MODUL_DARI_BAB_KB[Number(cocok[1])] ?? null : null;
+};
+
+/** Sesi tertunda paket ini yang soalnya masih dikenal; selain itu null (mulai baru). */
+function pulihkanSesi(paket: string) {
+  const sesi = bacaSesiKuisTertunda().find(lama => lama.paket === paket);
+  const semua = daftarSoalKuis();
+  const soal = sesi?.kodeSoal.map(kode => semua.find(isi => isi.kode === kode));
+  return sesi && soal?.every((isi): isi is SoalKuis => isi !== undefined) ? { sesi, soal } : null;
+}
+
+export function SesiKuis({ paket, lanjut = false }: { paket: string; lanjut?: boolean }) {
+  const pulih = useRef(lanjut ? pulihkanSesi(paket) : null).current;
+  const [daftarSoal, setDaftarSoal] = useState(() => pulih?.soal ?? soalPaket(paket));
+  const [tahap, setTahap] = useState<Tahap>(pulih ? 'mengerjakan' : 'awal');
+  const [mode, setMode] = useState<ModePembahasan>(() => pulih?.sesi.mode ?? (bacaPilihan(KUNCI_MODE) === 'akhir' ? 'akhir' : 'langsung'));
+  const [idSesi, setIdSesi] = useState(() => pulih?.sesi.idSesi ?? crypto.randomUUID());
+  const [posisi, setPosisi] = useState(pulih?.sesi.posisi ?? 0);
   const [capaian, setCapaian] = useState<Capaian | null>(null);
   // Sesi "ulangi yang salah" hanya melatih; nilai terbaik paket tidak disentuh.
   const [ulangiSalah, setUlangiSalah] = useState(false);
   // Indeks = nomor soal; kosong = belum dijawab.
-  const [pilihan, setPilihan] = useState<Array<number | undefined>>([]);
+  const [pilihan, setPilihan] = useState<Array<number | undefined>>(() => pulih?.sesi.pilihan.map(isi => isi ?? undefined) ?? []);
   const judul = judulPaket(paket);
-  const [batasWaktu, setBatasWaktu] = useState<number | null>(null);
+  // Mode ujian yang dilanjutkan mendapat waktu penuh lagi (USULAN: sisa waktu tidak disimpan).
+  const [batasWaktu, setBatasWaktu] = useState<number | null>(() => (pulih?.sesi.mode === 'akhir' ? Date.now() + durasiUjian(pulih.soal.length) * 1000 : null));
   const saatWaktuHabis = useRef<() => void>(() => {});
   const sisaDetik = useHitungMundur(tahap === 'mengerjakan' ? batasWaktu : null, () => saatWaktuHabis.current());
 
@@ -101,6 +119,15 @@ export function SesiKuis({ paket }: { paket: string }) {
     labelPergi: t('latihan.keluar'),
   });
 
+  // Sesi yang sedang dikerjakan tersimpan di perangkat supaya muncul di kartu Lanjutkan (sesi "ulangi yang salah" tidak).
+  useEffect(() => {
+    if (tahap !== 'mengerjakan' || ulangiSalah) return;
+    simpanSesiKuisTertunda({
+      idSesi, paket, modulTerkunci: modulTerkunciPaket(paket), mode, kodeSoal: daftarSoal.map(soal => soal.kode),
+      pilihan: daftarSoal.map((_soal, urutan) => pilihan[urutan] ?? null), posisi, diubahPada: Date.now(),
+    });
+  }, [tahap, ulangiSalah, idSesi, paket, mode, daftarSoal, pilihan, posisi]);
+
   if (daftarSoal.length === 0) return <p role="alert">{t('latihan.kuis_ini_tidak_ada')} <a href={tautanLatihan('kuis')}>{t('latihan.kembali_ke_daftar_kuis')}</a></p>;
 
   const mulai = (modeBaru: ModePembahasan) => {
@@ -110,6 +137,7 @@ export function SesiKuis({ paket }: { paket: string }) {
     setPosisi(0);
     setPilihan([]);
     setBatasWaktu(modeBaru === 'akhir' ? Date.now() + durasiUjian(daftarSoal.length) * 1000 : null);
+    setIdSesi(crypto.randomUUID());
     setUlangiSalah(false);
     setTahap('mengerjakan');
   };
@@ -173,8 +201,17 @@ export function SesiKuis({ paket }: { paket: string }) {
   // Penilaian dicatat saat sesi diselesaikan, karena di mode ujian jawaban masih bisa diganti sampai saat itu.
   const selesaikan = () => {
     putar('selesai', 'belajar');
-    daftarSoal.forEach((soalIni, urutan) => catatLatihan('kuis', soalIni.kode, pilihan[urutan] === soalIni.indeksBenar, pilihan[urutan] ?? null));
+    // Jawaban membawa sesinya (kejadian kuis server); sesi "ulangi yang salah" hanya melatih, tidak jadi sesi.
+    const sesiServer = ulangiSalah ? undefined : { id: idSesi, kodePaket: paket, modulTerkunci: modulTerkunciPaket(paket), jumlahSoal: daftarSoal.length, mode, tutup: true };
+    daftarSoal.forEach((soalIni, urutan) => catatLatihan('kuis', soalIni.kode, pilihan[urutan] === soalIni.indeksBenar, pilihan[urutan] ?? null, sesiServer));
     const skor = `${benarSejauhIni}/${daftarSoal.length}`;
+    if (!ulangiSalah) {
+      hapusSesiKuisTertunda(paket);
+      catatSesiKuisSelesai({
+        id: idSesi, paket, modulTerkunci: modulTerkunciPaket(paket), mode, jumlah: daftarSoal.length, benar: benarSejauhIni, selesai: Date.now(),
+        jawaban: daftarSoal.map((soalIni, urutan) => ({ kode: soalIni.kode, pilihan: pilihan[urutan] ?? null })),
+      });
+    }
     if (ulangiSalah) {
       setCapaian(null);
     } else {
