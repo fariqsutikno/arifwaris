@@ -355,7 +355,10 @@ Format baris selesai: `- [x] Txxx ... — commit abc1234 · cek: #/rute langkah 
   Selesai: 92b74be7 · stem 14-5 (2), 12-4, 13-3, 15-2, 15-3 jadi kalimat tanya lengkap; 10-1 mendefinisikan unit saudara; 7-1 mendefinisikan simpanan; 1-4 punya paragraf gono-gini + KHI 96-97 (kalimat dari docs/kb/19 baris 36-37, ditandai 'hukum positif, bukan fikih'). Kelas D sudah didefinisikan di 13-3.
 - [x] T101a Glosarium modul 12-15 dan tooltip (BLJ-027)
   Selesai: 553ce849, c7d38b1d, 70001e82 · docs/kb/15_glosarium.md + gharqa, tharif, taqdir, laqith, sabq, jihah (arti awam dari bab 13a-13d, 14, 05) dan sinonim 'khuntsa'; tooltip pertama per pelajaran di modul 12-15 (12 pelajaran tanpa tooltip kini punya). Tes content hijau, materi:cek 0 peringatan. Catatan: padanan Arab entri baru perlu dicek pemilik.
-- [~] T101b Angka hasil contoh `kasus-berkas` tak tampil di teks, contoh dipakai ulang (BLJ-028; 20 pelajaran, tabel angka per pelajaran dicocokkan ke engine)
+- [x] T101b Angka hasil contoh `kasus-berkas` tak tampil di teks, contoh dipakai ulang (BLJ-028; 20 pelajaran, tabel angka per pelajaran dicocokkan ke engine)
+  Selesai (sebagian): a357c5e9 · cek: #/belajar/12-1-dzawil-arham: di bagian contoh tampil tabel faraidh (angka dari engine). Sisa → T101c.
+- [!] T101c Tabel angka contoh berkas munasakhat (11-x), taqdir (13-x, 14-1..4, 14-7) dan gharqa (14-5/14-6) di pelajaran, serta contoh yang dipakai ulang (12-1..12-4 satu berkas, 13-x satu berkas)
+  Keputusan: hasil non-biasa tidak bisa memakai tabel faraidh biasa. Usul: tabel ringkas "Penerima · bagian akhir" (munasakhat: dari jami'ah; taqdir: bagian pasti + ditahan; gharqa: per keadaan). Setuju bentuk itu? Soal contoh dipakai ulang: perlu berkas kasus baru per pelajaran (konten oleh GPT), atau cukup diberi tahu "contoh yang sama dengan pelajaran X"?
 - [x] T102a Tabel pelajaran di HP (BLJ-034, BLJ-035)
   Selesai: 7a468101 · kolom 'Per orang' disembunyikan awalnya di tabel contoh pelajaran bila semua kelompok satu orang; tabel dipadatkan ≤480 px · cek: 390 px #/belajar/8-1-ke-rupiah: tabel muat (274/276 px), kolom Nominal terlihat; 9-1 sama; 5-1 285/276; tabel dengan kelompok bersama tetap 324/276 (kolom Per orang perlu).
 - [ ] T102b Pohon mini hanya-baca di blok contoh dan Simulasi 55 pelajaran, peraga di 11.x-14.x (BLJ-036, BLJ-037; fitur baru, butuh rancangan)
