@@ -413,7 +413,7 @@ Format baris selesai: `- [x] Txxx ... — commit abc1234 · cek: #/rute langkah 
   Keputusan: Default Opus 2026-12-16: hanya buang nomor bab, 'KB', dan kode R dari teks `alasan` (kode tetap di refs); 'belum diatur KB [SYF]' → 'belum ada aturannya di aplikasi ini untuk madzhab Syafi'i'; kata lain tidak diubah; diff ditinjau Opus.
 - [x] T122a Pintu masuk Lab (hero #/hitung) dan pesan Lab — CPY-043 — commit fe743c3a · cek: #/hitung hero 'Ruang untuk mencoba simulasi hitung waris…'; tak ada 'nggak/nyoba/waduh' di Lab
   Teks gaul diganti ke register baku. Sembilan di antaranya (waduh, bentar, file-nya, nyoba, urutin, dst., plus 3 teks edukasi) ternyata sudah diganti di claude/saran-web-jurnal: versi saya dikembalikan agar merge bersih, jadi pakai versi branch itu. Sisa milik commit ini: 'Nemu yang janggal?' dan 'Nemu masalah? Laporkan'. Belum ada tes diksi yang menolak daftar kata gaul.
-- [ ] T122b 🧠 Penjelasan hasil, kalimat > 25 kata — CPY-039
+- [~] T122b 🧠 Penjelasan hasil, kalimat > 25 kata — CPY-039
   Keputusan: sepuluh teks (`narasi.dzawil_arham.pembuka` 33 kata, `narasi.gharqa.metode.tilad` 32, dst.) berisi kalimat hukum; memecahnya memuat kalimat baru. Usul: pemilik/GPT memecah per kalimat tanpa mengubah isi, lalu saya tambah uji panjang kalimat. Setuju?
   Keputusan: Default Opus 2026-12-16: pecah hanya di batas klausa yang sudah ada; istilah dan isi tidak diganti (kata sambung boleh disesuaikan); tambah uji panjang kalimat; diff ditinjau Opus.
 - [x] T123 Awal Lab dan awal wizard (Siapa nama almarhum) — CPY-044 (wizard saja) — commit fe743c3a · cek: #/hitung → Mulai kasus baru: catatan 'Semoga Allah merahmati almarhum atau almarhumah…' + tautan Tutup; ditutup sekali tidak muncul lagi
