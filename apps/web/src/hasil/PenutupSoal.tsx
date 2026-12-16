@@ -20,6 +20,7 @@ export function PenutupSoal({ predikat, kolomMandiri, kolomTotal, namaKasus, det
   return (
     <div className="penutup-soal" role="status">
       <p><Tebal teks={kalimat} /></p>
+      {/* USULAN spec 2026-12-13 §6: mockup belum menggambar penutup; baris waktu ini usulan, boleh diganti pemilik. */}
       {detik !== undefined && <p>{t('hitung.selesai.waktumu', { waktu: teksMenitDetik(detik) })}</p>}
       {namaKasus.map(nama => {
         const istilah = NAMA_KASUS[nama]();
