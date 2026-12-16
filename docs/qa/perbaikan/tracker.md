@@ -793,7 +793,7 @@ Format baris selesai: `- [x] Txxx ... — commit abc1234 · cek: #/rute langkah 
 
 ## Gelombang 5: Keamanan, PDP, admin, dalil, PWA
 
-- [ ] T237 catat-percobaan jalur kuis/pelajaran, ai-bant / Kasus dibagikan / impor JSON / SQL peringkat_minggu → push "peringkat_pekan" — SEC-004, SEC-005, SEC-006
+- [~] T237 catat-percobaan jalur kuis/pelajaran, ai-bant / Kasus dibagikan / impor JSON / SQL peringkat_minggu → push "peringkat_pekan" — SEC-004, SEC-005, SEC-006
 - [ ] T238 Edge catat-percobaan, amin / atur_persetujuan, revisiSoal / Grant tabel, Auth, hapus-akun — SEC-007, SEC-008, SEC-009
 - [ ] T239 tautan_bagikan_tersedia, papan anon, CORS / papan_peringkat / Retensi data (semua tabel) — SEC-010, SEC-011, SEC-014
 - [ ] T240 🧠 Tulis langsung pengguna (riwayat_hitung, pref / Streak/XP hari aktif / progres_belajar, progres_latihan (server) dan — SEC-015, SEC-016, SEC-017
