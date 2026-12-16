@@ -840,7 +840,7 @@ Format baris selesai: `- [x] Txxx ... — commit abc1234 · cek: #/rute langkah 
   Selesai: ADM-034 (tab JSON memakai KODE_MENTAH_TERSEDIA = import.meta.env.DEV), ADM-035, ADM-036 (rute tidakAda; #/entri/xyz kini kalimat awam + tautan Beranda).
 - [x] T262 Aksi non-admin pada rute admin / Ajuan saya, lebar 390 / Pesan galat — ADM-037, ADM-038, ADM-039 — commit 1036a9b5, 9089ccb8 · cek: non-admin buka #/peran: "Khusus admin" + tautan Beranda; 👀 #/ajuan di 390: tab membungkus (h-auto flex-wrap), tak ada scroll samping
   Selesai: ADM-037, ADM-038 (👀 belum diukur di layar: portal butuh login), ADM-039 (galat berkode Postgres/PostgREST jadi kalimat umum; timeout dan uuid tidak sah diterjemahkan).
-- [x] T263 Panduan konten / Aksi massal / Seluruh portal — ADM-040, ADM-041, ADM-042 — commit 9089ccb8 + commit sesudahnya · cek: portal: pilih >1 entri → aksi massal menampilkan "Memproses 3/10…" dan galat per baris
+- [x] T263 Panduan konten / Aksi massal / Seluruh portal — ADM-040, ADM-041, ADM-042 — commit ee2c2e70 · cek: portal: pilih >1 entri → aksi massal menampilkan "Memproses 3/10…" dan galat per baris
   Sebagian: ADM-041 (kemajuan + galat per baris; tombol batal belum), ADM-040 hanya nomor bab internal dibuang; satu sumber panduan.ts vs docs/panduan-tim-keilmuan.md belum (perlu keputusan format: impor md atau tulis ulang). ADM-042 💡 tidak dikerjakan.
 - [ ] T264 🧠 Editor & antrean / Kelola peran / Pengaturan — ADM-043, ADM-044, ADM-045
 - [ ] T265 🧠 Gaya / Konten data / Antrean/ daftar/riwayat — ADM-046, ADM-047, ADM-048
