@@ -11094,7 +11094,7 @@
   {
    "kunci": "hitung.orang_tua_leluhur",
    "halaman": "hitung",
-   "id": "Orang tua & leluhur",
+   "id": "Orang tua dan leluhur",
    "ar": "الأصول",
    "versiTerbit": 544
   },
@@ -11437,7 +11437,7 @@
   {
    "kunci": "hitung.saudara_kerabat",
    "halaman": "hitung",
-   "id": "Saudara & kerabat",
+   "id": "Saudara dan kerabat",
    "ar": "الحواشي",
    "versiTerbit": 590
   },
@@ -11920,7 +11920,7 @@
   {
    "kunci": "hitung.total_harta",
    "halaman": "hitung",
-   "id": "Total harta",
+   "id": "Harta peninggalan",
    "ar": "مجموع التركة",
    "versiTerbit": 662
   },
@@ -12102,7 +12102,7 @@
   {
    "kunci": "hitung.yang_akan_dibagi",
    "halaman": "hitung",
-   "id": "Yang akan dibagi",
+   "id": "Harta yang dibagi",
    "ar": "ما يقسم",
    "versiTerbit": 688
   },
@@ -13516,7 +13516,7 @@
   {
    "kunci": "akun.streak_dan_xp",
    "halaman": "akun",
-   "id": "Streak & XP",
+   "id": "Streak dan XP",
    "ar": null,
    "versiTerbit": 873
   },
@@ -23568,7 +23568,7 @@
   {
    "kunci": "hasil.harta_dibagi",
    "halaman": "hasil",
-   "id": "Harta dibagi",
+   "id": "Harta yang dibagi",
    "ar": null,
    "versiTerbit": 873
   },
@@ -23631,7 +23631,7 @@
   {
    "kunci": "hasil.diterima_jumlah_penerima",
    "halaman": "hasil",
-   "id": "Diterima {jumlah} penerima",
+   "id": "Diterima {jumlah} ahli waris",
    "ar": null,
    "versiTerbit": 873
   },
@@ -23729,7 +23729,7 @@
   {
    "kunci": "hasil.ringkas_ahli_waris",
    "halaman": "hasil",
-   "id": "{penerima} penerima · {tidak} tidak mendapat",
+   "id": "{penerima} ahli waris mendapat bagian · {tidak} tidak mendapat",
    "ar": null,
    "versiTerbit": 873
   },
@@ -23974,7 +23974,7 @@
   {
    "kunci": "hasil.munasakhat.yang_dibagi_isi",
    "halaman": "hasil",
-   "id": "harta {nama}, langsung ke {jumlah} penerima di bawah, sekali saja.",
+   "id": "harta {nama}, langsung ke {jumlah} ahli waris di bawah, sekali saja.",
    "ar": null,
    "versiTerbit": 873
   },
@@ -29924,7 +29924,7 @@
   {
    "kunci": "belajar.tahap_harta",
    "halaman": "belajar",
-   "id": "Harta bersih",
+   "id": "Harta yang dibagi",
    "ar": null,
    "versiTerbit": 873
   },
@@ -32507,7 +32507,7 @@
   {
    "kunci": "hasil.ringkas_ahli_waris_semua",
    "halaman": "hasil",
-   "id": "{penerima} penerima",
+   "id": "{penerima} ahli waris",
    "ar": null,
    "versiTerbit": 873
   },

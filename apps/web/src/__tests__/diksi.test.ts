@@ -39,6 +39,18 @@ test('setiap kunci diksi di kode ada di snapshot', () => {
   expect([...KUNCI_T].filter(kunci => !ada.has(kunci))).toEqual([]);
 });
 
+// CPY-018/CPY-023: register baku. Kunci di KUNCI_MENUNGGU masih bergaul di branch ini dan sudah diganti di claude/saran-web-jurnal; kosongkan daftar setelah branch itu digabung.
+const KATA_TERLARANG = /\b(hutang|nggak|gampang|anda|nyoba|nebak|ngapain|waduh|bentar|banget)\b|&/i;
+const KUNCI_MENUNGGU = new Set(['hitung.bentar_masih_ada_yang_perlu_diisi', 'hitung.habis_ini_ngapain', 'hitung.kamu_belum_nyoba_jawab_sama_sekali', 'hitung.ada_angka_yang_nggak_bulat_dibulatkan', 'hitung.file_nya_nggak_bisa_dibuka_pesan', 'hitung.semua_jawaban_langsung_kebuka_kamu_nggak', 'hitung.waduh_ada_yang_nggak_beres_di']);
+
+test('teks diksi memakai register baku: tanpa kata gaul, "hutang", "Anda", atau "&"', () => {
+  const kena = snapshotTerpasang().diksi
+    .filter(d => !d.kunci.startsWith('narasi.arab.') && !KUNCI_MENUNGGU.has(d.kunci))
+    .filter(d => KATA_TERLARANG.test(d.id.replace(/\{[a-z0-9_]+\}/g, '')))
+    .map(d => `${d.kunci}: ${d.id}`);
+  expect(kena).toEqual([]);
+});
+
 test('setiap teksEdukasi di kode ada di snapshot', () => {
   const ada = new Set(snapshotTerpasang().konten.filter(b => b.jenis === 'teks_edukasi').map(b => b.slug));
   expect([...SLUG_EDUKASI].filter(slug => !ada.has(slug))).toEqual([]);

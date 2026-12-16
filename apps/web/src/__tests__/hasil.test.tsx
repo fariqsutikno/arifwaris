@@ -200,13 +200,13 @@ describe('layar hasil', () => {
   it('hero mode hitung memuat statistik; mode belajar yang masih menebak menyembunyikannya; body diberi penanda halaman', () => {
     const { unmount } = render(<Uji awal={prototipe()} />);
     const hero = document.querySelector('.hero-hasil')!;
-    expect(hero.textContent).toMatch(/Harta dibagi/);
+    expect(hero.textContent).toMatch(/Harta yang dibagi/);
     expect(hero.textContent).not.toMatch(/Penerima/);
     expect(document.body.classList.contains('layar-hasil')).toBe(true);
     unmount();
     expect(document.body.classList.contains('layar-hasil')).toBe(false);
     render(<Uji awal={prototipe()} tujuan="belajar" />);
-    expect(document.querySelector('.hero-hasil')!.textContent).not.toMatch(/Harta dibagi/);
+    expect(document.querySelector('.hero-hasil')!.textContent).not.toMatch(/Harta yang dibagi/);
   });
 
   it('pohon di ubin pohon & tabel; layar penuh menutup dengan Escape', () => {
