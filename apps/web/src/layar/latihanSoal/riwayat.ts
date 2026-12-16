@@ -3,6 +3,7 @@
 // Akun memasok baris dari server dengan bentuk yang sama (`BarisRiwayat`).
 
 import type { Tingkat } from '@waris/content';
+import type { BarisRiwayatServer } from '@waris/data';
 import { ringkasWaktu, type PredikatSoal } from '@waris/latihan';
 
 /** `belum` = ada isian, belum benar dan belum dibuka. */
@@ -43,16 +44,40 @@ export function susunRiwayat(masukan: MasukanRiwayat): BarisRiwayat[] {
     const info = masukan.infoSoal(kode);
     if (info && !masukan.progres[kode] && isian.terisi > 0) hitung.push({ jenis: 'hitung', kode, ...info, hasil: 'belum', detik: isian.detikAktif ?? null, waktu: isian.diubahPada, rekor: false });
   }
-  const berwaktu = hitung.filter(baris => baris.hasil === 'mandiri').map(baris => ({ modul: baris.modul, tingkat: baris.tingkat, predikat: 'mandiri' as const, detikAktif: baris.detik, selesaiPada: new Date(baris.waktu).toISOString() }));
-  for (const baris of hitung) {
-    baris.rekor = baris.hasil === 'mandiri' && baris.detik !== null
-      && baris.modul.some(modul => ringkasWaktu(berwaktu, modul, baris.tingkat)?.rekor === baris.detik);
-  }
   const kuis: BarisKuis[] = masukan.sesiKuis.map(sesi => ({
     jenis: 'kuis', id: sesi.id, paket: sesi.paket, modul: sesi.modulTerkunci, jumlah: sesi.jumlah,
     persen: sesi.jumlah > 0 ? Math.floor((sesi.benar * 100) / sesi.jumlah) : 0, waktu: sesi.selesai,
   }));
-  return [...hitung, ...kuis].sort((a, b) => b.waktu - a.waktu);
+  return urutkan(tandaiRekor([...hitung, ...kuis]));
+}
+
+const urutkan = (baris: BarisRiwayat[]): BarisRiwayat[] => baris.sort((a, b) => b.waktu - a.waktu);
+
+/** Rekor = waktu tercepat soal mandiri per bab dan tingkat; soal berlabel beberapa bab ikut rekor tiap babnya. */
+function tandaiRekor(baris: BarisRiwayat[]): BarisRiwayat[] {
+  const hitung = baris.filter((item): item is BarisHitung => item.jenis === 'hitung');
+  const berwaktu = hitung.filter(item => item.hasil === 'mandiri').map(item => ({ modul: item.modul, tingkat: item.tingkat, predikat: 'mandiri' as const, detikAktif: item.detik, selesaiPada: new Date(item.waktu).toISOString() }));
+  for (const item of hitung) {
+    item.rekor = item.hasil === 'mandiri' && item.detik !== null && item.modul.some(modul => ringkasWaktu(berwaktu, modul, item.tingkat)?.rekor === item.detik);
+  }
+  return baris;
+}
+
+/** Baris server → baris riwayat; sesi kuis server tak membawa kode paket (kosong). */
+function dariServer(baris: BarisRiwayatServer): BarisRiwayat {
+  const waktu = Date.parse(baris.waktu) || 0;
+  if (baris.jenis === 'kuis') return { jenis: 'kuis', id: baris.soalId, paket: '', modul: baris.modul[0] ?? null, jumlah: baris.jumlahSoal ?? 0, persen: baris.persen ?? 0, waktu };
+  return { jenis: 'hitung', kode: baris.soalId, modul: baris.modul, tingkat: baris.tingkat ?? 'dasar', hasil: baris.predikat ?? 'belum', detik: baris.detikAktif, waktu, rekor: false };
+}
+
+/** Server tetap penentu (spec §10.2): baris server menggantikan baris perangkat dengan kunci sama; yang belum tersinkron tetap tampil. */
+export function gabungRiwayat(perangkat: readonly BarisRiwayat[], server: readonly BarisRiwayatServer[]): BarisRiwayat[] {
+  const kunci = (item: BarisRiwayat) => (item.jenis === 'hitung' ? `h:${item.kode}` : `k:${item.id}`);
+  const dariServerSemua = server.map(dariServer);
+  const adaDiServer = new Set(dariServerSemua.map(kunci));
+  // Rekor hitungan perangkat dibuang dulu: ditandai ulang atas gabungan.
+  const sisaPerangkat = perangkat.filter(item => !adaDiServer.has(kunci(item))).map(item => (item.jenis === 'hitung' ? { ...item, rekor: false } : item));
+  return urutkan(tandaiRekor([...dariServerSemua, ...sisaPerangkat]));
 }
 
 export interface SaringanRiwayat { jenis: 'semua' | 'hitung' | 'kuis'; hasil: 'semua' | 'jawaban' | 'petunjuk' | 'belum'; bab: number | null }
