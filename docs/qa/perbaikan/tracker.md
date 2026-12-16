@@ -571,9 +571,10 @@ Format baris selesai: `- [x] Txxx ... — commit abc1234 · cek: #/rute langkah 
   Keputusan: GAY-026 (podium tiga teratas di hero Peringkat) dan GAY-027 (kartu 'Intinya' lima butir di Privasi/Syarat; isinya klaim hukum/privasi perlu redaksi yang disetujui). Mau dikerjakan? Untuk 027 tolong beri/setujui lima butirnya.
   Sebagian: GAY-025 selesai (9c64f763, tepi confetti dibuang). Sisa GAY-026, GAY-027 (💡).
   Keputusan: Default Opus 2026-12-16 untuk GAY-026: podium tidak dikerjakan. GAY-027 tetap menunggu lima butir dari pemilik.
-- [~] T153 🧠 Satu halaman "Tentang" / Komponen Pesan / Dialog "Ubah …" dari menu simpul pohon — GAY-028, GAY-029, GAY-030
+- [x] T153 🧠 Satu halaman "Tentang" / Komponen Pesan / Dialog "Ubah …" dari menu simpul pohon — GAY-028, GAY-029, GAY-030
   Keputusan: GAY-028 halaman 'Tentang' baru (kaki global + tautan Privasi/Syarat/Peringkat/Lapor): perlu? GAY-029 sudah sebagian (Pesan di #/k/ dan contoh tak valid memakai kartu ikon + satu pil; TanyaJawab/Peringkat belum). GAY-030: dialog konfirmasi menaruh Batal (fokus awal, primer) dan lanjut sekunder dengan sengaja demi aman; balik jadi Simpan primer, Batal tautan, fokus awal tetap Batal? (sekeluarga T161-T164)
   Keputusan: Default Opus 2026-12-16: GAY-028 tidak dibuat (kaki global sudah memuat tautan); GAY-029 lanjut ke TanyaJawab/Peringkat; GAY-030 tetap (Batal fokus awal).
+  Selesai: 790c7161 · cek: #/tanya-jawab/tidak-ada: kartu ikon + pil "Semua kasus" (bukan teks polos). GAY-028 tidak dibuat dan GAY-030 tetap sesuai default Opus; pesan inline papan Peringkat tetap (bukan halaman penuh).
 - [ ] T154 Chip harta di Periksa (.jeda .harta), chip or / Ubin Lab (.ubin-h.mint), pratinjau bagikan, u / Hero Beranda, Belajar, Materi, Lab, Wizard, L — GAY-031, GAY-032, GAY-033
   Sebagian: GAY-031 sudah beres (--aksen-tua ada di token.css). GAY-032 selesai (fbcc3752: token --mint, --ink-soft di token.css, fallback hex dibuang di tabelLatihan.css). Sisa GAY-033 (gradien hero 11 salinan, 8 berkas termasuk komponen.css; variasi titik henti perlu keputusan visual).
 - [ ] T155 Benar/berhasil di Latihan, Periksa, keluarga, / CSS global — GAY-034, GAY-035, GAY-036
