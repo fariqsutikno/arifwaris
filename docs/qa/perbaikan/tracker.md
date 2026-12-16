@@ -793,7 +793,9 @@ Format baris selesai: `- [x] Txxx ... — commit abc1234 · cek: #/rute langkah 
 
 ## Gelombang 5: Keamanan, PDP, admin, dalil, PWA
 
-- [~] T237 catat-percobaan jalur kuis/pelajaran, ai-bant / Kasus dibagikan / impor JSON / SQL peringkat_minggu → push "peringkat_pekan" — SEC-004, SEC-005, SEC-006
+- [x] T237 catat-percobaan jalur kuis/pelajaran, ai-bant / Kasus dibagikan / impor JSON / SQL peringkat_minggu → push "peringkat_pekan" — SEC-004, SEC-005, SEC-006 — sebagian, commit 6af41ab3 + 2129c3d7 · cek: impor berkas kasus dengan harta 25 digit atau >100 orang ditolak dengan pesan 'tidak bisa dibuka'
+  Selesai: SEC-005 (batas 24 digit uang, 100 orang, 80 huruf nama; Object.hasOwn + defineProperty untuk id seperti constructor/__proto__; tes batasBerkas.test.ts; mesin di Web Worker tidak dikerjakan), SEC-004 ai-bantu (plafon 150 panggilan/hari untuk semua panggilan, termasuk gagal; edge function belum dideploy), SEC-006 (sudah beres di kode: migrasi 20261211000001 memakai join profil.ikut_papan_peringkat; 👀 pemilik cek pg_get_functiondef(peringkat_minggu) di produksi).
+  Sisa [p]: SEC-004 catat-percobaan (batas laju jalur kuis/pelajaran; supabase/functions/catat-percobaan juga diubah claude/latihan-t0), plafon global koin AMIN (butuh keputusan bisnis).
 - [ ] T238 Edge catat-percobaan, amin / atur_persetujuan, revisiSoal / Grant tabel, Auth, hapus-akun — SEC-007, SEC-008, SEC-009
 - [ ] T239 tautan_bagikan_tersedia, papan anon, CORS / papan_peringkat / Retensi data (semua tabel) — SEC-010, SEC-011, SEC-014
 - [ ] T240 🧠 Tulis langsung pengguna (riwayat_hitung, pref / Streak/XP hari aktif / progres_belajar, progres_latihan (server) dan — SEC-015, SEC-016, SEC-017
