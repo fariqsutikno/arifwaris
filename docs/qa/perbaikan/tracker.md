@@ -571,7 +571,7 @@ Format baris selesai: `- [x] Txxx ... — commit abc1234 · cek: #/rute langkah 
   Keputusan: GAY-026 (podium tiga teratas di hero Peringkat) dan GAY-027 (kartu 'Intinya' lima butir di Privasi/Syarat; isinya klaim hukum/privasi perlu redaksi yang disetujui). Mau dikerjakan? Untuk 027 tolong beri/setujui lima butirnya.
   Sebagian: GAY-025 selesai (9c64f763, tepi confetti dibuang). Sisa GAY-026, GAY-027 (💡).
   Keputusan: Default Opus 2026-12-16 untuk GAY-026: podium tidak dikerjakan. GAY-027 tetap menunggu lima butir dari pemilik.
-- [ ] T153 🧠 Satu halaman "Tentang" / Komponen Pesan / Dialog "Ubah …" dari menu simpul pohon — GAY-028, GAY-029, GAY-030
+- [~] T153 🧠 Satu halaman "Tentang" / Komponen Pesan / Dialog "Ubah …" dari menu simpul pohon — GAY-028, GAY-029, GAY-030
   Keputusan: GAY-028 halaman 'Tentang' baru (kaki global + tautan Privasi/Syarat/Peringkat/Lapor): perlu? GAY-029 sudah sebagian (Pesan di #/k/ dan contoh tak valid memakai kartu ikon + satu pil; TanyaJawab/Peringkat belum). GAY-030: dialog konfirmasi menaruh Batal (fokus awal, primer) dan lanjut sekunder dengan sengaja demi aman; balik jadi Simpan primer, Batal tautan, fokus awal tetap Batal? (sekeluarga T161-T164)
   Keputusan: Default Opus 2026-12-16: GAY-028 tidak dibuat (kaki global sudah memuat tautan); GAY-029 lanjut ke TanyaJawab/Peringkat; GAY-030 tetap (Batal fokus awal).
 - [ ] T154 Chip harta di Periksa (.jeda .harta), chip or / Ubin Lab (.ubin-h.mint), pratinjau bagikan, u / Hero Beranda, Belajar, Materi, Lab, Wizard, L — GAY-031, GAY-032, GAY-033
