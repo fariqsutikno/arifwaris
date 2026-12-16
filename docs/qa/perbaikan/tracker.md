@@ -685,7 +685,7 @@ Format baris selesai: `- [x] Txxx ... — commit abc1234 · cek: #/rute langkah 
 - [x] T217 🧠 Kuis: dialog Dalil, Soal berikutnya / Tabel isian di 390 — LAT-032, LAT-033 — commit 02ee188a · cek: kuis: buka lembar Dalil lalu Esc → fokus kembali ke chip Dalil
   Catatan: LAT-033 (tabel isian 390: kolom nama sticky menutup select) → T217a; LAT-032 bagian 'fokus ke judul soal baru' belum
 - [ ] T217a LAT-033 (kolom nama sticky menutup select di 390), LAT-032 sisa (fokus ke soal baru)
-- [ ] T218 🧠 Konsistensi istilah (bagian 3.1) / Untuk awam (jargon, kalimat panjang, angka ta / Hero beranda / Register (gaul) — CPY-015, CPY-016, CPY-017, CPY-018
+- [~] T218 🧠 Konsistensi istilah (bagian 3.1) / Untuk awam (jargon, kalimat panjang, angka ta / Hero beranda / Register (gaul) — CPY-015, CPY-016, CPY-017, CPY-018
 - [ ] T219 🧠 Ejaan dan tipografi / Label vs tujuan / Pesan galat dan kosong / Arab dan keputusan produk — CPY-019, CPY-020, CPY-021, CPY-022
 - [ ] T220 🧠 Peluang pencegahan / Wizard Harta (#/hitung/<id>/langkah/2), hero  / Wizard Harta, Hasil, Sinema, Munasakhat / Hasil, Bagikan, Sinema radd/dzawil arham, KHI — CPY-023, CPY-024, CPY-025, CPY-026
 - [ ] T221 🧠 Belajar (daftar modul, kartu cheatsheet) / Lab Hitung, tur, Belajar, Hasil / Judul dan label (Belajar, Harta, cheatsheet,  / Materi 1-2 dan modul "Selanjutnya"; kredit di — CPY-027, CPY-030, CPY-031, CPY-032
