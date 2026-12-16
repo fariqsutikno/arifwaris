@@ -474,9 +474,10 @@ Format baris selesai: `- [x] Txxx ... — commit abc1234 · cek: #/rute langkah 
 - [x] T288 Tabel materi diberi `<caption>` (judul per tabel di data materi; sisa T051/HSL-081).
   Selesai: e16e5e05 · cek: #/belajar/<pelajaran dengan tabel> → pembaca layar membaca tabel bernama judul bagian di atasnya (caption tersembunyi, tampilan tak berubah). Judul diambil dari heading terdekat, data materi tak diubah. Tanpa kunci diksi.
 - [p] T289 Pohon layar penuh: ringkas alasan terhalang dan lipat cabang per istri/anak (sisa T052/HSL-089). Ditunda: Pohon.tsx juga diubah branch claude/saran-web-jurnal; kerjakan sesudah merge.
-- [~] T290 Sinema: silang-pudar teks papan lama-baru dan gulir otomatis pohon ke orang yang dibahas (sisa T055/HSL-100).
+- [x] T290 Sinema: silang-pudar teks papan lama-baru dan gulir otomatis pohon ke orang yang dibahas (sisa T055/HSL-100).
   Keputusan: gulir otomatis pohon ke orang yang dibahas boleh membuat layar bergerak sendiri (bisa membingungkan pembaca layar dan pengguna reduced-motion)? Pakai silang-pudar 200 ms saja, dan gulir hanya bila orang itu di luar layar?
   Keputusan: Default Opus 2026-12-16: silang-pudar 200 ms; gulir otomatis hanya bila orang itu di luar layar dan tanpa prefers-reduced-motion.
+  Selesai HSL-100 (sisa): 0dfd7d9a · cek: Sinema (#/hitung/<id> → Langkah demi langkah → Sinema), pindah langkah: kalimat papan lama memudar 200 ms sambil yang baru muncul; tahap pohon di 390 px: bila orang yang dibahas di luar panggung, pohon menggulir halus ke sana; tak bergulir bila gerak dikurangi. Tes: sinemaKeyboard, gulirOrangSinema. Tanpa kunci diksi. Belum dicek visual di browser (hanya tes jsdom).
 - [ ] T291 🧠 Satuan awam "kotak / potong / bagian" di Sinema (sisa T056/HSL-102). Pertanyaan pemilik: pakai usul "kotak" sampai tashih, "potong" sesudah tashih/'aul, dijelaskan sekali di tahap penyebut?
   Keputusan: Default Opus 2026-12-16: kotak tetap sebagai gambar; di teks dipakai istilah baku 'saham' dengan arti awam sekali di tahap penyebut (glosarium KB 15); 'potong' sesudah tashih/'aul dipertahankan seperti narasi sekarang.
 - [ ] T292 Sinema tahap tashih: istilah baru dipecah satu per langkah (sisa T057/HSL-105).
