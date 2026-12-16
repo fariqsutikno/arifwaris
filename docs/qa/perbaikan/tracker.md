@@ -474,7 +474,7 @@ Format baris selesai: `- [x] Txxx ... — commit abc1234 · cek: #/rute langkah 
 - [x] T288 Tabel materi diberi `<caption>` (judul per tabel di data materi; sisa T051/HSL-081).
   Selesai: e16e5e05 · cek: #/belajar/<pelajaran dengan tabel> → pembaca layar membaca tabel bernama judul bagian di atasnya (caption tersembunyi, tampilan tak berubah). Judul diambil dari heading terdekat, data materi tak diubah. Tanpa kunci diksi.
 - [p] T289 Pohon layar penuh: ringkas alasan terhalang dan lipat cabang per istri/anak (sisa T052/HSL-089). Ditunda: Pohon.tsx juga diubah branch claude/saran-web-jurnal; kerjakan sesudah merge.
-- [ ] T290 Sinema: silang-pudar teks papan lama-baru dan gulir otomatis pohon ke orang yang dibahas (sisa T055/HSL-100).
+- [~] T290 Sinema: silang-pudar teks papan lama-baru dan gulir otomatis pohon ke orang yang dibahas (sisa T055/HSL-100).
   Keputusan: gulir otomatis pohon ke orang yang dibahas boleh membuat layar bergerak sendiri (bisa membingungkan pembaca layar dan pengguna reduced-motion)? Pakai silang-pudar 200 ms saja, dan gulir hanya bila orang itu di luar layar?
   Keputusan: Default Opus 2026-12-16: silang-pudar 200 ms; gulir otomatis hanya bila orang itu di luar layar dan tanpa prefers-reduced-motion.
 - [ ] T291 🧠 Satuan awam "kotak / potong / bagian" di Sinema (sisa T056/HSL-102). Pertanyaan pemilik: pakai usul "kotak" sampai tashih, "potong" sesudah tashih/'aul, dijelaskan sekali di tahap penyebut?
