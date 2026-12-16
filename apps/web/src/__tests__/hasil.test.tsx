@@ -543,7 +543,7 @@ describe("qarib masy'um di Hasil (HSL-006)", () => {
     const awal = { ...dasar, tirkah: { kotor: 27_000_000n, tajhiz: 0n, hutang: 0n, wasiat: 0n },
       graf: (['SUAMI', 'IBU', 'SAUDARI_KANDUNG', 'SAUDARA_SEBAPAK'] as const).reduce((graf, k) => tambahAhliWaris(graf, 'PEWARIS', k), dasar.graf) };
     render(<Uji awal={awal} />);
-    fireEvent.click(within(screen.getByRole('region', { name: /^Tidak mendapat bagian/ })).getByRole('button', { name: /satu ayah/ }));
+    fireEvent.click(within(screen.getByRole('region', { name: /^Tidak mendapat bagian/ })).getByRole('button', { name: /sebapak/ }));
     const dialog = screen.getByRole('dialog');
     expect(within(dialog).getByText('Tidak mendapat bagian', { selector: '.peran-modal' })).toBeTruthy();
     expect(within(dialog).queryByText('Kenapa mendapat sisa?')).toBeNull();

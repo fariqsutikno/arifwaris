@@ -234,9 +234,9 @@ describe('TabelLatihan — soal biasa', () => {
 
   it('Terhalang → saham 0 otomatis dan tak bisa diisi', () => {
     tampilkan(tabelTerhalang);
-    const baris = () => screen.getByText('Kakak/adik laki-laki kandung', { selector: 'th' }).closest('tr')!;
+    const baris = () => screen.getByText('Saudara laki-laki kandung', { selector: 'th' }).closest('tr')!;
     expect(within(baris()).queryByText('0')).toBeNull();
-    pilih('Kakak/adik laki-laki kandung', 'Terhalang');
+    pilih('Saudara laki-laki kandung', 'Terhalang');
     expect(within(baris()).getAllByText('0')).toHaveLength(2);
     expect(within(baris()).queryAllByRole('textbox')).toHaveLength(0);
   });

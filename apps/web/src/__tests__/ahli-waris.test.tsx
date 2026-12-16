@@ -37,9 +37,9 @@ it('kakak/adik langsung berupa baris − +, bisa dikurangi lagi', () => {
   render(<Uji />);
   bukaKerabatLain();
   const grup = screen.getByRole('region', { name: 'Kakak/adik almarhum' });
-  fireEvent.click(within(grup).getByRole('button', { name: 'Tambah Kakak/adik perempuan satu ayah' }));
+  fireEvent.click(within(grup).getByRole('button', { name: 'Tambah Saudari sebapak' }));
   expect(hitungIsian(grafTerakhir, 'PEWARIS').SAUDARI_SEBAPAK).toHaveLength(1);
-  fireEvent.click(within(grup).getByRole('button', { name: 'Kurangi Kakak/adik perempuan satu ayah' }));
+  fireEvent.click(within(grup).getByRole('button', { name: 'Kurangi Saudari sebapak' }));
   expect(hitungIsian(grafTerakhir, 'PEWARIS').SAUDARI_SEBAPAK ?? []).toHaveLength(0);
 });
 

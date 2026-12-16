@@ -7351,7 +7351,7 @@
    "urutan": 11,
    "revisiId": "a432749d-f948-4d48-94c7-d48b0359b15f",
    "isi": {
-    "id": "Kakak/adik laki-laki kandung",
+    "id": "Saudara laki-laki kandung",
     "ar": "الأخ الشقيق"
    },
    "refs": [],
@@ -7364,7 +7364,7 @@
    "urutan": 12,
    "revisiId": "473be811-9c61-48f8-853c-5ac5e2151bf8",
    "isi": {
-    "id": "Kakak/adik perempuan kandung",
+    "id": "Saudari kandung",
     "ar": "الأخت الشقيقة"
    },
    "refs": [],
@@ -7377,7 +7377,7 @@
    "urutan": 13,
    "revisiId": "be001f9f-14db-4835-a382-25392792c709",
    "isi": {
-    "id": "Kakak/adik laki-laki satu ayah",
+    "id": "Saudara laki-laki sebapak",
     "ar": "الأخ لأب"
    },
    "refs": [],
@@ -7390,7 +7390,7 @@
    "urutan": 14,
    "revisiId": "9ea530d9-c581-4c46-958d-b6c230ca7f73",
    "isi": {
-    "id": "Kakak/adik perempuan satu ayah",
+    "id": "Saudari sebapak",
     "ar": "الأخت لأب"
    },
    "refs": [],
@@ -7403,7 +7403,7 @@
    "urutan": 15,
    "revisiId": "bf39660d-bd15-43b1-911b-155cda7fafdf",
    "isi": {
-    "id": "Kakak/adik laki-laki satu ibu",
+    "id": "Saudara laki-laki seibu",
     "ar": "الأخ لأم"
    },
    "refs": [],
@@ -7416,7 +7416,7 @@
    "urutan": 16,
    "revisiId": "b84819eb-4a43-45ee-a228-a7c393548cd7",
    "isi": {
-    "id": "Kakak/adik perempuan satu ibu",
+    "id": "Saudari seibu",
     "ar": "الأخت لأم"
    },
    "refs": [],

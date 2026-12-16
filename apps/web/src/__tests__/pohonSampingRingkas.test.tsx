@@ -16,14 +16,14 @@ describe('pohon samping: saudara diringkas (B)', () => {
     render(<PanggungPohon kasus={kasus} saatPilihOrang={() => undefined} />);
     expect(screen.getByText('Saudara: 4')).toBeTruthy();
     expect(screen.getByText('2 kandung, 1 sebapak, 1 seibu')).toBeTruthy();
-    expect(screen.queryByText(/Saudara laki-laki kandung/)).toBeNull();
+    expect(screen.queryByText('Saudara laki-laki kandung', { selector: 'b' })).toBeNull();
   });
 
   it('simpul dan tautan "Lihat pohon lengkap" membuka pohon lengkap yang memuat saudara', () => {
     render(<PanggungPohon kasus={kasus} saatPilihOrang={() => undefined} />);
     fireEvent.click(screen.getByRole('button', { name: 'Buka pohon lengkap' }));
     expect(screen.getByRole('dialog')).toBeTruthy();
-    expect(screen.getByText('Saudara laki-laki sebapak')).toBeTruthy();
+    expect(screen.getByText('Saudara laki-laki sebapak', { selector: 'b' })).toBeTruthy();
     // Tanpa pratinjau (skalanya 0 di wadah tanpa lebar) dan di body (di luar konteks tumpukan bar bawah wizard).
     expect(screen.getByRole('dialog').querySelector('.pratinjau-isi')).toBeNull();
     expect(screen.getByRole('dialog').parentElement).toBe(document.body);

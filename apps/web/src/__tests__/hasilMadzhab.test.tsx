@@ -101,7 +101,7 @@ describe('panel Kata madzhab lain (mode Belajar)', () => {
     render(<Uji awal={musyarrakah()} tujuan="belajar" />);
     bukaSemuaKolomLewatTangga();
     const panel = screen.getByRole('region', { name: 'Kata madzhab lain' });
-    expect(within(panel).getAllByText(/satu ibu/).length).toBeGreaterThan(0);
+    expect(within(panel).getAllByText(/seibu/).length).toBeGreaterThan(0);
     expect(within(panel).getByText(/sumber disebut di tiap titik/)).toBeTruthy();
     fireEvent.click(within(panel).getByRole('button', { name: 'Hanbali' }));
     expect(within(screen.getByRole('region', { name: 'Kata madzhab lain' })).getByRole('columnheader', { name: 'Hanbali' }).className).toContain('aktif');

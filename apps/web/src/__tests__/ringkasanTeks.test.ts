@@ -57,7 +57,7 @@ describe('teks ringkasan untuk grup keluarga', () => {
   });
   it('orang yang terhalang disebut dengan alasannya', () => {
     const kasus = dengan(['AYAH', 'IBU', 'SAUDARA_KANDUNG'], { kotor: 60_000_000n, tajhiz: 0n, hutang: 0n, wasiat: 0n });
-    expect(teks(kasus)).toContain('• Kakak/adik laki-laki kandung: tidak mendapat bagian. Terhalang oleh Ayah.');
+    expect(teks(kasus)).toContain('• Saudara laki-laki kandung: tidak mendapat bagian. Terhalang oleh Ayah.');
   });
   it('harta dipotong utang: menyebut harta kotor dan potongan; sisa pembulatan ikut disebut', () => {
     const kasus = dengan(['ISTRI', 'ANAK_LK', 'ANAK_PR'], { kotor: 750_000_000n, tajhiz: 0n, hutang: 50_000_000n, wasiat: 0n });
