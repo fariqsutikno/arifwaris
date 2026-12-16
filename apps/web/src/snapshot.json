@@ -33546,6 +33546,13 @@
    "id": "Peringkat {peringkat} dari {jumlah} peserta.",
    "ar": null,
    "versiTerbit": 873
+  },
+  {
+   "kunci": "umum.sedang_luring",
+   "halaman": "umum",
+   "id": "Sedang luring. Hitung dan belajar tetap bisa dipakai; masuk akun dan AMIN menunggu sambungan.",
+   "ar": null,
+   "versiTerbit": 873
   }
  ]
 }

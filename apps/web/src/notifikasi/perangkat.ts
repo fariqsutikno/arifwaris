@@ -53,9 +53,21 @@ export async function tampilkanDiPerangkat(notifikasi: Notifikasi): Promise<void
   });
 }
 
-/** Service worker hanya di build produksi: di dev ia menyimpan berkas lama dan membingungkan HMR. */
+/** Berkas /assets/ (bernama hash) yang dimuat halaman ini, untuk disimpan service worker sebagai bekal luring. */
+export function alamatAsetDimuat(nama: readonly string[], asal: string): string[] {
+  return [...new Set(nama.filter(alamat => alamat.startsWith(`${asal}/`) && new URL(alamat).pathname.includes('/assets/')))];
+}
+
+/** Service worker hanya di build produksi: di dev ia menyimpan berkas lama dan membingungkan HMR.
+ *  Kunjungan pertama belum dilayani service worker, jadi setelah semuanya dimuat halaman menyerahkan daftar berkasnya (PWA-002). */
 export function daftarkanServiceWorker(): void {
-  if (import.meta.env.PROD && 'serviceWorker' in navigator) void navigator.serviceWorker.register('./sw.js').catch(() => undefined);
+  if (!import.meta.env.PROD || !('serviceWorker' in navigator)) return;
+  void navigator.serviceWorker.register('./sw.js').catch(() => undefined);
+  const serahkanAset = () => void navigator.serviceWorker.ready.then(pendaftaran => {
+    const nama = performance.getEntriesByType('resource').map(isi => isi.name);
+    pendaftaran.active?.postMessage({ jenis: 'simpanBerkas', alamat: alamatAsetDimuat(nama, location.origin) });
+  }).catch(() => undefined);
+  if (document.readyState === 'complete') serahkanAset(); else window.addEventListener('load', serahkanAset, { once: true });
 }
 
 const kunciVapid = (): string | undefined => import.meta.env.VITE_VAPID_PUBLIK as string | undefined;

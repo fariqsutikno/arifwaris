@@ -4,6 +4,7 @@ import { useEffect, useState } from 'react';
 import { PERISTIWA_KONTEN_BARU } from '../konten/sinkron';
 import { t } from '../terjemah';
 import { Ikon } from './Ikon';
+import { IndikatorLuring } from './IndikatorLuring';
 import { PeringatanPenyimpanan } from './PeringatanPenyimpanan';
 
 /** Spanduk menimpa konten layar; sesudah ini hilang sendiri (kontennya sudah di cache, muat berikutnya otomatis memakainya). VIS-028 */
@@ -21,9 +22,10 @@ export function PembaruanKonten() {
     const jam = window.setTimeout(() => setAda(false), SPANDUK_HILANG_MS);
     return () => window.clearTimeout(jam);
   }, [ada]);
-  if (!ada) return <PeringatanPenyimpanan />;
+  if (!ada) return <><IndikatorLuring /><PeringatanPenyimpanan /></>;
   return (
     <>
+    <IndikatorLuring />
     <PeringatanPenyimpanan />
     <div className="pembaruan-konten" role="alert">
       <Ikon nama="segarkan" />

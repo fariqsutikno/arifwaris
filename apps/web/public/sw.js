@@ -1,10 +1,23 @@
 // Service worker Arif Waris: aplikasi tetap terbuka tanpa internet (berkas /assets bernama hash disimpan, halaman
 // diambil dari jaringan dulu lalu cadangan), dan menampilkan notifikasi (push dari server kelak, atau lokal dari halaman).
 // Naikkan angkanya tiap ada perubahan perilaku cache: activate membuang cache bernama lain (PWA-006, PWA-013).
-const CACHE = 'arif-waris-v2';
+const CACHE = 'arif-waris-v3';
+// Berkas tetap yang dicache sejak install; berkas /assets/ bernama hash dikirim halaman setelah selesai dimuat (PWA-002).
+const BERKAS_INTI = ['./', './manifest.webmanifest', './ikon.svg', './ikon-192.png', './ikon-512.png'];
+// Font Noto Kufi (mode Arab) dari Google: disajikan dari cache bila ada supaya tetap tampil luring (PWA-004).
+const HOST_FONT = ['fonts.googleapis.com', 'fonts.gstatic.com'];
 const BATAS_JARINGAN_MS = 8000;
 
-self.addEventListener('install', () => self.skipWaiting());
+// Satu berkas gagal diambil tidak menggagalkan install.
+self.addEventListener('install', kejadian => {
+  kejadian.waitUntil(caches.open(CACHE).then(cache => Promise.allSettled(BERKAS_INTI.map(alamat => cache.add(alamat)))).then(() => self.skipWaiting()));
+});
+
+self.addEventListener('message', kejadian => {
+  if (kejadian.data?.jenis !== 'simpanBerkas' || !Array.isArray(kejadian.data.alamat)) return;
+  const sah = kejadian.data.alamat.filter(alamat => typeof alamat === 'string' && new URL(alamat, self.location.href).origin === self.location.origin);
+  kejadian.waitUntil(caches.open(CACHE).then(cache => Promise.allSettled(sah.map(alamat => cache.add(alamat)))));
+});
 self.addEventListener('activate', kejadian => {
   kejadian.waitUntil(caches.keys()
     .then(nama => Promise.all(nama.filter(isi => isi !== CACHE).map(isi => caches.delete(isi))))
@@ -14,10 +27,23 @@ self.addEventListener('activate', kejadian => {
 self.addEventListener('fetch', kejadian => {
   const { request } = kejadian;
   const alamat = new URL(request.url);
+  if (request.method === 'GET' && HOST_FONT.includes(alamat.hostname)) { kejadian.respondWith(segarkanDiLatar(request)); return; }
   if (request.method !== 'GET' || alamat.origin !== self.location.origin) return;
   const berkasHash = alamat.pathname.includes('/assets/');
   kejadian.respondWith(berkasHash ? cacheDulu(request) : jaringanDulu(request));
 });
+
+/** Font: jawaban dari cache bila ada, sambil memperbaruinya dari jaringan; respons opaque (lintas origin) boleh disimpan. */
+async function segarkanDiLatar(request) {
+  const cache = await caches.open(CACHE);
+  const simpanan = await cache.match(request);
+  const dariJaringan = fetch(request).then(respons => {
+    if (respons.ok || respons.type === 'opaque') void cache.put(request, respons.clone());
+    return respons;
+  });
+  if (simpanan) { void dariJaringan.catch(() => undefined); return simpanan; }
+  return dariJaringan;
+}
 
 async function cacheDulu(request) {
   const cache = await caches.open(CACHE);

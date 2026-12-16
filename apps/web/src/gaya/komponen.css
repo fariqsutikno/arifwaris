@@ -476,6 +476,7 @@ summary.kepala-bulat::-webkit-details-marker{display:none}
 .pembaruan-konten{position:fixed;top:72px;inset-inline:16px;z-index:30;display:flex;align-items:center;gap:10px;max-width:480px;margin-inline:auto;padding:12px 14px;border:var(--border-w) solid var(--outline);border-radius:var(--radius-md);background:var(--surface-raised);color:var(--ink);box-shadow:var(--shadow-pop-sm);font-size:14px;line-height:1.5}
 .pembaruan-konten p{flex:1;margin:0}
 .spanduk-penyimpanan{top:140px;z-index:31}
+.spanduk-luring{top:208px;z-index:29}
 .pembaruan-tutup{display:grid;place-items:center;width:32px;height:32px;border:0;border-radius:50%;background:none;color:var(--ink-muted);cursor:pointer}
 .pembaruan-tutup:hover,.pembaruan-tutup:focus-visible{background:var(--surface-sunken)}
 .catatan-info{margin:0;padding:10px 12px;border-radius:var(--radius-sm);background:var(--surface-sunken);color:var(--ink);font-size:13.5px;line-height:1.5}
