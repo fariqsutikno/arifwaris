@@ -545,9 +545,10 @@ Format baris selesai: `- [x] Txxx ... — commit abc1234 · cek: #/rute langkah 
   Keputusan: Default Opus 2026-12-16: (a) halaman utama ber-hero teal dengan kepala transparan.
 - [x] T146a Gaya global, sisa neobrutalism — GAY-008
   Selesai: 9c64f763 · cek: arahkan kursor ke aw-btn, chip Dalil, node orang, pelampung FAQ: angkat lembut (translateY + shadow-pop-sm), tekan tanpa bergoyang 4 px; mode belajar Hasil tanpa bayangan offset. Tanpa kunci diksi.
-- [~] T146b 🧠 GAY-007 (FAQ, Tanya jawab, Glosarium, AMIN: hero-mini hijau muda → hero teal) dan GAY-009 (dua keluarga tombol .aw-btn persegi vs pil; satu aksi utama per ubin Latihan ⏸)
+- [x] T146b 🧠 GAY-007 (FAQ, Tanya jawab, Glosarium, AMIN: hero-mini hijau muda → hero teal) dan GAY-009 (dua keluarga tombol .aw-btn persegi vs pil; satu aksi utama per ubin Latihan ⏸)
   Keputusan: GAY-007 mengubah tata letak empat halaman dan GAY-009 menyentuh tombol di depan Latihan (sedang didesain ulang). Setujui: hero-mini dinaikkan ke hero-materi teal (seperti Rujukan) dan .aw-btn ikut --radius-pill tanpa garis/bayangan, kecuali halaman depan Latihan?
   Keputusan: Default Opus 2026-12-16: setuju hero-mini → hero teal dan .aw-btn ke --radius-pill tanpa garis/bayangan, kecuali halaman depan Latihan [p].
+  Selesai: ac126883 · cek: #/glosarium, #/faq, #/tanya-jawab, #/amin: hero teal (sama dengan Rujukan) bukan hijau muda; tombol .aw-btn (Lanjut, Simpan, Batal di dialog) berupa pil tanpa garis/bayangan; #/latihan tidak berubah. Dicek di browser hanya Glosarium 800 px.
 - [x] T147 🧠 Belajar (bagian riwayat dan reset) / Aksi sekunder lain berbingkai / Kasusmu (#/riwayat) — GAY-010, GAY-011, GAY-012
   Selesai: caaf2d8f · cek: #/belajar → riwayat: 'Hapus dari riwayat', 'Hapus semua riwayat belajar', 'Reset progres' berupa tautan teks merah (dialog konfirmasi tetap); 'Soal sebelumnya' (kuis), 'Coba lagi', 'Buka di Rujukan', 'Beranda belajar' jadi tautan teks. GAY-012: Kasusmu sudah satu pil + dua tautan, tidak diubah. Tanpa kunci diksi.
 - [x] T148 Peringkat / Peringkat, keadaan kosong/galat/memuat / Peringkat: ajakan masuk — GAY-013, GAY-014, GAY-015
