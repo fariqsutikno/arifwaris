@@ -704,7 +704,7 @@ Format baris selesai: `- [x] Txxx ... — commit abc1234 · cek: #/rute langkah 
 - [x] T224 Kata tak lazim awam: "tegak" (baitul mal "dia / Keadaan janin dan bayi (hitung.janin.*) — CPY-042, CPY-045 — sebagian, commit aaf1a733 · cek: Hasil kasus dzawil arham, Langkah demi langkah: 'baitul mal dianggap tidak teratur', 'diperlakukan seperti'; Lab keluarga dengan janin: pilihan 'Lahir tanpa tanda kehidupan'
   Kunci teks berubah: narasi.dzawil_arham.pembuka, narasi.langkah.dzawil_arham.dasar.narasi, narasi.dzawil_arham.tanzil, hitung.janin.tanpa_kehidupan, narasi.ringkas.harta.bersih, narasi.ringkas.harta.potongan (+ emas.json explain diperbarui). Klaim hukum tidak berubah ('teratur' = istilah KB 14 untuk baitul mal).
   Sisa [p]: 'bahan musyawarah', 'didudukkan' di hitung.tabel.* (tabel isian Latihan), 'Lahir mati'/'janin wafat' di tabel kemungkinan dan materi 13-4 (materi via GPT); 'Kembar? Tambah satu bayi lagi' dibiarkan.
-- [ ] T225 🧠 Beranda dan kepala / Ganti bahasa / Tur / Peringkat, FAQ, Rujukan — BRD-010, BRD-011, BRD-012, BRD-013
+- [~] T225 🧠 Beranda dan kepala / Ganti bahasa / Tur / Peringkat, FAQ, Rujukan — BRD-010, BRD-011, BRD-012, BRD-013
 - [ ] T226 🧠 Peringkat dan Beranda / Glosarium 360 / Privasi dan Syarat di 360 / Beranda 1440×900 dan 390 — BRD-014, BRD-016, BRD-017, BRD-018
 - [ ] T227 Tur Lab ("Empat langkah saja") / Beranda, ponsel dan tablet saat pengguna belu / Beranda, "Tentang" tim pengembang / Beranda kaki "Tentang Kalkulator Waris" — BRD-019, BRD-020, BRD-021, BRD-022
 - [ ] T228 🧠 Beranda tamu / Beranda, bagian "Tentang" dan header kanan at / Beranda 1440, detik 0-5 / #/peringkat (tamu, 1440) — BRD-025, BRD-026, BRD-027, BRD-028
