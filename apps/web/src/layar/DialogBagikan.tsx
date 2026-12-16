@@ -6,7 +6,7 @@
 
 import { useEffect, useId, useRef, useState } from 'react';
 import { jebakTab, useFokusAwal, useKembalikanFokus } from '../ui/fokus';
-import type { AksesBagikan, PengaturanBagikan, RepositoriBagikan } from '@waris/data';
+import { GALAT_TAUTAN_DIPAKAI, type AksesBagikan, type PengaturanBagikan, type RepositoriBagikan } from '@waris/data';
 import { keJsonDibagikan, type Kasus } from '../kasus';
 import { SLUG_BAGIKAN, SLUG_BAGIKAN_TAUTAN, alamatBagikan, tautanBagikan } from '../rute';
 import { buatSlugAcak } from '../slugBagikan';
@@ -93,7 +93,8 @@ export function DialogBagikan({ idRiwayat, kasus, repo, saatTutup }: Props) {
       setBaruDisimpan(true);
       await salin(slug);
     } catch (kesalahan) {
-      setGalat(kesalahan instanceof Error ? kesalahan.message : t('bagikan.gagal_menyimpan'));
+      // Hanya galat yang memang ditulis untuk pengguna yang ditampilkan; pesan mentah PostgREST memuat nama tabel/constraint (SEC-019).
+      setGalat(kesalahan instanceof Error && kesalahan.message === GALAT_TAUTAN_DIPAKAI ? kesalahan.message : t('bagikan.gagal_menyimpan'));
     } finally {
       setSibuk(false);
     }

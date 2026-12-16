@@ -23,6 +23,9 @@ const RELASI_TERBIT = 'revisi_terbit:revisi!entri_konten_revisi_terbit_id_fkey(i
 const RELASI_TERBIT_DIKSI = 'revisi_terbit:revisi_diksi!diksi_revisi_terbit_id_fkey(id_teks, ar_teks)';
 
 const UKURAN_HALAMAN = 1000;
+// Fungsi edge yang menggantung tidak boleh menahan layar tanpa akhir (SEC-019); fungsi AI diberi waktu lebih panjang.
+const BATAS_FUNGSI_CEPAT_MS = 15_000;
+const BATAS_FUNGSI_AI_MS = 45_000;
 
 export function buatRepositoriSupabase(klien: SupabaseClient) {
   const hasil = async <T>(janji: PromiseLike<{ data: T; error: { message: string } | null }>): Promise<T> => {
@@ -176,7 +179,7 @@ export function buatRepositoriSupabase(klien: SupabaseClient) {
 
   // Satu pintu tulis untuk percobaan, kuis, dan pelajaran (edge function catat-percobaan); galat HTTP membawa kode di badan.
   const panggilCatat = async (body: Record<string, unknown>): Promise<{ data: unknown }> => {
-    const { data, error } = await klien.functions.invoke('catat-percobaan', { body });
+    const { data, error } = await klien.functions.invoke('catat-percobaan', { body, timeout: BATAS_FUNGSI_CEPAT_MS });
     if (error) {
       const respons = (error as { context?: Response }).context;
       const badan = await respons?.json?.().catch(() => null) as { galat?: string } | null | undefined;
@@ -227,7 +230,7 @@ export function buatRepositoriSupabase(klien: SupabaseClient) {
     async bacaPersetujuan() { return await hasil(klien.rpc('persetujuan_saya')) as PersetujuanSaya[]; },
     async unduhDataSaya() { return await hasil(klien.rpc('unduh_data_saya')); },
     async hapusAkun() {
-      const { error } = await klien.functions.invoke('hapus-akun');
+      const { error } = await klien.functions.invoke('hapus-akun', { timeout: BATAS_FUNGSI_CEPAT_MS });
       if (!error) return;
       const badan = await (error as { context?: Response }).context?.json?.().catch(() => null) as { galat?: string } | null | undefined;
       throw new Error(badan?.galat ?? 'GAGAL_MENGHAPUS');
@@ -354,7 +357,7 @@ export function buatRepositoriSupabase(klien: SupabaseClient) {
 
   const ai: RepositoriAi = {
     async bantu(permintaan) {
-      const { data, error } = await klien.functions.invoke('ai-bantu', { body: permintaan });
+      const { data, error } = await klien.functions.invoke('ai-bantu', { body: permintaan, timeout: BATAS_FUNGSI_AI_MS });
       if (error) {
         // Galat HTTP dari fungsi membawa pesan Indonesia di badan respons; selain itu (jaringan) pesan umum.
         const badan = await (error as { context?: Response }).context?.json?.().catch(() => null) as { galat?: string } | null | undefined;
