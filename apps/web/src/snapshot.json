@@ -15175,7 +15175,7 @@
   {
    "kunci": "narasi.ringkas.harta.potongan",
    "halaman": "narasi",
-   "id": "{tirkah} {kotor} − biaya jenazah {tajhiz} − utang {hutang} = {tersisa}.",
+   "id": "{tirkah} {kotor} − tajhiz {tajhiz} − utang {hutang} = {tersisa}.",
    "ar": null,
    "versiTerbit": 873
   },
@@ -15196,7 +15196,7 @@
   {
    "kunci": "narasi.ringkas.harta.bersih",
    "halaman": "narasi",
-   "id": "Harta yang dibagi: {bersih}.",
+   "id": "Tirkah bersih: {bersih}.",
    "ar": null,
    "versiTerbit": 873
   },

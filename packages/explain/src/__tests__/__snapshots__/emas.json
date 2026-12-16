@@ -34815,7 +34815,7 @@
        },
        {
         "jenis": "teks",
-        "teks": " Rp 150.000.000 − biaya jenazah Rp 5.000.000 − utang Rp 25.000.000 = Rp 120.000.000."
+        "teks": " Rp 150.000.000 − tajhiz Rp 5.000.000 − utang Rp 25.000.000 = Rp 120.000.000."
        }
       ],
       "refs": [
@@ -34838,7 +34838,7 @@
       "daftarPotongan": [
        {
         "jenis": "teks",
-        "teks": "Harta yang dibagi: Rp 80.000.000."
+        "teks": "Tirkah bersih: Rp 80.000.000."
        }
       ],
       "refs": [

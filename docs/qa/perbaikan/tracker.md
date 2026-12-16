@@ -736,6 +736,8 @@ Format baris selesai: `- [x] Txxx ... — commit abc1234 · cek: #/rute langkah 
 - [x] T236 index.html dan manifest / sw.js simpanDari / Header cache / Service worker (sw.js:3) — PWA-010, PWA-011, PWA-012, PWA-013 — sebagian, commit fd0effe8 · cek: lihat T235; header respons /assets/* 'immutable' dan /sw.js 'no-cache' di deploy Vercel (👀 cek curl -I sesudah deploy)
   Selesai: PWA-011, PWA-012 (vercel.json headers), PWA-013 sebagian (cache v2).
   Sisa [p]: PWA-010 (index.html/manifest path mutlak; berkas bentrok jurnal; usul: href='/manifest.webmanifest', '/ikon.svg', '/ikon-192.png' dan start_url/scope './' di manifest tetap); versiData di localStorage (butuh keputusan format).
+- [ ] T236b Audit teks UI/diksi/narasi yang menerjemahkan istilah fikih baku (bagian pasti, sisa, dll.) → kembalikan ke istilah KB 15; arti awam hanya di kemunculan pertama. Keputusan pemilik 2026-12-16.
+  Catatan: temuan QA yang menyarankan menerjemahkan istilah ditolak (mis. CPY-025 'tajhiz' jadi 'biaya jenazah' di narasi.ringkas.harta.potongan sudah dikembalikan ke 'tajhiz'/'Tirkah bersih' di sesi ini; sisa CPY-042 'tegak' jadi 'teratur' memakai kata KB 14, bukan terjemahan).
 
 ## Gelombang 5: Keamanan, PDP, admin, dalil, PWA
 
