@@ -33581,6 +33581,13 @@
    "id": "Kasus tanpa ahli waris belum bisa dihitung lewat pintu cepat.",
    "ar": null,
    "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.lab_kasusmu_hanya_indonesia",
+   "halaman": "hitung",
+   "id": "Halaman ini baru tersedia dalam bahasa Indonesia.",
+   "ar": null,
+   "versiTerbit": 873
   }
  ]
 }

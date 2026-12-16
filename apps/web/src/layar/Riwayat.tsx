@@ -8,7 +8,7 @@ import { HARI_SIMPAN, type EntriRiwayat } from '../riwayat';
 import { tautanInduk } from '../rute';
 import { Ikon } from '../ui/Ikon';
 import { DaftarKasus } from './lab/DaftarKasus';
-import { angka, t } from '../terjemah';
+import { angka, bahasaArab, t } from '../terjemah';
 
 interface Props { kasusSekarang: Kasus | null; saatBuka: (entri: EntriRiwayat) => void; bagikan?: Pick<RepositoriBagikan, 'berhenti'> | undefined }
 
@@ -25,6 +25,7 @@ export function HalamanRiwayat({ kasusSekarang, saatBuka, bagikan }: Props) {
         </div>
       </header>
       <div className="tata-beranda">
+        {bahasaArab() && <p className="petunjuk-daftar" lang="id" dir="ltr">{t('hitung.lab_kasusmu_hanya_indonesia')}</p>}
         <DaftarKasus kasusSekarang={kasusSekarang} saatBuka={saatBuka} bagikan={bagikan} />
       </div>
     </main>
