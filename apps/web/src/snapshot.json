@@ -33553,6 +33553,20 @@
    "id": "Sedang luring. Hitung dan belajar tetap bisa dipakai; masuk akun dan AMIN menunggu sambungan.",
    "ar": null,
    "versiTerbit": 873
+  },
+  {
+   "kunci": "rujukan.ayat_kutipan_sebagian",
+   "halaman": "rujukan",
+   "id": "Kutipan sebagian ayat: bagian yang dipakai sebagai dasar hukum. Tanda ... berarti bagian ayat dilewati. Bacalah ayat utuhnya di mushaf.",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "rujukan.penomoran_hadits_dipakai",
+   "halaman": "rujukan",
+   "id": "Penomoran: Shahih al-Bukhari dan Shahih Muslim mengikuti cetakan Muhammad Fu'ad 'Abdul Baqi; kitab Sunan memakai penomoran umum.",
+   "ar": null,
+   "versiTerbit": 873
   }
  ]
 }

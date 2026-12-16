@@ -24,6 +24,8 @@ export function KartuAyat({ ayat }: { ayat: Ayat }) {
       <blockquote lang="ar" dir="rtl" className={`kutipan-arab${posisi >= 0 ? ' ada-sorot' : ''}`}>
         {posisi < 0 ? ayat.teks : <>{ayat.teks.slice(0, posisi)}<mark className="syahid">{syahid}</mark>{ayat.teks.slice(posisi + syahid!.length)}</>}
       </blockquote>
+      {/* Semua ayat di KB bab 1.2 adalah kutipan bagian yang jadi dasar hukum (4:12 memakai "..." untuk bagian yang dilewati), bukan ayat utuh. */}
+      <p className="keterangan">{t('rujukan.ayat_kutipan_sebagian')}</p>
       {daftarHukum.length === 0 ? <p className="keterangan">{t('rujukan.belum_ada_rincian_hukum_untuk_ayat')}</p> : (
         <div className="bagian-hukum">
           <p className="petunjuk-hukum">{t('rujukan.petunjuk_hukum')}</p>

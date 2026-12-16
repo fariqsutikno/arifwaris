@@ -257,8 +257,17 @@ export interface TampilanDalil {
   peringatan: string[];
 }
 
+/** Singkatan kitab KB bab 17.2 yang muncul di kolom Sumber ("RDH 6/16"); awam tidak membaca kode, jadi dibuka jadi nama kitabnya. */
+const NAMA_KITAB_SINGKAT: Record<string, string> = {
+  RDH: 'Raudhah ath-Thalibin', BHQ: 'as-Sunan al-Kubra (al-Baihaqi)', SSM: "Sunan Sa'id bin Manshur", MAR: "Mushannaf 'Abdurrazzaq",
+  MIS: 'Mushannaf Ibnu Abi Syaibah', MBS: 'al-Mabsuth', MGN: 'al-Mughni', BHR: "al-Bahr ar-Ra'iq", IQD: "'Iqd al-Jawahir ats-Tsaminah",
+  BMZ: 'Bahr al-Madzhab', LHM: "Kitab al-Fara'idh (al-Lahim)", ITH: "al-'Urudh at-Taqdimiyyah", IMN: "al-Ijma' (Ibnu al-Mundzir)",
+  IQN: "al-Iqna' (Ibnu al-Qaththan)", TSH: "Tashil al-Fara'idh", MYS: "al-Fara'idh al-Muyassar",
+};
+const bukaSingkatanKitab = (sumber: string) => sumber.replace(/\b([A-Z]{3}) (?=\d)/g, (utuh, kode: string) => (NAMA_KITAB_SINGKAT[kode] ? `${NAMA_KITAB_SINGKAT[kode]} ` : utuh));
+
 /** Token mesin (shamela:499/2307, hadits:bukhari:2742) milik tautan, bukan bacaan awam. */
-const tanpaTokenTautan = (sumber: string) => sumber.replace(/\b(?:shamela|hadits|quran|islamqa):\S+/g, '').replace(/\s*·\s*$/, '').replace(/\s{2,}/g, ' ').trim();
+const tanpaTokenTautan = (sumber: string) => bukaSingkatanKitab(sumber).replace(/\b(?:shamela|hadits|quran|islamqa):\S+/g, '').replace(/\s*·\s*$/, '').replace(/\s{2,}/g, ' ').trim();
 const KODE_KHILAF = /^K\d+-\d+$/;
 const NAMA_MADZHAB: Record<string, string> = { SYF: "Syafi'i", HNB: 'Hanbali', HNF: 'Hanafi', MLK: 'Maliki' };
 /** Penanda KB "[SYF]" tidak dipahami awam; ganti dengan nama madzhab. */
