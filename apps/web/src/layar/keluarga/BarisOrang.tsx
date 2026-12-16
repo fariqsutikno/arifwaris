@@ -81,7 +81,8 @@ export function BarisOrang({ kasus, id, kunci, milik, ubah, tandaiKurang, disoro
       <div className="kol-orang">
         <span className="peran">{peran}{sebutanMu && ` · ${sebutanMu}`}{kasus.saya === id && <span className="lencana-kamu">{t('hitung.kanvas.lencana_kamu')}</span>}</span>
         <input className="nama-isi" maxLength={BATAS_NAMA_HURUF} value={orang.nama ?? ''} placeholder={peran} aria-label={t('hitung.nama_label', { label: peran })}
-          onChange={event => ubah(k => ({ ...k, graf: ubahNama(k.graf, id, event.target.value) }))} />
+          onChange={event => ubah(k => ({ ...k, graf: ubahNama(k.graf, id, event.target.value) }))}
+          onBlur={event => { if (event.target.value !== event.target.value.trim()) ubah(k => ({ ...k, graf: ubahNama(k.graf, id, event.target.value.trim()) })); }} />
         <span className="keadaan-label" id={idLabel}>{t('hitung.kanvas.keadaan_tanya')}</span>
         <div className="seg" role="radiogroup" aria-labelledby={idLabel}>
           {pilihanKeadaan(kunci).map(nilai => (

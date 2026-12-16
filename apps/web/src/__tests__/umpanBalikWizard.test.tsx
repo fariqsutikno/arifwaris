@@ -27,7 +27,7 @@ describe('C1-1 tambah cepat terlihat menambah', () => {
   it('mengetik langsung membuang baris "sekarang" yang sudah basi', () => {
     render(<Papan kasus={{ ...kasusBaru('L'), pintu: 'baru' }} langkah={2} />);
     fireEvent.click(screen.getByRole('button', { name: '+1 jt' }));
-    fireEvent.change(screen.getByLabelText('Total harta peninggalan'), { target: { value: '5' } });
+    fireEvent.change(screen.getByLabelText('Total tirkah'), { target: { value: '5' } });
     expect(screen.queryByText(/Ditambah/)).toBeNull();
   });
 });
@@ -37,7 +37,7 @@ describe('C1-2/C1-3 Lanjut tertahan menandai isian', () => {
     render(<Papan kasus={{ ...kasusBaru('L'), pintu: 'baru' }} langkah={2} />);
     const lanjut = screen.getByRole('button', { name: /Lanjut: Keluarga/ });
     fireEvent.click(lanjut);
-    const isian = screen.getByLabelText('Total harta peninggalan');
+    const isian = screen.getByLabelText('Total tirkah');
     expect(isian.getAttribute('aria-invalid')).toBe('true');
     expect(document.querySelector('.kotak-uang')!.className).toContain('galat');
     expect(screen.getAllByText(/Isi total harta, harus lebih dari Rp 0/).length).toBeGreaterThan(0);

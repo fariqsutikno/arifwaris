@@ -33,6 +33,17 @@ function Uji({ awal, bagian, kunci, tandaiKurang = false, disorot }: { awal: Kas
 const radios = (kontainer: HTMLElement) => within(kontainer).getAllByRole('radio').map(r => r.textContent);
 
 describe('BarisOrang dan PenghitungOrang (spec kanvas 5.3, 5.4)', () => {
+  it('spasi ujung nama dipangkas saat kotak kehilangan fokus, bukan saat mengetik (T236e)', () => {
+    render(<Uji awal={kasusBaru('L')} bagian={PASANGAN} kunci="ISTRI" />);
+    fireEvent.click(screen.getByRole('button', { name: 'Tambah Istri' }));
+    const kotak = document.querySelector('.nama-isi') as HTMLInputElement;
+    fireEvent.change(kotak, { target: { value: 'Siti ' } });
+    expect(kotak.value).toBe('Siti ');
+    fireEvent.blur(kotak);
+    expect(kotak.value).toBe('Siti');
+    expect(Object.values(terakhir.graf.orang).some(orang => orang.nama === 'Siti')).toBe(true);
+  });
+
   it('+ menambah baris tanpa keadaan terpilih; Lanjut-nya tertahan (Review Focus 1)', () => {
     const { rerender } = render(<Uji awal={kasusBaru('L')} bagian={PASANGAN} kunci="ISTRI" />);
     fireEvent.click(screen.getByRole('button', { name: 'Tambah Istri' }));

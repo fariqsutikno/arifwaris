@@ -90,11 +90,11 @@ describe('layar hasil', () => {
   it('kartu hanya ada bila kasusnya memuatnya: tanpa yang terhalang dan tanpa potongan, tidak ada kartu Tidak mendapat bagian maupun Harta', () => {
     render(<Uji awal={c1601()} />);
     expect(screen.queryByRole('region', { name: /^Tidak mendapat bagian/ })).toBeNull();
-    expect(screen.queryByRole('region', { name: 'Harta yang dibagi' })).toBeNull();
+    expect(screen.queryByRole('region', { name: 'Tirkah bersih' })).toBeNull();
     expect(screen.queryByText('Segera hadir')).toBeNull();
     // Harta tetap bisa diubah dari pensil di "Apa yang dipakai di hitungan ini?".
     fireEvent.click(screen.getByRole('button', { name: 'Ubah harta' }));
-    expect(screen.getByRole('dialog', { name: 'Ubah harta peninggalan' })).toBeTruthy();
+    expect(screen.getByRole('dialog', { name: 'Ubah tirkah' })).toBeTruthy();
   });
 
   it('urutan bento mengikuti acuan: pembagian, jenis masalah, tentang, pohon & tabel, bagikan, selanjutnya, pelajari; aksi sekunder berupa tautan (tanpa bar menempel)', () => {
@@ -200,13 +200,13 @@ describe('layar hasil', () => {
   it('hero mode hitung memuat statistik; mode belajar yang masih menebak menyembunyikannya; body diberi penanda halaman', () => {
     const { unmount } = render(<Uji awal={prototipe()} />);
     const hero = document.querySelector('.hero-hasil')!;
-    expect(hero.textContent).toMatch(/Harta yang dibagi/);
+    expect(hero.textContent).toMatch(/Tirkah bersih/);
     expect(hero.textContent).not.toMatch(/Penerima/);
     expect(document.body.classList.contains('layar-hasil')).toBe(true);
     unmount();
     expect(document.body.classList.contains('layar-hasil')).toBe(false);
     render(<Uji awal={prototipe()} tujuan="belajar" />);
-    expect(document.querySelector('.hero-hasil')!.textContent).not.toMatch(/Harta yang dibagi/);
+    expect(document.querySelector('.hero-hasil')!.textContent).not.toMatch(/Tirkah bersih/);
   });
 
   it('pohon di ubin pohon & tabel; layar penuh menutup dengan Escape', () => {
@@ -245,8 +245,8 @@ describe('layar hasil', () => {
   it('ubah harta cepat dari layar hasil: pratinjau, lalu simpan; hutang dan wasiat tidak berubah', () => {
     render(<Uji awal={prototipe()} />);
     fireEvent.click(screen.getByRole('button', { name: 'Ubah harta' }));
-    const dialog = screen.getByRole('dialog', { name: 'Ubah harta peninggalan' });
-    fireEvent.change(within(dialog).getByLabelText('Harta peninggalan'), { target: { value: '210000000' } });
+    const dialog = screen.getByRole('dialog', { name: 'Ubah tirkah' });
+    fireEvent.change(within(dialog).getByLabelText('Tirkah'), { target: { value: '210000000' } });
     expect(within(dialog).getByText('Rp 200.000.000')).toBeTruthy();   // 210 − 2 − 3 − 5
     fireEvent.click(within(dialog).getByRole('button', { name: 'Simpan' }));
     expect(within(pembagian()).getByText('Rp 25.000.000')).toBeTruthy();   // istri 1/8 × 200 jt
@@ -255,7 +255,7 @@ describe('layar hasil', () => {
   it('batal ubah harta mengembalikan nilai semula', () => {
     render(<Uji awal={prototipe()} />);
     fireEvent.click(screen.getByRole('button', { name: 'Ubah harta' }));
-    fireEvent.change(screen.getByLabelText('Harta peninggalan'), { target: { value: '5' } });
+    fireEvent.change(screen.getByLabelText('Tirkah'), { target: { value: '5' } });
     fireEvent.click(screen.getByRole('button', { name: 'Batal' }));
     expect(within(pembagian()).getByText('Rp 12.500.000')).toBeTruthy();
   });
@@ -450,8 +450,8 @@ describe('layar hasil', () => {
     render(<Uji awal={prototipe()} idSesi="sesi-ubah" />);
     const judulAwal = semuaTersimpan()[0]!.judul;
     fireEvent.click(screen.getByRole('button', { name: 'Ubah harta' }));
-    fireEvent.change(screen.getByLabelText('Harta peninggalan'), { target: { value: '210000000' } });
-    fireEvent.click(within(screen.getByRole('dialog', { name: 'Ubah harta peninggalan' })).getByRole('button', { name: 'Simpan' }));
+    fireEvent.change(screen.getByLabelText('Tirkah'), { target: { value: '210000000' } });
+    fireEvent.click(within(screen.getByRole('dialog', { name: 'Ubah tirkah' })).getByRole('button', { name: 'Simpan' }));
     expect(kotorTersimpan()).toBe('110000000');
     act(() => { vi.advanceTimersByTime(900); });
     vi.useRealTimers();

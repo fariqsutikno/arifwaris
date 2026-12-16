@@ -163,7 +163,7 @@ describe('potongan tirkah melebihi harta (LAB-052, LAB-009, LAB-053)', () => {
     expect(teks).toEqual([
       'Sebelum dibagi, harta peninggalan (tirkah) Rp 100.000.000 dipakai dulu untuk biaya pengurusan jenazah Rp 60.000.000 dan melunasi utang Rp 40.000.000, sehingga tersisa Rp 0.',
       'Harta habis untuk biaya jenazah dan utang, jadi tidak ada wasiat dan pembagian waris.',
-      'Harta yang dibagi kepada ahli waris: Rp 0.',
+      'Tirkah bersih yang dibagi kepada ahli waris: Rp 0.',
     ]);
   });
 
@@ -179,7 +179,7 @@ describe('potongan tirkah melebihi harta (LAB-052, LAB-009, LAB-053)', () => {
       'Wasiat almarhum sebesar Rp 200.000.000 melebihi batas sepertiga harta (Rp 33.333.333), jadi yang dijalankan hanya Rp 33.333.333. '
         + 'Kelebihan Rp 66.666.667 baru boleh dijalankan jika semua ahli waris menyetujuinya (ijazah).',
       'Bagian wasiat di atas Rp 100.000.000 tidak bisa dipenuhi dari tirkah.',
-      'Harta yang dibagi kepada ahli waris: Rp 66.666.667.',
+      'Tirkah bersih yang dibagi kepada ahli waris: Rp 66.666.667.',
     ]);
   });
 });
@@ -193,7 +193,7 @@ describe('nominal dan selisih pembulatan', () => {
         + 'utang Rp 25.000.000, sehingga tersisa Rp 120.000.000.',
       'Wasiat almarhum sebesar Rp 50.000.000 melebihi batas sepertiga harta (Rp 40.000.000), jadi yang dijalankan hanya Rp 40.000.000. '
         + 'Kelebihan Rp 10.000.000 baru boleh dijalankan jika semua ahli waris menyetujuinya (ijazah).',
-      'Harta yang dibagi kepada ahli waris: Rp 80.000.000.',
+      'Tirkah bersih yang dibagi kepada ahli waris: Rp 80.000.000.',
     ]);
   });
 

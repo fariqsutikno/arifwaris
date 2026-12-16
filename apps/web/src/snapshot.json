@@ -9757,7 +9757,7 @@
   {
    "kunci": "hitung.bagian_dari_harta_yang_dibagi_misal_1_6",
    "halaman": "hitung",
-   "id": "Bagian dari harta yang dibagi, misal 1/6 = satu dari enam bagian.",
+   "id": "Bagian dari tirkah bersih, misal 1/6 = satu dari enam bagian.",
    "ar": null,
    "versiTerbit": 863
   },
@@ -10282,7 +10282,7 @@
   {
    "kunci": "hitung.harta_peninggalan",
    "halaman": "hitung",
-   "id": "Harta peninggalan",
+   "id": "Tirkah",
    "ar": "التركة",
    "versiTerbit": 428
   },
@@ -10296,7 +10296,7 @@
   {
    "kunci": "hitung.harta_yang_dibagi",
    "halaman": "hitung",
-   "id": "Harta yang dibagi",
+   "id": "Tirkah bersih",
    "ar": "ما يقسم",
    "versiTerbit": 430
   },
@@ -11920,14 +11920,14 @@
   {
    "kunci": "hitung.total_harta",
    "halaman": "hitung",
-   "id": "Harta peninggalan",
+   "id": "Tirkah (harta peninggalan)",
    "ar": "مجموع التركة",
    "versiTerbit": 662
   },
   {
    "kunci": "hitung.total_harta_peninggalan",
    "halaman": "hitung",
-   "id": "Total harta peninggalan",
+   "id": "Total tirkah",
    "ar": "مجموع التركة",
    "versiTerbit": 663
   },
@@ -11997,7 +11997,7 @@
   {
    "kunci": "hitung.ubah_harta_peninggalan",
    "halaman": "hitung",
-   "id": "Ubah harta peninggalan",
+   "id": "Ubah tirkah",
    "ar": "تعديل التركة",
    "versiTerbit": 674
   },
@@ -12102,7 +12102,7 @@
   {
    "kunci": "hitung.yang_akan_dibagi",
    "halaman": "hitung",
-   "id": "Harta yang dibagi",
+   "id": "Tirkah bersih",
    "ar": "ما يقسم",
    "versiTerbit": 688
   },
@@ -14279,7 +14279,7 @@
   {
    "kunci": "narasi.cerita.harta.judul",
    "halaman": "narasi",
-   "id": "Menghitung harta yang dibagi",
+   "id": "Menghitung tirkah bersih",
    "ar": null,
    "versiTerbit": 873
   },
@@ -14314,7 +14314,7 @@
   {
    "kunci": "narasi.cerita.harta.dibagi",
    "halaman": "narasi",
-   "id": "Harta yang dibagi kepada ahli waris: {bersih}.",
+   "id": "Tirkah bersih yang dibagi kepada ahli waris: {bersih}.",
    "ar": null,
    "versiTerbit": 873
   },
@@ -15168,7 +15168,7 @@
   {
    "kunci": "narasi.ringkas.harta.judul",
    "halaman": "narasi",
-   "id": "Harta yang dibagi",
+   "id": "Tirkah bersih",
    "ar": null,
    "versiTerbit": 873
   },
@@ -16897,14 +16897,14 @@
   {
    "kunci": "narasi.dzawil_arham.pembuka",
    "halaman": "narasi",
-   "id": "Tidak ada ashabul furudh atau ashabah yang menerima sisa, dan baitul mal dianggap tidak teratur, maka harta diwarisi dzawil arham dengan cara tanzil: tiap orang diperlakukan seperti ahli waris yang menjadi perantaranya.",
+   "id": "Tidak ada ashabul furudh atau ashabah yang menerima sisa, dan baitul mal dianggap tidak teratur, maka harta diwarisi dzawil arham dengan cara tanzil: tiap orang ditempatkan di posisi ahli waris yang menjadi perantaranya.",
    "ar": "لم يوجد صاحب فرض يُرَدّ عليه ولا عاصب، وبيت المال غير منتظم، فيرث ذوو الأرحام على مذهب أهل التنزيل: يُنزَّل كلٌّ منهم منزلة من أدلى به.",
    "versiTerbit": 873
   },
   {
    "kunci": "narasi.dzawil_arham.tanzil",
    "halaman": "narasi",
-   "id": "{siapa} diperlakukan seperti {perantara} ({langkah} derajat).",
+   "id": "{siapa} ditempatkan di posisi {perantara} ({langkah} derajat).",
    "ar": "{siapa} يُنزَّل منزلة {perantara} ({langkah} درجة).",
    "versiTerbit": 873
   },
@@ -17072,7 +17072,7 @@
   {
    "kunci": "narasi.taqdir.pembukaan.belum_pasti",
    "halaman": "narasi",
-   "id": "Keadaan {siapa} belum pasti. Karena itu dibuat satu perhitungan untuk setiap kemungkinan ({jumlah} kemungkinan), lalu semuanya disamakan dalam satu {jamiah}.",
+   "id": "Keadaan {siapa} belum pasti. Karena itu dibuat satu mas'alah untuk setiap kemungkinan ({jumlah} kemungkinan), lalu semuanya disamakan dalam satu {jamiah}.",
    "ar": null,
    "versiTerbit": 873
   },
@@ -18227,7 +18227,7 @@
   {
    "kunci": "hitung.cerita.harta_dibagi",
    "halaman": "hitung",
-   "id": "Harta yang dibagi: harta {pewaris}, {jumlah}.",
+   "id": "Tirkah bersih: harta {pewaris}, {jumlah}.",
    "ar": null,
    "versiTerbit": 873
   },
@@ -23568,7 +23568,7 @@
   {
    "kunci": "hasil.harta_dibagi",
    "halaman": "hasil",
-   "id": "Harta yang dibagi",
+   "id": "Tirkah bersih",
    "ar": null,
    "versiTerbit": 873
   },
@@ -24030,7 +24030,7 @@
   {
    "kunci": "hasil.munasakhat.harta_peninggalan",
    "halaman": "hasil",
-   "id": "Harta peninggalan:",
+   "id": "Tirkah:",
    "ar": null,
    "versiTerbit": 873
   },
@@ -24611,7 +24611,7 @@
   {
    "kunci": "langkah.harta_bersih",
    "halaman": "langkah",
-   "id": "Harta yang dibagi",
+   "id": "Tirkah bersih",
    "ar": null,
    "versiTerbit": 873
   },
@@ -24940,7 +24940,7 @@
   {
    "kunci": "narasi.langkah.harta.judul",
    "halaman": "narasi",
-   "id": "Harta yang dibagi",
+   "id": "Tirkah bersih",
    "ar": null,
    "versiTerbit": 873
   },
@@ -25647,7 +25647,7 @@
   {
    "kunci": "narasi.langkah.hasil.ringkas.narasi",
    "halaman": "narasi",
-   "id": "Jadi {rincian}, dari harta yang dibagi.",
+   "id": "Jadi {rincian}, dari tirkah bersih.",
    "ar": null,
    "versiTerbit": 873
   },
@@ -26053,7 +26053,7 @@
   {
    "kunci": "narasi.langkah.harta.tanya.papan",
    "halaman": "narasi",
-   "id": "Berapa harta yang dibagi?",
+   "id": "Berapa tirkah bersih?",
    "ar": null,
    "versiTerbit": 873
   },
@@ -26935,7 +26935,7 @@
   {
    "kunci": "narasi.langkah.taqdir.kemungkinan.dasar.narasi",
    "halaman": "narasi",
-   "id": "Tiap keadaan yang mungkin dihitung sebagai satu perhitungan tersendiri, seolah-olah sudah pasti. Ini disebut taqdir.",
+   "id": "Tiap keadaan yang mungkin dihitung sebagai satu mas'alah (satu perhitungan pembagian) tersendiri, seolah-olah sudah pasti. Ini disebut taqdir.",
    "ar": null,
    "versiTerbit": 873
   },
@@ -26949,7 +26949,7 @@
   {
    "kunci": "narasi.langkah.taqdir.kemungkinan.banyak.narasi",
    "halaman": "narasi",
-   "id": "Ada {jumlah} kemungkinan, jadi ada {jumlah} perhitungan yang berjalan sendiri-sendiri, dengan asal masalah {daftar}. Semuanya disamakan memakai kelipatan persekutuan terkecilnya, {angka}, yang disebut {jamiah}.",
+   "id": "Ada {jumlah} kemungkinan, jadi ada {jumlah} mas'alah yang berjalan sendiri-sendiri, dengan ashlul mas'alah {daftar}. Semuanya disamakan memakai kelipatan persekutuan terkecilnya, {angka}, yang disebut {jamiah}.",
    "ar": null,
    "versiTerbit": 873
   },
@@ -27565,7 +27565,7 @@
   {
    "kunci": "hasil.ringkasan_teks.harta",
    "halaman": "hasil",
-   "id": "Harta yang dibagi: {rupiah}",
+   "id": "Tirkah bersih: {rupiah}",
    "ar": null,
    "versiTerbit": 873
   },
@@ -28363,14 +28363,14 @@
   {
    "kunci": "narasi.langkah.taqdir.dunia.masalah.narasi",
    "halaman": "narasi",
-   "id": "Asal masalah untuk kemungkinan ini {masalah}. Supaya sama dengan angka pembagi bersama {jamiah}, tiap potong dikali {nilai} ({juz_sahm}).",
+   "id": "Ashlul mas'alah untuk kemungkinan ini {masalah}. Supaya sama dengan angka pembagi bersama {jamiah}, tiap potong dikali {nilai} ({juz_sahm}).",
    "ar": null,
    "versiTerbit": 873
   },
   {
    "kunci": "narasi.langkah.taqdir.dunia.masalah.papan",
    "halaman": "narasi",
-   "id": "Asal masalah {masalah} × {nilai} = {jamiah}",
+   "id": "Ashlul mas'alah {masalah} × {nilai} = {jamiah}",
    "ar": null,
    "versiTerbit": 873
   },
@@ -29441,7 +29441,7 @@
   {
    "kunci": "hitung.bantuan.p1.munasakhat.masalah",
    "halaman": "hitung",
-   "id": "Harta yang dibagi di kolom ini milik siapa, dan siapa ahli warisnya saat itu?",
+   "id": "Tirkah di kolom ini milik siapa, dan siapa ahli warisnya saat itu?",
    "ar": null,
    "versiTerbit": 873
   },
@@ -29924,7 +29924,7 @@
   {
    "kunci": "belajar.tahap_harta",
    "halaman": "belajar",
-   "id": "Harta yang dibagi",
+   "id": "Tirkah bersih",
    "ar": null,
    "versiTerbit": 873
   },
@@ -30358,7 +30358,7 @@
   {
    "kunci": "hasil.piutang.galat_harta",
    "halaman": "hasil",
-   "id": "Jumlah utang melebihi harta yang dibagi. Periksa lagi angkanya.",
+   "id": "Jumlah utang melebihi tirkah bersih. Periksa lagi angkanya.",
    "ar": null,
    "versiTerbit": 873
   },
@@ -32514,7 +32514,7 @@
   {
    "kunci": "hasil.ringkasan_teks.harta_dipotong",
    "halaman": "hasil",
-   "id": "Harta yang dibagi: {rupiah} (dari harta {kotor}, dikurangi biaya jenazah, utang, dan wasiat {potongan})",
+   "id": "Tirkah bersih: {rupiah} (dari harta {kotor}, dikurangi biaya jenazah, utang, dan wasiat {potongan})",
    "ar": null,
    "versiTerbit": 873
   },
@@ -32976,7 +32976,7 @@
   {
    "kunci": "hitung.kanvas.almarhum_sendiri",
    "halaman": "hitung",
-   "id": "Almarhum sendiri (pemilik harta yang dibagi)",
+   "id": "Almarhum sendiri (pemilik tirkah)",
    "ar": null,
    "versiTerbit": 873
   },
@@ -32997,7 +32997,7 @@
   {
    "kunci": "hitung.cerita.harta_dibagi_dipotong",
    "halaman": "hitung",
-   "id": "Harta yang dibagi: harta {pewaris} {kotor} dikurangi biaya jenazah, utang, dan wasiat {potongan}, jadi {bersih}.",
+   "id": "Tirkah bersih: harta {pewaris} {kotor} dikurangi biaya jenazah, utang, dan wasiat {potongan}, jadi {bersih}.",
    "ar": null,
    "versiTerbit": 873
   },

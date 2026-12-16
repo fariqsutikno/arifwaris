@@ -14,7 +14,7 @@ function Uji({ Langkah, awal }: { Langkah: typeof LangkahHarta; awal: Kasus }) {
 
 it('titik ribuan muncul langsung saat mengetik, dengan prefix Rp', () => {
   render(<Uji Langkah={LangkahHarta} awal={kasusBaru('L')} />);
-  const isian = screen.getByLabelText('Total harta peninggalan') as HTMLInputElement;
+  const isian = screen.getByLabelText('Total tirkah') as HTMLInputElement;
   fireEvent.change(isian, { target: { value: '1500000' } });
   expect(isian.value).toBe('1.500.000');
   expect(terakhir.tirkah.kotor).toBe(1_500_000n);
@@ -23,7 +23,7 @@ it('titik ribuan muncul langsung saat mengetik, dengan prefix Rp', () => {
 
 it('teks yang akan mengubah angka (huruf, desimal, minus) ditolak dengan pesan, bukan dibaca diam-diam [LAB-003]', () => {
   render(<Uji Langkah={LangkahHarta} awal={kasusBaru('L')} />);
-  const isian = screen.getByLabelText('Total harta peninggalan') as HTMLInputElement;
+  const isian = screen.getByLabelText('Total tirkah') as HTMLInputElement;
   fireEvent.change(isian, { target: { value: '12' } });
   for (const teks of ['12a3', '1,5', '-5000']) {
     fireEvent.change(isian, { target: { value: teks } });
@@ -39,7 +39,7 @@ it('tambah cepat menambah ke total', () => {
   render(<Uji Langkah={LangkahHarta} awal={kasusBaru('L')} />);
   fireEvent.click(screen.getByRole('button', { name: '+10 jt' }));
   fireEvent.click(screen.getByRole('button', { name: '+1 jt' }));
-  expect((screen.getByLabelText('Total harta peninggalan') as HTMLInputElement).value).toBe('11.000.000');
+  expect((screen.getByLabelText('Total tirkah') as HTMLInputElement).value).toBe('11.000.000');
   expect(terakhir.tirkah.kotor).toBe(11_000_000n);
 });
 

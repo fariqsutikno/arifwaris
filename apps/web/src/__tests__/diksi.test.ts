@@ -51,6 +51,20 @@ test('teks diksi memakai register baku: tanpa kata gaul, "hutang", "Anda", atau 
   expect(kena).toEqual([]);
 });
 
+// Keputusan pemilik 2026-12-16 (T236b): istilah fikih baku tidak diterjemahkan (KB bab 15). Arti awam hanya sekali di kemunculan pertama,
+// jadi "harta peninggalan" hanya boleh muncul sebagai penjelas dalam kurung atau klausa yang menyertai kata "tirkah".
+const TERJEMAHAN_TERLARANG = /diperlakukan seperti|harta yang dibagi|harta bersih/i;
+const PENJELAS_TIRKAH = /tirkah \(harta peninggalan\)|harta peninggalan \(\{?tirkah\}?\)/i;
+
+test('istilah fikih baku tidak diterjemahkan: tirkah, tirkah bersih, tanzil, mas\'alah', () => {
+  const kena = snapshotTerpasang().diksi
+    .filter(d => !d.kunci.startsWith('narasi.arab.'))
+    .filter(d => TERJEMAHAN_TERLARANG.test(d.id) || (/harta peninggalan/i.test(d.id) && !PENJELAS_TIRKAH.test(d.id))
+      || (/^(narasi\.taqdir|narasi\.langkah\.taqdir)\./.test(d.kunci) && /\bperhitungan\b(?! pembagian)/.test(d.id)))
+    .map(d => `${d.kunci}: ${d.id}`);
+  expect(kena).toEqual([]);
+});
+
 test('setiap teksEdukasi di kode ada di snapshot', () => {
   const ada = new Set(snapshotTerpasang().konten.filter(b => b.jenis === 'teks_edukasi').map(b => b.slug));
   expect([...SLUG_EDUKASI].filter(slug => !ada.has(slug))).toEqual([]);

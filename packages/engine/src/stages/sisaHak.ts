@@ -62,7 +62,7 @@ function periksaPenerimaan(nominal: Record<IdOrang, Uang>, tirkahBersih: Uang, s
     else if (diterima < 0n) masalah.push({ idOrang, isian: 'sudahDiterima', alasan: 'Jumlah yang sudah diterima tidak boleh negatif.' });
   }
   if (masalah.length === 0 && jumlah(Object.values(sudahDiterima)) > tirkahBersih) {
-    masalah.push({ isian: 'sudahDiterima', alasan: 'Jumlah yang sudah diterima melebihi harta yang dibagi. Periksa lagi isian.' });
+    masalah.push({ isian: 'sudahDiterima', alasan: 'Jumlah yang sudah diterima melebihi tirkah bersih. Periksa lagi isian.' });
   }
   return masalah;
 }

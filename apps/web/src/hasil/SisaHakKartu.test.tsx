@@ -68,7 +68,7 @@ describe('SisaHakKartu', () => {
     tampilkan();
     isi('Suami', '100000000');
     isi('Ibu', '30000000');
-    expect(screen.getByRole('alert').textContent).toMatch(/melebihi harta yang dibagi/);
+    expect(screen.getByRole('alert').textContent).toMatch(/melebihi tirkah bersih/);
     expect(screen.queryByRole('table')).toBeNull();
   });
 

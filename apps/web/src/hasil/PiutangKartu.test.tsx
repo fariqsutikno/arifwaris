@@ -78,6 +78,6 @@ describe('PiutangKartu', () => {
   it('hutang melebihi harta → galat', () => {
     tampilkan();
     hutang('Anak 1', '21');
-    expect(screen.getByRole('alert').textContent).toContain('melebihi harta');
+    expect(screen.getByRole('alert').textContent).toContain('melebihi tirkah bersih');
   });
 });

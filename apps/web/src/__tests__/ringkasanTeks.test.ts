@@ -19,7 +19,7 @@ describe('teks ringkasan untuk grup keluarga', () => {
   it('kasus biasa: judul, harta, satu baris tiap penerima, penutup', () => {
     expect(teks(biasa())).toMatchInlineSnapshot(`
       "Pembagian waris almarhum (madzhab Syafi'i)
-      Harta yang dibagi: Rp 240.000.000
+      Tirkah bersih: Rp 240.000.000
 
       • Istri: 1/8 = Rp 30.000.000
       • Anak laki-laki: 7/12 = Rp 140.000.000
@@ -46,7 +46,7 @@ describe('teks ringkasan untuk grup keluarga', () => {
     kasus = terapkanKeadaan(kasus, anak, { jenis: 'hilang' });
     expect(teks(kasus)).toMatchInlineSnapshot(`
       "Pembagian waris almarhum (madzhab Syafi'i)
-      Harta yang dibagi: Rp 1.200.000
+      Tirkah bersih: Rp 1.200.000
 
       • Istri: 1/8 = Rp 150.000
       • Anak laki-laki 2: 7/16 = Rp 525.000
@@ -62,7 +62,7 @@ describe('teks ringkasan untuk grup keluarga', () => {
   it('harta dipotong utang: menyebut harta kotor dan potongan; sisa pembulatan ikut disebut', () => {
     const kasus = dengan(['ISTRI', 'ANAK_LK', 'ANAK_PR'], { kotor: 750_000_000n, tajhiz: 0n, hutang: 50_000_000n, wasiat: 0n });
     const isi = teks(kasus);
-    expect(isi).toContain('Harta yang dibagi: Rp 700.000.000 (dari harta Rp 750.000.000, dikurangi biaya jenazah, utang, dan wasiat Rp 50.000.000)');
+    expect(isi).toContain('Tirkah bersih: Rp 700.000.000 (dari harta Rp 750.000.000, dikurangi biaya jenazah, utang, dan wasiat Rp 50.000.000)');
     expect(isi).toMatch(/Sisa pembulatan: Rp \d/);
   });
 });

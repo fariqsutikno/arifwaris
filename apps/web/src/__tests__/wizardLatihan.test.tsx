@@ -67,7 +67,7 @@ describe('Wizard latihan (rencana 3)', () => {
     const [anakPr, istri] = [hitungIsian(kasus.graf, 'PEWARIS').ANAK_PR![0]!, hitungIsian(kasus.graf, 'PEWARIS').ISTRI![0]!];
     kasus = terapkanKeadaan(terapkanKeadaan(kasus, anakPr, { jenis: 'hilang' }), istri, { jenis: 'belumTahu' });
     render(<Papan kasus={kasus} langkah={4} />);
-    expect(screen.getByText(/Harta yang dibagi: harta .*1\.000\.000/)).toBeTruthy();
+    expect(screen.getByText(/Tirkah bersih: harta .*1\.000\.000/)).toBeTruthy();
     expect(screen.getByText(/sendiri tidak ikut dihitung/)).toBeTruthy();
     expect(screen.getByText(/hilang dan belum ada kabar/)).toBeTruthy();
     expect(screen.getAllByText(/: Belum tahu$/).length).toBeGreaterThan(0);   // istri juga muncul sebagai ibu di kartu anak

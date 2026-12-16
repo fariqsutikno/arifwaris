@@ -10,7 +10,7 @@ it('alur penuh: beranda → wizard → hasil', () => {
   fireEvent.click(screen.getByRole('button', { name: /Belajar atau latihan soal/ }));
   fireEvent.click(screen.getByRole('radio', { name: /Laki-laki/ }));
   fireEvent.click(screen.getByRole('button', { name: /Lanjut: Harta/ }));
-  fireEvent.change(screen.getByLabelText('Total harta peninggalan'), { target: { value: '24.000.000' } });
+  fireEvent.change(screen.getByLabelText('Total tirkah'), { target: { value: '24.000.000' } });
   fireEvent.click(screen.getByRole('button', { name: /Lanjut: Keluarga/ }));
   fireEvent.click(screen.getByLabelText('Tambah Istri'));
   fireEvent.click(screen.getByLabelText('Tambah Anak laki-laki'));
