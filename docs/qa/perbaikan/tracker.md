@@ -820,8 +820,9 @@ Format baris selesai: `- [x] Txxx ... — commit abc1234 · cek: #/rute langkah 
   Keputusan: Perlu pemilik (perilaku sinkron + teks UI baru, jangan diubah diam-diam). SEC-041: kasus identik beda id disatukan; mana yang dipertahankan (usul: yang disimpanPada terbaru) dan apakah salinan lain dihapus juga di server atau hanya disembunyikan? SEC-040: gabung per kolom (judul dari yang terbaru, kasus dari yang terbaru) atau tanyakan pengguna? SEC-042: tampilkan 'n perubahan tak terkirim' di Profil (kalimat baru lewat diksi:tambah; setuju usul teks 'N perubahan belum terkirim. Coba lagi saat tersambung.')?
 - [!] T249 sinkron.ts:23-24 akun berbeda tanpa keluar — SEC-043
   Keputusan: Perlu pemilik. SEC-043: peringatan sebelum bersihkanPerangkat() bila antrean akun A belum kosong: dialog konfirmasi baru (kalimat usul: 'Ada N perubahan akun sebelumnya yang belum terkirim. Bila lanjut, perubahan itu hilang.' tombol Lanjut masuk / Batal)? Menyentuh sinkron.ts dan alur masuk.
-- [~] T250 Gerbang / saat memuat / Layar "Belum punya akses" / Keamanan sisi klien/hosting — ADM-001, ADM-002, ADM-003
-- [ ] T251 Kelola peran #/peran / Antrean review, butir teks aplikasi / Antrean review — ADM-004, ADM-005, ADM-006
+- [x] T250 Gerbang / saat memuat / Layar "Belum punya akses" / Keamanan sisi klien/hosting — ADM-001, ADM-002, ADM-003 — commit b80bfff2 · cek: portal #/ saat memuat menampilkan 'Menyiapkan konten terbaru…'; akun tanpa peran melihat email + 'Keluar dan pakai akun lain'; header di apps/admin/vercel.json (👀 curl -I sesudah deploy)
+- [x] T251 Kelola peran #/peran / Antrean review, butir teks aplikasi / Antrean review — ADM-004, ADM-005, ADM-006 — sebagian, commit 3c4d907f · cek: #/peran ubah dropdown peran orang lain ke Admin: muncul konfirmasi; antrean review tetap tampil bila ada revisi yatim, dengan peringatan
+  Selesai: ADM-004, ADM-006. Sisa: ADM-005 (tautan butir teks aplikasi ke layar/teks yang tepat + 'Tampil di'): peta kunci diksi ke layar belum ada di portal dan kunci teknis tak boleh tampil; butuh rancangan.
 - [ ] T252 Gerbang login — ADM-007, ADM-008, ADM-009
 - [ ] T253 main.tsx / Seluruh portal / Judul halaman — ADM-010, ADM-011, ADM-012
 - [ ] T254 Beranda / Beranda, daftar — ADM-013, ADM-014, ADM-015
