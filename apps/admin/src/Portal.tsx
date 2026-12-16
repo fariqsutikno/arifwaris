@@ -26,6 +26,19 @@ import { PengaturanFitur } from './layar/PengaturanFitur';
 import { bolehTinggalkan } from './penjaga';
 import { pesanGalat } from './pesanGalat';
 
+// OAuth membuang hash; tautan dalam (#/review, #/entri/…) disimpan sebelum redirect dan dipulihkan setelah masuk (ADM-009).
+const KUNCI_TUJUAN = 'portal:tujuan';
+function simpanTujuan() {
+  try { if (location.hash.length > 1) sessionStorage.setItem(KUNCI_TUJUAN, location.hash); } catch { /* penyimpanan diblokir: jatuh ke Beranda */ }
+}
+function pulihkanTujuan() {
+  try {
+    const tujuan = sessionStorage.getItem(KUNCI_TUJUAN);
+    sessionStorage.removeItem(KUNCI_TUJUAN);
+    if (tujuan?.startsWith('#/') && location.hash.length <= 1) history.replaceState(null, '', tujuan);
+  } catch { /* abaikan */ }
+}
+
 type Tahap =
   | { tahap: 'memuat' }
   | { tahap: 'galat'; pesan: string }
@@ -47,6 +60,7 @@ export function Portal({ repo }: { repo: RepoPortal }) {
         const terbaru = peran ? await sinkronkan(repo, snapshotTerpasang()) : null;
         if (dibatalkan) return;
         if (terbaru) pasangSnapshot(terbaru);
+        pulihkanTujuan();
         setStatus(peran ? { tahap: 'siap', sesi, peran } : { tahap: 'tanpaPeran', sesi });
       } catch (e) {
         if (!dibatalkan) setStatus({ tahap: 'galat', pesan: pesanGalat(e) });
@@ -64,7 +78,7 @@ export function Portal({ repo }: { repo: RepoPortal }) {
   if (status.tahap === 'tamu') {
     return (
       <LayarGerbang>
-        <Button className="w-full" onClick={() => void repo.akun.masukGoogle(location.origin + location.pathname)}><IkonGoogle />Masuk dengan Google</Button>
+        <Button className="w-full" onClick={() => { simpanTujuan(); void repo.akun.masukGoogle(location.origin + location.pathname); }}><IkonGoogle />Masuk dengan Google</Button>
       </LayarGerbang>
     );
   }
@@ -87,7 +101,7 @@ function LayarGerbang({ children }: { children: ReactNode }) {
   return (
     <div className="grid min-h-svh place-items-center p-4">
       <Card className="w-full max-w-sm">
-        <CardHeader><CardTitle>{NAMA_APLIKASI}</CardTitle><CardDescription>Portal Konten</CardDescription></CardHeader>
+        <CardHeader><CardTitle><h1>{NAMA_APLIKASI}</h1></CardTitle><CardDescription>Portal Konten untuk penulis, reviewer, dan admin</CardDescription></CardHeader>
         <CardContent className="space-y-3">{children}</CardContent>
       </Card>
     </div>
