@@ -10,6 +10,7 @@ import { hapusSemuaIsianSoal } from './isianSoal';
 import { hapusMentah, bacaMentah, simpanMentah } from './penyimpanan';
 import { hapusAktivitas } from './preferensi';
 import { skorTerbaik } from './skorKuis';
+import { idAcak } from './idAcak';
 
 type JenisLatihan = ProgresLatihan['jenis'];
 
@@ -37,7 +38,7 @@ export function tandaiPelajaranSelesai(slug: string): void {
   const baris: ProgresBelajar = { pelajaranSlug: slug, selesai: true, diubahPada: new Date().toISOString() };
   simpanMentah(KUNCI_BELAJAR, JSON.stringify({ ...bacaProgresBelajar(), [slug]: baris }));
   antre({ tabel: 'belajar', baris });
-  antre({ tabel: 'kegiatan', baris: { id: crypto.randomUUID(), jenis: 'pelajaran', slug, benar: null } });
+  antre({ tabel: 'kegiatan', baris: { id: idAcak(), jenis: 'pelajaran', slug, benar: null } });
   window.dispatchEvent(new CustomEvent(PERISTIWA_PELAJARAN_SELESAI, { detail: { slug } }));
 }
 
@@ -59,7 +60,7 @@ export function catatLatihan(jenis: JenisLatihan, soalSlug: string, benar: boole
   antre({ tabel: 'latihan', baris });
   // Soal hitung: XP datang dari percobaan_soal (dinilai server), bukan dari sini. Kuis: server menilai dari pilihan.
   if (jenis === 'kuis' && typeof jawaban === 'number') {
-    antre({ tabel: 'kegiatan', baris: { id: crypto.randomUUID(), jenis: 'kuis', slug: soalSlug, benar, indeksPilihan: jawaban } });
+    antre({ tabel: 'kegiatan', baris: { id: idAcak(), jenis: 'kuis', slug: soalSlug, benar, indeksPilihan: jawaban } });
   }
 }
 
