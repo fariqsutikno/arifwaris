@@ -48,3 +48,29 @@ Centang satu pilihan, atau tulis jawaban sendiri. Selebihnya (±28 butir) cukup 
     - [ ] Daftar perangkat saja (boleh lebih dari satu)
     - [ ] Satu perangkat aktif: masuk di perangkat baru mengeluarkan perangkat lama
     - [ ] Satu perangkat aktif: masuk di perangkat baru ditolak sampai perangkat lama keluar
+
+## Tambahan (17 Desember 2026, sore)
+14. **Tampilan beranda dan sapaan (T137b, T139c, T141b):**
+    - [ ] Hero di HP dipadatkan sampai ±30% tinggi layar.
+    - [ ] Kasusmu dibatasi 6 kartu, ditambah tautan "Tampilkan lebih banyak".
+    - [ ] Titik responsif CSS disatukan setelah desain Latihan selesai.
+15. **Sebutan urutan (T190b):** tabel sempit tetap memakai angka. Daftar, kartu, dan modal memakai "pertama/kedua". Pohon menyusul setelah jurnal digabung.
+    - [ ] Setuju
+16. **Token warna (T151b, T154b):** palet abu, pastel, dan ungu dijadikan token tanpa mengubah tampilan. Gradien hero diseragamkan ke titik 60%.
+    - [ ] Setuju
+17. **Pilihan kata (T116c, T102c):**
+    - Usulan:
+      - "Wafat" di Lab dan Hasil.
+      - "Ashl" saja, dengan arti awam sekali di awal.
+      - Urutan Modul > Pelajaran.
+      - Tombol mode belajar di Hasil diberi label "Tebak dulu".
+      - Kata baku "terhalang".
+    - [ ] Setuju semua  - [ ] Kecuali: ___
+18. **Privasi (T243, T244, T246, T247):** perlu data dari Anda:
+    - Nama dan alamat pengendali data: ___
+    - Batas usia pengguna: ___
+    - Tenggat menanggapi permintaan hak data: ___
+    - Apa yang berubah di versi 7 kebijakan: ___
+    - [ ] Pisahkan persetujuan data dari syarat layanan di dialog pertama masuk
+19. **Font Arab (T156b):** unduh Noto Kufi (OFL, ±100–300 KB) supaya IP pengguna tidak terkirim ke Google.
+    - [ ] Boleh
