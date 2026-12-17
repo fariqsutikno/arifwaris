@@ -539,6 +539,9 @@ Format baris selesai: `- [x] Txxx ... — commit abc1234 · cek: #/rute langkah 
   Selesai: 11e11542 · cek: Sinema/Teks kasus ibu + 2 saudara, papan 'jam' min al-ikhwah' kemunculan pertama memuat '(artinya dua saudara atau lebih, laki-laki atau perempuan, termasuk yang terhalang)' dari Makna glosarium KB 15. Kunci diksi baru: narasi.umum.istilah_arti.jam_min_al_ikhwah.
 - [x] T300 Hasil: latar dialog `inert` / jebakan fokus penuh (sisa T040, HSL-042) — tutup bila HSL-042 sudah punya ID sendiri.
   Sudah beres lewat T043 (HSL-042 punya ID sendiri): jebakan Tab + Esc/panah di document sudah ada (226bb6a3). Latar belum diberi inert (portal dialog), jebakan fokus cukup; tak ada perubahan baru.
+- [x] T301 Server daftar perangkat masuk (butir 13 daftar-pendek, pilihan a: daftar saja, multi-perangkat boleh) — commit ed462c28 · migrasi 20261217000003_perangkat_masuk.sql (daftar_perangkat_saya, keluarkan_perangkat, keluarkan_perangkat_lain atas auth.sessions, tanpa IP) + RepositoriAkun.bacaPerangkat/keluarkanPerangkat/keluarkanPerangkatLain. Belum diuji ke Postgres sungguhan (migrasi hanya file).
+  Keputusan: Disetujui pemilik 2026-12-17 (pilihan a).
+- [p] T302 UI daftar perangkat di Profil (area Latihan/Profil, ditunda). Spec singkat: bagian "Perangkat yang sedang masuk" di ModalProfil; tiap baris = nama perangkat dari agenPengguna (mis. "Chrome di Android"), "Perangkat ini" untuk perangkatIni, "Aktif {waktu}", tautan teks "Keluarkan" (bukan tombol berbingkai) dengan konfirmasi ringan; tautan "Keluar dari semua perangkat lain" bila ada >1; memanggil repo.bacaPerangkat/keluarkanPerangkat/keluarkanPerangkatLain; setelah keluarkan, muat ulang daftar. Teks lewat diksi.
 
 ## Gelombang 3: Visual dan gaya Logivo
 
