@@ -15,7 +15,10 @@ type Nisbah = Extract<LangkahJejak, { jenis: 'PERBANDINGAN_NISAB' }>['hubungan']
 
 export interface Penerima {
   id: IdOrang;
+  /** Untuk daftar dan kartu: "Anak laki-laki kedua". */
   nama: string;
+  /** Untuk sel tabel sempit: "Anak laki-laki 2". */
+  namaSel?: string;
   kunci: KunciAhliWaris | undefined;
   kelompok: Kelompok;
   saham: bigint;
@@ -39,7 +42,7 @@ export type JenisBelumPasti = 'haml' | 'mafqud' | 'khuntsa';
 /** Satu harta anggota gharqa, dibagi sendiri (13d). */
 export interface HartaRingkas { mayit: IdOrang; nama: string; bersih: bigint; jamiah: bigint; saham: Record<string, bigint>; nominal: Record<string, bigint>; nominalMauquf: bigint }
 
-export interface Terhalang { id: IdOrang; nama: string; kunci: KunciAhliWaris | undefined; kelompok: Kelompok; alasan: string }
+export interface Terhalang { id: IdOrang; nama: string; namaSel?: string; kunci: KunciAhliWaris | undefined; kelompok: Kelompok; alasan: string }
 
 export interface TentangKasus {
   kelas?: 'adilah' | 'ailah' | 'raddA' | 'raddB';
@@ -143,7 +146,7 @@ export function ringkasBiasa(graf: GrafKeluarga, hasil: HasilOk): RingkasanHasil
   const penerima = barisUrut.flatMap(baris => Object.entries(baris.perOrang).filter(([, { saham }]) => saham > 0n).map(([id, { saham, nominal }]): Penerima => {
     const kunci = kunciDari(hasil.statusOrang[id]);
     return {
-      id, nama: namaOrang(graf, hasil.statusOrang, id), kunci, kelompok: kelompokDari(kunci), saham, nominal,
+      id, nama: namaOrang(graf, hasil.statusOrang, id, 'urut'), namaSel: namaOrang(graf, hasil.statusOrang, id), kunci, kelompok: kelompokDari(kunci), saham, nominal,
       keterangan: keteranganBagian(graf, hasil.statusOrang, baris, id, jadd.get(baris.kelompok)) + asalInduk(graf, hasil.statusOrang, id, kunci),
       ...(baris.fardh ? { fardh: { n: baris.fardh.n, d: baris.fardh.d } } : {}),
       ashabah: !!baris.ashabah,
@@ -156,7 +159,7 @@ export function ringkasBiasa(graf: GrafKeluarga, hasil: HasilOk): RingkasanHasil
       ...daftarTerhalang(graf, hasil.statusOrang),
       ...barisUrut.flatMap(tanpaBagian).map((id): Terhalang => {
         const kunci = kunciDari(hasil.statusOrang[id]);
-        return { id, nama: namaOrang(graf, hasil.statusOrang, id), kunci, kelompok: kelompokDari(kunci), alasan: t('hitung.tidak_ada_sisa_untuknya') };
+        return { id, nama: namaOrang(graf, hasil.statusOrang, id, 'urut'), namaSel: namaOrang(graf, hasil.statusOrang, id), kunci, kelompok: kelompokDari(kunci), alasan: t('hitung.tidak_ada_sisa_untuknya') };
       }),
     ]),
     tirkah: langkahTirkah(hasil.jejak),
@@ -194,7 +197,7 @@ function ringkasMunasakhat(graf: GrafKeluarga, hasil: HasilMunasakhatOk): Ringka
   const penerima = menurutKelompok(Object.entries(hasil.saham).filter(([, saham]) => saham > 0n).map(([id, saham]): Penerima => {
     const kunci = kunciDari(statusOrang[id]);
     return {
-      id, nama: namaOrang(graf, statusOrang, id), kunci, kelompok: kelompokDari(kunci), saham,
+      id, nama: namaOrang(graf, statusOrang, id, 'urut'), namaSel: namaOrang(graf, statusOrang, id), kunci, kelompok: kelompokDari(kunci), saham,
       nominal: hasil.nominal[id] ?? 0n, keterangan: t('hitung.saham_dari_jamiah_saham_jami_ah', { saham, jamiah: hasil.jamiah }), ashabah: false,
     };
   }));
@@ -404,7 +407,7 @@ function daftarTerhalang(graf: GrafKeluarga, statusOrang: Record<IdOrang, Status
     const alasan = status.jenis === 'mahjub'
       ? t('hitung.terhalang_oleh_oleh', { oleh: (penghalangTetap.length ? penghalangTetap : status.oleh).map(idLain => namaOrang(graf, statusOrang, idLain)).join(t('umum.dan')) })
       : t('hitung.tidak_mewarisi_karena_alasan', { alasan: ALASAN_MANI[status.mani] });
-    return [{ id, nama: namaOrang(graf, statusOrang, id), kunci, kelompok: kelompokDari(kunci), alasan }];
+    return [{ id, nama: namaOrang(graf, statusOrang, id, 'urut'), namaSel: namaOrang(graf, statusOrang, id), kunci, kelompok: kelompokDari(kunci), alasan }];
   });
 }
 

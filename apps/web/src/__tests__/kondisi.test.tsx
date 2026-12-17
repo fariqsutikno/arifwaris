@@ -23,7 +23,7 @@ it('memilih "Ada" menampilkan dua kondisi dengan akibatnya (munasakhat disembuny
   render(<Uji awal={denganAnak()} />);
   fireEvent.click(screen.getByRole('radio', { name: /^Ada/ }));
   expect(screen.getByLabelText(/Beda agama dengan almarhum/)).toBeTruthy();
-  expect(screen.getByLabelText(/Ikut menyebabkan kematian/)).toBeTruthy();
+  expect(screen.getByLabelText(/Menyebabkan kematian/)).toBeTruthy();
   expect(screen.getAllByText(/Akibatnya:/).length).toBe(2);
 });
 

@@ -104,7 +104,7 @@ function TabelBiasa({ tabel, ringkasan, sembunyi, saatPilih, ringkasKolomPerOran
   const tombolKolom = (kolom: KolomHitungan, judul: string) => <button type="button" className="hanya-pembaca" aria-label={judul} aria-pressed={kolomDipilih === kolom} />;
   const hitungan = (kolom: KolomHitungan) => {
     const bagian = urutkanBaris(tabel.baris, ringkasan.statusOrang).map(baris => {
-      const daftar = Object.keys(baris.perOrang).map(id => nama.get(id)?.nama ?? id).join(' + ');
+      const daftar = Object.keys(baris.perOrang).map(id => nama.get(id)?.namaSel ?? nama.get(id)?.nama ?? id).join(' + ');
       return `${daftar}: ${baris.fardh ? angkaTampil(`${baris.fardh.n}/${baris.fardh.d}`) : t('hitung.sisa_2')}`;
     });
     if (kolom === 'bagian') return bagian.join(' · ');
@@ -169,7 +169,7 @@ function TabelBiasa({ tabel, ringkasan, sembunyi, saatPilih, ringkasKolomPerOran
             const { className, ...pemicuHover } = atribut(id);
             return (
               <tr key={id} {...pemicuHover} className={className || undefined} {...bisaDipilih(id, saatPilih)}>
-                <td role="rowheader" className={kelas('kiri', sel('ahliWaris', [id]))}><Orang nama={orang?.nama ?? id} kelompok={orang?.kelompok} kunci={orang?.kunci} saatPilih={() => saatPilih(id)} /></td>
+                <td role="rowheader" className={kelas('kiri', sel('ahliWaris', [id]))}><Orang nama={orang?.namaSel ?? orang?.nama ?? id} kelompok={orang?.kelompok} kunci={orang?.kunci} saatPilih={() => saatPilih(id)} /></td>
                 {indeks === 0 && <>
                   {ada('bagian') && <td rowSpan={anggota.length} className={kelas(sel('bagian', anggota), pilih('bagian'))} data-anggota={anggota.join(' ')}>
                     {tertutup('bagian', anggota) ? RAHASIA : adalahDzawilArham(ringkasan.statusOrang[id]) ? (
@@ -200,7 +200,7 @@ function TabelBiasa({ tabel, ringkasan, sembunyi, saatPilih, ringkasKolomPerOran
             {ada('nominal') && <td className="uang">{tertutup('nominal') ? RAHASIA : uangAtau(sisaKeluar.nominal, sembunyi)}</td>}
           </tr>
         )}
-        {jumlahTampil > 0 && ringkasan.terhalang.map(orang => <BarisTerhalang key={orang.id} saatPilih={saatPilih} id={orang.id} nama={orang.nama} kelompok={orang.kelompok} alasan={orang.alasan}
+        {jumlahTampil > 0 && ringkasan.terhalang.map(orang => <BarisTerhalang key={orang.id} saatPilih={saatPilih} id={orang.id} nama={orang.namaSel ?? orang.nama} kelompok={orang.kelompok} alasan={orang.alasan}
           kolom={jumlahTampil} />)}
       </tbody>
       <tfoot>
@@ -245,7 +245,7 @@ function TabelSoal({ ringkasan, saatPilih }: { ringkasan: RingkasanHasil; saatPi
           const { className, ...pemicu } = atribut(orang.id);
           return (
             <tr key={orang.id} {...pemicu} className={className || undefined} {...bisaDipilih(orang.id, saatPilih)}>
-              <td role="rowheader" className="kiri"><Orang nama={orang.nama} kelompok={orang.kelompok} kunci={orang.kunci} saatPilih={() => saatPilih(orang.id)} /></td>
+              <td role="rowheader" className="kiri"><Orang nama={orang.namaSel ?? orang.nama} kelompok={orang.kelompok} kunci={orang.kunci} saatPilih={() => saatPilih(orang.id)} /></td>
               <td className="rahasia">{RAHASIA}</td><td className="angka rahasia">{RAHASIA}</td><td className="angka rahasia">{RAHASIA}</td><td className="uang rahasia">{RAHASIA}</td>
             </tr>
           );
@@ -267,13 +267,13 @@ function TabelMunasakhat({ ringkasan, sembunyi, saatPilih }: { ringkasan: Ringka
           const { className, ...pemicu } = atribut(orang.id);
           return (
             <tr key={orang.id} {...pemicu} className={className || undefined} {...bisaDipilih(orang.id, saatPilih)}>
-              <td role="rowheader" className="kiri"><Orang nama={orang.nama} kelompok={orang.kelompok} kunci={orang.kunci} saatPilih={() => saatPilih(orang.id)} /></td>
+              <td role="rowheader" className="kiri"><Orang nama={orang.namaSel ?? orang.nama} kelompok={orang.kelompok} kunci={orang.kunci} saatPilih={() => saatPilih(orang.id)} /></td>
               <td className="angka">{angkaTampil(String(orang.saham))}</td>
               <td className="uang">{uangAtau(orang.nominal, sembunyi)}</td>
             </tr>
           );
         })}
-        {ringkasan.terhalang.map(orang => <BarisTerhalang key={orang.id} saatPilih={saatPilih} id={orang.id} nama={orang.nama} kelompok={orang.kelompok} alasan={orang.alasan} kolom={2} />)}
+        {ringkasan.terhalang.map(orang => <BarisTerhalang key={orang.id} saatPilih={saatPilih} id={orang.id} nama={orang.namaSel ?? orang.nama} kelompok={orang.kelompok} alasan={orang.alasan} kolom={2} />)}
       </tbody>
     </table>
   );
