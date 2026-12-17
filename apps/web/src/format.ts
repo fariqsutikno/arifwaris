@@ -58,9 +58,9 @@ export function penyebutAkhir(tabel: TabelMasalah): bigint {
  * Nama tampil: "Ahmad (Anak laki-laki)" bila bernama, kalau tidak label peran + urutan.
  * 'sel' (default, tabel dan simpul sempit): "Anak laki-laki 2"; 'urut' (daftar, kartu): "Anak laki-laki kedua" (HSL-193).
  */
-export function namaOrang(graf: GrafKeluarga, statusOrang: Record<IdOrang, StatusOrang>, idOrang: IdOrang, gaya: 'sel' | 'urut' = 'sel'): string {
+export function namaOrang(graf: GrafKeluarga, statusOrang: Record<IdOrang, StatusOrang>, idOrang: IdOrang, gaya: 'sel' | 'urut' = 'sel', labelKhusus?: string): string {
   const nama = graf.orang[idOrang]?.nama;
-  const label = labelDari(statusOrang[idOrang]);
+  const label = labelKhusus ?? labelDari(statusOrang[idOrang]);
   if (nama) return `${nama} (${label})`;
   const sePeran = Object.keys(statusOrang).filter(id => labelDari(statusOrang[id]) === label && !graf.orang[id]?.penghubung);
   if (sePeran.length < 2) return label;

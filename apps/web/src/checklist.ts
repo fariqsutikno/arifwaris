@@ -122,6 +122,12 @@ function sebutLeluhur(graf: GrafKeluarga, jalur: IdOrang[]): string {
   return t('hitung.sebutan_leluhur', { peran: laki ? t('hitung.ayah') : t('hitung.ibu'), asal: sebutLeluhur(graf, jalur.slice(0, -1)).toLowerCase() });
 }
 
+/** Hubungan ke `idMayit` tanpa nomor dan tanpa nama; undefined bila hanya bisa disebut "Kerabat". */
+export function labelHubungan(graf: GrafKeluarga, idMayit: IdOrang, idOrang: IdOrang): string | undefined {
+  const { label } = labelDasar(graf, idMayit, idOrang);
+  return label === t('hitung.kerabat') ? undefined : label;
+}
+
 /** Hubungan ke `idMayit` + nomor bila perannya bisa lebih dari satu orang yang hidup ("Anak laki-laki 2"); tanpa nama orangnya. */
 export function labelBawaan(graf: GrafKeluarga, idMayit: IdOrang, idOrang: IdOrang, kunci?: KunciAhliWaris): string {
   return labelDasar(graf, idMayit, idOrang, kunci).bernomor;

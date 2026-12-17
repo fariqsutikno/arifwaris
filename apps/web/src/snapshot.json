@@ -33777,6 +33777,27 @@
    "id": "Tampilkan lebih banyak",
    "ar": null,
    "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.label_dua_sudut",
+   "halaman": "hitung",
+   "id": "{utama} · {relasi}",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.relasi_anak_mayit",
+   "halaman": "hitung",
+   "id": "anak {nama}",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.relasi_lain_mayit",
+   "halaman": "hitung",
+   "id": "{hubungan} {nama}",
+   "ar": null,
+   "versiTerbit": 873
   }
  ]
 }

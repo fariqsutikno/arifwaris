@@ -4,6 +4,7 @@
 import { hitungTirkah, type DuniaTaqdir, type GrafKeluarga, type HartaGharqa, type HasilGharqa, type HasilTaqdir, type IdOrang, type InputTirkah, type KeadaanGharqa, type KunciAhliWaris, type LangkahJejak, type StatusOrang } from '@waris/engine';
 import { fpb } from '@waris/math';
 import { DAFTAR_JENIS, jenisDari, type Kelompok } from '../checklist';
+import { labelHubungan } from '../checklist';
 import { formatRupiahRingkas, namaOrang, penyebutAkhir } from '../format';
 import { jalankan, type HasilMunasakhatOk, type HasilOk, type HasilTampil } from '@waris/latihan';
 import type { Kasus } from '../kasus';
@@ -194,10 +195,11 @@ function asalInduk(graf: GrafKeluarga, statusOrang: Record<IdOrang, StatusOrang>
 function ringkasMunasakhat(graf: GrafKeluarga, hasil: HasilMunasakhatOk): RingkasanHasil {
   // Tiap orang dinamai dari mayit tempat ia pertama kali menjadi ahli waris (bukan "kerabat" mayit lain).
   const statusOrang = gabungStatus(hasil.daftarLangkah.map(langkah => langkah.hasil.statusOrang));
+  const labelDuaSudut = labelDuaSudutMunasakhat(graf, hasil);
   const penerima = menurutKelompok(Object.entries(hasil.saham).filter(([, saham]) => saham > 0n).map(([id, saham]): Penerima => {
     const kunci = kunciDari(statusOrang[id]);
     return {
-      id, nama: namaOrang(graf, statusOrang, id, 'urut'), namaSel: namaOrang(graf, statusOrang, id), kunci, kelompok: kelompokDari(kunci), saham,
+      id, nama: namaOrang(graf, statusOrang, id, 'urut', labelDuaSudut[id]), namaSel: namaOrang(graf, statusOrang, id, 'sel', labelDuaSudut[id]), kunci, kelompok: kelompokDari(kunci), saham,
       nominal: hasil.nominal[id] ?? 0n, keterangan: t('hitung.saham_dari_jamiah_saham_jami_ah', { saham, jamiah: hasil.jamiah }), ashabah: false,
     };
   }));
@@ -356,6 +358,30 @@ const statusOrangHarta = (daftarHarta: HartaGharqa[], mayit: IdOrang) => daftarH
 // ─── Bantuan ──────────────────────────────────────────────────────────────────
 
 /** Status gabungan beberapa mas'alah: yang pernah jadi ahli waris memakai status ahli warisnya. */
+/**
+ * Orang yang pertama menjadi ahli waris dari mayit babak (bukan pewaris utama) dilabeli dua sudut (HSL-144):
+ * peran terhadap pewaris utama · hubungan ke mayit babaknya, mis. "Cucu laki-laki · anak Budi".
+ * Hanya bila kedua sebutan ada dan berbeda; selebihnya engine/namaOrang tetap memberi label peran biasa.
+ */
+function labelDuaSudutMunasakhat(graf: GrafKeluarga, hasil: HasilMunasakhatOk): Record<IdOrang, string> {
+  const hasilLabel: Record<IdOrang, string> = {};
+  const sudahDinilai = new Set<IdOrang>();
+  for (const [indeks, langkah] of hasil.daftarLangkah.entries()) {
+    for (const [id, status] of Object.entries(langkah.hasil.statusOrang)) {
+      if (status.jenis !== 'ahliWaris' || sudahDinilai.has(id)) continue;
+      sudahDinilai.add(id); // babak pertama ia menjadi ahli waris menentukan sebutannya (sama dengan gabungStatus)
+      if (indeks === 0) continue;
+      const utama = labelHubungan(graf, graf.idPewaris, id);
+      const ke = labelHubungan(graf, langkah.mayit, id);
+      if (!utama || !ke || utama === ke) continue;
+      const namaMayit = graf.orang[langkah.mayit]?.nama?.trim() || labelHubungan(graf, graf.idPewaris, langkah.mayit) || t('hitung.almarhum');
+      const relasi = /^Anak /.test(ke) ? t('hitung.relasi_anak_mayit', { nama: namaMayit }) : t('hitung.relasi_lain_mayit', { hubungan: ke.toLowerCase(), nama: namaMayit });
+      hasilLabel[id] = t('hitung.label_dua_sudut', { utama, relasi });
+    }
+  }
+  return hasilLabel;
+}
+
 function gabungStatus(daftar: Array<Record<IdOrang, StatusOrang>>): Record<IdOrang, StatusOrang> {
   const statusOrang: Record<IdOrang, StatusOrang> = {};
   for (const satu of daftar) {

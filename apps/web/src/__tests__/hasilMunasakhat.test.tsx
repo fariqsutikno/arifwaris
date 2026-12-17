@@ -25,6 +25,8 @@ describe('hasil munasakhat', () => {
     expect(screen.getByText(/dibagi melalui 2 babak/)).toBeTruthy();
     expect(screen.getByText('Babak 1')).toBeTruthy();
     expect(screen.getByText(/Wafat: Budi/)).toBeTruthy();
+    // HSL-144: anak Budi disebut dua sudut, bukan "Anak perempuan" yang relatif ke Budi saja.
+    expect(screen.getAllByText(/Cucu perempuan · anak Budi/).length).toBeGreaterThan(0);
   });
 
   it('rantai: kolom jami\'ah terakhir sama dengan engine, harta mengalir ke mayit kedua lalu diteruskan', () => {
