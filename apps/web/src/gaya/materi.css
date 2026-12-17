@@ -3,7 +3,7 @@
 /* banner: selebar layar, nav menyatu di atasnya (body.layar-beranda); Kembali dan Bagikan ikut di dalamnya */
 .halaman-materi{margin:0;padding:0 0 24px}
 .hero-materi{position:relative;isolation:isolate;overflow:hidden;display:flex;flex-direction:column;align-items:flex-start;gap:10px;padding:20px var(--sisi) 36px;color:var(--putih);
-  background:radial-gradient(520px 260px at 90% 120%,rgba(255,150,40,.45),transparent 70%),radial-gradient(420px 240px at 0% 0%,rgba(60,210,170,.3),transparent 70%),linear-gradient(135deg,var(--hero-1),var(--hero-2) 60%,var(--hero-3))}
+  background:radial-gradient(520px 260px at 90% 120%,rgba(255,150,40,.45),transparent 70%),radial-gradient(420px 240px at 0% 0%,rgba(60,210,170,.3),transparent 70%),var(--gradien-hero)}
 .baris-hero-materi{display:flex;align-items:center;justify-content:space-between;gap:12px;align-self:stretch;margin-bottom:10px}
 .hero-materi .tombol-kembali,.hero-materi .tombol-bagikan{color:var(--putih);border-radius:var(--radius-pill);background:rgba(255,255,255,.14)}
 .hero-materi .tombol-kembali:hover,.hero-materi .tombol-bagikan:hover{background:rgba(255,255,255,.28)}
@@ -33,7 +33,7 @@
 .tabel-materi th{background:#e9f3d6;font-weight:700}
 .contoh-kasus{padding:20px;border:0;border-radius:var(--radius-lg);background:var(--krem)}
 /* Pohon contoh hanya-baca: gaya kaca pohon butuh latar gelap seperti hero (BLJ-036). */
-.pohon-contoh-materi{width:100%;box-sizing:border-box;padding:8px;border-radius:var(--radius-md);background:linear-gradient(135deg,var(--hero-1),var(--hero-2) 60%,var(--hero-3))}
+.pohon-contoh-materi{width:100%;box-sizing:border-box;padding:8px;border-radius:var(--radius-md);background:var(--gradien-hero)}
 .pohon-contoh-materi .pratinjau-pohon{cursor:default}
 .video-materi iframe{border:0;border-radius:var(--radius-lg)}
 

@@ -31,7 +31,7 @@
 .lembar-wizard .kerangka-langkah{margin-top:0;gap:32px}
 
 /* panggung pohon */
-.lembar-wizard .kerangka-samping{top:24px;padding:18px;border:0;border-radius:var(--radius-lg);color:var(--putih);background:linear-gradient(135deg,var(--hero-1),var(--hero-2) 55%,var(--hero-3));box-shadow:var(--shadow-dialog)}
+.lembar-wizard .kerangka-samping{top:24px;padding:18px;border:0;border-radius:var(--radius-lg);color:var(--putih);background:var(--gradien-hero);box-shadow:var(--shadow-dialog)}
 .panggung-pohon{margin:0 0 14px;padding:12px 8px;border-radius:var(--radius-lg);background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18)}
 .panggung-pohon .pratinjau-pohon{cursor:default}
 .petunjuk-panggung{margin:0 4px 14px;font-size:12px;line-height:1.45;color:rgba(255,255,255,.85)}

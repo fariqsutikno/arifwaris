@@ -8,7 +8,7 @@ body.layar-beranda{background:var(--krem)}
 
 /* hero */
 .hero-beranda{position:relative;isolation:isolate;overflow:hidden;display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.25fr);gap:28px;align-items:center;padding:30px var(--sisi);color:var(--putih);
-  background:linear-gradient(135deg,var(--hero-1),var(--hero-2) 55%,var(--hero-3))}
+  background:var(--gradien-hero)}
 /* cahaya hangat dan teal yang melayang pelan di belakang isi */
 .hero-beranda::before,.hero-beranda::after{content:"";position:absolute;z-index:-1;border-radius:50%;filter:blur(8px);pointer-events:none}
 .hero-beranda::before{inset:0;border-radius:0;filter:none;background:radial-gradient(520px circle at var(--mx,72%) var(--my,58%),rgba(255,150,40,.5),transparent 70%)}
@@ -85,15 +85,15 @@ a.ubin:hover .panah-bulat{transform:rotate(-45deg) scale(1.08);background:var(--
 a.ubin:hover>svg.ikon{transform:rotate(0) scale(1.08);opacity:.16}
 
 .ubin-kasus{grid-column:span 7;color:var(--putih);border-color:transparent;
-  background:radial-gradient(420px 260px at 85% 110%,rgba(255,150,40,.5),transparent 70%),radial-gradient(360px 220px at 0% 0%,rgba(60,210,170,.3),transparent 70%),linear-gradient(135deg,var(--hero-1),var(--hero-2) 60%,var(--hero-3))}
+  background:radial-gradient(420px 260px at 85% 110%,rgba(255,150,40,.5),transparent 70%),radial-gradient(360px 220px at 0% 0%,rgba(60,210,170,.3),transparent 70%),var(--gradien-hero)}
 .ubin-kasus::before{background:radial-gradient(300px circle at var(--px,50%) var(--py,0%),rgba(255,170,80,.4),transparent 70%)}
 .ubin-kasus .label-langkah,.ubin-kasus .keterangan{color:rgba(255,255,255,.8)}
 .ubin-kasus .judul-ubin{max-width:80%;font-size:clamp(26px,2.8vw,38px)}
 .ubin-kasus .panah-bulat{background:var(--putih);color:var(--primary)}
 .ubin-kasus>svg.ikon{opacity:.08}
-.ubin-belajar{grid-column:span 5;flex-direction:row;align-items:center;gap:22px;border-color:transparent;background:radial-gradient(260px 200px at 100% 0%,rgba(255,255,255,.6),transparent 70%),linear-gradient(135deg,var(--lime),#b7de80)}
+.ubin-belajar{grid-column:span 5;flex-direction:row;align-items:center;gap:22px;border-color:transparent;background:radial-gradient(260px 200px at 100% 0%,rgba(255,255,255,.6),transparent 70%),linear-gradient(135deg,var(--lime),var(--lime-akhir))}
 .isi-ubin{display:flex;flex-direction:column;gap:8px;flex:1;align-self:stretch;min-width:0;padding-top:34px}
-.ubin-latihan{grid-column:span 4;border-color:transparent;background:radial-gradient(240px 180px at 100% 0%,rgba(255,255,255,.6),transparent 70%),linear-gradient(135deg,var(--sun),#f8c7a6)}
+.ubin-latihan{grid-column:span 4;border-color:transparent;background:radial-gradient(240px 180px at 100% 0%,rgba(255,255,255,.6),transparent 70%),linear-gradient(135deg,var(--sun),var(--sun-akhir))}
 .ubin-belajar .label-langkah,.ubin-belajar .keterangan,.ubin-latihan .label-langkah,.ubin-latihan .keterangan{color:var(--ink-muted);color:color-mix(in srgb,var(--ink) 74%,transparent)}
 .ubin-latihan .judul-ubin{max-width:80%}
 .ubin-latihan .bar-progres{height:10px;background:rgba(255,255,255,.75)}
