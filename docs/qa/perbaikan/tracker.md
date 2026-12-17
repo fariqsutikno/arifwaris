@@ -677,7 +677,7 @@ Format baris selesai: `- [x] Txxx ... — commit abc1234 · cek: #/rute langkah 
   Selesai (default Opus): 36aadd79 · HSL-119 tahap 'Supaya bagian jadi bulat' untuk satu kelompok yang pas dibagi kini satu langkah ('4 ÷ 2 = 2, pas') + jembatan (dulu tanya, hitung, simpulan, jembatan). Kunci baru narasi.langkah.tashih.rata.satu.narasi/.papan (snapshot; DB: ikut T282). Tes skrip.test.ts disesuaikan. HSL-121 tidak dikerjakan (default). Sisa tetap: HSL-120 animasi ikut kecepatan dan durasi dari papan/visual → T177b.
 - [x] T177c (review Opus 2026-12-17) skrip.ts barisBagiRata: cabang `tashih.rata.tanya_satu` kini tak terjangkau sejak 36aadd79 (satu kelompok sudah return lebih dulu); hapus cabang + kunci diksinya bila tak dipakai di tempat lain.
   Selesai e8d1b298: cabang dan dua kunci snapshot narasi.langkah.tashih.rata.tanya_satu.* dihapus (DB: ikut T282). Tes explain lulus.
-- [ ] T177b HSL-120 sisa: animasi Sinema belum ikut kecepatan; lama tampil tanpa suara dari papan/visual (lamaBacaMs hanya panjang teks).
+- [~] T177b HSL-120 sisa: animasi Sinema belum ikut kecepatan; lama tampil tanpa suara dari papan/visual (lamaBacaMs hanya panjang teks).
   Selesai (sebagian) 40cdba37: HSL-120 kecepatan 0,5x ditambah; HSL-122 judul akhir munasakhat 'Hasil akhir seluruh keluarga' dan '(per Rp 1)' dibuang (kunci baru narasi.umum.selisih_pembulatan_rupiah). Sisa: HSL-120 animasi belum ikut kecepatan dan durasi dari papan/visual.
   Keputusan: HSL-119 (langkah tanpa visual: beri kotak mini atau gabung jadi satu langkah '4 ÷ 2 = 2, pas') dan HSL-121 (satu 'meja' tabel mini sepanjang tahap 3-7 dengan cross-fade) = keputusan visual baru. Pilih arahnya.
   Keputusan: Default Opus 2026-12-16: HSL-119 gabung jadi satu langkah; HSL-121 tidak dikerjakan sekarang.
