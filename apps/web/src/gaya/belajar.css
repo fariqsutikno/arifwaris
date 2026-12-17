@@ -64,9 +64,15 @@ a.kartu-lanjut-hero:focus-visible{outline:3px solid var(--focus);outline-offset:
   .deret-ubin .ubin-acak{grid-column:1/-1}
 }
 @media (max-width:560px){
-  .panel-lanjut{flex-direction:column;align-items:stretch;padding:18px}
-  .hero-pusat .cincin-progres{align-self:center}
-  .hero-pusat .cincin-progres svg{width:112px;height:112px}
+  /* Hero di HP ±30% tinggi layar (VIS-010): sapaan satu baris, cincin kecil di samping kartu lanjut. */
+  .hero-pusat{gap:12px;padding-bottom:20px}
+  .hero-pusat .lead{display:none}
+  .panel-lanjut{align-items:center;padding:10px;gap:12px}
+  .hero-pusat .cincin-progres svg{width:72px;height:72px}
+  .hero-pusat .cincin-progres figcaption b{font-size:18px}
+  .hero-pusat .cincin-progres figcaption span{display:none}
+  .hero-pusat .kartu-lanjut-hero{padding:12px 60px 12px 14px}
+  .hero-pusat .kartu-lanjut-hero b{font-size:16px}
   .jalur-modul{grid-template-columns:1fr}
   .jalur-modul>li,.jalur-modul>li:last-child:nth-child(odd){grid-column:1/-1!important}
   .ubin-modul{min-height:150px}
@@ -79,4 +85,4 @@ a.kartu-lanjut-hero:focus-visible{outline:3px solid var(--focus);outline-offset:
 }
 
 /* HP: header transparan melayang di atas hero (aplikasi.css), jadi isi hero turun di bawahnya */
-@media (max-width:720px){.hero-pusat{padding-top:88px}}
+@media (max-width:720px){.hero-pusat{padding-top:72px}}

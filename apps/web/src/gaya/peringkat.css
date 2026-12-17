@@ -96,3 +96,4 @@ details.panel-peringkat p{margin:0;font-size:14.5px;color:var(--ink-muted)}
 .kerangka-peringkat i{height:48px;border-radius:14px;background:var(--surface-sunken);animation:denyut-kerangka 1.2s ease-in-out infinite alternate}
 @keyframes denyut-kerangka{to{opacity:.5}}
 @media (prefers-reduced-motion:reduce){.kerangka-peringkat i{animation:none}}
+@media (max-width:560px){.hero-kasusmu{padding-bottom:20px}.hero-kasusmu .lead{font-size:14px}}
