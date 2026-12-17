@@ -150,6 +150,8 @@ export interface BarisPercobaanServer {
 
 /** Persetujuan terekam (UU PDP): append-only di server; keadaan efektif = pilihan terakhir per jenis. */
 export type JenisPersetujuan = 'kebijakan_privasi' | 'papan_peringkat' | 'push' | 'ai_konteks' | 'usia_18' | 'kelas_berbagi_nilai';
+/** Satu sesi masuk milik pengguna (perangkat). `agenPengguna` mentah dari peramban; tampilan menamainya. Tanpa alamat IP. */
+export interface PerangkatMasuk { idSesi: string; agenPengguna: string | null; masukPada: string; aktifTerakhir: string; perangkatIni: boolean }
 export interface PersetujuanSaya { jenis: JenisPersetujuan; versi: number; setuju: boolean }
 /** Kode galat dari hapus-akun: akun penulis/pemeriksa konten tidak bisa dihapus sendiri (jejak editorial). */
 export const GALAT_AKUN_PENULIS = 'AKUN_PENULIS';
@@ -205,6 +207,12 @@ export interface RepositoriPengguna {
   /** `versi` = versi kebijakan yang dibaca saat memilih. Menarik persetujuan (setuju = false) langsung berlaku di server. */
   aturPersetujuan(jenis: JenisPersetujuan, setuju: boolean, versi: number): Promise<void>;
   bacaPersetujuan(): Promise<PersetujuanSaya[]>;
+  /** Perangkat yang sedang masuk ke akun ini (akun boleh masuk di banyak perangkat), terbaru dipakai dulu. */
+  bacaPerangkat(): Promise<PerangkatMasuk[]>;
+  /** Mengeluarkan satu perangkat; true bila sesinya ada dan milik pengguna. Token akses yang sudah terbit hidup sampai kedaluwarsa. */
+  keluarkanPerangkat(idSesi: string): Promise<boolean>;
+  /** Mengeluarkan semua perangkat selain yang dipakai; mengembalikan jumlahnya. */
+  keluarkanPerangkatLain(): Promise<number>;
   /** Salinan semua data milik pengguna (JSON siap simpan ke berkas). */
   unduhDataSaya(): Promise<unknown>;
   /** Menghapus akun beserta semua datanya di server. Melempar Error(GALAT_AKUN_PENULIS) untuk akun penulis. */

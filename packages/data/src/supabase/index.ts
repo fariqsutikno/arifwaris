@@ -5,7 +5,7 @@
 // galat ramah, dan saringValid saat baca.
 import type { SupabaseClient } from '@supabase/supabase-js';
 import { bacaIsi, keJson, type IsiKonten, type JenisKonten, type Peran } from '@waris/content';
-import { BATAS_AJUAN_SAYA, GALAT_BATAS_TAUTAN, GALAT_TAUTAN_DIPAKAI, GalatPercobaan, type PersetujuanSaya } from '../antarmuka.js';
+import { BATAS_AJUAN_SAYA, GALAT_BATAS_TAUTAN, GALAT_TAUTAN_DIPAKAI, GalatPercobaan, type PerangkatMasuk, type PersetujuanSaya } from '../antarmuka.js';
 import type {
   HasilAi, HasilPercobaanServer, RepositoriAi,
   BacaBagikan, BarisPeringkat, PeranPengguna, RepositoriBagikan, RepositoriAkun, RepositoriDiksi, RepositoriEditorial, RepositoriKonten, RepositoriPengguna,
@@ -228,6 +228,12 @@ export function buatRepositoriSupabase(klien: SupabaseClient) {
     async bacaPercobaan() { return (await hasil(klien.from('percobaan_soal').select('*').order('diterima_pada')) as any[]).map(keBarisPercobaan); },
     async aturPersetujuan(jenis, setuju, versi) { await hasil(klien.rpc('atur_persetujuan', { p_jenis: jenis, p_setuju: setuju, p_versi: versi })); },
     async bacaPersetujuan() { return await hasil(klien.rpc('persetujuan_saya')) as PersetujuanSaya[]; },
+    async bacaPerangkat() {
+      return (await hasil(klien.rpc('daftar_perangkat_saya')) as any[]).map((baris): PerangkatMasuk => ({
+        idSesi: baris.id_sesi, agenPengguna: baris.agen_pengguna, masukPada: baris.masuk_pada, aktifTerakhir: baris.aktif_terakhir, perangkatIni: baris.perangkat_ini }));
+    },
+    async keluarkanPerangkat(idSesi) { return (await hasil(klien.rpc('keluarkan_perangkat', { p_id_sesi: idSesi }))) as number > 0; },
+    async keluarkanPerangkatLain() { return await hasil(klien.rpc('keluarkan_perangkat_lain')) as number; },
     async unduhDataSaya() { return await hasil(klien.rpc('unduh_data_saya')); },
     async hapusAkun() {
       const { error } = await klien.functions.invoke('hapus-akun', { timeout: BATAS_FUNGSI_CEPAT_MS });

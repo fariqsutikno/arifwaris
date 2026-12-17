@@ -71,6 +71,10 @@ export function buatMemoriPengguna(bersama: MemoriBersama): {
       }
     },
     async bacaPersetujuan() { return milikSaya(persetujuan); },
+    // Memori = satu perangkat; tidak ada sesi lain yang bisa dikeluarkan.
+    async bacaPerangkat() { return [{ idSesi: 'memori', agenPengguna: null, masukPada: new Date().toISOString(), aktifTerakhir: new Date().toISOString(), perangkatIni: true }]; },
+    async keluarkanPerangkat() { return false; },
+    async keluarkanPerangkatLain() { return 0; },
     async unduhDataSaya() {
       return { riwayat_hitung: milikSaya(riwayat), progres_belajar: milikSaya(belajar), progres_latihan: milikSaya(latihan), log_kegiatan: milikSaya(kegiatan),
         percobaan_soal: milikSaya(percobaan), persetujuan: milikSaya(persetujuan) };
