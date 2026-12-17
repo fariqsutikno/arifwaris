@@ -571,7 +571,7 @@ Format baris selesai: `- [x] Txxx ... — commit abc1234 · cek: #/rute langkah 
   Sisa [p]: latihan.css, latihanIsian.css, tabelLatihan.css (area Latihan, 13 literal); 2 inset box-shadow 1,5 px sengaja tetap.
   Keputusan: samakan ke 1 px (garis kartu tampak lebih tipis di banyak layar) atau naikkan token jadi 1,5 px (garis 1 px 201× jadi lebih tebal)? Pilih satu, lalu saya ganti serentak.
   Keputusan: Default Opus 2026-12-16: satu token 1 px: literal 1,5 px diganti var(--border-w).
-- [ ] T151 Warna di luar token / Simbol teks ✓ dan ★ / Mode belajar di Hasil — GAY-022, GAY-023, GAY-024
+- [~] T151 Warna di luar token / Simbol teks ✓ dan ★ / Mode belajar di Hasil — GAY-022, GAY-023, GAY-024
   Sesi 2026-12-16: GAY-022 sebagian (47692616: hex kembar --primary/--ink/--sun/--lime di aplikasi, beranda, belajar, lab, rujukan, wizard jadi var()). Sisa: komponen.css (bentrok branch jurnal), khi.css, latihan.css, abu/ungu non-token.
   Sebagian: GAY-024 selesai (9c64f763, garis putus mode belajar jadi solid), GAY-023 selesai (1013e920, ✓/★ jadi Ikon benar/peringkat; cek: wizard stepper, Belajar ubin modul, Materi sidebar, langkah demi langkah). Sisa GAY-022 (warna di luar token, refactor besar).
   Sesi 2: (b019cfc5) komponen.css: hex kembar token (#0e0f10, #14181a, #dcefe2, #fde6d8, #c9d2c8) jadi var(); tanpa menyentuh baris jurnal. Sisa: abu/ungu non-token (perlu keputusan palet), khi.css, latihan.css [p].
@@ -583,7 +583,7 @@ Format baris selesai: `- [x] Txxx ... — commit abc1234 · cek: #/rute langkah 
   Keputusan: GAY-028 halaman 'Tentang' baru (kaki global + tautan Privasi/Syarat/Peringkat/Lapor): perlu? GAY-029 sudah sebagian (Pesan di #/k/ dan contoh tak valid memakai kartu ikon + satu pil; TanyaJawab/Peringkat belum). GAY-030: dialog konfirmasi menaruh Batal (fokus awal, primer) dan lanjut sekunder dengan sengaja demi aman; balik jadi Simpan primer, Batal tautan, fokus awal tetap Batal? (sekeluarga T161-T164)
   Keputusan: Default Opus 2026-12-16: GAY-028 tidak dibuat (kaki global sudah memuat tautan); GAY-029 lanjut ke TanyaJawab/Peringkat; GAY-030 tetap (Batal fokus awal).
   Selesai: 790c7161 · cek: #/tanya-jawab/tidak-ada: kartu ikon + pil "Semua kasus" (bukan teks polos). GAY-028 tidak dibuat dan GAY-030 tetap sesuai default Opus; pesan inline papan Peringkat tetap (bukan halaman penuh).
-- [ ] T154 Chip harta di Periksa (.jeda .harta), chip or / Ubin Lab (.ubin-h.mint), pratinjau bagikan, u / Hero Beranda, Belajar, Materi, Lab, Wizard, L — GAY-031, GAY-032, GAY-033
+- [~] T154 Chip harta di Periksa (.jeda .harta), chip or / Ubin Lab (.ubin-h.mint), pratinjau bagikan, u / Hero Beranda, Belajar, Materi, Lab, Wizard, L — GAY-031, GAY-032, GAY-033
   Sebagian: GAY-031 sudah beres (--aksen-tua ada di token.css). GAY-032 selesai (fbcc3752: token --mint, --ink-soft di token.css, fallback hex dibuang di tabelLatihan.css). Sisa GAY-033 (gradien hero 11 salinan, 8 berkas termasuk komponen.css; variasi titik henti perlu keputusan visual).
 - [x] T155 Benar/berhasil di Latihan, Periksa, keluarga, / CSS global — GAY-034, GAY-035, GAY-036
   Sebagian: token --sukses (#0b6b3a) ada (fbcc3752) dan dipakai tabelLatihan.css; empat hijau lain di latihan.css/komponen.css/periksa/keluarga belum diseragamkan (menyentuh Latihan + bentrok jurnal). GAY-035/036 (skala radius dan bayangan) mengubah tampilan luas: perlu keputusan skala.
