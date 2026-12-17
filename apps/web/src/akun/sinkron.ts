@@ -18,11 +18,25 @@ import { bacaPercobaan } from '../percobaan';
 export interface RepoAkun { akun: RepositoriAkun; pengguna: RepositoriPengguna; peringkat: RepositoriPeringkat; bagikan: RepositoriBagikan; /** Tanpa ini (uji, tiruan lama) AMIN tidak tersedia. */ amin?: RepositoriAmin }
 const AWALAN_DATA = 'arif-waris:';
 const BATAS_KIRIM_KELUAR_MS = 3000;
+const SALURAN_KELUAR = 'arif-waris-keluar';
+
+// SEC-025: tab lain yang masih terbuka memegang kasus di memori dan bisa menulis kembali ke localStorage sesudah Keluar; muat ulang menutup celah itu.
+// Satu objek saluran untuk kirim dan dengar: objek yang sama tidak menerima kirimannya sendiri, jadi tab yang menekan Keluar tidak ikut dimuat ulang.
+let saluranKeluar: BroadcastChannel | null | undefined;
+function saluran(): BroadcastChannel | null {
+  if (saluranKeluar === undefined) saluranKeluar = typeof BroadcastChannel === 'undefined' ? null : new BroadcastChannel(SALURAN_KELUAR);
+  return saluranKeluar;
+}
+function dengarKeluarDariTabLain(): void {
+  const jalur = saluran();
+  if (jalur) jalur.onmessage = () => window.location.reload();
+}
 
 export async function mulaiSinkron(repo: RepoAkun, saatDataBerubah: () => void): Promise<Sesi | null> {
   try {
     const sesi = await repo.akun.sesi();
     if (!sesi) return null;
+    dengarKeluarDariTabLain();
     const pemilikLokal = akunLokal();
     // Data akun lain di perangkat ini dibersihkan walau persetujuan belum ada: itu penghapusan lokal, bukan data keluar.
     if (pemilikLokal && pemilikLokal !== sesi.userId) bersihkanPerangkat();
@@ -67,6 +81,7 @@ export async function keluarDanBersihkan(repo: RepoAkun): Promise<void> {
     await repo.akun.keluar();
   } finally {
     bersihkanPerangkat();
+    saluran()?.postMessage('keluar');
   }
 }
 
