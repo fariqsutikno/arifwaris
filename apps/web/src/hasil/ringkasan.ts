@@ -3,7 +3,7 @@
 
 import { hitungTirkah, type DuniaTaqdir, type GrafKeluarga, type HartaGharqa, type HasilGharqa, type HasilTaqdir, type IdOrang, type InputTirkah, type KeadaanGharqa, type KunciAhliWaris, type LangkahJejak, type StatusOrang } from '@waris/engine';
 import { fpb } from '@waris/math';
-import { jenisDari, type Kelompok } from '../checklist';
+import { DAFTAR_JENIS, jenisDari, type Kelompok } from '../checklist';
 import { formatRupiahRingkas, namaOrang, penyebutAkhir } from '../format';
 import { jalankan, type HasilMunasakhatOk, type HasilOk, type HasilTampil } from '@waris/latihan';
 import type { Kasus } from '../kasus';
@@ -119,15 +119,15 @@ const TEKS_SISA_KELUAR = {
 // ─── Kasus biasa ──────────────────────────────────────────────────────────────
 
 // ─── Urutan tampil ───────────────────────────────────────────────────────────
-// Sama di tabel faraidh, kartu pembagian, tebakan, dan daftar terhalang: fardh saja → fardh + sisa → ashabah;
-// di dalamnya pasangan → ashl warits (leluhur) → far'u warits (keturunan) → hawasyi (saudara, paman, dst.).
-const URUTAN_KELOMPOK: Record<Kelompok, number> = { pasangan: 0, leluhur: 1, keturunan: 2, saudara: 3 };
-const golongan = (baris: { fardh?: unknown; ashabah?: unknown }) => (baris.fardh ? (baris.ashabah ? 1 : 0) : 2);
+// Satu urutan baku di tabel faraidh, kartu pembagian, tebakan, daftar terhalang, wizard, dan narasi (HSL-192, keputusan Opus 2026-12-16):
+// pasangan → keturunan → orang tua dan kakek-nenek → saudara → kerabat lain; di dalam kelompok mengikuti DAFTAR_JENIS (urutan wizard).
+const URUTAN_KELOMPOK: Record<Kelompok, number> = { pasangan: 0, keturunan: 1, leluhur: 2, saudara: 3 };
+const urutanJenis = (kunci: KunciAhliWaris | undefined) => DAFTAR_JENIS.findIndex(jenis => jenis.kunci === kunci);
 
 /** Baris tabel engine diurutkan untuk tampilan; isi (saham, sel) tidak diubah. */
 export function urutkanBaris<T extends HasilOk['tabel']['baris'][number]>(daftar: T[], statusOrang: Record<IdOrang, StatusOrang>): T[] {
-  const kelompokBaris = (baris: T) => URUTAN_KELOMPOK[kelompokDari(kunciDari(statusOrang[Object.keys(baris.perOrang)[0] ?? '']))];
-  return [...daftar].sort((a, b) => golongan(a) - golongan(b) || kelompokBaris(a) - kelompokBaris(b));
+  const kunciBaris = (baris: T) => kunciDari(statusOrang[Object.keys(baris.perOrang)[0] ?? '']);
+  return [...daftar].sort((a, b) => URUTAN_KELOMPOK[kelompokDari(kunciBaris(a))] - URUTAN_KELOMPOK[kelompokDari(kunciBaris(b))] || urutanJenis(kunciBaris(a)) - urutanJenis(kunciBaris(b)));
 }
 
 const menurutKelompok = <T extends { kelompok: Kelompok }>(daftar: T[]): T[] =>

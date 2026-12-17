@@ -17,6 +17,10 @@ describe('ringkas', () => {
   const kasus = prototipe();
   const hasil = ringkas(kasus, jalankan(kasus));
 
+  it('urutan baku HSL-192: pasangan, keturunan, orang tua, saudara', () => {
+    expect(hasil.penerima.map(orang => orang.kunci)).toEqual(['ISTRI', 'ANAK_LK', 'ANAK_PR', 'AYAH', 'IBU']);
+  });
+
   it('penerima dengan saham dari tashih 72 dan nominal engine', () => {
     expect(hasil.penyebut).toBe(72n);
     const ibu = hasil.penerima.find(orang => orang.kunci === 'IBU')!;
