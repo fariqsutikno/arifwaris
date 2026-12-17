@@ -136,11 +136,7 @@ export function babAhliWarisSkrip(konteks: Konteks): HasilSkrip {
 
   const [pertama] = [...kelompokHajb.values()];
   if (pertama) daftarBaris.push(langkah(konteks, 'dasar', 'ahli_waris.dasar_hajb', { hajb_hirman: istilahUmum(konteks, 'hajb-hirman') }, {}, pertama.refs));
-  for (const { mahjub, hajib, refs } of kelompokHajb.values()) {
-    const sebutMahjub = sebutSemua(konteks, mahjub);
-    const sebutHajib = sebutSemua(konteks, hajib);
-    daftarBaris.push(langkah(konteks, 'keluarga', 'ahli_waris.terhalang', { mahjub: sebutMahjub, hajib: sebutHajib }, { hajib: sebutHajib, mahjub: sebutMahjub }, refs, mahjub));
-  }
+  // HSL-158: alasan khilaf madzhab dikemukakan dulu, baru kesimpulan 'terhalang'.
   for (const khilaf of daftarKhilaf) {
     const sisipan = {
       madzhab: teksKamus(konteks.penyusun, `narasi.umum.madzhab.${khilaf.ruleset}`),
@@ -153,6 +149,11 @@ export function babAhliWarisSkrip(konteks: Konteks): HasilSkrip {
       const kalimatBanding = susun(konteks.penyusun, 'narasi.cerita.ahli_waris.isi_khilaf.k07_1_banding', {});
       daftarBaris.push({ ...buatBaris(kalimatBanding, khilaf.refs, khilaf.idOrang), jenis: 'keluarga', papan: kalimatBanding });
     }
+  }
+  for (const { mahjub, hajib, refs } of kelompokHajb.values()) {
+    const sebutMahjub = sebutSemua(konteks, mahjub);
+    const sebutHajib = sebutSemua(konteks, hajib);
+    daftarBaris.push(langkah(konteks, 'keluarga', 'ahli_waris.terhalang', { mahjub: sebutMahjub, hajib: sebutHajib }, { hajib: sebutHajib, mahjub: sebutMahjub }, refs, mahjub));
   }
   const daftar = sebutSemua(konteks, idAhliWaris);
   daftarBaris.push(denganHitungan(langkah(konteks, 'hitung', 'ahli_waris.tinggal', { jumlah: idAhliWaris.length, daftar }, { daftar }), labelHitung(konteks, 'mewarisi'), daftar));
