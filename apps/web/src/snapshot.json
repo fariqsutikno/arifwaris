@@ -19718,7 +19718,7 @@
   {
    "kunci": "hitung.kondisi_tanya",
    "halaman": "hitung",
-   "id": "Ada yang beda agama, atau terlibat dalam wafatnya?",
+   "id": "Ada yang beda agama, atau yang menyebabkan kematiannya?",
    "ar": null,
    "versiTerbit": 873
   },
@@ -19809,14 +19809,14 @@
   {
    "kunci": "hitung.kondisi_tanya_baru",
    "halaman": "hitung",
-   "id": "Ada ahli waris yang beda agama, atau ikut menyebabkan kematian almarhum?",
+   "id": "Ada ahli waris yang beda agama dengan almarhum, atau yang menyebabkan kematiannya?",
    "ar": null,
    "versiTerbit": 873
   },
   {
    "kunci": "hitung.kondisi_ada_ket",
    "halaman": "hitung",
-   "id": "Ada ahli waris yang beda agama dengan almarhum, atau ikut menyebabkan kematiannya.",
+   "id": "Ada ahli waris yang beda agama dengan almarhum, atau yang menyebabkan kematiannya.",
    "ar": null,
    "versiTerbit": 873
   },
@@ -19837,14 +19837,14 @@
   {
    "kunci": "hitung.kondisi_sebab_judul",
    "halaman": "hitung",
-   "id": "Ikut menyebabkan kematian almarhum",
+   "id": "Menyebabkan kematian almarhum",
    "ar": null,
    "versiTerbit": 873
   },
   {
    "kunci": "hitung.kondisi_sebab_ket",
    "halaman": "hitung",
-   "id": "Centang ahli waris yang terlibat, apa pun bentuknya.",
+   "id": "Centang ahli waris yang menyebabkan kematiannya.",
    "ar": null,
    "versiTerbit": 873
   },
@@ -21545,7 +21545,7 @@
   {
    "kunci": "hitung.kanvas.tanya_hal_lain",
    "halaman": "hitung",
-   "id": "Ada yang beda agama dengan {nama}, atau terlibat dalam kematiannya?",
+   "id": "Ada yang beda agama dengan {nama}, atau yang menyebabkan kematiannya?",
    "ar": null,
    "versiTerbit": 873
   },
@@ -28251,7 +28251,7 @@
   {
    "kunci": "privasi.retensi_isi",
    "halaman": "privasi",
-   "id": "Selama akunmu ada: datamu disimpan sampai kamu menghapus akun. Kami tidak menyetel penghapusan otomatis data lama.\n\nPercakapan AMIN: disimpan selama akunmu ada, kecuali kamu menghapusnya lebih dulu. Catatan teknis pemakaian AI (waktu, jumlah token, berhasil atau tidak, tanpa isi pertanyaan) kami simpan untuk menghitung koin dan menjaga layanan.\n\nSaat kamu menghapus akun (menu Profil): semua data di atas, termasuk percakapan AMIN dan koinmu, ikut terhapus dari basis data kami, termasuk catatan persetujuanmu. Pengecualian: akun penulis atau pemeriksa konten tidak bisa dihapus sendiri karena terikat jejak penyuntingan; hubungi kontak di bawah dan pengelola akan membantu.\n\nSaat kamu mematikan notifikasi: langganan perangkatmu langsung dihapus. Saat kamu keluar dari papan peringkat: namamu langsung hilang dari papan.\n\nDi perangkatmu: kasus yang tidak dibuka 30 hari dihapus otomatis; kasus yang kamu simpan bertahan sampai kamu menghapusnya. Isian soal latihan yang belum selesai tetap tersimpan di perangkat ini sampai soalnya selesai, kamu mengosongkannya, atau kamu keluar dari akun.\n\nSalinan cadangan: selama masa beta kami tidak menjamin adanya cadangan berkala. Bila cadangan dibuat, data yang sudah kamu hapus tidak akan dipulihkan ke akunmu.",
+   "id": "Selama akunmu ada: datamu disimpan sampai kamu menghapus akun, kecuali data yang dihapus otomatis berikut: laporan pengiriman notifikasi setelah 90 hari; catatan teknis pemakaian AI setelah 1 tahun; pesan percakapan AMIN setelah 12 bulan; tautan kasus yang kamu bagikan bila tak pernah dibuka siapa pun selama 1 tahun.\n\nPercakapan AMIN: pesannya disimpan 12 bulan, atau lebih singkat bila kamu menghapusnya lebih dulu. Catatan teknis pemakaian AI (waktu, jumlah token, berhasil atau tidak, tanpa isi pertanyaan) kami simpan untuk menghitung koin dan menjaga layanan.\n\nBatas jumlah: riwayat hitung di akunmu paling banyak 200 (yang ke-201 menggeser yang paling lama) dan tautan bagikan paling banyak 50 (yang ke-51 ditolak sampai kamu menghentikan salah satunya).\n\nSaat kamu menghapus akun (menu Profil): semua data di atas, termasuk percakapan AMIN dan koinmu, ikut terhapus dari basis data kami, termasuk catatan persetujuanmu. Pengecualian: akun penulis atau pemeriksa konten tidak bisa dihapus sendiri karena terikat jejak penyuntingan; hubungi kontak di bawah dan pengelola akan membantu.\n\nSaat kamu mematikan notifikasi: langganan perangkatmu langsung dihapus. Saat kamu keluar dari papan peringkat: namamu langsung hilang dari papan.\n\nDi perangkatmu: kasus yang tidak dibuka 30 hari dihapus otomatis; kasus yang kamu simpan bertahan sampai kamu menghapusnya. Isian soal latihan yang belum selesai tetap tersimpan di perangkat ini sampai soalnya selesai, kamu mengosongkannya, atau kamu keluar dari akun.\n\nSalinan cadangan: selama masa beta kami tidak menjamin adanya cadangan berkala. Bila cadangan dibuat, data yang sudah kamu hapus tidak akan dipulihkan ke akunmu.",
    "ar": null,
    "versiTerbit": 873
   },
@@ -28265,7 +28265,7 @@
   {
    "kunci": "privasi.lokasi_isi",
    "halaman": "privasi",
-   "id": "Data akun dan belajarmu disimpan di basis data yang dikelola {penyedia_data}, berlokasi di {lokasi_data}. Lokasi atau penyedia server dapat berpindah selama masa beta; bila itu terjadi, kebijakan ini diperbarui dan kamu diminta menyetujuinya lagi.\n\nAplikasi web disajikan lewat {penyedia_web}, yang dapat mencatat alamat IP dan data teknis permintaan di log operasionalnya.\n\nPertanyaan yang kamu kirim ke AMIN diproses oleh layanan perantara AI dan penyedia model AI di luar Indonesia (lihat bagian \"AMIN, teman belajar (AI)\").\n\nBila server berada di luar Indonesia, data kamu berpindah lintas negara. Kami memastikan penyedia memakai pengamanan yang setara sebagaimana disyaratkan UU PDP, dan kami tetap bertanggung jawab atas pemrosesannya.",
+   "id": "Data akun dan belajarmu disimpan di basis data yang dikelola {penyedia_data}, berlokasi di {lokasi_data}. Lokasi atau penyedia server dapat berpindah selama masa beta; bila itu terjadi, kebijakan ini diperbarui dan kamu diminta menyetujuinya lagi.\n\nAplikasi web disajikan lewat {penyedia_web}, yang dapat mencatat alamat IP dan data teknis permintaan di log operasionalnya.\n\nPertanyaan yang kamu kirim ke AMIN diproses oleh layanan perantara AI dan penyedia model AI di luar Indonesia. Penyedia model saat ini DeepSeek menyimpan dan memproses data di Republik Rakyat Tiongkok; kebijakan resminya: https://cdn.deepseek.com/policies/en-US/deepseek-privacy-policy.html (lihat bagian \"AMIN, teman belajar (AI)\").\n\nBila server berada di luar Indonesia, data kamu berpindah lintas negara. Kami memastikan penyedia memakai pengamanan yang setara sebagaimana disyaratkan UU PDP, dan kami tetap bertanggung jawab atas pemrosesannya.",
    "ar": null,
    "versiTerbit": 873
   },
@@ -33361,7 +33361,7 @@
   {
    "kunci": "hitung.ringkasan_ikut_menyebabkan",
    "halaman": "hitung",
-   "id": "{nama}: ikut menyebabkan kematian",
+   "id": "{nama}: menyebabkan kematian",
    "ar": null,
    "versiTerbit": 873
   },
@@ -33522,7 +33522,7 @@
   {
    "kunci": "hitung.kanvas.hal_lain_pengantar",
    "halaman": "hitung",
-   "id": "Pertanyaan ini hanya dipakai untuk menghitung bagian waris. Jawab Tidak bila tidak ada kejadian seperti itu.",
+   "id": "Pertanyaan ini hanya dipakai untuk menghitung bagian waris. Jawab Tidak bila belum ada putusan atau fakta yang jelas.",
    "ar": null,
    "versiTerbit": 873
   },
@@ -33719,6 +33719,13 @@
    "kunci": "akun.ganti_akun_lanjut",
    "halaman": "akun",
    "id": "Lanjut masuk",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "bagikan.batas_tautan",
+   "halaman": "bagikan",
+   "id": "Kamu sudah punya {batas} tautan bagikan, batas maksimal. Hentikan salah satu tautan lebih dulu, lalu coba lagi.",
    "ar": null,
    "versiTerbit": 873
   }

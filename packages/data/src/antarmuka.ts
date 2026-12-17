@@ -227,6 +227,9 @@ export type BacaBagikan =
   | { status: 'ok'; kasus: unknown; akses: AksesBagikan; milikSendiri: boolean }
   | { status: 'perlu_masuk' | 'tidak_boleh' | 'tidak_ada' };
 export const GALAT_TAUTAN_DIPAKAI = 'Tautan itu sudah dipakai kasus lain.';
+/** Maksimal tautan bagikan per akun (sama dengan trigger batasi_kasus_dibagikan); yang ke-51 ditolak. */
+export const BATAS_TAUTAN_BAGIKAN = 50;
+export const GALAT_BATAS_TAUTAN = 'batas_tautan_bagikan';
 export interface RepositoriBagikan {
   /** Pengaturan kasus milik pengguna dengan id riwayat itu; null = belum pernah dibagikan. */
   bacaPengaturan(idRiwayat: string): Promise<PengaturanBagikan | null>;

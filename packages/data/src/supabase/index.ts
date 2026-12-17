@@ -5,7 +5,7 @@
 // galat ramah, dan saringValid saat baca.
 import type { SupabaseClient } from '@supabase/supabase-js';
 import { bacaIsi, keJson, type IsiKonten, type JenisKonten, type Peran } from '@waris/content';
-import { BATAS_AJUAN_SAYA, GALAT_TAUTAN_DIPAKAI, GalatPercobaan, type PersetujuanSaya } from '../antarmuka.js';
+import { BATAS_AJUAN_SAYA, GALAT_BATAS_TAUTAN, GALAT_TAUTAN_DIPAKAI, GalatPercobaan, type PersetujuanSaya } from '../antarmuka.js';
 import type {
   HasilAi, HasilPercobaanServer, RepositoriAi,
   BacaBagikan, BarisPeringkat, PeranPengguna, RepositoriBagikan, RepositoriAkun, RepositoriDiksi, RepositoriEditorial, RepositoriKonten, RepositoriPengguna,
@@ -341,7 +341,7 @@ export function buatRepositoriSupabase(klien: SupabaseClient) {
         pemilik: await userId(), id_riwayat: idRiwayat, slug: pengaturan.slug, akses: pengaturan.akses, email: pengaturan.email,
         kasus, diubah_pada: new Date().toISOString(),
       }, { onConflict: 'pemilik,id_riwayat' });
-      if (error) throw new Error(error.code === '23505' ? GALAT_TAUTAN_DIPAKAI : error.message);
+      if (error) throw new Error(error.code === '23505' ? GALAT_TAUTAN_DIPAKAI : error.message.includes(GALAT_BATAS_TAUTAN) ? GALAT_BATAS_TAUTAN : error.message);
     },
     async perbaruiKasus(idRiwayat, kasus) {
       await hasil(klien.from('kasus_dibagikan').update({ kasus, diubah_pada: new Date().toISOString() }).eq('id_riwayat', idRiwayat));

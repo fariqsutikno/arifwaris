@@ -27,10 +27,16 @@ export function HalamanHukum({ awalan, judul, versi, bagian }: Props) {
         {bagian.map(({ id, judul: judulBagian, isi }) => (
           <section key={id} className="panel-hukum tumpuk-rapat" aria-labelledby={`${awalan}-${id}`}>
             <h2 id={`${awalan}-${id}`}>{judulBagian}</h2>
-            {isi.split('\n\n').map(paragraf => <p key={paragraf}>{paragraf}</p>)}
+            {isi.split('\n\n').map(paragraf => <p key={paragraf}>{denganTautan(paragraf)}</p>)}
           </section>
         ))}
       </div>
     </main>
   );
+}
+
+// Alamat https:// di dalam teks diksi (mis. kebijakan penyedia AI) dijadikan tautan; tanda baca penutup tidak ikut.
+function denganTautan(teks: string) {
+  return teks.split(/(https:\/\/[^\s)]+[^\s).,;])/).map((potong, indeks) =>
+    indeks % 2 ? <a key={potong} href={potong} target="_blank" rel="noopener noreferrer">{potong}</a> : potong);
 }

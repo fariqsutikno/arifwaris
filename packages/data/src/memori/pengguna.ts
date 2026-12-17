@@ -6,7 +6,7 @@ import type {
   BacaBagikan, BarisPeringkat, KabarPush, Kegiatan, PekanSaya, KirimanPercobaan, PersetujuanSaya, LanggananPush, PeriodePeringkat, Preferensi, Profil, ProgresBelajar, ProgresLatihan, RepositoriAkun,
   RepositoriBagikan, RepositoriPengguna, RepositoriPeringkat, RingkasanPeringkat, RiwayatTersimpan,
 } from '../antarmuka.js';
-import { GALAT_TAUTAN_DIPAKAI } from '../antarmuka.js';
+import { BATAS_TAUTAN_BAGIKAN, GALAT_BATAS_TAUTAN, GALAT_TAUTAN_DIPAKAI } from '../antarmuka.js';
 import type { MemoriBersama } from './konten.js';
 
 export interface NilaiPeringkat { ringkasan: RingkasanPeringkat; papan: Record<PeriodePeringkat, BarisPeringkat[]>; pekan?: PekanSaya }
@@ -125,6 +125,8 @@ export function buatMemoriPengguna(bersama: MemoriBersama): {
       if ([...dibagikan.values()].some(baris => baris.slug === pengaturan.slug && !(baris.pemilik === pemilik() && baris.idRiwayat === idRiwayat))) {
         throw new Error(GALAT_TAUTAN_DIPAKAI);
       }
+      const milikSaya = [...dibagikan.values()].filter(baris => baris.pemilik === pemilik());
+      if (!barisSaya(idRiwayat) && milikSaya.length >= BATAS_TAUTAN_BAGIKAN) throw new Error(GALAT_BATAS_TAUTAN);
       dibagikan.set(kunci(idRiwayat), { pemilik: pemilik(), idRiwayat, ...pengaturan, kasus, diubahPada: new Date().toISOString() });
     },
     async perbaruiKasus(idRiwayat, kasus) { const baris = barisSaya(idRiwayat); if (baris) { baris.kasus = kasus; baris.diubahPada = new Date().toISOString(); } },
