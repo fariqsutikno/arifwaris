@@ -9,6 +9,9 @@ import { nomorBagian, type Blok, type ContohKasus, type Pelajaran, type Potongan
 import { bacaKasusMateri } from '../../konten/materiSementara';
 import { cariPelajaran, daftarModul, daftarPelajaran, daftarSoalKuis } from '../../konten/sumber';
 import { TabelFaraidh } from '../../hasil/TabelFaraidh';
+import { Pohon } from '../../hasil/Pohon';
+import { PratinjauPohon } from '../../hasil/PratinjauPohon';
+import { PenyediaSorot } from '../../hasil/sorot';
 import { ringkas } from '../../hasil/ringkasan';
 import { jalankan, type HasilOk, kasusDariSoal } from '@waris/latihan';
 import type { Kasus } from '../../kasus';
@@ -261,19 +264,31 @@ function AngkaContohBerkas({ berkas }: { berkas: string }) {
   );
 }
 
+const TINGGI_POHON_CONTOH = 220;
+
 function ContohDihitung({ blok, contoh, kasusSekarang, saatCoba }: { blok: Extract<Blok, { jenis: 'kasus' }> } & Pick<PropsBlok, 'contoh' | 'kasusSekarang' | 'saatCoba'>) {
   const isiKasus: ContohKasus = blok.kasus;
   const kasus = useMemo(() => kasusDariSoal(isiKasus), [isiKasus]);
   const tampil = useMemo(() => jalankan(kasus), [kasus]);
-  if (tampil.jenis !== 'biasa' || tampil.hasil.status !== 'OK') {
+  const bisaDihitung = tampil.jenis === 'biasa' && tampil.hasil.status === 'OK';
+  const ringkasan = useMemo(() => (bisaDihitung ? ringkas(kasus, tampil) : null), [bisaDihitung, kasus, tampil]);
+  if (!ringkasan || tampil.jenis !== 'biasa') {
     return <p className="kartu kartu-galat" role="alert">{t('belajar.contoh_ini_tidak_bisa_dihitung_laporkan')}</p>;
   }
   return (
     <figure className="contoh-kasus">
       <figcaption className="label-langkah">{blok.judul ?? t('belajar.dihitung_otomatis')}</figcaption>
       {blok.cerita && <p className="cerita-kasus"><Sebaris isi={blok.cerita} /></p>}
+      {/* Pohon hanya-baca (BLJ-036): peraga silsilah di tempat; tabel di bawahnya tetap sumber angka, jadi pohon disembunyikan dari pembaca layar. */}
+      <div className="pohon-contoh-materi" aria-hidden="true">
+        <PratinjauPohon tinggiMaks={TINGGI_POHON_CONTOH}>
+          <PenyediaSorot>
+            <Pohon graf={kasus.graf} ringkasan={ringkasan} urutanWafat={[]} bentuk="sederhana" sedangMenebak={false} sembunyiNominal saatPilih={() => {}} />
+          </PenyediaSorot>
+        </PratinjauPohon>
+      </div>
       <div className="wadah-tabel">
-        <TabelFaraidh sedangMenebak={false} hasil={tampil.hasil as HasilOk} ringkasan={ringkas(kasus, tampil)} sembunyiNominal={false} saatPilih={() => {}} ringkasKolomPerOrang />
+        <TabelFaraidh sedangMenebak={false} hasil={tampil.hasil as HasilOk} ringkasan={ringkasan} sembunyiNominal={false} saatPilih={() => {}} ringkasKolomPerOrang />
       </div>
       {blok.keterangan && (
         <ul className="keterangan-kasus">

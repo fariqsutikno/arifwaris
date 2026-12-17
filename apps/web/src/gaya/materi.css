@@ -32,6 +32,9 @@
 .tabel-materi tr:last-child td{border-bottom:0}
 .tabel-materi th{background:#e9f3d6;font-weight:700}
 .contoh-kasus{padding:20px;border:0;border-radius:var(--radius-lg);background:var(--krem)}
+/* Pohon contoh hanya-baca: gaya kaca pohon butuh latar gelap seperti hero (BLJ-036). */
+.pohon-contoh-materi{width:100%;box-sizing:border-box;padding:8px;border-radius:var(--radius-md);background:linear-gradient(135deg,var(--hero-1),var(--hero-2) 60%,var(--hero-3))}
+.pohon-contoh-materi .pratinjau-pohon{cursor:default}
 .video-materi iframe{border:0;border-radius:var(--radius-lg)}
 
 /* navigasi bawah: Berikutnya jadi pil gelap, sisanya pil terang */
