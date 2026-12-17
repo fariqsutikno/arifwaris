@@ -6,7 +6,7 @@ import { kasusBaru } from '../kasus';
 import { susunGaris, type Kotak, type Ruas } from '../hasil/garisPohon';
 import { BATAS_PER_BARIS, jumlahPerBaris, tataLetak } from '../hasil/tataLetak';
 import { buatSebutSimpul } from '../checklist';
-import { ID_RINGKAS_SAUDARA, kelompokSaudara, ringkaskanSaudara } from '../hasil/saudara';
+import { ID_RINGKAS_SAUDARA, kelompokAnakPerIbu, kelompokSaudara, ringkaskanSaudara } from '../hasil/saudara';
 import { susunBingkai } from '../hasil/garisPohon';
 
 const MAKS_LAYAR_PENUH = 8;
@@ -123,6 +123,15 @@ describe('pohon keluarga besar (B: ringkasan saudara, bingkai, sebutan)', () => 
   it('hanya satu kelompok (tanpa saudara tiri) tidak mendapat bingkai', () => {
     const graf = tambahAhliWaris(tambahAhliWaris(tambahAhliWaris(kasusBaru('L').graf, 'PEWARIS', 'AYAH'), 'PEWARIS', 'IBU'), 'PEWARIS', 'SAUDARA_KANDUNG');
     expect(kelompokSaudara(graf)).toEqual([]);
+  });
+
+  it('anak pewaris dikelompokkan per ibu hanya bila ada dua ibu atau lebih (HSL-142)', () => {
+    const orang = (id: string, tambahan = {}) => ({ id, jenisKelamin: 'P', statusHidup: 'hidup', agama: 'islam', ...tambahan });
+    const graf = { idPewaris: 'P', orang: { P: orang('P', { jenisKelamin: 'L', statusHidup: 'wafat' }), I1: orang('I1'), I2: orang('I2'),
+      A1: orang('A1', { idAyah: 'P', idIbu: 'I1' }), A2: orang('A2', { idAyah: 'P', idIbu: 'I1' }), B1: orang('B1', { idAyah: 'P', idIbu: 'I2' }) },
+    pernikahan: [] } as unknown as GrafKeluarga;
+    expect(kelompokAnakPerIbu(graf)).toEqual([{ ibu: 'I1', anak: ['A1', 'A2'] }, { ibu: 'I2', anak: ['B1'] }]);
+    expect(kelompokAnakPerIbu({ ...graf, orang: { ...graf.orang, B1: { ...graf.orang.B1!, idIbu: 'I1' } } })).toEqual([]);
   });
 
   it('penghubung tiri disebut "Istri lain ayah" dan "Suami ibu", bukan "Kerabat"; saudara memakai label pendek di pohon', () => {
