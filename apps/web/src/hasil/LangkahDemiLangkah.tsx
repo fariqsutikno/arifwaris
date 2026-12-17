@@ -111,14 +111,19 @@ export function LangkahDemiLangkah({ linimasa: linimasaAsli, babak, ringkasanAkh
     // HSL-077: Jeda lalu Putar di langkah yang sama meneruskan ucapan dari titik berhenti, bukan mengulang dari awal.
     const ditahan = ucapanDitahan.current;
     ucapanDitahan.current = null;
-    if (ditahan && ditahan.indeks === indeks && ditahan.kecepatan === kecepatan) { batalUcap = ditahan.ucapan; batalUcap.lanjut(); }
-    // Rekaman bisu (tangkapan tab tak membawa suara), jadi saat merekam tak ada narasi yang diucapkan; lama tiap langkah = lama baca.
-    else if (suaraNyala && adaSuara && !merekam) batalUcap = ucapkan(teks, kecepatan, lanjutkan);
-    else tungguBaca = window.setTimeout(lanjutkan, lamaBacaMs(teks, kecepatan));
+    const bolehBersuara = suaraNyala && adaSuara && !merekam;
+    if (ditahan && ditahan.indeks === indeks && ditahan.kecepatan === kecepatan && bolehBersuara) { batalUcap = ditahan.ucapan; batalUcap.lanjut(); }
+    else {
+      // Suara dimatikan atau mulai merekam selama jeda: ucapan ditahan tak boleh diteruskan.
+      ditahan?.ucapan();
+      // Rekaman bisu (tangkapan tab tak membawa suara), jadi saat merekam tak ada narasi yang diucapkan; lama tiap langkah = lama baca.
+      if (bolehBersuara) batalUcap = ucapkan(teks, kecepatan, lanjutkan);
+      else tungguBaca = window.setTimeout(lanjutkan, lamaBacaMs(teks, kecepatan));
+    }
     return () => {
       window.clearTimeout(tungguBaca); window.clearTimeout(jedaBerikut);
-      // Hanya menekan Jeda (langkah, kecepatan, dan sumber suara tetap) yang menahan ucapan; selainnya dibatalkan.
-      if (batalUcap && !bermainKini.current && indeksKini.current === indeks && kecepatanKini.current === kecepatan) { batalUcap.jeda(); ucapanDitahan.current = { indeks, kecepatan, ucapan: batalUcap }; }
+      // Hanya menekan Jeda (langkah, kecepatan, dan sumber suara tetap) yang menahan ucapan, dan hanya bila belum tuntas (sudah di jeda antar-langkah: tak ada yang ditahan).
+      if (batalUcap?.masihBerjalan() && !bermainKini.current && indeksKini.current === indeks && kecepatanKini.current === kecepatan) { batalUcap.jeda(); ucapanDitahan.current = { indeks, kecepatan, ucapan: batalUcap }; }
       else batalUcap?.();
     };
   }, [sinema, bermain, indeks, kecepatan, suaraNyala, adaSuara, merekam, lainnyaTerbuka, lapisan, linimasa, posisi.tahap, posisi.langkah, terakhir]);

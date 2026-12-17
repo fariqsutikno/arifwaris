@@ -29,7 +29,7 @@ export const teksUcapan = (teks: string): string =>
 const mesin = (): SpeechSynthesis | undefined => (typeof window === 'undefined' ? undefined : window.speechSynthesis);
 const suaraIndonesia = (): SpeechSynthesisVoice | undefined => mesin()?.getVoices().find(suara => suara.lang.toLowerCase().startsWith('id'));
 
-export type Ucapan = (() => void) & { jeda: () => void; lanjut: () => void };
+export type Ucapan = (() => void) & { jeda: () => void; lanjut: () => void; masihBerjalan: () => boolean };
 
 /** `saatSelesai` dipanggil sekali: saat ucapan tuntas, saat mesin suara melapor galat (menunggu selama lama baca), atau saat batas cadangan habis. Dibatalkan = tak dipanggil. Mengembalikan pembatal yang juga bisa `jeda()` / `lanjut()` (HSL-077: sisa ucapan dipertahankan). */
 export function ucapkan(teks: string, kecepatan: number, saatSelesai: () => void): Ucapan {
@@ -73,7 +73,7 @@ export function ucapkan(teks: string, kecepatan: number, saatSelesai: () => void
     window.clearTimeout(waktu);
     waktu = window.setTimeout(berikutKini, batasCadanganMs);
   };
-  return Object.assign(batalkan, { jeda, lanjut });
+  return Object.assign(batalkan, { jeda, lanjut, masihBerjalan: () => !batal });
 }
 
 export function useAdaSuaraIndonesia(): boolean {
