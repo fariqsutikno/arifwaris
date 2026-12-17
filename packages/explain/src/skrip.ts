@@ -529,6 +529,8 @@ function barisRadd(konteks: Konteks, kelas: Langkah<'KELAS_MASALAH'>, rincian: s
     denganHitungan(langkah(konteks, 'hitung', 'radd.kurang', { rincian, jumlah, ashl, sisa }, { rincian, jumlah, ashl, sisa }, kelas.refs), labelHitung(konteks, 'jumlah'), `${rincian}${jumlah} < ${ashl}`),
     langkah(konteks, 'tanya', 'radd.tanya', { sisa }, { sisa }),
     langkah(konteks, 'dasar', 'radd.dasar', { radd: radd_ }, { radd: radd_ }, radd.refs),
+    // [R09-8] [SYF]: radd hanya karena baitul mal tidak tegak (K09-1); [HNB]/[HNF] radd tanpa syarat ini (T198a).
+    ...(konteks.hasil.ruleset === 'syafii' ? [langkah(konteks, 'dasar', 'radd.alasan_syafii', {}, {}, ['R09-8'])] : []),
     langkah(konteks, 'keluarga', 'radd.tanpa_ashabah', { sisa, penerima }, { sisa, penerima }, radd.refs),
   ];
   const rincianRadd = (hitungSaham: (kelompok: string) => bigint) => gabungDan(konteks.penyusun, kelompokPenerima.map(kelompok =>

@@ -96,8 +96,10 @@ describe('skrip belajar kasus biasa', () => {
   });
 
   it('C16-09 (radd tanpa pasangan): sisa ditanyakan, dasar radd, lalu dipotong ulang', () => {
-    expect(jenisDari(langkahDari(case09, 'penyesuaian'))).toEqual(['tanya', 'hitung', 'tanya', 'dasar', 'keluarga', 'logika', 'hitung', 'hitung', 'hitung']);
+    expect(jenisDari(langkahDari(case09, 'penyesuaian'))).toEqual(['tanya', 'hitung', 'tanya', 'dasar', 'dasar', 'keluarga', 'logika', 'hitung', 'hitung', 'hitung']);
     expect(teksNarasi(langkahDari(case09, 'penyesuaian').at(-1)!)).toContain('dari 4 kotak');
+    // T198a: [SYF] menyebut alasan radd (baitul mal tidak berjalan sesuai syariat) [R09-8].
+    expect(teksNarasi(langkahDari(case09, 'penyesuaian')[4]!)).toContain('baitul mal');
   });
 
   it("papan 'tanpa mu'ashshib' menyebut kata tanpa, bukan istilah telanjang yang tampak seperti ada mu'ashshib (HSL-103)", () => {

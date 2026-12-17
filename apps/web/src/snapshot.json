@@ -33728,6 +33728,20 @@
    "id": "Kamu sudah punya {batas} tautan bagikan, batas maksimal. Hentikan salah satu tautan lebih dulu, lalu coba lagi.",
    "ar": null,
    "versiTerbit": 873
+  },
+  {
+   "kunci": "narasi.langkah.radd.alasan_syafii.narasi",
+   "halaman": "narasi",
+   "id": "Menurut madzhab Syafi'i, asalnya sisa harta diserahkan ke baitul mal. Tetapi bila baitul mal tidak dikelola sesuai syariat, seperti sekarang, pendapat yang lebih kuat menurut para muhaqqiq madzhab adalah sisa dikembalikan kepada ahli waris.",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "narasi.langkah.radd.alasan_syafii.papan",
+   "halaman": "narasi",
+   "id": "Baitul mal tidak berjalan sesuai syariat → radd",
+   "ar": null,
+   "versiTerbit": 873
   }
  ]
 }
