@@ -103,7 +103,8 @@ body{margin:0;font-family:var(--font-sans);background:var(--surface);color:var(-
 .kepala-menu{display:inline-flex;align-items:center;height:40px;padding:0 12px;border-radius:var(--radius-kartu);color:var(--ink);text-decoration:none;font-weight:700;font-size:14px}
 .kepala-menu[aria-current=page]{background:var(--sun);color:var(--on-fill)}
 .pengisi{flex:1}
-.konfirmasi{position:fixed;inset:0;z-index:var(--z-dialog);display:grid;place-items:center;padding:16px;background:rgba(17,19,34,.5)}
+/* satu aturan latar untuk dialog konfirmasi dan modal orang (GAY-041/062) */
+.konfirmasi,
 .konfirmasi-isi{color:var(--ink);max-width:440px;width:100%;box-sizing:border-box;max-height:calc(100dvh - 32px);overflow-y:auto;background:var(--surface-raised);border:var(--border-w) solid var(--outline);border-radius:var(--radius-lg);box-shadow:var(--shadow-dialog);padding:22px;display:flex;flex-direction:column;gap:12px}
 .konfirmasi-isi h2{margin:0;font:var(--h2-bagian)}
 .konfirmasi-isi p{margin:0}
@@ -408,7 +409,7 @@ summary.kepala-bulat::-webkit-details-marker{display:none}
 .istilah{text-decoration:underline dotted 2px;text-underline-offset:3px;cursor:pointer;position:relative}
 .istilah:hover::after,.istilah:focus::after{content:attr(data-arti);position:absolute;inset-inline-start:0;bottom:calc(100% + 8px);z-index:var(--z-bilah);width:max-content;max-width:240px;background:var(--ink);color:var(--surface-raised);font:500 12px/1.45 var(--font-sans);padding:8px 10px;border-radius:var(--radius-sm);box-shadow:var(--shadow-kartu);white-space:normal}
 /* Di atas pembahasan layar penuh (.langkah-demi-langkah, z-index 1000): modal orang dan dialog penjaga harus terlihat dari sana (HSL-177, HSL-183). */
-.modal-latar{position:fixed;inset:0;z-index:var(--z-dialog);display:grid;place-items:center;padding:16px;background:rgba(17,19,34,.5)}
+
 .modal-orang{width:100%;box-sizing:border-box;max-width:540px;max-height:calc(100dvh - 32px);display:flex;flex-direction:column;background:var(--surface-raised);border:var(--border-w) solid var(--outline);border-radius:var(--radius-lg);box-shadow:var(--shadow-dialog);overflow:hidden}
 .kepala-modal{display:flex;align-items:flex-start;gap:12px;padding:18px 20px 16px;border-bottom:var(--border-w) solid var(--outline);color:var(--on-fill)}
 .kepala-modal.netral{background:var(--surface-sunken);color:var(--ink)}
