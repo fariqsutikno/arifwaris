@@ -33665,6 +33665,13 @@
    "id": "{siapa} sendirian: seluruh harta",
    "ar": null,
    "versiTerbit": 873
+  },
+  {
+   "kunci": "narasi.gharqa.label_dari_mayit",
+   "halaman": "narasi",
+   "id": "{label} (dari {mayit})",
+   "ar": null,
+   "versiTerbit": 873
   }
  ]
 }

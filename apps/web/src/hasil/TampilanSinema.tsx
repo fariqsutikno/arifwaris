@@ -63,9 +63,9 @@ export function TampilanSinema({ linimasa, urutan, indeks, babak, ringkasanAkhir
     <div className="sinema-isi">
       <section className="panggung" ref={panggung}>
         <div className="visual-sinema" key={`tahap-${posisi.tahap}`}>
-          {meja && <MejaTaqdir visual={meja} ringkasan={ringkasanAkhir} sebutan={linimasa.nama} />}
+          {meja && <MejaTaqdir visual={meja} ringkasan={ringkasanAkhir} sebutan={tahap.nama ?? linimasa.nama} />}
           {harta && <HartaTabel baris={harta.baris} sembunyiNominal={sembunyiNominal} />}
-          {kotak && <div className={adaTabel ? 'kotak-mini' : undefined}><KotakHarta visual={kotak} ringkasan={ringkasanTahap} sebutan={tahap.babak === undefined ? linimasa.nama : undefined} /></div>}
+          {kotak && <div className={adaTabel ? 'kotak-mini' : undefined}><KotakHarta visual={kotak} ringkasan={ringkasanTahap} sebutan={tahap.babak === undefined ? (tahap.nama ?? linimasa.nama) : undefined} /></div>}
           {pohonAktif && <PohonMuat indeks={indeks}>{pohon}</PohonMuat>}
           {adaTabel && (
             <div className="wadah-tabel">

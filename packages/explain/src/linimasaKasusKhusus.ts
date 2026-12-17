@@ -5,7 +5,7 @@
 
 import type { GrafKeluarga, HartaGharqa, KeadaanGharqa } from '@waris/engine';
 import type { Bab } from './cerita.js';
-import { sebutGharqa, sebutTaqdir, teksSebut, type GharqaSelesai, type TaqdirOk } from './kasusKhusus.js';
+import { sebutGharqa, sebutHartaGharqa, sebutTaqdir, teksSebut, type GharqaSelesai, type TaqdirOk } from './kasusKhusus.js';
 import { babHartaGharqaSkrip, babPembukaanGharqaSkrip } from './skripGharqa.js';
 import { babBelumPastiSkrip, babKemungkinanSkrip, babPemberianSkrip } from './skripTaqdir.js';
 import { kotakWakil, type IsiKotak, type Langkah, type Linimasa, type Tahap, type Visual } from './linimasa.js';
@@ -47,8 +47,9 @@ export function susunLinimasaGharqa(hasil: GharqaSelesai, graf: GrafKeluarga, ke
     : hasil.skenario.map(skenario => ({ judul: teksKamus(penyusun, 'narasi.gharqa.judul.skenario', { urutan: skenario.urutan.map(id => teksSebut(sebut(id))).join(' → ') }), harta: skenario.harta }));
   for (const { judul: judulSkenario, harta: daftarHarta } of daftarSkenario) {
     for (const harta of daftarHarta) {
-      const bab = babHartaGharqaSkrip(harta, sebut, penyusun);
-      tahap.push(tahapHarta(judulSkenario ? `${judulSkenario}: ${bab.judul}` : bab.judul, bab, harta));
+      const sebutHarta = sebutHartaGharqa(graf, hasil, harta, penyusun);
+      const bab = babHartaGharqaSkrip(harta, sebutHarta, penyusun);
+      tahap.push({ ...tahapHarta(judulSkenario ? `${judulSkenario}: ${bab.judul}` : bab.judul, bab, harta), nama: nama(penyusun, sebutHarta, [...Object.keys(harta.saham), harta.mayit]) });
     }
   }
   const semuaId = daftarSkenario.flatMap(skenario => skenario.harta).flatMap(harta => [...Object.keys(harta.saham), harta.mayit]);

@@ -163,7 +163,9 @@ export function jelaskanGharqa(hasil: GharqaSelesai, graf: GrafKeluarga, keadaan
         : metode === 'mauquf' ? { mauquf: istilahNarasi(penyusun, 'mauquf') } : {}), metode === 'tilad' ? ['R13-19'] : ['R13-10']),
     ] }],
   };
-  const babHarta = (harta: HartaGharqa) => ({
+  const babHarta = (harta: HartaGharqa) => {
+    const sebut = sebutHartaGharqa(graf, hasil, harta, penyusun);
+    return {
     judul: teksKamus(penyusun, 'narasi.gharqa.judul.harta', { mayit: teksSebut(sebut(harta.mayit)) }),
     daftarBaris: [
       ...harta.jejak.flatMap(langkah => (langkah.jenis === 'MUNASAKHAT' && langkah.refs.includes('R13-19')
@@ -177,7 +179,8 @@ export function jelaskanGharqa(hasil: GharqaSelesai, graf: GrafKeluarga, keadaan
         })),
       ...barisMauquf(harta),
     ],
-  });
+    };
+  };
   // 13.0b: ahli waris anggota memuat haml/mafqud → sebagian (atau [MLK] seluruh) harta ditahan.
   const barisMauquf = (harta: HartaGharqa): BarisPenjelasan[] => {
     if (harta.mauqufSemua) return [tekankan(buatBaris(gharqa(penyusun, 'harta_mauquf_semua', { madzhab: namaMadzhab(penyusun, harta.mauqufSemua.ruleset) }), harta.mauqufSemua.refs), 'perhatian')];
@@ -233,6 +236,25 @@ function sebutPenerima(penyusun: Penyusun, id: string, sebut: Sebut): Potongan[]
 }
 
 export const teksSebut = (potongan: Potongan): string => potongan.teks;
+
+/**
+ * Sebutan untuk satu harta gharqa. Harta mayit pertama memakai sebutan bersama; harta mayit lain menyebut ahli warisnya
+ * relatif ke mayit itu ("Ibu (dari almarhum kedua)"), bukan ke mayit pertama (HSL-115).
+ */
+export function sebutHartaGharqa(graf: GrafKeluarga, hasil: GharqaSelesai, harta: HartaGharqa, penyusun: Penyusun): Sebut {
+  const bersama = sebutGharqa(graf, hasil, penyusun);
+  const semuaHarta = hasil.status === 'OK' ? hasil.harta : hasil.skenario.flatMap(skenario => skenario.harta);
+  if (harta.mayit === semuaHarta[0]!.mayit || harta.daftarStatus.length === 0) return bersama;
+  const semuaDunia = semuaHarta.flatMap(satu => satu.daftarDunia ?? []);
+  const sendiri = buatSebut(graf, harta.daftarStatus, penyusun, id => sebutanSumber(semuaDunia, graf, id, penyusun));
+  const mayitBersama = bersama(harta.mayit).teks;
+  const mayit = graf.orang[harta.mayit]?.nama ? mayitBersama : mayitBersama.charAt(0).toLowerCase() + mayitBersama.slice(1);
+  return id => {
+    const sebutan = sendiri(id);
+    if (id === harta.mayit) return bersama(id);
+    return graf.orang[id]?.nama ? sebutan : { ...sebutan, teks: teksKamus(penyusun, 'narasi.gharqa.label_dari_mayit', { label: sebutan.teks, mayit }) };
+  };
+}
 
 // ─── Sebutan untuk linimasa ───────────────────────────────────────────────────
 

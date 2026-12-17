@@ -44,7 +44,8 @@ type VisualKotak = Extract<Visual, { jenis: 'kotak' }>;
 /** `hitungan`: baris hitung berlabel (label + isi) untuk tampilan fokus; `papan` tetap cadangan. */
 export interface Langkah { bagian: BagianLangkah; jenis?: JenisLangkah; hitungan?: Hitungan; narasi: BarisPenjelasan; papan: BarisPenjelasan; visual?: Visual; sel?: KodeSel[]; refs: string[] }
 /** `babak`: indeks tabel (satu mayit = satu babak) yang dibangun tahap ini; kosong = tahap tanpa tabel (pembukaan, penyambungan, hasil akhir). */
-export interface Tahap { id: IdTahap; judul: string; langkah: Langkah[]; babak?: number }
+/** `nama`: sebutan khusus tahap ini (mis. gharqa: ahli waris disebut relatif ke mayit tahap itu); menimpa `Linimasa.nama`. */
+export interface Tahap { id: IdTahap; judul: string; langkah: Langkah[]; babak?: number; nama?: Record<string, string> }
 export interface KolomTabel { kolom: KolomLinimasa; total?: bigint }
 /** `tabel[babak]`: kolom tabel tiap babak (kasus biasa satu babak, munasakhat satu per mayit). `nama`: sebutan orang yang menimpa nama dari ringkasan (lintas mayit). */
 export interface Linimasa { tahap: Tahap[]; tabel: KolomTabel[][]; nama?: Record<string, string> }
