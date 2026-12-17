@@ -117,7 +117,7 @@ test('kebijakan v2 (S9): akun yang menyetujui v1 diminta setuju ulang; halaman m
   expect(teks).toMatch(/Hapus kasus ini/);
 });
 
-test('ringkasan dialog persetujuan menyebut kasus ikut tersimpan di akun', () => {
+test('ringkasan dialog persetujuan menyebut hanya kasus yang disimpan yang ikut tersimpan di akun (SEC-037)', () => {
   render(<DialogPersetujuan repo={repoDari(siapkan())} saatSetuju={() => undefined} saatKeluar={() => undefined} />);
-  expect(document.body.textContent).toMatch(/Kasus hitunganmu ikut tersimpan di akun/);
+  expect(document.body.textContent).toMatch(/Kasus yang kamu simpan ikut tersimpan di akun.*hanya ada di perangkat ini/);
 });
