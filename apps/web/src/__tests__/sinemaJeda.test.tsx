@@ -7,7 +7,7 @@ import { LangkahDemiLangkah } from '../hasil/LangkahDemiLangkah';
 vi.mock('../hasil/TampilanSinema', () => ({ TampilanSinema: () => null }));
 vi.mock('@waris/explain', async importAsli => ({ ...(await importAsli<object>()), keTeksBiasa: (teks: string) => teks }));
 
-const linimasa = { tahap: [{ id: 'x', judul: 'Tahap', langkah: [{ narasi: 'Satu.' }, { narasi: 'Dua.' }] }] } as never;
+const linimasa = { tahap: [{ id: 'x', judul: 'Tahap', langkah: [{ narasi: 'Satu.', papan: 'Satu.' }, { narasi: 'Dua.', papan: 'Dua.' }] }] } as never;
 
 describe('Sinema: Jeda lalu Putar (T172c)', () => {
   let mesin: { speak: ReturnType<typeof vi.fn>; cancel: ReturnType<typeof vi.fn>; pause: ReturnType<typeof vi.fn>; resume: ReturnType<typeof vi.fn> };

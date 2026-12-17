@@ -75,3 +75,12 @@ describe('ucapkan jeda/lanjut (HSL-077)', () => {
     ucapan(); vi.unstubAllGlobals();
   });
 });
+
+describe('lamaTerbangMs (HSL-120)', () => {
+  it('nol angka tak menambah lama; tiap angka tambahan menambah jeda', async () => {
+    const { lamaTerbangMs } = await import('../hasil/terbangAngka');
+    expect(lamaTerbangMs(0)).toBe(0);
+    expect(lamaTerbangMs(1)).toBe(900);
+    expect(lamaTerbangMs(3)).toBe(900 + 2 * 120);
+  });
+});

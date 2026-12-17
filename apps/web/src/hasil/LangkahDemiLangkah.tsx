@@ -3,11 +3,12 @@
 // tampilan tidak menggeser posisi. Sinema memutar otomatis dengan suara (narasiSuara.ts); bar bawah memudar saat diputar dan diam.
 // Menggantikan modal lama FokusLangkah (docs/design/rencana-integrasi-langkah-demi-langkah.md bagian 4).
 
-import { useEffect, useMemo, useRef, useState, type MouseEvent, type ReactNode } from 'react';
+import { useEffect, useMemo, useRef, useState, type CSSProperties, type MouseEvent, type ReactNode } from 'react';
 import { useKembalikanFokus } from '../ui/fokus';
 import { createPortal } from 'react-dom';
-import { keTeksBiasa, type Linimasa } from '@waris/explain';
+import { keTeksBiasa, type Langkah, type Linimasa } from '@waris/explain';
 import { Ikon } from '../ui/Ikon';
+import { lamaTerbangMs } from './terbangAngka';
 import { lamaBacaMs, ucapkan, useAdaSuaraIndonesia, type Ucapan } from './narasiSuara';
 import { tutupRupiah } from './tutupRupiah';
 import { TabelLangkah } from './TabelLangkah';
@@ -41,6 +42,13 @@ const KECEPATAN = [1, 1.25, 1.5, 0.75, 0.5] as const; // HSL-120: 0,5x untuk lan
 const JEDA_ANTAR_LANGKAH_MS = 700;
 const DIAM_SEBELUM_MEMUDAR_MS = 3000;
 
+/** Lama satu adegan tanpa suara: cukup untuk membaca narasi dan papan, dan angka sempat terbang ke tabel (HSL-120). */
+const lamaAdegan = (langkah: Langkah, kecepatan: number): number => Math.max(
+  lamaBacaMs(keTeksBiasa(langkah.narasi), kecepatan),
+  lamaBacaMs(keTeksBiasa(langkah.papan), kecepatan),
+  lamaTerbangMs(langkah.sel?.length ?? 0) / kecepatan,
+);
+
 export function LangkahDemiLangkah({ linimasa: linimasaAsli, babak, ringkasanAkhir, dataPeran, sembunyiNominal, pohon, saatTutup }: Props) {
   useKembalikanFokus(saatTutup);
   const wadah = useRef<HTMLDivElement>(null);
@@ -69,7 +77,7 @@ export function LangkahDemiLangkah({ linimasa: linimasaAsli, babak, ringkasanAkh
   const { setLangkah } = useSorot();
   const sinema = tampilan === 'sinema';
   const lamaRekamMs = useMemo(() => urutan.reduce((jumlah, satu) => jumlah
-    + lamaBacaMs(keTeksBiasa(linimasa.tahap[satu.tahap]!.langkah[satu.langkah]!.narasi), kecepatan) + JEDA_ANTAR_LANGKAH_MS / kecepatan, 0), [urutan, linimasa, kecepatan]);
+    + lamaAdegan(linimasa.tahap[satu.tahap]!.langkah[satu.langkah]!, kecepatan) + JEDA_ANTAR_LANGKAH_MS / kecepatan, 0), [urutan, linimasa, kecepatan]);
   const posisi = urutan[indeks]!;
   const tahap = linimasa.tahap[posisi.tahap]!;
   const terakhir = indeks === urutan.length - 1;
@@ -118,7 +126,7 @@ export function LangkahDemiLangkah({ linimasa: linimasaAsli, babak, ringkasanAkh
       ditahan?.ucapan();
       // Rekaman bisu (tangkapan tab tak membawa suara), jadi saat merekam tak ada narasi yang diucapkan; lama tiap langkah = lama baca.
       if (bolehBersuara) batalUcap = ucapkan(teks, kecepatan, lanjutkan);
-      else tungguBaca = window.setTimeout(lanjutkan, lamaBacaMs(teks, kecepatan));
+      else tungguBaca = window.setTimeout(lanjutkan, lamaAdegan(linimasa.tahap[posisi.tahap]!.langkah[posisi.langkah]!, kecepatan));
     }
     return () => {
       window.clearTimeout(tungguBaca); window.clearTimeout(jedaBerikut);
@@ -242,7 +250,7 @@ export function LangkahDemiLangkah({ linimasa: linimasaAsli, babak, ringkasanAkh
   }, []);
 
   return createPortal(
-    <div className={['langkah-demi-langkah', sinema && 'sinema', diam && 'diam', merekam && 'merekam'].filter(Boolean).join(' ')} role="dialog" aria-modal="true" aria-label={t('hasil.langkah_demi_langkah')} ref={wadah}>
+    <div className={['langkah-demi-langkah', sinema && 'sinema', diam && 'diam', merekam && 'merekam'].filter(Boolean).join(' ')} role="dialog" aria-modal="true" aria-label={t('hasil.langkah_demi_langkah')} ref={wadah} style={{ '--kecepatan': kecepatan } as CSSProperties}>
       <header className="kepala-ldl">
         <div className="judul-ldl">
           <p>{semua ? t('langkah.semua_tahap')
@@ -261,7 +269,7 @@ export function LangkahDemiLangkah({ linimasa: linimasaAsli, babak, ringkasanAkh
       {pesanRekam && <p className="catatan-rekam" role="alert">{pesanRekam === 'gagal' ? t('langkah.rekam_gagal') : pesanRekam === 'ditolak' ? t('langkah.rekam_ditolak') : t('langkah.rekam_dihentikan')}</p>}
       <div className="badan-ldl">
         {sinema
-          ? <TampilanSinema linimasa={linimasa} urutan={urutan} indeks={indeks} babak={babak} ringkasanAkhir={ringkasanAkhir} sembunyiNominal={sembunyiNominal} pohon={pohon} />
+          ? <TampilanSinema linimasa={linimasa} urutan={urutan} indeks={indeks} babak={babak} ringkasanAkhir={ringkasanAkhir} sembunyiNominal={sembunyiNominal} pohon={pohon} kecepatan={kecepatan} />
           : <TampilanTeks linimasa={linimasa} urutan={urutan} indeks={indeks} semua={semua} babak={babak} ringkasanAkhir={ringkasanAkhir} sembunyiNominal={sembunyiNominal} pohon={pohon} />}
       </div>
       <footer className="bawah-ldl">

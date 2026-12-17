@@ -21,9 +21,10 @@ interface Props {
   ringkasanAkhir: RingkasanHasil;
   sembunyiNominal: boolean;
   pohon: ReactNode;
+  kecepatan: number;
 }
 
-export function TampilanSinema({ linimasa, urutan, indeks, babak, ringkasanAkhir, sembunyiNominal, pohon }: Props) {
+export function TampilanSinema({ linimasa, urutan, indeks, babak, ringkasanAkhir, sembunyiNominal, pohon, kecepatan }: Props) {
   const panggung = useRef<HTMLElement>(null);
   const gerakKurang = useGerakDikurangi();
   const posisi = urutan[indeks]!;
@@ -40,7 +41,7 @@ export function TampilanSinema({ linimasa, urutan, indeks, babak, ringkasanAkhir
   const adaTabel = (!!langkah.sel && tahap.babak !== undefined) || adeganPenutup;
   const pohonAktif = !harta && !kotak && !meja && !adaTabel && !langkah.sel && visualTerakhir(linimasa, urutan, indeks, 'pohon', true);
   const papan = keTeksBiasa(langkah.papan), takarir = keTeksBiasa(langkah.narasi);
-  const papanLama = usePapanLama(langkah.papan, indeks, gerakKurang);
+  const papanLama = usePapanLama(langkah.papan, indeks, gerakKurang, kecepatan);
 
   useLayoutEffect(() => {
     const akar = panggung.current;
@@ -55,8 +56,8 @@ export function TampilanSinema({ linimasa, urutan, indeks, babak, ringkasanAkhir
     return terbangkanAngka(sel.map(sasaran => {
       const id = sasaran.closest('td')?.dataset.orang ?? '';
       return { sumber: keteranganKotak.find(span => span.dataset.orang!.split(' ').includes(id)) ?? papanEl, sasaran };
-    }), gerakKurang);
-  }, [indeks, gerakKurang]);
+    }), gerakKurang, kecepatan);
+  }, [indeks, gerakKurang]); // eslint-disable-line react-hooks/exhaustive-deps -- ganti kecepatan tak boleh mengulang penerbangan
 
   return (
     <div className="sinema-isi">
@@ -84,12 +85,12 @@ export function TampilanSinema({ linimasa, urutan, indeks, babak, ringkasanAkhir
   );
 }
 
-/** Lama silang-pudar papan: sama dengan animasi muncul-papan di CSS. */
+/** Lama silang-pudar papan pada kecepatan 1: sama dengan animasi muncul-papan di CSS (yang ikut `--kecepatan`). */
 const PUDAR_PAPAN_MS = 200;
 type BarisPapan = Parameters<typeof Baris>[0]['baris'];
 
 /** Papan langkah sebelumnya, ditahan sebentar supaya memudar saat papan baru muncul (silang-pudar). Tanpa gerak: tidak ada. */
-function usePapanLama(papanKini: BarisPapan, indeks: number, gerakKurang: boolean): BarisPapan | null {
+function usePapanLama(papanKini: BarisPapan, indeks: number, gerakKurang: boolean, kecepatan: number): BarisPapan | null {
   const sebelumnya = useRef({ papan: papanKini, indeks });
   const [lama, setLama] = useState<BarisPapan | null>(null);
   useLayoutEffect(() => {
@@ -97,7 +98,7 @@ function usePapanLama(papanKini: BarisPapan, indeks: number, gerakKurang: boolea
     sebelumnya.current = { papan: papanKini, indeks };
     if (gerakKurang || indeks === indeksLama) return;
     setLama(papan);
-    const pewaktu = setTimeout(() => setLama(null), PUDAR_PAPAN_MS);
+    const pewaktu = setTimeout(() => setLama(null), PUDAR_PAPAN_MS / kecepatan);
     return () => clearTimeout(pewaktu);
   }, [indeks]);   // eslint-disable-line react-hooks/exhaustive-deps -- hanya berpindah langkah yang memicu
   return lama;
