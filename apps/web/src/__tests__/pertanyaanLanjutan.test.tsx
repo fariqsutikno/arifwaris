@@ -88,7 +88,7 @@ describe('hamil per kartu (C4-3)', () => {
   it('kartu istri menanyakan hamil dengan menyebut orangnya; Ya langsung ke dialog "dari siapa" tanpa menanyakan siapa', () => {
     const { kasus, istri } = istriHidup();
     render(<KartuIstri awal={kasus} id={istri} />);
-    expect(screen.getByText('Waktu almarhum meninggal, apakah Istri sedang hamil?')).toBeTruthy();
+    expect(screen.getByText('Waktu almarhum wafat, apakah Istri sedang hamil?')).toBeTruthy();
     expect(screen.getByText('Ditanya karena anak yang dikandung ikut mendapat warisan.')).toBeTruthy();
     expect(screen.getAllByRole('radio', { name: 'Tidak' }).at(-1)!.getAttribute('aria-checked')).toBe('true');
     fireEvent.click(screen.getAllByRole('radio', { name: 'Ya' }).at(-1)!);
@@ -117,7 +117,7 @@ describe('hamil per kartu (C4-3)', () => {
     expect(kekuranganBagian(lama.kasus, buatBagian('pasangan', 'PEWARIS')).some(kurang => kurang.jenis === 'hamil')).toBe(false);
   });
 
-  it('perempuan yang bukan calon ibu janin atau sudah meninggal tidak ditanya hamil', () => {
+  it('perempuan yang bukan calon ibu janin atau sudah wafat tidak ditanya hamil', () => {
     const { kasus, id } = tambah(kasusBaru('L'), 'PEWARIS', 'ISTRI');
     render(<KartuIstri awal={pilihKeadaan(kasus, id, 'wafat', 'PEWARIS')} id={id} />);
     expect(screen.queryByText(/hamil/)).toBeNull();

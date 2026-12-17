@@ -28,7 +28,7 @@ describe('kalimatPetunjuk', () => {
   });
   test('p2 materi membawa nomor bab; kunci bertitik diubah ke snake_case', () => {
     expect(kalimatPetunjuk(2, petunjuk({ p2: { kunci: 'materi', parameter: { bab: '4.4' } } }), bahan)).toEqual({ teks: 'Baca lagi bab **4.4** di materi, lalu periksa keluargamu.', bab: '4.4' });
-    expect(kalimatPetunjuk(1, petunjuk({ p1: { kunci: 'jumlahSaham.perOrang', parameter: {}, fokus: [] } }), bahan).teks).toContain('Setelah asal masalah berubah');
+    expect(kalimatPetunjuk(1, petunjuk({ p1: { kunci: 'jumlahSaham.perOrang', parameter: {}, fokus: [] } }), bahan).teks).toContain('Setelah ashl berubah');
   });
   test('templat umum memakai judul kolom dan nama', () => {
     expect(kalimatPetunjuk(2, petunjuk({}), bahan).teks).toBe('Lihat lagi kolom **K:bagian** baris **Istri**. Dari mana kamu mendapat isiannya?');

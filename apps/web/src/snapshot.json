@@ -9141,7 +9141,7 @@
   {
    "kunci": "belajar.soal_campuran_semua_bab",
    "halaman": "belajar",
-   "id": "Soal campuran semua bab",
+   "id": "Soal campuran semua modul",
    "ar": "أسئلة منوعة من كل الأبواب",
    "versiTerbit": 270
   },
@@ -9680,14 +9680,14 @@
   {
    "kunci": "hitung.asal_masalah",
    "halaman": "hitung",
-   "id": "Asal masalah",
+   "id": "Ashl",
    "ar": "أصل المسألة",
    "versiTerbit": 347
   },
   {
    "kunci": "hitung.asal_masalah_dinaikkan_supaya_semua_bagian",
    "halaman": "hitung",
-   "id": "Asal masalah dinaikkan supaya semua bagian muat.",
+   "id": "Ashl dinaikkan supaya semua bagian muat.",
    "ar": "يرفع أصل المسألة حتى تتسع الفروض.",
    "versiTerbit": 348
   },
@@ -17443,7 +17443,7 @@
   {
    "kunci": "hitung.keadaan.sudah_wafat",
    "halaman": "hitung",
-   "id": "Sudah meninggal",
+   "id": "Sudah wafat",
    "ar": null,
    "versiTerbit": 873
   },
@@ -17478,14 +17478,14 @@
   {
    "kunci": "hitung.keadaan.sebelum_atau_sesudah",
    "halaman": "hitung",
-   "id": "{nama} meninggal sebelum atau sesudah {mayit}?",
+   "id": "{nama} wafat sebelum atau sesudah {mayit}?",
    "ar": null,
    "versiTerbit": 873
   },
   {
    "kunci": "hitung.keadaan.kenapa_waktu",
    "halaman": "hitung",
-   "id": "Orang yang meninggal sebelum {mayit} tidak mendapat warisan darinya.",
+   "id": "Orang yang wafat sebelum {mayit} tidak mendapat warisan darinya.",
    "ar": null,
    "versiTerbit": 873
   },
@@ -17513,7 +17513,7 @@
   {
    "kunci": "hitung.keadaan.harta_sudah_dibagi",
    "halaman": "hitung",
-   "id": "Waktu {nama} meninggal, apakah harta {pewaris} sudah dibagi?",
+   "id": "Waktu {nama} wafat, apakah harta {pewaris} sudah dibagi?",
    "ar": null,
    "versiTerbit": 873
   },
@@ -17541,7 +17541,7 @@
   {
    "kunci": "hitung.keadaan.siapa_lebih_dulu",
    "halaman": "hitung",
-   "id": "Siapa yang meninggal lebih dulu?",
+   "id": "Siapa yang wafat lebih dulu?",
    "ar": null,
    "versiTerbit": 873
   },
@@ -17583,7 +17583,7 @@
   {
    "kunci": "hitung.keadaan.sudah_baligh_tetap_ket",
    "halaman": "hitung",
-   "id": "Atau meninggal saat masih kecil",
+   "id": "Atau wafat saat masih kecil",
    "ar": null,
    "versiTerbit": 873
   },
@@ -17604,7 +17604,7 @@
   {
    "kunci": "hitung.hilang.ada_putusan",
    "halaman": "hitung",
-   "id": "Sudah ada putusan pengadilan bahwa {nama} dianggap meninggal?",
+   "id": "Sudah ada putusan pengadilan bahwa {nama} dianggap wafat?",
    "ar": null,
    "versiTerbit": 873
   },
@@ -17625,21 +17625,21 @@
   {
    "kunci": "hitung.hilang.pasti_wafat_tak_tahu_kapan",
    "halaman": "hitung",
-   "id": "Ternyata sudah pasti meninggal, tapi tidak tahu kapan",
+   "id": "Ternyata sudah pasti wafat, tapi tidak tahu kapan",
    "ar": null,
    "versiTerbit": 873
   },
   {
    "kunci": "hitung.bersamaan.pasti_bersamaan",
    "halaman": "hitung",
-   "id": "Apakah {nama} dan {mayit} pasti meninggal di saat yang sama persis?",
+   "id": "Apakah {nama} dan {mayit} pasti wafat di saat yang sama persis?",
    "ar": null,
    "versiTerbit": 873
   },
   {
    "kunci": "hitung.bersamaan.contoh",
    "halaman": "hitung",
-   "id": "Contoh: dalam satu kecelakaan, dan keduanya meninggal di tempat.",
+   "id": "Contoh: dalam satu kecelakaan, dan keduanya wafat di tempat.",
    "ar": null,
    "versiTerbit": 873
   },
@@ -17660,7 +17660,7 @@
   {
    "kunci": "hitung.bersamaan.pernah_tahu",
    "halaman": "hitung",
-   "id": "Dulu, pernah ada yang tahu siapa yang meninggal terakhir?",
+   "id": "Dulu, pernah ada yang tahu siapa yang wafat terakhir?",
    "ar": null,
    "versiTerbit": 873
   },
@@ -17695,7 +17695,7 @@
   {
    "kunci": "hitung.bersamaan.harta_sendiri_ket",
    "halaman": "hitung",
-   "id": "Karena meninggal bersamaan, harta masing-masing dibagi sendiri-sendiri. Boleh dikosongkan.",
+   "id": "Karena wafat bersamaan, harta masing-masing dibagi sendiri-sendiri. Boleh dikosongkan.",
    "ar": null,
    "versiTerbit": 873
   },
@@ -17786,7 +17786,7 @@
   {
    "kunci": "hitung.janin.tanya",
    "halaman": "hitung",
-   "id": "Waktu {mayit} meninggal, apakah ada yang sedang hamil di keluarga ini?",
+   "id": "Waktu {mayit} wafat, apakah ada yang sedang hamil di keluarga ini?",
    "ar": null,
    "versiTerbit": 873
   },
@@ -17863,7 +17863,7 @@
   {
    "kunci": "hitung.janin.lahir_lalu_wafat",
    "halaman": "hitung",
-   "id": "Lahir hidup, lalu meninggal",
+   "id": "Lahir hidup, lalu wafat",
    "ar": null,
    "versiTerbit": 873
   },
@@ -18206,14 +18206,14 @@
   {
    "kunci": "hitung.cerita.sesudah_dibagi",
    "halaman": "hitung",
-   "id": "{nama} meninggal sesudah harta dibagi, jadi dihitung seperti masih hidup.",
+   "id": "{nama} wafat sesudah harta dibagi, jadi dihitung seperti masih hidup.",
    "ar": null,
    "versiTerbit": 873
   },
   {
    "kunci": "hitung.cerita.bersamaan",
    "halaman": "hitung",
-   "id": "{daftar} meninggal dalam kejadian yang sama.",
+   "id": "{daftar} wafat dalam kejadian yang sama.",
    "ar": null,
    "versiTerbit": 873
   },
@@ -19494,7 +19494,7 @@
   {
    "kunci": "rujukan.bab_kosong",
    "halaman": "rujukan",
-   "id": "Tidak ada dalil di bab ini.",
+   "id": "Tidak ada dalil di pokok bahasan ini.",
    "ar": null,
    "versiTerbit": 873
   },
@@ -20621,7 +20621,7 @@
   {
    "kunci": "hitung.pohon.hapus_penghubung",
    "halaman": "hitung",
-   "id": "{nama} tetap ada di pohon sebagai orang yang sudah meninggal, karena keturunannya masih tercatat.",
+   "id": "{nama} tetap ada di pohon sebagai orang yang sudah wafat, karena keturunannya masih tercatat.",
    "ar": null,
    "versiTerbit": 873
   },
@@ -20635,7 +20635,7 @@
   {
    "kunci": "hitung.pohon.ubah_keadaan",
    "halaman": "hitung",
-   "id": "Ubah keadaan (meninggal, hilang, dll.)",
+   "id": "Ubah keadaan (wafat, hilang, dll.)",
    "ar": null,
    "versiTerbit": 873
   },
@@ -21181,7 +21181,7 @@
   {
    "kunci": "hitung.kanvas.tahun_wafat_tanya",
    "halaman": "hitung",
-   "id": "Kira-kira tahun berapa {nama} meninggal?",
+   "id": "Kira-kira tahun berapa {nama} wafat?",
    "ar": null,
    "versiTerbit": 873
   },
@@ -21202,14 +21202,14 @@
   {
    "kunci": "hitung.kanvas.pintu_tanya",
    "halaman": "hitung",
-   "id": "Sejak {nama} meninggal, apakah hartanya sudah dibagi?",
+   "id": "Sejak {nama} wafat, apakah hartanya sudah dibagi?",
    "ar": null,
    "versiTerbit": 873
   },
   {
    "kunci": "hitung.kanvas.pintu_baru",
    "halaman": "hitung",
-   "id": "Belum, baru saja meninggal",
+   "id": "Belum, baru saja wafat",
    "ar": null,
    "versiTerbit": 873
   },
@@ -21265,7 +21265,7 @@
   {
    "kunci": "hitung.kanvas.pintu_sudah_pesan",
    "halaman": "hitung",
-   "id": "Kalau sudah dibagi seluruhnya, yang perlu dihitung adalah harta orang yang meninggal sesudahnya. Kalau baru sebagian, kami belum bisa menghitungnya otomatis; tanyakan ke ahli faraidh.",
+   "id": "Kalau sudah dibagi seluruhnya, yang perlu dihitung adalah harta orang yang wafat sesudahnya. Kalau baru sebagian, kami belum bisa menghitungnya otomatis; tanyakan ke ahli faraidh.",
    "ar": null,
    "versiTerbit": 873
   },
@@ -21286,7 +21286,7 @@
   {
    "kunci": "hitung.kanvas.baris_isi_waktu",
    "halaman": "hitung",
-   "id": "Pilih meninggal sebelum atau sesudah {rel}.",
+   "id": "Pilih wafat sebelum atau sesudah {rel}.",
    "ar": null,
    "versiTerbit": 873
   },
@@ -21384,7 +21384,7 @@
   {
    "kunci": "hitung.kanvas.judul_urutan",
    "halaman": "hitung",
-   "id": "Urutan meninggal",
+   "id": "Urutan wafat",
    "ar": null,
    "versiTerbit": 873
   },
@@ -21454,7 +21454,7 @@
   {
    "kunci": "hitung.kanvas.pendek_urutan",
    "halaman": "hitung",
-   "id": "Urutan meninggal",
+   "id": "Urutan wafat",
    "ar": null,
    "versiTerbit": 873
   },
@@ -21468,21 +21468,21 @@
   {
    "kunci": "hitung.kanvas.tanya_istri",
    "halaman": "hitung",
-   "id": "Waktu {nama} meninggal, apakah beliau punya istri?",
+   "id": "Waktu {nama} wafat, apakah beliau punya istri?",
    "ar": null,
    "versiTerbit": 873
   },
   {
    "kunci": "hitung.kanvas.tanya_suami",
    "halaman": "hitung",
-   "id": "Waktu {nama} meninggal, apakah beliau punya suami?",
+   "id": "Waktu {nama} wafat, apakah beliau punya suami?",
    "ar": null,
    "versiTerbit": 873
   },
   {
    "kunci": "hitung.kanvas.tanya_anak",
    "halaman": "hitung",
-   "id": "{nama} punya anak, termasuk yang sudah meninggal?",
+   "id": "{nama} punya anak, termasuk yang sudah wafat?",
    "ar": null,
    "versiTerbit": 873
   },
@@ -21503,35 +21503,35 @@
   {
    "kunci": "hitung.kanvas.tanya_kakek_nenek_ayah",
    "halaman": "hitung",
-   "id": "Karena ayah {nama} sudah meninggal, kakek atau neneknya juga perlu ditanyakan.",
+   "id": "Karena ayah {nama} sudah wafat, kakek atau neneknya juga perlu ditanyakan.",
    "ar": null,
    "versiTerbit": 873
   },
   {
    "kunci": "hitung.kanvas.tanya_kakek_nenek_ibu",
    "halaman": "hitung",
-   "id": "Karena ibu {nama} sudah meninggal, kakek atau neneknya juga perlu ditanyakan.",
+   "id": "Karena ibu {nama} sudah wafat, kakek atau neneknya juga perlu ditanyakan.",
    "ar": null,
    "versiTerbit": 873
   },
   {
    "kunci": "hitung.kanvas.tanya_kakek_nenek_keduanya",
    "halaman": "hitung",
-   "id": "Karena ayah dan ibu {nama} sudah meninggal, kakek atau neneknya juga perlu ditanyakan.",
+   "id": "Karena ayah dan ibu {nama} sudah wafat, kakek atau neneknya juga perlu ditanyakan.",
    "ar": null,
    "versiTerbit": 873
   },
   {
    "kunci": "hitung.kanvas.tanya_saudara",
    "halaman": "hitung",
-   "id": "{nama} punya kakak atau adik, termasuk yang sudah meninggal?",
+   "id": "{nama} punya kakak atau adik, termasuk yang sudah wafat?",
    "ar": null,
    "versiTerbit": 873
   },
   {
    "kunci": "hitung.kanvas.tanya_jauh",
    "halaman": "hitung",
-   "id": "{nama} punya keponakan, paman, atau sepupu, termasuk yang sudah meninggal?",
+   "id": "{nama} punya keponakan, paman, atau sepupu, termasuk yang sudah wafat?",
    "ar": null,
    "versiTerbit": 873
   },
@@ -21552,7 +21552,7 @@
   {
    "kunci": "hitung.kanvas.tanya_urutan",
    "halaman": "hitung",
-   "id": "{a} meninggal sebelum atau sesudah {b}?",
+   "id": "{a} wafat sebelum atau sesudah {b}?",
    "ar": null,
    "versiTerbit": 873
   },
@@ -21587,7 +21587,7 @@
   {
    "kunci": "hitung.kanvas.ringkas_urutan_dulu",
    "halaman": "hitung",
-   "id": "{nama} meninggal sebelum",
+   "id": "{nama} wafat sebelum",
    "ar": null,
    "versiTerbit": 873
   },
@@ -21615,14 +21615,14 @@
   {
    "kunci": "hitung.kanvas.ket_wafat",
    "halaman": "hitung",
-   "id": "meninggal",
+   "id": "wafat",
    "ar": null,
    "versiTerbit": 873
   },
   {
    "kunci": "hitung.kanvas.ket_wafat_tahun",
    "halaman": "hitung",
-   "id": "meninggal {tahun}",
+   "id": "wafat {tahun}",
    "ar": null,
    "versiTerbit": 873
   },
@@ -21671,7 +21671,7 @@
   {
    "kunci": "hitung.kanvas.peta_bertambah",
    "halaman": "hitung",
-   "id": "Bagian ini bisa bertambah kalau ada yang meninggal sesudah {nama}.",
+   "id": "Bagian ini bisa bertambah kalau ada yang wafat sesudah {nama}.",
    "ar": null,
    "versiTerbit": 873
   },
@@ -21776,7 +21776,7 @@
   {
    "kunci": "hitung.kanvas.kd_wafat",
    "halaman": "hitung",
-   "id": "Sudah meninggal",
+   "id": "Sudah wafat",
    "ar": null,
    "versiTerbit": 873
   },
@@ -21818,7 +21818,7 @@
   {
    "kunci": "hitung.kanvas.tahun_wafatnya",
    "halaman": "hitung",
-   "id": "Tahun meninggalnya",
+   "id": "Tahun wafatnya",
    "ar": null,
    "versiTerbit": 873
   },
@@ -21832,14 +21832,14 @@
   {
    "kunci": "hitung.kanvas.berarti_sebelum",
    "halaman": "hitung",
-   "id": "Berarti sebelum {rel} meninggal ({tahun}).",
+   "id": "Berarti sebelum {rel} wafat ({tahun}).",
    "ar": null,
    "versiTerbit": 873
   },
   {
    "kunci": "hitung.kanvas.berarti_sesudah",
    "halaman": "hitung",
-   "id": "Berarti sesudah {rel} meninggal ({tahun}).",
+   "id": "Berarti sesudah {rel} wafat ({tahun}).",
    "ar": null,
    "versiTerbit": 873
   },
@@ -21853,7 +21853,7 @@
   {
    "kunci": "hitung.kanvas.waktu_tanya_rel_kosong",
    "halaman": "hitung",
-   "id": "Meninggal sebelum atau sesudah {rel}?",
+   "id": "Wafat sebelum atau sesudah {rel}?",
    "ar": null,
    "versiTerbit": 873
   },
@@ -21881,7 +21881,7 @@
   {
    "kunci": "hitung.kanvas.putusan_tanya",
    "halaman": "hitung",
-   "id": "Sudah ada putusan pengadilan bahwa ia dianggap meninggal?",
+   "id": "Sudah ada putusan pengadilan bahwa ia dianggap wafat?",
    "ar": null,
    "versiTerbit": 873
   },
@@ -21902,7 +21902,7 @@
   {
    "kunci": "hitung.kanvas.iddah_tanya",
    "halaman": "hitung",
-   "id": "Waktu {rel} meninggal, masa iddahnya sudah selesai?",
+   "id": "Waktu {rel} wafat, masa iddahnya sudah selesai?",
    "ar": null,
    "versiTerbit": 873
   },
@@ -21965,7 +21965,7 @@
   {
    "kunci": "hitung.kanvas.arti_wafat",
    "halaman": "hitung",
-   "id": "Sudah meninggal, kapan pun itu.",
+   "id": "Sudah wafat, kapan pun itu.",
    "ar": null,
    "versiTerbit": 873
   },
@@ -22084,7 +22084,7 @@
   {
    "kunci": "hitung.kanvas.kenapa_urutan_isi",
    "halaman": "hitung",
-   "id": "Keduanya meninggal sesudah {pewaris} dan tahun meninggal {a} kosong. Urutannya menentukan apakah {b} ikut menerima dari {a}. Kalau tahunnya diisi, pertanyaan ini hilang.",
+   "id": "Keduanya wafat sesudah {pewaris} dan tahun wafat {a} kosong. Urutannya menentukan apakah {b} ikut menerima dari {a}. Kalau tahunnya diisi, pertanyaan ini hilang.",
    "ar": null,
    "versiTerbit": 873
   },
@@ -22133,7 +22133,7 @@
   {
    "kunci": "hitung.kanvas.pengantar_cabang",
    "halaman": "hitung",
-   "id": "{almarhum} meninggal sesudah {pewaris}, sebelum hartanya dibagi. Bagiannya nanti diteruskan ke keluarganya.",
+   "id": "{almarhum} wafat sesudah {pewaris}, sebelum hartanya dibagi. Bagiannya nanti diteruskan ke keluarganya.",
    "ar": null,
    "versiTerbit": 873
   },
@@ -22259,14 +22259,14 @@
   {
    "kunci": "hitung.periksa.tanya_keadaan",
    "halaman": "hitung",
-   "id": "Waktu {almarhum} meninggal, apakah {nama} masih hidup?",
+   "id": "Waktu {almarhum} wafat, apakah {nama} masih hidup?",
    "ar": null,
    "versiTerbit": 873
   },
   {
    "kunci": "hitung.periksa.tanya_urutan",
    "halaman": "hitung",
-   "id": "{a} meninggal sebelum atau sesudah {b}?",
+   "id": "{a} wafat sebelum atau sesudah {b}?",
    "ar": null,
    "versiTerbit": 873
   },
@@ -22280,14 +22280,14 @@
   {
    "kunci": "hitung.periksa.wafat_sebelum",
    "halaman": "hitung",
-   "id": "Meninggal sebelum {nama}",
+   "id": "Wafat sebelum {nama}",
    "ar": null,
    "versiTerbit": 873
   },
   {
    "kunci": "hitung.periksa.wafat_sesudah",
    "halaman": "hitung",
-   "id": "Meninggal sesudah {nama}",
+   "id": "Wafat sesudah {nama}",
    "ar": null,
    "versiTerbit": 873
   },
@@ -22385,7 +22385,7 @@
   {
    "kunci": "hitung.periksa.pastikan_urutan",
    "halaman": "hitung",
-   "id": "Pastikan dulu urutan meninggal {a} dan {b}.",
+   "id": "Pastikan dulu urutan wafat {a} dan {b}.",
    "ar": null,
    "versiTerbit": 873
   },
@@ -22406,7 +22406,7 @@
   {
    "kunci": "hitung.periksa.babak_wafat",
    "halaman": "hitung",
-   "id": "{nama} meninggal",
+   "id": "{nama} wafat",
    "ar": null,
    "versiTerbit": 873
   },
@@ -22427,14 +22427,14 @@
   {
    "kunci": "hitung.periksa.babak_pembuka_pertama",
    "halaman": "hitung",
-   "id": "{nama} meninggal.",
+   "id": "{nama} wafat.",
    "ar": null,
    "versiTerbit": 873
   },
   {
    "kunci": "hitung.periksa.babak_pembuka_lanjut",
    "halaman": "hitung",
-   "id": "{nama} meninggal, sebelum harta {pemilik} dibagi.",
+   "id": "{nama} wafat, sebelum harta {pemilik} dibagi.",
    "ar": null,
    "versiTerbit": 873
   },
@@ -22448,7 +22448,7 @@
   {
    "kunci": "hitung.periksa.sudah_tiada",
    "halaman": "hitung",
-   "id": "{daftar} sudah meninggal sebelumnya.",
+   "id": "{daftar} sudah wafat sebelumnya.",
    "ar": null,
    "versiTerbit": 873
   },
@@ -22518,7 +22518,7 @@
   {
    "kunci": "hitung.periksa.sebelum_pemilik",
    "halaman": "hitung",
-   "id": "{nama} meninggal.",
+   "id": "{nama} wafat.",
    "ar": null,
    "versiTerbit": 873
   },
@@ -22560,7 +22560,7 @@
   {
    "kunci": "hitung.periksa.apa_waktu",
    "halaman": "hitung",
-   "id": "Tahun atau urutan meninggal",
+   "id": "Tahun atau urutan wafat",
    "ar": null,
    "versiTerbit": 873
   },
@@ -22623,7 +22623,7 @@
   {
    "kunci": "hitung.periksa.urutan_ikut_tahun",
    "halaman": "hitung",
-   "id": "Urutannya mengikuti tahun meninggal. Ubah tahunnya bila keliru.",
+   "id": "Urutannya mengikuti tahun wafat. Ubah tahunnya bila keliru.",
    "ar": null,
    "versiTerbit": 873
   },
@@ -22651,7 +22651,7 @@
   {
    "kunci": "hitung.periksa.apa_keadaan_ket",
    "halaman": "hitung",
-   "id": "Masih hidup, sudah meninggal, atau belum tahu",
+   "id": "Masih hidup, sudah wafat, atau belum tahu",
    "ar": null,
    "versiTerbit": 873
   },
@@ -22679,7 +22679,7 @@
   {
    "kunci": "hitung.periksa.langkah_siapa_waktu",
    "halaman": "hitung",
-   "id": "Langkah 2 dari 2 · Tahun atau urutan meninggal siapa?",
+   "id": "Langkah 2 dari 2 · Tahun atau urutan wafat siapa?",
    "ar": null,
    "versiTerbit": 873
   },
@@ -22707,7 +22707,7 @@
   {
    "kunci": "hitung.periksa.tahun_wafat",
    "halaman": "hitung",
-   "id": "Tahun meninggal {nama}",
+   "id": "Tahun wafat {nama}",
    "ar": null,
    "versiTerbit": 873
   },
@@ -22735,7 +22735,7 @@
   {
    "kunci": "hitung.periksa.urutan_opsi",
    "halaman": "hitung",
-   "id": "Urutan: {nama} meninggal sebelum atau sesudah",
+   "id": "Urutan: {nama} wafat sebelum atau sesudah",
    "ar": null,
    "versiTerbit": 873
   },
@@ -22749,7 +22749,7 @@
   {
    "kunci": "hitung.periksa.keadaan_babak_ket",
    "halaman": "hitung",
-   "id": "Misalnya ternyata masih hidup, atau sudah meninggal sebelumnya",
+   "id": "Misalnya ternyata masih hidup, atau sudah wafat sebelumnya",
    "ar": null,
    "versiTerbit": 873
   },
@@ -22777,7 +22777,7 @@
   {
    "kunci": "hitung.periksa.wafat_apa",
    "halaman": "hitung",
-   "id": "{nama} meninggal…",
+   "id": "{nama} wafat…",
    "ar": null,
    "versiTerbit": 873
   },
@@ -22847,7 +22847,7 @@
   {
    "kunci": "hitung.periksa.peristiwa_sesudah",
    "halaman": "hitung",
-   "id": "Sesudah {nama} meninggal",
+   "id": "Sesudah {nama} wafat",
    "ar": null,
    "versiTerbit": 873
   },
@@ -23029,7 +23029,7 @@
   {
    "kunci": "hitung.kanvas.tanya_saudara_kakek",
    "halaman": "hitung",
-   "id": "{nama} punya saudara laki-laki, sekandung atau sebapak, termasuk yang sudah meninggal?",
+   "id": "{nama} punya saudara laki-laki, sekandung atau sebapak, termasuk yang sudah wafat?",
    "ar": null,
    "versiTerbit": 873
   },
@@ -23134,14 +23134,14 @@
   {
    "kunci": "hitung.kanvas.hilang_tanya",
    "halaman": "hitung",
-   "id": "Ada yang hilang tanpa kabar, belum jelas hidup atau meninggal?",
+   "id": "Ada yang hilang tanpa kabar, belum jelas hidup atau wafat?",
    "ar": null,
    "versiTerbit": 873
   },
   {
    "kunci": "hitung.kanvas.cerai_tanya",
    "halaman": "hitung",
-   "id": "Ada {pasangan} yang sudah dicerai almarhum sebelum meninggal?",
+   "id": "Ada {pasangan} yang sudah dicerai almarhum sebelum wafat?",
    "ar": null,
    "versiTerbit": 873
   },
@@ -23190,7 +23190,7 @@
   {
    "kunci": "hitung.janin.tanya_kartu",
    "halaman": "hitung",
-   "id": "Waktu {mayit} meninggal, apakah {nama} sedang hamil?",
+   "id": "Waktu {mayit} wafat, apakah {nama} sedang hamil?",
    "ar": null,
    "versiTerbit": 873
   },
@@ -23204,35 +23204,35 @@
   {
    "kunci": "hitung.pohon.meninggal_lebih_dulu",
    "halaman": "hitung",
-   "id": "meninggal sebelum almarhum",
+   "id": "wafat sebelum almarhum",
    "ar": null,
    "versiTerbit": 873
   },
   {
    "kunci": "hitung.pohon.meninggal_sesudah",
    "halaman": "hitung",
-   "id": "meninggal sesudah almarhum",
+   "id": "wafat sesudah almarhum",
    "ar": null,
    "versiTerbit": 873
   },
   {
    "kunci": "hitung.pohon.meninggal_bersamaan",
    "halaman": "hitung",
-   "id": "meninggal bersamaan",
+   "id": "wafat bersamaan",
    "ar": null,
    "versiTerbit": 873
   },
   {
    "kunci": "hitung.pohon.meninggal_tahun",
    "halaman": "hitung",
-   "id": "meninggal {tahun}",
+   "id": "wafat {tahun}",
    "ar": null,
    "versiTerbit": 873
   },
   {
    "kunci": "hitung.periksa.peristiwa_sesudah_pewaris",
    "halaman": "hitung",
-   "id": "Sesudah {nama} meninggal, sebelum harta dibagi",
+   "id": "Sesudah {nama} wafat, sebelum harta dibagi",
    "ar": null,
    "versiTerbit": 873
   },
@@ -23281,7 +23281,7 @@
   {
    "kunci": "hitung.periksa.label_sesudah",
    "halaman": "hitung",
-   "id": "Sesudah {nama} meninggal",
+   "id": "Sesudah {nama} wafat",
    "ar": null,
    "versiTerbit": 873
   },
@@ -23309,7 +23309,7 @@
   {
    "kunci": "hitung.kanvas.kurang_waktu",
    "halaman": "hitung",
-   "id": "Waktu meninggalnya {nama} belum dipilih: sebelum atau sesudah {rel}.",
+   "id": "Waktu wafatnya {nama} belum dipilih: sebelum atau sesudah {rel}.",
    "ar": null,
    "versiTerbit": 873
   },
@@ -23351,7 +23351,7 @@
   {
    "kunci": "hitung.kanvas.kurang_urutan",
    "halaman": "hitung",
-   "id": "Urutan meninggal belum dijawab.",
+   "id": "Urutan wafat belum dijawab.",
    "ar": null,
    "versiTerbit": 873
   },
@@ -23365,7 +23365,7 @@
   {
    "kunci": "hitung.janin.tanya_calon",
    "halaman": "hitung",
-   "id": "Waktu {mayit} meninggal, apakah {calon} sedang hamil?",
+   "id": "Waktu {mayit} wafat, apakah {calon} sedang hamil?",
    "ar": null,
    "versiTerbit": 873
   },
@@ -23848,7 +23848,7 @@
   {
    "kunci": "hasil.mode_belajar",
    "halaman": "hasil",
-   "id": "Mode Belajar",
+   "id": "Tebak dulu",
    "ar": null,
    "versiTerbit": 873
   },
@@ -23946,7 +23946,7 @@
   {
    "kunci": "hasil.munasakhat.meninggal_sebelum_dibagi",
    "halaman": "hasil",
-   "id": "Meninggal sebelum dibagi",
+   "id": "Wafat sebelum dibagi",
    "ar": null,
    "versiTerbit": 873
   },
@@ -23974,7 +23974,7 @@
   {
    "kunci": "hasil.munasakhat.urutan_sub",
    "halaman": "hasil",
-   "id": "Siapa meninggal, dapat berapa, dan diberikan ke siapa.",
+   "id": "Siapa wafat, dapat berapa, dan diberikan ke siapa.",
    "ar": null,
    "versiTerbit": 873
   },
@@ -23988,7 +23988,7 @@
   {
    "kunci": "hasil.munasakhat.nama_meninggal",
    "halaman": "hasil",
-   "id": "{nama} meninggal",
+   "id": "{nama} wafat",
    "ar": null,
    "versiTerbit": 873
   },
@@ -24373,7 +24373,7 @@
   {
    "kunci": "hasil.gharqa.meninggal_bersamaan",
    "halaman": "hasil",
-   "id": "(meninggal bersamaan)",
+   "id": "(wafat bersamaan)",
    "ar": null,
    "versiTerbit": 873
   },
@@ -24779,7 +24779,7 @@
   {
    "kunci": "hitung.dasar_ashl",
    "halaman": "hitung",
-   "id": "Asal masalah adalah bilangan bulat terkecil yang bisa dibagi oleh semua penyebut bagian, supaya tiap bagian keluar tanpa pecahan.",
+   "id": "Ashl (asal masalah) adalah bilangan bulat terkecil yang bisa dibagi oleh semua penyebut bagian, supaya tiap bagian keluar tanpa pecahan.",
    "ar": null,
    "versiTerbit": 873
   },
@@ -24807,14 +24807,14 @@
   {
    "kunci": "hitung.kasus_ashl",
    "halaman": "hitung",
-   "id": "Penyebut bagian: {penyebut}. Asal masalah: {ashl}.",
+   "id": "Penyebut bagian: {penyebut}. Ashl: {ashl}.",
    "ar": null,
    "versiTerbit": 873
   },
   {
    "kunci": "hitung.kasus_aul",
    "halaman": "hitung",
-   "id": "Jumlah saham {jumlah} lebih besar dari asal masalah {ashl}, jadi penyebut menjadi {jumlah}.",
+   "id": "Jumlah saham {jumlah} lebih besar dari ashl {ashl}, jadi penyebut menjadi {jumlah}.",
    "ar": null,
    "versiTerbit": 873
   },
@@ -27600,7 +27600,7 @@
   {
    "kunci": "hitung.tabel.asal_masalah_akhir",
    "halaman": "hitung",
-   "id": "Asal masalah akhir",
+   "id": "Ashl akhir",
    "ar": null,
    "versiTerbit": 873
   },
@@ -27670,7 +27670,7 @@
   {
    "kunci": "hitung.tabel.cara.biasa_2",
    "halaman": "hitung",
-   "id": "Saham = **bilangan bulat** terhadap asal masalah di kepala kolom.",
+   "id": "Saham = **bilangan bulat** terhadap ashl di kepala kolom.",
    "ar": null,
    "versiTerbit": 873
   },
@@ -27684,14 +27684,14 @@
   {
    "kunci": "hitung.tabel.cara.biasa_4",
    "halaman": "hitung",
-   "id": "Tanpa 'aul, radd, atau tashih, asal masalah akhir **sama** dengan asal masalah. Jika jumlah saham melebihi asal masalah karena 'aul, isi jumlah saham itu (H-16: 7).",
+   "id": "Tanpa 'aul, radd, atau tashih, ashl akhir **sama** dengan ashl. Jika jumlah saham melebihi ashl karena 'aul, isi jumlah saham itu (H-16: 7).",
    "ar": null,
    "versiTerbit": 873
   },
   {
    "kunci": "hitung.tabel.cara.umum_boleh_bukan_terkecil",
    "halaman": "hitung",
-   "id": "Asal masalah **boleh bukan yang terkecil**, asal sahamnya sebanding.",
+   "id": "Ashl **boleh bukan yang terkecil**, asal sahamnya sebanding.",
    "ar": null,
    "versiTerbit": 873
   },
@@ -27747,7 +27747,7 @@
   {
    "kunci": "hitung.tabel.cara.munasakhat_3",
    "halaman": "hitung",
-   "id": "**Pengali** (di bawah asal masalah): agar semua mas'alah bisa dijumlah.",
+   "id": "**Pengali** (di bawah ashl): agar semua mas'alah bisa dijumlah.",
    "ar": null,
    "versiTerbit": 873
   },
@@ -29343,7 +29343,7 @@
   {
    "kunci": "hitung.bantuan.p1.saham",
    "halaman": "hitung",
-   "id": "Ingat **saham**: bagian dalam bilangan bulat dari asal masalah.",
+   "id": "Ingat **saham**: bagian dalam bilangan bulat dari ashl.",
    "ar": null,
    "versiTerbit": 873
   },
@@ -29364,14 +29364,14 @@
   {
    "kunci": "hitung.bantuan.p1.jumlah_saham.per_orang",
    "halaman": "hitung",
-   "id": "Ingat **saham**. Setelah asal masalah berubah, apakah saham tiap orang ikut berubah?",
+   "id": "Ingat **saham**. Setelah ashl berubah, apakah saham tiap orang ikut berubah?",
    "ar": null,
    "versiTerbit": 873
   },
   {
    "kunci": "hitung.bantuan.p1.saudari_kakek.akhir",
    "halaman": "hitung",
-   "id": "Lihat kembali bagian kakek dan saudari setelah asal masalah berubah. Apakah pembagian keduanya sudah selesai?",
+   "id": "Lihat kembali bagian kakek dan saudari setelah ashl berubah. Apakah pembagian keduanya sudah selesai?",
    "ar": null,
    "versiTerbit": 873
   },
@@ -29490,7 +29490,7 @@
   {
    "kunci": "hitung.bantuan.p2.jumlah_saham",
    "halaman": "hitung",
-   "id": "Kalau jumlahnya tidak sama dengan asal masalah, harta itu kurang atau bersisa. Siapa yang ikut menanggung kekurangannya, atau siapa yang berhak atas sisanya?",
+   "id": "Kalau jumlahnya tidak sama dengan ashl, harta itu kurang atau bersisa. Siapa yang ikut menanggung kekurangannya, atau siapa yang berhak atas sisanya?",
    "ar": null,
    "versiTerbit": 873
   },
@@ -29994,7 +29994,7 @@
   {
    "kunci": "belajar.peta_judul",
    "halaman": "belajar",
-   "id": "Peta bab",
+   "id": "Peta modul",
    "ar": null,
    "versiTerbit": 873
   },
@@ -30638,7 +30638,7 @@
   {
    "kunci": "soal_kuis.pengecoh.ashabah_terbalik.gugur",
    "halaman": "soal_kuis",
-   "id": "{kuat} justru yang menghalangi, bukan yang terhalang: {kalah} lebih jauh sehingga gugur.",
+   "id": "{kuat} justru yang menghalangi, bukan yang terhalang: {kalah} lebih jauh sehingga terhalang.",
    "ar": null,
    "versiTerbit": 873
   },

@@ -45,13 +45,13 @@ describe('hasil munasakhat', () => {
     expect(rantai[1]!.daftarBagian.reduce((jumlah, bagian) => jumlah + bagian.nominal, 0n)).toBeLessThanOrEqual(rantai[1]!.nominalMasuk);
   });
 
-  it('layar: yang dibagi sekarang, meninggal sebelum dibagi, urutan pembagian, tabel munasakhat', () => {
+  it('layar: yang dibagi sekarang, wafat sebelum dibagi, urutan pembagian, tabel munasakhat', () => {
     render(<Hasil kasus={kasusBerlapis()} idSesi="uji-munasakhat" tujuan="hitung" kirim={() => {}} />);
     expect(screen.getByText(/Yang dibagi sekarang/)).toBeTruthy();
-    expect(screen.getByRole('heading', { name: /Meninggal sebelum dibagi/ })).toBeTruthy();
+    expect(screen.getByRole('heading', { name: /Wafat sebelum dibagi/ })).toBeTruthy();
     const urutan = screen.getByRole('region', { name: 'Urutan pembagian' });
     fireEvent.click(within(urutan).getByRole('button', { name: /^2\. Budi/ }));
-    expect(within(urutan).getByRole('heading', { name: /Budi .*meninggal/ })).toBeTruthy();
+    expect(within(urutan).getByRole('heading', { name: /Budi .*wafat/ })).toBeTruthy();
     expect(screen.getByRole('heading', { name: 'Tabel munasakhat' })).toBeTruthy();
     expect(screen.getAllByText(/Jami'ah akhir/).length).toBeGreaterThan(0);
     // PRK-003: pengali kolom punya arti awam di tooltip.

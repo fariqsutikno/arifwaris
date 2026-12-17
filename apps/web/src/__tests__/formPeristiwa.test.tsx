@@ -32,21 +32,21 @@ describe('Tambah kejadian (dialog bertahap)', () => {
     pilih('Andi');
     expect(screen.getByText('Kapan, dibanding almarhum?')).toBeTruthy();
     expect(langkahKe()).toBe('Langkah 3 dari 3');
-    pilih('Sesudah Mbah Sumi meninggal');
+    pilih('Sesudah Mbah Sumi wafat');
     simpan();
     expect(terbaru.peristiwa).toEqual([{ jenis: 'lahir', idOrang: andi, sesudahWafat: sumi }]);
-    const babakSumi = screen.getByRole('article', { name: /Mbah Sumi meninggal/ });
+    const babakSumi = screen.getByRole('article', { name: /Mbah Sumi wafat/ });
     expect(within(babakSumi).queryByText(/Andi lahir/)).toBeNull();
     expect(screen.getByText('Andi lahir.')).toBeTruthy();
-    expect(screen.getByText('Sesudah Mbah Sumi meninggal', { selector: 'small' })).toBeTruthy();
+    expect(screen.getByText('Sesudah Mbah Sumi wafat', { selector: 'small' })).toBeTruthy();
     expect(screen.queryByRole('button', { name: 'Simpan kejadian' })).toBeNull();
   });
 
-  it('pewaris disebut "Sesudah almarhum meninggal, sebelum harta dibagi"', () => {
+  it('pewaris disebut "Sesudah almarhum wafat, sebelum harta dibagi"', () => {
     const { kasus, andi } = keluargaKarto();
     render(<Papan awal={kasus} />);
     buka(); pilih('Ada yang lahir'); pilih('Andi');
-    expect(pilihanTeks()).toContain('Sesudah almarhum meninggal, sebelum harta dibagi');
+    expect(pilihanTeks()).toContain('Sesudah almarhum wafat, sebelum harta dibagi');
     pilih(/sebelum harta dibagi/); simpan();
     expect(terbaru.peristiwa).toEqual([{ jenis: 'lahir', idOrang: andi, sesudahWafat: 'PEWARIS' }]);
   });
@@ -80,7 +80,7 @@ describe('Tambah kejadian (dialog bertahap)', () => {
     const { kasus, sumi, budi } = keluargaKarto();
     render(<Papan awal={kasus} />);
     buka(); pilih('Ada yang menikah'); pilih('Budi'); pilih('Mbah Sumi');
-    expect(pilihanTeks()).toEqual(['Sesudah almarhum meninggal, sebelum harta dibagi']);
+    expect(pilihanTeks()).toEqual(['Sesudah almarhum wafat, sebelum harta dibagi']);
     pilih(/sebelum harta dibagi/); simpan();
     expect(terbaru.peristiwa).toEqual([{ jenis: 'nikah', idOrang: budi, idPasangan: sumi, sesudahWafat: 'PEWARIS' }]);
   });

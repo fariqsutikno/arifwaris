@@ -161,14 +161,14 @@ describe('layar hasil', () => {
   });
 
   it('mode belajar: tabel salah ditolak; benar membuka jawaban dan dihitung dikerjakan', () => {
-    nilaiAcak.nilai = 0; // jangkar = sel "Asal masalah" Istri
+    nilaiAcak.nilai = 0; // jangkar = sel "Ashl" Istri
     const dikerjakan: boolean[] = [];
     render(<Uji awal={c1601()} tujuan="belajar" saatDikerjakan={benar => { dikerjakan.push(benar); }} />);
     const pilih = (nama: string, nilai: string) => fireEvent.change(screen.getByRole('combobox', { name: `Bagian ${nama}` }), { target: { value: nilai } });
     const ketik = (nama: string, nilai: string) => fireEvent.change(screen.getByRole('textbox', { name: nama }), { target: { value: nilai } });
     pilih('Istri', '1/4'); pilih('Anak laki-laki', 'Ashabah'); pilih('Anak perempuan', 'Ashabah');
-    ketik('Asal masalah', '8'); ketik('Asal masalah bersama', '7'); ketik('Asal masalah akhir', '24');
-    ketik('Asal masalah akhir Istri', '3'); ketik('Asal masalah akhir Anak laki-laki', '14'); ketik('Asal masalah akhir Anak perempuan', '7');
+    ketik('Ashl', '8'); ketik('Ashl bersama', '7'); ketik('Ashl akhir', '24');
+    ketik('Ashl akhir Istri', '3'); ketik('Ashl akhir Anak laki-laki', '14'); ketik('Ashl akhir Anak perempuan', '7');
     fireEvent.click(screen.getByRole('button', { name: 'Periksa' }));
     expect(document.querySelector('.umpan-tabel')!.textContent).toBe('Kolom Bagian belum tepat semua.');
     expect(dikerjakan).toEqual([]);
@@ -218,10 +218,10 @@ describe('layar hasil', () => {
     expect(screen.queryByRole('dialog', { name: 'Pohon keluarga' })).toBeNull();
   });
 
-  it('tabel faraidh ala kitab: asal masalah dan tashih', () => {
+  it('tabel faraidh ala kitab: ashl dan tashih', () => {
     render(<Uji awal={prototipe()} />);
     const tabel = screen.getByRole('table');
-    expect(within(tabel).getByText(/Asal masalah/)).toBeTruthy();
+    expect(within(tabel).getByText(/Ashl/)).toBeTruthy();
     expect(within(tabel).getByText('24', { selector: 'th small' })).toBeTruthy();
     expect(within(tabel).getByText('72', { selector: 'th small' })).toBeTruthy();
   });
@@ -344,9 +344,9 @@ describe('layar hasil', () => {
   it('Atur kolom menyembunyikan kolom tabel; kepala kolom yang disembunyikan tak lagi bisa dipilih', () => {
     render(<Uji awal={prototipe()} />);
     const tabel = screen.getByRole('table');
-    expect(within(tabel).getByText(/Asal masalah/)).toBeTruthy();
-    fireEvent.click(screen.getByRole('checkbox', { name: 'Asal masalah' }));
-    expect(within(screen.getByRole('table')).queryByText(/Asal masalah/)).toBeNull();
+    expect(within(tabel).getByText(/Ashl/)).toBeTruthy();
+    fireEvent.click(screen.getByRole('checkbox', { name: 'Ashl' }));
+    expect(within(screen.getByRole('table')).queryByText(/Ashl/)).toBeNull();
     expect(screen.getByText(/3 dari 5|4 dari 5/)).toBeTruthy();
   });
 

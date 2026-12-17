@@ -29,7 +29,7 @@ const tabelAkdariyyah = tabelDari({ idPewaris: 'D', pernikahan: [{ idSuami: 'H',
 
 const saatPercobaan = vi.fn(), saatPetunjuk = vi.fn(), saatBukaKolom = vi.fn();
 const percobaanKe = (n: number) => saatPercobaan.mock.calls[n]![0] as PercobaanTabel;
-// Acak = 0 → jangkar = sel "Asal masalah" Istri (calon pertama): terisi 1.
+// Acak = 0 → jangkar = sel "Ashl" Istri (calon pertama): terisi 1.
 const tampilkan = (tabel = tabel161, terbuka = false) =>
   render(<TabelLatihan tabel={tabel} mode="latihan" jangkar={pilihJangkar(tabel, () => 0)} terbuka={terbuka} saatPercobaan={saatPercobaan} />);
 const tampilkanBantuan = (xp = { bobot: 20, masihAda: true, hangus: false }) =>
@@ -43,9 +43,9 @@ const periksa = () => fireEvent.click(screen.getByRole('button', { name: 'Periks
 
 function isiBenar() {
   pilih('Istri', '1/8'); pilih('Anak laki-laki', 'Ashabah'); pilih('Anak perempuan', 'Ashabah');
-  ketik('Asal masalah', '8'); ketik('Asal masalah bersama', '7');
-  ketik('Asal masalah akhir', '24');
-  ketik('Asal masalah akhir Istri', '3'); ketik('Asal masalah akhir Anak laki-laki', '14'); ketik('Asal masalah akhir Anak perempuan', '7');
+  ketik('Ashl', '8'); ketik('Ashl bersama', '7');
+  ketik('Ashl akhir', '24');
+  ketik('Ashl akhir Istri', '3'); ketik('Ashl akhir Anak laki-laki', '14'); ketik('Ashl akhir Anak perempuan', '7');
 }
 
 afterEach(() => { vi.clearAllMocks(); });
@@ -66,11 +66,11 @@ describe('TabelLatihan — soal biasa', () => {
   it('kelipatan sebanding benar + keterangan bentuk terkecil', () => {
     tampilkan();
     pilih('Istri', '1/8'); pilih('Anak laki-laki', 'Ashabah'); pilih('Anak perempuan', 'Ashabah');
-    ketik('Asal masalah', '8'); ketik('Asal masalah bersama', '7');
-    ketik('Asal masalah akhir', '48');
-    ketik('Asal masalah akhir Istri', '6'); ketik('Asal masalah akhir Anak laki-laki', '28'); ketik('Asal masalah akhir Anak perempuan', '14');
+    ketik('Ashl', '8'); ketik('Ashl bersama', '7');
+    ketik('Ashl akhir', '48');
+    ketik('Ashl akhir Istri', '6'); ketik('Ashl akhir Anak laki-laki', '28'); ketik('Ashl akhir Anak perempuan', '14');
     periksa();
-    expect(screen.getByText('Benar semua. Bentuk terkecil: Asal masalah akhir 48 (terkecilnya 24).')).toBeTruthy();
+    expect(screen.getByText('Benar semua. Bentuk terkecil: Ashl akhir 48 (terkecilnya 24).')).toBeTruthy();
     expect(percobaanKe(0).benarSemua).toBe(true);
   });
 
@@ -102,7 +102,7 @@ describe('TabelLatihan — soal biasa', () => {
     periksa();
     fireEvent.click(screen.getByRole('button', { name: 'Kosongkan' }));
     expect(screen.queryByText(/belum tepat semua/)).toBeNull();
-    expect(kotak('Asal masalah').value).toBe('');
+    expect(kotak('Ashl').value).toBe('');
     expect((screen.getByRole('combobox', { name: 'Bagian Istri' }) as HTMLSelectElement).value).toBe('');
     expect(screen.getByText('1')).toBeTruthy(); // jangkar tetap terisi
   });
@@ -137,7 +137,7 @@ describe('TabelLatihan — soal biasa', () => {
     expect(screen.queryByRole('combobox', { name: 'Bagian Istri' })).toBeNull(); // kolom dibuka tampil sebagai kunci
     expect(screen.getByText('1/4').tagName).toBe('S'); // isian yang berbeda dicoret
     expect(screen.getByText('1/8')).toBeTruthy();
-    expect(screen.getByRole('textbox', { name: 'Asal masalah bersama' })).toBeTruthy(); // kolom lain tetap bisa diisi
+    expect(screen.getByRole('textbox', { name: 'Ashl bersama' })).toBeTruthy(); // kolom lain tetap bisa diisi
     expect(screen.getByRole('button', { name: 'Butuh petunjuk?' })).toBeTruthy(); // tangga pindah ke kolom berikutnya tanpa syarat usaha
   });
 
@@ -170,9 +170,9 @@ describe('TabelLatihan — soal biasa', () => {
     periksa();
     fireEvent.click(screen.getByRole('button', { name: 'Kosongkan' }));
     pilih('Istri', '1/4');
-    ketik('Asal masalah', '8'); ketik('Asal masalah akhir', '24');
-    pilih('Anak laki-laki', 'Ashabah'); pilih('Anak perempuan', 'Ashabah'); ketik('Asal masalah bersama', '7');
-    ketik('Asal masalah akhir Istri', '3'); ketik('Asal masalah akhir Anak laki-laki', '14'); ketik('Asal masalah akhir Anak perempuan', '7');
+    ketik('Ashl', '8'); ketik('Ashl akhir', '24');
+    pilih('Anak laki-laki', 'Ashabah'); pilih('Anak perempuan', 'Ashabah'); ketik('Ashl bersama', '7');
+    ketik('Ashl akhir Istri', '3'); ketik('Ashl akhir Anak laki-laki', '14'); ketik('Ashl akhir Anak perempuan', '7');
     periksa();
     expect(saatPercobaan).toHaveBeenCalledTimes(2);
     expect(percobaanKe(1).jangkar).toEqual(percobaanKe(0).jangkar);
@@ -181,7 +181,7 @@ describe('TabelLatihan — soal biasa', () => {
   it('jawaban terbuka: kunci tampil, isian berbeda dicoret, Periksa hilang, umpan abu', () => {
     const { rerender } = tampilkan();
     pilih('Istri', '1/4');
-    ketik('Asal masalah', '8');
+    ketik('Ashl', '8');
     rerender(<TabelLatihan tabel={tabel161} mode="latihan" jangkar={pilihJangkar(tabel161, () => 0)} terbuka saatPercobaan={saatPercobaan} />);
     expect(screen.getByText('Jawaban dibuka. Isianmu yang berbeda dicoret. Soal ini tidak memberi XP.')).toBeTruthy();
     expect(screen.queryByRole('button', { name: 'Periksa' })).toBeNull();
@@ -194,7 +194,7 @@ describe('TabelLatihan — soal biasa', () => {
 
   it('kotak angka menolak / , ½ 1/8 dengan keterangan; ٢٤ menjadi 24', () => {
     tampilkan();
-    const kepala = kotak('Asal masalah');
+    const kepala = kotak('Ashl');
     expect(screen.queryByText(/hanya menerima bilangan bulat/)).toBeNull();
     for (const ditolak of ['/', ',', '½', '1/8']) {
       fireEvent.change(kepala, { target: { value: ditolak } });
@@ -300,7 +300,7 @@ describe('TabelLatihan — dzawil arham (tanzil)', () => {
     expect(within(kotakKursi).getAllByRole('option').map(opsi => (opsi as HTMLOptionElement).value).sort()).toEqual(['', 'SAUDARA_KANDUNG', 'SAUDARA_SEBAPAK', 'SAUDARA_SEIBU']);
     pilihKe('A1', 'Didudukkan sebagai', 'SAUDARA_KANDUNG'); pilihKe('A2', 'Didudukkan sebagai', 'SAUDARA_SEIBU'); pilihKe('A3', 'Didudukkan sebagai', 'SAUDARA_SEBAPAK');
     pilihKe('A1', 'Bagian perantara', 'Ashabah'); pilihKe('A2', 'Bagian perantara', '1/6'); pilihKe('A3', 'Bagian perantara', 'Terhalang');
-    ketik('Asal masalah', '6'); ketik('Asal masalah A1', '5'); ketik('Asal masalah A2', '1');
+    ketik('Ashl', '6'); ketik('Ashl A1', '5'); ketik('Ashl A2', '1');
     periksa();
     expect(screen.getByText('Benar semua.')).toBeTruthy();
   });

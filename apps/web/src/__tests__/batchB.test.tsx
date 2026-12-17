@@ -108,19 +108,19 @@ describe('kartu "Anak dari Anak laki-laki 2" di kanvas (B1, B3, B4)', () => {
   it('pertanyaan hamil umum menyebut calon yang belum punya kartu', () => {
     const { kasus, anak2, cucu } = skenarioPemilik();
     bukaKartuAnak({ ...kasus, belumDiisi: [cucu] }, anak2);
-    expect(screen.getByText('Waktu Anak laki-laki 2 meninggal, apakah Istri 1 almarhum atau Istri 2 almarhum sedang hamil?')).toBeTruthy();
+    expect(screen.getByText('Waktu Anak laki-laki 2 wafat, apakah Istri 1 almarhum atau Istri 2 almarhum sedang hamil?')).toBeTruthy();
   });
 });
 
 describe('pohon kecil kisah harta (B5)', () => {
-  it('memakai kelas simpul pohon samping, keterangan meninggal sebagai elemen sesudah nama, dan lebar kartu', () => {
+  it('memakai kelas simpul pohon samping, keterangan wafat sebagai elemen sesudah nama, dan lebar kartu', () => {
     const { kasus, anak2 } = skenarioPemilik();
     const babak = babakKisah(kasus).find(b => b.idMayit === anak2)!;
     const { container } = render(<BabakKisah kasus={kasus} babak={babak} ubah={() => undefined} kirim={() => undefined} terbuka={false} saatBuka={() => undefined} saatTutup={() => undefined} />);
     expect(container.querySelector('.node-orang.orang')).toBeNull();
     const pewaris = container.querySelector('.node-orang.meninggal')!;
     expect(pewaris.querySelector('b')!.textContent).toBe('Almarhum');
-    expect(pewaris.querySelector('.peran-node')!.textContent).toBe('meninggal sebelum almarhum');
+    expect(pewaris.querySelector('.peran-node')!.textContent).toBe('wafat sebelum almarhum');
     expect(container.querySelector(`[data-orang="${anak2}"]`)!.className).toContain('simpul-pemilik');
     expect(container.querySelector('.mini-pohon .pohon')).toBeTruthy();
   });
