@@ -414,7 +414,7 @@ function HasilOkLayar({ kasus, idSesi, tujuan, kirim, saatDikerjakan, soal, urut
           {!adalahBelajar && (
             <div className="kanan-bilah">
               {!hanyaBaca && <span className="status-simpan" role="status">{jamSimpan ? <><Ikon nama="benar" ukuran={14} />{labelSimpan(jamSimpan)}</> : labelSimpan(null)}</span>}
-              <span className={hero.ditahan ? 'status-hero tahan' : 'status-hero'}><i />{hartaKosong && !hero.ditahan ? t('hasil.status_menunggu_harta') : hero.status}</span>
+              <span className={hero.ditahan ? 'status-hero tahan' : 'status-hero'}><i />{hartaKosong && !hero.ditahan && !kasus.hartaDilewati ? t('hasil.status_menunggu_harta') : hero.status}</span>
               {!hanyaBaca && <button type="button" className="tautan-hero" onClick={() => setLembarTerbuka(true)}><Ikon nama="bagikan" ukuran={18} />{t('umum.bagikan')}</button>}
             </div>
           )}
@@ -453,7 +453,7 @@ function HasilOkLayar({ kasus, idSesi, tujuan, kirim, saatDikerjakan, soal, urut
                   <small>{kamu.rincian ?? <>{pecahanTeks(kamu.saham, ringkasan.penyebut, pengaturan.bentuk)} · {persenTeks(kamu.saham, ringkasan.penyebut)}</>}</small>
                 </button>
               )}
-              {ubinHero(ringkasan, sembunyiNominal, hartaKosong).map(ubin => (
+              {ubinHero(ringkasan, sembunyiNominal, hartaKosong, !!kasus.hartaDilewati).map(ubin => (
                 <div key={ubin.label} className={ubin.tahan ? 'uh tahan' : ubin.lebar ? 'uh lebar' : 'uh'}><span className="lbl">{ubin.label}</span><b>{ubin.nilai}</b>{ubin.kecil && <small>{ubin.kecil}</small>}</div>
               ))}
             </div>
@@ -633,7 +633,7 @@ function teksHero(ringkasan: RingkasanHasil, daftarMayit: string[], namaPewaris:
 }
 
 /** Dua ubin kecil di hero (selain "Bagianmu"), menurut jenis kasus. */
-function ubinHero(ringkasan: RingkasanHasil, sembunyi: boolean, hartaKosong: boolean): Array<{ label: string; nilai: string; kecil?: string; tahan?: boolean; lebar?: boolean }> {
+function ubinHero(ringkasan: RingkasanHasil, sembunyi: boolean, hartaKosong: boolean, hartaDilewati: boolean): Array<{ label: string; nilai: string; kecil?: string; tahan?: boolean; lebar?: boolean }> {
   const uang = (nilai: bigint) => (sembunyi ? t('hitung.rp') : formatRupiahRingkas(nilai));
   const daftarNama = (daftar: Array<{ nama: string }>) => daftar.map(orang => orang.nama).join(', ');
   const ditahan = ringkasan.ditahan;
@@ -652,7 +652,7 @@ function ubinHero(ringkasan: RingkasanHasil, sembunyi: boolean, hartaKosong: boo
   }
   // Ubin lebar penuh: nominal utuh seperti mockup (bukan ringkas).
   // Harta 0 bukan "disembunyikan demi privasi": katakan belum diisi (HSL-016).
-  if (hartaKosong) return [{ label: t('hasil.harta_dibagi'), nilai: t('hasil.harta_belum_diisi'), kecil: t('hasil.harta_belum_diisi_ket'), lebar: true }];
+  if (hartaKosong) return [{ label: t('hasil.harta_dibagi'), nilai: t('hasil.harta_belum_diisi'), kecil: t(hartaDilewati ? 'hasil.nominal_tidak_dihitung' : 'hasil.harta_belum_diisi_ket'), lebar: true }];
   return [{ label: t('hasil.harta_dibagi'), nilai: sembunyi ? t('hitung.rp') : formatRupiah(ringkasan.tirkah.bersih), kecil: t('hasil.sudah_bersih_utang_wasiat'), lebar: true }];
 }
 

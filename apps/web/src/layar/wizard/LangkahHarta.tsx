@@ -27,16 +27,19 @@ export function LangkahHarta({ kasus, ubah, tandaiKurang = false }: Props) {
     setKetukan(sebelumnya => ({ kali: (sebelumnya?.kali ?? 0) + 1, tambahan: nilai, total }));
     aturTotal(total);
   };
+  // Mengisi atau mengosongkan harta membatalkan pilihan "lewati": harta 0 lagi berarti belum diisi.
   const aturTotal = (kotor: bigint) => ubah(k => {
-    const { rincianHarta: _rincian, ...tanpaRincian } = k;
+    const { rincianHarta: _rincian, hartaDilewati: _lewati, ...tanpaRincian } = k;
     return { ...tanpaRincian, tirkah: { ...k.tirkah, kotor } };
   });
   const aturRincian = (kategori: KategoriHarta, jumlah: bigint) => ubah(k => {
+    const { hartaDilewati: _lewati, ...tanpaLewati } = k;
     const rincianHarta = { ...k.rincianHarta, [kategori]: jumlah };
     if (jumlah === 0n) delete rincianHarta[kategori];
     const kotor = Object.values(rincianHarta).reduce((total, nilai) => total + nilai, 0n);
-    return { ...k, rincianHarta, tirkah: { ...k.tirkah, kotor } };
+    return { ...tanpaLewati, rincianHarta, tirkah: { ...k.tirkah, kotor } };
   });
+  const lewatiHarta = () => ubah(k => ({ ...k, hartaDilewati: true }));
 
   // Total yang sudah diisi tidak boleh tampak utuh tetapi kolomnya kosong: ia ditaruh di "Lainnya" sampai dirinci (LAB-064).
   const pindahKeRinci = () => {
@@ -90,6 +93,9 @@ export function LangkahHarta({ kasus, ubah, tandaiKurang = false }: Props) {
 
         <p className="catatan-info">{t('hitung.harta_dalam_rupiah')}</p>
         <p className="catatan-info">{TEKS_HARTA.gonoGini}</p>
+        {kasus.tirkah.kotor <= 0n && (kasus.hartaDilewati
+          ? <p className="catatan-info" role="status">{t('hitung.harta_dilewati_info')}</p>
+          : <button type="button" className="tautan-teks" onClick={lewatiHarta}>{t('hitung.lewati_harta')}</button>)}
       </section>
 
     </>

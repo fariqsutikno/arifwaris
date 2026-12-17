@@ -60,6 +60,8 @@ export interface Kasus {
   kelompokDijawab?: Record<IdOrang, Kelompok[]>;
   /** Baris hasil penghitung yang keadaannya belum dipilih. Khusus UI. */
   belumDiisi?: IdOrang[];
+  /** Pengguna sengaja melewati harta (hanya ingin pecahan): harta 0 tidak lagi menahan wizard. Khusus UI. */
+  hartaDilewati?: true;
   /** Jangkar diri; undefined = belum dijawab, null = mengisi untuk orang lain. Tidak ikut dibagikan. */
   saya?: IdOrang | null;
   waktu?: Record<IdOrang, { wafat?: TanggalKira; lahir?: TanggalKira }>;
@@ -247,6 +249,10 @@ function bacaTambahanV4(objek: Record<string, unknown>, graf: GrafKeluarga): Par
     hasil.kelompokDijawab = isi as Record<IdOrang, Kelompok[]>;
   }
   if (objek.belumDiisi !== undefined) hasil.belumDiisi = bacaDaftarOrang(objek.belumDiisi, graf);
+  if (objek.hartaDilewati !== undefined) {
+    if (objek.hartaDilewati !== true) throw salah();
+    hasil.hartaDilewati = true;
+  }
   if (objek.urutanDijawab !== undefined) hasil.urutanDijawab = bacaDaftarOrang(objek.urutanDijawab, graf);
   if (objek.saya !== undefined) {
     if (objek.saya !== null && !adaDiGraf(objek.saya)) throw salah();

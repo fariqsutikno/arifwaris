@@ -33672,6 +33672,27 @@
    "id": "{label} (dari {mayit})",
    "ar": null,
    "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.lewati_harta",
+   "halaman": "hitung",
+   "id": "Lewati, tampilkan pecahan saja",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.harta_dilewati_info",
+   "halaman": "hitung",
+   "id": "Harta dilewati. Hasil hanya menampilkan pecahan; isi harta kapan saja untuk melihat rupiah.",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hasil.nominal_tidak_dihitung",
+   "halaman": "hasil",
+   "id": "Nominal tidak dihitung karena harta belum diisi.",
+   "ar": null,
+   "versiTerbit": 873
   }
  ]
 }

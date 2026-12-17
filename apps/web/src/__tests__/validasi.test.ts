@@ -2,7 +2,7 @@ import { expect, it } from 'vitest';
 import { hitungIsian, tambahAhliWaris } from '../checklist';
 import { jawabHalLain } from '../halLain';
 import { isiBarisTetap, jawabAdaTidak, jawabKamu, slotTetap } from '../isianBagian';
-import { kasusBaru, type Kasus } from '../kasus';
+import { dariJson, kasusBaru, keJson, type Kasus } from '../kasus';
 import { bagianLengkap, daftarBagian } from '../kelompok';
 import { alasanBelumLengkap, langkahTerjauh, LANGKAH_HASIL } from '../layar/wizard/validasi';
 import { labelMayit, tandaiWafatSebelumDibagi } from '../latihan';
@@ -20,6 +20,14 @@ it('harta harus lebih dari 0', () => {
   expect(alasanBelumLengkap(kasus, 2)).toMatch(/harta/i);
   expect(langkahTerjauh(kasus)).toBe(2);
   expect(alasanBelumLengkap(denganHarta(kasus, 1n), 2)).toBeNull();
+});
+
+it('harta 0 yang sengaja dilewati tidak menahan wizard, dan tersimpan lewat berkas (LAB-019)', () => {
+  const kasus = { ...kasusBaru('L', 'latihan'), hartaDilewati: true as const };
+  expect(alasanBelumLengkap(kasus, 2)).toBeNull();
+  expect(langkahTerjauh(kasus)).toBe(3);
+  const baca = dariJson(keJson(kasus));
+  expect(baca.berhasil && baca.kasus.hartaDilewati).toBe(true);
 });
 
 it('minimal satu ahli waris sebelum lanjut dari langkah 3', () => {

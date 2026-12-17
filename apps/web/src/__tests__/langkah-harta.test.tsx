@@ -106,3 +106,12 @@ it('LAB-064: pindah ke rinci membawa total yang sudah ada ke "Lainnya", bukan ko
   fireEvent.change(screen.getByLabelText('Tabungan dan kas'), { target: { value: '30000000' } });
   expect(terakhir.tirkah.kotor).toBe(130_000_000n);
 });
+
+it('tautan "Lewati" menandai harta dilewati; mengisi harta membatalkannya [LAB-019]', () => {
+  render(<Uji Langkah={LangkahHarta} awal={kasusBaru('L')} />);
+  fireEvent.click(screen.getByRole('button', { name: 'Lewati, tampilkan pecahan saja' }));
+  expect(terakhir.hartaDilewati).toBe(true);
+  expect(screen.queryByRole('button', { name: 'Lewati, tampilkan pecahan saja' })).toBeNull();
+  fireEvent.change(screen.getByLabelText('Total tirkah'), { target: { value: '1000' } });
+  expect(terakhir.hartaDilewati).toBeUndefined();
+});
