@@ -535,7 +535,8 @@ Format baris selesai: `- [x] Txxx ... — commit abc1234 · cek: #/rute langkah 
   Selesai: 39e2be2a · cek: #/belajar kartu modul: jeda animasi maksimal 0,8 s (dulu sampai >1,3 s); 1200 px dengan AMIN terbuka tidak ada tumpang tindih (menu utama bisa digulir di header); #/rujukan 360/390: kotak cari tidak melewati tepi (box-sizing). Tanpa kunci diksi.
 - [x] T141a Layar penuh pohon di 360 / Hero Beranda, 360 → 1440 — VIS-020, VIS-022
   Selesai: 9a3dfb0b (VIS-020), 39e2be2a (VIS-022) · cek: Beranda h1 satu klem clamp(32px,5vw+8px,56px), tanpa lompatan turun di 560→561. Tanpa kunci diksi.
-- [ ] T141b VIS-021 Seluruh layout: 24 kueri media tanpa skala (usul tiga titik 560/900/1200 dalam satu berkas). Refactor besar lintas CSS, kerjakan terpisah.
+- [!] T141b VIS-021 Seluruh layout: 24 kueri media tanpa skala (usul tiga titik 560/900/1200 dalam satu berkas). Refactor besar lintas CSS, kerjakan terpisah.
+  Keputusan: menyatukan 27 kueri max-width:560 dan puluhan titik lain (480/600/640/720/760/820/860/900/980/1099/1100) ke tiga titik mengubah tata letak di setiap layar dan menyentuh latihan.css/tabelLatihan.css (area Latihan, dilarang). Setuju dikerjakan setelah Latihan selesai didesain, bertahap per berkas dengan tangkapan layar 360/390/768/1200?
 - [x] T142 Pelampung "Nemu masalah? Laporkan" (.dok-lapor / Materi, nomor bagian ("01", "02", "03"…) / Beranda (kartu contoh hidup) dan Lab (hero),  — VIS-023, VIS-024, VIS-025
   Selesai: 39e2be2a · cek: ≥1100 px tautan Laporkan 14 px, tinggi 44, opasitas penuh; Materi nomor bagian pakai --aksen-tua (kontras ≥4,5:1); avatar netral (WARNA_NETRAL) digelapkan supaya huruf putih ≥4,5:1; avatar contoh sudah memakai palet gelap (pastel hanya pada pita bagian tanpa teks). Tanpa kunci diksi.
 - [x] T143 Beranda (pilih contoh), Materi (peta bab dan  / Penggulir horizontal / Semua layar, tepi atas (390) — VIS-026, VIS-027, VIS-028
