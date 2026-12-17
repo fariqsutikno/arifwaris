@@ -60,3 +60,18 @@ describe('narasiSuara', () => {
     });
   });
 });
+
+describe('ucapkan jeda/lanjut (HSL-077)', () => {
+  it('jeda menahan mesin tanpa membatalkan, lanjut meneruskan', () => {
+    const mesin = { speak: vi.fn(), cancel: vi.fn(), pause: vi.fn(), resume: vi.fn(), getVoices: () => [] };
+    vi.stubGlobal('window', { speechSynthesis: mesin, setTimeout, clearTimeout });
+    vi.stubGlobal('SpeechSynthesisUtterance', class { constructor(public text: string) {} });
+    const ucapan = ucapkan('Satu kalimat.', 1, () => undefined);
+    mesin.cancel.mockClear();
+    ucapan.jeda(); ucapan.lanjut();
+    expect(mesin.pause).toHaveBeenCalledOnce();
+    expect(mesin.resume).toHaveBeenCalled();
+    expect(mesin.cancel).not.toHaveBeenCalled();
+    ucapan(); vi.unstubAllGlobals();
+  });
+});

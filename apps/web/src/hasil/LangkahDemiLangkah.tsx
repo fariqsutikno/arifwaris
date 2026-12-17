@@ -8,7 +8,7 @@ import { useKembalikanFokus } from '../ui/fokus';
 import { createPortal } from 'react-dom';
 import { keTeksBiasa, type Linimasa } from '@waris/explain';
 import { Ikon } from '../ui/Ikon';
-import { lamaBacaMs, ucapkan, useAdaSuaraIndonesia } from './narasiSuara';
+import { lamaBacaMs, ucapkan, useAdaSuaraIndonesia, type Ucapan } from './narasiSuara';
 import { tutupRupiah } from './tutupRupiah';
 import { TabelLangkah } from './TabelLangkah';
 import { DialogKonfirmasi } from '../ui/Dialog';
@@ -89,6 +89,14 @@ export function LangkahDemiLangkah({ linimasa: linimasaAsli, babak, ringkasanAkh
   }, [linimasa, urutan, indeks, semua, dataPeran, setLangkah]);
   useEffect(() => () => setLangkah(null), [setLangkah]);
 
+  const ucapanDitahan = useRef<{ indeks: number; kecepatan: number; ucapan: Ucapan } | null>(null);
+  const bermainKini = useRef(bermain); bermainKini.current = bermain;
+  const indeksKini = useRef(indeks); indeksKini.current = indeks;
+  const kecepatanKini = useRef(kecepatan); kecepatanKini.current = kecepatan;
+  // Pindah langkah/keluar dari Sinema: ucapan yang masih ditahan harus dihentikan.
+  useEffect(() => () => ucapanDitahan.current?.ucapan(), []);
+  useEffect(() => { if (ucapanDitahan.current && (ucapanDitahan.current.indeks !== indeks || !sinema)) { ucapanDitahan.current.ucapan(); ucapanDitahan.current = null; } }, [indeks, sinema]);
+
   // Putar otomatis: bacakan narasi (atau tunggu lama baca bila tak ada suara Indonesia), jeda, lanjut ke langkah berikut.
   useEffect(() => {
     // HSL-098: film berhenti selama panel Lainnya atau lapisan Pohon/Tabel terbuka, lanjut (dari awal langkah itu) saat ditutup.
@@ -98,12 +106,21 @@ export function LangkahDemiLangkah({ linimasa: linimasaAsli, babak, ringkasanAkh
     const lanjutkan = () => {
       jedaBerikut = window.setTimeout(() => (terakhir ? setBermain(false) : setIndeks(nilai => nilai + 1)), JEDA_ANTAR_LANGKAH_MS / kecepatan);
     };
-    let batalUcap: (() => void) | undefined;
+    let batalUcap: Ucapan | undefined;
     let tungguBaca = 0;
+    // HSL-077: Jeda lalu Putar di langkah yang sama meneruskan ucapan dari titik berhenti, bukan mengulang dari awal.
+    const ditahan = ucapanDitahan.current;
+    ucapanDitahan.current = null;
+    if (ditahan && ditahan.indeks === indeks && ditahan.kecepatan === kecepatan) { batalUcap = ditahan.ucapan; batalUcap.lanjut(); }
     // Rekaman bisu (tangkapan tab tak membawa suara), jadi saat merekam tak ada narasi yang diucapkan; lama tiap langkah = lama baca.
-    if (suaraNyala && adaSuara && !merekam) batalUcap = ucapkan(teks, kecepatan, lanjutkan);
+    else if (suaraNyala && adaSuara && !merekam) batalUcap = ucapkan(teks, kecepatan, lanjutkan);
     else tungguBaca = window.setTimeout(lanjutkan, lamaBacaMs(teks, kecepatan));
-    return () => { batalUcap?.(); window.clearTimeout(tungguBaca); window.clearTimeout(jedaBerikut); };
+    return () => {
+      window.clearTimeout(tungguBaca); window.clearTimeout(jedaBerikut);
+      // Hanya menekan Jeda (langkah, kecepatan, dan sumber suara tetap) yang menahan ucapan; selainnya dibatalkan.
+      if (batalUcap && !bermainKini.current && indeksKini.current === indeks && kecepatanKini.current === kecepatan) { batalUcap.jeda(); ucapanDitahan.current = { indeks, kecepatan, ucapan: batalUcap }; }
+      else batalUcap?.();
+    };
   }, [sinema, bermain, indeks, kecepatan, suaraNyala, adaSuara, merekam, lainnyaTerbuka, lapisan, linimasa, posisi.tahap, posisi.langkah, terakhir]);
 
   // HSL-124: melangkah manual (Lanjut, Kembali, panah, lompat tahap) juga dibacakan bila suara nyala; saat memutar, efek di atas yang mengucap.

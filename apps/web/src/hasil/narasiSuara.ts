@@ -29,18 +29,24 @@ export const teksUcapan = (teks: string): string =>
 const mesin = (): SpeechSynthesis | undefined => (typeof window === 'undefined' ? undefined : window.speechSynthesis);
 const suaraIndonesia = (): SpeechSynthesisVoice | undefined => mesin()?.getVoices().find(suara => suara.lang.toLowerCase().startsWith('id'));
 
-/** `saatSelesai` dipanggil sekali: saat ucapan tuntas, saat mesin suara melapor galat (menunggu selama lama baca), atau saat batas cadangan habis. Dibatalkan = tak dipanggil. Mengembalikan pembatal. */
-export function ucapkan(teks: string, kecepatan: number, saatSelesai: () => void): () => void {
+export type Ucapan = (() => void) & { jeda: () => void; lanjut: () => void };
+
+/** `saatSelesai` dipanggil sekali: saat ucapan tuntas, saat mesin suara melapor galat (menunggu selama lama baca), atau saat batas cadangan habis. Dibatalkan = tak dipanggil. Mengembalikan pembatal yang juga bisa `jeda()` / `lanjut()` (HSL-077: sisa ucapan dipertahankan). */
+export function ucapkan(teks: string, kecepatan: number, saatSelesai: () => void): Ucapan {
   const suara = suaraIndonesia();
   // HSL-114: suara jaringan Chrome berhenti sekitar 15 detik tanpa `onend`, jadi teks panjang diucapkan per kalimat, masing-masing dengan batas cadangan sendiri.
   const kalimat = teksUcapan(teks).split(/(?<=[.!?])\s+/).filter(Boolean);
   let batal = false;
   let waktu = 0;
+  let batasCadanganMs = 0;
+  let berikutKini: () => void = () => undefined;
   const selesai = () => { window.clearTimeout(waktu); if (!batal) { batal = true; saatSelesai(); } };
   const ucapkanKe = (urut: number) => {
     if (urut >= kalimat.length) { selesai(); return; }
     const bacaMs = lamaBacaMs(kalimat[urut]!, kecepatan);
     const berikut = () => { window.clearTimeout(waktu); if (!batal) ucapkanKe(urut + 1); };
+    berikutKini = berikut;
+    batasCadanganMs = bacaMs * BATAS_UCAPAN_KALI_BACA;
     // HSL-071: galat mesin suara tak boleh menjatuhkan layar; turun ke menunggu lama baca.
     try {
       const ucapan = new SpeechSynthesisUtterance(kalimat[urut]);
@@ -49,16 +55,25 @@ export function ucapkan(teks: string, kecepatan: number, saatSelesai: () => void
       if (suara) ucapan.voice = suara;
       ucapan.onend = berikut;
       ucapan.onerror = () => { if (!batal) { window.clearTimeout(waktu); waktu = window.setTimeout(berikut, bacaMs); } };
-      waktu = window.setTimeout(berikut, bacaMs * BATAS_UCAPAN_KALI_BACA);
+      waktu = window.setTimeout(berikut, batasCadanganMs);
       mesin()!.speak(ucapan);
     } catch {
       window.clearTimeout(waktu);
       waktu = window.setTimeout(berikut, bacaMs);
     }
   };
-  try { mesin()!.cancel(); } catch { /* lanjut: ucapkanKe turun ke lama baca */ }
+  try { mesin()!.cancel(); mesin()!.resume(); /* pause() sebelumnya bisa membuat antrean baru ikut tertahan */ } catch { /* lanjut: ucapkanKe turun ke lama baca */ }
   ucapkanKe(0);
-  return () => { batal = true; window.clearTimeout(waktu); try { mesin()?.cancel(); } catch { /* sudah dibatalkan */ } };
+  const batalkan = () => { batal = true; window.clearTimeout(waktu); try { mesin()?.cancel(); } catch { /* sudah dibatalkan */ } };
+  // Jeda menahan mesin dan batas cadangan; lanjut menyalakan keduanya lagi (kalimat yang sedang diucapkan diteruskan dari titik berhenti).
+  const jeda = () => { window.clearTimeout(waktu); try { mesin()?.pause(); } catch { /* tanpa jeda: lanjut mengulang */ } };
+  const lanjut = () => {
+    if (batal) return;
+    try { mesin()?.resume(); } catch { /* abaikan */ }
+    window.clearTimeout(waktu);
+    waktu = window.setTimeout(berikutKini, batasCadanganMs);
+  };
+  return Object.assign(batalkan, { jeda, lanjut });
 }
 
 export function useAdaSuaraIndonesia(): boolean {
