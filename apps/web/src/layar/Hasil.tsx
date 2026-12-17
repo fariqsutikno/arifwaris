@@ -652,7 +652,7 @@ function ubinHero(ringkasan: RingkasanHasil, sembunyi: boolean, hartaKosong: boo
   }
   // Ubin lebar penuh: nominal utuh seperti mockup (bukan ringkas).
   // Harta 0 bukan "disembunyikan demi privasi": katakan belum diisi (HSL-016).
-  if (hartaKosong) return [{ label: t('hasil.harta_dibagi'), nilai: t('hasil.harta_belum_diisi'), kecil: t(hartaDilewati ? 'hasil.nominal_tidak_dihitung' : 'hasil.harta_belum_diisi_ket'), lebar: true }];
+  if (hartaKosong) return [{ label: t('hasil.harta_dibagi'), nilai: t('hasil.harta_belum_diisi'), kecil: hartaDilewati ? t('hasil.nominal_tidak_dihitung') : t('hasil.harta_belum_diisi_ket'), lebar: true }];
   return [{ label: t('hasil.harta_dibagi'), nilai: sembunyi ? t('hitung.rp') : formatRupiah(ringkasan.tirkah.bersih), kecil: t('hasil.sudah_bersih_utang_wasiat'), lebar: true }];
 }
 
