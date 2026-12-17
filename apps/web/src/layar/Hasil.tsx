@@ -32,7 +32,7 @@ import { ModalOrang } from '../hasil/ModalOrang';
 import { LembarBagikan } from '../hasil/LembarBagikan';
 import { ModalUbahHarta } from '../hasil/ModalUbahHarta';
 import { ModalUbahJumlah } from '../hasil/ModalUbahJumlah';
-import { KelompokMeninggal, KotakYangDibagi, TabelMunasakhatKitab, UbinUrutanPembagian } from '../hasil/Munasakhat';
+import { KartuBabak, KelompokMeninggal, KotakYangDibagi, TabelMunasakhatKitab, UbinUrutanPembagian } from '../hasil/Munasakhat';
 import { rantaiMunasakhat } from '../hasil/munasakhat';
 import { lengkapiPenerimaMunasakhat } from '../hasil/penerimaMunasakhat';
 import { Pohon } from '../hasil/Pohon';
@@ -529,6 +529,7 @@ function HasilOkLayar({ kasus, idSesi, tujuan, kirim, saatDikerjakan, soal, urut
               saatPutar={bolehAliran ? () => setPutaranAliran(putaranAliran + 1) : undefined} />
             {!sedangMenebak && <div className="panel-tabel-hasil">
               <h3 id="judul-tabel-faraidh" className="judul-panel">{umumRantai ? t('hasil.munasakhat.tabel_munasakhat') : ringkasan.taqdir ? t('hasil.ditahan.tabel_kemungkinan') : ringkasan.gharqa ? t('hasil.gharqa.tabel_per_harta') : t('hitung.tabel_faraidh')}</h3>
+              {umumRantai && <KartuBabak graf={kasus.graf} ringkasan={ringkasan} rantai={rantai!.langkah} />}
               <p className="petunjuk-geser">{t('hasil.geser_tabel')}</p>
               <div className="wadah-tabel">{tabel}</div>
             </div>}
@@ -628,7 +629,8 @@ function teksHero(ringkasan: RingkasanHasil, daftarMayit: string[], namaPewaris:
     // Selain Syafi'i sebagian titik bersumber nukilan sekunder, jadi "Pasti" terlalu kuat (HSL-009).
     status: madzhab === 'syafii' ? t('hasil.status_pasti') : t('hasil.status_sesuai_madzhab', { nama: namaMadzhab(madzhab) }), ditahan: false,
     judul: namaPewaris ? t('hasil.pembagian_harta_nama', { nama: namaPewaris }) : t('hitung.nah_ini_pembagiannya'),
-    kalimat: t('hasil.menurut_madzhab_dibagi', { nama: namaMadzhab(madzhab), jumlah: angka(String(ringkasan.penerima.length)) }),
+    kalimat: t('hasil.menurut_madzhab_dibagi', { nama: namaMadzhab(madzhab), jumlah: angka(String(ringkasan.penerima.length)) })
+      + (daftarMayit.length > 1 ? ` ${t('hasil.munasakhat.melalui_babak', { jumlah: angka(String(daftarMayit.length)) })}` : ''),
   };
 }
 

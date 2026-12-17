@@ -33742,6 +33742,27 @@
    "id": "Baitul mal tidak berjalan sesuai syariat → radd",
    "ar": null,
    "versiTerbit": 873
+  },
+  {
+   "kunci": "hasil.munasakhat.melalui_babak",
+   "halaman": "hasil",
+   "id": "Harta ini dibagi melalui {jumlah} babak.",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hasil.munasakhat.kartu_babak",
+   "halaman": "hasil",
+   "id": "Babak {nomor}",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hasil.munasakhat.kartu_babak_wafat",
+   "halaman": "hasil",
+   "id": "Wafat: {nama}",
+   "ar": null,
+   "versiTerbit": 873
   }
  ]
 }

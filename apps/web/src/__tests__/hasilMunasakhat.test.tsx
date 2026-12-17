@@ -20,6 +20,13 @@ function kasusBerlapis(): Kasus {
 }
 
 describe('hasil munasakhat', () => {
+  it('PRK-012: kalimat hero menyebut jumlah babak dan tiap babak punya kartu ringkas', () => {
+    render(<Hasil kasus={kasusBerlapis()} idSesi="uji-munasakhat-babak" tujuan="hitung" kirim={() => {}} />);
+    expect(screen.getByText(/dibagi melalui 2 babak/)).toBeTruthy();
+    expect(screen.getByText('Babak 1')).toBeTruthy();
+    expect(screen.getByText(/Wafat: Budi/)).toBeTruthy();
+  });
+
   it('rantai: kolom jami\'ah terakhir sama dengan engine, harta mengalir ke mayit kedua lalu diteruskan', () => {
     const kasus = kasusBerlapis();
     const tampil = jalankan(kasus);

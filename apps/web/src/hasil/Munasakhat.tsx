@@ -34,6 +34,23 @@ export function KotakYangDibagi({ graf, ringkasan }: { graf: GrafKeluarga; ringk
   );
 }
 
+/** Ringkasan tiap babak di atas tabel; ketukan menggulir ke "Urutan pembagian" tempat rinciannya (PRK-012). */
+export function KartuBabak({ graf, ringkasan, rantai }: Omit<Umum, 'sembunyiNominal'>) {
+  const keUrutan = () => document.getElementById('judul-urutan')?.scrollIntoView({ block: 'start', behavior: 'smooth' });
+  return (
+    <ol className="kartu-babak">
+      {rantai.map((langkah, indeks) => (
+        <li key={langkah.mayit}>
+          <button type="button" onClick={keUrutan}>
+            <small>{t('hasil.munasakhat.kartu_babak', { nomor: angka(String(indeks + 1)) })}</small>
+            <b>{t('hasil.munasakhat.kartu_babak_wafat', { nama: namaDi(graf, ringkasan, langkah.mayit) })}</b>
+          </button>
+        </li>
+      ))}
+    </ol>
+  );
+}
+
 export function KelompokMeninggal({ graf, ringkasan, rantai, sembunyiNominal, saatPilih }: Umum & { saatPilih: (id: IdOrang) => void }) {
   const meninggal = rantai.slice(1);
   if (!meninggal.length) return null;
