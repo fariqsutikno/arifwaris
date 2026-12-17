@@ -47,10 +47,10 @@ describe('Bandingkan madzhab di Hasil biasa (HSL-004)', () => {
     expect(screen.queryByRole('dialog', { name: 'Kata madzhab lain' })).toBeNull();
   });
 
-  it('radd (anak perempuan + ibu): kolom Syafi\'i terisi, tiga madzhab lain \'Belum didukung\' (T030)', () => {
+  it('radd (anak perempuan + ibu): Syafi\'i, Hanbali, Hanafi terisi, Maliki \'Belum didukung\' (T030, T278)', () => {
     const dialog = buka(buat(['ANAK_PR', 'IBU'], { kotor: 12_000_000n, tajhiz: 0n, hutang: 0n, wasiat: 0n }));
-    expect(within(dialog).getAllByText('Belum didukung')).toHaveLength(3 * 2);
-    expect(within(dialog).getByText('Madzhab Hanbali, Hanafi, dan Maliki belum bisa menghitung kasus ini.')).toBeTruthy();
+    expect(within(dialog).getAllByText('Belum didukung')).toHaveLength(1 * 2);
+    expect(within(dialog).getByText('Madzhab Maliki belum bisa menghitung kasus ini.')).toBeTruthy();
   });
 
   it('kasus yang sama di keempat madzhab: dijelaskan, bukan dialog pilih satu', () => {

@@ -167,3 +167,38 @@ describe('T032 (HSL-008): kakek bersama ibu / ibunya ayah', () => {
     expect(hitung(denganRuleset(input(graf), 'hanafi'))).toMatchObject({ status: 'TIDAK_DIDUKUNG', refs: ['R04-6'] });
   });
 });
+
+// T278: radd [HNB]/[HNF] = [SYF] default (sebanding fardh, kecuali pasangan). Mughni 6/295–296; Mabsuth 29/192–193.
+describe('K09-1 radd [HNB]/[HNF]', () => {
+  const ibu = p('IBU', 'P');
+  const grafAnakPrIbu = {
+    idPewaris: 'PW',
+    orang: { PW: p('PW', 'L', { statusHidup: 'wafat', idIbu: 'IBU' }), IBU: ibu, AP: p('AP', 'P', { idAyah: 'PW' }) },
+    pernikahan: [],
+  };
+  // Contoh Mabsuth 29/193: suami, ibu, anak pr → 16 (suami 4, anak pr 9, ibu 3).
+  const grafSuamiIbuAnakPr = {
+    idPewaris: 'PW',
+    orang: { PW: p('PW', 'P', { statusHidup: 'wafat', idIbu: 'IBU' }), IBU: ibu, SU: p('SU', 'L'), AP: p('AP', 'P', { idIbu: 'PW' }) },
+    pernikahan: [{ idSuami: 'SU', idIstri: 'PW', status: 'utuh' as const }],
+  };
+  for (const [nama, graf, harapan] of [
+    ['anak pr + ibu → 4', grafAnakPrIbu, { AP: 3n, IBU: 1n }],
+    ['suami + ibu + anak pr → 16', grafSuamiIbuAnakPr, { SU: 4n, AP: 9n, IBU: 3n }],
+  ] as const) {
+    for (const ruleset of ['hanbali', 'hanafi'] as const) {
+      test(`${ruleset}: ${nama}, sama dengan [SYF]`, () => {
+        const hasil = hitung(denganRuleset(input(graf), ruleset));
+        if (hasil.status !== 'OK') throw new Error(JSON.stringify(hasil));
+        periksaInvarian(graf, hasil);
+        const syafii = hitung(input(graf));
+        if (syafii.status !== 'OK') throw new Error('syafii');
+        expect(hasil.tabel).toEqual(syafii.tabel);
+        for (const [id, saham] of Object.entries(harapan)) expect(hasil.tabel.baris.find(b => b.anggota.includes(id))!.perOrang[id]!.saham).toBe(saham);
+      });
+    }
+  }
+  test('maliki: radd tetap TIDAK_DIDUKUNG', () => {
+    expect(hitung(denganRuleset(input(grafAnakPrIbu), 'maliki')).status).toBe('TIDAK_DIDUKUNG');
+  });
+});

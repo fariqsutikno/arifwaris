@@ -45,7 +45,7 @@ Sumber tunggal untuk ruleset overlay. **[SYF]** = default dan dasar; [HNB], [HNF
 | K05-1 | Urutan jihah; kakek vs saudara | kakek sejajar saudara | = [SYF] — «مذهب أبي عبد الله في الجد قول زيد بن ثابت... قاسمهم الجد بمنزلة أخ» (Mughni 6/309 · shamela:8463/2631) | kakek = ayah, menghijab saudara (Mabsuth 29/180 · shamela:5423/5937) | = [SYF] — «فإنه يأخذ معهم الأفضل من الثلث أو المقاسمة لهم» ('Iqd 3/1245 · shamela:14594/1243) | 05, 08 |
 | K05-2 | Furudh dalam wala' | tidak ada | ayah mu'tiq 1/6, sisanya untuk anak lk mu'tiq — «فلأبي معتقه السدس وما بقي فللابن» (nash Ahmad; Mughni 6/429 · shamela:8463/2751) | tidak ada — semua untuk anak lk mu'tiq (Mabsuth 30/39 · shamela:5423/6007; Abu Yusuf akhir: ayah 1/6, marjuh) | tidak ada — semua untuk anak lk mu'tiq: «الْمِيرَاثُ لِابْنِهِ لَيْسَ لِأَبِيهِ مِنْهُ شَيْءٌ» (jawaban Malik, Mudawwanah 2/588 · shamela:587/1091); «بل لو خلف أباً وابنًا فلا شئ للأب، لأنه ليس عصبة مع الابن» ('Iqd 3/1197 · shamela:14594/1195). Qaul «ayah 1/6» hanya dinukil tanpa nama lalu ditolak Ibnu Yunus 21/587 · shamela:18607/8374 | 05 |
 | K08-1 | Rincian muqasamah/akdariyyah | madzhab Zaid (bab 08) | = [SYF] — muqasamah dengan mu'addah dan akdariyyah 27 (Mughni 6/309, 6/313 · shamela:8463/2631 shamela:8463/2635) | tidak berlaku (K05-1) | = [SYF] — mu'addah, dan «ولا يفرض للأخوات مع الجد شيئ مسمى إلا في الأكدرية» ('Iqd 3/1243–1246 · shamela:14594/1241 shamela:14594/1243 shamela:14594/1244) | 08 |
-| K09-1 | Sisa harta tanpa ashabah | radd bila baitul mal tidak tegak · opsi: `kebijakanSisa` | radd mutlak, kecuali pasangan (Mughni 6/295 · shamela:8463/2617) | wala' → radd (kecuali pasangan) → dzawil arham (Mabsuth 29/175 · shamela:5423/5932) | baitul mal bila imam adil; bila imam tidak adil «ينبغي أن يورث ذوو الأرحام، وأن يرد ما فضل عن ذوي السهام عليهم» ('Iqd 3/1247, nukilan dari ashhab · shamela:14594/1245) | 09 |
+| K09-1 | Sisa harta tanpa ashabah | radd bila baitul mal tidak tegak · opsi: `kebijakanSisa` | radd mutlak sebanding fardh, kecuali pasangan (Mughni 6/295–296 · shamela:8463/2617) | wala' → radd sebanding fardh (kecuali pasangan) → dzawil arham (Mabsuth 29/175 · shamela:5423/5932; 29/192–193 · shamela:5423/5949) | baitul mal bila imam adil; bila imam tidak adil «ينبغي أن يورث ذوو الأرحام، وأن يرد ما فضل عن ذوي السهام عليهم» ('Iqd 3/1247, nukilan dari ashhab · shamela:14594/1245) | 09 |
 
 ### Kasus khusus
 | Kode | Titik | [SYF] | [HNB] | [HNF] | [MLK] | Bab |
@@ -86,7 +86,7 @@ Tambahan hasil verifikasi 18.4 (2026-09-29): tidak ketemu pernyataan langsung di
 | R06-3 | [HNF] | Tuhfat al-Muluk hlm. 256 · shamela:6173/232 memasukkan kakek sebagai penghalang saudara (K05-1) |
 | R09-2 | [HNB] [HNF] | pernyataan «ashl = jumlah kepala» belum ditemukan; hanya rasio 2:1 |
 | R13-1 | [MLK] | belum ditemukan pernyataan dua syarat janin di 'Iqd/Mawahib |
-| R09-7, R09-8, R09-9 | semua | tidak diverifikasi di sini; ikut K09-1 |
+| R09-7, R09-9 | [MLK] | 'Iqd 3/1247 menyebut dzawil arham dan radd bila imam tidak adil, urutannya belum jelas (diverifikasi [HNB]/[HNF] 2026-12-17, lihat 18.4) |
 
 Daftar pencarian lengkap dengan kata kunci Arab: [`docs/referensi-dicari.md`](../referensi-dicari.md).
 
@@ -146,9 +146,9 @@ Status: **disetujui pengguna 2026-09-29** (setelah verifikasi kitab; R01-1 dipec
 | R09-2 | tidak | tidak | ya | [MLK] 'Iqd 3/1253. [HNB]/[HNF] belum ditemukan |
 | R09-3 | ya | ya | ya | 9.3: «ijma' setelahnya menetapkan 'aul»; 18.3 'aul disepakati kecuali Ibnu 'Abbas |
 | R09-4 | ya | ya | ya | 9.3: 'aul ijma'; batas 'aul = KH, 18.3 |
-| R09-7 | tidak | tidak | tidak | K09-1 berbeda di ketiga madzhab |
-| R09-8 | tidak | tidak | tidak | K09-1 berbeda di ketiga madzhab |
-| R09-9 | tidak | tidak | tidak | K09-1 berbeda di ketiga madzhab |
+| R09-7 | ya | ya | tidak | [HNB] Mughni 6/295–296 · shamela:8463/2617 «ويرد على كل أهل الفرائض على قدر ميراثهم، إلا الزوج والزوجة»; [HNF] Mabsuth 29/192–193 · shamela:5423/5949 «يرد ما بقي عليهم على قدر أنصبائهم إلا الزوج والزوجة»; [MLK] K09-1 (baitul mal) |
+| R09-8 | tidak | tidak | tidak | syarat baitul mal khusus [SYF]; [HNB]/[HNF] radd tanpa syarat ini (K09-1); [MLK] K09-1 |
+| R09-9 | ya | ya | tidak | pasangan tidak menerima radd: Mughni 6/296 · shamela:8463/2618 «فلا يرد عليهما باتفاق»; Mabsuth 29/193 · shamela:5423/5950 (contoh suami+ibu+anak pr → 16, sama dengan 9.4); [MLK] K09-1 |
 | R09-10 | ya | ya | ya | KH, 18.3 baris munasakhat/'aul/tashih |
 | R10-1 | ya | ya | ya | KH, 18.3 baris munasakhat/'aul/tashih |
 | R10-2 | ya | ya | ya | KH, 18.3 baris munasakhat/'aul/tashih |
