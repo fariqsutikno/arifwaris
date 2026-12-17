@@ -15,6 +15,8 @@ import { BerkasKasus } from './BerkasKasus';
 import { angka, t } from '../../terjemah';
 
 const JUMLAH_RINGKAS = 6;
+/** Halaman penuh juga mulai dari sejumlah ini supaya layar HP tidak berisi puluhan kartu sekaligus (VIS-016); mencari memunculkan semuanya. */
+const JUMLAH_AWAL_PENUH = 6;
 type Saring = 'semua' | 'tersimpan' | 'sementara';
 
 interface Props { kasusSekarang: Kasus | null; saatBuka: (entri: EntriRiwayat) => void; ringkas?: boolean; bagikan?: Pick<RepositoriBagikan, 'berhenti'> | undefined }
@@ -24,6 +26,7 @@ export function DaftarKasus({ kasusSekarang, saatBuka, ringkas = false, bagikan 
   const [saring, setSaring] = useState<Saring>('semua');
   const [kata, setKata] = useState('');
   const [hapusSemua, setHapusSemua] = useState(false);
+  const [semuaTampil, setSemuaTampil] = useState(false);
   const [toast, setToast] = useState<IsiToast | null>(null);
   const segarkan = () => setDaftar(bacaKasusKu());
   const sesudahDihapus = (cadangan: CadanganKasus) => setToast({ teks: t('hasil.hapus_kasus.toast'), aksi: { label: t('hasil.simpan.urungkan'), saat: () => { setToast(null); pulihkanKasus(cadangan); segarkan(); } } });
@@ -32,7 +35,9 @@ export function DaftarKasus({ kasusSekarang, saatBuka, ringkas = false, bagikan 
   const jumlahSementara = daftar.filter(kasus => !kasus.tersimpan).length;
   const adaDuaJenis = jumlahSementara > 0 && jumlahSementara < daftar.length;
   const terpilih = daftar.filter(kasus => saring === 'semua' || (saring === 'tersimpan') === kasus.tersimpan);
-  const tampil = ringkas ? daftar.slice(0, JUMLAH_RINGKAS) : cariEntri(terpilih, kata);
+  const hasilCari = cariEntri(terpilih, kata);
+  const dipangkas = !ringkas && !semuaTampil && !kata && hasilCari.length > JUMLAH_AWAL_PENUH;
+  const tampil = ringkas ? daftar.slice(0, JUMLAH_RINGKAS) : dipangkas ? hasilCari.slice(0, JUMLAH_AWAL_PENUH) : hasilCari;
   const berkas = tampil.map((kasus, urutan) => (
     <li key={kasus.id} className={kasus.tersimpan ? 'lab-berkas tersimpan' : 'lab-berkas'} style={{ ['--urut' as string]: urutan }}>
       <BerkasKasus kasus={kasus} kasusSekarang={kasusSekarang} saatBuka={saatBuka} saatBerubah={segarkan} saatDihapus={sesudahDihapus} bagikan={bagikan} />
@@ -72,6 +77,7 @@ export function DaftarKasus({ kasusSekarang, saatBuka, ringkas = false, bagikan 
         <p className="keterangan">{t('hitung.lab_tidak_ketemu')} <button type="button" className="tautan-aksi" onClick={() => { setKata(''); setSaring('semua'); }}>{t('hitung.lab_tampilkan_semua')}</button></p>
       )}
       {berkas.length > 0 && <ul className={ringkas ? 'daftar-polos lab-rak-daftar' : 'daftar-polos lab-berkas-grid'}>{berkas}</ul>}
+      {dipangkas && <button type="button" className="tautan-aksi" onClick={() => setSemuaTampil(true)}>{t('hitung.kasusmu_tampilkan_lebih')}</button>}
       {ringkas && daftar.length > JUMLAH_RINGKAS && <a className="tautan-cari" href={tautanRiwayat()}>{t('hitung.lab_lihat_semua', { jumlah: angka(String(daftar.length)) })}</a>}
       {hapusSemua && (
         <DialogKonfirmasi judul={t('hitung.lab_hapus_semua_sementara_judul')} labelLanjut={t('umum.hapus_semua')} saatBatal={() => setHapusSemua(false)}

@@ -46,6 +46,8 @@
   .lembar-wizard .kerangka-samping .ringkasan-samping{display:none}
   .lembar-wizard .kerangka-samping:not(:has(.panggung-pohon)){display:none}
   .lembar-wizard .panggung-pohon{margin:0}
+  /* Langkah 2 (harta): isian dulu, pohon pratinjau sesudahnya (VIS-015). */
+  .lembar-wizard .kerangka-langkah[data-langkah="2"] .kerangka-samping{order:0}
 }
 @media (prefers-reduced-motion:reduce){.hero-wizard .pertanyaan-utama{animation:none}.hero-wizard .stepper-item b{transition:none}}
 
