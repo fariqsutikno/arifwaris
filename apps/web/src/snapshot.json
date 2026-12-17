@@ -28627,20 +28627,6 @@
    "versiTerbit": 873
   },
   {
-   "kunci": "narasi.langkah.tashih.rata.tanya_satu.narasi",
-   "halaman": "narasi",
-   "id": "{siapa} mendapat {saham} kotak untuk {ruus} {satuan}. Bisakah dibagi rata tanpa pecahan?",
-   "ar": null,
-   "versiTerbit": 873
-  },
-  {
-   "kunci": "narasi.langkah.tashih.rata.tanya_satu.papan",
-   "halaman": "narasi",
-   "id": "{saham} kotak untuk {ruus} {satuan}: habis dibagi?",
-   "ar": null,
-   "versiTerbit": 873
-  },
-  {
    "kunci": "privasi.keamanan_judul",
    "halaman": "privasi",
    "id": "Keamanan",

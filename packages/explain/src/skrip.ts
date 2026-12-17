@@ -630,10 +630,7 @@ function barisBagiRata(konteks: Konteks, inkisar: Inkisar[]): BarisPenjelasan[] 
     return [denganHitungan(langkah(konteks, 'hitung', 'tashih.rata.satu', { siapa, saham, ruus, satuan, hasil_bagi: saham / ruus }, { saham, ruus, hasil_bagi: saham / ruus }, [...tunggal.refs, 'R10-2']),
       siapa, `${saham} ÷ ${ruus} = ${saham / ruus}`)];
   }
-  const sisipanTanya = (satu: Inkisar) => ({ saham: satu.a, ruus: satu.b, satuan: satuanPembagi(konteks, satu.b, konteks.anggotaDari(satu.kelompok!).length) });
-  const daftarBaris = [inkisar.length === 1 && tunggal
-    ? langkah(konteks, 'tanya', 'tashih.rata.tanya_satu', { siapa: sebutKelompok(konteks, tunggal.kelompok!), ...sisipanTanya(tunggal) }, sisipanTanya(tunggal))
-    : langkah(konteks, 'tanya', 'tashih.rata.tanya', {}, {})];
+  const daftarBaris = [langkah(konteks, 'tanya', 'tashih.rata.tanya', {}, {})];
   for (const satu of inkisar) {
     const { a: saham, b: ruus } = satu;
     const satuan = satuanPembagi(konteks, ruus, konteks.anggotaDari(satu.kelompok!).length);
