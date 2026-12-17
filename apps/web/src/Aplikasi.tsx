@@ -47,6 +47,7 @@ import { Peringkat } from './layar/Peringkat';
 import { Privasi } from './layar/Privasi';
 import { Syarat } from './layar/Syarat';
 import { DialogPersetujuan } from './akun/DialogPersetujuan';
+import { DialogKonfirmasi } from './ui/Dialog';
 import { perluSetujuKebijakan } from './akun/persetujuan';
 import { KakiGlobal } from './ui/KakiGlobal';
 import { KasusDibagikan } from './layar/KasusDibagikan';
@@ -85,6 +86,9 @@ export function Aplikasi() {
   const [sesi, setSesi] = useState<Sesi | null>(null);
   const [akunSiap, setAkunSiap] = useState(false);
   const [perluSetuju, setPerluSetuju] = useState(false);
+  // Akun lain masuk padahal perubahan akun sebelumnya belum terkirim: dialog menahan sinkron sampai dijawab (SEC-043).
+  const [gantiAkun, setGantiAkun] = useState<{ jumlah: number; jawab: (lanjut: boolean) => void } | null>(null);
+  const tanyaGantiAkun = (jumlah: number) => new Promise<boolean>(selesai => setGantiAkun({ jumlah, jawab: lanjut => { setGantiAkun(null); selesai(lanjut); } }));
   // ponytail: layar yang menyimpan data di useState awal (mis. DaftarRiwayat) baru segar setelah pindah halaman.
   const [, segarkanData] = useReducer((n: number) => n + 1, 0);
   useEffect(() => {
@@ -93,7 +97,7 @@ export function Aplikasi() {
       if (repo) setRepoAkun(repo);
       setAkunSiap(true);
       if (!repo) return;
-      setSesi(await mulaiSinkron(repo, segarkanData));
+      setSesi(await mulaiSinkron(repo, segarkanData, tanyaGantiAkun));
       if (location.search.includes('code=')) history.replaceState(null, '', location.pathname + location.hash);
     });
   }, []);
@@ -339,6 +343,12 @@ export function Aplikasi() {
       {perluSetuju && repoAkun && rute.halaman !== 'privasi' && rute.halaman !== 'syarat' && (
         <DialogPersetujuan repo={repoAkun} saatSetuju={() => setPerluSetuju(false)}
           saatKeluar={() => void keluarDanBersihkan(repoAkun).finally(() => window.location.reload())} />
+      )}
+      {gantiAkun && (
+        <DialogKonfirmasi judul={t('akun.ganti_akun_judul')} labelLanjut={t('akun.ganti_akun_lanjut')} labelBatal={t('umum.batal')} bahaya
+          saatBatal={() => gantiAkun.jawab(false)} saatLanjut={() => gantiAkun.jawab(true)}>
+          <p>{t('akun.ganti_akun_isi', { jumlah: gantiAkun.jumlah })}</p>
+        </DialogKonfirmasi>
       )}
       <PembaruanKonten />
       <SumberNotifikasi sesi={sesi} repo={repoAkun} />

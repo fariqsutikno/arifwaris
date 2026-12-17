@@ -32,14 +32,25 @@ function dengarKeluarDariTabLain(): void {
   if (jalur) jalur.onmessage = () => window.location.reload();
 }
 
-export async function mulaiSinkron(repo: RepoAkun, saatDataBerubah: () => void): Promise<Sesi | null> {
+/**
+ * `tanyaGantiAkun(jumlah)`: dipanggil bila akun lain masuk padahal antrean akun sebelumnya belum kosong (SEC-043); false = batal,
+ * sesi akun baru ditutup dan data perangkat dibiarkan. Tanpa fungsi ini data akun lama langsung dibersihkan.
+ */
+export async function mulaiSinkron(repo: RepoAkun, saatDataBerubah: () => void, tanyaGantiAkun?: (jumlahBelumTerkirim: number) => Promise<boolean>): Promise<Sesi | null> {
   try {
     const sesi = await repo.akun.sesi();
     if (!sesi) return null;
     dengarKeluarDariTabLain();
     const pemilikLokal = akunLokal();
     // Data akun lain di perangkat ini dibersihkan walau persetujuan belum ada: itu penghapusan lokal, bukan data keluar.
-    if (pemilikLokal && pemilikLokal !== sesi.userId) bersihkanPerangkat();
+    if (pemilikLokal && pemilikLokal !== sesi.userId) {
+      const belumTerkirim = bacaAntrean().length;
+      if (tanyaGantiAkun && belumTerkirim > 0 && !(await tanyaGantiAkun(belumTerkirim))) {
+        await repo.akun.keluar();
+        return null;
+      }
+      bersihkanPerangkat();
+    }
     // SEC-013: tak ada data keluar sebelum persetujuan. Galat baca = belum boleh (bukan "boleh"); data tetap di perangkat dan dicoba lagi saat muat berikutnya.
     if (!(await sudahDisetujui(repo.pengguna))) return sesi;
     if (akunLokal() !== sesi.userId) {

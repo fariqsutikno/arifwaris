@@ -59,6 +59,36 @@ test('akun lain masuk tanpa keluar: data akun lama dibersihkan, tidak digabung',
   expect(await repo.pengguna.bacaProgresBelajar()).toEqual([]);
 });
 
+test('akun lain masuk saat antrean belum kosong: ditanya dulu; batal = sesi baru ditutup dan data tetap (SEC-043)', async () => {
+  const { bersama, repo } = siapkan(A);
+  await mulaiSinkron(repo, vi.fn());
+  repo.pengguna.simpanProgresBelajar = vi.fn().mockRejectedValue(new Error('luring'));
+  tandaiPelajaranSelesai('belum-terkirim');
+  await mulaiSinkron(repo, vi.fn());
+  expect(bacaAntrean().length).toBeGreaterThan(0);
+  const jumlah = bacaAntrean().length;
+  bersama.masukSebagai(B);
+  setujui(repo);
+  const tanya = vi.fn().mockResolvedValue(false);
+  expect(await mulaiSinkron(repo, vi.fn(), tanya)).toBeNull();
+  expect(tanya).toHaveBeenCalledWith(jumlah);
+  expect(bacaPelajaranSelesai().has('belum-terkirim')).toBe(true);
+  expect(await repo.akun.sesi()).toBeNull();
+});
+
+test('akun lain masuk saat antrean belum kosong: Lanjut masuk membersihkan data akun lama', async () => {
+  const { bersama, repo } = siapkan(A);
+  await mulaiSinkron(repo, vi.fn());
+  repo.pengguna.simpanProgresBelajar = vi.fn().mockRejectedValue(new Error('luring'));
+  tandaiPelajaranSelesai('belum-terkirim');
+  await mulaiSinkron(repo, vi.fn());
+  bersama.masukSebagai(B);
+  setujui(repo);
+  const sesi = await mulaiSinkron(repo, vi.fn(), vi.fn().mockResolvedValue(true));
+  expect(sesi?.userId).toBe('b');
+  expect(bacaPelajaranSelesai().has('belum-terkirim')).toBe(false);
+});
+
 test('antrean gagal terkirim: data lokal tidak ditimpa server', async () => {
   const { repo } = siapkan(A);
   await mulaiSinkron(repo, vi.fn());
