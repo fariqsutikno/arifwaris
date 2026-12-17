@@ -26,6 +26,14 @@ describe('susunLinimasa', () => {
     expect(linimasa.tabel[0]!.map(kolom => kolom.kolom)).toEqual(['bagian', 'ashl', 'tashih', 'nominal']);
   });
 
+  it('C16-01: istilah saham diperkenalkan sekali, di langkah pertama tahap ashl (HSL-102)', () => {
+    const { linimasa } = linimasaDari(case01.input);
+    const kalimat = (langkah: { narasi: { daftarPotongan: Array<{ teks: string }> } }) => langkah.narasi.daftarPotongan.map(potongan => potongan.teks).join('');
+    const ashl = linimasa.tahap.find(tahap => tahap.id === 'ashl')!;
+    expect(kalimat(ashl.langkah[0]!)).toContain('disebut saham');
+    expect(ashl.langkah.slice(1).some(langkah => kalimat(langkah).includes('disebut saham'))).toBe(false);
+  });
+
   it("C16-05 ('aul): bingkai 6 bertahan sampai langkah potong ulang, lalu kotak jadi 7 tanpa bingkai (HSL-108)", () => {
     const { linimasa } = linimasaDari(case05.input);
     const visual = linimasa.tahap.find(tahap => tahap.id === 'penyesuaian')!.langkah.map(langkah => langkah.visual);
