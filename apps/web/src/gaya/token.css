@@ -22,6 +22,8 @@
   --h2-bagian:600 22px/1.25 var(--font-display);--h2-kartu:600 18px/1.25 var(--font-display);
   --h1-hero:clamp(28px,4vw,37px);--h1-datar:28px;--h1-sapaan:clamp(32px,5vw + 8px,56px);
   /* lapisan paling atas: di atas dialog (1010), Sinema (1000) dan angka terbang (1100) supaya toast/tooltip dari dalamnya tak tertutup */
+  /* Skala lapisan (GAY-040/042): urutan = nilai lama, hanya diberi nama. */
+  --z-kepala:20;--z-dok:25;--z-bilah:30;--z-menu:40;--z-panel:50;--z-lonceng:60;--z-laci:64;--z-tur:70;--z-popover:70;--z-sinema:1000;--z-dialog:1010;--z-angka:1100;
   --z-confetti:1150;--z-toast:1190;--z-tooltip:1200;
   --halaman:#b9d4c0;--kartu:rgba(255,255,255,.72);--kartu-tepi:rgba(255,255,255,.95);
   /* Warna sinar sorotan langkah perhitungan, satu per peran; sama di pohon, tabel, dan legenda. */

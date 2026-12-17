@@ -68,7 +68,7 @@ summary.judul-modul-sidebar:focus-visible{outline:3px solid var(--focus);outline
 .sub-nomor{flex:none;padding:1px 8px;border-radius:var(--radius-sm);background:var(--aksen-soft);font:700 14px var(--font-sans);color:var(--ink);font-variant-numeric:tabular-nums}
 
 /* bilah baca: menempel di atas setelah banner lewat */
-.bilah-baca{position:fixed;inset-inline:0;top:0;z-index:30;background:rgba(255,255,255,.92);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-bottom:1px solid var(--divider);box-shadow:var(--shadow-kartu);transform:translateY(-110%);visibility:hidden;transition:transform .3s cubic-bezier(.2,.7,.2,1),visibility 0s .3s}
+.bilah-baca{position:fixed;inset-inline:0;top:0;z-index:var(--z-bilah);background:rgba(255,255,255,.92);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-bottom:1px solid var(--divider);box-shadow:var(--shadow-kartu);transform:translateY(-110%);visibility:hidden;transition:transform .3s cubic-bezier(.2,.7,.2,1),visibility 0s .3s}
 .bilah-baca.tampil{transform:none;visibility:visible;transition:transform .3s cubic-bezier(.2,.7,.2,1)}
 .isi-bilah-baca{display:flex;align-items:center;justify-content:space-between;gap:16px;max-width:1320px;margin:0 auto;padding:10px 24px}
 .teks-bilah-baca{display:flex;flex-direction:column;gap:2px;min-width:0}

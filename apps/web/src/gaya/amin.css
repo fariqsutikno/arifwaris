@@ -1,10 +1,10 @@
 /* AMIN (acuan: docs/design/mockup-amin.html revisi 2). Laptop: panel samping 400px yang mendorong isi halaman.
    Di bawah 1100px (HP, tablet): lembar bawah. Aksi sekunder = tautan bergaris bawah, bukan tombol berbingkai. */
-.amin-pintu{position:fixed;inset-inline-end:20px;bottom:76px;z-index:30;width:52px;height:52px;border-radius:50%;border:0;background:var(--primary);color:var(--on-primary);display:grid;place-items:center;cursor:pointer;box-shadow:var(--shadow-dialog)}
+.amin-pintu{position:fixed;inset-inline-end:20px;bottom:76px;z-index:var(--z-bilah);width:52px;height:52px;border-radius:50%;border:0;background:var(--primary);color:var(--on-primary);display:grid;place-items:center;cursor:pointer;box-shadow:var(--shadow-dialog)}
 .amin-pintu:focus-visible,.amin-panel :focus-visible,.amin-menu-sorot :focus-visible{outline:3px solid var(--focus);outline-offset:2px}
 body:has(.bar-bawah) .amin-pintu{bottom:152px}
 
-.amin-panel{position:fixed;inset-block:0;inset-inline-end:0;width:400px;z-index:40;display:flex;flex-direction:column;background:var(--surface-raised);border-inline-start:var(--border-w) solid var(--outline);font:400 14px/1.5 var(--font-sans);color:var(--ink)}
+.amin-panel{position:fixed;inset-block:0;inset-inline-end:0;width:400px;z-index:var(--z-menu);display:flex;flex-direction:column;background:var(--surface-raised);border-inline-start:var(--border-w) solid var(--outline);font:400 14px/1.5 var(--font-sans);color:var(--ink)}
 @media(min-width:1100px){body.amin-terbuka{padding-inline-end:400px}}
 .amin-kepala{display:flex;align-items:center;gap:10px;padding:14px 16px;border-bottom:var(--border-w) solid var(--outline)}
 .amin-kepala h2{font:700 16px/1.2 var(--font-sans);margin:0}
@@ -68,7 +68,7 @@ body:has(.bar-bawah) .amin-pintu{bottom:152px}
 .amin-kirim:disabled{opacity:.4;cursor:default}
 .amin-percakapan{align-self:flex-start;padding:0 16px 10px;min-height:32px;font-size:12px}
 
-.amin-menu-sorot{position:fixed;z-index:50;display:flex;gap:2px;background:var(--primary);color:var(--on-primary);border-radius:var(--radius-kartu);padding:4px;box-shadow:var(--shadow-dialog);white-space:nowrap}
+.amin-menu-sorot{position:fixed;z-index:var(--z-panel);display:flex;gap:2px;background:var(--primary);color:var(--on-primary);border-radius:var(--radius-kartu);padding:4px;box-shadow:var(--shadow-dialog);white-space:nowrap}
 .amin-menu-sorot button{background:none;border:0;color:inherit;font:500 14px var(--font-sans);padding:8px 12px;border-radius:var(--radius-sm);display:flex;gap:6px;align-items:center;cursor:pointer}
 .amin-menu-sorot .utama{background:rgba(255,255,255,.14)}
 
