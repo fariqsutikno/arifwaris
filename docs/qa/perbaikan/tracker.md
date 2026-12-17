@@ -598,7 +598,8 @@ Format baris selesai: `- [x] Txxx ... — commit abc1234 · cek: #/rute langkah 
   Sebagian: GAY-024 selesai (9c64f763, garis putus mode belajar jadi solid), GAY-023 selesai (1013e920, ✓/★ jadi Ikon benar/peringkat; cek: wizard stepper, Belajar ubin modul, Materi sidebar, langkah demi langkah). Sisa GAY-022 (warna di luar token, refactor besar).
   Sesi 2: (b019cfc5) komponen.css: hex kembar token (#0e0f10, #14181a, #dcefe2, #fde6d8, #c9d2c8) jadi var(); tanpa menyentuh baris jurnal. Sisa: abu/ungu non-token (perlu keputusan palet), khi.css, latihan.css [p].
   Selesai (4c44dd23): GAY-022 hex terbanyak (#fff 135x, tiga warna hero, hex kembar khi/beranda) jadi token --putih, --hero-1..3 dst. di semua CSS selain Latihan; batas disiplinToken turun 439 ke 258. Sisa dipisah: T151b. cek: #/ hero Beranda tetap gradien hijau gelap, kartu putih tetap putih.
-- [!] T151b GAY-022 sisa: abu/ungu non-token (mis. #4b554f, #6b7570, #1c2b27, pasangan pastel gradien ubin #b7de80/#f8c7a6/#d6e2fb/#b4c8f1/#fbdbe4/#f1b4c6/#fde7c9/#f6c68a, ungu/biru khi.css) dan latihan.css [p]
+- [x] T151b GAY-022 sisa: abu/ungu non-token (mis. #4b554f, #6b7570, #1c2b27, pasangan pastel gradien ubin #b7de80/#f8c7a6/#d6e2fb/#b4c8f1/#fbdbe4/#f1b4c6/#fde7c9/#f6c68a, ungu/biru khi.css) dan latihan.css [p]
+  Keputusan: Disetujui pemilik 2026-12-17. Selesai (35db1e0d): 11 hex abu/pastel jadi token (--abu-tua, --lime-akhir, --biru-awal dst.), batas hex 258 turun ke 216; latihan.css [p] tidak disentuh; ungu/biru khi.css tetap (warna lencana, belum dipakai ulang).
   Keputusan: Buat token palet --abu-1..3 dan --pastel-<nama>-a/b dari nilai yang sudah ada (tanpa mengubah tampilan), sisa warna khi.css (biru/hijau/amber label) dibiarkan sebagai skema tersendiri? Usul default: ya, token apa adanya; khi.css tetap.
 - [!] T152 Confetti / Peringkat / Privasi/Syarat — GAY-025, GAY-026, GAY-027
   Keputusan: GAY-026 (podium tiga teratas di hero Peringkat) dan GAY-027 (kartu 'Intinya' lima butir di Privasi/Syarat; isinya klaim hukum/privasi perlu redaksi yang disetujui). Mau dikerjakan? Untuk 027 tolong beri/setujui lima butirnya.
@@ -611,7 +612,8 @@ Format baris selesai: `- [x] Txxx ... — commit abc1234 · cek: #/rute langkah 
 - [x] T154 Chip harta di Periksa (.jeda .harta), chip or / Ubin Lab (.ubin-h.mint), pratinjau bagikan, u / Hero Beranda, Belajar, Materi, Lab, Wizard, L — GAY-031, GAY-032, GAY-033
   Sebagian: GAY-031 sudah beres (--aksen-tua ada di token.css). GAY-032 selesai (fbcc3752: token --mint, --ink-soft di token.css, fallback hex dibuang di tabelLatihan.css). Sisa GAY-033 (gradien hero 11 salinan, 8 berkas termasuk komponen.css; variasi titik henti perlu keputusan visual).
   Selesai (4c44dd23): GAY-033 warna gradien hero (3 hex x 11 salinan) jadi --hero-1..3; semua berkas kecuali Latihan. Titik henti beda (55% vs 60%) belum diseragamkan: T154b.
-- [!] T154b GAY-033 sisa: titik henti gradien hero berbeda antar berkas (55% di beranda/wizard, 60% di belajar/lab/aplikasi)
+- [x] T154b GAY-033 sisa: titik henti gradien hero berbeda antar berkas (55% di beranda/wizard, 60% di belajar/lab/aplikasi)
+  Keputusan: Disetujui pemilik 2026-12-17. Selesai (35db1e0d): token --gradien-hero (60%) menggantikan 11 gradien; beranda/wizard bergeser 55 ke 60%. cek: #/ hero Beranda masih hijau gelap.
   Keputusan: Seragamkan jadi satu token --gradien-hero dengan henti 60%? (perubahan tampilan sangat tipis). Usul default: ya.
 - [x] T155 Benar/berhasil di Latihan, Periksa, keluarga, / CSS global — GAY-034, GAY-035, GAY-036
   Sebagian: token --sukses (#0b6b3a) ada (fbcc3752) dan dipakai tabelLatihan.css; empat hijau lain di latihan.css/komponen.css/periksa/keluarga belum diseragamkan (menyentuh Latihan + bentrok jurnal). GAY-035/036 (skala radius dan bayangan) mengubah tampilan luas: perlu keputusan skala.
