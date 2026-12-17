@@ -134,3 +134,11 @@ test('hapus kasus lain tidak menyentuh simpanan kasus berjalan, dan Urungkan tid
   pulihkanKasus(cadangan);
   expect(muatLokal()).toEqual(kasusKe(2));
 });
+
+test('kasus tersimpan ganda (isi dan judul sama, id beda): yang terbaru tampil, salinan lama hanya disembunyikan (SEC-041)', () => {
+  simpanKasus('lama', kasusKe(0), 'Keluarga A');
+  simpanKasus('baru', kasusKe(0), 'Keluarga A');
+  simpanKasus('lain', kasusKe(1), 'Keluarga B');
+  expect(bacaKasusKu().map(kasus => kasus.id).sort()).toEqual(['baru', 'lain']);
+  expect(semuaTersimpan().map(baris => baris.id).sort()).toEqual(['baru', 'lain', 'lama']);
+});
