@@ -602,6 +602,14 @@ const satuanPembagi = (konteks: Konteks, ruus: bigint, jumlahAnggota: number): s
 
 function barisBagiRata(konteks: Konteks, inkisar: Inkisar[]): BarisPenjelasan[] {
   const [tunggal] = inkisar;
+  // HSL-119: satu kelompok yang pas dibagi = satu langkah ("4 ÷ 2 = 2, pas"), bukan tanya, jawab, dan simpulan terpisah.
+  if (inkisar.length === 1 && tunggal) {
+    const { a: saham, b: ruus } = tunggal;
+    const satuan = satuanPembagi(konteks, ruus, konteks.anggotaDari(tunggal.kelompok!).length);
+    const siapa = sebutKelompok(konteks, tunggal.kelompok!);
+    return [denganHitungan(langkah(konteks, 'hitung', 'tashih.rata.satu', { siapa, saham, ruus, satuan, hasil_bagi: saham / ruus }, { saham, ruus, hasil_bagi: saham / ruus }, [...tunggal.refs, 'R10-2']),
+      siapa, `${saham} ÷ ${ruus} = ${saham / ruus}`)];
+  }
   const sisipanTanya = (satu: Inkisar) => ({ saham: satu.a, ruus: satu.b, satuan: satuanPembagi(konteks, satu.b, konteks.anggotaDari(satu.kelompok!).length) });
   const daftarBaris = [inkisar.length === 1 && tunggal
     ? langkah(konteks, 'tanya', 'tashih.rata.tanya_satu', { siapa: sebutKelompok(konteks, tunggal.kelompok!), ...sisipanTanya(tunggal) }, sisipanTanya(tunggal))

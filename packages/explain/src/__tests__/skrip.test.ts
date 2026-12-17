@@ -92,7 +92,7 @@ describe('skrip belajar kasus biasa', () => {
     expect(teksNarasi(langkahDari(case05, 'bagian').at(-1)!)).toContain('belum bisa dijumlahkan');
     expect(jenisDari(langkahDari(case05, 'penyesuaian'))).toEqual(['tanya', 'hitung', 'tanya', 'logika', 'logika', 'logika', 'hitung', 'hitung', 'hitung']);
     expect(langkahDari(case05, 'penyesuaian').map(teksNarasi).join(' ')).toContain('7 kotak');
-    expect(jenisDari(langkahDari(case05, 'tashih'))).toEqual(['tanya', 'hitung', 'hitung', 'jembatan']);
+    expect(jenisDari(langkahDari(case05, 'tashih'))).toEqual(['hitung', 'jembatan']); // HSL-119: satu kelompok pas = satu langkah
   });
 
   it('C16-09 (radd tanpa pasangan): sisa ditanyakan, dasar radd, lalu dipotong ulang', () => {

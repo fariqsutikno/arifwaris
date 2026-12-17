@@ -33651,6 +33651,20 @@
    "id": "Buang rekaman",
    "ar": null,
    "versiTerbit": 873
+  },
+  {
+   "kunci": "narasi.langkah.tashih.rata.satu.narasi",
+   "halaman": "narasi",
+   "id": "{siapa} mendapat {saham} kotak untuk {ruus} {satuan}: {saham} ÷ {ruus} = {hasil_bagi}, pas dibagi rata, jadi tidak perlu dipotong lagi.",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "narasi.langkah.tashih.rata.satu.papan",
+   "halaman": "narasi",
+   "id": "{saham} ÷ {ruus} = {hasil_bagi}, pas",
+   "ar": null,
+   "versiTerbit": 873
   }
  ]
 }
