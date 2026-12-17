@@ -107,7 +107,11 @@ export function babAhliWarisSkrip(konteks: Konteks): HasilSkrip {
   const bentuk = idKerabat.length > 1 ? 'jamak' : 'mufrad';
   const kerabat = sebutSemua(konteks, idKerabat);
   const daftarBaris = [langkah(konteks, 'tanya', `ahli_waris.tanya.${bentuk}`, { pewaris, kerabat }, bentuk === 'jamak' ? { jumlah: idKerabat.length } : {})];
-  const jembatan = langkah(konteks, 'jembatan', 'ahli_waris.jembatan', {}, {});
+  const tunggal = penerimaTunggalSeluruhHarta(konteks);
+  // HSL-159: satu ahli waris ashabah tunggal tak perlu kerangka bagian/asal masalah; satu kalimat lalu langsung ke hasil.
+  const jembatan = tunggal
+    ? langkah(konteks, 'keluarga', ['ahli_waris.tunggal.narasi', 'ahli_waris.tunggal.papan'], { siapa: konteks.sebutan.sebut([tunggal.id]) }, { siapa: konteks.sebutan.sebut([tunggal.id]) }, tunggal.refs, [tunggal.id])
+    : langkah(konteks, 'jembatan', 'ahli_waris.jembatan', {}, {});
 
   const daftarMani = konteks.daftarLangkah('MANI');
   if (daftarMani.length) {
@@ -187,7 +191,19 @@ export function bagianDipetakan(konteks: Konteks): boolean {
   });
 }
 
+/** Satu orang, ashabah saja (tanpa fardh), seluruh harta miliknya: bagian, asal masalah, penyesuaian, dan pembulatan tak membawa informasi baru. */
+function penerimaTunggalSeluruhHarta(konteks: Konteks): { id: IdOrang; refs: string[] } | undefined {
+  const { baris, totalKolom } = konteks.hasil.tabel;
+  const [satuBaris] = baris;
+  const [id] = satuBaris?.anggota ?? [];
+  if (baris.length !== 1 || satuBaris?.anggota.length !== 1 || id === undefined || satuBaris.fardh !== undefined || totalKolom.ashl !== 1n) return undefined;
+  if (totalKolom.aul !== undefined || totalKolom.radd !== undefined || totalKolom.tashih !== undefined) return undefined;
+  const ashabah = konteks.daftarLangkah('ASHABAH').find(satu => satu.kelompok === satuBaris.kelompok);
+  return ashabah ? { id, refs: ashabah.refs } : undefined;
+}
+
 export function babBagianSkrip(konteks: Konteks): HasilSkrip {
+  if (penerimaTunggalSeluruhHarta(konteks)) return undefined;
   const kelompokFardh = new Set(konteks.daftarLangkah('FARDH').map(satu => satu.kelompok));
   const adaAshabah = konteks.hasil.jejak.some(satu => satu.jenis === 'ASHABAH' && !kelompokFardh.has(satu.kelompok));
   if (!bagianDipetakan(konteks)) return LAMA;
@@ -366,6 +382,7 @@ function jembatanBagian(konteks: Konteks, adaAshabah: boolean): BarisPenjelasan 
 // ─── Memotong harta (asal masalah) ────────────────────────────────────────────
 
 export function babPenyebutSkrip(konteks: Konteks): HasilSkrip {
+  if (penerimaTunggalSeluruhHarta(konteks)) return undefined;
   const { baris, totalKolom } = konteks.hasil.tabel;
   const ashl = totalKolom.ashl!;
   if (baris.every(barisTabel => barisTabel.fardh === undefined)) return babPenyebutSemuaAshabah(konteks, ashl);
@@ -410,6 +427,7 @@ function babPenyebutSemuaAshabah(konteks: Konteks, ashl: bigint): Bab {
 // ─── Memeriksa jumlah bagian: 'adilah, 'aul, radd ─────────────────────────────
 
 export function babPenyesuaianSkrip(konteks: Konteks): HasilSkrip {
+  if (penerimaTunggalSeluruhHarta(konteks)) return undefined;
   const [sisaKeluar] = konteks.daftarLangkah('SISA_KELUAR');
   if (sisaKeluar) return barisSisaKeluar(konteks, sisaKeluar);
   const [kelas] = konteks.daftarLangkah('KELAS_MASALAH');
@@ -568,6 +586,7 @@ function barisNisabRadd(konteks: Konteks, satu: Langkah<'PERBANDINGAN_NISAB'>): 
 // ─── Supaya bagian jadi bulat (tashih) ────────────────────────────────────────
 
 export function babPembulatanSkrip(konteks: Konteks): HasilSkrip {
+  if (penerimaTunggalSeluruhHarta(konteks)) return undefined;
   const inkisar = konteks.daftarLangkah('PERBANDINGAN_NISAB').filter(satu => satu.tujuan === 'inkisar');
   if (inkisar.length === 0) return undefined;
   const [tashih] = konteks.daftarLangkah('TASHIH');

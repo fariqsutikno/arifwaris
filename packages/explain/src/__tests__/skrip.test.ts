@@ -287,3 +287,21 @@ describe('bab harta: urutan hak atas tirkah (HSL-184, HSL-185)', () => {
     expect(dasar.refs).toEqual(['R01-1', 'R01-6', 'R01-4']);
   });
 });
+
+describe('skrip penerima tunggal (HSL-159)', () => {
+  const sendiri = { input: inputBab16({
+    idPewaris: 'D',
+    orang: {
+      D: orangBab16('D', 'L', { statusHidup: 'wafat', idAyah: 'F1', idIbu: 'M1' }),
+      F1: orangBab16('F1', 'L', { statusHidup: 'wafat', penghubung: true, idAyah: 'GF1' }),
+      GF1: orangBab16('GF1', 'L'),
+      M1: orangBab16('M1', 'P', { statusHidup: 'wafat', penghubung: true }),
+    },
+    pernikahan: [],
+  }) } as typeof case01;
+
+  it('kakek sendirian: bagian, asal masalah, penyesuaian, dan pembulatan dilewati; satu kalimat lalu hasil', () => {
+    for (const tahap of ['bagian', 'ashl', 'penyesuaian', 'tashih']) expect(langkahDari(sendiri, tahap)).toEqual([]);
+    expect(teksNarasi(langkahDari(sendiri, 'ahliWaris').at(-1)!)).toContain('satu-satunya ahli waris');
+  });
+});

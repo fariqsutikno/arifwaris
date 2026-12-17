@@ -33665,6 +33665,20 @@
    "id": "{saham} ÷ {ruus} = {hasil_bagi}, pas",
    "ar": null,
    "versiTerbit": 873
+  },
+  {
+   "kunci": "narasi.langkah.ahli_waris.tunggal.narasi",
+   "halaman": "narasi",
+   "id": "{siapa} satu-satunya ahli waris, jadi menerima seluruh harta tanpa dibagi. Langsung ke hasil.",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "narasi.langkah.ahli_waris.tunggal.papan",
+   "halaman": "narasi",
+   "id": "{siapa} sendirian: seluruh harta",
+   "ar": null,
+   "versiTerbit": 873
   }
  ]
 }
