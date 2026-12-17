@@ -347,17 +347,21 @@ Format baris selesai: `- [x] Txxx ... — commit abc1234 · cek: #/rute langkah 
 - [x] T095a Prasyarat 12-1, 11-1, 6-3 dan durasi semua pelajaran (BLJ-001, BLJ-002 sebagian)
   Selesai: e2c9bbf7 · 12-1 butuh 6-3 dan 2-3, 11-1 butuh 8-3, 6-3 butuh 6-1; durasi 39 pelajaran = perkiraan baca (kata/180) + 2 menit latihan; materi:cek 0 peringatan, tes content hijau.
 - [ ] T095b 🧠 Pecah pelajaran 5-1 (±3.400 kata, nuqshan/hirman/6 yang tak gugur) menjadi dua pelajaran (BLJ-002 sisa; perubahan struktur kurikulum, jumlah pelajaran 55 dipakai tes)
+  Keputusan: Disetujui pemilik 2026-12-17. Dicek terhadap konten/materi di main (rombakan interaktif): temuan masih berlaku (kalimat >25 kata 33 vs 33, 5-1 ±3.380 kata, 'Bu Aminah' 6-3 dan 8-1 masih ada). Ditunda pemilik: materi dirombak oleh pemilik/GPT.
 - [x] T096a Jargon internal di pelajaran dan istilah baru 1-1 (BLJ-004, BLJ-003 sebagian)
   Selesai: e77d3468 · 'KB', '[SYF]', '[HNF]', 'Contoh KB' diganti 'kitab rujukan' dan nama madzhab di 4-3, 5-1, 13-2, 14-6, 12-3; 'dha'if' tak lagi istilah baru di 1-1.
 - [ ] T096b 🧠 Sisa BLJ-003: tunda kalalah/fardhu kifayah di 1-1, istilah inkisar/ru'us/FPB/tabayun/wafq di 7-2, jembatan 'tanpa radd' vs 'dilengkapi radd' di 12-1 (butuh penulisan ulang isi)
+  Keputusan: Disetujui pemilik 2026-12-17. Dicek terhadap konten/materi di main (rombakan interaktif): temuan masih berlaku (kalimat >25 kata 33 vs 33, 5-1 ±3.380 kata, 'Bu Aminah' 6-3 dan 8-1 masih ada). Ditunda pemilik: materi dirombak oleh pemilik/GPT.
 - [x] T097 Kode bagian di umpan balik kuis dan jawaban kuis inline hilang — BLJ-007, BLJ-009
   Selesai BLJ-007, BLJ-009: 9ac31ec0, 6f1b60e5 · tautan bagian di pelajaran dan pembahasan kuis kini 'bagian <judul>' (bukan '03'/'5d'); jawaban kuis inline tersimpan lewat catatLatihan dan dipulihkan saat halaman dibuka lagi · cek: #/belajar/<pelajaran> → jawab soal → muat ulang → pilihan dan pembahasan tetap. Diksi baru: belajar.lihat_bagian_judul, belajar.lihat_bagian_nomor.
 - [x] T098a Penandaan selesai pelajaran (BLJ-010)
   Selesai: fab025d5 · gulir ke dasar dan 'Berikutnya' tidak lagi menandai selesai; tautan teks 'Tandai pelajaran ini selesai' di bawah navigasi · cek: #/belajar/<pelajaran> → Berikutnya → kembali: belum selesai; klik Tandai → sidebar bertambah. Diksi baru: belajar.tandai_selesai, belajar.sudah_ditandai_selesai. Belum: selesai juga lewat kuis lulus, pemisahan 'dibaca' vs 'dikuasai', XP setengah (usul laporan, keputusan produk).
 - [ ] T098b 🧠 Bank kuis 227 soal: sebar kunci, 4 pilihan untuk menengah ke atas, acak urutan pilihan (BLJ-018). Menyentuh penilaian server per indeks dan teks pembahasan; butuh rancangan dulu
+  Keputusan: Disetujui pemilik 2026-12-17. Dicek terhadap konten/materi di main (rombakan interaktif): temuan masih berlaku (kalimat >25 kata 33 vs 33, 5-1 ±3.380 kata, 'Bu Aminah' 6-3 dan 8-1 masih ada). Ditunda pemilik: materi dirombak oleh pemilik/GPT.
 - [x] T099a Paman seibu di 12-1 dan 12-2 (BLJ-022)
   Selesai: 3a2d4bd4, 4a541d37 · 'saudara seibu dari ayah (paman seibu)' pada kemunculan pertama dan di tabel/soal ke-3 12-2 · cek: konten/materi/modul-12/12-2-tanzil.md
-- [!] T099b 🧠 Tulis ulang umpan dan pembahasan templat 37 soal modul 10 dan 12-15, hapus blok `dasar` generik, tujuan/ringkasan per pelajaran (BLJ-021)
+- [ ] T099b 🧠 Tulis ulang umpan dan pembahasan templat 37 soal modul 10 dan 12-15, hapus blok `dasar` generik, tujuan/ringkasan per pelajaran (BLJ-021)
+  Keputusan: Disetujui pemilik 2026-12-17. Dicek terhadap konten/materi di main (rombakan interaktif): temuan masih berlaku (kalimat >25 kata 33 vs 33, 5-1 ±3.380 kata, 'Bu Aminah' 6-3 dan 8-1 masih ada). Ditunda pemilik: materi dirombak oleh pemilik/GPT.
   Keputusan: Perlu kalimat alasan fikih baru per soal (±37 soal, 17 berkas) yang tidak tertulis verbatim di docs/kb. Usul: Opus/GPT menulis satu kalimat alasan per soal dari bab KB di `rujukan:` masing-masing, pemilik meninjau; Sonnet lalu memasukkan ke md dan menjalankan `pnpm materi:cek`. Setuju pembagian ini?
 - [x] T100 Stem soal fragmen dan istilah tanpa definisi, 1-4 gono-gini (BLJ-023, BLJ-025)
   Selesai: 92b74be7 · stem 14-5 (2), 12-4, 13-3, 15-2, 15-3 jadi kalimat tanya lengkap; 10-1 mendefinisikan unit saudara; 7-1 mendefinisikan simpanan; 1-4 punya paragraf gono-gini + KHI 96-97 (kalimat dari docs/kb/19 baris 36-37, ditandai 'hukum positif, bukan fikih'). Kelas D sudah didefinisikan di 13-3.
@@ -375,11 +379,13 @@ Format baris selesai: `- [x] Txxx ... — commit abc1234 · cek: #/rute langkah 
   Keputusan: Simulasi butuh pohon interaktif-ringan dengan panah penghalang dan kalimat baru; Pohon.tsx dilarang disentuh (bentrok jurnal). Usul default: tunda sampai jurnal digabung; kata baku "terhalang" di Simulasi dan legenda.
 - [x] T103a Laci 'Daftar materi' (BLJ-038)
   Selesai: 64897aaf · laci terbuka = role dialog + aria-modal, gulir latar terkunci, fokus kembali ke tombol 'Daftar materi' setelah Esc/tirai/tutup · cek: 390 px #/belajar/1-1-apa-itu-faraidh → Daftar materi → Esc: fokus di tombol pemicu. Belum: Back dari laci terbuka (butuh entri riwayat; akan ikut komponen Dialog GAY-052..060) dan jebakan Tab.
-- [!] T103b 🧠 Pecah kalimat >25 kata di 62 paragraf berkas pelajaran sumber (BLJ-039)
+- [ ] T103b 🧠 Pecah kalimat >25 kata di 62 paragraf berkas pelajaran sumber (BLJ-039)
+  Keputusan: Disetujui pemilik 2026-12-17. Dicek terhadap konten/materi di main (rombakan interaktif): temuan masih berlaku (kalimat >25 kata 33 vs 33, 5-1 ±3.380 kata, 'Bu Aminah' 6-3 dan 8-1 masih ada). Ditunda pemilik: materi dirombak oleh pemilik/GPT.
   Keputusan: Menulis ulang prosa 2-1, 2-3, 3-1, 3-3, 3-4, 4-2, 6-2, 11-4 bisa menggeser makna hukum; belum disentuh. Usul: dikerjakan per pelajaran oleh Opus/GPT dengan diff ditinjau pemilik. Setuju?
 - [x] T104a Tooltip istilah di pelajaran sumber (BLJ-041)
   Selesai: c7d38b1d, 70001e82, acc2f353 · 12 pelajaran (12-4, 13-3, 14-2..14-7, 15-1..15-4) kini bertooltip; tahap hitung 6-1..6-3, 7-1, 7-2 juga ditambah.
-- [!] T104b 🧠 Kepadatan istilah tahap hitung: satu istilah baru per paragraf di 7-2, 6-3, 6-1, 6-2, 7-1 (BLJ-040 sisa)
+- [ ] T104b 🧠 Kepadatan istilah tahap hitung: satu istilah baru per paragraf di 7-2, 6-3, 6-1, 6-2, 7-1 (BLJ-040 sisa)
+  Keputusan: Disetujui pemilik 2026-12-17. Dicek terhadap konten/materi di main (rombakan interaktif): temuan masih berlaku (kalimat >25 kata 33 vs 33, 5-1 ±3.380 kata, 'Bu Aminah' 6-3 dan 8-1 masih ada). Ditunda pemilik: materi dirombak oleh pemilik/GPT.
   Keputusan: Tooltip sudah ditambah (acc2f353); mengurangi kepadatan butuh penulisan ulang paragraf. Usul: Opus menulis ulang paragraf pembuka 7-2 dan 6-x per istilah dulu sebagai contoh, pemilik menilai gayanya. Setuju?
 - [o] T105 Pelajaran snapshot 1-1 'Apa itu faraidh?' (BLJ-042)
   Dikerjakan pemilik: `apps/web/src/snapshot.json` adalah ekspor DB (isi lama: video placeholder, 'Faraidh adalah bentuk jamak…', perluCek). Berkas sumber `konten/materi/modul-01/1-1-apa-itu-faraidh.md` sudah membuka dengan kisah keluarga (+ T096a). Perlu `pnpm materi:impor` ke DB lalu terbitkan ulang snapshot; agen tidak menulis ke Supabase.
@@ -802,7 +808,8 @@ Format baris selesai: `- [x] Txxx ... — commit abc1234 · cek: #/rute langkah 
   Catatan: Diksi baru: belajar.contoh_tidak_ditemukan_judul
 - [x] T208 🧠 Materi 1-1, 5-1, 6-2, 7-2, 11-1, 12-1 / Prasyarat dan "Lanjutkan" / Kuis 1-1 / Widget "Coba sendiri" (1-1) — BLJ-005, BLJ-006, BLJ-008, BLJ-011 — commit 4320f356 · cek: #/belajar/12-1-…: di bawah judul 'Sebaiknya dibaca dulu:' memuat prasyarat yang belum ditandai selesai
   Catatan: Diksi baru: belajar.sebaiknya_dibaca_dulu. BLJ-008 ikut T098b (acak/sebar kunci kuis, butuh rancangan); BLJ-005 dan BLJ-011 (isi md materi dan widget Coba sendiri) → T208a
-- [!] T208a 🧠 Isi materi md: nama tokoh 1-1, 12-1, sisa 3/4 di widget, 6-3 'Bu Aminah' pewaris L, istilah 6-3, 8-1 contoh umariyyatain — BLJ-005, BLJ-011, BLJ-012, BLJ-020, BLJ-024, BLJ-026
+- [ ] T208a 🧠 Isi materi md: nama tokoh 1-1, 12-1, sisa 3/4 di widget, 6-3 'Bu Aminah' pewaris L, istilah 6-3, 8-1 contoh umariyyatain — BLJ-005, BLJ-011, BLJ-012, BLJ-020, BLJ-024, BLJ-026
+  Keputusan: Disetujui pemilik 2026-12-17. Dicek terhadap konten/materi di main (rombakan interaktif): temuan masih berlaku (kalimat >25 kata 33 vs 33, 5-1 ±3.380 kata, 'Bu Aminah' 6-3 dan 8-1 masih ada). Ditunda pemilik: materi dirombak oleh pemilik/GPT.
   Keputusan: butir ini mengubah teks materi di konten/materi/*.md (dan perlu materi:impor + versi snapshot supaya sampai ke aplikasi) serta sebagian menyentuh contoh hitung. Bolehkah Sonnet menyunting md untuk perbaikan non-hukum (konsistensi nama, penjelasan istilah) dan menjalankan impor, sementara perubahan contoh hitung/angka tetap [!]?
 - [x] T209 🧠 1-1 / #/belajar / Blok dalil di pelajaran / Akhir pelajaran — BLJ-012, BLJ-013, BLJ-014, BLJ-015 — commit 4320f356 · cek: #/belajar: tanpa kartu 'Segera hadir' untuk cheatsheet; blok dasar tidak menampilkan chip Dalil ganda
   Catatan: BLJ-013, BLJ-014 selesai. BLJ-012 (nama 1-1) ikut T208a. BLJ-015 (tautan 'Latih bab ini') ditunda: penempatan tombol/tautan di akhir pelajaran adalah keputusan tampilan dan Latihan sedang didesain ulang
@@ -812,7 +819,8 @@ Format baris selesai: `- [x] Txxx ... — commit abc1234 · cek: #/rute langkah 
   Ditutup: sesuai keputusan Opus, tautan 'Tandai belum selesai' tidak ditambah; tidak ada perubahan kode.
   Keputusan: membatalkan selesai lalu menandai lagi akan mengantre kegiatan 'pelajaran' lagi (tandaiPelajaranSelesai), jadi 10 XP bisa diulang. Setujukah membatalkan hanya mengubah tampilan progres lokal tanpa mengantre kegiatan baru saat ditandai ulang (perlu penanda 'sudah pernah dapat XP' di server), atau tidak ditambah?
   Keputusan: Default Opus 2026-12-16: tidak ditambah; tutup.
-- [!] T211 🧠 8-1 ke rupiah / Seluruh materi / Blok video (54 blok) / 6-2 aul, kepala berkas — BLJ-026, BLJ-029, BLJ-030, BLJ-031
+- [ ] T211 🧠 8-1 ke rupiah / Seluruh materi / Blok video (54 blok) / 6-2 aul, kepala berkas — BLJ-026, BLJ-029, BLJ-030, BLJ-031
+  Keputusan: Disetujui pemilik 2026-12-17. Dicek terhadap konten/materi di main (rombakan interaktif): temuan masih berlaku (kalimat >25 kata 33 vs 33, 5-1 ±3.380 kata, 'Bu Aminah' 6-3 dan 8-1 masih ada). Ditunda pemilik: materi dirombak oleh pemilik/GPT.
 - [x] T212 🧠 Pemeriksa konten pnpm materi:cek / Kuis inline / Tabel pelajaran (3-1, 8-1, 9-1) / Simulasi materi 5.1 — BLJ-032, BLJ-033, BLJ-035, BLJ-037 — commit ac774c75 · cek: #/belajar/5-1-hajb: Simulasi menulis 'Terhalang oleh Ayah' (tanpa 'gugur:'), peraga memakai 'terhalang'
   Catatan: Diksi diubah teksnya: belajar.gugur ('gugur' → 'terhalang'). BLJ-035 sudah beres (ringkasKolomPerOrang menyembunyikan kolom Per orang bila tiap baris satu orang). BLJ-032 dan BLJ-033 (💡: pemeriksa kunci soal, antrean ulang kuis inline) tidak dikerjakan; BLJ-032 menyentuh scripts/materi-cek.ts dan butuh keputusan pemeriksa mana yang jadi sumber kebenaran
 - [!] T213 Pelajaran 2-2 dan kuis K-03 / Pelajaran 15-2 "Anak li'an dan anak zina" — BLJ-043, BLJ-044
