@@ -1,7 +1,8 @@
 import { fireEvent, render, screen, within } from '@testing-library/react';
 import { useState } from 'react';
 import { describe, expect, it } from 'vitest';
-import { kasusBaru, rapikanKeadaan, type Kasus } from '../kasus';
+import { kasusBaru, kasusBaruBertanyaHamil, rapikanKeadaan, type Kasus } from '../kasus';
+import { buatBagian, kekuranganBagian } from '../kelompok';
 import { jawabLanjutan, pilihKeadaan } from '../keadaanBaris';
 import { PertanyaanHamil } from '../layar/keadaan/PertanyaanHamil';
 import { BarisOrang } from '../layar/keluarga/BarisOrang';
@@ -98,6 +99,22 @@ describe('hamil per kartu (C4-3)', () => {
     fireEvent.click(screen.getByRole('radio', { name: /Belum lahir/ }));
     fireEvent.click(screen.getByRole('button', { name: /Lanjut/ }));
     expect(Object.values(terakhir.graf.orang).some(o => o.statusHidup === 'dalamKandungan' && o.idIbu === istri)).toBe(true);
+  });
+
+  it('kasus baru: tanpa jawaban bawaan, menahan bagian sampai dipilih; kasus lama tetap "Tidak" (LAB-022)', () => {
+    const baru = tambah(kasusBaruBertanyaHamil('L'), 'PEWARIS', 'ISTRI');
+    const awal = pilihKeadaan(baru.kasus, baru.id, 'hidup', 'PEWARIS');
+    expect(kekuranganBagian(awal, buatBagian('pasangan', 'PEWARIS'))).toContainEqual({ jenis: 'hamil', id: baru.id });
+    render(<KartuIstri awal={awal} id={baru.id} />);
+    const tidak = () => screen.getAllByRole('radio', { name: 'Tidak' }).at(-1)!;
+    expect(tidak().getAttribute('aria-checked')).toBe('false');
+    expect(screen.getAllByRole('radio', { name: 'Ya' }).at(-1)!.getAttribute('aria-checked')).toBe('false');
+    fireEvent.click(tidak());
+    expect(tidak().getAttribute('aria-checked')).toBe('true');
+    expect(terakhir.hamilDijawab).toEqual([baru.id]);
+    expect(kekuranganBagian(terakhir, buatBagian('pasangan', 'PEWARIS')).some(kurang => kurang.jenis === 'hamil')).toBe(false);
+    const lama = istriHidup();
+    expect(kekuranganBagian(lama.kasus, buatBagian('pasangan', 'PEWARIS')).some(kurang => kurang.jenis === 'hamil')).toBe(false);
   });
 
   it('perempuan yang bukan calon ibu janin atau sudah meninggal tidak ditanya hamil', () => {

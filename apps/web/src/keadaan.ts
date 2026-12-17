@@ -3,7 +3,7 @@
 // perpindahan langkah dibatasi validasi supaya stepper tidak bisa melompati isian yang belum lengkap.
 
 import { bolehUbahJenisKelamin, type IdOrang } from '@waris/engine';
-import { kasusBaru, rapikanKeadaan, type JenisKasus, type Kasus } from './kasus';
+import { kasusBaruBertanyaHamil, rapikanKeadaan, type JenisKasus, type Kasus } from './kasus';
 import type { Tujuan } from './preferensi';
 import { turunkanDariWaktu } from './silsilah';
 import { LANGKAH_HASIL, langkahTerjauh } from './layar/wizard/validasi';
@@ -67,7 +67,7 @@ export function pengurangKeadaan(keadaan: KeadaanAplikasi, aksi: Aksi): KeadaanA
 
 /** Kasus dibuat saat jenis kelamin pertama kali dipilih; sesudahnya hanya boleh diganti selama belum ada pasangan/anak. */
 function pilihPewaris(kasus: Kasus | null, jenisKelamin: 'L' | 'P', jenisKasus: JenisKasus | null): Kasus {
-  if (!kasus) return kasusBaru(jenisKelamin, jenisKasus ?? 'nyata');
+  if (!kasus) return kasusBaruBertanyaHamil(jenisKelamin, jenisKasus ?? 'nyata');
   const { idPewaris } = kasus.graf;
   if (!bolehUbahJenisKelamin(kasus.graf, idPewaris)) return kasus;
   const pewaris = kasus.graf.orang[idPewaris]!;

@@ -60,6 +60,9 @@ export interface Kasus {
   kelompokDijawab?: Record<IdOrang, Kelompok[]>;
   /** Baris hasil penghitung yang keadaannya belum dipilih. Khusus UI. */
   belumDiisi?: IdOrang[];
+  /** Calon ibu yang pertanyaan hamilnya sudah dijawab ("Tidak" juga jawaban). Khusus UI. Diberi `[]` oleh aplikasi saat membuat kasus nyata baru (`kasusNyataBaru`); kasus tanpa field ini
+   * dianggap sudah dijawab "Tidak" (LAB-022). */
+  hamilDijawab?: IdOrang[];
   /** Pengguna sengaja melewati harta (hanya ingin pecahan): harta 0 tidak lagi menahan wizard. Khusus UI. */
   hartaDilewati?: true;
   /** Jangkar diri; undefined = belum dijawab, null = mengisi untuk orang lain. Tidak ikut dibagikan. */
@@ -150,6 +153,7 @@ export function rapikanKeadaan(kasus: Kasus): Kasus {
   const kelompokDijawab = saringKunci(kasus.kelompokDijawab);
   const waktu = saringKunci(kasus.waktu);
   const belumDiisi = (kasus.belumDiisi ?? []).filter(ada);
+  const hamilDijawab = kasus.hamilDijawab?.filter(ada);
   const saya = kasus.saya === null ? null : kasus.saya !== undefined && ada(kasus.saya) ? kasus.saya : undefined;
   const peristiwa = (kasus.peristiwa ?? []).filter(e => ada(e.idOrang) && almarhum.has(e.sesudahWafat) && (e.jenis === 'lahir' || ada(e.idPasangan)));
   const urutanDijawab = (kasus.urutanDijawab ?? []).filter(id => diUrutan.has(id));
@@ -161,7 +165,7 @@ export function rapikanKeadaan(kasus: Kasus): Kasus {
 
   const {
     sudahDiterima: _sd, gharqa: _g, wafatSesudahDibagi: _w, dikandungSetelahWafat: _d, pilihanJanin: _p,
-    kelompokDijawab: _kd, waktu: _wk, belumDiisi: _bd, saya: _s, peristiwa: _pe, urutanDijawab: _ud, belumPasti: _bp, ...inti
+    kelompokDijawab: _kd, waktu: _wk, belumDiisi: _bd, hamilDijawab: _hd, saya: _s, peristiwa: _pe, urutanDijawab: _ud, belumPasti: _bp, ...inti
   } = kasus;
   return {
     ...inti,
@@ -173,6 +177,7 @@ export function rapikanKeadaan(kasus: Kasus): Kasus {
     ...(kelompokDijawab ? { kelompokDijawab } : {}),
     ...(waktu ? { waktu } : {}),
     ...(belumDiisi.length ? { belumDiisi } : {}),
+    ...(hamilDijawab ? { hamilDijawab } : {}),
     ...(saya !== undefined ? { saya } : {}),
     ...(peristiwa.length ? { peristiwa } : {}),
     ...(urutanDijawab.length ? { urutanDijawab } : {}),
@@ -249,6 +254,7 @@ function bacaTambahanV4(objek: Record<string, unknown>, graf: GrafKeluarga): Par
     hasil.kelompokDijawab = isi as Record<IdOrang, Kelompok[]>;
   }
   if (objek.belumDiisi !== undefined) hasil.belumDiisi = bacaDaftarOrang(objek.belumDiisi, graf);
+  if (objek.hamilDijawab !== undefined) hasil.hamilDijawab = bacaDaftarOrang(objek.hamilDijawab, graf);
   if (objek.hartaDilewati !== undefined) {
     if (objek.hartaDilewati !== true) throw salah();
     hasil.hartaDilewati = true;

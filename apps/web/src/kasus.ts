@@ -1,7 +1,7 @@
 // Sisi web dari Kasus: penyimpanan lokal dan pesan galat berbahasa. Tipe, pembuatan, dan validasi berkas ada di
 // @waris/latihan (murni, dipakai juga server); berkas ini meneruskan namanya karena puluhan layar mengimpor dari sini.
 
-import { bacaBerkasKasus, keJson, KELOMPOK, type GalatKasus, type Kasus } from '@waris/latihan';
+import { bacaBerkasKasus, kasusBaru, keJson, KELOMPOK, type GalatKasus, type JenisKasus, type Kasus } from '@waris/latihan';
 import { batasJumlah } from './checklist';
 import { laporPenyimpananPenuh } from './penyimpanan';
 import { t } from './terjemah';
@@ -12,6 +12,10 @@ export {
 export type {
   Kasus, KategoriHarta, JenisKasus, Pintu, Kelompok, TanggalKira, Peristiwa, HalBelumPasti, GharqaKasus,
 } from '@waris/latihan';
+
+/** Kasus nyata yang dibuat pengguna: pertanyaan hamil tiap calon ibu wajib dijawab (LAB-022); kasus lama tanpa `hamilDijawab` tidak ditahan. */
+export const kasusBaruBertanyaHamil = (jenisKelamin: 'L' | 'P', jenisKasus: JenisKasus = 'nyata'): Kasus =>
+  ({ ...kasusBaru(jenisKelamin, jenisKasus), ...(jenisKasus === 'nyata' ? { hamilDijawab: [] } : {}) });
 
 export const KUNCI_PENYIMPANAN = 'arif-waris:kasus';
 

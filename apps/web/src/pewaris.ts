@@ -14,6 +14,7 @@ export function gantiJenisKelaminPewaris(kasus: Kasus, jenisKelamin: 'L' | 'P'):
   return {
     ...baru, tirkah: kasus.tirkah, satuanPembulatan: kasus.satuanPembulatan,
     ...(kasus.rincianHarta ? { rincianHarta: kasus.rincianHarta } : {}),
+    ...(kasus.hamilDijawab ? { hamilDijawab: [] } : {}),
     ...(kasus.hartaDilewati ? { hartaDilewati: true as const } : {}),
     ...(kasus.pintu ? { pintu: kasus.pintu } : {}),
     ...(tahunWafat ? { waktu: { [idPewaris]: { wafat: tahunWafat } } } : {}),

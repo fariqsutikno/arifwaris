@@ -6,6 +6,7 @@ import type { IdOrang, KunciAhliWaris } from '@waris/engine';
 import { pertanyaanUrutanBerikut } from './antreanUrutan';
 import { daftarInduk, hitungIsian } from './checklist';
 import type { Kasus, Kelompok } from './kasus';
+import { calonIbuJanin } from './keadaanOrang';
 import { posisiPerluDitanya } from './ujiHipotetis';
 
 export type JenisBagian = Kelompok | 'urutan' | 'kamu';
@@ -180,7 +181,7 @@ export const adaSlotKosong = (kasus: Kasus, bagian: Bagian): boolean =>
   && slotTetap(kasus, bagian).some(kunci => orangDenganKunci(kasus, bagian.milik, kunci).length === 0);
 
 /** Yang membuat bagian belum lengkap: pertanyaannya sendiri, baris tetap yang kosong, atau orang yang keadaannya belum rampung. Satu sumber untuk status dan pesan. */
-export type Kekurangan = { jenis: 'jawaban' } | { jenis: 'slot'; kunci: KunciAhliWaris } | { jenis: 'orang'; id: IdOrang };
+export type Kekurangan = { jenis: 'jawaban' } | { jenis: 'slot'; kunci: KunciAhliWaris } | { jenis: 'orang'; id: IdOrang } | { jenis: 'hamil'; id: IdOrang };
 
 export function kekuranganBagian(kasus: Kasus, bagian: Bagian): Kekurangan[] {
   if (bagian.jenis === 'kamu') return kasus.saya === undefined ? [{ jenis: 'jawaban' }] : [];
@@ -193,7 +194,23 @@ export function kekuranganBagian(kasus: Kasus, bagian: Bagian): Kekurangan[] {
     ...(sudahDijawab(kasus, bagian.milik, bagian.jenis) || slotKosong.length > 0 ? [] : [{ jenis: 'jawaban' } as const]),
     ...slotKosong.map(kunci => ({ jenis: 'slot', kunci }) as const),
     ...anggotaBagian(kasus, bagian).filter(id => belumDiisi.has(id)).map(id => ({ jenis: 'orang', id }) as const),
+    ...calonHamilBelumDijawab(kasus, bagian).map(id => ({ jenis: 'hamil', id }) as const),
   ];
+}
+
+/**
+ * Calon ibu janin [R13-1] yang pertanyaan hamilnya belum dijawab, ditanya di kartunya; yang tak punya kartu ditanya umum di bagian anak
+ * (bila bagian itu berisi). Kasus tanpa `hamilDijawab` (kasus lama, latihan) dianggap sudah dijawab "Tidak" (LAB-022).
+ */
+function calonHamilBelumDijawab(kasus: Kasus, bagian: Bagian): IdOrang[] {
+  if (!kasus.hamilDijawab || bagian.jenis === 'urutan' || bagian.jenis === 'kamu' || bagian.jenis === 'anakBersama') return [];
+  const sudah = new Set(kasus.hamilDijawab);
+  const hamil = (id: IdOrang) => Object.values(kasus.graf.orang).some(orang => orang.statusHidup === 'dalamKandungan' && orang.idIbu === id);
+  const calon = calonIbuJanin(kasus, bagian.milik).map(satu => satu.idIbu).filter(id => !sudah.has(id) && !hamil(id));
+  if (calon.length === 0) return [];
+  const diBagian = anggotaBagian(kasus, bagian);
+  const berkartu = (id: IdOrang) => daftarBagian(kasus).some(lain => lain.milik === bagian.milik && anggotaBagian(kasus, lain).includes(id));
+  return calon.filter(id => diBagian.includes(id) || (bagian.jenis === 'anak' && diBagian.length > 0 && !berkartu(id)));
 }
 
 export const bagianLengkap = (kasus: Kasus, bagian: Bagian): boolean => kekuranganBagian(kasus, bagian).length === 0;

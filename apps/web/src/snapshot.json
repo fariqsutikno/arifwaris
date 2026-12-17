@@ -25220,7 +25220,7 @@
   {
    "kunci": "narasi.langkah.ashl.potong_sama.narasi",
    "halaman": "narasi",
-   "id": "Bayangkan harta sebagai satu bingkai. Penyebut bagian tadi {ashl}, jadi bingkai itu diisi {ashl} kotak sama besar.",
+   "id": "Bayangkan harta sebagai satu bingkai. Penyebut bagian tadi {ashl}, jadi bingkai itu diisi {ashl} kotak sama besar. Satu kotak ini dalam faraidh disebut saham, yaitu satu bagian kecil dari harta.",
    "ar": null,
    "versiTerbit": 873
   },
@@ -25234,7 +25234,7 @@
   {
    "kunci": "narasi.langkah.ashl.potong_beda.narasi",
    "halaman": "narasi",
-   "id": "Bayangkan harta sebagai satu bingkai. Penyebut bagian tadi berbeda-beda, jadi kita cari satu jumlah kotak yang cocok untuk semuanya.",
+   "id": "Bayangkan harta sebagai satu bingkai. Penyebut bagian tadi berbeda-beda, jadi kita cari satu jumlah kotak yang cocok untuk semuanya. Satu kotak ini dalam faraidh disebut saham, yaitu satu bagian kecil dari harta.",
    "ar": null,
    "versiTerbit": 873
   },
@@ -33691,6 +33691,34 @@
    "kunci": "hasil.nominal_tidak_dihitung",
    "halaman": "hasil",
    "id": "Nominal tidak dihitung karena harta belum diisi.",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.kanvas.kurang_hamil",
+   "halaman": "hitung",
+   "id": "Jawab dulu apakah {nama} sedang hamil.",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "akun.ganti_akun_judul",
+   "halaman": "akun",
+   "id": "Masuk dengan akun lain?",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "akun.ganti_akun_isi",
+   "halaman": "akun",
+   "id": "Ada {jumlah} perubahan akun sebelumnya yang belum terkirim. Bila lanjut, perubahan itu hilang.",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "akun.ganti_akun_lanjut",
+   "halaman": "akun",
+   "id": "Lanjut masuk",
    "ar": null,
    "versiTerbit": 873
   }

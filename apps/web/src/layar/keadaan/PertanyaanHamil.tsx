@@ -1,4 +1,4 @@
-// Pertanyaan hamil (spec 1.1, 1.3): bawaan "Tidak". "Ya" → dialog janin:
+// Pertanyaan hamil (spec 1.1, 1.3): kasus baru tanpa jawaban bawaan (wajib dipilih, LAB-022); kasus lama dan Latihan: bawaan "Tidak". "Ya" → dialog janin:
 // siapa → dari siapa → sudah lahir? Di kanvas ia ditanya per kartu calon ibu (`kartu`, siapa sudah jelas, jadi langkah "siapa" dilewati);
 // pertanyaan umum (tanpa `kartu`) hanya untuk calon di luar `kecuali` dan menyebut mereka, dan di Latihan untuk semua calon. Janin tersimpan sebagai satu node dalamKandungan per ibu [R13-3].
 // Bayi yang lahir lalu wafat diteruskan ke DialogKeadaan supaya masuk urutan wafat lewat jalur yang sama.
@@ -42,6 +42,9 @@ export function PertanyaanHamil({ kasus, idMayit, ubah, kartu, kecuali }: Props)
   const janinBabak = Object.values(kasus.graf.orang)
     .filter(o => o.statusHidup === 'dalamKandungan' && calon.some(c => c.idIbu === o.idIbu)).map(o => o.id);
   const [ada, setAda] = useState(janinBabak.length > 0);
+  // Kasus baru: belum dijawab sampai "Tidak" atau janin tercatat; kasus tanpa `hamilDijawab` dianggap sudah dijawab "Tidak".
+  const terjawab = !kasus.hamilDijawab || janinBabak.length > 0 || calon.every(satu => kasus.hamilDijawab!.includes(satu.idIbu));
+  const tandaiDijawab = (k: Kasus): Kasus => (k.hamilDijawab ? { ...k, hamilDijawab: [...new Set([...k.hamilDijawab, ...calon.map(satu => satu.idIbu)])] } : k);
   const [layar, setLayar] = useState<LayarJanin | null>(null);
   const [pilihan, setPilihan] = useState<string | null>(null);
   const [bayiWafat, setBayiWafat] = useState<IdOrang | null>(null);
@@ -63,7 +66,7 @@ export function PertanyaanHamil({ kasus, idMayit, ubah, kartu, kecuali }: Props)
         if (!pilihan) return;
         const baru = tambahJanin(kasus, layar.idIbu, pilihan === 'lain' ? undefined : pilihan);
         const idJanin = Object.keys(baru.graf.orang).find(idLain => !kasus.graf.orang[idLain])!;
-        ubah(() => baru);
+        ubah(() => tandaiDijawab(baru));
         return ke({ jenis: 'lahir', idJanin });
       }
       case 'lahir':
@@ -95,7 +98,7 @@ export function PertanyaanHamil({ kasus, idMayit, ubah, kartu, kecuali }: Props)
   const pilihAda = () => { setAda(true); mulaiDariKartu(); };
   // Dialog dibatalkan sebelum ada janin: jawaban kembali ke "Tidak", bukan "Ya" tanpa janin (LAB-023).
   const batalDialog = () => { ke(null); if (kartu && janinBabak.length === 0) setAda(false); };
-  const pilihTidakAda = () => (janinBabak.length > 0 ? setKonfirmasiHapus(true) : setAda(false));
+  const pilihTidakAda = () => { if (janinBabak.length > 0) { setKonfirmasiHapus(true); return; } setAda(false); ubah(tandaiDijawab); };
 
   const opsi = (daftar: Array<[string, string, string?]>) => (
     <div className="daftar-pintu" role="radiogroup" aria-labelledby={`${id}-tanya`}>
@@ -156,7 +159,7 @@ export function PertanyaanHamil({ kasus, idMayit, ubah, kartu, kecuali }: Props)
         saatSelesai={kasusBaru => { setBayiWafat(null); ubah(() => kasusBaru); }} />}
       {konfirmasiHapus && (
         <DialogKonfirmasi judul={t('hitung.janin.hapus_judul')} labelLanjut={t('hitung.penutup.ya_hapus')}
-          saatBatal={() => setKonfirmasiHapus(false)} saatLanjut={() => { hapusJanin(janinBabak); setAda(false); setKonfirmasiHapus(false); }}>
+          saatBatal={() => setKonfirmasiHapus(false)} saatLanjut={() => { hapusJanin(janinBabak); ubah(tandaiDijawab); setAda(false); setKonfirmasiHapus(false); }}>
           <p>{t('hitung.janin.hapus_isi')}</p>
         </DialogKonfirmasi>
       )}
@@ -166,7 +169,7 @@ export function PertanyaanHamil({ kasus, idMayit, ubah, kartu, kecuali }: Props)
         </h3>
         <p className={kartu ? 'keterangan-kartu' : 'keterangan'}>{kartu ? t('hitung.janin.tanya_kartu_ket') : t('hitung.janin.tanya_ket')}</p>
         <div className="ya-tidak" role="radiogroup" aria-labelledby={`${id}-hamil`}>
-          <button type="button" role="radio" aria-checked={!ada} onClick={pilihTidakAda}>{kartu ? t('hitung.kanvas.tidak') : t('hitung.janin.tidak_ada')}</button>
+          <button type="button" role="radio" aria-checked={!ada && terjawab} onClick={pilihTidakAda}>{kartu ? t('hitung.kanvas.tidak') : t('hitung.janin.tidak_ada')}</button>
           <button type="button" role="radio" aria-checked={ada} onClick={pilihAda}>{kartu ? t('hitung.kanvas.ya') : t('hitung.janin.ada')}</button>
         </div>
         {ada && (
