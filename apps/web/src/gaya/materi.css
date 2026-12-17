@@ -2,10 +2,10 @@
    Hanya tampilan; struktur dan perilaku ada di layar/belajar/Materi.tsx. */
 /* banner: selebar layar, nav menyatu di atasnya (body.layar-beranda); Kembali dan Bagikan ikut di dalamnya */
 .halaman-materi{margin:0;padding:0 0 24px}
-.hero-materi{position:relative;isolation:isolate;overflow:hidden;display:flex;flex-direction:column;align-items:flex-start;gap:10px;padding:20px var(--sisi) 36px;color:#fff;
-  background:radial-gradient(520px 260px at 90% 120%,rgba(255,150,40,.45),transparent 70%),radial-gradient(420px 240px at 0% 0%,rgba(60,210,170,.3),transparent 70%),linear-gradient(135deg,#0a2326,#0f3a38 60%,#0b2a2b)}
+.hero-materi{position:relative;isolation:isolate;overflow:hidden;display:flex;flex-direction:column;align-items:flex-start;gap:10px;padding:20px var(--sisi) 36px;color:var(--putih);
+  background:radial-gradient(520px 260px at 90% 120%,rgba(255,150,40,.45),transparent 70%),radial-gradient(420px 240px at 0% 0%,rgba(60,210,170,.3),transparent 70%),linear-gradient(135deg,var(--hero-1),var(--hero-2) 60%,var(--hero-3))}
 .baris-hero-materi{display:flex;align-items:center;justify-content:space-between;gap:12px;align-self:stretch;margin-bottom:10px}
-.hero-materi .tombol-kembali,.hero-materi .tombol-bagikan{color:#fff;border-radius:var(--radius-pill);background:rgba(255,255,255,.14)}
+.hero-materi .tombol-kembali,.hero-materi .tombol-bagikan{color:var(--putih);border-radius:var(--radius-pill);background:rgba(255,255,255,.14)}
 .hero-materi .tombol-kembali:hover,.hero-materi .tombol-bagikan:hover{background:rgba(255,255,255,.28)}
 .hero-materi h1{margin:0;max-width:24ch;font:500 var(--h1-hero)/1.1 var(--font-display);letter-spacing:-.02em;text-wrap:balance}
 .hero-materi .isi-hero-mini{display:flex;align-items:center;justify-content:space-between;gap:24px;align-self:stretch}
@@ -14,7 +14,7 @@
 .hero-materi.hero-mini h1,.halaman-hukum .hero-materi h1{font:600 var(--h1-datar)/1.2 var(--font-display);letter-spacing:-.01em}
 .hero-materi .lead{max-width:62ch;margin:0;font-size:18px;color:rgba(255,255,255,.88)}
 .hero-materi .label-langkah{color:rgba(255,255,255,.75)}
-.hero-materi .lencana-draf{color:#fff;padding:4px 12px;border-radius:var(--radius-pill);background:rgba(255,255,255,.16)}
+.hero-materi .lencana-draf{color:var(--putih);padding:4px 12px;border-radius:var(--radius-pill);background:rgba(255,255,255,.16)}
 .halaman-materi>.tata-materi{max-width:none;padding:28px var(--sisi) 72px;grid-template-columns:300px minmax(0,1fr);gap:28px}
 @media (min-width:981px){
   body.layar-beranda .halaman-materi>.hero-materi{padding-top:104px}
@@ -56,7 +56,7 @@ summary.judul-modul-sidebar:focus-visible{outline:3px solid var(--focus);outline
 .modul-sidebar ol{padding-bottom:6px}
 .pelajaran-sidebar{align-items:flex-start;border-radius:var(--radius-kartu);font-weight:500}
 .pelajaran-sidebar.selesai{color:var(--ink-muted)}
-.tanda-pelajaran{display:grid;place-items:center;flex:none;width:18px;height:18px;margin-top:1px;border:var(--border-w) solid var(--outline);border-radius:50%;font:700 12px/1 var(--font-sans);color:#fff}
+.tanda-pelajaran{display:grid;place-items:center;flex:none;width:18px;height:18px;margin-top:1px;border:var(--border-w) solid var(--outline);border-radius:50%;font:700 12px/1 var(--font-sans);color:var(--putih)}
 .pelajaran-sidebar.selesai .tanda-pelajaran{border-color:var(--sorot-fardh);background:var(--sorot-fardh)}
 /* pelajaran aktif ditandai lembut (hijau muda), supaya hanya banner yang jadi jangkar gelap di halaman */
 .pelajaran-sidebar[aria-current=page]{background:#e9f3d6;color:var(--ink);font-weight:700}
@@ -201,7 +201,7 @@ a.simpul:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
 .isi-batang{display:block;height:100%;border-radius:var(--radius-sm);background:var(--sorot-fardh);transition:width .5s ease}
 .isi-batang.sisa{background:repeating-linear-gradient(45deg,var(--sorot-fardh) 0 6px,var(--sorot-ashabah) 6px 12px)}
 .baris-batang .nilai{font-variant-numeric:tabular-nums}
-.baris-batang .nilai.turun{color:#a8410f}
+.baris-batang .nilai.turun{color:var(--aksen-tua)}
 @media (max-width:560px){.baris-batang{grid-template-columns:76px minmax(0,1fr) 84px;gap:8px;font-size:14px}}
 
 /* simulasi */
@@ -218,7 +218,7 @@ a.simpul:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
 @media (max-width:560px){.status-orang div{grid-template-columns:1fr;gap:2px}}
 
 /* ingat, dasar, tebak, lipat, matriks */
-.ingat{margin:18px 0 22px;padding:18px 20px;border-radius:var(--radius-lg);background:#dcefe2}
+.ingat{margin:18px 0 22px;padding:18px 20px;border-radius:var(--radius-lg);background:var(--mint)}
 .judul-ingat{display:flex;align-items:center;gap:8px;margin:0 0 10px;font:700 14px var(--font-sans);color:var(--ink)}
 .kunci-ingat{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 10px}
 .kunci-ingat span{display:inline-flex;flex-direction:column;min-width:120px;padding:10px 14px;border-radius:var(--radius-kartu);background:var(--surface-raised)}

@@ -3,13 +3,13 @@
 .belum-baris .deret{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
 .terjawab{color:var(--sukses);font-weight:600;font-size:14px;margin:0}
 .terjawab:empty{display:none}
-.wa{white-space:pre-wrap;font-size:14px;background:#fff;border:1px solid var(--divider);border-radius:var(--radius-md) var(--radius-md) var(--radius-md) var(--radius-xs);padding:12px 14px;max-width:440px}
+.wa{white-space:pre-wrap;font-size:14px;background:var(--putih);border:1px solid var(--divider);border-radius:var(--radius-md) var(--radius-md) var(--radius-md) var(--radius-xs);padding:12px 14px;max-width:440px}
 
 /* Kisah harta per babak (rencana 4, tugas 5). Mengikuti mockup v5. */
 .linimasa{position:relative;display:flex;flex-direction:column;padding-left:34px}
 .linimasa::before{content:"";position:absolute;left:11px;top:8px;bottom:8px;width:2px;background:var(--outline)}
-.babak{position:relative;display:flex;flex-direction:column;gap:10px;padding:16px 18px;border-radius:var(--radius-lg);background:#fff;border:1px solid var(--divider)}
-.babak::before{content:"";position:absolute;left:-29px;top:20px;width:14px;height:14px;border-radius:50%;background:#fff;border:3px solid var(--ink)}
+.babak{position:relative;display:flex;flex-direction:column;gap:10px;padding:16px 18px;border-radius:var(--radius-lg);background:var(--putih);border:1px solid var(--divider)}
+.babak::before{content:"";position:absolute;left:-29px;top:20px;width:14px;height:14px;border-radius:50%;background:var(--putih);border:3px solid var(--ink)}
 .babak.kini::before{background:var(--keturunan);border-color:var(--sukses)}
 .babak-kepala{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
 .babak .tahun-besar{font:500 28px/1 var(--font-display);letter-spacing:-.02em}

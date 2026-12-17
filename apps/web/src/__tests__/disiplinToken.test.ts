@@ -5,7 +5,7 @@ import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 
 const FOLDER_GAYA = join(__dirname, '..', 'gaya');
-const BATAS_HEX_DI_LUAR_TOKEN = 439;
+const BATAS_HEX_DI_LUAR_TOKEN = 258;
 // Hex di TS/TSX. Palet avatar (hasil/warnaOrang.ts, 11 hex) sengaja tetap: warnanya data per orang, bukan token tema.
 const BATAS_HEX_DI_KODE = 29;
 
