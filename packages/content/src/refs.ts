@@ -212,16 +212,51 @@ export const cariRujukan = (kode: string): EntriRujukan | undefined => menurutKo
 
 // ─── Teks ayat (KB bab 1.2) ───────────────────────────────────────────────────
 
-export interface Ayat { surah: string; ayat: number; teks: string }
+export interface Ayat { surah: string; ayat: number; teks: string; terjemah?: string; catatan?: string }
 
-/** Blok ayat bab 1.2: baris `**Surah: N** ...` diikuti kutipan `> teks`. */
+const AWALAN_TERJEMAH = 'Terjemah Kemenag RI: ';
+const AWALAN_CATATAN = 'Catatan: ';
+
+/** Blok ayat bab 1.2: baris `**Surah: N** ...`, kutipan `> teks`, lalu boleh `Terjemah Kemenag RI: ...` dan `Catatan: ...`. */
 export function bacaAyat(teksMarkdown: string): Ayat[] {
   const daftarBaris = teksMarkdown.split('\n');
   return daftarBaris.flatMap((baris, indeks) => {
     const judul = /^\*\*([A-Z][\w'-]*): (\d+)\*\*/.exec(baris);
     const barisBerikutnya = daftarBaris[indeks + 1];
-    return judul && barisBerikutnya?.startsWith('> ') ? [{ surah: judul[1]!, ayat: Number(judul[2]), teks: barisBerikutnya.slice(2).trim() }] : [];
+    if (!judul || !barisBerikutnya?.startsWith('> ')) return [];
+    const ambil = (selisih: number, awalan: string) => daftarBaris[indeks + selisih]?.startsWith(awalan) ? daftarBaris[indeks + selisih]!.slice(awalan.length).trim() : undefined;
+    const terjemah = ambil(2, AWALAN_TERJEMAH);
+    const catatan = terjemah === undefined ? undefined : ambil(3, AWALAN_CATATAN);
+    return [{ surah: judul[1]!, ayat: Number(judul[2]), teks: barisBerikutnya.slice(2).trim(), ...(terjemah && { terjemah }), ...(catatan && { catatan }) }];
   });
+}
+
+// Syahid di konten ditulis rasm imla'i, teks ayat di KB rasm Utsmani: dibandingkan tanpa harakat, tanda waqf,
+// alif (biasa, madd, wasl, khanjariyah) dan dengan alif maqshurah = ya'. Huruf lain tetap harus sama persis.
+const DIABAIKAN = /[\u064B-\u065F\u0670\u06D6-\u06ED\u0640\u0622\u0627\u0671]/;
+const SERAGAMKAN: Record<string, string> = { '\u0649': '\u064A' };
+
+/** Posisi [awal, akhir) syahid di teks ayat, setelah keduanya diseragamkan; undefined bila tidak ada. */
+export function posisiSyahid(teksAyat: string, syahid: string): [number, number] | undefined {
+  const seragam = (teks: string) => {
+    const huruf: string[] = []; const asal: number[] = [];
+    [...teks].forEach((karakter, indeks) => {
+      if (DIABAIKAN.test(karakter)) return;
+      if (/\s/.test(karakter)) { if (huruf.at(-1) !== ' ' && huruf.length > 0) { huruf.push(' '); asal.push(indeks); } return; }
+      huruf.push(SERAGAMKAN[karakter] ?? karakter); asal.push(indeks);
+    });
+    while (huruf.at(-1) === ' ') { huruf.pop(); asal.pop(); }
+    return { teks: huruf.join(''), asal };
+  };
+  const ayat = seragam(teksAyat);
+  const cari = seragam(syahid).teks;
+  const mulai = cari ? ayat.teks.indexOf(cari) : -1;
+  if (mulai < 0) return undefined;
+  const awal = ayat.asal[mulai]!;
+  const akhirSeragam = mulai + cari.length;
+  // Tanda yang menempel pada huruf terakhir (harakat, mad) ikut disorot sampai huruf berikutnya.
+  const akhir = akhirSeragam < ayat.asal.length ? ayat.asal[akhirSeragam]! : teksAyat.length;
+  return [awal, teksAyat.slice(awal, akhir).trimEnd().length + awal];
 }
 
 export const DAFTAR_AYAT: Ayat[] = bacaAyat(bab01);

@@ -1,6 +1,6 @@
 export { GLOSARIUM, cariIstilah, bacaGlosarium, slug, type EntriGlosarium } from './glossary.js';
 export {
-  DAFTAR_AYAT, RUJUKAN, JUDUL_BAB, DAFTAR_KITAB, DAFTAR_HADITS, TITIK_DIKAJI, barisTabelBagian, rujukanAyat, dalilUntuk, cariRujukan, bacaAyat, bacaPerluVerifikasi, bacaRujukan, bacaKeberlakuan, KEBERLAKUAN, MATRIKS_KHILAF, cariTitikKhilaf, sqlDaftarRefs, uraiTokenTautan, uraiTautan,
+  DAFTAR_AYAT, RUJUKAN, JUDUL_BAB, DAFTAR_KITAB, DAFTAR_HADITS, TITIK_DIKAJI, barisTabelBagian, rujukanAyat, posisiSyahid, dalilUntuk, cariRujukan, bacaAyat, bacaPerluVerifikasi, bacaRujukan, bacaKeberlakuan, KEBERLAKUAN, MATRIKS_KHILAF, cariTitikKhilaf, sqlDaftarRefs, uraiTokenTautan, uraiTautan,
   type Ayat, type TampilanDalil, type RujukanTerbaca, type EntriRujukan, type JenisDalil, type Kitab, type Hadits, type TitikDikaji, type TautanRujukan, type JenisTautan, type Keberlakuan, type TitikKhilaf,
 } from './refs.js';
 export {

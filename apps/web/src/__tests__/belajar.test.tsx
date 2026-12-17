@@ -62,7 +62,11 @@ it("rujukan Al-Qur'an: memilih hukum menyorot syahidnya; tab Arti/Tafsir yang ko
   const pertama = daftarSyahid()[0]!;
   expect(container.querySelector('mark.syahid')).toBeNull();
   fireEvent.click(screen.getByRole('button', { name: pertama.hukum }));
-  expect(container.querySelector('mark.syahid')?.textContent).toBe(pertama.syahid);
+  // T267: teks ayat Utsmani, syahid imla'i; yang disorot potongan Utsmani yang sepadan.
+  const { DAFTAR_AYAT, posisiSyahid } = await import('@waris/content');
+  const ayat = DAFTAR_AYAT.find(ayatIni => ayatIni.ayat === pertama.ayat)!;
+  expect(container.querySelector('mark.syahid')?.textContent).toBe(ayat.teks.slice(...posisiSyahid(ayat.teks, pertama.syahid)!));
+  expect(screen.getAllByText(/Terjemah Kemenag RI/)).toHaveLength(3);
   expect(screen.queryByRole('tab', { name: 'Arti' })).toBeNull();
   expect(screen.queryByText(/belum diisi/)).toBeNull();
 });

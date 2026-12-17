@@ -1,5 +1,5 @@
 import { describe, expect, test } from 'vitest';
-import { DAFTAR_AYAT, DAFTAR_HADITS, DAFTAR_KITAB, JUDUL_BAB, TITIK_DIKAJI, RUJUKAN, rujukanAyat, dalilUntuk, cariRujukan, bacaAyat, bacaPerluVerifikasi, bacaRujukan, KEBERLAKUAN, MATRIKS_KHILAF, cariTitikKhilaf, sqlDaftarRefs, uraiTokenTautan, uraiTautan } from '../index.js';
+import { posisiSyahid, DAFTAR_AYAT, DAFTAR_HADITS, DAFTAR_KITAB, JUDUL_BAB, TITIK_DIKAJI, RUJUKAN, rujukanAyat, dalilUntuk, cariRujukan, bacaAyat, bacaPerluVerifikasi, bacaRujukan, KEBERLAKUAN, MATRIKS_KHILAF, cariTitikKhilaf, sqlDaftarRefs, uraiTokenTautan, uraiTautan } from '../index.js';
 import { BERLAKU_LINTAS_MADZHAB } from '../../../engine/src/rulesets/berlaku.js';
 
 describe('parseRefs — tabel "Dasar dan Rujukan"', () => {
@@ -231,5 +231,18 @@ describe('Matriks khilaf bab 18.2', () => {
   const KODE_ENGINE = ['K02-3', 'K03-1', 'K04-1', 'K04-2', 'K04-3', 'K05-1', 'K07-1', 'K08-1', 'K09-1'];
   test.each(KODE_ENGINE)('%s yang dipakai engine ada di matriks', kode => {
     expect(cariTitikKhilaf(kode)).toBeDefined();
+  });
+});
+
+describe('ayat utuh Utsmani + syahid imla\'i (T267)', () => {
+  test('ketiga ayat punya terjemah Kemenag', () => {
+    expect(DAFTAR_AYAT.every(ayatIni => (ayatIni.terjemah ?? '').length > 0)).toBe(true);
+    expect(DAFTAR_AYAT[1]!.catatan).toContain('R04-17');
+  });
+  test('syahid imla\'i ditemukan di teks Utsmani, huruf berbeda tetap gagal', () => {
+    const teks = DAFTAR_AYAT[1]!.teks;
+    const posisi = posisiSyahid(teks, 'فَإِن كَانُوا أَكْثَرَ مِن ذَٰلِكَ فَهُمْ شُرَكَاءُ فِي الثُّلُثِ');
+    expect(posisi && teks.slice(...posisi)).toBe('فَإِن كَانُوٓا۟ أَكْثَرَ مِن ذَٰلِكَ فَهُمْ شُرَكَآءُ فِى ٱلثُّلُثِ');
+    expect(posisiSyahid(teks, 'فَلَهُنَّ الثُّلُثَانِ')).toBeUndefined();
   });
 });
