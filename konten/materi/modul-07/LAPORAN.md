@@ -14,7 +14,7 @@ DRAF BELUM DIVALIDASI. QA bahasa dan pemeriksaan kesesuaian KB secara independen
 - Tidak ada kaidah tambahan yang dimasukkan dari luar KB.
 
 ## Fakta wajib benar
-- Butir 6–9 dan 17 diterapkan pada bagian saudari, nenek, ashabah, anak laki-laki, dan pembeda madzhab; pemeriksaan independen belum dilakukan.
+- Butir 6–9 dan 17 diterapkan pada bagian saudari, nenek, ashabah, anak laki-laki, dan pembeda mazhab; pemeriksaan independen belum dilakukan.
 
 ## Keterbatasan draf
 - Sebagian pelajaran lebih singkat daripada sasaran bacaan 15–20 menit; peringatan durasi dicatat saat cek akhir. Kedalaman dan rasa tetap perlu dinilai pada giliran validasi modul.

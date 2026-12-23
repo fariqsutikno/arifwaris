@@ -371,7 +371,7 @@
       "isi": [
        {
         "jenis": "teks",
-        "teks": "Tidak lewat jalur waris. Sebab mewarisi menurut madzhab Syafi'i hanya empat: nikah, kekerabatan (nasab), wala', dan jihat al-Islam "
+        "teks": "Tidak lewat jalur waris. Sebab mewarisi menurut mazhab Syafi'i hanya empat: nikah, kekerabatan (nasab), wala', dan jihat al-Islam "
        },
        {
         "jenis": "rujukan",
@@ -755,7 +755,7 @@
        },
        {
         "jenis": "teks",
-        "teks": ". Radd dipakai karena baitul mal yang dikelola sesuai syariat tidak berjalan; ini pendapat yang dipilih para muhaqqiq madzhab Syafi'i untuk keadaan tersebut "
+        "teks": ". Radd dipakai karena baitul mal yang dikelola sesuai syariat tidak berjalan; ini pendapat yang dipilih para muhaqqiq mazhab Syafi'i untuk keadaan tersebut "
        },
        {
         "jenis": "rujukan",
@@ -862,7 +862,7 @@
        },
        {
         "jenis": "teks",
-        "teks": " punya aturan khusus: sebagian harta ditahan sampai statusnya jelas. Rincian menurut madzhab Syafi'i masih dilengkapi, jadi kalkulator belum menghitungnya "
+        "teks": " punya aturan khusus: sebagian harta ditahan sampai statusnya jelas. Rincian menurut mazhab Syafi'i masih dilengkapi, jadi kalkulator belum menghitungnya "
        },
        {
         "jenis": "rujukan",
@@ -931,14 +931,14 @@
    "isi": {
     "id": "madzhab-apa-yang-dipakai",
     "kelompok": "Pakai aplikasi",
-    "pertanyaan": "Madzhab apa yang dipakai?",
+    "pertanyaan": "Mazhab apa yang dipakai?",
     "jawaban": [
      {
       "jenis": "paragraf",
       "isi": [
        {
         "jenis": "teks",
-        "teks": "Hasil bawaan memakai madzhab Syafi'i; Hanbali, Hanafi, dan Maliki bisa dipilih di layar Hasil dan dibandingkan di Banding madzhab. KHI tampil sebagai informasi pembanding (hukum positif), bukan hasil hitung."
+        "teks": "Hasil bawaan memakai mazhab Syafi'i; Hanbali, Hanafi, dan Maliki bisa dipilih di layar Hasil dan dibandingkan di Banding mazhab. KHI tampil sebagai informasi pembanding (hukum positif), bukan hasil hitung."
        }
       ]
      }
@@ -1443,7 +1443,7 @@
       "isi": [
        {
         "jenis": "teks",
-        "teks": "Tirkah tidak langsung dibagi. Menurut madzhab Syafi'i urutannya begini "
+        "teks": "Tirkah tidak langsung dibagi. Menurut mazhab Syafi'i urutannya begini "
        },
        {
         "jenis": "rujukan",
@@ -1829,7 +1829,7 @@
       "isi": [
        {
         "jenis": "teks",
-        "teks": "Menurut madzhab Syafi'i sebabnya ada empat "
+        "teks": "Menurut mazhab Syafi'i sebabnya ada empat "
        },
        {
         "jenis": "rujukan",
@@ -2027,7 +2027,7 @@
        },
        {
         "jenis": "teks",
-        "teks": ". Menurut madzhab Syafi'i ada lima "
+        "teks": ". Menurut mazhab Syafi'i ada lima "
        },
        {
         "jenis": "rujukan",
@@ -2094,7 +2094,7 @@
         },
         {
          "jenis": "teks",
-         "teks": ". Menurut madzhab Syafi'i ini berlaku untuk "
+         "teks": ". Menurut mazhab Syafi'i ini berlaku untuk "
         },
         {
          "jenis": "tebal",
@@ -4495,7 +4495,7 @@
       "isi": [
        {
         "jenis": "teks",
-        "teks": "Urutan arah menurut madzhab Syafi'i"
+        "teks": "Urutan arah menurut mazhab Syafi'i"
        }
       ]
      },
@@ -6171,7 +6171,7 @@
     "pertanyaan": [
      {
       "jenis": "teks",
-      "teks": "Mana yang didahulukan dari tirkah menurut madzhab Syafi'i?"
+      "teks": "Mana yang didahulukan dari tirkah menurut mazhab Syafi'i?"
      }
     ],
     "pilihan": [
@@ -6204,7 +6204,7 @@
     "pembahasan": [
      {
       "jenis": "teks",
-      "teks": "Menurut madzhab Syafi'i, hak yang melekat pada barang tirkah (seperti barang gadai atau harta yang wajib dizakati) didahulukan bahkan atas biaya jenazah. Urutannya: hak atas barang → biaya jenazah → hutang → wasiat → warisan "
+      "teks": "Menurut mazhab Syafi'i, hak yang melekat pada barang tirkah (seperti barang gadai atau harta yang wajib dizakati) didahulukan bahkan atas biaya jenazah. Urutannya: hak atas barang → biaya jenazah → hutang → wasiat → warisan "
      },
      {
       "jenis": "rujukan",
@@ -6295,7 +6295,7 @@
     "pertanyaan": [
      {
       "jenis": "teks",
-      "teks": "Contoh fiktif: Pak Darman wafat dalam kecelakaan yang tidak sengaja disebabkan oleh keponakannya, yang juga ahli warisnya. Menurut madzhab Syafi'i, apakah keponakan itu mewarisi Pak Darman?"
+      "teks": "Contoh fiktif: Pak Darman wafat dalam kecelakaan yang tidak sengaja disebabkan oleh keponakannya, yang juga ahli warisnya. Menurut mazhab Syafi'i, apakah keponakan itu mewarisi Pak Darman?"
      }
     ],
     "pilihan": [
@@ -6328,7 +6328,7 @@
     "pembahasan": [
      {
       "jenis": "teks",
-      "teks": "Tidak mewarisi. Menurut madzhab Syafi'i semua bentuk pembunuhan menghalangi waris, termasuk yang tidak sengaja dan yang terjadi lewat sebab (Raudhah 6/31). Dalilnya hadits «القاتل لا يرث», yang sanadnya dha'if tetapi dikuatkan riwayat lain, termasuk ucapan 'Umar: «لا يرث القاتل خطأ ولا عمدا» "
+      "teks": "Tidak mewarisi. Menurut mazhab Syafi'i semua bentuk pembunuhan menghalangi waris, termasuk yang tidak sengaja dan yang terjadi lewat sebab (Raudhah 6/31). Dalilnya hadits «القاتل لا يرث», yang sanadnya dha'if tetapi dikuatkan riwayat lain, termasuk ucapan 'Umar: «لا يرث القاتل خطأ ولا عمدا» "
      },
      {
       "jenis": "rujukan",
@@ -9232,7 +9232,7 @@
   {
    "kunci": "beranda.hitung_pembagian_warisan_menurut_madzhab_syafi",
    "halaman": "beranda",
-   "id": "Hitung pembagian warisan menurut madzhab Syafi'i, lengkap dengan alasan tiap angkanya. Bisa dibandingkan dengan madzhab Hanbali, Hanafi, dan Maliki. Pelajari ilmunya pelan-pelan.",
+   "id": "Hitung pembagian warisan menurut mazhab Syafi'i, lengkap dengan alasan tiap angkanya. Bisa dibandingkan dengan mazhab Hanbali, Hanafi, dan Maliki. Pelajari ilmunya pelan-pelan.",
    "ar": "احسب قسمة التركة على مذهب الشافعي مع تعليل كل رقم، وتعلم العلم خطوة خطوة.",
    "versiTerbit": 283
   },
@@ -10310,7 +10310,7 @@
   {
    "kunci": "hitung.hasil_ini_menurut_madzhab_syafi_i",
    "halaman": "hitung",
-   "id": "Hasil ini menurut madzhab Syafi'i. Untuk pembagian nyata, musyawarahkan dengan ahli faraidh atau ustadz setempat.",
+   "id": "Hasil ini menurut mazhab Syafi'i. Untuk pembagian nyata, musyawarahkan dengan ahli faraidh atau ustadz setempat.",
    "ar": "هذه النتيجة على مذهب الشافعي. وللقسمة الحقيقية شاوروا أهل الفرائض أو عالما محليا.",
    "versiTerbit": 432
   },
@@ -12487,7 +12487,7 @@
   {
    "kunci": "rujukan.al_qur_an_sunnah_atsar_ijma",
    "halaman": "rujukan",
-   "id": "Al-Qur'an, sunnah, atsar, ijma', dan kitab madzhab yang menjadi dasar tiap hukum di aplikasi ini.",
+   "id": "Al-Qur'an, sunnah, atsar, ijma', dan kitab mazhab yang menjadi dasar tiap hukum di aplikasi ini.",
    "ar": "القرآن والسنة والآثار والإجماع وكتب المذهب التي بنيت عليها أحكام هذا التطبيق.",
    "versiTerbit": 741
   },
@@ -12620,7 +12620,7 @@
   {
    "kunci": "rujukan.kitab_madzhab",
    "halaman": "rujukan",
-   "id": "Kitab madzhab",
+   "id": "Kitab mazhab",
    "ar": "كتب المذهب",
    "versiTerbit": 760
   },
@@ -14062,7 +14062,7 @@
   {
    "kunci": "narasi.umum.pembukaan_madzhab",
    "halaman": "narasi",
-   "id": "Perhitungan ini menurut madzhab {madzhab}.",
+   "id": "Perhitungan ini menurut mazhab {madzhab}.",
    "ar": null,
    "versiTerbit": 873
   },
@@ -14356,7 +14356,7 @@
   {
    "kunci": "narasi.cerita.ahli_waris.khilaf",
    "halaman": "narasi",
-   "id": "Menurut madzhab {madzhab}, {isi}.",
+   "id": "Menurut mazhab {madzhab}, {isi}.",
    "ar": null,
    "versiTerbit": 873
   },
@@ -15945,7 +15945,7 @@
   {
    "kunci": "narasi.arab.pembukaan_madzhab",
    "halaman": "narasi",
-   "id": "Masalah ini menurut madzhab {madzhab}.",
+   "id": "Masalah ini menurut mazhab {madzhab}.",
    "ar": "هذه المسألة على المذهب {madzhab}.",
    "versiTerbit": 873
   },
@@ -16302,7 +16302,7 @@
   {
    "kunci": "narasi.arab.waratsah.khilaf",
    "halaman": "narasi",
-   "id": "Menurut madzhab {madzhab}: {isi}.",
+   "id": "Menurut mazhab {madzhab}: {isi}.",
    "ar": "على المذهب {madzhab}: {isi}.",
    "versiTerbit": 873
   },
@@ -16974,7 +16974,7 @@
   {
    "kunci": "narasi.dzawil_arham.khilaf_k14_3",
    "halaman": "narasi",
-   "id": "Menurut madzhab {madzhab}, laki-laki dan perempuan dalam satu cabang dibagi sama rata bila ayah dan ibunya sama. Pengecualiannya khal (2/3) dan khalah (1/3).",
+   "id": "Menurut mazhab {madzhab}, laki-laki dan perempuan dalam satu cabang dibagi sama rata bila ayah dan ibunya sama. Pengecualiannya khal (2/3) dan khalah (1/3).",
    "ar": "على المذهب {madzhab}: يُسوّى بين الذكر والأنثى إن اتحد أبواهما، إلا الخال (الثلثان) والخالة (الثلث).",
    "versiTerbit": 873
   },
@@ -17100,14 +17100,14 @@
   {
    "kunci": "narasi.taqdir.pembukaan.setengah",
    "halaman": "narasi",
-   "id": "Menurut madzhab {madzhab}, untuk {siapa} bagian tiap orang adalah rata-rata dari semua kemungkinan jenis kelaminnya, sehingga tidak ada yang ditahan karenanya.",
+   "id": "Menurut mazhab {madzhab}, untuk {siapa} bagian tiap orang adalah rata-rata dari semua kemungkinan jenis kelaminnya, sehingga tidak ada yang ditahan karenanya.",
    "ar": null,
    "versiTerbit": 873
   },
   {
    "kunci": "narasi.taqdir.pembukaan.terburuk",
    "halaman": "narasi",
-   "id": "Menurut madzhab Hanafi, {siapa} diberi kemungkinan yang paling kecil baginya, yaitu jika {kemungkinan}; ahli waris lain mengikuti kemungkinan itu.",
+   "id": "Menurut mazhab Hanafi, {siapa} diberi kemungkinan yang paling kecil baginya, yaitu jika {kemungkinan}; ahli waris lain mengikuti kemungkinan itu.",
    "ar": null,
    "versiTerbit": 873
   },
@@ -17359,7 +17359,7 @@
   {
    "kunci": "narasi.gharqa.metode.tilad",
    "halaman": "narasi",
-   "id": "Menurut madzhab Hanbali mereka saling mewarisi dari harta asli ({tilad}) saja. Tiap orang bergiliran dianggap wafat lebih dulu, lalu yang diwarisi rekannya diteruskan hanya kepada ahli waris rekan itu yang masih hidup.",
+   "id": "Menurut mazhab Hanbali mereka saling mewarisi dari harta asli ({tilad}) saja. Tiap orang bergiliran dianggap wafat lebih dulu, lalu yang diwarisi rekannya diteruskan hanya kepada ahli waris rekan itu yang masih hidup.",
    "ar": null,
    "versiTerbit": 873
   },
@@ -17415,7 +17415,7 @@
   {
    "kunci": "narasi.gharqa.harta_mauquf_semua",
    "halaman": "narasi",
-   "id": "Seluruh harta ini ditahan sampai janin lahir, sesuai madzhab {madzhab}.",
+   "id": "Seluruh harta ini ditahan sampai janin lahir, sesuai mazhab {madzhab}.",
    "ar": null,
    "versiTerbit": 873
   },
@@ -18360,7 +18360,7 @@
   {
    "kunci": "hitung.menurut_madzhab_syafii",
    "halaman": "hitung",
-   "id": "Menurut madzhab Syafi'i",
+   "id": "Menurut mazhab Syafi'i",
    "ar": null,
    "versiTerbit": 873
   },
@@ -19592,7 +19592,7 @@
   {
    "kunci": "rujukan.lead_kitab",
    "halaman": "rujukan",
-   "id": "Kitab madzhab yang menjadi sumber. Baca langsung di sini atau buka di situs sumbernya.",
+   "id": "Kitab mazhab yang menjadi sumber. Baca langsung di sini atau buka di situs sumbernya.",
    "ar": null,
    "versiTerbit": 873
   },
@@ -22903,21 +22903,21 @@
   {
    "kunci": "hitung.menurut_madzhab",
    "halaman": "hitung",
-   "id": "Menurut madzhab {nama}",
+   "id": "Menurut mazhab {nama}",
    "ar": null,
    "versiTerbit": 873
   },
   {
    "kunci": "hitung.ganti_madzhab",
    "halaman": "hitung",
-   "id": "ganti madzhab",
+   "id": "ganti mazhab",
    "ar": null,
    "versiTerbit": 873
   },
   {
    "kunci": "hitung.pilih_madzhab",
    "halaman": "hitung",
-   "id": "Pilih madzhab",
+   "id": "Pilih mazhab",
    "ar": null,
    "versiTerbit": 873
   },
@@ -22973,7 +22973,7 @@
   {
    "kunci": "hitung.madzhab_sumber_sekunder",
    "halaman": "hitung",
-   "id": "Madzhab {nama} di sini mengikuti nukilan Lahim dan Ithraa (sumber sekunder, belum dicocokkan ke kitab induk madzhab itu).",
+   "id": "Mazhab {nama} di sini mengikuti nukilan Lahim dan Ithraa (sumber sekunder, belum dicocokkan ke kitab induk mazhab itu).",
    "ar": null,
    "versiTerbit": 873
   },
@@ -22994,7 +22994,7 @@
   {
    "kunci": "hitung.banding_madzhab_judul",
    "halaman": "hitung",
-   "id": "Kata madzhab lain",
+   "id": "Kata mazhab lain",
    "ar": null,
    "versiTerbit": 873
   },
@@ -23666,7 +23666,7 @@
   {
    "kunci": "hasil.madzhab",
    "halaman": "hasil",
-   "id": "Madzhab",
+   "id": "Mazhab",
    "ar": null,
    "versiTerbit": 873
   },
@@ -23862,7 +23862,7 @@
   {
    "kunci": "hasil.bandingkan_madzhab",
    "halaman": "hasil",
-   "id": "Bandingkan madzhab",
+   "id": "Bandingkan mazhab",
    "ar": null,
    "versiTerbit": 873
   },
@@ -24086,7 +24086,7 @@
   {
    "kunci": "hasil.ditahan.dibuka_bersama_bayi",
    "halaman": "hasil",
-   "id": "Dipastikan setelah bayi lahir; menurut madzhab Syafi'i jumlah bayi tidak dibatasi, jadi bagiannya belum diberi",
+   "id": "Dipastikan setelah bayi lahir; menurut mazhab Syafi'i jumlah bayi tidak dibatasi, jadi bagiannya belum diberi",
    "ar": null,
    "versiTerbit": 873
   },
@@ -27425,7 +27425,7 @@
   {
    "kunci": "hasil.menurut_madzhab_dibagi",
    "halaman": "hasil",
-   "id": "Menurut madzhab {nama}, dibagi ke {jumlah} orang.",
+   "id": "Menurut mazhab {nama}, dibagi ke {jumlah} orang.",
    "ar": null,
    "versiTerbit": 873
   },
@@ -27523,7 +27523,7 @@
   {
    "kunci": "hasil.ringkasan_teks.judul",
    "halaman": "hasil",
-   "id": "Pembagian waris {nama} (madzhab {madzhab})",
+   "id": "Pembagian waris {nama} (mazhab {madzhab})",
    "ar": null,
    "versiTerbit": 873
   },
@@ -28692,7 +28692,7 @@
   {
    "kunci": "syarat.hasil_isi",
    "halaman": "syarat",
-   "id": "Hasil mengikuti madzhab yang kamu pilih (bawaan: Syafi'i) dan sumber yang ditampilkan di tiap langkah. Itu alat bantu belajar dan perhitungan awal, bukan fatwa, bukan putusan pengadilan, dan bukan nasihat hukum.\n\nUntuk pembagian waris yang sebenarnya, periksa fakta, dokumen, utang, wasiat, hibah, dan ahli warismu bersama ulama atau lembaga fatwa, serta pengadilan agama, notaris, atau penasihat hukum yang berwenang. Hukum positif (misalnya KHI) ditandai terpisah dari fikih; menyebut sebuah aturan tidak berarti kami memberi pendapat hukum atas kasusmu.\n\nKasus yang aturannya belum didukung atau datanya kurang akan ditandai, bukan ditebak. Namun sistem tidak selalu bisa mengenali setiap kekurangan atau keadaan khusus, jadi tidak adanya peringatan bukan jaminan bahwa kasusnya lengkap atau hasilnya benar.\n\nKamu bertanggung jawab memeriksa data yang kamu isi dan hasilnya sebelum mengandalkannya. Sejauh diizinkan hukum, kami tidak bertanggung jawab atas keputusan yang kamu ambil hanya dari hasil aplikasi tanpa memeriksanya ke pihak berwenang.",
+   "id": "Hasil mengikuti mazhab yang kamu pilih (bawaan: Syafi'i) dan sumber yang ditampilkan di tiap langkah. Itu alat bantu belajar dan perhitungan awal, bukan fatwa, bukan putusan pengadilan, dan bukan nasihat hukum.\n\nUntuk pembagian waris yang sebenarnya, periksa fakta, dokumen, utang, wasiat, hibah, dan ahli warismu bersama ulama atau lembaga fatwa, serta pengadilan agama, notaris, atau penasihat hukum yang berwenang. Hukum positif (misalnya KHI) ditandai terpisah dari fikih; menyebut sebuah aturan tidak berarti kami memberi pendapat hukum atas kasusmu.\n\nKasus yang aturannya belum didukung atau datanya kurang akan ditandai, bukan ditebak. Namun sistem tidak selalu bisa mengenali setiap kekurangan atau keadaan khusus, jadi tidak adanya peringatan bukan jaminan bahwa kasusnya lengkap atau hasilnya benar.\n\nKamu bertanggung jawab memeriksa data yang kamu isi dan hasilnya sebelum mengandalkannya. Sejauh diizinkan hukum, kami tidak bertanggung jawab atas keputusan yang kamu ambil hanya dari hasil aplikasi tanpa memeriksanya ke pihak berwenang.",
    "ar": null,
    "versiTerbit": 873
   },
@@ -29126,14 +29126,14 @@
   {
    "kunci": "narasi.khi.label.fikih",
    "halaman": "narasi",
-   "id": "Menurut fikih madzhab {madzhab}",
+   "id": "Menurut fikih mazhab {madzhab}",
    "ar": null,
    "versiTerbit": 873
   },
   {
    "kunci": "narasi.khi.label.fikih_cadangan",
    "halaman": "narasi",
-   "id": "Madzhab {madzhab} belum dibahas pada butir ini; berikut menurut madzhab {pembanding}",
+   "id": "Mazhab {madzhab} belum dibahas pada butir ini; berikut menurut mazhab {pembanding}",
    "ar": null,
    "versiTerbit": 873
   },
@@ -29245,7 +29245,7 @@
   {
    "kunci": "hasil.khi.pengantar",
    "halaman": "hasil",
-   "id": "Pengadilan Agama memakai Kompilasi Hukum Islam (KHI). Berikut yang berbeda atau perlu diketahui dibanding hasil fikih madzhab {madzhab} di layar ini. KHI adalah hukum positif, bukan fikih, dan tidak ada hasil hitung KHI di sini.",
+   "id": "Pengadilan Agama memakai Kompilasi Hukum Islam (KHI). Berikut yang berbeda atau perlu diketahui dibanding hasil fikih mazhab {madzhab} di layar ini. KHI adalah hukum positif, bukan fikih, dan tidak ada hasil hitung KHI di sini.",
    "ar": null,
    "versiTerbit": 873
   },
@@ -29861,14 +29861,14 @@
   {
    "kunci": "hitung.madzhab_sumber_kitab",
    "halaman": "hitung",
-   "id": "Madzhab {nama} di sini mengikuti kitab madzhab itu sendiri. Sebagian kecil titik masih bersumber nukilan Lahim dan Ithraa; tiap titik menyebut sumbernya.",
+   "id": "Mazhab {nama} di sini mengikuti kitab mazhab itu sendiri. Sebagian kecil titik masih bersumber nukilan Lahim dan Ithraa; tiap titik menyebut sumbernya.",
    "ar": null,
    "versiTerbit": 873
   },
   {
    "kunci": "hitung.banding_madzhab_sumber_kitab",
    "halaman": "hitung",
-   "id": "Hanbali, Hanafi, Maliki menurut kitab madzhab masing-masing; sumber disebut di tiap titik.",
+   "id": "Hanbali, Hanafi, Maliki menurut kitab mazhab masing-masing; sumber disebut di tiap titik.",
    "ar": null,
    "versiTerbit": 873
   },
@@ -30470,21 +30470,21 @@
   {
    "kunci": "soal_kuis.tanya.bagian",
    "halaman": "soal_kuis",
-   "id": "Menurut madzhab Syafi'i, berapa bagian akhir {siapa} dari seluruh harta?",
+   "id": "Menurut mazhab Syafi'i, berapa bagian akhir {siapa} dari seluruh harta?",
    "ar": null,
    "versiTerbit": 873
   },
   {
    "kunci": "soal_kuis.tanya.bagian_banyak",
    "halaman": "soal_kuis",
-   "id": "Menurut madzhab Syafi'i, berapa bagian akhir {siapa} secara keseluruhan (bukan per orang) dari seluruh harta?",
+   "id": "Menurut mazhab Syafi'i, berapa bagian akhir {siapa} secara keseluruhan (bukan per orang) dari seluruh harta?",
    "ar": null,
    "versiTerbit": 873
   },
   {
    "kunci": "soal_kuis.tanya.gugur",
    "halaman": "soal_kuis",
-   "id": "Menurut madzhab Syafi'i, siapa yang tidak mendapat bagian karena terhalang (hajb hirman)?",
+   "id": "Menurut mazhab Syafi'i, siapa yang tidak mendapat bagian karena terhalang (hajb hirman)?",
    "ar": null,
    "versiTerbit": 873
   },
@@ -30498,7 +30498,7 @@
   {
    "kunci": "soal_kuis.tanya.ashabah",
    "halaman": "soal_kuis",
-   "id": "Menurut madzhab Syafi'i, siapa yang menerima sisa harta sebagai ashabah?",
+   "id": "Menurut mazhab Syafi'i, siapa yang menerima sisa harta sebagai ashabah?",
    "ar": null,
    "versiTerbit": 873
   },
@@ -31205,28 +31205,28 @@
   {
    "kunci": "amin.madzhab_hnb",
    "halaman": "amin",
-   "id": "Madzhab Hanbali",
+   "id": "Mazhab Hanbali",
    "ar": null,
    "versiTerbit": 873
   },
   {
    "kunci": "amin.madzhab_hnf",
    "halaman": "amin",
-   "id": "Madzhab Hanafi",
+   "id": "Mazhab Hanafi",
    "ar": null,
    "versiTerbit": 873
   },
   {
    "kunci": "amin.madzhab_mlk",
    "halaman": "amin",
-   "id": "Madzhab Maliki",
+   "id": "Mazhab Maliki",
    "ar": null,
    "versiTerbit": 873
   },
   {
    "kunci": "amin.madzhab_syf",
    "halaman": "amin",
-   "id": "Madzhab Syafi'i",
+   "id": "Mazhab Syafi'i",
    "ar": null,
    "versiTerbit": 873
   },
@@ -31800,7 +31800,7 @@
   {
    "kunci": "privasi.amin_isi",
    "halaman": "privasi",
-   "id": "AMIN adalah teman belajar di dalam aplikasi. Kamu bisa bertanya soal waris atau cara memakai aplikasi. Jawabannya dibuat oleh kecerdasan buatan (AI) milik pihak lain, bukan oleh kami.\n\nAMIN sedang dinonaktifkan sementara. Selama itu tidak ada pertanyaan baru yang dikirim ke penyedia AI.\n\nJawaban AMIN bisa saja kurang tepat. AMIN bukan fatwa dan bukan nasihat hukum. Untuk kasus nyata, tanyakan ke ulama atau ahli yang berwenang.\n\nAMIN hanya menjawab kalau kamu memberi izin. Izinnya diminta terpisah sebelum pertanyaan pertama. Tanpa izin itu, tidak ada yang dikirim ke layanan AI. Izinnya bisa kamu cabut di Pengaturan akun kapan saja, dan sejak itu AMIN berhenti menjawab.\n\nYang kami kirim ke layanan AI setiap kali kamu bertanya: judul halaman yang sedang kamu buka; pertanyaan yang kamu ketik; teks yang kamu sorot di layar bila kamu memakai \"tanya soal ini\" (paling banyak 500 karakter); beberapa potongan materi dan panduan dari kami; dan sampai 6 pesan terakhir di percakapan yang sama.\n\nBila kamu bertanya sambil melihat hasil hitungan, kami juga mengirim ringkasannya: madzhab, sebutan ahli waris seperti \"istri\" atau \"anak laki-laki\", jumlahnya, statusnya, dan bagiannya dalam pecahan. Nama orang dan nominal harta tidak ikut dikirim.\n\nYang tidak kami kirim: nama atau email akunmu, foto, dan riwayat belajarmu. Tetapi apa yang kamu ketik atau sorot sendiri ikut terkirim apa adanya, dan kami tidak bisa menyaring semuanya. Jangan menulis nama orang, alamat, nomor identitas, atau jumlah harta di pertanyaanmu.\n\nSiapa yang menerima: pertanyaanmu lewat sebuah layanan perantara AI pihak ketiga, lalu sampai ke penyedia model AI, saat ini DeepSeek. Mereka bukan bagian dari kami. Penyedia dan layanan perantara bisa berganti; bila itu terjadi, kebijakan ini diperbarui dan kamu diminta menyetujuinya lagi.\n\nPelatihan model: kami meminta penyedia agar tidak memakai data kami untuk melatih model mereka. Tetapi kebijakan pihak ketiga ada di luar kendali kami, jadi kami tidak bisa menjamin hal itu. Kami sendiri tidak melatih model AI memakai datamu.\n\nData yang kamu kirim ke AMIN diproses di luar Indonesia. Artinya datamu berpindah lintas negara. Dasarnya izin AMIN yang kamu berikan, dan kami tetap bertanggung jawab atas pemrosesan itu. Hakmu di bagian \"Hakmu\" tetap berlaku, termasuk mencabut izin AMIN di Pengaturan akun atau menghapus akunmu.\n\nPercakapan yang kami simpan: pertanyaanmu, jawaban AMIN, dan penilaian jempolmu disimpan di akunmu supaya bisa kamu baca lagi di halaman Percakapan AMIN. Hanya kamu yang bisa melihatnya. Kamu bisa menghapus satu percakapan atau semuanya kapan saja, dan percakapan ikut dalam berkas \"Unduh dataku\". Bila kamu menghapus akun, semua percakapan dan catatan koinmu ikut terhapus. Ringkasan hasil hitungan yang dikirim sebagai konteks tidak kami simpan.\n\nBiaya: saat ini AMIN gratis dengan jatah harian, dihitung dengan koin. Koin bukan uang dan tidak bisa dipindah atau diuangkan. Bila kelak AMIN berbayar, kami memberi tahu lebih dulu.",
+   "id": "AMIN adalah teman belajar di dalam aplikasi. Kamu bisa bertanya soal waris atau cara memakai aplikasi. Jawabannya dibuat oleh kecerdasan buatan (AI) milik pihak lain, bukan oleh kami.\n\nAMIN sedang dinonaktifkan sementara. Selama itu tidak ada pertanyaan baru yang dikirim ke penyedia AI.\n\nJawaban AMIN bisa saja kurang tepat. AMIN bukan fatwa dan bukan nasihat hukum. Untuk kasus nyata, tanyakan ke ulama atau ahli yang berwenang.\n\nAMIN hanya menjawab kalau kamu memberi izin. Izinnya diminta terpisah sebelum pertanyaan pertama. Tanpa izin itu, tidak ada yang dikirim ke layanan AI. Izinnya bisa kamu cabut di Pengaturan akun kapan saja, dan sejak itu AMIN berhenti menjawab.\n\nYang kami kirim ke layanan AI setiap kali kamu bertanya: judul halaman yang sedang kamu buka; pertanyaan yang kamu ketik; teks yang kamu sorot di layar bila kamu memakai \"tanya soal ini\" (paling banyak 500 karakter); beberapa potongan materi dan panduan dari kami; dan sampai 6 pesan terakhir di percakapan yang sama.\n\nBila kamu bertanya sambil melihat hasil hitungan, kami juga mengirim ringkasannya: mazhab, sebutan ahli waris seperti \"istri\" atau \"anak laki-laki\", jumlahnya, statusnya, dan bagiannya dalam pecahan. Nama orang dan nominal harta tidak ikut dikirim.\n\nYang tidak kami kirim: nama atau email akunmu, foto, dan riwayat belajarmu. Tetapi apa yang kamu ketik atau sorot sendiri ikut terkirim apa adanya, dan kami tidak bisa menyaring semuanya. Jangan menulis nama orang, alamat, nomor identitas, atau jumlah harta di pertanyaanmu.\n\nSiapa yang menerima: pertanyaanmu lewat sebuah layanan perantara AI pihak ketiga, lalu sampai ke penyedia model AI, saat ini DeepSeek. Mereka bukan bagian dari kami. Penyedia dan layanan perantara bisa berganti; bila itu terjadi, kebijakan ini diperbarui dan kamu diminta menyetujuinya lagi.\n\nPelatihan model: kami meminta penyedia agar tidak memakai data kami untuk melatih model mereka. Tetapi kebijakan pihak ketiga ada di luar kendali kami, jadi kami tidak bisa menjamin hal itu. Kami sendiri tidak melatih model AI memakai datamu.\n\nData yang kamu kirim ke AMIN diproses di luar Indonesia. Artinya datamu berpindah lintas negara. Dasarnya izin AMIN yang kamu berikan, dan kami tetap bertanggung jawab atas pemrosesan itu. Hakmu di bagian \"Hakmu\" tetap berlaku, termasuk mencabut izin AMIN di Pengaturan akun atau menghapus akunmu.\n\nPercakapan yang kami simpan: pertanyaanmu, jawaban AMIN, dan penilaian jempolmu disimpan di akunmu supaya bisa kamu baca lagi di halaman Percakapan AMIN. Hanya kamu yang bisa melihatnya. Kamu bisa menghapus satu percakapan atau semuanya kapan saja, dan percakapan ikut dalam berkas \"Unduh dataku\". Bila kamu menghapus akun, semua percakapan dan catatan koinmu ikut terhapus. Ringkasan hasil hitungan yang dikirim sebagai konteks tidak kami simpan.\n\nBiaya: saat ini AMIN gratis dengan jatah harian, dihitung dengan koin. Koin bukan uang dan tidak bisa dipindah atau diuangkan. Bila kelak AMIN berbayar, kami memberi tahu lebih dulu.",
    "ar": null,
    "versiTerbit": 873
   },
@@ -35881,14 +35881,14 @@
   {
    "kunci": "hitung.banding_madzhab_sama",
    "halaman": "hitung",
-   "id": "Keempat madzhab memberi pembagian yang sama untuk kasus ini.",
+   "id": "Keempat mazhab memberi pembagian yang sama untuk kasus ini.",
    "ar": null,
    "versiTerbit": 873
   },
   {
    "kunci": "hitung.banding_madzhab_tak_lengkap",
    "halaman": "hitung",
-   "id": "Kasus ini belum bisa dihitung di semua madzhab, jadi perbandingannya belum bisa ditampilkan. Kamu masih bisa memilih satu madzhab lewat Ganti madzhab.",
+   "id": "Kasus ini belum bisa dihitung di semua mazhab, jadi perbandingannya belum bisa ditampilkan. Kamu masih bisa memilih satu mazhab lewat Ganti mazhab.",
    "ar": null,
    "versiTerbit": 873
   },
@@ -35930,21 +35930,21 @@
   {
    "kunci": "hasil.alasan.belum_tersedia_radd",
    "halaman": "hasil",
-   "id": "Pembagian sisa (radd) belum tersedia untuk madzhab {nama}.",
+   "id": "Pembagian sisa (radd) belum tersedia untuk mazhab {nama}.",
    "ar": null,
    "versiTerbit": 873
   },
   {
    "kunci": "hasil.alasan.belum_tersedia_dzawil_arham",
    "halaman": "hasil",
-   "id": "Pembagian untuk dzawil arham belum tersedia untuk madzhab {nama}.",
+   "id": "Pembagian untuk dzawil arham belum tersedia untuk mazhab {nama}.",
    "ar": null,
    "versiTerbit": 873
   },
   {
    "kunci": "hasil.alasan.belum_tersedia_umum",
    "halaman": "hasil",
-   "id": "Sebagian aturan yang dipakai kasus ini belum tersedia untuk madzhab {nama}.",
+   "id": "Sebagian aturan yang dipakai kasus ini belum tersedia untuk mazhab {nama}.",
    "ar": null,
    "versiTerbit": 873
   },
@@ -36049,14 +36049,14 @@
   {
    "kunci": "hitung.banding_madzhab_sebagian",
    "halaman": "hitung",
-   "id": "Madzhab {daftar} belum bisa menghitung kasus ini.",
+   "id": "Mazhab {daftar} belum bisa menghitung kasus ini.",
    "ar": null,
    "versiTerbit": 873
   },
   {
    "kunci": "narasi.cerita.ahli_waris.isi_khilaf.k07_1_banding",
    "halaman": "narasi",
-   "id": "Menurut madzhab Syafi'i dan Maliki, saudara kandung digabung dengan saudara seibu dalam sepertiga (musyarrakah).",
+   "id": "Menurut mazhab Syafi'i dan Maliki, saudara kandung digabung dengan saudara seibu dalam sepertiga (musyarrakah).",
    "ar": null,
    "versiTerbit": 873
   },
@@ -36805,7 +36805,7 @@
   {
    "kunci": "hitung.madzhab_sumber_per_titik_semua",
    "halaman": "hitung",
-   "id": "Di madzhab selain Syafi'i, sumbernya disebut di tiap titik yang berbeda.",
+   "id": "Di mazhab selain Syafi'i, sumbernya disebut di tiap titik yang berbeda.",
    "ar": null,
    "versiTerbit": 873
   },
@@ -37274,7 +37274,7 @@
   {
    "kunci": "narasi.langkah.radd.alasan_syafii.narasi",
    "halaman": "narasi",
-   "id": "Menurut madzhab Syafi'i, asalnya sisa harta diserahkan ke baitul mal. Tetapi bila baitul mal tidak dikelola sesuai syariat, seperti sekarang, pendapat yang lebih kuat menurut para muhaqqiq madzhab adalah sisa dikembalikan kepada ahli waris.",
+   "id": "Menurut mazhab Syafi'i, asalnya sisa harta diserahkan ke baitul mal. Tetapi bila baitul mal tidak dikelola sesuai syariat, seperti sekarang, pendapat yang lebih kuat menurut para muhaqqiq mazhab adalah sisa dikembalikan kepada ahli waris.",
    "ar": null,
    "versiTerbit": 873
   },
@@ -37358,49 +37358,49 @@
   {
    "kunci": "tanya_jawab.madzhab_syafii",
    "halaman": "tanya_jawab",
-   "id": "Madzhab: Syafi'i",
+   "id": "Mazhab: Syafi'i",
    "ar": "المذهب: الشافعي",
    "versiTerbit": 873
   },
   {
    "kunci": "tanya_jawab.madzhab_hanbali",
    "halaman": "tanya_jawab",
-   "id": "Madzhab: Hanbali",
+   "id": "Mazhab: Hanbali",
    "ar": "المذهب: الحنبلي",
    "versiTerbit": 873
   },
   {
    "kunci": "tanya_jawab.madzhab_hanafi",
    "halaman": "tanya_jawab",
-   "id": "Madzhab: Hanafi",
+   "id": "Mazhab: Hanafi",
    "ar": "المذهب: الحنفي",
    "versiTerbit": 873
   },
   {
    "kunci": "tanya_jawab.madzhab_maliki",
    "halaman": "tanya_jawab",
-   "id": "Madzhab: Maliki",
+   "id": "Mazhab: Maliki",
    "ar": "المذهب: المالكي",
    "versiTerbit": 873
   },
   {
    "kunci": "tanya_jawab.madzhab_disepakati",
    "halaman": "tanya_jawab",
-   "id": "Disepakati empat madzhab",
+   "id": "Disepakati empat mazhab",
    "ar": "متفق عليه بين المذاهب الأربعة",
    "versiTerbit": 873
   },
   {
    "kunci": "tanya_jawab.madzhab_belum",
    "halaman": "tanya_jawab",
-   "id": "Madzhab: belum dipastikan",
+   "id": "Mazhab: belum dipastikan",
    "ar": "المذهب: لم يُحدَّد بعد",
    "versiTerbit": 873
   },
   {
    "kunci": "tanya_jawab.madzhab_beda",
    "halaman": "tanya_jawab",
-   "id": "Jawaban ini mengikuti madzhab {madzhab}; hasil bawaan aplikasi memakai madzhab Syafi'i, jadi angkanya bisa berbeda.",
+   "id": "Jawaban ini mengikuti mazhab {madzhab}; hasil bawaan aplikasi memakai mazhab Syafi'i, jadi angkanya bisa berbeda.",
    "ar": "هذا الجواب على مذهب {madzhab}، والنتيجة الافتراضية في التطبيق على المذهب الشافعي، فقد تختلف الأرقام.",
    "versiTerbit": 873
   },
@@ -37477,7 +37477,7 @@
   {
    "kunci": "hitung.kanvas.baligh_alasan",
    "halaman": "hitung",
-   "id": "Menurut madzhab Hanbali, khuntsa yang sudah baligh dan tetap belum jelas dibagi setengah bagian laki-laki dan setengah bagian perempuan. Menurut madzhab Syafi'i jawaban ini tidak mengubah hasil. (Sumber madzhab Hanbali: Lahim, hlm. 155)",
+   "id": "Menurut mazhab Hanbali, khuntsa yang sudah baligh dan tetap belum jelas dibagi setengah bagian laki-laki dan setengah bagian perempuan. Menurut mazhab Syafi'i jawaban ini tidak mengubah hasil. (Sumber mazhab Hanbali: Lahim, hlm. 155)",
    "ar": null,
    "versiTerbit": 873
   },

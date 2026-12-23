@@ -25,7 +25,7 @@ Pola warisan khuntsa
     Kedua taqdir berbeda
     Kedua taqdir sama
   Contoh cucu bersama ayah dan dua anak perempuan -> #3
-  Beda antar-madzhab -> #4
+  Beda antar-mazhab -> #4
 ```
 
 ## Gambaran masalah
@@ -78,15 +78,15 @@ pembahasan: Pada taqdir perempuan cucu gugur; ayah mengambil 1/6 dan sisa 1/6, j
 rujukan: R13-9
 ```
 
-## Jangan mencampur cara antar-madzhab
+## Jangan mencampur cara antar-mazhab
 
 Menurut Syafi'i, bagian yang diragukan ditahan sampai jelas atau pihak yang berhak berdamai. Hanbali membedakan yang masih diharapkan jelas dengan yang tidak: pada keadaan kedua digunakan separuh bagian laki-laki ditambah separuh bagian perempuan. Maliki memakai rata-rata, sedangkan Hanafi mengambil [[taqdir|taqdir]] paling merugikan khuntsa.
 
 Perbedaan ini mengubah pembayaran awal. Memilih angka rata-rata dari dua kolom contoh di atas tidak lagi menyajikan cara Syafi'i, walaupun jumlah seluruh harta tetap habis.
 
 ```lipat
-judul: Cara empat madzhab menyelesaikan khuntsa
-| Madzhab | Cara |
+judul: Cara empat mazhab menyelesaikan khuntsa
+| Mazhab | Cara |
 |---|---|
 | Syafi'i | Bagian terkecil untuk khuntsa dan setiap ahli waris, sisanya ditahan sampai jelas atau berdamai |
 | Hanbali | Bila tidak diharapkan jelas: separuh bagian laki-laki ditambah separuh bagian perempuan |
@@ -150,11 +150,11 @@ rujukan: R13-9
 kode: K-14.4-4
 tingkat: sulit
 tanya: Seseorang menghitung rata-rata dua kolom taqdir pada contoh cucu dan berkata, "Ini cara Syafi'i." Bagaimana kamu menilainya?
-- Benar, karena jumlah seluruh harta tetap habis | Belum tepat. Habis atau tidaknya harta bukan ukuran madzhab ([[#4]]).
+- Benar, karena jumlah seluruh harta tetap habis | Belum tepat. Habis atau tidaknya harta bukan ukuran mazhab ([[#4]]).
 - Keliru: Syafi'i memberi khuntsa bagian terbesar dari dua taqdir | Belum tepat. Syafi'i memberi semua pihak bagian yang yakin (terkecil) dan menahan sisanya.
-* Keliru: rata-rata adalah cara Maliki; Syafi'i membayar bagian terkecil dan menahan sisanya | Tepat. Label madzhab harus menyertai angka.
+* Keliru: rata-rata adalah cara Maliki; Syafi'i membayar bagian terkecil dan menahan sisanya | Tepat. Label mazhab harus menyertai angka.
 - Keliru: Syafi'i mengambil taqdir yang paling merugikan khuntsa | Belum tepat. Itu cara Hanafi ([[#4]]).
-pembahasan: Setiap madzhab membayar awal dengan cara berbeda; mencampur cara mengubah pembayaran awal.
+pembahasan: Setiap mazhab membayar awal dengan cara berbeda; mencampur cara mengubah pembayaran awal.
 rujukan: R13-9
 ```
 

@@ -91,8 +91,8 @@ rujukan: R08-5, R16-2
 ```
 
 ```lipat
-judul: Bagaimana dengan madzhab lain?
-Rincian muqasamah, mu'addah, dan akdariyyah dengan hasil 27 sejalan antara Syafi'i, Hanbali, dan Maliki. Madzhab Hanafi tidak memakainya, sebab kakek menghijab saudari. Pelajaran ini memakai posisi Syafi'i.
+judul: Bagaimana dengan mazhab lain?
+Rincian muqasamah, mu'addah, dan akdariyyah dengan hasil 27 sejalan antara Syafi'i, Hanbali, dan Maliki. Mazhab Hanafi tidak memakainya, sebab kakek menghijab saudari. Pelajaran ini memakai posisi Syafi'i.
 ```
 
 ## Batas pola khusus

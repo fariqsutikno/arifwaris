@@ -164,7 +164,7 @@ export function JudulKelompok({ id, judul, jumlah, aksi }: { id?: string; judul:
 }
 
 export function BarisOrang({ orang, jenis, porsi, redup = false, berbeda = false, saatPilih, uang, pecahan }: {
-  orang: Pick<Penerima | Terhalang, 'id' | 'nama' | 'kunci'>; jenis: JenisKelamin | undefined; /** Panjang batang (persen dari harta); tanpa ini tidak ada batang. */ porsi?: string; redup?: boolean; /** Bagiannya berbeda dari Syafi'i menurut madzhab terpilih. */ berbeda?: boolean; saatPilih: (id: string) => void; uang: string; pecahan: ReactNode;
+  orang: Pick<Penerima | Terhalang, 'id' | 'nama' | 'kunci'>; jenis: JenisKelamin | undefined; /** Panjang batang (persen dari harta); tanpa ini tidak ada batang. */ porsi?: string; redup?: boolean; /** Bagiannya berbeda dari Syafi'i menurut mazhab terpilih. */ berbeda?: boolean; saatPilih: (id: string) => void; uang: string; pecahan: ReactNode;
 }) {
   const atribut = useAtributOrang();
   const { className, ...pemicu } = atribut(orang.id);

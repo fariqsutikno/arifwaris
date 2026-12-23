@@ -323,12 +323,12 @@ describe('kasus v4 (spec kanvas silsilah 9.1–9.2)', () => {
   });
 });
 
-describe('madzhab kasus', () => {
+describe('mazhab kasus', () => {
   it('ikut tersimpan', () => {
     const hasil = dariJson(keJson({ ...kasusBaru('L'), madzhab: 'hanafi' }));
     expect(hasil.berhasil && hasil.kasus.madzhab).toBe('hanafi');
   });
-  it('madzhab tak dikenal ditolak', () => {
+  it('mazhab tak dikenal ditolak', () => {
     expect(dariJson(keJson({ ...kasusBaru('L'), madzhab: 'zahiri' as never })).berhasil).toBe(false);
   });
 });

@@ -122,7 +122,7 @@ export const CATATAN_KHI: readonly CatatanKhi[] = [
       { peran: 'catatan', teks: 'Pada suami beristri lebih dari satu, Pasal 94 menyebut harta bersama terpisah per perkawinan, tetapi pedoman Mahkamah Agung memahaminya bertumpuk dengan istri-istri terdahulu.' },
     ],
     fikih: {
-      syafii: ['Tidak ada harta bersama otomatis karena pernikahan; harta suami dan istri terpisah.', 'Kerja sama usaha yang sah hanya syirkah \'inan (modal); kerja sama tenaga (abdan) dan atas nama baik (wujuh) batal.', 'Pembagian harta yang bercampur menurut kesepakatan atau bukti sumbangan (keputusan lembaga fatwa modern 2022, bukan nukilan madzhab klasik).'],
+      syafii: ['Tidak ada harta bersama otomatis karena pernikahan; harta suami dan istri terpisah.', 'Kerja sama usaha yang sah hanya syirkah \'inan (modal); kerja sama tenaga (abdan) dan atas nama baik (wujuh) batal.', 'Pembagian harta yang bercampur menurut kesepakatan atau bukti sumbangan (keputusan lembaga fatwa modern 2022, bukan nukilan mazhab klasik).'],
       hanbali: ['Kerja sama tenaga (abdan) boleh bila disepakati; tidak ada pencampuran harta otomatis karena pernikahan.'],
       hanafi: ['Kerja sama tenaga (abdan) sah pada pekerjaan tangan bila disepakati; tidak ada pencampuran harta otomatis karena pernikahan.'],
       maliki: ['Kerja sama tenaga (abdan) boleh bila sejenis pekerjaan dan satu tempat, dan disepakati; tidak ada pencampuran harta otomatis karena pernikahan.'],

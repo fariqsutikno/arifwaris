@@ -94,7 +94,7 @@ jawab: Karena urutannya pasti. Anak mewarisi ayah, lalu bagiannya masuk harta an
 
 Apabila pihak masing-masing mengklaim pewarisnya wafat belakangan, penetapan memerlukan bukti. Tanpa bukti atau ketika bukti bertentangan, sumber menyebut sumpah timbal balik, lalu tidak saling mewarisi. Ini penyelesaian sengketa, bukan pilihan angka di tabel.
 
-Hanbali mempunyai metode [[tilad|tilad]]–[[tharif|tharif]] untuk keadaan samar tertentu tanpa sengketa. Pembahasan [[>14-6-gharqa-hanbali]] menjelaskan metode itu dengan label madzhab yang tegas, agar tidak dianggap sebagai cara Syafi'i.
+Hanbali mempunyai metode [[tilad|tilad]]–[[tharif|tharif]] untuk keadaan samar tertentu tanpa sengketa. Pembahasan [[>14-6-gharqa-hanbali]] menjelaskan metode itu dengan label mazhab yang tegas, agar tidak dianggap sebagai cara Syafi'i.
 
 ```video
 menyusul: Video 5 menit bernarasi: garis waktu dua orang wafat dalam satu musibah dengan lima kemungkinan urutan, dan panah warisan yang muncul atau padam di tiap keadaan.

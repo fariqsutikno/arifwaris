@@ -72,7 +72,7 @@ describe('SisaHakKartu', () => {
     expect(screen.queryByRole('table')).toBeNull();
   });
 
-  it('isian terbawa dari kasus (muat ulang / ganti madzhab = kartu dibangun ulang dengan isian yang sama)', () => {
+  it('isian terbawa dari kasus (muat ulang / ganti mazhab = kartu dibangun ulang dengan isian yang sama)', () => {
     tampilkan({ H1: 30_000_000n });
     expect((screen.getByLabelText('Suami') as HTMLInputElement).value).toBe('30.000.000');
     expect(screen.getByText(/Harta yang masih ada untuk dibagi: Rp 90\.000\.000/)).toBeTruthy();

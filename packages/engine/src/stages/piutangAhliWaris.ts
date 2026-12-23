@@ -48,7 +48,7 @@ export function hitungPiutangAhliWaris(
 ): PiutangAhliWaris | PerluInput | TidakDidukung {
   // [R11-4] hanya [SYF] terverifikasi; overlay lain belum dikaji (bab 18.4).
   if (hasil.ruleset !== 'syafii') {
-    return { status: 'TIDAK_DIDUKUNG', alasan: 'Piutang pada ahli waris baru dikaji untuk madzhab Syafi\'i.', refs: ['R11-4'] };
+    return { status: 'TIDAK_DIDUKUNG', alasan: 'Piutang pada ahli waris baru dikaji untuk mazhab Syafi\'i.', refs: ['R11-4'] };
   }
   const bagian = ambilNominal(hasil);
   const masalah = periksaMasukan(bagian, piutang, penghutang);

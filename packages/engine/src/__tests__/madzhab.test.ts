@@ -59,7 +59,7 @@ function sahamAkhir(hasil: Extract<ReturnType<typeof hitung>, { status: 'OK' }>)
   return { saham, penyebut };
 }
 
-describe('Overlay madzhab — kasus bab 18.2', () => {
+describe('Overlay mazhab — kasus bab 18.2', () => {
   for (const kasus of KASUS_MADZHAB) {
     for (const [ruleset, harapan] of Object.entries(kasus.harapan)) {
       test(`${kasus.id} ${kasus.kode} ${kasus.menguji} [${ruleset}]`, () => {

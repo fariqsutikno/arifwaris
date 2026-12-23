@@ -49,7 +49,7 @@ describe('susunKartuKonteks', () => {
 });
 
 describe('kasusDariContoh ("Buka di Lab")', () => {
-  it('kasus baru yang langsung boleh ke Hasil dan memakai madzhab contoh', async () => {
+  it('kasus baru yang langsung boleh ke Hasil dan memakai mazhab contoh', async () => {
     const { kasusDariContoh } = await import('../amin/kasusContoh');
     const { bolehDiHasil } = await import('../layar/wizard/validasi');
     const kasus = kasusDariContoh({ madzhab: 'HNB', pewaris: 'L', baris: [], ahliWaris: [{ kunci: 'AYAH', jumlah: 1 }, { kunci: 'IBU', jumlah: 1 }, { kunci: 'SAUDARA_KANDUNG', jumlah: 2 }] });

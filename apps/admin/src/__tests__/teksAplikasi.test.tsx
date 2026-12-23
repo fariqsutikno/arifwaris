@@ -55,7 +55,7 @@ test('admin: diksi langsung terbit; layar web dipasang ulang dengan teks baru da
   fireEvent.click(screen.getByRole('button', { name: 'Simpan & terbitkan' }));
   fireEvent.click(await screen.findByRole('button', { name: 'Terbitkan sekarang' }));
   await waitFor(async () => expect((await m.diksi.bacaTerbit()).find(d => d.kunci === 'beranda.mulai_hitung')?.id).toBe('Hitung sekarang'));
-  expect(await layarWeb().findByText(/Hitung sekarang/, { selector: '.aksi-status' })).toBeTruthy();
+  expect(await layarWeb().findByText(/Hitung sekarang/, { selector: '.br-aksi' })).toBeTruthy();
   await cari('hitung sekarang');
   expect(await screen.findByRole('article', { name: 'Hitung sekarang' })).toBeTruthy();
 });

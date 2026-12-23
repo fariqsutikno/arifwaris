@@ -8,9 +8,9 @@ describe('teksAlasan (HSL-011)', () => {
     expect(bersihkanKodeTeknis('Janin harus punya ibu (13a.1).')).toBe('Janin harus punya ibu.');
   });
 
-  it('gerbang madzhab: sebut topiknya, bukan kode R', () => {
-    const alasan = 'Kasus ini menyentuh aturan yang belum dikaji untuk madzhab Maliki: R09-7.';
-    expect(teksTidakDidukung({ alasan, refs: ['R09-7'] }, 'maliki')).toBe('Pembagian sisa (radd) belum tersedia untuk madzhab Maliki.');
-    expect(teksTidakDidukung({ alasan, refs: ['R14-4'] }, 'hanbali')).toBe('Pembagian untuk dzawil arham belum tersedia untuk madzhab Hanbali.');
+  it('gerbang mazhab: sebut topiknya, bukan kode R', () => {
+    const alasan = 'Kasus ini menyentuh aturan yang belum dikaji untuk mazhab Maliki: R09-7.';
+    expect(teksTidakDidukung({ alasan, refs: ['R09-7'] }, 'maliki')).toBe('Pembagian sisa (radd) belum tersedia untuk mazhab Maliki.');
+    expect(teksTidakDidukung({ alasan, refs: ['R14-4'] }, 'hanbali')).toBe('Pembagian untuk dzawil arham belum tersedia untuk mazhab Hanbali.');
   });
 });

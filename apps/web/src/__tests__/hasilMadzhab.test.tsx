@@ -30,53 +30,53 @@ function Uji({ awal, tujuan = 'hitung' }: { awal: Kasus; tujuan?: Tujuan }) {
   return <Hasil kasus={kasus} idSesi="sesi-madzhab" tujuan={tujuan} kirim={kirim} />;
 }
 
-describe('pilihan madzhab di hasil', () => {
+describe('pilihan mazhab di hasil', () => {
   it('bawaan Syafi\'i: tanpa catatan sumber dan tanpa label beda', () => {
     tidakDidukung.aktif = false;
     render(<Uji awal={musyarrakah()} />);
-    expect(screen.getByText(/^Menurut madzhab Syafi'i, dibagi ke \d+ orang\.$/)).toBeTruthy();
-    expect(screen.queryByText(/mengikuti kitab madzhab itu sendiri/)).toBeNull();
+    expect(screen.getByText(/^Menurut mazhab Syafi'i, dibagi ke \d+ orang\.$/)).toBeTruthy();
+    expect(screen.queryByText(/mengikuti kitab mazhab itu sendiri/)).toBeNull();
     expect(screen.queryByText("berbeda dari Syafi'i")).toBeNull();
   });
 
-  it('ganti madzhab lewat dialog: Hanbali tampil di hero, catatan sumber, label per orang; kembali ke Syafi\'i menghapus field', () => {
+  it('ganti mazhab lewat dialog: Hanbali tampil di hero, catatan sumber, label per orang; kembali ke Syafi\'i menghapus field', () => {
     tidakDidukung.aktif = false;
     render(<Uji awal={musyarrakah()} />);
-    fireEvent.click(screen.getByRole('button', { name: 'Ubah madzhab' }));
-    const dialog = screen.getByRole('dialog', { name: 'Pilih madzhab' });
+    fireEvent.click(screen.getByRole('button', { name: 'Ubah mazhab' }));
+    const dialog = screen.getByRole('dialog', { name: 'Pilih mazhab' });
     expect((within(dialog).getByRole('radio', { name: /Syafi'i/ }) as HTMLInputElement).checked).toBe(true);
     fireEvent.click(within(dialog).getByRole('radio', { name: /Hanbali/ }));
     fireEvent.click(within(dialog).getByRole('button', { name: 'Pakai' }));
-    expect(screen.queryByRole('dialog', { name: 'Pilih madzhab' })).toBeNull();
-    expect(screen.getByText(/^Menurut madzhab Hanbali, dibagi ke \d+ orang\.$/)).toBeTruthy();
-    expect(screen.getAllByText(/Madzhab Hanbali di sini mengikuti kitab madzhab itu sendiri/).length).toBeGreaterThan(0);
+    expect(screen.queryByRole('dialog', { name: 'Pilih mazhab' })).toBeNull();
+    expect(screen.getByText(/^Menurut mazhab Hanbali, dibagi ke \d+ orang\.$/)).toBeTruthy();
+    expect(screen.getAllByText(/Mazhab Hanbali di sini mengikuti kitab mazhab itu sendiri/).length).toBeGreaterThan(0);
     expect(screen.getAllByText("berbeda dari Syafi'i").length).toBeGreaterThan(0);
 
-    fireEvent.click(screen.getByRole('button', { name: 'Ubah madzhab' }));
-    const lagi = screen.getByRole('dialog', { name: 'Pilih madzhab' });
+    fireEvent.click(screen.getByRole('button', { name: 'Ubah mazhab' }));
+    const lagi = screen.getByRole('dialog', { name: 'Pilih mazhab' });
     fireEvent.click(within(lagi).getByRole('radio', { name: /Syafi'i/ }));
     fireEvent.click(within(lagi).getByRole('button', { name: 'Pakai' }));
-    expect(screen.getByText(/^Menurut madzhab Syafi'i, dibagi ke \d+ orang\.$/)).toBeTruthy();
+    expect(screen.getByText(/^Menurut mazhab Syafi'i, dibagi ke \d+ orang\.$/)).toBeTruthy();
     expect(screen.queryByText("berbeda dari Syafi'i")).toBeNull();
   });
 
-  it('Batal tidak mengubah madzhab', () => {
+  it('Batal tidak mengubah mazhab', () => {
     tidakDidukung.aktif = false;
     render(<Uji awal={musyarrakah()} />);
-    fireEvent.click(screen.getByRole('button', { name: 'Ubah madzhab' }));
-    const dialog = screen.getByRole('dialog', { name: 'Pilih madzhab' });
+    fireEvent.click(screen.getByRole('button', { name: 'Ubah mazhab' }));
+    const dialog = screen.getByRole('dialog', { name: 'Pilih mazhab' });
     fireEvent.click(within(dialog).getByRole('radio', { name: /Maliki/ }));
     fireEvent.click(within(dialog).getByRole('button', { name: 'Batal' }));
-    expect(screen.getByText(/^Menurut madzhab Syafi'i, dibagi ke \d+ orang\.$/)).toBeTruthy();
+    expect(screen.getByText(/^Menurut mazhab Syafi'i, dibagi ke \d+ orang\.$/)).toBeTruthy();
   });
 
-  it('mode Belajar tidak punya tautan ganti madzhab', () => {
+  it('mode Belajar tidak punya tautan ganti mazhab', () => {
     tidakDidukung.aktif = false;
     render(<Uji awal={musyarrakah()} tujuan="belajar" />);
-    expect(screen.queryByRole('button', { name: 'Ubah madzhab' })).toBeNull();
+    expect(screen.queryByRole('button', { name: 'Ubah mazhab' })).toBeNull();
   });
 
-  it('TIDAK_DIDUKUNG: alasan tampil; di madzhab lain ada tautan hitung menurut Syafi\'i yang menghapus madzhab', () => {
+  it('TIDAK_DIDUKUNG: alasan tampil; di mazhab lain ada tautan hitung menurut Syafi\'i yang menghapus mazhab', () => {
     tidakDidukung.aktif = true;
     const { unmount } = render(<Uji awal={musyarrakah()} />);
     expect(screen.getByText('Alasan uji')).toBeTruthy();
@@ -89,33 +89,33 @@ describe('pilihan madzhab di hasil', () => {
   });
 });
 
-describe('panel Kata madzhab lain (mode Belajar)', () => {
+describe('panel Kata mazhab lain (mode Belajar)', () => {
   const istriAnak = (): Kasus => {
     let kasus: Kasus = { ...kasusBaru('P'), tirkah: { kotor: 90_000_000n, tajhiz: 0n, hutang: 0n, wasiat: 0n } };
     for (const kunci of ['SUAMI', 'ANAK_LK'] as const) kasus = { ...kasus, graf: tambahAhliWaris(kasus.graf, 'PEWARIS', kunci) };
     return kasus;
   };
 
-  it('tampil di Belajar setelah jawaban dibuka: baris orang yang berbeda, judul kolom mengganti madzhab aktif', () => {
+  it('tampil di Belajar setelah jawaban dibuka: baris orang yang berbeda, judul kolom mengganti mazhab aktif', () => {
     tidakDidukung.aktif = false;
     render(<Uji awal={musyarrakah()} tujuan="belajar" />);
     bukaSemuaKolomLewatTangga();
-    const panel = screen.getByRole('region', { name: 'Kata madzhab lain' });
+    const panel = screen.getByRole('region', { name: 'Kata mazhab lain' });
     expect(within(panel).getAllByText(/seibu/).length).toBeGreaterThan(0);
     expect(within(panel).getByText(/sumber disebut di tiap titik/)).toBeTruthy();
     fireEvent.click(within(panel).getByRole('button', { name: 'Hanbali' }));
-    expect(within(screen.getByRole('region', { name: 'Kata madzhab lain' })).getByRole('columnheader', { name: 'Hanbali' }).className).toContain('aktif');
+    expect(within(screen.getByRole('region', { name: 'Kata mazhab lain' })).getByRole('columnheader', { name: 'Hanbali' }).className).toContain('aktif');
   });
 
   it('tidak tampil bila tidak ada yang berbeda, saat menebak, atau di mode Hitung', () => {
     tidakDidukung.aktif = false;
     const { unmount } = render(<Uji awal={istriAnak()} tujuan="belajar" />);
-    expect(screen.queryByRole('region', { name: 'Kata madzhab lain' })).toBeNull();
+    expect(screen.queryByRole('region', { name: 'Kata mazhab lain' })).toBeNull();
     unmount();
     const { unmount: lagi } = render(<Uji awal={musyarrakah()} tujuan="belajar" />);
-    expect(screen.queryByRole('region', { name: 'Kata madzhab lain' })).toBeNull();
+    expect(screen.queryByRole('region', { name: 'Kata mazhab lain' })).toBeNull();
     lagi();
     render(<Uji awal={musyarrakah()} tujuan="hitung" />);
-    expect(screen.queryByRole('region', { name: 'Kata madzhab lain' })).toBeNull();
+    expect(screen.queryByRole('region', { name: 'Kata mazhab lain' })).toBeNull();
   });
 });

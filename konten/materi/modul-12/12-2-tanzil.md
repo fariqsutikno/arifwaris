@@ -78,8 +78,8 @@ tanya: Anak laki-laki dan perempuan dari saudara seibu mewarisi lewat perantaran
 jawab: Tidak. Ini pengecualian: perantaranya memang berbagi sama rata, sehingga cabangnya juga sama rata.
 ```
 ```lipat
-judul: Bagaimana metode qarabah madzhab Hanafi?
-Metode *qarabah* dalam madzhab Hanafi memakai urutan kedekatan tersendiri. Metode itu cukup dibedakan dari tanzil; jangan mencampur urutannya ke perhitungan Syafi'i.
+judul: Bagaimana metode qarabah mazhab Hanafi?
+Metode *qarabah* dalam mazhab Hanafi memakai urutan kedekatan tersendiri. Metode itu cukup dibedakan dari tanzil; jangan mencampur urutannya ke perhitungan Syafi'i.
 ```
 
 ## Perhatikan keputusan di Lab

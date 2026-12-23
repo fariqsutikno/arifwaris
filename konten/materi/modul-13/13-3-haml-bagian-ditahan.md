@@ -77,10 +77,10 @@ rujukan: R13-3, R13-4, R13-15
 
 Model Hanbali menggunakan enam kemungkinan: mati, satu laki-laki, satu perempuan, dua laki-laki, dua perempuan, serta satu laki-laki dan satu perempuan. Mitra ashabah masih menerima bagian terkecil menurut model itu.
 
-Jangan memakai bagian terkecil dari enam kemungkinan tersebut sebagai hasil Syafi'i. Walaupun pemilik bagian pasti dapat memperoleh angka sama, pembayaran kepada mitra ashabah dapat berbeda. Label madzhab harus menyertai tabel perbandingan, sebagaimana contoh [[>13-4-haml-contoh]].
+Jangan memakai bagian terkecil dari enam kemungkinan tersebut sebagai hasil Syafi'i. Walaupun pemilik bagian pasti dapat memperoleh angka sama, pembayaran kepada mitra ashabah dapat berbeda. Label mazhab harus menyertai tabel perbandingan, sebagaimana contoh [[>13-4-haml-contoh]].
 
 ```lipat
-judul: Pendapat madzhab lain tentang jumlah yang ditahan (sekunder)
+judul: Pendapat mazhab lain tentang jumlah yang ditahan (sekunder)
 Hanbali: ditahan yang paling menguntungkan janin dari dua laki-laki atau dua perempuan; mitra ashabah janin tetap diberi bagian terkecilnya. Hanafi: fatwa menahan bagian satu anak laki-laki, dengan kafil bila ahli waris yang bagiannya bergantung jumlah janin. Maliki: tidak dibagi sampai lahir.
 ```
 
@@ -143,7 +143,7 @@ tanya: Seseorang berkata, "Syafi'i memakai enam taqdir untuk janin, jadi anak la
 - Benar, karena enam taqdir adalah model Syafi'i | Belum tepat. Enam taqdir adalah model Hanbali ([[#4]]).
 - Keliru: Syafi'i memberi anak laki-laki seluruh sisa | Belum tepat. Sisa menjadi ruang hak janin ([[#2]]).
 - Keliru: Syafi'i memakai empat taqdir, dan anak laki-laki mendapat bagian terkecil dari keempatnya | Belum tepat. Empat taqdir memang ada pada Syafi'i, tetapi mitra ashabah janin tetap dibayar nol karena jumlah janin tak dibatasi.
-* Keliru: enam taqdir adalah model Hanbali; menurut Syafi'i mitra ashabah janin dibayar nol | Tepat. Label madzhab harus menyertai angka.
+* Keliru: enam taqdir adalah model Hanbali; menurut Syafi'i mitra ashabah janin dibayar nol | Tepat. Label mazhab harus menyertai angka.
 pembahasan: Pemilik bagian pasti bisa sama di kedua model, tetapi pembayaran kepada mitra ashabah janin berbeda: nol menurut Syafi'i.
 rujukan: R13-3, R13-15, R13-20
 ```

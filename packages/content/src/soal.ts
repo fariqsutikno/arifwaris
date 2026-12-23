@@ -54,7 +54,8 @@ export function kodePilihan(pilihan: readonly Potongan[]): string {
   const isi = pilihan.map(potongan => {
     const bidang = potongan as { jenis: string; teks?: string; kode?: string; slug?: string; bagian?: string; id?: string };
     return [bidang.jenis, bidang.teks, bidang.kode, bidang.slug, bidang.bagian, bidang.id].join('\u0001');
-  }).join('\u0002');
+  // Ejaan baku "mazhab" menggantikan "madzhab"; kodenya tetap dihitung dari ejaan lama supaya jawaban yang tersimpan masih dikenali.
+  }).join('\u0002').replace(/([Mm])azhab/g, '$1adzhab');
   let hash = 0x811c9dc5;
   for (let indeks = 0; indeks < isi.length; indeks++) hash = Math.imul(hash ^ isi.charCodeAt(indeks), 0x01000193) >>> 0;
   return `p${hash.toString(16).padStart(8, '0')}`;

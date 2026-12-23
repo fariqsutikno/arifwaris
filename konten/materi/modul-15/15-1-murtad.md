@@ -44,7 +44,7 @@ Sistem memerlukan putusan resmi mengenai status murtad. Selama syarat penetapan 
 judul: Cara mengingat: tiga langkah
 - Pastikan | status murtad lewat putusan resmi
 - Keluarkan | penghalang dikeluarkan sebelum susunan dibentuk
-- Sebut | madzhab mana yang dipakai
+- Sebut | mazhab mana yang dipakai
 penutup: Dugaan keluarga **bukan** dasar mengubah hak seseorang.
 ```
 
@@ -60,7 +60,7 @@ Yang dilakukan sistem | Dikeluarkan pada tahap penghalang | Tidak dibagi lewat d
 
 ```lipat
 judul: Pendapat Abu Hanifah tentang harta yang diperoleh saat masih Islam
-Abu Hanifah mempunyai pendapat berbeda mengenai harta yang diperoleh ketika masih Islam. Perbedaan itu tidak boleh dipakai sebagai hasil Syafi'i. Sebut posisi madzhab sebelum menjelaskan arah hartanya, sebab pokok persoalannya bukan sekadar perubahan penyebut.
+Abu Hanifah mempunyai pendapat berbeda mengenai harta yang diperoleh ketika masih Islam. Perbedaan itu tidak boleh dipakai sebagai hasil Syafi'i. Sebut posisi mazhab sebelum menjelaskan arah hartanya, sebab pokok persoalannya bukan sekadar perubahan penyebut.
 ```
 
 ```soal
@@ -89,7 +89,7 @@ Seorang saudara kandung muslim yang gugur karena anak laki-laki tetap mempunyai 
 judul: Urutan memeriksa orang yang disebut murtad
 Apakah ada putusan resmi tentang statusnya? -> bila belum, kembalikan sebagai perlu diselesaikan, jangan hitung berdasar dugaan
 Ia ahli waris atau pewaris? -> ahli waris: dikeluarkan; pewaris: harta ke baitul mal menurut Syafi'i
-Madzhab mana yang dipakai? -> sebut posisinya sebelum menjelaskan arah harta
+Mazhab mana yang dipakai? -> sebut posisinya sebelum menjelaskan arah harta
 Setelah dikeluarkan, siapa yang tersisa? -> baru hitung dengan alur biasa
 ```
 

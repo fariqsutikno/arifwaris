@@ -85,7 +85,7 @@ Ada tiga syarat sebelum 1/2 atau 2/3 diberikan: tidak ada [[faru-warits|far'u wa
 
 Ashl warits laki-laki di sini mencakup ayah dan kakek, tetapi keduanya tidak berkedudukan sama terhadap para saudara. Ayah menggugurkan saudari kandung sepenuhnya. Kakek tidak menggugurkannya. Bila ada kakek, pembagian mengikuti aturan kakek bersama saudara, yaitu kakek mengambil bagian secara muqasamah atau 1/3. Jadi 1/2 dan 2/3 tidak dipakai apa adanya ([[>10-1-kakek-dan-saudara]]).
 
-Perbedaan madzhab pada titik ini tidak diselesaikan di sini.
+Perbedaan mazhab pada titik ini tidak diselesaikan di sini.
 
 ```dasar
 Saudara kandung tidak gugur oleh kakek menurut Syafi'i, Maliki, dan riwayat masyhur Ahmad, sedangkan Hanafi menyamakan kakek dengan ayah.

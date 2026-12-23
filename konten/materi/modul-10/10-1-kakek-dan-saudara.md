@@ -23,7 +23,7 @@ Seorang laki-laki wafat meninggalkan kakek dari jalur ayah dan seorang saudara l
 
 ```tebak
 tanya: Ayah menggugurkan semua saudara. Kakek itu "ayahnya ayah". Menurutmu, apakah kakek juga menggugurkan saudara kandung?
-jawab: Menurut madzhab Syafi'i tidak otomatis. Kakek dan saudara berbagi, dan kakek diberi pilihan bagian terbaik. Lihat tabelnya.
+jawab: Menurut mazhab Syafi'i tidak otomatis. Kakek dan saudara berbagi, dan kakek diberi pilihan bagian terbaik. Lihat tabelnya.
 ```
 
 ```kasus
@@ -58,20 +58,20 @@ ahli waris: AYAH, SAUDARA_KANDUNG
 penjelasan: Ayah mengambil seluruh sisa. Saudara kandung gugur (**hirman**).
 keadaan: Ada kakek
 ahli waris: KAKEK, SAUDARA_KANDUNG
-penjelasan: Kakek tidak mengambil semuanya. Saudara kandung tetap mendapat bagian, sebab dalam madzhab Syafi'i kakek berbagi dengan saudara.
+penjelasan: Kakek tidak mengambil semuanya. Saudara kandung tetap mendapat bagian, sebab dalam mazhab Syafi'i kakek berbagi dengan saudara.
 ```
 
-Dalam madzhab Syafi'i, saudara kandung dan sebapak tidak otomatis gugur oleh kakek. Posisi ini juga diikuti Maliki dan riwayat masyhur Hanbali.
+Dalam mazhab Syafi'i, saudara kandung dan sebapak tidak otomatis gugur oleh kakek. Posisi ini juga diikuti Maliki dan riwayat masyhur Hanbali.
 
 ```lipat
-judul: Madzhab Hanafi dan pilihan Ibnu 'Utsaimin
-Madzhab Hanafi menganggap kakek seperti ayah dalam menggugurkan saudara. Pilihan Ibnu 'Utsaimin yang sama dengan pendapat terakhir dicatat sebagai pembanding, bukan posisi Syafi'i.
+judul: Mazhab Hanafi dan pilihan Ibnu 'Utsaimin
+Mazhab Hanafi menganggap kakek seperti ayah dalam menggugurkan saudara. Pilihan Ibnu 'Utsaimin yang sama dengan pendapat terakhir dicatat sebagai pembanding, bukan posisi Syafi'i.
 
-Dalam pelajaran ini dan seterusnya, yang dipakai sebagai posisi utama tetap madzhab Syafi'i.
+Dalam pelajaran ini dan seterusnya, yang dipakai sebagai posisi utama tetap mazhab Syafi'i.
 ```
 
 ```dasar
-Raudhah ath-Thalibin menyatakan bahwa saudara tidak gugur oleh kakek menurut pendapat yang sahih. Pembahasan bagian bersama mengikuti madzhab Zaid bin Tsabit.
+Raudhah ath-Thalibin menyatakan bahwa saudara tidak gugur oleh kakek menurut pendapat yang sahih. Pembahasan bagian bersama mengikuti mazhab Zaid bin Tsabit.
 rujukan: R08-1, R08-6
 ```
 
@@ -203,10 +203,10 @@ kode: K-10.1-4
 tingkat: sulit
 tanya: Temanmu berkata, "Kakek itu seperti ayah, jadi saudara kandung pasti gugur, sama seperti jika ayah yang hadir." Bagaimana kamu menilainya?
 - Keliru, kakek selalu hanya mendapat seperenam | Belum tepat. Bagian kakek bergantung pada perbandingan dua pilihan ([[#3]]).
-* Keliru menurut madzhab Syafi'i: kakek berbagi dengan saudara; pendapat temanmu adalah pendapat Hanafi | Tepat. Kakek mengambil pilihan terbaik, saudara kandung tidak otomatis gugur.
-- Benar, kakek dan ayah selalu sama | Belum tepat. Ayah menggugurkan saudara, tetapi dalam madzhab Syafi'i kakek tidak otomatis demikian ([[#2]]).
-- Keliru menurut madzhab Syafi'i: kakek gugur oleh saudara kandung karena saudara lebih dekat | Belum tepat. Kakek tidak gugur oleh saudara; keduanya berbagi dengan pilihan terbaik bagi kakek.
-pembahasan: Pendapat teman itu ada, tetapi milik madzhab Hanafi dan bukan posisi Syafi'i yang dipakai di sini.
+* Keliru menurut mazhab Syafi'i: kakek berbagi dengan saudara; pendapat temanmu adalah pendapat Hanafi | Tepat. Kakek mengambil pilihan terbaik, saudara kandung tidak otomatis gugur.
+- Benar, kakek dan ayah selalu sama | Belum tepat. Ayah menggugurkan saudara, tetapi dalam mazhab Syafi'i kakek tidak otomatis demikian ([[#2]]).
+- Keliru menurut mazhab Syafi'i: kakek gugur oleh saudara kandung karena saudara lebih dekat | Belum tepat. Kakek tidak gugur oleh saudara; keduanya berbagi dengan pilihan terbaik bagi kakek.
+pembahasan: Pendapat teman itu ada, tetapi milik mazhab Hanafi dan bukan posisi Syafi'i yang dipakai di sini.
 rujukan: R08-1
 ```
 

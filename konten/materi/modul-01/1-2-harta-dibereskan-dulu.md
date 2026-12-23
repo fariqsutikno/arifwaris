@@ -65,7 +65,7 @@ rujukan: R01-1
 
 ## Urutan hak atas tirkah
 
-Setelah harta milik pewaris diketahui, kita memeriksa hak atas harta itu menurut urutannya. Posisi utama pelajaran ini mengikuti madzhab Syafi'i. Bayangkan harta mengalir turun melewati lima pintu; tiap pintu mengambil haknya dulu sebelum sisanya lewat ke pintu berikutnya.
+Setelah harta milik pewaris diketahui, kita memeriksa hak atas harta itu menurut urutannya. Posisi utama pelajaran ini mengikuti mazhab Syafi'i. Bayangkan harta mengalir turun melewati lima pintu; tiap pintu mengambil haknya dulu sebelum sisanya lewat ke pintu berikutnya.
 
 ```peta
 Hak atas barang tertentu | gadai, zakat yang sudah wajib -> #3a
@@ -85,7 +85,7 @@ penutup: Urutannya mengikuti cara mengurus orang yang wafat: barangnya diperiksa
 
 ### Hak yang melekat pada barang tertentu
 
-Barang yang digadaikan tidak diperlakukan seperti harta yang bebas dari hak orang lain. Ada hak yang sudah melekat pada barang itu. Demikian pula harta yang zakatnya sudah wajib. Menurut madzhab Syafi'i, hak semacam ini diselesaikan sebelum biaya pengurusan jenazah.
+Barang yang digadaikan tidak diperlakukan seperti harta yang bebas dari hak orang lain. Ada hak yang sudah melekat pada barang itu. Demikian pula harta yang zakatnya sudah wajib. Menurut mazhab Syafi'i, hak semacam ini diselesaikan sebelum biaya pengurusan jenazah.
 
 Misalnya, jika di antara peninggalan ada barang gadai, keluarga perlu memeriksa hak atas barang tersebut lebih dahulu. Jangan langsung memasukkan seluruh nilainya ke dalam uang yang akan dibagi. Dalam contoh pembuka, pos ini tidak ada, sehingga pemeriksaan berlanjut ke biaya jenazah.
 
@@ -123,13 +123,13 @@ jawab: Tidak. **Hutang tetap didahulukan atas wasiat**, dan ini ijma'. Wasiat di
 ```
 
 ```dasar
-Urutan hak atas tirkah menurut madzhab Syafi'i disebutkan dalam Raudhah ath-Thalibin. Mendahulukan hutang atas wasiat merupakan ijma'; kekuatan hukumnya bertumpu pada ijma' yang diamalkan, bukan pada sanad riwayat tentang urutan itu.
+Urutan hak atas tirkah menurut mazhab Syafi'i disebutkan dalam Raudhah ath-Thalibin. Mendahulukan hutang atas wasiat merupakan ijma'; kekuatan hukumnya bertumpu pada ijma' yang diamalkan, bukan pada sanad riwayat tentang urutan itu.
 rujukan: R01-1, R01-6
 ```
 
 ```lipat
-judul: Bagaimana menurut madzhab lain?
-Madzhab Hanbali mendahulukan biaya tajhiz atas hak yang melekat pada barang, sedangkan madzhab Syafi'i dan Maliki mendahulukan hak atas barang. Urutan utama pelajaran ini tetap mengikuti madzhab Syafi'i.
+judul: Bagaimana menurut mazhab lain?
+Mazhab Hanbali mendahulukan biaya tajhiz atas hak yang melekat pada barang, sedangkan mazhab Syafi'i dan Maliki mendahulukan hak atas barang. Urutan utama pelajaran ini tetap mengikuti mazhab Syafi'i.
 ```
 
 ## Memeriksa wasiat dari dua sisi
@@ -186,17 +186,17 @@ Untuk ahli waris | **Perlu persetujuan** ahli waris lain setelah wafat | **Perlu
 
 ### Kapan persetujuan mulai mengikat?
 
-Menurut madzhab Syafi'i, persetujuan sebelum pewaris wafat baru berupa janji dan belum mengikat. Ahli waris masih dapat menariknya setelah kematian. Karena itu, pernyataan setuju ketika pewaris masih hidup belum cukup untuk memastikan bahwa wasiat kepada ahli waris atau kelebihan wasiat akan berlaku.
+Menurut mazhab Syafi'i, persetujuan sebelum pewaris wafat baru berupa janji dan belum mengikat. Ahli waris masih dapat menariknya setelah kematian. Karena itu, pernyataan setuju ketika pewaris masih hidup belum cukup untuk memastikan bahwa wasiat kepada ahli waris atau kelebihan wasiat akan berlaku.
 
 Jika keluarga sudah menyatakan setuju ketika pewaris sakit menjelang wafat, persetujuannya tetap perlu diperiksa setelah ia wafat. Pelajaran ini memakai posisi Syafi'i, yaitu persetujuan baru mengikat setelah pewaris wafat.
 
 ```lipat
-judul: Bagaimana menurut madzhab Maliki?
-Menurut madzhab Maliki, persetujuan saat sakit menjelang wafat sudah mengikat.
+judul: Bagaimana menurut mazhab Maliki?
+Menurut mazhab Maliki, persetujuan saat sakit menjelang wafat sudah mengikat.
 ```
 
 ```dasar
-Larangan wasiat untuk ahli waris bersumber dari hadits Abu Umamah. Menurut madzhab Syafi'i, persetujuan ahli waris yang mengesahkannya baru sah dan mengikat setelah pewaris wafat, sebagaimana dijelaskan dalam Bahr al-Madzhab.
+Larangan wasiat untuk ahli waris bersumber dari hadits Abu Umamah. Menurut mazhab Syafi'i, persetujuan ahli waris yang mengesahkannya baru sah dan mengikat setelah pewaris wafat, sebagaimana dijelaskan dalam Bahr al-Madzhab.
 rujukan: R01-5, R01-7
 ```
 
@@ -250,7 +250,7 @@ rujukan: R01-4, R01-7
 ```soal
 kode: K-1.2-3
 tingkat: menengah
-tanya: Seorang anak yang menjadi ahli waris menerima wasiat kurang dari 1/3. Ahli waris lain baru menyetujuinya ketika pewaris masih hidup. Apa yang perlu diperiksa menurut madzhab Syafi'i?
+tanya: Seorang anak yang menjadi ahli waris menerima wasiat kurang dari 1/3. Ahli waris lain baru menyetujuinya ketika pewaris masih hidup. Apa yang perlu diperiksa menurut mazhab Syafi'i?
 - Cukup memastikan anak itu tercantum dalam surat wasiat | Belum tepat. Surat wasiat tidak menggantikan persetujuan ahli waris lain setelah wafat ([[#4c]]).
 - Tidak perlu diperiksa lagi karena jumlahnya kurang dari 1/3 | Belum tepat. Wasiat untuk ahli waris tetap memerlukan persetujuan ahli waris lain ([[#4b]]).
 - Wasiat itu batal mutlak dan tidak dapat diperbaiki dengan persetujuan apa pun | Belum tepat. Wasiat untuk ahli waris dapat berlaku bila ahli waris lain menyetujuinya setelah pewaris wafat.
@@ -263,9 +263,9 @@ rujukan: R01-5, R01-7
 
 Tirkah mencakup harta dan hak peninggalan, termasuk piutang yang dapat ditagih. Jumlah itu belum tentu seluruhnya menjadi warisan. Harta bersih baru diketahui setelah hak-hak yang mendahului warisan diselesaikan.
 
-- Menurut madzhab Syafi'i, urutannya adalah hak atas barang tertentu, biaya jenazah yang wajar, hutang, wasiat yang sah, lalu warisan.
+- Menurut mazhab Syafi'i, urutannya adalah hak atas barang tertentu, biaya jenazah yang wajar, hutang, wasiat yang sah, lalu warisan.
 - Batas wasiat adalah 1/3 sisa setelah hutang; kelebihannya memerlukan persetujuan seluruh ahli waris setelah pewaris wafat.
 - Wasiat untuk ahli waris tidak sah, kecuali ahli waris lain menyetujuinya setelah pewaris wafat.
-- Persetujuan sebelum wafat belum mengikat menurut madzhab Syafi'i.
+- Persetujuan sebelum wafat belum mengikat menurut mazhab Syafi'i.
 
 Setelah mengetahui harta yang siap dibagi, kita akan melihat bagaimana tahap ini tersambung dengan seluruh proses pembagian pada [[>1-3-peta-besar]].

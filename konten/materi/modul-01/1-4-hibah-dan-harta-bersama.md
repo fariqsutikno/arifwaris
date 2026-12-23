@@ -74,9 +74,9 @@ rujukan: R01-10
 
 ## Apakah anak harus mendapat hibah yang sama?
 
-Pertanyaan berikutnya sering muncul ketika orang tua memberi kepada satu anak lebih banyak daripada yang lain. Menurut madzhab Syafi'i, orang tua sepatutnya berlaku adil dalam pemberian. Melebihkan salah satu anak hukumnya *makruh*, yaitu perbuatan yang sepatutnya ditinggalkan, tetapi hibahnya tetap sah. Pendapat yang lebih kuat dalam madzhab Syafi'i menyamakan anak laki-laki dan perempuan dalam hibah.
+Pertanyaan berikutnya sering muncul ketika orang tua memberi kepada satu anak lebih banyak daripada yang lain. Menurut mazhab Syafi'i, orang tua sepatutnya berlaku adil dalam pemberian. Melebihkan salah satu anak hukumnya *makruh*, yaitu perbuatan yang sepatutnya ditinggalkan, tetapi hibahnya tetap sah. Pendapat yang lebih kuat dalam mazhab Syafi'i menyamakan anak laki-laki dan perempuan dalam hibah.
 
-Misalnya, seorang ayah yang sehat hendak memberi uang kepada seorang anak laki-laki dan seorang anak perempuan. Menurut pendapat Syafi'i yang lebih kuat, jumlah pemberian keduanya sama. Ada pendapat kedua dalam madzhab Syafi'i yang memakai perbandingan 2:1. Ketentuan menyamakan pemberian ini juga berlaku bagi ibu, kakek, dan nenek.
+Misalnya, seorang ayah yang sehat hendak memberi uang kepada seorang anak laki-laki dan seorang anak perempuan. Menurut pendapat Syafi'i yang lebih kuat, jumlah pemberian keduanya sama. Ada pendapat kedua dalam mazhab Syafi'i yang memakai perbandingan 2:1. Ketentuan menyamakan pemberian ini juga berlaku bagi ibu, kakek, dan nenek.
 
 ```tebak
 tanya: Dalam waris, anak laki-laki mendapat dua kali anak perempuan. Mengapa dalam hibah pendapat Syafi'i yang lebih kuat justru menyamakan keduanya?
@@ -94,7 +94,7 @@ Diberikan saat sakit maut | **Diperhitungkan dari 1/3**, seperti wasiat | **Masi
 ```
 
 ```dasar
-Menurut madzhab Syafi'i, menyamakan hibah antaranak sepatutnya dilakukan; melebihkan makruh tetapi hibah tetap sah. Hibah dan tabarru' orang sakit maut diperhitungkan dari sepertiga.
+Menurut mazhab Syafi'i, menyamakan hibah antaranak sepatutnya dilakukan; melebihkan makruh tetapi hibah tetap sah. Hibah dan tabarru' orang sakit maut diperhitungkan dari sepertiga.
 rujukan: R01-11, R01-12
 ```
 
@@ -141,7 +141,7 @@ Jika terjadi sengketa tanpa kesepakatan dan bukti, alat bukti syar'i dipakai unt
 ```
 
 ```dasar
-Keputusan Lajnah al-Ijtihad wa al-Fatwa tahun 1444 H memisahkan tanggungan harta suami dan istri. Keputusan itu juga membedakan hak atas modal, pembelian barang, pekerjaan berupah, dan kebutuhan harian. Ini keputusan lembaga fatwa modern, bukan nukilan madzhab klasik.
+Keputusan Lajnah al-Ijtihad wa al-Fatwa tahun 1444 H memisahkan tanggungan harta suami dan istri. Keputusan itu juga membedakan hak atas modal, pembelian barang, pekerjaan berupah, dan kebutuhan harian. Ini keputusan lembaga fatwa modern, bukan nukilan mazhab klasik.
 rujukan: R19-5
 ```
 

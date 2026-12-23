@@ -43,7 +43,7 @@ describe('Penjelasan taqdir', () => {
   test('X2 [HNF]: khuntsa disebut dengan dua kemungkinan perannya; tanpa tabel kemungkinan', () => {
     const penjelasan = taqdir('X2-HNF');
     expect(judul(penjelasan)).toEqual(['Ahli waris yang belum pasti', 'Yang dibagi sekarang']);
-    expect(teksBagian(penjelasan, 0)[2]).toContain('Menurut madzhab Hanafi, khuntsa (saudara laki-laki sebapak atau saudara perempuan sebapak) diberi');
+    expect(teksBagian(penjelasan, 0)[2]).toContain('Menurut mazhab Hanafi, khuntsa (saudara laki-laki sebapak atau saudara perempuan sebapak) diberi');
     expect(teksBagian(penjelasan, 1)).toContain('Tidak ada bagian yang ditahan.');
   });
 
@@ -94,6 +94,6 @@ describe('Penjelasan gharqa × taqdir (13.0b)', () => {
   test('[MLK] harta yang ditahan seluruhnya dijelaskan, bukan dikosongkan', () => {
     const { AD1: _a, AD2: _b, ZD: _c, ...orang } = grafHaml.orang;
     expect(teksBagian(jelaskan('maliki', { ...grafHaml, orang }), 1)).toContain(
-      'Seluruh harta ini ditahan sampai janin lahir, sesuai madzhab Maliki.');
+      'Seluruh harta ini ditahan sampai janin lahir, sesuai mazhab Maliki.');
   });
 });

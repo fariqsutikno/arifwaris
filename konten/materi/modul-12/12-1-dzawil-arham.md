@@ -72,7 +72,7 @@ Dari jalur leluhur, contohnya ayah dari ibu dan nenek yang jalurnya melewati kak
 tanya: Pewaris tidak meninggalkan anak laki-laki. Menurutmu, cukupkah itu untuk membuka pembagian dzawil arham?
 jawab: Belum. Seluruh daftar ahli waris diperiksa: baitul mal, ashabah, dan penerima radd.
 ```
-Menurut madzhab Syafi'i, dzawil arham mewarisi ketika baitul mal tidak teratur, tidak ada ashabah, dan tidak ada pemilik bagian pasti yang menerima [[radd]]. Pasangan merupakan pengecualian: suami atau istri boleh hadir bersama dzawil arham, sebab pasangan tidak menerima radd.
+Menurut mazhab Syafi'i, dzawil arham mewarisi ketika baitul mal tidak teratur, tidak ada ashabah, dan tidak ada pemilik bagian pasti yang menerima [[radd]]. Pasangan merupakan pengecualian: suami atau istri boleh hadir bersama dzawil arham, sebab pasangan tidak menerima radd.
 
 
 ```ingat
@@ -83,7 +83,7 @@ judul: Cara mengingat: tiga syarat
 penutup: Pasangan **boleh hadir** bersama dzawil arham.
 ```
 
-Jika baitul mal tegak dengan pengelolaan yang semestinya, harta diarahkan ke baitul mal sesuai ketentuan madzhab. Karena itu, kalimat “tidak ada anak laki-laki” saja belum cukup untuk membuka pembagian dzawil arham. Seluruh daftar ahli waris perlu diperiksa.
+Jika baitul mal tegak dengan pengelolaan yang semestinya, harta diarahkan ke baitul mal sesuai ketentuan mazhab. Karena itu, kalimat “tidak ada anak laki-laki” saja belum cukup untuk membuka pembagian dzawil arham. Seluruh daftar ahli waris perlu diperiksa.
 
 ## Kembali kepada cucu Pak Hasan
 

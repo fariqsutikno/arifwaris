@@ -3,7 +3,7 @@ slug: 9-2-musyarrakah
 modul: 9
 urutan: 2
 judul: Al-Musyarrakah
-tujuan: Setelah pelajaran ini kamu bisa mengenali syarat musyarrakah dan membagi sepertiga secara rata menurut madzhab Syafi'i.
+tujuan: Setelah pelajaran ini kamu bisa mengenali syarat musyarrakah dan membagi sepertiga secara rata menurut mazhab Syafi'i.
 durasi: 7
 tahap: bagian
 prasyarat: 9-1-umariyyatain
@@ -29,11 +29,11 @@ Al-Musyarrakah | saudara kandung ikut sepertiga -> #1
 Seorang perempuan wafat meninggalkan suami, ibu, dua saudara laki-laki seibu, dan seorang saudara laki-laki kandung. Suami berhak atas 1/2, ibu 1/6 karena ada beberapa saudara, dan saudara seibu 1/3. Bagian pasti telah menghabiskan harta. Dengan kaidah sisa biasa, saudara kandung tidak memperoleh apa pun.
 
 ```tebak
-tanya: Dengan kaidah sisa biasa saudara kandung mendapat nol. Menurutmu, adilkah jika ia tetap kosong sementara saudara seibunya mendapat 1/3? Tebak dulu: apa alasan madzhab Syafi'i mengubahnya?
+tanya: Dengan kaidah sisa biasa saudara kandung mendapat nol. Menurutmu, adilkah jika ia tetap kosong sementara saudara seibunya mendapat 1/3? Tebak dulu: apa alasan mazhab Syafi'i mengubahnya?
 jawab: Pendapat Syafi'i menggabungkannya dengan saudara seibu karena mereka berkongsi ibu yang sama. Lihat ayat dan tabel berikut.
 ```
 
-Namun, susunan ini merupakan [[musyarrakah|al-Musyarrakah]]. Dalam madzhab Syafi'i, saudara kandung digabungkan dengan saudara seibu dalam bagian 1/3. Mereka berbagi sama rata karena diperhitungkan melalui hubungan ibu yang sama.
+Namun, susunan ini merupakan [[musyarrakah|al-Musyarrakah]]. Dalam mazhab Syafi'i, saudara kandung digabungkan dengan saudara seibu dalam bagian 1/3. Mereka berbagi sama rata karena diperhitungkan melalui hubungan ibu yang sama.
 
 ```ayat
 sumber: An-Nisa’ 12
@@ -42,7 +42,7 @@ arti: Tetapi jika saudara-saudara seibu itu lebih dari seorang, maka mereka bers
 terjemah: Kemenag RI
 ```
 
-Temukan kata "bersama-sama" dalam bagian yang sepertiga. Ayat ini memuat saudara seibu; menyertakan saudara kandung ke dalam sepertiga itu adalah pendapat madzhab Syafi'i, bukan bunyi ayat.
+Temukan kata "bersama-sama" dalam bagian yang sepertiga. Ayat ini memuat saudara seibu; menyertakan saudara kandung ke dalam sepertiga itu adalah pendapat mazhab Syafi'i, bukan bunyi ayat.
 
 ```kasus
 judul: Studi kasus
@@ -76,7 +76,7 @@ penutup: **Satu tamu hilang**, pintu sepertiga tidak terbuka untuk saudara kandu
 ```
 
 ```dasar
-Tasyrik adalah pendapat masyhur madzhab Syafi'i dalam Raudhah ath-Thalibin. Saudara kandung dan seibu berbagi sepertiga secara sama, laki-laki maupun perempuan.
+Tasyrik adalah pendapat masyhur mazhab Syafi'i dalam Raudhah ath-Thalibin. Saudara kandung dan seibu berbagi sepertiga secara sama, laki-laki maupun perempuan.
 rujukan: R07-2
 ```
 
@@ -86,7 +86,7 @@ Pada contoh pembuka, ashl 6 memberi suami 3 dan ibu 1. Dua saham tersisa dibagi 
 
 Jika ada saudari kandung bersama saudara laki-laki kandung dalam pola ini, ia juga ikut sama rata. Jangan memakai rasio 2 : 1 dari [[>4-1-tiga-jenis-ashabah]], karena pembagian sepertiga ini dilakukan melalui kesamaan ibu, bukan pembagian sisa biasa.
 
-Ada khilaf: madzhab Maliki juga menerapkan tasyrik, sedangkan Hanafi dan Hanbali tidak. Pada pendapat tanpa tasyrik, saudara kandung tidak mendapat bagian karena tidak ada sisa. Pendapat terakhir ini adalah pembanding, bukan posisi bawaan Syafi'i.
+Ada khilaf: mazhab Maliki juga menerapkan tasyrik, sedangkan Hanafi dan Hanbali tidak. Pada pendapat tanpa tasyrik, saudara kandung tidak mendapat bagian karena tidak ada sisa. Pendapat terakhir ini adalah pembanding, bukan posisi bawaan Syafi'i.
 
 ```soal
 kode: K-9.2-3
@@ -191,8 +191,8 @@ rujukan: R07-3
 ```soal
 kode: K-9.2-4
 tingkat: sulit
-tanya: Temanmu berkata, "Karena Hanafi dan Hanbali tidak menerapkan tasyrik. Jadi saudara kandung di madzhab Syafi'i juga tidak mendapat apa pun pada kasus ini." Bagaimana kamu menilainya?
-- Benar, semua madzhab sama | Belum tepat. Syafi'i dan Maliki menerapkan tasyrik ([[#3]]).
+tanya: Temanmu berkata, "Karena Hanafi dan Hanbali tidak menerapkan tasyrik. Jadi saudara kandung di mazhab Syafi'i juga tidak mendapat apa pun pada kasus ini." Bagaimana kamu menilainya?
+- Benar, semua mazhab sama | Belum tepat. Syafi'i dan Maliki menerapkan tasyrik ([[#3]]).
 - Keliru: saudara kandung mendapat sisa 1/6 | Belum tepat. Pembagiannya sama rata dalam sepertiga ([[#3]]).
 * Keliru: Syafi'i menerapkan tasyrik, sehingga saudara kandung ikut sepertiga | Tepat. Pendapat tanpa tasyrik hanya pembanding ([[#3]]).
 - Keliru: Syafi'i memberi saudara kandung dua kali saudara seibu | Belum tepat. Dalam tasyrik semuanya dianggap saudara seibu dan berbagi rata.

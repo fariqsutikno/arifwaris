@@ -22,7 +22,7 @@ Penghalang waris | keadaan pada diri seseorang yang menutup hak warisnya
   Letaknya dalam alur | setelah daftar ahli waris sah, sebelum kaidah hajb -> #2
   Tiga yang disepakati | perbudakan, pembunuhan, beda agama -> #3
     Riqq | perbudakan -> #3a
-    Qatl | pembunuhan, rinciannya berbeda antarmadzhab -> #3b
+    Qatl | pembunuhan, rinciannya berbeda antarmazhab -> #3b
     Beda agama | dinilai pada saat pewaris wafat -> #3c
   Dua tambahan Syafi'i | urutan wafat yang tidak diketahui, dan daur -> #4
   Akibat | dianggap tidak ada, sehingga tidak menggugurkan siapa pun -> #5
@@ -37,7 +37,7 @@ Bu Salma wafat karena kecelakaan lalu lintas. Ketika keluarganya menyusun daftar
 
 ```tebak
 tanya: Adik itu tidak sengaja; ia hanya lalai. Menurutmu, apakah ia tetap mendapat warisan dari kakaknya?
-jawab: Tidak, menurut madzhab Syafi'i. Kelalaiannya menyebabkan kematian, dan semua bentuk pembunuhan menutup hak waris. Perhatikan tabel berikut: namanya sudah dikeluarkan.
+jawab: Tidak, menurut mazhab Syafi'i. Kelalaiannya menyebabkan kematian, dan semua bentuk pembunuhan menutup hak waris. Perhatikan tabel berikut: namanya sudah dikeluarkan.
 ```
 
 ```kasus
@@ -67,10 +67,10 @@ Perbedaan antara kerabat yang terkena penghalang dan kerabat yang gugur karena h
 
 ## Tiga penghalang yang disepakati
 
-Semua madzhab sepakat pada tiga penghalang: perbudakan, pembunuhan, dan beda agama. Selain tiga itu, madzhab Syafi'i menambahkan dua penghalang lain yang dibahas pada [[#4]].
+Semua mazhab sepakat pada tiga penghalang: perbudakan, pembunuhan, dan beda agama. Selain tiga itu, mazhab Syafi'i menambahkan dua penghalang lain yang dibahas pada [[#4]].
 
 ```dasar
-Tiga penghalang berikut disepakati semua madzhab. Madzhab Syafi'i menghitung lima penghalang, sebagaimana disebutkan an-Nawawi dalam Raudhah ath-Thalibin, kitab fara'idh.
+Tiga penghalang berikut disepakati semua mazhab. Mazhab Syafi'i menghitung lima penghalang, sebagaimana disebutkan an-Nawawi dalam Raudhah ath-Thalibin, kitab fara'idh.
 rujukan: R02-2
 ```
 
@@ -78,7 +78,7 @@ rujukan: R02-2
 
 *Riqq* adalah keadaan sebagai budak. Seorang budak tidak mewarisi kerabatnya dan tidak diwarisi oleh kerabatnya. Alasannya, budak tidak memiliki harta, sehingga tidak ada hak milik yang berpindah kepadanya.
 
-Karena perbudakan sudah tidak ada pada masa sekarang, keadaan ini hampir tidak pernah muncul dalam kasus nyata. Aturannya tetap dicatat karena menjadi bagian dari lima penghalang yang dikenal dalam madzhab Syafi'i.
+Karena perbudakan sudah tidak ada pada masa sekarang, keadaan ini hampir tidak pernah muncul dalam kasus nyata. Aturannya tetap dicatat karena menjadi bagian dari lima penghalang yang dikenal dalam mazhab Syafi'i.
 
 ```dasar
 Budak tidak mewarisi dan tidak diwarisi, sebagaimana disebutkan an-Nawawi dalam Raudhah ath-Thalibin.
@@ -102,11 +102,11 @@ Hadits "pembunuh tidak mewarisi" diriwayatkan at-Tirmidzi dan Ibnu Majah dari Ab
 rujukan: R02-8
 ```
 
-Rinciannya bergantung pada madzhab yang dipakai.
+Rinciannya bergantung pada mazhab yang dipakai.
 
-- **Madzhab Syafi'i** menghalangi warisan pada **semua bentuk** pembunuhan. Yang dimaksud termasuk pembunuhan yang berhak, seperti pelaksanaan hukuman qishash, hukuman had, membela diri, atau putusan hakim. Alasannya, redaksi hadits tidak memerinci bentuk pembunuhan, sehingga semua bentuk masuk ke dalamnya.
-- **Madzhab Hanbali** hanya menghalangi bila pembunuhannya tanpa hak, yaitu yang mewajibkan qishash, diyat, atau kafarat. Pembunuhan karena keliru (khatha') tetap termasuk yang menghalangi.
-- **Madzhab Maliki** hanya menghalangi pada pembunuhan sengaja yang zalim. Pembunuhan karena keliru tidak menghalangi warisan harta, tetapi menghalangi warisan diyat.
+- **Mazhab Syafi'i** menghalangi warisan pada **semua bentuk** pembunuhan. Yang dimaksud termasuk pembunuhan yang berhak, seperti pelaksanaan hukuman qishash, hukuman had, membela diri, atau putusan hakim. Alasannya, redaksi hadits tidak memerinci bentuk pembunuhan, sehingga semua bentuk masuk ke dalamnya.
+- **Mazhab Hanbali** hanya menghalangi bila pembunuhannya tanpa hak, yaitu yang mewajibkan qishash, diyat, atau kafarat. Pembunuhan karena keliru (khatha') tetap termasuk yang menghalangi.
+- **Mazhab Maliki** hanya menghalangi pada pembunuhan sengaja yang zalim. Pembunuhan karena keliru tidak menghalangi warisan harta, tetapi menghalangi warisan diyat.
 
 Bandingkan ketiganya dalam satu tabel:
 
@@ -121,8 +121,8 @@ Selisih pendapat ini tidak mengubah hal yang paling sering ditanyakan orang: pem
 ```soal
 kode: K-2.2-4
 tingkat: menengah
-tanya: Rudi diserang kakaknya dan membela diri, sampai kakaknya wafat. Pengadilan menyatakan Rudi membela diri. Apakah Rudi mewarisi kakaknya menurut madzhab Syafi'i, dan menurut madzhab Hanbali?
-- Mewarisi menurut keduanya, karena ia membela diri | Belum tepat. Madzhab Syafi'i tidak membedakan pembunuhan yang berhak ([[#3b]]).
+tanya: Rudi diserang kakaknya dan membela diri, sampai kakaknya wafat. Pengadilan menyatakan Rudi membela diri. Apakah Rudi mewarisi kakaknya menurut mazhab Syafi'i, dan menurut mazhab Hanbali?
+- Mewarisi menurut keduanya, karena ia membela diri | Belum tepat. Mazhab Syafi'i tidak membedakan pembunuhan yang berhak ([[#3b]]).
 * Syafi'i: tidak mewarisi. Hanbali: mewarisi | Tepat. Syafi'i menghalangi semua bentuk pembunuhan; Hanbali hanya yang tanpa hak.
 - Tidak mewarisi menurut keduanya | Belum tepat. Menurut Hanbali, pembunuhan dengan hak seperti membela diri tidak menghalangi.
 - Syafi'i: mewarisi. Hanbali: tidak mewarisi | Belum tepat. Terbalik: Syafi'i menghalangi semua pembunuhan, Hanbali memberi waris bila pembunuhan dengan hak.
@@ -131,7 +131,7 @@ rujukan: R02-9
 ```
 
 ```dasar
-Madzhab Syafi'i menghalangi warisan pada semua bentuk pembunuhan, termasuk yang dilakukan secara keliru. Ini disebutkan an-Nawawi dalam Raudhah ath-Thalibin.
+Mazhab Syafi'i menghalangi warisan pada semua bentuk pembunuhan, termasuk yang dilakukan secara keliru. Ini disebutkan an-Nawawi dalam Raudhah ath-Thalibin.
 rujukan: R02-9
 ```
 
@@ -161,7 +161,7 @@ jawab: Tidak. Agama dinilai pada saat pewaris wafat, bukan pada saat harta dibag
 
 ```lipat
 judul: Bagaimana dengan sesama non-muslim yang berbeda agama?
-Di antara sesama non-muslim, hukumnya bergantung pada millah, yaitu agama yang dianut. Madzhab Hanafi dan Syafi'i berpendapat bahwa kekafiran dianggap satu millah, sehingga pemeluk agama non-muslim yang berbeda tetap saling mewarisi. Madzhab Hanbali dan Maliki berpendapat bahwa beda millah menghalangi warisan.
+Di antara sesama non-muslim, hukumnya bergantung pada millah, yaitu agama yang dianut. Mazhab Hanafi dan Syafi'i berpendapat bahwa kekafiran dianggap satu millah, sehingga pemeluk agama non-muslim yang berbeda tetap saling mewarisi. Mazhab Hanbali dan Maliki berpendapat bahwa beda millah menghalangi warisan.
 ```
 
 Satu bentuk lain yang termasuk beda agama adalah murtad, yaitu keluar dari Islam. Orang murtad tidak mewarisi siapa pun dan tidak diwarisi siapa pun. Kedudukan harta dan hak warisnya dibahas tersendiri pada [[>15-1-murtad]].
@@ -171,9 +171,9 @@ Orang murtad tidak mewarisi dan tidak diwarisi, sebagaimana disebutkan an-Nawawi
 rujukan: R02-6
 ```
 
-## Dua penghalang tambahan menurut madzhab Syafi'i
+## Dua penghalang tambahan menurut mazhab Syafi'i
 
-Madzhab Syafi'i menghitung lima penghalang, bukan tiga. Dua sisanya bukan keadaan pada tubuh atau keyakinan seseorang, melainkan keadaan yang membuat perpindahan harta tidak dapat dipastikan.
+Mazhab Syafi'i menghitung lima penghalang, bukan tiga. Dua sisanya bukan keadaan pada tubuh atau keyakinan seseorang, melainkan keadaan yang membuat perpindahan harta tidak dapat dipastikan.
 
 ### Istibham waqt al-maut: urutan wafat tidak diketahui
 
@@ -230,7 +230,7 @@ Setelah semua lolos -> barulah kaidah hajb diperiksa ([[>5-1-hajb]])
 
 Ada satu keadaan yang sering disangka penghalang waris, padahal bukan. Keadaan itu adalah *talak ba'in*, yaitu talak yang memutus ikatan pernikahan, yang dijatuhkan suami ketika ia sedang sakit menjelang wafat. Kecurigaan yang muncul: talak itu dipakai untuk menghalangi istri menerima warisan.
 
-Pada [[>2-1-rukun-syarat-sebab#4b]] sudah disebutkan bahwa *talak ba'in* mengakhiri sebab waris berupa pernikahan. Karena itu, menurut pendapat yang dipakai dalam madzhab Syafi'i, yaitu qaul jadid, istri yang ditalak *ba'in* tidak mewarisi. Alasannya sederhana: ikatan pernikahan sudah terputus, sedangkan warisan suami-istri berdiri di atas ikatan itu.
+Pada [[>2-1-rukun-syarat-sebab#4b]] sudah disebutkan bahwa *talak ba'in* mengakhiri sebab waris berupa pernikahan. Karena itu, menurut pendapat yang dipakai dalam mazhab Syafi'i, yaitu qaul jadid, istri yang ditalak *ba'in* tidak mewarisi. Alasannya sederhana: ikatan pernikahan sudah terputus, sedangkan warisan suami-istri berdiri di atas ikatan itu.
 
 Para ulama berbeda pendapat pada keadaan khusus ini. Perhatikan batas yang dipakai tiap pendapat:
 
@@ -243,7 +243,7 @@ Para ulama berbeda pendapat pada keadaan khusus ini. Perhatikan batas yang dipak
 | Syafi'i, qaul qadim | Ya, sejalan dengan pendapat jumhur |
 
 ```dasar
-Menurut pendapat yang dipakai madzhab Syafi'i, istri yang ditalak ba'in dalam sakit menjelang wafat tidak mewarisi, karena ikatan pernikahan sudah terputus. Raudhah ath-Thalibin menyebut pewarisan dalam keadaan itu hanya bila dipakai qaul qadim.
+Menurut pendapat yang dipakai mazhab Syafi'i, istri yang ditalak ba'in dalam sakit menjelang wafat tidak mewarisi, karena ikatan pernikahan sudah terputus. Raudhah ath-Thalibin menyebut pewarisan dalam keadaan itu hanya bila dipakai qaul qadim.
 rujukan: R02-3
 ```
 
@@ -279,23 +279,23 @@ rujukan: R02-8
 ```soal
 kode: K-2.2-2
 tingkat: dasar
-tanya: Menurut madzhab Syafi'i, pembunuhan jenis apa yang menghalangi warisan?
-- Hanya pembunuhan sengaja yang zalim | Belum tepat. Batasan itu pendapat madzhab Maliki ([[#3b]]).
-* Semua bentuk pembunuhan, termasuk yang dilakukan secara keliru | Tepat. Madzhab Syafi'i berpegang pada keumuman redaksi hadits, tanpa memerinci bentuknya.
-- Hanya pembunuhan tanpa hak yang mewajibkan qishash atau diyat | Belum tepat. Batasan itu pendapat madzhab Hanbali ([[#3b]]).
-pembahasan: Madzhab Syafi'i menghalangi warisan pada semua bentuk pembunuhan, termasuk pelaksanaan hukuman dan pembunuhan karena keliru.
+tanya: Menurut mazhab Syafi'i, pembunuhan jenis apa yang menghalangi warisan?
+- Hanya pembunuhan sengaja yang zalim | Belum tepat. Batasan itu pendapat mazhab Maliki ([[#3b]]).
+* Semua bentuk pembunuhan, termasuk yang dilakukan secara keliru | Tepat. Mazhab Syafi'i berpegang pada keumuman redaksi hadits, tanpa memerinci bentuknya.
+- Hanya pembunuhan tanpa hak yang mewajibkan qishash atau diyat | Belum tepat. Batasan itu pendapat mazhab Hanbali ([[#3b]]).
+pembahasan: Mazhab Syafi'i menghalangi warisan pada semua bentuk pembunuhan, termasuk pelaksanaan hukuman dan pembunuhan karena keliru.
 rujukan: R02-9
 ```
 
 ```soal
 kode: K-2.2-3
 tingkat: menengah
-tanya: Seorang suami menalak ba'in istrinya ketika ia sedang sakit menjelang wafat, lalu suami itu wafat. Menurut pendapat yang dipakai madzhab Syafi'i, bagaimana hak waris istri?
+tanya: Seorang suami menalak ba'in istrinya ketika ia sedang sakit menjelang wafat, lalu suami itu wafat. Menurut pendapat yang dipakai mazhab Syafi'i, bagaimana hak waris istri?
 - Ia tetap mewarisi seluruh bagiannya, karena talak itu bertujuan menghalangi warisan | Belum tepat. Pendapat itu qaul qadim, bukan pendapat yang dipakai ([[#6]]).
-- Ia mewarisi hanya bila masih dalam masa iddah | Belum tepat. Batasan itu pendapat madzhab Hanafi; madzhab Hanbali tetap memberinya warisan selama ia belum menikah lagi, termasuk sesudah iddah ([[#6]]).
+- Ia mewarisi hanya bila masih dalam masa iddah | Belum tepat. Batasan itu pendapat mazhab Hanafi; mazhab Hanbali tetap memberinya warisan selama ia belum menikah lagi, termasuk sesudah iddah ([[#6]]).
 - Ia mewarisi separuh bagian istri sebagai jalan tengah | Belum tepat. Tidak ada pendapat separuh bagian; menurut qaul jadid Syafi'i ia tidak mewarisi sama sekali.
 * Ia tidak mewarisi, karena ikatan pernikahan sudah terputus | Tepat. Pewarisan suami-istri berdiri di atas ikatan pernikahan yang masih berlaku.
-pembahasan: Menurut qaul jadid dalam madzhab Syafi'i, talak ba'in memutus sebab waris berupa pernikahan, sehingga istri tidak mewarisi.
+pembahasan: Menurut qaul jadid dalam mazhab Syafi'i, talak ba'in memutus sebab waris berupa pernikahan, sehingga istri tidak mewarisi.
 rujukan: R02-3
 ```
 
@@ -303,7 +303,7 @@ rujukan: R02-3
 kode: K-2.2-5
 tingkat: sulit
 tanya: Seorang anak laki-laki terbukti membunuh ayahnya. Pamannya berkata, "Anak laki-laki itu tidak pernah gugur, jadi ia tetap mewarisi." Bagaimana kamu menilainya?
-- Benar, asalkan pembunuhannya tidak sengaja | Belum tepat. Menurut madzhab Syafi'i, semua bentuk pembunuhan menghalangi ([[#3b]]).
+- Benar, asalkan pembunuhannya tidak sengaja | Belum tepat. Menurut mazhab Syafi'i, semua bentuk pembunuhan menghalangi ([[#3b]]).
 - Keliru: anak itu tetap mewarisi, tetapi bagiannya dikurangi sebagai hukuman | Belum tepat. Pembunuh tidak mewarisi sama sekali; tidak ada pengurangan bagian.
 * Keliru: penghalang waris diperiksa sebelum hajb dan berlaku pada siapa pun, termasuk anak laki-laki | Tepat. Anak itu dianggap tidak ada, jadi ia tidak mewarisi dan tidak menggugurkan siapa pun.
 - Benar, karena anak laki-laki tidak pernah gugur | Belum tepat. "Tidak pernah gugur" berlaku pada hajb, bukan pada penghalang waris ([[#5]]).
@@ -315,9 +315,9 @@ rujukan: R02-8, R02-9
 
 Sebelum bagian dihitung, ada satu saringan lagi selain pemeriksaan sebab waris. Saringan itu adalah penghalang waris, yaitu keadaan pada diri seseorang yang menutup hak warisnya walaupun hubungannya sah.
 
-- Semua madzhab sepakat pada tiga penghalang: perbudakan (*riqq*), pembunuhan (*qatl*), dan beda agama.
-- Madzhab Syafi'i menghitung lima: tiga yang disepakati, ditambah urutan wafat yang tidak diketahui, dan daur.
-- Menurut madzhab Syafi'i, semua bentuk pembunuhan menghalangi warisan, sedangkan madzhab Hanbali dan Maliki membatasi jenisnya.
+- Semua mazhab sepakat pada tiga penghalang: perbudakan (*riqq*), pembunuhan (*qatl*), dan beda agama.
+- Mazhab Syafi'i menghitung lima: tiga yang disepakati, ditambah urutan wafat yang tidak diketahui, dan daur.
+- Menurut mazhab Syafi'i, semua bentuk pembunuhan menghalangi warisan, sedangkan mazhab Hanbali dan Maliki membatasi jenisnya.
 - Orang yang terkena penghalang dianggap tidak ada. Ia tidak mendapat bagian dan tidak memengaruhi bagian siapa pun, berbeda dengan kerabat yang gugur karena kaidah hajb.
 - Talak ba'in saat sakit menjelang wafat bukan penghalang, tetapi diperiksa tersendiri karena berkaitan dengan sebab waris berupa pernikahan.
 - Anak laki-laki tidak pernah gugur karena adanya ahli waris lain, tetapi penghalang waris tetap berlaku padanya.

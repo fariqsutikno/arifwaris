@@ -13,15 +13,15 @@ const KODE_KHILAF = /^K\d{2}[a-d]?-\d+$/;
 export function periksaKonfigurasi(input: InputEngine): TidakDidukung | undefined {
   const aturan = ATURAN[input.ruleset];
   if (!aturan.kebijakanSisaSah.includes(input.konfigurasi.kebijakanSisa)) {
-    return { status: 'TIDAK_DIDUKUNG', alasan: `Kebijakan sisa "${input.konfigurasi.kebijakanSisa}" tidak dikenal dalam madzhab ${NAMA_MADZHAB[input.ruleset]}.`, refs: ['K09-1'] };
+    return { status: 'TIDAK_DIDUKUNG', alasan: `Kebijakan sisa "${input.konfigurasi.kebijakanSisa}" tidak dikenal dalam mazhab ${NAMA_MADZHAB[input.ruleset]}.`, refs: ['K09-1'] };
   }
   // [K02-3] qaul qadim adalah khilaf internal Syafi'iyyah.
   if (input.ruleset !== 'syafii' && input.konfigurasi.talakBainSaatMaradh === 'qaulQadim') {
-    return { status: 'TIDAK_DIDUKUNG', alasan: "Pilihan qaul qadim hanya ada dalam madzhab Syafi'i.", refs: ['K02-3'] };
+    return { status: 'TIDAK_DIDUKUNG', alasan: "Pilihan qaul qadim hanya ada dalam mazhab Syafi'i.", refs: ['K02-3'] };
   }
   // [K04-3] opsi Muhammad adalah khilaf internal Hanafiyyah; [HNB] sudah per jihat, [SYF]/[MLK] tak punya opsi ini.
   if (input.ruleset !== 'hanafi' && input.konfigurasi.nenekDuaQarabahHanafi === 'muhammad') {
-    return { status: 'TIDAK_DIDUKUNG', alasan: 'Pilihan Muhammad untuk nenek dua qarabah hanya ada dalam madzhab Hanafi.', refs: ['K04-3'] };
+    return { status: 'TIDAK_DIDUKUNG', alasan: 'Pilihan Muhammad untuk nenek dua qarabah hanya ada dalam mazhab Hanafi.', refs: ['K04-3'] };
   }
   return undefined;
 }
@@ -38,7 +38,7 @@ export function periksaKeberlakuan(ruleset: Ruleset, hasil: HasilOk, tercakup: R
   if (belumDikaji.length === 0) return undefined;
   return {
     status: 'TIDAK_DIDUKUNG',
-    alasan: `Kasus ini menyentuh aturan yang belum dikaji untuk madzhab ${NAMA_MADZHAB[ruleset]}: ${belumDikaji.join(', ')}.`,
+    alasan: `Kasus ini menyentuh aturan yang belum dikaji untuk mazhab ${NAMA_MADZHAB[ruleset]}: ${belumDikaji.join(', ')}.`,
     refs: belumDikaji,
   };
 }

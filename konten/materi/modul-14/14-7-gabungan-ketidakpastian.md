@@ -22,7 +22,7 @@ Ketidakpastian lebih dari satu
   Gabungkan kemungkinan dulu -> #2
     Jalankan pembagian biasa tiap gabungan
     Bandingkan hak, beri bagian terkecil
-  Jumlah taqdir mengikuti madzhab -> #3
+  Jumlah taqdir mengikuti mazhab -> #3
   Batas hitung bukan batas hak -> #4
 ```
 
@@ -49,7 +49,7 @@ rujukan: R13-4, R13-8, R13-9
 
 ## Gabungkan kemungkinan sebelum membandingkan hak
 
-Setiap sumber ketidakpastian menghasilkan pilihan menurut madzhabnya. Gabungkan semua pilihan yang relevan, lalu pada tiap gabungan jalankan pembagian biasa. Untuk Syafi'i, bandingkan hak setiap orang di seluruh hasil gabungan dan berikan bagian terkecil yang pasti; sisanya ditahan.
+Setiap sumber ketidakpastian menghasilkan pilihan menurut mazhabnya. Gabungkan semua pilihan yang relevan, lalu pada tiap gabungan jalankan pembagian biasa. Untuk Syafi'i, bandingkan hak setiap orang di seluruh hasil gabungan dan berikan bagian terkecil yang pasti; sisanya ditahan.
 
 Dua [[mafqud|mafqud]] mempunyai empat kombinasi: keduanya hidup, pertama hidup dan kedua wafat, pertama wafat dan kedua hidup, serta keduanya wafat. Jika ditambah satu [[khuntsa-musykil|khuntsa]], setiap kombinasi mempunyai dua [[taqdir|taqdir]] jenis kelamin sehingga menjadi delapan sebelum penyederhanaan.
 
@@ -59,7 +59,7 @@ Taqdir haml | Empat bentuk | Enam taqdir
 Gabungan dengan dua mafqud dan satu khuntsa | Tidak ada daftar baku | Contoh operasional: 6 × 4 × 2 = 48
 ```
 
-## Jumlah bentuk taqdir mengikuti madzhab
+## Jumlah bentuk taqdir mengikuti mazhab
 
 Empat bentuk taqdir [[haml|haml]] Syafi'i dibahas pada [[>13-3-haml-bagian-ditahan]]. Pada Hanbali, enam taqdir haml bersama dua mafqud dan satu khuntsa menghasilkan 6 × 4 × 2 = 48 kombinasi. Angka 48 itu contoh operasional Hanbali, bukan daftar baku Syafi'i.
 
@@ -83,11 +83,11 @@ penutup: Ringkasan boleh menggabungkan hasil yang **identik**, tidak boleh mengh
 
 Jumlah kemungkinan dapat bertambah sangat cepat. Jika jumlahnya melewati batas perhitungan aplikasi, data perlu diperjelas atau kasus perlu ditangani lebih lanjut; jangan memotong kemungkinan secara sembarang. Batas teknis tidak boleh dijadikan alasan menganggap seseorang wafat atau mengurangi jumlah janin.
 
-Penyusunan gabungan merupakan kaidah hisab operasional dari prinsip bagian yang yakin, bukan contoh gabungan yang dinukil dari kitab. Pada lintas madzhab, aturan rata-rata untuk khuntsa dapat berbeda dari aqall untuk janin. Jangan mencampurkan keduanya tanpa menyusun urutan perhitungannya dengan jelas.
+Penyusunan gabungan merupakan kaidah hisab operasional dari prinsip bagian yang yakin, bukan contoh gabungan yang dinukil dari kitab. Pada lintas mazhab, aturan rata-rata untuk khuntsa dapat berbeda dari aqall untuk janin. Jangan mencampurkan keduanya tanpa menyusun urutan perhitungannya dengan jelas.
 
 ```cara-berpikir
 judul: Urutan menangani lebih dari satu ketidakpastian
-Apa saja sumber ketidakpastiannya? -> janin, orang hilang, atau khuntsa; tiap sumber punya pilihan menurut madzhabnya
+Apa saja sumber ketidakpastiannya? -> janin, orang hilang, atau khuntsa; tiap sumber punya pilihan menurut mazhabnya
 Sudah digabung? -> jalankan pembagian biasa pada setiap gabungan
 Ada gabungan dengan pembagian identik? -> boleh diringkas
 Berapa dibayar sekarang? -> bagian terkecil yang pasti bagi setiap orang di seluruh gabungan, sisanya ditahan

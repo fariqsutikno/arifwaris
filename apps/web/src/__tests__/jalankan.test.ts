@@ -38,7 +38,7 @@ describe('jalankan memilih orkestrator', () => {
   });
 });
 
-describe('jalankan memakai madzhab kasus', () => {
+describe('jalankan memakai mazhab kasus', () => {
   // [K07-1] musyarrakah: Syafi'i tasyrik, Hanbali tanpa tasyrik.
   function musyarrakah(): Kasus {
     let kasus: Kasus = { ...kasusBaru('P'), tirkah: { kotor: 90_000_000n, tajhiz: 0n, hutang: 0n, wasiat: 0n } };
@@ -52,6 +52,6 @@ describe('jalankan memakai madzhab kasus', () => {
     const id = Object.values(kasus.graf.orang).find(o => o.id !== 'PEWARIS' && o.idAyah === kasus.graf.orang.PEWARIS!.idAyah)?.id;
     return hasil.hasil.tabel.baris.find(b => b.perOrang[id!])?.perOrang[id!]?.nominal ?? 0n;
   };
-  it('tanpa madzhab = Syafi\'i (tasyrik)', () => expect(bagianSaudaraKandung(musyarrakah())).toBeGreaterThan(0n));
+  it('tanpa mazhab = Syafi\'i (tasyrik)', () => expect(bagianSaudaraKandung(musyarrakah())).toBeGreaterThan(0n));
   it('Hanbali: saudara kandung tidak mendapat', () => expect(bagianSaudaraKandung({ ...musyarrakah(), madzhab: 'hanbali' })).toBe(0n));
 });

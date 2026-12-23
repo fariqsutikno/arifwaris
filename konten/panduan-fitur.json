@@ -10,7 +10,7 @@
     {
       "slug": "baca-hasil",
       "judul": "Membaca hasil hitungan",
-      "isi": "Halaman hasil menjawab \"Siapa dapat berapa?\" dalam bentuk tabel, lalu menunjukkan langkah perhitungannya satu per satu. Sebelum dibagi, harta almarhum dipakai dulu untuk biaya pengurusan jenazah, lalu hutang, lalu wasiat; yang dibagikan hanya sisanya. Hasil ini menurut madzhab yang kamu pilih, untuk belajar. Pembagian nyata sebaiknya dimusyawarahkan dengan ahli faraidh atau ustadz setempat.",
+      "isi": "Halaman hasil menjawab \"Siapa dapat berapa?\" dalam bentuk tabel, lalu menunjukkan langkah perhitungannya satu per satu. Sebelum dibagi, harta almarhum dipakai dulu untuk biaya pengurusan jenazah, lalu hutang, lalu wasiat; yang dibagikan hanya sisanya. Hasil ini menurut mazhab yang kamu pilih, untuk belajar. Pembagian nyata sebaiknya dimusyawarahkan dengan ahli faraidh atau ustadz setempat.",
       "tujuan": "lab"
     },
     {
@@ -27,8 +27,8 @@
     },
     {
       "slug": "pilih-madzhab",
-      "judul": "Memilih madzhab",
-      "isi": "Hitungan dasar mengikuti madzhab Syafi'i. Kamu bisa mengganti madzhab ke Hanbali, Hanafi, atau Maliki, dan melihat bagian \"Kata madzhab lain\" untuk membandingkan. Titik yang berbeda dari Syafi'i diberi tanda, dan tiap titik menyebut sumbernya. Sebagian kecil titik di madzhab selain Syafi'i masih bersumber nukilan sekunder (Lahim dan Ithraa).",
+      "judul": "Memilih mazhab",
+      "isi": "Hitungan dasar mengikuti mazhab Syafi'i. Kamu bisa mengganti mazhab ke Hanbali, Hanafi, atau Maliki, dan melihat bagian \"Kata mazhab lain\" untuk membandingkan. Titik yang berbeda dari Syafi'i diberi tanda, dan tiap titik menyebut sumbernya. Sebagian kecil titik di mazhab selain Syafi'i masih bersumber nukilan sekunder (Lahim dan Ithraa).",
       "tujuan": "lab"
     },
     {
@@ -81,7 +81,7 @@
     {
       "slug": "rujukan",
       "judul": "Melihat dalil di Rujukan",
-      "isi": "Halaman Rujukan memuat dalil yang dipakai aplikasi: ayat Al-Qur'an, hadits, ijma, atsar sahabat, kitab madzhab, dan kaidah hisab (hitungan, bukan hukum fikih). Tiap dalil menunjukkan hukum yang bersandar padanya. Titik yang masih dikaji ditandai dan belum dipakai sebagai hukum."
+      "isi": "Halaman Rujukan memuat dalil yang dipakai aplikasi: ayat Al-Qur'an, hadits, ijma, atsar sahabat, kitab mazhab, dan kaidah hisab (hitungan, bukan hukum fikih). Tiap dalil menunjukkan hukum yang bersandar padanya. Titik yang masih dikaji ditandai dan belum dipakai sebagai hukum."
     },
     {
       "slug": "faq-dan-kasus",

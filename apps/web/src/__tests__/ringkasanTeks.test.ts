@@ -18,7 +18,7 @@ const biasa = () => dengan(['ISTRI', 'ANAK_LK', 'ANAK_PR'], { kotor: 240_000_000
 describe('teks ringkasan untuk grup keluarga', () => {
   it('kasus biasa: judul, harta, satu baris tiap penerima, penutup', () => {
     expect(teks(biasa())).toMatchInlineSnapshot(`
-      "Pembagian waris almarhum (madzhab Syafi'i)
+      "Pembagian waris almarhum (mazhab Syafi'i)
       Tirkah bersih: Rp 240.000.000
 
       • Istri: 1/8 = Rp 30.000.000
@@ -30,7 +30,7 @@ describe('teks ringkasan untuk grup keluarga', () => {
   });
   it('nominal tersembunyi: tanpa rupiah sama sekali', () => {
     expect(teks(biasa(), true)).toMatchInlineSnapshot(`
-      "Pembagian waris almarhum (madzhab Syafi'i)
+      "Pembagian waris almarhum (mazhab Syafi'i)
       Nominal disembunyikan
 
       • Istri: 1/8
@@ -45,7 +45,7 @@ describe('teks ringkasan untuk grup keluarga', () => {
     const anak = Object.values(kasus.graf.orang).find(o => o.idAyah === 'PEWARIS')!.id;
     kasus = terapkanKeadaan(kasus, anak, { jenis: 'hilang' });
     expect(teks(kasus)).toMatchInlineSnapshot(`
-      "Pembagian waris almarhum (madzhab Syafi'i)
+      "Pembagian waris almarhum (mazhab Syafi'i)
       Tirkah bersih: Rp 1.200.000
 
       • Istri: 1/8 = Rp 150.000

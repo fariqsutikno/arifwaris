@@ -55,11 +55,11 @@ rujukan: R09-7
 
 ## Posisi Syafi'i dan keadaan baitul mal
 
-Radd menurut madzhab Syafi'i bergantung pada keadaan baitul mal. Kedua keadaan itu perlu disebut bersama, agar radd tidak disangka semata-mata mengambil pendapat madzhab lain.
+Radd menurut mazhab Syafi'i bergantung pada keadaan baitul mal. Kedua keadaan itu perlu disebut bersama, agar radd tidak disangka semata-mata mengambil pendapat mazhab lain.
 
 ```lipat
-judul: Dua keadaan baitul mal menurut madzhab Syafi'i
-Asal madzhab Syafi'i menyalurkan sisa kepada baitul mal ketika baitul mal tegak dan dikelola secara adil sesuai syariat. Ketika baitul mal tidak tegak demikian, pendapat al-ashah menurut para muhaqqiq madzhab memberlakukan radd kepada pemilik bagian pasti selain pasangan.
+judul: Dua keadaan baitul mal menurut mazhab Syafi'i
+Asal mazhab Syafi'i menyalurkan sisa kepada baitul mal ketika baitul mal tegak dan dikelola secara adil sesuai syariat. Ketika baitul mal tidak tegak demikian, pendapat al-ashah menurut para muhaqqiq mazhab memberlakukan radd kepada pemilik bagian pasti selain pasangan.
 
 Baitul mal tegak artinya kas umat yang berjalan dan dikelola adil. Al-ashah artinya pendapat yang paling kuat di kalangan ulama Syafi'i. Muhaqqiq artinya ulama peneliti yang menimbang dalil setiap pendapat.
 ```

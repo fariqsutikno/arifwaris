@@ -139,7 +139,7 @@ Ambil satu nama: saudara laki-laki. Dalam daftar di atas, nama itu muncul tiga k
 
 Sekarang gabungkan nama-nama yang sejenis itu. Daftar laki-laki menyusut menjadi sepuluh: anak, cucu laki-laki, ayah, kakek, saudara laki-laki, keponakan laki-laki selain seibu, paman selain seibu, sepupu, suami, dan mu'tiq. Daftar perempuan menyusut menjadi tujuh: anak perempuan, cucu perempuan, ibu, nenek, saudari, istri, dan mu'tiqah.
 
-Di kitab faraidh lain, kamu bisa menemukan salah satu dari dua hitungan ini. Keduanya berisi orang yang sama, hanya cara menyebut jalurnya yang berbeda: dirinci satu per satu atau digabung. Karena itu, tidak ada yang perlu dianggap keliru. Hitungan lima belas dan sepuluh adalah susunan Raudhah ath-Thalibin yang dipakai madzhab Syafi'i, sedangkan hitungan sepuluh dan tujuh adalah cara madzhab Hanbali dan Maliki.
+Di kitab faraidh lain, kamu bisa menemukan salah satu dari dua hitungan ini. Keduanya berisi orang yang sama, hanya cara menyebut jalurnya yang berbeda: dirinci satu per satu atau digabung. Karena itu, tidak ada yang perlu dianggap keliru. Hitungan lima belas dan sepuluh adalah susunan Raudhah ath-Thalibin yang dipakai mazhab Syafi'i, sedangkan hitungan sepuluh dan tujuh adalah cara mazhab Hanbali dan Maliki.
 
 ## Kalau semua ahli waris hadir sekaligus
 
@@ -269,7 +269,7 @@ Daftar ahli waris disusun dari peta keluarga, bukan dari kedekatan perasaan. Ara
 
 - Ahli waris laki-laki berjumlah lima belas, mulai dari anak laki-laki sampai mu'tiq.
 - Ahli waris perempuan berjumlah sepuluh, mulai dari anak perempuan sampai mu'tiqah, dengan nenek dibedakan menurut jalurnya.
-- Bila nama-nama sejenis digabung, hitungannya menjadi sepuluh laki-laki dan tujuh perempuan, seperti cara madzhab Hanbali dan Maliki.
+- Bila nama-nama sejenis digabung, hitungannya menjadi sepuluh laki-laki dan tujuh perempuan, seperti cara mazhab Hanbali dan Maliki.
 - Bila semua ahli waris hadir, hanya ayah, ibu, anak laki-laki, anak perempuan, dan salah satu pasangan yang menerima bagian.
 - Kerabat di luar dua puluh lima nama disebut dzawil arham, dan bukan ahli waris dari daftar ini.
 

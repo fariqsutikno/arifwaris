@@ -33,24 +33,24 @@ describe('jelaskanCatatanKhi: struktur', () => {
   });
 });
 
-describe('jelaskanCatatanKhi: madzhab pilihan', () => {
+describe('jelaskanCatatanKhi: mazhab pilihan', () => {
   const pengganti = CATATAN_KHI.find(catatan => catatan.id === 'pengganti')!;
   const ayah = CATATAN_KHI.find(catatan => catatan.id === 'ayah')!;
 
-  test('madzhab yang punya isi memakai isinya sendiri', () => {
+  test('mazhab yang punya isi memakai isinya sendiri', () => {
     const hasil = bagianJenis(jelaskan(pengganti, 'hanbali'), 'fikih')!;
-    expect(hasil.judul).toBe('Menurut fikih madzhab Hanbali');
+    expect(hasil.judul).toBe('Menurut fikih mazhab Hanbali');
     expect(hasil.butir).toEqual(pengganti.fikih.hanbali);
     expect(bagianJenis(jelaskan(pengganti, 'syafii'), 'fikih')!.butir).toEqual(pengganti.fikih.syafii);
   });
 
-  test('madzhab tanpa isi jatuh ke Syafi\'i dengan keterangan', () => {
+  test('mazhab tanpa isi jatuh ke Syafi\'i dengan keterangan', () => {
     const hasil = bagianJenis(jelaskan(ayah, 'maliki'), 'fikih')!;
-    expect(hasil.judul).toBe('Madzhab Maliki belum dibahas pada butir ini; berikut menurut madzhab Syafi\'i');
+    expect(hasil.judul).toBe('Mazhab Maliki belum dibahas pada butir ini; berikut menurut mazhab Syafi\'i');
     expect(hasil.butir).toEqual(ayah.fikih.syafii);
   });
 
-  test('madzhab berbeda menghasilkan kalimat fikih berbeda', () => {
+  test('mazhab berbeda menghasilkan kalimat fikih berbeda', () => {
     expect(bagianJenis(jelaskan(pengganti, 'hanafi'), 'fikih')!.butir).not.toEqual(bagianJenis(jelaskan(pengganti, 'maliki'), 'fikih')!.butir);
   });
 });
