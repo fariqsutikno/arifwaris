@@ -1,7 +1,7 @@
 // Kartu satu almarhum: deret pertanyaan. Yang sudah dijawab menyusut jadi satu baris + "Ubah", satu yang terbuka di tempatnya.
 // Menerima Isian + Kartu dari daftarKartu; menyerahkan Isian baru lewat ubah(). Tidak ada aturan kelengkapan di sini.
 
-import { useId, useRef, useState, type ReactNode } from 'react';
+import { useId, useRef, useState, type CSSProperties, type ReactNode } from 'react';
 import type { IdOrang, KunciAhliWaris } from '@waris/engine';
 import { LABEL_SEHARI, KETERANGAN_HUBUNGAN } from '../src/konten/ahliWaris';
 import { orangDenganKunci } from '../src/isianBagian';
@@ -18,11 +18,13 @@ import type { Isian, Pertanyaan } from './pertanyaan';
 interface Props {
   isian: Isian; ubah: (isian: Isian) => void; p: Pertanyaan; tandai: boolean; disorot: IdOrang | null;
   saatLanjut: () => void; labelLanjut: string;
+  /** Sebab pertanyaan ini baru muncul karena jawaban lama diubah. */
+  baru?: string | undefined;
 }
 /** Pertanyaan yang selesai dengan satu ketukan langsung menutup; sisanya menunggu "Lanjut". */
 const SEKALI_KETUK = ['yaTidak', 'pilih'];
 
-export function PertanyaanTerbuka({ isian, ubah, p, tandai, disorot, saatLanjut, labelLanjut }: Props) {
+export function PertanyaanTerbuka({ isian, ubah, p, tandai, disorot, saatLanjut, labelLanjut, baru }: Props) {
   const judul = useRef<HTMLHeadingElement>(null);
   const [akanTidak, setAkanTidak] = useState(false);
   const { kasus, jawab } = isian;
@@ -32,6 +34,7 @@ export function PertanyaanTerbuka({ isian, ubah, p, tandai, disorot, saatLanjut,
   const salahPilih = kurang !== null && !ada && !jawab[p.id];
   return (
     <div className="tanya-terbuka" id={`tanya-${p.id}`}>
+      {(p.tambahan || baru) && <p className="tanda-tambahan"><b>Pertanyaan tambahan</b><span>{p.tambahan?.sebab ?? baru}</span></p>}
       <h3 ref={judul} tabIndex={-1} id="tanya-aktif">{p.teks}</h3>
       {p.keterangan && <p className="keterangan-kartu">{p.keterangan}</p>}
       {p.bentuk === 'orang' && <>
@@ -96,7 +99,7 @@ function Pilihan({ label, pilihan, terpilih, saatPilih, salah, kelas = 'ya-tidak
   </>;
 }
 
-function DaftarOrang({ isian, ubah, p, tandai, disorot }: Omit<Props, 'saatLanjut' | 'labelLanjut'>) {
+function DaftarOrang({ isian, ubah, p, tandai, disorot }: Omit<Props, 'saatLanjut' | 'labelLanjut' | 'baru'>) {
   const { kasus } = isian;
   const satuJenis = p.kunci.length === 1;
   return <>
@@ -139,7 +142,7 @@ function BarisOrang({ isian, ubah, p, tandai, kunci, id, disorot, bisaHapus = fa
   const [akanHapus, setAkanHapus] = useState(false);
   const { kasus, jawab } = isian;
   const orang = id ? kasus.graf.orang[id] : undefined;
-  const peran = P.SEBUTAN_TETAP[kunci] && p.bentuk === 'tetap' ? P.SEBUTAN_TETAP[kunci]! : orang ? P.kapital(P.nama({ ...kasus, graf: ubahNama(kasus.graf, id!, '') }, id!)) : LABEL_SEHARI[kunci]!;
+  const peran = P.SEBUTAN_TETAP[kunci] && p.bentuk === 'tetap' ? P.sebutTetap(kasus, p.milik, kunci) : orang ? P.kapital(P.nama({ ...kasus, graf: ubahNama(kasus.graf, id!, '') }, id!)) : LABEL_SEHARI[kunci]!;
   const siapa = orang?.nama || peran;
   const M = P.nama(kasus, p.milik);
   const mentah = id ? keadaanTerpilih(kasus, id) : null;
@@ -159,8 +162,7 @@ function BarisOrang({ isian, ubah, p, tandai, kunci, id, disorot, bisaHapus = fa
       <div className="kol-orang">
         {/* Kolom nama selalu ada dan ajakannya memakai tempat yang sama, supaya tombol di bawahnya tidak bergeser saat ditekan. */}
         <span className="peran">{peran.split(/(ke-\d+)/).map((potong, nomor) => (nomor % 2 ? <span key={nomor} className="tak-terpotong">{potong}</span> : potong))}</span>
-        <input className={mintaNama ? 'nama-isi minta-nama' : 'nama-isi'} maxLength={BATAS_NAMA_HURUF} value={orang?.nama ?? ''} aria-label={`Nama ${peran}`}
-          placeholder={mintaNama ? 'Beri nama, biar gampang dibedakan' : 'Nama (boleh kosong)'} onChange={e => isiNama(e.target.value)} />
+        <KolomNama label={`Nama ${peran}`} ajakan={mintaNama ? 'Beri nama biar tidak tertukar' : 'Nama'} minta={mintaNama} nilai={orang?.nama ?? ''} saatIsi={isiNama} />
         <Pilihan kelas="seg" label={`${siapa} masih hidup?`} pilihan={KEADAAN} terpilih={terpilih ?? undefined} saatPilih={nilai => pilih(nilai as 'hidup')} />
         {id && terpilih === 'wafat' && (
           <div className="kapan">
@@ -194,8 +196,18 @@ function BarisOrang({ isian, ubah, p, tandai, kunci, id, disorot, bisaHapus = fa
   );
 }
 
-export const BarisRingkas = ({ judul, isi, saatUbah, masuk }: { judul: string; isi: ReactNode; saatUbah: () => void; masuk?: boolean }) => (
-  <li className={masuk ? 'terjawab baru' : 'terjawab'}>
+/** Tingginya sama saat diminta maupun tidak, supaya tombol di bawahnya tidak bergeser ketika ajakannya muncul atau hilang. */
+export function KolomNama({ label, ajakan, minta, nilai, saatIsi }: { label: string; ajakan: string; minta: boolean; nilai: string; saatIsi: (nama: string) => void }) {
+  return (
+    <label className={minta ? 'kolom-nama minta' : 'kolom-nama'}>
+      <span><Ikon nama="pensil" ukuran={15} />{ajakan}<small>boleh dilewati</small></span>
+      <input maxLength={BATAS_NAMA_HURUF} value={nilai} aria-label={label} placeholder="Ketik namanya" onChange={e => saatIsi(e.target.value)} />
+    </label>
+  );
+}
+
+export const BarisRingkas = ({ judul, isi, saatUbah, tingkat = 0 }: { judul: string; isi: ReactNode; saatUbah: () => void; tingkat?: number }) => (
+  <li className={tingkat ? 'terjawab susulan' : 'terjawab'} style={{ '--tingkat': tingkat } as CSSProperties}>
     <span className="cek"><Ikon nama="benar" ukuran={14} /></span>
     <div className="isi"><span>{judul}</span><b>{isi}</b></div>
     <button type="button" className="aksi-teks" aria-label={`Ubah jawaban: ${judul}`} onClick={saatUbah}><Ikon nama="pensil" ukuran={15} />Ubah</button>

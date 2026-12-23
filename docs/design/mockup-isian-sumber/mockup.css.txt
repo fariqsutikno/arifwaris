@@ -43,8 +43,6 @@
 .seg button[aria-disabled=true]{border-style:dashed;color:var(--ink-muted);background:none;cursor:help}
 .alasan-kunci{margin:0;font-size:14px;line-height:1.5;color:var(--ink-muted)}
 .alasan-kunci.salah{color:#8a3409}
-.minta-nama{max-width:340px;border-bottom-color:var(--ink)}
-.minta-nama::placeholder{color:var(--ink)}
 .kapan p{margin:0}
 .tak-terpotong{white-space:nowrap}
 /* Penahan gulir bawaan browser berpegangan pada elemen di bawah isian sehingga halaman meloncat; diganti tahanPosisi (main.tsx). */
@@ -52,4 +50,55 @@ html{overflow-anchor:none}
 /* Ruang cadangan: isian yang memendek di dasar halaman tidak menarik tombolnya turun. */
 .kanvas-keluarga{padding-bottom:140px}
 .tooltip-orang{display:flex;flex-direction:column;gap:2px;font-size:14px}
-.pohon-penuh .node-orang:hover{outline:2px solid rgba(255,255,255,.8);outline-offset:2px}
+/* Ajakan nama: kotak hijau muda; ukurannya sama dengan keadaan biasa. */
+.kolom-nama{display:flex;flex-direction:column;gap:4px;width:100%;max-width:380px;box-sizing:border-box;padding:8px 9px 10px;border:1px solid transparent;border-radius:var(--radius-md);margin-inline:-10px}
+.kolom-nama>span{display:flex;align-items:center;gap:6px;font:600 14px/1.3 var(--font-sans);color:var(--ink-muted)}
+.kolom-nama small{font-weight:400;font-size:13px;margin-inline-start:auto}
+.kolom-nama input{width:100%;box-sizing:border-box;min-height:42px;padding:8px 12px;border:1px solid #7f8c7c;border-radius:var(--radius-sm);background:#fff;color:var(--ink);font:500 16px var(--font-sans)}
+.kolom-nama input::placeholder{color:#66736a}
+.kolom-nama input:focus-visible{outline:3px solid var(--focus);outline-offset:1px}
+.kolom-nama.minta{background:#e3f4e6;border-color:#3f9c6b}
+.kolom-nama.minta>span{color:#14532f}
+.grup>.kolom-nama{margin-inline:0}
+/* Pertanyaan tambahan menjorok di bawah jawaban yang memunculkannya. */
+.deret-tanya>.susulan{margin-inline-start:calc(var(--tingkat)*22px);padding-inline-start:16px;border-inline-start:3px solid #3f9c6b}
+.tanda-tambahan{margin:0;display:flex;flex-wrap:wrap;gap:4px 10px;align-items:center;font-size:14px;color:#14532f}
+.tanda-tambahan b,.lencana-baru{padding:3px 9px;border-radius:999px;background:#d3eeda;color:#14532f;font:600 13px/1.3 var(--font-sans)}
+.tanda-tambahan+h3{margin-top:-6px}
+.lencana-baru{margin-inline-start:auto}
+/* Pohon: warna kotak = keadaan, lambang = jenis kelamin, baris = generasi. */
+.bagan{position:relative}
+.bagan svg{position:absolute;top:0;overflow:visible;pointer-events:none}
+.bagan path{fill:none;stroke:#b9d3c8;stroke-width:2;stroke-linecap:round}
+.bagan circle{fill:#123f3b;stroke:#b9d3c8;stroke-width:2}
+.bagan .tempat{position:absolute}
+.lajur{position:absolute;left:-14px;right:-14px;border-radius:14px;background:rgba(255,255,255,.055)}
+.lajur span{position:absolute;left:14px;top:50%;transform:translateY(-50%);width:104px;font:600 14px/1.3 var(--font-sans);color:rgba(255,255,255,.88)}
+.simpul{box-sizing:border-box;width:100%;height:100%;display:flex;align-items:center;gap:9px;padding:6px 10px;border:2px solid transparent;border-radius:12px;font:400 12px/1.25 var(--font-sans);text-align:start;color:#14211d;background:#fff}
+button.simpul{cursor:pointer}
+.simpul:hover{outline:2px solid #fff;outline-offset:2px}
+button.simpul:focus-visible{outline:3px solid #ffd76a;outline-offset:2px}
+.simpul .tulisan{min-width:0;display:flex;flex-direction:column;gap:1px}
+.simpul b{font:700 14px/1.2 var(--font-sans);overflow:hidden;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3}
+.simpul .keadaan{font-style:normal}
+.lambang{flex:none;display:grid;place-items:center;width:26px;height:26px;font:700 13px/1 var(--font-sans);color:#fff}
+.lambang.L{border-radius:6px;background:#235a94}
+.lambang.P{border-radius:50%;background:#9a3b67}
+.simpul.w-almarhum,.contoh.w-almarhum{background:#ffe08a;border-color:#fff}
+.simpul.w-dapat,.contoh.w-dapat{background:#bfeccb;border-color:#5fc98a}
+.simpul.w-tidak-dapat,.contoh.w-tidak-dapat{background:#fff;border-color:#c9d3ce}
+.simpul.w-wafat,.contoh.w-wafat{background:#5c6663;border-color:#8b9693;color:#fff}
+.simpul.w-belum,.contoh.w-belum{background:#eef2ef;border:2px dashed #6e7d76}
+.simpul.lipatan{flex-direction:column;align-items:flex-start;justify-content:center;gap:1px;background:rgba(255,255,255,.08);border:2px dashed rgba(255,255,255,.55);color:#fff}
+.simpul .buka{text-decoration:underline;text-underline-offset:3px;font-weight:600}
+.legenda-pohon{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px 14px;font:400 13px/1.3 var(--font-sans);color:#fff}
+.legenda-pohon li{display:flex;align-items:center;gap:6px}
+.legenda-pohon .contoh{box-sizing:border-box;width:18px;height:14px;border:2px solid;border-radius:4px}
+.legenda-pohon .lambang{width:18px;height:18px;font-size:11px}
+.pohon-samping .legenda-pohon{margin-top:14px;justify-content:center}
+.pohon-penuh-isi .bagan{margin:24px 30px}
+.pohon-penuh-legenda .lipat-lagi{display:flex;align-items:center;gap:6px;margin-top:8px;padding:4px 0;border:0;background:none;color:#fff;font:600 13px var(--font-sans);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.pohon-samping .simpul{padding:5px 8px;gap:7px}
+.pohon-samping .bagan .lambang{width:21px;height:21px;font-size:11px}
+.pohon-samping .tautan-pohon-lengkap{display:block;margin:12px auto 0}
+@media(max-width:560px){.pohon-baru .pohon-penuh-atas{flex-wrap:nowrap;gap:8px}.pohon-baru .pohon-penuh-atas h2{font-size:17px}.pohon-baru .pohon-penuh-alat{flex-wrap:nowrap;gap:6px}}

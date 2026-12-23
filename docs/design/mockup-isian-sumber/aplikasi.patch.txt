@@ -28,43 +28,6 @@
  }
  
  /** "Anak laki-laki kedua" ("Anak laki-laki 2" bila `singkat`), "Ahmad (Anak laki-laki)", atau "Anak laki-laki (sudah wafat)" untuk penghubung. Dipakai juga di langkah 5. */
---- a/apps/web/src/layar/lab/PohonSusunan.tsx
-+++ b/apps/web/src/layar/lab/PohonSusunan.tsx
-@@ -44,8 +44,8 @@
-         {...(maksPerBaris ? { maksPerBaris } : {})} isiNode={id => id === ID_RINGKAS_SAUDARA && ringkasan ? simpulRingkas(ringkasan) : ({
-         kelas: id === graf.idPewaris ? 'pewaris' : graf.orang[id]?.penghubung ? 'penghubung' : 'ahli-waris',
-         tambahan: kelasKeadaan(kasus, id),
--        peran: keteranganDari(kasus, id),
--        nama: id === graf.idPewaris ? t('hitung.almarhum') : sebut(id),
-+        peran: id === graf.idPewaris && graf.orang[id]!.nama ? t('hitung.almarhum') : keteranganDari(kasus, id),
-+        nama: id === graf.idPewaris ? graf.orang[id]!.nama ?? t('hitung.almarhum') : sebut(id),
-       })} />
-     </KemasPratinjau>
-   );
---- a/apps/web/src/layar/wizard/PanggungPohon.tsx
-+++ b/apps/web/src/layar/wizard/PanggungPohon.tsx
-@@ -19,9 +19,11 @@
-   kasus: Kasus | null; ubah?: (f: (k: Kasus) => Kasus) => void; maksPerBaris?: number;
-   /** Langkah Keluarga kasus nyata: pohon hanya tampilan; mengetuk simpul menggulir ke barisnya (spec kanvas 5.11). */
-   saatPilihOrang?: (id: IdOrang) => void;
-+  /** Isi tooltip tiap orang di pohon layar penuh, satu string per baris. */
-+  penjelasanOrang?: (id: IdOrang) => string[];
- }
- 
--export function PanggungPohon({ kasus, ubah, maksPerBaris, saatPilihOrang }: Props) {
-+export function PanggungPohon({ kasus, ubah, maksPerBaris, saatPilihOrang, penjelasanOrang }: Props) {
-   const [lengkap, setLengkap] = useState(false);
-   const adaKerabat = !!kasus && Object.keys(kasus.graf.orang).length > 1;
-   const ringkasSaudara = { saatBuka: () => setLengkap(true) };
-@@ -46,7 +48,7 @@
-       )}
-       <RingkasanSamping kasus={kasus} />
-       {/* Portal ke body: bar bawah dan dok wizard punya konteks tumpukan sendiri dan akan menutupi dialog bila ikut di dalamnya. */}
--      {kasus && lengkap && createPortal(<PohonLayarPenuh pohon={<PohonSusunan kasus={kasus} skalaMaks={1} maksPerBaris={MAKS_PER_BARIS_LENGKAP} tanpaPratinjau />} saatTutup={() => setLengkap(false)} bisaKetukOrang={false} />, document.body)}
-+      {kasus && lengkap && createPortal(<PohonLayarPenuh pohon={<PohonSusunan kasus={kasus} skalaMaks={1} maksPerBaris={MAKS_PER_BARIS_LENGKAP} tanpaPratinjau />} saatTutup={() => setLengkap(false)} bisaKetukOrang={false} {...(penjelasanOrang ? { penjelasanOrang } : {})} />, document.body)}
-     </>
-   );
- }
 --- a/apps/web/src/hasil/PohonLayarPenuh.tsx
 +++ b/apps/web/src/hasil/PohonLayarPenuh.tsx
 @@ -3,7 +3,9 @@

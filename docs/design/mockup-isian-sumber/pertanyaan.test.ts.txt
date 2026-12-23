@@ -13,7 +13,7 @@ function jawabSatu(isian: P.Isian, p: P.Pertanyaan, r: () => number, sederhana: 
     if (P.kurangOrang(isian, id, p.milik)!.startsWith('Apakah')) return P.aturHilang(isian, id, r() < .5);
     return P.aturKeadaan(isian, p, id, keadaan());
   }
-  if (p.bentuk === 'tetap') return P.aturTetap(isian, p, p.kunci.find(k => p.kurang!.startsWith(P.SEBUTAN_TETAP[k]!))!, keadaan());
+  if (p.bentuk === 'tetap') return P.aturTetap(isian, p, p.kunci.find(k => p.kurang!.startsWith(P.sebutTetap(isian.kasus, p.milik, k)))!, keadaan());
   if (p.bentuk === 'orang') return isian.jawab[p.id] === 'ya' || (r() < (Object.keys(isian.kasus.graf.orang).length > 14 ? .1 : .4)) ? P.tambahOrang(isian, p, pilih(p.kunci)) : P.jawabAda(isian, p, false);
   if (p.bentuk === 'anakSiapa') return P.jawabAnakSiapa(isian, p, p.calon!.find(id => !isian.jawab[`anakSiapa:${p.milik}:${id}`])!, r() < .7);
   if (p.bentuk === 'centang' && isian.jawab[p.id]) return P.centang(isian, p, pilih(p.calon!), true);
