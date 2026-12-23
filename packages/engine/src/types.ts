@@ -20,7 +20,6 @@ export interface Orang {
    */
   statusHidup: 'hidup' | 'wafat' | 'tidakDiketahui' | 'dalamKandungan' | 'mafqud';
   agama: 'islam' | 'nonIslam' | 'tidakDiketahui';
-  membunuhPewaris?: boolean;   // [SYF] semua bentuk pembunuhan (bab 02)
   penghubung?: boolean;    // node penghubung buatan sistem
   /** Khuntsa musykil (13c); `jenisKelamin` diabaikan. Keadaan menentukan perlakuan [HNB] (K13c-1). */
   khuntsa?: 'diharapkanJelas' | 'tidakDiharapkanJelas';
@@ -276,7 +275,11 @@ export interface InputEngine {
   konfigurasi: KonfigurasiMadzhab;
   ruleset: Ruleset;
   versiKb: string;
+  penyebabWafat?: PenyebabWafat;
 }
+
+/** Almarhum → orang yang menyebabkan wafatnya; penghalang qatl hanya terhadap almarhum itu [R02-8]. */
+export type PenyebabWafat = Record<IdOrang, IdOrang[]>;
 
 // ─── Munasakhat (bab 12) ──────────────────────────────────────────────────────
 

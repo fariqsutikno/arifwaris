@@ -11,7 +11,7 @@ import { hitungDenganTercakup } from './pipeline.js';
 import { periksaKeberlakuan } from './rulesets/gerbang.js';
 import { ATURAN } from './rulesets/madzhab.js';
 import { turunkanPeran } from './stages/derivasi.js';
-import { maniDari, terapkanMawani } from './stages/mawani.js';
+import { adalahPenyebabWafat, maniDari, terapkanMawani } from './stages/mawani.js';
 import { bagikanNominal } from './stages/pembagian.js';
 import { RADD_TERCAKUP_TANZIL, bagiAntarPerantara, hitungPosisi, penerimaSatuKelompok, samakanPenerima } from './stages/perantara.js';
 import { cariRuteTanzil, saringSabq, type RuteTanzil } from './stages/tanzil.js';
@@ -135,7 +135,8 @@ function saringMawani(input: InputEngine, calon: PeranAhliWaris[]):
   const statusMani: Record<IdOrang, StatusOrang> = {};
   const jejak: LangkahJejak[] = [];
   for (const peran of calon) {
-    const mani = maniDari(input.graf.orang[peran.idOrang]!);
+    const menyebabkanWafat = adalahPenyebabWafat(input.penyebabWafat, input.graf.idPewaris, peran.idOrang);
+    const mani = maniDari(input.graf.orang[peran.idOrang]!, menyebabkanWafat);
     if (!mani) { boleh.push(peran); continue; }
     statusMani[peran.idOrang] = { jenis: 'mamnu', peran, mani: mani.mani, rujukanAturan: mani.rujukanAturan };
     jejak.push({ tahap: 'mawani', refs: [mani.rujukanAturan], jenis: 'MANI', idOrang: peran.idOrang, mani: mani.mani });
@@ -238,7 +239,7 @@ function statusDzawilArham(
 function tanpaPasangan(input: InputEngine, arham: HasilArham): HasilOk {
   const tirkah = hitungTirkah(input.tirkah);
   const { daftarPeran } = turunkanPeran(input.graf, input.konfigurasi, ATURAN[input.ruleset]);
-  const statusOrang = { ...terapkanMawani(input.graf, daftarPeran, input.ruleset).statusOrang, ...arham.statusArham };
+  const statusOrang = { ...terapkanMawani(input.graf, daftarPeran, input.ruleset, input.penyebabWafat).statusOrang, ...arham.statusArham };
   const nominal = bagikanNominal(arham.saham, arham.masalah, tirkah.bersih, input.pembulatan.satuan);
   return {
     status: 'OK', statusOrang, tanzil: arham.tanzil,

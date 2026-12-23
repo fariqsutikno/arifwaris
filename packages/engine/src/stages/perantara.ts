@@ -59,7 +59,9 @@ export function bagiAntarPerantara(input: InputEngine, lolos: RuteTanzil[]): Mas
 
 /** Pipeline pada graf posisi: `hidup` = ahli waris, pewaris = `idPewaris`; tanpa harta (hanya mas'alah), radd. */
 export function hitungPosisi(input: InputEngine, idPewaris: IdOrang, hidup: IdOrang[], hitungFn: (masukan: InputEngine) => HasilEngine = hitungTanzil): HasilEngine {
-  return hitungFn({ ...input, graf: grafPosisi(input.graf, idPewaris, hidup), tirkah: TANPA_TIRKAH,
+  // Penyebab wafat dibuang: di graf posisi yang dinilai posisinya, bukan orangnya.
+  const { penyebabWafat: _, ...tanpaPenyebabWafat } = input;
+  return hitungFn({ ...tanpaPenyebabWafat, graf: grafPosisi(input.graf, idPewaris, hidup), tirkah: TANPA_TIRKAH,
     konfigurasi: { ...input.konfigurasi, kebijakanSisa: 'radd' } });
 }
 
@@ -72,7 +74,7 @@ export function grafPosisi(graf: GrafKeluarga, idPewaris: IdOrang, hidup: IdOran
   const setHidup = new Set(hidup);
   const orang = Object.fromEntries(Object.entries(graf.orang).map(([id, orangIni]) => [id,
     id === idPewaris ? { ...orangIni, statusHidup: 'wafat' as const, agama: 'islam' as const, penghubung: false }
-      : setHidup.has(id) ? { ...orangIni, statusHidup: 'hidup' as const, agama: 'islam' as const, membunuhPewaris: false, penghubung: false }
+      : setHidup.has(id) ? { ...orangIni, statusHidup: 'hidup' as const, agama: 'islam' as const, penghubung: false }
       : { ...orangIni, statusHidup: 'wafat' as const, penghubung: true }]));
   return { idPewaris, orang, pernikahan: [] };
 }

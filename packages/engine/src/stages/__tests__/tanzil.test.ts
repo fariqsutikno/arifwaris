@@ -96,7 +96,7 @@ describe('saringSabq', () => {
 describe('perantara', () => {
   test("graf posisi: hanya perantara hidup (muslim, bukan pembunuh), pewaris muslim, pernikahan dibuang", () => {
     const graf = grafPosisi(case24.input.graf, 'D', ['M1', 'F1']);
-    expect(graf.orang.M1).toMatchObject({ statusHidup: 'hidup', agama: 'islam', membunuhPewaris: false });
+    expect(graf.orang.M1).toMatchObject({ statusHidup: 'hidup', agama: 'islam' });
     expect(graf.orang.KL1).toMatchObject({ statusHidup: 'wafat', penghubung: true });
     expect(graf.pernikahan).toEqual([]);
   });
@@ -124,7 +124,7 @@ describe('perantara', () => {
 });
 
 test('maniDari: beda agama dan pembunuh', () => {
-  expect(maniDari({ id: 'A', jenisKelamin: 'L', statusHidup: 'hidup', agama: 'nonIslam' })).toEqual({ mani: 'ikhtilafDin', rujukanAturan: 'R02-4' });
-  expect(maniDari({ id: 'A', jenisKelamin: 'L', statusHidup: 'hidup', agama: 'islam', membunuhPewaris: true })).toEqual({ mani: 'qatl', rujukanAturan: 'R02-9' });
-  expect(maniDari({ id: 'A', jenisKelamin: 'L', statusHidup: 'hidup', agama: 'islam' })).toBeUndefined();
+  expect(maniDari({ id: 'A', jenisKelamin: 'L', statusHidup: 'hidup', agama: 'nonIslam' }, false)).toEqual({ mani: 'ikhtilafDin', rujukanAturan: 'R02-4' });
+  expect(maniDari({ id: 'A', jenisKelamin: 'L', statusHidup: 'hidup', agama: 'islam' }, true)).toEqual({ mani: 'qatl', rujukanAturan: 'R02-9' });
+  expect(maniDari({ id: 'A', jenisKelamin: 'L', statusHidup: 'hidup', agama: 'islam' }, false)).toBeUndefined();
 });
