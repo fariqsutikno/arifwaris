@@ -1,0 +1,29 @@
+@import './gaya.css';
+main{gap:48px}
+h2{margin:0}
+.banding{display:grid;gap:0;margin-top:16px;background:var(--surface-raised);border:1px solid var(--divider);border-radius:var(--radius-lg);padding:4px 18px}
+.banding>div{display:grid;grid-template-columns:200px 1fr;gap:16px;align-items:center;padding:14px 0;border-top:1px solid var(--divider)}.banding>div:first-child{border-top:0}
+.banding p{font-size:18px}
+.kepala-variasi{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:14px}.kepala-variasi p{margin-top:2px}
+.layar{display:grid;grid-template-columns:minmax(0,1fr) minmax(280px,36%);gap:20px;align-items:start}
+.kartu{background:var(--surface-raised);border:1px solid var(--divider);border-radius:var(--radius-lg);padding:20px;display:grid;gap:14px;min-width:0}
+.variasi.dipilih .kartu{border-color:var(--primary)}
+.kartu h3{font:var(--h2-bagian);margin:0}.kartu h4{font:600 20px/1.45 var(--font-sans);margin:0}.kartu hr{border:0;border-top:1px solid var(--divider);width:100%;margin:0}
+.kartu .baris{margin:0}.pil-jawab{display:flex;gap:8px}.pil-jawab span{border:1px solid #7f8c7c;border-radius:var(--radius-pill);padding:8px 18px;font-weight:600}
+.samping{display:grid;gap:12px;min-width:0}.samping .tip{max-width:none}
+.pohon2{background:linear-gradient(135deg,var(--hero-1),var(--hero-2));border-radius:var(--radius-md);padding:14px;display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.pohon2 div{background:#fff;border-radius:10px;padding:10px 6px;font-size:14px;font-weight:600;line-height:1.25;text-align:center;min-height:52px;display:grid;place-content:center;transition:box-shadow .15s}
+.pohon2 .mayit{background:#ffe08a}.pohon2 .wafat{background:#5c6762;color:#fff}.pohon2 .sorot{box-shadow:0 0 0 3px var(--hero-2),0 0 0 6px #ffd76a}
+.tip dl{grid-template-columns:70px 1fr}
+/* Sebutan orang: dasar yang sama, rupa per variasi. Tinggi baris tidak boleh berubah. */
+.sebut{display:inline;font:inherit;font-weight:600;color:inherit;background:none;border:0;padding:0;margin:0;min-height:0;cursor:pointer;white-space:nowrap;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.v-A .sebut,.v-B .sebut,.v-C .sebut{border-radius:.45em;padding:.08em .4em;background:#dfe9e2;color:#12352a}
+.v-A .sebut:hover,.v-B .sebut:hover,.v-C .sebut:hover{background:#cbdcd0}
+.v-A .sebut::before{content:attr(data-jk);display:inline-grid;place-items:center;width:1.35em;height:1.35em;margin:0 .35em 0 -.15em;font:700 .68em/1.35em var(--font-sans);vertical-align:.12em;color:#fff;background:#235a94;border-radius:.3em}
+.v-A .sebut[data-jk=P]::before{background:#9a3b67;border-radius:50%}
+.v-B .sebut{background:#e3ebf7;color:#1d4474}.v-B .sebut:hover{background:#d0ddf1}.v-B .sebut::before{content:"@";opacity:.75}
+.v-D .sebut{border-bottom:2px dotted #5f8f79}.v-D .sebut:hover{background:#dfe9e2}
+.v-A .tip .sebut,.v-C .tip .sebut{background:#33413c;color:#fff}.v-B .tip .sebut{background:#2a3d57;color:#cfe0fa}.v-D .tip .sebut{border-color:#8fb8a6}
+.v-D .tip .sebut:hover{background:#33413c}
+.tip li .sebut,.tip .sebut .utuh{display:inline!important}
+@media (max-width:760px){.layar{grid-template-columns:minmax(0,1fr)}.banding>div{grid-template-columns:1fr;gap:4px}}
