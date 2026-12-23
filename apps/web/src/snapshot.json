@@ -37676,6 +37676,13 @@
    "id": "Waktu ditambah 1 menit",
    "ar": null,
    "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.kasusmu_versi_lain",
+   "halaman": "hitung",
+   "id": "{jumlah} kasus dibuat oleh versi aplikasi lain dan belum bisa dibuka di sini. Kasusnya tidak dihapus; coba lagi setelah aplikasi diperbarui.",
+   "ar": null,
+   "versiTerbit": 873
   }
  ]
 }

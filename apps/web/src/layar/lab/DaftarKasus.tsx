@@ -7,7 +7,8 @@ import type { RepositoriBagikan } from '@waris/data';
 import { BATAS_TAMPIL_CARI, cariEntri } from '../../lab';
 import type { Kasus } from '../../kasus';
 import { bacaKasusKu, hapusSemuaSementara, pulihkanKasus, type CadanganKasus } from '../../kasusmu';
-import { HARI_SIMPAN, type EntriRiwayat } from '../../riwayat';
+import { HARI_SIMPAN, jumlahRiwayatTakTerbaca, type EntriRiwayat } from '../../riwayat';
+import { jumlahTersimpanTakTerbaca } from '../../tersimpan';
 import { TAUTAN_KALKULATOR, tautanRiwayat } from '../../rute';
 import { DialogKonfirmasi } from '../../ui/Dialog';
 import { Toast, type IsiToast } from '../../ui/Toast';
@@ -23,6 +24,7 @@ interface Props { kasusSekarang: Kasus | null; saatBuka: (entri: EntriRiwayat) =
 
 export function DaftarKasus({ kasusSekarang, saatBuka, ringkas = false, bagikan }: Props) {
   const [daftar, setDaftar] = useState(() => bacaKasusKu());
+  const [takTerbaca] = useState(() => jumlahRiwayatTakTerbaca() + jumlahTersimpanTakTerbaca());
   const [saring, setSaring] = useState<Saring>('semua');
   const [kata, setKata] = useState('');
   const [hapusSemua, setHapusSemua] = useState(false);
@@ -76,6 +78,7 @@ export function DaftarKasus({ kasusSekarang, saatBuka, ringkas = false, bagikan 
       {daftar.length > 0 && tampil.length === 0 && (
         <p className="keterangan">{t('hitung.lab_tidak_ketemu')} <button type="button" className="tautan-aksi" onClick={() => { setKata(''); setSaring('semua'); }}>{t('hitung.lab_tampilkan_semua')}</button></p>
       )}
+      {!ringkas && takTerbaca > 0 && <p className="keterangan" role="note">{t('hitung.kasusmu_versi_lain', { jumlah: angka(String(takTerbaca)) })}</p>}
       {berkas.length > 0 && <ul className={ringkas ? 'daftar-polos lab-rak-daftar' : 'daftar-polos lab-berkas-grid'}>{berkas}</ul>}
       {dipangkas && <button type="button" className="tautan-aksi" onClick={() => setSemuaTampil(true)}>{t('hitung.kasusmu_tampilkan_lebih')}</button>}
       {ringkas && daftar.length > JUMLAH_RINGKAS && <a className="tautan-cari" href={tautanRiwayat()}>{t('hitung.lab_lihat_semua', { jumlah: angka(String(daftar.length)) })}</a>}

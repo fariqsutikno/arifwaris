@@ -43,11 +43,16 @@ export function bacaRiwayat(): EntriRiwayat[] {
   });
 }
 
+/** Kasus pengguna yang ada di penyimpanan tetapi tak terbaca versi ini; ditampilkan sebagai jumlah, bukan disembunyikan diam-diam (SEC-038). */
+export const jumlahRiwayatTakTerbaca = (): number =>
+  bacaTersimpan().filter(entri => adalahKasusPengguna(entri.sumber ?? { jenis: 'sendiri' }) && !dariJson(entri.kasus).berhasil).length;
+
 /** Catat atau perbarui entri sesi `id`; `waktu` = terakhir dibuka/diubah. */
 export function catatRiwayat(id: string, kasus: Kasus, waktu: number, sumber: SumberRiwayat): void {
   const json = keJson(kasus);
   // Kasus yang persis sama (mis. dibuka lagi dari riwayat lalu tidak diubah) tidak dicatat dua kali.
-  const lain = bacaTersimpan().filter(entri => entri.id !== id && entri.kasus !== json && waktu - entri.waktu <= MASA_SIMPAN);
+  // Entri yang tak terbaca versi ini (dibuat versi aplikasi lain) tidak ikut dipangkas 30 hari: data yang tak bisa dibaca jangan dibuang (SEC-038).
+  const lain = bacaTersimpan().filter(entri => entri.id !== id && entri.kasus !== json && (waktu - entri.waktu <= MASA_SIMPAN || !dariJson(entri.kasus).berhasil));
   simpanTersimpan([{ id, waktu, sumber, kasus: json }, ...lain]);
 }
 

@@ -1,7 +1,7 @@
 import { beforeEach, expect, it } from 'vitest';
 import { tambahAhliWaris } from '../checklist';
 import { kasusBaru } from '../kasus';
-import { MASA_SIMPAN, bacaRiwayat, catatRiwayat, hapusRiwayat, labelSumber, ringkasKasus, waktuRelatif } from '../riwayat';
+import { MASA_SIMPAN, bacaRiwayat, catatRiwayat, hapusRiwayat, jumlahRiwayatTakTerbaca, labelSumber, ringkasKasus, waktuRelatif } from '../riwayat';
 
 const sendiri = { jenis: 'sendiri' } as const;
 
@@ -34,4 +34,12 @@ it('ringkasan dan waktu relatif', () => {
   expect(ringkasKasus(kasus('ISTRI'))).toEqual({ judul: 'Istri', keterangan: 'Dibagi Rp 24.000.000', lengkap: true });
   expect(waktuRelatif(0, 30_000)).toBe('baru saja');
   expect(waktuRelatif(0, 5 * 60_000)).toMatch(/5 menit/);
+});
+
+it('entri versi lain: dihitung, tidak tampil, tidak terpangkas 30 hari (SEC-038)', () => {
+  localStorage.setItem('arif-waris:riwayat', JSON.stringify([{ id: 'x', waktu: 0, sumber: { jenis: 'sendiri' }, kasus: '{"versi":99}' }]));
+  expect(bacaRiwayat()).toHaveLength(0);
+  expect(jumlahRiwayatTakTerbaca()).toBe(1);
+  catatRiwayat('baru', kasusBaru('L', 'latihan'), MASA_SIMPAN * 3, { jenis: 'sendiri' });
+  expect(jumlahRiwayatTakTerbaca()).toBe(1);
 });

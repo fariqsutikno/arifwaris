@@ -44,6 +44,9 @@ function judulOtomatis(baris: RiwayatTersimpan): boolean {
   return kasus.berhasil && baris.judul === ringkasKasus(kasus.kasus).judul;
 }
 
+/** Lihat jumlahRiwayatTakTerbaca (SEC-038). */
+export const jumlahTersimpanTakTerbaca = (): number => semuaTersimpan().filter(baris => !dariJson(JSON.stringify(baris.kasus)).berhasil).length;
+
 export const bacaJudulTersimpan = (id: string): string | undefined => semuaTersimpan().find(baris => baris.id === id)?.judul;
 export const bacaWaktuSimpan = (id: string): string | undefined => semuaTersimpan().find(baris => baris.id === id)?.disimpanPada;
 
