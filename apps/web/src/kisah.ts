@@ -5,6 +5,7 @@
 import type { IdOrang } from '@waris/engine';
 import type { Kasus, Peristiwa, TanggalKira } from './kasus';
 import { daftarAlmarhum } from './keadaanOrang';
+import { posisiWafat } from './urutan';
 
 export type KeadaanSaat = 'pusat' | 'hidup' | 'mati' | 'tahu';
 export interface BabakKisah {
@@ -38,13 +39,12 @@ export function babakKisah(kasus: Kasus): BabakKisah[] {
   });
 }
 
-/** Keadaan `id` pada saat `idMayitBabak` wafat. Yang wafat sebelum pemilik atau lebih awal di urutan = sudah tiada. */
+/** Keadaan `id` pada saat `idMayitBabak` wafat. Yang wafat sebelum pemilik, lebih awal di urutan, atau bersamaan = sudah tiada. */
 export function keadaanSaat(kasus: Kasus, id: IdOrang, idMayitBabak: IdOrang): KeadaanSaat {
   if (id === idMayitBabak) return 'pusat';
   if (kasus.graf.orang[id]!.statusHidup === 'wafat') return 'mati';
-  const almarhum = daftarAlmarhum(kasus);
-  const posisi = almarhum.indexOf(id);
-  if (posisi >= 0 && posisi < almarhum.indexOf(idMayitBabak)) return 'mati';
+  const posisi = posisiWafat(kasus.urutanWafat, id);
+  if (posisi >= 0 && posisi <= posisiWafat(kasus.urutanWafat, idMayitBabak)) return 'mati';
   return belumPastiOrang(kasus, id) ? 'tahu' : 'hidup';
 }
 

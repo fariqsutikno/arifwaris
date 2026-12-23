@@ -23,7 +23,8 @@ export function keluargaKarto() {
   r = tambah(k, budi, 'ISTRI', { nama: 'Dewi' }); k = r.kasus; const dewi = r.id;
   r = tambah(k, budi, 'ANAK_LK', { nama: 'Andi', idIbu: dewi }); k = r.kasus; const andi = r.id;
   r = tambah(k, budi, 'ANAK_PR', { nama: 'Sari', idIbu: dewi }); k = r.kasus; const sari = r.id;
-  return { kasus: { ...k, urutanWafat: [sumi, budi] }, sumi, slamet, budi, rina, ayah, dewi, andi, sari };
+  const kasus: Kasus = { ...k, urutanWafat: [sumi, budi] };
+  return { kasus, sumi, slamet, budi, rina, ayah, dewi, andi, sari };
 }
 
 /** Budi tak menikah; ayah wafat lebih dulu; ibu; saudara kandung Andi dan Rina; opsional kakek hidup. */

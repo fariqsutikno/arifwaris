@@ -108,7 +108,7 @@ describe('kasus A: kanvas = fixture engine (spec kanvas 11.6)', () => {
 
   it('kasus A lewat migrasi v3 menghasilkan input engine yang sama', () => {
     const { kasus } = keluargaKarto();
-    const v3 = keJson(denganHarta(kasus)).replace('"versi":4', '"versi":3').replace(/,"jenisKasus":"nyata"/, '');
+    const v3 = keJson(denganHarta(kasus)).replace('"versi":5', '"versi":3').replace(/,"jenisKasus":"nyata"/, '');
     const hasil = dariJson(v3);
     if (!hasil.berhasil) throw new Error(hasil.pesan);
     expect(keInputEngine(hasil.kasus)).toEqual(keInputEngine(denganHarta(kasus)));

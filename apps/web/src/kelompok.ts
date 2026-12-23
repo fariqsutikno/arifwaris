@@ -2,7 +2,7 @@
 // Menerima Kasus; menyerahkan daftar bagian, anggota tiap bagian, dan apakah bagian sudah lengkap.
 // Bagian tampil bila sudah berisi, sudah dijawab, atau engine menyatakan posisinya berpengaruh (ujiHipotetis).
 
-import type { IdOrang, KunciAhliWaris } from '@waris/engine';
+import { orangDalamKejadian, type IdOrang, type KunciAhliWaris } from '@waris/engine';
 import { pertanyaanUrutanBerikut } from './antreanUrutan';
 import { daftarInduk, hitungIsian } from './checklist';
 import type { Kasus, Kelompok } from './kasus';
@@ -26,7 +26,7 @@ export const KUNCI_PER_KELOMPOK: Partial<Record<Kelompok, KunciAhliWaris[]>> = {
 export function daftarBagian(kasus: Kasus): Bagian[] {
   const { idPewaris } = kasus.graf;
   const daftar: Bagian[] = [...bagianPewaris(kasus, idPewaris)];
-  for (const idAlmarhum of kasus.urutanWafat) {
+  for (const idAlmarhum of orangDalamKejadian(kasus.urutanWafat)) {
     // Cabang: orang yang wafat sesudah pewaris, sebelum harta dibagi (spec 5.2).
     const istriPewaris = pasanganDari(kasus, idPewaris).includes(idAlmarhum);
     const jenis: JenisBagian[] = istriPewaris ? ['anakBersama', 'orangTua', 'halLain'] : suamiIbuSudahDiketahui(kasus, idAlmarhum) ? ['anak', 'halLain'] : ['pasangan', 'anak', 'halLain'];
@@ -41,7 +41,7 @@ export function daftarBagian(kasus: Kasus): Bagian[] {
 export function ayahHidupBagiIbu(kasus: Kasus, idIbu: IdOrang): IdOrang | undefined {
   const pewaris = kasus.graf.orang[kasus.graf.idPewaris];
   const idAyah = pewaris?.idAyah;
-  const masihHidup = !!idAyah && kasus.graf.orang[idAyah]?.statusHidup === 'hidup' && !kasus.urutanWafat.includes(idAyah);
+  const masihHidup = !!idAyah && kasus.graf.orang[idAyah]?.statusHidup === 'hidup' && !orangDalamKejadian(kasus.urutanWafat).includes(idAyah);
   return masihHidup && pewaris.idIbu === idIbu ? idAyah : undefined;
 }
 
@@ -63,7 +63,7 @@ export const bagianDariOrang = (kasus: Kasus, id: IdOrang): Bagian | null =>
 
 /** Wafat sebelum harta dibagi dan bukan bagian dari urutan wafat; anaknya hanya ditanya bila berpengaruh. */
 function wafatSebelum(kasus: Kasus, ids: IdOrang[]): IdOrang[] {
-  const diUrutan = new Set(kasus.urutanWafat);
+  const diUrutan = new Set(orangDalamKejadian(kasus.urutanWafat));
   const bersamaPewaris = new Set(kasus.gharqa?.anggota ?? []);
   // Pewaris sendiri ikut terdaftar sebagai anak ibu/ayahnya yang wafat sesudah; ia punya bagian 'Anak' sendiri, jangan dibuatkan lagi (LAB-058).
   return ids.filter(id => id !== kasus.graf.idPewaris && kasus.graf.orang[id]?.statusHidup === 'wafat' && !diUrutan.has(id) && !bersamaPewaris.has(id));
@@ -248,7 +248,7 @@ const pasanganDari = (kasus: Kasus, id: IdOrang) =>
 
 /** Bagian pertama sebuah cabang (milik ≠ pewaris): di sinilah pengantar "wafat sesudah, sebelum dibagi" tampil (spec 5.2). */
 export function awalCabang(kasus: Kasus, bagian: Bagian): boolean {
-  if (!kasus.urutanWafat.includes(bagian.milik) || bagian.jenis === 'urutan' || bagian.jenis === 'kamu') return false;
+  if (!orangDalamKejadian(kasus.urutanWafat).includes(bagian.milik) || bagian.jenis === 'urutan' || bagian.jenis === 'kamu') return false;
   return daftarBagian(kasus).find(lain => lain.milik === bagian.milik)?.id === bagian.id;
 }
 

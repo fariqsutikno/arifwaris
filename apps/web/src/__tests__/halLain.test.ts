@@ -12,16 +12,24 @@ describe('halLain (spec kanvas 5.2, bab 02)', () => {
     expect(anggota).not.toContain(slamet);
   });
 
-  it('centang beda agama dan terlibat mengubah agama dan membunuhPewaris; bagian dijawab bila ada yang dicentang', () => {
+  it('centang beda agama dan terlibat mengubah agama dan penyebabWafat; bagian dijawab bila ada yang dicentang', () => {
     const { kasus, rina, budi } = keluargaKarto();
     const a = tandaiBedaAgama(kasus, rina, true);
     expect(a.graf.orang[rina]!.agama).toBe('nonIslam');
     expect(a.kelompokDijawab?.PEWARIS).toContain('halLain');
-    const b = tandaiTerlibat(a, budi, true);
-    expect(b.graf.orang[budi]!.membunuhPewaris).toBe(true);
-    const bersih = tandaiBedaAgama(tandaiTerlibat(b, budi, false), rina, false);
+    const b = tandaiTerlibat(a, 'PEWARIS', budi, true);
+    expect(b.penyebabWafat).toEqual({ PEWARIS: [budi] });
+    const bersih = tandaiBedaAgama(tandaiTerlibat(b, 'PEWARIS', budi, false), rina, false);
     expect(bersih.graf.orang[rina]!.agama).toBe('islam');
     expect(bersih.kelompokDijawab?.PEWARIS ?? []).not.toContain('halLain');   // "Ada" tanpa centang belum jawaban
+  });
+
+  it('terlibat tercatat untuk almarhum yang bagiannya dibuka; "Tidak" tidak menyentuh almarhum lain [R02-8]', () => {
+    const { kasus, rina, budi, dewi } = keluargaKarto();
+    const ditandai = tandaiTerlibat(tandaiTerlibat(kasus, budi, dewi, true), 'PEWARIS', rina, true);
+    expect(ditandai.penyebabWafat).toEqual({ [budi]: [dewi], PEWARIS: [rina] });
+    expect(ditandai.kelompokDijawab?.[budi]).toContain('halLain');
+    expect(jawabHalLain(ditandai, budi, false).penyebabWafat).toEqual({ PEWARIS: [rina] });
   });
 
   it('Tidak membersihkan agama dan membunuh anggota milik itu saja, dan mencatat dijawab', () => {

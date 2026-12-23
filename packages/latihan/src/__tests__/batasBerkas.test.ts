@@ -25,9 +25,9 @@ describe('batas masukan berkas kasus', () => {
     expect(galat(berkas)).toBe('DATA_ORANG_RUSAK');
   });
 
-  it('lebih dari 100 orang ditolak', () => {
+  it('lebih dari 200 orang ditolak', () => {
     let graf = kasusBaru('L').graf;
-    for (let i = 0; i < 101; i++) graf = tambahAhliWaris(graf, 'PEWARIS', 'ANAK_LK');
+    for (let i = 0; i < 201; i++) graf = tambahAhliWaris(graf, 'PEWARIS', 'ANAK_LK');
     expect(galat({ ...dasar(), graf })).toBe('BAGIAN_RUSAK');
   });
 

@@ -93,14 +93,14 @@ describe('kasus', () => {
   });
 
   it('menolak versi lain', () => {
-    const teks = keJson(kasusBaru('L')).replace('"versi":4', '"versi":9');
-    expect(dariJson(teks)).toMatchObject({ berhasil: false });
+    const teks = keJson(kasusBaru('L')).replace('"versi":5', '"versi":9');
+    expect(dariJson(teks)).toEqual({ berhasil: false, pesan: expect.stringContaining('versi aplikasi yang lebih baru. Muat ulang halaman ini') });
   });
 
-  it('file versi 1 tetap terbaca dan jadi versi 4', () => {
-    const teks = keJson(kasusBaru('L')).replace('"versi":4', '"versi":1');
+  it('file versi 1 tetap terbaca dan jadi versi 5', () => {
+    const teks = keJson(kasusBaru('L')).replace('"versi":5', '"versi":1');
     const hasil = dariJson(teks);
-    expect(hasil).toMatchObject({ berhasil: true, kasus: { versi: 4 } });
+    expect(hasil).toMatchObject({ berhasil: true, kasus: { versi: 5 } });
   });
 
   it('rincian harta ikut tersimpan', () => {
@@ -164,15 +164,15 @@ const ubahOrang = (kasus: Kasus, id: string, perubahan: object): Kasus =>
   ({ ...kasus, graf: { ...kasus.graf, orang: { ...kasus.graf.orang, [id]: { ...kasus.graf.orang[id]!, ...perubahan } } } });
 
 describe('Kasus v3', () => {
-  it('kasusBaru versi 4 tanpa field opsional', () => {
-    expect(kasusBaru('L')).toMatchObject({ versi: 4, urutanWafat: [] });
+  it('kasusBaru versi 5 tanpa field opsional', () => {
+    expect(kasusBaru('L')).toMatchObject({ versi: 5, urutanWafat: [] });
     expect(kasusBaru('L')).not.toHaveProperty('gharqa');
   });
 
-  it('file versi 2 dimigrasi ke versi 4', () => {
+  it('file versi 2 dimigrasi ke versi 5', () => {
     const { kasus } = denganAnak();
     const teks = keJson({ ...kasus, versi: 2 } as unknown as Kasus);
-    expect(dariJson(teks)).toMatchObject({ berhasil: true, kasus: { versi: 4 } });
+    expect(dariJson(teks)).toMatchObject({ berhasil: true, kasus: { versi: 5 } });
   });
 
   it('field baru bolak-balik lewat JSON', () => {
@@ -239,8 +239,8 @@ describe('kasus v4 (spec kanvas silsilah 9.1–9.2)', () => {
     return { kasus, istri: isian.ISTRI![0]!, anak: isian.ANAK_LK![0]! };
   };
 
-  it('kasusBaru: versi 4, bawaan nyata, bisa latihan', () => {
-    expect(kasusBaru('L')).toMatchObject({ versi: 4, jenisKasus: 'nyata' });
+  it('kasusBaru: versi 5, bawaan nyata, bisa latihan', () => {
+    expect(kasusBaru('L')).toMatchObject({ versi: 5, jenisKasus: 'nyata' });
     expect(kasusBaru('P', 'latihan').jenisKasus).toBe('latihan');
   });
 
@@ -259,16 +259,16 @@ describe('kasus v4 (spec kanvas silsilah 9.1–9.2)', () => {
 
   it('migrasi v3 berurutan wafat: nyata, pintu lama, semua kelompok almarhum dianggap dijawab', () => {
     const { kasus, anak } = dasar();
-    const teks = keJson({ ...kasus, urutanWafat: [anak] }).replace('"versi":4', '"versi":3').replace(/,"jenisKasus":"nyata"/, '');
+    const teks = keJson({ ...kasus, urutanWafat: [anak] }).replace('"versi":5', '"versi":3').replace(/,"jenisKasus":"nyata"/, '');
     const hasil = dariJson(teks);
     if (!hasil.berhasil) throw new Error(hasil.pesan);
-    expect(hasil.kasus).toMatchObject({ versi: 4, jenisKasus: 'nyata', pintu: 'lama', urutanWafat: [anak] });
+    expect(hasil.kasus).toMatchObject({ versi: 5, jenisKasus: 'nyata', pintu: 'lama', urutanWafat: [anak] });
     expect(hasil.kasus.kelompokDijawab?.PEWARIS).toContain('halLain');
     expect(hasil.kasus.kelompokDijawab?.[anak]).toContain('anak');
   });
 
   it('migrasi v3 tanpa urutan wafat: pintu baru', () => {
-    const teks = keJson(kasusBaru('L')).replace('"versi":4', '"versi":3').replace(/,"jenisKasus":"nyata"/, '');
+    const teks = keJson(kasusBaru('L')).replace('"versi":5', '"versi":3').replace(/,"jenisKasus":"nyata"/, '');
     expect(dariJson(teks)).toMatchObject({ berhasil: true, kasus: { pintu: 'baru' } });
   });
 

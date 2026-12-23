@@ -7,7 +7,7 @@
 
 import { adalahSoalBank } from '../bank/soalBank';
 import { useEffect, useMemo, useReducer, useRef, useState, type ReactNode } from 'react';
-import { hitungSisaHak, type IdOrang, type Pertanyaan, type KunciAhliWaris, type Ruleset } from '@waris/engine';
+import { hitungSisaHak, orangDalamKejadian, type IdOrang, type Pertanyaan, type KunciAhliWaris, type Ruleset } from '@waris/engine';
 import { TAUTAN_LAPORAN } from '../konten/umum';
 import type { RepositoriBagikan } from '@waris/data';
 import { acakDariBenih } from '../acakBerbenih';
@@ -250,14 +250,14 @@ function HasilOkLayar({ kasus, idSesi, tujuan, kirim, saatDikerjakan, soal, urut
   // Aliran harta hanya di pratinjau hero (sekali per hasil, bisa diputar ulang); pohon besar tidak berputar tiap dibuka.
   const [putaranAliran, setPutaranAliran] = useState(1);
   const bolehAliran = !sedangMenebak && jumlahOrang <= BATAS_ALIRAN;
-  const buatPohon = (aliran: boolean) => <Pohon key={aliran ? putaranAliran : 'diam'} graf={kasus.graf} ringkasan={ringkasan} urutanWafat={kasus.urutanWafat} bentuk={pengaturan.bentuk}
+  const buatPohon = (aliran: boolean) => <Pohon key={aliran ? putaranAliran : 'diam'} graf={kasus.graf} ringkasan={ringkasan} urutanWafat={orangDalamKejadian(kasus.urutanWafat)} bentuk={pengaturan.bentuk}
     sedangMenebak={sedangMenebak} sembunyiNominal={sembunyiNominal} saatPilih={setOrangDipilih} aliran={aliran && bolehAliran} tahunWafat={id => tahunWafatKasus(kasus, id)} />;
   const pohon = buatPohon(false);
   // Jalan pintas di layar penuh: hanya mode hitung yang boleh mengubah data.
   const [anakDitambahDi, setAnakDitambahDi] = useState<IdOrang | null>(null);
   const bolehTambahAnak = !sedangMenebak && !hanyaBaca && !terkunci;
   const pohonLayarPenuh = !bolehTambahAnak ? pohon : (
-    <Pohon graf={kasus.graf} ringkasan={ringkasan} urutanWafat={kasus.urutanWafat} bentuk={pengaturan.bentuk}
+    <Pohon graf={kasus.graf} ringkasan={ringkasan} urutanWafat={orangDalamKejadian(kasus.urutanWafat)} bentuk={pengaturan.bentuk}
       sedangMenebak={sedangMenebak} sembunyiNominal={sembunyiNominal} saatPilih={setOrangDipilih} tahunWafat={id => tahunWafatKasus(kasus, id)}
       aksiNode={id => bisaTambahAnak(kasus, id) && (
         <button type="button" className="tambah-anak-node" aria-label={t('hitung.pohon.judul_tambah_anak', { nama: namaSingkat(kasus, id) })}
@@ -407,12 +407,12 @@ function HasilOkLayar({ kasus, idSesi, tujuan, kirim, saatDikerjakan, soal, urut
     return { linimasa: null, babakLinimasa: null };
     }
   }, [tampil, hasilBiasa, hasilMunasakhat, kasus.gharqa, sedangMenebak, adaDzawilArham, kasus.graf, ringkasan, jejakSisaHak]);
-  const dataPeran = useMemo(() => dataPeranDari(kasus.graf, ringkasan, hasilBiasa?.tabel ?? null, kasus.urutanWafat, hasilBiasa?.jejak), [kasus, ringkasan, hasilBiasa]);
+  const dataPeran = useMemo(() => dataPeranDari(kasus.graf, ringkasan, hasilBiasa?.tabel ?? null, orangDalamKejadian(kasus.urutanWafat), hasilBiasa?.jejak), [kasus, ringkasan, hasilBiasa]);
 
   const kamu = kasus.saya ? ringkasan.penerima.find(orang => orang.id === kasus.saya) : undefined;
   const peranKamu = kamu?.kunci && jenisDari(kamu.kunci)?.label.toLowerCase();
   const namaMayit = (id: IdOrang) => namaSingkat(kasus, id);
-  const daftarMayit = ringkasan.gharqa ? ringkasan.gharqa.anggota.map(namaMayit) : [namaPewaris || t('hitung.almarhum'), ...kasus.urutanWafat.map(namaMayit)];
+  const daftarMayit = ringkasan.gharqa ? ringkasan.gharqa.anggota.map(namaMayit) : [namaPewaris || t('hitung.almarhum'), ...orangDalamKejadian(kasus.urutanWafat).map(namaMayit)];
   const hero = teksHero(ringkasan, daftarMayit, namaPewaris, madzhab);
   const teksRingkasan = susunTeksRingkasan(ringkasan, kasus, { sembunyiNominal, bentuk: pengaturan.bentuk });
   const salinTeks = async () => {

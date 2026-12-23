@@ -1,7 +1,7 @@
 // Penanda "meninggal" di kotak pohon (C5-3): keterangan kecil di bawah sebutan, bukan coretan nama.
 // Satu sumber untuk semua pohon: waktu meninggal menurut kasus, dan kalimat keterangannya.
 
-import type { IdOrang } from '@waris/engine';
+import { orangDalamKejadian, type IdOrang } from '@waris/engine';
 import type { Kasus } from './kasus';
 import { t } from './terjemah';
 
@@ -18,7 +18,7 @@ export function keteranganMeninggal(waktu: WaktuMeninggal, tahun?: number): stri
 export function waktuMeninggal(kasus: Kasus, id: IdOrang): WaktuMeninggal | null {
   if (id === kasus.graf.idPewaris) return null;
   if (kasus.gharqa?.anggota.includes(id)) return 'bersamaan';
-  if (kasus.urutanWafat.includes(id) || kasus.wafatSesudahDibagi?.includes(id)) return 'sesudah';
+  if (orangDalamKejadian(kasus.urutanWafat).includes(id) || kasus.wafatSesudahDibagi?.includes(id)) return 'sesudah';
   const orang = kasus.graf.orang[id];
   return orang?.penghubung || orang?.statusHidup === 'wafat' ? 'lebihDulu' : null;
 }

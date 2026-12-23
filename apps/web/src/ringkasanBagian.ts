@@ -5,6 +5,7 @@ import type { IdOrang } from '@waris/engine';
 import type { Kasus } from './kasus';
 import { keadaanTerpilih, pesanBarisKurang } from './keadaanBaris';
 import { keadaanOrang, namaSingkat } from './keadaanOrang';
+import { wakilKejadian } from './urutan';
 import { anggotaBagian, bagianDijawab, kekuranganBagian, type Bagian, type JenisBagian } from './kelompok';
 import { jenisDari } from './checklist';
 import { LABEL_SEHARI } from './konten/ahliWaris';
@@ -94,7 +95,7 @@ export function ringkasanBagian(kasus: Kasus, bagian: Bagian): string {
     case 'kamu': return kasus.saya ? t('hitung.kanvas.ringkas_kamu', { nama: namaSingkat(kasus, kasus.saya) })
       : kasus.saya === null ? t('hitung.kanvas.ringkas_orang_lain') : '';
     case 'urutan': return (kasus.belumPasti ?? []).some(hal => hal.jenis === 'urutan') ? t('hitung.kanvas.ringkas_urutan_belum_pasti')
-      : t('hitung.kanvas.ringkas_urutan_dulu', { nama: namaSingkat(kasus, kasus.urutanWafat[0]!) });
+      : t('hitung.kanvas.ringkas_urutan_dulu', { nama: namaSingkat(kasus, wakilKejadian(kasus.urutanWafat[0]!)) });
     case 'anakBersama': return anggotaBagian(kasus, bagian).length === anggotaAnakPewaris(kasus).length
       ? t('hitung.kanvas.ringkas_sama_anak', { nama: namaSingkat(kasus, kasus.graf.idPewaris) }) : t('hitung.kanvas.ringkas_tidak_semua');
     case 'halLain': return ringkasHalLain(kasus, bagian);
@@ -107,7 +108,7 @@ export function ringkasanBagian(kasus: Kasus, bagian: Bagian): string {
 }
 
 function ringkasHalLain(kasus: Kasus, bagian: Bagian): string {
-  const bertanda = Object.values(kasus.graf.orang).filter(orang => !orang.penghubung && (orang.agama === 'nonIslam' || orang.membunuhPewaris));
+  const bertanda = Object.values(kasus.graf.orang).filter(orang => !orang.penghubung && (orang.agama === 'nonIslam' || kasus.penyebabWafat?.[bagian.milik]?.includes(orang.id)));
   if (!bagianDijawab(kasus, bagian)) return '';
   return bertanda.length === 0 ? t('hitung.kanvas.ringkas_tidak_ada')
     : t('hitung.kanvas.ringkas_ada', { nama: daftarNama(kasus, bertanda.map(orang => orang.id)) });

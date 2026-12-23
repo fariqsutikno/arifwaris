@@ -36,7 +36,7 @@ describe('hasil munasakhat', () => {
     const hasil = (tampil as { hasil: HasilMunasakhatOk }).hasil;
     expect(hasil.status).toBe('OK');
     const rantai = rantaiMunasakhat(hasil, HARTA, 1n);
-    const idBudi = kasus.urutanWafat[0]!;
+    const idBudi = kasus.urutanWafat[0] as string;
     expect(rantai.map(langkah => langkah.mayit)).toEqual(['PEWARIS', idBudi]);
     expect(rantai[0]!.nominalMasuk).toBe(HARTA);
     const keBudi = rantai[0]!.daftarBagian.find(bagian => bagian.id === idBudi)!;
@@ -90,7 +90,7 @@ describe('hasil munasakhat', () => {
     render(<Hasil kasus={kasus} idSesi="uji-munasakhat-sisa" tujuan="hitung" kirim={() => {}} />);
     fireEvent.click(screen.getByRole('button', { name: /Sudah ada yang menerima sebagian/ }));
     expect(screen.getByText(/Harta yang masih ada untuk dibagi: Rp 300\.000\.000/)).toBeTruthy();
-    const idBudi = kasus.urutanWafat[0]!;
+    const idBudi = kasus.urutanWafat[0] as string;
     const [idPenerima, nominal] = Object.entries(hasil.nominal).find(([id, uang]) => id !== idBudi && uang > 0n)!;
     expect(hasil.nominal[idBudi] ?? 0n).toBe(0n);
     const baris = screen.getAllByRole('row').filter(b => b.textContent!.includes(`Rp ${nominal.toLocaleString('id-ID')}`));

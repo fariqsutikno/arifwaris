@@ -5,7 +5,7 @@
 import { hitungDzawilArham, hitungMunasakhat, type HasilEngine, type IdOrang, type KunciAhliWaris } from '@waris/engine';
 import { tambahAhliWaris } from './checklist';
 import { adaBelumPasti, keInputEngine } from '@waris/latihan';
-import type { Kasus } from './kasus';
+import { saringUrutanWafat, type Kasus } from './kasus';
 
 type HasilMunasakhatOk = Extract<ReturnType<typeof hitungMunasakhat>, { status: 'OK' }>;
 
@@ -59,7 +59,7 @@ export function posisiPerluDitanya(kasus: Kasus, idMayit: IdOrang, kunci: KunciA
 
 /** Apakah posisi `id` di urutan wafat mengubah saham akhir. Semua posisi dicoba (urutan wafat biasanya pendek). */
 export function urutanBerpengaruh(kasus: Kasus, id: IdOrang): boolean {
-  const tanpa = kasus.urutanWafat.filter(lain => lain !== id);
+  const tanpa = saringUrutanWafat(kasus.urutanWafat, lain => lain !== id);
   const sidikSemua = new Set<string>();
   for (let posisi = 0; posisi <= tanpa.length; posisi++) {
     const sidik = sidikSaham({ ...kasus, urutanWafat: [...tanpa.slice(0, posisi), id, ...tanpa.slice(posisi)] });

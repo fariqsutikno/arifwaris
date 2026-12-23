@@ -1,7 +1,9 @@
 // Daftar urutan wafat (munasakhat) di bawah kartu mayit; tampil bila ada ≥ 2 mayit lanjutan. Naik/turun lewat geserUrutan.
 
+import { orangDalamKejadian } from '@waris/engine';
 import type { Kasus } from '../../kasus';
 import { geserUrutan, labelMayit } from '../../latihan';
+import { wakilKejadian } from '../../urutan';
 import { TombolIkon } from '../../ui/Tooltip';
 import { t } from '../../terjemah';
 
@@ -17,11 +19,11 @@ export function UrutanWafatLatihan({ kasus, ubah }: { kasus: Kasus; ubah: (f: (k
       <h2 id="judul-urutan-latihan" className="judul-bagian-kecil">{t('hitung.latihan.urutan_judul')}</h2>
       <p className="keterangan">{t('hitung.latihan.urutan_keterangan')}</p>
       <ol className="urutan-wafat" aria-labelledby="judul-urutan-latihan">
-        {kasus.urutanWafat.map(id => (
+        {kasus.urutanWafat.map(kejadian => ({ id: wakilKejadian(kejadian), nama: orangDalamKejadian([kejadian]).map(satu => labelMayit(kasus, satu)).join(', ') })).map(({ id, nama }) => (
           <li key={id}>
-            <span>{labelMayit(kasus, id)}</span>
-            <TombolIkon label={t('hitung.latihan.naikkan', { nama: labelMayit(kasus, id) })} onClick={() => ubah(k => geserUrutan(k, id, -1))}><Panah arah="naik" /></TombolIkon>
-            <TombolIkon label={t('hitung.latihan.turunkan', { nama: labelMayit(kasus, id) })} onClick={() => ubah(k => geserUrutan(k, id, 1))}><Panah arah="turun" /></TombolIkon>
+            <span>{nama}</span>
+            <TombolIkon label={t('hitung.latihan.naikkan', { nama })} onClick={() => ubah(k => geserUrutan(k, id, -1))}><Panah arah="naik" /></TombolIkon>
+            <TombolIkon label={t('hitung.latihan.turunkan', { nama })} onClick={() => ubah(k => geserUrutan(k, id, 1))}><Panah arah="turun" /></TombolIkon>
           </li>
         ))}
       </ol>

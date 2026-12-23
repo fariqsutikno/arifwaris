@@ -4,7 +4,7 @@
 import { useEffect, useId, useRef, useState, type ReactNode } from 'react';
 import type { IdOrang, InputTirkah, KeadaanGharqa, KunciAhliWaris } from '@waris/engine';
 import { KONFIGURASI_BAWAAN, turunkanPeran } from '@waris/engine';
-import type { Kasus } from '../../kasus';
+import { saringUrutanWafat, type Kasus } from '../../kasus';
 import { alasanTidakDidukung, babakAsal, KHUNTSA_MUNGKIN, namaSingkat, terapkanKeadaan, type JawabanKeadaan } from '../../keadaanOrang';
 import { jawabSisip, mulaiSisip, pembanding, posisiAkhir, type Sisipan } from '../../urutan';
 import { Tombol } from '../../ui/komponen';
@@ -72,7 +72,7 @@ export function DialogKeadaan({ kasus, idOrang, saatSelesai, saatBatal, mulaiDi 
       case 'dibagi': {
         if (pilihan === 'sudah') return selesai({ jenis: 'wafatSesudah', hartaSudahDibagi: true });
         if (alasanTidakDidukung(kasus, idOrang, { jenis: 'wafatSesudah', hartaSudahDibagi: false })) return ke({ jenis: 'ditolak' });
-        const tanpaDiri = { ...kasus, urutanWafat: kasus.urutanWafat.filter(lain => lain !== idOrang) };
+        const tanpaDiri = { ...kasus, urutanWafat: saringUrutanWafat(kasus.urutanWafat, lain => lain !== idOrang) };
         const sisipan = mulaiSisip(tanpaDiri, idMayit);
         return pembanding(sisipan) ? ke({ jenis: 'urutan', sisipan }) : selesai({ jenis: 'wafatSesudah', hartaSudahDibagi: false, posisi: posisiAkhir(sisipan) });
       }

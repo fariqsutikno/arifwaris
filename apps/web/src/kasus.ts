@@ -1,13 +1,14 @@
 // Sisi web dari Kasus: penyimpanan lokal dan pesan galat berbahasa. Tipe, pembuatan, dan validasi berkas ada di
 // @waris/latihan (murni, dipakai juga server); berkas ini meneruskan namanya karena puluhan layar mengimpor dari sini.
 
+import { orangDalamKejadian } from '@waris/engine';
 import { bacaBerkasKasus, kasusBaru, keJson, KELOMPOK, type GalatKasus, type JenisKasus, type Kasus } from '@waris/latihan';
 import { batasJumlah } from './checklist';
 import { laporPenyimpananPenuh } from './penyimpanan';
 import { t } from './terjemah';
 
 export {
-  SATUAN_PEMBULATAN, KATEGORI_HARTA, JENIS_KASUS, PINTU, KELOMPOK, kasusBaru, keJson, keJsonDibagikan, rapikanKeadaan,
+  SATUAN_PEMBULATAN, KATEGORI_HARTA, JENIS_KASUS, PINTU, KELOMPOK, kasusBaru, keJson, keJsonDibagikan, rapikanKeadaan, aturPenyebabWafat, saringUrutanWafat,
 } from '@waris/latihan';
 export type {
   Kasus, KategoriHarta, JenisKasus, Pintu, Kelompok, TanggalKira, Peristiwa, HalBelumPasti, GharqaKasus,
@@ -36,7 +37,7 @@ export function dariBerkas(teks: string): ReturnType<typeof dariJson> {
   const { graf, urutanWafat } = hasil.kasus;
   const adaAhliWaris = Object.values(graf.orang).some(orang => orang.id !== graf.idPewaris && !orang.penghubung);
   if (!adaAhliWaris) return hasil;
-  const kelompokDijawab = Object.fromEntries([graf.idPewaris, ...urutanWafat].map(id => [id, [...KELOMPOK]]));
+  const kelompokDijawab = Object.fromEntries([graf.idPewaris, ...orangDalamKejadian(urutanWafat)].map(id => [id, [...KELOMPOK]]));
   return { berhasil: true, kasus: { ...hasil.kasus, kelompokDijawab } };
 }
 

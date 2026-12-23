@@ -7,6 +7,7 @@ import { geserUrutan, urutanDariTahun } from '../../antreanUrutan';
 import type { Kasus } from '../../kasus';
 import type { Aksi } from '../../keadaan';
 import { namaSingkat } from '../../keadaanOrang';
+import { posisiWafat, wakilKejadian } from '../../urutan';
 import { kematianSebelum, type BabakKisah as DataBabak } from '../../kisah';
 import { daftarBagian } from '../../kelompok';
 import { judulBagian } from '../../ringkasanBagian';
@@ -82,7 +83,7 @@ function Sunting({ kasus, babak, ubah, kirim, saatTutup }: Pick<Props, 'kasus' |
   const { idMayit } = babak;
   const nama = namaSingkat(kasus, idMayit);
   const pilihLain = () => { setApa(null); setSiapa(null); };
-  const adaUrutan = kasus.urutanWafat.includes(idMayit) && kasus.urutanWafat.length > 1;
+  const adaUrutan = posisiWafat(kasus.urutanWafat, idMayit) >= 0 && kasus.urutanWafat.length > 1;
   const opsi = (kunci: Apa, judul: string, ket?: string) => (
     <button key={kunci} type="button" className="opsi-urutan" onClick={() => setApa(kunci)}>{judul}{ket && <small>{ket}</small>}</button>
   );
@@ -129,10 +130,10 @@ function Sunting({ kasus, babak, ubah, kirim, saatTutup }: Pick<Props, 'kasus' |
 
 /** Tombol lebih dulu/akhir hanya untuk arah yang boleh; bila tetangga ditentukan tahun, tampil kalimat penjelasnya. */
 function PilihUrutan({ kasus, idMayit, ubah }: { kasus: Kasus; idMayit: IdOrang; ubah: (f: (k: Kasus) => Kasus) => void }) {
-  const posisi = kasus.urutanWafat.indexOf(idMayit);
+  const posisi = posisiWafat(kasus.urutanWafat, idMayit);
   const arah = ([[-1, t('hitung.periksa.lebih_dulu'), 'atas'], [1, t('hitung.periksa.lebih_akhir'), 'bawah']] as const).flatMap(([langkah, label, putar]) => {
     const tetangga = kasus.urutanWafat[posisi + langkah];
-    return tetangga ? [{ langkah, label, putar, dariTahun: urutanDariTahun(kasus, idMayit, tetangga) }] : [];
+    return tetangga ? [{ langkah, label, putar, dariTahun: urutanDariTahun(kasus, idMayit, wakilKejadian(tetangga)) }] : [];
   });
   return (
     <>

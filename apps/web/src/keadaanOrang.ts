@@ -2,10 +2,10 @@
 // menyerahkan Kasus baru yang sudah dirapikan. "Babak asal" tidak disimpan: diturunkan dari graf,
 // yaitu almarhum pertama (pewaris, lalu urutan wafat) yang menjadikan orang itu kerabat.
 
-import { KONFIGURASI_BAWAAN, turunkanPeran, type IdOrang, type InputTirkah, type KeadaanGharqa, type KunciAhliWaris } from '@waris/engine';
+import { KONFIGURASI_BAWAAN, orangDalamKejadian, turunkanPeran, type IdOrang, type InputTirkah, type KeadaanGharqa, type KunciAhliWaris } from '@waris/engine';
 import { adaHubungan, hapusAhliWaris, labelOrangChecklist, tambahOrangBaru } from './checklist';
 import { t } from './terjemah';
-import { rapikanKeadaan, type Kasus } from './kasus';
+import { rapikanKeadaan, saringUrutanWafat, type Kasus } from './kasus';
 
 export type KeadaanTampil = 'hidup' | 'belumTahu' | 'wafatSebelum' | 'wafatSesudah' | 'wafatSesudahDibagi' | 'bersamaan' | 'hilang' | 'dalamKandungan' | 'khuntsa';
 export type JawabanKeadaan =
@@ -22,7 +22,8 @@ export const KHUNTSA_MUNGKIN: KunciAhliWaris[] = ['ANAK_LK', 'ANAK_PR', 'CUCU_LK
   'SAUDARA_SEBAPAK', 'SAUDARI_SEBAPAK', 'SAUDARA_SEIBU', 'SAUDARI_SEIBU', 'KEPONAKAN_KANDUNG', 'KEPONAKAN_SEBAPAK',
   'PAMAN_KANDUNG', 'PAMAN_SEBAPAK', 'SEPUPU_KANDUNG', 'SEPUPU_SEBAPAK'];
 
-export const daftarAlmarhum = (kasus: Kasus): IdOrang[] => [kasus.graf.idPewaris, ...kasus.urutanWafat];
+/** Almarhum pertama lalu yang wafat sesudahnya, urut wafat; anggota satu kelompok berurutan. */
+export const daftarAlmarhum = (kasus: Kasus): IdOrang[] => [kasus.graf.idPewaris, ...orangDalamKejadian(kasus.urutanWafat)];
 
 /** Orang yang punya peran (ahli waris, mahjub, atau dzawil arham) bila `idMayit` pewarisnya. */
 export function kerabatDari(kasus: Kasus, idMayit: IdOrang): IdOrang[] {
@@ -37,7 +38,7 @@ export function babakAsal(kasus: Kasus, idOrang: IdOrang): IdOrang | undefined {
 
 export function keadaanOrang(kasus: Kasus, idOrang: IdOrang): KeadaanTampil {
   const orang = kasus.graf.orang[idOrang]!;
-  if (kasus.urutanWafat.includes(idOrang)) return 'wafatSesudah';
+  if (orangDalamKejadian(kasus.urutanWafat).includes(idOrang)) return 'wafatSesudah';
   if (kasus.wafatSesudahDibagi?.includes(idOrang)) return 'wafatSesudahDibagi';
   if (kasus.gharqa?.anggota.includes(idOrang)) return 'bersamaan';
   if (orang.statusHidup === 'wafat') return 'wafatSebelum';
@@ -86,7 +87,7 @@ function bersihkanKeadaan(kasus: Kasus, idOrang: IdOrang): Kasus {
   return rapikanKeadaan({
     ...kasus,
     graf: { ...kasus.graf, orang: { ...kasus.graf.orang, [idOrang]: { ...orang, statusHidup } } },
-    urutanWafat: kasus.urutanWafat.filter(id => id !== idOrang),
+    urutanWafat: saringUrutanWafat(kasus.urutanWafat, id => id !== idOrang),
     ...(kasus.wafatSesudahDibagi ? { wafatSesudahDibagi: kasus.wafatSesudahDibagi.filter(id => id !== idOrang) } : {}),
     ...(kasus.gharqa ? { gharqa: { ...kasus.gharqa, anggota: kasus.gharqa.anggota.filter(id => id !== idOrang) } } : {}),
   });
@@ -103,7 +104,7 @@ export function orangTerputus(sebelum: Kasus, sesudah: Kasus): IdOrang[] {
 /** Kunci diksi pesan penolakan, atau null bila didukung engine (spec 1.7, celah E1/E2). */
 export function alasanTidakDidukung(kasus: Kasus, idOrang: IdOrang, jawaban: JawabanKeadaan): string | null {
   const diBabakPewaris = babakAsal(kasus, idOrang) === kasus.graf.idPewaris;
-  const adaUrutanLain = kasus.urutanWafat.some(id => id !== idOrang);
+  const adaUrutanLain = orangDalamKejadian(kasus.urutanWafat).some(id => id !== idOrang);
   const adaGharqaLain = (kasus.gharqa?.anggota ?? []).some(id => id !== idOrang && id !== kasus.graf.idPewaris);
   if (jawaban.jenis === 'bersamaan' && (!diBabakPewaris || adaUrutanLain)) return 'hitung.keadaan.belum_didukung';
   if (jawaban.jenis === 'wafatSesudah' && !jawaban.hartaSudahDibagi && adaGharqaLain) return 'hitung.keadaan.belum_didukung';

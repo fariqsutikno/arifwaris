@@ -3,7 +3,7 @@
 
 import { useState } from 'react';
 import type { IdOrang } from '@waris/engine';
-import { anggotaHalLain, jawabHalLain, tandaiBedaAgama, tandaiTerlibat } from '../../halLain';
+import { adaTanda, anggotaHalLain, jawabHalLain, tandaiBedaAgama, tandaiTerlibat } from '../../halLain';
 import type { Kasus } from '../../kasus';
 import { namaSingkat } from '../../keadaanOrang';
 import { bagianDijawab, type Bagian } from '../../kelompok';
@@ -14,7 +14,7 @@ interface Props { kasus: Kasus; bagian: Bagian; ubah: (f: (k: Kasus) => Kasus) =
 
 export function BagianHalLain({ kasus, bagian, ubah }: Props) {
   const anggota = anggotaHalLain(kasus, bagian.milik);
-  const bertanda = anggota.some(id => kasus.graf.orang[id]!.agama === 'nonIslam' || kasus.graf.orang[id]!.membunuhPewaris);
+  const bertanda = adaTanda(kasus, bagian.milik);
   const [adaSementara, setAdaSementara] = useState(false);
   const ada = bertanda || adaSementara;
   const tidakAda = bagianDijawab(kasus, bagian) && !bertanda && !adaSementara;
@@ -31,7 +31,7 @@ export function BagianHalLain({ kasus, bagian, ubah }: Props) {
           <KelompokCentang judul={t('hitung.kondisi_agama_judul')} keterangan={t('hitung.kondisi_agama_ket')} anggota={anggota} kasus={kasus}
             tercentang={id => kasus.graf.orang[id]!.agama === 'nonIslam'} saatUbah={(id, nilai) => ubah(k => tandaiBedaAgama(k, id, nilai))} />
           <KelompokCentang judul={t('hitung.kondisi_sebab_judul')} keterangan={t('hitung.kondisi_sebab_ket')} anggota={anggota} kasus={kasus}
-            tercentang={id => !!kasus.graf.orang[id]!.membunuhPewaris} saatUbah={(id, nilai) => ubah(k => tandaiTerlibat(k, id, nilai))} />
+            tercentang={id => !!kasus.penyebabWafat?.[bagian.milik]?.includes(id)} saatUbah={(id, nilai) => ubah(k => tandaiTerlibat(k, bagian.milik, id, nilai))} />
         </>
       )}
       <CatatanBelumDidukung />

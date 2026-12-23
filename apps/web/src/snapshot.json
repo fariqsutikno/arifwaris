@@ -12053,7 +12053,7 @@
   {
    "kunci": "hitung.versi_file_tidak_dikenal",
    "halaman": "hitung",
-   "id": "Berkas ini berasal dari versi lain dan tidak bisa dibuka. Pakai berkas yang disimpan dari aplikasi ini.",
+   "id": "Berkas ini dibuat dengan versi aplikasi yang lebih baru. Muat ulang halaman ini, lalu buka lagi berkasnya.",
    "ar": null,
    "versiTerbit": 866
   },

@@ -6,7 +6,7 @@ import type { GrafKeluarga, IdOrang, KunciAhliWaris, Orang } from '@waris/engine
 import { daftarInduk, hapusAhliWaris, hitungIsian, tambahAhliWaris, ubahNama, ubahOrang } from './checklist';
 import { rapikanKeadaan, type Kasus, type Kelompok } from './kasus';
 import { keadaanTerpilih, pilihKeadaan, tandaiBelumDiisi, type PilihanKeadaan } from './keadaanBaris';
-import { orangTerputus } from './keadaanOrang';
+import { daftarAlmarhum, orangTerputus } from './keadaanOrang';
 import { anggotaBagian, buatBagian, daftarBagian, kunciBagian, orangDenganKunci, slotTetap, type Bagian } from './kelompok';
 
 export { kunciBagian, orangDenganKunci, slotTetap };
@@ -194,7 +194,7 @@ function buangOrang(kasus: Kasus, ids: IdOrang[]): Kasus {
 
 /** Penghubung yang tak lagi menghubungkan siapa pun selain almarhum (mis. ayah yang dibuat demi seorang paman) ikut dibuang. */
 function buangPenghubungYatim(kasus: Kasus, lewatLeluhur = false): Kasus {
-  const almarhum = new Set([kasus.graf.idPewaris, ...kasus.urutanWafat]);
+  const almarhum = new Set(daftarAlmarhum(kasus));
   let graf = kasus.graf;
   for (;;) {
     const daftar = Object.values(graf.orang);

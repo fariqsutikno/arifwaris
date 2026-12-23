@@ -32,6 +32,7 @@ export function keInputEngine(kasus: Kasus, versiEngine: string = VERSI_ENGINE_T
     konfigurasi: KONFIGURASI_BAWAAN,
     ruleset: kasus.madzhab ?? 'syafii',
     versiKb: versiEngine,
+    ...(kasus.penyebabWafat ? { penyebabWafat: kasus.penyebabWafat } : {}),
   };
 }
 
@@ -47,7 +48,9 @@ export function jalankan(kasus: Kasus, versiEngine: string = VERSI_ENGINE_TIDAK_
     const lanjutan = { urutanWafat: kasus.urutanWafat, ...(kasus.dikandungSetelahWafat ? { dikandungSetelahWafat: kasus.dikandungSetelahWafat } : {}) };
     if (kasus.gharqa) {
       const { anggota, keadaan, tirkah } = kasus.gharqa;
-      return { jenis: 'gharqa', hasil: hitungGharqa({ dasar, anggota, keadaan, tirkah: { ...tirkah, [kasus.graf.idPewaris]: kasus.tirkah } }) };
+      return { jenis: 'gharqa', hasil: hitungGharqa({
+        dasar, anggota, keadaan, wafatSesudahnya: kasus.urutanWafat, tirkah: { ...tirkah, [kasus.graf.idPewaris]: kasus.tirkah },
+      }) };
     }
     if (adaBelumPasti(kasus)) {
       // [R13-17] menunggu kelahiran lebih utama; pengguna yang memilih.

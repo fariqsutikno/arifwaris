@@ -33,11 +33,11 @@ describe('kasusDariSoal', () => {
     expect((galat as GalatKasus).kode).toBe('VERSI_TIDAK_DIKENAL');
   });
 
-  test('semua versi berkas lama (1–3) dimigrasi ke 4', () => {
+  test('semua versi berkas lama (1–3) dimigrasi ke 5', () => {
     const dasar = JSON.parse(keJson(kasusBaru('L', 'latihan'))) as Record<string, unknown>;
     for (const versi of [1, 2, 3]) {
       const { jenisKasus: _j, ...tanpaV4 } = dasar;
-      expect(kasusDariSoal({ bentuk: 'berkas', berkas: { ...tanpaV4, versi } }).versi).toBe(4);
+      expect(kasusDariSoal({ bentuk: 'berkas', berkas: { ...tanpaV4, versi } }).versi).toBe(5);
     }
   });
 });

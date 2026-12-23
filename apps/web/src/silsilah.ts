@@ -2,7 +2,7 @@
 // menyerahkan Kasus dengan `urutanWafat`, `dikandungSetelahWafat`, dan status pernikahan yang sudah diturunkan.
 // Tahun hanya bahan banding di UI; yang dikirim ke engine tetap urutan dan status.
 
-import type { IdOrang } from '@waris/engine';
+import { orangDalamKejadian, type IdOrang, type KejadianWafat } from '@waris/engine';
 import type { Kasus, TanggalKira } from './kasus';
 
 export function bandingTanggal(a?: TanggalKira, b?: TanggalKira): -1 | 0 | 1 | null {
@@ -20,19 +20,20 @@ export function waktuRelatif(kasus: Kasus, id: IdOrang, relatifKe: IdOrang): 'se
   return banding === -1 ? 'sebelum' : banding === 1 ? 'sesudah' : null;
 }
 
-/** Orang bertahun diurutkan di antara sesamanya; yang tanpa tahun tetap di posisinya (jawaban berpasangan tidak ditimpa). */
+/** Kejadian bertahun (kelompok: tahun anggota pertama yang terisi) diurutkan di antara sesamanya; yang tanpa tahun tetap di posisinya (jawaban berpasangan tidak ditimpa). */
 export function urutkanMenurutTahun(kasus: Kasus): Kasus {
-  const tanggalWafat = (id: IdOrang) => kasus.waktu?.[id]?.wafat;
-  const posisiBertahun = kasus.urutanWafat.flatMap((id, indeks) => (tanggalWafat(id) ? [indeks] : []));
+  const tanggalWafat = (kejadian: KejadianWafat) =>
+    orangDalamKejadian([kejadian]).map(id => kasus.waktu?.[id]?.wafat).find(tanggal => tanggal !== undefined);
+  const posisiBertahun = kasus.urutanWafat.flatMap((kejadian, indeks) => (tanggalWafat(kejadian) ? [indeks] : []));
   const bertahun = posisiBertahun.map(indeks => kasus.urutanWafat[indeks]!);
   // Sisip stabil: hanya pindah bila pasti lebih awal; seri atau tak terbanding tetap di tempat.
-  const terurut: IdOrang[] = [];
-  for (const id of bertahun) {
+  const terurut: KejadianWafat[] = [];
+  for (const kejadian of bertahun) {
     let posisi = terurut.length;
-    while (posisi > 0 && bandingTanggal(tanggalWafat(id), tanggalWafat(terurut[posisi - 1]!)) === -1) posisi--;
-    terurut.splice(posisi, 0, id);
+    while (posisi > 0 && bandingTanggal(tanggalWafat(kejadian), tanggalWafat(terurut[posisi - 1]!)) === -1) posisi--;
+    terurut.splice(posisi, 0, kejadian);
   }
-  if (terurut.every((id, indeks) => id === bertahun[indeks])) return kasus;
+  if (terurut.every((kejadian, indeks) => kejadian === bertahun[indeks])) return kasus;
   const urutanWafat = [...kasus.urutanWafat];
   posisiBertahun.forEach((posisi, urutan) => { urutanWafat[posisi] = terurut[urutan]!; });
   return { ...kasus, urutanWafat };
@@ -40,7 +41,7 @@ export function urutkanMenurutTahun(kasus: Kasus): Kasus {
 
 export function terapkanPeristiwa(kasus: Kasus): Kasus {
   if (!kasus.peristiwa?.length) return kasus;
-  const almarhum = [kasus.graf.idPewaris, ...kasus.urutanWafat];
+  const almarhum = [kasus.graf.idPewaris, ...orangDalamKejadian(kasus.urutanWafat)];
   let dikandung = { ...(kasus.dikandungSetelahWafat ?? {}) };
   let pernikahan = kasus.graf.pernikahan;
   for (const peristiwa of kasus.peristiwa) {

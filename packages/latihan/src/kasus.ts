@@ -3,8 +3,8 @@
 // bentuknya divalidasi penuh sebelum dipakai, bigint disimpan sebagai string digit.
 // Galat validasi berupa KODE (GalatKasus), bukan kalimat: pemanggil yang menerjemahkannya (web: diksi, server: apa adanya).
 
-import { DAFTAR_RULESET } from '@waris/engine';
-import type { GrafKeluarga, IdOrang, InputTirkah, KeadaanGharqa, Orang, Pernikahan, Ruleset } from '@waris/engine';
+import { DAFTAR_RULESET, orangDalamKejadian } from '@waris/engine';
+import type { GrafKeluarga, IdOrang, InputTirkah, KeadaanGharqa, KejadianGharqa, KejadianWafat, Orang, PenyebabWafat, Pernikahan, Ruleset } from '@waris/engine';
 
 export const SATUAN_PEMBULATAN = [1n, 100n, 1000n] as const;
 // Rincian harta hanya alat bantu mengisi total; engine tetap menerima `tirkah.kotor`.
@@ -31,15 +31,21 @@ export type HalBelumPasti =
   | { jenis: 'urutan'; a: IdOrang; b: IdOrang; bersamaan: boolean }
   | { jenis: 'lahir'; anak: IdOrang; almarhum: IdOrang };
 
-export interface GharqaKasus { anggota: IdOrang[]; keadaan: KeadaanGharqa; tirkah: Record<IdOrang, InputTirkah> }
+export interface GharqaKasus extends KejadianGharqa { tirkah: Record<IdOrang, InputTirkah> }
 
 export interface Kasus {
-  versi: 4;
+  versi: 5;
   graf: GrafKeluarga;
   tirkah: InputTirkah;
   satuanPembulatan: bigint;
-  /** Wafat sesudah almarhum sebelumnya dan sebelum harta dibagi, urut waktu wafat (bab 12.7). */
-  urutanWafat: IdOrang[];
+  /** Wafat sesudah almarhum sebelumnya dan sebelum harta dibagi, urut waktu wafat (bab 12.7); satu orang atau satu kelompok yang wafat bersamaan [R12-6]. */
+  urutanWafat: KejadianWafat[];
+  /** Almarhum → yang menyebabkan wafatnya; terhalang hanya dari almarhum itu [R02-8]. Ubah lewat `aturPenyebabWafat`. */
+  penyebabWafat?: PenyebabWafat;
+  /** Berkas versi 1–4: tanda penyebab wafat dulu berlaku untuk semua almarhum, sekarang hanya yang pertama, jadi angkanya bisa berubah. Khusus UI. */
+  penyebabDipindah?: true;
+  /** Id pertanyaan (`jenis:idOrang[:idOrang]`) → nilai yang dipilih, untuk jawaban yang tidak terbaca dari graf. Khusus UI. */
+  jawaban?: Record<string, string>;
   /** Diisi bila pengguna memilih "Rinci per jenis" di langkah Harta. */
   rincianHarta?: Partial<Record<KategoriHarta, bigint>>;
   /** Anak → almarhum yang wafat sebelum anak itu dikandung [R13-1]. */
@@ -78,7 +84,7 @@ export interface Kasus {
 
 export function kasusBaru(jenisKelaminPewaris: 'L' | 'P', jenisKasus: JenisKasus = 'nyata'): Kasus {
   return {
-    versi: 4,
+    versi: 5,
     jenisKasus,
     graf: {
       idPewaris: ID_PEWARIS,
@@ -102,8 +108,10 @@ export function keJsonDibagikan(kasus: Kasus): string {
 
 // Batas masukan dari berkas/tautan yang tak tepercaya (SEC-005): angka terlalu panjang dan keluarga terlalu besar membekukan mesin hitung.
 const MAKS_DIGIT_UANG = 24;
-const MAKS_ORANG = 100;
+export const MAKS_ORANG = 200;
 const MAKS_HURUF_NAMA = 80;
+const MAKS_HURUF_JAWABAN = 200;
+const MAKS_JAWABAN = MAKS_ORANG * 10;
 
 export type KodeGalatKasus =
   | 'VERSI_TIDAK_DIKENAL' | 'SATUAN_PEMBULATAN_SALAH' | 'DATA_KEADAAN_RUSAK' | 'ORANG_WAFAT_DUA_KALI'
@@ -128,14 +136,35 @@ export function bacaBerkasKasus(teks: string): HasilBacaKasus {
   }
 }
 
+/** Ganti daftar penyebab wafat satu almarhum; daftar kosong = tidak ada. Almarhum lain tidak tersentuh. */
+export function aturPenyebabWafat(kasus: Kasus, mayit: IdOrang, penyebab: IdOrang[]): Kasus {
+  const { penyebabWafat, ...tanpaPenyebab } = kasus;
+  const lainnya = Object.entries(penyebabWafat ?? {}).filter(([id]) => id !== mayit);
+  const daftar = penyebab.length ? [...lainnya, [mayit, penyebab] as const] : lainnya;
+  return daftar.length ? { ...tanpaPenyebab, penyebabWafat: Object.fromEntries(daftar) } : tanpaPenyebab;
+}
+
+/** Sisakan orang yang lolos `dipertahankan`; kelompok yang tinggal satu orang menjadi orang biasa. */
+export function saringUrutanWafat(urutanWafat: KejadianWafat[], dipertahankan: (id: IdOrang) => boolean): KejadianWafat[] {
+  return urutanWafat.flatMap((kejadian): KejadianWafat[] => {
+    if (typeof kejadian === 'string') return dipertahankan(kejadian) ? [kejadian] : [];
+    const anggota = kejadian.anggota.filter(dipertahankan);
+    return anggota.length >= 2 ? [{ ...kejadian, anggota }] : anggota;
+  });
+}
+
 /** Satu tempat merapikan keadaan setelah graf berubah (dipanggil di UBAH_KASUS dan saat memuat file). */
 export function rapikanKeadaan(kasus: Kasus): Kasus {
   const { graf } = kasus;
   const pewaris = graf.idPewaris;
-  const ada = (id: IdOrang) => !!graf.orang[id];
+  const ada = (id: IdOrang) => Object.hasOwn(graf.orang, id);
   const orangNyata = (id: IdOrang) => { const orang = graf.orang[id]; return orang && !orang.penghubung ? orang : undefined; };
-  const urutanWafat = kasus.urutanWafat.filter(id => orangNyata(id)?.statusHidup === 'hidup');
-  const diUrutan = new Set(urutanWafat);
+  const diUrutan = new Set<IdOrang>();
+  const urutanWafat = saringUrutanWafat(kasus.urutanWafat, id => {
+    if (diUrutan.has(id) || orangNyata(id)?.statusHidup !== 'hidup') return false;
+    diUrutan.add(id);
+    return true;
+  });
 
   const anggota = (kasus.gharqa?.anggota ?? []).filter(id => id === pewaris || (orangNyata(id)?.statusHidup === 'wafat' && !diUrutan.has(id)));
   const gharqa: GharqaKasus | undefined = kasus.gharqa && anggota.length >= 2 && anggota.includes(pewaris)
@@ -144,7 +173,7 @@ export function rapikanKeadaan(kasus: Kasus): Kasus {
     : undefined;
 
   const wafatSesudahDibagi = (kasus.wafatSesudahDibagi ?? []).filter(id => orangNyata(id)?.statusHidup === 'hidup' && !diUrutan.has(id));
-  const almarhum = new Set([pewaris, ...urutanWafat]);
+  const almarhum = new Set([pewaris, ...diUrutan]);
   const dikandung = Object.entries(kasus.dikandungSetelahWafat ?? {}).filter(([anak, mayit]) => orangNyata(anak) && almarhum.has(mayit));
   const adaJanin = Object.values(graf.orang).some(orang => orang.statusHidup === 'dalamKandungan');
 
@@ -163,13 +192,23 @@ export function rapikanKeadaan(kasus: Kasus): Kasus {
   const sudahDiterima = Object.entries(kasus.sudahDiterima ?? {})
     .filter(([id, jumlah]) => jumlah > 0n && orangNyata(id) && graf.orang[id]!.statusHidup !== 'wafat');
 
+  const penyebabWafat = Object.entries(kasus.penyebabWafat ?? {}).filter(([mayit]) => ada(mayit))
+    .map(([mayit, penyebab]) => [mayit, penyebab.filter(ada)] as const).filter(([, penyebab]) => penyebab.length);
+  const penyebabDipindah = penyebabWafat.length && urutanWafat.length ? kasus.penyebabDipindah : undefined;
+  // Nilai yang berupa id orang saja tak bisa dibedakan dari pilihan biasa ('lain', 'ya'); hanya rujukan `jenis:idOrang` yang diperiksa.
+  const orangDisebut = (rujukan: string) => rujukan.split(':').slice(1);
+  const jawaban = Object.entries(kasus.jawaban ?? {}).filter(([id, nilai]) => [...orangDisebut(id), ...orangDisebut(nilai)].every(ada));
+
   const {
-    sudahDiterima: _sd, gharqa: _g, wafatSesudahDibagi: _w, dikandungSetelahWafat: _d, pilihanJanin: _p,
+    penyebabWafat: _pw, penyebabDipindah: _pd, jawaban: _j, sudahDiterima: _sd, gharqa: _g, wafatSesudahDibagi: _w, dikandungSetelahWafat: _d, pilihanJanin: _p,
     kelompokDijawab: _kd, waktu: _wk, belumDiisi: _bd, hamilDijawab: _hd, saya: _s, peristiwa: _pe, urutanDijawab: _ud, belumPasti: _bp, ...inti
   } = kasus;
   return {
     ...inti,
     urutanWafat,
+    ...(penyebabWafat.length ? { penyebabWafat: Object.fromEntries(penyebabWafat) } : {}),
+    ...(penyebabDipindah ? { penyebabDipindah } : {}),
+    ...(jawaban.length ? { jawaban: Object.fromEntries(jawaban) } : {}),
     ...(gharqa ? { gharqa } : {}),
     ...(wafatSesudahDibagi.length ? { wafatSesudahDibagi } : {}),
     ...(dikandung.length ? { dikandungSetelahWafat: Object.fromEntries(dikandung) } : {}),
@@ -190,8 +229,9 @@ export function rapikanKeadaan(kasus: Kasus): Kasus {
 
 function bacaKasus(data: unknown): Kasus {
   const objek = wajibObjek(data, 'kasus');
-  // Versi 1/2 = versi 3 tanpa field keadaan, jadi dibaca dengan aturan yang sama; v1–v3 dimigrasi ke v4.
-  if (![1, 2, 3, 4].includes(objek.versi as number)) throw new GalatKasus('VERSI_TIDAK_DIKENAL');
+  // Versi 1/2 = versi 3 tanpa field keadaan, jadi dibaca dengan aturan yang sama; v1–v3 dimigrasi ke v4, lalu v1–v4 ke v5.
+  const versi = objek.versi as number;
+  if (![1, 2, 3, 4, 5].includes(versi)) throw new GalatKasus('VERSI_TIDAK_DIKENAL');
   const graf = bacaGraf(objek.graf);
   const tirkahMentah = wajibObjek(objek.tirkah, 'tirkah');
   const tirkah: InputTirkah = {
@@ -203,20 +243,22 @@ function bacaKasus(data: unknown): Kasus {
   const satuanPembulatan = bacaUang(objek.satuanPembulatan, 'satuan pembulatan');
   if (!SATUAN_PEMBULATAN.includes(satuanPembulatan as 1n)) throw new GalatKasus('SATUAN_PEMBULATAN_SALAH');
   const urutanWafat = bacaUrutanWafat(objek.urutanWafat, graf);
+  const idUrutanWafat = orangDalamKejadian(urutanWafat);
   const rincianHarta = objek.rincianHarta === undefined ? undefined : bacaRincianHarta(objek.rincianHarta);
   const gharqa = objek.gharqa === undefined ? undefined : bacaGharqa(objek.gharqa, graf);
   const wafatSesudahDibagi = objek.wafatSesudahDibagi === undefined ? undefined : bacaDaftarOrang(objek.wafatSesudahDibagi, graf);
   const dikandungSetelahWafat = objek.dikandungSetelahWafat === undefined ? undefined
-    : bacaDikandung(objek.dikandungSetelahWafat, graf, [graf.idPewaris, ...urutanWafat]);
+    : bacaDikandung(objek.dikandungSetelahWafat, graf, [graf.idPewaris, ...idUrutanWafat]);
   const pilihanJanin = objek.pilihanJanin;
   if (pilihanJanin !== undefined && pilihanJanin !== 'tunggu' && pilihanJanin !== 'hitungSekarang') throw new GalatKasus('DATA_KEADAAN_RUSAK');
-  const tambahanV4 = objek.versi === 4 ? bacaTambahanV4(objek, graf) : migrasiKeV4(graf, urutanWafat);
-  const semuaDaftar = [...urutanWafat, ...(gharqa?.anggota.filter(id => id !== graf.idPewaris) ?? []), ...(wafatSesudahDibagi ?? [])];
+  const tambahanV4 = versi >= 4 ? bacaTambahanV4(objek, graf) : migrasiKeV4(graf, idUrutanWafat);
+  const tambahanV5 = versi === 5 ? bacaTambahanV5(objek, graf) : migrasiKeV5(objek.graf, graf.idPewaris);
+  const semuaDaftar = [...idUrutanWafat, ...(gharqa?.anggota.filter(id => id !== graf.idPewaris) ?? []), ...(wafatSesudahDibagi ?? [])];
   if (new Set(semuaDaftar).size !== semuaDaftar.length) throw new GalatKasus('ORANG_WAFAT_DUA_KALI');
   if (objek.nama !== undefined && (typeof objek.nama !== 'string' || objek.nama.length > MAKS_HURUF_NAMA)) throw new GalatKasus('DATA_KEADAAN_RUSAK');
   const sudahDiterima = objek.sudahDiterima === undefined ? undefined : bacaSudahDiterima(objek.sudahDiterima, graf);
   const kasus: Kasus = {
-    versi: 4, ...tambahanV4, graf, tirkah, satuanPembulatan, urutanWafat,
+    versi: 5, ...tambahanV4, ...tambahanV5, graf, tirkah, satuanPembulatan, urutanWafat,
     ...(rincianHarta ? { rincianHarta } : {}), ...(gharqa ? { gharqa } : {}),
     ...(wafatSesudahDibagi ? { wafatSesudahDibagi } : {}), ...(dikandungSetelahWafat ? { dikandungSetelahWafat } : {}),
     ...(pilihanJanin ? { pilihanJanin } : {}), ...(sudahDiterima ? { sudahDiterima } : {}), ...(objek.nama ? { nama: objek.nama } : {}),
@@ -231,6 +273,44 @@ function migrasiKeV4(graf: GrafKeluarga, urutanWafat: IdOrang[]): Pick<Kasus, 'j
     pintu: urutanWafat.length ? 'lama' : 'baru',
     kelompokDijawab: Object.fromEntries([graf.idPewaris, ...urutanWafat].map(id => [id, [...KELOMPOK]])),
   };
+}
+
+/** Versi 1–4 menandai orangnya, bukan almarhumnya; tanda itu dibuat untuk almarhum pertama [R02-8]. `rapikanKeadaan` membuang keterangan pindahnya bila tak ada almarhum lain. */
+function migrasiKeV5(grafMentah: unknown, idPewaris: IdOrang): Pick<Kasus, 'penyebabWafat' | 'penyebabDipindah'> {
+  const penyebab = orangBertandaLama(grafMentah).filter(id => id !== idPewaris);
+  return penyebab.length ? { penyebabWafat: Object.fromEntries([[idPewaris, penyebab]]), penyebabDipindah: true } : {};
+}
+
+/** Orang bertanda `membunuhPewaris` di berkas mentah; bentuk grafnya sudah diperiksa `bacaGraf`. */
+const orangBertandaLama = (grafMentah: unknown): IdOrang[] =>
+  Object.entries((grafMentah as { orang: Record<IdOrang, { membunuhPewaris?: boolean }> }).orang)
+    .filter(([, orang]) => orang.membunuhPewaris).map(([id]) => id);
+
+function bacaTambahanV5(objek: Record<string, unknown>, graf: GrafKeluarga): Pick<Kasus, 'penyebabWafat' | 'penyebabDipindah' | 'jawaban'> {
+  // Dibuang diam-diam berarti penghalangnya hilang dari hitungan, jadi ditolak.
+  const [bertanda] = orangBertandaLama(objek.graf);
+  if (bertanda !== undefined) throw new GalatKasus('DATA_ORANG_RUSAK', { id: bertanda });
+  if (objek.penyebabDipindah !== undefined && objek.penyebabDipindah !== true) throw new GalatKasus('DATA_KEADAAN_RUSAK');
+  return {
+    ...(objek.penyebabWafat !== undefined ? { penyebabWafat: bacaPenyebabWafat(objek.penyebabWafat, graf) } : {}),
+    ...(objek.penyebabDipindah ? { penyebabDipindah: true } : {}),
+    ...(objek.jawaban !== undefined ? { jawaban: bacaJawaban(objek.jawaban) } : {}),
+  };
+}
+
+function bacaPenyebabWafat(nilai: unknown, graf: GrafKeluarga): PenyebabWafat {
+  return Object.fromEntries(Object.entries(wajibObjek(nilai, 'penyebab wafat')).map(([mayit, mentah]) => {
+    const penyebab = bacaDaftarOrang(mentah, graf);
+    if (!Object.hasOwn(graf.orang, mayit) || penyebab.includes(mayit) || new Set(penyebab).size !== penyebab.length) throw new GalatKasus('DATA_KEADAAN_RUSAK');
+    return [mayit, penyebab];
+  }));
+}
+
+function bacaJawaban(nilai: unknown): Record<string, string> {
+  const daftar = Object.entries(wajibObjek(nilai, 'jawaban'));
+  const sah = ([id, isi]: [string, unknown]) => id.length <= MAKS_HURUF_JAWABAN && typeof isi === 'string' && isi.length <= MAKS_HURUF_JAWABAN;
+  if (daftar.length > MAKS_JAWABAN || !daftar.every(sah)) throw new GalatKasus('DATA_KEADAAN_RUSAK');
+  return Object.fromEntries(daftar) as Record<string, string>;
 }
 
 function bacaTambahanV4(objek: Record<string, unknown>, graf: GrafKeluarga): Partial<Kasus> & { jenisKasus: JenisKasus } {
@@ -312,10 +392,9 @@ function bacaTanggalKira(nilai: unknown): TanggalKira {
 function bacaGharqa(nilai: unknown, graf: GrafKeluarga): GharqaKasus {
   const objek = wajibObjek(nilai, 'wafat bersamaan');
   const salah = new GalatKasus('DATA_KEADAAN_RUSAK');
-  const anggota = bacaDaftarOrang(objek.anggota, graf);
-  if (!anggota.includes(graf.idPewaris) || anggota.length < 2) throw salah;
+  const { anggota, keadaan } = bacaKelompokWafat(objek, graf);
+  if (!anggota.includes(graf.idPewaris)) throw salah;
   if (anggota.some(id => id !== graf.idPewaris && graf.orang[id]!.statusHidup !== 'wafat')) throw salah;
-  if (!KEADAAN_GHARQA.includes(objek.keadaan as KeadaanGharqa)) throw salah;
   const tirkahMentah = wajibObjek(objek.tirkah, 'harta wafat bersamaan');
   const tirkah: Record<IdOrang, InputTirkah> = {};
   for (const [id, isi] of Object.entries(tirkahMentah)) {
@@ -323,7 +402,15 @@ function bacaGharqa(nilai: unknown, graf: GrafKeluarga): GharqaKasus {
     const harta = wajibObjek(isi, 'harta');
     tirkah[id] = { kotor: bacaUang(harta.kotor, 'harta'), tajhiz: bacaUang(harta.tajhiz, 'biaya jenazah'), hutang: bacaUang(harta.hutang, 'hutang'), wasiat: bacaUang(harta.wasiat, 'wasiat') };
   }
-  return { anggota, keadaan: objek.keadaan as KeadaanGharqa, tirkah };
+  return { anggota, keadaan, tirkah };
+}
+
+/** Kelompok yang wafat bersamaan: minimal dua orang, tidak ada yang ganda (engine melempar galat bila ganda). */
+function bacaKelompokWafat(objek: Record<string, unknown>, graf: GrafKeluarga): KejadianGharqa {
+  const anggota = bacaDaftarOrang(objek.anggota, graf);
+  if (anggota.length < 2 || !KEADAAN_GHARQA.includes(objek.keadaan as KeadaanGharqa)) throw new GalatKasus('DATA_KEADAAN_RUSAK');
+  if (new Set(anggota).size !== anggota.length) throw new GalatKasus('ORANG_WAFAT_DUA_KALI');
+  return { anggota, keadaan: objek.keadaan as KeadaanGharqa };
 }
 
 function bacaDaftarOrang(nilai: unknown, graf: GrafKeluarga): IdOrang[] {
@@ -339,12 +426,14 @@ function bacaDikandung(nilai: unknown, graf: GrafKeluarga, almarhum: IdOrang[]):
   return objek as Record<IdOrang, IdOrang>;
 }
 
-function bacaUrutanWafat(nilai: unknown, graf: GrafKeluarga): IdOrang[] {
-  const salah = new GalatKasus('DAFTAR_WAFAT_ORANG_TIDAK_ADA');
-  if (!Array.isArray(nilai) || !nilai.every(id => typeof id === 'string' && Object.hasOwn(graf.orang, id))) throw salah;
-  if (nilai.includes(graf.idPewaris)) throw new GalatKasus('PEWARIS_DI_DAFTAR_WAFAT');
-  if (new Set(nilai).size !== nilai.length) throw new GalatKasus('ORANG_WAFAT_DUA_KALI');
-  return nilai as IdOrang[];
+function bacaUrutanWafat(nilai: unknown, graf: GrafKeluarga): KejadianWafat[] {
+  if (!Array.isArray(nilai)) throw new GalatKasus('DAFTAR_WAFAT_ORANG_TIDAK_ADA');
+  const urutanWafat = nilai.map((kejadian): KejadianWafat =>
+    (typeof kejadian === 'string' ? bacaDaftarOrang([kejadian], graf)[0]! : bacaKelompokWafat(wajibObjek(kejadian, 'wafat bersamaan'), graf)));
+  const semuaId = orangDalamKejadian(urutanWafat);
+  if (semuaId.includes(graf.idPewaris)) throw new GalatKasus('PEWARIS_DI_DAFTAR_WAFAT');
+  if (new Set(semuaId).size !== semuaId.length) throw new GalatKasus('ORANG_WAFAT_DUA_KALI');
+  return urutanWafat;
 }
 
 function bacaSudahDiterima(nilai: unknown, graf: GrafKeluarga): Record<IdOrang, bigint> {
@@ -400,7 +489,9 @@ function bacaOrang(id: string, data: unknown): Orang {
   for (const kunci of ['membunuhPewaris', 'penghubung'] as const) {
     if (objek[kunci] !== undefined && typeof objek[kunci] !== 'boolean') throw salah();
   }
-  return objek as unknown as Orang;
+  // Tanda versi 1–4 dibaca `orangBertandaLama`; Orang tidak lagi punya bidang ini.
+  const { membunuhPewaris: _tandaLama, ...orang } = objek;
+  return orang as unknown as Orang;
 }
 
 function bacaPernikahan(data: unknown, orang: Record<IdOrang, Orang>): Pernikahan {

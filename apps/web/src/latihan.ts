@@ -2,7 +2,7 @@
 // orang di tiap kartu, dan perubahan "wafat sebelum harta dibagi" / urutan wafat. Graf keluarga satu, jadi orang yang sama
 // di dua kartu tercatat sekali (hitungIsian menghitungnya dari sisi mayit masing-masing).
 
-import type { IdOrang } from '@waris/engine';
+import { orangDalamKejadian, type IdOrang } from '@waris/engine';
 import { hitungIsian, labelOrangChecklist } from './checklist';
 import type { Kasus } from './kasus';
 import { urutanKata } from './urutanKata';
@@ -18,7 +18,7 @@ export function orangDiKartu(kasus: Kasus, idMayit: IdOrang): IdOrang[] {
 
 /** [R12-1] wafat sesudah mayit sebelumnya dan sebelum harta dibagi → masuk urutan wafat (di akhir). */
 export function tandaiWafatSebelumDibagi(kasus: Kasus, idOrang: IdOrang, wafat: boolean): Kasus {
-  if (wafat === kasus.urutanWafat.includes(idOrang)) return kasus;
+  if (wafat === orangDalamKejadian(kasus.urutanWafat).includes(idOrang)) return kasus;
   return terapkanKeadaan(kasus, idOrang, wafat ? { jenis: 'wafatSesudah', hartaSudahDibagi: false } : { jenis: 'hidup' });
 }
 

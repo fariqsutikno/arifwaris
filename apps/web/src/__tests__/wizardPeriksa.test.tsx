@@ -10,6 +10,7 @@ import { pilihKeadaan } from '../keadaanBaris';
 import { terapkanKeadaan } from '../keadaanOrang';
 import { Wizard } from '../layar/Wizard';
 import { kasusBaru } from '../kasus';
+import { daftarAlmarhum } from '../keadaanOrang';
 import { keluargaKarto } from './fixtures/kanvas';
 
 beforeEach(() => { localStorage.clear(); localStorage.setItem('arif-waris:tur:wizard', '1'); });
@@ -26,7 +27,7 @@ function lengkapi(awal: Kasus): Kasus {
       for (const kunci of slotTetap(kasus, bagian)) kasus = isiBarisTetap(kasus, bagian, kunci, 'hidup');
     } else if (bagian.jenis === 'halLain') kasus = jawabHalLain(kasus, bagian.milik, false);
     else if (bagian.jenis === 'kamu') kasus = jawabKamu(kasus, null);
-    else if (bagian.jenis === 'urutan') kasus = { ...kasus, urutanDijawab: [...new Set([...(kasus.urutanDijawab ?? []), ...kasus.urutanWafat])] };
+    else if (bagian.jenis === 'urutan') kasus = { ...kasus, urutanDijawab: [...new Set([...(kasus.urutanDijawab ?? []), ...daftarAlmarhum(kasus).slice(1)])] };
     else kasus = tandaiDijawab(kasus, bagian.milik, bagian.jenis, true);
   }
   throw new Error('tidak konvergen');

@@ -2,26 +2,28 @@
 // belum pasti (tanpa tahun pembanding, belum dijawab, belum ditunda) dan yang urutannya mengubah hasil.
 // Pertanyaannya berpasangan dengan pencarian biner (urutan.ts), jadi n orang ≈ log₂(n+1) pertanyaan.
 
-import type { IdOrang } from '@waris/engine';
-import type { Kasus } from './kasus';
+import { orangDalamKejadian, type IdOrang } from '@waris/engine';
+import { saringUrutanWafat, type Kasus } from './kasus';
 import { bandingTanggal } from './silsilah';
 import { urutanBerpengaruh } from './ujiHipotetis';
-import { mulaiSisip, posisiAkhir, type Sisipan } from './urutan';
+import { mulaiSisip, posisiAkhir, posisiWafat, wakilKejadian, type Sisipan } from './urutan';
 
 export function orangUrutanBelumPasti(kasus: Kasus): IdOrang[] {
-  return kasus.urutanWafat.filter(orang =>
-    kasus.urutanWafat.some(lain => lain !== orang && pasanganBelumPasti(kasus, orang, lain)) && urutanBerpengaruh(kasus, orang));
+  // Anggota kelompok wafat bersamaan sudah pasti posisinya; yang ditanya hanya orang yang berdiri sendiri.
+  const sendirian = kasus.urutanWafat.filter(kejadian => typeof kejadian === 'string');
+  return sendirian.filter(orang =>
+    orangDalamKejadian(kasus.urutanWafat).some(lain => lain !== orang && pasanganBelumPasti(kasus, orang, lain)) && urutanBerpengaruh(kasus, orang));
 }
 
 export function pertanyaanUrutanBerikut(kasus: Kasus): { orang: IdOrang; sisipan: Sisipan } | null {
   const [orang] = orangUrutanBelumPasti(kasus);
   if (!orang) return null;
-  const tanpaOrang: Kasus = { ...kasus, urutanWafat: kasus.urutanWafat.filter(id => id !== orang) };
+  const tanpaOrang: Kasus = { ...kasus, urutanWafat: saringUrutanWafat(kasus.urutanWafat, id => id !== orang) };
   return { orang, sisipan: mulaiSisip(tanpaOrang, kasus.graf.idPewaris) };
 }
 
 export function selesaikanUrutan(kasus: Kasus, orang: IdOrang, sisipan: Sisipan): Kasus {
-  const urutanWafat = kasus.urutanWafat.filter(id => id !== orang);
+  const urutanWafat = saringUrutanWafat(kasus.urutanWafat, id => id !== orang);
   urutanWafat.splice(posisiAkhir(sisipan), 0, orang);
   return { ...kasus, urutanWafat, urutanDijawab: [...new Set([...(kasus.urutanDijawab ?? []), orang])] };
 }
@@ -52,17 +54,17 @@ export function jawabUrutanTertunda(kasus: Kasus, a: IdOrang, b: IdOrang, jawaba
     && ((hal.a === a && hal.b === b) || (hal.a === b && hal.b === a))));
   const { belumPasti: _lama, ...dasar } = kasus;
   const tanpaTunda: Kasus = { ...dasar, ...(sisa.length ? { belumPasti: sisa } : {}) };
-  if (!kasus.urutanWafat.includes(b) || urutanDariTahun(kasus, a, b)) return tanpaTunda;
-  const urutanWafat = kasus.urutanWafat.filter(id => id !== a);
-  urutanWafat.splice(urutanWafat.indexOf(b) + (jawaban === 'sesudah' ? 1 : 0), 0, a);
+  if (posisiWafat(kasus.urutanWafat, b) < 0 || urutanDariTahun(kasus, a, b)) return tanpaTunda;
+  const urutanWafat = saringUrutanWafat(kasus.urutanWafat, id => id !== a);
+  urutanWafat.splice(posisiWafat(urutanWafat, b) + (jawaban === 'sesudah' ? 1 : 0), 0, a);
   return { ...tanpaTunda, urutanWafat, urutanDijawab: [...new Set([...(kasus.urutanDijawab ?? []), a])] };
 }
 
-/** Tukar dengan tetangga di urutan wafat. Ditolak bila keduanya bertahun: tahun menentukan urutan. */
+/** Tukar kejadian yang memuat orang itu dengan tetangganya di urutan wafat. Ditolak bila keduanya bertahun: tahun menentukan urutan. */
 export function geserUrutan(kasus: Kasus, idOrang: IdOrang, arah: -1 | 1): Kasus {
-  const i = kasus.urutanWafat.indexOf(idOrang), j = i + arah;
+  const i = posisiWafat(kasus.urutanWafat, idOrang), j = i + arah;
   if (i < 0 || j < 0 || j >= kasus.urutanWafat.length) return kasus;
-  if (urutanDariTahun(kasus, idOrang, kasus.urutanWafat[j]!)) return kasus;
+  if (urutanDariTahun(kasus, idOrang, wakilKejadian(kasus.urutanWafat[j]!))) return kasus;
   const urutanWafat = [...kasus.urutanWafat];
   [urutanWafat[i], urutanWafat[j]] = [urutanWafat[j]!, urutanWafat[i]!];
   return { ...kasus, urutanWafat, urutanDijawab: [...new Set([...(kasus.urutanDijawab ?? []), idOrang])] };
