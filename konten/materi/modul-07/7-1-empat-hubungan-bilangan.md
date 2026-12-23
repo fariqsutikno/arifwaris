@@ -99,6 +99,7 @@ tingkat: menengah
 tanya: Hitung dulu: pengali minimal (simpanan) dua kelompok adalah 6 dan 9. Berapa gabungan terkecilnya?
 - 9 | Belum tepat. 9 tidak habis dibagi 6 ([[#3b]]).
 - 54 | Belum tepat. 6 dan 9 sama-sama habis dibagi 3, jadi perkalian langsung berlebihan ([[#3c]]).
+- 36 | Belum tepat. 36 habis dibagi 6 dan 9, tetapi bukan yang terkecil; 18 sudah cukup.
 * 18 | Tepat. FPB 6 dan 9 ialah 3 (tawafuq); 6 dikali wafq 3 menghasilkan 18.
 pembahasan: 9 dibagi FPB 3 menghasilkan wafq 3; 6 × 3 = 18.
 rujukan: R10-4
@@ -174,6 +175,7 @@ tanya: Pengali minimal (simpanan) dua kelompok adalah 4 dan 6. Berapa gabungan t
 - 24 | Belum tepat. Keduanya memiliki FPB 2 sehingga perkalian langsung berlebihan ([[#2]]).
 * 12 | Tepat. 4 dan 6 tawafuq; 6 dikali wafq 4 menghasilkan 12.
 - 6 | Belum tepat. 6 tidak habis dibagi 4 ([[#2]]).
+- 10 | Belum tepat. Simpanan tidak dijumlahkan; digabung dengan empat hubungan bilangan.
 pembahasan: 4 dan 6 tawafuq; 6 dikali wafq 4 menghasilkan 12.
 rujukan: R10-4
 ```
@@ -182,6 +184,7 @@ rujukan: R10-4
 kode: K-7.1-2
 tingkat: menengah
 tanya: Bagaimana menyebut hubungan 1 dan 4 dalam kaidah ini?
+- Tawafuq | Belum tepat. Tawafuq butuh faktor bersama lebih dari 1; bersama angka 1 selalu tabayun.
 * Tabayun | Tepat. Setiap bilangan bersama 1 disebut tabayun dalam kaidah hisab ini.
 - Tadakhul | Belum tepat. Kaidah angka 1 didahulukan ([[#2]]).
 - Tamatsul | Belum tepat. Keduanya tidak sama ([[#2]]).
@@ -195,6 +198,7 @@ tingkat: sulit
 tanya: Dewi berkata, "Untuk 8 dan 12, ambil saja yang besar, jadi 12." Bagaimana menilai pendapat Dewi?
 - Salah, jawabannya 96 karena keduanya dikalikan | Belum tepat. Perkalian langsung berlebihan bila ada faktor bersama ([[#3c]]).
 - Benar, sebab 12 lebih besar dari 8 | Belum tepat. Mengambil yang besar hanya berlaku bila yang kecil habis membagi yang besar (tadakhul) ([[#3b]]).
+- Kurang tepat, karena 8 dan 12 tabayun sehingga gabungannya 96 | Belum tepat. 8 dan 12 berbagi faktor 4, jadi tawafuq, bukan tabayun.
 * Kurang tepat, karena 8 dan 12 tawafuq dengan FPB 4, sehingga gabungannya 24 | Tepat. 8 tidak membagi 12, FPB-nya 4, dan 8 × (12 ÷ 4) = 24.
 pembahasan: 12 tidak habis dibagi 8, jadi bukan tadakhul. FPB 4 membuat gabungannya 8 × 3 = 24, bukan 12 dan bukan 96.
 rujukan: R10-1, R10-4
