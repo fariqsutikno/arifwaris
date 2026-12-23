@@ -2,7 +2,7 @@
 // supaya layar tidak terasa kosong dan pengguna tahu posisinya. Angka "yang dibagi" dari hitungTirkah engine.
 
 import { hitungTirkah, type IdOrang } from '@waris/engine';
-import { hitungIsian } from '../../checklist';
+import { hitungIsian, labelHubungan } from '../../checklist';
 import { formatRupiah } from '../../format';
 import type { Kasus } from '../../kasus';
 import { labelOrangChecklist } from '../LangkahAhliWaris';
@@ -55,7 +55,7 @@ function barisAhliWaris(kasus: Kasus): string[] {
     const tanpaNama = ids.filter(id => !graf.orang[id]!.nama && !graf.orang[id]!.penghubung);
     const lainnya = ids.filter(id => !tanpaNama.includes(id)).map(id => labelOrangChecklist(graf, graf.idPewaris, id));
     if (tanpaNama.length === 0) return lainnya;
-    const label = labelOrangChecklist(graf, graf.idPewaris, tanpaNama[0]!).replace(/ \d+$/, '');
+    const label = labelHubungan(graf, graf.idPewaris, tanpaNama[0]!) ?? t('hitung.kerabat');
     return [tanpaNama.length > 1 ? `${label} ×${tanpaNama.length}` : label, ...lainnya];
   });
 }

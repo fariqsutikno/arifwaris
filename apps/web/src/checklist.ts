@@ -9,6 +9,7 @@ import {
 } from '@waris/latihan';
 import { LABEL_SEHARI } from './konten/ahliWaris';
 import { t } from './terjemah';
+import { urutanKata } from './urutanKata';
 
 export {
   daftarInduk, hapusAhliWaris, hitungIsian, hubungkanAnakTanpaOrangTuaLain, idBaru, INDUK_BARU_WAFAT, isiOrangTua,
@@ -80,20 +81,20 @@ function sebutOrangTuaTiri(graf: GrafKeluarga, idMayit: IdOrang, idOrang: IdOran
  * Sebutan orang yang tak punya peran bagi `idMayit` tapi menikah dengan yang punya ("Istri Anak laki-laki 2", "Suami Anak perempuan");
  * pasangannya cukup yang punya peran langsung, supaya tidak berputar pada dua orang yang saling menikah.
  */
-function sebutPasangan(graf: GrafKeluarga, idMayit: IdOrang, idOrang: IdOrang): string | undefined {
+function sebutPasangan(graf: GrafKeluarga, idMayit: IdOrang, idOrang: IdOrang, singkat: boolean): string | undefined {
   for (const nikah of graf.pernikahan) {
     const idPasangan = nikah.idSuami === idOrang ? nikah.idIstri : nikah.idIstri === idOrang ? nikah.idSuami : undefined;
     if (!idPasangan || idPasangan === idMayit || !peranDariMayit(graf, idMayit, idPasangan)) continue;
     const pasangan = graf.orang[idPasangan]!;
     const jenisPasangan = graf.orang[idOrang]?.jenisKelamin === 'L' ? t('hitung.suami') : t('hitung.istri');
-    return `${jenisPasangan} ${pasangan.nama ?? labelBawaan(graf, idMayit, idPasangan)}`;
+    return `${jenisPasangan} ${pasangan.nama ?? labelBawaan(graf, idMayit, idPasangan, undefined, singkat)}`;
   }
   return undefined;
 }
 
 /** Hubungan ke `idMayit` tanpa nomor, termasuk menantu dan semacamnya; undefined hanya bila benar-benar tak bisa diturunkan. */
 const hubunganKeMayit = (graf: GrafKeluarga, idMayit: IdOrang, idOrang: IdOrang, kunci?: KunciAhliWaris, singkat = false): string | undefined =>
-  peranDariMayit(graf, idMayit, idOrang, kunci, singkat) ?? sebutPasangan(graf, idMayit, idOrang);
+  peranDariMayit(graf, idMayit, idOrang, kunci, singkat) ?? sebutPasangan(graf, idMayit, idOrang, singkat);
 
 /** Ada sebutan hubungan ke `idMayit` yang bisa diturunkan (selain "Kerabat"). */
 export const adaHubungan = (graf: GrafKeluarga, idMayit: IdOrang, idOrang: IdOrang): boolean => hubunganKeMayit(graf, idMayit, idOrang) !== undefined;
@@ -128,9 +129,9 @@ export function labelHubungan(graf: GrafKeluarga, idMayit: IdOrang, idOrang: IdO
   return label === t('hitung.kerabat') ? undefined : label;
 }
 
-/** Hubungan ke `idMayit` + nomor bila perannya bisa lebih dari satu orang yang hidup ("Anak laki-laki 2"); tanpa nama orangnya. */
-export function labelBawaan(graf: GrafKeluarga, idMayit: IdOrang, idOrang: IdOrang, kunci?: KunciAhliWaris): string {
-  return labelDasar(graf, idMayit, idOrang, kunci).bernomor;
+/** Hubungan ke `idMayit` + urutan bila perannya bisa lebih dari satu orang yang hidup ("Anak laki-laki kedua"; `singkat` untuk tempat sempit: "Anak laki-laki 2"); tanpa nama orangnya. */
+export function labelBawaan(graf: GrafKeluarga, idMayit: IdOrang, idOrang: IdOrang, kunci?: KunciAhliWaris, singkat = false): string {
+  return labelDasar(graf, idMayit, idOrang, kunci, singkat).bernomor;
 }
 
 const TINGKAT_CICIT = 3;
@@ -144,10 +145,12 @@ function labelDasar(graf: GrafKeluarga, idMayit: IdOrang, idOrang: IdOrang, kunc
   const label = cicit ? (kunciOrang === 'CUCU_LK' ? t('hitung.cicit_laki_laki') : t('hitung.cicit_perempuan'))
     : hubunganKeMayit(graf, idMayit, idOrang, kunciOrang, singkat) ?? t('hitung.kerabat');
   const sePeran = (kunciOrang ? isian[kunciOrang] ?? [] : []).filter(id => adalahCicit(id) === cicit);
-  return { label, bernomor: sePeran.length > 1 ? `${label} ${sePeran.indexOf(idOrang) + 1}` : label };
+  const urutan = sePeran.indexOf(idOrang);
+  // Tempat sempit (kotak pohon) tetap angka; selebihnya kata urutan (HSL-193).
+  return { label, bernomor: sePeran.length > 1 ? `${label} ${singkat ? urutan + 1 : urutanKata(urutan, sePeran.length)}` : label };
 }
 
-/** "Anak laki-laki 2", "Ahmad (Anak laki-laki)", atau "Anak laki-laki (sudah wafat)" untuk penghubung. Dipakai juga di langkah 5. */
+/** "Anak laki-laki kedua" ("Anak laki-laki 2" bila `singkat`), "Ahmad (Anak laki-laki)", atau "Anak laki-laki (sudah wafat)" untuk penghubung. Dipakai juga di langkah 5. */
 export function labelOrangChecklist(graf: GrafKeluarga, idMayit: IdOrang, idOrang: IdOrang, kunci?: KunciAhliWaris, singkat = false): string {
   const orang = graf.orang[idOrang]!;
   const { label, bernomor } = labelDasar(graf, idMayit, idOrang, kunci, singkat);

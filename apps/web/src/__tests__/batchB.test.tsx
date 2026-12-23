@@ -31,21 +31,21 @@ describe('sebutan di babak lanjutan (B1, B2)', () => {
   it('cucu disebut menurut hubungannya ke almarhum utama, bukan "Anak laki-laki 1"', () => {
     const { kasus, cucu, anak1 } = skenarioPemilik();
     expect(namaSingkat(kasus, cucu)).toBe('Cucu laki-laki');
-    expect(namaSingkat(kasus, anak1)).toBe('Anak laki-laki 1');
+    expect(namaSingkat(kasus, anak1)).toBe('Anak laki-laki pertama');
   });
 
   it('dua cucu: bernomor menurut hubungan ke almarhum utama', () => {
     const { kasus, anak2 } = skenarioPemilik();
     const dua = tambah(kasus, anak2, 'ANAK_LK');
     const nama = Object.values(dua.kasus.graf.orang).filter(o => o.idAyah === anak2).map(o => namaSingkat(dua.kasus, o.id));
-    expect(nama.sort()).toEqual(['Cucu laki-laki 1', 'Cucu laki-laki 2']);
+    expect(nama.sort()).toEqual(['Cucu laki-laki kedua', 'Cucu laki-laki pertama']);
   });
 
   it('judul bagian dan tombol lanjut: "Anak dari Anak laki-laki 2"', () => {
     const { kasus, anak2 } = skenarioPemilik();
     const bagian = daftarBagian(kasus).find(b => b.jenis === 'anak' && b.milik === anak2)!;
-    expect(judulBagian(kasus, bagian)).toBe('Anak dari Anak laki-laki 2');
-    expect(judulPendek(kasus, bagian)).toBe('Anak dari Anak laki-laki 2');
+    expect(judulBagian(kasus, bagian)).toBe('Anak dari Anak laki-laki kedua');
+    expect(judulPendek(kasus, bagian)).toBe('Anak dari Anak laki-laki kedua');
   });
 
   it('pasangan keturunan disebut "Istri/Suami {sebutan}" di pohon, bukan "Kerabat"', () => {
@@ -83,7 +83,7 @@ describe('kartu "Anak dari Anak laki-laki 2" di kanvas (B1, B3, B4)', () => {
     const { kasus, anak2, cucu } = skenarioPemilik();
     bukaKartuAnak({ ...kasus, belumDiisi: [cucu] }, anak2);
     expect(screen.getByRole('group', { name: 'Cucu laki-laki' })).toBeTruthy();
-    expect(screen.queryByRole('group', { name: 'Anak laki-laki 1' })).toBeNull();
+    expect(screen.queryByRole('group', { name: 'Anak laki-laki pertama' })).toBeNull();
   });
 
   it('pesan kurang menyebut orangnya, bukan "masih ada yang belum diisi"', () => {
@@ -108,7 +108,7 @@ describe('kartu "Anak dari Anak laki-laki 2" di kanvas (B1, B3, B4)', () => {
   it('pertanyaan hamil umum menyebut calon yang belum punya kartu', () => {
     const { kasus, anak2, cucu } = skenarioPemilik();
     bukaKartuAnak({ ...kasus, belumDiisi: [cucu] }, anak2);
-    expect(screen.getByText('Waktu Anak laki-laki 2 wafat, apakah Istri 1 almarhum atau Istri 2 almarhum sedang hamil?')).toBeTruthy();
+    expect(screen.getByText('Waktu Anak laki-laki kedua wafat, apakah Istri pertama almarhum atau Istri kedua almarhum sedang hamil?')).toBeTruthy();
   });
 });
 

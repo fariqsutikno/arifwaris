@@ -16,6 +16,7 @@ import { calonIbuJanin, keadaanOrang, namaSingkat } from '../../keadaanOrang';
 import { dampakHapus } from '../../kerabatPohon';
 import { sebutanDariSaya } from '../../sebutan';
 import { waktuRelatif } from '../../silsilah';
+import { urutanKata } from '../../urutanKata';
 import { t } from '../../terjemah';
 import { DialogKonfirmasi } from '../../ui/Dialog';
 import { Ikon } from '../../ui/Ikon';
@@ -119,8 +120,8 @@ export const namaPeran = (kasus: Kasus, kunci: KunciAhliWaris, milik: IdOrang): 
   sebutAlmarhum(LABEL_SEHARI[kunci] ?? jenisDari(kunci)?.label ?? kunci, kasus.graf.orang[milik]?.jenisKelamin ?? 'L');
 
 /**
- * "Anak laki-laki 2" bila perannya bisa lebih dari satu; urutannya menurut posisi di bagian. Keturunan orang lain selain pemilik harta
- * disebut menurut hubungannya ke pemilik ("Cucu laki-laki 1"), sama dengan pohon, supaya tidak bertabrakan dengan anak pemilik.
+ * "Anak laki-laki kedua" bila perannya bisa lebih dari satu; urutannya menurut posisi di bagian. Keturunan orang lain selain pemilik harta
+ * disebut menurut hubungannya ke pemilik ("Cucu laki-laki pertama"), sama dengan pohon, supaya tidak bertabrakan dengan anak pemilik.
  */
 export function labelPeran(kasus: Kasus, id: IdOrang, kunci: KunciAhliWaris, milik: IdOrang, sebutan?: string): string {
   const { idPewaris } = kasus.graf;
@@ -128,7 +129,7 @@ export function labelPeran(kasus: Kasus, id: IdOrang, kunci: KunciAhliWaris, mil
   const dasar = sebutan ?? namaPeran(kasus, kunci, milik);
   // Nomor hanya bila ada dua atau lebih dengan peran yang sama; satu-satunya anak perempuan tetap "Anak perempuan", sama dengan pohon dan Hasil (LAB-104).
   const sepeken = orangDenganKunci(kasus, milik, kunci);
-  return adalahPeranTunggal(kunci) || sepeken.length < 2 ? dasar : `${dasar} ${sepeken.indexOf(id) + 1}`;
+  return adalahPeranTunggal(kunci) || sepeken.length < 2 ? dasar : `${dasar} ${urutanKata(sepeken.indexOf(id), sepeken.length)}`;
 }
 
 type Segmen = Array<[string, string]>;

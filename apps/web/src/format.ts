@@ -5,6 +5,7 @@ import type { GrafKeluarga, IdOrang, StatusOrang, TabelMasalah } from '@waris/en
 import { jenisDari } from './checklist';
 import { LABEL_SEHARI } from './konten/ahliWaris';
 import { angka, angkaLatin, bahasaArab, t } from './terjemah';
+import { urutanKata } from './urutanKata';
 
 const ANGKA_INDONESIA = new Intl.NumberFormat('id-ID');
 const URUTAN_PENYEBUT = ['ashl', 'aul', 'radd', 'tashih'] as const;
@@ -66,15 +67,6 @@ export function namaOrang(graf: GrafKeluarga, statusOrang: Record<IdOrang, Statu
   if (sePeran.length < 2) return label;
   const indeks = sePeran.indexOf(idOrang);
   return `${label} ${gaya === 'urut' ? urutanKata(indeks, sePeran.length) : angka(String(indeks + 1))}`;
-}
-
-/** "pertama" … "kesepuluh", lalu "ke-11"; kelompok lebih dari sepuluh orang memakai "ke-N" sejak awal (sama dengan narasi explain). */
-const JUMLAH_URUTAN_BERNAMA = 10;
-function urutanKata(indeks: number, jumlah: number): string {
-  if (indeks >= JUMLAH_URUTAN_BERNAMA || jumlah > JUMLAH_URUTAN_BERNAMA) return t('narasi.umum.urutan_ke.lain', { nomor: angka(String(indeks + 1)) });
-  // Kunci ditulis literal supaya uji cakupan diksi memeriksanya.
-  return [t('narasi.umum.urutan_ke.1'), t('narasi.umum.urutan_ke.2'), t('narasi.umum.urutan_ke.3'), t('narasi.umum.urutan_ke.4'), t('narasi.umum.urutan_ke.5'),
-    t('narasi.umum.urutan_ke.6'), t('narasi.umum.urutan_ke.7'), t('narasi.umum.urutan_ke.8'), t('narasi.umum.urutan_ke.9'), t('narasi.umum.urutan_ke.10')][indeks]!;
 }
 
 export function labelDari(status: StatusOrang | undefined): string {
