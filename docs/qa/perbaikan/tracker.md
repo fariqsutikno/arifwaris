@@ -1115,4 +1115,4 @@ Format baris selesai: `- [x] Txxx ... — commit abc1234 · cek: #/rute langkah 
 ### Revamp Lab Hitung, Belajar, tabel, Tentang, Beranda (2026-12-23)
 
 - [x] T337 Bug kartu modul Belajar saling menimpa dan kehilangan warna; blok warna di tautan kaki. Sebab: gaya ubin bank lama di `latihan.css` yang sudah tidak dipakai.
-- [ ] T338 Revamp: audit dan mockup selesai (`docs/design/riset-ux-lab-belajar-2026-12-23.md`), menunggu pilihan pemilik.
+- [ ] T338 Revamp: audit dan mockup selesai (`docs/design/riset-ux-lab-belajar-2026-12-23.md`), pemilik memilih Lab A, Belajar A, Beranda A; tabel dibahas lewat `mockup-tabel-faraidh.html`, Tentang sesudahnya.

@@ -46,3 +46,8 @@ Mockup: `mockup-revamp-lab-belajar.html`. Diperiksa di 390, 821, dan 1280 px. Ap
 - Pengelompokan empat tahap dan namanya adalah usul, bukan dari KB; perlu persetujuan pemilik.
 - Yang belum digambar di mockup: streak di Beranda, "Terakhir kamu buka" dan reset di Belajar (diusulkan pindah ke Pengaturan akun), tautan Cari tahu, tabel munasakhat, tabel Latihan.
 - Pemilik belum menyebut tabel yang mana. Mockup menggambar tabel faraidh di Hasil; aturannya bisa dipakai di tabel lain.
+
+## Keputusan pemilik (2026-12-23)
+- Lab Hitung A, Belajar A, Beranda A.
+- Tabel: gaya B (ala kitab), ditambah ikon tiap ahli waris dan dua tampilan: simpel dan lengkap. Batang (C) tetap ada sebagai bagian tersendiri, **bukan** pengganti tabel. Rincian dibahas lewat `mockup-tabel-faraidh.html`.
+- Tentang: dibahas lebih rinci sesudah tabel.
