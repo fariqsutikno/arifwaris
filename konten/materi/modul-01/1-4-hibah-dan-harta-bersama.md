@@ -189,7 +189,7 @@ tanya: Seorang ayah yang sehat memberi anak laki-laki dan anak perempuannya uang
 - Tidak sah karena anak tidak boleh menerima hibah orang tua | Belum tepat. Hibah kepada anak tetap sah; yang dibahas adalah cara orang tua berlaku adil ([[#3]]).
 - Sah, tetapi harus menunggu ayah wafat agar berlaku | Belum tepat. Hibah orang sehat berlaku dengan serah terima semasa hidup, bukan setelah wafat.
 * Sesuai cara menyamakan hibah antaranak | Tepat. Anak laki-laki dan perempuan diberi jumlah yang sama dalam pendapat ini.
-- Harus diubah menjadi 2:1 karena semua hibah mengikuti waris | Belum tepat. Pendapat Syafi'i yang lebih kuat menyamakan jumlah hibah, bukan langsung memakai pembagian waris ([[#3]]).
+- Harus diubah menjadi 2:1 mengikuti pembagian waris (pendapat Hanbali) | Belum tepat. Pendapat Syafi'i yang lebih kuat menyamakan jumlah hibah, bukan langsung memakai pembagian waris ([[#3]]).
 pembahasan: Hibah semasa hidup dibedakan dari warisan. Menurut pendapat Syafi'i yang lebih kuat, cara adil adalah menyamakan anak laki-laki dan perempuan.
 rujukan: R01-12
 ```

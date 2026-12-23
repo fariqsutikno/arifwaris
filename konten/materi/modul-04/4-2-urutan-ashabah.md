@@ -151,7 +151,7 @@ tingkat: menengah
 tanya: Dua saudara laki-laki kandung sama-sama berhak atas sisa. Bagaimana pembagiannya?
 * Rata per kepala | Tepat. Jika arah, derajat, dan kekuatan sama, ashabah berbagi rata.
 - Yang lebih tua dua kali lebih besar | Belum tepat. Usia bukan pembanding dalam urutan ini ([[#2]]).
-- Hanya yang tertua menerima | Belum tepat. Ketiganya sama dalam arah, derajat, dan kekuatan ([[#2]]).
+- Hanya yang tertua menerima | Belum tepat. Keduanya sama dalam arah, derajat, dan kekuatan ([[#2]]).
 - Masing-masing 1/6, sisanya ke baitul mal | Belum tepat. 1/6 adalah bagian saudara seibu; saudara kandung mengambil sisa dan berbagi rata.
 pembahasan: Jika arah, derajat, dan kekuatan sama, ashabah berbagi rata.
 rujukan: R05-3
