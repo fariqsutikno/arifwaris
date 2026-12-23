@@ -15,6 +15,7 @@ import { Tebal } from './Tebal';
 import { ID_KOLOM_PENGALI, KATA_HANGUS, isianDenganKolomDibuka, kolomSasaran, penandaXp, semuaKolomTabel, USAHA_SEBELUM_PETUNJUK } from '../tanggaBantuan';
 import { angka, angkaLatin, t } from '../terjemah';
 import { jenisDari } from '../checklist';
+import { bacaTanggaSoal, simpanTanggaSoal } from '../bantuanSoal';
 import { bacaIsianSoal, hapusIsianSoal, hitungTerisi, simpanIsianSoal } from '../isianSoal';
 import { LABEL_SEHARI } from '../konten/ahliWaris';
 import { ID_BARIS_MAUQUF, INDEKS_KONTRAS, nilaiSemuaKolom, petunjukKolom, PILIHAN_BAGIAN, putusanLatihan, type BarisSoal, type HasilNilai, type IsianTabel, type Jangkar, type KolomSoal, type KonteksPetunjuk, type ModeSoal, type PercobaanTabel, type TabelSoal } from '@waris/latihan';
@@ -115,10 +116,15 @@ export function TabelLatihan({ tabel, mode, jangkar, saatPercobaan, terbuka, ban
   }, [isian]); // eslint-disable-line react-hooks/exhaustive-deps
 
   // Tangga bantuan per percobaan: usaha, kolom yang petunjuknya dibuka, kolom yang jawabannya dibuka, dan kolom sasaran tangga.
-  const [dibuka, setDibuka] = useState<ReadonlySet<string>>(new Set());
-  const [usaha, setUsaha] = useState(0);
-  const [salah, setSalah] = useState(0);
-  const [tingkatPetunjuk, setTingkatPetunjuk] = useState<Record<string, 1 | 2>>({});
+  // Dipulihkan dari perangkat supaya muat ulang tidak mengembalikan tangga ke nol sementara isian kembali (LAT-006).
+  const tanggaAwal = useRef(kodeSoal ? bacaTanggaSoal(kodeSoal, revisiSoal) : undefined).current;
+  const [dibuka, setDibuka] = useState<ReadonlySet<string>>(() => new Set(tanggaAwal?.dibuka ?? []));
+  const [usaha, setUsaha] = useState(tanggaAwal?.usaha ?? 0);
+  const [salah, setSalah] = useState(tanggaAwal?.salah ?? 0);
+  const [tingkatPetunjuk, setTingkatPetunjuk] = useState<Record<string, 1 | 2>>(tanggaAwal?.tingkatPetunjuk ?? {});
+  useEffect(() => {
+    if (kodeSoal) simpanTanggaSoal(kodeSoal, { revisi: revisiSoal, usaha, salah, dibuka: [...dibuka], tingkatPetunjuk });
+  }, [usaha, salah, dibuka, tingkatPetunjuk]); // eslint-disable-line react-hooks/exhaustive-deps
   const [sasaran, setSasaran] = useState<string | null>(null);
   const [dialogBuka, setDialogBuka] = useState<string | 'semua' | null>(null);
 

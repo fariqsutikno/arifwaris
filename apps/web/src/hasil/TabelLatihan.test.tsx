@@ -126,6 +126,20 @@ describe('TabelLatihan — soal biasa', () => {
     expect(screen.getByRole('button', { name: 'Butuh petunjuk?' })).toBeTruthy();
   });
 
+  it('tangga bantuan bertahan saat dimuat ulang (LAT-006)', () => {
+    const bantuan = { konteks: KONTEKS_KOSONG, xp: { bobot: 20, masihAda: true, hangus: false }, saatPetunjuk, saatBukaKolom };
+    const tampil = () => render(<TabelLatihan tabel={tabel161} mode="latihan" jangkar={pilihJangkar(tabel161, () => 0)} terbuka={false}
+      saatPercobaan={saatPercobaan} bantuan={bantuan} kodeSoal="H-UJI" revisiSoal="r1" />);
+    const pertama = tampil();
+    pilih('Istri', '1/4');
+    periksa(); periksa();
+    expect(screen.getByRole('button', { name: 'Butuh petunjuk?' })).toBeTruthy();
+    pertama.unmount();
+    tampil();
+    periksa();
+    expect(screen.getByRole('button', { name: 'Butuh petunjuk?' })).toBeTruthy();
+  });
+
   it('petunjuk 1 lalu 2 tercatat per kolom; kartu satu aksi berikutnya; jawaban kolom dibuka setelah mengetik hangus', () => {
     tampilkanBantuan();
     pilih('Istri', '1/4');
