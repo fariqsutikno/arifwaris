@@ -1,28 +1,26 @@
-// Variasi sebutan orang seperti tag. {Nama} di teks = satu sebutan; rupanya diatur sebutan.css.
+// Variasi sebutan orang di dalam tooltip pohon. {Nama} di teks = satu sebutan; rupanya diatur sebutan.css.
 const cek = '<svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+const pensil = '<svg width="15" height="15" viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 13.5l.7-3L11 2.7l2.3 2.3-7.8 7.8z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>';
 const LAKI = ['Ahmad', 'Anak laki-laki'];
-const jk = nama => (LAKI.includes(nama) ? 'L' : 'P');
-const s = teks => teks.replace(/\{(.+?)\}/g, (_, nama) => `<button type="button" class="sebut" data-jk="${jk(nama)}" data-siapa="${nama}">${nama}</button>`);
+const s = teks => teks.replace(/\{(.+?)\}/g, (_, nama) => `<span class="sebut" data-jk="${LAKI.includes(nama) ? 'L' : 'P'}">${nama.replace(/\S+-\S+/g, '<span class="utuh">$&</span>')}</span>`);
+const polos = teks => teks.replace(/[{}]/g, '');
+const ORANG = [
+  ['Istri ke-2', 'Istri {Ahmad}', 'Wafat sesudah {Ahmad}', [['Harta {Ahmad}', 'ya', 'Diteruskan ke keluarganya']]],
+  ['Anak laki-laki', 'Anak {Ahmad} dari {Istri ke-1}', 'Masih hidup', [['Harta {Ahmad}', 'ya', ''], ['Harta {Istri ke-2}', 'tidak', 'Bukan ahli waris {Istri ke-2}']]],
+  ['Saudara laki-laki', 'Saudara kandung {Ahmad}', 'Masih hidup', [['Harta {Ahmad}', 'tidak', 'Terhalang {Anak laki-laki}'], ['Harta {Istri ke-2}', 'tidak', 'Bukan ahli waris {Istri ke-2}']]],
+];
 const VARIASI = [
-  ['A', 'Pill dengan lambang', 'Lambang L/P sama dengan di pohon, jadi orangnya langsung dikenali. Paling ramai kalau satu kalimat menyebut dua orang.'],
-  ['B', 'Pill dengan @', 'Paling mirip tag di WhatsApp. Tanda @ biasanya berarti akun, jadi ada yang bisa mengira orangnya diundang.'],
-  ['C', 'Pill polos', 'Jelas mana nama orang, tanpa hiasan tambahan. Tetap tenang di judul dan tooltip.'],
-  ['D', 'Garis titik-titik', 'Tanpa kotak. Paling sepi, tapi bedanya dengan teks biasa tipis.'],
+  ['A', 'Pill kecil', 'Semua nama orang jadi pill.', s],
+  ['B', 'Pill garis tepi', 'Tanpa warna latar, jadi lebih ringan.', s],
+  ['C', 'Pill kecil, judul harta polos', 'Pill hanya di hubungan, keadaan, dan alasan. "Harta Ahmad" tetap teks biasa karena perannya judul.', polos],
+  ['D', 'Lambang dan nama saja', 'Tanpa kotak. Paling sepi, tapi tidak lagi terasa seperti tag.', s],
 ];
 const SARAN = 'C';
-const POHON = [['Ibu', ''], ['Ahmad', 'mayit'], ['Istri ke-1', ''], ['Istri ke-2', 'wafat'], ['Anak laki-laki', '']];
-const orang = (nama, asal, keadaan, kelas = '') => `<li><span class="jk ${jk(nama)}">${jk(nama)}</span><span><b>${nama}</b>${asal ? `<small>${s(asal)}</small>` : ''}</span><span class="keadaan ${kelas}">${keadaan}</span></li>`;
-const layar = () => `<div class="layar"><div class="kartu">
-  <div><h3>${s('Keluarga {Istri ke-2}')}</h3><p class="kecil redup">${s('Bagiannya dari harta {Ahmad} diteruskan ke keluarganya.')}</p></div><hr>
-  <h4>${s('Sesudah {Ahmad} wafat, apakah {Istri ke-2} menikah lagi?')}</h4><div class="pil-jawab"><span>Ya</span><span>Tidak</span></div><hr>
-  <ul class="baris">${orang('Suami', 'suami {Istri ke-2}', 'masih hidup')}${orang('Anak laki-laki', 'dari {Istri ke-1}', 'masih hidup')}</ul></div>
-  <div class="samping"><div class="pohon2">${POHON.map(([nama, kelas]) => `<div class="${kelas}" data-kotak="${nama}">${nama}</div>`).join('')}</div>
-  <div class="tip"><header><b>Anak laki-laki</b></header><dl><dt>Hubungan</dt><dd>${s('Anak {Ahmad} dari {Istri ke-1}')}</dd><dt>Keadaan</dt><dd>Masih hidup</dd></dl>
-  <ul><li><i class="ya">${cek}</i><div><span>${s('Harta {Ahmad}')}</span><b>Mendapat bagian</b></div></li><li><i class="tidak"></i><div><span>${s('Harta {Istri ke-2}')}</span><b>Tidak mendapat bagian</b><span>${s('Bukan anak kandung {Istri ke-2}')}</span></div></li></ul></div></div></div>`;
+const tip = judulHarta => ([nama, hubungan, keadaan, harta]) => `<div class="tip"><header><b>${nama}</b></header><dl><dt>Hubungan</dt><dd>${s(hubungan)}</dd><dt>Keadaan</dt><dd>${s(keadaan)}</dd></dl>
+  <ul>${harta.map(([judul, status, sebab]) => `<li><i class="${status}">${status === 'ya' ? cek : ''}</i><div><span>${judulHarta(judul)}</span><b>${status === 'ya' ? 'Mendapat bagian' : 'Tidak mendapat bagian'}</b>${sebab ? `<span>${s(sebab)}</span>` : ''}</div></li>`).join('')}</ul><p class="kaki">${pensil}<span>Klik untuk mengubah</span></p></div>`;
 let pilihan = null;
-document.querySelector('main').innerHTML = `<header><h1>Sebutan orang seperti tag</h1><p class="redup">Arahkan kursor atau ketuk namanya: orangnya disorot di pohon. Di dalam tombol, nama tetap teks biasa.</p>
-  <div class="banding">${VARIASI.map(([huruf, nama]) => `<div class="v-${huruf}"><b>${huruf}. ${nama}</b><p>${s('Istri {Ahmad}, dan anak dari {Istri ke-1}')}</p></div>`).join('')}</div></header>`
-  + VARIASI.map(([huruf, nama, catatan]) => `<section class="variasi v-${huruf}" data-variasi="${huruf}"><div class="kepala-variasi"><div><h2>${huruf}. ${nama}</h2><p class="kecil redup">${huruf === SARAN ? '<b style="color:var(--ink)">Saran gue.</b> ' : ''}${catatan}</p></div><button type="button" class="pilih" data-pilih="${huruf}" aria-pressed="false" aria-label="Pilih ${huruf}">Pilih</button></div>${layar()}</section>`).join('');
+document.querySelector('main').innerHTML = `<header><h1>Nama orang di tooltip pohon</h1><p class="redup">Pill berlambang, ukurannya mengikuti teks di sekitarnya. Tiap variasi dicoba di tiga orang.</p></header>`
+  + VARIASI.map(([huruf, nama, catatan, judulHarta]) => `<section class="variasi v-${huruf}" data-variasi="${huruf}"><div class="kepala-variasi"><div><h2>${huruf}. ${nama}</h2><p class="kecil redup">${huruf === SARAN ? '<b style="color:var(--ink)">Saran gue.</b> ' : ''}${catatan}</p></div><button type="button" class="pilih" data-pilih="${huruf}" aria-label="Pilih ${huruf}">Pilih</button></div><div class="contoh-tip">${ORANG.map(tip(judulHarta)).join('')}</div></section>`).join('');
 const tampilkanPilihan = () => {
   document.querySelector('.bawah').innerHTML = `<span>Pilihanmu: <b>${pilihan ?? 'belum ada'}</b></span>`;
   document.querySelectorAll('[data-variasi]').forEach(satu => {
@@ -31,15 +29,8 @@ const tampilkanPilihan = () => {
     const tombol = satu.querySelector('.pilih'); tombol.textContent = ya ? 'Dipilih' : 'Pilih'; tombol.setAttribute('aria-pressed', ya);
   });
 };
-const sorot = sebut => {
-  document.querySelectorAll('.sorot').forEach(satu => satu.classList.remove('sorot'));
-  sebut?.closest('[data-variasi]')?.querySelector(`[data-kotak="${sebut.dataset.siapa}"]`)?.classList.add('sorot');
-};
 document.addEventListener('click', e => {
   const pilih = e.target.closest('[data-pilih]')?.dataset.pilih;
   if (pilih) { pilihan = pilihan === pilih ? null : pilih; tampilkanPilihan(); }
-  sorot(e.target.closest('.sebut'));
 });
-document.addEventListener('pointerover', e => { if (e.pointerType !== 'touch') sorot(e.target.closest('.sebut')); });
-document.addEventListener('focusin', e => sorot(e.target.closest('.sebut')));
 tampilkanPilihan();
