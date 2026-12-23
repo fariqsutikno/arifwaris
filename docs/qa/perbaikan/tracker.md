@@ -357,7 +357,8 @@ Format baris selesai: `- [x] Txxx ... — commit abc1234 · cek: #/rute langkah 
   Keputusan: Disetujui pemilik 2026-12-17. Dicek terhadap konten/materi di main (rombakan interaktif): temuan masih berlaku (kalimat >25 kata 33 vs 33, 5-1 ±3.380 kata, 'Bu Aminah' 6-3 dan 8-1 masih ada). Ditunda pemilik: materi dirombak oleh pemilik/GPT.
 - [x] T096a Jargon internal di pelajaran dan istilah baru 1-1 (BLJ-004, BLJ-003 sebagian)
   Selesai: e77d3468 · 'KB', '[SYF]', '[HNF]', 'Contoh KB' diganti 'kitab rujukan' dan nama madzhab di 4-3, 5-1, 13-2, 14-6, 12-3; 'dha'if' tak lagi istilah baru di 1-1.
-- [~] T096b 🧠 Sisa BLJ-003: tunda kalalah/fardhu kifayah di 1-1, istilah inkisar/ru'us/FPB/tabayun/wafq di 7-2, jembatan 'tanpa radd' vs 'dilengkapi radd' di 12-1 (butuh penulisan ulang isi)
+- [x] T096b 🧠 Sisa BLJ-003: tunda kalalah/fardhu kifayah di 1-1, istilah inkisar/ru'us/FPB/tabayun/wafq di 7-2, jembatan 'tanpa radd' vs 'dilengkapi radd' di 12-1 (butuh penulisan ulang isi)
+  Selesai: 793d9f07 · istilah 7-2 sudah diberi arti di T104b. Arti fardhu kifayah dan kalimat jembatan radd 12-1 perlu dicek pemilik.
   Keputusan: Disetujui pemilik 2026-12-17. Dicek terhadap konten/materi di main (rombakan interaktif): temuan masih berlaku (kalimat >25 kata 33 vs 33, 5-1 ±3.380 kata, 'Bu Aminah' 6-3 dan 8-1 masih ada). Ditunda pemilik: materi dirombak oleh pemilik/GPT.
 - [x] T097 Kode bagian di umpan balik kuis dan jawaban kuis inline hilang — BLJ-007, BLJ-009
   Selesai BLJ-007, BLJ-009: 9ac31ec0, 6f1b60e5 · tautan bagian di pelajaran dan pembahasan kuis kini 'bagian <judul>' (bukan '03'/'5d'); jawaban kuis inline tersimpan lewat catatLatihan dan dipulihkan saat halaman dibuka lagi · cek: #/belajar/<pelajaran> → jawab soal → muat ulang → pilihan dan pembahasan tetap. Diksi baru: belajar.lihat_bagian_judul, belajar.lihat_bagian_nomor.
