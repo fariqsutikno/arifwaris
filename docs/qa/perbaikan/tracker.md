@@ -552,7 +552,7 @@ Format baris selesai: `- [x] Txxx ... — commit abc1234 · cek: #/rute langkah 
   Sudah beres lewat T043 (HSL-042 punya ID sendiri): jebakan Tab + Esc/panah di document sudah ada (226bb6a3). Latar belum diberi inert (portal dialog), jebakan fokus cukup; tak ada perubahan baru.
 - [x] T301 Server daftar perangkat masuk (butir 13 daftar-pendek, pilihan a: daftar saja, multi-perangkat boleh) — commit ed462c28 · migrasi 20261221000009_perangkat_masuk.sql (daftar_perangkat_saya, keluarkan_perangkat, keluarkan_perangkat_lain atas auth.sessions, tanpa IP) + RepositoriAkun.bacaPerangkat/keluarkanPerangkat/keluarkanPerangkatLain. Belum diuji ke Postgres sungguhan (migrasi hanya file).
   Keputusan: Disetujui pemilik 2026-12-17 (pilihan a).
-- [~] T302 UI daftar perangkat di Profil (area Latihan/Profil, ditunda). Spec singkat: bagian "Perangkat yang sedang masuk" di ModalProfil; tiap baris = nama perangkat dari agenPengguna (mis. "Chrome di Android"), "Perangkat ini" untuk perangkatIni, "Aktif {waktu}", tautan teks "Keluarkan" (bukan tombol berbingkai) dengan konfirmasi ringan; tautan "Keluar dari semua perangkat lain" bila ada >1; memanggil repo.bacaPerangkat/keluarkanPerangkat/keluarkanPerangkatLain; setelah keluarkan, muat ulang daftar. Teks lewat diksi.
+- [x] T302 Daftar perangkat di pengaturan akun (akun/PerangkatSaya.tsx, daftar saja; multi-perangkat boleh) — commit 858849e3 · cek: masuk akun → Profil → pengaturan akun: 'Perangkat yang sedang masuk'. 👀 belum dilihat di layar (butuh masuk akun; migrasi perangkat_masuk 20261221000009 harus sudah diterapkan). 10 kunci diksi profil.perangkat_* perlu diterbitkan ke DB (T282).
 
 ## Gelombang 3: Visual dan gaya Logivo
 
@@ -978,7 +978,7 @@ Format baris selesai: `- [x] Txxx ... — commit abc1234 · cek: #/rute langkah 
   Keputusan: Disetujui pemilik 2026-12-17: kasus tersimpan ganda pakai yang terbaru; salinan lama hanya disembunyikan, tidak dihapus di server; area Profil jangan disentuh.
   Keputusan: Perlu pemilik (perilaku sinkron + teks UI baru, jangan diubah diam-diam). SEC-041: kasus identik beda id disatukan; mana yang dipertahankan (usul: yang disimpanPada terbaru) dan apakah salinan lain dihapus juga di server atau hanya disembunyikan? SEC-040: gabung per kolom (judul dari yang terbaru, kasus dari yang terbaru) atau tanyakan pengguna? SEC-042: tampilkan 'n perubahan tak terkirim' di Profil (kalimat baru lewat diksi:tambah; setuju usul teks 'N perubahan belum terkirim. Coba lagi saat tersambung.')?
   Selesai SEC-041: c6bde0c4 · cek: Kasusmu: dua kasus tersimpan identik (isi+judul) beda id → hanya yang terbaru tampil; barisnya tetap di penyimpanan dan server. Hapus yang tampil tak menghapus salinan tersembunyi (bisa muncul lagi). SEC-040 (gabung per kolom) dan SEC-042 (teks 'N perubahan belum terkirim' di Profil) tidak dikerjakan: SEC-042 [p] karena area Profil.
-- [ ] T248b Teks "N perubahan belum terkirim. Coba lagi saat tersambung." di Profil (antrean.ts) — SEC-042
+- [~] T248b Teks "N perubahan belum terkirim. Coba lagi saat tersambung." di Profil (antrean.ts) — SEC-042
   Ditunda: area Profil tidak boleh disentuh sesi ini; kalimat diusulkan di T248 (disetujui pemilik 2026-12-17 untuk SEC-041 saja). Tampilkan jumlah bergantung bacaAntrean().length.
 - [x] T249 sinkron.ts:23-24 akun berbeda tanpa keluar — SEC-043
   Keputusan: Disetujui pemilik 2026-12-17: peringatan "Ada N perubahan akun sebelumnya yang belum terkirim. Bila lanjut, perubahan itu hilang." dengan Lanjut masuk / Batal (pola Dialog T161).
