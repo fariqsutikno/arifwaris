@@ -87,7 +87,7 @@ Jika baitul mal tegak dengan pengelolaan yang semestinya, harta diarahkan ke bai
 
 ## Kembali kepada cucu Pak Hasan
 
-Jika syarat pewarisan dzawil arham terpenuhi dan cucu itu satu-satunya kerabat yang berhak, ia memperoleh seluruh harta. Perantaranya ialah anak perempuan pewaris. Bagian pasti perantara dilengkapi dengan radd; jangan berhenti pada setengah harta. Jika ada ibu pewaris yang menerima radd, pembahasan dzawil arham belum dibuka.
+Jika syarat pewarisan dzawil arham terpenuhi dan cucu itu satu-satunya kerabat yang berhak, ia memperoleh seluruh harta. Perantaranya ialah anak perempuan pewaris. Syarat “tanpa penerima radd” tadi berbicara tentang ahli waris nyata yang masih hidup. Radd di sini lain. Setelah tanzil, cucu menempati posisi anak perempuan, sehingga bagian setengah milik perantara itu dilengkapi dengan radd. Jadi jangan berhenti pada setengah harta. Jika ada ibu pewaris yang menerima radd, pembahasan dzawil arham belum dibuka.
 
 ## Perhatikan keputusan di Lab
 

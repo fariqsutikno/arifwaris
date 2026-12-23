@@ -83,13 +83,13 @@ Bagian para ahli waris mempunyai dasar dalam Al-Qur’an. Tiga ayat dalam Surah 
 |---|---|---|
 | An-Nisa’ 11 | يُوصِيكُمُ ٱللَّهُ فِىٓ أَوْلَـٰدِكُمْ | Anak dan orang tua |
 | An-Nisa’ 12 | وَلَكُمْ نِصْفُ مَا تَرَكَ أَزْوَٰجُكُمْ | Suami, istri, dan saudara seibu |
-| An-Nisa’ 176 | يَسْتَفْتُونَكَ قُلِ ٱللَّهُ يُفْتِيكُمْ فِى ٱلْكَلَـٰلَةِ | Saudara kandung atau sebapak dalam keadaan [[kalalah]], yakni pewaris tidak meninggalkan anak dan ayah |
+| An-Nisa’ 176 | يَسْتَفْتُونَكَ قُلِ ٱللَّهُ يُفْتِيكُمْ فِى ٱلْكَلَـٰلَةِ | Saudara kandung atau sebapak, ketika pewaris tidak meninggalkan anak dan ayah |
 
 ```ingat
 judul: Cara mengingat tiga ayat
 - 11 | anak dan orang tua
 - 12 | pasangan dan saudara seibu
-- 176 | saudara kandung atau sebapak saat kalalah
+- 176 | saudara kandung atau sebapak saat tanpa anak dan ayah
 ```
 
 Saudara pada ayat 12 adalah saudara **seibu**. Ia perlu dibedakan dari saudara kandung atau sebapak pada ayat 176 karena ketentuan bagiannya berbeda. Rinciannya ada di [[>3-4-saudara-saudari]].
@@ -100,7 +100,7 @@ tingkat: dasar
 tanya: Seorang perempuan wafat meninggalkan suami. Ayat mana yang menjadi pokok bagian suami?
 - An-Nisa’ 11 | Belum tepat. Ayat 11 membahas anak dan orang tua.
 * An-Nisa’ 12 | Tepat. Ayat 12 membahas suami, istri, dan saudara seibu.
-- An-Nisa’ 176 | Belum tepat. Ayat 176 membahas saudara kandung atau sebapak saat kalalah.
+- An-Nisa’ 176 | Belum tepat. Ayat 176 membahas saudara kandung atau sebapak ketika tidak ada anak dan ayah.
 pembahasan: Pasangan (suami dan istri) dibahas dalam An-Nisa’ 12.
 rujukan: R01-2
 ```
@@ -173,7 +173,7 @@ tanya: Bayangkan dalam keluarga besarmu tidak ada satu orang pun yang paham fara
 jawab: Harta dibagi menurut perkiraan atau kesepakatan seadanya, seperti usul "bagi dua" tadi, dan ada ahli waris yang tidak menerima haknya. Karena itulah ilmu ini harus ada yang menguasai.
 ```
 
-Aturan pembagian tadi perlu dipahami agar setiap ahli waris menerima haknya. Karena itu, hukum mempelajari faraidh adalah *fardhu kifayah*.
+Aturan pembagian tadi perlu dipahami agar setiap ahli waris menerima haknya. Karena itu, hukum mempelajari faraidh adalah *fardhu kifayah*: kewajiban bersama yang gugur dari semua orang bila sudah ada yang menunaikannya dengan cukup.
 
 ```lipat
 judul: Bagaimana dengan riwayat “Pelajarilah faraidh”?
