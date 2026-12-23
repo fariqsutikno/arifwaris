@@ -33,6 +33,8 @@ interface Props {
   bisaHapus?: boolean;
   /** Sebutan pengganti label dari kunci peran, misalnya "Paman kandung ayah" di bagian saudara kakek. */
   sebutan?: string;
+  /** Membuka kartu pertanyaan lanjutan; tanpa ini catatan hilang/cerai tanpa tautan. */
+  keLanjutan?: () => void;
 }
 
 /** Kunci diksi harus literal (dicek tes diksi), jadi label tiap keadaan ditulis eksplisit. */
@@ -47,7 +49,7 @@ const ARTI_KEADAAN: Partial<Record<PilihanKeadaan, () => string>> = {
 /** Peran yang hanya satu per orang (Ayah, Suami, …) tidak diberi nomor. */
 const adalahPeranTunggal = (kunci: KunciAhliWaris) => jenisDari(kunci)?.maksimal === 1;
 
-export function BarisOrang({ kasus, id, kunci, milik, ubah, tandaiKurang, disorot, bisaHapus = true, sebutan }: Props) {
+export function BarisOrang({ kasus, id, kunci, milik, ubah, tandaiKurang, disorot, bisaHapus = true, sebutan, keLanjutan }: Props) {
   const idLabel = useId();
   const [akanHapus, setAkanHapus] = useState(false);
   const orang = kasus.graf.orang[id];
@@ -102,7 +104,8 @@ export function BarisOrang({ kasus, id, kunci, milik, ubah, tandaiKurang, disoro
           <p className="kecil redup">{t('hitung.kanvas.kelamin_belum_jelas_alasan')}</p>
         </>}
         {diaturDiLanjutan
-          ? <p className="kecil redup">{terpilih === 'hilang' ? t('hitung.kanvas.catatan_hilang') : t('hitung.kanvas.catatan_cerai')}</p>
+          ? <p className="kecil redup">{terpilih === 'hilang' ? t('hitung.kanvas.ditandai_hilang') : t('hitung.kanvas.ditandai_cerai')}{' '}
+            {keLanjutan && <button type="button" className="tautan" onClick={keLanjutan}>{t('hitung.kanvas.ubah_di_lanjutan')}</button>}</p>
           : <LanjutanBaris kasus={kasus} id={id} milik={milik} terpilih={terpilih} ubah={ubah} />}
         {calonHamil && <PertanyaanHamil kasus={kasus} idMayit={milik} ubah={ubah} kartu={id} />}
         {alasan && <span className="salah" id={`${idLabel}-salah`}>{alasan}</span>}

@@ -37508,6 +37508,34 @@
    "id": "Bagian yang dipersengketakan ditahan sampai urutannya diingat atau para ahli waris berdamai.",
    "ar": null,
    "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.kanvas.pengantar_mafqud",
+   "halaman": "hitung",
+   "id": "Karena {nama} belum diketahui hidup atau wafat, aplikasi menghitung dua kemungkinan. Untuk kemungkinan ia sudah wafat, kami perlu tahu apakah orang berikut masih hidup saat {pewaris} wafat.",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.kanvas.ditandai_hilang",
+   "halaman": "hitung",
+   "id": "Ditandai hilang tanpa kabar.",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.kanvas.ditandai_cerai",
+   "halaman": "hitung",
+   "id": "Ditandai sudah dicerai almarhum.",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.kanvas.ubah_di_lanjutan",
+   "halaman": "hitung",
+   "id": "Ubah di pertanyaan lanjutan",
+   "ar": null,
+   "versiTerbit": 873
   }
  ]
 }

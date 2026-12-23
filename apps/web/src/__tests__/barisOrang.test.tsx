@@ -78,6 +78,16 @@ describe('BarisOrang dan PenghitungOrang (spec kanvas 5.3, 5.4)', () => {
     expect(within(baris).getByText(/Ditandai sudah dicerai almarhum/)).toBeTruthy();
   });
 
+  it('catatan hilang memuat tautan ke pertanyaan lanjutan (LAB-049)', () => {
+    let { kasus, id } = tambah(kasusBaru('L'), 'PEWARIS', 'ISTRI');
+    kasus = pilihKeadaan(kasus, id, 'hilang', 'PEWARIS');
+    kasus = jawabLanjutan(kasus, id, 'PEWARIS', { jenis: 'putusan', ada: false });
+    let dibuka = false;
+    render(<BarisOrang kasus={kasus} id={id} kunci="ISTRI" milik="PEWARIS" ubah={() => {}} tandaiKurang={false} disorot={false} keLanjutan={() => { dibuka = true; }} />);
+    fireEvent.click(screen.getByRole('button', { name: 'Ubah di pertanyaan lanjutan' }));
+    expect(dibuka).toBe(true);
+  });
+
   it('Sudah wafat: dua tahun menampilkan "Berarti sebelum"; tanpa tahun menampilkan pilihan Sebelum/Sesudah; tahun hanya lewat tautan "Ingat tahunnya?"', () => {
     let kasus = kasusBaru('L');
     kasus = aturTahunWafat(kasus, 'PEWARIS', { tahun: 1975, kiraKira: false });

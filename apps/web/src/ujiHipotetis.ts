@@ -13,8 +13,25 @@ type HasilMunasakhatOk = Extract<ReturnType<typeof hitungMunasakhat>, { status: 
 const tidakBisaDiuji = (kasus: Kasus) => adaBelumPasti(kasus)
   || Object.values(kasus.graf.orang).some(orang => !orang.penghubung && orang.statusHidup === 'tidakDiketahui');
 
+/** Lebih dari ini, kombinasi taqdir mafqud tidak diuji satu per satu (tetap tanya, aman). */
+const BATAS_MAFQUD_DIUJI = 3;
+
+/**
+ * [R13-8] mafqud dihitung dalam dua taqdir (hidup, wafat): posisi berpengaruh bila menerima di salah satunya. Jadi kerabat yang hanya
+ * naik saat si mafqud wafat tetap ditanya, dan yang tidak menerima di taqdir mana pun tidak (LAB-044). Hajb tetap diputuskan engine.
+ */
+function duniaMafqud(kasus: Kasus): Kasus[] | null {
+  const mafqud = Object.values(kasus.graf.orang).filter(orang => orang.statusHidup === 'mafqud').map(orang => orang.id);
+  const lainBelumPasti = Object.values(kasus.graf.orang).some(orang => orang.statusHidup === 'dalamKandungan' || !!orang.khuntsa);
+  if (mafqud.length === 0 || lainBelumPasti || mafqud.length > BATAS_MAFQUD_DIUJI) return null;
+  return mafqud.reduce<Kasus[]>((daftar, idMafqud) => daftar.flatMap(dunia => (['hidup', 'wafat'] as const).map(statusHidup =>
+    ({ ...dunia, graf: { ...dunia.graf, orang: { ...dunia.graf.orang, [idMafqud]: { ...dunia.graf.orang[idMafqud]!, statusHidup } } } }))), [kasus]);
+}
+
 /** Apakah `id` menerima saham. Bila `mayitKonteks` punya sisa yang keluar ke dzawil arham, kerabat jauhnya dianggap berpengaruh. */
 export function menerima(kasus: Kasus, id: IdOrang, mayitKonteks?: IdOrang): boolean {
+  const dunia = duniaMafqud(kasus);
+  if (dunia) return dunia.some(satu => menerima(satu, id, mayitKonteks));
   if (tidakBisaDiuji(kasus)) return true;
   try {
     if (kasus.urutanWafat.length === 0) {

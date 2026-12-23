@@ -7,7 +7,7 @@ import type { IdOrang } from '@waris/engine';
 import type { Kasus } from '../../kasus';
 import { namaSingkat } from '../../keadaanOrang';
 import { BAGIAN_YA_TIDAK, dampakAdaKeTidak, jawabAdaTidak, tambahBaris } from '../../isianBagian';
-import { anggotaBagian, awalCabang, bagianDijawab, bagianDilewati, bagianLengkap, daftarBagian, type Bagian, type BagianDilewati } from '../../kelompok';
+import { anggotaBagian, awalCabang, bagianDijawab, bagianDilewati, bagianLengkap, daftarBagian, mafqudPenyebab, type Bagian, type BagianDilewati } from '../../kelompok';
 import { judulBagian, judulPendek, pertanyaanBagian, pesanKekurangan, ringkasanBagian } from '../../ringkasanBagian';
 import { t } from '../../terjemah';
 import { DialogKonfirmasi } from '../../ui/Dialog';
@@ -134,7 +134,7 @@ export function KanvasKeluarga({ kasus, ubah, tandaiKurang, fokusBagian, fokusOr
         ? <Fragment key={bagian.id}>
           {aktif.jenis === 'kamu' && <PertanyaanLanjutan kasus={kasus} ubah={ubah} />}
           <KartuBagian label={judulBagian(kasus, aktif)} pertanyaan={pertanyaanBagian(kasus, aktif)} masuk={animasiMasuk}
-            pengantar={aktif.jenis === 'kamu' ? t('hitung.kanvas.keterangan_kamu') : awalCabang(kasus, aktif) ? t('hitung.kanvas.pengantar_cabang', { almarhum: namaSingkat(kasus, aktif.milik), pewaris: namaSingkat(kasus, kasus.graf.idPewaris) }) : undefined}
+            pengantar={aktif.jenis === 'kamu' ? t('hitung.kanvas.keterangan_kamu') : awalCabang(kasus, aktif) ? t('hitung.kanvas.pengantar_cabang', { almarhum: namaSingkat(kasus, aktif.milik), pewaris: namaSingkat(kasus, kasus.graf.idPewaris) }) : pengantarMafqud(kasus, aktif)}
             judulRef={judulRef} lengkap={lengkap} tandai={tandaiLokal || (tandaiKurang && !lengkap)} pesanKurang={lengkap ? '' : ya && adalahYaTidak && anggotaBagian(kasus, aktif).length === 0 ? t('hitung.kanvas.kurang_isi_jumlah') : pesanKekurangan(kasus, aktif)}
             labelLanjut={berikutnya ? t('hitung.kanvas.lanjut_ke', { bagian: judulPendek(kasus, berikutnya) }) : t('hitung.kanvas.selesai_ke_periksa')}
             saatLanjut={lanjut}>
@@ -142,7 +142,8 @@ export function KanvasKeluarga({ kasus, ubah, tandaiKurang, fokusBagian, fokusOr
               <YaTidak ya={ya} tidak={anggotaBagian(kasus, aktif).length === 0 && bagianDijawab(kasus, aktif)} tandai={tandaiLokal || tandaiKurang}
                 saatYa={() => jawabYa(aktif)} saatTidak={() => saatPilihTidak(aktif)} />
             )}
-            <BagianKeluarga kasus={kasus} bagian={aktif} ubah={ubah} ya={ya} disorot={disorot} tandaiKurang={tandaiLokal || (tandaiKurang && !lengkap)} />
+            <BagianKeluarga kasus={kasus} bagian={aktif} ubah={ubah} ya={ya} disorot={disorot} tandaiKurang={tandaiLokal || (tandaiKurang && !lengkap)}
+              keLanjutan={() => pindahKe('kamu')} />
             {aktif.jenis === 'anak' && bagianDilewati(kasus).filter(satu => satu.milik === aktif.milik).map(satu => (
               <KenapaTidakDitanya key={`${satu.jenis}:${satu.sebab ?? ''}`} dilewati={satu} kasus={kasus}
                 sudahTetapIsi={satu.jenis !== 'anakDariWafat' && tambahan.some(lain => lain.bagian.id === bagianTambahan(satu).id)} saatTetapIsi={() => tetapIsi(satu)}
@@ -187,4 +188,10 @@ function gabungTambahan(daftar: Bagian[], tambahan: Tambahan[]): Bagian[] {
     const akhir = hasil.reduce((indeks, satu, urutan) => (satu.milik === setelah && satu.jenis !== 'urutan' && satu.jenis !== 'kamu' ? urutan : indeks), -1);
     return [...hasil.slice(0, akhir + 1), bagian, ...hasil.slice(akhir + 1)];
   }, daftar);
+}
+
+/** [R13-8] Bagian yang hanya ditanya untuk taqdir "orang hilang itu sudah wafat" diberi pengantar dua kemungkinan (LAB-044). */
+function pengantarMafqud(kasus: Kasus, bagian: Bagian): string | undefined {
+  const idMafqud = mafqudPenyebab(kasus, bagian);
+  return idMafqud ? t('hitung.kanvas.pengantar_mafqud', { nama: namaSingkat(kasus, idMafqud), pewaris: namaSingkat(kasus, kasus.graf.idPewaris) }) : undefined;
 }

@@ -278,3 +278,16 @@ export function bagianDilewati(kasus: Kasus): BagianDilewati[] {
   }
   return dilewati;
 }
+
+/**
+ * [R13-8] Orang hilang (mafqud) yang membuat bagian ini ditanya: tanpa taqdir "ia sudah wafat", bagian itu tidak muncul.
+ * Untuk kalimat pengantar "aplikasi menghitung dua kemungkinan" (LAB-044); null bila bagian tampil karena sebab lain.
+ */
+export function mafqudPenyebab(kasus: Kasus, bagian: Bagian): IdOrang | null {
+  if (bagian.jenis !== 'kakekNenek' && bagian.jenis !== 'saudara' && bagian.jenis !== 'jauh' && bagian.jenis !== 'saudaraKakek') return null;
+  const mafqud = Object.values(kasus.graf.orang).filter(orang => orang.statusHidup === 'mafqud').map(orang => orang.id);
+  return mafqud.find(id => {
+    const hidup = { ...kasus, graf: { ...kasus.graf, orang: { ...kasus.graf.orang, [id]: { ...kasus.graf.orang[id]!, statusHidup: 'hidup' as const } } } };
+    return !daftarBagian(hidup).some(lain => lain.id === bagian.id);
+  }) ?? null;
+}

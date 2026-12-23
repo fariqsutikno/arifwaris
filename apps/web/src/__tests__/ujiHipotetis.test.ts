@@ -3,6 +3,7 @@ import { ubahOrang } from '../checklist';
 import { menerima, posisiPerluDitanya, urutanBerpengaruh } from '../ujiHipotetis';
 import { keluargaBudi, keluargaKarto, tambah } from './fixtures/kanvas';
 import { kasusBaru } from '../kasus';
+import { buatBagian, mafqudPenyebab } from '../kelompok';
 
 describe('ujiHipotetis (spec kanvas 9.3)', () => {
   it('graf contoh: anak Karto beribu Sumi, Andi & Sari menerima di akhir', () => {
@@ -40,6 +41,24 @@ describe('ujiHipotetis (spec kanvas 9.3)', () => {
     const { kasus, budi } = keluargaKarto();
     const ragu = { ...kasus, graf: ubahOrang(kasus.graf, budi, { statusHidup: 'tidakDiketahui' }) };
     expect(posisiPerluDitanya(ragu, 'PEWARIS', 'SAUDARA_KANDUNG')).toBe(true);
+  });
+
+  it('Ayah hilang (mafqud): kakek ditanya karena naik saat Ayah dianggap wafat; nenek dari ibu tidak, ibu hidup [R13-8] (LAB-044)', () => {
+    let r = tambah(kasusBaru('L'), 'PEWARIS', 'AYAH', { statusHidup: 'mafqud' });
+    r = tambah(r.kasus, 'PEWARIS', 'IBU');
+    r = tambah(r.kasus, 'PEWARIS', 'ANAK_PR');
+    expect(posisiPerluDitanya(r.kasus, 'PEWARIS', 'KAKEK')).toBe(true);
+    expect(posisiPerluDitanya(r.kasus, 'PEWARIS', 'NENEK_DARI_IBU')).toBe(false);
+  });
+
+  it('pengantar dua kemungkinan hanya di bagian yang muncul karena orang hilang (LAB-044)', () => {
+    let r = tambah(kasusBaru('L'), 'PEWARIS', 'AYAH', { statusHidup: 'mafqud' });
+    const ayah = r.id;
+    r = tambah(r.kasus, 'PEWARIS', 'IBU');
+    r = tambah(r.kasus, 'PEWARIS', 'ANAK_PR');
+    const kasus = { ...r.kasus, kelompokDijawab: { PEWARIS: ['pasangan', 'anak', 'orangTua'] as const } } as typeof r.kasus;
+    expect(mafqudPenyebab(kasus, buatBagian('kakekNenek', 'PEWARIS'))).toBe(ayah);
+    expect(mafqudPenyebab(kasus, buatBagian('anak', 'PEWARIS'))).toBeNull();
   });
 
   it('urutan Sumi–Budi berpengaruh (fixture A vs A2)', () => {
