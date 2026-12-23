@@ -115,6 +115,10 @@ Ibu atau ayahnya ditanya hanya bila jawabannya memengaruhi hasil, yaitu saat ana
 **[Pemilik]** Nama tidak wajib. Ajakan "Beri nama" muncul di samping sebutan hanya bila rancu: dua orang bersebutan sama, atau orang
 yang akan punya kartu sendiri. Kalau dilewati, dipakai sebutan jelas ("Istri ke-2"). Sebutannya sama di kartu, pohon, dan hasil.
 
+Aplikasi sekarang menulis "Istri kedua" di kalimat dan "Istri 2" di kotak pohon (HSL-193). Keduanya menjadi "Istri ke-2", dan saudara yang
+sudah wafat ikut dinomori supaya nomornya tidak bergeser. Sembilan uji di `batchB`, `hasilKasusKhusus`, dan `pohonKeluargaBesar`
+memeriksa sebutan lama dan perlu diperbarui.
+
 ### 4.7 Pesan kekurangan
 
 | Tempat | Isinya | Contoh |
@@ -198,10 +202,10 @@ menyebut jumlah orangnya, dan "ada yang belum lengkap" bila perlu.
 
 ### 7.3 Hasil uji keluarga ekstrem
 
-| Keluarga | Orang | Pohon kecil | Pohon lengkap di laptop |
+| Keluarga | Orang | Pohon kecil di HP (390 px) | Pohon lengkap di laptop |
 |---|---|---|---|
-| Besar tapi wajar | 26 | 9 kotak | Utuh tanpa dilipat |
-| Dua istri, tiga generasi | 54 | 10 kotak | Dilipat, dibuka per kelompok |
+| Besar tapi wajar | 26 | 8 kotak | Utuh tanpa dilipat |
+| Dua istri, tiga generasi | 54 | 9 kotak | Dilipat, dibuka per kelompok |
 | Empat istri, ayah menikah lagi | 87 | 8 kotak | Dilipat, dibuka per kelompok |
 | Nyaris mustahil | 143 | 8 kotak | Dilipat, dibuka per kelompok |
 
