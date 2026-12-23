@@ -54,9 +54,21 @@ Tidak masuk antrean di atas.
 | Jalur 7: verifikasi madzhab | ⏸ selesai | Persetujuan `docs/laporan-verifikasi-konten.md` |
 | G4: materi dan bank soal | 🔵 | 1,18 juta soal hitung sudah di produksi; soal pilihan ganda bank belum didorong. Isi pelajaran ditinjau tim |
 | G5: **AMIN** | 🔵 sudah di produksi | Mutu jawaban belum sesuai harapan. Kumpulkan 15-20 contoh jawaban buruk, lalu perbaiki (`amin-progres.md`) |
-| G6: ujian dan keterlibatan | 🔵 sebagian | Sudah di `main`: soal hari ini, level, profil, lencana, riwayat. Sisa: mode Ujian, kemahiran, soal serupa (perlu dicocokkan dengan `05-ujian-dan-keterlibatan.md`) |
+| G6: ujian dan keterlibatan | 🔵 sebagian besar | Sudah di `main`: mode ujian kuis pilihan ganda, penguasaan per bab, soal hari ini (termasuk soal serupa), level, profil, lencana, riwayat. Sisa utama: mode ujian untuk **soal hitung** (mockup dulu). Butir kecil lain dicocokkan dengan `05-ujian-dan-keterlibatan.md` |
 | G7: **kelas** | ⬜ 18-30 hari | Syarat: DPIA, keputusan usia dan region |
 | G8: SaaS | ⬜ 20-30 hari | Uji harga ke dosen dulu; mode cerita AI paling akhir |
+
+### Arti tiap tahap
+
+| Tahap | Kalau sudah jadi |
+|---|---|
+| G4 materi dan soal | Tiap bab punya pelajaran yang sudah ditinjau, soal hitung, dan soal konsep yang cukup |
+| G5 AMIN | Pengguna bertanya "ini maksudnya apa?", dijawab benar, sesuai madzhab, dan bersumber |
+| G6 ujian | Pengguna mengisi seluruh soal hitung tanpa bantuan, menekan Kirim, baru melihat nilai dan letak salahnya |
+| G7 kelas | Dosen membuat kelas, mahasiswa gabung dengan kode, dosen memberi tugas dan melihat nilai |
+| G8 SaaS | Kampus berlangganan: akun lembaga, paket dan batas, pembayaran, statistik, layanan keluhan. Bisa dilewati bila aplikasi tetap gratis |
+
+G4 sampai G6 melengkapi belajar mandiri. G7 menambah dosen. G8 menjual G7, jadi menunggu kelas dipakai minimal satu dosen.
 
 ## Yang menunggu keputusanmu
 
