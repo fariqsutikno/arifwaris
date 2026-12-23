@@ -50,7 +50,7 @@ penutup: Dugaan keluarga **bukan** dasar mengubah hak seseorang.
 
 ## Jika orang tersebut menjadi pewaris
 
-Menurut Syafi’i, harta orang yang mati dalam kemurtadannya menjadi fai’ untuk baitul mal. Jangan menggunakan daftar ahli waris muslimnya untuk membagi harta tersebut seperti kasus seorang muslim yang wafat.
+Menurut Syafi'i, harta orang yang mati dalam kemurtadannya menjadi fai’ untuk baitul mal. Jangan menggunakan daftar ahli waris muslimnya untuk membagi harta tersebut seperti kasus seorang muslim yang wafat.
 
 ```matriks
 kolom: Murtad sebagai ahli waris | Murtad sebagai pewaris
@@ -60,7 +60,7 @@ Yang dilakukan sistem | Dikeluarkan pada tahap penghalang | Tidak dibagi lewat d
 
 ```lipat
 judul: Pendapat Abu Hanifah tentang harta yang diperoleh saat masih Islam
-Abu Hanifah mempunyai pendapat berbeda mengenai harta yang diperoleh ketika masih Islam. Perbedaan itu tidak boleh dipakai sebagai hasil Syafi’i. Sebut posisi madzhab sebelum menjelaskan arah hartanya, sebab pokok persoalannya bukan sekadar perubahan penyebut.
+Abu Hanifah mempunyai pendapat berbeda mengenai harta yang diperoleh ketika masih Islam. Perbedaan itu tidak boleh dipakai sebagai hasil Syafi'i. Sebut posisi madzhab sebelum menjelaskan arah hartanya, sebab pokok persoalannya bukan sekadar perubahan penyebut.
 ```
 
 ```soal
@@ -87,7 +87,7 @@ Seorang saudara kandung muslim yang gugur karena anak laki-laki tetap mempunyai 
 ```cara-berpikir
 judul: Urutan memeriksa orang yang disebut murtad
 Apakah ada putusan resmi tentang statusnya? -> bila belum, kembalikan sebagai perlu diselesaikan, jangan hitung berdasar dugaan
-Ia ahli waris atau pewaris? -> ahli waris: dikeluarkan; pewaris: harta ke baitul mal menurut Syafi’i
+Ia ahli waris atau pewaris? -> ahli waris: dikeluarkan; pewaris: harta ke baitul mal menurut Syafi'i
 Madzhab mana yang dipakai? -> sebut posisinya sebelum menjelaskan arah harta
 Setelah dikeluarkan, siapa yang tersisa? -> baru hitung dengan alur biasa
 ```
@@ -129,11 +129,11 @@ rujukan: R13-13
 ```soal
 kode: K-15.1-2
 tingkat: dasar
-tanya: Menurut Syafi’i, harta orang yang mati dalam kemurtadannya diarahkan ke mana?
+tanya: Menurut Syafi'i, harta orang yang mati dalam kemurtadannya diarahkan ke mana?
 * Fai’ untuk baitul mal | Tepat. Harta itu tidak dibagi sebagai warisan.
-- Selalu dibagi kepada anak muslimnya | Belum tepat. Itu bukan posisi Syafi’i yang dibahas. Lihat [[#2]].
+- Selalu dibagi kepada anak muslimnya | Belum tepat. Itu bukan posisi Syafi'i yang dibahas. Lihat [[#2]].
 - Selalu diberikan kepada saudara tertua | Belum tepat. Usia tertua tidak menjadi dasar pembagian. Lihat [[#3]].
-pembahasan: Menurut Syafi’i, harta orang yang mati dalam kemurtadannya menjadi fai’ untuk baitul mal.
+pembahasan: Menurut Syafi'i, harta orang yang mati dalam kemurtadannya menjadi fai’ untuk baitul mal.
 rujukan: R13-13
 ```
 
@@ -153,6 +153,6 @@ rujukan: R13-13
 Status dipastikan dulu, baru menghitung.
 
 - Murtad tidak mewarisi siapa pun.
-- Menurut Syafi’i, hartanya menjadi fai’ untuk baitul mal.
+- Menurut Syafi'i, hartanya menjadi fai’ untuk baitul mal.
 
 Pertanyaan berikutnya dilanjutkan pada [[>15-2-lian-dan-zina]].

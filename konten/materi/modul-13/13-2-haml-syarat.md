@@ -64,7 +64,7 @@ penutup: Bukti mendahului hitungan: **kalkulasi tidak menggantikan bukti** kelah
 
 Jika lahir hidup kurang dari enam bulan setelah wafat pewaris, keberadaannya saat wafat dapat ditetapkan menurut ketentuan bab ini. Jika kelahiran masih dalam batas maksimal kehamilan, diperlukan syarat ibu tidak digauli dan tidak menjadi pasangan pihak lain sejak wafat sampai melahirkan.
 
-Batas maksimal kehamilan menurut Syafi’i dalam sumber yang digunakan adalah empat tahun. Angka itu ialah batas pembahasan fikih ini, bukan pernyataan bahwa setiap kelahiran dalam empat tahun otomatis memenuhi syarat. Keadaan ibu dan bukti keberadaan janin tetap harus diperiksa.
+Batas maksimal kehamilan menurut Syafi'i dalam sumber yang digunakan adalah empat tahun. Angka itu ialah batas pembahasan fikih ini, bukan pernyataan bahwa setiap kelahiran dalam empat tahun otomatis memenuhi syarat. Keadaan ibu dan bukti keberadaan janin tetap harus diperiksa.
 
 | Janin lahir hidup | Cara keberadaannya saat wafat dibuktikan |
 |---|---|
@@ -89,7 +89,7 @@ Batas minimal enam bulan disepakati. Untuk batas maksimal, madzhab Syafi'i memak
 
 ## Menunggu atau membayar bagian yang pasti
 
-Jika para ahli waris rela, menunggu kelahiran lebih utama karena pembagian dapat diselesaikan sekali. Jika mereka menuntut pembagian, posisi Syafi’i membolehkan pembayaran bagian yang sudah pasti sambil menahan bagian yang diragukan.
+Jika para ahli waris rela, menunggu kelahiran lebih utama karena pembagian dapat diselesaikan sekali. Jika mereka menuntut pembagian, posisi Syafi'i membolehkan pembayaran bagian yang sudah pasti sambil menahan bagian yang diragukan.
 
 Istri yang hamil bersama anak laki-laki pewaris, misalnya, mendapat 1/8. Namun anak laki-laki itu tidak otomatis menerima seluruh sisanya sebelum kelahiran. Ia berbagi ashabah dengan janin yang jumlahnya belum dibatasi; akibatnya dijelaskan pada [[>13-3-haml-bagian-ditahan]].
 
@@ -116,7 +116,7 @@ menyusul: Video 4 menit bernarasi: garis waktu wafat sampai kelahiran, penanda e
 Buka contoh berikut untuk mengikuti penerapan kaidah pada satu susunan keluarga. Periksa hubungan setiap penerima dan tahap yang menentukan haknya sebelum membandingkan angka akhir. Contoh ini merupakan latihan penerapan, bukan penetapan fakta bagi keluarga pembaca.
 
 ```kasus-berkas
-judul: Contoh penerapan Syafi’i
+judul: Contoh penerapan Syafi'i
 cerita: Contoh ini sama dengan pelajaran 13-1; kali ini perhatikan langkah yang dibahas di pelajaran ini.
 berkas: 13-haml-h1-syf.waris.json
 harapan: lihat berkas
@@ -138,7 +138,7 @@ rujukan: R13-1, R13-2, R13-5, R13-17
 ```soal
 kode: K-13.2-2
 tingkat: dasar
-tanya: Apakah Syafi’i mewajibkan seluruh harta ditahan sampai lahir?
+tanya: Apakah Syafi'i mewajibkan seluruh harta ditahan sampai lahir?
 * Tidak; bagian yang pasti dapat dibagikan | Tepat. Sisanya yang masih diragukan ditahan.
 - Ya, tanpa pilihan | Belum tepat. Pembayaran sebagian diperbolehkan. Lihat [[#2]].
 - Tidak; seluruh harta langsung dibagi | Belum tepat. Bagian yang belum pasti harus ditahan. Lihat [[#3]].

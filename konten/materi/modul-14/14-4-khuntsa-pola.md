@@ -46,7 +46,7 @@ jawab: Dibayar penuh, karena tidak ada keraguan dalam besar bagiannya. Penahanan
 | Kedua taqdir berbeda | Keduanya mendapat dengan besar berbeda |
 | Kedua taqdir sama | Besar bagiannya tidak berubah |
 
-Pola terakhir dibayar penuh karena tidak ada keraguan dalam besar bagian. Pada tiga pola lainnya, posisi Syafi’i memberikan bagian terkecil kepada khuntsa **dan setiap ahli waris lain**, lalu menahan sisanya. Bukan hanya khuntsa yang dibandingkan haknya.
+Pola terakhir dibayar penuh karena tidak ada keraguan dalam besar bagian. Pada tiga pola lainnya, posisi Syafi'i memberikan bagian terkecil kepada khuntsa **dan setiap ahli waris lain**, lalu menahan sisanya. Bukan hanya khuntsa yang dibandingkan haknya.
 
 ```matriks
 kolom: Kedua taqdir sama | Kedua taqdir berbeda
@@ -79,23 +79,23 @@ rujukan: R13-9
 
 ## Jangan mencampur cara antar-madzhab
 
-Menurut Syafi’i, bagian yang diragukan ditahan sampai jelas atau pihak yang berhak berdamai. Hanbali membedakan yang masih diharapkan jelas dengan yang tidak: pada keadaan kedua digunakan separuh bagian laki-laki ditambah separuh bagian perempuan. Maliki memakai rata-rata, sedangkan Hanafi mengambil [[taqdir|taqdir]] paling merugikan khuntsa.
+Menurut Syafi'i, bagian yang diragukan ditahan sampai jelas atau pihak yang berhak berdamai. Hanbali membedakan yang masih diharapkan jelas dengan yang tidak: pada keadaan kedua digunakan separuh bagian laki-laki ditambah separuh bagian perempuan. Maliki memakai rata-rata, sedangkan Hanafi mengambil [[taqdir|taqdir]] paling merugikan khuntsa.
 
-Perbedaan ini mengubah pembayaran awal. Memilih angka rata-rata dari dua kolom contoh di atas tidak lagi menyajikan cara Syafi’i, walaupun jumlah seluruh harta tetap habis.
+Perbedaan ini mengubah pembayaran awal. Memilih angka rata-rata dari dua kolom contoh di atas tidak lagi menyajikan cara Syafi'i, walaupun jumlah seluruh harta tetap habis.
 
 ```lipat
 judul: Cara empat madzhab menyelesaikan khuntsa
 | Madzhab | Cara |
 |---|---|
-| Syafi’i | Bagian terkecil untuk khuntsa dan setiap ahli waris, sisanya ditahan sampai jelas atau berdamai |
+| Syafi'i | Bagian terkecil untuk khuntsa dan setiap ahli waris, sisanya ditahan sampai jelas atau berdamai |
 | Hanbali | Bila tidak diharapkan jelas: separuh bagian laki-laki ditambah separuh bagian perempuan |
 | Maliki | Rata-rata |
 | Hanafi | Taqdir yang paling merugikan khuntsa |
 ```
 
 ```tebak
-tanya: Jelaskan ke temanmu: mengapa mengambil rata-rata dua kolom pada contoh cucu bukan cara Syafi’i, walaupun harta tetap habis?
-jawab: Karena Syafi’i membayar bagian terkecil dan menahan sisa, bukan rata-rata. Pembayaran awalnya berbeda walau jumlah seluruh harta tetap sama.
+tanya: Jelaskan ke temanmu: mengapa mengambil rata-rata dua kolom pada contoh cucu bukan cara Syafi'i, walaupun harta tetap habis?
+jawab: Karena Syafi'i membayar bagian terkecil dan menahan sisa, bukan rata-rata. Pembayaran awalnya berbeda walau jumlah seluruh harta tetap sama.
 ```
 
 ```cara-berpikir
@@ -115,7 +115,7 @@ menyusul: Video 5 menit bernarasi: contoh cucu khuntsa dengan dua kolom taqdir b
 Buka contoh berikut untuk mengikuti penerapan kaidah pada satu susunan keluarga. Periksa hubungan setiap penerima dan tahap yang menentukan haknya sebelum membandingkan angka akhir. Contoh ini merupakan latihan penerapan, bukan penetapan fakta bagi keluarga pembaca.
 
 ```kasus-berkas
-judul: Contoh penerapan Syafi’i
+judul: Contoh penerapan Syafi'i
 cerita: Contoh ini sama dengan pelajaran 14-3; kali ini perhatikan langkah yang dibahas di pelajaran ini.
 berkas: 14-khuntsa-x1-syf.waris.json
 harapan: lihat berkas
@@ -126,7 +126,7 @@ harapan: lihat berkas
 ```soal
 kode: K-14.4-1
 tingkat: dasar
-tanya: Siapa yang diberi bagian terkecil menurut Syafi’i?
+tanya: Siapa yang diberi bagian terkecil menurut Syafi'i?
 * Khuntsa dan seluruh ahli waris yang terpengaruh | Tepat. Hak setiap orang dibandingkan pada kedua taqdir.
 - Khuntsa saja | Belum tepat. Hak setiap orang dibandingkan, bukan hanya khuntsa. Lihat [[#2]].
 - Ayah saja | Belum tepat. Semua pihak perlu diperiksa. Lihat [[#3]].
@@ -148,10 +148,10 @@ rujukan: R13-9
 ```soal
 kode: K-14.4-4
 tingkat: sulit
-tanya: Seseorang menghitung rata-rata dua kolom taqdir pada contoh cucu dan berkata, "Ini cara Syafi’i." Bagaimana kamu menilainya?
+tanya: Seseorang menghitung rata-rata dua kolom taqdir pada contoh cucu dan berkata, "Ini cara Syafi'i." Bagaimana kamu menilainya?
 - Benar, karena jumlah seluruh harta tetap habis | Belum tepat. Habis atau tidaknya harta bukan ukuran madzhab ([[#4]]).
-* Keliru: rata-rata adalah cara Maliki; Syafi’i membayar bagian terkecil dan menahan sisanya | Tepat. Label madzhab harus menyertai angka.
-- Keliru: Syafi’i mengambil taqdir yang paling merugikan khuntsa | Belum tepat. Itu cara Hanafi ([[#4]]).
+* Keliru: rata-rata adalah cara Maliki; Syafi'i membayar bagian terkecil dan menahan sisanya | Tepat. Label madzhab harus menyertai angka.
+- Keliru: Syafi'i mengambil taqdir yang paling merugikan khuntsa | Belum tepat. Itu cara Hanafi ([[#4]]).
 pembahasan: Setiap madzhab membayar awal dengan cara berbeda; mencampur cara mengubah pembayaran awal.
 rujukan: R13-9
 ```
@@ -160,7 +160,7 @@ rujukan: R13-9
 
 Bandingkan hak semua orang di kedua taqdir.
 
-- Menurut Syafi’i, semua menerima bagian terkecil.
-- Cara rata-rata bukan cara Syafi’i.
+- Menurut Syafi'i, semua menerima bagian terkecil.
+- Cara rata-rata bukan cara Syafi'i.
 
 Pertanyaan berikutnya dilanjutkan pada [[>14-5-gharqa]].

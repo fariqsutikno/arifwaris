@@ -124,7 +124,7 @@ penjelasan: Saudara sebapak tidak ikut tasyrik dan tidak mendapat bagian.
 | Suami diganti istri | Ada sisa untuk saudara kandung; bukan musyarrakah |
 | Saudara seibu hanya satu | Ia mendapat 1/6 dan masih ada sisa untuk saudara kandung |
 | Saudara kandung diganti saudara sebapak | Saudara sebapak tidak ikut tasyrik dan tidak mendapat bagian |
-| Hanya ada saudari kandung tanpa saudara laki-laki kandung | Saudari mendapat fardh dan terjadi aul, bukan tasyrik |
+| Hanya ada saudari kandung tanpa saudara laki-laki kandung | Saudari mendapat fardh dan terjadi 'aul, bukan tasyrik |
 | Ada kakek | Periksa aturan kakek bersama saudara |
 
 ```dasar

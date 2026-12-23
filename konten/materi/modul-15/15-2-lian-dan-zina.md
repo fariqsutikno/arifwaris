@@ -71,13 +71,13 @@ rujukan: R13-11
 
 ## Ashabah ibu bukan ashabah anak ini
 
-Menurut Syafi’i, kerabat ashabah ibu bukan ashabah anak ini. Jika tidak ada ashabah yang sah, sisa dikembalikan dengan [[radd|radd]] kepada penerimanya, seperti ibu atau saudara seibu, ketika baitul mal tidak teratur. Jika baitul mal syar’i tegak, berlaku arah ke baitul mal sesuai ketentuan radd.
+Menurut Syafi'i, kerabat ashabah ibu bukan ashabah anak ini. Jika tidak ada ashabah yang sah, sisa dikembalikan dengan [[radd|radd]] kepada penerimanya, seperti ibu atau saudara seibu, ketika baitul mal tidak teratur. Jika baitul mal syar’i tegak, berlaku arah ke baitul mal sesuai ketentuan radd.
 
 Rumusan itu tidak berarti anak tersebut sepanjang hidupnya mustahil mempunyai ashabah: keturunannya sendiri atau hubungan wala’ tetap mempunyai ketentuan masing-masing. Yang ditolak ialah menjadikan ashabah ibu sebagai ashabahnya hanya karena hubungan dengan ibu.
 
 ```lipat
 judul: Pendapat lain tentang ashabah ibu
-Pendapat Hanafi dan satu riwayat Hanbali mengenai ashabah ibu berbeda; jangan memasukkannya sebagai posisi Syafi’i. Ada juga pendapat lain bahwa ashabah ibu menjadi ashabahnya (disebut dari Ibnu Mas'ud dan Ibnu 'Umar), tetapi itu bukan pilihan Syafi'i.
+Pendapat Hanafi dan satu riwayat Hanbali mengenai ashabah ibu berbeda; jangan memasukkannya sebagai posisi Syafi'i. Ada juga pendapat lain bahwa ashabah ibu menjadi ashabahnya (disebut dari Ibnu Mas'ud dan Ibnu 'Umar), tetapi itu bukan pilihan Syafi'i.
 ```
 
 ## Periksa akibatnya pada sisa harta
@@ -140,11 +140,11 @@ rujukan: R13-11, R13-12
 ```soal
 kode: K-15.2-2
 tingkat: dasar
-tanya: Apakah ashabah ibu menjadi ashabah anak li’an menurut Syafi’i?
+tanya: Apakah ashabah ibu menjadi ashabah anak li’an menurut Syafi'i?
 * Tidak | Tepat. Hubungan lewat ibu tidak membuat mereka ashabah anak ini.
-- Ya, selalu | Belum tepat. Itu bukan posisi Syafi’i. Lihat [[#3]].
+- Ya, selalu | Belum tepat. Itu bukan posisi Syafi'i. Lihat [[#3]].
 - Ya, jika harta belum habis | Belum tepat. Sisa harta tidak menciptakan hubungan ashabah. Lihat [[#3]].
-pembahasan: Menurut Syafi’i, bila tidak ada ashabah yang sah, sisa dikembalikan dengan radd ketika baitul mal tidak teratur.
+pembahasan: Menurut Syafi'i, bila tidak ada ashabah yang sah, sisa dikembalikan dengan radd ketika baitul mal tidak teratur.
 rujukan: R13-11, R13-12
 ```
 
@@ -153,6 +153,6 @@ rujukan: R13-11, R13-12
 Tulis jalur ayah dan ibu secara terpisah.
 
 - Jalur ibu dan kerabat ibu tetap berlaku.
-- Ashabah ibu bukan ashabah anak menurut Syafi’i.
+- Ashabah ibu bukan ashabah anak menurut Syafi'i.
 
 Pertanyaan berikutnya dilanjutkan pada [[>15-3-laqith]].

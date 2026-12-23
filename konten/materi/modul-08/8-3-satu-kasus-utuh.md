@@ -22,7 +22,7 @@ Satu kasus utuh | dari harta bersih sampai rupiah
   Harta dan ahli waris | bersihkan hak atas tirkah -> #2
   Hajb | siapa gugur -> #3
   Bagian pasti | 1/8, 1/6, 2/3 -> #3
-  Ashl, aul, tashih | 24, 27, lalu 81 -> #4
+  Ashl, 'aul, tashih | 24, 27, lalu 81 -> #4
   Nominal | saham ÷ 81 × Rp135.000.000 -> #5
 ```
 
@@ -37,7 +37,7 @@ jawab: Saudara kandung tidak mendapat apa-apa karena ada ayah. Tiga anak perempu
 
 ```kasus
 judul: Studi kasus
-cerita: Perhatikan tiga perubahan berbeda: saudara gugur, ashl mengalami aul, dan bagian tiga anak perempuan memerlukan tashih.
+cerita: Perhatikan tiga perubahan berbeda: saudara gugur, ashl mengalami 'aul, dan bagian tiga anak perempuan memerlukan tashih.
 pewaris: L
 ahli waris: ISTRI, AYAH, IBU, 3 ANAK_PR, SAUDARA_KANDUNG
 harta: 135.000.000
@@ -88,11 +88,11 @@ Ayah menggugurkan saudara kandung. Bersama keturunan perempuan, ayah mendapat 1/
 rujukan: R06-3, R04-5
 ```
 
-## Dari ashl ke aul, lalu tashih
+## Dari ashl ke 'aul, lalu tashih
 
 Penyebut bersama untuk 1/8, 1/6, dan 2/3 ialah 24. Sahamnya: istri 3, ayah 4, ibu 4, dan anak perempuan 16. Jumlahnya 27. Karena melebihi 24, terjadi [[aul|'aul]] menjadi 27. Tidak tersisa harta untuk tambahan ayah sebagai ashabah.
 
-Namun, 16 saham untuk tiga anak perempuan belum habis dibagi tiga. Diperlukan [[tashih]] dengan pengali 3. Penyebut akhir menjadi 81: istri 9, ayah 12, ibu 12, dan tiga anak perempuan 48 bersama, yakni masing-masing 16. Aul menyesuaikan kelebihan tuntutan bagian, sedangkan tashih memastikan saham setiap orang bulat; keduanya tidak boleh tertukar.
+Namun, 16 saham untuk tiga anak perempuan belum habis dibagi tiga. Diperlukan [[tashih]] dengan pengali 3. Penyebut akhir menjadi 81: istri 9, ayah 12, ibu 12, dan tiga anak perempuan 48 bersama, yakni masing-masing 16. 'Aul menyesuaikan kelebihan tuntutan bagian, sedangkan tashih memastikan saham setiap orang bulat; keduanya tidak boleh tertukar.
 
 ```peraga
 judul: Lihat sendiri kotak yang meluap
@@ -118,13 +118,13 @@ rujukan: R10-2
 ```cara-berpikir
 judul: Pemeriksaan hisab
 Apakah semua bagian memiliki penyebut bersama? -> gunakan ashl 24
-Apakah jumlah saham melebihi ashl? -> 27 lebih besar daripada 24, sehingga aul menjadi 27
+Apakah jumlah saham melebihi ashl? -> 27 lebih besar daripada 24, sehingga 'aul menjadi 27
 Apakah saham kelompok habis dibagi anggotanya? -> 16 tidak habis dibagi 3; kalikan semua saham dan penyebut dengan 3
 Apakah saham individu berjumlah sama dengan penyebut akhir? -> 9 + 12 + 12 + 16 + 16 + 16 = 81
 ```
 
 ```dasar
-Ashl 24 hanya dapat mengalami aul menjadi 27. Tashih menjaga perbandingan bagian sambil menjadikan saham per orang bilangan bulat.
+Ashl 24 hanya dapat mengalami 'aul menjadi 27. Tashih menjaga perbandingan bagian sambil menjadikan saham per orang bilangan bulat.
 rujukan: R09-4, R10-2
 ```
 
@@ -161,16 +161,16 @@ tanya: Mengapa saudara kandung tidak mendapat bagian pada contoh ini?
 * Karena ada ayah | Tepat. Ayah menggugurkan saudara kandung.
 - Karena ada anak perempuan | Belum tepat. Anak perempuan tidak menggugurkan saudara kandung dengan alasan ini ([[#3]]).
 - Karena pembulatan rupiah | Belum tepat. Hajb diputuskan sebelum nominal ([[#3]]).
-pembahasan: Pisahkan keputusan hajb dari aul, tashih, dan pembulatan.
+pembahasan: Pisahkan keputusan hajb dari 'aul, tashih, dan pembulatan.
 rujukan: R06-3
 ```
 
 ```soal
 kode: K-8.3-2
 tingkat: menengah
-tanya: Apa penyebut untuk konversi nominal setelah 24 mengalami aul menjadi 27 lalu tashih menjadi 81?
+tanya: Apa penyebut untuk konversi nominal setelah 24 mengalami 'aul menjadi 27 lalu tashih menjadi 81?
 * 81 | Tepat. Gunakan hasil akhir sesudah tashih.
-- 24 | Belum tepat. Angka ini belum mengakomodasi aul ([[#4]]).
+- 24 | Belum tepat. Angka ini belum mengakomodasi 'aul ([[#4]]).
 - 27 | Belum tepat. Angka ini belum membagi saham anak per orang secara bulat ([[#4]]).
 pembahasan: Penyebut nominal harus sama dengan penyebut saham akhir setiap orang.
 rujukan: R11-1
@@ -192,7 +192,7 @@ rujukan: R11-1
 Setiap tahap menjawab pertanyaan yang berbeda dan menyerahkan hasilnya ke tahap berikutnya.
 
 - Harta bersih dan daftar ahli waris mendahului hajb.
-- Penetapan bagian mendahului ashl, aul, dan tashih.
+- Penetapan bagian mendahului ashl, 'aul, dan tashih.
 - Nominal memakai saham terakhir; selisih pembulatan tetap dilaporkan.
 
 Selanjutnya, pertanyaan ini diteruskan pada [[>9-1-umariyyatain]].

@@ -38,7 +38,7 @@ jawab: Nol. Ia berbagi sisa dengan janin yang jumlahnya belum diketahui. Lihat t
 
 ## Empat taqdir pada satu penyebut
 
-Menurut Syafi’i, hasil pada penyebut bersama 18 dapat ditulis sebagai berikut. [[saham|Saham]] bersama tidak boleh dipecah per kepala ketika jumlah janin belum diketahui.
+Menurut Syafi'i, hasil pada penyebut bersama 18 dapat ditulis sebagai berikut. [[saham|Saham]] bersama tidak boleh dipecah per kepala ketika jumlah janin belum diketahui.
 
 | Taqdir | Ibu | Saudara yang hadir | Janin |
 |---|---|---|---|
@@ -62,7 +62,7 @@ rujukan: R13-4, R13-15, R13-20
 
 ## Perbandingan singkat dengan Hanbali
 
-Contoh Lahim pada penyebut 72 memberi ibu 12, saudara laki-laki 20, dan menahan 40 dalam model Hanbali. Pada Syafi’i dengan penyebut yang sama, ibu 12, saudara laki-laki nol, dan ditahan 60. Selisih itu berasal dari mitra ashabah, bukan karena bagian ibu berbeda.
+Contoh Lahim pada penyebut 72 memberi ibu 12, saudara laki-laki 20, dan menahan 40 dalam model Hanbali. Pada Syafi'i dengan penyebut yang sama, ibu 12, saudara laki-laki nol, dan ditahan 60. Selisih itu berasal dari mitra ashabah, bukan karena bagian ibu berbeda.
 
 Membandingkan penyebut 18 dengan 72 perlu menyamakan skala lebih dahulu. Ibu 3/18 sama dengan 12/72, sedangkan harta ditahan 15/18 sama dengan 60/72. Penyebut besar sendiri tidak berarti pembagian lebih ketat.
 
@@ -102,7 +102,7 @@ menyusul: Video 4 menit bernarasi: tabel empat taqdir pada penyebut 18 dengan ko
 Buka contoh berikut untuk mengikuti penerapan kaidah pada satu susunan keluarga. Periksa hubungan setiap penerima dan tahap yang menentukan haknya sebelum membandingkan angka akhir. Contoh ini merupakan latihan penerapan, bukan penetapan fakta bagi keluarga pembaca.
 
 ```kasus-berkas
-judul: Contoh penerapan Syafi’i
+judul: Contoh penerapan Syafi'i
 cerita: Contoh ini sama dengan pelajaran 13-1; kali ini perhatikan langkah yang dibahas di pelajaran ini.
 berkas: 13-haml-h1-syf.waris.json
 harapan: lihat berkas
@@ -113,7 +113,7 @@ harapan: lihat berkas
 ```soal
 kode: K-13.4-1
 tingkat: dasar
-tanya: Pada contoh Syafi’i, berapa yang ditahan dari penyebut 18?
+tanya: Pada contoh Syafi'i, berapa yang ditahan dari penyebut 18?
 * 15 | Tepat. Ibu dibayar 3 dan saudara belum menerima apa pun.
 - 5 | Belum tepat. Lima adalah hak satu janin perempuan pada satu taqdir saja. Lihat [[#2]].
 - 12 | Belum tepat. Saudara belum menerima pembayaran awal. Lihat [[#3]].

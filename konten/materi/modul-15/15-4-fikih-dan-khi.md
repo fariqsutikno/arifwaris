@@ -88,7 +88,7 @@ rujukan: R19-5
 
 ## Jalan kesepakatan yang tetap menjaga hak
 
-Wasiat sukarela kepada non-ahli waris dapat direncanakan semasa hidup dengan batas sepertiga. Wasiat kepada ahli waris atau kelebihan dari sepertiga memerlukan persetujuan ahli waris setelah pewaris wafat menurut Syafi’i. Jangan menjadikan persetujuan semasa hidup sebagai pengganti persetujuan tersebut.
+Wasiat sukarela kepada non-ahli waris dapat direncanakan semasa hidup dengan batas sepertiga. Wasiat kepada ahli waris atau kelebihan dari sepertiga memerlukan persetujuan ahli waris setelah pewaris wafat menurut Syafi'i. Jangan menjadikan persetujuan semasa hidup sebagai pengganti persetujuan tersebut.
 
 Setelah tiap ahli waris mengetahui haknya, perdamaian atau [[takharuj|takharuj]] dapat dibicarakan sesuai [[>8-2-takharuj]]. Hibah semasa hidup memerlukan serah terima sesuai ketentuannya. Untuk harta yang bercampur, tulis kesepakatan mengenai kepemilikan agar hak yang dibagi tidak hanya diduga. Jangan menganggap setiap keadaan otomatis dapat diselesaikan dengan menyamakan hasil fikih dan KHI.
 
@@ -127,7 +127,7 @@ menyusul: Video 3 menit bernarasi: dua jalur di satu papan, jalur fikih menghitu
 ```
 
 ```dasar
-Dalam fikih Syafi’i, cucu melalui anak laki-laki terhijab oleh anak laki-laki. Wasiat kepada ahli waris memerlukan persetujuan sesudah wafat; wasiat biasa mempunyai batas sepertiga.
+Dalam fikih Syafi'i, cucu melalui anak laki-laki terhijab oleh anak laki-laki. Wasiat kepada ahli waris memerlukan persetujuan sesudah wafat; wasiat biasa mempunyai batas sepertiga.
 rujukan: R06-3, R01-4, R01-5
 ```
 
@@ -147,11 +147,11 @@ rujukan: R19-5
 ```soal
 kode: K-15.4-2
 tingkat: dasar
-tanya: Kapan persetujuan wasiat kepada ahli waris sah menurut Syafi’i?
+tanya: Kapan persetujuan wasiat kepada ahli waris sah menurut Syafi'i?
 * Sesudah pewaris wafat | Tepat. Persetujuan diberikan setelah pewaris wafat.
 - Cukup semasa pewaris sehat | Belum tepat. Persetujuan sebelum wafat belum menggantikannya. Lihat [[#2]].
 - Tidak perlu persetujuan jika keluarga dekat | Belum tepat. Hubungan dekat tidak menghapus syarat. Lihat [[#3]].
-pembahasan: Menurut Syafi’i, persetujuan semasa pewaris hidup tidak menggantikan persetujuan ahli waris setelah ia wafat.
+pembahasan: Menurut Syafi'i, persetujuan semasa pewaris hidup tidak menggantikan persetujuan ahli waris setelah ia wafat.
 rujukan: R01-4, R01-5, R19-5
 ```
 

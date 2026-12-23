@@ -39,7 +39,7 @@ Memilih di antara dzawil arham | -> #2
     Saling menghijab | hanya yang menghijab -> #4
 ```
 
-*Sabq* berarti lebih dahulu sampai kepada ahli waris perantara. Sesudah tanzil, hitung langkah yang diperlukan setiap jalur untuk sampai ke ahli waris. Menurut Syafi’i, jalur yang lebih dahulu sampai menggugurkan jalur yang lebih lambat **di seluruh kelompok yang berkumpul**, termasuk lintas arah kekerabatan.
+*Sabq* berarti lebih dahulu sampai kepada ahli waris perantara. Sesudah tanzil, hitung langkah yang diperlukan setiap jalur untuk sampai ke ahli waris. Menurut Syafi'i, jalur yang lebih dahulu sampai menggugurkan jalur yang lebih lambat **di seluruh kelompok yang berkumpul**, termasuk lintas arah kekerabatan.
 
 
 ```ingat
@@ -67,7 +67,7 @@ Contohnya bibi seibu dari pihak ayah bersama anak perempuan saudara kandung. Bib
 
 ```lipat
 judul: Bagaimana metode Hanbali?
-Metode Hanbali membatasi sabq dalam satu arah tertentu; pembatasan itu tidak dipakai sebagai posisi Syafi’i.
+Metode Hanbali membatasi sabq dalam satu arah tertentu; pembatasan itu tidak dipakai sebagai posisi Syafi'i.
 ```
 
 ## Satu orang dapat mempunyai dua jalur
@@ -86,7 +86,7 @@ Contoh dari kitab rujukan ialah seorang yang melalui ayahnya menjadi anak laki-l
 Buka contoh berikut untuk mengikuti penerapan kaidah pada satu susunan keluarga. Periksa hubungan setiap penerima dan tahap yang menentukan haknya sebelum membandingkan angka akhir. Contoh ini merupakan latihan penerapan, bukan penetapan fakta bagi keluarga pembaca.
 
 ```kasus-berkas
-judul: Contoh penerapan Syafi’i
+judul: Contoh penerapan Syafi'i
 cerita: Contoh ini sama dengan pelajaran 12-1; kali ini perhatikan langkah yang dibahas di pelajaran ini.
 berkas: 12-arham-khalah-ammah.waris.json
 harapan: lihat berkas
@@ -107,11 +107,11 @@ menyusul: Video 4 menit bernarasi: dua jalur berlomba menuju ahli waris perantar
 ```soal
 kode: K-12.3-1
 tingkat: dasar
-tanya: Apa cakupan sabq menurut Syafi’i?
+tanya: Apa cakupan sabq menurut Syafi'i?
 * Global, termasuk lintas arah kekerabatan | Tepat. Jalur yang lebih cepat sampai menggugurkan yang lebih lambat di seluruh kelompok.
-- Hanya kerabat dalam satu arah | Belum tepat. Pembatasan itu bukan posisi Syafi’i. Lihat [[#2]].
+- Hanya kerabat dalam satu arah | Belum tepat. Pembatasan itu bukan posisi Syafi'i. Lihat [[#2]].
 - Hanya yang dekat kepada pewaris | Belum tepat. Yang diukur ialah langkah kepada ahli waris perantara. Lihat [[#3]].
-pembahasan: Menurut Syafi’i, sabq dibandingkan di antara semua yang berkumpul, tidak dibatasi satu arah.
+pembahasan: Menurut Syafi'i, sabq dibandingkan di antara semua yang berkumpul, tidak dibatasi satu arah.
 rujukan: R14-10, R14-11
 ```
 
@@ -143,7 +143,7 @@ tingkat: sulit
 tanya: Temanmu berkata, "Anak perempuan bibi dari ayah kalah dari cucu perempuan lewat anak perempuan karena yang diukur adalah kedekatan kepada pewaris." Bagaimana kamu menilainya?
 - Benar, yang diukur ialah kedekatan kepada pewaris | Belum tepat. Yang diukur ialah langkah ke ahli waris perantara ([[#2]]).
 * Keliru: yang dibandingkan langkah ke perantara; cucu satu langkah, anak perempuan bibi dua langkah | Tepat. Alasannya benar, hanya ukurannya yang salah.
-- Keliru: yang dibandingkan hanya dalam satu arah kekerabatan | Belum tepat. Syafi’i memakai cakupan global, termasuk lintas arah ([[#2]]).
+- Keliru: yang dibandingkan hanya dalam satu arah kekerabatan | Belum tepat. Syafi'i memakai cakupan global, termasuk lintas arah ([[#2]]).
 pembahasan: Sabq mengukur langkah ke perantara, dan berlaku di seluruh kelompok.
 rujukan: R14-10
 ```

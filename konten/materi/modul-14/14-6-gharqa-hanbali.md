@@ -54,7 +54,7 @@ rujukan: R13-19
 
 ## Bedakan harta asli dan harta yang baru diwarisi
 
-**Bagian ini khusus madzhab Hanbali**, bukan hasil bawaan Syafi’i. *Tilad* ialah harta asli seseorang. *Tharif* ialah harta yang diterimanya dari rekan yang wafat bersamanya. Sesama rekan musibah hanya saling mewarisi dari tilad; tharif diteruskan kepada ahli waris yang hidup.
+**Bagian ini khusus madzhab Hanbali**, bukan hasil bawaan Syafi'i. *Tilad* ialah harta asli seseorang. *Tharif* ialah harta yang diterimanya dari rekan yang wafat bersamanya. Sesama rekan musibah hanya saling mewarisi dari tilad; tharif diteruskan kepada ahli waris yang hidup.
 
 Pemisahan ini mencegah harta yang telah melewati seorang rekan diwarisi kembali oleh rekan musibah lainnya. Jangan menjalankan pembagian berulang tanpa membedakan asal harta, karena hasilnya akan membentuk putaran.
 
@@ -96,7 +96,7 @@ Dalam contoh dari kitab rujukan, Zaid, Amr, dan Bakr adalah saudara laki-laki se
 | Ibu Bakr | 8 |
 | Saudara seibu Bakr | 4 |
 
-Dua anak perempuan Amr bersama-sama mendapat 16, sehingga jumlah seluruh saham 144. Penyebut untuk tilad Amr ialah 288 dan tilad Bakr 72. Angka tersebut milik harta masing-masing, bukan tiga cara membagi tilad Zaid. Pada mode Syafi’i, contoh ini menjadi tiga pembagian terpisah kepada ahli waris yang hidup tanpa saling waris antar ketiga saudara.
+Dua anak perempuan Amr bersama-sama mendapat 16, sehingga jumlah seluruh saham 144. Penyebut untuk tilad Amr ialah 288 dan tilad Bakr 72. Angka tersebut milik harta masing-masing, bukan tiga cara membagi tilad Zaid. Pada mode Syafi'i, contoh ini menjadi tiga pembagian terpisah kepada ahli waris yang hidup tanpa saling waris antar ketiga saudara.
 
 ```dasar
 Ketentuan bagian ini mengikuti madzhab Hanbali, dengan tata kerja yang dijelaskan Lahim.
@@ -104,7 +104,7 @@ rujukan: R13-19
 ```
 
 ```tebak
-tanya: Pada contoh Zaid, Amr, dan Bakr, bagaimana cara Syafi’i membagi hartanya?
+tanya: Pada contoh Zaid, Amr, dan Bakr, bagaimana cara Syafi'i membagi hartanya?
 jawab: Menjadi tiga pembagian terpisah kepada ahli waris yang hidup, tanpa saling waris antar ketiga saudara.
 ```
 
@@ -149,17 +149,17 @@ rujukan: R13-19
 ```soal
 kode: K-14.6-4
 tingkat: sulit
-tanya: Seseorang berkata, "Hanbali dan Syafi’i sama: keduanya memakai tilad dan tharif untuk gharqa." Bagaimana kamu menilainya?
+tanya: Seseorang berkata, "Hanbali dan Syafi'i sama: keduanya memakai tilad dan tharif untuk gharqa." Bagaimana kamu menilainya?
 - Benar, karena keduanya madzhab Ahlus Sunnah | Belum tepat. Cara kerja dan akibat hitungnya dibedakan per madzhab ([[#2]]).
-* Keliru: tilad dan tharif adalah metode Hanbali; pada mode Syafi’i contoh ini menjadi tiga pembagian terpisah | Tepat. Label madzhab harus tegas.
+* Keliru: tilad dan tharif adalah metode Hanbali; pada mode Syafi'i contoh ini menjadi tiga pembagian terpisah | Tepat. Label madzhab harus tegas.
 - Keliru: Hanbali menyatukan semua tilad dalam satu harta bersama | Belum tepat. Tiap tilad punya penyebut sendiri ([[#3]]).
-pembahasan: Metode tilad dan tharif tidak boleh dianggap cara Syafi’i.
+pembahasan: Metode tilad dan tharif tidak boleh dianggap cara Syafi'i.
 rujukan: R13-19
 ```
 
 ## Ringkasnya
 
-Metode ini khusus Hanbali, bukan cara Syafi’i.
+Metode ini khusus Hanbali, bukan cara Syafi'i.
 
 - Tharif hanya diteruskan kepada ahli waris yang hidup.
 - Penyebut tiap tilad berdiri sendiri.

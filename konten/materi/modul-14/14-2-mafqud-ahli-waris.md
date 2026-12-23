@@ -39,7 +39,7 @@ jawab: Tidak. Pada penyebut 12 ibu mendapat 2 bila yang hilang hidup, dan 4 bila
 
 ## Susun dua keadaan
 
-Buat satu [[taqdir|taqdir]] [[mafqud|mafqud]] hidup dan satu taqdir ia wafat sebelum pewaris. Hitung masing-masing melalui alur biasa dan samakan penyebut. Menurut Syafi’i, tiap ahli waris yang hadir diberi bagian yang paling sedikit, bukan bagian berdasarkan anggapan yang paling disukai keluarga.
+Buat satu [[taqdir|taqdir]] [[mafqud|mafqud]] hidup dan satu taqdir ia wafat sebelum pewaris. Hitung masing-masing melalui alur biasa dan samakan penyebut. Menurut Syafi'i, tiap ahli waris yang hadir diberi bagian yang paling sedikit, bukan bagian berdasarkan anggapan yang paling disukai keluarga.
 
 | Taqdir, penyebut 12 | Ibu | Saudara hadir | Mafqud |
 |---|---|---|---|
@@ -111,7 +111,7 @@ menyusul: Video 4 menit bernarasi: satu kotak harta dengan kotak "ditahan" untuk
 Buka contoh berikut untuk mengikuti penerapan kaidah pada satu susunan keluarga. Periksa hubungan setiap penerima dan tahap yang menentukan haknya sebelum membandingkan angka akhir. Contoh ini merupakan latihan penerapan, bukan penetapan fakta bagi keluarga pembaca.
 
 ```kasus-berkas
-judul: Contoh penerapan Syafi’i
+judul: Contoh penerapan Syafi'i
 cerita: Contoh ini sama dengan pelajaran 14-1; kali ini perhatikan langkah yang dibahas di pelajaran ini.
 berkas: 14-mafqud-f1-syf.waris.json
 harapan: lihat berkas

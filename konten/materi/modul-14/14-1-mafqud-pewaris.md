@@ -39,19 +39,19 @@ jawab: Belum. Hukum asalnya hidup sampai kematiannya terbukti atau diputuskan ha
 
 [[mafqud|Mafqud]] ialah orang yang hilang dan tidak diketahui hidup atau matinya. Hukum asalnya hidup sampai kematiannya terbukti atau diputuskan hakim. Karena itu, harta miliknya ditahan selama masa menunggu; sekadar tidak pulang tidak mengubahnya menjadi pewaris.
 
-Menurut Syafi’i, masa menunggu diserahkan kepada ijtihad hakim tanpa angka tunggal. Keadaan orang, tempat, zaman, dan peristiwa hilangnya dapat berbeda. Jangan mengambil batas empat tahun atau usia sembilan puluh tahun dari pembahasan Hanbali sebagai batas otomatis Syafi’i.
+Menurut Syafi'i, masa menunggu diserahkan kepada ijtihad hakim tanpa angka tunggal. Keadaan orang, tempat, zaman, dan peristiwa hilangnya dapat berbeda. Jangan mengambil batas empat tahun atau usia sembilan puluh tahun dari pembahasan Hanbali sebagai batas otomatis Syafi'i.
 
 ```ingat
 judul: Cara mengingat: tiga hal sebelum membagi
 - Hidup | hukum asal sampai ada bukti (2)
 - Bukti | kematian terbukti atau diputus hakim (2)
 - Tanggal | menentukan siapa yang menjadi ahli waris (3)
-penutup: Menurut Syafi’i **masa menunggu diserahkan kepada hakim**, tanpa angka tunggal.
+penutup: Menurut Syafi'i **masa menunggu diserahkan kepada hakim**, tanpa angka tunggal.
 ```
 
 ```lipat
 judul: Angka empat tahun dan sembilan puluh tahun
-Dua angka itu berasal dari pembahasan Hanbali. Jangan dipakai sebagai batas otomatis dalam kasus Syafi’i, karena masa menunggu menurut Syafi’i diserahkan kepada ijtihad hakim sesuai keadaan orang, tempat, zaman, dan peristiwa hilangnya.
+Dua angka itu berasal dari pembahasan Hanbali. Jangan dipakai sebagai batas otomatis dalam kasus Syafi'i, karena masa menunggu menurut Syafi'i diserahkan kepada ijtihad hakim sesuai keadaan orang, tempat, zaman, dan peristiwa hilangnya.
 ```
 
 ## Tanggal penetapan menentukan siapa mewarisi
@@ -106,7 +106,7 @@ menyusul: Video 4 menit bernarasi: garis waktu orang hilang dengan dua penanda (
 Buka contoh berikut untuk mengikuti penerapan kaidah pada satu susunan keluarga. Periksa hubungan setiap penerima dan tahap yang menentukan haknya sebelum membandingkan angka akhir. Contoh ini merupakan latihan penerapan, bukan penetapan fakta bagi keluarga pembaca.
 
 ```kasus-berkas
-judul: Contoh penerapan Syafi’i
+judul: Contoh penerapan Syafi'i
 berkas: 14-mafqud-f1-syf.waris.json
 harapan: lihat berkas
 ```
@@ -116,9 +116,9 @@ harapan: lihat berkas
 ```soal
 kode: K-14.1-1
 tingkat: dasar
-tanya: Menurut Syafi’i, kapan harta orang hilang boleh diperlakukan sebagai warisan?
+tanya: Menurut Syafi'i, kapan harta orang hilang boleh diperlakukan sebagai warisan?
 * Setelah kematian terbukti atau diputus hakim | Tepat. Sebelum itu ia dihukumi masih hidup.
-- Otomatis empat tahun sejak hilang | Belum tepat. Itu bukan batas tunggal Syafi’i. Lihat [[#2]].
+- Otomatis empat tahun sejak hilang | Belum tepat. Itu bukan batas tunggal Syafi'i. Lihat [[#2]].
 - Segera setelah keluarga sepakat ia tidak pulang | Belum tepat. Kepastian kematian tidak diganti dugaan keluarga. Lihat [[#3]].
 pembahasan: Hukum asal orang hilang adalah hidup. Hartanya baru menjadi warisan bila kematiannya terbukti atau diputus hakim.
 rujukan: R13-6, R13-7

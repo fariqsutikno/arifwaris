@@ -48,19 +48,19 @@ rujukan: R13-4, R13-8, R13-9
 
 ## Gabungkan kemungkinan sebelum membandingkan hak
 
-Setiap sumber ketidakpastian menghasilkan pilihan menurut madzhabnya. Gabungkan semua pilihan yang relevan, lalu pada tiap gabungan jalankan pembagian biasa. Untuk Syafi’i, bandingkan hak setiap orang di seluruh hasil gabungan dan berikan bagian terkecil yang pasti; sisanya ditahan.
+Setiap sumber ketidakpastian menghasilkan pilihan menurut madzhabnya. Gabungkan semua pilihan yang relevan, lalu pada tiap gabungan jalankan pembagian biasa. Untuk Syafi'i, bandingkan hak setiap orang di seluruh hasil gabungan dan berikan bagian terkecil yang pasti; sisanya ditahan.
 
 Dua [[mafqud|mafqud]] mempunyai empat kombinasi: keduanya hidup, pertama hidup dan kedua wafat, pertama wafat dan kedua hidup, serta keduanya wafat. Jika ditambah satu [[khuntsa-musykil|khuntsa]], setiap kombinasi mempunyai dua [[taqdir|taqdir]] jenis kelamin sehingga menjadi delapan sebelum penyederhanaan.
 
 ```matriks
-kolom: Syafi’i | Hanbali
+kolom: Syafi'i | Hanbali
 Taqdir haml | Empat bentuk | Enam taqdir
 Gabungan dengan dua mafqud dan satu khuntsa | Tidak ada daftar baku | Contoh operasional: 6 × 4 × 2 = 48
 ```
 
 ## Jumlah bentuk taqdir mengikuti madzhab
 
-Empat bentuk taqdir [[haml|haml]] Syafi’i dibahas pada [[>13-3-haml-bagian-ditahan]]. Pada Hanbali, enam taqdir haml bersama dua mafqud dan satu khuntsa menghasilkan 6 × 4 × 2 = 48 kombinasi. Angka 48 itu contoh operasional Hanbali, bukan daftar baku Syafi’i.
+Empat bentuk taqdir [[haml|haml]] Syafi'i dibahas pada [[>13-3-haml-bagian-ditahan]]. Pada Hanbali, enam taqdir haml bersama dua mafqud dan satu khuntsa menghasilkan 6 × 4 × 2 = 48 kombinasi. Angka 48 itu contoh operasional Hanbali, bukan daftar baku Syafi'i.
 
 | Sumber contoh | Jumlah pilihan |
 |---|---|
@@ -107,7 +107,7 @@ menyusul: Video 4 menit bernarasi: pohon kemungkinan yang bercabang dua di tiap 
 Buka contoh berikut untuk mengikuti penerapan kaidah pada satu susunan keluarga. Periksa hubungan setiap penerima dan tahap yang menentukan haknya sebelum membandingkan angka akhir. Contoh ini merupakan latihan penerapan, bukan penetapan fakta bagi keluarga pembaca.
 
 ```kasus-berkas
-judul: Contoh penerapan Syafi’i
+judul: Contoh penerapan Syafi'i
 cerita: Contoh ini sama dengan pelajaran 14-1; kali ini perhatikan langkah yang dibahas di pelajaran ini.
 berkas: 14-mafqud-f1-syf.waris.json
 harapan: lihat berkas

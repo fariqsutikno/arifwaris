@@ -144,7 +144,7 @@ Ganti-ganti bagian pasti (istri, ibu, anak perempuan) lalu amati kapan bagian ka
 judul: Membandingkan hak kakek
 Apakah pola akdariyyah terpenuhi? -> bila ya, gunakan penyelesaian khusus
 Berapa sisa sesudah pemilik bagian pasti lain mendapat haknya? -> jadikan sisa dasar dua pilihan pertama
-Apakah sisa seperenam atau kurang? -> tetapkan seperenam untuk kakek, aul bila perlu, saudara tidak mendapat bagian
+Apakah sisa seperenam atau kurang? -> tetapkan seperenam untuk kakek, 'aul bila perlu, saudara tidak mendapat bagian
 Jika sisa lebih besar, berapa tiga pilihan kakek? -> bandingkan secara tepat dan pilih yang terbesar
 Apakah ada campuran kandung dan sebapak? -> lanjutkan pemeriksaan muaddah sebelum menetapkan sisa saudara
 ```
@@ -200,7 +200,7 @@ rujukan: R08-3
 Bagian kakek ditetapkan setelah susunan keluarga diperiksa.
 
 - Gunakan kaidah pada pola yang tepat.
-- Bedakan penetapan bagian dari aul dan tashih.
+- Bedakan penetapan bagian dari 'aul dan tashih.
 - Periksa jumlah saham akhir sebelum konversi nominal.
 
 Selanjutnya, pertanyaan ini diteruskan pada [[>10-3-muaddah]].

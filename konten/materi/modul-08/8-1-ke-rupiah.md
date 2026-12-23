@@ -116,7 +116,7 @@ menyusul: Video 3 menit bernarasi: satu tumpukan uang dibagi tiga anak, pembulat
 ```cara-berpikir
 judul: Pemeriksaan sebelum menyerahkan uang
 Apakah harta sudah bersih? -> selesaikan dahulu hak atas peninggalan sebelum memakai rumus nominal
-Apakah saham dan penyebut berasal dari hasil terakhir? -> gunakan angka sesudah aul, radd, dan tashih bila ada
+Apakah saham dan penyebut berasal dari hasil terakhir? -> gunakan angka sesudah 'aul, radd, dan tashih bila ada
 Apakah ada kelompok dengan beberapa anggota? -> tentukan hak setiap orang sebelum pembulatan
 Apakah jumlah uang yang diserahkan sama dengan harta bersih? -> bila ada selisih pembulatan, laporkan terpisah
 ```
@@ -138,11 +138,11 @@ Satu saham bernilai Rp100.000.000/3 dalam contoh tiga anak. Jika satu saham dibu
 ```soal
 kode: K-8.1-1
 tingkat: menengah
-tanya: Saham 3 tetap setelah ashl 6 mengalami aul menjadi 7. Pecahan nominal mana yang dipakai?
+tanya: Saham 3 tetap setelah ashl 6 mengalami 'aul menjadi 7. Pecahan nominal mana yang dipakai?
 * 3/7 | Tepat. Penyebut akhir sudah menjadi 7.
 - 3/6 | Belum tepat. Penyebut awal sudah berubah ([[#2]]).
 - 3/10 | Belum tepat. Saham tidak ditambahkan kembali pada penyebut akhir ([[#2]]).
-pembahasan: Rumus nominal memakai penyebut terakhir, bukan penyebut sebelum aul.
+pembahasan: Rumus nominal memakai penyebut terakhir, bukan penyebut sebelum 'aul.
 rujukan: R11-1
 ```
 

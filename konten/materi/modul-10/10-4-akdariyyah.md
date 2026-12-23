@@ -3,7 +3,7 @@ slug: 10-4-akdariyyah
 modul: 10
 urutan: 4
 judul: Al-Akdariyyah
-tujuan: Setelah pelajaran ini kamu bisa menyelesaikan akdariyyah melalui aul dan penggabungan bagian kakek dengan saudari.
+tujuan: Setelah pelajaran ini kamu bisa menyelesaikan akdariyyah melalui 'aul dan penggabungan bagian kakek dengan saudari.
 durasi: 7
 tahap: bagian
 prasyarat: 10-3-muaddah
@@ -38,7 +38,7 @@ harapan: SUAMI 9, IBU 6, KAKEK 8, SAUDARI_KANDUNG 4; ashl 27
 ```peta
 Akdariyyah | pengecualian atas kaidah umum kakek -> #1
   Susunan tepat | suami, ibu, kakek, satu saudari -> #1
-  Langkah satu | ashl 6, saudari diberi 3, aul menjadi 9 -> #2
+  Langkah satu | ashl 6, saudari diberi 3, 'aul menjadi 9 -> #2
   Langkah dua | gabung kakek dan saudari, bagi 2 : 1 -> #3
     Tashih | pengali 3, hasil akhir dari 27 -> #3
   Batas pola | satu unsur berubah, kembali ke kaidah umum -> #4
@@ -55,7 +55,7 @@ judul: Cara mengingat: empat penghuni
 penutup: Empat-empatnya harus hadir, dan saudarinya **tepat satu**.
 ```
 
-## Langkah pertama: ashl 6 mengalami aul menjadi 9
+## Langkah pertama: ashl 6 mengalami 'aul menjadi 9
 
 Suami mendapat 3 dari 6, ibu 2, kakek 1, dan saudari diberi 3 sebagai fardh 1/2. Jumlah saham menjadi 9 sehingga terjadi [[aul|'aul]] dari 6 menjadi 9.
 
@@ -130,7 +130,7 @@ Mulai dari susunan akdariyyah. Tambahkan saudara laki-laki atau anak perempuan, 
 ```cara-berpikir
 judul: Mengenali dan menyelesaikan akdariyyah
 Apakah yang hadir suami, ibu, kakek, dan tepat satu saudari kandung atau sebapak? -> terapkan akdariyyah
-Berapa saham awal dari ashl 6? -> 3, 2, 1, dan 3; jumlah 9 sehingga aul
+Berapa saham awal dari ashl 6? -> 3, 2, 1, dan 3; jumlah 9 sehingga 'aul
 Apa yang digabung? -> saham kakek dan saudari, yaitu 4 dari 9
 Bagaimana gabungan itu dibagi? -> dua banding satu, lalu tashih menjadi 27
 Apakah pola berubah? -> gunakan kaidah umum kakek dan saudara, jangan memperluas pengecualian
@@ -185,7 +185,7 @@ rujukan: R08-5
 Bagian kakek ditetapkan setelah susunan keluarga diperiksa.
 
 - Gunakan kaidah pada pola yang tepat.
-- Bedakan penetapan bagian dari aul dan tashih.
+- Bedakan penetapan bagian dari 'aul dan tashih.
 - Periksa jumlah saham akhir sebelum konversi nominal.
 
 Selanjutnya, pertanyaan ini diteruskan pada [[>11-1-munasakhat]].

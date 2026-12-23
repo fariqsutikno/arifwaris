@@ -190,7 +190,7 @@ tingkat: menengah
 tanya: Kakek bersama dua saudara laki-laki, tanpa pemilik bagian pasti lain. Bagaimana kedua pilihannya?
 * Muqasamah dan sepertiga sama besar | Tepat. Empat unit saudara membuat kakek mendapat sepertiga lewat kedua cara.
 - Muqasamah selalu setengah | Belum tepat. Jumlah saudara memengaruhi hasilnya ([[#3]]).
-- Kakek selalu mengambil seluruh harta | Belum tepat. Dalam posisi Syafii, saudara tetap diperhitungkan ([[#2]]).
+- Kakek selalu mengambil seluruh harta | Belum tepat. Dalam posisi Syafi'i, saudara tetap diperhitungkan ([[#2]]).
 pembahasan: Empat unit saudara adalah batas kesamaan dua pilihan.
 rujukan: R08-2
 ```
@@ -211,7 +211,7 @@ rujukan: R08-1
 Bagian kakek ditetapkan setelah susunan keluarga diperiksa.
 
 - Gunakan kaidah pada pola yang tepat.
-- Bedakan penetapan bagian dari aul dan tashih.
+- Bedakan penetapan bagian dari 'aul dan tashih.
 - Periksa jumlah saham akhir sebelum konversi nominal.
 
 Selanjutnya, pertanyaan ini diteruskan pada [[>10-2-kakek-bersama-furudh]].

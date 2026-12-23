@@ -50,7 +50,7 @@ penutup: Taqdir bukan menebak kemungkinan terbesar: **semua kemungkinan yang rel
 
 ## Berikan bagian terkecil kepada setiap orang
 
-Menurut prinsip Syafi’i, setiap pihak diberi bagian terkecil yang pasti menjadi haknya. Orang yang gugur pada satu kemungkinan belum diberi apa pun. Jumlah bagian terkecil tiap orang tidak harus menghabiskan harta; sisanya memang ditahan.
+Menurut prinsip Syafi'i, setiap pihak diberi bagian terkecil yang pasti menjadi haknya. Orang yang gugur pada satu kemungkinan belum diberi apa pun. Jumlah bagian terkecil tiap orang tidak harus menghabiskan harta; sisanya memang ditahan.
 
 Misalnya ibu, saudara laki-laki sebapak yang hadir, dan saudara laki-laki sebapak yang hilang. Pada penyebut 12, bagian pasti ibu 2 dan saudara yang hadir 5; sisanya 5 ditahan. Jika yang hilang hidup, 5 itu menjadi haknya. Jika ia wafat sebelum pewaris, tambahan ibu 2 dan saudara yang hadir 3 diambil dari bagian yang ditahan. Keadaan orang hilang dibahas pada [[>14-2-mafqud-ahli-waris]].
 
@@ -94,7 +94,7 @@ menyusul: Video 4 menit bernarasi: satu kotak harta, dua taqdir berdampingan, ba
 Buka contoh berikut untuk mengikuti penerapan kaidah pada satu susunan keluarga. Periksa hubungan setiap penerima dan tahap yang menentukan haknya sebelum membandingkan angka akhir. Contoh ini merupakan latihan penerapan, bukan penetapan fakta bagi keluarga pembaca.
 
 ```kasus-berkas
-judul: Contoh penerapan Syafi’i
+judul: Contoh penerapan Syafi'i
 berkas: 13-haml-h1-syf.waris.json
 harapan: lihat berkas
 ```
@@ -107,7 +107,7 @@ tingkat: dasar
 tanya: Apa yang dipakai untuk pembayaran awal?
 * Bagian terkecil yang pasti bagi setiap orang | Tepat. Itu yang sudah pasti menjadi haknya di setiap kemungkinan.
 - Kemungkinan yang paling mungkin terjadi | Belum tepat. Taqdir membandingkan hak, bukan peluang. Lihat [[#2]].
-- Rata-rata semua kemungkinan | Belum tepat. Posisi Syafi’i memakai bagian yakin, bukan rata-rata. Lihat [[#3]].
+- Rata-rata semua kemungkinan | Belum tepat. Posisi Syafi'i memakai bagian yakin, bukan rata-rata. Lihat [[#3]].
 pembahasan: Pembayaran awal hanya memberi yang yakin, sehingga hak orang lain tidak terambil sebelum status jelas.
 rujukan: R13-4, R13-8, R13-9
 ```
@@ -129,7 +129,7 @@ tingkat: sulit
 tanya: Seseorang berkata, "Yang hilang kemungkinan besar masih hidup, jadi berikan saja bagian penuhnya sekarang." Bagaimana kamu menilainya?
 - Benar, karena taqdir memakai kemungkinan terbesar | Belum tepat. Taqdir bukan dugaan tentang kemungkinan paling besar ([[#2]]).
 * Keliru: taqdir memberi tiap orang bagian terkecil yang pasti dan menahan sisanya | Tepat. Semua kemungkinan relevan dihitung, bukan hanya yang paling mungkin.
-- Keliru: yang benar adalah memakai rata-rata semua kemungkinan | Belum tepat. Posisi Syafi’i memakai bagian yakin, bukan rata-rata ([[#3]]).
+- Keliru: yang benar adalah memakai rata-rata semua kemungkinan | Belum tepat. Posisi Syafi'i memakai bagian yakin, bukan rata-rata ([[#3]]).
 pembahasan: Dasar pembayaran awal adalah bagian terkecil yang pasti. Dugaan tentang peluang tidak mengubah hak orang lain.
 rujukan: R13-4, R13-8
 ```

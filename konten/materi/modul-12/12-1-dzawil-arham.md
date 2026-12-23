@@ -72,7 +72,7 @@ Dari jalur leluhur, contohnya ayah dari ibu dan nenek yang jalurnya melewati kak
 tanya: Pewaris tidak meninggalkan anak laki-laki. Menurutmu, cukupkah itu untuk membuka pembagian dzawil arham?
 jawab: Belum. Seluruh daftar ahli waris diperiksa: baitul mal, ashabah, dan penerima radd.
 ```
-Menurut madzhab Syafi’i, dzawil arham mewarisi ketika baitul mal tidak teratur, tidak ada ashabah, dan tidak ada pemilik bagian pasti yang menerima [[radd]]. Pasangan merupakan pengecualian: suami atau istri boleh hadir bersama dzawil arham, sebab pasangan tidak menerima radd.
+Menurut madzhab Syafi'i, dzawil arham mewarisi ketika baitul mal tidak teratur, tidak ada ashabah, dan tidak ada pemilik bagian pasti yang menerima [[radd]]. Pasangan merupakan pengecualian: suami atau istri boleh hadir bersama dzawil arham, sebab pasangan tidak menerima radd.
 
 
 ```ingat
@@ -94,7 +94,7 @@ Jika syarat pewarisan dzawil arham terpenuhi dan cucu itu satu-satunya kerabat y
 Buka contoh berikut untuk mengikuti penerapan kaidah pada satu susunan keluarga. Periksa hubungan setiap penerima dan tahap yang menentukan haknya sebelum membandingkan angka akhir. Contoh ini merupakan latihan penerapan, bukan penetapan fakta bagi keluarga pembaca.
 
 ```kasus-berkas
-judul: Contoh penerapan Syafi’i
+judul: Contoh penerapan Syafi'i
 berkas: 12-arham-khalah-ammah.waris.json
 harapan: lihat berkas
 ```
@@ -114,7 +114,7 @@ menyusul: Video 4 menit bernarasi: pohon keluarga dengan cucu dari anak perempua
 ```soal
 kode: K-12.1-1
 tingkat: dasar
-tanya: Kapan dzawil arham dapat dibagi menurut posisi Syafi’i yang dibahas?
+tanya: Kapan dzawil arham dapat dibagi menurut posisi Syafi'i yang dibahas?
 * Baitul mal tidak teratur, tanpa ashabah dan tanpa penerima radd selain pasangan | Tepat. Ketiga syarat harus terpenuhi bersama.
 - Cukup tidak ada anak laki-laki | Belum tepat. Masih perlu memeriksa ahli waris lain. Lihat [[#2]].
 - Selalu, sekalipun ada ibu penerima radd | Belum tepat. Penerima radd didahulukan. Lihat [[#3]].
@@ -150,7 +150,7 @@ tingkat: sulit
 tanya: Temanmu berkata, "Pewaris tidak punya anak laki-laki, jadi cucu dari anak perempuan pasti langsung mendapat harta." Bagaimana kamu menilainya?
 - Benar, hanya itu syaratnya | Belum tepat. Masih ada syarat lain ([[#3]]).
 * Keliru: baitul mal, ashabah, dan penerima radd harus diperiksa dahulu | Tepat. Ibu penerima radd, misalnya, mendahului dzawil arham.
-- Keliru: dzawil arham tidak pernah mewarisi menurut Syafi’i | Belum tepat. Mereka mewarisi bila syaratnya terpenuhi ([[#4]]).
+- Keliru: dzawil arham tidak pernah mewarisi menurut Syafi'i | Belum tepat. Mereka mewarisi bila syaratnya terpenuhi ([[#4]]).
 pembahasan: Kalimat "tidak ada anak laki-laki" saja belum cukup.
 rujukan: R14-4
 ```

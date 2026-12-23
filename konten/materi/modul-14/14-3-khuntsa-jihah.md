@@ -40,12 +40,12 @@ jawab: Tidak boleh tanpa dasar. Menuliskannya tanpa tanda yang menjelaskan dapat
 
 *Khuntsa* dalam pembahasan ini ialah orang dengan keadaan alat kelamin yang disebut sumber, yang penentuan jenis kelaminnya memerlukan tanda pembeda. *Ghairu musykil* berarti sudah ada tanda yang menjelaskan: pembagian mengikuti jenis kelamin yang telah ditetapkan. *Musykil* berarti belum jelas.
 
-Sumber membedakan musykil yang masih diharapkan jelas, misalnya belum balig, dan yang tidak diharapkan menjadi jelas. Menurut Syafi’i, keduanya tetap memakai bagian yang yakin dan menahan bagian yang diragukan. Jangan langsung berpindah ke rata-rata hanya karena orang tersebut telah dewasa.
+Sumber membedakan musykil yang masih diharapkan jelas, misalnya belum balig, dan yang tidak diharapkan menjadi jelas. Menurut Syafi'i, keduanya tetap memakai bagian yang yakin dan menahan bagian yang diragukan. Jangan langsung berpindah ke rata-rata hanya karena orang tersebut telah dewasa.
 
 ```matriks
 kolom: Ghairu musykil | Musykil
 Keadaan | Sudah ada tanda yang menjelaskan | Belum jelas
-Cara menghitung | Ikuti jenis kelamin yang telah ditetapkan | Menurut Syafi’i: bagian yang yakin, sisa yang diragukan ditahan
+Cara menghitung | Ikuti jenis kelamin yang telah ditetapkan | Menurut Syafi'i: bagian yang yakin, sisa yang diragukan ditahan
 ```
 
 ## Empat arah yang mungkin
@@ -83,7 +83,7 @@ rujukan: R13-9
 
 ## Penetapan fakta mendahului perbandingan bagian
 
-Sumber menyebut tanda biologis sebagai dasar penentuan; pemeriksaan medis merupakan petunjuk yang dipertimbangkan, dan penetapan yang sesuai diperlukan. Menurut Syafi’i, pengakuan khuntsa sendiri diterima sebagaimana nukilan sumber. Pelajar tidak diminta menetapkan kondisi seseorang hanya dari cerita singkat.
+Sumber menyebut tanda biologis sebagai dasar penentuan; pemeriksaan medis merupakan petunjuk yang dipertimbangkan, dan penetapan yang sesuai diperlukan. Menurut Syafi'i, pengakuan khuntsa sendiri diterima sebagaimana nukilan sumber. Pelajar tidak diminta menetapkan kondisi seseorang hanya dari cerita singkat.
 
 Setelah hubungan dan status musykilnya jelas, susun [[taqdir|taqdir]] laki-laki dan perempuan. Keempat pola hasil dan cara menahan bagian dibahas pada [[>14-4-khuntsa-pola]].
 
@@ -92,7 +92,7 @@ judul: Urutan memeriksa khuntsa
 Apa hubungan nasabnya dengan pewaris? -> tentukan dulu: keturunan, saudara, paman, atau wala’
 Sudah ada tanda yang menjelaskan jenis kelaminnya? -> ikuti jenis kelamin yang telah ditetapkan
 Masih musykil? -> susun taqdir laki-laki dan taqdir perempuan
-Berapa dibayar sekarang? -> bagian yang yakin menurut Syafi’i, sisanya ditahan
+Berapa dibayar sekarang? -> bagian yang yakin menurut Syafi'i, sisanya ditahan
 ```
 
 ```tebak
@@ -109,7 +109,7 @@ menyusul: Video 4 menit bernarasi: pohon keluarga dengan satu kartu khuntsa yang
 Buka contoh berikut untuk mengikuti penerapan kaidah pada satu susunan keluarga. Periksa hubungan setiap penerima dan tahap yang menentukan haknya sebelum membandingkan angka akhir. Contoh ini merupakan latihan penerapan, bukan penetapan fakta bagi keluarga pembaca.
 
 ```kasus-berkas
-judul: Contoh penerapan Syafi’i
+judul: Contoh penerapan Syafi'i
 berkas: 14-khuntsa-x1-syf.waris.json
 harapan: lihat berkas
 ```
@@ -122,7 +122,7 @@ tingkat: dasar
 tanya: Jika tanda sudah menentukan jenis kelamin, bagaimana menghitungnya?
 * Ikuti jenis kelamin yang telah jelas | Tepat. Keraguannya sudah hilang.
 - Selalu tahan separuh hartanya | Belum tepat. Penahanan terkait keraguan yang masih ada. Lihat [[#2]].
-- Selalu rata-rata dua jenis kelamin | Belum tepat. Rata-rata bukan aturan Syafi’i. Lihat [[#3]].
+- Selalu rata-rata dua jenis kelamin | Belum tepat. Rata-rata bukan aturan Syafi'i. Lihat [[#3]].
 pembahasan: Khuntsa yang sudah punya tanda penjelas (ghairu musykil) dihitung sesuai jenis kelamin yang ditetapkan.
 rujukan: R13-9
 ```
@@ -142,10 +142,10 @@ rujukan: R13-9
 kode: K-14.3-4
 tingkat: sulit
 tanya: Seseorang berkata, "Khuntsa ini sudah dewasa dan tidak akan jelas lagi, jadi hartanya dirata-ratakan saja." Bagaimana kamu menilainya?
-- Benar, karena yang tidak diharapkan jelas memakai rata-rata | Belum tepat. Rata-rata bukan aturan Syafi’i ([[#2]]).
-* Keliru: menurut Syafi’i keduanya tetap memakai bagian yang yakin dan menahan yang diragukan | Tepat. Dewasa tidak langsung memindahkan ke rata-rata.
+- Benar, karena yang tidak diharapkan jelas memakai rata-rata | Belum tepat. Rata-rata bukan aturan Syafi'i ([[#2]]).
+* Keliru: menurut Syafi'i keduanya tetap memakai bagian yang yakin dan menahan yang diragukan | Tepat. Dewasa tidak langsung memindahkan ke rata-rata.
 - Keliru: ia langsung ditetapkan sebagai laki-laki | Belum tepat. Penetapan memerlukan tanda ([[#4]]).
-pembahasan: Musykil yang masih diharapkan jelas maupun yang tidak, keduanya memakai bagian yang yakin menurut Syafi’i.
+pembahasan: Musykil yang masih diharapkan jelas maupun yang tidak, keduanya memakai bagian yang yakin menurut Syafi'i.
 rujukan: R13-9
 ```
 

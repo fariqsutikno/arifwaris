@@ -66,7 +66,7 @@ judul: Cara mengingat: tiga langkah tanzil
 penutup: Nama hubungan saja belum cukup; **jalur ke perantara** harus ditulis.
 ```
 
-Jika satu perantara diwakili beberapa orang, bagian perantara dibagi lagi kepada mereka. Posisi Syafi’i menggunakan perbandingan laki-laki dan perempuan 2:1, kecuali cabang yang perantaranya memang berbagi sama rata, seperti anak-anak saudara seibu. Jangan mengubah seluruh cabang menjadi sama rata; itu berbeda dari posisi Syafi’i.
+Jika satu perantara diwakili beberapa orang, bagian perantara dibagi lagi kepada mereka. Posisi Syafi'i menggunakan perbandingan laki-laki dan perempuan 2:1, kecuali cabang yang perantaranya memang berbagi sama rata, seperti anak-anak saudara seibu. Jangan mengubah seluruh cabang menjadi sama rata; itu berbeda dari posisi Syafi'i.
 
 ## Tiga bentuk susunan
 
@@ -79,7 +79,7 @@ jawab: Tidak. Ini pengecualian: perantaranya memang berbagi sama rata, sehingga 
 ```
 ```lipat
 judul: Bagaimana metode qarabah madzhab Hanafi?
-Metode *qarabah* dalam madzhab Hanafi memakai urutan kedekatan tersendiri. Metode itu cukup dibedakan dari tanzil; jangan mencampur urutannya ke perhitungan Syafi’i.
+Metode *qarabah* dalam madzhab Hanafi memakai urutan kedekatan tersendiri. Metode itu cukup dibedakan dari tanzil; jangan mencampur urutannya ke perhitungan Syafi'i.
 ```
 
 ## Perhatikan keputusan di Lab
@@ -87,7 +87,7 @@ Metode *qarabah* dalam madzhab Hanafi memakai urutan kedekatan tersendiri. Metod
 Buka contoh berikut untuk mengikuti penerapan kaidah pada satu susunan keluarga. Periksa hubungan setiap penerima dan tahap yang menentukan haknya sebelum membandingkan angka akhir. Contoh ini merupakan latihan penerapan, bukan penetapan fakta bagi keluarga pembaca.
 
 ```kasus-berkas
-judul: Contoh penerapan Syafi’i
+judul: Contoh penerapan Syafi'i
 cerita: Contoh ini sama dengan pelajaran 12-1; kali ini perhatikan langkah yang dibahas di pelajaran ini.
 berkas: 12-arham-khalah-ammah.waris.json
 harapan: lihat berkas
@@ -119,9 +119,9 @@ rujukan: R14-6, R14-8
 ```soal
 kode: K-12.2-2
 tingkat: dasar
-tanya: Apakah seluruh cabang dibagi sama rata menurut Syafi’i?
+tanya: Apakah seluruh cabang dibagi sama rata menurut Syafi'i?
 * Tidak; 2:1 dengan pengecualian cabang yang perantaranya sama rata | Tepat. Pengecualiannya, misalnya, anak-anak saudara seibu.
-- Ya, seluruhnya sama rata | Belum tepat. Itu bukan kaidah Syafi’i yang dibahas. Lihat [[#2]].
+- Ya, seluruhnya sama rata | Belum tepat. Itu bukan kaidah Syafi'i yang dibahas. Lihat [[#2]].
 - Seluruhnya selalu 2:1 tanpa pengecualian | Belum tepat. Anak-anak saudara seibu merupakan pengecualian. Lihat [[#3]].
 pembahasan: Cabang dibagi 2 : 1. Bila perantaranya sendiri berbagi sama rata, cabangnya juga sama rata.
 rujukan: R14-6, R14-8
