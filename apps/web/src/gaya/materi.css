@@ -10,13 +10,13 @@
 .hero-materi h1{margin:0;max-width:24ch;font:500 var(--h1-hero)/1.1 var(--font-display);letter-spacing:-.02em;text-wrap:balance}
 .hero-materi .isi-hero-mini{display:flex;align-items:center;justify-content:space-between;gap:24px;align-self:stretch}
 .hero-materi .isi-hero-mini>svg{flex:none;color:rgba(255,255,255,.85)}
-@media (max-width:640px){.hero-materi .isi-hero-mini>svg{display:none}}
+@media (max-width:560px){.hero-materi .isi-hero-mini>svg{display:none}}
 .hero-materi.hero-mini h1,.halaman-hukum .hero-materi h1{font:600 var(--h1-datar)/1.2 var(--font-display);letter-spacing:-.01em}
 .hero-materi .lead{max-width:62ch;margin:0;font-size:18px;color:rgba(255,255,255,.88)}
 .hero-materi .label-langkah{color:rgba(255,255,255,.75)}
 .hero-materi .lencana-draf{color:var(--putih);padding:4px 12px;border-radius:var(--radius-pill);background:rgba(255,255,255,.16)}
 .halaman-materi>.tata-materi{max-width:none;padding:28px var(--sisi) 72px;grid-template-columns:300px minmax(0,1fr);gap:28px}
-@media (min-width:981px){
+@media (min-width:901px){
   body.layar-beranda .halaman-materi>.hero-materi{padding-top:104px}
   .hero-materi .baris-hero-materi{margin-top:6px}
 }
@@ -93,20 +93,20 @@ summary.judul-modul-sidebar:focus-visible{outline:3px solid var(--focus);outline
 .nomor-bagian{flex:none;font:700 12px var(--font-sans);letter-spacing:.08em;color:var(--aksen-tua);font-variant-numeric:tabular-nums}
 .rail-isi{display:none}
 
-@media (min-width:1280px){
+@media (min-width:1201px){
   .halaman-materi>.tata-materi{grid-template-columns:300px minmax(0,1fr) 240px}
   .rail-isi{display:flex;flex-direction:column;gap:8px;position:sticky;top:88px;align-self:start;max-height:calc(100vh - 112px);overflow-y:auto}
   .rail-isi .label-langkah{padding-inline:10px}
   .tombol-isi-bilah{display:none}
 }
-@media (max-width:980px){.isi-bilah-baca,.menu-isi-bilah{padding-inline:16px}.halaman-materi>.tata-materi{grid-template-columns:1fr;gap:16px;padding-top:20px}}
-@media (max-width:860px){.tata-materi>.konten-materi{padding:24px 20px;border-radius:var(--radius-lg)}}
+@media (max-width:900px){.isi-bilah-baca,.menu-isi-bilah{padding-inline:16px}.halaman-materi>.tata-materi{grid-template-columns:1fr;gap:16px;padding-top:20px}}
+@media (max-width:900px){.tata-materi>.konten-materi{padding:24px 20px;border-radius:var(--radius-lg)}}
 
 /* HP: header transparan melayang di atas hero (aplikasi.css), jadi isi hero turun di bawahnya */
 @media (max-width:720px){.hero-materi{padding-top:88px}}
 
 @media (prefers-reduced-motion:reduce){.bilah-baca,.bilah-baca.tampil{transition:none}.bar-baca>span{transition:none}}
-@media (min-width:861px){.sidebar-materi{top:88px;max-height:calc(100vh - 108px)}}
+@media (min-width:901px){.sidebar-materi{top:88px;max-height:calc(100vh - 108px)}}
 
 /* navigasi bawah: tombol yang tidak ada (pelajaran pertama/terakhir) tidak dirender; Berikutnya selalu di ujung */
 .navigasi-materi{display:flex;flex-wrap:wrap;gap:10px}
@@ -144,7 +144,7 @@ a.tautan-bab:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
 .cara-berpikir li{display:grid;grid-template-columns:28px minmax(0,1fr) minmax(0,1fr);gap:12px;align-items:start;padding:10px 12px;border-radius:var(--radius-kartu);background:var(--krem);font-size:16px;counter-increment:langkah}
 .cara-berpikir li::before{content:counter(langkah);display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--primary);color:var(--on-primary);font:700 12px var(--font-sans)}
 .tanya-langkah{font-weight:600}
-@media (max-width:640px){.cara-berpikir li{grid-template-columns:28px minmax(0,1fr)}.akibat-langkah{grid-column:2}}
+@media (max-width:560px){.cara-berpikir li{grid-template-columns:28px minmax(0,1fr)}.akibat-langkah{grid-column:2}}
 
 /* peta bab: pohon bercabang di layar lebar, menurun di HP */
 .peta-bab{margin:0 0 28px;padding:20px 16px;border-radius:var(--radius-lg);background:var(--krem);overflow-x:auto}

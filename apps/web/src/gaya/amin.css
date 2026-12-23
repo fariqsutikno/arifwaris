@@ -5,7 +5,7 @@
 body:has(.bar-bawah) .amin-pintu{bottom:152px}
 
 .amin-panel{position:fixed;inset-block:0;inset-inline-end:0;width:400px;z-index:var(--z-menu);display:flex;flex-direction:column;background:var(--surface-raised);border-inline-start:var(--border-w) solid var(--outline);font:400 14px/1.5 var(--font-sans);color:var(--ink)}
-@media(min-width:1100px){body.amin-terbuka{padding-inline-end:400px}}
+@media(min-width:1201px){body.amin-terbuka{padding-inline-end:400px}}
 .amin-kepala{display:flex;align-items:center;gap:10px;padding:14px 16px;border-bottom:var(--border-w) solid var(--outline)}
 .amin-kepala h2{font:700 16px/1.2 var(--font-sans);margin:0}
 .amin-kepala p{margin:0;font-size:12px;color:var(--ink-muted)}
@@ -82,7 +82,7 @@ body:has(.bar-bawah) .amin-pintu{bottom:152px}
 .amin-pc-daftar button{grid-row:1 / span 2;grid-column:2}
 .amin-pc-isi{display:flex;flex-direction:column;gap:12px}
 
-@media(max-width:1099px){
+@media(max-width:1200px){
   .amin-panel{inset-block:auto 0;inset-inline:0;width:auto;max-height:82vh;height:82vh;border-inline-start:0;border-top:var(--border-w) solid var(--outline);border-radius:var(--radius-lg) var(--radius-lg) 0 0;box-shadow:0 -10px 30px rgba(20,40,30,.12)}
   .amin-panel::before{content:"";width:40px;height:4px;border-radius:var(--radius-xs);background:var(--outline);margin:8px auto 0;flex:none}
   .amin-pintu{bottom:84px}

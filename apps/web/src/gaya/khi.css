@@ -35,4 +35,4 @@
 .bagian-peringatan li::before{background:#6b4f00}
 .sumber-khi{display:grid;gap:8px}
 .penutup-khi{margin:0;padding:2px 6px 0;font-size:14px;color:var(--ink-muted)}
-@media(max-width:860px){.latar-khi{place-items:stretch}.panel-khi{width:100%;border-radius:0}}
+@media(max-width:900px){.latar-khi{place-items:stretch}.panel-khi{width:100%;border-radius:0}}

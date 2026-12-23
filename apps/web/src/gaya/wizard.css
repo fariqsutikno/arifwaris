@@ -1,10 +1,10 @@
 /* Wizard ArifLab: kerangka hero gelap (dari beranda.css) + lembar krem yang menimpa hero, seperti sesi kuis Latihan.
    Stepper bulat berhubung garis di dalam hero; panggung pohon gelap di samping isian. Gerak hanya transform/opacity. */
 .halaman-wizard{--sisi:16px;padding:0 0 120px;overflow-wrap:anywhere}
-@media (min-width:981px){.halaman-wizard{--sisi:max(24px,calc((100% - 1320px)/2))}}
+@media (min-width:901px){.halaman-wizard{--sisi:max(24px,calc((100% - 1320px)/2))}}
 
 .halaman-wizard>.hero-wizard{display:block;padding:92px var(--sisi) 64px}
-@media (min-width:981px){body.layar-beranda .halaman-wizard>.hero-wizard{padding-top:112px}}
+@media (min-width:901px){body.layar-beranda .halaman-wizard>.hero-wizard{padding-top:112px}}
 .isi-hero-wizard{display:flex;flex-direction:column;align-items:flex-start;gap:14px;max-width:760px}
 .hero-wizard .label-langkah{color:rgba(255,255,255,.78)}
 .hero-wizard .pertanyaan-utama{font:500 clamp(30px,4.4vw,48px)/1.06 var(--font-display);letter-spacing:-.03em;animation:naik .6s cubic-bezier(.2,.7,.2,1) both}
@@ -66,7 +66,7 @@ body.layar-hasil .halaman-hasil{--sisi:16px;max-width:none;margin:0;padding:0 0 
 body.layar-hasil .halaman-hasil>.hero-hasil{border-radius:0;padding:92px var(--sisi) 62px}
 body.layar-hasil .halaman-hasil>.tata-hasil{position:relative;margin-top:-30px;padding:32px var(--sisi) 28px;border-radius:var(--radius-lg) var(--radius-lg) 0 0;background:var(--krem);box-shadow:0 -10px 40px rgba(0,0,0,.18)}
 body.layar-hasil .halaman-hasil>.kaki-hasil{padding:14px var(--sisi) 0}
-@media (min-width:981px){
+@media (min-width:901px){
   body.layar-hasil .halaman-hasil{--sisi:max(24px,calc((100% - 1320px)/2))}
   body.layar-hasil .halaman-hasil>.hero-hasil{padding-top:112px}
   body.layar-hasil .kepala{max-width:1320px;margin-top:0;padding-top:28px}
@@ -191,7 +191,7 @@ body.layar-hasil .halaman-hasil>.kaki-hasil{padding:14px var(--sisi) 0}
 
 /* [VIS-004] Wizard di HP/tablet: bar Kembali/Lanjut sudah jadi navigasinya, jadi dok bawah disembunyikan dan hero dipadatkan
    supaya pertanyaan pertama muncul di layar pertama (360×640). */
-@media (max-width:1099px){
+@media (max-width:1200px){
   body:has(.bar-bawah){--tinggi-nav-bawah:0px}
   body:has(.bar-bawah) .nav-bawah{display:none}
   body:has(.bar-bawah) .amin-pintu{bottom:96px}
@@ -211,7 +211,7 @@ body.layar-hasil .halaman-hasil>.kaki-hasil{padding:14px var(--sisi) 0}
 }
 
 /* [VIS-007] Hasil, "Apa yang dipakai": di HP label ditumpuk di atas nilai, supaya nilai tak jadi menara sempit. */
-@media (max-width:480px){
+@media (max-width:560px){
   .baris-info{grid-template-columns:1fr}
   .baris-info .lbl{grid-row:auto}
   .baris-info small{grid-column:1}

@@ -37,7 +37,7 @@ a.butir-notif:focus-visible{outline:3px solid var(--focus);outline-offset:-3px}
 @keyframes goyang{20%{transform:rotate(14deg)}40%{transform:rotate(-12deg)}60%{transform:rotate(8deg)}80%{transform:rotate(-4deg)}}
 @keyframes denyut{0%,60%,100%{box-shadow:0 0 0 2px var(--surface-raised)}70%{box-shadow:0 0 0 2px var(--surface-raised),0 0 0 7px rgba(242,104,42,.3)}}
 @keyframes muncul{from{opacity:0}}
-@media (min-width:981px){
+@media (min-width:901px){
   :is(body.layar-hasil,body.layar-beranda) .kepala .tombol-lonceng{border:0;background:rgba(255,255,255,.18);color:var(--putih)}
   :is(body.layar-hasil,body.layar-beranda) .kepala .tombol-lonceng:hover{background:rgba(255,255,255,.3)}
   :is(body.layar-hasil,body.layar-beranda) .kepala .titik-lonceng{box-shadow:0 0 0 2px var(--hero-2)}
@@ -52,14 +52,14 @@ a.butir-notif:focus-visible{outline:3px solid var(--focus);outline-offset:-3px}
 .kepala .tautan-streak{display:inline-flex;align-items:center;gap:6px;height:40px;padding:0 14px;border:1px solid var(--outline);border-radius:var(--radius-pill);background:var(--surface-raised);font:700 14px var(--font-display);white-space:nowrap;text-decoration:none}
 .kepala .tautan-streak:hover{background:var(--surface-sunken);text-decoration:none}
 .kepala .tautan-streak.redup{opacity:1;color:var(--ink-muted)}
-@media (min-width:981px){
+@media (min-width:901px){
   :is(body.layar-hasil,body.layar-beranda) .kepala .tautan-streak{border:0;background:rgba(255,255,255,.18);color:var(--putih)}
   :is(body.layar-hasil,body.layar-beranda) .kepala .tautan-streak:hover{background:rgba(255,255,255,.3)}
   :is(body.layar-hasil,body.layar-beranda) .kepala .tautan-streak.redup{color:rgba(255,255,255,.85)}
 }
 
 /* ─── bottom nav: dok kaca melayang (HP) ───────────────────────────────────────────────────────── */
-@media (max-width:1099px){
+@media (max-width:1200px){
   :root{--tinggi-nav-bawah:88px}
   .nav-bawah{inset-inline:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));display:flex;gap:4px;height:64px;padding:6px;border:1px solid rgba(255,255,255,.16);border-radius:var(--radius-lg);
     background:linear-gradient(135deg,rgba(10,35,38,.9),rgba(15,58,56,.88));-webkit-backdrop-filter:blur(18px) saturate(1.5);backdrop-filter:blur(18px) saturate(1.5);
@@ -166,7 +166,7 @@ html[data-gerak="kurang"] .confetti{display:none}
 .kaki-global a{padding:10px 0;color:var(--ink-muted);text-decoration:underline;text-underline-offset:3px}
 .kaki-global a:hover{color:var(--ink)}
 body:has(.bar-bawah) .kaki-global{display:none}
-@media (max-width:1099px){.kaki-global{padding-bottom:calc(28px + var(--tinggi-nav-bawah) + env(safe-area-inset-bottom,0px))}}
+@media (max-width:1200px){.kaki-global{padding-bottom:calc(28px + var(--tinggi-nav-bawah) + env(safe-area-inset-bottom,0px))}}
 
 /* GAY-043, GAY-044: satu idiom aksi teks (15 px, tebal 600, target 44 px, garis bawah menebal saat hover/fokus). Yang di dalam kalimat tetap seukuran kalimat. */
 :is(a,button):is(.tautan-aksi,.tautan-teks,.tautan,.aksi-teks,.tautan-ldl,.tautan-hero):not(.tautan-sebaris){font-size:16px;font-weight:600}

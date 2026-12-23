@@ -56,7 +56,7 @@ a.kartu-lanjut-hero:focus-visible{outline:3px solid var(--focus);outline-offset:
 .halaman-belajar .zona-reset,.halaman-belajar .tombol-hapus-semua{margin-top:4px}
 .halaman-belajar .zona-reset{grid-column:1/-1}
 
-@media (max-width:980px){
+@media (max-width:900px){
   .hero-pusat{grid-template-columns:1fr}
   .jalur-modul>li{grid-column:span 3!important}
   .jalur-modul>li:last-child:nth-child(odd){grid-column:1/-1!important}
