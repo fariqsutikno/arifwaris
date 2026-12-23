@@ -112,7 +112,7 @@ Apakah imbalan dibayar dari harta pribadi? -> pindahkan saham kepada pembayar se
 Apakah kerelaan dan kecakapan pihak terkait sudah jelas? -> bila belum, jangan menganggap kesepakatan telah berlaku
 ```
 
-Jangan mencoret nama orang yang keluar lalu mengulangi hukum waris seolah ia tidak hidup ketika pewaris wafat. Takharuj memindahkan hak melalui kesepakatan sesudah pembagian normal diketahui; ia berbeda dari [[>5-1-hajb]], yang menentukan gugurnya hak karena ada ahli waris lain.
+Jangan mencoret nama orang yang keluar lalu mengulangi hukum waris seolah ia tidak hidup ketika pewaris wafat. Takharuj memindahkan hak melalui kesepakatan sesudah pembagian normal diketahui; ia berbeda dari [[>5-1b-hajb-hirman]], yang menentukan gugurnya hak karena ada ahli waris lain.
 
 ```tebak
 tanya: Jelaskan ke temanmu: apa bedanya suami yang "keluar" lewat takharuj dengan saudara yang "gugur" lewat hajb?

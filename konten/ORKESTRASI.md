@@ -134,8 +134,9 @@ Topik wajib soal: `ashabahBilGhair`, `ashabahMaalGhair`, `konsep:urutan-ashabah`
 ### Modul 5
 | Slug | Sumber KB sesuai kerangka | Prasyarat minimum |
 |---|---|---|
-| 5-1-hajb | 06: 6.1–6.4, 6.6 | 4-3-ayah-kakek-dan-wala |
-| 5-2-tabel-hajb | 06: 6.5; 04: 4.11, 4.13; 05: 5.2; 16 kasus 17, 17b, 18 | 5-1-hajb |
+| 5-1-hajb | 06: 6.1–6.3 | 4-3-ayah-kakek-dan-wala |
+| 5-1b-hajb-hirman | 06: 6.4, 6.6 | 5-1-hajb |
+| 5-2-tabel-hajb | 06: 6.5; 04: 4.11, 4.13; 05: 5.2; 16 kasus 17, 17b, 18 | 5-1b-hajb-hirman |
 Fakta wajib benar: 6–9.
 Topik wajib soal: `hajb:SAUDARA_KANDUNG`, `hajb:SAUDARA_SEIBU`, `hajb:CUCU_LK`, `hajb:CUCU_PR`, `hajb:KAKEK`, `hajb:SAUDARA_SEBAPAK`, `hajb:SAUDARI_SEBAPAK`, `hajb:PAMAN_KANDUNG`, empat pemicu nuqshan, mahjub tetap mengurangi, enam yang tidak pernah gugur.
 

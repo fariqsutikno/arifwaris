@@ -20,11 +20,14 @@ const KUNCI_LATIHAN = 'arif-waris:progres-latihan';
 const KUNCI_SKOR_PAKET = 'arif-waris:skor-paket';
 const KUNCI_REKOR_PAKET = 'arif-waris:rekor-paket';
 const AWALAN_CATATAN_LAMA = 'arif-waris:catatan:';
+const HAJB_INDUK = '5-1-hajb';
+const HAJB_PECAHAN = '5-1b-hajb-hirman';
 /** Data hasil migrasi kalah dari data mana pun yang punya waktu (spec: diubahPada = 0). */
 const WAKTU_LAMA = new Date(0).toISOString();
 
 export function bacaProgresBelajar(): Record<string, ProgresBelajar> {
   migrasiCatatanLama();
+  migrasiPecahHajb();
   return bacaObjek<ProgresBelajar>(KUNCI_BELAJAR);
 }
 
@@ -37,6 +40,7 @@ export function tandaiPelajaranSelesai(slug: string): void {
   // Materi memanggil ini berulang saat menggulir; kegiatan hanya sekali per penyelesaian.
   if (bacaProgresBelajar()[slug]?.selesai) return;
   const baris: ProgresBelajar = { pelajaranSlug: slug, selesai: true, diubahPada: new Date().toISOString() };
+  if (slug === HAJB_INDUK) tandaiHajbVersiBaru();
   simpanMentah(KUNCI_BELAJAR, JSON.stringify({ ...bacaProgresBelajar(), [slug]: baris }));
   antre({ tabel: 'belajar', baris });
   antre({ tabel: 'kegiatan', baris: { id: idAcak(), jenis: 'pelajaran', slug, benar: null } });
@@ -115,6 +119,25 @@ export function migrasiJawabanLatihan(): void {
   if (!lama.length) return;
   for (const baris of lama) baris.jawabanTerakhir = kodeJawaban(baris.soalSlug, baris.jawabanTerakhir) ?? baris.jawabanTerakhir;
   simpanMentah(KUNCI_LATIHAN, JSON.stringify(semua));
+}
+
+/** 5-1 lama dipecah jadi 5-1 + 5-1b (T095b): yang sudah selesai 5-1 lama dianggap selesai keduanya. Ciri "lama" =
+ * belum ada baris 5-1b sama sekali; penyelesaian 5-1 versi baru selalu meninggalkan baris 5-1b (tandaiHajbVersiBaru).
+ * Padanan server: migrasi 20261223000003. */
+function migrasiPecahHajb(): void {
+  const semua = bacaObjek<ProgresBelajar>(KUNCI_BELAJAR);
+  const induk = semua[HAJB_INDUK];
+  if (!induk?.selesai || semua[HAJB_PECAHAN]) return;
+  simpanMentah(KUNCI_BELAJAR, JSON.stringify({ ...semua, [HAJB_PECAHAN]: { ...induk, pelajaranSlug: HAJB_PECAHAN } }));
+}
+
+/** Penanda "5-1b belum selesai". Waktunya paling lama supaya tidak pernah menimpa baris server yang sudah selesai. */
+function tandaiHajbVersiBaru(): void {
+  const semua = bacaObjek<ProgresBelajar>(KUNCI_BELAJAR);
+  if (semua[HAJB_PECAHAN]) return;
+  const penanda: ProgresBelajar = { pelajaranSlug: HAJB_PECAHAN, selesai: false, diubahPada: WAKTU_LAMA };
+  simpanMentah(KUNCI_BELAJAR, JSON.stringify({ ...semua, [HAJB_PECAHAN]: penanda }));
+  antre({ tabel: 'belajar', baris: penanda });
 }
 
 const kunciLatihan = (jenis: JenisLatihan, soalSlug: string) => `${jenis}:${soalSlug}`;

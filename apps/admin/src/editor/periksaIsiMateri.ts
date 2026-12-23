@@ -16,7 +16,7 @@ export const memakaiFormatBaru = (markdown: string) => BLOK_FORMAT_BARU.test(mar
 
 export function periksaIsiMateri(markdown: string, slug: string): Temuan[] {
   if (!memakaiFormatBaru(markdown)) return [];
-  const slugBuatan = /^\d+-\d+-/.test(slug) ? slug : `1-1-${slug}`;
+  const slugBuatan = /^\d+-\d+[a-z]?-/.test(slug) ? slug : `1-1-${slug}`;
   const [modul, urutan] = slugBuatan.split('-');
   const kepala = ['---', `slug: ${slugBuatan}`, `modul: ${modul}`, `urutan: ${urutan}`, 'judul: x', 'tujuan: x', 'durasi: 1', 'tahap: semua', '---'];
   const hasil = periksaMateri([...kepala, markdown].join('\n'), `${slugBuatan}.md`, { slugDikenal: SEMUA_SLUG, bagianPelajaran: new Map() });

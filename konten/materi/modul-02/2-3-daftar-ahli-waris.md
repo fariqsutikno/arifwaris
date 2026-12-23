@@ -7,7 +7,7 @@ tujuan: Setelah pelajaran ini kamu bisa menyebutkan ahli waris yang mungkin hadi
 durasi: 12
 tahap: ahli-waris
 prasyarat: 2-2-penghalang-waris
-singgung: 2-4-tiga-cara-mewarisi, 12-1-dzawil-arham, 5-1-hajb
+singgung: 2-4-tiga-cara-mewarisi, 12-1-dzawil-arham, 5-1-hajb, 5-1b-hajb-hirman
 ---
 
 ```alur
@@ -180,7 +180,7 @@ Cocokkan hasil dua simulasi itu dengan tabel ringkas ini:
 
 Pada keadaan ketiga, suami dan istri tidak mungkin hadir bersamaan karena almarhum hanya satu orang.
 
-Dua hal perlu diperhatikan dari tabel itu. Pertama, kerabat yang paling jauh selalu tergeser oleh kerabat yang lebih dekat, sehingga paman dan sepupu tidak lagi menerima bagian. Kedua, yang hadir tetap memengaruhi bagian ahli waris lain walaupun ia sendiri tidak mendapat bagian ([[>5-1-hajb#6]]).
+Dua hal perlu diperhatikan dari tabel itu. Pertama, kerabat yang paling jauh selalu tergeser oleh kerabat yang lebih dekat, sehingga paman dan sepupu tidak lagi menerima bagian. Kedua, yang hadir tetap memengaruhi bagian ahli waris lain walaupun ia sendiri tidak mendapat bagian ([[>5-1b-hajb-hirman#2]]).
 
 ```dasar
 Susunan tiga keadaan ini disebutkan an-Nawawi dalam Raudhah ath-Thalibin.

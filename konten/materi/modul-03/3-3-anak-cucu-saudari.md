@@ -211,7 +211,7 @@ Rincian siapa menggugurkan siapa, termasuk kedudukan cucu perempuan yang berting
 
 ## Anak perempuan tidak pernah gugur
 
-Berbeda dari cucu perempuan, anak perempuan tidak dapat digugurkan oleh siapa pun. Ia termasuk enam ahli waris yang tidak pernah terkena hajb hirman, dan kehadirannya justru menggugurkan kerabat lain, seperti saudara seibu ([[>5-1-hajb]]).
+Berbeda dari cucu perempuan, anak perempuan tidak dapat digugurkan oleh siapa pun. Ia termasuk enam ahli waris yang tidak pernah terkena hajb hirman, dan kehadirannya justru menggugurkan kerabat lain, seperti saudara seibu ([[>5-1b-hajb-hirman]]).
 
 Yang dapat berubah pada anak perempuan hanya bentuk bagiannya, yaitu dari 1/2 atau 2/3 menjadi bagian sisa ketika ada anak laki-laki ([[#3]]). Bagiannya juga dapat mengecil karena berdesakan, misalnya ketika jumlah seluruh bagian melebihi harta ([[>6-2-aul]]).
 

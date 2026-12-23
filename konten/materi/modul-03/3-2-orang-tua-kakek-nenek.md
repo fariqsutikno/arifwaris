@@ -7,7 +7,7 @@ tujuan: Setelah pelajaran ini kamu bisa menentukan bagian ayah, ibu, kakek, dan 
 durasi: 10
 tahap: bagian
 prasyarat: 3-1-enam-bagian-pasti
-singgung: 3-3-anak-cucu-saudari, 3-4-saudara-saudari, 9-1-umariyyatain, 5-1-hajb
+singgung: 3-3-anak-cucu-saudari, 3-4-saudara-saudari, 9-1-umariyyatain, 5-1-hajb, 5-1b-hajb-hirman
 ---
 
 ```alur
@@ -96,7 +96,7 @@ terjemah: Kemenag RI
 
 Dua kata itu adalah وَلَدٌ (anak) dan إِخْوَةٌ (saudara-saudara). Dua pemicu inilah yang menurunkan ibu dari 1/3 ke 1/6. Salah satu pemicu saja sudah cukup, dan keduanya tidak perlu muncul bersamaan. Pemicu pertama adalah keberadaan far'u warits, laki-laki maupun perempuan. Pemicu kedua adalah [[jam-min-al-ikhwah|jam' min al-ikhwah]], yaitu dua orang saudara atau lebih. Saudara yang dihitung di sini mencakup saudara kandung, saudara sebapak, dan saudara seibu, laki-laki maupun perempuan.
 
-Satu hal penting melekat pada pemicu kedua: saudara yang sudah gugur pun tetap dihitung. Ayah memang menggugurkan seluruh saudara dari warisan, tetapi keberadaan mereka tetap menurunkan bagian ibu. Cara memeriksa siapa yang gugur dan siapa yang tetap mengurangi bagian orang lain diuraikan pada [[>5-1-hajb]].
+Satu hal penting melekat pada pemicu kedua: saudara yang sudah gugur pun tetap dihitung. Ayah memang menggugurkan seluruh saudara dari warisan, tetapi keberadaan mereka tetap menurunkan bagian ibu. Cara memeriksa siapa yang gugur dan siapa yang tetap mengurangi bagian orang lain diuraikan pada [[>5-1b-hajb-hirman#2]].
 
 ```tebak
 tanya: Ayah, ibu, seorang saudara kandung, dan seorang saudari kandung. Kedua saudara itu gugur karena ayah. Tebak: ibu mendapat 1/3 atau 1/6?

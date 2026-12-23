@@ -210,7 +210,7 @@ kode: K-2.4-1
 tingkat: dasar
 tanya: Seorang laki-laki wafat dan meninggalkan istri, ibu, serta seorang saudara laki-laki kandung. Bagaimana cara saudara laki-laki itu mewarisi?
 * Ia menerima sisa setelah bagian istri dan ibu diambil | Tepat. Anak laki-laki dan saudara laki-laki termasuk penerima sisa ([[#4]]).
-- Ia tidak mendapat apa pun karena ada ibu | Belum tepat. Ibu tidak menggugurkan saudara laki-laki; yang menggugurkannya anak laki-laki, cucu laki-laki, atau ayah ([[>5-1-hajb]]).
+- Ia tidak mendapat apa pun karena ada ibu | Belum tepat. Ibu tidak menggugurkan saudara laki-laki; yang menggugurkannya anak laki-laki, cucu laki-laki, atau ayah ([[>5-1b-hajb-hirman]]).
 - Ia menerima 1/6 sebagai bagian pasti | Belum tepat. Saudara laki-laki kandung tidak punya bagian pasti ([[#4]]).
 pembahasan: Penerima sisa tidak diberi pecahan tertentu, tetapi mengambil harta yang tersisa setelah bagian pasti dibagikan.
 rujukan: R03-6

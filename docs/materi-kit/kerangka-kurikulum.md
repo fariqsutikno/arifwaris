@@ -47,7 +47,8 @@ Level: A1 = modul 1–3, A2 = modul 4–5, B1 = modul 6–8, B2 = modul 9–10, 
 
 | Slug | Judul | Tahap | Sumber | Pertanyaan pemandu | Poin wajib |
 |---|---|---|---|---|---|
-| 5-1-hajb (ada) | Hajb, siapa tetap mendapat dan siapa tergeser | hajb | 06: 6.1–6.4, 6.6 | Dalam satu kasus, siapa yang gugur dan siapa yang bagiannya mengecil? | lihat contoh `contoh/5-1-hajb.md` |
+| 5-1-hajb (ada) | Hajb dan bagian yang berkurang | hajb | 06: 6.1–6.3 | Apa itu hajb, siapa yang tidak pernah gugur, dan bagian siapa yang mengecil? | pengertian; enam yang tidak pernah gugur; empat pemicu nuqshan; contoh `contoh/5-1-hajb.md` |
+| 5-1b-hajb-hirman (ada) | Hajb hirman, siapa yang gugur | hajb | 06: 6.4, 6.6 | Dalam satu kasus, siapa yang gugur? | lima kaidah hirman; mahjub tetap mengurangi; empat kelompok ahli waris |
 | 5-2-tabel-hajb | Tabel lengkap hajb, kasus cucu perempuan dan saudari sebapak | hajb | 06: 6.5; 04: 4.11, 4.13; 05: 5.2; 16 kasus 17, 17b, 18 | Bagaimana memeriksa hajb secara lengkap, termasuk cucu perempuan dan saudari sebapak? | tabel 6.5 dibaca per baris dengan alasan; cucu perempuan bersama dua anak perempuan dan mu'ashshib; saudari sebapak bersama dua saudari kandung; ashabah gugur bila furudh habis |
 
 ## Bagian II: Menghitung

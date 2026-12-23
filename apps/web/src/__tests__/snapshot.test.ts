@@ -33,7 +33,7 @@ test('pasangSnapshot mengganti isi getter', () => {
   const asli = snapshotTerpasang();
   pasangSnapshot({ versi: 99, konten: [], diksi: [] });
   expect(daftarKonten('materi')).toEqual([]);
-  expect(daftarPelajaran()).toHaveLength(55);
+  expect(daftarPelajaran()).toHaveLength(56);
   expect(daftarPelajaran().every(pelajaran => pelajaran.perluCek)).toBe(true);
   pasangSnapshot(asli);
 });

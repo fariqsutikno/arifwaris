@@ -7,7 +7,7 @@ tujuan: Setelah pelajaran ini kamu bisa menentukan bagian saudari kandung, sauda
 durasi: 18
 tahap: bagian
 prasyarat: 3-3-anak-cucu-saudari
-singgung: 3-1-enam-bagian-pasti, 4-1-tiga-jenis-ashabah, 5-1-hajb, 5-2-tabel-hajb, 10-1-kakek-dan-saudara
+singgung: 3-1-enam-bagian-pasti, 4-1-tiga-jenis-ashabah, 5-1-hajb, 5-1b-hajb-hirman, 5-2-tabel-hajb, 10-1-kakek-dan-saudara
 ---
 
 ```alur
@@ -122,7 +122,7 @@ Bandingkan kedua bentuk tadi. Dalam ashabah bil ghair, saudari berbagi sisa deng
 
 Saudari kandung gugur karena dua hal: adanya far'u warits laki-laki, yaitu anak laki-laki atau cucu laki-laki, dan adanya ayah.
 
-Keduanya termasuk kaidah hajb yang sudah dikenal: keturunan laki-laki menutup seluruh kerabat samping, dan ayah juga menutup seluruh kerabat samping ([[>5-1-hajb]]). Karena itu, kehadiran anak laki-laki menggugurkan seluruh saudara, sedangkan kehadiran anak perempuan tidak. Anak laki-laki itu sendiri tidak pernah gugur oleh ahli waris mana pun, sehingga kehadirannya selalu menutup jalur saudara.
+Keduanya termasuk kaidah hajb yang sudah dikenal: keturunan laki-laki menutup seluruh kerabat samping, dan ayah juga menutup seluruh kerabat samping ([[>5-1b-hajb-hirman]]). Karena itu, kehadiran anak laki-laki menggugurkan seluruh saudara, sedangkan kehadiran anak perempuan tidak. Anak laki-laki itu sendiri tidak pernah gugur oleh ahli waris mana pun, sehingga kehadirannya selalu menutup jalur saudara.
 
 ```ingat
 judul: Cara mengingat: saudari kandung di depan keturunan
@@ -235,7 +235,7 @@ Perhatikan bahwa 1/3 pada baris kedua tabel adalah jatah kelompok, sama seperti 
 
 Tiga hal khas membedakan saudara seibu dari saudara kandung. Pertama, laki-laki dan perempuan sama bagiannya, sehingga aturan dua banding satu tidak berlaku. Kedua, saudara laki-laki seibu tidak mengashabahkan saudari seibu. Ketiga, mereka tetap mewarisi bersama ibu, walaupun hubungannya kepada almarhum melewati ibu.
 
-Kelompok ini juga paling mudah gugur. Keturunan almarhum sudah cukup untuk menggugurkannya, **termasuk anak perempuan dan cucu perempuan**, sedangkan saudari kandung tidak gugur oleh keturunan perempuan ([[>5-1-hajb]]).
+Kelompok ini juga paling mudah gugur. Keturunan almarhum sudah cukup untuk menggugurkannya, **termasuk anak perempuan dan cucu perempuan**, sedangkan saudari kandung tidak gugur oleh keturunan perempuan ([[>5-1b-hajb-hirman]]).
 
 ```dasar
 Bagian 1/6 untuk seorang saudara seibu dan 1/3 untuk dua atau lebih, dibagi rata antara laki-laki dan perempuan. Sumbernya An-Nisa' 12 dan disebutkan an-Nawawi dalam Raudhah ath-Thalibin.

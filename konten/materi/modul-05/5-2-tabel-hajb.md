@@ -6,14 +6,14 @@ judul: Tabel hajb, cucu perempuan, dan saudari sebapak
 tujuan: Setelah pelajaran ini kamu bisa memeriksa penggugur setiap ahli waris dan pengecualian cucu perempuan serta saudari sebapak.
 durasi: 10
 tahap: hajb
-prasyarat: 5-1-hajb
+prasyarat: 5-1b-hajb-hirman
 singgung: 
 ---
 
 ```alur
 tahap: hajb
 tanya: Siapa menggugurkan siapa, dan kapan perempuan tetap mendapat melalui mu'ashshib?
-bekal: kaidah pada [[>5-1-hajb]]
+bekal: kaidah pada [[>5-1b-hajb-hirman]]
 hasil: daftar penerima yang siap ditentukan bagiannya
 ```
 

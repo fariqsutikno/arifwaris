@@ -7,7 +7,7 @@ tujuan: Setelah pelajaran ini kamu bisa mengikuti sembilan tahap pembagian waris
 durasi: 15
 tahap: semua
 prasyarat: 1-1-apa-itu-faraidh, 1-2-harta-dibereskan-dulu
-singgung: 1-4-hibah-dan-harta-bersama, 2-1-rukun-syarat-sebab, 2-2-penghalang-waris, 2-3-daftar-ahli-waris, 3-1-enam-bagian-pasti, 4-1-tiga-jenis-ashabah, 5-1-hajb, 6-1-ashlul-masalah, 6-2-aul, 6-3-radd, 7-2-tashih, 8-1-ke-rupiah, 8-3-satu-kasus-utuh
+singgung: 1-4-hibah-dan-harta-bersama, 2-1-rukun-syarat-sebab, 2-2-penghalang-waris, 2-3-daftar-ahli-waris, 3-1-enam-bagian-pasti, 4-1-tiga-jenis-ashabah, 5-1-hajb, 5-1b-hajb-hirman, 6-1-ashlul-masalah, 6-2-aul, 6-3-radd, 7-2-tashih, 8-1-ke-rupiah, 8-3-satu-kasus-utuh
 ---
 
 ```alur

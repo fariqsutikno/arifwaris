@@ -7,7 +7,7 @@ tujuan: Setelah pelajaran ini kamu bisa menentukan siapa yang dikeluarkan dari d
 durasi: 11
 tahap: penghalang
 prasyarat: 2-1-rukun-syarat-sebab
-singgung: 15-1-murtad, 5-1-hajb, 14-5-gharqa
+singgung: 15-1-murtad, 5-1-hajb, 5-1b-hajb-hirman, 14-5-gharqa
 ---
 
 ```alur
@@ -194,7 +194,7 @@ Contoh yang biasa disebutkan adalah pengakuan nasab. Bila seseorang mengaku seba
 
 Semua penghalang di atas memiliki akibat yang sama. Orang yang terkena penghalang dikeluarkan dari daftar ahli waris seolah ia tidak pernah ada. Ia tidak mendapat bagian, dan ia juga tidak memengaruhi bagian siapa pun.
 
-Akibat kedua itulah yang membedakannya dari [[hajb]]. Ahli waris yang gugur karena kaidah hajb tetap dihitung sebagai kerabat, sehingga ia masih dapat menurunkan bagian ibu dari 1/3 menjadi 1/6 ([[>5-1-hajb#6]]). Kerabat yang terkena penghalang tidak melakukan itu.
+Akibat kedua itulah yang membedakannya dari [[hajb]]. Ahli waris yang gugur karena kaidah hajb tetap dihitung sebagai kerabat, sehingga ia masih dapat menurunkan bagian ibu dari 1/3 menjadi 1/6 ([[>5-1b-hajb-hirman#2]]). Kerabat yang terkena penghalang tidak melakukan itu.
 
 ```tebak
 tanya: Dua keluarga di bawah sama-sama berisi ayah, ibu, dan dua saudara kandung, dan di keduanya tidak ada saudara yang mendapat bagian. Sebelum membuka peraga, tebak: apakah bagian ibu di kedua keluarga sama?

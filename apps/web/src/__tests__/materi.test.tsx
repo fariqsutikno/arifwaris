@@ -27,7 +27,7 @@ describe('halaman belajar', () => {
     expect(screen.getAllByRole('heading', { level: 2 }).map(judul => judul.textContent)).toEqual(['Belajar', 'Latihan', 'Cari tahu']);   // BLJ-013: lembar tanpa berkas tak dirender
     expect(within(screen.getByRole('region', { name: 'Latihan' })).getAllByRole('link')).toHaveLength(3);
     expect(screen.queryByText(/^Segera hadir:/)).toBeNull();
-    expect(daftarPelajaran()).toHaveLength(55);
+    expect(daftarPelajaran()).toHaveLength(56);
   });
 
   it('pelajaran dengan contoh: tabel dari engine, tautan dalil, dan selesai tersimpan', () => {

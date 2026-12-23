@@ -25,7 +25,7 @@ export function ContohJadi({ slug, indeks, saatUbahSendiri }: { slug: string; in
   // Bagian disebut dengan judulnya; nomor bagian hanya indeks internal materi (PRK-005).
   const judulBagian = nomorBagian(pelajaran.blok).filter(isi => isi.tingkat === 2 && isi.indeksBlok < indeks).at(-1)?.judul
     .map(potongan => ('teks' in potongan ? potongan.teks ?? '' : '')).join('');
-  const nomorPelajaran = `${pelajaran.modul}.${pelajaran.urutan}`;
+  const nomorPelajaran = pelajaran.slug.split('-').slice(0, 2).join('.');
   const asal = judulBagian ? t('belajar.contoh_dari_pelajaran_judul', { pelajaran: nomorPelajaran, judul: judulBagian }) : t('belajar.contoh_dari_pelajaran', { pelajaran: nomorPelajaran });
   // Jembatan dua arah (PRK-005): dari contoh bisa lanjut mengubahnya sendiri di Lab, sebagai kasus baru; contoh asli tak berubah.
   const pita = <>{asal} <a className="tautan-hero" href={tautanBelajar(slug)}>{t('belajar.kembali_ke_pelajaran')}</a>

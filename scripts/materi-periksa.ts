@@ -71,5 +71,5 @@ export function daftarMarkdown(jalur: string): string[] {
 
 /** Kolom pertama tabel kerangka: "| 5-1-hajb (ada) | ..." → 5-1-hajb. */
 export function slugKerangka(): string[] {
-  return [...readFileSync(KERANGKA, 'utf8').matchAll(/^\| (\d+-\d+-[a-z0-9-]+)/gm)].map(cocok => cocok[1]!);
+  return [...readFileSync(KERANGKA, 'utf8').matchAll(/^\| (\d+-\d+[a-z]?-[a-z0-9-]+)/gm)].map(cocok => cocok[1]!);
 }
