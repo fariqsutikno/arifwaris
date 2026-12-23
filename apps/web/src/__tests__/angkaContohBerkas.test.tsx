@@ -25,3 +25,9 @@ it('taqdir (14-2 mafqud) memakai tabel kemungkinan: bagian pasti + ditahan [KB 1
   const { container } = render(<Materi slug={slug} />);
   expect(container.querySelector('section.contoh-materi table.tabel-kemungkinan')).not.toBeNull();
 });
+
+it('tabel 14-6 [HNB] menyebut sumber sekunder [R13-19]', () => {
+  const slug = daftarPelajaran().find(p => p.slug.startsWith('14-6'))!.slug;
+  const { container } = render(<Materi slug={slug} />);
+  expect(container.querySelector('section.contoh-materi .catatan-madzhab')?.textContent).toContain('sumber sekunder');
+});

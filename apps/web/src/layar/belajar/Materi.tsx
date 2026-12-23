@@ -32,6 +32,7 @@ import { Laci } from '../../ui/Laci';
 import { ambilBagian, BilahBaca, idBagian, nomorTampil, RailIsi, useBacaan } from './DaftarIsi';
 import { Alur, Ayat, Bandingan, CaraBerpikir, Dasar, Ingat, Lipat, Matriks, Peta, Tebak } from './blok/BlokIsi';
 import { labelKunci } from './blok/hitungContoh';
+import { namaMadzhab } from '../DialogMadzhab';
 import { Peraga } from './blok/Peraga';
 import { Simulasi } from './blok/Simulasi';
 import { pelajaranPratinjau } from './pratinjauMateri';
@@ -278,7 +279,12 @@ function AngkaContohBerkas({ berkas }: { berkas: string }) {
       : ringkasan.taqdir ? <TabelKemungkinan {...umum} />
         : ringkasan.gharqa?.skenario ? <TabelSkenarioGharqa {...umum} />
           : ringkasan.gharqa ? <TabelPerHarta {...umum} daftarHarta={ringkasan.gharqa.harta} /> : null;
-  return tabel && <div className="wadah-tabel">{tabel}</div>;
+  // [R13-19] tata kerja tilad-tharif [HNB] baru bersumber Lahim (sekunder); tabelnya menyebut itu.
+  const bersumberSekunder = kasus.madzhab === 'hanbali' && ringkasan.gharqa !== undefined;
+  return tabel && <>
+    {bersumberSekunder && <p className="catatan-madzhab">{t('hitung.madzhab_sumber_sekunder', { nama: namaMadzhab('hanbali') })}</p>}
+    <div className="wadah-tabel">{tabel}</div>
+  </>;
 }
 
 const TINGGI_POHON_CONTOH = 220;
