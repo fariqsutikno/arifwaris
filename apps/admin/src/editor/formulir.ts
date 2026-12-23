@@ -1,7 +1,7 @@
 // Deskripsi form per jenis konten (data, bukan JSX). Menerima: jenis konten. Memutuskan: bidang apa saja yang tampil,
 // labelnya, dan cara nilainya dibentuk (teks, angka, Markdown, dst.). Menyerahkan ke nilaiForm.ts (konversi isi ↔ nilai)
 // dan FormKonten.tsx (perender). Field isi yang tidak disebut di sini tidak hilang: nilaiForm mempertahankannya dari isi asal.
-import type { BarisAhwal, JenisKonten } from '@waris/content';
+import { MADZHAB_TANYA_JAWAB, type BarisAhwal, type JenisKonten } from '@waris/content';
 
 export type JenisBidang =
   | 'teks' | 'teksPanjang' | 'angka' | 'pilihan' | 'centang' | 'tautan'
@@ -200,6 +200,8 @@ export const FORM_KONTEN: Record<JenisKonten, Bagian[]> = {
       { jalur: 'penyelesaian', label: 'Penyelesaian', jenis: 'markdownBlok', templat: TEMPLAT_PENYELESAIAN,
         bantuan: 'Jawaban ustadz atau lembaga fatwa. Hanya isi bila sumbernya jelas. Pakai templat supaya susunannya seragam.' },
       { jalur: 'jenis', label: 'Bentuk jawaban', jenis: 'pilihan', opsi: ['Saran ustadz', 'Fatwa'], samping: true },
+      { jalur: 'madzhab', label: 'Madzhab', jenis: 'pilihan', opsi: [...MADZHAB_TANYA_JAWAB], samping: true,
+        bantuan: 'Madzhab yang diikuti isi jawaban, bukan lembaganya. Disepakati = tidak menyentuh titik beda pendapat. Ragu = Belum dipastikan.' },
       { jalur: 'sumber', label: 'Sumber', jenis: 'teks', samping: true, contoh: 'Ustadz Fulan, kajian 12 Mei 2025',
         bantuan: 'Siapa yang menjawab dan di mana.' },
       { jalur: 'slug', label: 'Alamat tautan', jenis: 'teks', samping: true, identitas: { dari: 'judul' }, bantuan: BANTUAN_IDENTITAS },

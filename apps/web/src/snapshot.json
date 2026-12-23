@@ -37361,6 +37361,55 @@
    "id": "Kasus keluarga",
    "ar": "حالة الأسرة",
    "versiTerbit": 873
+  },
+  {
+   "kunci": "tanya_jawab.madzhab_syafii",
+   "halaman": "tanya_jawab",
+   "id": "Madzhab: Syafi'i",
+   "ar": "المذهب: الشافعي",
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "tanya_jawab.madzhab_hanbali",
+   "halaman": "tanya_jawab",
+   "id": "Madzhab: Hanbali",
+   "ar": "المذهب: الحنبلي",
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "tanya_jawab.madzhab_hanafi",
+   "halaman": "tanya_jawab",
+   "id": "Madzhab: Hanafi",
+   "ar": "المذهب: الحنفي",
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "tanya_jawab.madzhab_maliki",
+   "halaman": "tanya_jawab",
+   "id": "Madzhab: Maliki",
+   "ar": "المذهب: المالكي",
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "tanya_jawab.madzhab_disepakati",
+   "halaman": "tanya_jawab",
+   "id": "Disepakati empat madzhab",
+   "ar": "متفق عليه بين المذاهب الأربعة",
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "tanya_jawab.madzhab_belum",
+   "halaman": "tanya_jawab",
+   "id": "Madzhab: belum dipastikan",
+   "ar": "المذهب: لم يُحدَّد بعد",
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "tanya_jawab.madzhab_beda",
+   "halaman": "tanya_jawab",
+   "id": "Jawaban ini mengikuti madzhab {madzhab}; hasil bawaan aplikasi memakai madzhab Syafi'i, jadi angkanya bisa berbeda.",
+   "ar": "هذا الجواب على مذهب {madzhab}، والنتيجة الافتراضية في التطبيق على المذهب الشافعي، فقد تختلف الأرقام.",
+   "versiTerbit": 873
   }
  ]
 }

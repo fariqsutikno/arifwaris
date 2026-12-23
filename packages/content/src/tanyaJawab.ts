@@ -5,10 +5,16 @@ import type { Blok } from './materi.js';
 export const JENIS_TANYA_JAWAB = ['Saran ustadz', 'Fatwa'] as const;
 export type JenisTanyaJawab = (typeof JENIS_TANYA_JAWAB)[number];
 
+/** Madzhab yang diikuti isi jawaban (bukan lembaganya). "Disepakati" = tidak menyentuh titik khilaf KB 18;
+ *  "Belum dipastikan" = belum dicocokkan ke KB, masuk daftar tinjau tim (keputusan T126a, 2026-12-23). */
+export const MADZHAB_TANYA_JAWAB = ["Syafi'i", 'Hanbali', 'Hanafi', 'Maliki', 'Disepakati', 'Belum dipastikan'] as const;
+export type MadzhabTanyaJawab = (typeof MADZHAB_TANYA_JAWAB)[number];
+
 export interface KasusTanyaJawab {
   slug: string;
   judul: string;
   jenis: JenisTanyaJawab;
+  madzhab: MadzhabTanyaJawab;
   /** Satu kalimat untuk kartu daftar. */
   ringkasan: string;
   kasus: Blok[];

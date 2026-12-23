@@ -3,7 +3,7 @@
 // `#/tanya-jawab` = daftar (cari + chip kategori); `#/tanya-jawab/<slug>` = artikel, bisa dibagikan dan diatur ukuran hurufnya.
 
 import { useState } from 'react';
-import { JENIS_TANYA_JAWAB, semuaPotongan, type JenisTanyaJawab, type KasusTanyaJawab } from '@waris/content';
+import { JENIS_TANYA_JAWAB, semuaPotongan, type JenisTanyaJawab, type KasusTanyaJawab, type MadzhabTanyaJawab } from '@waris/content';
 import { daftarTanyaJawab } from '../../konten/sumber';
 import type { Kasus } from '../../kasus';
 import { UKURAN_BACA, bacaUkuranBaca, simpanUkuranBaca } from '../../preferensi';
@@ -15,6 +15,12 @@ import { t } from '../../terjemah';
 import { PesanHalaman } from '../../ui/PesanHalaman';
 
 const TEKS_JENIS = (): Record<JenisTanyaJawab, string> => ({ 'Saran ustadz': t('tanya_jawab.saran_ustadz'), Fatwa: t('tanya_jawab.fatwa') });
+
+const TEKS_MADZHAB = (): Record<MadzhabTanyaJawab, string> => ({
+  "Syafi'i": t('tanya_jawab.madzhab_syafii'), Hanbali: t('tanya_jawab.madzhab_hanbali'), Hanafi: t('tanya_jawab.madzhab_hanafi'),
+  Maliki: t('tanya_jawab.madzhab_maliki'), Disepakati: t('tanya_jawab.madzhab_disepakati'), 'Belum dipastikan': t('tanya_jawab.madzhab_belum'),
+});
+const MADZHAB_OVERLAY: readonly MadzhabTanyaJawab[] = ['Hanbali', 'Hanafi', 'Maliki'];
 
 interface Props { slug?: string | undefined; kasusSekarang: Kasus | null; saatCoba: (kasus: Kasus) => void }
 
@@ -52,6 +58,7 @@ function DaftarTanyaJawab() {
               <span className="chip-jenis">{TEKS_JENIS()[entri.jenis]}</span>
               <b>{entri.judul}</b>
               <span className="keterangan">{entri.ringkasan}</span>
+              <span className="keterangan">{TEKS_MADZHAB()[entri.madzhab]}</span>
             </a>
           </li>
         ))}
@@ -74,12 +81,14 @@ function ArtikelTanyaJawab({ entri, kasusSekarang, saatCoba }: { entri: KasusTan
       <h1>{entri.judul}</h1>
       <div className="meta-artikel">
         <span className="keterangan">{t('tanya_jawab.sumber')}: {entri.sumber}</span>
+        <span className="keterangan">{TEKS_MADZHAB()[entri.madzhab]}</span>
         <span className="pengisi" />
         <div className="atur-huruf" role="group" aria-label={t('tanya_jawab.ukuran_huruf')}>
           <button type="button" className="chip-kecil" onClick={() => ubahUkuran(-1)} disabled={posisi <= 0} aria-label={t('tanya_jawab.perkecil_huruf')}>A−</button>
           <button type="button" className="chip-kecil" onClick={() => ubahUkuran(1)} disabled={posisi >= UKURAN_BACA.length - 1} aria-label={t('tanya_jawab.perbesar_huruf')}>A+</button>
         </div>
       </div>
+      {MADZHAB_OVERLAY.includes(entri.madzhab) && <p className="keterangan">{t('tanya_jawab.madzhab_beda', { madzhab: entri.madzhab })}</p>}
       <article className="isi-materi isi-artikel" style={{ fontSize: ukuran }}>
         <h2>{t('tanya_jawab.kasus')}</h2>
         {entri.kasus.map((blok, urutan) => <BlokMateri key={urutan} blok={blok} kasusSekarang={kasusSekarang} saatCoba={saatCoba} />)}

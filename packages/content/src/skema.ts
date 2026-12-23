@@ -7,7 +7,7 @@ import type { EntriFaq } from './faq.js';
 import { TAHAP_ALUR, TAMPIL_PERAGA, type Blok, type ContohKasus, type Modul, type Pelajaran, type Potongan, type SimpulPeta, type VersiArab } from './materi.js';
 import type { SumberKitab, Syahid } from './pustaka.js';
 import type { KasusSoal, SoalHitung, SoalKuis } from './soal.js';
-import type { KasusTanyaJawab } from './tanyaJawab.js';
+import { MADZHAB_TANYA_JAWAB, type KasusTanyaJawab } from './tanyaJawab.js';
 import { ID_TUJUAN, TUJUAN_PARAM_BOLEH, TUJUAN_WAJIB_PARAM, type IdTujuan } from './tujuanAmin.js';
 
 export const JENIS_KONTEN = [
@@ -160,7 +160,7 @@ const SKEMA: Record<JenisKonten, z.ZodTypeAny> = {
     bobotXp: z.number().int().min(1).max(200).optional(),
   }),
   tanya_jawab: z.object({
-    slug: z.string(), judul: z.string(), jenis: z.enum(['Saran ustadz', 'Fatwa']), ringkasan: z.string(),
+    slug: z.string(), judul: z.string(), jenis: z.enum(['Saran ustadz', 'Fatwa']), madzhab: z.enum(MADZHAB_TANYA_JAWAB), ringkasan: z.string(),
     kasus: z.array(blok), penyelesaian: z.array(blok), sumber: z.string(),
     ar: z.object({ judul: z.string(), ringkasan: z.string(), sumber: z.string(), kasus: z.array(blok).optional(), penyelesaian: z.array(blok).optional() }).optional(),
   }),

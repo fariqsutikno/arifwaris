@@ -24,6 +24,12 @@ describe('skema isi konten', () => {
     bolakBalik('syahid', CONTOH_SYAHID);
   });
 
+  test('madzhab tanya jawab wajib dan dibatasi (T126a)', () => {
+    const { madzhab: _, ...tanpaMadzhab } = CONTOH_TANYA_JAWAB;
+    expect(bacaIsi('tanya_jawab', tanpaMadzhab).ok).toBe(false);
+    expect(bacaIsi('tanya_jawab', { ...CONTOH_TANYA_JAWAB, madzhab: 'Zhahiri' }).ok).toBe(false);
+  });
+
   test('tingkat kuis opsional (kosong = dasar, spec tahap 5), nilainya tetap dibatasi', () => {
     bolakBalik('soal_kuis', { ...CONTOH_SOAL_KUIS, tingkat: 'sulit' });
     expect(bacaIsi('soal_kuis', { ...CONTOH_SOAL_KUIS, tingkat: 'mudah' }).ok).toBe(false);
