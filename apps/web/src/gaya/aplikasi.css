@@ -138,6 +138,8 @@ html[data-gerak="kurang"] .confetti{display:none}
 .lewati-ke-isi{position:fixed;top:8px;left:8px;z-index:var(--z-tooltip);padding:10px 16px;border-radius:var(--radius-pill);background:var(--ink);color:var(--surface);font:inherit;font-weight:600;transform:translateY(-200%)}
 .lewati-ke-isi:focus{transform:none}
 .kaki-global{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 20px;padding:8px var(--sisi) 28px;font-size:14px}
+/* Di laptop, pelampung FAQ dan Laporkan (.dok) menempel di pojok kanan bawah; ruang ini menjaganya tidak menutupi isi terakhir. */
+@media (min-width:1100px){.kaki-global{padding-top:72px}}
 .kaki-global a{padding:10px 0;background:none;color:var(--ink-muted);text-decoration:underline;text-underline-offset:3px}
 .kaki-global a:hover{color:var(--ink)}
 body:has(.bar-bawah) .kaki-global{display:none}
