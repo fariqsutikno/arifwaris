@@ -73,6 +73,7 @@ tanya: Pada contoh cucu khuntsa, berapa bagian ayah bila cucu itu ternyata perem
 - 4/6 | Belum tepat. Itu bagian dua anak perempuan ([[#3]]).
 * 2/6 | Tepat. Cucu perempuan gugur oleh dua anak perempuan, sehingga ayah mendapat 1/6 ditambah sisa.
 - 1/6 | Belum tepat. Itu bagian ayah pada taqdir laki-laki ([[#3]]).
+- 3/6 | Belum tepat. Ayah mendapat 1/6 fardh ditambah sisa 1/6, jadi 2/6.
 pembahasan: Pada taqdir perempuan cucu gugur; ayah mengambil 1/6 dan sisa 1/6, jumlahnya 2/6.
 rujukan: R13-9
 ```
@@ -150,6 +151,7 @@ kode: K-14.4-4
 tingkat: sulit
 tanya: Seseorang menghitung rata-rata dua kolom taqdir pada contoh cucu dan berkata, "Ini cara Syafi'i." Bagaimana kamu menilainya?
 - Benar, karena jumlah seluruh harta tetap habis | Belum tepat. Habis atau tidaknya harta bukan ukuran madzhab ([[#4]]).
+- Keliru: Syafi'i memberi khuntsa bagian terbesar dari dua taqdir | Belum tepat. Syafi'i memberi semua pihak bagian yang yakin (terkecil) dan menahan sisanya.
 * Keliru: rata-rata adalah cara Maliki; Syafi'i membayar bagian terkecil dan menahan sisanya | Tepat. Label madzhab harus menyertai angka.
 - Keliru: Syafi'i mengambil taqdir yang paling merugikan khuntsa | Belum tepat. Itu cara Hanafi ([[#4]]).
 pembahasan: Setiap madzhab membayar awal dengan cara berbeda; mencampur cara mengubah pembayaran awal.

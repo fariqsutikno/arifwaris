@@ -58,6 +58,7 @@ tingkat: menengah
 tanya: Dua kerabat pasti wafat berurutan, tetapi tidak diketahui siapa yang lebih dahulu. Apa akibatnya menurut Syafi'i?
 - Ditahan sampai jelas atau berdamai | Belum tepat. Penahanan itu untuk keadaan "siapa terakhir pernah diketahui lalu terlupakan" ([[#2]]).
 - Memakai munasakhat biasa | Belum tepat. Munasakhat biasa untuk keadaan urutan yang pasti ([[#2]]).
+- Saling mewarisi dari harta asli masing-masing, seperti metode Hanbali | Belum tepat. Itu cara tilad-tharif Hanbali; menurut Syafi'i keduanya tidak saling mewarisi.
 * Tidak saling mewarisi | Tepat. Harta masing-masing dibagi kepada ahli warisnya yang hidup.
 pembahasan: Pasti berurutan tetapi tidak diketahui siapa yang terakhir menurut Syafi'i tidak saling mewarisi.
 rujukan: R13-10
@@ -140,6 +141,7 @@ tanya: Seseorang berkata, "Kalau urutan wafat tidak diketahui, langsung saja bag
 * Keliru: terlalu luas; bila siapa terakhir pernah diketahui lalu terlupakan, bagian ditahan sampai jelas atau berdamai | Tepat. Periksa asal ketidakjelasannya dulu.
 - Keliru: seharusnya selalu memakai tilad dan tharif | Belum tepat. Itu metode Hanbali ([[#4]]).
 - Benar, tidak ada bedanya apa pun asal ketidakjelasannya | Belum tepat. Asal ketidakjelasan menentukan tindakan ([[#3]]).
+- Keliru: bila urutan tidak diketahui, yang lebih tua dianggap wafat lebih dahulu | Belum tepat. Usia bukan dasar penentuan urutan wafat.
 pembahasan: Rumusan "semua urutan tidak diketahui langsung dibagi terpisah" terlalu luas untuk Syafi'i.
 rujukan: R13-10
 ```

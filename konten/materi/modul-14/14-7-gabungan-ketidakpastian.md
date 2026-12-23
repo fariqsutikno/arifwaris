@@ -42,6 +42,7 @@ tanya: Ada dua orang hilang dan dua khuntsa musykil. Berapa kombinasi dasar sebe
 * 16 | Tepat. Dua orang hilang memberi 4 kombinasi, dua khuntsa memberi 2 × 2 = 4, hasilnya 4 × 4.
 - 6 | Belum tepat. Enam bukan hasil perkalian pilihan yang ada ([[#3]]).
 - 8 | Belum tepat. Delapan berasal dari menjumlahkan; pilihan dikalikan ([[#3]]).
+- 4 | Belum tepat. Itu baru kombinasi dari satu sumber; dua sumber ketidakpastian dikalikan, 4 × 4.
 pembahasan: Jumlah kombinasi dasar adalah hasil kali jumlah pilihan tiap sumber ketidakpastian.
 rujukan: R13-4, R13-8, R13-9
 ```
@@ -143,6 +144,7 @@ tingkat: sulit
 tanya: Seseorang berkata, "Jumlah kemungkinan melewati batas aplikasi, jadi anggap saja dua orang hilang itu wafat agar hitungannya ringan." Bagaimana kamu menilainya?
 - Benar, batas teknis boleh dipakai untuk menyederhanakan kasus | Belum tepat. Batas teknis tidak boleh menjadi alasan menganggap seseorang wafat ([[#4]]).
 - Keliru: buang saja satu kemungkinan secara acak | Belum tepat. Itu dapat menghilangkan hak seseorang ([[#4]]).
+- Keliru: anggap saja keduanya hidup agar bagian mereka aman | Belum tepat. Menganggap hidup juga merugikan pihak lain; yang dipakai tetap bagian yakin dan penahanan, atau data diperjelas.
 * Keliru: perjelas data atau tangani kasus lebih lanjut; batas hitung bukan bukti kematian | Tepat. Jangan mengurangi kemungkinan atau jumlah janin hanya karena batas aplikasi.
 pembahasan: Batas perhitungan bukan batas hak waris.
 rujukan: R13-4, R13-8, R13-9

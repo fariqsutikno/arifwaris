@@ -45,6 +45,7 @@ Diteruskan kepada | Ahli waris, termasuk rekan yang berhak | Ahli waris yang hid
 kode: K-14.6-3
 tingkat: menengah
 tanya: Zaid menerima sebagian harta dari Amr, rekan yang wafat bersamanya. Bagaimana kedudukan harta itu bagi Bakr, rekan yang lain?
+- Tilad Zaid, tetapi dibagi rata antara Bakr dan ahli waris Zaid | Belum tepat. Harta itu tharif bagi Zaid dan tidak diwarisi rekan musibah lain.
 * Tharif, sehingga Bakr tidak mewarisinya | Tepat. Tharif hanya diteruskan kepada ahli waris yang hidup.
 - Tilad Amr, sehingga kembali kepada Amr | Belum tepat. Tidak ada putaran kembali ([[#2]]).
 - Tilad Zaid, sehingga Bakr dapat mewarisinya | Belum tepat. Harta dari rekan bukan harta asli Zaid ([[#2]]).
@@ -153,6 +154,7 @@ tanya: Seseorang berkata, "Hanbali dan Syafi'i sama: keduanya memakai tilad dan 
 * Keliru: tilad dan tharif adalah metode Hanbali; pada mode Syafi'i contoh ini menjadi tiga pembagian terpisah | Tepat. Label madzhab harus tegas.
 - Keliru: Hanbali menyatukan semua tilad dalam satu harta bersama | Belum tepat. Tiap tilad punya penyebut sendiri ([[#3]]).
 - Benar, karena keduanya madzhab Ahlus Sunnah | Belum tepat. Cara kerja dan akibat hitungnya dibedakan per madzhab ([[#2]]).
+- Keliru: Syafi'i memakai tilad, Hanbali memakai pembagian terpisah | Belum tepat. Terbalik: tilad dan tharif metode Hanbali; Syafi'i membagi terpisah.
 pembahasan: Metode tilad dan tharif tidak boleh dianggap cara Syafi'i.
 rujukan: R13-19
 ```

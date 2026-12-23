@@ -77,6 +77,7 @@ tanya: Khuntsa musykil adalah anak pewaris. Apa dua taqdirnya?
 - Ayah dan ibu | Belum tepat. Orang tua juga bukan arah yang mungkin ([[#3]]).
 - Suami dan istri | Belum tepat. Pasangan bukan arah yang mungkin dalam pembahasan ini ([[#3]]).
 * Anak laki-laki dan anak perempuan | Tepat. Hubungan nasabnya ditentukan dulu, baru dua taqdir jenis kelamin disusun.
+- Saudara laki-laki dan saudari | Belum tepat. Hubungannya anak; khuntsa tidak berpindah ke hubungan keluarga lain.
 pembahasan: Khuntsa tidak berpindah ke hubungan keluarga lain; hubungannya tetap, hanya jenis kelaminnya yang dua taqdir.
 rujukan: R13-9
 ```
@@ -143,6 +144,7 @@ kode: K-14.3-4
 tingkat: sulit
 tanya: Seseorang berkata, "Khuntsa ini sudah dewasa dan tidak akan jelas lagi, jadi hartanya dirata-ratakan saja." Bagaimana kamu menilainya?
 - Keliru: ia langsung ditetapkan sebagai laki-laki | Belum tepat. Penetapan memerlukan tanda ([[#4]]).
+- Keliru: menurut Syafi'i ia diberi bagian laki-laki karena lebih besar | Belum tepat. Syafi'i memberi bagian yang yakin, bukan yang terbesar.
 * Keliru: menurut Syafi'i keduanya tetap memakai bagian yang yakin dan menahan yang diragukan | Tepat. Dewasa tidak langsung memindahkan ke rata-rata.
 - Benar, karena yang tidak diharapkan jelas memakai rata-rata | Belum tepat. Rata-rata bukan aturan Syafi'i ([[#2]]).
 pembahasan: Musykil yang masih diharapkan jelas maupun yang tidak, keduanya memakai bagian yang yakin menurut Syafi'i.

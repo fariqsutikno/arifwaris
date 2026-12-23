@@ -73,6 +73,7 @@ tanya: Pak Hamid divonis wafat tanpa tanggal kematian faktual. Seorang kerabatny
 * Tidak, karena ahli waris dilihat saat vonis | Tepat. Kerabat yang telah wafat sebelum vonis tidak menerima.
 - Ya, asal ahli warisnya setuju | Belum tepat. Kesepakatan tidak mengubah siapa yang hidup saat penetapan ([[#3]]).
 - Ya, karena ia hidup saat Pak Hamid hilang | Belum tepat. Tanggal hilang bukan tanggal wafat ([[#3]]).
+- Ya, karena ia hidup ketika masa tunggu dimulai | Belum tepat. Awal masa tunggu bukan tanggal wafat; tanpa tanggal faktual yang dipakai saat vonis.
 pembahasan: Tanpa tanggal wafat faktual, ahli waris yang hidup pada saat vonis yang diperiksa.
 rujukan: R13-6, R13-7
 ```
@@ -142,6 +143,7 @@ tanya: Seseorang berkata, "Ahli waris dilihat pada hari Pak Hamid terakhir terli
 * Keliru: yang dipakai tanggal wafat yang terbukti, atau saat vonis bila tidak ada bukti tanggal | Tepat. Tanggal hilang tidak menentukan ahli waris.
 - Keliru: ahli waris dilihat pada hari pembagian | Belum tepat. Tanggal pembayaran bukan penentu hak waris ([[#3]]).
 - Benar, tanggal hilang adalah tanggal wafat | Belum tepat. Jangan memakai tanggal hilang seolah tanggal wafat ([[#3]]).
+- Keliru: yang dipakai hari ketika masa tunggu empat tahun berakhir, apa pun vonisnya | Belum tepat. Menurut Syafi'i masa tunggu mafqud diserahkan pada ijtihad hakim; yang dipakai saat vonis.
 pembahasan: Perbedaan tanggal dapat mengubah bukan hanya besar bagian, tetapi juga siapa yang menjadi ahli waris.
 rujukan: R13-6, R13-7
 ```

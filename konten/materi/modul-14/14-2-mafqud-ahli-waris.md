@@ -62,6 +62,7 @@ kode: K-14.2-3
 tingkat: menengah
 tanya: Pada contoh, mafqud terbukti wafat sebelum pewaris. Berapa tambahan saham untuk ibu?
 - 3 | Belum tepat. Tiga adalah tambahan saudara yang hadir ([[#3]]).
+- 5 | Belum tepat. 5 adalah seluruh saham yang ditahan; ibu hanya bertambah 2, sisanya untuk saudara yang hadir.
 * 2 | Tepat. Hak ibu 4 dikurangi yang sudah dibayar 2.
 - 4 | Belum tepat. Empat adalah hak ibu secara keseluruhan pada taqdir itu; ia sudah dibayar 2 ([[#2]]).
 pembahasan: Hak akhir dikurangi yang sudah dibayar. Ibu bertambah 2 dan saudara yang hadir bertambah 3 dari 5 saham yang ditahan.
@@ -148,6 +149,7 @@ tanya: Seseorang berkata, "Saudara itu hilang, belum tentu ada, jadi bagian yang
 - Keliru: bagian itu harus dibagi rata kepada semua ahli waris | Belum tepat. Tidak ada kaidah pembagian rata untuk bagian mauquf ([[#3]]).
 * Keliru: bagian itu hanya berpindah bila terbukti ia wafat sebelum pewaris; bila hidup atau wafat sesudahnya, bagian itu miliknya atau harta peninggalannya | Tepat. Urutan harus diperiksa lebih dahulu.
 - Benar, karena ahli waris yang hilang dianggap tidak ada | Belum tepat. Hukum asalnya ia belum dipastikan wafat, sehingga haknya ditahan ([[#2]]).
+- Keliru: bagian itu harus diserahkan ke baitul mal sampai ia kembali | Belum tepat. Bagian itu ditahan sebagai mauquf, bukan diserahkan ke baitul mal.
 pembahasan: Jangan mengembalikan semuanya kepada ahli waris pewaris tanpa memeriksa urutan wafat.
 rujukan: R13-8, R13-18
 ```
