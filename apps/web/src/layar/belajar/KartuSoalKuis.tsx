@@ -2,7 +2,7 @@
 // mode 'langsung': setelah memilih, benar/salah dan pembahasan langsung tampil.
 // mode 'akhir': pilihan hanya ditandai terpilih dan masih bisa diganti; penilaian ditunda ke halaman hasil.
 
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import type { SoalKuis } from '@waris/content';
 import { ATRIBUT_KARTU_SOAL, useTandaiLayarSoal } from '../../amin/layarSoal';
 import { bacaProgresLatihan, catatLatihan } from '../../progres';
@@ -18,6 +18,7 @@ export const hurufPilihan = (indeks: number): string => (bahasaArab() ? HURUF_AR
 export type ModePembahasan = 'langsung' | 'akhir';
 
 interface Props {
+  fokusSaatPasang?: boolean;
   soal: SoalKuis;
   label?: string;
   /** Label tetap ada untuk pembaca layar, tapi tidak digambar (sesi kuis sudah menampilkan nomor soal di atasnya). */
@@ -31,11 +32,13 @@ interface Props {
   simpanJawaban?: boolean;
 }
 
-export function KartuSoalKuis({ soal, label = soal.kode, sembunyikanLabel, mode = 'langsung', saatDijawab, dipilihAwal, simpanJawaban }: Props) {
+export function KartuSoalKuis({ soal, label = soal.kode, sembunyikanLabel, mode = 'langsung', saatDijawab, dipilihAwal, simpanJawaban, fokusSaatPasang }: Props) {
   const ref = useTandaiLayarSoal<HTMLFieldSetElement>();   // AMIN mati selama ada kartu soal terlihat (spec AMIN 3.1)
   const [dipilih, setDipilih] = useState<number | null>(() => dipilihAwal ?? (simpanJawaban ? jawabanTersimpan(soal) : null));
   const sudahMenjawab = dipilih !== null;
   const tampilkanNilai = sudahMenjawab && mode === 'langsung';
+  // Pindah soal: fokus ke kartu soal baru, bukan jatuh ke body (LAT-032).
+  useEffect(() => { if (fokusSaatPasang) ref.current?.focus(); }, []);
   const benar = dipilih === soal.indeksBenar;
   const pilih = (indeks: number) => {
     setDipilih(indeks);
@@ -49,7 +52,7 @@ export function KartuSoalKuis({ soal, label = soal.kode, sembunyikanLabel, mode 
     tampilkanNilai && indeks === dipilih && !benar && 'salah',
     !tampilkanNilai && indeks === dipilih && 'dipilih'].filter(Boolean).join(' ');
   return (
-    <fieldset ref={ref} {...{ [ATRIBUT_KARTU_SOAL]: '' }} className="kartu kartu-kuis">
+    <fieldset ref={ref} {...{ [ATRIBUT_KARTU_SOAL]: '' }} className="kartu kartu-kuis" tabIndex={-1}>
       <legend className={sembunyikanLabel ? 'sembunyi-visual' : 'label-langkah'}>{label}</legend>
       <p className="pertanyaan-kuis"><Sebaris isi={soal.pertanyaan} /></p>
       <div className="pilihan-kuis">

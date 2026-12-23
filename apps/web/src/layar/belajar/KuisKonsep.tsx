@@ -108,6 +108,9 @@ export function SesiKuis({ paket, lanjut = false }: { paket: string; lanjut?: bo
   // Tombol lanjut tidak dimatikan membisu: ditekan sebelum menjawab, ia menjelaskan apa yang kurang (LAT-015).
   const [mintaJawab, setMintaJawab] = useState(false);
   useEffect(() => setMintaJawab(false), [posisi]);
+  const posisiAwal = useRef(posisi);
+  const pernahPindah = useRef(false);
+  if (posisi !== posisiAwal.current) pernahPindah.current = true;
   const [capaian, setCapaian] = useState<Capaian | null>(null);
   // Sesi "ulangi yang salah" hanya melatih; nilai terbaik paket tidak disentuh.
   const [ulangiSalah, setUlangiSalah] = useState(false);
@@ -269,7 +272,7 @@ export function SesiKuis({ paket, lanjut = false }: { paket: string; lanjut?: bo
           </ol>
         </nav>
     </>}>
-      <KartuSoalKuis key={`${soal.kode}-${posisi}`} soal={soal} label={t('latihan.soal_nomor', { nomor: posisi + 1 })} sembunyikanLabel mode={mode} saatDijawab={jawab} dipilihAwal={pilihan[posisi]} />
+      <KartuSoalKuis key={`${soal.kode}-${posisi}`} soal={soal} label={t('latihan.soal_nomor', { nomor: posisi + 1 })} sembunyikanLabel mode={mode} saatDijawab={jawab} dipilihAwal={pilihan[posisi]} fokusSaatPasang={pernahPindah.current} />
       <div className="nav-langkah">
         {posisi > 0
           ? <button type="button" className="tautan-aksi" onClick={() => setPosisi(posisi - 1)}>{t('latihan.soal_sebelumnya')}</button>

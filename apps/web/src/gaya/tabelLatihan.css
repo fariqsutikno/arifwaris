@@ -37,7 +37,8 @@
 .umpan-tabel.buka{background:var(--surface-sunken)}
 @media (max-width:760px){
   .tabel-latihan,.cara-mengisi{grid-column:span 12}
-  .tabel-kitab th.nama{min-width:104px}
+  /* LAT-033: kolom nama lengket dipersempit supaya tak menutup pilihan saat tabel digeser di HP. */
+  .tabel-kitab th.nama{min-width:0;width:88px;max-width:96px;overflow-wrap:anywhere;padding-inline:6px;font-size:13px}
 }
 .aksi-soal-berikutnya{grid-column:span 12;display:flex;justify-content:flex-end}
 .kartu-petunjuk{margin-top:12px;border-radius:14px;padding:12px 14px;background:#fff7e0;color:#6b4f00;font-size:14px;line-height:1.55;animation:muncul-petunjuk .25s ease-out}
