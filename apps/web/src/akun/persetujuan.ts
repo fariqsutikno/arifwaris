@@ -17,11 +17,15 @@ const sudahSetuju = (daftar: readonly PersetujuanSaya[], jenis: PersetujuanSaya[
 export const perluSetujuKebijakan = (daftar: readonly PersetujuanSaya[]): boolean =>
   !sudahSetuju(daftar, 'kebijakan_privasi') || !sudahSetuju(daftar, 'usia_18');
 
+// Pernah menyetujui versi lama: dialog menampilkan daftar yang berubah (SEC-035).
+export const pernahSetujuVersiLama = (daftar: readonly PersetujuanSaya[]): boolean =>
+  daftar.some(butir => butir.jenis === 'kebijakan_privasi' && butir.setuju && butir.versi < VERSI_KEBIJAKAN_PRIVASI);
+
 // Identitas pengelola di teks kebijakan dan syarat; satu tempat untuk diganti (env saat build, mis. setelah berbadan hukum).
 export const SISIPAN_KEBIJAKAN = {
   platform: NAMA_APLIKASI,
-  pengelola: import.meta.env.VITE_PENGELOLA || 'ArifWaris Team',
-  email: import.meta.env.VITE_EMAIL_KONTAK || 'cs@arifwaris.com',
+  pengelola: import.meta.env.VITE_PENGELOLA || 'Fariq Sutikno',
+  email: import.meta.env.VITE_EMAIL_KONTAK || 'fariq@labwaris.my.id',
   // Ganti saat penyedia/lokasi pindah (mis. ke VPS) lalu naikkan VERSI_KEBIJAKAN_PRIVASI.
   penyedia_data: import.meta.env.VITE_PENYEDIA_DATA || 'Supabase',
   lokasi_data: import.meta.env.VITE_LOKASI_DATA || 'Mumbai, India',

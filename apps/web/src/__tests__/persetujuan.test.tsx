@@ -36,6 +36,9 @@ test('dialog persetujuan: Setuju merekam versi kebijakan; tolak = keluar', async
   expect(await repo.pengguna.bacaPersetujuan()).toEqual([]);
   fireEvent.click(screen.getByRole('checkbox', { name: /18 tahun/i }));
   fireEvent.click(screen.getByRole('button', { name: /^setuju$/i }));
+  expect(saatSetuju).not.toHaveBeenCalled(); // centang izin data juga wajib (SEC-027)
+  fireEvent.click(screen.getByRole('checkbox', { name: /data pribadiku diproses/i }));
+  fireEvent.click(screen.getByRole('button', { name: /^setuju$/i }));
   await waitFor(() => expect(saatSetuju).toHaveBeenCalled());
   expect(await repo.pengguna.bacaPersetujuan()).toEqual([
     { jenis: 'kebijakan_privasi', versi: VERSI_KEBIJAKAN_PRIVASI, setuju: true },

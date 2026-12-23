@@ -28188,7 +28188,7 @@
   {
    "kunci": "privasi.dialog_ringkas",
    "halaman": "privasi",
-   "id": "Progres belajar dan percobaan soalmu disimpan di akunmu supaya ikut ke perangkat lain. Kasus yang kamu simpan ikut tersimpan di akun; riwayat \"terakhir dibuka\" dan draf kasus hanya ada di perangkat ini. Namamu tidak tampil di papan peringkat kecuali kamu memilihnya, dan profilmu pribadi kecuali kamu sendiri menjadikannya publik. Bila kamu memakai AMIN (teman belajar AI), pertanyaanmu dikirim lewat layanan perantara AI ke penyedia model di luar negeri; bagian \"AMIN\" di kebijakan menjelaskannya. Kamu bisa mengunduh atau menghapus datamu kapan saja. Dengan setuju, kamu juga menerima syarat layanan.",
+   "id": "Progres belajar dan percobaan soalmu disimpan di akunmu supaya ikut ke perangkat lain. Kasus yang kamu simpan ikut tersimpan di akun; riwayat \"terakhir dibuka\" dan draf kasus hanya ada di perangkat ini. Namamu tidak tampil di papan peringkat kecuali kamu memilihnya, dan profilmu pribadi kecuali kamu sendiri menjadikannya publik. Bila kamu memakai AMIN (teman belajar AI), pertanyaanmu dikirim lewat layanan perantara AI ke penyedia model di luar negeri; bagian \"AMIN\" di kebijakan menjelaskannya. Kamu bisa mengunduh atau menghapus datamu kapan saja.",
    "ar": null,
    "versiTerbit": 873
   },
@@ -28251,7 +28251,7 @@
   {
    "kunci": "privasi.retensi_isi",
    "halaman": "privasi",
-   "id": "Selama akunmu ada: datamu disimpan sampai kamu menghapus akun, kecuali data yang dihapus otomatis berikut: laporan pengiriman notifikasi setelah 90 hari; catatan teknis pemakaian AI setelah 1 tahun; pesan percakapan AMIN setelah 12 bulan; tautan kasus yang kamu bagikan bila tak pernah dibuka siapa pun selama 1 tahun.\n\nPercakapan AMIN: pesannya disimpan 12 bulan, atau lebih singkat bila kamu menghapusnya lebih dulu. Catatan teknis pemakaian AI (waktu, jumlah token, berhasil atau tidak, tanpa isi pertanyaan) kami simpan untuk menghitung koin dan menjaga layanan.\n\nBatas jumlah: riwayat hitung di akunmu paling banyak 200 (yang ke-201 menggeser yang paling lama) dan tautan bagikan paling banyak 50 (yang ke-51 ditolak sampai kamu menghentikan salah satunya).\n\nSaat kamu menghapus akun (menu Profil): semua data di atas, termasuk percakapan AMIN dan koinmu, ikut terhapus dari basis data kami, termasuk catatan persetujuanmu. Pengecualian: akun penulis atau pemeriksa konten tidak bisa dihapus sendiri karena terikat jejak penyuntingan; hubungi kontak di bawah dan pengelola akan membantu.\n\nSaat kamu mematikan notifikasi: langganan perangkatmu langsung dihapus. Saat kamu keluar dari papan peringkat: namamu langsung hilang dari papan.\n\nSaat kamu menjadikan profil pribadi lagi, halaman profilmu langsung tidak bisa dibuka orang lain. Pratinjau tautan yang sudah tersimpan di aplikasi pesan orang lain berada di luar kendali kami. Saat kamu memeriksa ketersediaan nama pengguna, kami mencatat waktu pemeriksaannya selama satu menit untuk membatasi penyalahgunaan, lalu catatan itu dihapus.\n\nDi perangkatmu: kasus yang tidak dibuka 30 hari dihapus otomatis; kasus yang kamu simpan bertahan sampai kamu menghapusnya. Isian soal latihan yang belum selesai tetap tersimpan di perangkat ini sampai soalnya selesai, kamu mengosongkannya, atau kamu keluar dari akun.\n\nSalinan cadangan: selama masa beta kami tidak menjamin adanya cadangan berkala. Bila cadangan dibuat, data yang sudah kamu hapus tidak akan dipulihkan ke akunmu.",
+   "id": "Selama akunmu ada: datamu disimpan sampai kamu menghapus akun, kecuali data yang dihapus otomatis berikut: laporan pengiriman notifikasi setelah 90 hari; catatan teknis pemakaian AI setelah 1 tahun; pesan percakapan AMIN setelah 12 bulan; tautan kasus yang kamu bagikan bila tak pernah dibuka siapa pun selama 1 tahun.\n\nPercakapan AMIN: pesannya disimpan 12 bulan, atau lebih singkat bila kamu menghapusnya lebih dulu. Catatan teknis pemakaian AI (waktu, jumlah token, berhasil atau tidak, tanpa isi pertanyaan) kami simpan untuk menghitung koin dan menjaga layanan.\n\nBatas jumlah: riwayat hitung di akunmu paling banyak 200 (yang ke-201 menggeser yang paling lama) dan tautan bagikan paling banyak 50 (yang ke-51 ditolak sampai kamu menghentikan salah satunya).\n\nSaat kamu menghapus akun (menu Profil): semua data di atas, termasuk percakapan AMIN dan koinmu, ikut terhapus dari basis data kami, termasuk catatan persetujuanmu. Yang tersisa hanya arsip bukti persetujuan: kode acak satu arah (hash) dari akunmu, jenis persetujuan, versi kebijakan, pilihanmu, dan waktunya, tanpa email atau nama. Arsip ini kami simpan selama 5 tahun sebagai bukti bahwa persetujuan pernah diberikan, lalu dihapus. Pengecualian: akun penulis atau pemeriksa konten tidak bisa dihapus sendiri karena terikat jejak penyuntingan; hubungi kontak di bawah dan pengelola akan membantu.\n\nSaat kamu mematikan notifikasi: langganan perangkatmu langsung dihapus. Saat kamu keluar dari papan peringkat: namamu langsung hilang dari papan.\n\nSaat kamu menjadikan profil pribadi lagi, halaman profilmu langsung tidak bisa dibuka orang lain. Pratinjau tautan yang sudah tersimpan di aplikasi pesan orang lain berada di luar kendali kami. Saat kamu memeriksa ketersediaan nama pengguna, kami mencatat waktu pemeriksaannya selama satu menit untuk membatasi penyalahgunaan, lalu catatan itu dihapus.\n\nDi perangkatmu: kasus yang tidak dibuka 30 hari dihapus otomatis; kasus yang kamu simpan bertahan sampai kamu menghapusnya. Isian soal latihan yang belum selesai tetap tersimpan di perangkat ini sampai soalnya selesai, kamu mengosongkannya, atau kamu keluar dari akun.\n\nSalinan cadangan: selama masa beta kami tidak menjamin adanya cadangan berkala. Bila cadangan dibuat, data yang sudah kamu hapus tidak akan dipulihkan ke akunmu.",
    "ar": null,
    "versiTerbit": 873
   },
@@ -28293,7 +28293,7 @@
   {
    "kunci": "privasi.hak_isi",
    "halaman": "privasi",
-   "id": "Menurut UU No. 27 Tahun 2022 tentang Pelindungan Data Pribadi, kamu berhak:\n\nMengakses dan mengunduh salinan datamu: menu Profil, Unduh dataku. Hasilnya satu berkas JSON yang bisa dibaca mesin, berisi data akunmu di server; data yang hanya ada di perangkat ini dan belum tersimpan di akun tidak ikut.\n\nMemperbaiki data: nama tampilan, isian profil (nama lengkap, nama pengguna, peran, institusi, bio), dan pengaturan bisa kamu ubah sendiri di Profil; untuk data lain hubungi kontak di bawah.\n\nMenghapus akun dan datamu: menu Profil, Hapus akun.\n\nMenghapus percakapan AMIN: satu per satu atau semuanya, di halaman Percakapan AMIN. Unduh dataku juga memuat percakapan dan koinmu.\n\nMenghapus satu kasus: kapan saja lewat \"Hapus kasus ini\" di halaman hasil atau di Riwayat; kasus terhapus dari perangkat dan dari akunmu, dan tautan bagikannya dihentikan.\n\nMenarik persetujuan: matikan papan peringkat, notifikasi, izin konteks AMIN, atau profil publik di Profil kapan saja. Menarik persetujuan profil publik langsung membuat profilmu pribadi lagi. Menarik persetujuan kebijakan privasi berarti berhenti memakai akun; hapus akunmu bila ingin datamu ikut dihapus.\n\nMeminta pemrosesan dibatasi atau dihentikan, dan menyatakan keberatan atas pemrosesan. Kami tidak mengambil keputusan otomatis yang berdampak hukum bagimu; XP dan streak hanya dipakai untuk tampilan belajar dan papan peringkat.\n\nMengajukan pengaduan lewat kontak di bawah, dan menggugat serta menuntut ganti rugi atas pelanggaran pemrosesan datamu sesuai hukum.\n\nKami menanggapi permintaan hakmu dalam batas waktu yang ditetapkan UU PDP.",
+   "id": "Menurut UU No. 27 Tahun 2022 tentang Pelindungan Data Pribadi, kamu berhak:\n\nMengakses dan mengunduh salinan datamu: menu Profil, Unduh dataku. Hasilnya satu berkas JSON yang bisa dibaca mesin, berisi data akunmu di server; data yang hanya ada di perangkat ini dan belum tersimpan di akun tidak ikut.\n\nMemperbaiki data: nama tampilan, isian profil (nama lengkap, nama pengguna, peran, institusi, bio), dan pengaturan bisa kamu ubah sendiri di Profil; untuk data lain hubungi kontak di bawah.\n\nMenghapus akun dan datamu: menu Profil, Hapus akun.\n\nMenghapus percakapan AMIN: satu per satu atau semuanya, di halaman Percakapan AMIN. Unduh dataku juga memuat percakapan dan koinmu.\n\nMenghapus satu kasus: kapan saja lewat \"Hapus kasus ini\" di halaman hasil atau di Riwayat; kasus terhapus dari perangkat dan dari akunmu, dan tautan bagikannya dihentikan.\n\nMenarik persetujuan: matikan papan peringkat, notifikasi, izin konteks AMIN, atau profil publik di Profil kapan saja. Menarik persetujuan profil publik langsung membuat profilmu pribadi lagi. Menarik persetujuan kebijakan privasi berarti berhenti memakai akun; hapus akunmu bila ingin datamu ikut dihapus.\n\nMeminta pemrosesan dibatasi atau dihentikan, dan menyatakan keberatan atas pemrosesan. Kami tidak mengambil keputusan otomatis yang berdampak hukum bagimu; XP dan streak hanya dipakai untuk tampilan belajar dan papan peringkat.\n\nMengajukan pengaduan lewat kontak di bawah, dan menggugat serta menuntut ganti rugi atas pelanggaran pemrosesan datamu sesuai hukum.\n\nKami berkomitmen menanggapi permintaan hakmu paling lama 3×24 jam sejak permintaan kami terima.",
    "ar": null,
    "versiTerbit": 873
   },
@@ -28650,7 +28650,7 @@
   {
    "kunci": "privasi.anak_isi",
    "halaman": "privasi",
-   "id": "Kami tidak memeriksa usia pengguna. Dengan menyetujui kebijakan ini kamu menyatakan sudah berusia 18 tahun atau telah mendapat persetujuan orang tua atau wali untuk memakai layanan dan memproses datamu.\n\nOrang tua atau wali yang mendapati anaknya memakai akun tanpa izin dapat meminta penghapusan akun dan data lewat kontak di bawah.",
+   "id": "Pengguna di bawah 18 tahun hanya boleh memakai akun dengan izin orang tua atau wali, sesuai ketentuan pelindungan data pribadi anak dalam UU PDP. Kami tidak memeriksa usia pengguna; dengan mencentang pernyataan usia saat pertama masuk, kamu menyatakan sudah berusia 18 tahun atau telah mendapat izin orang tua atau wali untuk memakai layanan dan memproses datamu.\n\nOrang tua atau wali yang mendapati anaknya memakai akun tanpa izin dapat meminta penghapusan akun dan data lewat kontak di bawah.",
    "ar": null,
    "versiTerbit": 873
   },
@@ -28706,7 +28706,7 @@
   {
    "kunci": "syarat.akun_isi",
    "halaman": "syarat",
-   "id": "Kamu masuk lewat akun Google. Kamu bertanggung jawab atas aktivitas di akunmu dan menjaga akses ke akun Google-mu. Beri tahu kami lewat kontak bila kamu menduga akunmu disalahgunakan. Jangan memakai identitas orang lain atau menghindari pembatasan akun.\n\nSoal usia, lihat bagian Anak di bawah umur pada kebijakan privasi: di bawah 18 tahun perlu persetujuan orang tua atau wali.\n\nKamu bisa menghapus akun kapan saja di menu Profil. Akun penulis atau pemeriksa konten dihapus lewat pengelola.\n\nKami dapat membatasi sementara atau menangguhkan akses bila perlu untuk melindungi layanan atau pengguna lain, menyelidiki dugaan pelanggaran, atau memenuhi kewajiban hukum. Bila memungkinkan, kami memberi tahu alasannya dan cara mengajukan keberatan. Penangguhan tidak menghapus hakmu untuk meminta unduhan dan penghapusan data.",
+   "id": "Kamu masuk lewat akun Google. Kamu bertanggung jawab atas aktivitas di akunmu dan menjaga akses ke akun Google-mu. Beri tahu kami lewat kontak bila kamu menduga akunmu disalahgunakan. Jangan memakai identitas orang lain atau menghindari pembatasan akun.\n\nSoal usia, lihat bagian Anak di bawah umur pada kebijakan privasi: di bawah 18 tahun hanya boleh memakai akun dengan izin orang tua atau wali.\n\nKamu bisa menghapus akun kapan saja di menu Profil. Akun penulis atau pemeriksa konten dihapus lewat pengelola.\n\nKami dapat membatasi sementara atau menangguhkan akses bila perlu untuk melindungi layanan atau pengguna lain, menyelidiki dugaan pelanggaran, atau memenuhi kewajiban hukum. Bila memungkinkan, kami memberi tahu alasannya dan cara mengajukan keberatan. Penangguhan tidak menghapus hakmu untuk meminta unduhan dan penghapusan data.",
    "ar": null,
    "versiTerbit": 873
   },
@@ -35762,14 +35762,14 @@
   {
    "kunci": "privasi.usia_18",
    "halaman": "privasi",
-   "id": "Saya berusia 18 tahun ke atas, atau mendapat izin orang tua/wali.",
+   "id": "Saya menerima Syarat Layanan, termasuk pernyataan usia: saya berusia 18 tahun ke atas, atau di bawah 18 tahun dengan izin orang tua/wali.",
    "ar": null,
    "versiTerbit": 873
   },
   {
    "kunci": "privasi.usia_18_wajib",
    "halaman": "privasi",
-   "id": "Centang dulu pernyataan usia di atas untuk melanjutkan.",
+   "id": "Centang kedua pernyataan di atas untuk melanjutkan.",
    "ar": null,
    "versiTerbit": 873
   },
@@ -37409,6 +37409,41 @@
    "halaman": "tanya_jawab",
    "id": "Jawaban ini mengikuti madzhab {madzhab}; hasil bawaan aplikasi memakai madzhab Syafi'i, jadi angkanya bisa berbeda.",
    "ar": "هذا الجواب على مذهب {madzhab}، والنتيجة الافتراضية في التطبيق على المذهب الشافعي، فقد تختلف الأرقام.",
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "privasi.centang_data",
+   "halaman": "privasi",
+   "id": "Saya mengizinkan data pribadiku diproses sesuai Kebijakan Privasi.",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "privasi.berubah_judul",
+   "halaman": "privasi",
+   "id": "Yang berubah di versi {versi}:",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "privasi.berubah_1",
+   "halaman": "privasi",
+   "id": "Penyedia model AMIN (DeepSeek) dan lokasi pemrosesannya (Republik Rakyat Tiongkok) kini disebut, lengkap dengan tautan kebijakannya.",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "privasi.berubah_2",
+   "halaman": "privasi",
+   "id": "Lama simpan data yang dihapus otomatis, batas 200 riwayat hitung dan 50 tautan bagikan, serta arsip bukti persetujuan setelah akun dihapus.",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "privasi.berubah_3",
+   "halaman": "privasi",
+   "id": "Nama dan kontak pengendali data, janji menanggapi permintaan hakmu paling lama 3×24 jam, aturan izin orang tua untuk pengguna di bawah 18 tahun, dan persetujuan yang kini dipisah jadi dua centang.",
+   "ar": null,
    "versiTerbit": 873
   }
  ]

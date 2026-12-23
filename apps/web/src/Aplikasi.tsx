@@ -50,7 +50,7 @@ import { Privasi } from './layar/Privasi';
 import { Syarat } from './layar/Syarat';
 import { DialogPersetujuan } from './akun/DialogPersetujuan';
 import { DialogKonfirmasi } from './ui/Dialog';
-import { perluSetujuKebijakan } from './akun/persetujuan';
+import { perluSetujuKebijakan, pernahSetujuVersiLama } from './akun/persetujuan';
 import { KakiGlobal } from './ui/KakiGlobal';
 import { KasusDibagikan } from './layar/KasusDibagikan';
 import { sudahDibagikan } from './bagikanLokal';
@@ -88,6 +88,7 @@ export function Aplikasi() {
   const [sesi, setSesi] = useState<Sesi | null>(null);
   const [akunSiap, setAkunSiap] = useState(false);
   const [perluSetuju, setPerluSetuju] = useState(false);
+  const [pernahSetujuLama, setPernahSetujuLama] = useState(false);
   // Akun lain masuk padahal perubahan akun sebelumnya belum terkirim: dialog menahan sinkron sampai dijawab (SEC-043).
   const [gantiAkun, setGantiAkun] = useState<{ jumlah: number; jawab: (lanjut: boolean) => void } | null>(null);
   const tanyaGantiAkun = (jumlah: number) => new Promise<boolean>(selesai => setGantiAkun({ jumlah, jawab: lanjut => { setGantiAkun(null); selesai(lanjut); } }));
@@ -106,7 +107,10 @@ export function Aplikasi() {
   // Persetujuan kebijakan privasi: ditanyakan sekali per versi; galat baca tidak memblokir pemakaian.
   useEffect(() => {
     if (!sesi || !repoAkun) return;
-    repoAkun.pengguna.bacaPersetujuan().then(daftar => setPerluSetuju(perluSetujuKebijakan(daftar))).catch(() => undefined);
+    repoAkun.pengguna.bacaPersetujuan().then(daftar => {
+      setPerluSetuju(perluSetujuKebijakan(daftar));
+      setPernahSetujuLama(pernahSetujuVersiLama(daftar));
+    }).catch(() => undefined);
   }, [sesi?.userId, repoAkun]);
   // Hanya tersedia bila masuk akun: tautan bagikan baru bisa dihentikan/diubah lewat sini.
   const bagikanAkun = sesi ? repoAkun?.bagikan : undefined;
@@ -343,7 +347,7 @@ export function Aplikasi() {
       <Kepala halaman={rute.halaman} soalLatihan={!!soalAktif}
         adaTur={daftarTur.length > 0} saatKeHitung={keAwalHitung} saatTur={() => setTurBerjalan(true)} akun={<><StreakKepala sesi={sesi} repo={repoAkun} /><LonceNotifikasi sesi={sesi} repo={repoAkun} /><TombolAkun sesi={sesi} repo={repoAkun} /></>} />
       {perluSetuju && repoAkun && rute.halaman !== 'privasi' && rute.halaman !== 'syarat' && (
-        <DialogPersetujuan repo={repoAkun} saatSetuju={() => setPerluSetuju(false)}
+        <DialogPersetujuan repo={repoAkun} versiBaru={pernahSetujuLama} saatSetuju={() => setPerluSetuju(false)}
           saatKeluar={() => void keluarDanBersihkan(repoAkun).finally(() => window.location.reload())} />
       )}
       {gantiAkun && (
