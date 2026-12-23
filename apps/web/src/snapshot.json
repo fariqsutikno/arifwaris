@@ -35751,6 +35751,13 @@
    "id": "Soal hitung selesai",
    "ar": null,
    "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.jumlah_soal_hitung_dikerjakan",
+   "halaman": "hitung",
+   "id": "{jumlah} soal hitung dikerjakan",
+   "ar": "{jumlah} مسائل حسابية محلولة",
+   "versiTerbit": 873
   }
  ]
 }

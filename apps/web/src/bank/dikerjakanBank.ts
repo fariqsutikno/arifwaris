@@ -1,18 +1,11 @@
-// Berapa soal bank yang sudah dikerjakan pelajar (ada catatan progres, benar atau jawabannya dibuka), total dan per modul.
-// Soal berlabel beberapa modul dihitung di tiap modulnya, sama seperti stok di ringkasan bank.
+// Berapa soal hitung yang sudah dikerjakan pelajar (ada catatan progres): soal bawaan yang masih ada ditambah
+// soal bank (dikenali dari bentuk kodenya, tanpa membangun ulang soalnya).
 
 import type { ProgresLatihan } from '@waris/data';
-import { adalahKodeGenerator, soalDariKode } from '@waris/latihan';
+import { adalahKodeGenerator } from '@waris/latihan';
+import { daftarSoalHitung } from '../konten/sumber';
 
-export interface DikerjakanBank { total: number; perModul: Record<number, number> }
-
-export function hitungDikerjakanBank(progres: Record<string, ProgresLatihan>): DikerjakanBank {
-  const hasil: DikerjakanBank = { total: 0, perModul: {} };
-  for (const kode of Object.keys(progres).filter(adalahKodeGenerator)) {
-    const soal = soalDariKode(kode);
-    if (!soal.ok) continue;
-    hasil.total += 1;
-    for (const modul of soal.modul) hasil.perModul[modul] = (hasil.perModul[modul] ?? 0) + 1;
-  }
-  return hasil;
+export function hitungSoalDikerjakan(progres: Record<string, ProgresLatihan>): number {
+  const bawaan = new Set(daftarSoalHitung().map(soal => soal.kode));
+  return Object.keys(progres).filter(kode => bawaan.has(kode) || adalahKodeGenerator(kode)).length;
 }
