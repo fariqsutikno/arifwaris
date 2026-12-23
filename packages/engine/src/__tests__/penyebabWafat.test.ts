@@ -1,5 +1,7 @@
 // Penyebab wafat per almarhum [R02-8]: penghalang qatl hanya terhadap orang yang wafat karenanya.
 import { expect, test } from 'vitest';
+import { hitungDzawilArham } from '../dzawilArham.js';
+import { sahamDari } from '../gabung.js';
 import { hitungGharqa } from '../gharqa.js';
 import { hitungMunasakhat } from '../munasakhat.js';
 import { hitungTaqdir } from '../taqdir.js';
@@ -35,4 +37,24 @@ test('taqdir dengan munasakhat memakai aturan yang sama', () => {
   if (hasil.status !== 'OK') throw new Error(hasil.status);
   // Aqall BADU ada di dunia "CICI hidup": 2/5 harta ALI × 2/5 = 4/25, semuanya dari ALI, tidak dari A.
   expect(hasil.diberikan.BADU! * 25n).toBe(hasil.jamiah * 4n);
+});
+
+// D wafat; anak pr AP sudah wafat, meninggalkan cucu XL dan XP (dzawil arham lewat AP).
+const grafCucu: GrafKeluarga = { idPewaris: 'D', orang: {
+  D: p('D', 'L', { statusHidup: 'wafat' }), AP: p('AP', 'P', { idAyah: 'D', statusHidup: 'wafat' }),
+  XL: p('XL', 'L', { idIbu: 'AP' }), XP: p('XP', 'P', { idIbu: 'AP' }) }, pernikahan: [] };
+const cucu = (penyebabD: string[]) => {
+  const hasil = hitungDzawilArham({ ...input(grafCucu), penyebabWafat: { D: penyebabD } });
+  if (hasil.status !== 'OK') throw new Error(hasil.status);
+  return { saham: sahamDari('D', hasil), statusXL: hasil.statusOrang.XL };
+};
+
+test('dzawil arham yang menyebabkan wafat terhalang; saudarinya mengambil semua [R02-8]', () => {
+  const { saham, statusXL } = cucu(['XL']);
+  expect(statusXL).toMatchObject({ jenis: 'mamnu', mani: 'qatl' });
+  expect(saham).toEqual({ XP: 1n });
+});
+
+test('perantara yang menyebabkan wafat tidak menghalangi anak-anaknya [R02-8]', () => {
+  expect(cucu(['AP']).saham).toEqual({ XL: 2n, XP: 1n });
 });

@@ -40,6 +40,7 @@ export function terapkanMawani(
   return { statusOrang, jejak };
 }
 
+/** [R02-8] Penghalang qatl hanya berlaku terhadap mayit yang wafat karenanya, bukan terhadap mayit lain. */
 export function adalahPenyebabWafat(penyebabWafat: PenyebabWafat | undefined, mayit: IdOrang, id: IdOrang): boolean {
   return penyebabWafat?.[mayit]?.includes(id) ?? false;
 }

@@ -94,7 +94,7 @@ describe('saringSabq', () => {
 });
 
 describe('perantara', () => {
-  test("graf posisi: hanya perantara hidup (muslim, bukan pembunuh), pewaris muslim, pernikahan dibuang", () => {
+  test("graf posisi: hanya perantara hidup dan muslim, pewaris muslim, pernikahan dibuang", () => {
     const graf = grafPosisi(case24.input.graf, 'D', ['M1', 'F1']);
     expect(graf.orang.M1).toMatchObject({ statusHidup: 'hidup', agama: 'islam' });
     expect(graf.orang.KL1).toMatchObject({ statusHidup: 'wafat', penghubung: true });

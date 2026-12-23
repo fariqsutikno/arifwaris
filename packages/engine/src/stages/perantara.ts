@@ -66,8 +66,8 @@ export function hitungPosisi(input: InputEngine, idPewaris: IdOrang, hidup: IdOr
 }
 
 /**
- * Graf virtual: `hidup` menempati posisi ahli waris (posisi, bukan orangnya: agama & qatl netral — penghalang orang
- * asli sudah disaring sebelum tanzil), pewaris muslim, yang lain penghubung. Pernikahan dibuang: pasangan diurus
+ * Graf virtual: `hidup` menempati posisi ahli waris (posisi, bukan orangnya: agama netral, qatl dinetralkan di
+ * `hitungPosisi` — penghalang orang asli sudah disaring sebelum tanzil), pewaris muslim, yang lain penghubung. Pernikahan dibuang: pasangan diurus
  * di mas'alah zaujiyyah tersendiri [R14-12].
  */
 export function grafPosisi(graf: GrafKeluarga, idPewaris: IdOrang, hidup: IdOrang[]): GrafKeluarga {
