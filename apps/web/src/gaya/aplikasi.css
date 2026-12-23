@@ -176,4 +176,4 @@ body:has(.bar-bawah) .kaki-global{display:none}
 /* GAY-009: satu keluarga tombol berupa pil, tanpa garis dan bayangan. Halaman depan Latihan menunggu desain ulang, jadi tidak ikut. */
 .aw-btn:not(.halaman-latihan .aw-btn){border-radius:var(--radius-pill);border-color:transparent;box-shadow:none}
 .aw-btn:not(.halaman-latihan .aw-btn):hover{transform:none;box-shadow:none;filter:brightness(.94)}
-.aw-btn-secondary:not(.halaman-latihan .aw-btn){background:var(--surface-sunken)}
+.aw-btn-secondary:not(:where(.halaman-latihan .aw-btn)){background:var(--surface-sunken)}

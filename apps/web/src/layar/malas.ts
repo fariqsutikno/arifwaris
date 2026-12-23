@@ -1,7 +1,7 @@
 // Layar yang tidak ikut unduhan pertama (T269b). Layar yang sedang dibuka dimuat lebih dulu; sisanya menyusul lewat
 // muatSemuaLayar() supaya perpindahan berikutnya langsung tampil dan tetap bisa dibuka saat luring.
 // Bukan React.lazy: lazy selalu menunda satu gambar walau berkasnya sudah ada, sehingga layar sempat kosong.
-import type { ComponentType } from 'react';
+import { createElement, type ComponentType } from 'react';
 
 const daftarPemuat: Array<() => Promise<void>> = [];
 let semuaSiap = false;
@@ -16,7 +16,7 @@ function layarMalas<Modul, Prop extends object>(muat: () => Promise<Modul>, ambi
   window.addEventListener('hashchange', () => { if (gagal) { gagal = undefined; janji = undefined; } });
   daftarPemuat.push(siapkan);
   return function LayarMalas(prop: Prop) {
-    if (Layar) return <Layar {...prop} />;
+    if (Layar) return createElement(Layar, prop);
     if (gagal) throw gagal.galat;
     throw siapkan();
   };

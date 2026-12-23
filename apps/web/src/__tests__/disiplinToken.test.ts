@@ -25,6 +25,10 @@ describe('disiplin token CSS', () => {
     expect([...new Set(tak)]).toEqual([]);
   });
 
+  it('latar dialog menutup layar: .konfirmasi dan .modal-latar fixed (aturan ini pernah hilang saat dirapikan)', () => {
+    expect(isi('komponen.css')).toMatch(/\.konfirmasi,\s*\.modal-latar\{position:fixed;inset:0;/);
+  });
+
   it('hex di luar token.css tidak melebihi batas', () => {
     const jumlah = berkasCss.filter((nama) => nama !== 'token.css')
       .reduce((total, nama) => total + (isi(nama).match(/#[0-9a-fA-F]{3,8}\b/g)?.length ?? 0), 0);
