@@ -2,6 +2,7 @@
 // zona waktu batas hari. Dibaca & disimpan langsung ke server (tidak lewat antrean). Belum pernah diatur → nama depan
 // dari Google, tidak ikut papan, zona waktu perangkat bila termasuk pilihan, selain itu WIB.
 
+import { createPortal } from 'react-dom';
 import { useEffect, useState } from 'react';
 import { GALAT_AKUN_PENULIS, type Profil, type Sesi } from '@waris/data';
 import { kabarkanIzinKonteks } from '../amin/sumberAmin';
@@ -93,7 +94,8 @@ export function ModalProfil({ sesi, repo, saatTutup, saatTersimpan }: Props) {
   };
   const ubah = (sebagian: Partial<Profil>) => setProfil(lama => lama && { ...lama, ...sebagian });
 
-  return (
+  // Lewat portal ke body: dibuka dari dalam .kepala (sticky, lapis sendiri), dialognya tertutup nav bawah dan Simpan tak bisa ditekan.
+  return createPortal(
     <div className="modal-latar">
       <div className="modal-orang modal-kecil" role="dialog" aria-modal="true" aria-label={t('profil.pengaturan_akun')}
         onKeyDown={event => { if (event.key === 'Escape') saatTutup(); }}>
@@ -136,7 +138,7 @@ export function ModalProfil({ sesi, repo, saatTutup, saatTersimpan }: Props) {
                   <small className="caption-isian">{t('akun.hari_berganti_pukul_00_00_di_zona_ini')}</small>
                 </label></section>
               {galat === 'simpan' && <p role="alert" className="peringatan-isian">{t('akun.profil_gagal_disimpan')}</p>}
-              <section className="pf-set"><h3>{t('profil.set_tautan')}</h3><DaftarTautanDibagikan repo={repo.bagikan} /></section>
+              <DaftarTautanDibagikan repo={repo.bagikan} />
               <DaftarPerangkat repo={repo.pengguna} />
               <section className="pf-set"><h3>{t('profil.set_data')}</h3>
                 <ul className="pf-baris-atur">
@@ -165,7 +167,8 @@ export function ModalProfil({ sesi, repo, saatTutup, saatTersimpan }: Props) {
           <p>{t('akun.hapus_akun_isi')}</p>
         </DialogKonfirmasi>
       )}
-    </div>
+    </div>,
+    document.body,
   );
 }
 

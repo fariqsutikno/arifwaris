@@ -27,8 +27,8 @@ export function DaftarTautanDibagikan({ repo }: { repo: RepositoriBagikan }) {
 
   if (daftar.length === 0 && !gagal) return null;
   return (
-    <section className="tumpuk-rapat" aria-labelledby="judul-tautan-saya">
-      <h3 id="judul-tautan-saya" className="keterangan">{t('akun.tautan_dibagikan')}</h3>
+    <section className="pf-set" aria-labelledby="judul-tautan-saya">
+      <h3 id="judul-tautan-saya">{t('profil.set_tautan')}</h3>
       <ul className="tumpuk-rapat">
         {daftar.map(tautan => (
           <li key={tautan.idRiwayat} className="keterangan">

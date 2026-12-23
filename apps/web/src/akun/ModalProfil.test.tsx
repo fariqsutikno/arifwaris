@@ -19,11 +19,20 @@ const buatRepo = (persetujuan: { jenis: string; setuju: boolean; versi: number }
 };
 
 describe('Pengaturan akun (regrup §9.3)', () => {
-  it('kelompok: papan peringkat, zona waktu, tautan, data dan privasi; Simpan tidak pernah nonaktif', async () => {
+  it('kelompok: papan peringkat, zona waktu, data dan privasi; judul tautan tidak tampil tanpa tautan; Simpan tidak pernah nonaktif', async () => {
     const { repo } = buatRepo();
     render(<ModalProfil sesi={sesi} repo={repo} saatTutup={() => {}} saatTersimpan={() => {}} />);
-    for (const judul of ['Papan peringkat', 'Zona waktu', 'Tautan yang sedang dibagikan', 'Data dan privasi']) expect(await screen.findByRole('heading', { name: judul })).toBeTruthy();
+    for (const judul of ['Papan peringkat', 'Zona waktu', 'Data dan privasi']) expect(await screen.findByRole('heading', { name: judul })).toBeTruthy();
+    expect(screen.queryByRole('heading', { name: 'Tautan yang sedang dibagikan' })).toBeNull();
     expect((screen.getByRole('button', { name: 'Simpan' }) as HTMLButtonElement).disabled).toBe(false);
+  });
+
+  it('dibuka dari dalam kepala halaman: dialog tetap langsung di body supaya tidak tertutup menu bawah', async () => {
+    const { repo } = buatRepo();
+    const { container } = render(<header><ModalProfil sesi={sesi} repo={repo} saatTutup={() => {}} saatTersimpan={() => {}} /></header>);
+    const dialog = await screen.findByRole('dialog', { name: 'Pengaturan akun' });
+    expect(container.contains(dialog)).toBe(false);
+    expect(dialog.parentElement?.parentElement).toBe(document.body);
   });
 
   it('Unduh dataku memanggil unduhDataSaya dan menyimpan berkas JSON berisi data profil dan kecakapan', async () => {
