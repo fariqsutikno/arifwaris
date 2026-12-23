@@ -63,3 +63,8 @@ test('non-admin: tanpa tautan Sintaks blok dan tanpa bantuan kode (ADM-022)', as
   expect(screen.queryByRole('button', { name: 'Sintaks blok' })).toBeNull();
   expect(screen.queryByText(/\[\[id-istilah\]\]/)).toBeNull();
 });
+
+test('non-admin, isi pelajaran format lama: tak ada tombol Markdown', () => {
+  render(<KonteksKode.Provider value={false}><Uji awal="Teks biasa." /></KonteksKode.Provider>);
+  expect(screen.queryByRole('button', { name: 'Sunting Isi sebagai Markdown' })).toBeNull();
+});

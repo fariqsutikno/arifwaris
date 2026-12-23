@@ -40,7 +40,7 @@ interface Props {
 
 type Dialog = { jenis: 'istilah' } | { jenis: 'rujukan' } | { jenis: 'blok'; blok: Blok; saatSimpan: (blok: Blok) => void };
 
-/** false = editor non-admin: bantuan sintaks dan panel Sintaks blok disembunyikan (ADM-022). Tombol Markdown tetap ada; menyembunyikannya perlu keputusan karena materi format baru hanya bisa disunting sebagai Markdown. */
+/** false = editor non-admin: bantuan sintaks dan panel Sintaks blok disembunyikan; di Isi pelajaran tombol Markdown juga, kecuali isinya sudah terbuka sebagai Markdown (format baru atau Markdown rusak) (ADM-022). */
 export const KonteksKode = createContext(true);
 
 const BANTUAN_MARKDOWN_POTONGAN = 'Markdown: **tebal**, *miring*, [[id-istilah]], [R04-2] untuk dalil.';
@@ -120,11 +120,13 @@ export function EditorBlok({ label, nilai, saatUbah, mode, slug, bacaSaja, istil
     <div className={cn('rounded-lg border bg-background', galat && 'border-destructive')}>
       <div className="flex flex-wrap items-center gap-0.5 border-b p-1">
         {!bacaSaja && !modeMarkdown ? <Toolbar editor={editor} mode={mode} bukaDialog={setDialog} /> : null}
-        <Button type="button" size="sm" variant={modeMarkdown ? 'secondary' : 'ghost'} className="ml-auto"
-          aria-label={modeMarkdown ? `Sunting ${label} sebagai teks` : `Sunting ${label} sebagai Markdown`}
-          onClick={() => (modeMarkdown ? keluarDariMarkdown() : setModeMarkdown(true))}>
-          <Code /> {modeMarkdown ? 'Tampilan teks' : 'Markdown'}
-        </Button>
+        {!periksa || kodeTersedia || modeMarkdown ? (
+          <Button type="button" size="sm" variant={modeMarkdown ? 'secondary' : 'ghost'} className="ml-auto"
+            aria-label={modeMarkdown ? `Sunting ${label} sebagai teks` : `Sunting ${label} sebagai Markdown`}
+            onClick={() => (modeMarkdown ? keluarDariMarkdown() : setModeMarkdown(true))}>
+            <Code /> {modeMarkdown ? 'Tampilan teks' : 'Markdown'}
+          </Button>
+        ) : null}
       </div>
       <div hidden={modeMarkdown}><EditorContent editor={editor} /></div>
       {modeMarkdown ? (
