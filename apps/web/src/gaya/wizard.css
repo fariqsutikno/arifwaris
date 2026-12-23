@@ -53,10 +53,6 @@
 
 /* aksi sekunder di hero: tautan teks */
 .hero-wizard .tautan-hero{margin-top:2px;padding:0;min-height:44px}
-@media (max-width:720px){
-  /* HP: header sempit, tur disembunyikan (hanya ada di desktop) */
-  body.layar-beranda .kepala .tombol-tur{display:none}
-}
 
 /* ─── Hasil selebar layar ──────────────────────────────────────────────────────────────────────────
    Sama dengan Awal Lab dan wizard: latar krem, hero gelap penuh lebar dengan navbar menyatu, lembar krem bersudut
@@ -69,7 +65,6 @@ body.layar-hasil .halaman-hasil>.kaki-hasil{padding:14px var(--sisi) 0}
 @media (min-width:901px){
   body.layar-hasil .halaman-hasil{--sisi:max(24px,calc((100% - 1320px)/2))}
   body.layar-hasil .halaman-hasil>.hero-hasil{padding-top:112px}
-  body.layar-hasil .kepala{max-width:1320px;margin-top:0;padding-top:28px}
 }
 /* Petunjuk geser tabel hanya di layar sempit, tempat tabel melebihi wadah. */
 .petunjuk-geser{display:none;margin:0 0 6px;font-size:14px;color:var(--ink-muted)}
@@ -82,14 +77,6 @@ body.layar-hasil .halaman-hasil>.kaki-hasil{padding:14px var(--sisi) 0}
   body.layar-hasil .isi-hero{margin-top:8px}
   body.layar-hasil .ubin-hero .uh.lebar{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 10px;padding:10px 14px}
   body.layar-hasil .ubin-hero .uh.lebar small{flex-basis:100%}
-}
-@media (max-width:720px){
-  /* HP: navbar transparan di atas hero, kontrolnya kaca (sama dengan Beranda) */
-  body.layar-hasil .kepala{position:absolute;inset-inline:0;top:0;padding:14px 16px;background:transparent;border:0;color:var(--putih)}
-  body.layar-hasil .kepala :is(.tombol-kepala,.pilih-bahasa,.tombol-lonceng){border:0;background:rgba(255,255,255,.16);color:var(--putih);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
-  body.layar-hasil .kepala .pilih-bahasa{width:84px;font-size:12px}
-  body.layar-hasil .kepala .pilih-bahasa option{color:var(--ink)}
-  body.layar-hasil .kepala .streak-kepala{display:none}
 }
 
 /* pertanyaan pendamping di dalam langkah (kewajiban, kondisi khusus): setingkat judul bagian, bukan label kecil */

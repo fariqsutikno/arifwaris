@@ -23,6 +23,7 @@ export type Rute =
   | { halaman: 'riwayat' }
   | { halaman: 'peringkat' }
   | { halaman: 'profil' }
+  | { halaman: 'pengaturan' }
   /** Profil orang lain, dibuka lewat `/@nama` (dipindah ke `#/@nama`). */
   | { halaman: 'profil-publik'; nama: string }
   | { halaman: 'amin' }
@@ -75,7 +76,7 @@ export function bacaRute(hash: string): Rute {
   }
   if (halaman?.startsWith('@') && halaman.length > 1) return { halaman: 'profil-publik', nama: halaman.slice(1) };
   if (halaman === 'k' && parameter) return { halaman: 'dibagikan', slug: parameter };
-  if (halaman === 'riwayat' || halaman === 'peringkat' || halaman === 'profil' || halaman === 'amin' || halaman === 'privasi' || halaman === 'syarat') return { halaman };
+  if (halaman === 'riwayat' || halaman === 'peringkat' || halaman === 'profil' || halaman === 'pengaturan' || halaman === 'amin' || halaman === 'privasi' || halaman === 'syarat') return { halaman };
   if (halaman === 'faq') return parameter ? { halaman, id: parameter } : { halaman };
   if (halaman === 'tanya-jawab') return parameter ? { halaman, slug: parameter } : { halaman };
   if (halaman === 'glosarium') return parameter ? { halaman, id: parameter } : { halaman };
@@ -111,6 +112,7 @@ export const tautanSoal = (kode: string) => `#/latihan/soal/${encodeURIComponent
 export const tautanRiwayat = () => '#/riwayat';
 export const tautanPeringkat = () => '#/peringkat';
 export const tautanProfil = () => '#/profil';
+export const tautanPengaturan = () => '#/pengaturan';
 /** Alamat `/@nama` hanya pintu masuk (rewrite ke index.html); aplikasi membaca hash, jadi dipindahkan sebelum render. */
 export function alihkanAlamatProfil(lokasi: { pathname: string }, riwayat: { replaceState: (data: null, judul: string, alamat: string) => void }): void {
   const cocok = /^\/@([^/]+)\/?$/.exec(lokasi.pathname);
@@ -142,6 +144,7 @@ export function tautanInduk(rute: Rute): string {
     case 'materi': case 'faq': case 'glosarium': return tautanBelajar();
     case 'tanya-jawab': return rute.slug ? tautanTanyaJawab() : tautanBelajar();
     case 'riwayat': return TAUTAN_KALKULATOR;
+    case 'pengaturan': return tautanProfil();
     case 'rujukan': return rute.kode || rute.kitab !== undefined ? tautanRujukan(rute.kitab !== undefined ? 'kitab' : undefined) : tautanBelajar();
     case 'latihan': return rute.layar === 'utama' ? tautanBelajar() : tautanLatihan();
     default: return TAUTAN_BERANDA;

@@ -99,9 +99,23 @@ body{margin:0;font-family:var(--font-sans);background:var(--surface);color:var(-
 @media (max-width:560px){.judul-langkah{font-size:22px;line-height:30px}}
 
 /* ─── Kerangka desain ulang (tahap 1) ─── */
-.kepala{position:sticky;top:0;z-index:var(--z-kepala);display:flex;align-items:center;gap:16px;padding:10px 20px;background:var(--surface-raised);border-bottom:var(--border-w) solid var(--outline)}
-.kepala-menu{display:inline-flex;align-items:center;height:40px;padding:0 12px;border-radius:var(--radius-kartu);color:var(--ink);text-decoration:none;font-weight:700;font-size:14px}
-.kepala-menu[aria-current=page]{background:var(--sun);color:var(--on-fill)}
+/* Bilah atas gaya Logivo = bawaan SEMUA halaman (keputusan pemilik 2026-12-23): kontrol kaca di atas hero gelap.
+   Halaman berhero (body.layar-beranda / .layar-hasil): bilah melayang di atas heronya. Halaman lain membawa pita gelapnya sendiri,
+   jadi halaman baru yang lupa memasang hero tetap ikut gaya ini. */
+.kepala{--kaca:rgba(255,255,255,.18);position:relative;z-index:var(--z-kepala);box-sizing:border-box;display:flex;align-items:center;gap:12px;min-width:0;padding:28px max(24px,calc((100% - 1320px)/2)) 16px;background:var(--gradien-hero);color:var(--putih)}
+:is(body.layar-hasil,body.layar-beranda) .kepala{position:absolute;inset-inline:0;top:0;background:none}
+.kepala .aw-logo,.kepala .aw-logo b{color:var(--putih)}
+.kepala .aw-logo small{display:none}
+.kepala-menu{display:inline-flex;align-items:center;height:40px;padding:0 16px;border-radius:var(--radius-pill);color:rgba(255,255,255,.92);text-decoration:none;font-weight:500;font-size:14px}
+.kepala-menu[aria-current=page]{background:rgba(255,255,255,.9);color:var(--ink);font-weight:600}
+.kepala :is(.tombol-kepala,.tombol-lonceng,.tombol-avatar,.tautan-streak){height:40px;min-height:40px;border:0;box-shadow:none;background:var(--kaca);color:var(--putih);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+.kepala :is(.tombol-kepala,.tombol-lonceng,.tombol-avatar,.tautan-streak):hover{transform:none;background:rgba(255,255,255,.3);text-decoration:none}
+.kepala .tombol-kepala{border-radius:var(--radius-pill);font-weight:600}
+.kepala .tombol-avatar{width:40px;padding:0;border-radius:50%;font:700 16px var(--font-display);cursor:pointer}
+.kepala .tombol-avatar:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+.kepala .tautan-streak{display:inline-flex;align-items:center;gap:6px;padding:0 14px;border-radius:var(--radius-pill);font:700 14px var(--font-display);white-space:nowrap;text-decoration:none}
+.kepala .titik-lonceng{box-shadow:0 0 0 2px var(--hero-2)}
+@media (max-width:900px){.kepala{gap:8px;padding:14px 16px}}
 .pengisi{flex:1}
 /* satu aturan latar untuk dialog konfirmasi dan modal orang (GAY-041/062) */
 .konfirmasi,
@@ -143,14 +157,9 @@ body{margin:0;font-family:var(--font-sans);background:var(--surface);color:var(-
 .lead{font-size:18px;line-height:1.6;max-width:56ch;margin:0}
 .tanya-tujuan{font-family:var(--font-display);font-size:22px;margin:16px 0 0}
 @media (max-width:900px){.kerangka-langkah{grid-template-columns:minmax(0,1fr)}.kerangka-samping{display:none}}
-@media (max-width:560px){.kepala{padding:8px 16px;gap:10px}.kepala .aw-logo small{display:none}.alasan{text-align:start;max-width:none;order:-1;width:100%}}
-/* Kontrol header gaya Logivo: pil 40px bergaris tipis, tanpa bayangan; sama tinggi supaya sejajar. */
-.kepala .tombol-kepala,.kepala .pilih-bahasa{height:40px;min-height:40px;border:1px solid var(--outline);border-radius:var(--radius-pill);box-shadow:none;background:var(--surface-raised)}
-.kepala .tombol-kepala:hover{transform:none;background:var(--surface-sunken)}
-.kepala .pilih-bahasa{padding:0 10px;font:600 14px var(--font-sans)}
-.tautan-streak.redup{opacity:.7}
+@media (max-width:560px){.alasan{text-align:start;max-width:none;order:-1;width:100%}}
 /* HP: header satu baris yang muat (logo, masuk/akun, bahasa), tidak melebarkan halaman. */
-@media (max-width:560px){.kepala{min-width:0;gap:8px;padding:10px 16px}.kepala-nav{display:none}.kepala .aw-logo b{display:none}.kepala .pengisi{min-width:0}.kepala .tombol-kepala{padding:0 12px;font-size:14px;white-space:nowrap}.pilih-bahasa{flex:none;width:104px;padding:0 4px;font-size:14px}.menu-akun-isi{min-width:min(250px,calc(100vw - 32px))}}
+@media (max-width:560px){.kepala-nav{display:none}.kepala .aw-logo b{display:none}.kepala .pengisi{min-width:0}.kepala .tombol-kepala{padding:0 12px;font-size:14px;white-space:nowrap}.menu-akun-isi{min-width:min(250px,calc(100vw - 32px))}}
 
 /* ─── Tur singkat ─── */
 .tur-tirai{position:fixed;inset:0;z-index:var(--z-tur)}
@@ -789,7 +798,7 @@ a.aw-btn{text-decoration:none;color:inherit}
 .menu-akun-isi :is(button,a){display:flex;align-items:center;gap:12px;min-height:44px;padding:0 12px;border:0;border-radius:var(--radius-kartu);background:none;color:var(--ink);font:600 14px var(--font-sans);text-align:start;text-decoration:none;cursor:pointer;transition:background .2s,transform .2s}
 .menu-akun-isi :is(button,a):hover{background:var(--surface-sunken);transform:translateX(3px)}
 .menu-akun-isi :is(button,a):focus-visible{outline:3px solid var(--focus);outline-offset:-3px}
-.menu-akun-isi .butir-keluar{margin-top:4px;border-top:1px solid var(--divider);border-radius:0 0 var(--radius-kartu) var(--radius-kartu);color:var(--danger)}
+.menu-akun-isi .butir-keluar{margin-top:4px;color:var(--danger)}
 @keyframes menu-buka{from{opacity:0;transform:translateY(-6px) scale(.96)}}
 @media (prefers-reduced-motion:reduce){.menu-akun-isi{animation:none}.menu-akun-isi :is(button,a):hover{transform:none}}
 /* Tahap 5: profil & papan peringkat. */
@@ -1141,7 +1150,6 @@ a.kartu-artikel:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
   .fokus-tak-muat .tombol-ikon{position:absolute;top:calc(12px + env(safe-area-inset-top,0px));inset-inline-end:12px}
 }
 .arab-sebaris{font:500 1.05em/1 var(--font-arab);color:var(--ink-muted);unicode-bidi:isolate}
-.pilih-bahasa{max-width:11em;font:600 14px var(--font-sans);padding:6px 8px;border-radius:var(--radius-sm);border:2px solid var(--ink);background:var(--surface-raised);color:var(--ink)}
 .narasi-arab{display:block;direction:rtl;text-align:end;font-family:var(--font-arab);line-height:2}
 /* RTL (bahasa Arab): yang tidak tertangani properti logis. */
 @media (max-width:900px){[dir="rtl"] .sidebar-materi:not(.terbuka){transform:translateX(-105%)}}
@@ -1306,16 +1314,6 @@ body.layar-hasil{background:var(--halaman)}
 
 @media (min-width:901px){
   /* Nav menyatu dengan hero: transparan di atas latar gelap, kontrolnya kaca. */
-  :is(body.layar-hasil,body.layar-beranda) .kepala{box-sizing:border-box;position:relative;max-width:1160px;margin:24px auto -84px;padding:16px 24px;background:transparent;border:0;color:var(--putih);z-index:6}
-  :is(body.layar-hasil,body.layar-beranda) .kepala-nav{overflow:visible}
-  :is(body.layar-hasil,body.layar-beranda) .kepala-menu{padding:0 16px;border-radius:var(--radius-pill);color:rgba(255,255,255,.92);font-weight:500}
-  :is(body.layar-hasil,body.layar-beranda) .kepala-menu[aria-current=page]{background:rgba(255,255,255,.9);color:var(--ink);font-weight:600}
-  :is(body.layar-hasil,body.layar-beranda) .kepala .aw-logo,:is(body.layar-hasil,body.layar-beranda) .kepala .aw-logo b{color:var(--putih)}
-  :is(body.layar-hasil,body.layar-beranda) .kepala .aw-logo small{display:none}
-  :is(body.layar-hasil,body.layar-beranda) .kepala .aw-btn,:is(body.layar-hasil,body.layar-beranda) .kepala .pilih-bahasa{height:40px;border:0;border-radius:var(--radius-pill);background:rgba(255,255,255,.18);color:var(--putih);box-shadow:none;font-weight:600}
-  :is(body.layar-hasil,body.layar-beranda) .kepala .aw-btn:hover{transform:none;background:rgba(255,255,255,.3)}
-  :is(body.layar-hasil,body.layar-beranda) .kepala .pilih-bahasa{padding:0 12px}
-  :is(body.layar-hasil,body.layar-beranda) .kepala .pilih-bahasa option{color:var(--ink)}
   body.layar-hasil .halaman-hasil{margin-bottom:28px;padding:0 0 20px;background:var(--surface);border-radius:var(--radius-lg);overflow:hidden;box-shadow:var(--shadow-dialog)}
   body.layar-hasil .halaman-hasil>.hero-hasil{border-radius:0;padding:98px 24px 26px}
   body.layar-hasil .halaman-hasil>.tata-hasil{padding:12px 12px 0}

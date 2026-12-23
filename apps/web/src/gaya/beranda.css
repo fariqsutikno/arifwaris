@@ -2,7 +2,7 @@
    Hero dan bingkai sama dengan Hasil (komponen.css, "Hasil v5"); nav menyatu dengan hero lewat body.layar-beranda.
    Gerak hanya transform/opacity dan hormati prefers-reduced-motion (blok paling bawah). */
 /* Full-bleed: hero dan ubin selebar layar, isi dibatasi --sisi (lebar isi maks 1320px). */
-body.layar-beranda{background:var(--krem)}
+body{background:var(--krem)} /* bawaan semua halaman; Hasil mengatur sendiri */
 :root{--krem:#f6f2e9}
 .halaman-beranda{--sisi:12px;margin:0;padding:0 0 24px}
 
@@ -133,11 +133,10 @@ button.ubin-soal-terputus:hover{transform:translateY(-4px);box-shadow:var(--shad
 @media (min-width:901px){
   .halaman-beranda{--sisi:max(24px,calc((100% - 1320px)/2))}
   body.layar-beranda .halaman-beranda>.hero-beranda{padding-top:104px;padding-bottom:44px}
-  body.layar-beranda .kepala{max-width:1320px;margin-top:0;padding-top:28px}
 }
 @media (max-width:900px){
   .halaman-beranda{--sisi:16px}
-  .hero-beranda{grid-template-columns:1fr;gap:26px;padding-block:32px 28px}
+  .hero-beranda{grid-template-columns:1fr;gap:26px;padding-block:88px 28px}
   .ubin-kasus,.ubin-belajar,.ubin-latihan,.ubin-soal-terputus,.ubin-tanya{grid-column:1/-1}
   .ubin{min-height:0}
 }

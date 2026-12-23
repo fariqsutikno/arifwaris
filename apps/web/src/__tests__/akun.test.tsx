@@ -27,11 +27,11 @@ test('masukGoogle gagal: pesan layanan tidak tersedia', async () => {
 test('Esc menutup menu akun', () => {
   const repo = buatMemoriPengguna(buatMemori({ sesi: { userId: 'a', email: 'a@tes.local' } }));
   render(<TombolAkun sesi={{ userId: 'a', email: 'a@tes.local' }} repo={repo} />);
-  const tombol = screen.getByRole('button', { name: /a@tes.local/i });
+  const tombol = screen.getByRole('button', { name: 'Menu akun' });
   fireEvent.click(tombol);
-  expect(screen.getByRole('menu')).toBeTruthy();
+  expect(screen.getByRole('link', { name: 'Pengaturan akun' })).toBeTruthy();
   fireEvent.keyDown(tombol, { key: 'Escape' });
-  expect(screen.queryByRole('menu')).toBeNull();
+  expect(screen.queryByRole('link', { name: 'Pengaturan akun' })).toBeNull();
 });
 
 test('keluar dengan perubahan belum terkirim: tanya dulu', async () => {
@@ -40,7 +40,7 @@ test('keluar dengan perubahan belum terkirim: tanya dulu', async () => {
   localStorage.setItem('arif-waris:antrean', JSON.stringify([{ tabel: 'belajar', baris: { pelajaranSlug: 'x', selesai: true, diubahPada: '1' } }]));
   repo.pengguna.simpanProgresBelajar = vi.fn().mockRejectedValue(new Error('luring'));
   render(<TombolAkun sesi={{ userId: 'a', email: 'a@tes.local' }} repo={repo} />);
-  fireEvent.click(screen.getByRole('button', { name: /a@tes.local/i }));
-  fireEvent.click(screen.getByRole('menuitem', { name: /keluar/i }));
+  fireEvent.click(screen.getByRole('button', { name: 'Menu akun' }));
+  fireEvent.click(screen.getByRole('button', { name: 'Keluar' }));
   expect(await screen.findByText(/belum terkirim/i)).toBeTruthy();
 });

@@ -18,16 +18,16 @@ beforeEach(() => { localStorage.clear(); document.documentElement.removeAttribut
 afterEach(() => vi.unstubAllGlobals());
 
 describe('KontrolTampilan', () => {
-  it('ikon di header membuka panel dengan sakelar Animasi dan pilihan Suara', () => {
-    render(<KontrolTampilan />);
-    expect(screen.queryByRole('switch', { name: 'Animasi' })).toBeNull();
-    fireEvent.click(screen.getByRole('button', { name: 'Gerak dan suara' }));
-    expect((screen.getByRole('switch', { name: 'Animasi' }) as HTMLElement).getAttribute('aria-checked')).toBe('true');
-    expect(screen.getAllByRole('radio')).toHaveLength(3);
+  it('memuat bahasa, suara, dan gerak; Tur singkat hanya di layar yang punya tur', () => {
+    const { rerender } = render(<KontrolTampilan />);
+    expect(screen.getByRole('combobox', { name: 'Bahasa' })).toBeTruthy();
+    expect(screen.getByRole('switch', { name: 'Animasi' }).getAttribute('aria-checked')).toBe('true');
+    expect(screen.queryByRole('button', { name: 'Tur singkat' })).toBeNull();
+    rerender(<KontrolTampilan saatTur={() => undefined} />);
+    expect(screen.getByRole('button', { name: 'Tur singkat' })).toBeTruthy();
   });
   it('mematikan Animasi: diingat dan data-gerak terpasang', () => {
     render(<KontrolTampilan />);
-    fireEvent.click(screen.getByRole('button', { name: 'Gerak dan suara' }));
     fireEvent.click(screen.getByRole('switch', { name: 'Animasi' }));
     expect(penggunaMengurangiGerak()).toBe(true);
     expect(document.documentElement.getAttribute('data-gerak')).toBe('kurang');
@@ -36,22 +36,14 @@ describe('KontrolTampilan', () => {
   it('sistem sudah meminta kurangi gerak: sakelar tampil mati dan tidak bisa dinyalakan', () => {
     matchMedia(true);
     render(<KontrolTampilan />);
-    fireEvent.click(screen.getByRole('button', { name: 'Gerak dan suara' }));
     const sakelar = screen.getByRole('switch', { name: 'Animasi' }) as HTMLButtonElement;
     expect(sakelar.getAttribute('aria-checked')).toBe('false');
     expect(sakelar.disabled).toBe(true);
   });
   it('memilih Mati pada Suara disimpan', () => {
     render(<KontrolTampilan />);
-    fireEvent.click(screen.getByRole('button', { name: 'Gerak dan suara' }));
-    fireEvent.click(screen.getByRole('radio', { name: 'Mati' }));
+    fireEvent.change(screen.getByRole('combobox', { name: 'Suara' }), { target: { value: 'mati' } });
     expect(bacaSuara()).toBe('mati');
-  });
-  it('Esc menutup panel', () => {
-    render(<KontrolTampilan />);
-    fireEvent.click(screen.getByRole('button', { name: 'Gerak dan suara' }));
-    fireEvent.keyDown(document, { key: 'Escape' });
-    expect(screen.queryByRole('switch', { name: 'Animasi' })).toBeNull();
   });
 });
 

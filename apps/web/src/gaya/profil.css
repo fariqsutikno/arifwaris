@@ -101,7 +101,6 @@
 .pf-tips b{font-size:14px}.pf-tips p{margin:4px 0 6px;font-size:14px;line-height:1.5}.pf-tips a{font-size:14px}
 
 .pf-set{display:grid;gap:8px;padding-top:12px;border-top:1px solid var(--divider)}.pf-set h3{margin:0;font:600 15px var(--font-display)}
-.pf-set-edit{display:inline-flex;gap:6px;align-items:center;justify-self:start}
 .pf-baris-atur{list-style:none;margin:0;padding:0}.pf-baris-atur li+li{border-top:1px solid var(--divider)}
 .pf-baris-atur button,.pf-baris-atur a{display:flex;justify-content:space-between;align-items:center;gap:12px;width:100%;min-height:52px;padding:8px 0;border:0;background:none;color:inherit;text-align:left;text-decoration:none;cursor:pointer;font:inherit}
 .pf-baris-atur small{display:block;color:var(--ink-muted);font-size:12.5px}.pf-baris-atur .bahaya b{color:var(--danger)}

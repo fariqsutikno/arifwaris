@@ -22,7 +22,7 @@ import { Amin } from './amin/Amin';
 import { muatSaklarAmin, useAminDinyalakan } from './amin/saklar';
 import { Beranda } from './layar/Beranda';
 import {
-  AwalHitung, Belajar, ContohJadi, Faq, Glosarium, HalamanProfil, HalamanProfilPublik, HalamanRiwayat, Hasil, KasusDibagikan, Latihan,
+  AwalHitung, Belajar, ContohJadi, Faq, Glosarium, HalamanPengaturan, HalamanProfil, HalamanProfilPublik, HalamanRiwayat, Hasil, KasusDibagikan, Latihan,
   Materi, PercakapanAmin, Peringkat, PilihanMenunggu, PintuLab, Privasi, Rujukan, Syarat, TanyaJawab, Wizard, muatSemuaLayar,
 } from './layar/malas';
 import { Kepala } from './layar/Kepala';
@@ -331,7 +331,7 @@ export function Aplikasi() {
   return (
     <>
       <Kepala halaman={rute.halaman} soalLatihan={!!soalAktif}
-        adaTur={daftarTur.length > 0} saatKeHitung={keAwalHitung} saatTur={() => setTurBerjalan(true)} akun={<><StreakKepala sesi={sesi} repo={repoAkun} /><LonceNotifikasi sesi={sesi} repo={repoAkun} /><TombolAkun sesi={sesi} repo={repoAkun} /></>} />
+        saatKeHitung={keAwalHitung} akun={<><StreakKepala sesi={sesi} repo={repoAkun} /><LonceNotifikasi sesi={sesi} repo={repoAkun} /><TombolAkun sesi={sesi} repo={repoAkun} saatTur={daftarTur.length > 0 ? () => setTurBerjalan(true) : undefined} /></>} />
       {perluSetuju && repoAkun && rute.halaman !== 'privasi' && rute.halaman !== 'syarat' && (
         <DialogPersetujuan repo={repoAkun} versiBaru={pernahSetujuLama} saatSetuju={() => setPerluSetuju(false)}
           saatKeluar={() => void keluarDanBersihkan(repoAkun).finally(() => window.location.reload())} />
@@ -344,7 +344,7 @@ export function Aplikasi() {
       )}
       <PembaruanKonten />
       <SumberNotifikasi sesi={sesi} repo={repoAkun} />
-      {!['beranda', 'kalkulator', 'belajar', 'materi', 'contoh', 'riwayat', 'latihan', 'rujukan', 'dibagikan', 'privasi', 'syarat', 'peringkat', 'profil', 'profil-publik', 'faq', 'glosarium', 'amin'].includes(rute.halaman) && !(rute.halaman === 'tanya-jawab' && !rute.slug) && <KepalaHalaman rute={rute} />}
+      {!['beranda', 'kalkulator', 'belajar', 'materi', 'contoh', 'riwayat', 'latihan', 'rujukan', 'dibagikan', 'privasi', 'syarat', 'peringkat', 'profil', 'pengaturan', 'profil-publik', 'faq', 'glosarium', 'amin'].includes(rute.halaman) && !(rute.halaman === 'tanya-jawab' && !rute.slug) && <KepalaHalaman rute={rute} />}
       {rute.halaman === 'beranda' ? <Beranda kasusTerakhir={kasusTerakhir} saatKeHitung={keAwalHitung} saatCoba={cobaDiKalkulator} saatKerjakanSoal={soal => kerjakanSoal(soal)} sesi={sesi}
           saatMasuk={masukGoogle} />
         : rute.halaman === 'belajar' ? <Belajar />
@@ -352,6 +352,7 @@ export function Aplikasi() {
         : rute.halaman === 'contoh' ? <ContohJadi slug={rute.slug} indeks={rute.indeks} saatUbahSendiri={bukaContohAmin} />
         : rute.halaman === 'latihan' ? <Latihan layar={rute.layar} bab={rute.bab} sesiId={rute.sesiId} paket={rute.layar === 'kuis' ? rute.paket : undefined} lanjut={rute.layar === 'kuis' && rute.lanjut === true} kasusSekarang={kasus} sesi={sesi} repo={repoAkun} saatKerjakan={soal => kerjakanSoal(soal)} />
         : rute.halaman === 'profil' ? <HalamanProfil sesi={sesi} repo={repoAkun} masuk={masukGoogle} />
+        : rute.halaman === 'pengaturan' ? <HalamanPengaturan sesi={sesi} repo={repoAkun} masuk={masukGoogle} />
         : rute.halaman === 'profil-publik' ? <HalamanProfilPublik nama={rute.nama} repo={repoAkun} />
         : rute.halaman === 'peringkat' ? <Peringkat sesi={sesi} repo={repoAkun} />
         : rute.halaman === 'amin' ? <PercakapanAmin sesi={sesi} repoAkun={repoAkun} saatMasuk={masukGoogle} />

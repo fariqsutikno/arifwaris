@@ -6,6 +6,7 @@ import type { PerangkatMasuk, RepositoriPengguna } from '@waris/data';
 import { waktuRelatif } from '../riwayat';
 import { t } from '../terjemah';
 import { DialogKonfirmasi } from '../ui/Dialog';
+import { Ikon } from '../ui/Ikon';
 
 /** null = minta keluarkan semua perangkat lain. */
 type Permintaan = PerangkatMasuk | null;
@@ -30,19 +31,20 @@ export function DaftarPerangkat({ repo }: { repo: RepositoriPengguna }) {
   if (daftar.length === 0) return null;
   const sekarang = Date.now();
   return (
-    <section className="pf-set">
-      <h3>{t('profil.perangkat_judul')}</h3>
-      <ul className="tumpuk-rapat">
+    <section className="kelompok-atur">
+      <h2>{t('profil.perangkat_judul')}</h2>
+      <ul className="kartu-atur">
         {daftar.map(perangkat => (
-          <li key={perangkat.idSesi} className="keterangan">
-            <b>{namaPerangkat(perangkat.agenPengguna)}</b>{' · '}
-            {perangkat.perangkatIni ? t('profil.perangkat_ini') : t('profil.perangkat_aktif', { waktu: waktuRelatif(Date.parse(perangkat.aktifTerakhir), sekarang) })}
-            {!perangkat.perangkatIni && <>{' '}<button type="button" className="tautan-teks tautan-bahaya" onClick={() => setDiminta(perangkat)}>{t('profil.perangkat_keluarkan')}</button></>}
+          <li key={perangkat.idSesi} className="baris-atur">
+            <Ikon nama={/Android|iPhone/.test(perangkat.agenPengguna ?? '') ? 'ponsel' : 'laptop'} ukuran={22} />
+            <span className="teks-atur"><b>{namaPerangkat(perangkat.agenPengguna)}</b>
+              <small>{perangkat.perangkatIni ? t('profil.perangkat_ini') : t('profil.perangkat_aktif', { waktu: waktuRelatif(Date.parse(perangkat.aktifTerakhir), sekarang) })}</small></span>
+            {!perangkat.perangkatIni && <button type="button" className="aksi-atur bahaya" onClick={() => setDiminta(perangkat)}>{t('profil.perangkat_keluarkan')}</button>}
           </li>
         ))}
       </ul>
-      {daftar.some(perangkat => !perangkat.perangkatIni)
-        && <button type="button" className="tautan-teks tautan-bahaya pf-set-edit" onClick={() => setDiminta(null)}>{t('profil.perangkat_keluarkan_lain')}</button>}
+      {daftar.filter(perangkat => !perangkat.perangkatIni).length > 1
+        && <button type="button" className="aksi-atur bahaya" onClick={() => setDiminta(null)}>{t('profil.perangkat_keluarkan_lain')}</button>}
       {gagal && <p role="alert" className="peringatan-isian">{t('profil.perangkat_gagal')}</p>}
       {diminta !== undefined && (
         <DialogKonfirmasi judul={diminta ? t('profil.perangkat_keluarkan') : t('profil.perangkat_keluarkan_lain')}

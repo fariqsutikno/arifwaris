@@ -103,7 +103,7 @@ summary.judul-modul-sidebar:focus-visible{outline:3px solid var(--focus);outline
 @media (max-width:900px){.tata-materi>.konten-materi{padding:24px 20px;border-radius:var(--radius-lg)}}
 
 /* HP: header transparan melayang di atas hero (aplikasi.css), jadi isi hero turun di bawahnya */
-@media (max-width:720px){.hero-materi{padding-top:88px}}
+@media (max-width:900px){.hero-materi{padding-top:88px}}
 
 @media (prefers-reduced-motion:reduce){.bilah-baca,.bilah-baca.tampil{transition:none}.bar-baca>span{transition:none}}
 @media (min-width:901px){.sidebar-materi{top:88px;max-height:calc(100vh - 108px)}}

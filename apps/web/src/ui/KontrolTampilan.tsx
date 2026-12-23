@@ -1,45 +1,37 @@
-// Satu kontrol gerak dan suara untuk seluruh aplikasi, di header (spec rencana pengalaman 1.1 dan 1.2).
-// Ikon membuka panel kecil: sakelar Animasi (mati bila sistem sudah meminta kurangi gerak) dan tiga pilihan Suara.
-// Menyerahkan pilihan ke tampilan.ts, yang menyimpannya per perangkat.
+// Bahasa, gerak, suara, dan tur: jarang diganti, jadi tinggal di menu akun, bukan berjejer di bilah atas (keputusan pemilik 2026-12-23).
+// Menyerahkan pilihan ke preferensi.ts (bahasa, memuat ulang halaman) dan tampilan.ts (gerak, suara), disimpan per perangkat.
 
-import { useRef, useState } from 'react';
+import { muatUlangDenganPosisi } from '../muatUlang';
+import { DAFTAR_BAHASA, simpanBahasa, useBahasa, type Bahasa } from '../preferensi';
 import { simpanGerakKurang, simpanSuara, sistemMengurangiGerak, useGerakDikurangi, useSuara, type PilihanSuara } from '../tampilan';
 import { t } from '../terjemah';
 import { Ikon } from './Ikon';
-import { useTutupDiLuar } from './tutupDiLuar';
 
-export function KontrolTampilan() {
-  const [terbuka, setTerbuka] = useState(false);
-  const akar = useRef<HTMLDivElement>(null);
+export function KontrolTampilan({ saatTur }: { saatTur?: (() => void) | undefined }) {
+  const bahasa = useBahasa();
   const dikurangi = useGerakDikurangi();
   const suara = useSuara();
-  useTutupDiLuar(akar, terbuka, () => setTerbuka(false));
   const dikunciSistem = sistemMengurangiGerak();
-  const pilihanSuara: Array<{ nilai: PilihanSuara; label: string }> = [
-    { nilai: 'ikut', label: t('tampilan.suara_ikut') },
-    { nilai: 'nyala', label: t('tampilan.suara_nyala') },
-    { nilai: 'mati', label: t('tampilan.suara_mati') },
-  ];
   return (
-    <div className="kontrol-tampilan" ref={akar}>
-      <button type="button" className="tombol-lonceng" aria-label={t('tampilan.buka')} title={t('tampilan.buka')} aria-expanded={terbuka} onClick={() => setTerbuka(!terbuka)}>
-        <Ikon nama="suara" ukuran={18} />
+    <div className="kontrol-tampilan">
+      <label className="butir-tampilan"><Ikon nama="kompas" ukuran={18} /><span>{t('umum.bahasa')}</span>
+        {/* Mode santri: padanan Arab untuk istilah, atau penjelasan berbahasa Arab. */}
+        <select value={bahasa} onChange={event => { simpanBahasa(event.target.value as Bahasa); muatUlangDenganPosisi(); }}>
+          {DAFTAR_BAHASA.map(({ nilai, label }) => <option key={nilai} value={nilai}>{nilai === 'ar' ? `${label} (${t('umum.terjemah_sebagian')})` : label}</option>)}
+        </select>
+      </label>
+      <label className="butir-tampilan"><Ikon nama="suara" ukuran={18} /><span>{t('tampilan.suara')}</span>
+        <select value={suara} onChange={event => simpanSuara(event.target.value as PilihanSuara)}>
+          <option value="ikut">{t('tampilan.suara_ikut_pendek')}</option>
+          <option value="nyala">{t('tampilan.suara_nyala')}</option>
+          <option value="mati">{t('tampilan.suara_mati')}</option>
+        </select>
+      </label>
+      <button type="button" role="switch" aria-checked={!dikurangi} aria-label={t('tampilan.animasi')} disabled={dikunciSistem} onClick={() => simpanGerakKurang(!dikurangi)}>
+        <Ikon nama="putar" ukuran={18} /><span className="teks-atur">{t('tampilan.animasi')}{dikunciSistem && <small>{t('tampilan.animasi_sistem')}</small>}</span>
+        <span className="rel-atur" aria-hidden="true" />
       </button>
-      {terbuka && (
-        <div className="panel-tampilan">
-          <button type="button" role="switch" aria-checked={!dikurangi} disabled={dikunciSistem} className="saklar-animasi"
-            title={dikunciSistem ? t('tampilan.animasi_sistem') : undefined} onClick={() => simpanGerakKurang(!dikurangi)}>
-            <span className="rel-saklar" aria-hidden="true" />{t('tampilan.animasi')}
-          </button>
-          {dikunciSistem && <small>{t('tampilan.animasi_sistem')}</small>}
-          <div role="radiogroup" aria-label={t('tampilan.suara')} className="pilihan-dialog">
-            <span className="label-pilihan">{t('tampilan.suara')}</span>
-            {pilihanSuara.map(({ nilai, label }) => (
-              <button key={nilai} type="button" role="radio" aria-checked={suara === nilai} className={suara === nilai ? 'pilih-dialog terpilih' : 'pilih-dialog'} onClick={() => simpanSuara(nilai)}>{label}</button>
-            ))}
-          </div>
-        </div>
-      )}
+      {saatTur && <button type="button" onClick={saatTur}><Ikon nama="tanya" ukuran={18} />{t('umum.tur_singkat')}</button>}
     </div>
   );
 }

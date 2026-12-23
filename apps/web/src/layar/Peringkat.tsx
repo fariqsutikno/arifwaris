@@ -5,14 +5,13 @@
 
 import { useEffect, useState } from 'react';
 import type { BarisPeringkat, PekanSaya, PeriodePeringkat, Profil, Sesi } from '@waris/data';
-import { ModalProfil } from '../akun/ModalProfil';
 import { pekanPapan, perubahanPeringkat, targetTerdekat } from '../akun/pekanPeringkat';
 import { VERSI_KEBIJAKAN_PRIVASI } from '../akun/persetujuan';
 import { useRingkasanSaya } from '../akun/ringkasan';
 import type { RepoAkun } from '../akun/sinkron';
 import { daftarPelajaran } from '../konten/sumber';
 import { bacaPelajaranSelesai } from '../progres';
-import { tautanBelajar, tautanLatihan } from '../rute';
+import { tautanBelajar, tautanLatihan, tautanPengaturan } from '../rute';
 import { bahasaArab, t } from '../terjemah';
 import { Ikon } from '../ui/Ikon';
 
@@ -23,7 +22,6 @@ type Muatan<T> = { status: 'memuat' } | { status: 'gagal' } | { status: 'siap'; 
 export function Peringkat({ sesi, repo }: { sesi: Sesi | null; repo: RepoAkun | null }) {
   const [periode, setPeriode] = useState<PeriodePeringkat>('minggu');
   const [profil, setProfil] = useState<Profil | null>(null);
-  const [modalTerbuka, setModalTerbuka] = useState(false);
   const [versi, setVersi] = useState(0);
   const [sedangMenyimpan, setSedangMenyimpan] = useState(false);
   const [gagalMenyimpan, setGagalMenyimpan] = useState(false);
@@ -51,7 +49,6 @@ export function Peringkat({ sesi, repo }: { sesi: Sesi | null; repo: RepoAkun | 
       muatUlang();
     } catch { setGagalMenyimpan(true); } finally { setSedangMenyimpan(false); }
   };
-  const tersimpan = (baru: Profil) => { setProfil(baru); setModalTerbuka(false); muatUlang(); };
   const papanTampil = periode === 'minggu' ? papanPekan : papanSemua;
 
   return (
@@ -72,7 +69,7 @@ export function Peringkat({ sesi, repo }: { sesi: Sesi | null; repo: RepoAkun | 
             <button type="button" className="tautan-teks" aria-busy={sedangMenyimpan} onClick={() => void aturIkut(!profil?.ikutPapanPeringkat)}>
               {sedangMenyimpan ? t('akun.menyimpan') : profil?.ikutPapanPeringkat ? t('akun.sembunyikan_namaku_dari_papan') : t('akun.tampilkan_namaku_di_papan')}
             </button>{' '}
-            <button type="button" className="tautan-teks" onClick={() => setModalTerbuka(true)}>{t('akun.ubah_profil')}</button>
+            <a className="tautan-teks" href={tautanPengaturan()}>{t('akun.ubah_profil')}</a>
             {gagalMenyimpan && <span role="alert" className="peringatan-isian"> {t('akun.pilihan_gagal_disimpan')}</span>}
           </p>
         )}
@@ -102,10 +99,6 @@ export function Peringkat({ sesi, repo }: { sesi: Sesi | null; repo: RepoAkun | 
             </details>}
           </div>
         </div>
-      )}
-
-      {modalTerbuka && sesi && repo && (
-        <ModalProfil sesi={sesi} repo={repo} saatTutup={() => setModalTerbuka(false)} saatTersimpan={tersimpan} />
       )}
     </main>
   );

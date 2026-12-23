@@ -35,4 +35,4 @@ Mockup: `mockup-akun-dan-kepala.html`.
 - Poin persetujuan harus tetap menyebut AMIN begitu AMIN dinyalakan lagi (T326).
 - Gerak (animasi) ikut masuk ke menu akun bersama Suara; mockup hanya menggambar Suara.
 
-Keputusan pemilik: (menunggu)
+Keputusan pemilik (2026-12-23): opsi A untuk ketiganya. Bilah atas gaya Logivo menjadi bawaan semua halaman, bukan dipasang per halaman.

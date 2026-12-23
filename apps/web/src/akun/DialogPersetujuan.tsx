@@ -8,6 +8,7 @@ import { mulaiSinkron, type RepoAkun } from './sinkron';
 import { VERSI_KEBIJAKAN_PRIVASI } from './persetujuan';
 import { tautanPrivasi, tautanSyarat } from '../rute';
 import { t } from '../terjemah';
+import { Ikon } from '../ui/Ikon';
 import { Tombol } from '../ui/komponen';
 
 interface Props { repo: RepoAkun; versiBaru?: boolean; saatSetuju: () => void; saatKeluar: () => void }
@@ -35,33 +36,43 @@ export function DialogPersetujuan({ repo, versiBaru = false, saatSetuju, saatKel
   };
   return (
     <div className="modal-latar">
-      <div className="modal-orang modal-kecil" role="dialog" aria-modal="true" aria-label={t('privasi.dialog_judul')}>
-        <header className="kepala-modal netral"><div><h2>{t('privasi.dialog_judul')}</h2></div></header>
-        <div className="isi-modal tumpuk-rapat">
-          <p>{t('privasi.dialog_ringkas')}</p>
-          {versiBaru && <>
-            <p>{t('privasi.berubah_judul', { versi: VERSI_KEBIJAKAN_PRIVASI })}</p>
+      <div className="modal-orang modal-kecil dialog-setuju" role="dialog" aria-modal="true" aria-labelledby="judul-setuju">
+        <div className="isi-modal">
+          <div><h2 id="judul-setuju">{t('privasi.dialog_judul')}</h2><p className="lead-setuju">{t('privasi.dialog_ringkas')}</p></div>
+          <ul className="poin-setuju">
+            <li><Ikon nama="unduh" ukuran={22} /><span><b>{t('privasi.poin_simpan')}</b>{t('privasi.poin_simpan_isi')}</span></li>
+            <li><Ikon nama="gembok" ukuran={22} /><span><b>{t('privasi.poin_tertutup')}</b>{t('privasi.poin_tertutup_isi')}</span></li>
+            <li><Ikon nama="profil" ukuran={22} /><span><b>{t('privasi.poin_milikmu')}</b>{t('privasi.poin_milikmu_isi')}</span></li>
+          </ul>
+          {versiBaru && <details className="berubah-setuju">
+            <summary>{t('privasi.berubah_judul', { versi: VERSI_KEBIJAKAN_PRIVASI })}</summary>
             <ul><li>{t('privasi.berubah_1')}</li><li>{t('privasi.berubah_2')}</li><li>{t('privasi.berubah_3')}</li><li>{t('privasi.berubah_4')}</li><li>{t('privasi.berubah_5')}</li></ul>
-          </>}
-          <p><a className="tautan-teks" href={tautanPrivasi()} target="_blank" rel="noreferrer">{t('privasi.baca_lengkap')}</a>{' '}
-            <a className="tautan-teks" href={tautanSyarat()} target="_blank" rel="noreferrer">{t('syarat.baca_lengkap')}</a></p>
-          <label className="centang">
-            <input type="checkbox" checked={sudahDewasa} onChange={e => { setSudahDewasa(e.target.checked); setUsiaKosong(false); }} />
-            <span>{t('privasi.usia_18')}</span>
-          </label>
-          <label className="centang">
-            <input type="checkbox" checked={izinData} onChange={e => { setIzinData(e.target.checked); setUsiaKosong(false); }} />
-            <span>{t('privasi.centang_data')}</span>
-          </label>
-          {usiaKosong && <p role="alert" className="peringatan-isian">{t('privasi.usia_18_wajib')}</p>}
-          {galat && <p role="alert" className="peringatan-isian">{t('akun.profil_gagal_disimpan')}</p>}
+          </details>}
+          <div>
+            <label className="centang">
+              <input type="checkbox" checked={sudahDewasa} onChange={e => { setSudahDewasa(e.target.checked); setUsiaKosong(false); }} />
+              <span><KalimatBertautan kalimat={t('privasi.usia_18', { syarat: PEMISAH })} nama={t('privasi.nama_syarat')} href={tautanSyarat()} /></span>
+            </label>
+            <label className="centang">
+              <input type="checkbox" checked={izinData} onChange={e => { setIzinData(e.target.checked); setUsiaKosong(false); }} />
+              <span><KalimatBertautan kalimat={t('privasi.centang_data', { kebijakan: PEMISAH })} nama={t('privasi.nama_kebijakan')} href={tautanPrivasi()} /></span>
+            </label>
+          </div>
         </div>
         <footer className="kaki-modal">
+          {usiaKosong && <p role="alert" className="peringatan-isian">{t('privasi.usia_18_wajib')}</p>}
+          {galat && <p role="alert" className="peringatan-isian">{t('akun.profil_gagal_disimpan')}</p>}
+          <Tombol varian="primary" disabled={sedangSimpan} onClick={() => void setuju()}>{t('privasi.setuju')}</Tombol>
           <button type="button" className="tautan-teks" onClick={saatKeluar}>{t('privasi.menolak_keluar')}</button>
-          <span className="pengisi" />
-          <Tombol varian="primary" kecil disabled={sedangSimpan} onClick={() => void setuju()}>{t('privasi.setuju')}</Tombol>
         </footer>
       </div>
     </div>
   );
+}
+
+const PEMISAH = '\u0000';
+/** Kalimat diksi yang satu tempatnya (PEMISAH) diisi tautan. */
+function KalimatBertautan({ kalimat, nama, href }: { kalimat: string; nama: string; href: string }) {
+  const [depan, belakang] = kalimat.split(PEMISAH);
+  return <>{depan}<a href={href} target="_blank" rel="noreferrer">{nama}</a>{belakang}</>;
 }

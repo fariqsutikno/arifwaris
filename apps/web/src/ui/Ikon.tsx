@@ -69,6 +69,8 @@ const JALUR = {
   generasi: <><circle cx="12" cy="5" r="2.5" /><circle cx="6" cy="19" r="2.5" /><circle cx="18" cy="19" r="2.5" /><path d="M12 7.5V14M6 16.5V14h12v2.5" /></>,
   koleksi: <><rect x="4" y="9" width="16" height="11" rx="2" /><path d="M7 6h10M9 3h6" /></>,
   bulan: <path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5Z" />,
+  laptop: <><rect x="5" y="5" width="14" height="10" rx="1.5" /><path d="M3 19h18" /></>,
+  ponsel: <><rect x="7" y="3" width="10" height="18" rx="2" /><path d="M11 18h2" /></>,
   matahari: <path d="M7 17a5 5 0 0 1 10 0M3 20h18M12 6v3M5.5 10.5l2 2M18.5 10.5l-2 2" />,
 } as const;
 

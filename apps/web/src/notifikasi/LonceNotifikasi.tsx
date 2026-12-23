@@ -7,11 +7,11 @@ import { Ikon, IkonApi, type NamaIkon } from '../ui/Ikon';
 import type { Sesi } from '@waris/data';
 import type { RepoAkun } from '../akun/sinkron';
 import { bacaBahasa } from '../preferensi';
+import { tautanPengaturan } from '../rute';
 import { bahasaArab, t } from '../terjemah';
 import {
   aturJeda, bacaJedaSampai, bacaNotifikasi, hapusSemuaNotifikasi, PERISTIWA_NOTIFIKASI, tandaiSemuaDibaca, type JenisNotifikasi, type Notifikasi,
 } from './gudang';
-import { ModalProfil } from '../akun/ModalProfil';
 import { bisaDipasang, izinNotifikasi, mintaIzinNotifikasi, pasangAplikasi, PERISTIWA_PASANG, sinkronkanLangganan } from './perangkat';
 
 const IKON_JENIS: Record<Exclude<JenisNotifikasi, 'streak'>, NamaIkon> = { peringkat: 'peringkat', konten: 'segarkan', belajar: 'pelajaran', kasus: 'hitung' };
@@ -23,7 +23,6 @@ export function LonceNotifikasi({ sesi, repo }: { sesi: Sesi | null; repo: RepoA
   const [terbuka, setTerbuka] = useState(false);
   const [izin, setIzin] = useState(izinNotifikasi);
   const [dapatDipasang, setDapatDipasang] = useState(bisaDipasang);
-  const [profilTerbuka, setProfilTerbuka] = useState(false);
   const [jedaSampai, setJedaSampai] = useState(bacaJedaSampai);
   const akar = useRef<HTMLDivElement>(null);
   const belumDibaca = daftar.filter(ini => !ini.dibaca).length;
@@ -83,7 +82,7 @@ export function LonceNotifikasi({ sesi, repo }: { sesi: Sesi | null; repo: RepoA
                 ? <><span>{t('notifikasi.dijeda_sampai', { tanggal: new Intl.DateTimeFormat(bahasaArab() ? 'ar' : 'id', { day: 'numeric', month: 'short' }).format(jedaSampai) })}</span>
                   <button type="button" className="tautan-teks" onClick={() => void aturJedaNotifikasi(null)}>{t('notifikasi.lanjutkan')}</button></>
                 : <button type="button" className="tautan-teks" onClick={() => void aturJedaNotifikasi(Date.now() + JEDA_NOTIFIKASI_MS)}>{t('notifikasi.jeda_7_hari')}</button>}
-              {sesi && repo && <button type="button" className="tautan-teks" onClick={() => { tutup(); setProfilTerbuka(true); }}>{t('notifikasi.atur')}</button>}
+              {sesi && repo && <a className="tautan-teks" href={tautanPengaturan()} onClick={tutup}>{t('notifikasi.atur')}</a>}
             </footer>
             {(izin === 'default' || izin === 'denied' || izin === 'granted' || dapatDipasang) && (
               <footer className="kaki-panel">
@@ -96,7 +95,6 @@ export function LonceNotifikasi({ sesi, repo }: { sesi: Sesi | null; repo: RepoA
           </section>
         </>
       )}
-      {profilTerbuka && sesi && repo && <ModalProfil sesi={sesi} repo={repo} saatTutup={() => setProfilTerbuka(false)} saatTersimpan={() => setProfilTerbuka(false)} />}
     </div>
   );
 }

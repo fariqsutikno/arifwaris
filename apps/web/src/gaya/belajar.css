@@ -85,4 +85,5 @@ a.kartu-lanjut-hero:focus-visible{outline:3px solid var(--focus);outline-offset:
 }
 
 /* HP: header transparan melayang di atas hero (aplikasi.css), jadi isi hero turun di bawahnya */
-@media (max-width:720px){.hero-pusat{padding-top:72px}}
+@media (max-width:900px){.hero-pusat{padding-top:96px}}
+@media (max-width:560px){.hero-pusat{padding-top:72px}}

@@ -5,6 +5,7 @@ import { expect, test } from 'vitest';
 import { buatMemori, buatMemoriPengguna, type BarisPeringkat, type NilaiPeringkat } from '@waris/data';
 import { PERISTIWA_KEGIATAN_TERKIRIM } from '../akun/antrean';
 import { StreakKepala } from '../akun/StreakKepala';
+import { HalamanPengaturan } from '../layar/profil/HalamanPengaturan';
 import { Peringkat } from '../layar/Peringkat';
 
 const SESI = { userId: 'a', email: 'umar@tes.local', nama: 'Umar bin Khattab' };
@@ -76,27 +77,27 @@ test('papan gagal dimuat: pesan, bukan daftar kosong', async () => {
   expect(await screen.findByRole('alert')).toBeTruthy();
 });
 
+test('belum ikut papan: Ubah profil menuju Pengaturan akun', async () => {
+  render(<Peringkat sesi={SESI} repo={siapkan(SESI)} />);
+  expect((await screen.findByRole('link', { name: /ubah profil/i })).getAttribute('href')).toBe('#/pengaturan');
+});
+
 test('profil belum diatur: tidak ikut papan secara bawaan; memilih ikut tersimpan (julukan bawaan nama depan Google) dan terekam', async () => {
   const repo = siapkan(SESI);
-  render(<Peringkat sesi={SESI} repo={repo} />);
-  fireEvent.click(await screen.findByRole('button', { name: /ubah profil/i }));
-  const ikut = await screen.findByLabelText(/tampilkan namaku/i) as HTMLInputElement;
-  expect(ikut.checked).toBe(false);
+  render(<HalamanPengaturan sesi={SESI} repo={repo} />);
+  const ikut = await screen.findByRole('switch', { name: 'Papan peringkat' });
+  expect(ikut.getAttribute('aria-checked')).toBe('false');
   fireEvent.click(ikut);
-  fireEvent.click(screen.getByRole('button', { name: /simpan/i }));
-  await waitFor(() => expect(screen.queryByRole('dialog')).toBeNull());
+  await screen.findByText('Tersimpan');
   expect(await repo.pengguna.bacaProfil()).toMatchObject({ namaTampilan: 'Umar', ikutPapanPeringkat: true });
   expect(await repo.pengguna.bacaPersetujuan()).toMatchObject([{ jenis: 'papan_peringkat', setuju: true }]);
-  expect(screen.queryByText(/sedang disembunyikan/i)).toBeNull();
 });
 
 test('tanpa nama Google: julukan bawaan "Pengguna", bukan awalan email', async () => {
   const repo = siapkan({ ...SESI, userId: 'b' });
-  render(<Peringkat sesi={{ userId: 'b', email: 'rahasia@tes.local' }} repo={repo} />);
-  fireEvent.click(await screen.findByRole('button', { name: /ubah profil/i }));
-  fireEvent.click(await screen.findByLabelText(/tampilkan namaku/i));
-  fireEvent.click(screen.getByRole('button', { name: /simpan/i }));
-  await waitFor(() => expect(screen.queryByRole('dialog')).toBeNull());
+  render(<HalamanPengaturan sesi={{ userId: 'b', email: 'rahasia@tes.local' }} repo={repo} />);
+  fireEvent.click(await screen.findByRole('switch', { name: 'Papan peringkat' }));
+  await screen.findByText('Tersimpan');
   expect((await repo.pengguna.bacaProfil())?.namaTampilan).toBe('Pengguna');
 });
 

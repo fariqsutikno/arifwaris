@@ -47,6 +47,7 @@ export const Rujukan = layarMalas(() => import('./rujukan/Rujukan'), modul => mo
 export const HalamanRiwayat = layarMalas(() => import('./Riwayat'), modul => modul.HalamanRiwayat);
 export const Peringkat = layarMalas(() => import('./Peringkat'), modul => modul.Peringkat);
 export const HalamanProfil = layarMalas(() => import('./profil/HalamanProfil'), modul => modul.HalamanProfil);
+export const HalamanPengaturan = layarMalas(() => import('./profil/HalamanPengaturan'), modul => modul.HalamanPengaturan);
 export const HalamanProfilPublik = layarMalas(() => import('./profil/HalamanProfilPublik'), modul => modul.HalamanProfilPublik);
 export const KasusDibagikan = layarMalas(() => import('./KasusDibagikan'), modul => modul.KasusDibagikan);
 export const PercakapanAmin = layarMalas(() => import('./PercakapanAmin'), modul => modul.PercakapanAmin);
