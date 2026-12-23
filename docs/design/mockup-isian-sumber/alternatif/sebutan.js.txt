@@ -1,0 +1,36 @@
+// Variasi sebutan orang di dalam tooltip pohon. {Nama} di teks = satu sebutan; rupanya diatur sebutan.css.
+const cek = '<svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+const pensil = '<svg width="15" height="15" viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 13.5l.7-3L11 2.7l2.3 2.3-7.8 7.8z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>';
+const LAKI = ['Ahmad', 'Anak laki-laki'];
+const s = teks => teks.replace(/\{(.+?)\}/g, (_, nama) => `<span class="sebut" data-jk="${LAKI.includes(nama) ? 'L' : 'P'}">${nama.replace(/\S+-\S+/g, '<span class="utuh">$&</span>')}</span>`);
+const polos = teks => teks.replace(/[{}]/g, '');
+const ORANG = [
+  ['Istri ke-2', 'Istri {Ahmad}', 'Wafat sesudah {Ahmad}', [['Harta {Ahmad}', 'ya', 'Diteruskan ke keluarganya']]],
+  ['Anak laki-laki', 'Anak {Ahmad} dari {Istri ke-1}', 'Masih hidup', [['Harta {Ahmad}', 'ya', ''], ['Harta {Istri ke-2}', 'tidak', 'Bukan ahli waris {Istri ke-2}']]],
+  ['Saudara laki-laki', 'Saudara kandung {Ahmad}', 'Masih hidup', [['Harta {Ahmad}', 'tidak', 'Terhalang {Anak laki-laki}'], ['Harta {Istri ke-2}', 'tidak', 'Bukan ahli waris {Istri ke-2}']]],
+];
+const VARIASI = [
+  ['A', 'Pill kecil', 'Semua nama orang jadi pill.', s],
+  ['B', 'Pill garis tepi', 'Tanpa warna latar, jadi lebih ringan.', s],
+  ['C', 'Pill kecil, judul harta polos', 'Pill hanya di hubungan, keadaan, dan alasan. "Harta Ahmad" tetap teks biasa karena perannya judul.', polos],
+  ['D', 'Lambang dan nama saja', 'Tanpa kotak. Paling sepi, tapi tidak lagi terasa seperti tag.', s],
+];
+const SARAN = 'C';
+const tip = judulHarta => ([nama, hubungan, keadaan, harta]) => `<div class="tip"><header><b>${nama}</b></header><dl><dt>Hubungan</dt><dd>${s(hubungan)}</dd><dt>Keadaan</dt><dd>${s(keadaan)}</dd></dl>
+  <ul>${harta.map(([judul, status, sebab]) => `<li><i class="${status}">${status === 'ya' ? cek : ''}</i><div><span>${judulHarta(judul)}</span><b>${status === 'ya' ? 'Mendapat bagian' : 'Tidak mendapat bagian'}</b>${sebab ? `<span>${s(sebab)}</span>` : ''}</div></li>`).join('')}</ul><p class="kaki">${pensil}<span>Klik untuk mengubah</span></p></div>`;
+let pilihan = null;
+document.querySelector('main').innerHTML = `<header><h1>Nama orang di tooltip pohon</h1><p class="redup">Pill berlambang, ukurannya mengikuti teks di sekitarnya. Tiap variasi dicoba di tiga orang.</p></header>`
+  + VARIASI.map(([huruf, nama, catatan, judulHarta]) => `<section class="variasi v-${huruf}" data-variasi="${huruf}"><div class="kepala-variasi"><div><h2>${huruf}. ${nama}</h2><p class="kecil redup">${huruf === SARAN ? '<b style="color:var(--ink)">Saran gue.</b> ' : ''}${catatan}</p></div><button type="button" class="pilih" data-pilih="${huruf}" aria-label="Pilih ${huruf}">Pilih</button></div><div class="contoh-tip">${ORANG.map(tip(judulHarta)).join('')}</div></section>`).join('');
+const tampilkanPilihan = () => {
+  document.querySelector('.bawah').innerHTML = `<span>Pilihanmu: <b>${pilihan ?? 'belum ada'}</b></span>`;
+  document.querySelectorAll('[data-variasi]').forEach(satu => {
+    const ya = satu.dataset.variasi === pilihan;
+    satu.classList.toggle('dipilih', ya);
+    const tombol = satu.querySelector('.pilih'); tombol.textContent = ya ? 'Dipilih' : 'Pilih'; tombol.setAttribute('aria-pressed', ya);
+  });
+};
+document.addEventListener('click', e => {
+  const pilih = e.target.closest('[data-pilih]')?.dataset.pilih;
+  if (pilih) { pilihan = pilihan === pilih ? null : pilih; tampilkanPilihan(); }
+});
+tampilkanPilihan();

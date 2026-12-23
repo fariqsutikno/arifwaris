@@ -1,0 +1,47 @@
+// Variasi susunan tooltip pohon: isi sama, tata letak berbeda. Pill nama memakai pilihan pemilik (hanya di hubungan, keadaan, alasan).
+const cek = '<svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+const pensil = '<svg width="15" height="15" viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 13.5l.7-3L11 2.7l2.3 2.3-7.8 7.8z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>';
+const LAKI = ['Ahmad', 'Anak laki-laki'];
+const s = teks => teks.replace(/\{(.+?)\}/g, (_, nama) => `<span class="sebut" data-jk="${LAKI.includes(nama) ? 'L' : 'P'}">${nama}</span>`);
+const ORANG = [
+  { nama: 'Istri ke-2', hubungan: 'Istri {Ahmad}', keadaan: 'Wafat sesudah {Ahmad}', harta: [['Ahmad', 'ya', 'Diteruskan ke keluarganya']] },
+  { nama: 'Saudara laki-laki', hubungan: 'Saudara kandung {Ahmad}', keadaan: 'Masih hidup', harta: [['Ahmad', 'tidak', 'Terhalang {Anak laki-laki}'], ['Istri ke-2', 'tidak', 'Bukan ahli waris {Istri ke-2}']] },
+  { nama: 'Ayah', hubungan: 'Ayah {Ahmad}', keadaan: 'Belum diisi', kurang: 'Masih hidup atau sudah wafat?', harta: [] },
+];
+const HASIL = { ya: 'Mendapat bagian', tidak: 'Tidak mendapat bagian' };
+const tanda = status => `<i class="${status}">${status === 'ya' ? cek : ''}</i>`;
+const kepala = ({ nama }) => `<header><b>${nama}</b></header>`;
+const keterangan = ({ hubungan, keadaan, kurang }) => `<dt>Hubungan</dt><dd>${s(hubungan)}</dd><dt>Keadaan</dt><dd>${s(keadaan)}</dd>${kurang ? `<dt>Kurang</dt><dd class="baris-kurang">${kurang}</dd>` : ''}`;
+const blok = ({ harta }) => (harta.length ? `<ul>${harta.map(([punya, status, sebab]) => `<li>${tanda(status)}<div><span>Harta ${punya}</span><b>${HASIL[status]}</b><span>${s(sebab)}</span></div></li>`).join('')}</ul>` : '');
+const kaki = ({ kurang }) => `<p class="kaki">${pensil}<span>${kurang ? 'Klik untuk mengisi' : 'Klik untuk mengubah'}</span></p>`;
+const biasa = satu => `${kepala(satu)}<dl>${keterangan(satu)}</dl>${blok(satu)}${kaki(satu)}`;
+const VARIASI = [
+  ['A', 'Keterangan, lalu blok harta', 'Yang sekarang ada di mockup utama. Hasil dan alasannya dapat lebar penuh, jadi jarang turun baris.', biasa],
+  ['B', 'Satu tabel', 'Label harta ikut di kolom kiri, jadi polanya seragam. Tapi kolom kanannya sempit, sehingga hasil dan alasan sering turun baris.',
+    satu => `${kepala(satu)}<dl>${keterangan(satu)}${satu.harta.map(([punya, status, sebab], n) => `<dt class="${n ? '' : 'awal'}">Harta ${punya}</dt><dd class="${n ? '' : 'awal'}"><div class="hasil-baris">${tanda(status)}<div>${HASIL[status]}<small>${s(sebab)}</small></div></div></dd>`).join('')}</dl>${kaki(satu)}`],
+  ['C', 'Hasil dulu, keterangan di bawah', 'Dapat atau tidaknya paling atas. Cocok kalau orang sudah tahu siapa yang ditunjuk.', biasa],
+  ['D', 'Harta berdampingan', 'Tiap harta jadi kotak sendiri, enak dibandingkan. Lebih dari dua almarhum, kotaknya turun baris dan tooltip jadi tinggi.', biasa],
+  ['E', 'Kepala ringkas', 'Hubungan dan keadaan tanpa label, langsung di bawah nama. Paling pendek, tapi paling kurang terstruktur.',
+    satu => `<header><b>${satu.nama}</b><span class="info">${s(satu.hubungan)}</span><span class="info">${s(satu.keadaan)}</span>${satu.kurang ? `<span class="baris-kurang">${satu.kurang}</span>` : ''}</header>${blok(satu)}${kaki(satu)}`],
+];
+const SARAN = 'A';
+let pilihan = null;
+document.querySelector('main').innerHTML = `<header><h1>Susunan tooltip pohon</h1><p class="redup">Isinya sama, yang berbeda hanya susunannya. Tiap susunan dicoba di tiga keadaan: mendapat, terhalang, dan belum diisi.</p></header>`
+  + VARIASI.map(([huruf, nama, catatan, gambar]) => `<section class="variasi s-${huruf}" data-variasi="${huruf}"><div class="kepala-variasi"><div><h2>${huruf}. ${nama}</h2><p class="kecil redup">${huruf === SARAN ? '<b style="color:var(--ink)">Saran gue.</b> ' : ''}${catatan}</p></div><button type="button" class="pilih" data-pilih="${huruf}" aria-label="Pilih ${huruf}">Pilih</button></div><div class="contoh-tip">${ORANG.map(satu => `<div class="tip">${gambar(satu)}</div>`).join('')}</div></section>`).join('');
+// "ke-2" dan "laki-laki" tidak boleh terbelah.
+const teks = document.createTreeWalker(document.querySelector('main'), NodeFilter.SHOW_TEXT); const potong = [];
+while (teks.nextNode()) if (/(ke|laki)-/.test(teks.currentNode.data)) potong.push(teks.currentNode);
+potong.forEach(n => { n.data = n.data.replace(/(ke|laki)-/g, '$1\u2011'); });
+const tampilkanPilihan = () => {
+  document.querySelector('.bawah').innerHTML = `<span>Pilihanmu: <b>${pilihan ?? 'belum ada'}</b></span>`;
+  document.querySelectorAll('[data-variasi]').forEach(satu => {
+    const ya = satu.dataset.variasi === pilihan;
+    satu.classList.toggle('dipilih', ya);
+    const tombol = satu.querySelector('.pilih'); tombol.textContent = ya ? 'Dipilih' : 'Pilih'; tombol.setAttribute('aria-pressed', ya);
+  });
+};
+document.addEventListener('click', e => {
+  const pilih = e.target.closest('[data-pilih]')?.dataset.pilih;
+  if (pilih) { pilihan = pilihan === pilih ? null : pilih; tampilkanPilihan(); }
+});
+tampilkanPilihan();

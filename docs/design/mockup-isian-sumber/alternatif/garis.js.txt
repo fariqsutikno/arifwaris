@@ -1,0 +1,37 @@
+// Gabungan garis (D) dengan pil dan dua kolom. Isi sama; yang dibandingkan letak jawaban terhadap pertanyaannya.
+const cek = '<span class="cek"><svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>';
+const pensil = '<svg width="15" height="15" viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 13.5l.7-3L11 2.7l2.3 2.3-7.8 7.8z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>';
+const TANYA = [
+  ['Istri', 'Waktu wafat, apakah Ahmad punya istri?', [['P', 'Istri', 'wafat bersamaan']]],
+  ['Anak', 'Apakah Ahmad punya anak?', []],
+  ['Orang tua', 'Apakah ayah dan ibu Ahmad masih hidup?', [['L', 'Ayah', 'masih hidup'], ['P', 'Ibu', 'masih hidup']]],
+  ['Saudara', 'Apakah Ahmad punya saudara?', [['L', 'Budi', 'masih hidup'], ['P', 'Saudari kandung', 'wafat lebih dulu']]],
+];
+const orang = ([jk, nama, ket]) => `<div class="org"><span class="jk ${jk}">${jk}</span><b>${nama}</b><span class="ket ${ket === 'masih hidup' ? '' : 'tanda'}">${ket}</span></div>`;
+const jawaban = daftar => `<div class="jwb">${daftar.map(orang).join('') || '<span class="kosong">Tidak ada</span>'}</div>`;
+const ubah = `<button type="button" class="ubah">${pensil}Ubah</button>`;
+const bercentang = ([, teks, daftar]) => `<div class="baris">${cek}<span class="t">${teks}</span>${ubah}${jawaban(daftar)}</div>`;
+const garisKolom = ([label, , daftar]) => `<div class="baris">${cek}<span class="t">${label}</span>${jawaban(daftar)}${ubah}</div>`;
+const VARIASI = [
+  ['', 'g', 'D yang kemarin', 'Untuk pembanding.', bercentang],
+  ['D1', 'g pil', 'Garis + pil', 'Pertanyaannya tetap utuh. Keadaan orang menempel di namanya, tidak lagi jauh di ujung kanan.', bercentang],
+  ['D2', 'g kolom', 'Garis + dua kolom', 'Paling tenang: semua nama dan "Tidak ada" mulai dari satu garis. Di HP, jawabannya turun ke bawah labelnya.', garisKolom],
+  ['D3', 'g kolom pil', 'Garis + dua kolom + pil', 'Paling pendek di laptop, tapi bentuknya paling ramai: garis, centang, dan pil sekaligus.', garisKolom],
+];
+const SARAN = 'D2';
+let pilihan = null;
+document.querySelector('main').innerHTML = `<header><h1>Rincian jawaban yang sudah diisi</h1><p class="redup">Isinya sama, yang berbeda letak jawabannya. Kiri di laptop, kanan di HP.</p></header>`
+  + VARIASI.map(([huruf, kelas, nama, catatan, gambar]) => { const kartu = `<div class="kartu"><h3>Keluarga Ahmad</h3>${TANYA.map(gambar).join('')}</div>`; return `<section class="${kelas}" data-variasi="${huruf}"><div class="kepala-variasi"><div><h2>${huruf ? `${huruf}. ` : ''}${nama}</h2><p class="kecil redup">${huruf === SARAN ? '<b style="color:var(--ink)">Saran gue.</b> ' : ''}${catatan}</p></div>${huruf ? `<button type="button" class="pilih" data-pilih="${huruf}" aria-label="Pilih ${huruf}">Pilih</button>` : ''}</div><div class="contoh-lebar">${kartu}${kartu}</div></section>`; }).join('');
+const tampilkanPilihan = () => {
+  document.querySelector('.bawah').innerHTML = `<span>Pilihanmu: <b>${pilihan ?? 'belum ada'}</b></span>`;
+  document.querySelectorAll('[data-pilih]').forEach(tombol => {
+    const ya = tombol.dataset.pilih === pilihan;
+    tombol.closest('section').classList.toggle('dipilih', ya);
+    tombol.textContent = ya ? 'Dipilih' : 'Pilih'; tombol.setAttribute('aria-pressed', ya);
+  });
+};
+document.addEventListener('click', e => {
+  const pilih = e.target.closest('[data-pilih]')?.dataset.pilih;
+  if (pilih) { pilihan = pilihan === pilih ? null : pilih; tampilkanPilihan(); }
+});
+tampilkanPilihan();

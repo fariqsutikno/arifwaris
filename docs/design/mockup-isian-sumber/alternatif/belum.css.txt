@@ -1,0 +1,11 @@
+@import './susunan.css';
+.contoh-tip>div{display:grid;gap:8px;align-content:start}.contoh-tip .kasus{color:#dfe9e4;font-size:14px;margin:0}
+.tip i.kurang{border:1.5px dashed #ffd27a}
+/* Tempat jawaban yang masih kosong: garis putus-putus, sama dengan kotak orangnya di pohon. */
+.kosong-isi{display:inline-block;border:1.5px dashed #ffd27a;border-radius:8px;padding:2px 9px;color:#ffe3a6;font-weight:600;line-height:1.45}
+.tip .kaki.ajak{color:#ffd27a;font-weight:600}
+.tip .tanya-besar{border-top:1px solid #3a4441;padding-top:12px;font:600 17px/1.35 var(--font-sans);color:#fff}
+.tip .tanya-besar+.kaki{border-top:0;padding-top:0}
+.tip .ruas i{flex:1;width:auto;height:7px;margin:0;border:0;border-radius:4px;background:#46524d}.tip .ruas i.isi{background:#34d08c}.tip .ruas i.kini{background:#ffd27a}
+.tip li .ruas{display:flex;margin-top:6px}
+.jawab-langsung{display:flex;flex-wrap:wrap;gap:8px}.jawab-langsung button{border:1px solid #8f9b95;background:none;color:#fff;border-radius:var(--radius-pill);padding:7px 14px;min-height:40px;font-weight:600;font-size:14px}.jawab-langsung button:hover,.jawab-langsung button[aria-pressed=true]{background:#fff;color:#14181a}

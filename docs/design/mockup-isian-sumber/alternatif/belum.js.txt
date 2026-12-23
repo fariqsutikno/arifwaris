@@ -1,0 +1,59 @@
+// Variasi tooltip untuk yang belum terjawab. Susunan dan pill sudah dipilih pemilik; yang dibandingkan hanya cara menyebut "belum".
+const pensil = '<svg width="15" height="15" viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 13.5l.7-3L11 2.7l2.3 2.3-7.8 7.8z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>';
+const s = teks => teks.replace(/\{(.+?)\}/g, (_, nama) => `<span class="sebut" data-jk="${nama === 'Ahmad' ? 'L' : 'P'}">${nama}</span>`);
+const KASUS = [
+  { judul: 'Belum dijawab', nama: 'Ayah', hubungan: 'Ayah {Ahmad}', tanya: 'Masih hidup atau wafat?', pilihan: ['Masih hidup', 'Sudah wafat', 'Belum tahu'] },
+  { judul: 'Baru dijawab separuh', nama: 'Anak laki-laki', hubungan: 'Anak {Ahmad} dari {Istri ke-1}', separuh: 'Sudah wafat', tanya: 'Sebelum atau sesudah Ahmad?', pilihan: ['Lebih dulu', 'Sesudah', 'Bersamaan'] },
+  { judul: 'Orangnya lengkap, keluarganya belum', nama: 'Ibu', hubungan: 'Ibu {Ahmad}', keadaan: 'Masih hidup' },
+];
+const tip = (satu, baris, isi) => `<div class="tip"><header><b>${satu.nama}</b></header><dl><dt>Hubungan</dt><dd>${s(satu.hubungan)}</dd>${baris.map(([label, nilai]) => `<dt>${label}</dt><dd>${nilai}</dd>`).join('')}</dl>${isi}</div>`;
+const kaki = (teks, ajak = false) => `<p class="kaki ${ajak ? 'ajak' : ''}">${pensil}<span>${teks}</span></p>`;
+const harta = (hasil, bawah) => `<ul><li><i class="kurang"></i><div><span>Harta Ahmad</span><b>${hasil}</b>${bawah}</div></li></ul>`;
+const ruas = '<span class="ruas" role="img" aria-label="4 dari 6 pertanyaan terjawab"><i class="isi"></i><i class="isi"></i><i class="isi"></i><i class="isi"></i><i class="kini"></i><i></i></span>';
+const keadaan = satu => (satu.keadaan || satu.separuh ? [['Keadaan', satu.keadaan ?? satu.separuh]] : []);
+
+const sekarang = satu => (satu.tanya
+  ? tip(satu, [['Keadaan', satu.separuh ?? 'Belum diisi'], ['Kurang', `<span class="baris-kurang">${satu.tanya}</span>`]], kaki('Klik untuk mengisi'))
+  : tip(satu, keadaan(satu), harta('Belum bisa ditentukan', '<span>Isian keluarga Ahmad belum lengkap</span>') + kaki('Klik untuk mengubah')));
+const tempatKosong = satu => (satu.tanya
+  ? tip(satu, [...keadaan(satu), [satu.separuh ? 'Kapan' : 'Keadaan', `<span class="kosong-isi">${satu.tanya}</span>`]], kaki('Klik untuk menjawab', true))
+  : tip(satu, keadaan(satu), harta('Dihitung sesudah semua terjawab', '<span>Tinggal 2 pertanyaan lagi</span>') + kaki('Klik untuk mengubah')));
+const pertanyaan = satu => (satu.tanya
+  ? tip(satu, keadaan(satu), `<p class="tanya-besar">${satu.tanya}</p>${kaki('Klik untuk menjawab', true)}`)
+  : tip(satu, keadaan(satu), kaki('Klik untuk mengubah')));
+const menunggu = satu => tip(satu, keadaan(satu), (satu.tanya
+  ? harta('Menunggu satu jawaban', `<span>${satu.tanya}</span>`) + kaki('Klik untuk menjawab', true)
+  : harta('Menunggu 2 jawaban lagi', ruas) + kaki('Klik untuk mengubah')));
+const langsung = satu => (satu.tanya
+  ? tip(satu, keadaan(satu), `<p class="tanya-besar">${satu.tanya}</p><div class="jawab-langsung">${satu.pilihan.map(teks => `<button type="button" data-jawab aria-pressed="false">${teks}</button>`).join('')}</div>`)
+  : tempatKosong(satu));
+
+const VARIASI = [
+  ['', 'Yang sekarang', 'Untuk pembanding.', sekarang],
+  ['A', 'Tempat jawaban kosong', 'Pertanyaannya mengisi tempat jawabannya nanti, dengan garis putus-putus seperti kotaknya di pohon. Begitu dijawab, tinggal berganti isi.', tempatKosong],
+  ['B', 'Langsung bertanya', 'Pertanyaannya jadi isi utama. Kalau tidak ada yang perlu dijawab untuk orang itu, hartanya tidak disebut dulu.', pertanyaan],
+  ['C', 'Menunggu jawaban', 'Blok harta selalu ada, jadi kelihatan jawaban itu dipakai untuk apa. Kata "menunggu" muncul terus selama mengisi.', menunggu],
+  ['D', 'Jawab langsung di sini', 'Paling cepat. Tapi tooltip harus tetap terbuka saat kursor pindah ke tombolnya, dan di HP jadi panel. Ada dua tempat untuk menjawab.', langsung],
+];
+const SARAN = 'A';
+let pilihan = null;
+document.querySelector('main').innerHTML = `<header><h1>Kalau orangnya belum diisi</h1><p class="redup">Susunan dan pill sudah pilihanmu. Yang dibandingkan hanya cara menyampaikan "belum".</p></header>`
+  + VARIASI.map(([huruf, nama, catatan, gambar]) => `<section class="variasi s-A" data-variasi="${huruf}"><div class="kepala-variasi"><div><h2>${huruf ? `${huruf}. ` : ''}${nama}</h2><p class="kecil redup">${huruf === SARAN ? '<b style="color:var(--ink)">Saran gue.</b> ' : ''}${catatan}</p></div>${huruf ? `<button type="button" class="pilih" data-pilih="${huruf}" aria-label="Pilih ${huruf}">Pilih</button>` : ''}</div><div class="contoh-tip">${KASUS.map(satu => `<div><p class="kasus">${satu.judul}</p>${gambar(satu)}</div>`).join('')}</div></section>`).join('');
+// "ke-1" dan "laki-laki" tidak boleh terbelah.
+const teks = document.createTreeWalker(document.querySelector('main'), NodeFilter.SHOW_TEXT);
+while (teks.nextNode()) teks.currentNode.data = teks.currentNode.data.replace(/(ke|laki)-/g, '$1\u2011');
+const tampilkanPilihan = () => {
+  document.querySelector('.bawah').innerHTML = `<span>Pilihanmu: <b>${pilihan ?? 'belum ada'}</b></span>`;
+  document.querySelectorAll('[data-pilih]').forEach(tombol => {
+    const ya = tombol.dataset.pilih === pilihan;
+    tombol.closest('section').classList.toggle('dipilih', ya);
+    tombol.textContent = ya ? 'Dipilih' : 'Pilih'; tombol.setAttribute('aria-pressed', ya);
+  });
+};
+document.addEventListener('click', e => {
+  const pilih = e.target.closest('[data-pilih]')?.dataset.pilih;
+  if (pilih) { pilihan = pilihan === pilih ? null : pilih; tampilkanPilihan(); }
+  const jawab = e.target.closest('[data-jawab]');
+  if (jawab) for (const satu of jawab.parentElement.children) satu.setAttribute('aria-pressed', satu === jawab);
+});
+tampilkanPilihan();

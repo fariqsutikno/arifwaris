@@ -12,9 +12,10 @@ import { RingkasanSamping } from '../src/layar/wizard/RingkasanSamping';
 import { Stepper } from '../src/layar/wizard/Stepper';
 import { gulirKe } from '../src/layar/keluarga/gulir';
 import { DialogKonfirmasi } from '../src/ui/Dialog';
+import type { Kasus } from '../src/kasus';
 import { Ikon } from '../src/ui/Ikon';
 import { Logo } from '../src/ui/komponen';
-import { BarisRingkas, KolomNama, PertanyaanTerbuka } from './Kartu';
+import { BarisRingkas, DaftarRingkas, JudulBernama, PertanyaanTerbuka } from './Kartu';
 import { hitungBagian, masihAdaYangBelumPasti } from './hasil';
 import { PohonIsian } from './Pohon';
 import * as P from './pertanyaan';
@@ -56,9 +57,13 @@ function Mockup() {
   const [tandai, setTandai] = useState(false);
   const [disorot, setDisorot] = useState<IdOrang | null>(null);
   const [selesai, setSelesai] = useState(false);
+  /** "Lanjut: Periksa" ditekan padahal masih ada yang kosong. */
+  const [tertahan, setTertahan] = useState(false);
   const [gerak, setGerak] = useState(0);
   /** Pertanyaan yang muncul akibat mengubah jawaban lama → jawaban mana yang diubah. */
   const [baru, setBaru] = useState<Record<string, string>>({});
+  /** Perubahan yang ikut menghapus orang lain, menunggu persetujuan. */
+  const [ditunda, setDitunda] = useState<{ isian: P.Isian; lenyap: IdOrang[]; dihapus?: IdOrang | undefined } | null>(null);
   const { kasus } = isian;
   const kartu = P.daftarKartu(isian);
   const semua = kartu.flatMap(satu => satu.daftar);
@@ -66,7 +71,7 @@ function Mockup() {
   const aktif = semua.find(p => p.id === dibuka) ?? belum[0];
   const kartuAktif = kartu.find(satu => satu.daftar.includes(aktif!)) ?? null;
 
-  const pilihSkenario = (nomor: number) => { setSkenario(nomor); setIsian(SKENARIO[nomor]!.buat()); setDibuka(null); setTandai(false); setDisorot(null); setBaru({}); };
+  const pilihSkenario = (nomor: number) => { setSkenario(nomor); setIsian(SKENARIO[nomor]!.buat()); setDibuka(null); setTandai(false); setTertahan(false); setDisorot(null); setBaru({}); setDitunda(null); };
   const keTanya = () => setGerak(kali => kali + 1);
   useEffect(tahanPosisi, []);
   useEffect(() => {
@@ -80,15 +85,19 @@ function Mockup() {
     if (aktif?.kurang) { setTandai(true); return keTanya(); }
     setDibuka(null); setTandai(false); setDisorot(null); keTanya();
   };
-  const ubah = (isianBaru: P.Isian) => {
-    setIsian(isianBaru); setDisorot(null);   // tanda merah tetap sampai baris itu dibenahi; kalau hilang serentak, baris di bawahnya bergeser
+  const ubah = (mentah: P.Isian, dihapus?: IdOrang) => {
+    const { isian: rapi, lenyap } = P.rapikanOrang(isian, mentah);
+    if (lenyap.some(id => id !== dihapus)) setDitunda({ isian: rapi, lenyap, dihapus }); else pakai(rapi);
+  };
+  const pakai = (isianBaru: P.Isian) => {
+    setIsian(isianBaru); setTertahan(false); setDisorot(null);   // tanda merah tetap sampai baris itu dibenahi; kalau hilang serentak, baris di bawahnya bergeser
     if (!aktif) return;
     // Jawaban sekali ketuk (Ya/Tidak tanpa isian lanjutan) langsung maju; yang berisi orang tetap terbuka sampai "Lanjut".
     const daftarBaru = P.daftarKartu(isianBaru).flatMap(satu => satu.daftar);
     // "Baru" = menyelip di atas pertanyaan yang sudah dijawab; yang muncul paling bawah memang giliran berikutnya.
     const terakhirDijawab = daftarBaru.map(p => p.kurang === null).lastIndexOf(true);
     setBaru(lama => Object.fromEntries(daftarBaru.filter((p, i) => p.kurang !== null && (lama[p.id] || (i < terakhirDijawab && !semua.some(satu => satu.id === p.id))))
-      .map(p => [p.id, lama[p.id] ?? `Muncul karena jawaban tentang ${kecil(aktif.pendek)} berubah`])));
+      .map(p => [p.id, lama[p.id] ?? `Karena jawaban tentang ${kecil(aktif.pendek)} berubah`])));
     const sesudah = daftarBaru.find(p => p.id === aktif.id);
     const sekali = sesudah?.kurang === null && isianBaru.jawab[aktif.id] !== isian.jawab[aktif.id]
       && (aktif.bentuk === 'yaTidak' || aktif.bentuk === 'pilih' || (aktif.bentuk === 'orang' && !sesudah.orang.length) || (aktif.bentuk === 'centang' && isianBaru.jawab[aktif.id] === aktif.pilihan![0]![0]));
@@ -96,6 +105,7 @@ function Mockup() {
   };
   const klikPeriksa = () => {
     if (!belum.length) return setSelesai(true);
+    setTertahan(true);
     if (belum[0]!.id !== aktif?.id) { setDibuka(belum[0]!.id); setTandai(false); } else setTandai(true);
     keTanya();
   };
@@ -103,7 +113,7 @@ function Mockup() {
   const adaHidup = Object.values(kasus.graf.orang).some(o => o.statusHidup !== 'wafat' && !o.penghubung);
 
   const banyakBaru = belum.filter(p => baru[p.id]).length;
-  const status = belum.length ? (tandai ? belum[0]!.kurang! : banyakBaru ? `Ada ${banyakBaru} pertanyaan baru dari perubahanmu. Jawaban lainnya tetap tersimpan.` : `Tinggal ${belum.length} pertanyaan. Berikutnya: ${kecil(belum[0]!.pendek)}.`)
+  const status = belum.length ? (tertahan ? `Belum bisa lanjut, masih ada ${belum.length} pertanyaan.` : banyakBaru ? `Ada ${banyakBaru} pertanyaan baru dari perubahanmu. Jawaban lainnya tetap tersimpan.` : null)
     : adaHidup ? 'Semua pertanyaan sudah dijawab.' : 'Belum ada kerabat yang masih hidup. Kalau memang tidak ada, lanjutkan.';
   return <>
     <div className="bilah-mockup"><b>Mockup</b>{SKENARIO.map((satu, nomor) => <button key={satu.nama} type="button" aria-pressed={nomor === skenario} onClick={() => pilihSkenario(nomor)}>{satu.nama}</button>)}</div>
@@ -111,7 +121,7 @@ function Mockup() {
       <header className="kepala"><Logo /></header>
       <main className="halaman-beranda halaman-wizard">
         <KerangkaLangkah langkah={3} subjudul="Kasus keluarga" stepper={<Stepper langkahAktif={3} terjauh={3} saatPilih={() => {}} />} saatReset={() => pilihSkenario(skenario)}
-          ringkasan={<><PohonIsian kasus={kasus} saatPilih={klikPohon} /><RingkasanSamping kasus={kasus} /></>}>
+          ringkasan={<><PohonIsian isian={isian} sedangDiisi={kartuAktif?.milik ?? kasus.graf.idPewaris} saatPilih={klikPohon} /><RingkasanSamping kasus={kasus} /></>}>
           <div className="kanvas-keluarga">
             {kartu.map((satu, nomor) => {
               const M = P.nama(kasus, satu.milik);
@@ -125,7 +135,7 @@ function Mockup() {
                 return (
                   <section key={satu.milik} className={beres ? 'kartu-almarhum beres' : 'kartu-almarhum menunggu'} aria-label={`Keluarga ${M}`}>
                     <span className="cek">{beres ? <Ikon nama="benar" ukuran={15} /> : nomor + 1}</span>
-                    <div className="isi"><b>Keluarga {M}</b><span>{beres ? (orang.length ? satu.daftar.filter(p => p.orang.length).map(p => p.ringkas).join(', ') : 'Tidak ada tambahan orang') : `Ditanyakan sesudah keluarga ${sebelumnya}`}</span></div>
+                    <div className="isi"><b>Keluarga {M}</b>{beres && orang.length ? <DaftarRingkas orang={satu.daftar.flatMap(p => p.rincian ?? [])} /> : <span>{beres ? 'Tidak ada tambahan orang' : `Ditanyakan sesudah keluarga ${sebelumnya}`}</span>}</div>
                     {beres && <button type="button" className="aksi-teks" aria-label={`Ubah keluarga ${M}`} onClick={() => { setDibuka(satu.daftar[0]!.id); keTanya(); }}><Ikon nama="pensil" ukuran={15} />Ubah</button>}
                   </section>
                 );
@@ -133,17 +143,17 @@ function Mockup() {
               const berikut = belum.find(p => p.id !== aktif!.id);
               return (
                 <section key={satu.milik} className="grup" aria-labelledby={`judul-${satu.milik}`}>
-                  <div className="kepala-kartu"><span className="label">{label}</span><span className="kecil redup">{satu.daftar.length - sisa} dari {satu.daftar.length} terjawab</span></div>
-                  <h2 id={`judul-${satu.milik}`}>Keluarga {M}</h2>
-                  {nomor > 0 && <p className="pengantar">{P.kapital(M)} wafat sesudah {sebelumnya}, sebelum hartanya dibagi. Bagian {M} diteruskan ke keluarganya, jadi mereka perlu dicatat. Orang yang sudah kamu isi tidak ditanya lagi.</p>}
-                  {nomor > 0 && <KolomNama label={`Nama ${M}`} ajakan={`Siapa nama ${kasus.graf.orang[satu.milik]!.nama ? 'almarhum ini' : M}?`} minta={!kasus.graf.orang[satu.milik]!.nama} nilai={kasus.graf.orang[satu.milik]!.nama ?? ''}
-                    saatIsi={isiNama => setIsian({ ...isian, kasus: { ...kasus, graf: ubahNama(kasus.graf, satu.milik, isiNama) } })} />}
+                  <div className="kepala-kartu"><span className="label">{label}</span></div>
+                  {nomor === 0 ? <h2 id={`judul-${satu.milik}`}>Keluarga {M}</h2>
+                    : <JudulBernama label={`Nama ${M}`} minta={!kasus.graf.orang[satu.milik]!.nama} nilai={kasus.graf.orang[satu.milik]!.nama ?? ''}
+                      saatIsi={isiNama => setIsian({ ...isian, kasus: { ...kasus, graf: ubahNama(kasus.graf, satu.milik, isiNama) } })}><h2 id={`judul-${satu.milik}`}>Keluarga {M}</h2></JudulBernama>}
+                  {nomor > 0 && <p className="kecil redup sebab-kartu">Bagiannya dari harta {nomor === 1 ? sebelumnya : 'yang belum dibagi'} diteruskan ke keluarganya.</p>}
                   <ul className="deret-tanya">
                     {satu.daftar.map(p => p === aktif
                       ? <li key={p.id} className={`terbuka${inden(p).susulan}`} style={inden(p).style}><PertanyaanTerbuka key={p.id} baru={baru[p.id]} isian={isian} ubah={ubah} p={p} tandai={tandai} disorot={disorot} saatLanjut={lanjut}
                         labelLanjut={!berikut ? 'Selesai' : satu.daftar.includes(berikut) ? 'Lanjut' : `Lanjut: keluarga ${P.nama(kasus, kartu.find(k => k.daftar.includes(berikut))!.milik)}`} /></li>
-                      : p.kurang === null ? <BarisRingkas key={p.id} judul={p.teks} isi={p.ringkas} tingkat={p.tambahan?.tingkat ?? 0} saatUbah={() => { setDibuka(p.id); setTandai(false); setDisorot(null); keTanya(); }} />
-                        : <li key={p.id} className={`belum${inden(p).susulan}`} style={inden(p).style}><span className="titik" />{p.teks}{(p.tambahan || baru[p.id]) && <b className="lencana-baru">Tambahan</b>}</li>)}
+                      : p.kurang === null ? <BarisRingkas key={p.id} label={p.pendek} judul={p.teks} isi={p.rincian?.length ? <DaftarRingkas orang={p.rincian} /> : p.ringkas} tingkat={p.tambahan?.tingkat ?? 0} saatUbah={() => { setDibuka(p.id); setTandai(false); setDisorot(null); keTanya(); }} />
+                        : <li key={p.id} className={`belum${inden(p).susulan}`} style={inden(p).style}><span className="titik" />{p.teks}</li>)}
                   </ul>
                 </section>
               );
@@ -151,11 +161,25 @@ function Mockup() {
             {!aktif && <p className="pengantar" id="semua-terjawab" tabIndex={-1}><b>Semua pertanyaan sudah dijawab.</b> Kalau ada yang salah, tekan Ubah. Kalau sudah benar, lanjut ke Periksa.</p>}
           </div>
         </KerangkaLangkah>
-        <BarBawah saatKembali={() => {}} status={status} aksi={{ label: 'Lanjut: Periksa', sebagai: 'tombol', saatKlik: klikPeriksa }} />
+        <BarBawah saatKembali={() => {}} status={<Kemajuan kasus={kasus} kartu={kartu} aktif={aktif} pesan={status} />} aksi={{ label: 'Lanjut: Periksa', sebagai: 'tombol', saatKlik: klikPeriksa }} />
       </main>
     </div>
+    {ditunda && <DialogKonfirmasi bahaya judul={ditunda.dihapus ? `Hapus ${P.nama(kasus, ditunda.dihapus)}?` : 'Ganti jawaban ini?'} labelLanjut={ditunda.dihapus ? 'Ya, hapus' : 'Ya, ganti'} labelBatal="Batal"
+      saatBatal={() => setDitunda(null)} saatLanjut={() => { pakai(ditunda.isian); setDitunda(null); }}>
+      <p>Yang ikut terhapus: {ditunda.lenyap.filter(id => id !== ditunda.dihapus).map(id => P.nama(kasus, id)).join(', ')}.</p>
+    </DialogKonfirmasi>}
     {selesai && <DialogKonfirmasi judul="Mockup selesai di sini" labelLanjut="Tutup" labelBatal="Ubah isian" saatBatal={() => setSelesai(false)} saatLanjut={() => setSelesai(false)}><HasilEngine isian={isian} /></DialogKonfirmasi>}
   </>;
+}
+
+/** Satu baris untuk almarhum yang sedang diisi, dengan garis tipis di bawahnya. `pesan` menggantikan hitungannya. */
+function Kemajuan({ kasus, kartu, aktif, pesan }: { kasus: Kasus; kartu: P.Kartu[]; aktif: P.Pertanyaan | undefined; pesan: string | null }) {
+  const kini = kartu.find(satu => satu.daftar.includes(aktif!)) ?? kartu.at(-1)!;
+  const terjawab = kini.daftar.filter(p => p.kurang === null).length;
+  return <span className="kemajuan">
+    <span>{pesan ?? <>{P.kapital(P.nama(kasus, kini.milik))}<b>{terjawab} dari {kini.daftar.length}</b></>}</span>
+    <span className="garis" aria-hidden="true"><i style={{ width: `${(terjawab / kini.daftar.length) * 100}%` }} /></span>
+  </span>;
 }
 
 /** Bukti bahwa isian mockup benar-benar bisa dihitung engine, bukan data karangan. */

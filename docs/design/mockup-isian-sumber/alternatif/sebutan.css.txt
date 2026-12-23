@@ -1,0 +1,14 @@
+@import './gaya.css';
+main{gap:44px}h2{margin:0}
+.kepala-variasi{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:14px}.kepala-variasi p{margin-top:2px}
+.contoh-tip{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px;align-items:start;padding:18px;border-radius:var(--radius-lg);background:linear-gradient(135deg,var(--hero-1),var(--hero-2));border:3px solid transparent;background-clip:padding-box}
+.variasi.dipilih .contoh-tip{outline:3px solid var(--primary)}
+.tip{max-width:320px;width:100%}.tip dd,.tip dt{line-height:1.65}.tip dl{grid-template-columns:70px 1fr}
+/* Pill mengikuti ukuran teks di sekitarnya dan tidak menambah tinggi baris. */
+.tip .sebut,.tip li span.sebut{display:inline;white-space:nowrap;color:#fff;font-weight:600;font-size:.93em;line-height:1;padding:.1em .4em .1em .2em;border-radius:.4em}
+.sebut::before{content:attr(data-jk);display:inline-block;box-sizing:border-box;width:1.45em;height:1.45em;margin-right:.4em;font:700 .66em/1.45em var(--font-sans);text-align:center;vertical-align:.13em;color:#fff;background:#3a78bd;border-radius:.3em}
+.sebut[data-jk=P]::before{background:#b9507f;border-radius:50%}
+.v-A .sebut,.v-C .sebut{background:#303d38}
+.v-B .sebut{box-shadow:inset 0 0 0 1px #56655f}
+.v-D .tip .sebut{padding:0}
+.tip .sebut .utuh{display:inline!important}
