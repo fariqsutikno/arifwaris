@@ -1,0 +1,41 @@
+/* Hanya yang baru; sisanya gaya asli aplikasi. */
+.bilah-mockup{display:flex;gap:4px 14px;align-items:center;flex-wrap:wrap;padding:8px 16px;background:#fff;color:var(--ink);font:500 14px var(--font-sans);border-bottom:1px solid var(--outline)}
+.bilah-mockup button{border:0;background:none;padding:6px 0;font:inherit;color:var(--ink-muted);cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+.bilah-mockup button[aria-pressed=true]{color:var(--ink);font-weight:700;text-decoration-thickness:2px}
+.layar-app{position:relative}
+.konfirmasi{position:fixed;inset:0;z-index:var(--z-dialog);display:grid;place-items:center;padding:16px;background:rgba(17,19,34,.5);width:auto;max-width:none;max-height:none;border:0;border-radius:0;box-shadow:none}   /* aturan ini hilang di versi perbaikan (temuan A8) */
+.kepala-kartu{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap}
+.deret-tanya{list-style:none;margin:0;padding:0;display:flex;flex-direction:column}
+.deret-tanya>li{border-top:1px solid var(--divider)}
+.terjawab{display:flex;gap:12px;align-items:flex-start;padding:12px 0}
+.terjawab .isi{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.terjawab .isi span{font-size:14px;color:var(--ink-muted)}
+.terjawab .isi b{font-weight:600}
+.terjawab .aksi-teks,.kartu-almarhum .aksi-teks{margin:0 -10px 0 0;min-height:40px}
+.terjawab .cek,.kartu-almarhum .cek{flex:none;box-sizing:border-box;padding:0;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;background:var(--keturunan);font:600 13px var(--font-sans)}
+.belum{display:flex;gap:12px;align-items:center;padding:12px 0;font-size:14px;color:var(--ink-muted)}
+.belum .titik{flex:none;width:24px;height:24px;box-sizing:border-box;border-radius:50%;border:1px dashed #7f8c7c}
+.terbuka{padding:18px 0}
+.tanya-terbuka{display:flex;flex-direction:column;gap:14px}
+@media(prefers-reduced-motion:no-preference){.tanya-terbuka{animation:grup-muncul .3s cubic-bezier(.2,.7,.2,1)}}
+.tanya-terbuka h3{margin:0;font:600 20px/1.3 var(--font-sans)}
+.tanya-terbuka h3:focus{outline:none}
+.tanya-terbuka h3+.keterangan-kartu{margin-top:-8px}
+.tanya-terbuka .kaki-grup{border-top:0;padding-top:0}
+.kelompok-peran+.kelompok-peran{border-top:1px solid var(--divider);padding-top:10px}
+.hitung-lebar{justify-content:space-between;flex-wrap:nowrap}
+.hitung-lebar .nama-kontrol{font-size:16px}
+.hitung-lebar small{display:block;font-weight:400;font-size:14px;color:var(--ink-muted)}
+.hitung button[hidden]{display:block;visibility:hidden}
+.kartu-almarhum{display:flex;gap:12px;align-items:flex-start;padding:14px 18px;border-radius:var(--radius-lg);background:var(--surface-raised);border:1px solid var(--divider)}
+.kartu-almarhum .isi{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.kartu-almarhum .isi span{font-size:14px;color:var(--ink-muted)}
+.kartu-almarhum.menunggu{background:none;border-style:dashed;border-color:#7f8c7c}
+.kartu-almarhum.menunggu .cek{background:none;border:1px solid #7f8c7c;box-sizing:border-box}
+.hasil-engine{list-style:none;margin:0;padding:0}
+.hasil-engine li{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-top:1px solid var(--divider)}
+.tanya-terbuka .kaki-grup:not(:has(button)):not(:has(.salah)){display:none}
+/* Hapus di pojok, supaya pilihan keadaan memakai lebar penuh di HP. */
+.tanya-terbuka .orang{position:relative;display:block}
+.tanya-terbuka .orang>.hapus{position:absolute;top:6px;right:10px;margin:0}
+.tanya-terbuka .orang:has(>.hapus) .peran{display:block;padding-right:96px}
