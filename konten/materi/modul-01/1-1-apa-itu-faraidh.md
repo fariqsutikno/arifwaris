@@ -209,6 +209,7 @@ tanya: Dalam kasus pembuka, seseorang mengusulkan agar istri dan anak laki-laki 
 * Bagian pasti istri diberikan lebih dahulu, lalu anak laki-laki mengambil sisa | Tepat. Urutan ini mengikuti hadits tentang bagian pasti dan sisa.
 - Anak laki-laki mengambil semua harta karena ia laki-laki terdekat | Belum tepat. Sisa baru diberikan setelah pemilik bagian pasti menerima haknya ([[#3]]).
 - Usul itu benar karena ahli warisnya hanya dua orang | Belum tepat. Jumlah orang saja tidak menentukan bagian; istri memiliki bagian pasti ([[#3]]).
+- Istri dan anak laki-laki dibagi 1:2 karena laki-laki mendapat dua kali perempuan | Belum tepat. Rasio 2:1 hanya berlaku di antara anak laki-laki dan anak perempuan; istri memiliki bagian pasti 1/8.
 pembahasan: Pada contoh ini, istri mendapat 1/8 dan anak laki-laki mengambil sisa 7/8. Kedudukan keduanya berbeda, sehingga harta tidak langsung dibagi dua sama besar.
 rujukan: R01-2, R01-3
 ```
@@ -220,6 +221,7 @@ tanya: Budi menulis di catatannya: "Istri selalu mendapat 1/8." Bagaimana kamu m
 * Kurang lengkap: 1/8 berlaku ketika almarhum punya anak, tanpa anak istri mendapat 1/4 | Tepat. Peraga dua keluarga memperlihatkan perubahan ini.
 - Benar, karena An-Nisa’ 12 menyebut 1/8 untuk istri | Belum tepat. Ayat itu menyebut 1/8 ketika ada anak; tanpa anak bagiannya lain ([[#3]]).
 - Salah, istri selalu mendapat 1/4 | Belum tepat. 1/4 hanya berlaku ketika tidak ada anak.
+- Kurang lengkap: istri mendapat 1/8 hanya bila almarhum tidak punya anak | Belum tepat. Syaratnya terbalik: 1/8 justru ketika ada anak, 1/4 ketika tidak ada anak.
 pembahasan: Bagian pasti melekat pada keadaan keluarga. Sebelum menulis angka, periksa dulu syaratnya.
 rujukan: R01-2
 ```

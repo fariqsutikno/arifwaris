@@ -157,6 +157,7 @@ tanya: Sisa harta Bu Ani setelah biaya jenazah dan hutang adalah Rp90.000.000. I
 - Rp0, karena wasiatnya melebihi batas | Belum tepat. Yang tidak berlaku hanya kelebihannya, bukan seluruh wasiat.
 * Rp30.000.000 | Tepat. 1/3 dari Rp90.000.000 adalah Rp30.000.000; kelebihannya tidak berlaku tanpa persetujuan.
 - Rp40.000.000 | Belum tepat. Rp40.000.000 melebihi 1/3 dari Rp90.000.000 ([[#4a]]).
+- Rp20.000.000, karena 1/3 dihitung dari wasiat yang diminta | Belum tepat. Batas 1/3 dihitung dari sisa harta setelah hutang (Rp90.000.000), bukan dari besar wasiat.
 pembahasan: Batas wasiat 1/3 dihitung dari sisa setelah hutang. Tanpa persetujuan ahli waris, wasiat dilaksanakan sampai batas itu.
 rujukan: R01-4
 ```
@@ -241,6 +242,7 @@ tanya: Wasiat untuk masjid melebihi 1/3 sisa harta. Seluruh ahli waris menyetuju
 - Tetap batal karena setiap kelebihan otomatis hilang | Belum tepat. Kelebihan wasiat dapat berlaku dengan persetujuan seluruh ahli waris setelah wafat ([[#4a]]).
 - Harus didahulukan sebelum membayar hutang | Belum tepat. Persetujuan atas kelebihan wasiat tidak mengubah urutan hutang sebelum wasiat ([[#3c]]).
 * Dapat dilaksanakan berdasarkan persetujuan tersebut | Tepat. Persetujuan setelah wafat memungkinkan kelebihan dari 1/3 berlaku.
+- Kelebihannya berlaku, tetapi hanya separuh dari kelebihan itu | Belum tepat. Persetujuan seluruh ahli waris setelah wafat membuat seluruh kelebihan dapat dilaksanakan, bukan separuhnya.
 pembahasan: Kelebihan wasiat untuk masjid dapat dilaksanakan karena seluruh ahli waris menyetujuinya setelah pewaris wafat. Perhitungan otomatis aplikasi belum mencakup keadaan dengan persetujuan ini.
 rujukan: R01-4, R01-7
 ```
@@ -251,6 +253,7 @@ tingkat: menengah
 tanya: Seorang anak yang menjadi ahli waris menerima wasiat kurang dari 1/3. Ahli waris lain baru menyetujuinya ketika pewaris masih hidup. Apa yang perlu diperiksa menurut madzhab Syafi'i?
 - Cukup memastikan anak itu tercantum dalam surat wasiat | Belum tepat. Surat wasiat tidak menggantikan persetujuan ahli waris lain setelah wafat ([[#4c]]).
 - Tidak perlu diperiksa lagi karena jumlahnya kurang dari 1/3 | Belum tepat. Wasiat untuk ahli waris tetap memerlukan persetujuan ahli waris lain ([[#4b]]).
+- Wasiat itu batal mutlak dan tidak dapat diperbaiki dengan persetujuan apa pun | Belum tepat. Wasiat untuk ahli waris dapat berlaku bila ahli waris lain menyetujuinya setelah pewaris wafat.
 * Persetujuan ahli waris lain setelah pewaris wafat | Tepat. Persetujuan sebelum wafat belum mengikat.
 pembahasan: Jumlah dan penerima wasiat diperiksa terpisah. Wasiat untuk ahli waris memerlukan persetujuan ahli waris lain setelah pewaris wafat.
 rujukan: R01-5, R01-7

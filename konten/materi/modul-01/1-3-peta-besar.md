@@ -230,6 +230,7 @@ tingkat: menengah
 tanya: Andaikan harta bersih Pak Rahmat ternyata Rp240.000.000, sedangkan keluarganya sama. Berapa yang diterima istri?
 - Rp60.000.000 | Belum tepat. Itu 1/4 harta, padahal istri mendapat 1/8 karena ada anak.
 - Rp15.000.000 | Belum tepat. Itu hasil untuk harta Rp120.000.000; harta kini dua kali lipat.
+- Rp20.000.000 | Belum tepat. Itu 1/12 harta; istri tetap 3 dari 24 saham, yaitu 1/8.
 * Rp30.000.000 | Tepat. Sahamnya tetap 3 dari 24, dan satu saham kini Rp10.000.000.
 pembahasan: Saham tidak berubah selama susunan keluarga sama. Yang berubah hanya nilai satu saham: harta bersih dibagi penyebut akhir.
 rujukan: R11-1
@@ -285,6 +286,7 @@ tingkat: menengah
 tanya: Bagian pasti istri dan ibu masih menyisakan harta, dan anak laki-laki berhak mengambil sisa itu. Apa keputusan yang tepat?
 - Kembalikan sisa kepada istri dan ibu melalui radd | Belum tepat. Masih ada anak laki-laki sebagai penerima sisa ([[#4b]]).
 - Kurangi semua bagian melalui 'aul | Belum tepat. Bagian pasti tidak melebihi harta ([[#4b]]).
+- Bagi sisa rata kepada istri, ibu, dan anak laki-laki | Belum tepat. Sisa hanya untuk ashabah; istri dan ibu sudah menerima bagian pastinya.
 * Berikan sisa kepada anak laki-laki; tidak perlu radd | Tepat. Radd tidak diperlukan ketika ashabah mengambil sisa.
 pembahasan: 'Aul dan radd tidak selalu terjadi. Pada contoh ini, anak laki-laki mengambil sisa setelah bagian pasti.
 rujukan: R05-1, R09-3, R09-7
@@ -308,6 +310,7 @@ tanya: Temanmu berkata, "Di kasus Pak Rahmat tidak ada 'aul, radd, dan tashih. J
 * Kurang tepat: tiga tahap itu tetap diperiksa; hanya penyesuaiannya yang tidak diperlukan | Tepat. Tanpa memeriksa, kita tidak tahu apakah bagian pasti melebihi harta atau saham bisa dibagi bulat.
 - Setuju, tetapi hanya untuk 'aul | Belum tepat. Radd dan tashih juga harus diperiksa pada setiap kasus.
 - Setuju, karena hasilnya sama saja | Belum tepat. Hasilnya sama karena sudah diperiksa, bukan karena dilewati ([[#4b]]).
+- Kurang tepat: tashih boleh dilewati, tetapi 'aul dan radd wajib diperiksa | Belum tepat. Tashih juga wajib diperiksa, karena saham kelompok bisa tidak terbagi bulat.
 pembahasan: Setiap tahap adalah pertanyaan yang wajib dijawab. Jawabannya boleh "tidak perlu disesuaikan", tetapi pertanyaannya tidak boleh dilompati.
 rujukan: R09-3, R10-2
 ```
