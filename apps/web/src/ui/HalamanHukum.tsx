@@ -7,9 +7,9 @@ import { t } from '../terjemah';
 import { TombolKembali } from './TombolKembali';
 
 interface BagianHukum { id: string; judul: string; isi: string }
-interface Props { awalan: string; judul: string; versi: string; bagian: BagianHukum[] }
+interface Props { awalan: string; judul: string; versi: string; bagian: BagianHukum[]; intinya?: { judul: string; butir: string[] } }
 
-export function HalamanHukum({ awalan, judul, versi, bagian }: Props) {
+export function HalamanHukum({ awalan, judul, versi, bagian, intinya }: Props) {
   useEffect(() => { document.body.classList.add('layar-beranda'); return () => document.body.classList.remove('layar-beranda'); }, []);
   return (
     <main className="halaman-beranda halaman-materi halaman-hukum">
@@ -21,6 +21,12 @@ export function HalamanHukum({ awalan, judul, versi, bagian }: Props) {
         <h1>{judul}</h1>
       </header>
       <div className="isi-hukum">
+        {intinya && (
+          <section className="panel-hukum tumpuk-rapat" aria-labelledby={`${awalan}-intinya`}>
+            <h2 id={`${awalan}-intinya`}>{intinya.judul}</h2>
+            <ul>{intinya.butir.map(butir => <li key={butir}>{butir}</li>)}</ul>
+          </section>
+        )}
         <nav className="daftar-isi-hukum" aria-label={t('belajar.di_halaman_ini')}>
           <ol>{bagian.map(({ id, judul: judulBagian }) => <li key={id}><button type="button" onClick={() => document.getElementById(`${awalan}-${id}`)?.scrollIntoView({ block: 'start' })}>{judulBagian}</button></li>)}</ol>
         </nav>

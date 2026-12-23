@@ -37704,6 +37704,48 @@
    "id": "Pakai inisial atau sebutan peran (misalnya \"Anak 1\") bila kasus akan disimpan atau dibagikan.",
    "ar": null,
    "versiTerbit": 873
+  },
+  {
+   "kunci": "privasi.inti_judul",
+   "halaman": "privasi",
+   "id": "Intinya",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "privasi.inti_1",
+   "halaman": "privasi",
+   "id": "Tanpa masuk, kasus, progres, dan pengaturanmu hanya tersimpan di perangkatmu dan tidak dikirim ke server kami.",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "privasi.inti_2",
+   "halaman": "privasi",
+   "id": "Bila kamu masuk dengan Google, kami menyimpan antara lain data akun, profil, belajar dan latihan, kasus yang kamu simpan atau bagikan, serta percakapan AMIN.",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "privasi.inti_3",
+   "halaman": "privasi",
+   "id": "Pertanyaanmu ke AMIN diproses di luar Indonesia; penyedia model saat ini DeepSeek, di Republik Rakyat Tiongkok.",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "privasi.inti_4",
+   "halaman": "privasi",
+   "id": "Kami tidak menjual datamu, tidak memakainya untuk iklan, dan tidak membagikannya ke pihak di luar daftar pemroses, kecuali bila diwajibkan hukum.",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "privasi.inti_5",
+   "halaman": "privasi",
+   "id": "Kamu bisa mengunduh atau menghapus datamu lewat menu Profil.",
+   "ar": null,
+   "versiTerbit": 873
   }
  ]
 }

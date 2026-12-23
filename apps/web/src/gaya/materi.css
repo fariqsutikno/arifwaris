@@ -260,3 +260,4 @@ a.simpul:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
 .panel-hukum{padding:20px 22px;border-radius:var(--radius-lg);background:var(--surface-raised);border:1px solid var(--divider);scroll-margin-top:80px}
 .panel-hukum h2{margin:0;font:var(--h2-bagian)}
 .panel-hukum p{margin:0;font-size:max(16px,1rem);line-height:1.6;white-space:pre-line} /* BRD-017: isi hukum tak kurang dari 16px */
+.panel-hukum ul{margin:0;padding-inline-start:22px;display:grid;gap:6px;font-size:max(16px,1rem);line-height:1.6}

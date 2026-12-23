@@ -7,7 +7,7 @@ import { HalamanHukum } from '../ui/HalamanHukum';
 
 
 export function Privasi() {
-  return <HalamanHukum awalan="privasi" judul={t('privasi.judul', SISIPAN_KEBIJAKAN)} versi={t('privasi.versi', SISIPAN_KEBIJAKAN)} bagian={bagian()} />;
+  return <HalamanHukum awalan="privasi" judul={t('privasi.judul', SISIPAN_KEBIJAKAN)} versi={t('privasi.versi', SISIPAN_KEBIJAKAN)} bagian={bagian()} intinya={intinya()} />;
 }
 
 // Kunci ditulis literal (bukan disusun dari teks) supaya uji cakupan diksi bisa memeriksanya.
@@ -25,3 +25,9 @@ const bagian = () => [
   { id: 'perubahan', judul: t('privasi.perubahan_judul', SISIPAN_KEBIJAKAN), isi: t('privasi.perubahan_isi', SISIPAN_KEBIJAKAN) },
   { id: 'kontak', judul: t('privasi.kontak_judul', SISIPAN_KEBIJAKAN), isi: t('privasi.kontak_isi', SISIPAN_KEBIJAKAN) },
 ];
+
+// Ringkasan lapisan awam (GAY-027): hanya merangkum bagian di bawah, tanpa janji baru.
+const intinya = () => ({
+  judul: t('privasi.inti_judul'),
+  butir: [t('privasi.inti_1'), t('privasi.inti_2'), t('privasi.inti_3'), t('privasi.inti_4'), t('privasi.inti_5')],
+});
