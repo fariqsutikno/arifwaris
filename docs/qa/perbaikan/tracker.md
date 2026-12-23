@@ -367,7 +367,8 @@ Format baris selesai: `- [x] Txxx ... — commit abc1234 · cek: #/rute langkah 
   Keputusan: Disetujui pemilik 2026-12-17. Dicek terhadap konten/materi di main (rombakan interaktif): temuan masih berlaku (kalimat >25 kata 33 vs 33, 5-1 ±3.380 kata, 'Bu Aminah' 6-3 dan 8-1 masih ada). Ditunda pemilik: materi dirombak oleh pemilik/GPT.
 - [x] T099a Paman seibu di 12-1 dan 12-2 (BLJ-022)
   Selesai: 3a2d4bd4, 4a541d37 · 'saudara seibu dari ayah (paman seibu)' pada kemunculan pertama dan di tabel/soal ke-3 12-2 · cek: konten/materi/modul-12/12-2-tanzil.md
-- [~] T099b 🧠 Tulis ulang umpan dan pembahasan templat 37 soal modul 10 dan 12-15, hapus blok `dasar` generik, tujuan/ringkasan per pelajaran (BLJ-021)
+- [x] T099b 🧠 Tulis ulang umpan dan pembahasan templat 37 soal modul 10 dan 12-15, hapus blok `dasar` generik, tujuan/ringkasan per pelajaran (BLJ-021)
+  Selesai: f1043f8d · alasan diambil dari teks pelajaran yang sama; 49 blok dasar generik dibuang (rujukan tetap di soal); ringkasan 13-1 yang tertukar dengan haml diperbaiki. materi:cek 0 galat 0 peringatan. Perlu tinjauan pemilik dan materi:impor.
   Keputusan: Disetujui pemilik 2026-12-17. Dicek terhadap konten/materi di main (rombakan interaktif): temuan masih berlaku (kalimat >25 kata 33 vs 33, 5-1 ±3.380 kata, 'Bu Aminah' 6-3 dan 8-1 masih ada). Ditunda pemilik: materi dirombak oleh pemilik/GPT.
   Keputusan: Perlu kalimat alasan fikih baru per soal (±37 soal, 17 berkas) yang tidak tertulis verbatim di docs/kb. Usul: Opus/GPT menulis satu kalimat alasan per soal dari bab KB di `rujukan:` masing-masing, pemilik meninjau; Sonnet lalu memasukkan ke md dan menjalankan `pnpm materi:cek`. Setuju pembagian ini?
 - [x] T100 Stem soal fragmen dan istilah tanpa definisi, 1-4 gono-gini (BLJ-023, BLJ-025)
