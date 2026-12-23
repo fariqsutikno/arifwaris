@@ -174,7 +174,8 @@ export function TabelLatihan({ tabel, mode, jangkar, saatPercobaan, terbuka, ban
   };
   // Hanya bilangan bulat (B2): ketikan lain ditolak utuh, kotak kembali ke isi terakhir yang sah.
   const isiAngka = (teks: string, simpan: (nilai: string) => void) => {
-    const latin = angkaLatin(teks);
+    // Pemisah ribuan ("1.000", "1 000") dibuang, bukan ditolak (LAT-010).
+    const latin = angkaLatin(teks).replace(/^(\d{1,3})((?:[.\s]\d{3})+)$/, (_, depan: string, ribuan: string) => depan + ribuan.replace(/[.\s]/g, ''));
     if (BATAS_DIGIT.test(latin)) simpan(latin);
     // Bilangan bulat yang kepanjangan dipotong dengan pesan batasnya; pesan 'hanya bilangan bulat' hanya untuk ketikan lain (LAT-017).
     else if (/^\d+$/.test(latin)) { simpan(latin.slice(0, MAKS_DIGIT_ISIAN)); setTolakBulat('terlaluPanjang'); }
