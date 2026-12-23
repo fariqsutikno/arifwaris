@@ -129,6 +129,7 @@ tanya: Ahli waris kedua hanya sebagian dari ahli waris pertama yang tersisa. Bol
 - Boleh asal tidak ada pasangan | Belum tepat. Itu bukan syarat yang menentukan ([[#2]]).
 * Tidak | Tepat. Keadaan 1 mensyaratkan seluruh sisa penerima.
 - Boleh asal semua kerabat dekat | Belum tepat. Kedekatan bukan pengganti syarat cakupan ([[#2]]).
+- Boleh asal nisbah bagian mereka sama | Belum tepat. Nisbah sama saja belum cukup; keadaan 1 juga mensyaratkan seluruh sisa penerima.
 pembahasan: Periksa cakupan penerima dan nisbah, bukan hanya jenis kekerabatan.
 rujukan: R12-2
 ```
@@ -137,6 +138,7 @@ rujukan: R12-2
 kode: K-11.2-2
 tingkat: menengah
 tanya: Pada M7, kenaikan 'aul 2 sedangkan saham mayit kedua 1. Apakah ikhtishar pasti ditolak?
+- Tidak, tetapi saham mayit kedua harus dinaikkan menjadi 2 dulu | Belum tepat. Saham tidak diubah; M7 sah karena hasil akhirnya setara.
 * Tidak, hasil tetap dapat diringkas menjadi 3 : 3 : 1 | Tepat. M7 adalah pengecualian yang dicatat.
 - Ya, kenaikan 'aul harus selalu sama | Belum tepat. Rumusan itu tidak selalu berlaku ([[#4]]).
 - Ya, 'aul tidak boleh muncul dalam munasakhat | Belum tepat. Setiap masalah tetap dapat mengalami 'aul ([[#4]]).
@@ -151,6 +153,7 @@ tanya: Temanmu berkata, "Pada bentuk fardh saja, ikhtishar hanya sah kalau kenai
 - Keliru: 'aul tidak mungkin terjadi dalam munasakhat | Belum tepat. Setiap masalah tetap dapat mengalami 'aul ([[#4]]).
 - Benar, rumusan itu selalu berlaku | Belum tepat. Rumusan itu tidak selalu berlaku ([[#4]]).
 * Keliru: pada M7 kenaikan 'aul 2, saham mayit kedua 1, tetapi ikhtishar tetap sah | Tepat. Hasilnya 3 : 3 : 1 dari 7.
+- Keliru: ikhtishar tidak pernah sah bila ada 'aul | Belum tepat. M7 menunjukkan ikhtishar tetap sah walaupun ada 'aul.
 pembahasan: M7 mencegah pemutlakan syarat 'aul; yang dinilai adalah kesetaraan hasil akhir.
 rujukan: R16-11
 ```

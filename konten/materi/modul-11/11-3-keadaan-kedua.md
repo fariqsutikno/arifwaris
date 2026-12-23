@@ -134,6 +134,7 @@ kode: K-11.3-1
 tingkat: menengah
 tanya: Mengapa M8 dapat dikerjakan sebagai keadaan 2?
 - Karena angka 24 selalu berarti keadaan 2 | Belum tepat. Penyebut tidak menentukan keadaan ([[#2]]).
+- Karena masalah kedua mengalami 'aul | Belum tepat. 'Aul tidak menentukan keadaan; yang menentukan hubungan kelompok penerima.
 * Ada beberapa mayit berikutnya dan kelompok penerimanya sepenuhnya terpisah | Tepat. Kedua syarat dipenuhi.
 - Karena semua penerima pertama akhirnya wafat saja | Belum tepat. Hubungan kelompok juga harus diperiksa ([[#2]]).
 pembahasan: Keadaan ditentukan oleh hubungan penerima, bukan angka penyebut.
@@ -147,6 +148,7 @@ tanya: Kebutuhan pengali M8 adalah 3, 3, 8, dan 1. Apa jami'ah dari penyebut per
 - 72 | Belum tepat. Angka ini belum menampung kebutuhan pengali 8 ([[#3]]).
 * 576 | Tepat. Pengali bersama 24, sehingga 24 dikalikan 24.
 - 15 | Belum tepat. Pengali tidak dijumlahkan begitu saja ([[#3]]).
+- 192 | Belum tepat. Itu 24 dikali 8 saja; pengali bersama dari 3, 3, 8, dan 1 adalah 24.
 pembahasan: Gabungan kebutuhan pengali memakai hubungan bilangan, bukan penjumlahan.
 rujukan: R16-12
 ```
@@ -157,6 +159,7 @@ tingkat: sulit
 tanya: Temanmu berkata, "Jami'ah M8 diperoleh dengan menjumlahkan semua penyebut kelompok." Bagaimana kamu menilainya?
 - Keliru: semua kebutuhan pengali dikalikan, jadi 72 | Belum tepat. Kebutuhan pengali digabung dengan hubungan bilangan, bukan dikalikan semuanya ([[#3]]).
 - Benar, penjumlahan paling aman | Belum tepat. Penyatuan memakai hubungan bilangan ([[#3]]).
+- Keliru: ambil pengali terbesar 8, jadi jami'ah 192 | Belum tepat. 8 tidak habis dibagi 3; pengali bersamanya 24.
 * Keliru: kebutuhan pengali digabung menjadi satu juz bersama 24, lalu dikalikan penyebut pertama 24 | Tepat. Hasilnya 576.
 pembahasan: Pengali bersama menampung semua kelompok sekaligus; jami'ah 24 x 24 = 576.
 rujukan: R16-12

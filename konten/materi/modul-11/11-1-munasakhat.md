@@ -113,6 +113,7 @@ tingkat: menengah
 tanya: Satu mayit kedua mempunyai ahli waris yang semuanya baru. Apakah otomatis keadaan 2?
 - Pasti keadaan 1 | Belum tepat. Ahli warisnya bukan seluruh sisa ahli waris pertama ([[#3]]).
 - Ya, asal ahli waris baru | Belum tepat. Syarat jumlah mayit berikutnya belum terpenuhi ([[#3]]).
+- Bukan munasakhat, karena ahli warisnya orang baru | Belum tepat. Selama ahli waris pertama wafat sebelum pembagian, itu munasakhat, siapa pun ahli warisnya.
 * Tidak, ini keadaan 3 dua masalah biasa | Tepat. Keadaan 2 memerlukan lebih dari satu mayit berikutnya dengan kelompok terpisah.
 pembahasan: Pengelompokan mengikuti hubungan seluruh kelompok, bukan sekadar ada orang baru.
 rujukan: R12-2
@@ -124,6 +125,7 @@ tingkat: menengah
 tanya: Daftar ahli waris kedua sama dengan seluruh sisa ahli waris pertama, tetapi nisbahnya berubah. Termasuk keadaan apa?
 - Bukan munasakhat | Belum tepat. Ada ahli waris wafat sebelum pembagian ([[#1]]).
 - Keadaan 1 karena namanya sama | Belum tepat. Perbandingan bagian juga harus sama ([[#4]]).
+- Keadaan 2 | Belum tepat. Keadaan 2 memerlukan beberapa mayit berikutnya dengan kelompok penerima terpisah.
 * Keadaan 3 | Tepat. Syarat nisbah sama pada keadaan 1 tidak terpenuhi.
 pembahasan: Seluruh sisa dengan nisbah berbeda ialah sub-bentuk pertama keadaan 3.
 rujukan: R12-2
@@ -134,6 +136,7 @@ kode: K-11.1-3
 tingkat: sulit
 tanya: Temanmu berkata, "Anak itu belum menerima uang, jadi haknya hilang dan harta dibagi tanpa dia." Bagaimana kamu menilainya?
 - Benar, hak baru ada setelah uang diterima | Belum tepat. Hak sudah ada dan diteruskan kepada ahli warisnya ([[#1]]).
+- Keliru: haknya berpindah ke baitul mal karena ia wafat sebelum menerima | Belum tepat. Hak itu diteruskan kepada ahli warisnya sendiri, bukan ke baitul mal.
 * Keliru: haknya tidak hilang, diteruskan kepada ahli warisnya | Tepat. Pada contoh sederhana, hasil akhirnya dapat diringkas menjadi pembagian kepada tiga anak yang hidup.
 - Keliru: namanya wajib selalu tampil di tabel akhir | Belum tepat. Pada keadaan tertentu namanya tidak perlu tampil karena nisbahnya sama ([[#1]]).
 pembahasan: Munasakhat justru berarti hak orang yang wafat berpindah kepada ahli warisnya.
