@@ -31,6 +31,8 @@ Penghalang waris | keadaan pada diri seseorang yang menutup hak warisnya
 
 ## Adik yang tidak masuk daftar
 
+Contoh berikut fiktif dan dipilih hanya untuk memahami aturan.
+
 Bu Salma wafat karena kecelakaan lalu lintas. Ketika keluarganya menyusun daftar orang yang akan menerima bagian, nama adik laki-lakinya ikut disebut karena hubungan keduanya dekat. Namun, pengadilan menyatakan adik itu lalai sehingga kecelakaan tersebut terjadi.
 
 ```tebak
