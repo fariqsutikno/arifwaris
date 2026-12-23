@@ -1,0 +1,62 @@
+{
+  "versi": 4,
+  "jenisKasus": "latihan",
+  "graf": {
+    "idPewaris": "D",
+    "orang": {
+      "D": {
+        "id": "D",
+        "jenisKelamin": "L",
+        "statusHidup": "wafat",
+        "agama": "islam",
+        "idAyah": "A",
+        "idIbu": "I"
+      },
+      "A": {
+        "id": "A",
+        "jenisKelamin": "L",
+        "statusHidup": "wafat",
+        "agama": "islam"
+      },
+      "I": {
+        "id": "I",
+        "jenisKelamin": "P",
+        "statusHidup": "hidup",
+        "agama": "islam"
+      },
+      "W": {
+        "id": "W",
+        "jenisKelamin": "P",
+        "statusHidup": "wafat",
+        "agama": "islam"
+      },
+      "S": {
+        "id": "S",
+        "jenisKelamin": "L",
+        "statusHidup": "hidup",
+        "agama": "islam",
+        "idAyah": "A",
+        "idIbu": "W"
+      },
+      "Q": {
+        "id": "Q",
+        "jenisKelamin": "L",
+        "statusHidup": "mafqud",
+        "agama": "islam",
+        "idAyah": "A",
+        "idIbu": "W"
+      }
+    },
+    "pernikahan": []
+  },
+  "tirkah": {
+    "kotor": "72000000",
+    "tajhiz": "0",
+    "hutang": "0",
+    "wasiat": "0"
+  },
+  "satuanPembulatan": "1",
+  "urutanWafat": [],
+  "madzhab": "syafii",
+  "pilihanJanin": "hitungSekarang"
+}

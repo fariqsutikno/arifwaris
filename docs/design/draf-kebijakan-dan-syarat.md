@@ -1,6 +1,6 @@
 # Kebijakan privasi
 
-Versi 4, berlaku sejak 22 November 2026
+Versi 7, berlaku sejak 1 Desember 2026
 
 ## Data yang kami simpan
 
@@ -14,13 +14,15 @@ Belajar dan latihan: pelajaran yang selesai, jawaban dan hasil latihan, setiap p
 
 Kasus hitungan: kasus yang kamu simpan ke riwayat, dan kasus yang kamu bagikan lewat tautan (isi kasus, tautan, dan daftar email penerima bila aksesnya dibatasi ke email tertentu).
 
+Percakapan AMIN: pertanyaanmu, jawaban AMIN, dan penilaian jempolmu, serta saldo dan riwayat koin AMIN-mu.
+
 Preferensi dan persetujuan: pengaturan tampilanmu, serta pilihan persetujuanmu beserta versi kebijakan dan waktunya.
 
 Notifikasi: bila kamu menyalakannya, alamat langganan dan kunci enkripsi dari peramban atau perangkatmu.
 
 Di perangkatmu: aplikasi menyimpan progres, kasus, pengaturan, dan salinan konten di penyimpanan lokal peramban supaya tetap jalan tanpa sambungan. Data ini tinggal di perangkatmu; menghapus data situs di peramban menghapusnya.
 
-Tanpa masuk, kasus, progres, dan pengaturanmu hanya tersimpan di perangkatmu dan tidak dikirim ke server kami.
+Tanpa masuk, kasus, progres, dan pengaturanmu hanya tersimpan di perangkatmu dan tidak dikirim ke server kami. Kasus yang kamu hitung dan isian soal latihan tersimpan otomatis di perangkat ini supaya bisa dilanjutkan setelah halaman dimuat ulang; data ini tidak dikirim ke server kecuali kamu masuk.
 
 ## Untuk apa
 
@@ -36,7 +38,31 @@ Mengirim notifikasi pengingat (streak terancam dan ringkasan peringkat pekanan),
 
 Menampilkan kasus yang kamu bagikan kepada orang yang kamu beri akses.
 
-Dasar pemrosesannya adalah persetujuanmu: saat pertama masuk, dan terpisah untuk papan peringkat dan notifikasi. Kamu bisa menariknya kapan saja. Kami tidak menjual datamu dan tidak memakainya untuk iklan.
+Menjawab pertanyaanmu lewat AMIN dan menghitung jatah koin hariannya, hanya bila kamu bertanya.
+
+Dasar pemrosesannya adalah persetujuanmu: saat pertama masuk, dan terpisah untuk papan peringkat dan notifikasi, serta untuk AMIN saat kamu memakainya. Kamu bisa menariknya kapan saja. Kami tidak menjual datamu dan tidak memakainya untuk iklan.
+
+## AMIN, teman belajar (AI)
+
+AMIN adalah teman belajar di dalam aplikasi. Kamu bisa bertanya soal waris atau cara memakai aplikasi. Jawabannya dibuat oleh kecerdasan buatan (AI) milik pihak lain, bukan oleh kami.
+
+Jawaban AMIN bisa saja kurang tepat. AMIN bukan fatwa dan bukan nasihat hukum. Untuk kasus nyata, tanyakan ke ulama atau ahli yang berwenang.
+
+Yang kami kirim ke layanan AI setiap kali kamu bertanya: pertanyaan yang kamu ketik; teks yang kamu sorot di layar bila kamu memakai "tanya soal ini" (paling banyak 500 karakter); beberapa potongan materi dan panduan dari kami; dan sampai 6 pesan terakhir di percakapan yang sama. Teks sorotan tetap terkirim walau kamu tidak memberi izin konteks halaman.
+
+Bila kamu mengizinkan konteks halaman, kami juga mengirim judul halaman dan, bila kamu sedang melihat hasil hitungan, ringkasannya: madzhab, sebutan ahli waris seperti "istri" atau "anak laki-laki", jumlahnya, statusnya, dan bagiannya dalam pecahan. Nama orang dan nominal harta tidak ikut dikirim. Tanpa izin ini, AMIN hanya tahu judul halamannya. Izin ini bisa kamu cabut di Profil kapan saja.
+
+Yang tidak kami kirim: nama atau email akunmu, foto, dan riwayat belajarmu. Tetapi apa yang kamu ketik atau sorot sendiri ikut terkirim apa adanya, dan kami tidak bisa menyaring semuanya. Jangan menulis nama orang, alamat, nomor identitas, atau jumlah harta di pertanyaanmu.
+
+Siapa yang menerima: pertanyaanmu lewat sebuah layanan perantara AI pihak ketiga, lalu sampai ke penyedia model AI, saat ini DeepSeek. Mereka bukan bagian dari kami. Penyedia dan layanan perantara bisa berganti; bila itu terjadi, kebijakan ini diperbarui dan kamu diminta menyetujuinya lagi.
+
+Pelatihan model: kami meminta penyedia agar tidak memakai data kami untuk melatih model mereka. Tetapi kebijakan pihak ketiga ada di luar kendali kami, jadi kami tidak bisa menjamin hal itu. Kami sendiri tidak melatih model AI memakai datamu.
+
+Data yang kamu kirim ke AMIN diproses di luar Indonesia. Artinya datamu berpindah lintas negara. Dasarnya persetujuanmu saat menyetujui kebijakan ini dan memakai AMIN, dan kami tetap bertanggung jawab atas pemrosesan itu. Hakmu di bagian "Hakmu" tetap berlaku, termasuk menarik persetujuan dengan berhenti memakai AMIN atau menghapus akunmu.
+
+Percakapan yang kami simpan: pertanyaanmu, jawaban AMIN, dan penilaian jempolmu disimpan di akunmu supaya bisa kamu baca lagi di halaman Percakapan AMIN. Hanya kamu yang bisa melihatnya. Kamu bisa menghapus satu percakapan atau semuanya kapan saja, dan percakapan ikut dalam berkas "Unduh dataku". Bila kamu menghapus akun, semua percakapan dan catatan koinmu ikut terhapus. Ringkasan hasil hitungan yang dikirim sebagai konteks tidak kami simpan.
+
+Biaya: saat ini AMIN gratis dengan jatah harian, dihitung dengan koin. Koin bukan uang dan tidak bisa dipindah atau diuangkan. Bila kelak AMIN berbayar, kami memberi tahu lebih dulu.
 
 ## Bagaimana datamu dipakai dan siapa yang bisa melihatnya
 
@@ -62,9 +88,13 @@ Yang tidak kami lakukan: menjual datamu, memakainya untuk iklan, atau membagikan
 
 Selama akunmu ada: datamu disimpan sampai kamu menghapus akun. Kami tidak menyetel penghapusan otomatis data lama.
 
-Saat kamu menghapus akun (menu Profil): semua data di atas ikut terhapus dari basis data kami, termasuk catatan persetujuanmu. Pengecualian: akun penulis atau pemeriksa konten tidak bisa dihapus sendiri karena terikat jejak penyuntingan; hubungi kontak di bawah dan pengelola akan membantu.
+Percakapan AMIN: disimpan selama akunmu ada, kecuali kamu menghapusnya lebih dulu. Catatan teknis pemakaian AI (waktu, jumlah token, berhasil atau tidak, tanpa isi pertanyaan) kami simpan untuk menghitung koin dan menjaga layanan.
+
+Saat kamu menghapus akun (menu Profil): semua data di atas, termasuk percakapan AMIN dan koinmu, ikut terhapus dari basis data kami, termasuk catatan persetujuanmu. Pengecualian: akun penulis atau pemeriksa konten tidak bisa dihapus sendiri karena terikat jejak penyuntingan; hubungi kontak di bawah dan pengelola akan membantu.
 
 Saat kamu mematikan notifikasi: langganan perangkatmu langsung dihapus. Saat kamu keluar dari papan peringkat: namamu langsung hilang dari papan.
+
+Di perangkatmu: kasus yang tidak dibuka 30 hari dihapus otomatis; kasus yang kamu simpan bertahan sampai kamu menghapusnya. Isian soal latihan yang belum selesai tetap tersimpan di perangkat ini sampai soalnya selesai, kamu mengosongkannya, atau kamu keluar dari akun.
 
 Salinan cadangan: selama masa beta kami tidak menjamin adanya cadangan berkala. Bila cadangan dibuat, data yang sudah kamu hapus tidak akan dipulihkan ke akunmu.
 
@@ -73,6 +103,8 @@ Salinan cadangan: selama masa beta kami tidak menjamin adanya cadangan berkala. 
 Data akun dan belajarmu disimpan di basis data yang dikelola Supabase, berlokasi di Mumbai, India. Lokasi atau penyedia server dapat berpindah selama masa beta; bila itu terjadi, kebijakan ini diperbarui dan kamu diminta menyetujuinya lagi.
 
 Aplikasi web disajikan lewat Vercel, yang dapat mencatat alamat IP dan data teknis permintaan di log operasionalnya.
+
+Pertanyaan yang kamu kirim ke AMIN diproses oleh layanan perantara AI dan penyedia model AI di luar Indonesia (lihat bagian "AMIN, teman belajar (AI)").
 
 Bila server berada di luar Indonesia, data kamu berpindah lintas negara. Kami memastikan penyedia memakai pengamanan yang setara sebagaimana disyaratkan UU PDP, dan kami tetap bertanggung jawab atas pemrosesannya.
 
@@ -88,7 +120,9 @@ Google: masuk dengan akun Google. Google menerima kejadian bahwa kamu masuk ke a
 
 Layanan Web Push dari pembuat peramban atau perangkatmu: hanya bila kamu menyalakan notifikasi; isi notifikasi dikirim lewat layanan itu.
 
-Layanan AI (Google Gemini dan SumoPod): hanya dipanggil oleh penulis dan admin konten untuk merapikan atau menyusun naskah materi. Data belajar dan percobaan soalmu tidak dikirim ke layanan AI.
+Layanan AI untuk AMIN: layanan perantara AI pihak ketiga dan penyedia model AI (saat ini DeepSeek), di luar Indonesia. Mereka menerima pertanyaan dan konteks yang kamu kirim lewat AMIN, sebagaimana dijelaskan di bagian "AMIN, teman belajar (AI)".
+
+Layanan AI (Google Gemini dan SumoPod): hanya dipanggil oleh penulis dan admin konten untuk merapikan atau menyusun naskah materi. Data belajar dan percobaan soalmu tidak dikirim ke layanan ini.
 
 Kami tidak membagikan datamu ke pihak lain di luar daftar ini, kecuali bila diwajibkan hukum.
 
@@ -102,7 +136,11 @@ Memperbaiki data: nama tampilan dan pengaturan bisa kamu ubah sendiri di Profil;
 
 Menghapus akun dan datamu: menu Profil, Hapus akun.
 
-Menarik persetujuan: matikan papan peringkat atau notifikasi di Profil kapan saja. Menarik persetujuan kebijakan privasi berarti berhenti memakai akun; hapus akunmu bila ingin datamu ikut dihapus.
+Menghapus percakapan AMIN: satu per satu atau semuanya, di halaman Percakapan AMIN. Unduh dataku juga memuat percakapan dan koinmu.
+
+Menghapus satu kasus: kapan saja lewat "Hapus kasus ini" di halaman hasil atau di Riwayat; kasus terhapus dari perangkat dan dari akunmu, dan tautan bagikannya dihentikan.
+
+Menarik persetujuan: matikan papan peringkat, notifikasi, atau izin konteks AMIN di Profil kapan saja. Menarik persetujuan kebijakan privasi berarti berhenti memakai akun; hapus akunmu bila ingin datamu ikut dihapus.
 
 Meminta pemrosesan dibatasi atau dihentikan, dan menyatakan keberatan atas pemrosesan. Kami tidak mengambil keputusan otomatis yang berdampak hukum bagimu; XP dan streak hanya dipakai untuk tampilan belajar dan papan peringkat.
 
@@ -124,17 +162,15 @@ Orang tua atau wali yang mendapati anaknya memakai akun tanpa izin dapat meminta
 
 ## Perubahan kebijakan
 
-Bila isi kebijakan ini berubah bermakna (termasuk saat penyedia atau lokasi server berpindah), versinya dinaikkan dan kamu diminta membacanya dan menyetujuinya lagi sebelum melanjutkan. Kebijakan yang sedang berlaku selalu bisa dibuka lagi dari halaman ini.
+Bila isi kebijakan ini berubah bermakna (termasuk saat penyedia atau lokasi server berpindah, dan saat penyedia AI AMIN berganti), versinya dinaikkan dan kamu diminta membacanya dan menyetujuinya lagi sebelum melanjutkan. Kebijakan yang sedang berlaku selalu bisa dibuka lagi dari halaman ini.
 
 ## Kontak pengendali data
 
 Pengendali data: ArifWaris Team. Email untuk pertanyaan, permintaan hak, dan pengaduan: cs@arifwaris.com.
 
----
-
 # Syarat layanan
 
-Versi 4, berlaku sejak 22 November 2026
+Versi 7, berlaku sejak 1 Desember 2026
 
 ## Tentang layanan
 

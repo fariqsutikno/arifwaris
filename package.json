@@ -10,6 +10,8 @@
     "db:mulai": "supabase start",
     "db:reset": "supabase db reset",
     "db:tes": "supabase test db",
+    "db:tes:serentak": "node scripts/uji-serentak-koin.mjs",
+    "db:tes:kb": "vite-node scripts/uji-cari-kb.ts",
     "bank:bangun": "vite-node scripts/bank-bangun.ts --",
     "bank:kuis": "vite-node scripts/bank-kuis.ts --",
     "db:refs": "vite-node scripts/daftar-refs.ts",
@@ -21,7 +23,12 @@
     "materi:cek": "vite-node scripts/materi-cek.ts --",
     "soal:cek": "vite-node scripts/soal-cek.ts --",
     "soal:impor": "vite-node scripts/soal-impor/main.ts --",
-    "materi:impor": "vite-node scripts/materi-impor/main.ts --"
+    "materi:impor": "vite-node scripts/materi-impor/main.ts --",
+    "amin:kb": "vite-node scripts/amin-kb/main.ts --",
+    "amin:pertanyaan-contoh": "vite-node scripts/amin-kb/pertanyaan-contoh-main.ts --",
+    "amin:ukur-kb": "vite-node scripts/amin-ukur-kb/main.ts --",
+    "amin:uji-penyedia": "vite-node scripts/amin-uji-penyedia/main.ts --",
+    "panduan:impor": "vite-node scripts/panduan-impor/main.ts --"
   },
   "devDependencies": {
     "@waris/content": "workspace:*",

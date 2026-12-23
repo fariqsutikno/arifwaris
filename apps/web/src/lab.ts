@@ -25,7 +25,7 @@ export const SUSUNAN_CEPAT: SusunanCepat[] = [
 ];
 
 /** Susunan cepat = daftar ahli waris yang sudah pasti (seperti checklist lama): kelompok lain dianggap dijawab "tidak ada" (spec 9.2), dan pengisi tidak ditanya "Kamu". */
-export const kasusDariSusunan = (susunan: SusunanCepat): Kasus => {
+export const kasusDariSusunan = (susunan: Pick<SusunanCepat, 'pewaris' | 'ahliWaris'>): Kasus => {
   const kasus = susunan.ahliWaris.reduce((hasil, kunci) => ({ ...hasil, graf: tambahAhliWaris(hasil.graf, hasil.graf.idPewaris, kunci) }), kasusBaru(susunan.pewaris, 'nyata'));
   const idPewaris = kasus.graf.idPewaris;
   // Bagian tetap yang slotnya kosong (mis. Ayah tidak disebut) tetap ditanya: keadaan Ayah tidak boleh ditebak.

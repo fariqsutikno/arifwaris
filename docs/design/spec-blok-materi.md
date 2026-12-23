@@ -52,6 +52,7 @@ Blok baru (yang lama tetap: judul, paragraf, daftar, catatan, tabel, kasus, vide
 | `ingat` | `{ judul?: string; butir: { kunci: string; penjelasan: Potongan[] }[]; penutup?: Potongan[] }` |
 | `dasar` | `{ isi: Potongan[]; rujukan: string[] }` |
 | `tebak` | `{ tanya: Potongan[]; jawab: Potongan[] }` |
+| `ayat` | `{ sumber: string; arab: string; arti: Potongan[]; terjemah?: string }` (ditambah 2026-12-08) |
 | `lipat` | `{ judul: string; blok: Blok[] }` (isi tanpa blok berpagar) |
 | `matriks` | `{ kolom: string[]; baris: { label: string; sel: Potongan[][] }[] }` |
 | `videoMenyusul` | `{ rencana: string }` (jenis terpisah supaya pemakai `video.idYoutube` tidak berubah) |

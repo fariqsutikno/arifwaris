@@ -71,6 +71,8 @@ export type Blok =
   | { jenis: 'ingat'; judul?: string; butir: { kunci: string; penjelasan: Potongan[] }[]; penutup?: Potongan[] }
   | { jenis: 'dasar'; isi: Potongan[]; rujukan: string[] }
   | { jenis: 'tebak'; tanya: Potongan[]; jawab: Potongan[] }
+  /** Potongan nash (ayat atau matan hadits) tampil utuh di halaman: teks Arab besar, lalu artinya. */
+  | { jenis: 'ayat'; sumber: string; arab: string; arti: Potongan[]; terjemah?: string }
   | { jenis: 'lipat'; judul: string; blok: Blok[] }
   | { jenis: 'matriks'; kolom: string[]; baris: { label: string; sel: Potongan[][] }[] }
   | { jenis: 'soal'; soal: SoalMateri; rujukan: string[] };
@@ -219,6 +221,7 @@ function bacaBlokBerpagar(slug: string, nama: string, isi: Baris[], nomorPagar: 
     case 'ingat': return bacaIngat(terisi, nomorPagar, galat);
     case 'dasar': return bacaDasar(terisi, nomorPagar, galat);
     case 'tebak': return bacaTebak(terisi, nomorPagar, galat);
+    case 'ayat': return bacaAyat(terisi, nomorPagar, galat);
     case 'lipat': return bacaLipat(slug, isi, nomorPagar, galat);
     case 'matriks': return bacaMatriks(terisi, nomorPagar, galat);
     case 'soal': return bacaSoal(terisi, nomorPagar, galat);
@@ -273,6 +276,7 @@ export function semuaPotongan(daftarBlok: Blok[]): Potongan[] {
       case 'ingat': return [...blok.butir.flatMap(butir => butir.penjelasan), ...(blok.penutup ?? [])];
       case 'dasar': return blok.isi;
       case 'tebak': return [...blok.tanya, ...blok.jawab];
+      case 'ayat': return blok.arti;
       case 'lipat': return semuaPotongan(blok.blok);
       case 'matriks': return blok.baris.flatMap(baris => baris.sel.flat());
       case 'soal': return [...blok.soal.pertanyaan, ...blok.soal.pilihan.flat(), ...blok.soal.alasanPilihan.flat(), ...blok.soal.pembahasan];
@@ -565,6 +569,16 @@ function bacaTebak(daftar: Baris[], nomor: number, galat: Galat): Blok {
   return {
     jenis: 'tebak', tanya: bacaPotongan(wajibIsi(isian, 'tanya', 'tebak', nomor, galat)),
     jawab: bacaPotongan(wajibIsi(isian, 'jawab', 'tebak', nomor, galat)),
+  };
+}
+
+function bacaAyat(daftar: Baris[], nomor: number, galat: Galat): Blok {
+  const { isian, lain } = kumpulkanIsian(daftar, ['sumber', 'arab', 'arti', 'terjemah'], 'ayat', galat);
+  tolakSisa(lain, 'ayat', galat);
+  const terjemah = isian.get('terjemah');
+  return {
+    jenis: 'ayat', sumber: wajibIsi(isian, 'sumber', 'ayat', nomor, galat), arab: wajibIsi(isian, 'arab', 'ayat', nomor, galat),
+    arti: bacaPotongan(wajibIsi(isian, 'arti', 'ayat', nomor, galat)), ...(terjemah ? { terjemah } : {}),
   };
 }
 

@@ -8,10 +8,11 @@ import { TAHAP_ALUR, TAMPIL_PERAGA, type Blok, type ContohKasus, type Modul, typ
 import type { SumberKitab, Syahid } from './pustaka.js';
 import type { KasusSoal, SoalHitung, SoalKuis } from './soal.js';
 import type { KasusTanyaJawab } from './tanyaJawab.js';
+import { ID_TUJUAN, TUJUAN_PARAM_BOLEH, TUJUAN_WAJIB_PARAM, type IdTujuan } from './tujuanAmin.js';
 
 export const JENIS_KONTEN = [
   'modul', 'materi', 'soal_kuis', 'soal_hitung', 'tanya_jawab', 'faq', 'kitab', 'syahid',
-  'glosarium_ar', 'ahwal', 'teks_edukasi', 'cheatsheet',
+  'glosarium_ar', 'ahwal', 'teks_edukasi', 'cheatsheet', 'panduan_fitur',
 ] as const;
 export type JenisKonten = (typeof JENIS_KONTEN)[number];
 /** Jenis yang memuat klaim fikih: wajib punya minimal satu ref `[Rxx-y]`. */
@@ -28,12 +29,14 @@ export interface BarisAhwal { bagian: string; syarat: string; cocok: CocokAhwal;
 export interface IsiAhwal { kunci: string; baris: BarisAhwal[] }
 export interface IsiTeksEdukasi { id: string; ar?: string }
 export interface IsiCheatsheet { judul: string; judulAr?: string; deskripsi: string; tautan: string | null }
+/** Penjelasan satu fitur aplikasi, bahan jawaban AMIN untuk pertanyaan cara pakai (spec AMIN 6.3). `tujuan` = halaman yang ditawarkan di jawaban. */
+export interface IsiPanduanFitur { judul: string; isi: string; tujuan?: IdTujuan; paramTujuan?: string }
 export interface IsiGlosariumAr { istilahId: string; makna: string; artiAwam?: string; contoh?: string }
 
 export interface IsiKonten {
   modul: Modul; materi: Pelajaran; soal_kuis: SoalKuis; soal_hitung: SoalHitung; tanya_jawab: KasusTanyaJawab;
   faq: EntriFaq; kitab: SumberKitab; syahid: Syahid; glosarium_ar: IsiGlosariumAr; ahwal: IsiAhwal;
-  teks_edukasi: IsiTeksEdukasi; cheatsheet: IsiCheatsheet;
+  teks_edukasi: IsiTeksEdukasi; cheatsheet: IsiCheatsheet; panduan_fitur: IsiPanduanFitur;
 }
 
 export function keJson<J extends JenisKonten>(_jenis: J, isi: IsiKonten[J]): unknown {
@@ -126,6 +129,7 @@ const blok: z.ZodType<Blok> = z.lazy(() => z.discriminatedUnion('jenis', [
   }),
   z.object({ jenis: z.literal('dasar'), isi: teksPotongan, rujukan: z.array(z.string()) }),
   z.object({ jenis: z.literal('tebak'), tanya: teksPotongan, jawab: teksPotongan }),
+  z.object({ jenis: z.literal('ayat'), sumber: z.string(), arab: z.string(), arti: teksPotongan, terjemah: z.string().optional() }),
   z.object({ jenis: z.literal('lipat'), judul: z.string(), blok: z.array(blok) }),
   z.object({ jenis: z.literal('matriks'), kolom: z.array(z.string()), baris: z.array(z.object({ label: z.string(), sel: z.array(teksPotongan) })) }),
   z.object({ jenis: z.literal('soal'), soal: soalMateri, rujukan: z.array(z.string()) }),
@@ -174,4 +178,10 @@ const SKEMA: Record<JenisKonten, z.ZodTypeAny> = {
   }),
   teks_edukasi: z.object({ id: z.string().min(1), ar: z.string().optional() }),
   cheatsheet: z.object({ judul: z.string().min(1), judulAr: z.string().optional(), deskripsi: z.string(), tautan: z.string().url().nullable() }),
+  panduan_fitur: z.object({
+    judul: z.string().min(1), isi: z.string().min(1), tujuan: z.enum(ID_TUJUAN).optional(), paramTujuan: z.string().min(1).optional(),
+  }).refine(panduan => !panduan.paramTujuan || (!!panduan.tujuan && TUJUAN_PARAM_BOLEH.includes(panduan.tujuan)),
+    { message: 'param hanya untuk tujuan pelajaran, istilah, dalil, FAQ, dan kasus tanya jawab', path: ['paramTujuan'] })
+    .refine(panduan => !panduan.tujuan || !TUJUAN_WAJIB_PARAM.includes(panduan.tujuan) || !!panduan.paramTujuan,
+      { message: 'tujuan ini wajib menunjuk satu pelajaran, istilah, atau dalil', path: ['paramTujuan'] }),
 };

@@ -1,12 +1,14 @@
-import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react';
+import { cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import type { SoalHitung } from '@waris/content';
 import { buatMemoriBank } from '@waris/data';
-import { kasusDariSoal, REVISI_SOAL_BANK } from '@waris/latihan';
+import { kasusDariSoal, REVISI_SOAL_BANK, soalDariKode } from '@waris/latihan';
+import { catatLatihan } from '../progres';
 import { antre, aturAkunLokal, bacaAntrean } from '../akun/antrean';
 import { pulihDariSoal } from '../Aplikasi';
 import { buatBankSampel, KODE_SAMPEL_DEV } from '../bank/sampelDev';
 import { cariSoal, revisiIdSoal } from '../bank/soalBank';
+import { daftarModul } from '../konten/sumber';
 import { Hasil } from '../layar/Hasil';
 import { SoalBank } from '../layar/belajar/SoalBank';
 import { bacaPercobaan } from '../percobaan';
@@ -67,16 +69,19 @@ describe('percobaan dan XP soal bank', () => {
 
 describe('panel Soal acak dari bank', () => {
   const dikerjakan = () => vi.fn<(soal: SoalHitung) => void>();
+  /** Ubin "Semua modul" ada paling depan. */
+  const pertamaAcak = () => screen.getAllByRole('button', { name: 'Acak dari bank' })[0]!;
+  const ubinModul = (judul: string) => screen.getByRole('heading', { name: judul }).closest<HTMLElement>('.ubin-modul')!;
 
   it('memulai soal dari bank (repo memori berisi sampel); benih sama → soal sama', async () => {
     const bank = await buatBankSampel();
     const saatKerjakan = dikerjakan();
     render(<SoalBank kasusSekarang={null} saatKerjakan={saatKerjakan} muatBank={async () => bank} buatBenih={() => 'benih-tetap'} />);
-    fireEvent.click(screen.getByRole('button', { name: 'Mulai soal' }));
+    fireEvent.click(pertamaAcak());
     await waitFor(() => expect(saatKerjakan).toHaveBeenCalledTimes(1));
     const pertama = saatKerjakan.mock.calls[0]![0];
     expect(KODE_SAMPEL_DEV).toContain(pertama.kode);
-    fireEvent.click(screen.getByRole('button', { name: 'Mulai soal' }));
+    fireEvent.click(pertamaAcak());
     await waitFor(() => expect(saatKerjakan).toHaveBeenCalledTimes(2));
     expect(saatKerjakan.mock.calls[1]![0].kode).toBe(pertama.kode);
   });
@@ -87,21 +92,21 @@ describe('panel Soal acak dari bank', () => {
     await bank.simpan([]);
     const saatKerjakan = dikerjakan();
     render(<SoalBank kasusSekarang={null} saatKerjakan={saatKerjakan} muatBank={async () => bank} buatBenih={() => 'b'} />);
-    fireEvent.change(screen.getByLabelText('Modul'), { target: { value: '11' } });
-    fireEvent.change(screen.getByLabelText('Tingkat'), { target: { value: 'sulit' } });
-    fireEvent.click(screen.getByRole('button', { name: 'Mulai soal' }));
+    const ubin = ubinModul(daftarModul().find(isi => isi.nomor === 11)!.judul);
+    fireEvent.click(within(ubin).getByRole('button', { name: /^sulit$/i }));
+    fireEvent.click(within(ubin).getByRole('button', { name: 'Acak dari bank' }));
     await waitFor(() => expect(screen.getByRole('status').textContent).toMatch(/Belum ada soal yang cocok/));
-    expect(cariSpy.mock.calls[0]![0]).toMatchObject({ modul: 11, tingkat: 'sulit', label: { tanpa: ['dzawilArham'] } });
+    expect(cariSpy.mock.calls.find(panggilan => panggilan[0].benih === 'b#0')![0]).toMatchObject({ modul: 11, tingkat: 'sulit', label: { tanpa: ['dzawilArham'] } });
     expect(saatKerjakan).not.toHaveBeenCalled();
   });
 
   it('bank tak terhubung (null atau galat): pesan jelas, tidak ada soal dibuka', async () => {
     const saatKerjakan = dikerjakan();
     const { rerender } = render(<SoalBank kasusSekarang={null} saatKerjakan={saatKerjakan} muatBank={async () => null} />);
-    fireEvent.click(screen.getByRole('button', { name: 'Mulai soal' }));
+    fireEvent.click(pertamaAcak());
     await waitFor(() => expect(screen.getByRole('status').textContent).toMatch(/belum bisa dijangkau/));
     rerender(<SoalBank kasusSekarang={null} saatKerjakan={saatKerjakan} muatBank={async () => { throw new Error('jaringan'); }} />);
-    fireEvent.click(screen.getByRole('button', { name: 'Mulai soal' }));
+    fireEvent.click(pertamaAcak());
     await waitFor(() => expect(screen.getByRole('status').textContent).toMatch(/belum bisa dijangkau/));
     expect(saatKerjakan).not.toHaveBeenCalled();
   });
@@ -111,8 +116,49 @@ describe('panel Soal acak dari bank', () => {
     await bank.simpan([{ kode: KODE_TANPA_TABEL, versiGenerator: 1, keluarga: 'biasa', tingkat: 'dasar', modul: [3], label: [], jumlahMayit: 1, jumlahAhliWaris: 1 }]);
     const saatKerjakan = dikerjakan();
     render(<SoalBank kasusSekarang={null} saatKerjakan={saatKerjakan} muatBank={async () => bank} />);
-    fireEvent.click(screen.getByRole('button', { name: 'Mulai soal' }));
+    fireEvent.click(pertamaAcak());
     await waitFor(() => expect(screen.getByRole('status').textContent).toMatch(/Belum ada soal yang cocok/));
     expect(saatKerjakan).not.toHaveBeenCalled();
+  });
+  it('angka stok dan jumlah per pilihan dari ringkasan bank; bank tanpa ringkasan tampil tanpa angka', async () => {
+    vi.stubGlobal('matchMedia', () => ({ matches: true }));
+    const bank = buatMemoriBank();
+    await bank.simpan([
+      { kode: KODE_BIASA, versiGenerator: 1, keluarga: 'biasa', tingkat: 'dasar', modul: [3], label: [], jumlahMayit: 1, jumlahAhliWaris: 1 },
+      { kode: KODE_MUNASAKHAT, versiGenerator: 1, keluarga: 'munasakhat', tingkat: 'sulit', modul: [13], label: [], jumlahMayit: 2, jumlahAhliWaris: 1 },
+    ]);
+    const { unmount } = render(<SoalBank kasusSekarang={null} saatKerjakan={dikerjakan()} muatBank={async () => bank} />);
+    await screen.findByText('2', { selector: 'b' });
+    const modulTiga = ubinModul(daftarModul().find(isi => isi.nomor === 3)!.judul);
+    expect(within(modulTiga).getByText('1', { selector: 'b' })).toBeTruthy();
+    fireEvent.click(within(modulTiga).getByRole('button', { name: /^sulit$/i }));
+    expect(within(modulTiga).getByText('0', { selector: 'b' })).toBeTruthy();
+    unmount();
+    render(<SoalBank kasusSekarang={null} saatKerjakan={dikerjakan()} muatBank={async () => buatMemoriBank()} />);
+    await waitFor(() => expect(screen.queryByText(/soal hitung berbeda/)).toBeNull());
+    vi.unstubAllGlobals();
+  });
+
+  it('ubin modul menampilkan berapa soal bank yang sudah dikerjakan', () => {
+    catatLatihan('hitung', KODE_BIASA, true, null);
+    catatLatihan('hitung', 'H-01', true, null);
+    render(<SoalBank kasusSekarang={null} saatKerjakan={dikerjakan()} muatBank={async () => null} />);
+    expect(within(ubinModul('Semua modul')).getByText('Kamu sudah mengerjakan 1')).toBeTruthy();
+    const modul = soalDariKode(KODE_BIASA);
+    if (!modul.ok) throw new Error('kode uji tak terurai');
+    for (const nomor of modul.modul) expect(within(ubinModul(daftarModul().find(isi => isi.nomor === nomor)!.judul)).getByText('Kamu sudah mengerjakan 1')).toBeTruthy();
+  });
+
+  it('cuplikan menampilkan soal bank; kartu membuka soalnya, "Acak lagi" tak menjalankan soal', async () => {
+    const bank = await buatBankSampel();
+    const saatKerjakan = dikerjakan();
+    render(<SoalBank kasusSekarang={null} saatKerjakan={saatKerjakan} muatBank={async () => bank} buatBenih={() => 'c'} />);
+    const kartu = await screen.findAllByText(/^G1-/);
+    expect(kartu.length).toBeGreaterThan(0);
+    fireEvent.click(screen.getByRole('button', { name: 'Acak lagi' }));
+    expect(saatKerjakan).not.toHaveBeenCalled();
+    fireEvent.click((await screen.findAllByText(/^G1-/))[0]!);
+    await waitFor(() => expect(saatKerjakan).toHaveBeenCalledTimes(1));
+    expect(KODE_SAMPEL_DEV).toContain(saatKerjakan.mock.calls[0]![0].kode);
   });
 });

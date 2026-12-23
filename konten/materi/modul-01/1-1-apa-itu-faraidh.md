@@ -19,7 +19,12 @@ hasil: arah kerja pembagian warisan dari harta bersih sampai bagian setiap ahli 
 
 ## Untuk apa keluarga membutuhkan faraidh?
 
-Seorang laki-laki wafat meninggalkan istri dan seorang anak laki-laki. Siapa yang berhak menerima hartanya, dan berapa bagian masing-masing? Keluarga membutuhkan aturan untuk menjawabnya. Ilmu faraidh membantu menentukan siapa yang menerima warisan dan menghitung bagiannya.
+Seorang laki-laki wafat dan meninggalkan istri serta seorang anak laki-laki. Harta bersih yang siap dibagi sebesar Rp120.000.000. Seseorang mengusulkan agar harta itu dibagi dua sama besar.
+
+```tebak
+tanya: Menurutmu, apakah harta itu memang dibagi dua sama besar?
+jawab: Tidak. Istri mendapat Rp15.000.000 dan anak laki-laki Rp105.000.000. Lihat tabelnya di bawah, lalu kita cari tahu alasannya.
+```
 
 ```kasus
 judul: Dua ahli waris
@@ -28,20 +33,42 @@ pewaris: L
 ahli waris: ISTRI, ANAK_LK
 harta: 120.000.000
 harapan: ISTRI 1, ANAK_LK 7; ashl 8
-keterangan: ISTRI mendapat bagian pasti, sedangkan ANAK_LK mengambil sisa setelah bagian istri.
+keterangan: ISTRI mendapat bagian pasti 1/8.
+keterangan: ANAK_LK mengambil sisa setelah bagian istri.
 ```
 
-Istri mendapat Rp15.000.000, sedangkan anak laki-laki mendapat Rp105.000.000. Mengapa harta tidak dibagi dua sama besar? Untuk menjawabnya, kita perlu mengetahui dasar hak masing-masing, bukan hanya cara membagi angka. Pelajaran ini menjelaskan apa yang dipelajari dalam faraidh dan dari mana aturan pembagiannya berasal.
+Perhatikan kotak dan tabelnya. Istri mendapat bagian yang sudah ditentukan, sedangkan anak laki-laki mendapat sisanya. Untuk membagi harta dengan benar, kita perlu memahami **dasar hak** masing-masing.
 
-Urutan lengkapnya akan dipetakan pada [[>1-3-peta-besar]]. Untuk sekarang, pegang dulu satu gagasan: hitungan yang benar baru dimulai setelah kita tahu harta yang dibagi dan orang yang berhak menerimanya.
+```video
+menyusul: Video 3 menit bernarasi: keluarga Pak Rahmat duduk bersama, usul "bagi dua", lalu kotak harta terbagi 1/8 untuk istri dan sisanya untuk anak.
+```
+
+Urutan lengkapnya akan dipetakan pada [[>1-3-peta-besar]]. Untuk sekarang, pegang satu gagasan: hitungan yang benar baru dimulai setelah kita tahu harta yang dibagi dan orang yang berhak menerimanya.
 
 ## Apa yang sebenarnya dipelajari dalam faraidh?
 
-Dalam contoh pembuka, istri mempunyai bagian yang sudah ditentukan besarnya. Bagian seperti ini disebut [[fardh]], misalnya 1/8 yang diterima istri pada kasus tersebut. Kata *faraidh* merupakan bentuk jamak dari *faridhah*, yaitu bagian yang kadarnya ditentukan oleh syariat. Rincian bagian pasti akan dibahas dalam [[>3-1-enam-bagian-pasti]].
+Bagian istri tadi, 1/8, sudah ditentukan besarnya. Bagian seperti ini disebut [[fardh]]. Kata *faraidh* adalah bentuk jamak dari *faridhah*, yaitu bagian yang kadarnya ditentukan oleh syariat. Rincian bagian pasti dibahas dalam [[>3-1-enam-bagian-pasti]].
 
-Ilmu faraidh memadukan fikih waris dan perhitungan. Fikih waris menjelaskan siapa yang berhak menerima warisan dan bagaimana ia mewarisi. Perhitungan membantu menentukan besar bagiannya. Harta dan hak yang ditinggalkan orang yang wafat disebut [[tirkah]]. Dalam faraidh, tirkah dipelajari untuk menentukan pembagiannya kepada ahli waris yang berhak.
+Harta dan hak yang ditinggalkan orang yang wafat disebut [[tirkah]]. Ilmu faraidh memakai dua bidang untuk membagi tirkah:
 
-Saat belajar faraidh, kamu memang akan bertemu pecahan dan besar bagian. Namun, pecahan bukan titik awalnya. Kamu lebih dahulu belajar harta apa yang dapat dibagi dan siapa yang berhak menerimanya. Barulah hitungan membantu menuliskan hak itu dengan tepat.
+```peta
+Ilmu faraidh | menyampaikan tirkah kepada yang berhak
+  Fikih waris | siapa yang berhak dan bagaimana ia mewarisi -> #3
+  Perhitungan | berapa besar bagian masing-masing
+```
+
+Sebelum menghitung pecahan, pastikan dahulu harta yang dibagi dan siapa yang berhak. Setelah itu, hitung bagian setiap orang.
+
+```soal
+kode: K-1.1-3
+tingkat: dasar
+tanya: Rina langsung menghitung pecahan begitu mendengar ada yang wafat, tanpa menanyakan siapa saja keluarganya. Apa yang keliru dari caranya?
+- Tidak ada yang keliru; faraidh memang ilmu hitung | Belum tepat. Hitungan hanya salah satu alat; fikih waris menentukan siapa yang berhak lebih dahulu.
+* Ia melompati pertanyaan siapa yang berhak dan bagaimana ia mewarisi | Tepat. Pecahan baru bermakna setelah ahli waris dan cara mewarisinya jelas ([[#2]]).
+- Ia seharusnya membagi sama rata dulu, baru dihitung | Belum tepat. Pembagian sama rata justru yang dikoreksi oleh faraidh.
+pembahasan: Ilmu faraidh memadukan fikih waris dan perhitungan, dan fikih waris didahulukan.
+rujukan: R01-8
+```
 
 ```dasar
 Faraidh adalah bagian yang ditentukan syariat. Ilmu faraidh memadukan fikih waris dan perhitungan untuk menentukan pembagian harta peninggalan kepada ahli waris yang berhak.
@@ -50,19 +77,89 @@ rujukan: R01-8
 
 ## Dari mana aturan bagiannya datang?
 
-Bagian para ahli waris mempunyai dasar dalam Al-Qur’an. Tiga ayat dalam Surah An-Nisa’ mencakup hampir seluruh bagian pasti waris. Masing-masing membahas susunan keluarga yang berbeda.
+Bagian ahli waris memiliki dasar dalam Al-Qur’an. Tiga ayat dalam Surah An-Nisa’ menjelaskan hampir seluruh bagian pasti. Setiap ayat membahas susunan keluarga yang berbeda.
 
-| Ayat | Pokok yang dijelaskan |
-|---|---|
-| An-Nisa’ 11 | Anak dan orang tua |
-| An-Nisa’ 12 | Suami, istri, dan saudara seibu |
-| An-Nisa’ 176 | Saudara kandung atau sebapak dalam keadaan [[kalalah]], yakni pewaris tidak meninggalkan anak dan ayah |
+| Ayat | Lafaz pembuka | Pokok yang dijelaskan |
+|---|---|---|
+| An-Nisa’ 11 | يُوصِيكُمُ ٱللَّهُ فِىٓ أَوْلَـٰدِكُمْ | Anak dan orang tua |
+| An-Nisa’ 12 | وَلَكُمْ نِصْفُ مَا تَرَكَ أَزْوَٰجُكُمْ | Suami, istri, dan saudara seibu |
+| An-Nisa’ 176 | يَسْتَفْتُونَكَ قُلِ ٱللَّهُ يُفْتِيكُمْ فِى ٱلْكَلَـٰلَةِ | Saudara kandung atau sebapak dalam keadaan [[kalalah]], yakni pewaris tidak meninggalkan anak dan ayah |
 
-Saudara pada ayat 12 adalah saudara seibu. Ia perlu dibedakan dari saudara kandung atau sebapak pada ayat 176 karena ketentuan bagiannya berbeda. Rincian syarat dan bagian mereka akan dipelajari dalam [[>3-4-saudara-saudari]].
+```ingat
+judul: Cara mengingat tiga ayat
+- 11 | anak dan orang tua
+- 12 | pasangan dan saudara seibu
+- 176 | saudara kandung atau sebapak saat kalalah
+```
 
-Misalnya, kasus pembuka memuat istri dan anak laki-laki. Kehadiran anak memengaruhi bagian istri, lalu anak laki-laki mengambil sisa. Bagian istri dalam contoh itu adalah 1/8 karena almarhum mempunyai anak, sesuai An-Nisa’ 12. Angka 1/8 bukan bagian istri dalam semua keadaan; ada syarat yang perlu diperiksa sebelum menentukan bagiannya.
+Saudara pada ayat 12 adalah saudara **seibu**. Ia perlu dibedakan dari saudara kandung atau sebapak pada ayat 176 karena ketentuan bagiannya berbeda. Rinciannya ada di [[>3-4-saudara-saudari]].
 
-Selain ayat-ayat tersebut, ada hadits dasar yang menerangkan urutan pembagian: bagian pasti diberikan lebih dahulu kepada pemiliknya, kemudian sisanya diberikan kepada laki-laki terdekat. Inilah urutan yang terlihat pada contoh pembuka. Istri menerima 1/8 lebih dahulu, lalu anak laki-laki mengambil sisa 7/8. Cara mewarisi dengan mengambil sisa disebut *ashabah*, yang akan dibahas dalam [[>4-1-tiga-jenis-ashabah]]. Saat membuka langkah lengkap contoh di Lab, perhatikan urutan bagian pasti lalu sisa ini.
+```soal
+kode: K-1.1-4
+tingkat: dasar
+tanya: Seorang perempuan wafat meninggalkan suami. Ayat mana yang menjadi pokok bagian suami?
+- An-Nisa’ 11 | Belum tepat. Ayat 11 membahas anak dan orang tua.
+* An-Nisa’ 12 | Tepat. Ayat 12 membahas suami, istri, dan saudara seibu.
+- An-Nisa’ 176 | Belum tepat. Ayat 176 membahas saudara kandung atau sebapak saat kalalah.
+pembahasan: Pasangan (suami dan istri) dibahas dalam An-Nisa’ 12.
+rujukan: R01-2
+```
+
+### Bagian yang bergantung pada keadaan
+
+Kembali ke kasus pembuka. Bagian istri di sana 1/8 karena almarhum mempunyai anak, sesuai An-Nisa’ 12. Apakah istri selalu mendapat 1/8? Bandingkan dua keluarga di bawah ini, lalu cari satu hal yang berbeda.
+
+```peraga
+judul: Bandingkan dua keluarga
+pengantar: Harta sama besar. Yang berubah hanya ada atau tidaknya anak.
+pewaris: L
+tampil: kotak
+keadaan: Ada anak laki-laki
+ahli waris: ISTRI, ANAK_LK
+penjelasan: Istri mendapat 1/8, anak laki-laki mengambil sisanya.
+keadaan: Tidak ada anak
+ahli waris: ISTRI, SAUDARA_KANDUNG
+penjelasan: Tanpa anak, bagian istri naik menjadi 1/4. Sisanya diambil kakak laki-laki.
+```
+
+Sekarang baca kalimat ayatnya sendiri, lalu cocokkan dengan dua kotak di atas. Bagian kalimat mana yang menjadi keadaan pertama, dan mana yang kedua?
+
+```ayat
+sumber: An-Nisa’ 12 (potongan)
+arab: وَلَهُنَّ ٱلرُّبُعُ مِمَّا تَرَكْتُمْ إِن لَّمْ يَكُن لَّكُمْ وَلَدٌ ۚ فَإِن كَانَ لَكُمْ وَلَدٌ فَلَهُنَّ ٱلثُّمُنُ مِمَّا تَرَكْتُم
+arti: Para istri memperoleh seperempat harta yang kamu tinggalkan jika kamu tidak mempunyai anak. Jika kamu mempunyai anak, maka para istri memperoleh seperdelapan dari harta yang kamu tinggalkan.
+terjemah: Kemenag RI
+```
+
+Istri tidak selalu mendapat 1/8. Keadaan keluarganya perlu diperiksa dahulu. Coba ubah susunan keluarga berikut:
+
+```simulasi
+judul: Coba sendiri: siapa mendapat apa?
+pewaris: L
+pilihan: ISTRI, ANAK_LK, IBU, AYAH, SAUDARA_KANDUNG
+awal: ISTRI, ANAK_LK
+tampil: bagian
+```
+
+Hapus anak laki-laki, tambahkan ayah, lalu masukkan kembali anak laki-laki. Perhatikan bagian siapa yang berubah pada setiap langkah. Kamu belum perlu menghafal aturannya. Cukup perhatikan bahwa susunan keluarga memengaruhi hasil.
+
+### Bagian pasti dulu, baru sisa
+
+Selain ayat-ayat tersebut, ada hadits dasar yang menerangkan urutan pembagian:
+
+```cara-berpikir
+judul: Urutan yang diajarkan hadits
+Siapa yang punya bagian pasti? -> berikan bagian itu lebih dahulu kepada pemiliknya
+Masih ada sisa harta? -> berikan kepada laki-laki terdekat
+```
+
+```ayat
+sumber: Hadits Ibnu ‘Abbas (al-Bukhari dan Muslim)
+arab: أَلْحِقُوا الْفَرَائِضَ بِأَهْلِهَا، فَمَا بَقِيَ فَهْوَ لأَوْلَى رَجُلٍ ذَكَرٍ
+arti: Berikanlah bagian-bagian pasti kepada pemiliknya. Apa yang tersisa, untuk laki-laki yang paling dekat.
+```
+
+Inilah yang terjadi pada kasus pembuka. Istri menerima 1/8 lebih dahulu, lalu anak laki-laki mengambil sisa 7/8. Cara mewarisi dengan mengambil sisa disebut *ashabah*, yang dibahas dalam [[>4-1-tiga-jenis-ashabah]]. Saat membuka langkah lengkap contoh di Lab, perhatikan urutan ini.
 
 ```dasar
 Tiga ayat pokok bagian pasti adalah An-Nisa 11, 12, dan 176. Hadits al-Bukhari 6732 dan Muslim 1615 memerintahkan agar bagian pasti diberikan kepada pemiliknya, lalu sisa kepada laki-laki terdekat.
@@ -71,9 +168,17 @@ rujukan: R01-2, R01-3
 
 ## Hukum mempelajari faraidh
 
-Aturan pembagian tadi perlu dipahami agar setiap ahli waris menerima haknya. Karena itu, belajar faraidh bukan hanya berlatih menghitung, tetapi juga memahami kaidah waris. Hukum mempelajarinya adalah *fardhu kifayah*.
+```tebak
+tanya: Bayangkan dalam keluarga besarmu tidak ada satu orang pun yang paham faraidh. Ketika ada yang wafat, apa yang kemungkinan terjadi?
+jawab: Harta dibagi menurut perkiraan atau kesepakatan seadanya, seperti usul "bagi dua" tadi, dan ada ahli waris yang tidak menerima haknya. Karena itulah ilmu ini harus ada yang menguasai.
+```
 
+Aturan pembagian tadi perlu dipahami agar setiap ahli waris menerima haknya. Karena itu, hukum mempelajari faraidh adalah *fardhu kifayah*.
+
+```lipat
+judul: Bagaimana dengan riwayat “Pelajarilah faraidh”?
 Riwayat “Pelajarilah faraidh dan ajarkanlah” sering disebut ketika membahas hukum mempelajarinya. Riwayat dari Abu Hurairah dalam Ibnu Majah nomor 2719 ini berstatus lemah, atau *dha'if*. Riwayat tersebut hanya menjadi penguat, bukan satu-satunya dasar hukum mempelajari faraidh.
+```
 
 ```dasar
 Hukum mempelajari faraidh adalah *fardhu kifayah*. Riwayat Ibnu Majah 2719 tentang mempelajari dan mengajarkan faraidh berstatus lemah, sehingga hanya menjadi penguat hukum tersebut.
@@ -89,15 +194,15 @@ kode: K-1.1-1
 tingkat: dasar
 tanya: Apa tujuan ilmu faraidh dalam pembagian warisan?
 - Menentukan harga setiap barang peninggalan | Belum tepat. Harga barang bukan pokok ilmu faraidh.
-* Menyampaikan setiap ahli waris kepada haknya dari tirkah | Tepat. Itulah buah pembahasan faraidh ([[#2]]).
+* Memberikan hak setiap ahli waris dari tirkah | Tepat. Itulah tujuan ilmu faraidh ([[#2]]).
 - Membagi harta sama rata kepada semua keluarga | Belum tepat. Bagian ahli waris ditentukan oleh kaidahnya, bukan selalu sama rata.
-pembahasan: Faraidh menghubungkan ahli waris yang berhak dengan bagiannya dari tirkah.
+pembahasan: Faraidh membantu menentukan ahli waris yang berhak dan bagian masing-masing dari tirkah.
 rujukan: R01-8
 ```
 
 ```soal
 kode: K-1.1-2
-tingkat: dasar
+tingkat: menengah
 tanya: Dalam kasus pembuka, seseorang mengusulkan agar istri dan anak laki-laki langsung diberi masing-masing setengah. Apa yang perlu diluruskan?
 - Usul itu benar karena ahli warisnya hanya dua orang | Belum tepat. Jumlah orang saja tidak menentukan bagian; istri memiliki bagian pasti ([[#3]]).
 * Bagian pasti istri diberikan lebih dahulu, lalu anak laki-laki mengambil sisa | Tepat. Urutan ini mengikuti hadits tentang bagian pasti dan sisa.
@@ -106,12 +211,28 @@ pembahasan: Pada contoh ini, istri mendapat 1/8 dan anak laki-laki mengambil sis
 rujukan: R01-2, R01-3
 ```
 
+```soal
+kode: K-1.1-5
+tingkat: sulit
+tanya: Budi menulis di catatannya: "Istri selalu mendapat 1/8." Bagaimana kamu menilai catatan itu?
+- Benar, karena An-Nisa’ 12 menyebut 1/8 untuk istri | Belum tepat. Ayat itu menyebut 1/8 ketika ada anak; tanpa anak bagiannya lain ([[#3]]).
+* Kurang lengkap: 1/8 berlaku ketika almarhum punya anak, tanpa anak istri mendapat 1/4 | Tepat. Peraga dua keluarga memperlihatkan perubahan ini.
+- Salah, istri selalu mendapat 1/4 | Belum tepat. 1/4 hanya berlaku ketika tidak ada anak.
+pembahasan: Bagian pasti melekat pada keadaan keluarga. Sebelum menulis angka, periksa dulu syaratnya.
+rujukan: R01-2
+```
+
 ## Ringkasnya
 
 Ilmu faraidh membantu menentukan siapa yang berhak menerima warisan dan menghitung bagiannya dari tirkah.
 
-- Dasar utamanya mencakup An-Nisa 11, 12, dan 176 serta hadits tentang sisa bagi laki-laki terdekat.
-- Tujuannya bukan membagi secara perkiraan, melainkan menerapkan urutan kaidah pada data yang lengkap.
+- Dasar utamanya An-Nisa 11, 12, dan 176 serta hadits: bagian pasti dulu, sisa untuk laki-laki terdekat.
+- Bagian seseorang bergantung pada susunan keluarga, jadi selalu periksa keadaannya sebelum menulis angka.
 - Hukum mempelajari faraidh adalah *fardhu kifayah*.
+
+```tebak
+tanya: Coba jelaskan ke adik atau temanmu dalam tiga kalimat: kenapa harta Pak Rahmat tidak dibagi dua sama besar? Ucapkan atau tulis dulu, baru buka contohnya.
+jawab: Contoh: "Istri punya bagian pasti dari Al-Qur'an, yaitu 1/8 karena ada anak. Bagian pasti diberikan dulu. Sisanya, 7/8, untuk anak laki-laki sebagai laki-laki terdekat."
+```
 
 Sebelum menentukan siapa yang mewarisi, kita perlu memastikan harta yang siap dibagi; hal itulah yang dibahas dalam [[>1-2-harta-dibereskan-dulu]].

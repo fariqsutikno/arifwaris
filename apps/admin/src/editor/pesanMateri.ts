@@ -7,7 +7,7 @@ import { labelKunci } from './kasus';
 /** Nama blok seperti yang dikenal penulis, kunci = nama di pagar ```nama. */
 export const NAMA_BLOK: Record<string, string> = {
   alur: 'alur', 'cara-berpikir': 'cara berpikir', kasus: 'studi kasus', 'kasus-berkas': 'studi kasus dari berkas', peraga: 'peraga',
-  bandingan: 'bandingan', simulasi: 'simulasi', peta: 'peta bab', ingat: 'cara mengingat', dasar: 'sumber', tebak: 'tebak',
+  bandingan: 'bandingan', simulasi: 'simulasi', peta: 'peta bab', ingat: 'cara mengingat', dasar: 'sumber', tebak: 'tebak', ayat: 'ayat atau hadits',
   lipat: 'bagian lipat', matriks: 'matriks', video: 'video', soal: 'soal',
 };
 

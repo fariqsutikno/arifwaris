@@ -1,0 +1,81 @@
+{
+  "versi": 4,
+  "jenisKasus": "latihan",
+  "graf": {
+    "idPewaris": "D",
+    "orang": {
+      "D": {
+        "id": "D",
+        "jenisKelamin": "L",
+        "statusHidup": "wafat",
+        "agama": "islam",
+        "idAyah": "A",
+        "idIbu": "I"
+      },
+      "A": {
+        "id": "A",
+        "jenisKelamin": "L",
+        "statusHidup": "hidup",
+        "agama": "islam"
+      },
+      "I": {
+        "id": "I",
+        "jenisKelamin": "P",
+        "statusHidup": "wafat",
+        "agama": "islam"
+      },
+      "W": {
+        "id": "W",
+        "jenisKelamin": "P",
+        "statusHidup": "wafat",
+        "agama": "islam"
+      },
+      "Y": {
+        "id": "Y",
+        "jenisKelamin": "L",
+        "statusHidup": "wafat",
+        "agama": "islam"
+      },
+      "B1": {
+        "id": "B1",
+        "jenisKelamin": "P",
+        "statusHidup": "hidup",
+        "agama": "islam",
+        "idAyah": "D"
+      },
+      "B2": {
+        "id": "B2",
+        "jenisKelamin": "P",
+        "statusHidup": "hidup",
+        "agama": "islam",
+        "idAyah": "D"
+      },
+      "S": {
+        "id": "S",
+        "jenisKelamin": "L",
+        "statusHidup": "wafat",
+        "agama": "islam",
+        "idAyah": "D"
+      },
+      "K": {
+        "id": "K",
+        "jenisKelamin": "L",
+        "statusHidup": "hidup",
+        "agama": "islam",
+        "khuntsa": "diharapkanJelas",
+        "idAyah": "S"
+      }
+    },
+    "pernikahan": []
+  },
+  "tirkah": {
+    "kotor": "72000000",
+    "tajhiz": "0",
+    "hutang": "0",
+    "wasiat": "0"
+  },
+  "satuanPembulatan": "1",
+  "urutanWafat": [],
+  "madzhab": "syafii",
+  "pilihanJanin": "hitungSekarang"
+}

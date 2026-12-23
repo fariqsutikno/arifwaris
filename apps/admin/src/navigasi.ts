@@ -19,13 +19,13 @@ export const MENU_PORTAL: readonly Menu[] = [
   { kunci: 'faq', label: 'FAQ', grup: 'Tanya jawab', ikon: CircleHelp, isi: ['faq'] },
   { kunci: 'pustaka', label: 'Kitab & syahid', grup: 'Pustaka', ikon: Library, isi: ['kitab', 'syahid'] },
   { kunci: 'kamus', label: 'Glosarium & ahwal', grup: 'Pustaka', ikon: BookOpen, isi: ['glosarium_ar', 'ahwal'] },
-  { kunci: 'aplikasi', label: 'Teks aplikasi', grup: 'Aplikasi', ikon: AppWindow, isi: ['layar', 'penjelasan', 'cheatsheet'] },
+  { kunci: 'aplikasi', label: 'Teks aplikasi', grup: 'Aplikasi', ikon: AppWindow, isi: ['layar', 'penjelasan', 'cheatsheet', 'panduan_fitur'] },
 ];
 
 export const LABEL_ISI: Record<IsiMenu, string> = {
   modul: 'Modul', materi: 'Materi', soal_kuis: 'Soal kuis', soal_hitung: 'Soal hitung', tanya_jawab: 'Kasus tanya jawab',
   faq: 'FAQ', kitab: 'Kitab', syahid: 'Syahid', glosarium_ar: 'Glosarium', ahwal: 'Ahwal', teks_edukasi: 'Teks aplikasi',
-  cheatsheet: 'Cheatsheet', layar: 'Teks aplikasi', penjelasan: 'Penjelasan hasil',
+  cheatsheet: 'Cheatsheet', panduan_fitur: 'Panduan fitur (untuk AMIN)', layar: 'Teks aplikasi', penjelasan: 'Penjelasan hasil',
 };
 
 export const menuDari = (kunci: string): Menu | undefined => MENU_PORTAL.find(menu => menu.kunci === kunci);

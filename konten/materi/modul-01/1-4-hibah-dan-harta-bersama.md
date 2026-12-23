@@ -19,7 +19,12 @@ hasil: harta milik pewaris yang benar-benar dapat masuk ke tahap pembagian waris
 
 ## Harta mana yang benar-benar boleh dibagi?
 
-Pak Rahmat wafat meninggalkan istri dan seorang anak laki-laki. Beberapa tahun sebelumnya, ketika sehat, ia telah menyerahkan motor sebagai pemberian kepada anaknya. Di rekening usahanya juga ada modal milik istrinya. Apakah motor dan seluruh saldo rekening itu dapat dibagi sebagai warisan?
+Pak Rahmat wafat meninggalkan istri dan seorang anak laki-laki. Beberapa tahun sebelumnya, ketika sehat, ia telah menyerahkan motor sebagai pemberian kepada anaknya. Di rekening usahanya juga ada modal milik istrinya.
+
+```tebak
+tanya: Apakah motor di rumah anaknya dan seluruh saldo rekening usaha termasuk harta warisan Pak Rahmat?
+jawab: Tidak. Motor sudah menjadi milik anak sejak diserahkan, sedangkan modal istri tetap milik istri. Keduanya dipisahkan dahulu sebelum menghitung harta Pak Rahmat.
+```
 
 Pada [[>1-3-peta-besar]], kita sudah mengikuti pembagian dari harta bersih sampai rupiah. Sekarang kita kembali ke pertanyaan sebelum hitungan itu dimulai: **harta siapa yang sedang dihitung?** Urutan biaya, hutang, dan wasiat pada [[>1-2-harta-dibereskan-dulu]] baru diterapkan setelah harta milik pewaris jelas.
 
@@ -30,20 +35,37 @@ pewaris: L
 ahli waris: ISTRI, ANAK_LK
 harta: 120.000.000
 harapan: ISTRI 1, ANAK_LK 7; ashl 8
-keterangan: ISTRI Hanya harta milik pewaris yang dihitung sebagai tirkah.
+keterangan: ISTRI menerima warisan dari harta milik suaminya saja; modalnya sendiri sudah dipisahkan.
 ```
 
 Istri menerima Rp15.000.000 dari warisan dan anak laki-laki menerima Rp105.000.000. Jumlah itu berasal dari harta bersih Rp120.000.000. Motor yang sudah menjadi milik anak dan modal milik istri tidak ikut dibagi. Kita akan melihat mengapa keduanya perlu dipisahkan.
 
+```video
+menyusul: Video 3 menit bernarasi: petugas mendata rumah almarhum, menempelkan label "milik anak", "milik istri", dan "milik almarhum" pada barang-barang, lalu hanya tumpukan terakhir yang dibagi.
+```
+
 ## Kapan pemberian semasa hidup menjadi hibah?
 
-Motor dalam contoh tadi diberikan tanpa meminta bayaran ketika Pak Rahmat masih hidup. Pemberian yang memindahkan hak milik tanpa imbalan semasa hidup disebut *hibah*. Seseorang belum cukup hanya berkata akan memberikan sesuatu kepada anaknya. Hibah baru berlaku dan mengikat, atau *lazim*, dengan *qabdh*, yaitu serah terima. Sebelum serah terima, barang belum menjadi milik penerima.
+Motor dalam contoh tadi diberikan tanpa meminta bayaran ketika Pak Rahmat masih hidup. Pemberian tanpa imbalan yang memindahkan hak milik semasa hidup disebut *hibah*. Ucapan bahwa seseorang akan memberi sesuatu kepada anaknya belum cukup. Hibah baru berlaku dan mengikat, atau *lazim*, dengan *qabdh*, yaitu serah terima. Sebelum serah terima, barang belum menjadi milik penerima.
 
 Setelah diterima, barang menjadi milik penerima dan tidak lagi masuk ke [[tirkah]], yaitu harta dan hak yang ditinggalkan pemberi ketika wafat.
 
-Kembali ke motor pada gambaran pembuka. Jika ayah hanya pernah mengatakan, “Motor ini nanti untukmu,” tetapi motor belum diserahkan, kedudukannya belum sama dengan hibah yang telah berlaku. Sebaliknya, jika motor sudah diserahkan dan anak menguasainya sebagai penerima, keluarga tidak menghitungnya lagi sebagai harta ayah ketika beliau wafat. Pertanyaan tentang qabdh inilah yang membedakan dua keadaan yang sekilas tampak sama.
+```tebak
+tanya: Seorang ayah pernah berkata, “Motor ini nanti untukmu,” tetapi motornya tetap di garasi ayah sampai beliau wafat. Masuk tirkah atau tidak?
+jawab: Masuk tirkah. Motor belum diserahkan, jadi belum menjadi milik anak; kedudukannya belum sama dengan hibah yang telah berlaku. Kalau motor sudah diserahkan dan anak menguasainya sebagai penerima, barulah keluarga tidak menghitungnya lagi sebagai harta ayah.
+```
 
-Hibah berbeda dari *wasiat*, yaitu pemberian yang digantungkan pada kematian. Sebaliknya, hibah, hadiah, dan sedekah memindahkan milik ketika pemberi masih hidup. Ketentuan jumlah dan penerima wasiat dijelaskan dalam [[>1-2-harta-dibereskan-dulu]]. Karena itu, jangan memakai kata “hibah” untuk semua pemberian keluarga tanpa melihat kapan hak milik berpindah. Waktu berpindahnya hak menentukan apakah sesuatu masuk ke tahap tirkah atau tidak.
+Pertanyaan tentang qabdh inilah yang membedakan dua keadaan yang sekilas tampak sama.
+
+Hibah berbeda dari *wasiat*, yaitu pemberian yang berlaku setelah pemberi wafat. Hibah, hadiah, dan sedekah memindahkan hak milik ketika pemberi masih hidup. Bandingkan keduanya:
+
+| | Hibah | Wasiat |
+|---|---|---|
+| Kapan milik berpindah? | Semasa hidup, setelah serah terima | Setelah pemberi wafat |
+| Masuk tirkah? | Tidak, sudah milik penerima | Ya, ditunaikan dari tirkah |
+| Dibatasi 1/3? | Tidak, kecuali diberikan saat sakit maut | Ya, 1/3 sisa setelah hutang ([[>1-2-harta-dibereskan-dulu]]) |
+
+Saat memeriksa pemberian dalam keluarga, perhatikan kapan hak miliknya berpindah. Waktu perpindahan itu menentukan apakah barang tersebut masuk tirkah.
 
 ```dasar
 Hibah adalah pemindahan milik tanpa imbalan semasa hidup dan baru lazim dengan qabdh. Wasiat digantungkan pada kematian, sedangkan hibah merupakan pemindahan milik tunai.
@@ -52,15 +74,24 @@ rujukan: R01-10
 
 ## Apakah anak harus mendapat hibah yang sama?
 
-Pertanyaan berikutnya sering muncul ketika orang tua memberi kepada satu anak lebih banyak daripada yang lain. Menurut madzhab Syafi'i, orang tua sepatutnya berlaku adil dalam pemberian. Melebihkan salah satu anak hukumnya *makruh*, yaitu perbuatan yang sepatutnya ditinggalkan, tetapi hibahnya tetap sah. Pendapat yang lebih kuat dalam madzhab Syafi'i menyamakan anak laki-laki dan perempuan dalam hibah.
+Bagaimana jika orang tua memberi satu anak lebih banyak daripada anak yang lain? Menurut madzhab Syafi'i, orang tua sepatutnya berlaku adil dalam pemberian. Melebihkan salah satu anak hukumnya *makruh*, yaitu perbuatan yang sepatutnya ditinggalkan, tetapi hibahnya tetap sah. Pendapat yang lebih kuat dalam madzhab Syafi'i menyamakan anak laki-laki dan perempuan dalam hibah.
 
 Misalnya, seorang ayah yang sehat hendak memberi uang kepada seorang anak laki-laki dan seorang anak perempuan. Menurut pendapat Syafi'i yang lebih kuat, jumlah pemberian keduanya sama. Ada pendapat kedua dalam madzhab Syafi'i yang memakai perbandingan 2:1. Ketentuan menyamakan pemberian ini juga berlaku bagi ibu, kakek, dan nenek.
 
-Kaidah ini berbeda dari pembagian waris. Dalam waris, bagian ditentukan setelah pewaris wafat dan mengikuti susunan ahli waris pada saat itu. Dalam hibah, orang tua masih hidup dan sedang memindahkan miliknya. Karena itu, jangan mengambil perbandingan pembagian waris lalu langsung memakainya untuk menilai hibah.
+```tebak
+tanya: Dalam waris, anak laki-laki mendapat dua kali anak perempuan. Mengapa dalam hibah pendapat Syafi'i yang lebih kuat justru menyamakan keduanya?
+jawab: Karena keduanya kejadian yang berbeda. Dalam waris, bagian ditentukan setelah pewaris wafat dan mengikuti susunan ahli waris pada saat itu. Dalam hibah, orang tua masih hidup dan sedang memindahkan miliknya. Jadi perbandingan waris tidak bisa langsung dipakai untuk menilai hibah.
+```
 
 Contoh ayah tadi terjadi ketika ia sehat. Jika pemberian dilakukan saat sakit menjelang wafat, atau *sakit maut*, ada ketentuan lain: hibah dan seluruh *tabarru'*, yaitu pemberian tanpa imbalan, diperhitungkan dari 1/3 seperti wasiat.
 
-Misalnya, seseorang menyerahkan uang sebagai hibah ketika sakit maut. Jangan langsung memperlakukannya seperti motor Pak Rahmat yang diberikan ketika sehat; pemberian uang itu perlu diperiksa dalam batas 1/3. Karena itu, periksa kapan pemberian dilakukan dan apakah hartanya sudah diserahkan.
+Misalnya, seseorang menyerahkan uang sebagai hibah ketika sakit maut. Jangan langsung memperlakukannya seperti motor Pak Rahmat yang diberikan ketika sehat; pemberian uang itu perlu diperiksa dalam batas 1/3. Ada dua hal yang perlu diperiksa: **kapan** pemberian dilakukan dan apakah sudah diserahkan. Bandingkan keadaannya dalam tabel ini:
+
+```matriks
+kolom: Sudah diserahkan | Belum diserahkan
+Diberikan saat sehat | **Milik penerima**, keluar dari tirkah | **Masih milik pemberi**, masuk tirkah
+Diberikan saat sakit maut | **Diperhitungkan dari 1/3**, seperti wasiat | **Masih milik pemberi**, belum menjadi hibah yang berlaku
+```
 
 ```dasar
 Menurut madzhab Syafi'i, menyamakan hibah antaranak sepatutnya dilakukan; melebihkan makruh tetapi hibah tetap sah. Hibah dan tabarru' orang sakit maut diperhitungkan dari sepertiga.
@@ -69,17 +100,42 @@ rujukan: R01-11, R01-12
 
 ## Apakah nikah membuat harta otomatis bercampur?
 
-Selain hibah yang sudah berpindah milik, ada harta pasangan yang perlu dipisahkan. Akad nikah tidak dengan sendirinya mencampurkan harta suami dan istri. Tanggungan harta keduanya terpisah, dan harta yang diperoleh istri selama pernikahan adalah miliknya. Jadi, kita tidak boleh memulai dengan anggapan bahwa seluruh harta yang ada selama perkawinan pasti milik suami, atau pasti milik bersama dengan porsi setengah-setengah.
+Selain hibah yang sudah berpindah milik, ada harta pasangan yang perlu dipisahkan.
+
+```tebak
+tanya: Banyak orang mengira semua harta selama menikah otomatis dibagi dua dulu, separuh untuk istri, baru sisanya diwariskan. Menurutmu, benar begitu?
+jawab: Tidak. Akad nikah tidak dengan sendirinya mencampurkan harta suami dan istri. Yang dipisahkan hanya bagian yang memang milik istri, sesuai kesepakatan, bukti, dan sumbangannya.
+```
+
+Akad nikah tidak dengan sendirinya mencampurkan harta suami dan istri. Tanggungan harta suami dan istri terpisah. Harta yang diperoleh istri selama pernikahan adalah miliknya. Jadi, kita tidak boleh memulai dengan anggapan bahwa seluruh harta yang ada selama perkawinan pasti milik suami, atau pasti milik bersama dengan porsi setengah-setengah.
 
 Lalu bagaimana jika suami dan istri menggabungkan uang untuk usaha atau membeli rumah? Mereka melihat kesepakatan yang dibuat, bukti kepemilikan, dan sumbangan masing-masing. Jika mereka bersengketa tanpa kesepakatan dan bukti, alat bukti syar'i dipakai untuk menentukan sumbangan serta besar hak masing-masing. Barulah bagian yang memang milik pewaris dapat masuk ke tirkah.
 
-Pada kasus pembuka, modal istri pada rekening usaha perlu dipisahkan sebelum harta suami dihitung. Setelah bagian milik istri keluar, sisa milik suami mengikuti urutan hak atas tirkah yang telah dibahas pada [[>1-2-harta-dibereskan-dulu]]. Hanya sesudah itu istri hadir lagi sebagai ahli waris dan menerima bagiannya sebagai istri. Dua kedudukan itu perlu dipisahkan: ia dapat lebih dahulu memiliki harta sendiri, lalu juga mewarisi dari suaminya.
+Pada kasus pembuka, modal istri pada rekening usaha perlu dipisahkan sebelum harta suami dihitung. Setelah bagian milik istri keluar, sisa milik suami mengikuti urutan hak atas tirkah yang telah dibahas pada [[>1-2-harta-dibereskan-dulu]]. Hanya sesudah itu istri hadir lagi sebagai ahli waris dan menerima bagiannya sebagai istri. Kedua hak itu berbeda: istri dapat memiliki harta sendiri dan juga menerima warisan dari suaminya.
 
-Penjelasan harta pasangan ini bersumber dari keputusan lembaga fatwa modern. Keputusan itu membedakan beberapa bentuk sumbangan istri. Modal usaha dan uang untuk membeli tanah, mobil, atau perabot menjadi dasar hak sesuai harta yang ia sumbangkan. Jika terjadi sengketa, penyelesaiannya melalui pengadilan atau pihak penengah.
+Penjelasan harta pasangan ini bersumber dari keputusan lembaga fatwa modern. Keputusan itu membedakan beberapa bentuk sumbangan istri:
 
-Kerja istri dalam usaha suami berbeda dari belanja rumah tangga. Jika istri bekerja atau mengelola usaha suami, periksa apakah pekerjaan seperti itu lazim diberi upah. Bila upahnya belum ditentukan, ia berhak atas *ujrah mitsl*, yaitu upah yang wajar untuk pekerjaan sejenis. Misalnya, istri mengelola toko suaminya dalam pekerjaan yang lazim dibayar, tetapi mereka belum menentukan upah. Hak upahnya perlu diperiksa, bukan langsung dianggap tidak ada.
+| Sumbangan istri | Akibatnya | Contoh |
+|---|---|---|
+| Modal usaha atau uang untuk membeli barang | Hak sesuai harta yang ia sumbangkan | Modal toko, uang muka tanah, mobil, perabot |
+| Kerja di usaha suami yang lazim diberi upah | Hak *ujrah mitsl*, upah wajar untuk pekerjaan sejenis, bila upahnya belum ditentukan | Mengelola toko suami |
+| Belanja harian yang lazim habis, atau layanan rumah tangga yang lazim | Tidak menimbulkan hak penggantian dan bukan hutang suami | Membeli makanan sehari-hari |
 
-Sebaliknya, pengeluaran untuk konsumsi harian yang lazim habis tidak menimbulkan hak penggantian. Misalnya, uang istri yang dipakai membeli makanan sehari-hari tidak diperlakukan seperti modal yang ia masukkan ke usaha suami. Layanan rumah tangga yang lazim dilakukan istri juga bukan hutang suami.
+```soal
+kode: K-1.4-4
+tingkat: menengah
+tanya: Selama menikah, Bu Sari (1) membayar uang muka mobil keluarga dari tabungannya, (2) belanja sayur setiap hari dengan uangnya sendiri, dan (3) menjaga toko suaminya tanpa upah yang disepakati, pekerjaan yang biasanya dibayar. Mana yang perlu diperiksa sebagai hak Bu Sari sebelum harta suaminya dibagi?
+- Hanya (2), karena paling sering dikeluarkan | Belum tepat. Belanja harian yang lazim habis tidak menimbulkan hak penggantian ([[#4]]).
+* (1) dan (3) | Tepat. Uang muka mobil adalah sumbangan harta, dan menjaga toko yang lazim dibayar menimbulkan hak upah wajar.
+- Semuanya, karena semua uangnya sendiri | Belum tepat. Belanja harian berbeda dari modal atau pembelian barang.
+pembahasan: Sumbangan berupa modal atau pembelian barang dan kerja yang lazim diupah perlu diperiksa sebagai hak istri. Konsumsi harian tidak.
+rujukan: R19-5
+```
+
+```lipat
+judul: Kalau suami dan istri bersengketa
+Jika terjadi sengketa tanpa kesepakatan dan bukti, alat bukti syar'i dipakai untuk menentukan sumbangan serta besar hak masing-masing. Penyelesaiannya melalui pengadilan atau pihak penengah.
+```
 
 ```dasar
 Keputusan Lajnah al-Ijtihad wa al-Fatwa tahun 1444 H memisahkan tanggungan harta suami dan istri serta membedakan hak atas modal, pembelian barang, pekerjaan berupah, dan kebutuhan harian. Ini keputusan lembaga fatwa modern, bukan nukilan madzhab klasik.
@@ -95,6 +151,11 @@ Saat membuka Lab dari tabel pembuka, perhatikan bahwa angka masukannya sudah ber
 > **Kesalahan yang sering terjadi** Jangan menyebut hibah yang sudah diserahterimakan sebagai warisan. Jangan pula menganggap semua harta selama pernikahan otomatis milik bersama atau otomatis dibagi separuh sebelum faraidh.
 
 ## Apa yang perlu diperiksa sebelum melanjutkan?
+
+```tebak
+tanya: Sebelum membaca daftar di bawah, coba susun sendiri: pertanyaan apa saja yang akan kamu ajukan pada setiap barang di rumah almarhum sebelum menulisnya sebagai tirkah?
+jawab: Sudah dihibahkan dan diserahkan semasa hidup? Milik pasangan atau hasil usaha bersama? Kalau bukan keduanya, barulah barang itu milik pewaris. Cocokkan dengan tiga pertanyaan di bawah.
+```
 
 Sebelum melanjutkan ke modul ahli waris, gunakan tiga pertanyaan ini pada setiap harta yang tampak dalam daftar peninggalan.
 
@@ -137,6 +198,17 @@ tanya: Dalam rekening usaha almarhum ada modal milik istrinya yang sudah jelas m
 * Pisahkan modal milik istri, lalu periksa hak atas harta milik almarhum | Tepat. Bagian istri sebagai pemilik modal berbeda dari bagian warisnya.
 - Berikan tepat setengah saldo kepada istri tanpa melihat kepemilikan | Belum tepat. Pernikahan tidak membuat saldo otomatis menjadi milik bersama separuh-separuh ([[#4]]).
 pembahasan: Harta pasangan dipisahkan menurut kepemilikan atau kesepakatan. Harta milik pewaris kemudian mengikuti urutan hak atas tirkah sebelum dibagi.
+rujukan: R19-5, R01-1
+```
+
+```soal
+kode: K-1.4-5
+tingkat: sulit
+tanya: Seorang kerabat berkata, "Modal Bu Sari di toko sudah dikembalikan kepadanya. Jadi ia tidak perlu mendapat warisan lagi dari suaminya." Bagaimana kamu menilainya?
+- Benar, karena istri sudah mendapat bagian dari harta itu | Belum tepat. Modal yang dikembalikan adalah miliknya sendiri, bukan warisan ([[#4]]).
+* Keliru: istri punya dua kedudukan, sebagai pemilik modal dan sebagai ahli waris | Tepat. Setelah miliknya dipisahkan, ia tetap mewarisi dari harta bersih suaminya.
+- Benar, asalkan modalnya lebih dari bagian warisnya | Belum tepat. Besar modal tidak memengaruhi hak waris istri.
+pembahasan: Memisahkan harta milik istri dan memberinya warisan adalah dua langkah berbeda. Yang pertama mengembalikan miliknya, yang kedua memberinya bagian sebagai ahli waris.
 rujukan: R19-5, R01-1
 ```
 

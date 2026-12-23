@@ -22,7 +22,7 @@ import { Bagikan } from '../../ui/Bagikan';
 import { Ikon } from '../../ui/Ikon';
 import { Laci } from '../../ui/Laci';
 import { ambilBagian, BilahBaca, idBagian, nomorTampil, RailIsi, useBacaan } from './DaftarIsi';
-import { Alur, Bandingan, CaraBerpikir, Dasar, Ingat, Lipat, Matriks, Peta, Tebak } from './blok/BlokIsi';
+import { Alur, Ayat, Bandingan, CaraBerpikir, Dasar, Ingat, Lipat, Matriks, Peta, Tebak } from './blok/BlokIsi';
 import { labelKunci } from './blok/hitungContoh';
 import { Peraga } from './blok/Peraga';
 import { Simulasi } from './blok/Simulasi';
@@ -93,7 +93,8 @@ export function Materi({ slug }: { slug: string }) {
           {pelajaran.singgung && pelajaran.singgung.length > 0 && (
             <p className="singgung">{t('belajar.terkait')} <Sebaris isi={pelajaran.singgung.map((slugLain): Potongan => ({ jenis: 'tautanPelajaran', slug: slugLain }))} /></p>
           )}
-          {pelajaran.blok.map((blok, urutan) => <BlokMateri key={urutan} blok={blok} contoh={{ slug, indeks: urutan }} nomor={nomorJudul.get(urutan)} soal={nomorSoal.get(urutan)} />)}
+          {/* key memuat slug: tanpa itu centangan simulasi dan jawaban tebak terbawa ke pelajaran berikutnya */}
+          {pelajaran.blok.map((blok, urutan) => <BlokMateri key={`${pelajaran.slug}-${urutan}`} blok={blok} contoh={{ slug, indeks: urutan }} nomor={nomorJudul.get(urutan)} soal={nomorSoal.get(urutan)} />)}
         </article>
         <nav ref={ujung} className="navigasi-materi" aria-label={t('belajar.navigasi_pelajaran')}>
           <TautanNavigasi tujuan={sebelumnya} label={`${panahMundur()} ${t('belajar.sebelumnya')}`} />
@@ -192,8 +193,14 @@ export function BlokMateri({ blok, contoh, kasusSekarang, saatCoba, nomor, soal 
         </div>
       );
     case 'kasus': return <ContohDihitung blok={blok} contoh={contoh} kasusSekarang={kasusSekarang} saatCoba={saatCoba} />;
-    // Kasus berkas (munasakhat dan kasus belum pasti) belum punya sumber di aplikasi (menyusul); sementara tidak dirender.
-    case 'kasusBerkas': case 'videoMenyusul': return null;
+    case 'kasusBerkas': return (
+      <section className="contoh-materi">
+        {blok.judul && <h3>{blok.judul}</h3>}
+        {blok.cerita && <p><Sebaris isi={blok.cerita} /></p>}
+        {contoh && <a className="tautan-aksi" href={tautanContoh(contoh.slug, contoh.indeks)}>{t('belajar.lihat_langkah_lengkapnya_di_lab')}</a>}
+      </section>
+    );
+    case 'videoMenyusul': return null;
     case 'alur': return <Alur blok={blok} />;
     case 'caraBerpikir': return <CaraBerpikir blok={blok} />;
     case 'peraga': return <Peraga blok={blok} />;
@@ -203,6 +210,7 @@ export function BlokMateri({ blok, contoh, kasusSekarang, saatCoba, nomor, soal 
     case 'ingat': return <Ingat blok={blok} />;
     case 'dasar': return <Dasar blok={blok} />;
     case 'tebak': return <Tebak blok={blok} />;
+    case 'ayat': return <Ayat blok={blok} />;
     case 'lipat': return <Lipat blok={blok}>{blok.blok.map((isi, urutan) => <BlokMateri key={urutan} blok={isi} />)}</Lipat>;
     case 'matriks': return <Matriks blok={blok} />;
     case 'soal': return <KartuSoalKuis soal={blok.soal} label={t('umum.soal_nomor_dari_total', { nomor: soal?.nomor ?? 1, total: soal?.total ?? 1 })} />;

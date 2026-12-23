@@ -1,6 +1,8 @@
 # Orkestrasi konten Platform Waris
 
 ## Batas dan urutan gelombang
+
+**Arahan terbaru pemilik, 2026-12-01:** lengkapi seluruh materi sampai modul 15 terlebih dahulu. Materi baru berstatus **draf — belum divalidasi**; QA bahasa dan verifikasi fikih independen dilakukan kemudian satu per satu. Pengecekan format dan contoh hitung tetap dijalankan. Status lolos-QA yang sudah tercatat tetap dipertahankan; catatan tertunda 1-1 tidak dianggap terselesaikan. Arahan ini menggantikan kewajiban QA sebelum melanjutkan modul berikutnya.
 Materi modul 1 (pilot) → G-Pilot → materi modul 2–15 berurutan → soal per modul setelah materinya disetujui. Gelombang soal pertama ±30 soal → G-Soal. Pelajaran 15-4 terakhir; sumber docs/kb-khi/, tanpa hitungan KHI, bertanda "hukum positif, bukan fikih".
 
 Hanya konten/ boleh ditulis. Jangan membuka .env*, menjalankan impor/bank/pulihkan/ekspor, push atau merge main, reset --hard, clean, stash, force push, atau menghapus cabang. Fikih hanya dari docs/kb/. Orkestrator mengatur; Penulis, QA-1, QA-2 berkonteks bersih. QA paralel pada versi sama, maksimal 3 putaran; lolos = mesin 0 galat, 0 WAJIB terbuka, rasa setara contoh.
@@ -13,7 +15,7 @@ Satu cabang dan PR per modul: materi/modul-NN atau soal/modul-NN. Modul N dari c
 |---|---|---|---|---|
 | 1 | materi/modul-01 | [draft #69](https://github.com/fariqsutikno/arifwaris/pull/69) | 70 | 0 |
 | 2 | materi/modul-02 | [PR #75](https://github.com/fariqsutikno/arifwaris/pull/75) | 90 | 0 |
-| 3 | materi/modul-03 | belum | 80 | 0 |
+| 3 | materi/modul-03 | [PR #80](https://github.com/fariqsutikno/arifwaris/pull/80) | 80 | 0 |
 | 4 | materi/modul-04 | belum | 70 | 0 |
 | 5 | materi/modul-05 | belum | 90 | 0 |
 | 6 | materi/modul-06 | belum | 60 | 0 |
@@ -36,56 +38,56 @@ Draf ff19642 belum diperiksa dalam siklus ini.
 | 1-3-peta-besar | lolos-QA | 2 putaran; mesin 0 galat/0 peringatan; 0 WAJIB kedua QA, rasa setara contoh |
 | 1-4-hibah-dan-harta-bersama | lolos-QA | 2 putaran; kedua QA bersih, rasa setara contoh; R19-5 kini dikenali pemeriksa (fix 734b942); cek folder 0 galat |
 | 2-1-rukun-syarat-sebab | lolos-QA | commit a65fffc di materi/modul-02; 4 pemeriksaan QA-1 (10→7→4→0 temuan, 7→4→2→0 WAJIB), 3 QA-2 (1→0→1→0); mesin 0 galat; rasa setara contoh |
-| 2-2-penghalang-waris | belum | — |
-| 2-3-daftar-ahli-waris | belum | — |
-| 2-4-tiga-cara-mewarisi | belum | — |
-| 3-1-enam-bagian-pasti | belum | — |
-| 3-2-orang-tua-kakek-nenek | belum | — |
-| 3-3-anak-cucu-saudari | belum | — |
-| 3-4-saudara-saudari | belum | — |
-| 4-1-tiga-jenis-ashabah | belum | — |
-| 4-2-urutan-ashabah | belum | — |
-| 4-3-ayah-kakek-dan-wala | belum | — |
-| 5-1-hajb | belum | — |
-| 5-2-tabel-hajb | belum | — |
-| 6-1-ashlul-masalah | belum | — |
-| 6-2-aul | belum | — |
-| 6-3-radd | belum | — |
-| 7-1-empat-hubungan-bilangan | belum | — |
-| 7-2-tashih | belum | — |
-| 8-1-ke-rupiah | belum | — |
-| 8-2-takharuj | belum | — |
-| 8-3-satu-kasus-utuh | belum | — |
-| 9-1-umariyyatain | belum | — |
-| 9-2-musyarrakah | belum | — |
-| 10-1-kakek-dan-saudara | belum | — |
-| 10-2-kakek-bersama-furudh | belum | — |
-| 10-3-muaddah | belum | — |
-| 10-4-akdariyyah | belum | — |
-| 11-1-munasakhat | belum | — |
-| 11-2-keadaan-pertama | belum | — |
-| 11-3-keadaan-kedua | belum | — |
-| 11-4-keadaan-ketiga | belum | — |
-| 11-5-ikhtishar-dan-batas | belum | — |
-| 12-1-dzawil-arham | belum | — |
-| 12-2-tanzil | belum | — |
-| 12-3-arham-sabq-dan-dua-jalur | belum | — |
-| 12-4-arham-pasangan-dan-aul | belum | — |
-| 13-1-taqdir-dan-mauquf | belum | — |
-| 13-2-haml-syarat | belum | — |
-| 13-3-haml-bagian-ditahan | belum | — |
-| 13-4-haml-contoh | belum | — |
-| 14-1-mafqud-pewaris | belum | — |
-| 14-2-mafqud-ahli-waris | belum | — |
-| 14-3-khuntsa-jihah | belum | — |
-| 14-4-khuntsa-pola | belum | — |
-| 14-5-gharqa | belum | — |
-| 14-6-gharqa-hanbali | belum | — |
-| 14-7-gabungan-ketidakpastian | belum | — |
-| 15-1-murtad | belum | — |
-| 15-2-lian-dan-zina | belum | — |
-| 15-3-laqith | belum | — |
-| 15-4-fikih-dan-khi | belum | — |
+| 2-2-penghalang-waris | lolos-QA | commit b4cbdcc; QA-1 3 putaran (5→2→0), QA-2 2 (1→0); mesin 0 galat; rasa setara contoh |
+| 2-3-daftar-ahli-waris | lolos-QA | commit b4cbdcc; QA-1 2 putaran (4→0; 4 SARAN terbuka), QA-2 2 (0 WAJIB); mesin 0 galat; rasa setara contoh |
+| 2-4-tiga-cara-mewarisi | lolos-QA | commit 8ea61cf; QA-1 3 putaran (6→2→0), QA-2 3 (2→1→0); mesin 0 galat; rasa setara contoh |
+| 3-1-enam-bagian-pasti | lolos-QA | 3 putaran + 2 verifikasi terbatas; QA-1 12 temuan (5 WAJIB, semua tertutup), QA-2 8 (2 WAJIB); mesin 0 galat/0 peringatan; rasa setara contoh |
+| 3-2-orang-tua-kakek-nenek | lolos-QA | 3 putaran + 1 verifikasi penutup; QA-1 18 temuan (5 WAJIB, tertutup), QA-2 14 (3 WAJIB); mesin 0 galat/0 peringatan; rasa setara contoh; 2 SARAN terbuka (tabel ibu, frasa 'umariyyatain) |
+| 3-3-anak-cucu-saudari | lolos-QA | 3 putaran + 1 verifikasi penutup; QA-1 18 temuan (7 WAJIB), QA-2 8 (1 WAJIB); mesin 0 galat/0 peringatan; rasa setara contoh |
+| 3-4-saudara-saudari | lolos-QA | 3 putaran + 3 verifikasi terbatas; QA-1 14 temuan (6 WAJIB), QA-2 10 (4 WAJIB); mesin 0 galat/0 peringatan; rasa setara contoh |
+| 4-1-tiga-jenis-ashabah | draf — belum divalidasi | Isi tertulis; QA bahasa, verifikasi fikih, dan pendalaman ditunda sesuai arahan pemilik 2026-12-01 |
+| 4-2-urutan-ashabah | draf — belum divalidasi | Isi tertulis; QA bahasa, verifikasi fikih, dan pendalaman ditunda sesuai arahan pemilik 2026-12-01 |
+| 4-3-ayah-kakek-dan-wala | draf — belum divalidasi | Isi tertulis; QA bahasa, verifikasi fikih, dan pendalaman ditunda sesuai arahan pemilik 2026-12-01 |
+| 5-1-hajb | draf — belum divalidasi | Isi tertulis; QA bahasa, verifikasi fikih, dan pendalaman ditunda sesuai arahan pemilik 2026-12-01 |
+| 5-2-tabel-hajb | draf — belum divalidasi | Isi tertulis; QA bahasa, verifikasi fikih, dan pendalaman ditunda sesuai arahan pemilik 2026-12-01 |
+| 6-1-ashlul-masalah | draf — belum divalidasi | Isi tertulis; QA bahasa, verifikasi fikih, dan pendalaman ditunda sesuai arahan pemilik 2026-12-01 |
+| 6-2-aul | draf — belum divalidasi | Isi tertulis; QA bahasa, verifikasi fikih, dan pendalaman ditunda sesuai arahan pemilik 2026-12-01 |
+| 6-3-radd | draf — belum divalidasi | Isi tertulis; QA bahasa, verifikasi fikih, dan pendalaman ditunda sesuai arahan pemilik 2026-12-01 |
+| 7-1-empat-hubungan-bilangan | draf — belum divalidasi | Isi tertulis; QA bahasa, verifikasi fikih, dan pendalaman ditunda sesuai arahan pemilik 2026-12-01 |
+| 7-2-tashih | draf — belum divalidasi | Isi tertulis; QA bahasa, verifikasi fikih, dan pendalaman ditunda sesuai arahan pemilik 2026-12-01 |
+| 8-1-ke-rupiah | draf — belum divalidasi | Isi tertulis; QA bahasa, verifikasi fikih, dan pendalaman ditunda sesuai arahan pemilik 2026-12-01 |
+| 8-2-takharuj | draf — belum divalidasi | Isi tertulis; QA bahasa, verifikasi fikih, dan pendalaman ditunda sesuai arahan pemilik 2026-12-01 |
+| 8-3-satu-kasus-utuh | draf — belum divalidasi | Isi tertulis; QA bahasa, verifikasi fikih, dan pendalaman ditunda sesuai arahan pemilik 2026-12-01 |
+| 9-1-umariyyatain | draf — belum divalidasi | Isi tertulis; QA bahasa, verifikasi fikih, dan pendalaman ditunda sesuai arahan pemilik 2026-12-01 |
+| 9-2-musyarrakah | draf — belum divalidasi | Isi tertulis; QA bahasa, verifikasi fikih, dan pendalaman ditunda sesuai arahan pemilik 2026-12-01 |
+| 10-1-kakek-dan-saudara | draf — belum divalidasi | Isi tertulis; QA bahasa, verifikasi fikih, dan pendalaman ditunda sesuai arahan pemilik 2026-12-01 |
+| 10-2-kakek-bersama-furudh | draf — belum divalidasi | Isi tertulis; QA bahasa, verifikasi fikih, dan pendalaman ditunda sesuai arahan pemilik 2026-12-01 |
+| 10-3-muaddah | draf — belum divalidasi | Isi tertulis; QA bahasa, verifikasi fikih, dan pendalaman ditunda sesuai arahan pemilik 2026-12-01 |
+| 10-4-akdariyyah | draf — belum divalidasi | Isi tertulis; QA bahasa, verifikasi fikih, dan pendalaman ditunda sesuai arahan pemilik 2026-12-01 |
+| 11-1-munasakhat | draf — belum divalidasi | Isi tertulis; QA bahasa, verifikasi fikih, dan pendalaman ditunda sesuai arahan pemilik 2026-12-01 |
+| 11-2-keadaan-pertama | draf — belum divalidasi | Isi tertulis; QA bahasa, verifikasi fikih, dan pendalaman ditunda sesuai arahan pemilik 2026-12-01 |
+| 11-3-keadaan-kedua | draf — belum divalidasi | Isi tertulis; QA bahasa, verifikasi fikih, dan pendalaman ditunda sesuai arahan pemilik 2026-12-01 |
+| 11-4-keadaan-ketiga | draf — belum divalidasi | Isi tertulis; QA bahasa, verifikasi fikih, dan pendalaman ditunda sesuai arahan pemilik 2026-12-01 |
+| 11-5-ikhtishar-dan-batas | draf — belum divalidasi | Isi tertulis; QA bahasa, verifikasi fikih, dan pendalaman ditunda sesuai arahan pemilik 2026-12-01 |
+| 12-1-dzawil-arham | draf — belum divalidasi | Isi tertulis; QA bahasa, verifikasi fikih, dan pendalaman ditunda sesuai arahan pemilik 2026-12-01 |
+| 12-2-tanzil | draf — belum divalidasi | Isi tertulis; QA bahasa, verifikasi fikih, dan pendalaman ditunda sesuai arahan pemilik 2026-12-01 |
+| 12-3-arham-sabq-dan-dua-jalur | draf — belum divalidasi | Isi tertulis; QA bahasa, verifikasi fikih, dan pendalaman ditunda sesuai arahan pemilik 2026-12-01 |
+| 12-4-arham-pasangan-dan-aul | draf — belum divalidasi | Isi tertulis; QA bahasa, verifikasi fikih, dan pendalaman ditunda sesuai arahan pemilik 2026-12-01 |
+| 13-1-taqdir-dan-mauquf | draf — belum divalidasi | Isi tertulis; QA bahasa, verifikasi fikih, dan pendalaman ditunda sesuai arahan pemilik 2026-12-01 |
+| 13-2-haml-syarat | draf — belum divalidasi | Isi tertulis; QA bahasa, verifikasi fikih, dan pendalaman ditunda sesuai arahan pemilik 2026-12-01 |
+| 13-3-haml-bagian-ditahan | draf — belum divalidasi | Isi tertulis; QA bahasa, verifikasi fikih, dan pendalaman ditunda sesuai arahan pemilik 2026-12-01 |
+| 13-4-haml-contoh | draf — belum divalidasi | Isi tertulis; QA bahasa, verifikasi fikih, dan pendalaman ditunda sesuai arahan pemilik 2026-12-01 |
+| 14-1-mafqud-pewaris | draf — belum divalidasi | Isi tertulis; QA bahasa, verifikasi fikih, dan pendalaman ditunda sesuai arahan pemilik 2026-12-01 |
+| 14-2-mafqud-ahli-waris | draf — belum divalidasi | Isi tertulis; QA bahasa, verifikasi fikih, dan pendalaman ditunda sesuai arahan pemilik 2026-12-01 |
+| 14-3-khuntsa-jihah | draf — belum divalidasi | Isi tertulis; QA bahasa, verifikasi fikih, dan pendalaman ditunda sesuai arahan pemilik 2026-12-01 |
+| 14-4-khuntsa-pola | draf — belum divalidasi | Isi tertulis; QA bahasa, verifikasi fikih, dan pendalaman ditunda sesuai arahan pemilik 2026-12-01 |
+| 14-5-gharqa | draf — belum divalidasi | Isi tertulis; QA bahasa, verifikasi fikih, dan pendalaman ditunda sesuai arahan pemilik 2026-12-01 |
+| 14-6-gharqa-hanbali | draf — belum divalidasi | Isi tertulis; QA bahasa, verifikasi fikih, dan pendalaman ditunda sesuai arahan pemilik 2026-12-01 |
+| 14-7-gabungan-ketidakpastian | draf — belum divalidasi | Isi tertulis; QA bahasa, verifikasi fikih, dan pendalaman ditunda sesuai arahan pemilik 2026-12-01 |
+| 15-1-murtad | draf — belum divalidasi | Isi tertulis; QA bahasa, verifikasi fikih, dan pendalaman ditunda sesuai arahan pemilik 2026-12-01 |
+| 15-2-lian-dan-zina | draf — belum divalidasi | Isi tertulis; QA bahasa, verifikasi fikih, dan pendalaman ditunda sesuai arahan pemilik 2026-12-01 |
+| 15-3-laqith | draf — belum divalidasi | Isi tertulis; QA bahasa, verifikasi fikih, dan pendalaman ditunda sesuai arahan pemilik 2026-12-01 |
+| 15-4-fikih-dan-khi | draf — belum divalidasi | Isi tertulis; QA bahasa, verifikasi fikih, dan pendalaman ditunda sesuai arahan pemilik 2026-12-01 |
 
 ## Spec modul
 Prasyarat minimum di bawah wajib ditautkan; tambahkan tautan khusus sesuai konsep yang disebut. Konsep lanjutan harus diberi pengantar singkat.
@@ -241,6 +243,11 @@ Topik wajib soal: `konsep:murtad`, `konsep:lian-dan-zina`, `konsep:laqith`, `kon
 - Klaim dari ketiadaan nukilan: "KB belum menemukan nukilan X" JANGAN diubah menjadi "X tidak memasukkannya". Bila perbaikan gaya menuntut menyebut keterbatasan sumber, hapus klaimnya, jangan ditambal diksi. Dasar: QA-2 -33 pada 2-1-rukun-syarat-sebab; KB 02.3 dan 18.4 baris R02-1.
 - Perbaikan satu QA bisa melahirkan temuan QA lain (QA-1 minta frasa laporan dihapus, penggantinya jadi klaim tanpa dasar). Karena itu paragraf yang berubah karena temuan QA-1 dibaca ulang QA-2, dan sebaliknya; ikhtilaf diselesaikan dengan rumusan yang tepat DAN mengalir, atau dengan menghapus klaim (panduan bagian 5).
 - Suara laporan/produk ("kasusnya tetap ditandai", "dalam keterangan yang tersedia", "aplikasi menyembunyikannya") adalah temuan WAJIB berulang, bukan SARAN. Id chip istilah harus slug glosarium bab 15: muwarrits, warits, tirkah, wala, mutiq, ashabah, hawasyi ada; mauruts dan qarabah tidak ada (tulis *miring*). Dasar: QA-1 -4, -16, -25; format-materi bagian 3.
+- Pembuka bagian yang mengumumkan rencana pelajaran ("Pelajaran ini membahas…", "Perhatian sekarang beralih…") muncul lagi di 3-1, 3-2, dan 3-4 dan selalu jadi WAJIB. Mulai dari keadaan atau pertanyaan yang dijawab bagian itu. Dasar: panduan-gaya 9 "Pembuka bagian yang seragam".
+- Blok `dasar` cenderung memanjang bila satu bagian memuat beberapa klaim: 3-1 (648 karakter), 3-2 (286–295), 3-3 (314 dan 304). Aturan praktis: satu blok satu klaim, 130–260 karakter; klaim kedua dibuat blok sendiri. Dasar: format-materi blok `dasar`; QA-1 3-1-d2, W2.
+- Tabel keadaan ahli waris adalah titik salah yang paling mahal: baris kurang, atau baris tanpa pembatas ("tanpa saudara laki-laki sebapak", "sendirian"), sehingga tabel bertentangan dengan prosa dan Ringkasnya (3-2 tabel ibu, 3-4 tabel saudari sebapak). Periksa tabel lawan prosa dan lawan Ringkasnya sebelum menyerahkan berkas. Dasar: QA-2 3-4 (tiga WAJIB), 3-2-r3-1.
+- Kode rujukan dipakai untuk klaim yang tidak dimuatnya: R04-14 untuk ashabah ma'al ghair (semestinya R05-5), Ibnu al-Mundzir untuk tiga keadaan ayah (semestinya al-Mughni), R04-11 untuk 1/2 anak perempuan tunggal. Baca klaim baris KB sebelum memilih kode. Dasar: QA-2 3-4-2, ortu-1, 3-3-1.
+- Setelah putaran ketiga, sisa temuan biasanya satu paragraf atau satu blok. Verifikasi sempit (hanya bagian yang berubah) menurunkan WAJIB ke nol tanpa memulai ulang seluruh pemeriksaan; pola ini dipakai di 3-1 s.d. 3-4 dan pada 2-1.
 
 ## Catatan pemilik
 - 2026-12-01: **"lanjut modul 2–15 otomatis, per modul"** (keputusan G-Pilot). Pemilik menilai hasil per modul, bukan per pelajaran; pekerjaan berhenti hanya pada G-KB, G-Luar, G-Revisi, dan G-Gagal.
@@ -253,15 +260,36 @@ Topik wajib soal: `konsep:murtad`, `konsep:lian-dan-zina`, `konsep:laqith`, `kon
 - 2026-12-01: sampel 2-1 ditulis, diperiksa (QA-1 4 putaran, QA-2 3 putaran), lolos, dan dibaca pemilik; ikhtilaf sebab waris disetujui.
 - 2026-12-01: G-Luar ditutup: pemeriksa mengenali R19-5 (bab 19 diimpor di refs.ts) dan melewati QA.md; 1-4 lolos, cek folder 0 galat/1 peringatan. Commit 734b942, 125 tes lulus.
 - 2026-12-01: modul 2 selesai di materi/modul-02 (4 pelajaran lolos-QA, LAPORAN ditulis), cabang di-push, PR #75 dibuka bertumpuk pada #69.
+- 2026-12-01: modul 3 selesai di materi/modul-03 (4 pelajaran lolos-QA, QA.md 4 bagian, LAPORAN ditulis), cabang dibuat dari materi/modul-02 lalu di-push dan PR dibuka bertumpuk pada #75. Cek folder: 12 berkas, 0 galat, 1 peringatan (durasi 1-1). Tidak ada WAJIB terbuka, tidak ada sengketa-KB, tidak ada pelajaran ditahan.
 
 ## Gerbang aktif dan langkah lanjut
 - **Modul 1**: 1-2, 1-3, 1-4 lolos-QA; **1-1 ditahan** hanya karena istilah *fardhu kifayah* (keputusan pemilik: diputuskan terpusat di akhir, jangan diubah per pelajaran). PR #69 masih DRAFT.
 - **Modul 2**: selesai, 4/4 lolos-QA, LAPORAN ada, cek folder 0 galat/1 peringatan (peringatan = durasi 1-1). PR #75 (base `materi/modul-01`). Tidak ada WAJIB terbuka, tidak ada sengketa-KB.
 - **G-Luar 2026-12-01 sudah ditutup**: `scripts/materi-periksa.ts` melewati `QA.md`, `packages/content/src/refs.ts` mengimpor bab 19 sehingga `R19-5` dikenali. 125 tes `@waris/content` lulus. Jangan mengubah pemeriksa lagi tanpa persetujuan pemilik.
-- **Berikutnya: modul 3** (KB bab 04, 4 pelajaran: 3-1-enam-bagian-pasti, 3-2-orang-tua-kakek-nenek, 3-3-anak-cucu-saudari, 3-4-saudara-saudari). Cabang `materi/modul-03` dibuat dari `materi/modul-02` (modul 2 belum digabung). Prasyarat 3-1 (2-4) sudah ada, jadi 3-1 boleh ditulis lebih dulu.
-- **Rencana hemat token untuk modul 3**: dua sub-agen Penulis berjalan berurutan karena rantai prasyarat (3-1 → 3-2, lalu 3-3 → 3-4), atau satu Penulis menulis 3-1+3-2 dan satu lagi 3-3+3-4 setelahnya. QA-1 dan QA-2 tetap per pelajaran, konteks bersih. Batasi keluaran sub-agen 1.500–3.000 karakter; laporan panjang terpotong dan memaksa pengulangan.
+- **Modul 3**: selesai, 4/4 lolos-QA, `QA.md` dan `LAPORAN.md` ada, PR #80, cek folder 12 berkas 0 galat/1 peringatan (peringatan = durasi 1-1). PR modul 3 (base `materi/modul-02`). Tidak ada WAJIB terbuka, tidak ada sengketa-KB, tidak ada pelajaran ditahan.
+- **Berikutnya: modul 4** (KB bab 05, 3 pelajaran: 4-1-tiga-jenis-ashabah, 4-2-urutan-ashabah, 4-3-ayah-kakek-dan-wala). Cabang `materi/modul-04` dibuat dari `materi/modul-03` (modul 3 belum digabung). Prasyarat 4-1 (3-4) sudah lolos-QA. Pola kerja: satu Penulis per pelajaran, QA-1 ∥ QA-2 pada versi yang sama, satu commit per pelajaran lolos QA, lalu LAPORAN dan PR.
+- **Calon G-Luar (belum diminta)**: chip `[[...]]` bertooltip di dalam sel tabel tidak dikenali `materi:cek` (escape `\|` terbaca sebagai slug); sementara ini istilah dipindahkan ke prosa. Menunggu keputusan pemilik; pemeriksa tidak diubah.
+- **Catatan koherensi KB untuk pemilik**: 04.8 menulis "sebagian riwayat Hanbali" untuk K04-2, sedangkan 18 menandai [HNB] "tidak terhijab (zhahir madzhab)". Materi mengikuti 04.8.
 - **Jangan lupa**: `scripts/materi-periksa.test.ts` masih untracked (bukan buatan orkestrator); pemilik yang memutuskan mau di-commit atau tidak.
 
 - Cek akhir oleh Penulis: `pnpm materi:cek konten/materi`, exit1; 5berkas,3galat,1peringatan. R19-5 dua lokasi; QA.md tanpa kepala pelajaran ditolak. Kebutuhan G-Luar tambahan: kecualikan log QA atau revisi kontrak lokasi panduan; jangan membuat kepala pelajaran palsu. Kegagalan R19-5 baru kedua; tidak diulang.
 
 - Draft PR #69 terbuka: https://github.com/fariqsutikno/arifwaris/pull/69. Berhenti sebelum G-Pilot; persetujuan pilot belum diminta sebagai kelulusan. Dua hambatan G-Luar dan satu G-KB/G-Revisi menunggu pemilik.
+
+## Pelaksanaan gelombang draf 2026-12-01
+- Modul 1–3 telah ditulis (12 pelajaran); 11 lolos-QA dan 1-1 masih ditahan karena catatan istilah.
+- Modul 4–15: 43 pelajaran telah tertulis sebagai **draf — belum divalidasi**, dengan 12 LAPORAN. Total materi tersedia: **55/55 pelajaran, 15/15 modul**. Tidak ada persetujuan terbit atau impor produksi.
+- Dua belas berkas contoh Lab tersedia di `konten/materi/kasus/`: munasakhat (5), dzawil arham (1), haml (2), mafqud (1), khuntsa (1), gharqa (2). Dibentuk memakai serialisasi dan fixture engine yang sudah ada; seluruh berkas berhasil dibaca dan dijalankan.
+- Cakupan draf mengikuti kerangka; sebagian pelajaran masih ringkas dibandingkan contoh jadi. Pendalaman, mutu bahasa, ketepatan seluruh klaim fikih, dan kecocokan contoh khusus per subtopik **belum dinilai independen**.
+- Bank soal terpisah (±990 soal) belum dikerjakan pada gelombang materi ini; soal cek pemahaman dalam pelajaran tetap tersedia.
+- Pemeriksa akhir `pnpm exec vite-node scripts/materi-cek.ts -- konten/materi`: **55 berkas, 0 galat, 43 peringatan durasi**, exit 0. Dari pelajaran baru: 43 berkas, 42 peringatan; satu peringatan lama ada di 1-1. Kelulusan mesin bukan validasi isi atau kelulusan QA.
+- `git diff --check`: bersih. Tidak commit, push, membuka PR baru, atau mengimpor produksi. Berkas tidak terlacak `scripts/materi-periksa.test.ts` sudah ada sebelum gelombang ini dan tidak diubah.
+
+## Publikasi sementara 2026-12-01
+- Pemilik mengizinkan push ke `main` agar seluruh materi dapat dibaca publik sambil dikoreksi. Arahan ini menggantikan larangan push `main` untuk gelombang publikasi ini.
+- Web membundel materi langsung dari `konten/materi/modul-*/*-*.md`, dengan `perluCek: true` untuk seluruh pelajaran. Lencana draf terlihat pada halaman pelajaran; ini tidak mengubah status QA internal.
+- Materi sementara dari repo mendahului materi dengan slug sama dari snapshot/cache/database. Koreksi publik sementara dilakukan melalui berkas repo dan deploy; hapus penggabungan `materiSementara` setelah jalur terbit portal siap digunakan.
+- Dua belas fixture Lab dibundel dari folder kasus dan dibuka lewat layar contoh hanya-baca. Tidak mengubah kasus pengguna atau database produksi.
+- Cek sebelum push: pemeriksa materi 55 berkas/0 galat/43 peringatan durasi; tes materi, snapshot, blok, dan contoh: 19 lulus; bundel Vite produksi berhasil.
+- Publikasi pertama `93d77db` berhasil di `main`; deploy web dan admin Vercel sukses. Pelajaran 55/55 serta lencana draf terlihat di browser publik.
+- Judul modul publik juga dibaca dari kerangka kurikulum; ringkasan memakai judul pelajaran agar metadata lama snapshot (khususnya modul 10) tidak menyesatkan. Tes terkait sesudah penyesuaian: 65 lulus. Pemeriksaan tipe awal lulus; dua asumsi tes lama tentang materi menyusul/kuis lama sudah diperbarui dan 57 tesnya lulus ulang.

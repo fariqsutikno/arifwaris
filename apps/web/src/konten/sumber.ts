@@ -2,12 +2,15 @@
 // Satu-satunya pintu web ke konten & diksi terbit. Menerima snapshot (bawaan build, atau cache yang dipasang main.tsx
 // sebelum Aplikasi diimpor), memvalidasinya sekali, dan menyerahkan getter sinkron ke komponen. Glosarium = KB bab 15
 // (tetap di repo) + terjemahan Arab dari konten glosarium_ar.
-import { GLOSARIUM, type BarisAhwal, type EntriGlosarium, type IsiKonten, type IsiTeksEdukasi, type JenisKonten, type Pelajaran, type SoalHitung } from '@waris/content';
+import { GLOSARIUM, type BarisAhwal, type EntriGlosarium, type IsiKonten, type IsiTeksEdukasi, type JenisKonten, type Modul, type Pelajaran, type SoalHitung } from '@waris/content';
 import type { DiksiTerbit, KontenTerbit } from '@waris/data';
 import { saringDiksiValid, saringValid, type Snapshot } from '@waris/data/snapshot';
 import bawaan from '../snapshot.json';
+import { gabungMateriSementara, gabungModulSementara } from './materiSementara';
 
 let terpasang: Snapshot;
+let pelajaranPublik: Pelajaran[] = [];
+let modulPublik: Modul[] = [];
 let perJenis = new Map<JenisKonten, KontenTerbit[]>();
 let diksi = new Map<string, DiksiTerbit>();
 let glosariumTergabung: EntriGlosarium[] = [];
@@ -19,6 +22,8 @@ export function pasangSnapshot(snapshot: Snapshot): void {
   for (const baris of saringValid(snapshot.konten)) perJenis.set(baris.jenis, [...(perJenis.get(baris.jenis) ?? []), baris]);
   for (const daftar of perJenis.values()) daftar.sort((a, b) => a.urutan - b.urutan || a.slug.localeCompare(b.slug));
   diksi = new Map(saringDiksiValid(snapshot.diksi).map(butir => [butir.kunci, butir]));
+  pelajaranPublik = gabungMateriSementara(daftarKonten('materi'));
+  modulPublik = gabungModulSementara(daftarKonten('modul'));
   glosariumTergabung = gabungGlosarium();
   istilahMenurutSinonim = new Map(glosariumTergabung.flatMap(entri => entri.sinonim.map(sinonim => [sinonim, entri] as const)));
 }
@@ -26,8 +31,8 @@ export const snapshotTerpasang = (): Snapshot => terpasang;
 export const daftarKonten = <J extends JenisKonten>(jenis: J): IsiKonten[J][] =>
   (perJenis.get(jenis) ?? []).map(baris => baris.isi as IsiKonten[J]);
 
-export const daftarModul = () => daftarKonten('modul');
-export const daftarPelajaran = () => daftarKonten('materi');
+export const daftarModul = () => modulPublik;
+export const daftarPelajaran = () => pelajaranPublik;
 export const daftarSoalKuis = () => daftarKonten('soal_kuis');
 export const daftarSoalHitung = () => daftarKonten('soal_hitung');
 export const daftarFaq = () => daftarKonten('faq');

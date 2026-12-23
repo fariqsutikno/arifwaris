@@ -11,6 +11,7 @@ Paket instruksi untuk model lain (Codex) yang menulis materi pelajaran. Titik ma
 | `format-materi.md` | Sintaks berkas (satu-satunya sumber; dipakai juga oleh parser aplikasi) |
 | `kerangka-kurikulum.md` | 15 modul, 55 pelajaran: slug, sumber KB, pertanyaan pemandu, poin wajib |
 | `daftar-periksa.md` | Periksa sebelum menyerahkan |
+| `prompt-poles-bahasa.md` | Paket untuk GPT memoles bahasa materi yang sudah interaktif (tanpa mengubah isi) |
 | `contoh/` | Dua pelajaran jadi: 5.1 Hajb dan 6.2 'Aul |
 
 ## Memakai dengan Codex

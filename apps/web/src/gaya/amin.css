@@ -1,0 +1,93 @@
+/* AMIN (acuan: docs/design/mockup-amin.html revisi 2). Laptop: panel samping 400px yang mendorong isi halaman.
+   Di bawah 1100px (HP, tablet): lembar bawah. Aksi sekunder = tautan bergaris bawah, bukan tombol berbingkai. */
+.amin-pintu{position:fixed;inset-inline-end:20px;bottom:76px;z-index:30;width:52px;height:52px;border-radius:50%;border:0;background:var(--primary);color:var(--on-primary);display:grid;place-items:center;cursor:pointer;box-shadow:var(--shadow-pop)}
+.amin-pintu:focus-visible,.amin-panel :focus-visible,.amin-menu-sorot :focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+body:has(.bar-bawah) .amin-pintu{bottom:152px}
+
+.amin-panel{position:fixed;inset-block:0;inset-inline-end:0;width:400px;z-index:40;display:flex;flex-direction:column;background:var(--surface-raised);border-inline-start:1.5px solid var(--outline);font:400 14.5px/1.5 var(--font-sans);color:var(--ink)}
+@media(min-width:1100px){body.amin-terbuka{padding-inline-end:400px}}
+.amin-kepala{display:flex;align-items:center;gap:10px;padding:14px 16px;border-bottom:1.5px solid var(--outline)}
+.amin-kepala h2{font:700 16px/1.2 var(--font-sans);margin:0}
+.amin-kepala p{margin:0;font-size:12.5px;color:var(--ink-muted)}
+.amin-lencana{width:34px;height:34px;border-radius:50%;background:var(--primary);color:var(--on-primary);display:grid;place-items:center;flex:none}
+.amin-koin{display:inline-flex;gap:5px;align-items:center;font-size:13px;font-weight:600;color:var(--ink-muted);font-variant-numeric:tabular-nums}
+.amin-tutup{border:0;background:none;color:var(--ink-muted);width:36px;height:36px;display:grid;place-items:center;border-radius:50%;cursor:pointer;flex:none}
+.amin-kepala > div{flex:1;min-width:0}
+.amin-konteks{font-size:12.5px;color:var(--ink-muted);padding:8px 16px;background:var(--surface);display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.amin-isi{padding:14px 16px;display:flex;flex-direction:column;gap:12px;flex:1;overflow-y:auto;overscroll-behavior:contain}
+
+.amin-tanya{align-self:flex-end;background:var(--surface);border-radius:16px 16px 4px 16px;padding:9px 13px;max-width:88%}
+.amin-tanya q{display:block;font-size:13px;color:var(--ink-muted);border-inline-start:3px solid var(--outline);padding-inline-start:8px;margin-bottom:6px;quotes:none}
+.amin-jawab{max-width:96%;line-height:1.6}
+.amin-jawab p{margin:0}
+.amin-jawab p + p{margin-top:8px}
+.amin-tautan{background:none;border:0;padding:0;font:600 14px var(--font-sans);color:inherit;text-decoration:underline;text-underline-offset:3px;cursor:pointer;min-height:36px;display:inline-flex;gap:6px;align-items:center;text-align:start}
+.amin-redup{color:var(--ink-muted);font-weight:500}
+.amin-dalil{margin-top:10px;border:1.5px solid var(--outline);border-radius:14px;padding:0 12px}
+.amin-dalil summary{cursor:pointer;font:600 13.5px var(--font-sans);padding:9px 0;display:flex;gap:6px;align-items:center;list-style:none}
+.amin-dalil summary::-webkit-details-marker{display:none}
+.amin-dalil-ar{font:400 17px/1.9 var(--font-arab);text-align:right}
+.amin-dalil-terjemah{font-size:13.5px;margin-top:4px}
+.amin-dalil-sumber{font-size:12.5px;color:var(--ink-muted);margin:6px 0 10px}
+.amin-tujuan{display:flex;flex-direction:column;align-items:flex-start;margin-top:6px}
+.amin-tujuan .amin-tautan{min-height:32px;font-size:13.5px}
+.amin-lanjutan{display:flex;gap:16px;flex-wrap:wrap;margin-top:2px}
+.amin-lanjutan .amin-tautan{font-size:13.5px}
+.amin-kaki{display:flex;justify-content:space-between;gap:6px 14px;flex-wrap:wrap;align-items:center;margin-top:8px;border-top:1.5px solid var(--outline);padding-top:4px;font-size:12.5px;color:var(--ink-muted)}
+.amin-nilai{display:flex;gap:2px}
+.amin-jempol{width:36px;height:36px;border:0;border-radius:50%;background:none;color:var(--ink-muted);display:grid;place-items:center;cursor:pointer}
+.amin-jempol:hover{background:var(--surface)}
+.amin-jempol[aria-pressed=true]{color:var(--ink);background:var(--primary-soft)}
+.amin-contoh{margin-top:10px;border-radius:16px;background:var(--surface);padding:12px 14px}
+.amin-contoh-kepala{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;font-size:12.5px;color:var(--ink-muted)}
+.amin-contoh-cap{display:inline-flex;gap:5px;align-items:center;font-weight:600;color:var(--ink)}
+.amin-contoh table{width:100%;border-collapse:collapse;font-size:14px;margin-top:6px;font-variant-numeric:tabular-nums}
+.amin-contoh td{padding:6px 2px;border-bottom:1.5px solid var(--outline)}
+.amin-contoh tr:last-child td{border-bottom:0}
+.amin-contoh td:last-child{text-align:end;font-weight:700}
+.amin-contoh tr.gugur td{color:var(--ink-muted)}
+.amin-contoh tr.gugur td:last-child{font-weight:500}
+
+.amin-sistem{border-radius:16px;padding:14px;font-size:14px;line-height:1.55}
+.amin-sistem h3{font:700 14.5px var(--font-sans);display:flex;gap:8px;align-items:center;margin:0 0 4px}
+.amin-sistem p{margin:0}
+.amin-sistem p + p{margin-top:6px}
+.amin-netral{background:var(--surface)}
+.amin-kuning{background:var(--aksen-soft);border:1.5px solid var(--aksen);margin-top:10px}
+.amin-saran{display:flex;flex-direction:column;align-items:flex-start;gap:2px;margin-top:6px}
+.amin-saran .amin-tautan{font-weight:500}
+.amin-sub{font-size:12.5px;color:var(--ink-muted);margin-top:6px}
+.amin-btn{margin-top:10px;border:0;background:var(--primary);color:var(--on-primary);font:600 14px var(--font-sans);border-radius:999px;padding:11px 18px;min-height:44px;cursor:pointer}
+.amin-menunggu{font-size:13px;color:var(--ink-muted);margin:0}
+
+.amin-kutipan{display:flex;align-items:center;gap:6px;padding:6px 16px;border-top:1.5px solid var(--outline);font-size:13px;color:var(--ink-muted)}
+.amin-kutipan q{flex:1;quotes:none;border-inline-start:3px solid var(--outline);padding-inline-start:8px;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.amin-tulis{border-top:1.5px solid var(--outline);padding:12px 16px 4px;display:flex;gap:8px;align-items:flex-end}
+.amin-tulis textarea{flex:1;resize:none;border:1.5px solid var(--outline);border-radius:14px;padding:10px 12px;font:inherit;font-size:15px;min-height:44px;max-height:120px;background:var(--surface-raised);color:inherit}
+.amin-kirim{border:0;background:var(--primary);color:var(--on-primary);border-radius:999px;min-height:44px;min-width:44px;display:grid;place-items:center;cursor:pointer}
+.amin-kirim:disabled{opacity:.4;cursor:default}
+.amin-percakapan{align-self:flex-start;padding:0 16px 10px;min-height:32px;font-size:12.5px}
+
+.amin-menu-sorot{position:fixed;z-index:50;display:flex;gap:2px;background:var(--primary);color:var(--on-primary);border-radius:12px;padding:4px;box-shadow:var(--shadow-pop);white-space:nowrap}
+.amin-menu-sorot button{background:none;border:0;color:inherit;font:500 14px var(--font-sans);padding:8px 12px;border-radius:9px;display:flex;gap:6px;align-items:center;cursor:pointer}
+.amin-menu-sorot .utama{background:rgba(255,255,255,.14)}
+
+.amin-pc-aksi{margin:0}
+.amin-bahaya{color:var(--danger)}
+.amin-pc-tanggal{font:700 12.5px var(--font-sans);text-transform:uppercase;letter-spacing:.05em;color:var(--ink-muted);margin:16px 0 0}
+.amin-pc-daftar{list-style:none;margin:6px 0 0;padding:0}
+.amin-pc-daftar li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;padding:12px 4px;border-bottom:1.5px solid var(--outline)}
+.amin-pc-daftar li:last-child{border-bottom:0}
+.amin-pc-daftar .amin-sub{grid-column:1;margin:0}
+.amin-pc-daftar button{grid-row:1 / span 2;grid-column:2}
+.amin-pc-isi{display:flex;flex-direction:column;gap:12px}
+
+@media(max-width:1099px){
+  .amin-panel{inset-block:auto 0;inset-inline:0;width:auto;max-height:82vh;height:82vh;border-inline-start:0;border-top:1.5px solid var(--outline);border-radius:24px 24px 0 0;box-shadow:0 -10px 30px rgba(20,40,30,.12)}
+  .amin-panel::before{content:"";width:40px;height:4px;border-radius:4px;background:var(--outline);margin:8px auto 0;flex:none}
+  .amin-pintu{bottom:84px}
+}
+@media(prefers-reduced-motion:no-preference){.amin-panel{animation:amin-masuk .18s ease-out}}
+@keyframes amin-masuk{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+
+body.amin-terbuka .dok{display:none}   /* panel menutup pojok kanan bawah */

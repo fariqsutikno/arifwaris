@@ -4,6 +4,7 @@
 
 import { useState } from 'react';
 import type { SoalKuis } from '@waris/content';
+import { ATRIBUT_KARTU_SOAL, useTandaiLayarSoal } from '../../amin/layarSoal';
 import { putar } from '../../suara';
 import { Ikon } from '../../ui/Ikon';
 import { Sebaris } from './Sebaris';
@@ -28,6 +29,7 @@ interface Props {
 }
 
 export function KartuSoalKuis({ soal, label = soal.kode, sembunyikanLabel, mode = 'langsung', saatDijawab, dipilihAwal }: Props) {
+  const ref = useTandaiLayarSoal<HTMLFieldSetElement>();   // AMIN mati selama ada kartu soal terlihat (spec AMIN 3.1)
   const [dipilih, setDipilih] = useState<number | null>(dipilihAwal ?? null);
   const sudahMenjawab = dipilih !== null;
   const tampilkanNilai = sudahMenjawab && mode === 'langsung';
@@ -43,7 +45,7 @@ export function KartuSoalKuis({ soal, label = soal.kode, sembunyikanLabel, mode 
     tampilkanNilai && indeks === dipilih && !benar && 'salah',
     !tampilkanNilai && indeks === dipilih && 'dipilih'].filter(Boolean).join(' ');
   return (
-    <fieldset className="kartu kartu-kuis">
+    <fieldset ref={ref} {...{ [ATRIBUT_KARTU_SOAL]: '' }} className="kartu kartu-kuis">
       <legend className={sembunyikanLabel ? 'sembunyi-visual' : 'label-langkah'}>{label}</legend>
       <p className="pertanyaan-kuis"><Sebaris isi={soal.pertanyaan} /></p>
       <div className="pilihan-kuis">

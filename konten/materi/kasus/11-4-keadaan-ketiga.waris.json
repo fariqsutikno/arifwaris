@@ -1,0 +1,55 @@
+{
+  "versi": 4,
+  "jenisKasus": "latihan",
+  "graf": {
+    "idPewaris": "D",
+    "orang": {
+      "D": {
+        "id": "D",
+        "jenisKelamin": "L",
+        "statusHidup": "wafat",
+        "agama": "islam"
+      },
+      "W": {
+        "id": "W",
+        "jenisKelamin": "P",
+        "statusHidup": "hidup",
+        "agama": "islam"
+      },
+      "S": {
+        "id": "S",
+        "jenisKelamin": "L",
+        "statusHidup": "hidup",
+        "agama": "islam",
+        "idAyah": "D",
+        "idIbu": "W"
+      },
+      "B": {
+        "id": "B",
+        "jenisKelamin": "P",
+        "statusHidup": "hidup",
+        "agama": "islam",
+        "idAyah": "D",
+        "idIbu": "W"
+      }
+    },
+    "pernikahan": [
+      {
+        "idSuami": "D",
+        "idIstri": "W",
+        "status": "utuh"
+      }
+    ]
+  },
+  "tirkah": {
+    "kotor": "576000000",
+    "tajhiz": "0",
+    "hutang": "0",
+    "wasiat": "0"
+  },
+  "satuanPembulatan": "1",
+  "urutanWafat": [
+    "B"
+  ],
+  "nama": "11-4-keadaan-ketiga"
+}

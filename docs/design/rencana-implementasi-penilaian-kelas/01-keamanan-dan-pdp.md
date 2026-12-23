@@ -127,7 +127,7 @@ Satu berkas `supabase/jadwal-retensi.sql` (pola `supabase/jadwal-push.sql`, `pg_
 |---|---|---|
 | `kirim_push` | 90 hari | hapus terjadwal |
 | `pemakaian_ai` | 1 tahun | hapus terjadwal |
-| Log percakapan AMIN (tabel baru di AMIN) | 90 hari, atau tidak disimpan sama sekali | ditetapkan **sebelum** AMIN |
+| `percakapan_amin`, `pesan_amin`, `saldo_koin`, `mutasi_koin` | selama akun ada (spec-amin bagian 10); pengguna bisa menghapus percakapan sendiri kapan saja | hapus akun = cascade; ikut `unduh_data_saya` |
 | `kasus_dibagikan` tidak dibuka 1 tahun | dihapus | hapus terjadwal; pemberitahuan menunggu jalur email (G8) |
 | Akun tak aktif 3 tahun | dihapus sesudah pemberitahuan | **ditunda** sampai ada pengiriman email (G8); tanpa pemberitahuan tidak dijalankan |
 | `percobaan_soal` mandiri | selama akun ada | data belajar milik pengguna; hapus akun = hapus |

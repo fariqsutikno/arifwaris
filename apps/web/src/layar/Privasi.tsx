@@ -10,7 +10,7 @@ export function Privasi() {
     <main className="halaman tumpuk">
       <header className="tumpuk-rapat">
         <h1>{t('privasi.judul', SISIPAN_KEBIJAKAN)}</h1>
-        <p className="catatan-info">{t('privasi.versi')}</p>
+        <p className="catatan-info">{t('privasi.versi', SISIPAN_KEBIJAKAN)}</p>
       </header>
       {bagian().map(({ id, judul, isi }) => (
         <section key={id} className="tumpuk-rapat" aria-labelledby={`privasi-${id}`}>
@@ -26,6 +26,7 @@ export function Privasi() {
 const bagian = () => [
   { id: 'data', judul: t('privasi.data_judul', SISIPAN_KEBIJAKAN), isi: t('privasi.data_isi', SISIPAN_KEBIJAKAN) },
   { id: 'tujuan', judul: t('privasi.tujuan_judul', SISIPAN_KEBIJAKAN), isi: t('privasi.tujuan_isi', SISIPAN_KEBIJAKAN) },
+  { id: 'amin', judul: t('privasi.amin_judul', SISIPAN_KEBIJAKAN), isi: t('privasi.amin_isi', SISIPAN_KEBIJAKAN) },
   { id: 'pakai', judul: t('privasi.pakai_judul', SISIPAN_KEBIJAKAN), isi: t('privasi.pakai_isi', SISIPAN_KEBIJAKAN) },
   { id: 'retensi', judul: t('privasi.retensi_judul', SISIPAN_KEBIJAKAN), isi: t('privasi.retensi_isi', SISIPAN_KEBIJAKAN) },
   { id: 'lokasi', judul: t('privasi.lokasi_judul', SISIPAN_KEBIJAKAN), isi: t('privasi.lokasi_isi', SISIPAN_KEBIJAKAN) },

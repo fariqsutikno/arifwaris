@@ -8,7 +8,7 @@ export function Syarat() {
     <main className="halaman tumpuk">
       <header className="tumpuk-rapat">
         <h1>{t('syarat.judul', SISIPAN_KEBIJAKAN)}</h1>
-        <p className="catatan-info">{t('syarat.versi')}</p>
+        <p className="catatan-info">{t('syarat.versi', SISIPAN_KEBIJAKAN)}</p>
       </header>
       {bagian().map(({ id, judul, isi }) => (
         <section key={id} className="tumpuk-rapat" aria-labelledby={`syarat-${id}`}>

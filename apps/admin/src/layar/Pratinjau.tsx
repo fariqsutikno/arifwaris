@@ -113,6 +113,10 @@ function LayarUntukJenis<J extends JenisKonten>({ jenis, slug, isi }: { jenis: J
       return <PratinjauSoalHitung soal={isi as unknown as SoalHitung} />;
     case 'modul': case 'cheatsheet':
       return <Belajar />;
+    case 'panduan_fitur': {
+      const panduan = isi as IsiKonten['panduan_fitur'];
+      return <div className="tumpuk"><b>{panduan.judul}</b><p>{panduan.isi}</p></div>;
+    }
     case 'syahid':
       return <Rujukan kategori="quran" />;
     case 'kitab':

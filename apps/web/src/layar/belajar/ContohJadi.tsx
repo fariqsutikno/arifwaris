@@ -3,8 +3,9 @@
 // lalu menyerahkannya ke Hasil. Kasus hidup hanya di memori layar ini: tidak menyentuh kasus pengguna, riwayat, atau XP.
 
 import { useState, type ReactNode } from 'react';
-import { nomorBagian, type ContohKasus } from '@waris/content';
-import { kasusDariSoal } from '@waris/latihan';
+import { nomorBagian } from '@waris/content';
+import { kasusDariSoal, type Kasus } from '@waris/latihan';
+import { bacaKasusMateri } from '../../konten/materiSementara';
 import { cariPelajaran } from '../../konten/sumber';
 import { rapikanKeadaan } from '../../kasus';
 import type { Aksi } from '../../keadaan';
@@ -16,18 +17,19 @@ import { pelajaranPratinjau } from './pratinjauMateri';
 export function ContohJadi({ slug, indeks }: { slug: string; indeks: number }) {
   const pelajaran = cariPelajaran(slug) ?? pelajaranPratinjau(slug);
   const blok = pelajaran?.blok[indeks];
-  if (!pelajaran || blok?.jenis !== 'kasus') {
+  const kasus = blok?.jenis === 'kasus' ? kasusDariSoal(blok.kasus) : blok?.jenis === 'kasusBerkas' ? bacaKasusMateri(blok.berkas) : undefined;
+  if (!pelajaran || !kasus) {
     return <main className="halaman tumpuk"><a href={tautanBelajar()}>{panahMundur()} {t('umum.belajar')}</a><p role="alert">{t('belajar.contoh_tidak_ditemukan')}</p></main>;
   }
   const bagian = nomorBagian(pelajaran.blok).filter(isi => isi.indeksBlok < indeks).at(-1)?.nomor;
   const nomorPelajaran = `${pelajaran.modul}.${pelajaran.urutan}`;
   const asal = bagian ? t('belajar.contoh_dari_pelajaran_bagian', { pelajaran: nomorPelajaran, bagian }) : t('belajar.contoh_dari_pelajaran', { pelajaran: nomorPelajaran });
   const pita = <>{asal} <a className="tautan-hero" href={tautanBelajar(slug)}>{t('belajar.kembali_ke_pelajaran')}</a></>;
-  return <KasusContoh slug={slug} indeks={indeks} contoh={blok.kasus} pita={pita} />;
+  return <KasusContoh key={`${slug}/${indeks}`} slug={slug} indeks={indeks} awal={kasus} pita={pita} />;
 }
 
-function KasusContoh({ slug, indeks, contoh, pita }: { slug: string; indeks: number; contoh: ContohKasus; pita: ReactNode }) {
-  const [kasus, setKasus] = useState(() => kasusDariSoal(contoh));
+function KasusContoh({ slug, indeks, awal, pita }: { slug: string; indeks: number; awal: Kasus; pita: ReactNode }) {
+  const [kasus, setKasus] = useState(awal);
   // Pembulatan boleh dimainkan di layar ini; perubahannya tidak disimpan.
   const kirim = (aksi: Aksi) => { if (aksi.jenis === 'UBAH_KASUS') setKasus(rapikanKeadaan(aksi.ubah(kasus))); };
   return <Hasil kasus={kasus} idSesi={`contoh-${slug}-${indeks}`} tujuan={null} kirim={kirim} hanyaBaca pita={pita} />;

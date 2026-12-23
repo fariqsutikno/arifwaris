@@ -23,12 +23,16 @@ test('FORM_KONTEN mencakup semua jenis, jalur unik per jenis', () => {
 });
 
 test('snapshot memuat semua jenis', () => {
-  expect(new Set(semuaEntri.map(([, jenis]) => jenis)).size).toBeGreaterThanOrEqual(JENIS_KONTEN.length - 2);
+  expect(new Set(semuaEntri.map(([, jenis]) => jenis)).size).toBeGreaterThanOrEqual(JENIS_KONTEN.filter(jenis => jenis !== 'panduan_fitur').length - 2); // panduan_fitur hanya di database, tidak di snapshot web
 });
 
 describe('bolak-balik isi → form → isi', () => {
   test.each(semuaEntri)('%s', (_nama, jenis, isi) => {
     expect(dariNilaiForm(jenis, 'uji', keNilaiForm(jenis, isi))).toEqual({ ok: true, isi });
+  });
+  test('panduan fitur: tujuan dan alamat tujuan ikut bolak-balik', () => {
+    const isi = { judul: 'Belajar', isi: 'Materi berurutan.', tujuan: 'materi' as const, paramTujuan: '1-1-apa-itu-faraidh' };
+    expect(dariNilaiForm('panduan_fitur', 'x', keNilaiForm('panduan_fitur', isi))).toEqual({ ok: true, isi });
   });
   test('soal hitung (bigint)', () => {
     expect(dariNilaiForm('soal_hitung', 'x', keNilaiForm('soal_hitung', SOAL_HITUNG_UJI))).toEqual({ ok: true, isi: SOAL_HITUNG_UJI });

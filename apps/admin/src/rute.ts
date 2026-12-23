@@ -12,7 +12,8 @@ export type Rute =
   | { layar: 'review' }
   | { layar: 'ajuan' }
   | { layar: 'peran' }
-  | { layar: 'aturan' };
+  | { layar: 'aturan' }
+  | { layar: 'pengaturan' };
 
 const BERANDA: Rute = { layar: 'beranda' };
 const jenisSah = (teks: string | undefined): teks is JenisKonten => !!teks && (JENIS_KONTEN as readonly string[]).includes(teks);
@@ -37,6 +38,7 @@ export function bacaRute(hash: string): Rute {
     case 'ajuan': return { layar: 'ajuan' };
     case 'peran': return { layar: 'peran' };
     case 'aturan': return { layar: 'aturan' };
+    case 'pengaturan': return { layar: 'pengaturan' };
     default: return BERANDA;
   }
 }
@@ -51,6 +53,7 @@ export function tulisRute(rute: Rute): string {
     case 'ajuan': return '#/ajuan';
     case 'peran': return '#/peran';
     case 'aturan': return '#/aturan';
+    case 'pengaturan': return '#/pengaturan';
   }
 }
 

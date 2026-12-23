@@ -39,6 +39,7 @@ test('bolak-balik semua blok baru', () => {
     '```ingat\n- A | a\n- B | b\npenutup: p\n```',
     '```dasar\nKalimat.\nrujukan: R06-1, R06-2\n```',
     '```tebak\ntanya: t\njawab: j\n```',
+    '```ayat\nsumber: An-Nisa’ 12\narab: فَلَهُنَّ ٱلثُّمُنُ\narti: seperdelapan **pasti**\nterjemah: Kemenag RI\n```',
     '```lipat\njudul: L\n| A | B |\n|---|---|\n| 1 | 2 |\n\nparagraf\n```',
     '```matriks\nkolom: A | B\nX | **a** | b\n```',
     '```video\nmenyusul: rencana\n```',

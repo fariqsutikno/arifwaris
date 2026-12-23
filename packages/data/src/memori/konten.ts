@@ -13,6 +13,7 @@ import type {
 import { BATAS_AJUAN_SAYA } from '../antarmuka.js';
 import { saringValid } from '../saring.js';
 import type { RepositoriAturanPengecoh, RepositoriBankSoal } from '../bank.js';
+import type { SaklarAmin } from '../amin.js';
 import { buatMemoriBank } from './bank.js';
 
 interface EntriMemori {
@@ -29,6 +30,7 @@ export interface MemoriBersama {
   ai: RepositoriAi;
   /** Bank soal + persetujuan aturan pengecoh; persetujuan menegakkan peran keilmuan/admin seperti RLS. */
   bank: RepositoriBankSoal & RepositoriAturanPengecoh;
+  amin: SaklarAmin;
   masukSebagai(sesi: Sesi | null): void;
   aturPeranLangsung(userId: string, peran: Peran | null): void;
   /** Hanya untuk tes: meniru baris jsonb yang disunting manual di DB. */
@@ -437,6 +439,11 @@ export function buatMemori(awal: { refs?: string[]; sesi?: Sesi | null; peran?: 
     },
   };
 
+  let aminHidup = false;
+  const amin: SaklarAmin = {
+    aminAktif: async () => aminHidup,
+    async aturAminAktif(aktif) { wajibPeran('admin'); aminHidup = aktif; },
+  };
   const bankDasar = buatMemoriBank();
   const bank: MemoriBersama['bank'] = {
     ...bankDasar,
@@ -446,7 +453,7 @@ export function buatMemori(awal: { refs?: string[]; sesi?: Sesi | null; peran?: 
   };
 
   return {
-    konten, editorial, diksi, akun, ai, bank,
+    konten, editorial, diksi, akun, ai, bank, amin,
     masukSebagai(sesiBaru) { sesi = sesiBaru; },
     aturPeranLangsung(userId, peranBaru) { if (peranBaru) peran.set(userId, peranBaru); else peran.delete(userId); },
     isiRevisiMentah(revisiId, isi) { ambil(revisi, revisiId, 'revisi').isi = isi; },
