@@ -53,7 +53,7 @@ describe('hasil kasus khusus (kerangka Hasil v6)', () => {
     render(<Hasil kasus={kasus} idSesi="s" tujuan="hitung" kirim={() => {}} />);
     const judul = screen.getAllByRole('columnheader', { name: /^Harta / }).map(kolom => kolom.textContent);
     expect(new Set(judul).size).toBe(judul.length);
-    expect(judul.some(nama => /Anak laki-laki 1/.test(nama ?? ''))).toBe(true);
+    expect(judul.some(nama => /Anak laki-laki ke-1/.test(nama ?? ''))).toBe(true);
   });
   it('gharqa terlupakan [SYF]: semua ditahan, dua kemungkinan urutan', () => {
     render(<Hasil kasus={bersamaan('terlupakan')} idSesi="s" tujuan="hitung" kirim={() => {}} />);

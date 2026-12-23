@@ -3,11 +3,13 @@
 // yaitu almarhum pertama (pewaris, lalu urutan wafat) yang menjadikan orang itu kerabat.
 
 import { KONFIGURASI_BAWAAN, orangDalamKejadian, turunkanPeran, type IdOrang, type InputTirkah, type KeadaanGharqa, type KunciAhliWaris } from '@waris/engine';
-import { adaHubungan, hapusAhliWaris, labelOrangChecklist, tambahOrangBaru } from './checklist';
-import { t } from './terjemah';
+import { hapusAhliWaris, labelOrangChecklist, tambahOrangBaru } from './checklist';
+import { kapital, sebutan } from './isian/sebutan';
+import { babakAsal, daftarAlmarhum, keadaanOrang, kerabatDari } from './keadaanDasar';
 import { rapikanKeadaan, saringUrutanWafat, type Kasus } from './kasus';
 
-export type KeadaanTampil = 'hidup' | 'belumTahu' | 'wafatSebelum' | 'wafatSesudah' | 'wafatSesudahDibagi' | 'bersamaan' | 'hilang' | 'dalamKandungan' | 'khuntsa';
+export { babakAsal, daftarAlmarhum, keadaanOrang, kerabatDari };
+export type { KeadaanTampil } from './keadaanDasar';
 export type JawabanKeadaan =
   | { jenis: 'hidup' }
   | { jenis: 'belumTahu' }
@@ -21,33 +23,6 @@ export type JawabanKeadaan =
 export const KHUNTSA_MUNGKIN: KunciAhliWaris[] = ['ANAK_LK', 'ANAK_PR', 'CUCU_LK', 'CUCU_PR', 'SAUDARA_KANDUNG', 'SAUDARI_KANDUNG',
   'SAUDARA_SEBAPAK', 'SAUDARI_SEBAPAK', 'SAUDARA_SEIBU', 'SAUDARI_SEIBU', 'KEPONAKAN_KANDUNG', 'KEPONAKAN_SEBAPAK',
   'PAMAN_KANDUNG', 'PAMAN_SEBAPAK', 'SEPUPU_KANDUNG', 'SEPUPU_SEBAPAK'];
-
-/** Almarhum pertama lalu yang wafat sesudahnya, urut wafat; anggota satu kelompok berurutan. */
-export const daftarAlmarhum = (kasus: Kasus): IdOrang[] => [kasus.graf.idPewaris, ...orangDalamKejadian(kasus.urutanWafat)];
-
-/** Orang yang punya peran (ahli waris, mahjub, atau dzawil arham) bila `idMayit` pewarisnya. */
-export function kerabatDari(kasus: Kasus, idMayit: IdOrang): IdOrang[] {
-  const { daftarPeran } = turunkanPeran({ ...kasus.graf, idPewaris: idMayit }, KONFIGURASI_BAWAAN);
-  return Object.keys(kasus.graf.orang).filter(id => id !== idMayit && !kasus.graf.orang[id]!.penghubung
-    && daftarPeran[id] && daftarPeran[id]!.kunci !== 'BUKAN_AHLI_WARIS');
-}
-
-export function babakAsal(kasus: Kasus, idOrang: IdOrang): IdOrang | undefined {
-  return daftarAlmarhum(kasus).find(idMayit => kerabatDari(kasus, idMayit).includes(idOrang));
-}
-
-export function keadaanOrang(kasus: Kasus, idOrang: IdOrang): KeadaanTampil {
-  const orang = kasus.graf.orang[idOrang]!;
-  if (orangDalamKejadian(kasus.urutanWafat).includes(idOrang)) return 'wafatSesudah';
-  if (kasus.wafatSesudahDibagi?.includes(idOrang)) return 'wafatSesudahDibagi';
-  if (kasus.gharqa?.anggota.includes(idOrang)) return 'bersamaan';
-  if (orang.statusHidup === 'wafat') return 'wafatSebelum';
-  if (orang.statusHidup === 'mafqud') return 'hilang';
-  if (orang.statusHidup === 'tidakDiketahui') return 'belumTahu';
-  if (orang.statusHidup === 'dalamKandungan') return 'dalamKandungan';
-  if (orang.khuntsa) return 'khuntsa';
-  return 'hidup';
-}
 
 /** Terapkan satu jawaban. Keadaan lama orang itu dibersihkan dulu; orang yang tak lagi kerabat almarhum mana pun dihapus. */
 export function terapkanKeadaan(kasus: Kasus, idOrang: IdOrang, jawaban: JawabanKeadaan): Kasus {
@@ -118,18 +93,9 @@ export function perluPeriksaCerita(kasus: Kasus): boolean {
     || Object.values(kasus.graf.orang).some(o => o.statusHidup === 'mafqud' || o.statusHidup === 'dalamKandungan' || !!o.khuntsa);
 }
 
-/**
- * Nama untuk kalimat: nama isian, atau sebutan hubungan ke almarhum pemilik harta ("Cucu laki-laki 1", "Istri Anak laki-laki 2"),
- * sama dengan pohon. Yang tak punya hubungan ke pemilik disebut menurut babak asalnya ("Anak laki-laki").
- */
-export function namaSingkat(kasus: Kasus, idOrang: IdOrang): string {
-  const { graf } = kasus;
-  const orang = graf.orang[idOrang]!;
-  if (orang.nama) return orang.nama;
-  if (idOrang === graf.idPewaris) return orang.jenisKelamin === 'P' ? t('hitung.almarhumah') : t('hitung.almarhum');
-  const mayit = adaHubungan(graf, graf.idPewaris, idOrang) ? graf.idPewaris : babakAsal(kasus, idOrang) ?? graf.idPewaris;
-  return labelOrangChecklist(graf, mayit, idOrang);
-}
+/** Sebutan yang sama dengan isian dan pohon, sebagai nama: almarhum tanpa nama tetap berkapital. */
+export const namaSingkat = (kasus: Kasus, idOrang: IdOrang): string =>
+  (kasus.graf.orang[idOrang]!.nama?.trim() ? sebutan(kasus, idOrang) : kapital(sebutan(kasus, idOrang)));
 
 /** Nama yang membedakan orang tanpa nama: label hubungan + nama babak asalnya ("Ibu Budi"). */
 export function namaJelas(kasus: Kasus, idOrang: IdOrang): string {

@@ -140,7 +140,7 @@ describe('pohon keluarga besar (B: ringkasan saudara, bingkai, sebutan)', () => 
     expect(sebut('O8')).toBe('Istri lain ayah');
     expect(sebut('O10')).toBe('Suami ibu');
     expect(sebut('O5')).toBe('Saudara laki-laki kandung');
-    expect(sebut('O6')).toBe('Saudari kandung 1');
+    expect(sebut('O6')).toBe('Saudari kandung ke-1');
     expect(sebut('O9')).toBe('Saudara laki-laki sebapak');
     expect(sebut('O11')).toBe('Saudara laki-laki seibu');
   });

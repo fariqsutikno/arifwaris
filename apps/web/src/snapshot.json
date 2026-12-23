@@ -38117,6 +38117,41 @@
    "id": "{pewaris} wafat. Sebelum hartanya dibagi, {berikutnya} ikut wafat. Kasus seperti ini disebut {munasakhat}: bagian yang sudah menjadi hak orang yang wafat belakangan diteruskan kepada ahli warisnya.",
    "ar": null,
    "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.isian.sebutan_ke",
+   "halaman": "hitung",
+   "id": "{sebutan} ke-{nomor}",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.isian.sebutan_dari",
+   "halaman": "hitung",
+   "id": "{sebutan} dari {orang}",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.isian.keadaan.wafat_sebelum",
+   "halaman": "hitung",
+   "id": "wafat lebih dulu",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.isian.keadaan.wafat_sesudah",
+   "halaman": "hitung",
+   "id": "wafat belakangan",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.isian.keadaan.belum_diisi",
+   "halaman": "hitung",
+   "id": "belum diisi",
+   "ar": null,
+   "versiTerbit": 873
   }
  ]
 }

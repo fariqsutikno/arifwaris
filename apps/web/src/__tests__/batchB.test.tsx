@@ -31,37 +31,37 @@ describe('sebutan di babak lanjutan (B1, B2)', () => {
   it('cucu disebut menurut hubungannya ke almarhum utama, bukan "Anak laki-laki 1"', () => {
     const { kasus, cucu, anak1 } = skenarioPemilik();
     expect(namaSingkat(kasus, cucu)).toBe('Cucu laki-laki');
-    expect(namaSingkat(kasus, anak1)).toBe('Anak laki-laki pertama');
+    expect(namaSingkat(kasus, anak1)).toBe('Anak laki-laki ke-1');
   });
 
   it('dua cucu: bernomor menurut hubungan ke almarhum utama', () => {
     const { kasus, anak2 } = skenarioPemilik();
     const dua = tambah(kasus, anak2, 'ANAK_LK');
     const nama = Object.values(dua.kasus.graf.orang).filter(o => o.idAyah === anak2).map(o => namaSingkat(dua.kasus, o.id));
-    expect(nama.sort()).toEqual(['Cucu laki-laki kedua', 'Cucu laki-laki pertama']);
+    expect(nama.sort()).toEqual(['Cucu laki-laki ke-1', 'Cucu laki-laki ke-2']);
   });
 
   it('judul bagian dan tombol lanjut: "Anak dari Anak laki-laki 2"', () => {
     const { kasus, anak2 } = skenarioPemilik();
     const bagian = daftarBagian(kasus).find(b => b.jenis === 'anak' && b.milik === anak2)!;
-    expect(judulBagian(kasus, bagian)).toBe('Anak dari Anak laki-laki kedua');
-    expect(judulPendek(kasus, bagian)).toBe('Anak dari Anak laki-laki kedua');
+    expect(judulBagian(kasus, bagian)).toBe('Anak dari Anak laki-laki ke-2');
+    expect(judulPendek(kasus, bagian)).toBe('Anak dari Anak laki-laki ke-2');
   });
 
   it('pasangan keturunan disebut "Istri/Suami {sebutan}" di pohon, bukan "Kerabat"', () => {
     const { kasus, menantu } = skenarioPemilik();
-    expect(buatSebutSimpul(kasus.graf)(menantu)).toBe('Istri Anak laki-laki 2');
+    expect(buatSebutSimpul(kasus.graf)(menantu)).toBe('Istri Anak laki-laki ke-2');
     const dengan = tambah(kasus, 'PEWARIS', 'ANAK_PR');
     const suami = tambah(dengan.kasus, 'PEWARIS', 'ANAK_PR');   // anak perempuan kedua, supaya sebutannya bernomor
     const grafNikah = { ...suami.kasus.graf, orang: { ...suami.kasus.graf.orang, SUAMI_X: { id: 'SUAMI_X', jenisKelamin: 'L' as const, statusHidup: 'hidup' as const, agama: 'islam' as const } },
       pernikahan: [...suami.kasus.graf.pernikahan, { idSuami: 'SUAMI_X', idIstri: dengan.id, status: 'utuh' as const }] };
-    expect(buatSebutSimpul(grafNikah)('SUAMI_X')).toBe('Suami Anak perempuan 1');
+    expect(buatSebutSimpul(grafNikah)('SUAMI_X')).toBe('Suami Anak perempuan ke-1');
   });
 
   it('anak yang sudah wafat tetap disebut hubungannya, bukan "Kerabat"', () => {
     const { kasus, anak1 } = skenarioPemilik();
     const wafat = { ...kasus, graf: { ...kasus.graf, orang: { ...kasus.graf.orang, [anak1]: { ...kasus.graf.orang[anak1]!, statusHidup: 'wafat' as const } } } };
-    expect(buatSebutSimpul(wafat.graf)(anak1)).toBe('Anak laki-laki');
+    expect(buatSebutSimpul(wafat.graf)(anak1)).toBe('Anak laki-laki ke-1');
   });
 });
 
@@ -83,7 +83,7 @@ describe('kartu "Anak dari Anak laki-laki 2" di kanvas (B1, B3, B4)', () => {
     const { kasus, anak2, cucu } = skenarioPemilik();
     bukaKartuAnak({ ...kasus, belumDiisi: [cucu] }, anak2);
     expect(screen.getByRole('group', { name: 'Cucu laki-laki' })).toBeTruthy();
-    expect(screen.queryByRole('group', { name: 'Anak laki-laki pertama' })).toBeNull();
+    expect(screen.queryByRole('group', { name: 'Anak laki-laki ke-1' })).toBeNull();
   });
 
   it('pesan kurang menyebut orangnya, bukan "masih ada yang belum diisi"', () => {
@@ -108,7 +108,7 @@ describe('kartu "Anak dari Anak laki-laki 2" di kanvas (B1, B3, B4)', () => {
   it('pertanyaan hamil umum menyebut calon yang belum punya kartu', () => {
     const { kasus, anak2, cucu } = skenarioPemilik();
     bukaKartuAnak({ ...kasus, belumDiisi: [cucu] }, anak2);
-    expect(screen.getByText('Waktu Anak laki-laki kedua wafat, apakah Istri pertama almarhum atau Istri kedua almarhum sedang hamil?')).toBeTruthy();
+    expect(screen.getByText('Waktu Anak laki-laki ke-2 wafat, apakah Istri ke-1 almarhum atau Istri ke-2 almarhum sedang hamil?')).toBeTruthy();
   });
 });
 
@@ -129,7 +129,7 @@ describe('pohon kecil kisah harta (B5)', () => {
     const { kasus, anak2, menantu, cucu } = skenarioPemilik();
     const babak = babakKisah(kasus).find(b => b.idMayit === anak2)!;
     const { container } = render(<BabakKisah kasus={kasus} babak={babak} ubah={() => undefined} kirim={() => undefined} terbuka={false} saatBuka={() => undefined} saatTutup={() => undefined} />);
-    expect(container.querySelector(`[data-orang="${menantu}"] b`)!.textContent).toBe('Istri Anak laki-laki 2');
+    expect(container.querySelector(`[data-orang="${menantu}"] b`)!.textContent).toBe('Istri Anak laki-laki ke-2');
     expect(container.querySelector(`[data-orang="${cucu}"] b`)!.textContent).toBe('Cucu laki-laki');
     expect(container.textContent).not.toContain('Kerabat');
   });

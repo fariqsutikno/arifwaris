@@ -9,7 +9,6 @@ import {
 } from '@waris/latihan';
 import { LABEL_SEHARI } from './konten/ahliWaris';
 import { t } from './terjemah';
-import { urutanKata } from './urutanKata';
 
 export {
   daftarInduk, hapusAhliWaris, hitungIsian, hubungkanAnakTanpaOrangTuaLain, idBaru, INDUK_BARU_WAFAT, isiOrangTua,
@@ -48,8 +47,10 @@ export const batasJumlah = (kunci: KunciAhliWaris): number | undefined =>
 /** Hubungan ke `idMayit` tanpa nomor ("Anak laki-laki", "Kakek dari ibu"); undefined bila tidak bisa diturunkan dari graf. */
 export function peranDariMayit(graf: GrafKeluarga, idMayit: IdOrang, idOrang: IdOrang, kunci?: KunciAhliWaris, singkat = false): string | undefined {
   const kunciOrang = kunci ?? (Object.entries(hitungIsian(graf, idMayit)).find(([, ids]) => ids!.includes(idOrang))?.[0] as KunciAhliWaris | undefined);
-  if (kunciOrang) return labelPeran(kunciOrang, singkat);
+  // Leluhur disebut menurut jalurnya, hidup atau wafat: ayahnya kakek berperan KAKEK di engine, tetapi bukan "Kakek dari ayah".
   const jalur = jalurKeLeluhur(graf, idMayit, idOrang);
+  if (jalur && jalur.length > 1) return sebutLeluhur(graf, jalur);
+  if (kunciOrang) return labelPeran(kunciOrang, singkat);
   if (jalur) return sebutLeluhur(graf, jalur);
   const tiri = sebutOrangTuaTiri(graf, idMayit, idOrang);
   if (tiri) return tiri;
@@ -129,7 +130,7 @@ export function labelHubungan(graf: GrafKeluarga, idMayit: IdOrang, idOrang: IdO
   return label === t('hitung.kerabat') ? undefined : label;
 }
 
-/** Hubungan ke `idMayit` + urutan bila perannya bisa lebih dari satu orang yang hidup ("Anak laki-laki kedua"; `singkat` untuk tempat sempit: "Anak laki-laki 2"); tanpa nama orangnya. */
+/** Hubungan ke `idMayit` + urutan bila perannya bisa lebih dari satu orang yang hidup ("Anak laki-laki ke-2"; `singkat` memendekkan label saudara); tanpa nama orangnya. */
 export function labelBawaan(graf: GrafKeluarga, idMayit: IdOrang, idOrang: IdOrang, kunci?: KunciAhliWaris, singkat = false): string {
   return labelDasar(graf, idMayit, idOrang, kunci, singkat).bernomor;
 }
@@ -144,13 +145,15 @@ function labelDasar(graf: GrafKeluarga, idMayit: IdOrang, idOrang: IdOrang, kunc
   const cicit = adalahCicit(idOrang);
   const label = cicit ? (kunciOrang === 'CUCU_LK' ? t('hitung.cicit_laki_laki') : t('hitung.cicit_perempuan'))
     : hubunganKeMayit(graf, idMayit, idOrang, kunciOrang, singkat) ?? t('hitung.kerabat');
-  const sePeran = (kunciOrang ? isian[kunciOrang] ?? [] : []).filter(id => adalahCicit(id) === cicit);
+  // Hanya yang bersebutan sama yang dinomori (kakek dan ayahnya kakek satu peran, tetapi sebutannya beda). Yang sudah wafat ikut dihitung: nomor tidak boleh bergeser saat keadaan orang lain diubah, dan dua orang tidak boleh bersebutan sama.
+  const semua = kelompokkanPerKunci(graf, idMayit, () => true);
+  const kunciNomor = kunciOrang ?? (Object.entries(semua).find(([, ids]) => ids!.includes(idOrang))?.[0] as KunciAhliWaris | undefined);
+  const sePeran = (kunciNomor ? semua[kunciNomor] ?? [] : []).filter(id => adalahCicit(id) === cicit && (cicit || (hubunganKeMayit(graf, idMayit, id, undefined, singkat) ?? t('hitung.kerabat')) === label) && !graf.orang[id]!.penghubung && graf.orang[id]!.statusHidup !== 'dalamKandungan');
   const urutan = sePeran.indexOf(idOrang);
-  // Tempat sempit (kotak pohon) tetap angka; selebihnya kata urutan (HSL-193).
-  return { label, bernomor: sePeran.length > 1 ? `${label} ${singkat ? urutan + 1 : urutanKata(urutan, sePeran.length)}` : label };
+  return { label, bernomor: sePeran.length > 1 && urutan >= 0 ? t('hitung.isian.sebutan_ke', { sebutan: label, nomor: urutan + 1 }) : label };
 }
 
-/** "Anak laki-laki kedua" ("Anak laki-laki 2" bila `singkat`), "Ahmad (Anak laki-laki)", atau "Anak laki-laki (sudah wafat)" untuk penghubung. Dipakai juga di langkah 5. */
+/** "Anak laki-laki ke-2", "Ahmad (Anak laki-laki)", atau "Anak laki-laki (sudah wafat)" untuk penghubung. Dipakai juga di langkah 5. */
 export function labelOrangChecklist(graf: GrafKeluarga, idMayit: IdOrang, idOrang: IdOrang, kunci?: KunciAhliWaris, singkat = false): string {
   const orang = graf.orang[idOrang]!;
   const { label, bernomor } = labelDasar(graf, idMayit, idOrang, kunci, singkat);

@@ -1,0 +1,63 @@
+import { describe, expect, it } from 'vitest';
+import { kasusBaru } from '../../kasus';
+import { namaSingkat } from '../../keadaanOrang';
+import { perluNama, pecahSebutan, sebutan, tampilkan, tandaiAkhir, teksPolos } from '../sebutan';
+import { beriNama, duaIstri, labelKotak, satuIstri, tambah } from './alat';
+
+describe('sebutan orang', () => {
+  it('dua istri tanpa nama bernomor dan diminta nama; sesudah diberi nama tidak lagi', () => {
+    const { kasus, istri1, istri2 } = duaIstri();
+    expect([sebutan(kasus, istri1), sebutan(kasus, istri2)]).toEqual(['Istri ke-1', 'Istri ke-2']);
+    expect(perluNama(kasus, istri1)).toBe(true);
+    expect(perluNama(beriNama(kasus, istri1, 'Ani'), istri1)).toBe(false);
+  });
+
+  it('satu istri: "Istri", tidak diminta nama', () => {
+    const { kasus, istri } = satuIstri();
+    expect(sebutan(kasus, istri)).toBe('Istri');
+    expect(perluNama(kasus, istri)).toBe(false);
+  });
+
+  it('nama berisi spasi saja dianggap kosong', () => {
+    const { kasus, istri } = satuIstri();
+    expect(sebutan(beriNama(kasus, istri, '   '), istri)).toBe('Istri');
+  });
+
+  it('dua orang bernama sama tetap bisa dibedakan', () => {
+    const satu = tambah(kasusBaru('L'), 'PEWARIS', 'ANAK_LK', { nama: 'Ali' });
+    const dua = tambah(satu.kasus, 'PEWARIS', 'ANAK_LK', { nama: 'Ali' });
+    expect(tampilkan(dua.kasus, satu.id).judul).toBe('Ali');
+    expect(tampilkan(dua.kasus, satu.id).asal).not.toBe(tampilkan(dua.kasus, dua.id).asal);
+  });
+
+  it('cucu dari anak perempuan yang ikut wafat: disebut lewat ibunya, bukan "Kerabat"', () => {
+    const anak = tambah(kasusBaru('L'), 'PEWARIS', 'ANAK_PR');
+    const cucu = tambah(anak.kasus, anak.id, 'ANAK_LK');
+    const kasus = { ...cucu.kasus, urutanWafat: [anak.id] };
+    expect(sebutan(kasus, cucu.id)).toBe('Anak laki-laki dari Anak perempuan');
+    expect(pecahSebutan(sebutan(kasus, cucu.id))).toEqual(['Anak laki-laki', 'dari Anak perempuan']);
+  });
+
+  it('anak dari ayah beristri dua menyebut ibunya', () => {
+    const { kasus, istri2 } = duaIstri();
+    const anak = tambah(kasus, 'PEWARIS', 'ANAK_LK', { idIbu: istri2 });
+    expect(sebutan(anak.kasus, anak.id)).toBe('Anak laki-laki dari Istri ke-2');
+    expect(tandaiAkhir(anak.kasus, 'Suami Istri ke-2', [istri2])).toEqual(['Suami ', { orang: istri2 }]);
+    expect(teksPolos(anak.kasus, ['Suami ', { orang: istri2 }])).toBe('Suami Istri ke-2');
+  });
+
+  it('namaSingkat, sebutan, dan label kotak pohon sama', () => {
+    const { kasus, istri1, istri2 } = duaIstri();
+    for (const id of [istri1, istri2]) expect(new Set([sebutan(kasus, id), namaSingkat(kasus, id), labelKotak(kasus, id)]).size).toBe(1);
+  });
+
+  it('nama isian dipakai apa adanya, huruf kecil tidak diubah', () => {
+    const { kasus, istri } = satuIstri();
+    expect(namaSingkat(beriNama(kasus, istri, 'al-Fatih'), istri)).toBe('al-Fatih');
+  });
+
+  it('almarhum tanpa nama: kecil di tengah kalimat, kapital sebagai nama', () => {
+    expect(sebutan(kasusBaru('L'), 'PEWARIS')).toBe('almarhum');
+    expect(namaSingkat(kasusBaru('L'), 'PEWARIS')).toBe('Almarhum');
+  });
+});

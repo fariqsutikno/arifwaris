@@ -1,0 +1,113 @@
+// Satu sebutan per orang untuk kartu, pohon, dan hasil. Menerima Kasus + orang; menyerahkan nama isian, atau sebutan
+// hubungannya ke almarhum yang cukup untuk membedakannya dari orang lain ("Istri ke-2", "Anak laki-laki dari Istri ke-1").
+
+import { orangDalamKejadian, type IdOrang } from '@waris/engine';
+import { adaHubungan, labelOrangChecklist, ubahNama } from '../checklist';
+import type { Kasus } from '../kasus';
+import { anakDari, babakAsal, keadaanOrang, pasanganDari, sekali } from '../keadaanDasar';
+import { t } from '../terjemah';
+
+/** Di tengah kalimat: almarhum tanpa nama ditulis kecil; sebagai judul pakai `kapital`. */
+export function sebutan(kasus: Kasus, id: IdOrang): string {
+  const { orang, idPewaris } = kasus.graf;
+  const { nama, idAyah, idIbu } = orang[id]!;
+  const dasar = sebutanUnik(kasus, id);
+  if (nama?.trim()) return dasar;
+  if (id === idPewaris) return dasar.toLowerCase();
+  // Anak dari ayah beristri lebih dari satu: ibunya disebut kalau sudah diketahui.
+  const ibuPerluDisebut = idAyah === idPewaris && idIbu && !orang[idIbu]!.penghubung && pasanganDari(kasus, idPewaris).length > 1;
+  return ibuPerluDisebut ? sebutanDari(dasar, sebutan(kasus, idIbu)) : dasar;
+}
+
+/** Nama tidak wajib; hanya diminta bila sebutannya bernomor (ada yang sejenis) atau orangnya akan punya kartu sendiri. */
+export const perluNama = (kasus: Kasus, id: IdOrang): boolean =>
+  !kasus.graf.orang[id]!.nama?.trim() && (/ ke-\d+/.test(sebutan(kasus, id)) || orangDalamKejadian(kasus.urutanWafat).includes(id));
+
+export const kapital = (teks: string) => teks.charAt(0).toUpperCase() + teks.slice(1);
+export const gabung = (daftar: string[]) => (daftar.length < 2 ? daftar.join('') : `${daftar.slice(0, -1).join(', ')}${t('umum.dan')}${daftar.at(-1)}`);
+
+const sebutanDari = (siapa: string, orang: string) => t('hitung.isian.sebutan_dari', { sebutan: siapa, orang });
+const sebutanKe = (siapa: string, nomor: number) => t('hitung.isian.sebutan_ke', { sebutan: siapa, nomor });
+
+/** "Anak laki-laki dari Istri ke-1" → judul "Anak laki-laki", keterangan "dari Istri ke-1". */
+export const pecahSebutan = (teks: string): [judul: string, keterangan: string] => {
+  const pemisah = sebutanDari('', '');
+  const batas = teks.indexOf(pemisah);
+  return batas < 0 ? [teks, ''] : [teks.slice(0, batas), teks.slice(batas + 1)];
+};
+
+export interface Tampilan { judul: string; asal: string; keadaan: string; jenis: string; kelamin: 'L' | 'P' }
+
+/** Nama sebagai judul; hubungan sebagai `asal`, keadaan terpisah. `peran` = hubungan tanpa nama. */
+export function tampilkan(kasus: Kasus, id: IdOrang, peran = sebutPeran(kasus, id)): Tampilan {
+  const { nama, jenisKelamin } = kasus.graf.orang[id]!;
+  const [judul, asal] = pecahSebutan(peran);
+  const jenis = kasus.belumDiisi?.includes(id) ? 'belumDiisi' : keadaanOrang(kasus, id);
+  return { judul: nama?.trim() ? nama : judul, asal: nama?.trim() ? peran : asal, jenis, keadaan: KEADAAN_RINGKAS[jenis] ?? t('hitung.penutup.status_hidup'), kelamin: jenisKelamin };
+}
+const sebutPeran = (kasus: Kasus, id: IdOrang) =>
+  kapital(sebutan(kasus.graf.orang[id]!.nama ? { ...kasus, graf: ubahNama(kasus.graf, id, '') } : kasus, id));
+
+/** Keadaan yang tidak ada di sini (hidup, khuntsa, dan seterusnya) tampil "masih hidup". */
+const KEADAAN_RINGKAS: Record<string, string> = {
+  belumDiisi: t('hitung.isian.keadaan.belum_diisi'), wafatSebelum: t('hitung.isian.keadaan.wafat_sebelum'), wafatSesudah: t('hitung.isian.keadaan.wafat_sesudah'),
+  bersamaan: t('hitung.penutup.status_bersamaan'), hilang: t('hitung.kanvas.ket_hilang'), belumTahu: t('hitung.kanvas.ket_belum_tahu'),
+};
+
+/** Kalimat yang menyebut orang; di layar, orangnya jadi pill berlambang. */
+export type Teks = Array<string | { orang: IdOrang }>;
+export const teksPolos = (kasus: Kasus, teks: Teks) => teks.map(satu => (typeof satu === 'string' ? satu : sebutan(kasus, satu.orang))).join('');
+/** "Suami Istri ke-2" → "Suami " + orang Istri ke-2, bila kalimatnya berakhir dengan sebutan salah satu `calon`. */
+export function tandaiAkhir(kasus: Kasus, kalimat: string, calon: IdOrang[]): Teks {
+  const cocok = calon.filter(id => kalimat.endsWith(` ${sebutan(kasus, id)}`)).sort((a, b) => sebutan(kasus, b).length - sebutan(kasus, a).length)[0];
+  return cocok ? [kalimat.slice(0, -sebutan(kasus, cocok).length), { orang: cocok }] : [kalimat];
+}
+
+// ─── Penyusun sebutan ─────────────────────────────────────────────────────────
+
+/** Hubungan ke almarhum pemilik harta, sama dengan pohon. Yang tak punya hubungan ke pemilik disebut menurut babak asalnya. */
+const sebutanHubungan = sekali((kasus: Kasus, id): string => {
+  const { graf } = kasus;
+  const orang = graf.orang[id]!;
+  if (orang.nama?.trim()) return orang.nama;
+  if (id === graf.idPewaris) return orang.jenisKelamin === 'P' ? t('hitung.almarhumah') : t('hitung.almarhum');
+  const mayit = adaHubungan(graf, graf.idPewaris, id) ? graf.idPewaris : babakAsal(kasus, id) ?? graf.idPewaris;
+  // Nama berisi spasi saja dibuang dulu; graf tanpa nama dipakai apa adanya supaya simpanan peran per graf tetap terpakai.
+  return labelOrangChecklist(orang.nama ? ubahNama(graf, id, '') : graf, mayit, id);
+});
+
+const tanpaHubungan = (label: string) => label.startsWith(t('hitung.kerabat'));
+
+/** Dua orang tanpa nama tidak boleh bersebutan sama. */
+const sebutanUnik = sekali((kasus: Kasus, id): string => {
+  const { orang } = kasus.graf;
+  const dasar = sebutanHubungan(kasus, id);
+  if (tanpaHubungan(dasar)) return sebutanLewatKerabat(kasus, id) ?? dasar;
+  const kembar = orang[id]!.nama?.trim() ? [] : Object.keys(orang).filter(lain =>
+    !orang[lain]!.nama?.trim() && !orang[lain]!.penghubung && orang[lain]!.statusHidup !== 'dalamKandungan' && sebutanHubungan(kasus, lain) === dasar);
+  return kembar.length > 1 ? sebutanKe(dasar, kembar.indexOf(id) + 1) : dasar;
+});
+
+/**
+ * Orang yang bukan ahli waris almarhum pertama (bibi, anak dari anak perempuan) disebut lewat almarhum lain atau orang tuanya, bukan "Kerabat".
+ * Almarhum hanya disebut lewat almarhum sebelumnya, supaya dua orang tidak saling menunggu sebutan.
+ */
+function sebutanLewatKerabat(kasus: Kasus, id: IdOrang): string | undefined {
+  const { graf } = kasus;
+  const urutan = orangDalamKejadian(kasus.urutanWafat);
+  const giliran = urutan.indexOf(id);
+  const sebelumnya = giliran < 0 ? urutan : urutan.slice(0, giliran);
+  for (const mayit of sebelumnya) {
+    const label = labelOrangChecklist(graf, mayit, id);
+    if (!tanpaHubungan(label)) return sebutanDari(label, sebutanUnik(kasus, mayit));
+  }
+  const { idAyah, idIbu, jenisKelamin } = graf.orang[id]!;
+  // Almarhum hanya boleh disebut lewat orang tua yang sebutannya tidak balik merujuk ke dia ("Ibu dari X" ↔ "Anak dari Y").
+  const punyaSebutanSendiri = (satu: IdOrang) =>
+    !!graf.orang[satu]!.nama || [graf.idPewaris, ...sebelumnya].some(mayit => mayit === satu || !tanpaHubungan(labelOrangChecklist(graf, mayit, satu)));
+  const orangTua = [idAyah, idIbu].find(satu => satu && !graf.orang[satu]!.penghubung && (giliran < 0 || punyaSebutanSendiri(satu)));
+  if (!orangTua) return undefined;
+  const sejenis = anakDari(kasus, orangTua).filter(satu => graf.orang[satu]!.jenisKelamin === jenisKelamin && !graf.orang[satu]!.nama);
+  const anak = jenisKelamin === 'L' ? t('hitung.anak_laki_laki') : t('hitung.anak_perempuan');
+  return sebutanDari(sejenis.length > 1 ? sebutanKe(anak, sejenis.indexOf(id) + 1) : anak, sebutanUnik(kasus, orangTua));
+}
