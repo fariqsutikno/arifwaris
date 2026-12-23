@@ -88,6 +88,15 @@ describe('TabelLatihan — soal biasa', () => {
     expect(percobaanKe(0).hasilKolom.map(kolom => kolom.status)).toEqual(['salah', 'benar', 'benar']); // semua kolom dinilai, bukan berhenti
   });
 
+  it('dua kolom salah: umpan menamai yang pertama dan menyebut jumlah kolom lain (LAT-007)', () => {
+    tampilkan();
+    isiBenar();
+    pilih('Istri', '1/4');
+    ketik('Saham akhir Istri', '99');
+    periksa();
+    expect(umpanTeks()).toBe('Kolom Bagian belum tepat semua. Masih ada 1 kolom lain yang belum tepat.');
+  });
+
   it('kolom belum lengkap: umpan kuning dan bukan percobaan', () => {
     tampilkan();
     periksa();

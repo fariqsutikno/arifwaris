@@ -103,6 +103,8 @@ export function TabelLatihan({ tabel, mode, jangkar, saatPercobaan, terbuka, ban
   const [isian, setIsian] = useState<IsianTabel>(() => (kodeSoal && bacaIsianSoal(kodeSoal, revisiSoal)?.isian) || { kepala: {}, sel: {} });
   const isianAwal = useRef(isian);
   const [hasil, setHasil] = useState<HasilNilai | null>(null);
+  // LAT-007: umpan menunjuk kolom salah pertama saja, tapi menyebut berapa kolom lain yang juga belum tepat (tanpa menamainya).
+  const [kolomSalahLain, setKolomSalahLain] = useState(0);
   const [tolakBulat, setTolakBulat] = useState<'bukanBulat' | 'terlaluPanjang' | false>(false);
   const sudahBergabung = useRef(new Set<string>());
 
@@ -132,6 +134,7 @@ export function TabelLatihan({ tabel, mode, jangkar, saatPercobaan, terbuka, ban
     const hasilKolom = nilaiSemuaKolom(tabel, efektif, jangkar);
     const nilai = putusanLatihan(hasilKolom);
     setHasil(nilai);
+    setKolomSalahLain(nilai.jenis === 'salah' ? hasilKolom.filter(kolom => kolom.status === 'salah').length - 1 : 0);
     setTolakBulat(false);
     setSasaran(nilai.jenis === 'benar' ? null : kolomSasaran(hasilKolom, dibuka));
     if (nilai.jenis !== 'benar' && hitungTerisi(isian) > 0) setUsaha(jumlah => jumlah + 1);
@@ -295,7 +298,7 @@ export function TabelLatihan({ tabel, mode, jangkar, saatPercobaan, terbuka, ban
   });
 
   const adaKolomDibuka = semuaKunci || dibuka.size > 0;
-  const umpan = semuaKunci || (selesai && adaKolomDibuka) ? { gaya: 'buka', teks: t('hitung.tabel.jawaban_dibuka') } : hasilUmpan(hasil, tabel, namaDari);
+  const umpan = semuaKunci || (selesai && adaKolomDibuka) ? { gaya: 'buka', teks: t('hitung.tabel.jawaban_dibuka') } : hasilUmpan(hasil, tabel, namaDari, kolomSalahLain);
   const judulKolomBantuan = (idKolom: string) => (idKolom === ID_KOLOM_PENGALI ? t('hitung.tabel.pengali') : judul(tabel.kolom.find(kolom => kolom.id === idKolom)!));
   // Tautan muncul di kolom pertama yang belum benar setelah 2 usaha; sesudah ada kolom dibuka, kolom berikutnya langsung dibantu.
   const tampilBantuan = !!bantuan && !selesai && !semuaKunci && !terkunci && sasaran !== null && (usaha >= USAHA_SEBELUM_PETUNJUK || dibuka.size > 0);
@@ -415,14 +418,15 @@ function hitungKotak(tabel: TabelSoal, jangkar: Jangkar | null): number {
   return kepala + pengali + sel;
 }
 
-function hasilUmpan(hasil: HasilNilai | null, tabel: TabelSoal, namaDari: (id: string) => string): { gaya: string; teks: string } | null {
+function hasilUmpan(hasil: HasilNilai | null, tabel: TabelSoal, namaDari: (id: string) => string, kolomSalahLain = 0): { gaya: string; teks: string } | null {
   if (!hasil) return null;
   const judul = (idKolom: string) => judulKolomDari(tabel.kolom.find(kolom => kolom.id === idKolom)!, namaDari);
   // Baris Pengali bukan kolom di `tabel.kolom`; kalimatnya sendiri (B6 langkah 6).
   if (hasil.jenis !== 'benar' && hasil.idKolom === 'pengali') return hasil.jenis === 'belumLengkap'
     ? { gaya: 'kurang', teks: t('hitung.tabel.pengali_belum_lengkap') } : { gaya: 'salah', teks: t('hitung.tabel.pengali_belum_tepat') };
   if (hasil.jenis === 'belumLengkap') return { gaya: 'kurang', teks: t('hitung.tabel.kolom_belum_lengkap', { judul: judul(hasil.idKolom) }) };
-  if (hasil.jenis === 'salah') return { gaya: 'salah', teks: t('hitung.bantuan.umpan_kolom_salah', { judul: judul(hasil.idKolom) }) };
+  if (hasil.jenis === 'salah') return { gaya: 'salah', teks: [t('hitung.bantuan.umpan_kolom_salah', { judul: judul(hasil.idKolom) }),
+    kolomSalahLain > 0 ? t('hitung.bantuan.umpan_kolom_salah_lain', { jumlah: angka(String(kolomSalahLain)) }) : ''].filter(Boolean).join(' ') };
   if (hasil.bentukTerkecil.length === 0) return { gaya: 'benar', teks: t('hitung.tabel.benar_semua') };
   const daftar = hasil.bentukTerkecil.map(bentuk => t('hitung.tabel.butir_terkecil', { judul: judul(bentuk.idKolom), diisi: angka(String(bentuk.diisi)), terkecil: angka(String(bentuk.terkecil)) })).join(', ');
   return { gaya: 'benar', teks: t('hitung.tabel.benar_semua_terkecil', { daftar }) };

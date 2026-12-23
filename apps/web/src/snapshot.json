@@ -37683,6 +37683,13 @@
    "id": "{jumlah} kasus dibuat oleh versi aplikasi lain dan belum bisa dibuka di sini. Kasusnya tidak dihapus; coba lagi setelah aplikasi diperbarui.",
    "ar": null,
    "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.bantuan.umpan_kolom_salah_lain",
+   "halaman": "hitung",
+   "id": "Masih ada {jumlah} kolom lain yang belum tepat.",
+   "ar": null,
+   "versiTerbit": 873
   }
  ]
 }
