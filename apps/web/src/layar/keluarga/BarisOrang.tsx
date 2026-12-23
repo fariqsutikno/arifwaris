@@ -10,7 +10,8 @@ import type { Kasus } from '../../kasus';
 import { LABEL_SEHARI, sebutAlmarhum } from '../../konten/ahliWaris';
 import { hapusBaris, orangDenganKunci, orangYangHilang } from '../../isianBagian';
 import {
-  alasanBarisKurang, alasanWafatSesudahDitolak, jawabLanjutan, keadaanTerpilih, lanjutanDiperlukan, pilihanKeadaan, pilihKeadaan, type PilihanKeadaan,
+  alasanBarisKurang, alasanWafatSesudahDitolak, jawabLanjutan, kelaminBisaBelumJelas, keadaanTerpilih, lanjutanDiperlukan, pilihanKeadaan, pilihKeadaan,
+  tandaiBelumDiisi, type PilihanKeadaan,
 } from '../../keadaanBaris';
 import { calonIbuJanin, keadaanOrang, namaSingkat } from '../../keadaanOrang';
 import { dampakHapus } from '../../kerabatPohon';
@@ -20,6 +21,7 @@ import { urutanKata } from '../../urutanKata';
 import { t } from '../../terjemah';
 import { DialogKonfirmasi } from '../../ui/Dialog';
 import { Ikon } from '../../ui/Ikon';
+import { DialogKeadaan } from '../keadaan/DialogKeadaan';
 import { PertanyaanHamil } from '../keadaan/PertanyaanHamil';
 import { IsianTahun } from './IsianTahun';
 
@@ -87,11 +89,18 @@ export function BarisOrang({ kasus, id, kunci, milik, ubah, tandaiKurang, disoro
         <span className="keadaan-label" id={idLabel}>{t('hitung.kanvas.keadaan_tanya')}</span>
         <div className="seg" role="radiogroup" aria-labelledby={idLabel}>
           {pilihanKeadaan(kunci).map(nilai => (
-            <button key={nilai} type="button" role="radio" aria-checked={terpilih === nilai} onClick={() => pilih(nilai)}>
+            <button key={nilai} type="button" role="radio" aria-checked={terpilih === nilai || (nilai === 'hidup' && terpilih === 'khuntsa')} onClick={() => pilih(nilai)}>
               {LABEL_KEADAAN[nilai]()}
             </button>
           ))}
         </div>
+        {/* LAB-024: kelamin pertanyaan sendiri, terpisah dari hidup/wafat; hanya untuk peran yang bisa khuntsa [R13-9]. */}
+        {kelaminBisaBelumJelas(kunci) && (terpilih === 'hidup' || terpilih === 'khuntsa') && <>
+          <PilihanSegmen label={t('hitung.kanvas.kelamin_tanya')} terpilih={terpilih === 'khuntsa' ? 'belumJelas' : 'jelas'}
+            pilihan={[['jelas', orang.jenisKelamin === 'P' ? t('hitung.kanvas.kelamin_pr') : t('hitung.kanvas.kelamin_lk')], ['belumJelas', t('hitung.kanvas.kelamin_belum_jelas')]]}
+            saatPilih={nilai => pilih(nilai === 'belumJelas' ? 'khuntsa' : 'hidup')} />
+          <p className="kecil redup">{t('hitung.kanvas.kelamin_belum_jelas_alasan')}</p>
+        </>}
         {diaturDiLanjutan
           ? <p className="kecil redup">{terpilih === 'hilang' ? t('hitung.kanvas.catatan_hilang') : t('hitung.kanvas.catatan_cerai')}</p>
           : <LanjutanBaris kasus={kasus} id={id} milik={milik} terpilih={terpilih} ubah={ubah} />}
@@ -157,7 +166,7 @@ export function LanjutanBaris({ kasus, id, milik, terpilih, ubah }: {
   const nikah = kasus.graf.pernikahan.find(satu => satu.idSuami === id || satu.idIstri === id);
   const jawab = (jawaban: Parameters<typeof jawabLanjutan>[3]) => ubah(k => jawabLanjutan(k, id, milik, jawaban));
   switch (terpilih) {
-    case 'wafat': return <KapanWafat kasus={kasus} id={id} milik={milik} rel={rel} menunggu={menunggu} jawab={jawab} />;
+    case 'wafat': return <KapanWafat kasus={kasus} id={id} milik={milik} rel={rel} menunggu={menunggu} jawab={jawab} ubahKasus={ubah} />;
     case 'belumTahu': return <p className="kecil redup">{t('hitung.kanvas.belum_tahu_catatan')}</p>;
     case 'hilang': return <PilihanSegmen label={t('hitung.kanvas.putusan_tanya')} terpilih={menunggu ? null : 'belum'}
       pilihan={[['belum', t('hitung.kanvas.belum_ada')], ['sudah', t('hitung.kanvas.sudah_ada')]]}
@@ -166,21 +175,27 @@ export function LanjutanBaris({ kasus, id, milik, terpilih, ubah }: {
       terpilih={nikah?.status === 'talakBain' ? 'sudah' : menunggu ? null : 'belum'}
       pilihan={[['belum', t('hitung.kanvas.belum_selesai')], ['sudah', t('hitung.kanvas.sudah_selesai')]]}
       saatPilih={nilai => jawab({ jenis: 'iddah', selesai: nilai === 'sudah' })} />;
-    case 'khuntsa': return <PilihanSegmen label={t('hitung.kanvas.baligh_tanya')}
-      terpilih={kasus.graf.orang[id]?.khuntsa === 'tidakDiharapkanJelas' ? 'sudah' : menunggu ? null : 'belum'}
-      pilihan={[['belum', t('hitung.kanvas.belum')], ['sudah', t('hitung.kanvas.sudah')]]}
-      saatPilih={nilai => jawab({ jenis: 'baligh', sudah: nilai === 'sudah' })} />;
+    // [R13-9] [SYF] tidak mengubah hasil; jawaban hanya dipakai [HNB] (sekunder, Lahim), jadi tidak wajib dan alasannya disebut.
+    case 'khuntsa': return <>
+      <PilihanSegmen label={t('hitung.kanvas.baligh_tanya')}
+        terpilih={kasus.graf.orang[id]?.khuntsa === 'tidakDiharapkanJelas' ? 'sudah' : menunggu ? null : 'belum'}
+        pilihan={[['belum', t('hitung.kanvas.belum')], ['sudah', t('hitung.kanvas.sudah')]]}
+        saatPilih={nilai => jawab({ jenis: 'baligh', sudah: nilai === 'sudah' })} />
+      <p className="kecil redup">{t('hitung.kanvas.baligh_alasan')}</p>
+    </>;
     default: return null;
   }
 }
 
-function KapanWafat({ kasus, id, milik, rel, menunggu, jawab }: {
+function KapanWafat({ kasus, id, milik, rel, menunggu, jawab, ubahKasus }: {
   kasus: Kasus; id: IdOrang; milik: IdOrang; rel: string; menunggu: boolean;
-  jawab: (jawaban: Parameters<typeof jawabLanjutan>[3]) => void;
+  jawab: (jawaban: Parameters<typeof jawabLanjutan>[3]) => void; ubahKasus: (f: (k: Kasus) => Kasus) => void;
 }) {
   const tahunMilik = kasus.waktu?.[milik]?.wafat?.tahun;
   const otomatis = waktuRelatif(kasus, id, milik);
-  const sesudah = keadaanOrang(kasus, id) === 'wafatSesudah';
+  const keadaan = keadaanOrang(kasus, id);
+  const sesudah = keadaan === 'wafatSesudah';
+  const [dialogBersamaan, setDialogBersamaan] = useState(false);
   const alasanDitolak = alasanWafatSesudahDitolak(kasus, id, milik);
   const [tahunDibuka, setTahunDibuka] = useState(false);
   const tahunTerbuka = tahunDibuka || !!kasus.waktu?.[id]?.wafat;
@@ -192,9 +207,13 @@ function KapanWafat({ kasus, id, milik, rel, menunggu, jawab }: {
           ? t('hitung.kanvas.berarti_sebelum', { rel, tahun: tahunMilik! }) : t('hitung.kanvas.berarti_sesudah', { rel, tahun: tahunMilik! })}
           {alasanDitolak && <> {alasanDitolak}</>}</span>
         : <PilihanSegmen label={t('hitung.kanvas.waktu_tanya_rel_kosong', { rel })}
-          terpilih={menunggu ? null : sesudah ? 'sesudah' : 'sebelum'}
-          pilihan={[['sebelum', t('hitung.kanvas.sebelum')], ['sesudah', t('hitung.kanvas.sesudah')]]}
-          saatPilih={nilai => jawab({ jenis: 'wafat', waktu: nilai === 'sesudah' ? 'sesudah' : 'sebelum' })} />}
+          terpilih={keadaan === 'bersamaan' ? 'bersamaan' : menunggu ? null : sesudah ? 'sesudah' : 'sebelum'}
+          pilihan={[['sebelum', t('hitung.kanvas.sebelum')], ['sesudah', t('hitung.kanvas.sesudah')], ['bersamaan', t('hitung.kanvas.bersamaan')]]}
+          saatPilih={nilai => (nilai === 'bersamaan' ? setDialogBersamaan(true) : jawab({ jenis: 'wafat', waktu: nilai === 'sesudah' ? 'sesudah' : 'sebelum' }))} />}
+      {keadaan === 'bersamaan' && <p className="kecil redup">{t('hitung.kanvas.bersamaan_alasan')}</p>}
+      {/* [R13-10] 13d: alur gharqa yang sama dengan dialog keadaan (serentak / lupa / tidak diketahui, lalu harta orang itu). */}
+      {dialogBersamaan && <DialogKeadaan kasus={kasus} idOrang={id} mulaiDi="serentak" saatBatal={() => setDialogBersamaan(false)}
+        saatSelesai={baru => { setDialogBersamaan(false); ubahKasus(() => tandaiBelumDiisi(baru, id, false)); }} />}
       {tahunTerbuka
         ? <IsianTahun label={t('hitung.kanvas.tahun_wafatnya')} contoh={t('hitung.kanvas.tahun_kalau_ingat')} nilai={kasus.waktu?.[id]?.wafat}
           fokus={tahunDibuka} saatUbah={tahun => jawab({ jenis: 'wafat', tahun: tahun ?? null })} />

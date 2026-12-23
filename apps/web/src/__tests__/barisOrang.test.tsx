@@ -142,14 +142,36 @@ describe('BarisOrang dan PenghitungOrang (spec kanvas 5.3, 5.4)', () => {
     expect(container.querySelector('[aria-haspopup]')).toBeNull();
   });
 
-  it('Bingung memilih? memuat arti tiga pil; khuntsa hanya untuk peran yang bisa', () => {
-    const { unmount } = render(<BingungMemilih daftarKunci={['AYAH', 'IBU']} />);
+  it('Bingung memilih? memuat arti tiga pil; khuntsa bukan pil keadaan (LAB-024)', () => {
+    render(<BingungMemilih daftarKunci={['AYAH', 'ANAK_LK']} />);
     const ringkas = document.querySelector('details')!.textContent!;
     for (const kata of ['Masih hidup', 'Sudah wafat', 'Belum tahu']) expect(ringkas).toContain(kata);
     for (const kata of ['Hilang tanpa kabar', 'Sudah bercerai', 'Lainnya', 'Kelaminnya belum jelas']) expect(ringkas).not.toContain(kata);
-    unmount();
-    render(<BingungMemilih daftarKunci={['ANAK_LK']} />);
-    expect(document.querySelector('details')!.textContent).toContain('Kelaminnya belum jelas');
+  });
+
+  it('jenis kelamin ditanya terpisah untuk anak yang hidup; Belum jelas menandai khuntsa tanpa menahan Lanjut (LAB-024)', () => {
+    const { kasus, budi } = keluargaKarto();
+    render(<Uji awal={pilihKeadaan(kasus, budi, 'hidup', 'PEWARIS')} bagian={ANAK} kunci="ANAK_LK" />);
+    const baris = document.getElementById(`baris-${budi}`)!;
+    fireEvent.click(within(baris).getByRole('radio', { name: 'Belum jelas (khuntsa)' }));
+    expect(terakhir.graf.orang[budi]!.khuntsa).toBe('diharapkanJelas');
+    expect(within(baris).getByRole('radio', { name: 'Masih hidup' }).getAttribute('aria-checked')).toBe('true');
+    expect(terakhir.belumDiisi ?? []).not.toContain(budi);
+    fireEvent.click(within(baris).getByRole('radio', { name: 'Laki-laki' }));
+    expect(terakhir.graf.orang[budi]!.khuntsa).toBeUndefined();
+  });
+
+  it('waktu wafat punya pilihan ketiga Bersamaan yang membuka alur wafat bersamaan (LAB-024)', () => {
+    const { kasus, budi } = keluargaKarto();
+    render(<Uji awal={pilihKeadaan(kasus, budi, 'wafat', 'PEWARIS')} bagian={ANAK} kunci="ANAK_LK" />);
+    fireEvent.click(within(document.getElementById(`baris-${budi}`)!).getByRole('radio', { name: 'Bersamaan atau tidak diketahui urutannya' }));
+    expect(screen.getByRole('dialog')).toBeTruthy();
+  });
+
+  it('Ayah tidak ditanya jenis kelamin (LAB-088)', () => {
+    const { kasus, ayah } = keluargaKarto();
+    render(<Uji awal={pilihKeadaan(kasus, ayah, 'hidup', 'PEWARIS')} bagian={ORANG_TUA} kunci="AYAH" />);
+    expect(within(document.getElementById(`baris-${ayah}`)!).queryByText('Jenis kelaminnya?')).toBeNull();
   });
 
   it('baris disorot dapat digulir ke dalam pandangan: punya data-baris-orang dan kelas sorot', () => {

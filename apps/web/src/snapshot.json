@@ -37445,6 +37445,69 @@
    "id": "Nama dan kontak pengendali data, janji menanggapi permintaan hakmu paling lama 3×24 jam, aturan izin orang tua untuk pengguna di bawah 18 tahun, dan persetujuan yang kini dipisah jadi dua centang.",
    "ar": null,
    "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.kanvas.kelamin_tanya",
+   "halaman": "hitung",
+   "id": "Jenis kelaminnya?",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.kanvas.kelamin_lk",
+   "halaman": "hitung",
+   "id": "Laki-laki",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.kanvas.kelamin_pr",
+   "halaman": "hitung",
+   "id": "Perempuan",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.kanvas.kelamin_belum_jelas",
+   "halaman": "hitung",
+   "id": "Belum jelas (khuntsa)",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.kanvas.kelamin_belum_jelas_alasan",
+   "halaman": "hitung",
+   "id": "Pilih ini bila kelaminnya belum bisa dipastikan, baik oleh tanda tubuh maupun putusan dokter atau hakim (khuntsa). Bagiannya dihitung dengan perkiraan terkecil, dan sisanya ditahan sampai jelas.",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.kanvas.baligh_alasan",
+   "halaman": "hitung",
+   "id": "Menurut madzhab Hanbali, khuntsa yang sudah baligh dan tetap belum jelas dibagi setengah bagian laki-laki dan setengah bagian perempuan. Menurut madzhab Syafi'i jawaban ini tidak mengubah hasil. (Sumber madzhab Hanbali: Lahim, hlm. 155)",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.kanvas.bersamaan",
+   "halaman": "hitung",
+   "id": "Bersamaan atau tidak diketahui urutannya",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.kanvas.bersamaan_alasan",
+   "halaman": "hitung",
+   "id": "Kalau dua orang wafat dalam satu musibah dan tidak diketahui siapa yang lebih dulu, mereka tidak saling mewarisi. Harta masing-masing dibagi kepada ahli warisnya yang masih hidup.",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.bersamaan.pernah_tahu_lupa_ket",
+   "halaman": "hitung",
+   "id": "Bagian yang dipersengketakan ditahan sampai urutannya diingat atau para ahli waris berdamai.",
+   "ar": null,
+   "versiTerbit": 873
   }
  ]
 }

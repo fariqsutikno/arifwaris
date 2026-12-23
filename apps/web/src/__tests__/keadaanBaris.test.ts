@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { jalankan } from '@waris/latihan';
 import { kasusBaru, type Kasus } from '../kasus';
 import { terapkanKeadaan } from '../keadaanOrang';
-import { alasanBarisKurang, alasanWafatSesudahDitolak, jawabLanjutan, calonCerai, calonHilang, keadaanTerpilih, lanjutanDiperlukan, pilihKeadaan, pilihanKeadaan } from '../keadaanBaris';
+import { alasanBarisKurang, alasanWafatSesudahDitolak, jawabLanjutan, calonCerai, calonHilang, keadaanTerpilih, lanjutanDiperlukan, kelaminBisaBelumJelas, pilihKeadaan, pilihanKeadaan } from '../keadaanBaris';
 import { tambah } from './fixtures/kanvas';
 
 const tahun = (nilai: number) => ({ tahun: nilai, kiraKira: false });
@@ -18,8 +18,10 @@ describe('pilihanKeadaan (C4-1): tiga pil; hilang dan cerai pindah ke pertanyaan
     for (const kunci of ['AYAH', 'ISTRI', 'MUTIQ'] as const) expect(pilihanKeadaan(kunci)).toEqual(['hidup', 'wafat', 'belumTahu']);
   });
 
-  it('kunci yang bisa khuntsa menambah satu pil khuntsa', () => {
-    expect(pilihanKeadaan('ANAK_LK')).toEqual(['hidup', 'wafat', 'belumTahu', 'khuntsa']);
+  it('khuntsa bukan pil keadaan; kelamin ditanya terpisah hanya untuk peran yang bisa khuntsa (LAB-024, LAB-088)', () => {
+    expect(pilihanKeadaan('ANAK_LK')).toEqual(['hidup', 'wafat', 'belumTahu']);
+    expect(kelaminBisaBelumJelas('ANAK_LK')).toBe(true);
+    for (const kunci of ['AYAH', 'IBU', 'ISTRI', 'SUAMI', 'KAKEK'] as const) expect(kelaminBisaBelumJelas(kunci)).toBe(false);
   });
 });
 
@@ -135,7 +137,7 @@ describe('keadaan satu baris', () => {
   it('khuntsa → baligh memakai pemetaan DialogKeadaan', () => {
     const { kasus, id } = barisBaru('ANAK_LK');
     const dasar = pilihKeadaan(kasus, id, 'khuntsa', 'PEWARIS');
-    expect(lanjutanDiperlukan(dasar, id)).toBe('baligh');
+    expect(lanjutanDiperlukan(dasar, id)).toBeNull();   // [SYF] baligh tidak mengubah hasil: tidak wajib dijawab
     const sudah = jawabLanjutan(dasar, id, 'PEWARIS', { jenis: 'baligh', sudah: true });
     const belum = jawabLanjutan(dasar, id, 'PEWARIS', { jenis: 'baligh', sudah: false });
     expect(sudah.graf.orang[id]!.khuntsa).toBe(terapkanKeadaan(kasus, id, { jenis: 'khuntsa', keadaan: 'tidakDiharapkanJelas' }).graf.orang[id]!.khuntsa);

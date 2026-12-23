@@ -20,9 +20,14 @@ export type JawabanLanjutan =
 
 const PILIHAN_UMUM: PilihanKeadaan[] = ['hidup', 'wafat', 'belumTahu'];
 
-/** Hilang tanpa kabar dan cerai tidak jadi pil di kartu orang; keduanya dijawab di pertanyaan lanjutan akhir langkah (calonHilang, calonCerai). */
-export const pilihanKeadaan = (kunci: KunciAhliWaris): PilihanKeadaan[] =>
-  KHUNTSA_MUNGKIN.includes(kunci) ? [...PILIHAN_UMUM, 'khuntsa'] : PILIHAN_UMUM;
+/**
+ * Hilang tanpa kabar dan cerai tidak jadi pil di kartu orang; keduanya dijawab di pertanyaan lanjutan akhir langkah (calonHilang, calonCerai).
+ * Khuntsa juga bukan keadaan hidup/wafat: ditanya terpisah lewat "Jenis kelaminnya?" (LAB-024, kelaminBisaBelumJelas).
+ */
+export const pilihanKeadaan = (_kunci: KunciAhliWaris): PilihanKeadaan[] => PILIHAN_UMUM;
+
+// [R13-9] 13c.1: pertanyaan kelamin hanya untuk peran yang bisa khuntsa; peran berkelamin tetap tidak ditanya (LAB-088).
+export const kelaminBisaBelumJelas = (kunci: KunciAhliWaris): boolean => KHUNTSA_MUNGKIN.includes(kunci);
 
 /** `kunci`, `nomor` (urutan dalam perannya), dan `jenis` supaya daftar memakai sebutan yang sama dengan kartu orangnya. */
 export interface CalonLanjutan { id: IdOrang; milik: IdOrang; kunci: KunciAhliWaris; nomor: number; jenis: JenisBagian }
@@ -68,7 +73,8 @@ export function pilihKeadaan(kasus: Kasus, id: IdOrang, pilihan: PilihanKeadaan,
     case 'belumTahu': return tandaiBelumDiisi(terapkanKeadaan(dasar, id, { jenis: 'belumTahu' }), id, false);
     case 'wafat': return tandaiBelumDiisi(terapkanKeadaan(dasar, id, { jenis: 'wafatSebelum' }), id, true);     // sementara sampai sebelum/sesudah diketahui
     case 'hilang': return tandaiBelumDiisi(terapkanKeadaan(dasar, id, { jenis: 'hilang' }), id, true);          // menunggu putusan [R13-6]
-    case 'khuntsa': return tandaiBelumDiisi(terapkanKeadaan(dasar, id, { jenis: 'khuntsa', keadaan: 'diharapkanJelas' }), id, true);
+    // [R13-9] [SYF]: baligh atau belum tidak mengubah hasil, jadi baris langsung lengkap; pertanyaan baligh hanya keterangan untuk [HNB].
+    case 'khuntsa': return tandaiBelumDiisi(terapkanKeadaan(dasar, id, { jenis: 'khuntsa', keadaan: 'diharapkanJelas' }), id, false);
     case 'bercerai': return tandaiBelumDiisi(ubahStatusNikah(dasar, id, milik, 'talakRajiIddah'), id, true);
   }
 }
