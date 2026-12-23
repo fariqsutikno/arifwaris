@@ -225,6 +225,17 @@ describe('<MenuSorot/>', () => {
 });
 
 describe('halaman Percakapan AMIN', () => {
+  it('AMIN dimatikan: percakapan lama tetap bisa dihapus, koin tidak ditawarkan, dan keadaannya disebut', async () => {
+    await muatSaklarAmin(async () => false);
+    const ringkas = { id: 'pc', halaman: 'umum', judulHalaman: 'FAQ', dibuatPada: '', diperbaruiPada: new Date().toISOString(), pertanyaanPertama: 'apa?', jumlahPertanyaan: 1, adaContoh: false };
+    const repo = repoAmin({ bacaDaftarPercakapanAmin: vi.fn().mockResolvedValue([ringkas]) });
+    render(<HalamanPercakapan sesi={sesi} repoAkun={repoAkunDari(repo)} saatMasuk={undefined} />);
+    expect(screen.getByRole('note').textContent).toMatch(/dinonaktifkan sementara/);
+    fireEvent.click(await screen.findByRole('button', { name: /hapus semua/i }));
+    fireEvent.click(screen.getByRole('button', { name: /ya, hapus/i }));
+    await waitFor(() => expect(repo.hapusPercakapanAmin).toHaveBeenCalled());
+    expect(screen.queryByRole('heading', { name: /koin/i })).toBeNull();
+  });
   it('biaya diambil dari baris pesan walau isi jawaban tidak memuatnya', async () => {
     const { biaya: _tanpa, ...isiTanpaBiaya } = jawaban();
     const percakapan: PercakapanAmin = {

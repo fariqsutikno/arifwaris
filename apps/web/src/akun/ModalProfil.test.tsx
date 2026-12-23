@@ -36,6 +36,17 @@ describe('Pengaturan akun (regrup §9.3)', () => {
     expect(isiBlob).toContain('nama_lengkap');
   });
 
+  it('percakapan AMIN lama: tautan baca/hapus hanya muncul bila ada percakapan', async () => {
+    const { repo } = buatRepo();
+    const denganAmin = (daftar: unknown[]) => ({ ...repo, amin: { bacaDaftarPercakapanAmin: async () => daftar } }) as unknown as RepoAkun;
+    const { unmount } = render(<ModalProfil sesi={sesi} repo={denganAmin([{ id: 'p' }])} saatTutup={() => {}} saatTersimpan={() => {}} />);
+    expect((await screen.findByRole('link', { name: /Percakapan AMIN/ })).getAttribute('href')).toBe('#/amin');
+    unmount();
+    render(<ModalProfil sesi={sesi} repo={denganAmin([])} saatTutup={() => {}} saatTersimpan={() => {}} />);
+    await screen.findByRole('button', { name: /Unduh dataku/ });
+    expect(screen.queryByRole('link', { name: /Percakapan AMIN/ })).toBeNull();
+  });
+
   it('Hapus akun: salah ketik memunculkan pesan dan tidak menghapus; ketikan benar menghapus', async () => {
     const { repo, pengguna } = buatRepo();
     const muatUlang = vi.fn();

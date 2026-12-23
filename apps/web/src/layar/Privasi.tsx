@@ -29,5 +29,5 @@ const bagian = () => [
 // Ringkasan lapisan awam (GAY-027): hanya merangkum bagian di bawah, tanpa janji baru.
 const intinya = () => ({
   judul: t('privasi.inti_judul'),
-  butir: [t('privasi.inti_1'), t('privasi.inti_2'), t('privasi.inti_3'), t('privasi.inti_4'), t('privasi.inti_5')],
+  butir: [t('privasi.inti_1'), t('privasi.inti_2'), t('privasi.inti_4'), t('privasi.inti_5')],
 });

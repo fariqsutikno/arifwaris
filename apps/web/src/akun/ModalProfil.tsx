@@ -5,7 +5,7 @@
 import { useEffect, useState } from 'react';
 import { GALAT_AKUN_PENULIS, type Profil, type Sesi } from '@waris/data';
 import { pushDidukung } from '../notifikasi/perangkat';
-import { tautanPrivasi } from '../rute';
+import { tautanAmin, tautanPrivasi } from '../rute';
 import { t } from '../terjemah';
 import { DialogKonfirmasi } from '../ui/Dialog';
 import { useKembalikanFokus } from '../ui/fokus';
@@ -36,12 +36,14 @@ export function ModalProfil({ sesi, repo, saatTutup, saatTersimpan }: Props) {
   const [ikutAwal, setIkutAwal] = useState(false);
   const [riwayatDiAkun, setRiwayatDiAkun] = useState(simpanRiwayatDiAkun);
   const [konfirmasiHapus, setKonfirmasiHapus] = useState(false);
+  const [adaPercakapanAmin, setAdaPercakapanAmin] = useState(false);
   const [editTerbuka, setEditTerbuka] = useState(false);
   const [galatAkun, setGalatAkun] = useState<'unduh' | 'hapus' | 'penulis' | null>(null);
   useEffect(() => {
     repo.pengguna.bacaProfil()
       .then(tersimpan => { setProfil(tersimpan ?? profilBawaan(sesi)); setIkutAwal(tersimpan?.ikutPapanPeringkat ?? false); })
       .catch(() => setGalat('muat'));
+    repo.amin?.bacaDaftarPercakapanAmin().then(daftar => setAdaPercakapanAmin(daftar.length > 0), () => undefined);
   }, []);
 
   const nama = profil?.namaTampilan.trim() ?? '';
@@ -123,6 +125,7 @@ export function ModalProfil({ sesi, repo, saatTutup, saatTersimpan }: Props) {
               <section className="pf-set"><h3>{t('profil.set_data')}</h3>
                 <ul className="pf-baris-atur">
                   <li><button type="button" onClick={() => void unduhData()}><span><b>{t('akun.unduh_dataku')}</b><small>{t('profil.set_unduh_ket')}</small></span><Ikon nama="kanan" ukuran={16} /></button></li>
+                  {adaPercakapanAmin && <li><a href={tautanAmin()} onClick={saatTutup}><span><b>{t('amin.judul_amin')}</b><small>{t('profil.set_amin_ket')}</small></span><Ikon nama="kanan" ukuran={16} /></a></li>}
                   <li><a href={tautanPrivasi()} target="_blank" rel="noreferrer"><span><b>{t('akun.kebijakan_privasi')}</b><small>{t('profil.set_privasi_ket')}</small></span><Ikon nama="kanan" ukuran={16} /></a></li>
                   <li className="bahaya"><button type="button" onClick={() => setKonfirmasiHapus(true)}><span><b>{t('akun.hapus_akun')}</b><small>{t('profil.set_hapus_ket')}</small></span><Ikon nama="kanan" ukuran={16} /></button></li>
                 </ul></section>

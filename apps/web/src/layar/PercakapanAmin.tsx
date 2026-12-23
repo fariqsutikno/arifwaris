@@ -6,6 +6,7 @@ import { useEffect, useState } from 'react';
 import type { PercakapanAmin, RepositoriAmin, RingkasPercakapan, SaldoKoin } from '@waris/data';
 import { HeroMini } from '../ui/Hero';
 import { JawabanAmin } from '../amin/JawabanAmin';
+import { useAminDinyalakan } from '../amin/saklar';
 import { useSumberAmin } from '../amin/sumberAmin';
 import type { Sesi } from '@waris/data';
 import type { RepoAkun } from '../akun/klien';
@@ -15,6 +16,7 @@ type Daftar = { status: 'memuat' } | { status: 'gagal' } | { status: 'siap'; daf
 
 export function PercakapanAmin({ sesi, repoAkun, saatMasuk }: { sesi: Sesi | null; repoAkun: RepoAkun | null; saatMasuk: (() => void) | undefined }) {
   const { repo } = useSumberAmin(sesi, repoAkun);
+  const aminHidup = useAminDinyalakan();
   const [data, setData] = useState<Daftar>({ status: 'memuat' });
   const [dibuka, setDibuka] = useState<string | null>(null);
   const [konfirmasiSemua, setKonfirmasiSemua] = useState(false);
@@ -37,6 +39,7 @@ export function PercakapanAmin({ sesi, repoAkun, saatMasuk }: { sesi: Sesi | nul
     <main className="halaman-beranda halaman-materi">
       <HeroMini judul={t('amin.pc_judul')} keterangan={t('amin.pc_ket')} ikon="tanya" />
       <div className="halaman tumpuk">
+      {!aminHidup && <p role="note">{t('amin.pc_nonaktif')}</p>}
       {!repo ? (
         <section className="kartu tumpuk-rapat">
           <p>{t('amin.pc_belum_masuk')}</p>
@@ -77,7 +80,7 @@ export function PercakapanAmin({ sesi, repoAkun, saatMasuk }: { sesi: Sesi | nul
                 </>
               )}
             </section>
-            <Koin koin={data.koin} />
+            {aminHidup && <Koin koin={data.koin} />}
           </>
         )}
       </div>

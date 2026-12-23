@@ -7,7 +7,6 @@
 // Segmen ekstra pada `/langkah/3/<n>` (URL lama dari alur Babak) diabaikan.
 
 import { JUMLAH_MODUL } from '@waris/content';
-import { aminDinyalakan, useAminDinyalakan } from './amin/saklar';
 import { useEffect, useState } from 'react';
 
 export type Rute =
@@ -75,7 +74,7 @@ export function bacaRute(hash: string): Rute {
   }
   if (halaman?.startsWith('@') && halaman.length > 1) return { halaman: 'profil-publik', nama: halaman.slice(1) };
   if (halaman === 'k' && parameter) return { halaman: 'dibagikan', slug: parameter };
-  if (halaman === 'riwayat' || halaman === 'peringkat' || halaman === 'profil' || (halaman === 'amin' && aminDinyalakan()) || halaman === 'privasi' || halaman === 'syarat') return { halaman };
+  if (halaman === 'riwayat' || halaman === 'peringkat' || halaman === 'profil' || halaman === 'amin' || halaman === 'privasi' || halaman === 'syarat') return { halaman };
   if (halaman === 'faq') return parameter ? { halaman, id: parameter } : { halaman };
   if (halaman === 'tanya-jawab') return parameter ? { halaman, slug: parameter } : { halaman };
   if (halaman === 'glosarium') return parameter ? { halaman, id: parameter } : { halaman };
@@ -116,6 +115,7 @@ export function alihkanAlamatProfil(lokasi: { pathname: string }, riwayat: { rep
   const cocok = /^\/@([^/]+)\/?$/.exec(lokasi.pathname);
   if (cocok) riwayat.replaceState(null, '', `/#/@${cocok[1]}`);
 }
+/** Percakapan lama: tetap terbuka saat AMIN dimatikan, supaya pemiliknya bisa membaca dan menghapusnya. */
 export const tautanAmin = () => '#/amin';
 export const tautanPrivasi = () => '#/privasi';
 export const tautanSyarat = () => '#/syarat';
@@ -149,9 +149,6 @@ export function tautanInduk(rute: Rute): string {
 
 export function useRute(): Rute {
   const [rute, setRute] = useState(() => bacaRute(window.location.hash));
-  // Rute #/amin bergantung pada saklar yang dimuat belakangan: baca ulang rute saat saklar berubah.
-  const aminHidup = useAminDinyalakan();
-  useEffect(() => { setRute(bacaRute(window.location.hash)); }, [aminHidup]);
   useEffect(() => {
     // Pindah halaman mulai dari atas, seperti tautan biasa; Glosarium menggulir sendiri ke istilah yang dituju.
     const saatBerubah = () => { window.scrollTo(0, 0); setRute(bacaRute(window.location.hash)); };

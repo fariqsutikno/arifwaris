@@ -34,10 +34,10 @@ describe('saklar AMIN dari database', () => {
     ['dibaca mati', async () => false],
     ['gagal dibaca', async () => { throw new Error('offline'); }],
     ['tanpa klien database', null],
-  ])('%s: tidak tersedia di mana pun, #/amin jatuh ke beranda', async (_nama, baca) => {
+  ])('%s: tidak tersedia di mana pun, #/amin tetap membuka percakapan lama', async (_nama, baca) => {
     await muatSaklarAmin(baca);
     mati.forEach(hash => expect(tersedia(hash)).toBe(false));
-    expect(bacaRute('#/amin')).toEqual({ halaman: 'beranda' });
+    expect(bacaRute('#/amin')).toEqual({ halaman: 'amin' });
   });
   it('memuat: belum tampil sampai pembacaan selesai', async () => {
     let selesai!: (aktif: boolean) => void;

@@ -41,7 +41,7 @@ export function DialogPersetujuan({ repo, versiBaru = false, saatSetuju, saatKel
           <p>{t('privasi.dialog_ringkas')}</p>
           {versiBaru && <>
             <p>{t('privasi.berubah_judul', { versi: VERSI_KEBIJAKAN_PRIVASI })}</p>
-            <ul><li>{t('privasi.berubah_1')}</li><li>{t('privasi.berubah_2')}</li><li>{t('privasi.berubah_3')}</li><li>{t('privasi.berubah_4')}</li></ul>
+            <ul><li>{t('privasi.berubah_1')}</li><li>{t('privasi.berubah_2')}</li><li>{t('privasi.berubah_3')}</li><li>{t('privasi.berubah_4')}</li><li>{t('privasi.berubah_5')}</li></ul>
           </>}
           <p><a className="tautan-teks" href={tautanPrivasi()} target="_blank" rel="noreferrer">{t('privasi.baca_lengkap')}</a>{' '}
             <a className="tautan-teks" href={tautanSyarat()} target="_blank" rel="noreferrer">{t('syarat.baca_lengkap')}</a></p>
