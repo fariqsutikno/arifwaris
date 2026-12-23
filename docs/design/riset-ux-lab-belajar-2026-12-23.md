@@ -52,3 +52,7 @@ Mockup: `mockup-revamp-lab-belajar.html`. Diperiksa di 390, 821, dan 1280 px. Ap
 - Tabel: gaya B (ala kitab), ditambah ikon tiap ahli waris dan dua tampilan: simpel dan lengkap. Batang (C) tetap ada sebagai bagian tersendiri, **bukan** pengganti tabel. Rincian dibahas lewat `mockup-tabel-faraidh.html`.
 - Tentang: dibahas lebih rinci sesudah tabel.
 - Penanda orang di tabel dan batang: huruf L/P kecil (22 px), sama dengan mockup isian ahli waris; bukan sosok, bukan huruf awal nama. Warna = jenis kelamin.
+
+### Keputusan tabel dan Tentang, 2026-12-24
+- Tabel: Simpel tampil pertama di Hasil, Lengkap di Belajar, pilihan terakhir diingat. Kolom "Per orang" tetap ada (di Lengkap); ashl dan tashih digabung per kelompok. Menu "Atur kolom" dihapus.
+- Tentang: halaman sendiri, untuk semua pembaca (awam, dosen, mitra). Sumber hukum dirinci termasuk KHI; batasan ditonjolkan; tanpa sebutan tugas akhir. Tim = alumni STDI, pembina = dosen STDI. Mockup: `mockup-tentang.html`; kalimat pembuka dan bentuk batasan menunggu pilihan.
