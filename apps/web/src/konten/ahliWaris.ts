@@ -28,7 +28,9 @@ export const KETERANGAN_HUBUNGAN: Partial<Record<KunciAhliWaris, string>> = {
   SEPUPU_KANDUNG: teksEdukasi('ahli_waris.anak_laki_laki_paman_kandung'), SEPUPU_SEBAPAK: teksEdukasi('ahli_waris.anak_laki_laki_paman_satu_ayah'),
 };
 
-/** [R14-4] kerabat yang bukan ashabul furudh dan bukan ashabah (bab 14.2): sengaja tidak ada di daftar. */
+/** [R14-4] kerabat yang bukan ashabul furudh dan bukan ashabah (bab 14.2): sengaja tidak ada di daftar.
+ *  [R14] [SYF] al-ashah: mereka mewarisi bila baitul mal tidak teratur dan tidak ada ashabah
+ *  maupun penerima radd selain pasangan; engine menghitungnya (bab 14), ditambah lewat menu kerabat lain. */
 export const INFO_TIDAK_ADA = {
   judul: teksEdukasi('ahli_waris.kok_kakek_dari_ibu_cucu_dari'),
   isi: teksEdukasi('ahli_waris.mereka_termasuk_dzawil_arham_kerabat_yang') +

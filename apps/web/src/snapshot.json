@@ -7702,8 +7702,8 @@
    "urutan": 38,
    "revisiId": "68ba0f64-1f1a-4ddf-a518-d102eb0f47b5",
    "isi": {
-    "id": "Mereka baru mewarisi kalau tidak ada ahli waris di daftar ini, dan perhitungannya belum didukung aplikasi.",
-    "ar": "لا يرثون إلا عند عدم الورثة في هذه القائمة، وحسابهم غير مدعوم في التطبيق بعد."
+    "id": "Mereka baru mewarisi kalau tidak ada ashabah dan tidak ada ashabul furudh selain suami atau istri. Kalau ada di keluargamu, tambahkan lewat \"Tambah mertua, menantu, ipar, dll.\".",
+    "ar": "لا يرثون إلا عند عدم العصبة وعدم أصحاب الفروض غير الزوجين. إن وُجدوا في أسرتك فأضفهم من «إضافة الأصهار والأقارب الآخرين»."
    },
    "refs": [],
    "versiTerbit": 139
@@ -37346,6 +37346,20 @@
    "halaman": "hitung",
    "id": "{hubungan} {nama}",
    "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.jalan_belajar",
+   "halaman": "hitung",
+   "id": "Jalan Belajar",
+   "ar": "مسار التعلم",
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.jalan_kasus_keluarga",
+   "halaman": "hitung",
+   "id": "Kasus keluarga",
+   "ar": "حالة الأسرة",
    "versiTerbit": 873
   }
  ]
