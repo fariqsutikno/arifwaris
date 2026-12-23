@@ -46,6 +46,18 @@ function duaSaudaraBeristri(keadaan: 'serentak' | 'terlupakan' = 'serentak', tam
   return { ...kasusBaru('L'), graf, tirkah: harta(4001n), gharqa: { anggota: ['H', 'S'], keadaan, tirkah: { S: harta(2400n) } } };
 }
 
+describe('Hasil: rincian orang di gharqa', () => {
+  it('ibu yang mewarisi dua harta melihat dua baris yang bisa dibedakan, tanpa dobel titik dua', () => {
+    const dasar = duaSaudaraBeristri('serentak', [p('M', 'P')]);
+    for (const anak of ['H', 'S']) dasar.graf.orang[anak] = { ...dasar.graf.orang[anak]!, idIbu: 'M' };
+    tampilkan(dasar);
+    fireEvent.click(screen.getByRole('region', { name: 'Siapa dapat berapa?' }).querySelector('[data-orang="M"]')!);
+    const baris = within(screen.getByRole('dialog')).getAllByRole('listitem').map(butir => butir.textContent ?? '');
+    expect(baris.find(teks => /^Harta H\b[^:]*M[^:]*: \d+\//.test(teks))).toBeTruthy();
+    expect(baris.find(teks => /^Harta S\b[^:]*M[^:]*: \d+\//.test(teks))).toBeTruthy();
+  });
+});
+
 const kalimatKelompok = () => screen.queryAllByText(/wafat bersamaan, jadi|Urutan wafat .* tidak diketahui/).map(unsur => unsur.textContent);
 
 describe('Hasil: wafat bersamaan', () => {

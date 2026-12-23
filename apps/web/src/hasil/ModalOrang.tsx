@@ -54,8 +54,7 @@ export function ModalOrang({ id, graf, ringkasan, daftarBab, hasil, bentuk, seda
   const kunci = dapat?.kunci ?? halang?.kunci;
   const kelompok = dapat?.kelompok ?? halang?.kelompok;
   const nama = id === graf.idPewaris ? graf.orang[id]?.nama ?? 'Almarhum' : namaOrang(graf, ringkasan.statusOrang, id);
-  // `judulBagian` ikut: di kasus berlapis satu orang muncul di beberapa mas'alah, jadi tiap baris menyebut mas'alahnya.
-  const semuaBaris = daftarBab.flatMap(({ bab, judulBagian }) => bab.daftarBaris.map(baris => ({ ...baris, judulBagian })));
+  const semuaBaris = daftarBab.flatMap(({ bab, awalanBaris }) => bab.daftarBaris.map(baris => ({ ...baris, awalanBaris })));
   const barisKenapa = semuaBaris.filter(baris => baris.subjek?.includes(id));
   const barisTerdampak = semuaBaris.filter(baris => baris.subjek && !baris.subjek.includes(id) && orangDisebut([baris]).includes(id));
   const refs = [...new Set(barisKenapa.flatMap(baris => baris.refs))];
@@ -148,7 +147,7 @@ export function ModalOrang({ id, graf, ringkasan, daftarBab, hasil, bentuk, seda
                       <Titik jenis="kasus" judul={halang ? t('hitung.kenapa_tidak_dapat') : t('hitung.kenapa_segitu')}>
                         <ul className="syarat-modal">
                           {barisKenapa.length === 0 && halang && <li><span className="cek" aria-hidden="true" /><span>{halang.alasan}</span></li>}
-                          {barisKenapa.map((baris, indeks) => <li key={indeks}><span className="cek" aria-hidden="true" /><span>{baris.judulBagian && <small>{baris.judulBagian}: </small>}<Baris baris={baris} /></span></li>)}
+                          {barisKenapa.map((baris, indeks) => <li key={indeks}><span className="cek" aria-hidden="true" /><span>{baris.awalanBaris && <small>{baris.awalanBaris}</small>}<Baris baris={baris} /></span></li>)}
                         </ul>
                       </Titik>
                     )}
@@ -170,7 +169,7 @@ export function ModalOrang({ id, graf, ringkasan, daftarBab, hasil, bentuk, seda
           )}
           {!sedangMenebak && barisTerdampak.length > 0 && (
             <Lipatan judul={t('hitung.ahli_waris_lain_yang_terdampak')} catatan={t('hitung.jumlah_orang', { n: orangTerdampak.length })}>
-              <ul>{barisTerdampak.map((baris, indeks) => <li key={indeks}>{baris.judulBagian && <small>{baris.judulBagian}: </small>}<Baris baris={baris} /></li>)}</ul>
+              <ul>{barisTerdampak.map((baris, indeks) => <li key={indeks}>{baris.awalanBaris && <small>{baris.awalanBaris}</small>}<Baris baris={baris} /></li>)}</ul>
             </Lipatan>
           )}
         </div>
