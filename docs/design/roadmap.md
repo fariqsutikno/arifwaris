@@ -39,10 +39,11 @@ Dikerjakan dari atas ke bawah. ✅ selesai · 🔵 sedang jalan · ⬜ belum mul
 | 1 | **Perbaikan QA v2** | 🔵 367 dari 414 (89%) | Belum di `main` (branch `qa-v2-perbaikan`). Sisa: 5 belum, 25 ditunda, 7 butuh keputusan, 10 tugas pemilik. Banyak yang ditunda karena menunggu branch `claude/saran-web-jurnal` digabung |
 | 2 | **Gabung `saran-web-jurnal` dan QA v2 ke `main`** | ⬜ | Jurnal dulu, lalu QA v2; keduanya bentrok di beberapa berkas. Setelah itu kerjakan butir QA yang ditunda |
 | 3 | **Perbaikan form ahli waris** | ⬜ audit dan mockup siap | Setelah nomor 2, karena QA v2 mengubah 16 berkas form yang sama |
-| 4 | **Harta tiap almarhum** (munasakhat) | ⬜ KB dan spec siap di branch | Setelah nomor 3 |
-| 5 | **Wasiat semisal bagian ahli waris** | ⬜ | Setelah nomor 4; masuk KB dulu |
+| 4 | **Versi Arab dan poles kalimatnya** | ⬜ 21% teks terisi (802 dari 3.860) | Setelah nomor 3, supaya teks Indonesianya tidak berubah lagi. Paket terjemahan sudah ada di branch QA v2 |
+| 5 | **Harta tiap almarhum** (munasakhat) | ⬜ KB dan spec siap di branch | Setelah nomor 4; teks barunya langsung dua bahasa |
+| 6 | **Wasiat semisal bagian ahli waris** | ⬜ | Setelah nomor 5; masuk KB dulu |
 
-Rincian nomor 3 sampai 5 ada di bagian "Form ahli waris, lalu harta tiap almarhum dan wasiat".
+Rincian nomor 3, 5, dan 6 ada di bagian "Form ahli waris, lalu harta tiap almarhum dan wasiat"; nomor 4 di bagian "Versi Arab".
 
 ### Jalur lain
 
@@ -112,7 +113,7 @@ Belum ada di G3: Poin XP otomatis dari jenis soal, soal bangkitan (G4), hapus ak
 
 ## Form ahli waris, lalu harta tiap almarhum dan wasiat (keputusan 2026-12-23)
 
-Dikerjakan berurutan:
+Dikerjakan berurutan (versi Arab disisipkan di antara butir 1 dan 2):
 
 1. **Perbaikan form ahli waris** (`docs/qa/audit-isian-dan-sinema-2026-12-23.md`, `mockup-isian-per-almarhum.html`).
    Kartu almarhum dirancang supaya nanti muat bagian opsional "Harta, utang, dan wasiat miliknya"; belum ditampilkan.
@@ -121,8 +122,20 @@ Dikerjakan berurutan:
 
 Ditunda: persetujuan wasiat per ahli waris (sebagian setuju, sebagian menolak); sementara tetap dipotong ke 1/3.
 
-KB 12.5 baru dan `spec-harta-per-almarhum.md` ada di branch `claude/munasakhat-harta-per-almarhum`. **Jangan digabung ke `main` sebelum tahap 2 dikerjakan**, karena aplikasi belum mengikuti aturan barunya.
+KB 12.5 baru dan `spec-harta-per-almarhum.md` ada di branch `claude/munasakhat-harta-per-almarhum`. **Jangan digabung ke `main` sebelum butir 2 (harta tiap almarhum) dikerjakan**, karena aplikasi belum mengikuti aturan barunya.
 Selama menunggu: bila almarhum kedua punya utang atau wasiat, angka ahli warisnya bisa terlalu besar. Hasil harus memberi tahu batas ini dengan jelas.
+
+## Versi Arab (keputusan 2026-12-23)
+
+Terjemahan dikerjakan GPT lewat paket `docs/diksi-ar-kit/` di branch `qa-v2-perbaikan` (keputusan 2026-12-15).
+
+1. Perbarui paket (`pnpm diksi-ar:paket`) setelah teks Indonesia stabil.
+2. Terjemahkan bertahap: Lab Hitung, Hasil, dan penjelasannya; lalu Belajar dan Latihan; terakhir Profil, AMIN, dan privasi.
+3. Impor (`pnpm diksi:ar-impor`), lalu poles: istilah sama di semua layar, tombol pendek, kalimat wajar dalam bahasa Arab.
+4. Ditinjau orang yang paham bahasa Arab dan faraidh, terutama penjelasan hasil.
+5. Cek tampilan kanan ke kiri di HP dan laptop: tanda baca dan susunan rupiah masih kacau (VIS-012, HSL-015).
+
+Usulan, belum diputuskan: selama belum lengkap, pilihan العربية diberi label "sebagian" atau disembunyikan.
 
 ## Ide fitur, belum dijadwalkan (dicatat 2026-12-13)
 
