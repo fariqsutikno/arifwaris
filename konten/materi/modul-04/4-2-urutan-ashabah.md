@@ -77,6 +77,7 @@ Itulah jawaban kasus pembuka. Saudara sebapak didahulukan daripada keponakan kan
 kode: K-4.2-3
 tingkat: menengah
 tanya: Keponakan laki-laki sebapak (anak saudara sebapak) bertemu paman kandung. Saringan mana yang memutuskan, dan siapa yang mengambil sisa?
+- Saringan arah; paman kandung menang karena arah paman lebih dahulu | Belum tepat. Saringannya benar, tetapi urutannya terbalik: arah anak saudara lebih dahulu daripada arah paman.
 * Saringan arah; keponakan sebapak menang | Tepat. Arah anak saudara lebih dahulu daripada arah paman ([[#2a]]).
 - Saringan dekat; paman kandung menang karena lebih tua | Belum tepat. Usia bukan saringan, dan arah keduanya berbeda.
 - Saringan kuat; paman kandung menang | Belum tepat. Saringan kuat baru dipakai bila arah dan derajat seri.
@@ -139,6 +140,7 @@ tanya: Saudara sebapak hadir bersama anak laki-laki saudara kandung. Siapa menga
 - Keponakan kandung | Belum tepat. Kedekatan didahulukan sebelum kekuatan kandung ([[#2]]).
 * Saudara sebapak | Tepat. Saudara didahulukan daripada anak saudara; kekuatan kandung tidak membalik urutan.
 - Keduanya rata | Belum tepat. Kedudukan keduanya berbeda ([[#2]]).
+- Keponakan kandung, karena saringan kuat diperiksa paling awal | Belum tepat. Saringan kuat justru terakhir; derajat saudara lebih dekat daripada anak saudara.
 pembahasan: Saudara didahulukan daripada anak saudara; kekuatan kandung tidak membalik urutan.
 rujukan: R05-3
 ```
@@ -150,6 +152,7 @@ tanya: Dua saudara laki-laki kandung sama-sama berhak atas sisa. Bagaimana pemba
 * Rata per kepala | Tepat. Jika arah, derajat, dan kekuatan sama, ashabah berbagi rata.
 - Yang lebih tua dua kali lebih besar | Belum tepat. Usia bukan pembanding dalam urutan ini ([[#2]]).
 - Hanya yang tertua menerima | Belum tepat. Ketiganya sama dalam arah, derajat, dan kekuatan ([[#2]]).
+- Masing-masing 1/6, sisanya ke baitul mal | Belum tepat. 1/6 adalah bagian saudara seibu; saudara kandung mengambil sisa dan berbagi rata.
 pembahasan: Jika arah, derajat, dan kekuatan sama, ashabah berbagi rata.
 rujukan: R05-3
 ```
@@ -161,6 +164,7 @@ tanya: Sepupu laki-laki kandung (anak paman kandung) bertemu paman sebapak. Tema
 * Keliru: keduanya satu arah (paman dan keturunannya), dan paman lebih dekat derajatnya | Tepat. Saringan dekat sudah memutuskan sebelum saringan kuat dipakai.
 - Benar, kandung selalu mengalahkan sebapak | Belum tepat. Kandung adalah saringan terakhir ([[#2c]]).
 - Keliru: keduanya berbagi rata | Belum tepat. Mereka tidak seri pada saringan dekat.
+- Keliru: sepupu menang karena keturunan paman lebih dahulu arahnya | Belum tepat. Arahnya sama; yang memutuskan derajat, dan paman lebih dekat.
 pembahasan: Urutkan saringannya: arah sama, derajat berbeda, jadi paman sebapak yang mengambil sisa. Kata "kandung" tidak sempat diperiksa.
 rujukan: R05-3
 ```

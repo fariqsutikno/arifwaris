@@ -97,6 +97,7 @@ tanya: Sisa harta akan dibagi kepada dua anak laki-laki dan satu anak perempuan 
 * 5 bagian, anak perempuan 1 | Tepat. Dua anak laki-laki = 4 kepala, satu anak perempuan = 1 kepala, jumlahnya 5.
 - 4 bagian, anak perempuan 2 | Belum tepat. Perempuan dihitung satu kepala, bukan dua.
 - 3 bagian, anak perempuan 1 | Belum tepat. Setiap anak laki-laki dihitung dua kepala.
+- 5 bagian, anak perempuan 2 | Belum tepat. Jumlah kepalanya benar (5), tetapi anak perempuan hanya 1 kepala; 4 bagian untuk kedua anak laki-laki.
 pembahasan: Pada bil ghair, laki-laki mendapat dua kali bagian perempuan. Jumlahkan kepala (laki-laki 2, perempuan 1), lalu bagi sisa dengan jumlah itu.
 rujukan: R05-4
 ```
@@ -167,6 +168,7 @@ tingkat: menengah
 tanya: Anak perempuan hadir bersama anak laki-laki. Bagaimana ia mewarisi?
 - Ma'al ghair | Belum tepat. Ma'al ghair adalah kedudukan saudari bersama keturunan perempuan ([[#2]]).
 - Tetap 1/2 | Belum tepat. Anak perempuan berbagi sisa bersama anak laki-laki ([[#2]]).
+- Tetap 1/2, lalu anak laki-laki mengambil sisa | Belum tepat. Bersama anak laki-laki, anak perempuan kehilangan fardh 1/2 dan ikut mengambil sisa.
 * Ashabah bil ghair | Tepat. Kedua anak berbagi sisa dengan perbandingan laki-laki dua kali perempuan.
 pembahasan: Kedua anak berbagi sisa dengan perbandingan laki-laki dua kali perempuan.
 rujukan: R05-4
@@ -177,6 +179,7 @@ kode: K-4.1-2
 tingkat: menengah
 tanya: Satu anak perempuan hadir bersama satu saudari kandung, tanpa ahli waris lain. Bagaimana bagian saudari?
 - Selalu gugur oleh anak perempuan | Belum tepat. Anak perempuan tidak menggugurkan saudari kandung ([[#2]]).
+- Mendapat 1/2 seperti anak perempuan | Belum tepat. Bersama anak perempuan, saudari kandung tidak mendapat fardh 1/2; ia mengambil sisa.
 * Mengambil sisa | Tepat. Saudari menjadi ashabah ma'al ghair setelah anak perempuan menerima fardh.
 - Dua kali bagian anak perempuan | Belum tepat. Keduanya tidak berbagi sebagai bil ghair ([[#2]]).
 pembahasan: Saudari menjadi ashabah ma'al ghair setelah anak perempuan menerima fardh.
@@ -190,6 +193,7 @@ tanya: Ahli waris: anak perempuan, saudari kandung, dan paman kandung. Seseorang
 - Keliru: paman dan saudari berbagi sisa 2:1 | Belum tepat. Paman bukan laki-laki sederajat dengan saudari, jadi bukan mu'ashshib-nya.
 - Benar, karena hanya paman yang laki-laki | Belum tepat. Saudari kandung ma'al ghair juga penerima sisa, dan ia lebih dekat ([[#2c]]).
 * Keliru: saudari kandung mengambil sisa sebagai ma'al ghair dan menggugurkan paman | Tepat. Ia berkekuatan seperti saudara kandung, yang lebih dekat daripada paman.
+- Keliru: sisa dibagi rata antara saudari kandung dan paman | Belum tepat. Saudari ma'al ghair lebih dekat daripada paman, jadi paman gugur.
 pembahasan: "Laki-laki terdekat" dibaca bersama kaidah ma'al ghair: saudari bersama keturunan perempuan menempati kedudukan saudara laki-lakinya.
 rujukan: R05-5
 ```
