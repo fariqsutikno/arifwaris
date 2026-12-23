@@ -98,9 +98,9 @@ LabWaris dikembangkan oleh tim yang terdiri dari alumni dan mahasiswa STDI Imam 
 - Arif Husnul Khuluq, S.H., M.H.: Dosen STDI Imam Syafi'i Jember.
 
 ### Tim Pengembang
-- Fariq bin Sutikno, S.H.: Project Lead & Full Stack Developer: Memimpin perancangan dan pengembangan sistem LabWaris, serta mengoordinasikan proses pengembangan produk.
-- Riyan Maulana Sidiq, S.H.: Penanggung Jawab Materi Fikih: Menyusun dan menelaah materi fikih mawaris, kaidah perhitungan, serta rujukan kitab.
-- Muhammad Fatih Ikhsan, S.H.: Penanggung Jawab Hukum Positif: Menelaah materi KHI dan ketentuan hukum positif yang berkaitan dengan kewarisan.
+- Fariq bin Sutikno: Project Lead & Full Stack Developer: Memimpin perancangan dan pengembangan sistem LabWaris, serta mengoordinasikan proses pengembangan produk.
+- Riyan Maulana Sidiq: Penanggung Jawab Materi Fikih: Menyusun dan menelaah materi fikih mawaris, kaidah perhitungan, serta rujukan kitab.
+- Muhammad Fatih Ikhsan: Penanggung Jawab Hukum Positif: Menelaah materi KHI dan ketentuan hukum positif yang berkaitan dengan kewarisan.
 - Muhammad Ridha Ar Rasyid: Quality Assurance: Menguji aplikasi, memeriksa hasil perhitungan, dan mengidentifikasi hal-hal yang perlu diperbaiki.
 
 ## Menemukan kekeliruan?
