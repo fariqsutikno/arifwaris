@@ -28223,7 +28223,7 @@
   {
    "kunci": "privasi.data_isi",
    "halaman": "privasi",
-   "id": "Bila kamu masuk dengan Google, kami menyimpan:\n\nAkun: alamat email, nama, dan foto profil dari akun Google, dikelola layanan masuk di {penyedia_data}. Kata sandi Google tidak pernah sampai ke kami.\n\nProfil: nama tampilan, pilihan ikut papan peringkat, pilihan menampilkan foto, dan zona waktu. Bila kamu mengisinya: nama lengkap, nama pengguna, peran (misalnya pelajar atau dosen), institusi, dan bio singkat, serta pilihan menjadikan profil publik.\n\nBelajar dan latihan: pelajaran yang selesai, jawaban dan hasil latihan, setiap percobaan soal (jawaban yang kamu isi, hasilnya, dan waktu server saat kejadian), serta XP dan streak yang dihitung dari kegiatan itu. Juga lama waktu aktif mengerjakan tiap soal (dihitung hanya saat halaman terbuka di layar), sesi dan jawaban kuis, soal yang dipilihkan sebagai Soal hari ini, serta ringkasan yang kami hitung dari kegiatan itu: tingkat tiap bab, kecakapan (kaidah, hisab, prosedur, kelancaran), rekor pribadi, dan lencana.\n\nKasus hitungan: kasus yang kamu simpan ke riwayat, dan kasus yang kamu bagikan lewat tautan (isi kasus, tautan, dan daftar email penerima bila aksesnya dibatasi ke email tertentu).\n\nPercakapan AMIN: pertanyaanmu, jawaban AMIN, dan penilaian jempolmu, serta saldo dan riwayat koin AMIN-mu.\n\nPreferensi dan persetujuan: pengaturan tampilanmu, serta pilihan persetujuanmu beserta versi kebijakan dan waktunya.\n\nNotifikasi: bila kamu menyalakannya, alamat langganan dan kunci enkripsi dari peramban atau perangkatmu.\n\nDi perangkatmu: aplikasi menyimpan progres, kasus, pengaturan, dan salinan konten di penyimpanan lokal peramban supaya tetap jalan tanpa sambungan. Data ini tinggal di perangkatmu; menghapus data situs di peramban menghapusnya.\n\nTanpa masuk, kasus, progres, dan pengaturanmu hanya tersimpan di perangkatmu dan tidak dikirim ke server kami. Kasus yang kamu hitung dan isian soal latihan tersimpan otomatis di perangkat ini supaya bisa dilanjutkan setelah halaman dimuat ulang; data ini tidak dikirim ke server kecuali kamu masuk.",
+   "id": "Bila kamu masuk dengan Google, kami menyimpan:\n\nAkun: alamat email, nama, dan foto profil dari akun Google, dikelola layanan masuk di {penyedia_data}. Kata sandi Google tidak pernah sampai ke kami.\n\nProfil: nama tampilan, pilihan ikut papan peringkat, pilihan menampilkan foto, dan zona waktu. Bila kamu mengisinya: nama lengkap, nama pengguna, peran (misalnya pelajar atau dosen), institusi, dan bio singkat, serta pilihan menjadikan profil publik.\n\nBelajar dan latihan: pelajaran yang selesai, jawaban dan hasil latihan, setiap percobaan soal (jawaban yang kamu isi, hasilnya, dan waktu server saat kejadian), serta XP dan streak yang dihitung dari kegiatan itu. Juga lama waktu aktif mengerjakan tiap soal (dihitung hanya saat halaman terbuka di layar), sesi dan jawaban kuis, soal yang dipilihkan sebagai Soal hari ini, serta ringkasan yang kami hitung dari kegiatan itu: tingkat tiap bab, kecakapan (kaidah, hisab, prosedur, kelancaran), rekor pribadi, dan lencana.\n\nKasus hitungan: kasus yang kamu simpan ke riwayat, dan kasus yang kamu bagikan lewat tautan (isi kasus, tautan, dan daftar email penerima bila aksesnya dibatasi ke email tertentu).\n\nPercakapan AMIN: pertanyaanmu, jawaban AMIN, dan penilaian jempolmu, serta saldo dan riwayat koin AMIN-mu.\n\nPreferensi dan persetujuan: pengaturan tampilanmu, serta pilihan persetujuanmu beserta versi kebijakan dan waktunya.\n\nNotifikasi: bila kamu menyalakannya, alamat langganan dan kunci enkripsi dari peramban atau perangkatmu.\n\nDi perangkatmu: aplikasi menyimpan progres, kasus, pengaturan, dan salinan konten di penyimpanan lokal peramban supaya tetap jalan tanpa sambungan. Data ini tinggal di perangkatmu; menghapus data situs di peramban menghapusnya.\n\nTanpa masuk, kasus, progres, dan pengaturanmu hanya tersimpan di perangkatmu dan tidak dikirim ke server kami. Kasus yang kamu hitung dan isian soal latihan tersimpan otomatis di perangkat ini supaya bisa dilanjutkan setelah halaman dimuat ulang; data ini tidak dikirim ke server kecuali kamu masuk.\n\nKasus hitungan bisa memuat data yang tergolong data pribadi spesifik, misalnya nilai harta, data anak, atau keterangan penghalang waris. Semua itu tidak wajib diisi. Gunakan inisial atau sebutan peran (misalnya \"Anak 1\") bila kamu menyimpan atau membagikan kasus.",
    "ar": null,
    "versiTerbit": 873
   },
@@ -37688,6 +37688,20 @@
    "kunci": "belajar.tombol_selesai",
    "halaman": "belajar",
    "id": "Selesai",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "privasi.berubah_4",
+   "halaman": "privasi",
+   "id": "Kasus hitungan kini disebut bisa memuat data pribadi spesifik (nilai harta, data anak, keterangan penghalang waris), semuanya tidak wajib diisi.",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.pohon.catatan_nama",
+   "halaman": "hitung",
+   "id": "Pakai inisial atau sebutan peran (misalnya \"Anak 1\") bila kasus akan disimpan atau dibagikan.",
    "ar": null,
    "versiTerbit": 873
   }

@@ -116,6 +116,7 @@ function DialogUbahOrang({ kasus, idOrang, saatBatal, saatSelesai }: { kasus: Ka
         <span>{t('hitung.pohon.nama_orang')}</span>
         <input type="text" value={nama} onChange={e => setNama(e.target.value)} autoComplete="off" />
       </label>
+      <p className="kecil redup">{t('hitung.pohon.catatan_nama')}</p>
       {bolehUbahJenisKelamin(kasus.graf, idOrang) && (
         <div role="radiogroup" aria-label={t('hitung.pohon.kelamin')} className="pilihan-dialog">
           <span className="label-pilihan">{t('hitung.pohon.kelamin')}</span>

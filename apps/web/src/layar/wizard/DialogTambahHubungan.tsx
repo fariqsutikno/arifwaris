@@ -35,6 +35,7 @@ export function DialogTambahHubungan({ kasus, idPusat, hubungan, saatSelesai, sa
         <span>{jalur.wajibNama ? t('hitung.pohon.nama_wajib') : t('hitung.pohon.nama_orang_opsional')}</span>
         <input type="text" value={nama} onChange={e => setNama(e.target.value)} autoComplete="off" />
       </label>
+      <p className="kecil redup">{t('hitung.pohon.catatan_nama')}</p>
       {jalur.tanyaKelamin && (
         <Pilihan label={t('hitung.pohon.kelamin')} nilai={jenisKelamin} saatPilih={nilai => setJenisKelamin(nilai as 'L' | 'P')}
           daftar={[{ nilai: 'L', label: t('hitung.pohon.laki_laki') }, { nilai: 'P', label: t('hitung.pohon.perempuan') }]} />

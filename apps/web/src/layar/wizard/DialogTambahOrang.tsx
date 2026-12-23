@@ -39,6 +39,7 @@ export function DialogTambahOrang({ kasus, idOrang, aksi, saatSelesai, saatBatal
         <span>{t('hitung.pohon.nama_orang_opsional')}</span>
         <input type="text" value={nama} onChange={e => setNama(e.target.value)} autoComplete="off" />
       </label>
+      <p className="kecil redup">{t('hitung.pohon.catatan_nama')}</p>
       {aksi === 'orangTua' && (
         <Pilihan label={t('hitung.pohon.sebagai')} nilai={sebagai} saatPilih={v => setSebagai(v as 'ayah' | 'ibu')}
           daftar={slotTerbuka.map(slot => (slot === 'ayah' ? { nilai: 'ayah', label: t('hitung.pohon.ayah') } : { nilai: 'ibu', label: t('hitung.pohon.ibu') }))} />
