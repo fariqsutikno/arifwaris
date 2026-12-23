@@ -45,7 +45,7 @@ Kakek bersama furudh | tiga pilihan, ambil yang terbesar
 
 ## Tiga pilihan dengan dasar berbeda
 
-Bekal [[>10-1-kakek-dan-saudara]] masih berlaku untuk memahami [[muqasamah]], tetapi kini ada [[ashabul-furudh]] lain. Setelah bagian pasti diberikan, kakek memilih yang terbaik dari tiga nilai berikut.
+Cara [[muqasamah]] pada [[>10-1-kakek-dan-saudara]] masih dipakai, tetapi sekarang ada [[ashabul-furudh]] lain. Setelah bagian pasti diberikan, bandingkan tiga pilihan berikut dan ambil yang terbesar untuk kakek.
 
 | Pilihan | Dasar yang dipakai |
 |---|---|
@@ -61,7 +61,7 @@ judul: Cara mengingat: tiga pilihan kakek
 penutup: Tulis **dasar** tiap pilihan dulu (sisa atau seluruh harta), baru bandingkan nilainya.
 ```
 
-Pada contoh pembuka, sisa 3/4. Muqasamah memberi kakek 3/16. Sepertiga sisa memberi 1/4, sedangkan pilihan ketiga 1/6. Nilai terbesar ialah 1/4. Sisa untuk tiga saudara adalah 1/2, sehingga masing-masing mendapat 1/6. Dengan penyebut akhir 12: istri 3, kakek 3, dan tiap saudara 2.
+Pada contoh pembuka, sisa harta adalah 3/4. Muqasamah memberi kakek 3/16, sepertiga sisa bernilai 1/4, dan pilihan ketiga bernilai 1/6. Nilai terbesar adalah 1/4. Sisa untuk tiga saudara adalah 1/2, sehingga masing-masing mendapat 1/6. Dengan penyebut akhir 12: istri 3, kakek 3, dan tiap saudara 2.
 
 ```soal
 kode: K-10.2-3
@@ -122,7 +122,7 @@ harapan: SUAMI 3, KAKEK 2, ANAK_PR 6, SAUDARA_KANDUNG 1; ashl 12
 
 ## Cara mempersingkat perbandingan
 
-Jika jumlah bagian pasti lebih dari 1/2, sepertiga sisa tidak dapat mengalahkan 1/6 seluruh harta. Jika jumlah bagian pasti kurang dari 1/2, pilihan 1/6 tidak mungkin menjadi yang terbaik. Jika tepat 1/2, sepertiga sisa sama dengan 1/6. Ini membantu mempersempit pilihan, tetapi muqasamah tetap perlu diperiksa.
+Jika jumlah bagian pasti lebih dari 1/2, sepertiga sisa tidak lebih besar daripada 1/6 seluruh harta. Jika bagian pasti kurang dari 1/2, pilihan 1/6 tidak menjadi yang terbesar. Jika tepat 1/2, sepertiga sisa sama dengan 1/6. Perbandingan ini membantu, tetapi muqasamah tetap harus diperiksa.
 
 ```matriks
 kolom: Bagian pasti kurang dari 1/2 | Bagian pasti tepat 1/2 | Bagian pasti lebih dari 1/2
@@ -149,7 +149,7 @@ Jika sisa lebih besar, berapa tiga pilihan kakek? -> bandingkan secara tepat dan
 Apakah ada campuran kandung dan sebapak? -> lanjutkan pemeriksaan muaddah sebelum menetapkan sisa saudara
 ```
 
-Kekeliruan utama ialah memakai sepertiga seluruh harta pada kolom yang seharusnya sepertiga sisa. Tuliskan dasar tiap pilihan sebelum membandingkan nilainya, agar pilihan yang tampak besar memang berasal dari perhitungan yang sesuai.
+Kesalahan yang sering terjadi adalah memakai sepertiga seluruh harta ketika seharusnya menghitung sepertiga sisa. Tulis dasar setiap pilihan sebelum membandingkan nilainya.
 
 ```tebak
 tanya: Jelaskan kepada temanmu: mengapa kakek bersama suami, anak perempuan, dan satu saudara memilih seperenam, bukan sepertiga sisa?

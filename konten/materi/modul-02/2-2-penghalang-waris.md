@@ -51,15 +51,15 @@ keterangan: SUAMI mendapat 1/2, yaitu 60.000.000, karena almarhumah tidak mening
 
 Dua pertanyaan muncul dari kasus itu. Mengapa adik yang hubungannya dekat dengan almarhumah tidak mendapat bagian? Lalu, mengapa jumlah saudara yang tersisa ikut menentukan bagian ibu?
 
-Jawaban pertanyaan pertama ada pada pelajaran ini. Hubungan keluarga memang sudah sah, tetapi ada keadaan pada diri adik itu yang menutup hak warisnya. Keadaan seperti itu disebut penghalang waris. Jawaban pertanyaan kedua menyangkut bagian ibu, yang berkurang bila jumlah saudara mencapai dua orang atau lebih.
+Adik itu memang memiliki hubungan keluarga dengan Bu Salma. Namun, keadaan pada dirinya menutup hak warisnya. Keadaan ini disebut penghalang waris. Adapun bagian ibu berkurang jika jumlah saudara yang dihitung mencapai dua orang atau lebih.
 
 ## Penghalang waris dan letaknya dalam alur
 
-[[mani|Mani']] secara istilah adalah sifat atau keadaan yang membuat seseorang tidak berhak menerima warisan, padahal sebab warisnya ada. Orangnya tetap kerabat almarhum, tetapi haknya tertutup. Karena itu, pemeriksaan penghalang dilakukan sebelum bagian dihitung.
+[[mani|Mani']] adalah keadaan yang membuat seseorang tidak berhak menerima warisan meskipun ia memiliki sebab waris. Orangnya tetap kerabat almarhum, tetapi haknya tertutup. Karena itu, pemeriksaan penghalang dilakukan sebelum bagian dihitung.
 
 Urutan itu penting. Penghalang waris diperiksa setelah daftar ahli waris yang sah disusun ([[>2-1-rukun-syarat-sebab]]), tetapi sebelum kaidah [[hajb]] dipakai ([[>5-1-hajb]]).
 
-Seseorang yang terkena penghalang bukan sekadar tidak mendapat bagian, melainkan dianggap tidak ada. Karena itu ia tidak ikut menggugurkan atau mengurangi bagian ahli waris lain.
+Seseorang yang terkena penghalang dianggap tidak ada dalam pembagian. Ia tidak mendapat bagian dan tidak menggugurkan atau mengurangi bagian ahli waris lain.
 
 Perbedaan antara kerabat yang terkena penghalang dan kerabat yang gugur karena hajb dibahas pada [[#5]].
 
@@ -93,7 +93,7 @@ arab: الْقَاتِلُ لاَ يَرِثُ
 arti: Pembunuh tidak mewarisi.
 ```
 
-Perhatikan: hadits itu tidak menyebut pembunuhan jenis apa. Karena redaksinya umum, para ulama berbeda pendapat tentang jenis pembunuhan yang menghalangi warisan.
+Hadits itu tidak menyebut jenis pembunuhan tertentu. Karena redaksinya umum, para ulama berbeda pendapat tentang jenis pembunuhan yang menghalangi warisan.
 
 ```dasar
 Hadits "pembunuh tidak mewarisi" diriwayatkan at-Tirmidzi dan Ibnu Majah dari Abu Hurairah. At-Tirmidzi sendiri menilai hadits ini tidak sahih, sedangkan riwayat Ibnu Majah berstatus hasan. Hadits ini diperkuat riwayat 'Umar dalam Muwaththa' Malik, "tidak ada bagian apa pun bagi pembunuh".
@@ -149,7 +149,7 @@ Muslim dan non-muslim tidak saling mewarisi. Haditsnya muttafaq 'alaih, diriwaya
 rujukan: R02-4
 ```
 
-Yang dinilai adalah agama pewaris dan calon ahli waris **pada saat pewaris wafat**.
+Agama pewaris dan calon ahli waris dinilai **pada saat pewaris wafat**.
 
 ```tebak
 tanya: Pak Hadi, seorang muslim, wafat. Anaknya yang non-muslim masuk Islam seminggu kemudian, sebelum harta dibagi. Apakah anak itu mewarisi?
@@ -176,7 +176,7 @@ Madzhab Syafi'i menghitung lima penghalang, bukan tiga. Dua sisanya bukan keadaa
 
 *Istibham waqt al-maut* adalah keadaan ketika tidak diketahui siapa di antara dua kerabat yang wafat lebih dahulu. Contohnya dua orang bersaudara yang wafat dalam satu kecelakaan, tanpa seorang saksi pun yang mengetahui urutannya.
 
-Dalam keadaan ini, keduanya tidak saling mewarisi. Alasannya, syarat waris menuntut ahli waris terbukti hidup saat pewaris wafat ([[>2-1-rukun-syarat-sebab#3b]]), dan syarat itu tidak dapat dipenuhi oleh keduanya. Cara menyelesaikan kasus semacam ini dibahas pada [[>14-5-gharqa]].
+Dalam keadaan ini, keduanya tidak saling mewarisi. Syarat waris mengharuskan ahli waris terbukti hidup saat pewaris wafat ([[>2-1-rukun-syarat-sebab#3b]]), dan syarat itu tidak dapat dipenuhi oleh keduanya. Cara menyelesaikan kasus semacam ini dibahas pada [[>14-5-gharqa]].
 
 ### Daur: warisan yang meniadakan dirinya sendiri
 
@@ -189,7 +189,7 @@ Contoh yang biasa disebutkan adalah pengakuan nasab. Bila seseorang mengaku seba
 
 ## Akibat: dianggap tidak ada
 
-Semua penghalang di atas memiliki akibat yang sama. Orang yang terkena penghalang dikeluarkan dari daftar ahli waris seolah ia tidak pernah ada. Ia tidak mendapat bagian, dan ia juga tidak memengaruhi bagian siapa pun.
+Semua penghalang di atas memiliki akibat yang sama. Orang yang terkena penghalang dikeluarkan dari daftar ahli waris seolah-olah ia tidak ada. Ia tidak mendapat bagian dan tidak memengaruhi bagian ahli waris lain.
 
 Akibat kedua itulah yang membedakannya dari [[hajb]]. Ahli waris yang gugur karena kaidah hajb tetap dihitung sebagai kerabat, sehingga ia masih dapat menurunkan bagian ibu dari 1/3 menjadi 1/6 ([[>5-1-hajb#6]]). Kerabat yang terkena penghalang tidak melakukan itu.
 
@@ -229,7 +229,7 @@ Ada satu keadaan yang sering disangka penghalang waris, padahal bukan. Keadaan i
 
 Pada [[>2-1-rukun-syarat-sebab#4b]] sudah disebutkan bahwa *talak ba'in* mengakhiri sebab waris berupa pernikahan. Karena itu, menurut pendapat yang dipakai dalam madzhab Syafi'i, yaitu qaul jadid, istri yang ditalak *ba'in* tidak mewarisi. Alasannya sederhana: ikatan pernikahan sudah terputus, sedangkan warisan suami-istri berdiri di atas ikatan itu.
 
-Para ulama berbeda pendapat pada keadaan khusus ini. Perhatikan batas yang dipakai tiap pendapat:
+Para ulama berbeda pendapat tentang keadaan khusus ini. Perhatikan syarat dalam setiap pendapat:
 
 | Pendapat | Istri mewarisi? |
 |---|---|

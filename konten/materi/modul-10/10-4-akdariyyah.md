@@ -19,7 +19,7 @@ hasil: bagian kakek dan saudara untuk hisab berikutnya
 
 ## Empat orang dalam satu pengecualian
 
-Seorang perempuan wafat meninggalkan suami, ibu, kakek, dan satu saudari kandung. Bagian suami 1/2 dan ibu 1/3 menyisakan 1/6. Menurut kaidah umum [[>10-2-kakek-bersama-furudh]], sisa tersebut dapat membuat saudara tidak memperoleh bagian. Akan tetapi, susunan tepat ini mempunyai penyelesaian khusus.
+Seorang perempuan wafat meninggalkan suami, ibu, kakek, dan satu saudari kandung. Suami mendapat 1/2 dan ibu mendapat 1/3, sehingga tersisa 1/6. Menurut kaidah umum [[>10-2-kakek-bersama-furudh]], keadaan ini dapat membuat saudari tidak mendapat bagian. Namun, susunan ini memiliki penyelesaian khusus.
 
 ```tebak
 tanya: Sisa tinggal 1/6. Kaidah umum memberi kakek 1/6 dan saudari tidak mendapat apa-apa. Menurutmu, berapa perbandingan akhir kakek dan saudari pada kasus ini?
@@ -44,7 +44,7 @@ Akdariyyah | pengecualian atas kaidah umum kakek -> #1
   Batas pola | satu unsur berubah, kembali ke kaidah umum -> #4
 ```
 
-[[akdariyyah|Akdariyyah]] mencakup suami, ibu, kakek, dan satu saudari kandung atau sebapak. Saudari tetap diberi fardh pada langkah awal, lalu bagiannya digabungkan dengan kakek untuk dibagi ulang. Keputusan khusus itulah yang perlu dikenali sebelum menerapkan kaidah umum.
+[[akdariyyah|Akdariyyah]] terdiri atas suami, ibu, kakek, dan satu saudari kandung atau sebapak. Pada langkah awal, saudari tetap diberi fardh. Bagiannya kemudian digabung dengan bagian kakek dan dibagi ulang. Kenali susunan khusus ini sebelum memakai kaidah umum.
 
 ```ingat
 judul: Cara mengingat: empat penghuni
@@ -59,7 +59,7 @@ penutup: Empat-empatnya harus hadir, dan saudarinya **tepat satu**.
 
 Suami mendapat 3 dari 6, ibu 2, kakek 1, dan saudari diberi 3 sebagai fardh 1/2. Jumlah saham menjadi 9 sehingga terjadi [[aul|'aul]] dari 6 menjadi 9.
 
-Tabel ini baru tahap antara. Bila berhenti di sini, saudari mendapat 3 sedangkan kakek hanya 1. Pada kasus khusus ini, bagian saudari tidak dibiarkan lebih besar daripada kakek yang mengashabahkannya. Bagian keduanya harus digabung dan dibagi ulang.
+Hasil ini belum merupakan hasil akhir. Jika berhenti di sini, saudari mendapat 3 saham, sedangkan kakek hanya 1. Dalam kasus khusus ini, bagian saudari tidak dibiarkan lebih besar daripada kakek yang mengashabahkannya. Gabungkan bagian keduanya, lalu bagi ulang.
 
 ```soal
 kode: K-10.4-3
@@ -74,7 +74,7 @@ rujukan: R08-5
 
 ## Langkah kedua: gabungkan, lalu bagi dua banding satu
 
-Gabungan saham kakek dan saudari ialah 1 + 3 = 4 dari 9. Gabungan tersebut dibagi dengan perbandingan kakek 2 dan saudari 1. Empat saham tidak habis dibagi tiga unit, sehingga diperlukan [[tashih]] dengan pengali 3.
+Saham kakek dan saudari digabung: 1 + 3 = 4 dari 9. Bagilah gabungan itu dengan perbandingan kakek 2 dan saudari 1. Karena 4 saham tidak habis dibagi 3 unit, diperlukan [[tashih]] dengan pengali 3.
 
 | Penerima | Saham sebelum tashih | Saham akhir dari 27 |
 |---|---|---|
@@ -115,7 +115,7 @@ ahli waris: SUAMI, IBU, KAKEK, 2 SAUDARI_KANDUNG
 penjelasan: Bukan akdariyyah lagi. Kembali ke kaidah umum, tanpa fardh bagi saudari.
 ```
 
-Ini juga bukan aturan umum bahwa setiap saudari bersama kakek mendapat fardh 1/2. Justru kaidah umumnya tidak memberi fardh demikian; akdariyyah adalah pengecualian yang harus dikenali dari keseluruhan pola.
+Tidak setiap saudari yang bersama kakek mendapat fardh 1/2. Kaidah umum tidak memberinya fardh tersebut. Akdariyyah adalah pengecualian dengan susunan khusus.
 
 ```simulasi
 judul: Coba sendiri: masih akdariyyah atau bukan?

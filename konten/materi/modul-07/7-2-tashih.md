@@ -44,11 +44,11 @@ harapan: ISTRI 2, SAUDARA_KANDUNG 6; ashl 8
 
 ## Inkisar tidak berarti bagian fikih salah
 
-[[inkisar]] terjadi ketika saham satu kelompok tidak habis dibagi kepada anggotanya. [[tashih]] mencari bilangan terkecil yang membuat setiap individu menerima saham bulat. Hak tiap orang tetap sama; saham dan penyebut dikalikan bersama sehingga pecahannya tidak berubah.
+[[inkisar]] terjadi ketika saham satu kelompok tidak habis dibagi kepada anggotanya. [[tashih]] mencari pengali terkecil agar saham setiap orang menjadi bilangan bulat. Hak setiap orang tetap sama karena semua saham dan penyebut dikalikan dengan bilangan yang sama.
 
 Pada kasus pembuka, kalikan ashl 4 dan semua saham dengan 2. Hasilnya penyebut 8, istri 2 saham, dan dua saudara bersama-sama 6 saham. Masing-masing saudara menerima 3 saham. Bagian istri 2/8 tetap sama dengan 1/4; masing-masing saudara 3/8.
 
-Tashih dilakukan setelah ashl, 'aul, atau radd diselesaikan. Ia bukan cara mengatasi jumlah bagian yang melebihi harta; persoalan tersebut sudah diselesaikan pada [[>6-2-aul]]. Tashih juga belum menjamin nominal rupiah tanpa pecahan, karena yang dibulatkan pada tahap ini adalah saham.
+Lakukan tashih setelah ashl serta 'aul atau radd selesai diperiksa. Tashih tidak menyelesaikan masalah bagian yang melebihi harta; masalah itu dibahas pada [[>6-2-aul]]. Tashih juga belum menjamin jumlah rupiah tanpa pecahan karena tahap ini membuat saham, bukan rupiah, menjadi bulat.
 
 ```peraga
 judul: Bandingkan sebelum dan sesudah tashih
@@ -71,7 +71,7 @@ rujukan: R10-2
 
 Bandingkan saham kelompok dengan [[ruus|ru'us]], yaitu jumlah kepala yang membagi saham tersebut. Pada kelompok sejenis yang berbagi rata, kepala sama dengan jumlah orang. Pada ashabah bil ghair, satu laki-laki dihitung dua dan satu perempuan dihitung satu; rasio 2:1 tetap dijaga.
 
-Jika pembagian sudah habis, kelompok itu tidak menyimpan pengali. Jika tidak habis, cari [[fpb|FPB]] saham dan kepala, lalu simpan kepala dibagi FPB. Bilangan simpanan itulah pengali minimal yang dibutuhkan kelompok.
+Jika saham habis dibagi jumlah kepala, kelompok itu tidak memerlukan pengali. Jika tidak habis, cari [[fpb|FPB]] saham dan kepala. Lalu bagi jumlah kepala dengan FPB itu. Hasilnya adalah pengali terkecil yang dibutuhkan kelompok.
 
 ### Saham dan kepala tidak memiliki faktor bersama
 
@@ -109,7 +109,7 @@ rujukan: R10-2
 
 ## Jika beberapa kelompok inkisar
 
-Cari simpanan setiap kelompok dengan cara yang sama, kemudian gabungkan semua simpanan memakai empat hubungan bilangan. Hasil gabungan terkecil, yaitu [[kpk|KPK]], menjadi pengali seluruh masalah. Jangan mengalikan semua simpanan langsung jika sebagian sudah saling membagi atau memiliki faktor bersama.
+Cari simpanan setiap kelompok dengan cara yang sama. Lalu gabungkan simpanan itu memakai empat hubungan bilangan. Hasil gabungan terkecil, yaitu [[kpk|KPK]], menjadi pengali seluruh masalah. Jangan mengalikan semua simpanan langsung jika sebagian sudah saling membagi atau memiliki faktor bersama.
 
 ```lipat
 judul: Contoh dua kelompok: dua nenek dan tiga saudara sebapak
@@ -133,7 +133,7 @@ Apakah ada lebih dari satu simpanan? -> gabungkan dengan empat hubungan bilangan
 Setelah semua saham dikalikan, apakah setiap individu mendapat saham bulat? -> jumlahkan saham individu dan cocokkan dengan penyebut akhir
 ```
 
-Hasil yang benar memenuhi tiga pemeriksaan: setiap saham individu bulat, jumlah seluruh saham individu sama dengan penyebut akhir, dan rasio 2:1 tetap pada kelompok bil ghair. Kolom saham kelompok dan saham per orang jangan tertukar. Angka 6 untuk dua saudara pada kasus pembuka adalah jumlah kelompok; tiap saudara hanya menerima 3.
+Periksa tiga hal pada hasilnya: saham setiap orang bulat, jumlah saham semua orang sama dengan penyebut akhir, dan rasio kelompok bil ghair tetap 2:1. Kolom saham kelompok dan saham per orang jangan tertukar. Angka 6 untuk dua saudara pada kasus pembuka adalah jumlah kelompok; tiap saudara hanya menerima 3.
 
 Kesalahan lain ialah mengubah hak satu kelompok saja ketika memperbesar penyebut. Jika penyebut dikali 2, seluruh saham harus dikali 2. Mengalikan saham saudara tetapi membiarkan saham istri tetap 1 akan mengubah hak istri dan membuat jumlah saham tidak sesuai.
 

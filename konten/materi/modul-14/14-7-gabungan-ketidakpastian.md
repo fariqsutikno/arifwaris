@@ -48,7 +48,7 @@ rujukan: R13-4, R13-8, R13-9
 
 ## Gabungkan kemungkinan sebelum membandingkan hak
 
-Setiap sumber ketidakpastian menghasilkan pilihan menurut madzhabnya. Gabungkan semua pilihan yang relevan, lalu pada tiap gabungan jalankan pembagian biasa. Untuk Syafi’i, bandingkan hak setiap orang di seluruh hasil gabungan dan berikan bagian terkecil yang pasti; sisanya ditahan.
+Setiap sumber ketidakpastian menghasilkan beberapa kemungkinan menurut madzhab yang dipakai. Gabungkan semua kemungkinan yang relevan, lalu jalankan pembagian biasa pada setiap gabungan. Menurut Syafi’i, bandingkan hak setiap orang di seluruh hasil. Berikan bagian terkecil yang pasti dan tahan sisanya.
 
 Dua mafqud mempunyai empat kombinasi: keduanya hidup, pertama hidup dan kedua wafat, pertama wafat dan kedua hidup, serta keduanya wafat. Jika ditambah satu khuntsa, setiap kombinasi mempunyai dua taqdir jenis kelamin sehingga menjadi delapan sebelum penyederhanaan.
 
@@ -114,12 +114,12 @@ jawab: Karena tiap pilihan dari satu sumber dapat bertemu dengan setiap pilihan 
 ```
 
 ```video
-menyusul: Video 4 menit bernarasi: pohon kemungkinan yang bercabang dua di tiap sumber ketidakpastian, lalu cabang berhasil identik digabung dengan syarat tidak ada hak yang hilang.
+menyusul: Video 4 menit bernarasi: pohon kemungkinan yang bercabang dua di tiap sumber ketidakpastian, lalu cabang yang hasilnya identik digabung dengan syarat tidak ada hak yang hilang.
 ```
 
-## Perhatikan keputusan di Lab
+## Perhatikan contoh penerapannya
 
-Buka contoh berikut untuk mengikuti penerapan kaidah pada satu susunan keluarga. Periksa hubungan setiap penerima dan tahap yang menentukan haknya sebelum membandingkan angka akhir. Contoh ini merupakan latihan penerapan, bukan penetapan fakta bagi keluarga pembaca.
+Buka contoh berikut untuk melihat penerapan kaidah pada satu susunan keluarga. Periksa hubungan setiap penerima dan tahap yang menentukan haknya sebelum membandingkan angka akhir.
 
 ```kasus-berkas
 judul: Contoh penerapan Syafi’i
@@ -133,21 +133,21 @@ harapan: lihat berkas
 kode: K-14.7-1
 tingkat: dasar
 tanya: Dua mafqud dan satu khuntsa menghasilkan berapa kombinasi dasar?
-* 8 | Tepat. Perhatikan syarat dan akibatnya pada penjelasan pelajaran ini.
+* 8 | Tepat. Dua mafqud memberi 4 kombinasi, dikalikan 2 taqdir khuntsa menjadi 8.
 - 4 | Belum tepat. Empat hanya kombinasi dua mafqud. Lihat [[#2]].
 - 6 | Belum tepat. Jumlah pilihan dikalikan, bukan ditambah. Lihat [[#3]].
-pembahasan: 8. Keputusan mengikuti hubungan, keadaan, dan ketentuan yang telah dibedakan di atas.
+pembahasan: Dua mafqud menghasilkan 4 kombinasi, lalu dikalikan 2 taqdir khuntsa sehingga menjadi 8 kombinasi dasar.
 rujukan: R13-4, R13-8, R13-9
 ```
 
 ```soal
 kode: K-14.7-2
 tingkat: dasar
-tanya: Jika jumlah kemungkinan melewati batas aplikasi?
-* Perjelas data atau tangani kasus lebih lanjut | Tepat. Perhatikan syarat dan akibatnya pada penjelasan pelajaran ini.
+tanya: Apa yang harus dilakukan jika jumlah kemungkinan melewati batas perhitungan aplikasi?
+* Perjelas data atau tangani kasus lebih lanjut | Tepat. Batas teknis bukan alasan menghapus kemungkinan atau menganggap seseorang wafat.
 - Hapus sebagian kemungkinan secara acak | Belum tepat. Itu dapat menghilangkan hak. Lihat [[#2]].
 - Anggap seluruh mafqud wafat | Belum tepat. Batas hitung bukan bukti kematian. Lihat [[#3]].
-pembahasan: Perjelas data atau tangani kasus lebih lanjut. Keputusan mengikuti hubungan, keadaan, dan ketentuan yang telah dibedakan di atas.
+pembahasan: Jika kombinasi melewati batas teknis, perjelas data atau tangani kasus lebih lanjut tanpa memotong kemungkinan secara sembarang.
 rujukan: R13-4, R13-8, R13-9
 ```
 
@@ -164,9 +164,9 @@ rujukan: R13-4, R13-8, R13-9
 
 ## Ringkasnya
 
-Hubungan keluarga, status yang belum pasti, dan urutan wafat harus diperiksa sebelum pembayaran akhir. Bagian yang ditahan diselesaikan menurut keadaan yang terbukti.
+Ketika lebih dari satu ketidakpastian muncul dalam satu kasus, semua kemungkinannya harus digabungkan lebih dahulu sebelum membandingkan hak setiap ahli waris.
 
-- 8.
-- Perjelas data atau tangani kasus lebih lanjut.
+- Jumlah kombinasi dasar diperoleh dengan mengalikan pilihan dari setiap sumber ketidakpastian (misalnya dua mafqud dan satu khuntsa menghasilkan 4 × 2 = 8).
+- Jika jumlah kemungkinan melewati batas teknis, perjelas data atau tangani kasus lebih lanjut; jangan memotong kemungkinan secara sembarang.
 
-Pertanyaan berikutnya dilanjutkan pada [[>15-1-murtad]].
+Selanjutnya, kita beralih ke modul terakhir tentang status khusus ahli waris, dimulai dari [[>15-1-murtad]].

@@ -46,7 +46,7 @@ Kakek bersama saudara | pola yang dibahas pelajaran ini
 
 ## Pastikan kakek dan saudara yang dimaksud
 
-[[jadd-shahih|Kakek shahih]] ialah kakek melalui jalur ayah tanpa perempuan di antaranya. Pembahasan ini menyangkut saudara kandung atau sebapak, bukan saudara seibu. Saudara seibu gugur oleh kakek. Jika ayah masih ada, ayah menggugurkan kakek dan saudara sehingga pola ini tidak dipakai.
+[[jadd-shahih|Kakek shahih]] adalah kakek melalui jalur ayah tanpa perempuan di antaranya. Pelajaran ini membahas kakek bersama saudara kandung atau sebapak. Saudara seibu gugur karena ada kakek. Jika ayah masih ada, kakek dan saudara gugur sehingga pola ini tidak berlaku.
 
 ```peraga
 judul: Coba bandingkan: ayah atau kakek
@@ -77,7 +77,7 @@ rujukan: R08-1, R08-6
 
 ## Dua pilihan tanpa ashabul furudh
 
-Bila tidak ada [[ashabul-furudh]] lain, bandingkan [[muqasamah]] dengan 1/3 seluruh harta. Muqasamah berarti kakek dihitung sebagai satu saudara laki-laki lalu berbagi dengan saudara. Laki-laki dihitung dua unit dan perempuan satu unit; kakek dua unit.
+Jika tidak ada [[ashabul-furudh]] lain, bandingkan [[muqasamah]] dengan 1/3 seluruh harta. Dalam muqasamah, kakek dihitung sebagai satu saudara laki-laki dan berbagi dengan para saudara. Setiap laki-laki dihitung dua unit dan setiap perempuan satu unit. Kakek juga dihitung dua unit.
 
 Pada contoh pembuka, muqasamah memberi kakek 1/2, lebih besar daripada 1/3. Karena itu, dipilih muqasamah. Jika saudara laki-laki ada tiga, muqasamah memberi 1/4, sehingga kakek memilih 1/3 dan para saudara berbagi sisa 2/3.
 
@@ -119,7 +119,7 @@ harapan: KAKEK 3, SAUDARA_KANDUNG 6; ashl 9
 | Tepat 4 | Muqasamah dan sepertiga sama besar |
 | Lebih dari 4 | Sepertiga seluruh harta |
 
-Tabel ini menghitung unit saudara saja. Jangan memasukkan dua unit kakek saat membandingkan dengan batas empat. Dua saudara laki-laki, satu saudara laki-laki dan dua saudari, atau empat saudari sama-sama berjumlah empat unit saudara.
+Tabel ini hanya menghitung unit saudara. Jangan sertakan dua unit kakek ketika membandingkannya dengan batas empat. Dua saudara laki-laki, satu saudara laki-laki dan dua saudari, atau empat saudari sama-sama berjumlah empat unit saudara.
 
 ```soal
 kode: K-10.1-3
@@ -160,7 +160,7 @@ Berapa hasil muqasamah dan sepertiga seluruh harta? -> pilih yang lebih banyak u
 Apakah saudara kandung dan sebapak bercampur? -> periksa muaddah pada pelajaran khusus
 ```
 
-Kaidah sepertiga bukan hak tambahan di atas muqasamah. Keduanya adalah pilihan yang dibandingkan. Jika ada campuran kandung dan sebapak, pembagian sisa perlu diperiksa melalui [[>10-3-muaddah]].
+Sepertiga dan muqasamah adalah dua pilihan untuk dibandingkan. Keduanya tidak dijumlahkan. Jika ada campuran kandung dan sebapak, pembagian sisa perlu diperiksa melalui [[>10-3-muaddah]].
 
 ```tebak
 tanya: Jelaskan kepada temanmu dengan kata-katamu sendiri: mengapa kakek bersama tiga saudara kandung memilih sepertiga, bukan muqasamah?

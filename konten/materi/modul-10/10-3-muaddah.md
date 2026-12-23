@@ -48,7 +48,7 @@ ahli waris: KAKEK, SAUDARA_KANDUNG, SAUDARA_SEBAPAK
 penjelasan: Bagian kakek turun ke 1/3 karena saudara sebapak ikut dihitung. Saudara sebapak sendiri tidak mendapat apa pun, seluruh bagian saudara jatuh ke saudara kandung.
 ```
 
-[[muaddah|Mu'addah]] menjelaskan dua pekerjaan yang harus dipisahkan: menghitung jumlah saudara untuk menentukan hak kakek, kemudian menetapkan penerima bagian saudara. Ikut dalam pekerjaan pertama tidak selalu berarti mendapat pada pekerjaan kedua.
+Dalam [[muaddah|mu'addah]], ada dua langkah yang perlu dipisahkan. Pertama, hitung jumlah saudara untuk menentukan hak kakek. Setelah itu, tentukan siapa yang menerima bagian saudara. Orang yang ikut dihitung pada langkah pertama belum tentu menerima bagian pada langkah kedua.
 
 ```ingat
 judul: Cara mengingat: dua pekerjaan
@@ -59,9 +59,9 @@ penutup: Ikut **dihitung** tidak sama dengan ikut **menerima**.
 
 ## Tetapkan kakek dengan menghitung kedua jenis saudara
 
-Saudara kandung menghitungkan saudara sebapak bersama mereka terhadap kakek. Pada contoh pembuka, [[muqasamah]] menghitung tiga laki-laki: kakek, kandung, dan sebapak. Hak kakek 1/3, sama dengan pilihan sepertiga seluruh harta yang dipelajari pada [[>10-1-kakek-dan-saudara]].
+Untuk menentukan hak kakek, saudara kandung dan saudara sebapak dihitung bersama. Dalam contoh pembuka, [[muqasamah]] menghitung tiga laki-laki: kakek, saudara kandung, dan saudara sebapak. Hak kakek adalah 1/3, sama dengan pilihan sepertiga seluruh harta yang dipelajari pada [[>10-1-kakek-dan-saudara]].
 
-Sesudah hak kakek ditetapkan, saudara laki-laki kandung mengambil seluruh bagian saudara. Saudara sebapak tidak menerima apa pun. Jadi, bagian 2/3 sesudah kakek bukan dibagi kembali sama rata kepada kandung dan sebapak.
+Setelah hak kakek ditetapkan, saudara laki-laki kandung menerima seluruh bagian saudara. Saudara sebapak tidak mendapat bagian. Jadi, sisa 2/3 itu tidak dibagi rata antara saudara kandung dan sebapak.
 
 ```soal
 kode: K-10.3-3
@@ -99,7 +99,7 @@ harta: 120.000.000
 harapan: KAKEK 4, SAUDARI_KANDUNG 5, SAUDARA_SEBAPAK 1; ashl 10
 ```
 
-Kata “sampai” perlu diperhatikan. Saudari mengambil hingga batas setengah dari bagian saudara yang tersedia, bukan membuat hak baru yang selalu ditambahkan tanpa melihat sisa. Jangan menyamakan contoh ini dengan saudari yang sendirian tanpa kakek pada [[>3-3-anak-cucu-saudari]].
+Perhatikan kata “sampai”. Saudari mengambil bagian saudara yang tersedia hingga batas setengah harta. Ia tidak selalu mendapat tambahan tanpa melihat sisa yang tersedia. Jangan menyamakan contoh ini dengan saudari yang sendirian tanpa kakek pada [[>3-3-anak-cucu-saudari]].
 
 ```matriks
 kolom: Saudara kandung laki-laki | Satu saudari kandung
@@ -135,7 +135,7 @@ Apakah hanya ada satu saudari kandung? -> ia mengambil hingga setengah; sisa bil
 Jika ada saudara laki-laki kandung, bagaimana sisa saudara? -> bagian saudara diberikan kepada kandung, sebapak tidak menerima
 ```
 
-Mencoret saudara sebapak terlalu cepat membuat hak kakek keliru. Sebaliknya, memberi saham kepadanya hanya karena ikut dihitung juga dapat keliru. Periksa dahulu tujuan setiap langkah: hak kakek, lalu penerima sisa.
+Jika saudara sebapak dicoret terlalu cepat, perhitungan hak kakek menjadi keliru. Namun, saudara sebapak juga tidak selalu mendapat saham hanya karena ikut dihitung. Tentukan hak kakek dahulu, lalu periksa penerima sisa.
 
 ```tebak
 tanya: Jelaskan kepada temanmu dengan kata-katamu sendiri: mengapa saudara sebapak dihitung terhadap kakek padahal ia akhirnya tidak mendapat bagian?

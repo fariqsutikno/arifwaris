@@ -50,11 +50,11 @@ keterangan: ANAK_LK mengambil sisa harta, yaitu 68.000.000, sedangkan IBU mendap
 
 Dari tabel itu muncul dua pertanyaan yang berbeda. Mengapa perempuan yang pernah menjadi istri Pak Rahmat tidak lagi mendapat bagian, padahal pernikahan mereka pernah sah? Lalu, mengapa anak yang tinggal serumah dan sehari-hari memanggilnya ayah juga tidak mendapat apa pun?
 
-Jawabannya tidak terletak pada kedekatan perasaan, melainkan pada tiga hal yang diperiksa sebelum hitungan dimulai: rukun, syarat, dan sebab waris. Pelajaran ini membahas ketiganya sebagai satu pemeriksaan awal, sedangkan penyaringan berikutnya untuk orang yang hubungannya sudah sah dibahas pada [[>2-2-penghalang-waris]].
+Jawabannya bergantung pada tiga hal yang diperiksa sebelum menghitung: rukun, syarat, dan sebab waris. Setelah ketiganya diperiksa, kita juga perlu memeriksa penghalang waris. Pembahasannya ada pada [[>2-2-penghalang-waris]].
 
 ## Tiga rukun
 
-Perpindahan harta dari orang yang wafat kepada keluarganya baru bisa terjadi jika tiga unsur berikut ada seluruhnya. Rukun pertama adalah [[muwarrits]], yaitu pewaris atau orang yang wafat. Kedua, [[warits]], yaitu ahli waris yang masih hidup pada saat pewaris wafat dan memiliki sebab waris. Ketiga, *mauruts*, yaitu harta yang ditinggalkan, atau [[tirkah]].
+Warisan baru dapat dibagikan jika ketiga unsur berikut ada. Rukun pertama adalah [[muwarrits]], yaitu pewaris atau orang yang wafat. Kedua, [[warits]], yaitu ahli waris yang masih hidup pada saat pewaris wafat dan memiliki sebab waris. Ketiga, *mauruts*, yaitu harta yang ditinggalkan, atau [[tirkah]].
 
 Ketiganya disebut rukun karena harus lengkap.
 
@@ -69,11 +69,11 @@ jawab: Tidak satu pun. Pada (a) tidak ada yang dapat dibagi, pada (b) harta tida
 | Warits | Ahli waris | Masih hidup saat pewaris wafat dan punya sebab waris ([[#3b]], [[#4]]) |
 | Mauruts | Harta peninggalan | Harta yang sudah jelas milik pewaris ([[>1-4-hibah-dan-harta-bersama]]) |
 
-Dari ketiga rukun itu, yang paling sering menimbulkan pertanyaan adalah rukun kedua. Kata "hidup" di dalamnya bukan sekadar masih bernapas, karena ahli waris juga harus hidup pada saat yang tepat. Kata "memiliki sebab waris" menunjuk pada hubungan yang harus dapat disebutkan jenisnya. Kedua sisi itulah yang dirinci pada bagian syarat kedua dan bagian sebab waris.
+Rukun kedua perlu diperiksa dengan cermat. Calon ahli waris harus hidup pada saat pewaris wafat, dan jenis hubungannya dengan pewaris harus diketahui. Kedua hal ini dijelaskan pada bagian syarat kedua dan sebab waris.
 
 ## Tiga syarat
 
-Rukun menjawab pertanyaan "apa saja yang harus ada", sedangkan syarat menjawab pertanyaan lain: keadaan seperti apa yang harus terbukti pada unsur-unsur itu. Karena itu, ketiga syarat berikut selalu berbicara tentang bukti, mulai dari kematian pewaris sampai jenis hubungannya dengan calon ahli waris.
+Rukun menjawab apa saja yang harus ada. Syarat menjelaskan keadaan yang harus terbukti, mulai dari kematian pewaris hingga hubungannya dengan calon ahli waris.
 
 ### Kematian pewaris terbukti
 
@@ -86,7 +86,7 @@ judul: Cara mengingat tiga bentuk kematian
 - Taqdiri | dianggap terjadi karena keadaan tertentu
 ```
 
-Pembedaan ini berguna ketika harta mulai dibagi. Kematian hakiki hampir selalu jelas tanggalnya. Untuk dua bentuk lainnya, saat wafat ditentukan oleh putusan atau oleh keadaan yang menyebabkannya, dan saat itulah yang dipakai untuk menilai siapa saja yang masih hidup.
+Perbedaan ini membantu kita menentukan waktu pembagian. Tanggal kematian hakiki hampir selalu jelas. Untuk dua bentuk lainnya, waktu wafat ditentukan oleh putusan atau keadaan yang menyebabkannya. Waktu itu dipakai untuk menilai siapa yang masih hidup.
 
 ### Hidupnya ahli waris saat pewaris wafat
 
@@ -109,7 +109,7 @@ Dari syarat ini lahir beberapa keadaan yang tidak dapat dipastikan hanya dengan 
 
 ### Sebab atau jihat waris diketahui
 
-Syarat ketiga, sebab atau *jihat* warisnya diketahui. Artinya, hubungan antara calon ahli waris dan pewaris dapat disebutkan jenisnya: sebagai suami atau istri, sebagai kerabat dengan derajat tertentu, atau sebagai penerima wala'. Syarat ini menutup dua kesalahan sekaligus: orang yang hubungannya tidak jelas, dan orang yang hubungannya jelas tetapi derajatnya tidak diketahui.
+Syarat ketiga, sebab atau *jihat* warisnya diketahui. Artinya, hubungan antara calon ahli waris dan pewaris dapat disebutkan jenisnya: sebagai suami atau istri, sebagai kerabat dengan derajat tertentu, atau sebagai penerima wala'. Karena itu, jenis dan derajat hubungan calon ahli waris harus jelas.
 
 ## Tiga sebab yang disepakati
 
@@ -130,7 +130,7 @@ tanya: Coba letakkan anak tiri Pak Rahmat ke salah satu dari tiga arah di tabel 
 jawab: Tidak bisa. Ia terhubung kepada almarhum hanya melalui ibunya, yaitu istri almarhum, sehingga tidak ada nasab di antara keduanya.
 ```
 
-Arah hubungan ini penting karena menentukan kedudukan seseorang dalam pembagian. Anak tiri pada [[#1|gambaran masalah di awal]] tidak punya arah sama sekali, jadi pertanyaan kedua sudah terjawab.
+Arah hubungan menentukan kedudukan seseorang dalam pembagian. Anak tiri pada [[#1|gambaran masalah di awal]] tidak punya arah sama sekali, jadi pertanyaan kedua sudah terjawab.
 
 ### Pernikahan: akad yang masih berlaku
 
@@ -221,7 +221,7 @@ rujukan: R02-1
 
 ## Urutan memeriksa calon ahli waris
 
-Rukun, syarat, dan sebab paling mudah dipakai sebagai urutan pertanyaan. Urutan ini ditempatkan pada tahap "siapa ahli waris" di Lab, sebelum harta dibagi.
+Gunakan rukun, syarat, dan sebab sebagai urutan pertanyaan. Di Lab, urutan ini ada pada tahap "siapa ahli waris", sebelum harta dibagi.
 
 ```cara-berpikir
 judul: Menyusun daftar ahli waris

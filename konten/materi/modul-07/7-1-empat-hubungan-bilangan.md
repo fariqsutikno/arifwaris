@@ -44,9 +44,9 @@ harapan: ISTRI 4, SAUDARA_KANDUNG 12; ashl 16
 
 ## Dua pekerjaan yang berbeda
 
-[[tashih]] mencari bilangan pembagi agar saham tiap orang bulat. Sebelum memilih pengalinya, kita perlu membandingkan bilangan. Empat hubungan ini disebut *nisab arba'*. Hasil penggabungannya setara dengan [[kpk|KPK]], yaitu bilangan terkecil yang dapat dibagi habis oleh bilangan-bilangan yang digabung.
+[[tashih]] mencari bilangan pembagi agar saham tiap orang bulat. Sebelum memilih pengali, kita membandingkan bilangan. Ada empat hubungan bilangan yang disebut *nisab arba'*. Hasil penggabungannya sama dengan [[kpk|KPK]], yaitu bilangan terkecil yang habis dibagi oleh semua bilangan yang digabung.
 
-Jangan mencampur pekerjaan menggabungkan dua bilangan bebas dengan pekerjaan membandingkan saham satu kelompok terhadap kepalanya. Penggabungan memakai empat hubungan. Perbandingan saham dan kepala untuk mencari pengali kelompok cukup memakai [[fpb|FPB]], sebagaimana dijelaskan pada [[>7-2-tashih]]. Perbedaan tujuan ini menentukan rumus yang dipakai.
+Menggabungkan dua bilangan berbeda dari membandingkan saham suatu kelompok dengan jumlah kepalanya. Untuk menggabungkan bilangan, gunakan empat hubungan. Untuk mencari pengali kelompok dari saham dan kepala, cukup gunakan [[fpb|FPB]], seperti dijelaskan pada [[>7-2-tashih]]. Tujuan yang berbeda memerlukan rumus yang berbeda.
 
 ```dasar
 Empat hubungan bilangan disebutkan dalam Raudhah ath-Thalibin. KPK dan FPB adalah kaidah hisab, bukan aturan pembagian fikih yang baru.
@@ -80,7 +80,7 @@ Dua belas petak dapat dibagi menjadi tiga rangkaian empat atau dua rangkaian ena
 | Tawafuq | 4 dan 6 | 12 |
 | Tabayun | 3 dan 4 | 12 |
 
-Tabel memperlihatkan bahwa dua hubungan berbeda dapat menghasilkan gabungan yang sama. Karena itu, hubungan tidak ditentukan dengan menebak hasil akhir, melainkan dengan memeriksa kedua bilangan asal.
+Tabel menunjukkan bahwa hubungan yang berbeda dapat menghasilkan gabungan yang sama. Untuk menentukan hubungannya, periksa kedua bilangan asal, bukan hanya hasil akhirnya.
 
 ```ingat
 judul: Cara mengingat: empat hubungan
@@ -142,7 +142,7 @@ rujukan: R10-5
 
 ## Memakai hubungan di tempat yang tepat
 
-Empat hubungan tidak hanya muncul pada tashih. Pada [[>6-1-ashlul-masalah]], kita menggabungkan penyebut bagian pasti untuk menemukan ashl. Pada [[>6-3-radd]], penyebut bagian pasangan dan perbandingan penerima radd juga perlu disatukan. Hak fikihnya telah ditentukan lebih dahulu; hubungan bilangan menjaga hitungannya tepat dan sekecil mungkin.
+Empat hubungan tidak hanya muncul pada tashih. Pada [[>6-1-ashlul-masalah]], kita menggabungkan penyebut bagian pasti untuk menemukan ashl. Pada [[>6-3-radd]], penyebut bagian pasangan dan perbandingan penerima radd juga perlu disatukan. Hak fikih ditentukan lebih dahulu. Hubungan bilangan membantu kita menghitungnya dengan tepat dan memakai bilangan sekecil mungkin.
 
 ```cara-berpikir
 Apakah salah satu bilangan 1? -> gunakan kaidah tabayun
@@ -152,7 +152,7 @@ Apakah FPB lebih dari 1? -> tawafuq, kalikan satu bilangan dengan wafq yang lain
 Jika FPB 1? -> tabayun, kalikan keduanya
 ```
 
-Kesalahan yang sering terjadi ialah selalu mengalikan, menyebut pasangan 1 dan 4 sebagai tadakhul, atau memakai rumus “ambil yang besar” ketika sedang mencari pengali satu kelompok. Periksa tujuan perbandingan lebih dahulu. Rincian yang terakhir akan langsung dipakai pada pelajaran tashih.
+Kesalahan yang sering terjadi adalah selalu mengalikan kedua bilangan, menyebut 1 dan 4 sebagai tadakhul, atau memakai rumus “ambil yang besar” untuk mencari pengali satu kelompok. Periksa dahulu tujuan perbandingannya. Rincian yang terakhir akan langsung dipakai pada pelajaran tashih.
 
 ```tebak
 tanya: Jelaskan ke temanmu: kenapa 4 dan 6 bergabung di 12, bukan 24, padahal 3 dan 4 bergabung di 12 dengan cara dikali?

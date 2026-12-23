@@ -38,9 +38,9 @@ jawab: Tidak boleh tanpa dasar. Menuliskannya tanpa tanda yang menjelaskan dapat
 
 ## Bedakan yang sudah jelas dan yang masih musykil
 
-*Khuntsa* dalam pembahasan ini ialah orang dengan keadaan alat kelamin yang disebut sumber, yang penentuan jenis kelaminnya memerlukan tanda pembeda. *Ghairu musykil* berarti sudah ada tanda yang menjelaskan: pembagian mengikuti jenis kelamin yang telah ditetapkan. *Musykil* berarti belum jelas.
+Dalam pembahasan sumber ini, *khuntsa* adalah orang dengan keadaan alat kelamin yang memerlukan tanda pembeda untuk menentukan jenis kelaminnya. *Ghairu musykil* berarti sudah ada tanda yang menjelaskan; pembagian mengikuti jenis kelamin yang telah ditetapkan. *Musykil* berarti penentuannya belum jelas.
 
-Sumber membedakan musykil yang masih diharapkan jelas, misalnya belum balig, dan yang tidak diharapkan menjadi jelas. Menurut Syafi’i, keduanya tetap memakai bagian yang yakin dan menahan bagian yang diragukan. Jangan langsung berpindah ke rata-rata hanya karena orang tersebut telah dewasa.
+Sumber membedakan musykil yang masih diharapkan menjadi jelas, misalnya pada orang yang belum balig, dan yang tidak diharapkan menjadi jelas. Menurut Syafi’i, keduanya menerima bagian yang pasti, sedangkan bagian yang diragukan ditahan. Usia dewasa saja tidak membuat pembagian langsung memakai rata-rata.
 
 ```dasar
 Ketentuan bagian ini mengikuti posisi Syafi’i dan rincian kaidah pada sumber pembahasan ini.
@@ -64,7 +64,7 @@ Khuntsa dapat muncul pada arah keturunan, saudara, paman dan keturunannya, serta
 | Paman | Kerabat pada jalur paman |
 | Wala’ | Pihak dalam hubungan wala’ |
 
-Tentukan hubungan nasabnya terlebih dahulu. Jika ia anak pewaris, dua taqdirnya ialah anak laki-laki dan anak perempuan, bukan orang yang bebas berpindah ke hubungan keluarga lain.
+Tentukan hubungan nasabnya dahulu. Jika ia anak pewaris, dua taqdirnya adalah anak laki-laki dan anak perempuan. Hubungan keluarganya tidak berubah dalam kedua taqdir itu.
 
 ```dasar
 Ketentuan bagian ini mengikuti posisi Syafi’i dan rincian kaidah pada sumber pembahasan ini.
@@ -93,7 +93,7 @@ rujukan: R13-9
 
 ## Penetapan fakta mendahului perbandingan bagian
 
-Sumber menyebut tanda biologis sebagai dasar penentuan; pemeriksaan medis merupakan petunjuk yang dipertimbangkan, dan penetapan yang sesuai diperlukan. Menurut Syafi’i, pengakuan khuntsa sendiri diterima sebagaimana nukilan sumber. Pelajar tidak diminta menetapkan kondisi seseorang hanya dari cerita singkat.
+Sumber menyebut tanda biologis sebagai dasar penentuan. Pemeriksaan medis menjadi petunjuk yang dipertimbangkan, dan penetapan yang sesuai tetap diperlukan. Menurut Syafi’i, pengakuan khuntsa sendiri diterima sebagaimana dinukil dalam sumber. Kondisi seseorang tidak ditetapkan hanya dari cerita singkat.
 
 Setelah hubungan dan status musykilnya jelas, susun taqdir laki-laki dan perempuan. Keempat pola hasil dan cara menahan bagian dibahas pada [[>14-4-khuntsa-pola]].
 
@@ -121,7 +121,7 @@ menyusul: Video 4 menit bernarasi: pohon keluarga dengan satu kartu khuntsa yang
 
 ## Perhatikan keputusan di Lab
 
-Buka contoh berikut untuk mengikuti penerapan kaidah pada satu susunan keluarga. Periksa hubungan setiap penerima dan tahap yang menentukan haknya sebelum membandingkan angka akhir. Contoh ini merupakan latihan penerapan, bukan penetapan fakta bagi keluarga pembaca.
+Buka contoh berikut di Lab. Periksa hubungan setiap penerima dan tahap yang menentukan haknya, lalu bandingkan hasil akhirnya. Contoh ini adalah latihan untuk satu susunan keluarga.
 
 ```kasus-berkas
 judul: Contoh penerapan Syafi’i
@@ -135,10 +135,10 @@ harapan: lihat berkas
 kode: K-14.3-1
 tingkat: dasar
 tanya: Jika tanda sudah menentukan jenis kelamin, bagaimana menghitungnya?
-* Ikuti jenis kelamin yang telah jelas | Tepat. Perhatikan syarat dan akibatnya pada penjelasan pelajaran ini.
+* Ikuti jenis kelamin yang telah jelas | Tepat. Jika sudah ada tanda yang menjelaskan, pembagian mengikuti penetapan itu.
 - Selalu tahan separuh hartanya | Belum tepat. Penahanan terkait keraguan yang masih ada. Lihat [[#2]].
 - Selalu rata-rata dua jenis kelamin | Belum tepat. Rata-rata bukan aturan Syafi’i. Lihat [[#3]].
-pembahasan: Ikuti jenis kelamin yang telah jelas. Keputusan mengikuti hubungan, keadaan, dan ketentuan yang telah dibedakan di atas.
+pembahasan: Jika jenis kelamin telah ditetapkan berdasarkan tanda yang menjelaskan, gunakan penetapan itu dalam pembagian.
 rujukan: R13-9
 ```
 
@@ -146,10 +146,10 @@ rujukan: R13-9
 kode: K-14.3-2
 tingkat: dasar
 tanya: Dalam pembahasan ini, apakah khuntsa ditempatkan sebagai pasangan pewaris?
-* Tidak | Tepat. Perhatikan syarat dan akibatnya pada penjelasan pelajaran ini.
+* Tidak | Tepat. Pasangan bukan salah satu arah yang dibahas untuk khuntsa di sini.
 - Ya, sebagai suami dan istri bersamaan | Belum tepat. Pasangan bukan arah yang mungkin dalam pembahasan ini. Lihat [[#2]].
 - Ya, asal tidak ada anak | Belum tepat. Ketiadaan anak tidak mengubah arah tersebut. Lihat [[#3]].
-pembahasan: Tidak. Keputusan mengikuti hubungan, keadaan, dan ketentuan yang telah dibedakan di atas.
+pembahasan: Dalam pembahasan ini, arah yang disebut adalah keturunan, saudara, paman dan keturunannya, serta wala’.
 rujukan: R13-9
 ```
 
@@ -168,7 +168,7 @@ rujukan: R13-9
 
 Hubungan keluarga, status yang belum pasti, dan urutan wafat harus diperiksa sebelum pembayaran akhir. Bagian yang ditahan diselesaikan menurut keadaan yang terbukti.
 
-- Ikuti jenis kelamin yang telah jelas.
-- Tidak.
+- Jika jenis kelamin telah ditetapkan, pembagian mengikuti penetapan itu.
+- Dalam pembahasan ini, khuntsa tidak ditempatkan sebagai pasangan pewaris.
 
 Pertanyaan berikutnya dilanjutkan pada [[>14-4-khuntsa-pola]].

@@ -49,7 +49,7 @@ Keadaan ketiga | cara umum untuk semua keadaan -> #2
     Tabayun
 ```
 
-Keadaan ketiga mencakup seluruh sisa ahli waris pertama dengan nisbah berbeda, sebagian saja dari ahli waris pertama, ahli waris lama ditambah orang baru, serta adanya mayit ketiga yang tidak mewarisi mayit pertama. Satu mayit kedua dengan penerima yang sepenuhnya baru juga dikerjakan dengan cara gabungan dua masalah ini.
+Keadaan ketiga mencakup beberapa susunan. Penerimanya dapat berupa seluruh sisa ahli waris pertama dengan nisbah berbeda, hanya sebagian ahli waris pertama, atau ahli waris lama bersama orang baru. Keadaan ini juga mencakup mayit ketiga yang tidak mewarisi mayit pertama. Jika hanya ada satu mayit kedua dengan penerima yang semuanya baru, gunakan pula cara menggabungkan dua masalah ini.
 
 Pada contoh pembuka, ibu dan saudara laki-laki adalah seluruh sisa penerima pertama, tetapi nisbahnya berbeda: di masalah pertama 3 : 14, sedangkan di masalah kedua 1 : 2. Karena itu, jangan membagi langsung kepada keduanya memakai bagian masalah pertama tanpa anak perempuan.
 
@@ -60,7 +60,7 @@ rujukan: R12-2, R12-3
 
 ## Bandingkan saham dengan penyebut masalah kedua
 
-[[jamiah|Jami'ah]] menyatukan dua tabel. Selesaikan dan [[tashih]] kedua masalah terlebih dahulu. Lalu bandingkan saham mayit kedua di masalah pertama dengan penyebut akhir masalah kedua.
+[[jamiah|Jami'ah]] menyatukan dua tabel pembagian. Selesaikan dan lakukan [[tashih]] pada kedua masalah terlebih dahulu. Lalu bandingkan saham mayit kedua dari masalah pertama dengan penyebut akhir masalah kedua.
 
 | Perbandingan | Keputusan |
 |---|---|
@@ -77,7 +77,7 @@ judul: Cara mengingat: tiga cabang
 penutup: Yang dibandingkan selalu **saham mayit kedua** dengan **penyebut masalah kedua**.
 ```
 
-Cabang pertama disebut *inqisam* dan mencakup [[tamatsul]], saat saham persis sama dengan penyebut kedua. Tidak ada cabang tadakhul yang berdiri sendiri di sini. Kedua angka mempunyai peran berbeda: yang satu adalah jatah yang diteruskan, yang lain jumlah bagian untuk membaginya. Jika penyebut kedua habis dibagi saham, itu belum berarti saham habis dibagi penyebut.
+Cabang pertama disebut *inqisam*. Di dalamnya termasuk [[tamatsul]], yaitu saat saham sama persis dengan penyebut kedua. Tidak ada cabang tadakhul tersendiri. Kedua angka memiliki peran berbeda: saham adalah bagian yang diteruskan, sedangkan penyebut menunjukkan jumlah bagian untuk membaginya. Jika penyebut kedua habis dibagi saham, belum tentu saham habis dibagi penyebut.
 
 ```dasar
 Perbandingan dalam metode jami'ah mempunyai tiga cabang: inqisam, tawafuq, dan tabayun. Tamatsul termasuk inqisam; tidak ada cabang tadakhul tersendiri.
@@ -98,7 +98,7 @@ Masalah kedua berpenyebut 3: ibu mendapat 1 dan saudara laki-laki 2. Bandingkan 
 | Istri, yang juga ibu | 3 × 3 = 9 | 1 × 7 = 7 | 16 |
 | Anak laki-laki, yang juga saudara | 14 × 3 = 42 | 2 × 7 = 14 | 56 |
 
-Saham anak perempuan tidak lagi diletakkan sebagai penerima akhir. Tujuh saham asalnya sudah dialihkan, setelah penyebut disamakan, menjadi tambahan bagi ibu dan saudaranya. Jumlah akhir 16 + 56 = 72.
+Anak perempuan tidak lagi dicatat sebagai penerima akhir. Setelah penyebut disamakan, 7 saham asalnya diteruskan sebagai tambahan bagi ibu dan saudaranya. Jumlah saham akhir adalah 16 + 56 = 72.
 
 ```dasar
 Contoh istri, anak laki-laki, dan anak perempuan yang wafat berikutnya tercatat dalam contoh Lahim: jami'ah 72, dengan hasil akhir 16 dan 56.

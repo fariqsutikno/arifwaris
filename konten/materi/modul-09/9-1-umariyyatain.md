@@ -51,11 +51,11 @@ terjemah: Kemenag RI
 
 Temukan kata "sepertiga" dan frasa "diwarisi oleh kedua ibu-bapaknya (saja)" pada ayat. Lalu tanyakan: sepertiga dari apa, ketika pasangan juga hadir?
 
-Kasus ini menjelaskan mengapa informasi “ibu mendapat sepertiga” belum cukup. Kita perlu tahu sepertiga dari harta yang mana. Bekal alur utuh dari [[>8-3-satu-kasus-utuh]] dipakai kembali, tetapi keputusan khususnya berada pada tahap penetapan bagian.
+Kasus ini menunjukkan bahwa keterangan “ibu mendapat sepertiga” belum cukup. Kita perlu tahu apakah sepertiga itu dihitung dari seluruh harta atau dari sisanya. Seperti pada [[>8-3-satu-kasus-utuh]], keputusan ini dibuat pada tahap penetapan bagian.
 
 ## Dua susunan, satu cara berpikir
 
-[[umariyyatain|'Umariyyatain]] ialah dua susunan yang masing-masing hanya terdiri atas salah satu pasangan, ayah, dan ibu. Tidak ada ahli waris lain dalam pola ini. Sesudah bagian pasangan diambil, ibu mendapat sepertiga sisa dan ayah mendapat sisanya.
+[[umariyyatain|'Umariyyatain]] adalah dua susunan ahli waris yang masing-masing hanya terdiri atas pasangan, ayah, dan ibu. Tidak ada ahli waris lain. Setelah bagian pasangan diambil, ibu mendapat sepertiga sisa dan ayah mendapat sisanya.
 
 | Susunan | Bagian pasangan | Bagian ibu dari total | Bagian ayah dari total |
 |---|---|---|---|
@@ -123,7 +123,7 @@ pembahasan: Setelah istri 1/4 dan ibu 1/4, sisa seluruhnya milik ayah, yaitu 1/2
 rujukan: R07-1
 ```
 
-Perubahan ini bukan soal memilih penyebut. Yang berubah ialah keputusan tentang dasar bagian ibu. Karena itu, menyelesaikannya harus kembali ke tahap bagian, bukan sekadar mengubah saham pada tabel akhir.
+Perubahan ini bukan sekadar soal penyebut. Yang berubah adalah dasar perhitungan bagian ibu. Karena itu, kembali ke tahap penetapan bagian, bukan hanya mengubah saham pada tabel akhir.
 
 ```dasar
 Raudhah ath-Thalibin menyebutkan bahwa bila ayah digantikan kakek, ibu memperoleh sepertiga penuh. Batas ini membedakan susunan tersebut dari umariyyatain.
@@ -154,7 +154,7 @@ Ibnu Abbas berpendapat ibu tetap mendapat sepertiga penuh dari seluruh harta pad
 menyusul: Video 3 menit bernarasi: harta digambar sebagai kue, suami mengambil setengah, ibu mengambil sepertiga dari sisa; lalu ayah diganti kakek dan potongan ibu membesar.
 ```
 
-Jangan mengubah semua bagian ibu menjadi sepertiga sisa. Di luar kedua susunan ini, periksa kembali keadaan ibu pada [[>3-2-orang-tua-kakek-nenek]], termasuk adanya keturunan atau dua saudara dan lebih. Keputusan khusus berlaku karena susunannya tepat, bukan karena setiap kasus mempunyai pasangan.
+Ibu tidak selalu mendapat sepertiga sisa. Di luar kedua susunan ini, periksa kembali keadaan ibu pada [[>3-2-orang-tua-kakek-nenek]], termasuk ada tidaknya keturunan atau dua saudara dan lebih. Kaidah khusus ini berlaku karena susunannya memenuhi syarat, bukan semata-mata karena ada pasangan.
 
 ## Cek pemahaman
 

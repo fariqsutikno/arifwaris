@@ -47,15 +47,15 @@ keterangan: ISTRI mendapat 1/8, yaitu 30.000.000, karena almarhum meninggalkan a
 keterangan: ANAK_LK dan ANAK_PR mengambil sisa dengan perbandingan dua banding satu
 ```
 
-Dua pertanyaan muncul dari kasus itu. Mengapa bibi dan keponakan perempuan tidak masuk hitungan, padahal keduanya kerabat dekat? Lalu, dari mana angka 24 sebagai penyebut bersama?
+Mengapa bibi dan keponakan perempuan tidak masuk hitungan, padahal keduanya kerabat dekat? Dari mana pula angka 24 sebagai penyebut bersama?
 
-Pelajaran ini menjawab pertanyaan pertama dengan menyusun daftar ahli waris menurut faraidh. Pertanyaan kedua menyangkut penyebut bersama dalam perhitungan, yang dibahas pada [[>6-1-ashlul-masalah]].
+Pelajaran ini menjawab pertanyaan pertama melalui daftar ahli waris menurut faraidh. Cara menentukan penyebut bersama dibahas pada [[>6-1-ashlul-masalah]].
 
 ## Peta keluarga: ke atas, ke bawah, dan ke samping
 
 Hubungan nasab tersusun ke tiga arah. Ke atas melalui orang tua dan kakek-nenek, ke bawah melalui anak dan cucu, serta ke samping melalui saudara, keponakan, paman, dan sepupu. Dalam istilah faraidh, arah ke atas disebut [[ashl-warits]], arah ke bawah disebut [[faru-warits]], dan arah ke samping disebut [[hawasyi]].
 
-Arah itu membantu menempatkan setiap kerabat pada posisinya. Ayah dan ibu berada satu tingkat di atas almarhum, sedangkan anak berada satu tingkat di bawahnya. Saudara berada pada jalur samping, sejajar dengan almarhum.
+Arah itu membantu kita mengenali kedudukan setiap kerabat. Ayah dan ibu berada satu tingkat di atas almarhum, sedangkan anak berada satu tingkat di bawahnya. Saudara berada pada jalur samping, sejajar dengan almarhum.
 
 Kerabat yang dihubungkan oleh perempuan juga perlu diperhatikan. Seorang laki-laki tidak mewarisi melalui jalur perempuan, kecuali saudara seibu. Satu kaidah itu memudahkan pemeriksaan daftar: anak dari anak perempuan bukan ahli waris, sedangkan anak dari anak laki-laki adalah ahli waris.
 
@@ -77,7 +77,7 @@ rujukan: R03-7
 
 ## Lima belas ahli waris laki-laki
 
-Daftar lengkap ahli waris laki-laki berisi lima belas nama. Jangan menghafalnya baris per baris; perhatikan polanya. Daftar itu bergerak dari yang paling dekat: ke bawah (anak, cucu), ke atas (ayah, kakek), lalu ke samping makin jauh (saudara, keponakan, paman, sepupu), dan ditutup dua sebab di luar nasab (suami, mu'tiq). Beberapa nama mewakili satu kelompok kerabat, misalnya cucu laki-laki mencakup cucu dari anak laki-laki beserta keturunannya ke bawah.
+Daftar ahli waris laki-laki berisi lima belas nama. Untuk mempelajarinya, perhatikan polanya sebelum menghafal setiap nama. Daftar itu bergerak dari yang paling dekat: ke bawah (anak, cucu), ke atas (ayah, kakek), lalu ke samping makin jauh (saudara, keponakan, paman, sepupu), dan ditutup dua sebab di luar nasab (suami, mu'tiq). Beberapa nama mewakili satu kelompok kerabat, misalnya cucu laki-laki mencakup cucu dari anak laki-laki beserta keturunannya ke bawah.
 
 | No | Ahli waris | Keterangan |
 |---|---|---|
@@ -121,7 +121,7 @@ Daftar ahli waris perempuan berisi sepuluh nama. Susunannya sejajar dengan dafta
 | 9 | Istri | Istri almarhum |
 | 10 | Mu'tiqah | Perempuan yang memerdekakan almarhum |
 
-Nenek dibedakan menurut jalurnya karena keduanya dapat hadir bersamaan. Nenek dari pihak ibu dan nenek dari pihak ayah adalah dua orang yang berbeda, dan masing-masing punya kedudukannya sendiri. Pembagian bagian mereka dibahas pada [[>3-2-orang-tua-kakek-nenek]].
+Nenek dari pihak ibu dan nenek dari pihak ayah adalah dua orang yang berbeda. Keduanya dapat hadir bersamaan dan masing-masing memiliki kedudukan sendiri. Pembagian bagian mereka dibahas pada [[>3-2-orang-tua-kakek-nenek]].
 
 ```dasar
 Jumlah ahli waris laki-laki lima belas dan perempuan sepuluh. Ini disebutkan an-Nawawi dalam Raudhah ath-Thalibin.
@@ -143,7 +143,7 @@ Di kitab faraidh lain, kamu bisa menemukan salah satu dari dua hitungan ini. Ked
 
 ## Kalau semua ahli waris hadir sekaligus
 
-Susunan keluarga yang lengkap dapat dipakai untuk memeriksa pemahaman. Bila semua ahli waris yang mungkin hadir benar-benar berkumpul, hanya beberapa orang yang akhirnya menerima bagian, karena yang lain gugur oleh kaidah hajb.
+Susunan keluarga yang lengkap dapat dipakai untuk menguji pemahaman. Jika semua ahli waris yang mungkin hadir berkumpul, hanya beberapa yang menerima bagian. Yang lain gugur karena kaidah hajb.
 
 ```tebak
 tanya: Seorang perempuan wafat, dan sepuluh kerabat laki-laki di bawah ini semuanya hadir. Sebelum mencoba simulasi, tebak dulu: berapa orang yang akhirnya mendapat bagian, dan siapa saja?
@@ -197,7 +197,7 @@ Kerabat yang tidak termasuk dua puluh lima nama di atas disebut [[dzawil-arham]]
 
 Dzawil arham baru mewarisi bila tidak ada ahli waris dari dua puluh lima nama tersebut, dan pembagiannya mengikuti cara tersendiri. Pelajaran tentang mereka ada pada [[>12-1-dzawil-arham]].
 
-Satu hal perlu dicatat: kerabat di luar daftar tidak sama dengan orang yang terkena penghalang waris. Bibi Pak Hasan tidak masuk daftar karena tidak termasuk dua puluh lima nama itu, bukan karena ada keadaan pada dirinya ([[>2-2-penghalang-waris]]).
+Kerabat di luar daftar berbeda dari orang yang terkena penghalang waris. Bibi Pak Hasan tidak masuk daftar karena tidak termasuk dua puluh lima nama itu, bukan karena ada keadaan pada dirinya ([[>2-2-penghalang-waris]]).
 
 ## Kesalahan yang sering terjadi
 
@@ -270,4 +270,4 @@ Daftar ahli waris disusun dari peta keluarga, bukan dari kedekatan perasaan. Ara
 - Bila semua ahli waris hadir, hanya ayah, ibu, anak laki-laki, anak perempuan, dan salah satu pasangan yang menerima bagian.
 - Kerabat di luar dua puluh lima nama disebut dzawil arham, dan bukan ahli waris dari daftar ini.
 
-Daftar ini belum memberi tahu berapa bagian setiap orang, karena satu hal masih belum dibedakan: ada ahli waris yang bagiannya sudah pasti, ada yang mengambil sisa, dan ada yang bisa keduanya. Pembagian itu dibahas pada [[>2-4-tiga-cara-mewarisi]].
+Daftar ini belum menunjukkan bagian setiap orang. Ada ahli waris yang mendapat bagian pasti, ada yang mengambil sisa, dan ada yang dapat menerima keduanya. Pembagian itu dibahas pada [[>2-4-tiga-cara-mewarisi]].

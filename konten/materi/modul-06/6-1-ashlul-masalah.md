@@ -43,9 +43,9 @@ harapan: ISTRI 3, AYAH 4, IBU 4, ANAK_LK 13; ashl 24
 
 ## Dari pecahan menjadi saham
 
-[[ashlul-masalah|Ashlul mas'alah]] adalah penyebut bersama terkecil untuk menuliskan bagian-bagian sebagai bilangan bulat. Pada pecahan 1/6, angka 1 menunjukkan banyaknya potongan yang diambil dan angka 6 menunjukkan banyaknya potongan sama besar dari seluruh harta. Pecahan 1/6 sama dengan 4/24: ukuran potongannya berubah, tetapi haknya tetap sama.
+[[ashlul-masalah|Ashlul mas'alah]] adalah penyebut bersama terkecil untuk menulis bagian-bagian sebagai bilangan bulat. Dalam pecahan 1/6, angka 6 menunjukkan bahwa harta dibagi menjadi enam potong sama besar. Angka 1 menunjukkan satu potong yang diambil. Pecahan 1/6 sama dengan 4/24: ukuran potongannya berubah, tetapi haknya tetap sama.
 
-Bilangan 24 pada kasus pembuka dapat dibagi habis oleh 8 maupun 6. Istri menerima 3 potong; ayah dan ibu masing-masing 4 potong; anak laki-laki mengambil sisa 13 potong. Banyaknya potongan itu disebut [[saham]]. Ashl bukan nominal uang, melainkan dasar perbandingan. Rupiah baru dihitung setelah pemeriksaan 'aul, radd, dan tashih selesai.
+Pada kasus pembuka, 24 dapat dibagi habis oleh 8 dan 6. Istri menerima 3 potong, ayah dan ibu masing-masing 4 potong, dan anak laki-laki mengambil sisa 13 potong. Jumlah potongan itu disebut [[saham]]. Ashl bukan jumlah uang, melainkan dasar perbandingan. Rupiah baru dihitung setelah pemeriksaan 'aul, radd, dan tashih selesai.
 
 ```peraga
 judul: Lihat potongan harta tiap kasus
@@ -82,13 +82,13 @@ rujukan: R09-1
 
 ## Memilih jalan menurut cara mewarisi
 
-Cara menemukan ashl bergantung pada ahli waris yang benar-benar menerima setelah hajb. Jangan memasukkan penyebut dari kerabat yang sudah gugur.
+Untuk menemukan ashl, periksa ahli waris yang menerima bagian setelah hajb. Jangan memasukkan penyebut dari kerabat yang sudah gugur.
 
 ### Jika semuanya ashabah
 
 Jika seluruh ahli waris mengambil sisa, hitung [[ruus|ru'us]] atau kepala. Tiga anak laki-laki mempunyai ashl 3 dan masing-masing satu saham. Jika laki-laki dan perempuan berbagi sebagai ashabah bil ghair, laki-laki dihitung dua kepala dan perempuan satu kepala. Seorang anak laki-laki bersama seorang anak perempuan mempunyai ashl 3, dengan saham 2 dan 1.
 
-Hitungan kepala ini mengikuti kelompok yang sedang berbagi; ia bukan perintah menggandakan seluruh laki-laki dalam semua kasus. Batas rasio 2:1 sudah dibahas pada [[>4-3-ayah-kakek-dan-wala]].
+Hitungan kepala berlaku untuk kelompok yang sedang berbagi. Hitungan ini tidak berarti setiap laki-laki selalu mendapat dua kali bagian perempuan dalam semua kasus. Batas rasio 2:1 sudah dibahas pada [[>4-3-ayah-kakek-dan-wala]].
 
 ```dasar
 Jika seluruh ahli waris ashabah, jumlah kepala menjadi ashl; dalam kelompok campuran laki-laki dihitung dua dan perempuan satu.
@@ -156,7 +156,7 @@ Apakah ada beberapa fardh? -> cari KPK penyebutnya
 Apakah saham sudah dijumlahkan? -> bandingkan jumlahnya dengan ashl untuk menentukan langkah berikutnya
 ```
 
-Jangan menyamakan ashl dengan jumlah saham. Pada kasus biasa keduanya dapat sama setelah sisa diberikan, tetapi ketika terjadi 'aul, jumlah saham justru melebihi ashl. Jangan pula melakukan tashih sebelum bagian pasti dan penyesuaian ashl selesai: tashih menjawab persoalan bagian per orang, bukan memilih hak fikih mereka.
+Ashl berbeda dari jumlah saham. Dalam kasus biasa, keduanya dapat sama setelah sisa diberikan. Ketika terjadi 'aul, jumlah saham melebihi ashl. Jangan pula melakukan tashih sebelum bagian pasti dan penyesuaian ashl selesai: tashih menjawab persoalan bagian per orang, bukan memilih hak fikih mereka.
 
 ## Cek pemahaman
 

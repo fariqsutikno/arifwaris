@@ -19,10 +19,10 @@ hasil: arah kerja pembagian warisan dari harta bersih sampai bagian setiap ahli 
 
 ## Untuk apa keluarga membutuhkan faraidh?
 
-Bayangkan seorang laki-laki wafat. Ia meninggalkan istri dan seorang anak laki-laki. Harta bersih yang siap dibagi Rp120.000.000. Keluarga duduk bersama, dan seseorang langsung mengusulkan: "Bagi dua saja, biar adil."
+Seorang laki-laki wafat dan meninggalkan istri serta seorang anak laki-laki. Harta bersih yang siap dibagi sebesar Rp120.000.000. Seseorang mengusulkan agar harta itu dibagi dua sama besar.
 
 ```tebak
-tanya: Sebelum melihat jawabannya, tebak dulu: apakah usul "bagi dua sama besar" itu benar?
+tanya: Menurutmu, apakah harta itu memang dibagi dua sama besar?
 jawab: Tidak. Istri mendapat Rp15.000.000 dan anak laki-laki Rp105.000.000. Lihat tabelnya di bawah, lalu kita cari tahu alasannya.
 ```
 
@@ -37,7 +37,7 @@ keterangan: ISTRI mendapat bagian pasti 1/8.
 keterangan: ANAK_LK mengambil sisa setelah bagian istri.
 ```
 
-Perhatikan kotak dan tabelnya. Istri dan anak tidak berdiri di tempat yang sama: istri menerima bagian yang sudah ditentukan, anak mengambil sisanya. Jadi yang perlu dipelajari bukan cara membagi angka, melainkan **dasar hak** masing-masing orang.
+Perhatikan kotak dan tabelnya. Istri mendapat bagian yang sudah ditentukan, sedangkan anak laki-laki mendapat sisanya. Untuk membagi harta dengan benar, kita perlu memahami **dasar hak** masing-masing.
 
 ```video
 menyusul: Video 3 menit bernarasi: keluarga Pak Rahmat duduk bersama, usul "bagi dua", lalu kotak harta terbagi 1/8 untuk istri dan sisanya untuk anak.
@@ -49,7 +49,7 @@ Urutan lengkapnya akan dipetakan pada [[>1-3-peta-besar]]. Untuk sekarang, pegan
 
 Bagian istri tadi, 1/8, sudah ditentukan besarnya. Bagian seperti ini disebut [[fardh]]. Kata *faraidh* adalah bentuk jamak dari *faridhah*, yaitu bagian yang kadarnya ditentukan oleh syariat. Rincian bagian pasti dibahas dalam [[>3-1-enam-bagian-pasti]].
 
-Harta dan hak yang ditinggalkan orang yang wafat disebut [[tirkah]]. Ilmu faraidh mengolah tirkah itu dengan dua alat sekaligus:
+Harta dan hak yang ditinggalkan orang yang wafat disebut [[tirkah]]. Ilmu faraidh memakai dua bidang untuk membagi tirkah:
 
 ```peta
 Ilmu faraidh | menyampaikan tirkah kepada yang berhak
@@ -57,7 +57,7 @@ Ilmu faraidh | menyampaikan tirkah kepada yang berhak
   Perhitungan | berapa besar bagian masing-masing
 ```
 
-Urutannya penting. Pecahan bukan titik awal. Kamu lebih dahulu memastikan harta apa yang dibagi dan siapa yang berhak, barulah hitungan menuliskan hak itu dengan tepat.
+Sebelum menghitung pecahan, pastikan dahulu harta yang dibagi dan siapa yang berhak. Setelah itu, hitung bagian setiap orang.
 
 ```soal
 kode: K-1.1-3
@@ -77,7 +77,7 @@ rujukan: R01-8
 
 ## Dari mana aturan bagiannya datang?
 
-Bagian para ahli waris mempunyai dasar dalam Al-Qur’an. Tiga ayat dalam Surah An-Nisa’ mencakup hampir seluruh bagian pasti. Masing-masing membahas susunan keluarga yang berbeda.
+Bagian ahli waris memiliki dasar dalam Al-Qur’an. Tiga ayat dalam Surah An-Nisa’ menjelaskan hampir seluruh bagian pasti. Setiap ayat membahas susunan keluarga yang berbeda.
 
 | Ayat | Lafaz pembuka | Pokok yang dijelaskan |
 |---|---|---|
@@ -131,7 +131,7 @@ arti: Para istri memperoleh seperempat harta yang kamu tinggalkan jika kamu tida
 terjemah: Kemenag RI
 ```
 
-Jadi angka 1/8 bukan milik istri di semua keadaan. Ada syarat yang perlu diperiksa dulu. Sekarang giliranmu bereksperimen:
+Istri tidak selalu mendapat 1/8. Keadaan keluarganya perlu diperiksa dahulu. Coba ubah susunan keluarga berikut:
 
 ```simulasi
 judul: Coba sendiri: siapa mendapat apa?
@@ -141,7 +141,7 @@ awal: ISTRI, ANAK_LK
 tampil: bagian
 ```
 
-Coba tiga hal: hapus anak laki-laki, tambahkan ayah, lalu kembalikan anak laki-laki. Perhatikan bagian siapa yang berubah setiap kali. Kamu belum perlu hafal aturannya; cukup lihat bahwa susunan keluarga mengubah hasil.
+Hapus anak laki-laki, tambahkan ayah, lalu masukkan kembali anak laki-laki. Perhatikan bagian siapa yang berubah pada setiap langkah. Kamu belum perlu menghafal aturannya. Cukup perhatikan bahwa susunan keluarga memengaruhi hasil.
 
 ### Bagian pasti dulu, baru sisa
 
@@ -194,9 +194,9 @@ kode: K-1.1-1
 tingkat: dasar
 tanya: Apa tujuan ilmu faraidh dalam pembagian warisan?
 - Menentukan harga setiap barang peninggalan | Belum tepat. Harga barang bukan pokok ilmu faraidh.
-* Menyampaikan setiap ahli waris kepada haknya dari tirkah | Tepat. Itulah buah pembahasan faraidh ([[#2]]).
+* Memberikan hak setiap ahli waris dari tirkah | Tepat. Itulah tujuan ilmu faraidh ([[#2]]).
 - Membagi harta sama rata kepada semua keluarga | Belum tepat. Bagian ahli waris ditentukan oleh kaidahnya, bukan selalu sama rata.
-pembahasan: Faraidh menghubungkan ahli waris yang berhak dengan bagiannya dari tirkah.
+pembahasan: Faraidh membantu menentukan ahli waris yang berhak dan bagian masing-masing dari tirkah.
 rujukan: R01-8
 ```
 

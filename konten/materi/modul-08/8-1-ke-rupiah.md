@@ -43,11 +43,11 @@ harta: 120.000.000
 harapan: SUAMI 3, IBU 1, AYAH 2; ashl 6
 ```
 
-Suami menerima Rp60.000.000, ibu Rp20.000.000, dan ayah Rp40.000.000. Susunan ini merupakan kasus khusus [[>9-1-umariyyatain]]; untuk saat ini, gunakan saham akhirnya sebagai bekal. Yang hendak diperiksa adalah bagaimana saham tersebut berubah menjadi uang.
+Suami menerima Rp60.000.000, ibu Rp20.000.000, dan ayah Rp40.000.000. Susunan ini termasuk kasus khusus [[>9-1-umariyyatain]]. Untuk sekarang, gunakan saham akhirnya untuk mempelajari cara menghitung jumlah uangnya.
 
 ## Gunakan penyebut akhir
 
-[[saham]] menunjukkan banyaknya bagian, bukan nilai rupiahnya. Nilai uang satu saham bergantung pada [[tirkah]] bersih dan penyebut akhir. Rumusnya: **nominal seseorang = saham orang itu ÷ penyebut akhir × harta bersih**.
+[[saham]] menunjukkan jumlah bagian, bukan jumlah rupiah. Nilai uang satu saham bergantung pada [[tirkah]] bersih dan penyebut akhir. Rumusnya: **nominal seseorang = saham orang itu ÷ penyebut akhir × harta bersih**.
 
 Penyebut akhir dapat berupa [[ashlul-masalah]], hasil [[aul|'aul]], hasil [[radd]], atau angka sesudah [[tashih]]. Jangan kembali memakai penyebut semula bila perhitungan telah berubah. Misalnya, saham 3 setelah 'aul dari 6 menjadi 7 berarti 3/7, bukan 3/6.
 
@@ -79,9 +79,9 @@ rujukan: R11-1
 
 ## Hitung per orang, lalu bulatkan
 
-Jika satu kelompok berisi beberapa orang, bagi saham kelompok kepada anggotanya lebih dahulu. Dengan demikian, pembulatan dilakukan pada hak **setiap orang**, bukan pada nominal kelompok yang kemudian dibagi lagi. Tashih pada [[>7-2-tashih]] menyiapkan saham per orang tanpa pecahan; nilai uangnya masih mungkin menghasilkan pecahan rupiah.
+Jika satu kelompok terdiri atas beberapa orang, bagi saham kelompok kepada anggotanya lebih dahulu. Setelah itu, bulatkan hak **setiap orang**. Tashih pada [[>7-2-tashih]] menyiapkan saham per orang tanpa pecahan; nilai uangnya masih mungkin menghasilkan pecahan rupiah.
 
-Dalam cara penghitungan aplikasi, pengguna memilih kelipatan Rp1, Rp100, atau Rp1.000. Hak setiap orang dibulatkan ke bawah ke kelipatan tersebut. Pecahan tetap dipertahankan sampai tahap ini agar pembulatan di tengah jalan tidak mengubah perbandingan hak.
+Dalam cara penghitungan aplikasi, pengguna memilih kelipatan Rp1, Rp100, atau Rp1.000. Hak setiap orang dibulatkan ke bawah ke kelipatan tersebut. Pecahan dipertahankan sampai tahap ini agar pembulatan di tengah perhitungan tidak mengubah perbandingan hak.
 
 Misalnya, tiga anak laki-laki memperoleh harta bersih Rp100.000.000 secara sama. Hak eksaknya masing-masing Rp100.000.000/3. Dengan kelipatan Rp1.000, masing-masing menerima Rp33.333.000. Total yang diserahkan Rp99.999.000, sehingga Rp1.000 dicatat sebagai **selisih pembulatan**. Selisih itu tidak otomatis menjadi hak anak pertama atau anak tertua.
 
@@ -121,7 +121,7 @@ Apakah ada kelompok dengan beberapa anggota? -> tentukan hak setiap orang sebelu
 Apakah jumlah uang yang diserahkan sama dengan harta bersih? -> bila ada selisih pembulatan, laporkan terpisah
 ```
 
-Kesalahan yang sering muncul adalah membulatkan satu saham terlebih dahulu lalu mengalikannya. Pada contoh tiga anak, cara itu dapat menyamarkan selisih. Pemeriksaan akhirnya sederhana: jumlah nominal yang diserahkan ditambah selisih pembulatan harus sama dengan harta bersih.
+Jangan membulatkan nilai satu saham terlebih dahulu lalu mengalikannya. Pada contoh tiga anak, cara itu dapat menyamarkan selisih. Periksa hasil akhirnya: jumlah uang yang diserahkan ditambah selisih pembulatan harus sama dengan harta bersih.
 
 ```tebak
 tanya: Jelaskan ke temanmu dengan satu kalimat: mengapa Rp1.000 sisa dari tiga anak tidak boleh langsung diberikan ke anak tertua?

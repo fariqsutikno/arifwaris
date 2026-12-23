@@ -44,7 +44,7 @@ Bagian ayah bergantung pada [[faru-warits|far'u warits]], yaitu keturunan yang b
 | Hanya ada keturunan perempuan yang mewarisi | 1/6 dan sisa jika masih ada |
 | Tidak ada keturunan yang mewarisi | Sisa |
 
-Pada kasus pembuka, istri mendapat 3 dari 24, ibu 4, dan anak perempuan 12. Ayah mula-mula mendapat 4 sebagai 1/6, lalu mengambil sisa 1. Jumlah ayah menjadi 5 dari 24. Hak mengambil sisa tidak menjamin selalu ada sisa: bila bagian pasti telah menghabiskan harta, ayah tetap hanya mengambil hak pastinya yang telah disesuaikan jika terjadi 'aul.
+Pada kasus pembuka, istri mendapat 3 dari 24, ibu mendapat 4, dan anak perempuan mendapat 12. Ayah mendapat 4 sebagai bagian 1/6, lalu mengambil sisa 1. Jumlahnya menjadi 5 dari 24. Namun, hak mengambil sisa tidak berarti selalu ada sisa. Jika bagian pasti menghabiskan harta, ayah hanya mendapat bagian pastinya, yang disesuaikan jika terjadi 'aul.
 
 ```peraga
 judul: Coba bandingkan: tiga keadaan ayah
@@ -56,7 +56,7 @@ ahli waris: AYAH, IBU, ANAK_LK
 penjelasan: Ayah hanya mendapat 1/6. Sisanya diambil anak laki-laki.
 keadaan: Hanya anak perempuan
 ahli waris: AYAH, IBU, ANAK_PR
-penjelasan: Ayah mendapat 1/6, lalu mengambil sisa yang tersisa setelah anak perempuan dan ibu.
+penjelasan: Ayah mendapat 1/6, lalu mengambil sisa setelah bagian anak perempuan dan ibu.
 keadaan: Tanpa keturunan
 ahli waris: AYAH, IBU
 penjelasan: Ayah mengambil sisa setelah bagian ibu.
@@ -69,7 +69,7 @@ arti: Dan untuk kedua ibu-bapak, bagian masing-masing seperenam dari harta yang 
 terjemah: Kemenag RI
 ```
 
-Temukan syaratnya di ayat: bagian 1/6 itu hadir bersama kata "anak". Ayat tidak menyebut jenis kelamin anak; pembedaan tiga keadaan pada tabel di atas berasal dari penjelasan fikih atas ayat ini.
+Perhatikan syarat dalam ayat: bagian 1/6 disebut bersama kata "anak". Ayat itu tidak menyebut jenis kelamin anak. Tiga keadaan pada tabel berasal dari penjelasan fikih tentang ayat ini.
 
 Kakek shahih menggantikan ayah ketika ayah tidak ada. Tiga keadaan dasar tersebut juga berlaku padanya, tetapi pertemuannya dengan saudara kandung atau sebapak memerlukan kaidah khusus pada [[>10-1-kakek-dan-saudara]]. Jangan memberikan seluruh sisa kepada kakek sebelum memeriksa pertemuan itu.
 
@@ -80,7 +80,7 @@ rujukan: R04-5, R04-6
 
 ## Batas aturan dua berbanding satu
 
-Rasio 2:1 dipakai pada kelompok ashabah bil ghair yang telah dibahas pada [[>4-1-tiga-jenis-ashabah]]. Rasio ini tidak berarti setiap laki-laki selalu mendapat dua kali bagian setiap perempuan dalam sebuah keluarga.
+Rasio 2:1 berlaku pada kelompok ashabah bil ghair yang dibahas pada [[>4-1-tiga-jenis-ashabah]]. Artinya bukan setiap laki-laki selalu mendapat dua kali bagian setiap perempuan dalam keluarga.
 
 Saudara seibu laki-laki dan perempuan berbagi sama. Ayah dan ibu masing-masing mendapat 1/6 ketika bersama anak laki-laki. Pada kasus pembuka, anak perempuan justru mendapat 12 dari 24, sedangkan ayah mendapat 5. Ketiganya tidak sedang berbagi di dalam satu kelompok ashabah bil ghair.
 
@@ -90,7 +90,7 @@ Contoh | **Anak laki-laki dan anak perempuan** | **Ayah dan anak perempuan**, ay
 Cara berbagi | Laki-laki mendapat dua kali perempuan | Masing-masing menurut bagiannya; saudara seibu berbagi sama
 ```
 
-KB menjelaskan hikmah rasio 2:1 melalui kewajiban nafkah, mahar, dan diyat 'aqilah pada laki-laki, sedangkan perempuan berhak atas nafkah dan mahar. Penjelasan hikmah ini menyertai hukum yang ditetapkan nash; ia tidak menjadi rumus untuk mengubah hak seseorang menurut besar pengeluarannya dalam kasus tertentu.
+KB menjelaskan hikmah rasio 2:1 melalui kewajiban nafkah, mahar, dan diyat 'aqilah pada laki-laki, sedangkan perempuan berhak atas nafkah dan mahar. Penjelasan hikmah ini menyertai hukum yang ditetapkan nash. Hikmah tersebut bukan rumus untuk mengubah hak seseorang berdasarkan besar pengeluarannya dalam suatu kasus.
 
 ```dasar
 Rasio 2:1 ditetapkan nash untuk keadaan yang bersangkutan. Kewajiban nafkah dan mahar disebut sebagai penjelasan hikmah, bukan dalil pengganti.
@@ -149,7 +149,7 @@ Biarkan ayah tetap dicentang. Ganti anak perempuan dengan anak laki-laki, lalu h
 menyusul: Video 3 menit bernarasi: ayah berdiri di tiga keadaan (ada anak laki-laki, hanya anak perempuan, tanpa keturunan), lalu kisah singkat wala' dan mu'tiq.
 ```
 
-Kesalahan pada kasus pembuka berasal dari membandingkan jenis kelamin sebelum mengenali cara mewarisi. Yang harus ditentukan lebih dahulu ialah hak istri, ibu, anak perempuan, dan ayah masing-masing.
+Kesalahan pada kasus pembuka muncul karena jenis kelamin dibandingkan sebelum cara mewarisi diperiksa. Tentukan dahulu hak masing-masing: istri, ibu, anak perempuan, dan ayah.
 
 ## Cek pemahaman
 

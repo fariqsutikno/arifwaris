@@ -37,9 +37,9 @@ jawab: Belum. Hukum asalnya hidup sampai kematiannya terbukti atau diputuskan ha
 
 ## Hukum asal masih hidup
 
-[[mafqud|Mafqud]] ialah orang yang hilang dan tidak diketahui hidup atau matinya. Hukum asalnya hidup sampai kematiannya terbukti atau diputuskan hakim. Karena itu, harta miliknya ditahan selama masa menunggu; sekadar tidak pulang tidak mengubahnya menjadi pewaris.
+[[mafqud|Mafqud]] adalah orang yang hilang dan tidak diketahui apakah ia masih hidup atau sudah wafat. Ia dianggap hidup sampai kematiannya terbukti atau diputuskan oleh hakim. Karena itu, hartanya ditahan selama masa menunggu. Tidak pulang saja belum menjadikannya pewaris yang hartanya dapat dibagi.
 
-Menurut Syafi’i, masa menunggu diserahkan kepada ijtihad hakim tanpa angka tunggal. Keadaan orang, tempat, zaman, dan peristiwa hilangnya dapat berbeda. Jangan mengambil batas empat tahun atau usia sembilan puluh tahun dari pembahasan Hanbali sebagai batas otomatis Syafi’i.
+Menurut Syafi’i, hakim menentukan masa menunggu melalui ijtihad; tidak ada satu angka untuk semua kasus. Keadaan orang, tempat, zaman, dan peristiwa hilangnya dapat berbeda. Batas empat tahun atau usia sembilan puluh tahun dalam pembahasan Hanbali tidak otomatis berlaku dalam Syafi’i.
 
 ```dasar
 Ketentuan bagian ini mengikuti posisi Syafi’i dan rincian kaidah pada sumber pembahasan ini.
@@ -61,9 +61,9 @@ Dua angka itu berasal dari pembahasan Hanbali. Jangan dipakai sebagai batas otom
 
 ## Tanggal penetapan menentukan siapa mewarisi
 
-Jika kematian ditetapkan lewat vonis tanpa tanggal kematian faktual yang lebih dahulu terbukti, lihat ahli waris yang hidup saat vonis. Kerabat yang telah wafat sebelum vonis tidak menerima waris darinya.
+Jika hakim memutuskan kematiannya tanpa ada bukti tanggal wafat yang lebih dahulu, periksa ahli waris yang hidup saat vonis. Kerabat yang wafat sebelum vonis tidak mewarisi darinya.
 
-Jika kemudian ada bukti bahwa Pak Hamid wafat pada tanggal tertentu selama masa menunggu, lihat ahli waris yang hidup pada tanggal tersebut. Perbedaan ini dapat mengubah bukan hanya jumlah bagian, tetapi juga siapa yang menjadi ahli waris. Jangan memakai tanggal hilang seolah-olah tanggal wafat.
+Jika kemudian terbukti Pak Hamid wafat pada tanggal tertentu selama masa menunggu, periksa ahli waris yang hidup pada tanggal itu. Perbedaan tanggal dapat mengubah jumlah bagian dan siapa yang berhak mewarisi. Tanggal hilang tidak otomatis menjadi tanggal wafat.
 
 ```dasar
 Ketentuan bagian ini mengikuti posisi Syafi’i dan rincian kaidah pada sumber pembahasan ini.
@@ -89,7 +89,7 @@ rujukan: R13-6, R13-7
 
 ## Sesudah kematian ditetapkan
 
-Barulah daftar ahli waris pada tanggal yang tepat masuk ke alur pembagian biasa. Jika salah satu penerima kemudian wafat, lanjutkan dengan [[>11-1-munasakhat|munasakhat]]. Jika kematian beberapa kerabat terbukti tetapi urutannya tidak diketahui, gunakan pembahasan [[>14-5-gharqa]].
+Setelah tanggal yang dipakai jelas, susun daftar ahli waris pada tanggal itu dan jalankan alur pembagian biasa. Jika salah satu penerima kemudian wafat, lanjutkan dengan [[>11-1-munasakhat|munasakhat]]. Jika kematian beberapa kerabat terbukti tetapi urutannya tidak diketahui, gunakan pembahasan [[>14-5-gharqa]].
 
 Bedakan dengan orang hilang sebagai ahli waris. Pada keadaan itu, pewarisnya sudah pasti wafat; yang belum pasti ialah apakah mafqud berhak menerima. Pembagian sebagian kepada kerabat yang hadir dapat dilakukan menurut [[>14-2-mafqud-ahli-waris]].
 
@@ -118,7 +118,7 @@ menyusul: Video 4 menit bernarasi: garis waktu orang hilang dengan dua penanda (
 
 ## Perhatikan keputusan di Lab
 
-Buka contoh berikut untuk mengikuti penerapan kaidah pada satu susunan keluarga. Periksa hubungan setiap penerima dan tahap yang menentukan haknya sebelum membandingkan angka akhir. Contoh ini merupakan latihan penerapan, bukan penetapan fakta bagi keluarga pembaca.
+Buka contoh berikut di Lab. Periksa hubungan setiap penerima dan tahap yang menentukan haknya, lalu bandingkan hasil akhirnya. Contoh ini adalah latihan untuk satu susunan keluarga.
 
 ```kasus-berkas
 judul: Contoh penerapan Syafi’i
@@ -132,10 +132,10 @@ harapan: lihat berkas
 kode: K-14.1-1
 tingkat: dasar
 tanya: Menurut Syafi’i, kapan harta orang hilang boleh diperlakukan sebagai warisan?
-* Setelah kematian terbukti atau diputus hakim | Tepat. Perhatikan syarat dan akibatnya pada penjelasan pelajaran ini.
+* Setelah kematian terbukti atau diputus hakim | Tepat. Sebelum itu, orang hilang masih dianggap hidup.
 - Otomatis empat tahun sejak hilang | Belum tepat. Itu bukan batas tunggal Syafi’i. Lihat [[#2]].
 - Segera setelah keluarga sepakat ia tidak pulang | Belum tepat. Kepastian kematian tidak diganti dugaan keluarga. Lihat [[#3]].
-pembahasan: Setelah kematian terbukti atau diputus hakim. Keputusan mengikuti hubungan, keadaan, dan ketentuan yang telah dibedakan di atas.
+pembahasan: Harta orang hilang baru diperlakukan sebagai warisan setelah kematiannya terbukti atau diputus hakim.
 rujukan: R13-6, R13-7
 ```
 
@@ -143,10 +143,10 @@ rujukan: R13-6, R13-7
 kode: K-14.1-2
 tingkat: dasar
 tanya: Tanpa tanggal wafat faktual yang terbukti, ahli waris dilihat kapan?
-* Saat vonis kematian | Tepat. Perhatikan syarat dan akibatnya pada penjelasan pelajaran ini.
+* Saat vonis kematian | Tepat. Tanggal hilang tidak otomatis menjadi tanggal wafat.
 - Saat ia terakhir terlihat | Belum tepat. Tanggal hilang tidak otomatis tanggal wafat. Lihat [[#2]].
 - Saat pembagian uang dilakukan | Belum tepat. Tanggal pembayaran bukan penentu hak waris. Lihat [[#3]].
-pembahasan: Saat vonis kematian. Keputusan mengikuti hubungan, keadaan, dan ketentuan yang telah dibedakan di atas.
+pembahasan: Jika tidak ada bukti tanggal wafat faktual yang lebih dahulu, periksa siapa yang hidup saat vonis.
 rujukan: R13-6, R13-7
 ```
 
@@ -165,7 +165,7 @@ rujukan: R13-6, R13-7
 
 Hubungan keluarga, status yang belum pasti, dan urutan wafat harus diperiksa sebelum pembayaran akhir. Bagian yang ditahan diselesaikan menurut keadaan yang terbukti.
 
-- Setelah kematian terbukti atau diputus hakim.
-- Saat vonis kematian.
+- Harta orang hilang baru dibagi setelah kematiannya terbukti atau diputus hakim.
+- Tanpa bukti tanggal wafat faktual yang lebih dahulu, ahli waris dilihat saat vonis.
 
 Pertanyaan berikutnya dilanjutkan pada [[>14-2-mafqud-ahli-waris]].

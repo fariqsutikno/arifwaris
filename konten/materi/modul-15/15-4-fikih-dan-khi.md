@@ -38,7 +38,7 @@ jawab: Belum tentu. Dalam fikih Syafi'i cucu dari anak laki-laki terhijab oleh a
 
 **KHI adalah hukum positif, bukan fikih.** KHI digunakan dalam lingkungan Pengadilan Agama Indonesia. Informasi KHI dalam ArifLab merupakan pembanding konsep; ia bukan madzhab tambahan dan tidak menggantikan hasil kalkulator fikih.
 
-Pisahkan bunyi pasal, praktik peradilan, dan pendapat fikih. Sebuah putusan atau pedoman praktik tidak selalu mempunyai cakupan persis sama dengan kalimat pasalnya. Pelajaran ini tidak menghitung pembagian menurut KHI dan tidak menyimpulkan putusan untuk perkara keluarga tertentu.
+Bedakan bunyi pasal, praktik peradilan, dan pendapat fikih. Cakupan putusan atau pedoman praktik tidak selalu sama persis dengan bunyi pasal. Pelajaran ini tidak menghitung pembagian menurut KHI dan tidak menentukan putusan untuk perkara keluarga tertentu.
 
 ```ingat
 judul: Cara mengingat: tiga lapis yang dipisah
@@ -71,7 +71,7 @@ pembahasan: Hitungan fikih mengikuti hubungan dan hajb, tanpa konsep pengganti.
 rujukan: R06-3
 ```
 
-Pasal 209 mengatur wasiat wajibah bagi anak angkat atau orang tua angkat yang tidak menerima wasiat, dengan batas paling banyak sepertiga menurut ketentuannya. Perluasan dalam praktik PA mempunyai rincian yang bervariasi menurut putusan hakim. Wasiat wajibah ini jangan disamakan dengan wasiat sukarela pewaris. Pembahasan fikih yang tersedia di sini ialah wasiat biasa kepada non-ahli waris dengan batas dan syaratnya; tidak mengarang ketentuan tabanni yang belum dibahas sumber.
+Pasal 209 mengatur wasiat wajibah bagi anak angkat atau orang tua angkat yang tidak menerima wasiat, dengan batas paling banyak sepertiga menurut ketentuannya. Perluasan dalam praktik PA mempunyai rincian yang bervariasi menurut putusan hakim. Wasiat wajibah ini jangan disamakan dengan wasiat sukarela pewaris. Dalam fikih, yang dibahas di sini adalah wasiat biasa kepada non-ahli waris beserta batas dan syaratnya.
 
 ## Pisahkan kepemilikan sebelum membagi waris
 
@@ -148,10 +148,10 @@ rujukan: R19-5
 kode: K-15.4-2
 tingkat: dasar
 tanya: Kapan persetujuan wasiat kepada ahli waris sah menurut Syafi’i?
-* Sesudah pewaris wafat | Tepat. Perhatikan syarat dan akibatnya pada penjelasan pelajaran ini.
+* Sesudah pewaris wafat | Tepat. Persetujuan semasa pewaris hidup belum menggantikannya.
 - Cukup semasa pewaris sehat | Belum tepat. Persetujuan sebelum wafat belum menggantikannya. Lihat [[#2]].
 - Tidak perlu persetujuan jika keluarga dekat | Belum tepat. Hubungan dekat tidak menghapus syarat. Lihat [[#3]].
-pembahasan: Sesudah pewaris wafat. Keputusan mengikuti hubungan, keadaan, dan ketentuan yang telah dibedakan di atas.
+pembahasan: Menurut Syafi’i, wasiat kepada ahli waris memerlukan persetujuan ahli waris lain sesudah pewaris wafat.
 rujukan: R01-4, R01-5, R19-5
 ```
 
@@ -170,7 +170,7 @@ rujukan: R19-5
 
 KHI perlu dibaca sebagai informasi hukum positif, bukan fikih. Perbedaan konsep tidak diselesaikan dengan menukar hasil hitungan secara otomatis.
 
-- Pembanding hukum positif, bukan pengganti hitungan fikih.
-- Sesudah pewaris wafat.
+- Informasi KHI menjadi pembanding hukum positif, bukan pengganti hitungan fikih.
+- Menurut Syafi’i, persetujuan wasiat kepada ahli waris baru sah jika diberikan sesudah pewaris wafat.
 
 Gunakan [[>8-3-satu-kasus-utuh]] untuk meninjau kembali seluruh alur, lalu baca panel “Kalau menurut KHI” pada layar Hasil sebagai pembanding konsep.

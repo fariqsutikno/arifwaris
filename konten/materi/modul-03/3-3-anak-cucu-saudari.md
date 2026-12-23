@@ -38,13 +38,13 @@ keterangan: ANAK_PR tidak mendapat bagian pasti 1/2; ia ikut mengambil sisa bers
 keterangan: ANAK_LK tidak pernah terhalang oleh ahli waris mana pun ([[>5-1-hajb]])
 ```
 
-Bagian istri tetap 1/8 karena ada anak. Yang berubah adalah cara anak perempuan mengambil bagiannya: ia tidak berdiri sendiri, melainkan mengikuti anak laki-laki. Karena itu bagiannya 7 dari 24, bukan bagian pastinya yang 1/2. Angka 1/2 itu hanya berlaku ketika ia berdiri sendiri, dan dalam keadaan itu pun ia masih menerima tambahan dari harta yang tersisa ([[>6-3-radd]]).
+Istri mendapat 1/8 karena ada anak. Anak perempuan mengambil sisa bersama anak laki-laki. Karena itu, ia mendapat 7 dari 24, bukan bagian pasti 1/2. Angka 1/2 itu hanya berlaku ketika ia berdiri sendiri, dan dalam keadaan itu pun ia masih menerima tambahan dari harta yang tersisa ([[>6-3-radd]]).
 
-Anak perempuan dan cucu perempuan dari anak laki-laki sama-sama memiliki bagian pasti 1/2 dan 2/3. Syarat keduanya berbeda: anak perempuan cukup berdiri sendiri atau berbilang, sedangkan cucu perempuan masih diperiksa terhadap anak yang lebih tinggi darinya. Cucu perempuan juga punya satu keadaan yang tidak dimiliki anak perempuan.
+Anak perempuan dan cucu perempuan dari anak laki-laki sama-sama memiliki kemungkinan bagian pasti 1/2 dan 2/3. Syaratnya berbeda. Untuk cucu perempuan, kita juga perlu memeriksa apakah ada anak yang lebih tinggi darinya. Cucu perempuan memiliki satu keadaan tambahan yang tidak dimiliki anak perempuan.
 
 ## Anak perempuan: 1/2 bila tunggal, 2/3 bila berbilang
 
-Selama tidak ada anak laki-laki, anak perempuan mendapat bagian pasti. Besarnya bergantung pada jumlahnya, bukan pada harta. Ketiga ketentuannya ada dalam satu kalimat ayat. Baca, lalu temukan: di mana 2:1, di mana 2/3, dan di mana 1/2?
+Selama tidak ada anak laki-laki, anak perempuan mendapat bagian pasti. Besar bagiannya bergantung pada jumlah anak perempuan. Ketiga ketentuannya ada dalam satu kalimat ayat. Baca, lalu temukan: di mana 2:1, di mana 2/3, dan di mana 1/2?
 
 ```ayat
 sumber: An-Nisa’ 11 (potongan)
@@ -61,7 +61,7 @@ Ayat menyebut "lebih dari dua"; bagian 2/3 untuk dua anak perempuan ditetapkan d
 | Dua atau lebih, tanpa anak laki-laki | 2/3, dibagi rata |
 | Ada anak laki-laki | Bagian sisa, dua banding satu ([[#3]]) |
 
-Angka 2/3 adalah jatah kelompok, seperti 1/8 untuk para istri dan 1/6 untuk para nenek. Dua anak perempuan berbagi 2/3, bukan masing-masing 2/3, sehingga tiap orang mendapat 1/3. Lihat tiga keadaan itu berdampingan, dengan ayah sebagai penerima sisa:
+Bagian 2/3 diberikan kepada kelompok anak perempuan, seperti 1/8 kepada kelompok istri dan 1/6 kepada kelompok nenek. Dua anak perempuan berbagi 2/3, bukan masing-masing 2/3, sehingga tiap orang mendapat 1/3. Lihat tiga keadaan itu berdampingan, dengan ayah sebagai penerima sisa:
 
 ```peraga
 judul: Satu anak perempuan, dua, lalu bersama saudara laki-laki
@@ -101,7 +101,7 @@ rujukan: R04-11
 
 Anak perempuan tidak kehilangan warisan ketika ada anak laki-laki. Yang berubah hanya bentuk bagiannya: ia melepas 1/2 atau 2/3, lalu ikut mengambil sisa bersama anak laki-laki, dengan bagian laki-laki dua kali bagian perempuan.
 
-Bentuk ini disebut [[bil-ghair|ashabah bil ghair]], yaitu menjadi penerima sisa karena ada laki-laki sederajat. Laki-laki yang menjadikannya penerima sisa disebut [[muashshib|mu'ashshib]], dan untuk anak perempuan mu'ashshib-nya adalah anak laki-laki. Inilah kasus Pak Hamdan pada [[#1]]: sisa 21 dari 24 dibagi dengan perbandingan dua banding satu, sehingga anak laki-laki mendapat 14 dan anak perempuan 7.
+Cara ini disebut [[bil-ghair|ashabah bil ghair]], yaitu menerima sisa karena ada laki-laki sederajat. Laki-laki yang membuatnya menjadi penerima sisa disebut [[muashshib|mu'ashshib]]. Bagi anak perempuan, mu'ashshib-nya adalah anak laki-laki. Inilah kasus Pak Hamdan pada [[#1]]: sisa 21 dari 24 dibagi dengan perbandingan dua banding satu, sehingga anak laki-laki mendapat 14 dan anak perempuan 7.
 
 Cara sisa itu dibagi ketika penerimanya lebih dari satu kelompok dibahas pada [[>4-1-tiga-jenis-ashabah]]. Di sini cukup diingat bahwa perbandingan dua banding satu berlaku antara satu laki-laki dan satu perempuan sederajat, bukan antara kelompok dengan kelompok.
 
@@ -121,7 +121,7 @@ Bagian pasti cucu perempuan sama dengan bagian anak perempuan, yaitu 1/2 dan 2/3
 | Ada cucu laki-laki yang lebih tinggi | Gugur ([[#4b]]) |
 | Ada dua anak perempuan atau lebih, tanpa mu'ashshib | Gugur ([[#4b]]) |
 
-Dua syarat pada baris pertama dan kedua bekerja seperti saringan. Selama masih ada anak, baik laki-laki maupun perempuan, cucu perempuan belum boleh mendapat 1/2 atau 2/3, karena bagian itu sudah diambil anak yang lebih tinggi darinya. Bagiannya 1/6 hanya bila anak perempuan yang hadir tepat satu orang, dan ia gugur bila anak perempuan itu dua orang atau lebih.
+Perhatikan syarat pada dua baris pertama. Jika ada anak laki-laki atau perempuan, cucu perempuan tidak mendapat 1/2 atau 2/3 karena bagian itu sudah diambil anak yang lebih tinggi darinya. Bagiannya 1/6 hanya bila anak perempuan yang hadir tepat satu orang, dan ia gugur bila anak perempuan itu dua orang atau lebih.
 
 ### 1/6 penyempurna 2/3
 
@@ -140,7 +140,7 @@ arti: Aku memutuskan dalam perkara ini dengan keputusan Nabi ﷺ: untuk anak per
 
 Ketika keputusan Ibnu Mas'ud disampaikan kepadanya, Abu Musa berkata, "Jangan bertanya kepadaku selama orang alim ini ada di tengah kalian."
 
-Bagian 1/6 itu bukan bagian yang berdiri sendiri. Ia melengkapi 1/2 milik anak perempuan agar keduanya berjumlah 2/3, sama dengan bagian dua anak perempuan, dan karena itu disebut [[takmilah-tsulutsain|takmilah tsulutsain]]. Angka ini juga jatah kelompok: seorang cucu perempuan mendapat 1/6, dan dua cucu perempuan atau lebih berbagi 1/6 yang sama, bukan masing-masing 1/6.
+Bagian 1/6 itu melengkapi 1/2 milik anak perempuan sehingga jumlahnya menjadi 2/3, sama dengan bagian dua anak perempuan. Bagian ini disebut [[takmilah-tsulutsain|takmilah tsulutsain]]. Angka ini juga jatah kelompok: seorang cucu perempuan mendapat 1/6, dan dua cucu perempuan atau lebih berbagi 1/6 yang sama, bukan masing-masing 1/6.
 
 ```kasus
 judul: Anak perempuan, cucu perempuan, dan ayah
@@ -217,7 +217,7 @@ Yang dapat berubah pada anak perempuan hanya bentuk bagiannya, yaitu dari 1/2 at
 
 ## Cara memeriksa saat menghitung
 
-Pemeriksaan anak perempuan dan cucu perempuan berjalan dari pertanyaan yang paling menentukan: siapa yang hadir di antara keturunan.
+Untuk menentukan bagian anak dan cucu perempuan, periksa dahulu keturunan yang hadir.
 
 ```cara-berpikir
 judul: Urutan menentukan bagian anak dan cucu perempuan

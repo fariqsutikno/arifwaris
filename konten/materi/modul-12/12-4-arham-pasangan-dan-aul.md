@@ -19,7 +19,7 @@ hasil: keputusan mengenai penerima, bagian yang pasti, dan hal yang perlu disele
 
 ## Gambaran masalah
 
-Seorang perempuan wafat meninggalkan suami dan anak laki-laki dari anak perempuannya. Apakah cucu tersebut menurunkan suami menjadi 1/4 seperti anak pewaris?
+Seorang perempuan wafat meninggalkan suami dan cucu laki-laki dari anak perempuannya. Apakah kehadiran cucu itu menurunkan bagian suami menjadi 1/4 seperti kehadiran anak pewaris?
 
 ```tebak
 tanya: Seorang perempuan wafat meninggalkan suami dan anak laki-laki dari anak perempuannya. Menurutmu, apakah suami turun ke 1/4 seperti jika ada anak?
@@ -28,7 +28,7 @@ jawab: Tidak. Suami tetap mendapat 1/2 penuh, sebab dzawil arham tidak menurunka
 
 ## Keluarkan bagian pasangan terlebih dahulu
 
-Dzawil arham tidak menurunkan bagian suami atau istri. Suami mendapat 1/2 penuh dan istri mendapat 1/4 penuh. Pasangan juga tidak ikut dikurangi oleh 'aul dalam pembagian antarperantara dzawil arham. Ini berbeda dari anak atau cucu melalui anak laki-laki yang merupakan keturunan ahli waris.
+Dzawil arham tidak menurunkan bagian suami atau istri. Suami tetap mendapat 1/2 dan istri mendapat 1/4. Bagian pasangan juga tidak dikurangi oleh 'aul dalam pembagian antarperantara dzawil arham. Kedudukannya berbeda dari anak atau cucu melalui anak laki-laki yang merupakan keturunan ahli waris.
 
 
 ```peta
@@ -39,7 +39,7 @@ Dzawil arham bersama pasangan | -> #1
   Batas aul | antarperantara hanya 6 menjadi 7 -> #4
 ```
 
-Setelah bagian pasangan dikeluarkan, sisa harta menjadi satu keseluruhan baru untuk dibagi dengan tanzil. Dalam contoh pembuka, suami memperoleh 1 dari 2, cucu melalui anak perempuan memperoleh 1 dari 2. Jangan memasukkan suami ke hitungan perantara lalu menguranginya.
+Setelah bagian pasangan diambil, bagi sisa harta sebagai satu keseluruhan baru dengan tanzil. Dalam contoh pembuka, suami mendapat 1 dari 2 dan cucu melalui anak perempuan mendapat 1 dari 2. Jangan memasukkan suami ke perhitungan perantara lalu mengurangi bagiannya.
 
 ```dasar
 Ketentuan bagian ini mengikuti posisi Syafi’i dan rincian kaidah pada sumber pembahasan ini.
@@ -53,7 +53,7 @@ rujukan: R14-12, R14-13
 tanya: Seorang istri bersama anak saudari kandung. Tebak bagian istri dan bagian dzawil arham.
 jawab: Istri 1/4 dan dzawil arham 3/4; lihat tabel di bawah.
 ```
-Susun masalah pasangan dari penyebut bagiannya, kemudian susun masalah dzawil arham atas sisa harta. Hubungkan keduanya seperti [[>11-4-keadaan-ketiga|munasakhat keadaan ketiga]]: bandingkan saham sisa dengan penyebut pembagian berikutnya, lalu lakukan penyatuan jika diperlukan.
+Susun dahulu masalah pasangan memakai penyebut bagiannya. Lalu susun masalah dzawil arham atas sisa harta. Hubungkan keduanya seperti pada [[>11-4-keadaan-ketiga|munasakhat keadaan ketiga]]: bandingkan saham sisa dengan penyebut pembagian berikutnya, lalu satukan jika diperlukan.
 
 | Susunan | Bagian pasangan | Bagian dzawil arham |
 |---|---|---|
@@ -84,7 +84,7 @@ rujukan: R14-12, R14-13
 tanya: Dalam masalah antarperantara dzawil arham, menurutmu apakah 'aul boleh sampai 12 menjadi 13 seperti pada masalah biasa?
 jawab: Tidak. Antarperantara hanya 6 menjadi 7, karena pasangan sudah dikeluarkan.
 ```
-Dalam masalah dzawil arham, 'aul hanya dari ashl 6 menjadi 7. Ashl 12 dan 24 berkaitan dengan pasangan, sedangkan pasangan sudah dikeluarkan ke masalah tersendiri. Batas ini memeriksa masalah antarperantara, bukan berarti penyebut akhir seluruh pembagian harus 7 atau lebih kecil. Penyatuan dengan pasangan dan tashih masih dapat membesarkan penyebut akhir.
+Dalam masalah dzawil arham, 'aul hanya terjadi dari ashl 6 menjadi 7. Ashl 12 dan 24 berkaitan dengan pasangan, sedangkan bagian pasangan sudah dipisahkan. Batas ini berlaku pada masalah antarperantara. Penyebut akhir seluruh pembagian masih dapat lebih besar setelah disatukan dengan bagian pasangan dan ditashih.
 
 ```matriks
 kolom: Dalam masalah antarperantara | Pada penyebut akhir
@@ -99,7 +99,7 @@ rujukan: R14-12, R14-13
 
 ## Perhatikan keputusan di Lab
 
-Buka contoh berikut untuk mengikuti penerapan kaidah pada satu susunan keluarga. Periksa hubungan setiap penerima dan tahap yang menentukan haknya sebelum membandingkan angka akhir. Contoh ini merupakan latihan penerapan, bukan penetapan fakta bagi keluarga pembaca.
+Buka contoh berikut di Lab. Periksa hubungan setiap penerima dan tahap yang menentukan haknya, lalu bandingkan hasil akhirnya. Contoh ini adalah latihan untuk satu susunan keluarga.
 
 ```kasus-berkas
 judul: Contoh penerapan Syafi’i
@@ -123,10 +123,10 @@ menyusul: Video 4 menit bernarasi: suami dan istri melangkah keluar dahulu, lalu
 kode: K-12.4-1
 tingkat: dasar
 tanya: Berapa suami bersama anak laki-laki dari anak perempuan?
-* 1/2 | Tepat. Perhatikan syarat dan akibatnya pada penjelasan pelajaran ini.
+* 1/2 | Tepat. Cucu melalui anak perempuan termasuk dzawil arham dan tidak menurunkan bagian suami.
 - 1/4 | Belum tepat. Dzawil arham bukan keturunan ahli waris yang menurunkan suami. Lihat [[#2]].
 - Ikut aul bersama perantara | Belum tepat. Bagian pasangan dikeluarkan penuh lebih dahulu. Lihat [[#3]].
-pembahasan: 1/2. Keputusan mengikuti hubungan, keadaan, dan ketentuan yang telah dibedakan di atas.
+pembahasan: Dzawil arham tidak menurunkan bagian pasangan, sehingga suami tetap mendapat 1/2.
 rujukan: R14-12, R14-13
 ```
 
@@ -134,10 +134,10 @@ rujukan: R14-12, R14-13
 kode: K-12.4-2
 tingkat: dasar
 tanya: Batas aul masalah dzawil arham?
-* 6 menjadi 7 | Tepat. Perhatikan syarat dan akibatnya pada penjelasan pelajaran ini.
+* 6 menjadi 7 | Tepat. Bagian pasangan sudah dipisahkan sebelum masalah antarperantara dihitung.
 - 12 menjadi 13 | Belum tepat. Pasangan dikeluarkan ke masalah tersendiri. Lihat [[#2]].
 - 24 menjadi 27 | Belum tepat. Itu batas aul pada masalah biasa, bukan masalah antarperantara dzawil arham. Lihat [[#3]].
-pembahasan: 6 menjadi 7. Keputusan mengikuti hubungan, keadaan, dan ketentuan yang telah dibedakan di atas.
+pembahasan: Pada masalah antarperantara dzawil arham, 'aul hanya terjadi dari ashl 6 menjadi 7.
 rujukan: R14-12, R14-13
 ```
 
@@ -165,9 +165,9 @@ rujukan: R14-12
 
 ## Ringkasnya
 
-Dzawil arham memerlukan pemeriksaan syarat pewarisan, jalur perantara, dan urutan pendahuluan sebelum bagiannya dapat dibagikan.
+Jika pasangan hadir bersama dzawil arham, pisahkan dahulu bagian pasangan, lalu bagi sisanya dengan tanzil.
 
-- 1/2.
-- 6 menjadi 7.
+- Suami mendapat 1/2 dan istri mendapat 1/4; dzawil arham tidak menurunkan bagian pasangan.
+- Dalam masalah antarperantara dzawil arham, 'aul hanya terjadi dari 6 menjadi 7.
 
 Pertanyaan berikutnya dilanjutkan pada [[>13-1-taqdir-dan-mauquf]].

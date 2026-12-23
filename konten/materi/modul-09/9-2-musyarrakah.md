@@ -26,14 +26,14 @@ Al-Musyarrakah | saudara kandung ikut sepertiga -> #1
 
 ## Saudara kandung ketika sisa habis
 
-Seorang perempuan wafat meninggalkan suami, ibu, dua saudara laki-laki seibu, dan seorang saudara laki-laki kandung. Suami berhak atas 1/2, ibu 1/6 karena ada beberapa saudara, dan saudara seibu 1/3. Bagian pasti telah menghabiskan harta. Dengan kaidah sisa biasa, saudara kandung tidak memperoleh apa pun.
+Seorang perempuan wafat meninggalkan suami, ibu, dua saudara laki-laki seibu, dan seorang saudara laki-laki kandung. Suami mendapat 1/2, ibu 1/6 karena ada beberapa saudara, dan saudara seibu 1/3 bersama. Bagian pasti itu menghabiskan harta. Jika memakai kaidah sisa biasa, saudara kandung tidak mendapat apa pun.
 
 ```tebak
 tanya: Dengan kaidah sisa biasa saudara kandung mendapat nol. Menurutmu, adilkah jika ia tetap kosong sementara saudara seibunya mendapat 1/3? Tebak dulu: apa alasan madzhab Syafi'i mengubahnya?
 jawab: Pendapat Syafi'i menggabungkannya dengan saudara seibu karena mereka berkongsi ibu yang sama. Lihat ayat dan tabel berikut.
 ```
 
-Namun, susunan ini merupakan [[musyarrakah|al-Musyarrakah]]. Dalam madzhab Syafi'i, saudara kandung digabungkan dengan saudara seibu dalam bagian 1/3. Mereka berbagi sama rata karena diperhitungkan melalui hubungan ibu yang sama.
+Susunan ini disebut [[musyarrakah|al-Musyarrakah]]. Menurut madzhab Syafi'i, saudara kandung ikut berbagi bagian 1/3 dengan saudara seibu. Mereka berbagi rata karena memiliki hubungan melalui ibu yang sama.
 
 ```ayat
 sumber: An-Nisa’ 12
@@ -55,7 +55,7 @@ harapan: SUAMI 9, IBU 3, SAUDARA_SEIBU 4, SAUDARA_KANDUNG 2; ashl 18
 
 ## Empat unsur yang harus berkumpul
 
-Penggabungan ini disebut *tasyrik*. Ia tidak diterapkan pada setiap pertemuan saudara kandung dan saudara seibu. Empat unsur berikut harus diperiksa bersama.
+Penggabungan ini disebut *tasyrik*. Tasyrik tidak berlaku setiap kali saudara kandung dan saudara seibu hadir bersama. Periksa apakah keempat unsur berikut terpenuhi.
 
 | Unsur | Keadaan yang diperlukan |
 |---|---|
@@ -64,7 +64,7 @@ Penggabungan ini disebut *tasyrik*. Ia tidak diterapkan pada setiap pertemuan sa
 | Saudara seibu | Dua orang atau lebih, laki-laki maupun perempuan, mendapat 1/3 bersama |
 | Saudara kandung | Ada saudara laki-laki kandung, sendiri atau bersama saudari kandung |
 
-Ibu dapat digantikan nenek dalam susunan ini. Sebaliknya, saudara laki-laki kandung tidak dapat digantikan begitu saja oleh saudara sebapak karena mereka tidak memiliki hubungan ibu yang sama.
+Dalam susunan ini, nenek dapat menggantikan ibu. Namun, saudara sebapak tidak dapat menggantikan saudara laki-laki kandung karena ia tidak memiliki hubungan melalui ibu yang sama.
 
 ```ingat
 judul: Cara mengingat: empat tamu sepertiga
@@ -86,7 +86,7 @@ Pada contoh pembuka, ashl 6 memberi suami 3 dan ibu 1. Dua saham tersisa dibagi 
 
 Jika ada saudari kandung bersama saudara laki-laki kandung dalam pola ini, ia juga ikut sama rata. Jangan memakai rasio 2 : 1 dari [[>4-1-tiga-jenis-ashabah]], karena pembagian sepertiga ini dilakukan melalui kesamaan ibu, bukan pembagian sisa biasa.
 
-Ada khilaf: madzhab Maliki juga menerapkan tasyrik, sedangkan Hanafi dan Hanbali tidak. Pada pendapat tanpa tasyrik, saudara kandung tidak mendapat bagian karena tidak ada sisa. Pendapat terakhir ini adalah pembanding, bukan posisi bawaan Syafi'i.
+Ada perbedaan pendapat. Madzhab Maliki juga menerapkan tasyrik, sedangkan Hanafi dan Hanbali tidak. Menurut pendapat yang tidak menerapkan tasyrik, saudara kandung tidak mendapat bagian karena tidak ada sisa. Pendapat itu menjadi pembanding dalam pelajaran ini.
 
 ```soal
 kode: K-9.2-3
@@ -140,7 +140,7 @@ Apakah ada saudara laki-laki kandung? -> dalam posisi Syafi'i, gabungkan ia dan 
 Apakah semua pembagi sepertiga menerima sama rata? -> gunakan jumlah orang, kemudian tashih bila perlu
 ```
 
-Kekeliruan paling awal biasanya langsung memberi sisa nol kepada saudara kandung. Periksa pola khusus sebelum menyimpulkan dari kaidah sisa. Sebaliknya, jangan menggabungkan saudara sebapak hanya karena namanya sama-sama saudara.
+Jangan langsung menyimpulkan bahwa saudara kandung tidak mendapat bagian karena sisa habis. Periksa dahulu apakah susunannya memenuhi syarat musyarrakah. Saudara sebapak juga tidak otomatis ikut digabungkan hanya karena sama-sama disebut saudara.
 
 ```simulasi
 judul: Coba sendiri: kapan saudara kandung mendapat?

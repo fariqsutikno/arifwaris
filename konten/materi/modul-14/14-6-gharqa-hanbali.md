@@ -56,7 +56,7 @@ rujukan: R13-19
 
 **Bagian ini khusus madzhab Hanbali**, bukan hasil bawaan Syafi’i. *Tilad* ialah harta asli seseorang. *Tharif* ialah harta yang diterimanya dari rekan yang wafat bersamanya. Sesama rekan musibah hanya saling mewarisi dari tilad; tharif diteruskan kepada ahli waris yang hidup.
 
-Pemisahan ini mencegah harta yang telah melewati seorang rekan diwarisi kembali oleh rekan musibah lainnya. Jangan menjalankan pembagian berulang tanpa membedakan asal harta, karena hasilnya akan membentuk putaran.
+Pemisahan ini mencegah harta yang sudah diterima seorang rekan diwarisi kembali oleh rekan musibah lainnya. Bedakan asal hartanya; pembagian berulang tanpa pembedaan itu akan membentuk putaran.
 
 ```dasar
 Ketentuan bagian ini mengikuti madzhab Hanbali, dengan tata kerja yang dijelaskan Lahim.
@@ -84,7 +84,7 @@ Pindah ke tilad berikutnya? -> penyebut gabungannya sendiri, jangan disatukan de
 
 ## Contoh tilad Zaid
 
-Dalam contoh KB, Zaid, Amr, dan Bakr adalah saudara laki-laki sebapak yang wafat bersama. Paman hidup. Zaid meninggalkan ibu dan anak perempuan; Amr meninggalkan istri dan dua anak perempuan; Bakr meninggalkan ibu dan saudara seibu. Dari tilad Zaid, hasil Hanbali ialah:
+Misalkan Zaid, Amr, dan Bakr adalah tiga saudara laki-laki sebapak yang wafat bersama, sedangkan paman mereka masih hidup. Zaid meninggalkan ibu dan anak perempuan; Amr meninggalkan istri dan dua anak perempuan; Bakr meninggalkan ibu dan saudara seibu. Dari tilad Zaid, hasil menurut madzhab Hanbali adalah sebagai berikut:
 
 | Penerima hidup | Saham dari 144 |
 |---|---|
@@ -96,7 +96,7 @@ Dalam contoh KB, Zaid, Amr, dan Bakr adalah saudara laki-laki sebapak yang wafat
 | Ibu Bakr | 8 |
 | Saudara seibu Bakr | 4 |
 
-Dua anak perempuan Amr bersama-sama mendapat 16, sehingga jumlah seluruh saham 144. Penyebut untuk tilad Amr ialah 288 dan tilad Bakr 72. Angka tersebut milik harta masing-masing, bukan tiga cara membagi tilad Zaid. Pada mode Syafi’i, contoh ini menjadi tiga pembagian terpisah kepada ahli waris yang hidup tanpa saling waris antar ketiga saudara.
+Dua anak perempuan Amr bersama-sama mendapat 16, sehingga jumlah seluruh saham 144. Penyebut untuk tilad Amr adalah 288 dan untuk tilad Bakr adalah 72. Angka tersebut milik harta masing-masing, bukan tiga cara membagi tilad Zaid. Menurut Syafi’i, kasus ini diselesaikan sebagai tiga pembagian terpisah kepada ahli waris yang hidup tanpa saling waris di antara ketiga saudara.
 
 ```dasar
 Ketentuan bagian ini mengikuti madzhab Hanbali, dengan tata kerja yang dijelaskan Lahim.
@@ -112,9 +112,9 @@ jawab: Menjadi tiga pembagian terpisah kepada ahli waris yang hidup, tanpa salin
 menyusul: Video 5 menit bernarasi: tiga kotak tilad berwarna berbeda, panah tharif yang berhenti di ahli waris hidup, dan tiga penyebut (144, 288, 72) di kotak masing-masing.
 ```
 
-## Perhatikan keputusan di Lab
+## Perhatikan contoh penerapannya
 
-Buka contoh berikut untuk mengikuti penerapan kaidah pada satu susunan keluarga. Periksa hubungan setiap penerima dan tahap yang menentukan haknya sebelum membandingkan angka akhir. Contoh ini merupakan latihan penerapan, bukan penetapan fakta bagi keluarga pembaca.
+Buka contoh berikut untuk melihat penerapan kaidah Hanbali pada satu susunan keluarga. Periksa hubungan setiap penerima dan tahap yang menentukan haknya sebelum membandingkan angka akhir.
 
 ```kasus-berkas
 judul: Contoh penerapan Hanbali
@@ -128,21 +128,21 @@ harapan: lihat berkas
 kode: K-14.6-1
 tingkat: dasar
 tanya: Apakah rekan musibah mewarisi kembali dari tharif?
-* Tidak; tharif hanya untuk ahli waris yang hidup | Tepat. Perhatikan syarat dan akibatnya pada penjelasan pelajaran ini.
+* Tidak; tharif hanya untuk ahli waris yang hidup | Tepat. Rekan musibah hanya saling mewarisi dari tilad.
 - Ya, terus diulang sampai habis | Belum tepat. Itu menimbulkan putaran yang hendak dihindari. Lihat [[#2]].
 - Ya, asalkan penyebut disamakan | Belum tepat. Penyamaan penyebut tidak mengubah batas pewarisan. Lihat [[#3]].
-pembahasan: Tidak; tharif hanya untuk ahli waris yang hidup. Keputusan mengikuti hubungan, keadaan, dan ketentuan yang telah dibedakan di atas.
+pembahasan: Tharif hanya diteruskan kepada ahli waris yang hidup, sehingga rekan musibah tidak mewarisinya kembali.
 rujukan: R13-19
 ```
 
 ```soal
 kode: K-14.6-2
 tingkat: dasar
-tanya: Apakah 144, 288, dan 72 wajib disatukan?
-* Tidak; masing-masing untuk tilad orang yang berbeda | Tepat. Perhatikan syarat dan akibatnya pada penjelasan pelajaran ini.
+tanya: Apakah penyebut 144, 288, dan 72 wajib disatukan?
+* Tidak; masing-masing untuk tilad orang yang berbeda | Tepat. Setiap pemilik tilad memiliki penyebut gabungan sendiri.
 - Ya, ketiganya satu harta bersama | Belum tepat. Kepemilikan tilad tidak dicampur. Lihat [[#2]].
 - Tidak; cukup hitung tilad pertama saja | Belum tepat. Setiap harta asli tetap harus diselesaikan. Lihat [[#3]].
-pembahasan: Tidak; masing-masing untuk tilad orang yang berbeda. Keputusan mengikuti hubungan, keadaan, dan ketentuan yang telah dibedakan di atas.
+pembahasan: Setiap tilad dikerjakan tersendiri dengan penyebut gabungannya masing-masing, tidak disatukan menjadi satu harta campuran.
 rujukan: R13-19
 ```
 
@@ -151,17 +151,17 @@ kode: K-14.6-4
 tingkat: sulit
 tanya: Seseorang berkata, "Hanbali dan Syafi’i sama: keduanya memakai tilad dan tharif untuk gharqa." Bagaimana kamu menilainya?
 - Benar, karena keduanya madzhab Ahlus Sunnah | Belum tepat. Cara kerja dan akibat hitungnya dibedakan per madzhab ([[#2]]).
-* Keliru: tilad dan tharif adalah metode Hanbali; pada mode Syafi’i contoh ini menjadi tiga pembagian terpisah | Tepat. Label madzhab harus tegas.
+* Keliru: tilad dan tharif adalah metode Hanbali; menurut Syafi’i kasus ini menjadi tiga pembagian terpisah | Tepat. Posisi madzhab harus dibedakan dengan tegas.
 - Keliru: Hanbali menyatukan semua tilad dalam satu harta bersama | Belum tepat. Tiap tilad punya penyebut sendiri ([[#3]]).
-pembahasan: Metode tilad dan tharif tidak boleh dianggap cara Syafi’i.
+pembahasan: Metode tilad dan tharif khusus madzhab Hanbali dan tidak boleh dianggap sebagai cara Syafi’i.
 rujukan: R13-19
 ```
 
 ## Ringkasnya
 
-Hubungan keluarga, status yang belum pasti, dan urutan wafat harus diperiksa sebelum pembayaran akhir. Bagian yang ditahan diselesaikan menurut keadaan yang terbukti.
+Dalam madzhab Hanbali, kasus *gharqa* diselesaikan dengan memisahkan harta asli (*tilad*) dari harta yang baru diterima dari rekan musibah (*tharif*).
 
-- Tidak; tharif hanya untuk ahli waris yang hidup.
-- Tidak; masing-masing untuk tilad orang yang berbeda.
+- Sesama rekan musibah hanya saling mewarisi dari *tilad*; *tharif* diteruskan kepada ahli waris yang hidup.
+- Setiap *tilad* dikerjakan tersendiri dengan penyebut gabungannya masing-masing, tidak disatukan.
 
-Pertanyaan berikutnya dilanjutkan pada [[>14-7-gabungan-ketidakpastian]].
+Pembahasan berikutnya melihat cara menangani kasus yang memiliki lebih dari satu ketidakpastian sekaligus pada [[>14-7-gabungan-ketidakpastian]].

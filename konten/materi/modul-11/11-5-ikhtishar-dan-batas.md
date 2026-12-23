@@ -33,7 +33,7 @@ berkas: 11-5-ikhtishar.waris.json
 harapan: lihat berkas
 ```
 
-Peringkasan tersebut tidak menambah atau mengurangi warisan. Ia mengganti ukuran satu saham agar tabel lebih mudah dibaca. Jangan membagi saham tanpa membagi penyebut dengan faktor yang sama.
+Peringkasan tidak menambah atau mengurangi hak waris. Ukuran saham berubah agar tabel lebih mudah dibaca. Bagi semua saham dan penyebut dengan faktor yang sama.
 
 ## Tiga tempat peringkasan
 
@@ -54,7 +54,7 @@ Ikhtishar | peringkasan tanpa mengubah hak -> #2
   Batas harta | hanya harta mayit pertama -> #4
 ```
 
-*Ikhtishar* berarti peringkasan. Pada bentuk terakhir, carilah [[fpb|FPB]] seluruh saham akhir. Bila lebih dari 1, semua saham dan penyebut boleh dibagi dengan FPB itu. FPB hanya dua penerima belum cukup bila ada penerima lain yang tidak habis dibagi faktor tersebut.
+*Ikhtishar* berarti peringkasan. Untuk bentuk terakhir, cari [[fpb|FPB]] semua saham akhir. Jika FPB lebih dari 1, bagi semua saham dan penyebut dengan angka itu. Jangan hanya memakai FPB dua penerima jika saham penerima lain tidak habis dibagi angka tersebut.
 
 ```dasar
 Lahim menyebut tiga jenis *ikhtishar*. Peringkasan saham sesudah pekerjaan dilakukan memakai faktor bersama seluruh saham, sehingga nisbah hak tetap.
@@ -85,7 +85,7 @@ judul: Cara mengingat: tiga penjaga hasil
 penutup: Peringkasan hanya mengganti **ukuran satu saham**, bukan hak.
 ```
 
-[[munasakhat]] dapat memuat mayit ketiga dan seterusnya. Setelah dua masalah digabung, hasil jami'ah menjadi masalah pertama yang baru. Tentukan siapa yang wafat berikutnya, berapa sahamnya pada hasil berjalan, lalu buat masalah ahli warisnya dan gabungkan kembali.
+[[munasakhat]] dapat melibatkan mayit ketiga dan seterusnya. Setelah dua masalah digabung, gunakan hasil jami'ah sebagai masalah pertama yang baru. Tentukan siapa yang wafat berikutnya dan berapa sahamnya. Lalu buat pembagian untuk ahli warisnya dan gabungkan kembali.
 
 Urutan harus mengikuti waktu wafat. Orang yang sudah wafat tidak dihitung sebagai ahli waris pada kematian sesudahnya. Jika seseorang tidak mendapat bagian dari tahap sebelumnya, misalnya karena [[hajb]], tidak ada saham yang diteruskan melalui dirinya; keadaan itu dicatat, bukan dibuatkan bagian baru.
 
@@ -111,7 +111,7 @@ Angka akhir menunjukkan berapa harta **mayit pertama** yang sampai kepada peneri
 
 Utang, wasiat, dan biaya jenazah mayit kedua juga tidak dipotong dalam hitungan penerusan saham ini. Penyelesaiannya dikembalikan kepada ahli warisnya. Karena itu, angka yang sampai melalui mayit kedua tidak boleh disebut sebagai hasil pembagian seluruh peninggalannya.
 
-Ini batas cakupan penghitungan, bukan pernyataan bahwa kewajiban mayit kedua tidak perlu diselesaikan. Bedakan dahulu asal harta dan urusannya sebelum membuat simpulan tentang uang yang dapat diserahkan.
+Ini adalah batas penghitungan, bukan berarti kewajiban mayit kedua boleh diabaikan. Bedakan dahulu asal harta dan kewajiban yang harus diselesaikan sebelum menentukan uang yang dapat diserahkan.
 
 ## Kesalahan membaca hasil akhir
 

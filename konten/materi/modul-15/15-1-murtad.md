@@ -19,7 +19,7 @@ hasil: keputusan mengenai penerima, bagian yang pasti, dan hal yang perlu disele
 
 ## Gambaran masalah
 
-Dalam sebuah daftar ahli waris, seseorang disebut telah murtad. Sebelum membahas akibatnya pada warisan, status itu harus dipastikan melalui putusan resmi; tuduhan keluarga tidak cukup untuk menetapkannya.
+Dalam sebuah daftar ahli waris, seseorang disebut telah murtad. Sebelum menghitung akibatnya terhadap warisan, status itu harus dipastikan melalui putusan resmi. Tuduhan keluarga saja tidak cukup.
 
 ```tebak
 tanya: Keluarga besar sepakat bahwa salah satu saudara sudah murtad. Menurutmu, apakah kesepakatan itu cukup untuk mencoretnya dari daftar ahli waris?
@@ -36,9 +36,9 @@ Murtad dan warisan | dua posisi yang tidak boleh tertukar
 
 ## Pisahkan status orang dari perhitungan bagiannya
 
-Murtad tidak mewarisi siapa pun, baik muslim maupun nonmuslim. Ketentuan ini berada pada tahap penghalang waris, sebelum hajb dan penentuan bagian. Orang yang terkena penghalang tidak boleh tetap dimasukkan seolah hanya ahli waris yang mendapat nol karena ada kerabat lebih dekat.
+Orang yang murtad tidak mewarisi siapa pun, baik muslim maupun nonmuslim. Ketentuan ini diperiksa pada tahap penghalang waris, sebelum hajb dan penentuan bagian. Orang yang terkena penghalang dikeluarkan pada tahap itu; kedudukannya berbeda dari ahli waris yang gugur karena kerabat yang lebih dekat.
 
-Sistem memerlukan putusan resmi mengenai status murtad. Selama syarat penetapan itu belum tersedia, jangan mengubah label agama atau hak seseorang berdasarkan dugaan. Ketidaklengkapan fakta perlu diselesaikan sebelum menghitung.
+Sistem memerlukan putusan resmi mengenai status murtad. Jika putusan itu belum tersedia, jangan mengubah label agama atau hak seseorang berdasarkan dugaan. Lengkapi faktanya sebelum menghitung.
 
 ```ingat
 judul: Cara mengingat: tiga langkah
@@ -55,7 +55,7 @@ rujukan: R13-13
 
 ## Jika orang tersebut menjadi pewaris
 
-Menurut Syafi’i, harta orang yang mati dalam kemurtadannya menjadi fai’ untuk baitul mal. Jangan menggunakan daftar ahli waris muslimnya untuk membagi harta tersebut seperti kasus seorang muslim yang wafat.
+Menurut Syafi’i, harta orang yang wafat dalam keadaan murtad menjadi fai’ untuk baitul mal. Harta itu tidak dibagi melalui daftar ahli waris muslimnya seperti pada kasus seorang muslim yang wafat.
 
 ```matriks
 kolom: Murtad sebagai ahli waris | Murtad sebagai pewaris
@@ -86,7 +86,7 @@ rujukan: R13-13
 
 ## Bandingkan penghalang dengan hajb
 
-Seorang saudara kandung muslim yang gugur karena anak laki-laki tetap mempunyai hubungan waris, tetapi terhijab pada susunan itu. Orang yang terkena penghalang dikeluarkan sebelum susunan pembagian dibentuk. Perbedaan tahapnya dibahas pada [[>2-2-penghalang-waris]].
+Saudara kandung muslim yang gugur karena ada anak laki-laki tetap memiliki hubungan waris, tetapi terhijab dalam susunan itu. Orang yang terkena penghalang dikeluarkan sebelum susunan pembagian dibentuk. Perbedaan kedua tahap ini dibahas pada [[>2-2-penghalang-waris]].
 
 | | Penghalang waris | Hajb |
 |---|---|---|
@@ -129,10 +129,10 @@ harapan: ISTRI 1, ANAK_LK 7; ashl 8
 kode: K-15.1-1
 tingkat: dasar
 tanya: Apakah tuduhan keluarga cukup menetapkan status murtad dalam sistem?
-* Tidak; diperlukan putusan resmi | Tepat. Perhatikan syarat dan akibatnya pada penjelasan pelajaran ini.
+* Tidak; diperlukan putusan resmi | Tepat. Kesepakatan keluarga tidak menggantikan penetapan status.
 - Ya, jika keluarga mayoritas sepakat | Belum tepat. Status ini tidak ditetapkan dengan suara terbanyak. Lihat [[#2]].
 - Ya, jika dapat mengubah bagian | Belum tepat. Akibat pada hitungan bukan bukti status. Lihat [[#3]].
-pembahasan: Tidak; diperlukan putusan resmi. Keputusan mengikuti hubungan, keadaan, dan ketentuan yang telah dibedakan di atas.
+pembahasan: Sistem memerlukan putusan resmi; tuduhan atau kesepakatan keluarga saja tidak cukup.
 rujukan: R13-13
 ```
 
@@ -140,10 +140,10 @@ rujukan: R13-13
 kode: K-15.1-2
 tingkat: dasar
 tanya: Menurut Syafi’i, harta orang yang mati dalam kemurtadannya diarahkan ke mana?
-* Fai’ untuk baitul mal | Tepat. Perhatikan syarat dan akibatnya pada penjelasan pelajaran ini.
+* Fai’ untuk baitul mal | Tepat. Itulah posisi Syafi’i yang dibahas dalam pelajaran ini.
 - Selalu dibagi kepada anak muslimnya | Belum tepat. Itu bukan posisi Syafi’i yang dibahas. Lihat [[#2]].
 - Selalu diberikan kepada saudara tertua | Belum tepat. Usia tertua tidak menjadi dasar pembagian. Lihat [[#3]].
-pembahasan: Fai’ untuk baitul mal. Keputusan mengikuti hubungan, keadaan, dan ketentuan yang telah dibedakan di atas.
+pembahasan: Menurut Syafi’i, harta orang yang wafat dalam keadaan murtad menjadi fai’ untuk baitul mal.
 rujukan: R13-13
 ```
 
@@ -160,9 +160,9 @@ rujukan: R13-13
 
 ## Ringkasnya
 
-Penentuan status dan hubungan nasab mendahului penghitungan bagian. Jangan membentuk sebab waris hanya dari pengasuhan atau dugaan hubungan keluarga.
+Pastikan status seseorang sebelum menerapkan penghalang waris dan menghitung bagian.
 
-- Tidak; diperlukan putusan resmi.
-- Fai’ untuk baitul mal.
+- Sistem memerlukan putusan resmi; dugaan keluarga saja tidak cukup.
+- Menurut Syafi’i, harta orang yang wafat dalam keadaan murtad menjadi fai’ untuk baitul mal.
 
 Pertanyaan berikutnya dilanjutkan pada [[>15-2-lian-dan-zina]].

@@ -38,9 +38,9 @@ keterangan: AYAH mendapat 1/6, lalu masih mengambil sisa, sehingga jumlahnya 2 d
 keterangan: IBU mendapat 1/6, yaitu 1 dari 6 ([[#3]])
 ```
 
-Yang membedakan keduanya bukan besar bagian pasti, melainkan cara mewarisi: ayah masih punya jalan kedua untuk mengambil harta yang tersisa. Karena itu, pada kasus Pak Salim ayah berakhir dengan 2 dari 6, sedangkan ibu tetap pada 1/6.
+Bagian pasti ayah dan ibu sama, tetapi cara mereka mewarisi berbeda. Ayah juga mengambil harta yang tersisa. Karena itu, ayah akhirnya mendapat 2 dari 6, sedangkan ibu mendapat 1/6.
 
-Anak perempuan di kasus itu juga memberi petunjuk lain. Ia memakai 1/2 harta dan bukan 2/3, karena ia hanya seorang diri. Bagian anak perempuan dan cucu perempuan dibahas pada [[>3-3-anak-cucu-saudari]], sedangkan pelajaran ini berhenti pada bagian orang tua dan kakek-nenek.
+Anak perempuan dalam kasus itu mendapat 1/2 harta karena ia hanya seorang diri, bukan 2/3. Bagian anak perempuan dan cucu perempuan dibahas pada [[>3-3-anak-cucu-saudari]], sedangkan pelajaran ini berhenti pada bagian orang tua dan kakek-nenek.
 
 ## Ayah: tiga keadaan
 
@@ -63,7 +63,7 @@ pembahasan: Cucu perempuan dari anak laki-laki termasuk far'u warits perempuan, 
 rujukan: R04-5
 ```
 
-Pada kasus Pak Salim tidak ada far'u warits laki-laki, sehingga baris pertama tidak berlaku. Yang dipakai adalah baris kedua: ia mendapat 1/6 karena ada anak perempuan, lalu mengambil sisa 1/6 yang belum terbagi. Jumlahnya menjadi 2 dari 6.
+Pak Salim tidak meninggalkan far'u warits laki-laki. Karena ada anak perempuan, ayah mendapat 1/6, lalu mengambil sisa 1/6 yang belum terbagi. Jumlahnya menjadi 2 dari 6.
 
 Baris ketiga berlaku ketika almarhum belum punya anak sama sekali. Ayah saat itu tidak mendapat bagian pasti; seluruh harta yang tersisa setelah bagian ahli waris lain diambil menjadi bagiannya. Kalau tidak ada ahli waris lain, seluruh harta menjadi miliknya.
 
@@ -94,9 +94,9 @@ arti: Jika dia (yang meninggal) tidak mempunyai anak dan dia diwarisi oleh kedua
 terjemah: Kemenag RI
 ```
 
-Dua kata itu adalah وَلَدٌ (anak) dan إِخْوَةٌ (saudara-saudara). Dua pemicu inilah yang menurunkan ibu dari 1/3 ke 1/6. Salah satu pemicu saja sudah cukup, dan keduanya tidak perlu muncul bersamaan. Pemicu pertama adalah keberadaan far'u warits, laki-laki maupun perempuan. Pemicu kedua adalah [[jam-min-al-ikhwah|jam' min al-ikhwah]], yaitu dua orang saudara atau lebih. Saudara yang dihitung di sini mencakup saudara kandung, saudara sebapak, dan saudara seibu, laki-laki maupun perempuan.
+Dua kata itu adalah وَلَدٌ (anak) dan إِخْوَةٌ (saudara-saudara). Keduanya dapat menurunkan bagian ibu dari 1/3 menjadi 1/6. Salah satunya saja sudah cukup; keduanya tidak harus ada bersamaan. Pemicu pertama adalah keberadaan far'u warits, laki-laki maupun perempuan. Pemicu kedua adalah [[jam-min-al-ikhwah|jam' min al-ikhwah]], yaitu dua orang saudara atau lebih. Saudara yang dihitung di sini mencakup saudara kandung, saudara sebapak, dan saudara seibu, laki-laki maupun perempuan.
 
-Satu hal penting melekat pada pemicu kedua: saudara yang sudah gugur pun tetap dihitung. Ayah memang menggugurkan seluruh saudara dari warisan, tetapi keberadaan mereka tetap menurunkan bagian ibu. Cara memeriksa siapa yang gugur dan siapa yang tetap mengurangi bagian orang lain diuraikan pada [[>5-1-hajb]].
+Pada pemicu kedua, saudara yang gugur pun tetap dihitung. Ayah memang menggugurkan seluruh saudara dari warisan, tetapi keberadaan mereka tetap menurunkan bagian ibu. Cara memeriksa siapa yang gugur dan siapa yang tetap mengurangi bagian orang lain diuraikan pada [[>5-1-hajb]].
 
 ```tebak
 tanya: Ayah, ibu, seorang saudara kandung, dan seorang saudari kandung. Kedua saudara itu gugur karena ayah. Tebak: ibu mendapat 1/3 atau 1/6?
@@ -129,7 +129,7 @@ Ibnu Abbas berpendapat bahwa bagian ibu baru turun bila saudaranya tiga orang at
 
 Kakek baru punya bagian ketika ayah tidak ada. Selama ayah masih hidup, kakek gugur, dan kakek yang lebih dekat menggugurkan kakek di atasnya. Begitu ayah tidak ada, kakek menempati kedudukan ayah dengan tiga keadaan bagian yang sama seperti [[#2]].
 
-Kakek memang mengikuti ayah, tetapi keduanya tidak identik. Lihat ringkasannya dulu, lalu baca alasannya:
+Kakek mengikuti ayah dalam beberapa keadaan, tetapi ada perbedaan. Lihat tabel berikut, lalu baca penjelasannya:
 
 | Pertanyaan | Ayah | Kakek |
 |---|---|---|
@@ -186,7 +186,7 @@ tanya: Dari ucapan 'Umar itu, simpulkan sendiri: kalau ada tiga nenek yang sama-
 jawab: Tetap 1/6, dibagi bertiga. Angka itu milik kelompok nenek, bukan per orang.
 ```
 
-Nenek mewarisi dengan satu angka saja, yaitu 1/6, dan angka itu milik satu kelompok. Satu nenek mendapat 1/6, dua nenek berbagi 1/6, dan seterusnya. Jumlah mereka tidak menambah bagian kelompok, hanya memperkecil bagian setiap orang.
+Bagian para nenek adalah 1/6 untuk seluruh kelompok. Satu nenek mendapat 1/6, dua nenek berbagi 1/6, dan seterusnya. Jumlah mereka tidak menambah bagian kelompok, hanya memperkecil bagian setiap orang.
 
 Syaratnya sederhana: ibu tidak ada. Selama ibu masih hidup, seluruh nenek gugur, baik dari pihak ibu maupun dari pihak ayah. Keadaan ini mudah terlewat karena ibu tidak ikut membagi angka 1/6 itu, tetapi kehadirannya saja sudah menggugurkan seluruh nenek.
 
@@ -225,7 +225,7 @@ Nenek dari pihak ibu adalah nenek yang paling dekat dengan almarhum, tetapi kede
 
 ## Cara memeriksa saat menghitung
 
-Empat ahli waris ini diperiksa dengan urutan yang tetap: periksa dulu siapa yang hadir, baru tentukan besar bagiannya.
+Periksa dahulu siapa dari keempat ahli waris ini yang hadir, lalu tentukan besar bagiannya.
 
 ```cara-berpikir
 judul: Memeriksa orang tua dan kakek-nenek

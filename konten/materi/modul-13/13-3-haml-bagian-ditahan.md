@@ -32,14 +32,14 @@ Pak Ali meninggalkan istri hamil dan seorang anak laki-laki. Bagian istri dapat 
 
 ```tebak
 tanya: Istri Pak Ali hamil dan ia punya seorang anak laki-laki. Menurutmu, bolehkah anak itu menerima sebagian sisa harta sekarang?
-jawab: Menurut Syafi’i belum. Ia berbagi sisa dengan janin yang jumlahnya tak dibatasi, jadi bagiannya nol dulu. Alasannya ada di bagian ini.
+jawab: Menurut Syafi’i, belum. Ia berbagi sisa dengan janin yang jumlahnya belum dibatasi, sehingga belum menerima pembayaran. Alasannya dijelaskan di bawah.
 ```
 
 ## Jumlah janin tidak dibatasi menurut Syafii
 
-Posisi Syafi’i tidak menetapkan batas jumlah janin untuk pembagian sementara. Empat bentuk taqdir ialah janin lahir mati, laki-laki berapa pun, satu perempuan, dan perempuan berbilang. Bentuk-bentuk ini mewakili perubahan hukum, bukan batas bahwa janin paling banyak empat.
+Dalam pembagian sementara, posisi Syafi’i tidak membatasi jumlah janin. Ada empat bentuk taqdir: janin lahir mati, laki-laki berapa pun, satu perempuan, dan lebih dari satu perempuan. Keempat bentuk ini mewakili perubahan hukum, bukan batas jumlah janin.
 
-Pemilik bagian pasti diberi bagian terkecil, termasuk memperhitungkan 'aul terbesar yang mungkin. Jika seseorang berbagi ashabah dengan janin, bagiannya bergantung pada jumlah janin yang belum dibatasi. Karena itu, ia **belum diberi apa pun**, walaupun dalam setiap hasil kelahiran tertentu ia kelak mendapat bagian.
+Pemilik bagian pasti dibayar sebesar bagian terkecil yang mungkin, dengan memperhitungkan 'aul terbesar yang mungkin terjadi. Jika seseorang berbagi ashabah dengan janin, bagiannya bergantung pada jumlah janin yang belum dibatasi. Karena itu, ia **belum dibayar**, meskipun ia kelak mendapat bagian pada setiap hasil kelahiran tertentu.
 
 ```dasar
 Ketentuan bagian ini mengikuti posisi Syafi’i dan rincian kaidah pada sumber pembahasan ini.
@@ -64,7 +64,7 @@ penutup: Nol sementara **bukan berarti terhijab**: bagiannya hanya menunggu juml
 | C: dapat gugur | Nol |
 | D: mitra ashabah janin menurut Syafi’i | Nol |
 
-Tiga kelas A–C menjelaskan perubahan bagian biasa. Kelas D perlu dipisahkan karena persoalannya jumlah orang yang berbagi sisa. Pada kasus pembuka, istri menerima 1/8 dan anak laki-laki menerima nol sekarang; 7/8 ditahan. Nol sementara bukan berarti anak laki-laki terhijab.
+Kelas A–C menjelaskan perubahan bagian biasa. Kelas D dipisahkan karena jumlah orang yang berbagi sisa belum diketahui. Pada kasus pembuka, istri dibayar 1/8, sedangkan anak laki-laki belum dibayar. Sisanya, 7/8, ditahan. Pembayaran nol sementara tidak berarti anak laki-laki terhijab.
 
 ```dasar
 Ketentuan bagian ini mengikuti posisi Syafi’i dan rincian kaidah pada sumber pembahasan ini.
@@ -84,7 +84,7 @@ rujukan: R13-3, R13-4, R13-15
 
 ## Bedakan dari model enam taqdir Hanbali
 
-Model Hanbali menggunakan enam kemungkinan: mati, satu laki-laki, satu perempuan, dua laki-laki, dua perempuan, serta satu laki-laki dan satu perempuan. Mitra ashabah masih menerima bagian terkecil menurut model itu.
+Model Hanbali menggunakan enam kemungkinan: lahir mati, satu laki-laki, satu perempuan, dua laki-laki, dua perempuan, serta satu laki-laki dan satu perempuan. Dalam model ini, mitra ashabah tetap menerima bagian terkecilnya.
 
 Jangan memakai bagian terkecil dari enam kemungkinan tersebut sebagai hasil Syafi’i. Walaupun pemilik bagian pasti dapat memperoleh angka sama, pembayaran kepada mitra ashabah dapat berbeda. Label madzhab harus menyertai tabel perbandingan, sebagaimana contoh [[>13-4-haml-contoh]].
 
@@ -117,7 +117,7 @@ menyusul: Video 4 menit bernarasi: empat kartu kelas A sampai D dengan kotak har
 
 ## Perhatikan keputusan di Lab
 
-Buka contoh berikut untuk mengikuti penerapan kaidah pada satu susunan keluarga. Periksa hubungan setiap penerima dan tahap yang menentukan haknya sebelum membandingkan angka akhir. Contoh ini merupakan latihan penerapan, bukan penetapan fakta bagi keluarga pembaca.
+Buka contoh berikut di Lab. Periksa hubungan setiap penerima dan tahap yang menentukan haknya, lalu bandingkan hasil akhirnya. Contoh ini adalah latihan untuk satu susunan keluarga.
 
 ```kasus-berkas
 judul: Contoh penerapan Syafi’i
@@ -131,10 +131,10 @@ harapan: lihat berkas
 kode: K-13.3-1
 tingkat: dasar
 tanya: Anak laki-laki berbagi ashabah dengan janin menurut Syafi’i menerima sekarang?
-* Nol, sampai jumlah dan keadaan kelahiran jelas | Tepat. Perhatikan syarat dan akibatnya pada penjelasan pelajaran ini.
+* Nol, sampai jumlah dan keadaan kelahiran jelas | Tepat. Bagiannya bergantung pada jumlah janin yang belum dibatasi.
 - Sisa setelah istri | Belum tepat. Sisa masih menjadi ruang hak janin. Lihat [[#2]].
 - Bagian terkecil dari enam taqdir | Belum tepat. Itu model Hanbali, bukan Syafi’i. Lihat [[#3]].
-pembahasan: Nol, sampai jumlah dan keadaan kelahiran jelas. Keputusan mengikuti hubungan, keadaan, dan ketentuan yang telah dibedakan di atas.
+pembahasan: Menurut Syafi’i, mitra ashabah janin belum dibayar karena jumlah janin belum dibatasi.
 rujukan: R13-3, R13-4, R13-15, R13-20
 ```
 
@@ -142,10 +142,10 @@ rujukan: R13-3, R13-4, R13-15, R13-20
 kode: K-13.3-2
 tingkat: dasar
 tanya: Apakah empat taqdir berarti maksimal empat janin?
-* Tidak; itu empat bentuk perubahan hukum | Tepat. Perhatikan syarat dan akibatnya pada penjelasan pelajaran ini.
+* Tidak; itu empat bentuk perubahan hukum | Tepat. Jumlah janin tidak dibatasi dalam posisi Syafi’i.
 - Ya, maksimal empat | Belum tepat. Jumlah janin menurut Syafi’i tidak dibatasi. Lihat [[#2]].
 - Ya, maksimal dua | Belum tepat. Batas dua berkaitan model Hanbali yang berbeda. Lihat [[#3]].
-pembahasan: Tidak; itu empat bentuk perubahan hukum. Keputusan mengikuti hubungan, keadaan, dan ketentuan yang telah dibedakan di atas.
+pembahasan: Empat bentuk taqdir menunjukkan kemungkinan yang mengubah hukum, bukan batas jumlah janin.
 rujukan: R13-3, R13-4, R13-15, R13-20
 ```
 

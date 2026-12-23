@@ -36,7 +36,7 @@ harapan: ISTRI 1, SAUDARA_SEBAPAK 3; ashl 4
 
 ## Tiga pertanyaan yang harus berurutan
 
-[[ashabah]] tidak dipilih hanya dari kerabat yang terasa paling dekat dalam kehidupan sehari-hari. Urutannya adalah arah hubungan, kemudian kedekatan derajat, lalu kekuatan hubungan. Kekuatan kandung baru diperiksa setelah dua pembanding sebelumnya sama. Bayangkan tiga saringan yang dipasang berurutan:
+Untuk memilih [[ashabah]], periksa arah hubungan terlebih dahulu, lalu kedekatan derajat, dan terakhir kekuatan hubungan. Hubungan kandung baru dibandingkan dengan sebapak jika arah dan derajatnya sama. Gunakan tiga saringan berikut secara berurutan:
 
 ```ingat
 judul: Cara mengingat: tiga saringan
@@ -60,7 +60,7 @@ Urutan arah menurut madzhab Syafi'i | yang di atas mengalahkan yang di bawah
 
 Menurut madzhab Syafi'i, urutan *jihah* adalah keturunan laki-laki; ayah; kakek bersama saudara kandung atau sebapak; anak laki-laki saudara; paman beserta keturunan laki-laki mereka; lalu wala' dan baitul mal. Keturunan mencakup anak laki-laki dan cucu laki-laki dari anak laki-laki ke bawah. Jalur paman mencakup paman pewaris, kemudian paman ayah, lalu paman kakek beserta keturunan laki-laki mereka.
 
-Kakek dan saudara kandung atau sebapak berada pada kedudukan khusus: mereka dapat berbagi, bukan otomatis saling menggugurkan. Cara pembagiannya ada pada [[>10-1-kakek-dan-saudara]]. Kakek tetap menggugurkan anak laki-laki saudara, sekalipun kakek berada lebih tinggi dalam silsilah.
+Kakek dan saudara kandung atau sebapak memiliki kedudukan khusus. Mereka dapat berbagi, sehingga tidak otomatis saling menggugurkan. Cara pembagiannya ada pada [[>10-1-kakek-dan-saudara]]. Kakek tetap menggugurkan anak laki-laki saudara, sekalipun kakek berada lebih tinggi dalam silsilah.
 
 ```dasar
 Urutan utama Syafi'i menempatkan kakek dan saudara pada kedudukan sejajar. Kakek menggugurkan anak laki-laki saudara.
@@ -71,7 +71,7 @@ rujukan: R05-2
 
 Jika arahnya sama, dahulukan yang lebih dekat. Anak laki-laki didahulukan atas cucu laki-laki; saudara laki-laki didahulukan atas anak laki-laki saudara; paman pewaris didahulukan atas paman ayah. Kedekatan ini disebut *darajah*.
 
-Itulah jawaban kasus pembuka. Saudara sebapak didahulukan daripada keponakan kandung. Hubungan kandung pada keponakan tidak mengalahkan kedudukan saudara yang lebih dekat. Demikian pula anak laki-laki saudara sebapak didahulukan atas paman kandung, karena arah anak saudara lebih dahulu daripada arah paman.
+Dalam kasus pembuka, saudara sebapak didahulukan daripada keponakan kandung. Walaupun keponakan memiliki hubungan kandung, saudara sebapak lebih dekat derajatnya. Demikian pula anak laki-laki saudara sebapak didahulukan atas paman kandung, karena arah anak saudara lebih dahulu daripada arah paman.
 
 ```soal
 kode: K-4.2-3
@@ -88,7 +88,7 @@ rujukan: R05-3
 
 Jika arah dan derajat sama, hubungan kandung didahulukan atas sebapak. Pembanding ini disebut *quwwah*. Dua saudara yang sama-sama dekat dapat berbeda kekuatan: saudara kandung melalui ayah dan ibu, sedangkan saudara sebapak melalui ayah saja. Kaidah yang sama berlaku antara dua keponakan laki-laki yang sederajat.
 
-Jika ketiga pembanding sama, para penerima sisa berbagi rata per kepala. Tiga anak laki-laki, misalnya, mempunyai hak yang sama. Pembagian laki-laki dan perempuan dalam ashabah bil ghair tetap memakai rasio yang telah dibahas pada [[>4-1-tiga-jenis-ashabah]].
+Jika arah, derajat, dan kekuatannya sama, para penerima sisa berbagi rata per orang. Tiga anak laki-laki, misalnya, mempunyai hak yang sama. Pembagian laki-laki dan perempuan dalam ashabah bil ghair tetap memakai rasio yang telah dibahas pada [[>4-1-tiga-jenis-ashabah]].
 
 ```dasar
 Raudhah ath-Thalibin mendahulukan arah hubungan, lalu kedekatan, kemudian kekuatan. Kerabat jauh pada arah yang lebih dahulu mengalahkan kerabat dekat pada arah sesudahnya.
@@ -109,7 +109,7 @@ awal: ISTRI, SAUDARA_SEBAPAK, KEPONAKAN_KANDUNG, PAMAN_KANDUNG
 tampil: status
 ```
 
-Sebelum setiap langkah, tebak dulu siapa yang akan mengambil sisa. Hapus saudara sebapak. Lalu hapus keponakan kandung. Lalu tambahkan saudara kandung. Setiap kali, sebutkan saringan mana yang memutuskan.
+Sebelum setiap langkah, tebak siapa yang akan mengambil sisa. Hapus saudara sebapak, lalu hapus keponakan kandung. Setelah itu, tambahkan saudara kandung. Pada setiap langkah, sebutkan saringan yang menentukan hasilnya.
 
 ```cara-berpikir
 Apakah calon ashabah berada pada arah yang berbeda? -> pilih arah yang lebih dahulu
@@ -119,7 +119,7 @@ Apakah semuanya sama? -> mereka berbagi rata
 Apakah ada kakek bersama saudara? -> gunakan pembahasan khusus kakek dan saudara
 ```
 
-Jangan memulai dari kata “kandung”. Kata tersebut adalah pembanding terakhir, bukan tiket mendahului semua kerabat lain.
+Jangan langsung mendahulukan kerabat kandung. Hubungan kandung baru diperiksa setelah arah dan derajatnya sama.
 
 ```lipat
 judul: Bagaimana menurut madzhab Hanafi?

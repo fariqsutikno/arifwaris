@@ -42,7 +42,7 @@ keterangan: ISTRI mendapat 1/8 karena ada anak
 keterangan: IBU mendapat 1/6 karena ada anak
 ```
 
-Ada empat orang dalam daftar keluarga, tetapi hanya tiga yang menerima warisan. Bagian ketiganya pun berbeda. Untuk memahami hasil ini, kita akan mengikuti kasus Pak Rahmat melewati sembilan tahap. Belum perlu menguasai cara menghitungnya; yang perlu dikenali sekarang adalah **pertanyaan pada setiap tahap**. Ketuk tahap mana pun di peta ini untuk melompat ke penjelasannya.
+Ada empat orang dalam daftar keluarga, tetapi hanya tiga yang menerima warisan. Bagian ketiganya pun berbeda. Untuk memahami hasil ini, kita akan mengikuti kasus Pak Rahmat melewati sembilan tahap. Kamu belum perlu menguasai hitungannya. Kenali dahulu **pertanyaan pada setiap tahap**. Ketuk tahap mana pun di peta ini untuk melompat ke penjelasannya.
 
 ```peta
 Sembilan tahap membagi warisan | dari harta sampai rupiah
@@ -63,7 +63,7 @@ menyusul: Video 4 menit bernarasi: kasus Pak Rahmat berjalan melewati sembilan t
 
 ## Menyiapkan harta dan memeriksa ahli waris
 
-Pelajaran sebelumnya menjelaskan cara memperoleh harta bersih. Tahap itu menjadi awal peta kita, lalu pemeriksaan beralih kepada orang-orang yang mungkin mewarisi.
+Pelajaran sebelumnya menjelaskan cara memperoleh harta bersih. Tahap itu menjadi awal pembagian. Setelahnya, kita memeriksa orang-orang yang mungkin mewarisi.
 
 ### Harta bersih: berapa yang siap dibagi?
 
@@ -78,7 +78,7 @@ rujukan: R01-1
 
 ### Siapa ahli waris: apa hubungan mereka dengan pewaris?
 
-Setelah harta diperiksa, kita mencatat siapa saja yang mempunyai hubungan waris. Pada contoh ini, istri terhubung melalui pernikahan yang sah, sedangkan ibu, anak, dan kakak terhubung melalui kekerabatan. Kita juga perlu mengetahui jumlah orang pada setiap hubungan. Satu anak laki-laki dan dua anak laki-laki tentu merupakan susunan yang berbeda.
+Setelah harta diperiksa, kita mencatat siapa saja yang mempunyai hubungan waris. Pada contoh ini, istri terhubung melalui pernikahan yang sah, sedangkan ibu, anak, dan kakak terhubung melalui kekerabatan. Catat juga jumlah orang dalam setiap hubungan. Misalnya, satu anak laki-laki dan dua anak laki-laki merupakan susunan yang berbeda.
 
 Daftar awal Pak Rahmat memuat empat orang itu. **Masuk daftar belum berarti pasti menerima bagian.** Kita masih harus memeriksa syarat, penghalang waris, dan pengaruh keberadaan ahli waris lain. Sebab dan syarat waris dibahas dalam [[>2-1-rukun-syarat-sebab]], sedangkan daftar lengkap ahli waris ada pada [[>2-3-daftar-ahli-waris]].
 
@@ -95,7 +95,7 @@ rujukan: R02-1, R02-2, R06-6
 
 ## Menentukan siapa menerima dan dengan cara apa
 
-Keempat orang dalam contoh sudah melewati pemeriksaan syarat dan penghalang. Sekarang kita melihat pengaruh keberadaan mereka satu sama lain, baru menentukan bagiannya.
+Keempat orang dalam contoh sudah melewati pemeriksaan syarat dan penghalang. Sekarang kita memeriksa pengaruh mereka satu sama lain, lalu menentukan bagiannya.
 
 ### Hajb: siapa gugur atau bagiannya berkurang?
 
@@ -198,7 +198,7 @@ ahli waris: SUAMI, 2 SAUDARI_KANDUNG
 penjelasan: Bagian pasti mereka melebihi satu harta utuh, jadi penyebutnya dinaikkan dan semua bagian mengecil secara sebanding. Rinciannya di [[>6-2-aul]].
 ```
 
-Pada kasus Pak Rahmat, bagian pasti tidak melebihi harta dan sisanya diambil anak laki-laki. Karena itu, **tidak ada 'aul maupun radd**. Penyebut tetap 24. Kedua penyesuaian ini bukan langkah yang selalu mengubah angka; ada kasus yang cukup diperiksa lalu diteruskan. Pembahasannya ada dalam [[>6-2-aul]] dan [[>6-3-radd]].
+Pada kasus Pak Rahmat, bagian pasti tidak melebihi harta dan sisanya diambil anak laki-laki. Karena itu, **tidak ada 'aul maupun radd**. Penyebut tetap 24. Kedua tahap ini tidak selalu mengubah angka. Pada beberapa kasus, kita cukup memeriksanya lalu melanjutkan ke tahap berikutnya. Pembahasannya ada dalam [[>6-2-aul]] dan [[>6-3-radd]].
 
 ```dasar
 'Aul mengurangi bagian secara sebanding ketika bagian pasti melebihi harta. Radd menurut pendapat Syafi'i yang dipakai aplikasi berlaku saat baitul mal tidak tegak, dan pasangan tidak menerima radd.
@@ -207,13 +207,13 @@ rujukan: R09-3, R09-7, R09-8, R09-9
 
 ### Tashih: apakah setiap orang mendapat saham bulat?
 
-Saham sebuah kelompok belum tentu dapat dibagi menjadi bilangan bulat kepada anggotanya. [[tashih|Tashih]] mencari bilangan terkecil agar saham setiap orang menjadi bulat. Tahap ini tidak menentukan ulang siapa yang berhak, tetapi memastikan saham kelompok dapat dibagi kepada orang-orang di dalamnya.
+Saham suatu kelompok belum tentu dapat dibagi habis menjadi bilangan bulat untuk setiap anggotanya. [[tashih|Tashih]] mencari bilangan terkecil agar saham setiap orang menjadi bulat. Tahap ini tidak menentukan ulang siapa yang berhak, tetapi memastikan saham kelompok dapat dibagi kepada orang-orang di dalamnya.
 
 Dalam keluarga Pak Rahmat, setiap kelompok hanya berisi satu orang. Istri menerima 3 saham, ibu 4 saham, dan anak laki-laki 17 saham. Semuanya sudah bulat, sehingga tidak perlu memperbesar penyebut 24. Cara memeriksa keadaan yang memerlukan tashih dibahas dalam [[>7-2-tashih]].
 
 ### Ke rupiah: berapa yang diterima setiap orang?
 
-Setelah saham akhir diketahui, barulah kita memakai harta bersih Rp120.000.000 dari tahap pertama. Bagian uang setiap ahli waris mengikuti perbandingan sahamnya terhadap penyebut akhir. Satu saham bernilai Rp120.000.000 ÷ 24 = Rp5.000.000. Dengan saham 3, 4, dan 17 dari 24, hasilnya sebagai berikut.
+Setelah saham akhir diketahui, barulah kita memakai harta bersih Rp120.000.000 dari tahap pertama. Bagian uang setiap ahli waris dihitung dari sahamnya dibandingkan dengan penyebut akhir. Satu saham bernilai Rp120.000.000 ÷ 24 = Rp5.000.000. Dengan saham 3, 4, dan 17 dari 24, hasilnya sebagai berikut.
 
 | Penerima | Saham akhir | Rupiah |
 |---|---|---|
@@ -242,7 +242,7 @@ rujukan: R09-1, R10-2, R11-1
 
 ## Mengikuti kasus yang sama di Lab
 
-Sekarang kita sudah melihat mengapa empat orang dalam daftar awal tidak menerima seperempat harta masing-masing. Gunakan tautan “Lihat langkah lengkapnya di Lab” di bawah tabel kasus pembuka untuk mengikuti kembali keputusannya. Lab Hitung memperlihatkan langkah pembagian sehingga kamu dapat mencocokkan alasan dengan hasilnya.
+Sekarang kita tahu mengapa empat orang dalam daftar awal tidak masing-masing menerima seperempat harta. Gunakan tautan “Lihat langkah lengkapnya di Lab” di bawah tabel kasus pembuka untuk mengikuti kembali keputusannya. Lab Hitung memperlihatkan langkah pembagian sehingga kamu dapat mencocokkan alasan dengan hasilnya.
 
 Saat membukanya, perhatikan tiga hal: kakak gugur karena ada anak laki-laki, istri dan ibu menerima bagian pasti, lalu anak laki-laki mengambil sisa. Setelah itu, cocokkan saham akhir dan rupiahnya. Pelajaran [[>8-3-satu-kasus-utuh]] akan mengajak kita mengikuti seluruh alur lagi setelah cara hitung tiap tahap dipelajari.
 

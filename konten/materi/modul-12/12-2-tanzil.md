@@ -19,16 +19,16 @@ hasil: keputusan mengenai penerima, bagian yang pasti, dan hal yang perlu disele
 
 ## Gambaran masalah
 
-Seorang pewaris meninggalkan bibi dari ibu dan bibi dari ayah. Keduanya sama-sama disebut bibi dalam bahasa sehari-hari, tetapi apakah bagian keduanya sama?
+Seorang pewaris meninggalkan bibi dari pihak ibu dan bibi dari pihak ayah. Keduanya disebut bibi, tetapi apakah mereka mendapat bagian yang sama?
 
 ```tebak
 tanya: Bibi dari ibu dan bibi dari ayah sama-sama disebut bibi. Menurutmu, apakah bagian keduanya sama?
-jawab: Tidak sama: 1/3 untuk bibi dari ibu dan 2/3 untuk bibi dari ayah; lihat bagian 3.
+jawab: Tidak sama. Dalam contoh ini, bibi dari ibu mendapat 1/3 dan bibi dari ayah mendapat 2/3. Lihat alasannya di bagian berikut.
 ```
 
 ## Tempatkan pada perantaranya
 
-[[tanzil|Tanzil]] mendudukkan dzawil arham pada posisi ahli waris yang menjadi perantaranya. Bibi dan paman dari ibu ditempatkan sebagai ibu; bibi dari ayah dan paman seibu ditempatkan sebagai ayah. Kerabat lain dinaikkan melalui jalurnya hingga mencapai ahli waris bagian pasti atau ashabah.
+Dengan metode [[tanzil|tanzil]], dzawil arham ditempatkan pada kedudukan ahli waris yang menjadi perantaranya. Bibi dan paman dari ibu ditempatkan sebagai ibu. Bibi dari ayah dan paman seibu ditempatkan sebagai ayah. Kerabat lain ditelusuri melalui jalurnya sampai kepada ahli waris bagian pasti atau ashabah.
 
 
 ```matriks
@@ -37,7 +37,7 @@ Kerabat | **Bibi dan paman dari ibu** | **Bibi dari ayah dan paman seibu**
 Bagian di kasus pembuka | Bibi dari ibu: 1/3 | Bibi dari ayah: 2/3
 ```
 
-Setelah itu, periksa siapa lebih dahulu sampai kepada perantara, lalu terapkan bagian dan hajb antarperantara. Kaidah pendahuluan ini dirinci pada [[>12-3-arham-sabq-dan-dua-jalur]]. Nama hubungan saja belum menyelesaikan hitungan; jalur sampai perantara perlu ditulis.
+Setelah itu, periksa siapa yang lebih dahulu sampai kepada perantara. Lalu terapkan bagian dan hajb di antara para perantara. Kaidah ini dijelaskan pada [[>12-3-arham-sabq-dan-dua-jalur]]. Nama hubungan saja belum cukup; tuliskan juga jalur menuju perantaranya.
 
 ```dasar
 Ketentuan bagian ini mengikuti posisi Syafi’i dan rincian kaidah pada sumber pembahasan ini.
@@ -55,7 +55,7 @@ Tanzil | tempatkan kerabat pada perantaranya -> #2
   Turun ke cabang | 2:1, kecuali perantara sama rata -> #3
 ```
 
-Pada kasus pembuka, bibi dari ibu mengambil posisi ibu dan bibi dari ayah mengambil posisi ayah. Pembagian antarperantaranya menjadi 1/3 dan 2/3. Bagian itu kemudian diserahkan kepada cabang masing-masing.
+Pada kasus pembuka, bibi dari ibu ditempatkan sebagai ibu, sedangkan bibi dari ayah sebagai ayah. Bagian kedua perantara itu adalah 1/3 dan 2/3. Setelah itu, bagian masing-masing diberikan kepada cabangnya.
 
 | Kerabat | Perantara | Bagian akhir |
 |---|---|---|
@@ -71,7 +71,7 @@ judul: Cara mengingat: tiga langkah tanzil
 penutup: Nama hubungan saja belum cukup; **jalur ke perantara** harus ditulis.
 ```
 
-Jika satu perantara diwakili beberapa orang, bagian perantara dibagi lagi kepada mereka. Posisi Syafi’i menggunakan perbandingan laki-laki dan perempuan 2:1, kecuali cabang yang perantaranya memang berbagi sama rata, seperti anak-anak saudara seibu. Jangan mengubah seluruh cabang menjadi sama rata; itu berbeda dari posisi Syafi’i.
+Jika satu perantara diwakili beberapa orang, bagi bagian perantara itu kepada mereka. Menurut Syafi’i, perbandingan laki-laki dan perempuan adalah 2:1. Pengecualiannya adalah cabang yang perantaranya memang berbagi rata, seperti anak-anak saudara seibu.
 
 ```dasar
 Ketentuan bagian ini mengikuti posisi Syafi’i dan rincian kaidah pada sumber pembahasan ini.
@@ -80,7 +80,7 @@ rujukan: R14-6, R14-8
 
 ## Tiga bentuk susunan
 
-Satu dzawil arham mengambil seluruh harta jika tidak ada pasangan dan syarat pewarisannya terpenuhi. Beberapa orang dengan satu perantara membagi harta menurut pembagian perantara kepada mereka. Jika perantaranya berbeda, selesaikan bagian antarperantara terlebih dahulu.
+Jika hanya ada satu dzawil arham, tidak ada pasangan, dan syarat pewarisannya terpenuhi, ia menerima seluruh harta. Jika beberapa orang memiliki satu perantara, bagian perantara dibagi kepada mereka. Jika perantaranya berbeda, hitung dahulu bagian setiap perantara.
 
 
 ```tebak
@@ -99,7 +99,7 @@ rujukan: R14-6, R14-8
 
 ## Perhatikan keputusan di Lab
 
-Buka contoh berikut untuk mengikuti penerapan kaidah pada satu susunan keluarga. Periksa hubungan setiap penerima dan tahap yang menentukan haknya sebelum membandingkan angka akhir. Contoh ini merupakan latihan penerapan, bukan penetapan fakta bagi keluarga pembaca.
+Buka contoh berikut di Lab. Periksa hubungan setiap penerima dan tahap yang menentukan haknya, lalu bandingkan hasil akhirnya. Contoh ini adalah latihan untuk satu susunan keluarga.
 
 ```kasus-berkas
 judul: Contoh penerapan Syafi’i
@@ -123,10 +123,10 @@ menyusul: Video 4 menit bernarasi: dua bibi berdiri di tempat ibu dan ayah, lalu
 kode: K-12.2-1
 tingkat: dasar
 tanya: Bagaimana bibi dari ibu ditempatkan?
-* Sebagai ibu | Tepat. Perhatikan syarat dan akibatnya pada penjelasan pelajaran ini.
+* Sebagai ibu | Tepat. Bibi dari ibu ditempatkan pada kedudukan ibu.
 - Sebagai saudari seibu | Belum tepat. Hubungan bibi dari ibu tidak ditanzil sebagai saudari. Lihat [[#2]].
 - Sebagai ayah | Belum tepat. Posisi ayah dipakai bibi dari ayah. Lihat [[#3]].
-pembahasan: Sebagai ibu. Keputusan mengikuti hubungan, keadaan, dan ketentuan yang telah dibedakan di atas.
+pembahasan: Dengan tanzil, bibi dari ibu ditempatkan sebagai ibu, sedangkan bibi dari ayah ditempatkan sebagai ayah.
 rujukan: R14-6, R14-8
 ```
 
@@ -134,10 +134,10 @@ rujukan: R14-6, R14-8
 kode: K-12.2-2
 tingkat: dasar
 tanya: Apakah seluruh cabang dibagi sama rata menurut Syafi’i?
-* Tidak; 2:1 dengan pengecualian cabang yang perantaranya sama rata | Tepat. Perhatikan syarat dan akibatnya pada penjelasan pelajaran ini.
+* Tidak; 2:1 dengan pengecualian cabang yang perantaranya sama rata | Tepat. Anak-anak saudara seibu adalah contoh pengecualiannya.
 - Ya, seluruhnya sama rata | Belum tepat. Itu bukan kaidah Syafi’i yang dibahas. Lihat [[#2]].
 - Seluruhnya selalu 2:1 tanpa pengecualian | Belum tepat. Anak-anak saudara seibu merupakan pengecualian. Lihat [[#3]].
-pembahasan: Tidak; 2:1 dengan pengecualian cabang yang perantaranya sama rata. Keputusan mengikuti hubungan, keadaan, dan ketentuan yang telah dibedakan di atas.
+pembahasan: Menurut Syafi’i, pembagian cabang memakai 2:1, kecuali cabang yang perantaranya berbagi rata, seperti anak-anak saudara seibu.
 rujukan: R14-6, R14-8
 ```
 
@@ -165,9 +165,9 @@ rujukan: R14-6
 
 ## Ringkasnya
 
-Dzawil arham memerlukan pemeriksaan syarat pewarisan, jalur perantara, dan urutan pendahuluan sebelum bagiannya dapat dibagikan.
+Tanzil menempatkan dzawil arham pada kedudukan ahli waris yang menjadi perantaranya.
 
-- Sebagai ibu.
-- Tidak; 2:1 dengan pengecualian cabang yang perantaranya sama rata.
+- Hitung bagian para perantara terlebih dahulu, lalu teruskan kepada cabang masing-masing.
+- Pembagian cabang memakai perbandingan 2:1 menurut Syafi’i, dengan pengecualian cabang yang perantaranya berbagi rata.
 
 Pertanyaan berikutnya dilanjutkan pada [[>12-3-arham-sabq-dan-dua-jalur]].

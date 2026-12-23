@@ -36,7 +36,7 @@ harapan: ISTRI 3, ANAK_LK 14, ANAK_PR 7; ashl 24
 
 ## Sisa bukan bagian yang ditentukan lebih dahulu
 
-[[ashabah]] adalah cara mewarisi tanpa bagian tertentu. Karena tidak punya pecahan sendiri, besar bagiannya selalu bergantung pada siapa lagi yang hadir. Ada tiga kemungkinan, dan ketiganya bisa kamu lihat pada satu penerima sisa yang sama:
+[[ashabah]] adalah cara mewarisi tanpa bagian tertentu. Besar bagiannya bergantung pada ahli waris lain yang hadir. Seorang penerima sisa dapat mengalami tiga keadaan berikut:
 
 ```peraga
 judul: Penerima sisa di tiga keadaan
@@ -54,7 +54,7 @@ ahli waris: SUAMI, 2 SAUDARI_KANDUNG, SAUDARA_SEBAPAK
 penjelasan: Bagian pasti suami (1/2) dan dua saudari (2/3) sudah melebihi harta, sampai penyebutnya dinaikkan. Tidak ada sisa, jadi ia **tidak mendapat apa pun** dan tabel menandainya gugur.
 ```
 
-Jadi urutannya selalu sama: bagian pasti para [[ashabul-furudh]] diberikan dahulu, ashabah mengambil yang tersisa. Ayah dan kakek yang mempunyai hak 1/6 serta musyarrakah mempunyai ketentuan tersendiri, sehingga tidak boleh disamakan dengan penerima sisa murni.
+Bagian pasti para [[ashabul-furudh]] diberikan lebih dahulu. Setelah itu, ashabah mengambil sisanya. Ayah dan kakek yang mempunyai hak 1/6 serta musyarrakah mempunyai ketentuan tersendiri, sehingga tidak boleh disamakan dengan penerima sisa murni.
 
 Urutan itu bersumber dari hadits yang sudah kamu kenal sejak [[>1-1-apa-itu-faraidh]]:
 
@@ -64,7 +64,7 @@ arab: أَلْحِقُوا الْفَرَائِضَ بِأَهْلِهَا، ف�
 arti: Berikanlah bagian-bagian pasti kepada pemiliknya. Apa yang tersisa, untuk laki-laki yang paling dekat.
 ```
 
-Dari mana sisa itu bisa diambil? Ada tiga jalan, dan masing-masing punya nama:
+Ada tiga cara seseorang menjadi penerima sisa:
 
 ```ingat
 judul: Cara mengingat tiga jenis ashabah
@@ -86,9 +86,9 @@ rujukan: R05-1
 
 [[bil-ghair]] berlaku pada empat pasangan: anak perempuan bersama anak laki-laki, cucu perempuan bersama cucu laki-laki, saudari kandung bersama saudara kandung, dan saudari sebapak bersama saudara sebapak. Di dalam kelompok tersebut, bagian laki-laki dua kali bagian perempuan.
 
-Pada kasus pembuka, istri mendapat 1/8. Sisanya dibagi kepada kedua anak dengan perbandingan 2:1. Anak perempuan tidak lagi mengambil 1/2, karena ia kini berbagi sisa bersama anak laki-laki.
+Pada kasus pembuka, istri mendapat 1/8. Kedua anak membagi sisanya dengan perbandingan 2:1. Anak perempuan tidak mengambil 1/2 karena ia berbagi sisa bersama anak laki-laki.
 
-Caranya sederhana: hitung "kepala". Setiap laki-laki dihitung dua, setiap perempuan dihitung satu, lalu sisa dibagi menurut jumlah kepala itu.
+Untuk membaginya, hitung "kepala": setiap laki-laki dihitung dua dan setiap perempuan dihitung satu. Lalu bagi sisa menurut jumlah kepala itu.
 
 ```soal
 kode: K-4.1-3
@@ -101,7 +101,7 @@ pembahasan: Pada bil ghair, laki-laki mendapat dua kali bagian perempuan. Jumlah
 rujukan: R05-4
 ```
 
-Laki-laki yang mengubah perempuan menjadi ashabah disebut [[muashshib|mu'ashshib]]. Pada dasarnya ia harus sederajat dan sama kuat hubungannya. Khusus cucu perempuan yang membutuhkan, cucu laki-laki yang lebih rendah juga dapat mengashabahkannya; syaratnya dijelaskan pada [[>5-2-tabel-hajb]]. Keponakan laki-laki tidak mengashabahkan saudari sebapak.
+Laki-laki yang mengubah perempuan menjadi ashabah disebut [[muashshib|mu'ashshib]]. Pada dasarnya, ia harus sederajat dan memiliki hubungan yang sama kuat. Khusus cucu perempuan yang membutuhkan, cucu laki-laki yang lebih rendah juga dapat mengashabahkannya; syaratnya dijelaskan pada [[>5-2-tabel-hajb]]. Keponakan laki-laki tidak mengashabahkan saudari sebapak.
 
 ### Bersama keturunan perempuan
 
@@ -153,7 +153,7 @@ Apakah saudari bersama keturunan perempuan yang berhak mewarisi? -> periksa ma'a
 Apakah masih ada sisa setelah bagian pasti? -> hanya sisa itulah yang dibagikan kepada ashabah
 ```
 
-Jangan mengartikan kata “bersama” sebagai aturan yang sama. Anak perempuan bersama anak laki-laki berbagi sisa, sedangkan anak perempuan bersama saudari kandung mempunyai dua cara mewarisi yang berbeda. Periksa hubungan mereka sebelum memilih perbandingan angka.
+Kata “bersama” dalam kedua cara itu tidak berarti pembagiannya sama. Anak perempuan dan anak laki-laki berbagi sisa. Anak perempuan dan saudari kandung memakai dua cara mewarisi yang berbeda. Periksa hubungan mereka sebelum menentukan pembagian.
 
 ```video
 menyusul: Video 3 menit bernarasi: tiga pintu menuju sisa harta (sendiri, ditarik saudara laki-laki, berdiri di samping anak perempuan), dengan kotak harta di tiap pintu.

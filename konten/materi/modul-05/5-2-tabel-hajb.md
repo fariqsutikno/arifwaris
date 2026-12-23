@@ -44,7 +44,7 @@ Tabel hajb | periksa dari nama orang yang diperiksa
 
 ## Membaca tabel dari orang yang diperiksa
 
-[[hajb]] sudah dibedakan menjadi pengurangan dan gugur seluruhnya pada [[>5-1-hajb]]. Tabel berikut dipakai untuk memeriksa gugur seluruhnya. Mulailah dari satu nama dalam daftar ahli waris, lalu cari apakah penggugurnya hadir. Kerabat yang terkena penghalang waris telah dikeluarkan sebelum tahap ini.
+Pada [[>5-1-hajb]], kita membedakan [[hajb]] yang mengurangi bagian dan yang menggugurkan seluruh bagian. Gunakan tabel berikut untuk memeriksa siapa yang gugur. Mulailah dari satu nama dalam daftar ahli waris, lalu periksa apakah ada orang yang menggugurkannya. Kerabat yang terkena penghalang waris sudah dikeluarkan sebelum tahap ini.
 
 | Yang diperiksa | Yang menggugurkan |
 |---|---|
@@ -88,15 +88,15 @@ Setelah saudara, urutan penerima sisa berlanjut kepada anak laki-laki saudara, p
 | Anak laki-laki paman sebapak | Semua di atas, termasuk anak laki-laki paman kandung |
 | Mu'tiq | Seluruh ashabah nasab |
 
-Kata “semua di atas” menunjukkan urutan kekuatan, bukan berarti semua orang tersebut harus hadir sekaligus. Satu penggugur yang sah sudah cukup. Misalnya, seorang saudara sebapak saja menggugurkan paman kandung.
+Kata “semua di atas” menunjukkan urutan kekuatan. Mereka tidak harus hadir sekaligus; satu penggugur yang sah sudah cukup. Misalnya, seorang saudara sebapak saja menggugurkan paman kandung.
 
 ## Cucu perempuan: periksa kebutuhan dan derajat
 
 Cucu perempuan mendapat 1/6 bersama satu anak perempuan jika tidak ada [[muashshib|mu'ashshib]]. Ini adalah [[takmilah-tsulutsain|penyempurna 2/3]]. Jika anak perempuan berjumlah dua atau lebih, jatah 2/3 telah penuh sehingga cucu perempuan gugur, kecuali ada laki-laki yang mengashabahkannya.
 
-Cucu laki-laki sederajat membuatnya menjadi ashabah bil ghair. Cucu laki-laki yang lebih rendah juga dapat menariknya menjadi ashabah jika ia membutuhkan, yakni jika ia tidak mendapat bagian pasti karena 2/3 telah dihabiskan perempuan di atasnya. Keadaan ini disebut [[qarib-mubarak]]. Namun, bila cucu perempuan sudah menerima 1/6, laki-laki yang lebih rendah tidak mengubahnya menjadi ashabah.
+Cucu laki-laki sederajat membuat cucu perempuan menjadi ashabah bil ghair. Cucu laki-laki yang lebih rendah juga dapat menjadikannya ashabah jika ia membutuhkan. Artinya, cucu perempuan tidak mendapat bagian pasti karena 2/3 sudah diambil perempuan yang lebih tinggi darinya. Keadaan ini disebut [[qarib-mubarak]]. Namun, bila cucu perempuan sudah menerima 1/6, laki-laki yang lebih rendah tidak mengubahnya menjadi ashabah.
 
-Kasus pembuka menampilkan dua anak perempuan yang menerima 2/3, kemudian cucu perempuan dan cucu laki-laki sederajat membagi sisa 1/3 dengan rasio 1:2. Kehadiran mu'ashshib membuat cucu perempuan yang tadinya gugur ikut mendapat bagian.
+Kasus pembuka menampilkan dua anak perempuan yang menerima 2/3, kemudian cucu perempuan dan cucu laki-laki sederajat membagi sisa 1/3 dengan rasio 1:2. Kehadiran mu'ashshib membuat cucu perempuan ikut mendapat bagian; tanpa dia, cucu perempuan gugur.
 
 ```peraga
 judul: Coba bandingkan: nasib cucu perempuan
@@ -133,7 +133,7 @@ rujukan: R04-12, R04-13
 
 Saudari sebapak bersama satu saudari kandung yang menerima 1/2 dapat menerima 1/6. Bersama dua saudari kandung atau lebih, ia gugur kecuali ada saudara laki-laki sebapak. Anak laki-laki saudara tidak dapat menggantikan peran saudara sebapak sebagai mu'ashshib.
 
-Tetapi menjadi ashabah tidak selalu menambah bagian. Dalam kasus suami, ibu, saudari kandung, saudara sebapak, dan saudari sebapak, bagian pasti menghabiskan harta. Saudara dan saudari sebapak menjadi penerima sisa, tetapi tidak mendapat apa pun. Tanpa saudara sebapak, saudari sebapak menerima 1/6 yang ikut mengalami 'aul. Keadaan laki-laki yang mengubah bagian pasti perempuan menjadi sisa yang ternyata habis disebut [[qarib-masyum]].
+Namun, menjadi ashabah tidak selalu membuat bagiannya bertambah. Dalam kasus suami, ibu, saudari kandung, saudara sebapak, dan saudari sebapak, bagian pasti menghabiskan harta. Saudara dan saudari sebapak menjadi penerima sisa, tetapi tidak mendapat apa pun. Tanpa saudara sebapak, saudari sebapak menerima 1/6 yang ikut mengalami 'aul. Keadaan laki-laki yang mengubah bagian pasti perempuan menjadi sisa yang ternyata habis disebut [[qarib-masyum]].
 
 ```ayat
 sumber: An-Nisa’ 176
@@ -160,7 +160,7 @@ Apakah perempuan berubah menjadi ashabah? -> periksa apakah masih ada sisa, jang
 menyusul: Video 4 menit bernarasi: tangga cucu perempuan dan saudari sebapak, tiga keadaan yang diperagakan dengan kotak harta.
 ```
 
-Kesalahan yang sering terjadi ialah menganggap semua laki-laki pada jalur keturunan dapat mengashabahkan semua perempuan di atasnya. Syarat kebutuhan cucu perempuan tetap harus diperiksa. Kesalahan lain ialah menganggap keberadaan mu'ashshib selalu menguntungkan, padahal ia dapat mengubah fardh menjadi hak atas sisa yang sudah habis.
+Tidak semua laki-laki pada jalur keturunan dapat mengashabahkan perempuan di atasnya. Periksa juga apakah cucu perempuan membutuhkannya. Kehadiran mu'ashshib tidak selalu menguntungkan: bagian pasti dapat berubah menjadi hak atas sisa yang ternyata sudah habis.
 
 ## Cek pemahaman
 

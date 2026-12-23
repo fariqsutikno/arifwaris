@@ -44,11 +44,11 @@ harta: 120.000.000
 harapan: SUAMI 3, IBU 2, PAMAN_KANDUNG 1; ashl 6
 ```
 
-Pembagian semula tetap perlu diketahui. Tanpa itu, tidak jelas hak mana yang dilepas dan bagaimana hak ahli waris lain dibandingkan. Sesudah rumah dikeluarkan sebagai imbalan, sisa harta dibagikan kepada ibu dan paman dengan perbandingan 2 : 1, sehingga ibu menerima 2/3 sisa harta dan paman 1/3.
+Pembagian semula perlu diketahui agar jelas hak yang dilepas dan perbandingan hak ahli waris lainnya. Sesudah rumah dikeluarkan sebagai imbalan, sisa harta dibagikan kepada ibu dan paman dengan perbandingan 2 : 1, sehingga ibu menerima 2/3 sisa harta dan paman 1/3.
 
 ## Kesepakatan atas hak yang telah diketahui
 
-[[takharuj]] adalah kesepakatan agar seorang atau beberapa ahli waris keluar dari pembagian dengan menerima imbalan tertentu. Imbalan bisa berasal dari tirkah ataupun harta pribadi ahli waris lain. Ini merupakan *shulh*, yaitu perdamaian berdasarkan kerelaan, sehingga tidak boleh dianggap akibat otomatis dari susunan keluarga.
+[[takharuj]] adalah kesepakatan ketika seorang atau beberapa ahli waris keluar dari pembagian dengan menerima imbalan tertentu. Imbalan dapat berasal dari tirkah atau harta pribadi ahli waris lain. Takharuj merupakan *shulh*, yaitu perdamaian berdasarkan kerelaan. Kesepakatan ini tidak terjadi otomatis karena susunan keluarga.
 
 Dasarnya antara lain atsar Tumadhir: ahli waris berdamai atas hak waris dengan imbalan. Pokok yang dipakai ialah adanya perdamaian atas hak waris, bukan nominal riwayat sebagai tarif. Rinciannya ada di kotak lipat berikut.
 
@@ -64,7 +64,7 @@ Tumadhir adalah istri 'Abdurrahman bin 'Auf. Setelah 'Utsman menetapkan hak wari
 
 ## Tiga sumber pembayaran
 
-Sumber imbalan menentukan tempat berpindahnya saham. Perbedaan ini harus dijelaskan dalam kesepakatan sebelum menghitung ulang.
+Sumber imbalan menentukan ke mana saham berpindah. Hal ini perlu dijelaskan dalam kesepakatan sebelum menghitung ulang.
 
 | Imbalan berasal dari | Apa yang berubah? | Apa yang dihitung sesudahnya? |
 |---|---|---|
@@ -100,7 +100,7 @@ rujukan: R11-2
 
 ## Kerelaan mendahului perhitungan ulang
 
-Kesepakatan perlu melibatkan pihak yang baligh dan *rasyid*, yakni cakap mengelola hartanya. Takharuj tidak sah dilakukan atas nama anak kecil kecuali oleh wali dengan maslahat. Persetujuan seorang ahli waris tidak dapat dipakai sebagai persetujuan semua orang yang haknya berubah.
+Pihak yang membuat kesepakatan harus baligh dan *rasyid*, yaitu cakap mengelola harta. Takharuj atas nama anak kecil hanya sah jika dilakukan oleh wali dengan maslahat. Persetujuan satu ahli waris tidak menggantikan persetujuan semua orang yang haknya berubah.
 
 ```cara-berpikir
 judul: Membaca kesepakatan takharuj
@@ -111,7 +111,7 @@ Apakah imbalan dibayar dari harta pribadi? -> pindahkan saham kepada pembayar se
 Apakah kerelaan dan kecakapan pihak terkait sudah jelas? -> bila belum, jangan menganggap kesepakatan telah berlaku
 ```
 
-Jangan mencoret nama orang yang keluar lalu mengulangi hukum waris seolah ia tidak hidup ketika pewaris wafat. Takharuj memindahkan hak melalui kesepakatan sesudah pembagian normal diketahui; ia berbeda dari [[>5-1-hajb]], yang menentukan gugurnya hak karena ada ahli waris lain.
+Jangan mencoret nama orang yang keluar lalu mengulangi hukum waris seolah ia tidak hidup ketika pewaris wafat. Takharuj memindahkan hak melalui kesepakatan setelah pembagian normal diketahui. Ini berbeda dari [[>5-1-hajb]], yaitu gugurnya hak karena ada ahli waris lain.
 
 ```tebak
 tanya: Jelaskan ke temanmu: apa bedanya suami yang "keluar" lewat takharuj dengan saudara yang "gugur" lewat hajb?

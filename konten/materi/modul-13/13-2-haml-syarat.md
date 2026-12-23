@@ -38,9 +38,9 @@ jawab: Dua hal: janin sudah ada di rahim ketika Pak Umar wafat, dan ia lahir hid
 
 ## Dua syarat yang harus terpenuhi
 
-[[haml|Haml]] adalah anak yang masih dalam kandungan ketika pewaris wafat. Ia dapat memengaruhi warisan dari jalur anak, saudara, atau kerabat lainnya. Syarat pertamanya ialah terbukti sudah ada dalam rahim ketika pewaris wafat, walaupun masih pada awal pembentukan. Syarat keduanya ialah lahir hidup dengan kehidupan yang nyata.
+[[haml|Haml]] adalah anak yang masih dalam kandungan ketika pewaris wafat. Ia dapat mewarisi sebagai anak, saudara, atau kerabat lain. Ada dua syarat: janin terbukti sudah ada dalam rahim saat pewaris wafat, meskipun masih pada awal pembentukan, dan ia lahir hidup dengan kehidupan yang nyata.
 
-Tanda hidup yang disebut sumber antara lain menangis, bersin, menyusu, gerak atau napas yang berarti. Keluar dari rahim saja belum mencukupi. Penentuan fakta kelahiran mendahului hitungan; kalkulasi tidak dapat menggantikan bukti.
+Tanda hidup yang disebut sumber antara lain menangis, bersin, menyusu, serta gerak atau napas yang berarti. Keluar dari rahim saja belum cukup. Fakta kelahiran harus dipastikan sebelum menghitung; hitungan tidak dapat menggantikan bukti.
 
 ```dasar
 Ketentuan bagian ini mengikuti posisi Syafi’i dan rincian kaidah pada sumber pembahasan ini.
@@ -67,9 +67,9 @@ penutup: Bukti mendahului hitungan: **kalkulasi tidak menggantikan bukti** kelah
 
 ## Waktu kelahiran membantu membuktikan keberadaan
 
-Jika lahir hidup kurang dari enam bulan setelah wafat pewaris, keberadaannya saat wafat dapat ditetapkan menurut ketentuan bab ini. Jika kelahiran masih dalam batas maksimal kehamilan, diperlukan syarat ibu tidak digauli dan tidak menjadi pasangan pihak lain sejak wafat sampai melahirkan.
+Jika bayi lahir hidup kurang dari enam bulan setelah pewaris wafat, keberadaannya saat pewaris wafat dapat ditetapkan menurut ketentuan bab ini. Jika ia lahir dalam batas maksimal kehamilan, ada syarat tambahan: sejak pewaris wafat sampai melahirkan, ibu tidak digauli dan tidak menjadi pasangan pihak lain.
 
-Batas maksimal kehamilan menurut Syafi’i dalam sumber yang digunakan adalah empat tahun. Angka itu ialah batas pembahasan fikih ini, bukan pernyataan bahwa setiap kelahiran dalam empat tahun otomatis memenuhi syarat. Keadaan ibu dan bukti keberadaan janin tetap harus diperiksa.
+Menurut sumber yang digunakan, batas maksimal kehamilan dalam madzhab Syafi’i adalah empat tahun. Ini adalah batas dalam pembahasan fikih, bukan berarti setiap kelahiran dalam empat tahun otomatis memenuhi syarat. Keadaan ibu dan bukti keberadaan janin tetap harus diperiksa.
 
 ```dasar
 Ketentuan bagian ini mengikuti posisi Syafi’i dan rincian kaidah pada sumber pembahasan ini.
@@ -99,7 +99,7 @@ Batas minimal enam bulan disepakati. Untuk batas maksimal, [SYF] memakai empat t
 
 ## Menunggu atau membayar bagian yang pasti
 
-Jika para ahli waris rela, menunggu kelahiran lebih utama karena pembagian dapat diselesaikan sekali. Jika mereka menuntut pembagian, posisi Syafi’i membolehkan pembayaran bagian yang sudah pasti sambil menahan bagian yang diragukan.
+Jika para ahli waris setuju untuk menunggu, lebih utama menunggu kelahiran agar pembagian dapat diselesaikan sekali. Jika mereka meminta pembagian lebih awal, menurut Syafi’i bagian yang sudah pasti boleh dibayar, sedangkan bagian yang belum pasti ditahan.
 
 Istri yang hamil bersama anak laki-laki pewaris, misalnya, mendapat 1/8. Namun anak laki-laki itu tidak otomatis menerima seluruh sisanya sebelum kelahiran. Ia berbagi ashabah dengan janin yang jumlahnya belum dibatasi; akibatnya dijelaskan pada [[>13-3-haml-bagian-ditahan]].
 
@@ -128,7 +128,7 @@ menyusul: Video 4 menit bernarasi: garis waktu wafat sampai kelahiran, penanda e
 
 ## Perhatikan keputusan di Lab
 
-Buka contoh berikut untuk mengikuti penerapan kaidah pada satu susunan keluarga. Periksa hubungan setiap penerima dan tahap yang menentukan haknya sebelum membandingkan angka akhir. Contoh ini merupakan latihan penerapan, bukan penetapan fakta bagi keluarga pembaca.
+Buka contoh berikut di Lab. Periksa hubungan setiap penerima dan tahap yang menentukan haknya, lalu bandingkan hasil akhirnya. Contoh ini adalah latihan untuk satu susunan keluarga.
 
 ```kasus-berkas
 judul: Contoh penerapan Syafi’i
@@ -142,10 +142,10 @@ harapan: lihat berkas
 kode: K-13.2-1
 tingkat: dasar
 tanya: Apa dua syarat janin mewarisi?
-* Ada ketika pewaris wafat dan lahir hidup | Tepat. Perhatikan syarat dan akibatnya pada penjelasan pelajaran ini.
+* Ada ketika pewaris wafat dan lahir hidup | Tepat. Kedua syarat itu harus terbukti.
 - Cukup ibu hamil ketika pembagian | Belum tepat. Yang diperiksa ialah saat pewaris wafat. Lihat [[#2]].
 - Cukup lahir setelah pewaris wafat | Belum tepat. Kelahiran hidup dan keberadaan sebelumnya harus terbukti. Lihat [[#3]].
-pembahasan: Ada ketika pewaris wafat dan lahir hidup. Keputusan mengikuti hubungan, keadaan, dan ketentuan yang telah dibedakan di atas.
+pembahasan: Janin harus sudah ada ketika pewaris wafat dan kemudian lahir hidup.
 rujukan: R13-1, R13-2, R13-5, R13-17
 ```
 
@@ -153,10 +153,10 @@ rujukan: R13-1, R13-2, R13-5, R13-17
 kode: K-13.2-2
 tingkat: dasar
 tanya: Apakah Syafi’i mewajibkan seluruh harta ditahan sampai lahir?
-* Tidak; bagian yang pasti dapat dibagikan | Tepat. Perhatikan syarat dan akibatnya pada penjelasan pelajaran ini.
+* Tidak; bagian yang pasti dapat dibagikan | Tepat. Bagian yang belum pasti tetap ditahan.
 - Ya, tanpa pilihan | Belum tepat. Pembayaran sebagian diperbolehkan. Lihat [[#2]].
 - Tidak; seluruh harta langsung dibagi | Belum tepat. Bagian yang belum pasti harus ditahan. Lihat [[#3]].
-pembahasan: Tidak; bagian yang pasti dapat dibagikan. Keputusan mengikuti hubungan, keadaan, dan ketentuan yang telah dibedakan di atas.
+pembahasan: Jika ahli waris meminta pembagian sebelum kelahiran, bagian yang pasti dapat dibayarkan dan sisanya ditahan.
 rujukan: R13-1, R13-2, R13-5, R13-17
 ```
 

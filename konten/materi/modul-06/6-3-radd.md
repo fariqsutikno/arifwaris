@@ -36,7 +36,7 @@ harapan: ANAK_PR 3, IBU 1; ashl 4
 
 ## Syarat sebelum mengembalikan sisa
 
-[[radd]] adalah pengembalian sisa kepada [[ashabul-furudh]] menurut perbandingan bagian mereka ketika tidak ada [[ashabah]]. Ada tiga syarat yang diperiksa bersamaan: ada pemilik bagian pasti, harta masih bersisa, dan tidak ada penerima sisa.
+[[radd]] adalah pengembalian sisa harta kepada [[ashabul-furudh]] sesuai perbandingan bagian mereka ketika tidak ada [[ashabah]]. Ada tiga syarat: ada pemilik bagian pasti, masih ada sisa harta, dan tidak ada penerima sisa.
 
 ```ingat
 judul: Cara mengingat: tiga syarat radd
@@ -46,7 +46,7 @@ judul: Cara mengingat: tiga syarat radd
 penutup: Salah satu syarat hilang, **radd tidak terjadi**.
 ```
 
-Jika ada ashabah, sisa menjadi haknya sehingga tidak dilakukan radd. Jika jumlah bagian justru melebihi harta, gunakan [[aul|'aul]] pada [[>6-2-aul]]. Keduanya sama-sama mengubah perbandingan terhadap seluruh harta, tetapi arahnya berlawanan: 'aul mengurangi bagian karena kekurangan, sedangkan radd menambah bagian karena ada sisa.
+Jika ada ashabah, sisa menjadi haknya sehingga tidak dilakukan radd. Jika jumlah bagian justru melebihi harta, gunakan [[aul|'aul]] pada [[>6-2-aul]]. Keduanya mengubah bagian terhadap seluruh harta dengan arah yang berlawanan. 'Aul mengurangi bagian karena harta tidak cukup, sedangkan radd menambah bagian karena ada sisa.
 
 ```dasar
 Radd mengembalikan sisa menurut perbandingan saham pemilik bagian pasti, bukan membagi sisa sama rata kepada semua jenis penerima.
@@ -55,7 +55,7 @@ rujukan: R09-7
 
 ## Posisi Syafi'i dan keadaan baitul mal
 
-Radd menurut madzhab Syafi'i bergantung pada keadaan baitul mal. Kedua keadaan itu perlu disebut bersama, agar radd tidak disangka semata-mata mengambil pendapat madzhab lain.
+Menurut madzhab Syafi'i, radd bergantung pada keadaan baitul mal. Berikut perbedaan antara baitul mal yang tegak dan yang tidak tegak.
 
 ```lipat
 judul: Dua keadaan baitul mal menurut madzhab Syafi'i
@@ -73,7 +73,7 @@ rujukan: R09-8, R09-9
 
 Pada kasus pembuka, anak perempuan mempunyai 3 saham dan ibu 1 saham dari ashl 6. Jumlah 4 saham menjadi dasar radd: anak perempuan menerima 3/4 dan ibu 1/4. Sisa tidak dibagi sama rata, sebab perbandingan hak awal 3:1 tetap dijaga.
 
-Jika hanya satu orang yang berhak atas radd, ia menerima seluruh harta melalui fardh dan radd. Jika penerimanya beberapa orang dari satu jenis, misalnya tiga anak perempuan, seluruh harta dibagi rata kepada mereka. Jika beberapa jenis, seperti anak perempuan dan ibu pada pembuka, pertahankan perbandingan saham masing-masing jenis.
+Jika hanya satu orang yang berhak atas radd, ia menerima seluruh harta melalui fardh dan radd. Jika ada beberapa penerima dari jenis yang sama, misalnya tiga anak perempuan, seluruh harta dibagi rata di antara mereka. Jika penerimanya berbeda jenis, seperti anak perempuan dan ibu pada kasus pembuka, pertahankan perbandingan saham setiap jenis.
 
 Bagian anak perempuan berubah dari 1/2 menjadi 3/4 karena tambahan radd. Ini tidak berarti fardh anak perempuan berubah menjadi 3/4. Bedakan hak pasti awal dengan hasil akhir setelah sisa dikembalikan.
 
@@ -84,7 +84,7 @@ rujukan: R09-7
 
 ## Jika ada pasangan
 
-Suami atau istri mengambil fardh terlebih dahulu dan tidak ikut menerima tambahan. Harta yang tersisa barulah dibagi kepada penerima radd. Jangan mengecilkan penyebut seluruh saham dengan memasukkan saham pasangan bersama penerima radd.
+Suami atau istri menerima fardh lebih dahulu dan tidak mendapat tambahan radd. Setelah itu, sisa harta dibagi kepada penerima radd. Jangan mengecilkan penyebut seluruh saham dengan memasukkan saham pasangan bersama penerima radd.
 
 Misalnya, suami bersama anak perempuan dan cucu perempuan: suami tetap mendapat 1/4. Sisa 3/4 dibagi kepada anak perempuan dan cucu perempuan dengan perbandingan fardh 1/2:1/6, yaitu 3:1. Hasil akhirnya suami 4, anak perempuan 9, dan cucu perempuan 3 dari 16. Suami tidak mendapat tambahan, sedangkan kedua penerima radd membagi sisa menurut hak awalnya.
 
@@ -146,7 +146,7 @@ Jika tidak ada penerima berikutnya? -> sisa menuju baitul mal
 
 [[dzawil-arham]] adalah kerabat yang bukan pemilik fardh dan bukan ashabah; cara pembagiannya dibahas pada [[>12-1-dzawil-arham]]. Mereka diperiksa setelah hak radd selain pasangan. Karena itu, keberadaan satu anak perempuan yang menerima radd tidak membiarkan sisa langsung dibagikan kepada kerabat jauh.
 
-Kesalahan yang sering terjadi ialah membagi sisa rata kepada ibu dan anak perempuan, mengikutkan pasangan dalam radd, atau melakukan radd padahal ada ashabah. Tiga kesalahan itu dapat dicegah dengan memeriksa penerimanya sebelum melakukan aritmetika.
+Kesalahan yang sering terjadi adalah membagi sisa sama rata kepada ibu dan anak perempuan, mengikutkan pasangan dalam radd, atau melakukan radd ketika ada ashabah. Periksa siapa yang berhak sebelum mulai menghitung.
 
 ```tebak
 tanya: Jelaskan ke temanmu: apa beda 'aul dan radd, dilihat dari jumlah saham dan penyebut?

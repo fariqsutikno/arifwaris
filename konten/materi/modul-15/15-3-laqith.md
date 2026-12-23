@@ -37,9 +37,9 @@ Anak temuan (laqith) | merawat bukan sebab waris
 
 ## Bedakan merawat dengan sebab waris
 
-*Laqith* ialah anak temuan yang orang tuanya tidak diketahui dalam pembahasan ini. Ia dihukumi merdeka dan, jika ditemukan di negeri muslim, dihukumi muslim. Penemu tidak menjadi pemiliknya dan tidak memperoleh wala’ atas dirinya.
+*Laqith* adalah anak temuan yang orang tuanya tidak diketahui. Ia dihukumi merdeka dan, jika ditemukan di negeri muslim, dihukumi muslim. Penemu tidak menjadi pemiliknya dan tidak memperoleh wala’ atas dirinya.
 
-Hubungan merawat tidak menggantikan sebab waris seperti nasab, perkawinan, dan wala’. Karena itu, ketika orang tersebut wafat, jangan memasukkan penemunya ke daftar ahli waris hanya dengan alasan telah membiayainya.
+Perawatan tidak menggantikan sebab waris seperti nasab, perkawinan, dan wala’. Karena itu, penemu tidak masuk daftar ahli waris hanya karena pernah membiayai anak tersebut.
 
 ```ingat
 judul: Cara mengingat: sebab waris dalam pelajaran ini
@@ -86,7 +86,7 @@ rujukan: R13-14
 
 Jika seseorang mengaku sebagai ayahnya dan pengakuan itu memungkinkan serta memenuhi ketentuan penetapan nasab, nasab dapat ditetapkan dan timbul saling mewarisi. Pengakuan yang telah diterima mengubah fakta hubungan keluarga; bukan sekadar pilihan untuk menambah penerima.
 
-Jangan memindahkan ketentuan pengakuan ini begitu saja kepada anak zina. Sumber menyebut perbedaan keduanya. Jika fakta nasab masih belum jelas, selesaikan penetapannya lebih dahulu, lalu susun kembali ahli waris pada waktu wafat yang relevan.
+Jangan memindahkan ketentuan pengakuan ini begitu saja kepada anak zina karena hukum keduanya berbeda. Jika fakta nasab masih belum jelas, selesaikan penetapannya lebih dahulu, lalu susun kembali ahli waris pada waktu wafat yang relevan.
 
 ```cara-berpikir
 judul: Urutan memeriksa anak temuan yang wafat
@@ -126,21 +126,21 @@ harapan: ISTRI 1, ANAK_LK 7; ashl 8
 kode: K-15.3-1
 tingkat: dasar
 tanya: Apakah penemu mewarisi karena telah merawat laqith?
-* Tidak; penemuan bukan sebab waris | Tepat. Perhatikan syarat dan akibatnya pada penjelasan pelajaran ini.
+* Tidak; penemuan bukan sebab waris | Tepat. Merawat dan menemukan tidak termasuk sebab waris.
 - Ya, selalu sebagai ashabah | Belum tepat. Tidak ada hubungan ashabah hanya karena menemukan. Lihat [[#2]].
 - Ya, otomatis setengah harta | Belum tepat. Tidak ada bagian setengah untuk penemu. Lihat [[#3]].
-pembahasan: Tidak; penemuan bukan sebab waris. Keputusan mengikuti hubungan, keadaan, dan ketentuan yang telah dibedakan di atas.
+pembahasan: Penemuan dan pengasuhan bukan sebab waris, sehingga penemu tidak mewarisi laqith.
 rujukan: R13-14
 ```
 
 ```soal
 kode: K-15.3-2
 tingkat: dasar
-tanya: Jika laqith kelak mempunyai istri dan anak?
-* Periksa hak pasangan dan keturunannya | Tepat. Perhatikan syarat dan akibatnya pada penjelasan pelajaran ini.
+tanya: Bagaimana jika laqith kelak mempunyai istri dan anak?
+* Periksa hak pasangan dan keturunannya | Tepat. Pasangan dan keturunannya mewarisi seperti ahli waris biasa.
 - Seluruh harta tetap pasti ke baitul mal | Belum tepat. Pasangan dan keturunan tidak diabaikan. Lihat [[#2]].
 - Seluruh harta milik penemu | Belum tepat. Penemu tidak mempunyai hak waris karena penemuan. Lihat [[#3]].
-pembahasan: Periksa hak pasangan dan keturunannya. Keputusan mengikuti hubungan, keadaan, dan ketentuan yang telah dibedakan di atas.
+pembahasan: Status anak temuan tidak menghalangi hak pasangan dan keturunannya, sehingga mereka diperiksa lebih dahulu.
 rujukan: R13-14
 ```
 
@@ -159,7 +159,7 @@ rujukan: R13-14
 
 Penentuan status dan hubungan nasab mendahului penghitungan bagian. Jangan membentuk sebab waris hanya dari pengasuhan atau dugaan hubungan keluarga.
 
-- Tidak; penemuan bukan sebab waris.
-- Periksa hak pasangan dan keturunannya.
+- Penemu tidak mewarisi *laqith* karena menemukan dan merawat bukan sebab waris.
+- Pasangan dan keturunan *laqith* diperiksa lebih dahulu; jika tidak ada kerabat yang berhak, harta diarahkan ke baitul mal.
 
-Pertanyaan berikutnya dilanjutkan pada [[>15-4-fikih-dan-khi]].
+Pada pelajaran penutup, kita membandingkan fikih waris dengan KHI sebagai hukum positif di Indonesia pada [[>15-4-fikih-dan-khi]].

@@ -30,7 +30,7 @@ Orang hilang sebagai ahli waris
 
 ## Gambaran masalah
 
-Seorang pewaris meninggalkan ibu dan dua saudara laki-laki sebapak. Salah satu saudara hadir, yang lain hilang. Hak ibu dan saudara yang hadir berubah menurut hidup atau matinya saudara yang hilang.
+Seorang pewaris meninggalkan ibu dan dua saudara laki-laki sebapak. Satu saudara hadir dan satu lagi hilang. Bagian ibu dan saudara yang hadir bergantung pada apakah saudara yang hilang masih hidup saat pewaris wafat.
 
 ```tebak
 tanya: Pewaris meninggalkan ibu, satu saudara sebapak yang hadir, dan satu saudara sebapak yang hilang. Menurutmu, bagian ibu sama pada kedua kemungkinan (hilang hidup atau wafat)?
@@ -39,7 +39,7 @@ jawab: Tidak. Pada penyebut 12 ibu mendapat 2 bila yang hilang hidup, dan 4 bila
 
 ## Susun dua keadaan
 
-Buat satu taqdir mafqud hidup dan satu taqdir ia wafat sebelum pewaris. Hitung masing-masing melalui alur biasa dan samakan penyebut. Menurut Syafi’i, tiap ahli waris yang hadir diberi bagian yang paling sedikit, bukan bagian berdasarkan anggapan yang paling disukai keluarga.
+Buat dua taqdir: mafqud hidup dan mafqud wafat sebelum pewaris. Hitung masing-masing melalui alur biasa, lalu samakan penyebutnya. Menurut Syafi’i, setiap ahli waris yang hadir diberi bagian terkecil yang pasti, bukan bagian berdasarkan dugaan yang dipilih keluarga.
 
 | Taqdir, penyebut 12 | Ibu | Saudara hadir | Mafqud |
 |---|---|---|---|
@@ -47,7 +47,7 @@ Buat satu taqdir mafqud hidup dan satu taqdir ia wafat sebelum pewaris. Hitung m
 | Mafqud wafat lebih dahulu | 4 | 8 | 0 |
 | Dibayar sekarang | 2 | 5 | Ditahan |
 
-Dari 12 saham, 7 dibayar dan 5 ditahan. Jika mafqud satu-satunya ahli waris, seluruh harta ditahan. Orang yang gugur di salah satu taqdir menerima nol sekarang.
+Dari 12 saham, 7 dibayar dan 5 ditahan. Jika mafqud adalah satu-satunya ahli waris, seluruh harta ditahan. Orang yang gugur pada salah satu taqdir belum menerima pembayaran.
 
 ```dasar
 Ketentuan bagian ini mengikuti posisi Syafi’i dan rincian kaidah pada sumber pembahasan ini.
@@ -75,7 +75,7 @@ rujukan: R13-8, R13-18
 
 ## Bagian ditahan tidak selalu berakhir pada mafqud
 
-Jika terbukti hidup, bagian untuknya diserahkan kepadanya. Jika terbukti wafat sebelum pewaris, hitung ulang tanpa dirinya; pada contoh, ibu menerima tambahan 2 dan saudara yang hadir tambahan 3.
+Jika mafqud terbukti hidup, serahkan bagian yang menjadi haknya. Jika ia terbukti wafat sebelum pewaris, hitung ulang tanpa dirinya. Pada contoh ini, ibu mendapat tambahan 2 saham dan saudara yang hadir mendapat tambahan 3 saham.
 
 Jika ia wafat sesudah pewaris atau kemudian divonis mati, bagian yang memang untuk mafqud menjadi harta peninggalannya sendiri dan dibagi kepada ahli warisnya melalui munasakhat. Jika akhirnya kematiannya terbukti tetapi urutan wafat dengan pewaris tidak diketahui, masuk pembahasan gharqa. Jangan mengembalikan semuanya kepada ahli waris pewaris tanpa memeriksa urutannya.
 
@@ -94,7 +94,7 @@ Alasan | Ia ahli waris | Ia tidak ada saat pewaris wafat | Ia hidup saat pewaris
 
 Bagian mauquf yang bukan untuk mafqud dapat diselesaikan dengan perdamaian pihak yang berhak. Tanpa kesepakatan, bagian itu tetap ditahan sampai jelas atau ada vonis. Jika mafqud muncul hidup setelah vonis, ia menagih haknya dari pihak yang memegangnya.
 
-Pada contoh ibu dan dua saudara, seluruh 5 saham ditahan mempunyai hasil akhir yang perlu dicatat menurut taqdir. Menyimpan tabel kemungkinan menjaga agar pembayaran awal tidak dianggap sebagai pembagian akhir.
+Pada contoh ibu dan dua saudara, catat pembagian akhir 5 saham yang ditahan untuk setiap taqdir. Simpan tabel kemungkinan agar pembayaran awal tidak disalahpahami sebagai hasil akhir.
 
 ```dasar
 Ketentuan bagian ini mengikuti posisi Syafi’i dan rincian kaidah pada sumber pembahasan ini.
@@ -123,7 +123,7 @@ menyusul: Video 4 menit bernarasi: satu kotak harta dengan kotak "ditahan" untuk
 
 ## Perhatikan keputusan di Lab
 
-Buka contoh berikut untuk mengikuti penerapan kaidah pada satu susunan keluarga. Periksa hubungan setiap penerima dan tahap yang menentukan haknya sebelum membandingkan angka akhir. Contoh ini merupakan latihan penerapan, bukan penetapan fakta bagi keluarga pembaca.
+Buka contoh berikut di Lab. Periksa hubungan setiap penerima dan tahap yang menentukan haknya, lalu bandingkan hasil akhirnya. Contoh ini adalah latihan untuk satu susunan keluarga.
 
 ```kasus-berkas
 judul: Contoh penerapan Syafi’i
@@ -137,10 +137,10 @@ harapan: lihat berkas
 kode: K-14.2-1
 tingkat: dasar
 tanya: Pada contoh, pembayaran awal kepada saudara yang hadir?
-* 5/12 | Tepat. Perhatikan syarat dan akibatnya pada penjelasan pelajaran ini.
+* 5/12 | Tepat. Itulah bagian terkecil saudara yang hadir dari kedua taqdir.
 - 8/12 | Belum tepat. Delapan hanya aman jika mafqud terbukti wafat lebih dahulu. Lihat [[#2]].
 - Seluruh sisa sesudah ibu | Belum tepat. Hak mafqud harus tetap tersedia. Lihat [[#3]].
-pembahasan: 5/12. Keputusan mengikuti hubungan, keadaan, dan ketentuan yang telah dibedakan di atas.
+pembahasan: Saudara yang hadir mendapat 5/12 jika mafqud hidup dan 8/12 jika mafqud wafat lebih dahulu. Pembayaran awal memakai bagian terkecil, yaitu 5/12.
 rujukan: R13-8, R13-18
 ```
 
@@ -148,10 +148,10 @@ rujukan: R13-8, R13-18
 kode: K-14.2-2
 tingkat: dasar
 tanya: Jika mafqud wafat sesudah pewaris?
-* Bagiannya menjadi harta peninggalannya sendiri | Tepat. Perhatikan syarat dan akibatnya pada penjelasan pelajaran ini.
+* Bagiannya menjadi harta peninggalannya sendiri | Tepat. Ia hidup saat pewaris wafat dan sudah memperoleh hak.
 - Hapus dirinya dari pembagian pertama | Belum tepat. Ia hidup saat pewaris wafat sehingga mempunyai hak. Lihat [[#2]].
 - Berikan semuanya kepada saudara yang hadir | Belum tepat. Ahli waris mafqud harus ditentukan tersendiri. Lihat [[#3]].
-pembahasan: Bagiannya menjadi harta peninggalannya sendiri. Keputusan mengikuti hubungan, keadaan, dan ketentuan yang telah dibedakan di atas.
+pembahasan: Karena hidup saat pewaris wafat, mafqud memperoleh hak. Setelah ia wafat, hak itu diteruskan kepada ahli warisnya.
 rujukan: R13-8, R13-18
 ```
 
@@ -170,7 +170,7 @@ rujukan: R13-8, R13-18
 
 Hubungan keluarga, status yang belum pasti, dan urutan wafat harus diperiksa sebelum pembayaran akhir. Bagian yang ditahan diselesaikan menurut keadaan yang terbukti.
 
-- 5/12.
-- Bagiannya menjadi harta peninggalannya sendiri.
+- Dalam contoh, saudara yang hadir dibayar 5/12 sebagai bagian terkecil yang pasti.
+- Jika mafqud wafat sesudah pewaris, bagiannya menjadi harta peninggalannya sendiri.
 
 Pertanyaan berikutnya dilanjutkan pada [[>14-3-khuntsa-jihah]].

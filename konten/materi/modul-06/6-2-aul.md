@@ -19,9 +19,7 @@ hasil: penyebut yang sudah disesuaikan, yang siap diperiksa apakah masih memerlu
 
 ## Persoalan pada masa 'Umar
 
-Pada bagian ini, kita akan membahas *'aul*, yaitu keadaan ketika jumlah bagian para ahli waris melebihi harta
-yang tersedia. Untuk melihat persoalannya dengan jelas, perhatikan kasus yang pernah terjadi pada masa sahabat
-berikut.
+Dalam pembagian warisan, ada kalanya jumlah bagian para ahli waris melebihi harta yang tersedia. Keadaan ini disebut *'aul*. Untuk melihat persoalannya dengan jelas, perhatikan kasus yang pernah terjadi pada masa sahabat berikut.
 
 Seorang perempuan wafat dan meninggalkan suami serta dua saudari kandung, tanpa meninggalkan anak. Karena tidak
 ada anak, suami mendapat 1/2, sedangkan dua saudari kandung mendapat 2/3. Jika kedua bagian tersebut ditulis
@@ -109,15 +107,13 @@ salah satu dari ketiga kemungkinan tersebut.
 | Lebih besar | 'Ailah | **'Aul**: penyebut dinaikkan menjadi jumlah saham |
 | Lebih kecil, dan tidak ada ashabah | Naqishah | **Radd**: sisa harta dikembalikan ([[>6-3-radd]]) |
 
-Jika jumlah saham lebih kecil dan terdapat ashabah, penyebut tidak perlu disesuaikan karena ashabah akan
-mengambil sisa harta. Dengan demikian, 'aul hanya terjadi ketika bagian-bagian pasti sudah melebihi harta. Jika
-dalam keadaan tersebut terdapat ashabah, ia tidak mendapat bagian karena tidak ada sisa yang dapat diambil.
+Jika jumlah saham lebih kecil dan ada ashabah, penyebut tidak perlu disesuaikan karena ashabah akan mengambil sisa harta. Jadi, 'aul hanya terjadi ketika bagian-bagian pasti sudah melebihi harta. Jika dalam keadaan tersebut ada ashabah, ia tidak mendapat bagian karena tidak ada sisa yang dapat diambil.
 
 ```cara-berpikir
 judul: Pemeriksaan setelah penyebut bersama ditemukan
 Apakah jumlah saham bagian pasti sama dengan penyebut? -> harta sudah pas, lanjutkan ke pemeriksaan tashih
 Apakah jumlahnya lebih besar? -> terjadi 'aul: jumlah saham menjadi penyebut baru, dan ashabah (jika ada) tidak mendapat bagian
-Apakah jumlahnya lebih kecil dan terdapat ashabah? -> ashabah mengambil sisa harta
+Apakah jumlahnya lebih kecil dan ada ashabah? -> ashabah mengambil sisa harta
 Apakah jumlahnya lebih kecil dan tidak ada ashabah? -> terjadi radd
 Setelah 'aul, apakah angka penyebutnya termasuk yang mungkin terjadi? -> jika tidak, periksa kembali bagian setiap ahli waris
 ```
@@ -180,8 +176,7 @@ rujukan: R09-3, R09-4
 
 ### Ashl 24 hanya dapat naik menjadi 27
 
-Ashl 24 muncul karena ada bagian 1/8, yaitu bagian istri ketika almarhum mempunyai anak. Ashl ini hanya memiliki
-satu kemungkinan 'aul. Kasusnya dikenal dengan nama tersendiri ([[#5a]]).
+Ashl 24 muncul karena ada bagian 1/8, yaitu bagian istri ketika almarhum mempunyai anak. Ashl ini hanya punya satu kemungkinan 'aul. Kasusnya dikenal dengan nama tersendiri ([[#5a]]).
 
 ### Ashl 2, 3, 4, dan 8 tidak pernah mengalami 'aul
 
@@ -235,7 +230,7 @@ seperdelapan milik istri telah berubah menjadi sepersembilan. Sebagian riwayat m
 tersebut diajukan ketika beliau berada di atas mimbar. Karena itu, kasus ini dikenal sebagai al-Minbariyyah.
 
 ```dasar
-Fatwa 'Ali diriwayatkan oleh al-Baihaqi dan Ibnu Abi Syaibah tanpa menyebut mimbar. Keterangan tentang mimbar terdapat pada sebagian jalur riwayat dan disebutkan dalam Raudhah ath-Thalibin.
+Fatwa 'Ali diriwayatkan oleh al-Baihaqi dan Ibnu Abi Syaibah tanpa menyebut mimbar. Keterangan tentang mimbar ada pada sebagian jalur riwayat dan disebutkan dalam Raudhah ath-Thalibin.
 rujukan: R09-5
 ```
 

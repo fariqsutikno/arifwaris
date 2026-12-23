@@ -19,7 +19,7 @@ hasil: cara mewarisi setiap ahli waris, yang siap diisi besar bagiannya pada tah
 
 ## Satu kasus, empat orang
 
-Pelajaran sebelumnya berhenti pada daftar nama. Daftar itu belum memberi tahu berapa bagian setiap orang, karena satu hal masih belum dibedakan: ada ahli waris yang bagiannya sudah pasti, ada yang mengambil sisa, dan ada yang bisa keduanya. Untuk melihat bedanya, perhatikan kasus berikut.
+Pada pelajaran sebelumnya, kita menyusun daftar ahli waris. Daftar itu belum menunjukkan bagian setiap orang. Ada ahli waris yang menerima bagian pasti, ada yang mengambil sisa, dan ada yang bisa menerima keduanya. Perhatikan kasus berikut.
 
 Pak Salim wafat dan meninggalkan istri, seorang anak laki-laki, ayah, dan ibunya.
 
@@ -41,7 +41,7 @@ keterangan: AYAH mendapat 1/6, yaitu 4 dari 24 ([[#5]])
 keterangan: ANAK_LK tidak punya bagian pasti; ia mengambil sisa 13 dari 24 ([[#4]])
 ```
 
-Empat orang, tiga cara. Istri dan ibu menerima bagian yang besarnya sudah ditentukan, yaitu 1/8 dan 1/6. Anak laki-laki tidak disebut bagiannya dalam bentuk pecahan; ia menerima sisa harta setelah bagian yang lain diambil. Ayah dalam kasus ini menerima 1/6, tetapi dalam kasus lain ia masih menambah dari sisa ([[#5]]).
+Keempat orang itu mewarisi dengan tiga cara. Istri dan ibu menerima bagian yang sudah ditentukan, yaitu 1/8 dan 1/6. Anak laki-laki menerima sisa setelah bagian yang lain diambil. Dalam kasus ini ayah menerima 1/6, tetapi dalam kasus lain ia juga dapat menerima sisa ([[#5]]).
 
 Pertanyaan yang perlu dijawab sekarang: dari 25 ahli waris, siapa termasuk kelompok yang mana? Jawabannya dipakai pada tahap bagian, ketika besar bagian setiap orang mulai dihitung.
 
@@ -56,7 +56,7 @@ Cara mewarisi
   Bisa keduanya | kadang bagian pasti, kadang sisa, kadang dua-duanya -> #5
 ```
 
-Perbedaan ketiga kelompok itu, ditambah keadaan tersendiri tadi, dapat dilihat pada tabel berikut. Bedanya bukan besar bagian, melainkan cara menerimanya, dan itulah yang menentukan langkah perhitungan berikutnya.
+Tabel berikut menunjukkan ketiga kelompok dan keadaan tersendiri tadi. Perbedaannya terletak pada cara mereka menerima warisan. Cara itu menentukan langkah perhitungan berikutnya.
 
 | Cara mewarisi | Ahli waris |
 |---|---|
@@ -85,15 +85,15 @@ rujukan: R03-6
 
 ### Istilah yang dipakai
 
-Dua istilah perlu dikenalkan sebelum ketiga kelompok dibahas satu per satu. [[fardh]] berarti bagian yang besarnya sudah ditentukan, misalnya 1/2, 1/4, atau 1/6. Ahli waris yang mewarisi dengan cara ini disebut [[ashabul-furudh]].
+Sebelum membahas setiap kelompok, kenali dua istilah berikut. [[fardh]] berarti bagian yang besarnya sudah ditentukan, misalnya 1/2, 1/4, atau 1/6. Ahli waris yang mewarisi dengan cara ini disebut [[ashabul-furudh]].
 
-Istilah kedua adalah [[ashabah]], yaitu mewarisi tanpa bagian tertentu. Penerima sisa tidak diberi pecahan, melainkan mengambil harta yang tersisa setelah bagian pasti dibagikan. Karena itu, besar bagiannya baru diketahui setelah bagian pasti dihitung.
+Istilah kedua adalah [[ashabah]], yaitu mewarisi tanpa bagian tertentu. Penerima ashabah mengambil harta yang tersisa setelah bagian pasti dibagikan. Besar bagiannya baru diketahui setelah bagian pasti dihitung.
 
 ## Yang hanya menerima bagian pasti
 
 Kelompok pertama berisi lima ahli waris: suami, istri, ibu, nenek, serta saudara dan saudari seibu. Mereka selalu menerima bagian yang besarnya sudah ditentukan, dan tidak pernah mengambil sisa harta. Istri pada [[#1|kasus di awal]] termasuk kelompok ini, dengan bagian 1/8.
 
-Susunan keluarga yang berbeda tidak mengubah kelompok ini, tetapi mengubah besar bagiannya. Istri mendapat 1/4 bila almarhum tidak meninggalkan anak, dan 1/8 bila ada anak. Ibu mendapat 1/3 atau 1/6, bergantung pada keadaan yang dibahas pada [[>3-2-orang-tua-kakek-nenek]]. Perubahan besar bagian itu tidak mengubah caranya: keduanya tetap penerima bagian pasti.
+Perubahan susunan keluarga dapat mengubah besar bagian mereka, tetapi cara mereka mewarisi tetap sama. Istri mendapat 1/4 bila almarhum tidak meninggalkan anak, dan 1/8 bila ada anak. Ibu mendapat 1/3 atau 1/6, bergantung pada keadaan yang dibahas pada [[>3-2-orang-tua-kakek-nenek]]. Perubahan besar bagian itu tidak mengubah caranya: keduanya tetap penerima bagian pasti.
 
 Perhatikan pula bahwa suami termasuk kelompok ini. Ia tidak pernah mengambil sisa, sama seperti saudara seibu, walaupun keduanya laki-laki ([[#6]]).
 
@@ -171,7 +171,7 @@ rujukan: R14-4, R14-5
 
 ## Cara memeriksa saat menghitung
 
-Ketiga cara itu diperiksa dengan urutan pertanyaan berikut. Urutan yang sama dipakai pada tahap bagian di Lab, sehingga hasil pemeriksaanmu dapat dicocokkan di sana.
+Gunakan pertanyaan berikut untuk memeriksa cara setiap orang mewarisi. Lab memakai urutan yang sama pada tahap bagian, sehingga kamu dapat mencocokkan hasilnya.
 
 ```cara-berpikir
 judul: Urutan menentukan cara mewarisi

@@ -19,16 +19,16 @@ hasil: keputusan mengenai penerima, bagian yang pasti, dan hal yang perlu disele
 
 ## Gambaran masalah
 
-Pak Hasan hanya meninggalkan seorang cucu dari anak perempuan. Cucu ini bukan cucu dari anak laki-laki yang telah dibahas dalam daftar ahli waris. Apakah ketiadaan ahli waris biasa membuatnya tidak mendapat apa pun?
+Pak Hasan wafat dan hanya meninggalkan seorang cucu dari anak perempuannya. Cucu ini berbeda dari cucu melalui anak laki-laki yang sudah kita temui dalam daftar ahli waris. Apakah ia tetap dapat mewarisi?
 
 ```tebak
 tanya: Pak Hasan hanya meninggalkan seorang cucu dari anak perempuan. Menurutmu, apakah cucu itu tidak mendapat apa pun karena bukan ahli waris biasa?
-jawab: Belum tentu. Ia dapat memperoleh seluruh harta bila syarat pewarisan dzawil arham terpenuhi; lihat bagian 3 dan 4.
+jawab: Ia dapat memperoleh seluruh harta jika syarat pewarisan dzawil arham terpenuhi. Syaratnya dibahas di bagian berikut.
 ```
 
 ## Kerabat di luar pemilik bagian pasti dan ashabah
 
-[[dzawil-arham|Dzawil arham]] adalah kerabat yang tidak mempunyai bagian pasti dan bukan [[ashabah]]. Termasuk di dalamnya anak laki-laki maupun perempuan dari anak perempuan, anak-anak saudari, anak perempuan saudara laki-laki, anak perempuan paman, dan anak-anak saudara seibu.
+[[dzawil-arham|Dzawil arham]] adalah kerabat yang tidak memiliki bagian pasti dan bukan [[ashabah]]. Contohnya anak laki-laki atau perempuan dari anak perempuan, anak-anak saudari, anak perempuan saudara laki-laki, anak perempuan paman, dan anak-anak saudara seibu.
 
 
 ```ayat
@@ -63,7 +63,7 @@ Garis keturunan | **Anak laki-laki dan perempuan dari anak perempuan** | **Cucu 
 Garis saudara | **Anak-anak saudari**, anak perempuan saudara laki-laki, anak-anak saudara seibu | **Saudara seibu sendiri**, ahli waris bagian pasti
 ```
 
-Dari garis atas, contohnya ayah dari ibu dan nenek yang jalurnya melewati kakek tersebut. Dari garis samping, contohnya bibi dari ayah, paman dan bibi dari ibu, serta paman seibu. Keturunan melalui mereka juga masuk pembahasan ini. Saudara seibu sendiri berbeda: ia ahli waris bagian pasti, bukan dzawil arham.
+Dari garis atas, contohnya ayah dari ibu dan nenek yang jalurnya melalui kakek tersebut. Dari garis samping, contohnya bibi dari ayah, paman dan bibi dari ibu, serta paman seibu. Keturunan mereka juga termasuk dalam pembahasan ini. Saudara seibu berbeda: ia penerima bagian pasti, bukan dzawil arham.
 
 ```dasar
 Ketentuan bagian ini mengikuti posisi Syafi’i dan rincian kaidah pada sumber pembahasan ini.
@@ -75,9 +75,9 @@ rujukan: R14-4, R14-5
 
 ```tebak
 tanya: Pewaris tidak meninggalkan anak laki-laki. Menurutmu, cukupkah itu untuk membuka pembagian dzawil arham?
-jawab: Belum. Seluruh daftar ahli waris diperiksa: baitul mal, ashabah, dan penerima radd.
+jawab: Belum. Kita masih perlu memeriksa keadaan baitul mal, serta apakah ada ashabah atau penerima radd.
 ```
-Menurut madzhab Syafi’i, dzawil arham mewarisi ketika baitul mal tidak teratur, tidak ada ashabah, dan tidak ada pemilik bagian pasti yang menerima [[radd]]. Pasangan merupakan pengecualian: suami atau istri boleh hadir bersama dzawil arham, sebab pasangan tidak menerima radd.
+Menurut madzhab Syafi’i, dzawil arham mewarisi jika baitul mal tidak teratur, tidak ada ashabah, dan tidak ada pemilik bagian pasti yang menerima [[radd]]. Suami atau istri tetap boleh hadir bersama dzawil arham karena pasangan tidak menerima radd.
 
 
 ```ingat
@@ -88,7 +88,7 @@ judul: Cara mengingat: tiga syarat
 penutup: Pasangan **boleh hadir** bersama dzawil arham.
 ```
 
-Jika baitul mal tegak dengan pengelolaan yang semestinya, harta diarahkan ke baitul mal sesuai ketentuan madzhab. Karena itu, kalimat “tidak ada anak laki-laki” saja belum cukup untuk membuka pembagian dzawil arham. Seluruh daftar ahli waris perlu diperiksa.
+Jika baitul mal tegak dan dikelola sebagaimana mestinya, harta disalurkan ke baitul mal sesuai ketentuan madzhab. Tidak adanya anak laki-laki saja belum cukup untuk membagikan harta kepada dzawil arham. Periksa seluruh daftar ahli waris dahulu.
 
 ```dasar
 Ketentuan bagian ini mengikuti posisi Syafi’i dan rincian kaidah pada sumber pembahasan ini.
@@ -97,7 +97,7 @@ rujukan: R14-4, R14-5
 
 ## Kembali kepada cucu Pak Hasan
 
-Jika syarat pewarisan dzawil arham terpenuhi dan cucu itu satu-satunya kerabat yang berhak, ia memperoleh seluruh harta. Perantaranya ialah anak perempuan pewaris. Bagian pasti perantara dilengkapi dengan radd; jangan berhenti pada setengah harta. Jika ada ibu pewaris yang menerima radd, pembahasan dzawil arham belum dibuka.
+Jika syarat pewarisan dzawil arham terpenuhi dan cucu itu satu-satunya kerabat yang berhak, ia menerima seluruh harta. Perantaranya adalah anak perempuan pewaris. Bagian pasti perantara dilengkapi dengan radd, sehingga tidak berhenti pada setengah harta. Namun, jika ada ibu pewaris yang menerima radd, pembagian kepada dzawil arham belum dilakukan.
 
 ```dasar
 Ketentuan bagian ini mengikuti posisi Syafi’i dan rincian kaidah pada sumber pembahasan ini.
@@ -106,7 +106,7 @@ rujukan: R14-4, R14-5
 
 ## Perhatikan keputusan di Lab
 
-Buka contoh berikut untuk mengikuti penerapan kaidah pada satu susunan keluarga. Periksa hubungan setiap penerima dan tahap yang menentukan haknya sebelum membandingkan angka akhir. Contoh ini merupakan latihan penerapan, bukan penetapan fakta bagi keluarga pembaca.
+Buka contoh berikut di Lab. Periksa hubungan setiap penerima dan tahap yang menentukan haknya, lalu bandingkan hasil akhirnya. Contoh ini adalah latihan untuk satu susunan keluarga.
 
 ```kasus-berkas
 judul: Contoh penerapan Syafi’i
@@ -130,10 +130,10 @@ menyusul: Video 4 menit bernarasi: pohon keluarga dengan cucu dari anak perempua
 kode: K-12.1-1
 tingkat: dasar
 tanya: Kapan dzawil arham dapat dibagi menurut posisi Syafi’i yang dibahas?
-* Baitul mal tidak teratur, tanpa ashabah dan tanpa penerima radd selain pasangan | Tepat. Perhatikan syarat dan akibatnya pada penjelasan pelajaran ini.
+* Baitul mal tidak teratur, tanpa ashabah dan tanpa penerima radd selain pasangan | Tepat. Pasangan tetap boleh hadir karena tidak menerima radd.
 - Cukup tidak ada anak laki-laki | Belum tepat. Masih perlu memeriksa ahli waris lain. Lihat [[#2]].
 - Selalu, sekalipun ada ibu penerima radd | Belum tepat. Penerima radd didahulukan. Lihat [[#3]].
-pembahasan: Baitul mal tidak teratur, tanpa ashabah dan tanpa penerima radd selain pasangan. Keputusan mengikuti hubungan, keadaan, dan ketentuan yang telah dibedakan di atas.
+pembahasan: Periksa keadaan baitul mal, ashabah, dan penerima radd. Suami atau istri dapat hadir bersama dzawil arham karena pasangan tidak menerima radd.
 rujukan: R14-4, R14-5
 ```
 
@@ -141,10 +141,10 @@ rujukan: R14-4, R14-5
 kode: K-12.1-2
 tingkat: dasar
 tanya: Apakah anak dari anak perempuan sama dengan cucu dari anak laki-laki?
-* Tidak; yang pertama termasuk dzawil arham | Tepat. Perhatikan syarat dan akibatnya pada penjelasan pelajaran ini.
+* Tidak; yang pertama termasuk dzawil arham | Tepat. Jalur melalui anak perempuan dan anak laki-laki memiliki kedudukan berbeda.
 - Ya, keduanya selalu mendapat bagian cucu | Belum tepat. Jalur nasab menentukan kelompoknya. Lihat [[#2]].
 - Tidak; yang pertama tak pernah mendapat harta | Belum tepat. Ia bisa mewarisi jika syaratnya terpenuhi. Lihat [[#3]].
-pembahasan: Tidak; yang pertama termasuk dzawil arham. Keputusan mengikuti hubungan, keadaan, dan ketentuan yang telah dibedakan di atas.
+pembahasan: Anak dari anak perempuan termasuk dzawil arham. Cucu dari anak laki-laki termasuk dalam daftar ahli waris yang dibahas sebelumnya.
 rujukan: R14-4, R14-5
 ```
 
@@ -155,7 +155,7 @@ tanya: Seorang perempuan wafat meninggalkan suami dan anak laki-laki dari anak p
 * Tidak, pasangan boleh hadir bersama dzawil arham | Tepat. Pasangan tidak menerima radd.
 - Ya, harus tidak ada ahli waris sama sekali | Belum tepat. Pasangan merupakan pengecualian ([[#3]]).
 - Ya, pasangan menjadi penerima radd | Belum tepat. Pasangan tidak menerima radd ([[#3]]).
-pembahasan: Pasangan merupakan pengecualian dalam syarat ini.
+pembahasan: Pasangan dapat hadir bersama dzawil arham karena pasangan tidak menerima radd.
 rujukan: R14-4
 ```
 
@@ -166,15 +166,15 @@ tanya: Temanmu berkata, "Pewaris tidak punya anak laki-laki, jadi cucu dari anak
 - Benar, hanya itu syaratnya | Belum tepat. Masih ada syarat lain ([[#3]]).
 * Keliru: baitul mal, ashabah, dan penerima radd harus diperiksa dahulu | Tepat. Ibu penerima radd, misalnya, mendahului dzawil arham.
 - Keliru: dzawil arham tidak pernah mewarisi menurut Syafi’i | Belum tepat. Mereka mewarisi bila syaratnya terpenuhi ([[#4]]).
-pembahasan: Kalimat "tidak ada anak laki-laki" saja belum cukup.
+pembahasan: Tidak adanya anak laki-laki belum cukup. Periksa juga keadaan baitul mal, keberadaan ashabah, dan penerima radd.
 rujukan: R14-4
 ```
 
 ## Ringkasnya
 
-Dzawil arham memerlukan pemeriksaan syarat pewarisan, jalur perantara, dan urutan pendahuluan sebelum bagiannya dapat dibagikan.
+Sebelum membagikan harta kepada dzawil arham, periksa syarat pewarisannya dan kerabat lain yang lebih dahulu berhak.
 
-- Baitul mal tidak teratur, tanpa ashabah dan tanpa penerima radd selain pasangan.
-- Tidak; yang pertama termasuk dzawil arham.
+- Menurut posisi Syafi’i yang dibahas, dzawil arham mewarisi ketika baitul mal tidak teratur serta tidak ada ashabah atau penerima radd selain pasangan.
+- Anak dari anak perempuan termasuk dzawil arham; cucu dari anak laki-laki termasuk dalam daftar ahli waris yang dibahas sebelumnya.
 
 Pertanyaan berikutnya dilanjutkan pada [[>12-2-tanzil]].

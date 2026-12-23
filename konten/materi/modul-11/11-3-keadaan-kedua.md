@@ -47,7 +47,7 @@ Keadaan kedua | satu jami'ah bersama -> #1
   Hasil | saham akhir setiap kelompok -> #4
 ```
 
-Keadaan kedua bukan sekadar beberapa ahli waris wafat. Kelompok ahli waris setiap mayit berikutnya tidak saling mewarisi dari mayit pertama maupun mayit lain yang sedang diteruskan bagiannya, dan ada lebih dari satu mayit berikutnya seperti itu. Pada M8, para penerima akhir dalam tiap kelompok adalah orang berbeda; ibu anak pertama tidak disamakan dengan ibu anak kedua hanya karena sebutannya sama.
+Keadaan kedua memiliki dua syarat. Ada lebih dari satu mayit berikutnya, dan kelompok ahli waris masing-masing sepenuhnya terpisah: mereka tidak saling mewarisi dari mayit pertama maupun mayit lain yang bagiannya sedang diteruskan. Pada M8, penerima akhir setiap kelompok adalah orang yang berbeda. Ibu anak pertama tidak disamakan dengan ibu anak kedua hanya karena sebutannya sama.
 
 Jika hanya satu mayit kedua mempunyai kelompok ahli waris baru, pakai keadaan ketiga sebagai gabungan dua masalah. Jika seorang penerima lama juga mewarisi mayit berikutnya, kelompok tidak sepenuhnya terpisah; periksa [[>11-4-keadaan-ketiga]].
 
@@ -58,7 +58,7 @@ rujukan: R12-2
 
 ## Menentukan satu pengali bersama
 
-Untuk setiap mayit berikutnya, bandingkan sahamnya dari masalah pertama dengan penyebut akhir masalahnya sendiri. Bila habis dibagi, cukup catat kebutuhan pengali 1. Bila memiliki faktor bersama, gunakan [[wafq]] penyebut dan wafq saham. Bila [[tabayun]], gunakan penyebut penuh dan saham penuh.
+Untuk setiap mayit berikutnya, bandingkan sahamnya dari masalah pertama dengan penyebut akhir masalahnya sendiri. Jika saham habis dibagi penyebut, catat kebutuhan pengali 1. Jika keduanya memiliki faktor bersama, gunakan [[wafq]] penyebut dan wafq saham. Jika [[tabayun]], gunakan penyebut dan saham penuh.
 
 
 ```matriks
@@ -67,7 +67,7 @@ Cabang | inqisam | tawafuq | tabayun
 Kebutuhan pengali | cukup 1 | wafq penyebut dan wafq saham | penyebut penuh dan saham penuh
 ```
 
-Gabungkan kebutuhan pengali seluruh masalah dengan empat hubungan bilangan pada [[>7-1-empat-hubungan-bilangan]]. Hasilnya satu *juz'* bersama. [[jamiah|Jami'ah]] adalah penyebut pertama dikalikan juz' bersama. Pengali tiap masalah berikutnya ialah juz' bersama dibagi wafq penyebutnya, lalu dikalikan wafq sahamnya.
+Gabungkan kebutuhan pengali semua masalah dengan empat hubungan bilangan pada [[>7-1-empat-hubungan-bilangan]]. Hasilnya adalah satu *juz'* bersama. Kalikan penyebut pertama dengan juz' bersama untuk memperoleh [[jamiah|jami'ah]]. Untuk memperoleh pengali setiap masalah berikutnya, bagi juz' bersama dengan wafq penyebutnya, lalu kalikan dengan wafq sahamnya.
 
 
 ```tebak
@@ -90,7 +90,7 @@ Pada M8, kebutuhan pengali empat masalah adalah 3, 3, 8, dan 1. Pengali bersama 
 | Istri paman | 15 |
 | Anak laki-laki paman | 105 |
 
-Jumlahnya 576. Setiap baris menunjukkan bagian dari harta pewaris pertama yang sampai melalui orang yang wafat berikutnya. Baris itu tidak menyatakan seluruh harta pribadi orang kedua telah dibagi.
+Jumlah sahamnya 576. Setiap baris menunjukkan bagian harta pewaris pertama yang diteruskan melalui orang yang wafat berikutnya. Tabel ini tidak menunjukkan pembagian seluruh harta pribadi mayit kedua.
 
 ```dasar
 Kasus M8 dalam Lahim memberi jami'ah 576. Saham akhir setiap kelompok diperoleh dari saham masalahnya dikalikan pengali yang sesuai.
@@ -115,7 +115,7 @@ judul: Cara mengingat: tiga langkah
 penutup: Gabungan memakai **hubungan bilangan**, bukan penjumlahan.
 ```
 
-Cara umum yang bertahap juga memberi hasil sama setelah diringkas. Keuntungan cara khusus keadaan kedua adalah satu jami'ah bersama; kaidah waris pada setiap kematian tetap harus ditetapkan lengkap.
+Cara umum yang bertahap juga memberi hasil sama setelah diringkas. Cara khusus keadaan kedua memakai satu jami'ah bersama. Walaupun begitu, kaidah waris untuk setiap kematian tetap harus ditentukan lengkap.
 
 
 ```tebak

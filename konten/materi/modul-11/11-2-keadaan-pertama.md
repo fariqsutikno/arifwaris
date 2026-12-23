@@ -26,7 +26,7 @@ jawab: Masing-masing sepertiga. Hak anak yang wafat tidak hilang, hanya diterusk
 ```
 Empat anak laki-laki semula menerima sama rata dari ayahnya. Setelah satu anak wafat dan hanya meninggalkan tiga saudaranya, setiap anak yang bertahan menerima bagian langsung dari ayah dan tambahan dari saudaranya. Hasilnya sama dengan membagi harta ayah menjadi tiga bagian sama.
 
-Peringkasan ini tidak berarti orang yang wafat kedua tidak pernah mempunyai hak. Ia hanya tidak perlu ditampilkan dalam tabel akhir karena pemindahan hak menghasilkan nisbah yang sama. Syaratnya harus diperiksa; jangan menghapus setiap ahli waris yang wafat begitu saja.
+Peringkasan ini tidak menghapus hak orang yang wafat kedua. Namanya tidak perlu ditampilkan dalam tabel akhir karena setelah haknya diteruskan, perbandingan bagian tetap sama. Syarat ini harus diperiksa sebelum nama ahli waris yang wafat dihilangkan dari tabel akhir.
 
 ## Dua syarat utama
 
@@ -40,7 +40,7 @@ Keadaan pertama | cukup dibagi sekali -> #2
   Kasus M7 | aul tidak harus sama dengan saham mayit kedua -> #4
 ```
 
-Keadaan pertama dalam [[munasakhat]] mensyaratkan ahli waris mayit kedua adalah **seluruh sisa** ahli waris mayit pertama, dan nisbah bagian mereka **tidak berubah**. Jika hanya sebagian yang menerima, gunakan keadaan ketiga. Jika semuanya menerima tetapi perbandingan berubah, gunakan keadaan ketiga juga.
+Keadaan pertama dalam [[munasakhat]] memiliki dua syarat. Ahli waris mayit kedua harus merupakan **seluruh sisa** ahli waris mayit pertama, dan nisbah bagian mereka harus **tetap sama**. Jika hanya sebagian yang menerima, atau perbandingannya berubah, gunakan keadaan ketiga.
 
 ```matriks
 kolom: Nisbah tetap | Nisbah berubah
@@ -73,7 +73,7 @@ rujukan: R12-2, R12-3
 | Fardh dan ta'shib | Ada gabungan bagian pasti dan sisa; keduanya tidak mengubah nisbah akhir |
 | Fardh saja | Semua penerima berdasarkan bagian pasti; perhatikan pengecualian tentang aul |
 
-*Ta'shib* berarti cara menerima sebagai [[ashabah]]. Yang dinilai bukan semata nama cara menerima, melainkan kesamaan nisbah akhir. Perubahan dari fardh menjadi ashabah tidak otomatis menggagalkan peringkasan bila persyaratannya tetap terpenuhi.
+*Ta'shib* berarti menerima sebagai [[ashabah]]. Yang diperiksa adalah kesamaan nisbah akhir, bukan hanya nama cara mewarisinya. Perubahan dari fardh menjadi ashabah tidak otomatis menggagalkan peringkasan jika syaratnya tetap terpenuhi.
 
 ## Kasus M7: jangan membuat syarat aul terlalu mutlak
 
@@ -108,7 +108,7 @@ Apakah bentuknya hanya fardh? -> jangan memutlakkan kesamaan kenaikan aul; perik
 Apakah hasil langsung sama dengan gabungan yang diringkas? -> pembagian langsung dapat dipakai sebagai penyajian ringkas
 ```
 
-Kesalahan yang sering terjadi adalah memeriksa daftar nama tetapi melewati nisbah. Kesalahan lain justru menolak M7 karena kenaikan aul tidak sama dengan saham mayit kedua. Keduanya dihindari dengan menilai pemindahan hak sampai hasil akhirnya.
+Jangan hanya memeriksa daftar nama dan melewatkan nisbahnya. Jangan pula langsung menolak M7 karena kenaikan aul berbeda dari saham mayit kedua. Periksa pemindahan hak sampai hasil akhirnya.
 
 
 ```tebak

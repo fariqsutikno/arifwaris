@@ -27,18 +27,18 @@ Menahan bagian | memisahkan yang pasti dari yang belum pasti
 
 ## Gambaran masalah
 
-Bu Aminah wafat ketika seorang ahli warisnya hilang. Memberikan seluruh harta kepada yang hadir dapat mengambil hak orang yang ternyata masih hidup. Menahan seluruh harta pun belum tentu diperlukan.
+Bu Aminah wafat ketika salah satu ahli warisnya hilang. Jika seluruh harta langsung dibagikan kepada yang hadir, hak orang yang hilang bisa ikut terambil apabila ia ternyata masih hidup. Namun, belum tentu seluruh harta harus ditahan.
 
 ```tebak
 tanya: Salah satu ahli waris Bu Aminah hilang. Menurutmu, amankah seluruh harta langsung dibagi kepada yang hadir?
-jawab: Tidak aman. Kalau yang hilang ternyata hidup, hartanya ikut terambil. Tetapi menahan seluruh harta juga belum tentu perlu; kita akan lihat caranya di [[#3]].
+jawab: Tidak. Jika orang yang hilang ternyata hidup, haknya bisa ikut terbagi. Namun, seluruh harta juga belum tentu harus ditahan. Lihat caranya di [[#3]].
 ```
 
 ## Pisahkan kemungkinan dari kepastian
 
-*Taqdir* adalah penyusunan masalah untuk setiap kemungkinan status yang memengaruhi pembagian. [[mauquf|Mauquf]] ialah bagian yang ditahan karena belum pasti penerimanya. Taqdir bukan dugaan tentang kemungkinan yang paling besar; semua kemungkinan relevan harus mendapat tempat.
+*Taqdir* adalah penyusunan pembagian untuk setiap kemungkinan status yang memengaruhi hasil. [[mauquf|Mauquf]] adalah bagian yang ditahan karena penerimanya belum pasti. Taqdir tidak hanya memakai kemungkinan yang dianggap paling besar; semua kemungkinan yang relevan harus diperiksa.
 
-Pada setiap kemungkinan, jalankan alur biasa: tentukan ahli waris, penghalang, hajb, bagian, penyebut, penyesuaian, dan tashih. Setelah hasilnya sebanding pada satu penyebut, bandingkan hak orang yang sama antarkemungkinan.
+Untuk setiap kemungkinan, jalankan alur pembagian seperti biasa. Tentukan ahli waris, penghalang, hajb, bagian, penyebut, penyesuaian, dan tashih. Samakan penyebut hasilnya, lalu bandingkan hak setiap orang pada semua kemungkinan.
 
 ```dasar
 Ketentuan bagian ini mengikuti posisi Syafi’i dan rincian kaidah pada sumber pembahasan ini.
@@ -55,7 +55,7 @@ penutup: Taqdir bukan menebak kemungkinan terbesar: **semua kemungkinan yang rel
 
 ## Berikan bagian terkecil kepada setiap orang
 
-Menurut prinsip Syafi’i, setiap pihak diberi bagian terkecil yang pasti menjadi haknya. Orang yang gugur pada satu kemungkinan belum diberi apa pun. Jumlah bagian terkecil tiap orang tidak harus menghabiskan harta; sisanya memang ditahan.
+Menurut prinsip Syafi’i, setiap orang diberi bagian terkecil yang pasti menjadi haknya. Jika seseorang gugur pada salah satu kemungkinan, ia belum menerima apa pun. Bagian yang dibayarkan belum tentu menghabiskan harta. Sisanya ditahan.
 
 Misalnya ibu, saudara laki-laki sebapak yang hadir, dan saudara laki-laki sebapak yang hilang. Pada penyebut 12, bagian pasti ibu 2 dan saudara yang hadir 5; sisanya 5 ditahan. Jika yang hilang hidup, 5 itu menjadi haknya. Jika ia wafat sebelum pewaris, tambahan ibu 2 dan saudara yang hadir 3 diambil dari bagian yang ditahan. Keadaan orang hilang dibahas pada [[>14-2-mafqud-ahli-waris]].
 
@@ -77,9 +77,9 @@ rujukan: R13-4
 
 ## Selesaikan setelah status menjadi jelas
 
-Ketika bukti atau putusan membuat status jelas, hitung hak akhir pada keadaan yang terbukti. Kurangi bagian yang sudah diterima masing-masing; selisihnya dibayar dari harta yang ditahan. Jangan membagi ulang seolah pembayaran pertama belum pernah ada.
+Setelah statusnya jelas melalui bukti atau putusan, hitung hak akhir berdasarkan keadaan yang terbukti. Kurangi hak setiap orang dengan bagian yang sudah diterimanya. Bayar kekurangannya dari harta yang ditahan; jangan abaikan pembayaran sebelumnya.
 
-Perdamaian dapat menjadi jalan penyelesaian bagian yang masih diperselisihkan sesuai ketentuan kasusnya. Menahan harta tidak menghapus hak: catatan jumlah yang sudah dibayar dan jumlah yang masih ditahan perlu dipertahankan.
+Bagian yang masih diperselisihkan dapat diselesaikan melalui perdamaian sesuai ketentuan kasusnya. Menahan harta tidak menghapus hak. Simpan catatan jumlah yang sudah dibayar dan yang masih ditahan.
 
 ```dasar
 Ketentuan bagian ini mengikuti posisi Syafi’i dan rincian kaidah pada sumber pembahasan ini.
@@ -106,7 +106,7 @@ menyusul: Video 4 menit bernarasi: satu kotak harta, dua taqdir berdampingan, ba
 
 ## Perhatikan keputusan di Lab
 
-Buka contoh berikut untuk mengikuti penerapan kaidah pada satu susunan keluarga. Periksa hubungan setiap penerima dan tahap yang menentukan haknya sebelum membandingkan angka akhir. Contoh ini merupakan latihan penerapan, bukan penetapan fakta bagi keluarga pembaca.
+Buka contoh berikut di Lab. Periksa hubungan setiap penerima dan tahap yang menentukan haknya, lalu bandingkan hasil akhirnya. Contoh ini adalah latihan untuk satu susunan keluarga.
 
 ```kasus-berkas
 judul: Contoh penerapan Syafi’i
@@ -120,10 +120,10 @@ harapan: lihat berkas
 kode: K-13.1-1
 tingkat: dasar
 tanya: Apa yang dipakai untuk pembayaran awal?
-* Bagian terkecil yang pasti bagi setiap orang | Tepat. Perhatikan syarat dan akibatnya pada penjelasan pelajaran ini.
+* Bagian terkecil yang pasti bagi setiap orang | Tepat. Sisanya ditahan sampai keadaan yang sebenarnya jelas.
 - Kemungkinan yang paling mungkin terjadi | Belum tepat. Taqdir membandingkan hak, bukan peluang. Lihat [[#2]].
 - Rata-rata semua kemungkinan | Belum tepat. Posisi Syafi’i memakai bagian yakin, bukan rata-rata. Lihat [[#3]].
-pembahasan: Bagian terkecil yang pasti bagi setiap orang. Keputusan mengikuti hubungan, keadaan, dan ketentuan yang telah dibedakan di atas.
+pembahasan: Bandingkan hak setiap orang pada semua kemungkinan. Bagian terkecil yang pasti dapat dibayar, sedangkan sisanya ditahan.
 rujukan: R13-4, R13-8, R13-9
 ```
 
@@ -131,10 +131,10 @@ rujukan: R13-4, R13-8, R13-9
 kode: K-13.1-2
 tingkat: dasar
 tanya: Orang gugur pada satu kemungkinan menerima berapa sekarang?
-* Nol; bagiannya belum pasti | Tepat. Perhatikan syarat dan akibatnya pada penjelasan pelajaran ini.
+* Nol; bagiannya belum pasti | Tepat. Karena ia gugur pada salah satu kemungkinan, belum ada bagian yang pasti untuk dibayarkan.
 - Bagian terbesarnya | Belum tepat. Itu dapat mengambil hak pihak lain. Lihat [[#2]].
 - Selalu separuh | Belum tepat. Tidak ada kaidah separuh untuk semua kasus. Lihat [[#3]].
-pembahasan: Nol; bagiannya belum pasti. Keputusan mengikuti hubungan, keadaan, dan ketentuan yang telah dibedakan di atas.
+pembahasan: Orang yang gugur pada satu kemungkinan belum mendapat pembayaran karena haknya belum pasti.
 rujukan: R13-4, R13-8, R13-9
 ```
 

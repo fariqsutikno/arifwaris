@@ -33,7 +33,7 @@ berkas: 11-1-munasakhat-dasar.waris.json
 harapan: lihat berkas
 ```
 
-Hak anak yang wafat tidak dibatalkan. Bagiannya diteruskan kepada ahli warisnya. Peristiwa ini disebut [[munasakhat]]: ada ahli waris yang wafat sebelum tirkah mayit pertama dibagi. Pada contoh sederhana ini, hasil akhirnya dapat diringkas menjadi pembagian langsung kepada tiga anak yang masih hidup.
+Hak anak yang wafat tidak hilang. Bagiannya diteruskan kepada ahli warisnya. Peristiwa ketika ahli waris wafat sebelum tirkah mayit pertama dibagi disebut [[munasakhat]]. Dalam contoh ini, hasil akhirnya dapat diringkas menjadi pembagian langsung kepada tiga anak yang masih hidup.
 
 ```dasar
 Raudhah ath-Thalibin membahas munasakhat sebagai penghitungan ketika ahli waris wafat sebelum pembagian. Haknya diteruskan melalui pembagian untuk ahli warisnya sendiri.
@@ -51,9 +51,9 @@ Munasakhat | ahli waris wafat sebelum tirkah dibagi -> #1
   Setiap kematian | alur pembagian diulang -> #2
 ```
 
-Mayit kedua mempunyai susunan ahli waris sendiri. Orang yang menjadi istri mayit pertama bisa menjadi ibu mayit kedua, atau sama sekali tidak mempunyai hubungan waris dengannya. Karena itu, jangan menyalin kunci hubungan dari tabel pertama ke tabel kedua.
+Mayit kedua memiliki susunan ahli waris sendiri. Misalnya, istri mayit pertama dapat menjadi ibu mayit kedua atau tidak memiliki hubungan waris dengannya. Karena itu, jangan langsung menyalin hubungan dari tabel pertama ke tabel kedua.
 
-Pada setiap kematian, periksa lagi siapa yang hidup ketika orang itu wafat, sebab waris, penghalang, [[hajb]], bagian pasti dan sisa, penyebut, penyesuaian, serta tashih. Alur yang sudah dipakai pada [[>8-3-satu-kasus-utuh]] dijalankan kembali. Bedanya, yang diteruskan pada rangkaian ini hanya bagian dari harta mayit pertama.
+Untuk setiap orang yang wafat, periksa kembali siapa yang hidup saat itu, sebab waris, penghalang, dan [[hajb]]. Lalu tentukan bagian pasti dan sisa, penyebut, penyesuaian, serta tashih. Jalankan lagi alur pada [[>8-3-satu-kasus-utuh]]. Dalam rangkaian ini, yang diteruskan hanya bagian dari harta mayit pertama.
 
 Jika seorang calon sudah wafat sebelum pewaris pertama, ia tidak menjadi ahli waris pertama dan peristiwanya bukan pemindahan bagian melalui munasakhat. Jika urutan wafat tidak diketahui, jangan mengarang urutan: lihat pembahasan [[>14-5-gharqa]].
 
@@ -74,7 +74,7 @@ judul: Cara mengingat: tiga pertanyaan
 penutup: Jawaban atas tiga pertanyaan ini menentukan **keadaan 1, 2, atau 3**.
 ```
 
-Keadaan 2 mensyaratkan kelompok penerima yang benar-benar terpisah, bukan hanya nama mayitnya berbeda. Bila hanya ada satu mayit kedua dengan ahli waris yang seluruhnya baru, kasusnya tetap keadaan 3 sebagai gabungan dua masalah biasa.
+Keadaan 2 mensyaratkan kelompok penerima yang sepenuhnya terpisah. Nama mayit yang berbeda saja belum cukup. Jika hanya ada satu mayit kedua dan semua ahli warisnya baru, kasus itu termasuk keadaan 3 sebagai gabungan dua masalah biasa.
 
 ```dasar
 Lahim membedakan tiga keadaan menurut cakupan ahli waris dan perbandingan bagian. Cara umum keadaan ketiga dapat dipakai untuk seluruh keadaan dengan hasil yang sama.
@@ -93,7 +93,7 @@ Apakah ada mayit ketiga yang tidak mewarisi dari mayit pertama? -> keadaan 3 sub
 Apakah kelompok ahli waris setiap mayit sepenuhnya terpisah dan mayit berikutnya lebih dari satu? -> keadaan 2; jika hanya satu, keadaan 3
 ```
 
-Nisbah berarti perbandingan bagian antarorang yang tersisa. Kesamaan daftar nama belum cukup; perbandingannya juga harus sama agar keadaan 1 dapat diringkas. Metode gabungan dengan [[jamiah|jami'ah]] tetap dapat dipakai bila belum yakin bahwa peringkasan langsung memenuhi syarat.
+Nisbah berarti perbandingan bagian orang-orang yang tersisa. Agar keadaan 1 dapat diringkas, nama penerima dan perbandingan bagian mereka harus sama. Metode gabungan dengan [[jamiah|jami'ah]] tetap dapat dipakai bila belum yakin bahwa peringkasan langsung memenuhi syarat.
 
 
 ```tebak

@@ -51,9 +51,9 @@ keterangan: ANAK_PR mendapat 1/2 ([[>3-3-anak-cucu-saudari]])
 keterangan: SAUDARI_KANDUNG tidak mendapat 1/2, melainkan mengambil sisa, yaitu 3/8 ([[#2c]])
 ```
 
-Kasus Bu Halimah memberi saudari kandung 1/2 karena ia berdiri sendiri. Hasil yang berbeda muncul pada kasus Pak Yusuf: saudari kandung tidak mendapat 1/2, padahal tidak ada ayah, kakek, maupun saudara laki-laki kandung. Yang menghalanginya mendapat bagian pasti adalah anak perempuan almarhum. Ia tetap mendapat warisan, tetapi sebagai penerima sisa.
+Dalam kasus Bu Halimah, saudari kandung mendapat 1/2 karena ia sendiri. Dalam kasus Pak Yusuf, ia tidak mendapat 1/2 meskipun tidak ada ayah, kakek, atau saudara laki-laki kandung. Karena ada anak perempuan almarhum, saudari kandung menerima sisa.
 
-Pola yang sama sudah kamu kenal pada anak perempuan dan cucu perempuan: bagian pasti 1/2 dan 2/3, lalu kemungkinan berubah menjadi penerima sisa ([[>3-3-anak-cucu-saudari]]). Pada saudari sebapak pola itu bertahan dengan syarat tambahan; saudara seibu sama sekali berbeda.
+Pola ini mirip dengan anak dan cucu perempuan: bagian pastinya 1/2 atau 2/3, tetapi dapat berubah menjadi bagian sisa ([[>3-3-anak-cucu-saudari]]). Pada saudari sebapak pola itu bertahan dengan syarat tambahan; saudara seibu sama sekali berbeda.
 
 ## Saudari kandung: 1/2 atau 2/3
 
@@ -68,7 +68,7 @@ Saudari kandung adalah perempuan yang seayah dan seibu dengan almarhum. Selama s
 | Ada far'u warits laki-laki, atau ayah | Gugur ([[#2d]]) |
 | Ada kakek | Dibahas tersendiri ([[#2a]]) |
 
-Angka 2/3 adalah jatah kelompok, sama seperti pada anak perempuan. Dua saudari kandung berbagi 2/3, sehingga masing-masing 1/3.
+Bagian 2/3 diberikan kepada kelompok saudari kandung, seperti pada anak perempuan. Dua saudari kandung berbagi 2/3, sehingga masing-masing 1/3.
 
 ### Syarat bagian pasti
 
@@ -99,9 +99,9 @@ rujukan: R04-14
 
 ### Menjadi penerima sisa karena saudara laki-laki kandung
 
-Saudara laki-laki kandung mengubah kedudukan saudarinya. Ia tidak lagi menerima 1/2 atau 2/3, melainkan ikut mengambil sisa harta bersama saudara laki-laki itu, dengan bagian laki-laki dua kali bagian perempuan.
+Jika ada saudara laki-laki kandung, saudari kandung tidak lagi menerima 1/2 atau 2/3. Ia mengambil sisa bersama saudara laki-lakinya. Bagian laki-laki dua kali bagian perempuan.
 
-Bentuk ini disebut [[bil-ghair|ashabah bil ghair]], yaitu menjadi penerima sisa karena ada laki-laki sederajat. Laki-laki yang menjadikannya penerima sisa disebut [[muashshib|mu'ashshib]] ([[>4-1-tiga-jenis-ashabah]]).
+Cara ini disebut [[bil-ghair|ashabah bil ghair]], yaitu menerima sisa karena ada laki-laki sederajat. Laki-laki yang membuatnya menjadi penerima sisa disebut [[muashshib|mu'ashshib]] ([[>4-1-tiga-jenis-ashabah]]).
 
 Akibatnya, bagian saudari kandung bergantung pada besar sisa harta setelah bagian-bagian pasti diambil, bukan pada jumlah saudari. Karena itu, bagiannya tidak lagi 1/2 atau 2/3.
 
@@ -163,7 +163,7 @@ rujukan: R04-14
 
 Saudari sebapak gugur karena anak laki-laki, cucu laki-laki, dan ayah, sama seperti saudari kandung. Ia juga gugur oleh saudara laki-laki kandung.
 
-Dua keadaan lain menggugurkannya, dan keduanya datang dari pihak saudari kandung. Ia gugur bila saudari kandung sudah menjadi penerima sisa, sebab sisa harta sudah diambil saudari kandung ([[#2c]]). Ia juga gugur bila saudari kandung berjumlah dua orang atau lebih, sebab 2/3 sudah habis dipakai mereka sehingga tidak ada bagian yang tersisa.
+Ada dua keadaan lain yang menggugurkannya, keduanya berkaitan dengan saudari kandung. Ia gugur bila saudari kandung sudah menjadi penerima sisa, sebab sisa harta sudah diambil saudari kandung ([[#2c]]). Ia juga gugur bila saudari kandung berjumlah dua orang atau lebih, sebab 2/3 sudah habis dipakai mereka sehingga tidak ada bagian yang tersisa.
 
 Keadaan yang kedua punya satu pengecualian: bila ada saudara laki-laki sebapak, ia menarik saudari sebapak menjadi penerima sisa, sehingga saudari sebapak tetap mendapat bagian walaupun saudari kandung dua orang atau lebih.
 
@@ -269,7 +269,7 @@ Coba empat hal satu per satu, dan kembalikan ke awal setiap kali: tambahkan anak
 
 ## Cara memeriksa saat menghitung
 
-Ketiga kelompok saudara diperiksa dengan urutan yang tetap: mulai dari keturunan, lalu ayah, lalu jenis saudara, dan terakhir jumlahnya. Urutan ini sama dengan langkah bagian di Lab, sehingga hasilnya dapat kamu cocokkan langsung.
+Periksa ketiga kelompok saudara secara berurutan: mulai dari keturunan, ayah, jenis saudara, lalu jumlahnya. Lab memakai urutan yang sama pada tahap bagian, sehingga kamu dapat mencocokkan hasilnya.
 
 ```cara-berpikir
 judul: Urutan menentukan bagian para saudara

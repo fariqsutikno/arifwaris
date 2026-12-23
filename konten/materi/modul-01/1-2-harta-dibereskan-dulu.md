@@ -22,8 +22,8 @@ hasil: jumlah harta bersih yang siap dibagi, setelah hak atas barang, biaya jena
 Pak Hasan wafat meninggalkan harta Rp150.000.000, seorang istri, dan seorang anak laki-laki. Biaya pengurusan jenazahnya Rp5.000.000, sedangkan hutangnya Rp25.000.000. Ia juga meninggalkan wasiat Rp50.000.000 untuk masjid. Dalam contoh ini, tidak ada hak pihak lain yang melekat pada barang tertentu.
 
 ```tebak
-tanya: Sebelum membaca lebih jauh, tebak dulu: berapa rupiah yang akhirnya dibagi kepada istri dan anak Pak Hasan? Rp150.000.000, Rp120.000.000, Rp100.000.000, atau Rp80.000.000?
-jawab: Rp80.000.000, dalam keadaan ahli waris **tidak menyetujui kelebihan wasiat** di atas batas 1/3. Kalau tebakanmu berbeda, simpan dulu angkamu; di akhir pelajaran kamu akan tahu di tahap mana selisihnya muncul.
+tanya: Berapa rupiah yang akhirnya dibagi kepada istri dan anak Pak Hasan? Rp150.000.000, Rp120.000.000, Rp100.000.000, atau Rp80.000.000?
+jawab: Rp80.000.000, dalam keadaan ahli waris **tidak menyetujui kelebihan wasiat** di atas batas 1/3. Jika tebakanmu berbeda, perhatikan setiap tahap pengurangan harta dalam pelajaran ini.
 ```
 
 ```kasus
@@ -36,7 +36,7 @@ harapan: ISTRI 1, ANAK_LK 7; ashl 8
 keterangan: ISTRI menerima bagiannya dari harta bersih, bukan dari harta awal Rp150.000.000
 ```
 
-Istri menerima Rp10.000.000 dan anak laki-laki menerima Rp70.000.000. Bandingkan dengan [[>1-1-apa-itu-faraidh]]: susunan ahli warisnya sama, pecahannya sama (1/8 dan 7/8), tetapi rupiahnya berbeda. Yang berubah hanya **jumlah yang dibagi**. Pelajaran ini menelusuri bagaimana Rp150.000.000 menyusut menjadi Rp80.000.000.
+Istri menerima Rp10.000.000 dan anak laki-laki menerima Rp70.000.000. Bandingkan dengan [[>1-1-apa-itu-faraidh]]: susunan ahli warisnya sama, pecahannya sama (1/8 dan 7/8), tetapi rupiahnya berbeda. Yang berubah hanya **jumlah yang dibagi**. Dalam pelajaran ini, kita akan melihat bagaimana Rp150.000.000 berkurang menjadi Rp80.000.000.
 
 ```video
 menyusul: Video 3 menit bernarasi: tumpukan uang Pak Hasan menyusut tahap demi tahap (jenazah, hutang, wasiat) sampai tersisa harta bersih.
@@ -50,7 +50,7 @@ Piutang yang masih dapat ditagih juga termasuk tirkah. Misalnya, seseorang masih
 
 Sebelum membayar kewajiban dari peninggalan, kita perlu memastikan bahwa harta itu memang milik pewaris. Harta milik pasangan dan pemberian semasa hidup dibahas tersendiri pada [[>1-4-hibah-dan-harta-bersama]]. Dalam contoh Pak Hasan, Rp150.000.000 sudah merupakan harta miliknya; biaya, hutang, dan wasiatnya belum diselesaikan.
 
-Tirkah belum tentu sama dengan jumlah yang akan diterima ahli waris. Istilah **harta bersih** dalam pelajaran ini menunjuk pada sisa yang siap dibagi setelah hak-hak sebelumnya diselesaikan.
+Tirkah belum tentu sama dengan jumlah yang akan diterima ahli waris. Dalam pelajaran ini, **harta bersih** berarti sisa yang siap dibagi setelah hak-hak sebelumnya diselesaikan.
 
 ```soal
 kode: K-1.2-4
@@ -65,7 +65,7 @@ rujukan: R01-1
 
 ## Urutan hak atas tirkah
 
-Setelah harta milik pewaris diketahui, kita memeriksa hak atas harta itu menurut urutannya. Posisi utama pelajaran ini mengikuti madzhab Syafi'i. Bayangkan harta mengalir turun melewati lima pintu; tiap pintu mengambil haknya dulu sebelum sisanya lewat ke pintu berikutnya.
+Setelah mengetahui harta milik pewaris, kita memeriksa hak atas harta itu secara berurutan. Pelajaran ini mengikuti urutan madzhab Syafi'i. Setiap hak diselesaikan dahulu sebelum sisanya dipakai untuk hak berikutnya.
 
 ```peta
 Hak atas barang tertentu | gadai, zakat yang sudah wajib -> #3a
@@ -93,7 +93,7 @@ Misalnya, jika di antara peninggalan ada barang gadai, keluarga perlu memeriksa 
 
 Setelah hak atas barang selesai, tirkah dipakai untuk *tajhiz*, yaitu pengurusan jenazah. Biayanya meliputi memandikan, mengafani, dan menguburkan secara wajar, tanpa berlebihan.
 
-Pada contoh Pak Hasan, biaya ini Rp5.000.000. Angka tersebut adalah biaya dalam contoh, bukan tarif yang berlaku untuk semua keluarga. Kaidahnya adalah pengurusan secara wajar, bukan mengambil biaya sebesar-besarnya dari peninggalan.
+Pada contoh Pak Hasan, biaya ini Rp5.000.000. Angka tersebut hanya biaya dalam contoh, bukan tarif untuk semua keluarga. Biaya pengurusan jenazah harus wajar dan tidak berlebihan.
 
 ### Hutang kepada Allah dan kepada manusia
 
@@ -108,7 +108,7 @@ Hutang Pak Hasan kepada manusia sebesar Rp25.000.000 diselesaikan pada tahap ini
 | Biaya jenazah | Rp5.000.000 | Rp145.000.000 |
 | Hutang | Rp25.000.000 | **Rp120.000.000** |
 
-Rp120.000.000 inilah yang menjadi dasar pemeriksaan batas wasiat. Sekarang perhatikan potongan ayat berikut:
+Batas wasiat dihitung dari sisa Rp120.000.000 ini. Perhatikan potongan ayat berikut:
 
 ```ayat
 sumber: An-Nisa’ 11 (potongan)
@@ -134,7 +134,7 @@ Madzhab Hanbali mendahulukan biaya tajhiz atas hak yang melekat pada barang, sed
 
 ## Memeriksa wasiat dari dua sisi
 
-Hutang telah dilunasi, tetapi sisa harta belum langsung menjadi warisan. Jika ada wasiat, kita perlu memeriksa **jumlahnya dan penerimanya**. Memenuhi batas jumlah saja belum cukup jika penerimanya adalah ahli waris.
+Hutang telah dilunasi, tetapi sisa harta belum langsung menjadi warisan. Jika ada wasiat, kita perlu memeriksa **jumlahnya dan penerimanya**. Wasiat yang memenuhi batas jumlah belum tentu sah jika penerimanya adalah ahli waris.
 
 ### Batas 1/3 dihitung dari sisa
 
@@ -148,7 +148,7 @@ arti: Aku berkata, "Aku akan berwasiat setengah." Beliau bersabda, "Setengah itu
 
 Pada contoh Pak Hasan, sisanya Rp120.000.000, sehingga batas 1/3 adalah Rp40.000.000. Wasiat untuk masjid bernilai Rp50.000.000, jadi ada kelebihan Rp10.000.000. Jika seluruh ahli waris menyetujui kelebihan itu setelah Pak Hasan wafat, kelebihannya dapat berlaku. Tanpa persetujuan tersebut, wasiat yang dilaksanakan dalam contoh ini Rp40.000.000.
 
-Jadi, wasiat di atas 1/3 tidak selalu berakhir pada jumlah yang sama. Persetujuan ahli waris setelah wafat menentukan apakah kelebihannya dapat dilaksanakan. Dalam keadaan tanpa persetujuan pada kasus pembuka, Rp120.000.000 dikurangi Rp40.000.000 menyisakan **Rp80.000.000** untuk warisan. Itulah angka yang dipakai tabel, bukan Rp150.000.000. Bandingkan dengan tebakanmu di awal: di pintu mana angkamu mulai berbeda?
+Wasiat di atas 1/3 dapat dilaksanakan lebih dari batas itu jika ahli waris menyetujui kelebihannya setelah pewaris wafat. Dalam keadaan tanpa persetujuan pada kasus pembuka, Rp120.000.000 dikurangi Rp40.000.000 menyisakan **Rp80.000.000** untuk warisan. Itulah angka yang dipakai tabel, bukan Rp150.000.000. Bandingkan dengan tebakanmu di awal: di pintu mana angkamu mulai berbeda?
 
 ```soal
 kode: K-1.2-5
@@ -175,7 +175,7 @@ tanya: Seseorang berwasiat hanya Rp5.000.000 kepada anaknya yang menjadi ahli wa
 jawab: Belum tentu. Jumlah yang kecil tidak membuat wasiat itu langsung sah. Pelaksanaannya tetap memerlukan persetujuan ahli waris lain setelah pewaris wafat. Pemeriksaan penerima tidak dapat digantikan hanya dengan memeriksa jumlah.
 ```
 
-Sekarang gabungkan dua pemeriksaan tadi. Setiap wasiat jatuh ke salah satu dari empat kotak ini:
+Gabungkan pemeriksaan jumlah dan penerima wasiat dalam empat keadaan berikut:
 
 ```matriks
 kolom: Paling banyak 1/3 | Lebih dari 1/3
@@ -203,7 +203,7 @@ rujukan: R01-5, R01-7
 
 ## Dari pemeriksaan harta ke pembagian warisan
 
-Kini pertanyaan pembuka sudah terjawab: istri dan anak Pak Hasan menerima bagian dari Rp80.000.000 karena hak yang mendahului warisan telah diselesaikan. Saat menghadapi kasus lain, urutan pertanyaannya tetap sama, meskipun jumlah dan jenis kewajibannya berbeda.
+Istri dan anak Pak Hasan menerima bagian dari Rp80.000.000 setelah hak yang mendahului warisan diselesaikan. Dalam kasus lain, urutan pemeriksaannya tetap sama meskipun jumlah dan jenis kewajibannya berbeda.
 
 ```cara-berpikir
 judul: Menentukan harta yang siap dibagi

@@ -44,7 +44,7 @@ harta: 135.000.000
 harapan: ISTRI 9, AYAH 12, IBU 12, ANAK_PR 48; ashl 81
 ```
 
-Daftar tersebut belum dapat langsung diubah menjadi rupiah. Saudara kandung harus diperiksa kedudukannya, jumlah bagian pasti ternyata melebihi harta, dan saham kelompok anak perempuan belum habis dibagi tiga. Ketiganya diputuskan pada tahap yang berbeda.
+Daftar itu belum bisa langsung diubah menjadi rupiah. Kita perlu memeriksa kedudukan saudara kandung, jumlah bagian pasti yang melebihi harta, dan saham anak perempuan yang belum habis dibagi tiga. Ketiganya diperiksa pada tahap yang berbeda.
 
 ```ingat
 judul: Cara mengingat: empat gerbang berurutan
@@ -57,7 +57,7 @@ penutup: Satu gerbang **selesai dulu** sebelum gerbang berikutnya dibuka.
 
 ## Harta dan kelayakan ahli waris
 
-Harta bersih diperoleh sebelum pembagian: Rp150.000.000 dikurangi Rp5.000.000 dan Rp10.000.000. Karena tidak ada wasiat, tidak ada pengurangan wasiat. Jangan menganggap pengurangan ini sebagai bagian ahli waris; ini hak yang didahulukan sebagaimana [[>1-2-harta-dibereskan-dulu]].
+Harta bersih dihitung sebelum pembagian: Rp150.000.000 dikurangi Rp5.000.000 dan Rp10.000.000. Tidak ada pengurangan untuk wasiat karena pewaris tidak meninggalkan wasiat. Biaya jenazah dan utang bukan bagian ahli waris; keduanya diselesaikan lebih dahulu sebagaimana dijelaskan pada [[>1-2-harta-dibereskan-dulu]].
 
 ```cara-berpikir
 judul: Harta dan calon penerima
@@ -90,9 +90,9 @@ rujukan: R06-3, R04-5
 
 ## Dari ashl ke aul, lalu tashih
 
-Penyebut bersama untuk 1/8, 1/6, dan 2/3 ialah 24. Sahamnya: istri 3, ayah 4, ibu 4, dan anak perempuan 16. Jumlahnya 27. Karena melebihi 24, terjadi [[aul|'aul]] menjadi 27. Tidak tersisa harta untuk tambahan ayah sebagai ashabah.
+Penyebut bersama untuk 1/8, 1/6, dan 2/3 adalah 24. Saham istri 3, ayah 4, ibu 4, dan anak perempuan 16. Jumlahnya 27, lebih besar daripada 24. Karena itu terjadi [[aul|'aul]] dan penyebut menjadi 27. Tidak ada sisa harta untuk tambahan ayah sebagai ashabah.
 
-Namun, 16 saham untuk tiga anak perempuan belum habis dibagi tiga. Diperlukan [[tashih]] dengan pengali 3. Penyebut akhir menjadi 81: istri 9, ayah 12, ibu 12, dan tiga anak perempuan 48 bersama, yakni masing-masing 16. Aul menyesuaikan kelebihan tuntutan bagian, sedangkan tashih memastikan saham setiap orang bulat; keduanya tidak boleh tertukar.
+Namun, 16 saham untuk tiga anak perempuan belum habis dibagi tiga. Diperlukan [[tashih]] dengan pengali 3. Penyebut akhir menjadi 81: istri 9, ayah 12, ibu 12, dan tiga anak perempuan 48 bersama, yakni masing-masing 16. Aul menyesuaikan bagian yang melebihi harta. Tashih membuat saham setiap orang menjadi bulat. Keduanya menyelesaikan persoalan yang berbeda.
 
 ```peraga
 judul: Lihat sendiri kotak yang meluap
@@ -132,7 +132,7 @@ rujukan: R09-4, R10-2
 
 Gunakan penyebut 81 dan harta bersih Rp135.000.000, sesuai [[>8-1-ke-rupiah]]. Istri menerima Rp15.000.000, ayah Rp20.000.000, dan ibu Rp20.000.000. Hak eksak setiap anak perempuan Rp80.000.000/3.
 
-Jika dipilih pembulatan ke bawah ke kelipatan Rp1.000, setiap anak perempuan menerima Rp26.666.000. Tiga anak menerima Rp79.998.000 bersama; seluruh uang yang diserahkan Rp134.998.000. Selisih Rp2.000 dilaporkan terpisah. Selisih itu bukan tambahan saham bagi salah seorang penerima.
+Jika dipilih pembulatan ke bawah ke kelipatan Rp1.000, setiap anak perempuan menerima Rp26.666.000. Tiga anak menerima Rp79.998.000 bersama; seluruh uang yang diserahkan Rp134.998.000. Selisih Rp2.000 dilaporkan terpisah. Selisih itu tidak menjadi tambahan saham bagi salah satu penerima.
 
 ```cara-berpikir
 judul: Pemeriksaan nominal

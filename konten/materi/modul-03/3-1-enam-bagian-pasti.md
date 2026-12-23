@@ -19,7 +19,7 @@ hasil: besar bagian setiap ahli waris dalam bentuk pecahan, siap dijumlahkan pad
 
 ## Berapa bagian istri pada kasus ini?
 
-Pelajaran sebelumnya berhenti pada satu pembedaan: ada ahli waris yang bagiannya sudah ditentukan, ada yang mengambil sisa. Sekarang pembedaan itu dipakai untuk menghitung. Pak Yusuf wafat dan meninggalkan istri, ibunya, serta seorang anak laki-laki.
+Pada pelajaran sebelumnya, kita melihat bahwa ada ahli waris yang menerima bagian pasti dan ada yang mengambil sisa. Sekarang kita memakai perbedaan itu untuk menghitung. Pak Yusuf wafat dan meninggalkan istri, ibunya, serta seorang anak laki-laki.
 
 ```tebak
 tanya: Kalau kamu sudah membaca [[>1-1-apa-itu-faraidh]], kamu pernah melihat bagian istri berubah. Tebak: berapa bagian istri Pak Yusuf, 1/4 atau 1/8? Apa alasanmu?
@@ -38,7 +38,7 @@ keterangan: IBU mendapat 1/6, yaitu 4 dari 24 ([[>3-2-orang-tua-kakek-nenek]])
 keterangan: ANAK_LK tidak punya bagian pasti; ia mengambil sisa 17 dari 24 ([[>2-4-tiga-cara-mewarisi]])
 ```
 
-Tiga orang, dan hanya dua di antaranya punya bagian pasti. Istri mendapat 1/8, ibu 1/6, sedangkan sisanya 17 dari 24 untuk anak laki-laki. Bagian istri turun ke 1/8 karena almarhum meninggalkan anak.
+Dari tiga orang itu, dua memiliki bagian pasti. Istri mendapat 1/8 dan ibu mendapat 1/6. Anak laki-laki menerima sisa, yaitu 17 dari 24. Bagian istri turun ke 1/8 karena almarhum meninggalkan anak.
 
 Pertanyaan seperti inilah yang paling sering muncul ketika orang menghitung waris: berapa bagian suami atau istri? Jawabannya hanya satu dari tiga pecahan, yaitu 1/2, 1/4, atau 1/8, bergantung pada keadaan keluarga. Istri Pak Yusuf mendapat 1/8 karena ada anak laki-laki; tanpa anak, ia mendapat 1/4.
 
@@ -62,7 +62,7 @@ penutup: Tiap keluarga turun dengan cara yang sama: **dibagi dua**. Tidak ada an
 | 1/3 | Ibu, dua atau lebih saudara seibu |
 | 1/6 | Ayah, kakek, ibu, nenek, cucu perempuan, saudari sebapak, serta satu saudara atau saudari seibu |
 
-Tabel itu menunjukkan satu hal yang mudah terlewat. Beberapa ahli waris memiliki lebih dari satu bagian pasti. Ibu mendapat 1/3 dan 1/6, cucu perempuan 1/2, 2/3, dan 1/6, sedangkan suami 1/2 serta 1/4. Bagian mana yang dipakai bergantung pada keadaan keluarga, bukan pada pilihan orang yang menghitung.
+Beberapa ahli waris dalam tabel memiliki lebih dari satu kemungkinan bagian pasti. Ibu mendapat 1/3 dan 1/6, cucu perempuan 1/2, 2/3, dan 1/6, sedangkan suami 1/2 serta 1/4. Bagian mana yang dipakai bergantung pada keadaan keluarga, bukan pada pilihan orang yang menghitung.
 
 Perhatikan pula bahwa 1/8 hanya dimiliki satu ahli waris, yaitu istri. Cucu perempuan dan saudari sebapak menerima 1/6 hanya dalam keadaan tertentu.
 
@@ -80,11 +80,11 @@ Di luar keenam bagian itu ada 1/3 sisa, yaitu sepertiga dari harta yang tersisa 
 
 ## Far'u warits: keturunan yang menurunkan bagian
 
-Bagian pasangan bergantung pada satu hal saja, yaitu ada atau tidaknya keturunan almarhum. Keturunan yang dihitung di sini punya nama sendiri.
+Bagian pasangan bergantung pada ada atau tidaknya keturunan pewaris. Keturunan yang dihitung di sini memiliki nama tersendiri.
 
 [[faru-warits|far'u warits]] adalah keturunan yang berhak mewarisi, yaitu anak laki-laki, anak perempuan, cucu laki-laki dari anak laki-laki sampai ke bawah, dan cucu perempuan dari anak laki-laki sampai ke bawah. Yang menentukan bukan sekadar ada cucu, melainkan lewat siapa cucu itu terhubung.
 
-Di situlah letak perbedaannya. Anak dari anak perempuan **tidak** termasuk far'u warits. Cucu yang terhubung melalui anak perempuan bukan ahli waris dalam daftar 25, melainkan [[dzawil-arham|dzawil arham]], yaitu kerabat yang tidak punya bagian pasti dan tidak mengambil sisa ([[>12-1-dzawil-arham]]). Alasannya berhubungan dengan jalur nasab: keturunan yang bernasab melalui perempuan tidak mewarisi dengan bagian pasti maupun sisa, kecuali saudara seibu.
+Anak dari anak perempuan **tidak** termasuk far'u warits. Cucu yang terhubung melalui anak perempuan bukan ahli waris dalam daftar 25, melainkan [[dzawil-arham|dzawil arham]], yaitu kerabat yang tidak punya bagian pasti dan tidak mengambil sisa ([[>12-1-dzawil-arham]]). Alasannya berhubungan dengan jalur nasab: keturunan yang bernasab melalui perempuan tidak mewarisi dengan bagian pasti maupun sisa, kecuali saudara seibu.
 
 Akibatnya sederhana, tetapi sering salah dipakai. Jika almarhum hanya meninggalkan cucu dari anak perempuannya, bagian istri tetap 1/4 dan bagian suami tetap 1/2, sebab dzawil arham bukan far'u warits. Sebaliknya, cucu laki-laki dari anak laki-laki sudah cukup untuk menurunkan bagian pasangan.
 
@@ -108,7 +108,7 @@ tampil: bagian
 
 Tambahkan anak perempuan saja, lalu ganti dengan cucu perempuan saja. Keduanya menurunkan istri ke 1/8, karena keduanya far'u warits. Cucu dari anak perempuan tidak ada di daftar pilihan karena memang bukan ahli waris.
 
-Ada satu hal lagi yang perlu diperhatikan ketika memeriksa pasangan. Far'u warits yang menurunkan bagian suami adalah keturunan **istri**, dari pernikahan dengan suami itu maupun dari suami sebelumnya. Far'u warits yang menurunkan bagian istri adalah keturunan **suami**, dari istri itu maupun dari istri lain. Jadi istri kedua tetap mendapat 1/8 jika suaminya punya anak dari istri pertama.
+Perhatikan juga keturunan siapa yang diperiksa. Far'u warits yang menurunkan bagian suami adalah keturunan **istri**, baik dari pernikahan mereka maupun dari suami sebelumnya. Far'u warits yang menurunkan bagian istri adalah keturunan **suami**, dari istri itu maupun dari istri lain. Jadi istri kedua tetap mendapat 1/8 jika suaminya punya anak dari istri pertama.
 
 ## Bagian suami: 1/2 atau 1/4
 
@@ -159,7 +159,7 @@ Istri mengikuti pola yang sama, hanya satu tingkat di bawah suami.
 | Almarhum tidak meninggalkan far'u warits | 1/4 |
 | Almarhum meninggalkan far'u warits | 1/8 |
 
-Istri juga tidak pernah gugur. Suami dan istri tidak pernah hadir dalam satu kasus, karena salah satunya pasti sudah wafat. Karena itu, keduanya dibandingkan pada blok bandingan berikut, yang menampilkan bagian suami dan bagian istri pada keadaan yang sama.
+Istri juga tidak pernah gugur. Suami dan istri tidak hadir bersamaan sebagai ahli waris dalam satu kasus karena salah satunya telah wafat. Peraga berikut membandingkan bagian keduanya dalam keadaan yang sama.
 
 ```bandingan
 judul: Coba ganti keadaannya
@@ -195,7 +195,7 @@ rujukan: R04-3
 
 ## Kaidah umum untuk semua bagian pasti
 
-Enam bagian pasti itu tidak berdiri sendiri. Ada empat kaidah yang mengatur cara memakainya, dan keempatnya akan terus dipakai pada pelajaran berikutnya. Pegang dulu empat kata kuncinya, lalu baca rinciannya:
+Ada empat kaidah untuk memakai bagian pasti. Keempatnya juga dipakai dalam pelajaran berikutnya. Perhatikan kata kuncinya, lalu baca penjelasannya:
 
 ```ingat
 judul: Empat kaidah, empat kata
