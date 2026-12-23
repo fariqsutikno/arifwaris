@@ -1,6 +1,10 @@
 import { defineConfig } from 'vitest/config';
 import react from '@vitejs/plugin-react';
 import { execSync } from 'node:child_process';
+import { readFileSync } from 'node:fs';
+import { loadEnv, type Plugin } from 'vite';
+import { identitasDariEnv, TANGGAL_BERLAKU_KEBIJAKAN, VERSI_KEBIJAKAN_PRIVASI } from './src/akun/identitasKebijakan';
+import { halamanKebijakanStatis } from './src/kebijakanStatis';
 
 // Versi engine bermakna (S6): commit terakhir yang mengubah engine atau math. Versi paket 0.0.1 tidak pernah naik.
 function versiEngine(): string {
@@ -20,8 +24,24 @@ function versiAplikasi(): string {
   }
 }
 
+// SEC-036: /privasi.html statis dari diksi snapshot. Mode merek disamarkan (pra-peluncuran) tidak menerbitkannya.
+function kebijakanStatis(): Plugin {
+  let env: Record<string, string> = {};
+  return {
+    name: 'kebijakan-statis',
+    apply: 'build',
+    configResolved(config) { env = loadEnv(config.mode, config.envDir ?? process.cwd(), 'VITE_'); },
+    generateBundle() {
+      if (env.VITE_SAMARKAN_MEREK === '1') return;
+      const snapshot = JSON.parse(readFileSync(new URL('./src/snapshot.json', import.meta.url), 'utf8'));
+      const sisipan = { platform: 'LabWaris', ...identitasDariEnv(env), versi: VERSI_KEBIJAKAN_PRIVASI, tanggal: TANGGAL_BERLAKU_KEBIJAKAN };
+      this.emitFile({ type: 'asset', fileName: 'privasi.html', source: halamanKebijakanStatis(snapshot.diksi, sisipan, './#/privasi') });
+    },
+  };
+}
+
 export default defineConfig({
-  plugins: [react()],
+  plugins: [react(), kebijakanStatis()],
   define: { __VERSI_ENGINE__: JSON.stringify(versiEngine()), __VERSI_APLIKASI__: JSON.stringify(versiAplikasi()) },
   build: { target: 'es2022' },  // top-level await di main.tsx
   test: { environment: 'jsdom', globals: true, env: { VITE_SAMARKAN_MEREK: '' } },  // tes selalu mode merek normal; mode samaran diuji di merek.test.ts  // globals: Testing Library membersihkan DOM antar test
