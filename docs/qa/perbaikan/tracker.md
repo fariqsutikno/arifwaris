@@ -1077,3 +1077,7 @@ Format baris selesai: `- [x] Txxx ... — commit abc1234 · cek: #/rute langkah 
 - [x] T322 Warna hex CSS Latihan/Profil dijadikan token (token.css), nilai sama persis; batas disiplinToken turun ke 216 CSS / 29 TS — commit 9164189a · cek: 390 px #/latihan, #/latihan/soal/H-17 tampak sama. Halaman Profil bertamu saja yang dicek di layar (isi Profil butuh masuk akun; kesetaraan dibuktikan dengan memekarkan var() kembali ke hex asal).
 - [x] T323 🧠 Tabel contoh 14-6 [HNB] diberi tanda sumber sekunder [R13-19] (kunci diksi lama hitung.madzhab_sumber_sekunder) — commit 7a67d4f0 · cek: #/belajar/14-6-gharqa-hanbali bagian contoh: baris 'sumber sekunder' di atas tabel
 
+
+### Batch kode terakhir sebelum merge (2026-12-23)
+
+- [x] T324 Uji semua migrasi branch di Supabase lokal (salinan terpisah `uji_batch_akhir`, DB lokal asli tidak disentuh) + pgTAP 48 dan 49: 52 berkas, 731 tes lulus. Ditemukan dan diperbaiki sebelum pernah diterapkan: (a) 20261221000008 mengembalikan `baca_kasus_dibagikan` ke versi sebelum audit K1, sehingga pendaftar email tak terverifikasi bisa membuka kasus berakses 'email'; (b) 20261223000002 tidak mengonversi `progres_latihan` sama sekali karena pemicu terbaru_menang membatalkannya diam-diam; (c) `cegah_admin_cabut_diri` tanpa search_path tetap. Kalau salah satu berkas itu ternyata SUDAH diterapkan di suatu lingkungan, perbaikannya perlu migrasi susulan.

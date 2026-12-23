@@ -62,7 +62,7 @@ select is((profil_c1() -> 'minggu_ini' ->> 'soal_lalu')::int, 1, 'pembanding: 3â
 select is((profil_c1() -> 'minggu_ini' ->> 'persen_mandiri')::int, 67, 'benar tanpa petunjuk: 2 dari 3');
 select is((profil_c1() -> 'minggu_ini' ->> 'persen_mandiri_lalu')::int, 0, 'pekan lalu 0% (dibuka)');
 select is(profil_c1() -> 'minggu_ini' -> 'hari', '["2026-12-12", "2026-12-14"]'::jsonb, 'hari berlatih di dalam jendela (zona profil)');
-select is((profil_c1() -> 'minggu_ini' ->> 'hari_lalu')::int, 1, 'hari berlatih pekan pembanding');
+select is((profil_c1() -> 'minggu_ini' ->> 'hari_lalu')::int, 0, 'lihat jawaban saja bukan hari berlatih (BRD-033)');
 select is((profil_c1() -> 'rekor_pribadi' -> 'sulit_tercepat' ->> 'detik')::int, 90, 'rekor pribadi: soal sulit tercepat');
 select is((profil_c1() -> 'rekor_pribadi' -> 'sulit_tercepat' ->> 'modul')::int, 4, 'â€¦ beserta babnya');
 select is((profil_c1() -> 'rekor_pribadi' ->> 'kuis_penuh')::int, 0, 'belum ada kuis bab 100%');

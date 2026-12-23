@@ -22,7 +22,7 @@ insert into revisi (id, entri_id, isi, dibuat_oleh, status, refs) values
   ('20000000-0000-0000-0000-0000000000a2', '10000000-0000-0000-0000-0000000000a2', '{}', '00000000-0000-0000-0000-0000000000a1', 'disetujui', '{R09-7}'),
   ('20000000-0000-0000-0000-0000000000a3', '10000000-0000-0000-0000-0000000000a3', '{"tingkat": "sulit"}', '00000000-0000-0000-0000-0000000000a1', 'disetujui', '{R09-7}'),
   ('20000000-0000-0000-0000-0000000000a4', '10000000-0000-0000-0000-0000000000a4', '{}', '00000000-0000-0000-0000-0000000000a1', 'disetujui', '{R09-7}');
-update entri_konten set revisi_terbit_id = ('20000000' || substr(id::text, 9))::uuid, versi_terbit = 1;
+update entri_konten set revisi_terbit_id = ('20000000' || substr(id::text, 9))::uuid, versi_terbit = 1 where id::text like '10000000-0000-0000-0000-0000000000a_';
 
 insert into log_kegiatan (user_id, jenis, slug, benar, terjadi_pada) values
   -- a1 pekan lalu: m1 + 1 hari = 12. Pekan ini: kuis 5, soal sulit 30, pelajaran 10, 3 hari (Sen–Rab) 6 = 51.

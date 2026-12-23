@@ -692,7 +692,11 @@ insert into indeks_lama_kuis values
   ('K-9.2-4', 1, 'p78d7e66e'),
   ('K-9.2-4', 2, 'p2d763dd0');
 
-update jawaban_kuis j set kode_pilihan = i.kode from indeks_lama_kuis i where j.soal_kode = i.soal_kode and j.indeks_pilihan = i.indeks;
+update jawaban_kuis j set kode_pilihan = i.kode from indeks_lama_kuis i where j.soal_kode = i.soal_kode and j.indeks_pilihan = i.indeks and j.kode_pilihan is null;
 
+-- Pemicu terbaru_menang membatalkan diam-diam pembaruan yang diubah_pada-nya tidak maju. Konversi ini sengaja tidak memajukannya
+-- (kalau maju, salinan luring perangkat bisa kalah), jadi pemicunya dimatikan hanya selama pernyataan ini.
+alter table progres_latihan disable trigger terbaru_menang;
 update progres_latihan p set jawaban_terakhir = to_jsonb(i.kode) from indeks_lama_kuis i
 where p.jenis = 'kuis' and p.soal_slug = i.soal_kode and p.jawaban_terakhir = to_jsonb(i.indeks);
+alter table progres_latihan enable trigger terbaru_menang;
