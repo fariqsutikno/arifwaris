@@ -1,5 +1,5 @@
 import { beforeEach, expect, test } from 'vitest';
-import { bacaIsianSoal, bacaPercobaanSoal, hapusIsianSoal, naikkanPercobaanSoal, simpanIsianSoal, simpanKeputusanGharqa } from '../isianSoal';
+import { BATAS_SOAL_BERISIAN, bacaIsianSoal, bacaPercobaanSoal, hapusIsianSoal, naikkanPercobaanSoal, simpanIsianSoal, simpanKeputusanGharqa } from '../isianSoal';
 
 beforeEach(() => localStorage.clear());
 const isian = { kepala: {}, sel: { a: { b: '1/2' } } };
@@ -52,4 +52,23 @@ test('detik aktif tersimpan dan tidak hilang saat isian diubah', async () => {
   simpanDetikAktif('K-01', 95);
   simpanIsianSoal('K-01', { kepala: {}, sel: {} }, 5, undefined, 2000);
   expect(bacaIsianSoal('K-01')?.detikAktif).toBe(95);
+});
+
+test('lebih dari 200 soal: yang terlama dibuang bersama tabel hartanya, nomor percobaan bertahan', () => {
+  simpanKeputusanGharqa('G-01', 'tidakSalingMewarisi', undefined, 1);
+  simpanIsianSoal('G-01:zaid', isian, 5, undefined, 2);
+  naikkanPercobaanSoal('K-lama');
+  simpanIsianSoal('K-lama', isian, 5, undefined, 3);
+  for (let nomor = 1; nomor <= BATAS_SOAL_BERISIAN - 2; nomor++) simpanIsianSoal(`K-${nomor}`, isian, 5, undefined, 1000 + nomor);
+  expect(bacaIsianSoal('G-01:zaid')?.isian).toEqual(isian);   // tepat 200 soal: belum ada yang dibuang
+
+  simpanIsianSoal('K-baru', isian, 5, undefined, 5000);
+  expect(bacaIsianSoal('G-01')).toBeNull();
+  expect(bacaIsianSoal('G-01:zaid')).toBeNull();
+  expect(bacaIsianSoal('K-lama')?.isian).toEqual(isian);
+
+  simpanIsianSoal('K-baru-2', isian, 5, undefined, 5001);
+  expect(bacaIsianSoal('K-lama')?.isian).toEqual({ kepala: {}, sel: {} });
+  expect(bacaPercobaanSoal('K-lama')).toBe(1);
+  expect(bacaIsianSoal('K-1')?.isian).toEqual(isian);
 });
