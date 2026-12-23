@@ -215,10 +215,10 @@ function susunTumpukan(graf: GrafKeluarga, keluarga: Keluarga[], pasangan: Array
   const sudah = new Set<IdOrang>();
   const ambil = (ids: IdOrang[]) => ids.filter(id => bawahnya.has(id) && !sudah.has(id) && !!sudah.add(id));
   const anakDari = (id: IdOrang) => ambil(keluarga.filter(k => k.orangTua.includes(id)).flatMap(k => k.anak)).map(satu => ({ id: satu, isi: isiCabang(satu) }));
-  // Berpasangan lebih dari satu: anak yang ibu/ayahnya diketahui digantung di bawahnya, supaya terlihat anak siapa.
+  // Anak yang ibu/ayahnya diketahui digantung di bawahnya, supaya terlihat anak siapa.
   function isiCabang(id: IdOrang): Cabang[] {
     const milik = ambil(pasangan.filter(p => p.includes(id)).flat());
-    return [...milik.map((satu): Cabang => ({ id: satu, menikah: true, isi: milik.length > 1 ? anakDari(satu) : [] })), ...anakDari(id)];
+    return [...milik.map((satu): Cabang => ({ id: satu, menikah: true, isi: anakDari(satu) })), ...anakDari(id)];
   }
   const hasil = isiCabang(graf.idPewaris);
   return sudah.size === bawahnya.size ? hasil : null;

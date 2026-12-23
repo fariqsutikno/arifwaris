@@ -1,7 +1,7 @@
 // Isian mockup → bagian tiap orang menurut engine asli. Dipakai dialog selesai dan warna pohon.
-import { hitungDzawilArham, hitungMunasakhat, type IdOrang } from '@waris/engine';
+import { hitungDzawilArham, hitungMunasakhat, type IdOrang, type InputEngine } from '@waris/engine';
 import type { Kasus } from '../src/kasus';
-import { adaBelumPasti, keInputEngine } from './pertanyaan';
+import { adaBelumPasti, daftarKartu, keInputEngine, masihBelumDiisi, saatWafat, type Isian } from './pertanyaan';
 
 export interface Bagian { id: IdOrang; saham: bigint; total: bigint }
 export const masihAdaYangBelumPasti = (kasus: Kasus) => !!kasus.gharqa || adaBelumPasti(kasus) || Object.values(kasus.graf.orang).some(o => o.statusHidup === 'tidakDiketahui');
@@ -14,11 +14,32 @@ export function hitungBagian(kasus: Kasus): Bagian[] | null {
       const hasil = hitungMunasakhat({ dasar, urutanWafat: kasus.urutanWafat });
       return hasil.status === 'OK' ? Object.entries(hasil.ikhtishar.saham).filter(([, saham]) => saham > 0n).map(([id, saham]) => ({ id, saham, total: hasil.ikhtishar.jamiah })) : null;
     }
-    const hasil = hitungDzawilArham(dasar);
-    if (hasil.status !== 'OK') return null;
-    const orang = hasil.tabel.baris.flatMap(b => Object.entries(b.perOrang)).filter(([, o]) => o.saham > 0n);
-    const sisa = hasil.sisaKeluar?.saham ?? 0n;
-    const total = orang.reduce((n, [, o]) => n + o.saham, sisa);
-    return [...orang.map(([id, o]) => ({ id, saham: o.saham, total })), ...(sisa ? [{ id: 'SISA', saham: sisa, total }] : [])];
+    return bagianSatuHarta(dasar);
+  } catch { return null; }
+}
+
+function bagianSatuHarta(dasar: InputEngine): Bagian[] | null {
+  const hasil = hitungDzawilArham(dasar);
+  if (hasil.status !== 'OK') return null;
+  const orang = hasil.tabel.baris.flatMap(b => Object.entries(b.perOrang)).filter(([, o]) => o.saham > 0n);
+  const sisa = hasil.sisaKeluar?.saham ?? 0n;
+  const total = orang.reduce((n, [, o]) => n + o.saham, sisa);
+  return [...orang.map(([id, o]) => ({ id, saham: o.saham, total })), ...(sisa ? [{ id: 'SISA', saham: sisa, total }] : [])];
+}
+
+/** Selama kartunya belum lengkap, yang belum mendapat bagian bisa saja nanti mendapat. */
+export const kartuLengkap = (isian: Isian, mayit: IdOrang) => !!daftarKartu(isian).find(kartu => kartu.milik === mayit)?.daftar.every(p => p.kurang === null);
+
+/** Siapa yang mewarisi langsung dari `mayit`, termasuk yang wafat belakangan. null = belum bisa dihitung. */
+export function penerimaHarta({ kasus, jawab }: Isian, mayit: IdOrang): Set<IdOrang> | null {
+  // Penyebab wafat almarhum kedua dst. belum tercatat di graf, jadi hasilnya belum tentu benar.
+  if (masihBelumDiisi(kasus) || (mayit !== kasus.graf.idPewaris && jawab[`sebab:${mayit}`] === 'ada')) return null;
+  try {
+    const saatItu = saatWafat(kasus, mayit);
+    // [R12-6] yang wafat bersamaan tidak saling mewarisi: harta ini untuk ahli waris yang masih hidup.
+    const wafat = new Set([mayit, ...(kasus.gharqa?.anggota ?? [])]);
+    const orang = Object.fromEntries(Object.entries(saatItu.graf.orang).map(([id, o]) => [id, wafat.has(id) ? { ...o, statusHidup: 'wafat' as const } : o]));
+    const bagian = bagianSatuHarta(keInputEngine({ ...saatItu, graf: { ...saatItu.graf, orang } }));
+    return bagian && new Set(bagian.map(satu => satu.id));
   } catch { return null; }
 }

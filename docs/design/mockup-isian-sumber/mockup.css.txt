@@ -38,7 +38,6 @@
 /* Hapus di pojok, supaya pilihan keadaan memakai lebar penuh di HP. */
 .tanya-terbuka .orang{position:relative;display:block}
 .tanya-terbuka .orang>.hapus{position:absolute;top:6px;right:10px;margin:0}
-.tanya-terbuka .orang:has(>.hapus) .peran{display:block;padding-right:96px}
 /* Pilihan yang belum bisa dipakai: tetap tampil dan terbaca, garisnya putus-putus, alasannya di bawah. */
 .seg button[aria-disabled=true]{border-style:dashed;color:var(--ink-muted);background:none;cursor:help}
 .alasan-kunci{margin:0;font-size:14px;line-height:1.5;color:var(--ink-muted)}
@@ -50,22 +49,30 @@ html{overflow-anchor:none}
 /* Ruang cadangan: isian yang memendek di dasar halaman tidak menarik tombolnya turun. */
 .kanvas-keluarga{padding-bottom:140px}
 .tooltip-orang{display:flex;flex-direction:column;gap:2px;font-size:14px}
-/* Ajakan nama: kotak hijau muda; ukurannya sama dengan keadaan biasa. */
-.kolom-nama{display:flex;flex-direction:column;gap:4px;width:100%;max-width:380px;box-sizing:border-box;padding:8px 9px 10px;border:1px solid transparent;border-radius:var(--radius-md);margin-inline:-10px}
-.kolom-nama>span{display:flex;align-items:center;gap:6px;font:600 14px/1.3 var(--font-sans);color:var(--ink-muted)}
-.kolom-nama small{font-weight:400;font-size:13px;margin-inline-start:auto}
-.kolom-nama input{width:100%;box-sizing:border-box;min-height:42px;padding:8px 12px;border:1px solid #7f8c7c;border-radius:var(--radius-sm);background:#fff;color:var(--ink);font:500 16px var(--font-sans)}
-.kolom-nama input::placeholder{color:#66736a}
-.kolom-nama input:focus-visible{outline:3px solid var(--focus);outline-offset:1px}
-.kolom-nama.minta{background:#e3f4e6;border-color:#3f9c6b}
-.kolom-nama.minta>span{color:#14532f}
-.grup>.kolom-nama{margin-inline:0}
+/* Judul orang + "Beri nama" dalam satu baris setinggi kolom isiannya. */
+.judul-bernama{display:flex;align-items:center;gap:2px 12px;min-height:44px;min-width:0}
+.judul-bernama .judul{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 8px;min-width:0}
+.judul-bernama h2{margin:0}
+.beri-nama{flex:none;display:inline-flex;align-items:center;gap:5px;min-height:44px;padding:0 6px;border:0;background:none;color:var(--ink-muted);font:500 14px var(--font-sans);cursor:pointer;white-space:nowrap}
+.beri-nama:hover{text-decoration:underline;text-underline-offset:3px}
+.beri-nama:focus-visible{outline:3px solid var(--focus);outline-offset:1px;border-radius:var(--radius-sm)}
+.beri-nama.minta{color:#14663a;font-weight:600}
+.judul-bernama input{width:100%;max-width:320px;box-sizing:border-box;height:44px;padding:8px 12px;border:1px solid #7f8c7c;border-radius:var(--radius-sm);background:#fff;color:var(--ink);font:500 16px var(--font-sans)}
+.judul-bernama input::placeholder{color:#66736a}
+.judul-bernama input:focus-visible{outline:3px solid var(--focus);outline-offset:1px}
+/* Orang yang tidak sedang diisi: satu baris. */
+.tanya-terbuka .orang{padding:6px 12px}
+.tanya-terbuka .orang.isi-terbuka{padding-bottom:12px}
+.tanya-terbuka .orang:not(.isi-terbuka){display:flex;align-items:center;background:none;border-color:var(--divider)}
+.tanya-terbuka .orang.kurang{border-color:var(--aksen)}
+.orang:not(.isi-terbuka) .kol-orang{flex:1;flex-direction:row;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:0 12px}
+.keadaan-ringkas{font-size:14px;color:var(--ink-muted)}
+.orang.kurang .keadaan-ringkas{color:#8a3409;font-weight:600}
+.buka-baris{flex:none;margin:0 -8px 0 0}
+.orang.isi-terbuka:has(>.hapus) .judul-bernama{padding-right:96px}
 /* Pertanyaan tambahan menjorok di bawah jawaban yang memunculkannya. */
 .deret-tanya>.susulan{margin-inline-start:calc(var(--tingkat)*22px);padding-inline-start:16px;border-inline-start:3px solid #3f9c6b}
-.tanda-tambahan{margin:0;display:flex;flex-wrap:wrap;gap:4px 10px;align-items:center;font-size:14px;color:#14532f}
-.tanda-tambahan b,.lencana-baru{padding:3px 9px;border-radius:999px;background:#d3eeda;color:#14532f;font:600 13px/1.3 var(--font-sans)}
-.tanda-tambahan+h3{margin-top:-6px}
-.lencana-baru{margin-inline-start:auto}
+.tanda-tambahan{margin:0 0 -8px;font-size:14px;color:#14532f}
 /* Pohon: warna kotak = keadaan, lambang = jenis kelamin, baris = generasi. */
 .bagan{position:relative}
 .bagan svg{position:absolute;top:0;overflow:visible;pointer-events:none}
@@ -102,3 +109,8 @@ button.simpul:focus-visible{outline:3px solid #ffd76a;outline-offset:2px}
 .pohon-samping .bagan .lambang{width:21px;height:21px;font-size:11px}
 .pohon-samping .tautan-pohon-lengkap{display:block;margin:12px auto 0}
 @media(max-width:560px){.pohon-baru .pohon-penuh-atas{flex-wrap:nowrap;gap:8px}.pohon-baru .pohon-penuh-atas h2{font-size:17px}.pohon-baru .pohon-penuh-alat{flex-wrap:nowrap;gap:6px}}
+.pilih-harta{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin-bottom:14px}
+.pohon-penuh .pilih-harta{margin:0;padding:0 16px 10px}
+.pilih-harta button{min-height:40px;padding:6px 14px;border:1px solid rgba(255,255,255,.6);border-radius:var(--radius-pill);background:none;color:#fff;font:500 14px var(--font-sans);cursor:pointer}
+.pilih-harta button[aria-checked=true]{background:#ffe08a;border-color:#ffe08a;color:#14211d;font-weight:600}
+.pilih-harta button:focus-visible{outline:3px solid #fff;outline-offset:2px}

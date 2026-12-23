@@ -62,3 +62,11 @@ test('keluarga acak', () => {
     for (const tumpuk of [{ lebar: 200, tinggi: 56 }, undefined]) periksa(tataPohon(buat(orang, nikah), U, tumpuk), `keluarga ${kali} ${tumpuk ? 'tumpuk' : 'lebar'} ${JSON.stringify(orang)}`);
   }
 });
+
+test('anak yang ibunya diketahui digantung di bawah ibunya, yang belum di bawah ayahnya', () => {
+  const graf = buat([['P', 'L'], ['S', 'P'], ['A1', 'L', 'P', 'S'], ['A2', 'P', 'P']], [['P', 'S']]);
+  const { kotak, ruas } = tataPohon(graf, U, { lebar: 190, tinggi: 56 });
+  expect(kotak.get('A1')!.x).toBeGreaterThan(kotak.get('S')!.x);
+  expect(kotak.get('A2')!.x).toBe(kotak.get('S')!.x);
+  expect(ruas.some(r => r.milik === 'S|A1') && ruas.some(r => r.milik === 'P|A2')).toBe(true);
+});

@@ -2,7 +2,7 @@
 // Menerima Isian (kasus + jawaban); menyerahkan satu kartu per almarhum berisi deret Pertanyaan.
 // Siapa yang perlu ditanya diputuskan engine (posisiPerluDitanya), sama untuk almarhum pertama maupun berikutnya.
 
-import type { IdOrang, KunciAhliWaris } from '@waris/engine';
+import type { GrafKeluarga, IdOrang, KunciAhliWaris } from '@waris/engine';
 import { adaBelumPasti, keInputEngine } from '@waris/latihan';
 import { tambahAhliWaris, daftarInduk, ubahOrang, batasJumlah, hitungIsian } from '../src/checklist';
 import { hapusBaris, orangDenganKunci as semuaDenganKunci } from '../src/isianBagian';
@@ -81,10 +81,13 @@ export function jelaskanOrang(kasus: Kasus, id: IdOrang): string[] {
   const orangTua = [satu.idAyah, satu.idIbu].filter((lain): lain is IdOrang => !!lain && !orang[lain]!.penghubung);
   const pasangan = pasanganDari(kasus, id);
   const anak = anakDari(kasus, id);
+  // Garis anak turun dari pewaris saja selama orang tua satunya belum diketahui; kunci ANAK_LK/ANAK_PR tidak melihat orang tua satunya, jadi bagian mereka sama.
+  const belumDiketahui = orangTua.length === 1 && orangTua[0] === idPewaris ? (orang[idPewaris]!.jenisKelamin === 'L' ? 'Ibunya' : 'Ayahnya') : null;
   const keadaan = id === idPewaris ? 'Almarhum yang hartanya dibagi' : satu.penghubung ? 'Belum kamu isi; muncul untuk menyambung garis keluarga'
     : kasus.belumDiisi?.includes(id) ? 'Keadaannya belum lengkap diisi' : JELAS_KEADAAN[keadaanOrang(kasus, id)]?.(nama(kasus, idPewaris)) ?? '';
   return [kapital(nama(kasus, id)), keadaan,
     orangTua.length ? `Anak dari ${gabung(orangTua.map(sebut))}` : '',
+    belumDiketahui ? `${belumDiketahui} belum diisi. Tidak memengaruhi harta ${nama(kasus, idPewaris)}.` : '',
     pasangan.length ? `${satu.jenisKelamin === 'L' ? 'Suami' : 'Istri'} dari ${gabung(pasangan.map(sebut))}` : '',
     anak.length ? `Orang tua dari ${gabung(anak.map(sebut))}` : ''].filter(Boolean);
 }
@@ -99,7 +102,7 @@ function dunia(kasus: Kasus): Kasus[] {
   return belumPasti.reduce<Kasus[]>((daftar, id) => daftar.flatMap(satu => [ganti(satu, [id], 'hidup'), ganti(satu, [id], 'wafat')]), [dasar]);
 }
 /** Keadaan saat `mayit` wafat: harta yang diuji hanya hartanya, dan almarhum sebelumnya sudah tidak ada. */
-function saatWafat(kasus: Kasus, mayit: IdOrang): Kasus {
+export function saatWafat(kasus: Kasus, mayit: IdOrang): Kasus {
   const { gharqa: _g, ...inti } = kasus;
   const urutan = [kasus.graf.idPewaris, ...kasus.urutanWafat];
   const sudahWafat = new Set(urutan.slice(0, urutan.indexOf(mayit)));
@@ -271,7 +274,7 @@ function susun(isian: Isian): Kartu[] {
       if (dari !== milik && !semua.length && !perlu(kasus, milik, dari, 'ANAK_LK') && !perlu(kasus, milik, dari, 'ANAK_PR')) return;
       const p = tanyaOrang({
         id: `anak:${dari}`, pendek: dari === milik ? 'Anak' : `Anak ${D}`, pemilik: dari, kunci: ['ANAK_LK', 'ANAK_PR'], sebutan: 'anak', semua,
-        ...(dari === milik ? {} : { tambahan: { tingkat, sebab: `Muncul karena ${D} wafat lebih dulu` } }),
+        ...(dari === milik ? {} : { tambahan: { tingkat, sebab: `Karena ${D} wafat lebih dulu` } }),
         teks: lama.length ? `Selain ${gabungNama(kasus, lama)}, apakah ${D} punya anak lain?` : `Apakah ${D} punya anak?`,
         keterangan: dari === milik ? 'Anak kandung, termasuk yang sudah wafat.' : 'Anaknya bisa ikut mewarisi.',
       });
@@ -380,9 +383,23 @@ const denganJawab = (isian: Isian, kunci: string, nilai: string | IdOrang[]): Is
 export function tambahOrang(isian: Isian, p: Pertanyaan, kunci: KunciAhliWaris): Isian {
   const { kasus } = isian;
   if (!bolehTambah(isian, p, kunci)) return isian;
-  const graf = tambahAhliWaris(kasus.graf, p.milik, kunci);
-  const id = Object.keys(graf.orang).find(satu => !kasus.graf.orang[satu] && !graf.orang[satu]!.penghubung)!;
+  const { graf: mentah, id } = tambahKeGraf(kasus, p.milik, kunci);
+  const graf = tanpaTebakanOrangTua(kasus, mentah, p.milik, kunci, id);
   return denganJawab(denganJawab({ ...isian, kasus: tandaiBelumDiisi(rapikanKeadaan({ ...kasus, graf }), id, true) }, p.id, 'ya'), `tempat:${id}`, p.id);
+}
+function tambahKeGraf(kasus: Kasus, milik: IdOrang, kunci: KunciAhliWaris) {
+  const graf = tambahAhliWaris(kasus.graf, milik, kunci);
+  return { graf, id: Object.keys(graf.orang).find(satu => !kasus.graf.orang[satu] && !graf.orang[satu]!.penghubung)! };
+}
+/**
+ * tambahAhliWaris menganggap satu-satunya istri/suami sebagai orang tua semua anak, padahal bisa dari pernikahan lain.
+ * Anggapan itu dilepas; ditanyakan (`ibu:`/`anakSiapa:`) hanya bila orang tua atau anaknya wafat belakangan.
+ */
+function tanpaTebakanOrangTua(lama: Kasus, graf: GrafKeluarga, milik: IdOrang, kunci: KunciAhliWaris, idBaru: IdOrang): GrafKeluarga {
+  if (kunci === 'ISTRI' || kunci === 'SUAMI') return { ...graf, orang: { ...graf.orang, ...lama.graf.orang } };
+  if (kunci !== 'ANAK_LK' && kunci !== 'ANAK_PR') return graf;
+  const { idAyah, idIbu, ...sisa } = graf.orang[idBaru]!;
+  return { ...graf, orang: { ...graf.orang, [idBaru]: { ...sisa, ...(idAyah === milik ? { idAyah } : { idIbu: idIbu! }) } } };
 }
 /** Istri paling banyak 4, suami 1; yang sudah tercatat (juga yang wafat) ikut dihitung. */
 export const bolehTambah = ({ kasus }: Isian, p: Pertanyaan, kunci: KunciAhliWaris): boolean =>
