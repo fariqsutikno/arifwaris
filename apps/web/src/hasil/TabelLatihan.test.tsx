@@ -40,6 +40,8 @@ const pilih = (nama: string, nilai: string) => fireEvent.change(screen.getByRole
 const ketik = (nama: string, nilai: string) => fireEvent.change(screen.getByRole('textbox', { name: nama }), { target: { value: nilai } });
 const kotak = (nama: string) => screen.getByRole('textbox', { name: nama }) as HTMLInputElement;
 const periksa = () => fireEvent.click(screen.getByRole('button', { name: 'Periksa' }));
+/** Dua usaha salah dengan isian berbeda (Periksa ulang tanpa perubahan tidak dihitung); berakhir di Istri 1/4. */
+const periksa2x = () => { periksa(); pilih('Istri', '1/2'); periksa(); pilih('Istri', '1/4'); };
 
 function isiBenar() {
   pilih('Istri', '1/8'); pilih('Anak laki-laki', 'Ashabah'); pilih('Anak perempuan', 'Ashabah');
@@ -122,8 +124,26 @@ describe('TabelLatihan — soal biasa', () => {
     pilih('Istri', '1/4');
     periksa();
     expect(screen.queryByRole('button', { name: 'Butuh petunjuk?' })).toBeNull();
+    pilih('Istri', '1/2');
     periksa();
     expect(screen.getByRole('button', { name: 'Butuh petunjuk?' })).toBeTruthy();
+  });
+
+  it('Periksa berulang tanpa perubahan isian dihitung satu kali, juga setelah dimuat ulang (T108)', () => {
+    const tampil = () => render(<TabelLatihan tabel={tabel161} mode="latihan" jangkar={pilihJangkar(tabel161, () => 0)} terbuka={false}
+      saatPercobaan={saatPercobaan} kodeSoal="H-ULANG" revisiSoal="r1"
+      bantuan={{ konteks: KONTEKS_KOSONG, xp: { bobot: 20, masihAda: true, hangus: false }, saatPetunjuk, saatBukaKolom }} />);
+    const pertama = tampil();
+    isiBenar();
+    pilih('Istri', '1/4');
+    periksa(); periksa(); periksa(); periksa(); periksa();
+    pertama.unmount();
+    tampil();
+    periksa();
+    expect(saatPercobaan).toHaveBeenCalledTimes(1);
+    expect(screen.queryByRole('button', { name: 'Butuh petunjuk?' })).toBeNull();
+    expect(screen.getByText('12 XP · +8 kalau tanpa petunjuk')).toBeTruthy();
+    expect(umpanTeks()).toBeTruthy();
   });
 
   it('tangga bantuan bertahan saat dimuat ulang (LAT-006)', () => {
@@ -132,7 +152,7 @@ describe('TabelLatihan — soal biasa', () => {
       saatPercobaan={saatPercobaan} bantuan={bantuan} kodeSoal="H-UJI" revisiSoal="r1" />);
     const pertama = tampil();
     pilih('Istri', '1/4');
-    periksa(); periksa();
+    periksa2x();
     expect(screen.getByRole('button', { name: 'Butuh petunjuk?' })).toBeTruthy();
     pertama.unmount();
     tampil();
@@ -143,7 +163,7 @@ describe('TabelLatihan — soal biasa', () => {
   it('petunjuk 1 lalu 2 tercatat per kolom; kartu satu aksi berikutnya; jawaban kolom dibuka setelah mengetik hangus', () => {
     tampilkanBantuan();
     pilih('Istri', '1/4');
-    periksa(); periksa();
+    periksa2x();
     fireEvent.click(screen.getByRole('button', { name: 'Butuh petunjuk?' }));
     expect(screen.getByRole('heading', { name: 'Petunjuk 1 dari 2 · kolom Bagian' })).toBeTruthy();
     expect(saatPetunjuk).toHaveBeenLastCalledWith('bagian', 1);
@@ -167,7 +187,7 @@ describe('TabelLatihan — soal biasa', () => {
   it('XP sudah didapat atau sudah hangus: buka kolom tanpa mengetik; Buka semua kolom menyelesaikan soal', () => {
     tampilkanBantuan({ bobot: 20, masihAda: false, hangus: false });
     pilih('Istri', '1/4');
-    periksa(); periksa();
+    periksa2x();
     naikiTanggaSampaiBukaKolom();
     expect(screen.queryByRole('alertdialog')).toBeNull();
     fireEvent.click(screen.getByRole('button', { name: 'Buka semua kolom' }));
@@ -181,7 +201,7 @@ describe('TabelLatihan — soal biasa', () => {
     tampilkanBantuan();
     expect(screen.getByText('12 XP · +8 kalau tanpa petunjuk')).toBeTruthy();
     pilih('Istri', '1/4');
-    periksa(); periksa();
+    periksa2x();
     fireEvent.click(screen.getByRole('button', { name: 'Butuh petunjuk?' }));
     expect(screen.getByText('12 XP · bonus mandiri lepas')).toBeTruthy();
   });

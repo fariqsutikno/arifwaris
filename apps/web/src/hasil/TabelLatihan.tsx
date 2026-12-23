@@ -122,8 +122,10 @@ export function TabelLatihan({ tabel, mode, jangkar, saatPercobaan, terbuka, ban
   const [usaha, setUsaha] = useState(tanggaAwal?.usaha ?? 0);
   const [salah, setSalah] = useState(tanggaAwal?.salah ?? 0);
   const [tingkatPetunjuk, setTingkatPetunjuk] = useState<Record<string, 1 | 2>>(tanggaAwal?.tingkatPetunjuk ?? {});
+  // Isian pada Periksa terakhir yang belum benar: Periksa ulang tanpa perubahan tidak dihitung dan tidak dilaporkan (LAT-006).
+  const terakhirDiperiksa = useRef(tanggaAwal?.terakhirDiperiksa);
   useEffect(() => {
-    if (kodeSoal) simpanTanggaSoal(kodeSoal, { revisi: revisiSoal, usaha, salah, dibuka: [...dibuka], tingkatPetunjuk });
+    if (kodeSoal) simpanTanggaSoal(kodeSoal, { revisi: revisiSoal, usaha, salah, dibuka: [...dibuka], tingkatPetunjuk, terakhirDiperiksa: terakhirDiperiksa.current });
   }, [usaha, salah, dibuka, tingkatPetunjuk]); // eslint-disable-line react-hooks/exhaustive-deps
   const [sasaran, setSasaran] = useState<string | null>(null);
   const [dialogBuka, setDialogBuka] = useState<string | 'semua' | null>(null);
@@ -143,6 +145,9 @@ export function TabelLatihan({ tabel, mode, jangkar, saatPercobaan, terbuka, ban
     setKolomSalahLain(nilai.jenis === 'salah' ? hasilKolom.filter(kolom => kolom.status === 'salah').length - 1 : 0);
     setTolakBulat(false);
     setSasaran(nilai.jenis === 'benar' ? null : kolomSasaran(hasilKolom, dibuka));
+    const diperiksa = JSON.stringify(efektif);
+    if (nilai.jenis !== 'benar' && terakhirDiperiksa.current === diperiksa) return;
+    terakhirDiperiksa.current = diperiksa;
     if (nilai.jenis !== 'benar' && hitungTerisi(isian) > 0) setUsaha(jumlah => jumlah + 1);
     if (nilai.jenis === 'salah') setSalah(jumlah => jumlah + 1);
     if (nilai.jenis === 'belumLengkap') return;
@@ -150,7 +155,7 @@ export function TabelLatihan({ tabel, mode, jangkar, saatPercobaan, terbuka, ban
   };
   const kosongkan = () => {
     if (hitungTerisi(isian) > 0) saatKosongkan?.();
-    setIsian({ kepala: {}, sel: {} }); setHasil(null); setTolakBulat(false);
+    setIsian({ kepala: {}, sel: {} }); setHasil(null); setTolakBulat(false); terakhirDiperiksa.current = undefined;
     setDibuka(new Set()); setUsaha(0); setSalah(0); setTingkatPetunjuk({}); setSasaran(null);
   };
 

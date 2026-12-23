@@ -95,7 +95,9 @@ describe('GharqaLatihan: tangga bantuan dan isian tersimpan', () => {
     const harta = screen.getAllByRole('combobox')[0]!;
     fireEvent.change(harta, { target: { value: 'Terhalang' } });
     const periksa = screen.getAllByRole('button', { name: 'Periksa' })[0]!;
-    fireEvent.click(periksa); fireEvent.click(periksa);
+    fireEvent.click(periksa);
+    fireEvent.change(harta, { target: { value: '1/2' } });
+    fireEvent.click(periksa);
     expect(screen.getAllByRole('button', { name: 'Butuh petunjuk?' })).toHaveLength(1);
   });
 

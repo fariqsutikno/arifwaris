@@ -7,7 +7,7 @@ import type { PredikatSoal } from './tanggaBantuan';
 const KUNCI_BANTUAN_SOAL = 'arif-waris:bantuan-soal';
 
 /** Keadaan tangga bantuan percobaan yang sedang berjalan, supaya muat ulang tidak menghapusnya (LAT-006). */
-export interface TanggaTersimpan { revisi?: string | undefined; usaha: number; salah: number; dibuka: string[]; tingkatPetunjuk: Record<string, 1 | 2> }
+export interface TanggaTersimpan { revisi?: string | undefined; usaha: number; salah: number; dibuka: string[]; tingkatPetunjuk: Record<string, 1 | 2>; terakhirDiperiksa?: string | undefined }
 
 export interface BantuanSoal { xpHangus: boolean; tangga?: TanggaTersimpan; predikat?: PredikatSoal; /** Waktu aktif penyelesaian terakhir (detik), untuk kolom Waktu di Riwayat tamu. */ detikAktif?: number | undefined }
 
