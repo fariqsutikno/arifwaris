@@ -1111,3 +1111,8 @@ Format baris selesai: `- [x] Txxx ... — commit abc1234 · cek: #/rute langkah 
   `emas.json`: semua kasus lama sama persis dengan branch; yang bertambah hanya kasus main MZ12–MZ17. Satu kalimat 'aul pada MZ16 (4 tempat) berbeda dari emas main ("): setiap" → "). Setiap") karena kalimat itu sudah dipecah di branch (db353f2e, CPY-039), bukan karena T116d.
 - [x] T332 Urutan deploy aman ditulis di docs/qa/perbaikan/langkah-deploy.md: 14 migrasi satu per satu tanpa `supabase db push`, pemeriksaan dan cara mundur tiap tahap, lalu edge function → pelajaran 5-1b → web → diksi → materi → jadwal. Penerapan migrasi, pencatatan riwayat, dan kueri pemeriksaannya dicoba di salinan DB lokal; produksi tidak disentuh.
 - [x] T333 Verifikasi akhir sesudah penggabungan: tes semua paket, tsc, build web dan admin, pgTAP 52 berkas/733 tes di salinan `uji_gabung_main` (DB lokal asli tidak dimigrasi). Satu tes goyah diperbaiki: laciKembali menunggu 50 ms tetap dan gagal saat mesin sibuk, kini menunggu hasilnya.
+
+### Revamp Lab Hitung, Belajar, tabel, Tentang, Beranda (2026-12-23)
+
+- [x] T337 Bug kartu modul Belajar saling menimpa dan kehilangan warna; blok warna di tautan kaki. Sebab: gaya ubin bank lama di `latihan.css` yang sudah tidak dipakai.
+- [ ] T338 Revamp: audit dan mockup selesai (`docs/design/riset-ux-lab-belajar-2026-12-23.md`), menunggu pilihan pemilik.
