@@ -133,6 +133,7 @@ tingkat: menengah
 tanya: Pewaris meninggalkan empat istri dan anak perempuan saudara. Berapa bagian tiap istri?
 - 1/8 | Belum tepat. Itu bukan bagian istri pada susunan ini ([[#3]]).
 - 1/4 | Belum tepat. 1/4 milik seluruh kelompok istri ([[#3]]).
+- 1/32 | Belum tepat. Itu bila istri turun ke 1/8; dzawil arham tidak menurunkan bagian istri, jadi kelompok tetap 1/4.
 * 1/16 | Tepat. Seperempat milik kelompok istri dibagi kepada empat orang.
 pembahasan: Kelompok istri 1/4, dibagi empat menjadi 1/16 per istri.
 rujukan: R14-12
@@ -143,6 +144,7 @@ kode: K-12.4-4
 tingkat: sulit
 tanya: Temanmu berkata, "Karena ada cucu dari anak perempuan, suami turun ke 1/4 dan ikut dikurangi 'aul." Bagaimana kamu menilainya?
 - Setengah benar: turun ke 1/4 tetapi tidak ikut 'aul | Belum tepat. Penurunan itu pun tidak terjadi ([[#2]]).
+- Keliru: suami tetap 1/2, tetapi tetap ikut dikurangi 'aul | Belum tepat. Bagian pasangan dikeluarkan penuh lebih dahulu; 'aul hanya terjadi antarperantara.
 * Keliru: suami tetap 1/2 penuh dan tidak ikut dikurangi 'aul antarperantara | Tepat. Pasangan dikeluarkan lebih dahulu.
 - Benar, cucu seperti anak yang menurunkan suami | Belum tepat. Dzawil arham tidak menurunkan pasangan ([[#2]]).
 pembahasan: Bagian pasangan dikeluarkan penuh, baru sisanya dibagi dengan tanzil.

@@ -134,6 +134,7 @@ tanya: Pewaris tidak meninggalkan pasangan, dan satu-satunya kerabatnya adalah s
 * Sebagai ayah, mengambil seluruh harta | Tepat. Satu dzawil arham tanpa pasangan mengambil seluruh harta.
 - Sebagai ibu, mendapat 1/3 | Belum tepat. Paman seibu ditempatkan sebagai ayah ([[#2]]).
 - Sebagai ayah, mendapat 2/3 saja | Belum tepat. Tanpa pasangan dan tanpa perantara lain, ia mengambil seluruhnya ([[#4]]).
+- Sebagai ayah, mendapat 1/6 dan sisanya ke baitul mal | Belum tepat. Bila syarat dzawil arham terpenuhi, baitul mal tidak tegak; satu orang tanpa pasangan mengambil semuanya.
 pembahasan: Paman seibu ditempatkan sebagai ayah; satu orang tanpa pasangan mengambil seluruh harta.
 rujukan: R14-6
 ```
@@ -145,6 +146,7 @@ tanya: Temanmu berkata, "Bibi dari ibu dan bibi dari ayah sama-sama bibi, jadi b
 * Keliru: perantaranya berbeda, jadi bibi dari ibu 1/3 dan bibi dari ayah 2/3 | Tepat. Bagian dihitung antarperantara lebih dahulu.
 - Benar, nama hubungan yang sama berarti bagian sama | Belum tepat. Yang menentukan ialah perantaranya ([[#2]]).
 - Keliru: bibi dari ibu gugur karena ada bibi dari ayah | Belum tepat. Keduanya mendapat bagian ([[#3]]).
+- Keliru: bibi dari ayah 1/3 dan bibi dari ibu 2/3 | Belum tepat. Bagiannya terbalik; perantara ibu 1/3, perantara ayah 2/3.
 pembahasan: Bibi dari ibu ditempatkan sebagai ibu dan bibi dari ayah sebagai ayah.
 rujukan: R14-6
 ```

@@ -140,6 +140,7 @@ tanya: Seorang perempuan wafat meninggalkan suami dan anak laki-laki dari anak p
 * Tidak, pasangan boleh hadir bersama dzawil arham | Tepat. Pasangan tidak menerima radd.
 - Ya, pasangan menjadi penerima radd | Belum tepat. Pasangan tidak menerima radd ([[#3]]).
 - Ya, harus tidak ada ahli waris sama sekali | Belum tepat. Pasangan merupakan pengecualian ([[#3]]).
+- Tidak, tetapi suami turun ke 1/4 karena ada cucu | Belum tepat. Dzawil arham tidak menurunkan bagian pasangan; suami tetap 1/2.
 pembahasan: Pasangan merupakan pengecualian dalam syarat ini.
 rujukan: R14-4
 ```
@@ -149,6 +150,7 @@ kode: K-12.1-4
 tingkat: sulit
 tanya: Temanmu berkata, "Pewaris tidak punya anak laki-laki, jadi cucu dari anak perempuan pasti langsung mendapat harta." Bagaimana kamu menilainya?
 - Benar, hanya itu syaratnya | Belum tepat. Masih ada syarat lain ([[#3]]).
+- Keliru: cucu dari anak perempuan baru mewarisi setelah semua dzawil arham lain dipanggil | Belum tepat. Tidak ada antrean seperti itu; yang diperiksa dulu ialah ashabah, penerima radd, dan baitul mal.
 * Keliru: baitul mal, ashabah, dan penerima radd harus diperiksa dahulu | Tepat. Ibu penerima radd, misalnya, mendahului dzawil arham.
 - Keliru: dzawil arham tidak pernah mewarisi menurut Syafi'i | Belum tepat. Mereka mewarisi bila syaratnya terpenuhi ([[#4]]).
 pembahasan: Kalimat "tidak ada anak laki-laki" saja belum cukup.

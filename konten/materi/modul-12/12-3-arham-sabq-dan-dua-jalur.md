@@ -132,6 +132,7 @@ tingkat: menengah
 tanya: Pada contoh dua jalur dari kitab rujukan, hasilnya 4:1 bersama cucu laki-laki saudari sebapak. Berapa saham orang yang mempunyai dua jalur itu?
 - 1 dari 5, hanya jalur seibu | Belum tepat. Jalur kandung memberi 3 saham ([[#4]]).
 - 3 dari 5, hanya jalur kandung | Belum tepat. Jalur seibu juga memberi bagian ([[#4]]).
+- 2 dari 5, jalur kandung dan seibu masing-masing 1 | Belum tepat. Jalur kandung memberi 3 saham, bukan 1; jumlahnya 4.
 * 4 dari 5: 3 dari jalur kandung dan 1 dari jalur seibu | Tepat. Dua jalur dijumlahkan seolah dua orang.
 pembahasan: Kedua jalur tidak saling menghijab, sehingga sahamnya dijumlahkan.
 rujukan: R14-10
@@ -144,6 +145,7 @@ tanya: Temanmu berkata, "Anak perempuan bibi dari ayah kalah dari cucu perempuan
 - Keliru: yang dibandingkan hanya dalam satu arah kekerabatan | Belum tepat. Syafi'i memakai cakupan global, termasuk lintas arah ([[#2]]).
 * Keliru: yang dibandingkan langkah ke perantara; cucu satu langkah, anak perempuan bibi dua langkah | Tepat. Alasannya benar, hanya ukurannya yang salah.
 - Benar, yang diukur ialah kedekatan kepada pewaris | Belum tepat. Yang diukur ialah langkah ke ahli waris perantara ([[#2]]).
+- Keliru: anak perempuan bibi menang karena perantaranya laki-laki | Belum tepat. Jenis kelamin perantara tidak dipakai; yang dibandingkan jumlah langkah ke perantara.
 pembahasan: Sabq mengukur langkah ke perantara, dan berlaku di seluruh kelompok.
 rujukan: R14-10
 ```
