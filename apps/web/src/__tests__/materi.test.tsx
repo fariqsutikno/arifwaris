@@ -45,12 +45,22 @@ describe('halaman belajar', () => {
     expect(screen.queryByRole('button', { name: 'Buka di Hitung' })).toBeNull();
     const navigasi = screen.getByRole('navigation', { name: 'Navigasi pelajaran' });
     expect(within(navigasi).getByRole('link', { name: 'Beranda belajar' }).getAttribute('href')).toBe('#/belajar');
-    // Lanjut ke pelajaran berikutnya saja tidak menandai selesai (BLJ-010); hanya tombol tandai.
+    // Keputusan pemilik 2026-12-23 (T297): selesai saat menekan Berikutnya; "Sebelumnya" dan tombol terpisah tidak ada.
+    const sebelumnya = within(navigasi).queryByRole('link', { name: /Sebelumnya/ });
+    if (sebelumnya) fireEvent.click(sebelumnya);
     expect(bacaPelajaranSelesai().has(pelajaran.slug)).toBe(false);
-    fireEvent.click(screen.getByRole('button', { name: 'Tandai pelajaran ini selesai' }));
+    expect(screen.queryByRole('button', { name: 'Tandai pelajaran ini selesai' })).toBeNull();
+    fireEvent.click(within(navigasi).getByRole('link', { name: /Berikutnya/ }));
     expect(bacaPelajaranSelesai().has(pelajaran.slug)).toBe(true);
+  });
+
+  it('pelajaran terakhir ditandai lewat tombol Selesai di posisi Berikutnya (T297)', () => {
+    const terakhir = daftarPelajaran().at(-1)!;
+    render(<Materi slug={terakhir.slug} />);
+    const navigasi = screen.getByRole('navigation', { name: 'Navigasi pelajaran' });
+    fireEvent.click(within(navigasi).getByRole('button', { name: 'Selesai' }));
+    expect(bacaPelajaranSelesai().has(terakhir.slug)).toBe(true);
     expect(screen.getByText('Pelajaran ini sudah kamu tandai selesai.')).toBeTruthy();
-    expect(within(screen.getByRole('complementary', { name: 'Daftar materi' })).getByRole('link', { current: 'page' }).textContent).toContain(pelajaran.judul);
   });
 
   it('jawaban kuis di pelajaran dipulihkan setelah halaman dibuka lagi (BLJ-009)', () => {

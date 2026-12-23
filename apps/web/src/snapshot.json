@@ -36516,13 +36516,6 @@
    "versiTerbit": 873
   },
   {
-   "kunci": "belajar.tandai_selesai",
-   "halaman": "belajar",
-   "id": "Tandai pelajaran ini selesai",
-   "ar": null,
-   "versiTerbit": 873
-  },
-  {
    "kunci": "belajar.sudah_ditandai_selesai",
    "halaman": "belajar",
    "id": "Pelajaran ini sudah kamu tandai selesai.",
@@ -37688,6 +37681,13 @@
    "kunci": "hitung.bantuan.umpan_kolom_salah_lain",
    "halaman": "hitung",
    "id": "Masih ada {jumlah} kolom lain yang belum tepat.",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "belajar.tombol_selesai",
+   "halaman": "belajar",
+   "id": "Selesai",
    "ar": null,
    "versiTerbit": 873
   }

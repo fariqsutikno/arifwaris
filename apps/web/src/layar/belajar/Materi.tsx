@@ -1,8 +1,8 @@
 // Satu pelajaran, tata letak e-learning: sidebar (progres + daftar modul & pelajaran) di kiri, isi di kanan.
 // Di HP sidebar jadi laci dari kanan, dibuka lewat tombol yang menempel di tepi layar.
 // Isi = blok Markdown terbatas dari packages/content: teks, tabel, video YouTube, contoh kasus dihitung engine,
-// dan kuis cek pemahaman. Pelajaran selesai hanya bila pembaca menandainya sendiri (BLJ-010): menggulir atau lanjut tidak lagi dihitung selesai.
-// Navigasi bawah: Sebelumnya · Beranda belajar · Berikutnya, gayanya setara.
+// dan kuis cek pemahaman. Pelajaran selesai saat pembaca menekan "Berikutnya" di bawah isi, atau "Selesai" di pelajaran terakhir
+// (keputusan pemilik 2026-12-23); menggulir, sidebar, dan "Sebelumnya" tidak menandai. Navigasi bawah: Sebelumnya · Beranda belajar · Berikutnya.
 
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { nomorBagian, type Blok, type ContohKasus, type Pelajaran, type Potongan } from '@waris/content';
@@ -72,6 +72,7 @@ export function Materi({ slug }: { slug: string }) {
   const modul = daftarModul().find(modulIni => modulIni.nomor === pelajaran.modul);
   // Nomor bagian (2, 2b) dari satu fungsi yang sama dengan pemeriksa materi; jadi jangkar dan label judul.
   const nomorJudul = new Map(nomorBagian(pelajaran.blok).map(bagian => [bagian.indeksBlok, bagian.nomor]));
+  const tandaiSelesai = () => { tandaiPelajaranSelesai(pelajaran.slug); setVersiProgres(versi => versi + 1); };
   const nomorSoal = nomorUrutSoal(pelajaran.blok);
   const judulTabel = judulTiapTabel(pelajaran.blok);
   const judulBagian = new Map(nomorBagian(pelajaran.blok).map(bagian => [bagian.nomor, bagian.judul.map(potongan => ('teks' in potongan ? potongan.teks ?? '' : '')).join('')]));
@@ -107,11 +108,11 @@ export function Materi({ slug }: { slug: string }) {
         <nav className="navigasi-materi" aria-label={t('belajar.navigasi_pelajaran')}>
           <TautanNavigasi tujuan={sebelumnya} label={`${panahMundur()} ${t('belajar.sebelumnya')}`} />
           <a className="tautan-aksi" href={tautanBelajar()}><Ikon nama="rumah" /> {t('belajar.beranda_belajar')}</a>
-          <TautanNavigasi tujuan={berikutnya} label={`${t('belajar.berikutnya')} ${panah()}`} utama />
+          {berikutnya
+            ? <TautanNavigasi tujuan={berikutnya} label={`${t('belajar.berikutnya')} ${panah()}`} utama saatKlik={tandaiSelesai} />
+            : <button type="button" className="aw-btn aw-btn-secondary berikutnya" onClick={tandaiSelesai}>{t('belajar.tombol_selesai')}</button>}
         </nav>
-        {bacaPelajaranSelesai().has(pelajaran.slug)
-          ? <p className="kecil redup"><Ikon nama="benar" ukuran={15} /> {t('belajar.sudah_ditandai_selesai')}</p>
-          : <button type="button" className="aksi-teks" onClick={() => { tandaiPelajaranSelesai(pelajaran.slug); setVersiProgres(versi => versi + 1); }}>{t('belajar.tandai_selesai')}</button>}
+        {bacaPelajaranSelesai().has(pelajaran.slug) && <p className="kecil redup"><Ikon nama="benar" ukuran={15} /> {t('belajar.sudah_ditandai_selesai')}</p>}
       </main>
       <RailIsi bagian={bagian} aktif={posisi.aktif} />
       </div>
@@ -120,9 +121,9 @@ export function Materi({ slug }: { slug: string }) {
   );
 }
 
-function TautanNavigasi({ tujuan, label, utama }: { tujuan: Pelajaran | undefined; label: string; utama?: boolean }) {
+function TautanNavigasi({ tujuan, label, utama, saatKlik }: { tujuan: Pelajaran | undefined; label: string; utama?: boolean; saatKlik?: () => void }) {
   if (!tujuan) return null;
-  return <a className={utama ? 'aw-btn aw-btn-secondary berikutnya' : 'aw-btn aw-btn-secondary'} href={tautanBelajar(tujuan.slug)} title={tujuan.judul}>{label}</a>;
+  return <a className={utama ? 'aw-btn aw-btn-secondary berikutnya' : 'aw-btn aw-btn-secondary'} href={tautanBelajar(tujuan.slug)} title={tujuan.judul} onClick={saatKlik}>{label}</a>;
 }
 
 /** Sidebar: progres keseluruhan dan daftar modul; di HP jadi laci (dipasang ulang tiap pindah pelajaran, jadi tertutup lagi). */
