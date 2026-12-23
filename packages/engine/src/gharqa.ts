@@ -47,6 +47,7 @@ function periksaWafatSesudahnya(input: InputGharqa, { metode }: MetodeGharqa): G
     return { status: 'TIDAK_DIDUKUNG', refs: ['R13-19'],
       alasan: 'Saling mewarisi antar korban (madzhab Hanbali) lalu ada ahli waris yang wafat sesudahnya belum didukung di aplikasi ini.' };
   }
+  // Lebih ketat dari perlu (MG7): orang hilang atau janin yang bukan kerabat siapa pun di kelompok ini juga ikut menolak.
   if (adaTaqdir(input)) {
     return { status: 'TIDAK_DIDUKUNG', refs: ['R12-6', 'R13-4'],
       alasan: 'Wafat bersamaan lalu ada yang wafat sesudahnya belum didukung bila ada janin, orang hilang, atau khuntsa.' };

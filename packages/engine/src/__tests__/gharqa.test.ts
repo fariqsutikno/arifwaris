@@ -204,6 +204,17 @@ describe('Gharqa lalu ada yang wafat sesudahnya [R12-6]', () => {
     expect(hartaC).toMatchObject({ jamiah: 24n, saham: { WC: 7n, 'sisaKeluar:C': 9n, 'sisaKeluar:DC': 8n }, nominal: { WC: 700n } });
   });
 
+  test('[SYF] terlupakan tanpa wafat sesudahnya: sisa yang keluar tetap terhitung [R09-9]', () => {
+    const { SB: _, ...orang } = grafBC.orang;
+    const dasar = { ...input({ ...grafBC, orang }), konfigurasi: { ...input(grafBC).konfigurasi, kebijakanSisa: 'baitulMal' as const } };
+    const hasil = gharqaBC({ dasar, keadaan: 'terlupakan' });
+    if (hasil.status !== 'MAUQUF') throw new Error(hasil.status);
+    expect(hasil.skenario[0]!.urutan).toEqual(['B', 'C']);
+    // Harta C: WC 1/8, DC 4/8; B sudah wafat, jadi sisa 3/8 ke baitul mal.
+    const hartaC = hasil.skenario[0]!.harta.find(harta => harta.mayit === 'C')!;
+    expect(hartaC).toMatchObject({ jamiah: 8n, saham: { WC: 1n, DC: 4n, 'sisaKeluar:C': 3n } });
+  });
+
   test('MG7: dengan janin → TIDAK_DIDUKUNG', () => {
     const JN = p('JN', 'L', { statusHidup: 'dalamKandungan', idAyah: 'B', idIbu: 'WB' });
     const graf = { ...grafBC, orang: { ...grafBC.orang, JN } };
