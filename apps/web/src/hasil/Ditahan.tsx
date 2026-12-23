@@ -40,7 +40,7 @@ export function KelompokDitahan({ ringkasan, judul, label = t('hasil.ditahan.dit
     <section aria-labelledby="judul-ditahan">
       <JudulKelompok id="judul-ditahan" judul={judul} jumlah={daftar.length} />
       <ul className="daftar-bagian kelompok-ditahan">
-        {daftar.map(orang => <BarisOrang key={orang.id} orang={orang} redup saatPilih={saatPilih} uang={label} pecahan={TEKS_SEBAB[orang.sebab]()} />)}
+        {daftar.map(orang => <BarisOrang key={orang.id} orang={orang} jenis={ringkasan.jenisKelamin[orang.id]} redup saatPilih={saatPilih} uang={label} pecahan={TEKS_SEBAB[orang.sebab]()} />)}
       </ul>
     </section>
   );
@@ -73,7 +73,7 @@ export function UbinMenunggu({ ringkasan, saatPilih, saatBagiSekarang }: Pick<Um
           <JudulKelompok judul={t('hasil.ditahan.sudah_pasti')} jumlah={ringkasan.penerima.length} />
           <ul className="daftar-bagian">
             {ringkasan.penerima.map(orang => (
-              <BarisOrang key={orang.id} orang={orang} saatPilih={saatPilih} uang={pecahanTeks(orang.saham, ringkasan.penyebut, 'sederhana')}
+              <BarisOrang key={orang.id} orang={orang} jenis={ringkasan.jenisKelamin[orang.id]} saatPilih={saatPilih} uang={pecahanTeks(orang.saham, ringkasan.penyebut, 'sederhana')}
                 pecahan={tetap(orang.id) ? persenTeks(orang.saham, ringkasan.penyebut) : t('hasil.ditahan.paling_sedikit')} />
             ))}
           </ul>

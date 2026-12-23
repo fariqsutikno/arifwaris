@@ -37984,6 +37984,55 @@
    "id": "Kebijakan Privasi",
    "ar": null,
    "versiTerbit": 873
+  },
+  {
+   "kunci": "hasil.penanda_laki",
+   "halaman": "hasil",
+   "id": "L",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hasil.penanda_perempuan",
+   "halaman": "hasil",
+   "id": "P",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hasil.tampilan_tabel",
+   "halaman": "hasil",
+   "id": "Tampilan tabel",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hasil.tabel_simpel",
+   "halaman": "hasil",
+   "id": "Simpel",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hasil.tabel_lengkap",
+   "halaman": "hasil",
+   "id": "Lengkap",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hasil.kolom_diterima",
+   "halaman": "hasil",
+   "id": "Diterima",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.dasar_per_orang",
+   "halaman": "hitung",
+   "id": "Saham satu kelompok dibagi ke tiap orang di dalamnya. Kelompok yang isinya satu orang sahamnya tetap.",
+   "ar": null,
+   "versiTerbit": 873
   }
  ]
 }

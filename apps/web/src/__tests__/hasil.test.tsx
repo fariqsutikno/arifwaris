@@ -134,15 +134,14 @@ describe('layar hasil', () => {
     render(<Uji awal={prototipe()} />);
     fireEvent.click(screen.getByRole('button', { name: 'Sembunyikan nominal' }));
     expect(within(pembagian()).queryByText('Rp 16.666.666')).toBeNull();
-    expect(within(pembagian()).getAllByText(/^1\/6$/).length).toBeGreaterThan(0);
-    expect(within(pembagian()).queryByText(/%/)).toBeNull(); // persen tidak lagi di baris
+    expect(within(pembagian()).getAllByText(/^1\/6 · /).length).toBeGreaterThan(0);
   });
 
   it('bentuk pecahan bisa diganti ke penyebut sama', () => {
     render(<Uji awal={prototipe()} />);
     fireEvent.click(screen.getByRole('radio', { name: 'Saham' }));
-    expect(within(pembagian()).getAllByText(/^12\/72$/).length).toBeGreaterThanOrEqual(2);
-    expect(within(pembagian()).queryAllByText(/^1\/6$/)).toHaveLength(0);
+    expect(within(pembagian()).getAllByText(/^12\/72 · /).length).toBeGreaterThanOrEqual(2);
+    expect(within(pembagian()).queryAllByText(/^1\/6 · /)).toHaveLength(0);
   });
 
   it('mode belajar menyembunyikan semua jawaban sampai diminta', () => {
@@ -220,6 +219,7 @@ describe('layar hasil', () => {
 
   it('tabel faraidh ala kitab: ashl dan tashih', () => {
     render(<Uji awal={prototipe()} />);
+    fireEvent.click(screen.getByRole('radio', { name: 'Lengkap' }));
     const tabel = screen.getByRole('table');
     expect(within(tabel).getByText(/Ashl/)).toBeTruthy();
     expect(within(tabel).getByText('24', { selector: 'th small' })).toBeTruthy();
@@ -341,13 +341,14 @@ describe('layar hasil', () => {
     expect(mode().querySelector('table')).toBeNull();
   });
 
-  it('Atur kolom menyembunyikan kolom tabel; kepala kolom yang disembunyikan tak lagi bisa dipilih', () => {
+  it('kembali ke Simpel menutup penjelasan kolom yang ikut hilang (T338)', () => {
     render(<Uji awal={prototipe()} />);
-    const tabel = screen.getByRole('table');
-    expect(within(tabel).getByText(/Ashl/)).toBeTruthy();
-    fireEvent.click(screen.getByRole('checkbox', { name: 'Ashl' }));
+    fireEvent.click(screen.getByRole('radio', { name: 'Lengkap' }));
+    fireEvent.click(within(screen.getByRole('table')).getByRole('button', { name: 'Ashl' }));
+    expect(screen.getByText('Dasar')).toBeTruthy();
+    fireEvent.click(screen.getByRole('radio', { name: 'Simpel' }));
     expect(within(screen.getByRole('table')).queryByText(/Ashl/)).toBeNull();
-    expect(screen.getByText(/3 dari 5|4 dari 5/)).toBeTruthy();
+    expect(screen.queryByText('Dasar')).toBeNull();
   });
 
   it('pintasan "Ubah ahli waris" membuka langkah ahli waris', () => {
@@ -358,6 +359,7 @@ describe('layar hasil', () => {
 
   it('istilah di tabel faraidh punya tooltip', () => {
     render(<Uji awal={prototipe()} />);
+    fireEvent.click(screen.getByRole('radio', { name: 'Lengkap' }));
     fireEvent.focus(within(screen.getByRole('table')).getByText('Tashih'));
     expect(screen.getByRole('tooltip').textContent).toMatch(/pembagi/);
   });

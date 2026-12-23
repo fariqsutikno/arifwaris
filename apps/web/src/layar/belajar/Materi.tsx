@@ -273,7 +273,7 @@ function AngkaContohBerkas({ berkas }: { berkas: string }) {
   if (!kasus || !tampil || !ringkasan) return null;
   const umum = { graf: kasus.graf, ringkasan, sembunyiNominal: false, saatPilih: () => {} };
   const tabel = tampil.jenis === 'biasa' && tampil.hasil.status === 'OK'
-    ? <TabelFaraidh sedangMenebak={false} hasil={tampil.hasil as HasilOk} ringkasan={ringkasan} sembunyiNominal={false} saatPilih={() => {}} ringkasKolomPerOrang />
+    ? <TabelFaraidh sedangMenebak={false} hasil={tampil.hasil as HasilOk} ringkasan={ringkasan} sembunyiNominal={false} saatPilih={() => {}} tempat="belajar" />
     : tampil.jenis === 'munasakhat' && tampil.hasil.status === 'OK'
       ? <TabelMunasakhatKitab {...umum} ringkasan={lengkapiPenerimaMunasakhat(ringkasan, kasus.graf, tampil.hasil)}
         rantai={rantaiMunasakhat(tampil.hasil, ringkasan.tirkah.bersih, kasus.satuanPembulatan)} nominal={tampil.hasil.nominal} />
@@ -312,7 +312,7 @@ function ContohDihitung({ blok, contoh, kasusSekarang, saatCoba }: { blok: Extra
         </PratinjauPohon>
       </div>
       <div className="wadah-tabel">
-        <TabelFaraidh sedangMenebak={false} hasil={tampil.hasil as HasilOk} ringkasan={ringkasan} sembunyiNominal={false} saatPilih={() => {}} ringkasKolomPerOrang />
+        <TabelFaraidh sedangMenebak={false} hasil={tampil.hasil as HasilOk} ringkasan={ringkasan} sembunyiNominal={false} saatPilih={() => {}} tempat="belajar" />
       </div>
       {blok.keterangan && (
         <ul className="keterangan-kasus">

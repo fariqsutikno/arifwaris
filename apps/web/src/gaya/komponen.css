@@ -298,23 +298,9 @@ body{margin:0;font-family:var(--font-sans);background:var(--surface);color:var(-
 .node-orang.almarhum{border-style:dashed;box-shadow:none;background:var(--surface-sunken);color:var(--ink)}
 .pohon.redup .node-orang:not(.sorot-langkah){opacity:.35}
 .wadah-tabel{padding:18px;overflow-x:auto}
-table.faraidh{width:100%;min-width:0;border-collapse:separate;border-spacing:0;border:1px solid var(--divider);border-radius:var(--radius-kartu);overflow:hidden;font-size:14px;background:var(--surface-raised)}
-.faraidh th,.faraidh td{padding:9px 10px;border-inline-end:1px solid var(--divider);border-bottom:1px solid var(--divider);text-align:center;vertical-align:middle}
-.faraidh th:last-child,.faraidh td:last-child{border-inline-end:0}
-.faraidh thead th{background:var(--surface-sunken);color:var(--ink);font:700 14px/1.3 var(--font-sans)}
-.faraidh thead th small{display:block;font:700 18px/1.2 var(--font-display);margin-top:2px;color:var(--ink)}
-.faraidh .kiri{text-align:start}
-.faraidh td.angka{font:700 18px/1 var(--font-display);font-variant-numeric:tabular-nums}
-.faraidh td.uang{font:700 16px/1 var(--font-display);text-align:end;white-space:nowrap}
-.orang-sel{display:flex;align-items:center;gap:8px;font-weight:700}
 .titik{flex:none;width:14px;height:14px;border-radius:var(--radius-xs);border:var(--border-w) solid var(--outline)}
 .titik.putus{border-style:dashed;background:transparent}
-.bagian-sel{display:block;font-weight:700;line-height:1.3}
-.bagian-sel small{display:block;font-weight:500;color:var(--ink-muted);font-size:12px}
 .faraidh tbody tr.terkait td{background:var(--primary-soft)}
-.faraidh tr.mahjub td{color:var(--ink-muted);background:repeating-linear-gradient(135deg,transparent 0 8px,var(--surface-sunken) 8px 10px)}
-.faraidh .ket-mahjub{color:var(--ink-muted);font-weight:500}
-.faraidh tfoot td{background:var(--surface-sunken);font-weight:700;border-bottom:0}
 .faraidh .kolom-sorot{box-shadow:inset 0 0 0 3px var(--primary)}
 .sidebar-hasil{display:flex;flex-direction:column;gap:14px}
 .catatan-hasil{padding:0 4px;font-size:14px;line-height:1.55;color:var(--ink-muted)}
@@ -576,8 +562,7 @@ summary.kepala-bulat::-webkit-details-marker{display:none}
 .tabel-materi th{background:var(--surface-sunken)}
 .contoh-kasus{margin:8px 0 20px;padding:16px;border:var(--border-w) solid var(--outline);border-radius:var(--radius-md);background:var(--surface-raised);display:flex;flex-direction:column;gap:8px;align-items:flex-start;max-width:100%;box-sizing:border-box}
 .contoh-kasus .wadah-tabel{padding:0;width:100%;box-sizing:border-box}
-/* BLJ-034: tabel contoh di HP dipadatkan supaya kolom Nominal ikut terlihat tanpa geser. */
-@media (max-width:560px){.contoh-kasus{padding:12px}.contoh-kasus .faraidh th,.contoh-kasus .faraidh td{padding:8px 3px}.contoh-kasus .faraidh td small{font-size:12px}.contoh-kasus table.faraidh{font-size:14px}.contoh-kasus .faraidh td.uang{font-size:12px}.contoh-kasus .faraidh thead th{font-size:12px}.contoh-kasus .faraidh thead th small{font-size:14px}.contoh-kasus .faraidh td.angka{font-size:16px}}
+@media (max-width:560px){.contoh-kasus{padding:12px}}
 
 /* Latihan */
 .daftar-soal{border:var(--border-w) solid var(--outline);border-radius:var(--radius-md);background:var(--surface-raised);overflow:hidden}
@@ -1492,7 +1477,6 @@ table.faraidh.ringkas{min-width:0}
 .faraidh .pengali{display:block;font-weight:600;opacity:.8}
 .faraidh th .ket{display:block;margin-top:2px;font:500 12px var(--font-sans);opacity:.8}
 .faraidh .jami{background:rgba(127,127,127,.12)}
-.faraidh thead th.jami{background:var(--primary-soft)}
 @media (max-width:900px){
   .isi-hero{grid-template-columns:1fr;align-items:start}
   .tata-hasil>*{grid-column:1/-1!important}
@@ -1783,7 +1767,6 @@ button.baris-bagian>svg{color:var(--ink-muted)}
 .alat-pembagian{align-items:center;gap:12px}
 
 /* Kepala kolom tabel bisa diketuk (acuan mockup): kolom terpilih oranye, hitungannya di kotak bawah tabel. Prosa "Dasar" menunggu rujukan KB. */
-.faraidh th.kolom-ketuk{cursor:pointer}
 /* Tombol/teks yang hanya dibaca pembaca layar dan tetap bisa difokus (tampil bergaris saat fokus pada induknya). */
 .hanya-pembaca{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
 .faraidh th{position:relative}
@@ -1791,9 +1774,6 @@ button.baris-bagian>svg{color:var(--ink-muted)}
 .faraidh .orang-tombol{display:block;width:100%;padding:0;border:0;background:none;color:inherit;font:inherit;text-align:start;cursor:pointer}
 .faraidh .orang-tombol:focus-visible{outline:3px solid var(--primary);outline-offset:2px;border-radius:var(--radius-xs)}
 .tabel-materi tbody th{background:none;font-weight:600}
-.faraidh th.kolom-ketuk.dipilih{background:var(--aksen-soft,#fdeadf);box-shadow:inset 0 -3px 0 var(--aksen)}
-.kotak-kolom{margin-top:10px;padding:12px 14px;border:1px solid var(--divider);border-radius:var(--radius-kartu);background:var(--surface-raised);font-size:14px;line-height:1.5}
-.kotak-kolom p{margin:4px 0 0}
 
 /* Alur penjelasan di modal orang (acuan mockup-hasil-per-kasus .alurM) */
 .alur-modal{list-style:none;margin:0;padding:0;counter-reset:titik}
@@ -1826,10 +1806,6 @@ button.baris-bagian>svg{color:var(--ink-muted)}
 .node-orang b{font-size:18px}
 .peran-node{font:600 12px/1.25 var(--font-sans);letter-spacing:0;text-transform:none;opacity:1;min-height:0}
 .legenda{font-size:14px}
-table.faraidh{font-size:16px}
-.faraidh th,.faraidh td{padding:11px 12px;border-color:#cfd8cc}
-.faraidh thead th{background:#f3f6ef;font-size:14px}
-.faraidh td.uang{font-size:16px}
 
 /* Panel pohon & tabel: kotak ringkas tanpa avatar, pecahan hijau, toolbar, Atur kolom (acuan mockup-hasil-per-kasus) */
 .wadah-pohon{overflow:auto}
@@ -1843,18 +1819,6 @@ table.faraidh{font-size:16px}
 .wadah-pohon .node-orang.almarhum .peran-node{color:rgba(255,255,255,.75)}
 .tombol-aliran{margin-inline-start:auto;display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:0 18px;border:0;border-radius:var(--radius-pill);background:var(--ink);color:var(--surface-raised);font:600 14px var(--font-sans);cursor:pointer}
 .tombol-aliran:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
-.faraidh .orang-sel{display:grid;gap:1px;font-weight:700;text-align:start}
-.faraidh .orang-sel small{font:400 12px/1.3 var(--font-sans);color:var(--ink-muted)}
-.faraidh td.dipilih-sel{background:#fff8f2}
-.atur-kolom{margin:0 0 10px;border:1px solid var(--divider);border-radius:var(--radius-kartu);background:var(--surface-raised)}
-.atur-kolom>summary{display:flex;justify-content:space-between;gap:12px;align-items:center;min-height:44px;padding:0 14px;font:600 14px var(--font-sans);cursor:pointer;list-style:none}
-.atur-kolom>summary::-webkit-details-marker{display:none}
-.atur-kolom>summary::after{content:"▾";margin-inline-start:8px}
-.atur-kolom>summary small{margin-inline-start:auto;font-weight:500;color:var(--ink-muted)}
-.atur-kolom[open]>summary{border-bottom:1px solid var(--divider)}
-.atur-kolom>div{display:flex;flex-wrap:wrap;gap:6px 18px;padding:10px 14px}
-.atur-kolom label{display:inline-flex;align-items:center;gap:8px;min-height:36px;font:500 14px var(--font-sans);cursor:pointer}
-.atur-kolom input{width:18px;height:18px;accent-color:var(--ink)}
 .alat-pohon{flex-wrap:wrap}
 .alat-pohon .alat-bulat{width:36px;height:36px}
 .tombol-aliran{flex:none;white-space:nowrap}
@@ -1863,12 +1827,7 @@ table.faraidh{font-size:16px}
 .halaman-hasil small,.halaman-hasil .angka{font-size:14px}
 .halaman-hasil .sub-kartu,.halaman-hasil .legenda,.halaman-hasil .lbl{font-size:16px}
 .halaman-hasil .kepala-info{font-size:14px}
-.halaman-hasil .baris-info b,.halaman-hasil .kotak-kolom,.halaman-hasil .atur-kolom>summary,.halaman-hasil .atur-kolom label{font-size:16px}
-.halaman-hasil .kotak-kolom p,.halaman-hasil .kotak-kolom b{font-size:inherit}
-.halaman-hasil .faraidh{font-size:16px}
-.halaman-hasil .faraidh th,.halaman-hasil .faraidh td{padding:10px 8px}
-.halaman-hasil .faraidh thead th{font-size:16px}
-.halaman-hasil .faraidh td.uang{font-size:18px}
+.halaman-hasil .baris-info b{font-size:16px}
 .halaman-hasil .wadah-pohon .node-orang b{font-size:16px}
 .halaman-hasil .wadah-pohon .node-orang .frac{font-size:16px}
 .halaman-hasil .wadah-pohon .node-orang .angka,.halaman-hasil .wadah-pohon .node-orang .peran-node{font-size:14px}
@@ -1923,7 +1882,7 @@ table.faraidh{font-size:16px}
 .halaman-hasil .ubin-h h2,.halaman-hasil .kartu-utama h2,.halaman-hasil h2.judul-kartu,.halaman-hasil .judul-kartu h2{font:700 var(--t-judul)/1.2 var(--font-display)}
 /* isi */
 .halaman-hasil .kalimat-hero,.halaman-hasil .baris-info b,.halaman-hasil .penjumlahan div,.halaman-hasil .penjumlahan dt,.halaman-hasil .penjumlahan dd,
-.halaman-hasil .kotak-kolom,.halaman-hasil .daftar-info b,.halaman-hasil .langkah-selanjutnya li,.halaman-hasil .baris-bagian{font-size:var(--t-isi)}
+.halaman-hasil .daftar-info b,.halaman-hasil .langkah-selanjutnya li,.halaman-hasil .baris-bagian{font-size:var(--t-isi)}
 .halaman-hasil .nama-bagian{font:600 var(--t-isi)/1.25 var(--font-sans)}
 .halaman-hasil .jumlah-bagian .angka{font:700 var(--t-nilai)/1.2 var(--font-sans)}
 .halaman-hasil .jumlah-bagian small{font:500 var(--t-isi)/1.2 var(--font-sans);color:var(--ink)}
@@ -1936,24 +1895,18 @@ table.faraidh{font-size:16px}
 .halaman-hasil .kepala-info{font:700 var(--t-label)/1.3 var(--font-sans);letter-spacing:.06em}
 /* tombol, chip, tautan */
 .halaman-hasil .pil-hero,.halaman-hasil .chip-madzhab,.halaman-hasil .tombol-aliran,.halaman-hasil .tautan-aksi,.halaman-hasil .tautan-hero,
-.halaman-hasil .segmen button,.halaman-hasil .tab-kecil button,.halaman-hasil summary,.halaman-hasil .pil-bulat,.halaman-hasil .atur-kolom label{font-size:var(--t-label);font-weight:600}
+.halaman-hasil .segmen button,.halaman-hasil .tab-kecil button,.halaman-hasil summary,.halaman-hasil .pil-bulat{font-size:var(--t-label);font-weight:600}
 /* tabel faraidh (bukti): semua sel 16, nama baris 600, hanya Jumlah tebal */
-.halaman-hasil .faraidh,.halaman-hasil .faraidh td,.halaman-hasil .faraidh th,.halaman-hasil .faraidh td.angka,.halaman-hasil .faraidh td.uang,.halaman-hasil .faraidh thead th,
-.halaman-hasil .faraidh .bagian-sel,.halaman-hasil .faraidh .kolom-ketuk,.halaman-hasil .faraidh thead th small{font-size:var(--t-label);font-weight:500}
-.halaman-hasil .faraidh td.kiri,.halaman-hasil .faraidh thead th{font-weight:600}
-.halaman-hasil .faraidh .orang-sel small{font-size:var(--t-kecil);font-weight:400}
 /* pohon */
 .halaman-hasil .wadah-pohon .node-orang b,.halaman-hasil .wadah-pohon .node-orang .frac{font-size:var(--t-label);font-weight:700}
 .halaman-hasil .wadah-pohon .node-orang .angka,.halaman-hasil .wadah-pohon .node-orang .peran-node,.halaman-hasil .avatar-orang{font-size:var(--t-kecil)}
 .halaman-hasil .judul-panel{font:700 var(--t-isi)/1.3 var(--font-sans)}
-.halaman-hasil .faraidh tfoot td{font-weight:700;color:var(--ink)}
 /* blok bawah: judul aksi = isi 18/600, keterangannya = label 16; kaki halaman = label */
 .halaman-hasil .daftar-aksi-ubin button>span>b,.halaman-hasil .urutan-selanjutnya li>b,.halaman-hasil .judul-pintu b,.halaman-hasil .ubin-pelajari .kepala-lipat b{font:600 var(--t-isi)/1.3 var(--font-sans)}
 .halaman-hasil .daftar-aksi-ubin button>span>span,.halaman-hasil .urutan-selanjutnya li>span,.halaman-hasil .ubin-pelajari .kepala-lipat span{font-size:var(--t-label);font-weight:400}
 .halaman-hasil .urutan-selanjutnya li{font-size:var(--t-label)}
 .halaman-hasil .kaki-hasil p,.halaman-hasil .kaki-hasil a,.halaman-hasil .kaki-hasil button{font-size:var(--t-label)}
 .halaman-hasil .baris-bagian .avatar-orang{font-size:var(--t-isi)}
-.halaman-hasil .faraidh .orang-sel small{font-size:var(--t-kecil)}
 .halaman-hasil .wadah-pohon .avatar-orang{font-size:var(--t-kecil)!important}
 .halaman-hasil .baris-bagian .avatar-orang{font-size:var(--t-isi)!important}
 /* Penanda aktif/filter: lembut (latar sage + garis aksen), bukan blok hitam yang meneriakkan diri. */

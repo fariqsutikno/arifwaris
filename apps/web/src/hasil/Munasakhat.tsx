@@ -59,7 +59,7 @@ export function KelompokMeninggal({ graf, ringkasan, rantai, sembunyiNominal, sa
       <JudulKelompok id="judul-meninggal" judul={t('hasil.munasakhat.meninggal_sebelum_dibagi')} jumlah={meninggal.length} />
       <ul className="daftar-bagian">
         {meninggal.map((langkah, indeks) => (
-          <BarisOrang key={langkah.mayit} redup saatPilih={saatPilih} uang={uangAtau(langkah.nominalMasuk, sembunyiNominal)}
+          <BarisOrang key={langkah.mayit} jenis={ringkasan.jenisKelamin[langkah.mayit]} redup saatPilih={saatPilih} uang={uangAtau(langkah.nominalMasuk, sembunyiNominal)}
             orang={{ id: langkah.mayit, nama: namaOrang(graf, ringkasan.statusOrang, langkah.mayit), kunci: kunciDari(ringkasan.statusOrang[langkah.mayit]) }}
             pecahan={t('hasil.munasakhat.dibagi_lagi_di_langkah', { langkah: angka(String(indeks + 2)) })} />
         ))}
