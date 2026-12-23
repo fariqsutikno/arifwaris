@@ -102,8 +102,14 @@ button.simpul:focus-visible{outline:3px solid #ffd76a;outline-offset:2px}
 .pohon-samping .legenda-pohon{margin-top:14px;justify-content:center}
 .pohon-penuh-isi .bagan{margin:24px 30px}
 .pohon-penuh-legenda .lipat-lagi{display:flex;align-items:center;gap:6px;margin-top:8px;padding:4px 0;border:0;background:none;color:#fff;font:600 13px var(--font-sans);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
-.pohon-samping .simpul{padding:5px 8px;gap:7px}
-.pohon-samping .bagan .lambang{width:21px;height:21px;font-size:11px}
+.simpul b{overflow-wrap:anywhere}
+/* Panel samping: kotak sempit, jadi lambangnya sebaris dengan nama dan seluruh lebar dipakai tulisan. */
+.pohon-samping .simpul{display:grid;place-content:center;padding:5px 7px;text-align:center;position:relative}
+.pohon-samping .simpul .tulisan{align-items:center}
+.pohon-samping .simpul b{display:block}
+.pohon-samping .simpul:not(.lipatan) b::before{content:attr(data-jk);display:inline-block;width:18px;height:18px;margin-right:6px;border-radius:50%;background:#235a94;color:#fff;font:700 10px/18px var(--font-sans);text-align:center;vertical-align:1px}
+.pohon-samping .simpul b[data-jk=P]::before{background:#9a3b67}
+.pohon-samping .simpul>.lambang{position:absolute;width:1px;height:1px;overflow:hidden;opacity:0}
 .pohon-samping .tautan-pohon-lengkap{display:block;margin:12px auto 0}
 @media(max-width:560px){.pohon-baru .pohon-penuh-atas{flex-wrap:nowrap;gap:8px}.pohon-baru .pohon-penuh-atas h2{font-size:17px}.pohon-baru .pohon-penuh-alat{flex-wrap:nowrap;gap:6px}}
 .pilih-harta{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin-bottom:14px}

@@ -11,6 +11,7 @@ const buat = (orang: Array<[IdOrang, 'L' | 'P', IdOrang?, IdOrang?]>, nikah: Arr
 
 function periksa({ kotak, ruas }: Tata, jejak: string) {
   const daftar = [...kotak];
+  expect(new Set(daftar.map(([, k]) => `${k.lebar}x${k.tinggi}`)).size, `${jejak}: ukuran kotak tidak seragam`).toBe(1);
   for (const [a, p] of daftar) for (const [b, q] of daftar) if (a < b) {
     expect(Math.abs(p.x - q.x) >= Math.min(p.lebar, q.lebar) - 0.1 || Math.abs(p.y - q.y) >= Math.min(p.tinggi, q.tinggi) - 0.1, `${jejak}: ${a} menimpa ${b}`).toBe(true);
   }
@@ -59,16 +60,20 @@ test('keluarga acak', () => {
       if (!r(3)) { const L = orang.at(-1)![1] === 'L'; if (r(2)) { orang.push([`NS${i}`, L ? 'P' : 'L']); nikah.push(L ? [`N${i}`, `NS${i}`] : [`NS${i}`, `N${i}`]); }
         for (let j = 1 + r(3); j--;) orang.push([`C${i}${j}`, 'L', ...(L ? [`N${i}`] : [undefined, `N${i}`]) as [IdOrang?, IdOrang?]]); }
     }
-    for (const tumpuk of [{ lebar: 200, tinggi: 56 }, undefined]) periksa(tataPohon(buat(orang, nikah), U, tumpuk), `keluarga ${kali} ${tumpuk ? 'tumpuk' : 'lebar'} ${JSON.stringify(orang)}`);
+    for (const lebarMaks of [380, undefined]) periksa(tataPohon(buat(orang, nikah), U, lebarMaks), `keluarga ${kali} ${lebarMaks ? 'sempit' : 'lebar'} ${JSON.stringify(orang)}`);
   }
 });
 
-test('anak yang ibunya diketahui digantung di bawah ibunya, yang belum di bawah ayahnya', () => {
-  const graf = buat([['P', 'L'], ['S', 'P'], ['A1', 'L', 'P', 'S'], ['A2', 'P', 'P']], [['P', 'S']]);
-  const { kotak, ruas } = tataPohon(graf, U, { lebar: 190, tinggi: 56 });
-  expect(kotak.get('A1')!.x).toBeGreaterThan(kotak.get('S')!.x);
-  expect(kotak.get('A2')!.x).toBe(kotak.get('S')!.x);
-  expect(ruas.some(r => r.milik === 'S|A1') && ruas.some(r => r.milik === 'P|A2')).toBe(true);
+test('panel sempit: suami-istri tetap sebaris, anak-cucu di bawahnya, dan garisnya menunjukkan anak siapa', () => {
+  const graf = buat([['P', 'L'], ['S', 'P'], ['A1', 'L', 'P', 'S'], ['A2', 'P', 'P'], ['M', 'P'], ['C', 'L', 'A1', 'M']], [['P', 'S'], ['A1', 'M']]);
+  const { kotak, cincin, ruas, tumpuk } = tataPohon(graf, U, 300);
+  const satu = (id: IdOrang) => kotak.get(id)!;
+  expect(tumpuk).toBe(true);
+  expect(satu('S').y).toBe(satu('P').y); expect(satu('M').y).toBe(satu('A1').y);
+  expect(satu('A1').x).toBe(satu('A2').x);
+  expect(satu('C').y).toBeGreaterThan(satu('A1').y); expect(satu('C').x).toBeGreaterThan(satu('A1').x);
+  const berangkatDariCincin = (milik: string) => ruas.some(r => r.milik === milik && cincin.some(([x, y]) => r.titik[0] === x && r.titik[1] === y));
+  expect(berangkatDariCincin('P|S|A1')).toBe(true); expect(berangkatDariCincin('P|A2')).toBe(false); expect(berangkatDariCincin('A1|M|C')).toBe(true);
 });
 
 test.each([
