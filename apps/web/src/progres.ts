@@ -7,6 +7,7 @@ import type { Kegiatan, ProgresBelajar, ProgresLatihan } from '@waris/data';
 import { antre } from './akun/antrean';
 import { hapusSemuaBantuanSoal } from './bantuanSoal';
 import { hapusSemuaIsianSoal } from './isianSoal';
+import { kodeJawaban } from './jawabanKuis';
 import { hapusMentah, bacaMentah, simpanMentah } from './penyimpanan';
 import { hapusAktivitas } from './preferensi';
 import { skorTerbaik } from './skorKuis';
@@ -59,8 +60,8 @@ export function catatLatihan(jenis: JenisLatihan, soalSlug: string, benar: boole
   simpanMentah(KUNCI_LATIHAN, JSON.stringify({ ...semua, [kunciLatihan(jenis, soalSlug)]: baris }));
   antre({ tabel: 'latihan', baris });
   // Soal hitung: XP datang dari percobaan_soal (dinilai server), bukan dari sini. Kuis: server menilai dari pilihan.
-  if (jenis === 'kuis' && typeof jawaban === 'number') {
-    antre({ tabel: 'kegiatan', baris: { id: idAcak(), jenis: 'kuis', slug: soalSlug, benar, indeksPilihan: jawaban, ...(sesi ? { sesi } : {}) } });
+  if (jenis === 'kuis' && typeof jawaban === 'string') {
+    antre({ tabel: 'kegiatan', baris: { id: idAcak(), jenis: 'kuis', slug: soalSlug, benar, kodePilihan: jawaban, ...(sesi ? { sesi } : {}) } });
   }
 }
 
@@ -105,6 +106,15 @@ export const semuaProgres = (): { belajar: ProgresBelajar[]; latihan: ProgresLat
 export function gantiSemuaProgres(data: { belajar: ProgresBelajar[]; latihan: ProgresLatihan[] }): void {
   simpanMentah(KUNCI_BELAJAR, JSON.stringify(Object.fromEntries(data.belajar.map(baris => [baris.pelajaranSlug, baris]))));
   simpanMentah(KUNCI_LATIHAN, JSON.stringify(Object.fromEntries(data.latihan.map(baris => [kunciLatihan(baris.jenis, baris.soalSlug), baris]))));
+}
+
+/** Sekali jalan saat muat (main.tsx): nomor pilihan dari versi lama diganti kode. Yang tak dikenal dibiarkan. */
+export function migrasiJawabanLatihan(): void {
+  const semua = bacaObjek<ProgresLatihan>(KUNCI_LATIHAN);
+  const lama = Object.values(semua).filter(baris => baris.jenis === 'kuis' && typeof baris.jawabanTerakhir === 'number');
+  if (!lama.length) return;
+  for (const baris of lama) baris.jawabanTerakhir = kodeJawaban(baris.soalSlug, baris.jawabanTerakhir) ?? baris.jawabanTerakhir;
+  simpanMentah(KUNCI_LATIHAN, JSON.stringify(semua));
 }
 
 const kunciLatihan = (jenis: JenisLatihan, soalSlug: string) => `${jenis}:${soalSlug}`;

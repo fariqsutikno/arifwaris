@@ -217,9 +217,9 @@ export function buatRepositoriSupabase(klien: SupabaseClient) {
     },
     async catatKegiatan(baris) {
       // 'soal' tabel kini lewat kirimPercobaan; entri lama dan kuis tanpa pilihan tidak bisa dinilai server → dibuang.
-      if (baris.jenis === 'soal' || (baris.jenis === 'kuis' && baris.indeksPilihan === undefined)) return;
+      if (baris.jenis === 'soal' || (baris.jenis === 'kuis' && baris.kodePilihan === undefined && baris.indeksPilihan === undefined)) return;
       await panggilCatat(baris.jenis === 'kuis'
-        ? { jenis: 'kuis', id: baris.id, slug: baris.slug, indeksPilihan: baris.indeksPilihan, ...(baris.sesi ? { sesi: baris.sesi } : {}) }
+        ? { jenis: 'kuis', id: baris.id, slug: baris.slug, ...(baris.kodePilihan !== undefined ? { kodePilihan: baris.kodePilihan } : { indeksPilihan: baris.indeksPilihan }), ...(baris.sesi ? { sesi: baris.sesi } : {}) }
         : { jenis: 'pelajaran', id: baris.id, slug: baris.slug });
     },
     async kirimPercobaan(kiriman) {
@@ -252,8 +252,8 @@ export function buatRepositoriSupabase(klien: SupabaseClient) {
       return (await hasil(klien.rpc('riwayat_latihan_saya', { p_sebelum: sebelum ?? null, p_batas: batas })) as any[]).map(keBarisRiwayatLatihan);
     },
     async bacaJawabanKuis(idSesi) {
-      const baris = await hasil(klien.from('jawaban_kuis').select('soal_kode, indeks_pilihan').eq('id_sesi', idSesi).order('diterima_pada')) as any[];
-      return baris.map(isi => ({ soalKode: isi.soal_kode, indeksPilihan: isi.indeks_pilihan ?? null }));
+      const baris = await hasil(klien.from('jawaban_kuis').select('soal_kode, indeks_pilihan, kode_pilihan').eq('id_sesi', idSesi).order('diterima_pada')) as any[];
+      return baris.map(isi => ({ soalKode: isi.soal_kode, pilihan: isi.kode_pilihan ?? isi.indeks_pilihan ?? null }));
     },
     async aturPersetujuan(jenis, setuju, versi) { await hasil(klien.rpc('atur_persetujuan', { p_jenis: jenis, p_setuju: setuju, p_versi: versi })); },
     async bacaPersetujuan() { return await hasil(klien.rpc('persetujuan_saya')) as PersetujuanSaya[]; },

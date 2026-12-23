@@ -127,6 +127,8 @@ export interface Preferensi { isi: Record<string, unknown>; diubahPada: string }
 export interface Kegiatan {
   id: string; jenis: 'pelajaran' | 'soal' | 'kuis'; slug: string; benar: boolean | null;
   /** Pilihan pelajar pada kuis; server yang menilai benar/salahnya (spec 2.6). Tanpa ini kuis tidak dikirim. */
+  kodePilihan?: string;
+  /** Hanya entri antrean lama yang belum bisa dikonversi ke kode. */
   indeksPilihan?: number;
   /** Sesi kuis tempat jawaban ini (kejadian kuis server, spec latihan per bab 10.3). `tutup` = sesi selesai. */
   sesi?: { id: string; kodePaket: string; modulTerkunci: number | null; jumlahSoal: number; mode: 'langsung' | 'akhir'; tutup: boolean };
@@ -287,8 +289,8 @@ export interface RepositoriPengguna {
   bacaSekitarSaya(): Promise<BarisSekitar[]>;
   /** Nama yang sah, tidak terlarang, dan tidak dipakai orang lain (nama milik sendiri tetap tersedia). */
   namaPenggunaTersedia(nama: string): Promise<boolean>;
-  /** Jawaban satu sesi kuis (untuk membuka hasilnya dari Riwayat di perangkat lain). `indeksPilihan` null = tidak dijawab. */
-  bacaJawabanKuis(idSesi: string): Promise<Array<{ soalKode: string; indeksPilihan: number | null }>>;
+  /** Jawaban satu sesi kuis (untuk membuka hasilnya dari Riwayat di perangkat lain). `pilihan`: kode pilihan, nomor urut (baris lama), atau null = tidak dijawab. */
+  bacaJawabanKuis(idSesi: string): Promise<Array<{ soalKode: string; pilihan: string | number | null }>>;
   /** `versi` = versi kebijakan yang dibaca saat memilih. Menarik persetujuan (setuju = false) langsung berlaku di server. */
   aturPersetujuan(jenis: JenisPersetujuan, setuju: boolean, versi: number): Promise<void>;
   bacaPersetujuan(): Promise<PersetujuanSaya[]>;

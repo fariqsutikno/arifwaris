@@ -4,8 +4,9 @@
 // mode 'akhir': pilihan hanya ditandai terpilih dan masih bisa diganti; penilaian ditunda ke halaman hasil.
 
 import { useState, useEffect } from 'react';
-import type { SoalKuis } from '@waris/content';
+import { indeksPilihanBerkode, kodePilihan, type SoalKuis } from '@waris/content';
 import { ATRIBUT_KARTU_SOAL, useTandaiLayarSoal } from '../../amin/layarSoal';
+import { kodeJawaban } from '../../jawabanKuis';
 import { bacaProgresLatihan, catatLatihan } from '../../progres';
 import { putar } from '../../suara';
 import { Ikon } from '../../ui/Ikon';
@@ -51,7 +52,7 @@ export function KartuSoalKuis({ soal, label = soal.kode, sembunyikanLabel, mode 
   };
   const kunci = (indeks: number) => {
     setDiperiksa(true);
-    if (simpanJawaban) catatLatihan('kuis', soal.kode, indeks === soal.indeksBenar, indeks);
+    if (simpanJawaban) catatLatihan('kuis', soal.kode, indeks === soal.indeksBenar, kodePilihan(soal.pilihan[indeks]!));
     saatDijawab?.(indeks);
     // Mode ujian tidak membocorkan benar/salah; hanya ketukan.
     putar(mode === 'langsung' ? (indeks === soal.indeksBenar ? 'benar' : 'salah') : 'ketuk', 'belajar');
@@ -97,10 +98,8 @@ export function KartuSoalKuis({ soal, label = soal.kode, sembunyikanLabel, mode 
   );
 }
 
-const jawabanTersimpan = (soal: SoalKuis): number | null => {
-  const terakhir = bacaProgresLatihan('kuis')[soal.kode]?.jawabanTerakhir;
-  return typeof terakhir === 'number' && terakhir < soal.pilihan.length ? terakhir : null;
-};
+const jawabanTersimpan = (soal: SoalKuis): number | null =>
+  indeksPilihanBerkode(soal, kodeJawaban(soal.kode, bacaProgresLatihan('kuis')[soal.kode]?.jawabanTerakhir)) ?? null;
 
 /** Bagian opsional pembahasan, dipakai juga di hasil kuis konsep: penjelasan pilihan yang dijawab langsung tampil,
  * penjelasan pilihan lain bisa dibuka; lalu catatan. Penjelasan pilihan yang benar = pembahasan (sudah tampil), jadi

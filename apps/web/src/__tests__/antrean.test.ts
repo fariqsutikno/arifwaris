@@ -55,7 +55,7 @@ test('sinyal kegiatan terkirim hanya bila ada kegiatan yang sampai server (untuk
 test('penulis data mengantre: progres, latihan + kegiatan, preferensi', () => {
   aturAkunLokal('u');
   tandaiPelajaranSelesai('ashabah-1');
-  catatLatihan('kuis', 'K-01', true, 0);
+  catatLatihan('kuis', 'K-01', true, 'p00000000');
   simpanUkuranBaca(20);
   const tabel = bacaAntrean().map(entri => entri.tabel);
   expect(tabel).toEqual(['belajar', 'kegiatan', 'latihan', 'kegiatan', 'preferensi']);

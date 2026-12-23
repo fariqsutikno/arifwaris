@@ -151,7 +151,7 @@ test('keluar ikut membersihkan isian soal latihan di perangkat (S8)', async () =
 test('reset progres menghapus latihan di akun: tidak muncul lagi setelah sinkron', async () => {
   const { repo } = siapkan(A);
   await mulaiSinkron(repo, vi.fn());
-  catatLatihan('kuis', 'K-01', true, 0);
+  catatLatihan('kuis', 'K-01', true, 'p00000000');
   await kirimAntrean(repo.pengguna);
   resetProgresBelajar();
   catatLatihan('hitung', 'H-01', true, 0); // latihan sesudah reset tetap ada

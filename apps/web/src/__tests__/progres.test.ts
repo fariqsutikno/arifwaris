@@ -28,9 +28,9 @@ test('progres tersimpan dengan slug lama tetap terbaca dan cocok ke pelajaran di
 });
 
 test('latihan: jumlah coba bertambah, jawaban & benar terakhir disimpan', () => {
-  catatLatihan('kuis', 'K-01', false, 2);
-  catatLatihan('kuis', 'K-01', true, 1);
-  expect(bacaProgresLatihan('kuis')['K-01']).toMatchObject({ jenis: 'kuis', benar: true, jumlahCoba: 2, jawabanTerakhir: 1 });
+  catatLatihan('kuis', 'K-01', false, 'p00000002');
+  catatLatihan('kuis', 'K-01', true, 'p00000001');
+  expect(bacaProgresLatihan('kuis')['K-01']).toMatchObject({ jenis: 'kuis', benar: true, jumlahCoba: 2, jawabanTerakhir: 'p00000001' });
   expect(bacaProgresLatihan('hitung')).toEqual({});
 });
 
@@ -54,7 +54,7 @@ test('isi rusak dibaca sebagai kosong', () => {
 
 test('reset menghapus progres & skor paket', () => {
   tandaiPelajaranSelesai('a');
-  catatLatihan('kuis', 'K-01', true, 0);
+  catatLatihan('kuis', 'K-01', true, 'p00000000');
   resetProgresBelajar();
   expect(bacaPelajaranSelesai().size).toBe(0);
   expect(bacaProgresLatihan('kuis')).toEqual({});

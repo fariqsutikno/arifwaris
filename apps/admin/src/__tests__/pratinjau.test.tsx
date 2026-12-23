@@ -67,6 +67,7 @@ test('EditorEntri: re-render yang tidak mengubah bentuk (pilih ref) tidak me-rem
   fireEvent.change(screen.getByRole('textbox', { name: 'JSON' }), { target: { value: JSON.stringify(keJson('soal_kuis', soalKuis as never)) } });
   fireEvent.click(screen.getByRole('button', { name: 'Pratinjau' }));
   fireEvent.click(await layarWeb().findByRole('button', { name: /^B\. 1\/4$/ }));
+  fireEvent.click(layarWeb().getByRole('button', { name: /periksa/i }));
   expect(layarWeb().getByRole('status')).toBeTruthy(); // hasil-tebak tampil setelah menjawab
 
   // Memicu re-render EditorEntri tanpa mengubah bentuk (pilih ref, hanya mengubah state `refs`).

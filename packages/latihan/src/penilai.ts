@@ -3,7 +3,7 @@
 // hash kunci disuntik pemanggil (edge function `catat-percobaan` yang mengurus identitas, basis data, urutan, dan laju).
 // Tidak ada koreksi diam-diam: kiriman yang melanggar ditolak utuh dengan kode galat.
 
-import type { KasusSoal } from '@waris/content';
+import { indeksPilihanBerkode, kodePilihan, type KasusSoal, type Potongan } from '@waris/content';
 import type { Ruleset } from '@waris/engine';
 import { angkaLatin } from './angka.js';
 import { adalahKodeGenerator } from './bank/kodeSoal.js';
@@ -241,11 +241,14 @@ function periksaIsian(tabel: TabelSoal, isian: IsianTabel, jangkar: Jangkar | nu
 }
 
 // ── Kuis konsep dan pelajaran lewat fungsi yang sama (spec 2.6 akhir; audit T2): benar/salah kuis dihitung server. ──
-const KUNCI_KEGIATAN = { kuis: ['jenis', 'id', 'slug', 'indeksPilihan', 'sesi'], pelajaran: ['jenis', 'id', 'slug'] } as const;
+const KUNCI_KEGIATAN = { kuis: ['jenis', 'id', 'slug', 'kodePilihan', 'indeksPilihan', 'sesi'], pelajaran: ['jenis', 'id', 'slug'] } as const;
 const POLA_SLUG = /^[A-Za-z0-9-]{1,60}$/;
+const POLA_KODE_PILIHAN = /^p[0-9a-f]{8}$/;
 /** Sesi kuis tempat jawaban ini (spec 10.3); `tutup` = sesi selesai, dikirim bersama jawaban-jawabannya. */
 export interface SesiKuisKiriman { id: string; kodePaket: string; modulTerkunci: number | null; jumlahSoal: number; mode: 'langsung' | 'akhir'; tutup: boolean }
-export type KirimanKegiatan = { jenis: 'kuis'; id: string; slug: string; indeksPilihan: number; sesi?: SesiKuisKiriman } | { jenis: 'pelajaran'; id: string; slug: string };
+/** Kode pilihan (lihat kodePilihan); nomor urut hanya dari klien versi lama. */
+export type PilihanJawaban = string | number;
+export type KirimanKegiatan = { jenis: 'kuis'; id: string; slug: string; pilihan: PilihanJawaban; sesi?: SesiKuisKiriman } | { jenis: 'pelajaran'; id: string; slug: string };
 
 /** Mengenali kiriman kuis/pelajaran (`jenis` ada); kiriman soal tabel tidak punya kunci `jenis` → null. */
 export function bacaKirimanKegiatan(mentah: unknown, ukuranBadan: number): HasilCatat<{ kegiatan: KirimanKegiatan }> | null {
@@ -257,11 +260,12 @@ export function bacaKirimanKegiatan(mentah: unknown, ukuranBadan: number): Hasil
   if (!adalahTeks(mentah.id, POLA_UUID)) return tolak('ID_TIDAK_SAH');
   if (!adalahTeks(mentah.slug, POLA_SLUG)) return tolak('SLUG_TIDAK_SAH');
   if (jenis === 'pelajaran') return { ok: true, kegiatan: { jenis, id: mentah.id, slug: mentah.slug } };
-  const indeks = mentah.indeksPilihan;
-  if (typeof indeks !== 'number' || !Number.isInteger(indeks) || indeks < 0 || indeks > 9) return tolak('PILIHAN_TIDAK_SAH');
+  const pilihan = mentah.kodePilihan ?? mentah.indeksPilihan;
+  const sah = typeof pilihan === 'string' ? POLA_KODE_PILIHAN.test(pilihan) : Number.isInteger(pilihan) && (pilihan as number) >= 0 && (pilihan as number) <= 9;
+  if (!sah) return tolak('PILIHAN_TIDAK_SAH');
   const sesi = mentah.sesi === undefined ? undefined : bacaSesiKuis(mentah.sesi);
   if (sesi === null) return tolak('SESI_TIDAK_SAH');
-  return { ok: true, kegiatan: { jenis, id: mentah.id, slug: mentah.slug, indeksPilihan: indeks, ...(sesi ? { sesi } : {}) } };
+  return { ok: true, kegiatan: { jenis, id: mentah.id, slug: mentah.slug, pilihan: pilihan as PilihanJawaban, ...(sesi ? { sesi } : {}) } };
 }
 
 const KUNCI_SESI_KUIS = ['id', 'kodePaket', 'modulTerkunci', 'jumlahSoal', 'mode', 'tutup'];
@@ -280,6 +284,9 @@ function bacaSesiKuis(mentah: unknown): SesiKuisKiriman | null {
   return { id, kodePaket, modulTerkunci: modulTerkunci as number | null, jumlahSoal: jumlahSoal as number, mode, tutup };
 }
 
-/** Null bila indeks di luar daftar pilihan (kiriman karangan, ditolak). */
-export const nilaiKuis = (kuis: { pilihan: readonly unknown[]; indeksBenar: number }, indeksPilihan: number): boolean | null =>
-  indeksPilihan < kuis.pilihan.length ? indeksPilihan === kuis.indeksBenar : null;
+/** Null bila pilihan tidak ada di soal ini (kiriman karangan, ditolak). Mengembalikan juga nomor dan kode untuk dicatat. */
+export function nilaiKuis(kuis: { pilihan: readonly Potongan[][]; indeksBenar: number }, pilihan: PilihanJawaban) {
+  const indeks = typeof pilihan === 'number' ? (pilihan < kuis.pilihan.length ? pilihan : undefined) : indeksPilihanBerkode(kuis, pilihan);
+  if (indeks === undefined) return null;
+  return { benar: indeks === kuis.indeksBenar, indeksPilihan: indeks, kodePilihan: kodePilihan(kuis.pilihan[indeks]!) };
+}

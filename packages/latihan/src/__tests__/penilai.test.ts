@@ -127,6 +127,7 @@ describe('nilaiKiriman: isian terhadap tabel (spec 2.6 butir 5)', () => {
   });
 });
 
+import { kodePilihan } from '@waris/content';
 import { bacaKirimanKegiatan, nilaiKuis } from '../index.js';
 describe('kuis dan pelajaran lewat server', () => {
   test('soal tabel (tanpa kunci jenis) bukan kiriman kegiatan', () => expect(bacaKirimanKegiatan(dasar, 10)).toBeNull());
@@ -134,9 +135,15 @@ describe('kuis dan pelajaran lewat server', () => {
     const baca = bacaKirimanKegiatan({ jenis: 'kuis', id: UUID(1), slug: 'K-01', indeksPilihan: 2 }, 10);
     expect(baca && baca.ok).toBe(true);
     expect(bacaKirimanKegiatan({ jenis: 'kuis', id: UUID(1), slug: 'K-01', indeksPilihan: 2, benar: true }, 10)).toMatchObject({ ok: false, kode: 'KUNCI_TIDAK_DIKENAL' });
-    expect(nilaiKuis({ pilihan: [1, 2, 3], indeksBenar: 2 }, 2)).toBe(true);
-    expect(nilaiKuis({ pilihan: [1, 2, 3], indeksBenar: 2 }, 0)).toBe(false);
-    expect(nilaiKuis({ pilihan: [1, 2, 3], indeksBenar: 2 }, 7)).toBeNull();
+    const soal = { pilihan: ['satu', 'dua', 'tiga'].map(teks => [{ jenis: 'teks' as const, teks }]), indeksBenar: 2 };
+    const benar = kodePilihan(soal.pilihan[2]!);
+    expect(nilaiKuis(soal, benar)).toEqual({ benar: true, indeksPilihan: 2, kodePilihan: benar });
+    expect(nilaiKuis({ pilihan: [...soal.pilihan].reverse(), indeksBenar: 0 }, benar)).toMatchObject({ benar: true, indeksPilihan: 0 });
+    expect(nilaiKuis(soal, 0)).toMatchObject({ benar: false, kodePilihan: kodePilihan(soal.pilihan[0]!) });
+    expect(nilaiKuis(soal, 7)).toBeNull();
+    expect(nilaiKuis(soal, 'p00000000')).toBeNull();
+    expect(bacaKirimanKegiatan({ jenis: 'kuis', id: UUID(1), slug: 'K-01', kodePilihan: benar }, 10)).toMatchObject({ ok: true, kegiatan: { pilihan: benar } });
+    expect(bacaKirimanKegiatan({ jenis: 'kuis', id: UUID(1), slug: 'K-01', kodePilihan: 'dua' }, 10)).toMatchObject({ ok: false, kode: 'PILIHAN_TIDAK_SAH' });
   });
   describe('kuis bersesi (kejadian kuis server, spec 10.3)', () => {
     const sesi = { id: UUID(9), kodePaket: 'bab-4', modulTerkunci: 3, jumlahSoal: 5, mode: 'langsung', tutup: true };

@@ -10,6 +10,7 @@ export {
   type NilaiBagian, type SimpulPeta, type KeadaanPeraga, type SoalMateri, type NomorBagian,
 } from './materi.js';
 export { adalahKasusLama, type SoalHitung, type SoalKuis, type Tingkat, type KasusSoal, type BerkasKasus } from './soal.js';
+export { kodePilihan, indeksPilihanBerkode } from './soal.js';
 export type { EntriFaq } from './faq.js';
 export { JENIS_TANYA_JAWAB, MADZHAB_TANYA_JAWAB, type KasusTanyaJawab, type JenisTanyaJawab, type MadzhabTanyaJawab } from './tanyaJawab.js';
 export type { Syahid, SumberKitab } from './pustaka.js';

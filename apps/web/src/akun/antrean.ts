@@ -6,6 +6,7 @@
 import { adalahKodeGenerator, type KejadianPercobaan } from '@waris/latihan';
 import { GalatPercobaan, type RepositoriBagikan, type Kegiatan, type Preferensi, type ProgresBelajar, type ProgresLatihan, type RepositoriPengguna, type RiwayatTersimpan } from '@waris/data';
 import { keKiriman } from './kiriman';
+import { kodeJawaban } from '../jawabanKuis';
 import { bacaMentah, hapusMentah, simpanMentah } from '../penyimpanan';
 
 export type EntriAntrean =
@@ -69,6 +70,23 @@ export function bacaAntrean(): EntriAntrean[] {
   } catch {
     return [];
   }
+}
+
+/** Sekali jalan saat muat (main.tsx): jawaban kuis luring yang belum terkirim diubah dari nomor pilihan ke kode. */
+export function migrasiJawabanAntrean(): void {
+  const antrean = bacaAntrean();
+  if (antrean.length) tulis(antrean.map(entri => {
+    if (entri.tabel === 'latihan' && entri.baris.jenis === 'kuis') {
+      const { soalSlug, jawabanTerakhir } = entri.baris;
+      return { ...entri, baris: { ...entri.baris, jawabanTerakhir: kodeJawaban(soalSlug, jawabanTerakhir) ?? jawabanTerakhir } };
+    }
+    if (entri.tabel === 'kegiatan' && entri.baris.indeksPilihan !== undefined) {
+      const { indeksPilihan, ...baris } = entri.baris;
+      const kode = kodeJawaban(baris.slug, indeksPilihan);
+      return kode ? { ...entri, baris: { ...baris, kodePilihan: kode } } : entri;
+    }
+    return entri;
+  }));
 }
 
 const TABEL_BERBARIS = ['tersimpan', 'belajar', 'latihan', 'preferensi', 'kegiatan', 'percobaan'];

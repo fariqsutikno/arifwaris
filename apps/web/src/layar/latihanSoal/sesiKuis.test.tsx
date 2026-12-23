@@ -32,7 +32,7 @@ describe('sesi kuis: tertunda dan selesai di perangkat', () => {
     const tertunda = bacaSesiKuisTertunda();
     expect(tertunda).toHaveLength(1);
     expect(tertunda[0]).toMatchObject({ paket: 'bab-1', modulTerkunci: 1, mode: 'langsung', posisi: 0 });
-    expect(tertunda[0]!.pilihan[0]).toBe(0);
+    expect(tertunda[0]!.pilihan[0]).toMatch(/^p[0-9a-f]{8}$/);
     expect(tertunda[0]!.kodeSoal).toHaveLength(daftar.length);
 
     cleanup();

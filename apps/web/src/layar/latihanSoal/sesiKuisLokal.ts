@@ -1,6 +1,7 @@
 // Sesi kuis di perangkat (spec 2026-12-13 §10.3): yang sudah selesai (untuk Riwayat dan layar hasil yang bisa dibuka lagi,
 // tamu memakainya sepenuhnya; akun juga, sampai jawabannya terbaca dari server) dan yang tertunda (kartu Lanjutkan).
 
+import { kodeJawaban } from '../../jawabanKuis';
 import { bacaMentah, simpanMentah } from '../../penyimpanan';
 
 const KUNCI_SELESAI = 'arif-waris:sesi-kuis-selesai';
@@ -9,7 +10,8 @@ const KUNCI_TERTUNDA = 'arif-waris:sesi-kuis-tertunda';
 const SESI_SELESAI_MAKS = 50;
 
 export type ModeKuisLokal = 'langsung' | 'akhir';
-export interface JawabanKuisLokal { kode: string; pilihan: number | null }
+/** `pilihan` = kode pilihan (lihat jawabanKuis.ts). */
+export interface JawabanKuisLokal { kode: string; pilihan: string | null }
 
 export interface SesiKuisSelesai {
   id: string;
@@ -31,7 +33,8 @@ export interface SesiKuisTertunda {
   mode: ModeKuisLokal;
   /** Urutan soal sesi ini, supaya Lanjutkan memuat soal yang sama. */
   kodeSoal: string[];
-  pilihan: Array<number | null>;
+  /** Kode pilihan tiap soal, sejajar dengan kodeSoal. */
+  pilihan: Array<string | null>;
   posisi: number;
   diubahPada: number;
 }
@@ -61,4 +64,16 @@ export function simpanSesiKuisTertunda(sesi: SesiKuisTertunda): void {
 
 export function hapusSesiKuisTertunda(paket: string): void {
   simpanMentah(KUNCI_TERTUNDA, JSON.stringify(bacaSesiKuisTertunda().filter(sesi => sesi.paket !== paket)));
+}
+
+/** Sekali jalan saat muat (main.tsx): nomor pilihan dari versi lama diganti kode. */
+export function migrasiJawabanSesiKuis(): void {
+  const selesai = bacaSesiKuisSelesai();
+  if (selesai.length) simpanMentah(KUNCI_SELESAI, JSON.stringify(selesai.map(sesi => ({
+    ...sesi, jawaban: sesi.jawaban.map(isi => ({ kode: isi.kode, pilihan: kodeJawaban(isi.kode, isi.pilihan) })),
+  }))));
+  const tertunda = bacaSesiKuisTertunda();
+  if (tertunda.length) simpanMentah(KUNCI_TERTUNDA, JSON.stringify(tertunda.map(sesi => ({
+    ...sesi, pilihan: sesi.pilihan.map((isi, urutan) => kodeJawaban(sesi.kodeSoal[urutan]!, isi)),
+  }))));
 }
