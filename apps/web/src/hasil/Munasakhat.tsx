@@ -4,13 +4,21 @@
 
 import { useState } from 'react';
 import type { GrafKeluarga, IdOrang } from '@waris/engine';
-import { formatRupiah, formatRupiahRingkas, namaOrang } from '../format';
+import type { KelompokWafat } from '@waris/explain';
+import { formatRupiah, formatRupiahRingkas, gabungNama, namaOrang } from '../format';
 import { Istilah } from '../ui/Tooltip';
 import { angka, t } from '../terjemah';
 import { BarisOrang, JudulKelompok } from './KartuPembagian';
 import type { LangkahRantai } from './munasakhat';
 import { adalahDzawilArham, kunciDari, type RingkasanHasil } from './ringkasan';
 import { useAtributOrang } from './sorot';
+
+// [R13-10] nomor langkah bukan urutan wafat di dalam satu kelompok; [R13-19] tilad–tharif justru saling mewarisi.
+const KETERANGAN_KELOMPOK: Record<KelompokWafat['keterangan'], (nama: string) => string> = {
+  serentak: nama => t('hasil.munasakhat.wafat_bersamaan', { nama }),
+  tak_diketahui: nama => t('hasil.munasakhat.urutan_tak_diketahui', { nama }),
+  saling_mewarisi: nama => t('hasil.munasakhat.urutan_tak_diketahui_saling', { nama }),
+};
 
 /** Rute ringkas lebih dari ini: langkah tengah disembunyikan dulu. */
 const BATAS_RUTE_PENUH = 5;
@@ -68,7 +76,7 @@ export function KelompokMeninggal({ graf, ringkasan, rantai, sembunyiNominal, sa
   );
 }
 
-export function UbinUrutanPembagian({ graf, ringkasan, rantai, sembunyiNominal, saatPilih }: Umum & { saatPilih: (id: IdOrang) => void }) {
+export function UbinUrutanPembagian({ graf, ringkasan, rantai, kelompok, sembunyiNominal, saatPilih }: Umum & { kelompok: KelompokWafat[]; saatPilih: (id: IdOrang) => void }) {
   const [aktif, setAktif] = useState(0);
   const [ruteTerbuka, setRuteTerbuka] = useState(rantai.length <= BATAS_RUTE_PENUH);
   const nama = (id: IdOrang) => namaDi(graf, ringkasan, id);
@@ -95,6 +103,7 @@ export function UbinUrutanPembagian({ graf, ringkasan, rantai, sembunyiNominal, 
           </span>
         ))}
       </div>
+      {kelompok.map(({ anggota, keterangan }) => <p key={anggota.join()} className="sub-kartu">{KETERANGAN_KELOMPOK[keterangan](gabungNama(anggota.map(nama)))}</p>)}
       <div className="blok-langkah">
         <h3>{t('hasil.munasakhat.nama_meninggal', { nama: nama(langkah.mayit) })}</h3>
         <p className="masuk-langkah">

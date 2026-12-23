@@ -6,7 +6,7 @@ import type { IdOrang } from '@waris/engine';
 import { teksTujuanSisa, type Bab } from './cerita.js';
 import { rupiah } from './format.js';
 import {
-  AWALAN_SISA, sebutPenerima, urutanWafatSebenarnya, type HasilMunasakhatOk, type LangkahGabungan,
+  AWALAN_SISA, kelompokWafat, sebutPenerima, urutanWafatSebenarnya, type HasilMunasakhatOk, type LangkahGabungan,
 } from './munasakhat.js';
 import { barisSkrip, buatBaris, kalimatSelisihPembulatan, denganHitungan, gabungDan, kalimat, labelHitung, susun, teksKamus, tekankan, type BarisPenjelasan, type JenisLangkah, type Penyusun, type Potongan, type Sisipan } from './segments.js';
 import { istilahNarasi } from './terms.js';
@@ -24,11 +24,20 @@ const langkah = (
 export function babPembukaanSkrip(hasil: HasilMunasakhatOk, sebut: Sebut, penyusun: Penyusun): Bab {
   const [pertama, ...berikutnya] = [hasil.daftarLangkah[0]!.mayit, ...urutanWafatSebenarnya(hasil)];
   const pewaris = sebut(pertama!);
-  const urutan = [pertama!, ...berikutnya].flatMap((id, indeks) => [...(indeks ? [teks(' → ')] : []), sebut(id)]);
+  const daftarKelompok = kelompokWafat(hasil);
+  // Anggota satu kelompok digabung "dan": panah hanya di antara kejadian yang memang berurutan.
+  const urutan = [pertama!, ...berikutnya].flatMap((id, indeks, semua) => {
+    const bersama = daftarKelompok.some(({ anggota }) => anggota.includes(id) && anggota.includes(semua[indeks - 1]!));
+    return [...(indeks ? [teks(bersama ? teksKamus(penyusun, 'narasi.umum.penghubung.dan') : ' → ')] : []), sebut(id)];
+  });
   const daftarBaris = [
     langkah(penyusun, 'tanya', 'pembukaan.tanya', { pewaris, berikutnya: gabungDan(penyusun, berikutnya.map(id => [sebut(id)])) }, { urutan }, ['R12-1']),
     langkah(penyusun, 'dasar', 'pembukaan.dasar', { munasakhat: istilahNarasi(penyusun, 'munasakhat') }, {}, ['R12-1']),
     langkah(penyusun, 'logika', 'pembukaan.batas', { pewaris }, { pewaris }, ['R12-1']),
+    ...daftarKelompok.map(({ anggota, keterangan }) => {
+      const siapa = gabungDan(penyusun, anggota.map(id => [sebut(id)]));
+      return langkah(penyusun, 'keluarga', `pembukaan.kelompok_${keterangan}`, { anggota: siapa }, { anggota: siapa }, ['R12-6', keterangan === 'saling_mewarisi' ? 'R13-19' : 'R13-10']);
+    }),
     ...barisKeadaan(penyusun, hasil.keadaan, pewaris),
   ];
   for (const lewat of hasil.jejak.filter(satu => satu.jenis === 'MUNASAKHAT_DILEWATI')) {

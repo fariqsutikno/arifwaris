@@ -1,5 +1,6 @@
 // Linimasa munasakhat: urutan tahap, satu babak tabel per mayit, kotak jami'ah pas, nama lintas mayit.
-import { hitungMunasakhat, type InputMunasakhat } from '@waris/engine';
+import { hitungMunasakhat, KONFIGURASI_BAWAAN, type InputMunasakhat } from '@waris/engine';
+import { grafAnakBersaudara } from '../../../engine/src/__tests__/fixtures/munasakhatGharqa.js';
 import { describe, expect, it } from 'vitest';
 import { M2, M7, M8, M9, SISA_KELUAR_MAYIT_KEDUA } from '../../../engine/src/__tests__/fixtures/munasakhat.js';
 import { susunLinimasaMunasakhat } from '../linimasaMunasakhat.js';
@@ -27,6 +28,27 @@ describe('skrip munasakhat', () => {
     expect(jenis('hasilAkhir')[0]).toBe('tanya');
     expect(jenis('hasilAkhir').at(-1)).toBe('ringkas');
     expect(teks('hasilAkhir')).toContain('istri 2/9 dan anak laki-laki 7/9');
+  });
+});
+
+describe('pembukaan dengan kelompok wafat bersamaan', () => {
+  const linimasaKelompok = (ruleset: 'syafii' | 'hanbali', keadaan: 'serentak' | 'tidakDiketahui') => {
+    const dasar = { graf: grafAnakBersaudara, tirkah: { kotor: 0n, tajhiz: 0n, hutang: 0n, wasiat: 0n }, pembulatan: { satuan: 1n },
+      konfigurasi: KONFIGURASI_BAWAAN, ruleset, versiKb: 'uji' };
+    const { linimasa } = linimasaDari({ dasar, urutanWafat: [{ anggota: ['B', 'C'], keadaan }] });
+    const langkah = linimasa.tahap[0]!.langkah;
+    return { narasi: langkah.map(satu => keTeksBiasa(satu.narasi)).join(' '), papan: keTeksBiasa(langkah[0]!.papan) };
+  };
+
+  it.each([
+    ['syafii', 'serentak', /wafat bersamaan, jadi tidak saling mewarisi\./],
+    ['syafii', 'tidakDiketahui', /Urutan wafat .+ tidak diketahui, jadi tidak saling mewarisi\./],
+    ['hanbali', 'tidakDiketahui', /Urutan wafat .+ tidak diketahui\./],
+  ] as const)('%s %s: keterangan sekali, tanpa panah di antara keduanya [R13-10][R13-19]', (ruleset, keadaan, kalimat) => {
+    const { narasi, papan } = linimasaKelompok(ruleset, keadaan);
+    expect(narasi.match(new RegExp(kalimat, 'g'))).toHaveLength(1);
+    expect(papan.match(/→/g)).toHaveLength(1);
+    expect(papan).toContain(' dan ');
   });
 });
 

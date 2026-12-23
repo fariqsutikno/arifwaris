@@ -55,6 +55,9 @@ export function penyebutAkhir(tabel: TabelMasalah): bigint {
   throw new Error('tabel tanpa penyebut');
 }
 
+/** Nama lebih dari satu: "A dan B", "A, B, dan C". */
+export const gabungNama = (daftar: string[]): string => new Intl.ListFormat(bahasaArab() ? 'ar' : 'id').format(daftar);
+
 /**
  * Nama tampil: "Ahmad (Anak laki-laki)" bila bernama, kalau tidak label peran + urutan.
  * 'sel' (default, tabel dan simpul sempit): "Anak laki-laki 2"; 'urut' (daftar, kartu): "Anak laki-laki kedua" (HSL-193).

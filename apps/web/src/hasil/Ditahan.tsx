@@ -180,7 +180,7 @@ export function TabelPerHarta({ graf, ringkasan, daftarHarta, sembunyiNominal, s
                 </tr>
               );
             })}
-            {ringkasan.daftarSisaKeluar.filter(sisa => (harta.saham[sisa.id] ?? 0n) > 0n).map(sisa => (
+            {ringkasan.gharqa?.sisa.filter(sisa => (harta.saham[sisa.id] ?? 0n) > 0n).map(sisa => (
               <tr key={sisa.id}>
                 <td className="kiri">{sisa.judul}<small>{sisa.keterangan}</small></td>
                 <td className="angka">{angka(String(harta.saham[sisa.id]))}</td>
@@ -219,6 +219,12 @@ export function UbinKemungkinanUrutan({ graf, ringkasan, sembunyiNominal, saatPi
                 </tr>
               );
             })}
+            {ringkasan.gharqa?.sisa.map(sisa => (
+              <tr key={sisa.id}>
+                <td className="kiri">{sisa.judul}<small>{sisa.keterangan}</small></td>
+                {skenario.map((sk, indeks) => <td key={indeks} className="uang">{uangAtau(total(sk.harta, sisa.id), sembunyiNominal)}</td>)}
+              </tr>
+            ))}
           </tbody>
         </table>
       </div>

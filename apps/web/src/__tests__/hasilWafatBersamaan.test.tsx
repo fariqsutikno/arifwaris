@@ -1,11 +1,12 @@
 // Layar Hasil untuk data kasus versi 5: wafat bersamaan (di rantai dan sebagai gharqa) dan penyebab wafat yang dipindah.
 import { cleanup, render, screen, within } from '@testing-library/react';
 import { afterEach, describe, expect, it } from 'vitest';
-import type { GrafKeluarga } from '@waris/engine';
+import type { GrafKeluarga, Orang } from '@waris/engine';
 import { p } from '@waris/engine/fixtures/bab16';
 import { bacaBerkasKasus, jalankan } from '@waris/latihan';
 import { kasusLama, kasusMG1, kasusMG5 } from '../../../../packages/latihan/src/__tests__/fixtures/kasusV5';
 import { ringkas } from '../hasil/ringkasan';
+import { susunTeksRingkasan } from '../hasil/ringkasanTeks';
 import { kasusBaru, type Kasus } from '../kasus';
 import { Hasil } from '../layar/Hasil';
 
@@ -29,6 +30,21 @@ function bacaLama(teks: string): Kasus {
 
 const DIPERBARUI = /Hasil ini diperbarui/;
 
+/** H dan saudaranya S wafat bersamaan; masing-masing hanya meninggalkan istri (1/4), sisanya keluar. */
+function duaSaudaraBeristri(keadaan: 'serentak' | 'terlupakan' = 'serentak', tambahan: Orang[] = []): Kasus {
+  const wafat = { statusHidup: 'wafat' as const };
+  const graf: GrafKeluarga = {
+    idPewaris: 'H',
+    orang: Object.fromEntries([p('F', 'L', wafat), p('H', 'L', { ...wafat, idAyah: 'F' }), p('S', 'L', { ...wafat, idAyah: 'F' }), p('I', 'P'), p('J', 'P'), ...tambahan]
+      .map(orang => [orang.id, { ...orang, nama: orang.id }])),
+    pernikahan: [{ idSuami: 'H', idIstri: 'I', status: 'utuh' }, { idSuami: 'S', idIstri: 'J', status: 'utuh' }],
+  };
+  const harta = (kotor: bigint) => ({ kotor, tajhiz: 0n, hutang: 0n, wasiat: 0n });
+  return { ...kasusBaru('L'), graf, tirkah: harta(4001n), gharqa: { anggota: ['H', 'S'], keadaan, tirkah: { S: harta(2400n) } } };
+}
+
+const kalimatKelompok = () => screen.queryAllByText(/wafat bersamaan, jadi|Urutan wafat .* tidak diketahui/).map(unsur => unsur.textContent);
+
 describe('Hasil: wafat bersamaan', () => {
   it('MG1: WB 1/16, SB 5/8, WC 1/16, DC 1/4 (KB 16)', () => {
     tampilkan(bernama(kasusMG1()));
@@ -47,22 +63,55 @@ describe('Hasil: wafat bersamaan', () => {
     expect(within(hartaC!).getByRole('row', { name: /SB/ }).textContent).toMatch(/17Rp 1\.700$/);
   });
 
+  it('MG1: urutan pembagian menyebut B dan C wafat bersamaan, sekali [R13-10]', () => {
+    tampilkan(bernama(kasusMG1()));
+    expect(kalimatKelompok()).toEqual(['B (Anak laki-laki) dan C (Anak laki-laki) wafat bersamaan, jadi tidak saling mewarisi.']);
+    expect(within(screen.getByRole('region', { name: 'Urutan pembagian' })).getByText(/wafat bersamaan, jadi/)).toBeTruthy();
+  });
+
+  // Tilad–tharif [HNB] tidak diuji di sini: rantaiMunasakhat belum mengenalnya (cacat lama); kalimatnya diuji di @waris/explain.
+  it('urutan B dan C tidak diketahui: tidak saling mewarisi', () => {
+    tampilkan({ ...bernama(kasusMG1()), urutanWafat: [{ anggota: ['B', 'C'], keadaan: 'tidakDiketahui' }] });
+    expect(kalimatKelompok()).toEqual(['Urutan wafat B (Anak laki-laki) dan C (Anak laki-laki) tidak diketahui, jadi tidak saling mewarisi.']);
+  });
+
+  it('MG5: DC disebut wafat sebelum dibagi, bukan bagian dari yang wafat bersamaan', () => {
+    const kasus = bernama(kasusMG5());
+    tampilkan(kasus);
+    const jenisKasus = screen.getByRole('region', { name: 'Kasus ini termasuk apa?' });
+    expect(jenisKasus.textContent).toMatch(/MayitB · CWafat sebelum dibagiDC/);
+    expect(jenisKasus.textContent).toMatch(/2 harta, terpisah/);
+    expect(screen.getByText('3 mayit')).toBeTruthy();
+    expect(screen.getByRole('heading', { level: 1 }).textContent).toBe('Pembagian harta B dan C');
+    const teks = susunTeksRingkasan(ringkas(kasus, jalankan(kasus)), kasus, { sembunyiNominal: false, bentuk: 'sederhana' });
+    expect(teks).toMatch(/DC wafat sebelum harta dibagi/);
+  });
+
+  it('gharqa dengan taqdir: sisa yang keluar tetap baris sendiri [R09-9]', () => {
+    const kasus = duaSaudaraBeristri('serentak', [p('M', 'P', { statusHidup: 'mafqud' })]);
+    const ringkasan = ringkas(kasus, jalankan(kasus));
+    expect(ringkasan.daftarSisaKeluar.map(({ id, nominal }) => ({ id, nominal }))).toEqual([
+      { id: 'sisaKeluar:H', nominal: 3000n }, { id: 'sisaKeluar:S', nominal: 1800n }]);
+    expect(ringkasan.sisaPembulatan).toBe(1n);
+  });
+
+  it('gharqa ditahan: sisa yang keluar tampil di tiap kemungkinan urutan [R09-9][R13-10]', () => {
+    tampilkan(duaSaudaraBeristri('terlupakan'));
+    const kemungkinan = screen.getByRole('region', { name: /kemungkinan urutan/i });
+    expect(within(kemungkinan).getByRole('row', { name: /dari H/ }).textContent).toMatch(/Rp 0Rp 4\.350$/);
+    expect(within(kemungkinan).getByRole('row', { name: /dari S/ }).textContent).toMatch(/Rp 4\.050Rp 0$/);
+    // Tabel per harta di tiap kemungkinan juga memuatnya.
+    expect(screen.getAllByRole('row', { name: /baitul mal/i }).length).toBeGreaterThan(2);
+  });
+
   it('MG2 terlupakan di tengah rantai: alasan tampil, bukan layar kosong', () => {
     tampilkan({ ...kasusMG1(), urutanWafat: [{ anggota: ['B', 'C'], keadaan: 'terlupakan' }] });
-    expect(screen.getByRole('alert').textContent).toMatch(/terlupakan.*belum didukung di tengah rantai/);
+    expect(screen.getByRole('alert').querySelector('p')!.textContent).toBe(
+      'Belum bisa dihitung di aplikasi ini: urutan wafatnya pernah diketahui lalu terlupa, dan yang wafat lebih dari satu rombongan.');
   });
 
   it('gharqa: sisa yang keluar tampil sendiri, selisih pembulatan hanya selisih pembulatan [R09-9]', () => {
-    // H dan saudaranya S wafat bersamaan; masing-masing hanya meninggalkan istri (1/4), sisanya keluar.
-    const wafat = { statusHidup: 'wafat' as const };
-    const graf: GrafKeluarga = {
-      idPewaris: 'H',
-      orang: Object.fromEntries([p('F', 'L', wafat), p('H', 'L', { ...wafat, idAyah: 'F' }), p('S', 'L', { ...wafat, idAyah: 'F' }), p('I', 'P'), p('J', 'P')]
-        .map(orang => [orang.id, { ...orang, nama: orang.id }])),
-      pernikahan: [{ idSuami: 'H', idIstri: 'I', status: 'utuh' }, { idSuami: 'S', idIstri: 'J', status: 'utuh' }],
-    };
-    const harta = (kotor: bigint) => ({ kotor, tajhiz: 0n, hutang: 0n, wasiat: 0n });
-    const kasus: Kasus = { ...kasusBaru('L'), graf, tirkah: harta(4001n), gharqa: { anggota: ['H', 'S'], keadaan: 'serentak', tirkah: { S: harta(2400n) } } };
+    const kasus = duaSaudaraBeristri();
 
     const ringkasan = ringkas(kasus, jalankan(kasus));
     expect(ringkasan.daftarSisaKeluar.map(({ id, nominal, keterangan }) => ({ id, nominal, keterangan }))).toEqual([

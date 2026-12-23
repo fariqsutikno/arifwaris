@@ -111,6 +111,21 @@ export function pembukaan(hasil: HasilOk, sebut: (id: IdOrang) => Potongan, peny
   return { judul: judulMunasakhat(penyusun, 'judul.kematian_berantai'), daftarBab: [{ judul: judulMunasakhat(penyusun, 'judul.apa_yang_terjadi'), daftarBaris }] };
 }
 
+export interface KelompokWafat { anggota: IdOrang[]; keterangan: 'serentak' | 'tak_diketahui' | 'saling_mewarisi' }
+
+/**
+ * Kelompok yang wafat bersamaan di rantai, untuk keterangan bahwa urutan penyebutannya bukan urutan wafat.
+ * Engine hanya memberi mani' istibham pada kelompok yang tidak saling mewarisi [R13-10]; tanpa itu berarti tilad–tharif [R13-19].
+ */
+export function kelompokWafat(hasil: HasilMunasakhatOk): KelompokWafat[] {
+  const terhalang = new Set(hasil.jejak.flatMap(satu => (satu.jenis === 'MANI' && satu.mani === 'istibham' ? [satu.idOrang] : [])));
+  return hasil.urutanWafat.flatMap((kejadian): KelompokWafat[] => {
+    if (typeof kejadian === 'string') return [];
+    const { anggota, keadaan } = kejadian;
+    return [{ anggota, keterangan: keadaan === 'serentak' ? 'serentak' : anggota.some(id => terhalang.has(id)) ? 'tak_diketahui' : 'saling_mewarisi' }];
+  });
+}
+
 /** Urutan wafat setelah mayit pertama, termasuk yang diabaikan karena tidak mendapat bagian. */
 export function urutanWafatSebenarnya(hasil: HasilOk): IdOrang[] {
   return hasil.jejak.flatMap(langkahIni => (langkahIni.jenis === 'MUNASAKHAT' || langkahIni.jenis === 'MUNASAKHAT_DILEWATI' ? [langkahIni.mayit] : []));

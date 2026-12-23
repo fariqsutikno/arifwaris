@@ -10,6 +10,8 @@ import { namaMadzhab } from '../layar/DialogMadzhab';
 import { t } from '../terjemah';
 
 const KODE_RADD = 'R09-7';
+/** Satu-satunya penolakan berkode ini: kelompok terlupakan [SYF] di tengah rantai (MG2). */
+const KODE_TERLUPAKAN_DI_RANTAI = 'R13-10';
 const KODE_DZAWIL_ARHAM = /^(R14-|K14-|R09-9$)/;
 const POLA_GERBANG = /^Kasus ini menyentuh aturan yang belum dikaji untuk madzhab/;
 
@@ -17,6 +19,7 @@ const POLA_GERBANG = /^Kasus ini menyentuh aturan yang belum dikaji untuk madzha
 export const bersihkanKodeTeknis = (teks: string): string => teks
   .replace(/\s*\((?:syarat \d+, )?bab \d+[a-z]?(?:\.\d+)?\)/g, '')
   .replace(/\s*\(\d+[a-d]\.\d+\)/g, '')
+  .replace(/\s*\[(?:SYF|HNB|HNF|MLK|[RK]\d[\w-]*)\]/g, '')
   .replace(/\s+KB(?: bab \d+)?(?: \[[A-Z]{3}\])?/g, '')
   .replace(/\s+→ mafqud/g, '');
 
@@ -31,6 +34,7 @@ export function teksPertanyaan(kasus: Kasus, pertanyaan: Pertanyaan): string {
 }
 
 export function teksTidakDidukung(hasil: { alasan: string; refs: string[] }, madzhab: Ruleset): string {
+  if (hasil.refs.includes(KODE_TERLUPAKAN_DI_RANTAI)) return t('hasil.alasan.terlupakan_di_rantai');
   if (!POLA_GERBANG.test(hasil.alasan)) return bersihkanKodeTeknis(hasil.alasan);
   const nama = namaMadzhab(madzhab);
   if (hasil.refs.includes(KODE_RADD)) return t('hasil.alasan.belum_tersedia_radd', { nama });

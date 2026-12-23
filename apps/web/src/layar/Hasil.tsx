@@ -44,7 +44,7 @@ import { DialogTambahAnak } from './DialogTambahAnak';
 import { PohonLayarPenuh } from '../hasil/PohonLayarPenuh';
 import { adaTidakPas, adalahDzawilArham, pecahanTeks, persenTeks, ringkas, ringkasBiasa, type RingkasanHasil } from '../hasil/ringkasan';
 import { jenisDari } from '../checklist';
-import { susunLinimasa, susunLinimasaGharqa, susunLinimasaMunasakhat, susunLinimasaTaqdir, type Linimasa } from '@waris/explain';
+import { kelompokWafat, susunLinimasa, susunLinimasaGharqa, susunLinimasaMunasakhat, susunLinimasaTaqdir, type Linimasa } from '@waris/explain';
 import type { PeragaBabak } from '../hasil/urutanLinimasa';
 import { kamusNarasi } from '../konten/kamusNarasi';
 import { unduhKasus } from '../berkas';
@@ -63,7 +63,7 @@ import { PanelKhi } from '../hasil/PanelKhi';
 import { DialogMadzhab, namaMadzhab } from './DialogMadzhab';
 import { sudahDibagikan } from '../bagikanLokal';
 import { ringkasKasus } from '../riwayat';
-import { formatRupiah, formatRupiahRingkas, namaOrang } from '../format';
+import { formatRupiah, formatRupiahRingkas, gabungNama, namaOrang } from '../format';
 import { Tombol } from '../ui/komponen';
 import { DialogKonfirmasi } from '../ui/Dialog';
 import { tautanLatihan } from '../rute';
@@ -82,7 +82,7 @@ import { akunLokal } from '../akun/antrean';
 import { Ikon } from '../ui/Ikon';
 import { KonfirmasiKasusBaru } from './KonfirmasiKasusBaru';
 import { daftarBabDari } from './Penjelasan';
-import { angka, bahasaArab, t } from '../terjemah';
+import { angka, t } from '../terjemah';
 
 interface Props {
   kasus: Kasus;
@@ -413,6 +413,8 @@ function HasilOkLayar({ kasus, idSesi, tujuan, kirim, saatDikerjakan, soal, urut
   const peranKamu = kamu?.kunci && jenisDari(kamu.kunci)?.label.toLowerCase();
   const namaMayit = (id: IdOrang) => namaSingkat(kasus, id);
   const daftarMayit = ringkasan.gharqa ? ringkasan.gharqa.anggota.map(namaMayit) : [namaPewaris || t('hitung.almarhum'), ...orangDalamKejadian(kasus.urutanWafat).map(namaMayit)];
+  // Gharqa: `daftarMayit` = kelompoknya (dipakai judul); yang wafat sesudahnya ikut dihitung sebagai almarhum.
+  const jumlahMayit = daftarMayit.length + (ringkasan.gharqa ? ringkasan.meninggalSebelumDibagi?.length ?? 0 : 0);
   const hero = teksHero(ringkasan, daftarMayit, namaPewaris, madzhab);
   const teksRingkasan = susunTeksRingkasan(ringkasan, kasus, { sembunyiNominal, bentuk: pengaturan.bentuk });
   const salinTeks = async () => {
@@ -481,8 +483,8 @@ function HasilOkLayar({ kasus, idSesi, tujuan, kirim, saatDikerjakan, soal, urut
                 <button type="button" className="tautan-hero" onClick={salinan.saatJadikanKasus}>{t('hitung.jadikan_kasus_sendiri')}</button>
               </p>
             )}
-            {!sedangMenebak && daftarMayit.length > 1 && <div className="fakta-hero">
-              <span>{t('hasil.jumlah_mayit', { jumlah: angka(String(daftarMayit.length)) })}</span>
+            {!sedangMenebak && jumlahMayit > 1 && <div className="fakta-hero">
+              <span>{t('hasil.jumlah_mayit', { jumlah: angka(String(jumlahMayit)) })}</span>
             </div>}
           </div>
           {!sedangMenebak && (
@@ -554,7 +556,7 @@ function HasilOkLayar({ kasus, idSesi, tujuan, kirim, saatDikerjakan, soal, urut
               saatUbahPembulatan={bolehUbah && tampilPembulatan ? satuan => kirim({ jenis: 'UBAH_KASUS', ubah: k => ({ ...k, satuanPembulatan: satuan }) }) : undefined} />
           </div>
         )}
-        {umumRantai && !sedangMenebak && <UbinUrutanPembagian {...umumRantai} />}
+        {umumRantai && !sedangMenebak && <UbinUrutanPembagian {...umumRantai} kelompok={kelompokWafat(rantai!.hasil)} />}
         <section className="ubin-h bento-s12 ubin-pohon-tabel" data-tur="pohon" aria-labelledby="judul-pohon-tabel" data-tampil={panelHp}>
           <div className="kepala-ubin">
             <div>
@@ -661,8 +663,7 @@ function HasilOkLayar({ kasus, idSesi, tujuan, kirim, saatDikerjakan, soal, urut
 }
 
 /** Orang yang disebut di keterangan kasus lama: penyebab wafat pewaris. "A, B, dan C". */
-const namaPenyebabWafat = (kasus: Kasus) => new Intl.ListFormat(bahasaArab() ? 'ar' : 'id')
-  .format((kasus.penyebabWafat?.[kasus.graf.idPewaris] ?? []).map(id => namaSingkat(kasus, id)));
+const namaPenyebabWafat = (kasus: Kasus) => gabungNama((kasus.penyebabWafat?.[kasus.graf.idPewaris] ?? []).map(id => namaSingkat(kasus, id)));
 
 /** Status, judul, dan kalimat hero menurut jenis kasus (acuan-hasil-final.html: Pasti / Sebagian ditahan / Ditunda / Ditahan). */
 function teksHero(ringkasan: RingkasanHasil, daftarMayit: string[], namaPewaris: string, madzhab: Ruleset): { status: string; ditahan: boolean; judul: string; kalimat: string } {

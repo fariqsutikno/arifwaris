@@ -37991,6 +37991,76 @@
    "id": "Hasil ini diperbarui. Sebelumnya {nama} dianggap terhalang dari semua almarhum.",
    "ar": null,
    "versiTerbit": 873
+  },
+  {
+   "kunci": "hasil.munasakhat.wafat_bersamaan",
+   "halaman": "hasil",
+   "id": "{nama} wafat bersamaan, jadi tidak saling mewarisi.",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hasil.munasakhat.urutan_tak_diketahui",
+   "halaman": "hasil",
+   "id": "Urutan wafat {nama} tidak diketahui, jadi tidak saling mewarisi.",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hasil.munasakhat.urutan_tak_diketahui_saling",
+   "halaman": "hasil",
+   "id": "Urutan wafat {nama} tidak diketahui.",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hasil.alasan.terlupakan_di_rantai",
+   "halaman": "hasil",
+   "id": "Belum bisa dihitung di aplikasi ini: urutan wafatnya pernah diketahui lalu terlupa, dan yang wafat lebih dari satu rombongan.",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "narasi.langkah.munasakhat.pembukaan.kelompok_serentak.narasi",
+   "halaman": "narasi",
+   "id": "{anggota} wafat bersamaan, jadi tidak saling mewarisi.",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "narasi.langkah.munasakhat.pembukaan.kelompok_serentak.papan",
+   "halaman": "narasi",
+   "id": "{anggota}",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "narasi.langkah.munasakhat.pembukaan.kelompok_tak_diketahui.narasi",
+   "halaman": "narasi",
+   "id": "Urutan wafat {anggota} tidak diketahui, jadi tidak saling mewarisi.",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "narasi.langkah.munasakhat.pembukaan.kelompok_tak_diketahui.papan",
+   "halaman": "narasi",
+   "id": "{anggota}",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "narasi.langkah.munasakhat.pembukaan.kelompok_saling_mewarisi.narasi",
+   "halaman": "narasi",
+   "id": "Urutan wafat {anggota} tidak diketahui.",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "narasi.langkah.munasakhat.pembukaan.kelompok_saling_mewarisi.papan",
+   "halaman": "narasi",
+   "id": "{anggota}",
+   "ar": null,
+   "versiTerbit": 873
   }
  ]
 }
