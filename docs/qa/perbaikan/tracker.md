@@ -855,7 +855,7 @@ Format baris selesai: `- [x] Txxx ... — commit abc1234 · cek: #/rute langkah 
   Ditutup: sesuai keputusan Opus, tautan 'Tandai belum selesai' tidak ditambah; tidak ada perubahan kode.
   Keputusan: membatalkan selesai lalu menandai lagi akan mengantre kegiatan 'pelajaran' lagi (tandaiPelajaranSelesai), jadi 10 XP bisa diulang. Setujukah membatalkan hanya mengubah tampilan progres lokal tanpa mengantre kegiatan baru saat ditandai ulang (perlu penanda 'sudah pernah dapat XP' di server), atau tidak ditambah?
   Keputusan: Default Opus 2026-12-16: tidak ditambah; tutup.
-- [ ] T211 🧠 8-1 ke rupiah / Seluruh materi / Blok video (54 blok) / 6-2 aul, kepala berkas — BLJ-026, BLJ-029, BLJ-030, BLJ-031
+- [~] T211 🧠 8-1 ke rupiah / Seluruh materi / Blok video (54 blok) / 6-2 aul, kepala berkas — BLJ-026, BLJ-029, BLJ-030, BLJ-031
   Keputusan: Disetujui pemilik 2026-12-17. Dicek terhadap konten/materi di main (rombakan interaktif): temuan masih berlaku (kalimat >25 kata 33 vs 33, 5-1 ±3.380 kata, 'Bu Aminah' 6-3 dan 8-1 masih ada). Ditunda pemilik: materi dirombak oleh pemilik/GPT.
 - [x] T212 🧠 Pemeriksa konten pnpm materi:cek / Kuis inline / Tabel pelajaran (3-1, 8-1, 9-1) / Simulasi materi 5.1 — BLJ-032, BLJ-033, BLJ-035, BLJ-037 — commit ac774c75 · cek: #/belajar/5-1-hajb: Simulasi menulis 'Terhalang oleh Ayah' (tanpa 'gugur:'), peraga memakai 'terhalang'
   Catatan: Diksi diubah teksnya: belajar.gugur ('gugur' → 'terhalang'). BLJ-035 sudah beres (ringkasKolomPerOrang menyembunyikan kolom Per orang bila tiap baris satu orang). BLJ-032 dan BLJ-033 (💡: pemeriksa kunci soal, antrean ulang kuis inline) tidak dikerjakan; BLJ-032 menyentuh scripts/materi-cek.ts dan butuh keputusan pemeriksa mana yang jadi sumber kebenaran
