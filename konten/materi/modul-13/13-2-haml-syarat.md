@@ -78,6 +78,7 @@ tanya: Bayi lahir hidup lima bulan setelah pewaris wafat. Ibunya sudah menjadi i
 - Tidak, karena ibu menjadi pasangan pihak lain | Belum tepat. Syarat itu hanya untuk kelahiran yang melewati enam bulan ([[#3]]).
 * Ya, karena lahir kurang dari enam bulan | Tepat. Pada kelahiran kurang dari enam bulan, status ibu tidak menjadi syarat tambahan.
 - Tidak, karena harus menunggu empat tahun | Belum tepat. Empat tahun adalah batas maksimal, bukan syarat tunggu ([[#3]]).
+- Ya, tetapi hanya bila ibunya belum menikah lagi | Belum tepat. Kelahiran kurang dari enam bulan sudah membuktikan janin ada saat wafat; status ibu tidak menjadi syarat.
 pembahasan: Kurang dari enam bulan membuktikan sendiri bahwa janin sudah ada. Syarat ibu tidak digauli dan tidak menjadi pasangan pihak lain dipakai untuk kelahiran di dalam batas maksimal kehamilan.
 rujukan: R13-1, R13-5
 ```
@@ -150,6 +151,7 @@ rujukan: R13-1, R13-2, R13-5, R13-17
 kode: K-13.2-4
 tingkat: sulit
 tanya: Seseorang berkata, "Bayi ini lahir tiga tahun setelah Pak Umar wafat, jadi pasti ahli waris karena masih di bawah empat tahun." Bagaimana kamu menilainya?
+- Keliru: bayi harus lahir sebelum harta dibagi, kalau tidak haknya gugur | Belum tepat. Harta boleh dibagi sebelum lahir dengan menahan bagian janin; haknya tidak gugur.
 * Keliru: harus terbukti ibu tidak digauli dan tidak menjadi pasangan pihak lain, dan bayi lahir hidup | Tepat. Batas empat tahun hanyalah ruang maksimal.
 - Benar, karena batas empat tahun belum terlewati | Belum tepat. Itu batas pembahasan, bukan jaminan otomatis ([[#3]]).
 - Keliru: bayi yang lahir setelah wafat tidak pernah mewarisi | Belum tepat. Ia dapat mewarisi bila syaratnya terbukti ([[#2]]).

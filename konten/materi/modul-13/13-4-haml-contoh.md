@@ -56,6 +56,7 @@ tanya: Dalam tabel taqdir ada dua sel bertuliskan "15 bersama". Berapa harta yan
 - 30 | Belum tepat. Dua sel itu menunjuk satu kelompok harta yang sama ([[#2]]).
 * 15 | Tepat. Itu satu kelompok harta saudara dan janin pada taqdir berbeda, jangan dijumlahkan.
 - 5 | Belum tepat. Lima adalah hak satu janin perempuan pada satu taqdir saja ([[#2]]).
+- 18 | Belum tepat. 18 adalah penyebut seluruh harta; dua sel itu menunjuk satu kelompok 15.
 pembahasan: Pada taqdir laki-laki berapa pun dan perempuan berbilang, jumlah kepala janin belum diketahui, jadi sahamnya ditulis bersama.
 rujukan: R13-4, R13-15, R13-20
 ```
@@ -138,6 +139,7 @@ tingkat: sulit
 tanya: Seseorang berkata, "Yang ditahan 15 dari 18 itu milik janin, jadi kalau bayi lahir mati hartanya hilang." Bagaimana kamu menilainya?
 - Keliru: harta yang ditahan selalu menjadi milik saudara laki-laki | Belum tepat. Pada satu perempuan hidup, bayi mendapat 5 ([[#4]]).
 - Benar, harta yang ditahan selalu milik janin | Belum tepat. Pada lahir mati seluruh harta kembali kepada ahli waris lain ([[#4]]).
+- Keliru: bila lahir mati, 15 yang ditahan masuk baitul mal | Belum tepat. Harta itu kembali kepada ahli waris yang ada: ibu dan saudara.
 * Keliru: bila lahir mati, ibu dan saudara menerima seluruh 15 yang ditahan | Tepat. Ibu bertambah 3, saudara menerima 12.
 pembahasan: Harta yang ditahan dibagi menurut hak akhir pada keadaan yang terbukti.
 rujukan: R13-4, R13-15, R13-20

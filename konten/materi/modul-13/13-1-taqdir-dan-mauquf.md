@@ -61,6 +61,7 @@ tanya: Pada contoh penyebut 12 (ibu, saudara sebapak yang hadir, saudara sebapak
 - 0 | Belum. Bagian terkecil tiap orang tidak harus menghabiskan harta; sisanya memang ditahan ([[#3]]).
 - 7 | Belum. Itu jumlah yang dibayar, bukan yang ditahan ([[#3]]).
 * 5 | Benar. 12 dikurangi 2 dan 5 sisa 5, dan 5 itu menjadi hak yang hilang bila ia hidup.
+- 10 | Belum. Itu hanya dikurangi bagian ibu; bagian saudara yang hadir (5) juga sudah dibayar, jadi yang ditahan 5.
 pembahasan: Pembayaran awal memakai bagian terkecil; selisih dari penyebut ditahan sampai status jelas.
 rujukan: R13-4
 ```
@@ -129,6 +130,7 @@ tingkat: sulit
 tanya: Seseorang berkata, "Yang hilang kemungkinan besar masih hidup, jadi berikan saja bagian penuhnya sekarang." Bagaimana kamu menilainya?
 - Benar, karena taqdir memakai kemungkinan terbesar | Belum tepat. Taqdir bukan dugaan tentang kemungkinan paling besar ([[#2]]).
 - Keliru: yang benar adalah memakai rata-rata semua kemungkinan | Belum tepat. Posisi Syafi'i memakai bagian yakin, bukan rata-rata ([[#3]]).
+- Keliru: yang hilang harus dianggap wafat, jadi bagiannya dibagi sekarang | Belum tepat. Selama statusnya belum jelas, ia tidak dianggap wafat; bagiannya ditahan.
 * Keliru: taqdir memberi tiap orang bagian terkecil yang pasti dan menahan sisanya | Tepat. Semua kemungkinan relevan dihitung, bukan hanya yang paling mungkin.
 pembahasan: Dasar pembayaran awal adalah bagian terkecil yang pasti. Dugaan tentang peluang tidak mengubah hak orang lain.
 rujukan: R13-4, R13-8

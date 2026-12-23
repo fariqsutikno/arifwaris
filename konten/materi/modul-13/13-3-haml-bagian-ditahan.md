@@ -66,6 +66,7 @@ kode: K-13.3-3
 tingkat: menengah
 tanya: Pak Ali meninggalkan istri yang hamil dan seorang anak laki-laki. Istri dibayar 1/8. Berapa yang ditahan?
 - 1/8 | Belum tepat. 1/8 adalah yang dibayar kepada istri, bukan yang ditahan ([[#3]]).
+- 7/16, separuh sisa untuk anak laki-laki dan separuh ditahan | Belum tepat. Menurut Syafi'i jumlah janin tak dibatasi, jadi mitra ashabah janin dibayar nol dan seluruh 7/8 ditahan.
 * 7/8 | Tepat. Anak laki-laki sebagai mitra ashabah janin dibayar nol sekarang, sehingga seluruh sisa ditahan.
 - Tidak ada, karena anak laki-laki mengambil seluruh sisa | Belum tepat. Sisa masih menjadi ruang hak janin ([[#2]]).
 pembahasan: Istri menerima 1/8; anak laki-laki kelas D menerima nol; sisanya 7/8 ditahan.
@@ -141,6 +142,7 @@ tingkat: sulit
 tanya: Seseorang berkata, "Syafi'i memakai enam taqdir untuk janin, jadi anak laki-laki mendapat bagian terkecilnya sekarang." Bagaimana kamu menilainya?
 - Benar, karena enam taqdir adalah model Syafi'i | Belum tepat. Enam taqdir adalah model Hanbali ([[#4]]).
 - Keliru: Syafi'i memberi anak laki-laki seluruh sisa | Belum tepat. Sisa menjadi ruang hak janin ([[#2]]).
+- Keliru: Syafi'i memakai empat taqdir, dan anak laki-laki mendapat bagian terkecil dari keempatnya | Belum tepat. Empat taqdir memang ada pada Syafi'i, tetapi mitra ashabah janin tetap dibayar nol karena jumlah janin tak dibatasi.
 * Keliru: enam taqdir adalah model Hanbali; menurut Syafi'i mitra ashabah janin dibayar nol | Tepat. Label madzhab harus menyertai angka.
 pembahasan: Pemilik bagian pasti bisa sama di kedua model, tetapi pembayaran kepada mitra ashabah janin berbeda: nol menurut Syafi'i.
 rujukan: R13-3, R13-15, R13-20
