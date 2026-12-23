@@ -70,9 +70,9 @@ Lima dari enam [[saham|saham]] dibayar, satu saham ditahan. Jika jenis kelamin l
 kode: K-14.4-3
 tingkat: menengah
 tanya: Pada contoh cucu khuntsa, berapa bagian ayah bila cucu itu ternyata perempuan?
-- 1/6 | Belum tepat. Itu bagian ayah pada taqdir laki-laki ([[#3]]).
-* 2/6 | Tepat. Cucu perempuan gugur oleh dua anak perempuan, sehingga ayah mendapat 1/6 ditambah sisa.
 - 4/6 | Belum tepat. Itu bagian dua anak perempuan ([[#3]]).
+* 2/6 | Tepat. Cucu perempuan gugur oleh dua anak perempuan, sehingga ayah mendapat 1/6 ditambah sisa.
+- 1/6 | Belum tepat. Itu bagian ayah pada taqdir laki-laki ([[#3]]).
 pembahasan: Pada taqdir perempuan cucu gugur; ayah mengambil 1/6 dan sisa 1/6, jumlahnya 2/6.
 rujukan: R13-9
 ```
@@ -128,8 +128,8 @@ kode: K-14.4-1
 tingkat: dasar
 tanya: Siapa yang diberi bagian terkecil menurut Syafi'i?
 * Khuntsa dan seluruh ahli waris yang terpengaruh | Tepat. Hak setiap orang dibandingkan pada kedua taqdir.
-- Khuntsa saja | Belum tepat. Hak setiap orang dibandingkan, bukan hanya khuntsa. Lihat [[#2]].
 - Ayah saja | Belum tepat. Semua pihak perlu diperiksa. Lihat [[#3]].
+- Khuntsa saja | Belum tepat. Hak setiap orang dibandingkan, bukan hanya khuntsa. Lihat [[#2]].
 pembahasan: Taqdir jenis kelamin dapat mengubah bagian ahli waris lain, jadi semuanya menerima bagian terkecilnya dulu.
 rujukan: R13-9
 ```
@@ -138,9 +138,9 @@ rujukan: R13-9
 kode: K-14.4-2
 tingkat: dasar
 tanya: Pada contoh, satu saham ditahan untuk siapa?
+- Pasti untuk dua anak perempuan | Belum tepat. Bagian kedua anak perempuan sudah tetap 4/6. Lihat [[#3]].
 * Menunggu hasil; bisa untuk cucu atau tambahan ayah | Tepat. Penerimanya bergantung pada jenis kelamin yang nanti ditetapkan.
 - Pasti untuk cucu | Belum tepat. Pada taqdir perempuan, cucu gugur. Lihat [[#2]].
-- Pasti untuk dua anak perempuan | Belum tepat. Bagian kedua anak perempuan sudah tetap 4/6. Lihat [[#3]].
 pembahasan: Bila cucu ternyata laki-laki, satu saham itu untuknya. Bila perempuan, menjadi tambahan ayah.
 rujukan: R13-9
 ```

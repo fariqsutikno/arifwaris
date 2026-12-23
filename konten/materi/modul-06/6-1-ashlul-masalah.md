@@ -118,9 +118,9 @@ Pada kasus pembuka, 1/8 bertemu 1/6. Karena itu ashl 24, bukan 8 ditambah 6, dan
 kode: K-6.1-3
 tingkat: menengah
 tanya: Hitung dulu: bagian pasti yang hadir ialah 1/3 dan 1/4. Berapa ashl terkecil?
+- 24 | Belum tepat. Bisa dibagi 3 dan 4, tetapi bukan yang terkecil ([[#3c]]).
 - 7 | Belum tepat. Penyebut tidak dijumlahkan ([[#3c]]).
 * 12 | Tepat. 3 dan 4 tidak berbagi faktor, jadi KPK-nya 12.
-- 24 | Belum tepat. Bisa dibagi 3 dan 4, tetapi bukan yang terkecil ([[#3c]]).
 pembahasan: KPK dari 3 dan 4 ialah 12.
 rujukan: R09-1, R10-4
 ```
@@ -164,9 +164,9 @@ Jangan menyamakan ashl dengan jumlah saham. Pada kasus biasa keduanya dapat sama
 kode: K-6.1-1
 tingkat: menengah
 tanya: Bagian pasti yang hadir ialah 1/4 dan 1/6. Berapa ashl terkecil?
-* 12 | Tepat. KPK dari 4 dan 6 ialah 12.
 - 10 | Belum tepat. Penyebut tidak dijumlahkan ([[#2]]).
 - 24 | Belum tepat. 24 dapat dipakai tetapi bukan yang terkecil ([[#2]]).
+* 12 | Tepat. KPK dari 4 dan 6 ialah 12.
 pembahasan: KPK dari 4 dan 6 ialah 12.
 rujukan: R09-1, R10-4
 ```
@@ -175,9 +175,9 @@ rujukan: R09-1, R10-4
 kode: K-6.1-2
 tingkat: menengah
 tanya: Hanya seorang anak laki-laki dan dua anak perempuan yang mewarisi. Berapa ashl?
+- 6 | Belum tepat. Tidak ada fardh yang memerlukan penyebut 6 ([[#2]]).
 * 4 | Tepat. Jumlah kepala tertimbang adalah 2 + 1 + 1 = 4.
 - 3 | Belum tepat. Laki-laki dihitung dua dalam ashabah bil ghair ([[#2]]).
-- 6 | Belum tepat. Tidak ada fardh yang memerlukan penyebut 6 ([[#2]]).
 pembahasan: Jumlah kepala tertimbang adalah 2 + 1 + 1 = 4.
 rujukan: R09-2
 ```
@@ -186,9 +186,9 @@ rujukan: R09-2
 kode: K-6.1-4
 tingkat: sulit
 tanya: Rafi berkata, "Kalau 1/8 bertemu 1/6, ashl-nya pasti 8 × 6 = 48, karena perkalian selalu aman." Bagaimana menilai pendapat Rafi?
-- Benar, sebab perkalian selalu menghasilkan ashl | Belum tepat. Perkalian memang menghasilkan bilangan bulat, tetapi bukan penyebut terkecil ([[#3c]]).
-* Kurang tepat, ashl terkecilnya 24 karena 8 membagi 24 dan 6 membagi 24 | Tepat. Yang dicari ialah KPK, dan 48 hanya kelipatan dari 24.
 - Salah, ashl-nya 14 karena 8 + 6 | Belum tepat. Penyebut tidak dijumlahkan ([[#3c]]).
+* Kurang tepat, ashl terkecilnya 24 karena 8 membagi 24 dan 6 membagi 24 | Tepat. Yang dicari ialah KPK, dan 48 hanya kelipatan dari 24.
+- Benar, sebab perkalian selalu menghasilkan ashl | Belum tepat. Perkalian memang menghasilkan bilangan bulat, tetapi bukan penyebut terkecil ([[#3c]]).
 pembahasan: Ashl ialah penyebut bersama terkecil. Karena 8 dan 6 berbagi faktor 2, KPK-nya 24, setengah dari perkalian.
 rujukan: R09-1, R10-4
 ```

@@ -63,8 +63,8 @@ Urutannya penting. Pecahan bukan titik awal. Kamu lebih dahulu memastikan harta 
 kode: K-1.1-3
 tingkat: dasar
 tanya: Rina langsung menghitung pecahan begitu mendengar ada yang wafat, tanpa menanyakan siapa saja keluarganya. Apa yang keliru dari caranya?
-- Tidak ada yang keliru; faraidh memang ilmu hitung | Belum tepat. Hitungan hanya salah satu alat; fikih waris menentukan siapa yang berhak lebih dahulu.
 * Ia melompati pertanyaan siapa yang berhak dan bagaimana ia mewarisi | Tepat. Pecahan baru bermakna setelah ahli waris dan cara mewarisinya jelas ([[#2]]).
+- Tidak ada yang keliru; faraidh memang ilmu hitung | Belum tepat. Hitungan hanya salah satu alat; fikih waris menentukan siapa yang berhak lebih dahulu.
 - Ia seharusnya membagi sama rata dulu, baru dihitung | Belum tepat. Pembagian sama rata justru yang dikoreksi oleh faraidh.
 pembahasan: Ilmu faraidh memadukan fikih waris dan perhitungan, dan fikih waris didahulukan.
 rujukan: R01-8
@@ -98,9 +98,9 @@ Saudara pada ayat 12 adalah saudara **seibu**. Ia perlu dibedakan dari saudara k
 kode: K-1.1-4
 tingkat: dasar
 tanya: Seorang perempuan wafat meninggalkan suami. Ayat mana yang menjadi pokok bagian suami?
-- An-Nisa’ 11 | Belum tepat. Ayat 11 membahas anak dan orang tua.
 * An-Nisa’ 12 | Tepat. Ayat 12 membahas suami, istri, dan saudara seibu.
 - An-Nisa’ 176 | Belum tepat. Ayat 176 membahas saudara kandung atau sebapak ketika tidak ada anak dan ayah.
+- An-Nisa’ 11 | Belum tepat. Ayat 11 membahas anak dan orang tua.
 pembahasan: Pasangan (suami dan istri) dibahas dalam An-Nisa’ 12.
 rujukan: R01-2
 ```
@@ -196,8 +196,8 @@ kode: K-1.1-1
 tingkat: dasar
 tanya: Apa tujuan ilmu faraidh dalam pembagian warisan?
 - Menentukan harga setiap barang peninggalan | Belum tepat. Harga barang bukan pokok ilmu faraidh.
-* Menyampaikan setiap ahli waris kepada haknya dari tirkah | Tepat. Itulah buah pembahasan faraidh ([[#2]]).
 - Membagi harta sama rata kepada semua keluarga | Belum tepat. Bagian ahli waris ditentukan oleh kaidahnya, bukan selalu sama rata.
+* Menyampaikan setiap ahli waris kepada haknya dari tirkah | Tepat. Itulah buah pembahasan faraidh ([[#2]]).
 pembahasan: Faraidh menghubungkan ahli waris yang berhak dengan bagiannya dari tirkah.
 rujukan: R01-8
 ```
@@ -206,9 +206,9 @@ rujukan: R01-8
 kode: K-1.1-2
 tingkat: menengah
 tanya: Dalam kasus pembuka, seseorang mengusulkan agar istri dan anak laki-laki langsung diberi masing-masing setengah. Apa yang perlu diluruskan?
-- Usul itu benar karena ahli warisnya hanya dua orang | Belum tepat. Jumlah orang saja tidak menentukan bagian; istri memiliki bagian pasti ([[#3]]).
 * Bagian pasti istri diberikan lebih dahulu, lalu anak laki-laki mengambil sisa | Tepat. Urutan ini mengikuti hadits tentang bagian pasti dan sisa.
 - Anak laki-laki mengambil semua harta karena ia laki-laki terdekat | Belum tepat. Sisa baru diberikan setelah pemilik bagian pasti menerima haknya ([[#3]]).
+- Usul itu benar karena ahli warisnya hanya dua orang | Belum tepat. Jumlah orang saja tidak menentukan bagian; istri memiliki bagian pasti ([[#3]]).
 pembahasan: Pada contoh ini, istri mendapat 1/8 dan anak laki-laki mengambil sisa 7/8. Kedudukan keduanya berbeda, sehingga harta tidak langsung dibagi dua sama besar.
 rujukan: R01-2, R01-3
 ```
@@ -217,8 +217,8 @@ rujukan: R01-2, R01-3
 kode: K-1.1-5
 tingkat: sulit
 tanya: Budi menulis di catatannya: "Istri selalu mendapat 1/8." Bagaimana kamu menilai catatan itu?
-- Benar, karena An-Nisa’ 12 menyebut 1/8 untuk istri | Belum tepat. Ayat itu menyebut 1/8 ketika ada anak; tanpa anak bagiannya lain ([[#3]]).
 * Kurang lengkap: 1/8 berlaku ketika almarhum punya anak, tanpa anak istri mendapat 1/4 | Tepat. Peraga dua keluarga memperlihatkan perubahan ini.
+- Benar, karena An-Nisa’ 12 menyebut 1/8 untuk istri | Belum tepat. Ayat itu menyebut 1/8 ketika ada anak; tanpa anak bagiannya lain ([[#3]]).
 - Salah, istri selalu mendapat 1/4 | Belum tepat. 1/4 hanya berlaku ketika tidak ada anak.
 pembahasan: Bagian pasti melekat pada keadaan keluarga. Sebelum menulis angka, periksa dulu syaratnya.
 rujukan: R01-2

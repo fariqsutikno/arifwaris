@@ -268,9 +268,9 @@ menyusul: Video 3 menit bernarasi: lima saringan penghalang waris, lalu dua kelu
 kode: K-2.2-1
 tingkat: dasar
 tanya: Ahli waris terdiri atas ayah, ibu, dan dua saudara laki-laki kandung. Salah satu dari kedua saudara itu terbukti membunuh almarhum. Berapa bagian ibu?
-- 1/6, karena ada dua saudara | Belum tepat. Saudara yang membunuh dianggap tidak ada, sehingga yang dihitung hanya satu saudara ([[#5]]).
-* 1/3, karena yang dihitung hanya satu saudara | Tepat. Kerabat yang terkena penghalang tidak ikut menurunkan bagian ibu.
 - Tidak mendapat bagian, karena seluruh harta menjadi milik ayah | Belum tepat. Ibu termasuk ahli waris yang tidak pernah gugur ([[>5-1-hajb#3]]).
+* 1/3, karena yang dihitung hanya satu saudara | Tepat. Kerabat yang terkena penghalang tidak ikut menurunkan bagian ibu.
+- 1/6, karena ada dua saudara | Belum tepat. Saudara yang membunuh dianggap tidak ada, sehingga yang dihitung hanya satu saudara ([[#5]]).
 pembahasan: Kerabat yang terkena penghalang waris dianggap tidak ada, sehingga ia tidak memengaruhi bagian ahli waris lain.
 rujukan: R02-8
 ```
@@ -280,8 +280,8 @@ kode: K-2.2-2
 tingkat: dasar
 tanya: Menurut madzhab Syafi'i, pembunuhan jenis apa yang menghalangi warisan?
 - Hanya pembunuhan sengaja yang zalim | Belum tepat. Batasan itu pendapat madzhab Maliki ([[#3b]]).
-- Hanya pembunuhan tanpa hak yang mewajibkan qishash atau diyat | Belum tepat. Batasan itu pendapat madzhab Hanbali ([[#3b]]).
 * Semua bentuk pembunuhan, termasuk yang dilakukan secara keliru | Tepat. Madzhab Syafi'i berpegang pada keumuman redaksi hadits, tanpa memerinci bentuknya.
+- Hanya pembunuhan tanpa hak yang mewajibkan qishash atau diyat | Belum tepat. Batasan itu pendapat madzhab Hanbali ([[#3b]]).
 pembahasan: Madzhab Syafi'i menghalangi warisan pada semua bentuk pembunuhan, termasuk pelaksanaan hukuman dan pembunuhan karena keliru.
 rujukan: R02-9
 ```
@@ -291,8 +291,8 @@ kode: K-2.2-3
 tingkat: menengah
 tanya: Seorang suami menalak ba'in istrinya ketika ia sedang sakit menjelang wafat, lalu suami itu wafat. Menurut pendapat yang dipakai madzhab Syafi'i, bagaimana hak waris istri?
 - Ia tetap mewarisi seluruh bagiannya, karena talak itu bertujuan menghalangi warisan | Belum tepat. Pendapat itu qaul qadim, bukan pendapat yang dipakai ([[#6]]).
-* Ia tidak mewarisi, karena ikatan pernikahan sudah terputus | Tepat. Pewarisan suami-istri berdiri di atas ikatan pernikahan yang masih berlaku.
 - Ia mewarisi hanya bila masih dalam masa iddah | Belum tepat. Batasan itu pendapat madzhab Hanafi; madzhab Hanbali tetap memberinya warisan selama ia belum menikah lagi, termasuk sesudah iddah ([[#6]]).
+* Ia tidak mewarisi, karena ikatan pernikahan sudah terputus | Tepat. Pewarisan suami-istri berdiri di atas ikatan pernikahan yang masih berlaku.
 pembahasan: Menurut qaul jadid dalam madzhab Syafi'i, talak ba'in memutus sebab waris berupa pernikahan, sehingga istri tidak mewarisi.
 rujukan: R02-3
 ```
@@ -301,9 +301,9 @@ rujukan: R02-3
 kode: K-2.2-5
 tingkat: sulit
 tanya: Seorang anak laki-laki terbukti membunuh ayahnya. Pamannya berkata, "Anak laki-laki itu tidak pernah gugur, jadi ia tetap mewarisi." Bagaimana kamu menilainya?
-- Benar, karena anak laki-laki tidak pernah gugur | Belum tepat. "Tidak pernah gugur" berlaku pada hajb, bukan pada penghalang waris ([[#5]]).
-* Keliru: penghalang waris diperiksa sebelum hajb dan berlaku pada siapa pun, termasuk anak laki-laki | Tepat. Anak itu dianggap tidak ada, jadi ia tidak mewarisi dan tidak menggugurkan siapa pun.
 - Benar, asalkan pembunuhannya tidak sengaja | Belum tepat. Menurut madzhab Syafi'i, semua bentuk pembunuhan menghalangi ([[#3b]]).
+* Keliru: penghalang waris diperiksa sebelum hajb dan berlaku pada siapa pun, termasuk anak laki-laki | Tepat. Anak itu dianggap tidak ada, jadi ia tidak mewarisi dan tidak menggugurkan siapa pun.
+- Benar, karena anak laki-laki tidak pernah gugur | Belum tepat. "Tidak pernah gugur" berlaku pada hajb, bukan pada penghalang waris ([[#5]]).
 pembahasan: Hajb mengatur pengaruh ahli waris satu terhadap yang lain; penghalang waris menutup hak seseorang karena keadaan dirinya. Keduanya saringan yang berbeda.
 rujukan: R02-8, R02-9
 ```

@@ -66,9 +66,9 @@ rujukan: R12-2, R12-3
 kode: K-11.5-3
 tingkat: menengah
 tanya: Saham akhir 6, 9, dan 3 dengan penyebut 18. Apa hasil ringkasnya?
-* 2, 3, dan 1 dari 6 | Tepat. Seluruh saham dan penyebut dibagi FPB 3.
 - 2, 3, dan 1 dari 18 | Belum tepat. Penyebut juga harus dibagi faktor yang sama ([[#2]]).
 - 6, 9, dan 3 dari 6 | Belum tepat. Saham tidak boleh dibiarkan, padahal penyebut sudah dibagi ([[#2]]).
+* 2, 3, dan 1 dari 6 | Tepat. Seluruh saham dan penyebut dibagi FPB 3.
 pembahasan: Peringkasan membagi semua saham dan penyebut dengan faktor yang sama.
 rujukan: R12-3
 ```
@@ -147,8 +147,8 @@ kode: K-11.5-2
 tingkat: menengah
 tanya: Apa yang diwakili nominal akhir pada munasakhat ini?
 * Bagian dari harta mayit pertama yang sampai kepada penerima akhir | Tepat. Harta pribadi mayit berikutnya terpisah.
-- Seluruh harta semua mayit digabung otomatis | Belum tepat. Batas cakupannya hanya harta pertama ([[#4]]).
 - Hak setelah semua utang pribadi setiap mayit otomatis dipotong | Belum tepat. Urusan itu tidak dihitung dalam penerusan saham ini ([[#4]]).
+- Seluruh harta semua mayit digabung otomatis | Belum tepat. Batas cakupannya hanya harta pertama ([[#4]]).
 pembahasan: Batas harta perlu disebut agar hasil tidak dianggap pembagian seluruh peninggalan mayit kedua.
 rujukan: R12-1
 ```
@@ -157,9 +157,9 @@ rujukan: R12-1
 kode: K-11.5-4
 tingkat: sulit
 tanya: Temanmu berkata, "Suami yang dapat 24 dari 56 lebih besar haknya daripada 3 dari 7, jadi peringkasan memperkecil haknya." Bagaimana kamu menilainya?
+- Keliru: peringkasan sah kalau hanya saham suami yang dibagi 8 | Belum tepat. Seluruh saham dan penyebut dibagi faktor sama ([[#2]]).
 - Benar, 24 lebih besar dari 3 | Belum tepat. Angka saham dibandingkan tanpa penyebutnya ([[#1]]).
 * Keliru: 24/56 sama dengan 3/7, jadi haknya tetap | Tepat. Peringkasan hanya mengubah ukuran saham.
-- Keliru: peringkasan sah kalau hanya saham suami yang dibagi 8 | Belum tepat. Seluruh saham dan penyebut dibagi faktor sama ([[#2]]).
 pembahasan: Bandingkan pecahan, bukan angka saham saja.
 rujukan: R12-2
 ```

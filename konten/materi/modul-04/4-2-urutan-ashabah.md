@@ -77,9 +77,9 @@ Itulah jawaban kasus pembuka. Saudara sebapak didahulukan daripada keponakan kan
 kode: K-4.2-3
 tingkat: menengah
 tanya: Keponakan laki-laki sebapak (anak saudara sebapak) bertemu paman kandung. Saringan mana yang memutuskan, dan siapa yang mengambil sisa?
-- Saringan kuat; paman kandung menang | Belum tepat. Saringan kuat baru dipakai bila arah dan derajat seri.
 * Saringan arah; keponakan sebapak menang | Tepat. Arah anak saudara lebih dahulu daripada arah paman ([[#2a]]).
 - Saringan dekat; paman kandung menang karena lebih tua | Belum tepat. Usia bukan saringan, dan arah keduanya berbeda.
+- Saringan kuat; paman kandung menang | Belum tepat. Saringan kuat baru dipakai bila arah dan derajat seri.
 pembahasan: Arah diperiksa paling awal. Keponakan dan paman berasal dari arah yang berbeda, jadi saringan pertama sudah memutuskan.
 rujukan: R05-3
 ```
@@ -136,8 +136,8 @@ menyusul: Video 3 menit bernarasi: para calon penerima sisa berbaris melewati ti
 kode: K-4.2-1
 tingkat: menengah
 tanya: Saudara sebapak hadir bersama anak laki-laki saudara kandung. Siapa mengambil sisa?
-* Saudara sebapak | Tepat. Saudara didahulukan daripada anak saudara; kekuatan kandung tidak membalik urutan.
 - Keponakan kandung | Belum tepat. Kedekatan didahulukan sebelum kekuatan kandung ([[#2]]).
+* Saudara sebapak | Tepat. Saudara didahulukan daripada anak saudara; kekuatan kandung tidak membalik urutan.
 - Keduanya rata | Belum tepat. Kedudukan keduanya berbeda ([[#2]]).
 pembahasan: Saudara didahulukan daripada anak saudara; kekuatan kandung tidak membalik urutan.
 rujukan: R05-3
@@ -158,8 +158,8 @@ rujukan: R05-3
 kode: K-4.2-4
 tingkat: sulit
 tanya: Sepupu laki-laki kandung (anak paman kandung) bertemu paman sebapak. Temanmu berkata, "Sepupu menang karena ia kandung." Bagaimana kamu menilainya?
-- Benar, kandung selalu mengalahkan sebapak | Belum tepat. Kandung adalah saringan terakhir ([[#2c]]).
 * Keliru: keduanya satu arah (paman dan keturunannya), dan paman lebih dekat derajatnya | Tepat. Saringan dekat sudah memutuskan sebelum saringan kuat dipakai.
+- Benar, kandung selalu mengalahkan sebapak | Belum tepat. Kandung adalah saringan terakhir ([[#2c]]).
 - Keliru: keduanya berbagi rata | Belum tepat. Mereka tidak seri pada saringan dekat.
 pembahasan: Urutkan saringannya: arah sama, derajat berbeda, jadi paman sebapak yang mengambil sisa. Kata "kandung" tidak sempat diperiksa.
 rujukan: R05-3

@@ -228,9 +228,9 @@ Saudara laki-laki tidak muncul sebagai penerima karena sudah gugur pada tahap ha
 kode: K-1.3-4
 tingkat: menengah
 tanya: Andaikan harta bersih Pak Rahmat ternyata Rp240.000.000, sedangkan keluarganya sama. Berapa yang diterima istri?
+- Rp60.000.000 | Belum tepat. Itu 1/4 harta, padahal istri mendapat 1/8 karena ada anak.
 - Rp15.000.000 | Belum tepat. Itu hasil untuk harta Rp120.000.000; harta kini dua kali lipat.
 * Rp30.000.000 | Tepat. Sahamnya tetap 3 dari 24, dan satu saham kini Rp10.000.000.
-- Rp60.000.000 | Belum tepat. Itu 1/4 harta, padahal istri mendapat 1/8 karena ada anak.
 pembahasan: Saham tidak berubah selama susunan keluarga sama. Yang berubah hanya nilai satu saham: harta bersih dibagi penyebut akhir.
 rujukan: R11-1
 ```
@@ -272,9 +272,9 @@ Berapa rupiah hak setiap orang? -> gunakan saham akhir dan harta bersih
 kode: K-1.3-1
 tingkat: dasar
 tanya: Semua orang dalam kasus Pak Rahmat tidak terkena penghalang waris. Apa yang masih perlu diperiksa sebelum menentukan bagian mereka?
+- Hanya harga barang peninggalan | Belum tepat. Mengetahui jumlah harta belum menjawab siapa yang menerima ([[#3a]]).
 - Langsung bagi harta menjadi empat bagian | Belum tepat. Tidak semua orang dalam daftar awal menjadi penerima ([[#3a]]).
 * Hajb karena keberadaan ahli waris lain | Tepat. Anak laki-laki membuat saudara kandung gugur.
-- Hanya harga barang peninggalan | Belum tepat. Mengetahui jumlah harta belum menjawab siapa yang menerima ([[#3a]]).
 pembahasan: Lolos dari penghalang waris belum berarti pasti menerima. Pada kasus ini, saudara laki-laki gugur karena ada anak laki-laki.
 rujukan: R06-4, R06-6
 ```
@@ -284,8 +284,8 @@ kode: K-1.3-2
 tingkat: menengah
 tanya: Bagian pasti istri dan ibu masih menyisakan harta, dan anak laki-laki berhak mengambil sisa itu. Apa keputusan yang tepat?
 - Kembalikan sisa kepada istri dan ibu melalui radd | Belum tepat. Masih ada anak laki-laki sebagai penerima sisa ([[#4b]]).
-* Berikan sisa kepada anak laki-laki; tidak perlu radd | Tepat. Radd tidak diperlukan ketika ashabah mengambil sisa.
 - Kurangi semua bagian melalui 'aul | Belum tepat. Bagian pasti tidak melebihi harta ([[#4b]]).
+* Berikan sisa kepada anak laki-laki; tidak perlu radd | Tepat. Radd tidak diperlukan ketika ashabah mengambil sisa.
 pembahasan: 'Aul dan radd tidak selalu terjadi. Pada contoh ini, anak laki-laki mengambil sisa setelah bagian pasti.
 rujukan: R05-1, R09-3, R09-7
 ```
@@ -294,9 +294,9 @@ rujukan: R05-1, R09-3, R09-7
 kode: K-1.3-3
 tingkat: dasar
 tanya: Saham akhir keluarga Pak Rahmat sudah diketahui: istri 3, ibu 4, anak laki-laki 17 dari 24. Semuanya sudah bulat. Apa langkah berikutnya?
-- Menambahkan saham untuk saudara laki-laki karena masih keluarga | Belum tepat. Saudara laki-laki sudah gugur pada tahap hajb ([[#3a]]).
-- Memperbesar penyebut lagi meskipun semua saham sudah bulat | Belum tepat. Tashih tidak diperlukan pada kasus ini ([[#4c]]).
 * Mengubah saham akhir menjadi rupiah dari harta bersih | Tepat. Keputusan bagian dan pemeriksaan saham sudah selesai.
+- Memperbesar penyebut lagi meskipun semua saham sudah bulat | Belum tepat. Tashih tidak diperlukan pada kasus ini ([[#4c]]).
+- Menambahkan saham untuk saudara laki-laki karena masih keluarga | Belum tepat. Saudara laki-laki sudah gugur pada tahap hajb ([[#3a]]).
 pembahasan: Nominal mengikuti saham akhir dan harta bersih, bukan jumlah orang dalam daftar keluarga.
 rujukan: R10-2, R11-1
 ```
@@ -305,9 +305,9 @@ rujukan: R10-2, R11-1
 kode: K-1.3-5
 tingkat: sulit
 tanya: Temanmu berkata, "Di kasus Pak Rahmat tidak ada 'aul, radd, dan tashih. Jadi tiga tahap itu boleh dilewati saja kalau kelihatannya tidak perlu." Bagaimana kamu menilainya?
-- Setuju, karena hasilnya sama saja | Belum tepat. Hasilnya sama karena sudah diperiksa, bukan karena dilewati ([[#4b]]).
 * Kurang tepat: tiga tahap itu tetap diperiksa; hanya penyesuaiannya yang tidak diperlukan | Tepat. Tanpa memeriksa, kita tidak tahu apakah bagian pasti melebihi harta atau saham bisa dibagi bulat.
 - Setuju, tetapi hanya untuk 'aul | Belum tepat. Radd dan tashih juga harus diperiksa pada setiap kasus.
+- Setuju, karena hasilnya sama saja | Belum tepat. Hasilnya sama karena sudah diperiksa, bukan karena dilewati ([[#4b]]).
 pembahasan: Setiap tahap adalah pertanyaan yang wajib dijawab. Jawabannya boleh "tidak perlu disesuaikan", tetapi pertanyaannya tidak boleh dilompati.
 rujukan: R09-3, R10-2
 ```

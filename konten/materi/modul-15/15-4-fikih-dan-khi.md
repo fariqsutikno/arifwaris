@@ -64,9 +64,9 @@ Cucu dari anak perempuan yang wafat | **Dzawil arham**, tidak otomatis mewarisi 
 kode: K-15.4-3
 tingkat: menengah
 tanya: Cucu dari anak laki-laki yang wafat lebih dahulu, sedangkan ada anak laki-laki lain yang hidup. Menurut hitungan fikih Syafi'i, bagaimana kedudukan cucu?
-- Menggantikan ayahnya | Belum tepat. Itu konsep KHI, bukan hitungan fikih ([[#3]]).
-* Terhijab oleh anak laki-laki | Tepat. Cucu dari anak laki-laki gugur selama ada anak laki-laki.
 - Mendapat 1/6 | Belum tepat. Bagian itu bukan untuk cucu laki-laki ([[#3]]).
+* Terhijab oleh anak laki-laki | Tepat. Cucu dari anak laki-laki gugur selama ada anak laki-laki.
+- Menggantikan ayahnya | Belum tepat. Itu konsep KHI, bukan hitungan fikih ([[#3]]).
 pembahasan: Hitungan fikih mengikuti hubungan dan hajb, tanpa konsep pengganti.
 rujukan: R06-3
 ```
@@ -137,9 +137,9 @@ rujukan: R06-3, R01-4, R01-5
 kode: K-15.4-1
 tingkat: dasar
 tanya: Sebelum hitungan fikih, bagaimana memperlakukan harta pasangan yang bercampur?
-* Pisahkan kepemilikan menurut kesepakatan dan bukti yang sesuai | Tepat. Hanya milik pewaris yang masuk harta peninggalannya.
-- Seluruhnya otomatis menjadi milik pewaris | Belum tepat. Hak pasangan tidak berubah menjadi warisan hanya karena tercampur; lihat [[#4]].
 - Langsung bagi dengan pecahan waris pasangan | Belum tepat. Hak kepemilikan dibedakan dari bagian pasangan sebagai ahli waris; lihat [[#4]].
+- Seluruhnya otomatis menjadi milik pewaris | Belum tepat. Hak pasangan tidak berubah menjadi warisan hanya karena tercampur; lihat [[#4]].
+* Pisahkan kepemilikan menurut kesepakatan dan bukti yang sesuai | Tepat. Hanya milik pewaris yang masuk harta peninggalannya.
 pembahasan: Menurut keputusan lembaga fatwa modern yang dikutip, kepemilikan suami dan istri terpisah dan harta campuran dibagi menurut kesepakatan serta pembuktian yang sesuai.
 rujukan: R19-5
 ```
@@ -159,8 +159,8 @@ rujukan: R01-4, R01-5, R19-5
 kode: K-15.4-4
 tingkat: sulit
 tanya: Temanmu berkata, "Karena KHI berlaku di pengadilan, hasil kalkulator fikih sebaiknya diubah mengikuti KHI." Bagaimana kamu menilainya?
-- Benar, KHI menggantikan fikih | Belum tepat. KHI bukan madzhab dan tidak menggantikan hasil fikih ([[#2]]).
 * Keliru: KHI hukum positif yang dibaca sebagai pembanding, bukan pengganti hitungan fikih | Tepat. Perbedaan tidak diselesaikan dengan menukar hasil secara otomatis ([[#2]]).
+- Benar, KHI menggantikan fikih | Belum tepat. KHI bukan madzhab dan tidak menggantikan hasil fikih ([[#2]]).
 - Keliru: KHI sama persis dengan fikih Syafi'i | Belum tepat. Cucu dan pengganti dibahas berbeda ([[#3]]).
 pembahasan: Panel KHI memberi informasi pembanding tanpa angka; hitungan tetap fikih.
 rujukan: R19-5

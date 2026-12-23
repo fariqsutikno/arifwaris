@@ -70,8 +70,8 @@ Harta bersih juga harus tepat. Yang dikalikan bukan semua harta yang disebut kel
 kode: K-8.1-3
 tingkat: dasar
 tanya: Harta bersih Rp120.000.000, saham seseorang 2 dari penyebut akhir 6. Berapa nominalnya?
-- Rp60.000.000 | Belum. Itu hasil untuk saham 3 dari 6 ([[#2]]).
 * Rp40.000.000 | Benar. 2 ÷ 6 × Rp120.000.000.
+- Rp60.000.000 | Belum. Itu hasil untuk saham 3 dari 6 ([[#2]]).
 - Rp20.000.000 | Belum. Itu hasil untuk saham 1 dari 6 ([[#2]]).
 pembahasan: Nominal = saham ÷ penyebut akhir × harta bersih.
 rujukan: R11-1
@@ -150,8 +150,8 @@ rujukan: R11-1
 kode: K-8.1-2
 tingkat: menengah
 tanya: Tiga orang masing-masing menerima Rp33.333.000 dari harta Rp100.000.000. Apa yang dicatat?
-* Selisih pembulatan Rp1.000 | Tepat. Selisih dilaporkan terpisah.
 - Semuanya sudah dibagikan | Belum tepat. Jumlah uang yang diserahkan baru Rp99.999.000 ([[#3]]).
+* Selisih pembulatan Rp1.000 | Tepat. Selisih dilaporkan terpisah.
 - Rp1.000 otomatis milik anak tertua | Belum tepat. Tidak ada penetapan hak seperti itu ([[#3]]).
 pembahasan: Pembulatan merupakan tahap akhir per orang; jumlah uang dan selisih harus cocok dengan harta bersih.
 rujukan: R11-1
@@ -161,9 +161,9 @@ rujukan: R11-1
 kode: K-8.1-4
 tingkat: sulit
 tanya: Temanmu berkata, "Rp1.000 selisih itu wajar saja dimasukkan ke anak pertama biar total pas." Bagaimana kamu menilainya?
+- Keliru: selisih dihapus saja | Belum tepat. Selisih tetap dilaporkan agar jumlah cocok dengan harta bersih ([[#4]]).
 - Benar, anak pertama berhak karena paling dulu menerima | Belum tepat. Urutan menerima bukan sebab hak ([[#3]]).
 * Keliru: selisih bukan saham siapa pun dan dicatat terpisah | Tepat. Menambahkannya diam-diam mengubah hak satu orang tanpa dasar ([[#3]]).
-- Keliru: selisih dihapus saja | Belum tepat. Selisih tetap dilaporkan agar jumlah cocok dengan harta bersih ([[#4]]).
 pembahasan: Selisih pembulatan tidak dibagikan diam-diam; ia dilaporkan terpisah supaya total uang dan harta bersih tetap cocok.
 rujukan: R11-1
 ```

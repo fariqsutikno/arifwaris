@@ -157,8 +157,8 @@ Kesalahan pada kasus pembuka berasal dari membandingkan jenis kelamin sebelum me
 kode: K-4.3-1
 tingkat: menengah
 tanya: Ayah hadir bersama seorang anak perempuan dan tidak ada ahli waris lain. Bagaimana ayah mewarisi?
-* 1/6 dan sisa | Tepat. Ayah menerima fardh 1/6 dan sisa ketika hanya ada keturunan perempuan yang mewarisi.
 - Hanya 1/6 | Belum tepat. Keturunannya hanya perempuan sehingga ayah juga mengambil sisa ([[#2]]).
+* 1/6 dan sisa | Tepat. Ayah menerima fardh 1/6 dan sisa ketika hanya ada keturunan perempuan yang mewarisi.
 - Dua kali anak perempuan | Belum tepat. Mereka bukan pasangan ashabah bil ghair ([[#2]]).
 pembahasan: Ayah menerima fardh 1/6 dan sisa ketika hanya ada keturunan perempuan yang mewarisi.
 rujukan: R04-5
@@ -169,8 +169,8 @@ kode: K-4.3-2
 tingkat: menengah
 tanya: Ayah mu'tiq hadir bersama anak laki-laki mu'tiq dalam pewarisan wala'. Menurut Syafi'i, bagaimana kedudukannya?
 * Gugur oleh anak laki-laki mu'tiq | Tepat. Ayah mewarisi wala' sebagai ashabah murni, sehingga anak laki-laki didahulukan.
-- Tetap menerima 1/6 | Belum tepat. Tidak ada fardh dalam wala' menurut Syafi'i ([[#2]]).
 - Berbagi rata dengan anak laki-laki | Belum tepat. Urutan ashabah mendahulukan anak ([[#2]]).
+- Tetap menerima 1/6 | Belum tepat. Tidak ada fardh dalam wala' menurut Syafi'i ([[#2]]).
 pembahasan: Ayah mewarisi wala' sebagai ashabah murni, sehingga anak laki-laki didahulukan.
 rujukan: R05-7, R05-8
 ```
@@ -179,9 +179,9 @@ rujukan: R05-7, R05-8
 kode: K-4.3-3
 tingkat: menengah
 tanya: Ibu, ayah, dan satu anak perempuan hadir. Siapa yang mengambil sisa setelah bagian pasti, dan mengapa?
-* Ayah, karena keturunannya hanya perempuan | Tepat. Ayah mendapat 1/6 lalu mengambil sisa bila ada ([[#2]]).
 - Tidak seorang pun, karena sisa tidak pernah ada | Belum tepat. Ibu 1/6, ayah 1/6, anak perempuan 1/2: jumlahnya 5/6, jadi masih ada sisa 1/6 ([[#2]]).
 - Anak perempuan, karena ia keturunan | Belum tepat. Anak perempuan sendirian mendapat bagian pasti 1/2, bukan sisa ([[#3]]).
+* Ayah, karena keturunannya hanya perempuan | Tepat. Ayah mendapat 1/6 lalu mengambil sisa bila ada ([[#2]]).
 pembahasan: Anak perempuan 1/2, ibu 1/6, ayah 1/6; sisa 1/6 diambil ayah sebagai ashabah karena keturunan almarhum hanya perempuan. Ayah menerima 1/6 + 1/6 = 1/3.
 rujukan: R04-4, R04-5, R04-11
 ```
@@ -190,8 +190,8 @@ rujukan: R04-4, R04-5, R04-11
 kode: K-4.3-4
 tingkat: sulit
 tanya: Temanmu berkata, "Rasio 2:1 berarti ayah harus mendapat dua kali anak perempuan." Bagaimana kamu menilainya?
-- Benar, laki-laki selalu dua kali perempuan | Belum tepat. Rasio 2:1 hanya berlaku di dalam kelompok ashabah bil ghair ([[#3]]).
 * Keliru: ayah dan anak perempuan tidak berbagi dalam satu kelompok ashabah bil ghair | Tepat. Pada kasus pembuka ayah mendapat 5 dan anak perempuan 12, dan itu sah.
+- Benar, laki-laki selalu dua kali perempuan | Belum tepat. Rasio 2:1 hanya berlaku di dalam kelompok ashabah bil ghair ([[#3]]).
 - Keliru: ayah selalu mendapat lebih kecil dari anak perempuan | Belum tepat. Tanpa anak, ayah mengambil seluruh sisa ([[#2]]).
 pembahasan: Hikmah nafkah dan mahar menjelaskan nash 2:1, tetapi tidak dipakai sebagai rumus untuk menyamakan ayah dan anak perempuan.
 rujukan: R05-9

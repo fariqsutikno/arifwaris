@@ -53,9 +53,9 @@ penutup: **Merawat** dan **menemukan** tidak termasuk ketiganya.
 kode: K-15.3-3
 tingkat: menengah
 tanya: Penemu laqith telah membiayai hidupnya selama bertahun-tahun. Mengapa ia tetap tidak mewarisinya?
-- Karena penemu selalu nonmuslim | Belum tepat. Alasannya bukan agama penemu ([[#2]]).
 * Karena merawat dan membiayai bukan sebab waris; sebabnya seperti nasab, perkawinan, dan wala' | Tepat. Penemu juga tidak memperoleh wala'.
 - Karena laqith tidak punya harta | Belum tepat. Alasannya ialah tidak adanya sebab waris, bukan jumlah harta ([[#2]]).
+- Karena penemu selalu nonmuslim | Belum tepat. Alasannya bukan agama penemu ([[#2]]).
 pembahasan: Warisan bergantung pada sebab yang sah, bukan pada jasa atau pengasuhan.
 rujukan: R13-14
 ```
@@ -112,8 +112,8 @@ kode: K-15.3-1
 tingkat: dasar
 tanya: Apakah penemu mewarisi karena telah merawat laqith?
 * Tidak; penemuan bukan sebab waris | Tepat. Sebab waris seperti nasab, perkawinan, dan wala’.
-- Ya, selalu sebagai ashabah | Belum tepat. Tidak ada hubungan ashabah hanya karena menemukan. Lihat [[#2]].
 - Ya, otomatis setengah harta | Belum tepat. Tidak ada bagian setengah untuk penemu. Lihat [[#3]].
+- Ya, selalu sebagai ashabah | Belum tepat. Tidak ada hubungan ashabah hanya karena menemukan. Lihat [[#2]].
 pembahasan: Menemukan dan merawat anak temuan tidak menimbulkan hak waris maupun wala’.
 rujukan: R13-14
 ```
@@ -123,8 +123,8 @@ kode: K-15.3-2
 tingkat: dasar
 tanya: Jika laqith kelak mempunyai istri dan anak lalu wafat, apa yang diperiksa lebih dulu?
 * Periksa hak pasangan dan keturunannya | Tepat. Keduanya ahli waris yang sah bila ada.
-- Seluruh harta tetap pasti ke baitul mal | Belum tepat. Pasangan dan keturunan tidak diabaikan. Lihat [[#2]].
 - Seluruh harta milik penemu | Belum tepat. Penemu tidak mempunyai hak waris karena penemuan. Lihat [[#3]].
+- Seluruh harta tetap pasti ke baitul mal | Belum tepat. Pasangan dan keturunan tidak diabaikan. Lihat [[#2]].
 pembahasan: Status anak temuan tidak menghalangi pernikahan dan keturunan. Harta baru ke baitul mal bila tidak ada pasangan, keturunan, atau kerabat yang diketahui.
 rujukan: R13-14
 ```
@@ -133,9 +133,9 @@ rujukan: R13-14
 kode: K-15.3-4
 tingkat: sulit
 tanya: Temanmu berkata, "Karena penemu laqith sudah seperti ayahnya, otomatis ia ayah yang bisa mewarisi, dan ketentuannya sama dengan anak zina." Bagaimana kamu menilainya?
-- Benar, merawat sama dengan nasab | Belum tepat. Merawat bukan sebab waris ([[#2]]).
 * Keliru: merawat bukan nasab; nasab baru ditetapkan jika ada pengakuan yang memenuhi syarat, dan ketentuannya tidak boleh dipindahkan begitu saja ke anak zina | Tepat. Sumber menyebut perbedaan antara keduanya.
 - Keliru: laqith tidak boleh punya ahli waris sama sekali | Belum tepat. Pasangan dan keturunannya diperiksa lebih dahulu ([[#3]]).
+- Benar, merawat sama dengan nasab | Belum tepat. Merawat bukan sebab waris ([[#2]]).
 pembahasan: Penetapan nasab bergantung pada pengakuan yang memenuhi ketentuan, bukan pada pengasuhan, dan berbeda dari anak zina.
 rujukan: R13-14
 ```

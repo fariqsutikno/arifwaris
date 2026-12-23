@@ -126,9 +126,9 @@ menyusul: Video 4 menit bernarasi: empat anak, satu wafat, lalu kotak harta diri
 kode: K-11.2-1
 tingkat: menengah
 tanya: Ahli waris kedua hanya sebagian dari ahli waris pertama yang tersisa. Bolehkah langsung dianggap keadaan 1?
+- Boleh asal tidak ada pasangan | Belum tepat. Itu bukan syarat yang menentukan ([[#2]]).
 * Tidak | Tepat. Keadaan 1 mensyaratkan seluruh sisa penerima.
 - Boleh asal semua kerabat dekat | Belum tepat. Kedekatan bukan pengganti syarat cakupan ([[#2]]).
-- Boleh asal tidak ada pasangan | Belum tepat. Itu bukan syarat yang menentukan ([[#2]]).
 pembahasan: Periksa cakupan penerima dan nisbah, bukan hanya jenis kekerabatan.
 rujukan: R12-2
 ```
@@ -148,9 +148,9 @@ rujukan: R16-11
 kode: K-11.2-3
 tingkat: sulit
 tanya: Temanmu berkata, "Pada bentuk fardh saja, ikhtishar hanya sah kalau kenaikan 'aul masalah pertama sama dengan saham mayit kedua." Bagaimana kamu menilainya?
+- Keliru: 'aul tidak mungkin terjadi dalam munasakhat | Belum tepat. Setiap masalah tetap dapat mengalami 'aul ([[#4]]).
 - Benar, rumusan itu selalu berlaku | Belum tepat. Rumusan itu tidak selalu berlaku ([[#4]]).
 * Keliru: pada M7 kenaikan 'aul 2, saham mayit kedua 1, tetapi ikhtishar tetap sah | Tepat. Hasilnya 3 : 3 : 1 dari 7.
-- Keliru: 'aul tidak mungkin terjadi dalam munasakhat | Belum tepat. Setiap masalah tetap dapat mengalami 'aul ([[#4]]).
 pembahasan: M7 mencegah pemutlakan syarat 'aul; yang dinilai adalah kesetaraan hasil akhir.
 rujukan: R16-11
 ```

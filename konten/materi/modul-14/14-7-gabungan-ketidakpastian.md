@@ -39,9 +39,9 @@ jawab: Jangan. Cara itu dapat memakai harta yang sama dua kali. Gabungkan semua 
 kode: K-14.7-3
 tingkat: menengah
 tanya: Ada dua orang hilang dan dua khuntsa musykil. Berapa kombinasi dasar sebelum penyederhanaan?
-- 8 | Belum tepat. Delapan berasal dari menjumlahkan; pilihan dikalikan ([[#3]]).
-- 6 | Belum tepat. Enam bukan hasil perkalian pilihan yang ada ([[#3]]).
 * 16 | Tepat. Dua orang hilang memberi 4 kombinasi, dua khuntsa memberi 2 × 2 = 4, hasilnya 4 × 4.
+- 6 | Belum tepat. Enam bukan hasil perkalian pilihan yang ada ([[#3]]).
+- 8 | Belum tepat. Delapan berasal dari menjumlahkan; pilihan dikalikan ([[#3]]).
 pembahasan: Jumlah kombinasi dasar adalah hasil kali jumlah pilihan tiap sumber ketidakpastian.
 rujukan: R13-4, R13-8, R13-9
 ```
@@ -119,9 +119,9 @@ harapan: lihat berkas
 kode: K-14.7-1
 tingkat: dasar
 tanya: Dua mafqud dan satu khuntsa menghasilkan berapa kombinasi dasar?
+- 6 | Belum tepat. Jumlah pilihan dikalikan, bukan ditambah. Lihat [[#3]].
 * 8 | Tepat. Empat kombinasi mafqud dikalikan dua taqdir khuntsa.
 - 4 | Belum tepat. Empat hanya kombinasi dua mafqud. Lihat [[#2]].
-- 6 | Belum tepat. Jumlah pilihan dikalikan, bukan ditambah. Lihat [[#3]].
 pembahasan: Dua mafqud memberi 4 kombinasi dan satu khuntsa memberi 2 pilihan, sehingga 4 × 2 = 8.
 rujukan: R13-4, R13-8, R13-9
 ```
@@ -130,9 +130,9 @@ rujukan: R13-4, R13-8, R13-9
 kode: K-14.7-2
 tingkat: dasar
 tanya: Jika jumlah kemungkinan melewati batas aplikasi?
-* Perjelas data atau tangani kasus lebih lanjut | Tepat. Kemungkinan tidak boleh dipotong sembarang.
-- Hapus sebagian kemungkinan secara acak | Belum tepat. Itu dapat menghilangkan hak. Lihat [[#2]].
 - Anggap seluruh mafqud wafat | Belum tepat. Batas hitung bukan bukti kematian. Lihat [[#3]].
+- Hapus sebagian kemungkinan secara acak | Belum tepat. Itu dapat menghilangkan hak. Lihat [[#2]].
+* Perjelas data atau tangani kasus lebih lanjut | Tepat. Kemungkinan tidak boleh dipotong sembarang.
 pembahasan: Batas hitung aplikasi bukan batas hak. Lengkapi data atau tangani kasusnya lebih lanjut.
 rujukan: R13-4, R13-8, R13-9
 ```
@@ -142,8 +142,8 @@ kode: K-14.7-4
 tingkat: sulit
 tanya: Seseorang berkata, "Jumlah kemungkinan melewati batas aplikasi, jadi anggap saja dua orang hilang itu wafat agar hitungannya ringan." Bagaimana kamu menilainya?
 - Benar, batas teknis boleh dipakai untuk menyederhanakan kasus | Belum tepat. Batas teknis tidak boleh menjadi alasan menganggap seseorang wafat ([[#4]]).
-* Keliru: perjelas data atau tangani kasus lebih lanjut; batas hitung bukan bukti kematian | Tepat. Jangan mengurangi kemungkinan atau jumlah janin hanya karena batas aplikasi.
 - Keliru: buang saja satu kemungkinan secara acak | Belum tepat. Itu dapat menghilangkan hak seseorang ([[#4]]).
+* Keliru: perjelas data atau tangani kasus lebih lanjut; batas hitung bukan bukti kematian | Tepat. Jangan mengurangi kemungkinan atau jumlah janin hanya karena batas aplikasi.
 pembahasan: Batas perhitungan bukan batas hak waris.
 rujukan: R13-4, R13-8, R13-9
 ```

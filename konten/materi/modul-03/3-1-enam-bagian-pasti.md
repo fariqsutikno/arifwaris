@@ -284,8 +284,8 @@ rujukan: R04-2
 kode: K-3.1-2
 tingkat: dasar
 tanya: Seorang laki-laki wafat dan meninggalkan tiga istri, tanpa anak dan tanpa cucu. Berapa bagian ketiga istri bersama-sama?
-- 3/4 | Belum tepat. Bagian istri tidak dikalikan dengan jumlah istri ([[#5a]]).
 * 1/4 | Tepat. Ketiga istri berbagi 1/4 secara rata karena tidak ada far'u warits.
+- 3/4 | Belum tepat. Bagian istri tidak dikalikan dengan jumlah istri ([[#5a]]).
 - 1/8 | Belum tepat. 1/8 adalah bagian istri ketika almarhum meninggalkan far'u warits ([[#5]]).
 pembahasan: Bagian 1/4 atau 1/8 adalah bagian satu kelompok istri. Jumlah istri tidak menambah bagian kelompok itu, hanya memperkecil bagian setiap orang.
 rujukan: R04-3
@@ -295,10 +295,10 @@ rujukan: R04-3
 kode: K-3.1-3
 tingkat: menengah
 tanya: Seorang perempuan wafat dan meninggalkan suami, seorang anak perempuan, dan ayah. Berapa bagian suami?
-- 1/2 | Belum tepat. Anak perempuan termasuk far'u warits, sehingga bagian suami turun ([[#3]]).
 * 1/4 | Tepat. Suami mendapat 1/4 karena almarhumah meninggalkan far'u warits.
-- 1/8 | Belum tepat. 1/8 adalah bagian istri, bukan bagian suami ([[#4]]).
 - Tidak mendapat bagian karena ada ayah | Belum tepat. Suami tidak pernah gugur, dan ayah tidak menghalanginya ([[#4]]).
+- 1/8 | Belum tepat. 1/8 adalah bagian istri, bukan bagian suami ([[#4]]).
+- 1/2 | Belum tepat. Anak perempuan termasuk far'u warits, sehingga bagian suami turun ([[#3]]).
 pembahasan: Kehadiran anak, baik laki-laki maupun perempuan, sudah cukup untuk menurunkan bagian suami dari 1/2 menjadi 1/4.
 rujukan: R04-2, R04-11
 ```
@@ -307,9 +307,9 @@ rujukan: R04-2, R04-11
 kode: K-3.1-4
 tingkat: sulit
 tanya: Pak Darman wafat meninggalkan dua istri. Istri pertama punya seorang anak dari Pak Darman, sedangkan istri kedua tidak punya anak. Kerabat berkata, "Istri kedua dapat 1/4 karena ia tidak punya anak, istri pertama 1/8." Bagaimana kamu menilainya?
-- Benar, karena bagian dihitung per istri sesuai anaknya | Belum tepat. Yang dilihat keturunan suami, bukan keturunan tiap istri ([[#3]]).
 * Keliru: keduanya berbagi 1/8, karena Pak Darman meninggalkan anak | Tepat. Far'u warits suami, dari istri mana pun, menurunkan bagian semua istri, dan bagian itu dibagi rata.
 - Keliru: keduanya masing-masing 1/8 | Belum tepat. Bagian istri milik satu kelompok, lalu dibagi rata ([[#5a]]).
+- Benar, karena bagian dihitung per istri sesuai anaknya | Belum tepat. Yang dilihat keturunan suami, bukan keturunan tiap istri ([[#3]]).
 pembahasan: Dua hal sekaligus: far'u warits yang menurunkan bagian istri adalah keturunan suami dari istri mana pun. Selain itu, 1/8 itu dibagi rata di antara para istri.
 rujukan: R04-2, R04-3
 ```

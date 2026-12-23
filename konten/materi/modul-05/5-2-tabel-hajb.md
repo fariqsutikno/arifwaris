@@ -168,8 +168,8 @@ Kesalahan yang sering terjadi ialah menganggap semua laki-laki pada jalur keturu
 kode: K-5.2-1
 tingkat: menengah
 tanya: Dua anak perempuan hadir bersama cucu perempuan tanpa mu'ashshib. Bagaimana cucu perempuan?
-* Gugur | Tepat. Cucu perempuan gugur bersama dua anak perempuan atau lebih jika tidak ada mu'ashshib.
 - Selalu mendapat 1/6 | Belum tepat. Dua anak perempuan telah mengambil 2/3 ([[#2]]).
+* Gugur | Tepat. Cucu perempuan gugur bersama dua anak perempuan atau lebih jika tidak ada mu'ashshib.
 - Mendapat 1/2 | Belum tepat. Bagian tunggalnya tidak berlaku bersama dua anak perempuan ([[#2]]).
 pembahasan: Cucu perempuan gugur bersama dua anak perempuan atau lebih jika tidak ada mu'ashshib.
 rujukan: R04-13
@@ -201,8 +201,8 @@ rujukan: R04-12
 kode: K-5.2-4
 tingkat: sulit
 tanya: Temanmu berkata, "Ada cucu laki-laki di bawahnya, jadi cucu perempuan yang sudah mendapat 1/6 pasti ikut menjadi ashabah." Bagaimana kamu menilainya?
-- Benar, laki-laki selalu mengashabahkan perempuan di atasnya | Belum tepat. Kebutuhan tetap diperiksa ([[#3]]).
 * Keliru: bila cucu perempuan sudah mendapat 1/6, laki-laki yang lebih rendah tidak mengubahnya menjadi ashabah | Tepat. Qarib mubarak hanya untuk cucu perempuan yang tidak mendapat bagian pasti.
+- Benar, laki-laki selalu mengashabahkan perempuan di atasnya | Belum tepat. Kebutuhan tetap diperiksa ([[#3]]).
 - Keliru: cucu laki-laki yang lebih rendah menggugurkannya | Belum tepat. Yang lebih rendah tidak menggugurkan yang di atasnya ([[#3]]).
 pembahasan: Cucu perempuan yang sudah menerima 1/6 tidak membutuhkan mu'ashshib, sehingga laki-laki yang lebih rendah tidak mengubah statusnya.
 rujukan: R04-13

@@ -98,8 +98,8 @@ kode: K-7.2-3
 tingkat: menengah
 tanya: Hitung dulu: sebuah kelompok menerima 3 saham dan mempunyai 6 kepala. Berapa simpanannya?
 - 6 | Belum tepat. Itu seluruh kepala; kepala harus dibagi FPB ([[#3]]).
-- 1 | Belum tepat. Tiga saham belum habis dibagi enam orang ([[#3]]).
 * 2 | Tepat. FPB 3 dan 6 ialah 3, sehingga simpanannya 6 ÷ 3 = 2.
+- 1 | Belum tepat. Tiga saham belum habis dibagi enam orang ([[#3]]).
 pembahasan: Saham 3 dan kepala 6 mempunyai FPB 3; simpanan = 6 ÷ 3 = 2.
 rujukan: R10-2
 ```
@@ -154,9 +154,9 @@ menyusul: Video 4 menit bernarasi: saham tiga dibagi dua orang tidak bisa, lalu 
 kode: K-7.2-1
 tingkat: menengah
 tanya: Ibu dan empat paman mempunyai ashl 3; paman bersama-sama menerima 2 saham. Berapa pengali minimal?
+- 1 | Belum tepat. Dua saham belum habis dibagi empat orang ([[#2]]).
 * 2 | Tepat. Kepala 4 dibagi FPB saham 2 dan kepala 4, yaitu 2, menghasilkan pengali 2.
 - 4 | Belum tepat. Pengali kelompok ialah kepala dibagi FPB, bukan bilangan terbesar ([[#2]]).
-- 1 | Belum tepat. Dua saham belum habis dibagi empat orang ([[#2]]).
 pembahasan: Kepala 4 dibagi FPB saham 2 dan kepala 4, yaitu 2, menghasilkan pengali 2.
 rujukan: R10-2
 ```
@@ -165,9 +165,9 @@ rujukan: R10-2
 kode: K-7.2-2
 tingkat: menengah
 tanya: Dua kelompok menyimpan pengali 3 dan 6. Berapa pengali bersama?
-* 6 | Tepat. Simpanan 3 dan 6 tadakhul; ambil yang besar.
 - 18 | Belum tepat. 3 sudah membagi 6 sehingga perkalian langsung berlebihan ([[#2]]).
 - 3 | Belum tepat. 3 tidak memenuhi kebutuhan kelompok yang menyimpan 6 ([[#2]]).
+* 6 | Tepat. Simpanan 3 dan 6 tadakhul; ambil yang besar.
 pembahasan: Simpanan 3 dan 6 tadakhul; ambil yang besar.
 rujukan: R10-1, R10-4
 ```
@@ -177,8 +177,8 @@ kode: K-7.2-4
 tingkat: sulit
 tanya: Tono berkata, "Dua kelompok menyimpan 2 dan 3, jadi ambil yang besar saja, yaitu 3." Bagaimana menilai pendapat Tono?
 - Benar, karena 3 lebih besar | Belum tepat. Mengambil yang besar hanya berlaku bila yang kecil habis membagi yang besar ([[#4]]).
-* Salah, 2 dan 3 tabayun sehingga pengali bersama 6 | Tepat. Dengan pengali 3 saja, kelompok yang menyimpan 2 belum bulat.
 - Salah, karena harus dijumlahkan menjadi 5 | Belum tepat. Simpanan digabung dengan empat hubungan, bukan dijumlahkan ([[#4]]).
+* Salah, 2 dan 3 tabayun sehingga pengali bersama 6 | Tepat. Dengan pengali 3 saja, kelompok yang menyimpan 2 belum bulat.
 pembahasan: 2 dan 3 tidak mempunyai faktor bersama (tabayun), jadi digabung dengan perkalian: 2 × 3 = 6.
 rujukan: R10-1, R10-4
 ```

@@ -109,9 +109,9 @@ penjelasan: Suami tetap 1/4 tanpa tambahan. Sisa 3/4 dibagi anak perempuan dan c
 kode: K-6.3-3
 tingkat: menengah
 tanya: Hitung dulu: suami 1/4, lalu sisa 3/4 dibagi anak perempuan dan cucu perempuan menurut 3:1. Berapa bagian anak perempuan dari seluruh harta?
-- 1/2 | Belum tepat. Itu fardh awal tanpa tambahan radd ([[#4]]).
 - 3/4 | Belum tepat. Itu seluruh sisa; cucu perempuan juga ikut menerima ([[#5]]).
 * 9/16 | Tepat. Tiga perempat dikali tiga perempat sama dengan sembilan per enam belas.
+- 1/2 | Belum tepat. Itu fardh awal tanpa tambahan radd ([[#4]]).
 pembahasan: Sisa 3/4 dibagi 3:1, sehingga anak perempuan menerima 3/4 dari 3/4, yaitu 9/16.
 rujukan: R09-9, R09-10
 ```
@@ -172,9 +172,9 @@ rujukan: R09-7
 kode: K-6.3-2
 tingkat: menengah
 tanya: Suami hadir bersama satu anak perempuan tanpa ashabah. Apakah suami ikut mendapat radd?
-* Tidak | Tepat. Suami mengambil fardh, sedangkan sisa dikembalikan kepada penerima radd selain pasangan.
-- Ya, semua ashabul furudh ikut | Belum tepat. Pasangan dikecualikan dari radd menurut ketentuan utama ([[#2]]).
 - Ya, jika suami laki-laki satu-satunya | Belum tepat. Jenis kelamin bukan dasar pengecualian ini ([[#2]]).
+- Ya, semua ashabul furudh ikut | Belum tepat. Pasangan dikecualikan dari radd menurut ketentuan utama ([[#2]]).
+* Tidak | Tepat. Suami mengambil fardh, sedangkan sisa dikembalikan kepada penerima radd selain pasangan.
 pembahasan: Suami mengambil fardh, sedangkan sisa dikembalikan kepada penerima radd selain pasangan.
 rujukan: R09-9
 ```
@@ -183,9 +183,9 @@ rujukan: R09-9
 kode: K-6.3-4
 tingkat: sulit
 tanya: Rina berkata, "Supaya adil, sisa dibagi rata saja: anak perempuan dan ibu masing-masing mendapat setengah harta." Bagaimana menilai pendapat Rina?
-- Benar, karena keduanya sama-sama perempuan | Belum tepat. Jenis kelamin bukan dasar pembagian radd ([[#4]]).
-* Kurang tepat, karena radd mempertahankan perbandingan fardh 3:1 | Tepat. Anak perempuan menerima 3/4 dan ibu 1/4, bukan setengah-setengah.
 - Benar, karena radd membagi sama rata kepada semua jenis | Belum tepat. Pembagian rata hanya berlaku di antara penerima dari jenis yang sama ([[#4]]).
+* Kurang tepat, karena radd mempertahankan perbandingan fardh 3:1 | Tepat. Anak perempuan menerima 3/4 dan ibu 1/4, bukan setengah-setengah.
+- Benar, karena keduanya sama-sama perempuan | Belum tepat. Jenis kelamin bukan dasar pembagian radd ([[#4]]).
 pembahasan: Radd menjaga perbandingan saham fardh antarjenis. Pembagian rata hanya untuk penerima sejenis, seperti tiga anak perempuan.
 rujukan: R09-7
 ```

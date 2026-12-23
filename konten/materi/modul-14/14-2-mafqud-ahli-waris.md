@@ -61,9 +61,9 @@ penutup: Pembayaran awal **bukan pembagian akhir**: simpan tabel kemungkinannya.
 kode: K-14.2-3
 tingkat: menengah
 tanya: Pada contoh, mafqud terbukti wafat sebelum pewaris. Berapa tambahan saham untuk ibu?
-- 4 | Belum tepat. Empat adalah hak ibu secara keseluruhan pada taqdir itu; ia sudah dibayar 2 ([[#2]]).
-* 2 | Tepat. Hak ibu 4 dikurangi yang sudah dibayar 2.
 - 3 | Belum tepat. Tiga adalah tambahan saudara yang hadir ([[#3]]).
+* 2 | Tepat. Hak ibu 4 dikurangi yang sudah dibayar 2.
+- 4 | Belum tepat. Empat adalah hak ibu secara keseluruhan pada taqdir itu; ia sudah dibayar 2 ([[#2]]).
 pembahasan: Hak akhir dikurangi yang sudah dibayar. Ibu bertambah 2 dan saudara yang hadir bertambah 3 dari 5 saham yang ditahan.
 rujukan: R13-8, R13-18
 ```
@@ -123,8 +123,8 @@ harapan: lihat berkas
 kode: K-14.2-1
 tingkat: dasar
 tanya: Pada contoh, pembayaran awal kepada saudara yang hadir?
-* 5/12 | Tepat. Itu bagian terkecilnya dari dua taqdir.
 - 8/12 | Belum tepat. Delapan hanya aman jika mafqud terbukti wafat lebih dahulu. Lihat [[#2]].
+* 5/12 | Tepat. Itu bagian terkecilnya dari dua taqdir.
 - Seluruh sisa sesudah ibu | Belum tepat. Hak mafqud harus tetap tersedia. Lihat [[#3]].
 pembahasan: Saudara yang hadir mendapat 5 saham bila mafqud hidup dan 8 bila ia wafat lebih dahulu. Yang dibayar sekarang yang terkecil.
 rujukan: R13-8, R13-18
@@ -134,9 +134,9 @@ rujukan: R13-8, R13-18
 kode: K-14.2-2
 tingkat: dasar
 tanya: Jika mafqud wafat sesudah pewaris?
-* Bagiannya menjadi harta peninggalannya sendiri | Tepat. Ia hidup saat pewaris wafat, jadi bagiannya sudah menjadi miliknya.
-- Hapus dirinya dari pembagian pertama | Belum tepat. Ia hidup saat pewaris wafat sehingga mempunyai hak. Lihat [[#2]].
 - Berikan semuanya kepada saudara yang hadir | Belum tepat. Ahli waris mafqud harus ditentukan tersendiri. Lihat [[#3]].
+- Hapus dirinya dari pembagian pertama | Belum tepat. Ia hidup saat pewaris wafat sehingga mempunyai hak. Lihat [[#2]].
+* Bagiannya menjadi harta peninggalannya sendiri | Tepat. Ia hidup saat pewaris wafat, jadi bagiannya sudah menjadi miliknya.
 pembahasan: Bagian itu diteruskan kepada ahli waris mafqud sendiri lewat munasakhat.
 rujukan: R13-8, R13-18
 ```
@@ -145,9 +145,9 @@ rujukan: R13-8, R13-18
 kode: K-14.2-4
 tingkat: sulit
 tanya: Seseorang berkata, "Saudara itu hilang, belum tentu ada, jadi bagian yang ditahan langsung dibagi kepada saudara yang hadir." Bagaimana kamu menilainya?
-- Benar, karena ahli waris yang hilang dianggap tidak ada | Belum tepat. Hukum asalnya ia belum dipastikan wafat, sehingga haknya ditahan ([[#2]]).
-* Keliru: bagian itu hanya berpindah bila terbukti ia wafat sebelum pewaris; bila hidup atau wafat sesudahnya, bagian itu miliknya atau harta peninggalannya | Tepat. Urutan harus diperiksa lebih dahulu.
 - Keliru: bagian itu harus dibagi rata kepada semua ahli waris | Belum tepat. Tidak ada kaidah pembagian rata untuk bagian mauquf ([[#3]]).
+* Keliru: bagian itu hanya berpindah bila terbukti ia wafat sebelum pewaris; bila hidup atau wafat sesudahnya, bagian itu miliknya atau harta peninggalannya | Tepat. Urutan harus diperiksa lebih dahulu.
+- Benar, karena ahli waris yang hilang dianggap tidak ada | Belum tepat. Hukum asalnya ia belum dipastikan wafat, sehingga haknya ditahan ([[#2]]).
 pembahasan: Jangan mengembalikan semuanya kepada ahli waris pewaris tanpa memeriksa urutan wafat.
 rujukan: R13-8, R13-18
 ```

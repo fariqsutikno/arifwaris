@@ -97,8 +97,8 @@ penutup: Kalau salah satu bilangan **1**, langsung tabayun, sebelum memeriksa ya
 kode: K-7.1-3
 tingkat: menengah
 tanya: Hitung dulu: pengali minimal (simpanan) dua kelompok adalah 6 dan 9. Berapa gabungan terkecilnya?
-- 54 | Belum tepat. 6 dan 9 sama-sama habis dibagi 3, jadi perkalian langsung berlebihan ([[#3c]]).
 - 9 | Belum tepat. 9 tidak habis dibagi 6 ([[#3b]]).
+- 54 | Belum tepat. 6 dan 9 sama-sama habis dibagi 3, jadi perkalian langsung berlebihan ([[#3c]]).
 * 18 | Tepat. FPB 6 dan 9 ialah 3 (tawafuq); 6 dikali wafq 3 menghasilkan 18.
 pembahasan: 9 dibagi FPB 3 menghasilkan wafq 3; 6 × 3 = 18.
 rujukan: R10-4
@@ -171,8 +171,8 @@ menyusul: Video 3 menit bernarasi: dua deretan petak digabung menjadi satu deret
 kode: K-7.1-1
 tingkat: menengah
 tanya: Pengali minimal (simpanan) dua kelompok adalah 4 dan 6. Berapa gabungan terkecil?
-* 12 | Tepat. 4 dan 6 tawafuq; 6 dikali wafq 4 menghasilkan 12.
 - 24 | Belum tepat. Keduanya memiliki FPB 2 sehingga perkalian langsung berlebihan ([[#2]]).
+* 12 | Tepat. 4 dan 6 tawafuq; 6 dikali wafq 4 menghasilkan 12.
 - 6 | Belum tepat. 6 tidak habis dibagi 4 ([[#2]]).
 pembahasan: 4 dan 6 tawafuq; 6 dikali wafq 4 menghasilkan 12.
 rujukan: R10-4
@@ -193,9 +193,9 @@ rujukan: R10-5
 kode: K-7.1-4
 tingkat: sulit
 tanya: Dewi berkata, "Untuk 8 dan 12, ambil saja yang besar, jadi 12." Bagaimana menilai pendapat Dewi?
+- Salah, jawabannya 96 karena keduanya dikalikan | Belum tepat. Perkalian langsung berlebihan bila ada faktor bersama ([[#3c]]).
 - Benar, sebab 12 lebih besar dari 8 | Belum tepat. Mengambil yang besar hanya berlaku bila yang kecil habis membagi yang besar (tadakhul) ([[#3b]]).
 * Kurang tepat, karena 8 dan 12 tawafuq dengan FPB 4, sehingga gabungannya 24 | Tepat. 8 tidak membagi 12, FPB-nya 4, dan 8 × (12 ÷ 4) = 24.
-- Salah, jawabannya 96 karena keduanya dikalikan | Belum tepat. Perkalian langsung berlebihan bila ada faktor bersama ([[#3c]]).
 pembahasan: 12 tidak habis dibagi 8, jadi bukan tadakhul. FPB 4 membuat gabungannya 8 × 3 = 24, bukan 12 dan bukan 96.
 rujukan: R10-1, R10-4
 ```

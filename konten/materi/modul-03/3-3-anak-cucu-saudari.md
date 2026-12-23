@@ -255,8 +255,8 @@ kode: K-3.3-1
 tingkat: dasar
 tanya: Seorang laki-laki wafat dan meninggalkan dua orang anak perempuan, tanpa ahli waris lain. Berapa bagian pasti kedua anak perempuan itu?
 - 1/2 | Belum tepat. 1/2 berlaku untuk anak perempuan yang seorang diri ([[#2]]).
-* 2/3 | Tepat. Dua anak perempuan berbagi 2/3 sebagai bagian pasti, sehingga masing-masing 1/3.
 - 4/3 | Belum tepat. 2/3 adalah jatah kelompok, bukan bagian setiap orang yang dikalikan jumlah ([[#2]]).
+* 2/3 | Tepat. Dua anak perempuan berbagi 2/3 sebagai bagian pasti, sehingga masing-masing 1/3.
 pembahasan: Sejak dua anak perempuan, bagian pastinya berubah dari 1/2 menjadi 2/3, dan angka itu dibagi rata di antara mereka. Karena tidak ada ahli waris lain, sisa harta di atas 2/3 diradd kepada mereka, sehingga seluruh harta akhirnya menjadi bagian kedua anak perempuan itu ([[>6-3-radd]]).
 rujukan: R04-11
 ```
@@ -265,9 +265,9 @@ rujukan: R04-11
 kode: K-3.3-2
 tingkat: menengah
 tanya: Seorang laki-laki wafat dan meninggalkan seorang anak perempuan serta seorang cucu perempuan dari anak laki-lakinya. Berapa bagian cucu perempuan?
+* 1/6 | Tepat. Ia mendapat 1/6 penyempurna 2/3 karena ada satu anak perempuan.
 - 1/2 | Belum tepat. 1/2 hanya berlaku bila tidak ada anak yang lebih tinggi ([[#4]]).
 - Tidak mendapat bagian | Belum tepat. Cucu perempuan baru gugur bila anak perempuannya dua atau lebih ([[#4b]]).
-* 1/6 | Tepat. Ia mendapat 1/6 penyempurna 2/3 karena ada satu anak perempuan.
 pembahasan: Anak perempuan mendapat 1/2, dan cucu perempuan menyempurnakannya dengan 1/6 sehingga keduanya berjumlah 2/3.
 rujukan: R04-12
 ```
@@ -276,9 +276,9 @@ rujukan: R04-12
 kode: K-3.3-3
 tingkat: sulit
 tanya: Seorang perempuan wafat dan meninggalkan dua anak perempuan serta seorang cucu perempuan dari anak laki-lakinya. Bagaimana kedudukan cucu perempuan itu?
-- Mendapat 1/6 penyempurna | Belum tepat. 1/6 hanya berlaku bila anak perempuannya satu orang ([[#4a]]).
-- Mendapat 1/2 | Belum tepat. Bagian 1/2 hanya berlaku bila tidak ada anak yang lebih tinggi ([[#4]]).
 * Gugur | Tepat. Dua anak perempuan sudah menghabiskan 2/3, sehingga tidak ada bagian yang dapat disempurnakan.
+- Mendapat 1/2 | Belum tepat. Bagian 1/2 hanya berlaku bila tidak ada anak yang lebih tinggi ([[#4]]).
+- Mendapat 1/6 penyempurna | Belum tepat. 1/6 hanya berlaku bila anak perempuannya satu orang ([[#4a]]).
 pembahasan: Cucu perempuan gugur oleh dua anak perempuan atau lebih, kecuali ada cucu laki-laki yang menjadikannya penerima sisa.
 rujukan: R04-13
 ```
@@ -287,9 +287,9 @@ rujukan: R04-13
 kode: K-3.3-4
 tingkat: sulit
 tanya: Ahli waris: dua anak perempuan, seorang cucu perempuan, dan seorang cucu laki-laki sederajat (keduanya dari anak laki-laki). Temanmu berkata, "Cucu perempuan gugur karena dua anak perempuan sudah menghabiskan 2/3." Bagaimana kamu menilainya?
-- Benar, dua anak perempuan selalu menggugurkan cucu perempuan | Belum tepat. Ada pengecualiannya ([[#4b]]).
-* Keliru: cucu laki-laki sederajat menariknya ikut mengambil sisa, dua banding satu | Tepat. Cucu laki-laki sederajat adalah mu'ashshib-nya.
 - Keliru: cucu perempuan mendapat 1/6 penyempurna | Belum tepat. 1/6 hanya bila anak perempuannya satu.
+* Keliru: cucu laki-laki sederajat menariknya ikut mengambil sisa, dua banding satu | Tepat. Cucu laki-laki sederajat adalah mu'ashshib-nya.
+- Benar, dua anak perempuan selalu menggugurkan cucu perempuan | Belum tepat. Ada pengecualiannya ([[#4b]]).
 pembahasan: Gugur karena kehabisan 2/3 ditolong oleh mu'ashshib. Bersama cucu laki-laki sederajat, cucu perempuan menjadi penerima sisa.
 rujukan: R04-13
 ```

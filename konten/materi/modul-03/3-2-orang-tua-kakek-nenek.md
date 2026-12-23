@@ -56,9 +56,9 @@ Ayah tidak pernah gugur. Kehadirannya justru menggugurkan keponakan, paman, dan 
 kode: K-3.2-4
 tingkat: dasar
 tanya: Pakai tabel tadi. Seorang laki-laki wafat meninggalkan ayah, istri, dan seorang cucu perempuan dari anak laki-laki. Bagaimana ayah mewarisi?
+- Seluruh sisa | Belum tepat. Itu bila tidak ada far'u warits sama sekali.
 - 1/6 saja | Belum tepat. Itu bila ada far'u warits laki-laki.
 * 1/6 dan sisa | Tepat. Cucu perempuan dari anak laki-laki adalah far'u warits perempuan, dan tidak ada far'u warits laki-laki.
-- Seluruh sisa | Belum tepat. Itu bila tidak ada far'u warits sama sekali.
 pembahasan: Cucu perempuan dari anak laki-laki termasuk far'u warits perempuan, sama seperti anak perempuan.
 rujukan: R04-5
 ```
@@ -264,10 +264,10 @@ Beberapa kekeliruan berikut muncul ketika bagian orang tua dan kakek-nenek diten
 kode: K-3.2-1
 tingkat: dasar
 tanya: Seorang laki-laki wafat dan meninggalkan ayah, ibu, serta dua anak laki-laki. Berapa bagian ayah?
-- Seluruh sisa harta | Belum tepat. Sisa hanya berlaku bila tidak ada far'u warits ([[#2]]).
-- 1/6 dan sisa | Belum tepat. 1/6 bersama sisa berlaku bila keturunannya perempuan saja ([[#2]]).
 * 1/6 | Tepat. Ada far'u warits laki-laki, sehingga ayah hanya mendapat 1/6.
+- Seluruh sisa harta | Belum tepat. Sisa hanya berlaku bila tidak ada far'u warits ([[#2]]).
 - Tidak mendapat bagian | Belum tepat. Ayah tidak pernah gugur ([[#2]]).
+- 1/6 dan sisa | Belum tepat. 1/6 bersama sisa berlaku bila keturunannya perempuan saja ([[#2]]).
 pembahasan: Dua anak laki-laki termasuk far'u warits laki-laki, dan itu memutus jalan ayah untuk mengambil sisa.
 rujukan: R04-5
 ```
@@ -288,8 +288,8 @@ kode: K-3.2-3
 tingkat: menengah
 tanya: Seorang laki-laki wafat dan meninggalkan ayah, ibu, serta nenek dari pihak ayahnya. Bagaimana kedudukan nenek itu?
 - Mendapat 1/6 | Belum tepat. Ibu menggugurkan semua nenek ([[#5]]).
-- Mendapat 1/6 dibagi dua dengan nenek lain | Belum tepat. Pembagian 1/6 hanya berlaku di antara nenek yang tidak gugur ([[#5]]).
 * Gugur | Tepat. Ibu menggugurkan semua nenek, dan ayah juga menggugurkan nenek dari pihaknya.
+- Mendapat 1/6 dibagi dua dengan nenek lain | Belum tepat. Pembagian 1/6 hanya berlaku di antara nenek yang tidak gugur ([[#5]]).
 pembahasan: Dua penghalang bekerja sekaligus pada kasus ini: ibu menggugurkan seluruh nenek, sedangkan ayah menggugurkan nenek dari pihaknya.
 rujukan: R04-10, R06-3
 ```
@@ -298,9 +298,9 @@ rujukan: R04-10, R06-3
 kode: K-3.2-5
 tingkat: sulit
 tanya: Ahli waris: ayah, ibu, dan dua saudara laki-laki kandung. Seseorang berkata, "Kedua saudara gugur karena ayah, jadi anggap saja mereka tidak ada. Ibu dapat 1/3." Bagaimana kamu menilainya?
-- Benar, karena yang gugur tidak dihitung | Belum tepat. Itu berlaku bagi yang terkena penghalang waris, bukan yang gugur karena hajb ([[#3]]).
-* Keliru: saudara yang gugur karena ayah tetap menurunkan ibu ke 1/6 | Tepat. Mereka gugur karena hajb, bukan dianggap tidak ada.
 - Keliru: ibu juga gugur karena ada ayah | Belum tepat. Ibu tidak pernah gugur.
+* Keliru: saudara yang gugur karena ayah tetap menurunkan ibu ke 1/6 | Tepat. Mereka gugur karena hajb, bukan dianggap tidak ada.
+- Benar, karena yang gugur tidak dihitung | Belum tepat. Itu berlaku bagi yang terkena penghalang waris, bukan yang gugur karena hajb ([[#3]]).
 pembahasan: Bedakan "gugur karena hajb" (tetap dihitung) dan "terkena penghalang waris" (dianggap tidak ada). Bandingkan dengan peraga di [[>2-2-penghalang-waris]].
 rujukan: R04-4
 ```

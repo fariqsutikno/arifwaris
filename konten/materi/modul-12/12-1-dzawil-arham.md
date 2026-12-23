@@ -115,8 +115,8 @@ menyusul: Video 4 menit bernarasi: pohon keluarga dengan cucu dari anak perempua
 kode: K-12.1-1
 tingkat: dasar
 tanya: Kapan dzawil arham dapat dibagi menurut posisi Syafi'i yang dibahas?
-* Baitul mal tidak teratur, tanpa ashabah dan tanpa penerima radd selain pasangan | Tepat. Ketiga syarat harus terpenuhi bersama.
 - Cukup tidak ada anak laki-laki | Belum tepat. Masih perlu memeriksa ahli waris lain. Lihat [[#2]].
+* Baitul mal tidak teratur, tanpa ashabah dan tanpa penerima radd selain pasangan | Tepat. Ketiga syarat harus terpenuhi bersama.
 - Selalu, sekalipun ada ibu penerima radd | Belum tepat. Penerima radd didahulukan. Lihat [[#3]].
 pembahasan: Dzawil arham baru mewarisi bila tidak ada penerima yang lebih dahulu: baitul mal yang teratur, ashabah, atau penerima radd selain pasangan.
 rujukan: R14-4, R14-5
@@ -127,8 +127,8 @@ kode: K-12.1-2
 tingkat: dasar
 tanya: Apakah anak dari anak perempuan sama dengan cucu dari anak laki-laki?
 * Tidak; yang pertama termasuk dzawil arham | Tepat. Jalurnya lewat anak perempuan.
-- Ya, keduanya selalu mendapat bagian cucu | Belum tepat. Jalur nasab menentukan kelompoknya. Lihat [[#2]].
 - Tidak; yang pertama tak pernah mendapat harta | Belum tepat. Ia bisa mewarisi jika syaratnya terpenuhi. Lihat [[#3]].
+- Ya, keduanya selalu mendapat bagian cucu | Belum tepat. Jalur nasab menentukan kelompoknya. Lihat [[#2]].
 pembahasan: Cucu dari anak perempuan tidak masuk daftar ahli waris bagian pasti maupun ashabah. Cucu dari anak laki-laki masuk daftar.
 rujukan: R14-4, R14-5
 ```
@@ -138,8 +138,8 @@ kode: K-12.1-3
 tingkat: menengah
 tanya: Seorang perempuan wafat meninggalkan suami dan anak laki-laki dari anak perempuannya. Apakah adanya suami menutup pembagian dzawil arham?
 * Tidak, pasangan boleh hadir bersama dzawil arham | Tepat. Pasangan tidak menerima radd.
-- Ya, harus tidak ada ahli waris sama sekali | Belum tepat. Pasangan merupakan pengecualian ([[#3]]).
 - Ya, pasangan menjadi penerima radd | Belum tepat. Pasangan tidak menerima radd ([[#3]]).
+- Ya, harus tidak ada ahli waris sama sekali | Belum tepat. Pasangan merupakan pengecualian ([[#3]]).
 pembahasan: Pasangan merupakan pengecualian dalam syarat ini.
 rujukan: R14-4
 ```

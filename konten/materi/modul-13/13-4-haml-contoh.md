@@ -114,9 +114,9 @@ harapan: lihat berkas
 kode: K-13.4-1
 tingkat: dasar
 tanya: Pada contoh Syafi'i, berapa yang ditahan dari penyebut 18?
-* 15 | Tepat. Ibu dibayar 3 dan saudara belum menerima apa pun.
 - 5 | Belum tepat. Lima adalah hak satu janin perempuan pada satu taqdir saja. Lihat [[#2]].
 - 12 | Belum tepat. Saudara belum menerima pembayaran awal. Lihat [[#3]].
+* 15 | Tepat. Ibu dibayar 3 dan saudara belum menerima apa pun.
 pembahasan: Dari 18 saham hanya ibu yang dibayar sekarang, yaitu 3. Sisanya 15 ditahan.
 rujukan: R13-4, R13-15, R13-20
 ```
@@ -125,9 +125,9 @@ rujukan: R13-4, R13-15, R13-20
 kode: K-13.4-2
 tingkat: dasar
 tanya: Jika lahir satu perempuan hidup, tambahan ibu berapa?
+- Seluruh mauquf | Belum tepat. Mauquf dibagi menurut hak akhir, bukan diberikan satu pihak. Lihat [[#3]].
 * Nol; hak 3/18 sudah dibayar | Tepat. Bagian ibu sama pada taqdir ini dengan yang sudah ia terima.
 - 3/18 | Belum tepat. Itu tambahan ibu pada taqdir lahir mati. Lihat [[#2]].
-- Seluruh mauquf | Belum tepat. Mauquf dibagi menurut hak akhir, bukan diberikan satu pihak. Lihat [[#3]].
 pembahasan: Ibu sudah menerima 3 dari 18, sama dengan hak akhirnya bila lahir satu perempuan.
 rujukan: R13-4, R13-15, R13-20
 ```
@@ -136,9 +136,9 @@ rujukan: R13-4, R13-15, R13-20
 kode: K-13.4-4
 tingkat: sulit
 tanya: Seseorang berkata, "Yang ditahan 15 dari 18 itu milik janin, jadi kalau bayi lahir mati hartanya hilang." Bagaimana kamu menilainya?
+- Keliru: harta yang ditahan selalu menjadi milik saudara laki-laki | Belum tepat. Pada satu perempuan hidup, bayi mendapat 5 ([[#4]]).
 - Benar, harta yang ditahan selalu milik janin | Belum tepat. Pada lahir mati seluruh harta kembali kepada ahli waris lain ([[#4]]).
 * Keliru: bila lahir mati, ibu dan saudara menerima seluruh 15 yang ditahan | Tepat. Ibu bertambah 3, saudara menerima 12.
-- Keliru: harta yang ditahan selalu menjadi milik saudara laki-laki | Belum tepat. Pada satu perempuan hidup, bayi mendapat 5 ([[#4]]).
 pembahasan: Harta yang ditahan dibagi menurut hak akhir pada keadaan yang terbukti.
 rujukan: R13-4, R13-15, R13-20
 ```

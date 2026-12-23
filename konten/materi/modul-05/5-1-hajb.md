@@ -318,9 +318,9 @@ Pengelompokan ini dapat digunakan untuk memeriksa hasil perhitungan dengan cepat
 kode: K-5.1-1
 tingkat: dasar
 tanya: Ahli waris terdiri atas ayah, ibu, dan dua saudara kandung. Berapa bagian ibu?
-- 1/3 | Belum tepat. Saudara memang gugur karena ayah, tetapi mereka tetap dihitung untuk menurunkan bagian ibu ([[#6]]).
-* 1/6 | Tepat. Dua saudara menurunkan bagian ibu menjadi 1/6, meskipun mereka sendiri gugur.
 - Tidak mendapat bagian | Belum tepat. Ibu termasuk enam ahli waris yang tidak pernah gugur ([[#3]]).
+* 1/6 | Tepat. Dua saudara menurunkan bagian ibu menjadi 1/6, meskipun mereka sendiri gugur.
+- 1/3 | Belum tepat. Saudara memang gugur karena ayah, tetapi mereka tetap dihitung untuk menurunkan bagian ibu ([[#6]]).
 pembahasan: Ahli waris yang gugur karena orang lain tetap dapat mengurangi bagian ahli waris lain, sedangkan kerabat yang terkena penghalang waris tidak.
 rujukan: R06-6
 ```
@@ -329,8 +329,8 @@ rujukan: R06-6
 kode: K-5.1-2
 tingkat: dasar
 tanya: Seorang perempuan wafat dan meninggalkan suami, seorang anak perempuan, dan seorang saudara laki-laki seibu. Bagaimana kedudukan saudara seibu?
-- Ia mendapat bagian, karena anak perempuan tidak menggugurkan saudara | Belum tepat. Untuk saudara seibu, anak perempuan sudah cukup untuk menggugurkannya ([[#5e]]).
 * Ia gugur karena adanya anak perempuan | Tepat. Anak atau cucu, baik laki-laki maupun perempuan, menggugurkan saudara seibu.
+- Ia mendapat bagian, karena anak perempuan tidak menggugurkan saudara | Belum tepat. Untuk saudara seibu, anak perempuan sudah cukup untuk menggugurkannya ([[#5e]]).
 - Ia gugur karena adanya suami | Belum tepat. Suami tidak pernah menggugurkan siapa pun ([[#7]]).
 pembahasan: Saudara seibu gugur karena adanya anak atau cucu, baik laki-laki maupun perempuan, serta karena adanya ayah dan kakek.
 rujukan: R06-5
@@ -340,9 +340,9 @@ rujukan: R06-5
 kode: K-5.1-3
 tingkat: menengah
 tanya: Ahli waris terdiri atas ibu, kakek, seorang saudara seibu, dan seorang paman kandung. Siapa yang gugur?
-- Hanya paman | Belum tepat. Kakek juga menggugurkan saudara seibu ([[#5d]]).
 - Kakek, karena adanya ibu | Belum tepat. Ibu tidak menggugurkan kakek; yang menggugurkan kakek adalah ayah ([[#5a]]).
 * Saudara seibu dan paman | Tepat. Kakek menggugurkan saudara seibu dan kerabat samping yang berada di bawah saudara.
+- Hanya paman | Belum tepat. Kakek juga menggugurkan saudara seibu ([[#5d]]).
 pembahasan: Jika tidak ada ayah, kakek menempati kedudukan ayah terhadap saudara seibu dan kerabat samping di bawah saudara.
 rujukan: R06-3, R06-5
 ```

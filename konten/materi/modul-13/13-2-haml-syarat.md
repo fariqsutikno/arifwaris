@@ -76,8 +76,8 @@ kode: K-13.2-3
 tingkat: menengah
 tanya: Bayi lahir hidup lima bulan setelah pewaris wafat. Ibunya sudah menjadi istri orang lain. Apakah keberadaannya saat wafat dapat ditetapkan?
 - Tidak, karena ibu menjadi pasangan pihak lain | Belum tepat. Syarat itu hanya untuk kelahiran yang melewati enam bulan ([[#3]]).
-- Tidak, karena harus menunggu empat tahun | Belum tepat. Empat tahun adalah batas maksimal, bukan syarat tunggu ([[#3]]).
 * Ya, karena lahir kurang dari enam bulan | Tepat. Pada kelahiran kurang dari enam bulan, status ibu tidak menjadi syarat tambahan.
+- Tidak, karena harus menunggu empat tahun | Belum tepat. Empat tahun adalah batas maksimal, bukan syarat tunggu ([[#3]]).
 pembahasan: Kurang dari enam bulan membuktikan sendiri bahwa janin sudah ada. Syarat ibu tidak digauli dan tidak menjadi pasangan pihak lain dipakai untuk kelahiran di dalam batas maksimal kehamilan.
 rujukan: R13-1, R13-5
 ```
@@ -128,9 +128,9 @@ harapan: lihat berkas
 kode: K-13.2-1
 tingkat: dasar
 tanya: Apa dua syarat janin mewarisi?
-* Ada ketika pewaris wafat dan lahir hidup | Tepat. Keduanya harus terbukti.
 - Cukup ibu hamil ketika pembagian | Belum tepat. Yang diperiksa ialah saat pewaris wafat. Lihat [[#2]].
 - Cukup lahir setelah pewaris wafat | Belum tepat. Kelahiran hidup dan keberadaan sebelumnya harus terbukti. Lihat [[#3]].
+* Ada ketika pewaris wafat dan lahir hidup | Tepat. Keduanya harus terbukti.
 pembahasan: Janin harus sudah ada di rahim saat pewaris wafat, lalu lahir dengan kehidupan yang nyata.
 rujukan: R13-1, R13-2, R13-5, R13-17
 ```
@@ -140,8 +140,8 @@ kode: K-13.2-2
 tingkat: dasar
 tanya: Apakah Syafi'i mewajibkan seluruh harta ditahan sampai lahir?
 * Tidak; bagian yang pasti dapat dibagikan | Tepat. Sisanya yang masih diragukan ditahan.
-- Ya, tanpa pilihan | Belum tepat. Pembayaran sebagian diperbolehkan. Lihat [[#2]].
 - Tidak; seluruh harta langsung dibagi | Belum tepat. Bagian yang belum pasti harus ditahan. Lihat [[#3]].
+- Ya, tanpa pilihan | Belum tepat. Pembayaran sebagian diperbolehkan. Lihat [[#2]].
 pembahasan: Menunggu kelahiran lebih utama bila semua rela. Bila mereka menuntut pembagian, bagian yang pasti boleh dibayar lebih dahulu.
 rujukan: R13-1, R13-2, R13-5, R13-17
 ```
@@ -150,8 +150,8 @@ rujukan: R13-1, R13-2, R13-5, R13-17
 kode: K-13.2-4
 tingkat: sulit
 tanya: Seseorang berkata, "Bayi ini lahir tiga tahun setelah Pak Umar wafat, jadi pasti ahli waris karena masih di bawah empat tahun." Bagaimana kamu menilainya?
-- Benar, karena batas empat tahun belum terlewati | Belum tepat. Itu batas pembahasan, bukan jaminan otomatis ([[#3]]).
 * Keliru: harus terbukti ibu tidak digauli dan tidak menjadi pasangan pihak lain, dan bayi lahir hidup | Tepat. Batas empat tahun hanyalah ruang maksimal.
+- Benar, karena batas empat tahun belum terlewati | Belum tepat. Itu batas pembahasan, bukan jaminan otomatis ([[#3]]).
 - Keliru: bayi yang lahir setelah wafat tidak pernah mewarisi | Belum tepat. Ia dapat mewarisi bila syaratnya terbukti ([[#2]]).
 pembahasan: Keberadaan janin saat wafat dan keadaan ibu tetap diperiksa. Angka empat tahun tidak menggantikan bukti.
 rujukan: R13-1, R13-5

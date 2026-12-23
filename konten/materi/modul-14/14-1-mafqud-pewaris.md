@@ -70,9 +70,9 @@ Yang tidak menerima | Kerabat yang wafat sebelum vonis | Kerabat yang sudah wafa
 kode: K-14.1-3
 tingkat: menengah
 tanya: Pak Hamid divonis wafat tanpa tanggal kematian faktual. Seorang kerabatnya wafat sebelum vonis itu. Apakah kerabat itu menerima waris dari Pak Hamid?
-- Ya, karena ia hidup saat Pak Hamid hilang | Belum tepat. Tanggal hilang bukan tanggal wafat ([[#3]]).
 * Tidak, karena ahli waris dilihat saat vonis | Tepat. Kerabat yang telah wafat sebelum vonis tidak menerima.
 - Ya, asal ahli warisnya setuju | Belum tepat. Kesepakatan tidak mengubah siapa yang hidup saat penetapan ([[#3]]).
+- Ya, karena ia hidup saat Pak Hamid hilang | Belum tepat. Tanggal hilang bukan tanggal wafat ([[#3]]).
 pembahasan: Tanpa tanggal wafat faktual, ahli waris yang hidup pada saat vonis yang diperiksa.
 rujukan: R13-6, R13-7
 ```
@@ -139,9 +139,9 @@ rujukan: R13-6, R13-7
 kode: K-14.1-4
 tingkat: sulit
 tanya: Seseorang berkata, "Ahli waris dilihat pada hari Pak Hamid terakhir terlihat, karena itu hari ia pergi." Bagaimana kamu menilainya?
-- Benar, tanggal hilang adalah tanggal wafat | Belum tepat. Jangan memakai tanggal hilang seolah tanggal wafat ([[#3]]).
 * Keliru: yang dipakai tanggal wafat yang terbukti, atau saat vonis bila tidak ada bukti tanggal | Tepat. Tanggal hilang tidak menentukan ahli waris.
 - Keliru: ahli waris dilihat pada hari pembagian | Belum tepat. Tanggal pembayaran bukan penentu hak waris ([[#3]]).
+- Benar, tanggal hilang adalah tanggal wafat | Belum tepat. Jangan memakai tanggal hilang seolah tanggal wafat ([[#3]]).
 pembahasan: Perbedaan tanggal dapat mengubah bukan hanya besar bagian, tetapi juga siapa yang menjadi ahli waris.
 rujukan: R13-6, R13-7
 ```

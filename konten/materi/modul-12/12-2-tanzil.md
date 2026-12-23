@@ -109,9 +109,9 @@ menyusul: Video 4 menit bernarasi: dua bibi berdiri di tempat ibu dan ayah, lalu
 kode: K-12.2-1
 tingkat: dasar
 tanya: Bagaimana bibi dari ibu ditempatkan?
+- Sebagai ayah | Belum tepat. Posisi ayah dipakai bibi dari ayah. Lihat [[#3]].
 * Sebagai ibu | Tepat. Ia menempati posisi ahli waris yang menjadi perantaranya.
 - Sebagai saudari seibu | Belum tepat. Hubungan bibi dari ibu tidak ditanzil sebagai saudari. Lihat [[#2]].
-- Sebagai ayah | Belum tepat. Posisi ayah dipakai bibi dari ayah. Lihat [[#3]].
 pembahasan: Tanzil menempatkan bibi dari ibu pada posisi ibu, karena ibu perantaranya kepada pewaris.
 rujukan: R14-6, R14-8
 ```
@@ -120,8 +120,8 @@ rujukan: R14-6, R14-8
 kode: K-12.2-2
 tingkat: dasar
 tanya: Apakah seluruh cabang dibagi sama rata menurut Syafi'i?
-* Tidak; 2:1 dengan pengecualian cabang yang perantaranya sama rata | Tepat. Pengecualiannya, misalnya, anak-anak saudara seibu.
 - Ya, seluruhnya sama rata | Belum tepat. Itu bukan kaidah Syafi'i yang dibahas. Lihat [[#2]].
+* Tidak; 2:1 dengan pengecualian cabang yang perantaranya sama rata | Tepat. Pengecualiannya, misalnya, anak-anak saudara seibu.
 - Seluruhnya selalu 2:1 tanpa pengecualian | Belum tepat. Anak-anak saudara seibu merupakan pengecualian. Lihat [[#3]].
 pembahasan: Cabang dibagi 2 : 1. Bila perantaranya sendiri berbagi sama rata, cabangnya juga sama rata.
 rujukan: R14-6, R14-8
@@ -142,8 +142,8 @@ rujukan: R14-6
 kode: K-12.2-4
 tingkat: sulit
 tanya: Temanmu berkata, "Bibi dari ibu dan bibi dari ayah sama-sama bibi, jadi bagiannya sama." Bagaimana kamu menilainya?
-- Benar, nama hubungan yang sama berarti bagian sama | Belum tepat. Yang menentukan ialah perantaranya ([[#2]]).
 * Keliru: perantaranya berbeda, jadi bibi dari ibu 1/3 dan bibi dari ayah 2/3 | Tepat. Bagian dihitung antarperantara lebih dahulu.
+- Benar, nama hubungan yang sama berarti bagian sama | Belum tepat. Yang menentukan ialah perantaranya ([[#2]]).
 - Keliru: bibi dari ibu gugur karena ada bibi dari ayah | Belum tepat. Keduanya mendapat bagian ([[#3]]).
 pembahasan: Bibi dari ibu ditempatkan sebagai ibu dan bibi dari ayah sebagai ayah.
 rujukan: R14-6

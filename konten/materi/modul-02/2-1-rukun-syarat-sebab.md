@@ -96,8 +96,8 @@ Syarat kedua, hidupnya ahli waris pada saat pewaris wafat harus terbukti, meskip
 kode: K-2.1-4
 tingkat: dasar
 tanya: Pak Ali wafat pukul 10.00. Anaknya, Budi, wafat di rumah sakit lain pukul 09.50 di hari yang sama. Cucu Pak Ali yang baru lahir pukul 09.00 wafat pukul 10.30. Siapa yang memenuhi syarat hidup saat Pak Ali wafat?
-- Budi saja, karena ia anak kandung | Belum tepat. Budi wafat sepuluh menit sebelum Pak Ali, jadi tidak hidup saat pewaris wafat.
 * Cucu saja, karena masih hidup pukul 10.00 meski hanya sebentar | Tepat. Hidup sesaat setelah pewaris wafat sudah memenuhi syarat ini.
+- Budi saja, karena ia anak kandung | Belum tepat. Budi wafat sepuluh menit sebelum Pak Ali, jadi tidak hidup saat pewaris wafat.
 - Keduanya, karena wafat di hari yang sama | Belum tepat. Yang dilihat saat wafatnya, bukan harinya.
 pembahasan: Syarat ini memeriksa urutan waktu: ahli waris harus terbukti hidup saat pewaris wafat, walau hanya sesaat. Apakah cucu itu benar-benar mendapat bagian masih bergantung pada tahap berikutnya.
 rujukan: R02-1
@@ -167,9 +167,9 @@ Ada satu keadaan yang perlu diperiksa tersendiri, yaitu *talak ba'in* yang dijat
 kode: K-2.1-5
 tingkat: menengah
 tanya: Pak Darto wafat. Istrinya, Bu Rini, sedang menjalani iddah karena ditalak raj'i sebulan sebelumnya. Apakah Bu Rini mewarisi?
-* Ya, ikatan pernikahan masih berlaku selama iddah talak raj'i | Tepat. Talak raj'i membuka jalan rujuk, sehingga ikatan masih ada selama iddah ([[#4b]]).
-- Tidak, karena sudah ditalak | Belum tepat. Yang memutus ikatan adalah talak ba'in, bukan talak raj'i yang masih dalam iddah.
 - Ya, tetapi hanya setengah bagian istri | Belum tepat. Selama ia mewarisi sebagai istri, bagiannya tidak dipotong karena talak raj'i.
+- Tidak, karena sudah ditalak | Belum tepat. Yang memutus ikatan adalah talak ba'in, bukan talak raj'i yang masih dalam iddah.
+* Ya, ikatan pernikahan masih berlaku selama iddah talak raj'i | Tepat. Talak raj'i membuka jalan rujuk, sehingga ikatan masih ada selama iddah ([[#4b]]).
 pembahasan: Istri dalam iddah talak raj'i masih terhubung melalui pernikahan, jadi masih mewarisi seperti istri biasa.
 rujukan: R02-12
 ```
@@ -268,8 +268,8 @@ rujukan: R02-12
 kode: K-2.1-2
 tingkat: menengah
 tanya: Seorang laki-laki memerdekakan budaknya. Beberapa tahun kemudian budak itu wafat dan meninggalkan harta, sedangkan orang yang memerdekakan masih hidup. Bagaimana hubungan waris di antara keduanya?
-- Keduanya saling mewarisi, karena wala' seperti nasab | Belum tepat. Hubungan wala' hanya berlaku satu arah ([[#4c]]).
 * Orang yang memerdekakan mewarisinya, tetapi ia tidak mewarisi orang yang memerdekakan | Tepat. Mu'tiq mewarisi orang yang dimerdekakan, tidak sebaliknya.
+- Keduanya saling mewarisi, karena wala' seperti nasab | Belum tepat. Hubungan wala' hanya berlaku satu arah ([[#4c]]).
 - Tidak ada hubungan waris, karena perbudakan sudah tidak ada | Belum tepat. Wala' tetap tercatat sebagai sebab waris dalam aturan urutan penerima sisa ([[#4c]]).
 pembahasan: Wala' adalah kekerabatan hukmi akibat memerdekakan budak, dan arahnya hanya dari mu'tiq kepada orang yang dimerdekakan.
 rujukan: R02-10
@@ -279,9 +279,9 @@ rujukan: R02-10
 kode: K-2.1-3
 tingkat: menengah
 tanya: Seorang muslim wafat tanpa meninggalkan ahli waris dan tanpa kerabat yang dapat menggantikan kedudukan mereka. Menurut madzhab Syafi'i, ke mana hartanya?
+- Harta itu dibagikan kepada tetangga yang merawat almarhum semasa hidup | Belum tepat. Merawat bukan sebab waris, dan tetangga tidak terhubung melalui nasab, nikah, atau wala' ([[#4]]).
 - Harta itu ditahan dan tidak dibagikan sampai ada kerabat yang menuntut | Belum tepat. Harta yang tidak menemukan penerima di antara kerabat tetap punya tujuan ([[#4d]]).
 * Harta itu menjadi bagian baitul mal melalui jihat al-Islam | Tepat. Jihat al-Islam adalah sebab keempat menurut madzhab Syafi'i.
-- Harta itu dibagikan kepada tetangga yang merawat almarhum semasa hidup | Belum tepat. Merawat bukan sebab waris, dan tetangga tidak terhubung melalui nasab, nikah, atau wala' ([[#4]]).
 pembahasan: Menurut madzhab Syafi'i sebab waris ada empat. Tiga yang pertama disepakati semua madzhab, sedangkan yang keempat adalah jihat al-Islam, yaitu baitul mal sebagai ashabah kaum muslimin.
 rujukan: R02-1
 ```

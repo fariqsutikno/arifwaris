@@ -74,8 +74,8 @@ penutup: Khuntsa **tidak** ditempatkan sebagai ayah atau kakek, ibu atau nenek, 
 kode: K-14.3-3
 tingkat: menengah
 tanya: Khuntsa musykil adalah anak pewaris. Apa dua taqdirnya?
-- Suami dan istri | Belum tepat. Pasangan bukan arah yang mungkin dalam pembahasan ini ([[#3]]).
 - Ayah dan ibu | Belum tepat. Orang tua juga bukan arah yang mungkin ([[#3]]).
+- Suami dan istri | Belum tepat. Pasangan bukan arah yang mungkin dalam pembahasan ini ([[#3]]).
 * Anak laki-laki dan anak perempuan | Tepat. Hubungan nasabnya ditentukan dulu, baru dua taqdir jenis kelamin disusun.
 pembahasan: Khuntsa tidak berpindah ke hubungan keluarga lain; hubungannya tetap, hanya jenis kelaminnya yang dua taqdir.
 rujukan: R13-9
@@ -120,9 +120,9 @@ harapan: lihat berkas
 kode: K-14.3-1
 tingkat: dasar
 tanya: Jika tanda sudah menentukan jenis kelamin, bagaimana menghitungnya?
+- Selalu rata-rata dua jenis kelamin | Belum tepat. Rata-rata bukan aturan Syafi'i. Lihat [[#3]].
 * Ikuti jenis kelamin yang telah jelas | Tepat. Keraguannya sudah hilang.
 - Selalu tahan separuh hartanya | Belum tepat. Penahanan terkait keraguan yang masih ada. Lihat [[#2]].
-- Selalu rata-rata dua jenis kelamin | Belum tepat. Rata-rata bukan aturan Syafi'i. Lihat [[#3]].
 pembahasan: Khuntsa yang sudah punya tanda penjelas (ghairu musykil) dihitung sesuai jenis kelamin yang ditetapkan.
 rujukan: R13-9
 ```
@@ -131,8 +131,8 @@ rujukan: R13-9
 kode: K-14.3-2
 tingkat: dasar
 tanya: Dalam pembahasan ini, apakah khuntsa ditempatkan sebagai pasangan pewaris?
-* Tidak | Tepat. Pasangan bukan arah yang mungkin.
 - Ya, sebagai suami dan istri bersamaan | Belum tepat. Pasangan bukan arah yang mungkin dalam pembahasan ini. Lihat [[#2]].
+* Tidak | Tepat. Pasangan bukan arah yang mungkin.
 - Ya, asal tidak ada anak | Belum tepat. Ketiadaan anak tidak mengubah arah tersebut. Lihat [[#3]].
 pembahasan: Khuntsa hanya muncul pada arah keturunan, saudara, paman, dan wala’.
 rujukan: R13-9
@@ -142,9 +142,9 @@ rujukan: R13-9
 kode: K-14.3-4
 tingkat: sulit
 tanya: Seseorang berkata, "Khuntsa ini sudah dewasa dan tidak akan jelas lagi, jadi hartanya dirata-ratakan saja." Bagaimana kamu menilainya?
-- Benar, karena yang tidak diharapkan jelas memakai rata-rata | Belum tepat. Rata-rata bukan aturan Syafi'i ([[#2]]).
-* Keliru: menurut Syafi'i keduanya tetap memakai bagian yang yakin dan menahan yang diragukan | Tepat. Dewasa tidak langsung memindahkan ke rata-rata.
 - Keliru: ia langsung ditetapkan sebagai laki-laki | Belum tepat. Penetapan memerlukan tanda ([[#4]]).
+* Keliru: menurut Syafi'i keduanya tetap memakai bagian yang yakin dan menahan yang diragukan | Tepat. Dewasa tidak langsung memindahkan ke rata-rata.
+- Benar, karena yang tidak diharapkan jelas memakai rata-rata | Belum tepat. Rata-rata bukan aturan Syafi'i ([[#2]]).
 pembahasan: Musykil yang masih diharapkan jelas maupun yang tidak, keduanya memakai bagian yang yakin menurut Syafi'i.
 rujukan: R13-9
 ```

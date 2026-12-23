@@ -58,8 +58,8 @@ Misalnya ibu, saudara laki-laki sebapak yang hadir, dan saudara laki-laki sebapa
 kode: K-13.1-3
 tingkat: menengah
 tanya: Pada contoh penyebut 12 (ibu, saudara sebapak yang hadir, saudara sebapak yang hilang), ibu dibayar 2 dan saudara yang hadir 5. Berapa saham yang ditahan?
-- 7 | Belum. Itu jumlah yang dibayar, bukan yang ditahan ([[#3]]).
 - 0 | Belum. Bagian terkecil tiap orang tidak harus menghabiskan harta; sisanya memang ditahan ([[#3]]).
+- 7 | Belum. Itu jumlah yang dibayar, bukan yang ditahan ([[#3]]).
 * 5 | Benar. 12 dikurangi 2 dan 5 sisa 5, dan 5 itu menjadi hak yang hilang bila ia hidup.
 pembahasan: Pembayaran awal memakai bagian terkecil; selisih dari penyebut ditahan sampai status jelas.
 rujukan: R13-4
@@ -105,8 +105,8 @@ harapan: lihat berkas
 kode: K-13.1-1
 tingkat: dasar
 tanya: Apa yang dipakai untuk pembayaran awal?
-* Bagian terkecil yang pasti bagi setiap orang | Tepat. Itu yang sudah pasti menjadi haknya di setiap kemungkinan.
 - Kemungkinan yang paling mungkin terjadi | Belum tepat. Taqdir membandingkan hak, bukan peluang. Lihat [[#2]].
+* Bagian terkecil yang pasti bagi setiap orang | Tepat. Itu yang sudah pasti menjadi haknya di setiap kemungkinan.
 - Rata-rata semua kemungkinan | Belum tepat. Posisi Syafi'i memakai bagian yakin, bukan rata-rata. Lihat [[#3]].
 pembahasan: Pembayaran awal hanya memberi yang yakin, sehingga hak orang lain tidak terambil sebelum status jelas.
 rujukan: R13-4, R13-8, R13-9
@@ -116,9 +116,9 @@ rujukan: R13-4, R13-8, R13-9
 kode: K-13.1-2
 tingkat: dasar
 tanya: Orang gugur pada satu kemungkinan menerima berapa sekarang?
+- Selalu separuh | Belum tepat. Tidak ada kaidah separuh untuk semua kasus. Lihat [[#3]].
 * Nol; bagiannya belum pasti | Tepat. Belum ada bagian yang yakin untuknya.
 - Bagian terbesarnya | Belum tepat. Itu dapat mengambil hak pihak lain. Lihat [[#2]].
-- Selalu separuh | Belum tepat. Tidak ada kaidah separuh untuk semua kasus. Lihat [[#3]].
 pembahasan: Bagian terkecilnya di antara semua kemungkinan adalah nol, jadi belum ada yang dibayarkan kepadanya.
 rujukan: R13-4, R13-8, R13-9
 ```
@@ -128,8 +128,8 @@ kode: K-13.1-4
 tingkat: sulit
 tanya: Seseorang berkata, "Yang hilang kemungkinan besar masih hidup, jadi berikan saja bagian penuhnya sekarang." Bagaimana kamu menilainya?
 - Benar, karena taqdir memakai kemungkinan terbesar | Belum tepat. Taqdir bukan dugaan tentang kemungkinan paling besar ([[#2]]).
-* Keliru: taqdir memberi tiap orang bagian terkecil yang pasti dan menahan sisanya | Tepat. Semua kemungkinan relevan dihitung, bukan hanya yang paling mungkin.
 - Keliru: yang benar adalah memakai rata-rata semua kemungkinan | Belum tepat. Posisi Syafi'i memakai bagian yakin, bukan rata-rata ([[#3]]).
+* Keliru: taqdir memberi tiap orang bagian terkecil yang pasti dan menahan sisanya | Tepat. Semua kemungkinan relevan dihitung, bukan hanya yang paling mungkin.
 pembahasan: Dasar pembayaran awal adalah bagian terkecil yang pasti. Dugaan tentang peluang tidak mengubah hak orang lain.
 rujukan: R13-4, R13-8
 ```

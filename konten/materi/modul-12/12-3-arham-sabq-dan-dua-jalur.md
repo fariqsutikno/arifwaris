@@ -108,9 +108,9 @@ menyusul: Video 4 menit bernarasi: dua jalur berlomba menuju ahli waris perantar
 kode: K-12.3-1
 tingkat: dasar
 tanya: Apa cakupan sabq menurut Syafi'i?
-* Global, termasuk lintas arah kekerabatan | Tepat. Jalur yang lebih cepat sampai menggugurkan yang lebih lambat di seluruh kelompok.
 - Hanya kerabat dalam satu arah | Belum tepat. Pembatasan itu bukan posisi Syafi'i. Lihat [[#2]].
 - Hanya yang dekat kepada pewaris | Belum tepat. Yang diukur ialah langkah kepada ahli waris perantara. Lihat [[#3]].
+* Global, termasuk lintas arah kekerabatan | Tepat. Jalur yang lebih cepat sampai menggugurkan yang lebih lambat di seluruh kelompok.
 pembahasan: Menurut Syafi'i, sabq dibandingkan di antara semua yang berkumpul, tidak dibatasi satu arah.
 rujukan: R14-10, R14-11
 ```
@@ -119,9 +119,9 @@ rujukan: R14-10, R14-11
 kode: K-12.3-2
 tingkat: dasar
 tanya: Jika satu jalur seseorang menghijab jalur keduanya?
-* Gunakan hanya jalur yang menghijab | Tepat. Jalur yang terhijab tidak menghasilkan bagian.
-- Jumlahkan dua jalur selalu | Belum tepat. Jalur yang terhijab tidak menghasilkan bagian. Lihat [[#2]].
 - Orangnya gugur seluruhnya | Belum tepat. Jalur yang menghijab tetap berhak. Lihat [[#3]].
+- Jumlahkan dua jalur selalu | Belum tepat. Jalur yang terhijab tidak menghasilkan bagian. Lihat [[#2]].
+* Gunakan hanya jalur yang menghijab | Tepat. Jalur yang terhijab tidak menghasilkan bagian.
 pembahasan: Dua jalur dijumlahkan hanya bila keduanya tidak saling menghijab. Bila satu menghijab, pakai jalur yang menghijab saja.
 rujukan: R14-10, R14-11
 ```
@@ -130,9 +130,9 @@ rujukan: R14-10, R14-11
 kode: K-12.3-3
 tingkat: menengah
 tanya: Pada contoh dua jalur dari kitab rujukan, hasilnya 4:1 bersama cucu laki-laki saudari sebapak. Berapa saham orang yang mempunyai dua jalur itu?
-* 4 dari 5: 3 dari jalur kandung dan 1 dari jalur seibu | Tepat. Dua jalur dijumlahkan seolah dua orang.
-- 3 dari 5, hanya jalur kandung | Belum tepat. Jalur seibu juga memberi bagian ([[#4]]).
 - 1 dari 5, hanya jalur seibu | Belum tepat. Jalur kandung memberi 3 saham ([[#4]]).
+- 3 dari 5, hanya jalur kandung | Belum tepat. Jalur seibu juga memberi bagian ([[#4]]).
+* 4 dari 5: 3 dari jalur kandung dan 1 dari jalur seibu | Tepat. Dua jalur dijumlahkan seolah dua orang.
 pembahasan: Kedua jalur tidak saling menghijab, sehingga sahamnya dijumlahkan.
 rujukan: R14-10
 ```
@@ -141,9 +141,9 @@ rujukan: R14-10
 kode: K-12.3-4
 tingkat: sulit
 tanya: Temanmu berkata, "Anak perempuan bibi dari ayah kalah dari cucu perempuan lewat anak perempuan karena yang diukur adalah kedekatan kepada pewaris." Bagaimana kamu menilainya?
-- Benar, yang diukur ialah kedekatan kepada pewaris | Belum tepat. Yang diukur ialah langkah ke ahli waris perantara ([[#2]]).
-* Keliru: yang dibandingkan langkah ke perantara; cucu satu langkah, anak perempuan bibi dua langkah | Tepat. Alasannya benar, hanya ukurannya yang salah.
 - Keliru: yang dibandingkan hanya dalam satu arah kekerabatan | Belum tepat. Syafi'i memakai cakupan global, termasuk lintas arah ([[#2]]).
+* Keliru: yang dibandingkan langkah ke perantara; cucu satu langkah, anak perempuan bibi dua langkah | Tepat. Alasannya benar, hanya ukurannya yang salah.
+- Benar, yang diukur ialah kedekatan kepada pewaris | Belum tepat. Yang diukur ialah langkah ke ahli waris perantara ([[#2]]).
 pembahasan: Sabq mengukur langkah ke perantara, dan berlaku di seluruh kelompok.
 rujukan: R14-10
 ```

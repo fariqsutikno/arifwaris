@@ -45,9 +45,9 @@ Diteruskan kepada | Ahli waris, termasuk rekan yang berhak | Ahli waris yang hid
 kode: K-14.6-3
 tingkat: menengah
 tanya: Zaid menerima sebagian harta dari Amr, rekan yang wafat bersamanya. Bagaimana kedudukan harta itu bagi Bakr, rekan yang lain?
-- Tilad Zaid, sehingga Bakr dapat mewarisinya | Belum tepat. Harta dari rekan bukan harta asli Zaid ([[#2]]).
 * Tharif, sehingga Bakr tidak mewarisinya | Tepat. Tharif hanya diteruskan kepada ahli waris yang hidup.
 - Tilad Amr, sehingga kembali kepada Amr | Belum tepat. Tidak ada putaran kembali ([[#2]]).
+- Tilad Zaid, sehingga Bakr dapat mewarisinya | Belum tepat. Harta dari rekan bukan harta asli Zaid ([[#2]]).
 pembahasan: Harta yang telah melewati seorang rekan musibah menjadi tharif dan tidak diwarisi kembali oleh rekan lain.
 rujukan: R13-19
 ```
@@ -129,8 +129,8 @@ kode: K-14.6-1
 tingkat: dasar
 tanya: Apakah rekan musibah mewarisi kembali dari tharif?
 * Tidak; tharif hanya untuk ahli waris yang hidup | Tepat. Ini mencegah harta berputar.
-- Ya, terus diulang sampai habis | Belum tepat. Itu menimbulkan putaran yang hendak dihindari. Lihat [[#2]].
 - Ya, asalkan penyebut disamakan | Belum tepat. Penyamaan penyebut tidak mengubah batas pewarisan. Lihat [[#3]].
+- Ya, terus diulang sampai habis | Belum tepat. Itu menimbulkan putaran yang hendak dihindari. Lihat [[#2]].
 pembahasan: Tharif adalah harta yang diterima dari rekan musibah. Ia hanya diteruskan kepada ahli waris yang hidup.
 rujukan: R13-19
 ```
@@ -139,9 +139,9 @@ rujukan: R13-19
 kode: K-14.6-2
 tingkat: dasar
 tanya: Apakah 144, 288, dan 72 wajib disatukan?
-* Tidak; masing-masing untuk tilad orang yang berbeda | Tepat. Setiap tilad punya penyebut sendiri.
-- Ya, ketiganya satu harta bersama | Belum tepat. Kepemilikan tilad tidak dicampur. Lihat [[#2]].
 - Tidak; cukup hitung tilad pertama saja | Belum tepat. Setiap harta asli tetap harus diselesaikan. Lihat [[#3]].
+- Ya, ketiganya satu harta bersama | Belum tepat. Kepemilikan tilad tidak dicampur. Lihat [[#2]].
+* Tidak; masing-masing untuk tilad orang yang berbeda | Tepat. Setiap tilad punya penyebut sendiri.
 pembahasan: 144, 288, dan 72 adalah penyebut untuk harta asli tiga orang yang berbeda, jadi tidak disatukan.
 rujukan: R13-19
 ```
@@ -150,9 +150,9 @@ rujukan: R13-19
 kode: K-14.6-4
 tingkat: sulit
 tanya: Seseorang berkata, "Hanbali dan Syafi'i sama: keduanya memakai tilad dan tharif untuk gharqa." Bagaimana kamu menilainya?
-- Benar, karena keduanya madzhab Ahlus Sunnah | Belum tepat. Cara kerja dan akibat hitungnya dibedakan per madzhab ([[#2]]).
 * Keliru: tilad dan tharif adalah metode Hanbali; pada mode Syafi'i contoh ini menjadi tiga pembagian terpisah | Tepat. Label madzhab harus tegas.
 - Keliru: Hanbali menyatukan semua tilad dalam satu harta bersama | Belum tepat. Tiap tilad punya penyebut sendiri ([[#3]]).
+- Benar, karena keduanya madzhab Ahlus Sunnah | Belum tepat. Cara kerja dan akibat hitungnya dibedakan per madzhab ([[#2]]).
 pembahasan: Metode tilad dan tharif tidak boleh dianggap cara Syafi'i.
 rujukan: R13-19
 ```

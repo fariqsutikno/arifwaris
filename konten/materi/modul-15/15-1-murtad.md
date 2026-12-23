@@ -67,9 +67,9 @@ Abu Hanifah mempunyai pendapat berbeda mengenai harta yang diperoleh ketika masi
 kode: K-15.1-3
 tingkat: menengah
 tanya: Seorang muslim wafat. Saudaranya yang murtad (sudah ada putusan resmi) tetap tercantum di daftar. Bagaimana memperlakukannya?
-- Tetap dimasukkan, lalu diberi nol karena ada kerabat lebih dekat | Belum tepat. Penghalang dikeluarkan sebelum susunan dibentuk, bukan sekadar diberi nol ([[#2]]).
 * Dikeluarkan pada tahap penghalang sebelum hajb dan bagian | Tepat. Murtad tidak mewarisi siapa pun.
 - Mendapat bagian seperti saudara biasa | Belum tepat. Murtad tidak mewarisi siapa pun ([[#2]]).
+- Tetap dimasukkan, lalu diberi nol karena ada kerabat lebih dekat | Belum tepat. Penghalang dikeluarkan sebelum susunan dibentuk, bukan sekadar diberi nol ([[#2]]).
 pembahasan: Penghalang waris diperiksa lebih awal daripada hajb, dan orangnya dikeluarkan dari susunan.
 rujukan: R13-13
 ```
@@ -130,9 +130,9 @@ rujukan: R13-13
 kode: K-15.1-2
 tingkat: dasar
 tanya: Menurut Syafi'i, harta orang yang mati dalam kemurtadannya diarahkan ke mana?
-* Fai’ untuk baitul mal | Tepat. Harta itu tidak dibagi sebagai warisan.
-- Selalu dibagi kepada anak muslimnya | Belum tepat. Itu bukan posisi Syafi'i yang dibahas. Lihat [[#2]].
 - Selalu diberikan kepada saudara tertua | Belum tepat. Usia tertua tidak menjadi dasar pembagian. Lihat [[#3]].
+- Selalu dibagi kepada anak muslimnya | Belum tepat. Itu bukan posisi Syafi'i yang dibahas. Lihat [[#2]].
+* Fai’ untuk baitul mal | Tepat. Harta itu tidak dibagi sebagai warisan.
 pembahasan: Menurut Syafi'i, harta orang yang mati dalam kemurtadannya menjadi fai’ untuk baitul mal.
 rujukan: R13-13
 ```
@@ -141,9 +141,9 @@ rujukan: R13-13
 kode: K-15.1-4
 tingkat: sulit
 tanya: Temanmu berkata, "Saudara yang murtad cuma gugur seperti saudara yang terhalang anak laki-laki, jadi sama saja." Bagaimana kamu menilainya?
+- Keliru: murtad selalu mendapat setengah bagian | Belum tepat. Murtad tidak mewarisi siapa pun ([[#2]]).
 - Benar, keduanya hanya hajb | Belum tepat. Penghalang dan hajb adalah tahap yang berbeda ([[#4]]).
 * Keliru: murtad dikeluarkan sebelum susunan dibentuk, sedangkan hajb terjadi di dalam susunan | Tepat. Perbedaan tahap ini yang membedakan keduanya.
-- Keliru: murtad selalu mendapat setengah bagian | Belum tepat. Murtad tidak mewarisi siapa pun ([[#2]]).
 pembahasan: Penghalang waris memutuskan siapa yang masuk susunan; hajb memutuskan siapa yang tergeser di dalam susunan.
 rujukan: R13-13
 ```

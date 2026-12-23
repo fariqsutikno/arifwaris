@@ -127,9 +127,9 @@ Penjelasan harta pasangan ini bersumber dari keputusan lembaga fatwa modern. Kep
 kode: K-1.4-4
 tingkat: menengah
 tanya: Selama menikah, Bu Sari melakukan tiga hal. (1) Membayar uang muka mobil keluarga dari tabungannya. (2) Belanja sayur setiap hari dengan uangnya sendiri. (3) Menjaga toko suaminya tanpa upah yang disepakati. Pekerjaan itu biasanya dibayar. Mana yang perlu diperiksa sebagai hak Bu Sari sebelum harta suaminya dibagi?
-- Hanya (2), karena paling sering dikeluarkan | Belum tepat. Belanja harian yang lazim habis tidak menimbulkan hak penggantian ([[#4]]).
 * (1) dan (3) | Tepat. Uang muka mobil adalah sumbangan harta, dan menjaga toko yang lazim dibayar menimbulkan hak upah wajar.
 - Semuanya, karena semua uangnya sendiri | Belum tepat. Belanja harian berbeda dari modal atau pembelian barang.
+- Hanya (2), karena paling sering dikeluarkan | Belum tepat. Belanja harian yang lazim habis tidak menimbulkan hak penggantian ([[#4]]).
 pembahasan: Sumbangan berupa modal atau pembelian barang dan kerja yang lazim diupah perlu diperiksa sebagai hak istri. Konsumsi harian tidak.
 rujukan: R19-5
 ```
@@ -174,8 +174,8 @@ Apakah sisa harta benar-benar milik pewaris? -> lanjutkan ke urutan hak atas tir
 kode: K-1.4-1
 tingkat: dasar
 tanya: Seorang ayah memberi motor ketika sehat. Kapan motor itu menjadi milik penerima sehingga bukan lagi tirkah ayah?
-- Ketika niat memberi sudah diucapkan | Belum tepat. Hibah memerlukan serah terima ([[#2]]).
 * Ketika telah terjadi serah terima atau qabdh | Tepat. Sesudah qabdh, hibah berlaku ([[#2]]).
+- Ketika niat memberi sudah diucapkan | Belum tepat. Hibah memerlukan serah terima ([[#2]]).
 - Setelah pemberi wafat | Belum tepat. Wasiat digantungkan pada kematian, sedangkan hibah memindahkan milik semasa hidup ([[#2]]).
 pembahasan: Hibah semasa hidup baru lazim dengan qabdh.
 rujukan: R01-10
@@ -185,9 +185,9 @@ rujukan: R01-10
 kode: K-1.4-2
 tingkat: menengah
 tanya: Seorang ayah yang sehat memberi anak laki-laki dan anak perempuannya uang dalam jumlah sama. Bagaimana pemberian itu menurut pendapat Syafi'i yang lebih kuat?
+- Tidak sah karena anak tidak boleh menerima hibah orang tua | Belum tepat. Hibah kepada anak tetap sah; yang dibahas adalah cara orang tua berlaku adil ([[#3]]).
 * Sesuai cara menyamakan hibah antaranak | Tepat. Anak laki-laki dan perempuan diberi jumlah yang sama dalam pendapat ini.
 - Harus diubah menjadi 2:1 karena semua hibah mengikuti waris | Belum tepat. Pendapat Syafi'i yang lebih kuat menyamakan jumlah hibah, bukan langsung memakai pembagian waris ([[#3]]).
-- Tidak sah karena anak tidak boleh menerima hibah orang tua | Belum tepat. Hibah kepada anak tetap sah; yang dibahas adalah cara orang tua berlaku adil ([[#3]]).
 pembahasan: Hibah semasa hidup dibedakan dari warisan. Menurut pendapat Syafi'i yang lebih kuat, cara adil adalah menyamakan anak laki-laki dan perempuan.
 rujukan: R01-12
 ```
@@ -197,8 +197,8 @@ kode: K-1.4-3
 tingkat: menengah
 tanya: Dalam rekening usaha almarhum ada modal milik istrinya yang sudah jelas menurut bukti dan kesepakatan. Apa langkah sebelum menghitung warisan?
 - Bagikan seluruh saldo sebagai warisan karena rekening dipakai almarhum | Belum tepat. Modal milik istri perlu dipisahkan sebelum menghitung harta almarhum ([[#4]]).
-* Pisahkan modal milik istri, lalu periksa hak atas harta milik almarhum | Tepat. Bagian istri sebagai pemilik modal berbeda dari bagian warisnya.
 - Berikan tepat setengah saldo kepada istri tanpa melihat kepemilikan | Belum tepat. Pernikahan tidak membuat saldo otomatis menjadi milik bersama separuh-separuh ([[#4]]).
+* Pisahkan modal milik istri, lalu periksa hak atas harta milik almarhum | Tepat. Bagian istri sebagai pemilik modal berbeda dari bagian warisnya.
 pembahasan: Harta pasangan dipisahkan menurut kepemilikan atau kesepakatan. Harta milik pewaris kemudian mengikuti urutan hak atas tirkah sebelum dibagi.
 rujukan: R19-5, R01-1
 ```
@@ -207,9 +207,9 @@ rujukan: R19-5, R01-1
 kode: K-1.4-5
 tingkat: sulit
 tanya: Seorang kerabat berkata, "Modal Bu Sari di toko sudah dikembalikan kepadanya. Jadi ia tidak perlu mendapat warisan lagi dari suaminya." Bagaimana kamu menilainya?
-- Benar, karena istri sudah mendapat bagian dari harta itu | Belum tepat. Modal yang dikembalikan adalah miliknya sendiri, bukan warisan ([[#4]]).
 * Keliru: istri punya dua kedudukan, sebagai pemilik modal dan sebagai ahli waris | Tepat. Setelah miliknya dipisahkan, ia tetap mewarisi dari harta bersih suaminya.
 - Benar, asalkan modalnya lebih dari bagian warisnya | Belum tepat. Besar modal tidak memengaruhi hak waris istri.
+- Benar, karena istri sudah mendapat bagian dari harta itu | Belum tepat. Modal yang dikembalikan adalah miliknya sendiri, bukan warisan ([[#4]]).
 pembahasan: Memisahkan harta milik istri dan memberinya warisan adalah dua langkah berbeda. Yang pertama mengembalikan miliknya, yang kedua memberinya bagian sebagai ahli waris.
 rujukan: R19-5, R01-1
 ```

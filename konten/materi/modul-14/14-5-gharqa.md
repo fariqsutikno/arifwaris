@@ -57,8 +57,8 @@ kode: K-14.5-3
 tingkat: menengah
 tanya: Dua kerabat pasti wafat berurutan, tetapi tidak diketahui siapa yang lebih dahulu. Apa akibatnya menurut Syafi'i?
 - Ditahan sampai jelas atau berdamai | Belum tepat. Penahanan itu untuk keadaan "siapa terakhir pernah diketahui lalu terlupakan" ([[#2]]).
-* Tidak saling mewarisi | Tepat. Harta masing-masing dibagi kepada ahli warisnya yang hidup.
 - Memakai munasakhat biasa | Belum tepat. Munasakhat biasa untuk keadaan urutan yang pasti ([[#2]]).
+* Tidak saling mewarisi | Tepat. Harta masing-masing dibagi kepada ahli warisnya yang hidup.
 pembahasan: Pasti berurutan tetapi tidak diketahui siapa yang terakhir menurut Syafi'i tidak saling mewarisi.
 rujukan: R13-10
 ```
@@ -115,9 +115,9 @@ harapan: lihat berkas
 kode: K-14.5-1
 tingkat: dasar
 tanya: Jika dipastikan anak wafat sesudah ayah, bagaimana harta ayah mengalir?
-* Anak mewarisi ayah, lalu bagiannya masuk harta anak | Tepat. Yang wafat belakangan mewarisi yang lebih dahulu.
 - Keduanya tidak saling mewarisi | Belum tepat. Urutan sudah pasti, sehingga memakai munasakhat. Lihat [[#2]].
 - Ayah mewarisi anak | Belum tepat. Yang lebih dahulu wafat tidak mewarisi yang belakangan. Lihat [[#3]].
+* Anak mewarisi ayah, lalu bagiannya masuk harta anak | Tepat. Yang wafat belakangan mewarisi yang lebih dahulu.
 pembahasan: Karena urutannya pasti, anak mewarisi ayah seperti munasakhat biasa, lalu bagiannya dibagi kepada ahli waris anak.
 rujukan: R13-10
 ```
@@ -126,9 +126,9 @@ rujukan: R13-10
 kode: K-14.5-2
 tingkat: dasar
 tanya: Menurut Syafi'i, apa yang dilakukan bila pernah diketahui siapa yang wafat lebih dulu, tetapi kemudian terlupakan?
-* Ditahan sampai jelas atau berdamai | Tepat. Urutan itu masih mungkin diingat lagi.
-- Langsung pakai tilad–tharif | Belum tepat. Itu metode Hanbali untuk keadaan yang dibahas terpisah. Lihat [[#2]].
 - Dianggap pasti serentak | Belum tepat. Lupa urutan bukan bukti wafat serentak. Lihat [[#3]].
+- Langsung pakai tilad–tharif | Belum tepat. Itu metode Hanbali untuk keadaan yang dibahas terpisah. Lihat [[#2]].
+* Ditahan sampai jelas atau berdamai | Tepat. Urutan itu masih mungkin diingat lagi.
 pembahasan: Menurut Syafi'i, bila siapa yang terakhir pernah diketahui lalu terlupakan, bagiannya ditahan sampai diingat atau para ahli waris berdamai.
 rujukan: R13-10
 ```
@@ -137,9 +137,9 @@ rujukan: R13-10
 kode: K-14.5-4
 tingkat: sulit
 tanya: Seseorang berkata, "Kalau urutan wafat tidak diketahui, langsung saja bagi terpisah." Bagaimana kamu menilainya?
-- Benar, tidak ada bedanya apa pun asal ketidakjelasannya | Belum tepat. Asal ketidakjelasan menentukan tindakan ([[#3]]).
 * Keliru: terlalu luas; bila siapa terakhir pernah diketahui lalu terlupakan, bagian ditahan sampai jelas atau berdamai | Tepat. Periksa asal ketidakjelasannya dulu.
 - Keliru: seharusnya selalu memakai tilad dan tharif | Belum tepat. Itu metode Hanbali ([[#4]]).
+- Benar, tidak ada bedanya apa pun asal ketidakjelasannya | Belum tepat. Asal ketidakjelasan menentukan tindakan ([[#3]]).
 pembahasan: Rumusan "semua urutan tidak diketahui langsung dibagi terpisah" terlalu luas untuk Syafi'i.
 rujukan: R13-10
 ```

@@ -109,9 +109,9 @@ menyusul: Video 4 menit bernarasi: suami dan istri melangkah keluar dahulu, lalu
 kode: K-12.4-1
 tingkat: dasar
 tanya: Berapa suami bersama anak laki-laki dari anak perempuan?
-* 1/2 | Tepat. Dzawil arham tidak menurunkan bagian pasangan.
 - 1/4 | Belum tepat. Dzawil arham bukan keturunan ahli waris yang menurunkan suami. Lihat [[#2]].
 - Ikut 'aul bersama perantara | Belum tepat. Bagian pasangan dikeluarkan penuh lebih dahulu. Lihat [[#3]].
+* 1/2 | Tepat. Dzawil arham tidak menurunkan bagian pasangan.
 pembahasan: Suami tetap mendapat 1/2 penuh, karena cucu dari anak perempuan bukan keturunan yang menurunkan bagiannya.
 rujukan: R14-12, R14-13
 ```
@@ -120,9 +120,9 @@ rujukan: R14-12, R14-13
 kode: K-12.4-2
 tingkat: dasar
 tanya: Pada masalah antarperantara dzawil arham, 'aul paling jauh dari berapa menjadi berapa?
-* 6 menjadi 7 | Tepat. Pasangan sudah dikeluarkan lebih dahulu.
 - 12 menjadi 13 | Belum tepat. Pasangan dikeluarkan ke masalah tersendiri. Lihat [[#2]].
 - 24 menjadi 27 | Belum tepat. Itu batas 'aul pada masalah biasa, bukan masalah antarperantara dzawil arham. Lihat [[#3]].
+* 6 menjadi 7 | Tepat. Pasangan sudah dikeluarkan lebih dahulu.
 pembahasan: Ashl 12 dan 24 berkaitan dengan pasangan. Karena pasangan sudah dipisahkan, 'aul antarperantara hanya dari 6 menjadi 7.
 rujukan: R14-12, R14-13
 ```
@@ -131,9 +131,9 @@ rujukan: R14-12, R14-13
 kode: K-12.4-3
 tingkat: menengah
 tanya: Pewaris meninggalkan empat istri dan anak perempuan saudara. Berapa bagian tiap istri?
-* 1/16 | Tepat. Seperempat milik kelompok istri dibagi kepada empat orang.
-- 1/4 | Belum tepat. 1/4 milik seluruh kelompok istri ([[#3]]).
 - 1/8 | Belum tepat. Itu bukan bagian istri pada susunan ini ([[#3]]).
+- 1/4 | Belum tepat. 1/4 milik seluruh kelompok istri ([[#3]]).
+* 1/16 | Tepat. Seperempat milik kelompok istri dibagi kepada empat orang.
 pembahasan: Kelompok istri 1/4, dibagi empat menjadi 1/16 per istri.
 rujukan: R14-12
 ```
@@ -142,9 +142,9 @@ rujukan: R14-12
 kode: K-12.4-4
 tingkat: sulit
 tanya: Temanmu berkata, "Karena ada cucu dari anak perempuan, suami turun ke 1/4 dan ikut dikurangi 'aul." Bagaimana kamu menilainya?
-- Benar, cucu seperti anak yang menurunkan suami | Belum tepat. Dzawil arham tidak menurunkan pasangan ([[#2]]).
-* Keliru: suami tetap 1/2 penuh dan tidak ikut dikurangi 'aul antarperantara | Tepat. Pasangan dikeluarkan lebih dahulu.
 - Setengah benar: turun ke 1/4 tetapi tidak ikut 'aul | Belum tepat. Penurunan itu pun tidak terjadi ([[#2]]).
+* Keliru: suami tetap 1/2 penuh dan tidak ikut dikurangi 'aul antarperantara | Tepat. Pasangan dikeluarkan lebih dahulu.
+- Benar, cucu seperti anak yang menurunkan suami | Belum tepat. Dzawil arham tidak menurunkan pasangan ([[#2]]).
 pembahasan: Bagian pasangan dikeluarkan penuh, baru sisanya dibagi dengan tanzil.
 rujukan: R14-12
 ```

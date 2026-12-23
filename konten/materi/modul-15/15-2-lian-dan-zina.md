@@ -62,9 +62,9 @@ penutup: Tulis kedua jalur **terpisah** sebelum menghitung.
 kode: K-15.2-3
 tingkat: menengah
 tanya: Anak li’an wafat meninggalkan ibu dan seorang saudara dari ibu. Bagaimana kedudukan saudara dari ibu itu?
-- Saudara kandung | Belum tepat. Jalur ayah terputus, jadi tidak ada saudara kandung dari jalur itu ([[#2]]).
-* Saudara seibu | Tepat. Saudara dari ibu menjadi saudara seibu baginya.
 - Bukan ahli waris sama sekali | Belum tepat. Hubungan dengan ibu dan kerabat ibu tetap menjadi jalur saling mewarisi ([[#2]]).
+* Saudara seibu | Tepat. Saudara dari ibu menjadi saudara seibu baginya.
+- Saudara kandung | Belum tepat. Jalur ayah terputus, jadi tidak ada saudara kandung dari jalur itu ([[#2]]).
 pembahasan: Karena nasab ke ibu tetap ada, saudara dari ibu dikelompokkan sebagai saudara seibu.
 rujukan: R13-11
 ```
@@ -99,8 +99,8 @@ kode: K-15.2-4
 tingkat: sulit
 tanya: Temanmu berkata, "Paman dari ibu pasti ashabah anak li'an, karena ia keluarga terdekat yang tersisa." Bagaimana kamu menilainya?
 - Benar, kerabat ibu selalu menjadi ashabah | Belum tepat. Menurut Syafi'i ashabah ibu bukan ashabah anak ini ([[#3]]).
-* Keliru menurut Syafi'i: paman dari ibu bukan pengambil sisa sebagai ashabah; sisa dikembalikan lewat radd bila syaratnya terpenuhi | Tepat. Itu bedanya dengan pendapat lain.
 - Keliru: paman dari ibu tidak punya hubungan apa pun | Belum tepat. Hubungan dengan kerabat ibu tetap ada, hanya bukan sebagai ashabah ([[#2]]).
+* Keliru menurut Syafi'i: paman dari ibu bukan pengambil sisa sebagai ashabah; sisa dikembalikan lewat radd bila syaratnya terpenuhi | Tepat. Itu bedanya dengan pendapat lain.
 pembahasan: Ada hubungan dengan kerabat ibu, tetapi hubungan itu tidak menjadikannya ashabah anak.
 rujukan: R13-11
 ```
@@ -130,9 +130,9 @@ harapan: IBU 1; ashl 1
 kode: K-15.2-1
 tingkat: dasar
 tanya: Setelah nasab ke ayah terputus karena li’an, dengan siapa jalur nasab waris anak itu tetap ada?
-* Ibu dan kerabat ibu menurut hubungan masing-masing | Tepat. Yang terputus hanya jalur ayah.
-- Seluruh kerabat ayah biologis | Belum tepat. Jalur ayah yang dibahas terputus. Lihat [[#2]].
 - Tidak ada kerabat sama sekali | Belum tepat. Hubungan dengan ibu tetap ada. Lihat [[#2]].
+- Seluruh kerabat ayah biologis | Belum tepat. Jalur ayah yang dibahas terputus. Lihat [[#2]].
+* Ibu dan kerabat ibu menurut hubungan masing-masing | Tepat. Yang terputus hanya jalur ayah.
 pembahasan: Li’an memutus saling mewarisi dengan ayah dan kerabat ayah, tetapi tidak memutus hubungan dengan ibu.
 rujukan: R13-11, R13-12
 ```
@@ -142,8 +142,8 @@ kode: K-15.2-2
 tingkat: dasar
 tanya: Apakah ashabah ibu menjadi ashabah anak li’an menurut Syafi'i?
 * Tidak | Tepat. Hubungan lewat ibu tidak membuat mereka ashabah anak ini.
-- Ya, selalu | Belum tepat. Itu bukan posisi Syafi'i. Lihat [[#3]].
 - Ya, jika harta belum habis | Belum tepat. Sisa harta tidak menciptakan hubungan ashabah. Lihat [[#3]].
+- Ya, selalu | Belum tepat. Itu bukan posisi Syafi'i. Lihat [[#3]].
 pembahasan: Menurut Syafi'i, bila tidak ada ashabah yang sah, sisa dikembalikan dengan radd ketika baitul mal tidak teratur.
 rujukan: R13-11, R13-12
 ```

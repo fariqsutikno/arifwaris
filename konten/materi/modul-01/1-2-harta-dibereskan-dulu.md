@@ -56,9 +56,9 @@ Tirkah belum tentu sama dengan jumlah yang akan diterima ahli waris. Istilah **h
 kode: K-1.2-4
 tingkat: dasar
 tanya: Keluarga Pak Hasan mendata peninggalannya. Mana yang termasuk tirkah?
-* Uang Rp10.000.000 yang masih dipinjam tetangga dan bisa ditagih | Tepat. Piutang yang dapat ditagih adalah hak milik pewaris, jadi termasuk tirkah ([[#2]]).
 - Hutang Pak Hasan Rp25.000.000 kepada temannya | Belum tepat. Hutang adalah kewajiban yang dilunasi dari tirkah, bukan bagian dari tirkah.
 - Perhiasan milik istrinya sendiri | Belum tepat. Harta milik pasangan bukan peninggalan pewaris ([[>1-4-hibah-dan-harta-bersama]]).
+* Uang Rp10.000.000 yang masih dipinjam tetangga dan bisa ditagih | Tepat. Piutang yang dapat ditagih adalah hak milik pewaris, jadi termasuk tirkah ([[#2]]).
 pembahasan: Tirkah adalah harta dan hak milik pewaris, termasuk piutang yang dapat ditagih. Hutang justru dibayar dari tirkah.
 rujukan: R01-1
 ```
@@ -154,9 +154,9 @@ Jadi, wasiat di atas 1/3 tidak selalu berakhir pada jumlah yang sama. Persetujua
 kode: K-1.2-5
 tingkat: menengah
 tanya: Sisa harta Bu Ani setelah biaya jenazah dan hutang adalah Rp90.000.000. Ia berwasiat Rp40.000.000 untuk pesantren, dan ahli waris tidak menyetujui kelebihannya. Berapa wasiat yang dilaksanakan?
-- Rp40.000.000 | Belum tepat. Rp40.000.000 melebihi 1/3 dari Rp90.000.000 ([[#4a]]).
-* Rp30.000.000 | Tepat. 1/3 dari Rp90.000.000 adalah Rp30.000.000; kelebihannya tidak berlaku tanpa persetujuan.
 - Rp0, karena wasiatnya melebihi batas | Belum tepat. Yang tidak berlaku hanya kelebihannya, bukan seluruh wasiat.
+* Rp30.000.000 | Tepat. 1/3 dari Rp90.000.000 adalah Rp30.000.000; kelebihannya tidak berlaku tanpa persetujuan.
+- Rp40.000.000 | Belum tepat. Rp40.000.000 melebihi 1/3 dari Rp90.000.000 ([[#4a]]).
 pembahasan: Batas wasiat 1/3 dihitung dari sisa setelah hutang. Tanpa persetujuan ahli waris, wasiat dilaksanakan sampai batas itu.
 rujukan: R01-4
 ```
@@ -227,9 +227,9 @@ jawab: Orang pertama melompati pintu jenazah, hutang, dan wasiat. Orang kedua me
 kode: K-1.2-1
 tingkat: dasar
 tanya: Tirkah Rp150.000.000, biaya jenazah Rp5.000.000, dan hutang Rp25.000.000. Tidak ada hak atas barang tertentu. Dari jumlah mana batas wasiat 1/3 dihitung?
-- Rp150.000.000 | Belum tepat. Biaya jenazah dan hutang diselesaikan lebih dahulu ([[#3]]).
 - Rp145.000.000 | Belum tepat. Jumlah ini baru mengurangi biaya jenazah, belum hutang ([[#3c]]).
 * Rp120.000.000 | Tepat. Batas wasiat dihitung dari sisa setelah biaya jenazah dan hutang selesai.
+- Rp150.000.000 | Belum tepat. Biaya jenazah dan hutang diselesaikan lebih dahulu ([[#3]]).
 pembahasan: Wasiat berada setelah pelunasan hutang. Dalam contoh ini, batasnya 1/3 dari Rp120.000.000, yaitu Rp40.000.000.
 rujukan: R01-1, R01-4, R01-6
 ```
@@ -239,8 +239,8 @@ kode: K-1.2-2
 tingkat: menengah
 tanya: Wasiat untuk masjid melebihi 1/3 sisa harta. Seluruh ahli waris menyetujui kelebihannya setelah pewaris wafat. Bagaimana kedudukan kelebihan itu?
 - Tetap batal karena setiap kelebihan otomatis hilang | Belum tepat. Kelebihan wasiat dapat berlaku dengan persetujuan seluruh ahli waris setelah wafat ([[#4a]]).
-* Dapat dilaksanakan berdasarkan persetujuan tersebut | Tepat. Persetujuan setelah wafat memungkinkan kelebihan dari 1/3 berlaku.
 - Harus didahulukan sebelum membayar hutang | Belum tepat. Persetujuan atas kelebihan wasiat tidak mengubah urutan hutang sebelum wasiat ([[#3c]]).
+* Dapat dilaksanakan berdasarkan persetujuan tersebut | Tepat. Persetujuan setelah wafat memungkinkan kelebihan dari 1/3 berlaku.
 pembahasan: Kelebihan wasiat untuk masjid dapat dilaksanakan karena seluruh ahli waris menyetujuinya setelah pewaris wafat. Perhitungan otomatis aplikasi belum mencakup keadaan dengan persetujuan ini.
 rujukan: R01-4, R01-7
 ```
@@ -249,9 +249,9 @@ rujukan: R01-4, R01-7
 kode: K-1.2-3
 tingkat: menengah
 tanya: Seorang anak yang menjadi ahli waris menerima wasiat kurang dari 1/3. Ahli waris lain baru menyetujuinya ketika pewaris masih hidup. Apa yang perlu diperiksa menurut madzhab Syafi'i?
+- Cukup memastikan anak itu tercantum dalam surat wasiat | Belum tepat. Surat wasiat tidak menggantikan persetujuan ahli waris lain setelah wafat ([[#4c]]).
 - Tidak perlu diperiksa lagi karena jumlahnya kurang dari 1/3 | Belum tepat. Wasiat untuk ahli waris tetap memerlukan persetujuan ahli waris lain ([[#4b]]).
 * Persetujuan ahli waris lain setelah pewaris wafat | Tepat. Persetujuan sebelum wafat belum mengikat.
-- Cukup memastikan anak itu tercantum dalam surat wasiat | Belum tepat. Surat wasiat tidak menggantikan persetujuan ahli waris lain setelah wafat ([[#4c]]).
 pembahasan: Jumlah dan penerima wasiat diperiksa terpisah. Wasiat untuk ahli waris memerlukan persetujuan ahli waris lain setelah pewaris wafat.
 rujukan: R01-5, R01-7
 ```

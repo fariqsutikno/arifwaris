@@ -65,9 +65,9 @@ Tabel ini baru tahap antara. Bila berhenti di sini, saudari mendapat 3 sedangkan
 kode: K-10.4-3
 tingkat: menengah
 tanya: Pada langkah pertama akdariyyah, berapa saham suami, ibu, kakek, dan saudari, dan berapa jumlah penyebutnya?
-- 3, 2, 1, 0 dari 6 | Belum tepat. Pada akdariyyah saudari tetap diberi fardh 1/2 pada langkah awal ([[#2]]).
-* 3, 2, 1, 3 dari 9 | Tepat. Jumlahnya melebihi 6, sehingga 'aul menjadi 9.
 - 9, 6, 8, 4 dari 27 | Belum tepat. Itu hasil akhir setelah penggabungan dan tashih ([[#3]]).
+* 3, 2, 1, 3 dari 9 | Tepat. Jumlahnya melebihi 6, sehingga 'aul menjadi 9.
+- 3, 2, 1, 0 dari 6 | Belum tepat. Pada akdariyyah saudari tetap diberi fardh 1/2 pada langkah awal ([[#2]]).
 pembahasan: Langkah awal memakai ashl 6 dengan saudari diberi fardh 1/2, lalu 'aul menaikkannya menjadi 9.
 rujukan: R08-5
 ```
@@ -151,9 +151,9 @@ menyusul: Video 4 menit bernarasi: penyebut bergerak dari 6 ke 9 lalu 27, dengan
 kode: K-10.4-1
 tingkat: menengah
 tanya: Apa hasil akhir saham kakek dan saudari dalam akdariyyah?
-* 8 dan 4 dari 27 | Tepat. Gabungan keduanya dibagi 2 : 1.
-- 1 dan 3 dari 9 sebagai hasil terakhir | Belum tepat. Itu baru tahap sebelum penggabungan ([[#3]]).
 - Kakek 1/6 dan saudari selalu nol | Belum tepat. Akdariyyah adalah pengecualian ([[#1]]).
+- 1 dan 3 dari 9 sebagai hasil terakhir | Belum tepat. Itu baru tahap sebelum penggabungan ([[#3]]).
+* 8 dan 4 dari 27 | Tepat. Gabungan keduanya dibagi 2 : 1.
 pembahasan: Dalam akdariyyah, bagian kakek dan saudari digabung lalu dibagi 2 : 1, sehingga hasilnya 8 dan 4 dari 27.
 rujukan: R08-5
 ```
@@ -162,9 +162,9 @@ rujukan: R08-5
 kode: K-10.4-2
 tingkat: menengah
 tanya: Suami pada pola akdariyyah diganti istri. Apakah penyelesaian khusus tetap dipakai?
-* Tidak, kembali ke kaidah umum kakek dengan furudh | Tepat. Pola akdariyyah telah berubah.
-- Ya, asal ada ibu | Belum tepat. Seluruh unsur harus tepat ([[#4]]).
 - Ya, semua kasus saudari dan kakek adalah akdariyyah | Belum tepat. Ini pengecualian dengan pola tertentu ([[#4]]).
+- Ya, asal ada ibu | Belum tepat. Seluruh unsur harus tepat ([[#4]]).
+* Tidak, kembali ke kaidah umum kakek dengan furudh | Tepat. Pola akdariyyah telah berubah.
 pembahasan: Akdariyyah tidak diperluas ketika unsur susunannya berubah.
 rujukan: R08-5
 ```
@@ -173,9 +173,9 @@ rujukan: R08-5
 kode: K-10.4-4
 tingkat: sulit
 tanya: Temanmu berkata, "Setiap kali ada kakek bersama saudari, saudari pasti diberi fardh 1/2 seperti di akdariyyah." Bagaimana kamu menilainya?
-- Benar, fardh 1/2 untuk saudari berlaku umum | Belum tepat. Kaidah umumnya justru tidak memberi saudari fardh bersama kakek ([[#4]]).
 * Keliru: itu hanya pada susunan tepat suami, ibu, kakek, dan satu saudari; di luar itu berlaku kaidah umum | Tepat. Akdariyyah adalah pengecualian.
 - Keliru: akdariyyah tidak pernah memberi saudari bagian | Belum tepat. Pada akdariyyah saudari mendapat 4 dari 27 ([[#3]]).
+- Benar, fardh 1/2 untuk saudari berlaku umum | Belum tepat. Kaidah umumnya justru tidak memberi saudari fardh bersama kakek ([[#4]]).
 pembahasan: Pengecualian dikenali dari keseluruhan pola, bukan dari kehadiran kakek dan saudari saja.
 rujukan: R08-5
 ```

@@ -111,9 +111,9 @@ menyusul: Video 4 menit bernarasi: pohon keluarga bergerak mengikuti urutan kema
 kode: K-11.1-1
 tingkat: menengah
 tanya: Satu mayit kedua mempunyai ahli waris yang semuanya baru. Apakah otomatis keadaan 2?
-* Tidak, ini keadaan 3 dua masalah biasa | Tepat. Keadaan 2 memerlukan lebih dari satu mayit berikutnya dengan kelompok terpisah.
-- Ya, asal ahli waris baru | Belum tepat. Syarat jumlah mayit berikutnya belum terpenuhi ([[#3]]).
 - Pasti keadaan 1 | Belum tepat. Ahli warisnya bukan seluruh sisa ahli waris pertama ([[#3]]).
+- Ya, asal ahli waris baru | Belum tepat. Syarat jumlah mayit berikutnya belum terpenuhi ([[#3]]).
+* Tidak, ini keadaan 3 dua masalah biasa | Tepat. Keadaan 2 memerlukan lebih dari satu mayit berikutnya dengan kelompok terpisah.
 pembahasan: Pengelompokan mengikuti hubungan seluruh kelompok, bukan sekadar ada orang baru.
 rujukan: R12-2
 ```
@@ -122,9 +122,9 @@ rujukan: R12-2
 kode: K-11.1-2
 tingkat: menengah
 tanya: Daftar ahli waris kedua sama dengan seluruh sisa ahli waris pertama, tetapi nisbahnya berubah. Termasuk keadaan apa?
-* Keadaan 3 | Tepat. Syarat nisbah sama pada keadaan 1 tidak terpenuhi.
-- Keadaan 1 karena namanya sama | Belum tepat. Perbandingan bagian juga harus sama ([[#4]]).
 - Bukan munasakhat | Belum tepat. Ada ahli waris wafat sebelum pembagian ([[#1]]).
+- Keadaan 1 karena namanya sama | Belum tepat. Perbandingan bagian juga harus sama ([[#4]]).
+* Keadaan 3 | Tepat. Syarat nisbah sama pada keadaan 1 tidak terpenuhi.
 pembahasan: Seluruh sisa dengan nisbah berbeda ialah sub-bentuk pertama keadaan 3.
 rujukan: R12-2
 ```

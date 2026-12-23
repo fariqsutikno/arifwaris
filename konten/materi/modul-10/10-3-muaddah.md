@@ -152,9 +152,9 @@ menyusul: Video 4 menit bernarasi: tiga kerabat (kakek, kandung, sebapak) berhit
 kode: K-10.3-1
 tingkat: menengah
 tanya: Kakek, saudara laki-laki kandung, saudara laki-laki sebapak. Siapa menerima dua pertiga setelah kakek?
-* Saudara kandung | Tepat. Sebapak ikut dihitung terhadap kakek, tetapi tidak menerima bagian.
 - Kandung dan sebapak sama rata | Belum tepat. Kedudukan menerima sisa berbeda ([[#2]]).
 - Kakek mengambil semuanya | Belum tepat. Dalam posisi Syafi'i saudara tidak otomatis gugur oleh kakek ([[#2]]).
+* Saudara kandung | Tepat. Sebapak ikut dihitung terhadap kakek, tetapi tidak menerima bagian.
 pembahasan: Saudara sebapak ikut dihitung saat membandingkan bagian kakek, tetapi sesudah itu saudara kandung yang menerima sisanya.
 rujukan: R08-4
 ```
@@ -163,9 +163,9 @@ rujukan: R08-4
 kode: K-10.3-2
 tingkat: menengah
 tanya: Kakek, satu saudari kandung, dan satu saudara laki-laki sebapak. Apakah sebapak pasti mendapat nol?
-* Tidak, pada contoh ini ia mendapat sepersepuluh | Tepat. Masih ada sisa setelah kakek dan satu saudari kandung.
-- Ya, tanpa pengecualian | Belum tepat. Ada pengecualian satu saudari kandung ([[#3]]).
 - Tidak, ia selalu mendapat setengah | Belum tepat. Bagiannya bergantung pada sisa ([[#3]]).
+- Ya, tanpa pengecualian | Belum tepat. Ada pengecualian satu saudari kandung ([[#3]]).
+* Tidak, pada contoh ini ia mendapat sepersepuluh | Tepat. Masih ada sisa setelah kakek dan satu saudari kandung.
 pembahasan: Satu saudari kandung mengambil hingga setengah; sisa bila ada diberikan kepada sebapak.
 rujukan: R08-4
 ```
@@ -174,9 +174,9 @@ rujukan: R08-4
 kode: K-10.3-4
 tingkat: sulit
 tanya: Temanmu berkata, "Saudara sebapak tidak mendapat bagian, jadi tidak perlu dihitung terhadap kakek." Bagaimana kamu menilainya?
-- Benar, yang tidak mendapat tidak ikut dihitung | Belum tepat. Mencoret sebapak terlalu cepat membuat hak kakek keliru ([[#2]]).
-* Keliru: sebapak tetap dihitung untuk menetapkan hak kakek, walaupun kemudian tidak menerima bagian saudara | Tepat. Dua pekerjaan itu terpisah.
 - Keliru: sebapak harus mendapat bagian sama dengan kandung | Belum tepat. Kandung didahulukan atas sebapak setelah hak kakek ditetapkan ([[#2]]).
+* Keliru: sebapak tetap dihitung untuk menetapkan hak kakek, walaupun kemudian tidak menerima bagian saudara | Tepat. Dua pekerjaan itu terpisah.
+- Benar, yang tidak mendapat tidak ikut dihitung | Belum tepat. Mencoret sebapak terlalu cepat membuat hak kakek keliru ([[#2]]).
 pembahasan: Tanpa menghitung sebapak, kakek akan mendapat 1/2, bukan 1/3. Perhitungan hak kakek dan penerimaan sisa harus dipisah.
 rujukan: R08-4
 ```

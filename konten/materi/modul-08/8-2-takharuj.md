@@ -86,8 +86,8 @@ penutup: Tanya dulu **siapa yang membayar**; baru tentukan ke mana saham pindah.
 kode: K-8.2-3
 tingkat: menengah
 tanya: Ibu membayar suami dari harta pribadinya. Berapa saham ibu sekarang (dari penyebut 6)?
-- 2 dari 6 | Belum. Saham suami pindah kepada ibu sebagai pembayar ([[#4]]).
 * 5 dari 6 | Benar. 2 + 3 = 5, sedangkan paman tetap 1.
+- 2 dari 6 | Belum. Saham suami pindah kepada ibu sebagai pembayar ([[#4]]).
 - 2 dari 3 | Belum. Itu hasil bila imbalan dibayar dari tirkah ([[#4]]).
 pembahasan: Pembayaran dari harta pribadi memindahkan saham kepada pembayar; penyebut tetap 6.
 rujukan: R11-2
@@ -128,9 +128,9 @@ menyusul: Video 4 menit bernarasi: satu pembagian normal, lalu tiga jalur imbala
 kode: K-8.2-1
 tingkat: menengah
 tanya: Suami keluar dengan menerima rumah dari tirkah. Saham ibu 2 dan paman 1. Bagaimana sisa tirkah dibagi?
+- Ibu dan paman sama rata | Belum tepat. Perbandingan saham asal tetap 2 : 1 ([[#3]]).
 * Ibu 2/3, paman 1/3 | Tepat. Saham yang bertahan berjumlah 3.
 - Ibu tetap 2/6 dan paman 1/6 dari sisa tirkah | Belum tepat. Penyebut sisa saham perlu disesuaikan ([[#3]]).
-- Ibu dan paman sama rata | Belum tepat. Perbandingan saham asal tetap 2 : 1 ([[#3]]).
 pembahasan: Saham suami dihapus untuk pembagian sisa tirkah setelah imbalannya dikeluarkan.
 rujukan: R11-2
 ```
@@ -139,9 +139,9 @@ rujukan: R11-2
 kode: K-8.2-2
 tingkat: menengah
 tanya: Ibu membayar hak suami dari harta pribadinya. Apa yang terjadi pada penyebut?
-* Tetap 6 | Tepat. Saham suami berpindah ke ibu.
 - Menjadi 3 seperti pembayaran dari tirkah | Belum tepat. Sumber pembayaran berbeda ([[#3]]).
 - Selalu dihitung ulang tanpa suami menurut hajb | Belum tepat. Takharuj adalah kesepakatan atas hak, bukan hajb ([[#4]]).
+* Tetap 6 | Tepat. Saham suami berpindah ke ibu.
 pembahasan: Pembayaran pribadi memindahkan saham kepada pembayar tanpa mengurangi tirkah.
 rujukan: R11-2
 ```
