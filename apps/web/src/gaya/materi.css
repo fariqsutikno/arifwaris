@@ -93,7 +93,7 @@ summary.judul-modul-sidebar:focus-visible{outline:3px solid var(--focus);outline
 .nomor-bagian{flex:none;font:700 12px var(--font-sans);letter-spacing:.08em;color:var(--aksen-tua);font-variant-numeric:tabular-nums}
 .rail-isi{display:none}
 
-@media (min-width:1201px){
+@media (min-width:1280px){
   .halaman-materi>.tata-materi{grid-template-columns:300px minmax(0,1fr) 240px}
   .rail-isi{display:flex;flex-direction:column;gap:8px;position:sticky;top:88px;align-self:start;max-height:calc(100vh - 112px);overflow-y:auto}
   .rail-isi .label-langkah{padding-inline:10px}

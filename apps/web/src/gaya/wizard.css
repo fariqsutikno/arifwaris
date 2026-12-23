@@ -191,7 +191,7 @@ body.layar-hasil .halaman-hasil>.kaki-hasil{padding:14px var(--sisi) 0}
 
 /* [VIS-004] Wizard di HP/tablet: bar Kembali/Lanjut sudah jadi navigasinya, jadi dok bawah disembunyikan dan hero dipadatkan
    supaya pertanyaan pertama muncul di layar pertama (360×640). */
-@media (max-width:1200px){
+@media (max-width:1099px){
   body:has(.bar-bawah){--tinggi-nav-bawah:0px}
   body:has(.bar-bawah) .nav-bawah{display:none}
   body:has(.bar-bawah) .amin-pintu{bottom:96px}

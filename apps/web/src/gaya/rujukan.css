@@ -119,7 +119,7 @@ button.pil-hukum:focus-visible{outline:3px solid var(--focus);outline-offset:2px
 .penampil-penuh .tautan-teks{align-self:flex-start}
 .penampil-penuh .penampil-kitab{flex:1;width:100%;border:0;border-radius:var(--radius-lg);background:var(--putih)}
 
-@media (max-width:1200px){.deret-ubin-rujukan{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:1100px){.deret-ubin-rujukan{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:560px){
   .deret-ubin-rujukan{grid-template-columns:1fr}
   .ubin-rujukan{min-height:190px}

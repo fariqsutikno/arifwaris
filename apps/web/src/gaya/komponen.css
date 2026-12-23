@@ -775,7 +775,7 @@ a.aw-btn{text-decoration:none;color:inherit}
 .tombol-kepala{flex:none}
 .tombol-masuk .ikon-masuk{display:none}
 @media (max-width:560px){.tombol-masuk .ikon-masuk{display:inline-flex}.tombol-masuk .label-masuk{display:none}.kepala .tombol-masuk{padding:0 10px;min-width:40px;justify-content:center}}
-@media (max-width:1200px){.tombol-kepala .label-lebar{display:none}.tombol-kepala{padding:0 10px;min-width:40px;justify-content:center}}
+@media (max-width:1180px){.tombol-kepala .label-lebar{display:none}.tombol-kepala{padding:0 10px;min-width:40px;justify-content:center}}
 
 /* ─── Menu akun (header) ─── */
 .menu-akun{position:relative;flex:none}
@@ -808,7 +808,7 @@ a.aw-btn{text-decoration:none;color:inherit}
 :root{--tinggi-nav-bawah:0px}
 .nav-bawah{display:none}
 /* [VIS-002/003] Di bawah 1100px (<=1099) menu utama tidak muat di header (tablet potret, laptop kecil): pakai dok bawah. */
-@media (max-width:1200px){
+@media (max-width:1099px){
   :root{--tinggi-nav-bawah:64px}
   body{padding-bottom:calc(var(--tinggi-nav-bawah) + env(safe-area-inset-bottom,0px))}
   .kepala-nav{display:none}
@@ -1108,7 +1108,7 @@ summary.kepala-bulat::after{position:absolute;top:12px;inset-inline-end:14px}
 .dok-faq:hover{transform:translateY(-1px);box-shadow:var(--shadow-kartu)}
 .dok a:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
 body:has(.bar-bawah) .dok{bottom:88px}   /* di atas bar bawah wizard, tidak menutup tombol Lanjut */
-@media (max-width:1200px){.dok{display:none}}
+@media (max-width:1099px){.dok{display:none}}
 .dok-lapor{padding:10px 12px;min-height:44px;box-sizing:border-box;display:inline-flex;align-items:center;border-radius:var(--radius-sm);background:var(--surface-raised);color:var(--ink-muted);font:600 14px var(--font-sans);text-decoration:underline}
 .dok-lapor:hover{color:var(--ink);opacity:1}
 
