@@ -16911,7 +16911,7 @@
   {
    "kunci": "narasi.dzawil_arham.terhijab_jihah",
    "halaman": "narasi",
-   "id": "{siapa} tidak mendapat bagian karena {oleh} lebih dulu sampai ke ahli waris.",
+   "id": "{siapa} terhalang karena {oleh} lebih dulu sampai ke ahli waris.",
    "ar": "{siapa} محجوب؛ لأن {oleh} أسبق إلى الوارث.",
    "versiTerbit": 873
   },
@@ -25290,14 +25290,14 @@
   {
    "kunci": "narasi.langkah.ashl.jadi.narasi",
    "halaman": "narasi",
-   "id": "Jadi harta dipotong menjadi {ashl}. Angka {ashl} ini disebut asal masalah.",
+   "id": "Jadi harta dipotong menjadi {ashl}. Angka {ashl} ini disebut ashl (asal masalah).",
    "ar": null,
    "versiTerbit": 873
   },
   {
    "kunci": "narasi.langkah.ashl.jadi.papan",
    "halaman": "narasi",
-   "id": "Asal masalah = {ashl} · {ashlul_masalah}",
+   "id": "Ashl = {ashl} · {ashlul_masalah}",
    "ar": null,
    "versiTerbit": 873
   },
@@ -25927,7 +25927,7 @@
   {
    "kunci": "narasi.langkah.orang.pertanyaan.terhalang",
    "halaman": "narasi",
-   "id": "Kenapa tidak mendapat bagian?",
+   "id": "Kenapa terhalang?",
    "ar": null,
    "versiTerbit": 873
   },
@@ -28356,14 +28356,14 @@
   {
    "kunci": "narasi.langkah.gharqa.harta.tharif.narasi",
    "halaman": "narasi",
-   "id": "Bagian {siapa} ({saham} potong) diteruskan kepada ahli warisnya yang masih hidup. Mereka punya asal masalah {masalah}, jadi angka pembagi bersama (jami'ah) menjadi {jamiah}.",
+   "id": "Bagian {siapa} ({saham} potong) diteruskan kepada ahli warisnya yang masih hidup. Mereka punya ashl {masalah}, jadi angka pembagi bersama (jami'ah) menjadi {jamiah}.",
    "ar": null,
    "versiTerbit": 873
   },
   {
    "kunci": "narasi.langkah.gharqa.harta.tharif.papan",
    "halaman": "narasi",
-   "id": "{siapa} {saham} potong → asal masalah {masalah} → jami'ah {jamiah}",
+   "id": "{siapa} {saham} potong → ashl {masalah} → jami'ah {jamiah}",
    "ar": null,
    "versiTerbit": 873
   },
@@ -28440,7 +28440,7 @@
   {
    "kunci": "narasi.langkah.label.asal_masalah",
    "halaman": "narasi",
-   "id": "Asal masalah",
+   "id": "Ashl",
    "ar": null,
    "versiTerbit": 873
   },

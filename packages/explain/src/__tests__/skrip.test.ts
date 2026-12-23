@@ -61,9 +61,9 @@ describe('skrip belajar kasus biasa', () => {
     expect(jenisDari(langkahDari(case01, 'hasil'))).toEqual(['hitung', 'hitung', 'hitung', 'ringkas']);
   });
 
-  it('C16-01: baris hitung berlabel: asal masalah, jumlah, tashih, cek', () => {
+  it('C16-01: baris hitung berlabel: ashl, jumlah, tashih, cek', () => {
     const hitungan = (idTahap: string) => langkahDari(case01, idTahap).flatMap(satu => (satu.hitungan ? [[satu.hitungan.label, satu.hitungan.isi].map(daftar => daftar.map(potongan => potongan.teks).join(''))] : []));
-    expect(hitungan('ashl')).toEqual([['Istri', '8 × 1/8 = 8 ÷ 8 = 1'], ['Anak laki-laki dan anak perempuan', '8 − 1 = 7'], ['Asal masalah', '8']]);
+    expect(hitungan('ashl')).toEqual([['Istri', '8 × 1/8 = 8 ÷ 8 = 1'], ['Anak laki-laki dan anak perempuan', '8 − 1 = 7'], ['Ashl', '8']]);
     expect(hitungan('tashih')).toContainEqual(['Tashih', '8 × 3 = 24']);
     expect(hitungan('tashih')).toContainEqual(['Cek', '3 + 14 + 7 = 24']);
     expect(hitungan('ahliWaris')).toEqual([['Mewarisi', 'istri, anak laki-laki, dan anak perempuan']]);
@@ -258,7 +258,7 @@ describe('skrip belajar kasus biasa', () => {
     const teks = ashl.map(teksNarasi).join(' ');
     expect(teks).toContain('laki-laki 2, perempuan 1');
     expect(teks).toContain('Totalnya 5 jatah');
-    expect(teks).toContain('Angka 5 ini disebut asal masalah');
+    expect(teks).toContain('Angka 5 ini disebut ashl (asal masalah)');
   });
 
   it('kasus bernominal: ada langkah rupiah per orang dan pembukanya menyebut rupiah', () => {

@@ -86,7 +86,7 @@ describe('jelaskanOrang', () => {
         if (!penjelasan) continue;
         // Kerabat jauh yang terhalang tidak punya hitungan; pertanyaannya "kenapa tidak".
         if (penjelasan.hitungan.length === 0) {
-          expect(teks(penjelasan.pertanyaan), fixture.id).toBe('Kenapa tidak mendapat bagian?');
+          expect(teks(penjelasan.pertanyaan), fixture.id).toBe('Kenapa terhalang?');
           expect(penjelasan.keluarga.map(keTeksBiasa).join(' '), fixture.id).toContain('terhalang');
           continue;
         }
