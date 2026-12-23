@@ -6,7 +6,7 @@
 // dan alasan sisanya (aksiDaftar.ts). Tiap baris punya menu ⋯ berisi aksi yang berlaku untuk entri itu; database tetap penjaga. Menu materi mengelompokkan materi di bawah modulnya, FAQ per kelompok (urutan diatur di dalam kelompok). Urutan diubah lewat mode
 // "Atur urutan" (admin/penulis): seret & naik/turun hanya mengubah susunan lokal, lalu Simpan urutan mengirim satu
 // kali. Data dari repo.konten.daftarEntri; perhitungan di ringkas.ts.
-import { useEffect, useState, type ReactNode } from 'react';
+import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { DndContext, KeyboardSensor, PointerSensor, closestCenter, useSensor, useSensors, type DragEndEvent } from '@dnd-kit/core';
 import { SortableContext, sortableKeyboardCoordinates, useSortable, verticalListSortingStrategy } from '@dnd-kit/sortable';
 import { CSS } from '@dnd-kit/utilities';
@@ -112,6 +112,7 @@ export function DaftarKonten({ jenis, menuMateri = false, saringAwal = SARING_AW
   const [terpilih, setTerpilih] = useState<ReadonlySet<string>>(new Set());
   const [sibukMassal, setSibukMassal] = useState<AksiDaftar | null>(null);
   const [kemajuan, setKemajuan] = useState(0);
+  const hentikanMassal = useRef(false);
   const [hasilMassal, setHasilMassal] = useState<{ jenis: 'sukses' | 'galat'; teks: string } | null>(null);
   // Mode atur urutan: urutanDraf = susunan lokal yang belum dikirim; null = mode mati. Semua seret/naik/turun hanya
   // mengubah susunan lokal; "Simpan urutan" mengirim satu kali (atur_urutan langsung terbit = satu versi konten).
@@ -224,11 +225,15 @@ export function DaftarKonten({ jenis, menuMateri = false, saringAwal = SARING_AW
   async function jalankanMassal(aksi: AksiDaftar, sasaran: RingkasanEntri[]) {
     const catatan = await mintaCatatan(aksi, sasaran.length);
     if (catatan === null) return;
+    hentikanMassal.current = false;
     setSibukMassal(aksi);
     setKemajuan(0);
     setHasilMassal(null);
     const gagal: string[] = [];
+    let diproses = 0;
     for (const entri of sasaran) {
+      if (hentikanMassal.current) break; // yang sudah terlanjur diproses tidak diurungkan
+      diproses++;
       try {
         await jalankanPada(aksi, entri, catatan);
       } catch (e) {
@@ -236,10 +241,11 @@ export function DaftarKonten({ jenis, menuMateri = false, saringAwal = SARING_AW
       }
       setKemajuan(n => n + 1);
     }
-    const berhasil = sasaran.length - gagal.length;
+    const berhasil = diproses - gagal.length;
+    const dihentikan = diproses < sasaran.length ? ` ${sasaran.length - diproses} dihentikan sebelum diproses.` : '';
     setHasilMassal(gagal.length
-      ? { jenis: 'galat', teks: `${berhasil} ${HASIL_AKSI[aksi]}, ${gagal.length} gagal:\n${gagal.join('\n')}` }
-      : { jenis: 'sukses', teks: `${berhasil} entri ${HASIL_AKSI[aksi]}.` });
+      ? { jenis: 'galat', teks: `${berhasil} ${HASIL_AKSI[aksi]}, ${gagal.length} gagal.${dihentikan}\n${gagal.join('\n')}` }
+      : { jenis: 'sukses', teks: `${berhasil} entri ${HASIL_AKSI[aksi]}.${dihentikan}` });
     setTerpilih(new Set());
     setSibukMassal(null);
     setMuatUlang(n => n + 1);
@@ -321,6 +327,7 @@ export function DaftarKonten({ jenis, menuMateri = false, saringAwal = SARING_AW
               <div className="flex flex-wrap items-center gap-2">
                 <b className="text-sm">{dipilih.length ? `${dipilih.length} dipilih` : 'Centang entri yang ingin diproses'}</b>
                 {dipilih.length ? <Button size="sm" variant="ghost" disabled={!!sibukMassal} onClick={() => setTerpilih(new Set())}>Batal pilih</Button> : null}
+                {sibukMassal ? <Button size="sm" variant="ghost" onClick={() => { hentikanMassal.current = true; }}>Hentikan sisanya</Button> : null}
               </div>
               <ul className="grid gap-1.5 sm:grid-cols-2">
                 {aksiTersedia.map(aksi => {
