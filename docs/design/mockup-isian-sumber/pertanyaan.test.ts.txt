@@ -1,6 +1,6 @@
 // Memeriksa janji rancangan dengan ribuan urutan klik acak: tidak pernah buntu, tiap orang punya tempat, tidak ada galat.
 import { expect, test } from 'vitest';
-import { penerimaHarta } from './hasil';
+import { hasilTiapHarta, penerimaHarta } from './hasil';
 import * as P from './pertanyaan';
 
 const acak = (benih: number) => () => { benih = (benih * 1103515245 + 12345) % 2147483648; return benih / 2147483648; };
@@ -91,4 +91,25 @@ test('istri kedua menikah lagi: nomor istri tidak tertukar', () => {
   const [dua, kedua] = isiOrang(satu, 'pasangan:PEWARIS', 'ISTRI', 'sesudah');
   const [tiga] = isiOrang(dua, `pasangan:${kedua}`, 'SUAMI', 'hidup');
   expect([pertama, kedua].map(id => P.nama(tiga.kasus, id))).toEqual(['Istri ke-1', 'Istri ke-2']);
+});
+
+test('tidak mendapat bagian: penghalangnya disebut sesuai engine', () => {
+  let isian = P.isianBaru('L', 'Ahmad');
+  const cari = (awalan: string) => P.daftarKartu(isian).flatMap(k => k.daftar).find(p => p.id.startsWith(awalan))!;
+  const tambah = (awalan: string, kunci: Parameters<typeof P.tambahOrang>[2]) => {
+    isian = P.tambahOrang(isian, cari(awalan), kunci);
+    const id = Object.keys(isian.kasus.graf.orang).at(-1)!;
+    isian = P.aturKeadaan(isian, cari(awalan), id, 'hidup');
+    return id;
+  };
+  isian = P.jawabAda(isian, cari('pasangan:'), false);
+  isian = P.jawabAda(isian, cari('anak:'), false);
+  for (const awalan of ['orangTua:', 'kakekNenek:']) for (const kunci of cari(awalan).kunci) {
+    isian = P.aturTetap(isian, cari(awalan), kunci, 'wafat');
+    isian = P.aturWaktu(isian, cari(awalan), Object.keys(isian.kasus.graf.orang).at(-1)!, 'sebelum');
+  }
+  const kandung = tambah('saudara:', 'SAUDARA_KANDUNG');
+  const sebapak = tambah('saudara:', 'SAUDARA_SEBAPAK');
+  expect(hasilTiapHarta(isian, kandung)[0]!.status).toBe('ya');
+  expect(hasilTiapHarta(isian, sebapak)[0]).toMatchObject({ status: 'tidak', sebab: `Terhalang ${P.nama(isian.kasus, kandung)}` });
 });

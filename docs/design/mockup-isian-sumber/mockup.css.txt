@@ -111,16 +111,52 @@ button.simpul:focus-visible{outline:3px solid #ffd76a;outline-offset:2px}
 .pilih-harta button{min-height:40px;padding:6px 14px;border:1px solid rgba(255,255,255,.6);border-radius:var(--radius-pill);background:none;color:#fff;font:500 14px var(--font-sans);cursor:pointer}
 .pilih-harta button[aria-checked=true]{background:#ffe08a;border-color:#ffe08a;color:#14211d;font-weight:600}
 .pilih-harta button:focus-visible{outline:3px solid #fff;outline-offset:2px}
-.daftar-ringkas{list-style:none;margin:4px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:10px 16px}
+.daftar-ringkas{list-style:none;margin:4px 0 0;padding:0}
+.daftar-ringkas li{display:grid;grid-template-columns:24px minmax(0,1fr) auto;gap:10px;align-items:center;padding:9px 0;border-top:1px solid var(--divider)}
+.daftar-ringkas li:first-child{border-top:0}
+.daftar-ringkas .lambang{width:24px;height:24px;font-size:12px;font-style:normal}
 .daftar-ringkas b{font-weight:600}
-.tooltip-orang{display:flex;flex-direction:column;gap:2px;width:max-content;max-width:min(280px,calc(100vw - 16px));padding:12px 14px;font-size:14px}
-.tooltip-orang>b{font-size:16px;font-weight:700}
-.tooltip-orang .keadaan,.tooltip-orang dt,.tooltip-orang small{color:rgba(255,255,255,.78);font-weight:400}
-.tooltip-orang dl{margin:8px 0 0;padding-top:8px;border-top:1px solid rgba(255,255,255,.25);display:flex;flex-direction:column;gap:4px}
-.tooltip-orang dl>div{display:grid;grid-template-columns:48px 1fr;gap:10px}
+.keadaan-orang{flex:none;font-size:14px;color:var(--ink-muted);text-align:end}
+.keadaan-orang:not(.k-hidup){padding:2px 10px;border-radius:var(--radius-pill);background:#e6e9e4;color:#33413b;font-weight:600}
+.keadaan-orang.k-wafatSesudah{background:#ffe9a8;color:#4a3600}
+.keadaan-orang.k-belumDiisi{padding:0;background:none;color:#8a3409}
+.sebab-kartu{margin:-6px 0 0}
+/* Kemajuan di bar bawah: satu ruas = satu pertanyaan. */
+.bar-bawah .alasan{flex:0 1 420px;max-width:none;display:grid;gap:4px;justify-items:end}
+.kemajuan{display:grid;gap:4px;width:100%}
+.kemajuan .satu{display:grid;grid-template-columns:minmax(0,96px) minmax(0,1fr) 62px;gap:10px;align-items:center;text-align:start;font-weight:500}
+.kemajuan b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--ink);font-weight:600}
+.kemajuan .satu>span:last-child{text-align:end;white-space:nowrap}
+.ruas{display:flex;gap:3px}
+.ruas i{flex:1;height:8px;border-radius:4px;background:#d3dacf}
+.ruas i.isi{background:var(--sukses)}
+.ruas i.kini{background:var(--aksen)}
+@media(prefers-reduced-motion:no-preference){.ruas i{transition:background .25s}}
+@media(max-width:560px){.bar-bawah .alasan{flex-basis:100%;justify-items:start}.kemajuan{width:100%}.kemajuan .satu:not(.kini){display:none}}
+/* Tooltip orang: keterangan berlabel, lalu satu blok per harta. */
+.tooltip-orang{display:grid;gap:12px;width:max-content;max-width:min(320px,calc(100vw - 16px));padding:16px;font-size:14px;line-height:1.4;font-weight:400}
+.tooltip-orang>b{font:600 18px/1.25 var(--font-display)}
+.tooltip-orang dl{margin:0;padding-top:12px;border-top:1px solid #3a4441;display:grid;gap:6px}
+.tooltip-orang dl>div{display:grid;grid-template-columns:70px 1fr;gap:14px}
+.tooltip-orang dt,.tiap-harta span,.kaki-tooltip{color:#c3cec8}
 .tooltip-orang dd{margin:0;font-weight:600}
-.tooltip-orang small{margin-top:6px;font-size:13px}
+.tooltip-orang dd span,.tiap-harta span span{color:inherit;display:inline}
+.tiap-harta{list-style:none;margin:0;padding:12px 0 0;border-top:1px solid #3a4441;display:grid;gap:12px}
+.tiap-harta li{display:grid;grid-template-columns:20px 1fr;gap:10px}
+.tiap-harta li div>*{display:block}
+.tiap-harta b{font-size:15px;font-weight:600}
+.tiap-harta i{box-sizing:border-box;width:20px;height:20px;margin-top:1px;border:1.5px solid #8f9b95;border-radius:50%;display:grid;place-items:center}
+.tiap-harta i.ya{background:#34d08c;border-color:#34d08c;color:#0a2326}
+.tiap-harta i.tidak::after{content:"";width:8px;height:2px;background:#c3cec8}
+.tiap-harta i.belum{padding:0;border-style:dashed;border-color:#ffb27a}
+.kaki-tooltip{margin:0;padding-top:10px;border-top:1px solid #3a4441;display:flex;gap:8px;align-items:center}
 .orang:not(.isi-terbuka) .judul-bernama,.orang:not(.isi-terbuka) .judul-bernama .judul{flex:1}
 .lembar-wizard .kerangka-utama{max-width:none}
 .lembar-wizard .kerangka-langkah:not(.tanpa-samping){grid-template-columns:minmax(0,1fr) minmax(280px,34%)}
 @media (max-width:900px){.lembar-wizard .kerangka-langkah:not(.tanpa-samping){grid-template-columns:minmax(0,1fr)}}
+/* "Ubah" di pojok judul, supaya baris orang memakai lebar penuh kartu. */
+.terjawab,.kartu-almarhum{position:relative}
+.isi:has(.daftar-ringkas)+.aksi-teks{position:absolute;top:6px;right:0}
+.kartu-almarhum .isi:has(.daftar-ringkas)+.aksi-teks{right:18px}
+.isi:has(.daftar-ringkas)>:first-child{padding-right:84px}
+@media(max-width:560px){.terjawab .daftar-ringkas,.kartu-almarhum .daftar-ringkas{margin-left:-36px}}

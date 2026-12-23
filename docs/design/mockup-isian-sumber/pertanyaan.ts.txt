@@ -119,37 +119,37 @@ export const pecahSebutan = (sebutan: string): [judul: string, keterangan: strin
   const batas = sebutan.indexOf(' dari ');
   return batas < 0 ? [sebutan, ''] : [sebutan.slice(0, batas), sebutan.slice(batas + 1)];
 };
-export interface Tampilan { judul: string; keterangan: string }
-/** Nama sebagai judul; hubungan dan keadaannya sebagai keterangan di bawahnya. `peran` = hubungan tanpa nama. */
-export function tampilkan(kasus: Kasus, id: IdOrang, peran = kapital(nama({ ...kasus, graf: ubahNama(kasus.graf, id, '') }, id))): Tampilan {
-  const bernama = kasus.graf.orang[id]!.nama;
+export interface Tampilan { judul: string; asal: string; keadaan: string; jenis: string; kelamin: 'L' | 'P' }
+/** Nama sebagai judul; hubungan sebagai `asal`, keadaan terpisah. `peran` = hubungan tanpa nama. */
+export function tampilkan(kasus: Kasus, id: IdOrang, peran = sebutPeran(kasus, id)): Tampilan {
+  const { nama: bernama, jenisKelamin } = kasus.graf.orang[id]!;
   const [judul, asal] = pecahSebutan(peran);
-  const keadaan = kasus.belumDiisi?.includes(id) ? 'belum diisi' : KEADAAN_RINGKAS[keadaanOrang(kasus, id)] ?? 'masih hidup';
-  return { judul: bernama || judul, keterangan: [bernama ? peran : asal, keadaan].filter(Boolean).join(', ') };
+  const jenis = kasus.belumDiisi?.includes(id) ? 'belumDiisi' : keadaanOrang(kasus, id);
+  return { judul: bernama || judul, asal: bernama ? peran : asal, jenis, keadaan: jenis === 'belumDiisi' ? 'belum diisi' : KEADAAN_RINGKAS[jenis] ?? 'masih hidup', kelamin: jenisKelamin };
 }
+const sebutPeran = (kasus: Kasus, id: IdOrang) => kapital(nama({ ...kasus, graf: ubahNama(kasus.graf, id, '') }, id));
 
-export interface Penjelasan extends Tampilan { baris: Array<[label: string, isi: string]>; catatan: string }
-/** Isi tooltip satu orang di pohon: siapa dia dan keadaannya, lalu keluarganya yang terhubung garis. */
-export function jelaskanOrang(kasus: Kasus, id: IdOrang): Penjelasan | null {
+export interface Penjelasan { judul: string; baris: Array<[label: string, isi: string]>; bisaDiubah: boolean; kurang: string | null }
+/** Keterangan satu orang di tooltip pohon: siapa dia, keadaannya, dan apa yang belum diisi. Hasil per harta: hasil.ts. */
+export function jelaskanOrang(isian: Isian, id: IdOrang): Penjelasan | null {
+  const { kasus } = isian;
   const { orang, idPewaris } = kasus.graf;
   const satu = orang[id];
   if (!satu) return null;
-  const sebut = (lain: IdOrang) => (lain === idPewaris ? nama(kasus, lain) : kapital(nama(kasus, lain)));
-  const tercatat = (lain: IdOrang | undefined) => (lain && !orang[lain]!.penghubung ? lain : undefined);
-  const ayah = tercatat(satu.idAyah);
-  const ibu = tercatat(satu.idIbu);
-  // Garis anak turun dari pewaris saja selama orang tua satunya belum diketahui; kunci ANAK_LK/ANAK_PR tidak melihatnya, jadi bagian mereka sama.
-  const belumDiketahui = ayah === idPewaris && !ibu ? 'Ibu' : ibu === idPewaris && !ayah ? 'Ayah' : null;
-  const keadaan = id === idPewaris ? 'Almarhum' : satu.penghubung ? 'Belum kamu isi'
-    : kasus.belumDiisi?.includes(id) ? 'Belum lengkap diisi' : JELAS_KEADAAN[keadaanOrang(kasus, id)]?.(nama(kasus, idPewaris)) ?? '';
-  const baris: Array<[string, string]> = [
-    ['Ayah', ayah ? sebut(ayah) : belumDiketahui === 'Ayah' ? 'belum diisi' : ''],
-    ['Ibu', ibu ? sebut(ibu) : belumDiketahui === 'Ibu' ? 'belum diisi' : ''],
-    [satu.jenisKelamin === 'L' ? 'Istri' : 'Suami', pasanganDari(kasus, id).map(sebut).join(', ')],
-    ['Anak', anakDari(kasus, id).map(sebut).join(', ')],
-  ];
-  return { judul: satu.nama || pecahSebutan(kapital(nama(kasus, id)))[0], keterangan: keadaan, baris: baris.filter(([, isi]) => isi),
-    catatan: belumDiketahui ? `${belumDiketahui}nya tidak memengaruhi harta ${nama(kasus, idPewaris)}.` : '' };
+  const pewaris = nama(kasus, idPewaris);
+  if (id === idPewaris) return { judul: kapital(pewaris), baris: [['Keadaan', 'Almarhum']], bisaDiubah: false, kurang: null };
+  const tempat = daftarKartu(isian).flatMap(kartu => kartu.daftar).find(p => p.orang.includes(id));
+  const [sebutan, asal] = pecahSebutan(sebutPeran(kasus, id));
+  // Kerabat langsung pewaris disebut "Ibu Ahmad"; yang lain sebutannya sudah menyebut lewat siapa.
+  const hubungan = [tempat?.milik === idPewaris ? `${sebutan.replace(/ ke-\d+$/, '')} ${pewaris}` : sebutan, asal].filter(Boolean).join(' ');
+  const kurang = satu.penghubung || !tempat ? null : kurangOrang(isian, id, tempat.milik);
+  const keadaan = satu.penghubung || (kurang && keadaanTerpilih(kasus, id) === null) ? 'Belum diisi' : JELAS_KEADAAN[keadaanOrang(kasus, id)]?.(pewaris) ?? '';
+  const tercatat = (lain: IdOrang | undefined) => !!lain && !orang[lain]!.penghubung;
+  // Kunci ANAK_LK/ANAK_PR tidak melihat orang tua satunya, jadi bagian mereka dari harta pewaris sama.
+  const orangTuaKosong = satu.idAyah === idPewaris && !tercatat(satu.idIbu) ? 'Ibu' : satu.idIbu === idPewaris && !tercatat(satu.idAyah) ? 'Ayah' : null;
+  const baris: Array<[string, string]> = [['Hubungan', hubungan], ['Keadaan', keadaan], ['Kurang', kurang ? kapital(kurang.replace(/^[^:?]+: /, '')) : ''],
+    [orangTuaKosong ?? '', orangTuaKosong ? `Belum diisi, tidak memengaruhi harta ${pewaris}` : '']];
+  return { judul: satu.nama || sebutan, baris: baris.filter(([, isi]) => isi), bisaDiubah: !!tempat, kurang };
 }
 
 /** "Belum tahu" tidak berarti "tanya semuanya": tiap kemungkinan dicoba ke engine. */

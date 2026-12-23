@@ -180,13 +180,11 @@ function BarisOrang({ isian, ubah, p, tandai, kunci, id, disorot, terbuka, saatB
   const [sebutanPendek, asal] = P.pecahSebutan(peran);
   const judul = orang?.nama || sebutanPendek;
   const hubungan = orang?.nama ? peran : asal;
-  // Baris yang terbuka sudah menunjukkan keadaannya lewat pilihan di bawahnya.
-  const keterangan = terbuka ? hubungan : [hubungan, lengkap ? P.tampilkan(kasus, id).keterangan.split(', ').at(-1) : 'belum diisi'].filter(Boolean).join(', ');
   return (
     <div className={`orang${terbuka ? ' isi-terbuka' : ''}${kurang ? ' kurang' : ''}${disorot ? ' sorot-baris' : ''}`} role="group" aria-label={siapa} tabIndex={-1} {...(id ? { id: `baris-${id}` } : {})} {...(kurang ? { 'aria-invalid': true } : {})}>
       <div className="kol-orang">
         <JudulBernama label={`Nama ${peran}`} minta={mintaNama} nilai={orang?.nama ?? ''} saatIsi={isiNama}>
-          <b><Sebutan teks={judul} /></b>{keterangan && <span className="peran">{keterangan}</span>}
+          <b><Sebutan teks={judul} /></b>{hubungan && <span className="peran"><Sebutan teks={hubungan} /></span>}
         </JudulBernama>
         {terbuka && <><Pilihan kelas="seg" label={`${siapa} masih hidup?`} pilihan={KEADAAN} terpilih={terpilih ?? undefined} saatPilih={nilai => pilih(nilai as 'hidup')} />
         {id && terpilih === 'wafat' && (
@@ -210,6 +208,8 @@ function BarisOrang({ isian, ubah, p, tandai, kunci, id, disorot, terbuka, saatB
         )}
         {kurang && <span className="salah">{kurang}</span>}</>}
       </div>
+      {/* Baris yang terbuka sudah menunjukkan keadaannya lewat pilihan di atas. */}
+      {!terbuka && <Keadaan {...(lengkap ? P.tampilkan(kasus, id) : { jenis: 'belumDiisi', keadaan: 'belum diisi' })} />}
       {!terbuka && <button type="button" className="aksi-teks buka-baris" aria-label={`${lengkap ? 'Ubah' : 'Isi'} ${siapa}`} onClick={saatBuka}>{lengkap ? 'Ubah' : 'Isi'}</button>}
       {terbuka && bisaHapus && <button type="button" className="aksi-teks hapus" aria-label={`Hapus ${siapa}`} onClick={() => ubah(P.hapusOrang(isian, p, id!), id)}>
         <Ikon nama="sampah" ukuran={15} />Hapus</button>}
@@ -232,12 +232,14 @@ export function JudulBernama({ label, minta, nilai, saatIsi, children }: { label
   );
 }
 
-/** "ke-1" tidak boleh terbelah di tanda hubungnya. */
-export const Sebutan = ({ teks }: { teks: string }) => <>{teks.split(/(ke-\d+)/).map((potong, nomor) => (nomor % 2 ? <span key={nomor} className="tak-terpotong">{potong}</span> : potong))}</>;
+/** "ke-1" dan "laki-laki" tidak boleh terbelah di tanda hubungnya. */
+export const Sebutan = ({ teks }: { teks: string }) => <>{teks.split(/(ke-\d+|laki-laki)/i).map((potong, nomor) => (nomor % 2 ? <span key={nomor} className="tak-terpotong">{potong}</span> : potong))}</>;
 
-const JudulOrang = ({ judul, keterangan }: P.Tampilan) => <span className="judul"><b><Sebutan teks={judul} /></b>{keterangan && <span className="peran">{keterangan}</span>}</span>;
-/** Tiap orang berdiri sendiri: nama di atas, hubungan dan keadaannya di bawah. */
-export const DaftarRingkas = ({ orang }: { orang: P.Tampilan[] }) => <ul className="daftar-ringkas">{orang.map((satu, nomor) => <li key={nomor}><JudulOrang {...satu} /></li>)}</ul>;
+const JudulOrang = ({ judul, asal }: P.Tampilan) => <span className="judul"><b><Sebutan teks={judul} /></b>{asal && <span className="peran"><Sebutan teks={asal} /></span>}</span>;
+const Keadaan = ({ jenis, keadaan }: Pick<P.Tampilan, 'jenis' | 'keadaan'>) => <span className={`keadaan-orang k-${jenis}`}>{keadaan}</span>;
+/** Satu orang satu baris: lambang, nama dan hubungannya, lalu keadaan rata kanan. */
+export const DaftarRingkas = ({ orang }: { orang: P.Tampilan[] }) => <ul className="daftar-ringkas">{orang.map((satu, nomor) => <li key={nomor}>
+  <i className={`lambang ${satu.kelamin}`} role="img" aria-label={satu.kelamin === 'L' ? 'laki-laki' : 'perempuan'}>{satu.kelamin}</i><JudulOrang {...satu} /><Keadaan {...satu} /></li>)}</ul>;
 
 export const BarisRingkas = ({ judul, isi, saatUbah, tingkat = 0 }: { judul: string; isi: ReactNode; saatUbah: () => void; tingkat?: number }) => (
   <li className={tingkat ? 'terjawab susulan' : 'terjawab'} style={{ '--tingkat': tingkat } as CSSProperties}>
