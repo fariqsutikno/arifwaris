@@ -4,7 +4,7 @@
 //   putusanUjian    : kebijakan Ujian — belumLengkap dihitung salah, semua kolom ditandai.
 // Murni, bigint, tanpa bahasa.
 
-import { barisDinilai, bacaBulat, isiSel } from './isian.js';
+import { barisDinilai, bacaBulat, isiSel, satukanIsianPerOrang } from './isian.js';
 import { terapkanEcf } from './ecf.js';
 import { pengaliHarusnya } from './pengali.js';
 import type { HasilKolom, HasilNilai, HasilSel, IsianTabel, Jangkar, KolomSoal, TabelSoal } from './model.js';
@@ -12,7 +12,8 @@ import type { HasilKolom, HasilNilai, HasilSel, IsianTabel, Jangkar, KolomSoal, 
 export const nilaiTabel = (tabel: TabelSoal, isian: IsianTabel, jangkar: Jangkar | null): HasilNilai =>
   putusanLatihan(nilaiSemuaKolom(tabel, isian, jangkar));
 
-export function nilaiSemuaKolom(tabel: TabelSoal, isian: IsianTabel, jangkar: Jangkar | null): HasilKolom[] {
+export function nilaiSemuaKolom(tabel: TabelSoal, kiriman: IsianTabel, jangkar: Jangkar | null): HasilKolom[] {
+  const isian = satukanIsianPerOrang(tabel, kiriman);
   const kolom = tabel.kolom.filter(kolom => !kolom.terkunci).map(kolom => nilaiKolom(tabel, kolom, isian, jangkar));
   const hasil = terapkanEcf(tabel, isian, jangkar, kolom);
   // B6 langkah 6: baris Pengali diperiksa paling akhir.

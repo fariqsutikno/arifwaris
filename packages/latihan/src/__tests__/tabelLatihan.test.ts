@@ -1,7 +1,7 @@
 import { describe, expect, test } from 'vitest';
 import { hitung, KONFIGURASI_BAWAAN, type GrafKeluarga, type InputEngine, type Orang } from '@waris/engine';
 import fc from 'fast-check';
-import { nilaiSemuaKolom, nilaiTabel, pilihJangkar, putusanLatihan, putusanUjian, susunTabelSoal, tambahAhliWaris, kasusBaru, keInputEngine, type IsianTabel, type TabelSoal } from '../index.js';
+import { nilaiSemuaKolom, nilaiTabel, pilihJangkar, putusanLatihan, putusanUjian, susunTabelSoal, tambahAhliWaris, kasusBaru, keInputEngine, calonJangkar, satukanIsianPerOrang, type IsianTabel, type TabelSoal } from '../index.js';
 
 const orang = (id: string, jenisKelamin: 'L' | 'P', lain: Partial<Orang> = {}): Orang => ({ id, jenisKelamin, statusHidup: 'hidup', agama: 'islam', ...lain });
 const masukan = (graf: GrafKeluarga): InputEngine => ({ graf, tirkah: { kotor: 0n, tajhiz: 0n, hutang: 0n, wasiat: 0n }, pembulatan: { satuan: 1n },
@@ -106,10 +106,10 @@ describe('ECF [KH]', () => {
     // Suami dipilih 1/4 (salah, kunci 1/2); selebihnya konsisten dengan pilihan itu: 3 + 2 + 8 = 13 > 12 → 'aul.
     const isian: IsianTabel = { kepala: { ashl: '12', akhir: '13' }, sel: {
       [suami]: { bagian: '1/4', ashl: '3', akhir: '3' }, [ibu]: { bagian: '1/6', ashl: '2', akhir: '2' },
-      [saudari1]: { bagian: '2/3', ashl: '8', akhir: '4' }, [saudari2]: { bagian: '2/3', akhir: '4' } } };
+      [saudari1]: { bagian: '2/3', ashl: '8', akhir: '8' }, [saudari2]: { bagian: '2/3' } } };
     const hasil = nilaiSemuaKolom(tabel, isian, null);
     expect(sel(hasil, 'ashl').find(s => s.idBaris === suami)).toMatchObject({ benar: false, benarEcf: true });
-    expect(sel(hasil, 'akhir').filter(s => s.idBaris !== 'kepala').map(s => [s.benar, s.benarEcf])).toEqual([[false, true], [false, true], [false, true], [false, true]]);
+    expect(sel(hasil, 'akhir').filter(s => s.idBaris !== 'kepala').map(s => [s.benar, s.benarEcf])).toEqual([[false, true], [false, true], [false, true]]);
   });
 
   test('properti: isian = kunci → benar dan benarEcf di semua sel, untuk himpunan ahli waris acak', () => {
@@ -242,5 +242,35 @@ describe('pilihJangkar', () => {
 
   test('tanpa calon → null', () => {
     expect(pilihJangkar({ kolom: [], baris: [] }, () => 0.5)).toBeNull();
+  });
+});
+
+// T110: H-17 (minbariyyah, 'aul 24 → 27): "Asal masalah akhir" dua anak perempuan satu sel bersama.
+describe("asal masalah akhir sel bersama pada 'aul (T110)", () => {
+  let kasus = kasusBaru('L', 'latihan');
+  for (const kunci of ['ISTRI', 'AYAH', 'IBU', 'ANAK_PR', 'ANAK_PR'] as const) kasus = { ...kasus, graf: tambahAhliWaris(kasus.graf, kasus.graf.idPewaris, kunci) };
+  const tabel = tabelDari(keInputEngine(kasus).graf);
+  const [pertama, kedua] = tabel.baris.filter(baris => baris.kelompok.akhir !== undefined);
+  const perOrang = (): IsianTabel => {
+    const isian = isianKunci(tabel);
+    isian.sel[pertama!.id]!.akhir = '8';
+    isian.sel[kedua!.id]!.akhir = '8';
+    return isian;
+  };
+
+  test('kunci = angka kelompok (16), sel dinilai sekali, dan tidak jadi jangkar', () => {
+    expect([pertama!.kunci.akhir, kedua!.kunci.akhir]).toEqual(['16', '16']);
+    expect(sel(nilaiSemuaKolom(tabel, isianKunci(tabel), null), 'akhir')).toHaveLength(5);
+    expect(nilaiTabel(tabel, isianKunci(tabel), null).jenis).toBe('benar');
+    expect(calonJangkar(tabel).some(calon => calon.idKolom === 'akhir' && calon.idBaris === pertama!.id)).toBe(false);
+  });
+
+  test('jawaban lama per orang tetap benar, dan penyatuan aman diulang', () => {
+    expect(nilaiTabel(tabel, perOrang(), null).jenis).toBe('benar');
+    const disatukan = satukanIsianPerOrang(tabel, perOrang());
+    expect(disatukan.sel[pertama!.id]!.akhir).toBe('16');
+    expect(disatukan.sel[kedua!.id]!.akhir).toBeUndefined();
+    expect(satukanIsianPerOrang(tabel, disatukan)).toBe(disatukan);
+    expect(satukanIsianPerOrang(tabel, isianKunci(tabel)).sel[pertama!.id]!.akhir).toBe('16');
   });
 });

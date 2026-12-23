@@ -87,7 +87,10 @@ function ecfAsalMasalahAkhir(tabel: TabelSoal, ashl: KolomSoal, akhir: KolomSoal
   const kunciSaham = (baris: BarisSoal) => BigInt(baris.kunci[ashl.id]!);
   const anggota = (baris: BarisSoal) => tabel.baris.filter(lain => lain.kunci[akhir.id] !== undefined
     && (baris.kelompok[ashl.id] === undefined ? lain.id === baris.id : lain.kelompok[ashl.id] === baris.kelompok[ashl.id]));
-  const kunciAkhirKelompok = (baris: BarisSoal) => anggota(baris).reduce((jumlah, lain) => jumlah + BigInt(lain.kunci[akhir.id]!), 0n);
+  // Sel bersama sudah memuat angka kelompok; per orang dijumlahkan.
+  const bersama = (baris: BarisSoal) => baris.kelompok[akhir.id] !== undefined;
+  const kunciAkhirKelompok = (baris: BarisSoal) => (bersama(baris) ? BigInt(baris.kunci[akhir.id]!)
+    : anggota(baris).reduce((jumlah, lain) => jumlah + BigInt(lain.kunci[akhir.id]!), 0n));
 
   // Mode dari kunci: Σ kunci saham vs kepala kunci; peserta radd = kelompok yang bagiannya berubah antara dua kolom.
   const jumlahKunci = kelompok.reduce((jumlah, baris) => jumlah + kunciSaham(baris), 0n);
@@ -112,7 +115,7 @@ function ecfAsalMasalahAkhir(tabel: TabelSoal, ashl: KolomSoal, akhir: KolomSoal
   const peta: PetaEcf = new Map();
   kelompok.forEach((baris, i) => {
     const total = kunciAkhirKelompok(baris);
-    for (const orang of anggota(baris)) {
+    for (const orang of bersama(baris) ? [baris] : anggota(baris)) {
       const harapan = kali(bagianKelompok[i]!, pecahan(BigInt(orang.kunci[akhir.id]!), total));
       const isi = bacaBulat(isiSel(orang, akhir, isian, jangkar));
       peta.set(orang.id, jangkar?.idBaris === orang.id && jangkar.idKolom === akhir.id ? true

@@ -18,7 +18,7 @@ import { jenisDari } from '../checklist';
 import { bacaTanggaSoal, simpanTanggaSoal } from '../bantuanSoal';
 import { bacaIsianSoal, hapusIsianSoal, hitungTerisi, simpanIsianSoal } from '../isianSoal';
 import { LABEL_SEHARI } from '../konten/ahliWaris';
-import { ID_BARIS_MAUQUF, INDEKS_KONTRAS, nilaiSemuaKolom, petunjukKolom, PILIHAN_BAGIAN, putusanLatihan, type BarisSoal, type HasilNilai, type IsianTabel, type Jangkar, type KolomSoal, type KonteksPetunjuk, type ModeSoal, type PercobaanTabel, type TabelSoal } from '@waris/latihan';
+import { ID_BARIS_MAUQUF, INDEKS_KONTRAS, nilaiSemuaKolom, petunjukKolom, satukanIsianPerOrang, PILIHAN_BAGIAN, putusanLatihan, type BarisSoal, type HasilNilai, type IsianTabel, type Jangkar, type KolomSoal, type KonteksPetunjuk, type ModeSoal, type PercobaanTabel, type TabelSoal } from '@waris/latihan';
 
 // Id kolom tabel soal biasa (packages/latihan/src/tabel/susunBiasa.ts).
 const ID_KOLOM_BAGIAN = 'bagian';
@@ -101,7 +101,7 @@ const labelUntuk = (kolom: KolomSoal, nilai: string): string => (kolom.idJudul =
 
 export function TabelLatihan({ tabel, mode, jangkar, saatPercobaan, terbuka, bantuan, terkunci = false, namaDari = id => id, tanpaCara = false, kodeSoal, revisiSoal, saatKosongkan }: Props) {
   const judul = (kolom: KolomSoal) => judulKolomDari(kolom, namaDari);
-  const [isian, setIsian] = useState<IsianTabel>(() => (kodeSoal && bacaIsianSoal(kodeSoal, revisiSoal)?.isian) || { kepala: {}, sel: {} });
+  const [isian, setIsian] = useState<IsianTabel>(() => satukanIsianPerOrang(tabel, (kodeSoal && bacaIsianSoal(kodeSoal, revisiSoal)?.isian) || { kepala: {}, sel: {} }));
   const isianAwal = useRef(isian);
   const [hasil, setHasil] = useState<HasilNilai | null>(null);
   // LAT-007: umpan menunjuk kolom salah pertama saja, tapi menyebut berapa kolom lain yang juga belum tepat (tanpa menamainya).
