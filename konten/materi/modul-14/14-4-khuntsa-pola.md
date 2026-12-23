@@ -131,6 +131,7 @@ Buka contoh berikut untuk mengikuti penerapan kaidah pada satu susunan keluarga.
 
 ```kasus-berkas
 judul: Contoh penerapan Syafi’i
+cerita: Contoh ini sama dengan pelajaran 14-3; kali ini perhatikan langkah yang dibahas di pelajaran ini.
 berkas: 14-khuntsa-x1-syf.waris.json
 harapan: lihat berkas
 ```

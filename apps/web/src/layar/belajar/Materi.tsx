@@ -13,6 +13,10 @@ import { Pohon } from '../../hasil/Pohon';
 import { PratinjauPohon } from '../../hasil/PratinjauPohon';
 import { PenyediaSorot } from '../../hasil/sorot';
 import { ringkas } from '../../hasil/ringkasan';
+import { TabelKemungkinan, TabelPerHarta, TabelSkenarioGharqa } from '../../hasil/Ditahan';
+import { TabelMunasakhatKitab } from '../../hasil/Munasakhat';
+import { rantaiMunasakhat } from '../../hasil/munasakhat';
+import { lengkapiPenerimaMunasakhat } from '../../hasil/penerimaMunasakhat';
 import { jalankan, type HasilOk, kasusDariSoal } from '@waris/latihan';
 import type { Kasus } from '../../kasus';
 import { catatAktivitas } from '../../preferensi';
@@ -252,16 +256,29 @@ export function BlokMateri({ blok, contoh, kasusSekarang, saatCoba, nomor, soal,
   }
 }
 
-/** Angka hasil contoh berkas ditulis di halaman (BLJ-028); dihitung engine, jadi tak bisa menyimpang dari Lab. Kasus yang bukan hitungan biasa hanya ditautkan. */
+/**
+ * Angka hasil contoh berkas ditulis di halaman (BLJ-028); dihitung engine, jadi tak bisa menyimpang dari Lab. Bentuk tabel sama dengan layar
+ * Hasil (T101c, KB 12.3, 13.0, 13d.2): munasakhat = tabel mas'alah tiap mayit + jami'ah; taqdir = bagian pasti + ditahan;
+ * gharqa = satu tabel per harta, atau per kemungkinan urutan bila ditahan.
+ */
 function AngkaContohBerkas({ berkas }: { berkas: string }) {
   const kasus = useMemo(() => { try { return bacaKasusMateri(berkas); } catch { return undefined; } }, [berkas]);
   const tampil = useMemo(() => (kasus ? jalankan(kasus) : undefined), [kasus]);
-  if (!kasus || !tampil || tampil.jenis !== 'biasa' || tampil.hasil.status !== 'OK') return null;
-  return (
-    <div className="wadah-tabel">
-      <TabelFaraidh sedangMenebak={false} hasil={tampil.hasil as HasilOk} ringkasan={ringkas(kasus, tampil)} sembunyiNominal={false} saatPilih={() => {}} ringkasKolomPerOrang />
-    </div>
-  );
+  const ringkasan = useMemo(() => {
+    if (!kasus || !tampil) return undefined;
+    try { return ringkas(kasus, tampil); } catch { return undefined; }
+  }, [kasus, tampil]);
+  if (!kasus || !tampil || !ringkasan) return null;
+  const umum = { graf: kasus.graf, ringkasan, sembunyiNominal: false, saatPilih: () => {} };
+  const tabel = tampil.jenis === 'biasa' && tampil.hasil.status === 'OK'
+    ? <TabelFaraidh sedangMenebak={false} hasil={tampil.hasil as HasilOk} ringkasan={ringkasan} sembunyiNominal={false} saatPilih={() => {}} ringkasKolomPerOrang />
+    : tampil.jenis === 'munasakhat' && tampil.hasil.status === 'OK'
+      ? <TabelMunasakhatKitab {...umum} ringkasan={lengkapiPenerimaMunasakhat(ringkasan, kasus.graf, tampil.hasil)}
+        rantai={rantaiMunasakhat(tampil.hasil, ringkasan.tirkah.bersih, kasus.satuanPembulatan)} nominal={tampil.hasil.nominal} />
+      : ringkasan.taqdir ? <TabelKemungkinan {...umum} />
+        : ringkasan.gharqa?.skenario ? <TabelSkenarioGharqa {...umum} />
+          : ringkasan.gharqa ? <TabelPerHarta {...umum} daftarHarta={ringkasan.gharqa.harta} /> : null;
+  return tabel && <div className="wadah-tabel">{tabel}</div>;
 }
 
 const TINGGI_POHON_CONTOH = 220;

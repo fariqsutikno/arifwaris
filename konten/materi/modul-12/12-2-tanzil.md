@@ -103,6 +103,7 @@ Buka contoh berikut untuk mengikuti penerapan kaidah pada satu susunan keluarga.
 
 ```kasus-berkas
 judul: Contoh penerapan Syafi’i
+cerita: Contoh ini sama dengan pelajaran 12-1; kali ini perhatikan langkah yang dibahas di pelajaran ini.
 berkas: 12-arham-khalah-ammah.waris.json
 harapan: lihat berkas
 ```
