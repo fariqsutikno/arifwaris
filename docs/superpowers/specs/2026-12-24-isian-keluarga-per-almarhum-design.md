@@ -1,6 +1,6 @@
 # Rancangan: isian keluarga, satu kartu per almarhum
 
-Tanggal: 2026-12-24. Status: **menunggu persetujuan pemilik**. Belum ada kode aplikasi yang diubah.
+Tanggal: 2026-12-24. Status: **disetujui pemilik 2026-12-24**. Rencana: `docs/superpowers/plans/2026-12-24-isian-keluarga-per-almarhum.md`. Belum ada kode aplikasi yang diubah.
 
 | Acuan | Berkas |
 |---|---|
@@ -144,11 +144,12 @@ Keluarga tanpa kerabat yang hidup boleh lanjut: "Belum ada kerabat yang masih hi
 
 ### 5.2 Perubahan engine
 
-- **Penyebab wafat per almarhum (B1, B1b).** Pembunuh terhalang hanya dari yang dibunuhnya [R02-8]. `InputMunasakhat` menerima
-  `penyebabWafat`; `grafPada` memasang tanda itu hanya untuk almarhum yang sedang dihitung. `hitungGharqa` dan `hitungTaqdir` ikut
-  meneruskannya, karena keduanya memanggil hitungan yang sama. Kasus satu almarhum tidak berubah.
+- **Penyebab wafat per almarhum (B1, B1b).** Pembunuh terhalang hanya dari yang dibunuhnya [R02-8]. `InputEngine` menerima
+  `penyebabWafat`, dan tanda pada orangnya dihapus. Munasakhat, gharqa, dan taqdir otomatis ikut, karena ketiganya memakai masukan yang sama. Kasus satu almarhum tidak berubah.
 - **Wafat bersamaan di tengah rantai [Pemilik: dikerjakan].** Untuk "bersamaan" dan "tidak ada yang tahu", engine sudah bisa [R12-6].
-  Yang menahan hanya format kasus dan `alasanTidakDidukung` di web; keduanya diganti. Patokannya MG1 dan MG3–MG6 di KB 16.
+  Yang menahan hanya format kasus dan `alasanTidakDidukung` di web; keduanya diganti. Patokannya MG1, MG3, MG4, dan MG6 di KB 16.
+- **Almarhum pertama wafat bersamaan orang lain, lalu ada yang wafat sesudahnya (MG5).** Ditemukan saat menyusun rencana: engine belum bisa,
+  padahal angkanya sudah ada di KB 16. Ikut dikerjakan. Menurut [HNB] tilad–tharif, atau bila ada janin, orang hilang, atau khuntsa (MG7): "belum bisa dihitung".
 - **Pengecualian: "pernah tahu, lalu lupa" (MG2).** Menurut [SYF] hartanya ditahan sampai ingat atau berdamai [R13-10], dan engine belum
   bisa menghitungnya di tengah rantai. Untuk almarhum pertama, pilihan ini tetap ada di langkah Periksa. Untuk almarhum berikutnya, pilihannya
   tetap tampil dengan alasan "belum bisa dihitung", bukan diam-diam ditolak **[Usulan]**.
@@ -211,6 +212,9 @@ menyebut jumlah orangnya, dan "ada yang belum lengkap" bila perlu.
 
 Pada 143 orang, membuka satu kelompok semula makan 6,5 detik; sekarang 0,4 detik di laptop. Sebabnya, peran seluruh keluarga dihitung ulang
 untuk menyebut tiap orang. Perbaikannya satu simpanan per graf di `packages/latihan/src/grafAhliWaris.ts`, dan ikut dibawa ke aplikasi.
+
+**Batas jumlah orang:** aplikasi sekarang menolak membuka kasus berisi lebih dari 100 orang, padahal masih bisa menyimpannya. Batasnya dinaikkan
+menjadi 200 dan ditulis alasannya saat menambah orang.
 
 **Batas yang masih ada:** menyusun ulang daftar pertanyaan sesudah satu jawaban makan ±0,1 detik pada 26 orang, ±0,2 detik pada 54, dan
 ±1,4 detik pada 143. Target penerapan: di bawah 0,15 detik sampai 30 orang, dan di bawah 0,5 detik sampai 90 orang.
