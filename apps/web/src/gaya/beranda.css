@@ -1,4 +1,4 @@
-/* Beranda gaya Logivo: latar sage, bingkai krem, hero gelap berisi contoh hitungan hidup, ubin status berukuran beda-beda.
+/* Beranda gaya Logivo: latar sage, bingkai krem, hero gelap berisi contoh hitungan hidup, baris Lanjutkan dan lembar FAQ.
    Hero dan bingkai sama dengan Hasil (komponen.css, "Hasil v5"); nav menyatu dengan hero lewat body.layar-beranda.
    Gerak hanya transform/opacity dan hormati prefers-reduced-motion (blok paling bawah). */
 /* Full-bleed: hero dan ubin selebar layar, isi dibatasi --sisi (lebar isi maks 1320px). */
@@ -14,9 +14,8 @@ body{background:var(--krem)} /* bawaan semua halaman; Hasil mengatur sendiri */
 .hero-beranda::before{inset:0;border-radius:0;filter:none;background:radial-gradient(520px circle at var(--mx,72%) var(--my,58%),rgba(255,150,40,.5),transparent 70%)}
 .hero-beranda::after{width:460px;height:300px;left:-90px;top:-80px;background:radial-gradient(closest-side,rgba(60,210,170,.38),transparent);animation:melayang 20s ease-in-out infinite alternate-reverse}
 .sapa-beranda{display:flex;flex-direction:column;align-items:flex-start;gap:20px;min-width:0}
-.hero-beranda h1{margin:0;font:500 var(--h1-sapaan)/1.04 var(--font-display);letter-spacing:-.03em;text-wrap:balance;animation:naik .7s cubic-bezier(.2,.7,.2,1) both}
-.hero-beranda .lead{max-width:42ch;margin:0;font-size:18px;color:rgba(255,255,255,.9);animation:naik .7s .12s cubic-bezier(.2,.7,.2,1) both}
-.hero-beranda .aksi-hero{animation:naik .7s .24s cubic-bezier(.2,.7,.2,1) both}
+.hero-beranda h1{margin:0;font:500 var(--h1-sapaan)/1.04 var(--font-display);letter-spacing:-.03em;text-wrap:balance}
+.hero-beranda .lead{max-width:42ch;margin:0;font-size:18px;color:rgba(255,255,255,.9)}
 /* kata terakhir judul: sorot hangat yang tergambar dari kiri */
 .tekanan{position:relative;display:inline-block;white-space:nowrap}
 .tekanan::after{content:"";position:absolute;inset-inline:-.04em;bottom:.04em;height:.2em;z-index:-1;border-radius:var(--radius-pill);background:var(--aksen);opacity:.85;transform:scaleX(0);transform-origin:left;animation:gambar .8s .7s cubic-bezier(.3,.8,.2,1) forwards}
@@ -31,7 +30,7 @@ body{background:var(--krem)} /* bawaan semua halaman; Hasil mengatur sendiri */
 .pil-terang:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
 
 /* contoh hidup */
-.contoh-hidup{display:flex;flex-direction:column;gap:10px;animation:naik .8s .18s cubic-bezier(.2,.7,.2,1) both}
+.contoh-hidup{display:flex;flex-direction:column;gap:10px}
 .pilih-contoh{display:flex;flex-wrap:wrap;gap:2px;padding:3px;border-radius:var(--radius-pill);background:rgba(255,255,255,.14);align-self:flex-start}
 .pilih-contoh button{min-height:40px;padding:0 16px;border:0;border-radius:var(--radius-pill);background:transparent;color:var(--putih);font:600 14px var(--font-sans);cursor:pointer;transition:background .25s,color .25s}
 .pilih-contoh button:hover{background:rgba(255,255,255,.16)}
@@ -84,36 +83,38 @@ a.ubin:hover .panah-bulat{transform:rotate(-45deg) scale(1.08);background:var(--
 .ubin>svg.ikon{position:absolute;inset-inline-end:-18px;bottom:-22px;opacity:.1;stroke-width:1.4;pointer-events:none;transform:rotate(-8deg);transition:transform .5s cubic-bezier(.2,.7,.2,1),opacity .3s}
 a.ubin:hover>svg.ikon{transform:rotate(0) scale(1.08);opacity:.16}
 
-.ubin-kasus{grid-column:span 7;color:var(--putih);border-color:transparent;
-  background:radial-gradient(420px 260px at 85% 110%,rgba(255,150,40,.5),transparent 70%),radial-gradient(360px 220px at 0% 0%,rgba(60,210,170,.3),transparent 70%),var(--gradien-hero)}
-.ubin-kasus::before{background:radial-gradient(300px circle at var(--px,50%) var(--py,0%),rgba(255,170,80,.4),transparent 70%)}
-.ubin-kasus .label-langkah,.ubin-kasus .keterangan{color:rgba(255,255,255,.8)}
-.ubin-kasus .judul-ubin{max-width:80%;font-size:clamp(26px,2.8vw,38px)}
-.ubin-kasus .panah-bulat{background:var(--putih);color:var(--primary)}
-.ubin-kasus>svg.ikon{opacity:.08}
-.ubin-belajar{grid-column:span 5;flex-direction:row;align-items:center;gap:22px;border-color:transparent;background:radial-gradient(260px 200px at 100% 0%,rgba(255,255,255,.6),transparent 70%),linear-gradient(135deg,var(--lime),var(--lime-akhir))}
-.isi-ubin{display:flex;flex-direction:column;gap:8px;flex:1;align-self:stretch;min-width:0;padding-top:34px}
-.ubin-latihan{grid-column:span 4;border-color:transparent;background:radial-gradient(240px 180px at 100% 0%,rgba(255,255,255,.6),transparent 70%),linear-gradient(135deg,var(--sun),var(--sun-akhir))}
-.ubin-belajar .label-langkah,.ubin-belajar .keterangan,.ubin-latihan .label-langkah,.ubin-latihan .keterangan{color:var(--ink-muted);color:color-mix(in srgb,var(--ink) 74%,transparent)}
-.ubin-latihan .judul-ubin{max-width:80%}
-.ubin-latihan .bar-progres{height:10px;background:rgba(255,255,255,.75)}
-.ubin-latihan .bar-progres>span{background:var(--aksen);transform-origin:left;animation:isi-bar 1s .9s cubic-bezier(.3,.8,.2,1) both}
-.ubin-soal-terputus{grid-column:span 5;align-items:flex-start;font:inherit;text-align:start;cursor:pointer}
-button.ubin-soal-terputus:hover{transform:translateY(-4px);box-shadow:var(--shadow-dialog)}
-.ubin-tanya{grid-column:span 8;background:var(--surface-raised)}
-.ubin-tanya::before{display:none}
-.cincin-beranda{flex:none;width:132px;height:132px;overflow:visible}
-.cincin-beranda .cincin-latar{stroke:rgba(255,255,255,.7);stroke-width:10}
-.cincin-beranda .cincin-isi{stroke:var(--ink);stroke-width:10;stroke-dasharray:var(--panjang);stroke-dashoffset:var(--sisa);animation:isi-cincin 1.2s .8s cubic-bezier(.3,.8,.2,1) both}
-.persen-cincin{font:700 22px var(--font-display);fill:var(--ink)}
-.daftar-tanya{display:flex;flex-direction:column}
-.daftar-tanya li+li{border-top:1px solid var(--divider)}
-.baris-tanya{display:flex;align-items:center;gap:14px;padding:14px 4px;color:var(--ink);text-decoration:none;transition:padding-inline-start .25s}
-.baris-tanya:hover{padding-inline-start:12px}
-.baris-tanya:focus-visible{outline:3px solid var(--focus);outline-offset:-3px;border-radius:var(--radius-sm)}
-.baris-tanya b{font:600 18px/1.4 var(--font-sans)}
-.nomor-tanya{flex:none;width:32px;height:32px;display:grid;place-items:center;border-radius:50%;background:var(--aksen-soft);color:var(--aksen-tua);font:700 14px var(--font-display)}
-.ubin-tanya>a.aksi-status{align-self:flex-start;text-decoration:underline;text-decoration-color:var(--outline);text-underline-offset:3px}
+
+/* Beranda: tiga kartu Lanjutkan (yang pertama gelap) */
+.br-bagian{grid-column:1/-1;min-width:0;display:flex;flex-direction:column;gap:14px}
+.br-bagian .judul-bagian{margin:6px 4px 0}
+.br-kepala{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:4px 16px}
+.br-lanjut{display:grid;grid-template-columns:1.25fr 1fr 1fr;gap:16px}
+.br-kartu{display:flex;flex-direction:column;align-items:flex-start;gap:6px;min-width:0;min-height:176px;padding:22px;border:0;border-radius:var(--radius-lg);color:var(--ink);font:inherit;text-align:start;text-decoration:none;cursor:pointer;transition:transform .2s,box-shadow .2s}
+.br-kartu:first-child{color:var(--putih);background:radial-gradient(360px 220px at 90% 110%,rgba(255,150,40,.5),transparent 70%),var(--gradien-hero)}
+.br-kartu:nth-child(2){background:var(--mint)}
+.br-kartu:nth-child(3){background:var(--sun)}
+.br-kartu:hover{transform:translateY(-3px);box-shadow:var(--shadow-dialog)}
+.br-kartu:focus-visible{outline:3px solid var(--focus);outline-offset:3px}
+.br-kartu b{font:600 20px/1.3 var(--font-display);text-wrap:balance}
+.br-kartu small{font-size:14px;line-height:1.5}
+.br-aksi{margin-top:auto;padding-top:10px;font-weight:600}
+
+/* lembar berisi baris yang bisa ditekan (FAQ di Beranda, modul dan soal di Belajar) */
+.br-lembar{overflow:hidden;border:1px solid var(--divider);border-radius:var(--radius-lg);background:var(--surface-raised)}
+.br-lembar>*+*{border-top:1px solid var(--divider)}
+.br-baris{display:flex;align-items:center;gap:14px;min-height:68px;padding:12px 20px;color:var(--ink);text-decoration:none;cursor:pointer}
+.br-baris:hover{background:var(--surface)}
+.br-baris:focus-visible{outline:3px solid var(--focus);outline-offset:-3px}
+.br-baris>svg{flex:none;color:var(--ink-muted)}
+.br-isi{flex:1;min-width:0;display:flex;flex-direction:column}
+.br-isi b{font-weight:600;line-height:1.4}
+.br-isi small{font-size:14px;color:var(--ink-muted)}
+.br-bulat{flex:none;display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:var(--surface-sunken);font:600 14px var(--font-display)}
+
+.br-tentang{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 32px;margin:22px var(--sisi) 0;padding-top:20px;border-top:1px solid var(--divider)}
+.br-tentang p{margin:0;max-width:62ch}
+/* Beranda langsung tampil: tanpa animasi masuk (halaman lain yang memakai kerangka ini tidak diubah). */
+.br-halaman :is(.sapa-hp,.kartu-streak){animation:none}
 
 /* cari tahu: tautan polos, bukan kotak */
 .cari-tahu{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;gap:6px 26px;padding:14px 8px 4px}
@@ -121,13 +122,11 @@ button.ubin-soal-terputus:hover{transform:translateY(-4px);box-shadow:var(--shad
 .tautan-cari{display:inline-flex;align-items:center;gap:8px;min-height:44px;color:var(--ink);font:600 16px var(--font-sans);text-decoration:underline;text-decoration-color:var(--outline);text-underline-offset:4px}
 .tautan-cari:hover{text-decoration-color:currentColor}
 .tautan-cari:focus-visible{outline:3px solid var(--focus);outline-offset:2px;border-radius:var(--radius-sm)}
-.halaman-beranda .tentang-tim{margin:22px var(--sisi) 0}
 
 @keyframes naik{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
 @keyframes ganti-contoh{from{opacity:0;transform:translateY(10px) scale(.985)}to{opacity:1;transform:none}}
 @keyframes gambar{to{transform:scaleX(1)}}
 @keyframes melayang{from{transform:translate(0,0)}to{transform:translate(-60px,40px)}}
-@keyframes isi-cincin{from{stroke-dashoffset:var(--panjang)}}
 @keyframes isi-bar{from{transform:scaleX(0)}}
 
 @media (min-width:901px){
@@ -137,7 +136,8 @@ button.ubin-soal-terputus:hover{transform:translateY(-4px);box-shadow:var(--shad
 @media (max-width:900px){
   .halaman-beranda{--sisi:16px}
   .hero-beranda{grid-template-columns:1fr;gap:26px;padding-block:88px 28px}
-  .ubin-kasus,.ubin-belajar,.ubin-latihan,.ubin-soal-terputus,.ubin-tanya{grid-column:1/-1}
+  .br-lanjut{grid-template-columns:1fr 1fr}
+  .br-kartu:first-child{grid-column:1/-1;min-height:140px}
   .ubin{min-height:0}
 }
 @media (max-width:560px){
@@ -148,19 +148,19 @@ button.ubin-soal-terputus:hover{transform:translateY(-4px);box-shadow:var(--shad
   .ringkasan-contoh{padding:6px 2px 2px;background:none;border:0}
   .aksi-contoh .pil-terang{width:100%;justify-content:center}
   .ubin{padding:20px}
-  .isi-ubin{padding-top:0}
-  .ubin-kasus .judul-ubin,.ubin-latihan .judul-ubin{max-width:calc(100% - 56px)}
-  .ubin-belajar{flex-direction:column;align-items:flex-start}
+  .br-lanjut{grid-template-columns:1fr}
+  .br-kartu,.br-kartu:first-child{min-height:132px}
+  .br-baris{padding:12px 16px}
   .pilih-contoh{flex-wrap:nowrap;max-width:100%;overflow-x:auto;scrollbar-width:none}
   .pilih-contoh button{flex:none}
   .pilih-contoh{-webkit-mask-image:linear-gradient(90deg,#000 88%,transparent);mask-image:linear-gradient(90deg,#000 88%,transparent)}
 }
 @media (prefers-reduced-motion:reduce){
   .hero-beranda::after{animation:none}
-  .hero-beranda h1,.hero-beranda .lead,.hero-beranda .aksi-hero,.contoh-hidup,.panggung-contoh,.ubin,.cincin-beranda .cincin-isi,.ubin-latihan .bar-progres>span{animation:none}
+  .panggung-contoh,.ubin{animation:none}
   .tekanan::after{animation:none;transform:none}
   .pita-bagian span,.ringkasan-contoh{animation:none}
   .tautan-lanjut:hover .panah-kecil{transform:none}
-  a.ubin:hover,.pil-terang:hover{transform:none}
+  a.ubin:hover,.pil-terang:hover,.br-kartu:hover{transform:none}
   a.ubin:hover .panah-bulat,a.ubin:hover>svg.ikon{transform:none}
 }

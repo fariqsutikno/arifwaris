@@ -1,87 +1,74 @@
-/* Beranda Belajar gaya Logivo: memakai kerangka Beranda (hero gelap, kisi ubin, tautan cari tahu) dari beranda.css.
-   Di sini hanya yang khas Belajar: panel lanjutkan di hero, ubin modul berwarna, ubin latihan. */
+/* Beranda Belajar gaya Logivo: memakai kerangka Beranda (hero gelap, lembar baris, tautan cari tahu) dari beranda.css.
+   Di sini hanya yang khas Belajar: kartu lanjutkan di hero, empat tahap modul, jejak di bawah.
+   .hero-pusat dan .kartu-lanjut-hero juga dipakai Lab. */
 
 .hero-pusat{grid-template-columns:minmax(0,1fr) minmax(0,.85fr)}
 .sapa-pusat{display:flex;flex-direction:column;align-items:flex-start;gap:20px;min-width:0}
-.panel-lanjut{display:flex;align-items:center;gap:22px;padding:22px;border-radius:var(--radius-lg);background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.16);backdrop-filter:blur(10px);animation:naik .8s .18s cubic-bezier(.2,.7,.2,1) both}
-.hero-pusat .cincin-progres svg{width:132px;height:132px}
-.hero-pusat .cincin-latar{stroke:rgba(255,255,255,.2);stroke-width:9}
-.hero-pusat .cincin-isi{stroke:var(--putih);stroke-width:9;stroke-dasharray:var(--panjang);stroke-dashoffset:var(--sisa);animation:isi-cincin 1.2s .5s cubic-bezier(.3,.8,.2,1) both}
-.hero-pusat .cincin-progres figcaption{gap:3px}
-.hero-pusat .cincin-progres figcaption b{color:var(--putih);font-size:28px}
-.hero-pusat .cincin-progres figcaption span{max-width:none;white-space:nowrap;font:600 12px/1.2 var(--font-sans);color:rgba(255,255,255,.8)}
+.bj-lanjut{display:flex;flex-direction:column;gap:14px;min-width:0}
+.bj-lanjut .kartu-lanjut-hero{flex:none}
+.bj-maju{display:flex;flex-direction:column;gap:8px;font-size:14px}
+.bj-maju .bar-progres{background:rgba(255,255,255,.24)}
+.bj-maju .bar-progres>span{background:var(--putih)}
 .kartu-lanjut-hero{position:relative;flex:1;min-width:0;display:flex;flex-direction:column;gap:6px;margin:0;padding:18px 72px 18px 20px;border-radius:var(--radius-lg);text-decoration:none;color:var(--primary)}
 .kartu-lanjut-hero b{font:600 22px/1.25 var(--font-display);letter-spacing:-.01em}
 .kartu-tuntas{flex-direction:row;align-items:center;gap:14px;padding-inline-end:20px}
 .ikon-tuntas{display:grid;place-items:center;flex:none;width:44px;height:44px;border-radius:50%;background:var(--sorot-fardh);color:var(--putih)}
-.kartu-lanjut-hero .label-langkah{color:#525c57}
+.kartu-lanjut-hero .label-langkah,.kartu-lanjut-hero .keterangan{color:var(--ink-muted)}
 .kartu-lanjut-hero .panah-bulat{top:50%;margin-top:-22px;inset-inline-end:16px}
 a.kartu-lanjut-hero:hover .panah-bulat{transform:rotate(-45deg) scale(1.08);background:var(--aksen)}
 a.kartu-lanjut-hero:focus-visible{outline:3px solid var(--focus);outline-offset:3px}
 
-.bagian-belajar{grid-column:1/-1;display:flex;flex-direction:column;gap:12px;min-width:0}
-.bagian-belajar>.judul-bagian{margin-bottom:0}
-.bagian-belajar>.keterangan{margin:-6px 4px 0}
-.catatan-menyusul{margin:2px 4px 0}
 
-/* jalur modul: kisi 6 kolom, tiga ubin per baris; warna berganti per ubin */
-.jalur-modul{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:14px;margin:0;padding:0}
-.jalur-modul>li{display:flex}
-.ubin-modul{flex:1;min-height:190px;border-color:transparent;background:radial-gradient(240px 180px at 100% 0%,rgba(255,255,255,.6),transparent 70%),linear-gradient(135deg,var(--a),var(--b))}
-.jalur-modul>li:nth-child(5n+1) .ubin-modul{--a:var(--lime);--b:var(--lime-akhir)}
-.jalur-modul>li:nth-child(5n+2) .ubin-modul{--a:var(--sun);--b:var(--sun-akhir)}
-.jalur-modul>li:nth-child(5n+3) .ubin-modul{--a:var(--biru-awal);--b:var(--biru-akhir)}
-.jalur-modul>li:nth-child(5n+4) .ubin-modul{--a:var(--pink-awal);--b:var(--pink-akhir)}
-.jalur-modul>li:nth-child(5n+5) .ubin-modul{--a:var(--jingga-awal);--b:var(--jingga-akhir)}
-.nomor-ubin{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:rgba(255,255,255,.75);font:700 18px var(--font-display)}
-.ubin-modul .judul-ubin{max-width:calc(100% - 56px);margin-top:auto}
-.ubin-modul .keterangan,.ubin-soal .keterangan,.ubin-kuis .keterangan{color:var(--ink-muted);color:color-mix(in srgb,var(--ink) 74%,transparent)}
-.ubin .bar-progres{height:10px;background:rgba(255,255,255,.75)}
-.ubin .bar-progres>span{background:var(--aksen);transform-origin:left;animation:isi-bar 1s .8s cubic-bezier(.3,.8,.2,1) both}
-
-/* latihan */
-.deret-ubin{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
-.deret-ubin .ubin{min-height:210px;justify-content:flex-end}
-.ubin-soal{border-color:transparent;background:radial-gradient(240px 180px at 100% 0%,rgba(255,255,255,.6),transparent 70%),linear-gradient(135deg,var(--sun),var(--sun-akhir))}
-.ubin-kuis{border-color:transparent;background:radial-gradient(240px 180px at 100% 0%,rgba(255,255,255,.6),transparent 70%),linear-gradient(135deg,var(--biru-awal),var(--biru-akhir))}
-.ubin-acak{color:var(--putih);border-color:transparent;background:radial-gradient(420px 260px at 85% 110%,rgba(255,150,40,.5),transparent 70%),radial-gradient(360px 220px at 0% 0%,rgba(60,210,170,.3),transparent 70%),var(--gradien-hero)}
-.ubin-acak::before{background:radial-gradient(300px circle at var(--px,50%) var(--py,0%),rgba(255,170,80,.4),transparent 70%)}
-.ubin-acak .keterangan{color:rgba(255,255,255,.8)}
-.ubin-acak .panah-bulat{background:var(--putih);color:var(--primary)}
-.ubin-acak>svg.ikon{opacity:.08}
-.ubin .angka-besar{font:600 clamp(40px,4vw,54px)/1 var(--font-display);letter-spacing:-.03em;font-variant-numeric:tabular-nums}
-.ubin .angka-besar small{font-size:.45em;color:inherit;opacity:.6;letter-spacing:0}
-
-.tautan-cari.menyusul{opacity:.55;text-decoration:none;cursor:not-allowed}
-.halaman-belajar .zona-reset,.halaman-belajar .tombol-hapus-semua{margin-top:4px}
-.halaman-belajar .zona-reset{grid-column:1/-1}
+/* tahap: kepala di kiri (menempel saat digulir), satu lembar modul di kanan */
+.bj-tahap{grid-column:1/-1;display:grid;grid-template-columns:260px minmax(0,1fr);gap:14px 28px;align-items:start;margin-bottom:22px}
+.bj-tahap>header{position:sticky;top:84px}
+.bj-tahap .judul-bagian{margin:10px 0 4px}
+.bj-tahap>header .keterangan{margin:0}
+.bj-nomor-tahap{display:inline-block;padding:3px 12px;border-radius:var(--radius-pill);font-size:14px;font-weight:600;background:var(--warna-tahap)}
+.bj-warna-1{--warna-tahap:var(--mint)}
+.bj-warna-2{--warna-tahap:var(--biru-awal)}
+.bj-warna-3{--warna-tahap:var(--sun)}
+.bj-warna-4{--warna-tahap:var(--leluhur)}
+.bj-tahap .br-bulat{background:var(--warna-tahap)}
+.bj-tahap .br-bulat.bj-beres{background:var(--sukses);color:var(--putih)}
+.bj-modul>summary{list-style:none}
+.bj-modul>summary::-webkit-details-marker{display:none}
+.bj-modul>summary>svg{transition:transform .2s}
+.bj-modul[open]>summary>svg{transform:rotate(90deg)}
+.bj-jumlah{font-size:14px;color:var(--ink-muted);white-space:nowrap}
+.bj-pelajaran{margin:0;padding:0 20px 14px 60px}
+.bj-pelajaran a:not(.bj-kini){background:none}
+.bj-pelajaran a{display:flex;align-items:center;gap:12px;min-height:44px;padding:4px 10px;border-radius:var(--radius-kartu);color:var(--ink);text-decoration:none}
+.bj-pelajaran a:not(.bj-kini):hover{background:var(--surface)}
+.bj-pelajaran a.bj-kini{background:var(--mint);font-weight:600}
+.bj-tanda{flex:none;display:grid;place-items:center;width:18px;height:18px}
+.bj-tanda:not(.bj-tanda-beres)::before{content:"";width:12px;height:12px;border:1.5px solid var(--ink-muted);border-radius:50%}
+.bj-tanda-beres{color:var(--sukses)}
+.bj-uji,.bj-menyusul,.bj-jejak{grid-column:1/-1;min-width:0}
+.bj-uji .judul-bagian{margin:6px 4px 14px}
+.bj-menyusul{margin:0 4px}
+.bj-jejak{display:flex;flex-direction:column;align-items:flex-start;gap:4px;margin:0;padding:0 8px}
+.bj-jejak li{display:flex;flex-wrap:wrap;align-items:center;gap:0 14px}
 
 @media (max-width:900px){
   .hero-pusat{grid-template-columns:1fr}
-  .jalur-modul>li{grid-column:span 3!important}
-  .jalur-modul>li:last-child:nth-child(odd){grid-column:1/-1!important}
-  .deret-ubin{grid-template-columns:1fr 1fr}
-  .deret-ubin .ubin-acak{grid-column:1/-1}
+  .bj-tahap{grid-template-columns:minmax(0,1fr)}
+  .bj-tahap>header{position:static}
 }
 @media (max-width:560px){
-  /* Hero di HP ±30% tinggi layar (VIS-010): sapaan satu baris, cincin kecil di samping kartu lanjut. */
+  /* Hero di HP ±30% tinggi layar (VIS-010): sapaan satu baris, kartu lanjut ringkas. */
   .hero-pusat{gap:12px;padding-bottom:20px}
   .hero-pusat .lead{display:none}
-  .panel-lanjut{align-items:center;padding:10px;gap:12px}
-  .hero-pusat .cincin-progres svg{width:72px;height:72px}
-  .hero-pusat .cincin-progres figcaption b{font-size:18px}
-  .hero-pusat .cincin-progres figcaption span{display:none}
   .hero-pusat .kartu-lanjut-hero{padding:12px 60px 12px 14px}
   .hero-pusat .kartu-lanjut-hero b{font-size:16px}
-  .jalur-modul{grid-template-columns:1fr}
-  .jalur-modul>li,.jalur-modul>li:last-child:nth-child(odd){grid-column:1/-1!important}
-  .ubin-modul{min-height:150px}
-  .deret-ubin{grid-template-columns:1fr}
-  .deret-ubin .ubin{min-height:170px}
+  .bj-tahap .br-baris{display:grid;grid-template-columns:36px minmax(0,1fr) 18px;gap:4px 12px}
+  .bj-tahap .bj-jumlah{grid-column:2;grid-row:2}
+  .bj-tahap .br-baris>svg{grid-column:3;grid-row:1}
+  .bj-pelajaran{padding:0 8px 12px 52px}
 }
 @media (prefers-reduced-motion:reduce){
-  .panel-lanjut,.hero-pusat .cincin-isi,.ubin .bar-progres>span{animation:none}
   a.kartu-lanjut-hero:hover .panah-bulat{transform:none}
+  .bj-modul>summary>svg{transition:none}
 }
 
 /* HP: header transparan melayang di atas hero (aplikasi.css), jadi isi hero turun di bawahnya */

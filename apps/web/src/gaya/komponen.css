@@ -621,24 +621,15 @@ summary.kepala-bulat::-webkit-details-marker{display:none}
 .pusat-belajar{gap:28px}
 .hero-belajar{display:flex;justify-content:space-between;align-items:center;gap:24px;padding:24px;border:var(--border-w) solid var(--outline);border-radius:var(--radius-lg);background:var(--primary-soft);box-shadow:var(--shadow-dialog)}
 .hero-belajar h1{margin:0}
-.cincin-progres{position:relative;margin:0;flex:none;display:grid;place-items:center}
-.cincin-progres svg{display:block}
-.cincin-latar{fill:none;stroke:var(--surface-raised);stroke-width:12}
-.cincin-isi{fill:none;stroke:var(--primary);stroke-width:12;stroke-linecap:round}
-.cincin-progres figcaption{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
-.cincin-progres figcaption b{font:800 28px/1 var(--font-display)}
-.cincin-progres figcaption span{font-size:12px;font-weight:700;color:var(--ink-muted);max-width:80px}
 .kotak-angka{display:flex;flex-direction:column;gap:6px;padding:16px;border:var(--border-w) solid var(--outline);border-radius:var(--radius-md);background:var(--surface-raised);color:var(--ink);text-decoration:none}
 .kotak-angka:hover{box-shadow:var(--shadow-kartu)}
 .angka-besar{font:800 28px/1 var(--font-display)}
 .angka-besar small{font-size:16px;color:var(--ink-muted)}
-.ikon-aktivitas{flex:none;color:var(--primary)}
 a.isi-soal{color:var(--ink);text-decoration:none}
 a.isi-soal:hover b{text-decoration:underline}
 .ikon{flex:none;display:block}
 @media (max-width:760px){
   .hero-belajar{flex-direction:column-reverse;align-items:stretch;padding:18px}
-  .cincin-progres{align-self:center}
 }
 .kepala-sidebar{margin:0;padding:14px 16px;border-bottom:var(--border-w) solid var(--divider)}
 .kartu-ayat{margin:0;display:flex;flex-direction:column;gap:8px}
@@ -940,9 +931,6 @@ a.aw-btn{text-decoration:none;color:inherit}
 @media (max-width:760px){
   .hero-belajar{flex-direction:row;align-items:center;gap:12px}
   .hero-belajar>.tumpuk-rapat{flex:1;min-width:0}
-  .cincin-progres svg{width:76px;height:76px}
-  .cincin-progres figcaption b{font-size:18px}
-  .cincin-progres figcaption span{display:none}
   .hero-belajar h1{font-size:22px;line-height:1.15}
 }
 
@@ -972,21 +960,14 @@ a.aw-btn{text-decoration:none;color:inherit}
 @media (max-width:900px){.tata-sesi{grid-template-columns:1fr}.nav-soal{position:static;order:-1}.kotak-nomor{grid-template-columns:repeat(auto-fill,minmax(40px,1fr))}}
 
 /* Identitas tim di beranda: kaki halaman yang tenang, teks kecil, dua kolom (satu kolom di HP). */
-.tentang-tim{display:flex;flex-direction:column;gap:8px;margin-top:24px;padding-top:20px;border-top:1px solid var(--divider);font-size:14px;color:var(--ink-muted)}
-.tentang-tim h2{margin:0}
-.tentang-tim p{margin:0;max-width:68ch;line-height:1.7}
 .tautan-lembut{color:color-mix(in srgb,var(--primary) 45%,var(--ink-muted));text-decoration:underline dotted;text-decoration-color:color-mix(in srgb,currentColor 40%,transparent);text-underline-offset:3px}
 .tautan-lembut:hover{text-decoration-color:currentColor}
-.tombol-hapus-semua{align-self:flex-start;gap:6px}
 
 /* Ajakan di kotak status beranda: tiap kotak jelas bisa diklik dan ke mana perginya. */
 .kotak-status .aksi-status{margin-top:auto;padding-top:6px;font-weight:800;font-size:14px;color:var(--primary)}
 .kotak-status:hover .aksi-status{text-decoration:underline}
 
 /* Reset progres belajar: dipisah di bawah, tidak mencolok. */
-.zona-reset{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:16px 18px;border:var(--border-w) dashed var(--divider);border-radius:var(--radius-md)}
-.zona-reset h2{margin:0 0 4px;font-size:16px}
-.zona-reset p{margin:0}
 .hanya-hp{display:none}
 @media (max-width:720px){.hanya-hp{display:inline}}
 /* Riwayat (HP): judul kasus selebar kartu, tombol Buka/Hapus di bawahnya. */

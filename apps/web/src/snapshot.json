@@ -19032,14 +19032,14 @@
   {
    "kunci": "hitung.lab_lihat_semua",
    "halaman": "hitung",
-   "id": "Lihat semua kasus ({jumlah})",
+   "id": "Lihat semua",
    "ar": null,
    "versiTerbit": 873
   },
   {
    "kunci": "hitung.lab_impor",
    "halaman": "hitung",
-   "id": "Punya berkas kasus? Buka berkas kasus",
+   "id": "Buka berkas kasus",
    "ar": null,
    "versiTerbit": 873
   },
@@ -38934,6 +38934,328 @@
    "kunci": "tentang.hubungi",
    "halaman": "tentang",
    "id": "Hubungi Kami",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.lab_lead",
+   "halaman": "hitung",
+   "id": "Masukkan keluarga dan hartanya. Setiap angka dijelaskan alasannya.",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.lab_kasus_baru",
+   "halaman": "hitung",
+   "id": "Kasus baru",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.lab_dari_nol_tanya",
+   "halaman": "hitung",
+   "id": "Kami tanya satu per satu, dari siapa yang wafat sampai hartanya.",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.lab_buat_kasus",
+   "halaman": "hitung",
+   "id": "Buat kasus",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.lab_susunan_mirip",
+   "halaman": "hitung",
+   "id": "Atau pilih susunan yang mirip",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.lab_belum_disimpan",
+   "halaman": "hitung",
+   "id": "Belum disimpan, {jumlah} hari lagi hilang",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.lab_mau_latihan",
+   "halaman": "hitung",
+   "id": "Mau latihan dulu?",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.lab_mau_latihan_ket",
+   "halaman": "hitung",
+   "id": "Kami pilihkan soal yang cocok untuk pemula. Kamu isi bagiannya, lalu kami periksa.",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.lab_buka_latihan",
+   "halaman": "hitung",
+   "id": "Buka Latihan",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.lab_soal_belum_selesai",
+   "halaman": "hitung",
+   "id": "Soal {kode} belum selesai",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.lab_soal_terisi",
+   "halaman": "hitung",
+   "id": "Tingkat {tingkat}, terisi {terisi} dari {total}.",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.lab_soal_tingkat",
+   "halaman": "hitung",
+   "id": "Tingkat {tingkat}.",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.lab_lanjutkan_soal",
+   "halaman": "hitung",
+   "id": "Lanjutkan soal",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.lab_soal_lain",
+   "halaman": "hitung",
+   "id": "Beri aku soal lain",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "belajar.tahap_dasar",
+   "halaman": "belajar",
+   "id": "Dasar",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "belajar.tahap_dasar_ringkas",
+   "halaman": "belajar",
+   "id": "Apa yang dibagi dan siapa yang berhak.",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "belajar.tahap_berapa",
+   "halaman": "belajar",
+   "id": "Siapa dapat berapa",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "belajar.tahap_berapa_ringkas",
+   "halaman": "belajar",
+   "id": "Bagian pasti, sisa, dan siapa yang tergeser.",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "belajar.tahap_hitung",
+   "halaman": "belajar",
+   "id": "Menghitung",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "belajar.tahap_hitung_ringkas",
+   "halaman": "belajar",
+   "id": "Dari pecahan sampai rupiah.",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "belajar.tahap_khusus",
+   "halaman": "belajar",
+   "id": "Kasus khusus",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "belajar.tahap_khusus_ringkas",
+   "halaman": "belajar",
+   "id": "Untuk keadaan yang tidak biasa.",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "belajar.tahap_nomor",
+   "halaman": "belajar",
+   "id": "Tahap {nomor}",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "belajar.jumlah_modul_berurutan",
+   "halaman": "belajar",
+   "id": "{jumlah} modul berurutan, dari pengantar sampai kasus khusus.",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "belajar.lanjutkan_modul",
+   "halaman": "belajar",
+   "id": "Lanjutkan modul {nomor}",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "belajar.modul_nomor_judul",
+   "halaman": "belajar",
+   "id": "Modul {nomor}, {judul}",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "belajar.pelajaran_indeks_dari_total",
+   "halaman": "belajar",
+   "id": "Pelajaran {indeks} dari {total}",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "belajar.selesai_dari_total_pelajaran",
+   "halaman": "belajar",
+   "id": "{selesai} dari {total} pelajaran selesai",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "belajar.sudah_belajar_coba_soalnya",
+   "halaman": "belajar",
+   "id": "Sudah belajar? Coba soalnya",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "belajar.isi_bagian_lalu_kami_periksa",
+   "halaman": "belajar",
+   "id": "Isi bagian tiap ahli waris, lalu kami periksa",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "belajar.kuis_konsep",
+   "halaman": "belajar",
+   "id": "Kuis konsep",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "belajar.pilihan_ganda_per_modul_atau_campuran",
+   "halaman": "belajar",
+   "id": "Pilihan ganda per modul, atau campuran",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "belajar.modul_selesai",
+   "halaman": "belajar",
+   "id": "Selesai",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "belajar.beres_dari_total",
+   "halaman": "belajar",
+   "id": "{selesai} dari {total}",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "belajar.jumlah_pelajaran",
+   "halaman": "belajar",
+   "id": "{jumlah} pelajaran",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "beranda.lanjutkan",
+   "halaman": "beranda",
+   "id": "Lanjutkan",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "beranda.kasus_terakhir_keterangan",
+   "halaman": "beranda",
+   "id": "Kasus terakhir. {keterangan}",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "beranda.isi_keluarga_dan_hartanya",
+   "halaman": "beranda",
+   "id": "Isi keluarga dan hartanya, lihat bagian tiap orang",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "beranda.belajar_dari_awal",
+   "halaman": "beranda",
+   "id": "Belajar dari awal",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "beranda.pelajaran_pertama_judul",
+   "halaman": "beranda",
+   "id": "Pelajaran pertama: {judul}",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "beranda.pelajaran_berikutnya_progres",
+   "halaman": "beranda",
+   "id": "Pelajaran berikutnya, {selesai} dari {total} selesai",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "beranda.tingkat_terisi",
+   "halaman": "beranda",
+   "id": "Tingkat {tingkat}, terisi {terisi} dari {total}",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "beranda.coba_satu_soal",
+   "halaman": "beranda",
+   "id": "Coba satu soal",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "beranda.kami_pilihkan_untuk_pemula",
+   "halaman": "beranda",
+   "id": "Kami pilihkan yang cocok untuk pemula",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "beranda.sering_ditanyakan",
+   "halaman": "beranda",
+   "id": "Sering ditanyakan",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "beranda.tentang_ringkas",
+   "halaman": "beranda",
+   "id": "LabWaris membantu kamu menghitung warisan sekaligus paham alasannya.",
    "ar": null,
    "versiTerbit": 873
   }
