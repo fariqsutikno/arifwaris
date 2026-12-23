@@ -9,6 +9,7 @@ import { StreakKepala } from './akun/StreakKepala';
 import { TombolAkun } from './akun/TombolAkun';
 import { LonceNotifikasi } from './notifikasi/LonceNotifikasi';
 import { SumberNotifikasi } from './notifikasi/SumberNotifikasi';
+import { serahkanAset } from './notifikasi/perangkat';
 import { keJson, keJsonDibagikan, KUNCI_PENYIMPANAN, muatLokal, simpanLokal, type Kasus } from './kasus';
 import { TOTAL_LANGKAH, keadaanAwal, pengurangKeadaan, type Aksi, type KeadaanAplikasi } from './keadaan';
 import { TUR } from './konten/tur';
@@ -19,40 +20,23 @@ import { t } from './terjemah';
 import { Tur } from './tur/Tur';
 import { Amin } from './amin/Amin';
 import { muatSaklarAmin, useAminDinyalakan } from './amin/saklar';
-import { PercakapanAmin } from './layar/PercakapanAmin';
-import { AwalHitung } from './layar/AwalHitung';
-import { PintuLab } from './layar/PintuLab';
 import { Beranda } from './layar/Beranda';
-import { Hasil } from './layar/Hasil';
+import {
+  AwalHitung, Belajar, ContohJadi, Faq, Glosarium, HalamanProfil, HalamanProfilPublik, HalamanRiwayat, Hasil, KasusDibagikan, Latihan,
+  Materi, PercakapanAmin, Peringkat, PilihanMenunggu, PintuLab, Privasi, Rujukan, Syarat, TanyaJawab, Wizard, muatSemuaLayar,
+} from './layar/malas';
 import { Kepala } from './layar/Kepala';
-import { PilihanMenunggu } from './layar/PeriksaCerita';
-import { Wizard } from './layar/Wizard';
-import { Belajar } from './layar/belajar/Belajar';
-import { Faq } from './layar/belajar/Faq';
-import { TanyaJawab } from './layar/belajar/TanyaJawab';
-import { Glosarium } from './layar/belajar/Glosarium';
-import { Latihan } from './layar/belajar/Latihan';
-import { HalamanProfil } from './layar/profil/HalamanProfil';
-import { HalamanProfilPublik } from './layar/profil/HalamanProfilPublik';
-import { Materi } from './layar/belajar/Materi';
-import { ContohJadi } from './layar/belajar/ContohJadi';
 import { daftarSoalHitung } from './konten/sumber';
 import { adalahSoalBank, cariSoal, revisiIdSoal } from './bank/soalBank';
 import { bobotXpSoal } from './tanggaBantuan';
 import { judulTopik, urutanSoalHitung } from './layar/belajar/KuisKonsep';
-import { Rujukan } from './layar/rujukan/Rujukan';
 import { adalahKasusPengguna, bacaRiwayat, catatBilaBelumAda, catatRiwayat, type EntriRiwayat, type SumberRiwayat } from './riwayat';
 import { bacaSemuaIsianSoal, naikkanPercobaanSoal } from './isianSoal';
 import { soalSelesai, statusSoal } from './layar/belajar/statusSoal';
-import { HalamanRiwayat } from './layar/Riwayat';
-import { Peringkat } from './layar/Peringkat';
-import { Privasi } from './layar/Privasi';
-import { Syarat } from './layar/Syarat';
 import { DialogPersetujuan } from './akun/DialogPersetujuan';
 import { DialogKonfirmasi } from './ui/Dialog';
 import { perluSetujuKebijakan, pernahSetujuVersiLama } from './akun/persetujuan';
 import { KakiGlobal } from './ui/KakiGlobal';
-import { KasusDibagikan } from './layar/KasusDibagikan';
 import { sudahDibagikan } from './bagikanLokal';
 import { kasusLengkap } from './layar/KonfirmasiKasusBaru';
 import { bolehDiHasil, LANGKAH_HASIL, langkahTerjauh } from './layar/wizard/validasi';
@@ -112,6 +96,8 @@ export function Aplikasi() {
       setPernahSetujuLama(pernahSetujuVersiLama(daftar));
     }).catch(() => undefined);
   }, [sesi?.userId, repoAkun]);
+  // Layar pertama sudah tampil: muat layar lainnya di latar, lalu titipkan semua berkasnya ke service worker untuk dipakai luring.
+  useEffect(() => { void muatSemuaLayar().then(serahkanAset); }, []);
   // Hanya tersedia bila masuk akun: tautan bagikan baru bisa dihentikan/diubah lewat sini.
   const bagikanAkun = sesi ? repoAkun?.bagikan : undefined;
   const kirim = (aksi: Aksi) => {

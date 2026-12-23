@@ -7,7 +7,8 @@
 // Segmen ekstra pada `/langkah/3/<n>` (URL lama dari alur Babak) diabaikan.
 
 import { JUMLAH_MODUL } from '@waris/content';
-import { useEffect, useState } from 'react';
+import { startTransition, useEffect, useState } from 'react';
+import { semuaLayarSiap } from './layar/malas';
 
 export type Rute =
   | { halaman: 'beranda' }
@@ -151,7 +152,12 @@ export function useRute(): Rute {
   const [rute, setRute] = useState(() => bacaRute(window.location.hash));
   useEffect(() => {
     // Pindah halaman mulai dari atas, seperti tautan biasa; Glosarium menggulir sendiri ke istilah yang dituju.
-    const saatBerubah = () => { window.scrollTo(0, 0); setRute(bacaRute(window.location.hash)); };
+    const saatBerubah = () => {
+      window.scrollTo(0, 0);
+      const pindah = () => setRute(bacaRute(window.location.hash));
+      // Berkas layar tujuan mungkin belum selesai dimuat: transisi menahan layar lama, bukan menampilkan layar kosong.
+      if (semuaLayarSiap()) pindah(); else startTransition(pindah);
+    };
     window.addEventListener('hashchange', saatBerubah);
     return () => window.removeEventListener('hashchange', saatBerubah);
   }, []);

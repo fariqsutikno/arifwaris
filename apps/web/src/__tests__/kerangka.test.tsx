@@ -1,9 +1,11 @@
 import { fireEvent, render, screen } from '@testing-library/react';
-import { beforeEach, describe, expect, it } from 'vitest';
+import { beforeAll, beforeEach, describe, expect, it } from 'vitest';
 import { tambahAhliWaris } from '../checklist';
 import { kasusBaru, keJson } from '../kasus';
 import { Aplikasi } from '../Aplikasi';
+import { muatSemuaLayar } from '../layar/malas';
 
+beforeAll(muatSemuaLayar);
 beforeEach(() => { localStorage.clear(); localStorage.setItem('arif-waris:tur:wizard', '1'); window.location.hash = '#/hitung'; });
 
 const denganIstri = () => { const k = kasusBaru('L', 'latihan'); return { ...k, graf: tambahAhliWaris(k.graf, 'PEWARIS', 'ISTRI') }; };

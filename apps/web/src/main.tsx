@@ -22,7 +22,7 @@ import './gaya/periksa.css';
 import './gaya/tabelLatihan.css';
 import './gaya/khi.css';
 import './gaya/amin.css';
-import { StrictMode } from 'react';
+import { StrictMode, Suspense } from 'react';
 import { createRoot } from 'react-dom/client';
 import { pilihAwal, type Snapshot } from '@waris/data/snapshot';
 import { bacaCache, simpanCache } from './konten/cache';
@@ -41,7 +41,7 @@ daftarkanServiceWorker();
 pasangSnapshot(pilihAwal(snapshotTerpasang(), await bacaCache()));
 const [{ Aplikasi }, { PenyediaPenjaga }, { migrasiJawabanKuis }] = await Promise.all([import('./Aplikasi'), import('./ui/Penjaga'), import('./migrasiJawaban')]);
 migrasiJawabanKuis();
-createRoot(document.getElementById('akar')!).render(<StrictMode><BatasGalat><PenyediaPenjaga><Aplikasi /></PenyediaPenjaga></BatasGalat></StrictMode>);
+createRoot(document.getElementById('akar')!).render(<StrictMode><BatasGalat><Suspense fallback={null}><PenyediaPenjaga><Aplikasi /></PenyediaPenjaga></Suspense></BatasGalat></StrictMode>);
 const snapshotLama = snapshotTerpasang();
 let snapshotBaru: Snapshot | null = null;
 void sinkronLatar(snapshotLama, {

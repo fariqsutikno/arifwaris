@@ -1,7 +1,8 @@
 // "Hapus kasus ini" menggantikan "Jangan simpan kasus ini": hapus tuntas + Urungkan, dari layar Hasil (S1, S2, S6).
 import { act, fireEvent, render, screen, within } from '@testing-library/react';
-import { beforeEach, expect, it } from 'vitest';
+import { beforeAll, beforeEach, expect, it } from 'vitest';
 import { Aplikasi } from '../Aplikasi';
+import { muatSemuaLayar } from '../layar/malas';
 import { kasusDariSusunan, SUSUNAN_CEPAT } from '../lab';
 import { bacaRiwayat, catatRiwayat } from '../riwayat';
 import { semuaTersimpan, simpanKasus } from '../tersimpan';
@@ -9,6 +10,7 @@ import { semuaTersimpan, simpanKasus } from '../tersimpan';
 // Susunan cepat: harta 0 dan bagian lain belum ditanya, tapi dibuka langsung di Hasil (kasus tersulit untuk Urungkan).
 const kasusLengkap = () => kasusDariSusunan(SUSUNAN_CEPAT[0]!);
 
+beforeAll(muatSemuaLayar);
 beforeEach(() => {
   localStorage.clear();
   localStorage.setItem('arif-waris:tur:hasil', '1');

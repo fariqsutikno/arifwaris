@@ -1,7 +1,9 @@
 import { fireEvent, render, screen, within } from '@testing-library/react';
-import { beforeEach, expect, it } from 'vitest';
+import { beforeAll, beforeEach, expect, it } from 'vitest';
 import { Aplikasi } from '../Aplikasi';
+import { muatSemuaLayar } from '../layar/malas';
 
+beforeAll(muatSemuaLayar);
 beforeEach(() => { localStorage.clear(); localStorage.setItem('arif-waris:tur:wizard', '1'); window.location.hash = '#/hitung'; });
 
 it('alur penuh: beranda → wizard → hasil', () => {

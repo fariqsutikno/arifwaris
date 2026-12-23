@@ -40,9 +40,19 @@ function kebijakanStatis(): Plugin {
   };
 }
 
+/** Teks (diksi dan materi/KB) di berkas sendiri: rilis yang hanya mengubah kode tidak membuat pengguna mengunduh ulang teks, dan sebaliknya. */
+function pisahkanTeks(id: string): string | undefined {
+  if (id.endsWith('/src/snapshot.json')) return 'teks-aplikasi';
+  return /\.(md|json)\?raw$/.test(id) ? 'teks-materi' : undefined;
+}
+
 export default defineConfig({
   plugins: [react(), kebijakanStatis()],
   define: { __VERSI_ENGINE__: JSON.stringify(versiEngine()), __VERSI_APLIKASI__: JSON.stringify(versiAplikasi()) },
-  build: { target: 'es2022' },  // top-level await di main.tsx
+  json: { stringify: true },  // snapshot.json lewat JSON.parse: lebih cepat dibaca peramban daripada objek JS sebesar itu
+  build: {
+    target: 'es2022',  // top-level await di main.tsx
+    rollupOptions: { output: { manualChunks: pisahkanTeks } },
+  },
   test: { environment: 'jsdom', globals: true, env: { VITE_SAMARKAN_MEREK: '' } },  // tes selalu mode merek normal; mode samaran diuji di merek.test.ts  // globals: Testing Library membersihkan DOM antar test
 });

@@ -1,8 +1,9 @@
 // Dua celah Aplikasi: alamat kasus B tak boleh ditimpa kasus A (LAB-102), dan kasus yang dihapus dari Kasusmu
 // tak boleh tinggal di memori/simpanan otomatis lalu ditawarkan lagi (LAB-010).
 import { act, fireEvent, render, screen } from '@testing-library/react';
-import { beforeEach, expect, it } from 'vitest';
+import { beforeAll, beforeEach, expect, it } from 'vitest';
 import { Aplikasi } from '../Aplikasi';
+import { muatSemuaLayar } from '../layar/malas';
 import { hapusKasus } from '../kasusmu';
 import { kasusDariSusunan, SUSUNAN_CEPAT } from '../lab';
 import { kasusBaru, simpanLokal } from '../kasus';
@@ -15,6 +16,7 @@ const kasusKe = (i: number) => {
 };
 const sendiri = { jenis: 'sendiri' } as const;
 
+beforeAll(muatSemuaLayar);
 beforeEach(() => {
   localStorage.clear();
   localStorage.setItem('arif-waris:tur:hasil', '1');

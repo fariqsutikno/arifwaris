@@ -1,7 +1,8 @@
 // Layar soal hitung dengan bar kerja (T2): lanjut dari detik tersimpan, batas habis tidak menggagalkan, Tanpa petunjuk, detikAktif terkirim.
 import { cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/react';
-import { beforeEach, expect, test } from 'vitest';
+import { beforeAll, beforeEach, expect, test } from 'vitest';
 import { Aplikasi } from '../Aplikasi';
+import { muatSemuaLayar } from '../layar/malas';
 import { cariSoalHitung } from '../konten/sumber';
 import { bacaIsianSoal, simpanDetikAktif, simpanIsianSoal } from '../isianSoal';
 import { bacaPercobaan } from '../percobaan';
@@ -9,6 +10,7 @@ import { simpanPengaturanKerja } from '../layar/latihanSoal/pengaturanKerja';
 import { urutanSoalHitung } from '../layar/belajar/KuisKonsep';
 import { daftarSoalHitung } from '../konten/sumber';
 
+beforeAll(muatSemuaLayar);
 beforeEach(() => { cleanup(); localStorage.clear(); localStorage.setItem('arif-waris:tur:hasil', '1'); window.location.hash = '#/latihan'; });
 const soal = () => urutanSoalHitung(daftarSoalHitung())[0]!;
 const buka = async (kode: string) => { window.location.hash = `#/latihan/soal/${kode}`; render(<Aplikasi />); await waitFor(() => expect(document.querySelector('.ls-bar-kerja')).not.toBeNull()); };

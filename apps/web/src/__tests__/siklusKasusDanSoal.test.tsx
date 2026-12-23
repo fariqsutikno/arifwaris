@@ -1,7 +1,8 @@
 // Siklus kasus dan soal (spec siklus-kasus-dan-soal): soal tinggal di Latihan, kasus di Kasusmu; soal jadi kasus lewat salinan.
 import { cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/react';
-import { beforeEach, expect, test } from 'vitest';
+import { beforeAll, beforeEach, expect, test } from 'vitest';
 import { Aplikasi } from '../Aplikasi';
+import { muatSemuaLayar } from '../layar/malas';
 import { kasusDariSusunan, SUSUNAN_CEPAT } from '../lab';
 import { daftarSoalHitung } from '../konten/sumber';
 import { bacaKasusKu } from '../kasusmu';
@@ -10,6 +11,7 @@ import { urutanSoalHitung } from '../layar/belajar/KuisKonsep';
 import { catatLatihan } from '../progres';
 import { bacaRiwayat, catatRiwayat } from '../riwayat';
 
+beforeAll(muatSemuaLayar);
 beforeEach(() => { cleanup(); localStorage.clear(); localStorage.setItem('arif-waris:tur:wizard', '1'); window.location.hash = '#/latihan/hitung'; });
 /** Soal belum disentuh tidak ada di daftar; dibuka lewat Soal acak di hero. */
 const bukaSoalAcak = () => {
