@@ -156,10 +156,12 @@ export function SesiKuis({ paket, lanjut = false }: { paket: string; lanjut?: bo
   const mulai = (modeBaru: ModePembahasan) => {
     simpanPilihan(KUNCI_MODE, modeBaru);
     setMode(modeBaru);
-    setDaftarSoal(soalPaket(paket));
+    // Waktu ujian dari paket yang benar-benar dikerjakan, bukan dari daftar sebelumnya (sesudah "ulangi yang belum benar" isinya lebih sedikit).
+    const soalBaru = soalPaket(paket);
+    setDaftarSoal(soalBaru);
     setPosisi(0);
     setPilihan([]);
-    setBatasWaktu(modeBaru === 'akhir' ? Date.now() + durasiUjian(daftarSoal.length) * 1000 : null);
+    setBatasWaktu(modeBaru === 'akhir' ? Date.now() + durasiUjian(soalBaru.length) * 1000 : null);
     setIdSesi(crypto.randomUUID());
     setUlangiSalah(false);
     setTahap('mengerjakan');
@@ -337,6 +339,7 @@ function HasilKuis({ kepala, daftarSoal, pilihan, capaian, ulangiSalah, saatUlan
             : benar < daftarSoal.length
               ? <button type="button" className="aw-btn aw-btn-primary" onClick={saatUlangiSalah}>{t('latihan.ulangi_soal_belum_benar')}</button>
               : <button type="button" className="aw-btn aw-btn-primary" onClick={saatUlang}>{t('latihan.kerjakan_lagi')}</button>}
+          {!tinjau && benar < daftarSoal.length && <button type="button" className="tautan-aksi" onClick={saatUlang}>{t('latihan.kerjakan_lagi')}</button>}
           <a className="tautan-aksi" href={tinjau ? tautanRiwayatLatihan() : tautanLatihan('kuis')}>{tinjau ? t('latihan.riw_judul') : t('latihan.pilih_kuis_lain')}</a>
         </div>
       </div>

@@ -84,4 +84,23 @@ describe('sesi kuis: tertunda dan selesai di perangkat', () => {
     jawab('A');
     expect(bacaSesiKuisTertunda()).toEqual([]);
   });
+
+  it('"Kerjakan lagi" ada juga saat masih ada yang salah, dan waktu ujiannya untuk seluruh paket, bukan sisa soal ulangan (K1-022, K1-024)', () => {
+    const daftar = soalPaket('bab-1');
+    const kerjakan = (soal: (typeof daftar)[number], indeksPilihan: number, terakhir: boolean) => {
+      fireEvent.click(screen.getByRole('button', { name: new RegExp(`^${'ABCD'[indeksPilihan]!}\\. `) }));
+      fireEvent.click(screen.getByRole('button', { name: terakhir ? 'Selesaikan' : 'Soal berikutnya' }));
+    };
+    render(<SesiKuis paket="bab-1" />);
+    fireEvent.click(screen.getByRole('radio', { name: /Mode ujian/ }));
+    fireEvent.click(screen.getByRole('button', { name: 'Mulai kuis' }));
+    const waktuPenuh = screen.getByRole('timer').textContent;
+    daftar.forEach((soal, indeks) => kerjakan(soal, indeks === 0 ? (soal.indeksBenar + 1) % soal.pilihan.length : soal.indeksBenar, indeks + 1 === daftar.length));
+    expect(screen.getByRole('button', { name: 'Kerjakan lagi' })).toBeTruthy();
+    fireEvent.click(screen.getByRole('button', { name: 'Ulangi soal yang belum benar' }));
+    expect(screen.getByRole('timer').textContent).not.toBe(waktuPenuh);
+    kerjakan(daftar[0]!, daftar[0]!.indeksBenar, true);
+    fireEvent.click(screen.getByRole('button', { name: 'Kerjakan lagi' }));
+    expect(screen.getByRole('timer').textContent).toBe(waktuPenuh);
+  });
 });
