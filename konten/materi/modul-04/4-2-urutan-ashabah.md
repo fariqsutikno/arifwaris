@@ -58,7 +58,7 @@ Urutan arah menurut madzhab Syafi'i | yang di atas mengalahkan yang di bawah
   6. Wala' dan baitul mal
 ```
 
-Menurut madzhab Syafi'i, urutan *jihah* adalah keturunan laki-laki; ayah; kakek bersama saudara kandung atau sebapak; anak laki-laki saudara; paman beserta keturunan laki-laki mereka; lalu wala' dan baitul mal. Keturunan mencakup anak laki-laki dan cucu laki-laki dari anak laki-laki ke bawah. Jalur paman mencakup paman pewaris, kemudian paman ayah, lalu paman kakek beserta keturunan laki-laki mereka.
+Menurut madzhab Syafi'i, urutan *jihah* begini. Mulai dari keturunan laki-laki, ayah, lalu kakek bersama saudara kandung atau sebapak. Berikutnya anak laki-laki saudara, lalu paman beserta keturunan laki-laki mereka. Terakhir wala' dan baitul mal. Keturunan mencakup anak laki-laki dan cucu laki-laki dari anak laki-laki ke bawah. Jalur paman mencakup paman pewaris, kemudian paman ayah, lalu paman kakek beserta keturunan laki-laki mereka.
 
 Kakek dan saudara kandung atau sebapak berada pada kedudukan khusus: mereka dapat berbagi, bukan otomatis saling menggugurkan. Cara pembagiannya ada pada [[>10-1-kakek-dan-saudara]]. Kakek tetap menggugurkan anak laki-laki saudara, sekalipun kakek berada lebih tinggi dalam silsilah.
 

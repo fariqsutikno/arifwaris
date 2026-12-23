@@ -152,7 +152,7 @@ Apakah FPB lebih dari 1? -> tawafuq, kalikan satu bilangan dengan wafq yang lain
 Jika FPB 1? -> tabayun, kalikan keduanya
 ```
 
-Kesalahan yang sering terjadi ialah selalu mengalikan, menyebut pasangan 1 dan 4 sebagai tadakhul, atau memakai rumus “ambil yang besar” ketika sedang mencari pengali satu kelompok. Periksa tujuan perbandingan lebih dahulu. Rincian yang terakhir akan langsung dipakai pada pelajaran tashih.
+Kesalahan yang sering terjadi ialah selalu mengalikan atau menyebut pasangan 1 dan 4 sebagai tadakhul. Ada juga yang memakai rumus “ambil yang besar” ketika sedang mencari pengali satu kelompok. Periksa tujuan perbandingan lebih dahulu. Rincian yang terakhir akan langsung dipakai pada pelajaran tashih.
 
 ```tebak
 tanya: Jelaskan ke temanmu: kenapa 4 dan 6 bergabung di 12, bukan 24, padahal 3 dan 4 bergabung di 12 dengan cara dikali?

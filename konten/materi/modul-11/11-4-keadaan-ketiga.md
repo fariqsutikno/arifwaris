@@ -49,9 +49,9 @@ Keadaan ketiga | cara umum untuk semua keadaan -> #2
     Tabayun
 ```
 
-Keadaan ketiga mencakup seluruh sisa ahli waris pertama dengan nisbah berbeda, sebagian saja dari ahli waris pertama, ahli waris lama ditambah orang baru, serta adanya mayit ketiga yang tidak mewarisi mayit pertama. Satu mayit kedua dengan penerima yang sepenuhnya baru juga dikerjakan dengan cara gabungan dua masalah ini.
+Keadaan ketiga mencakup seluruh sisa ahli waris pertama dengan nisbah berbeda. Termasuk juga bila sebagian saja dari ahli waris pertama, atau ahli waris lama ditambah orang baru. Begitu pula bila ada mayit ketiga yang tidak mewarisi mayit pertama. Satu mayit kedua dengan penerima yang sepenuhnya baru juga dikerjakan dengan cara gabungan dua masalah ini.
 
-Pada contoh pembuka, ibu dan saudara laki-laki adalah seluruh sisa penerima pertama, tetapi nisbahnya berbeda: di masalah pertama 3 : 14, sedangkan di masalah kedua 1 : 2. Karena itu, jangan membagi langsung kepada keduanya memakai bagian masalah pertama tanpa anak perempuan.
+Pada contoh pembuka, ibu dan saudara laki-laki adalah seluruh sisa penerima pertama. Namun nisbahnya berbeda: di masalah pertama 3 : 14, sedangkan di masalah kedua 1 : 2. Karena itu, jangan membagi langsung kepada keduanya memakai bagian masalah pertama tanpa anak perempuan.
 
 ```dasar
 Metode umum keadaan ketiga dapat dipakai untuk seluruh keadaan munasakhat. Keadaan pertama dan kedua hanya mempunyai cara peringkasan khusus.

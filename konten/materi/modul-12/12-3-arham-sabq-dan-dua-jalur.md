@@ -79,7 +79,7 @@ jawab: Dua kali (seolah dua orang) bila kedua jalur tidak saling menghijab.
 ```
 Gambarkan garis ayah dan ibu secara terpisah agar dua jalur itu mungkin secara nasab. Jika keduanya tidak saling menghijab, orang tersebut menerima melalui keduanya, seolah ada dua orang. Jika satu jalur menghijab yang lain, hanya jalur yang menghijab dipakai.
 
-Contoh dari kitab rujukan ialah seorang yang melalui ayahnya menjadi anak laki-laki dari anak laki-laki saudari kandung, dan melalui ibunya menjadi anak laki-laki dari anak perempuan saudara seibu. Bersama cucu laki-laki saudari sebapak, hasilnya 4:1: orang pertama mengumpulkan 3 [[saham|saham]] jalur kandung dan 1 saham jalur seibu. Jangan menggambar dua jalur yang menuntut seseorang mempunyai dua ibu.
+Contoh dari kitab rujukan ialah seorang yang melalui ayahnya menjadi anak laki-laki dari anak laki-laki saudari kandung. Melalui ibunya ia menjadi anak laki-laki dari anak perempuan saudara seibu. Bersama cucu laki-laki saudari sebapak, hasilnya 4:1: orang pertama mengumpulkan 3 [[saham|saham]] jalur kandung dan 1 saham jalur seibu. Jangan menggambar dua jalur yang menuntut seseorang mempunyai dua ibu.
 
 ## Perhatikan keputusan di Lab
 

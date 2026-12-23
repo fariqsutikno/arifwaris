@@ -44,7 +44,7 @@ Bagian ayah bergantung pada [[faru-warits|far'u warits]], yaitu keturunan yang b
 | Hanya ada keturunan perempuan yang mewarisi | 1/6 dan sisa jika masih ada |
 | Tidak ada keturunan yang mewarisi | Sisa |
 
-Pada kasus pembuka, istri mendapat 3 dari 24, ibu 4, dan anak perempuan 12. Ayah mula-mula mendapat 4 sebagai 1/6, lalu mengambil sisa 1. Jumlah ayah menjadi 5 dari 24. Hak mengambil sisa tidak menjamin selalu ada sisa: bila bagian pasti telah menghabiskan harta, ayah tetap hanya mengambil hak pastinya yang telah disesuaikan jika terjadi 'aul.
+Pada kasus pembuka, istri mendapat 3 dari 24, ibu 4, dan anak perempuan 12. Ayah mula-mula mendapat 4 sebagai 1/6, lalu mengambil sisa 1. Jumlah ayah menjadi 5 dari 24. Hak mengambil sisa tidak menjamin selalu ada sisa. Bila bagian pasti telah menghabiskan harta, ayah tetap hanya mengambil hak pastinya yang telah disesuaikan jika terjadi 'aul.
 
 ```peraga
 judul: Coba bandingkan: tiga keadaan ayah

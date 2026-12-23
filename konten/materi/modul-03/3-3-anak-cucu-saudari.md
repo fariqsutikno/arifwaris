@@ -121,7 +121,7 @@ Bagian pasti cucu perempuan sama dengan bagian anak perempuan, yaitu 1/2 dan 2/3
 | Ada cucu laki-laki yang lebih tinggi | Gugur ([[#4b]]) |
 | Ada dua anak perempuan atau lebih, tanpa mu'ashshib | Gugur ([[#4b]]) |
 
-Dua syarat pada baris pertama dan kedua bekerja seperti saringan. Selama masih ada anak, baik laki-laki maupun perempuan, cucu perempuan belum boleh mendapat 1/2 atau 2/3, karena bagian itu sudah diambil anak yang lebih tinggi darinya. Bagiannya 1/6 hanya bila anak perempuan yang hadir tepat satu orang, dan ia gugur bila anak perempuan itu dua orang atau lebih.
+Dua syarat pada baris pertama dan kedua bekerja seperti saringan. Selama masih ada anak, baik laki-laki maupun perempuan, cucu perempuan belum boleh mendapat 1/2 atau 2/3. Bagian itu sudah diambil anak yang lebih tinggi darinya. Bagiannya 1/6 hanya bila anak perempuan yang hadir tepat satu orang, dan ia gugur bila anak perempuan itu dua orang atau lebih.
 
 ### 1/6 penyempurna 2/3
 
@@ -157,7 +157,7 @@ keterangan: AYAH mendapat 1/6 dan sisa, sehingga jumlahnya 2 dari 6 ([[>3-2-oran
 Bagian anak perempuan dan cucu perempuan itu bersama-sama berjumlah 2/3, persis seperti dua anak perempuan. Karena itulah cucu perempuan tidak boleh lagi mendapat 1/2 ketika ada satu anak perempuan: bagian 1/2 sudah diambil anak perempuan, dan cucu perempuan hanya menyempurnakannya.
 
 ```dasar
-Bagian 1/6 untuk cucu perempuan bersama satu anak perempuan berasal dari hadits Ibnu Mas'ud yang diriwayatkan al-Bukhari: bagian anak perempuan setengah, bagian cucu perempuan seperenam penyempurna dua pertiga, dan sisanya untuk saudari.
+Bagian 1/6 untuk cucu perempuan bersama satu anak perempuan berasal dari hadits Ibnu Mas'ud yang diriwayatkan al-Bukhari. Bunyinya: bagian anak perempuan setengah, bagian cucu perempuan seperenam penyempurna dua pertiga, dan sisanya untuk saudari.
 rujukan: R04-12
 ```
 
@@ -167,7 +167,7 @@ Berbeda dari anak perempuan, cucu perempuan dapat gugur. Tiga keadaan menggugurk
 
 Keadaan pertama adalah adanya anak laki-laki. Anak laki-laki menutup seluruh keturunan yang lebih rendah, baik cucu laki-laki maupun cucu perempuan, karena cucu terhubung kepada almarhum melalui anak.
 
-Keadaan kedua adalah adanya cucu laki-laki pada derajat yang lebih tinggi. Cucu perempuan yang berada di bawahnya gugur bukan karena jalurnya terputus menjadi lain, melainkan karena cucu laki-laki itu lebih dekat kepada almarhum: dalam satu jenis kerabat, yang lebih dekat menghijab yang lebih jauh. Cucu laki-laki yang sederajat tidak termasuk keadaan ini, karena kedudukannya sama, sehingga ia tidak menghijab, melainkan menjadi mu'ashshib ([[>5-2-tabel-hajb]]).
+Keadaan kedua adalah adanya cucu laki-laki pada derajat yang lebih tinggi. Cucu perempuan yang berada di bawahnya gugur bukan karena jalurnya terputus menjadi lain. Sebabnya, cucu laki-laki itu lebih dekat kepada almarhum. Dalam satu jenis kerabat, yang lebih dekat menghijab yang lebih jauh. Cucu laki-laki yang sederajat tidak termasuk keadaan ini, karena kedudukannya sama, sehingga ia tidak menghijab, melainkan menjadi mu'ashshib ([[>5-2-tabel-hajb]]).
 
 Keadaan ketiga adalah adanya dua anak perempuan atau lebih. Di sini cucu perempuan tidak tertutup oleh jalur, melainkan kehabisan bagian: 2/3 sudah dipakai dua anak perempuan, sehingga tidak ada lagi 1/6 yang dapat disempurnakan.
 
@@ -175,7 +175,7 @@ Pengecualiannya adalah *mu'ashshib*, yaitu cucu laki-laki yang sederajat atau le
 
 Cucu laki-laki yang lebih rendah hanya menjadikannya penerima sisa bila cucu perempuan itu belum mendapat bagian dari 2/3. Bila bagian pasti sudah didapatnya, misalnya 1/6 bersama satu anak perempuan, cucu laki-laki yang lebih rendah tidak menariknya menjadi ashabah.
 
-Keadaan ketika cucu laki-laki yang lebih rendah tetap mengashabahkannya itulah yang dikenal sebagai *qarib mubarak*, kerabat yang membawa berkah, karena tanpa dia cucu perempuan tidak mendapat apa pun.
+Keadaan ketika cucu laki-laki yang lebih rendah tetap mengashabahkannya itulah yang dikenal sebagai *qarib mubarak*, kerabat yang membawa berkah. Tanpa dia cucu perempuan tidak mendapat apa pun.
 
 ```dasar
 Cucu perempuan gugur karena dua anak perempuan atau lebih, kecuali ada laki-laki sederajat atau yang lebih rendah ketika ia belum mendapat bagian dari 2/3. An-Nawawi menyebutkannya dalam Raudhah ath-Thalibin, dan al-Mughni menukil kesepakatan ulama.
@@ -200,11 +200,11 @@ awal: AYAH, ANAK_PR, CUCU_PR
 tampil: bagian
 ```
 
-Coba tiga hal: tambahkan anak laki-laki (apa yang terjadi pada cucu perempuan?); hapus anak laki-laki lalu tambahkan cucu laki-laki; terakhir hapus cucu laki-laki dan anak perempuan sekaligus. Perhatikan cucu perempuan berganti dari 1/6, gugur, ikut sisa, sampai 1/2.
+Coba tiga hal. Tambahkan anak laki-laki (apa yang terjadi pada cucu perempuan?). Hapus anak laki-laki lalu tambahkan cucu laki-laki. Terakhir, hapus cucu laki-laki dan anak perempuan sekaligus. Perhatikan cucu perempuan berganti dari 1/6, gugur, ikut sisa, sampai 1/2.
 
 ```lipat
 judul: Qarib mubarak: kerabat yang membawa berkah
-Cucu laki-laki yang lebih rendah derajatnya hanya menjadikan cucu perempuan penerima sisa bila cucu perempuan itu belum mendapat bagian dari 2/3, misalnya ketika anak perempuannya dua. Karena tanpa dia cucu perempuan tidak mendapat apa pun, ia disebut *qarib mubarak*, kerabat yang membawa berkah.
+Cucu laki-laki yang lebih rendah derajatnya hanya menjadikan cucu perempuan penerima sisa bila cucu perempuan itu belum mendapat bagian dari 2/3. Contohnya ketika anak perempuannya dua. Karena tanpa dia cucu perempuan tidak mendapat apa pun, ia disebut *qarib mubarak*, kerabat yang membawa berkah.
 ```
 
 Rincian siapa menggugurkan siapa, termasuk kedudukan cucu perempuan yang bertingkat-tingkat, disusun sebagai tabel pada [[>5-2-tabel-hajb]]. Pola yang sama juga berlaku bagi saudari kandung dan saudari sebapak, dengan syarat tambahan yang dibahas pada [[>3-4-saudara-saudari]].
@@ -300,7 +300,7 @@ Bagian pasti keduanya sama: 1/2 bila tunggal, 2/3 bila dua atau lebih. Yang memb
 
 - Anak perempuan tidak pernah gugur. Bagiannya 1/2 atau 2/3, dan berubah menjadi penerima sisa ketika ada anak laki-laki, dengan perbandingan dua banding satu.
 - Cucu perempuan hanya mendapat 1/2 atau 2/3 bila tidak ada anak sama sekali dan tidak ada mu'ashshib. Bila ada satu anak perempuan, seluruh cucu perempuan berbagi satu bagian 1/6 penyempurna 2/3.
-- Cucu perempuan gugur karena tiga sebab: adanya anak laki-laki, yang menutup seluruh keturunan lebih rendah tanpa pengecualian; adanya cucu laki-laki yang lebih tinggi; atau adanya dua anak perempuan atau lebih. Khusus sebab terakhir, pengecualiannya cucu laki-laki sederajat, atau yang lebih rendah bila cucu perempuan belum mendapat bagian dari 2/3.
+- Cucu perempuan gugur karena tiga sebab. Pertama, adanya anak laki-laki, yang menutup seluruh keturunan lebih rendah. Kedua, adanya cucu laki-laki yang lebih tinggi. Ketiga, adanya dua anak perempuan atau lebih. Khusus sebab terakhir, pengecualiannya cucu laki-laki sederajat, atau yang lebih rendah bila cucu perempuan belum mendapat bagian dari 2/3.
 - Sisa harta dibagi dua banding satu antara laki-laki dan perempuan yang sederajat; urutan pembagiannya ketika penerimanya beberapa kelompok dibahas pada [[>4-1-tiga-jenis-ashabah]].
 
 Pola yang sama berulang pada kerabat samping. Saudari kandung dan saudari sebapak juga mengenal 1/2 dan 2/3, lalu menjadi penerima sisa karena saudara laki-lakinya, tetapi syaratnya lebih banyak. Itulah yang dibahas pada [[>3-4-saudara-saudari]].

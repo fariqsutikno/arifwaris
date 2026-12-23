@@ -111,7 +111,7 @@ awal: AYAH, IBU
 tampil: bagian
 ```
 
-Mulai dari ayah dan ibu saja, lalu coba tiga hal: tambahkan satu saudara kandung (ibu tetap?), tambahkan juga saudari kandung (ibu berubah?), lalu hapus keduanya dan tambahkan anak perempuan.
+Mulai dari ayah dan ibu saja, lalu coba tiga hal. Tambahkan satu saudara kandung (ibu tetap?). Tambahkan juga saudari kandung (ibu berubah?). Terakhir, hapus keduanya dan tambahkan anak perempuan.
 
 Keadaan terakhir pada tabel muncul ketika almarhum meninggalkan pasangan, ayah, dan ibu, tanpa ahli waris lain. Ibu saat itu tidak mendapat 1/3 dari seluruh harta, melainkan 1/3 dari sisa setelah bagian pasangan diambil. Kasus ini punya nama sendiri, [[umariyyatain|'umariyyatain]], dan memakai bagian yang tidak berasal dari Al-Qur'an. Rinciannya dibahas penuh pada [[>9-1-umariyyatain]]; di sini cukup diingat bahwa ibu memakai 1/3 sisa, bukan 1/3 harta.
 
@@ -193,17 +193,17 @@ Syaratnya sederhana: ibu tidak ada. Selama ibu masih hidup, seluruh nenek gugur,
 Ayah dan kakek tidak menggugurkan semua nenek. Ayah hanya menggugurkan nenek dari pihaknya, yaitu ibunya sendiri, sedangkan kakek hanya menggugurkan nenek yang terhubung kepada almarhum melalui dia ([[#4]]).
 
 ```dasar
-Hadits riwayat Abu Dawud dan at-Tirmidzi menyebutkan Rasulullah memberi nenek seperenam, dan para nenek berbagi angka itu. Ibnu al-Mundzir menukil kesepakatan ulama bahwa ibu menggugurkan semua nenek, dan bahwa ayah tidak menggugurkan nenek dari pihak ibu. Untuk nenek dari pihak ayah, madzhab Syafi'i bersama jumhur menyatakan ia gugur bila ayah ada; sebagian riwayat Hanbali menyatakan ia tetap mewarisi bersama ayah, dan pendapat itu hanya dicatat sebagai perbandingan.
+Hadits riwayat Abu Dawud dan at-Tirmidzi menyebutkan Rasulullah memberi nenek seperenam, dan para nenek berbagi angka itu. Ibnu al-Mundzir menukil kesepakatan ulama bahwa ibu menggugurkan semua nenek, dan bahwa ayah tidak menggugurkan nenek dari pihak ibu. Untuk nenek dari pihak ayah, madzhab Syafi'i bersama jumhur menyatakan ia gugur bila ayah ada. Sebagian riwayat Hanbali menyatakan ia tetap mewarisi bersama ayah, dan pendapat itu hanya dicatat sebagai perbandingan.
 rujukan: R04-7, R04-8, R04-10
 ```
 
 ```lipat
 judul: Hajb di antara sesama nenek
-Pada madzhab Syafi'i, nenek dekat dari pihak ibu menggugurkan nenek jauh dari pihak ayah, tetapi tidak sebaliknya: nenek dekat dari pihak ayah tidak menggugurkan nenek jauh dari pihak ibu. Bila keduanya sama-sama tidak gugur, mereka berbagi 1/6.
+Pada madzhab Syafi'i, nenek dekat dari pihak ibu menggugurkan nenek jauh dari pihak ayah. Tidak sebaliknya: nenek dekat dari pihak ayah tidak menggugurkan nenek jauh dari pihak ibu. Bila keduanya sama-sama tidak gugur, mereka berbagi 1/6.
 ```
 
 ```dasar
-Menurut pendapat yang lebih jelas dalam Raudhah ath-Thalibin, nenek dekat dari pihak ibu menggugurkan nenek jauh dari pihak ayah, sedangkan nenek dekat dari pihak ayah tidak menggugurkan nenek jauh dari pihak ibu. Madzhab Maliki sepakat dengan Syafi'i, sementara Hanafi dan Hanbali menggugurkan secara mutlak.
+Menurut pendapat yang lebih jelas dalam Raudhah ath-Thalibin, nenek dekat dari pihak ibu menggugurkan nenek jauh dari pihak ayah. Sebaliknya, nenek dekat dari pihak ayah tidak menggugurkan nenek jauh dari pihak ibu. Madzhab Maliki sepakat dengan Syafi'i, sementara Hanafi dan Hanbali menggugurkan secara mutlak.
 rujukan: R04-9
 ```
 
@@ -307,11 +307,11 @@ rujukan: R04-4
 
 ## Ringkasnya
 
-Ayah dan ibu tidak pernah gugur. Kakek baru mewarisi ketika ayah tidak ada, sedangkan nenek baru mewarisi ketika ibu tidak ada; nenek dari pihak ibu tetap mendapat bagian meski ayah masih hidup. Bagian ayah dan kakek bergantung pada keturunan almarhum, sedangkan bagian ibu bergantung pada keturunan dan jumlah saudara.
+Ayah dan ibu tidak pernah gugur. Kakek baru mewarisi ketika ayah tidak ada. Nenek baru mewarisi ketika ibu tidak ada. Nenek dari pihak ibu tetap mendapat bagian meski ayah masih hidup. Bagian ayah dan kakek bergantung pada keturunan almarhum, sedangkan bagian ibu bergantung pada keturunan dan jumlah saudara.
 
-- Ayah punya tiga keadaan: 1/6 bila ada far'u warits laki-laki, 1/6 dan sisa bila keturunannya perempuan saja, serta seluruh sisa bila tidak ada far'u warits.
+- Ayah punya tiga keadaan. Ia mendapat 1/6 bila ada far'u warits laki-laki. Ia mendapat 1/6 dan sisa bila keturunannya perempuan saja. Ia mendapat seluruh sisa bila tidak ada far'u warits.
 - Ibu mendapat 1/6 bila ada far'u warits atau dua saudara, dan 1/3 bila tidak ada keduanya. Pada 'umariyyatain ibu mendapat 1/3 sisa, dan rinciannya ada pada [[>9-1-umariyyatain]].
-- Kakek mengikuti ayah pada tiga keadaan bagian, tetapi tidak identik: ia tidak menggugurkan nenek dari pihak ayah, dan ibu mendapat 1/3 penuh ketika yang hadir kakek.
+- Kakek mengikuti ayah pada tiga keadaan bagian, tetapi tidak identik. Ia tidak menggugurkan nenek dari pihak ayah, dan ibu mendapat 1/3 penuh ketika yang hadir kakek.
 - Nenek mendapat 1/6 yang dibagi rata. Ibu menggugurkan semua nenek, ayah menggugurkan nenek dari pihaknya saja, dan nenek dekat dari pihak ibu menggugurkan nenek jauh dari pihak ayah, tetapi tidak sebaliknya.
 
 Bagian orang tua dan kakek-nenek sudah dapat ditentukan. Pertanyaan berikutnya menyangkut keturunan, yaitu bagian anak perempuan dan cucu perempuan, termasuk saat keduanya bertemu. Itulah yang dibahas pada [[>3-3-anak-cucu-saudari]].

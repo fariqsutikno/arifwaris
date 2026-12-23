@@ -47,7 +47,7 @@ Saling mewarisi | **Tidak** ada dengan ayah biologis dan kerabat ayah | **Tetap 
 Saudara | Tidak dihitung dari jalur ini | Menjadi **saudara seibu**
 ```
 
-Anak zina diperlakukan seperti anak li’an, dengan satu beda penting: nasabnya tidak bisa disambungkan ke laki-laki itu walaupun ia mengakuinya, sedangkan anak li’an tersambung lagi bila ayahnya menarik li’annya.
+Anak zina diperlakukan seperti anak li’an, dengan satu beda penting. Nasabnya tidak bisa disambungkan ke laki-laki itu walaupun ia mengakuinya. Anak li’an tersambung lagi bila ayahnya menarik li’annya.
 
 Status hubungan nasab harus diketahui lebih dahulu; jangan menyimpulkannya dari nama keluarga atau dugaan tentang perkawinan. Ketentuan anak zina dan li’an dalam sumber ini tidak boleh langsung diperluas kepada seluruh persoalan pencatatan perkawinan.
 

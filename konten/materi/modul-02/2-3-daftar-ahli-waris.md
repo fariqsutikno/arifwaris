@@ -29,7 +29,7 @@ Keluarga almarhum | tiga arah nasab
 
 ## Dua nama yang tidak ada di daftar
 
-Pak Hasan wafat dan meninggalkan istri, seorang anak laki-laki, serta seorang anak perempuan. Ketika keluarganya mengumpulkan nama kerabat, ada dua nama lain yang ikut diajukan: seorang bibi dari pihak ibu, yaitu adik perempuan ibu Pak Hasan, dan seorang keponakan perempuan, yaitu anak dari saudari perempuan Pak Hasan.
+Pak Hasan wafat dan meninggalkan istri, seorang anak laki-laki, serta seorang anak perempuan. Ketika keluarganya mengumpulkan nama kerabat, ada dua nama lain yang ikut diajukan. Yang pertama seorang bibi dari pihak ibu, yaitu adik perempuan ibu Pak Hasan. Yang kedua seorang keponakan perempuan, yaitu anak dari saudari perempuan Pak Hasan.
 
 ```tebak
 tanya: Bibi dan keponakan itu sering membantu keluarga Pak Hasan. Apakah mereka ikut mendapat bagian bersama istri dan kedua anaknya?
@@ -77,7 +77,7 @@ rujukan: R03-7
 
 ## Lima belas ahli waris laki-laki
 
-Daftar lengkap ahli waris laki-laki berisi lima belas nama. Jangan menghafalnya baris per baris; perhatikan polanya. Daftar itu bergerak dari yang paling dekat: ke bawah (anak, cucu), ke atas (ayah, kakek), lalu ke samping makin jauh (saudara, keponakan, paman, sepupu), dan ditutup dua sebab di luar nasab (suami, mu'tiq). Beberapa nama mewakili satu kelompok kerabat, misalnya cucu laki-laki mencakup cucu dari anak laki-laki beserta keturunannya ke bawah.
+Daftar lengkap ahli waris laki-laki berisi lima belas nama. Jangan menghafalnya baris per baris; perhatikan polanya. Daftar itu bergerak dari yang paling dekat: ke bawah (anak, cucu) dan ke atas (ayah, kakek). Setelah itu ke samping makin jauh (saudara, keponakan, paman, sepupu). Terakhir, daftar ditutup dua sebab di luar nasab (suami, mu'tiq). Beberapa nama mewakili satu kelompok kerabat, misalnya cucu laki-laki mencakup cucu dari anak laki-laki beserta keturunannya ke bawah.
 
 | No | Ahli waris | Keterangan |
 |---|---|---|
@@ -203,13 +203,13 @@ Satu hal perlu dicatat: kerabat di luar daftar tidak sama dengan orang yang terk
 
 ```tebak
 tanya: Bayangkan kamu menjelaskan kepada keluarga Pak Hasan yang kecewa: mengapa bibinya tidak dihitung, padahal ia kerabat dekat dan bukan pembunuh atau beda agama? Jelaskan dalam dua kalimat.
-jawab: Bibi tidak termasuk dua puluh lima ahli waris dalam daftar faraidh; ia termasuk dzawil arham. Itu bukan karena ada penghalang pada dirinya, melainkan karena namanya memang tidak ada di daftar, dan dzawil arham baru mewarisi bila tidak ada ahli waris dari daftar itu.
+jawab: Bibi tidak termasuk dua puluh lima ahli waris dalam daftar faraidh; ia termasuk dzawil arham. Itu bukan karena ada penghalang pada dirinya, melainkan karena namanya memang tidak ada di daftar. Dzawil arham baru mewarisi bila tidak ada ahli waris dari daftar itu.
 ```
 
 Beberapa kekeliruan berikut muncul ketika daftar ahli waris disusun dari ingatan.
 
-- **Memasukkan semua kerabat ke dalam daftar.** Bibi, paman dari pihak ibu, dan anak saudari perempuan bukan ahli waris dari dua puluh lima nama, melainkan dzawil arham ([[#6]]).
-- **Menganggap anak dari anak perempuan sebagai cucu yang mewarisi.** Cucu yang masuk daftar adalah cucu dari anak laki-laki, karena tidak ada laki-laki yang bernasab melalui perempuan kecuali saudara seibu ([[#2]]).
+- **Memasukkan semua kerabat ke dalam daftar.** Bibi, paman dari pihak ibu, dan anak saudari perempuan bukan ahli waris dari dua puluh lima nama. Mereka dzawil arham ([[#6]]).
+- **Menganggap anak dari anak perempuan sebagai cucu yang mewarisi.** Cucu yang masuk daftar adalah cucu dari anak laki-laki. Sebabnya, tidak ada laki-laki yang bernasab melalui perempuan kecuali saudara seibu ([[#2]]).
 - **Mengira hanya ada satu paman dan satu sepupu.** Paman mencakup paman ayah dan paman kakek, sedangkan sepupu mencakup anak dari semua paman itu ([[#3]]).
 - **Menganggap hitungan 15 dan 10 bertentangan dengan 10 dan 7.** Keduanya berisi orang yang sama, hanya berbeda cara memerinci jalurnya ([[#4a]]).
 - **Menyimpulkan bagian dari daftar saja.** Daftar hanya menyebut siapa yang mungkin hadir, sedangkan besarnya bagian ditentukan cara mewarisi masing-masing ([[>2-4-tiga-cara-mewarisi]]).
@@ -223,7 +223,7 @@ tanya: Seorang laki-laki wafat dan meninggalkan seorang bibi dari pihak ibu sert
 - Ia mendapat bagian karena termasuk ahli waris perempuan | Belum tepat. Bibi tidak termasuk sepuluh ahli waris perempuan ([[#4]]).
 * Ia bukan ahli waris dari dua puluh lima nama, tetapi dzawil arham | Tepat. Bibi termasuk kerabat di luar daftar ([[#6]]).
 - Ia terkena penghalang waris | Belum tepat. Penghalang waris adalah keadaan pada dirinya, sedangkan bibi hanya tidak termasuk daftar ([[#6]]).
-pembahasan: Bibi, paman dari pihak ibu, dan anak dari saudari perempuan termasuk dzawil arham, yang baru mewarisi bila tidak ada ahli waris dari dua puluh lima nama.
+pembahasan: Bibi, paman dari pihak ibu, dan anak dari saudari perempuan termasuk dzawil arham. Mereka baru mewarisi bila tidak ada ahli waris dari dua puluh lima nama.
 rujukan: R03-7
 ```
 
@@ -270,4 +270,4 @@ Daftar ahli waris disusun dari peta keluarga, bukan dari kedekatan perasaan. Ara
 - Bila semua ahli waris hadir, hanya ayah, ibu, anak laki-laki, anak perempuan, dan salah satu pasangan yang menerima bagian.
 - Kerabat di luar dua puluh lima nama disebut dzawil arham, dan bukan ahli waris dari daftar ini.
 
-Daftar ini belum memberi tahu berapa bagian setiap orang, karena satu hal masih belum dibedakan: ada ahli waris yang bagiannya sudah pasti, ada yang mengambil sisa, dan ada yang bisa keduanya. Pembagian itu dibahas pada [[>2-4-tiga-cara-mewarisi]].
+Daftar ini belum memberi tahu berapa bagian setiap orang. Satu hal masih belum dibedakan. Ada ahli waris yang bagiannya sudah pasti, ada yang mengambil sisa, dan ada yang bisa keduanya. Pembagian itu dibahas pada [[>2-4-tiga-cara-mewarisi]].

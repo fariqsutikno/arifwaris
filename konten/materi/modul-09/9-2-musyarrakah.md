@@ -188,7 +188,7 @@ rujukan: R07-3
 ```soal
 kode: K-9.2-4
 tingkat: sulit
-tanya: Temanmu berkata, "Karena Hanafi dan Hanbali tidak menerapkan tasyrik, saudara kandung di madzhab Syafi'i juga tidak mendapat apa pun pada kasus ini." Bagaimana kamu menilainya?
+tanya: Temanmu berkata, "Karena Hanafi dan Hanbali tidak menerapkan tasyrik. Jadi saudara kandung di madzhab Syafi'i juga tidak mendapat apa pun pada kasus ini." Bagaimana kamu menilainya?
 - Benar, semua madzhab sama | Belum tepat. Syafi'i dan Maliki menerapkan tasyrik ([[#3]]).
 * Keliru: Syafi'i menerapkan tasyrik, sehingga saudara kandung ikut sepertiga | Tepat. Pendapat tanpa tasyrik hanya pembanding ([[#3]]).
 - Keliru: saudara kandung mendapat sisa 1/6 | Belum tepat. Pembagiannya sama rata dalam sepertiga ([[#3]]).

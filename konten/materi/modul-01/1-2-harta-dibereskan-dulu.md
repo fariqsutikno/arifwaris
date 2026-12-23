@@ -97,7 +97,7 @@ Pada contoh Pak Hasan, biaya ini Rp5.000.000. Angka tersebut adalah biaya dalam 
 
 ### Hutang kepada Allah dan kepada manusia
 
-Sesudah biaya jenazah, hutang pewaris dilunasi. Hutang di sini mencakup kewajiban kepada manusia dan kepada Allah, seperti zakat, kafarat, nadzar, serta haji wajib. Hak zakat yang sudah melekat pada harta tertentu diperiksa pada urutan pertama; karena itu, pencatatan perlu membedakan hak atas barang dengan hutang yang tidak melekat pada barang tertentu.
+Sesudah biaya jenazah, hutang pewaris dilunasi. Hutang di sini mencakup kewajiban kepada manusia dan kepada Allah, seperti zakat, kafarat, nadzar, serta haji wajib. Hak zakat yang sudah melekat pada harta tertentu diperiksa pada urutan pertama. Karena itu, pencatatan perlu membedakan hak atas barang dengan hutang yang tidak melekat pada barang tertentu.
 
 Hutang Pak Hasan kepada manusia sebesar Rp25.000.000 diselesaikan pada tahap ini. Lihat bagaimana hartanya menyusut sejauh ini:
 
@@ -217,7 +217,7 @@ Berapa sisa setelah semua hak itu selesai? -> jumlah itulah yang diserahkan untu
 ```
 
 ```tebak
-tanya: Bayangkan kamu jadi penengah di keluarga yang sedang berselisih. Satu orang ingin langsung membagi seluruh harta, satu lagi ingin wasiat dihitung 1/3 dari harta awal, dan satu lagi bilang wasiat untuk adiknya pasti sah karena kecil. Tunjukkan di mana keliru ketiganya, dengan kata-katamu sendiri.
+tanya: Bayangkan kamu jadi penengah di keluarga yang sedang berselisih. Satu orang ingin langsung membagi seluruh harta. Satu lagi ingin wasiat dihitung 1/3 dari harta awal. Yang lain bilang wasiat untuk adiknya pasti sah karena kecil. Tunjukkan di mana keliru ketiganya, dengan kata-katamu sendiri.
 jawab: Orang pertama melompati pintu jenazah, hutang, dan wasiat. Orang kedua mengambil 1/3 dari angka awal, padahal batasnya 1/3 dari sisa setelah hutang. Orang ketiga hanya memeriksa jumlah; wasiat untuk ahli waris tetap perlu persetujuan ahli waris lain setelah wafat.
 ```
 

@@ -314,7 +314,7 @@ rujukan: R09-3, R10-2
 
 ## Ringkasnya
 
-Pembagian warisan menjawab sembilan pertanyaan yang saling bergantung. Pada keluarga Pak Rahmat, pemeriksaan itu membawa kita dari harta bersih dan daftar empat orang menuju tiga penerima dengan saham 3, 4, dan 17 dari 24.
+Pembagian warisan menjawab sembilan pertanyaan yang saling bergantung. Pada keluarga Pak Rahmat, kita mulai dari harta bersih dan daftar empat orang. Hasilnya tiga penerima dengan saham 3, 4, dan 17 dari 24.
 
 - Harta bersih, daftar ahli waris, dan penghalang waris diperiksa sebelum pembagian.
 - Hajb menentukan pengaruh keberadaan ahli waris lain; sesudah itu kita menetapkan bagian pasti dan sisa.

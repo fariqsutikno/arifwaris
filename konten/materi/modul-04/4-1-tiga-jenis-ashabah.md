@@ -84,7 +84,7 @@ rujukan: R05-1
 
 ### Karena bersama laki-laki yang mengashabahkannya
 
-[[bil-ghair]] berlaku pada empat pasangan: anak perempuan bersama anak laki-laki, cucu perempuan bersama cucu laki-laki, saudari kandung bersama saudara kandung, dan saudari sebapak bersama saudara sebapak. Di dalam kelompok tersebut, bagian laki-laki dua kali bagian perempuan.
+[[bil-ghair]] berlaku pada empat pasangan. Yaitu anak perempuan bersama anak laki-laki, cucu perempuan bersama cucu laki-laki, saudari kandung bersama saudara kandung, dan saudari sebapak bersama saudara sebapak. Di dalam kelompok tersebut, bagian laki-laki dua kali bagian perempuan.
 
 Pada kasus pembuka, istri mendapat 1/8. Sisanya dibagi kepada kedua anak dengan perbandingan 2:1. Anak perempuan tidak lagi mengambil 1/2, karena ia kini berbagi sisa bersama anak laki-laki.
 

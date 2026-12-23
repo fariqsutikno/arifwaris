@@ -83,7 +83,7 @@ tanya: Dalam waris, anak laki-laki mendapat dua kali anak perempuan. Mengapa dal
 jawab: Karena keduanya kejadian yang berbeda. Dalam waris, bagian ditentukan setelah pewaris wafat dan mengikuti susunan ahli waris pada saat itu. Dalam hibah, orang tua masih hidup dan sedang memindahkan miliknya. Jadi perbandingan waris tidak bisa langsung dipakai untuk menilai hibah.
 ```
 
-Contoh ayah tadi terjadi ketika ia sehat. Jika pemberian dilakukan saat sakit menjelang wafat, atau *sakit maut*, ada ketentuan lain: hibah dan seluruh *tabarru'*, yaitu pemberian tanpa imbalan, diperhitungkan dari 1/3 seperti wasiat.
+Contoh ayah tadi terjadi ketika ia sehat. Jika pemberian dilakukan saat sakit menjelang wafat, atau *sakit maut*, ada ketentuan lain. Hibah dan seluruh *tabarru'*, yaitu pemberian tanpa imbalan, diperhitungkan dari 1/3 seperti wasiat.
 
 Misalnya, seseorang menyerahkan uang sebagai hibah ketika sakit maut. Jangan langsung memperlakukannya seperti motor Pak Rahmat yang diberikan ketika sehat; pemberian uang itu perlu diperiksa dalam batas 1/3. Jadi ada dua pertanyaan: **kapan** diberikan, dan **sudah diserahkan** atau belum. Setiap pemberian semasa hidup jatuh ke salah satu kotak ini:
 
@@ -126,7 +126,7 @@ Penjelasan harta pasangan ini bersumber dari keputusan lembaga fatwa modern. Kep
 ```soal
 kode: K-1.4-4
 tingkat: menengah
-tanya: Selama menikah, Bu Sari (1) membayar uang muka mobil keluarga dari tabungannya, (2) belanja sayur setiap hari dengan uangnya sendiri, dan (3) menjaga toko suaminya tanpa upah yang disepakati, pekerjaan yang biasanya dibayar. Mana yang perlu diperiksa sebagai hak Bu Sari sebelum harta suaminya dibagi?
+tanya: Selama menikah, Bu Sari melakukan tiga hal. (1) Membayar uang muka mobil keluarga dari tabungannya. (2) Belanja sayur setiap hari dengan uangnya sendiri. (3) Menjaga toko suaminya tanpa upah yang disepakati. Pekerjaan itu biasanya dibayar. Mana yang perlu diperiksa sebagai hak Bu Sari sebelum harta suaminya dibagi?
 - Hanya (2), karena paling sering dikeluarkan | Belum tepat. Belanja harian yang lazim habis tidak menimbulkan hak penggantian ([[#4]]).
 * (1) dan (3) | Tepat. Uang muka mobil adalah sumbangan harta, dan menjaga toko yang lazim dibayar menimbulkan hak upah wajar.
 - Semuanya, karena semua uangnya sendiri | Belum tepat. Belanja harian berbeda dari modal atau pembelian barang.
@@ -140,7 +140,7 @@ Jika terjadi sengketa tanpa kesepakatan dan bukti, alat bukti syar'i dipakai unt
 ```
 
 ```dasar
-Keputusan Lajnah al-Ijtihad wa al-Fatwa tahun 1444 H memisahkan tanggungan harta suami dan istri serta membedakan hak atas modal, pembelian barang, pekerjaan berupah, dan kebutuhan harian. Ini keputusan lembaga fatwa modern, bukan nukilan madzhab klasik.
+Keputusan Lajnah al-Ijtihad wa al-Fatwa tahun 1444 H memisahkan tanggungan harta suami dan istri. Keputusan itu juga membedakan hak atas modal, pembelian barang, pekerjaan berupah, dan kebutuhan harian. Ini keputusan lembaga fatwa modern, bukan nukilan madzhab klasik.
 rujukan: R19-5
 ```
 
@@ -155,7 +155,7 @@ Saat membuka Lab dari tabel pembuka, perhatikan bahwa angka masukannya sudah ber
 ## Apa yang perlu diperiksa sebelum melanjutkan?
 
 ```tebak
-tanya: Sebelum membaca daftar di bawah, coba susun sendiri: pertanyaan apa saja yang akan kamu ajukan pada setiap barang di rumah almarhum sebelum menulisnya sebagai tirkah?
+tanya: Sebelum membaca daftar di bawah, coba susun sendiri. Pertanyaan apa saja yang akan kamu ajukan pada setiap barang di rumah almarhum sebelum menulisnya sebagai tirkah?
 jawab: Sudah dihibahkan dan diserahkan semasa hidup? Milik pasangan atau hasil usaha bersama? Kalau bukan keduanya, barulah barang itu milik pewaris. Cocokkan dengan tiga pertanyaan di bawah.
 ```
 

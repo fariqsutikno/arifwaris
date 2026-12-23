@@ -83,7 +83,7 @@ terjemah: Kemenag RI
 
 Ada tiga syarat sebelum 1/2 atau 2/3 diberikan: tidak ada [[faru-warits|far'u warits]], tidak ada [[ashl-warits|ashl warits]] laki-laki, dan tidak ada saudara laki-laki kandung. Bila saudara laki-laki kandung hadir, saudari kandung tidak lagi menerima bagian pasti, melainkan ikut mengambil sisa ([[#2b]]).
 
-Ashl warits laki-laki di sini mencakup ayah dan kakek, tetapi keduanya tidak berkedudukan sama terhadap para saudara. Ayah menggugurkan saudari kandung sepenuhnya. Kakek tidak menggugurkannya: bila ada kakek, pembagian mengikuti aturan kakek bersama saudara, yaitu kakek mengambil bagian secara muqasamah atau 1/3, sehingga 1/2 dan 2/3 tidak dipakai apa adanya ([[>10-1-kakek-dan-saudara]]).
+Ashl warits laki-laki di sini mencakup ayah dan kakek, tetapi keduanya tidak berkedudukan sama terhadap para saudara. Ayah menggugurkan saudari kandung sepenuhnya. Kakek tidak menggugurkannya. Bila ada kakek, pembagian mengikuti aturan kakek bersama saudara, yaitu kakek mengambil bagian secara muqasamah atau 1/3. Jadi 1/2 dan 2/3 tidak dipakai apa adanya ([[>10-1-kakek-dan-saudara]]).
 
 Perbedaan madzhab pada titik ini tidak diselesaikan di sini.
 
@@ -165,7 +165,7 @@ Saudari sebapak gugur karena anak laki-laki, cucu laki-laki, dan ayah, sama sepe
 
 Dua keadaan lain menggugurkannya, dan keduanya datang dari pihak saudari kandung. Ia gugur bila saudari kandung sudah menjadi penerima sisa, sebab sisa harta sudah diambil saudari kandung ([[#2c]]). Ia juga gugur bila saudari kandung berjumlah dua orang atau lebih, sebab 2/3 sudah habis dipakai mereka sehingga tidak ada bagian yang tersisa.
 
-Keadaan yang kedua punya satu pengecualian: bila ada saudara laki-laki sebapak, ia menarik saudari sebapak menjadi penerima sisa, sehingga saudari sebapak tetap mendapat bagian walaupun saudari kandung dua orang atau lebih.
+Keadaan yang kedua punya satu pengecualian: bila ada saudara laki-laki sebapak, ia menarik saudari sebapak menjadi penerima sisa. Akibatnya saudari sebapak tetap mendapat bagian walaupun saudari kandung dua orang atau lebih.
 
 ```tebak
 tanya: Bayangkan saudari sebapak sedang mendapat 1/6 penyempurna. Lalu ternyata ada saudara laki-laki sebapak yang ikut hadir. Menurutmu nasib saudari sebapak membaik atau memburuk?
@@ -238,7 +238,7 @@ Tiga hal khas membedakan saudara seibu dari saudara kandung. Pertama, laki-laki 
 Kelompok ini juga paling mudah gugur. Keturunan almarhum sudah cukup untuk menggugurkannya, **termasuk anak perempuan dan cucu perempuan**, sedangkan saudari kandung tidak gugur oleh keturunan perempuan ([[>5-1-hajb]]).
 
 ```dasar
-Bagian 1/6 untuk seorang saudara seibu dan 1/3 untuk dua atau lebih, dibagi rata antara laki-laki dan perempuan, bersumber dari An-Nisa' 12 dan disebutkan an-Nawawi dalam Raudhah ath-Thalibin.
+Bagian 1/6 untuk seorang saudara seibu dan 1/3 untuk dua atau lebih, dibagi rata antara laki-laki dan perempuan. Sumbernya An-Nisa' 12 dan disebutkan an-Nawawi dalam Raudhah ath-Thalibin.
 rujukan: R04-16
 ```
 
@@ -288,11 +288,11 @@ Apakah saudari sebapak bersama dua saudari kandung atau lebih? -> gugur, kecuali
 
 Kekeliruan berikut muncul ketika bagian para saudara ditentukan dari ingatan, tanpa memeriksa kerabat lain yang hadir.
 
-- **Memberi saudari kandung 1/2 atau 2/3 apa adanya padahal ada kakek.** Kakek tidak menggugurkan saudari kandung, tetapi kehadirannya memindahkan pembagian ke aturan kakek bersama saudara: kakek mengambil bagian secara muqasamah atau 1/3, sehingga 1/2 dan 2/3 tidak dipakai apa adanya ([[>10-1-kakek-dan-saudara]]).
-- **Memberi saudari kandung 1/2 padahal ada anak perempuan.** Bagian pasti itu hanya berlaku bila tidak ada anak atau cucu, ayah, dan saudara laki-laki kandung; bersama anak perempuan, saudari kandung menjadi penerima sisa ([[#2c]]).
+- **Memberi saudari kandung 1/2 atau 2/3 apa adanya padahal ada kakek.** Kakek tidak menggugurkan saudari kandung. Namun kehadirannya memindahkan pembagian ke aturan kakek bersama saudara. Kakek mengambil bagian secara muqasamah atau 1/3. Jadi 1/2 dan 2/3 tidak dipakai apa adanya ([[>10-1-kakek-dan-saudara]]).
+- **Memberi saudari kandung 1/2 padahal ada anak perempuan.** Bagian pasti itu hanya berlaku bila tidak ada anak atau cucu, ayah, dan saudara laki-laki kandung. Bersama anak perempuan, saudari kandung menjadi penerima sisa ([[#2c]]).
 - **Menggugurkan saudari kandung karena ada anak perempuan.** Yang menggugurkannya adalah keturunan laki-laki, bukan keturunan perempuan ([[#2d]]).
 - **Menyamakan kakek dengan ayah.** Ayah menggugurkan para saudara, sedangkan kedudukan kakek terhadap mereka dibahas tersendiri ([[#2a]]).
-- **Memberi saudari sebapak 1/2 atau 2/3 padahal ada saudari kandung.** Yang berlaku 1/6 penyempurna bila saudari kandung satu orang, dan gugur bila dua orang atau lebih ([[#3b]]).
+- **Memberi saudari sebapak 1/2 atau 2/3 padahal ada saudari kandung.** Yang berlaku 1/6 penyempurna bila saudari kandung satu orang. Ia gugur bila dua orang atau lebih ([[#3b]]).
 - **Membagi 1/3 saudara seibu dua banding satu.** Kelompok ini dibagi rata; aturan dua banding satu tidak berlaku bagi mereka ([[#4]]).
 - **Menghitung saudara seibu padahal ada anak perempuan.** Keturunan perempuan sudah cukup untuk menggugurkannya ([[#4]]).
 
@@ -347,7 +347,7 @@ rujukan: R05-5, R04-14
 Para saudara menerima bagian pasti yang bentuknya mirip dengan bagian anak perempuan, tetapi syaratnya lebih banyak karena mereka terhubung kepada almarhum melalui perantara. Kedudukan kakek terhadap mereka dibahas tersendiri pada [[>10-1-kakek-dan-saudara]].
 
 - **Saudari kandung**: 1/2 bila tunggal, 2/3 bila berkelompok, dengan syarat tidak ada far'u warits dan tidak ada ashl warits laki-laki. Menjadi penerima sisa bersama saudara laki-laki kandung atau karena keturunan perempuan; gugur oleh keturunan laki-laki dan ayah.
-- **Saudari sebapak**: pola sama dengan syarat lebih ketat, 1/6 penyempurna bila saudari kandungnya satu orang; gugur oleh saudara laki-laki kandung, saudari kandung yang mengambil sisa, dan dua saudari kandung atau lebih.
+- **Saudari sebapak**: pola sama dengan syarat lebih ketat, 1/6 penyempurna bila saudari kandungnya satu orang. Ia gugur oleh saudara laki-laki kandung, saudari kandung yang mengambil sisa, dan dua saudari kandung atau lebih.
 - **Saudara dan saudari seibu**: 1/6 bila satu orang, 1/3 bila berkelompok dan dibagi rata; hanya mewarisi dalam [[kalalah|kalalah]], gugur oleh keturunan apa pun.
 
 Dengan pelajaran ini, keenam bagian pasti sudah lengkap dibahas beserta pemiliknya. Yang belum terjawab adalah pertanyaan berikutnya: siapa yang mengambil sisa harta, dan bagaimana sisa itu dibagi ketika penerimanya beberapa kelompok. Pertanyaan itulah yang membuka modul berikutnya, yaitu ashabah ([[>4-1-tiga-jenis-ashabah]]).

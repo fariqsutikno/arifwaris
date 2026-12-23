@@ -252,10 +252,10 @@ Dugaan bahwa talak dipakai untuk menghalangi warisan tetap harus dibuktikan.
 
 Beberapa kekeliruan berikut muncul ketika pemeriksaan penghalang dilewati atau dicampur dengan kaidah hajb.
 
-- **Menghitung kerabat yang terkena penghalang saat menurunkan bagian ibu.** Pembunuh dan kerabat yang gugur karena ayah sama-sama tidak mendapat bagian, tetapi hanya yang kedua tetap dihitung sebagai kerabat ([[#5]]).
-- **Mengira penghalang membuat seluruh keluarga kehilangan warisan.** Yang dikeluarkan hanya orang yang terkena penghalang, sedangkan ahli waris lain tetap mendapat bagiannya ([[#1|gambaran masalah di awal]]).
+- **Menghitung kerabat yang terkena penghalang saat menurunkan bagian ibu.** Pembunuh dan kerabat yang gugur karena ayah sama-sama tidak mendapat bagian. Namun hanya yang kedua tetap dihitung sebagai kerabat ([[#5]]).
+- **Mengira penghalang membuat seluruh keluarga kehilangan warisan.** Yang dikeluarkan hanya orang yang terkena penghalang. Ahli waris lain tetap mendapat bagiannya ([[#1|gambaran masalah di awal]]).
 - **Menyimpulkan jenis pembunuhan dari susunan ahli waris.** Penetapan jenis pembunuhan bergantung pada pembuktian peristiwanya, bukan pada daftar kerabat ([[#3b]]).
-- **Mengira anak laki-laki kebal dari semua penyaringan.** Anak laki-laki memang tidak pernah gugur karena adanya ahli waris lain ([[>5-1-hajb#3]]), tetapi penghalang waris tetap berlaku padanya. Seorang anak laki-laki yang terbukti membunuh ayahnya tidak mewarisi ([[#5]]).
+- **Mengira anak laki-laki kebal dari semua penyaringan.** Anak laki-laki memang tidak pernah gugur karena adanya ahli waris lain ([[>5-1-hajb#3]]). Namun penghalang waris tetap berlaku padanya. Seorang anak laki-laki yang terbukti membunuh ayahnya tidak mewarisi ([[#5]]).
 - **Menilai agama setelah pembagian berjalan.** Status agama dinilai pada saat pewaris wafat, bukan pada saat harta dibagikan ([[#3c]]).
 
 ```video

@@ -94,7 +94,7 @@ Kata “semua di atas” menunjukkan urutan kekuatan, bukan berarti semua orang 
 
 Cucu perempuan mendapat 1/6 bersama satu anak perempuan jika tidak ada [[muashshib|mu'ashshib]]. Ini adalah [[takmilah-tsulutsain|penyempurna 2/3]]. Jika anak perempuan berjumlah dua atau lebih, jatah 2/3 telah penuh sehingga cucu perempuan gugur, kecuali ada laki-laki yang mengashabahkannya.
 
-Cucu laki-laki sederajat membuatnya menjadi ashabah bil ghair. Cucu laki-laki yang lebih rendah juga dapat menariknya menjadi ashabah jika ia membutuhkan, yakni jika ia tidak mendapat bagian pasti karena 2/3 telah dihabiskan perempuan di atasnya. Keadaan ini disebut [[qarib-mubarak]]. Namun, bila cucu perempuan sudah menerima 1/6, laki-laki yang lebih rendah tidak mengubahnya menjadi ashabah.
+Cucu laki-laki sederajat membuatnya menjadi ashabah bil ghair. Cucu laki-laki yang lebih rendah juga dapat menariknya menjadi ashabah jika ia membutuhkan. Maksudnya, jika ia tidak mendapat bagian pasti karena 2/3 telah dihabiskan perempuan di atasnya. Keadaan ini disebut [[qarib-mubarak]]. Namun, bila cucu perempuan sudah menerima 1/6, laki-laki yang lebih rendah tidak mengubahnya menjadi ashabah.
 
 Kasus pembuka menampilkan dua anak perempuan yang menerima 2/3, kemudian cucu perempuan dan cucu laki-laki sederajat membagi sisa 1/3 dengan rasio 1:2. Kehadiran mu'ashshib membuat cucu perempuan yang tadinya gugur ikut mendapat bagian.
 

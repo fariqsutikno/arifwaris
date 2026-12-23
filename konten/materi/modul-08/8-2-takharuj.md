@@ -44,7 +44,7 @@ harta: 120.000.000
 harapan: SUAMI 3, IBU 2, PAMAN_KANDUNG 1; ashl 6
 ```
 
-Pembagian semula tetap perlu diketahui. Tanpa itu, tidak jelas hak mana yang dilepas dan bagaimana hak ahli waris lain dibandingkan. Sesudah rumah dikeluarkan sebagai imbalan, sisa harta dibagikan kepada ibu dan paman dengan perbandingan 2 : 1, sehingga ibu menerima 2/3 sisa harta dan paman 1/3.
+Pembagian semula tetap perlu diketahui. Tanpa itu, tidak jelas hak mana yang dilepas dan bagaimana hak ahli waris lain dibandingkan. Sesudah rumah dikeluarkan sebagai imbalan, sisa harta dibagikan kepada ibu dan paman dengan perbandingan 2 : 1. Jadi ibu menerima 2/3 sisa harta dan paman 1/3.
 
 ## Kesepakatan atas hak yang telah diketahui
 

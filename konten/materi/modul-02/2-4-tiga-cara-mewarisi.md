@@ -19,7 +19,7 @@ hasil: cara mewarisi setiap ahli waris, yang siap diisi besar bagiannya pada tah
 
 ## Satu kasus, empat orang
 
-Pelajaran sebelumnya berhenti pada daftar nama. Daftar itu belum memberi tahu berapa bagian setiap orang, karena satu hal masih belum dibedakan: ada ahli waris yang bagiannya sudah pasti, ada yang mengambil sisa, dan ada yang bisa keduanya. Untuk melihat bedanya, perhatikan kasus berikut.
+Pelajaran sebelumnya berhenti pada daftar nama. Daftar itu belum memberi tahu berapa bagian setiap orang. Satu hal masih belum dibedakan. Ada ahli waris yang bagiannya sudah pasti, ada yang mengambil sisa, dan ada yang bisa keduanya. Untuk melihat bedanya, perhatikan kasus berikut.
 
 Pak Salim wafat dan meninggalkan istri, seorang anak laki-laki, ayah, dan ibunya.
 

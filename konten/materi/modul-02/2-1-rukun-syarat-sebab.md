@@ -59,7 +59,7 @@ Perpindahan harta dari orang yang wafat kepada keluarganya baru bisa terjadi jik
 Ketiganya disebut rukun karena harus lengkap.
 
 ```tebak
-tanya: Bayangkan tiga keadaan: (a) orang yang wafat tidak meninggalkan harta apa pun, (b) tidak ada ahli waris yang hidup, (c) seorang ayah masih hidup tetapi anak-anaknya sudah membagi hartanya. Pada keadaan mana warisan bisa berjalan?
+tanya: Bayangkan tiga keadaan. (a) Orang yang wafat tidak meninggalkan harta apa pun. (b) Tidak ada ahli waris yang hidup. (c) Seorang ayah masih hidup tetapi anak-anaknya sudah membagi hartanya. Pada keadaan mana warisan bisa berjalan?
 jawab: Tidak satu pun. Pada (a) tidak ada yang dapat dibagi, pada (b) harta tidak punya tujuan perpindahan, dan pada (c) belum ada orang yang wafat. Bila satu unsur saja tidak ada, warisan tidak berjalan, bukan sekadar berkurang.
 ```
 
@@ -86,7 +86,7 @@ judul: Cara mengingat tiga bentuk kematian
 - Taqdiri | dianggap terjadi karena keadaan tertentu
 ```
 
-Pembedaan ini berguna ketika harta mulai dibagi. Kematian hakiki hampir selalu jelas tanggalnya. Untuk dua bentuk lainnya, saat wafat ditentukan oleh putusan atau oleh keadaan yang menyebabkannya, dan saat itulah yang dipakai untuk menilai siapa saja yang masih hidup.
+Pembedaan ini berguna ketika harta mulai dibagi. Kematian hakiki hampir selalu jelas tanggalnya. Untuk dua bentuk lainnya, saat wafat ditentukan oleh putusan atau oleh keadaan yang menyebabkannya. Saat itulah yang dipakai untuk menilai siapa saja yang masih hidup.
 
 ### Hidupnya ahli waris saat pewaris wafat
 
@@ -156,11 +156,11 @@ Ringkasnya, inilah keadaan yang perlu dibedakan:
 | Sudah ditalak ba'in | Tidak |
 | Akadnya fasid atau batil | Tidak |
 
-Ketentuan tentang *talak ba'in* inilah yang menjawab pertanyaan pertama pada [[#1|gambaran masalah]]. Perempuan yang pernah menjadi istri Pak Rahmat dahulu terhubung melalui akad yang sah, tetapi akad itu sudah berakhir dengan *talak ba'in* beberapa tahun sebelum Pak Rahmat wafat. Karena sebab warisnya tidak ada lagi saat itu, ia tidak masuk daftar ahli waris, meskipun hubungan baik keduanya masih terjaga.
+Ketentuan tentang *talak ba'in* inilah yang menjawab pertanyaan pertama pada [[#1|gambaran masalah]]. Perempuan yang pernah menjadi istri Pak Rahmat dahulu terhubung melalui akad yang sah. Namun akad itu sudah berakhir dengan *talak ba'in* beberapa tahun sebelum Pak Rahmat wafat. Karena sebab warisnya tidak ada lagi saat itu, ia tidak masuk daftar ahli waris, meskipun hubungan baik keduanya masih terjaga.
 
 ```lipat
 judul: Bagaimana kalau talak ba'in dijatuhkan saat sakit menjelang wafat?
-Ada satu keadaan yang perlu diperiksa tersendiri, yaitu *talak ba'in* yang dijatuhkan ketika suami sedang sakit menjelang wafat, dengan dugaan bahwa talak itu dipakai untuk menghalangi istri dari warisan. Menurut madzhab Syafi'i dalam pendapat yang dipakai, istri yang ditalak ba'in dalam keadaan seperti itu tidak mewarisi. Hal seperti itu perlu ditelusuri lebih lanjut, karena tuduhan menghalangi warisan harus dibuktikan ([[>2-2-penghalang-waris]]). Pada kasus Pak Rahmat, talak itu sudah terjadi beberapa tahun sebelum wafat, sehingga keadaan tersebut tidak berlaku.
+Ada satu keadaan yang perlu diperiksa tersendiri, yaitu *talak ba'in* yang dijatuhkan ketika suami sedang sakit menjelang wafat. Diduga talak itu dipakai untuk menghalangi istri dari warisan. Menurut madzhab Syafi'i dalam pendapat yang dipakai, istri yang ditalak ba'in dalam keadaan seperti itu tidak mewarisi. Hal seperti itu perlu ditelusuri lebih lanjut, karena tuduhan menghalangi warisan harus dibuktikan ([[>2-2-penghalang-waris]]). Pada kasus Pak Rahmat, talak itu sudah terjadi beberapa tahun sebelum wafat, sehingga keadaan tersebut tidak berlaku.
 ```
 
 ```soal
@@ -194,7 +194,7 @@ tanya: Perhatikan kata "milik orang yang memerdekakan". Kalau begitu, siapa mewa
 jawab: Hanya satu arah. Orang yang memerdekakan, atau [[mutiq|mu'tiq]], menjadi ahli waris bagi orang yang dimerdekakan. Orang yang dimerdekakan tidak mewarisi orang yang memerdekakannya.
 ```
 
-Kedudukan mu'tiq bukan sebagai penerima bagian pasti, melainkan sebagai penerima sisa, dan ia mengambil sisa itu karena dirinya sendiri. Bila mu'tiq sudah wafat, wala' itu berpindah kepada [[ashabah|'ashabah]]-nya, yaitu kerabat laki-laki yang menerima sisa karena dirinya sendiri, bukan kepada kerabat yang menjadi ashabah karena laki-laki lain.
+Kedudukan mu'tiq bukan sebagai penerima bagian pasti, melainkan sebagai penerima sisa, dan ia mengambil sisa itu karena dirinya sendiri. Bila mu'tiq sudah wafat, wala' itu berpindah kepada [[ashabah|'ashabah]]-nya, yaitu kerabat laki-laki yang menerima sisa karena dirinya sendiri. Wala' tidak berpindah kepada kerabat yang menjadi ashabah karena laki-laki lain.
 
 Wala' hampir tidak pernah lagi terjadi pada masa sekarang karena perbudakan sudah tidak ada. Aturannya tetap perlu dikenal karena wala' masih dipakai ketika menyusun urutan penerima sisa harta ([[>4-3-ayah-kakek-dan-wala]]).
 
@@ -235,7 +235,7 @@ Apakah ada keadaan pada dirinya yang menghalangi waris? -> periksa di tahap peng
 ## Kesalahan yang sering terjadi
 
 ```tebak
-tanya: Sebelum membaca daftar di bawah, coba jelaskan ke temanmu dalam dua kalimat: mengapa anak tiri yang serumah tidak mewarisi, padahal istri yang belum pernah berkumpul justru mewarisi?
+tanya: Sebelum membaca daftar di bawah, coba jelaskan ke temanmu dalam dua kalimat. Mengapa anak tiri yang serumah tidak mewarisi, padahal istri yang belum pernah berkumpul justru mewarisi?
 jawab: Yang dihitung adalah sebab waris, bukan kedekatan. Istri terhubung oleh akad nikah yang sah; anak tiri tidak punya nasab, nikah, atau wala' dengan almarhum.
 ```
 

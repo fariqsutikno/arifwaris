@@ -326,7 +326,7 @@ Dengan cara ini, bagian semua ahli waris berkurang secara sebanding, sedangkan p
 mereka tetap sama.
 
 - 'Aul pertama kali diputuskan oleh 'Umar, kemudian menjadi ijma'.
-- Hanya tiga ashl yang dapat mengalami 'aul, yaitu ashl 6 (menjadi 7, 8, 9, atau 10), ashl 12 (menjadi 13, 15, atau 17), dan ashl 24 (menjadi 27). Angka di luar itu menandakan adanya kesalahan.
+- Hanya tiga ashl yang dapat mengalami 'aul, yaitu ashl 6, 12, dan 24. Ashl 6 menjadi 7, 8, 9, atau 10. Ashl 12 menjadi 13, 15, atau 17. Ashl 24 menjadi 27. Angka di luar itu menandakan adanya kesalahan.
 - Dua kasus yang memiliki nama adalah al-Minbariyyah (dari 24 menjadi 27) dan Umm al-Furukh (dari 6 menjadi 10).
 - Jika terjadi 'aul, ashabah tidak mendapat bagian apa pun.
 

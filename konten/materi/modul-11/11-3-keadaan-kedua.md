@@ -28,7 +28,7 @@ Seorang laki-laki meninggalkan istri, dua anak perempuan yang bukan anak istri i
 
 ```kasus-berkas
 judul: Pembagian berantai
-cerita: Kasus M8: anak perempuan pertama meninggalkan ibu, suami, dan anak laki-laki; anak perempuan kedua meninggalkan ibu dan anak laki-laki; paman meninggalkan istri dan anak laki-laki; istri pewaris pertama meninggalkan ibu dan ayah. Jami'ah akhirnya 576.
+cerita: Kasus M8: anak perempuan pertama meninggalkan ibu, suami, dan anak laki-laki. Anak perempuan kedua meninggalkan ibu dan anak laki-laki. Paman meninggalkan istri dan anak laki-laki. Istri pewaris pertama meninggalkan ibu dan ayah. Jami'ah akhirnya 576.
 berkas: 11-3-keadaan-kedua-m8.waris.json
 harapan: lihat berkas
 ```
@@ -47,7 +47,7 @@ Keadaan kedua | satu jami'ah bersama -> #1
   Hasil | saham akhir setiap kelompok -> #4
 ```
 
-Keadaan kedua bukan sekadar beberapa ahli waris wafat. Kelompok ahli waris setiap mayit berikutnya tidak saling mewarisi dari mayit pertama maupun mayit lain yang sedang diteruskan bagiannya, dan ada lebih dari satu mayit berikutnya seperti itu. Pada M8, para penerima akhir dalam tiap kelompok adalah orang berbeda; ibu anak pertama tidak disamakan dengan ibu anak kedua hanya karena sebutannya sama.
+Keadaan kedua bukan sekadar beberapa ahli waris wafat. Kelompok ahli waris setiap mayit berikutnya tidak saling mewarisi dari mayit pertama maupun mayit lain yang sedang diteruskan bagiannya. Selain itu, ada lebih dari satu mayit berikutnya seperti itu. Pada M8, para penerima akhir dalam tiap kelompok adalah orang berbeda; ibu anak pertama tidak disamakan dengan ibu anak kedua hanya karena sebutannya sama.
 
 Jika hanya satu mayit kedua mempunyai kelompok ahli waris baru, pakai keadaan ketiga sebagai gabungan dua masalah. Jika seorang penerima lama juga mewarisi mayit berikutnya, kelompok tidak sepenuhnya terpisah; periksa [[>11-4-keadaan-ketiga]].
 

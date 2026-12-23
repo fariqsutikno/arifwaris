@@ -133,7 +133,7 @@ Apakah ada lebih dari satu simpanan? -> gabungkan dengan empat hubungan bilangan
 Setelah semua saham dikalikan, apakah setiap individu mendapat saham bulat? -> jumlahkan saham individu dan cocokkan dengan penyebut akhir
 ```
 
-Hasil yang benar memenuhi tiga pemeriksaan: setiap saham individu bulat, jumlah seluruh saham individu sama dengan penyebut akhir, dan rasio 2:1 tetap pada kelompok bil ghair. Kolom saham kelompok dan saham per orang jangan tertukar. Angka 6 untuk dua saudara pada kasus pembuka adalah jumlah kelompok; tiap saudara hanya menerima 3.
+Hasil yang benar memenuhi tiga pemeriksaan. Setiap saham individu bulat. Jumlah seluruh saham individu sama dengan penyebut akhir. Selain itu, rasio 2:1 tetap pada kelompok bil ghair. Kolom saham kelompok dan saham per orang jangan tertukar. Angka 6 untuk dua saudara pada kasus pembuka adalah jumlah kelompok; tiap saudara hanya menerima 3.
 
 Kesalahan lain ialah mengubah hak satu kelompok saja ketika memperbesar penyebut. Jika penyebut dikali 2, seluruh saham harus dikali 2. Mengalikan saham saudara tetapi membiarkan saham istri tetap 1 akan mengubah hak istri dan membuat jumlah saham tidak sesuai.
 
