@@ -21,6 +21,7 @@ export function KepalaHalaman({ rute }: { rute: Rute }) {
 export function judulBagikan(rute: Rute): string | null {
   switch (rute.halaman) {
     case 'materi': return cariPelajaran(rute.slug)?.judul ?? null;
+    case 'tentang': return t('tentang.judul');
     case 'faq': return t('umum.faq_faraidh');
     case 'tanya-jawab': return t('umum.tanya_jawab_kasus_waris');
     case 'glosarium': return t('umum.glosarium_faraidh');

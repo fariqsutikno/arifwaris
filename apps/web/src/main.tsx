@@ -21,6 +21,7 @@ import './gaya/keluarga.css';
 import './gaya/periksa.css';
 import './gaya/tabelLatihan.css';
 import './gaya/tabelFaraidh.css';
+import './gaya/tentang.css';
 import './gaya/khi.css';
 import './gaya/amin.css';
 import { StrictMode, Suspense } from 'react';

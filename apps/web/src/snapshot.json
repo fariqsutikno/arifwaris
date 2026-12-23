@@ -38033,6 +38033,909 @@
    "id": "Saham satu kelompok dibagi ke tiap orang di dalamnya. Kelompok yang isinya satu orang sahamnya tetap.",
    "ar": null,
    "versiTerbit": 873
+  },
+  {
+   "kunci": "tentang.judul",
+   "halaman": "tentang",
+   "id": "Tentang LabWaris",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "tentang.lead",
+   "halaman": "tentang",
+   "id": "Laboratorium digital untuk mempelajari ilmu faraidh secara interaktif.",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "tentang.labwaris",
+   "halaman": "tentang",
+   "id": "LabWaris",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "tentang.kenal_judul",
+   "halaman": "tentang",
+   "id": "Mengenal LabWaris",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "tentang.kenal_1",
+   "halaman": "tentang",
+   "id": "LabWaris menghubungkan pembelajaran teori dengan praktik perhitungan kewarisan. Kamu tidak hanya tahu bagian tiap ahli waris, tetapi juga paham bagaimana dan mengapa bagian itu ditetapkan.",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "tentang.kenal_2",
+   "halaman": "tentang",
+   "id": "Bisa dipakai siapa saja: pemula, santri, pelajar, mahasiswa, masyarakat umum, pengajar, dan praktisi.",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "tentang.contoh_almarhum",
+   "halaman": "tentang",
+   "id": "Almarhum",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "tentang.contoh_istri",
+   "halaman": "tentang",
+   "id": "Istri",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "tentang.contoh_istri_bagian",
+   "halaman": "tentang",
+   "id": "1/8",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "tentang.contoh_ibu",
+   "halaman": "tentang",
+   "id": "Ibu",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "tentang.contoh_ibu_bagian",
+   "halaman": "tentang",
+   "id": "1/6",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "tentang.contoh_anak",
+   "halaman": "tentang",
+   "id": "Anak",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "tentang.contoh_anak_bagian",
+   "halaman": "tentang",
+   "id": "sisa",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "tentang.contoh_saudara",
+   "halaman": "tentang",
+   "id": "Saudara",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "tentang.contoh_saudara_bagian",
+   "halaman": "tentang",
+   "id": "terhalang",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "tentang.contoh_tanya",
+   "halaman": "tentang",
+   "id": "Kenapa saudara tidak dapat?",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "tentang.contoh_jawab",
+   "halaman": "tentang",
+   "id": "Karena almarhum punya anak laki-laki.",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "tentang.ruang_judul",
+   "halaman": "tentang",
+   "id": "Apa yang bisa dilakukan di LabWaris?",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "tentang.ruang_buka",
+   "halaman": "tentang",
+   "id": "Ada empat ruang yang saling melengkapi.",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "tentang.ruang_belajar",
+   "halaman": "tentang",
+   "id": "Mempelajari ilmu faraidh bertahap, dari mengenal ahli waris sampai kondisi khusus.",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "tentang.ruang_lab_judul",
+   "halaman": "tentang",
+   "id": "Lab Hitung",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "tentang.ruang_lab",
+   "halaman": "tentang",
+   "id": "Menyusun kasus, mengubah ahli warisnya, dan melihat bagiannya ikut berubah.",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "tentang.ruang_latihan",
+   "halaman": "tentang",
+   "id": "Menguji pemahaman lewat latihan dan studi kasus.",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "tentang.ruang_rujukan",
+   "halaman": "tentang",
+   "id": "Menelusuri dalil, atsar, kitab fikih, dan sumber hukum di balik hasilnya.",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "tentang.kenapa_judul",
+   "halaman": "tentang",
+   "id": "Kenapa ada LabWaris?",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "tentang.kenapa_buka",
+   "halaman": "tentang",
+   "id": "Ilmu faraidh tidak selalu mudah dipelajari. Cara belajar yang ada masing-masing membantu, tetapi masih menyisakan kekurangan.",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "tentang.membantu",
+   "halaman": "tentang",
+   "id": "Membantu",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "tentang.kurangnya",
+   "halaman": "tentang",
+   "id": "Kurangnya",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "tentang.kitab",
+   "halaman": "tentang",
+   "id": "Kitab dan buku",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "tentang.kitab_bantu",
+   "halaman": "tentang",
+   "id": "Menjadi dasar keilmuan",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "tentang.kitab_kurang",
+   "halaman": "tentang",
+   "id": "Belum cukup menunjukkan cara tiap ketentuan bekerja dalam satu kasus",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "tentang.kalkulator",
+   "halaman": "tentang",
+   "id": "Kalkulator waris",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "tentang.kalkulator_bantu",
+   "halaman": "tentang",
+   "id": "Menghitung bagian ahli waris",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "tentang.kalkulator_kurang",
+   "halaman": "tentang",
+   "id": "Belum tentu menjelaskan proses dan alasannya",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "tentang.ai",
+   "halaman": "tentang",
+   "id": "AI generatif",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "tentang.ai_bantu",
+   "halaman": "tentang",
+   "id": "Menjawab pertanyaan apa saja",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "tentang.ai_kurang",
+   "halaman": "tentang",
+   "id": "Belum tentu sesuai dengan kaidah fikih",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "tentang.kenapa_labwaris",
+   "halaman": "tentang",
+   "id": "Mencoba kasus, melihat bagiannya berubah, dan membaca alasan beserta rujukannya",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "tentang.batas_judul",
+   "halaman": "tentang",
+   "id": "Alat bantu belajar dan perhitungan, bukan penetapan hukum",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "tentang.batas_isi",
+   "halaman": "tentang",
+   "id": "Hasilnya bergantung pada data yang dimasukkan. LabWaris tidak menggantikan guru, ustaz, ahli faraidh, maupun lembaga peradilan.",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "tentang.didukung",
+   "halaman": "tentang",
+   "id": "Sudah didukung",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "tentang.didukung_1",
+   "halaman": "tentang",
+   "id": "Suami, istri, anak, orang tua, kakek, nenek, saudara, hingga kerabat lainnya",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "tentang.didukung_2",
+   "halaman": "tentang",
+   "id": "Ahli waris yang meninggal sebelum harta dibagikan (munasakhat)",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "tentang.didukung_3",
+   "halaman": "tentang",
+   "id": "Janin (haml), orang hilang (mafqud), khuntsa, dan meninggal bersamaan (gharqa)",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "tentang.didukung_4",
+   "halaman": "tentang",
+   "id": "Berbagai kasus khusus dalam ilmu faraidh",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "tentang.didukung_5",
+   "halaman": "tentang",
+   "id": "Biaya pengurusan jenazah, utang, dan wasiat",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "tentang.belum",
+   "halaman": "tentang",
+   "id": "Belum didukung",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "tentang.belum_1",
+   "halaman": "tentang",
+   "id": "Takharuj (mundur dari hak waris dengan imbalan)",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "tentang.belum_2",
+   "halaman": "tentang",
+   "id": "Anak temuan (laqith)",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "tentang.belum_3",
+   "halaman": "tentang",
+   "id": "Orang yang murtad",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "tentang.belum_4",
+   "halaman": "tentang",
+   "id": "Anak hasil li'an dan anak zina",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "tentang.belum_5",
+   "halaman": "tentang",
+   "id": "Wala' (hak waris karena memerdekakan budak)",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "tentang.belum_6",
+   "halaman": "tentang",
+   "id": "Almarhum yang bukan muslim",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "tentang.belum_7",
+   "halaman": "tentang",
+   "id": "Beberapa kondisi khusus lainnya",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "tentang.batas_akhir",
+   "halaman": "tentang",
+   "id": "Untuk kasus yang belum didukung, jangan menjadikan hasil perhitungan sebagai dasar pembagian.",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "tentang.dasar_judul",
+   "halaman": "tentang",
+   "id": "Dari mana dasar hukumnya?",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "tentang.dasar_buka",
+   "halaman": "tentang",
+   "id": "Setiap aturan bisa ditelusuri dari hasil hitungan, ke kitabnya, sampai ke dalilnya.",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "tentang.dalil",
+   "halaman": "tentang",
+   "id": "Dalil",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "tentang.quran",
+   "halaman": "tentang",
+   "id": "Al-Qur'an",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "tentang.quran_isi",
+   "halaman": "tentang",
+   "id": "An-Nisa' 11, 12, dan 176",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "tentang.hadits",
+   "halaman": "tentang",
+   "id": "Hadits",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "tentang.hadits_isi",
+   "halaman": "tentang",
+   "id": "Teks, perawi, dan nomornya",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "tentang.ijma",
+   "halaman": "tentang",
+   "id": "Ijma'",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "tentang.ijma_isi",
+   "halaman": "tentang",
+   "id": "Disertai ulama yang menukilkannya",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "tentang.atsar",
+   "halaman": "tentang",
+   "id": "Atsar sahabat",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "tentang.atsar_isi",
+   "halaman": "tentang",
+   "id": "Pendapat dan keputusan sahabat Nabi",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "tentang.kitab_fikih",
+   "halaman": "tentang",
+   "id": "Dijelaskan ulama dalam kitab fikih",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "tentang.kitab_fikih_isi",
+   "halaman": "tentang",
+   "id": "Kamu memilih satu dari empat mazhab",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "tentang.syafii",
+   "halaman": "tentang",
+   "id": "Syafi'i",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "tentang.syafii_isi",
+   "halaman": "tentang",
+   "id": "Raudhah ath-Thalibin karya Imam an-Nawawi, diperiksa juga lewat Bahr al-Madzhab",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "tentang.bawaan",
+   "halaman": "tentang",
+   "id": "Pilihan bawaan",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "tentang.hanbali",
+   "halaman": "tentang",
+   "id": "Hanbali",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "tentang.hanbali_isi",
+   "halaman": "tentang",
+   "id": "Al-Mughni karya Ibnu Qudamah",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "tentang.hanafi",
+   "halaman": "tentang",
+   "id": "Hanafi",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "tentang.hanafi_isi",
+   "halaman": "tentang",
+   "id": "Al-Mabsuth karya as-Sarakhsi",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "tentang.maliki",
+   "halaman": "tentang",
+   "id": "Maliki",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "tentang.maliki_isi",
+   "halaman": "tentang",
+   "id": "'Iqd al-Jawahir ats-Tsaminah karya Ibnu Syas dan Mawahib al-Jalil",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "tentang.dasar_catatan",
+   "halaman": "tentang",
+   "id": "Pada beberapa bagian, pendapat suatu mazhab dikutip lewat kitab perbandingan antarmazhab.",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "tentang.khi_judul",
+   "halaman": "tentang",
+   "id": "Bagaimana dengan KHI?",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "tentang.khi_buka",
+   "halaman": "tentang",
+   "id": "Kompilasi Hukum Islam (KHI) adalah salah satu acuan Pengadilan Agama di Indonesia. Beberapa ketentuannya berbeda dari fikih, jadi kami pisahkan.",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "tentang.fikih",
+   "halaman": "tentang",
+   "id": "Fikih",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "tentang.fikih_judul",
+   "halaman": "tentang",
+   "id": "Menentukan hasil hitungan",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "tentang.fikih_isi",
+   "halaman": "tentang",
+   "id": "Perhitungan mengikuti mazhab yang kamu pilih.",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "tentang.positif",
+   "halaman": "tentang",
+   "id": "Hukum positif, bukan fikih",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "tentang.positif_judul",
+   "halaman": "tentang",
+   "id": "Ditampilkan sebagai pembanding",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "tentang.positif_isi",
+   "halaman": "tentang",
+   "id": "Misalnya ahli waris pengganti dan wasiat wajibah. Tidak ada hitungan versi KHI.",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "tentang.khi_rujukan",
+   "halaman": "tentang",
+   "id": "Rujukan KHI:",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "tentang.khi_rujukan_isi",
+   "halaman": "tentang",
+   "id": "teks KHI, pedoman peradilan agama, serta ketentuan dan putusan Mahkamah Agung.",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "tentang.periksa_judul",
+   "halaman": "tentang",
+   "id": "Bagaimana kami memeriksa ketepatannya?",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "tentang.periksa_buka",
+   "halaman": "tentang",
+   "id": "Begini cara kami menyusun dan menguji mesin hitungnya.",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "tentang.periksa_1",
+   "halaman": "tentang",
+   "id": "Disusun dari kaidah fikih",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "tentang.periksa_1_isi",
+   "halaman": "tentang",
+   "id": "Tiap langkah bisa dijelaskan dan ditelusuri dasarnya.",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "tentang.periksa_2",
+   "halaman": "tentang",
+   "id": "Diuji dengan contoh kasus",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "tentang.periksa_2_isi",
+   "halaman": "tentang",
+   "id": "Memakai berbagai susunan ahli waris.",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "tentang.periksa_3",
+   "halaman": "tentang",
+   "id": "Dicocokkan",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "tentang.periksa_3_isi",
+   "halaman": "tentang",
+   "id": "Dibandingkan dengan rujukan kitab dan hitungan manual.",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "tentang.periksa_4",
+   "halaman": "tentang",
+   "id": "Diperbaiki",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "tentang.periksa_4_isi",
+   "halaman": "tentang",
+   "id": "Temuan pengujian menjadi bahan perbaikan aplikasi.",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "tentang.tabel_bagian",
+   "halaman": "tentang",
+   "id": "Bagian",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "tentang.tabel_ai",
+   "halaman": "tentang",
+   "id": "Peran AI generatif",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "tentang.tabel_penentu",
+   "halaman": "tentang",
+   "id": "Penentunya",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "tentang.materi",
+   "halaman": "tentang",
+   "id": "Materi belajar",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "tentang.materi_ai",
+   "halaman": "tentang",
+   "id": "Membantu menyusun sebagian draf",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "tentang.materi_penentu",
+   "halaman": "tentang",
+   "id": "Tinjauan tim",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "tentang.hitungan",
+   "halaman": "tentang",
+   "id": "Hasil hitungan",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "tentang.hitungan_ai",
+   "halaman": "tentang",
+   "id": "Tidak dipakai",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "tentang.hitungan_penentu",
+   "halaman": "tentang",
+   "id": "Mesin hitung berbasis kaidah fikih",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "tentang.tim_judul",
+   "halaman": "tentang",
+   "id": "Siapa di balik LabWaris?",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "tentang.tim_buka",
+   "halaman": "tentang",
+   "id": "Alumni dan mahasiswa STDI Imam Syafi'i Jember, dengan latar belakang Hukum Keluarga Islam dan pengembangan teknologi.",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "tentang.pembina",
+   "halaman": "tentang",
+   "id": "Pembina Akademik",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "tentang.dosen",
+   "halaman": "tentang",
+   "id": "Dosen STDI Imam Syafi'i Jember",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "tentang.yassir",
+   "halaman": "tentang",
+   "id": "Muhammad Yassir, Lc., M.H.",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "tentang.arif",
+   "halaman": "tentang",
+   "id": "Arif Husnul Khuluq, S.H., M.H.",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "tentang.pengembang",
+   "halaman": "tentang",
+   "id": "Tim Pengembang",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "tentang.fariq",
+   "halaman": "tentang",
+   "id": "Fariq bin Sutikno",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "tentang.fariq_peran",
+   "halaman": "tentang",
+   "id": "Project Lead dan Full Stack Developer",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "tentang.fariq_tugas",
+   "halaman": "tentang",
+   "id": "Memimpin perancangan dan pengembangan LabWaris",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "tentang.riyan",
+   "halaman": "tentang",
+   "id": "Riyan Maulana Sidiq",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "tentang.riyan_peran",
+   "halaman": "tentang",
+   "id": "Penanggung Jawab Materi Fikih",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "tentang.riyan_tugas",
+   "halaman": "tentang",
+   "id": "Menelaah materi fikih mawaris, kaidah perhitungan, dan rujukan kitab",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "tentang.fatih",
+   "halaman": "tentang",
+   "id": "Muhammad Fatih Ikhsan",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "tentang.fatih_peran",
+   "halaman": "tentang",
+   "id": "Penanggung Jawab Hukum Positif",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "tentang.fatih_tugas",
+   "halaman": "tentang",
+   "id": "Menelaah materi KHI dan ketentuan hukum positif",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "tentang.ridha",
+   "halaman": "tentang",
+   "id": "Muhammad Ridha Ar Rasyid",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "tentang.ridha_peran",
+   "halaman": "tentang",
+   "id": "Quality Assurance",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "tentang.ridha_tugas",
+   "halaman": "tentang",
+   "id": "Menguji aplikasi dan memeriksa hasil perhitungan",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "tentang.keliru_judul",
+   "halaman": "tentang",
+   "id": "Menemukan kekeliruan?",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "tentang.keliru_isi",
+   "halaman": "tentang",
+   "id": "Kami terbuka untuk masukan, koreksi, diskusi, dan kerja sama.",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "tentang.hubungi",
+   "halaman": "tentang",
+   "id": "Hubungi Kami",
+   "ar": null,
+   "versiTerbit": 873
   }
  ]
 }
