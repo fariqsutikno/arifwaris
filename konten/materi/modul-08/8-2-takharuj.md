@@ -89,6 +89,7 @@ tanya: Ibu membayar suami dari harta pribadinya. Berapa saham ibu sekarang (dari
 * 5 dari 6 | Benar. 2 + 3 = 5, sedangkan paman tetap 1.
 - 2 dari 6 | Belum. Saham suami pindah kepada ibu sebagai pembayar ([[#4]]).
 - 2 dari 3 | Belum. Itu hasil bila imbalan dibayar dari tirkah ([[#4]]).
+- 3 dari 6 | Belum. Itu hanya saham suami yang dibeli; saham ibu sendiri (2) tetap ada, jadi 5.
 pembahasan: Pembayaran dari harta pribadi memindahkan saham kepada pembayar; penyebut tetap 6.
 rujukan: R11-2
 ```
@@ -131,6 +132,7 @@ tanya: Suami keluar dengan menerima rumah dari tirkah. Saham ibu 2 dan paman 1. 
 - Ibu dan paman sama rata | Belum tepat. Perbandingan saham asal tetap 2 : 1 ([[#3]]).
 * Ibu 2/3, paman 1/3 | Tepat. Saham yang bertahan berjumlah 3.
 - Ibu tetap 2/6 dan paman 1/6 dari sisa tirkah | Belum tepat. Penyebut sisa saham perlu disesuaikan ([[#3]]).
+- Ibu 2/5 dan paman 1/5, sisanya disimpan untuk suami | Belum tepat. Suami sudah keluar dengan rumah; sisa tirkah dibagi di antara saham yang bertahan, 2 : 1.
 pembahasan: Saham suami dihapus untuk pembagian sisa tirkah setelah imbalannya dikeluarkan.
 rujukan: R11-2
 ```
@@ -141,6 +143,7 @@ tingkat: menengah
 tanya: Ibu membayar hak suami dari harta pribadinya. Apa yang terjadi pada penyebut?
 - Menjadi 3 seperti pembayaran dari tirkah | Belum tepat. Sumber pembayaran berbeda ([[#3]]).
 - Selalu dihitung ulang tanpa suami menurut hajb | Belum tepat. Takharuj adalah kesepakatan atas hak, bukan hajb ([[#4]]).
+- Menjadi 5 karena saham suami dihapus | Belum tepat. Saham suami tidak dihapus; ia berpindah kepada ibu, jadi penyebut tetap 6.
 * Tetap 6 | Tepat. Saham suami berpindah ke ibu.
 pembahasan: Pembayaran pribadi memindahkan saham kepada pembayar tanpa mengurangi tirkah.
 rujukan: R11-2
@@ -151,6 +154,7 @@ kode: K-8.2-4
 tingkat: sulit
 tanya: Temanmu berkata, "Karena suami sudah keluar, hitung ulang saja seolah suami tidak pernah ada, hasilnya pasti sama." Bagaimana kamu menilainya?
 - Benar, hasilnya selalu sama | Belum tepat. Hasilnya bergantung pada sumber imbalan ([[#4]]).
+- Keliru: suami tetap menerima bagiannya dari tirkah walaupun sudah keluar | Belum tepat. Mutakharij melepas bagiannya dengan imbalan; ia tidak menerima lagi dari tirkah.
 * Keliru: takharuj dihitung dari pembagian normal, lalu hak dipindahkan menurut sumber imbalan | Tepat. Ia kesepakatan atas hak yang sudah diketahui, bukan hajb ([[#5]]).
 - Keliru: takharuj sama dengan hajb | Belum tepat. Hajb terjadi tanpa kesepakatan ([[#5]]).
 pembahasan: Pembagian normal tetap menjadi dasar, lalu hak berpindah sesuai siapa yang membayar imbalan.

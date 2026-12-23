@@ -111,6 +111,7 @@ tanya: Saham anak perempuan 16 dari 27 tidak habis dibagi tiga anak. Apa langkah
 - Ulangi 'aul menjadi 30 | Belum tepat. 'Aul hanya menyesuaikan kelebihan bagian, bukan pembagian dalam kelompok ([[#4]]).
 - Bulatkan rupiah per anak saja | Belum tepat. Saham harus bulat lebih dahulu, baru nominal ([[#4]]).
 * Tashih: kalikan semua saham dan penyebut dengan 3 | Tepat. Perbandingan terjaga, saham per orang menjadi bulat.
+- Kurangi saham anak perempuan menjadi 15 supaya habis dibagi tiga | Belum tepat. Saham tidak boleh diubah; tashih mengalikan semua saham dan penyebut.
 pembahasan: Tashih menjadikan saham tiap orang bulat dengan pengali 3, sehingga penyebut akhir 81.
 rujukan: R10-2
 ```
@@ -161,6 +162,7 @@ tanya: Mengapa saudara kandung tidak mendapat bagian pada contoh ini?
 * Karena ada ayah | Tepat. Ayah menggugurkan saudara kandung.
 - Karena ada anak perempuan | Belum tepat. Anak perempuan tidak menggugurkan saudara kandung dengan alasan ini ([[#3]]).
 - Karena pembulatan rupiah | Belum tepat. Hajb diputuskan sebelum nominal ([[#3]]).
+- Karena 'aul menghabiskan sisa untuk ashabah | Belum tepat. Saudara kandung gugur oleh ayah (hajb), bukan karena kehabisan sisa.
 pembahasan: Pisahkan keputusan hajb dari 'aul, tashih, dan pembulatan.
 rujukan: R06-3
 ```
@@ -169,6 +171,7 @@ rujukan: R06-3
 kode: K-8.3-2
 tingkat: menengah
 tanya: Apa penyebut untuk konversi nominal setelah 24 mengalami 'aul menjadi 27 lalu tashih menjadi 81?
+- 108 | Belum tepat. Itu 27 dikali 4; pengali tashih di sini 3, jadi 81.
 * 81 | Tepat. Gunakan hasil akhir sesudah tashih.
 - 27 | Belum tepat. Angka ini belum membagi saham anak per orang secara bulat ([[#4]]).
 - 24 | Belum tepat. Angka ini belum mengakomodasi 'aul ([[#4]]).
@@ -182,6 +185,7 @@ tingkat: sulit
 tanya: Temanmu berkata, "Pakai penyebut 27 saja untuk rupiah, karena 27 sudah hasil 'aul." Bagaimana kamu menilainya?
 - Keliru: pakai 24 karena itu ashl | Belum tepat. Ashl sudah berubah oleh 'aul dan tashih ([[#4]]).
 - Benar, 27 sudah penyebut akhir | Belum tepat. Masih ada tashih sesudah 'aul ([[#4]]).
+- Keliru: pakai 54 karena tashih menggandakan penyebut | Belum tepat. Pengali tashih di sini 3, bukan 2, jadi penyebut akhir 81.
 * Keliru: setelah tashih penyebut akhirnya 81, dan saham tiap orang harus memakai angka itu | Tepat. Nominal memakai saham dan penyebut terakhir ([[#5]]).
 pembahasan: Saham per anak 16 baru bermakna terhadap penyebut 81; penyebut 27 belum melalui tashih.
 rujukan: R11-1

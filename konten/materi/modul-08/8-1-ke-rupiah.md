@@ -142,6 +142,7 @@ tanya: Saham 3 tetap setelah ashl 6 mengalami 'aul menjadi 7. Pecahan nominal ma
 * 3/7 | Tepat. Penyebut akhir sudah menjadi 7.
 - 3/6 | Belum tepat. Penyebut awal sudah berubah ([[#2]]).
 - 3/10 | Belum tepat. Saham tidak ditambahkan kembali pada penyebut akhir ([[#2]]).
+- 4/7 | Belum tepat. Penyebutnya benar, tetapi sahamnya tetap 3; 'aul tidak menambah saham orang.
 pembahasan: Rumus nominal memakai penyebut terakhir, bukan penyebut sebelum 'aul.
 rujukan: R11-1
 ```
@@ -151,6 +152,7 @@ kode: K-8.1-2
 tingkat: menengah
 tanya: Tiga orang masing-masing menerima Rp33.333.000 dari harta Rp100.000.000. Apa yang dicatat?
 - Semuanya sudah dibagikan | Belum tepat. Jumlah uang yang diserahkan baru Rp99.999.000 ([[#3]]).
+- Rp1.000 dikembalikan kepada ketiganya sebagai radd | Belum tepat. Radd adalah tahap fikih untuk sisa bagian pasti, bukan untuk selisih pembulatan rupiah.
 * Selisih pembulatan Rp1.000 | Tepat. Selisih dilaporkan terpisah.
 - Rp1.000 otomatis milik anak tertua | Belum tepat. Tidak ada penetapan hak seperti itu ([[#3]]).
 pembahasan: Pembulatan merupakan tahap akhir per orang; jumlah uang dan selisih harus cocok dengan harta bersih.
@@ -163,6 +165,7 @@ tingkat: sulit
 tanya: Temanmu berkata, "Rp1.000 selisih itu wajar saja dimasukkan ke anak pertama biar total pas." Bagaimana kamu menilainya?
 - Keliru: selisih dihapus saja | Belum tepat. Selisih tetap dilaporkan agar jumlah cocok dengan harta bersih ([[#4]]).
 - Benar, anak pertama berhak karena paling dulu menerima | Belum tepat. Urutan menerima bukan sebab hak ([[#3]]).
+- Keliru: selisih harus dibagi rata lagi sampai habis ke satuan rupiah terkecil | Belum tepat. Selisih dicatat terpisah; membaginya diam-diam tetap mengubah angka per orang.
 * Keliru: selisih bukan saham siapa pun dan dicatat terpisah | Tepat. Menambahkannya diam-diam mengubah hak satu orang tanpa dasar ([[#3]]).
 pembahasan: Selisih pembulatan tidak dibagikan diam-diam; ia dilaporkan terpisah supaya total uang dan harta bersih tetap cocok.
 rujukan: R11-1
