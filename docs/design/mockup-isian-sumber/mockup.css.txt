@@ -192,3 +192,6 @@ button.simpul:focus-visible{outline:3px solid #ffd76a;outline-offset:2px}
 @media(max-height:480px){.pohon-baru .pohon-penuh-legenda,.pohon-baru .pohon-penuh-petunjuk{display:none}}
 /* HP tegak: keterangan warna dibuat tipis supaya tidak menutup pohon; mencubit untuk zoom tidak perlu dijelaskan. */
 @media(max-width:480px){.pohon-baru .pohon-penuh-petunjuk{display:none}.pohon-baru .pohon-penuh-legenda{bottom:12px;padding:6px 10px}.pohon-baru .pohon-penuh-legenda .legenda-pohon{gap:4px 10px;font-size:11.5px}.pohon-penuh-legenda .lipat-lagi{display:inline-flex;margin:4px 16px 0 0}}
+
+/* Menggeser pohon tidak boleh ikut memblok tulisannya. */
+.pohon-baru .pohon-penuh-panggung{user-select:none;-webkit-user-select:none}

@@ -32,6 +32,8 @@ const LEBAR_LAJUR = 128;
 const TEPI_PENUH = 60;
 /** Di bawah ini tulisan kotak sulit dibaca; di layar sempit kerabat jauh dilipat dulu, dan bisa ditampilkan lagi. */
 const SKALA_TERBACA = 0.75;
+/** Hanya layar selebar HP yang menyusun anak ke bawah. Di layar lebih lebar pohon tetap melebar per generasi; yang tidak muat digeser. */
+const LEBAR_LAYAR_HP = 640;
 /** Judul, pilihan harta, dan keterangan warna di layar penuh. */
 const TINGGI_KEPALA_PENUH = 220;
 const TINGGI_MAKS_SAMPING = 900;
@@ -133,13 +135,13 @@ export function PohonIsian({ isian, sedangDiisi, saatPilih }: { isian: P.Isian; 
   const lengkap = useMemo(() => {
     const lipat = semua || [...dibuka].some(adalahLipatan) ? { graf: kasus.graf, isi: new Map<IdOrang, IdOrang[]>() } : lipatYangWafat(kasus.graf, id => keadaanOrang(kasus, id) === 'wafatSebelum' && !kasus.belumDiisi?.includes(id));
     const [lebarLayar, tinggiLayar] = layar.split('x').map(Number) as [number, number];
-    // Tiga susunan dicoba; dipakai yang pertama tampil utuh dengan ukuran asli, atau kalau tidak ada, yang paling besar di layar ini.
+    // Dipakai susunan pertama yang tampil utuh dengan ukuran asli, atau kalau tidak ada, yang paling besar di layar ini.
     const susun = (graf: P.Isian['kasus']['graf'], ringkas: Map<IdOrang, Lipatan>) => {
       const kecil = ukur(graf, lipat.isi, BENTUK_SAMPING, ringkas);
       const susunan = [
         () => ({ bentuk: BENTUK_LENGKAP, tata: tataPohon(graf, ukur(graf, lipat.isi, BENTUK_LENGKAP, ringkas)), tambahan: LEBAR_LAJUR }),
         () => ({ bentuk: BENTUK_SAMPING, tata: tataPohon(graf, kecil), tambahan: 0 }),
-        () => ({ bentuk: BENTUK_SAMPING, tata: tataPohon(graf, kecil, 0), tambahan: 0 }),
+        ...(lebarLayar <= LEBAR_LAYAR_HP ? [() => ({ bentuk: BENTUK_SAMPING, tata: tataPohon(graf, kecil, 0), tambahan: 0 })] : []),
       ];
       let terbaik: { bentuk: Bentuk; tata: Tata; skala: number } | undefined;
       for (const buat of susunan) {

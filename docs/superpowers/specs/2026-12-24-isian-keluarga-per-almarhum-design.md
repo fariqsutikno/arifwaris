@@ -192,7 +192,7 @@ Pemilik menyerahkan caranya. Aturan yang dipasang di mockup **[Usulan]**:
 | | Pohon kecil di samping isian | Pohon lengkap |
 |---|---|---|
 | Ukuran | Selebar panel, tinggi nyaman 560 px | Seluruh layar, mengikuti saat layar diubah |
-| Kalau tidak muat | Anak-cucu disusun ke bawah, lalu kelompok jauh dilipat | Dicoba tiga susunan, dipakai yang paling besar; dilipat hanya kalau tulisannya jadi sulit dibaca |
+| Kalau tidak muat | Anak-cucu disusun ke bawah, lalu kelompok jauh dilipat | Selalu melebar per generasi; yang tidak muat digeser, tidak pernah ditumpuk ke bawah **[Pemilik]**. Hanya di layar HP (sampai 640 px) anak boleh disusun ke bawah. Dilipat kalau tulisannya jadi sulit dibaca |
 | Kotak putus-putus ditekan | Membuka pohon lengkap | Membuka kelompok itu saja, yang lain tetap terlipat |
 | Semua orang | Tidak ditampilkan | "Tampilkan semua orang", berpusat di almarhum, bisa digeser dan di-zoom |
 
