@@ -64,8 +64,9 @@ describe('contoh berangka [spec 7]', () => {
     expect(takDiminta.catatan.pesanDikirim).toHaveLength(1);
   });
   test('engine tak pasti (TIDAK_DIDUKUNG) mengisi kotak ahli "lainnya"; contoh dibuang tanpa panggilan ke-2', async () => {
-    const kartuHnb = { ...kartuHasil, kasus: { ...kartuHasil.kasus, madzhab: 'HNB' } };
-    const { hasil, catatan } = tanya({ keluaran: [ok('x ⟦0⟧.', { contohKasus: { pewaris: 'laki-laki', ahliWaris: [{ kunci: 'SAUDARA_SEIBU', jumlah: 1 }] } })] }, { kartu: kartuHnb });
+    // radd [MLK] masih TIDAK_DIDUKUNG (R09-7); [HNB] sah sejak T278
+    const kartuMlk = { ...kartuHasil, kasus: { ...kartuHasil.kasus, madzhab: 'MLK' } };
+    const { hasil, catatan } = tanya({ keluaran: [ok('x ⟦0⟧.', { contohKasus: { pewaris: 'laki-laki', ahliWaris: [{ kunci: 'SAUDARA_SEIBU', jumlah: 1 }] } })] }, { kartu: kartuMlk });
     expect((await hasil).badan).toMatchObject({ ok: true, jenis: 'jawaban', contoh: null, perluAhli: 'lainnya' });
     expect(catatan.pesanDikirim).toHaveLength(1);
   });

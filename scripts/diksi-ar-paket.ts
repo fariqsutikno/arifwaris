@@ -8,5 +8,5 @@ const belum = daftarBelumArab(snapshot.diksi);
 const keluaran = new URL('../docs/diksi-ar-kit/belum-arab.json', import.meta.url);
 writeFileSync(keluaran, `${JSON.stringify(belum.map(({ kunci, id }) => ({ kunci, id, ar: '' })), null, 1)}\n`);
 const perHalaman: Record<string, number> = {};
-for (const { kunci } of belum) perHalaman[kunci.split('.')[0]] = (perHalaman[kunci.split('.')[0]] ?? 0) + 1;
+for (const { kunci } of belum) { const halaman = kunci.split('.')[0] ?? kunci; perHalaman[halaman] = (perHalaman[halaman] ?? 0) + 1; }
 console.log(`${belum.length} dari ${snapshot.diksi.length} kunci belum berbahasa Arab`, perHalaman);

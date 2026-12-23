@@ -20,6 +20,6 @@ describe('impor terjemahan Arab diksi', () => {
   test('terjemahan sah mengisi kolom ar', () => {
     const data = diksi();
     terapkanTerjemahan(data, [{ kunci: 'a.satu', ar: 'الوحدة {nomor}' }]);
-    expect(data[0].ar).toBe('الوحدة {nomor}');
+    expect(data[0]?.ar).toBe('الوحدة {nomor}');
   });
 });
