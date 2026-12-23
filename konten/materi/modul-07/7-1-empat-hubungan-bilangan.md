@@ -65,7 +65,9 @@ rujukan: R10-1, R10-4
 
 ### Memiliki faktor bersama: tawafuq
 
-[[tawafuq]] berarti kedua bilangan tidak saling membagi habis, tetapi mempunyai FPB lebih dari 1. Contohnya 4 dan 6: keduanya dapat dibagi 2, sehingga FPB-nya 2. [[wafq]] adalah bilangan dibagi FPB. Gabungannya 6 dikali wafq 4, yaitu 6 × 2 = 12.
+[[tawafuq]] berarti kedua bilangan tidak saling membagi habis, tetapi mempunyai FPB lebih dari 1. Contohnya 4 dan 6: keduanya dapat dibagi 2, sehingga FPB-nya 2. FPB adalah angka terbesar yang habis membagi keduanya.
+
+Dari FPB kita memperoleh [[wafq]], yaitu bilangan dibagi FPB. Gabungannya 6 dikali wafq 4, yaitu 6 × 2 = 12.
 
 Dua belas petak dapat dibagi menjadi tiga rangkaian empat atau dua rangkaian enam. Mengalikan langsung 4 × 6 menghasilkan 24, padahal setengahnya sudah cukup. Faktor bersama itulah yang mencegah pengali berlebihan.
 

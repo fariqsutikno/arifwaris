@@ -45,7 +45,7 @@ harapan: ISTRI 3, AYAH 4, IBU 4, ANAK_LK 13; ashl 24
 
 [[ashlul-masalah|Ashlul mas'alah]] adalah penyebut bersama terkecil untuk menuliskan bagian-bagian sebagai bilangan bulat. Pada pecahan 1/6, angka 1 menunjukkan banyaknya potongan yang diambil dan angka 6 menunjukkan banyaknya potongan sama besar dari seluruh harta. Pecahan 1/6 sama dengan 4/24: ukuran potongannya berubah, tetapi haknya tetap sama.
 
-Bilangan 24 pada kasus pembuka dapat dibagi habis oleh 8 maupun 6. Istri menerima 3 potong; ayah dan ibu masing-masing 4 potong; anak laki-laki mengambil sisa 13 potong. Banyaknya potongan itu disebut [[saham]]. Ashl bukan nominal uang, melainkan dasar perbandingan. Rupiah baru dihitung setelah pemeriksaan [[aul|'aul]], [[radd|radd]], dan [[tashih|tashih]] selesai.
+Bilangan 24 pada kasus pembuka dapat dibagi habis oleh 8 maupun 6. Istri menerima 3 potong; ayah dan ibu masing-masing 4 potong; anak laki-laki mengambil sisa 13 potong. Banyaknya potongan itu disebut [[saham]]. Ashl bukan nominal uang, melainkan dasar perbandingan. Rupiah baru dihitung setelah semua penyesuaian saham selesai. Penyesuaian itu dibahas di pelajaran berikutnya.
 
 ```peraga
 judul: Lihat potongan harta tiap kasus

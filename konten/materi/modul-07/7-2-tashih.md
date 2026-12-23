@@ -44,7 +44,9 @@ harapan: ISTRI 2, SAUDARA_KANDUNG 6; ashl 8
 
 ## Inkisar tidak berarti bagian fikih salah
 
-[[inkisar]] terjadi ketika saham satu kelompok tidak habis dibagi kepada anggotanya. [[tashih]] mencari bilangan terkecil yang membuat setiap individu menerima saham bulat. Hak tiap orang tetap sama; saham dan penyebut dikalikan bersama sehingga pecahannya tidak berubah.
+[[inkisar]] terjadi ketika saham satu kelompok tidak habis dibagi kepada anggotanya. Cara membereskannya disebut tashih.
+
+[[tashih]] mencari bilangan terkecil yang membuat setiap individu menerima saham bulat. Hak tiap orang tetap sama; saham dan penyebut dikalikan bersama sehingga pecahannya tidak berubah.
 
 Pada kasus pembuka, kalikan ashl 4 dan semua saham dengan 2. Hasilnya penyebut 8, istri 2 saham, dan dua saudara bersama-sama 6 saham. Masing-masing saudara menerima 3 saham. Bagian istri 2/8 tetap sama dengan 1/4; masing-masing saudara 3/8.
 
@@ -71,7 +73,7 @@ rujukan: R10-2
 
 Bandingkan saham kelompok dengan [[ruus|ru'us]], yaitu jumlah kepala yang membagi saham tersebut. Pada kelompok sejenis yang berbagi rata, kepala sama dengan jumlah orang. Pada ashabah [[bil-ghair|bil ghair]], satu laki-laki dihitung dua dan satu perempuan dihitung satu; rasio 2:1 tetap dijaga.
 
-Jika pembagian sudah habis, kelompok itu tidak menyimpan pengali. Jika tidak habis, cari [[fpb|FPB]] saham dan kepala, lalu simpan kepala dibagi FPB. Bilangan simpanan itulah pengali minimal yang dibutuhkan kelompok.
+Jika pembagian sudah habis, kelompok itu tidak menyimpan pengali. Jika tidak habis, cari [[fpb|FPB]] saham dan kepala, yaitu angka terbesar yang habis membagi keduanya. Lalu simpan kepala dibagi FPB. Bilangan simpanan itulah pengali minimal yang dibutuhkan kelompok.
 
 ### Saham dan kepala tidak memiliki faktor bersama
 
@@ -103,7 +105,7 @@ rujukan: R10-2
 ```
 
 ```dasar
-Untuk satu kelompok inkisar, pengali adalah jumlah kepala jika tabayun, atau wafq kepala jika mempunyai faktor bersama dengan saham.
+Untuk satu kelompok inkisar, pengali adalah jumlah kepala jika tabayun (tidak ada faktor bersama). Jika ada faktor bersama, pengalinya wafq kepala, yaitu kepala dibagi FPB.
 rujukan: R10-2
 ```
 
