@@ -106,6 +106,20 @@ Belum ada di G3: Poin XP otomatis dari jenis soal, soal bangkitan (G4), hapus ak
 4. Fitur yang mengirim data ke pihak ketiga (AMIN) → setelah kebijakan privasi + persetujuan.
 5. Kelas dan SaaS → setelah AMIN, kecuali pilot semester.
 
+## Form ahli waris, lalu harta tiap almarhum dan wasiat (keputusan 2026-12-23)
+
+Dikerjakan berurutan:
+
+1. **Perbaikan form ahli waris** (`docs/qa/audit-isian-dan-sinema-2026-12-23.md`, `mockup-isian-per-almarhum.html`).
+   Kartu almarhum dirancang supaya nanti muat bagian opsional "Harta, utang, dan wasiat miliknya"; belum ditampilkan.
+2. **Harta tiap almarhum di munasakhat**: hitungan, isian di kartu almarhum, Hasil dan narasi, lalu "sebagian sudah dibagi" untuk almarhum.
+3. **Wasiat semisal bagian ahli waris** (*bi mitsli nashib*), satu penerima dulu. Perlu masuk KB dan matriks khilaf (Maliki berbeda), dan isian menanyakan apakah penerimanya ahli waris.
+
+Ditunda: persetujuan wasiat per ahli waris (sebagian setuju, sebagian menolak); sementara tetap dipotong ke 1/3.
+
+KB 12.5 baru dan `spec-harta-per-almarhum.md` ada di branch `claude/munasakhat-harta-per-almarhum`. **Jangan digabung ke `main` sebelum tahap 2 dikerjakan**, karena aplikasi belum mengikuti aturan barunya.
+Selama menunggu: bila almarhum kedua punya utang atau wasiat, angka ahli warisnya bisa terlalu besar. Hasil harus memberi tahu batas ini dengan jelas.
+
 ## Ide fitur, belum dijadwalkan (dicatat 2026-12-13)
 
 - **Ujian standar / sertifikasi faraidh** (ala TOEFL, dikeluarkan Arif Waris): menunjukkan tingkat pengguna (mis. dasar sampai lanjutan). Sertifikat hanya untuk penguasaan menyeluruh, bukan per bab.
