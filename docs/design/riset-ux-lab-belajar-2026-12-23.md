@@ -59,3 +59,4 @@ Mockup: `mockup-revamp-lab-belajar.html`. Diperiksa di 390, 821, dan 1280 px. Ap
 - Lanjutan: Tentang memakai cerita pembuka dan batasan blok gelap, tanpa tombol lompat; pembina di atas tim; Ridha mahasiswa STDI, lainnya alumni; kalimat soal AI tetap ditulis, jadi koreksi tim harus selesai sebelum rilis.
 - Lanjutan: tabel Lengkap di HP tanpa rupiah dan tanpa keterangan bagian (ada di Simpel dan batang), supaya lega. Belum dikerjakan di aplikasi sebelum mockup disetujui pemilik.
 - Tabel di HP: ringkas kalau muat, kalau tidak bisa digeser ke samping dengan kolom nama tetap; jangan memaksa muat. Teks Tentang ditulis ulang lebih santai; `teks-tentang.md` untuk diparafrase pemilik.
+- 2026-12-24: teks Tentang memakai tulisan pemilik apa adanya (`teks-tentang.md`). Halaman tim berfoto terpisah, 4 pilihan di `mockup-tim.html`, menunggu pilihan pemilik.
