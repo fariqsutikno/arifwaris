@@ -17,6 +17,31 @@ import { BarisRingkas, PertanyaanTerbuka } from './Kartu';
 import * as P from './pertanyaan';
 import { SKENARIO } from './skenario';
 
+/** Menggulir hanya bila sasarannya belum terlihat jelas; gulir yang tidak perlu membuat ketukan berikutnya meleset. */
+const BATAS_ATAS_PX = 60;
+const BATAS_BAWAH_BAGIAN = 0.55;
+function perlihatkan(sasaran: HTMLElement | null) {
+  if (!sasaran) return;
+  sasaran.focus({ preventScroll: true });
+  const { top } = sasaran.getBoundingClientRect();
+  if (top < BATAS_ATAS_PX || top > window.innerHeight * BATAS_BAWAH_BAGIAN) gulirKe(sasaran);
+}
+
+/** Di HP pohon ada di atas isian; saat tingginya berubah, halaman digulir sebesar itu supaya tombol yang ditekan tetap di tempatnya. */
+function tahanPosisi(): (() => void) | undefined {
+  const pohon = document.querySelector<HTMLElement>('.kerangka-samping');
+  if (!pohon || typeof ResizeObserver === 'undefined') return undefined;
+  let tinggi = pohon.offsetHeight;
+  const pengamat = new ResizeObserver(() => {
+    const selisih = pohon.offsetHeight - tinggi;
+    tinggi = pohon.offsetHeight;
+    const isian = document.querySelector('.kanvas-keluarga');
+    if (selisih && isian && pohon.getBoundingClientRect().bottom <= isian.getBoundingClientRect().top) window.scrollBy({ top: selisih, behavior: 'instant' });
+  });
+  pengamat.observe(pohon);
+  return () => pengamat.disconnect();
+}
+
 function Mockup() {
   const [skenario, setSkenario] = useState(0);
   const [isian, setIsian] = useState(SKENARIO[0]!.buat);
@@ -35,25 +60,26 @@ function Mockup() {
 
   const pilihSkenario = (nomor: number) => { setSkenario(nomor); setIsian(SKENARIO[nomor]!.buat()); setDibuka(null); setTandai(false); setDisorot(null); };
   const keTanya = () => setGerak(kali => kali + 1);
+  useEffect(tahanPosisi, []);
   useEffect(() => {
     if (!gerak) return;
     const sasaran = document.querySelector<HTMLElement>('.orang[aria-invalid="true"]') ?? document.getElementById('tanya-aktif') ?? document.getElementById('semua-terjawab');
-    sasaran?.focus({ preventScroll: true }); gulirKe(sasaran);
+    perlihatkan(sasaran);
   }, [gerak]);
-  useEffect(() => { if (disorot) { const baris = document.getElementById(`baris-${disorot}`); baris?.focus({ preventScroll: true }); gulirKe(baris); } }, [disorot, dibuka]);
+  useEffect(() => { if (disorot) perlihatkan(document.getElementById(`baris-${disorot}`)); }, [disorot, dibuka]);
 
   const lanjut = () => {
     if (aktif?.kurang) { setTandai(true); return keTanya(); }
     setDibuka(null); setTandai(false); setDisorot(null); keTanya();
   };
   const ubah = (baru: P.Isian) => {
-    setIsian(baru); setTandai(false);
+    setIsian(baru); setDisorot(null);   // tanda merah tetap sampai baris itu dibenahi; kalau hilang serentak, baris di bawahnya bergeser
     if (!aktif) return;
     // Jawaban sekali ketuk (Ya/Tidak tanpa isian lanjutan) langsung maju; yang berisi orang tetap terbuka sampai "Lanjut".
     const sesudah = P.daftarKartu(baru).flatMap(satu => satu.daftar).find(p => p.id === aktif.id);
     const sekali = sesudah?.kurang === null && baru.jawab[aktif.id] !== isian.jawab[aktif.id]
       && (aktif.bentuk === 'yaTidak' || aktif.bentuk === 'pilih' || (aktif.bentuk === 'orang' && !sesudah.orang.length) || (aktif.bentuk === 'centang' && baru.jawab[aktif.id] === aktif.pilihan![0]![0]));
-    if (sekali) { setDibuka(null); keTanya(); } else setDibuka(aktif.id);
+    if (sekali) { setDibuka(null); setTandai(false); keTanya(); } else setDibuka(aktif.id);
   };
   const klikPeriksa = () => {
     if (!belum.length) return setSelesai(true);

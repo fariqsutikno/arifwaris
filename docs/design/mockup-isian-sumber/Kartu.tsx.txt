@@ -1,7 +1,7 @@
 // Kartu satu almarhum: deret pertanyaan. Yang sudah dijawab menyusut jadi satu baris + "Ubah", satu yang terbuka di tempatnya.
 // Menerima Isian + Kartu dari daftarKartu; menyerahkan Isian baru lewat ubah(). Tidak ada aturan kelengkapan di sini.
 
-import { useEffect, useRef, useState, type ReactNode } from 'react';
+import { useId, useRef, useState, type ReactNode } from 'react';
 import type { IdOrang, KunciAhliWaris } from '@waris/engine';
 import { LABEL_SEHARI, KETERANGAN_HUBUNGAN } from '../src/konten/ahliWaris';
 import { orangDenganKunci } from '../src/isianBagian';
@@ -78,14 +78,22 @@ export function PertanyaanTerbuka({ isian, ubah, p, tandai, disorot, saatLanjut,
   );
 }
 
-function Pilihan({ label, pilihan, terpilih, saatPilih, salah, kelas = 'ya-tidak' }: {
+function Pilihan({ label, pilihan, terpilih, saatPilih, salah, kelas = 'ya-tidak', terkunci = {} }: {
   label: string; pilihan: Array<[string, string]>; terpilih: string | undefined; saatPilih: (nilai: string) => void; salah?: boolean; kelas?: string;
+  /** Pilihan yang belum bisa dipakai → alasannya. Tetap tampil; alasannya muncul begitu ditekan (tidak sebelumnya, supaya baris lain tidak bergeser). */
+  terkunci?: Record<string, string>;
 }) {
-  return (
+  const id = useId();
+  const [ditekan, setDitekan] = useState<string | null>(null);
+  const alasan = [...new Set(Object.values(terkunci))];
+  return <>
     <div className={kelas} role="radiogroup" aria-label={label} {...(salah ? { 'aria-invalid': true } : {})}>
-      {pilihan.map(([nilai, teks]) => <button key={nilai} type="button" role="radio" aria-checked={terpilih === nilai} onClick={() => saatPilih(nilai)}>{teks}</button>)}
+      {pilihan.map(([nilai, teks]) => <button key={nilai} type="button" role="radio" aria-checked={terpilih === nilai}
+        {...(terkunci[nilai] ? { 'aria-disabled': true, 'aria-describedby': `${id}-${alasan.indexOf(terkunci[nilai]!)}` } : {})}
+        onClick={() => (terkunci[nilai] ? setDitekan(terkunci[nilai]!) : (setDitekan(null), saatPilih(nilai)))}>{teks}</button>)}
     </div>
-  );
+    {alasan.map((satu, nomor) => <p key={satu} id={`${id}-${nomor}`} className={ditekan === satu ? 'alasan-kunci salah' : 'alasan-kunci hanya-pembaca'} role="status">{satu}</p>)}
+  </>;
 }
 
 function DaftarOrang({ isian, ubah, p, tandai, disorot }: Omit<Props, 'saatLanjut' | 'labelLanjut'>) {
@@ -104,7 +112,7 @@ function DaftarOrang({ isian, ubah, p, tandai, disorot }: Omit<Props, 'saatLanju
           {!satuSaja && <div className="penghitung">
             <div className="hitung-label hitung-lebar">
               <span className="nama-kontrol">{satuJenis ? 'Berapa istri?' : label}{keterangan && !satuJenis && <small>{keterangan}</small>}</span>
-              <span className="hitung" role="group" aria-label={label}>
+              <span className="hitung" role="group" aria-label={`Jumlah ${label}`}>
                 <button type="button" aria-label={`Kurangi ${label}`} onClick={() => { const sasaran = kosongTerakhir ?? orang.at(-1); if (sasaran && (kosongTerakhir || orang.length)) ubah(P.hapusOrang(isian, p, sasaran)); }}
                   {...(orang.length && !kosongTerakhir ? { hidden: true } : {})} aria-disabled={orang.length === 0 || undefined}>−</button>
                 <b aria-live="polite">{orang.length}</b>
@@ -112,6 +120,7 @@ function DaftarOrang({ isian, ubah, p, tandai, disorot }: Omit<Props, 'saatLanju
               </span>
             </div>
             {penuh && <p className="kecil redup">Istri paling banyak 4.</p>}
+            {p.tidakDapat?.[kunci] && <p className="kecil redup" role="status">{p.tidakDapat[kunci]}</p>}
           </div>}
           {orang.map(id => <BarisOrang key={id} {...{ isian, ubah, p, tandai, kunci, id }} disorot={disorot === id} bisaHapus />)}
         </div>
@@ -138,23 +147,27 @@ function BarisOrang({ isian, ubah, p, tandai, kunci, id, disorot, bisaHapus = fa
   const kurang = tandai ? (id ? P.kurangOrang(isian, id, p.milik) : `${peran}: masih hidup atau sudah wafat?`) : null;
   const pilih = (nilai: 'hidup' | 'wafat' | 'belumTahu') => ubah(p.bentuk === 'tetap' ? P.aturTetap(isian, p, kunci, nilai) : P.aturKeadaan(isian, p, id!, nilai));
   const waktu = id ? P.waktuTerpilih(kasus, id) : null;
-  const pewaris = p.milik === kasus.graf.idPewaris;
-  const bisaBersamaan = pewaris && kasus.urutanWafat.filter(lain => lain !== id).length === 0;
   const ikut = id ? P.cabang(isian, p, id) : [];
   const hapus = () => ubah(P.hapusOrang(isian, p, id!));
+  const mintaNama = !!id && P.perluNama(kasus, id);
+  const isiNama = (nama: string) => {
+    const [adanya, idnya] = id ? [isian, id] as const : P.adakanTetap(isian, p, kunci);
+    ubah({ ...adanya, kasus: { ...adanya.kasus, graf: ubahNama(adanya.kasus.graf, idnya, nama) } });
+  };
   return (
     <div className={`orang${kurang ? ' kurang' : ''}${disorot ? ' sorot-baris' : ''}`} role="group" aria-label={siapa} tabIndex={-1} {...(id ? { id: `baris-${id}` } : {})} {...(kurang ? { 'aria-invalid': true } : {})}>
       <div className="kol-orang">
-        {orang ? <><span className="peran">{peran}</span>
-          <input className="nama-isi" maxLength={BATAS_NAMA_HURUF} value={orang.nama ?? ''} placeholder="Nama (boleh kosong)" aria-label={`Nama ${peran}`}
-            onChange={e => ubah({ ...isian, kasus: { ...kasus, graf: ubahNama(kasus.graf, id!, e.target.value) } })} /></>
-          : <b>{peran}</b>}
+        {/* Kolom nama selalu ada dan ajakannya memakai tempat yang sama, supaya tombol di bawahnya tidak bergeser saat ditekan. */}
+        <span className="peran">{peran.split(/(ke-\d+)/).map((potong, nomor) => (nomor % 2 ? <span key={nomor} className="tak-terpotong">{potong}</span> : potong))}</span>
+        <input className={mintaNama ? 'nama-isi minta-nama' : 'nama-isi'} maxLength={BATAS_NAMA_HURUF} value={orang?.nama ?? ''} aria-label={`Nama ${peran}`}
+          placeholder={mintaNama ? 'Beri nama, biar gampang dibedakan' : 'Nama (boleh kosong)'} onChange={e => isiNama(e.target.value)} />
         <Pilihan kelas="seg" label={`${siapa} masih hidup?`} pilihan={KEADAAN} terpilih={terpilih ?? undefined} saatPilih={nilai => pilih(nilai as 'hidup')} />
         {id && terpilih === 'wafat' && (
           <div className="kapan">
             <span className="keadaan-label">Kapan {siapa} wafat?</span>
             <Pilihan kelas="seg" label={`Kapan ${siapa} wafat?`} terpilih={waktu ?? undefined}
-              pilihan={[['sebelum', `Lebih dulu dari ${M}`], ['sesudah', `Sesudah ${M}`], ...(bisaBersamaan ? [['serentak', 'Bersamaan'], ['tidakDiketahui', 'Tidak ada yang tahu']] as Array<[string, string]> : [])]}
+              pilihan={[['sebelum', `Lebih dulu dari ${M}`], ['sesudah', `Sesudah ${M}`], ['serentak', 'Bersamaan'], ['tidakDiketahui', 'Tidak ada yang tahu']]}
+              terkunci={Object.fromEntries((['sesudah', 'serentak', 'tidakDiketahui'] as const).flatMap(satu => { const alasan = P.alasanWaktu(kasus, id, p.milik, satu); return alasan ? [[satu, alasan]] : []; }))}
               saatPilih={nilai => ubah(P.aturWaktu(isian, p, id, nilai as P.Waktu))} />
             {waktu === 'sesudah' && <p className="kecil redup">Keluarga {siapa} ditanyakan di kartu berikutnya, karena bagiannya diteruskan ke mereka.</p>}
             {(waktu === 'serentak' || waktu === 'tidakDiketahui') && <p className="kecil redup">{P.kapital(M)} dan {siapa} tidak saling mewarisi.</p>}

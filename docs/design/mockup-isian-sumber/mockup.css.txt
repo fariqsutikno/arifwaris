@@ -39,3 +39,15 @@
 .tanya-terbuka .orang{position:relative;display:block}
 .tanya-terbuka .orang>.hapus{position:absolute;top:6px;right:10px;margin:0}
 .tanya-terbuka .orang:has(>.hapus) .peran{display:block;padding-right:96px}
+/* Pilihan yang belum bisa dipakai: tetap tampil dan terbaca, garisnya putus-putus, alasannya di bawah. */
+.seg button[aria-disabled=true]{border-style:dashed;color:var(--ink-muted);background:none;cursor:help}
+.alasan-kunci{margin:0;font-size:14px;line-height:1.5;color:var(--ink-muted)}
+.alasan-kunci.salah{color:#8a3409}
+.minta-nama{max-width:340px;border-bottom-color:var(--ink)}
+.minta-nama::placeholder{color:var(--ink)}
+.kapan p{margin:0}
+.tak-terpotong{white-space:nowrap}
+/* Penahan gulir bawaan browser berpegangan pada elemen di bawah isian sehingga halaman meloncat; diganti tahanPosisi (main.tsx). */
+html{overflow-anchor:none}
+/* Ruang cadangan: isian yang memendek di dasar halaman tidak menarik tombolnya turun. */
+.kanvas-keluarga{padding-bottom:140px}
