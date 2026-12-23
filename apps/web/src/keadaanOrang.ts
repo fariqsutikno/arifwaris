@@ -77,7 +77,9 @@ export function terapkanKeadaan(kasus: Kasus, idOrang: IdOrang, jawaban: Jawaban
     case 'hilang': hasil = ubah({ statusHidup: 'mafqud' }); break;        // [R13-6] hukum asal hidup, bagian ditahan
     case 'khuntsa': hasil = ubah({ khuntsa: jawaban.keadaan }); break;    // [K13c-1]
   }
-  const rapi = rapikanKeadaan(hasil);
+  // `bersih` sempat mengeluarkan orang ini dari almarhum, jadi penyebab wafatnya ikut terbuang; dikembalikan sebelum dirapikan.
+  const { penyebabWafat, penyebabDipindah } = kasus;
+  const rapi = rapikanKeadaan({ ...hasil, ...(penyebabWafat ? { penyebabWafat } : {}), ...(penyebabDipindah ? { penyebabDipindah } : {}) });
   return orangTerputus(kasus, rapi).reduce((k, id) => ({ ...k, graf: hapusAhliWaris(k.graf, id) }), rapi);
 }
 

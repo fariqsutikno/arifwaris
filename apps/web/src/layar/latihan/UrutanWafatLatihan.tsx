@@ -14,12 +14,16 @@ const Panah = ({ arah }: { arah: keyof typeof PANAH }) => (
 
 export function UrutanWafatLatihan({ kasus, ubah }: { kasus: Kasus; ubah: (f: (k: Kasus) => Kasus) => void }) {
   if (kasus.urutanWafat.length < 2) return null;
+  const daftarKejadian = kasus.urutanWafat.map(kejadian => ({
+    id: wakilKejadian(kejadian),
+    nama: orangDalamKejadian([kejadian]).map(idOrang => labelMayit(kasus, idOrang)).join(', '),
+  }));
   return (
     <section className="kartu tumpuk">
       <h2 id="judul-urutan-latihan" className="judul-bagian-kecil">{t('hitung.latihan.urutan_judul')}</h2>
       <p className="keterangan">{t('hitung.latihan.urutan_keterangan')}</p>
       <ol className="urutan-wafat" aria-labelledby="judul-urutan-latihan">
-        {kasus.urutanWafat.map(kejadian => ({ id: wakilKejadian(kejadian), nama: orangDalamKejadian([kejadian]).map(satu => labelMayit(kasus, satu)).join(', ') })).map(({ id, nama }) => (
+        {daftarKejadian.map(({ id, nama }) => (
           <li key={id}>
             <span>{nama}</span>
             <TombolIkon label={t('hitung.latihan.naikkan', { nama })} onClick={() => ubah(k => geserUrutan(k, id, -1))}><Panah arah="naik" /></TombolIkon>

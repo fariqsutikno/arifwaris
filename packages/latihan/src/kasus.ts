@@ -173,7 +173,7 @@ export function rapikanKeadaan(kasus: Kasus): Kasus {
     : undefined;
 
   const wafatSesudahDibagi = (kasus.wafatSesudahDibagi ?? []).filter(id => orangNyata(id)?.statusHidup === 'hidup' && !diUrutan.has(id));
-  const almarhum = new Set([pewaris, ...diUrutan]);
+  const almarhum = new Set([pewaris, ...diUrutan, ...(gharqa?.anggota ?? [])]);
   const dikandung = Object.entries(kasus.dikandungSetelahWafat ?? {}).filter(([anak, mayit]) => orangNyata(anak) && almarhum.has(mayit));
   const adaJanin = Object.values(graf.orang).some(orang => orang.statusHidup === 'dalamKandungan');
 
@@ -192,7 +192,7 @@ export function rapikanKeadaan(kasus: Kasus): Kasus {
   const sudahDiterima = Object.entries(kasus.sudahDiterima ?? {})
     .filter(([id, jumlah]) => jumlah > 0n && orangNyata(id) && graf.orang[id]!.statusHidup !== 'wafat');
 
-  const penyebabWafat = Object.entries(kasus.penyebabWafat ?? {}).filter(([mayit]) => ada(mayit))
+  const penyebabWafat = Object.entries(kasus.penyebabWafat ?? {}).filter(([mayit]) => almarhum.has(mayit))
     .map(([mayit, penyebab]) => [mayit, penyebab.filter(ada)] as const).filter(([, penyebab]) => penyebab.length);
   const penyebabDipindah = penyebabWafat.length && (urutanWafat.length || gharqa) ? kasus.penyebabDipindah : undefined;
   // Nilai yang berupa id orang saja tak bisa dibedakan dari pilihan biasa ('lain', 'ya'); hanya rujukan `jenis:idOrang` yang diperiksa.
@@ -248,7 +248,7 @@ function bacaKasus(data: unknown): Kasus {
   const gharqa = objek.gharqa === undefined ? undefined : bacaGharqa(objek.gharqa, graf);
   const wafatSesudahDibagi = objek.wafatSesudahDibagi === undefined ? undefined : bacaDaftarOrang(objek.wafatSesudahDibagi, graf);
   const dikandungSetelahWafat = objek.dikandungSetelahWafat === undefined ? undefined
-    : bacaDikandung(objek.dikandungSetelahWafat, graf, [graf.idPewaris, ...idUrutanWafat]);
+    : bacaDikandung(objek.dikandungSetelahWafat, graf, [graf.idPewaris, ...idUrutanWafat, ...(gharqa?.anggota ?? [])]);
   const pilihanJanin = objek.pilihanJanin;
   if (pilihanJanin !== undefined && pilihanJanin !== 'tunggu' && pilihanJanin !== 'hitungSekarang') throw new GalatKasus('DATA_KEADAAN_RUSAK');
   const tambahanV4 = versi >= 4 ? bacaTambahanV4(objek, graf) : migrasiKeV4(graf, idUrutanWafat);
@@ -461,8 +461,7 @@ function bacaGraf(data: unknown): GrafKeluarga {
   const orangMentah = wajibObjek(objek.orang, 'daftar orang');
   if (Object.keys(orangMentah).length > MAKS_ORANG) throw new GalatKasus('BAGIAN_RUSAK', { nama: 'daftar orang' });
   const orang: Record<IdOrang, Orang> = {};
-  // defineProperty: kunci "__proto__" dari JSON harus jadi data biasa, bukan mengganti prototipe.
-  for (const [id, isi] of Object.entries(orangMentah)) Object.defineProperty(orang, id, { value: bacaOrang(id, isi), enumerable: true, writable: true, configurable: true });
+  for (const [id, isi] of Object.entries(orangMentah)) orang[id] = bacaOrang(id, isi);
   for (const orangIni of Object.values(orang)) {
     for (const idOrangTua of [orangIni.idAyah, orangIni.idIbu]) {
       if (idOrangTua !== undefined && !Object.hasOwn(orang, idOrangTua)) throw new GalatKasus('ORANG_TUA_TIDAK_ADA', { id: idOrangTua });
@@ -478,6 +477,8 @@ function bacaOrang(id: string, data: unknown): Orang {
   const objek = wajibObjek(data, `orang ${id}`);
   const salah = () => new GalatKasus('DATA_ORANG_RUSAK', { id });
   if (objek.id !== id) throw salah();
+  // Id jadi kunci objek di mana-mana; "constructor" atau "__proto__" akan mengambil properti bawaan, bukan data.
+  if (id in Object.prototype) throw salah();
   if (objek.jenisKelamin !== 'L' && objek.jenisKelamin !== 'P') throw salah();
   if (!STATUS_HIDUP.includes(objek.statusHidup as Orang['statusHidup'])) throw salah();
   if (!['islam', 'nonIslam', 'tidakDiketahui'].includes(objek.agama as string)) throw salah();

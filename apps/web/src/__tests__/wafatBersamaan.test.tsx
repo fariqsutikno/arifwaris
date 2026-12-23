@@ -32,6 +32,13 @@ describe('kelompok di urutan wafat', () => {
     expect(terapkanKeadaan(kasus, 'C', { jenis: 'hidup' }).urutanWafat).toEqual(['B', 'DC']);
   });
 
+  it('penyebab wafat ikut saat posisi wafat seseorang diubah, hilang saat ia ternyata hidup', () => {
+    const kasus: Kasus = { ...denganDC(), penyebabWafat: { DC: ['SB'] } };
+    const dipindah = terapkanKeadaan(kasus, 'DC', { jenis: 'wafatSesudah', posisi: 0, hartaSudahDibagi: false });
+    expect(dipindah).toMatchObject({ urutanWafat: ['DC', BC], penyebabWafat: { DC: ['SB'] } });
+    expect(terapkanKeadaan(kasus, 'DC', { jenis: 'hidup' })).not.toHaveProperty('penyebabWafat');
+  });
+
   it('diurutkan menurut tahun anggotanya, dan anggotanya tidak ditanya urutannya', () => {
     const wafat = (tahun: number) => ({ wafat: { tahun, kiraKira: false } });
     expect(urutkanMenurutTahun({ ...denganDC(), waktu: { C: wafat(2020), DC: wafat(2019) } }).urutanWafat).toEqual(['DC', BC]);

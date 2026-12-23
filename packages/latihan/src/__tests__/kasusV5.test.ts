@@ -45,6 +45,11 @@ describe('berkas lama', () => {
   });
 });
 
+test.each(['constructor', 'toString', '__proto__'])('id orang bernama properti bawaan ditolak: %s', id => {
+  const hasil = bacaBerkasKasus(kasusLama().replaceAll('BADU', id));
+  expect(hasil.berhasil ? undefined : hasil.galat.kode).toBe('DATA_ORANG_RUSAK');
+});
+
 describe('wafat bersamaan', () => {
   test('kelompok di urutan wafat bertahan dan dihitung', () => {
     const kasus = kasusMG1();
@@ -68,6 +73,12 @@ describe('wafat bersamaan', () => {
 
   test('gharqa dengan anak yang dikandung sesudah wafat tidak dihitung diam-diam', () => {
     const kasus = { ...kasusMG5(), dikandungSetelahWafat: { SB: 'B' } };
+    expect(jalankan(kasus)).toMatchObject({ jenis: 'gharqa', hasil: { status: 'TIDAK_DIDUKUNG', refs: ['R13-1'] } });
+  });
+
+  test('dikandung sesudah anggota selain almarhum pertama wafat: terbaca, lalu ditolak dengan alasan', () => {
+    const kasus = baca(JSON.stringify({ ...JSON.parse(keJson(kasusMG5())), dikandungSetelahWafat: { SB: 'C' } }));
+    expect(kasus.dikandungSetelahWafat).toEqual({ SB: 'C' });
     expect(jalankan(kasus)).toMatchObject({ jenis: 'gharqa', hasil: { status: 'TIDAK_DIDUKUNG', refs: ['R13-1'] } });
   });
 
@@ -102,6 +113,15 @@ describe('penyebab wafat', () => {
     const kasus = { ...kasusMG1(), penyebabWafat: { A: ['B', 'C'], C: ['WC'] } };
     expect(rapikanKeadaan(tanpaC(kasus)).penyebabWafat).toEqual({ A: ['B'] });
     expect(rapikanKeadaan(tanpaC({ ...kasus, penyebabWafat: { A: ['C'] } }))).not.toHaveProperty('penyebabWafat');
+  });
+
+  test('hanya untuk yang masih almarhum: di urutan wafat atau anggota yang wafat bersamaan', () => {
+    const kasus: Kasus = { ...kasusMG1(), penyebabWafat: { B: ['WB'] }, penyebabDipindah: true };
+    expect(rapikanKeadaan(kasus)).toEqual(kasus);
+    const tanpaB = rapikanKeadaan({ ...kasus, urutanWafat: ['C'] });
+    expect(tanpaB).not.toHaveProperty('penyebabWafat');
+    expect(tanpaB).not.toHaveProperty('penyebabDipindah');
+    expect(rapikanKeadaan({ ...kasusMG5(), penyebabWafat: { C: ['WC'] } }).penyebabWafat).toEqual({ C: ['WC'] });
   });
 
   test('keterangan angka berubah hilang bila penyebab atau urutannya sudah tidak ada', () => {
