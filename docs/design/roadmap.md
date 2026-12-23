@@ -1,4 +1,4 @@
-# Roadmap: urutan kerja dan posisi kita (2026-11-21)
+# Roadmap: urutan kerja dan posisi kita (diperbarui 2026-12-23)
 
 Satu halaman untuk menjawab "lanjut, mana dulu?". Rincian tiap gelombang ada di
 `rencana-implementasi-penilaian-kelas/00-induk.md` dan dokumen anaknya (01–07).
@@ -28,45 +28,48 @@ Satu halaman untuk menjawab "lanjut, mana dulu?". Rincian tiap gelombang ada di
 | G3 data server + PDP + soal buta | **kode selesai, di `main`** (PR #45, #49, #50); belum di-deploy ke produksi, lihat "Langkah deploy G3" |
 | Jalur 7: verifikasi madzhab [HNB]/[HNF]/[MLK] | **selesai (A1–A10, B0–B5)**; A9–A10 ditutup di luar lingkup. R14-10 ditinjau ulang 2026-11-30: [SYF] tetap sabq global, ditutup 2026-11-30 (3 contoh lintas shinf di Nihayat al-Mathlab) (`docs/rencana-verifikasi.md` butir 15). Sisa: laporan konten `docs/laporan-verifikasi-konten.md` menunggu persetujuan |
 | Jalur 7b: harta sudah dibagi sebagian | **selesai (2026-11-30)**: KB 11.3/11.4 (R11-4, R11-5), engine `hitungSisaHak` dan `hitungPiutangAhliWaris`, `Kasus.sudahDiterima`, kartu sisa hak dan piutang di Hasil, jejak dan narasi; terverifikasi di layar laptop dan 375 px. Pintu wizard "sebagian" (T6) sengaja tidak dikerjakan. Spec: `spec-harta-sebagian.md` |
-| Jalur 8: KHI | **rencana + sumber siap (2026-11-23)**: `docs/superpowers/plans/2026-11-23-khi-jalur-8.md`; teks KHI terverifikasi dan temuan awal di `docs/kb-khi/`. Keputusan: KHI **sebelum G4**, pembanding = madzhab pilihan pengguna, panel informasi "kalau menurut KHI" (bukan kalkulator). Task 0–6 selesai (KB KHI, 11 catatan `packages/content/src/khi/`, `pilihCatatanKhi`, narasi `narasi.khi.*`, `PanelKhi` di Hasil); sisa Task 7 (materi) |
+| Jalur 8: KHI | **isi selesai**: panel "Kalau menurut KHI" di Hasil dan pelajaran 15-4 "Fikih dan KHI" sudah di `main`. Panel informasi, bukan kalkulator. Sisa: tinjauan kalimat oleh tim keilmuan. Rencana: `docs/superpowers/plans/2026-11-23-khi-jalur-8.md` |
 
 ## Alur ke depan
 
-```
-SEKARANG
-  ├─ [kamu] gabung PR #42 (G1) setelah ditinjau
-  └─ [kamu] langkah dasbor G0 yang tersisa (mis. matikan login Email, K1)
+Dikerjakan dari atas ke bawah. ✅ selesai · 🔵 sedang jalan · ⬜ belum mulai · ⏸ menunggu pemilik atau tim
 
-G2  jenis soal latihan (B7, B8)         KODE SELESAI (PR #43)
-    munasakhat, dzawil arham, mafqud, khuntsa, haml [SYF], haml [HNB], gharqa [SYF]; hero B8; KartuTebak dihapus; B10 otomatis lulus
-    sisa: bandingkan layar dengan mockup (laptop + 375 px) begitu soal terbit; rapikan "Cara mengisi" ganda di gharqa;
-          buang kunci diksi kartu tebak; [HNB] tilad–tharif belum punya tabel (perlu desain + mockup)
+| Urutan | Tahap | Status | Sisa atau langkah berikutnya |
+|---|---|---|---|
+| 1 | **Perbaikan QA v2** | 🔵 367 dari 414 (89%) | Belum di `main` (branch `qa-v2-perbaikan`). Sisa: 5 belum, 25 ditunda, 7 butuh keputusan, 10 tugas pemilik. Banyak yang ditunda karena menunggu branch `claude/saran-web-jurnal` digabung |
+| 2 | **Gabung `saran-web-jurnal` dan QA v2 ke `main`** | ⬜ | Jurnal dulu, lalu QA v2; keduanya bentrok di beberapa berkas. Setelah itu kerjakan butir QA yang ditunda |
+| 3 | **Perbaikan form ahli waris** | ⬜ audit dan mockup siap | Setelah nomor 2, karena QA v2 mengubah 16 berkas form yang sama |
+| 4 | **Versi Arab dan poles kalimatnya** | ⬜ 21% teks terisi (802 dari 3.860) | Setelah nomor 3, supaya teks Indonesianya tidak berubah lagi. Paket terjemahan sudah ada di branch QA v2 |
+| 5 | **Harta tiap almarhum** (munasakhat) | ⬜ KB dan spec siap di branch | Setelah nomor 4; teks barunya langsung dua bahasa |
+| 6 | **Wasiat semisal bagian ahli waris** | ⬜ | Setelah nomor 5; masuk KB dulu |
 
-G3  data server + PDP dasar + soal buta  13–20 hari
-    percobaan_soal + catat-percobaan + XP dari server; papan peringkat opt-in;
-    kebijakan privasi + persetujuan; hapus/unduh akun; soal buta
+Rincian nomor 3, 5, dan 6 ada di bagian "Form ahli waris, lalu harta tiap almarhum dan wasiat"; nomor 4 di bagian "Versi Arab".
 
-   ── sejajar sepanjang jalan (berkas beda), urutan sesuai keputusan 2026-11-18, semua sebelum AMIN (G5) ──
-      7  verifikasi madzhab   A1–A8 + B0–B5 SELESAI 2026-11-22 (A9–A10 ditutup di luar lingkup, pemilik 2026-11-22; laporan konten di
-                              `docs/laporan-verifikasi-konten.md` menunggu persetujuan sebelum disunting di portal):
-                              `spec-verifikasi-madzhab-dan-konten.md` (A: 10 butir madzhab, B: 6 butir konten, aturan delegasi agen)
-      7b harta sebagian       SELESAI 2026-11-30 (KB 11.3/11.4 → engine → kartu sisa hak dan piutang di Hasil)
-      8  KHI                  `docs/kb-khi/`, panel informasi (bukan ruleset); Task 0–6 SELESAI, sisa Task 7 (modul "Fikih dan KHI" + catatan penutup)
-      KHI (8) dikerjakan **sebelum G4** (keputusan 2026-11-23, supaya materi lebih kaya); 7b sudah selesai
+### Jalur lain
 
-G4  lengkapi materi & latihan soal       kode 6–9 hari + konten tim keilmuan
-    skema soal penalaran → soal bangkitan + katalog → soal kurasi
+Tidak masuk antrean di atas.
 
-G5  AMIN (spec-amin.md, disetujui 11-26) syarat: kebijakan privasi sebut penyedia LLM,
-                                         persetujuan terpisah, retensi log
-G6  Ujian + keterlibatan                 12–18 hari, boleh sejajar G5
-    Ujian → kolom benar → soal serupa → kemahiran → soal hari ini → level → profil
+| Tahap | Status | Sisa atau langkah berikutnya |
+|---|---|---|
+| Jalur 8: **KHI** | ⏸ isi selesai | Tinjauan kalimat panel dan pelajaran 15-4 oleh tim keilmuan |
+| Jalur 7: verifikasi madzhab | ⏸ selesai | Persetujuan `docs/laporan-verifikasi-konten.md` |
+| G4: materi dan bank soal | 🔵 | 1,18 juta soal hitung sudah di produksi; soal pilihan ganda bank belum didorong. Isi pelajaran ditinjau tim |
+| G5: **AMIN** | 🔵 sudah di produksi | Mutu jawaban belum sesuai harapan. Kumpulkan 15-20 contoh jawaban buruk, lalu perbaiki (`amin-progres.md`) |
+| G6: ujian dan keterlibatan | 🔵 sebagian besar | Sudah di `main`: mode ujian kuis pilihan ganda, penguasaan per bab, soal hari ini (termasuk soal serupa), level, profil, lencana, riwayat. Sisa utama: mode ujian untuk **soal hitung** (mockup dulu). Butir kecil lain dicocokkan dengan `05-ujian-dan-keterlibatan.md` |
+| G7: **kelas** | ⬜ 18-30 hari | Syarat: DPIA, keputusan usia dan region |
+| G8: SaaS | ⬜ 20-30 hari | Uji harga ke dosen dulu; mode cerita AI paling akhir |
 
-G7  kelas                                18–30 hari; syarat: DPIA, keputusan usia & region
-    mode tugas → kelas inti → tugas otomatis → sesi langsung
-G8  SaaS                                 20–30 hari; uji harga ke dosen dulu
-    lembaga & monetisasi → alat ukur → ticketing → mode cerita AI
-```
+### Arti tiap tahap
+
+| Tahap | Kalau sudah jadi |
+|---|---|
+| G4 materi dan soal | Tiap bab punya pelajaran yang sudah ditinjau, soal hitung, dan soal konsep yang cukup |
+| G5 AMIN | Pengguna bertanya "ini maksudnya apa?", dijawab benar, sesuai madzhab, dan bersumber |
+| G6 ujian | Pengguna mengisi seluruh soal hitung tanpa bantuan, menekan Kirim, baru melihat nilai dan letak salahnya |
+| G7 kelas | Dosen membuat kelas, mahasiswa gabung dengan kode, dosen memberi tugas dan melihat nilai |
+| G8 SaaS | Kampus berlangganan: akun lembaga, paket dan batas, pembayaran, statistik, layanan keluhan. Bisa dilewati bila aplikasi tetap gratis |
+
+G4 sampai G6 melengkapi belajar mandiri. G7 menambah dosen. G8 menjual G7, jadi menunggu kelas dipakai minimal satu dosen.
 
 ## Yang menunggu keputusanmu
 
@@ -93,6 +96,8 @@ Belum ada di G3: Poin XP otomatis dari jenis soal, soal bangkitan (G4), hapus ak
 
 ## Hal kecil yang masih menggantung
 
+- Sisa G2: bandingkan layar dengan mockup (laptop dan 375 px) begitu soal terbit; "Cara mengisi" ganda di gharqa; kunci diksi kartu tebak; [HNB] tilad-tharif belum punya tabel (perlu desain dan mockup).
+- Dasbor Supabase: matikan login Email (K1).
 - Label item "Ekspor" di menu Bagikan layar penuh pohon.
 - Cabang `rencana/munasakhat-arham-gharqa` sudah digabung (PR #46, 2026-11-21); tabel latihan munasakhat tetap hanya untuk munasakhat biasa (kelompok gharqa/dzawil arham di rantai → TIDAK_DIDUKUNG, perlu desain + mockup).
 - Indeks graphify diperbarui setelah `main` stabil dan di-push.
@@ -105,6 +110,32 @@ Belum ada di G3: Poin XP otomatis dari jenis soal, soal bangkitan (G4), hapus ak
 3. Format yang akan diisi banyak konten (format kasus soal, `IdSoal`, `bobotXp`) → final sebelum konten massal.
 4. Fitur yang mengirim data ke pihak ketiga (AMIN) → setelah kebijakan privasi + persetujuan.
 5. Kelas dan SaaS → setelah AMIN, kecuali pilot semester.
+
+## Form ahli waris, lalu harta tiap almarhum dan wasiat (keputusan 2026-12-23)
+
+Dikerjakan berurutan (versi Arab disisipkan di antara butir 1 dan 2):
+
+1. **Perbaikan form ahli waris** (`docs/qa/audit-isian-dan-sinema-2026-12-23.md`, `mockup-isian-per-almarhum.html`).
+   Kartu almarhum dirancang supaya nanti muat bagian opsional "Harta, utang, dan wasiat miliknya"; belum ditampilkan.
+2. **Harta tiap almarhum di munasakhat**: hitungan, isian di kartu almarhum, Hasil dan narasi, lalu "sebagian sudah dibagi" untuk almarhum.
+3. **Wasiat semisal bagian ahli waris** (*bi mitsli nashib*), satu penerima dulu. Perlu masuk KB dan matriks khilaf (Maliki berbeda), dan isian menanyakan apakah penerimanya ahli waris.
+
+Ditunda: persetujuan wasiat per ahli waris (sebagian setuju, sebagian menolak); sementara tetap dipotong ke 1/3.
+
+KB 12.5 baru dan `spec-harta-per-almarhum.md` ada di branch `claude/munasakhat-harta-per-almarhum`. **Jangan digabung ke `main` sebelum butir 2 (harta tiap almarhum) dikerjakan**, karena aplikasi belum mengikuti aturan barunya.
+Selama menunggu: bila almarhum kedua punya utang atau wasiat, angka ahli warisnya bisa terlalu besar. Hasil harus memberi tahu batas ini dengan jelas.
+
+## Versi Arab (keputusan 2026-12-23)
+
+Terjemahan dikerjakan GPT lewat paket `docs/diksi-ar-kit/` di branch `qa-v2-perbaikan` (keputusan 2026-12-15).
+
+1. Perbarui paket (`pnpm diksi-ar:paket`) setelah teks Indonesia stabil.
+2. Terjemahkan bertahap: Lab Hitung, Hasil, dan penjelasannya; lalu Belajar dan Latihan; terakhir Profil, AMIN, dan privasi.
+3. Impor (`pnpm diksi:ar-impor`), lalu poles: istilah sama di semua layar, tombol pendek, kalimat wajar dalam bahasa Arab.
+4. Ditinjau orang yang paham bahasa Arab dan faraidh, terutama penjelasan hasil.
+5. Cek tampilan kanan ke kiri di HP dan laptop: tanda baca dan susunan rupiah masih kacau (VIS-012, HSL-015).
+
+Usulan, belum diputuskan: selama belum lengkap, pilihan العربية diberi label "sebagian" atau disembunyikan.
 
 ## Ide fitur, belum dijadwalkan (dicatat 2026-12-13)
 

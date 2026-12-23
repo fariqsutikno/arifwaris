@@ -1,0 +1,102 @@
+--- a/apps/web/src/checklist.ts
++++ b/apps/web/src/checklist.ts
+@@ -48,8 +48,10 @@
+ /** Hubungan ke `idMayit` tanpa nomor ("Anak laki-laki", "Kakek dari ibu"); undefined bila tidak bisa diturunkan dari graf. */
+ export function peranDariMayit(graf: GrafKeluarga, idMayit: IdOrang, idOrang: IdOrang, kunci?: KunciAhliWaris, singkat = false): string | undefined {
+   const kunciOrang = kunci ?? (Object.entries(hitungIsian(graf, idMayit)).find(([, ids]) => ids!.includes(idOrang))?.[0] as KunciAhliWaris | undefined);
+-  if (kunciOrang) return labelPeran(kunciOrang, singkat);
++  // Leluhur disebut menurut jalurnya, hidup atau wafat: ayahnya kakek berperan KAKEK di engine, tetapi bukan "Kakek dari ayah".
+   const jalur = jalurKeLeluhur(graf, idMayit, idOrang);
++  if (jalur && jalur.length > 1) return sebutLeluhur(graf, jalur);
++  if (kunciOrang) return labelPeran(kunciOrang, singkat);
+   if (jalur) return sebutLeluhur(graf, jalur);
+   const tiri = sebutOrangTuaTiri(graf, idMayit, idOrang);
+   if (tiri) return tiri;
+@@ -144,10 +146,12 @@
+   const cicit = adalahCicit(idOrang);
+   const label = cicit ? (kunciOrang === 'CUCU_LK' ? t('hitung.cicit_laki_laki') : t('hitung.cicit_perempuan'))
+     : hubunganKeMayit(graf, idMayit, idOrang, kunciOrang, singkat) ?? t('hitung.kerabat');
+-  const sePeran = (kunciOrang ? isian[kunciOrang] ?? [] : []).filter(id => adalahCicit(id) === cicit);
++  // Hanya yang bersebutan sama yang dinomori (kakek dan ayahnya kakek satu peran, tetapi sebutannya beda). Yang sudah wafat ikut dihitung: nomor tidak boleh bergeser saat keadaan orang lain diubah, dan dua orang tidak boleh bersebutan sama.
++  const semua = kelompokkanPerKunci(graf, idMayit, () => true);
++  const kunciNomor = kunciOrang ?? (Object.entries(semua).find(([, ids]) => ids!.includes(idOrang))?.[0] as KunciAhliWaris | undefined);
++  const sePeran = (kunciNomor ? semua[kunciNomor] ?? [] : []).filter(id => adalahCicit(id) === cicit && (cicit || (hubunganKeMayit(graf, idMayit, id, undefined, singkat) ?? t('hitung.kerabat')) === label) && !graf.orang[id]!.penghubung && graf.orang[id]!.statusHidup !== 'dalamKandungan');
+   const urutan = sePeran.indexOf(idOrang);
+-  // Tempat sempit (kotak pohon) tetap angka; selebihnya kata urutan (HSL-193).
+-  return { label, bernomor: sePeran.length > 1 ? `${label} ${singkat ? urutan + 1 : urutanKata(urutan, sePeran.length)}` : label };
++  return { label, bernomor: sePeran.length > 1 && urutan >= 0 ? `${label} ke-${urutan + 1}` : label };
+ }
+ 
+ /** "Anak laki-laki kedua" ("Anak laki-laki 2" bila `singkat`), "Ahmad (Anak laki-laki)", atau "Anak laki-laki (sudah wafat)" untuk penghubung. Dipakai juga di langkah 5. */
+--- a/apps/web/src/hasil/PohonLayarPenuh.tsx
++++ b/apps/web/src/hasil/PohonLayarPenuh.tsx
+@@ -3,7 +3,9 @@
+ // Bagikan: cetak, atau buka dialog Ekspor yang sudah ada. Escape menutup, kecuali ada modal di atasnya.
+ 
+ import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from 'react';
++import { createPortal } from 'react-dom';
+ import { useKunciGulir } from '../ui/fokus';
++import { hitungPosisi, TombolIkon } from '../ui/Tooltip';
+ import { Ikon } from '../ui/Ikon';
+ import { t } from '../terjemah';
+ 
+@@ -38,9 +40,12 @@
+   saatTutup: () => void;
+   /** false bila ketukan pada orang tidak membuka apa pun (pohon di wizard): petunjuk tak menjanjikannya (LAB-083). */
+   bisaKetukOrang?: boolean;
++  /** Isi tooltip saat kursor (atau ketukan) ada di satu orang, satu string per baris. */
++  penjelasanOrang?: (id: string) => string[];
+ }
+ 
+-export function PohonLayarPenuh({ pohon, zoomAwal = 1, legenda, sembunyiNominal, saatSembunyi, saatEkspor, saatTutup, bisaKetukOrang = true }: Props) {
++export function PohonLayarPenuh({ pohon, zoomAwal = 1, legenda, sembunyiNominal, saatSembunyi, saatEkspor, saatTutup, bisaKetukOrang = true, penjelasanOrang }: Props) {
++  const [ditunjuk, setDitunjuk] = useState<HTMLElement | null>(null);
+   useKunciGulir();
+   const panggung = useRef<HTMLDivElement>(null);
+   const isi = useRef<HTMLDivElement>(null);
+@@ -138,9 +143,9 @@
+       <div className="pohon-penuh-atas">
+         <h2>{t('hitung.pohon_keluarga')}</h2>
+         <div className="pohon-penuh-alat">
+-          <button type="button" className="alat-bulat" aria-label={t('hitung.perkecil')} aria-disabled={pos.z <= ZOOM_MIN} onClick={() => zoomDi(1 / LANGKAH_ZOOM)}><Ikon nama="zoomKeluar" /></button>
+-          <button type="button" className="alat-bulat" aria-label={t('hitung.perbesar')} aria-disabled={pos.z >= ZOOM_MAKS} onClick={() => zoomDi(LANGKAH_ZOOM)}><Ikon nama="zoomMasuk" /></button>
+-          <button type="button" className="alat-bulat" aria-label={t('hitung.pas_ke_layar')} title={t('hitung.pas_ke_layar')} onClick={pas}><Ikon nama="fokus" /></button>
++          <TombolIkon className="alat-bulat" label={t('hitung.perkecil')} aria-disabled={pos.z <= ZOOM_MIN} onClick={() => zoomDi(1 / LANGKAH_ZOOM)}><Ikon nama="zoomKeluar" /></TombolIkon>
++          <TombolIkon className="alat-bulat" label={t('hitung.perbesar')} aria-disabled={pos.z >= ZOOM_MAKS} onClick={() => zoomDi(LANGKAH_ZOOM)}><Ikon nama="zoomMasuk" /></TombolIkon>
++          <TombolIkon className="alat-bulat" label={t('hitung.pas_ke_layar')} onClick={pas}><Ikon nama="fokus" /></TombolIkon>
+           {saatSembunyi && <button type="button" className="alat-teks" onClick={saatSembunyi}>{sembunyiNominal ? t('hitung.tampilkan_nominal') : t('hitung.sembunyikan_nominal')}</button>}
+         </div>
+         <div className="pohon-penuh-alat">
+@@ -155,12 +160,14 @@
+               </div>
+             )}
+           </div>}
+-          <button type="button" className="alat-bulat" aria-label={t('hitung.tutup_layar_penuh')} onClick={saatTutup}><Ikon nama="salah" /></button>
++          <TombolIkon className="alat-bulat" label={t('hitung.tutup_layar_penuh')} onClick={saatTutup}><Ikon nama="salah" /></TombolIkon>
+         </div>
+       </div>
+       <div className={diseret ? 'pohon-penuh-panggung diseret' : 'pohon-penuh-panggung'} ref={panggung} tabIndex={0} role="application" aria-label={t('hitung.pohon_keluarga')}
+         onPointerDown={mulaiSeret} onPointerMove={gerakSeret} onPointerUp={selesaiSeret} onPointerCancel={selesaiSeret}>
+-        <div className="pohon-penuh-isi" ref={isi} style={{ transform: `translate(${pos.x}px, ${pos.y}px) scale(${pos.z})` }}>{pohon}</div>
++        <div className="pohon-penuh-isi" ref={isi} {...(penjelasanOrang ? {
++          onPointerOver: (e: React.PointerEvent) => setDitunjuk((e.target as Element).closest<HTMLElement>('[data-orang]')), onPointerLeave: () => setDitunjuk(null) } : {})} style={{ transform: `translate(${pos.x}px, ${pos.y}px) scale(${pos.z})` }}>{pohon}</div>
++        {penjelasanOrang && ditunjuk?.dataset.orang && !diseret && <TooltipOrang dekat={ditunjuk} baris={penjelasanOrang(ditunjuk.dataset.orang)} />}
+         {legenda && <div className="pohon-penuh-legenda">{legenda}</div>}
+         <p className="pohon-penuh-petunjuk">{layarSentuh()
+           ? (bisaKetukOrang ? t('hitung.petunjuk_pohon_layar_penuh_sentuh') : t('hitung.petunjuk_pohon_layar_penuh_sentuh_baca'))
+@@ -170,4 +177,15 @@
+   );
+ }
+ 
++/** Lewat portal: posisi fixed di dalam pohon yang di-transform dihitung dari pohon, bukan dari layar. */
++function TooltipOrang({ dekat, baris }: { dekat: HTMLElement; baris: string[] }) {
++  const kotak = useRef<HTMLSpanElement>(null);
++  const [posisi, setPosisi] = useState({ top: 0, left: 0 });
++  useLayoutEffect(() => {
++    if (kotak.current) setPosisi(hitungPosisi(dekat.getBoundingClientRect(), { lebar: kotak.current.offsetWidth, tinggi: kotak.current.offsetHeight }, { lebar: window.innerWidth, tinggi: window.innerHeight }));
++  }, [dekat]);
++  const [judul, ...sisa] = baris;
++  return createPortal(<span ref={kotak} role="tooltip" className="tooltip tooltip-orang" style={posisi}><b>{judul}</b>{sisa.map(satu => <span key={satu}>{satu}</span>)}</span>, document.body);
++}
++
+ const layarSentuh = (): boolean => !!window.matchMedia?.('(pointer: coarse)').matches;

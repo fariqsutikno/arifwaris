@@ -348,7 +348,10 @@ export function barisAshabah(konteks: Konteks, satu: Langkah<'ASHABAH'>): BarisP
   }
   const subjek = sebutKelompok(konteks, satu.kelompok);
   if (satu.jenisAshabah === 'bilGhair') {
-    return [langkah(konteks, 'keluarga', 'bagian.ashabah_bil_ghair', { subjek, ashabah }, { subjek, bil_ghair: istilahUmum(konteks, 'bil-ghair') }, satu.refs, anggota)];
+    // [R08-3] Saudari saja, bagian kakek sudah dipisah: tidak ada laki-laki di kelompok ini, jadi sisa dibagi rata, bukan 2 : 1.
+    const hanyaSaudari = dapat.every(id => konteks.sebutan.peranDari(id)?.kunci.startsWith('SAUDARI_'));
+    if (hanyaSaudari) return [langkah(konteks, 'keluarga', 'bagian.ashabah_saudari_kakek', { subjek, ashabah }, { subjek, bil_ghair: istilahUmum(konteks, 'bil-ghair') }, satu.refs, anggota)];
+    return [...pilihan, langkah(konteks, 'keluarga', 'bagian.ashabah_bil_ghair', { subjek, ashabah }, { subjek, bil_ghair: istilahUmum(konteks, 'bil-ghair') }, satu.refs, anggota)];
   }
   if (satu.jenisAshabah === 'maalGhair') {
     return [

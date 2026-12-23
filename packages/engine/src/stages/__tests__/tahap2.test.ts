@@ -114,9 +114,9 @@ describe('tahap 2 — kakek bersama saudara [SYF] (bab 08)', () => {
     });
   });
 
-  test('kakek + saudari saja + anak pr → TIDAK_DIDUKUNG (ma\'al ghair bersama kakek tidak dirinci KB)', () => {
-    expect(jalankanTahapAhliWaris(keluarga({ ...kakek, B1: { jenisKelamin: 'P', ...ANAK }, UK1: { jenisKelamin: 'P', ...KANDUNG } })))
-      .toMatchObject({ status: 'TIDAK_DIDUKUNG', refs: ['R08-3'] });
+  test('[R08-3] kakek + saudari saja + anak pr → muqasamah atas sisa', () => {
+    expect(hasilBagian(keluarga({ ...kakek, B1: { jenisKelamin: 'P', ...ANAK }, UK1: { jenisKelamin: 'P', ...KANDUNG } })).daftarKelompok)
+      .toEqual({ B1: 'fardh 1/2', 'PGF,UK1': 'ashabah bilGhair [PGF:2,UK1:1]' });
   });
 });
 

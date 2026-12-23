@@ -54,5 +54,6 @@ export default defineConfig({
     target: 'es2022',  // top-level await di main.tsx
     rollupOptions: { output: { manualChunks: pisahkanTeks } },
   },
-  test: { environment: 'jsdom', globals: true, env: { VITE_SAMARKAN_MEREK: '' } },  // tes selalu mode merek normal; mode samaran diuji di merek.test.ts  // globals: Testing Library membersihkan DOM antar test
+  // Supabase dikosongkan: tanpa ini .env.local membuat tes menghubungi database asli dan hasilnya ikut jaringan.
+  test: { environment: 'jsdom', globals: true, env: { VITE_SAMARKAN_MEREK: '', VITE_SUPABASE_URL: '', VITE_SUPABASE_ANON_KEY: '' } },  // tes selalu mode merek normal; mode samaran diuji di merek.test.ts  // globals: Testing Library membersihkan DOM antar test
 });

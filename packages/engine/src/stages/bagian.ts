@@ -10,7 +10,7 @@ import type { AlasanFardh, IdKelompok, IdOrang, KunciAhliWaris, LangkahJejak } f
 import { ATURAN, rujukanTitik, type AturanMadzhab } from '../rulesets/madzhab.js';
 import { jaddWalIkhwah } from './jaddWalIkhwah.js';
 import { adalahAkdariyyah, adalahMusyarrakah, adalahUmariyyatain } from './khusus.js';
-import { bobotRata, buatKelompok, penerimaSisa, satuanRuus, type AhliWaris, type KelompokBagian, type TidakDidukung } from './model.js';
+import { bobotRata, buatKelompok, penerimaSisa, satuanRuus, type AhliWaris, type KelompokBagian } from './model.js';
 
 const NOL = pecahan(0n);
 const SATU = pecahan(1n);
@@ -27,7 +27,7 @@ const HAWASYI_ASHABAH: KunciAhliWaris[] = ['KEPONAKAN_KANDUNG', 'KEPONAKAN_SEBAP
 type JenisAshabah = 'binNafsi' | 'bilGhair' | 'maalGhair';
 type HasilTahapBagian = { daftarKelompok: KelompokBagian[]; jejak: LangkahJejak[] };
 
-export function tetapkanBagian(efektif: AhliWaris[], kandidat: AhliWaris[], aturan: AturanMadzhab = ATURAN.syafii): HasilTahapBagian | TidakDidukung {
+export function tetapkanBagian(efektif: AhliWaris[], kandidat: AhliWaris[], aturan: AturanMadzhab = ATURAN.syafii): HasilTahapBagian {
   const penyusun = buatPenyusun(efektif, kandidat);
 
   const fardhPasangan = bagianPasangan(penyusun);
@@ -38,10 +38,7 @@ export function tetapkanBagian(efektif: AhliWaris[], kandidat: AhliWaris[], atur
   if (ayah) bagianAyahAtauKakek(penyusun, 'AYAH', ayah, ['R04-5']);
   const musyarrakah = bagianSaudaraSeibu(penyusun, aturan);
   const [kakek] = penyusun.dari('KAKEK');
-  if (kakek) {
-    const tidakDidukung = bagianKakek(penyusun, kakek, aturan);
-    if (tidakDidukung) return tidakDidukung;
-  }
+  if (kakek) bagianKakek(penyusun, kakek, aturan);
   // Bersama kakek, bagian saudara kandung/sebapak sudah diatur bab 08 di atas.
   if (!kakek && !musyarrakah) {
     const saudariKandungBerfardh = bagianGarisSaudara(penyusun, 'kandung', undefined);
@@ -206,7 +203,7 @@ function bagianSaudaraSeibu(penyusun: Penyusun, aturan: AturanMadzhab): boolean 
 
 // ─── Kakek [R04-6] dan bab 08 ─────────────────────────────────────────────────
 
-function bagianKakek(penyusun: Penyusun, kakek: AhliWaris, aturan: AturanMadzhab): TidakDidukung | undefined {
+function bagianKakek(penyusun: Penyusun, kakek: AhliWaris, aturan: AturanMadzhab): void {
   const saudaraBersamaKakek = penyusun.dari('SAUDARA_KANDUNG', 'SAUDARI_KANDUNG', 'SAUDARA_SEBAPAK', 'SAUDARI_SEBAPAK');
 
   if (adalahAkdariyyah(penyusun.efektif)) {
@@ -216,23 +213,21 @@ function bagianKakek(penyusun: Penyusun, kakek: AhliWaris, aturan: AturanMadzhab
     penyusun.jejak.push({ tahap: 'furudh', refs: ['R08-5'], jenis: 'FARDH', kelompok: 'AKDARIYYAH', fardh: SUDUS, alasan: { kode: 'AKDARIYYAH', porsi: 'jadd' } });
     penyusun.tambahFardh('AKDARIYYAH', [kakek, saudari!], tambah(SUDUS, NISF), { kode: 'AKDARIYYAH', porsi: 'ukht' },
       ['R08-5'], { [kakek.idOrang]: 2n, [saudari!.idOrang]: 1n });
-    return undefined;
+    return;
   }
 
   if (saudaraBersamaKakek.length === 0) {
     // [K05-1] [HNF] kakek = ayah; R04-6 berbeda hanya pada butir saudara, yang sudah dihijab di tahap hajb; ibu 1/3 penuh bersama kakek ikut R07-1 (18.4: ya untuk [HNF]).
     bagianAyahAtauKakek(penyusun, 'KAKEK', kakek, [aturan.kakekMenghijabSaudara ? 'K05-1' : 'R04-6']);
-    return undefined;
+    return;
   }
 
   // Bab 08: kakek bersama saudara — dihitung setelah semua furudh lain diketahui.
   const jumlahFurudh = penyusun.daftarKelompok.reduce(
     (jumlah, kelompok) => (kelompok.bagian.jenis === 'fardh' ? tambah(jumlah, kelompok.bagian.fardh) : jumlah), NOL);
-  const hasil = jaddWalIkhwah(kakek, saudaraBersamaKakek, jumlahFurudh, penyusun.adaFaruMuannats);
-  if ('status' in hasil) return hasil;
+  const hasil = jaddWalIkhwah(kakek, saudaraBersamaKakek, jumlahFurudh);
   penyusun.daftarKelompok.push(...hasil.daftarKelompok);
   penyusun.jejak.push(...hasil.jejak);
-  return undefined;
 }
 
 // ─── Saudara kandung / sebapak tanpa kakek [R04-14] [R05-5] ───────────────────

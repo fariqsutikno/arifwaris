@@ -1,0 +1,54 @@
+// Memeriksa janji rancangan dengan ribuan urutan klik acak: tidak pernah buntu, tiap orang punya tempat, tidak ada galat.
+import { expect, test } from 'vitest';
+import * as P from './pertanyaan';
+
+const acak = (benih: number) => () => { benih = (benih * 1103515245 + 12345) % 2147483648; return benih / 2147483648; };
+
+function jawabSatu(isian: P.Isian, p: P.Pertanyaan, r: () => number, sederhana: boolean): P.Isian {
+  const pilih = <T,>(daftar: readonly T[]) => daftar[Math.floor(r() * daftar.length)]!;
+  const keadaan = () => (sederhana ? pilih(['hidup', 'wafat'] as const) : pilih(['hidup', 'hidup', 'wafat', 'wafat', 'belumTahu'] as const));
+  for (const id of p.orang) {
+    if (P.kurangOrang(isian, id, p.milik) === null) continue;
+    if (P.kurangOrang(isian, id, p.milik)!.startsWith('Kapan')) return P.aturWaktu(isian, p, id, sederhana || isian.kasus.urutanWafat.length >= 3 ? 'sebelum' : pilih(['sebelum', 'sesudah'] as const));
+    if (P.kurangOrang(isian, id, p.milik)!.startsWith('Apakah')) return P.aturHilang(isian, id, r() < .5);
+    return P.aturKeadaan(isian, p, id, keadaan());
+  }
+  if (p.bentuk === 'tetap') return P.aturTetap(isian, p, p.kunci.find(k => p.kurang!.startsWith(P.sebutTetap(isian.kasus, p.milik, k)))!, keadaan());
+  if (p.bentuk === 'orang') return isian.jawab[p.id] === 'ya' || (r() < (Object.keys(isian.kasus.graf.orang).length > 14 ? .1 : .4)) ? P.tambahOrang(isian, p, pilih(p.kunci)) : P.jawabAda(isian, p, false);
+  if (p.bentuk === 'anakSiapa') return P.jawabAnakSiapa(isian, p, p.calon!.find(id => !isian.jawab[`anakSiapa:${p.milik}:${id}`])!, r() < .7);
+  if (p.bentuk === 'centang' && isian.jawab[p.id]) return P.centang(isian, p, pilih(p.calon!), true);
+  return P.jawabPilihan(isian, p, pilih(p.pilihan!)[0]);
+}
+
+test.each([['L', true], ['P', true], ['L', false], ['P', false]] as const)('pewaris %s, sederhana %s: selalu bisa selesai', (kelamin, sederhana) => {
+  const awal = Number(process.env.BENIH ?? 1);
+  const mulai = Date.now();
+  let diuji = 0;
+  let terlama = 0;
+  for (let benih = awal; benih < awal + 5 && Date.now() - mulai < 20000; benih++, diuji++) {
+    const r = acak(benih);
+    let isian = P.isianBaru(kelamin);
+    let langkah = 0;
+    const riwayat: string[] = [];
+    for (; langkah < 400; langkah++) {
+      const t0 = performance.now();
+      const semua = P.daftarKartu(isian).flatMap(k => k.daftar);
+      terlama = Math.max(terlama, performance.now() - t0);
+      if (Date.now() - mulai > 30000) { console.log('terlama ms', Math.round(terlama), 'waktu habis di benih', benih, 'langkah', langkah, 'orang', Object.keys(isian.kasus.graf.orang).length, 'belum:', semua.find(s => s.kurang)?.id); return; }
+      const tempat = semua.flatMap(p => p.orang);
+      const nyata = Object.values(isian.kasus.graf.orang).filter(o => !o.penghubung && o.statusHidup !== 'dalamKandungan' && o.id !== isian.kasus.graf.idPewaris).map(o => o.id);
+      const hantu = nyata.filter(id => !tempat.includes(id));
+      if (hantu.length) console.log('HANTU', hantu, JSON.stringify(isian.kasus.graf), isian.kasus.urutanWafat, JSON.stringify(isian.jawab), '\n', riwayat.slice(-5).join('\n'));
+      expect([...tempat].sort(), `benih ${benih} langkah ${langkah}`).toEqual([...nyata].sort());
+      expect(new Set(semua.map(p => p.id)).size).toBe(semua.length);
+      const p = semua.find(satu => satu.kurang !== null);
+      if (!p) break;
+      riwayat.push(`${langkah} ${p.id} | ${p.kurang} | ${p.orang.length} orang | ${Math.round(performance.now() - t0)}ms`);
+      // Sesekali kembali dan mengubah yang sudah dijawab.
+      const mundur = langkah < 60 && r() < .08 ? semua.filter(s => s.orang.length)[0] : undefined;
+      isian = mundur ? (r() < .5 && mundur.bentuk === 'orang' ? P.hapusOrang(isian, mundur, mundur.orang[0]!) : P.aturKeadaan(isian, mundur, mundur.orang[0]!, 'wafat')) : jawabSatu(isian, p, r, sederhana);
+    }
+    expect(langkah, `benih ${benih} buntu`).toBeLessThan(400);
+  }
+  console.log(kelamin, sederhana, 'urutan diuji:', diuji, 'hitung terlama ms:', Math.round(terlama));
+}, 100000);

@@ -254,6 +254,27 @@ const grafMuaddah: GrafKeluarga = {
   pernikahan: [],
 };
 
+// ─── K08-1 kakek + saudari saja + anak pr [R08-3]: kakek seperti saudara lk, saudari ikut muqasamah (bukan ma'al ghair sendiri) ───
+// Angka [SYF]/[HNB]/[MLK] dari Mughni 6/316–317; prinsipnya Raudhah 6/24–25. [HNF]: kakek menghijab saudari → 1/6 + sisa.
+const keluargaKakekSaudari = (
+  pewaris: 'L' | 'P', anakPr: string[], saudariKandung: string[], tambahan: { pasangan?: true; ibu?: true; saudariSebapak?: true } = {},
+): GrafKeluarga => ({
+  idPewaris: 'PW',
+  orang: {
+    PW: p('PW', pewaris, { statusHidup: 'wafat', idAyah: 'A', idIbu: 'I' }),
+    A: p('A', 'L', { ...penghubung, idAyah: 'K' }),
+    I: p('I', 'P', tambahan.ibu ? {} : penghubung),
+    K: p('K', 'L'),
+    ...Object.fromEntries(anakPr.map(id => [id, p(id, 'P', pewaris === 'L' ? { idAyah: 'PW' } : { idIbu: 'PW' })])),
+    ...Object.fromEntries(saudariKandung.map(id => [id, p(id, 'P', { idAyah: 'A', idIbu: 'I' })])),
+    ...(tambahan.saudariSebapak ? { IT: p('IT', 'P', penghubung), SB: p('SB', 'P', { idAyah: 'A', idIbu: 'IT' }) } : {}),
+    ...(tambahan.pasangan ? { PS: p('PS', pewaris === 'L' ? 'P' : 'L') } : {}),
+  },
+  pernikahan: tambahan.pasangan
+    ? [{ idSuami: pewaris === 'L' ? 'PW' : 'PS', idIstri: pewaris === 'L' ? 'PS' : 'PW', status: 'utuh' }]
+    : [],
+});
+
 const tigaMadzhab = (hasil: { saham: Record<string, bigint>; penyebut: bigint }) => ({ syafii: hasil, hanbali: hasil, maliki: hasil });
 
 export const KASUS_KAKEK: KasusMadzhab[] = [
@@ -263,6 +284,20 @@ export const KASUS_KAKEK: KasusMadzhab[] = [
     ...tigaMadzhab({ saham: { H: 9n, I: 6n, SK: 4n, K: 8n }, penyebut: 27n }), hanafi: { saham: { H: 3n, I: 2n, K: 1n }, penyebut: 6n } } },
   { id: 'MZ11', kode: 'K08-1', menguji: "mu'addah", graf: grafMuaddah, harapan: {
     ...tigaMadzhab({ saham: { K: 4n, SK: 5n, SB: 1n }, penyebut: 10n }), hanafi: { saham: { K: 1n }, penyebut: 1n } } },
+  { id: 'MZ12', kode: 'K08-1', menguji: 'anak pr, saudari, kakek: muqasamah 2:1 atas sisa', graf: keluargaKakekSaudari('L', ['AP'], ['SK']), harapan: {
+    ...tigaMadzhab({ saham: { AP: 3n, K: 2n, SK: 1n }, penyebut: 6n }), hanafi: { saham: { AP: 3n, K: 3n }, penyebut: 6n } } },
+  { id: 'MZ13', kode: 'K08-1', menguji: 'dua anak pr, saudari, kakek → 9', graf: keluargaKakekSaudari('L', ['AP1', 'AP2'], ['SK']), harapan: {
+    ...tigaMadzhab({ saham: { AP1: 3n, AP2: 3n, K: 2n, SK: 1n }, penyebut: 9n }), hanafi: { saham: { AP1: 2n, AP2: 2n, K: 2n }, penyebut: 6n } } },
+  { id: 'MZ14', kode: 'K08-1', menguji: 'istri, anak pr, saudari, kakek → 8', graf: keluargaKakekSaudari('L', ['AP'], ['SK'], { pasangan: true }), harapan: {
+    ...tigaMadzhab({ saham: { PS: 1n, AP: 4n, K: 2n, SK: 1n }, penyebut: 8n }), hanafi: { saham: { PS: 3n, AP: 12n, K: 9n }, penyebut: 24n } } },
+  { id: 'MZ15', kode: 'K08-1', menguji: 'anak pr, lima saudari, kakek: kakek 1/6', graf: keluargaKakekSaudari('L', ['AP'], ['SK1', 'SK2', 'SK3', 'SK4', 'SK5']), harapan: {
+    ...tigaMadzhab({ saham: { AP: 15n, K: 5n, SK1: 2n, SK2: 2n, SK3: 2n, SK4: 2n, SK5: 2n }, penyebut: 30n }), hanafi: { saham: { AP: 3n, K: 3n }, penyebut: 6n } } },
+  { id: 'MZ16', kode: 'K08-1', menguji: "suami, ibu, dua anak pr, saudari, kakek: 'aul 15, saudari gugur",
+    graf: keluargaKakekSaudari('P', ['AP1', 'AP2'], ['SK'], { pasangan: true, ibu: true }), harapan: {
+      ...tigaMadzhab({ saham: { PS: 3n, I: 2n, AP1: 4n, AP2: 4n, K: 2n }, penyebut: 15n }), hanafi: { saham: { PS: 3n, I: 2n, AP1: 4n, AP2: 4n, K: 2n }, penyebut: 15n } } },
+  { id: 'MZ17', kode: 'K08-1', menguji: "anak pr, saudari kandung, saudari sebapak, kakek: mu'addah, sebapak tidak mendapat",
+    graf: keluargaKakekSaudari('L', ['AP'], ['SK'], { saudariSebapak: true }), harapan: {
+      ...tigaMadzhab({ saham: { AP: 2n, K: 1n, SK: 1n }, penyebut: 4n }), hanafi: { saham: { AP: 3n, K: 3n }, penyebut: 6n } } },
 ];
 
 export const KASUS_MADZHAB: KasusMadzhab[] = [...KASUS_NENEK, ...KASUS_MUSYARRAKAH, ...KASUS_KAKEK];

@@ -1,0 +1,178 @@
+// Menekan tombol yang benar-benar ada di layar mockup. Yang dijaga: pilihan yang ditekan memang terpilih atau menjelaskan
+// kenapa tidak bisa, baris dan pilihan tidak hilang sendiri, dan tidak ada nama kunci yang bocor ke layar.
+import { act, fireEvent, screen, within } from '@testing-library/react';
+import { beforeAll, beforeEach, expect, test } from 'vitest';
+
+(globalThis as { IS_REACT_ACT_ENVIRONMENT?: boolean }).IS_REACT_ACT_ENVIRONMENT = true;
+beforeAll(async () => {
+  document.body.innerHTML = '<div id="akar"></div>';
+  await act(async () => { await import('./main'); });
+}, 60000);
+beforeEach(() => tekan(screen.getByRole('button', { name: 'Ayah wafat belakangan' })));
+beforeEach(() => tekan(screen.getByRole('button', { name: 'Mulai kosong' })));
+
+const tekan = (tombol: Element) => fireEvent.click(tombol);
+const orang = (sebutan: string) => document.querySelector<HTMLElement>(`.orang[aria-label="${sebutan}"]`)!;
+const pilihan = (di: HTMLElement, nama: string | RegExp) => within(di).getByRole('radio', { name: nama });
+const terbuka = () => document.querySelector<HTMLElement>('.tanya-terbuka');
+const jawab = (nama: string) => tekan(within(terbuka()!).getByRole('radio', { name: nama }));
+const keOrangTua = () => { jawab('Tidak'); jawab('Tidak'); };
+const wafat = (siapa: string, kapan: string) => { tekan(pilihan(orang(siapa), 'Sudah wafat')); tekan(pilihan(orang(siapa), kapan)); };
+const tambah = (jenis: string) => tekan(within(terbuka()!).getByRole('button', { name: `Tambah ${jenis}` }));
+
+test.each(['Ayah', 'Ibu'])('%s: tiap jawaban waktu wafat bisa dipilih dan diganti', siapa => {
+  keOrangTua();
+  for (const kapan of ['Sesudah Ahmad', 'Bersamaan', 'Sesudah Ahmad', 'Tidak ada yang tahu', 'Lebih dulu dari Ahmad', 'Sesudah Ahmad']) {
+    wafat(siapa, kapan);
+    expect(pilihan(orang(siapa), kapan).getAttribute('aria-checked')).toBe('true');
+  }
+});
+
+test.each([['Bersamaan', 'Sesudah Ahmad'], ['Tidak ada yang tahu', 'Sesudah Ahmad'], ['Sesudah Ahmad', 'Bersamaan']])('Ayah "%s" lalu Ibu "%s": tidak diam-diam gagal', (ayah, ibu) => {
+  keOrangTua();
+  wafat('Ayah', ayah);
+  wafat('Ibu', ibu);
+  const tombol = pilihan(orang('Ibu'), ibu);
+  expect(tombol.getAttribute('aria-disabled')).toBe('true');
+  expect(document.getElementById(tombol.getAttribute('aria-describedby')!)!.textContent).toContain('Ayah');
+  tekan(tombol);
+  expect(orang('Ibu').querySelector('.alasan-kunci.salah')!.textContent).toContain('Ayah');
+  expect(within(orang('Ibu')).getAllByRole('radio').length).toBe(3 + 4);
+});
+
+test('jenis saudara tidak hilang sesudah saudara kandung ditambahkan, dan diberi alasan', () => {
+  keOrangTua();
+  wafat('Ayah', 'Lebih dulu dari Ahmad'); wafat('Ibu', 'Lebih dulu dari Ahmad');
+  tekan(screen.getByRole('button', { name: 'Lanjut' }));
+  while (!terbuka()!.textContent!.includes('punya saudara')) {
+    for (const baris of within(terbuka()!).getAllByRole('group')) tekan(pilihan(baris, 'Sudah wafat'));
+    for (const baris of within(terbuka()!).getAllByRole('group')) tekan(pilihan(baris, 'Lebih dulu dari Ahmad'));
+    tekan(screen.getByRole('button', { name: 'Lanjut' }));
+  }
+  jawab('Ya');
+  const jenis = () => [...terbuka()!.querySelectorAll('.nama-kontrol')].map(satu => satu.firstChild!.textContent);
+  const awal = jenis();
+  expect(awal).toContain('Saudara laki-laki sebapak');
+  tambah('Saudara laki-laki kandung');
+  tekan(pilihan(orang('Saudara laki-laki kandung'), 'Masih hidup'));
+  expect(jenis()).toEqual(awal);
+  expect(terbuka()!.textContent).toMatch(/Tidak mendapat bagian karena ada saudara laki-laki kandung/i);
+  tambah('Saudara laki-laki sebapak');
+  expect(terbuka()!.textContent).toMatch(/Tidak mendapat bagian karena ada saudara laki-laki kandung/i);
+});
+
+test('nama orang tua bisa diisi sebelum keadaannya dipilih', () => {
+  keOrangTua();
+  fireEvent.change(within(orang('Ayah')).getByRole('textbox'), { target: { value: 'Hasan' } });
+  expect(within(orang('Hasan')).getAllByRole('radio').some(satu => satu.getAttribute('aria-checked') === 'true')).toBe(false);
+  tekan(pilihan(orang('Hasan'), 'Masih hidup'));
+  expect(pilihan(orang('Hasan'), 'Masih hidup').getAttribute('aria-checked')).toBe('true');
+});
+
+test('pohon lengkap: tooltip orang dan tombol, nomor hanya untuk sebutan yang sama', () => {
+  tekan(screen.getByRole('button', { name: 'Ayah wafat belakangan' }));
+  for (let langkah = 0; langkah < 8 && !terbuka()!.querySelector('h3')!.textContent!.includes('kakek'); langkah++) {
+    for (const baris of [...terbuka()!.querySelectorAll<HTMLElement>('.orang')]) { tekan(pilihan(baris, 'Sudah wafat')); }
+    for (const baris of [...terbuka()!.querySelectorAll<HTMLElement>('.orang')]) { tekan(pilihan(baris, /^Lebih dulu/)); }
+    const lanjut = terbuka()!.querySelector('.kaki-grup button');
+    if (lanjut) tekan(lanjut); else tekan(within(terbuka()!).queryByRole('radio', { name: 'Tidak' }) ?? within(terbuka()!).getByRole('radio', { name: 'Ya' }));
+  }
+  for (const baris of [...terbuka()!.querySelectorAll<HTMLElement>('.orang')]) tekan(pilihan(baris, 'Masih hidup'));
+  tekan(screen.getByRole('button', { name: 'Lihat pohon lengkap' }));
+  const penuh = document.querySelector<HTMLElement>('.pohon-penuh')!;
+  const sebutan = [...penuh.querySelectorAll('.simpul b')].map(satu => satu.textContent!);
+  expect(sebutan).toContain('Ahmad');
+  expect(penuh.querySelector('.lipatan')).toBeNull();
+  expect(sebutan).toContain('Ayah dari kakek dari ayah');
+  expect(new Set(sebutan).size, String(sebutan)).toBe(sebutan.length);
+  for (const satu of sebutan.filter(s => / ke-\d+$/.test(s))) expect(sebutan.filter(s => s.replace(/ ke-\d+$/, '') === satu.replace(/ ke-\d+$/, '')).length, `${satu} di ${sebutan}`).toBeGreaterThan(1);
+  fireEvent.pointerOver([...penuh.querySelectorAll('.simpul')].find(satu => satu.textContent!.includes('Hasan'))!);
+  expect(screen.getByRole('tooltip').textContent).toContain('Wafat sesudah Ahmad');
+  fireEvent.mouseEnter(within(penuh).getByRole('button', { name: 'Perbesar' }));
+  expect(screen.getAllByRole('tooltip').some(satu => satu.textContent === 'Perbesar')).toBe(true);
+  tekan(within(penuh).getByRole('button', { name: /Tutup/ }));
+});
+
+test('dua istri: diminta nama, boleh dilewati, sebutannya jelas', () => {
+  jawab('Ya');
+  expect(terbuka()!.textContent).not.toContain('Beri nama');
+  tambah('Istri');
+  expect(within(orang('Istri ke-2')).getByText('Beri nama biar tidak tertukar')).toBeTruthy();
+  fireEvent.change(within(orang('Istri ke-1')).getByRole('textbox'), { target: { value: 'Siti' } });
+  expect(within(orang('Siti')).queryByText(/Beri nama/)).toBeNull();
+  for (const siapa of ['Siti', 'Istri ke-2']) tekan(pilihan(orang(siapa), 'Masih hidup'));
+  tekan(screen.getByRole('button', { name: 'Lanjut' }));
+  expect(document.querySelector('.terjawab')!.textContent).toContain('Siti, Istri ke-2');
+});
+
+test('ganti ke orang yang wafat belakangan juga meminta nama', () => {
+  jawab('Ya');
+  wafat('Istri', 'Sesudah Ahmad');
+  expect(within(orang('Istri')).getByText(/Beri nama/)).toBeTruthy();
+});
+
+test('mengubah jawaban lama: pertanyaan tambahan menjorok, diberi sebab, dan jawaban lain tetap ada', () => {
+  jawab('Tidak'); jawab('Ya');
+  tambah('Anak laki-laki');
+  tekan(pilihan(orang('Anak laki-laki'), 'Masih hidup'));
+  tekan(screen.getByRole('button', { name: 'Lanjut' }));
+  for (const siapa of ['Ayah', 'Ibu']) tekan(pilihan(orang(siapa), 'Masih hidup'));
+  tekan(terbuka()!.querySelector('.kaki-grup button')!);
+  tekan(screen.getByRole('button', { name: 'Ubah jawaban: Apakah Ahmad punya anak?' }));
+  wafat('Anak laki-laki', 'Lebih dulu dari Ahmad');
+  expect(document.body.textContent).toContain('Ada 1 pertanyaan baru dari perubahanmu');
+  tekan(terbuka()!.querySelector('.kaki-grup button')!);
+  expect(terbuka()!.closest('li')!.className).toContain('susulan');
+  expect(terbuka()!.textContent).toContain('Muncul karena Anak laki-laki wafat lebih dulu');
+  expect([...document.querySelectorAll('.terjawab')].some(satu => satu.textContent!.includes('Ayah masih hidup'))).toBe(true);
+  jawab('Tidak');
+  expect(document.body.textContent).not.toContain('pertanyaan baru dari perubahanmu');
+});
+
+test('kakek nenek yang sudah wafat dilipat dan bisa dibuka', () => {
+  tekan(screen.getByRole('button', { name: 'Ayah wafat belakangan' }));
+  tekan(terbuka()!.querySelector('.kaki-grup button') ?? pilihan(terbuka()!, /^Ya/));
+  for (let langkah = 0; langkah < 8 && !terbuka()!.querySelector('.orang'); langkah++) tekan(within(terbuka()!).queryByRole('radio', { name: 'Tidak' }) ?? within(terbuka()!).getAllByRole('radio')[0]!);
+  for (const baris of [...terbuka()!.querySelectorAll<HTMLElement>('.orang')]) { tekan(pilihan(baris, 'Sudah wafat')); tekan(pilihan(baris, /^Lebih dulu/)); }
+  expect(document.querySelector('.pohon-samping .lipatan')!.textContent).toContain('2 orang, sudah wafat');
+  tekan(screen.getByRole('button', { name: 'Lihat pohon lengkap' }));
+  tekan(document.querySelector('.pohon-penuh .lipatan')!);
+  expect(document.querySelector('.pohon-penuh')!.textContent).toContain('Kakek dari ayah');
+  tekan(screen.getByRole('button', { name: /Sembunyikan lagi/ }));
+  expect(document.querySelector('.pohon-penuh .lipatan')).not.toBeNull();
+  tekan(within(document.querySelector<HTMLElement>('.pohon-penuh')!).getByRole('button', { name: /Tutup/ }));
+});
+
+test.each([1, 2, 3, 4, 5, 6])('klik acak %i: yang tampil tidak hilang, yang ditekan berubah, tidak ada kunci bocor', benih => {
+  const r = () => { benih = (benih * 1103515245 + 12345) % 2147483648; return benih / 2147483648; };
+  const sidik = () => ({
+    tanya: terbuka()?.id,
+    jenis: [...document.querySelectorAll('.tanya-terbuka .nama-kontrol')].map(satu => satu.firstChild!.textContent),
+    baris: new Map([...document.querySelectorAll<HTMLElement>('.tanya-terbuka .orang[id]')].map(satu => [satu.id, satu.querySelectorAll('.kapan [role=radio]').length])),
+  });
+  for (let langkah = 0; langkah < 60; langkah++) {
+    const kotak = terbuka();
+    if (!kotak) break;
+    const sebelum = sidik();
+    const tombol = [...kotak.querySelectorAll<HTMLElement>('[role=radio],[aria-label^="Tambah"],.kaki-grup button')];
+    const sasaran = tombol[Math.floor(r() * tombol.length)]!;
+    const radio = sasaran.getAttribute('role') === 'radio';
+    const terkunci = sasaran.getAttribute('aria-disabled') === 'true';
+    tekan(sasaran);
+    const dialog = document.querySelector('[data-batal]');
+    if (dialog) { tekan(dialog); continue; }
+    const sesudah = sidik();
+    const sebutan = [...document.querySelectorAll('.tanya-terbuka .orang')].map(satu => satu.getAttribute('aria-label'));
+    const jejak = `langkah ${langkah}: ${sebelum.tanya} → ${sasaran.textContent || sasaran.getAttribute('aria-label')}`;
+    expect(document.body.textContent, jejak).not.toMatch(/\b(narasi|hitung|umum|hasil)\.[a-z_]+/);
+    expect(new Set(sebutan).size, `${jejak}: sebutan kembar ${sebutan}`).toBe(sebutan.length);
+    if (sesudah.tanya !== sebelum.tanya) continue;
+    if (radio && sasaran.isConnected && !terkunci) expect(sasaran.getAttribute('aria-checked'), jejak).toBe('true');
+    if (radio && terkunci) expect(document.getElementById(sasaran.getAttribute('aria-describedby')!)?.textContent, jejak).toBeTruthy();
+    expect(sesudah.jenis, jejak).toEqual(expect.arrayContaining(sebelum.jenis));
+    for (const [id, banyak] of sebelum.baris) {
+      expect(sesudah.baris.has(id), `${jejak}: baris ${id} hilang`).toBe(true);
+      if (banyak === 4 && sesudah.baris.get(id)! > 2) expect(sesudah.baris.get(id), jejak).toBe(4);
+    }
+  }
+}, 60000);

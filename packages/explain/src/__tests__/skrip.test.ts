@@ -249,6 +249,22 @@ describe('skrip belajar kasus biasa', () => {
     expect(muaddah).toContain('Saudara laki-laki kandung mengambil sisa harta, sedangkan saudara laki-laki sebapak tidak mendapat bagian');
   });
 
+  it('kakek + saudari saja + anak pr: pilihan kakek tetap dijelaskan, saudari berbagi rata, sisa tidak pernah negatif', () => {
+    const teksBagian = (id: string) => {
+      const { graf } = KASUS_MADZHAB.find(satu => satu.id === id)!;
+      const hasil = hitung(inputBab16(graf));
+      if (hasil.status !== 'OK') throw new Error(hasil.status);
+      return susunLinimasa(hasil, graf, { kamus: kamusSnapshot }).tahap.find(tahap => tahap.id === 'bagian')!.langkah.map(teksNarasi).join(' ');
+    };
+    const muqasamah = teksBagian('MZ12');
+    expect(muqasamah).toContain('(muqasamah) = 1/3');
+    expect(muqasamah).toContain('Muqasamah artinya kakek dihitung seperti satu saudara laki-laki');
+    const limaSaudari = teksBagian('MZ15');
+    expect(limaSaudari).toContain('dibagi sama rata');
+    expect(limaSaudari).not.toContain('Laki-laki mendapat dua kali');
+    expect(teksBagian('MZ16')).not.toContain('-1/12');
+  });
+
   it('semua ahli waris ashabah (KK-4): harta dipotong menurut jatah, tanpa pecahan untuk disamakan', () => {
     const kasus = KASUS_KAKEK.find(satu => satu.id === 'KK-4')!;
     const hasil = hitung(kasus.input);

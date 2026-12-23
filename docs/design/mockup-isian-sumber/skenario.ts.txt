@@ -1,0 +1,36 @@
+// Tiga keadaan awal mockup, dibangun lewat fungsi yang sama dengan klik pengguna.
+import type { KunciAhliWaris } from '@waris/engine';
+import { ubahNama } from '../src/checklist';
+import * as P from './pertanyaan';
+
+type Langkah = (isian: P.Isian) => P.Isian;
+const cari = (isian: P.Isian, awalan: string) => P.daftarKartu(isian).flatMap(k => k.daftar).find(p => p.id.startsWith(awalan));
+const jalankan = (awal: P.Isian, langkah: Langkah[]) => langkah.reduce((isian, satu) => satu(isian), awal);
+const jawab = (awalan: string, nilai: string): Langkah => isian => {
+  const p = cari(isian, awalan);
+  if (!p) return isian;
+  return p.bentuk === 'orang' ? P.jawabAda(isian, p, nilai === 'ya') : P.jawabPilihan(isian, p, nilai);
+};
+const tetap = (awalan: string, kunci: KunciAhliWaris, keadaan: 'hidup' | 'wafat', nama?: string, waktu: P.Waktu = 'sebelum'): Langkah => isian => {
+  const p = cari(isian, awalan)!;
+  const sesudah = P.aturTetap(isian, p, kunci, keadaan);
+  const id = p.milik && Object.keys(sesudah.kasus.graf.orang).at(-1)!;
+  const bernama = nama ? { ...sesudah, kasus: { ...sesudah.kasus, graf: ubahNama(sesudah.kasus.graf, id, nama) } } : sesudah;
+  return keadaan === 'wafat' ? P.aturWaktu(bernama, p, id, waktu) : bernama;
+};
+const orangBaru = (awalan: string, kunci: KunciAhliWaris, nama: string): Langkah => isian => {
+  const p = cari(isian, awalan)!;
+  const sesudah = P.tambahOrang(isian, p, kunci);
+  const id = Object.keys(sesudah.kasus.graf.orang).at(-1)!;
+  const hidup = P.aturKeadaan(sesudah, cari(sesudah, awalan)!, id, 'hidup');
+  return { ...hidup, kasus: { ...hidup.kasus, graf: ubahNama(hidup.kasus.graf, id, nama) } };
+};
+
+export const SKENARIO: Array<{ nama: string; buat: () => P.Isian }> = [
+  { nama: 'Mulai kosong', buat: () => P.isianBaru('L', 'Ahmad') },
+  { nama: 'Ayah wafat belakangan', buat: () => jalankan(P.isianBaru('L', 'Ahmad'), [
+    orangBaru('pasangan:', 'ISTRI', 'Siti'), jawab('anak:', 'tidak'), tetap('orangTua:', 'AYAH', 'wafat', 'Hasan', 'sesudah'), tetap('orangTua:', 'IBU', 'hidup', 'Aminah'),
+    jawab('hamil:', 'tidak'), jawab('hamil:PEWARIS:O4', 'tidak'), jawab('agama:PEWARIS', 'ya'), jawab('sebab:PEWARIS', 'tidak')]) },
+  { nama: 'Tidak ada yang hidup', buat: () => jalankan(P.isianBaru('L', 'Ahmad'), [
+    jawab('pasangan:', 'tidak'), jawab('anak:', 'tidak'), tetap('orangTua:', 'AYAH', 'wafat'), tetap('orangTua:', 'IBU', 'wafat')]) },
+];

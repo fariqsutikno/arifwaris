@@ -1,0 +1,19 @@
+#!/usr/bin/env bash
+# Membangun ulang folder kerja mockup dari commit dda9a55a (cabang qa-v2-perbaikan). Pakai: bash siapkan.sh.txt <folder-tujuan-kosong> (dari akar repo)
+set -euo pipefail
+AKAR=$(git rev-parse --show-toplevel); TUJUAN=$(realpath -m "$1"); SUMBER="$AKAR/docs/design/mockup-isian-sumber"
+mkdir -p "$TUJUAN"
+git -C "$AKAR" archive dda9a55a package.json pnpm-workspace.yaml tsconfig.base.json packages apps/web docs/kb docs/kb-khi docs/materi-kit | tar -x -C "$TUJUAN"
+patch -d "$TUJUAN" -p1 < "$SUMBER/aplikasi.patch.txt"
+mkdir -p "$TUJUAN/apps/web/mockup"
+for f in "$SUMBER"/*.txt; do n=$(basename "$f" .txt); case $n in siapkan.sh|aplikasi.patch) ;; *) cp "$f" "$TUJUAN/apps/web/mockup/$n";; esac; done
+ln -sfn "$AKAR/node_modules" "$TUJUAN/node_modules"
+for d in apps/web packages/{content,data,engine,explain,latihan,math}; do
+  mkdir -p "$TUJUAN/$d/node_modules/@waris"
+  for m in "$AKAR/$d"/node_modules/*; do n=$(basename "$m"); [ "$n" = @waris ] || ln -sfn "$(readlink -f "$m")" "$TUJUAN/$d/node_modules/$n"; done
+  for p in content data engine explain latihan math; do ln -sfn "$TUJUAN/packages/$p" "$TUJUAN/$d/node_modules/@waris/$p"; done
+done
+ln -sfn "$(readlink -f "$AKAR"/node_modules/.pnpm/esbuild@*/node_modules/esbuild)" "$TUJUAN/apps/web/node_modules/esbuild"
+echo "cd '$TUJUAN/apps/web'"
+echo "uji:    node node_modules/vitest/vitest.mjs run mockup/"
+echo "bundel: node mockup/build.mjs '$AKAR/docs/design/mockup-isian-per-almarhum.html'"

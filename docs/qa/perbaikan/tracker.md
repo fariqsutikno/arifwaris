@@ -1092,3 +1092,10 @@ Format baris selesai: `- [x] Txxx ... — commit abc1234 · cek: #/rute langkah 
   Lulus: menggulir tidak menandai pelajaran, 'Berikutnya' menandai; Periksa tiga kali dengan isian sama = satu percobaan; keterangan nama tampil di dialog tambah kerabat dan tambah orang; 'Intinya' empat butir; H-17 bisa diisi dan dinilai benar.
   Rusak dan diperbaiki: (1) semua dialog berlatar (.konfirmasi, .modal-latar) kehilangan posisi melayang sejak d1b8bb09 dan tampil di dasar halaman, kini dijaga tes; (2) 'Berikutnya' putih di atas hijau muda sejak ac126883; (3) kolom nama tabel soal di HP menyusut jadi satu huruf per baris sejak a142931c; (4) toast kosong terlihat sebagai titik hitam di dasar layar.
 - [ ] T330 Titik sendirian tampil di atas 'Terkait:' pada bagian akhir pelajaran 1.1 (sisa kalimat yang isinya diubah menjadi kartu tautan).
+
+
+### Penggabungan main dan sisa terakhir (2026-12-23)
+
+- [x] T331 🧠 Gabungkan `main` lokal ke branch ini (arah sebaliknya tidak dilakukan)
+  Konflik: (1) `jaddWalIkhwah.ts`: mengikuti main, kakek + saudari saja + anak/cucu pr dihitung [R08-3]; branch hanya mengubah kalimat pesan "belum didukung" yang kini tidak ada lagi, jadi tidak ada pertentangan hukum dan tidak perlu [!]. (2) `docs/kb/08`: apa adanya dari main. (3) `snapshot.json`: semua kunci branch + dua kunci baru main (`narasi.langkah.bagian.ashabah_saudari_kakek.*`). (4) `vite.config.ts`: pemecahan berkas teks (T269b) + tes tanpa Supabase asli (9388421c). (5) `soalKuis.test.ts`: kedua sisi mengecualikan `soal_kuis.aturan.*` dengan cara sama; versi branch dipakai.
+  `emas.json`: semua kasus lama sama persis dengan branch; yang bertambah hanya kasus main MZ12–MZ17. Satu kalimat 'aul pada MZ16 (4 tempat) berbeda dari emas main ("): setiap" → "). Setiap") karena kalimat itu sudah dipecah di branch (db353f2e, CPY-039), bukan karena T116d.
