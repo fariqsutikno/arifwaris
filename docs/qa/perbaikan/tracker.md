@@ -293,7 +293,7 @@ Format baris selesai: `- [x] Txxx ... — commit abc1234 · cek: #/rute langkah 
   Selesai LAB-022: 18e64866 · cek: #/hitung → Istri dan anak → Keluarga: kartu Istri hidup → pertanyaan hamil tanpa pilihan terpilih; Lanjut tertahan dengan 'Jawab dulu apakah Istri sedang hamil.' sampai Tidak/Ya dipilih (Kasus.hamilDijawab, khusus UI; kasus baru lewat kasusBaruBertanyaHamil di wizard dan templat). Kasus lama/Latihan tanpa field itu: bawaan Tidak seperti dulu. Kunci diksi baru: hitung.kanvas.kurang_hamil.
 - [x] T082a Pertanyaan "Ada yang hilang tanpa kabar?" (LAB-025)
   LAB-025 sudah beres sebelumnya: tiap kotak centang berlabel nama orangnya ('Anak laki-laki 1', 'Ayah', 'Ibu'), grup ber-aria-labelledby pertanyaannya · cek: #/hitung → templat Ayah, ibu, dan anak → Keluarga → 'Ada yang hilang tanpa kabar?' Ya → pembaca layar membacakan nama tiap centang. Bagian 'Tidak sudah terpilih' ikut T081b.
-- [!] T082b 🧠 Khuntsa dan wafat bersamaan lewat wizard (LAB-024)
+- [~] T082b 🧠 Khuntsa dan wafat bersamaan lewat wizard (LAB-024)
   Keputusan 2026-12-23 sudah ada (docs/qa/perbaikan/keputusan-fikih-2026-12-23.md, status siap). Belum dikerjakan sesi ini (pekerjaan besar); tetap [!] sampai diambil agen tersendiri.
   Keputusan: temuan meminta (1) memisahkan 'Kelaminnya belum jelas' dari pilihan hidup/wafat dengan satu kalimat alasan (istilah khuntsa dan alasan 'baligh') dan (2) pintu 'Bersamaan' (gharqa/hadmā) di wizard. Kalimat alasan itu kalimat hukum baru di luar KB verbatim, dan pintu bersamaan menambah jalur masuk ke aturan gharqa. Setujukah, dan boleh kalimat alasan diambil dari docs/kb (bab 13 khuntsa, bab 12 gharqa) yang Anda tunjuk?
 - [x] T083 Pohon mini Keluarga / Navigasi Lab Hitung — LAB-026, LAB-027
