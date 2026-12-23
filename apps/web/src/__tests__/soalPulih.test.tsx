@@ -52,3 +52,11 @@ it('Kosongkan pada isian terisi menaikkan nomor percobaan; Kosongkan pada isian 
   expect(bacaPercobaanSoal('H-01')).toBe(1);
   expect(nilaiIstri()).toBe('');
 });
+
+it('tamu tidak dijanjikan XP; yang masuk akun melihat angkanya (LAT-028)', () => {
+  tampilkan();
+  expect(screen.getByText('Masuk untuk menyimpan XP')).toBeTruthy();
+  localStorage.setItem('arif-waris:akun', 'u1');
+  muatUlang();
+  expect(screen.getByText(/kalau tanpa petunjuk/)).toBeTruthy();
+});

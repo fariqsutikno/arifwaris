@@ -78,6 +78,7 @@ import { predikatDari, semuaKolomTabel, type PredikatSoal } from '../tanggaBantu
 import { PenutupSoal } from '../hasil/PenutupSoal';
 import type { BantuanTabel } from '../hasil/TabelLatihan';
 import { bacaProgresLatihan } from '../progres';
+import { akunLokal } from '../akun/antrean';
 import { Ikon } from '../ui/Ikon';
 import { KonfirmasiKasusBaru } from './KonfirmasiKasusBaru';
 import { daftarBabDari } from './Penjelasan';
@@ -361,7 +362,7 @@ function HasilOkLayar({ kasus, idSesi, tujuan, kirim, saatDikerjakan, soal, urut
   const bantuanTabel: BantuanTabel | undefined = adaTabelSoal && !pengaturanKerja?.tanpaPetunjuk ? {
     konteks: konteksDariTampil(tampil),
     // Soal bank belum mendapat XP server (percobaannya hanya tercatat lokal), jadi tidak menjanjikan XP.
-    xp: soal && adalahSoalBank(soal.id) ? { bobot: 0, masihAda: false, hangus: false } : { bobot: soal?.bobotXp ?? 0, masihAda: !!soal && !bacaProgresLatihan('hitung')[soal.id], hangus: xpHangus },
+    xp: soal && adalahSoalBank(soal.id) ? { bobot: 0, masihAda: false, hangus: false } : { bobot: soal?.bobotXp ?? 0, masihAda: !!soal && !bacaProgresLatihan('hitung')[soal.id], hangus: xpHangus, tamu: !akunLokal() },
     saatPetunjuk: (idKolom, tingkat) => { bantuanPercobaan.current.petunjuk = true; setPetunjukDibuka(true); catat('petunjuk', { bantuan: { idKolom, tingkat } }); },
     saatBukaKolom: idKolom => {
       bantuanPercobaan.current.dibuka += 1;

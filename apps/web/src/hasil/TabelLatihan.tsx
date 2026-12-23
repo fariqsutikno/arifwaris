@@ -52,7 +52,8 @@ interface Props {
 /** Hubungan tabel dengan layar induk untuk tangga bantuan; pencatatan, XP, dan penyelesaian soal milik induk. */
 export interface BantuanTabel {
   konteks: KonteksPetunjuk;
-  xp: { bobot: number; masihAda: boolean; hangus: boolean };
+  /** tamu = belum masuk akun: XP tidak tersimpan, jadi tidak dijanjikan (LAT-028). */
+  xp: { bobot: number; masihAda: boolean; hangus: boolean; tamu?: boolean };
   saatPetunjuk: (idKolom: string, tingkat: 1 | 2) => void;
   saatBukaKolom: (idKolom: string) => void;
 }
@@ -316,7 +317,7 @@ export function TabelLatihan({ tabel, mode, jangkar, saatPercobaan, terbuka, ban
       <section className="ubin-h tabel-latihan" aria-labelledby="judul-tabel-latihan">
         <h2 id="judul-tabel-latihan">{t('hitung.tabel.judul')}{penanda && (
           <span className={`penanda-xp ${penanda.jenis === 'bonus' ? '' : penanda.jenis === 'bonusLepas' ? 'lepas' : 'hangus'}`}>
-            {penanda.jenis === 'bonus' ? t('hitung.bantuan.xp', { dasar: penanda.dasar, bonus: penanda.bonus })
+            {bantuan?.xp.tamu ? t('hitung.bantuan.xp_masuk') : penanda.jenis === 'bonus' ? t('hitung.bantuan.xp', { dasar: penanda.dasar, bonus: penanda.bonus })
               : penanda.jenis === 'bonusLepas' ? t('hitung.bantuan.xp_bonus_lepas', { dasar: penanda.dasar }) : t('hitung.bantuan.xp_hangus')}
           </span>
         )}</h2>

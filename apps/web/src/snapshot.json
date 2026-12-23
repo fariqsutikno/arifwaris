@@ -29021,7 +29021,7 @@
   {
    "kunci": "hitung.soal_latihan_pembahasan",
    "halaman": "hitung",
-   "id": "Soal latihan · pembahasan",
+   "id": "Soal latihan · ringkasan kunci jawaban",
    "ar": null,
    "versiTerbit": 873
   },
@@ -37646,6 +37646,13 @@
    "kunci": "hitung.tabel.saham_akhir_orang",
    "halaman": "hitung",
    "id": "Saham akhir {nama}",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.bantuan.xp_masuk",
+   "halaman": "hitung",
+   "id": "Masuk untuk menyimpan XP",
    "ar": null,
    "versiTerbit": 873
   }
