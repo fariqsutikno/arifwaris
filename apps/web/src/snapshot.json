@@ -37984,6 +37984,13 @@
    "id": "Kebijakan Privasi",
    "ar": null,
    "versiTerbit": 873
+  },
+  {
+   "kunci": "hasil.diperbarui_penyebab",
+   "halaman": "hasil",
+   "id": "Hasil ini diperbarui. Sebelumnya {nama} dianggap terhalang dari semua almarhum.",
+   "ar": null,
+   "versiTerbit": 873
   }
  ]
 }

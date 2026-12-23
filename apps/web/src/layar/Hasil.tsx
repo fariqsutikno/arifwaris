@@ -82,7 +82,7 @@ import { akunLokal } from '../akun/antrean';
 import { Ikon } from '../ui/Ikon';
 import { KonfirmasiKasusBaru } from './KonfirmasiKasusBaru';
 import { daftarBabDari } from './Penjelasan';
-import { angka, t } from '../terjemah';
+import { angka, bahasaArab, t } from '../terjemah';
 
 interface Props {
   kasus: Kasus;
@@ -505,6 +505,7 @@ function HasilOkLayar({ kasus, idSesi, tujuan, kirim, saatDikerjakan, soal, urut
       {/* Bento (acuan-hasil-final.html): daftar + kolom info → pohon & tabel → bagikan · selanjutnya · pelajari.
           Ubin yang tidak ada isinya untuk kasus ini tidak dirender. HP: satu kolom, urutan = urutan DOM. */}
       <div className="tata-hasil">
+        {!sedangMenebak && kasus.penyebabDipindah && <p className="catatan-info bento-s12">{t('hasil.diperbarui_penyebab', { nama: namaPenyebabWafat(kasus) })}</p>}
         {soalGharqa && <GharqaLatihan soal={soalGharqa} namaDari={namaTabel} jangkar={jangkarGharqa} terbuka={jawabanTerbuka} bantuan={bantuanTabel}
           kodeSoal={soal?.id} revisiSoal={soal?.revisiId} saatKosongkan={saatKosongkanTabel} saatPercobaan={saatPercobaanTabel} />}
         {tabelSoal && <TabelLatihan kodeSoal={soal?.id} revisiSoal={soal?.revisiId} tabel={tabelSoal} namaDari={namaTabel} mode="latihan" jangkar={jangkarSoal} terbuka={jawabanTerbuka} bantuan={bantuanTabel} saatKosongkan={saatKosongkanTabel} saatPercobaan={saatPercobaanTabel} />}
@@ -658,6 +659,10 @@ function HasilOkLayar({ kasus, idSesi, tujuan, kirim, saatDikerjakan, soal, urut
     </main>
   );
 }
+
+/** Orang yang disebut di keterangan kasus lama: penyebab wafat pewaris. "A, B, dan C". */
+const namaPenyebabWafat = (kasus: Kasus) => new Intl.ListFormat(bahasaArab() ? 'ar' : 'id')
+  .format((kasus.penyebabWafat?.[kasus.graf.idPewaris] ?? []).map(id => namaSingkat(kasus, id)));
 
 /** Status, judul, dan kalimat hero menurut jenis kasus (acuan-hasil-final.html: Pasti / Sebagian ditahan / Ditunda / Ditahan). */
 function teksHero(ringkasan: RingkasanHasil, daftarMayit: string[], namaPewaris: string, madzhab: Ruleset): { status: string; ditahan: boolean; judul: string; kalimat: string } {

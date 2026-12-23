@@ -180,6 +180,13 @@ export function TabelPerHarta({ graf, ringkasan, daftarHarta, sembunyiNominal, s
                 </tr>
               );
             })}
+            {ringkasan.daftarSisaKeluar.filter(sisa => (harta.saham[sisa.id] ?? 0n) > 0n).map(sisa => (
+              <tr key={sisa.id}>
+                <td className="kiri">{sisa.judul}<small>{sisa.keterangan}</small></td>
+                <td className="angka">{angka(String(harta.saham[sisa.id]))}</td>
+                <td className="uang">{uangAtau(harta.nominal[sisa.id] ?? 0n, sembunyiNominal)}</td>
+              </tr>
+            ))}
             {harta.nominalMauquf > 0n && <tr className="baris-ditahan-tabel"><td className="kiri">{t('hasil.ditahan.ditahan')}</td><td /><td className="uang">{uangAtau(harta.nominalMauquf, sembunyiNominal)}</td></tr>}
           </tbody>
         </table>

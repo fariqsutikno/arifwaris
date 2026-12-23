@@ -124,7 +124,7 @@ export function KartuPembagian(props: Props) {
                   <span className="titik putus" aria-hidden="true" />
                   <span className="nama-bagian">{sisa.judul}<small>{sisa.keterangan}</small></span>
                   <span className="jumlah-bagian"><span className="angka">{uang(sisa.nominal)}</span>
-                    <small>{pecahanTeks(sisa.saham, ringkasan.penyebut, pengaturan.bentuk)}</small></span>
+                    <small>{sisa.rincian ?? pecahanTeks(sisa.saham, ringkasan.penyebut, pengaturan.bentuk)}</small></span>
                 </div>
               </li>
             ))}

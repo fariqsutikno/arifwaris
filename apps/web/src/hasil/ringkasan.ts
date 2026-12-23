@@ -69,7 +69,7 @@ export interface RingkasanHasil {
   meninggalSebelumDibagi?: string[];
   /** Hanya pasangan yang mewarisi: sisa harta keluar dari ahli waris (engine `sisaKeluar`). Munasakhat: satu per mayit. */
   /** `ditahan`: bagian mauquf (13.0b); tidak jadi baris di daftar (orangnya ada di kelompok Ditahan), hanya di penjumlahan. */
-  daftarSisaKeluar: Array<{ id: string; saham: bigint; nominal: bigint; judul: string; keterangan: string; ditahan?: true }>;
+  daftarSisaKeluar: Array<{ id: string; saham: bigint; nominal: bigint; judul: string; keterangan: string; ditahan?: true; /** Gharqa: seperti `Penerima.rincian`. */ rincian?: string }>;
   tentang: TentangKasus;
   statusOrang: Record<IdOrang, StatusOrang>;
   /** Taqdir/gharqa: harta (rupiah) yang ditahan dan siapa yang menunggu. */
@@ -311,20 +311,24 @@ function ringkasGharqa(kasus: Kasus, hasil: GharqaSelesai): RingkasanHasil {
   }
   const harta = hasil.harta.map(susun);
   const uang = (nilai: bigint) => formatRupiahRingkas(nilai);
+  const asalHarta = (id: string) => harta.filter(h => (h.saham[id] ?? 0n) > 0n);
+  // Penyebut ringkasan = rupiah, jadi pecahan tiap baris diambil dari harta asalnya.
+  const rincianDari = (id: string) => {
+    const dari = asalHarta(id);
+    const [satu] = dari;
+    return dari.length === 1 ? t('hasil.gharqa.pecahan_dari_harta', { pecahan: pecahanTeks(satu!.saham[id]!, satu!.jamiah, 'sederhana'), nama: satu!.nama })
+      : dari.map(h => t('hasil.gharqa.rupiah_dari', { uang: uang(h.nominal[id] ?? 0n), nama: h.nama })).join(' + ');
+  };
   const penerima = menurutKelompok([...new Set(harta.flatMap(h => Object.keys(h.nominal)))].filter(id => orangNyata(graf, id)).flatMap((id): Penerima[] => {
-    const dari = harta.filter(h => (h.saham[id] ?? 0n) > 0n);
+    const dari = asalHarta(id);
     const nominal = dari.reduce((jumlah, h) => jumlah + (h.nominal[id] ?? 0n), 0n);
     if (!dari.length) return [];
-    const [satu] = dari;
-    return [{
-      ...orang(id), saham: nominal, nominal, keterangan: '', ashabah: false,
-      rincian: dari.length === 1 ? t('hasil.gharqa.pecahan_dari_harta', { pecahan: pecahanTeks(satu!.saham[id]!, satu!.jamiah, 'sederhana'), nama: satu!.nama })
-        : dari.map(h => t('hasil.gharqa.rupiah_dari', { uang: uang(h.nominal[id] ?? 0n), nama: h.nama })).join(' + '),
-    }];
+    return [{ ...orang(id), saham: nominal, nominal, keterangan: '', ashabah: false, rincian: rincianDari(id) }];
   }));
   const terima = new Set(penerima.map(o => o.id));
   const nominalMauquf = harta.reduce((jumlah, h) => jumlah + h.nominalMauquf, 0n);
-  const dibagi = penerima.reduce((jumlah, o) => jumlah + o.nominal, 0n);
+  const sisaKeluar = sisaKeluarGharqa(harta, namaMayit).map(sisa => ({ ...sisa, rincian: rincianDari(sisa.id) }));
+  const dibagi = [...penerima, ...sisaKeluar].reduce((jumlah, o) => jumlah + o.nominal, 0n);
   const daftarDunia = hasil.harta.flatMap(h => h.daftarDunia ?? []);
   const diberikan = Object.fromEntries(penerima.map(o => [o.id, harta.reduce((jumlah, h) => jumlah + (h.saham[o.id] ?? 0n), 0n)]));
   const jejakSemua = hasil.harta.flatMap(h => h.jejak);
@@ -333,13 +337,27 @@ function ringkasGharqa(kasus: Kasus, hasil: GharqaSelesai): RingkasanHasil {
     terhalang: menurutKelompok(harta.flatMap(h => daftarTerhalang(graf, statusOrangHarta(hasil.harta, h.mayit)))
       .filter((o, indeks, semua) => !terima.has(o.id) && semua.findIndex(lain => lain.id === o.id) === indeks)),
     sisaPembulatan: tirkah.bersih - dibagi - nominalMauquf,
-    daftarSisaKeluar: nominalMauquf > 0n ? [{ id: 'mauquf', saham: nominalMauquf, nominal: nominalMauquf, judul: t('hasil.ditahan.ditahan'), keterangan: '', ditahan: true }] : [],
+    daftarSisaKeluar: [...sisaKeluar,
+      ...(nominalMauquf > 0n ? [{ id: 'mauquf', saham: nominalMauquf, nominal: nominalMauquf, judul: t('hasil.ditahan.ditahan'), keterangan: '', ditahan: true as const }] : [])],
     tentang: { perHarta: harta.map(h => ({ nama: h.nama, jamiah: h.jamiah })) },
     ...(nominalMauquf > 0n ? { ditahan: { nominal: nominalMauquf, orang: orangDitahan(graf, daftarDunia, diberikan, jejakSemua).filter(o => !terima.has(o.id)).map(({ id, sebab }) => ({ ...orang(id), sebab })) } } : {}),
     gharqa: { keadaan: kasus.gharqa!.keadaan, anggota, harta },
   };
 }
 
+// [R09-9] kunci `sisaKeluar:<mayit>` bukan orang. HartaGharqa tidak membawa tujuannya, jadi judulnya yang mencakup dua tujuan [R14-3][R02-1].
+// Penyebut gharqa = harta bersih, jadi saham = nominal (sama dengan penerima).
+function sisaKeluarGharqa(harta: HartaRingkas[], namaMayit: (id: IdOrang) => string): RingkasanHasil['daftarSisaKeluar'] {
+  const perMayit = new Map<string, bigint>();
+  for (const [id, nominal] of harta.flatMap(h => Object.entries(h.nominal))) {
+    if (id.startsWith(AWALAN_SISA)) perMayit.set(id, (perMayit.get(id) ?? 0n) + nominal);
+  }
+  return [...perMayit].map(([id, nominal]) => ({
+    id, saham: nominal, nominal, judul: TEKS_SISA_KELUAR.baitulMal.judul, keterangan: t('hitung.dari_nama', { nama: namaMayit(id.slice(AWALAN_SISA.length)) }),
+  }));
+}
+
+const AWALAN_SISA = 'sisaKeluar:';
 const TANPA_TIRKAH: InputTirkah = { kotor: 0n, tajhiz: 0n, hutang: 0n, wasiat: 0n };
 /** Tirkah tiap anggota gharqa: pewaris dari isian utama, anggota lain dari isian gharqa (tanpa isian = 0, sama dengan jalankan). */
 export const tirkahGharqa = (kasus: Kasus, mayit: IdOrang): InputTirkah =>
