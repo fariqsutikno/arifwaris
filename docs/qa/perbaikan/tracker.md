@@ -638,6 +638,7 @@ Format baris selesai: `- [x] Txxx ... — commit abc1234 · cek: #/rute langkah 
   Keputusan: Disetujui pemilik 2026-12-17. Selesai (35db1e0d): 11 hex abu/pastel jadi token (--abu-tua, --lime-akhir, --biru-awal dst.), batas hex 258 turun ke 216; latihan.css [p] tidak disentuh; ungu/biru khi.css tetap (warna lencana, belum dipakai ulang).
   Keputusan: Buat token palet --abu-1..3 dan --pastel-<nama>-a/b dari nilai yang sudah ada (tanpa mengubah tampilan), sisa warna khi.css (biru/hijau/amber label) dibiarkan sebagai skema tersendiri? Usul default: ya, token apa adanya; khi.css tetap.
 - [!] T152 Confetti / Peringkat / Privasi/Syarat — GAY-025, GAY-026, GAY-027
+  2026-12-23: GAY-027 disusun dan dipasang di branch (d2474433, `privasi.inti_1..5`, hanya merangkum teks yang ada). Tetap [!] sampai pemilik menyetujui kelima butir; bila ditolak, ubah diksi atau batalkan commit itu sebelum merge.
   Tetap [!] 2026-12-23 hanya untuk GAY-027 (isi lima butir 'Intinya' = klaim hukum). Pertanyaan: (a) agen menyusun lima butir dari teks kebijakan yang sudah ada, pemilik menyetujui [rekomendasi], (b) pemilik menulis sendiri, (c) tidak usah.
   Keputusan: GAY-026 (podium tiga teratas di hero Peringkat) dan GAY-027 (kartu 'Intinya' lima butir di Privasi/Syarat; isinya klaim hukum/privasi perlu redaksi yang disetujui). Mau dikerjakan? Untuk 027 tolong beri/setujui lima butirnya.
   Sebagian: GAY-025 selesai (9c64f763, tepi confetti dibuang). Sisa GAY-026, GAY-027 (💡).
