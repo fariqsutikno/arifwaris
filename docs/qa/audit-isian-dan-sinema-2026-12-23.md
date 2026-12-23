@@ -4,8 +4,8 @@
 |---|---|
 | **Tanggal** | 23 Desember 2026 |
 | **Yang diuji** | **Produksi** (`main` e32e7258, arifwaris.vercel.app) dan **versi perbaikan** (`qa-v2-perbaikan` d405642f, belum digabung) |
-| **Cara uji** | 24 skenario keluarga dijalankan lewat komponen aslinya di kedua versi, angka dihitung engine aslinya; bot yang mengisi keluarga acak (30 keluarga di produksi, 24 di versi perbaikan); lalu dicoba di browser |
-| **Bukti yang bisa diulang** | `docs/qa/temuan/AUD-uji-isian.test.tsx.txt` (salin ke `apps/web/src/__tests__/`, hapus `.txt`, isi `UJI_KELUAR` dengan nama berkas keluaran; `BOT_BARU=1` untuk versi perbaikan) |
+| **Cara uji** | 28 skenario keluarga dijalankan lewat komponen aslinya di kedua versi, angka dihitung engine aslinya; bot yang mengisi keluarga acak (30 keluarga di produksi, 24 di versi perbaikan); lalu dicoba di browser |
+| **Bukti yang bisa diulang** | `docs/qa/temuan/AUD-uji-isian.test.tsx.txt` dan `AUD-uji-isian-2.test.tsx.txt` (salin ke `apps/web/src/__tests__/`, hapus `.txt`, isi `UJI_KELUAR` dengan nama berkas keluaran; `BOT_BARU=1` untuk versi perbaikan) |
 
 🔴 data salah atau buntu · 🟠 mengganggu, ada jalan keluar · 🟡 kurang rapi
 
@@ -16,10 +16,10 @@
 | Keluhan | Penyebab yang terbukti | Nomor |
 |---|---|---|
 | Ada galat Ya/Tidak padahal tidak ada pilihannya | Daftar "kartu yang memakai Ya/Tidak" ditulis dua kali dan isinya berbeda | A1 |
-| Sudah dipilih tapi tidak bisa lanjut | Yang ditagih dan yang ditampilkan dihitung oleh kode yang berbeda | A1, A2, A3, A4, A5 |
+| Sudah dipilih tapi tidak bisa lanjut | Yang ditagih dan yang ditampilkan dihitung oleh kode yang berbeda | A1, A2, A3, A4, A5, A7 |
 | Pertanyaan aneh atau tidak sesuai | Kalimat ditempel ke kartu tanpa melihat isinya (nama kosong, orangnya sudah tercatat) | B2, C1, C2 |
 | Masih diminta ini itu | Satu jawaban "Belum tahu" membuat aplikasi menanyakan semua kerabat; kartu baru muncul di atas kartu yang sudah selesai | C3, C4 |
-| Orang tidak bisa dihapus | Orang bisa ada di data tetapi tidak punya kartu; pohon di kasus keluarga hanya menunjuk ke kartu, tidak bisa menghapus | B5, C5 |
+| Orang tidak bisa dihapus | Orang bisa ada di data tetapi tidak punya kartu; pohon di kasus keluarga hanya menunjuk ke kartu, tidak bisa menghapus | A8, B5, C5 |
 | Dipaksa harus ada ahli waris | Pemeriksaan langkah 3 menolak keluarga tanpa ahli waris | A6 |
 
 ---
@@ -34,6 +34,8 @@
 | **A4** 🔴 | Kartu "Urutan wafat" | "Belum tahu" mengulang pertanyaan yang sama terus (diuji 9 kali, tersimpan 9 kali). | Tiga anak wafat sesudah almarhum, masing-masing punya anak perempuan, tanpa tahun wafat | **Rusak** | **Rusak** |
 | **A5** 🟠 | Kartu "Urutan wafat" | Pilihan "Bersamaan, atau tidak tahu" selalu ditolak: "Keadaan ini belum bisa dihitung otomatis". Kartu ini hanya muncul saat ada dua almarhum atau lebih, dan justru saat itulah pilihannya tidak didukung. | Sama seperti A4 | **Rusak** | **Rusak** |
 | **A6** 🔴 | Tombol lanjut ke Periksa | Semua kartu sudah lengkap, tetapi ditolak dengan "Tambahkan minimal satu ahli waris." | Semua dijawab tidak ada atau sudah wafat | **Rusak** | **Rusak** |
+| **A7** 🔴 | Kartu "Anak dari Ayah" (juga Ibu) | **Paling parah.** Almarhum sendiri dihitung sebagai anak Ayah, jadi "Ya" sudah terpilih tetapi dianggap belum dijawab, dan menekan "Ya" lagi tidak mengubah apa pun. Menekan "Tidak" menawarkan menghapus **Almarhum, Ali, dan Ibu**; setelah "Ya, hapus", layar gagal digambar (`Cannot read properties of undefined`). Satu-satunya jalan keluar: menambah saudara, walaupun tidak ada. | Almarhum wafat, lalu Ayah wafat sesudahnya, tanpa kakak atau adik | **Rusak** | **Rusak** |
+| **A8** 🔴 | Semua dialog konfirmasi | Dialog muncul di dasar halaman, tertutup bar bawah, sehingga "Hapus" tampak tidak melakukan apa-apa. Commit d1b8bb09 menghapus aturan lapisan `.konfirmasi` di `komponen.css:107`. | Tekan Hapus pada baris yang sudah terisi | Tidak ada | **Rusak, baru.** Harus beres sebelum digabung |
 
 ## 3. Isian ahli waris: hasil bisa salah tanpa peringatan
 
@@ -64,15 +66,15 @@ Ini lebih berat daripada buntu, karena pengguna tidak tahu angkanya salah.
 
 ## 5. Akar masalah
 
-Temuan di atas bukan 19 kesalahan terpisah. Semuanya berasal dari lima keputusan rancangan:
+Temuan di atas bukan kesalahan yang terpisah-pisah. Hampir semuanya berasal dari lima keputusan rancangan (kecuali A8, yang murni salah hapus):
 
-1. **Satu pertanyaan ditulis di banyak tempat.** Apakah kartu tampil, apa yang ditampilkan, apa yang ditagih, dan apa ringkasannya ditentukan oleh fungsi yang berbeda. Begitu satu berubah dan yang lain tidak, pengguna buntu (A1, A2, A3, A4, C5). A2 lahir dari perbaikan LAB-022: penagihnya ditambah, penampilnya tidak.
+1. **Satu pertanyaan ditulis di banyak tempat.** Apakah kartu tampil, apa yang ditampilkan, apa yang ditagih, dan apa ringkasannya ditentukan oleh fungsi yang berbeda. Begitu satu berubah dan yang lain tidak, pengguna buntu (A1, A2, A3, A4, A7, C5). A2 lahir dari perbaikan LAB-022: penagihnya ditambah, penampilnya tidak.
 2. **Fakta tentang dua orang disimpan pada satu orang.** "Menyebabkan kematian X" disimpan sebagai sifat orangnya saja (B1, B1b, A3).
 3. **Almarhum kedua dan seterusnya diperlakukan berbeda.** Untuk almarhum pertama, engine yang memutuskan siapa ditanya. Untuk yang lain daftarnya ditulis tetap (B2, B3, B4, B4b).
 4. **Orang bisa ada di data tanpa tampil di layar.** Tidak ada pemeriksaan bahwa tiap orang punya tempat (B5, C5).
 5. **"Belum tahu" berarti "tanya semuanya".** Uji ke engine dilewati, bukan dicoba untuk tiap kemungkinan (C3).
 
-Menambal satu per satu tidak cukup. Dari 19 temuan di atas, versi perbaikan hanya menutup satu (A1), dan perbaikan lain di langkah yang sama melahirkan satu yang baru (A2).
+Menambal satu per satu tidak cukup. Dari 21 temuan di atas, versi perbaikan hanya menutup satu (A1) dan justru menambah dua (A2, A8).
 
 ---
 

@@ -1,0 +1,47 @@
+import { act, cleanup, fireEvent, render } from '@testing-library/react';
+import { useState } from 'react';
+import { afterEach, it } from 'vitest';
+import { appendFileSync } from 'node:fs';
+import { kasusBaru, rapikanKeadaan, type Kasus } from '../kasus';
+import { KanvasKeluarga } from '../layar/keluarga/KanvasKeluarga';
+import * as K from '../kelompok';
+import * as I from '../isianBagian';
+import * as B from '../keadaanBaris';
+import * as H from '../halLain';
+import * as U from '../antreanUrutan';
+import { ringkasanBagian, pertanyaanBagian, judulBagian } from '../ringkasanBagian';
+import { alasanBelumLengkap } from '../layar/wizard/validasi';
+import { hitungDzawilArham, hitungMunasakhat } from '@waris/engine';
+import { keInputEngine } from '@waris/latihan';
+const BARU = process.env.BOT_BARU === '1';
+const tulis = (id: string, isi: unknown) => appendFileSync(process.env.UJI_KELUAR!, `\n[${id}] ${typeof isi === 'string' ? isi : JSON.stringify(isi)}`);
+let kini: Kasus;
+function Uji({ awal, ke }: { awal: Kasus; ke?: string }) { const [k, s] = useState(awal); kini = k; return <KanvasKeluarga kasus={k} ubah={f => s(x => rapikanKeadaan(f(x)))} tandaiKurang={false} {...(ke ? { fokusBagian: { id: ke, kali: 1 } } : {})} saatSelesai={() => tulis('-', 'SELESAI')} />; }
+const teks = (e: Element | null | undefined) => (e?.textContent ?? '').replace(/\s+/g, ' ').trim();
+const kartu = () => document.querySelector('.kaki-grup')!.closest('section')!;
+const status = () => teks(kartu().querySelector('.kaki-grup [role=status]'));
+const lanjut = () => { fireEvent.click(kartu().querySelector('.kaki-grup button')!); };
+const klik = (re: RegExp, akar: Element = kartu()) => { const e = [...akar.querySelectorAll('button,[role=radio],input[type=checkbox]')].find(x => re.test(teks(x) || x.getAttribute('aria-label') || '')); if (!e) return false; fireEvent.click(e); return true; };
+const foto = () => ({ judul: teks(kartu().querySelector('h2')), terpilih: [...kartu().querySelectorAll('[aria-checked=true]')].map(teks), status: status(), tombol: [...kartu().querySelectorAll('button')].map(teks).join('|').slice(0, 260) });
+const P = 'PEWARIS';
+const bag = (k: Kasus, jenis: string, milik = k.graf.idPewaris) => ({ id: `${jenis}:${milik}`, milik, jenis } as K.Bagian);
+const dasar = (jk: 'L' | 'P'): Kasus => ({ ...kasusBaru(jk), ...(BARU ? { hamilDijawab: [] } : {}) } as Kasus);
+const tidak = (k: Kasus, ...js: string[]) => js.reduce((x, j) => I.jawabAdaTidak(x, bag(x, j), false), k);
+const baruId = (a: Kasus, b: Kasus) => Object.keys(b.graf.orang).find(id => !a.graf.orang[id] && !b.graf.orang[id]!.penghubung)!;
+const tambah = (k: Kasus, jenis: string, kunci: any, st: 'hidup' | 'sebelum' | 'sesudah' | 'belumTahu' = 'hidup', nama = '', milik = k.graf.idPewaris): [Kasus, string] => {
+  let b = I.tambahBaris(k, bag(k, jenis, milik), kunci); const id = baruId(k, b); b = keadaan(b, id, st, milik);
+  if (nama) b = { ...b, graf: { ...b.graf, orang: { ...b.graf.orang, [id]: { ...b.graf.orang[id]!, nama } } } }; return [hamilTidak(b, id), id]; };
+const hamilTidak = (k: any, id: string) => (k.hamilDijawab ? { ...k, hamilDijawab: [...k.hamilDijawab, id] } : k);
+const keadaan = (k: Kasus, id: string, st: string, milik: string) => { const a = B.pilihKeadaan(k, id, st === 'sebelum' || st === 'sesudah' ? 'wafat' : st as any, milik); return st === 'sebelum' || st === 'sesudah' ? B.jawabLanjutan(a, id, milik, { jenis: 'wafat', waktu: st }) : a; };
+const tetap = (k: Kasus, jenis: string, kunci: any, st: string, milik = k.graf.idPewaris): [Kasus, string] => { let b = I.isiBarisTetap(k, bag(k, jenis, milik), kunci, st === 'sebelum' || st === 'sesudah' ? 'wafat' : st as any); const id = K.orangDenganKunci(b, milik, kunci)[0]!; if (st === 'sebelum' || st === 'sesudah') b = B.jawabLanjutan(b, id, milik, { jenis: 'wafat', waktu: st as any }); return [st === 'hidup' || st === 'belumTahu' ? hamilTidak(b, id) : b, id]; };
+const judul2 = (k: Kasus) => K.daftarBagian(k).map(b => `${b.jenis}(${b.milik === P ? '' : b.milik})${K.bagianLengkap(k, b) ? '✓' : ''}`).join(' ');
+const uji = (nama: string, f: () => void) => it(nama, () => { try { f(); } catch (e) { tulis(nama, 'GALAT ' + String((e as Error).stack).slice(0, 400)); } }, 60000);
+afterEach(cleanup);
+
+
+const buka = (k: Kasus, ke: string) => { cleanup(); render(<Uji awal={k} ke={ke} />); };
+
+for (const jenis of ['Ya','Tidak'] as const) uji('G1 '+jenis, () => { let k = tidak(dasar('L'), 'pasangan', 'anak'); let a: string; [k, a] = tetap(k, 'orangTua', 'AYAH', 'sesudah'); [k] = tetap(k, 'orangTua', 'IBU', 'sebelum'); buka(k, `anak:${a}`); tulis('G1 awal', foto()); klik(jenis === 'Ya' ? /^Ya$/ : /^Tidak$/); lanjut(); tulis('G1 '+jenis, { ...foto(), dialog: teks(document.querySelector('[role=dialog],[role=alertdialog]')).slice(0,200), pewarisMasihAda: !!kini.graf.orang[P] }); });
+uji('G2', () => { let k = tidak(dasar('L'), 'pasangan'); [k] = tambah(k, 'anak', 'ANAK_LK', 'hidup', 'Ali'); [k] = tambah(k, 'anak', 'ANAK_PR', 'belumTahu', 'Umi'); tulis('G2 sebelum ortu', judul2(k)); [k] = tetap(k, 'orangTua', 'AYAH', 'hidup'); [k] = tetap(k, 'orangTua', 'IBU', 'hidup'); tulis('G2 sesudah ortu', judul2(k)); render(<Uji awal={k} />); tulis('G2 peta', teks(document.body).slice(0,500)); });
+
+uji('G3', () => { let k = tidak(dasar('L'), 'pasangan'); [k] = tambah(k, 'anak', 'ANAK_LK', 'hidup', 'Ali'); let a: string; [k, a] = tetap(k, 'orangTua', 'AYAH', 'sesudah'); [k] = tetap(k, 'orangTua', 'IBU', 'hidup'); buka(k, `anak:${a}`); klik(/^Tidak$/); tulis('G3 dialog', teks(document.querySelector('[role=dialog],[role=alertdialog]'))); klik(/^Ya, hapus$/, document.body); tulis('G3 sesudah', { orang: Object.values(kini.graf.orang).map(o => `${o.nama ?? o.id}${o.penghubung ? '(penghubung)' : ''}:${o.statusHidup}`), bagian: judul2(kini), alasan: alasanBelumLengkap(kini, 3) }); tulis('G3 kartu', foto()); });
