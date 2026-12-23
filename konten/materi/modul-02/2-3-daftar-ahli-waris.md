@@ -234,6 +234,7 @@ tanya: Bila seluruh ahli waris laki-laki hadir sekaligus, siapa yang benar-benar
 * Ayah, anak laki-laki, dan suami | Tepat. Ketiganya tidak pernah gugur karena adanya ahli waris lain.
 - Ayah, anak laki-laki, suami, dan paman kandung | Belum tepat. Paman gugur karena ada anak laki-laki dan ayah ([[#5]]).
 - Ayah, anak laki-laki, cucu laki-laki, dan suami | Belum tepat. Cucu laki-laki gugur karena ada anak laki-laki ([[#5]]).
+- Ayah, anak laki-laki, suami, dan kakek | Belum tepat. Kakek gugur karena ada ayah.
 pembahasan: Dari seluruh ahli waris laki-laki, hanya ayah, anak laki-laki, dan suami yang menerima bagian bila semuanya hadir.
 rujukan: R03-3
 ```
@@ -242,6 +243,7 @@ rujukan: R03-3
 kode: K-2.3-3
 tingkat: menengah
 tanya: Seorang laki-laki wafat dan meninggalkan seorang cucu perempuan dari anak laki-lakinya serta seorang cucu perempuan dari anak perempuannya. Siapa yang termasuk ahli waris?
+- Hanya cucu perempuan dari anak perempuan, karena ibunya masih hidup | Belum tepat. Cucu dari anak perempuan tidak bernasab lewat jalur laki-laki, jadi ia dzawil arham.
 * Hanya cucu perempuan dari anak laki-laki | Tepat. Cucu dari anak perempuan tidak bernasab melalui jalur laki-laki.
 - Keduanya bukan ahli waris, karena cucu tidak mewarisi selama ada anak | Belum tepat. Cucu perempuan dari anak laki-laki termasuk sepuluh ahli waris perempuan ([[#4]]).
 - Keduanya termasuk ahli waris, karena sama-sama cucu perempuan | Belum tepat. Cucu perempuan yang masuk daftar hanya yang berasal dari anak laki-laki ([[#4]]).
@@ -256,6 +258,7 @@ tanya: Seseorang berpendapat, "Keponakan laki-laki kandung termasuk ahli waris. 
 - Benar, tetapi bagiannya setengah dari keponakan laki-laki | Belum tepat. Perbandingan 2:1 hanya berlaku bagi ahli waris yang ada di daftar.
 * Keliru: keponakan perempuan tidak ada di sepuluh ahli waris perempuan, jadi ia dzawil arham | Tepat. Daftar perempuan tidak memuat keponakan, bibi, atau sepupu perempuan.
 - Benar, karena keduanya anak dari saudara laki-laki kandung yang sama | Belum tepat. Kedudukan dalam daftar tidak otomatis berlaku untuk saudari kandungnya ([[#4]]).
+- Keliru: keponakan perempuan kandung termasuk ahli waris, tetapi hanya bila tidak ada keponakan laki-laki | Belum tepat. Keponakan perempuan tidak ada di daftar sepuluh ahli waris perempuan dalam keadaan apa pun.
 pembahasan: Daftar laki-laki dan perempuan tidak simetris. Periksa nama itu di tabel sepuluh ahli waris perempuan, bukan dengan menebak dari saudaranya.
 rujukan: R03-1
 ```

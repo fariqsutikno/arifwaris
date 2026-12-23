@@ -125,6 +125,7 @@ tanya: Rudi diserang kakaknya dan membela diri, sampai kakaknya wafat. Pengadila
 - Mewarisi menurut keduanya, karena ia membela diri | Belum tepat. Madzhab Syafi'i tidak membedakan pembunuhan yang berhak ([[#3b]]).
 * Syafi'i: tidak mewarisi. Hanbali: mewarisi | Tepat. Syafi'i menghalangi semua bentuk pembunuhan; Hanbali hanya yang tanpa hak.
 - Tidak mewarisi menurut keduanya | Belum tepat. Menurut Hanbali, pembunuhan dengan hak seperti membela diri tidak menghalangi.
+- Syafi'i: mewarisi. Hanbali: tidak mewarisi | Belum tepat. Terbalik: Syafi'i menghalangi semua pembunuhan, Hanbali memberi waris bila pembunuhan dengan hak.
 pembahasan: Membela diri termasuk pembunuhan dengan hak. Lihat baris terakhir tabel perbandingan.
 rujukan: R02-9
 ```
@@ -292,6 +293,7 @@ tingkat: menengah
 tanya: Seorang suami menalak ba'in istrinya ketika ia sedang sakit menjelang wafat, lalu suami itu wafat. Menurut pendapat yang dipakai madzhab Syafi'i, bagaimana hak waris istri?
 - Ia tetap mewarisi seluruh bagiannya, karena talak itu bertujuan menghalangi warisan | Belum tepat. Pendapat itu qaul qadim, bukan pendapat yang dipakai ([[#6]]).
 - Ia mewarisi hanya bila masih dalam masa iddah | Belum tepat. Batasan itu pendapat madzhab Hanafi; madzhab Hanbali tetap memberinya warisan selama ia belum menikah lagi, termasuk sesudah iddah ([[#6]]).
+- Ia mewarisi separuh bagian istri sebagai jalan tengah | Belum tepat. Tidak ada pendapat separuh bagian; menurut qaul jadid Syafi'i ia tidak mewarisi sama sekali.
 * Ia tidak mewarisi, karena ikatan pernikahan sudah terputus | Tepat. Pewarisan suami-istri berdiri di atas ikatan pernikahan yang masih berlaku.
 pembahasan: Menurut qaul jadid dalam madzhab Syafi'i, talak ba'in memutus sebab waris berupa pernikahan, sehingga istri tidak mewarisi.
 rujukan: R02-3
@@ -302,6 +304,7 @@ kode: K-2.2-5
 tingkat: sulit
 tanya: Seorang anak laki-laki terbukti membunuh ayahnya. Pamannya berkata, "Anak laki-laki itu tidak pernah gugur, jadi ia tetap mewarisi." Bagaimana kamu menilainya?
 - Benar, asalkan pembunuhannya tidak sengaja | Belum tepat. Menurut madzhab Syafi'i, semua bentuk pembunuhan menghalangi ([[#3b]]).
+- Keliru: anak itu tetap mewarisi, tetapi bagiannya dikurangi sebagai hukuman | Belum tepat. Pembunuh tidak mewarisi sama sekali; tidak ada pengurangan bagian.
 * Keliru: penghalang waris diperiksa sebelum hajb dan berlaku pada siapa pun, termasuk anak laki-laki | Tepat. Anak itu dianggap tidak ada, jadi ia tidak mewarisi dan tidak menggugurkan siapa pun.
 - Benar, karena anak laki-laki tidak pernah gugur | Belum tepat. "Tidak pernah gugur" berlaku pada hajb, bukan pada penghalang waris ([[#5]]).
 pembahasan: Hajb mengatur pengaruh ahli waris satu terhadap yang lain; penghalang waris menutup hak seseorang karena keadaan dirinya. Keduanya saringan yang berbeda.

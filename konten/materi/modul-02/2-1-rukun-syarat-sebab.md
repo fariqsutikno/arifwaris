@@ -169,6 +169,7 @@ tingkat: menengah
 tanya: Pak Darto wafat. Istrinya, Bu Rini, sedang menjalani iddah karena ditalak raj'i sebulan sebelumnya. Apakah Bu Rini mewarisi?
 - Ya, tetapi hanya setengah bagian istri | Belum tepat. Selama ia mewarisi sebagai istri, bagiannya tidak dipotong karena talak raj'i.
 - Tidak, karena sudah ditalak | Belum tepat. Yang memutus ikatan adalah talak ba'in, bukan talak raj'i yang masih dalam iddah.
+- Ya, tetapi hanya bila suami sempat rujuk sebelum wafat | Belum tepat. Rujuk tidak disyaratkan; selama masih dalam iddah talak raj'i, ikatan pernikahan masih ada.
 * Ya, ikatan pernikahan masih berlaku selama iddah talak raj'i | Tepat. Talak raj'i membuka jalan rujuk, sehingga ikatan masih ada selama iddah ([[#4b]]).
 pembahasan: Istri dalam iddah talak raj'i masih terhubung melalui pernikahan, jadi masih mewarisi seperti istri biasa.
 rujukan: R02-12
@@ -271,6 +272,7 @@ tanya: Seorang laki-laki memerdekakan budaknya. Beberapa tahun kemudian budak it
 * Orang yang memerdekakan mewarisinya, tetapi ia tidak mewarisi orang yang memerdekakan | Tepat. Mu'tiq mewarisi orang yang dimerdekakan, tidak sebaliknya.
 - Keduanya saling mewarisi, karena wala' seperti nasab | Belum tepat. Hubungan wala' hanya berlaku satu arah ([[#4c]]).
 - Tidak ada hubungan waris, karena perbudakan sudah tidak ada | Belum tepat. Wala' tetap tercatat sebagai sebab waris dalam aturan urutan penerima sisa ([[#4c]]).
+- Anak-anak budak itu yang mewarisi, sedangkan mu'tiq hanya menerima bila tidak ada keturunan | Belum tepat. Keturunan memang didahulukan, tetapi soal ini menanyakan arah wala': mu'tiq mewarisi, bukan sebaliknya; dan keturunan tidak disebut dalam kasus.
 pembahasan: Wala' adalah kekerabatan hukmi akibat memerdekakan budak, dan arahnya hanya dari mu'tiq kepada orang yang dimerdekakan.
 rujukan: R02-10
 ```
@@ -281,6 +283,7 @@ tingkat: menengah
 tanya: Seorang muslim wafat tanpa meninggalkan ahli waris dan tanpa kerabat yang dapat menggantikan kedudukan mereka. Menurut madzhab Syafi'i, ke mana hartanya?
 - Harta itu dibagikan kepada tetangga yang merawat almarhum semasa hidup | Belum tepat. Merawat bukan sebab waris, dan tetangga tidak terhubung melalui nasab, nikah, atau wala' ([[#4]]).
 - Harta itu ditahan dan tidak dibagikan sampai ada kerabat yang menuntut | Belum tepat. Harta yang tidak menemukan penerima di antara kerabat tetap punya tujuan ([[#4d]]).
+- Harta itu dibagi kepada fakir miskin di sekitar almarhum sebagai sedekah | Belum tepat. Menurut Syafi'i, harta tanpa ahli waris masuk baitul mal sebagai ashabah kaum muslimin, bukan disedekahkan langsung.
 * Harta itu menjadi bagian baitul mal melalui jihat al-Islam | Tepat. Jihat al-Islam adalah sebab keempat menurut madzhab Syafi'i.
 pembahasan: Menurut madzhab Syafi'i sebab waris ada empat. Tiga yang pertama disepakati semua madzhab, sedangkan yang keempat adalah jihat al-Islam, yaitu baitul mal sebagai ashabah kaum muslimin.
 rujukan: R02-1

@@ -223,6 +223,7 @@ tanya: Ahli waris terdiri atas istri, anak perempuan, ayah, dan ibu. Bagaimana c
 * Bagian pasti 1/6 dan tambahan dari sisa | Tepat. Ayah dapat menerima keduanya sekaligus dalam satu kasus ([[#5]]).
 - Bagian pasti saja, yaitu 1/6 | Belum lengkap. Ayah masih menambah dari sisa dalam keadaan ini ([[#5]]).
 - Sisa saja, tanpa bagian pasti | Belum tepat. Bersama anak perempuan, ayah tetap menerima 1/6 ([[#5]]).
+- Ayah mengambil seluruh sisa tanpa bagian pasti karena ia laki-laki terdekat | Belum tepat. Bersama anak perempuan, ayah tetap menerima 1/6 dulu, lalu sisanya.
 pembahasan: Ayah dan kakek adalah satu-satunya ahli waris yang dapat menerima bagian pasti dan sisa sekaligus.
 rujukan: R03-6
 ```
@@ -234,6 +235,7 @@ tanya: Seorang laki-laki wafat dan meninggalkan ibu, seorang paman dari pihak ib
 * Keduanya bukan penerima bagian pasti dan bukan penerima sisa | Tepat. Kerabat di luar 25 ahli waris termasuk dzawil arham ([[#6]]).
 - Keduanya penerima sisa, karena tidak ada anak laki-laki | Belum tepat. Penerima sisa hanya nama-nama yang ada dalam daftar ([[#4]]).
 - Keduanya penerima bagian pasti sebesar 1/6 | Belum tepat. Bagian pasti hanya untuk lima ahli waris pada [[#3]].
+- Paman dari pihak ibu penerima sisa, bibi bukan ahli waris | Belum tepat. Paman dari pihak ibu bernasab lewat perempuan; ia juga dzawil arham, sama seperti bibi.
 pembahasan: Paman dari pihak ibu dan bibi tidak termasuk 25 ahli waris, sehingga cara mewarisinya bukan bagian pasti dan bukan sisa.
 rujukan: R14-4, R14-5
 ```
@@ -245,6 +247,7 @@ tanya: Seorang pelajar mencatat, "Bagian anak laki-laki adalah 13/24," setelah m
 * Keliru: anak laki-laki tidak punya bagian tetap; ia mengambil sisa, yang besarnya bergantung pada ahli waris lain | Tepat. Di kasus lain sisanya bisa lebih besar atau lebih kecil.
 - Keliru, karena bagian anak laki-laki selalu 2/3 | Belum tepat. Anak laki-laki tidak punya pecahan tertentu sama sekali.
 - Benar, karena itu hasil hitungan kasus Pak Salim | Belum tepat. Itu hasil satu kasus, bukan bagian anak laki-laki ([[#4]]).
+- Kurang tepat: 13/24 adalah bagian pasti anak laki-laki bila ada istri dan ibu | Belum tepat. 13/24 bukan bagian pasti; anak laki-laki selalu mengambil sisa.
 pembahasan: Penerima sisa tidak punya angka tetap. Yang tetap hanyalah caranya: mengambil apa yang tersisa setelah bagian pasti dibagikan.
 rujukan: R03-6
 ```
