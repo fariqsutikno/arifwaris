@@ -80,6 +80,7 @@ const SAUDARA: KunciAhliWaris[] = ['SAUDARA_KANDUNG', 'SAUDARI_KANDUNG', 'SAUDAR
 const JAUH: KunciAhliWaris[] = ['KEPONAKAN_KANDUNG', 'KEPONAKAN_SEBAPAK', 'PAMAN_KANDUNG', 'PAMAN_SEBAPAK', 'SEPUPU_KANDUNG', 'SEPUPU_SEBAPAK'];
 const KAKEK_NENEK: KunciAhliWaris[] = ['KAKEK', 'NENEK_DARI_AYAH', 'NENEK_DARI_IBU'];
 const MAKS_NAMA_DI_KALIMAT = 3;
+const BELUM_YA_TIDAK = 'Belum dijawab. Pilih "Ya" atau "Tidak".';
 const MAKS_BELUM_PASTI_DIUJI = 3;
 
 export const kapital = (teks: string) => teks.charAt(0).toUpperCase() + teks.slice(1);
@@ -172,7 +173,7 @@ function barisKeadaan(isian: Isian, id: IdOrang, milik: IdOrang | null): BarisPe
   const { idPewaris } = kasus.graf;
   const terpilih = keadaanTerpilih(kasus, id);
   if (terpilih === null) return [{ label: 'Keadaan', isi: ['Masih hidup atau wafat?'], kosong: true }];
-  if (kurangOrang(isian, id, milik)) {
+  if (kurangOrang(isian, id)) {
     return terpilih === 'wafat' ? [{ label: 'Keadaan', isi: ['Sudah wafat'] }, { label: 'Kapan', isi: [`Sebelum atau sesudah ${nama(kasus, milik)}?`], kosong: true }]
       : [{ label: 'Keadaan', isi: ['Belum tahu'] }, { label: 'Kabar', isi: ['Hilang tanpa kabar atau tidak?'], kosong: true }];
   }
@@ -238,14 +239,30 @@ const pasanganBerlaku = (kasus: Kasus, mayit: IdOrang) => {
 const anakDari = (kasus: Kasus, id: IdOrang) =>
   Object.values(kasus.graf.orang).filter(o => !o.penghubung && o.statusHidup !== 'dalamKandungan' && (o.idAyah === id || o.idIbu === id)).map(o => o.id);
 
-/** Yang belum rampung dari satu orang; satu-satunya tempat aturannya. */
-export function kurangOrang({ kasus, jawab }: Isian, id: IdOrang, milik: IdOrang): string | null {
+/** Apa yang belum dijawab tentang satu orang; satu-satunya tempat aturannya. */
+export type KurangOrang = 'keadaan' | 'waktu' | 'kabar';
+export function kurangOrang({ kasus, jawab }: Isian, id: IdOrang): KurangOrang | null {
   const terpilih = keadaanTerpilih(kasus, id);
-  const siapa = nama(kasus, id);
-  if (terpilih === null) return `${kapital(siapa)}: masih hidup atau sudah wafat?`;
-  if (terpilih === 'wafat' && kasus.belumDiisi?.includes(id)) return `Kapan ${siapa} wafat, lebih dulu atau sesudah ${nama(kasus, milik)}?`;
-  if (terpilih === 'belumTahu' && !jawab[`hilang:${id}`]) return `Apakah ${siapa} hilang tanpa kabar?`;
+  if (terpilih === null) return 'keadaan';
+  if (terpilih === 'wafat' && kasus.belumDiisi?.includes(id)) return 'waktu';
+  if (terpilih === 'belumTahu' && !jawab[`hilang:${id}`]) return 'kabar';
   return null;
+}
+/** Di baris orangnya: cara menjawabnya, termasuk kalau tidak tahu. Jalan keluar yang sedang tidak bisa dipilih tidak disarankan. */
+export function petunjukOrang({ kasus }: Isian, kurang: KurangOrang, id: IdOrang | undefined, milik: IdOrang): string {
+  if (kurang === 'keadaan') return 'Pilih salah satu. Kalau tidak yakin, pilih "Belum tahu".';
+  if (kurang === 'kabar') return 'Pilih salah satu. Hilang artinya tidak ada kabar sama sekali.';
+  return `Pilih salah satu.${id && !alasanWaktu(kasus, id, milik, 'tidakDiketahui') ? ' Kalau urutan wafatnya tidak diketahui, pilih "Tidak ada yang tahu".' : ''}`;
+}
+/** Di kaki kartu: siapa saja yang kurang, dan kurang apa. */
+function ringkasKurang(daftar: Array<{ siapa: string; kurang: KurangOrang | null }>): string | null {
+  const belum = daftar.filter(satu => satu.kurang !== null);
+  if (!belum.length) return null;
+  if (belum.length > MAKS_NAMA_DI_KALIMAT) return `Masih ada ${belum.length} orang yang belum lengkap.`;
+  const siapa = gabung(belum.map(satu => kapital(satu.siapa)));
+  const jenis = new Set(belum.map(satu => satu.kurang));
+  if (jenis.size > 1) return `${siapa} belum lengkap.`;
+  return jenis.has('waktu') ? `Waktu wafat ${siapa} belum dipilih.` : jenis.has('kabar') ? `Kabar ${siapa} belum dipilih.` : `${siapa} belum diisi.`;
 }
 
 /** Orang tetap di pertanyaan tempat ia ditambahkan (`tempat:`). Bila pertanyaan itu sudah tidak ada, ia dicarikan tempat lain. */
@@ -276,7 +293,7 @@ function susun(isian: Isian): Kartu[] {
     const kunci = jenis.filter(satu => orangDenganKunci(kasus, milik, satu).some(o => isi.includes(o)) || (boleh(satu) && perlu(tanpaIsi, milik, milik, satu)));
     const tidakDapat: Pertanyaan['tidakDapat'] = {};
     // Yang belum lengkap tidak ikut dinilai, supaya keterangannya tidak berkedip saat orang baru ditambahkan.
-    const lengkap = isi.filter(satu => kurangOrang(isian, satu, milik) === null);
+    const lengkap = isi.filter(satu => kurangOrang(isian, satu) === null);
     if (lengkap.length) {
       const kasusLengkap = tanpa(kasus, isi.filter(satu => !lengkap.includes(satu)));
       for (const satu of kunci.filter(k => !perlu(kasusLengkap, milik, milik, k))) {
@@ -297,8 +314,8 @@ function susun(isian: Isian): Kartu[] {
     const tanyaOrang = (p: Pick<Pertanyaan, 'id' | 'teks' | 'pendek' | 'kunci' | 'sebutan' | 'tidakDapat' | 'tambahan'> & { keterangan?: string; pemilik?: IdOrang; semua: IdOrang[] }) => {
       const { semua, pemilik = milik, ...sisa } = p;
       const isi = semua.filter(id => belumBertempat(id, p.id));
-      const kurang = isi.map(id => kurangOrang(isian, id, pemilik)).find(Boolean)
-        ?? (isi.length || jawab[p.id] === 'tidak' ? null : jawab[p.id] === 'ya' ? `Tekan + untuk menambah ${p.sebutan}.` : 'Pilih Ya atau Tidak.');
+      const kurang = ringkasKurang(isi.map(id => ({ siapa: nama(kasus, id), kurang: kurangOrang(isian, id) })))
+        ?? (isi.length || jawab[p.id] === 'tidak' ? null : jawab[p.id] === 'ya' ? `Belum ada yang ditambahkan. Tekan + untuk menambah ${p.sebutan}, atau pilih "Tidak" kalau memang tidak ada.` : BELUM_YA_TIDAK);
       return tambah({ ...sisa, milik: pemilik, bentuk: 'orang', orang: isi, kurang, rincian: isi.map(id => tampilkan(kasus, id)), ringkas: isi.length ? isi.map(id => sebutKeadaan(kasus, id)).join(', ') : 'Tidak ada' });
     };
     const tanyaTetap = (id: string, pendek: string, teks: (kunci: KunciAhliWaris[]) => string, kunci: KunciAhliWaris[], alasan: (kunci: KunciAhliWaris[]) => string | undefined) => {
@@ -308,21 +325,24 @@ function susun(isian: Isian): Kartu[] {
       });
       if (!slot.length) return;
       const isi = slot.flatMap(satu => orangDenganKunci(kasus, milik, satu).slice(0, 1));
-      const kosong = slot.find(satu => orangDenganKunci(kasus, milik, satu).length === 0);
-      const kurang = isi.map(orangnya => kurangOrang(isian, orangnya, milik)).find(Boolean) ?? (kosong ? `${sebutTetap(kasus, milik, kosong)}: masih hidup atau sudah wafat?` : null);
+      const kurang = ringkasKurang(slot.map(satu => {
+        const orangnya = orangDenganKunci(kasus, milik, satu)[0];
+        return { siapa: (orangnya && orang[orangnya]!.nama) || sebutTetap(kasus, milik, satu), kurang: orangnya ? kurangOrang(isian, orangnya) : 'keadaan' };
+      }));
       const keterangan = alasan(slot);
       const peran = (satu: IdOrang) => sebutTetap(kasus, milik, slot.find(k => orangDenganKunci(kasus, milik, k)[0] === satu)!);
       tambah({ id, milik, bentuk: 'tetap', teks: teks(slot), ...(keterangan ? { keterangan } : {}), rincian: isi.map(satu => tampilkan(kasus, satu, peran(satu))), pendek, orang: isi, kunci: slot, kurang, ringkas: isi.map(satu => `${orang[satu]!.nama || peran(satu)} ${RINGKAS_TETAP[keadaanOrang(kasus, satu)] ?? ''}`.trim()).join(', ') });
     };
     const tanyaPilih = (p: Pick<Pertanyaan, 'id' | 'teks' | 'pendek' | 'pilihan'> & { bentuk?: Bentuk; kurang?: string }) => {
       const nilai = jawab[p.id];
-      tambah({ bentuk: 'yaTidak', ...p, milik, orang: [], kunci: [], kurang: nilai ? null : p.kurang ?? 'Pilih Ya atau Tidak.', ringkas: p.pilihan!.find(([v]) => v === nilai)?.[1] ?? '' });
+      tambah({ bentuk: 'yaTidak', ...p, milik, orang: [], kunci: [], kurang: nilai ? null : p.kurang ?? BELUM_YA_TIDAK, ringkas: p.pilihan!.find(([v]) => v === nilai)?.[1] ?? '' });
     };
     const tanyaCentang = (p: Pick<Pertanyaan, 'id' | 'teks' | 'pendek' | 'pilihan' | 'keterangan'> & { calon: IdOrang[]; buka: string }) => {
       const { buka, ...sisa } = p;
       const dipilih = (jawab[`${p.id}!siapa`] as IdOrang[] | undefined ?? []).filter(id => p.calon.includes(id));
       const nilai = jawab[p.id];
-      const kurang = !nilai ? `Pilih ${p.pilihan!.map(([, label]) => label).join(' atau ')}.` : nilai === buka && !dipilih.length ? 'Pilih orangnya.' : null;
+      const kurang = !nilai ? `Belum dijawab. Pilih ${p.pilihan!.map(([, label]) => `"${label}"`).join(' atau ')}.`
+        : nilai === buka && !dipilih.length ? `Centang minimal satu orang, atau pilih "${p.pilihan!.find(([v]) => v !== buka)![1]}" kalau memang tidak ada.` : null;
       tambah({ ...sisa, milik, bentuk: 'centang', orang: [], kunci: [], kurang, ringkas: nilai === buka ? dipilih.map(id => kapital(nama(kasus, id))).join(', ') : p.pilihan!.find(([v]) => v === nilai)?.[1] ?? '' });
     };
 
@@ -331,7 +351,7 @@ function susun(isian: Isian): Kartu[] {
       const sebelumnya = almarhum[urutan - 1]!;
       const pasangan = [sebelumnya, milik].sort();
       tanyaPilih({ id: `urutan:${pasangan.join(':')}`, bentuk: 'pilih', pendek: 'Urutan wafat', teks: `Siapa yang wafat lebih dulu, ${nama(kasus, sebelumnya)} atau ${M}?`,
-        pilihan: pasangan.map(id => [id, kapital(nama(kasus, id))]), kurang: 'Pilih yang wafat lebih dulu.' });
+        pilihan: pasangan.map(id => [id, kapital(nama(kasus, id))]), kurang: 'Belum dijawab. Pilih yang wafat lebih dulu, karena yang wafat belakangan bisa mewarisi yang lebih dulu.' });
     }
 
     // Pasangan: orang yang sudah tercatat ditanya namanya, bukan ditanya dari nol.
@@ -366,10 +386,10 @@ function susun(isian: Isian): Kartu[] {
     const slot = laki ? 'idAyah' : 'idIbu';
     const anakPasangan = [...new Set(duluMenikah.flatMap(id => anakDari(kasus, id)))].filter(id => !orang[id]![slot] || orang[id]![slot] === milik);
     if (anakPasangan.length) {
-      const belum = anakPasangan.find(id => !jawab[`anakSiapa:${milik}:${id}`]);
+      const belum = anakPasangan.filter(id => !jawab[`anakSiapa:${milik}:${id}`]);
       const miliknya = anakPasangan.filter(id => orang[id]![slot] === milik);
       tambah({ id: `anakSiapa:${milik}`, milik, bentuk: 'anakSiapa', pendek: 'Anak bersama', orang: [], kunci: [], calon: anakPasangan,
-        teks: `Siapa saja yang anak kandung ${M}?`, kurang: belum ? `Apakah ${nama(kasus, belum)} anak kandung ${M}?` : null,
+        teks: `Siapa saja yang anak kandung ${M}?`, kurang: belum.length ? `${kapital(gabungNama(kasus, belum))} belum dijawab. Pilih "Anak ${M}" atau "Bukan".` : null,
         rincian: miliknya.map(id => tampilkan(kasus, id)), ringkas: miliknya.length ? miliknya.map(id => kapital(nama(kasus, id))).join(', ') : 'Tidak ada' });
     }
 
@@ -401,7 +421,7 @@ function susun(isian: Isian): Kartu[] {
       const yangDiketahui = orang[milik]![slotLain];
       const pilihan = yangDiketahui && !orang[yangDiketahui]!.penghubung ? pasanganDari(kasus, yangDiketahui) : [];
       if (urutan === 0 || !pilihan.length || (orang[milik]![slotnya] && !jawab[`${sebutan}:${milik}`])) continue;
-      tanyaPilih({ id: `${sebutan}:${milik}`, bentuk: 'pilih', pendek: `${kapital(sebutan)} ${M}`, teks: `Siapa ${sebutan} ${M}?`, kurang: `Pilih ${sebutan}nya.`,
+      tanyaPilih({ id: `${sebutan}:${milik}`, bentuk: 'pilih', pendek: `${kapital(sebutan)} ${M}`, teks: `Siapa ${sebutan} ${M}?`, kurang: `Belum dijawab. Kalau ${sebutan}nya tidak ada di daftar, pilih "Orang lain".`,
         pilihan: [...pilihan.map(id => [id, kapital(nama(kasus, id))] as [string, string]), ['lain', 'Orang lain']] });
     }
     const punyaKeturunan = anakDari(kasus, milik).length > 0;

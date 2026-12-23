@@ -54,8 +54,8 @@ export function PertanyaanTerbuka({ isian, ubah, p, tandai, disorot, saatLanjut,
           </ul>
         )}
       </>}
-      {p.bentuk === 'anakSiapa' && p.calon!.map(id => (
-        <div className="orang" key={id}><div className="kol-orang">
+      {p.bentuk === 'anakSiapa' && p.calon!.map(id => ({ id, salah: kurang !== null && !jawab[`anakSiapa:${p.milik}:${id}`] })).map(({ id, salah }) => (
+        <div className={salah ? 'orang kurang' : 'orang'} key={id} {...(salah ? { 'aria-invalid': true } : {})}><div className="kol-orang">
           <JudulOrang {...P.tampilkan(kasus, id)} />
           <Pilihan kelas="seg" label={`${P.nama(kasus, id)} anak kandung ${P.nama(kasus, p.milik)}?`} terpilih={jawab[`anakSiapa:${p.milik}:${id}`] as string | undefined}
             pilihan={[['ya', `Anak ${P.nama(kasus, p.milik)}`], ['tidak', 'Bukan']]} saatPilih={nilai => ubah(P.jawabAnakSiapa(isian, p, id, nilai === 'ya'))} />
@@ -95,7 +95,7 @@ interface Baris { kunci: string; id: IdOrang | undefined }
  */
 function useBarisTerbuka({ isian, ubah, p, disorot }: Pick<Props, 'isian' | 'ubah' | 'p' | 'disorot'>, daftar: Baris[]) {
   const [dipilih, setDipilih] = useState<string | null>(null);
-  const lengkap = (satu: Baris) => !!satu.id && P.kurangOrang(isian, satu.id, p.milik) === null;
+  const lengkap = (satu: Baris) => !!satu.id && P.kurangOrang(isian, satu.id) === null;
   const terbuka = daftar.find(satu => satu.kunci === dipilih)?.kunci ?? daftar.find(satu => !lengkap(satu))?.kunci ?? null;
   useEffect(() => { if (disorot) setDipilih(daftar.find(satu => satu.id === disorot)?.kunci ?? null); }, [disorot]);
   // Tombol yang barusan ditekan ikut hilang saat barisnya menyusut; fokus papan ketik dipindah ke baris berikutnya.
@@ -108,7 +108,7 @@ function useBarisTerbuka({ isian, ubah, p, disorot }: Pick<Props, 'isian' | 'uba
     /** Jawaban keadaan: baris tetap terbuka selama masih ada susulannya (kapan wafat, hilang atau tidak). */
     jawab: (isianBaru: Isian) => {
       const id = satu.id ?? orangDenganKunci(isianBaru.kasus, p.milik, satu.kunci as KunciAhliWaris)[0];
-      setDipilih(id && P.kurangOrang(isianBaru, id, p.milik) === null ? null : satu.kunci);
+      setDipilih(id && P.kurangOrang(isianBaru, id) === null ? null : satu.kunci);
       ubah(isianBaru);
     },
   });
@@ -168,7 +168,8 @@ function BarisOrang({ isian, ubah, p, tandai, kunci, id, disorot, terbuka, saatB
   const M = P.nama(kasus, p.milik);
   const mentah = id ? keadaanTerpilih(kasus, id) : null;
   const terpilih = mentah === 'hilang' ? 'belumTahu' : mentah;
-  const kurang = tandai ? (id ? P.kurangOrang(isian, id, p.milik) : `${peran}: masih hidup atau sudah wafat?`) : null;
+  const belum = id ? P.kurangOrang(isian, id) : 'keadaan';
+  const kurang = tandai && belum ? P.petunjukOrang(isian, belum, id, p.milik) : null;
   const pilih = (nilai: 'hidup' | 'wafat' | 'belumTahu') => simpan(p.bentuk === 'tetap' ? P.aturTetap(isian, p, kunci, nilai) : P.aturKeadaan(isian, p, id!, nilai));
   const waktu = id ? P.waktuTerpilih(kasus, id) : null;
   const mintaNama = !!id && P.perluNama(kasus, id);
@@ -176,7 +177,7 @@ function BarisOrang({ isian, ubah, p, tandai, kunci, id, disorot, terbuka, saatB
     const [adanya, idnya] = id ? [isian, id] as const : P.adakanTetap(isian, p, kunci);
     ubah({ ...adanya, kasus: { ...adanya.kasus, graf: ubahNama(adanya.kasus.graf, idnya, nama) } });
   };
-  const lengkap = !!id && P.kurangOrang(isian, id, p.milik) === null;
+  const lengkap = belum === null;
   const [sebutanPendek, asal] = P.pecahSebutan(peran);
   const judul = orang?.nama || sebutanPendek;
   const hubungan = orang?.nama ? peran : asal;
@@ -209,7 +210,7 @@ function BarisOrang({ isian, ubah, p, tandai, kunci, id, disorot, terbuka, saatB
         {kurang && <span className="salah">{kurang}</span>}</>}
       </div>
       {/* Baris yang terbuka sudah menunjukkan keadaannya lewat pilihan di atas. */}
-      {!terbuka && <Keadaan {...(lengkap ? P.tampilkan(kasus, id) : { jenis: 'belumDiisi', keadaan: 'belum diisi' })} />}
+      {!terbuka && <Keadaan {...(lengkap ? P.tampilkan(kasus, id!) : { jenis: 'belumDiisi', keadaan: belum === 'keadaan' ? 'belum diisi' : 'belum lengkap' })} />}
       {!terbuka && <button type="button" className="aksi-teks buka-baris" aria-label={`${lengkap ? 'Ubah' : 'Isi'} ${siapa}`} onClick={saatBuka}>{lengkap ? 'Ubah' : 'Isi'}</button>}
       {terbuka && bisaHapus && <button type="button" className="aksi-teks hapus" aria-label={`Hapus ${siapa}`} onClick={() => ubah(P.hapusOrang(isian, p, id!), id)}>
         <Ikon nama="sampah" ukuran={15} />Hapus</button>}

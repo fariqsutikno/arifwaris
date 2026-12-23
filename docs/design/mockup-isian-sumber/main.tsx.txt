@@ -57,6 +57,8 @@ function Mockup() {
   const [tandai, setTandai] = useState(false);
   const [disorot, setDisorot] = useState<IdOrang | null>(null);
   const [selesai, setSelesai] = useState(false);
+  /** "Lanjut: Periksa" ditekan padahal masih ada yang kosong. */
+  const [tertahan, setTertahan] = useState(false);
   const [gerak, setGerak] = useState(0);
   /** Pertanyaan yang muncul akibat mengubah jawaban lama → jawaban mana yang diubah. */
   const [baru, setBaru] = useState<Record<string, string>>({});
@@ -69,7 +71,7 @@ function Mockup() {
   const aktif = semua.find(p => p.id === dibuka) ?? belum[0];
   const kartuAktif = kartu.find(satu => satu.daftar.includes(aktif!)) ?? null;
 
-  const pilihSkenario = (nomor: number) => { setSkenario(nomor); setIsian(SKENARIO[nomor]!.buat()); setDibuka(null); setTandai(false); setDisorot(null); setBaru({}); setDitunda(null); };
+  const pilihSkenario = (nomor: number) => { setSkenario(nomor); setIsian(SKENARIO[nomor]!.buat()); setDibuka(null); setTandai(false); setTertahan(false); setDisorot(null); setBaru({}); setDitunda(null); };
   const keTanya = () => setGerak(kali => kali + 1);
   useEffect(tahanPosisi, []);
   useEffect(() => {
@@ -88,7 +90,7 @@ function Mockup() {
     if (lenyap.some(id => id !== dihapus)) setDitunda({ isian: rapi, lenyap, dihapus }); else pakai(rapi);
   };
   const pakai = (isianBaru: P.Isian) => {
-    setIsian(isianBaru); setDisorot(null);   // tanda merah tetap sampai baris itu dibenahi; kalau hilang serentak, baris di bawahnya bergeser
+    setIsian(isianBaru); setTertahan(false); setDisorot(null);   // tanda merah tetap sampai baris itu dibenahi; kalau hilang serentak, baris di bawahnya bergeser
     if (!aktif) return;
     // Jawaban sekali ketuk (Ya/Tidak tanpa isian lanjutan) langsung maju; yang berisi orang tetap terbuka sampai "Lanjut".
     const daftarBaru = P.daftarKartu(isianBaru).flatMap(satu => satu.daftar);
@@ -103,6 +105,7 @@ function Mockup() {
   };
   const klikPeriksa = () => {
     if (!belum.length) return setSelesai(true);
+    setTertahan(true);
     if (belum[0]!.id !== aktif?.id) { setDibuka(belum[0]!.id); setTandai(false); } else setTandai(true);
     keTanya();
   };
@@ -110,7 +113,7 @@ function Mockup() {
   const adaHidup = Object.values(kasus.graf.orang).some(o => o.statusHidup !== 'wafat' && !o.penghubung);
 
   const banyakBaru = belum.filter(p => baru[p.id]).length;
-  const status = belum.length ? (tandai ? belum[0]!.kurang! : banyakBaru ? `Ada ${banyakBaru} pertanyaan baru dari perubahanmu. Jawaban lainnya tetap tersimpan.` : null)
+  const status = belum.length ? (tertahan ? `Belum bisa lanjut, masih ada ${belum.length} pertanyaan.` : banyakBaru ? `Ada ${banyakBaru} pertanyaan baru dari perubahanmu. Jawaban lainnya tetap tersimpan.` : null)
     : adaHidup ? 'Semua pertanyaan sudah dijawab.' : 'Belum ada kerabat yang masih hidup. Kalau memang tidak ada, lanjutkan.';
   return <>
     <div className="bilah-mockup"><b>Mockup</b>{SKENARIO.map((satu, nomor) => <button key={satu.nama} type="button" aria-pressed={nomor === skenario} onClick={() => pilihSkenario(nomor)}>{satu.nama}</button>)}</div>
