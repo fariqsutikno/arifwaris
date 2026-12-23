@@ -1,0 +1,79 @@
+<!DOCTYPE html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Mockup: bilah atas, persetujuan, pengaturan akun</title>
+<style>
+@font-face{font-family:Parkinsans;src:url("../../apps/web/src/gaya/fonts/Parkinsans.ttf");font-weight:300 800}
+@font-face{font-family:"Host Grotesk";src:url("../../apps/web/src/gaya/fonts/HostGrotesk.ttf");font-weight:300 800}
+:root{--ink:#14181a;--muted:#525c57;--garis:#dfe6dc;--tepi:#c9d4c6;--latar:#eef3e8;--cekung:#e4ece1;--hitam:#0e0f10;--bahaya:#b8321f;--ok:#0b6b3a;--fokus:#f2682a;--jd:Parkinsans,system-ui,sans-serif}
+*{box-sizing:border-box}body{margin:0;background:var(--latar);color:var(--ink);font:400 16px/1.5 "Host Grotesk",system-ui,sans-serif}
+button,select,input{font:inherit;color:inherit}button{cursor:pointer}:focus-visible{outline:3px solid var(--fokus);outline-offset:2px}
+h1,h2,h3,p{margin:0}[hidden]{display:none!important}svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.alat{position:sticky;top:0;z-index:9;background:#fff;border-bottom:1px solid var(--tepi);padding:10px 16px;display:flex;flex-wrap:wrap;gap:8px 20px;align-items:center}
+.grup{display:flex;gap:4px;background:var(--cekung);padding:4px;border-radius:99px}.grup button{border:0;background:none;padding:7px 14px;border-radius:99px;font-weight:600;font-size:14px}.grup [aria-pressed=true]{background:var(--hitam);color:#fff}
+.panggung{max-width:1000px;margin:auto;padding:24px 16px 80px;display:grid;gap:16px}.ket{color:var(--muted);max-width:68ch}
+/* bilah atas */
+.bilah{position:relative;display:flex;align-items:center;gap:10px;background:#fff;border:1px solid var(--garis);border-radius:16px;padding:10px 16px}
+.logo{font:700 20px var(--jd);display:flex;gap:10px;align-items:center;margin-right:auto}.logo i{width:36px;height:36px;border-radius:9px;background:var(--hitam);display:grid;place-items:center}.logo i:after{content:"";width:14px;height:16px;background:#fde6d8;border-radius:7px 7px 2px 2px}
+.bulat{width:44px;height:44px;border-radius:50%;border:0;background:none;display:grid;place-items:center}.bulat:hover{background:var(--cekung)}
+.streak{display:flex;gap:6px;align-items:center;min-height:44px;padding:0 10px;font:600 15px var(--jd);border:0;background:none}.ava{width:38px;height:38px;border-radius:50%;background:#f6c9a8;color:#4a1c05;display:grid;place-items:center;font:700 16px var(--jd)}
+.menu{position:absolute;right:12px;top:calc(100% + 8px);width:min(320px,calc(100% - 24px));background:#fff;border:1px solid var(--garis);border-radius:16px;box-shadow:0 8px 24px rgba(20,40,30,.12);padding:8px;z-index:3}
+.orang{display:flex;gap:12px;align-items:center;padding:8px 10px 14px}.orang b{display:block}.orang small,.br small{color:var(--muted);font-size:14px;display:block}
+.br{display:flex;gap:12px;align-items:center;width:100%;min-height:48px;padding:8px 10px;border:0;background:none;text-align:left;border-radius:10px}.menu .br:hover{background:var(--latar)}.br>span:first-of-type{flex:1;min-width:0}.br .nilai{color:var(--muted);font-size:15px}.pisah{border-top:1px solid var(--garis);margin:6px 10px}
+.br select{border:1px solid var(--tepi);background:#fff;border-radius:10px;min-height:40px;padding:0 8px;max-width:150px}
+.ruang{min-height:440px}
+/* dialog */
+.dlg{width:min(480px,100%);margin:auto;background:#fff;border-radius:24px;box-shadow:0 8px 24px rgba(20,40,30,.12);overflow:hidden}.dlg .isi{padding:28px 28px 8px;display:grid;gap:22px}.dlg h2{font:600 26px/1.25 var(--jd)}.dlg .isi>div>p{color:var(--muted);margin-top:6px}
+.poin{list-style:none;margin:0;padding:0;display:grid;gap:16px}.poin li{display:flex;gap:14px}.poin svg{margin-top:2px;color:var(--ok);width:22px;height:22px}.poin b{display:block;font-size:16px}.poin span{color:var(--muted);font-size:15px}
+.cek{display:flex;gap:12px;padding:12px 0;min-height:48px;cursor:pointer}.cek+.cek{border-top:1px solid var(--garis)}.cek input{width:20px;height:20px;margin:2px 0 0;accent-color:var(--hitam);flex:none}a{color:inherit;text-underline-offset:3px}
+.kaki{padding:12px 28px 24px;display:grid;gap:4px;justify-items:center}.utama{width:100%;min-height:50px;border:0;border-radius:99px;background:var(--hitam);color:#fff;font:600 16px var(--jd)}.teks{border:0;background:none;min-height:44px;text-decoration:underline;text-underline-offset:3px}.salah{color:var(--bahaya);font-size:15px}
+/* pengaturan */
+.hal{width:min(680px,100%);margin:auto;display:grid;gap:28px}.hal>header h2{font:600 30px/1.2 var(--jd)}.hal section>h3{font:600 19px/1.3 var(--jd);margin:0 0 10px}
+.kartu{background:#fff;border:1px solid var(--garis);border-radius:16px;padding:4px 18px}.kartu .br{padding:12px 0;min-height:60px;border-radius:0}.kartu .br+.br{border-top:1px solid var(--garis)}.br b{font-weight:600;display:block}.br>svg:first-child{color:var(--muted)}
+.sak{width:48px;height:28px;border-radius:99px;border:0;background:#87928b;position:relative;flex:none;padding:0}.sak:after{content:"";position:absolute;width:22px;height:22px;border-radius:50%;background:#fff;left:3px;top:3px;transition:left .15s}.sak:before{content:"";position:absolute;inset:-9px 0}.sak[aria-checked=true]{background:var(--ok)}.sak[aria-checked=true]:after{left:23px}
+.kecil{border:0;background:none;min-height:44px;padding:0 4px;font-weight:600;color:var(--bahaya)}.ini{color:var(--ok);font-size:14px;font-weight:600}.merah b{color:var(--bahaya)}
+.modal .hal{width:min(480px,100%);background:#fff;border-radius:24px;box-shadow:0 8px 24px rgba(20,40,30,.12);padding:24px;max-height:640px;overflow:auto;gap:22px}.modal .kartu{border:0;padding:0}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:12px 18px;border-radius:12px;z-index:20}
+.hp .panggung{max-width:392px}.hp .logo{font-size:18px}.hp .bilah{gap:2px;padding:8px 8px 8px 12px}.hp .dlg .isi{padding:24px 20px 4px}.hp .kaki{padding:12px 20px 20px}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head><body>
+<svg hidden><defs>
+<symbol id="api" viewBox="0 0 24 24"><path d="M12 3c1 4 5 5.500 5 10a5 5 0 0 1-10 0c0-2 1-3 2-4 .5 1.500 1 2 2 2 0-3-1-5 1-8z"/></symbol><symbol id="lonceng" viewBox="0 0 24 24"><path d="M6 9a6 6 0 0 1 12 0c0 6 2 7 2 7H4s2-1 2-7M10 20h4"/></symbol>
+<symbol id="orang" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 20c1-4 4-6 8-6s7 2 8 6"/></symbol><symbol id="atur" viewBox="0 0 24 24"><path d="M4 7h9m4 0h3M4 17h3m4 0h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></symbol>
+<symbol id="piala" viewBox="0 0 24 24"><path d="M8 4h8v6a4 4 0 0 1-8 0zM8 6H4c0 3 1 5 4 5m8-5h4c0 3-1 5-4 5m-4 3v6m-4 0h8"/></symbol><symbol id="bahasa" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18-3-3-3-15 0-18"/></symbol>
+<symbol id="suara" viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9zM17 9c1.500 2 1.500 4 0 6"/></symbol><symbol id="keluar" viewBox="0 0 24 24"><path d="M10 4H5v16h5M15 8l4 4-4 4M19 12H9"/></symbol><symbol id="kanan" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></symbol>
+<symbol id="hp" viewBox="0 0 24 24"><rect x="7" y="3" width="10" height="18" rx="2"/><path d="M11 18h2"/></symbol><symbol id="laptop" viewBox="0 0 24 24"><rect x="5" y="5" width="14" height="10" rx="1"/><path d="M3 19h18"/></symbol><symbol id="tautan" viewBox="0 0 24 24"><path d="M10 14l4-4M9 8l2-2a4 4 0 0 1 6 6l-2 2M15 16l-2 2a4 4 0 0 1-6-6l2-2"/></symbol>
+<symbol id="kunci" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></symbol><symbol id="awan" viewBox="0 0 24 24"><path d="M7 18a4 4 0 0 1 0-8 5 5 0 0 1 10-1 4.500 4.500 0 0 1 0 9z"/></symbol><symbol id="unduh" viewBox="0 0 24 24"><path d="M12 4v11m-4-4l4 4 4-4M5 20h14"/></symbol>
+</defs></svg>
+<div class="alat"><div class="grup" data-g="layar"><button data-v="kepala">1. Bilah atas</button><button data-v="setuju">2. Persetujuan</button><button data-v="atur">3. Pengaturan akun</button></div>
+<div class="grup" data-g="opsi"><button data-v="a">Opsi A (saran)</button><button data-v="b">Opsi B</button></div><div class="grup" data-g="lebar"><button data-v="hp">HP</button><button data-v="lap">Laptop</button></div></div>
+<main class="panggung"><p class="ket" id="ket"></p><div id="isi"></div></main><div class="toast" role="status" hidden></div>
+<script>
+const I=n=>`<svg aria-hidden="true"><use href="#${n}"/></svg>`, S={layar:'kepala',opsi:'a',lebar:'lap'};
+const ket={kepala:{a:'Yang dilihat tiap hari saja: streak, notifikasi, akun. Bahasa dan suara pindah ke menu akun, karena jarang diganti. Klik huruf P.',b:'Tinggal notifikasi dan akun. Streak ikut masuk ke menu akun. Paling lega, tetapi streak jadi kurang terlihat.'},
+setuju:{a:'Tiga hal yang paling ingin diketahui orang, lalu dua izin. Tautan menempel di kalimat izinnya.',b:'Lebih pendek: satu kalimat dan dua izin. Rinciannya hanya di kebijakan lengkap.'},
+atur:{a:'Halaman tersendiri, dikelompokkan menurut tujuan. Setiap sakelar langsung tersimpan, jadi tidak ada tombol Simpan yang bisa terlewat.',b:'Isi yang sama, tetap di jendela kecil. Lebih dekat dengan yang sekarang, tetapi harus banyak menggulir.'}};
+const br=(ik,j,k,u)=>`<div class="br">${ik?I(ik):''}<span><b>${j}</b>${k?`<small>${k}</small>`:''}</span>${u}</div>`, sak=(l,n)=>`<button class="sak" role="switch" aria-checked="${n}" aria-label="${l}"></button>`;
+const V={
+kepala:()=>`<div class="ruang"><div class="bilah"><span class="logo"><i></i>LabWaris</span>${S.opsi=='a'?`<button class="streak" aria-label="Streak 3 hari">${I('api')}3</button>`:''}<button class="bulat" aria-label="Notifikasi">${I('lonceng')}</button><button class="bulat" id="p" aria-label="Menu akun" aria-expanded="true"><span class="ava">P</span></button>
+<div class="menu" id="menu"><div class="orang"><span class="ava">P</span><span><b>Penguji Lokal</b><small>penguji@example.test</small></span></div>${S.opsi=='b'?`<button class="br">${I('api')}<span>Streak</span><span class="nilai">3 hari</span></button>`:''}
+<button class="br">${I('orang')}<span>Profil</span></button><button class="br">${I('piala')}<span>Papan peringkat</span></button><button class="br" data-ke="atur">${I('atur')}<span>Pengaturan akun</span></button><div class="pisah"></div>
+<label class="br">${I('bahasa')}<span>Bahasa</span><select><option>Indonesia</option><option>Indonesia + istilah Arab</option><option>العربية</option></select></label><div class="br">${I('suara')}<span>Suara</span>${sak('Suara',true)}</div><div class="pisah"></div><button class="br">${I('keluar')}<span>Keluar</span></button></div></div></div>`,
+setuju:()=>`<div class="dlg" role="dialog" aria-labelledby="js"><div class="isi"><div><h2 id="js">Sebelum mulai, soal datamu</h2><p>${S.opsi=='a'?'Tiga hal yang perlu kamu tahu.':'Kami menyimpan progres dan kasusmu di akun. Orang lain tidak bisa melihatnya kecuali kamu izinkan, dan kamu bisa mengunduh atau menghapusnya.'}</p></div>
+${S.opsi=='a'?`<ul class="poin"><li>${I('awan')}<div><b>Tersimpan di akunmu</b><span>Progres, latihan, dan kasus yang kamu simpan bisa dibuka di perangkat lain.</span></div></li><li>${I('kunci')}<div><b>Tidak dilihat orang lain</b><span>Nama dan profilmu baru tampil kalau kamu sendiri yang menyalakannya.</span></div></li><li>${I('unduh')}<div><b>Tetap milikmu</b><span>Unduh atau hapus datamu lewat menu Profil.</span></div></li></ul>`:''}
+<div><label class="cek"><input type="checkbox"><span>Saya menerima <a href="#">Syarat Layanan</a>, dan berusia 18 tahun ke atas atau sudah diizinkan orang tua/wali.</span></label><label class="cek"><input type="checkbox"><span>Saya mengizinkan data pribadiku diproses sesuai <a href="#">Kebijakan Privasi</a>.</span></label><p class="salah" role="alert" hidden>Centang keduanya dulu untuk melanjutkan.</p></div></div>
+<div class="kaki"><button class="utama" id="ok">Setuju dan lanjut</button><button class="teks">Tidak setuju, keluar</button></div></div>`,
+atur:()=>`<div class="${S.opsi=='b'?'modal':''}"><div class="hal"><header><h2>Pengaturan akun</h2></header>
+<section><div class="kartu"><button class="br"><span class="ava" style="flex:none">P</span><span style="flex:1"><b>Penguji Lokal</b><small>Ubah nama, foto, dan profil</small></span>${I('kanan')}</button></div></section>
+<section><h3>Yang bisa dilihat orang lain</h3><div class="kartu">${br('','Papan peringkat','Nama, XP, dan streak-mu tampil di papan',sak('Papan peringkat',false))}
+<div class="br">${I('tautan')}<span><b>Istri dan dua anak</b><small>Siapa pun yang punya tautan bisa membuka</small></span><button class="kecil" data-hapus="Tautan dihentikan">Hentikan</button></div></div></section>
+<section><h3>Pengingat dan waktu</h3><div class="kartu">${br('','Ingatkan streak','Saat streak hampir putus',sak('Ingatkan streak',true))}${br('','Kabar peringkat','Ringkasan sekali sepekan',sak('Kabar peringkat',true))}<label class="br"><span><b>Zona waktu</b><small>Menentukan kapan hari berganti</small></span><select><option>WIB</option><option>WITA</option><option>WIT</option></select></label></div></section>
+<section><h3>Perangkat yang masuk</h3><div class="kartu"><div class="br">${I('laptop')}<span><b>Laptop Linux</b><small>Chrome</small></span><span class="ini">Perangkat ini</span></div><div class="br">${I('hp')}<span><b>HP Android</b><small>Chrome, aktif 1 menit lalu</small></span><button class="kecil" data-hapus="HP Android dikeluarkan">Keluarkan</button></div></div></section>
+<section><h3>Data dan izin</h3><div class="kartu">${br('','Simpan riwayat hitung di akun','Bisa dibuka dari perangkat lain',sak('Simpan riwayat',true))}${br('','Izin AMIN','Pertanyaan dan isi halaman dikirim ke AI di luar negeri',sak('Izin AMIN',true))}<button class="br"><span><b>Unduh dataku</b></span>${I('unduh')}</button><button class="br"><span><b>Kebijakan privasi</b></span>${I('kanan')}</button></div></section>
+<section><div class="kartu"><button class="br merah"><span><b>Hapus akun</b><small>Semua datamu hilang dan tidak bisa dikembalikan</small></span>${I('kanan')}</button></div></section></div></div>`};
+let jam;const toast=x=>{const e=document.querySelector('.toast');e.textContent=x;e.hidden=false;clearTimeout(jam);jam=setTimeout(()=>e.hidden=true,2000)};
+function gambar(){document.body.className=S.lebar;ket_.textContent=ket[S.layar][S.opsi];isi_.innerHTML=V[S.layar]();document.querySelectorAll('[data-g]').forEach(g=>g.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',S[g.dataset.g]==b.dataset.v)))}
+const ket_=document.getElementById('ket'),isi_=document.getElementById('isi');
+document.addEventListener('click',e=>{const b=e.target.closest('button,a');if(!b)return;if(b.tagName=='A')e.preventDefault();const g=b.closest('[data-g]');
+if(g){S[g.dataset.g]=b.dataset.v;gambar()}else if(b.dataset.ke){S.layar=b.dataset.ke;gambar();scrollTo(0,0)}else if(b.id=='p'){const m=document.getElementById('menu');m.hidden=!m.hidden;b.setAttribute('aria-expanded',!m.hidden)}
+else if(b.role=='switch'||b.getAttribute('role')=='switch'){b.setAttribute('aria-checked',b.getAttribute('aria-checked')!='true');toast('Tersimpan')}else if(b.dataset.hapus){b.closest('.br').remove();toast(b.dataset.hapus)}
+else if(b.id=='ok'){const l=[...document.querySelectorAll('.cek input')].every(x=>x.checked);document.querySelector('.salah').hidden=l;if(l)toast('Lanjut ke Beranda')}});
+gambar();
+</script></body></html>
