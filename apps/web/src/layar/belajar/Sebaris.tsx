@@ -18,26 +18,47 @@ export function Sebaris({ isi }: { isi: Potongan[] }) {
   const judulBagian = useContext(JudulBagianKonteks);
   return (
     <>
-      {isi.map((potongan, urutan) => {
-        switch (potongan.jenis) {
-          case 'teks': return <Fragment key={urutan}>{potongan.teks}</Fragment>;
-          case 'tebal': return <b key={urutan}>{potongan.teks}</b>;
-          case 'miring': return <em key={urutan}>{potongan.teks}</em>;
-          case 'istilah': return <Istilah key={urutan} id={potongan.id}>{potongan.teks}</Istilah>;
-          case 'rujukan': return <ChipDalil key={urutan} kode={potongan.kode} />;
-          case 'tautanPelajaran': return <TautanPelajaran key={urutan} slug={potongan.slug} teks={potongan.teks} />;
-          case 'tautanBagian': return (
-            <a key={urutan} className="tautan-bab tautan-bagian-sebaris" href={`#${idBagian(potongan.bagian)}`}
-              onClick={kejadian => { kejadian.preventDefault(); keBagian(idBagian(potongan.bagian)); }}>
-              {potongan.teks ?? (judulBagian.has(potongan.bagian)
-                ? t('belajar.lihat_bagian_judul', { judul: judulBagian.get(potongan.bagian)! })
-                : t('belajar.lihat_bagian_nomor', { nomor: angka(nomorTampil(potongan.bagian)) }))}
-            </a>
-          );
-        }
+      {lekatkanTandaBaca(isi).map(({ potongan, tandaBaca }, urutan) => {
+        const elemen = elemenPotongan(potongan, urutan, judulBagian);
+        return tandaBaca ? <span key={urutan} className="lekat-tanda-baca">{elemen}{tandaBaca}</span> : elemen;
       })}
     </>
   );
+}
+
+// Tautan pelajaran, tautan bagian, dan chip dalil adalah kotak sebaris: peramban boleh memutus baris tepat sesudahnya, sehingga titik penutup
+// kalimat jatuh sendirian di baris baru (T330). Tanda baca di awal teks berikutnya dipindah supaya selalu sebaris dengan kotaknya.
+const BERUPA_KOTAK: ReadonlySet<Potongan['jenis']> = new Set(['tautanPelajaran', 'tautanBagian', 'rujukan']);
+const TANDA_BACA_AWAL = /^[.,;:!?)\]”’"']+/;
+
+function lekatkanTandaBaca(isi: Potongan[]): { potongan: Potongan; tandaBaca: string }[] {
+  const tandaSesudah = (urutan: number): string => {
+    const [kotak, teks] = [isi[urutan], isi[urutan + 1]];
+    return kotak && BERUPA_KOTAK.has(kotak.jenis) && teks?.jenis === 'teks' ? TANDA_BACA_AWAL.exec(teks.teks)?.[0] ?? '' : '';
+  };
+  return isi.map((potongan, urutan) => ({
+    potongan: potongan.jenis === 'teks' ? { ...potongan, teks: potongan.teks.slice(tandaSesudah(urutan - 1).length) } : potongan,
+    tandaBaca: tandaSesudah(urutan),
+  }));
+}
+
+function elemenPotongan(potongan: Potongan, urutan: number, judulBagian: ReadonlyMap<string, string>) {
+  switch (potongan.jenis) {
+    case 'teks': return <Fragment key={urutan}>{potongan.teks}</Fragment>;
+    case 'tebal': return <b key={urutan}>{potongan.teks}</b>;
+    case 'miring': return <em key={urutan}>{potongan.teks}</em>;
+    case 'istilah': return <Istilah key={urutan} id={potongan.id}>{potongan.teks}</Istilah>;
+    case 'rujukan': return <ChipDalil key={urutan} kode={potongan.kode} />;
+    case 'tautanPelajaran': return <TautanPelajaran key={urutan} slug={potongan.slug} teks={potongan.teks} />;
+    case 'tautanBagian': return (
+      <a key={urutan} className="tautan-bab tautan-bagian-sebaris" href={`#${idBagian(potongan.bagian)}`}
+        onClick={kejadian => { kejadian.preventDefault(); keBagian(idBagian(potongan.bagian)); }}>
+        {potongan.teks ?? (judulBagian.has(potongan.bagian)
+          ? t('belajar.lihat_bagian_judul', { judul: judulBagian.get(potongan.bagian)! })
+          : t('belajar.lihat_bagian_nomor', { nomor: angka(nomorTampil(potongan.bagian)) }))}
+      </a>
+    );
+  }
 }
 
 /** Pelajaran yang belum terbit tetap ditampilkan sebagai teks biasa (judul dari slug), bukan tautan mati. */

@@ -5,6 +5,7 @@ import { daftarPelajaran } from '../konten/sumber';
 import { hitungHarapan } from '../layar/belajar/contoh';
 import { Belajar } from '../layar/belajar/Belajar';
 import { Materi } from '../layar/belajar/Materi';
+import { Sebaris } from '../layar/belajar/Sebaris';
 import { bacaPelajaranSelesai } from '../progres';
 
 const semuaContoh = daftarPelajaran().flatMap(pelajaran => pelajaran.blok.flatMap((blok, urutan) =>
@@ -15,6 +16,17 @@ describe('contoh kasus di materi = hasil engine', () => {
 
   it.each(semuaContoh)('%s', (_nama, contoh) => {
     expect(hitungHarapan(contoh)).toEqual({ ok: true, harapan: contoh.harapan });
+  });
+});
+
+describe('tanda baca sesudah kotak sebaris (T330)', () => {
+  it('titik penutup melekat pada tautan pelajaran, isi kalimat tidak berubah', () => {
+    const { container } = render(<p><Sebaris isi={[
+      { jenis: 'teks', teks: 'Dibahas dalam ' }, { jenis: 'tautanPelajaran', slug: '1-2-harta-dibereskan-dulu', teks: 'harta' }, { jenis: 'teks', teks: '). Lalu ' },
+      { jenis: 'rujukan', kode: 'R01-8' }, { jenis: 'teks', teks: ' lanjut.' },
+    ]} /></p>);
+    expect([...container.querySelectorAll('.lekat-tanda-baca')].map(satu => satu.textContent)).toEqual(['harta).']);
+    expect(container.textContent).toMatch(/^Dibahas dalam harta\)\. Lalu .+ lanjut\.$/);
   });
 });
 

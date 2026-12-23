@@ -116,6 +116,9 @@ summary.judul-modul-sidebar:focus-visible{outline:3px solid var(--focus);outline
 .meta-materi{display:flex;align-items:center;gap:6px;margin:4px 0 0;font-size:14px;color:rgba(255,255,255,.82)}
 .singgung{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:14px;color:var(--ink-muted)}
 .tautan-bab{display:inline-flex;align-items:center;gap:5px;padding:1px 10px;border-radius:var(--radius-pill);background:var(--surface-sunken);color:var(--ink);font-size:14px;font-weight:600;text-decoration:none;vertical-align:baseline;max-width:100%}
+.lekat-tanda-baca{white-space:nowrap}
+.lekat-tanda-baca>*{white-space:normal}
+.lekat-tanda-baca>.tautan-bab{box-sizing:border-box;max-width:calc(100% - 1ch)}  /* sisakan tempat untuk titiknya (T330) */
 a.tautan-bab:hover{background:var(--outline)}
 a.tautan-bab:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
 .tautan-bab .nomor-bab{color:var(--ink-muted);font-variant-numeric:tabular-nums}

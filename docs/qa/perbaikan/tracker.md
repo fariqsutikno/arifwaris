@@ -1091,7 +1091,8 @@ Format baris selesai: `- [x] Txxx ... — commit abc1234 · cek: #/rute langkah 
 - [x] T329 Cek browser 390 dan 1280 px (chromium headless, build produksi, tanpa akun)
   Lulus: menggulir tidak menandai pelajaran, 'Berikutnya' menandai; Periksa tiga kali dengan isian sama = satu percobaan; keterangan nama tampil di dialog tambah kerabat dan tambah orang; 'Intinya' empat butir; H-17 bisa diisi dan dinilai benar.
   Rusak dan diperbaiki: (1) semua dialog berlatar (.konfirmasi, .modal-latar) kehilangan posisi melayang sejak d1b8bb09 dan tampil di dasar halaman, kini dijaga tes; (2) 'Berikutnya' putih di atas hijau muda sejak ac126883; (3) kolom nama tabel soal di HP menyusut jadi satu huruf per baris sejak a142931c; (4) toast kosong terlihat sebagai titik hitam di dasar layar.
-- [ ] T330 Titik sendirian tampil di atas 'Terkait:' pada bagian akhir pelajaran 1.1 (sisa kalimat yang isinya diubah menjadi kartu tautan).
+- [x] T330 Titik penutup kalimat tidak lagi jatuh sendirian sesudah tautan pelajaran, tautan bagian, atau chip Dalil
+  Sebab: kotak sebaris boleh diputus baris tepat sesudahnya; bukan salah tulis materi. Perbaikan di `Sebaris.tsx`, jadi berlaku di semua pelajaran, FAQ, dan pembahasan kuis. Diukur di Chromium pada semua pelajaran: 390 px 172 dari 374 tempat → 0; 1280 px 39 → 0. Tes di materi.test.tsx.
 
 
 ### Penggabungan main dan sisa terakhir (2026-12-23)
