@@ -51,3 +51,4 @@ Mockup: `mockup-revamp-lab-belajar.html`. Diperiksa di 390, 821, dan 1280 px. Ap
 - Lab Hitung A, Belajar A, Beranda A.
 - Tabel: gaya B (ala kitab), ditambah ikon tiap ahli waris dan dua tampilan: simpel dan lengkap. Batang (C) tetap ada sebagai bagian tersendiri, **bukan** pengganti tabel. Rincian dibahas lewat `mockup-tabel-faraidh.html`.
 - Tentang: dibahas lebih rinci sesudah tabel.
+- Penanda orang di tabel dan batang: huruf L/P kecil (22 px), sama dengan mockup isian ahli waris; bukan sosok, bukan huruf awal nama. Warna = jenis kelamin.
