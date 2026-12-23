@@ -390,7 +390,8 @@ Format baris selesai: `- [x] Txxx ... — commit abc1234 · cek: #/rute langkah 
   Keputusan: Simulasi butuh pohon interaktif-ringan dengan panah penghalang dan kalimat baru; Pohon.tsx dilarang disentuh (bentrok jurnal). Usul default: tunda sampai jurnal digabung; kata baku "terhalang" di Simulasi dan legenda.
 - [x] T103a Laci 'Daftar materi' (BLJ-038)
   Selesai: 64897aaf · laci terbuka = role dialog + aria-modal, gulir latar terkunci, fokus kembali ke tombol 'Daftar materi' setelah Esc/tirai/tutup · cek: 390 px #/belajar/1-1-apa-itu-faraidh → Daftar materi → Esc: fokus di tombol pemicu. Belum: Back dari laci terbuka (butuh entri riwayat; akan ikut komponen Dialog GAY-052..060) dan jebakan Tab.
-- [~] T103b 🧠 Pecah kalimat >25 kata di 62 paragraf berkas pelajaran sumber (BLJ-039)
+- [x] T103b 🧠 Pecah kalimat >25 kata di 62 paragraf berkas pelajaran sumber (BLJ-039)
+  Selesai: 4902ad66 · kalimat panjang dipecah tanpa mengubah hukum dan angka; yang tersisa hanya teks ayat dan arti, serta blok video yang tidak dirender. Perlu tinjauan pemilik dan materi:impor.
   Keputusan: Disetujui pemilik 2026-12-17. Dicek terhadap konten/materi di main (rombakan interaktif): temuan masih berlaku (kalimat >25 kata 33 vs 33, 5-1 ±3.380 kata, 'Bu Aminah' 6-3 dan 8-1 masih ada). Ditunda pemilik: materi dirombak oleh pemilik/GPT.
   Keputusan: Menulis ulang prosa 2-1, 2-3, 3-1, 3-3, 3-4, 4-2, 6-2, 11-4 bisa menggeser makna hukum; belum disentuh. Usul: dikerjakan per pelajaran oleh Opus/GPT dengan diff ditinjau pemilik. Setuju?
 - [x] T104a Tooltip istilah di pelajaran sumber (BLJ-041)
