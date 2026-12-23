@@ -225,8 +225,8 @@ export function JudulBernama({ label, minta, nilai, saatIsi, children }: { label
   return (
     <div className="judul-bernama">
       {mengetik
-        ? <input autoFocus maxLength={BATAS_NAMA_HURUF} value={nilai} aria-label={label} placeholder={label} onChange={e => saatIsi(e.target.value)} onBlur={() => setMengetik(false)}
-          onKeyDown={e => { if (e.key === 'Enter' || e.key === 'Escape') setMengetik(false); }} />
+        ? <><input autoFocus maxLength={BATAS_NAMA_HURUF} value={nilai} aria-label={label} placeholder={label} onChange={e => saatIsi(e.target.value)} onBlur={() => setMengetik(false)}
+          onKeyDown={e => { if (e.key === 'Enter' || e.key === 'Escape') setMengetik(false); }} /><div className="judul mengetik">{children}</div></>
         : <><div className="judul">{children}</div>
           <button type="button" className={minta ? 'beri-nama minta' : 'beri-nama'} aria-label={`${ajakan}: ${label.replace(/^Nama /, '')}`} onClick={() => setMengetik(true)}><Ikon nama="pensil" ukuran={14} />{nilai ? <span className="hanya-pembaca">{ajakan}</span> : ajakan}</button></>}
     </div>
@@ -238,14 +238,16 @@ export const Sebutan = ({ teks }: { teks: string }) => <>{teks.split(/(ke-\d+|la
 
 const JudulOrang = ({ judul, asal }: P.Tampilan) => <span className="judul"><b><Sebutan teks={judul} /></b>{asal && <span className="peran"><Sebutan teks={asal} /></span>}</span>;
 const Keadaan = ({ jenis, keadaan }: Pick<P.Tampilan, 'jenis' | 'keadaan'>) => <span className={`keadaan-orang k-${jenis}`}>{keadaan}</span>;
-/** Satu orang satu baris: lambang, nama dan hubungannya, lalu keadaan rata kanan. */
+/** Satu orang satu pil: lambang, nama dan hubungannya, lalu keadaannya. */
 export const DaftarRingkas = ({ orang }: { orang: P.Tampilan[] }) => <ul className="daftar-ringkas">{orang.map((satu, nomor) => <li key={nomor}>
   <i className={`lambang ${satu.kelamin}`} role="img" aria-label={satu.kelamin === 'L' ? 'laki-laki' : 'perempuan'}>{satu.kelamin}</i><JudulOrang {...satu} /><Keadaan {...satu} /></li>)}</ul>;
 
-export const BarisRingkas = ({ judul, isi, saatUbah, tingkat = 0 }: { judul: string; isi: ReactNode; saatUbah: () => void; tingkat?: number }) => (
+/** `label` = pertanyaannya dalam satu-dua kata; `judul` = kalimat lengkapnya, dibacakan di tombol Ubah. */
+export const BarisRingkas = ({ label, judul, isi, saatUbah, tingkat = 0 }: { label: string; judul: string; isi: ReactNode; saatUbah: () => void; tingkat?: number }) => (
   <li className={tingkat ? 'terjawab susulan' : 'terjawab'} style={{ '--tingkat': tingkat } as CSSProperties}>
     <span className="cek"><Ikon nama="benar" ukuran={14} /></span>
-    <div className="isi"><span>{judul}</span>{typeof isi === 'string' ? <b>{isi}</b> : isi}</div>
+    <span className="label-jawab"><Sebutan teks={label} /></span>
+    <div className="jawaban">{typeof isi === 'string' ? <span className="pil"><Sebutan teks={isi} /></span> : isi}</div>
     <button type="button" className="aksi-teks" aria-label={`Ubah jawaban: ${judul}`} onClick={saatUbah}><Ikon nama="pensil" ukuran={15} />Ubah</button>
   </li>
 );

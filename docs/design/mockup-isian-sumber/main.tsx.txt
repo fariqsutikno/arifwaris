@@ -152,7 +152,7 @@ function Mockup() {
                     {satu.daftar.map(p => p === aktif
                       ? <li key={p.id} className={`terbuka${inden(p).susulan}`} style={inden(p).style}><PertanyaanTerbuka key={p.id} baru={baru[p.id]} isian={isian} ubah={ubah} p={p} tandai={tandai} disorot={disorot} saatLanjut={lanjut}
                         labelLanjut={!berikut ? 'Selesai' : satu.daftar.includes(berikut) ? 'Lanjut' : `Lanjut: keluarga ${P.nama(kasus, kartu.find(k => k.daftar.includes(berikut))!.milik)}`} /></li>
-                      : p.kurang === null ? <BarisRingkas key={p.id} judul={p.teks} isi={p.rincian?.length ? <DaftarRingkas orang={p.rincian} /> : p.ringkas} tingkat={p.tambahan?.tingkat ?? 0} saatUbah={() => { setDibuka(p.id); setTandai(false); setDisorot(null); keTanya(); }} />
+                      : p.kurang === null ? <BarisRingkas key={p.id} label={p.pendek} judul={p.teks} isi={p.rincian?.length ? <DaftarRingkas orang={p.rincian} /> : p.ringkas} tingkat={p.tambahan?.tingkat ?? 0} saatUbah={() => { setDibuka(p.id); setTandai(false); setDisorot(null); keTanya(); }} />
                         : <li key={p.id} className={`belum${inden(p).susulan}`} style={inden(p).style}><span className="titik" />{p.teks}</li>)}
                   </ul>
                 </section>

@@ -333,17 +333,18 @@ function susun(isian: Isian): Kartu[] {
       const peran = (satu: IdOrang) => sebutTetap(kasus, milik, slot.find(k => orangDenganKunci(kasus, milik, k)[0] === satu)!);
       tambah({ id, milik, bentuk: 'tetap', teks: teks(slot), ...(keterangan ? { keterangan } : {}), rincian: isi.map(satu => tampilkan(kasus, satu, peran(satu))), pendek, orang: isi, kunci: slot, kurang, ringkas: isi.map(satu => `${orang[satu]!.nama || peran(satu)} ${RINGKAS_TETAP[keadaanOrang(kasus, satu)] ?? ''}`.trim()).join(', ') });
     };
-    const tanyaPilih = (p: Pick<Pertanyaan, 'id' | 'teks' | 'pendek' | 'pilihan'> & { bentuk?: Bentuk; kurang?: string }) => {
-      const nilai = jawab[p.id];
-      tambah({ bentuk: 'yaTidak', ...p, milik, orang: [], kunci: [], kurang: nilai ? null : p.kurang ?? BELUM_YA_TIDAK, ringkas: p.pilihan!.find(([v]) => v === nilai)?.[1] ?? '' });
+    const tanyaPilih = (p: Pick<Pertanyaan, 'id' | 'teks' | 'pendek' | 'pilihan'> & { bentuk?: Bentuk; kurang?: string; singkat?: Record<string, string> }) => {
+      const { singkat, ...sisa } = p;
+      const nilai = jawab[p.id] as string | undefined;
+      tambah({ bentuk: 'yaTidak', ...sisa, milik, orang: [], kunci: [], kurang: nilai ? null : p.kurang ?? BELUM_YA_TIDAK, ringkas: singkat?.[nilai ?? ''] ?? p.pilihan!.find(([v]) => v === nilai)?.[1] ?? '' });
     };
-    const tanyaCentang = (p: Pick<Pertanyaan, 'id' | 'teks' | 'pendek' | 'pilihan' | 'keterangan'> & { calon: IdOrang[]; buka: string }) => {
-      const { buka, ...sisa } = p;
+    const tanyaCentang = (p: Pick<Pertanyaan, 'id' | 'teks' | 'pendek' | 'pilihan' | 'keterangan'> & { calon: IdOrang[]; buka: string; singkat?: string; awalan?: string }) => {
+      const { buka, singkat: _singkat, awalan: _awalan, ...sisa } = p;
       const dipilih = (jawab[`${p.id}!siapa`] as IdOrang[] | undefined ?? []).filter(id => p.calon.includes(id));
       const nilai = jawab[p.id];
       const kurang = !nilai ? `Belum dijawab. Pilih ${p.pilihan!.map(([, label]) => `"${label}"`).join(' atau ')}.`
         : nilai === buka && !dipilih.length ? `Centang minimal satu orang, atau pilih "${p.pilihan!.find(([v]) => v !== buka)![1]}" kalau memang tidak ada.` : null;
-      tambah({ ...sisa, milik, bentuk: 'centang', orang: [], kunci: [], kurang, ringkas: nilai === buka ? dipilih.map(id => kapital(nama(kasus, id))).join(', ') : p.pilihan!.find(([v]) => v === nilai)?.[1] ?? '' });
+      tambah({ ...sisa, milik, bentuk: 'centang', orang: [], kunci: [], kurang, ringkas: nilai === buka ? `${p.awalan ?? ''}${dipilih.map(id => kapital(nama(kasus, id))).join(', ')}` : p.singkat ?? p.pilihan!.find(([v]) => v === nilai)?.[1] ?? '' });
     };
 
     // Urutan wafat hanya ditanya bila ada dua orang yang wafat sesudah almarhum pertama.
@@ -351,7 +352,7 @@ function susun(isian: Isian): Kartu[] {
       const sebelumnya = almarhum[urutan - 1]!;
       const pasangan = [sebelumnya, milik].sort();
       tanyaPilih({ id: `urutan:${pasangan.join(':')}`, bentuk: 'pilih', pendek: 'Urutan wafat', teks: `Siapa yang wafat lebih dulu, ${nama(kasus, sebelumnya)} atau ${M}?`,
-        pilihan: pasangan.map(id => [id, kapital(nama(kasus, id))]), kurang: 'Belum dijawab. Pilih yang wafat lebih dulu, karena yang wafat belakangan bisa mewarisi yang lebih dulu.' });
+        pilihan: pasangan.map(id => [id, kapital(nama(kasus, id))]), singkat: Object.fromEntries(pasangan.map(id => [id, `${kapital(nama(kasus, id))} lebih dulu`])), kurang: 'Belum dijawab. Pilih yang wafat lebih dulu, karena yang wafat belakangan bisa mewarisi yang lebih dulu.' });
     }
 
     // Pasangan: orang yang sudah tercatat ditanya namanya, bukan ditanya dari nol.
@@ -362,8 +363,8 @@ function susun(isian: Isian): Kartu[] {
     const masihBisaMenikah = berlaku.length < batasJumlah(laki ? 'ISTRI' : 'SUAMI')!;
     const calon = orangTuaBersama.filter(id => jawab[`nikah:${milik}:${id}`] || (masihBisaMenikah && !pasanganDari(kasus, milik).includes(id)));
     for (const id of calon) {
-      tanyaPilih({ id: `nikah:${milik}:${id}`, pendek: laki ? 'Istri' : 'Suami', teks: `Waktu ${M} wafat, apakah ${nama(kasus, id)} masih ${laki ? 'istrinya' : 'suaminya'}?`,
-        pilihan: [['ya', 'Ya'], ['tidak', 'Tidak, sudah bercerai']] });
+      tanyaPilih({ id: `nikah:${milik}:${id}`, pendek: 'Pernikahan', teks: `Waktu ${M} wafat, apakah ${nama(kasus, id)} masih ${laki ? 'istrinya' : 'suaminya'}?`,
+        pilihan: [['ya', 'Ya'], ['tidak', 'Tidak, sudah bercerai']], singkat: { ya: `${kapital(nama(kasus, id))} masih ${laki ? 'istrinya' : 'suaminya'}`, tidak: `Sudah bercerai dari ${nama(kasus, id)}` } });
     }
     const tercatatMenikah = pasanganDari(kasus, milik).filter(id => tercatat.has(id) && !sudahLewat.has(id));
     const duluMenikah = pasanganDari(kasus, milik).filter(id => sudahLewat.has(id));
@@ -373,7 +374,7 @@ function susun(isian: Isian): Kartu[] {
     const sudahAdaIsinya = pasanganDari(kasus, milik).some(id => !diTempatLain(id));
     if (sudahAdaIsinya || (calonTerjawab && (laki || !berlaku.some(diTempatLain)))) {
       tanyaOrang({
-        id: `pasangan:${milik}`, pendek: laki ? 'Istri' : 'Suami', kunci: [laki ? 'ISTRI' : 'SUAMI'], sebutan: laki ? 'istri' : 'suami', semua: pasanganDari(kasus, milik),
+        id: `pasangan:${milik}`, pendek: `${laki ? 'Istri' : 'Suami'}${tercatatMenikah.length ? ' lain' : duluMenikah.length ? ' baru' : ''}`, kunci: [laki ? 'ISTRI' : 'SUAMI'], sebutan: laki ? 'istri' : 'suami', semua: pasanganDari(kasus, milik),
         teks: tercatatMenikah.length ? `Apakah ${M} punya istri lain?`
           : duluMenikah.length ? `Sesudah ${gabungNama(kasus, duluMenikah)} wafat, apakah ${M} menikah lagi?`
             : `Waktu wafat, apakah ${M} punya ${laki ? 'istri' : 'suami'}?`,
@@ -407,7 +408,7 @@ function susun(isian: Isian): Kartu[] {
       anakDiketahui.add(dari);
       if (dari !== milik && !semua.length && !perlu(kasus, milik, dari, 'ANAK_LK') && !perlu(kasus, milik, dari, 'ANAK_PR')) return;
       const p = tanyaOrang({
-        id: `anak:${dari}`, pendek: dari === milik ? 'Anak' : `Anak ${D}`, pemilik: dari, kunci: ['ANAK_LK', 'ANAK_PR'], sebutan: 'anak', semua,
+        id: `anak:${dari}`, pendek: `Anak${dari === milik ? '' : ` ${D}`}${lama.length ? ' lain' : ''}`, pemilik: dari, kunci: ['ANAK_LK', 'ANAK_PR'], sebutan: 'anak', semua,
         ...(dari === milik ? {} : { tambahan: { tingkat, sebab: `Karena ${D} ${SEBAB_ANAK_DITANYA[keadaanOrang(kasus, dari)] ?? 'sudah wafat'}` } }),
         teks: lama.length ? `Apakah ${D} punya anak lain?` : `Apakah ${D} punya anak?`,
         keterangan: lama.length ? sudahTercatat(kasus, lama) : dari === milik ? 'Anak kandung, termasuk yang sudah wafat.' : 'Anaknya bisa ikut mewarisi.',
@@ -481,7 +482,7 @@ function susun(isian: Isian): Kartu[] {
       const agama = keluarga.filter(id => !ditanyaAgama.has(id));
       agama.forEach(id => ditanyaAgama.add(id));
       if (agama.length) {
-        tanyaCentang({ id: `agama:${milik}`, pendek: 'Agama', calon: agama, buka: 'tidak', pilihan: [['ya', 'Ya, semuanya'], ['tidak', 'Tidak semuanya']],
+        tanyaCentang({ id: `agama:${milik}`, pendek: 'Agama', calon: agama, buka: 'tidak', singkat: 'Semuanya Islam', awalan: 'Bukan Islam: ', pilihan: [['ya', 'Ya, semuanya'], ['tidak', 'Tidak semuanya']],
           teks: urutan === 0 ? `Apakah semua keluarga ${M} beragama Islam?` : `Apakah ${gabungNama(kasus, agama) === 'yang sudah tercatat' ? `keluarga ${M}` : gabungNama(kasus, agama)} beragama Islam?` });
       }
       if (keluarga.length) {
