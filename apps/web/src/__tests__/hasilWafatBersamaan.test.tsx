@@ -9,6 +9,9 @@ import { ringkas } from '../hasil/ringkasan';
 import { susunTeksRingkasan } from '../hasil/ringkasanTeks';
 import { kasusBaru, type Kasus } from '../kasus';
 import { Hasil } from '../layar/Hasil';
+import { daftarBabDari } from '../layar/Penjelasan';
+import { lengkapiPenerimaMunasakhat } from '../hasil/penerimaMunasakhat';
+import { keTeksBiasa } from '@waris/explain';
 
 afterEach(cleanup);
 
@@ -114,7 +117,8 @@ describe('Hasil: wafat bersamaan', () => {
 
     const ringkasan = ringkas(kasus, jalankan(kasus));
     expect(ringkasan.daftarSisaKeluar.map(({ id, nominal, keterangan }) => ({ id, nominal, keterangan }))).toEqual([
-      { id: 'sisaKeluar:H', nominal: 3000n, keterangan: ' · dari H' }, { id: 'sisaKeluar:S', nominal: 1800n, keterangan: ' · dari S' }]);
+      { id: 'sisaKeluar:H', nominal: 3000n, keterangan: 'Untuk dzawil arham bila ada; bila tidak, ke baitul mal · dari H' },
+      { id: 'sisaKeluar:S', nominal: 1800n, keterangan: 'Untuk dzawil arham bila ada; bila tidak, ke baitul mal · dari S' }]);
     expect(ringkasan.sisaPembulatan).toBe(1n);
 
     tampilkan(kasus);
@@ -144,7 +148,7 @@ describe('Hasil: tilad–tharif [HNB] di tengah rantai [R13-19]', () => {
   it('MG3: mas\'alah C 64 memuat bagian lewat B (tharif)', () => {
     tampilkan(mg3());
     const urutan = screen.getByRole('region', { name: 'Urutan pembagian' });
-    fireEvent.click(within(urutan).getByRole('button', { name: /^3\. C/ }));
+    fireEvent.click(within(urutan).getByRole('button', { name: /^C \(/ }));
     expect(within(urutan).getByRole('row', { name: /WB/ }).textContent).toMatch(/lewat bagian B.*Rp 112/);
     expect(within(urutan).getByRole('row', { name: /SB/ }).textContent).toMatch(/lewat bagian B.*Rp 787/);
     expect(within(urutan).getByRole('row', { name: /DC/ }).textContent).toMatch(/Rp 1\.200/);
@@ -157,6 +161,61 @@ describe('Hasil: tilad–tharif [HNB] di tengah rantai [R13-19]', () => {
       fireEvent.click(screen.getByRole('button', { name: /Dari 1 sampai selesai/ }));
       expect(screen.getByRole('dialog', { name: 'Langkah demi langkah' })).toBeTruthy();
     });
+});
+
+describe('Hasil: urutan dan penjelasan sekelompok [R13-10]', () => {
+  it.each([['MG1', () => bernama(kasusMG1())], ['MG3', mg3]] as const)('%s: rute memberi B dan C satu nomor, tanpa panah', (_, kasus) => {
+    tampilkan(kasus());
+    const rute = screen.getByRole('region', { name: 'Urutan pembagian' }).querySelector('.rute-munasakhat')!.textContent;
+    expect(rute).toMatch(/^1\. .+→2\. B.+ dan C/);
+    expect(rute).not.toMatch(/3\./);
+  });
+
+  it('MG1: modal C tidak bilang "berurutan", tiap baris menyebut mas\'alahnya', () => {
+    const kasus = bernama(kasusMG1());
+    const teks = daftarBabDari(kasus, jalankan(kasus)).flatMap(({ bab }) => bab.daftarBaris.map(keTeksBiasa)).join(' ');
+    expect(teks).not.toMatch(/berurutan seperti itu/);
+    tampilkan(kasus);
+    fireEvent.click(within(screen.getByRole('region', { name: 'Siapa dapat berapa?' })).getByRole('button', { name: /WC/ }));
+    const butir = within(screen.getByRole('dialog')).getAllByRole('listitem').map(satu => satu.textContent ?? '');
+    expect(butir.some(satu => /^Bagian .*C.* diteruskan:/.test(satu))).toBe(true);
+  });
+
+  it('MG3: "terhalang" di modal C disebut pada mas\'alah tilad B [R13-19]', () => {
+    tampilkan(mg3());
+    fireEvent.click(within(screen.getByRole('region', { name: /sebelum dibagi/i })).getByRole('button', { name: /C \(/ }));
+    const halang = within(screen.getByRole('dialog')).getAllByRole('listitem').map(satu => satu.textContent ?? '').filter(satu => /terhalang/i.test(satu));
+    expect(halang.length).toBeGreaterThan(0);
+    for (const satu of halang) expect(satu).toMatch(/mas'alah tilad/);
+  });
+
+  it('MG3: peran lain tiap penerima tidak terulang', () => {
+    const kasus = mg3();
+    const tampil = jalankan(kasus);
+    if (tampil.jenis !== 'munasakhat' || tampil.hasil.status !== 'OK') throw new Error('bukan munasakhat OK');
+    for (const { nama } of lengkapiPenerimaMunasakhat(ringkas(kasus, tampil), kasus.graf, tampil.hasil).penerima) {
+      const peran = nama.match(/\((juga [^)]*)\)$/)?.[1]?.split('; ') ?? [];
+      expect(new Set(peran).size).toBe(peran.length);
+    }
+  });
+});
+
+describe('teks bagikan: jumlahnya genap [R09-9]', () => {
+  const rupiahBaris = (teks: string) => teks.split('\n').filter(baris => /^(•|Ditahan|Sisa pembulatan)/.test(baris))
+    .reduce((jumlah, baris) => jumlah + Number(baris.match(/Rp ([\d.]+)$/)![1]!.replaceAll('.', '')), 0);
+  it.each([['gharqa', () => duaSaudaraBeristri(), 6401], ['MG1', () => kasusMG1(), 4800]] as const)('%s', (_, kasus, total) => {
+    const teks = susunTeksRingkasan(ringkas(kasus(), jalankan(kasus())), kasus(), { sembunyiNominal: false, bentuk: 'sederhana' });
+    expect(rupiahBaris(teks)).toBe(total);
+  });
+  it('kasus biasa dengan sisa keluar: sisa jadi baris sendiri', () => {
+    const dasar = duaSaudaraBeristri();
+    const orang = Object.fromEntries(['H', 'I'].map(id => [id, dasar.graf.orang[id]!]));
+    const { gharqa: _, ...tanpaGharqa } = dasar;
+    const biasa: Kasus = { ...tanpaGharqa, graf: { idPewaris: 'H', orang, pernikahan: [dasar.graf.pernikahan[0]!] } };
+    const teks = susunTeksRingkasan(ringkas(biasa, jalankan(biasa)), biasa, { sembunyiNominal: false, bentuk: 'sederhana' });
+    expect(teks).toMatch(/• Sisa: dzawil arham \/ baitul mal: 3\/4 = Rp 3\.000/);
+    expect(rupiahBaris(teks)).toBe(4001);
+  });
 });
 
 describe('Hasil: keterangan angka yang diperbarui', () => {

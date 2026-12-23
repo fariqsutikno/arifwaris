@@ -50,7 +50,7 @@ export function KartuBabak({ graf, ringkasan, rantai }: Omit<Umum, 'sembunyiNomi
       {rantai.map((langkah, indeks) => (
         <li key={langkah.mayit}>
           <button type="button" onClick={keUrutan}>
-            <small>{t('hasil.munasakhat.kartu_babak', { nomor: angka(String(indeks + 1)) })}</small>
+            <small>{t('hasil.munasakhat.kartu_babak', { nomor: angka(String(langkah.nomor)) })}</small>
             <b>{t('hasil.munasakhat.kartu_babak_wafat', { nama: namaDi(graf, ringkasan, langkah.mayit) })}</b>
           </button>
         </li>
@@ -69,7 +69,7 @@ export function KelompokMeninggal({ graf, ringkasan, rantai, sembunyiNominal, sa
         {meninggal.map((langkah, indeks) => (
           <BarisOrang key={langkah.mayit} redup saatPilih={saatPilih} uang={uangAtau(langkah.nominalMasuk, sembunyiNominal)}
             orang={{ id: langkah.mayit, nama: namaOrang(graf, ringkasan.statusOrang, langkah.mayit), kunci: kunciDari(ringkasan.statusOrang[langkah.mayit]) }}
-            pecahan={t('hasil.munasakhat.dibagi_lagi_di_langkah', { langkah: angka(String(indeks + 2)) })} />
+            pecahan={t('hasil.munasakhat.dibagi_lagi_di_langkah', { langkah: angka(String(langkah.nomor)) })} />
         ))}
       </ul>
     </section>
@@ -81,9 +81,9 @@ export function UbinUrutanPembagian({ graf, ringkasan, rantai, kelompok, sembuny
   const [ruteTerbuka, setRuteTerbuka] = useState(rantai.length <= BATAS_RUTE_PENUH);
   const nama = (id: IdOrang) => namaDi(graf, ringkasan, id);
   const langkah = rantai[aktif]!;
-  const tombolRute = (indeks: number) => (
+  const tombolRute = (indeks: number, berNomor: boolean) => (
     <button key={indeks} type="button" aria-pressed={indeks === aktif} onClick={() => setAktif(indeks)}>
-      {angka(`${indeks + 1}. `)}{nama(rantai[indeks]!.mayit)} · {sembunyiNominal ? t('hitung.rp') : formatRupiahRingkas(rantai[indeks]!.nominalMasuk)}
+      {berNomor && angka(`${rantai[indeks]!.nomor}. `)}{nama(rantai[indeks]!.mayit)} · {sembunyiNominal ? t('hitung.rp') : formatRupiahRingkas(rantai[indeks]!.nominalMasuk)}
     </button>
   );
   const rumus = rumusGabungan(graf, rantai);
@@ -93,15 +93,19 @@ export function UbinUrutanPembagian({ graf, ringkasan, rantai, kelompok, sembuny
       <h2 id="judul-urutan">{t('hasil.munasakhat.urutan_pembagian')}</h2>
       <p className="sub-kartu">{t('hasil.munasakhat.urutan_sub')}</p>
       <div className="rute-munasakhat">
-        {indeksTampil.map((indeks, urutan) => (
-          <span key={indeks} className="rute-langkah">
-            {urutan > 0 && <span className="ke" aria-hidden="true">→</span>}
-            {!ruteTerbuka && urutan === 2 && (
-              <><button type="button" className="tautan-aksi" onClick={() => setRuteTerbuka(true)}>{t('hasil.munasakhat.langkah_lain', { jumlah: angka(String(rantai.length - 3)) })}</button><span className="ke" aria-hidden="true">→</span></>
-            )}
-            {tombolRute(indeks)}
-          </span>
-        ))}
+        {indeksTampil.map((indeks, urutan) => {
+          // Anggota kelompok bersebelahan: "B dan C" di bawah satu nomor, tanpa panah [R13-10].
+          const bersama = urutan > 0 && rantai[indeksTampil[urutan - 1]!]!.nomor === rantai[indeks]!.nomor;
+          return (
+            <span key={indeks} className="rute-langkah">
+              {urutan > 0 && <span className="ke" aria-hidden={bersama ? undefined : true}>{bersama ? t('umum.dan') : '→'}</span>}
+              {!ruteTerbuka && urutan === 2 && (
+                <><button type="button" className="tautan-aksi" onClick={() => setRuteTerbuka(true)}>{t('hasil.munasakhat.langkah_lain', { jumlah: angka(String(rantai.length - 3)) })}</button><span className="ke" aria-hidden="true">→</span></>
+              )}
+              {tombolRute(indeks, !bersama)}
+            </span>
+          );
+        })}
       </div>
       {kelompok.map(({ anggota, keterangan }) => <p key={anggota.join()} className="sub-kartu">{KETERANGAN_KELOMPOK[keterangan](gabungNama(anggota.map(nama)))}</p>)}
       <div className="blok-langkah">

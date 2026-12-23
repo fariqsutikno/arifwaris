@@ -3,7 +3,7 @@
 // di sini hanya dirangkai. Jami'ah akhir dicocokkan ke hasil engine; beda = throw (invarian), bukan lanjut diam-diam.
 
 import type { IdOrang, LangkahJejak } from '@waris/engine';
-import { babakRantai, type BabakRantai } from '@waris/explain';
+import { babakRantai, isSekelompok, kelompokWafat, type BabakRantai } from '@waris/explain';
 import { penyebutAkhir } from '../format';
 import type { HasilMunasakhatOk } from '@waris/latihan';
 
@@ -26,6 +26,8 @@ export interface BagianLangkah {
 
 export interface LangkahRantai {
   mayit: IdOrang;
+  /** Nomor langkah yang tampil; anggota yang wafat bersamaan berbagi satu nomor [R13-10]. */
+  nomor: number;
   masalah: bigint;
   /** Rupiah dari harta mayit pertama yang sampai ke mayit ini (mayit pertama: seluruh harta bersih). */
   nominalMasuk: bigint;
@@ -38,7 +40,10 @@ export interface LangkahRantai {
 
 export function rantaiMunasakhat(hasil: HasilMunasakhatOk, hartaBersih: bigint, satuan: bigint): LangkahRantai[] {
   const babakIni = babakRantai(hasil);
-  const langkahKe = new Map(babakIni.map(({ mayit }, indeks) => [mayit, indeks + 1]));
+  const daftarKelompok = kelompokWafat(hasil);
+  let nomor = 0;
+  const nomorDari = babakIni.map(({ mayit }, indeks) => (indeks && isSekelompok(daftarKelompok, babakIni[indeks - 1]!.mayit, mayit) ? nomor : ++nomor));
+  const indeksDari = new Map(babakIni.map(({ mayit }, indeks) => [mayit, indeks]));
   const rupiah = (pembilang: bigint, penyebut: bigint) => hartaBersih * pembilang / penyebut / satuan * satuan;
 
   const rantai = babakIni.map((babak, indeks): LangkahRantai => {
@@ -47,10 +52,10 @@ export function rantaiMunasakhat(hasil: HasilMunasakhatOk, hartaBersih: bigint, 
     // [R12-2] bagian mayit di jami'ah sebelum digabung: saham ÷ (jami'ah sesudah ÷ pengali jami'ah lama).
     const masuk = gabung ? { n: gabung.saham, d: gabung.jamiah / gabung.wafqMasalah } : { n: 1n, d: 1n };
     const daftarBagian = bagian.map((satu): BagianLangkah => {
-      const ke = langkahKe.get(satu.id);
-      return { ...satu, nominal: rupiah(masuk.n * satu.saham, masuk.d * masalah), diteruskanDiLangkah: ke && ke > indeks + 1 ? ke : undefined };
+      const ke = indeksDari.get(satu.id);
+      return { ...satu, nominal: rupiah(masuk.n * satu.saham, masuk.d * masalah), diteruskanDiLangkah: ke !== undefined && ke > indeks ? nomorDari[ke] : undefined };
     });
-    return { mayit, masalah, nominalMasuk: rupiah(masuk.n, masuk.d), dari: [], daftarBagian, gabung };
+    return { mayit, nomor: nomorDari[indeks]!, masalah, nominalMasuk: rupiah(masuk.n, masuk.d), dari: [], daftarBagian, gabung };
   });
   for (const langkah of rantai) {
     langkah.dari = rantai.filter(lain => lain.daftarBagian.some(bagian => bagian.id === langkah.mayit && bagian.diteruskanDiLangkah)).map(lain => lain.mayit);

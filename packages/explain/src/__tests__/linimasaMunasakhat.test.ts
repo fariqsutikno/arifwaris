@@ -1,5 +1,5 @@
 // Linimasa munasakhat: urutan tahap, satu babak tabel per mayit, kotak jami'ah pas, nama lintas mayit.
-import { babakRantai } from '../munasakhat.js';
+import { babakRantai, jelaskanMunasakhat } from '../munasakhat.js';
 import { kotakWakil } from '../linimasa.js';
 import { hitungMunasakhat, KONFIGURASI_BAWAAN, type InputMunasakhat } from '@waris/engine';
 import { grafAnakBersaudara } from '../../../engine/src/__tests__/fixtures/munasakhatGharqa.js';
@@ -77,6 +77,46 @@ describe('tilad–tharif [HNB] di tengah rantai (MG3) [R13-19]', () => {
   it('pembukaan menyebut B sekali', () => {
     const pembukaan = mg3().linimasa.tahap[0]!.langkah[0]!;
     expect(keTeksBiasa(pembukaan.papan).match(/→|dan/g)).toEqual(['→', 'dan']);
+  });
+});
+
+const inputBersaudara = (ruleset: 'syafii' | 'hanbali', keadaan: 'serentak' | 'tidakDiketahui', sesudahnya: string[] = []): InputMunasakhat => ({
+  urutanWafat: [{ anggota: ['B', 'C'], keadaan }, ...sesudahnya], dasar: { graf: grafAnakBersaudara,
+    tirkah: { kotor: 0n, tajhiz: 0n, hutang: 0n, wasiat: 0n }, pembulatan: { satuan: 1n }, konfigurasi: KONFIGURASI_BAWAAN, ruleset, versiKb: 'uji' } });
+const KASUS_KELOMPOK = [['MG1', inputBersaudara('syafii', 'serentak')], ['MG3', inputBersaudara('hanbali', 'tidakDiketahui')],
+  ['MG4', inputBersaudara('syafii', 'serentak', ['DC'])]] as const;
+
+describe('jembatan antar anggota sekelompok [R13-10]', () => {
+  it.each(KASUS_KELOMPOK)('%s: sesudah B tidak ada "juga wafat"/"Berikutnya" untuk C', (_, input) => {
+    const sambungan = linimasaDari(input).linimasa.tahap.filter(tahap => tahap.id === 'menyambung').map(tahap => tahap.langkah.at(-1)!);
+    const keC = sambungan.map(langkah => `${keTeksBiasa(langkah.narasi)} | ${keTeksBiasa(langkah.papan)}`).filter(teks => teks.includes('Sekarang bagian'));
+    expect(keC).toHaveLength(1);
+    expect(keC[0]).not.toMatch(/juga wafat|Berikutnya/);
+  });
+
+  it('wafat berurutan tetap memakai kalimat lama', () => {
+    const { linimasa } = linimasaDari(KASUS_KELOMPOK[2][1]);
+    const teks = linimasa.tahap.filter(tahap => tahap.id === 'menyambung').map(tahap => keTeksBiasa(tahap.langkah.at(-1)!.narasi));
+    expect(teks.filter(satu => /Berikutnya .+ juga wafat/.test(satu))).toHaveLength(1);
+  });
+});
+
+describe('jelaskanMunasakhat dengan kelompok wafat bersamaan', () => {
+  const jelas = (input: InputMunasakhat) => jelaskanMunasakhat(linimasaDari(input).hasil, input.dasar.graf, { kamus: kamusSnapshot }).daftarBagian;
+  const teksBab = (bab: { daftarBaris: Array<Parameters<typeof keTeksBiasa>[0]> }) => bab.daftarBaris.map(keTeksBiasa).join(' ');
+
+  it.each(KASUS_KELOMPOK)('%s: pembukaan tidak bilang "berurutan seperti itu" [R13-10]', (_, input) => {
+    const pembukaan = teksBab(jelas(input)[0]!.daftarBab[0]!);
+    expect(pembukaan).not.toMatch(/berurutan seperti itu/);
+    expect(pembukaan).toMatch(/wafat bersamaan|tidak diketahui/);
+  });
+
+  it('MG3: judul tilad/tharif, penggabungan 16, 64, 128 sekali masing-masing [R13-19]', () => {
+    const bagian = jelas(KASUS_KELOMPOK[1][1]);
+    expect(bagian.slice(1, -1).map(satu => satu.judul)).toEqual(['Pembagian harta almarhum', expect.stringMatching(/\(mas'alah tilad\)$/),
+      expect.stringMatching(/\(mas'alah tilad\)$/), expect.stringMatching(/\(mas'alah tharif\)$/)]);
+    const penggabungan = bagian.flatMap(satu => satu.daftarBab).filter(bab => bab.judul === 'Menggabungkan dengan pembagian sebelumnya');
+    expect(penggabungan.map(bab => teksBab(bab).match(/sekarang (\d+)/)?.[1])).toEqual(['16', '64', '128']);
   });
 });
 

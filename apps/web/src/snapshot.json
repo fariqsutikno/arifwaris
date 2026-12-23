@@ -38096,6 +38096,27 @@
    "id": "Kembali ke mas'alah {mayit}",
    "ar": null,
    "versiTerbit": 873
+  },
+  {
+   "kunci": "narasi.langkah.munasakhat.sambung.jembatan_sekelompok.narasi",
+   "halaman": "narasi",
+   "id": "Sekarang bagian {berikut}.",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "narasi.langkah.munasakhat.sambung.jembatan_sekelompok.papan",
+   "halaman": "narasi",
+   "id": "Bagian {berikut}",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "narasi.munasakhat.pembukaan.wafat_berantai_bersamaan",
+   "halaman": "narasi",
+   "id": "{pewaris} wafat. Sebelum hartanya dibagi, {berikutnya} ikut wafat. Kasus seperti ini disebut {munasakhat}: bagian yang sudah menjadi hak orang yang wafat belakangan diteruskan kepada ahli warisnya.",
+   "ar": null,
+   "versiTerbit": 873
   }
  ]
 }
