@@ -60,3 +60,5 @@ Mockup: `mockup-revamp-lab-belajar.html`. Diperiksa di 390, 821, dan 1280 px. Ap
 - Lanjutan: tabel Lengkap di HP tanpa rupiah dan tanpa keterangan bagian (ada di Simpel dan batang), supaya lega. Belum dikerjakan di aplikasi sebelum mockup disetujui pemilik.
 - Tabel di HP: ringkas kalau muat, kalau tidak bisa digeser ke samping dengan kolom nama tetap; jangan memaksa muat. Teks Tentang ditulis ulang lebih santai; `teks-tentang.md` untuk diparafrase pemilik.
 - 2026-12-24: teks Tentang memakai tulisan pemilik apa adanya (`teks-tentang.md`). Halaman tim berfoto terpisah, 4 pilihan di `mockup-tim.html`, menunggu pilihan pemilik.
+- Koreksi pemilik: tidak ada halaman tim tersendiri. Foto tim masuk di bagian "Siapa di balik LabWaris?" di Tentang; `mockup-tim.html` hanya pembanding 4 susunannya.
+- Ejaan di teks aplikasi menjadi "mazhab" (sebelumnya "madzhab"). Judul kitab seperti Bahr al-Madzhab tetap. Belum diterapkan di aplikasi.

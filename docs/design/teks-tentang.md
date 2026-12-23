@@ -45,7 +45,10 @@ Karena itu, LabWaris tidak menggantikan peran guru, ustaz, ahli faraidh, maupun 
 ### Belum didukung
 - Takharuj (ahli waris mengundurkan diri dari hak waris dengan imbalan).
 - Anak temuan (laqith).
-- Orang yang murtad dan anak hasil li'an.
+- Orang yang murtad.
+- Anak hasil li'an dan anak zina.
+- Wala' (hak waris karena memerdekakan budak).
+- Almarhum yang bukan muslim.
 - Beberapa kondisi khusus lainnya.
 
 ### Penutup
