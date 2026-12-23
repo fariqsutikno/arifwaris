@@ -37655,6 +37655,27 @@
    "id": "Masuk untuk menyimpan XP",
    "ar": null,
    "versiTerbit": 873
+  },
+  {
+   "kunci": "latihan.periksa_pilihan",
+   "halaman": "latihan",
+   "id": "Periksa",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "latihan.tambah_satu_menit",
+   "halaman": "latihan",
+   "id": "Tambah 1 menit",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "latihan.waktu_ditambah",
+   "halaman": "latihan",
+   "id": "Waktu ditambah 1 menit",
+   "ar": null,
+   "versiTerbit": 873
   }
  ]
 }

@@ -57,6 +57,7 @@ describe('halaman belajar', () => {
     const pelajaran = daftarPelajaran().find(isi => isi.blok.some(blok => blok.jenis === 'soal'))!;
     const pertama = render(<Materi slug={pelajaran.slug} />);
     fireEvent.click(within(document.querySelector('fieldset.kartu-kuis') as HTMLElement).getByRole('button', { name: /^A\. / }));
+    fireEvent.click(within(document.querySelector('fieldset.kartu-kuis') as HTMLElement).getByRole('button', { name: 'Periksa' }));
     pertama.unmount();
     render(<Materi slug={pelajaran.slug} />);
     expect(within(document.querySelector('fieldset.kartu-kuis') as HTMLElement).getByRole('status').textContent).toMatch(/Benar|Belum tepat/);
@@ -67,6 +68,8 @@ describe('halaman belajar', () => {
     render(<Materi slug={pelajaran.slug} />);
     const kartu = document.querySelector('fieldset.kartu-kuis') as HTMLElement;
     fireEvent.click(within(kartu).getByRole('button', { name: /^A\. / }));
+    const periksa = within(kartu).queryByRole('button', { name: 'Periksa' });   // jawaban tes sebelumnya bisa sudah dipulihkan
+    if (periksa) fireEvent.click(periksa);
     expect(within(kartu).getByRole('status').textContent).toMatch(/Benar|Belum tepat/);
   });
 

@@ -54,6 +54,7 @@ describe('halaman latihan', () => {
       expect(screen.getByText(`Soal ${indeks + 1} dari ${daftar.length}`)).toBeTruthy();
       const huruf = 'ABCD'[indeks === 0 ? soal.indeksBenar : (soal.indeksBenar + 1) % soal.pilihan.length]!;
       fireEvent.click(screen.getByRole('button', { name: new RegExp(`^${huruf}\\. `) }));
+      fireEvent.click(screen.getByRole('button', { name: 'Periksa' }));
       expect(screen.getByRole('status').textContent).toMatch(indeks === 0 ? /^\s*Benar/ : /Belum tepat/);
       fireEvent.click(screen.getByRole('button', { name: indeks + 1 < daftar.length ? 'Soal berikutnya' : 'Lihat hasil' }));
     });
@@ -104,6 +105,25 @@ describe('halaman latihan', () => {
   });
 });
 
+describe('mode ujian: tambah waktu (LAT-003, WCAG 2.2.1)', () => {
+  it('tautan "Tambah 1 menit" muncul saat sisa ≤ 60 detik dan menunda waktu habis', () => {
+    const daftar = soalPaket('bab-2');
+    vi.useFakeTimers();
+    render(<Latihan paket="bab-2" kasusSekarang={null} saatKerjakan={() => {}} />);
+    fireEvent.click(screen.getByRole('radio', { name: /Mode ujian/ }));
+    fireEvent.click(screen.getByRole('button', { name: 'Mulai kuis' }));
+    const durasiMs = durasiUjian(daftar.length) * 1000;
+    if (durasiMs > 61_000) expect(screen.queryByRole('button', { name: 'Tambah 1 menit' })).toBeNull();
+    act(() => { vi.advanceTimersByTime(durasiMs - 30_000); });
+    fireEvent.click(screen.getByRole('button', { name: 'Tambah 1 menit' }));
+    act(() => { vi.advanceTimersByTime(40_000); });
+    expect(document.querySelector('.skor-besar')).toBeNull();
+    act(() => { vi.advanceTimersByTime(60_000); });
+    vi.useRealTimers();
+    expect(document.querySelector('.skor-besar')).not.toBeNull();
+  });
+});
+
 describe('KartuSoalKuis: penjelasan per pilihan', () => {
   it('pilihan salah yang dijawab langsung dijelaskan, pilihan salah lain bisa dibuka, pilihan benar tidak diulang (sudah di pembahasan)', async () => {
     const { KartuSoalKuis } = await import('../layar/belajar/KartuSoalKuis');
@@ -112,6 +132,7 @@ describe('KartuSoalKuis: penjelasan per pilihan', () => {
     render(<KartuSoalKuis soal={{ ...soal, alasanPilihan }} />);
     const salah = soal.indeksBenar === 0 ? 1 : 0;
     fireEvent.click(screen.getAllByRole('button')[salah]!);
+    fireEvent.click(screen.getByRole('button', { name: 'Periksa' }));
     expect(screen.getByText(`alasan-${salah}`)).toBeTruthy();
     expect(screen.queryByText(`alasan-${soal.indeksBenar}`)).toBeNull();
     const salahLain = soal.pilihan.map((_, i) => i).find(i => i !== salah && i !== soal.indeksBenar);

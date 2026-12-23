@@ -1,5 +1,6 @@
 // Satu soal kuis pilihan ganda berlabel A, B, C, D.
-// mode 'langsung': setelah memilih, benar/salah dan pembahasan langsung tampil.
+// mode 'langsung': pilihan bisa diganti sampai "Periksa" ditekan; baru setelah itu benar/salah dan pembahasan tampil
+// (LAT-004: ketukan tak sengaja di HP tidak langsung menjadi jawaban final).
 // mode 'akhir': pilihan hanya ditandai terpilih dan masih bisa diganti; penilaian ditunda ke halaman hasil.
 
 import { useState, useEffect } from 'react';
@@ -8,6 +9,7 @@ import { ATRIBUT_KARTU_SOAL, useTandaiLayarSoal } from '../../amin/layarSoal';
 import { bacaProgresLatihan, catatLatihan } from '../../progres';
 import { putar } from '../../suara';
 import { Ikon } from '../../ui/Ikon';
+import { Tombol } from '../../ui/komponen';
 import { Sebaris } from './Sebaris';
 import { bahasaArab, t } from '../../terjemah';
 
@@ -35,13 +37,20 @@ interface Props {
 export function KartuSoalKuis({ soal, label = soal.kode, sembunyikanLabel, mode = 'langsung', saatDijawab, dipilihAwal, simpanJawaban, fokusSaatPasang }: Props) {
   const ref = useTandaiLayarSoal<HTMLFieldSetElement>();   // AMIN mati selama ada kartu soal terlihat (spec AMIN 3.1)
   const [dipilih, setDipilih] = useState<number | null>(() => dipilihAwal ?? (simpanJawaban ? jawabanTersimpan(soal) : null));
-  const sudahMenjawab = dipilih !== null;
+  // Jawaban awal (dipulihkan) sudah pernah diperiksa; pilihan baru di mode langsung menunggu "Periksa".
+  const [diperiksa, setDiperiksa] = useState(dipilih !== null);
+  const [mintaPilih, setMintaPilih] = useState(false);
+  const sudahMenjawab = dipilih !== null && (mode === 'akhir' || diperiksa);
   const tampilkanNilai = sudahMenjawab && mode === 'langsung';
   // Pindah soal: fokus ke kartu soal baru, bukan jatuh ke body (LAT-032).
   useEffect(() => { if (fokusSaatPasang) ref.current?.focus(); }, []);
   const benar = dipilih === soal.indeksBenar;
   const pilih = (indeks: number) => {
     setDipilih(indeks);
+    if (mode === 'akhir') kunci(indeks);
+  };
+  const kunci = (indeks: number) => {
+    setDiperiksa(true);
     if (simpanJawaban) catatLatihan('kuis', soal.kode, indeks === soal.indeksBenar, indeks);
     saatDijawab?.(indeks);
     // Mode ujian tidak membocorkan benar/salah; hanya ketukan.
@@ -58,13 +67,20 @@ export function KartuSoalKuis({ soal, label = soal.kode, sembunyikanLabel, mode 
       <div className="pilihan-kuis">
         {soal.pilihan.map((pilihan, indeks) => (
           <button key={indeks} type="button" disabled={sudahMenjawab && mode === 'langsung'} onClick={() => pilih(indeks)} className={kelas(indeks)}
-            aria-pressed={mode === 'akhir' ? indeks === dipilih : undefined}
+            aria-pressed={tampilkanNilai ? undefined : indeks === dipilih}
             aria-label={`${hurufPilihan(indeks)}. ${pilihan.map(potongan => ('teks' in potongan ? potongan.teks : '')).join('')}`}>
             <span className="huruf-pilihan" aria-hidden="true">{hurufPilihan(indeks)}</span>
             <span><Sebaris isi={pilihan} /></span>
           </button>
         ))}
       </div>
+      {mode === 'langsung' && !diperiksa && (
+        <div className="aksi-pembahasan">
+          <Tombol varian="primary" kecil onClick={() => (dipilih === null ? setMintaPilih(true) : kunci(dipilih))}
+            aria-disabled={dipilih === null}>{t('latihan.periksa_pilihan')}</Tombol>
+          {mintaPilih && dipilih === null && <span className="keterangan" role="status">{t('latihan.pilih_jawaban_dulu')}</span>}
+        </div>
+      )}
       {tampilkanNilai && (
         <div className={benar ? 'hasil-tebak benar' : 'hasil-tebak salah'} role="status">
           <b><Ikon nama={benar ? 'benar' : 'salah'} ukuran={18} /> {benar ? t('latihan.benar') : t('latihan.belum_tepat_jawabannya_huruf', { huruf: hurufPilihan(soal.indeksBenar) })}</b>
@@ -74,7 +90,7 @@ export function KartuSoalKuis({ soal, label = soal.kode, sembunyikanLabel, mode 
       )}
       {sudahMenjawab && !saatDijawab && (
         <div className="aksi-pembahasan">
-          <button type="button" className="tautan-aksi" onClick={() => setDipilih(null)}>{t('latihan.coba_lagi')}</button>
+          <button type="button" className="tautan-aksi" onClick={() => { setDipilih(null); setDiperiksa(false); }}>{t('latihan.coba_lagi')}</button>
         </div>
       )}
     </fieldset>

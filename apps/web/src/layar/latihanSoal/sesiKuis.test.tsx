@@ -11,7 +11,10 @@ const mulai = () => {
   fireEvent.click(screen.getByRole('radio', { name: /Mode latihan/ }));
   fireEvent.click(screen.getByRole('button', { name: 'Mulai kuis' }));
 };
-const jawab = (huruf: string) => fireEvent.click(screen.getByRole('button', { name: new RegExp(`^${huruf}\\. `) }));
+const jawab = (huruf: string) => {
+  fireEvent.click(screen.getByRole('button', { name: new RegExp(`^${huruf}\\. `) }));
+  fireEvent.click(screen.getByRole('button', { name: 'Periksa' }));
+};
 
 describe('sesi kuis: tertunda dan selesai di perangkat', () => {
   it('bab KB utuh = kuis bab dengan modul terkunci; paket lain tanpa', () => {

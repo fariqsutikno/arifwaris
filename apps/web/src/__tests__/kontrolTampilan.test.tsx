@@ -60,11 +60,13 @@ describe('KartuSoalKuis: suara di Belajar', () => {
     const soal = daftarSoalKuis()[0]!;
     const { unmount } = render(<KartuSoalKuis soal={soal} />);
     fireEvent.click(screen.getAllByRole('button')[soal.indeksBenar]!);
+    fireEvent.click(screen.getByRole('button', { name: 'Periksa' }));
     expect(osilator).toBe(2);
     unmount();
     osilator = 0;
     render(<KartuSoalKuis soal={soal} />);
     fireEvent.click(screen.getAllByRole('button')[soal.indeksBenar === 0 ? 1 : 0]!);
+    fireEvent.click(screen.getByRole('button', { name: 'Periksa' }));
     expect(osilator).toBe(2);
   });
   it('suara dimatikan pengguna: diam', () => {
@@ -72,6 +74,7 @@ describe('KartuSoalKuis: suara di Belajar', () => {
     const soal = daftarSoalKuis()[0]!;
     render(<KartuSoalKuis soal={soal} />);
     fireEvent.click(screen.getAllByRole('button')[soal.indeksBenar]!);
+    fireEvent.click(screen.getByRole('button', { name: 'Periksa' }));
     expect(osilator).toBe(0);
   });
 });

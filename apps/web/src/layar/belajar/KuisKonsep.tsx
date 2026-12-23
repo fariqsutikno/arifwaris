@@ -52,6 +52,10 @@ const jamDigital = (detik: number) => angka(`${Math.floor(detik / 60)}:${String(
 const DETIK_PERINGATAN = 30;
 /** Pembaca layar hanya diberi tahu saat waktu melewati ambang ini, bukan tiap detik (WCAG 4.1.3). */
 const AMBANG_PENGUMUMAN_DETIK = [60, 30, 10];
+/** WCAG 2.2.1 (Timing Adjustable): sebelum waktu habis pengguna bisa memperpanjang dengan satu aksi, paling sedikit 10 kali.
+ * Tautan muncul sejak ambang pengumuman pertama (60 detik), lebih dari 20 detik yang diminta WCAG. */
+const TAMBAHAN_WAKTU_MS = 60_000;
+const BATAS_TAMBAH_WAKTU = 10;
 
 /** Fisher–Yates; urutan acak hanya di UI, bukan di engine. */
 function kocok(daftar: readonly SoalKuis[], acak: () => number): SoalKuis[] {
@@ -119,6 +123,8 @@ export function SesiKuis({ paket, lanjut = false }: { paket: string; lanjut?: bo
   const judul = judulPaket(paket);
   // Mode ujian yang dilanjutkan mendapat waktu penuh lagi (USULAN: sisa waktu tidak disimpan).
   const [batasWaktu, setBatasWaktu] = useState<number | null>(() => (pulih?.sesi.mode === 'akhir' ? Date.now() + durasiUjian(pulih.soal.length) * 1000 : null));
+  const [kaliTambah, setKaliTambah] = useState(0);
+  useEffect(() => setKaliTambah(0), [idSesi, ulangiSalah]);
   const saatWaktuHabis = useRef<() => void>(() => {});
   const sisaDetik = useHitungMundur(tahap === 'mengerjakan' ? batasWaktu : null, () => saatWaktuHabis.current());
 
@@ -170,7 +176,13 @@ export function SesiKuis({ paket, lanjut = false }: { paket: string; lanjut?: bo
       <span className={sisaDetik <= DETIK_PERINGATAN ? 'sisa-waktu hampir' : 'sisa-waktu'} role="timer">
         <Ikon nama="jam" ukuran={16} /> {jamDigital(sisaDetik)}
       </span>
-      <span className="sembunyi-visual" aria-live="polite" aria-atomic="true">{ambangTerlewat ? t('latihan.waktu_hampir_habis', { durasi: formatDurasi(ambangTerlewat) }) : ''}</span>
+      <span className="sembunyi-visual" aria-live="polite" aria-atomic="true">{kaliTambah > 0 && sisaDetik > AMBANG_PENGUMUMAN_DETIK[0]! ? t('latihan.waktu_ditambah') : ambangTerlewat ? t('latihan.waktu_hampir_habis', { durasi: formatDurasi(ambangTerlewat) }) : ''}</span>
+      {sisaDetik <= AMBANG_PENGUMUMAN_DETIK[0]! && kaliTambah < BATAS_TAMBAH_WAKTU && (
+        <button type="button" className="tautan-aksi" onClick={() => {
+          setBatasWaktu(batas => (batas === null ? batas : batas + TAMBAHAN_WAKTU_MS));
+          setKaliTambah(kali => kali + 1);
+        }}>{t('latihan.tambah_satu_menit')}</button>
+      )}
     </>
   );
   const kepala = (

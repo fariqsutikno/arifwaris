@@ -18,6 +18,7 @@ describe('hasil sesi kuis', () => {
     daftar.forEach(soal => {
       const salah = 'ABCD'[(soal.indeksBenar + 1) % soal.pilihan.length]!;
       fireEvent.click(screen.getByRole('button', { name: new RegExp(`^${salah}\\. `) }));
+      fireEvent.click(screen.getByRole('button', { name: 'Periksa' }));
       fireEvent.click(screen.getByRole('button', { name: /Soal berikutnya|Lihat hasil/ }));
     });
     expect(screen.getByText(/Nilai terbaikmu: 100% \(Sangat baik\)/)).toBeTruthy();
@@ -33,6 +34,7 @@ describe('ulangi yang salah', () => {
     daftar.forEach(soal => {
       const salah = 'ABCD'[(soal.indeksBenar + 1) % soal.pilihan.length]!;
       fireEvent.click(screen.getByRole('button', { name: new RegExp(`^${salah}\\. `) }));
+      fireEvent.click(screen.getByRole('button', { name: 'Periksa' }));
       fireEvent.click(screen.getByRole('button', { name: /Soal berikutnya|Lihat hasil/ }));
     });
     const rekorSebelum = localStorage.getItem('arif-waris:rekor-paket');
@@ -40,6 +42,7 @@ describe('ulangi yang salah', () => {
     expect(screen.getByText(`Soal 1 dari ${daftar.length}`)).toBeTruthy();
     daftar.forEach(soal => {
       fireEvent.click(screen.getByRole('button', { name: new RegExp(`^${'ABCD'[soal.indeksBenar]}\\. `) }));
+      fireEvent.click(screen.getByRole('button', { name: 'Periksa' }));
       fireEvent.click(screen.getByRole('button', { name: /Soal berikutnya|Lihat hasil/ }));
     });
     expect(screen.getByText(/Nilai terbaik paket tidak berubah/)).toBeTruthy();
