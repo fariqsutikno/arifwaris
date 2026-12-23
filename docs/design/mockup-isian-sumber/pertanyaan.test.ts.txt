@@ -1,5 +1,6 @@
 // Memeriksa janji rancangan dengan ribuan urutan klik acak: tidak pernah buntu, tiap orang punya tempat, tidak ada galat.
 import { expect, test } from 'vitest';
+import { hasilTiapHarta, penerimaHarta } from './hasil';
 import * as P from './pertanyaan';
 
 const acak = (benih: number) => () => { benih = (benih * 1103515245 + 12345) % 2147483648; return benih / 2147483648; };
@@ -8,9 +9,9 @@ function jawabSatu(isian: P.Isian, p: P.Pertanyaan, r: () => number, sederhana: 
   const pilih = <T,>(daftar: readonly T[]) => daftar[Math.floor(r() * daftar.length)]!;
   const keadaan = () => (sederhana ? pilih(['hidup', 'wafat'] as const) : pilih(['hidup', 'hidup', 'wafat', 'wafat', 'belumTahu'] as const));
   for (const id of p.orang) {
-    if (P.kurangOrang(isian, id, p.milik) === null) continue;
-    if (P.kurangOrang(isian, id, p.milik)!.startsWith('Kapan')) return P.aturWaktu(isian, p, id, sederhana || isian.kasus.urutanWafat.length >= 3 ? 'sebelum' : pilih(['sebelum', 'sesudah'] as const));
-    if (P.kurangOrang(isian, id, p.milik)!.startsWith('Apakah')) return P.aturHilang(isian, id, r() < .5);
+    if (P.kurangOrang(isian, id) === null) continue;
+    if (P.kurangOrang(isian, id) === 'waktu') return P.aturWaktu(isian, p, id, sederhana || isian.kasus.urutanWafat.length >= 3 ? 'sebelum' : pilih(['sebelum', 'sesudah'] as const));
+    if (P.kurangOrang(isian, id) === 'kabar') return P.aturHilang(isian, id, r() < .5);
     return P.aturKeadaan(isian, p, id, keadaan());
   }
   if (p.bentuk === 'tetap') return P.aturTetap(isian, p, p.kunci.find(k => p.kurang!.startsWith(P.sebutTetap(isian.kasus, p.milik, k)))!, keadaan());
@@ -52,3 +53,109 @@ test.each([['L', true], ['P', true], ['L', false], ['P', false]] as const)('pewa
   }
   console.log(kelamin, sederhana, 'urutan diuji:', diuji, 'hitung terlama ms:', Math.round(terlama));
 }, 100000);
+
+const kePertanyaan = (isian: P.Isian, id: string) => P.daftarKartu(isian).flatMap(k => k.daftar).find(p => p.id === id)!;
+const isiOrang = (isian: P.Isian, id: string, kunci: Parameters<typeof P.tambahOrang>[2], keadaan: 'hidup' | P.Waktu): [P.Isian, string] => {
+  const sesudah = P.tambahOrang(isian, kePertanyaan(isian, id), kunci);
+  const baru = Object.keys(sesudah.kasus.graf.orang).at(-1)!;
+  const dasar = P.aturKeadaan(sesudah, kePertanyaan(sesudah, id), baru, keadaan === 'hidup' ? 'hidup' : 'wafat');
+  return [keadaan === 'hidup' ? dasar : P.aturWaktu(dasar, kePertanyaan(dasar, id), baru, keadaan), baru];
+};
+
+test('istri yang wafat belakangan boleh menikah lagi, dan suami barunya mewarisi hartanya', () => {
+  const [satu, istri] = isiOrang(P.isianBaru('L', 'Ahmad'), 'pasangan:PEWARIS', 'ISTRI', 'sesudah');
+  const [dua, suamiBaru] = isiOrang(satu, `pasangan:${istri}`, 'SUAMI', 'hidup');
+  expect(kePertanyaan(dua, `pasangan:${istri}`).orang).toEqual([suamiBaru]);
+  expect(penerimaHarta(dua, istri).has(suamiBaru)).toBe(true);
+  expect(penerimaHarta(dua, istri).has('PEWARIS')).toBe(false);
+});
+
+test.each(['sebelum', 'serentak', 'tidakDiketahui'] as const)('anak wafat %s: cucunya ditanya; diganti jadi masih hidup, cucunya diberitahukan ikut terhapus', waktu => {
+  const [satu, anak] = isiOrang(P.isianBaru('L', 'Ahmad'), 'anak:PEWARIS', 'ANAK_LK', waktu);
+  const [dua, cucu] = isiOrang(satu, `anak:${anak}`, 'ANAK_LK', 'hidup');
+  const { isian, lenyap } = P.rapikanOrang(dua, P.aturKeadaan(dua, kePertanyaan(dua, 'anak:PEWARIS'), anak, 'hidup'));
+  expect(lenyap).toEqual([cucu]);
+  expect(isian.kasus.graf.orang[cucu]).toBeUndefined();
+});
+
+test('anak almarhumah yang wafat belakangan: ayahnya dipilih dari suami yang tercatat, bukan jadi suami kedua', () => {
+  const [satu, suami] = isiOrang(P.isianBaru('P'), 'pasangan:PEWARIS', 'SUAMI', 'hidup');
+  const [dua, anak] = isiOrang(satu, 'anak:PEWARIS', 'ANAK_PR', 'sesudah');
+  expect(kePertanyaan(dua, `ayah:${anak}`).pilihan!.map(([nilai]) => nilai)).toEqual([suami, 'lain']);
+  const tiga = P.jawabPilihan(dua, kePertanyaan(dua, `ayah:${anak}`), suami);
+  expect(tiga.kasus.graf.orang[anak]!.idAyah).toBe(suami);
+});
+
+test('istri kedua menikah lagi: nomor istri tidak tertukar', () => {
+  const [satu, pertama] = isiOrang(P.isianBaru('L', 'Ahmad'), 'pasangan:PEWARIS', 'ISTRI', 'hidup');
+  const [dua, kedua] = isiOrang(satu, 'pasangan:PEWARIS', 'ISTRI', 'sesudah');
+  const [tiga] = isiOrang(dua, `pasangan:${kedua}`, 'SUAMI', 'hidup');
+  expect([pertama, kedua].map(id => P.nama(tiga.kasus, id))).toEqual(['Istri ke-1', 'Istri ke-2']);
+});
+
+test('tidak mendapat bagian: penghalangnya disebut sesuai engine', () => {
+  let isian = P.isianBaru('L', 'Ahmad');
+  const cari = (awalan: string) => P.daftarKartu(isian).flatMap(k => k.daftar).find(p => p.id.startsWith(awalan))!;
+  const tambah = (awalan: string, kunci: Parameters<typeof P.tambahOrang>[2]) => {
+    isian = P.tambahOrang(isian, cari(awalan), kunci);
+    const id = Object.keys(isian.kasus.graf.orang).at(-1)!;
+    isian = P.aturKeadaan(isian, cari(awalan), id, 'hidup');
+    return id;
+  };
+  isian = P.jawabAda(isian, cari('pasangan:'), false);
+  isian = P.jawabAda(isian, cari('anak:'), false);
+  for (const awalan of ['orangTua:', 'kakekNenek:']) for (const kunci of cari(awalan).kunci) {
+    isian = P.aturTetap(isian, cari(awalan), kunci, 'wafat');
+    isian = P.aturWaktu(isian, cari(awalan), Object.keys(isian.kasus.graf.orang).at(-1)!, 'sebelum');
+  }
+  const kandung = tambah('saudara:', 'SAUDARA_KANDUNG');
+  const sebapak = tambah('saudara:', 'SAUDARA_SEBAPAK');
+  expect(hasilTiapHarta(isian, kandung)[0]!.status).toBe('ya');
+  expect(hasilTiapHarta(isian, sebapak)[0]).toMatchObject({ status: 'tidak', sebab: ['Terhalang ', { orang: kandung }] });
+});
+
+test('hubungan di tooltip menandai orang yang disebut, termasuk "Suami Istri ke-2"', () => {
+  let isian = P.isianBaru('L', 'Ahmad');
+  const cari = (awalan: string) => P.daftarKartu(isian).flatMap(k => k.daftar).find(p => p.id.startsWith(awalan))!;
+  isian = P.tambahOrang(isian, cari('pasangan:'), 'ISTRI');
+  const istri = Object.keys(isian.kasus.graf.orang).at(-1)!;
+  const hubungan = (id: string) => P.jelaskanOrang(isian, id)!.baris.find(b => b.label === 'Hubungan')!.isi;
+  expect(hubungan(istri)).toEqual(['Istri ', { orang: 'PEWARIS' }]);
+  isian = P.aturKeadaan(isian, cari('pasangan:'), istri, 'wafat');
+  expect(P.jelaskanOrang(isian, istri)!.baris.filter(b => b.kosong).map(b => P.teksPolos(isian.kasus, b.isi))).toEqual(['Sebelum atau sesudah Ahmad?']);
+  isian = P.aturWaktu(isian, cari('pasangan:'), istri, 'sesudah');
+  const nikah = P.daftarKartu(isian).find(k => k.milik === istri)!.daftar.find(p => p.kunci.includes('SUAMI'))!;
+  isian = P.tambahOrang(isian, nikah, 'SUAMI');
+  expect(hubungan(Object.keys(isian.kasus.graf.orang).at(-1)!)).toEqual(['Suami ', { orang: istri }]);
+});
+
+test('cucu dari anak perempuan yang ikut wafat tetap punya sebutan, bukan "Kerabat"', () => {
+  let isian = P.isianBaru('L', 'Ahmad');
+  const cari = (uji: (p: P.Pertanyaan) => boolean) => P.daftarKartu(isian).flatMap(k => k.daftar).find(uji)!;
+  const anak = () => cari(p => p.id.startsWith('anak:PEWARIS'));
+  isian = P.tambahOrang(isian, anak(), 'ANAK_PR');
+  const putri = Object.keys(isian.kasus.graf.orang).at(-1)!;
+  isian = P.aturWaktu(P.aturKeadaan(isian, anak(), putri, 'wafat'), anak(), putri, 'sebelum');
+  const cabang = () => cari(p => p.id !== anak().id && p.id.includes(putri) && p.kunci.length > 0);
+  isian = P.tambahOrang(isian, cabang(), 'ANAK_PR');
+  const cucu = Object.keys(isian.kasus.graf.orang).at(-1)!;
+  isian = P.aturWaktu(P.aturKeadaan(isian, cabang(), cucu, 'wafat'), cabang(), cucu, 'sesudah');
+  expect(P.nama(isian.kasus, cucu)).toBe('Anak perempuan dari Anak perempuan');
+});
+
+test('pesan kekurangan: menyebut siapa, dan tidak menyarankan pilihan yang terkunci', () => {
+  let isian = P.isianBaru('L', 'Ahmad');
+  const cari = (awalan: string) => P.daftarKartu(isian).flatMap(k => k.daftar).find(p => p.id.startsWith(awalan))!;
+  expect(cari('pasangan:').kurang).toBe('Belum dijawab. Pilih "Ya" atau "Tidak".');
+  isian = P.jawabAda(isian, cari('pasangan:'), false);
+  isian = P.jawabAda(isian, cari('anak:'), false);
+  expect(cari('orangTua:').kurang).toBe('Ayah dan Ibu belum diisi.');
+  isian = P.aturTetap(isian, cari('orangTua:'), 'IBU', 'hidup');
+  isian = P.aturTetap(isian, cari('orangTua:'), 'AYAH', 'wafat');
+  expect(cari('orangTua:').kurang).toBe('Waktu wafat Ayah belum dipilih.');
+  const ayah = cari('orangTua:').orang.find(id => P.kurangOrang(isian, id))!;
+  expect(P.petunjukOrang(isian, 'waktu', ayah, 'PEWARIS')).toContain('"Tidak ada yang tahu"');
+  isian = P.aturWaktu(isian, cari('orangTua:'), ayah, 'sesudah');
+  isian = P.aturKeadaan(isian, cari('orangTua:'), cari('orangTua:').orang.find(id => id !== ayah)!, 'wafat');
+  expect(P.petunjukOrang(isian, 'waktu', cari('orangTua:').orang.find(id => id !== ayah)!, 'PEWARIS')).toBe('Pilih salah satu.');
+});

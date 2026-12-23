@@ -1,0 +1,7 @@
+// Halaman alternatif tampilan (nomor 3–6). Jalankan dari apps/web: node mockup/alternatif/build.mjs <tujuan.html> [isi gaya judul]
+import { build } from 'esbuild'; import { writeFileSync } from 'node:fs';
+const [, , tujuan, isiJs = 'isi', gaya = 'gaya', judul = 'Alternatif tampilan isian keluarga'] = process.argv;
+const { outputFiles } = await build({ entryPoints: [`mockup/alternatif/${isiJs}.js`, `mockup/alternatif/${gaya}.css`], bundle: true, minify: true, write: false, outdir: 'x', charset: 'utf8', loader: { '.ttf': 'dataurl', '.woff2': 'dataurl' } });
+const isi = akhiran => outputFiles.find(f => f.path.endsWith(akhiran)).text;
+const html = `<!doctype html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>${judul}</title><style>${isi('.css')}</style></head><body><main></main><div class="bawah" role="status"></div><script type="module">${isi('.js')}</script></body></html>`;
+writeFileSync(tujuan, html); console.log(Math.round(html.length / 1024), 'KB');

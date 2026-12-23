@@ -1,0 +1,101 @@
+const cek = '<svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+const panah = '<svg width="20" height="14" viewBox="0 0 20 14" aria-hidden="true"><path d="M1 7h16M12 2l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+const pensil = '<svg width="15" height="15" viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 13.5l.7-3L11 2.7l2.3 2.3-7.8 7.8z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>';
+const jk = satu => `<span class="jk ${satu}">${satu}</span>`;
+
+// 3. Kemajuan
+const AHMAD = ['Istri', 'Anak', 'Orang tua', 'Nenek', 'Agama', 'Penyebab wafat'];
+const ISTRI = ['Suami', 'Anak', 'Orang tua', 'Saudara', 'Agama', 'Penyebab wafat'];
+let terjawab = 7;
+const kartu = () => [['Ahmad', AHMAD, Math.min(terjawab, AHMAD.length)], ['Istri ke-2', ISTRI, Math.max(0, terjawab - AHMAD.length)]];
+const berikut = () => [...AHMAD, ...ISTRI][terjawab];
+const kalimat = () => (berikut() ? `Berikutnya: <b>${berikut().toLowerCase()} ${terjawab < AHMAD.length ? 'Ahmad' : 'Istri ke-2'}</b>` : '<b>Semua sudah dijawab.</b>');
+const kelas = (i, isi, giliran) => (i < isi ? 'isi' : i === isi && giliran ? 'kini' : '');
+const giliran = nomor => (nomor === 0 ? terjawab < AHMAD.length : terjawab >= AHMAD.length);
+const ruas = () => `<div class="kemajuan">${kartu().map(([nama, daftar, isi], n) => `<div class="satu"><span>${nama}</span><span class="ruas" role="img" aria-label="${isi} dari ${daftar.length} terjawab">${daftar.map((_, i) => `<i class="${kelas(i, isi, giliran(n))}"></i>`).join('')}</span><span class="redup">${isi === daftar.length ? 'selesai' : `${isi} dari ${daftar.length}`}</span></div>`).join('')}</div><p>${kalimat()}</p>`;
+const jalur = () => kartu().map(([nama, daftar, isi], n) => `<div><b>Keluarga ${nama}</b><ol class="jalur">${daftar.map((satu, i) => `<li class="${kelas(i, isi, giliran(n))}">${i < isi ? cek : ''}${satu}</li>`).join('')}</ol></div>`).join('');
+const cincin = () => `<div class="cincin">${kartu().map(([nama, daftar, isi]) => { const k = 2 * Math.PI * 18; return `<div><svg width="48" height="48" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="18" fill="none" stroke="#d3dacf" stroke-width="6"/><circle cx="24" cy="24" r="18" fill="none" stroke="#0b6b3a" stroke-width="6" stroke-linecap="round" stroke-dasharray="${k}" stroke-dashoffset="${k * (1 - isi / daftar.length)}" transform="rotate(-90 24 24)" ${isi ? '' : 'opacity="0"'}/></svg><span class="kecil"><b>${nama}</b>${isi} dari ${daftar.length}</span></div>`; }).join('')}</div><p>${kalimat()}</p>`;
+const coba = '<button type="button" class="tautan" data-maju>Coba jawab satu pertanyaan</button>';
+
+// 4. Daftar orang
+const ORANG = [['P', 'Istri ke-1', '', 'masih hidup', ''], ['P', 'Istri ke-2', '', 'wafat belakangan', 'nanti'], ['L', 'Anak laki-laki', 'dari Istri ke-1', 'masih hidup', ''], ['P', 'Ibu', '', 'wafat lebih dulu', 'wafat']];
+const bingkai = isi => `<div class="contoh"><div class="tanya"><span class="cek">${cek}</span><span class="judul">Keluarga Ahmad</span><span class="ubah">${pensil}Ubah</span></div>${isi}</div>`;
+const baris = bingkai(`<ul class="baris">${ORANG.map(([k, nama, asal, keadaan, jenis]) => `<li>${jk(k)}<span><b>${nama}</b>${asal ? `<small>${asal}</small>` : ''}</span><span class="keadaan ${jenis}">${keadaan}</span></li>`).join('')}</ul>`);
+const kelompok = bingkai(`<div class="kelompok"><section><h4>Masih hidup</h4><p>Istri ke-1</p><p>Anak laki-laki <span class="redup kecil">dari Istri ke-1</span></p></section><section class="nanti"><h4>Wafat belakangan, keluarganya ditanya di kartu sendiri</h4><p>Istri ke-2</p></section><section class="wafat"><h4>Wafat lebih dulu</h4><p>Ibu</p></section></div>`);
+const keping = bingkai(`<div class="keping">${ORANG.map(([k, nama, asal, keadaan, jenis]) => `<div class="${jenis}">${jk(k)}<span><b>${nama}</b><small>${[asal, keadaan].filter(Boolean).join(', ')}</small></span></div>`).join('')}</div>`);
+
+// 5. Wafat belakangan: pesannya kecil, jadi bentuknya juga kecil.
+const kepala = (isi, samping = '') => `<div class="contoh rapat"><span class="redup kecil">Almarhum 2 dari 2</span><div class="judul-kartu"><h3>Keluarga Istri ke-2</h3>${samping}</div>${isi}<p class="pertanyaan">Sesudah Ahmad wafat, apakah Istri ke-2 menikah lagi?</p></div>`;
+const satuKalimat = kepala('<p class="kecil redup">Bagiannya dari harta Ahmad diteruskan ke keluarganya.</p>');
+const jejak = kepala(`<p class="jejak kecil"><span>Harta Ahmad</span>${panah}<b>Istri ke-2</b>${panah}<span>keluarganya</span></p>`);
+const label = kepala('<details class="kecil"><summary>Kenapa keluarganya ditanya?</summary><p class="redup">Istri ke-2 wafat sebelum harta Ahmad dibagi. Bagiannya diteruskan ke keluarganya.</p></details>', '<span class="keadaan nanti">wafat belakangan</span>');
+
+// 6. Penjelasan orang di pohon. Alasan: ibu tak terhijab [bab 04]; saudara terhalang anak laki-laki [bab 06].
+// Tiap orang: nama, asal, hubungan ke pemilik harta, keadaan, lalu hasil per harta. 'ya' | 'tidak' | 'nanti'.
+const POHON = [
+  { nama: 'Ayah', warna: 'kosong', hubungan: 'Ayah Ahmad', kurang: 'Masih hidup atau sudah wafat?' },
+  { nama: 'Ibu', warna: '', hubungan: 'Ibu Ahmad', keadaan: 'Masih hidup', harta: [['Ahmad', 'ya', 'Mendapat bagian', ''], ['Istri ke-2', 'tidak', 'Tidak mendapat bagian', 'Hanya mertuanya']] },
+  { nama: 'Saudara laki-laki', warna: 'hidup', hubungan: 'Saudara kandung Ahmad', keadaan: 'Masih hidup', harta: [['Ahmad', 'tidak', 'Tidak mendapat bagian', 'Terhalang anak laki-laki'], ['Istri ke-2', 'tidak', 'Tidak mendapat bagian', 'Hanya iparnya']] },
+  { nama: 'Istri ke-2', warna: 'wafat', hubungan: 'Istri Ahmad', keadaan: 'Wafat sesudah Ahmad', harta: [['Ahmad', 'ya', 'Mendapat bagian', 'Diteruskan ke keluarganya']] },
+  { nama: 'Anak laki-laki', warna: '', hubungan: 'Anak Ahmad dan Istri ke-1', keadaan: 'Masih hidup', harta: [['Ahmad', 'ya', 'Mendapat bagian', ''], ['Istri ke-2', 'tidak', 'Tidak mendapat bagian', 'Bukan anak kandungnya']] },
+  { nama: 'Anak perempuan', warna: '', hubungan: 'Anak Ahmad dan Istri ke-2', keadaan: 'Masih hidup', harta: [['Ahmad', 'ya', 'Mendapat bagian', ''], ['Istri ke-2', 'ya', 'Mendapat bagian', '']] },
+];
+const dipilihDi = { a: 2, b: 2, c: 2 };
+const pohon = (id, isi) => `<div class="pohon">${POHON.map(({ nama, warna, keadaan }, n) => `<button type="button" class="${warna}" data-orang="${id}${n}" aria-expanded="${dipilihDi[id] === n}">${nama}${warna === 'wafat' ? '<small>wafat belakangan</small>' : warna === 'kosong' ? '<small>belum diisi</small>' : ''}</button>`).join('')}</div><div class="tip" role="status">${isi(POHON[dipilihDi[id]])}</div>`;
+const tanda = status => `<i class="${status}">${status === 'ya' ? cek : ''}</i>`;
+const kaki = satu => `<p class="kaki">${pensil}<span>${satu.kurang ? 'Klik untuk mengisi' : 'Klik untuk mengubah'}</span></p>`;
+const perluDiisi = satu => (satu.kurang ? `<p class="perlu"><b>Belum diisi</b>${satu.kurang}</p>` : '');
+const tipA = () => pohon('a', satu => `<header><b>${satu.nama}</b><span>${satu.hubungan}</span>${satu.keadaan ? `<span>${satu.keadaan}</span>` : ''}</header>${satu.harta ? `<ul>${satu.harta.map(([punya, status, hasil, sebab]) => `<li>${tanda(status)}<div><span>Harta ${punya}</span><b>${hasil}</b>${sebab ? `<span>${sebab}</span>` : ''}</div></li>`).join('')}</ul>` : perluDiisi(satu)}${kaki(satu)}`);
+const tipB = () => pohon('b', satu => `<header><b>${satu.nama}</b></header><dl><dt>Hubungan</dt><dd>${satu.hubungan}</dd><dt>Keadaan</dt><dd>${satu.keadaan ?? 'Belum diisi'}</dd>${(satu.harta ?? []).slice(0, 1).map(([, , hasil, sebab]) => `<dt>Harta Ahmad</dt><dd>${hasil}</dd>${sebab ? `<dt>${hasil.startsWith('Tidak') ? 'Sebabnya' : 'Lalu'}</dt><dd>${sebab}</dd>` : ''}`).join('')}${satu.kurang ? `<dt>Kurang</dt><dd>${satu.kurang}</dd>` : ''}</dl>${kaki(satu)}`);
+const tipC = () => pohon('c', satu => { const [, status, hasil, sebab] = satu.harta?.[0] ?? ['', 'kurang', 'Belum diisi', satu.kurang]; return `<header class="hasil">${tanda(status)}<div><b>${hasil}</b>${sebab ? `<span>${sebab}</span>` : ''}</div></header><p class="siapa"><b>${satu.nama}</b><span>${satu.hubungan}</span>${satu.keadaan ? `<span>${satu.keadaan}</span>` : ''}</p>${kaki(satu)}`; });
+const PETA = [
+  ['Ini siapa?', '"Anak laki-laki" yang mana, anaknya siapa?', 'Nama, hubungan, orang tuanya', 'Sebagian: garisnya ada, tapi harus ditelusuri', 'Baris 1'],
+  ['Isian gue sudah benar?', 'Takut salah pencet hidup atau wafat.', 'Keadaan, wafat sebelum atau sesudah siapa, yang belum diisi', 'Sebagian: lewat warna', 'Baris 2'],
+  ['Dia dapat atau tidak, kenapa?', 'Heran kenapa saudara tidak dapat.', 'Hasil per harta almarhum, siapa yang menghalangi', 'Alasannya tidak ada sama sekali', 'Isi utama'],
+  ['Salah, betulkan di mana?', 'Mau langsung ke isiannya.', 'Tempat orang itu di formulir', 'Tidak kelihatan bisa diklik', 'Baris terakhir'],
+];
+const peta = `<div class="peta"><table><thead><tr><th>Yang ditanyakan orang</th><th>Data yang kita punya</th><th>Sudah kelihatan di pohon?</th><th>Tempatnya</th></tr></thead><tbody>${PETA.map(([tanya, contoh, data, kelihatan, letak]) => `<tr><td data-kolom="Yang ditanyakan"><b>${tanya}</b><span>${contoh}</span></td><td data-kolom="Data">${data}</td><td data-kolom="Sudah kelihatan?">${kelihatan}</td><td data-kolom="Tempatnya"><b>${letak}</b></td></tr>`).join('')}</tbody></table><p class="kecil redup">Sengaja tidak dimasukkan: besar bagian (ada di halaman Hasil), daftar anak dan pasangan (sudah digambar garisnya), serta agama kecuali berbeda.</p></div>`;
+
+const NOMOR = [
+  [3, 'Sisa pertanyaan', 'Sekarang: "Tinggal 3 pertanyaan. Berikutnya: istri."', [
+    ['Ruas per almarhum', () => `<div class="contoh">${ruas()}</div>${coba}`, 'Satu ruas = satu pertanyaan. Muat di bar bawah, juga di HP.'],
+    ['Daftar bernama', () => `<div class="contoh">${jalur()}</div>${coba}`, 'Kelihatan persis apa yang sudah dan belum. Paling jelas, tapi paling makan tempat.'],
+    ['Cincin', () => `<div class="contoh">${cincin()}</div>${coba}`, 'Paling ringkas, tapi tidak menunjukkan pertanyaan yang mana.']], 'A'],
+  [4, 'Orang yang sudah diisi', 'Sekarang: Istri ke-1 dan Istri ke-2 berdampingan, keadaannya samar.', [
+    ['Baris', () => baris, 'Satu orang satu baris, keadaannya lurus di kanan. Gampang dibandingkan.'],
+    ['Dikelompokkan', () => kelompok, 'Dibagi menurut hidup atau wafat. Enak kalau orangnya banyak, tapi urutannya tidak lagi sama dengan isian.'],
+    ['Kepingan', () => keping, 'Warnanya sama dengan pohon. Ringkas, tapi lebih ramai.']], 'A'],
+  [5, 'Yang wafat belakangan', 'Versi sebelumnya terlalu berat. Pesannya cuma satu: bagiannya diteruskan ke keluarganya.', [
+    ['Satu kalimat', () => satuKalimat, 'Tanpa kotak dan warna. Mata langsung ke pertanyaannya.'],
+    ['Jejak kecil', () => jejak, 'Satu baris panah. Arahnya terbaca tanpa kalimat.'],
+    ['Label, penjelasan dilipat', () => label, 'Paling sepi, tapi alasannya baru terbaca kalau dibuka.']], 'A'],
+  [6, 'Penjelasan orang di pohon', 'Dipetakan dulu: orang menunjuk seseorang di pohon karena ingin tahu apa?', [
+    ['Hasil per harta', tipA, 'Siapa dia di atas, lalu satu baris per harta. Pohon hanya menampilkan satu harta sekali lihat, jadi ini hal baru.'],
+    ['Label dan isi', tipB, 'Rata dan gampang dipindai, tapi semua baris terasa sama penting. Hanya untuk harta yang sedang dipilih.'],
+    ['Kesimpulan dulu', tipC, 'Jawabannya paling besar. Cocok kalau orang sudah tahu siapa yang ditunjuk.']], 'A', peta],
+];
+const HURUF = ['A', 'B', 'C'];
+const pilihan = {};
+const gambar = () => {
+  document.querySelector('main').innerHTML = `<header><h1>Alternatif tampilan isian keluarga</h1><p class="redup">Tekan "Pilih" di tiap nomor. Pilihanmu terkumpul di bawah, tinggal sebutkan ke gue.</p></header>`
+    + NOMOR.map(([nomor, judul, soal, opsi, saran, pengantar = '']) => `<section><h2>${nomor}. ${judul}</h2><p class="redup">${soal}</p>${pengantar}<div class="deret">${opsi.map(([nama, isi, catatan], n) => `<article class="opsi ${pilihan[nomor] === HURUF[n] ? 'dipilih' : ''}"><header><b>${nomor}${HURUF[n]}. ${nama}</b><button type="button" class="pilih" aria-pressed="${pilihan[nomor] === HURUF[n]}" data-pilih="${nomor}${HURUF[n]}" aria-label="Pilih ${nomor}${HURUF[n]}">${pilihan[nomor] === HURUF[n] ? 'Dipilih' : 'Pilih'}</button></header>${isi()}<p class="kecil redup">${saran === HURUF[n] ? '<b style="color:var(--ink)">Saran gue.</b> ' : ''}${catatan}</p></article>`).join('')}</div></section>`).join('');
+  // "ke-2" tidak boleh terbelah di tanda hubungnya.
+  const teks = document.createTreeWalker(document.querySelector('main'), NodeFilter.SHOW_TEXT, n => (/(ke|laki)-/.test(n.data) && !n.parentNode.closest('svg') ? 1 : 2));
+  const potong = []; while (teks.nextNode()) potong.push(teks.currentNode);
+  potong.forEach(n => { const s = document.createElement('span'); s.innerHTML = n.data.replace(/\S+-\S+/g, '<span class="utuh">$&</span>'); n.replaceWith(...s.childNodes); });
+  const isi = NOMOR.map(([nomor]) => (pilihan[nomor] ? `${nomor}${pilihan[nomor]}` : `${nomor}?`)).join('  ');
+  document.querySelector('.bawah').innerHTML = `<span>Pilihanmu: <b>${isi}</b></span>`;
+};
+const pakai = (pilih, ubah) => { ubah(); gambar(); document.querySelector(pilih)?.focus({ preventScroll: true }); };
+document.addEventListener('click', e => {
+  const tombol = e.target.closest('button'); if (!tombol) return;
+  const { pilih, orang } = tombol.dataset;
+  if (pilih) pakai(`[data-pilih="${pilih}"]`, () => { pilihan[pilih[0]] = pilihan[pilih[0]] === pilih[1] ? undefined : pilih[1]; });
+  if (orang) pakai(`[data-orang="${orang}"]`, () => { dipilihDi[orang[0]] = Number(orang[1]); });
+  if ('maju' in tombol.dataset) { const urutan = [...document.querySelectorAll('[data-maju]')].indexOf(tombol); terjawab = terjawab >= 12 ? 0 : terjawab + 1; gambar(); document.querySelectorAll('[data-maju]')[urutan].focus({ preventScroll: true }); }
+});
+document.addEventListener('pointerover', e => {
+  const orang = e.pointerType !== 'touch' && e.target.closest?.('[data-orang]')?.dataset.orang;
+  if (orang && dipilihDi[orang[0]] !== Number(orang[1])) { dipilihDi[orang[0]] = Number(orang[1]); gambar(); }
+});
+gambar();

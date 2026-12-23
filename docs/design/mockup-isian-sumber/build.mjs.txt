@@ -1,8 +1,9 @@
 import { build } from 'esbuild'; import { readFileSync, writeFileSync } from 'node:fs';
-const hasil = await build({ entryPoints: ['mockup/main.tsx'], bundle: true, minify: true, write: false, outdir: 'x', format: 'esm', target: 'es2022', jsx: 'automatic', charset: 'utf8',
+const [, , tujuan, masuk = 'mockup/main.tsx', judul = 'Mockup isian keluarga per almarhum'] = process.argv;
+const hasil = await build({ entryPoints: [masuk], bundle: true, minify: true, write: false, outdir: 'x', format: 'esm', target: 'es2022', jsx: 'automatic', charset: 'utf8',
   loader: { '.md': 'text', '.ttf': 'dataurl', '.woff2': 'empty' }, banner: { js: 'globalThis.globKosong=()=>({});' }, define: { 'import.meta.glob': 'globKosong', 'import.meta.env': '{}', 'process.env.NODE_ENV': '"production"' },
   plugins: [{ name: 'snapshot', setup(b) { b.onLoad({ filter: /src\/snapshot\.json$/ }, a => { const s = JSON.parse(readFileSync(a.path, 'utf8').replaceAll('Masukkan semua keluarga yang masih hidup waktu almarhum meninggal. Nanti dihitung siapa yang dapat.', 'Isi keluarga almarhum, termasuk yang sudah wafat. Nanti dihitung siapa yang mendapat bagian.'));
     s.diksi = s.diksi.filter(d => /^(hitung|umum|hasil|narasi)\./.test(d.kunci)); s.konten = s.konten.filter(k => k.jenis === 'teks_edukasi'); return { contents: JSON.stringify(s), loader: 'json' }; }); } }] });
 const js = hasil.outputFiles.find(f => f.path.endsWith('.js')).text.replace(/<\/script/g, '<\\/script'); const css = hasil.outputFiles.find(f => f.path.endsWith('.css')).text;
-const html = `<!doctype html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Mockup isian keluarga per almarhum</title><style>${css}</style></head><body><div id="akar"></div><script type="module">${js}</script></body></html>`;
-writeFileSync(process.argv[2], html); console.log(Math.round(html.length / 1024), 'KB');
+const html = `<!doctype html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>${judul}</title><style>${css}</style></head><body><div id="akar"></div><script type="module">${js}</script></body></html>`;
+writeFileSync(tujuan, html); console.log(Math.round(html.length / 1024), 'KB');

@@ -1,105 +1,232 @@
 // Pohon keluarga di samping isian dan di layar penuh. Tiap tanda punya satu arti: warna kotak = keadaan/bagian,
 // lambang L/P = jenis kelamin, baris = generasi. Posisi dihitung tata.ts.
-import { useMemo, useState } from 'react';
+import { useMemo, useState, useSyncExternalStore } from 'react';
 import { createPortal } from 'react-dom';
 import type { IdOrang } from '@waris/engine';
 import { buatSebutSimpul } from '../src/checklist';
-import { PohonLayarPenuh } from '../src/hasil/PohonLayarPenuh';
+import { PohonLayarPenuh, TooltipOrang } from '../src/hasil/PohonLayarPenuh';
 import { PratinjauPohon } from '../src/hasil/PratinjauPohon';
-import { ID_RINGKAS_SAUDARA, ringkaskanSaudara } from '../src/hasil/saudara';
-import type { Kasus } from '../src/kasus';
 import { keadaanOrang } from '../src/keadaanOrang';
 import { Ikon } from '../src/ui/Ikon';
-import { hitungBagian } from './hasil';
+import { Sebutan } from './Kartu';
+import { hasilTiapHarta, kartuLengkap, penerimaHarta } from './hasil';
 import * as P from './pertanyaan';
+import { ringkaskanSampaiMuat, type Lipatan } from './ringkas';
 import { adalahLipatan, lipatYangWafat, tataPohon, type Tata } from './tata';
 
-const UKURAN_LENGKAP = { lebar: 188, tinggi: 80 };
-const UKURAN_SAMPING = { lebar: 128, tinggi: 82 };
-const UKURAN_TUMPUK = { lebar: 190, tinggi: 56 };
+/** Lebar kotak, dan ruang tulisan di dalamnya (px). Di pohon samping lambangnya sebaris dengan nama, jadi mengurangi baris pertama saja. */
+interface Bentuk { lebar: number; ruang: number; lambangSebaris: number }
+const BENTUK_LENGKAP: Bentuk = { lebar: 188, ruang: 129, lambangSebaris: 0 };
+const BENTUK_SAMPING: Bentuk = { lebar: 122, ruang: 104, lambangSebaris: 24 };
+const HURUF_NAMA = { lebar: 8, tinggi: 17 };
+const HURUF_KECIL = { lebar: 6.3, tinggi: 15 };
+const TINGGI_KOTAK_MIN = 56;
+const RUANG_TEPI_KOTAK = 18;
+/** Lebih lebar dari ini, pohon di panel samping mengecil sampai sulit dibaca; anak-cucunya dijadikan daftar ke bawah. */
+const LEBAR_MAKS_SAMPING = 430;
+/** Lebih tinggi dari ini, ringkasan kasus di bawah pohon terdorong terlalu jauh; kelompoknya mulai dilipat. */
+const TINGGI_NYAMAN_SAMPING = 560;
+/** Layar penuh: kotaknya boleh diperbesar sampai segini di layar lebar. */
+const ZOOM_PENUH_MAKS = 1.5;
+const LEBAR_LAJUR = 128;
+const TEPI_PENUH = 60;
+/** Di bawah ini tulisan kotak sulit dibaca; di layar sempit kerabat jauh dilipat dulu, dan bisa ditampilkan lagi. */
+const SKALA_TERBACA = 0.75;
+/** Hanya layar selebar HP yang menyusun anak ke bawah. Di layar lebih lebar pohon tetap melebar per generasi; yang tidak muat digeser. */
+const LEBAR_LAYAR_HP = 640;
+/** Judul, pilihan harta, dan keterangan warna di layar penuh. */
+const TINGGI_KEPALA_PENUH = 220;
 const TINGGI_MAKS_SAMPING = 900;
 const GENERASI: Record<string, string> = { '-3': 'Buyut', '-2': 'Kakek nenek', '-1': 'Orang tua', 1: 'Anak', 2: 'Cucu', 3: 'Cicit' };
 
 type Warna = 'almarhum' | 'dapat' | 'tidak-dapat' | 'wafat' | 'belum';
 const LEGENDA: Record<Warna, string> = { almarhum: 'Pemilik harta', dapat: 'Mendapat bagian', 'tidak-dapat': 'Tidak mendapat bagian', wafat: 'Sudah wafat', belum: 'Belum lengkap' };
 interface Isi { warna: Warna; judul: string; hubungan: string; keadaan: string }
+const JUDUL_LIPATAN = 'Kakek nenek ke atas';
+const BUKA_LIPATAN = 'Tampilkan';
+const ADA_YANG_BELUM = 'ada yang belum lengkap';
+const sebutLipatan = (jumlah: number) => `${jumlah} orang, sudah wafat`;
 
-/** Isi kotak tiap orang; nama besar, hubungannya di bawah, lalu keadaannya. */
-function bacaOrang(kasus: Kasus): { isi: (id: IdOrang) => Isi; bisaDihitung: boolean } {
+const banyakBaris = (teks: string, ruang: number, lebarHuruf: number, terpakai = 0) => {
+  let baris = 1;
+  let isi = terpakai;
+  for (const kata of teks.split(' ')) {
+    const lebar = kata.length * lebarHuruf;
+    if (isi > 0 && isi + lebar > ruang) { baris++; isi = 0; }
+    // Satu kata yang lebih panjang dari kotaknya dipatahkan di tengah kata.
+    const patah = Math.max(0, Math.ceil((isi + lebar) / ruang) - 1);
+    baris += patah;
+    isi += lebar - patah * ruang + lebarHuruf / 2;
+  }
+  return baris;
+};
+/** Semua kotak setinggi yang tulisannya paling panjang, supaya seragam dan tidak ada yang sesak. */
+const ukurKotak = (tulisan: Array<{ judul: string; kecil: string[] }>, { lebar, ruang, lambangSebaris }: Bentuk) => ({
+  lebar, tinggi: Math.max(TINGGI_KOTAK_MIN, ...tulisan.map(({ judul, kecil }) => RUANG_TEPI_KOTAK + banyakBaris(judul, ruang, HURUF_NAMA.lebar, lambangSebaris) * HURUF_NAMA.tinggi
+    + kecil.reduce((n, teks) => n + banyakBaris(teks, ruang, HURUF_KECIL.lebar) * HURUF_KECIL.tinggi, 0))),
+});
+
+/** Isi kotak tiap orang saat harta `mayit` dibagi: nama besar, hubungannya di bawah, lalu keadaannya. */
+function bacaOrang(isian: P.Isian, mayit: IdOrang): { isi: (id: IdOrang) => Isi; pasti: boolean } {
+  const { kasus } = isian;
   const { graf } = kasus;
   const tanpaNama = { ...graf, orang: Object.fromEntries(Object.entries(graf.orang).map(([id, { nama: _n, ...o }]) => [id, o])) };
   const sebutHubungan = buatSebutSimpul(tanpaNama);
-  const bagian = P.masihBelumDiisi(kasus) ? null : hitungBagian(kasus);
-  const penerima = new Set(bagian?.map(satu => satu.id));
-  const isi = (id: IdOrang): Isi => {
-    const o = graf.orang[id]!;
-    const hubungan = P.kapital(sebutHubungan(id));
-    const keadaan = keadaanOrang(kasus, id);
-    const dasar = { judul: o.nama || hubungan, hubungan: o.nama ? hubungan : '' };
-    if (id === graf.idPewaris) return { warna: 'almarhum', judul: o.nama || 'Almarhum', hubungan: o.nama ? 'Almarhum' : '', keadaan: '' };
-    if (o.penghubung) return { ...dasar, warna: 'belum', keadaan: 'belum diisi' };
-    if (kasus.belumDiisi?.includes(id)) return { ...dasar, warna: 'belum', keadaan: 'belum lengkap' };
-    const sebutan = P.KEADAAN_RINGKAS[keadaan] ?? (o.statusHidup === 'dalamKandungan' ? 'dalam kandungan' : '');
-    if (o.statusHidup === 'wafat' || kasus.urutanWafat.includes(id)) return { ...dasar, warna: 'wafat', keadaan: sebutan || 'sudah wafat' };
-    return { ...dasar, warna: !bagian ? 'belum' : penerima.has(id) ? 'dapat' : 'tidak-dapat', keadaan: sebutan };
+  const penerima = penerimaHarta(isian, mayit);
+  const urutan = [graf.idPewaris, ...kasus.urutanWafat];
+  const sudahWafat = (id: IdOrang) => (urutan.includes(id) ? !penerima || urutan.indexOf(id) < urutan.indexOf(mayit) : ['wafatSebelum', 'bersamaan'].includes(keadaanOrang(kasus, id)));
+  const warna = (id: IdOrang): Warna => {
+    if (id === mayit) return 'almarhum';
+    if (graf.orang[id]!.penghubung || kasus.belumDiisi?.includes(id)) return 'belum';
+    if (sudahWafat(id)) return 'wafat';
+    return penerima?.has(id) ? 'dapat' : 'tidak-dapat';
   };
-  // Selama belum bisa dihitung, yang hidup tampil netral: menuliskan "tidak mendapat bagian" akan keliru.
-  return { isi: id => { const satu = isi(id); return !bagian && satu.warna === 'belum' && !satu.keadaan.startsWith('belum') ? { ...satu, warna: 'tidak-dapat' } : satu; }, bisaDihitung: !!bagian };
+  const tersimpan = new Map<IdOrang, Isi>();
+  const isi = (id: IdOrang): Isi => {
+    const ada = tersimpan.get(id) ?? bacaIsi(id);
+    tersimpan.set(id, ada);
+    return ada;
+  };
+  const bacaIsi = (id: IdOrang): Isi => {
+    const o = graf.orang[id]!;
+    const pewaris = id === graf.idPewaris;
+    const sebutan = pewaris ? 'Almarhum' : P.kapital(sebutHubungan(id));
+    // Bukan ahli waris almarhum pertama (misalnya anak dari anak perempuan): disebut lewat orang tuanya yang sedarah, bukan "Kerabat".
+    const calon = [o.idAyah, o.idIbu].filter((satu): satu is IdOrang => !!satu && !!graf.orang[satu] && !graf.orang[satu]!.penghubung);
+    const orangTua = calon.find(satu => graf.orang[satu]!.idAyah || graf.orang[satu]!.idIbu) ?? calon[0];
+    const hubungan = sebutan.startsWith('Kerabat') && orangTua ? `Anak dari ${P.nama(kasus, orangTua)}` : sebutan;
+    const [judul, asal] = P.pecahSebutan(hubungan);
+    const keadaan = pewaris ? '' : o.penghubung ? 'belum diisi' : kasus.belumDiisi?.includes(id) ? 'belum lengkap'
+      : P.KEADAAN_RINGKAS[keadaanOrang(kasus, id)] ?? (o.statusHidup === 'dalamKandungan' ? 'dalam kandungan' : '');
+    return { warna: warna(id), judul: o.nama || judul, hubungan: o.nama ? hubungan : asal, keadaan };
+  };
+  return { isi, pasti: !!penerima && kartuLengkap(isian, mayit) };
 }
 
-export function PohonIsian({ kasus, saatPilih }: { kasus: Kasus; saatPilih: (id: IdOrang) => void }) {
+/** `sedangDiisi` = almarhum yang kartunya terbuka; pohon mengikuti hartanya sampai pengguna memilih harta lain. */
+const pantauUkuran = (kabari: () => void) => { window.addEventListener('resize', kabari); return () => window.removeEventListener('resize', kabari); };
+const bacaUkuran = () => `${window.innerWidth}x${window.innerHeight}`;
+
+export function PohonIsian({ isian, sedangDiisi, saatPilih }: { isian: P.Isian; sedangDiisi: IdOrang; saatPilih: (id: IdOrang) => void }) {
+  const { kasus } = isian;
+  const almarhum = [kasus.graf.idPewaris, ...kasus.urutanWafat];
+  const [pilihan, setPilihan] = useState<{ saatMengisi: IdOrang; harta: IdOrang } | null>(null);
+  const harta = pilihan?.saatMengisi === sedangDiisi && almarhum.includes(pilihan.harta) ? pilihan.harta : sedangDiisi;
   const [penuh, setPenuh] = useState(false);
+  const [ditunjuk, setDitunjuk] = useState<HTMLElement | null>(null);
+  const [dibuka, setDibuka] = useState<ReadonlySet<IdOrang>>(new Set());
   const [semua, setSemua] = useState(false);
-  const { isi, bisaDihitung } = useMemo(() => bacaOrang(kasus), [kasus]);
+  const [terakhirDibuka, setTerakhirDibuka] = useState<IdOrang | null>(null);
+  const layar = useSyncExternalStore(pantauUkuran, bacaUkuran);
+  const { isi, pasti } = useMemo(() => bacaOrang(isian, harta), [isian, harta]);
+  const adaBelum = (satu: Lipatan) => satu.isi.some(id => kasus.belumDiisi?.includes(id));
+  const ukur = (graf: P.Isian['kasus']['graf'], lipatan: Map<IdOrang, IdOrang[]>, bentuk: Bentuk, ringkas = new Map<IdOrang, Lipatan>()) => ukurKotak([
+    ...[...ringkas.values()].map(satu => ({ judul: satu.sebutan, kecil: [...(adaBelum(satu) ? [ADA_YANG_BELUM] : []), BUKA_LIPATAN] })),
+    ...[...lipatan.values()].map(satu => ({ judul: JUDUL_LIPATAN, kecil: [sebutLipatan(satu.length), BUKA_LIPATAN] })),
+    ...Object.keys(graf.orang).filter(id => kasus.graf.orang[id]).map(id => { const satu = isi(id); return { judul: satu.judul, kecil: [satu.hubungan, satu.warna === 'belum' ? '' : satu.keadaan].filter(Boolean) }; }),
+  ], bentuk);
   const samping = useMemo(() => {
-    const { graf, ringkasan } = ringkaskanSaudara(kasus.graf);
-    const lipat = lipatYangWafat(graf, id => keadaanOrang(kasus, id) === 'wafatSebelum' && !kasus.belumDiisi?.includes(id));
-    return { ...lipat, ringkasan, tata: tataPohon(lipat.graf, UKURAN_SAMPING, UKURAN_TUMPUK) };
-  }, [kasus]);
+    const lipat = lipatYangWafat(kasus.graf, id => keadaanOrang(kasus, id) === 'wafatSebelum' && !kasus.belumDiisi?.includes(id));
+    const susun = (graf: P.Isian['kasus']['graf'], ringkas: Map<IdOrang, Lipatan>) => tataPohon(graf, ukur(graf, lipat.isi, BENTUK_SAMPING, ringkas), LEBAR_MAKS_SAMPING);
+    const { graf, lipatan } = ringkaskanSampaiMuat(lipat.graf, (satu, ringkas) => { const { lebar, tinggi } = susun(satu, ringkas); return lebar <= LEBAR_MAKS_SAMPING && tinggi <= TINGGI_NYAMAN_SAMPING; },
+      id => kasus.urutanWafat.includes(id) || adalahLipatan(id));
+    return { graf, isi: lipat.isi, ringkas: lipatan, bentuk: BENTUK_SAMPING, tata: susun(graf, lipatan) };
+  }, [kasus, isi]);
   const lengkap = useMemo(() => {
-    const lipat = semua ? { graf: kasus.graf, isi: new Map<IdOrang, IdOrang[]>() } : lipatYangWafat(kasus.graf, id => keadaanOrang(kasus, id) === 'wafatSebelum' && !kasus.belumDiisi?.includes(id));
-    return { ...lipat, tata: tataPohon(lipat.graf, UKURAN_LENGKAP) };
-  }, [kasus, semua]);
-  const jumlahLipat = (peta: Map<IdOrang, IdOrang[]>, id: IdOrang) => `${peta.get(id)!.length} orang, sudah wafat`;
+    const lipat = semua || [...dibuka].some(adalahLipatan) ? { graf: kasus.graf, isi: new Map<IdOrang, IdOrang[]>() } : lipatYangWafat(kasus.graf, id => keadaanOrang(kasus, id) === 'wafatSebelum' && !kasus.belumDiisi?.includes(id));
+    const [lebarLayar, tinggiLayar] = layar.split('x').map(Number) as [number, number];
+    // Dipakai susunan pertama yang tampil utuh dengan ukuran asli, atau kalau tidak ada, yang paling besar di layar ini.
+    const susun = (graf: P.Isian['kasus']['graf'], ringkas: Map<IdOrang, Lipatan>) => {
+      const kecil = ukur(graf, lipat.isi, BENTUK_SAMPING, ringkas);
+      const susunan = [
+        () => ({ bentuk: BENTUK_LENGKAP, tata: tataPohon(graf, ukur(graf, lipat.isi, BENTUK_LENGKAP, ringkas)), tambahan: LEBAR_LAJUR }),
+        () => ({ bentuk: BENTUK_SAMPING, tata: tataPohon(graf, kecil), tambahan: 0 }),
+        ...(lebarLayar <= LEBAR_LAYAR_HP ? [() => ({ bentuk: BENTUK_SAMPING, tata: tataPohon(graf, kecil, 0), tambahan: 0 })] : []),
+      ];
+      let terbaik: { bentuk: Bentuk; tata: Tata; skala: number } | undefined;
+      for (const buat of susunan) {
+        const { bentuk, tata, tambahan } = buat();
+        const skala = Math.min(lebarLayar / (tata.lebar + tambahan + TEPI_PENUH), Math.max(1, tinggiLayar - TINGGI_KEPALA_PENUH) / tata.tinggi);
+        if (!terbaik || skala > terbaik.skala) terbaik = { bentuk, tata, skala };
+        if (skala >= 1) return { bentuk, tata, skala };
+      }
+      return terbaik!;
+    };
+    const { graf, lipatan } = semua ? { graf: lipat.graf, lipatan: new Map<IdOrang, Lipatan>() }
+      : ringkaskanSampaiMuat(lipat.graf, (satu, ringkas) => susun(satu, ringkas).skala >= SKALA_TERBACA, id => kasus.urutanWafat.includes(id) || adalahLipatan(id), dibuka);
+    const { bentuk, tata } = susun(graf, lipatan);
+    return { graf, isi: lipat.isi, ringkas: lipatan, bentuk, tata };
+  }, [kasus, semua, dibuka, isi, layar]);
+  /** Layar tetap di orang tempat kelompok itu menempel (`RINGKAS:CUCU:<anak>`), atau di almarhum. */
+  const buka = (id: IdOrang) => { setTerakhirDibuka(lengkap.graf.orang[id.split(':').at(-1)!]?.id ?? null); setDibuka(new Set([...dibuka, id])); };
+  const tutupSemua = () => { setSemua(false); setDibuka(new Set()); setTerakhirDibuka(null); };
+  const adaLipatan = lengkap.ringkas.size > 0 || lengkap.isi.size > 0;
   const gambar = (peta: typeof lengkap, pilih?: (id: IdOrang) => void, bukaRingkas?: () => void) => (
-    <Bagan tata={peta.tata} label={kasus.graf.orang[kasus.graf.idPewaris]!.nama || 'almarhum'} kotak={id => {
-      if (adalahLipatan(id)) return <button key={id} type="button" className="simpul lipatan" data-lipatan onClick={() => (bukaRingkas ? bukaRingkas() : setSemua(true))}><b>Kakek nenek ke atas</b><span>{jumlahLipat(peta.isi, id)}</span><span className="buka">Tampilkan</span></button>;
-      if (id === ID_RINGKAS_SAUDARA) return <button key={id} type="button" className="simpul lipatan" onClick={bukaRingkas}><b>{samping.ringkasan!.jumlah} saudara</b><span className="buka">Tampilkan</span></button>;
+    <Bagan tata={peta.tata} berlajur={peta.bentuk === BENTUK_LENGKAP} sempit={peta.bentuk === BENTUK_SAMPING} label={kasus.graf.orang[kasus.graf.idPewaris]!.nama || 'almarhum'} kotak={id => {
+      if (adalahLipatan(id)) return <button key={id} type="button" className="simpul lipatan" data-lipatan onClick={() => (bukaRingkas ? bukaRingkas() : buka(id))}><b>{JUDUL_LIPATAN}</b><span>{sebutLipatan(peta.isi.get(id)!.length)}</span><span className="buka">{BUKA_LIPATAN}</span></button>;
+      const kelompok = peta.ringkas.get(id);
+      if (kelompok) return <button key={id} type="button" className="simpul lipatan" data-ringkas onClick={() => (bukaRingkas ? bukaRingkas() : buka(id))}><b>{kelompok.sebutan}</b>{adaBelum(kelompok) && <span>{ADA_YANG_BELUM}</span>}<span className="buka">{BUKA_LIPATAN}</span></button>;
       const satu = isi(id);
       const kelamin = kasus.graf.orang[id]!.jenisKelamin;
       const dalam = <><i className={`lambang ${kelamin}`} aria-label={kelamin === 'L' ? 'laki-laki' : 'perempuan'}>{kelamin}</i>
-        <span className="tulisan"><b>{satu.judul}</b>{satu.hubungan && <span>{satu.hubungan}</span>}{satu.keadaan && <span className="keadaan">{satu.keadaan}</span>}</span></>;
-      const bisa = pilih && satu.warna !== 'almarhum' && !kasus.graf.orang[id]!.penghubung;
-      return bisa ? <button key={id} type="button" data-orang={id} className={`simpul w-${satu.warna}`} aria-label={`Ke isian ${satu.judul}`} onClick={() => pilih(id)}>{dalam}</button>
+        <span className="tulisan"><b data-jk={kelamin}><Sebutan teks={satu.judul} /></b>{satu.hubungan && <span className="hubungan"><Sebutan teks={satu.hubungan} /></span>}{satu.keadaan && <span className={satu.warna === 'belum' ? 'hanya-pembaca' : 'keadaan'}>{satu.keadaan}</span>}</span></>;
+      const bisa = pilih && id !== kasus.graf.idPewaris && !kasus.graf.orang[id]!.penghubung;
+      return bisa ? <button key={id} type="button" data-orang={id} className={`simpul w-${satu.warna}`} aria-label={`Ke isian ${P.kapital(P.nama(kasus, id))}`} onClick={() => pilih(id)}>{dalam}</button>
         : <div key={id} data-orang={id} className={`simpul w-${satu.warna}`}>{dalam}</div>;
     }} />
   );
   const legenda = (peta: typeof lengkap) => {
     const ada = new Set<Warna>([...peta.tata.kotak.keys()].filter(id => kasus.graf.orang[id]).map(id => isi(id).warna));
     return <ul className="legenda-pohon">
-      {(Object.keys(LEGENDA) as Warna[]).filter(satu => ada.has(satu)).map(satu => <li key={satu}><i className={`contoh w-${satu}`} />{satu === 'tidak-dapat' && !bisaDihitung ? 'Masih hidup' : LEGENDA[satu]}</li>)}
+      {(Object.keys(LEGENDA) as Warna[]).filter(satu => ada.has(satu)).map(satu => <li key={satu}><i className={`contoh w-${satu}`} />{satu === 'tidak-dapat' && !pasti ? 'Masih hidup' : LEGENDA[satu]}</li>)}
       <li><i className="lambang L">L</i>Laki-laki</li><li><i className="lambang P">P</i>Perempuan</li>
     </ul>;
   };
   if (Object.keys(kasus.graf.orang).length < 2) return null;
+  const pilihHarta = almarhum.length > 1 && (
+    <div className="pilih-harta" role="radiogroup" aria-label="Pohon menampilkan harta siapa?">
+      {almarhum.map(id => <button key={id} type="button" role="radio" aria-checked={harta === id} onClick={() => setPilihan({ saatMengisi: sedangDiisi, harta: id })}>Harta {P.nama(kasus, id)}</button>)}
+    </div>
+  );
   return <>
-    <div className="panggung-pohon pohon-samping pohon-baru">
+    <div className="panggung-pohon pohon-samping pohon-baru" onPointerLeave={() => setDitunjuk(null)} onClick={() => setDitunjuk(null)}
+      onPointerOver={e => { if (e.pointerType !== 'touch') setDitunjuk((e.target as Element).closest<HTMLElement>('[data-orang]')); }}>
+      {ditunjuk?.isConnected && <TooltipOrang dekat={ditunjuk}><IsiTooltip isian={isian} id={ditunjuk.dataset.orang!} bisaKlik /></TooltipOrang>}
+      {pilihHarta}
       <PratinjauPohon skalaMaks={1} interaktif tinggiMaks={TINGGI_MAKS_SAMPING}>{gambar(samping, saatPilih, () => setPenuh(true))}</PratinjauPohon>
       {legenda(samping)}
       <button type="button" className="tautan-teks tautan-pohon-lengkap" onClick={() => setPenuh(true)}>Lihat pohon lengkap</button>
     </div>
-    {penuh && createPortal(<div className="pohon-baru"><PohonLayarPenuh key={String(semua)} pohon={gambar(lengkap)} saatTutup={() => { setPenuh(false); setSemua(false); }} bisaKetukOrang={false}
-      penjelasanOrang={id => P.jelaskanOrang(kasus, id)}
-      legenda={<>{legenda(lengkap)}{semua && <button type="button" className="lipat-lagi" onPointerDown={e => e.stopPropagation()} onClick={() => setSemua(false)}><Ikon nama="naik" ukuran={14} />Sembunyikan lagi yang sudah wafat</button>}</>} /></div>, document.body)}
+    {penuh && createPortal(<div className="pohon-baru"><PohonLayarPenuh key={`${semua}|${[...dibuka].join()}|${layar}`} fokus={terakhirDibuka ? `[data-orang="${terakhirDibuka}"]` : '.w-almarhum'} zoomPasMaks={ZOOM_PENUH_MAKS} pohon={gambar(lengkap)} saatTutup={() => { setPenuh(false); tutupSemua(); }} bisaKetukOrang={false} kepala={pilihHarta}
+      penjelasanOrang={id => <IsiTooltip isian={isian} id={id} />}
+      legenda={<>{legenda(lengkap)}{adaLipatan && <button type="button" className="lipat-lagi" onPointerDown={e => e.stopPropagation()} onClick={() => { setTerakhirDibuka(null); setSemua(true); }}>Tampilkan semua orang</button>}
+        {(semua || dibuka.size > 0) && <button type="button" className="lipat-lagi" onPointerDown={e => e.stopPropagation()} onClick={tutupSemua}><Ikon nama="naik" ukuran={14} />Sembunyikan lagi</button>}</>} /></div>, document.body)}
   </>;
 }
 
-/** Garis + kotak pada posisi tetap; jalur generasi hanya di susunan melebar. */
-function Bagan({ tata, kotak, label }: { tata: Tata; kotak: (id: IdOrang) => React.ReactNode; label: string }) {
-  const lajur = tata.tumpuk ? 0 : 128;
+/** Siapa dia dan keadaannya, lalu hasilnya per harta. `bisaKlik` = pohon ini membuka isian orangnya saat diklik. */
+function IsiTooltip({ isian, id, bisaKlik = false }: { isian: P.Isian; id: IdOrang; bisaKlik?: boolean }) {
+  const penjelasan = useMemo(() => P.jelaskanOrang(isian, id), [isian, id]);
+  const harta = useMemo(() => (penjelasan ? hasilTiapHarta(isian, id) : []), [isian, id, penjelasan]);
+  if (!penjelasan) return null;
+  const { judul, baris, bisaDiubah, adaKosong } = penjelasan;
+  const tulis = (teks: P.Teks) => teks.map((satu, nomor) => (typeof satu === 'string' ? <Sebutan key={nomor} teks={satu} />
+    : <span key={nomor} className="sebut" data-jk={isian.kasus.graf.orang[satu.orang]!.jenisKelamin}><Sebutan teks={P.nama(isian.kasus, satu.orang)} /></span>));
+  return <>
+    <b><Sebutan teks={judul} /></b>
+    <dl>{baris.map(({ label, isi, kosong }) => <div key={label}><dt>{label}</dt><dd>{kosong ? <span className="kosong-isi">{tulis(isi)}</span> : tulis(isi)}</dd></div>)}</dl>
+    {harta.length > 0 && <ul className="tiap-harta">{harta.map(satu => <li key={satu.harta}><i className={satu.status}>{satu.status === 'ya' && <Ikon nama="benar" ukuran={12} />}</i>
+      <div><span><Sebutan teks={satu.harta} /></span><b>{satu.teks}</b>{satu.sebab.length > 0 && <span>{tulis(satu.sebab)}</span>}</div></li>)}</ul>}
+    {bisaKlik && bisaDiubah && <p className={adaKosong ? 'kaki-tooltip ajak' : 'kaki-tooltip'}><Ikon nama="pensil" ukuran={14} />{adaKosong ? 'Klik untuk menjawab' : 'Klik untuk mengubah'}</p>}
+  </>;
+}
+
+/** Garis + kotak pada posisi tetap; `berlajur` = tiap generasi diberi jalur dan namanya. */
+function Bagan({ tata, kotak, label, berlajur, sempit }: { berlajur: boolean; sempit: boolean; tata: Tata; kotak: (id: IdOrang) => React.ReactNode; label: string }) {
+  const lajur = berlajur ? LEBAR_LAJUR : 0;
   return (
-    <div className="bagan" role="group" aria-label="Pohon keluarga" style={{ width: tata.lebar + lajur, height: tata.tinggi }}>
-      {!tata.tumpuk && tata.baris.map(({ generasi, y }) => <div key={generasi} className="lajur" style={{ top: y - 10, height: UKURAN_LENGKAP.tinggi + 20 }}><span>{generasi === 0 ? `Seangkatan ${label}` : GENERASI[generasi] ?? (generasi < 0 ? 'Di atas buyut' : 'Di bawah cicit')}</span></div>)}
+    <div className={sempit ? 'bagan sempit' : 'bagan'} role="group" aria-label="Pohon keluarga" style={{ width: tata.lebar + lajur, height: tata.tinggi }}>
+      {berlajur && tata.baris.map(({ generasi, y }) => <div key={generasi} className="lajur" style={{ top: y - 10, height: tata.tinggiKotak + 20 }}><span>{generasi === 0 ? `Seangkatan ${label}` : GENERASI[generasi] ?? (generasi < 0 ? 'Di atas buyut' : 'Di bawah cicit')}</span></div>)}
       <svg aria-hidden="true" style={{ left: lajur }} width={tata.lebar} height={tata.tinggi}>
         <path d={tata.ruas.map(({ titik: [a, b, c, d] }) => `M${a},${b}L${c},${d}`).join('')} />
         {tata.cincin.map(([x, y]) => <circle key={`${x}-${y}`} cx={x} cy={y} r={5} />)}

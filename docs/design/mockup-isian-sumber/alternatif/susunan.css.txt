@@ -1,0 +1,20 @@
+@import './sebutan.css';
+.tip .sebut,.tip li span.sebut{background:#303d38}
+.contoh-tip{grid-template-columns:repeat(auto-fit,minmax(min(100%,310px),1fr))}
+.tip{max-width:none}.tip dl{padding-top:12px}
+.tip .baris-kurang{color:#ffb27a}
+/* B: satu tabel; label harta sejajar dengan label keterangan. */
+.s-B .tip dl{grid-template-columns:minmax(70px,max-content) 1fr;gap:10px 16px}
+.s-B .tip dd small{display:block;font-size:14px;font-weight:400;color:#c3cec8}
+.s-B .tip .hasil-baris{display:flex;gap:8px;align-items:flex-start}.s-B .tip .hasil-baris i{margin-top:2px}
+.s-B .tip .awal{padding-top:12px;margin-top:2px;border-top:1px solid #3a4441}.s-B .tip dl{column-gap:0}.s-B .tip dt{padding-right:16px}
+/* C: hasil dulu */
+.s-C .tip ul{order:1}.s-C .tip dl{order:2}.s-C .tip .kaki{order:3}
+.s-C .tip li b{font-size:16px}.s-C .tip dl{font-size:13.5px}.s-C .tip dd{font-weight:500}
+/* D: harta berdampingan */
+.s-D .tip ul{grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px}
+.s-D .tip li{display:block;background:#232b28;border-radius:10px;padding:10px 12px}
+.s-D .tip li i{margin-bottom:6px}.s-D .tip li b{line-height:1.3}
+/* E: kepala ringkas */
+.s-E .tip header{gap:4px}.s-E .tip header span.info{color:#dfe6e2;line-height:1.65;display:block}
+.tip i{flex:none}
