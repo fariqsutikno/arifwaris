@@ -111,5 +111,34 @@ test('tidak mendapat bagian: penghalangnya disebut sesuai engine', () => {
   const kandung = tambah('saudara:', 'SAUDARA_KANDUNG');
   const sebapak = tambah('saudara:', 'SAUDARA_SEBAPAK');
   expect(hasilTiapHarta(isian, kandung)[0]!.status).toBe('ya');
-  expect(hasilTiapHarta(isian, sebapak)[0]).toMatchObject({ status: 'tidak', sebab: `Terhalang ${P.nama(isian.kasus, kandung)}` });
+  expect(hasilTiapHarta(isian, sebapak)[0]).toMatchObject({ status: 'tidak', sebab: ['Terhalang ', { orang: kandung }] });
+});
+
+test('hubungan di tooltip menandai orang yang disebut, termasuk "Suami Istri ke-2"', () => {
+  let isian = P.isianBaru('L', 'Ahmad');
+  const cari = (awalan: string) => P.daftarKartu(isian).flatMap(k => k.daftar).find(p => p.id.startsWith(awalan))!;
+  isian = P.tambahOrang(isian, cari('pasangan:'), 'ISTRI');
+  const istri = Object.keys(isian.kasus.graf.orang).at(-1)!;
+  const hubungan = (id: string) => P.jelaskanOrang(isian, id)!.baris.find(b => b.label === 'Hubungan')!.isi;
+  expect(hubungan(istri)).toEqual(['Istri ', { orang: 'PEWARIS' }]);
+  isian = P.aturKeadaan(isian, cari('pasangan:'), istri, 'wafat');
+  expect(P.jelaskanOrang(isian, istri)!.baris.filter(b => b.kosong).map(b => P.teksPolos(isian.kasus, b.isi))).toEqual(['Sebelum atau sesudah Ahmad?']);
+  isian = P.aturWaktu(isian, cari('pasangan:'), istri, 'sesudah');
+  const nikah = P.daftarKartu(isian).find(k => k.milik === istri)!.daftar.find(p => p.kunci.includes('SUAMI'))!;
+  isian = P.tambahOrang(isian, nikah, 'SUAMI');
+  expect(hubungan(Object.keys(isian.kasus.graf.orang).at(-1)!)).toEqual(['Suami ', { orang: istri }]);
+});
+
+test('cucu dari anak perempuan yang ikut wafat tetap punya sebutan, bukan "Kerabat"', () => {
+  let isian = P.isianBaru('L', 'Ahmad');
+  const cari = (uji: (p: P.Pertanyaan) => boolean) => P.daftarKartu(isian).flatMap(k => k.daftar).find(uji)!;
+  const anak = () => cari(p => p.id.startsWith('anak:PEWARIS'));
+  isian = P.tambahOrang(isian, anak(), 'ANAK_PR');
+  const putri = Object.keys(isian.kasus.graf.orang).at(-1)!;
+  isian = P.aturWaktu(P.aturKeadaan(isian, anak(), putri, 'wafat'), anak(), putri, 'sebelum');
+  const cabang = () => cari(p => p.id !== anak().id && p.id.includes(putri) && p.kunci.length > 0);
+  isian = P.tambahOrang(isian, cabang(), 'ANAK_PR');
+  const cucu = Object.keys(isian.kasus.graf.orang).at(-1)!;
+  isian = P.aturWaktu(P.aturKeadaan(isian, cabang(), cucu, 'wafat'), cabang(), cucu, 'sesudah');
+  expect(P.nama(isian.kasus, cucu)).toBe('Anak perempuan dari Anak perempuan');
 });

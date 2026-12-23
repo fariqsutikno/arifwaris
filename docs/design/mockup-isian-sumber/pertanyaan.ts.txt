@@ -44,8 +44,10 @@ function sebutanLewatKerabat(kasus: Kasus, id: IdOrang): string | undefined {
     if (!TANPA_SEBUTAN.test(label)) return `${label} dari ${namaSingkat(kasus, mayit)}`;
   }
   const { idAyah, idIbu, jenisKelamin } = graf.orang[id]!;
-  const orangTua = [idAyah, idIbu].find(satu => satu && !graf.orang[satu]!.penghubung);
-  if (giliran >= 0 || !orangTua) return undefined;
+  // Almarhum hanya boleh disebut lewat orang tua yang sebutannya tidak balik merujuk ke dia ("Ibu dari X" ↔ "Anak dari Y").
+  const punyaSebutanSendiri = (satu: IdOrang) => !!graf.orang[satu]!.nama || [graf.idPewaris, ...urutanWafat.slice(0, giliran)].some(mayit => mayit === satu || !TANPA_SEBUTAN.test(labelOrangChecklist(graf, mayit, satu)));
+  const orangTua = [idAyah, idIbu].find(satu => satu && !graf.orang[satu]!.penghubung && (giliran < 0 || punyaSebutanSendiri(satu)));
+  if (!orangTua) return undefined;
   const sejenis = anakDari(kasus, orangTua).filter(satu => graf.orang[satu]!.jenisKelamin === jenisKelamin && !graf.orang[satu]!.nama);
   return `Anak ${jenisKelamin === 'L' ? 'laki-laki' : 'perempuan'}${sejenis.length > 1 ? ` ke-${sejenis.indexOf(id) + 1}` : ''} dari ${namaSingkat(kasus, orangTua)}`;
 }
@@ -129,27 +131,52 @@ export function tampilkan(kasus: Kasus, id: IdOrang, peran = sebutPeran(kasus, i
 }
 const sebutPeran = (kasus: Kasus, id: IdOrang) => kapital(nama({ ...kasus, graf: ubahNama(kasus.graf, id, '') }, id));
 
-export interface Penjelasan { judul: string; baris: Array<[label: string, isi: string]>; bisaDiubah: boolean; kurang: string | null }
-/** Keterangan satu orang di tooltip pohon: siapa dia, keadaannya, dan apa yang belum diisi. Hasil per harta: hasil.ts. */
+/** Kalimat yang menyebut orang; di layar, orangnya jadi pill berlambang. */
+export type Teks = Array<string | { orang: IdOrang }>;
+export const teksPolos = (kasus: Kasus, teks: Teks) => teks.map(satu => (typeof satu === 'string' ? satu : nama(kasus, satu.orang))).join('');
+/** "Suami Istri ke-2" → "Suami " + orang Istri ke-2, bila kalimatnya berakhir dengan sebutan salah satu `calon`. */
+export function tandaiAkhir(kasus: Kasus, kalimat: string, calon: IdOrang[]): Teks {
+  const cocok = calon.filter(id => kalimat.endsWith(` ${nama(kasus, id)}`)).sort((a, b) => nama(kasus, b).length - nama(kasus, a).length)[0];
+  return cocok ? [kalimat.slice(0, -nama(kasus, cocok).length), { orang: cocok }] : [kalimat];
+}
+
+/** `kosong` = tempat jawaban yang belum terisi; isinya pertanyaannya. */
+export interface BarisPenjelasan { label: string; isi: Teks; kosong?: true }
+export interface Penjelasan { judul: string; baris: BarisPenjelasan[]; bisaDiubah: boolean; adaKosong: boolean }
+/** Keterangan satu orang di tooltip pohon: siapa dia, keadaannya, dan apa yang tinggal dijawab. Hasil per harta: hasil.ts. */
 export function jelaskanOrang(isian: Isian, id: IdOrang): Penjelasan | null {
   const { kasus } = isian;
   const { orang, idPewaris } = kasus.graf;
   const satu = orang[id];
   if (!satu) return null;
   const pewaris = nama(kasus, idPewaris);
-  if (id === idPewaris) return { judul: kapital(pewaris), baris: [['Keadaan', 'Almarhum']], bisaDiubah: false, kurang: null };
+  if (id === idPewaris) return { judul: kapital(pewaris), baris: [{ label: 'Keadaan', isi: ['Almarhum'] }], bisaDiubah: false, adaKosong: false };
   const tempat = daftarKartu(isian).flatMap(kartu => kartu.daftar).find(p => p.orang.includes(id));
   const [sebutan, asal] = pecahSebutan(sebutPeran(kasus, id));
+  const tercatat = (lain: IdOrang | undefined): lain is IdOrang => !!lain && !orang[lain]!.penghubung;
+  const terdekat = [satu.idAyah, satu.idIbu, ...pasanganDari(kasus, id), ...anakDari(kasus, id), tempat?.milik].filter(tercatat);
   // Kerabat langsung pewaris disebut "Ibu Ahmad"; yang lain sebutannya sudah menyebut lewat siapa.
-  const hubungan = [tempat?.milik === idPewaris ? `${sebutan.replace(/ ke-\d+$/, '')} ${pewaris}` : sebutan, asal].filter(Boolean).join(' ');
-  const kurang = satu.penghubung || !tempat ? null : kurangOrang(isian, id, tempat.milik);
-  const keadaan = satu.penghubung || (kurang && keadaanTerpilih(kasus, id) === null) ? 'Belum diisi' : JELAS_KEADAAN[keadaanOrang(kasus, id)]?.(pewaris) ?? '';
-  const tercatat = (lain: IdOrang | undefined) => !!lain && !orang[lain]!.penghubung;
+  const hubungan: Teks = tempat?.milik === idPewaris
+    ? [`${sebutan.replace(/ ke-\d+$/, '')} `, { orang: idPewaris }, ...(asal ? tandaiAkhir(kasus, ` ${asal}`, terdekat) : [])]
+    : tandaiAkhir(kasus, [sebutan, asal].filter(Boolean).join(' '), terdekat);
   // Kunci ANAK_LK/ANAK_PR tidak melihat orang tua satunya, jadi bagian mereka dari harta pewaris sama.
   const orangTuaKosong = satu.idAyah === idPewaris && !tercatat(satu.idIbu) ? 'Ibu' : satu.idIbu === idPewaris && !tercatat(satu.idAyah) ? 'Ayah' : null;
-  const baris: Array<[string, string]> = [['Hubungan', hubungan], ['Keadaan', keadaan], ['Kurang', kurang ? kapital(kurang.replace(/^[^:?]+: /, '')) : ''],
-    [orangTuaKosong ?? '', orangTuaKosong ? `Belum diisi, tidak memengaruhi harta ${pewaris}` : '']];
-  return { judul: satu.nama || sebutan, baris: baris.filter(([, isi]) => isi), bisaDiubah: !!tempat, kurang };
+  const baris: BarisPenjelasan[] = [{ label: 'Hubungan', isi: hubungan }, ...barisKeadaan(isian, id, tempat?.milik ?? null),
+    ...(orangTuaKosong ? [{ label: orangTuaKosong, isi: [`Belum dicatat, tidak memengaruhi harta ${pewaris}`] }] : [])];
+  return { judul: satu.nama || sebutan, baris, bisaDiubah: !!tempat, adaKosong: baris.some(({ kosong }) => kosong) };
+}
+/** `milik` = almarhum yang keluarganya sedang ditanya; null = orang ini belum punya pertanyaan. */
+function barisKeadaan(isian: Isian, id: IdOrang, milik: IdOrang | null): BarisPenjelasan[] {
+  const { kasus } = isian;
+  if (!milik) return [{ label: 'Keadaan', isi: ['Belum ditanyakan'] }];
+  const { idPewaris } = kasus.graf;
+  const terpilih = keadaanTerpilih(kasus, id);
+  if (terpilih === null) return [{ label: 'Keadaan', isi: ['Masih hidup atau wafat?'], kosong: true }];
+  if (kurangOrang(isian, id, milik)) {
+    return terpilih === 'wafat' ? [{ label: 'Keadaan', isi: ['Sudah wafat'] }, { label: 'Kapan', isi: [`Sebelum atau sesudah ${nama(kasus, milik)}?`], kosong: true }]
+      : [{ label: 'Keadaan', isi: ['Belum tahu'] }, { label: 'Kabar', isi: ['Hilang tanpa kabar atau tidak?'], kosong: true }];
+  }
+  return [{ label: 'Keadaan', isi: tandaiAkhir(kasus, JELAS_KEADAAN[keadaanOrang(kasus, id)]?.(nama(kasus, idPewaris)) ?? '', [idPewaris]) }];
 }
 
 /** "Belum tahu" tidak berarti "tanya semuanya": tiap kemungkinan dicoba ke engine. */

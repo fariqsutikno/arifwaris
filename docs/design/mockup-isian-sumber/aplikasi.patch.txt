@@ -96,7 +96,7 @@
 +  const kotak = useRef<HTMLDivElement>(null);
 +  const [posisi, setPosisi] = useState({ top: 0, left: 0 });
 +  useLayoutEffect(() => {
-+    if (kotak.current) setPosisi(hitungPosisi(dekat.getBoundingClientRect(), { lebar: kotak.current.offsetWidth, tinggi: kotak.current.offsetHeight }, { lebar: window.innerWidth, tinggi: window.innerHeight }));
++    if (kotak.current) setPosisi(hitungPosisi(dekat.getBoundingClientRect(), { lebar: kotak.current.offsetWidth, tinggi: kotak.current.offsetHeight }, { lebar: document.documentElement.clientWidth, tinggi: window.innerHeight }));
 +  }, [dekat]);
 +  return createPortal(<div ref={kotak} role="tooltip" className="tooltip tooltip-orang" style={posisi}>{children}</div>, document.body);
 +}

@@ -2,7 +2,7 @@
 import { hitungDzawilArham, hitungMunasakhat, type IdOrang, type InputEngine, type StatusOrang } from '@waris/engine';
 import type { Kasus } from '../src/kasus';
 import { keadaanOrang } from '../src/keadaanOrang';
-import { adaBelumPasti, daftarKartu, keInputEngine, masihBelumDiisi, nama, saatWafat, type Isian } from './pertanyaan';
+import { adaBelumPasti, daftarKartu, keInputEngine, masihBelumDiisi, nama, saatWafat, tandaiAkhir, type Isian, type Teks } from './pertanyaan';
 
 export interface Bagian { id: IdOrang; saham: bigint; total: bigint }
 export const masihAdaYangBelumPasti = (kasus: Kasus) => !!kasus.gharqa || adaBelumPasti(kasus) || Object.values(kasus.graf.orang).some(o => o.statusHidup === 'tidakDiketahui');
@@ -49,8 +49,14 @@ function bagiHarta({ kasus, jawab }: Isian, mayit: IdOrang): Pembagian | null {
 }
 export const penerimaHarta = (isian: Isian, mayit: IdOrang): Set<IdOrang> | null => bagiHarta(isian, mayit)?.penerima ?? null;
 
-export interface HasilHarta { harta: string; status: 'ya' | 'tidak' | 'belum'; teks: string; sebab: string }
+export interface HasilHarta { harta: string; status: 'ya' | 'tidak' | 'belum'; teks: string; sebab: Teks }
 const MANI: Partial<Record<string, (mayit: string) => string>> = { ikhtilafDin: mayit => `Berbeda agama dengan ${mayit}`, qatl: mayit => `Menjadi penyebab wafatnya ${mayit}` };
+
+/** Yang belum terjawab di keluarga `mayit`; kalau di sana sudah lengkap, di seluruh kasus. */
+const sisaPertanyaan = (isian: Isian, mayit: IdOrang): number => {
+  const belum = daftarKartu(isian).flatMap(kartu => kartu.daftar.filter(p => p.kurang !== null).map(() => kartu.milik));
+  return belum.filter(milik => milik === mayit).length || belum.length;
+};
 
 /** Bagi tiap harta: orang ini mendapat bagian atau tidak, dan kenapa. Alasannya dibaca dari status engine, tidak ditebak. */
 export function hasilTiapHarta(isian: Isian, id: IdOrang): HasilHarta[] {
@@ -60,19 +66,23 @@ export function hasilTiapHarta(isian: Isian, id: IdOrang): HasilHarta[] {
   const sebut = (lain: IdOrang) => nama(kasus, lain);
   const keadaan = keadaanOrang(kasus, id);
   // Sebabnya sudah tertulis di baris Keadaan, dan berlaku untuk semua harta.
-  if (keadaan === 'wafatSebelum' || keadaan === 'bersamaan') return [{ harta: urutan.length > 1 ? 'Semua harta' : `Harta ${sebut(urutan[0]!)}`, status: 'tidak', teks: 'Tidak mendapat bagian', sebab: keadaan === 'bersamaan' ? 'Yang wafat bersamaan tidak saling mewarisi' : '' }];
+  if (keadaan === 'wafatSebelum' || keadaan === 'bersamaan') return [{ harta: urutan.length > 1 ? 'Semua harta' : `Harta ${sebut(urutan[0]!)}`, status: 'tidak', teks: 'Tidak mendapat bagian', sebab: keadaan === 'bersamaan' ? ['Yang wafat bersamaan tidak saling mewarisi'] : [] }];
   // Yang wafat belakangan hanya bisa mewarisi harta almarhum sebelum dirinya.
   return (urutan.includes(id) ? urutan.slice(0, urutan.indexOf(id)) : urutan).map(mayit => {
     const harta = `Harta ${sebut(mayit)}`;
     const lengkap = kartuLengkap(isian, mayit);
     const pembagian = bagiHarta(isian, mayit);
-    if (!pembagian) return { harta, status: 'belum', teks: 'Belum bisa ditentukan', sebab: lengkap ? 'Masih ada yang belum pasti' : `Isian keluarga ${sebut(mayit)} belum lengkap` };
+    if (!pembagian) {
+      const sisa = sisaPertanyaan(isian, mayit);
+      return sisa ? { harta, status: 'belum', teks: 'Dihitung sesudah semua terjawab', sebab: [`Tinggal ${sisa} pertanyaan lagi`] }
+        : { harta, status: 'belum', teks: 'Belum bisa dihitung', sebab: ['Masih ada yang belum pasti'] };
+    }
     const dapat = pembagian.penerima.has(id);
     const status = pembagian.statusOrang[id];
-    const sebab = dapat ? (urutan.includes(id) ? 'Diteruskan ke keluarganya' : '')
-      : status?.jenis === 'mahjub' ? `Terhalang ${status.oleh.map(sebut).join(', ')}`
-        : status?.jenis === 'mamnu' ? MANI[status.mani]?.(sebut(mayit)) ?? ''
-          : status?.jenis === 'ahliWaris' ? 'Harta sudah habis untuk ahli waris lain' : `Bukan ahli waris ${sebut(mayit)}`;
+    const sebab: Teks = dapat ? (urutan.includes(id) ? ['Diteruskan ke keluarganya'] : [])
+      : status?.jenis === 'mahjub' ? ['Terhalang ', ...status.oleh.flatMap((orang, nomor) => (nomor ? [', ', { orang }] : [{ orang }]))]
+        : status?.jenis === 'mamnu' ? tandaiAkhir(kasus, MANI[status.mani]?.(sebut(mayit)) ?? '', [mayit])
+          : status?.jenis === 'ahliWaris' ? ['Harta sudah habis untuk ahli waris lain'] : ['Bukan ahli waris ', { orang: mayit }];
     const teks = dapat ? 'Mendapat bagian' : 'Tidak mendapat bagian';
     return { harta, status: dapat ? 'ya' : 'tidak', teks: lengkap ? teks : `Sementara: ${teks.toLowerCase()}`, sebab };
   });

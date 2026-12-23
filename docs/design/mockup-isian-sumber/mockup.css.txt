@@ -121,24 +121,22 @@ button.simpul:focus-visible{outline:3px solid #ffd76a;outline-offset:2px}
 .keadaan-orang.k-wafatSesudah{background:#ffe9a8;color:#4a3600}
 .keadaan-orang.k-belumDiisi{padding:0;background:none;color:#8a3409}
 .sebab-kartu{margin:-6px 0 0}
-/* Kemajuan di bar bawah: satu ruas = satu pertanyaan. */
-.bar-bawah .alasan{flex:0 1 420px;max-width:none;display:grid;gap:4px;justify-items:end}
-.kemajuan{display:grid;gap:4px;width:100%}
-.kemajuan .satu{display:grid;grid-template-columns:minmax(0,96px) minmax(0,1fr) 62px;gap:10px;align-items:center;text-align:start;font-weight:500}
-.kemajuan b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--ink);font-weight:600}
-.kemajuan .satu>span:last-child{text-align:end;white-space:nowrap}
-.ruas{display:flex;gap:3px}
-.ruas i{flex:1;height:8px;border-radius:4px;background:#d3dacf}
-.ruas i.isi{background:var(--sukses)}
-.ruas i.kini{background:var(--aksen)}
-@media(prefers-reduced-motion:no-preference){.ruas i{transition:background .25s}}
-@media(max-width:560px){.bar-bawah .alasan{flex-basis:100%;justify-items:start}.kemajuan{width:100%}.kemajuan .satu:not(.kini){display:none}}
+/* Kemajuan di bar bawah: satu baris dan garis tipis. */
+.bar-bawah .alasan{flex:0 1 auto;max-width:360px}
+.kemajuan{display:grid;gap:6px;min-width:180px}
+.kemajuan>span:first-child{display:flex;gap:16px;justify-content:space-between;color:var(--ink-muted);font-weight:500}
+.kemajuan b{color:var(--ink);font-weight:600;white-space:nowrap}
+.garis{height:3px;border-radius:2px;background:#d3dacf;overflow:hidden}
+.garis i{display:block;height:100%;background:var(--sukses)}
+@media(prefers-reduced-motion:no-preference){.garis i{transition:width .25s}}
+@media(max-width:560px){.bar-bawah .alasan{flex-basis:100%;max-width:none}}
 /* Tooltip orang: keterangan berlabel, lalu satu blok per harta. */
 .tooltip-orang{display:grid;gap:12px;width:max-content;max-width:min(320px,calc(100vw - 16px));padding:16px;font-size:14px;line-height:1.4;font-weight:400}
 .tooltip-orang>b{font:600 18px/1.25 var(--font-display)}
 .tooltip-orang dl{margin:0;padding-top:12px;border-top:1px solid #3a4441;display:grid;gap:6px}
 .tooltip-orang dl>div{display:grid;grid-template-columns:70px 1fr;gap:14px}
 .tooltip-orang dt,.tiap-harta span,.kaki-tooltip{color:#c3cec8}
+.tooltip-orang dt,.tooltip-orang dd{line-height:1.65}
 .tooltip-orang dd{margin:0;font-weight:600}
 .tooltip-orang dd span,.tiap-harta span span{color:inherit;display:inline}
 .tiap-harta{list-style:none;margin:0;padding:12px 0 0;border-top:1px solid #3a4441;display:grid;gap:12px}
@@ -148,7 +146,7 @@ button.simpul:focus-visible{outline:3px solid #ffd76a;outline-offset:2px}
 .tiap-harta i{box-sizing:border-box;width:20px;height:20px;margin-top:1px;border:1.5px solid #8f9b95;border-radius:50%;display:grid;place-items:center}
 .tiap-harta i.ya{background:#34d08c;border-color:#34d08c;color:#0a2326}
 .tiap-harta i.tidak::after{content:"";width:8px;height:2px;background:#c3cec8}
-.tiap-harta i.belum{padding:0;border-style:dashed;border-color:#ffb27a}
+.tiap-harta i.belum{padding:0;border-style:dashed;border-color:#ffd27a}
 .kaki-tooltip{margin:0;padding-top:10px;border-top:1px solid #3a4441;display:flex;gap:8px;align-items:center}
 .orang:not(.isi-terbuka) .judul-bernama,.orang:not(.isi-terbuka) .judul-bernama .judul{flex:1}
 .lembar-wizard .kerangka-utama{max-width:none}
@@ -160,3 +158,11 @@ button.simpul:focus-visible{outline:3px solid #ffd76a;outline-offset:2px}
 .kartu-almarhum .isi:has(.daftar-ringkas)+.aksi-teks{right:18px}
 .isi:has(.daftar-ringkas)>:first-child{padding-right:84px}
 @media(max-width:560px){.terjawab .daftar-ringkas,.kartu-almarhum .daftar-ringkas{margin-left:-36px}}
+/* Nama orang di tooltip: pill kecil, tidak menambah tinggi baris. */
+.tooltip-orang .sebut,.tiap-harta span .sebut{display:inline-block;max-width:100%;box-sizing:border-box;padding:.12em .4em .12em .2em;border-radius:.4em;background:#303d38;color:#fff;font-size:.93em;font-weight:600;line-height:1.25}
+.sebut::before{content:attr(data-jk);display:inline-block;width:1.45em;height:1.45em;margin-right:.4em;border-radius:.3em;background:#3a78bd;color:#fff;font:700 .66em/1.45em var(--font-sans);text-align:center;vertical-align:.13em}
+.sebut[data-jk=P]::before{background:#b9507f;border-radius:50%}
+/* Tempat jawaban yang masih kosong: putus-putus seperti kotak orangnya di pohon. */
+.tooltip-orang dd .kosong-isi{display:inline-block;padding:2px 9px;border:1.5px dashed #ffd27a;border-radius:8px;color:#ffe3a6;font-weight:600;line-height:1.45}
+
+.kaki-tooltip.ajak{color:#ffd27a;font-weight:600}

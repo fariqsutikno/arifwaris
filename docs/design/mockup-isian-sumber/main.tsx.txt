@@ -110,7 +110,7 @@ function Mockup() {
   const adaHidup = Object.values(kasus.graf.orang).some(o => o.statusHidup !== 'wafat' && !o.penghubung);
 
   const banyakBaru = belum.filter(p => baru[p.id]).length;
-  const status = belum.length ? (tandai ? belum[0]!.kurang! : banyakBaru ? `Ada ${banyakBaru} pertanyaan baru dari perubahanmu. Jawaban lainnya tetap tersimpan.` : `Berikutnya: ${kecil(belum[0]!.pendek)}`)
+  const status = belum.length ? (tandai ? belum[0]!.kurang! : banyakBaru ? `Ada ${banyakBaru} pertanyaan baru dari perubahanmu. Jawaban lainnya tetap tersimpan.` : null)
     : adaHidup ? 'Semua pertanyaan sudah dijawab.' : 'Belum ada kerabat yang masih hidup. Kalau memang tidak ada, lanjutkan.';
   return <>
     <div className="bilah-mockup"><b>Mockup</b>{SKENARIO.map((satu, nomor) => <button key={satu.nama} type="button" aria-pressed={nomor === skenario} onClick={() => pilihSkenario(nomor)}>{satu.nama}</button>)}</div>
@@ -158,7 +158,7 @@ function Mockup() {
             {!aktif && <p className="pengantar" id="semua-terjawab" tabIndex={-1}><b>Semua pertanyaan sudah dijawab.</b> Kalau ada yang salah, tekan Ubah. Kalau sudah benar, lanjut ke Periksa.</p>}
           </div>
         </KerangkaLangkah>
-        <BarBawah saatKembali={() => {}} status={<><Kemajuan kasus={kasus} kartu={kartu} aktif={aktif} />{status}</>} aksi={{ label: 'Lanjut: Periksa', sebagai: 'tombol', saatKlik: klikPeriksa }} />
+        <BarBawah saatKembali={() => {}} status={<Kemajuan kasus={kasus} kartu={kartu} aktif={aktif} pesan={status} />} aksi={{ label: 'Lanjut: Periksa', sebagai: 'tombol', saatKlik: klikPeriksa }} />
       </main>
     </div>
     {ditunda && <DialogKonfirmasi bahaya judul={ditunda.dihapus ? `Hapus ${P.nama(kasus, ditunda.dihapus)}?` : 'Ganti jawaban ini?'} labelLanjut={ditunda.dihapus ? 'Ya, hapus' : 'Ya, ganti'} labelBatal="Batal"
@@ -169,19 +169,14 @@ function Mockup() {
   </>;
 }
 
-/** Satu ruas = satu pertanyaan. Kalau almarhumnya banyak atau layarnya sempit, hanya yang sedang diisi yang tampil. */
-const MAKS_BARIS_KEMAJUAN = 2;
-function Kemajuan({ kasus, kartu, aktif }: { kasus: Kasus; kartu: P.Kartu[]; aktif: P.Pertanyaan | undefined }) {
+/** Satu baris untuk almarhum yang sedang diisi, dengan garis tipis di bawahnya. `pesan` menggantikan hitungannya. */
+function Kemajuan({ kasus, kartu, aktif, pesan }: { kasus: Kasus; kartu: P.Kartu[]; aktif: P.Pertanyaan | undefined; pesan: string | null }) {
   const kini = kartu.find(satu => satu.daftar.includes(aktif!)) ?? kartu.at(-1)!;
-  return <span className="kemajuan">{(kartu.length > MAKS_BARIS_KEMAJUAN ? [kini] : kartu).map(satu => {
-    const terjawab = satu.daftar.filter(p => p.kurang === null).length;
-    const jumlah = `${terjawab} dari ${satu.daftar.length}`;
-    return <span key={satu.milik} className={satu === kini ? 'satu kini' : 'satu'}>
-      <b>{P.kapital(P.nama(kasus, satu.milik))}</b>
-      <span className="ruas" aria-hidden="true">{satu.daftar.map(p => <i key={p.id} className={p === aktif ? 'kini' : p.kurang === null ? 'isi' : ''} />)}</span>
-      <span>{terjawab === satu.daftar.length ? 'selesai' : jumlah}</span>
-    </span>;
-  })}</span>;
+  const terjawab = kini.daftar.filter(p => p.kurang === null).length;
+  return <span className="kemajuan">
+    <span>{pesan ?? <>{P.kapital(P.nama(kasus, kini.milik))}<b>{terjawab} dari {kini.daftar.length}</b></>}</span>
+    <span className="garis" aria-hidden="true"><i style={{ width: `${(terjawab / kini.daftar.length) * 100}%` }} /></span>
+  </span>;
 }
 
 /** Bukti bahwa isian mockup benar-benar bisa dihitung engine, bukan data karangan. */

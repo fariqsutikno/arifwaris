@@ -117,13 +117,15 @@ function IsiTooltip({ isian, id, bisaKlik = false }: { isian: P.Isian; id: IdOra
   const penjelasan = useMemo(() => P.jelaskanOrang(isian, id), [isian, id]);
   const harta = useMemo(() => (penjelasan ? hasilTiapHarta(isian, id) : []), [isian, id, penjelasan]);
   if (!penjelasan) return null;
-  const { judul, baris, bisaDiubah, kurang } = penjelasan;
+  const { judul, baris, bisaDiubah, adaKosong } = penjelasan;
+  const tulis = (teks: P.Teks) => teks.map((satu, nomor) => (typeof satu === 'string' ? <Sebutan key={nomor} teks={satu} />
+    : <span key={nomor} className="sebut" data-jk={isian.kasus.graf.orang[satu.orang]!.jenisKelamin}><Sebutan teks={P.nama(isian.kasus, satu.orang)} /></span>));
   return <>
     <b><Sebutan teks={judul} /></b>
-    <dl>{baris.map(([label, isi]) => <div key={label}><dt>{label}</dt><dd><Sebutan teks={isi} /></dd></div>)}</dl>
+    <dl>{baris.map(({ label, isi, kosong }) => <div key={label}><dt>{label}</dt><dd>{kosong ? <span className="kosong-isi">{tulis(isi)}</span> : tulis(isi)}</dd></div>)}</dl>
     {harta.length > 0 && <ul className="tiap-harta">{harta.map(satu => <li key={satu.harta}><i className={satu.status}>{satu.status === 'ya' && <Ikon nama="benar" ukuran={12} />}</i>
-      <div><span><Sebutan teks={satu.harta} /></span><b>{satu.teks}</b>{satu.sebab && <span><Sebutan teks={satu.sebab} /></span>}</div></li>)}</ul>}
-    {bisaKlik && bisaDiubah && <p className="kaki-tooltip"><Ikon nama="pensil" ukuran={14} />{kurang ? 'Klik untuk mengisi' : 'Klik untuk mengubah'}</p>}
+      <div><span><Sebutan teks={satu.harta} /></span><b>{satu.teks}</b>{satu.sebab.length > 0 && <span>{tulis(satu.sebab)}</span>}</div></li>)}</ul>}
+    {bisaKlik && bisaDiubah && <p className={adaKosong ? 'kaki-tooltip ajak' : 'kaki-tooltip'}><Ikon nama="pensil" ukuran={14} />{adaKosong ? 'Klik untuk menjawab' : 'Klik untuk mengubah'}</p>}
   </>;
 }
 

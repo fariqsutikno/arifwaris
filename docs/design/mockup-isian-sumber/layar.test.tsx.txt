@@ -190,9 +190,11 @@ test('satu almarhum: tidak ada pilihan harta; ibu anak dijelaskan di tooltip', (
   expect(document.querySelector('.pilih-harta')).toBeNull();
   fireEvent.pointerOver(document.querySelector('.pohon-samping [aria-label="Ke isian Anak laki-laki"]')!);
   const tooltip = screen.getByRole('tooltip');
-  expect([...tooltip.querySelectorAll('dl > div')].map(satu => [...satu.children].map(isi => isi.textContent))).toEqual([['Hubungan', 'Anak laki-laki Ahmad'], ['Keadaan', 'Belum diisi'], ['Kurang', 'Masih hidup atau sudah wafat?'], ['Ibu', 'Belum diisi, tidak memengaruhi harta Ahmad']]);
+  expect([...tooltip.querySelectorAll('dl > div')].map(satu => [...satu.children].map(isi => isi.textContent))).toEqual([['Hubungan', 'Anak laki-laki Ahmad'], ['Keadaan', 'Masih hidup atau wafat?'], ['Ibu', 'Belum dicatat, tidak memengaruhi harta Ahmad']]);
   expect(tooltip.querySelector('.tiap-harta')).toBeNull();
-  expect(tooltip.textContent).toContain('Klik untuk mengisi');
+  expect(tooltip.textContent).toContain('Klik untuk menjawab');
+  expect([...tooltip.querySelectorAll('.sebut')].map(satu => satu.textContent)).toEqual(['Ahmad']);
+  expect(tooltip.querySelector('.kosong-isi')!.textContent).toBe('Masih hidup atau wafat?');
 });
 
 test('tooltip: satu blok per harta, alasannya dari engine', () => {
@@ -202,8 +204,8 @@ test('tooltip: satu blok per harta, alasannya dari engine', () => {
     return [...screen.getByRole('tooltip').querySelectorAll('.tiap-harta li')].map(satu => [...satu.querySelector('div')!.children].map(isi => isi.textContent));
   };
   expect(blok('Hasan')).toEqual([['Harta Ahmad', 'Mendapat bagian', 'Diteruskan ke keluarganya']]);
-  expect(blok('Siti')).toEqual([['Harta Ahmad', 'Mendapat bagian'], ['Harta Hasan', 'Belum bisa ditentukan', 'Isian keluarga Hasan belum lengkap']]);
-  expect(document.querySelectorAll('.kemajuan .satu')).toHaveLength(2);
+  expect(blok('Siti')).toEqual([['Harta Ahmad', 'Mendapat bagian'], ['Harta Hasan', 'Dihitung sesudah semua terjawab', expect.stringMatching(/^Tinggal \d+ pertanyaan lagi$/)]]);
+  expect(document.querySelector('.kemajuan')!.textContent).toMatch(/\d+ dari \d+$/);
 });
 
 test('orang tua dan nenek ditanya walau ada anak: alasannya ditulis', () => {
