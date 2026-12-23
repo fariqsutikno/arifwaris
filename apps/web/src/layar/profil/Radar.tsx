@@ -17,8 +17,8 @@ export function Radar({ sumbu, aria }: { sumbu: readonly SumbuRadar[]; aria: str
     <svg className="pf-radar" viewBox="-80 0 560 350" role="img" aria-label={aria}>
       {CINCIN.map(skala => <polygon key={skala} points={poligon(n, () => (R * skala) / TINGKAT_MAKS)} fill="none" stroke="var(--outline)" />)}
       {sumbu.map((_, indeks) => { const [x, y] = titik(indeks, n, R); return <line key={indeks} x1={PUSAT_X} y1={PUSAT_Y} x2={x} y2={y} stroke="var(--outline)" />; })}
-      <polygon points={poligon(n, indeks => (Math.max(sumbu[indeks]!.nilai, NILAI_MIN_TAMPIL) * R) / TINGKAT_MAKS)} fill="rgba(242,104,42,.2)" stroke="#f2682a" strokeWidth="2.5" strokeLinejoin="round" />
-      {sumbu.map((isi, indeks) => { const [x, y] = titik(indeks, n, (Math.max(isi.nilai, NILAI_MIN_TAMPIL) * R) / TINGKAT_MAKS); return <circle key={indeks} cx={x} cy={y} r="4.5" fill="#f2682a" />; })}
+      <polygon points={poligon(n, indeks => (Math.max(sumbu[indeks]!.nilai, NILAI_MIN_TAMPIL) * R) / TINGKAT_MAKS)} fill="rgba(242,104,42,.2)" stroke="var(--aksen)" strokeWidth="2.5" strokeLinejoin="round" />
+      {sumbu.map((isi, indeks) => { const [x, y] = titik(indeks, n, (Math.max(isi.nilai, NILAI_MIN_TAMPIL) * R) / TINGKAT_MAKS); return <circle key={indeks} cx={x} cy={y} r="4.5" fill="var(--aksen)" />; })}
       {sumbu.map((isi, indeks) => {
         const [x, y] = titik(indeks, n, R + 20);
         const kata = isi.nama.split(' ');

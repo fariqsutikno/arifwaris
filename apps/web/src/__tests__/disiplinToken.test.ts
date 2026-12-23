@@ -5,9 +5,9 @@ import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 
 const FOLDER_GAYA = join(__dirname, '..', 'gaya');
-const BATAS_HEX_DI_LUAR_TOKEN = 288; // naik dari 216 saat merge main (halaman Latihan/Profil baru); turunkan lagi saat hex itu ditokenkan
+const BATAS_HEX_DI_LUAR_TOKEN = 216;
 // Hex di TS/TSX. Palet avatar (hasil/warnaOrang.ts, 11 hex) sengaja tetap: warnanya data per orang, bukan token tema.
-const BATAS_HEX_DI_KODE = 50; // naik dari 29 saat merge main (Latihan/Profil baru)
+const BATAS_HEX_DI_KODE = 29;
 
 const berkasCss = readdirSync(FOLDER_GAYA).filter((nama) => nama.endsWith('.css'));
 const isi = (nama: string) => readFileSync(join(FOLDER_GAYA, nama), 'utf8');

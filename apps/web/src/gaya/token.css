@@ -30,4 +30,13 @@
   /* Warna sinar sorotan langkah perhitungan, satu per peran; sama di pohon, tabel, dan legenda. */
   --sorot-pewaris:#5d6487;--sorot-ahli-waris:#2f5bff;--sorot-penyebab:#f07800;--sorot-mahjub:#d62f33;
   --sorot-bukan:#8a8fa8;--sorot-fardh:#138a4b;--sorot-ashabah:#8b3dff;
+  /* Warna halaman Latihan soal, Profil, dan lencana (ditokenkan dari latihanSoal.css/profil.css/TSX). */
+  --ls-ok:#1b7a50;--ls-ok-soft:#dcefe4;--ls-rest:#dde6da;--ls-jingga-tinta:#8a330a;--ls-amber:#8a5200;--ls-bad:#b8321f;
+  --lencana-terkunci:#dfe5dc;--lencana-ikon-terkunci:#9aa69c;
+  --ls-isian-bayang:#7c8781;--ls-garis-putus:#b9c6b6;--ls-radio:#9aa79f;--ls-salah-hero:#ffc2b3;--ls-hero-redup:#d5e2dc;--ls-hero-ok:#7fdcae;--ls-hero-label:#cfe0d8;--ls-hero-petunjuk:#f0c070;--ls-hero-dibuka:#ff9a85;
+  --pf-avatar:#f6c9a8;--pf-avatar-tinta:#4a1c05;--pf-kuning-tinta:#b27a0c;--pf-tips-latar:#fdf1d8;
+  --tingkat-2:#a7d5b9;--tingkat-3:#4fa877;--tingkat-4:#1b5e3d;--tingkat-0:#c8d2c6;--tingkat-1:#e0b25c;
+  --hitam:#000;
+  --lencana-perunggu-latar:#f6e3d1;--lencana-perunggu-tinta:#7a4519;--lencana-perak-latar:#e4e9ee;--lencana-perak-tinta:#3e4a55;--lencana-emas-latar:#fbefc4;--lencana-emas-tinta:#6e4f00;--lencana-perunggu-1:#f4c08c;--lencana-perunggu-2:#c47a3c;--lencana-perunggu-3:#8a4f1f;--lencana-perak-1:#f6f8fa;--lencana-perak-2:#b3bec7;--lencana-perak-3:#7d8994;--lencana-emas-1:#fff0b3;--lencana-emas-2:#e2b23a;--lencana-emas-3:#a87708;--lencana-kunci-1:#eef2ec;--lencana-kunci-2:#c3ccc0;
+  --hasil-petunjuk:#d99a1e;
 }

@@ -14,10 +14,10 @@ const WARNA_DALAM_TERKUNCI = 'var(--lencana-terkunci)';
 export function DefinisiLogamLencana() {
   return (
     <svg width="0" height="0" style={{ position: 'absolute' }} aria-hidden="true"><defs>
-      <linearGradient id="lgPerunggu" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor="#f4c08c" /><stop offset=".5" stopColor="#c47a3c" /><stop offset="1" stopColor="#8a4f1f" /></linearGradient>
-      <linearGradient id="lgPerak" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor="#f6f8fa" /><stop offset=".5" stopColor="#b3bec7" /><stop offset="1" stopColor="#7d8994" /></linearGradient>
-      <linearGradient id="lgEmas" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor="#fff0b3" /><stop offset=".5" stopColor="#e2b23a" /><stop offset="1" stopColor="#a87708" /></linearGradient>
-      <linearGradient id="lgKunci" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor="#eef2ec" /><stop offset="1" stopColor="#c3ccc0" /></linearGradient>
+      <linearGradient id="lgPerunggu" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor="var(--lencana-perunggu-1)" /><stop offset=".5" stopColor="var(--lencana-perunggu-2)" /><stop offset="1" stopColor="var(--lencana-perunggu-3)" /></linearGradient>
+      <linearGradient id="lgPerak" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor="var(--lencana-perak-1)" /><stop offset=".5" stopColor="var(--lencana-perak-2)" /><stop offset="1" stopColor="var(--lencana-perak-3)" /></linearGradient>
+      <linearGradient id="lgEmas" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor="var(--lencana-emas-1)" /><stop offset=".5" stopColor="var(--lencana-emas-2)" /><stop offset="1" stopColor="var(--lencana-emas-3)" /></linearGradient>
+      <linearGradient id="lgKunci" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor="var(--lencana-kunci-1)" /><stop offset="1" stopColor="var(--lencana-kunci-2)" /></linearGradient>
     </defs></svg>
   );
 }
@@ -30,10 +30,10 @@ export function KomponenLencana({ def, tingkat }: { def: DefinisiLencana; tingka
     <svg className="lnc-gambar" viewBox="0 0 100 112" aria-hidden="true">
       <polygon points="50,3 93,27 93,77 50,101 7,77 7,27" fill={`url(#lg${logam})`} />
       <polygon points="50,13 84,32 84,72 50,91 16,72 16,32" fill={tingkat ? def.warnaDalam : WARNA_DALAM_TERKUNCI} />
-      <polygon points="50,13 84,32 84,40 50,22 16,40 16,32" fill="#fff" opacity={tingkat ? 0.12 : 0} />
+      <polygon points="50,13 84,32 84,40 50,22 16,40 16,32" fill="var(--putih)" opacity={tingkat ? 0.12 : 0} />
       {LENCANA_BERILUSTRASI.has(def.kunci)
         ? <image href={`/lencana/${def.kunci}.webp`} x="21" y="23" width="58" height="58" className={tingkat ? undefined : 'lnc-terkunci'} />
-        : <g transform="translate(31,33) scale(1.6)" fill="none" stroke={tingkat ? '#fff' : 'var(--lencana-ikon-terkunci)'} strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round">{jalurIkon(def.ikon as NamaIkon)}</g>}
+        : <g transform="translate(31,33) scale(1.6)" fill="none" stroke={tingkat ? 'var(--putih)' : 'var(--lencana-ikon-terkunci)'} strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round">{jalurIkon(def.ikon as NamaIkon)}</g>}
       {tingkat > 0 && bertingkat && (
         <>
           <path d="M30 92h40l-5 9 5 9H30l5-9z" fill={`url(#lg${logam})`} />
