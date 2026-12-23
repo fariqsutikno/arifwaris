@@ -396,7 +396,8 @@ Format baris selesai: `- [x] Txxx ... — commit abc1234 · cek: #/rute langkah 
   Keputusan: Menulis ulang prosa 2-1, 2-3, 3-1, 3-3, 3-4, 4-2, 6-2, 11-4 bisa menggeser makna hukum; belum disentuh. Usul: dikerjakan per pelajaran oleh Opus/GPT dengan diff ditinjau pemilik. Setuju?
 - [x] T104a Tooltip istilah di pelajaran sumber (BLJ-041)
   Selesai: c7d38b1d, 70001e82, acc2f353 · 12 pelajaran (12-4, 13-3, 14-2..14-7, 15-1..15-4) kini bertooltip; tahap hitung 6-1..6-3, 7-1, 7-2 juga ditambah.
-- [~] T104b 🧠 Kepadatan istilah tahap hitung: satu istilah baru per paragraf di 7-2, 6-3, 6-1, 6-2, 7-1 (BLJ-040 sisa)
+- [x] T104b 🧠 Kepadatan istilah tahap hitung: satu istilah baru per paragraf di 7-2, 6-3, 6-1, 6-2, 7-1 (BLJ-040 sisa)
+  Selesai: d02d7e17 · paragraf 6-1, 7-1, 7-2 dirapikan; 6-2 dan 6-3 tidak diubah karena istilah dalam satu paragrafnya sudah dikenalkan sebelumnya. Perlu tinjauan pemilik.
   Keputusan: Disetujui pemilik 2026-12-17. Dicek terhadap konten/materi di main (rombakan interaktif): temuan masih berlaku (kalimat >25 kata 33 vs 33, 5-1 ±3.380 kata, 'Bu Aminah' 6-3 dan 8-1 masih ada). Ditunda pemilik: materi dirombak oleh pemilik/GPT.
   Keputusan: Tooltip sudah ditambah (acc2f353); mengurangi kepadatan butuh penulisan ulang paragraf. Usul: Opus menulis ulang paragraf pembuka 7-2 dan 6-x per istilah dulu sebagai contoh, pemilik menilai gayanya. Setuju?
 - [o] T105 Pelajaran snapshot 1-1 'Apa itu faraidh?' (BLJ-042)
