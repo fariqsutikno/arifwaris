@@ -4,16 +4,17 @@
 //           jumhur tidak saling mewarisi, [SYF] keadaan 3 ditahan, [HNB] tilad–tharif.
 //   Keluar: pembagian harta tiap anggota; atau MAUQUF dengan skenario tiap urutan wafat.
 // 13.0b: bila ahli waris memuat haml/mafqud/khuntsa, tiap harta dihitung lewat hitungTaqdir (aqall + mauquf).
+// Bila sesudah kelompok itu ada lagi yang wafat (`wafatSesudahnya`), tiap harta diteruskan lewat munasakhat [R12-6].
 // Keadaan 2 (yang terakhir diketahui pasti) bukan urusan file ini: itu munasakhat biasa (bab 12).
 
-import { sahamDari, totalSaham, type Saham } from './gabung.js';
+import { sahamDari, sahamMunasakhat, totalSaham, type Saham } from './gabung.js';
 import { hitungDzawilArham } from './dzawilArham.js';
 import { hitungMunasakhat } from './munasakhat.js';
 import { hitungTaqdir, type HitungDuniaPasti } from './taqdir.js';
 import { bagikanNominal } from './stages/pembagian.js';
 import { hitungTirkah } from './stages/tirkah.js';
-import { MAKS_SKENARIO_URUTAN, TANPA_TIRKAH, grafSebagaiPewaris, jumlahUrutan, metodeGharqa, permutasi, tiladSatuMayit, type Gagal } from './langkahGharqa.js';
-import type { HartaGharqa, HasilGharqa, IdOrang, InputEngine, InputGharqa, InputTirkah, LangkahJejak } from './types.js';
+import { MAKS_SKENARIO_URUTAN, TANPA_TIRKAH, grafSebagaiPewaris, jumlahUrutan, metodeGharqa, orangDalamKejadian, permutasi, tiladSatuMayit, type Gagal, type MetodeGharqa } from './langkahGharqa.js';
+import type { HartaGharqa, HasilGharqa, IdOrang, InputEngine, InputGharqa, InputTirkah, KejadianWafat, LangkahJejak } from './types.js';
 
 
 export function hitungGharqa(input: InputGharqa): HasilGharqa {
@@ -22,6 +23,8 @@ export function hitungGharqa(input: InputGharqa): HasilGharqa {
   const { ruleset } = input.dasar;
 
   const metode = metodeGharqa(ruleset, input.keadaan);
+  const tidakDidukung = periksaWafatSesudahnya(input, metode);
+  if (tidakDidukung) return tidakDidukung;
   if (metode.metode === 'tilad') return tilad(input);
   if (metode.metode === 'skenario') return skenarioUrutan(input);
   return terpisah(input, metode.rujukan);
@@ -35,6 +38,22 @@ function periksaAnggota(input: InputGharqa): Gagal | undefined {
   return pertanyaan.length > 0 ? { status: 'PERLU_INPUT', pertanyaan } : undefined;
 }
 
+/** Batas dukungan rantai sesudah kelompok; isi tiap kejadiannya sendiri diperiksa munasakhat. */
+function periksaWafatSesudahnya(input: InputGharqa, { metode }: MetodeGharqa): Gagal | undefined {
+  if (!input.wafatSesudahnya?.length) return undefined;
+  const yangWafat = [...input.anggota, ...orangDalamKejadian(input.wafatSesudahnya)];
+  if (new Set(yangWafat).size !== yangWafat.length) throw new Error('gharqa: seseorang tercatat wafat dua kali');
+  if (metode === 'tilad') {
+    return { status: 'TIDAK_DIDUKUNG', refs: ['R13-19'],
+      alasan: 'Saling mewarisi antar korban (madzhab Hanbali) lalu ada ahli waris yang wafat sesudahnya belum didukung di aplikasi ini.' };
+  }
+  if (adaTaqdir(input)) {
+    return { status: 'TIDAK_DIDUKUNG', refs: ['R12-6', 'R13-4'],
+      alasan: 'Wafat bersamaan lalu ada yang wafat sesudahnya belum didukung bila ada janin, orang hilang, atau khuntsa.' };
+  }
+  return undefined;
+}
+
 // ─── Tidak saling mewarisi ────────────────────────────────────────────────────
 
 /** Tiap anggota jadi pewaris; anggota lain wafat sehingga tidak mewarisi (mani' istibham, bab 02). */
@@ -46,6 +65,12 @@ function terpisah(input: InputGharqa, rujukan: string): HasilGharqa {
     const inputMayit = inputSebagaiPewaris(input, mayit);
     if (adaTaqdir(input)) {
       const hasil = hartaTaqdir(input, mayit, inputMayit, {}, istibham);
+      if ('status' in hasil) return hasil;
+      harta.push(hasil);
+      continue;
+    }
+    if (input.wafatSesudahnya?.length) {
+      const hasil = hartaMunasakhat(input, mayit, input.wafatSesudahnya, istibham);
       if ('status' in hasil) return hasil;
       harta.push(hasil);
       continue;
@@ -91,7 +116,7 @@ function tilad(input: InputGharqa): HasilGharqa {
 
 // ─── [SYF] keadaan 3: skenario urutan ─────────────────────────────────────────
 
-/** Tiap urutan yang mungkin: harta anggota ke-i dibagi dengan munasakhat, anggota sesudahnya mewarisi lalu wafat. */
+/** Tiap urutan yang mungkin: harta anggota ke-i dibagi dengan munasakhat, anggota sesudahnya mewarisi lalu wafat, disusul `wafatSesudahnya`. */
 function skenarioUrutan(input: InputGharqa): HasilGharqa {
   if (jumlahUrutan(input.anggota.length) > MAKS_SKENARIO_URUTAN) {
     return { status: 'PERLU_INPUT', pertanyaan: input.anggota.map(id => ({ idOrang: id, isian: 'statusHidup' as const,
@@ -102,17 +127,12 @@ function skenarioUrutan(input: InputGharqa): HasilGharqa {
     const harta: HartaGharqa[] = [];
     for (const [posisi, mayit] of urutan.entries()) {
       const istibham: LangkahJejak[] = [{ tahap: 'mawani', refs: ['R13-10'], jenis: 'MANI', idOrang: mayit, mani: 'istibham' }];
-      const urutanWafat = urutan.slice(posisi + 1);
-      if (adaTaqdir(input)) {
-        const hartaIni = hartaTaqdir(input, mayit, inputSebagaiPewaris(input, mayit), { urutanWafat }, istibham);
-        if ('status' in hartaIni) return hartaIni;
-        harta.push(hartaIni);
-        continue;
-      }
-      const hasil = hitungMunasakhat({ dasar: inputSebagaiPewaris(input, mayit), urutanWafat });
-      if (hasil.status !== 'OK') return { ...hasil, mayit };
-      harta.push(susunHarta(input, mayit, hasil.saham, [...istibham, ...hasil.jejak],
-        hasil.daftarLangkah.map(langkah => ({ mayit: langkah.mayit, statusOrang: langkah.hasil.statusOrang }))));
+      const urutanWafat = [...urutan.slice(posisi + 1), ...(input.wafatSesudahnya ?? [])];
+      const hartaIni = adaTaqdir(input)
+        ? hartaTaqdir(input, mayit, inputSebagaiPewaris(input, mayit), { urutanWafat }, istibham)
+        : hartaMunasakhat(input, mayit, urutanWafat, istibham);
+      if ('status' in hartaIni) return hartaIni;
+      harta.push(hartaIni);
     }
     skenario.push({ urutan, harta });
   }
@@ -126,6 +146,14 @@ function susunHarta(input: InputGharqa, mayit: IdOrang, saham: Saham, jejak: Lan
   const bersih = hitungTirkah(tirkahDari(input, mayit)).bersih;
   const nominal = bagikanNominal(saham, jamiah, bersih, input.dasar.pembulatan.satuan);
   return { mayit, jamiah, saham, nominal: nominal.nominal, jejak, daftarStatus, mauquf: 0n, nominalMauquf: 0n };
+}
+
+/** [R12-6] Harta satu anggota yang sebagian ahli warisnya wafat sesudahnya: diteruskan lewat munasakhat (bab 12). */
+function hartaMunasakhat(input: InputGharqa, mayit: IdOrang, urutanWafat: KejadianWafat[], jejakAwal: LangkahJejak[]): HartaGharqa | Gagal {
+  const hasil = hitungMunasakhat({ dasar: inputSebagaiPewaris(input, mayit), urutanWafat });
+  if (hasil.status !== 'OK') return { ...hasil, mayit };
+  return susunHarta(input, mayit, sahamMunasakhat(hasil), [...jejakAwal, ...hasil.jejak],
+    hasil.daftarLangkah.map(langkah => ({ mayit: langkah.mayit, statusOrang: langkah.hasil.statusOrang })));
 }
 
 /** 13.0b: harta satu anggota yang ahli warisnya memuat taqdir → yang diberikan sekarang + mauquf. */

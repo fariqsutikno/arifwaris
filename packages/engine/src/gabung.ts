@@ -3,7 +3,7 @@
 // penerimanya; sisa pasangan → mas'alah dzawil arham [R14-12]).
 
 import { fpb } from '@waris/math';
-import type { HasilEngine, HubunganInkisar, IdOrang, IdSisaKeluar } from './types.js';
+import type { HasilEngine, HasilMunasakhat, HubunganInkisar, IdOrang, IdSisaKeluar } from './types.js';
 
 type HasilOk = Extract<HasilEngine, { status: 'OK' }>;
 export type Saham = Record<string, bigint>;
@@ -22,6 +22,10 @@ export function sahamDari(mayit: IdOrang, hasil: HasilOk): Saham {
   if (hasil.sisaKeluar) saham[idSisaKeluar(mayit)] = hasil.sisaKeluar.saham;
   return saham;
 }
+
+/** Saham akhir munasakhat, termasuk sisa tiap mayit yang keluar [R09-9] supaya jumlahnya = jami'ah. */
+export const sahamMunasakhat = (hasil: Extract<HasilMunasakhat, { status: 'OK' }>): Saham =>
+  ({ ...hasil.saham, ...Object.fromEntries(hasil.sisaKeluar.map(sisa => [idSisaKeluar(sisa.mayit), sisa.saham])) });
 
 export const totalSaham = (saham: Saham): bigint => Object.values(saham).reduce((a, b) => a + b, 0n);
 

@@ -23,6 +23,10 @@ export type MetodeGharqa =
 
 export const adalahKelompok = (kejadian: KejadianWafat): kejadian is KejadianGharqa => typeof kejadian !== 'string';
 
+/** Semua orang yang wafat di daftar kejadian, urut kejadian; anggota satu kelompok berurutan di dalam kejadiannya. */
+export const orangDalamKejadian = (daftarKejadian: KejadianWafat[]): IdOrang[] =>
+  daftarKejadian.flatMap(kejadian => (adalahKelompok(kejadian) ? kejadian.anggota : [kejadian]));
+
 export function metodeGharqa(ruleset: Ruleset, keadaan: KeadaanGharqa): MetodeGharqa {
   if (keadaan === 'serentak') return { metode: 'terpisah', rujukan: 'R13-10' };
   // [K13d-1] [HNB] masyhur: saling mewarisi dari tilad.

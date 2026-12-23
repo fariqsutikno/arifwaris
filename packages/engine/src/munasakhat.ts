@@ -16,7 +16,7 @@
 import { fpb } from '@waris/math';
 import { AWALAN_SISA, gabungkan as gabungkanSaham, idSisaKeluar, periksaInvarian, sahamDari, totalSaham as total, type Saham } from './gabung.js';
 import { hitungDzawilArham } from './dzawilArham.js';
-import { adalahKelompok, jejakGabung, metodeGharqa, terapkanKelompok, type JejakGabungan } from './langkahGharqa.js';
+import { adalahKelompok, jejakGabung, metodeGharqa, orangDalamKejadian, terapkanKelompok, type JejakGabungan } from './langkahGharqa.js';
 import { bagikanNominal } from './stages/pembagian.js';
 import { hitungTirkah } from './stages/tirkah.js';
 import type {
@@ -158,9 +158,9 @@ function perbandinganSama(langsung: Saham, saham: Saham, jamiah: bigint): boolea
     && daftarId.every(id => langsung[id] !== undefined && langsung[id]! * jamiah === saham[id]! * totalLangsung);
 }
 
-/** Semua orang yang wafat, urut kejadian; anggota satu kelompok berurutan di dalam kejadiannya. */
+/** Pewaris asal lalu semua yang wafat sesudahnya, masing-masing tepat sekali dan ada di graf. */
 function urutanKematian(input: InputMunasakhat): IdOrang[] {
-  const urutan = [input.dasar.graf.idPewaris, ...input.urutanWafat.flatMap(kejadian => (adalahKelompok(kejadian) ? kejadian.anggota : [kejadian]))];
+  const urutan = [input.dasar.graf.idPewaris, ...orangDalamKejadian(input.urutanWafat)];
   if (new Set(urutan).size !== urutan.length) throw new Error('munasakhat: seseorang tercatat wafat dua kali');
   const tidakDiGraf = urutan.find(idMayit => !input.dasar.graf.orang[idMayit]);
   if (tidakDiGraf) throw new Error(`munasakhat: ${tidakDiGraf} di urutan wafat tidak ada di graf`);

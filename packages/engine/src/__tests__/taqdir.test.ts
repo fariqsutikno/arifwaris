@@ -3,7 +3,8 @@ import { hitung } from '../pipeline.js';
 import { BATAS_DUNIA, hitungTaqdir } from '../taqdir.js';
 import type { HasilTaqdir, InputEngine } from '../types.js';
 import { GRAF, TAQDIR_FIXTURES } from './fixtures/taqdir.js';
-import { input } from './fixtures/bab16.js';
+import { input, p } from './fixtures/bab16.js';
+import { grafAnakBersaudara } from './fixtures/munasakhatGharqa.js';
 
 type Ok = Extract<HasilTaqdir, { status: 'OK' }>;
 
@@ -143,6 +144,27 @@ describe('Taqdir — perilaku lain', () => {
     expect(hasil.mauquf * 12n).toBe(5n * hasil.jamiah);
     // Status tiap mas'alah (pewaris, lalu S) ikut dicatat per dunia, untuk sebutan peran di rantai munasakhat.
     expect(hasil.daftarDunia[0]!.daftarStatus.map(butir => butir.mayit)).toEqual([graf.idPewaris, 'S']);
+  });
+
+  test('taqdir menerima kelompok wafat bersamaan di rantai [R12-6]', () => {
+    // MG1 dengan satu anak lk A yang hilang.
+    const HILANG = p('HILANG', 'L', { idAyah: 'A', idIbu: 'MA', statusHidup: 'mafqud' });
+    const graf = { ...grafAnakBersaudara, orang: { ...grafAnakBersaudara.orang, HILANG } };
+    const hasil = hitungTaqdir(input(graf), { urutanWafat: [{ anggota: ['B', 'C'], keadaan: 'serentak' }] });
+    if (hasil.status !== 'OK') throw new Error(hasil.status);
+    expect(hasil.daftarDunia).toHaveLength(2);
+    // HILANG wafat = MG1 (16); hidup: 24 → WB 1, SB 7, WC 1, DC 4, HILANG 8 + 3 (saudara C). Jami'ah 48.
+    expect(hasil.jamiah).toBe(48n);
+    expect(positif(hasil.diberikan)).toEqual({ WB: 2n, SB: 14n, WC: 2n, DC: 8n });
+    expect(hasil.mauquf).toBe(22n);
+  });
+
+  test('taqdir: kerabat anggota kelompok ikut dikumpulkan sebagai sumber', () => {
+    // Saudari seibu DC (dari suami lain WC): bukan kerabat A, B, atau C; hanya kerabat DC.
+    const KAKAK = p('KAKAK', 'P', { idIbu: 'WC', statusHidup: 'mafqud' });
+    const graf = { ...grafAnakBersaudara, orang: { ...grafAnakBersaudara.orang, KAKAK } };
+    const hasil = hitungTaqdir(input(graf), { urutanWafat: ['C', { anggota: ['B', 'DC'], keadaan: 'serentak' }] });
+    expect(hasil).toMatchObject({ status: 'OK', daftarDunia: { length: 2 } });
   });
 
   test('13.0b butir 4: node belum pasti yang bukan kerabat pewaris tidak menambah dunia', () => {

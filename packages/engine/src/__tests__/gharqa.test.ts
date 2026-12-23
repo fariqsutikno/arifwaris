@@ -4,6 +4,7 @@ import { hitungTaqdir } from '../taqdir.js';
 import type { GrafKeluarga, HartaGharqa, HasilGharqa, InputGharqa, Ruleset } from '../types.js';
 import { input, p } from './fixtures/bab16.js';
 import { grafG1 } from './fixtures/gharqa.js';
+import { grafAnakBersaudara } from './fixtures/munasakhatGharqa.js';
 
 const gharqa = (ruleset: Ruleset, keadaan: InputGharqa['keadaan'] = 'tidakDiketahui', anggota = ['ZAID', 'AMR', 'BAKR']): HasilGharqa =>
   hitungGharqa({ dasar: { ...input(grafG1), ruleset }, anggota, keadaan });
@@ -140,5 +141,101 @@ describe('Gharqa × taqdir (13.0b)', () => {
       expect(harta.mauquf).toBe(0n);
       expect(harta.daftarDunia).toBeUndefined();
     }
+  });
+});
+
+// MG1 dengan B dan C sebagai almarhum pertama yang wafat bersamaan (bab 16 MG5, MG7).
+describe('Gharqa lalu ada yang wafat sesudahnya [R12-6]', () => {
+  const wafat = { statusHidup: 'wafat' as const };
+  const grafBC: GrafKeluarga = { ...grafAnakBersaudara, orang: { ...grafAnakBersaudara.orang,
+    B: { ...grafAnakBersaudara.orang.B!, ...wafat }, C: { ...grafAnakBersaudara.orang.C!, ...wafat } } };
+  const gharqaBC = (tambahan: Partial<InputGharqa> = {}) =>
+    hitungGharqa({ dasar: input(grafBC), anggota: ['B', 'C'], keadaan: 'serentak', ...tambahan });
+
+  test('MG5: B dan C wafat bersamaan, lalu DC wafat [R12-6]', () => {
+    const hasil = ok(gharqaBC({ wafatSesudahnya: ['DC'] }));
+    expect(hasil.harta.map(({ mayit, jamiah, saham }) => ({ mayit, jamiah, saham }))).toEqual([
+      { mayit: 'B', jamiah: 8n, saham: { WB: 1n, SB: 7n } }, { mayit: 'C', jamiah: 24n, saham: { WC: 7n, SB: 17n } }]);
+    expect(hasil.metode).toBe('terpisah');
+    for (const harta of hasil.harta) expect(harta.hasilBiasa).toBeUndefined();
+    expect(hasil.harta[1]!.daftarStatus.map(butir => butir.mayit)).toEqual(['C', 'DC']);
+    expect(hasil.harta[1]!.jejak).toContainEqual(expect.objectContaining({ jenis: 'MANI', mani: 'istibham', idOrang: 'B' }));
+  });
+
+  test('status DC di graf (hidup atau wafat) tidak mengubah hasil: urutan wafat yang menentukan', () => {
+    const graf = { ...grafBC, orang: { ...grafBC.orang, DC: { ...grafBC.orang.DC!, ...wafat } } };
+    expect(gharqaBC({ dasar: input(graf), wafatSesudahnya: ['DC'] })).toEqual(gharqaBC({ wafatSesudahnya: ['DC'] }));
+  });
+
+  test('daftar kosong sama dengan tanpa daftar', () => {
+    expect(gharqaBC({ wafatSesudahnya: [] })).toEqual(gharqaBC());
+    expect(ok(gharqaBC({ wafatSesudahnya: [] })).harta[0]!.hasilBiasa).toBeDefined();
+  });
+
+  test('penyebab wafat tetap terbawa ke mayit sesudahnya [R02-8]', () => {
+    const dasar = { ...input(grafBC), penyebabWafat: { DC: ['WC'] } };
+    // WC terhalang dari DC saja; bagiannya sebagai istri C tetap 1/8.
+    expect(ok(gharqaBC({ dasar, wafatSesudahnya: ['DC'] })).harta[1]).toMatchObject({ jamiah: 8n, saham: { WC: 1n, SB: 7n } });
+  });
+
+  test('[SYF] terlupakan: wafat sesudahnya mengikuti tiap skenario urutan [R13-10]', () => {
+    const hasil = gharqaBC({ keadaan: 'terlupakan', wafatSesudahnya: ['DC'] });
+    if (hasil.status !== 'MAUQUF') throw new Error(hasil.status);
+    expect(hasil.skenario.map(skenario => skenario.urutan)).toEqual([['B', 'C'], ['C', 'B']]);
+    const [skenarioBC, skenarioCB] = hasil.skenario.map(skenario => skenario.harta.map(({ mayit, saham }) => ({ mayit, saham })));
+    expect(skenarioBC).toEqual([{ mayit: 'B', saham: { WB: 1n, SB: 7n } }, { mayit: 'C', saham: { WC: 7n, SB: 17n } }]);
+    // C lebih dulu: WC 1/8, DC 4/8, B 3/8 → B ke WB, SB; lalu DC ke WC (ibu 1/3) dan SB (ibnu 'amm).
+    expect(skenarioCB).toEqual([{ mayit: 'C', saham: { WC: 56n, WB: 9n, SB: 127n } }, { mayit: 'B', saham: { WB: 1n, SB: 7n } }]);
+  });
+
+  test('batas skenario tetap berlaku: 5 anggota terlupakan → PERLU_INPUT', () => {
+    const orang = { ...grafBC.orang, SB: { ...grafBC.orang.SB!, ...wafat }, WB: { ...grafBC.orang.WB!, ...wafat }, WC: { ...grafBC.orang.WC!, ...wafat } };
+    expect(gharqaBC({ dasar: input({ ...grafBC, orang }), anggota: ['B', 'C', 'SB', 'WB', 'WC'], keadaan: 'terlupakan', wafatSesudahnya: ['DC'] }).status).toBe('PERLU_INPUT');
+  });
+
+  test.each(['serentak', 'terlupakan'] as const)("sisa yang keluar tetap terhitung (%s): Σ saham = jami'ah, ahli waris tidak mengambil sisa [R09-9]", keadaan => {
+    // DC wafat meninggalkan ibu saja (tanpa SB): 1/3 untuk WC, sisanya ke baitul mal.
+    const { SB: _, ...orang } = grafBC.orang;
+    const dasar = { ...input({ ...grafBC, orang }), konfigurasi: { ...input(grafBC).konfigurasi, kebijakanSisa: 'baitulMal' as const } };
+    const hasil = gharqaBC({ dasar, keadaan, wafatSesudahnya: ['DC'], tirkah: { C: { kotor: 2400n, tajhiz: 0n, hutang: 0n, wasiat: 0n } } });
+    if (hasil.status !== 'OK' && hasil.status !== 'MAUQUF') throw new Error(JSON.stringify(hasil));
+    const hartaC = (hasil.status === 'OK' ? hasil.harta : hasil.skenario[0]!.harta).find(harta => harta.mayit === 'C')!;
+    // WC 1/8 + 1/3 × 1/2 = 7/24; sisa C 3/8 dan sisa DC 1/3.
+    expect(hartaC).toMatchObject({ jamiah: 24n, saham: { WC: 7n, 'sisaKeluar:C': 9n, 'sisaKeluar:DC': 8n }, nominal: { WC: 700n } });
+  });
+
+  test('MG7: dengan janin → TIDAK_DIDUKUNG', () => {
+    const JN = p('JN', 'L', { statusHidup: 'dalamKandungan', idAyah: 'B', idIbu: 'WB' });
+    const graf = { ...grafBC, orang: { ...grafBC.orang, JN } };
+    expect(gharqaBC({ dasar: input(graf) }).status).toBe('OK');
+    for (const keadaan of ['serentak', 'terlupakan'] as const) {
+      expect(gharqaBC({ dasar: input(graf), keadaan, wafatSesudahnya: ['DC'] })).toMatchObject({ status: 'TIDAK_DIDUKUNG', alasan: expect.stringContaining('janin') });
+    }
+  });
+
+  test('[HNB] tilad dengan wafat sesudahnya → TIDAK_DIDUKUNG', () => {
+    const dasar = { ...input(grafBC), ruleset: 'hanbali' as const };
+    expect(gharqaBC({ dasar, keadaan: 'tidakDiketahui' }).status).toBe('OK');
+    expect(gharqaBC({ dasar, keadaan: 'tidakDiketahui', wafatSesudahnya: ['DC'] })).toMatchObject({ status: 'TIDAK_DIDUKUNG', refs: ['R13-19'] });
+    // Serentak: ijma' tidak saling mewarisi, jadi tetap terhitung. B dan C sebapak saja, supaya MA bukan nenek dua jalur [K04-3].
+    const { idIbu: _b, ...B } = grafBC.orang.B!;
+    const { idIbu: _c, ...C } = grafBC.orang.C!;
+    const dasarSebapak = { ...dasar, graf: { ...grafBC, orang: { ...grafBC.orang, B, C } } };
+    expect(gharqaBC({ dasar: dasarSebapak, wafatSesudahnya: ['DC'] })).toMatchObject({ status: 'OK', metode: 'terpisah',
+      harta: [{ saham: { WB: 1n, SB: 7n } }, { saham: { WC: 7n, SB: 17n } }] });
+  });
+
+  test('kelompok di wafatSesudahnya diperiksa seperti di munasakhat (MG2, MG7)', () => {
+    expect(gharqaBC({ wafatSesudahnya: [{ anggota: ['DC'], keadaan: 'serentak' }] }).status).toBe('PERLU_INPUT');
+    expect(gharqaBC({ wafatSesudahnya: [{ anggota: ['DC', 'WB'], keadaan: 'terlupakan' }] })).toMatchObject({ status: 'TIDAK_DIDUKUNG', refs: ['R13-10'] });
+    const hasil = ok(gharqaBC({ wafatSesudahnya: [{ anggota: ['DC', 'WB'], keadaan: 'serentak' }] }));
+    expect(hasil.harta.map(harta => harta.saham)).toEqual([{ SB: 8n }, { WC: 7n, SB: 17n }]);
+  });
+
+  test('anggota yang juga tercatat di wafatSesudahnya → throw', () => {
+    expect(() => gharqaBC({ wafatSesudahnya: ['C'] })).toThrow('tercatat wafat dua kali');
+    // Diperiksa sebelum batas dukungan: input rusak tidak boleh tersamar sebagai TIDAK_DIDUKUNG.
+    const dasar = { ...input(grafBC), ruleset: 'hanbali' as const };
+    expect(() => gharqaBC({ dasar, keadaan: 'tidakDiketahui', wafatSesudahnya: [{ anggota: ['DC', 'B'], keadaan: 'serentak' }] })).toThrow('tercatat wafat dua kali');
   });
 });

@@ -7,14 +7,15 @@
 
 import { fpb, kpk } from '@waris/math';
 import { hitungDzawilArham } from './dzawilArham.js';
-import { idSisaKeluar, sahamDari, totalSaham, type Saham } from './gabung.js';
+import { sahamDari, sahamMunasakhat, totalSaham, type Saham } from './gabung.js';
+import { orangDalamKejadian } from './langkahGharqa.js';
 import { hitungMunasakhat } from './munasakhat.js';
 import { bagikanNominal } from './stages/pembagian.js';
 import { turunkanPeran } from './stages/derivasi.js';
 import { hitungTirkah } from './stages/tirkah.js';
 import { ATURAN } from './rulesets/madzhab.js';
 import type {
-  BarisDunia, DuniaTaqdir, GrafKeluarga, KelompokBersama, HasilEngine, HasilTaqdir, IdOrang, InputEngine, InputMunasakhat, LangkahJejak, NilaiTaqdir, Orang, Pertanyaan, Ruleset,
+  BarisDunia, DuniaTaqdir, GrafKeluarga, KelompokBersama, HasilEngine, HasilTaqdir, IdOrang, InputEngine, InputMunasakhat, KejadianWafat, LangkahJejak, NilaiTaqdir, Orang, Pertanyaan, Ruleset,
 } from './types.js';
 
 type HasilOk = Extract<HasilEngine, { status: 'OK' }>;
@@ -28,7 +29,7 @@ interface HasilDunia { saham: Saham; kelompok: KelompokBersama[]; bagian?: Baris
 type HasilMayit = { mayit: IdOrang; hasil: HasilOk };
 
 export interface OpsiTaqdir {
-  urutanWafat?: IdOrang[];
+  urutanWafat?: KejadianWafat[];
   dikandungSetelahWafat?: InputMunasakhat['dikandungSetelahWafat'];
   /** Penghitung satu dunia pasti selain pipeline/munasakhat, mis. tilad–tharif gharqa [HNB] (13.0b butir 2). */
   hitungDuniaPasti?: HitungDuniaPasti;
@@ -57,7 +58,7 @@ const TAQDIR_HAML: Record<Ruleset, NilaiTaqdir[] | undefined> = {
 export function hitungTaqdir(input: InputEngine, opsi: OpsiTaqdir = {}): HasilTaqdir {
   const tidakSah = periksaSumber(input.graf);
   if (tidakSah) return tidakSah;
-  const sumber = kumpulkanSumber(input, [input.graf.idPewaris, ...(opsi.urutanWafat ?? []), ...(opsi.mayitTambahan ?? [])]);
+  const sumber = kumpulkanSumber(input, [input.graf.idPewaris, ...orangDalamKejadian(opsi.urutanWafat ?? []), ...(opsi.mayitTambahan ?? [])]);
   if (!Array.isArray(sumber)) return sumber;
   // 13.0b butir 4: node belum pasti yang bukan kerabat mayit mana pun tidak mengubah mas'alah; ditetapkan pada satu taqdir.
   input = { ...input, graf: grafPasti(input.graf, taqdirTetap(input.graf, sumber)) };
@@ -243,7 +244,7 @@ function hitungDunia(input: InputEngine, opsi: OpsiTaqdir, taqdir: Taqdir): Hasi
     const hasil = hitungMunasakhat({ dasar: inputDunia, urutanWafat: opsi.urutanWafat, ...(opsi.dikandungSetelahWafat ? { dikandungSetelahWafat: opsi.dikandungSetelahWafat } : {}) });
     if (hasil.status !== 'OK') return hasil;
     daftarHasil = hasil.daftarLangkah.map(langkah => ({ mayit: langkah.mayit, hasil: langkah.hasil }));
-    saham = { ...hasil.saham, ...Object.fromEntries(hasil.sisaKeluar.map(sisa => [idSisaKeluar(sisa.mayit), sisa.saham])) };
+    saham = sahamMunasakhat(hasil);
   } else {
     const hasil = hitungDzawilArham(inputDunia);
     if (hasil.status !== 'OK') return hasil;

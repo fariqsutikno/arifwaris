@@ -401,6 +401,11 @@ export interface InputGharqa {
   dasar: InputEngine;
   anggota: IdOrang[];
   keadaan: KeadaanGharqa;
+  /**
+   * Yang wafat setelah kelompok ini tetapi sebelum pembagian, urut waktu wafat [R12-6]: bagiannya dari tiap harta
+   * anggota diteruskan seperti munasakhat (bab 12). Kosong = tidak ada.
+   */
+  wafatSesudahnya?: KejadianWafat[];
   /** Tirkah masing-masing anggota; tanpa entri → 0. */
   tirkah?: Record<IdOrang, InputTirkah>;
 }
