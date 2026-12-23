@@ -51,3 +51,5 @@
 html{overflow-anchor:none}
 /* Ruang cadangan: isian yang memendek di dasar halaman tidak menarik tombolnya turun. */
 .kanvas-keluarga{padding-bottom:140px}
+.tooltip-orang{display:flex;flex-direction:column;gap:2px;font-size:14px}
+.pohon-penuh .node-orang:hover{outline:2px solid rgba(255,255,255,.8);outline-offset:2px}

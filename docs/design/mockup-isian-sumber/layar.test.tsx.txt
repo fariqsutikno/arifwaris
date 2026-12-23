@@ -69,6 +69,29 @@ test('nama orang tua bisa diisi sebelum keadaannya dipilih', () => {
   expect(pilihan(orang('Hasan'), 'Masih hidup').getAttribute('aria-checked')).toBe('true');
 });
 
+test('pohon lengkap: tooltip orang dan tombol, nomor hanya untuk sebutan yang sama', () => {
+  tekan(screen.getByRole('button', { name: 'Ayah wafat belakangan' }));
+  for (let langkah = 0; langkah < 8 && !terbuka()!.querySelector('h3')!.textContent!.includes('kakek'); langkah++) {
+    for (const baris of [...terbuka()!.querySelectorAll<HTMLElement>('.orang')]) { tekan(pilihan(baris, 'Sudah wafat')); }
+    for (const baris of [...terbuka()!.querySelectorAll<HTMLElement>('.orang')]) { tekan(pilihan(baris, /^Lebih dulu/)); }
+    const lanjut = terbuka()!.querySelector('.kaki-grup button');
+    if (lanjut) tekan(lanjut); else tekan(within(terbuka()!).queryByRole('radio', { name: 'Tidak' }) ?? within(terbuka()!).getByRole('radio', { name: 'Ya' }));
+  }
+  for (const baris of [...terbuka()!.querySelectorAll<HTMLElement>('.orang')]) tekan(pilihan(baris, 'Masih hidup'));
+  tekan(screen.getByRole('button', { name: 'Lihat pohon lengkap' }));
+  const penuh = document.querySelector<HTMLElement>('.pohon-penuh')!;
+  const sebutan = [...penuh.querySelectorAll('.node-orang b')].map(satu => satu.textContent!);
+  expect(sebutan).toContain('Ahmad');
+  expect(sebutan).toContain('Ayah dari kakek dari ayah');
+  expect(new Set(sebutan).size, String(sebutan)).toBe(sebutan.length);
+  for (const satu of sebutan.filter(s => / ke-\d+$/.test(s))) expect(sebutan.filter(s => s.replace(/ ke-\d+$/, '') === satu.replace(/ ke-\d+$/, '')).length, `${satu} di ${sebutan}`).toBeGreaterThan(1);
+  fireEvent.pointerOver([...penuh.querySelectorAll('.node-orang')].find(satu => satu.textContent!.includes('Hasan'))!);
+  expect(screen.getByRole('tooltip').textContent).toContain('Wafat sesudah Ahmad');
+  fireEvent.mouseEnter(within(penuh).getByRole('button', { name: 'Perbesar' }));
+  expect(screen.getAllByRole('tooltip').some(satu => satu.textContent === 'Perbesar')).toBe(true);
+  tekan(within(penuh).getByRole('button', { name: /Tutup/ }));
+});
+
 test('dua istri: diminta nama, boleh dilewati, sebutannya jelas', () => {
   jawab('Ya');
   expect(terbuka()!.textContent).not.toContain('Beri nama');

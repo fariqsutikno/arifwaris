@@ -97,7 +97,7 @@ function Mockup() {
       <header className="kepala"><Logo /></header>
       <main className="halaman-beranda halaman-wizard">
         <KerangkaLangkah langkah={3} subjudul="Kasus keluarga" stepper={<Stepper langkahAktif={3} terjauh={3} saatPilih={() => {}} />} saatReset={() => pilihSkenario(skenario)}
-          ringkasan={<PanggungPohon kasus={kasus} maksPerBaris={3} saatPilihOrang={klikPohon} />}>
+          ringkasan={<PanggungPohon kasus={kasus} maksPerBaris={3} saatPilihOrang={klikPohon} penjelasanOrang={id => P.jelaskanOrang(kasus, id)} />}>
           <div className="kanvas-keluarga">
             {kartu.map((satu, nomor) => {
               const M = P.nama(kasus, satu.milik);

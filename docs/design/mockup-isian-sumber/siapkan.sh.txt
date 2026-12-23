@@ -1,12 +1,12 @@
 #!/usr/bin/env bash
-# Membangun ulang folder kerja mockup dari cabang qa-v2-perbaikan. Pakai: bash siapkan.sh.txt <folder-tujuan-kosong> (dari akar repo)
+# Membangun ulang folder kerja mockup dari commit dda9a55a (cabang qa-v2-perbaikan). Pakai: bash siapkan.sh.txt <folder-tujuan-kosong> (dari akar repo)
 set -euo pipefail
 AKAR=$(git rev-parse --show-toplevel); TUJUAN=$(realpath -m "$1"); SUMBER="$AKAR/docs/design/mockup-isian-sumber"
 mkdir -p "$TUJUAN"
-git -C "$AKAR" archive qa-v2-perbaikan package.json pnpm-workspace.yaml tsconfig.base.json packages apps/web docs/kb docs/kb-khi docs/materi-kit | tar -x -C "$TUJUAN"
-patch -d "$TUJUAN" -p1 < "$SUMBER/checklist.patch.txt"
+git -C "$AKAR" archive dda9a55a package.json pnpm-workspace.yaml tsconfig.base.json packages apps/web docs/kb docs/kb-khi docs/materi-kit | tar -x -C "$TUJUAN"
+patch -d "$TUJUAN" -p1 < "$SUMBER/aplikasi.patch.txt"
 mkdir -p "$TUJUAN/apps/web/mockup"
-for f in "$SUMBER"/*.txt; do n=$(basename "$f" .txt); case $n in siapkan.sh|checklist.patch) ;; *) cp "$f" "$TUJUAN/apps/web/mockup/$n";; esac; done
+for f in "$SUMBER"/*.txt; do n=$(basename "$f" .txt); case $n in siapkan.sh|aplikasi.patch) ;; *) cp "$f" "$TUJUAN/apps/web/mockup/$n";; esac; done
 ln -sfn "$AKAR/node_modules" "$TUJUAN/node_modules"
 for d in apps/web packages/{content,data,engine,explain,latihan,math}; do
   mkdir -p "$TUJUAN/$d/node_modules/@waris"

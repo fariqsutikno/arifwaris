@@ -64,6 +64,27 @@ export const sebutKeadaan = (kasus: Kasus, id: IdOrang) => {
   return keadaan ? `${kapital(nama(kasus, id))} (${keadaan})` : kapital(nama(kasus, id));
 };
 
+const JELAS_KEADAAN: Record<string, (almarhum: string) => string> = {
+  hidup: () => 'Masih hidup', wafatSebelum: almarhum => `Wafat lebih dulu dari ${almarhum}`, wafatSesudah: almarhum => `Wafat sesudah ${almarhum}`, bersamaan: almarhum => `Wafat bersamaan ${almarhum}`,
+  hilang: () => 'Hilang tanpa kabar', belumTahu: () => 'Belum tahu masih hidup atau sudah wafat', dalamKandungan: () => 'Masih dalam kandungan',
+};
+/** Isi tooltip satu orang di pohon: siapa dia, disambungkan ke orang yang garisnya terhubung, lalu keadaannya. */
+export function jelaskanOrang(kasus: Kasus, id: IdOrang): string[] {
+  const { orang, idPewaris } = kasus.graf;
+  const satu = orang[id];
+  if (!satu) return [];
+  const sebut = (lain: IdOrang) => (lain === idPewaris ? nama(kasus, lain) : kapital(nama(kasus, lain)));
+  const orangTua = [satu.idAyah, satu.idIbu].filter((lain): lain is IdOrang => !!lain && !orang[lain]!.penghubung);
+  const pasangan = pasanganDari(kasus, id);
+  const anak = anakDari(kasus, id);
+  const keadaan = id === idPewaris ? 'Almarhum yang hartanya dibagi' : satu.penghubung ? 'Belum kamu isi; muncul untuk menyambung garis keluarga'
+    : kasus.belumDiisi?.includes(id) ? 'Keadaannya belum lengkap diisi' : JELAS_KEADAAN[keadaanOrang(kasus, id)]?.(nama(kasus, idPewaris)) ?? '';
+  return [kapital(nama(kasus, id)), keadaan,
+    orangTua.length ? `Anak dari ${gabung(orangTua.map(sebut))}` : '',
+    pasangan.length ? `${satu.jenisKelamin === 'L' ? 'Suami' : 'Istri'} dari ${gabung(pasangan.map(sebut))}` : '',
+    anak.length ? `Orang tua dari ${gabung(anak.map(sebut))}` : ''].filter(Boolean);
+}
+
 /** "Belum tahu" tidak berarti "tanya semuanya": tiap kemungkinan dicoba ke engine. */
 function dunia(kasus: Kasus): Kasus[] {
   const ganti = (dasar: Kasus, ids: IdOrang[], statusHidup: 'hidup' | 'wafat') => ids.reduce((k, id) => ({ ...k, graf: ubahOrang(k.graf, id, { statusHidup }) }), dasar);
@@ -412,15 +433,15 @@ export function adakanTetap(isian: Isian, p: Pertanyaan, kunci: KunciAhliWaris):
 }
 export type Waktu = 'sebelum' | 'sesudah' | 'serentak' | 'tidakDiketahui';
 const LABEL_BERSAMAAN: Record<string, string> = { serentak: 'Bersamaan', tidakDiketahui: 'Tidak ada yang tahu' };
-/** Kenapa satu pilihan waktu wafat belum bisa dipakai; null = bisa. Batasnya milik engine (alasanTidakDidukung): wafat bersamaan dan wafat belakangan belum bisa dalam satu kasus. */
+/** Kenapa satu pilihan waktu wafat belum bisa dipakai; null = bisa. Batasnya milik format isian (alasanTidakDidukung), bukan engine: hitungMunasakhat sudah menerima kelompok wafat bersamaan di tengah rantai [R12-6]. */
 export function alasanWaktu(kasus: Kasus, id: IdOrang, milik: IdOrang, waktu: Waktu): string | null {
   if (waktu === 'sebelum' || waktuTerpilih(kasus, id) === waktu) return null;
   const sebut = (ids: IdOrang[]) => gabung(ids.map(satu => nama(kasus, satu)));
   const bersama = (kasus.gharqa?.anggota ?? []).filter(satu => satu !== id && satu !== kasus.graf.idPewaris);
   const belakangan = kasus.urutanWafat.filter(satu => satu !== id);
-  const campuran = 'Dua-duanya belum bisa dihitung dalam satu kasus.';
+  const campuran = 'Formulir ini belum bisa mencatat dua-duanya dalam satu kasus.';
   if (waktu === 'sesudah') return bersama.length ? `"Sesudah" belum bisa dipilih karena ${sebut(bersama)} diisi wafat bersamaan ${nama(kasus, milik)}. ${campuran}` : null;
-  if (milik !== kasus.graf.idPewaris) return `Wafat bersamaan ${nama(kasus, milik)} belum bisa dihitung. Pilih yang lebih dulu atau sesudah.`;
+  if (milik !== kasus.graf.idPewaris) return `Wafat bersamaan ${nama(kasus, milik)} belum bisa dicatat di formulir ini. Pilih yang lebih dulu atau sesudah.`;
   if (belakangan.length) return `Wafat bersamaan belum bisa dipilih karena ${sebut(belakangan)} diisi wafat sesudah ${nama(kasus, milik)}. ${campuran}`;
   if (bersama.length && kasus.gharqa!.keadaan !== waktu) return `Harus sama dengan ${sebut(bersama)}, yang diisi "${LABEL_BERSAMAAN[kasus.gharqa!.keadaan] ?? 'Bersamaan'}".`;
   return null;
