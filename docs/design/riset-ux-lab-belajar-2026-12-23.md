@@ -63,4 +63,4 @@ Mockup: `mockup-revamp-lab-belajar.html`. Diperiksa di 390, 821, dan 1280 px. Ap
 - Koreksi pemilik: tidak ada halaman tim tersendiri. Foto tim masuk di bagian "Siapa di balik LabWaris?" di Tentang; `mockup-tim.html` hanya pembanding 4 susunannya.
 - Ejaan di teks aplikasi menjadi "mazhab" (sebelumnya "madzhab"). Judul kitab seperti Bahr al-Madzhab tetap. Belum diterapkan di aplikasi.
 - Tabel: disetujui pemilik (2026-12-24). Foto tim batal.
-- Tentang: teks penuh terlalu padat menurut pemilik. Mockup dibuat ulang dengan bagan (contoh kasus, perbandingan, alur dalil ke mazhab, KHI terpisah, langkah pengujian, susunan tim). Teks lengkap pemilik tetap di `teks-tentang.md`. Menunggu persetujuan.
+- Tentang: teks penuh terlalu padat menurut pemilik. Mockup dibuat ulang dengan bagan (contoh kasus, perbandingan, alur dalil ke mazhab, KHI terpisah, langkah pengujian); bagian tim daftar biasa tanpa bagan). Teks lengkap pemilik tetap di `teks-tentang.md`. Menunggu persetujuan.
