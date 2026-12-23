@@ -5,6 +5,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import type { BarisSekitar, PorsiLencanaServer, Profil, RekapProfilSaya, Sesi } from '@waris/data';
 import { DialogEditProfil, profilAwal } from '../../akun/DialogEditProfil';
+import { bacaAntrean } from '../../akun/antrean';
 import { VERSI_KEBIJAKAN_PRIVASI } from '../../akun/persetujuan';
 import type { RepoAkun } from '../../akun/sinkron';
 import { tautanLatihan } from '../../rute';
@@ -54,6 +55,7 @@ export function HalamanProfil({ sesi, repo, masuk }: { sesi: Sesi | null; repo: 
     );
   }
   const indeksLevel = levelDariBab(ringkasan);
+  const belumTerkirim = bacaAntrean().length;
   const kosong = !!rekap && rekap.rekap.perTingkat.every(isi => isi.mandiri + isi.petunjuk + isi.dibuka === 0) && rekap.mingguIni.soal === 0;
   const jumlahSelesai = rekap?.rekap.perTingkat.reduce((jumlah, isi) => jumlah + isi.mandiri + isi.petunjuk + isi.dibuka, 0) ?? 0;
   const aksiPemilik = (
@@ -84,6 +86,7 @@ export function HalamanProfil({ sesi, repo, masuk }: { sesi: Sesi | null; repo: 
       </header>
       <div className="ls-isi">
         {gagal && <p role="alert" className="peringatan-isian">{t('profil.gagal_dimuat')}</p>}
+        {belumTerkirim > 0 && <p role="status" className="peringatan-isian">{t('profil.belum_terkirim', { jumlah: belumTerkirim })}</p>}
         {rekap && (kosong ? (
           <div className="ls-kartu pf-kosong"><span className="pf-kosong-ikon"><Ikon nama="target" ukuran={30} /></span>
             <h2>{t('profil.kosong_judul')}</h2><p>{t('profil.kosong_isi')}</p>
