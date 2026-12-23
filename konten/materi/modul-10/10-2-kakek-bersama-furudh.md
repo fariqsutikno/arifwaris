@@ -68,6 +68,7 @@ kode: K-10.2-3
 tingkat: menengah
 tanya: Istri, kakek, dan tiga saudara kandung. Sisa sesudah istri 3/4. Berapa nilai sepertiga sisa, dan dibandingkan dengan apa?
 - 1/3 dari seluruh harta, dibandingkan dengan 1/6 | Belum tepat. Dengan furudh, sepertiga dihitung dari sisa ([[#2]]).
+- 1/6 seluruh harta, dibandingkan dengan 1/4 | Belum tepat. Sepertiga dari sisa 3/4 adalah 1/4, bukan 1/6.
 * 1/4 seluruh harta, dibandingkan dengan 3/16 dan 1/6 | Tepat. Sepertiga dari 3/4 ialah 1/4, nilai terbesar dari tiga.
 - 3/16, karena muqasamah selalu menang | Belum tepat. Muqasamah hanya satu dari tiga pilihan yang dibandingkan ([[#2]]).
 pembahasan: Hitung sepertiga dari sisa, bukan dari seluruh harta, lalu bandingkan dengan dua pilihan lain.
@@ -168,6 +169,7 @@ tingkat: menengah
 tanya: Dalam contoh istri, kakek, tiga saudara kandung, apa yang dipilih kakek?
 - Muqasamah selalu, tanpa perbandingan | Belum tepat. Tiga pilihan harus diperiksa ([[#2]]).
 - 1/3 seluruh harta | Belum tepat. Dengan furudh, pilihan ini adalah sepertiga sisa ([[#2]]).
+- 1/6 seluruh harta | Belum tepat. 1/6 lebih kecil daripada 1/3 sisa (1/4); kakek mengambil yang terbesar.
 * 1/3 sisa, yaitu 1/4 total | Tepat. Ini nilai terbesar di antara tiga pilihan.
 pembahasan: Setelah bagian pasti, ada tiga pilihan untuk kakek. Di susunan ini 1/3 sisa (1/4 dari total) paling besar.
 rujukan: R08-3
@@ -180,6 +182,7 @@ tanya: Sisa setelah bagian pasti tepat seperenam, dan bukan akdariyyah. Bagaiman
 - Keduanya selalu berbagi sama rata | Belum tepat. Ketentuan sisa seperenam berlaku sebelum pilihan biasa ([[#3]]).
 * Kakek mendapat seperenam, saudara tidak mendapat bagian | Tepat. Sisa tepat seperenam seluruhnya menjadi bagian kakek.
 - Saudara mendapat fardh tambahan | Belum tepat. Tidak ada fardh itu pada pola umum ini ([[#3]]).
+- Kakek dan saudara berbagi seperenam itu dengan muqasamah | Belum tepat. Hak kakek tidak boleh kurang dari 1/6; bila sisa tepat 1/6, seluruhnya milik kakek.
 pembahasan: Sisa seperenam atau kurang mempunyai ketentuan khusus bagi kakek.
 rujukan: R08-3
 ```
@@ -189,6 +192,7 @@ kode: K-10.2-4
 tingkat: sulit
 tanya: Temanmu berkata, "Kakek pasti mengambil sepertiga, sebab itulah hak terbesarnya bersama saudara." Bagaimana kamu menilainya?
 - Benar, sepertiga selalu terbesar | Belum tepat. Sepertiga seluruh harta hanya berlaku bila tidak ada pemilik bagian pasti lain ([[#2]]).
+- Keliru: kakek mengambil sepertiga seluruh harta lebih dahulu, baru bagian pasti dibagikan | Belum tepat. Bagian pasti diberikan lebih dahulu; sepertiga yang dibandingkan ialah sepertiga sisa.
 * Keliru: dengan bagian pasti lain, kakek membandingkan tiga pilihan dan sepertiga yang dipakai ialah sepertiga sisa | Tepat. Nilai terbesar dari tiga pilihan itulah yang diambil.
 - Keliru: kakek selalu mengambil seperenam | Belum tepat. Seperenam hanya menang ketika sisa kecil ([[#3]]).
 pembahasan: Dasar tiap pilihan berbeda. Tanpa menuliskan dasarnya, pilihan yang tampak besar bisa keliru.

@@ -125,6 +125,7 @@ Tabel ini menghitung unit saudara saja. Jangan memasukkan dua unit kakek saat me
 kode: K-10.1-3
 tingkat: menengah
 tanya: Kakek bersama satu saudara laki-laki dan dua saudari kandung, tanpa ashabul furudh lain. Saudara laki-laki dihitung dua unit dan saudari satu unit. Berapa jumlah unit saudara, dan apa pilihan kakek?
+- Empat unit, kakek memilih muqasamah karena muqasamah selalu didahulukan | Belum tepat. Jumlah unitnya benar, tetapi tidak ada pilihan yang didahulukan; pada empat unit keduanya sama besar.
 * Empat unit, muqasamah dan sepertiga sama besar | Tepat. Dua ditambah dua sama dengan empat, batas kesamaan kedua pilihan.
 - Enam unit, kakek memilih sepertiga | Belum tepat. Dua unit kakek tidak ikut dihitung saat membandingkan dengan batas empat ([[#3]]).
 - Tiga unit, kakek memilih muqasamah | Belum tepat. Laki-laki dihitung dua unit dan perempuan satu unit, jadi unit saudara empat ([[#3]]).
@@ -180,6 +181,7 @@ tanya: Jika terdapat tiga saudara laki-laki kandung tanpa ashabul furudh, apa pi
 * 1/3 seluruh harta | Tepat. Nilainya lebih besar daripada muqasamah 1/4.
 - 1/3 ditambah 1/4 | Belum tepat. Keduanya pilihan, bukan hak yang dijumlahkan ([[#4]]).
 - 1/4 karena muqasamah selalu wajib | Belum tepat. Kakek memilih yang lebih banyak ([[#3]]).
+- 1/6 seluruh harta | Belum tepat. 1/6 adalah batas bawah bila ada ashabul furudh; tanpa furudh, pilihan kakek muqasamah atau 1/3.
 pembahasan: Bandingkan 1/3 seluruh harta dengan muqasamah. Bersama tiga saudara, muqasamah hanya memberi kakek 1/4, jadi ia mengambil 1/3.
 rujukan: R08-2
 ```
@@ -191,6 +193,7 @@ tanya: Kakek bersama dua saudara laki-laki, tanpa pemilik bagian pasti lain. Bag
 * Muqasamah dan sepertiga sama besar | Tepat. Empat unit saudara membuat kakek mendapat sepertiga lewat kedua cara.
 - Muqasamah selalu setengah | Belum tepat. Jumlah saudara memengaruhi hasilnya ([[#3]]).
 - Kakek selalu mengambil seluruh harta | Belum tepat. Dalam posisi Syafi'i, saudara tetap diperhitungkan ([[#2]]).
+- Kakek mendapat 1/6 dan sisanya untuk dua saudara | Belum tepat. Tanpa pemilik bagian pasti, pilihannya muqasamah atau 1/3, bukan 1/6.
 pembahasan: Empat unit saudara adalah batas kesamaan dua pilihan.
 rujukan: R08-2
 ```
@@ -202,6 +205,7 @@ tanya: Temanmu berkata, "Kakek itu seperti ayah, jadi saudara kandung pasti gugu
 - Keliru, kakek selalu hanya mendapat seperenam | Belum tepat. Bagian kakek bergantung pada perbandingan dua pilihan ([[#3]]).
 * Keliru menurut madzhab Syafi'i: kakek berbagi dengan saudara; pendapat temanmu adalah pendapat Hanafi | Tepat. Kakek mengambil pilihan terbaik, saudara kandung tidak otomatis gugur.
 - Benar, kakek dan ayah selalu sama | Belum tepat. Ayah menggugurkan saudara, tetapi dalam madzhab Syafi'i kakek tidak otomatis demikian ([[#2]]).
+- Keliru menurut madzhab Syafi'i: kakek gugur oleh saudara kandung karena saudara lebih dekat | Belum tepat. Kakek tidak gugur oleh saudara; keduanya berbagi dengan pilihan terbaik bagi kakek.
 pembahasan: Pendapat teman itu ada, tetapi milik madzhab Hanafi dan bukan posisi Syafi'i yang dipakai di sini.
 rujukan: R08-1
 ```
