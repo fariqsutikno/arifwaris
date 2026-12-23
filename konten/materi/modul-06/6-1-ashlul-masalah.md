@@ -120,6 +120,7 @@ tingkat: menengah
 tanya: Hitung dulu: bagian pasti yang hadir ialah 1/3 dan 1/4. Berapa ashl terkecil?
 - 24 | Belum tepat. Bisa dibagi 3 dan 4, tetapi bukan yang terkecil ([[#3c]]).
 - 7 | Belum tepat. Penyebut tidak dijumlahkan ([[#3c]]).
+- 4 | Belum tepat. 4 tidak dapat dibagi 3; ashl harus dapat dibagi kedua penyebut.
 * 12 | Tepat. 3 dan 4 tidak berbagi faktor, jadi KPK-nya 12.
 pembahasan: KPK dari 3 dan 4 ialah 12.
 rujukan: R09-1, R10-4
@@ -166,6 +167,7 @@ tingkat: menengah
 tanya: Bagian pasti yang hadir ialah 1/4 dan 1/6. Berapa ashl terkecil?
 - 10 | Belum tepat. Penyebut tidak dijumlahkan ([[#2]]).
 - 24 | Belum tepat. 24 dapat dipakai tetapi bukan yang terkecil ([[#2]]).
+- 6 | Belum tepat. 6 tidak dapat dibagi 4; ashl harus habis dibagi kedua penyebut.
 * 12 | Tepat. KPK dari 4 dan 6 ialah 12.
 pembahasan: KPK dari 4 dan 6 ialah 12.
 rujukan: R09-1, R10-4
@@ -178,6 +180,7 @@ tanya: Hanya seorang anak laki-laki dan dua anak perempuan yang mewarisi. Berapa
 - 6 | Belum tepat. Tidak ada fardh yang memerlukan penyebut 6 ([[#2]]).
 * 4 | Tepat. Jumlah kepala tertimbang adalah 2 + 1 + 1 = 4.
 - 3 | Belum tepat. Laki-laki dihitung dua dalam ashabah bil ghair ([[#2]]).
+- 2 | Belum tepat. Itu hanya bila anak-anak dihitung per jenis; ashabah dihitung per kepala tertimbang.
 pembahasan: Jumlah kepala tertimbang adalah 2 + 1 + 1 = 4.
 rujukan: R09-2
 ```
@@ -187,6 +190,7 @@ kode: K-6.1-4
 tingkat: sulit
 tanya: Rafi berkata, "Kalau 1/8 bertemu 1/6, ashl-nya pasti 8 × 6 = 48, karena perkalian selalu aman." Bagaimana menilai pendapat Rafi?
 - Salah, ashl-nya 14 karena 8 + 6 | Belum tepat. Penyebut tidak dijumlahkan ([[#3c]]).
+- Kurang tepat, ashl terkecilnya 12 karena 12 bisa dibagi 6 | Belum tepat. 12 tidak dapat dibagi 8, jadi tidak memuat 1/8.
 * Kurang tepat, ashl terkecilnya 24 karena 8 membagi 24 dan 6 membagi 24 | Tepat. Yang dicari ialah KPK, dan 48 hanya kelipatan dari 24.
 - Benar, sebab perkalian selalu menghasilkan ashl | Belum tepat. Perkalian memang menghasilkan bilangan bulat, tetapi bukan penyebut terkecil ([[#3c]]).
 pembahasan: Ashl ialah penyebut bersama terkecil. Karena 8 dan 6 berbagi faktor 2, KPK-nya 24, setengah dari perkalian.

@@ -174,6 +174,7 @@ tanya: Hitung dulu: seorang perempuan wafat meninggalkan suami, ibu, dan dua sau
 - 7 | Belum tepat. Angka 7 hanya jika ibu tidak ikut ([[#4a]]).
 * 8 | Tepat. Suami 3 + ibu 1 + dua saudari 4 = 8, jadi 'aul dari 6 ke 8.
 - 6 | Belum tepat. Jumlah saham melebihi 6, jadi terjadi 'aul ([[#3]]).
+- 9 | Belum tepat. Itu bila ibu mendapat 1/3; dengan dua saudari, ibu 1/6, jadi jumlahnya 8.
 pembahasan: Dari ashl 6, jumlah saham 3 + 1 + 4 = 8 dijadikan penyebut baru.
 rujukan: R09-3, R09-4
 ```
@@ -302,6 +303,7 @@ kode: K-6.2-3
 tingkat: menengah
 tanya: Seorang perempuan wafat dan meninggalkan suami, dua saudari kandung, dan seorang paman kandung. Berapa bagian paman?
 - Ia mendapat 1/6 | Belum tepat. Paman tidak memiliki bagian pasti.
+- Ia berbagi sisa dengan dua saudari kandung | Belum tepat. Tidak ada sisa; lagi pula saudari kandung di sini pemilik bagian pasti 2/3, bukan ashabah.
 * Ia tidak mendapat apa pun | Tepat. Suami mendapat 3 dan dua saudari mendapat 4 dari 6, sehingga terjadi 'aul menjadi 7 dan ashabah tidak mendapat bagian.
 - Ia mendapat sisa harta | Belum tepat. Bagian pasti suami dan dua saudari sudah melebihi harta, sehingga tidak ada sisa ([[#3]]).
 pembahasan: Ashabah hanya mengambil sisa harta, sedangkan dalam kasus 'aul tidak ada sisa harta.
@@ -315,6 +317,7 @@ tanya: Sari berkata, "Ashl 8 juga bisa 'aul menjadi 9 kalau ahli warisnya banyak
 - Benar, asal ibunya mendapat 1/6 | Belum tepat. Bagian ibu tidak mengubah daftar ashl yang dapat 'aul ([[#4]]).
 - Benar, 'aul bisa terjadi pada semua ashl | Belum tepat. Hanya ashl 6, 12, dan 24 yang dapat mengalami 'aul ([[#4]]).
 * Salah, ashl 8 tidak pernah mengalami 'aul; hasil 9 menandakan ada bagian yang keliru | Tepat. Ashl 2, 3, 4, dan 8 tidak pernah 'aul, jadi hitungannya perlu diperiksa ulang.
+- Benar, tetapi hanya menjadi 9 bila ada suami | Belum tepat. Kehadiran suami tidak membuat ashl 8 dapat 'aul; hanya 6, 12, dan 24.
 pembahasan: Hanya tiga ashl yang dapat 'aul, dengan tujuan terbatas: 6 ke 7 sampai 10, 12 ke 13, 15, 17, dan 24 ke 27.
 rujukan: R09-4
 ```
