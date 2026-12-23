@@ -19,4 +19,5 @@ ln -sfn "$(readlink -f "$AKAR"/node_modules/.pnpm/esbuild@*/node_modules/esbuild
 echo "cd '$TUJUAN/apps/web'"
 echo "uji:    node node_modules/vitest/vitest.mjs run mockup/"
 echo "bundel: node mockup/build.mjs '$AKAR/docs/design/mockup-isian-per-almarhum.html'"
+echo "pohon ekstrem: node mockup/build.mjs '$AKAR/docs/design/mockup-pohon-ekstrem.html' mockup/pohon-ekstrem.tsx 'Pohon keluarga ekstrem'"
 echo "alternatif: node mockup/alternatif/build.mjs '$AKAR/docs/design/mockup-alternatif-isian.html'"

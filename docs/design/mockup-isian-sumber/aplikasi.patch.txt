@@ -40,7 +40,32 @@
  import { Ikon } from '../ui/Ikon';
  import { t } from '../terjemah';
  
-@@ -38,9 +40,14 @@
+@@ -16,10 +18,11 @@
+ const ZOOM_PAS_MIN = 0.7;
+ const JARAK_PAS_PX = 16;
+ const FAKTOR_RUANG_PAS = 0.94;
++const RUANG_PETUNJUK_PX = 40;
+ 
+ /** Skala dan posisi "pas": muat seluruhnya bila skala hasilnya masih terbaca, jika tidak sebesar ZOOM_PAS_MIN dan mulai dari kiri atas. */
+-export function posisiPas(kotakLebar: number, kotakTinggi: number, isiLebar: number, isiTinggi: number): { z: number; x: number; y: number } {
+-  const muat = Math.min(kotakLebar / isiLebar, kotakTinggi / isiTinggi, 1) * FAKTOR_RUANG_PAS;
++export function posisiPas(kotakLebar: number, kotakTinggi: number, isiLebar: number, isiTinggi: number, zoomMaks = 1): { z: number; x: number; y: number } {
++  const muat = Math.min((kotakLebar / isiLebar) * FAKTOR_RUANG_PAS, (kotakTinggi / isiTinggi) * FAKTOR_RUANG_PAS, zoomMaks === 1 ? FAKTOR_RUANG_PAS : zoomMaks);
+   const z = Math.max(muat, ZOOM_PAS_MIN);
+   const tengah = (kotak: number, isi: number) => Math.max(JARAK_PAS_PX, (kotak - isi * z) / 2);
+   return { z, x: tengah(kotakLebar, isiLebar), y: tengah(kotakTinggi, isiTinggi) };
+@@ -30,6 +33,10 @@
+ interface Props {
+   pohon: ReactNode;
+   zoomAwal?: number;
++  /** Pohon kecil di layar lebar boleh diperbesar sampai segini saat "pas ke layar". Bila tetap tak muat, almarhum yang diletakkan di tengah. */
++  zoomPasMaks?: number;
++  /** Yang diletakkan di tengah bila pohon tidak muat seluruhnya. */
++  fokus?: string;
+   legenda?: ReactNode;
+   /** Tanpa saatSembunyi dan saatEkspor (mis. pohon di wizard, belum ada nominal) tombol itu tidak tampil. */
+   sembunyiNominal?: boolean;
+@@ -38,9 +45,14 @@
    saatTutup: () => void;
    /** false bila ketukan pada orang tidak membuka apa pun (pohon di wizard): petunjuk tak menjanjikannya (LAB-083). */
    bisaKetukOrang?: boolean;
@@ -51,12 +76,26 @@
  }
  
 -export function PohonLayarPenuh({ pohon, zoomAwal = 1, legenda, sembunyiNominal, saatSembunyi, saatEkspor, saatTutup, bisaKetukOrang = true }: Props) {
-+export function PohonLayarPenuh({ pohon, zoomAwal = 1, legenda, sembunyiNominal, saatSembunyi, saatEkspor, saatTutup, bisaKetukOrang = true, penjelasanOrang, kepala }: Props) {
++export function PohonLayarPenuh({ pohon, zoomAwal = 1, zoomPasMaks = 1, fokus = '.w-almarhum', legenda, sembunyiNominal, saatSembunyi, saatEkspor, saatTutup, bisaKetukOrang = true, penjelasanOrang, kepala }: Props) {
 +  const [ditunjuk, setDitunjuk] = useState<HTMLElement | null>(null);
    useKunciGulir();
    const panggung = useRef<HTMLDivElement>(null);
    const isi = useRef<HTMLDivElement>(null);
-@@ -138,9 +145,9 @@
+@@ -55,7 +67,12 @@
+     const kotak = panggung.current?.getBoundingClientRect();
+     const pohonEl = isi.current;
+     if (!kotak || !pohonEl) return;
+-    setPos(posisiPas(kotak.width, kotak.height, pohonEl.offsetWidth, pohonEl.offsetHeight));
++    if (zoomPasMaks === 1) { setPos(posisiPas(kotak.width, kotak.height, pohonEl.offsetWidth, pohonEl.offsetHeight)); return; }
++    const tinggi = kotak.height - (panggung.current!.querySelector<HTMLElement>('.pohon-penuh-legenda')?.offsetHeight ?? 0) - RUANG_PETUNJUK_PX;
++    const utuh = posisiPas(kotak.width, tinggi, pohonEl.offsetWidth, pohonEl.offsetHeight, zoomPasMaks);
++    const pusat = pohonEl.querySelector<HTMLElement>(fokus)?.closest<HTMLElement>('.tempat') ?? undefined;
++    const geser = (ruang: number, isiPx: number, awal: number, tengah?: number) => (isiPx * utuh.z <= ruang || tengah === undefined ? awal : Math.min(JARAK_PAS_PX, Math.max(ruang - isiPx * utuh.z - JARAK_PAS_PX, ruang / 2 - tengah * utuh.z)));
++    setPos({ z: utuh.z, x: geser(kotak.width, pohonEl.offsetWidth, utuh.x, pusat && pusat.offsetLeft + pusat.offsetWidth / 2), y: geser(tinggi, pohonEl.offsetHeight, utuh.y, pusat && pusat.offsetTop + pusat.offsetHeight / 2) });
+   };
+   const zoomDi = (faktor: number, cx?: number, cy?: number) => setPos(lama => {
+     const kotak = panggung.current?.getBoundingClientRect();
+@@ -138,9 +155,9 @@
        <div className="pohon-penuh-atas">
          <h2>{t('hitung.pohon_keluarga')}</h2>
          <div className="pohon-penuh-alat">
@@ -69,7 +108,7 @@
            {saatSembunyi && <button type="button" className="alat-teks" onClick={saatSembunyi}>{sembunyiNominal ? t('hitung.tampilkan_nominal') : t('hitung.sembunyikan_nominal')}</button>}
          </div>
          <div className="pohon-penuh-alat">
-@@ -155,12 +162,15 @@
+@@ -155,12 +172,15 @@
                </div>
              )}
            </div>}
@@ -87,7 +126,7 @@
          {legenda && <div className="pohon-penuh-legenda">{legenda}</div>}
          <p className="pohon-penuh-petunjuk">{layarSentuh()
            ? (bisaKetukOrang ? t('hitung.petunjuk_pohon_layar_penuh_sentuh') : t('hitung.petunjuk_pohon_layar_penuh_sentuh_baca'))
-@@ -170,4 +180,14 @@
+@@ -170,4 +190,14 @@
    );
  }
  
@@ -118,3 +157,25 @@
  
  export function BarBawah({ saatKembali, status, aksi }: Props) {
    return (
+--- a/packages/latihan/src/grafAhliWaris.ts
++++ b/packages/latihan/src/grafAhliWaris.ts
+@@ -223,8 +223,18 @@
+ 
+ // ─── Utilitas graf ────────────────────────────────────────────────────────────
+ 
++/** Graf tidak pernah diubah di tempat, jadi peran tiap mayit cukup diturunkan sekali per graf; menyebut satu orang pun membutuhkan peran semuanya. */
++const peranTersimpan = new WeakMap<GrafKeluarga, Map<IdOrang, ReturnType<typeof turunkanPeran>['daftarPeran']>>();
++function daftarPeranDari(graf: GrafKeluarga, idMayit: IdOrang) {
++  const perMayit = peranTersimpan.get(graf) ?? new Map<IdOrang, ReturnType<typeof turunkanPeran>['daftarPeran']>();
++  peranTersimpan.set(graf, perMayit);
++  const daftarPeran = perMayit.get(idMayit) ?? turunkanPeran({ ...graf, idPewaris: idMayit }, KONFIGURASI_BAWAAN).daftarPeran;
++  perMayit.set(idMayit, daftarPeran);
++  return daftarPeran;
++}
++
+ export function kelompokkanPerKunci(graf: GrafKeluarga, idMayit: IdOrang, saring: (orang: Orang) => boolean) {
+-  const { daftarPeran } = turunkanPeran({ ...graf, idPewaris: idMayit }, KONFIGURASI_BAWAAN);
++  const daftarPeran = daftarPeranDari(graf, idMayit);
+   const hasil: Partial<Record<KunciAhliWaris, IdOrang[]>> = {};
+   for (const idOrang of Object.keys(graf.orang)) {
+     const kunci = daftarPeran[idOrang]?.kunci;

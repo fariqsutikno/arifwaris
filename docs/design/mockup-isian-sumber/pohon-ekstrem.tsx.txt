@@ -1,0 +1,14 @@
+// Halaman coba: pohon kecil dan pohon lengkap untuk keluarga besar sampai nyaris mustahil.
+import '../src/gaya/font.css'; import '../src/gaya/token.css'; import '../src/gaya/komponen.css'; import '../src/gaya/beranda.css'; import '../src/gaya/aplikasi.css';
+import '../src/gaya/wizard.css'; import '../src/gaya/keluarga.css'; import './mockup.css'; import './pohon-ekstrem.css';
+import { createRoot } from 'react-dom/client';
+import { EKSTREM, keluargaEkstrem } from './ekstrem';
+import { PohonIsian } from './Pohon';
+
+const KELUARGA = EKSTREM.map(({ nama, ukuran }) => { const isian = keluargaEkstrem(ukuran); return { nama, isian, banyak: Object.keys(isian.kasus.graf.orang).length }; });
+createRoot(document.getElementById('akar')!).render(<main className="ekstrem">
+  <h1>Pohon keluarga ekstrem</h1>
+  <p>Tekan <b>Lihat pohon lengkap</b>, lalu tekan <b>Tampilkan</b> di kotak putus-putus untuk membuka satu kelompok. Coba juga di HP, atau ubah lebar jendelanya.</p>
+  <div className="deret">{KELUARGA.map(({ nama, isian, banyak }) => <section key={nama} data-k={nama}><h2>{nama}</h2><p>{banyak} orang</p>
+    <div className="panel"><PohonIsian isian={isian} sedangDiisi={isian.kasus.graf.idPewaris} saatPilih={() => {}} /></div></section>)}</div>
+</main>);

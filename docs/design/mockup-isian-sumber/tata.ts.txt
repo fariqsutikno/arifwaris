@@ -16,6 +16,9 @@ const RUANG_BARIS = 38;
 const INDEN = 20;
 const JARAK_TUMPUK = 12;
 const PUTARAN = 250;
+/** Berhenti lebih awal begitu tidak ada kotak yang bergeser lebih dari ini (px). */
+const GESER_DIABAIKAN = 0.05;
+const TOLERANSI_LURUS = 4;
 
 interface Keluarga { orangTua: IdOrang[]; anak: IdOrang[] }
 const rata = (angka: number[]) => angka.reduce((a, b) => a + b, 0) / angka.length;
@@ -62,7 +65,8 @@ function urutanBaris(graf: GrafKeluarga, pasangan: Array<[IdOrang, IdOrang]>): I
 
 /** Posisi terdekat ke `ingin` tanpa mengubah urutan dan tanpa bertumpuk (regresi monoton). */
 function rapatkan(ingin: number[], bobot: number[], jarak: number[]): number[] {
-  const geser = jarak.reduce<number[]>((daftar, satu) => [...daftar, daftar.at(-1)! + satu], [0]);
+  const geser = [0];
+  for (const satu of jarak) geser.push(geser.at(-1)! + satu);
   const blok: Array<{ nilai: number; bobot: number; banyak: number }> = [];
   ingin.forEach((x, i) => {
     let baru = { nilai: x - geser[i]!, bobot: bobot[i]!, banyak: 1 };
@@ -106,27 +110,34 @@ function susun(graf: GrafKeluarga, ukuran: Ukuran, tumpuk: boolean): Tata | null
   if (!keturunan) return null;
   const nomorBaris = new Map(baris.flatMap((deret, r) => deret.map(id => [id, r] as const)));
   const sebelah = (a: IdOrang, b: IdOrang) => nomorBaris.get(a) === nomorBaris.get(b) && Math.abs(baris[nomorBaris.get(a)!]!.indexOf(a) - baris[nomorBaris.get(b)!]!.indexOf(b)) === 1;
-  const menikah = (a: IdOrang, b: IdOrang) => pasangan.some(p => p.includes(a) && p.includes(b));
+  const kunciNikah = new Set(pasangan.flatMap(([a, b]) => [`${a}|${b}`, `${b}|${a}`]));
+  const menikah = (a: IdOrang, b: IdOrang) => kunciNikah.has(`${a}|${b}`);
   /** Yang digantungi anak: tengah pasangan bila bersebelahan; bila tidak, bawah kotak yang pasangannya lebih sedikit. */
-  const banyakPasangan = (id: IdOrang) => pasangan.filter(p => p.includes(id)).length;
+  const jumlahPasangan = new Map<IdOrang, number>();
+  for (const id of pasangan.flat()) jumlahPasangan.set(id, (jumlahPasangan.get(id) ?? 0) + 1);
+  const banyakPasangan = (id: IdOrang) => jumlahPasangan.get(id) ?? 0;
   const gantungan = (orangTua: IdOrang[]) => (orangTua.length < 2 || sebelah(orangTua[0]!, orangTua[1]!) ? orangTua : [[...orangTua].sort((a, b) => banyakPasangan(a) - banyakPasangan(b))[0]!]);
 
   const x = new Map<IdOrang, number>();
   baris.forEach(deret => deret.forEach((id, i) => x.set(id, (i - (deret.length - 1) / 2) * (L + JARAK))));
   const tampil = keluarga.map(k => ({ ...k, anak: k.anak.filter(id => nomorBaris.has(id)) })).filter(k => k.anak.length && k.orangTua.every(id => nomorBaris.has(id)));
-  const terikat = (id: IdOrang) => tampil.some(k => k.anak.includes(id) || k.orangTua.includes(id));
+  const semuaTerikat = new Set(tampil.flatMap(k => [...k.anak, ...k.orangTua]));
+  const terikat = (id: IdOrang) => semuaTerikat.has(id);
+  /** Dihitung sekali: gantungan tiap keluarga dan baris tempat anak serta orang tuanya. */
+  const ikatan = tampil.map(({ orangTua, anak }) => ({ anak, induk: gantungan(orangTua), barisAnak: nomorBaris.get(anak[0]!)!, barisInduk: nomorBaris.get(orangTua[0]!)! }));
+  let geserTerjauh = 0;
   const pusat = (ids: IdOrang[]) => rata(ids.map(id => x.get(id)!));
   const tarik = (deret: IdOrang[], tarikan: Map<IdOrang, number[]>) => {
     const ingin = deret.map(id => x.get(id)! + (tarikan.has(id) ? rata(tarikan.get(id)!) : 0));
     const jarak = deret.slice(1).map((id, i) => L + (menikah(id, deret[i]!) ? JARAK_NIKAH : JARAK));
-    rapatkan(ingin, deret.map(id => (terikat(id) ? 1 : 0.05)), jarak).forEach((posisi, i) => x.set(deret[i]!, posisi));
+    rapatkan(ingin, deret.map(id => (terikat(id) ? 1 : 0.05)), jarak).forEach((posisi, i) => { geserTerjauh = Math.max(geserTerjauh, Math.abs(posisi - x.get(deret[i]!)!)); x.set(deret[i]!, posisi); });
   };
-  const kumpulkan = (deret: IdOrang[], keAnak: boolean) => {
+  const kumpulkan = (deret: IdOrang[], r: number, keAnak: boolean) => {
     const tarikan = new Map<IdOrang, number[]>();
-    for (const k of tampil) {
-      const induk = gantungan(k.orangTua);
-      const selisih = pusat(induk) - pusat(k.anak);
-      for (const id of (keAnak ? k.anak : induk).filter(satu => deret.includes(satu))) tarikan.set(id, [...(tarikan.get(id) ?? []), keAnak ? selisih : -selisih]);
+    for (const { induk, anak, barisAnak, barisInduk } of ikatan) {
+      if ((keAnak ? barisAnak : barisInduk) !== r) continue;
+      const selisih = pusat(induk) - pusat(anak);
+      for (const id of keAnak ? anak : induk) tarikan.set(id, [...(tarikan.get(id) ?? []), keAnak ? selisih : -selisih]);
     }
     // Yang tidak punya orang tua atau anak di pohon menempel ke pasangannya, bukan tertinggal di pinggir.
     deret.forEach((id, i) => {
@@ -136,8 +147,10 @@ function susun(graf: GrafKeluarga, ukuran: Ukuran, tumpuk: boolean): Tata | null
     tarik(deret, tarikan);
   };
   for (let putaran = 0; putaran < PUTARAN; putaran++) {
-    baris.slice(1).forEach(deret => kumpulkan(deret, true));
-    [...baris].slice(0, -1).reverse().forEach(deret => kumpulkan(deret, false));
+    geserTerjauh = 0;
+    for (let r = 1; r < baris.length; r++) kumpulkan(baris[r]!, r, true);
+    for (let r = baris.length - 2; r >= 0; r--) kumpulkan(baris[r]!, r, false);
+    if (geserTerjauh < GESER_DIABAIKAN) break;
   }
 
   const ruas: Ruas[] = [];
@@ -174,7 +187,7 @@ function susun(graf: GrafKeluarga, ukuran: Ukuran, tumpuk: boolean): Tata | null
     const awal = turun.map(berangkat);
     if (r === barisPewaris) sumberPewaris = keturunan.map(k => ({ ...k, titik: berangkat(k) }));
     // Anak yang nyaris lurus dengan orang tuanya digambar lurus, bukan patah satu dua piksel.
-    const lurus = (k: Keluarga, i: number) => k.anak.length === 1 && Math.abs(x.get(k.anak[0]!)! - awal[i]![0]) < 3;
+    const lurus = (k: Keluarga, i: number) => k.anak.length === 1 && Math.abs(x.get(k.anak[0]!)! - awal[i]![0]) < TOLERANSI_LURUS;
     const tingkat = tingkatkan(turun.map((k, i) => { const semua = [awal[i]![0], ...k.anak.map(id => x.get(id)!)]; return [Math.min(...semua), Math.max(...semua)]; }));
     const banyakLompat = Math.max(-1, ...tingkatLompat) + 1;
     bawah = dasar + RUANG_BARIS + JARAK_JALUR * (banyakLompat + Math.max(0, ...tingkat));

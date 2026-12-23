@@ -1,25 +1,15 @@
 // Pohon dari keluarga acak: kotak tidak bertumpuk, garis tidak menembus kotak, orang tua tepat di atas anaknya.
 import type { GrafKeluarga, IdOrang } from '@waris/engine';
 import { expect, test } from 'vitest';
-import { lipatYangWafat, tataPohon, type Tata } from './tata';
+import { ringkaskanSampaiMuat } from './ringkas';
+import { lipatYangWafat, tataPohon } from './tata';
+import { periksa } from './tata.periksa';
 
 const U = { lebar: 170, tinggi: 78 };
 const buat = (orang: Array<[IdOrang, 'L' | 'P', IdOrang?, IdOrang?]>, nikah: Array<[IdOrang, IdOrang]> = []) => ({
   idPewaris: 'P', pernikahan: nikah.map(([idSuami, idIstri]) => ({ idSuami, idIstri, status: 'utuh' })),
   orang: Object.fromEntries(orang.map(([id, jenisKelamin, idAyah, idIbu]) => [id, { id, jenisKelamin, statusHidup: 'hidup', agama: 'islam', ...(idAyah ? { idAyah } : {}), ...(idIbu ? { idIbu } : {}) }])),
 }) as unknown as GrafKeluarga;
-
-function periksa({ kotak, ruas }: Tata, jejak: string) {
-  const daftar = [...kotak];
-  expect(new Set(daftar.map(([, k]) => `${k.lebar}x${k.tinggi}`)).size, `${jejak}: ukuran kotak tidak seragam`).toBe(1);
-  for (const [a, p] of daftar) for (const [b, q] of daftar) if (a < b) {
-    expect(Math.abs(p.x - q.x) >= Math.min(p.lebar, q.lebar) - 0.1 || Math.abs(p.y - q.y) >= Math.min(p.tinggi, q.tinggi) - 0.1, `${jejak}: ${a} menimpa ${b}`).toBe(true);
-  }
-  for (const { titik: [x1, y1, x2, y2], milik } of ruas) for (const [id, k] of daftar) {
-    const tembus = Math.max(x1, x2) > k.x + 1 && Math.min(x1, x2) < k.x + k.lebar - 1 && Math.max(y1, y2) > k.y + 1 && Math.min(y1, y2) < k.y + k.tinggi - 1;
-    expect(tembus, `${jejak}: garis ${milik} menembus ${id}`).toBe(false);
-  }
-}
 
 test('kakek-nenek kedua sisi: tiap pasangan tepat di atas anaknya', () => {
   const graf = buat([['P', 'L', 'A', 'I'], ['A', 'L', 'KA', 'NA'], ['I', 'P', 'KI', 'NI'], ['KA', 'L'], ['NA', 'P'], ['KI', 'L'], ['NI', 'P']]);
@@ -61,6 +51,9 @@ test('keluarga acak', () => {
         for (let j = 1 + r(3); j--;) orang.push([`C${i}${j}`, 'L', ...(L ? [`N${i}`] : [undefined, `N${i}`]) as [IdOrang?, IdOrang?]]); }
     }
     for (const lebarMaks of [380, undefined]) periksa(tataPohon(buat(orang, nikah), U, lebarMaks), `keluarga ${kali} ${lebarMaks ? 'sempit' : 'lebar'} ${JSON.stringify(orang)}`);
+    const { graf, lipatan } = ringkaskanSampaiMuat(buat(orang, nikah), () => false, () => false);
+    periksa(tataPohon(graf, U, 380), `terlipat ${kali}`);
+    expect(Object.keys(graf.orang).length - lipatan.size + [...lipatan.values()].reduce((n, l) => n + l.isi.length, 0), `orang hilang ${kali}`).toBe(orang.length);
   }
 });
 
@@ -86,4 +79,20 @@ test.each([
   const x = (id: IdOrang) => tata.kotak.get(id)!.x;
   for (const [id, ibu] of anak) expect(Math.abs(x(id) - (ibu ? (x('P') + x(ibu)) / 2 : x('P'))), id).toBeLessThan(3);
   periksa(tata, _nama);
+});
+
+test('pohon kecil dilipat bertahap, hanya sampai muat, dan yang punya harta sendiri tidak dilipat', () => {
+  const graf = buat([['P', 'L', 'A', 'I'], ['A', 'L', 'KA'], ['I', 'P'], ['KA', 'L'], ['PM1', 'L', 'KA'], ['PM2', 'L', 'KA'], ['B1', 'L', 'A', 'I'], ['B2', 'P', 'A', 'I'],
+    ['S1', 'P'], ['S2', 'P'], ['S3', 'P'], ['N1', 'L', 'P', 'S1'], ['C1', 'L', 'N1'], ['C2', 'P', 'N1'], ['N2', 'P', 'P', 'S2']], [['P', 'S1'], ['P', 'S2'], ['P', 'S3']]);
+  const sebutan = (muat: (g: GrafKeluarga) => boolean, jangan: IdOrang[] = []) => [...ringkaskanSampaiMuat(graf, muat, id => jangan.includes(id)).lipatan.values()].map(satu => satu.sebutan);
+  expect(sebutan(() => true)).toEqual([]);
+  expect(sebutan(g => !g.orang['B1'])).toEqual(['2 saudara', '2 kerabat lain']);
+  expect(sebutan(() => false)).toEqual(['2 saudara', '3 kerabat ayah', '3 istri', '2 anak dan keluarganya']);
+  expect([...ringkaskanSampaiMuat(graf, () => false, () => false, new Set(['RINGKAS:CUCU:N1'])).lipatan.values()].map(satu => satu.sebutan)).toEqual(['2 saudara', '3 kerabat ayah', '3 istri']);
+  expect(sebutan(() => false, ['B1'])).toEqual(['3 kerabat ayah', '3 istri', '2 anak dan keluarganya']);
+  const { graf: ringkas } = ringkaskanSampaiMuat(graf, () => false, () => false, new Set(['RINGKAS:CUCU:N1']));
+  expect(ringkas.orang['N1']!.idIbu).toBe('RINGKAS:ISTRI');
+  const tata = tataPohon(ringkas, U, 400);
+  periksa(tata, 'terlipat');
+  expect(tata.ruas.filter(r => r.milik === 'RINGKAS:ATAS:A|A')).toHaveLength(1);
 });
