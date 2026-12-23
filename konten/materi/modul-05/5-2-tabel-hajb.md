@@ -171,6 +171,7 @@ tanya: Dua anak perempuan hadir bersama cucu perempuan tanpa mu'ashshib. Bagaima
 - Selalu mendapat 1/6 | Belum tepat. Dua anak perempuan telah mengambil 2/3 ([[#2]]).
 * Gugur | Tepat. Cucu perempuan gugur bersama dua anak perempuan atau lebih jika tidak ada mu'ashshib.
 - Mendapat 1/2 | Belum tepat. Bagian tunggalnya tidak berlaku bersama dua anak perempuan ([[#2]]).
+- Mengambil sisa bersama dua anak perempuan | Belum tepat. Tanpa cucu laki-laki sebagai mu'ashshib, cucu perempuan tidak menerima sisa.
 pembahasan: Cucu perempuan gugur bersama dua anak perempuan atau lebih jika tidak ada mu'ashshib.
 rujukan: R04-13
 ```
@@ -182,6 +183,7 @@ tanya: Dua saudari kandung hadir bersama saudari sebapak dan anak laki-laki saud
 * Tidak | Tepat. Saudari sebapak tidak mempunyai qarib mubarak dari anak laki-laki saudara.
 - Ya, karena sama-sama sebapak | Belum tepat. Keponakan tidak berfungsi sebagai saudara sebapak ([[#2]]).
 - Ya, setiap ashabah laki-laki dapat mengashabahkannya | Belum tepat. Mu'ashshib saudari sebapak hanya saudara sebapak ([[#2]]).
+- Ya, tetapi hanya bila saudari kandungnya satu orang | Belum tepat. Jumlah saudari kandung tidak mengubah apa pun; keponakan tidak pernah mengashabahkan saudari sebapak.
 pembahasan: Saudari sebapak tidak mempunyai qarib mubarak dari anak laki-laki saudara.
 rujukan: R04-15
 ```
@@ -191,6 +193,7 @@ kode: K-5.2-3
 tingkat: menengah
 tanya: Satu anak perempuan hadir bersama cucu perempuan, tanpa cucu laki-laki. Berapa bagian cucu perempuan?
 - 1/2 | Belum tepat. Itu bagian bila ia sendirian ([[#3]]).
+- 1/3 | Belum tepat. Cucu perempuan tidak pernah mendapat 1/3; bersama satu anak perempuan ia mendapat 1/6.
 * 1/6 | Tepat. Ia menyempurnakan 2/3 bersama satu anak perempuan.
 - Gugur | Belum tepat. Gugur hanya bila anak perempuan dua atau lebih tanpa mu'ashshib ([[#3]]).
 pembahasan: Satu anak perempuan mengambil 1/2, cucu perempuan mengambil 1/6 sehingga genap 2/3.
@@ -204,6 +207,7 @@ tanya: Temanmu berkata, "Ada cucu laki-laki di bawahnya, jadi cucu perempuan yan
 * Keliru: bila cucu perempuan sudah mendapat 1/6, laki-laki yang lebih rendah tidak mengubahnya menjadi ashabah | Tepat. Qarib mubarak hanya untuk cucu perempuan yang tidak mendapat bagian pasti.
 - Benar, laki-laki selalu mengashabahkan perempuan di atasnya | Belum tepat. Kebutuhan tetap diperiksa ([[#3]]).
 - Keliru: cucu laki-laki yang lebih rendah menggugurkannya | Belum tepat. Yang lebih rendah tidak menggugurkan yang di atasnya ([[#3]]).
+- Keliru: cucu perempuan itu berbagi 1/6 dengan cucu laki-laki yang lebih rendah | Belum tepat. Cucu laki-laki yang lebih rendah mengambil sisa sendiri; 1/6 tetap utuh milik cucu perempuan.
 pembahasan: Cucu perempuan yang sudah menerima 1/6 tidak membutuhkan mu'ashshib, sehingga laki-laki yang lebih rendah tidak mengubah statusnya.
 rujukan: R04-13
 ```

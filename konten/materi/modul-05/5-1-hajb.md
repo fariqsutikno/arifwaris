@@ -343,6 +343,7 @@ tanya: Ahli waris terdiri atas ibu, kakek, seorang saudara seibu, dan seorang pa
 - Kakek, karena adanya ibu | Belum tepat. Ibu tidak menggugurkan kakek; yang menggugurkan kakek adalah ayah ([[#5a]]).
 * Saudara seibu dan paman | Tepat. Kakek menggugurkan saudara seibu dan kerabat samping yang berada di bawah saudara.
 - Hanya paman | Belum tepat. Kakek juga menggugurkan saudara seibu ([[#5d]]).
+- Hanya saudara seibu; paman mengambil sisa setelah ibu dan kakek | Belum tepat. Kakek adalah ashabah yang lebih dekat daripada paman, jadi paman gugur.
 pembahasan: Jika tidak ada ayah, kakek menempati kedudukan ayah terhadap saudara seibu dan kerabat samping di bawah saudara.
 rujukan: R06-3, R06-5
 ```
@@ -352,6 +353,7 @@ kode: K-5.1-4
 tingkat: sulit
 tanya: Ahli waris terdiri atas ayah, ibu, dan dua saudara kandung. Temanmu berkata, "Kedua saudara gugur karena ayah, jadi dianggap tidak ada. Ibu tetap mendapat 1/3." Bagaimana kamu menilainya?
 - Benar, yang gugur tidak dihitung | Belum tepat. Yang tidak dihitung hanya yang terkena penghalang waris ([[#6]]).
+- Keliru: ibu mendapat 1/3 sisa setelah ayah | Belum tepat. Dua saudara menurunkan ibu ke 1/6; 1/3 sisa hanya untuk 'umariyyatain.
 * Keliru: saudara yang gugur karena orang lain tetap dihitung, sehingga ibu mendapat 1/6 | Tepat. Gugur karena ayah berbeda dari terkena penghalang waris.
 - Keliru: ibu gugur karena ayah | Belum tepat. Ibu termasuk enam yang tidak pernah gugur ([[#3]]).
 pembahasan: Ayah hanya menggugurkan kedua saudara; mereka masih berstatus saudara sehingga menurunkan bagian ibu ke 1/6. Seandainya mereka pembunuh, mereka tidak dihitung dan ibu tetap 1/3.
