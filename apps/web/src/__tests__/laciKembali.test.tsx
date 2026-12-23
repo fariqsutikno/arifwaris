@@ -1,4 +1,4 @@
-import { act, fireEvent, render, screen } from '@testing-library/react';
+import { fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { expect, it } from 'vitest';
 import { Laci } from '../ui/Laci';
 
@@ -9,7 +9,7 @@ it('Kembali menutup laci dan fokus pulang ke tombol', async () => {
   tombol.focus();
   fireEvent.click(tombol);
   expect(screen.getByRole('dialog')).toBeTruthy();
-  await act(async () => { history.back(); await new Promise(r => setTimeout(r, 50)); });
-  expect(screen.queryByRole('dialog')).toBeNull();
+  history.back();   // popstate datang asinkron; ditunggu lewat hasilnya, bukan jeda tetap yang gagal saat mesin sibuk
+  await waitFor(() => expect(screen.queryByRole('dialog')).toBeNull());
   expect(document.activeElement).toBe(tombol);
 });
