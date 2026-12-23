@@ -240,7 +240,10 @@ export function TabelLatihan({ tabel, mode, jangkar, saatPercobaan, terbuka, ban
 
   function isiSel(baris: BarisSoal, kolom: KolomSoal, gabung: boolean) {
     const kunci = kunciSel(baris, kolom);
-    const label = `${judul(kolom)} ${namaBaris(baris)}`;
+    // Kepala kolom = asal masalah seluruhnya; sel baris = saham orang itu (LAT-018).
+    const label = kolom.idJudul === 'asalMasalah' ? t('hitung.tabel.saham_orang', { nama: namaBaris(baris) })
+      : kolom.idJudul === 'asalMasalahAkhir' ? t('hitung.tabel.saham_akhir_orang', { nama: namaBaris(baris) })
+      : `${judul(kolom)} ${namaBaris(baris)}`;
     if (kunci === undefined) return '–';
     if (jangkar?.idBaris === baris.id && jangkar.idKolom === kolom.id) return <span className="terisi">{angka(kunci)}</span>;
     if (kolom.terkunci) return <span className="terisi">{angka(kunci)}</span>;

@@ -10933,8 +10933,8 @@
   {
    "kunci": "hitung.mode_belajar_bagian_orang_ini_masih",
    "halaman": "hitung",
-   "id": "Mode belajar: bagian orang ini masih disembunyikan. Lihat \"Kapan dapat berapa?\", lalu tebak kondisi mana yang cocok.",
-   "ar": "وضع التعلم: نصيب هذا الشخص مخفي. اقرأ «متى يأخذ كم؟» ثم خمن الحال المناسبة.",
+   "id": "Mode belajar: bagian orang ini masih disembunyikan.",
+   "ar": "وضع التعلم: نصيب هذا الشخص مخفي.",
    "versiTerbit": 522
   },
   {
@@ -37632,6 +37632,20 @@
    "kunci": "profil.belum_terkirim",
    "halaman": "profil",
    "id": "{jumlah} perubahan belum terkirim. Coba lagi saat tersambung.",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.tabel.saham_orang",
+   "halaman": "hitung",
+   "id": "Saham {nama}",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.tabel.saham_akhir_orang",
+   "halaman": "hitung",
+   "id": "Saham akhir {nama}",
    "ar": null,
    "versiTerbit": 873
   }

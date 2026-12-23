@@ -168,7 +168,7 @@ describe('layar hasil', () => {
     const ketik = (nama: string, nilai: string) => fireEvent.change(screen.getByRole('textbox', { name: nama }), { target: { value: nilai } });
     pilih('Istri', '1/4'); pilih('Anak laki-laki', 'Ashabah'); pilih('Anak perempuan', 'Ashabah');
     ketik('Ashl', '8'); ketik('Ashl bersama', '7'); ketik('Ashl akhir', '24');
-    ketik('Ashl akhir Istri', '3'); ketik('Ashl akhir Anak laki-laki', '14'); ketik('Ashl akhir Anak perempuan', '7');
+    ketik('Saham akhir Istri', '3'); ketik('Saham akhir Anak laki-laki', '14'); ketik('Saham akhir Anak perempuan', '7');
     fireEvent.click(screen.getByRole('button', { name: 'Periksa' }));
     expect(document.querySelector('.umpan-tabel')!.textContent).toBe('Kolom Bagian belum tepat semua.');
     expect(dikerjakan).toEqual([]);

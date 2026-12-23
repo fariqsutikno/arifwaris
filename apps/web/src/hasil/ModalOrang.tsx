@@ -85,7 +85,7 @@ export function ModalOrang({ id, graf, ringkasan, daftarBab, hasil, bentuk, seda
           <button type="button" className="tombol-ikon" data-tutup aria-label={t('umum.tutup')} onClick={saatTutup}><Ikon nama="salah" ukuran={18} /></button>
         </header>
         <div className="isi-modal">
-          {sedangMenebak && <p className="caption-isian">{t('hitung.mode_belajar_bagian_orang_ini_masih')}</p>}
+          {sedangMenebak && !adalahPewaris && <p className="caption-isian">{t('hitung.mode_belajar_bagian_orang_ini_masih')}</p>}
           {dapat && !sedangMenebak && (
             <div>
               <h3>{t('hitung.bagiannya_di_kasus_ini')}</h3>

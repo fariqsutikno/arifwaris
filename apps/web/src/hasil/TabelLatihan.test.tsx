@@ -45,7 +45,7 @@ function isiBenar() {
   pilih('Istri', '1/8'); pilih('Anak laki-laki', 'Ashabah'); pilih('Anak perempuan', 'Ashabah');
   ketik('Ashl', '8'); ketik('Ashl bersama', '7');
   ketik('Ashl akhir', '24');
-  ketik('Ashl akhir Istri', '3'); ketik('Ashl akhir Anak laki-laki', '14'); ketik('Ashl akhir Anak perempuan', '7');
+  ketik('Saham akhir Istri', '3'); ketik('Saham akhir Anak laki-laki', '14'); ketik('Saham akhir Anak perempuan', '7');
 }
 
 afterEach(() => { vi.clearAllMocks(); });
@@ -68,7 +68,7 @@ describe('TabelLatihan — soal biasa', () => {
     pilih('Istri', '1/8'); pilih('Anak laki-laki', 'Ashabah'); pilih('Anak perempuan', 'Ashabah');
     ketik('Ashl', '8'); ketik('Ashl bersama', '7');
     ketik('Ashl akhir', '48');
-    ketik('Ashl akhir Istri', '6'); ketik('Ashl akhir Anak laki-laki', '28'); ketik('Ashl akhir Anak perempuan', '14');
+    ketik('Saham akhir Istri', '6'); ketik('Saham akhir Anak laki-laki', '28'); ketik('Saham akhir Anak perempuan', '14');
     periksa();
     expect(screen.getByText('Benar semua. Bentuk terkecil: Ashl akhir 48 (terkecilnya 24).')).toBeTruthy();
     expect(percobaanKe(0).benarSemua).toBe(true);
@@ -172,7 +172,7 @@ describe('TabelLatihan — soal biasa', () => {
     pilih('Istri', '1/4');
     ketik('Ashl', '8'); ketik('Ashl akhir', '24');
     pilih('Anak laki-laki', 'Ashabah'); pilih('Anak perempuan', 'Ashabah'); ketik('Ashl bersama', '7');
-    ketik('Ashl akhir Istri', '3'); ketik('Ashl akhir Anak laki-laki', '14'); ketik('Ashl akhir Anak perempuan', '7');
+    ketik('Saham akhir Istri', '3'); ketik('Saham akhir Anak laki-laki', '14'); ketik('Saham akhir Anak perempuan', '7');
     periksa();
     expect(saatPercobaan).toHaveBeenCalledTimes(2);
     expect(percobaanKe(1).jangkar).toEqual(percobaanKe(0).jangkar);
@@ -300,7 +300,7 @@ describe('TabelLatihan — dzawil arham (tanzil)', () => {
     expect(within(kotakKursi).getAllByRole('option').map(opsi => (opsi as HTMLOptionElement).value).sort()).toEqual(['', 'SAUDARA_KANDUNG', 'SAUDARA_SEBAPAK', 'SAUDARA_SEIBU']);
     pilihKe('A1', 'Didudukkan sebagai', 'SAUDARA_KANDUNG'); pilihKe('A2', 'Didudukkan sebagai', 'SAUDARA_SEIBU'); pilihKe('A3', 'Didudukkan sebagai', 'SAUDARA_SEBAPAK');
     pilihKe('A1', 'Bagian perantara', 'Ashabah'); pilihKe('A2', 'Bagian perantara', '1/6'); pilihKe('A3', 'Bagian perantara', 'Terhalang');
-    ketik('Ashl', '6'); ketik('Ashl A1', '5'); ketik('Ashl A2', '1');
+    ketik('Ashl', '6'); ketik('Saham A1', '5'); ketik('Saham A2', '1');
     periksa();
     expect(screen.getByText('Benar semua.')).toBeTruthy();
   });
