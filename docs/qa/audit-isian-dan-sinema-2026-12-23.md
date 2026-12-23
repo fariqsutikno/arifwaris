@@ -73,3 +73,33 @@ Temuan di atas bukan 19 kesalahan terpisah. Semuanya berasal dari lima keputusan
 5. **"Belum tahu" berarti "tanya semuanya".** Uji ke engine dilewati, bukan dicoba untuk tiap kemungkinan (C3).
 
 Menambal satu per satu tidak cukup. Dari 19 temuan di atas, versi perbaikan hanya menutup satu (A1), dan perbaikan lain di langkah yang sama melahirkan satu yang baru (A2).
+
+---
+
+## 6. Sinema
+
+Diuji di browser pada delapan kasus (biasa, 'aul, radd, hajb, munasakhat, harta kosong, keluarga besar, harta sudah diterima sebagian), lebar 390, 768, 844 mendatar, 1024, dan 1280. Kolom **Kode** berarti penyebabnya sudah dicek ulang di kode; sisanya dilihat di layar saja.
+
+| No | Di bagian mana | Masalahnya | Versi | Kode |
+|---|---|---|---|---|
+| **D1** 🔴 | Adegan penutup, warisan berantai | Kalimatnya menyebut hasil gabungan (64/288, 119/288, ...), tetapi tabelnya milik almarhum terakhir (3, 12, 4, 5 dari 24). Dua hasil yang berbeda di satu layar, tanpa rupiah. `TampilanSinema.tsx` memakai `babak[nomorBabak]` untuk penutup. | Perbaikan. Di produksi penutupnya tanpa tabel | Ya |
+| **D2** 🔴 | Pohon, almarhum kedua | Pohon tetap milik almarhum pertama: istri si anak tertulis "Istri 2", cucu tertulis "Anak perempuan 2", padahal ceritanya menyebut "ibu" dan "saudara perempuan". Satu gambar pohon dipakai untuk semua babak. | Perbaikan; produksi belum dicek | Ya |
+| **D3** 🔴 | Harta sudah diterima sebagian | Cerita menyebut "masih menerima Rp36.666.666" sebelum rupiahnya dihitung. Tahap `sisaHak` disusun sebelum `hasil` (`linimasa.ts:96`). | Perbaikan; produksi belum dicek | Ya |
+| **D4** 🔴 | Tabel penutup warisan berantai | Tabel setinggi 277 px terjepit menjadi 57–89 px, hanya kepalanya yang terbaca. | Perbaikan | |
+| **D5** 🔴 | Pohon | Hanya dikecilkan menurut lebar, sehingga bagian bawahnya terpotong. Langkah "Terhalang: cucu" tidak menampilkan cucunya. | Perbaikan; produksi belum dicek | Ya |
+| **D6** 🔴 | Mode Teks di HP | Judul tersusun satu kata per baris dan memakan sepertiga layar. | **Perbaikan, baru** | |
+| **D7** 🟠 | Panjang cerita | Tiga ahli waris = 37 langkah (±4 menit). Warisan berantai = 86 langkah. Angka harta yang sama disebut lima kali bila tidak ada utang. | Perbaikan | |
+| **D8** 🟠 | Banyak langkah | Panggung kosong dengan satu kalimat; tabel atau pohon yang sedang dirujuk hilang lalu muncul lagi. | Perbaikan | |
+| **D9** 🟠 | Penutup dan kartu Hasil | Penutup menulis 3/24, kartu Hasil menulis 1/8. Benar keduanya, tetapi terlihat berbeda. | Perbaikan | |
+| **D10** 🟠 | 'Aul dan radd | Jawabannya sudah tertulis di gambar sebelum pertanyaannya. Radd ditulis "kotak **dibuang**", padahal maksudnya dikembalikan. | Perbaikan | |
+| **D11** 🟠 | Papan dan takarir | Kalimat yang sama tampil dua kali, satu dengan arti istilah bertumpuk di dalam kurung. | Perbaikan | |
+| **D12** 🟠 | Tabel di HP | Kolom nama tergeser keluar layar, tinggal angka tanpa pemilik. | Perbaikan | |
+| **D13** 🟠 | Pohon di mode Teks | Rupiah semua orang terbuka begitu satu orang terbuka, padahal tabelnya masih "?". | Keduanya | |
+| **D14** 🟠 | Harta belum diisi | Tertulis "Rp ••••••", sama dengan tampilan nominal yang disembunyikan. | Perbaikan | |
+| **D15** 🟠 | HP mendatar | Kalimat cerita berada di bawah layar. | Keduanya | |
+
+**Akar masalah Sinema:** (1) ceritanya tidak tahu almarhum mana yang sedang dibahas; (2) tidak ada aturan satu gambar utama per adegan, jadi semuanya ditumpuk; (3) kalimat dirakit per kejadian mesin, bukan per pertanyaan penonton.
+
+Sudah beres di versi perbaikan: HSL-042, 043, 046, 052, 055, 056, 096–099, 174. Baru sebagian: HSL-045, 048, 050, 051, 053, 057.
+
+Belum diuji: suara sungguhan, rekam video, pengaturan "kurangi gerak", lebar 360.
