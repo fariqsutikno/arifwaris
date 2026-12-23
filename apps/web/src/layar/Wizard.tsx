@@ -110,7 +110,7 @@ export function Wizard({ keadaan, kirim }: { keadaan: KeadaanAplikasi; kirim: (a
   );
   return (
     <main className="halaman-beranda halaman-wizard">
-      <KerangkaLangkah langkah={langkah} stepper={stepper} subjudul={kasus ? t(nyata ? 'hitung.jalan_kasus_keluarga' : 'hitung.jalan_belajar') : undefined} saatReset={() => setSedangReset(true)} ringkasan={<PanggungPohon kasus={kasus} maksPerBaris={3}
+      <KerangkaLangkah langkah={langkah} stepper={stepper} subjudul={kasus ? (nyata ? t('hitung.jalan_kasus_keluarga') : t('hitung.jalan_belajar')) : undefined} saatReset={() => setSedangReset(true)} ringkasan={<PanggungPohon kasus={kasus} maksPerBaris={3}
         {...(langkah === 3 ? (nyata ? { saatPilihOrang: (id: IdOrang) => setFokusOrang(sebelumnya => ({ id, kali: (sebelumnya?.kali ?? 0) + 1 })) } : { ubah }) : {})} />}>
         {langkah === 1 && <LangkahPewaris kasus={kasus} saatPilih={jenisKelamin => kirim({ jenis: 'PILIH_PEWARIS', jenisKelamin })}
           saatGantiDanKosongkan={jenisKelamin => ubah(k => gantiJenisKelaminPewaris(k, jenisKelamin))}
