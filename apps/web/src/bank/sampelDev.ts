@@ -2,7 +2,7 @@
 // keluarga). Hanya dimuat dinamis saat `import.meta.env.DEV` dan tanpa env Supabase (klienBank.ts).
 
 import { buatMemoriBank, type BarisBankSoal, type RepositoriBankSoal } from '@waris/data';
-import { keluargaDariLabel, soalDariKode } from '@waris/latihan';
+import { keluargaDariLabel, soalDariKode, urutanDariNomor } from '@waris/latihan';
 
 export const KODE_SAMPEL_DEV = [
   'G1-B-000000000004J180', 'G1-B-000000000000PV80',
@@ -28,7 +28,7 @@ const SAMPEL_KUIS: ReadonlyArray<readonly [string, 'dasar' | 'menengah' | 'sulit
 const POLA_MAYIT = /^(?:munasakhat|mayit):(\d+)$/;
 
 export async function buatBankSampel(): Promise<RepositoriBankSoal> {
-  const bank = buatMemoriBank();
+  const bank = buatMemoriBank(urutanDariNomor);
   const baris = KODE_SAMPEL_DEV.flatMap((kode): BarisBankSoal[] => {
     const soal = soalDariKode(kode);
     if (!soal.ok) return [];

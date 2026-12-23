@@ -54,9 +54,26 @@ const JALUR = {
   koin: <><circle cx="12" cy="12" r="8" /><path d="M12 8v8M9.5 10.5h5" /></>,
   larang: <><circle cx="12" cy="12" r="8" /><path d="M6.5 6.5l11 11" /></>,
   jam: <><circle cx="12" cy="12" r="9" /><path d="M12 7v5l3 2" /></>,
+  // Ikon profil (mockup v2 `I`): target level, kalender, piala julukan, lampu tips, gembok pribadi, kompas publik, kilat rekor.
+  target: <><circle cx="12" cy="12" r="8" /><circle cx="12" cy="12" r="3.5" /></>,
+  kalender: <><rect x="4" y="5" width="16" height="15" rx="2" /><path d="M4 10h16M9 3v4M15 3v4" /></>,
+  piala: <path d="M8 4h8v5a4 4 0 0 1-8 0V4ZM8 6H5a3 3 0 0 0 3 4M16 6h3a3 3 0 0 1-3 4M12 13v4M9 20h6" />,
+  lampu: <path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3Z" />,
+  gembok: <><rect x="5" y="11" width="14" height="9" rx="2" /><path d="M8 11V8a4 4 0 0 1 8 0v3" /></>,
+  kompas: <><circle cx="12" cy="12" r="9" /><path d="m15.5 8.5-2 5-5 2 2-5 5-2Z" /></>,
+  kilat: <path d="M13 3 5 14h6l-1 7 8-11h-6l1-7Z" />,
+  // Ikon cadangan lencana (mockup v2 `I`): dipakai KomponenLencana selama ilustrasi lencana belum ada.
+  bendera: <path d="M6 21V4M6 4h11l-2 4 2 4H6" />,
+  buku: <path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2V5ZM4 19a2 2 0 0 1 2-2h13" />,
+  pintu: <path d="M14 4h5v16h-5M10 8l-4 4 4 4M6 12h10" />,
+  generasi: <><circle cx="12" cy="5" r="2.5" /><circle cx="6" cy="19" r="2.5" /><circle cx="18" cy="19" r="2.5" /><path d="M12 7.5V14M6 16.5V14h12v2.5" /></>,
+  koleksi: <><rect x="4" y="9" width="16" height="11" rx="2" /><path d="M7 6h10M9 3h6" /></>,
+  bulan: <path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5Z" />,
+  matahari: <path d="M7 17a5 5 0 0 1 10 0M3 20h18M12 6v3M5.5 10.5l2 2M18.5 10.5l-2 2" />,
 } as const;
 
 export type NamaIkon = keyof typeof JALUR;
+export const jalurIkon = (nama: NamaIkon) => JALUR[nama];
 
 export function Ikon({ nama, ukuran = 20 }: { nama: NamaIkon; ukuran?: number }) {
   return (

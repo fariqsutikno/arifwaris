@@ -17,6 +17,8 @@ export interface IsianSoal {
   revisi?: string;
   /** Soal gharqa: keputusan yang sudah benar, supaya muat ulang tidak mengulang langkah pertama. Isian tabel tiap harta ada di entri `kode:mayit`. */
   keputusan?: KeputusanGharqa;
+  /** Waktu aktif mengerjakan (detik), supaya Lanjutkan meneruskan (spec latihan per bab 2.5). */
+  detikAktif?: number;
 }
 
 export function bacaSemuaIsianSoal(): Record<string, IsianSoal> {
@@ -36,7 +38,14 @@ export function bacaIsianSoal(kode: string, revisi?: string): IsianSoal | null {
 
 export function simpanIsianSoal(kode: string, isian: IsianTabel, jumlahKotak = 0, revisi?: string, sekarang = Date.now()): void {
   const percobaan = bacaPercobaanSoal(kode);
-  tulis(kode, { isian, diubahPada: sekarang, jumlahKotak, ...(percobaan > 0 ? { percobaan } : {}), ...(revisi ? { revisi } : {}) });
+  const detikAktif = bacaIsianSoal(kode)?.detikAktif ?? 0;
+  tulis(kode, { isian, diubahPada: sekarang, jumlahKotak, ...(percobaan > 0 ? { percobaan } : {}), ...(revisi ? { revisi } : {}), ...(detikAktif > 0 ? { detikAktif } : {}) });
+}
+
+/** Hanya bila isian sudah ada: soal tanpa isian tidak muncul di Lanjutkan, jadi tak ada yang diteruskan. */
+export function simpanDetikAktif(kode: string, detikAktif: number): void {
+  const ada = bacaIsianSoal(kode);
+  if (ada && hitungTerisi(ada.isian) > 0) tulis(kode, { ...ada, detikAktif });
 }
 
 export function simpanKeputusanGharqa(kode: string, keputusan: KeputusanGharqa, revisi?: string, sekarang = Date.now()): void {

@@ -1,0 +1,84 @@
+import { cleanup, fireEvent, render, screen } from '@testing-library/react';
+import { afterEach, beforeEach, describe, expect, it } from 'vitest';
+import { aturAkunLokal, bacaAntrean } from '../../akun/antrean';
+import { modulTerkunciPaket, soalPaket, SesiKuis } from '../belajar/KuisKonsep';
+import { bacaSesiKuisSelesai, bacaSesiKuisTertunda } from './sesiKuisLokal';
+
+beforeEach(() => { localStorage.clear(); aturAkunLokal(null); });
+afterEach(cleanup);
+
+const mulai = () => {
+  fireEvent.click(screen.getByRole('radio', { name: /Mode latihan/ }));
+  fireEvent.click(screen.getByRole('button', { name: 'Mulai kuis' }));
+};
+const jawab = (huruf: string) => fireEvent.click(screen.getByRole('button', { name: new RegExp(`^${huruf}\\. `) }));
+
+describe('sesi kuis: tertunda dan selesai di perangkat', () => {
+  it('bab KB utuh = kuis bab dengan modul terkunci; paket lain tanpa', () => {
+    expect(modulTerkunciPaket('bab-1')).toBe(1);
+    expect(modulTerkunciPaket('bab-4')).toBe(3);
+    expect(modulTerkunciPaket('acak')).toBeNull();
+    expect(modulTerkunciPaket('campur-5-1.2')).toBeNull();
+  });
+
+  it('menjawab satu soal menyimpan sesi tertunda; Lanjutkan memulihkan soal dan pilihannya', () => {
+    const daftar = soalPaket('bab-1');
+    render(<SesiKuis paket="bab-1" />);
+    mulai();
+    jawab('A');
+    const tertunda = bacaSesiKuisTertunda();
+    expect(tertunda).toHaveLength(1);
+    expect(tertunda[0]).toMatchObject({ paket: 'bab-1', modulTerkunci: 1, mode: 'langsung', posisi: 0 });
+    expect(tertunda[0]!.pilihan[0]).toBe(0);
+    expect(tertunda[0]!.kodeSoal).toHaveLength(daftar.length);
+
+    cleanup();
+    render(<SesiKuis paket="bab-1" lanjut />);
+    expect(screen.queryByRole('button', { name: 'Mulai kuis' })).toBeNull();
+    // Mode latihan: pilihan yang sudah dijawab tampil lagi dengan umpannya.
+    expect(screen.getByRole('status')).toBeTruthy();
+    expect(screen.getByRole('button', { name: 'Soal berikutnya' }).hasAttribute('disabled')).toBe(false);
+  });
+
+  it('tanpa penanda lanjut, sesi tertunda tidak dipulihkan (kuis baru)', () => {
+    render(<SesiKuis paket="bab-1" />);
+    mulai();
+    jawab('A');
+    cleanup();
+    render(<SesiKuis paket="bab-1" />);
+    expect(screen.getByRole('button', { name: 'Mulai kuis' })).toBeTruthy();
+  });
+
+  it('selesai: sesi tercatat dengan jawabannya, tertunda dihapus, jawaban ke antrean membawa sesi yang sama', () => {
+    aturAkunLokal('pengguna-uji');
+    const daftar = soalPaket('bab-1');
+    render(<SesiKuis paket="bab-1" />);
+    mulai();
+    daftar.forEach((soal, indeks) => {
+      jawab('ABCD'[soal.indeksBenar]!);
+      fireEvent.click(screen.getByRole('button', { name: indeks + 1 < daftar.length ? 'Soal berikutnya' : 'Lihat hasil' }));
+    });
+    expect(bacaSesiKuisTertunda()).toEqual([]);
+    const [selesai] = bacaSesiKuisSelesai();
+    expect(selesai).toMatchObject({ paket: 'bab-1', modulTerkunci: 1, jumlah: daftar.length, benar: daftar.length, mode: 'langsung' });
+    expect(selesai!.jawaban.map(isi => isi.kode)).toEqual(daftar.map(soal => soal.kode));
+    const kegiatan = bacaAntrean().flatMap(entri => (entri.tabel === 'kegiatan' && entri.baris.jenis === 'kuis' ? [entri.baris] : []));
+    expect(kegiatan).toHaveLength(daftar.length);
+    expect(new Set(kegiatan.map(baris => baris.sesi?.id))).toEqual(new Set([selesai!.id]));
+    expect(kegiatan.every(baris => baris.sesi?.tutup === true && baris.sesi.modulTerkunci === 1 && baris.sesi.jumlahSoal === daftar.length)).toBe(true);
+  });
+
+  it('"Ulangi yang salah" hanya melatih: tidak jadi sesi tertunda maupun selesai', () => {
+    const daftar = soalPaket('bab-1');
+    render(<SesiKuis paket="bab-1" />);
+    mulai();
+    daftar.forEach((soal, indeks) => {
+      jawab('ABCD'[(soal.indeksBenar + 1) % soal.pilihan.length]!);
+      fireEvent.click(screen.getByRole('button', { name: indeks + 1 < daftar.length ? 'Soal berikutnya' : 'Lihat hasil' }));
+    });
+    expect(bacaSesiKuisSelesai()).toHaveLength(1);
+    fireEvent.click(screen.getByRole('button', { name: 'Ulangi soal yang belum benar' }));
+    jawab('A');
+    expect(bacaSesiKuisTertunda()).toEqual([]);
+  });
+});

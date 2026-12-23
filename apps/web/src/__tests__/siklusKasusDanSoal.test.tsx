@@ -13,9 +13,8 @@ import { bacaRiwayat, catatRiwayat } from '../riwayat';
 beforeEach(() => { cleanup(); localStorage.clear(); localStorage.setItem('arif-waris:tur:wizard', '1'); window.location.hash = '#/latihan/hitung'; });
 /** Soal belum disentuh tidak ada di daftar; dibuka lewat Soal acak di hero. */
 const bukaSoalAcak = () => {
-  const hero = within(screen.getByRole('region', { name: 'Soal acak' }));
-  fireEvent.click(hero.getByRole('button', { name: 'Acak soal' }));
-  fireEvent.click(hero.getByRole('button', { name: 'Kerjakan' }));
+  fireEvent.click(screen.getByRole('button', { name: 'Beri aku soal' }));
+  fireEvent.click(within(screen.getByRole('dialog')).getByRole('button', { name: 'Mulai soal' }));
 };
 const kotakPertama = () => document.querySelector<HTMLInputElement | HTMLSelectElement>('.tabel-kitab tbody select, .tabel-kitab tbody input')!;
 
@@ -45,8 +44,8 @@ test('mengerjakan soal, isi satu kotak, keluar: soal tidak jadi kasus; dibuka la
   window.location.hash = '#/latihan/hitung';
   render(<Aplikasi />);
   expect(bacaKasusKu()).toEqual([]);
-  expect(screen.getByText('Lanjutkan yang terputus')).toBeTruthy();
-  expect(screen.getAllByText(/^Terputus, 1 dari \d+ isian$/)).toHaveLength(1);
+  expect(screen.getByRole('heading', { name: 'Lanjutkan' })).toBeTruthy();
+  expect(screen.getAllByText(/^Sudah terisi 1 dari \d+ isian$/)).toHaveLength(1);
   fireEvent.click(screen.getAllByRole('button', { name: 'Lanjutkan' })[0]!);
   await waitFor(() => expect(kotakPertama()).not.toBeNull());
   expect(kotakPertama().value).toBe(nilai);
@@ -54,11 +53,13 @@ test('mengerjakan soal, isi satu kotak, keluar: soal tidak jadi kasus; dibuka la
   expect(screen.queryByRole('button', { name: 'Jadikan kasus sendiri' })).toBeNull();
 });
 
-test('soal selesai dibuka sebagai pembahasan; Jadikan kasus sendiri menyalin ke Kasusmu', async () => {
+// Pembahasan soal selesai dibuka dari Riwayat (`#/latihan/riwayat`, tombol Buka); daftar riwayat lama sudah diganti kartu Lanjutkan.
+test('soal selesai dibuka dari Riwayat sebagai pembahasan; Jadikan kasus sendiri menyalin ke Kasusmu', async () => {
   const [soal] = urutanSoalHitung(daftarSoalHitung());
   catatLatihan('hitung', soal!.kode, true, null);
+  window.location.hash = '#/latihan/riwayat';
   render(<Aplikasi />);
-  fireEvent.click(screen.getAllByRole('button', { name: 'Pembahasan' })[0]!);
+  fireEvent.click(screen.getByRole('button', { name: `Buka ${soal!.kode}` }));
   expect(await screen.findByRole('button', { name: 'Kerjakan ulang' })).toBeTruthy();
   expect(document.querySelector('.tabel-latihan')).toBeNull();
   expect(bacaKasusKu()).toEqual([]);
@@ -69,8 +70,9 @@ test('soal selesai dibuka sebagai pembahasan; Jadikan kasus sendiri menyalin ke 
 test('Kerjakan ulang membuka tebakan baru dengan isian kosong', async () => {
   const [soal] = urutanSoalHitung(daftarSoalHitung());
   catatLatihan('hitung', soal!.kode, true, null);
+  window.location.hash = '#/latihan/riwayat';
   render(<Aplikasi />);
-  fireEvent.click(screen.getAllByRole('button', { name: 'Pembahasan' })[0]!);
+  fireEvent.click(screen.getByRole('button', { name: `Buka ${soal!.kode}` }));
   fireEvent.click(await screen.findByRole('button', { name: 'Kerjakan ulang' }));
   await waitFor(() => expect(document.querySelector('.tabel-latihan')).not.toBeNull());
   expect(kotakPertama().value).toBe('');

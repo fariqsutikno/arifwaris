@@ -3,7 +3,7 @@
 // Catatan format lama ('selesai' / 'benar' / 'salah' / skor paket) dimigrasi sekali saat pertama dibaca.
 // Skor terakhir dan rekor (nilai terbaik + jumlah percobaan) per paket kuis hanya untuk tampilan dan tetap lokal.
 
-import type { ProgresBelajar, ProgresLatihan } from '@waris/data';
+import type { Kegiatan, ProgresBelajar, ProgresLatihan } from '@waris/data';
 import { antre } from './akun/antrean';
 import { hapusSemuaBantuanSoal } from './bantuanSoal';
 import { hapusSemuaIsianSoal } from './isianSoal';
@@ -48,7 +48,7 @@ export function bacaProgresLatihan(jenis: JenisLatihan): Record<string, ProgresL
     .filter(progres => progres.jenis === jenis).map(progres => [progres.soalSlug, progres]));
 }
 
-export function catatLatihan(jenis: JenisLatihan, soalSlug: string, benar: boolean, jawaban: unknown): void {
+export function catatLatihan(jenis: JenisLatihan, soalSlug: string, benar: boolean, jawaban: unknown, sesi?: Kegiatan['sesi']): void {
   const semua = bacaObjek<ProgresLatihan>(KUNCI_LATIHAN);
   const sebelumnya = semua[kunciLatihan(jenis, soalSlug)];
   const baris: ProgresLatihan = {
@@ -60,7 +60,7 @@ export function catatLatihan(jenis: JenisLatihan, soalSlug: string, benar: boole
   antre({ tabel: 'latihan', baris });
   // Soal hitung: XP datang dari percobaan_soal (dinilai server), bukan dari sini. Kuis: server menilai dari pilihan.
   if (jenis === 'kuis' && typeof jawaban === 'number') {
-    antre({ tabel: 'kegiatan', baris: { id: idAcak(), jenis: 'kuis', slug: soalSlug, benar, indeksPilihan: jawaban } });
+    antre({ tabel: 'kegiatan', baris: { id: idAcak(), jenis: 'kuis', slug: soalSlug, benar, indeksPilihan: jawaban, ...(sesi ? { sesi } : {}) } });
   }
 }
 

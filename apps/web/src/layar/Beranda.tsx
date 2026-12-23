@@ -3,9 +3,11 @@
 // Semua angka dari penyimpanan lokal; bila kosong, tampil ajakan memulai, bukan angka nol yang menggantung.
 
 import { useEffect, useRef, type CSSProperties } from 'react';
+import { hitungSoalDikerjakan } from '../bank/dikerjakanBank';
+import { useTotalBank } from '../bank/useTotalBank';
+import { formatAngka } from './belajar/formatJumlah';
 import { daftarFaq, daftarPelajaran, daftarSoalHitung } from '../konten/sumber';
 import { bacaSemuaIsianSoal, hitungTerisi } from '../isianSoal';
-import { hitungDikerjakanBank } from '../bank/dikerjakanBank';
 import { judulSoalTampil } from './belajar/judulSoal';
 import { judulTopik } from './belajar/KuisKonsep';
 import { soalTerputus } from './belajar/statusSoal';
@@ -52,15 +54,15 @@ export function Beranda({ kasusTerakhir, saatKeHitung, saatCoba, saatKerjakanSoa
   const selesai = bacaPelajaranSelesai();
   const jumlahSelesai = daftarPelajaran().filter(pelajaran => selesai.has(pelajaran.slug)).length;
   const berikutnya = daftarPelajaran().find(pelajaran => !selesai.has(pelajaran.slug));
-  const soalSelesai = daftarSoalHitung().filter(soal => bacaProgresLatihan('hitung')[soal.kode]).length;
-  const soalBankSelesai = hitungDikerjakanBank(bacaProgresLatihan('hitung')).total;
+  const soalSelesai = hitungSoalDikerjakan(bacaProgresLatihan('hitung'));
+  const totalBank = useTotalBank();
   const isianSoal = bacaSemuaIsianSoal();
   const soalTerputusTerbaru = soalTerputus(daftarSoalHitung(), bacaProgresLatihan('hitung'), isianSoal)[0];
   const kuisTerakhir = bacaAktivitas().find(aktivitas => aktivitas.jenis === 'kuis');
   // Tanpa kasus yang sedang dimuat (misal sesudah reset), tetap tunjukkan entri riwayat terbaru,
   // supaya Beranda tidak bilang "belum ada" sementara Riwayat berisi.
   const terakhir = kasusTerakhir ? ringkasKasus(kasusTerakhir) : entriTerbaru();
-  const adaKegiatanBelajar = jumlahSelesai > 0 || soalSelesai > 0 || soalBankSelesai > 0 || !!terakhir;
+  const adaKegiatanBelajar = jumlahSelesai > 0 || soalSelesai > 0 || !!terakhir;
   // Penanda halaman: latar sage, bingkai krem, nav menyatu dengan hero (CSS body.layar-beranda).
   useEffect(() => { document.body.classList.add('layar-beranda'); return () => document.body.classList.remove('layar-beranda'); }, []);
   const [judulAwal, kataTekanan] = pisahKataAkhir(t('beranda.waris_itu_gampang_asal_tahu_urutannya'));
@@ -115,11 +117,10 @@ export function Beranda({ kasusTerakhir, saatKeHitung, saatCoba, saatKerjakanSoa
         <a className="ubin ubin-latihan" style={{ '--i': 2 } as CSSProperties} href={tautanLatihan()}>
           <Ikon nama="kuis" ukuran={130} /><span className="panah-bulat" aria-hidden="true">{panah()}</span>
           <span className="label-langkah">{t('umum.latihan')}</span>
-          <b className="judul-ubin">{t('hitung.selesai_total_soal_hitung', { selesai: soalSelesai, total: daftarSoalHitung().length })}</b>
-          <span className="bar-progres" aria-hidden="true"><span style={{ width: `${(soalSelesai / Math.max(1, daftarSoalHitung().length)) * 100}%` }} /></span>
-          {soalBankSelesai > 0 && <span className="keterangan">{t('beranda.soal_bank_dikerjakan', { jumlah: angka(String(soalBankSelesai)) })}</span>}
+          <b className="judul-ubin">{t('hitung.jumlah_soal_hitung_dikerjakan', { jumlah: angka(formatAngka(soalSelesai)) })}</b>
+          {totalBank !== null && <span className="keterangan">{t('latihan.jumlah_soal_tersedia', { jumlah: angka(formatAngka(totalBank)) })}</span>}
           <span className="keterangan">{kuisTerakhir ? t('hitung.kuis_terakhir_judul_skor_skor', { judul: kuisTerakhir.judul, skor: kuisTerakhir.hasil ?? '' }) : t('beranda.belum_ada_kuis_yang_dikerjakan')}</span>
-          <span className="aksi-status">{soalSelesai === 0 && soalBankSelesai === 0 && !kuisTerakhir ? t('beranda.mulai_latihan') : t('beranda.lanjutkan_latihan')} {panah()}</span>
+          <span className="aksi-status">{soalSelesai === 0 && !kuisTerakhir ? t('beranda.mulai_latihan') : t('beranda.lanjutkan_latihan')} {panah()}</span>
         </a>
         <KartuStreak sesi={sesi} saatMasuk={saatMasuk} adaKegiatanBelajar={adaKegiatanBelajar} />
         <section className="ubin ubin-tanya" style={{ '--i': 3 } as CSSProperties} aria-labelledby="judul-tanya">

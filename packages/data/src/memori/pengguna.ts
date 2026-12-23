@@ -63,11 +63,30 @@ export function buatMemoriPengguna(bersama: MemoriBersama): {
         jenisSoal: 'biasa', mode: baris.mode, aksi: baris.aksi, isian: baris.isian, jangkar: baris.jangkar, hasilKolom: null, benarSemua: null,
         dimulaiPadaKlien: baris.dimulaiPada, diterimaPada: baris.diterimaPada, versi: {} }));
     },
+    // Rekap dan riwayat dihitung SQL dari percobaan_soal (diuji pgTAP); memori hanya menyediakan bentuk kosong.
+    async bacaSoalHariIni() { pemilik(); throw new Error('soal hari ini butuh server'); },
+    async bacaRekapLatihan() { pemilik(); return { perModul: [], rekor: [], perTingkat: [], perHari: [], capaianBab: [] }; },
+    async bacaRekapProfil() {
+      pemilik();
+      return { rekap: { perModul: [], rekor: [], perTingkat: [], perHari: [], capaianBab: [] }, kecakapan: [],
+        mingguIni: { soal: 0, soalLalu: 0, persenMandiri: null, persenMandiriLalu: null, xp: 0, xpLalu: 0, hari: [], hariLalu: 0, hariIni: new Date().toISOString().slice(0, 10) },
+        kolomTersulit: null, rekorPribadi: { streakTerpanjang: 0, sulitTercepat: null, kuisPenuh: 0 }, lencana: { didapat: [], kemajuan: [] } };
+    },
+    async bacaSekitarSaya() { pemilik(); return []; },
+    async namaPenggunaTersedia(nama) {
+      pemilik();
+      return ![...profil.entries()].some(([kunciBaris, isi]) => isi.namaPengguna === nama && kunciBaris !== kunci());
+    },
+    async bacaRiwayatLatihan() { pemilik(); return []; },
+    async bacaJawabanKuis() { pemilik(); return []; },
     async aturPersetujuan(jenis, setuju, versi) {
       persetujuan.set(kunci(jenis), { jenis, setuju, versi });
       if (jenis === 'papan_peringkat') {
         const lama = profil.get(kunci());
         if (lama || setuju) profil.set(kunci(), { namaTampilan: 'Pengguna', tampilkanAvatar: false, zonaWaktu: 'Asia/Jakarta', ...lama, ikutPapanPeringkat: setuju });
+      } else if (jenis === 'profil_publik' && !setuju) {
+        const lama = profil.get(kunci());
+        if (lama) profil.set(kunci(), { ...lama, publik: false });
       }
     },
     async bacaPersetujuan() { return milikSaya(persetujuan); },
@@ -86,7 +105,13 @@ export function buatMemoriPengguna(bersama: MemoriBersama): {
       }
     },
     async bacaProfil() { return profil.get(kunci()) ?? null; },
-    async simpanProfil(baris) { profil.set(kunci(), { ...baris, namaTampilan: baris.namaTampilan.trim() }); },
+    async simpanProfil(baris) {
+      // Meniru trigger publik_wajib_setuju (diuji pgTAP 43).
+      const lama = profil.get(kunci());
+      const publik = baris.publik ?? lama?.publik;
+      if (publik && (!(baris.namaPengguna ?? lama?.namaPengguna) || !persetujuan.get(kunci('profil_publik'))?.setuju)) throw new Error('PUBLIK_BELUM_DISETUJUI');
+      profil.set(kunci(), { ...lama, ...baris, ...(publik === undefined ? {} : { publik }), namaTampilan: baris.namaTampilan.trim() });
+    },
     async simpanLangganan(baris) { langgananPush.set(kunci(baris.endpoint), baris); },
     async hapusLangganan(endpoint) { langgananPush.delete(kunci(endpoint)); },
     async bacaKabarPush(sejak) { return (kabarPush.get(pemilik()) ?? []).filter(isi => isi.dikirimPada > sejak); },
@@ -138,6 +163,14 @@ export function buatMemoriPengguna(bersama: MemoriBersama): {
     async tautanTersedia(slug, idRiwayat) {
       return ![...dibagikan.values()].some(baris => baris.slug === slug && !(baris.pemilik === pemilik() && baris.idRiwayat === idRiwayat));
     },
+    async bacaProfilPublik(namaPengguna) {
+      const baris = [...profil.values()].find(isi => isi.publik && isi.namaPengguna === namaPengguna.toLowerCase());
+      if (!baris) return null;
+      return { namaLengkap: baris.namaLengkap ?? null, namaPengguna: baris.namaPengguna!, peran: baris.peran ?? null, institusi: baris.institusi ?? null, bio: baris.bio ?? null,
+        foto: null, bergabung: new Date(0).toISOString(), rekap: { perModul: [], rekor: [], perTingkat: [], perHari: [], capaianBab: [] }, kecakapan: [],
+        rekorPribadi: { streakTerpanjang: 0, sulitTercepat: null, kuisPenuh: 0 }, lencana: { didapat: [], kemajuan: [] } };
+    },
+    async bacaPorsiLencana() { return { pelajar: 0, porsi: [] }; },
     async baca(slug): Promise<BacaBagikan> {
       const sesi = bersama.sesiSekarang();
       const baris = [...dibagikan.values()].find(isi => isi.slug === slug);

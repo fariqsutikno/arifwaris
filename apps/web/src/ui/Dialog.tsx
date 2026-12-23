@@ -26,13 +26,16 @@ interface Props {
   alasanNonaktif?: string;
   /** Aksi merusak (hapus, reset): tombol lanjut merah. */
   bahaya?: boolean;
+  /** Salah ketik tidak menonaktifkan tombol lanjut: tombol tetap aktif dan memunculkan pesan (aturan produk: tombol tidak pernah nonaktif). */
+  tanpaNonaktif?: boolean;
 }
 
-export function DialogKonfirmasi({ judul, children, labelLanjut, labelBatal = 'Batal', saatLanjut, saatBatal, tahan, kataKunci, lanjutNonaktif, alasanNonaktif, bahaya }: Props) {
+export function DialogKonfirmasi({ judul, children, labelLanjut, labelBatal = 'Batal', saatLanjut, saatBatal, tahan, kataKunci, lanjutNonaktif, alasanNonaktif, bahaya, tanpaNonaktif }: Props) {
   useKembalikanFokus();
   const id = useId();
   const [ketikan, setKetikan] = useState('');
   const cocok = !kataKunci || ketikan.trim() === kataKunci;
+  const [salahKetik, setSalahKetik] = useState(false);
   const wadah = useRef<HTMLDivElement>(null);
   useEffect(() => { wadah.current?.querySelector<HTMLButtonElement>('[data-batal]')?.focus(); }, []);
   // Lewat portal ke body: dialog fixed di dalam leluhur ber-transform (kartu Kasusmu) terperangkap dan tertutup nav bawah (VIS-001).
@@ -45,14 +48,15 @@ export function DialogKonfirmasi({ judul, children, labelLanjut, labelBatal = 'B
         {kataKunci && (
           <label className="isian isian-kecil">
             <span>{t('umum.ketik')} <b>{kataKunci}</b> {t('hitung.untuk_melanjutkan')}</span>
-            <input value={ketikan} onChange={event => setKetikan(event.target.value)} autoComplete="off" spellCheck={false} />
+            <input value={ketikan} onChange={event => { setKetikan(event.target.value); setSalahKetik(false); }} autoComplete="off" spellCheck={false} />
+            {salahKetik && <small className="isian-salah" role="alert">{t('profil.ketik_persis', { kata: kataKunci })}</small>}
           </label>
         )}
         {lanjutNonaktif && alasanNonaktif && <p className="kecil redup" role="status">{alasanNonaktif}</p>}
         <div className="aksi-konfirmasi">
           <Tombol varian="secondary" data-batal onClick={saatBatal}>{labelBatal}</Tombol>
           {tahan ? <TombolTahan label={labelLanjut} saatSelesai={saatLanjut} />
-            : <Tombol varian={bahaya ? 'danger' : 'primary'} disabled={!cocok || lanjutNonaktif} onClick={saatLanjut}>{labelLanjut}</Tombol>}
+            : <Tombol varian={bahaya ? 'danger' : 'primary'} disabled={tanpaNonaktif ? lanjutNonaktif : !cocok || lanjutNonaktif} onClick={() => (cocok ? saatLanjut() : setSalahKetik(true))}>{labelLanjut}</Tombol>}
         </div>
       </div>
     </div>,

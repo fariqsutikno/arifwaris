@@ -73,7 +73,7 @@ const namaKemungkinan = (kemungkinan: string | undefined): string => (
   : kemungkinan === 'hamlHnb.duaPr' ? t('hitung.tabel.kemungkinan.haml_hnb_dua_pr') : kemungkinan === 'hamlHnb.lkPr' ? t('hitung.tabel.kemungkinan.haml_hnb_lk_pr') : kemungkinan ?? '');
 
 // Munasakhat: kolom mas'alah dinomori dari id ('m2' → 2); nama mayit dari pemanggil (`namaDari`).
-const judulKolomDari = (kolom: KolomSoal, namaDari: (id: string) => string): string => {
+export const judulKolomDari = (kolom: KolomSoal, namaDari: (id: string) => string): string => {
   const nama = kolom.mayit ? namaDari(kolom.mayit) : '';
   const nomor = kolom.id.replace(/^m/, '');
   return ({

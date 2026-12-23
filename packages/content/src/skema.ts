@@ -138,7 +138,7 @@ const blok: z.ZodType<Blok> = z.lazy(() => z.discriminatedUnion('jenis', [
 const versiArab: z.ZodType<VersiArab> = z.object({ judul: z.string(), tujuan: z.string(), blok: z.array(blok).optional() }) as z.ZodType<VersiArab>;
 
 const SKEMA: Record<JenisKonten, z.ZodTypeAny> = {
-  modul: z.object({ nomor: z.number().int(), judul: z.string(), ringkas: z.string(), ar: z.object({ judul: z.string(), ringkas: z.string() }).optional() }),
+  modul: z.object({ nomor: z.number().int(), judul: z.string(), ringkas: z.string(), pendek: z.string().optional(), ar: z.object({ judul: z.string(), ringkas: z.string() }).optional() }),
   materi: z.object({
     slug: z.string(), judul: z.string(), modul: z.number().int(), urutan: z.number().int(), tujuan: z.string(),
     durasi: z.number().int().optional(), tahap: tahapAlur.optional(), prasyarat: z.array(z.string()).optional(), singgung: z.array(z.string()).optional(),

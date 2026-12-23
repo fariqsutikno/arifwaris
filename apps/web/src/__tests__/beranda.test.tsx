@@ -12,9 +12,9 @@ test('tentang tim: tak ada tautan pribadi tebakan', () => {
   expect(pie.textContent).toContain('Fariq bin Sutikno');
 });
 
-test('ubin Latihan menyebut soal pilihan, bukan "soal hitung" yang mengesankan seluruh bank', () => {
+test('ubin Latihan menyebut jumlah soal yang sudah dikerjakan, bukan pecahan dari seluruh bank', () => {
   tampil();
-  expect(screen.getByText(/\/\d+ soal pilihan/)).toBeTruthy();
+  expect(screen.getByText(/\d+ soal hitung dikerjakan/)).toBeTruthy();
 });
 
 test('tamu baru: sapaan menyebut apa ini + satu ajakan; tanpa isian nama dan tanpa ajakan streak (BRD-023, BRD-024)', () => {

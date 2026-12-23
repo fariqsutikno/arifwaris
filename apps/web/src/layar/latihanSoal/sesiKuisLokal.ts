@@ -1,0 +1,64 @@
+// Sesi kuis di perangkat (spec 2026-12-13 §10.3): yang sudah selesai (untuk Riwayat dan layar hasil yang bisa dibuka lagi,
+// tamu memakainya sepenuhnya; akun juga, sampai jawabannya terbaca dari server) dan yang tertunda (kartu Lanjutkan).
+
+import { bacaMentah, simpanMentah } from '../../penyimpanan';
+
+const KUNCI_SELESAI = 'arif-waris:sesi-kuis-selesai';
+const KUNCI_TERTUNDA = 'arif-waris:sesi-kuis-tertunda';
+/** Cukup untuk Riwayat sebulan lebih; yang lama dibuang supaya penyimpanan tidak membengkak. */
+const SESI_SELESAI_MAKS = 50;
+
+export type ModeKuisLokal = 'langsung' | 'akhir';
+export interface JawabanKuisLokal { kode: string; pilihan: number | null }
+
+export interface SesiKuisSelesai {
+  id: string;
+  paket: string;
+  /** Tepat satu modul terkunci = kuis bab (dihitung tingkat); selain itu null. */
+  modulTerkunci: number | null;
+  mode: ModeKuisLokal;
+  jumlah: number;
+  benar: number;
+  selesai: number;
+  jawaban: JawabanKuisLokal[];
+}
+
+export interface SesiKuisTertunda {
+  /** Id sesi di server; Lanjutkan meneruskan sesi yang sama. */
+  idSesi: string;
+  paket: string;
+  modulTerkunci: number | null;
+  mode: ModeKuisLokal;
+  /** Urutan soal sesi ini, supaya Lanjutkan memuat soal yang sama. */
+  kodeSoal: string[];
+  pilihan: Array<number | null>;
+  posisi: number;
+  diubahPada: number;
+}
+
+function bacaDaftar<T>(kunci: string): T[] {
+  try {
+    const nilai: unknown = JSON.parse(bacaMentah(kunci) ?? '[]');
+    return Array.isArray(nilai) ? nilai as T[] : [];
+  } catch {
+    return [];
+  }
+}
+
+/** Terbaru dulu. */
+export const bacaSesiKuisSelesai = (): SesiKuisSelesai[] => bacaDaftar<SesiKuisSelesai>(KUNCI_SELESAI);
+
+export function catatSesiKuisSelesai(sesi: SesiKuisSelesai): void {
+  simpanMentah(KUNCI_SELESAI, JSON.stringify([sesi, ...bacaSesiKuisSelesai().filter(lama => lama.id !== sesi.id)].slice(0, SESI_SELESAI_MAKS)));
+}
+
+export const bacaSesiKuisTertunda = (): SesiKuisTertunda[] => bacaDaftar<SesiKuisTertunda>(KUNCI_TERTUNDA);
+
+/** Satu paket satu sesi tertunda: yang baru menggantikan yang lama. */
+export function simpanSesiKuisTertunda(sesi: SesiKuisTertunda): void {
+  simpanMentah(KUNCI_TERTUNDA, JSON.stringify([sesi, ...bacaSesiKuisTertunda().filter(lama => lama.paket !== sesi.paket)]));
+}
+
+export function hapusSesiKuisTertunda(paket: string): void {
+  simpanMentah(KUNCI_TERTUNDA, JSON.stringify(bacaSesiKuisTertunda().filter(sesi => sesi.paket !== paket)));
+}

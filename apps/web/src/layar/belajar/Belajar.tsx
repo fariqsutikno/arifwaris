@@ -2,7 +2,10 @@
 // sama di semua layar: Belajar (jalur modul) → Latihan (soal hitung, kuis) → Cari tahu (tanya jawab, glosarium,
 // rujukan). Jejak terakhir paling bawah dan hanya tampil bila ada.
 
-import { daftarCheatsheet, daftarModul, daftarPelajaran, daftarSoalHitung, daftarSoalKuis } from '../../konten/sumber';
+import { daftarCheatsheet, daftarModul, daftarPelajaran, daftarSoalKuis } from '../../konten/sumber';
+import { hitungSoalDikerjakan } from '../../bank/dikerjakanBank';
+import { useTotalBank } from '../../bank/useTotalBank';
+import { formatAngka } from './formatJumlah';
 import { useEffect, useRef, useState, type CSSProperties } from 'react';
 import { bacaAktivitas, hapusAktivitas, type Aktivitas } from '../../preferensi';
 import { bacaPelajaranSelesai, bacaProgresLatihan, bacaSkorPaket, resetProgresBelajar } from '../../progres';
@@ -32,7 +35,8 @@ export function Belajar() {
   const selesai = bacaPelajaranSelesai();
   const progresHitung = bacaProgresLatihan('hitung');
   const progresKuis = bacaProgresLatihan('kuis');
-  const soalSelesai = Object.keys(progresHitung).filter(kode => daftarSoalHitung().some(soal => soal.kode === kode)).length;
+  const soalSelesai = hitungSoalDikerjakan(progresHitung);
+  const totalBank = useTotalBank();
   const kuisBenar = daftarSoalKuis().filter(soal => progresKuis[soal.kode]?.benar).length;
   const jumlahSelesai = daftarPelajaran().filter(pelajaran => selesai.has(pelajaran.slug)).length;
   const persen = Math.round((jumlahSelesai / daftarPelajaran().length) * 100);
@@ -100,7 +104,7 @@ export function Belajar() {
           <h2 id="judul-latihan" className="judul-bagian">{t('umum.latihan')}</h2>
           <p className="keterangan">{t('belajar.uji_pemahaman_setelah_membaca_materi')}</p>
           <div className="deret-ubin">
-            <UbinLatihan nilai={soalSelesai} total={daftarSoalHitung().length} label={t('belajar.soal_hitung_dikerjakan')} tautan={tautanLatihan('hitung')} ikon="hitung" warna="soal" urutan={0} />
+            <UbinLatihan nilai={soalSelesai} label={t('belajar.soal_hitung_dikerjakan')} catatan={totalBank === null ? null : t('latihan.jumlah_soal_tersedia', { jumlah: angka(formatAngka(totalBank)) })} tautan={tautanLatihan('hitung')} ikon="hitung" warna="soal" urutan={0} />
             <UbinLatihan nilai={kuisBenar} total={daftarSoalKuis().length} label={t('belajar.kuis_konsep_dijawab_benar')} tautan={tautanLatihan('kuis')} ikon="kuis" warna="kuis" urutan={1} />
             <a className="ubin ubin-acak" style={{ '--i': 2 } as CSSProperties} href={tautanLatihan('kuis', PAKET_ACAK)}>
               <Ikon nama="acak" ukuran={130} /><span className="panah-bulat" aria-hidden="true">{panah()}</span>
@@ -189,13 +193,15 @@ function tautanAktivitas(aktivitas: Aktivitas): string {
   return tautanLatihan('hitung');
 }
 
-function UbinLatihan({ nilai, total, label, tautan, ikon, warna, urutan }: { nilai: number; total: number; label: string; tautan: string; ikon: NamaIkon; warna: string; urutan: number }) {
+/** Tanpa `total` (bank soal jutaan) tidak ada penyebut dan bar: progresnya akan selalu terlihat 0%. */
+function UbinLatihan({ nilai, total, catatan, label, tautan, ikon, warna, urutan }: { nilai: number; total?: number; catatan?: string | null; label: string; tautan: string; ikon: NamaIkon; warna: string; urutan: number }) {
   return (
     <a className={`ubin ubin-${warna}`} style={{ '--i': urutan } as CSSProperties} href={tautan}>
       <Ikon nama={ikon} ukuran={130} /><span className="panah-bulat" aria-hidden="true">{panah()}</span>
-      <span className="angka-besar">{angka(String(nilai))}<small>/{angka(String(total))}</small></span>
+      <span className="angka-besar">{angka(formatAngka(nilai))}{total !== undefined && <small>/{angka(String(total))}</small>}</span>
       <span className="keterangan">{label}</span>
-      <span className="bar-progres" aria-hidden="true"><span style={{ width: `${total ? (nilai / total) * 100 : 0}%` }} /></span>
+      {catatan && <span className="keterangan">{catatan}</span>}
+      {total !== undefined && <span className="bar-progres" aria-hidden="true"><span style={{ width: `${total ? (nilai / total) * 100 : 0}%` }} /></span>}
     </a>
   );
 }

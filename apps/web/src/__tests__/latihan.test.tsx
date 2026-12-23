@@ -38,22 +38,7 @@ describe('setiap soal hitung terbit bisa dikerjakan sebagai tabel', () => {
 });
 
 describe('halaman latihan', () => {
-  it('riwayat soal: hanya yang pernah dikerjakan tampil, dengan topiknya; Pembahasan membuka soalnya', () => {
-    const [pertama, kedua] = daftarSoalHitung() as [SoalHitung, SoalHitung];
-    catatLatihan('hitung', kedua.kode, true, null);
-    const dikerjakan: SoalHitung[] = [];
-    const { container } = render(<Latihan tab="hitung" kasusSekarang={null} saatKerjakan={soal => dikerjakan.push(soal)} />);
-    expect(screen.getByRole('heading', { name: 'Soal yang pernah kamu kerjakan' })).toBeTruthy();
-    expect(container.textContent).not.toContain(pertama.topik);
-    expect(container.textContent).toContain(kedua.topik);
-    fireEvent.click(screen.getByRole('button', { name: 'Pembahasan' }));
-    expect(dikerjakan).toEqual([kedua]);
-  });
-
-  it('kuis: daftar paket per bab + acak; paket acak berisi soal unik', () => {
-    render(<Latihan tab="kuis" kasusSekarang={null} saatKerjakan={() => {}} />);
-    expect(screen.getByRole('link', { name: /Kuis acak/ }).getAttribute('href')).toBe('#/latihan/kuis/acak');
-    for (const bab of new Set(daftarSoalKuis().map(soal => soal.bab))) expect(screen.getByRole('link', { name: new RegExp(`^${judulTopik(bab)}`) })).toBeTruthy();
+  it('paket acak berisi soal unik, paling banyak 10', () => {
     const acak = soalPaket(PAKET_ACAK);
     expect(new Set(acak.map(soal => soal.kode)).size).toBe(acak.length);
     expect(acak.length).toBe(Math.min(10, daftarSoalKuis().length));
@@ -61,7 +46,7 @@ describe('halaman latihan', () => {
 
   it('sesi kuis mode latihan: fokus (tanpa tab), soal satu per satu, pembahasan langsung, skor + pembahasan di akhir', () => {
     const daftar = soalPaket('bab-1');
-    render(<Latihan tab="kuis" paket="bab-1" kasusSekarang={null} saatKerjakan={() => {}} />);
+    render(<Latihan paket="bab-1" kasusSekarang={null} saatKerjakan={() => {}} />);
     expect(screen.queryByRole('link', { name: 'Soal hitung' })).toBeNull();
     fireEvent.click(screen.getByRole('radio', { name: /Mode latihan/ }));
     fireEvent.click(screen.getByRole('button', { name: 'Mulai kuis' }));
@@ -81,7 +66,7 @@ describe('halaman latihan', () => {
 
   it('sesi kuis mode ujian: jawaban bisa diganti dan soal sebelumnya dibuka lagi; penilaian baru saat diselesaikan', () => {
     const daftar = soalPaket('bab-2');
-    render(<Latihan tab="kuis" paket="bab-2" kasusSekarang={null} saatKerjakan={() => {}} />);
+    render(<Latihan paket="bab-2" kasusSekarang={null} saatKerjakan={() => {}} />);
     fireEvent.click(screen.getByRole('radio', { name: /Mode ujian/ }));
     fireEvent.click(screen.getByRole('button', { name: 'Mulai kuis' }));
     expect(screen.getByRole('button', { name: daftar.length > 1 ? 'Soal berikutnya' : 'Selesaikan' }).getAttribute('aria-disabled')).toBe('true');
@@ -105,7 +90,7 @@ describe('halaman latihan', () => {
     expect([durasiUjian(5), durasiUjian(10), durasiUjian(3), durasiUjian(1)]).toEqual([180, 360, 120, 30]);
     const daftar = soalPaket('bab-2');
     vi.useFakeTimers();
-    render(<Latihan tab="kuis" paket="bab-2" kasusSekarang={null} saatKerjakan={() => {}} />);
+    render(<Latihan paket="bab-2" kasusSekarang={null} saatKerjakan={() => {}} />);
     fireEvent.click(screen.getByRole('radio', { name: /Mode ujian/ }));
     fireEvent.click(screen.getByRole('button', { name: 'Mulai kuis' }));
     expect(screen.getByRole('timer')).toBeTruthy();

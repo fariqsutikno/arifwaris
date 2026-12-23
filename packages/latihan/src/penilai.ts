@@ -6,6 +6,8 @@
 import type { KasusSoal } from '@waris/content';
 import type { Ruleset } from '@waris/engine';
 import { angkaLatin } from './angka.js';
+import { adalahKodeGenerator } from './bank/kodeSoal.js';
+import { REVISI_SOAL_BANK, soalHitungDariKode } from './bank/soalBank.js';
 import { jalankan, jenisSoalDari } from './jalankan.js';
 import { kasusDariSoal } from './soal.js';
 import type { IsianGharqa, JenisSoal, ModeSoal } from './kejadian.js';
@@ -20,20 +22,26 @@ const PANJANG_ISIAN_MAKS = 40;
 const POLA_UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 const POLA_SOAL_KURASI = /^[A-Za-z0-9-]{1,40}$/;
 const POLA_SOAL_POLA = /^[a-z0-9-]{1,60}@\d{1,4}#\d{1,10}$/;
+const PANJANG_KODE_BANK_MAKS = 200; // sama dengan check `bank_soal.kode`
 const POLA_BULAT = /^\d{0,6}$/;
 const AKSI_SAH = ['buka', 'periksa', 'kirim', 'lihatJawaban', 'petunjuk', 'bukaKolom'] as const;
 const MODE_SAH = ['latihan', 'ujian'] as const;
-const KUNCI_SAH = ['id', 'idSesiSoal', 'soalId', 'revisiSoal', 'mode', 'aksi', 'isian', 'jangkar', 'gharqa', 'bantuan', 'dimulaiPada'];
+const KUNCI_SAH = ['id', 'idSesiSoal', 'soalId', 'revisiSoal', 'mode', 'aksi', 'isian', 'jangkar', 'gharqa', 'bantuan', 'dimulaiPada', 'detikAktif'];
 const KEPUTUSAN_SAH: readonly KeputusanGharqa[] = ['terakhirMewarisi', 'tidakSalingMewarisi', 'ditahan'];
 const HARTA_GHARQA_MAKS = 10;
 const PANJANG_ID_ORANG_MAKS = 60;
+const DETIK_AKTIF_MAKS = 86_400; // sehari; sama dengan check `percobaan_soal.detik_aktif`
 
 export type AksiKiriman = (typeof AKSI_SAH)[number];
 export interface Kiriman {
-  id: string; idSesiSoal: string; soalId: string; revisiSoal: string;
+  id: string; idSesiSoal: string; soalId: string;
+  /** null hanya untuk soal bank (kode generator): tak ada baris `revisi`, kasus diurai dari kodenya. Soal kurasi wajib uuid revisi terbit. */
+  revisiSoal: string | null;
   mode: ModeSoal; aksi: AksiKiriman; isian: IsianTabel | null; jangkar: Jangkar | null; gharqa: IsianGharqa | null;
   /** Hanya aksi petunjuk dan bukaKolom (tangga bantuan, mode latihan). */
   bantuan: BantuanKiriman | null; dimulaiPada: string | null;
+  /** Waktu aktif perangkat (detik); hanya untuk rekor pribadi, tidak dipercaya untuk XP (spec latihan per bab 2.5). */
+  detikAktif: number | null;
 }
 /** `tingkat` hanya untuk petunjuk. `idKolom` = id kolom tabel, atau `pengali` untuk baris pengali munasakhat. */
 export interface BantuanKiriman { idKolom: string; tingkat?: 1 | 2 }
@@ -52,12 +60,16 @@ export function bacaKiriman(mentah: unknown, ukuranBadan: number): HasilCatat<{ 
   if (!adalahObjek(mentah)) return tolak('BENTUK_TIDAK_SAH');
   if ('user_id' in mentah || 'userId' in mentah) return tolak('USER_ID_DILARANG');
   if (Object.keys(mentah).some(kunci => !KUNCI_SAH.includes(kunci))) return tolak('KUNCI_TIDAK_DIKENAL');
-  const { id, idSesiSoal, revisiSoal, soalId, mode, aksi, isian, jangkar, gharqa, bantuan, dimulaiPada } = mentah;
-  if (!adalahTeks(id, POLA_UUID) || !adalahTeks(idSesiSoal, POLA_UUID) || !adalahTeks(revisiSoal, POLA_UUID)) return tolak('ID_TIDAK_SAH');
-  if (typeof soalId !== 'string' || !(POLA_SOAL_KURASI.test(soalId) || POLA_SOAL_POLA.test(soalId))) return tolak('SOAL_ID_TIDAK_SAH');
+  const { id, idSesiSoal, revisiSoal, soalId, mode, aksi, isian, jangkar, gharqa, bantuan, dimulaiPada, detikAktif } = mentah;
+  if (!adalahTeks(id, POLA_UUID) || !adalahTeks(idSesiSoal, POLA_UUID)) return tolak('ID_TIDAK_SAH');
+  const soalBank = typeof soalId === 'string' && soalId.length <= PANJANG_KODE_BANK_MAKS && adalahKodeGenerator(soalId);
+  if (typeof soalId !== 'string' || !(soalBank || POLA_SOAL_KURASI.test(soalId) || POLA_SOAL_POLA.test(soalId))) return tolak('SOAL_ID_TIDAK_SAH');
+  // Soal bank tanpa revisi, soal lain wajib punya (SQL `catat_percobaan` menjaga hal yang sama terhadap `bank_soal`).
+  if (soalBank ? revisiSoal !== undefined && revisiSoal !== null : !adalahTeks(revisiSoal, POLA_UUID)) return tolak('ID_TIDAK_SAH');
   if (!MODE_SAH.includes(mode as ModeSoal)) return tolak('MODE_TIDAK_SAH');
   if (!AKSI_SAH.includes(aksi as AksiKiriman)) return tolak('AKSI_TIDAK_SAH');
   if (dimulaiPada !== undefined && dimulaiPada !== null && (typeof dimulaiPada !== 'string' || Number.isNaN(Date.parse(dimulaiPada)))) return tolak('WAKTU_TIDAK_SAH');
+  if (detikAktif !== undefined && detikAktif !== null && !(Number.isInteger(detikAktif) && (detikAktif as number) >= 0 && (detikAktif as number) <= DETIK_AKTIF_MAKS)) return tolak('DETIK_AKTIF_TIDAK_SAH');
   const isianSah = bacaIsian(isian);
   const jangkarSah = bacaJangkar(jangkar);
   const gharqaSah = bacaGharqa(gharqa);
@@ -72,8 +84,9 @@ export function bacaKiriman(mentah: unknown, ukuranBadan: number): HasilCatat<{ 
   // `buka` tidak membawa isian; periksa dan kirim wajib; lihatJawaban boleh tanpa.
   if ((aksi === 'buka' || AKSI_BANTUAN.includes(aksi as AksiKiriman)) && (adaIsian || jangkarSah.nilai !== null)) return tolak('BUKA_TANPA_ISIAN');
   if ((aksi === 'periksa' || aksi === 'kirim') && !adaIsian) return tolak('ISIAN_WAJIB');
-  return { ok: true, kiriman: { id, idSesiSoal, soalId, revisiSoal, mode: mode as ModeSoal, aksi: aksi as AksiKiriman,
-    isian: isianSah.nilai, jangkar: jangkarSah.nilai, gharqa: gharqaSah.nilai, bantuan: bantuanSah.nilai, dimulaiPada: (dimulaiPada as string | null | undefined) ?? null } };
+  return { ok: true, kiriman: { id, idSesiSoal, soalId, revisiSoal: soalBank ? null : revisiSoal as string, mode: mode as ModeSoal, aksi: aksi as AksiKiriman,
+    isian: isianSah.nilai, jangkar: jangkarSah.nilai, gharqa: gharqaSah.nilai, bantuan: bantuanSah.nilai, dimulaiPada: (dimulaiPada as string | null | undefined) ?? null,
+    detikAktif: (detikAktif as number | null | undefined) ?? null } };
 }
 
 /** Bantuan wajib untuk petunjuk (dengan tingkat 1|2) dan bukaKolom (tanpa tingkat), terlarang untuk aksi lain; hanya mode latihan. */
@@ -126,6 +139,12 @@ function bacaJangkar(mentah: unknown): HasilCatat<{ nilai: Jangkar | null }> {
 }
 
 export interface SoalDimuat { kasus: KasusSoal; revisiId: string }
+
+/** Soal bank dari kodenya (tanpa basis data); null bila kode tak terbaca, engine tak mendukung, atau soal tak bisa dinilai. */
+export function muatSoalBank(kode: string): SoalDimuat | null {
+  const soal = soalHitungDariKode(kode, () => '');
+  return soal ? { kasus: soal.kasus, revisiId: REVISI_SOAL_BANK } : null;
+}
 export interface Penilaian {
   jenisSoal: JenisSoal;
   ruleset: Ruleset;
@@ -222,9 +241,11 @@ function periksaIsian(tabel: TabelSoal, isian: IsianTabel, jangkar: Jangkar | nu
 }
 
 // ── Kuis konsep dan pelajaran lewat fungsi yang sama (spec 2.6 akhir; audit T2): benar/salah kuis dihitung server. ──
-const KUNCI_KEGIATAN = { kuis: ['jenis', 'id', 'slug', 'indeksPilihan'], pelajaran: ['jenis', 'id', 'slug'] } as const;
+const KUNCI_KEGIATAN = { kuis: ['jenis', 'id', 'slug', 'indeksPilihan', 'sesi'], pelajaran: ['jenis', 'id', 'slug'] } as const;
 const POLA_SLUG = /^[A-Za-z0-9-]{1,60}$/;
-export type KirimanKegiatan = { jenis: 'kuis'; id: string; slug: string; indeksPilihan: number } | { jenis: 'pelajaran'; id: string; slug: string };
+/** Sesi kuis tempat jawaban ini (spec 10.3); `tutup` = sesi selesai, dikirim bersama jawaban-jawabannya. */
+export interface SesiKuisKiriman { id: string; kodePaket: string; modulTerkunci: number | null; jumlahSoal: number; mode: 'langsung' | 'akhir'; tutup: boolean }
+export type KirimanKegiatan = { jenis: 'kuis'; id: string; slug: string; indeksPilihan: number; sesi?: SesiKuisKiriman } | { jenis: 'pelajaran'; id: string; slug: string };
 
 /** Mengenali kiriman kuis/pelajaran (`jenis` ada); kiriman soal tabel tidak punya kunci `jenis` → null. */
 export function bacaKirimanKegiatan(mentah: unknown, ukuranBadan: number): HasilCatat<{ kegiatan: KirimanKegiatan }> | null {
@@ -238,7 +259,25 @@ export function bacaKirimanKegiatan(mentah: unknown, ukuranBadan: number): Hasil
   if (jenis === 'pelajaran') return { ok: true, kegiatan: { jenis, id: mentah.id, slug: mentah.slug } };
   const indeks = mentah.indeksPilihan;
   if (typeof indeks !== 'number' || !Number.isInteger(indeks) || indeks < 0 || indeks > 9) return tolak('PILIHAN_TIDAK_SAH');
-  return { ok: true, kegiatan: { jenis, id: mentah.id, slug: mentah.slug, indeksPilihan: indeks } };
+  const sesi = mentah.sesi === undefined ? undefined : bacaSesiKuis(mentah.sesi);
+  if (sesi === null) return tolak('SESI_TIDAK_SAH');
+  return { ok: true, kegiatan: { jenis, id: mentah.id, slug: mentah.slug, indeksPilihan: indeks, ...(sesi ? { sesi } : {}) } };
+}
+
+const KUNCI_SESI_KUIS = ['id', 'kodePaket', 'modulTerkunci', 'jumlahSoal', 'mode', 'tutup'];
+const MODUL_KURIKULUM_MAKS = 15;
+const KODE_PAKET_MAKS = 80;
+const JUMLAH_SOAL_SESI_MAKS = 100;
+
+function bacaSesiKuis(mentah: unknown): SesiKuisKiriman | null {
+  if (!adalahObjek(mentah) || Object.keys(mentah).some(kunci => !KUNCI_SESI_KUIS.includes(kunci))) return null;
+  const { id, kodePaket, modulTerkunci, jumlahSoal, mode, tutup } = mentah;
+  if (!adalahTeks(id, POLA_UUID) || typeof kodePaket !== 'string' || kodePaket.length < 1 || kodePaket.length > KODE_PAKET_MAKS) return null;
+  if (modulTerkunci !== null && !(Number.isInteger(modulTerkunci) && (modulTerkunci as number) >= 1 && (modulTerkunci as number) <= MODUL_KURIKULUM_MAKS)) return null;
+  if (!Number.isInteger(jumlahSoal) || (jumlahSoal as number) < 1 || (jumlahSoal as number) > JUMLAH_SOAL_SESI_MAKS) return null;
+  if (mode !== 'langsung' && mode !== 'akhir') return null;
+  if (typeof tutup !== 'boolean') return null;
+  return { id, kodePaket, modulTerkunci: modulTerkunci as number | null, jumlahSoal: jumlahSoal as number, mode, tutup };
 }
 
 /** Null bila indeks di luar daftar pilihan (kiriman karangan, ditolak). */

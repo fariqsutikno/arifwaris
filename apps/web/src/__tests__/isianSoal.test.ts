@@ -45,3 +45,11 @@ test('keputusan gharqa tersimpan per revisi dan dibuang bila revisi soal berbeda
   hapusIsianSoal('G-01');
   expect(bacaIsianSoal('G-01')).toBeNull();
 });
+
+test('detik aktif tersimpan dan tidak hilang saat isian diubah', async () => {
+  const { simpanDetikAktif } = await import('../isianSoal');
+  simpanIsianSoal('K-01', isian, 5, undefined, 1000);
+  simpanDetikAktif('K-01', 95);
+  simpanIsianSoal('K-01', { kepala: {}, sel: {} }, 5, undefined, 2000);
+  expect(bacaIsianSoal('K-01')?.detikAktif).toBe(95);
+});

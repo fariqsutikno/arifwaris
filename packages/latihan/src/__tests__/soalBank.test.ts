@@ -35,7 +35,7 @@ const isianKunci = (tabel: TabelSoal): IsianTabel => ({
   ...(tabel.pengali ? { pengali: Object.fromEntries(Object.entries(tabel.pengali.kunci).map(([id, nilai]) => [id, String(nilai)])) } : {}),
 });
 
-const kirimanDasar = (kode: string): Kiriman => ({ id: 'a', idSesiSoal: 'b', soalId: kode, revisiSoal: REVISI_SOAL_BANK, mode: 'latihan', aksi: 'periksa', isian: null, jangkar: null, gharqa: null, bantuan: null, dimulaiPada: null });
+const kirimanDasar = (kode: string): Kiriman => ({ id: 'a', idSesiSoal: 'b', soalId: kode, revisiSoal: REVISI_SOAL_BANK, mode: 'latihan', aksi: 'periksa', isian: null, jangkar: null, gharqa: null, bantuan: null, dimulaiPada: null, detikAktif: null });
 
 /** Kunci jawaban dari engine, lalu `rusak` = kiriman yang salah satu isiannya diganti. */
 function kirimanKunci(kode: string, rusak: boolean): Kiriman {

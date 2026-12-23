@@ -52,6 +52,8 @@ export interface KejadianPercobaan {
   benarSemua: boolean;
   /** Jam perangkat, hanya informasi (lama mengerjakan); tidak dipercaya. */
   dimulaiPada: string;
+  /** Waktu aktif perangkat (detik) pada percobaan benar; hanya untuk rekor pribadi, tidak dipercaya untuk XP. */
+  detikAktif?: number;
   /** Diisi server; satu-satunya waktu yang dipercaya. */
   diterimaPada?: string;
   versi: { engine: string; ruleset: Ruleset; madzhab: string; kunci: string };

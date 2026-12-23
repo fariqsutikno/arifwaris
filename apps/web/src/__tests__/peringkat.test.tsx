@@ -76,29 +76,28 @@ test('papan gagal dimuat: pesan, bukan daftar kosong', async () => {
   expect(await screen.findByRole('alert')).toBeTruthy();
 });
 
-test('profil belum diatur: tidak ikut papan secara bawaan, nama depan Google; memilih ikut tersimpan dan terekam', async () => {
+test('profil belum diatur: tidak ikut papan secara bawaan; memilih ikut tersimpan (julukan bawaan nama depan Google) dan terekam', async () => {
   const repo = siapkan(SESI);
   render(<Peringkat sesi={SESI} repo={repo} />);
   fireEvent.click(await screen.findByRole('button', { name: /ubah profil/i }));
-  const nama = await screen.findByLabelText(/nama tampilan/i) as HTMLInputElement;
-  expect(nama.value).toBe('Umar');
-  const ikut = screen.getByLabelText(/tampilkan namaku/i) as HTMLInputElement;
+  const ikut = await screen.findByLabelText(/tampilkan namaku/i) as HTMLInputElement;
   expect(ikut.checked).toBe(false);
-  fireEvent.change(nama, { target: { value: '  ' } });
-  expect((screen.getByRole('button', { name: /simpan/i }) as HTMLButtonElement).disabled).toBe(true);
-  fireEvent.change(nama, { target: { value: 'Abu Hafsh' } });
   fireEvent.click(ikut);
   fireEvent.click(screen.getByRole('button', { name: /simpan/i }));
   await waitFor(() => expect(screen.queryByRole('dialog')).toBeNull());
-  expect(await repo.pengguna.bacaProfil()).toMatchObject({ namaTampilan: 'Abu Hafsh', ikutPapanPeringkat: true });
+  expect(await repo.pengguna.bacaProfil()).toMatchObject({ namaTampilan: 'Umar', ikutPapanPeringkat: true });
   expect(await repo.pengguna.bacaPersetujuan()).toMatchObject([{ jenis: 'papan_peringkat', setuju: true }]);
   expect(screen.queryByText(/sedang disembunyikan/i)).toBeNull();
 });
 
-test('tanpa nama Google: nama bawaan "Pengguna", bukan awalan email', async () => {
-  render(<Peringkat sesi={{ userId: 'b', email: 'rahasia@tes.local' }} repo={siapkan({ ...SESI, userId: 'b' })} />);
+test('tanpa nama Google: julukan bawaan "Pengguna", bukan awalan email', async () => {
+  const repo = siapkan({ ...SESI, userId: 'b' });
+  render(<Peringkat sesi={{ userId: 'b', email: 'rahasia@tes.local' }} repo={repo} />);
   fireEvent.click(await screen.findByRole('button', { name: /ubah profil/i }));
-  expect(((await screen.findByLabelText(/nama tampilan/i)) as HTMLInputElement).value).toBe('Pengguna');
+  fireEvent.click(await screen.findByLabelText(/tampilkan namaku/i));
+  fireEvent.click(screen.getByRole('button', { name: /simpan/i }));
+  await waitFor(() => expect(screen.queryByRole('dialog')).toBeNull());
+  expect((await repo.pengguna.bacaProfil())?.namaTampilan).toBe('Pengguna');
 });
 
 test('K1: hero memakai peringkat, naik dari pekan lalu, target ambang tanpa nama, dan asal XP yang berjumlah sama', async () => {
