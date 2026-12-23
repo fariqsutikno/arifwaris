@@ -4,7 +4,7 @@
 
 import type { GrafKeluarga, IdOrang, KunciAhliWaris } from '@waris/engine';
 import { adaBelumPasti, keInputEngine } from '@waris/latihan';
-import { tambahAhliWaris, daftarInduk, ubahOrang, batasJumlah, hitungIsian } from '../src/checklist';
+import { ubahNama, tambahAhliWaris, daftarInduk, ubahOrang, batasJumlah, hitungIsian } from '../src/checklist';
 import { hapusBaris, orangDenganKunci as semuaDenganKunci } from '../src/isianBagian';
 import { keadaanTerpilih, pilihKeadaan, jawabLanjutan, tandaiBelumDiisi } from '../src/keadaanBaris';
 import { calonIbuJanin, keadaanOrang, namaSingkat, nikahkan, tambahJanin, terapkanKeadaan } from '../src/keadaanOrang';
@@ -30,6 +30,8 @@ export interface Pertanyaan {
   /** Kalimat apa yang belum dijawab; null = lengkap. */
   kurang: string | null;
   ringkas: string;
+  /** Orang yang tercatat di pertanyaan ini, satu per satu; dipakai menggantikan `ringkas` di layar. */
+  rincian?: Tampilan[];
   /** Pertanyaan yang ada hanya karena jawaban sebelumnya: seberapa dalam menjoroknya dan sebabnya. */
   tambahan?: { tingkat: number; sebab: string };
 }
@@ -56,6 +58,7 @@ export const nama = (kasus: Kasus, id: IdOrang): string => {
 export const perluNama = (kasus: Kasus, id: IdOrang): boolean =>
   !kasus.graf.orang[id]!.nama && (/ ke-\d+/.test(nama(kasus, id)) || kasus.urutanWafat.includes(id));
 const gabung = (daftar: string[]) => (daftar.length < 2 ? daftar.join('') : `${daftar.slice(0, -1).join(', ')} dan ${daftar.at(-1)}`);
+const sudahTercatat = (kasus: Kasus, ids: IdOrang[]) => `Sudah tercatat: ${ids.map(id => namaSingkat(kasus, id)).join(', ')}.`;
 const gabungNama = (kasus: Kasus, ids: IdOrang[]) => (ids.length > MAKS_NAMA_DI_KALIMAT ? 'yang sudah tercatat' : gabung(ids.map(id => nama(kasus, id))));
 
 export const KEADAAN_RINGKAS: Record<string, string> = {
@@ -72,24 +75,42 @@ const JELAS_KEADAAN: Record<string, (almarhum: string) => string> = {
 };
 /** Ada orang yang keadaannya belum lengkap; bagian belum layak ditampilkan. */
 export const masihBelumDiisi = (kasus: Kasus) => !!kasus.belumDiisi?.length;
-/** Isi tooltip satu orang di pohon: siapa dia, disambungkan ke orang yang garisnya terhubung, lalu keadaannya. */
-export function jelaskanOrang(kasus: Kasus, id: IdOrang): string[] {
+/** "Anak laki-laki dari Istri ke-1" → judul "Anak laki-laki", keterangan "dari Istri ke-1". */
+export const pecahSebutan = (sebutan: string): [judul: string, keterangan: string] => {
+  const batas = sebutan.indexOf(' dari ');
+  return batas < 0 ? [sebutan, ''] : [sebutan.slice(0, batas), sebutan.slice(batas + 1)];
+};
+export interface Tampilan { judul: string; keterangan: string }
+/** Nama sebagai judul; hubungan dan keadaannya sebagai keterangan di bawahnya. `peran` = hubungan tanpa nama. */
+export function tampilkan(kasus: Kasus, id: IdOrang, peran = kapital(nama({ ...kasus, graf: ubahNama(kasus.graf, id, '') }, id))): Tampilan {
+  const bernama = kasus.graf.orang[id]!.nama;
+  const [judul, asal] = pecahSebutan(peran);
+  const keadaan = kasus.belumDiisi?.includes(id) ? 'belum diisi' : KEADAAN_RINGKAS[keadaanOrang(kasus, id)] ?? 'masih hidup';
+  return { judul: bernama || judul, keterangan: [bernama ? peran : asal, keadaan].filter(Boolean).join(', ') };
+}
+
+export interface Penjelasan extends Tampilan { baris: Array<[label: string, isi: string]>; catatan: string }
+/** Isi tooltip satu orang di pohon: siapa dia dan keadaannya, lalu keluarganya yang terhubung garis. */
+export function jelaskanOrang(kasus: Kasus, id: IdOrang): Penjelasan | null {
   const { orang, idPewaris } = kasus.graf;
   const satu = orang[id];
-  if (!satu) return [];
+  if (!satu) return null;
   const sebut = (lain: IdOrang) => (lain === idPewaris ? nama(kasus, lain) : kapital(nama(kasus, lain)));
-  const orangTua = [satu.idAyah, satu.idIbu].filter((lain): lain is IdOrang => !!lain && !orang[lain]!.penghubung);
-  const pasangan = pasanganDari(kasus, id);
-  const anak = anakDari(kasus, id);
-  // Garis anak turun dari pewaris saja selama orang tua satunya belum diketahui; kunci ANAK_LK/ANAK_PR tidak melihat orang tua satunya, jadi bagian mereka sama.
-  const belumDiketahui = orangTua.length === 1 && orangTua[0] === idPewaris ? (orang[idPewaris]!.jenisKelamin === 'L' ? 'Ibunya' : 'Ayahnya') : null;
-  const keadaan = id === idPewaris ? 'Almarhum yang hartanya dibagi' : satu.penghubung ? 'Belum kamu isi; muncul untuk menyambung garis keluarga'
-    : kasus.belumDiisi?.includes(id) ? 'Keadaannya belum lengkap diisi' : JELAS_KEADAAN[keadaanOrang(kasus, id)]?.(nama(kasus, idPewaris)) ?? '';
-  return [kapital(nama(kasus, id)), keadaan,
-    orangTua.length ? `Anak dari ${gabung(orangTua.map(sebut))}` : '',
-    belumDiketahui ? `${belumDiketahui} belum diisi. Tidak memengaruhi harta ${nama(kasus, idPewaris)}.` : '',
-    pasangan.length ? `${satu.jenisKelamin === 'L' ? 'Suami' : 'Istri'} dari ${gabung(pasangan.map(sebut))}` : '',
-    anak.length ? `Orang tua dari ${gabung(anak.map(sebut))}` : ''].filter(Boolean);
+  const tercatat = (lain: IdOrang | undefined) => (lain && !orang[lain]!.penghubung ? lain : undefined);
+  const ayah = tercatat(satu.idAyah);
+  const ibu = tercatat(satu.idIbu);
+  // Garis anak turun dari pewaris saja selama orang tua satunya belum diketahui; kunci ANAK_LK/ANAK_PR tidak melihatnya, jadi bagian mereka sama.
+  const belumDiketahui = ayah === idPewaris && !ibu ? 'Ibu' : ibu === idPewaris && !ayah ? 'Ayah' : null;
+  const keadaan = id === idPewaris ? 'Almarhum' : satu.penghubung ? 'Belum kamu isi'
+    : kasus.belumDiisi?.includes(id) ? 'Belum lengkap diisi' : JELAS_KEADAAN[keadaanOrang(kasus, id)]?.(nama(kasus, idPewaris)) ?? '';
+  const baris: Array<[string, string]> = [
+    ['Ayah', ayah ? sebut(ayah) : belumDiketahui === 'Ayah' ? 'belum diisi' : ''],
+    ['Ibu', ibu ? sebut(ibu) : belumDiketahui === 'Ibu' ? 'belum diisi' : ''],
+    [satu.jenisKelamin === 'L' ? 'Istri' : 'Suami', pasanganDari(kasus, id).map(sebut).join(', ')],
+    ['Anak', anakDari(kasus, id).map(sebut).join(', ')],
+  ];
+  return { judul: satu.nama || pecahSebutan(kapital(nama(kasus, id)))[0], keterangan: keadaan, baris: baris.filter(([, isi]) => isi),
+    catatan: belumDiketahui ? `${belumDiketahui}nya tidak memengaruhi harta ${nama(kasus, idPewaris)}.` : '' };
 }
 
 /** "Belum tahu" tidak berarti "tanya semuanya": tiap kemungkinan dicoba ke engine. */
@@ -197,9 +218,9 @@ function susun(isian: Isian): Kartu[] {
       const isi = semua.filter(id => belumBertempat(id, p.id));
       const kurang = isi.map(id => kurangOrang(isian, id, pemilik)).find(Boolean)
         ?? (isi.length || jawab[p.id] === 'tidak' ? null : jawab[p.id] === 'ya' ? `Tekan + untuk menambah ${p.sebutan}.` : 'Pilih Ya atau Tidak.');
-      return tambah({ ...sisa, milik: pemilik, bentuk: 'orang', orang: isi, kurang, ringkas: isi.length ? isi.map(id => sebutKeadaan(kasus, id)).join(', ') : 'Tidak ada' });
+      return tambah({ ...sisa, milik: pemilik, bentuk: 'orang', orang: isi, kurang, rincian: isi.map(id => tampilkan(kasus, id)), ringkas: isi.length ? isi.map(id => sebutKeadaan(kasus, id)).join(', ') : 'Tidak ada' });
     };
-    const tanyaTetap = (id: string, pendek: string, teks: (kunci: KunciAhliWaris[]) => string, kunci: KunciAhliWaris[]) => {
+    const tanyaTetap = (id: string, pendek: string, teks: (kunci: KunciAhliWaris[]) => string, kunci: KunciAhliWaris[], alasan: (kunci: KunciAhliWaris[]) => string | undefined) => {
       const slot = kunci.filter(satu => {
         const ada = orangDenganKunci(kasus, milik, satu)[0];
         return ada ? belumBertempat(ada, id) : perlu(kasus, milik, milik, satu);
@@ -208,7 +229,9 @@ function susun(isian: Isian): Kartu[] {
       const isi = slot.flatMap(satu => orangDenganKunci(kasus, milik, satu).slice(0, 1));
       const kosong = slot.find(satu => orangDenganKunci(kasus, milik, satu).length === 0);
       const kurang = isi.map(orangnya => kurangOrang(isian, orangnya, milik)).find(Boolean) ?? (kosong ? `${sebutTetap(kasus, milik, kosong)}: masih hidup atau sudah wafat?` : null);
-      tambah({ id, milik, bentuk: 'tetap', teks: teks(slot), pendek, orang: isi, kunci: slot, kurang, ringkas: isi.map(satu => `${orang[satu]!.nama || sebutTetap(kasus, milik, slot.find(k => orangDenganKunci(kasus, milik, k)[0] === satu)!)} ${RINGKAS_TETAP[keadaanOrang(kasus, satu)] ?? ''}`.trim()).join(', ') });
+      const keterangan = alasan(slot);
+      const peran = (satu: IdOrang) => sebutTetap(kasus, milik, slot.find(k => orangDenganKunci(kasus, milik, k)[0] === satu)!);
+      tambah({ id, milik, bentuk: 'tetap', teks: teks(slot), ...(keterangan ? { keterangan } : {}), rincian: isi.map(satu => tampilkan(kasus, satu, peran(satu))), pendek, orang: isi, kunci: slot, kurang, ringkas: isi.map(satu => `${orang[satu]!.nama || peran(satu)} ${RINGKAS_TETAP[keadaanOrang(kasus, satu)] ?? ''}`.trim()).join(', ') });
     };
     const tanyaPilih = (p: Pick<Pertanyaan, 'id' | 'teks' | 'pendek' | 'pilihan'> & { bentuk?: Bentuk; kurang?: string }) => {
       const nilai = jawab[p.id];
@@ -245,11 +268,11 @@ function susun(isian: Isian): Kartu[] {
     if (calonTerjawab && (laki || !tercatatMenikah.length)) {
       tanyaOrang({
         id: `pasangan:${milik}`, pendek: laki ? 'Istri' : 'Suami', kunci: [laki ? 'ISTRI' : 'SUAMI'], sebutan: laki ? 'istri' : 'suami', semua: pasanganDari(kasus, milik),
-        teks: tercatatMenikah.length ? `Selain ${gabungNama(kasus, tercatatMenikah)}, apakah ${M} punya istri lain?`
+        teks: tercatatMenikah.length ? `Apakah ${M} punya istri lain?`
           : duluMenikah.length ? `Sesudah ${gabungNama(kasus, duluMenikah)} wafat, apakah ${M} menikah lagi?`
             : `Waktu wafat, apakah ${M} punya ${laki ? 'istri' : 'suami'}?`,
         // [bab 02] nikah tetap berlaku pada talak raj'i selama iddah.
-        ...(urutan === 0 ? { keterangan: laki ? 'Istri yang ditalak raj\u2019i (masih bisa dirujuk) dan iddahnya belum selesai tetap dihitung istri.' : 'Suami yang mentalak raj\u2019i (masih bisa rujuk) dan iddahnya belum selesai tetap dihitung suami.' } : {}),
+        ...(tercatatMenikah.length ? { keterangan: sudahTercatat(kasus, tercatatMenikah) } : urutan === 0 ? { keterangan: laki ? 'Istri yang ditalak raj\u2019i (masih bisa dirujuk) dan iddahnya belum selesai tetap dihitung istri.' : 'Suami yang mentalak raj\u2019i (masih bisa rujuk) dan iddahnya belum selesai tetap dihitung suami.' } : {}),
       });
     }
 
@@ -261,7 +284,7 @@ function susun(isian: Isian): Kartu[] {
       const miliknya = anakPasangan.filter(id => orang[id]![slot] === milik);
       tambah({ id: `anakSiapa:${milik}`, milik, bentuk: 'anakSiapa', pendek: 'Anak bersama', orang: [], kunci: [], calon: anakPasangan,
         teks: `Siapa saja yang anak kandung ${M}?`, kurang: belum ? `Apakah ${nama(kasus, belum)} anak kandung ${M}?` : null,
-        ringkas: miliknya.length ? miliknya.map(id => kapital(nama(kasus, id))).join(', ') : 'Tidak ada' });
+        rincian: miliknya.map(id => tampilkan(kasus, id)), ringkas: miliknya.length ? miliknya.map(id => kapital(nama(kasus, id))).join(', ') : 'Tidak ada' });
     }
 
     const tanyaAnak = (dari: IdOrang, tingkat = 0) => {
@@ -275,8 +298,8 @@ function susun(isian: Isian): Kartu[] {
       const p = tanyaOrang({
         id: `anak:${dari}`, pendek: dari === milik ? 'Anak' : `Anak ${D}`, pemilik: dari, kunci: ['ANAK_LK', 'ANAK_PR'], sebutan: 'anak', semua,
         ...(dari === milik ? {} : { tambahan: { tingkat, sebab: `Karena ${D} wafat lebih dulu` } }),
-        teks: lama.length ? `Selain ${gabungNama(kasus, lama)}, apakah ${D} punya anak lain?` : `Apakah ${D} punya anak?`,
-        keterangan: dari === milik ? 'Anak kandung, termasuk yang sudah wafat.' : 'Anaknya bisa ikut mewarisi.',
+        teks: lama.length ? `Apakah ${D} punya anak lain?` : `Apakah ${D} punya anak?`,
+        keterangan: lama.length ? sudahTercatat(kasus, lama) : dari === milik ? 'Anak kandung, termasuk yang sudah wafat.' : 'Anaknya bisa ikut mewarisi.',
       });
       p.orang.filter(id => keadaanOrang(kasus, id) === 'wafatSebelum' && !kasus.belumDiisi?.includes(id)).forEach(id => tanyaAnak(id, tingkat + 1));
     };
@@ -290,13 +313,24 @@ function susun(isian: Isian): Kartu[] {
       tanyaPilih({ id: kunciIbu, bentuk: 'pilih', pendek: `Ibu ${M}`, teks: `Siapa ibu ${M}?`, kurang: 'Pilih ibunya.',
         pilihan: [...istriAyah.map(id => [id, kapital(nama(kasus, id))] as [string, string]), ['lain', 'Orang lain']] });
     }
-    tanyaTetap(`orangTua:${milik}`, 'Orang tua', slot => `Apakah ${gabung(slot.map(satu => SEBUTAN_TETAP[satu]!.toLowerCase()))} ${M} masih hidup?`, ['AYAH', 'IBU']);
+    const punyaKeturunan = anakDari(kasus, milik).length > 0;
+    tanyaTetap(`orangTua:${milik}`, 'Orang tua', slot => `Apakah ${gabung(slot.map(satu => SEBUTAN_TETAP[satu]!.toLowerCase()))} ${M} masih hidup?`, ['AYAH', 'IBU'],
+      // Ayah dan ibu tidak pernah terhijab hirman (bab 04.3, 04.6).
+      slot => (punyaKeturunan ? `${kapital(gabung(slot.map(satu => SEBUTAN_TETAP[satu]!.toLowerCase())))} bisa mewarisi walaupun ada anak.` : undefined));
     const orangTuaBeres = daftar.every(p => p.kurang === null);
     if (orangTuaBeres || KAKEK_NENEK.some(satu => orangDenganKunci(kasus, milik, satu).some(id => belumBertempat(id, `kakekNenek:${milik}`)))) {
       tanyaTetap(`kakekNenek:${milik}`, 'Kakek dan nenek', slot => {
         const kakek = slot.includes('KAKEK'); const nenek = slot.length > (kakek ? 1 : 0);
-        return `Apakah ${gabung([...(kakek ? ['kakek'] : []), ...(nenek ? ['nenek'] : [])])} ${M} masih hidup?`;
-      }, KAKEK_NENEK);
+        const pihak = slot.length === 1 && nenek ? (slot[0] === 'NENEK_DARI_IBU' ? ' dari pihak ibu' : ' dari pihak ayah') : '';
+        return `Apakah ${gabung([...(kakek ? ['kakek'] : []), ...(nenek ? ['nenek'] : [])])} ${M}${pihak} masih hidup?`;
+      }, KAKEK_NENEK, slot => {
+        // [R04-7][R04-10] ibu menghijab semua nenek; ayah menghijab kakek dan nenek dari pihaknya. Alasannya hanya ditulis bila penghalangnya memang sudah wafat.
+        const penghalang = [...(slot.some(satu => satu !== 'NENEK_DARI_IBU') ? ['idAyah' as const] : []), ...(slot.some(satu => satu !== 'KAKEK') ? ['idIbu' as const] : [])];
+        const sudahTiada = (id: IdOrang | undefined) => !!id && !orang[id]!.penghubung && (sudahLewat.has(id) || ['wafatSebelum', 'bersamaan'].includes(keadaanOrang(kasus, id)));
+        if (!penghalang.every(satu => sudahTiada(orang[milik]![satu]))) return undefined;
+        const siapa = gabung([...(slot.includes('KAKEK') ? ['kakek'] : []), ...(slot.some(satu => satu !== 'KAKEK') ? ['nenek'] : [])]);
+        return `Ditanya karena ${gabung(penghalang.map(satu => (satu === 'idAyah' ? 'ayah' : 'ibu')))} ${M} sudah wafat.${punyaKeturunan ? ` ${kapital(siapa)} bisa mewarisi walaupun ada anak.` : ''}`;
+      });
     }
 
     const saudaraAda = SAUDARA.flatMap(satu => orangDenganKunci(kasus, milik, satu));
@@ -309,7 +343,7 @@ function susun(isian: Isian): Kartu[] {
       if (saudaraPerlu.includes('SAUDARA_KANDUNG') && saudaraPerlu.includes('SAUDARA_SEBAPAK')) anakDiketahui.add(orang[milik]!.idAyah);
       if (saudaraPerlu.includes('SAUDARA_KANDUNG') && saudaraPerlu.includes('SAUDARA_SEIBU')) anakDiketahui.add(orang[milik]!.idIbu);
       const p = tanyaOrang({ id: `saudara:${milik}`, pendek: 'Saudara', kunci: saudaraPerlu, tidakDapat: saudaraTidakDapat, sebutan: 'saudara', semua: saudaraAda, keterangan: 'Kakak atau adik, termasuk yang sudah wafat.',
-        teks: lama.length ? `Selain ${gabungNama(kasus, lama)}, apakah ${M} punya saudara lain?` : `Apakah ${M} punya saudara?` });
+        teks: lama.length ? `Apakah ${M} punya saudara lain?` : `Apakah ${M} punya saudara?` });
       p.orang.filter(id => keadaanOrang(kasus, id) === 'wafatSebelum' && !kasus.belumDiisi?.includes(id)).forEach(id => tanyaAnak(id, 1));
     }
     const jauhAda = JAUH.flatMap(satu => orangDenganKunci(kasus, milik, satu));

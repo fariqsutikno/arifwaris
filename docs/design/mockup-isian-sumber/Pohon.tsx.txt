@@ -4,10 +4,11 @@ import { useMemo, useState } from 'react';
 import { createPortal } from 'react-dom';
 import type { IdOrang } from '@waris/engine';
 import { buatSebutSimpul } from '../src/checklist';
-import { PohonLayarPenuh } from '../src/hasil/PohonLayarPenuh';
+import { PohonLayarPenuh, TooltipOrang } from '../src/hasil/PohonLayarPenuh';
 import { PratinjauPohon } from '../src/hasil/PratinjauPohon';
 import { ID_RINGKAS_SAUDARA, ringkaskanSaudara } from '../src/hasil/saudara';
 import { keadaanOrang } from '../src/keadaanOrang';
+import type { Kasus } from '../src/kasus';
 import { Ikon } from '../src/ui/Ikon';
 import { Sebutan } from './Kartu';
 import { kartuLengkap, penerimaHarta } from './hasil';
@@ -43,9 +44,10 @@ function bacaOrang(isian: P.Isian, mayit: IdOrang): { isi: (id: IdOrang) => Isi;
     const o = graf.orang[id]!;
     const pewaris = id === graf.idPewaris;
     const hubungan = pewaris ? 'Almarhum' : P.kapital(sebutHubungan(id));
+    const [judul, asal] = P.pecahSebutan(hubungan);
     const keadaan = pewaris ? '' : o.penghubung ? 'belum diisi' : kasus.belumDiisi?.includes(id) ? 'belum lengkap'
       : P.KEADAAN_RINGKAS[keadaanOrang(kasus, id)] ?? (o.statusHidup === 'dalamKandungan' ? 'dalam kandungan' : '');
-    return { warna: warna(id), judul: o.nama || hubungan, hubungan: o.nama ? hubungan : '', keadaan };
+    return { warna: warna(id), judul: o.nama || judul, hubungan: o.nama ? hubungan : asal, keadaan };
   };
   return { isi, pasti: !!penerima && kartuLengkap(isian, mayit) };
 }
@@ -57,6 +59,7 @@ export function PohonIsian({ isian, sedangDiisi, saatPilih }: { isian: P.Isian; 
   const [pilihan, setPilihan] = useState<{ saatMengisi: IdOrang; harta: IdOrang } | null>(null);
   const harta = pilihan?.saatMengisi === sedangDiisi && almarhum.includes(pilihan.harta) ? pilihan.harta : sedangDiisi;
   const [penuh, setPenuh] = useState(false);
+  const [ditunjuk, setDitunjuk] = useState<HTMLElement | null>(null);
   const [semua, setSemua] = useState(false);
   const { isi, pasti } = useMemo(() => bacaOrang(isian, harta), [isian, harta]);
   const samping = useMemo(() => {
@@ -76,9 +79,9 @@ export function PohonIsian({ isian, sedangDiisi, saatPilih }: { isian: P.Isian; 
       const satu = isi(id);
       const kelamin = kasus.graf.orang[id]!.jenisKelamin;
       const dalam = <><i className={`lambang ${kelamin}`} aria-label={kelamin === 'L' ? 'laki-laki' : 'perempuan'}>{kelamin}</i>
-        <span className="tulisan"><b><Sebutan teks={satu.judul} /></b>{satu.hubungan && <span>{satu.hubungan}</span>}{satu.keadaan && <span className="keadaan">{satu.keadaan}</span>}</span></>;
+        <span className="tulisan"><b><Sebutan teks={satu.judul} /></b>{satu.hubungan && <span className="hubungan">{satu.hubungan}</span>}{satu.keadaan && <span className="keadaan">{satu.keadaan}</span>}</span></>;
       const bisa = pilih && id !== kasus.graf.idPewaris && !kasus.graf.orang[id]!.penghubung;
-      return bisa ? <button key={id} type="button" data-orang={id} className={`simpul w-${satu.warna}`} title={P.jelaskanOrang(kasus, id).join('\n')} aria-label={`Ke isian ${satu.judul}`} onClick={() => pilih(id)}>{dalam}</button>
+      return bisa ? <button key={id} type="button" data-orang={id} className={`simpul w-${satu.warna}`} aria-label={`Ke isian ${P.kapital(P.nama(kasus, id))}`} onClick={() => pilih(id)}>{dalam}</button>
         : <div key={id} data-orang={id} className={`simpul w-${satu.warna}`}>{dalam}</div>;
     }} />
   );
@@ -96,15 +99,28 @@ export function PohonIsian({ isian, sedangDiisi, saatPilih }: { isian: P.Isian; 
     </div>
   );
   return <>
-    <div className="panggung-pohon pohon-samping pohon-baru">
+    <div className="panggung-pohon pohon-samping pohon-baru" onPointerLeave={() => setDitunjuk(null)} onClick={() => setDitunjuk(null)}
+      onPointerOver={e => { if (e.pointerType !== 'touch') setDitunjuk((e.target as Element).closest<HTMLElement>('[data-orang]')); }}>
+      {ditunjuk?.isConnected && <TooltipOrang dekat={ditunjuk}><IsiTooltip kasus={kasus} id={ditunjuk.dataset.orang!} /></TooltipOrang>}
       {pilihHarta}
       <PratinjauPohon skalaMaks={1} interaktif tinggiMaks={TINGGI_MAKS_SAMPING}>{gambar(samping, saatPilih, () => setPenuh(true))}</PratinjauPohon>
       {legenda(samping)}
       <button type="button" className="tautan-teks tautan-pohon-lengkap" onClick={() => setPenuh(true)}>Lihat pohon lengkap</button>
     </div>
     {penuh && createPortal(<div className="pohon-baru"><PohonLayarPenuh key={String(semua)} pohon={gambar(lengkap)} saatTutup={() => { setPenuh(false); setSemua(false); }} bisaKetukOrang={false} kepala={pilihHarta}
-      penjelasanOrang={id => P.jelaskanOrang(kasus, id)}
+      penjelasanOrang={id => <IsiTooltip kasus={kasus} id={id} />}
       legenda={<>{legenda(lengkap)}{semua && <button type="button" className="lipat-lagi" onPointerDown={e => e.stopPropagation()} onClick={() => setSemua(false)}><Ikon nama="naik" ukuran={14} />Sembunyikan lagi yang sudah wafat</button>}</>} /></div>, document.body)}
+  </>;
+}
+
+function IsiTooltip({ kasus, id }: { kasus: Kasus; id: IdOrang }) {
+  const penjelasan = P.jelaskanOrang(kasus, id);
+  if (!penjelasan) return null;
+  const { judul, keterangan, baris, catatan } = penjelasan;
+  return <>
+    <b><Sebutan teks={judul} /></b><span className="keadaan">{keterangan}</span>
+    {baris.length > 0 && <dl>{baris.map(([label, isi]) => <div key={label}><dt>{label}</dt><dd>{isi}</dd></div>)}</dl>}
+    {catatan && <small>{catatan}</small>}
   </>;
 }
 

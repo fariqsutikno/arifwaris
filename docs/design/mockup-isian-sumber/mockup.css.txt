@@ -9,7 +9,7 @@
 .deret-tanya>li{border-top:1px solid var(--divider)}
 .terjawab{display:flex;gap:12px;align-items:flex-start;padding:12px 0}
 .terjawab .isi{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
-.terjawab .isi span{font-size:14px;color:var(--ink-muted)}
+.terjawab .isi>span{font-size:14px;color:var(--ink-muted)}
 .terjawab .isi b{font-weight:600}
 .terjawab .aksi-teks,.kartu-almarhum .aksi-teks{margin:0 -10px 0 0;min-height:40px}
 .terjawab .cek,.kartu-almarhum .cek{flex:none;box-sizing:border-box;padding:0;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;background:var(--keturunan);font:600 13px var(--font-sans)}
@@ -29,7 +29,7 @@
 .hitung button[hidden]{display:block;visibility:hidden}
 .kartu-almarhum{display:flex;gap:12px;align-items:flex-start;padding:14px 18px;border-radius:var(--radius-lg);background:var(--surface-raised);border:1px solid var(--divider)}
 .kartu-almarhum .isi{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
-.kartu-almarhum .isi span{font-size:14px;color:var(--ink-muted)}
+.kartu-almarhum .isi>span{font-size:14px;color:var(--ink-muted)}
 .kartu-almarhum.menunggu{background:none;border-style:dashed;border-color:#7f8c7c}
 .kartu-almarhum.menunggu .cek{background:none;border:1px solid #7f8c7c;box-sizing:border-box}
 .hasil-engine{list-style:none;margin:0;padding:0}
@@ -48,10 +48,9 @@
 html{overflow-anchor:none}
 /* Ruang cadangan: isian yang memendek di dasar halaman tidak menarik tombolnya turun. */
 .kanvas-keluarga{padding-bottom:140px}
-.tooltip-orang{display:flex;flex-direction:column;gap:2px;font-size:14px}
 /* Judul orang + "Beri nama" dalam satu baris setinggi kolom isiannya. */
 .judul-bernama{display:flex;align-items:center;gap:2px 12px;min-height:44px;min-width:0}
-.judul-bernama .judul{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 8px;min-width:0}
+.judul-bernama .judul,span.judul{display:flex;flex-direction:column;gap:1px;min-width:0}
 .judul-bernama h2{margin:0}
 .beri-nama{flex:none;display:inline-flex;align-items:center;gap:5px;min-height:44px;padding:0 6px;border:0;background:none;color:var(--ink-muted);font:500 14px var(--font-sans);cursor:pointer;white-space:nowrap}
 .beri-nama:hover{text-decoration:underline;text-underline-offset:3px}
@@ -66,9 +65,7 @@ html{overflow-anchor:none}
 .tanya-terbuka .orang:not(.isi-terbuka){display:flex;align-items:center;background:none;border-color:var(--divider)}
 .tanya-terbuka .orang.kurang{border-color:var(--aksen)}
 .orang:not(.isi-terbuka) .kol-orang{flex:1;flex-direction:row;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:0 12px}
-.keadaan-ringkas{font-size:14px;color:var(--ink-muted)}
-.orang.kurang .keadaan-ringkas{color:#8a3409;font-weight:600}
-.buka-baris{flex:none;margin:0 -8px 0 0}
+.orang.kurang .buka-baris{flex:none;margin:0 -8px 0 0}
 .orang.isi-terbuka:has(>.hapus) .judul-bernama{padding-right:96px}
 /* Pertanyaan tambahan menjorok di bawah jawaban yang memunculkannya. */
 .deret-tanya>.susulan{margin-inline-start:calc(var(--tingkat)*22px);padding-inline-start:16px;border-inline-start:3px solid #3f9c6b}
@@ -114,3 +111,13 @@ button.simpul:focus-visible{outline:3px solid #ffd76a;outline-offset:2px}
 .pilih-harta button{min-height:40px;padding:6px 14px;border:1px solid rgba(255,255,255,.6);border-radius:var(--radius-pill);background:none;color:#fff;font:500 14px var(--font-sans);cursor:pointer}
 .pilih-harta button[aria-checked=true]{background:#ffe08a;border-color:#ffe08a;color:#14211d;font-weight:600}
 .pilih-harta button:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.daftar-ringkas{list-style:none;margin:4px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:10px 16px}
+.daftar-ringkas b{font-weight:600}
+.tooltip-orang{display:flex;flex-direction:column;gap:2px;width:max-content;max-width:min(280px,calc(100vw - 16px));padding:12px 14px;font-size:14px}
+.tooltip-orang>b{font-size:16px;font-weight:700}
+.tooltip-orang .keadaan,.tooltip-orang dt,.tooltip-orang small{color:rgba(255,255,255,.78);font-weight:400}
+.tooltip-orang dl{margin:8px 0 0;padding-top:8px;border-top:1px solid rgba(255,255,255,.25);display:flex;flex-direction:column;gap:4px}
+.tooltip-orang dl>div{display:grid;grid-template-columns:48px 1fr;gap:10px}
+.tooltip-orang dd{margin:0;font-weight:600}
+.tooltip-orang small{margin-top:6px;font-size:13px}
+.orang:not(.isi-terbuka) .judul-bernama,.orang:not(.isi-terbuka) .judul-bernama .judul{flex:1}

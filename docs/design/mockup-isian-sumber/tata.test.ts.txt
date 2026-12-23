@@ -70,3 +70,15 @@ test('anak yang ibunya diketahui digantung di bawah ibunya, yang belum di bawah 
   expect(kotak.get('A2')!.x).toBe(kotak.get('S')!.x);
   expect(ruas.some(r => r.milik === 'S|A1') && ruas.some(r => r.milik === 'P|A2')).toBe(true);
 });
+
+test.each([
+  ['anak dari istri pertama + anak yang ibunya belum diketahui', [['N1', 'S1'], ['N2']]],
+  ['satu anak dari tiap istri', [['N1', 'S1'], ['N2', 'S2']]],
+  ['satu anak dari tiap istri + satu belum diketahui', [['N1', 'S1'], ['N2'], ['N3', 'S2']]],
+] as Array<[string, Array<[IdOrang, IdOrang?]>]>)('anak tunggal tepat lurus di bawah orang tuanya: %s', (_nama, anak) => {
+  const graf = buat([['P', 'L', 'A', 'I'], ['A', 'L'], ['I', 'P'], ['S1', 'P'], ['S2', 'P'], ...anak.map(([id, ibu]): [IdOrang, 'L', IdOrang, IdOrang?] => [id, 'L', 'P', ibu])], [['P', 'S1'], ['P', 'S2']]);
+  const tata = tataPohon(graf, U);
+  const x = (id: IdOrang) => tata.kotak.get(id)!.x;
+  for (const [id, ibu] of anak) expect(Math.abs(x(id) - (ibu ? (x('P') + x(ibu)) / 2 : x('P'))), id).toBeLessThan(3);
+  periksa(tata, _nama);
+});

@@ -90,8 +90,8 @@ test('pohon lengkap: tooltip orang dan tombol, nomor hanya untuk sebutan yang sa
   for (const baris of [...terbuka()!.querySelectorAll<HTMLElement>('.orang')]) tekan(pilihan(baris, 'Masih hidup'));
   tekan(screen.getByRole('button', { name: 'Lihat pohon lengkap' }));
   const penuh = document.querySelector<HTMLElement>('.pohon-penuh')!;
-  const sebutan = [...penuh.querySelectorAll('.simpul b')].map(satu => satu.textContent!);
-  expect(sebutan).toContain('Ahmad');
+  const sebutan = [...penuh.querySelectorAll('.simpul .tulisan')].map(satu => [satu.querySelector('b'), satu.querySelector('.hubungan')].map(isi => isi?.textContent).filter(Boolean).join(' '));
+  expect(sebutan).toContain('Ahmad Almarhum');
   expect(penuh.querySelector('.lipatan')).toBeNull();
   expect(sebutan).toContain('Ayah dari kakek dari ayah');
   expect(new Set(sebutan).size, String(sebutan)).toBe(sebutan.length);
@@ -112,7 +112,7 @@ test('dua istri: diminta nama, boleh dilewati, sebutannya jelas', () => {
   expect(orang('Siti').querySelector('.beri-nama.minta')).toBeNull();
   for (const siapa of ['Siti', 'Istri ke-2']) tekan(pilihan(orang(siapa), 'Masih hidup'));
   tekan(screen.getByRole('button', { name: 'Lanjut' }));
-  expect(document.querySelector('.terjawab')!.textContent).toContain('Siti, Istri ke-2');
+  expect([...document.querySelectorAll('.terjawab .judul')].map(satu => [...satu.children].map(isi => isi.textContent))).toEqual([['Siti', 'Istri ke-1, masih hidup'], ['Istri ke-2', 'masih hidup']]);
 });
 
 test('ganti ke orang yang wafat belakangan juga meminta nama', () => {
@@ -134,7 +134,7 @@ test('mengubah jawaban lama: pertanyaan tambahan menjorok, diberi sebab, dan jaw
   tekan(terbuka()!.querySelector('.kaki-grup button')!);
   expect(terbuka()!.closest('li')!.className).toContain('susulan');
   expect(terbuka()!.textContent).toContain('Karena Anak laki-laki wafat lebih dulu');
-  expect([...document.querySelectorAll('.terjawab')].some(satu => satu.textContent!.includes('Ayah masih hidup'))).toBe(true);
+  expect([...document.querySelectorAll('.terjawab')].some(satu => /Ayah\s*masih hidup/.test(satu.textContent!))).toBe(true);
   jawab('Tidak');
   expect(document.body.textContent).not.toContain('pertanyaan baru dari perubahanmu');
 });
@@ -147,7 +147,7 @@ test('kakek nenek yang sudah wafat dilipat dan bisa dibuka', () => {
   expect(document.querySelector('.pohon-samping .lipatan')!.textContent).toContain('2 orang, sudah wafat');
   tekan(screen.getByRole('button', { name: 'Lihat pohon lengkap' }));
   tekan(document.querySelector('.pohon-penuh .lipatan')!);
-  expect(document.querySelector('.pohon-penuh')!.textContent).toContain('Kakek dari ayah');
+  expect(document.querySelector('.pohon-penuh')!.textContent).toMatch(/Kakek\s*dari ayah/);
   tekan(screen.getByRole('button', { name: /Sembunyikan lagi/ }));
   expect(document.querySelector('.pohon-penuh .lipatan')).not.toBeNull();
   tekan(within(document.querySelector<HTMLElement>('.pohon-penuh')!).getByRole('button', { name: /Tutup/ }));
@@ -188,7 +188,18 @@ test('satu almarhum: tidak ada pilihan harta; ibu anak dijelaskan di tooltip', (
   jawab('Ya'); tekan(pilihan(orang('Istri'), 'Masih hidup')); tekan(terbuka()!.querySelector('.kaki-grup button')!);
   jawab('Ya'); tambah('Anak laki-laki');
   expect(document.querySelector('.pilih-harta')).toBeNull();
-  expect(document.querySelector('.pohon-samping [aria-label="Ke isian Anak laki-laki"]')!.getAttribute('title')).toContain('Ibunya belum diisi. Tidak memengaruhi harta Ahmad.');
+  fireEvent.pointerOver(document.querySelector('.pohon-samping [aria-label="Ke isian Anak laki-laki"]')!);
+  const tooltip = screen.getByRole('tooltip');
+  expect([...tooltip.querySelectorAll('dl > div')].map(satu => [...satu.children].map(isi => isi.textContent))).toEqual([['Ayah', 'Ahmad'], ['Ibu', 'belum diisi']]);
+  expect(tooltip.textContent).toContain('Ibunya tidak memengaruhi harta Ahmad.');
+});
+
+test('orang tua dan nenek ditanya walau ada anak: alasannya ditulis', () => {
+  jawab('Tidak'); jawab('Ya'); tambah('Anak laki-laki'); tekan(pilihan(orang('Anak laki-laki'), 'Masih hidup')); tekan(terbuka()!.querySelector('.kaki-grup button')!);
+  expect(terbuka()!.textContent).toContain('Ayah dan ibu bisa mewarisi walaupun ada anak.');
+  tekan(pilihan(orang('Ayah'), 'Masih hidup')); wafat('Ibu', 'Lebih dulu dari Ahmad'); tekan(terbuka()!.querySelector('.kaki-grup button')!);
+  expect(terbuka()!.querySelector('h3')!.textContent).toBe('Apakah nenek Ahmad dari pihak ibu masih hidup?');
+  expect(terbuka()!.textContent).toContain('Ditanya karena ibu Ahmad sudah wafat. Nenek bisa mewarisi walaupun ada anak.');
 });
 
 test('satu istri tidak dianggap ibu semua anak: ditanya begitu ia wafat belakangan', () => {

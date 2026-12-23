@@ -44,8 +44,8 @@
    saatTutup: () => void;
    /** false bila ketukan pada orang tidak membuka apa pun (pohon di wizard): petunjuk tak menjanjikannya (LAB-083). */
    bisaKetukOrang?: boolean;
-+  /** Isi tooltip saat kursor (atau ketukan) ada di satu orang, satu string per baris. */
-+  penjelasanOrang?: (id: string) => string[];
++  /** Isi tooltip saat kursor (atau ketukan) ada di satu orang. */
++  penjelasanOrang?: (id: string) => ReactNode;
 +  /** Baris di antara judul dan pohon, mis. pilihan harta siapa yang ditampilkan. */
 +  kepala?: ReactNode;
  }
@@ -83,23 +83,22 @@
 -        <div className="pohon-penuh-isi" ref={isi} style={{ transform: `translate(${pos.x}px, ${pos.y}px) scale(${pos.z})` }}>{pohon}</div>
 +        <div className="pohon-penuh-isi" ref={isi} {...(penjelasanOrang ? {
 +          onPointerOver: (e: React.PointerEvent) => setDitunjuk((e.target as Element).closest<HTMLElement>('[data-orang]')), onPointerLeave: () => setDitunjuk(null) } : {})} style={{ transform: `translate(${pos.x}px, ${pos.y}px) scale(${pos.z})` }}>{pohon}</div>
-+        {penjelasanOrang && ditunjuk?.dataset.orang && !diseret && <TooltipOrang dekat={ditunjuk} baris={penjelasanOrang(ditunjuk.dataset.orang)} />}
++        {penjelasanOrang && ditunjuk?.dataset.orang && !diseret && <TooltipOrang dekat={ditunjuk}>{penjelasanOrang(ditunjuk.dataset.orang)}</TooltipOrang>}
          {legenda && <div className="pohon-penuh-legenda">{legenda}</div>}
          <p className="pohon-penuh-petunjuk">{layarSentuh()
            ? (bisaKetukOrang ? t('hitung.petunjuk_pohon_layar_penuh_sentuh') : t('hitung.petunjuk_pohon_layar_penuh_sentuh_baca'))
-@@ -170,4 +180,15 @@
+@@ -170,4 +180,14 @@
    );
  }
  
 +/** Lewat portal: posisi fixed di dalam pohon yang di-transform dihitung dari pohon, bukan dari layar. */
-+function TooltipOrang({ dekat, baris }: { dekat: HTMLElement; baris: string[] }) {
-+  const kotak = useRef<HTMLSpanElement>(null);
++export function TooltipOrang({ dekat, children }: { dekat: HTMLElement; children: ReactNode }) {
++  const kotak = useRef<HTMLDivElement>(null);
 +  const [posisi, setPosisi] = useState({ top: 0, left: 0 });
 +  useLayoutEffect(() => {
 +    if (kotak.current) setPosisi(hitungPosisi(dekat.getBoundingClientRect(), { lebar: kotak.current.offsetWidth, tinggi: kotak.current.offsetHeight }, { lebar: window.innerWidth, tinggi: window.innerHeight }));
 +  }, [dekat]);
-+  const [judul, ...sisa] = baris;
-+  return createPortal(<span ref={kotak} role="tooltip" className="tooltip tooltip-orang" style={posisi}><b>{judul}</b>{sisa.map(satu => <span key={satu}>{satu}</span>)}</span>, document.body);
++  return createPortal(<div ref={kotak} role="tooltip" className="tooltip tooltip-orang" style={posisi}>{children}</div>, document.body);
 +}
 +
  const layarSentuh = (): boolean => !!window.matchMedia?.('(pointer: coarse)').matches;

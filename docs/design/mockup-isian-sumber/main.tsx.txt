@@ -14,7 +14,7 @@ import { gulirKe } from '../src/layar/keluarga/gulir';
 import { DialogKonfirmasi } from '../src/ui/Dialog';
 import { Ikon } from '../src/ui/Ikon';
 import { Logo } from '../src/ui/komponen';
-import { BarisRingkas, JudulBernama, PertanyaanTerbuka } from './Kartu';
+import { BarisRingkas, DaftarRingkas, JudulBernama, PertanyaanTerbuka } from './Kartu';
 import { hitungBagian, masihAdaYangBelumPasti } from './hasil';
 import { PohonIsian } from './Pohon';
 import * as P from './pertanyaan';
@@ -125,7 +125,7 @@ function Mockup() {
                 return (
                   <section key={satu.milik} className={beres ? 'kartu-almarhum beres' : 'kartu-almarhum menunggu'} aria-label={`Keluarga ${M}`}>
                     <span className="cek">{beres ? <Ikon nama="benar" ukuran={15} /> : nomor + 1}</span>
-                    <div className="isi"><b>Keluarga {M}</b><span>{beres ? (orang.length ? satu.daftar.filter(p => p.orang.length).map(p => p.ringkas).join(', ') : 'Tidak ada tambahan orang') : `Ditanyakan sesudah keluarga ${sebelumnya}`}</span></div>
+                    <div className="isi"><b>Keluarga {M}</b>{beres && orang.length ? <DaftarRingkas orang={satu.daftar.flatMap(p => p.rincian ?? [])} /> : <span>{beres ? 'Tidak ada tambahan orang' : `Ditanyakan sesudah keluarga ${sebelumnya}`}</span>}</div>
                     {beres && <button type="button" className="aksi-teks" aria-label={`Ubah keluarga ${M}`} onClick={() => { setDibuka(satu.daftar[0]!.id); keTanya(); }}><Ikon nama="pensil" ukuran={15} />Ubah</button>}
                   </section>
                 );
@@ -137,12 +137,12 @@ function Mockup() {
                   {nomor === 0 ? <h2 id={`judul-${satu.milik}`}>Keluarga {M}</h2>
                     : <JudulBernama label={`Nama ${M}`} minta={!kasus.graf.orang[satu.milik]!.nama} nilai={kasus.graf.orang[satu.milik]!.nama ?? ''}
                       saatIsi={isiNama => setIsian({ ...isian, kasus: { ...kasus, graf: ubahNama(kasus.graf, satu.milik, isiNama) } })}><h2 id={`judul-${satu.milik}`}>Keluarga {M}</h2></JudulBernama>}
-                  {nomor > 0 && <p className="pengantar">{P.kapital(M)} wafat sesudah {sebelumnya}, sebelum hartanya dibagi. Bagian {M} diteruskan ke keluarganya, jadi mereka perlu dicatat. Orang yang sudah kamu isi tidak ditanya lagi.</p>}
+                  {nomor > 0 && <p className="pengantar">{P.kapital(M)} wafat sebelum harta {sebelumnya} dibagi, jadi bagiannya diteruskan ke keluarganya. Orang yang sudah kamu isi tidak ditanya lagi.</p>}
                   <ul className="deret-tanya">
                     {satu.daftar.map(p => p === aktif
                       ? <li key={p.id} className={`terbuka${inden(p).susulan}`} style={inden(p).style}><PertanyaanTerbuka key={p.id} baru={baru[p.id]} isian={isian} ubah={ubah} p={p} tandai={tandai} disorot={disorot} saatLanjut={lanjut}
                         labelLanjut={!berikut ? 'Selesai' : satu.daftar.includes(berikut) ? 'Lanjut' : `Lanjut: keluarga ${P.nama(kasus, kartu.find(k => k.daftar.includes(berikut))!.milik)}`} /></li>
-                      : p.kurang === null ? <BarisRingkas key={p.id} judul={p.teks} isi={p.ringkas} tingkat={p.tambahan?.tingkat ?? 0} saatUbah={() => { setDibuka(p.id); setTandai(false); setDisorot(null); keTanya(); }} />
+                      : p.kurang === null ? <BarisRingkas key={p.id} judul={p.teks} isi={p.rincian?.length ? <DaftarRingkas orang={p.rincian} /> : p.ringkas} tingkat={p.tambahan?.tingkat ?? 0} saatUbah={() => { setDibuka(p.id); setTandai(false); setDisorot(null); keTanya(); }} />
                         : <li key={p.id} className={`belum${inden(p).susulan}`} style={inden(p).style}><span className="titik" />{p.teks}</li>)}
                   </ul>
                 </section>

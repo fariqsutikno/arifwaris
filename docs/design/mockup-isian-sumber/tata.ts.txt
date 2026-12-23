@@ -107,11 +107,12 @@ export function tataPohon(graf: GrafKeluarga, ukuran: Ukuran, ukuranTumpuk?: Uku
   const x = new Map<IdOrang, number>();
   baris.forEach(deret => deret.forEach((id, i) => x.set(id, (i - (deret.length - 1) / 2) * (L + JARAK))));
   const tampil = keluarga.map(k => ({ ...k, anak: k.anak.filter(id => nomorBaris.has(id)) })).filter(k => k.anak.length && k.orangTua.every(id => nomorBaris.has(id)));
+  const terikat = (id: IdOrang) => tampil.some(k => k.anak.includes(id) || k.orangTua.includes(id));
   const pusat = (ids: IdOrang[]) => rata(ids.map(id => x.get(id)!));
   const tarik = (deret: IdOrang[], tarikan: Map<IdOrang, number[]>) => {
     const ingin = deret.map(id => x.get(id)! + (tarikan.has(id) ? rata(tarikan.get(id)!) : 0));
     const jarak = deret.slice(1).map((id, i) => L + (menikah(id, deret[i]!) ? JARAK_NIKAH : JARAK));
-    rapatkan(ingin, deret.map(id => (tampil.some(k => k.anak.includes(id) || k.orangTua.includes(id)) ? 1 : 0.05)), jarak).forEach((posisi, i) => x.set(deret[i]!, posisi));
+    rapatkan(ingin, deret.map(id => (terikat(id) ? 1 : 0.05)), jarak).forEach((posisi, i) => x.set(deret[i]!, posisi));
   };
   const kumpulkan = (deret: IdOrang[], keAnak: boolean) => {
     const tarikan = new Map<IdOrang, number[]>();
@@ -123,7 +124,7 @@ export function tataPohon(graf: GrafKeluarga, ukuran: Ukuran, ukuranTumpuk?: Uku
     // Yang tidak punya orang tua atau anak di pohon menempel ke pasangannya, bukan tertinggal di pinggir.
     deret.forEach((id, i) => {
       const pasangannya = [deret[i - 1], deret[i + 1]].find(lain => lain && menikah(id, lain));
-      if (!tarikan.has(id) && pasangannya) tarikan.set(id, [x.get(pasangannya)! + (deret[i + 1] === pasangannya ? -1 : 1) * (L + JARAK_NIKAH) - x.get(id)!]);
+      if (!terikat(id) && pasangannya) tarikan.set(id, [x.get(pasangannya)! + (deret[i + 1] === pasangannya ? -1 : 1) * (L + JARAK_NIKAH) - x.get(id)!]);
     });
     tarik(deret, tarikan);
   };
