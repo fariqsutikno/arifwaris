@@ -1,5 +1,5 @@
 // Layar Hasil untuk data kasus versi 5: wafat bersamaan (di rantai dan sebagai gharqa) dan penyebab wafat yang dipindah.
-import { cleanup, render, screen, within } from '@testing-library/react';
+import { cleanup, fireEvent, render, screen, within } from '@testing-library/react';
 import { afterEach, describe, expect, it } from 'vitest';
 import type { GrafKeluarga, Orang } from '@waris/engine';
 import { p } from '@waris/engine/fixtures/bab16';
@@ -69,7 +69,6 @@ describe('Hasil: wafat bersamaan', () => {
     expect(within(screen.getByRole('region', { name: 'Urutan pembagian' })).getByText(/wafat bersamaan, jadi/)).toBeTruthy();
   });
 
-  // Tilad–tharif [HNB] tidak diuji di sini: rantaiMunasakhat belum mengenalnya (cacat lama); kalimatnya diuji di @waris/explain.
   it('urutan B dan C tidak diketahui: tidak saling mewarisi', () => {
     tampilkan({ ...bernama(kasusMG1()), urutanWafat: [{ anggota: ['B', 'C'], keadaan: 'tidakDiketahui' }] });
     expect(kalimatKelompok()).toEqual(['Urutan wafat B (Anak laki-laki) dan C (Anak laki-laki) tidak diketahui, jadi tidak saling mewarisi.']);
@@ -126,6 +125,38 @@ describe('Hasil: wafat bersamaan', () => {
     const [hartaH] = screen.getAllByRole('table');
     expect(within(hartaH!).getByRole('row', { name: /baitul mal/i }).textContent).toMatch(/3Rp 3\.000$/);
   });
+});
+
+const mg4 = (): Kasus => ({ ...bernama(kasusMG1()), urutanWafat: [{ anggota: ['B', 'C'], keadaan: 'serentak' }, 'DC'] });
+const mg3 = (): Kasus => ({ ...bernama(kasusMG1()), madzhab: 'hanbali', urutanWafat: [{ anggota: ['B', 'C'], keadaan: 'tidakDiketahui' }] });
+
+describe('Hasil: tilad–tharif [HNB] di tengah rantai [R13-19]', () => {
+  it('MG3: WB 11/128, SB 77/128, WC 1/16, DC 1/4 (KB 16), saling mewarisi', () => {
+    tampilkan(mg3());
+    expect(barisPembagian(/^\W*\w?WB/)).toMatch(/11\/128/);
+    expect(barisPembagian(/SB \(/)).toMatch(/77\/128/);
+    expect(barisPembagian(/^\W*\w?WC/)).toMatch(/1\/16/);
+    expect(barisPembagian(/DC/)).toMatch(/1\/4/);
+    expect(kalimatKelompok()).toEqual(['Urutan wafat B (Anak laki-laki) dan C (Anak laki-laki) tidak diketahui.']);
+    expect(document.body.textContent).not.toMatch(/tidak saling mewarisi/);
+  });
+
+  it('MG3: mas\'alah C 64 memuat bagian lewat B (tharif)', () => {
+    tampilkan(mg3());
+    const urutan = screen.getByRole('region', { name: 'Urutan pembagian' });
+    fireEvent.click(within(urutan).getByRole('button', { name: /^3\. C/ }));
+    expect(within(urutan).getByRole('row', { name: /WB/ }).textContent).toMatch(/lewat bagian B.*Rp 112/);
+    expect(within(urutan).getByRole('row', { name: /SB/ }).textContent).toMatch(/lewat bagian B.*Rp 787/);
+    expect(within(urutan).getByRole('row', { name: /DC/ }).textContent).toMatch(/Rp 1\.200/);
+  });
+
+  it.each([['MG1', () => bernama(kasusMG1())], ['MG3', mg3], ['MG4', mg4]] as const)(
+    '%s: tabel kitab dan Langkah demi langkah tersusun', (_, kasus) => {
+      tampilkan(kasus());
+      expect(document.querySelector('.tabel-munasakhat')).toBeTruthy();
+      fireEvent.click(screen.getByRole('button', { name: /Dari 1 sampai selesai/ }));
+      expect(screen.getByRole('dialog', { name: 'Langkah demi langkah' })).toBeTruthy();
+    });
 });
 
 describe('Hasil: keterangan angka yang diperbarui', () => {

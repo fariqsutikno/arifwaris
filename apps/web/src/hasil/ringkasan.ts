@@ -220,7 +220,7 @@ function ringkasMunasakhat(graf: GrafKeluarga, hasil: HasilMunasakhatOk): Ringka
     sisaPembulatan: hasil.pembulatan.sisaPembulatan,
     tentang: { ...tentangKasus(pertama.jejak), jamiah: hasil.jamiah },
     statusOrang,
-    meninggalSebelumDibagi: hasil.daftarLangkah.slice(1).map(langkah => namaOrang(graf, statusOrang, langkah.mayit)),
+    meninggalSebelumDibagi: [...mayit].slice(1).map(id => namaOrang(graf, statusOrang, id)),
   };
 }
 

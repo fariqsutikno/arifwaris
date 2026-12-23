@@ -38061,6 +38061,41 @@
    "id": "{anggota}",
    "ar": null,
    "versiTerbit": 873
+  },
+  {
+   "kunci": "hasil.munasakhat.lewat_tharif",
+   "halaman": "hasil",
+   "id": "lewat bagian {nama} (tharif)",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "narasi.munasakhat.judul.tilad",
+   "halaman": "narasi",
+   "id": "{nama} (mas'alah tilad)",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "narasi.munasakhat.judul.tharif",
+   "halaman": "narasi",
+   "id": "{nama} (mas'alah tharif)",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "narasi.langkah.munasakhat.sambung.jembatan_tharif.narasi",
+   "halaman": "narasi",
+   "id": "Bagian {siapa} sudah dibagi kepada ahli warisnya di dalam mas'alah {mayit}.",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "narasi.langkah.munasakhat.sambung.jembatan_tharif.papan",
+   "halaman": "narasi",
+   "id": "Kembali ke mas'alah {mayit}",
+   "ar": null,
+   "versiTerbit": 873
   }
  ]
 }

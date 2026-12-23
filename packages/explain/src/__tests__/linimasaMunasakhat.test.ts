@@ -1,4 +1,6 @@
 // Linimasa munasakhat: urutan tahap, satu babak tabel per mayit, kotak jami'ah pas, nama lintas mayit.
+import { babakRantai } from '../munasakhat.js';
+import { kotakWakil } from '../linimasa.js';
 import { hitungMunasakhat, KONFIGURASI_BAWAAN, type InputMunasakhat } from '@waris/engine';
 import { grafAnakBersaudara } from '../../../engine/src/__tests__/fixtures/munasakhatGharqa.js';
 import { describe, expect, it } from 'vitest';
@@ -49,6 +51,32 @@ describe('pembukaan dengan kelompok wafat bersamaan', () => {
     expect(narasi.match(new RegExp(kalimat, 'g'))).toHaveLength(1);
     expect(papan.match(/→/g)).toHaveLength(1);
     expect(papan).toContain(' dan ');
+  });
+});
+
+describe('tilad–tharif [HNB] di tengah rantai (MG3) [R13-19]', () => {
+  const mg3 = () => linimasaDari({ urutanWafat: [{ anggota: ['B', 'C'], keadaan: 'tidakDiketahui' }], dasar: { graf: grafAnakBersaudara,
+    tirkah: { kotor: 0n, tajhiz: 0n, hutang: 0n, wasiat: 0n }, pembulatan: { satuan: 1n }, konfigurasi: KONFIGURASI_BAWAAN, ruleset: 'hanbali', versiKb: 'uji' } });
+
+  it('rantai: satu babak per mayit; mas\'alah C = tilad + tharif B', () => {
+    const rantai = babakRantai(mg3().hasil);
+    expect(rantai.map(babak => [babak.mayit, babak.daftarLangkah.map(langkah => langkah.mayit), babak.gabung?.jamiah])).toEqual(
+      [['A', ['A'], undefined], ['B', ['B'], 16n], ['C', ['C', 'B'], 128n]]);
+    expect(rantai[2]!.tharif.map(gabung => gabung.jamiah)).toEqual([64n]);
+  });
+
+  it('tiap penggabungan tampil sekali, sesudah babak yang menghasilkannya', () => {
+    const { linimasa } = mg3();
+    expect(linimasa.tahap.filter(tahap => tahap.id === 'menyambung').map(tahap => tahap.langkah.at(-2)!.visual))
+      .toEqual([16n, 64n, 128n].map(jamiah => expect.objectContaining(kotakWakil(jamiah))));
+    const judul = linimasa.tahap.map(tahap => tahap.judul).join('\n');
+    expect(judul).toMatch(/\(mas'alah tilad\)/);
+    expect(judul).toMatch(/\(mas'alah tharif\)/);
+  });
+
+  it('pembukaan menyebut B sekali', () => {
+    const pembukaan = mg3().linimasa.tahap[0]!.langkah[0]!;
+    expect(keTeksBiasa(pembukaan.papan).match(/→|dan/g)).toEqual(['→', 'dan']);
   });
 });
 

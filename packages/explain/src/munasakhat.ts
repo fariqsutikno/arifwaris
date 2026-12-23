@@ -126,9 +126,42 @@ export function kelompokWafat(hasil: HasilMunasakhatOk): KelompokWafat[] {
   });
 }
 
+export interface BabakRantai {
+  mayit: IdOrang;
+  /** Mas'alah babak ini. Tilad–tharif [HNB]: mas'alah tilad lalu satu mas'alah tharif per rekan yang mendapat bagian. */
+  daftarLangkah: HasilMunasakhatOk['daftarLangkah'];
+  /** Penggabungan tharif ke mas'alah tilad, sejajar dengan `daftarLangkah` mulai indeks 1. */
+  tharif: LangkahGabungan[];
+  /** Penggabungan babak ini ke jami'ah rantai; tidak ada untuk mayit pertama. */
+  gabung: LangkahGabungan | undefined;
+}
+
+// [R13-19] penggabungan tharif terjadi di dalam mas'alah tilad, bukan langkah rantai tersendiri.
+const adalahGabunganTharif = (gabungan: LangkahGabungan) => gabungan.refs.includes('R13-19');
+
+/** Satu babak per mayit rantai: `daftarLangkah` engine dikelompokkan menurut penggabungan di jejak. */
+export function babakRantai(hasil: HasilMunasakhatOk): BabakRantai[] {
+  const [pertama, ...sisa] = hasil.daftarLangkah;
+  const babak: BabakRantai[] = [{ mayit: pertama!.mayit, daftarLangkah: [pertama!], tharif: [], gabung: undefined }];
+  let tharif: LangkahGabungan[] = [];
+  for (const langkahIni of hasil.jejak) {
+    if (langkahIni.jenis !== 'MUNASAKHAT') continue;
+    if (adalahGabunganTharif(langkahIni)) { tharif.push(langkahIni); continue; }
+    const daftarLangkah = sisa.splice(0, 1 + tharif.length);
+    const urutanMayit = [langkahIni.mayit, ...tharif.map(gabungan => gabungan.mayit)];
+    if (urutanMayit.some((mayit, indeks) => daftarLangkah[indeks]?.mayit !== mayit)) {
+      throw new Error(`invarian munasakhat: mas'alah ${urutanMayit.join(', ')} tidak sejalan dengan jejak`);
+    }
+    babak.push({ mayit: langkahIni.mayit, daftarLangkah, tharif, gabung: langkahIni });
+    tharif = [];
+  }
+  if (sisa.length) throw new Error(`invarian munasakhat: mas'alah ${sisa.map(satu => satu.mayit).join(', ')} tanpa penggabungan di jejak`);
+  return babak;
+}
+
 /** Urutan wafat setelah mayit pertama, termasuk yang diabaikan karena tidak mendapat bagian. */
 export function urutanWafatSebenarnya(hasil: HasilOk): IdOrang[] {
-  return hasil.jejak.flatMap(langkahIni => (langkahIni.jenis === 'MUNASAKHAT' || langkahIni.jenis === 'MUNASAKHAT_DILEWATI' ? [langkahIni.mayit] : []));
+  return hasil.jejak.flatMap(langkahIni => ((langkahIni.jenis === 'MUNASAKHAT' && !adalahGabunganTharif(langkahIni)) || langkahIni.jenis === 'MUNASAKHAT_DILEWATI' ? [langkahIni.mayit] : []));
 }
 
 export function penggabungan(langkahIni: LangkahGabungan, sebut: (id: IdOrang) => Potongan, penyusun: Penyusun): BabPenjelasan {

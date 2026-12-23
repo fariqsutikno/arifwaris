@@ -60,12 +60,15 @@ function barisKeadaan(penyusun: Penyusun, keadaan: HasilMunasakhatOk['keadaan'],
   return [langkah(penyusun, 'keluarga', 'pembukaan.keadaan3', {}, {}, refs)];
 }
 
-/** `berikut`: mayit berikutnya (bila ada) untuk jembatan; tanpa itu jembatan menuju hasil akhir. */
-export function babSambungSkrip(gabungan: LangkahGabungan, sebut: Sebut, penyusun: Penyusun, berikut: IdOrang | undefined): Bab {
+/**
+ * `berikut`: mayit berikutnya (bila ada) untuk jembatan; tanpa itu jembatan menuju hasil akhir.
+ * `mayitTilad`: penggabungan ini tharif di dalam mas'alah tilad orang itu [R13-19].
+ */
+export function babSambungSkrip(gabungan: LangkahGabungan, sebut: Sebut, penyusun: Penyusun, berikut: IdOrang | undefined, mayitTilad?: IdOrang): Bab {
   const siapa = sebut(gabungan.mayit);
   const { saham, masalah, wafqMasalah, wafqSaham, jamiah } = gabungan;
   const sebelum = jamiah / wafqMasalah;
-  const refs = ['R12-2'];
+  const refs = mayitTilad ? gabungan.refs : ['R12-2'];
   const daftarBaris = [
     langkah(penyusun, 'tanya', 'sambung.tanya', { siapa, saham, sebelum, masalah }, { saham, sebelum, masalah }, refs),
     ...barisHubungan(penyusun, gabungan, siapa, refs),
@@ -87,9 +90,11 @@ export function babSambungSkrip(gabungan: LangkahGabungan, sebut: Sebut, penyusu
       const narasiOrang = susun(penyusun, `narasi.langkah.munasakhat.sambung.${jenisOrang}.narasi`, sisipanOrang);
       return denganHitungan({ ...buatBaris(narasiOrang, refs), jenis: 'hitung' as const, papan: papanOrang }, siapaIni, `${bagian.join(' + ')} = ${rincian.sesudah}`);
     }),
-    berikut
-      ? langkah(penyusun, 'jembatan', 'sambung.jembatan_berikut', { berikut: sebut(berikut) }, { berikut: sebut(berikut) })
-      : langkah(penyusun, 'jembatan', 'sambung.jembatan_akhir', {}, {}),
+    mayitTilad
+      ? langkah(penyusun, 'jembatan', 'sambung.jembatan_tharif', { siapa, mayit: sebut(mayitTilad) }, { mayit: sebut(mayitTilad) }, refs)
+      : berikut
+        ? langkah(penyusun, 'jembatan', 'sambung.jembatan_berikut', { berikut: sebut(berikut) }, { berikut: sebut(berikut) })
+        : langkah(penyusun, 'jembatan', 'sambung.jembatan_akhir', {}, {}),
   ];
   return { judul: judul(penyusun, 'penggabungan'), daftarBaris };
 }

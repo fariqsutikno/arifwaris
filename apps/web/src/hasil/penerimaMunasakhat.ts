@@ -2,18 +2,17 @@
 // di mas'alah mayit berikutnya (PRK-002) dan asal angka bagian dari dua mayit (PRK-012). Hanya penamaan dan rangkaian angka
 // engine; tidak ada angka atau aturan baru. Diterapkan di layar Hasil sesudah ringkas().
 
-import type { GrafKeluarga, IdOrang, LangkahJejak } from '@waris/engine';
+import type { GrafKeluarga, IdOrang } from '@waris/engine';
+import { babakRantai } from '@waris/explain';
 import type { HasilMunasakhatOk } from '@waris/latihan';
 import { labelDari, namaOrang } from '../format';
 import { t } from '../terjemah';
 import type { RingkasanHasil } from './ringkasan';
 
-type JejakGabung = Extract<LangkahJejak, { jenis: 'MUNASAKHAT' }>;
-
 export function lengkapiPenerimaMunasakhat(ringkasan: RingkasanHasil, graf: GrafKeluarga, hasil: HasilMunasakhatOk): RingkasanHasil {
   const { statusOrang } = ringkasan;
   const namaMayit = (id: IdOrang) => graf.orang[id]?.nama || namaOrang(graf, statusOrang, id);
-  const gabungAkhir = hasil.jejak.find((langkah): langkah is JejakGabung => langkah.jenis === 'MUNASAKHAT' && langkah.mayit === hasil.daftarLangkah.at(-1)!.mayit);
+  const gabungAkhir = babakRantai(hasil).at(-1)!.gabung;
   return {
     ...ringkasan,
     penerima: ringkasan.penerima.map(orang => {

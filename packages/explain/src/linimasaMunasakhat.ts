@@ -8,9 +8,9 @@ import type { GrafKeluarga, IdOrang } from '@waris/engine';
 import type { Bab } from './cerita.js';
 import { buatKonteks } from './context.js';
 import { kolomTabel, kotakWakil, tahapBiasa, type IsiKotak, type Langkah, type Linimasa, type Tahap, type Visual } from './linimasa.js';
-import { AWALAN_SISA, buatSebut, sebutPenerima, type HasilMunasakhatOk, type LangkahGabungan } from './munasakhat.js';
+import { AWALAN_SISA, babakRantai, buatSebut, sebutPenerima, type HasilMunasakhatOk, type LangkahGabungan } from './munasakhat.js';
 import { babAkhirSkrip, babPembukaanSkrip, babSambungSkrip } from './skripMunasakhat.js';
-import { papanDari, type Kamus, type Penyusun } from './segments.js';
+import { papanDari, teksKamus, type Kamus, type Penyusun } from './segments.js';
 
 export function susunLinimasaMunasakhat(hasil: HasilMunasakhatOk, graf: GrafKeluarga, opsi: { kamus: Kamus }): Linimasa {
   const penyusun: Penyusun = { kamus: opsi.kamus, bahasa: 'id' };
@@ -18,22 +18,30 @@ export function susunLinimasaMunasakhat(hasil: HasilMunasakhatOk, graf: GrafKelu
   const daftarGabungan = hasil.jejak.filter((langkah): langkah is LangkahGabungan => langkah.jenis === 'MUNASAKHAT');
   const tahap: Tahap[] = [tahapDariBab('berantai', babPembukaanSkrip(hasil, sebut, penyusun))];
 
-  for (const [urutan, langkah] of hasil.daftarLangkah.entries()) {
-    // Mayit berikutnya disebut dengan perannya ("anak perempuan"), bukan "almarhumah" (sama dengan jelaskanMunasakhat).
-    const grafMayit: GrafKeluarga = {
-      ...graf, idPewaris: langkah.mayit,
-      orang: urutan === 0 ? graf.orang : { ...graf.orang, [langkah.mayit]: { ...graf.orang[langkah.mayit]!, nama: sebut(langkah.mayit).teks } },
-    };
-    const konteks = buatKonteks(langkah.hasil, grafMayit, { kamus: opsi.kamus, bahasa: 'id' });
-    const awalan = sebut(langkah.mayit).teks;
-    // Hanya mayit pertama yang membawa harta; mayit berikutnya membagi saham, jadi kolom rupiahnya (Rp 0) tidak ditampilkan.
-    const tanpaNominal = (kode: string) => urutan > 0 && kode.startsWith('nominal:');
-    tahap.push(...tahapBiasa(konteks, urutan).map(satu => ({
-      ...satu, judul: `${awalan}: ${satu.judul}`,
-      langkah: satu.langkah.map(isi => (isi.sel ? { ...isi, sel: isi.sel.filter(kode => !tanpaNominal(kode)) } : isi)),
-    })));
-    const gabungan = daftarGabungan.find(langkahIni => langkahIni.mayit === langkah.mayit);
-    if (gabungan) tahap.push(tahapPenyambung(babSambungSkrip(gabungan, sebut, penyusun, hasil.daftarLangkah[urutan + 1]?.mayit), gabungan));
+  const rantai = babakRantai(hasil);
+  let urutan = 0; // indeks mas'alah, sejajar dengan `tabel` di bawah
+  for (const [urutanBabak, babak] of rantai.entries()) {
+    for (const [dalam, langkah] of babak.daftarLangkah.entries()) {
+      // Mayit berikutnya disebut dengan perannya ("anak perempuan"), bukan "almarhumah" (sama dengan jelaskanMunasakhat).
+      const grafMayit: GrafKeluarga = {
+        ...graf, idPewaris: langkah.mayit,
+        orang: urutan === 0 ? graf.orang : { ...graf.orang, [langkah.mayit]: { ...graf.orang[langkah.mayit]!, nama: sebut(langkah.mayit).teks } },
+      };
+      const konteks = buatKonteks(langkah.hasil, grafMayit, { kamus: opsi.kamus, bahasa: 'id' });
+      const nama = sebut(langkah.mayit).teks;
+      // [R13-19] satu mayit bisa punya dua mas'alah: mas'alahnya sendiri (tilad) dan tharif di dalam tilad rekannya.
+      const awalan = babak.tharif.length ? teksKamus(penyusun, `narasi.munasakhat.judul.${dalam ? 'tharif' : 'tilad'}`, { nama }) : nama;
+      // Hanya mayit pertama yang membawa harta; mayit berikutnya membagi saham, jadi kolom rupiahnya (Rp 0) tidak ditampilkan.
+      const tanpaNominal = (kode: string) => urutan > 0 && kode.startsWith('nominal:');
+      tahap.push(...tahapBiasa(konteks, urutan).map(satu => ({
+        ...satu, judul: `${awalan}: ${satu.judul}`,
+        langkah: satu.langkah.map(isi => (isi.sel ? { ...isi, sel: isi.sel.filter(kode => !tanpaNominal(kode)) } : isi)),
+      })));
+      const tharif = babak.tharif[dalam - 1];
+      if (tharif) tahap.push(tahapPenyambung(babSambungSkrip(tharif, sebut, penyusun, undefined, babak.mayit), tharif));
+      urutan++;
+    }
+    if (babak.gabung) tahap.push(tahapPenyambung(babSambungSkrip(babak.gabung, sebut, penyusun, rantai[urutanBabak + 1]?.mayit), babak.gabung));
   }
   tahap.push(tahapAkhir(babAkhirSkrip(hasil, sebut, penyusun), hasil));
 

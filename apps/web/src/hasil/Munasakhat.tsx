@@ -116,7 +116,10 @@ export function UbinUrutanPembagian({ graf, ringkasan, rantai, kelompok, sembuny
             <tbody>
               {langkah.daftarBagian.map(bagian => (
                 <tr key={bagian.id} tabIndex={0} onClick={() => saatPilih(bagian.id)} onKeyDown={event => { if (event.key === 'Enter') saatPilih(bagian.id); }}>
-                  <td><b>{namaPenerima(graf, ringkasan, bagian.id)}</b><small>{bagian.fardh ? t('hitung.bagian_tertentu_fardh', { fardh: angka(`${bagian.fardh.n}/${bagian.fardh.d}`) }) : adalahDzawilArham(ringkasan.statusOrang[bagian.id]) ? t('hitung.bagian_kerabat_dzawil_arham') : t('hitung.sisa_ashabah')}</small></td>
+                  <td><b>{namaPenerima(graf, ringkasan, bagian.id)}</b><small>{[
+                    bagian.isLangsung && (bagian.fardh ? t('hitung.bagian_tertentu_fardh', { fardh: angka(`${bagian.fardh.n}/${bagian.fardh.d}`) }) : adalahDzawilArham(ringkasan.statusOrang[bagian.id]) ? t('hitung.bagian_kerabat_dzawil_arham') : t('hitung.sisa_ashabah')),
+                    bagian.lewat.length > 0 && t('hasil.munasakhat.lewat_tharif', { nama: gabungNama(bagian.lewat.map(nama)) }),
+                  ].filter(Boolean).join(' · ')}</small></td>
                   <td className="uang">{uangAtau(bagian.nominal, sembunyiNominal)}
                     {bagian.diteruskanDiLangkah
                     ? <span className="terus">{t('hasil.munasakhat.dibagi_lagi_di_langkah', { langkah: angka(String(bagian.diteruskanDiLangkah)) })}</span>
