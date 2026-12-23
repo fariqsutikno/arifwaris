@@ -377,7 +377,7 @@ Format baris selesai: `- [x] Txxx ... — commit abc1234 · cek: #/rute langkah 
 - [x] T101b Angka hasil contoh `kasus-berkas` tak tampil di teks, contoh dipakai ulang (BLJ-028; 20 pelajaran, tabel angka per pelajaran dicocokkan ke engine)
   Selesai (sebagian): a357c5e9 · cek: #/belajar/12-1-dzawil-arham: di bagian contoh tampil tabel faraidh (angka dari engine). Sisa → T101c.
 - [x] T101c Tabel angka contoh berkas munasakhat (11-x), taqdir (13-x, 14-1..4, 14-7) dan gharqa (14-5/14-6) di pelajaran, serta contoh yang dipakai ulang (12-1..12-4 satu berkas, 13-x satu berkas)
-  Selesai: d6bbe56b · cek: #/belajar/14-2-mafqud-ahli-waris: di bagian contoh tampil tabel kemungkinan (bagian pasti + Ditahan); 11-1 tabel mas'alah tiap mayit + jami'ah; 14-5 satu tabel per harta; 12-2 kalimat 'Contoh ini sama dengan pelajaran 12-1; …'. Pengantar dipakai ulang di 12-2/3/4, 13-2/3/4, 14-2, 14-7, 14-4 (bagian 'perhatikan' dibuat umum, tim konten boleh mempertajam). Belum: 14-6 [HNB] belum diberi tanda sumber sekunder (Lahim) di tabelnya.
+  Selesai: d6bbe56b · cek: #/belajar/14-2-mafqud-ahli-waris: di bagian contoh tampil tabel kemungkinan (bagian pasti + Ditahan); 11-1 tabel mas'alah tiap mayit + jami'ah; 14-5 satu tabel per harta; 12-2 kalimat 'Contoh ini sama dengan pelajaran 12-1; …'. Pengantar dipakai ulang di 12-2/3/4, 13-2/3/4, 14-2, 14-7, 14-4 (bagian 'perhatikan' dibuat umum, tim konten boleh mempertajam). Belum: 14-6 [HNB] belum diberi tanda sumber sekunder (Lahim) di tabelnya. Sisa 14-6 beres di T323.
   Keputusan 2026-12-23 sudah ada (docs/qa/perbaikan/keputusan-fikih-2026-12-23.md, status siap). Belum dikerjakan sesi ini (pekerjaan besar); tetap [!] sampai diambil agen tersendiri.
   Keputusan: hasil non-biasa tidak bisa memakai tabel faraidh biasa. Usul: tabel ringkas "Penerima · bagian akhir" (munasakhat: dari jami'ah; taqdir: bagian pasti + ditahan; gharqa: per keadaan). Setuju bentuk itu? Soal contoh dipakai ulang: perlu berkas kasus baru per pelajaran (konten oleh GPT), atau cukup diberi tahu "contoh yang sama dengan pelajaran X"?
 - [x] T102a Tabel pelajaran di HP (BLJ-034, BLJ-035)
@@ -1049,6 +1049,6 @@ Format baris selesai: `- [x] Txxx ... — commit abc1234 · cek: #/rute langkah 
 
 - [x] T320 Retensi arsip bukti persetujuan 5 tahun sejak diarsipkan — migrasi 20261221000011 + pgTAP 46 (lulus di DB lokal dalam transaksi yang dibatalkan; DB lokal belum di-migrate). Teks privasi.retensi_isi sudah menyebut 5 tahun. Sisa langkah pemilik: terapkan migrasi.
 - [o] T321 👤 Sebelum merge ke main, set tanggal berlaku versi 9 ke tanggal deploy: konstanta `TANGGAL_BERLAKU_KEBIJAKAN` di `apps/web/src/akun/persetujuan.ts:10` (kini '23 Desember 2026'); dipakai Privasi dan Syarat lewat `privasi.versi`/`syarat.versi`.
-- [~] T322 Warna hex CSS Latihan/Profil dari main dijadikan token (token.css), tampilan tidak berubah; turunkan batas `disiplinToken.test.ts`
-- [ ] T323 🧠 Tabel contoh 14-6 [HNB] diberi tanda sumber sekunder (sisa T101c)
+- [x] T322 Warna hex CSS Latihan/Profil dijadikan token (token.css), nilai sama persis; batas disiplinToken turun ke 216 CSS / 29 TS — commit 9164189a · cek: 390 px #/latihan, #/latihan/soal/H-17 tampak sama. Halaman Profil bertamu saja yang dicek di layar (isi Profil butuh masuk akun; kesetaraan dibuktikan dengan memekarkan var() kembali ke hex asal).
+- [x] T323 🧠 Tabel contoh 14-6 [HNB] diberi tanda sumber sekunder [R13-19] (kunci diksi lama hitung.madzhab_sumber_sekunder) — commit 7a67d4f0 · cek: #/belajar/14-6-gharqa-hanbali bagian contoh: baris 'sumber sekunder' di atas tabel
 
