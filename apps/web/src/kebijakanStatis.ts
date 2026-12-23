@@ -21,7 +21,7 @@ export function halamanKebijakanStatis(diksi: ReadonlyArray<{ kunci: string; id:
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${ambil('privasi.judul')}</title>
-<style>body{font:16px/1.6 system-ui,sans-serif;max-width:46rem;margin:0 auto;padding:1.5rem;color:#0a2326}h2{margin-top:2rem}</style>
+<style>body{font:16px/1.6 system-ui,sans-serif;max-width:46rem;margin:0 auto;padding:1.5rem}h2{margin-top:2rem}</style>
 </head>
 <body>
 <p><a href="${alamatAplikasi}">${lolos(String(sisipan.platform))}</a></p>
