@@ -14,6 +14,10 @@ export interface SumberAmin {
 }
 
 const PALSU = import.meta.env.VITE_AMIN_PALSU === '1';
+// Izin bisa berubah di luar panel (Pengaturan akun, atau server menolak karena dicabut di perangkat lain); panel yang sedang terbuka ikut tahu.
+const pendengarIzin = new Set<(setuju: boolean) => void>();
+export const kabarkanIzinKonteks = (setuju: boolean): void => pendengarIzin.forEach(dengar => dengar(setuju));
+
 // AMIN palsu dimuat lewat import dinamis di balik flag build, jadi tidak ikut terbundel di produksi.
 let aminPalsu: RepositoriAmin | null = null;
 
@@ -23,6 +27,7 @@ export function useSumberAmin(sesi: Sesi | null, repoAkun: RepoAkun | null): Sum
   useEffect(() => {
     if (PALSU && !palsu) void import('@waris/data/amin-palsu').then(modul => { aminPalsu ??= modul.buatAminPalsu(); setPalsu(aminPalsu); });
   }, [palsu]);
+  useEffect(() => { pendengarIzin.add(setIzin); return () => { pendengarIzin.delete(setIzin); }; }, []);
   const idPengguna = sesi?.userId;
   useEffect(() => {
     if (PALSU || !repoAkun || !idPengguna) { setIzin(false); return; }

@@ -1,16 +1,18 @@
 import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import type { Sesi } from '@waris/data';
+import { aminDinyalakan } from '../amin/saklar';
 import { ModalProfil } from './ModalProfil';
+import { VERSI_KEBIJAKAN_PRIVASI } from './persetujuan';
 import type { RepoAkun } from './sinkron';
 
 afterEach(cleanup);
 const sesi: Sesi = { userId: 'u1', email: 'a@b.id', nama: 'Nur', avatar: null };
-const buatRepo = () => {
+const buatRepo = (persetujuan: { jenis: string; setuju: boolean; versi: number }[] = []) => {
   const pengguna = {
     bacaProfil: async () => ({ namaTampilan: 'Nur', ikutPapanPeringkat: true, tampilkanAvatar: false, zonaWaktu: 'Asia/Jakarta' }),
     unduhDataSaya: vi.fn(async () => ({ profil: [{ nama_lengkap: 'Nur' }], kecakapan_pengguna: [{ dimensi: 'kaidah', status: 2 }] })),
-    hapusAkun: vi.fn(async () => {}), simpanProfil: vi.fn(async () => {}), aturPersetujuan: vi.fn(async () => {}),
+    hapusAkun: vi.fn(async () => {}), simpanProfil: vi.fn(async () => {}), aturPersetujuan: vi.fn(async () => {}), bacaPersetujuan: async () => persetujuan,
   };
   const repo = { pengguna, bagikan: { daftarMilikSaya: async () => [] }, akun: { keluar: async () => {} } } as unknown as RepoAkun;
   return { repo, pengguna };
@@ -34,6 +36,34 @@ describe('Pengaturan akun (regrup §9.3)', () => {
     await waitFor(() => expect(pengguna.unduhDataSaya).toHaveBeenCalled());
     await waitFor(() => expect(isiBlob).toContain('kecakapan_pengguna'));
     expect(isiBlob).toContain('nama_lengkap');
+  });
+
+  it('izin AMIN: bisa dicabut walau saklar AMIN mati; dicatat sebagai persetujuan ai_konteks saat Simpan', async () => {
+    expect(aminDinyalakan()).toBe(false);
+    const { repo, pengguna } = buatRepo([{ jenis: 'ai_konteks', setuju: true, versi: 9 }]);
+    const tersimpan = vi.fn();
+    render(<ModalProfil sesi={sesi} repo={repo} saatTutup={() => {}} saatTersimpan={tersimpan} />);
+    const centang = await screen.findByRole('checkbox', { name: /Izinkan AMIN/ }) as HTMLInputElement;
+    expect(centang.checked).toBe(true);
+    fireEvent.click(centang);
+    fireEvent.click(screen.getByRole('button', { name: 'Simpan' }));
+    await waitFor(() => expect(tersimpan).toHaveBeenCalled());
+    expect(pengguna.aturPersetujuan.mock.calls).toEqual([['ai_konteks', false, VERSI_KEBIJAKAN_PRIVASI]]);
+  });
+
+  it('izin AMIN: tidak tampil bila belum pernah diberikan; yang sudah dicabut tampil tanpa centang dan tidak dicatat ulang', async () => {
+    const belum = buatRepo();
+    const { unmount } = render(<ModalProfil sesi={sesi} repo={belum.repo} saatTutup={() => {}} saatTersimpan={() => {}} />);
+    await screen.findByRole('button', { name: /Unduh dataku/ });
+    expect(screen.queryByRole('checkbox', { name: /Izinkan AMIN/ })).toBeNull();
+    unmount();
+    const dicabut = buatRepo([{ jenis: 'ai_konteks', setuju: false, versi: 9 }]);
+    const tersimpan = vi.fn();
+    render(<ModalProfil sesi={sesi} repo={dicabut.repo} saatTutup={() => {}} saatTersimpan={tersimpan} />);
+    expect((await screen.findByRole('checkbox', { name: /Izinkan AMIN/ }) as HTMLInputElement).checked).toBe(false);
+    fireEvent.click(screen.getByRole('button', { name: 'Simpan' }));
+    await waitFor(() => expect(tersimpan).toHaveBeenCalled());
+    expect(dicabut.pengguna.aturPersetujuan).not.toHaveBeenCalled();
   });
 
   it('percakapan AMIN lama: tautan baca/hapus hanya muncul bila ada percakapan', async () => {

@@ -37774,6 +37774,20 @@
    "id": "{subjek}: sisa · {bil_ghair}",
    "ar": null,
    "versiTerbit": 873
+  },
+  {
+   "kunci": "amin.izin_akun",
+   "halaman": "amin",
+   "id": "Izinkan AMIN menerima pertanyaan dan isi halaman yang kulihat",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "amin.izin_akun_ket",
+   "halaman": "amin",
+   "id": "Dikirim ke penyedia AI di luar negeri. Hapus centang lalu Simpan untuk mencabut izin: AMIN berhenti menjawab dan tidak ada lagi yang dikirim.",
+   "ar": null,
+   "versiTerbit": 873
   }
  ]
 }

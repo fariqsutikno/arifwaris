@@ -220,6 +220,20 @@ describe('cadangan kata kunci AI saat pencarian KB lemah [tingkat C]', () => {
   });
 });
 
+describe('izin konteks dicabut (T327)', () => {
+  test('dibaca ulang tiap permintaan: sesudah dicabut tidak ada koin, penyedia, atau simpanan', async () => {
+    let berizin = true;
+    const palsu = buatGerbangPalsu({ keluaran: [ok()] });
+    palsu.gerbang.izinKonteks = async () => berizin;
+    const minta = () => jawab({ pertanyaan: 'Kenapa istri 1/8?', kartu: kartuHasil }, palsu.gerbang, mesin);
+    expect((await minta()).status).toBe(200);
+    const sebelum = structuredClone(palsu.catatan);
+    berizin = false;
+    expect(await minta()).toEqual({ status: 403, badan: { ok: false, galat: 'PERLU_PERSETUJUAN' } });
+    expect(palsu.catatan).toEqual(sebelum);
+  });
+});
+
 describe('saklar AMIN', () => {
   test.each([
     ['mati', { aminHidup: false }],

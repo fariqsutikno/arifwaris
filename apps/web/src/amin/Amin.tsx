@@ -21,7 +21,7 @@ import { denganSaranBelajar, pelajaranBerikutnya } from './saranBelajar';
 import { daftarPelajaran } from '../konten/sumber';
 import { bacaPelajaranSelesai } from '../progres';
 import { PintuAmin } from './PintuAmin';
-import { useSumberAmin } from './sumberAmin';
+import { kabarkanIzinKonteks, useSumberAmin } from './sumberAmin';
 
 interface Props {
   rute: Rute;
@@ -116,6 +116,7 @@ export function Amin({ rute, sesi, repoAkun, kasusTampil, soalHitungAktif, saatM
       return;
     }
     if (balasan.saldo !== undefined) setSaldo(balasan.saldo);
+    if (balasan.galat === 'PERLU_PERSETUJUAN') kabarkanIzinKonteks(false);   // dicabut di perangkat lain: panel meminta izin lagi
     const galat = balasan.galat === 'AMIN_MATI' ? 'GAGAL_AI' : balasan.galat === 'PERLU_PERSETUJUAN' ? 'IZIN_GAGAL' : balasan.galat;   // saklar dimatikan saat panel terbuka: tampil sebagai AMIN tak tersedia
     setPesan(daftar => [...daftar, { kunci: kunciBaru('g'), jenis: 'galat', galat, ...(balasan.terisiPada ? { terisiPada: balasan.terisiPada } : {}), ...(galat === 'KOIN_HABIS' && (balasan.saldo ?? 0) > 0 ? { batas: true } : {}) }]);
   }, [sumber.repo, sumber.izinKonteks, kutipan, kartu]);

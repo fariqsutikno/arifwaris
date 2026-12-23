@@ -4,6 +4,7 @@
 
 import { useEffect, useState } from 'react';
 import { GALAT_AKUN_PENULIS, type Profil, type Sesi } from '@waris/data';
+import { kabarkanIzinKonteks } from '../amin/sumberAmin';
 import { pushDidukung } from '../notifikasi/perangkat';
 import { tautanAmin, tautanPrivasi } from '../rute';
 import { t } from '../terjemah';
@@ -37,11 +38,16 @@ export function ModalProfil({ sesi, repo, saatTutup, saatTersimpan }: Props) {
   const [riwayatDiAkun, setRiwayatDiAkun] = useState(simpanRiwayatDiAkun);
   const [konfirmasiHapus, setKonfirmasiHapus] = useState(false);
   const [adaPercakapanAmin, setAdaPercakapanAmin] = useState(false);
+  // Null = belum pernah memberi izin, jadi tidak ada yang bisa dicabut (izin pertama diminta di panel AMIN). Tidak bergantung pada saklar AMIN.
+  const [izinAmin, setIzinAmin] = useState<{ awal: boolean; kini: boolean } | null>(null);
   const [editTerbuka, setEditTerbuka] = useState(false);
   const [galatAkun, setGalatAkun] = useState<'unduh' | 'hapus' | 'penulis' | null>(null);
   useEffect(() => {
     repo.pengguna.bacaProfil()
       .then(tersimpan => { setProfil(tersimpan ?? profilBawaan(sesi)); setIkutAwal(tersimpan?.ikutPapanPeringkat ?? false); })
+      .catch(() => setGalat('muat'));
+    repo.pengguna.bacaPersetujuan()
+      .then(daftar => { const izin = daftar.find(butir => butir.jenis === 'ai_konteks'); if (izin) setIzinAmin({ awal: izin.setuju, kini: izin.setuju }); })
       .catch(() => setGalat('muat'));
     repo.amin?.bacaDaftarPercakapanAmin().then(daftar => setAdaPercakapanAmin(daftar.length > 0), () => undefined);
   }, []);
@@ -53,6 +59,10 @@ export function ModalProfil({ sesi, repo, saatTutup, saatTersimpan }: Props) {
     try {
       // Pilihan ikut papan dicatat sebagai persetujuan (terekam, bisa ditarik); profil menyusul agar nama dan avatar tersimpan.
       if (profil.ikutPapanPeringkat !== ikutAwal) await repo.pengguna.aturPersetujuan('papan_peringkat', profil.ikutPapanPeringkat, VERSI_KEBIJAKAN_PRIVASI);
+      if (izinAmin && izinAmin.kini !== izinAmin.awal) {
+        await repo.pengguna.aturPersetujuan('ai_konteks', izinAmin.kini, VERSI_KEBIJAKAN_PRIVASI);
+        kabarkanIzinKonteks(izinAmin.kini);
+      }
       await repo.pengguna.simpanProfil({ ...profil, namaTampilan: nama });
       saatTersimpan({ ...profil, namaTampilan: nama });
     } catch {
@@ -112,6 +122,12 @@ export function ModalProfil({ sesi, repo, saatTutup, saatTersimpan }: Props) {
                   <input type="checkbox" checked={riwayatDiAkun} onChange={event => { aturSimpanRiwayatDiAkun(event.target.checked); setRiwayatDiAkun(event.target.checked); }} />
                   <span>{t('akun.simpan_riwayat_di_akun')}</span>
                 </label></section>
+              {izinAmin && <section className="pf-set"><h3>{t('amin.nama')}</h3>
+                <label className="isian-centang">
+                  <input type="checkbox" checked={izinAmin.kini} aria-describedby="ket-izin-amin" onChange={event => setIzinAmin({ ...izinAmin, kini: event.target.checked })} />
+                  <span>{t('amin.izin_akun')}</span>
+                </label>
+                <small id="ket-izin-amin" className="caption-isian">{t('amin.izin_akun_ket')}</small></section>}
               <section className="pf-set"><h3>{t('profil.set_zona')}</h3>
                 <label className="isian isian-kecil">
                   <select value={profil.zonaWaktu} aria-label={t('profil.set_zona')} onChange={event => ubah({ zonaWaktu: event.target.value })}>

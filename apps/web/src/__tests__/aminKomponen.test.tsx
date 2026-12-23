@@ -9,6 +9,7 @@ import { useTandaiLayarSoal } from '../amin/layarSoal';
 import { muatSaklarAmin } from '../amin/saklar';
 import { MenuSorot } from '../amin/MenuSorot';
 import { PanelAmin } from '../amin/PanelAmin';
+import { kabarkanIzinKonteks } from '../amin/sumberAmin';
 import { PercakapanAmin as HalamanPercakapan } from '../layar/PercakapanAmin';
 import { bacaRute } from '../rute';
 
@@ -110,6 +111,24 @@ describe('<Amin/> percakapan', () => {
     fireEvent.click(screen.getByRole('button', { name: /kirim/i }));
     expect(await screen.findByText('Ini jawabannya.')).toBeTruthy();
     expect(tanyaAmin).toHaveBeenCalledTimes(1);
+  });
+  it('izin dicabut di Pengaturan akun saat panel terbuka: panel meminta izin lagi dan pertanyaan tidak dikirim', async () => {
+    const tanyaAmin = vi.fn();
+    const { container } = render(aminDi('#/faq', { repoAkun: repoAkunDari(repoAmin({ tanyaAmin })) }));
+    await bukaPanelBerizin(container);
+    act(() => kabarkanIzinKonteks(false));
+    expect(screen.getByRole('button', { name: /saya setuju/i })).toBeTruthy();
+    fireEvent.change(screen.getByLabelText(/pertanyaan/i), { target: { value: 'apa itu waris' } });
+    fireEvent.click(screen.getByRole('button', { name: /kirim/i }));
+    expect(tanyaAmin).not.toHaveBeenCalled();
+  });
+  it('izin dicabut di perangkat lain (server PERLU_PERSETUJUAN): panel meminta izin lagi', async () => {
+    const tanyaAmin = vi.fn().mockResolvedValue({ ok: false, galat: 'PERLU_PERSETUJUAN' });
+    const { container } = render(aminDi('#/faq', { repoAkun: repoAkunDari(repoAmin({ tanyaAmin })) }));
+    await bukaPanelBerizin(container);
+    fireEvent.change(screen.getByLabelText(/pertanyaan/i), { target: { value: 'apa itu waris' } });
+    fireEvent.click(screen.getByRole('button', { name: /kirim/i }));
+    expect(await screen.findByRole('button', { name: /saya setuju/i })).toBeTruthy();
   });
   it('jawaban luar_cakupan membawa idPercakapan: pertanyaan berikutnya melanjutkan percakapan itu', async () => {
     const tanyaAmin = vi.fn()
