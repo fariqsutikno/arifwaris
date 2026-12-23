@@ -580,8 +580,9 @@ function barisNisabRadd(konteks: Konteks, satu: Langkah<'PERBANDINGAN_NISAB'>): 
   const kalimatNisab = satu.hubungan === 'habis'
     ? susun(konteks.penyusun, kunci('habis'), { sisa, ashl_radd: ashlRadd, hasil })
     : satu.hubungan === 'tawafuq'
-      ? susun(konteks.penyusun, kunci('tawafuq'), { sisa, ashl_radd: ashlRadd, fpb, tawafuq: istilahUmum(konteks, 'tawafuq'), pengali: ashlRadd / fpb, hasil })
-      : susun(konteks.penyusun, kunci('tabayun'), { sisa, ashl_radd: ashlRadd, tabayun: istilahUmum(konteks, 'tabayun'), hasil });
+      // HSL-012: nisab arba' tidak dinamai di tahap radd; tahap ini sudah memuat istilah lain (maks. satu istilah baru per tahap).
+      ? susun(konteks.penyusun, kunci('tawafuq'), { sisa, ashl_radd: ashlRadd, fpb, pengali: ashlRadd / fpb, hasil })
+      : susun(konteks.penyusun, kunci('tabayun'), { sisa, ashl_radd: ashlRadd, hasil });
   return { ...buatBaris(kalimatNisab, satu.refs), jenis: 'logika', papan: kalimatNisab };
 }
 
@@ -661,11 +662,17 @@ function barisTashih(konteks: Konteks, daftarInkisar: Inkisar[], tashih: Langkah
       daftarBaris.push(denganHitungan(langkah(konteks, 'hitung', 'tashih.rata.pas', { siapa, saham, ruus, satuan }, { saham, ruus, hasil_bagi: saham / ruus }, satu.refs), siapa, `${saham} ÷ ${ruus} = ${saham / ruus}`));
       continue;
     }
-    const sisipan = { saham, ruus, satuan, hasil_bagi: saham / ruus, sisa: saham % ruus };
-    const papan = { saham, ruus, hasil_bagi: saham / ruus, sisa: saham % ruus, hubungan: istilahUmum(konteks, satu.hubungan === 'tawafuq' ? 'tawafuq' : 'tabayun') };
+    // HSL-012: satu istilah baru per tahap, urutan KB 10.3 [R10-2]: inkisar, lalu juz'us sahm, lalu tashih.
+    const inkisar = istilahUmum(konteks, 'inkisar');
+    const sisipan = { saham, ruus, satuan, hasil_bagi: saham / ruus, sisa: saham % ruus, inkisar };
+    const papan = { saham, ruus, hasil_bagi: saham / ruus, sisa: saham % ruus, inkisar };
     daftarBaris.push(banyak
       ? langkah(konteks, 'keluarga', ['tashih.tidak_habis_kelompok.narasi', 'tashih.tidak_habis.papan'], { siapa, ...sisipan }, papan, satu.refs)
       : langkah(konteks, 'keluarga', 'tashih.tidak_habis', sisipan, papan, satu.refs));
+    const juzSahm = { saham, ruus, hasil: satu.hasil, juz_sahm: istilahUmum(konteks, 'juz-as-sahm') };
+    daftarBaris.push(denganHitungan(banyak
+      ? langkah(konteks, 'logika', ['tashih.juz_sahm_kelompok.narasi', 'tashih.juz_sahm.papan'], { siapa, ...juzSahm }, juzSahm, ['R10-2'])
+      : langkah(konteks, 'logika', 'tashih.juz_sahm', juzSahm, juzSahm, ['R10-2']), siapa, `${ruus} ÷ ${satu.fpb} = ${satu.hasil}`));
   }
 
   const simpanan = daftarInkisar.filter(satu => satu.hubungan !== 'habis');
@@ -679,7 +686,7 @@ function barisTashih(konteks: Konteks, daftarInkisar: Inkisar[], tashih: Langkah
     }
   }
   // HSL-182: gambar kotak berganti ke potongan baru mulai di langkah ini; sebelumnya kotak masih utuh.
-  daftarBaris.push({ ...denganHitungan(langkah(konteks, 'logika', 'tashih.potong', { pengali, dasar: tashih.dasar, hasil: tashih.hasil },
+  daftarBaris.push({ ...denganHitungan(langkah(konteks, 'logika', 'tashih.potong', { pengali, dasar: tashih.dasar, hasil: tashih.hasil, tashih: istilahUmum(konteks, 'tashih') },
     { pengali, dasar: tashih.dasar, hasil: tashih.hasil, tashih: istilahUmum(konteks, 'tashih') }, tashih.refs), labelHitung(konteks, 'tashih'), `${tashih.dasar} × ${pengali} = ${tashih.hasil}`), kotakBaru: true });
   for (const { satu, siapa } of kelompok) {
     const potongKelompok = satu.a * pengali;

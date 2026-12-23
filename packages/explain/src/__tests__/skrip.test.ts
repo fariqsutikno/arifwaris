@@ -57,7 +57,7 @@ describe('skrip belajar kasus biasa', () => {
     expect(jenisDari(langkahDari(case01, 'bagian'))).toEqual(['dasar', 'dasar', 'keluarga', 'keluarga', 'jembatan']);
     expect(jenisDari(langkahDari(case01, 'ashl'))).toEqual(['logika', 'hitung', 'hitung', 'hitung']);
     expect(jenisDari(langkahDari(case01, 'penyesuaian'))).toEqual(['tanya', 'hitung']);
-    expect(jenisDari(langkahDari(case01, 'tashih'))).toEqual(['tanya', 'keluarga', 'keluarga', 'logika', 'logika', 'logika', 'hitung', 'hitung', 'jembatan']);
+    expect(jenisDari(langkahDari(case01, 'tashih'))).toEqual(['tanya', 'keluarga', 'keluarga', 'logika', 'logika', 'logika', 'logika', 'hitung', 'hitung', 'jembatan']);
     expect(jenisDari(langkahDari(case01, 'hasil'))).toEqual(['hitung', 'hitung', 'hitung', 'ringkas']);
   });
 

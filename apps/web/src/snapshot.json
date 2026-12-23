@@ -25374,21 +25374,21 @@
   {
    "kunci": "narasi.langkah.tashih.tidak_habis.narasi",
    "halaman": "narasi",
-   "id": "{saham} kotak dibagi {ruus} {satuan}: hasilnya {hasil_bagi}, dan {sisa} kotak tidak terbagi. Padahal tiap orang harus dapat potongan utuh.",
+   "id": "{saham} kotak dibagi {ruus} {satuan}: hasilnya {hasil_bagi}, dan {sisa} kotak tidak terbagi. Padahal tiap orang harus dapat potongan utuh. Keadaan ini disebut {inkisar}.",
    "ar": null,
    "versiTerbit": 873
   },
   {
    "kunci": "narasi.langkah.tashih.tidak_habis.papan",
    "halaman": "narasi",
-   "id": "{saham} ÷ {ruus} = {hasil_bagi}, sisa {sisa} · {hubungan}",
+   "id": "{saham} ÷ {ruus} = {hasil_bagi}, sisa {sisa} · {inkisar}",
    "ar": null,
    "versiTerbit": 873
   },
   {
    "kunci": "narasi.langkah.tashih.potong.narasi",
    "halaman": "narasi",
-   "id": "Jalan keluarnya: setiap kotak dipotong menjadi {pengali} potong kecil. Semua kotak ikut dipotong, bukan hanya kotak yang tidak habis dibagi. Kalau hanya satu kotak dipotong, ukuran potongnya tidak sama dengan kotak lain. Sekarang ada {dasar} × {pengali} = {hasil} potong.",
+   "id": "Jalan keluarnya: setiap kotak dipotong menjadi {pengali} potong kecil. Semua kotak ikut dipotong, bukan hanya kotak yang tidak habis dibagi. Kalau hanya satu kotak dipotong, ukuran potongnya tidak sama dengan kotak lain. Sekarang ada {dasar} × {pengali} = {hasil} potong. Langkah ini disebut {tashih}.",
    "ar": null,
    "versiTerbit": 873
   },
@@ -25892,14 +25892,14 @@
   {
    "kunci": "narasi.langkah.radd.nisab.tawafuq.narasi",
    "halaman": "narasi",
-   "id": "Tapi {sisa} kotak tidak habis dibagi {ashl_radd} bagian, walau keduanya sama-sama bisa dibagi {fpb} ({tawafuq}). Jadi semua kotak dipotong {pengali}: harta menjadi {hasil} potong.",
+   "id": "Tapi {sisa} kotak tidak habis dibagi {ashl_radd} bagian, walau keduanya sama-sama bisa dibagi {fpb}. Jadi semua kotak dipotong {pengali}: harta menjadi {hasil} potong.",
    "ar": null,
    "versiTerbit": 873
   },
   {
    "kunci": "narasi.langkah.radd.nisab.tabayun.narasi",
    "halaman": "narasi",
-   "id": "Tapi {sisa} kotak tidak habis dibagi {ashl_radd} bagian, dan keduanya tidak punya faktor bersama ({tabayun}). Jadi semua kotak dipotong {ashl_radd}: harta menjadi {hasil} potong.",
+   "id": "Tapi {sisa} kotak tidak habis dibagi {ashl_radd} bagian, dan keduanya tidak punya faktor bersama. Jadi semua kotak dipotong {ashl_radd}: harta menjadi {hasil} potong.",
    "ar": null,
    "versiTerbit": 873
   },
@@ -26130,7 +26130,7 @@
   {
    "kunci": "narasi.langkah.tashih.tidak_habis_kelompok.narasi",
    "halaman": "narasi",
-   "id": "{siapa}: {saham} kotak dibagi {ruus} {satuan}, hasilnya {hasil_bagi}, dan {sisa} kotak tidak terbagi. Padahal tiap orang harus dapat potongan utuh.",
+   "id": "{siapa}: {saham} kotak dibagi {ruus} {satuan}, hasilnya {hasil_bagi}, dan {sisa} kotak tidak terbagi. Padahal tiap orang harus dapat potongan utuh. Keadaan ini disebut {inkisar}.",
    "ar": null,
    "versiTerbit": 873
   },
@@ -37534,6 +37534,27 @@
    "kunci": "hitung.kanvas.ubah_di_lanjutan",
    "halaman": "hitung",
    "id": "Ubah di pertanyaan lanjutan",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "narasi.langkah.tashih.juz_sahm.narasi",
+   "halaman": "narasi",
+   "id": "Kita cari pengali terkecil supaya bisa dibagi rata: {ruus} ÷ FPB({saham}, {ruus}) = {hasil}. Angka pengali ini disebut {juz_sahm}.",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "narasi.langkah.tashih.juz_sahm_kelompok.narasi",
+   "halaman": "narasi",
+   "id": "{siapa}: pengali terkecil supaya bisa dibagi rata adalah {ruus} ÷ FPB({saham}, {ruus}) = {hasil}. Angka pengali ini disebut {juz_sahm}.",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "narasi.langkah.tashih.juz_sahm.papan",
+   "halaman": "narasi",
+   "id": "{ruus} ÷ FPB({saham}, {ruus}) = {hasil} · {juz_sahm}",
    "ar": null,
    "versiTerbit": 873
   }
