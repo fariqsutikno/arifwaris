@@ -13,6 +13,7 @@ import { VERSI_KEBIJAKAN_PRIVASI } from './persetujuan';
 import { aturSimpanRiwayatDiAkun, simpanRiwayatDiAkun } from './antrean';
 import { keluarDanBersihkan } from './sinkron';
 import { DaftarTautanDibagikan } from './TautanDibagikanSaya';
+import { DaftarPerangkat } from './PerangkatSaya';
 import { DialogEditProfil } from './DialogEditProfil';
 import { Ikon } from '../ui/Ikon';
 import type { RepoAkun } from './sinkron';
@@ -118,6 +119,7 @@ export function ModalProfil({ sesi, repo, saatTutup, saatTersimpan }: Props) {
                 </label></section>
               {galat === 'simpan' && <p role="alert" className="peringatan-isian">{t('akun.profil_gagal_disimpan')}</p>}
               <section className="pf-set"><h3>{t('profil.set_tautan')}</h3><DaftarTautanDibagikan repo={repo.bagikan} /></section>
+              <DaftarPerangkat repo={repo.pengguna} />
               <section className="pf-set"><h3>{t('profil.set_data')}</h3>
                 <ul className="pf-baris-atur">
                   <li><button type="button" onClick={() => void unduhData()}><span><b>{t('akun.unduh_dataku')}</b><small>{t('profil.set_unduh_ket')}</small></span><Ikon nama="kanan" ukuran={16} /></button></li>

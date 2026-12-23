@@ -37557,6 +37557,76 @@
    "id": "{ruus} ÷ FPB({saham}, {ruus}) = {hasil} · {juz_sahm}",
    "ar": null,
    "versiTerbit": 873
+  },
+  {
+   "kunci": "profil.perangkat_judul",
+   "halaman": "profil",
+   "id": "Perangkat yang sedang masuk",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "profil.perangkat_ini",
+   "halaman": "profil",
+   "id": "Perangkat ini",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "profil.perangkat_aktif",
+   "halaman": "profil",
+   "id": "Aktif {waktu}",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "profil.perangkat_nama",
+   "halaman": "profil",
+   "id": "{peramban} di {sistem}",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "profil.perangkat_tak_dikenal",
+   "halaman": "profil",
+   "id": "Perangkat tak dikenal",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "profil.perangkat_keluarkan",
+   "halaman": "profil",
+   "id": "Keluarkan",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "profil.perangkat_keluarkan_lain",
+   "halaman": "profil",
+   "id": "Keluarkan semua perangkat lain",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "profil.perangkat_konfirmasi",
+   "halaman": "profil",
+   "id": "{nama} akan keluar dari akunmu.",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "profil.perangkat_konfirmasi_lain",
+   "halaman": "profil",
+   "id": "Semua perangkat selain yang ini akan keluar dari akunmu.",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "profil.perangkat_gagal",
+   "halaman": "profil",
+   "id": "Gagal mengeluarkan perangkat. Coba lagi.",
+   "ar": null,
+   "versiTerbit": 873
   }
  ]
 }
