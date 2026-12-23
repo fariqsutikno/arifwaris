@@ -12,5 +12,5 @@ it('kasus lengkap dengan orang hilang (hasil taqdir) tidak membuat Awal Hitung c
   expect(jalankan(baca.kasus).jenis).toBe('taqdir');
   expect(ringkasKasus(baca.kasus).lengkap).toBe(true);
   const { container } = render(<HeroLab kasusTerakhir={baca.kasus} saatLanjut={() => {}} />);
-  expect(container.querySelector('.panel-lab')).toBeTruthy();
+  expect(container.querySelector('.lab-lanjut')).toBeTruthy();
 });

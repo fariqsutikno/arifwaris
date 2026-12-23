@@ -1,5 +1,5 @@
-// "Kasusmu": semua kasus pengguna dalam satu daftar (kasusmu.ts). Di Awal Lab (ringkas) hanya beberapa yang terbaru,
-// berkas yang saling menumpuk miring dalam satu baris yang bisa digulir, dengan tautan ke halaman penuh. Di halaman penuh:
+// "Kasusmu": semua kasus pengguna dalam satu daftar (kasusmu.ts). Di Awal Lab (ringkas) hanya beberapa yang terbaru
+// sebagai baris, dengan tautan ke halaman penuh. Di halaman penuh:
 // kisi berkas, penyaring Semua/Tersimpan/Sementara (hanya bila dua jenis ada), kolom cari bila banyak, dan hapus semua sementara.
 
 import { useState } from 'react';
@@ -7,7 +7,7 @@ import type { RepositoriBagikan } from '@waris/data';
 import { BATAS_TAMPIL_CARI, cariEntri } from '../../lab';
 import type { Kasus } from '../../kasus';
 import { bacaKasusKu, hapusSemuaSementara, pulihkanKasus, type CadanganKasus } from '../../kasusmu';
-import { HARI_SIMPAN, jumlahRiwayatTakTerbaca, type EntriRiwayat } from '../../riwayat';
+import { jumlahRiwayatTakTerbaca, type EntriRiwayat } from '../../riwayat';
 import { jumlahTersimpanTakTerbaca } from '../../tersimpan';
 import { TAUTAN_KALKULATOR, tautanRiwayat } from '../../rute';
 import { DialogKonfirmasi } from '../../ui/Dialog';
@@ -40,19 +40,19 @@ export function DaftarKasus({ kasusSekarang, saatBuka, ringkas = false, bagikan 
   const hasilCari = cariEntri(terpilih, kata);
   const dipangkas = !ringkas && !semuaTampil && !kata && hasilCari.length > JUMLAH_AWAL_PENUH;
   const tampil = ringkas ? daftar.slice(0, JUMLAH_RINGKAS) : dipangkas ? hasilCari.slice(0, JUMLAH_AWAL_PENUH) : hasilCari;
-  const berkas = tampil.map((kasus, urutan) => (
-    <li key={kasus.id} className={kasus.tersimpan ? 'lab-berkas tersimpan' : 'lab-berkas'} style={{ ['--urut' as string]: urutan }}>
-      <BerkasKasus kasus={kasus} kasusSekarang={kasusSekarang} saatBuka={saatBuka} saatBerubah={segarkan} saatDihapus={sesudahDihapus} bagikan={bagikan} />
+  const berkas = tampil.map(kasus => (
+    <li key={kasus.id} className={ringkas ? undefined : 'lab-berkas'}>
+      <BerkasKasus kasus={kasus} kasusSekarang={kasusSekarang} baris={ringkas} saatBuka={saatBuka} saatBerubah={segarkan} saatDihapus={sesudahDihapus} bagikan={bagikan} />
     </li>
   ));
 
   return (
     <section className="bagian-lab" aria-labelledby={ringkas ? 'judul-kasusmu' : undefined}>
       {ringkas && (
-        <>
+        <div className="lab-kepala">
           <h2 id="judul-kasusmu" className="judul-bagian">{t('hitung.lab_kasusmu')}</h2>
-          <p className="keterangan">{t('hitung.lab_kasusmu_ket', { hari: angka(String(HARI_SIMPAN)) })}</p>
-        </>
+          {daftar.length > 0 && <a className="tautan-aksi" href={tautanRiwayat()}>{t('hitung.lab_lihat_semua')}</a>}
+        </div>
       )}
       {!ringkas && daftar.length > 0 && (
         <div className="lab-alat">
@@ -79,9 +79,8 @@ export function DaftarKasus({ kasusSekarang, saatBuka, ringkas = false, bagikan 
         <p className="keterangan">{t('hitung.lab_tidak_ketemu')} <button type="button" className="tautan-aksi" onClick={() => { setKata(''); setSaring('semua'); }}>{t('hitung.lab_tampilkan_semua')}</button></p>
       )}
       {!ringkas && takTerbaca > 0 && <p className="keterangan" role="note">{t('hitung.kasusmu_versi_lain', { jumlah: angka(String(takTerbaca)) })}</p>}
-      {berkas.length > 0 && <ul className={ringkas ? 'daftar-polos lab-rak-daftar' : 'daftar-polos lab-berkas-grid'}>{berkas}</ul>}
+      {berkas.length > 0 && <ul className={ringkas ? 'daftar-polos lab-lembar' : 'daftar-polos lab-berkas-grid'}>{berkas}</ul>}
       {dipangkas && <button type="button" className="tautan-aksi" onClick={() => setSemuaTampil(true)}>{t('hitung.kasusmu_tampilkan_lebih')}</button>}
-      {ringkas && daftar.length > JUMLAH_RINGKAS && <a className="tautan-cari" href={tautanRiwayat()}>{t('hitung.lab_lihat_semua', { jumlah: angka(String(daftar.length)) })}</a>}
       {hapusSemua && (
         <DialogKonfirmasi judul={t('hitung.lab_hapus_semua_sementara_judul')} labelLanjut={t('umum.hapus_semua')} saatBatal={() => setHapusSemua(false)}
           saatLanjut={() => { hapusSemuaSementara(); setHapusSemua(false); setSaring('semua'); segarkan(); }}>
