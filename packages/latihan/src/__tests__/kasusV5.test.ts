@@ -34,6 +34,8 @@ describe('berkas lama', () => {
     const kasus = baca(kasusLama({ urutanWafat: [] }));
     expect(kasus.penyebabWafat).toEqual({ PW: ['BADU'] });
     expect(kasus.penyebabDipindah).toBeUndefined();
+    // Spec 5.3: wafat bersamaan juga berarti lebih dari satu almarhum, walau tidak ada yang wafat sesudahnya.
+    expect(baca(CONTOH_LAMA[3])).toMatchObject({ urutanWafat: [], gharqa: { anggota: ['PW', 'DEDI'] }, penyebabDipindah: true });
   });
 
   test.each([1, 2, 3, 4] as const)('contoh versi %i dibuka, disimpan, dibuka lagi: sama', versi => {
@@ -62,6 +64,11 @@ describe('wafat bersamaan', () => {
     // KB 16 MG5: tanpa wafatSesudahnya, DC masih tercatat menerima dari harta C.
     expect(jalankan(baca(keJson(kasusMG5())))).toMatchObject({ jenis: 'gharqa', hasil: { status: 'OK',
       harta: [{ jamiah: 8n, saham: { WB: 1n, SB: 7n } }, { jamiah: 24n, saham: { WC: 7n, SB: 17n } }] } });
+  });
+
+  test('gharqa dengan anak yang dikandung sesudah wafat tidak dihitung diam-diam', () => {
+    const kasus = { ...kasusMG5(), dikandungSetelahWafat: { SB: 'B' } };
+    expect(jalankan(kasus)).toMatchObject({ jenis: 'gharqa', hasil: { status: 'TIDAK_DIDUKUNG', refs: ['R13-1'] } });
   });
 
   test.each([

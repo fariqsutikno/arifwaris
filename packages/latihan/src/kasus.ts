@@ -194,7 +194,7 @@ export function rapikanKeadaan(kasus: Kasus): Kasus {
 
   const penyebabWafat = Object.entries(kasus.penyebabWafat ?? {}).filter(([mayit]) => ada(mayit))
     .map(([mayit, penyebab]) => [mayit, penyebab.filter(ada)] as const).filter(([, penyebab]) => penyebab.length);
-  const penyebabDipindah = penyebabWafat.length && urutanWafat.length ? kasus.penyebabDipindah : undefined;
+  const penyebabDipindah = penyebabWafat.length && (urutanWafat.length || gharqa) ? kasus.penyebabDipindah : undefined;
   // Nilai yang berupa id orang saja tak bisa dibedakan dari pilihan biasa ('lain', 'ya'); hanya rujukan `jenis:idOrang` yang diperiksa.
   const orangDisebut = (rujukan: string) => rujukan.split(':').slice(1);
   const jawaban = Object.entries(kasus.jawaban ?? {}).filter(([id, nilai]) => [...orangDisebut(id), ...orangDisebut(nilai)].every(ada));

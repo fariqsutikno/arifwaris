@@ -45,11 +45,12 @@ const adaJanin = (kasus: Kasus): boolean => Object.values(kasus.graf.orang).some
 export function jalankan(kasus: Kasus, versiEngine: string = VERSI_ENGINE_TIDAK_DIKETAHUI): HasilTampil {
   try {
     const dasar = keInputEngine(kasus, versiEngine);
-    const lanjutan = { urutanWafat: kasus.urutanWafat, ...(kasus.dikandungSetelahWafat ? { dikandungSetelahWafat: kasus.dikandungSetelahWafat } : {}) };
+    const kandungan = kasus.dikandungSetelahWafat ? { dikandungSetelahWafat: kasus.dikandungSetelahWafat } : {};
+    const lanjutan = { urutanWafat: kasus.urutanWafat, ...kandungan };
     if (kasus.gharqa) {
       const { anggota, keadaan, tirkah } = kasus.gharqa;
       return { jenis: 'gharqa', hasil: hitungGharqa({
-        dasar, anggota, keadaan, wafatSesudahnya: kasus.urutanWafat, tirkah: { ...tirkah, [kasus.graf.idPewaris]: kasus.tirkah },
+        dasar, anggota, keadaan, wafatSesudahnya: kasus.urutanWafat, ...kandungan, tirkah: { ...tirkah, [kasus.graf.idPewaris]: kasus.tirkah },
       }) };
     }
     if (adaBelumPasti(kasus)) {

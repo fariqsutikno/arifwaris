@@ -406,6 +406,8 @@ export interface InputGharqa {
    * anggota diteruskan seperti munasakhat (bab 12). Kosong = tidak ada.
    */
   wafatSesudahnya?: KejadianWafat[];
+  /** Anak → almarhum yang wafat sebelum anak itu dikandung [R13-1]. Belum didukung di sini: bila terisi, hasilnya TIDAK_DIDUKUNG. */
+  dikandungSetelahWafat?: Record<IdOrang, IdOrang>;
   /** Tirkah masing-masing anggota; tanpa entri → 0. */
   tirkah?: Record<IdOrang, InputTirkah>;
 }

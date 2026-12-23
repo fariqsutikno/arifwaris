@@ -23,7 +23,7 @@ export function hitungGharqa(input: InputGharqa): HasilGharqa {
   const { ruleset } = input.dasar;
 
   const metode = metodeGharqa(ruleset, input.keadaan);
-  const tidakDidukung = periksaWafatSesudahnya(input, metode);
+  const tidakDidukung = periksaWafatSesudahnya(input, metode) ?? periksaKandungan(input);
   if (tidakDidukung) return tidakDidukung;
   if (metode.metode === 'tilad') return tilad(input);
   if (metode.metode === 'skenario') return skenarioUrutan(input);
@@ -53,6 +53,13 @@ function periksaWafatSesudahnya(input: InputGharqa, { metode }: MetodeGharqa): G
       alasan: 'Wafat bersamaan lalu ada yang wafat sesudahnya belum didukung bila ada janin, orang hilang, atau khuntsa.' };
   }
   return undefined;
+}
+
+/** Tanpa ini anak yang belum dikandung saat seorang almarhum wafat ikut mewarisinya. */
+function periksaKandungan(input: InputGharqa): Gagal | undefined {
+  if (Object.keys(input.dikandungSetelahWafat ?? {}).length === 0) return undefined;
+  return { status: 'TIDAK_DIDUKUNG', refs: ['R13-1'],
+    alasan: 'Wafat bersamaan belum didukung bila ada anak yang baru dikandung sesudah salah satu almarhum wafat.' };
 }
 
 // ─── Tidak saling mewarisi ────────────────────────────────────────────────────

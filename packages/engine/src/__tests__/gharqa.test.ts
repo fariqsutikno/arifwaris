@@ -224,6 +224,14 @@ describe('Gharqa lalu ada yang wafat sesudahnya [R12-6]', () => {
     }
   });
 
+  test('dikandung sesudah wafatnya seorang almarhum → TIDAK_DIDUKUNG, bukan dihitung diam-diam [R13-1]', () => {
+    for (const wafatSesudahnya of [[], ['DC']]) {
+      expect(gharqaBC({ wafatSesudahnya, dikandungSetelahWafat: { SB: 'B' } }))
+        .toMatchObject({ status: 'TIDAK_DIDUKUNG', refs: ['R13-1'], alasan: expect.stringContaining('dikandung') });
+      expect(gharqaBC({ wafatSesudahnya, dikandungSetelahWafat: {} })).toEqual(gharqaBC({ wafatSesudahnya }));
+    }
+  });
+
   test('[HNB] tilad dengan wafat sesudahnya → TIDAK_DIDUKUNG', () => {
     const dasar = { ...input(grafBC), ruleset: 'hanbali' as const };
     expect(gharqaBC({ dasar, keadaan: 'tidakDiketahui' }).status).toBe('OK');
