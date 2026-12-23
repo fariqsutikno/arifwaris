@@ -94,6 +94,7 @@ tingkat: menengah
 tanya: Dari ashl 6, suami 3 dan ibu 1; dua saham tersisa untuk tiga saudara. Mengapa penyebut menjadi 18?
 - Karena saudara kandung dihitung dua kali | Belum tepat. Setiap saudara satu kepala ([[#3]]).
 - Karena terjadi 'aul | Belum tepat. Jumlah saham sama dengan ashl, tidak melebihi ([[#3]]).
+- Karena saham dikali 3 supaya ibu mendapat 1/3 | Belum tepat. Bagian ibu tetap 1/6; pengali 3 untuk membulatkan saham tiga saudara.
 * Karena 2 saham tidak habis dibagi 3, maka ditashih dengan pengali 3 | Tepat. Suami 9, ibu 3, tiga saudara 2 masing-masing.
 pembahasan: Tashih menjadikan saham tiap saudara bulat tanpa mengubah perbandingan.
 rujukan: R07-2
@@ -168,6 +169,7 @@ kode: K-9.2-1
 tingkat: menengah
 tanya: Pada musyarrakah Syafi'i, bagaimana saudara kandung dan seibu berbagi sepertiga?
 - Semua saudara kandung selalu gugur | Belum tepat. Posisi Syafi'i menerapkan penggabungan pada pola ini ([[#2]]).
+- Saudara seibu mengambil 1/3, saudara kandung mengambil sisanya | Belum tepat. Tidak ada sisa setelah suami, ibu, dan saudara seibu; karena itulah tasyrik dipakai.
 * Sama rata per orang | Tepat. Hubungan ibu yang sama menjadi dasar tasyrik.
 - Laki-laki dua kali perempuan | Belum tepat. Itu bukan rasio tasyrik ([[#3]]).
 pembahasan: Pembagian rata berlaku kepada saudara kandung yang ikut dan saudara seibu.
@@ -181,6 +183,7 @@ tanya: Saudara laki-laki kandung diganti saudara sebapak, unsur lain tetap. Apa 
 * Saudara sebapak tidak mendapat bagian | Tepat. Ia tidak berkongsi ibu dan tidak ada sisa.
 - Ia ikut tasyrik seperti saudara kandung | Belum tepat. Syarat hubungan ibu tidak terpenuhi ([[#4]]).
 - Ia mendapat 1/6 tambahan | Belum tepat. Tidak ada fardh tersebut baginya ([[#4]]).
+- Saudara sebapak berbagi rata dengan saudara seibu karena sama-sama saudara | Belum tepat. Tasyrik bersandar pada hubungan ibu yang sama; saudara sebapak tidak memilikinya.
 pembahasan: Tasyrik tidak diperluas kepada saudara sebapak.
 rujukan: R07-3
 ```
@@ -192,6 +195,7 @@ tanya: Temanmu berkata, "Karena Hanafi dan Hanbali tidak menerapkan tasyrik. Jad
 - Benar, semua madzhab sama | Belum tepat. Syafi'i dan Maliki menerapkan tasyrik ([[#3]]).
 - Keliru: saudara kandung mendapat sisa 1/6 | Belum tepat. Pembagiannya sama rata dalam sepertiga ([[#3]]).
 * Keliru: Syafi'i menerapkan tasyrik, sehingga saudara kandung ikut sepertiga | Tepat. Pendapat tanpa tasyrik hanya pembanding ([[#3]]).
+- Keliru: Syafi'i memberi saudara kandung dua kali saudara seibu | Belum tepat. Dalam tasyrik semuanya dianggap saudara seibu dan berbagi rata.
 pembahasan: Dalam posisi Syafi'i, saudara kandung digabung dengan saudara seibu dan berbagi sepertiga sama rata.
 rujukan: R07-2
 ```

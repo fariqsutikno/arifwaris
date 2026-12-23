@@ -119,6 +119,7 @@ tanya: Istri, ayah, ibu. Berapa bagian ayah dari seluruh harta?
 - 1/3 | Belum. Itu bagian ayah bila pasangannya suami ([[#2]]).
 * 1/2 | Benar. Istri 1/4, ibu sepertiga sisa = 1/4, ayah sisanya 1/2.
 - 1/4 | Belum. Itu bagian istri dan ibu ([[#2]]).
+- 5/12 | Belum. Itu bila ibu mendapat 1/3 penuh; pada 'umariyyatain ibu sepertiga sisa, sehingga ayah 1/2.
 pembahasan: Setelah istri 1/4 dan ibu 1/4, sisa seluruhnya milik ayah, yaitu 1/2.
 rujukan: R07-1
 ```
@@ -165,6 +166,7 @@ tanya: Suami, ayah, dan ibu saja. Berapa bagian ibu dari seluruh harta?
 * 1/6 | Tepat. Sepertiga dari sisa setengah adalah seperenam.
 - 1/4 | Belum tepat. Itu bagian ibu pada susunan dengan istri ([[#2]]).
 - 1/3 | Belum tepat. Pada umariyyatain ibu mendapat sepertiga sisa ([[#2]]).
+- 1/2 | Belum tepat. 1/2 adalah bagian suami; ibu mendapat sepertiga dari sisa setengah.
 pembahasan: Bagian pasangan diambil dahulu, kemudian ibu mendapat sepertiga sisa.
 rujukan: R07-1
 ```
@@ -175,6 +177,7 @@ tingkat: menengah
 tanya: Suami, ibu, dan kakek. Apakah ibu tetap mendapat sepertiga sisa?
 - Ibu gugur oleh kakek | Belum tepat. Kakek tidak menggugurkan ibu ([[#3]]).
 - Ya, kakek selalu sama dengan ayah | Belum tepat. Ada batas khusus pada bagian ibu ([[#3]]).
+- Tidak, ibu mendapat 1/6 karena ada kakek | Belum tepat. Kakek tidak menurunkan ibu ke 1/6; yang menurunkan ialah keturunan atau dua saudara.
 * Tidak, ibu mendapat 1/3 penuh | Tepat. Kaidah umariyyatain tidak diperluas kepada kakek.
 pembahasan: Susunan dengan kakek harus dibedakan dari pasangan, ayah, dan ibu.
 rujukan: R07-1
@@ -187,6 +190,7 @@ tanya: Temanmu berkata, "Pada susunan suami, ibu, dan kakek, ibu pasti sepertiga
 * Keliru: kaidah sepertiga sisa hanya untuk pasangan, ayah, dan ibu; dengan kakek ibu mendapat 1/3 penuh | Tepat. Susunan menentukan dasar bagian ibu ([[#3]]).
 - Keliru: ibu gugur oleh kakek | Belum tepat. Kakek tidak menggugurkan ibu ([[#3]]).
 - Benar, kakek selalu sama dengan ayah | Belum tepat. Ada batas khusus pada bagian ibu ([[#3]]).
+- Keliru: dengan kakek ibu mendapat 1/6 | Belum tepat. Kakek tidak menurunkan ibu; ibu mendapat 1/3 penuh.
 pembahasan: Dengan kakek ibu mendapat 1/3 seluruh harta (2 dari 6), suami 3, kakek 1.
 rujukan: R07-1
 ```
