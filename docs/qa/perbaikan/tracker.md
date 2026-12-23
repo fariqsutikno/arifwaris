@@ -859,11 +859,11 @@ Format baris selesai: `- [x] Txxx ... — commit abc1234 · cek: #/rute langkah 
 - [!] T214 Kuis dan kotak isian / Beranda ubin "Lanjutkan soal" / Soal hitung / Latihan, awal dan dialog "Buka kasus ini?" — LAT-010, LAT-011 ⏸, LAT-012, LAT-014 ⏸
 - [x] T215 Kuis konsep (mode latihan) / Tabel isian Latihan, kotak angka / Tabel isian H-01, kepala kolom vs sel / Modal simpul di soal Latihan (#/latihan/soal/ — LAT-015, LAT-017, LAT-018, LAT-019 — commit 02ee188a · cek: #/latihan/kuis → mulai kuis → ketuk 'Soal berikutnya' sebelum menjawab: 'Pilih satu jawaban dulu.'; tabel isian: ketik 1234567 → 'Paling banyak 6 angka.'
   Catatan: Diksi baru: latihan.pilih_jawaban_dulu, hitung.tabel.paling_banyak_angka. Tombol kini aria-disabled (tes disesuaikan). LAT-018 dan LAT-019 → T215a
-- [~] T215a LAT-018 (aria-label sel saham 'Saham Istri', 9 tes ikut berubah), LAT-019 (modal soal Latihan: kalimat pewaris dan nama kelompok) — ditunda
+- [x] T215a LAT-018, LAT-019 — commit 283d8569 · cek: #/latihan/soal/H-01 pembaca layar: kotak baris = 'Saham Istri' (kepala tetap 'Ashl'); mode belajar ketuk simpul almarhum: tak ada ajakan 'Kapan dapat berapa?'. Label kelompok paman/keponakan sudah 'kerabat dari sisi lain' sebelumnya.
   LAT-* di area Latihan (kode soal, penilaian, XP, kuis) yang sedang dikerjakan sesi claude/latihan-t0-09dbc4; kerjakan setelah merge.
 - [x] T216 Soal Hitung selesai (H-16, H-05), muat ulang / #/latihan, saat dimuat / Soal #/latihan/soal/H-17 / Predikat kuis dan label hasil — LAT-025, LAT-027 ⏸, LAT-028, LAT-029 — commit 02ee188a · cek: #/latihan/kuis: hasil kuis berpredikat 'Belum cukup' (bukan 'Perlu diulang'), butir yang keliru berlabel 'Belum tepat'
   Catatan: Diksi diubah teksnya: latihan.salah ('Salah' → 'Belum tepat'), latihan.predikat_perlu_diulang ('Perlu diulang' → 'Belum cukup'). Ambang predikat (50/70/90%) tidak diubah. LAT-025 dan LAT-028 → T216a (butuh plumbing sesi/keadaan di Aplikasi.tsx dan Hasil.tsx)
-- [ ] T216a LAT-025 (soal selesai dimuat ulang: tampilkan jawaban terakhir), LAT-028 (XP untuk tamu: 'masuk untuk menyimpan XP') — ditunda
+- [~] T216a LAT-025 (soal selesai dimuat ulang: tampilkan jawaban terakhir), LAT-028 (XP untuk tamu: 'masuk untuk menyimpan XP') — ditunda
   LAT-* di area Latihan (kode soal, penilaian, XP, kuis) yang sedang dikerjakan sesi claude/latihan-t0-09dbc4; kerjakan setelah merge.
 - [x] T217 🧠 Kuis: dialog Dalil, Soal berikutnya / Tabel isian di 390 — LAT-032, LAT-033 — commit 02ee188a · cek: kuis: buka lembar Dalil lalu Esc → fokus kembali ke chip Dalil
   Catatan: LAT-033 (tabel isian 390: kolom nama sticky menutup select) → T217a; LAT-032 bagian 'fokus ke judul soal baru' belum
