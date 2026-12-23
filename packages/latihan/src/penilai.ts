@@ -11,6 +11,7 @@ import { REVISI_SOAL_BANK, soalHitungDariKode } from './bank/soalBank.js';
 import { jalankan, jenisSoalDari } from './jalankan.js';
 import { kasusDariSoal } from './soal.js';
 import type { IsianGharqa, JenisSoal, ModeSoal } from './kejadian.js';
+import { jangkarPerOrangLama } from './tabel/isian.js';
 import { calonJangkar } from './tabel/jangkar.js';
 import type { HasilKolom, IsianTabel, Jangkar, TabelSoal } from './tabel/model.js';
 import { nilaiSemuaKolom } from './tabel/nilai.js';
@@ -177,10 +178,9 @@ export function nilaiKiriman(kiriman: Kiriman, soal: SoalDimuat, versiEngine: st
   if (kiriman.bantuan && !kolomAda([susunan], kiriman.bantuan.idKolom)) return tolak('KOLOM_TIDAK_ADA');
   if (kiriman.aksi === 'buka' || kiriman.bantuan || (kiriman.aksi === 'lihatJawaban' && kiriman.isian === null))
     return { ok: true, penilaian: { ...dasar, hasilKolom: null, benarSemua: false } };
-  const isian = kiriman.isian!;
-  const galat = periksaIsian(susunan, isian, kiriman.jangkar);
-  if (galat) return tolak(galat);
-  const hasilKolom = nilaiSemuaKolom(susunan, isian, kiriman.jangkar);
+  const nilai = periksaLaluNilai(susunan, kiriman.isian!, kiriman.jangkar);
+  if (!nilai.ok) return nilai;
+  const { hasilKolom } = nilai;
   return { ok: true, penilaian: { ...dasar, hasilKolom, benarSemua: hasilKolom.every(kolom => kolom.status === 'benar') } };
 }
 
@@ -200,9 +200,9 @@ function nilaiGharqa(kiriman: Kiriman, soal: SoalGharqa, ruleset: Ruleset): Hasi
   for (const { mayit, isian, jangkar } of jawaban.harta) {
     const harta = soal.harta.find(kandidat => kandidat.mayit === mayit);
     if (!harta) return tolak('HARTA_TIDAK_ADA');
-    const galat = periksaIsian(harta.tabel, isian, jangkar);
-    if (galat) return tolak(galat);
-    const kolom = nilaiSemuaKolom(harta.tabel, isian, jangkar);
+    const nilai = periksaLaluNilai(harta.tabel, isian, jangkar);
+    if (!nilai.ok) return nilai;
+    const kolom = nilai.hasilKolom;
     hasilKolom.push(...kolom);
     benarPerHarta.set(mayit, kolom.every(hasil => hasil.status === 'benar'));
   }
@@ -211,6 +211,13 @@ function nilaiGharqa(kiriman: Kiriman, soal: SoalGharqa, ruleset: Ruleset): Hasi
 
 const kolomAda = (daftarTabel: readonly TabelSoal[], idKolom: string): boolean =>
   daftarTabel.some(tabel => tabel.kolom.some(kolom => kolom.id === idKolom) || (idKolom === 'pengali' && tabel.pengali !== undefined));
+
+function periksaLaluNilai(tabel: TabelSoal, isian: IsianTabel, jangkar: Jangkar | null): HasilCatat<{ hasilKolom: HasilKolom[] }> {
+  const lama = jangkarPerOrangLama(tabel, isian, jangkar);
+  const galat = periksaIsian(tabel, isian, lama ? null : jangkar);
+  if (galat) return tolak(galat);
+  return { ok: true, hasilKolom: lama ? nilaiSemuaKolom(tabel, lama.isian, lama.jangkar) : nilaiSemuaKolom(tabel, isian, jangkar) };
+}
 
 /** Kode galat pertama yang ditemukan, atau null bila isian sah. */
 function periksaIsian(tabel: TabelSoal, isian: IsianTabel, jangkar: Jangkar | null): string | null {
