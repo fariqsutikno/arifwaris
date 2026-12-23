@@ -1049,6 +1049,6 @@ Format baris selesai: `- [x] Txxx ... — commit abc1234 · cek: #/rute langkah 
 
 - [x] T320 Retensi arsip bukti persetujuan 5 tahun sejak diarsipkan — migrasi 20261221000011 + pgTAP 46 (lulus di DB lokal dalam transaksi yang dibatalkan; DB lokal belum di-migrate). Teks privasi.retensi_isi sudah menyebut 5 tahun. Sisa langkah pemilik: terapkan migrasi.
 - [o] T321 👤 Sebelum merge ke main, set tanggal berlaku versi 9 ke tanggal deploy: konstanta `TANGGAL_BERLAKU_KEBIJAKAN` di `apps/web/src/akun/persetujuan.ts:10` (kini '23 Desember 2026'); dipakai Privasi dan Syarat lewat `privasi.versi`/`syarat.versi`.
-- [ ] T322 Warna hex CSS Latihan/Profil dari main dijadikan token (token.css), tampilan tidak berubah; turunkan batas `disiplinToken.test.ts`
+- [~] T322 Warna hex CSS Latihan/Profil dari main dijadikan token (token.css), tampilan tidak berubah; turunkan batas `disiplinToken.test.ts`
 - [ ] T323 🧠 Tabel contoh 14-6 [HNB] diberi tanda sumber sekunder (sisa T101c)
 
