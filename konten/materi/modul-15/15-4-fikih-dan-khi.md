@@ -65,6 +65,7 @@ kode: K-15.4-3
 tingkat: menengah
 tanya: Cucu dari anak laki-laki yang wafat lebih dahulu, sedangkan ada anak laki-laki lain yang hidup. Menurut hitungan fikih Syafi'i, bagaimana kedudukan cucu?
 - Mendapat 1/6 | Belum tepat. Bagian itu bukan untuk cucu laki-laki ([[#3]]).
+- Berbagi sisa dengan anak laki-laki | Belum tepat. Anak laki-laki lebih dekat derajatnya, jadi cucu gugur.
 * Terhijab oleh anak laki-laki | Tepat. Cucu dari anak laki-laki gugur selama ada anak laki-laki.
 - Menggantikan ayahnya | Belum tepat. Itu konsep KHI, bukan hitungan fikih ([[#3]]).
 pembahasan: Hitungan fikih mengikuti hubungan dan hajb, tanpa konsep pengganti.
@@ -162,6 +163,7 @@ tanya: Temanmu berkata, "Karena KHI berlaku di pengadilan, hasil kalkulator fiki
 * Keliru: KHI hukum positif yang dibaca sebagai pembanding, bukan pengganti hitungan fikih | Tepat. Perbedaan tidak diselesaikan dengan menukar hasil secara otomatis ([[#2]]).
 - Benar, KHI menggantikan fikih | Belum tepat. KHI bukan madzhab dan tidak menggantikan hasil fikih ([[#2]]).
 - Keliru: KHI sama persis dengan fikih Syafi'i | Belum tepat. Cucu dan pengganti dibahas berbeda ([[#3]]).
+- Keliru: hasil fikih dan KHI sebaiknya dirata-ratakan agar adil | Belum tepat. KHI hanya panel pembanding tanpa angka; tidak ada penggabungan hasil.
 pembahasan: Panel KHI memberi informasi pembanding tanpa angka; hitungan tetap fikih.
 rujukan: R19-5
 ```

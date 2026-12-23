@@ -70,6 +70,7 @@ tanya: Seorang muslim wafat. Saudaranya yang murtad (sudah ada putusan resmi) te
 * Dikeluarkan pada tahap penghalang sebelum hajb dan bagian | Tepat. Murtad tidak mewarisi siapa pun.
 - Mendapat bagian seperti saudara biasa | Belum tepat. Murtad tidak mewarisi siapa pun ([[#2]]).
 - Tetap dimasukkan, lalu diberi nol karena ada kerabat lebih dekat | Belum tepat. Penghalang dikeluarkan sebelum susunan dibentuk, bukan sekadar diberi nol ([[#2]]).
+- Dikeluarkan setelah hajb dihitung, sehingga ia masih menggeser kerabat lain | Belum tepat. Orang yang terkena penghalang tidak menghijab siapa pun; ia dikeluarkan sebelum hajb.
 pembahasan: Penghalang waris diperiksa lebih awal daripada hajb, dan orangnya dikeluarkan dari susunan.
 rujukan: R13-13
 ```
@@ -143,6 +144,7 @@ tingkat: sulit
 tanya: Temanmu berkata, "Saudara yang murtad cuma gugur seperti saudara yang terhalang anak laki-laki, jadi sama saja." Bagaimana kamu menilainya?
 - Keliru: murtad selalu mendapat setengah bagian | Belum tepat. Murtad tidak mewarisi siapa pun ([[#2]]).
 - Benar, keduanya hanya hajb | Belum tepat. Penghalang dan hajb adalah tahap yang berbeda ([[#4]]).
+- Keliru: murtad tidak mewarisi, tetapi tetap menurunkan bagian kerabat lain seperti saudara yang terhijab | Belum tepat. Itu sifat saudara yang terhijab; orang yang terkena penghalang tidak memengaruhi siapa pun.
 * Keliru: murtad dikeluarkan sebelum susunan dibentuk, sedangkan hajb terjadi di dalam susunan | Tepat. Perbedaan tahap ini yang membedakan keduanya.
 pembahasan: Penghalang waris memutuskan siapa yang masuk susunan; hajb memutuskan siapa yang tergeser di dalam susunan.
 rujukan: R13-13

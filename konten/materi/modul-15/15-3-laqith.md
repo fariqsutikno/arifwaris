@@ -53,6 +53,7 @@ penutup: **Merawat** dan **menemukan** tidak termasuk ketiganya.
 kode: K-15.3-3
 tingkat: menengah
 tanya: Penemu laqith telah membiayai hidupnya selama bertahun-tahun. Mengapa ia tetap tidak mewarisinya?
+- Karena penemu baru mewarisi bila laqith tidak punya kerabat sama sekali | Belum tepat. Penemu tidak mewarisi dalam keadaan apa pun; tanpa ahli waris, harta laqith ke baitul mal.
 * Karena merawat dan membiayai bukan sebab waris; sebabnya seperti nasab, perkawinan, dan wala' | Tepat. Penemu juga tidak memperoleh wala'.
 - Karena laqith tidak punya harta | Belum tepat. Alasannya ialah tidak adanya sebab waris, bukan jumlah harta ([[#2]]).
 - Karena penemu selalu nonmuslim | Belum tepat. Alasannya bukan agama penemu ([[#2]]).
@@ -136,6 +137,7 @@ tanya: Temanmu berkata, "Karena penemu laqith sudah seperti ayahnya, otomatis ia
 * Keliru: merawat bukan nasab; nasab baru ditetapkan jika ada pengakuan yang memenuhi syarat, dan ketentuannya tidak boleh dipindahkan begitu saja ke anak zina | Tepat. Sumber menyebut perbedaan antara keduanya.
 - Keliru: laqith tidak boleh punya ahli waris sama sekali | Belum tepat. Pasangan dan keturunannya diperiksa lebih dahulu ([[#3]]).
 - Benar, merawat sama dengan nasab | Belum tepat. Merawat bukan sebab waris ([[#2]]).
+- Keliru: penemu mewarisi lewat wala', bukan lewat nasab | Belum tepat. Wala' hanya karena memerdekakan budak; penemu laqith tidak memperoleh wala'.
 pembahasan: Penetapan nasab bergantung pada pengakuan yang memenuhi ketentuan, bukan pada pengasuhan, dan berbeda dari anak zina.
 rujukan: R13-14
 ```

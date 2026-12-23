@@ -65,6 +65,7 @@ tanya: Anak li’an wafat meninggalkan ibu dan seorang saudara dari ibu. Bagaima
 - Bukan ahli waris sama sekali | Belum tepat. Hubungan dengan ibu dan kerabat ibu tetap menjadi jalur saling mewarisi ([[#2]]).
 * Saudara seibu | Tepat. Saudara dari ibu menjadi saudara seibu baginya.
 - Saudara kandung | Belum tepat. Jalur ayah terputus, jadi tidak ada saudara kandung dari jalur itu ([[#2]]).
+- Saudara sebapak | Belum tepat. Hubungannya lewat ibu, dan jalur ayah sudah terputus oleh li'an.
 pembahasan: Karena nasab ke ibu tetap ada, saudara dari ibu dikelompokkan sebagai saudara seibu.
 rujukan: R13-11
 ```
@@ -101,6 +102,7 @@ tanya: Temanmu berkata, "Paman dari ibu pasti ashabah anak li'an, karena ia kelu
 - Benar, kerabat ibu selalu menjadi ashabah | Belum tepat. Menurut Syafi'i ashabah ibu bukan ashabah anak ini ([[#3]]).
 - Keliru: paman dari ibu tidak punya hubungan apa pun | Belum tepat. Hubungan dengan kerabat ibu tetap ada, hanya bukan sebagai ashabah ([[#2]]).
 * Keliru menurut Syafi'i: paman dari ibu bukan pengambil sisa sebagai ashabah; sisa dikembalikan lewat radd bila syaratnya terpenuhi | Tepat. Itu bedanya dengan pendapat lain.
+- Keliru menurut Syafi'i: paman dari ibu mendapat 1/6 sebagai bagian pasti | Belum tepat. Paman dari ibu tidak pernah memiliki bagian pasti.
 pembahasan: Ada hubungan dengan kerabat ibu, tetapi hubungan itu tidak menjadikannya ashabah anak.
 rujukan: R13-11
 ```
