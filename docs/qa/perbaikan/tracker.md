@@ -1045,3 +1045,10 @@ Format baris selesai: `- [x] Txxx ... — commit abc1234 · cek: #/rute langkah 
 - [x] T270e `sw.js` pesan `simpanBerkas` menerima semua alamat se-origin, bukan hanya `/assets/`: batasi ke `pathname.startsWith('/assets/')` supaya klien tak bisa mengunci URL lain di cache (pertahanan lapis kedua; lintas-origin sudah ditolak). — commit 64f332d8 (pgTAP belum dijalankan; butuh DB lokal)
 - [x] T270f ai-bantu: cek kuota lalu insert terpisah (hitung → panggil AI → catat), jadi permintaan paralel bisa melewati KUOTA_HARIAN/BATAS_PANGGILAN_HARIAN sebanyak jumlah panggilan serentak. Rendah (hanya penulis/admin); bila perlu, catat baris "berjalan" sebelum memanggil AI. Edge function juga belum dideploy. — commit 64f332d8 (pgTAP belum dijalankan; butuh DB lokal)
 
+### Keputusan pemilik 2026-12-23 (sesi lanjutan)
+
+- [x] T320 Retensi arsip bukti persetujuan 5 tahun sejak diarsipkan — migrasi 20261221000011 + pgTAP 46 (lulus di DB lokal dalam transaksi yang dibatalkan; DB lokal belum di-migrate). Teks privasi.retensi_isi sudah menyebut 5 tahun. Sisa langkah pemilik: terapkan migrasi.
+- [o] T321 👤 Sebelum merge ke main, set tanggal berlaku versi 9 ke tanggal deploy: konstanta `TANGGAL_BERLAKU_KEBIJAKAN` di `apps/web/src/akun/persetujuan.ts:10` (kini '23 Desember 2026'); dipakai Privasi dan Syarat lewat `privasi.versi`/`syarat.versi`.
+- [ ] T322 Warna hex CSS Latihan/Profil dari main dijadikan token (token.css), tampilan tidak berubah; turunkan batas `disiplinToken.test.ts`
+- [ ] T323 🧠 Tabel contoh 14-6 [HNB] diberi tanda sumber sekunder (sisa T101c)
+
