@@ -28,7 +28,7 @@ jawab: Menurut perbandingan bagian mereka, 1/2 banding 1/6, yaitu 3:1. Lihat tab
 
 ```kasus
 cerita: Anak perempuan dan ibu menerima fardh serta tambahan radd.
-pewaris: L
+pewaris: P
 ahli waris: ANAK_PR, IBU
 harta: 120.000.000
 harapan: ANAK_PR 3, IBU 1; ashl 4
@@ -60,6 +60,8 @@ Radd menurut madzhab Syafi'i bergantung pada keadaan baitul mal. Kedua keadaan i
 ```lipat
 judul: Dua keadaan baitul mal menurut madzhab Syafi'i
 Asal madzhab Syafi'i menyalurkan sisa kepada baitul mal ketika baitul mal tegak dan dikelola secara adil sesuai syariat. Ketika baitul mal tidak tegak demikian, pendapat al-ashah menurut para muhaqqiq madzhab memberlakukan radd kepada pemilik bagian pasti selain pasangan.
+
+Baitul mal tegak artinya kas umat yang berjalan dan dikelola adil. Al-ashah artinya pendapat yang paling kuat di kalangan ulama Syafi'i. Muhaqqiq artinya ulama peneliti yang menimbang dalil setiap pendapat.
 ```
 
 Pembagian dalam materi ini memakai radd pada keadaan baitul mal tidak tegak, sesuai pilihan utama sistem. Suami dan istri tidak menerima radd. Ayah dan kakek juga tidak masuk penerima radd karena bila ada sisa mereka sendiri bertindak sebagai ashabah. Pendapat yang mengikutkan pasangan dalam radd tidak dipakai sebagai ketentuan utama.

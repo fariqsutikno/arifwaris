@@ -57,7 +57,7 @@ jawab: Masuk tirkah. Motor belum diserahkan, jadi belum menjadi milik anak; kedu
 
 Pertanyaan tentang qabdh inilah yang membedakan dua keadaan yang sekilas tampak sama.
 
-Hibah berbeda dari *wasiat*, yaitu pemberian yang digantungkan pada kematian. Sebaliknya, hibah, hadiah, dan sedekah memindahkan milik ketika pemberi masih hidup. Bandingkan keduanya:
+Hibah berbeda dari *wasiat*, yaitu pemberian yang digantungkan pada kematian. Adapun hibah, hadiah, dan sedekah memindahkan milik ketika pemberi masih hidup. Bandingkan keduanya:
 
 | | Hibah | Wasiat |
 |---|---|---|

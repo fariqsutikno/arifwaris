@@ -63,7 +63,7 @@ Garis keturunan | **Anak laki-laki dan perempuan dari anak perempuan** | **Cucu 
 Garis saudara | **Anak-anak saudari**, anak perempuan saudara laki-laki, anak-anak saudara seibu | **Saudara seibu sendiri**, ahli waris bagian pasti
 ```
 
-Dari garis atas, contohnya ayah dari ibu dan nenek yang jalurnya melewati kakek tersebut. Dari garis samping, contohnya bibi dari ayah, paman dan bibi dari ibu, serta saudara seibu dari ayah (paman seibu). Keturunan melalui mereka juga masuk pembahasan ini. Saudara seibu sendiri berbeda: ia ahli waris bagian pasti, bukan dzawil arham.
+Dari jalur leluhur, contohnya ayah dari ibu dan nenek yang jalurnya melewati kakek tersebut. Dari garis samping, contohnya bibi dari ayah, paman dan bibi dari ibu, serta saudara seibu dari ayah (paman seibu). Keturunan melalui mereka juga masuk pembahasan ini. Saudara seibu sendiri berbeda: ia ahli waris bagian pasti, bukan dzawil arham.
 
 ## Periksa penerima yang lebih dahulu
 

@@ -32,21 +32,21 @@ Hajb | terhalang dari seluruh atau sebagian bagian
 Sebelum membahas istilah hajb lebih jauh, mari kita mulai dengan memperhatikan kasus berikut.
 
 ```tebak
-tanya: Pak Rahmat meninggalkan istri, anak laki-laki, ibu, dan kakak laki-laki kandung. Menurutmu, siapa yang tidak mendapat apa pun, dan bagian siapa yang lebih kecil dari biasanya?
-jawab: Kakak tidak mendapat apa pun, sedangkan istri tetap mendapat tetapi hanya 1/8. Penyebab keduanya sama: ada anak laki-laki.
+tanya: Pak Rahmat meninggalkan istri, anak laki-laki, ibu, dan saudara laki-laki kandung. Menurutmu, siapa yang tidak mendapat apa pun, dan bagian siapa yang lebih kecil dari biasanya?
+jawab: Saudara laki-laki tidak mendapat apa pun, sedangkan istri tetap mendapat tetapi hanya 1/8. Penyebab keduanya sama: ada anak laki-laki.
 ```
 
 ```kasus
-cerita: Pak Rahmat wafat. Ia meninggalkan seorang istri, seorang anak laki-laki, ibunya, dan seorang kakak laki-laki kandung.
+cerita: Pak Rahmat wafat. Ia meninggalkan seorang istri, seorang anak laki-laki, ibunya, dan seorang saudara laki-laki kandung.
 pewaris: L
 ahli waris: ISTRI, ANAK_LK, IBU, SAUDARA_KANDUNG
 harta: 120.000.000
 harapan: ISTRI 3, IBU 4, ANAK_LK 17; ashl 24
 ```
 
-Dari hasil tersebut, muncul dua pertanyaan. Mengapa kakak Pak Rahmat tidak mendapat apa pun, padahal ia saudara kandung almarhum? Lalu, mengapa istrinya hanya mendapat 1/8, padahal bagian istri yang mereka ketahui adalah 1/4?
+Dari hasil tersebut, muncul dua pertanyaan. Mengapa saudara Pak Rahmat tidak mendapat apa pun, padahal ia saudara kandung almarhum? Lalu, mengapa istrinya hanya mendapat 1/8, padahal bagian istri yang mereka ketahui adalah 1/4?
 
-Kedua pertanyaan tersebut menunjukkan dua keadaan yang berbeda. Kakak Pak Rahmat **kehilangan seluruh** bagiannya. Sementara itu, istrinya tetap mendapat warisan, tetapi bagiannya **berkurang**. Meskipun akibatnya berbeda, penyebabnya sama: ada anak laki-laki. Keadaan ketika seorang ahli waris tergeser karena adanya ahli waris lain disebut hajb.
+Kedua pertanyaan tersebut menunjukkan dua keadaan yang berbeda. Saudara Pak Rahmat **kehilangan seluruh** bagiannya. Sementara itu, istrinya tetap mendapat warisan, tetapi bagiannya **berkurang**. Meskipun akibatnya berbeda, penyebabnya sama: ada anak laki-laki. Keadaan ketika seorang ahli waris tergeser karena adanya ahli waris lain disebut hajb.
 
 ### Posisi hajb dalam alur pembagian
 
@@ -76,19 +76,19 @@ Hajb karena sifat sebenarnya adalah [[mani|mani']] yang telah dibahas pada [[>2-
 
 ### Dua akibat: berkurang atau gugur
 
-Hajb karena adanya ahli waris lain terbagi menjadi dua. Pertama, [[hajb-nuqshan|hajb nuqshan]], yaitu ketika bagian seorang ahli waris berkurang, tetapi ia tetap mendapat warisan. Inilah yang dialami oleh istri Pak Rahmat. Kedua, [[hajb-hirman|hajb hirman]], yaitu ketika seorang ahli waris kehilangan seluruh bagiannya, seperti yang terjadi pada kakak Pak Rahmat.
+Hajb karena adanya ahli waris lain terbagi menjadi dua. Pertama, [[hajb-nuqshan|hajb nuqshan]], yaitu ketika bagian seorang ahli waris berkurang, tetapi ia tetap mendapat warisan. Inilah yang dialami oleh istri Pak Rahmat. Kedua, [[hajb-hirman|hajb hirman]], yaitu ketika seorang ahli waris kehilangan seluruh bagiannya, seperti yang terjadi pada saudara Pak Rahmat.
 
 ```peraga
 judul: Coba bandingkan
-pengantar: Perhatikan perubahan bagian istri dan kakak ketika almarhum mempunyai anak laki-laki. Contoh ini tidak menyertakan ibu agar jumlah kotaknya mudah dihitung.
+pengantar: Perhatikan perubahan bagian istri dan saudara laki-laki ketika almarhum mempunyai anak laki-laki. Contoh ini tidak menyertakan ibu agar jumlah kotaknya mudah dihitung.
 pewaris: L
 tampil: kotak
 keadaan: Tanpa anak
 ahli waris: ISTRI, SAUDARA_KANDUNG
-penjelasan: Istri mendapat 1/4, sedangkan kakak mengambil seluruh sisanya.
+penjelasan: Istri mendapat 1/4, sedangkan saudara laki-laki mengambil seluruh sisanya.
 keadaan: Ada anak laki-laki
 ahli waris: ISTRI, ANAK_LK, SAUDARA_KANDUNG
-penjelasan: Bagian istri turun menjadi 1/8 (**nuqshan**), sedangkan kakak kehilangan seluruh bagiannya (**hirman**).
+penjelasan: Bagian istri turun menjadi 1/8 (**nuqshan**), sedangkan saudara laki-laki kehilangan seluruh bagiannya (**hirman**).
 ```
 
 ```ingat
@@ -198,7 +198,7 @@ Dalam satu jenis kerabat, ahli waris yang lebih dekat dengan almarhum didahuluka
 
 ### Kaidah ketiga: keturunan laki-laki menutup seluruh kerabat samping
 
-Anak laki-laki, atau cucu laki-laki dari anak laki-laki, menggugurkan seluruh [[hawasyi]], yaitu saudara, keponakan, paman, dan sepupu. Kaidah ini menjelaskan mengapa kakak Pak Rahmat tidak mendapat bagian.
+Anak laki-laki, atau cucu laki-laki dari anak laki-laki, menggugurkan seluruh [[hawasyi]], yaitu saudara, keponakan, paman, dan sepupu. Kaidah ini menjelaskan mengapa saudara Pak Rahmat tidak mendapat bagian.
 
 ### Kaidah keempat: ayah menutup seluruh kerabat samping, sedangkan kakek menutup sebagian
 

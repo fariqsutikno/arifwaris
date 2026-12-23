@@ -19,7 +19,7 @@ hasil: arah kerja pembagian warisan dari harta bersih sampai bagian setiap ahli 
 
 ## Untuk apa keluarga membutuhkan faraidh?
 
-Bayangkan seorang laki-laki wafat. Ia meninggalkan istri dan seorang anak laki-laki. Harta bersih yang siap dibagi Rp120.000.000. Keluarga duduk bersama, dan seseorang langsung mengusulkan: "Bagi dua saja, biar adil."
+Bayangkan Pak Anwar wafat. Ia meninggalkan istri dan seorang anak laki-laki. Harta bersih yang siap dibagi Rp120.000.000. Keluarga duduk bersama, dan seseorang langsung mengusulkan: "Bagi dua saja, biar adil."
 
 ```tebak
 tanya: Sebelum melihat jawabannya, tebak dulu: apakah usul "bagi dua sama besar" itu benar?
@@ -40,7 +40,7 @@ keterangan: ANAK_LK mengambil sisa setelah bagian istri.
 Perhatikan kotak dan tabelnya. Istri dan anak tidak berdiri di tempat yang sama: istri menerima bagian yang sudah ditentukan, anak mengambil sisanya. Jadi yang perlu dipelajari bukan cara membagi angka, melainkan **dasar hak** masing-masing orang.
 
 ```video
-menyusul: Video 3 menit bernarasi: keluarga Pak Rahmat duduk bersama, usul "bagi dua", lalu kotak harta terbagi 1/8 untuk istri dan sisanya untuk anak.
+menyusul: Video 3 menit bernarasi: keluarga Pak Anwar duduk bersama, usul "bagi dua", lalu kotak harta terbagi 1/8 untuk istri dan sisanya untuk anak.
 ```
 
 Urutan lengkapnya akan dipetakan pada [[>1-3-peta-besar]]. Untuk sekarang, pegang satu gagasan: hitungan yang benar baru dimulai setelah kita tahu harta yang dibagi dan orang yang berhak menerimanya.
@@ -119,7 +119,7 @@ ahli waris: ISTRI, ANAK_LK
 penjelasan: Istri mendapat 1/8, anak laki-laki mengambil sisanya.
 keadaan: Tidak ada anak
 ahli waris: ISTRI, SAUDARA_KANDUNG
-penjelasan: Tanpa anak, bagian istri naik menjadi 1/4. Sisanya diambil kakak laki-laki.
+penjelasan: Tanpa anak, bagian istri naik menjadi 1/4. Sisanya diambil saudara laki-laki.
 ```
 
 Sekarang baca kalimat ayatnya sendiri, lalu cocokkan dengan dua kotak di atas. Bagian kalimat mana yang menjadi keadaan pertama, dan mana yang kedua?
@@ -140,6 +140,8 @@ pilihan: ISTRI, ANAK_LK, IBU, AYAH, SAUDARA_KANDUNG
 awal: ISTRI, ANAK_LK
 tampil: bagian
 ```
+
+Bila tabel hanya menyisakan istri, ia menerima 1/4. Sisa 3/4 belum punya penerima di contoh ini; nasib sisa harta dibahas di pelajaran lain.
 
 Coba tiga hal: hapus anak laki-laki, tambahkan ayah, lalu kembalikan anak laki-laki. Perhatikan bagian siapa yang berubah setiap kali. Kamu belum perlu hafal aturannya; cukup lihat bahwa susunan keluarga mengubah hasil.
 
@@ -231,7 +233,7 @@ Ilmu faraidh membantu menentukan siapa yang berhak menerima warisan dan menghitu
 - Hukum mempelajari faraidh adalah *fardhu kifayah*.
 
 ```tebak
-tanya: Coba jelaskan ke adik atau temanmu dalam tiga kalimat: kenapa harta Pak Rahmat tidak dibagi dua sama besar? Ucapkan atau tulis dulu, baru buka contohnya.
+tanya: Coba jelaskan ke adik atau temanmu dalam tiga kalimat: kenapa harta Pak Anwar tidak dibagi dua sama besar? Ucapkan atau tulis dulu, baru buka contohnya.
 jawab: Contoh: "Istri punya bagian pasti dari Al-Qur'an, yaitu 1/8 karena ada anak. Bagian pasti diberikan dulu. Sisanya, 7/8, untuk anak laki-laki sebagai laki-laki terdekat."
 ```
 

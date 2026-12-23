@@ -19,7 +19,7 @@ hasil: peta sembilan tahap untuk mengikuti satu kasus di Lab Hitung
 
 ## Mengapa daftar keluarga belum cukup?
 
-Pak Rahmat wafat meninggalkan seorang istri, seorang anak laki-laki, ibunya, dan seorang kakak laki-laki kandung. Setelah hak-hak yang mendahului warisan diselesaikan, tersedia harta bersih Rp120.000.000.
+Pak Rahmat wafat meninggalkan seorang istri, seorang anak laki-laki, ibunya, dan seorang saudara laki-laki kandung. Setelah hak-hak yang mendahului warisan diselesaikan, tersedia harta bersih Rp120.000.000.
 
 Seluruh orang yang disebut dalam contoh ini masih hidup setelah Pak Rahmat wafat, beragama Islam seperti almarhum, dan tidak terkena penghalang waris. Pernikahannya sah dan masih berlangsung saat ia wafat. Tidak ada ahli waris lain.
 
@@ -27,12 +27,12 @@ Kita sudah mengetahui jumlah harta dan anggota keluarganya.
 
 ```tebak
 tanya: Empat orang, Rp120.000.000. Apakah masing-masing mendapat Rp30.000.000? Kalau tidak, siapa yang menurutmu mendapat paling banyak, dan siapa yang mungkin tidak mendapat apa-apa?
-jawab: Tidak sama besar. Anak laki-laki mendapat paling banyak, dan kakak tidak mendapat apa-apa. Lihat tabelnya di bawah.
+jawab: Tidak sama besar. Anak laki-laki mendapat paling banyak, dan saudara laki-laki tidak mendapat apa-apa. Lihat tabelnya di bawah.
 ```
 
 ```kasus
 judul: Satu keluarga, dari daftar ahli waris sampai rupiah
-cerita: Pak Rahmat meninggalkan istri, ibu, seorang anak laki-laki, dan seorang kakak laki-laki kandung. Harta bersih yang siap dibagi Rp120.000.000.
+cerita: Pak Rahmat meninggalkan istri, ibu, seorang anak laki-laki, dan seorang saudara laki-laki kandung. Harta bersih yang siap dibagi Rp120.000.000.
 pewaris: L
 ahli waris: ISTRI, IBU, ANAK_LK, SAUDARA_KANDUNG
 harta: 120.000.000
@@ -78,7 +78,7 @@ rujukan: R01-1
 
 ### Siapa ahli waris: apa hubungan mereka dengan pewaris?
 
-Setelah harta diperiksa, kita mencatat siapa saja yang mempunyai hubungan waris. Pada contoh ini, istri terhubung melalui pernikahan yang sah, sedangkan ibu, anak, dan kakak terhubung melalui kekerabatan. Kita juga perlu mengetahui jumlah orang pada setiap hubungan. Satu anak laki-laki dan dua anak laki-laki tentu merupakan susunan yang berbeda.
+Setelah harta diperiksa, kita mencatat siapa saja yang mempunyai hubungan waris. Pada contoh ini, istri terhubung melalui pernikahan yang sah, sedangkan ibu, anak, dan saudara laki-laki terhubung melalui kekerabatan. Kita juga perlu mengetahui jumlah orang pada setiap hubungan. Satu anak laki-laki dan dua anak laki-laki tentu merupakan susunan yang berbeda.
 
 Daftar awal Pak Rahmat memuat empat orang itu. **Masuk daftar belum berarti pasti menerima bagian.** Kita masih harus memeriksa syarat, penghalang waris, dan pengaruh keberadaan ahli waris lain. Sebab dan syarat waris dibahas dalam [[>2-1-rukun-syarat-sebab]], sedangkan daftar lengkap ahli waris ada pada [[>2-3-daftar-ahli-waris]].
 
@@ -99,7 +99,7 @@ Keempat orang dalam contoh sudah melewati pemeriksaan syarat dan penghalang. Sek
 
 ### Hajb: siapa gugur atau bagiannya berkurang?
 
-Kakak Pak Rahmat tidak menerima warisan karena ada anak laki-laki. Keadaan ketika seorang ahli waris kehilangan seluruh atau sebagian bagiannya karena ada ahli waris lain disebut [[hajb]]. Jadi, sebab kakak tidak menerima bagian di sini adalah keberadaan anak laki-laki, bukan penghalang pada dirinya sendiri.
+Saudara Pak Rahmat tidak menerima warisan karena ada anak laki-laki. Keadaan ketika seorang ahli waris kehilangan seluruh atau sebagian bagiannya karena ada ahli waris lain disebut [[hajb]]. Jadi, sebab saudara laki-laki tidak menerima bagian di sini adalah keberadaan anak laki-laki, bukan penghalang pada dirinya sendiri.
 
 Istri, ibu, dan anak laki-laki tetap menjadi penerima. Kehadiran anak juga membuat bagian istri dan ibu lebih kecil daripada bagian mereka dalam keadaan tertentu tanpa anak. Bandingkan dua keluarga ini; yang berbeda hanya satu orang:
 
@@ -110,10 +110,10 @@ pewaris: L
 tampil: kotak
 keadaan: Ada anak laki-laki
 ahli waris: ISTRI, IBU, ANAK_LK, SAUDARA_KANDUNG
-penjelasan: Kakak gugur (tidak ada kotak untuknya). Istri dan ibu mendapat bagian yang kecil.
+penjelasan: Saudara laki-laki gugur (tidak ada kotak untuknya). Istri dan ibu mendapat bagian yang kecil.
 keadaan: Tanpa anak laki-laki
 ahli waris: ISTRI, IBU, SAUDARA_KANDUNG
-penjelasan: Kakak kini mengambil sisa, dan kotak istri serta ibu membesar.
+penjelasan: Saudara laki-laki kini mengambil sisa, dan kotak istri serta ibu membesar.
 ```
 
 Sekarang coba sendiri. Centang dan hapus kerabat, lalu perhatikan siapa yang gugur dan apa alasannya:
@@ -126,7 +126,7 @@ awal: ISTRI, IBU, ANAK_LK, SAUDARA_KANDUNG
 tampil: status
 ```
 
-Coba hapus anak laki-laki, lalu tambahkan ayah. Siapa yang kini menggugurkan kakak? Penjelasan lengkap tentang gugur dan berkurangnya bagian ada pada [[>5-1-hajb]].
+Coba hapus anak laki-laki, lalu tambahkan ayah. Siapa yang kini menggugurkan saudara laki-laki? Penjelasan lengkap tentang gugur dan berkurangnya bagian ada pada [[>5-1-hajb]].
 
 ```dasar
 Gugurnya saudara kandung karena ada anak laki-laki disepakati ulama. Hajb mencakup gugurnya seluruh bagian maupun berkurangnya bagian.
@@ -222,7 +222,7 @@ Setelah saham akhir diketahui, barulah kita memakai harta bersih Rp120.000.000 d
 | Anak laki-laki | 17/24 | Rp85.000.000 |
 | Jumlah | 24/24 | Rp120.000.000 |
 
-Kakak tidak muncul sebagai penerima karena sudah gugur pada tahap hajb. Jadi, hasil tabel pembuka berasal dari rangkaian keputusan, bukan dari membagi harta dengan jumlah orang dalam daftar keluarga. Mengubah saham menjadi rupiah akan dibahas dalam [[>8-1-ke-rupiah]].
+Saudara laki-laki tidak muncul sebagai penerima karena sudah gugur pada tahap hajb. Jadi, hasil tabel pembuka berasal dari rangkaian keputusan, bukan dari membagi harta dengan jumlah orang dalam daftar keluarga. Mengubah saham menjadi rupiah akan dibahas dalam [[>8-1-ke-rupiah]].
 
 ```soal
 kode: K-1.3-4
@@ -244,7 +244,7 @@ rujukan: R09-1, R10-2, R11-1
 
 Sekarang kita sudah melihat mengapa empat orang dalam daftar awal tidak menerima seperempat harta masing-masing. Gunakan tautan “Lihat langkah lengkapnya di Lab” di bawah tabel kasus pembuka untuk mengikuti kembali keputusannya. Lab Hitung memperlihatkan langkah pembagian sehingga kamu dapat mencocokkan alasan dengan hasilnya.
 
-Saat membukanya, perhatikan tiga hal: kakak gugur karena ada anak laki-laki, istri dan ibu menerima bagian pasti, lalu anak laki-laki mengambil sisa. Setelah itu, cocokkan saham akhir dan rupiahnya. Pelajaran [[>8-3-satu-kasus-utuh]] akan mengajak kita mengikuti seluruh alur lagi setelah cara hitung tiap tahap dipelajari.
+Saat membukanya, perhatikan tiga hal: saudara laki-laki gugur karena ada anak laki-laki, istri dan ibu menerima bagian pasti, lalu anak laki-laki mengambil sisa. Setelah itu, cocokkan saham akhir dan rupiahnya. Pelajaran [[>8-3-satu-kasus-utuh]] akan mengajak kita mengikuti seluruh alur lagi setelah cara hitung tiap tahap dipelajari.
 
 ```tebak
 tanya: Uji ingatanmu tanpa menggulir ke atas: sebutkan sembilan tahap tadi secara berurutan. Ucapkan atau tulis, lalu buka jawabannya.
@@ -264,7 +264,7 @@ Apakah saham setiap orang sudah bulat? -> lakukan tashih bila diperlukan
 Berapa rupiah hak setiap orang? -> gunakan saham akhir dan harta bersih
 ```
 
-> **Kesalahan yang sering terjadi** Jangan melompat dari daftar keluarga langsung ke rupiah. Kakak Pak Rahmat tetap tercatat sebagai anggota keluarga, tetapi tidak menerima bagian. Sebaliknya, jangan menganggap pemeriksaan tidak berguna hanya karena angka tidak berubah: pada kasus ini, 'aul, radd, dan tashih sudah diperiksa, tetapi tidak diperlukan.
+> **Kesalahan yang sering terjadi** Jangan melompat dari daftar keluarga langsung ke rupiah. Saudara Pak Rahmat tetap tercatat sebagai anggota keluarga, tetapi tidak menerima bagian. Sebaliknya, jangan menganggap pemeriksaan tidak berguna hanya karena angka tidak berubah: pada kasus ini, 'aul, radd, dan tashih sudah diperiksa, tetapi tidak diperlukan.
 
 ## Cek pemahaman
 
@@ -273,9 +273,9 @@ kode: K-1.3-1
 tingkat: dasar
 tanya: Semua orang dalam kasus Pak Rahmat tidak terkena penghalang waris. Apa yang masih perlu diperiksa sebelum menentukan bagian mereka?
 - Langsung bagi harta menjadi empat bagian | Belum tepat. Tidak semua orang dalam daftar awal menjadi penerima ([[#3a]]).
-* Hajb karena keberadaan ahli waris lain | Tepat. Anak laki-laki membuat kakak kandung gugur.
+* Hajb karena keberadaan ahli waris lain | Tepat. Anak laki-laki membuat saudara kandung gugur.
 - Hanya harga barang peninggalan | Belum tepat. Mengetahui jumlah harta belum menjawab siapa yang menerima ([[#3a]]).
-pembahasan: Lolos dari penghalang waris belum berarti pasti menerima. Pada kasus ini, kakak gugur karena ada anak laki-laki.
+pembahasan: Lolos dari penghalang waris belum berarti pasti menerima. Pada kasus ini, saudara laki-laki gugur karena ada anak laki-laki.
 rujukan: R06-4, R06-6
 ```
 
@@ -294,7 +294,7 @@ rujukan: R05-1, R09-3, R09-7
 kode: K-1.3-3
 tingkat: dasar
 tanya: Saham akhir keluarga Pak Rahmat sudah diketahui: istri 3, ibu 4, anak laki-laki 17 dari 24. Semuanya sudah bulat. Apa langkah berikutnya?
-- Menambahkan saham untuk kakak karena masih keluarga | Belum tepat. Kakak sudah gugur pada tahap hajb ([[#3a]]).
+- Menambahkan saham untuk saudara laki-laki karena masih keluarga | Belum tepat. Saudara laki-laki sudah gugur pada tahap hajb ([[#3a]]).
 - Memperbesar penyebut lagi meskipun semua saham sudah bulat | Belum tepat. Tashih tidak diperlukan pada kasus ini ([[#4c]]).
 * Mengubah saham akhir menjadi rupiah dari harta bersih | Tepat. Keputusan bagian dan pemeriksaan saham sudah selesai.
 pembahasan: Nominal mengikuti saham akhir dan harta bersih, bukan jumlah orang dalam daftar keluarga.

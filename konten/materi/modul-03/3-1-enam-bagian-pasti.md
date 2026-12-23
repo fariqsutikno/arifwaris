@@ -96,7 +96,7 @@ Far'u warits | keturunan yang berhak mewarisi
     Kedudukannya | dzawil arham
 ```
 
-Coba sendiri. Mulai dari istri dan seorang kakak laki-laki, lalu tambahkan keturunan satu per satu dan perhatikan bagian istri:
+Coba sendiri. Mulai dari istri dan seorang saudara laki-laki, lalu tambahkan keturunan satu per satu dan perhatikan bagian istri:
 
 ```simulasi
 judul: Coba sendiri: keturunan mana yang menurunkan bagian istri?

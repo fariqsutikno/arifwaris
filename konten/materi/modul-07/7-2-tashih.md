@@ -7,7 +7,7 @@ tujuan: Setelah pelajaran ini kamu bisa menemukan kelompok inkisar dan memilih p
 durasi: 8
 tahap: tashih
 prasyarat: 7-1-empat-hubungan-bilangan
-singgung: 
+singgung: 8-1-ke-rupiah
 ---
 
 ```alur

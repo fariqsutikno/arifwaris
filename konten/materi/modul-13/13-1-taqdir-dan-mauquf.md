@@ -27,10 +27,10 @@ Menahan bagian | memisahkan yang pasti dari yang belum pasti
 
 ## Gambaran masalah
 
-Bu Aminah wafat ketika seorang ahli warisnya hilang. Memberikan seluruh harta kepada yang hadir dapat mengambil hak orang yang ternyata masih hidup. Menahan seluruh harta pun belum tentu diperlukan.
+Pak Karim wafat ketika seorang ahli warisnya hilang. Memberikan seluruh harta kepada yang hadir dapat mengambil hak orang yang ternyata masih hidup. Menahan seluruh harta pun belum tentu diperlukan.
 
 ```tebak
-tanya: Salah satu ahli waris Bu Aminah hilang. Menurutmu, amankah seluruh harta langsung dibagi kepada yang hadir?
+tanya: Salah satu ahli waris Pak Karim hilang. Menurutmu, amankah seluruh harta langsung dibagi kepada yang hadir?
 jawab: Tidak aman. Kalau yang hilang ternyata hidup, hartanya ikut terambil. Tetapi menahan seluruh harta juga belum tentu perlu; kita akan lihat caranya di [[#3]].
 ```
 
