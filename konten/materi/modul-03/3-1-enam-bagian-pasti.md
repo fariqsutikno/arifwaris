@@ -307,6 +307,7 @@ rujukan: R04-2, R04-11
 kode: K-3.1-4
 tingkat: sulit
 tanya: Pak Darman wafat meninggalkan dua istri. Istri pertama punya seorang anak dari Pak Darman, sedangkan istri kedua tidak punya anak. Kerabat berkata, "Istri kedua dapat 1/4 karena ia tidak punya anak, istri pertama 1/8." Bagaimana kamu menilainya?
+- Keliru: istri pertama 1/8, istri kedua tidak mendapat apa pun karena tidak punya anak | Belum tepat. Istri tanpa anak tetap ahli waris; para istri berbagi rata 1/8.
 * Keliru: keduanya berbagi 1/8, karena Pak Darman meninggalkan anak | Tepat. Far'u warits suami, dari istri mana pun, menurunkan bagian semua istri, dan bagian itu dibagi rata.
 - Keliru: keduanya masing-masing 1/8 | Belum tepat. Bagian istri milik satu kelompok, lalu dibagi rata ([[#5a]]).
 - Benar, karena bagian dihitung per istri sesuai anaknya | Belum tepat. Yang dilihat keturunan suami, bukan keturunan tiap istri ([[#3]]).

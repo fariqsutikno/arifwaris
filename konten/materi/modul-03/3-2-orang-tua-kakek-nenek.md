@@ -279,6 +279,7 @@ tanya: Seorang perempuan wafat dan meninggalkan suami, kakek, serta ibu. Berapa 
 - 1/3 sisa | Belum tepat. Sepertiga sisa hanya berlaku bila yang hadir ayah, bukan kakek ([[#4]]).
 - 1/6 | Belum tepat. 1/6 berlaku bila ada keturunan atau dua saudara ([[#3]]).
 * 1/3 | Tepat. Dengan kakek, susunannya bukan 'umariyyatain, sehingga ibu mendapat 1/3 penuh.
+- 1/2 | Belum tepat. 1/2 adalah bagian suami bila tidak ada anak, bukan bagian ibu.
 pembahasan: Kakek menggantikan ayah pada besar bagian, tetapi tidak pada 'umariyyatain. Karena itu ibu kembali mendapat 1/3 dari seluruh harta.
 rujukan: R04-4, R04-6
 ```
@@ -288,6 +289,7 @@ kode: K-3.2-3
 tingkat: menengah
 tanya: Seorang laki-laki wafat dan meninggalkan ayah, ibu, serta nenek dari pihak ayahnya. Bagaimana kedudukan nenek itu?
 - Mendapat 1/6 | Belum tepat. Ibu menggugurkan semua nenek ([[#5]]).
+- Mendapat 1/6, karena ayah hanya menggugurkan nenek dari pihak ibu | Belum tepat. Ayah menggugurkan nenek dari pihaknya sendiri, dan ibu menggugurkan semua nenek.
 * Gugur | Tepat. Ibu menggugurkan semua nenek, dan ayah juga menggugurkan nenek dari pihaknya.
 - Mendapat 1/6 dibagi dua dengan nenek lain | Belum tepat. Pembagian 1/6 hanya berlaku di antara nenek yang tidak gugur ([[#5]]).
 pembahasan: Dua penghalang bekerja sekaligus pada kasus ini: ibu menggugurkan seluruh nenek, sedangkan ayah menggugurkan nenek dari pihaknya.
@@ -301,6 +303,7 @@ tanya: Ahli waris: ayah, ibu, dan dua saudara laki-laki kandung. Seseorang berka
 - Keliru: ibu juga gugur karena ada ayah | Belum tepat. Ibu tidak pernah gugur.
 * Keliru: saudara yang gugur karena ayah tetap menurunkan ibu ke 1/6 | Tepat. Mereka gugur karena hajb, bukan dianggap tidak ada.
 - Benar, karena yang gugur tidak dihitung | Belum tepat. Itu berlaku bagi yang terkena penghalang waris, bukan yang gugur karena hajb ([[#3]]).
+- Keliru: ibu mendapat 1/3 sisa setelah bagian ayah | Belum tepat. 1/3 sisa hanya pada 'umariyyatain (ada pasangan); di sini ada dua saudara, jadi ibu 1/6.
 pembahasan: Bedakan "gugur karena hajb" (tetap dihitung) dan "terkena penghalang waris" (dianggap tidak ada). Bandingkan dengan peraga di [[>2-2-penghalang-waris]].
 rujukan: R04-4
 ```

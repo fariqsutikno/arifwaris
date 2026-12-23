@@ -315,6 +315,7 @@ tingkat: menengah
 tanya: Seorang perempuan wafat dan meninggalkan dua saudari kandung serta seorang saudari sebapak, tanpa ahli waris lain. Bagaimana kedudukan saudari sebapak?
 - Mendapat 1/6 penyempurna 2/3 | Belum tepat. 1/6 penyempurna berlaku bila saudari kandungnya satu orang, bukan dua ([[#3a]]).
 - Mendapat 1/2 | Belum tepat. Bagian itu hanya berlaku bila tidak ada saudara kandung yang lebih dekat ([[#3]]).
+- Mengambil sisa bersama dua saudari kandung | Belum tepat. Saudari sebapak hanya menerima sisa bila ada saudara laki-laki sebapak; di sini tidak ada.
 * Gugur | Tepat. Dua saudari kandung sudah menghabiskan 2/3, sehingga tidak ada bagian yang tersisa untuknya.
 pembahasan: Saudari sebapak gugur oleh dua saudari kandung atau lebih, kecuali ada saudara laki-laki sebapak yang menjadikannya penerima sisa.
 rujukan: R04-14
@@ -327,6 +328,7 @@ tanya: Seorang perempuan wafat dan meninggalkan suami, ibu, dua saudara seibu, d
 - 1/6, dibagi rata di antara ketiganya | Belum tepat. 1/6 berlaku bila kelompok itu hanya satu orang ([[#4]]).
 * 1/3, dibagi rata di antara ketiganya | Tepat. Sejak dua orang, saudara seibu berbagi 1/3 dengan bagian yang sama.
 - 1/3, dibagi dua banding satu antara laki-laki dan perempuan | Belum tepat. Aturan dua banding satu tidak berlaku bagi saudara seibu ([[#4]]).
+- 1/3 untuk dua saudara laki-laki, saudari seibu gugur | Belum tepat. Saudari seibu tidak digugurkan saudaranya; ketiganya berbagi 1/3 rata.
 pembahasan: Bagian 1/3 adalah jatah kelompok, lalu dibagi rata tanpa membedakan laki-laki dan perempuan.
 rujukan: R04-16
 ```
@@ -337,6 +339,7 @@ tingkat: sulit
 tanya: Ahli waris: seorang anak perempuan, seorang saudari kandung, dan seorang saudari sebapak. Temanmu menulis, "Saudari sebapak mendapat 1/6 penyempurna, karena saudari kandungnya hanya satu." Bagaimana kamu menilainya?
 - Keliru: saudari sebapak juga ikut mengambil sisa bersama saudari kandung | Belum tepat. Saudari kandung lebih dekat dan mengambil seluruh sisa.
 - Benar, karena saudari kandung satu orang | Belum tepat. Penyempurna 1/6 berlaku bila saudari kandung mendapat 1/2, padahal di sini tidak ([[#3]]).
+- Keliru: saudari sebapak mendapat 1/6, saudari kandung 1/3 | Belum tepat. Bersama anak perempuan, saudari kandung menjadi penerima sisa, bukan pemilik 1/3, dan saudari sebapak gugur.
 * Keliru: saudari kandung menjadi penerima sisa karena ada anak perempuan, jadi saudari sebapak gugur | Tepat. Saudari kandung yang menjadi penerima sisa menggugurkan saudari sebapak.
 pembahasan: Periksa dulu bagaimana saudari kandung mewarisi. Bersama anak perempuan ia penerima sisa, dan itu menutup saudari sebapak.
 rujukan: R05-5, R04-14

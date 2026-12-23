@@ -268,6 +268,7 @@ tanya: Seorang laki-laki wafat dan meninggalkan seorang anak perempuan serta seo
 * 1/6 | Tepat. Ia mendapat 1/6 penyempurna 2/3 karena ada satu anak perempuan.
 - 1/2 | Belum tepat. 1/2 hanya berlaku bila tidak ada anak yang lebih tinggi ([[#4]]).
 - Tidak mendapat bagian | Belum tepat. Cucu perempuan baru gugur bila anak perempuannya dua atau lebih ([[#4b]]).
+- 1/3 | Belum tepat. Cucu perempuan tidak pernah mendapat 1/3; bersama satu anak perempuan bagiannya 1/6.
 pembahasan: Anak perempuan mendapat 1/2, dan cucu perempuan menyempurnakannya dengan 1/6 sehingga keduanya berjumlah 2/3.
 rujukan: R04-12
 ```
@@ -279,6 +280,7 @@ tanya: Seorang perempuan wafat dan meninggalkan dua anak perempuan serta seorang
 * Gugur | Tepat. Dua anak perempuan sudah menghabiskan 2/3, sehingga tidak ada bagian yang dapat disempurnakan.
 - Mendapat 1/2 | Belum tepat. Bagian 1/2 hanya berlaku bila tidak ada anak yang lebih tinggi ([[#4]]).
 - Mendapat 1/6 penyempurna | Belum tepat. 1/6 hanya berlaku bila anak perempuannya satu orang ([[#4a]]).
+- Mendapat sisa bersama dua anak perempuan | Belum tepat. Cucu perempuan baru menerima sisa bila ada cucu laki-laki yang menariknya; di sini tidak ada.
 pembahasan: Cucu perempuan gugur oleh dua anak perempuan atau lebih, kecuali ada cucu laki-laki yang menjadikannya penerima sisa.
 rujukan: R04-13
 ```
@@ -288,6 +290,7 @@ kode: K-3.3-4
 tingkat: sulit
 tanya: Ahli waris: dua anak perempuan, seorang cucu perempuan, dan seorang cucu laki-laki sederajat (keduanya dari anak laki-laki). Temanmu berkata, "Cucu perempuan gugur karena dua anak perempuan sudah menghabiskan 2/3." Bagaimana kamu menilainya?
 - Keliru: cucu perempuan mendapat 1/6 penyempurna | Belum tepat. 1/6 hanya bila anak perempuannya satu.
+- Keliru: cucu perempuan dan cucu laki-laki berbagi sisa sama rata | Belum tepat. Bersama cucu laki-laki sederajat ia mengambil sisa, tetapi dengan perbandingan dua banding satu.
 * Keliru: cucu laki-laki sederajat menariknya ikut mengambil sisa, dua banding satu | Tepat. Cucu laki-laki sederajat adalah mu'ashshib-nya.
 - Benar, dua anak perempuan selalu menggugurkan cucu perempuan | Belum tepat. Ada pengecualiannya ([[#4b]]).
 pembahasan: Gugur karena kehabisan 2/3 ditolong oleh mu'ashshib. Bersama cucu laki-laki sederajat, cucu perempuan menjadi penerima sisa.
