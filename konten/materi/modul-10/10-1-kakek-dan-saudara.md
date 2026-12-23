@@ -180,7 +180,7 @@ tanya: Jika terdapat tiga saudara laki-laki kandung tanpa ashabul furudh, apa pi
 * 1/3 seluruh harta | Tepat. Nilainya lebih besar daripada muqasamah 1/4.
 - 1/4 karena muqasamah selalu wajib | Belum tepat. Kakek memilih yang lebih banyak ([[#3]]).
 - 1/3 ditambah 1/4 | Belum tepat. Keduanya pilihan, bukan hak yang dijumlahkan ([[#4]]).
-pembahasan: Periksa susunan lalu gunakan kaidah yang sesuai, sebelum mengubahnya menjadi saham.
+pembahasan: Bandingkan 1/3 seluruh harta dengan muqasamah. Bersama tiga saudara, muqasamah hanya memberi kakek 1/4, jadi ia mengambil 1/3.
 rujukan: R08-2
 ```
 

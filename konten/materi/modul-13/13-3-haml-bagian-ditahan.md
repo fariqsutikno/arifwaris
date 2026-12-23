@@ -3,8 +3,8 @@ slug: 13-3-haml-bagian-ditahan
 modul: 13
 urutan: 3
 judul: Janin: berapa yang ditahan
-tujuan: Setelah pelajaran ini kamu bisa menentukan keputusan pembagian dan batas penerapannya pada kasus yang dibahas.
-durasi: 7
+tujuan: Setelah pelajaran ini kamu bisa menentukan pembayaran sekarang untuk setiap ahli waris ketika ada janin.
+durasi: 5
 tahap: lanjutan
 prasyarat: 13-2-haml-syarat
 singgung: 13-4-haml-contoh
@@ -12,9 +12,9 @@ singgung: 13-4-haml-contoh
 
 ```alur
 tahap: lanjutan
-tanya: Apa yang perlu dipastikan sebelum bagian pada kasus ini dapat diserahkan?
+tanya: Berapa yang boleh dibayar sekarang kepada setiap ahli waris?
 bekal: urutan keputusan dan hasil pelajaran [[>13-2-haml-syarat]]
-hasil: keputusan mengenai penerima, bagian yang pasti, dan hal yang perlu diselesaikan lebih dahulu
+hasil: bagian yang dibayar sekarang dan bagian yang ditahan
 ```
 
 ```peta
@@ -41,11 +41,6 @@ Posisi Syafi’i tidak menetapkan batas jumlah janin untuk pembagian sementara. 
 
 Pemilik bagian pasti diberi bagian terkecil, termasuk memperhitungkan [[aul|'aul]] terbesar yang mungkin. Jika seseorang berbagi ashabah dengan janin, bagiannya bergantung pada jumlah janin yang belum dibatasi. Karena itu, ia **belum diberi apa pun**, walaupun dalam setiap hasil kelahiran tertentu ia kelak mendapat bagian.
 
-```dasar
-Ketentuan bagian ini mengikuti posisi Syafi’i dan rincian kaidah pada sumber pembahasan ini.
-rujukan: R13-3, R13-4, R13-15, R13-20
-```
-
 ```ingat
 judul: Cara mengingat: empat kelas
 - Tetap | bagian tidak berubah, dibayar penuh (A)
@@ -66,11 +61,6 @@ penutup: Nol sementara **bukan berarti terhijab**: bagiannya hanya menunggu juml
 
 Tiga kelas A–C menjelaskan perubahan bagian biasa. Kelas D perlu dipisahkan karena persoalannya jumlah orang yang berbagi sisa. Pada kasus pembuka, istri menerima 1/8 dan anak laki-laki menerima nol sekarang; 7/8 ditahan. Nol sementara bukan berarti anak laki-laki terhijab.
 
-```dasar
-Ketentuan bagian ini mengikuti posisi Syafi’i dan rincian kaidah pada sumber pembahasan ini.
-rujukan: R13-3, R13-4, R13-15, R13-20
-```
-
 ```soal
 kode: K-13.3-3
 tingkat: menengah
@@ -87,11 +77,6 @@ rujukan: R13-3, R13-4, R13-15
 Model Hanbali menggunakan enam kemungkinan: mati, satu laki-laki, satu perempuan, dua laki-laki, dua perempuan, serta satu laki-laki dan satu perempuan. Mitra ashabah masih menerima bagian terkecil menurut model itu.
 
 Jangan memakai bagian terkecil dari enam kemungkinan tersebut sebagai hasil Syafi’i. Walaupun pemilik bagian pasti dapat memperoleh angka sama, pembayaran kepada mitra ashabah dapat berbeda. Label madzhab harus menyertai tabel perbandingan, sebagaimana contoh [[>13-4-haml-contoh]].
-
-```dasar
-Ketentuan bagian ini mengikuti posisi Syafi’i dan rincian kaidah pada sumber pembahasan ini.
-rujukan: R13-3, R13-4, R13-15, R13-20
-```
 
 ```lipat
 judul: Pendapat madzhab lain tentang jumlah yang ditahan (sekunder)
@@ -132,10 +117,10 @@ harapan: lihat berkas
 kode: K-13.3-1
 tingkat: dasar
 tanya: Menurut Syafi’i, berapa bagian yang diterima sekarang oleh anak laki-laki yang berbagi ashabah dengan janin?
-* Nol, sampai jumlah dan keadaan kelahiran jelas | Tepat. Perhatikan syarat dan akibatnya pada penjelasan pelajaran ini.
+* Nol, sampai jumlah dan keadaan kelahiran jelas | Tepat. Jumlah orang yang akan berbagi sisa dengannya belum dibatasi.
 - Sisa setelah istri | Belum tepat. Sisa masih menjadi ruang hak janin. Lihat [[#2]].
 - Bagian terkecil dari enam taqdir | Belum tepat. Itu model Hanbali, bukan Syafi’i. Lihat [[#3]].
-pembahasan: Nol, sampai jumlah dan keadaan kelahiran jelas. Keputusan mengikuti hubungan, keadaan, dan ketentuan yang telah dibedakan di atas.
+pembahasan: Menurut Syafi’i jumlah janin tidak dibatasi, sehingga bagian mitra ashabah janin belum bisa dipastikan.
 rujukan: R13-3, R13-4, R13-15, R13-20
 ```
 
@@ -143,10 +128,10 @@ rujukan: R13-3, R13-4, R13-15, R13-20
 kode: K-13.3-2
 tingkat: dasar
 tanya: Apakah empat taqdir berarti maksimal empat janin?
-* Tidak; itu empat bentuk perubahan hukum | Tepat. Perhatikan syarat dan akibatnya pada penjelasan pelajaran ini.
+* Tidak; itu empat bentuk perubahan hukum | Tepat. Jumlah janinnya sendiri tidak dibatasi.
 - Ya, maksimal empat | Belum tepat. Jumlah janin menurut Syafi’i tidak dibatasi. Lihat [[#2]].
 - Ya, maksimal dua | Belum tepat. Batas dua berkaitan model Hanbali yang berbeda. Lihat [[#3]].
-pembahasan: Tidak; itu empat bentuk perubahan hukum. Keputusan mengikuti hubungan, keadaan, dan ketentuan yang telah dibedakan di atas.
+pembahasan: Empat taqdir mewakili perubahan hukum: lahir mati, laki-laki berapa pun, satu perempuan, dan perempuan berbilang.
 rujukan: R13-3, R13-4, R13-15, R13-20
 ```
 
@@ -163,9 +148,9 @@ rujukan: R13-3, R13-15, R13-20
 
 ## Ringkasnya
 
-Pembagian sebelum kelahiran memisahkan hak yang sudah pasti dari hak yang masih bergantung pada keadaan janin. Posisi Syafi’i tidak membatasi jumlah janin dan menahan bagian mitra ashabahnya.
+Kelompokkan ahli waris menurut dampak janin pada bagiannya.
 
-- Nol, sampai jumlah dan keadaan kelahiran jelas.
-- Tidak; itu empat bentuk perubahan hukum.
+- Mitra ashabah janin dibayar nol menurut Syafi’i.
+- Empat taqdir bukan batas jumlah janin.
 
 Pertanyaan berikutnya dilanjutkan pada [[>13-4-haml-contoh]].

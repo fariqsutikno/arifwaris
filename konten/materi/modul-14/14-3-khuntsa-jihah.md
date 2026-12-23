@@ -3,7 +3,7 @@ slug: 14-3-khuntsa-jihah
 modul: 14
 urutan: 3
 judul: Khuntsa: pengertian dan arah warisnya
-tujuan: Setelah pelajaran ini kamu bisa menentukan keputusan pembagian dan batas penerapannya pada kasus yang dibahas.
+tujuan: Setelah pelajaran ini kamu bisa mengenali khuntsa musykil dan menentukan dua taqdir yang dihitung.
 durasi: 6
 tahap: lanjutan
 prasyarat: 14-2-mafqud-ahli-waris
@@ -12,9 +12,9 @@ singgung: 14-4-khuntsa-pola
 
 ```alur
 tahap: lanjutan
-tanya: Apa yang perlu dipastikan sebelum bagian pada kasus ini dapat diserahkan?
+tanya: Jenis kelaminnya sudah jelas atau masih musykil, dan apa hubungan nasabnya?
 bekal: urutan keputusan dan hasil pelajaran [[>14-2-mafqud-ahli-waris]]
-hasil: keputusan mengenai penerima, bagian yang pasti, dan hal yang perlu diselesaikan lebih dahulu
+hasil: dua taqdir yang siap dihitung, atau satu hitungan bila sudah jelas
 ```
 
 ```peta
@@ -42,11 +42,6 @@ jawab: Tidak boleh tanpa dasar. Menuliskannya tanpa tanda yang menjelaskan dapat
 
 Sumber membedakan musykil yang masih diharapkan jelas, misalnya belum balig, dan yang tidak diharapkan menjadi jelas. Menurut Syafi’i, keduanya tetap memakai bagian yang yakin dan menahan bagian yang diragukan. Jangan langsung berpindah ke rata-rata hanya karena orang tersebut telah dewasa.
 
-```dasar
-Ketentuan bagian ini mengikuti posisi Syafi’i dan rincian kaidah pada sumber pembahasan ini.
-rujukan: R13-9
-```
-
 ```matriks
 kolom: Ghairu musykil | Musykil
 Keadaan | Sudah ada tanda yang menjelaskan | Belum jelas
@@ -65,11 +60,6 @@ Cara menghitung | Ikuti jenis kelamin yang telah ditetapkan | Menurut Syafi’i:
 | Wala’ | Pihak dalam hubungan wala’ |
 
 Tentukan hubungan nasabnya terlebih dahulu. Jika ia anak pewaris, dua taqdirnya ialah anak laki-laki dan anak perempuan, bukan orang yang bebas berpindah ke hubungan keluarga lain.
-
-```dasar
-Ketentuan bagian ini mengikuti posisi Syafi’i dan rincian kaidah pada sumber pembahasan ini.
-rujukan: R13-9
-```
 
 ```ingat
 judul: Cara mengingat: empat arah khuntsa
@@ -96,11 +86,6 @@ rujukan: R13-9
 Sumber menyebut tanda biologis sebagai dasar penentuan; pemeriksaan medis merupakan petunjuk yang dipertimbangkan, dan penetapan yang sesuai diperlukan. Menurut Syafi’i, pengakuan khuntsa sendiri diterima sebagaimana nukilan sumber. Pelajar tidak diminta menetapkan kondisi seseorang hanya dari cerita singkat.
 
 Setelah hubungan dan status musykilnya jelas, susun [[taqdir|taqdir]] laki-laki dan perempuan. Keempat pola hasil dan cara menahan bagian dibahas pada [[>14-4-khuntsa-pola]].
-
-```dasar
-Ketentuan bagian ini mengikuti posisi Syafi’i dan rincian kaidah pada sumber pembahasan ini.
-rujukan: R13-9
-```
 
 ```cara-berpikir
 judul: Urutan memeriksa khuntsa
@@ -135,10 +120,10 @@ harapan: lihat berkas
 kode: K-14.3-1
 tingkat: dasar
 tanya: Jika tanda sudah menentukan jenis kelamin, bagaimana menghitungnya?
-* Ikuti jenis kelamin yang telah jelas | Tepat. Perhatikan syarat dan akibatnya pada penjelasan pelajaran ini.
+* Ikuti jenis kelamin yang telah jelas | Tepat. Keraguannya sudah hilang.
 - Selalu tahan separuh hartanya | Belum tepat. Penahanan terkait keraguan yang masih ada. Lihat [[#2]].
 - Selalu rata-rata dua jenis kelamin | Belum tepat. Rata-rata bukan aturan Syafi’i. Lihat [[#3]].
-pembahasan: Ikuti jenis kelamin yang telah jelas. Keputusan mengikuti hubungan, keadaan, dan ketentuan yang telah dibedakan di atas.
+pembahasan: Khuntsa yang sudah punya tanda penjelas (ghairu musykil) dihitung sesuai jenis kelamin yang ditetapkan.
 rujukan: R13-9
 ```
 
@@ -146,10 +131,10 @@ rujukan: R13-9
 kode: K-14.3-2
 tingkat: dasar
 tanya: Dalam pembahasan ini, apakah khuntsa ditempatkan sebagai pasangan pewaris?
-* Tidak | Tepat. Perhatikan syarat dan akibatnya pada penjelasan pelajaran ini.
+* Tidak | Tepat. Pasangan bukan arah yang mungkin.
 - Ya, sebagai suami dan istri bersamaan | Belum tepat. Pasangan bukan arah yang mungkin dalam pembahasan ini. Lihat [[#2]].
 - Ya, asal tidak ada anak | Belum tepat. Ketiadaan anak tidak mengubah arah tersebut. Lihat [[#3]].
-pembahasan: Tidak. Keputusan mengikuti hubungan, keadaan, dan ketentuan yang telah dibedakan di atas.
+pembahasan: Khuntsa hanya muncul pada arah keturunan, saudara, paman, dan wala’.
 rujukan: R13-9
 ```
 
@@ -166,9 +151,9 @@ rujukan: R13-9
 
 ## Ringkasnya
 
-Hubungan keluarga, status yang belum pasti, dan urutan wafat harus diperiksa sebelum pembayaran akhir. Bagian yang ditahan diselesaikan menurut keadaan yang terbukti.
+Tentukan hubungan nasab dulu, baru periksa tandanya.
 
-- Ikuti jenis kelamin yang telah jelas.
-- Tidak.
+- Bila tanda sudah jelas, ikuti jenis kelamin itu.
+- Khuntsa tidak ditempatkan sebagai pasangan atau orang tua.
 
 Pertanyaan berikutnya dilanjutkan pada [[>14-4-khuntsa-pola]].

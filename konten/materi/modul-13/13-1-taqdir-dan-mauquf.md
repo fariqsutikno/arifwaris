@@ -3,8 +3,8 @@ slug: 13-1-taqdir-dan-mauquf
 modul: 13
 urutan: 1
 judul: Memperkirakan dan menahan bagian
-tujuan: Setelah pelajaran ini kamu bisa menentukan keputusan pembagian dan batas penerapannya pada kasus yang dibahas.
-durasi: 7
+tujuan: Setelah pelajaran ini kamu bisa menyusun taqdir, membayar bagian terkecil yang pasti, dan menahan sisanya.
+durasi: 5
 tahap: lanjutan
 prasyarat: 12-4-arham-pasangan-dan-aul
 singgung: 13-2-haml-syarat
@@ -12,9 +12,9 @@ singgung: 13-2-haml-syarat
 
 ```alur
 tahap: lanjutan
-tanya: Apa yang perlu dipastikan sebelum bagian pada kasus ini dapat diserahkan?
+tanya: Berapa yang boleh dibayar ketika status seorang ahli waris belum pasti?
 bekal: urutan keputusan dan hasil pelajaran [[>12-4-arham-pasangan-dan-aul]]
-hasil: keputusan mengenai penerima, bagian yang pasti, dan hal yang perlu diselesaikan lebih dahulu
+hasil: bagian yang dibayar sekarang dan bagian yang ditahan
 ```
 
 ```peta
@@ -40,11 +40,6 @@ jawab: Tidak aman. Kalau yang hilang ternyata hidup, hartanya ikut terambil. Tet
 
 Pada setiap kemungkinan, jalankan alur biasa: tentukan ahli waris, penghalang, [[hajb|hajb]], bagian, penyebut, penyesuaian, dan [[tashih|tashih]]. Setelah hasilnya sebanding pada satu penyebut, bandingkan hak orang yang sama antarkemungkinan.
 
-```dasar
-Ketentuan bagian ini mengikuti posisi Syafi’i dan rincian kaidah pada sumber pembahasan ini.
-rujukan: R13-4, R13-8, R13-9
-```
-
 ```ingat
 judul: Cara mengingat: tiga kata kerja
 - Susun | satu alur penuh untuk tiap kemungkinan (2)
@@ -58,11 +53,6 @@ penutup: Taqdir bukan menebak kemungkinan terbesar: **semua kemungkinan yang rel
 Menurut prinsip Syafi’i, setiap pihak diberi bagian terkecil yang pasti menjadi haknya. Orang yang gugur pada satu kemungkinan belum diberi apa pun. Jumlah bagian terkecil tiap orang tidak harus menghabiskan harta; sisanya memang ditahan.
 
 Misalnya ibu, saudara laki-laki sebapak yang hadir, dan saudara laki-laki sebapak yang hilang. Pada penyebut 12, bagian pasti ibu 2 dan saudara yang hadir 5; sisanya 5 ditahan. Jika yang hilang hidup, 5 itu menjadi haknya. Jika ia wafat sebelum pewaris, tambahan ibu 2 dan saudara yang hadir 3 diambil dari bagian yang ditahan. Keadaan orang hilang dibahas pada [[>14-2-mafqud-ahli-waris]].
-
-```dasar
-Ketentuan bagian ini mengikuti posisi Syafi’i dan rincian kaidah pada sumber pembahasan ini.
-rujukan: R13-4, R13-8, R13-9
-```
 
 ```soal
 kode: K-13.1-3
@@ -80,11 +70,6 @@ rujukan: R13-4
 Ketika bukti atau putusan membuat status jelas, hitung hak akhir pada keadaan yang terbukti. Kurangi bagian yang sudah diterima masing-masing; selisihnya dibayar dari harta yang ditahan. Jangan membagi ulang seolah pembayaran pertama belum pernah ada.
 
 Perdamaian dapat menjadi jalan penyelesaian bagian yang masih diperselisihkan sesuai ketentuan kasusnya. Menahan harta tidak menghapus hak: catatan jumlah yang sudah dibayar dan jumlah yang masih ditahan perlu dipertahankan.
-
-```dasar
-Ketentuan bagian ini mengikuti posisi Syafi’i dan rincian kaidah pada sumber pembahasan ini.
-rujukan: R13-4, R13-8, R13-9
-```
 
 ```tebak
 tanya: Jelaskan ke temanmu dengan kata sendiri: mengapa setelah status jelas kita tidak membagi ulang dari nol?
@@ -120,10 +105,10 @@ harapan: lihat berkas
 kode: K-13.1-1
 tingkat: dasar
 tanya: Apa yang dipakai untuk pembayaran awal?
-* Bagian terkecil yang pasti bagi setiap orang | Tepat. Perhatikan syarat dan akibatnya pada penjelasan pelajaran ini.
+* Bagian terkecil yang pasti bagi setiap orang | Tepat. Itu yang sudah pasti menjadi haknya di setiap kemungkinan.
 - Kemungkinan yang paling mungkin terjadi | Belum tepat. Taqdir membandingkan hak, bukan peluang. Lihat [[#2]].
 - Rata-rata semua kemungkinan | Belum tepat. Posisi Syafi’i memakai bagian yakin, bukan rata-rata. Lihat [[#3]].
-pembahasan: Bagian terkecil yang pasti bagi setiap orang. Keputusan mengikuti hubungan, keadaan, dan ketentuan yang telah dibedakan di atas.
+pembahasan: Pembayaran awal hanya memberi yang yakin, sehingga hak orang lain tidak terambil sebelum status jelas.
 rujukan: R13-4, R13-8, R13-9
 ```
 
@@ -131,10 +116,10 @@ rujukan: R13-4, R13-8, R13-9
 kode: K-13.1-2
 tingkat: dasar
 tanya: Orang gugur pada satu kemungkinan menerima berapa sekarang?
-* Nol; bagiannya belum pasti | Tepat. Perhatikan syarat dan akibatnya pada penjelasan pelajaran ini.
+* Nol; bagiannya belum pasti | Tepat. Belum ada bagian yang yakin untuknya.
 - Bagian terbesarnya | Belum tepat. Itu dapat mengambil hak pihak lain. Lihat [[#2]].
 - Selalu separuh | Belum tepat. Tidak ada kaidah separuh untuk semua kasus. Lihat [[#3]].
-pembahasan: Nol; bagiannya belum pasti. Keputusan mengikuti hubungan, keadaan, dan ketentuan yang telah dibedakan di atas.
+pembahasan: Bagian terkecilnya di antara semua kemungkinan adalah nol, jadi belum ada yang dibayarkan kepadanya.
 rujukan: R13-4, R13-8, R13-9
 ```
 
@@ -151,9 +136,10 @@ rujukan: R13-4, R13-8
 
 ## Ringkasnya
 
-Pembagian sebelum kelahiran memisahkan hak yang sudah pasti dari hak yang masih bergantung pada keadaan janin. Posisi Syafi’i tidak membatasi jumlah janin dan menahan bagian mitra ashabahnya.
+Susun semua kemungkinan, bayar yang pasti, tahan sisanya.
 
-- Bagian terkecil yang pasti bagi setiap orang.
-- Nol; bagiannya belum pasti.
+- Setiap orang menerima bagian terkecilnya lebih dahulu.
+- Yang gugur di salah satu kemungkinan belum menerima apa pun.
+- Setelah status jelas, bayar selisihnya dari yang ditahan.
 
 Pertanyaan berikutnya dilanjutkan pada [[>13-2-haml-syarat]].

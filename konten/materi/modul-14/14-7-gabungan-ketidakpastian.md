@@ -3,7 +3,7 @@ slug: 14-7-gabungan-ketidakpastian
 modul: 14
 urutan: 7
 judul: Jika ketidakpastian lebih dari satu
-tujuan: Setelah pelajaran ini kamu bisa menentukan keputusan pembagian dan batas penerapannya pada kasus yang dibahas.
+tujuan: Setelah pelajaran ini kamu bisa menggabungkan beberapa ketidakpastian dalam satu perhitungan.
 durasi: 6
 tahap: lanjutan
 prasyarat: 14-6-gharqa-hanbali
@@ -12,9 +12,9 @@ singgung: 15-1-murtad
 
 ```alur
 tahap: lanjutan
-tanya: Apa yang perlu dipastikan sebelum bagian pada kasus ini dapat diserahkan?
+tanya: Berapa kombinasi yang harus diperiksa, dan berapa yang pasti dibayar?
 bekal: urutan keputusan dan hasil pelajaran [[>14-6-gharqa-hanbali]]
-hasil: keputusan mengenai penerima, bagian yang pasti, dan hal yang perlu diselesaikan lebih dahulu
+hasil: daftar kombinasi dan bagian terkecil setiap orang
 ```
 
 ```peta
@@ -52,11 +52,6 @@ Setiap sumber ketidakpastian menghasilkan pilihan menurut madzhabnya. Gabungkan 
 
 Dua [[mafqud|mafqud]] mempunyai empat kombinasi: keduanya hidup, pertama hidup dan kedua wafat, pertama wafat dan kedua hidup, serta keduanya wafat. Jika ditambah satu [[khuntsa-musykil|khuntsa]], setiap kombinasi mempunyai dua [[taqdir|taqdir]] jenis kelamin sehingga menjadi delapan sebelum penyederhanaan.
 
-```dasar
-Ketentuan bagian ini mengikuti posisi Syafi’i dan rincian kaidah pada sumber pembahasan ini.
-rujukan: R13-4, R13-8, R13-9
-```
-
 ```matriks
 kolom: Syafi’i | Hanbali
 Taqdir haml | Empat bentuk | Enam taqdir
@@ -75,11 +70,6 @@ Empat bentuk taqdir [[haml|haml]] Syafi’i dibahas pada [[>13-3-haml-bagian-dit
 
 Gabungan yang memberikan pembagian identik boleh diringkas agar hitungan lebih ringan. Ringkasan tidak boleh menghapus suatu hasil yang mengubah hak siapa pun.
 
-```dasar
-Ketentuan bagian ini mengikuti posisi Syafi’i dan rincian kaidah pada sumber pembahasan ini.
-rujukan: R13-4, R13-8, R13-9
-```
-
 ```ingat
 judul: Cara mengingat: tiga larangan
 - Jangan menjumlahkan | dua masalah terpisah dapat memakai harta dua kali
@@ -93,11 +83,6 @@ penutup: Ringkasan boleh menggabungkan hasil yang **identik**, tidak boleh mengh
 Jumlah kemungkinan dapat bertambah sangat cepat. Jika jumlahnya melewati batas perhitungan aplikasi, data perlu diperjelas atau kasus perlu ditangani lebih lanjut; jangan memotong kemungkinan secara sembarang. Batas teknis tidak boleh dijadikan alasan menganggap seseorang wafat atau mengurangi jumlah janin.
 
 Penyusunan gabungan merupakan kaidah hisab operasional dari prinsip bagian yang yakin, bukan contoh gabungan yang dinukil dari kitab. Pada lintas madzhab, aturan rata-rata untuk khuntsa dapat berbeda dari aqall untuk janin. Jangan mencampurkan keduanya tanpa menyusun urutan perhitungannya dengan jelas.
-
-```dasar
-Ketentuan bagian ini mengikuti posisi Syafi’i dan rincian kaidah pada sumber pembahasan ini.
-rujukan: R13-4, R13-8, R13-9
-```
 
 ```cara-berpikir
 judul: Urutan menangani lebih dari satu ketidakpastian
@@ -134,10 +119,10 @@ harapan: lihat berkas
 kode: K-14.7-1
 tingkat: dasar
 tanya: Dua mafqud dan satu khuntsa menghasilkan berapa kombinasi dasar?
-* 8 | Tepat. Perhatikan syarat dan akibatnya pada penjelasan pelajaran ini.
+* 8 | Tepat. Empat kombinasi mafqud dikalikan dua taqdir khuntsa.
 - 4 | Belum tepat. Empat hanya kombinasi dua mafqud. Lihat [[#2]].
 - 6 | Belum tepat. Jumlah pilihan dikalikan, bukan ditambah. Lihat [[#3]].
-pembahasan: 8. Keputusan mengikuti hubungan, keadaan, dan ketentuan yang telah dibedakan di atas.
+pembahasan: Dua mafqud memberi 4 kombinasi dan satu khuntsa memberi 2 pilihan, sehingga 4 × 2 = 8.
 rujukan: R13-4, R13-8, R13-9
 ```
 
@@ -145,10 +130,10 @@ rujukan: R13-4, R13-8, R13-9
 kode: K-14.7-2
 tingkat: dasar
 tanya: Jika jumlah kemungkinan melewati batas aplikasi?
-* Perjelas data atau tangani kasus lebih lanjut | Tepat. Perhatikan syarat dan akibatnya pada penjelasan pelajaran ini.
+* Perjelas data atau tangani kasus lebih lanjut | Tepat. Kemungkinan tidak boleh dipotong sembarang.
 - Hapus sebagian kemungkinan secara acak | Belum tepat. Itu dapat menghilangkan hak. Lihat [[#2]].
 - Anggap seluruh mafqud wafat | Belum tepat. Batas hitung bukan bukti kematian. Lihat [[#3]].
-pembahasan: Perjelas data atau tangani kasus lebih lanjut. Keputusan mengikuti hubungan, keadaan, dan ketentuan yang telah dibedakan di atas.
+pembahasan: Batas hitung aplikasi bukan batas hak. Lengkapi data atau tangani kasusnya lebih lanjut.
 rujukan: R13-4, R13-8, R13-9
 ```
 
@@ -165,9 +150,9 @@ rujukan: R13-4, R13-8, R13-9
 
 ## Ringkasnya
 
-Hubungan keluarga, status yang belum pasti, dan urutan wafat harus diperiksa sebelum pembayaran akhir. Bagian yang ditahan diselesaikan menurut keadaan yang terbukti.
+Kombinasi dikalikan, bukan dijumlahkan.
 
-- 8.
-- Perjelas data atau tangani kasus lebih lanjut.
+- Dua mafqud dan satu khuntsa memberi 8 kombinasi.
+- Batas aplikasi tidak boleh mengurangi kemungkinan.
 
 Pertanyaan berikutnya dilanjutkan pada [[>15-1-murtad]].

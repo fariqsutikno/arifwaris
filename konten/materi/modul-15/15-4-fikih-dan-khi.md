@@ -148,10 +148,10 @@ rujukan: R19-5
 kode: K-15.4-2
 tingkat: dasar
 tanya: Kapan persetujuan wasiat kepada ahli waris sah menurut Syafi’i?
-* Sesudah pewaris wafat | Tepat. Perhatikan syarat dan akibatnya pada penjelasan pelajaran ini.
+* Sesudah pewaris wafat | Tepat. Persetujuan diberikan setelah pewaris wafat.
 - Cukup semasa pewaris sehat | Belum tepat. Persetujuan sebelum wafat belum menggantikannya. Lihat [[#2]].
 - Tidak perlu persetujuan jika keluarga dekat | Belum tepat. Hubungan dekat tidak menghapus syarat. Lihat [[#3]].
-pembahasan: Sesudah pewaris wafat. Keputusan mengikuti hubungan, keadaan, dan ketentuan yang telah dibedakan di atas.
+pembahasan: Menurut Syafi’i, persetujuan semasa pewaris hidup tidak menggantikan persetujuan ahli waris setelah ia wafat.
 rujukan: R01-4, R01-5, R19-5
 ```
 

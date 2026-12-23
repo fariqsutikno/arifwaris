@@ -154,7 +154,7 @@ tanya: Apa hasil akhir saham kakek dan saudari dalam akdariyyah?
 * 8 dan 4 dari 27 | Tepat. Gabungan keduanya dibagi 2 : 1.
 - 1 dan 3 dari 9 sebagai hasil terakhir | Belum tepat. Itu baru tahap sebelum penggabungan ([[#3]]).
 - Kakek 1/6 dan saudari selalu nol | Belum tepat. Akdariyyah adalah pengecualian ([[#1]]).
-pembahasan: Periksa susunan lalu gunakan kaidah yang sesuai, sebelum mengubahnya menjadi saham.
+pembahasan: Dalam akdariyyah, bagian kakek dan saudari digabung lalu dibagi 2 : 1, sehingga hasilnya 8 dan 4 dari 27.
 rujukan: R08-5
 ```
 

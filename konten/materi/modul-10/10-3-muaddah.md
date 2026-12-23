@@ -155,7 +155,7 @@ tanya: Kakek, saudara laki-laki kandung, saudara laki-laki sebapak. Siapa meneri
 * Saudara kandung | Tepat. Sebapak ikut dihitung terhadap kakek, tetapi tidak menerima bagian.
 - Kandung dan sebapak sama rata | Belum tepat. Kedudukan menerima sisa berbeda ([[#2]]).
 - Kakek mengambil semuanya | Belum tepat. Dalam posisi Syafi'i saudara tidak otomatis gugur oleh kakek ([[#2]]).
-pembahasan: Periksa susunan lalu gunakan kaidah yang sesuai, sebelum mengubahnya menjadi saham.
+pembahasan: Saudara sebapak ikut dihitung saat membandingkan bagian kakek, tetapi sesudah itu saudara kandung yang menerima sisanya.
 rujukan: R08-4
 ```
 

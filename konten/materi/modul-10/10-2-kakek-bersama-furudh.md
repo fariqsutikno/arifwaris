@@ -169,7 +169,7 @@ tanya: Dalam contoh istri, kakek, tiga saudara kandung, apa yang dipilih kakek?
 * 1/3 sisa, yaitu 1/4 total | Tepat. Ini nilai terbesar di antara tiga pilihan.
 - 1/3 seluruh harta | Belum tepat. Dengan furudh, pilihan ini adalah sepertiga sisa ([[#2]]).
 - Muqasamah selalu, tanpa perbandingan | Belum tepat. Tiga pilihan harus diperiksa ([[#2]]).
-pembahasan: Periksa susunan lalu gunakan kaidah yang sesuai, sebelum mengubahnya menjadi saham.
+pembahasan: Setelah bagian pasti, ada tiga pilihan untuk kakek. Di susunan ini 1/3 sisa (1/4 dari total) paling besar.
 rujukan: R08-3
 ```
 

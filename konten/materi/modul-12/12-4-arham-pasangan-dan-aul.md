@@ -3,7 +3,7 @@ slug: 12-4-arham-pasangan-dan-aul
 modul: 12
 urutan: 4
 judul: Dzawil arham bersama pasangan, dan 'aul
-tujuan: Setelah pelajaran ini kamu bisa menentukan keputusan pembagian dan batas penerapannya pada kasus yang dibahas.
+tujuan: Setelah pelajaran ini kamu bisa membagi harta ketika suami atau istri hadir bersama dzawil arham.
 durasi: 6
 tahap: lanjutan
 prasyarat: 12-3-arham-sabq-dan-dua-jalur
@@ -12,9 +12,9 @@ singgung: 13-1-taqdir-dan-mauquf
 
 ```alur
 tahap: lanjutan
-tanya: Apa yang perlu dipastikan sebelum bagian pada kasus ini dapat diserahkan?
+tanya: Berapa bagian pasangan, dan bagaimana sisanya dibagi?
 bekal: urutan keputusan dan hasil pelajaran [[>12-3-arham-sabq-dan-dua-jalur]]
-hasil: keputusan mengenai penerima, bagian yang pasti, dan hal yang perlu diselesaikan lebih dahulu
+hasil: bagian pasangan dan bagian dzawil arham pada satu penyebut
 ```
 
 ## Gambaran masalah
@@ -40,11 +40,6 @@ Dzawil arham bersama pasangan | -> #1
 ```
 
 Setelah bagian pasangan dikeluarkan, sisa harta menjadi satu keseluruhan baru untuk dibagi dengan [[tanzil|tanzil]]. Dalam contoh pembuka, suami memperoleh 1 dari 2, cucu melalui anak perempuan memperoleh 1 dari 2. Jangan memasukkan suami ke hitungan perantara lalu menguranginya.
-
-```dasar
-Ketentuan bagian ini mengikuti posisi Syafi’i dan rincian kaidah pada sumber pembahasan ini.
-rujukan: R14-12, R14-13
-```
 
 ## Satukan pembagian yang sudah terpisah
 
@@ -72,11 +67,6 @@ penutup: Jumlah istri memengaruhi **tashih**, bukan besar bagian kelompok pasang
 
 Pada baris terakhir, seperempat milik kelompok istri dibagi lagi kepada empat orang. Jumlah istri memengaruhi [[tashih|tashih]], bukan besar bagian kelompok pasangan.
 
-```dasar
-Ketentuan bagian ini mengikuti posisi Syafi’i dan rincian kaidah pada sumber pembahasan ini.
-rujukan: R14-12, R14-13
-```
-
 ## Batas aul antarperantara
 
 
@@ -90,11 +80,6 @@ Dalam masalah dzawil arham, 'aul hanya dari ashl 6 menjadi 7. Ashl 12 dan 24 ber
 kolom: Dalam masalah antarperantara | Pada penyebut akhir
 'Aul | Hanya dari 6 menjadi 7 | Boleh lebih besar dari 7
 Sebabnya | Pasangan sudah dikeluarkan ke masalah tersendiri | Penyatuan dengan pasangan dan tashih membesarkan penyebut
-```
-
-```dasar
-Ketentuan bagian ini mengikuti posisi Syafi’i dan rincian kaidah pada sumber pembahasan ini.
-rujukan: R14-12, R14-13
 ```
 
 ## Perhatikan keputusan di Lab
@@ -124,10 +109,10 @@ menyusul: Video 4 menit bernarasi: suami dan istri melangkah keluar dahulu, lalu
 kode: K-12.4-1
 tingkat: dasar
 tanya: Berapa suami bersama anak laki-laki dari anak perempuan?
-* 1/2 | Tepat. Perhatikan syarat dan akibatnya pada penjelasan pelajaran ini.
+* 1/2 | Tepat. Dzawil arham tidak menurunkan bagian pasangan.
 - 1/4 | Belum tepat. Dzawil arham bukan keturunan ahli waris yang menurunkan suami. Lihat [[#2]].
 - Ikut aul bersama perantara | Belum tepat. Bagian pasangan dikeluarkan penuh lebih dahulu. Lihat [[#3]].
-pembahasan: 1/2. Keputusan mengikuti hubungan, keadaan, dan ketentuan yang telah dibedakan di atas.
+pembahasan: Suami tetap mendapat 1/2 penuh, karena cucu dari anak perempuan bukan keturunan yang menurunkan bagiannya.
 rujukan: R14-12, R14-13
 ```
 
@@ -135,10 +120,10 @@ rujukan: R14-12, R14-13
 kode: K-12.4-2
 tingkat: dasar
 tanya: Pada masalah antarperantara dzawil arham, aul paling jauh dari berapa menjadi berapa?
-* 6 menjadi 7 | Tepat. Perhatikan syarat dan akibatnya pada penjelasan pelajaran ini.
+* 6 menjadi 7 | Tepat. Pasangan sudah dikeluarkan lebih dahulu.
 - 12 menjadi 13 | Belum tepat. Pasangan dikeluarkan ke masalah tersendiri. Lihat [[#2]].
 - 24 menjadi 27 | Belum tepat. Itu batas aul pada masalah biasa, bukan masalah antarperantara dzawil arham. Lihat [[#3]].
-pembahasan: 6 menjadi 7. Keputusan mengikuti hubungan, keadaan, dan ketentuan yang telah dibedakan di atas.
+pembahasan: Ashl 12 dan 24 berkaitan dengan pasangan. Karena pasangan sudah dipisahkan, aul antarperantara hanya dari 6 menjadi 7.
 rujukan: R14-12, R14-13
 ```
 
@@ -166,9 +151,9 @@ rujukan: R14-12
 
 ## Ringkasnya
 
-Dzawil arham memerlukan pemeriksaan syarat pewarisan, jalur perantara, dan urutan pendahuluan sebelum bagiannya dapat dibagikan.
+Keluarkan pasangan lebih dahulu, baru bagi sisanya.
 
-- 1/2.
-- 6 menjadi 7.
+- Pasangan mendapat bagian penuh: suami 1/2, istri 1/4.
+- Aul antarperantara hanya dari 6 menjadi 7.
 
 Pertanyaan berikutnya dilanjutkan pada [[>13-1-taqdir-dan-mauquf]].

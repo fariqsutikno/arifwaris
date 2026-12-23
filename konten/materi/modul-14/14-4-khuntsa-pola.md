@@ -3,7 +3,7 @@ slug: 14-4-khuntsa-pola
 modul: 14
 urutan: 4
 judul: Khuntsa: empat pola warisan
-tujuan: Setelah pelajaran ini kamu bisa menentukan keputusan pembagian dan batas penerapannya pada kasus yang dibahas.
+tujuan: Setelah pelajaran ini kamu bisa menghitung bagian yang dibayar dan ditahan pada kasus khuntsa.
 durasi: 6
 tahap: lanjutan
 prasyarat: 14-3-khuntsa-jihah
@@ -12,9 +12,9 @@ singgung: 14-5-gharqa
 
 ```alur
 tahap: lanjutan
-tanya: Apa yang perlu dipastikan sebelum bagian pada kasus ini dapat diserahkan?
+tanya: Berapa bagian terkecil setiap orang di antara dua taqdir?
 bekal: urutan keputusan dan hasil pelajaran [[>14-3-khuntsa-jihah]]
-hasil: keputusan mengenai penerima, bagian yang pasti, dan hal yang perlu diselesaikan lebih dahulu
+hasil: pembayaran awal dan saham yang ditahan
 ```
 
 ```peta
@@ -48,11 +48,6 @@ jawab: Dibayar penuh, karena tidak ada keraguan dalam besar bagiannya. Penahanan
 
 Pola terakhir dibayar penuh karena tidak ada keraguan dalam besar bagian. Pada tiga pola lainnya, posisi Syafi’i memberikan bagian terkecil kepada khuntsa **dan setiap ahli waris lain**, lalu menahan sisanya. Bukan hanya khuntsa yang dibandingkan haknya.
 
-```dasar
-Ketentuan bagian ini mengikuti posisi Syafi’i dan rincian kaidah pada sumber pembahasan ini.
-rujukan: R13-9
-```
-
 ```matriks
 kolom: Kedua taqdir sama | Kedua taqdir berbeda
 Dibayar sekarang | Bagian penuh, tanpa keraguan | Bagian terkecil, untuk khuntsa dan setiap ahli waris lain
@@ -71,11 +66,6 @@ Jika cucu itu laki-laki, ayah menerima 1/6, dua anak perempuan 4/6, dan cucu men
 
 Lima dari enam [[saham|saham]] dibayar, satu saham ditahan. Jika jenis kelamin laki-laki ditetapkan, satu saham itu untuk cucu. Jika perempuan, satu saham menjadi tambahan ayah.
 
-```dasar
-Ketentuan bagian ini mengikuti posisi Syafi’i dan rincian kaidah pada sumber pembahasan ini.
-rujukan: R13-9
-```
-
 ```soal
 kode: K-14.4-3
 tingkat: menengah
@@ -92,11 +82,6 @@ rujukan: R13-9
 Menurut Syafi’i, bagian yang diragukan ditahan sampai jelas atau pihak yang berhak berdamai. Hanbali membedakan yang masih diharapkan jelas dengan yang tidak: pada keadaan kedua digunakan separuh bagian laki-laki ditambah separuh bagian perempuan. Maliki memakai rata-rata, sedangkan Hanafi mengambil [[taqdir|taqdir]] paling merugikan khuntsa.
 
 Perbedaan ini mengubah pembayaran awal. Memilih angka rata-rata dari dua kolom contoh di atas tidak lagi menyajikan cara Syafi’i, walaupun jumlah seluruh harta tetap habis.
-
-```dasar
-Ketentuan bagian ini mengikuti posisi Syafi’i dan rincian kaidah pada sumber pembahasan ini.
-rujukan: R13-9
-```
 
 ```lipat
 judul: Cara empat madzhab menyelesaikan khuntsa
@@ -142,10 +127,10 @@ harapan: lihat berkas
 kode: K-14.4-1
 tingkat: dasar
 tanya: Siapa yang diberi bagian terkecil menurut Syafi’i?
-* Khuntsa dan seluruh ahli waris yang terpengaruh | Tepat. Perhatikan syarat dan akibatnya pada penjelasan pelajaran ini.
+* Khuntsa dan seluruh ahli waris yang terpengaruh | Tepat. Hak setiap orang dibandingkan pada kedua taqdir.
 - Khuntsa saja | Belum tepat. Hak setiap orang dibandingkan, bukan hanya khuntsa. Lihat [[#2]].
 - Ayah saja | Belum tepat. Semua pihak perlu diperiksa. Lihat [[#3]].
-pembahasan: Khuntsa dan seluruh ahli waris yang terpengaruh. Keputusan mengikuti hubungan, keadaan, dan ketentuan yang telah dibedakan di atas.
+pembahasan: Taqdir jenis kelamin dapat mengubah bagian ahli waris lain, jadi semuanya menerima bagian terkecilnya dulu.
 rujukan: R13-9
 ```
 
@@ -153,10 +138,10 @@ rujukan: R13-9
 kode: K-14.4-2
 tingkat: dasar
 tanya: Pada contoh, satu saham ditahan untuk siapa?
-* Menunggu hasil; bisa untuk cucu atau tambahan ayah | Tepat. Perhatikan syarat dan akibatnya pada penjelasan pelajaran ini.
+* Menunggu hasil; bisa untuk cucu atau tambahan ayah | Tepat. Penerimanya bergantung pada jenis kelamin yang nanti ditetapkan.
 - Pasti untuk cucu | Belum tepat. Pada taqdir perempuan, cucu gugur. Lihat [[#2]].
 - Pasti untuk dua anak perempuan | Belum tepat. Bagian kedua anak perempuan sudah tetap 4/6. Lihat [[#3]].
-pembahasan: Menunggu hasil; bisa untuk cucu atau tambahan ayah. Keputusan mengikuti hubungan, keadaan, dan ketentuan yang telah dibedakan di atas.
+pembahasan: Bila cucu ternyata laki-laki, satu saham itu untuknya. Bila perempuan, menjadi tambahan ayah.
 rujukan: R13-9
 ```
 
@@ -173,9 +158,9 @@ rujukan: R13-9
 
 ## Ringkasnya
 
-Hubungan keluarga, status yang belum pasti, dan urutan wafat harus diperiksa sebelum pembayaran akhir. Bagian yang ditahan diselesaikan menurut keadaan yang terbukti.
+Bandingkan hak semua orang di kedua taqdir.
 
-- Khuntsa dan seluruh ahli waris yang terpengaruh.
-- Menunggu hasil; bisa untuk cucu atau tambahan ayah.
+- Menurut Syafi’i, semua menerima bagian terkecil.
+- Cara rata-rata bukan cara Syafi’i.
 
 Pertanyaan berikutnya dilanjutkan pada [[>14-5-gharqa]].

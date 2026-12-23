@@ -3,7 +3,7 @@ slug: 15-1-murtad
 modul: 15
 urutan: 1
 judul: Murtad
-tujuan: Setelah pelajaran ini kamu bisa menentukan keputusan pembagian dan batas penerapannya pada kasus yang dibahas.
+tujuan: Setelah pelajaran ini kamu bisa menerapkan kedudukan orang murtad sebagai ahli waris dan sebagai pewaris.
 durasi: 6
 tahap: penghalang
 prasyarat: 14-7-gabungan-ketidakpastian
@@ -12,9 +12,9 @@ singgung: 15-2-lian-dan-zina
 
 ```alur
 tahap: penghalang
-tanya: Apa yang perlu dipastikan sebelum bagian pada kasus ini dapat diserahkan?
+tanya: Apakah statusnya sudah ditetapkan, dan ia ahli waris atau pewaris?
 bekal: urutan keputusan dan hasil pelajaran [[>14-7-gabungan-ketidakpastian]]
-hasil: keputusan mengenai penerima, bagian yang pasti, dan hal yang perlu diselesaikan lebih dahulu
+hasil: keputusan dikeluarkan dari susunan atau harta diarahkan ke baitul mal
 ```
 
 ## Gambaran masalah
@@ -48,11 +48,6 @@ judul: Cara mengingat: tiga langkah
 penutup: Dugaan keluarga **bukan** dasar mengubah hak seseorang.
 ```
 
-```dasar
-Ketentuan bagian ini mengikuti posisi Syafi’i dan rincian kaidah pada sumber pembahasan ini.
-rujukan: R13-13
-```
-
 ## Jika orang tersebut menjadi pewaris
 
 Menurut Syafi’i, harta orang yang mati dalam kemurtadannya menjadi fai’ untuk baitul mal. Jangan menggunakan daftar ahli waris muslimnya untuk membagi harta tersebut seperti kasus seorang muslim yang wafat.
@@ -66,11 +61,6 @@ Yang dilakukan sistem | Dikeluarkan pada tahap penghalang | Tidak dibagi lewat d
 ```lipat
 judul: Pendapat Abu Hanifah tentang harta yang diperoleh saat masih Islam
 Abu Hanifah mempunyai pendapat berbeda mengenai harta yang diperoleh ketika masih Islam. Perbedaan itu tidak boleh dipakai sebagai hasil Syafi’i. Sebut posisi madzhab sebelum menjelaskan arah hartanya, sebab pokok persoalannya bukan sekadar perubahan penyebut.
-```
-
-```dasar
-Ketentuan bagian ini mengikuti posisi Syafi’i dan rincian kaidah pada sumber pembahasan ini.
-rujukan: R13-13
 ```
 
 ```soal
@@ -129,10 +119,10 @@ harapan: ISTRI 1, ANAK_LK 7; ashl 8
 kode: K-15.1-1
 tingkat: dasar
 tanya: Apakah tuduhan keluarga cukup menetapkan status murtad dalam sistem?
-* Tidak; diperlukan putusan resmi | Tepat. Perhatikan syarat dan akibatnya pada penjelasan pelajaran ini.
+* Tidak; diperlukan putusan resmi | Tepat. Dugaan keluarga tidak cukup.
 - Ya, jika keluarga mayoritas sepakat | Belum tepat. Status ini tidak ditetapkan dengan suara terbanyak. Lihat [[#2]].
 - Ya, jika dapat mengubah bagian | Belum tepat. Akibat pada hitungan bukan bukti status. Lihat [[#3]].
-pembahasan: Tidak; diperlukan putusan resmi. Keputusan mengikuti hubungan, keadaan, dan ketentuan yang telah dibedakan di atas.
+pembahasan: Status murtad memengaruhi hak waris, sehingga harus ditetapkan lewat putusan resmi sebelum menghitung.
 rujukan: R13-13
 ```
 
@@ -140,10 +130,10 @@ rujukan: R13-13
 kode: K-15.1-2
 tingkat: dasar
 tanya: Menurut Syafi’i, harta orang yang mati dalam kemurtadannya diarahkan ke mana?
-* Fai’ untuk baitul mal | Tepat. Perhatikan syarat dan akibatnya pada penjelasan pelajaran ini.
+* Fai’ untuk baitul mal | Tepat. Harta itu tidak dibagi sebagai warisan.
 - Selalu dibagi kepada anak muslimnya | Belum tepat. Itu bukan posisi Syafi’i yang dibahas. Lihat [[#2]].
 - Selalu diberikan kepada saudara tertua | Belum tepat. Usia tertua tidak menjadi dasar pembagian. Lihat [[#3]].
-pembahasan: Fai’ untuk baitul mal. Keputusan mengikuti hubungan, keadaan, dan ketentuan yang telah dibedakan di atas.
+pembahasan: Menurut Syafi’i, harta orang yang mati dalam kemurtadannya menjadi fai’ untuk baitul mal.
 rujukan: R13-13
 ```
 
@@ -160,9 +150,9 @@ rujukan: R13-13
 
 ## Ringkasnya
 
-Penentuan status dan hubungan nasab mendahului penghitungan bagian. Jangan membentuk sebab waris hanya dari pengasuhan atau dugaan hubungan keluarga.
+Status dipastikan dulu, baru menghitung.
 
-- Tidak; diperlukan putusan resmi.
-- Fai’ untuk baitul mal.
+- Murtad tidak mewarisi siapa pun.
+- Menurut Syafi’i, hartanya menjadi fai’ untuk baitul mal.
 
 Pertanyaan berikutnya dilanjutkan pada [[>15-2-lian-dan-zina]].

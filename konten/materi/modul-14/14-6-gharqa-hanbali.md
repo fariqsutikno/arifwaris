@@ -3,8 +3,8 @@ slug: 14-6-gharqa-hanbali
 modul: 14
 urutan: 6
 judul: Gharqa menurut madzhab Hanbali
-tujuan: Setelah pelajaran ini kamu bisa menentukan keputusan pembagian dan batas penerapannya pada kasus yang dibahas.
-durasi: 7
+tujuan: Setelah pelajaran ini kamu bisa memisahkan tilad dan tharif dalam metode Hanbali untuk gharqa.
+durasi: 5
 tahap: lanjutan
 prasyarat: 14-5-gharqa
 singgung: 14-7-gabungan-ketidakpastian
@@ -12,9 +12,9 @@ singgung: 14-7-gabungan-ketidakpastian
 
 ```alur
 tahap: lanjutan
-tanya: Apa yang perlu dipastikan sebelum bagian pada kasus ini dapat diserahkan?
+tanya: Harta mana yang asli, dan siapa yang boleh mewarisinya?
 bekal: urutan keputusan dan hasil pelajaran [[>14-5-gharqa]]
-hasil: keputusan mengenai penerima, bagian yang pasti, dan hal yang perlu diselesaikan lebih dahulu
+hasil: pembagian terpisah untuk setiap tilad menurut Hanbali
 ```
 
 ```peta
@@ -128,10 +128,10 @@ harapan: lihat berkas
 kode: K-14.6-1
 tingkat: dasar
 tanya: Apakah rekan musibah mewarisi kembali dari tharif?
-* Tidak; tharif hanya untuk ahli waris yang hidup | Tepat. Perhatikan syarat dan akibatnya pada penjelasan pelajaran ini.
+* Tidak; tharif hanya untuk ahli waris yang hidup | Tepat. Ini mencegah harta berputar.
 - Ya, terus diulang sampai habis | Belum tepat. Itu menimbulkan putaran yang hendak dihindari. Lihat [[#2]].
 - Ya, asalkan penyebut disamakan | Belum tepat. Penyamaan penyebut tidak mengubah batas pewarisan. Lihat [[#3]].
-pembahasan: Tidak; tharif hanya untuk ahli waris yang hidup. Keputusan mengikuti hubungan, keadaan, dan ketentuan yang telah dibedakan di atas.
+pembahasan: Tharif adalah harta yang diterima dari rekan musibah. Ia hanya diteruskan kepada ahli waris yang hidup.
 rujukan: R13-19
 ```
 
@@ -139,10 +139,10 @@ rujukan: R13-19
 kode: K-14.6-2
 tingkat: dasar
 tanya: Apakah 144, 288, dan 72 wajib disatukan?
-* Tidak; masing-masing untuk tilad orang yang berbeda | Tepat. Perhatikan syarat dan akibatnya pada penjelasan pelajaran ini.
+* Tidak; masing-masing untuk tilad orang yang berbeda | Tepat. Setiap tilad punya penyebut sendiri.
 - Ya, ketiganya satu harta bersama | Belum tepat. Kepemilikan tilad tidak dicampur. Lihat [[#2]].
 - Tidak; cukup hitung tilad pertama saja | Belum tepat. Setiap harta asli tetap harus diselesaikan. Lihat [[#3]].
-pembahasan: Tidak; masing-masing untuk tilad orang yang berbeda. Keputusan mengikuti hubungan, keadaan, dan ketentuan yang telah dibedakan di atas.
+pembahasan: 144, 288, dan 72 adalah penyebut untuk harta asli tiga orang yang berbeda, jadi tidak disatukan.
 rujukan: R13-19
 ```
 
@@ -159,9 +159,9 @@ rujukan: R13-19
 
 ## Ringkasnya
 
-Hubungan keluarga, status yang belum pasti, dan urutan wafat harus diperiksa sebelum pembayaran akhir. Bagian yang ditahan diselesaikan menurut keadaan yang terbukti.
+Metode ini khusus Hanbali, bukan cara Syafi’i.
 
-- Tidak; tharif hanya untuk ahli waris yang hidup.
-- Tidak; masing-masing untuk tilad orang yang berbeda.
+- Tharif hanya diteruskan kepada ahli waris yang hidup.
+- Penyebut tiap tilad berdiri sendiri.
 
 Pertanyaan berikutnya dilanjutkan pada [[>14-7-gabungan-ketidakpastian]].
