@@ -35758,6 +35758,20 @@
    "id": "{jumlah} soal hitung dikerjakan",
    "ar": "{jumlah} مسائل حسابية محلولة",
    "versiTerbit": 873
+  },
+  {
+   "kunci": "narasi.langkah.bagian.ashabah_saudari_kakek.narasi",
+   "halaman": "narasi",
+   "id": "{subjek} tidak diberi bagian pasti karena ada kakek, jadi mengambil sisa sebagai {ashabah}. Bila lebih dari satu, sisanya dibagi sama rata.",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "narasi.langkah.bagian.ashabah_saudari_kakek.papan",
+   "halaman": "narasi",
+   "id": "{subjek}: sisa · {bil_ghair}",
+   "ar": null,
+   "versiTerbit": 873
   }
  ]
 }

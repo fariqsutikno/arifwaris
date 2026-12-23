@@ -6,12 +6,15 @@
 //   2. pilih yang terbesar untuk kakek: muqasamah / 1/3 (tanpa furudh), atau
 //      muqasamah / 1/3 sisa / 1/6 (dengan furudh). Seri → muqasamah.
 //   3. ada kandung dan sebapak sekaligus → mu'addah: sebapak ikut dihitung, bagiannya ke kandung.
+// [R08-3] Saudari tanpa saudara lk tetap diashabahkan kakek ("seperti bersama saudara lk"), juga saat ada anak/cucu pr;
+// jadi tidak ada cabang ma'al ghair di sini.
 // Akdariyyah ditangani pemanggil (bagian.ts) karena polanya furudh khusus.
 
 import { bandingkan, pecahan, kali, kurang, type Pecahan } from '@waris/math';
 import type { PilihanJadd, IdOrang, LangkahJejak } from '../types.js';
-import { adalahLakiLaki, buatKelompok, satuanRuus, type AhliWaris, type KelompokBagian, type TidakDidukung } from './model.js';
+import { adalahLakiLaki, buatKelompok, satuanRuus, type AhliWaris, type KelompokBagian } from './model.js';
 
+const NOL = pecahan(0n);
 const SATU = pecahan(1n);
 const SUDUS = pecahan(1n, 6n);
 const NISF = pecahan(1n, 2n);
@@ -24,16 +27,7 @@ export function jaddWalIkhwah(
   jadd: AhliWaris,
   daftarSaudara: AhliWaris[],
   jumlahFurudh: Pecahan,
-  adaFaruMuannats: boolean,
-): { daftarKelompok: KelompokBagian[]; jejak: LangkahJejak[] } | TidakDidukung {
-  if (adaFaruMuannats && !daftarSaudara.some(adalahLakiLaki)) {
-    return {
-      status: 'TIDAK_DIDUKUNG',
-      alasan: "Kakek bersama saudari yang menjadi ashabah ma'al ghair (ada anak/cucu pr) belum dirinci KB bab 08.",
-      refs: ['R08-3'],
-    };
-  }
-
+): { daftarKelompok: KelompokBagian[]; jejak: LangkahJejak[] } {
   const daftarKelompok: KelompokBagian[] = [];
   const jejak: LangkahJejak[] = [];
   const sisa = kurang(SATU, jumlahFurudh);
@@ -43,7 +37,7 @@ export function jaddWalIkhwah(
   if (jumlahFurudh.n > 0n && bandingkan(sisa, SUDUS) <= 0) {
     daftarKelompok.push(buatKelompok('KAKEK', { [jadd.idOrang]: 1n }, { jenis: 'fardh', fardh: SUDUS }));
     jejak.push({ tahap: 'furudh', refs: ['R08-3'], jenis: 'FARDH', kelompok: 'KAKEK', fardh: SUDUS,
-      alasan: { kode: 'JADD_SISA_SEDIKIT', sisa } });
+      alasan: { kode: 'JADD_SISA_SEDIKIT', sisa: sisa.n < 0n ? NOL : sisa } }); // furudh bisa melebihi harta ('aul); yang tersisa tetap 0
     daftarKelompok.push(buatKelompok('IKHWAH', bobotSatuan(daftarSaudara), { jenis: 'ashabah', jenisAshabah: jenisAshabah(daftarSaudara) }));
     jejak.push({ tahap: 'ashabah', refs: ['R08-3'], jenis: 'ASHABAH', kelompok: 'IKHWAH', jenisAshabah: jenisAshabah(daftarSaudara) });
     return { daftarKelompok, jejak };

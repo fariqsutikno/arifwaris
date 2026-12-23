@@ -50,6 +50,21 @@ Ketentuan:
 - 1/6: 2.67/16.
 → Kakek 1/3 sisa. Tashih 12: istri 3, kakek 3, saudara 6 (masing-masing 2).
 
+**Saudari saja (tanpa saudara lk) bersama kakek dan anak/cucu pr**: kaidah 8.3 berlaku tanpa perubahan. Bersama kakek, saudari
+berkedudukan seperti bersama saudara lk: ia ikut muqasamah 2:1 atas sisa setelah fardh anak/cucu pr, bukan mengambil sisa itu
+sendirian sebagai ashabah ma'al ghair (bab 05). Anak dan cucu pr termasuk ashabul furudh yang mewarisi bersama kakek dan saudara
+(Raudhah 6/24–25). Berlaku juga di [HNB] (Mughni 6/316) dan [MLK] (al-Isyraf 2/1027).
+
+| Ahli waris (Mughni 6/316–317) | Terbaik untuk kakek | Hasil |
+|---|---|---|
+| Anak pr, saudari, kakek | Muqasamah | 6: anak pr 3, kakek 2, saudari 1 |
+| 2 anak pr, saudari, kakek | Muqasamah | 9: anak pr 6, kakek 2, saudari 1 |
+| Istri, anak pr, saudari, kakek | Muqasamah | 8: istri 1, anak pr 4, kakek 2, saudari 1 |
+| Anak pr, 5 saudari, kakek | 1/6 (= 1/3 sisa) | 30: anak pr 15, kakek 5, saudari 10 |
+
+Pembanding di luar madzhab Zaid (tidak dipakai sistem): pada kasus pertama Ali memberi kakek 1/6 dan sisanya untuk saudari;
+Ibnu Mas'ud membagi sisa sama rata antara keduanya (Mughni 6/316).
+
 ## 8.4 [SYF]: Al-Mu'addah [R08-4]
 1. Saudara **kandung** "menghitungkan" saudara **sebapak** bersama mereka terhadap kakek untuk memperkecil bagian kakek.
 2. Setelah bagian kakek ditetapkan, saudara sebapak **tidak mendapat apa-apa**; bagiannya **dikembalikan** kepada saudara kandung.
@@ -93,7 +108,7 @@ Kode: **[Q]** Al-Qur'an · **[H]** Hadits · **[A]** Atsar sahabat · **[IJ]** I
 |---|---|---|---|---|
 | R08-1 | Saudara tidak gugur oleh kakek | RDH | Raudhah 6/23 (Bab 3, Mirats al-Jadd ma'a al-Ikhwah) · shamela:499/2312 | «لم يسقطوا على الصحيح. وقال المزني: يسقطون، واختاره... ابن سريج، وابن اللبان» |
 | R08-2 | Tanpa ashabul furudh: terbaik dari muqasamah atau 1/3 | RDH | Raudhah 6/23–24 · shamela:499/2312 shamela:499/2313 | «فللجد الأوفر من مقاسمتهم وثلث جميع المال... وضابطه أن الإخوة والأخوات، إن كانوا مثليه، فالقسمة والثلث سواء. وإن كانوا دون مثليه، فالقسمة أوفر» |
-| R08-3 | Dengan ashabul furudh: terbaik dari tiga; sisa ≤ 1/6 | RDH | Raudhah 6/24 · shamela:499/2313 | «فللجد خير الأمور الثلاثة، وهي مقاسمة الإخوة والأخوات، وثلث ما يبقى، وسدس جميع المال»; bila sisa ≤ 1/6: «فيفرض للجد السدس... وعلى هذه التقديرات الثلاثة يسقط الإخوة والأخوات» |
+| R08-3 | Dengan ashabul furudh: terbaik dari tiga; sisa ≤ 1/6 | RDH | Raudhah 6/24 · shamela:499/2313 | «فللجد خير الأمور الثلاثة، وهي مقاسمة الإخوة والأخوات، وثلث ما يبقى، وسدس جميع المال»; bila sisa ≤ 1/6: «فيفرض للجد السدس... وعلى هذه التقديرات الثلاثة يسقط الإخوة والأخوات». Saudari saja + anak pr: «وأصحاب الفروض الوارثون مع الجد والإخوة ستة: البنت، وبنت الابن...» (6/24) dan «لا فرق فيما ذكرناه بين أن يتمحض مع الجد إخوة أو أخوات، أو يختلطوا، فالجد في الأحوال كلها كأخ، والأخوات معه كهن مع أخ» (6/25 · shamela:499/2314). Kasus eksplisit: Mughni 6/316 «وإذا كانت بنت وأخت وجد، فللبنت النصف، وما بقي فبين الجد والأخت، على ثلاثة أسهم، للجد سهمان، وللأخت سهم» · shamela:8463/2638; [MLK] al-Isyraf 2/1027 · shamela:14245/909 |
 | R08-4 | Mu'addah | RDH | Raudhah 6/24 · shamela:499/2313 | «لكن هنا يعد أولاد الأبوين أولاد الأب على الجد في القسمة... والواحدة تأخذ إلى النصف. فإن بقي شيء، فلأولاد الأب» |
 | R08-5 | Saudari tidak diberi fardh bersama kakek, kecuali akdariyyah | RDH | Raudhah 6/25 · shamela:499/2314 | «فلا يفرض لهن معه ولا تعال مسألة بسببهن... وهذا أصل مطرد إلا في المسألة الأكدرية... وتصح من سبعة وعشرين، للزوج تسعة، وللأم ستة، وللأخت أربعة، وللجد ثمانية» |
 | R08-6 | Madzhab Zaid bin Tsabit dalam jadd | A | Madzhab Zaid dalam jadd: BHQ 6/409 no. 12445 (jalur Ibrahim an-Nakha'i; termasuk akdariyyah) · shamela:7861/14334; ad-Darimi (ed. az-Zahrani) 2/965 · shamela:36114/965; hadits keutamaan Zaid «وأفرضهم زيد بن ثابت» (at-Tirmidzi no. 3790; Ibnu Majah no. 154) | Dasar penisbatan madzhab Syafi'i pada Zaid dalam fara'idh. |

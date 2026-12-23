@@ -137,7 +137,6 @@ export function jalankanTahapAhliWaris(input: InputEngine): HasilTahapAhliWaris 
   // 2. Bagian tiap kelompok: fardh, ashabah, dan kasus khusus (bab 07/08).
   // Semua kandidat ikut dikirim karena yang mahjub tetap bisa mengurangi bagian orang lain [R06-6].
   const hasilBagian = tetapkanBagian(hajb.efektif, kandidat, aturan);
-  if ('status' in hasilBagian) return hasilBagian;
 
   return {
     status: 'AHLI_WARIS', statusOrang, daftarKelompok: hasilBagian.daftarKelompok, adaDzawilArham,
