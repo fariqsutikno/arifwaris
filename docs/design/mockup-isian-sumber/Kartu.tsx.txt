@@ -7,16 +7,16 @@ import { LABEL_SEHARI, KETERANGAN_HUBUNGAN } from '../src/konten/ahliWaris';
 import { orangDenganKunci } from '../src/isianBagian';
 import { keadaanTerpilih } from '../src/keadaanBaris';
 import { ubahNama } from '../src/checklist';
-import { keadaanOrang } from '../src/keadaanOrang';
 import { BATAS_NAMA_HURUF } from '../src/pewaris';
-import { DialogKonfirmasi } from '../src/ui/Dialog';
 import { Ikon } from '../src/ui/Ikon';
 import { Tombol } from '../src/ui/komponen';
 import * as P from './pertanyaan';
 import type { Isian, Pertanyaan } from './pertanyaan';
 
 interface Props {
-  isian: Isian; ubah: (isian: Isian) => void; p: Pertanyaan; tandai: boolean; disorot: IdOrang | null;
+  isian: Isian;
+  /** `dihapus` = orang yang memang sengaja dihapus; kalau orang lain ikut hilang, halaman bertanya dulu. */
+  ubah: (isian: Isian, dihapus?: IdOrang) => void; p: Pertanyaan; tandai: boolean; disorot: IdOrang | null;
   saatLanjut: () => void; labelLanjut: string;
   /** Sebab pertanyaan ini baru muncul karena jawaban lama diubah. */
   baru?: string | undefined;
@@ -26,11 +26,9 @@ const SEKALI_KETUK = ['yaTidak', 'pilih'];
 
 export function PertanyaanTerbuka({ isian, ubah, p, tandai, disorot, saatLanjut, labelLanjut, baru }: Props) {
   const judul = useRef<HTMLHeadingElement>(null);
-  const [akanTidak, setAkanTidak] = useState(false);
   const { kasus, jawab } = isian;
   const kurang = tandai ? p.kurang : null;
   const ada = p.orang.length > 0 || jawab[p.id] === 'ya';
-  const pilihTidak = () => (p.orang.length ? setAkanTidak(true) : ubah(P.jawabAda(isian, p, false)));
   const salahPilih = kurang !== null && !ada && !jawab[p.id];
   return (
     <div className="tanya-terbuka" id={`tanya-${p.id}`}>
@@ -39,7 +37,7 @@ export function PertanyaanTerbuka({ isian, ubah, p, tandai, disorot, saatLanjut,
       {p.keterangan && <p className="keterangan-kartu">{p.keterangan}</p>}
       {p.bentuk === 'orang' && <>
         <Pilihan label={p.teks} salah={salahPilih} terpilih={ada ? 'ya' : jawab[p.id] as string | undefined} pilihan={[['ya', 'Ya'], ['tidak', 'Tidak']]}
-          saatPilih={nilai => (nilai === 'ya' ? (p.kunci.length === 1 && !p.orang.length ? ubah(P.tambahOrang(isian, p, p.kunci[0]!)) : ubah(P.jawabAda(isian, p, true))) : pilihTidak())} />
+          saatPilih={nilai => (nilai === 'ya' ? (p.kunci.length === 1 && !p.orang.length ? ubah(P.tambahOrang(isian, p, p.kunci[0]!)) : ubah(P.jawabAda(isian, p, true))) : ubah(P.jawabAda(isian, p, false)))} />
         {ada && <DaftarOrang {...{ isian, ubah, p, tandai, disorot }} />}
       </>}
       {p.bentuk === 'tetap' && <DaftarTetap {...{ isian, ubah, p, tandai, disorot }} />}
@@ -68,12 +66,6 @@ export function PertanyaanTerbuka({ isian, ubah, p, tandai, disorot, saatLanjut,
         {/* Ya/Tidak yang belum dijawab maju sendiri begitu ditekan, jadi tombolnya tidak ditampilkan dulu. */}
         {(p.bentuk === 'tetap' || p.bentuk === 'anakSiapa' || ada || !!jawab[p.id]) && <Tombol onClick={saatLanjut}>{labelLanjut}</Tombol>}
       </div>
-      {akanTidak && (
-        <DialogKonfirmasi bahaya judul="Ganti jawaban jadi Tidak?" labelLanjut="Ya, hapus" labelBatal="Batal" saatBatal={() => setAkanTidak(false)}
-          saatLanjut={() => { setAkanTidak(false); ubah(P.jawabAda(isian, p, false)); }}>
-          <p>Yang ikut terhapus: {p.orang.flatMap(id => [id, ...P.cabang(isian, p, id)]).map(id => P.nama(kasus, id)).join(', ')}.</p>
-        </DialogKonfirmasi>
-      )}
     </div>
   );
 }
@@ -136,7 +128,7 @@ function DaftarOrang({ isian, ubah, p, tandai, disorot }: Omit<Props, 'saatLanju
     {p.kunci.map(kunci => {
       const orang = p.orang.filter(id => orangDenganKunci(kasus, p.milik, kunci).includes(id));
       const label = LABEL_SEHARI[kunci]!;
-      const penuh = !P.bolehTambah(isian, p, kunci);
+      const penuh = P.alasanPenuh(isian, p, kunci);
       const satuSaja = kunci === 'SUAMI';
       const keterangan = KETERANGAN_HUBUNGAN[kunci];
       const kosongTerakhir = [...orang].reverse().find(id => keadaanTerpilih(kasus, id) === null && !kasus.graf.orang[id]!.nama);
@@ -146,13 +138,13 @@ function DaftarOrang({ isian, ubah, p, tandai, disorot }: Omit<Props, 'saatLanju
             <div className="hitung-label hitung-lebar">
               <span className="nama-kontrol">{satuJenis ? 'Berapa istri?' : label}{keterangan && !satuJenis && <small>{keterangan}</small>}</span>
               <span className="hitung" role="group" aria-label={`Jumlah ${label}`}>
-                <button type="button" aria-label={`Kurangi ${label}`} onClick={() => { const sasaran = kosongTerakhir ?? orang.at(-1); if (sasaran && (kosongTerakhir || orang.length)) ubah(P.hapusOrang(isian, p, sasaran)); }}
+                <button type="button" aria-label={`Kurangi ${label}`} onClick={() => { const sasaran = kosongTerakhir ?? orang.at(-1); if (sasaran && (kosongTerakhir || orang.length)) ubah(P.hapusOrang(isian, p, sasaran), sasaran); }}
                   {...(orang.length && !kosongTerakhir ? { hidden: true } : {})} aria-disabled={orang.length === 0 || undefined}>−</button>
                 <b aria-live="polite">{orang.length}</b>
-                <button type="button" aria-label={`Tambah ${label}`} aria-disabled={penuh || undefined} onClick={() => ubah(P.tambahOrang(isian, p, kunci))}>+</button>
+                <button type="button" aria-label={`Tambah ${label}`} aria-disabled={!!penuh || undefined} onClick={() => ubah(P.tambahOrang(isian, p, kunci))}>+</button>
               </span>
             </div>
-            {penuh && <p className="kecil redup">Istri paling banyak 4.</p>}
+            {penuh && <p className="kecil redup">{penuh}</p>}
             {p.tidakDapat?.[kunci] && <p className="kecil redup" role="status">{p.tidakDapat[kunci]}</p>}
           </div>}
           {orang.map(id => <BarisOrang key={id} {...{ isian, ubah, p, tandai, kunci, id }} {...sifat({ kunci: id, id })} disorot={disorot === id} bisaHapus />)}
@@ -169,7 +161,6 @@ const KEADAAN: Array<['hidup' | 'wafat' | 'belumTahu', string]> = [['hidup', 'Ma
 function BarisOrang({ isian, ubah, p, tandai, kunci, id, disorot, terbuka, saatBuka, jawab: simpan, bisaHapus = false }: {
   isian: Isian; ubah: Props['ubah']; terbuka: boolean; saatBuka: () => void; jawab: (isian: Isian) => void; p: Pertanyaan; tandai: boolean; kunci: KunciAhliWaris; id?: IdOrang | undefined; disorot: boolean; bisaHapus?: boolean;
 }) {
-  const [akanHapus, setAkanHapus] = useState(false);
   const { kasus, jawab } = isian;
   const orang = id ? kasus.graf.orang[id] : undefined;
   const peran = P.SEBUTAN_TETAP[kunci] && p.bentuk === 'tetap' ? P.sebutTetap(kasus, p.milik, kunci) : orang ? P.kapital(P.nama({ ...kasus, graf: ubahNama(kasus.graf, id!, '') }, id!)) : LABEL_SEHARI[kunci]!;
@@ -180,8 +171,6 @@ function BarisOrang({ isian, ubah, p, tandai, kunci, id, disorot, terbuka, saatB
   const kurang = tandai ? (id ? P.kurangOrang(isian, id, p.milik) : `${peran}: masih hidup atau sudah wafat?`) : null;
   const pilih = (nilai: 'hidup' | 'wafat' | 'belumTahu') => simpan(p.bentuk === 'tetap' ? P.aturTetap(isian, p, kunci, nilai) : P.aturKeadaan(isian, p, id!, nilai));
   const waktu = id ? P.waktuTerpilih(kasus, id) : null;
-  const ikut = id ? P.cabang(isian, p, id) : [];
-  const hapus = () => ubah(P.hapusOrang(isian, p, id!));
   const mintaNama = !!id && P.perluNama(kasus, id);
   const isiNama = (nama: string) => {
     const [adanya, idnya] = id ? [isian, id] as const : P.adakanTetap(isian, p, kunci);
@@ -222,13 +211,8 @@ function BarisOrang({ isian, ubah, p, tandai, kunci, id, disorot, terbuka, saatB
         {kurang && <span className="salah">{kurang}</span>}</>}
       </div>
       {!terbuka && <button type="button" className="aksi-teks buka-baris" aria-label={`${lengkap ? 'Ubah' : 'Isi'} ${siapa}`} onClick={saatBuka}>{lengkap ? 'Ubah' : 'Isi'}</button>}
-      {terbuka && bisaHapus && <button type="button" className="aksi-teks hapus" aria-label={`Hapus ${siapa}`} onClick={() => (ikut.length || keadaanOrang(kasus, id!) === 'wafatSesudah' ? setAkanHapus(true) : hapus())}>
+      {terbuka && bisaHapus && <button type="button" className="aksi-teks hapus" aria-label={`Hapus ${siapa}`} onClick={() => ubah(P.hapusOrang(isian, p, id!), id)}>
         <Ikon nama="sampah" ukuran={15} />Hapus</button>}
-      {akanHapus && (
-        <DialogKonfirmasi bahaya judul={`Hapus ${siapa}?`} labelLanjut="Hapus" labelBatal="Batal" saatBatal={() => setAkanHapus(false)} saatLanjut={() => { setAkanHapus(false); hapus(); }}>
-          <p>{ikut.length ? `Yang ikut terhapus: ${ikut.map(lain => P.nama(kasus, lain)).join(', ')}.` : `Kartu keluarga ${siapa} ikut hilang.`}</p>
-        </DialogKonfirmasi>
-      )}
     </div>
   );
 }

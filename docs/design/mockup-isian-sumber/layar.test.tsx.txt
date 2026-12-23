@@ -214,6 +214,9 @@ test('satu istri tidak dianggap ibu semua anak: ditanya begitu ia wafat belakang
 
 test.each([1, 2, 3, 4, 5, 6])('klik acak %i: yang tampil tidak hilang, yang ditekan berubah, tidak ada kunci bocor', benih => {
   const r = () => { benih = (benih * 1103515245 + 12345) % 2147483648; return benih / 2147483648; };
+  // Separuhnya dimulai dari keluarga yang sudah punya almarhum kedua; dari awal, klik acak jarang sampai ke sana.
+  if (benih % 2 === 0) tekan(screen.getByRole('button', { name: 'Ayah wafat belakangan' }));
+  const dasar = benih;
   const sidik = () => ({
     tanya: terbuka()?.id,
     jenis: [...document.querySelectorAll('.tanya-terbuka .nama-kontrol')].map(satu => satu.firstChild!.textContent),
@@ -229,7 +232,8 @@ test.each([1, 2, 3, 4, 5, 6])('klik acak %i: yang tampil tidak hilang, yang dite
     const terkunci = sasaran.getAttribute('aria-disabled') === 'true';
     tekan(sasaran);
     const dialog = document.querySelector('[data-batal]');
-    if (dialog) { tekan(dialog); continue; }
+    // Kadang dibatalkan, kadang disetujui; yang disetujui memang menghapus baris.
+    if (dialog) { tekan((dasar + langkah) % 2 ? dialog : dialog.parentElement!.querySelector('button:not([data-batal])')!); continue; }
     const sesudah = sidik();
     const sebutan = [...document.querySelectorAll('.tanya-terbuka .orang')].map(satu => satu.getAttribute('aria-label'));
     const jejak = `langkah ${langkah}: ${sebelum.tanya} → ${sasaran.textContent || sasaran.getAttribute('aria-label')}`;

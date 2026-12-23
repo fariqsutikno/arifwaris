@@ -121,3 +121,6 @@ button.simpul:focus-visible{outline:3px solid #ffd76a;outline-offset:2px}
 .tooltip-orang dd{margin:0;font-weight:600}
 .tooltip-orang small{margin-top:6px;font-size:13px}
 .orang:not(.isi-terbuka) .judul-bernama,.orang:not(.isi-terbuka) .judul-bernama .judul{flex:1}
+.lembar-wizard .kerangka-utama{max-width:none}
+.lembar-wizard .kerangka-langkah:not(.tanpa-samping){grid-template-columns:minmax(0,1fr) minmax(280px,34%)}
+@media (max-width:900px){.lembar-wizard .kerangka-langkah:not(.tanpa-samping){grid-template-columns:minmax(0,1fr)}}

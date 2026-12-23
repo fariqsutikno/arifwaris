@@ -59,6 +59,8 @@ function Mockup() {
   const [gerak, setGerak] = useState(0);
   /** Pertanyaan yang muncul akibat mengubah jawaban lama → jawaban mana yang diubah. */
   const [baru, setBaru] = useState<Record<string, string>>({});
+  /** Perubahan yang ikut menghapus orang lain, menunggu persetujuan. */
+  const [ditunda, setDitunda] = useState<{ isian: P.Isian; lenyap: IdOrang[]; dihapus?: IdOrang | undefined } | null>(null);
   const { kasus } = isian;
   const kartu = P.daftarKartu(isian);
   const semua = kartu.flatMap(satu => satu.daftar);
@@ -66,7 +68,7 @@ function Mockup() {
   const aktif = semua.find(p => p.id === dibuka) ?? belum[0];
   const kartuAktif = kartu.find(satu => satu.daftar.includes(aktif!)) ?? null;
 
-  const pilihSkenario = (nomor: number) => { setSkenario(nomor); setIsian(SKENARIO[nomor]!.buat()); setDibuka(null); setTandai(false); setDisorot(null); setBaru({}); };
+  const pilihSkenario = (nomor: number) => { setSkenario(nomor); setIsian(SKENARIO[nomor]!.buat()); setDibuka(null); setTandai(false); setDisorot(null); setBaru({}); setDitunda(null); };
   const keTanya = () => setGerak(kali => kali + 1);
   useEffect(tahanPosisi, []);
   useEffect(() => {
@@ -80,7 +82,11 @@ function Mockup() {
     if (aktif?.kurang) { setTandai(true); return keTanya(); }
     setDibuka(null); setTandai(false); setDisorot(null); keTanya();
   };
-  const ubah = (isianBaru: P.Isian) => {
+  const ubah = (mentah: P.Isian, dihapus?: IdOrang) => {
+    const { isian: rapi, lenyap } = P.rapikanOrang(isian, mentah);
+    if (lenyap.some(id => id !== dihapus)) setDitunda({ isian: rapi, lenyap, dihapus }); else pakai(rapi);
+  };
+  const pakai = (isianBaru: P.Isian) => {
     setIsian(isianBaru); setDisorot(null);   // tanda merah tetap sampai baris itu dibenahi; kalau hilang serentak, baris di bawahnya bergeser
     if (!aktif) return;
     // Jawaban sekali ketuk (Ya/Tidak tanpa isian lanjutan) langsung maju; yang berisi orang tetap terbuka sampai "Lanjut".
@@ -154,6 +160,10 @@ function Mockup() {
         <BarBawah saatKembali={() => {}} status={status} aksi={{ label: 'Lanjut: Periksa', sebagai: 'tombol', saatKlik: klikPeriksa }} />
       </main>
     </div>
+    {ditunda && <DialogKonfirmasi bahaya judul={ditunda.dihapus ? `Hapus ${P.nama(kasus, ditunda.dihapus)}?` : 'Ganti jawaban ini?'} labelLanjut={ditunda.dihapus ? 'Ya, hapus' : 'Ya, ganti'} labelBatal="Batal"
+      saatBatal={() => setDitunda(null)} saatLanjut={() => { pakai(ditunda.isian); setDitunda(null); }}>
+      <p>Yang ikut terhapus: {ditunda.lenyap.filter(id => id !== ditunda.dihapus).map(id => P.nama(kasus, id)).join(', ')}.</p>
+    </DialogKonfirmasi>}
     {selesai && <DialogKonfirmasi judul="Mockup selesai di sini" labelLanjut="Tutup" labelBatal="Ubah isian" saatBatal={() => setSelesai(false)} saatLanjut={() => setSelesai(false)}><HasilEngine isian={isian} /></DialogKonfirmasi>}
   </>;
 }

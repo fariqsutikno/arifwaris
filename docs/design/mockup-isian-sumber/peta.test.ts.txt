@@ -1,0 +1,150 @@
+// Robot pencari tombol yang ditolak diam-diam: di tiap keadaan keluarga, SEMUA tombol yang tampil dicoba satu per satu.
+// Tombol dianggap salah bila jawabannya tidak terpilih, menghapus orang padahal bukan tombol pengganti jawaban, atau pertanyaannya lenyap.
+// Orang lain yang ikut terhapus selalu dilaporkan rapikanOrang, dan halaman bertanya dulu; di sini dicatat sebagai DIBERITAHU.
+import { expect, test } from 'vitest';
+import { keadaanTerpilih } from '../src/keadaanBaris';
+import { orangDenganKunci } from '../src/isianBagian';
+import * as P from './pertanyaan';
+
+const acak = (benih: number) => () => { benih = (benih * 1103515245 + 12345) % 2147483648; return benih / 2147483648; };
+
+interface Tombol { nama: string; tekan: () => P.Isian; terpilih: (sesudah: P.Isian) => boolean }
+type IdOrang = string;
+
+const KEADAAN = ['hidup', 'wafat', 'belumTahu'] as const;
+const WAKTU = ['sebelum', 'sesudah', 'serentak', 'tidakDiketahui'] as const;
+const terpilihKeadaan = (isian: P.Isian, id: IdOrang) => { const satu = keadaanTerpilih(isian.kasus, id); return satu === 'hilang' ? 'belumTahu' : satu; };
+
+/** Sama dengan yang digambar Kartu.tsx untuk satu pertanyaan. */
+function tombolDi(isian: P.Isian, p: P.Pertanyaan): Tombol[] {
+  const { kasus, jawab } = isian;
+  const daftar: Tombol[] = [];
+  const barisOrang = (id: IdOrang) => {
+    for (const nilai of KEADAAN) daftar.push({ nama: `keadaan ${nilai}`, tekan: () => P.aturKeadaan(isian, p, id, nilai), terpilih: s => terpilihKeadaan(s, id) === nilai });
+    if (terpilihKeadaan(isian, id) === 'wafat') for (const waktu of WAKTU) {
+      if (P.alasanWaktu(kasus, id, p.milik, waktu)) continue;
+      daftar.push({ nama: `waktu ${waktu}`, tekan: () => P.aturWaktu(isian, p, id, waktu), terpilih: s => P.waktuTerpilih(s.kasus, id) === waktu });
+    }
+    if (terpilihKeadaan(isian, id) === 'belumTahu') for (const hilang of [true, false]) {
+      daftar.push({ nama: `hilang ${hilang}`, tekan: () => P.aturHilang(isian, id, hilang), terpilih: s => (keadaanTerpilih(s.kasus, id) === 'hilang') === hilang });
+    }
+  };
+  if (p.bentuk === 'orang') {
+    const ada = p.orang.length > 0 || jawab[p.id] === 'ya';
+    daftar.push({ nama: 'Ya', tekan: () => (p.kunci.length === 1 && !p.orang.length ? P.tambahOrang(isian, p, p.kunci[0]!) : P.jawabAda(isian, p, true)), terpilih: s => s.jawab[p.id] === 'ya' });
+    daftar.push({ nama: 'Tidak', tekan: () => P.jawabAda(isian, p, false), terpilih: s => s.jawab[p.id] === 'tidak' });
+    if (ada) for (const kunci of p.kunci) {
+      // Tambah yang sudah penuh boleh menolak: alasannya tertulis di bawahnya.
+      if (!P.alasanPenuh(isian, p, kunci) && kunci !== 'SUAMI') daftar.push({ nama: `tambah ${kunci}`, tekan: () => P.tambahOrang(isian, p, kunci), terpilih: s => tempat(s, p.id).length === p.orang.length + 1 });
+    }
+    for (const id of p.orang) {
+      barisOrang(id);
+      daftar.push({ nama: 'hapus', tekan: () => P.hapusOrang(isian, p, id), terpilih: s => !s.kasus.graf.orang[id] });
+    }
+  }
+  if (p.bentuk === 'tetap') for (const kunci of p.kunci) {
+    const id = orangDenganKunci(kasus, p.milik, kunci)[0];
+    if (id) barisOrang(id);
+    else for (const nilai of KEADAAN) daftar.push({ nama: `keadaan ${nilai} (baru)`, tekan: () => P.aturTetap(isian, p, kunci, nilai), terpilih: s => { const baru = orangDenganKunci(s.kasus, p.milik, kunci)[0]; return !!baru && terpilihKeadaan(s, baru) === nilai; } });
+  }
+  for (const [nilai] of p.pilihan ?? []) daftar.push({ nama: p.bentuk === 'pilih' ? 'pilih' : nilai, tekan: () => P.jawabPilihan(isian, p, nilai), terpilih: s => s.jawab[p.id] === nilai });
+  if (p.bentuk === 'centang' && jawab[p.id] === p.pilihan![1]![0]) for (const id of p.calon!) for (const ya of [true, false]) {
+    daftar.push({ nama: `centang ${ya}`, tekan: () => P.centang(isian, p, id, ya), terpilih: s => (s.jawab[`${p.id}!siapa`] as IdOrang[]).includes(id) === ya });
+  }
+  if (p.bentuk === 'anakSiapa') for (const id of p.calon!) for (const ya of [true, false]) {
+    daftar.push({ nama: `anakSiapa ${ya}`, tekan: () => P.jawabAnakSiapa(isian, p, id, ya), terpilih: s => s.jawab[`anakSiapa:${p.milik}:${id}`] === (ya ? 'ya' : 'tidak') });
+  }
+  return daftar;
+}
+const semuaTanya = (isian: P.Isian) => P.daftarKartu(isian).flatMap(kartu => kartu.daftar);
+const tanya0 = (isian: P.Isian, id: string) => semuaTanya(isian).filter(p => p.id === id);
+const tempat = (isian: P.Isian, id: string) => semuaTanya(isian).find(p => p.id === id)?.orang ?? [];
+const orangNyata = (isian: P.Isian) => Object.values(isian.kasus.graf.orang).filter(o => !o.penghubung && o.statusHidup !== 'dalamKandungan').map(o => o.id);
+
+const BENIH = Number(process.env.BENIH ?? 1);
+const LAMA_MS = Number(process.env.LAMA ?? 50) * 1000;
+const MAKS_ORANG = 11;
+
+test('semua tombol di ribuan keadaan keluarga: terpilih, tidak menghapus diam-diam, pertanyaannya tidak lenyap', () => {
+  const mulai = Date.now();
+  const temuan = new Map<string, { kali: number; contoh: string }>();
+  const keadaan = new Set<string>();
+  let ketukan = 0;
+  const cakupan = new Map<string, number>();
+  for (let benih = BENIH; Date.now() - mulai < LAMA_MS; benih++) {
+    const r = acak(benih * 7919);
+    const pilih = <T,>(daftar: readonly T[]) => daftar[Math.floor(r() * daftar.length)]!;
+    let isian = P.isianBaru(benih % 2 ? 'L' : 'P');
+    const jalan: string[] = [];
+    for (let langkah = 0; langkah < 70 && Date.now() - mulai < LAMA_MS; langkah++) {
+      const semua = semuaTanya(isian);
+      const terbuka = semua.find(p => p.kurang !== null);
+      if (!terbuka) break;
+      const sidik = JSON.stringify([isian.kasus.graf, isian.kasus.urutanWafat, isian.kasus.gharqa?.anggota, isian.jawab]);
+      const baru = !keadaan.has(sidik);
+      keadaan.add(sidik);
+      // Yang terbuka diuji lengkap; yang sudah dijawab bisa dibuka lagi lewat "Ubah", jadi satu di antaranya ikut diuji.
+      const lama = semua.filter(p => p.kurang === null);
+      for (const p of baru ? [terbuka, ...(lama.length ? [pilih(lama)] : [])] : []) {
+        const jenis = `${p.id.split(':')[0]} | ${p.milik === isian.kasus.graf.idPewaris ? 'almarhum 1' : isian.kasus.urutanWafat.includes(p.milik) ? 'almarhum 2+' : 'cabang'} ${isian.kasus.graf.orang[p.milik]!.jenisKelamin}`;
+        const catat = (salah: string, tombol: string, tambahan = '') => {
+          const kunci = `${salah} | ${jenis} | ${tombol}`;
+          const satu = temuan.get(kunci) ?? { kali: 0, contoh: `benih ${benih}: ${jalan.join(' > ')} >> ${p.teks} ${tambahan}` };
+          temuan.set(kunci, { ...satu, kali: satu.kali + 1 });
+        };
+        const daftar = tombolDi(isian, p);
+        if (p.kurang !== null && p.bentuk === 'orang' && isian.jawab[p.id] === 'ya' && !p.orang.length && !daftar.some(t => t.nama.startsWith('tambah'))) catat('BUNTU', '-');
+        for (const tombol of daftar) {
+          ketukan++;
+          const dicoba = `${jenis} | ${tombol.nama}`;
+          cakupan.set(dicoba, (cakupan.get(dicoba) ?? 0) + 1);
+          let sesudah: P.Isian;
+          let lenyap: IdOrang[];
+          try { ({ isian: sesudah, lenyap } = P.rapikanOrang(isian, tombol.tekan())); } catch (galat) { catat('GALAT', tombol.nama, String(galat)); continue; }
+          for (const satu of tanya0(sesudah, p.id)) {
+            const sebutan = satu.orang.map(id => P.nama(sesudah.kasus, id));
+            if (new Set(sebutan).size < sebutan.length || sebutan.includes('Kerabat')) catat('SEBUTAN KEMBAR', tombol.nama, `→ ${sebutan.join(', ')}`);
+          }
+          if (!tombol.terpilih(sesudah)) catat('DITOLAK', tombol.nama);
+          const masih = new Set(orangNyata(sesudah));
+          const hilang = orangNyata(isian).filter(id => !masih.has(id));
+          if (hilang.some(id => !lenyap.includes(id))) catat('MENGHAPUS DIAM-DIAM', tombol.nama);
+          if (lenyap.length && !['hapus', 'Tidak'].includes(tombol.nama)) {
+            // Menambah orang atau menjawab hal lain tidak pantas menghapus siapa pun.
+            catat(/^(keadaan \w+$|waktu (?!sesudah)|hilang|ya$|tidak$|pilih|anakSiapa)/.test(tombol.nama) ? 'DIBERITAHU' : 'MENGHAPUS TANPA ALASAN', tombol.nama, `→ ${lenyap.map(id => P.nama(isian.kasus, id)).join(', ')}`);
+          }
+          let tanya: P.Pertanyaan[];
+          try { tanya = semuaTanya(sesudah); } catch (galat) { catat('GALAT', tombol.nama, String(galat)); continue; }
+          const bertempat = new Set(tanya.flatMap(satu => satu.orang));
+          const hantu = [...masih].filter(id => id !== sesudah.kasus.graf.idPewaris && !bertempat.has(id));
+          if (hantu.length) catat('TIDAK TAMPIL', tombol.nama, hantu.map(id => P.nama(sesudah.kasus, id)).join(', '));
+          if (!tanya.some(satu => satu.id === p.id) && !lenyap.length) catat('PERTANYAAN LENYAP', tombol.nama);
+          // Jawaban pertanyaan lain yang sudah ditutup tidak boleh berubah tanpa disentuh.
+          const nilaiLain = (dari: P.Isian, satu: P.Pertanyaan) => satu.orang.map(id => `${id}:${terpilihKeadaan(dari, id)}:${P.waktuTerpilih(dari.kasus, id)}`).join();
+          for (const satu of lama) {
+            const kini = tanya.find(q => q.id === satu.id);
+            if (satu.id === p.id || !kini || lenyap.length) continue;
+            if (isian.jawab[satu.id] !== sesudah.jawab[satu.id] || (kini.orang.length === satu.orang.length && nilaiLain(isian, satu) !== nilaiLain(sesudah, kini))) catat('JAWABAN LAIN BERUBAH', tombol.nama, `→ ${satu.teks}`);
+          }
+        }
+      }
+      // Melangkah: jawab yang terbuka; keluarga dibuat kecil supaya sampai ke kartu almarhum berikutnya.
+      const pilihan = tombolDi(isian, terbuka).filter(t => t.nama !== 'hapus' && !t.nama.startsWith('centang false')
+        && !(t.nama.startsWith('tambah') && terbuka.orang.length && r() < .8) && !((t.nama === 'Ya' || t.nama.startsWith('tambah')) && orangNyata(isian).length >= MAKS_ORANG)
+        && !(t.nama === 'waktu sesudah' && isian.kasus.urutanWafat.length >= 2 && r() < .8));
+      // Yang sudah terisi tidak diputar-putar: utamakan tombol yang mengubah sesuatu yang kurang.
+      const maju = pilihan.filter(t => { try { const s = P.rapikanOrang(isian, t.tekan()).isian; return semuaTanya(s).find(q => q.id === terbuka.id)?.kurang !== terbuka.kurang; } catch { return false; } });
+      // Dua dari tiga keluarga diarahkan: cepat ada yang wafat belakangan dan pertanyaan lain dijawab singkat, supaya sampai ke kartu berikutnya.
+      const terarah = benih % 3 === 0 ? [] : maju.filter(t => (isian.kasus.urutanWafat.length < 1 + (benih % 2) ? /^(waktu sesudah|keadaan wafat|Ya|tambah)/ : /^(Tidak|tidak|keadaan hidup|ya$)/).test(t.nama));
+      const langkahnya = pilih(terarah.length && r() < .75 ? terarah : maju.length ? maju : pilihan);
+      if (!langkahnya) { catatBuntu(terbuka); break; }
+      jalan.push(`${terbuka.pendek}: ${langkahnya.nama}`);
+      isian = P.rapikanOrang(isian, langkahnya.tekan()).isian;
+    }
+    function catatBuntu(p: P.Pertanyaan) { temuan.set(`BUNTU | ${p.id.split(':')[0]}`, { kali: 1, contoh: jalan.join(' > ') }); }
+  }
+  console.log(`keadaan ${keadaan.size}, ketukan ${ketukan}`);
+  for (const [satu, kali] of cakupan) console.log(`CAKUP ${kali} ${satu}`);
+  for (const [kunci, { kali, contoh }] of [...temuan].sort((a, b) => b[1].kali - a[1].kali)) console.log(`${kali}x ${kunci}\n     ${contoh.slice(-420)}`);
+  expect([...temuan.keys()].filter(kunci => !kunci.startsWith('DIBERITAHU'))).toEqual([]);
+}, 120000);

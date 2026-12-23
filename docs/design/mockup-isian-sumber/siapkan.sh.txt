@@ -7,6 +7,8 @@ git -C "$AKAR" archive dda9a55a package.json pnpm-workspace.yaml tsconfig.base.j
 patch -d "$TUJUAN" -p1 < "$SUMBER/aplikasi.patch.txt"
 mkdir -p "$TUJUAN/apps/web/mockup"
 for f in "$SUMBER"/*.txt; do n=$(basename "$f" .txt); case $n in siapkan.sh|aplikasi.patch) ;; *) cp "$f" "$TUJUAN/apps/web/mockup/$n";; esac; done
+mkdir -p "$TUJUAN/apps/web/mockup/alternatif"
+for f in "$SUMBER"/alternatif/*.txt; do cp "$f" "$TUJUAN/apps/web/mockup/alternatif/$(basename "$f" .txt)"; done
 ln -sfn "$AKAR/node_modules" "$TUJUAN/node_modules"
 for d in apps/web packages/{content,data,engine,explain,latihan,math}; do
   mkdir -p "$TUJUAN/$d/node_modules/@waris"
@@ -17,3 +19,4 @@ ln -sfn "$(readlink -f "$AKAR"/node_modules/.pnpm/esbuild@*/node_modules/esbuild
 echo "cd '$TUJUAN/apps/web'"
 echo "uji:    node node_modules/vitest/vitest.mjs run mockup/"
 echo "bundel: node mockup/build.mjs '$AKAR/docs/design/mockup-isian-per-almarhum.html'"
+echo "alternatif: node mockup/alternatif/build.mjs '$AKAR/docs/design/mockup-alternatif-isian.html'"
