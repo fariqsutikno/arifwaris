@@ -70,7 +70,7 @@ describe('KisahHarta', () => {
     render(<Papan awal={kartoBertahun().kasus} />);
     const simpul = within(babak(/Budi meninggal/)).getByRole('group', { name: /Mbah Sumi/ });
     expect(simpul.className).toContain('meninggal');
-    expect(simpul.textContent).toContain('meninggal sebelum almarhum');
+    expect(simpul.textContent).toContain('wafat sebelum almarhum');
   });
 
   it('pohon kecil memakai sebutan dari sudut almarhum walau "saya" dipilih, tanpa "-mu"', () => {

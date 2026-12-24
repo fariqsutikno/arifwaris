@@ -47,8 +47,8 @@ const narasi = (kasus: Kasus) => daftarBabDari(kasus, jalankan(kasus))
   .flatMap(({ bab }) => bab.daftarBaris.flatMap(baris => baris.daftarPotongan.map(potongan => potongan.teks))).join('');
 
 describe.each([
-  ['cucu dari anak perempuan + bibi', cucuDanBibi, [CUCU, 'Saudari ayah'], ['Ayah', 'Ibu', 'Anak perempuan']],
-  ['istri + bibi', istriDanBibi, ['Istri', 'Saudari ayah'], ['Ayah', 'Ibu']],
+  ['cucu dari anak perempuan + bibi', cucuDanBibi, [CUCU, 'Bibi dari ayah'], ['Ayah', 'Ibu', 'Anak perempuan']],
+  ['istri + bibi', istriDanBibi, ['Istri', 'Bibi dari ayah'], ['Ayah', 'Ibu']],
 ])('Hasil: %s', (_, buat, penerima, diPohon) => {
   it('menyebut tiap orang seperti di isian', () => {
     const { container } = render(<Hasil kasus={buat()} idSesi="uji" tujuan={null} kirim={() => {}} />);
@@ -64,11 +64,11 @@ describe.each([
 
   it('penjelasan dan penjelasan per orang memakai sebutan itu', () => {
     const kasus = buat();
-    expect(narasi(kasus)).toContain('saudari ayah');
+    expect(narasi(kasus)).toContain('bibi dari ayah');
     expect(narasi(kasus)).not.toMatch(/kerabat (pertama|kedua)/i);
     render(<Hasil kasus={kasus} idSesi="uji" tujuan={null} kirim={() => {}} />);
-    fireEvent.click(screen.getAllByRole('button', { name: /Saudari ayah/ })[0]!);
-    expect(screen.getByRole('dialog').textContent).toMatch(/saudari ayah/);
+    fireEvent.click(screen.getAllByRole('button', { name: /Bibi dari ayah/ })[0]!);
+    expect(screen.getByRole('dialog').textContent).toMatch(/bibi dari ayah/);
     expect(screen.getByRole('dialog').textContent).not.toMatch(/kerabat (pertama|kedua)/i);
   });
 });

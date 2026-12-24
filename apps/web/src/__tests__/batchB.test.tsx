@@ -120,7 +120,7 @@ describe('pohon kecil kisah harta (B5)', () => {
     expect(container.querySelector('.node-orang.orang')).toBeNull();
     const pewaris = container.querySelector('.node-orang.meninggal')!;
     expect(pewaris.querySelector('b')!.textContent).toBe('Almarhum');
-    expect(pewaris.querySelector('.peran-node')!.textContent).toBe('meninggal sebelum almarhum');
+    expect(pewaris.querySelector('.peran-node')!.textContent).toBe('wafat sebelum almarhum');
     expect(container.querySelector(`[data-orang="${anak2}"]`)!.className).toContain('simpul-pemilik');
     expect(container.querySelector('.mini-pohon .pohon')).toBeTruthy();
   });

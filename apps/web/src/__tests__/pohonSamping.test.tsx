@@ -80,7 +80,7 @@ describe('penanda meninggal dan sebutan simpul penghubung (C5-2, C5-3)', () => {
     const simpul = container.querySelector('.node-orang.penghubung')!;
     expect(simpul.className).toContain('meninggal');
     expect(simpul.textContent).toContain('Kakek dari ayah');
-    expect(simpul.textContent).toContain('meninggal sebelum almarhum');
+    expect(simpul.textContent).toContain('wafat sebelum almarhum');
     expect(simpul.textContent).not.toMatch(/Belum bernama|sudah wafat/);
   });
 });

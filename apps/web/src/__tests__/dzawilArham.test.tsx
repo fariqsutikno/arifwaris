@@ -4,7 +4,7 @@ import { useState } from 'react';
 import { describe, expect, it } from 'vitest';
 import { hapusBaris, jawabAdaTidak, tambahBaris, tambahDzawilArham } from '../isianBagian';
 import { pilihKeadaan } from '../keadaanBaris';
-import { selesaikanJalur, type Jawaban, type KunciHubungan } from '../hubunganPohon';
+import { HUBUNGAN, selesaikanJalur, type Jawaban, type KunciHubungan } from '../hubunganPohon';
 import { dariJson, keJson, rapikanKeadaan, type Kasus } from '../kasus';
 import { anggotaBagian, bagianLengkap, buatBagian, daftarBagian } from '../kelompok';
 import { labelBawaan } from '../checklist';
@@ -31,7 +31,7 @@ describe('dzawil arham di isian [R14-5]', () => {
     const { kasus, id } = tambahHubungan(awal, 'bibiDariAyah');
     expect(angka(kasus)).toEqual({ [istriDari(kasus)]: '1/4', [id]: '3/4' });
     expect(bagianLengkap(kasus, bagian('dzawilArham'))).toBe(true);
-    expect(labelBawaan(kasus.graf, 'PEWARIS', id)).toBe('Saudari ayah');
+    expect(labelBawaan(kasus.graf, 'PEWARIS', id)).toBe('Bibi dari ayah');
   });
 
   it('tak ada siapa pun + bibi: 1/1 [R14-9]', () => {
@@ -115,10 +115,10 @@ describe('bagian dzawil arham di layar', () => {
     fireEvent.click(screen.getByRole('button', { name: 'Bibi dari ayah' }));
     fireEvent.click(within(screen.getByRole('alertdialog')).getByRole('button', { name: 'Simpan' }));
     expect(anggota()).toHaveLength(1);
-    const baris = screen.getByRole('group', { name: 'Saudari ayah' });
+    const baris = screen.getByRole('group', { name: 'Bibi dari ayah' });
     fireEvent.click(within(baris).getByRole('radio', { name: 'Masih hidup' }));
     expect(angka(terakhir)[anggota()[0]!]).toBe('3/4');
-    fireEvent.click(screen.getByRole('button', { name: 'Hapus Saudari ayah' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Hapus Bibi dari ayah' }));
     fireEvent.click(within(screen.getByRole('alertdialog')).getByRole('button', { name: 'Hapus' }));
     expect(anggota()).toEqual([]);
     fireEvent.click(radio('Tidak'));
@@ -217,4 +217,22 @@ describe('jalan keluar bila perantaranya belum tercatat', () => {
     expect(screen.getByRole('alertdialog').textContent).toContain('Aminah');
     expect(anggota()).toHaveLength(1);
   });
+});
+
+// Yang diketuk di dialog tambah = yang tertulis untuk orangnya (paman/bibi/kakek dzawil arham).
+it.each([
+  ['kakekDariIbu', 'Kakek dari ibu'],
+  ['bibiDariAyah', 'Bibi dari ayah'],
+  ['bibiDariIbu', 'Bibi dari ibu (khalah)'],
+  ['pamanDariIbu', 'Paman dari ibu (khal)'],
+  ['pamanSeibuAyah', 'Paman seibu dari ayah'],
+] as const)('sebutan %s sama dengan pilihannya', (hubungan, sebutan) => {
+  const { kasus, id } = tambahHubungan(siap(YATIM), hubungan, {});
+  expect(HUBUNGAN[hubungan].label).toBe(sebutan);
+  expect(labelBawaan(kasus.graf, 'PEWARIS', id)).toBe(sebutan);
+});
+
+it('paman ashabah dari ayah tetap disebut paman menurut perannya', () => {
+  const { kasus, id } = tambahHubungan(siap(YATIM), 'paman', { pilihan: ['ayah'] });
+  expect(labelBawaan(kasus.graf, 'PEWARIS', id)).toMatch(/^Paman(?! dari ibu| seibu)/);
 });

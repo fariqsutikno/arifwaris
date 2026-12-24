@@ -57,15 +57,18 @@ export const daftarDzawilArham = (graf: GrafKeluarga, idMayit: IdOrang): IdOrang
     .filter(peran => peran.kunci === 'DZAWIL_ARHAM' && !graf.orang[peran.idOrang]!.penghubung)
     .map(peran => peran.idOrang);
 
-/** Disebut lewat perantaranya: "Saudari ayah", "Anak perempuan dari anak perempuan". */
+/** Saudara orang tua menurut pilihan dialog ("Bibi dari ayah"); selain itu lewat perantaranya ("Anak perempuan dari anak perempuan"). */
 function sebutDzawilArham(graf: GrafKeluarga, idMayit: IdOrang, idOrang: IdOrang): string | undefined {
   const orang = graf.orang[idOrang]!;
   const laki = orang.jenisKelamin === 'L';
   const mayit = graf.orang[idMayit]!;
-  for (const [idOrangTua, asal] of [[mayit.idAyah, t('hitung.ayah')], [mayit.idIbu, t('hitung.ibu')]] as const) {
+  for (const [idOrangTua, dariAyah] of [[mayit.idAyah, true], [mayit.idIbu, false]] as const) {
     const orangTua = idOrangTua ? graf.orang[idOrangTua] : undefined;
     const bersaudara = !!orangTua && ((!!orang.idAyah && orang.idAyah === orangTua.idAyah) || (!!orang.idIbu && orang.idIbu === orangTua.idIbu));
-    if (bersaudara) return laki ? t('hitung.sebutan_saudara_orang_tua', { asal: asal.toLowerCase() }) : t('hitung.sebutan_saudari_orang_tua', { asal: asal.toLowerCase() });
+    // Sama dengan pilihan di dialog tambah, supaya yang diketuk = yang tertulis. Laki-laki sisi ayah di sini pasti seibu:
+    // yang kandung atau sebapak adalah ashabah, bukan dzawil arham.
+    if (bersaudara) return dariAyah ? (laki ? t('hitung.pohon.hub_paman_seibu_ayah') : t('hitung.pohon.hub_bibi_dari_ayah'))
+      : (laki ? t('hitung.pohon.hub_paman_dari_ibu') : t('hitung.pohon.hub_bibi_dari_ibu'));
   }
   for (const idOrangTua of [orang.idAyah, orang.idIbu]) {
     const asal = idOrangTua && peranDariMayit(graf, idMayit, idOrangTua);

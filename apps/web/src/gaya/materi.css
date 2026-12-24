@@ -141,20 +141,21 @@ a.tautan-bab:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
 
 /* peta bab: pohon bercabang di layar lebar, menurun di HP */
 .peta-bab{margin:0 0 28px;padding:20px 16px;border-radius:24px;background:var(--krem);overflow-x:auto}
-.pohon,.pohon ul{margin:0;padding:0;list-style:none}
-.pohon{display:flex;width:max-content;min-width:100%;justify-content:center;margin:0 auto}
-.pohon ul{position:relative;display:flex;justify-content:center;padding-top:22px}
-.pohon li{position:relative;display:flex;flex-direction:column;align-items:center;padding:22px 4px 0;text-align:center}
-.pohon>li{padding-top:0}
-.pohon li::before,.pohon li::after{content:"";position:absolute;top:0;width:50%;height:22px;border-top:2px solid var(--outline)}
-.pohon li::before{right:50%}
-.pohon li::after{left:50%;border-left:2px solid var(--outline)}
-.pohon li:only-child::before,.pohon li:only-child::after,.pohon>li::before,.pohon>li::after{display:none}
-.pohon li:only-child{padding-top:0}
-.pohon li:first-child::before,.pohon li:last-child::after{border:0}
-.pohon li:last-child::before{border-right:2px solid var(--outline);border-radius:0 10px 0 0}
-.pohon li:first-child::after{border-radius:10px 0 0 0}
-.pohon ul::before{content:"";position:absolute;top:0;left:50%;height:22px;border-left:2px solid var(--outline)}
+/* Dibatasi ke peta bab: pohon keluarga di layar Hasil juga berkelas "pohon". */
+:where(.peta-bab) .pohon,:where(.peta-bab) .pohon ul{margin:0;padding:0;list-style:none}
+:where(.peta-bab) .pohon{display:flex;width:max-content;min-width:100%;justify-content:center;margin:0 auto}
+:where(.peta-bab) .pohon ul{position:relative;display:flex;justify-content:center;padding-top:22px}
+:where(.peta-bab) .pohon li{position:relative;display:flex;flex-direction:column;align-items:center;padding:22px 4px 0;text-align:center}
+:where(.peta-bab) .pohon>li{padding-top:0}
+:where(.peta-bab) .pohon li::before,:where(.peta-bab) .pohon li::after{content:"";position:absolute;top:0;width:50%;height:22px;border-top:2px solid var(--outline)}
+:where(.peta-bab) .pohon li::before{right:50%}
+:where(.peta-bab) .pohon li::after{left:50%;border-left:2px solid var(--outline)}
+:where(.peta-bab) .pohon li:only-child::before,:where(.peta-bab) .pohon li:only-child::after,:where(.peta-bab) .pohon>li::before,:where(.peta-bab) .pohon>li::after{display:none}
+:where(.peta-bab) .pohon li:only-child{padding-top:0}
+:where(.peta-bab) .pohon li:first-child::before,:where(.peta-bab) .pohon li:last-child::after{border:0}
+:where(.peta-bab) .pohon li:last-child::before{border-right:2px solid var(--outline);border-radius:0 10px 0 0}
+:where(.peta-bab) .pohon li:first-child::after{border-radius:10px 0 0 0}
+:where(.peta-bab) .pohon ul::before{content:"";position:absolute;top:0;left:50%;height:22px;border-left:2px solid var(--outline)}
 .simpul{display:inline-flex;flex-direction:column;gap:2px;min-width:104px;max-width:150px;padding:7px 10px;border:1.5px solid var(--outline);border-radius:14px;background:var(--surface-raised);color:var(--ink);font-size:14px;line-height:1.3;text-decoration:none}
 .simpul b{font:600 14.5px var(--font-display)}
 .simpul small{font-size:12.5px;color:var(--ink-muted)}
@@ -219,9 +220,9 @@ a.simpul:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
 .kunci-ingat strong{font:700 19px/1.15 var(--font-display)}
 .kunci-ingat small{margin-top:3px;font-size:13.5px;line-height:1.35;color:var(--ink-muted)}
 .ingat>p:last-child{margin:0}
-.dasar{display:flex;gap:8px;align-items:flex-start;margin:4px 0 18px;font-size:14px;color:var(--ink-muted)}
-.dasar>svg{flex:none;margin-top:3px}
-.dasar .chip-dalil{margin-inline-start:4px}
+:where(p).dasar{display:flex;gap:8px;align-items:flex-start;margin:4px 0 18px;font-size:14px;color:var(--ink-muted)}
+:where(p).dasar>svg{flex:none;margin-top:3px}
+:where(p).dasar .chip-dalil{margin-inline-start:4px}
 .tebak{background:var(--krem);border:0}
 .tanya-tebak{font-weight:600}
 .ayat-materi{margin-inline:0;display:grid;gap:10px}
