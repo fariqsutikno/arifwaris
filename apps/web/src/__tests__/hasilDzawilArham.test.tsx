@@ -5,7 +5,6 @@ import { jelaskanOrang, susunLinimasa } from '@waris/explain';
 import { jalankan } from '@waris/latihan';
 import { opsiNarasi } from '../konten/kamusNarasi';
 import { namaOrang } from '../format';
-import { hapusAhliWaris } from '../checklist';
 import { selesaikanJalur } from '../hubunganPohon';
 import { tambahBaris, tambahDzawilArham } from '../isianBagian';
 import type { Kasus } from '../kasus';
@@ -136,8 +135,7 @@ describe.each([
   ['munasakhat', 'munasakhat', () => duaBibi((kasus, id) => jawabLanjutan(pilihKeadaan(kasus, id, 'wafat', 'PEWARIS'), id, 'PEWARIS', { jenis: 'wafat', waktu: 'sesudah' }))],
   ['orang hilang', 'taqdir', () => duaBibi((kasus, id) => terapkanKeadaan(kasus, id, { jenis: 'hilang' }))],
   ['gharqa', 'gharqa', () => duaBibi((kasus, id) => terapkanKeadaan(kasus, id, { jenis: 'bersamaan', keadaan: 'tidakDiketahui', tirkah: kasus.tirkah }))],
-  // Janin bersama dzawil arham sedang menggalatkan engine, jadi janin disapu tanpa bibi.
-  ['janin', 'taqdir', () => { const kasus = istriDanBibi(); const bibi = Object.keys(kasus.graf.orang).at(-1)!; return tambahJanin({ ...kasus, graf: hapusAhliWaris(kasus.graf, bibi) }, istriDari(kasus), 'PEWARIS'); }],
+  ['janin', 'taqdir', () => tambahJanin(istriDanBibi(), istriDari(istriDanBibi()), 'PEWARIS')],
   // [R14-4] sabq: sepupu lewat bibi kalah oleh bibinya sendiri.
   ['dzawil arham terhalang', 'biasa', () => duaBibi((kasus, id) => {
     const sepupu = selesaikanJalur(kasus.graf, 'PEWARIS', 'sepupu', { jenisKelamin: 'L', pilihan: ['ayah', id] });
@@ -151,7 +149,7 @@ describe.each([
     const layar = render(<Hasil kasus={kasus} idSesi="uji" tujuan={null} kirim={() => {}} />);
     const teks = layar.container.textContent! + JSON.stringify(daftarBabDari(kasus, jalankan(kasus)), TEKS_JSON);
     expect(teks.match(new RegExp(`.{0,60}${TEKNIS[0]!.source}.{0,30}`, 'gi'))).toBeNull();
-    if (nama !== 'janin') expect(teks).toMatch(/bibi dari ayah/i);
+    expect(teks).toMatch(/bibi dari ayah/i);
     expect([...layar.container.querySelectorAll('.orang-sel small')].map(simpul => simpul.textContent)).not.toContain('saudara');
     cleanup();
   });

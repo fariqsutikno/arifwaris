@@ -1,9 +1,9 @@
 import { describe, expect, test } from 'vitest';
 import { hitung } from '../pipeline.js';
 import { BATAS_DUNIA, hitungTaqdir } from '../taqdir.js';
-import type { HasilTaqdir, InputEngine } from '../types.js';
+import type { GrafKeluarga, HasilTaqdir, InputEngine } from '../types.js';
 import { GRAF, TAQDIR_FIXTURES } from './fixtures/taqdir.js';
-import { input } from './fixtures/bab16.js';
+import { input, p } from './fixtures/bab16.js';
 
 type Ok = Extract<HasilTaqdir, { status: 'OK' }>;
 
@@ -173,5 +173,76 @@ describe('Taqdir — perilaku lain', () => {
     const orang = { ...GRAF.grafF1.orang };
     for (let indeks = 0; indeks < 9; indeks++) orang[`Q${indeks}`] = { ...orang.Q!, id: `Q${indeks}` };
     expect(hitungTaqdir(input({ ...GRAF.grafF1, orang })).status).toBe('PERLU_INPUT');
+  });
+});
+
+describe('Taqdir haml — dunia yang jatuh ke dzawil arham [R13-4, R14-12, R14-13]', () => {
+  const wafat = { statusHidup: 'wafat' as const, penghubung: true };
+  const janin = (idAyah: string, idIbu: string) => p('J', 'L', { idAyah, idIbu, statusHidup: 'dalamKandungan' });
+  const nikah = (idSuami: string, idIstri: string) => ({ idSuami, idIstri, status: 'utuh' as const });
+  /** Pewaris D: orang tua dan kakek-nenek sudah wafat; yang diuji ditambahkan lewat argumen. */
+  const keluarga = (orang: GrafKeluarga['orang'], pernikahan: GrafKeluarga['pernikahan']): InputEngine => input({
+    idPewaris: 'D',
+    orang: {
+      D: p('D', 'L', { statusHidup: 'wafat', idAyah: 'A', idIbu: 'M' }),
+      A: p('A', 'L', { ...wafat, idAyah: 'KA', idIbu: 'NA' }), M: p('M', 'P', { ...wafat, idAyah: 'KM', idIbu: 'NM' }),
+      KA: p('KA', 'L', wafat), NA: p('NA', 'P', wafat), KM: p('KM', 'L', wafat), NM: p('NM', 'P', wafat),
+      ...orang,
+    },
+    pernikahan: [nikah('A', 'M'), ...pernikahan],
+  });
+  const bibi = { B: p('B', 'P', { idAyah: 'KA', idIbu: 'NA' }) };
+  const istri = { W: p('W', 'P') };
+  const istriHamil = { ...istri, J: janin('D', 'W') };
+  const iparHamil = { SK: p('SK', 'L', { ...wafat, idAyah: 'A', idIbu: 'M' }), WS: p('WS', 'P'), J: janin('SK', 'WS') };
+  const iparSeibuHamil = { SI: p('SI', 'L', { ...wafat, idIbu: 'M' }), WS: p('WS', 'P'), J: janin('SI', 'WS') };
+
+  const periksa = (masukan: InputEngine, masalah: bigint[], jamiah: bigint, diberikan: Record<string, bigint>, mauquf: bigint) => {
+    const hasil = ok(masukan);
+    expect(hasil.daftarDunia.map(dunia => dunia.masalah)).toEqual(masalah);
+    expect(hasil.jamiah).toBe(jamiah);
+    expect(positif(hasil.diberikan)).toEqual(diberikan);
+    expect(hasil.mauquf).toBe(mauquf);
+    for (const dunia of hasil.daftarDunia) {
+      expect(dunia.bagian!.reduce((total, baris) => total + baris.saham, 0n), 'Σ tabel dunia = asal masalah').toBe(dunia.masalah);
+    }
+  };
+
+  test('istri hamil + bibi: lahir mati istri 1/4 & bibi sisanya; selain itu istri 1/8', () => {
+    periksa(keluarga({ ...istriHamil, ...bibi }, [nikah('D', 'W')]), [4n, 8n, 8n, 8n], 8n, { W: 1n }, 7n);
+  });
+
+  test('istri hamil + cucu lk dari anak pr + bibi: lahir mati sisa 3/4 dibagi dua (anak pr : ayah)', () => {
+    const cucu = { AP: p('AP', 'P', { ...wafat, idAyah: 'D' }), C: p('C', 'L', { idIbu: 'AP' }) };
+    const masukan = keluarga({ ...istriHamil, ...cucu, ...bibi }, [nikah('D', 'W')]);
+    periksa(masukan, [8n, 8n, 8n, 8n], 8n, { W: 1n }, 7n);
+    expect(ok(masukan).daftarDunia[0]!.saham).toEqual({ W: 2n, C: 3n, B: 3n });
+  });
+
+  test('istri saudara hamil + bibi, tanpa pasangan: keponakan pr kalah oleh bibi (kedudukan ayah), bibi ditahan penuh', () => {
+    periksa(keluarga({ ...iparHamil, ...bibi }, [nikah('SK', 'WS')]), [1n, 1n, 1n, 1n], 1n, {}, 1n);
+  });
+
+  test('istri saudara hamil + bibi + istri pewaris: istri 1/4, sisanya ditahan', () => {
+    periksa(keluarga({ ...istri, ...iparHamil, ...bibi }, [nikah('D', 'W'), nikah('SK', 'WS')]), [4n, 4n, 4n, 4n], 4n, { W: 1n }, 3n);
+  });
+
+  test('bibi dari ibu + istri saudara seibu hamil: khalah 2/3, janin (dzawil arham, kembar di satu dunia) ditahan', () => {
+    const khalah = { H: p('H', 'P', { idAyah: 'KM', idIbu: 'NM' }) };
+    periksa(keluarga({ ...iparSeibuHamil, ...khalah }, [nikah('SI', 'WS')]), [1n, 3n, 3n, 6n], 6n, { H: 4n }, 2n);
+  });
+
+  // KB tidak menentukan bagian dzawil arham yang satu perantara dengan janin yang jumlahnya tak terbatas [R13-3, R13-15].
+  test('[SYF] keponakan pr seibu yang berbagi perantara dengan janin: tidak didukung; [HNB] (maks. 2 janin) 1/3', () => {
+    const masukan = keluarga({ ...iparSeibuHamil, X: p('X', 'P', { idAyah: 'SI', idIbu: 'WS' }) }, [nikah('SI', 'WS')]);
+    const syafii = hitungTaqdir(masukan);
+    expect(syafii).toMatchObject({ status: 'TIDAK_DIDUKUNG', refs: ['R13-4', 'R13-15'] });
+    const hanbali = ok({ ...masukan, ruleset: 'hanbali' });
+    expect([hanbali.jamiah, hanbali.diberikan.X, hanbali.mauquf]).toEqual([6n, 2n, 4n]);
+  });
+
+  test('[R13-8] orang hilang + bibi: hilang hidup menghalangi bibi, wafat bibi mendapat sisa', () => {
+    const hilang = { Q: p('Q', 'L', { idAyah: 'A', idIbu: 'M', statusHidup: 'mafqud' }) };
+    periksa(keluarga({ ...istri, ...hilang, ...bibi }, [nikah('D', 'W')]), [4n, 4n], 4n, { W: 1n }, 3n);
   });
 });
