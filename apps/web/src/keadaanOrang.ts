@@ -77,7 +77,8 @@ export function terapkanKeadaan(kasus: Kasus, idOrang: IdOrang, jawaban: Jawaban
     case 'khuntsa': hasil = ubah({ khuntsa: jawaban.keadaan }); break;    // [K13c-1]
   }
   const rapi = rapikanKeadaan(hasil);
-  return orangTerputus(kasus, rapi).reduce((k, id) => ({ ...k, graf: hapusAhliWaris(k.graf, id) }), rapi);
+  // Dirapikan lagi: id orang yang baru terhapus tidak boleh tertinggal (pembaca simpanan menolaknya).
+  return rapikanKeadaan(orangTerputus(kasus, rapi).reduce((k, id) => ({ ...k, graf: hapusAhliWaris(k.graf, id) }), rapi));
 }
 
 function bersihkanKeadaan(kasus: Kasus, idOrang: IdOrang): Kasus {
