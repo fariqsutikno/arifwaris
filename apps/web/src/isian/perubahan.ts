@@ -1,0 +1,238 @@
+// Satu pintu dari jawaban pengguna ke data keluarga. Menerima Kasus + pertanyaan + jawaban; menyerahkan Kasus baru (tidak
+// pernah diubah di tempat). Pemanggil meneruskannya ke `rapikanOrang` untuk membuang yang kehilangan tempat dan
+// memberitahukan apa saja yang ikut hilang. Aturan fikih tidak ada di sini.
+
+import { orangDalamKejadian, type GrafKeluarga, type IdOrang, type KunciAhliWaris } from '@waris/engine';
+import { MAKS_ORANG } from '@waris/latihan';
+import { batasJumlah, tambahAhliWaris, ubahOrang } from '../checklist';
+import { hapusBaris } from '../isianBagian';
+import { aturPenyebabWafat, rapikanKeadaan, saringUrutanWafat, type Kasus } from '../kasus';
+import { pilihKeadaan, tandaiBelumDiisi, type PilihanKeadaan } from '../keadaanBaris';
+import { daftarAlmarhum } from '../keadaanDasar';
+import { calonIbuJanin, nikahkan, tambahJanin, terapkanKeadaan } from '../keadaanOrang';
+import { t } from '../terjemah';
+import { orangDenganKunci, orangNyata, orangTetap, pasanganBerlaku, pasanganDari, tanpaJanin, tanpaOrang } from './kerabat';
+import { daftarKartu, type Pertanyaan } from './pertanyaan';
+import { saatWafat } from './siapaDitanya';
+import { gabungKejadian, pisahkanKejadian, waktuTerpilih, type Waktu } from './waktuWafat';
+
+type KeadaanDipilih = Extract<PilihanKeadaan, 'hidup' | 'wafat' | 'belumTahu'>;
+
+// ─── Orang ────────────────────────────────────────────────────────────────────
+
+export function tambahOrang(kasus: Kasus, p: Pertanyaan, kunci: KunciAhliWaris): Kasus {
+  if (alasanPenuh(kasus, p, kunci)) return kasus;
+  const graf = tambahKeGraf(kasus, p.milik, kunci);
+  const id = Object.keys(graf.orang).find(satu => !kasus.graf.orang[satu] && !graf.orang[satu]!.penghubung)!;
+  return catat(tandaiBelumDiisi(rapikanKeadaan({ ...kasus, graf }), id, true), { [p.id]: 'ya', [`tempat:${id}`]: p.id });
+}
+
+/** Kenapa jenis ini tidak bisa ditambah lagi; null = masih bisa. Suami atau istri yang wafat sebelum `p.milik` tidak mengurangi jatah: ia boleh menikah lagi. */
+export function alasanPenuh(kasus: Kasus, p: Pick<Pertanyaan, 'milik'>, kunci: KunciAhliWaris): string | null {
+  const kasusPenuh = () => t('hitung.isian.penuh.kasus', { jumlah: MAKS_ORANG });
+  if (Object.keys(kasus.graf.orang).length >= MAKS_ORANG) return kasusPenuh();
+  const batas = batasJumlah(kunci) ?? Infinity;
+  const pasangan = kunci === 'ISTRI' || kunci === 'SUAMI';
+  if ((pasangan ? pasanganBerlaku(kasus, p.milik) : orangDenganKunci(kasus, p.milik, kunci)).length >= batas) {
+    if (!pasangan) return t('hitung.isian.penuh.orang', { batas });
+    return kunci === 'ISTRI' ? t('hitung.isian.penuh.istri', { batas }) : t('hitung.isian.penuh.suami', { batas });
+  }
+  // Satu penambahan bisa membawa penghubung ikut, jadi yang dihitung graf sesudahnya; lewat batas, berkasnya tidak terbaca lagi.
+  return melebihiBatasOrang(tambahKeGraf(kasus, p.milik, kunci)) ? kasusPenuh() : null;
+}
+const melebihiBatasOrang = (graf: GrafKeluarga): boolean => Object.keys(graf.orang).length > MAKS_ORANG;
+
+function tambahKeGraf(kasus: Kasus, milik: IdOrang, kunci: KunciAhliWaris): GrafKeluarga {
+  // Pernikahan yang berakhir karena wafat disembunyikan dulu; tambahAhliWaris hanya menerima satu suami tercatat dan tidak melihat wafatnya.
+  const berlaku = new Set(pasanganBerlaku(kasus, milik));
+  const berakhir = kasus.graf.pernikahan.filter(n => (n.idSuami === milik && !berlaku.has(n.idIstri)) || (n.idIstri === milik && !berlaku.has(n.idSuami)));
+  const graf = tambahAhliWaris({ ...kasus.graf, pernikahan: kasus.graf.pernikahan.filter(n => !berakhir.includes(n)) }, milik, kunci,
+    { tebakOrangTua: false });
+  // Urutannya dijaga: nomor "Istri ke-1, ke-2" diambil dari urutan pernikahan.
+  return { ...graf, pernikahan: [...kasus.graf.pernikahan, ...graf.pernikahan.filter(n => !kasus.graf.pernikahan.includes(n))] };
+}
+
+export function hapusOrang(kasus: Kasus, p: Pertanyaan, id: IdOrang): Kasus {
+  const sesudah = rapikanJawaban(tanpaOrang(kasus, p.id, id));
+  return p.orang.length > 1 ? sesudah : tanpaJawaban(sesudah, p.id);
+}
+
+/** Orang tetap (ayah, ibu, …) baru dicatat saat pertama kali diisi: keadaannya atau namanya, mana saja yang lebih dulu. */
+export function adakanTetap(kasus: Kasus, p: Pertanyaan, kunci: KunciAhliWaris): [Kasus, IdOrang] {
+  const ada = orangTetap(kasus, p.milik, kunci);
+  if (ada) return [kasus, ada];
+  const denganOrang = { ...kasus, graf: tambahAhliWaris(kasus.graf, p.milik, kunci, { tebakOrangTua: false }) };
+  const id = orangTetap(denganOrang, p.milik, kunci)!;
+  return [catat(tandaiBelumDiisi(denganOrang, id, true), { [`tempat:${id}`]: p.id }), id];
+}
+
+/** "Ada" atau "Tidak ada" untuk pertanyaan berisi orang. */
+export function jawabAda(kasus: Kasus, p: Pertanyaan, ada: boolean): Kasus {
+  const dasar = ada ? kasus : p.orang.reduce((hasil, id) => (hasil.graf.orang[id] ? hapusOrang(hasil, p, id) : hasil), kasus);
+  return catat(dasar, { [p.id]: ada ? 'ya' : 'tidak' });
+}
+
+// ─── Keadaan dan waktu wafat ──────────────────────────────────────────────────
+
+export function aturKeadaan(kasus: Kasus, p: Pertanyaan, id: IdOrang, pilihan: KeadaanDipilih): Kasus {
+  return rapikanJawaban(pilihKeadaan(tanpaJawaban(kasus, `hilang:${id}`), id, pilihan, p.milik));
+}
+
+export function aturTetap(kasus: Kasus, p: Pertanyaan, kunci: KunciAhliWaris, pilihan: KeadaanDipilih): Kasus {
+  // Bukan `alasanPenuh`: orang tua dijaga nasabnya, dan buyut yang tercatat memegang peran yang sama dengan kakek yang masih kosong.
+  if (!orangTetap(kasus, p.milik, kunci) && Object.keys(kasus.graf.orang).length >= MAKS_ORANG) return kasus;
+  const [adanya, id] = adakanTetap(kasus, p, kunci);
+  return aturKeadaan(adanya, p, id, pilihan);
+}
+
+/**
+ * Tidak lewat `terapkanKeadaan`: ia mencabut dulu status almarhumnya, sehingga catatan orang lain yang bergantung padanya
+ * (dikandung sesudah wafatnya, peristiwa, urutan belum pasti) ikut terbuang walau ia tetap almarhum.
+ */
+export function aturWaktu(kasus: Kasus, p: Pertanyaan, id: IdOrang, waktu: Waktu): Kasus {
+  if (waktuTerpilih(kasus, id) === waktu) return kasus;
+  const mayit = almarhumPembanding(kasus, p);
+  if (waktu === 'sebelum') return rapikanJawaban(wafatLebihDulu(kasus, id));
+  if (waktu === 'sesudah') return rapikanJawaban(wafatBelakangan(kasus, mayit, id));
+  return rapikanJawaban(gabungKejadian(kasus, mayit, id, waktu));
+}
+
+/** "Sebelum/sesudah" di pertanyaan susulan (anak dari yang bukan almarhum) dibandingkan dengan almarhum pemilik kartunya. */
+const almarhumPembanding = (kasus: Kasus, p: Pertanyaan): IdOrang => (daftarAlmarhum(kasus).includes(p.milik) ? p.milik
+  : daftarKartu(kasus).find(kartu => kartu.daftar.some(satu => satu.id === p.id))!.milik);
+
+function wafatLebihDulu(kasus: Kasus, id: IdOrang): Kasus {
+  const dasar = tandaiBelumDiisi(lepasDariDaftarWafat(kasus, id), id, false);
+  return rapikanKeadaan({ ...dasar, graf: ubahOrang(dasar.graf, id, { statusHidup: 'wafat' }) });
+}
+
+function wafatBelakangan(kasus: Kasus, mayit: IdOrang, id: IdOrang): Kasus {
+  // Yang sekelompok dengan almarhum pertama dikeluarkan dulu; sesudahnya ia orang biasa di rantai.
+  const keluar = kasus.gharqa?.anggota.includes(id) ? pisahkanKejadian(kasus, kasus.graf.idPewaris, id) : kasus;
+  // Sudah di rantai: kalau sekelompok dengan `mayit` atau tercatat sebelum dia, dipindah ke sesudahnya.
+  if (orangDalamKejadian(keluar.urutanWafat).includes(id)) return tandaiBelumDiisi(pisahkanKejadian(keluar, mayit, id), id, false);
+  const dasar = tandaiBelumDiisi(lepasDariDaftarWafat(keluar, id), id, false);
+  return rapikanKeadaan({ ...dasar, graf: ubahOrang(dasar.graf, id, { statusHidup: 'hidup' }), urutanWafat: [...dasar.urutanWafat, id] });
+}
+
+function lepasDariDaftarWafat(kasus: Kasus, id: IdOrang): Kasus {
+  const lain = (satu: IdOrang) => satu !== id;
+  return { ...kasus, urutanWafat: saringUrutanWafat(kasus.urutanWafat, lain),
+    ...(kasus.wafatSesudahDibagi ? { wafatSesudahDibagi: kasus.wafatSesudahDibagi.filter(lain) } : {}),
+    ...(kasus.gharqa ? { gharqa: { ...kasus.gharqa, anggota: kasus.gharqa.anggota.filter(lain) } } : {}) };
+}
+
+export function aturHilang(kasus: Kasus, id: IdOrang, hilang: boolean): Kasus {
+  return catat(terapkanKeadaan(kasus, id, { jenis: hilang ? 'hilang' : 'belumTahu' }), { [`hilang:${id}`]: hilang ? 'ya' : 'tidak' });
+}
+
+// ─── Jawaban pilihan dan centang ──────────────────────────────────────────────
+
+export function jawabPilihan(kasus: Kasus, p: Pertanyaan, nilai: string): Kasus {
+  const [jenis, milik = '', lain = ''] = p.id.split(':');
+  const terapkan: Record<string, () => Kasus> = {
+    nikah: () => jawabNikah(kasus, milik, lain, nilai === 'ya'),
+    hamil: () => (nilai === kasus.jawaban?.[p.id] ? kasus : jawabHamil(kasus, milik, lain, nilai === 'ya')),
+    urutan: () => jawabUrutan(kasus, milik, lain, nilai),
+    ibu: () => jawabOrangTua(kasus, milik, 'idIbu', p.id, nilai),
+    ayah: () => jawabOrangTua(kasus, milik, 'idAyah', p.id, nilai),
+    agama: () => (nilai === 'ya' ? (p.calon ?? []).reduce((hasil, id) => aturAgama(hasil, id, false), kasus) : kasus),
+    sebab: () => aturPenyebab(kasus, p.milik, nilai === 'tidak' ? [] : kasus.penyebabWafat?.[p.milik] ?? []),
+  };
+  return catat(terapkan[jenis!]?.() ?? kasus, { [p.id]: nilai });
+}
+
+export function centang(kasus: Kasus, p: Pertanyaan, id: IdOrang, ya: boolean): Kasus {
+  if (p.id.startsWith('agama:')) return aturAgama(kasus, id, ya);
+  const lain = (kasus.penyebabWafat?.[p.milik] ?? []).filter(satu => satu !== id);
+  return aturPenyebab(kasus, p.milik, ya ? [...lain, id] : lain);
+}
+
+const aturAgama = (kasus: Kasus, id: IdOrang, bukanIslam: boolean): Kasus =>
+  ({ ...kasus, graf: ubahOrang(kasus.graf, id, { agama: bukanIslam ? 'nonIslam' : 'islam' }) });
+
+/** Penanda "dipindahkan dari berkas lama" hilang begitu penyebab almarhum lain dijawab sendiri. */
+function aturPenyebab(kasus: Kasus, mayit: IdOrang, penyebab: IdOrang[]): Kasus {
+  const hasil = aturPenyebabWafat(kasus, mayit, penyebab);
+  if (mayit === kasus.graf.idPewaris) return hasil;
+  const { penyebabDipindah: _ditinjau, ...sisa } = hasil;
+  return sisa;
+}
+
+function jawabNikah(kasus: Kasus, milik: IdOrang, pasangan: IdOrang, ya: boolean): Kasus {
+  if (!ya) {
+    const antara = (n: { idSuami: IdOrang; idIstri: IdOrang }) => [n.idSuami, n.idIstri].includes(milik) && [n.idSuami, n.idIstri].includes(pasangan);
+    return { ...kasus, graf: { ...kasus.graf, pernikahan: kasus.graf.pernikahan.filter(n => !antara(n)) } };
+  }
+  if (pasanganDari(kasus, milik).includes(pasangan)) return kasus;
+  // Perempuan hanya punya satu suami: yang tercatat sebelumnya diganti (rapikanOrang memberitahukannya).
+  const diganti = kasus.graf.orang[milik]!.jenisKelamin === 'P' ? pasanganBerlaku(kasus, milik).filter(id => id !== kasus.graf.idPewaris) : [];
+  return nikahkan(diganti.reduce(hapusBaris, kasus), milik, pasangan);
+}
+
+/** [R13-1] Satu node janin per ibu; dijawab ulang = diganti. */
+function jawabHamil(kasus: Kasus, milik: IdOrang, idIbu: IdOrang, hamil: boolean): Kasus {
+  const { idAyahSah } = calonIbuJanin(saatWafat(tanpaJanin(kasus), milik), milik).find(satu => satu.idIbu === idIbu) ?? {};
+  const orang = Object.fromEntries(Object.entries(kasus.graf.orang).filter(([, o]) => !(o.statusHidup === 'dalamKandungan' && o.idIbu === idIbu)));
+  const tanpa = { ...kasus, graf: { ...kasus.graf, orang } };
+  if (!hamil) return tanpa;
+  const sesudah = tambahJanin(tanpa, idIbu, idAyahSah);
+  return melebihiBatasOrang(sesudah.graf) ? tanpa : sesudah;
+}
+
+/** `a` dan `b` berurutan di daftar almarhum; `nilai` = siapa yang lebih dulu, atau cara keduanya bersamaan. */
+function jawabUrutan(kasus: Kasus, a: IdOrang, b: IdOrang, nilai: string): Kasus {
+  const urutan = daftarAlmarhum(kasus);
+  const [dulu, kemudian] = [a, b].sort((x, y) => urutan.indexOf(x) - urutan.indexOf(y)) as [IdOrang, IdOrang];
+  if (nilai === 'serentak' || nilai === 'tidakDiketahui') return gabungKejadian(kasus, dulu, kemudian, nilai);
+  return pisahkanKejadian(kasus, nilai, nilai === a ? b : a);
+}
+
+function jawabOrangTua(kasus: Kasus, anak: IdOrang, slot: 'idAyah' | 'idIbu', idTanya: string, nilai: string): Kasus {
+  const { [slot]: lama, ...sisa } = kasus.graf.orang[anak]!;
+  // "Orang lain" ditekan lagi: orang lain yang sudah dicatat dipertahankan.
+  const dipertahankan = nilai === 'lain' && kasus.jawaban?.[idTanya] === 'lain' && lama ? { [slot]: lama } : {};
+  const orang = nilai === 'lain' ? { ...sisa, ...dipertahankan } : { ...sisa, [slot]: nilai };
+  return { ...kasus, graf: { ...kasus.graf, orang: { ...kasus.graf.orang, [anak]: orang } } };
+}
+
+export function jawabAnakSiapa(kasus: Kasus, p: Pertanyaan, id: IdOrang, ya: boolean): Kasus {
+  const slot = kasus.graf.orang[p.milik]!.jenisKelamin === 'L' ? 'idAyah' : 'idIbu';
+  const { [slot]: _lama, ...sisa } = kasus.graf.orang[id]!;
+  const orang = { ...kasus.graf.orang, [id]: ya ? { ...sisa, [slot]: p.milik } : sisa };
+  return catat({ ...kasus, graf: { ...kasus.graf, orang } }, { [`anakSiapa:${p.milik}:${id}`]: ya ? 'ya' : 'tidak' });
+}
+
+// ─── Merapikan ────────────────────────────────────────────────────────────────
+
+/**
+ * Orang yang sesudah perubahan tidak punya tempat di pertanyaan mana pun dihapus, bukan dibiarkan ikut terhitung tanpa
+ * terlihat; `lenyap` = semua yang hilang akibat perubahan ini, untuk diberitahukan sebelum dipakai.
+ */
+export function rapikanOrang(sebelum: Kasus, sesudah: Kasus): { kasus: Kasus; lenyap: IdOrang[] } {
+  const semua = daftarKartu(sesudah).flatMap(kartu => kartu.daftar);
+  // "Ya" yang orangnya sudah tidak ada lagi bukan jawaban; dibiarkan, layarnya menampilkan Ya terpilih tanpa isian apa pun.
+  const yaKosong = semua.find(p => p.id.startsWith('pasangan:') && !p.orang.length && sesudah.jawaban?.[p.id] === 'ya');
+  if (yaKosong) return rapikanOrang(sebelum, tanpaJawaban(sesudah, yaKosong.id));
+  const bertempat = new Set(semua.flatMap(p => p.orang));
+  const tanpaTempat = orangNyata(sesudah).filter(id => !bertempat.has(id)).reverse();
+  if (tanpaTempat.length) {
+    return rapikanOrang(sebelum, rapikanJawaban(tanpaTempat.reduce((kasus, id) => (kasus.graf.orang[id] ? hapusBaris(kasus, id) : kasus), sesudah)));
+  }
+  const masih = new Set(orangNyata(sesudah));
+  return { kasus: sesudah, lenyap: orangNyata(sebelum).filter(id => !masih.has(id)) };
+}
+
+const catat = (kasus: Kasus, jawaban: Record<string, string>): Kasus => ({ ...kasus, jawaban: { ...kasus.jawaban, ...jawaban } });
+
+function tanpaJawaban(kasus: Kasus, id: string): Kasus {
+  if (kasus.jawaban?.[id] === undefined) return kasus;
+  const { [id]: _lama, ...jawaban } = kasus.jawaban;
+  return { ...kasus, jawaban };
+}
+
+/** Jawaban tentang orang yang sudah tidak ada (atau tinggal penghubung) dibuang, supaya tidak menempel ke orang baru. */
+function rapikanJawaban(kasus: Kasus): Kasus {
+  const ada = (kunci: string) => kunci.split(':').slice(1).every(id => !!kasus.graf.orang[id] && !kasus.graf.orang[id]!.penghubung);
+  return { ...kasus, jawaban: Object.fromEntries(Object.entries(kasus.jawaban ?? {}).filter(([kunci]) => ada(kunci))) };
+}

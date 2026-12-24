@@ -38838,6 +38838,34 @@
    "id": "Karena {orang} tidak beragama Islam",
    "ar": null,
    "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.isian.penuh.orang",
+   "halaman": "hitung",
+   "id": "Paling banyak {batas} orang.",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.isian.penuh.istri",
+   "halaman": "hitung",
+   "id": "Istri paling banyak {batas}.",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.isian.penuh.suami",
+   "halaman": "hitung",
+   "id": "Suami paling banyak {batas}.",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.isian.penuh.kasus",
+   "halaman": "hitung",
+   "id": "Satu kasus paling banyak {jumlah} orang.",
+   "ar": null,
+   "versiTerbit": 873
   }
  ]
 }

@@ -55,7 +55,8 @@ export function terapkanKeadaan(kasus: Kasus, idOrang: IdOrang, jawaban: Jawaban
   // `bersih` sempat mengeluarkan orang ini dari almarhum, jadi penyebab wafatnya ikut terbuang; dikembalikan sebelum dirapikan.
   const { penyebabWafat, penyebabDipindah } = kasus;
   const rapi = rapikanKeadaan({ ...hasil, ...(penyebabWafat ? { penyebabWafat } : {}), ...(penyebabDipindah ? { penyebabDipindah } : {}) });
-  return orangTerputus(kasus, rapi).reduce((k, id) => ({ ...k, graf: hapusAhliWaris(k.graf, id) }), rapi);
+  // Dirapikan lagi: yang terputus bisa masih tercatat di daftar belum diisi atau wafat.
+  return rapikanKeadaan(orangTerputus(kasus, rapi).reduce((k, id) => ({ ...k, graf: hapusAhliWaris(k.graf, id) }), rapi));
 }
 
 function bersihkanKeadaan(kasus: Kasus, idOrang: IdOrang): Kasus {
