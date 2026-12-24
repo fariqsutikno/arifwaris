@@ -40,6 +40,15 @@ export function posisiPerluDitanya(kasus: Kasus, idMayit: IdOrang, kunci: KunciA
   return menerima({ ...kasus, graf }, idBaru, idMayit);
 }
 
+/** Apakah menambah orang di semua posisi `daftarKunci` sekaligus mengubah bagian siapa pun, termasuk bila yang ditambah tidak menerima apa pun. */
+export function penambahanMengubah(kasus: Kasus, idMayit: IdOrang, daftarKunci: KunciAhliWaris[]): boolean {
+  let graf = kasus.graf;
+  try { for (const kunci of daftarKunci) graf = tambahAhliWaris(graf, idMayit, kunci); } catch { return false; }
+  const sebelum = sidikSaham(kasus);
+  const sesudah = sidikSaham({ ...kasus, graf });
+  return sebelum === null || sesudah === null || sebelum !== sesudah;
+}
+
 /** Apakah posisi `id` di urutan wafat mengubah saham akhir. Semua posisi dicoba (urutan wafat biasanya pendek). */
 export function urutanBerpengaruh(kasus: Kasus, id: IdOrang): boolean {
   const tanpa = kasus.urutanWafat.filter(lain => lain !== id);

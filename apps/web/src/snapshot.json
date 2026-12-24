@@ -35772,6 +35772,13 @@
    "id": "{subjek}: sisa · {bil_ghair}",
    "ar": null,
    "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.kanvas.saudara_mengurangi",
+   "halaman": "hitung",
+   "id": "Saudara bisa mengurangi bagian ibu, walau tidak mewarisi.",
+   "ar": null,
+   "versiTerbit": 873
   }
  ]
 }

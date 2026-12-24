@@ -6,7 +6,7 @@ import type { IdOrang, KunciAhliWaris } from '@waris/engine';
 import { pertanyaanUrutanBerikut } from './antreanUrutan';
 import { daftarInduk, hitungIsian } from './checklist';
 import type { Kasus, Kelompok } from './kasus';
-import { posisiPerluDitanya } from './ujiHipotetis';
+import { penambahanMengubah, posisiPerluDitanya } from './ujiHipotetis';
 
 export type JenisBagian = Kelompok | 'urutan' | 'kamu';
 export interface Bagian { id: string; milik: IdOrang; jenis: JenisBagian }
@@ -21,6 +21,16 @@ export const KUNCI_PER_KELOMPOK: Partial<Record<Kelompok, KunciAhliWaris[]>> = {
   // Dilihat dari kakek: saudara laki-lakinya = paman ayah bagi pewaris [R03-2].
   saudaraKakek: ['SAUDARA_KANDUNG', 'SAUDARA_SEBAPAK'],
 };
+
+// [R06-6] saudara yang terhijab tetap mengurangi ibu bila berdua atau lebih, jadi satu orang hipotetis tidak cukup.
+const SEPASANG_SAUDARA: KunciAhliWaris[] = ['SAUDARA_KANDUNG', 'SAUDARA_KANDUNG'];
+
+const saudaraBisaMenerima = (kasus: Kasus): boolean =>
+  KUNCI_PER_KELOMPOK.saudara!.some(kunci => posisiPerluDitanya(kasus, kasus.graf.idPewaris, kunci));
+
+/** Saudara tidak menerima apa pun tetapi mengubah bagian orang lain; kartunya memberi alasan kenapa ditanyakan. */
+export const saudaraHanyaMengurangi = (kasus: Kasus): boolean =>
+  !saudaraBisaMenerima(kasus) && penambahanMengubah(kasus, kasus.graf.idPewaris, SEPASANG_SAUDARA);
 
 export function daftarBagian(kasus: Kasus): Bagian[] {
   const { idPewaris } = kasus.graf;
@@ -190,7 +200,8 @@ function bagianPewaris(kasus: Kasus, idPewaris: IdOrang): Bagian[] {
   // Menunggu keadaan Ayah dan Ibu dijawab; sesudahnya engine yang menentukan (Ayah wafat, belum tahu, atau hilang sama saja bagi uji).
   const orangTuaSudahDijawab = sudahDijawab(kasus, idPewaris, 'orangTua');
   if (tampil('kakekNenek', () => orangTuaSudahDijawab && KUNCI_PER_KELOMPOK.kakekNenek!.some(perluDitanya))) daftar.push(buatBagian('kakekNenek', idPewaris));
-  const saudaraTampil = tampil('saudara', () => anakDijawab && perluDitanya('SAUDARA_KANDUNG'));
+  const saudaraTampil = tampil('saudara', () => anakDijawab
+    && (saudaraBisaMenerima(kasus) || penambahanMengubah(kasus, idPewaris, SEPASANG_SAUDARA)));
   if (saudaraTampil) daftar.push(buatBagian('saudara', idPewaris));
   const saudaraSudahDilewati = !saudaraTampil || sudahDijawab(kasus, idPewaris, 'saudara');
   if (tampil('jauh', () => anakDijawab && saudaraSudahDilewati && perluDitanya('PAMAN_KANDUNG'))) daftar.push(buatBagian('jauh', idPewaris));
