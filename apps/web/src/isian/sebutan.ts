@@ -50,7 +50,7 @@ const sebutPeran = (kasus: Kasus, id: IdOrang) =>
 
 const MASIH_HIDUP = t('hitung.penutup.status_hidup');
 /** Lengkap menurut tipe supaya keadaan baru tidak diam-diam tampil "masih hidup". */
-const KEADAAN_RINGKAS: Record<KeadaanTampil | 'belumDiisi', string> = {
+export const KEADAAN_RINGKAS: Record<KeadaanTampil | 'belumDiisi', string> = {
   hidup: MASIH_HIDUP, khuntsa: MASIH_HIDUP, dalamKandungan: MASIH_HIDUP, belumDiisi: t('hitung.isian.keadaan.belum_diisi'),
   wafatSebelum: t('hitung.isian.keadaan.wafat_sebelum'), wafatSesudah: t('hitung.isian.keadaan.wafat_sesudah'),
   wafatSesudahDibagi: t('hitung.penutup.status_wafat_sesudah_dibagi'), bersamaan: t('hitung.penutup.status_bersamaan'),

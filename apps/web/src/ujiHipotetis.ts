@@ -4,7 +4,7 @@
 
 import { hitungDzawilArham, hitungMunasakhat, type HasilEngine, type IdOrang, type KunciAhliWaris } from '@waris/engine';
 import { tambahAhliWaris } from './checklist';
-import { adaBelumPasti, keInputEngine } from '@waris/latihan';
+import { adaBelumPasti, keInputEngine, type OpsiTambah } from '@waris/latihan';
 import { saringUrutanWafat, type Kasus } from './kasus';
 
 type HasilMunasakhatOk = Extract<ReturnType<typeof hitungMunasakhat>, { status: 'OK' }>;
@@ -49,7 +49,7 @@ export function menerima(kasus: Kasus, id: IdOrang, mayitKonteks?: IdOrang): boo
 }
 
 /** Posisi `kunci` (dari sisi `idMayit`) perlu ditanyakan bila orang hipotetis di posisi itu akan menerima sesuatu. */
-export function posisiPerluDitanya(kasus: Kasus, idMayit: IdOrang, kunci: KunciAhliWaris, opsi: { idInduk?: IdOrang } = {}): boolean {
+export function posisiPerluDitanya(kasus: Kasus, idMayit: IdOrang, kunci: KunciAhliWaris, opsi: OpsiTambah = {}): boolean {
   let graf;
   try { graf = tambahAhliWaris(kasus.graf, idMayit, kunci, opsi); } catch { return false; }   // posisi sudah penuh = sudah diisi
   const idBaru = Object.keys(graf.orang).find(id => !kasus.graf.orang[id] && !graf.orang[id]!.penghubung);
