@@ -14,7 +14,7 @@ import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Kerangka } from './Kerangka';
 import { KonteksRepo, usePortal, type RepoPortal } from './repo';
-import { bacaRute, type Rute } from './rute';
+import { bacaRute, tulisRute, type Rute } from './rute';
 import { LayarMenu } from './layar/DaftarKonten';
 import { EditorEntri } from './layar/EditorEntri';
 import { Beranda } from './layar/Beranda';
@@ -23,8 +23,21 @@ import { AjuanSaya } from './layar/AjuanSaya';
 import { KelolaPeran } from './layar/KelolaPeran';
 import { AturanPengecoh } from './layar/AturanPengecoh';
 import { PengaturanFitur } from './layar/PengaturanFitur';
-import { bolehTinggalkan } from './penjaga';
+import { bolehTinggalkan, penjagaAktifSekarang } from './penjaga';
 import { pesanGalat } from './pesanGalat';
+
+// OAuth membuang hash; tautan dalam (#/review, #/entri/…) disimpan sebelum redirect dan dipulihkan setelah masuk (ADM-009).
+const KUNCI_TUJUAN = 'portal:tujuan';
+function simpanTujuan() {
+  try { if (location.hash.length > 1) sessionStorage.setItem(KUNCI_TUJUAN, location.hash); } catch { /* penyimpanan diblokir: jatuh ke Beranda */ }
+}
+function pulihkanTujuan() {
+  try {
+    const tujuan = sessionStorage.getItem(KUNCI_TUJUAN);
+    sessionStorage.removeItem(KUNCI_TUJUAN);
+    if (tujuan?.startsWith('#/') && location.hash.length <= 1) history.replaceState(null, '', tujuan);
+  } catch { /* abaikan */ }
+}
 
 type Tahap =
   | { tahap: 'memuat' }
@@ -47,6 +60,7 @@ export function Portal({ repo }: { repo: RepoPortal }) {
         const terbaru = peran ? await sinkronkan(repo, snapshotTerpasang()) : null;
         if (dibatalkan) return;
         if (terbaru) pasangSnapshot(terbaru);
+        pulihkanTujuan();
         setStatus(peran ? { tahap: 'siap', sesi, peran } : { tahap: 'tanpaPeran', sesi });
       } catch (e) {
         if (!dibatalkan) setStatus({ tahap: 'galat', pesan: pesanGalat(e) });
@@ -55,22 +69,24 @@ export function Portal({ repo }: { repo: RepoPortal }) {
     return () => { dibatalkan = true; };
   }, [repo]);
 
-  if (status.tahap === 'memuat') return null;
+  if (status.tahap === 'memuat') {
+    return <LayarGerbang><p role="status" className="text-sm text-muted-foreground">Menyiapkan konten terbaru…</p></LayarGerbang>;
+  }
   if (status.tahap === 'galat') {
     return <LayarGerbang><Alert variant="destructive" role="alert"><AlertDescription>{status.pesan}</AlertDescription></Alert></LayarGerbang>;
   }
   if (status.tahap === 'tamu') {
     return (
       <LayarGerbang>
-        <Button className="w-full" onClick={() => void repo.akun.masukGoogle(location.origin + location.pathname)}><IkonGoogle />Masuk dengan Google</Button>
+        <Button className="w-full" onClick={() => { simpanTujuan(); void repo.akun.masukGoogle(location.origin + location.pathname); }}><IkonGoogle />Masuk dengan Google</Button>
       </LayarGerbang>
     );
   }
   if (status.tahap === 'tanpaPeran') {
     return (
       <LayarGerbang>
-        <p className="text-sm">Belum punya akses. Hubungi admin untuk diberi peran.</p>
-        <Button variant="outline" className="w-full" onClick={() => void repo.akun.keluar().then(() => setStatus({ tahap: 'tamu' }))}>Keluar</Button>
+        <p className="text-sm">Belum punya akses. Kamu masuk sebagai <b>{status.sesi.email}</b>. Bila ini bukan akun yang dimaksud, pakai akun lain; bila benar, minta admin memberi peran untuk email ini.</p>
+        <Button variant="link" className="w-full" onClick={() => void repo.akun.keluar().then(() => setStatus({ tahap: 'tamu' }))}>Keluar dan pakai akun lain</Button>
       </LayarGerbang>
     );
   }
@@ -85,7 +101,7 @@ function LayarGerbang({ children }: { children: ReactNode }) {
   return (
     <div className="grid min-h-svh place-items-center p-4">
       <Card className="w-full max-w-sm">
-        <CardHeader><CardTitle>{NAMA_APLIKASI}</CardTitle><CardDescription>Portal Konten</CardDescription></CardHeader>
+        <CardHeader><CardTitle><h1>{NAMA_APLIKASI}</h1></CardTitle><CardDescription>Portal Konten untuk penulis, reviewer, dan admin</CardDescription></CardHeader>
         <CardContent className="space-y-3">{children}</CardContent>
       </Card>
     </div>
@@ -98,8 +114,13 @@ function LayarRute({ onKeluar }: { onKeluar: () => void }) {
   useEffect(() => {
     // Pindah rute saat ada perubahan belum disimpan: tanya dulu; batal → hash dikembalikan tanpa memicu
     // hashchange lagi (replaceState), rute tetap.
-    const nyalakan = (event: HashChangeEvent) => {
-      if (!bolehTinggalkan()) { history.replaceState(null, '', new URL(event.oldURL).hash); return; }
+    const nyalakan = async (event: HashChangeEvent) => {
+      if (penjagaAktifSekarang()) {
+        const tujuan = new URL(event.newURL).hash;
+        history.replaceState(null, '', new URL(event.oldURL).hash);
+        if (!await bolehTinggalkan()) return;
+        history.replaceState(null, '', tujuan);
+      }
       setRute(bacaRute(location.hash));
     };
     window.addEventListener('hashchange', nyalakan);
@@ -119,10 +140,22 @@ function IsiRute({ rute, saatJenisEntri }: { rute: Rute; saatJenisEntri: (jenis:
   if (rute.layar === 'entriBaru') return <EditorEntri key={`baru-${rute.jenis}-${JSON.stringify(rute.kueri ?? {})}`} jenis={rute.jenis} awal={rute.kueri} />;
   if (rute.layar === 'review') return <AntreanReview />;
   if (rute.layar === 'ajuan') return <AjuanSaya />;
-  if (rute.layar === 'peran') return peran === 'admin' ? <KelolaPeran /> : <p>Hanya admin.</p>;
+  if (rute.layar === 'peran') return peran === 'admin' ? <KelolaPeran /> : <PesanLayar judul="Khusus admin" isi="Layar ini hanya bisa dibuka admin." />;
   if (rute.layar === 'aturan') return <AturanPengecoh />;
-  if (rute.layar === 'pengaturan') return peran === 'admin' ? <PengaturanFitur /> : <p>Hanya admin.</p>;
+  if (rute.layar === 'pengaturan') return peran === 'admin' ? <PengaturanFitur /> : <PesanLayar judul="Khusus admin" isi="Layar ini hanya bisa dibuka admin." />;
+  if (rute.layar === 'tidakAda') return <PesanLayar judul="Halaman tidak ditemukan" isi="Alamat ini tidak dikenal. Mungkin tautannya keliru atau sudah berubah." />;
   return <Beranda />;
+}
+
+/** Pesan satu layar dengan jalan pulang ke Beranda (rute tak dikenal, layar khusus admin). */
+function PesanLayar({ judul, isi }: { judul: string; isi: string }) {
+  return (
+    <div className="grid max-w-md gap-2" role="status">
+      <h2 className="text-lg font-semibold">{judul}</h2>
+      <p className="text-sm text-muted-foreground">{isi}</p>
+      <a className="text-sm text-primary underline-offset-4 hover:underline" href={tulisRute({ layar: 'beranda' })}>Kembali ke Beranda</a>
+    </div>
+  );
 }
 
 // Logo Google resmi (lucide tidak menyediakan ikon merek).

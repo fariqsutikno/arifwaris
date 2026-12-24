@@ -2,7 +2,7 @@
 -- PDP dasar: papan opt-in, persetujuan append-only dengan efek langsung, unduh data hanya milik pemanggil,
 -- dan setiap FK ke auth.users cascade (kecuali jejak editorial yang terdaftar).
 begin;
-select plan(12);
+select plan(14);
 
 insert into auth.users (id, email, raw_user_meta_data) values
   ('00000000-0000-0000-0000-0000000000e1', 'a@tes.local', '{"full_name":"Aisyah Putri"}'),
@@ -33,6 +33,16 @@ set local request.jwt.claims = '{"sub": "00000000-0000-0000-0000-0000000000e1", 
 select atur_persetujuan('papan_peringkat', false, 1);
 select is((select count(*) from papan_peringkat('semua', 10)), 0::bigint, 'menarik persetujuan langsung menyembunyikan dari papan');
 select is((select setuju from persetujuan_saya() where jenis = 'papan_peringkat'), false, 'keadaan efektif = baris terakhir');
+
+-- T327: izin konteks AMIN dicabut dari Pengaturan akun. Fungsi `amin` membaca persetujuan_saya() di tiap permintaan.
+select atur_persetujuan('ai_konteks', true, 1);
+select is((select setuju from persetujuan_saya() where jenis = 'ai_konteks'), true, 'izin konteks AMIN berlaku');
+reset role;
+update persetujuan set pada = pada - interval '1 minute';
+set local role authenticated;
+set local request.jwt.claims = '{"sub": "00000000-0000-0000-0000-0000000000e1", "role": "authenticated"}';
+select atur_persetujuan('ai_konteks', false, 1);
+select is((select setuju from persetujuan_saya() where jenis = 'ai_konteks'), false, 'izin konteks AMIN yang dicabut langsung terbaca tidak setuju');
 
 -- Append-only: tidak ada tulis langsung, tidak bisa membaca milik orang lain.
 select throws_ok($$insert into persetujuan (jenis, versi, setuju) values ('push', 1, true)$$, '42501', null, 'tidak bisa menyisipkan langsung');

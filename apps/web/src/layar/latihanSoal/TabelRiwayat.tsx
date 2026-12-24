@@ -2,9 +2,7 @@
 // Kolom: nomor soal · bab · tingkat · hasil · waktu (+ Rekor) · kapan · Buka. Soal hitung → buka soalnya; kuis → hasil sesi itu.
 // Aksi Buka berupa teks/tautan (bukan tombol berbingkai). Isi soal tidak tampil: hanya kode/nomor, bab, tingkat.
 
-import { useEffect, useState } from 'react';
 import { PENDEK_MODUL, type SoalHitung } from '@waris/content';
-import { adalahKodeGenerator, nomorDariUrutan } from '@waris/latihan';
 import { cariSoal } from '../../bank/soalBank';
 import { muatBankSoal } from '../../bank/klienBank';
 import { tautanHasilKuis } from '../../rute';
@@ -15,6 +13,7 @@ import { teksPredikat } from '../belajar/teksSkor';
 import type { BarisHitung, BarisKuis, BarisRiwayat, HasilRiwayat } from './riwayat';
 import { namaTingkatSoal } from './teksTingkat';
 import { teksKapan } from './teksWaktu';
+import { useNomorSoal } from './useNomorSoal';
 import { teksMenitDetik } from './waktuAktif';
 
 interface Props {
@@ -37,15 +36,8 @@ const namaBab = (baris: BarisHitung | BarisKuis): string => {
 
 /** Nomor pendek untuk soal bank (dari server, "–" sebelum diketahui); soal kurasi memakai kodenya. */
 function NomorSoal({ kode, muatBank }: { kode: string; muatBank: typeof muatBankSoal }) {
-  const bank = adalahKodeGenerator(kode);
-  const [nomor, setNomor] = useState<string | null>(null);
-  useEffect(() => {
-    if (!bank) return;
-    let dipakai = true;
-    void muatBank().then(repo => repo?.urutanNomorSoal(kode)).then(urutan => { if (dipakai && urutan != null) setNomor(nomorDariUrutan(urutan)); }).catch(() => {});
-    return () => { dipakai = false; };
-  }, [kode, bank, muatBank]);
-  return <span className="ls-kode-riw" aria-label={t('kerja.nomor_soal_aria', { nomor: bank ? nomor ?? '–' : kode })}>{bank ? nomor ?? '–' : kode}</span>;
+  const nomor = useNomorSoal(kode, muatBank) ?? '–';
+  return <span className="ls-kode-riw" aria-label={t('kerja.nomor_soal_aria', { nomor })}>{nomor}</span>;
 }
 
 export function TabelRiwayat({ baris, tanpaBab = false, sekarang, saatBukaSoal, muatBank = muatBankSoal }: Props) {

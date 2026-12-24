@@ -62,7 +62,8 @@ describe('kasus 10 — mode cerita tanpa nama', () => {
     expect(daftarTeks(e, 4)).toEqual([
       'Jumlah semua bagian 3 + 6 + 2 = 11, padahal ada 12. Masih tersisa 1 bagian, dan tidak ada ahli waris yang berhak atas sisa (ashabah). '
         + 'Sisa itu dikembalikan kepada anak perempuan dan cucu perempuan dari anak laki-laki sesuai besar bagian mereka (radd). '
-        + 'Suami tidak ikut, karena suami/istri tidak menerima radd.',
+        + 'Suami tidak ikut, karena suami/istri tidak menerima radd. '
+        + "Ini memakai pendapat ulama Syafi'iyah belakangan: sisa dikembalikan kepada ahli waris bila baitul mal tidak tertata. Pendapat asal mazhab menyerahkan sisa ke baitul mal.",
       'Pertama, bagian suami diselesaikan dulu: 1/4 berarti dari 4 bagian ia mendapat 1, dan sisanya 3 bagian.',
       'Kedua, anak perempuan dan cucu perempuan dari anak laki-laki berbagi sisa itu dengan perbandingan 3 : 1, totalnya 4 bagian.',
       'Ketiga, 3 bagian tidak bisa dibagi rata menjadi 4, dan keduanya tidak punya faktor bersama (tabayun). '
@@ -140,7 +141,7 @@ describe('kasus 12 — akdariyyah', () => {
   test('\'aul lalu pembulatan', () => {
     expect(e.daftarBab.map(babIni => babIni.judul)).toContain('Langkah 4 — Bagiannya melebihi harta');
     expect(daftarTeks(e, 4)).toEqual([
-      "Jumlah semua bagian 3 + 2 + 4 = 9, lebih besar dari 6. Supaya adil, penyebutnya dinaikkan menjadi 9 ('aul): setiap orang tetap "
+      "Jumlah semua bagian 3 + 2 + 4 = 9, lebih besar dari 6. Supaya adil, penyebutnya dinaikkan menjadi 9 ('aul). Setiap orang tetap "
         + 'mendapat jumlah bagian yang sama, tetapi karena harta sekarang dibagi 9, semua bagian berkurang secara sebanding.',
     ]);
     expect(daftarTeks(e, 5)).toEqual([
@@ -153,26 +154,57 @@ describe('kasus 12 — akdariyyah', () => {
   });
 });
 
+describe('potongan tirkah melebihi harta (LAB-052, LAB-009, LAB-053)', () => {
+  const JUTA = 1_000_000n;
+  const denganTirkah = (tirkah: { kotor: bigint; tajhiz: bigint; hutang: bigint; wasiat: bigint }) => ({ ...bab16.caseNominal.input, tirkah });
+  const harta = (tirkah: Parameters<typeof denganTirkah>[0], mode?: 'ringkas') => jelaskanKasus(denganTirkah(tirkah), mode).daftarBab[0]!.daftarBaris.map(keTeksBiasa);
+
+  test('LAB-052: hutang terbayar dibatasi sisa, harta habis, tanpa angka negatif', () => {
+    const teks = harta({ kotor: 100n * JUTA, tajhiz: 60n * JUTA, hutang: 50n * JUTA, wasiat: 0n });
+    expect(teks).toEqual([
+      'Sebelum dibagi, harta peninggalan (tirkah) Rp 100.000.000 dipakai dulu untuk biaya pengurusan jenazah Rp 60.000.000 dan melunasi utang Rp 40.000.000, sehingga tersisa Rp 0.',
+      'Harta habis untuk biaya jenazah dan utang, jadi tidak ada wasiat dan pembagian waris.',
+      'Tirkah bersih yang dibagi kepada ahli waris: Rp 0.',
+    ]);
+  });
+
+  test('LAB-009: hutang melebihi harta, wasiat tidak dijalankan', () => {
+    const teks = harta({ kotor: 100n * JUTA, tajhiz: 0n, hutang: 150n * JUTA, wasiat: 50n * JUTA });
+    expect(teks.join(' ')).not.toMatch(/Rp 150|dijalankan karena/);
+    expect(teks[1]).toBe('Harta habis untuk biaya jenazah dan utang, jadi tidak ada wasiat dan pembagian waris.');
+    expect(harta({ kotor: 100n * JUTA, tajhiz: 0n, hutang: 150n * JUTA, wasiat: 50n * JUTA }, 'ringkas').join(' ')).not.toMatch(/Rp 150|dijalankan/);
+  });
+
+  test('LAB-053: wasiat melebihi sisa, ijazah hanya sampai sisa', () => {
+    expect(harta({ kotor: 100n * JUTA, tajhiz: 0n, hutang: 0n, wasiat: 200n * JUTA })).toEqual([
+      'Wasiat almarhum sebesar Rp 200.000.000 melebihi batas sepertiga harta (Rp 33.333.333), jadi yang dijalankan hanya Rp 33.333.333. '
+        + 'Kelebihan Rp 66.666.667 baru boleh dijalankan jika semua ahli waris menyetujuinya (ijazah).',
+      'Bagian wasiat di atas Rp 100.000.000 tidak bisa dipenuhi dari tirkah.',
+      'Tirkah bersih yang dibagi kepada ahli waris: Rp 66.666.667.',
+    ]);
+  });
+});
+
 describe('nominal dan selisih pembulatan', () => {
   const e = jelaskanKasus({ ...bab16.caseNominal.input, pembulatan: { satuan: 1000n } });
 
   test('harta yang dibagi', () => {
     expect(daftarTeks(e, 1)).toEqual([
-      'Sebelum dibagi, harta peninggalan (tirkah) Rp150.000.000 dipakai dulu untuk biaya pengurusan jenazah Rp5.000.000 dan melunasi '
-        + 'hutang Rp25.000.000, sehingga tersisa Rp120.000.000.',
-      'Wasiat almarhum sebesar Rp50.000.000 melebihi batas sepertiga harta (Rp40.000.000), jadi yang dijalankan hanya Rp40.000.000. '
-        + 'Kelebihan Rp10.000.000 baru boleh dijalankan jika semua ahli waris menyetujuinya (ijazah).',
-      'Harta yang dibagi kepada ahli waris: Rp80.000.000.',
+      'Sebelum dibagi, harta peninggalan (tirkah) Rp 150.000.000 dipakai dulu untuk biaya pengurusan jenazah Rp 5.000.000 dan melunasi '
+        + 'utang Rp 25.000.000, sehingga tersisa Rp 120.000.000.',
+      'Wasiat almarhum sebesar Rp 50.000.000 melebihi batas sepertiga harta (Rp 40.000.000), jadi yang dijalankan hanya Rp 40.000.000. '
+        + 'Kelebihan Rp 10.000.000 baru boleh dijalankan jika semua ahli waris menyetujuinya (ijazah).',
+      'Tirkah bersih yang dibagi kepada ahli waris: Rp 80.000.000.',
     ]);
   });
 
   test('hasil dalam rupiah dan saran transfer bank', () => {
     expect(daftarTeks(e, e.daftarBab.length)).toEqual([
       'Harta dibagi menjadi 24 bagian:',
-      'Istri: 3 bagian (3/24) = Rp10.000.000.',
-      'Anak laki-laki: 14 bagian (14/24) = Rp46.666.000.',
-      'Anak perempuan: 7 bagian (7/24) = Rp23.333.000.',
-      'Karena setiap bagian dibulatkan ke bawah per Rp1.000, ada selisih Rp1.000 yang belum dibagikan. Uang ini tetap milik para ahli '
+      'Istri: 3 bagian (3/24) = Rp 10.000.000.',
+      'Anak laki-laki: 14 bagian (14/24) = Rp 46.666.000.',
+      'Anak perempuan: 7 bagian (7/24) = Rp 23.333.000.',
+      'Karena setiap bagian dibulatkan ke bawah per Rp 1.000, ada selisih Rp 1.000 yang belum dibagikan. Uang ini tetap milik para ahli '
         + 'waris dan perlu disepakati bersama penyalurannya. Jika dibagikan lewat transfer bank, pembulatan bisa per rupiah sehingga selisihnya lebih kecil.',
     ]);
   });
@@ -294,23 +326,23 @@ describe('K07-1 musyarrakah [HNB] tanpa tasyrik', () => {
   });
 });
 
-describe('Narasi overlay madzhab', () => {
+describe('Narasi overlay mazhab', () => {
   const teksKasus = (id: string, ruleset: InputEngine['ruleset'], mode?: 'arab') => {
     const kasus = KASUS_MADZHAB.find(k => k.id === id)!;
     return jelaskanKasus({ ...bab16.input(kasus.graf), ruleset }, mode).daftarBab.flatMap(bab => bab.daftarBaris.map(keTeksBiasa));
   };
 
-  test("pembukaan menyebut madzhab bila bukan Syafi'i", () => {
-    expect(teksKasus('MZ1', 'hanbali')[0]).toBe('Perhitungan ini menurut madzhab Hanbali.');
-    expect(teksKasus('MZ1', 'syafii').some(t => t.startsWith('Perhitungan ini menurut madzhab'))).toBe(false);
+  test("pembukaan menyebut mazhab bila bukan Syafi'i", () => {
+    expect(teksKasus('MZ1', 'hanbali')[0]).toBe('Perhitungan ini menurut mazhab Hanbali.');
+    expect(teksKasus('MZ1', 'syafii').some(t => t.startsWith('Perhitungan ini menurut mazhab'))).toBe(false);
   });
 
   test.each([
-    ['MZ1', 'hanbali', 'Menurut madzhab Hanbali, nenek dari pihak ayah tetap mewarisi bersama ayah.'],
-    ['MZ2', 'hanbali', 'Menurut madzhab Hanbali, nenek yang lebih dekat menghalangi nenek yang lebih jauh dari pihak mana pun.'],
-    ['MZ3', 'maliki', 'Menurut madzhab Maliki, nenek ini tidak termasuk nenek yang mewarisi, jadi ia tergolong dzawil arham.'],
-    ['MZ8', 'hanafi', 'Menurut madzhab Hanafi, saudara kandung tidak digabung dengan saudara seibu dalam kasus musyarrakah, jadi ia tidak mendapat sisa.'],
-    ['MZ9', 'hanafi', 'Menurut madzhab Hanafi, kakek berkedudukan seperti ayah sehingga menghalangi saudara kandung dan sebapak.'],
+    ['MZ1', 'hanbali', 'Menurut mazhab Hanbali, nenek dari pihak ayah tetap mewarisi bersama ayah.'],
+    ['MZ2', 'hanbali', 'Menurut mazhab Hanbali, nenek yang lebih dekat menghalangi nenek yang lebih jauh dari pihak mana pun.'],
+    ['MZ3', 'maliki', 'Menurut mazhab Maliki, nenek ini tidak termasuk nenek yang mewarisi, jadi ia tergolong dzawil arham.'],
+    ['MZ8', 'hanafi', 'Menurut mazhab Hanafi, saudara kandung tidak digabung dengan saudara seibu dalam kasus musyarrakah, jadi ia tidak mendapat sisa.'],
+    ['MZ9', 'hanafi', 'Menurut mazhab Hanafi, kakek berkedudukan seperti ayah sehingga menghalangi saudara kandung dan sebapak.'],
   ] as const)('%s [%s]', (id, ruleset, kalimat) => {
     expect(teksKasus(id, ruleset)).toContain(kalimat);
   });

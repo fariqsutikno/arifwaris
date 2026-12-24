@@ -3571,7 +3571,8 @@
        }
       ],
       "refs": [
-       "R04-4"
+       "R04-4",
+       "R07-1"
       ],
       "subjek": [
        "M1"
@@ -3960,7 +3961,8 @@
        }
       ],
       "refs": [
-       "R04-4"
+       "R04-4",
+       "R07-1"
       ]
      },
      {
@@ -4263,7 +4265,8 @@
        }
       ],
       "refs": [
-       "R04-4"
+       "R04-4",
+       "R07-1"
       ],
       "subjek": [
        "M1"
@@ -4763,7 +4766,7 @@
        },
        {
         "jenis": "teks",
-        "teks": "): setiap orang tetap mendapat jumlah bagian yang sama, tetapi karena harta sekarang dibagi 7, semua bagian berkurang secara sebanding."
+        "teks": "). Setiap orang tetap mendapat jumlah bagian yang sama, tetapi karena harta sekarang dibagi 7, semua bagian berkurang secara sebanding."
        }
       ],
       "refs": [
@@ -6037,7 +6040,7 @@
        },
        {
         "jenis": "teks",
-        "teks": "): setiap orang tetap mendapat jumlah bagian yang sama, tetapi karena harta sekarang dibagi 27, semua bagian berkurang secara sebanding."
+        "teks": "). Setiap orang tetap mendapat jumlah bagian yang sama, tetapi karena harta sekarang dibagi 27, semua bagian berkurang secara sebanding."
        }
       ],
       "refs": [
@@ -7868,7 +7871,7 @@
        },
        {
         "jenis": "teks",
-        "teks": "): setiap orang tetap mendapat jumlah bagian yang sama, tetapi karena harta sekarang dibagi 10, semua bagian berkurang secara sebanding."
+        "teks": "). Setiap orang tetap mendapat jumlah bagian yang sama, tetapi karena harta sekarang dibagi 10, semua bagian berkurang secara sebanding."
        }
       ],
       "refs": [
@@ -10727,7 +10730,7 @@
        },
        {
         "jenis": "teks",
-        "teks": ")."
+        "teks": "). Ini memakai pendapat ulama Syafi'iyah belakangan: sisa dikembalikan kepada ahli waris bila baitul mal tidak tertata. Pendapat asal mazhab menyerahkan sisa ke baitul mal."
        }
       ],
       "refs": [
@@ -11862,7 +11865,7 @@
        },
        {
         "jenis": "teks",
-        "teks": " tidak ikut, karena suami/istri tidak menerima radd."
+        "teks": " tidak ikut, karena suami/istri tidak menerima radd. Ini memakai pendapat ulama Syafi'iyah belakangan: sisa dikembalikan kepada ahli waris bila baitul mal tidak tertata. Pendapat asal mazhab menyerahkan sisa ke baitul mal."
        }
       ],
       "refs": [
@@ -13465,7 +13468,7 @@
        },
        {
         "jenis": "teks",
-        "teks": " tidak ikut, karena suami/istri tidak menerima radd."
+        "teks": " tidak ikut, karena suami/istri tidak menerima radd. Ini memakai pendapat ulama Syafi'iyah belakangan: sisa dikembalikan kepada ahli waris bila baitul mal tidak tertata. Pendapat asal mazhab menyerahkan sisa ke baitul mal."
        }
       ],
       "refs": [
@@ -14892,7 +14895,8 @@
        }
       ],
       "refs": [
-       "R04-4"
+       "R04-4",
+       "R07-1"
       ],
       "subjek": [
        "M1"
@@ -15138,7 +15142,7 @@
        },
        {
         "jenis": "teks",
-        "teks": "): setiap orang tetap mendapat jumlah bagian yang sama, tetapi karena harta sekarang dibagi 9, semua bagian berkurang secara sebanding."
+        "teks": "). Setiap orang tetap mendapat jumlah bagian yang sama, tetapi karena harta sekarang dibagi 9, semua bagian berkurang secara sebanding."
        }
       ],
       "refs": [
@@ -15457,7 +15461,8 @@
        }
       ],
       "refs": [
-       "R04-4"
+       "R04-4",
+       "R07-1"
       ]
      },
      {
@@ -15946,7 +15951,8 @@
        }
       ],
       "refs": [
-       "R04-4"
+       "R04-4",
+       "R07-1"
       ],
       "subjek": [
        "M1"
@@ -22976,7 +22982,7 @@
        },
        {
         "jenis": "teks",
-        "teks": "): setiap orang tetap mendapat jumlah bagian yang sama, tetapi karena harta sekarang dibagi 7, semua bagian berkurang secara sebanding."
+        "teks": "). Setiap orang tetap mendapat jumlah bagian yang sama, tetapi karena harta sekarang dibagi 7, semua bagian berkurang secara sebanding."
        }
       ],
       "refs": [
@@ -24529,7 +24535,7 @@
        },
        {
         "jenis": "teks",
-        "teks": "): setiap orang tetap mendapat jumlah bagian yang sama, tetapi karena harta sekarang dibagi 8, semua bagian berkurang secara sebanding."
+        "teks": "). Setiap orang tetap mendapat jumlah bagian yang sama, tetapi karena harta sekarang dibagi 8, semua bagian berkurang secara sebanding."
        }
       ],
       "refs": [
@@ -34238,7 +34244,7 @@
  "caseNominal/cerita": {
   "daftarBab": [
    {
-    "judul": "Langkah 1 — Menghitung harta yang dibagi",
+    "judul": "Langkah 1 — Menghitung tirkah bersih",
     "daftarBaris": [
      {
       "daftarPotongan": [
@@ -34253,7 +34259,7 @@
        },
        {
         "jenis": "teks",
-        "teks": ") Rp150.000.000 dipakai dulu untuk biaya pengurusan jenazah Rp5.000.000 dan melunasi hutang Rp25.000.000, sehingga tersisa Rp120.000.000."
+        "teks": ") Rp 150.000.000 dipakai dulu untuk biaya pengurusan jenazah Rp 5.000.000 dan melunasi utang Rp 25.000.000, sehingga tersisa Rp 120.000.000."
        }
       ],
       "refs": [
@@ -34276,7 +34282,7 @@
        },
        {
         "jenis": "teks",
-        "teks": " sebesar Rp50.000.000 melebihi batas sepertiga harta (Rp40.000.000), jadi yang dijalankan hanya Rp40.000.000. Kelebihan Rp10.000.000 baru boleh dijalankan jika semua ahli waris menyetujuinya (ijazah)."
+        "teks": " sebesar Rp 50.000.000 melebihi batas sepertiga harta (Rp 40.000.000), jadi yang dijalankan hanya Rp 40.000.000. Kelebihan Rp 10.000.000 baru boleh dijalankan jika semua ahli waris menyetujuinya (ijazah)."
        }
       ],
       "refs": [
@@ -34288,7 +34294,7 @@
       "daftarPotongan": [
        {
         "jenis": "teks",
-        "teks": "Harta yang dibagi kepada ahli waris: Rp80.000.000."
+        "teks": "Tirkah bersih yang dibagi kepada ahli waris: Rp 80.000.000."
        }
       ],
       "refs": [
@@ -34728,7 +34734,7 @@
        },
        {
         "jenis": "teks",
-        "teks": ": 3 bagian (3/24) = Rp10.000.000."
+        "teks": ": 3 bagian (3/24) = Rp 10.000.000."
        }
       ],
       "refs": [
@@ -34749,7 +34755,7 @@
        },
        {
         "jenis": "teks",
-        "teks": ": 14 bagian (14/24) = Rp46.666.666."
+        "teks": ": 14 bagian (14/24) = Rp 46.666.666."
        }
       ],
       "refs": [
@@ -34770,7 +34776,7 @@
        },
        {
         "jenis": "teks",
-        "teks": ": 7 bagian (7/24) = Rp23.333.333."
+        "teks": ": 7 bagian (7/24) = Rp 23.333.333."
        }
       ],
       "refs": [
@@ -34784,7 +34790,7 @@
       "daftarPotongan": [
        {
         "jenis": "teks",
-        "teks": "Karena setiap bagian dibulatkan ke bawah ke rupiah, ada selisih Rp1 yang belum dibagikan. Uang ini tetap milik para ahli waris dan perlu disepakati bersama penyalurannya."
+        "teks": "Karena setiap bagian dibulatkan ke bawah ke rupiah, ada selisih Rp 1 yang belum dibagikan. Uang ini tetap milik para ahli waris dan perlu disepakati bersama penyalurannya."
        }
       ],
       "refs": [],
@@ -34798,7 +34804,7 @@
  "caseNominal/ringkas": {
   "daftarBab": [
    {
-    "judul": "Langkah 1 — Harta yang dibagi",
+    "judul": "Langkah 1 — Tirkah bersih",
     "daftarBaris": [
      {
       "daftarPotongan": [
@@ -34809,7 +34815,7 @@
        },
        {
         "jenis": "teks",
-        "teks": " Rp150.000.000 − tajhiz Rp5.000.000 − hutang Rp25.000.000 = Rp120.000.000."
+        "teks": " Rp 150.000.000 − tajhiz Rp 5.000.000 − utang Rp 25.000.000 = Rp 120.000.000."
        }
       ],
       "refs": [
@@ -34821,7 +34827,7 @@
       "daftarPotongan": [
        {
         "jenis": "teks",
-        "teks": "Wasiat Rp50.000.000, batas 1/3 = Rp40.000.000 → dijalankan Rp40.000.000; kelebihan Rp10.000.000 butuh ijazah ahli waris."
+        "teks": "Wasiat Rp 50.000.000, batas 1/3 = Rp 40.000.000 → dijalankan Rp 40.000.000; kelebihan Rp 10.000.000 butuh ijazah ahli waris."
        }
       ],
       "refs": [
@@ -34832,7 +34838,7 @@
       "daftarPotongan": [
        {
         "jenis": "teks",
-        "teks": "Tirkah bersih: Rp80.000.000."
+        "teks": "Tirkah bersih: Rp 80.000.000."
        }
       ],
       "refs": [
@@ -35185,7 +35191,7 @@
        },
        {
         "jenis": "teks",
-        "teks": ": 3/24 = Rp10.000.000."
+        "teks": ": 3/24 = Rp 10.000.000."
        }
       ],
       "refs": [
@@ -35203,7 +35209,7 @@
        },
        {
         "jenis": "teks",
-        "teks": ": 14/24 = Rp46.666.666."
+        "teks": ": 14/24 = Rp 46.666.666."
        }
       ],
       "refs": [
@@ -35221,7 +35227,7 @@
        },
        {
         "jenis": "teks",
-        "teks": ": 7/24 = Rp23.333.333."
+        "teks": ": 7/24 = Rp 23.333.333."
        }
       ],
       "refs": [
@@ -35232,7 +35238,7 @@
       "daftarPotongan": [
        {
         "jenis": "teks",
-        "teks": "Selisih pembulatan Rp1 (per Rp1), belum dibagikan."
+        "teks": "Selisih pembulatan Rp 1, belum dibagikan."
        }
       ],
       "refs": []
@@ -36022,7 +36028,7 @@
        },
        {
         "jenis": "teks",
-        "teks": " tidak ikut, karena suami/istri tidak menerima radd."
+        "teks": " tidak ikut, karena suami/istri tidak menerima radd. Ini memakai pendapat ulama Syafi'iyah belakangan: sisa dikembalikan kepada ahli waris bila baitul mal tidak tertata. Pendapat asal mazhab menyerahkan sisa ke baitul mal."
        }
       ],
       "refs": [
@@ -37113,7 +37119,7 @@
        },
        {
         "jenis": "teks",
-        "teks": " tidak ikut, karena suami/istri tidak menerima radd."
+        "teks": " tidak ikut, karena suami/istri tidak menerima radd. Ini memakai pendapat ulama Syafi'iyah belakangan: sisa dikembalikan kepada ahli waris bila baitul mal tidak tertata. Pendapat asal mazhab menyerahkan sisa ke baitul mal."
        }
       ],
       "refs": [
@@ -38741,7 +38747,7 @@
       "daftarPotongan": [
        {
         "jenis": "teks",
-        "teks": "Perhitungan ini menurut madzhab Hanafi."
+        "teks": "Perhitungan ini menurut mazhab Hanafi."
        }
       ],
       "refs": []
@@ -39082,7 +39088,7 @@
       "daftarPotongan": [
        {
         "jenis": "teks",
-        "teks": "Perhitungan ini menurut madzhab Hanafi."
+        "teks": "Perhitungan ini menurut mazhab Hanafi."
        }
       ],
       "refs": []
@@ -39635,7 +39641,7 @@
       "daftarPotongan": [
        {
         "jenis": "teks",
-        "teks": "Perhitungan ini menurut madzhab Maliki."
+        "teks": "Perhitungan ini menurut mazhab Maliki."
        }
       ],
       "refs": []
@@ -39976,7 +39982,7 @@
       "daftarPotongan": [
        {
         "jenis": "teks",
-        "teks": "Perhitungan ini menurut madzhab Maliki."
+        "teks": "Perhitungan ini menurut mazhab Maliki."
        }
       ],
       "refs": []
@@ -40529,7 +40535,7 @@
       "daftarPotongan": [
        {
         "jenis": "teks",
-        "teks": "Perhitungan ini menurut madzhab Hanbali."
+        "teks": "Perhitungan ini menurut mazhab Hanbali."
        }
       ],
       "refs": []
@@ -40600,7 +40606,7 @@
       "daftarPotongan": [
        {
         "jenis": "teks",
-        "teks": "Menurut madzhab Hanbali, nenek dari pihak ayah tetap mewarisi bersama ayah."
+        "teks": "Menurut mazhab Hanbali, nenek dari pihak ayah tetap mewarisi bersama ayah."
        }
       ],
       "refs": [
@@ -40919,7 +40925,7 @@
       "daftarPotongan": [
        {
         "jenis": "teks",
-        "teks": "Perhitungan ini menurut madzhab Hanbali."
+        "teks": "Perhitungan ini menurut mazhab Hanbali."
        }
       ],
       "refs": []
@@ -42642,7 +42648,7 @@
       "daftarPotongan": [
        {
         "jenis": "teks",
-        "teks": "Perhitungan ini menurut madzhab Maliki."
+        "teks": "Perhitungan ini menurut mazhab Maliki."
        }
       ],
       "refs": []
@@ -43091,7 +43097,7 @@
       "daftarPotongan": [
        {
         "jenis": "teks",
-        "teks": "Perhitungan ini menurut madzhab Maliki."
+        "teks": "Perhitungan ini menurut mazhab Maliki."
        }
       ],
       "refs": []
@@ -43780,7 +43786,7 @@
       "daftarPotongan": [
        {
         "jenis": "teks",
-        "teks": "Perhitungan ini menurut madzhab Hanbali."
+        "teks": "Perhitungan ini menurut mazhab Hanbali."
        }
       ],
       "refs": []
@@ -43881,7 +43887,7 @@
       "daftarPotongan": [
        {
         "jenis": "teks",
-        "teks": "Menurut madzhab Hanbali, nenek yang lebih dekat menghalangi nenek yang lebih jauh dari pihak mana pun."
+        "teks": "Menurut mazhab Hanbali, nenek yang lebih dekat menghalangi nenek yang lebih jauh dari pihak mana pun."
        }
       ],
       "refs": [
@@ -44125,7 +44131,7 @@
       "daftarPotongan": [
        {
         "jenis": "teks",
-        "teks": "Perhitungan ini menurut madzhab Hanbali."
+        "teks": "Perhitungan ini menurut mazhab Hanbali."
        }
       ],
       "refs": []
@@ -44672,7 +44678,7 @@
       "daftarPotongan": [
        {
         "jenis": "teks",
-        "teks": "Perhitungan ini menurut madzhab Hanafi."
+        "teks": "Perhitungan ini menurut mazhab Hanafi."
        }
       ],
       "refs": []
@@ -44773,7 +44779,7 @@
       "daftarPotongan": [
        {
         "jenis": "teks",
-        "teks": "Menurut madzhab Hanafi, nenek yang lebih dekat menghalangi nenek yang lebih jauh dari pihak mana pun."
+        "teks": "Menurut mazhab Hanafi, nenek yang lebih dekat menghalangi nenek yang lebih jauh dari pihak mana pun."
        }
       ],
       "refs": [
@@ -45017,7 +45023,7 @@
       "daftarPotongan": [
        {
         "jenis": "teks",
-        "teks": "Perhitungan ini menurut madzhab Hanafi."
+        "teks": "Perhitungan ini menurut mazhab Hanafi."
        }
       ],
       "refs": []
@@ -46281,7 +46287,7 @@
       "daftarPotongan": [
        {
         "jenis": "teks",
-        "teks": "Perhitungan ini menurut madzhab Hanbali."
+        "teks": "Perhitungan ini menurut mazhab Hanbali."
        }
       ],
       "refs": []
@@ -46571,7 +46577,7 @@
       "daftarPotongan": [
        {
         "jenis": "teks",
-        "teks": "Perhitungan ini menurut madzhab Hanbali."
+        "teks": "Perhitungan ini menurut mazhab Hanbali."
        }
       ],
       "refs": []
@@ -47025,7 +47031,7 @@
       "daftarPotongan": [
        {
         "jenis": "teks",
-        "teks": "Perhitungan ini menurut madzhab Hanafi."
+        "teks": "Perhitungan ini menurut mazhab Hanafi."
        }
       ],
       "refs": []
@@ -47315,7 +47321,7 @@
       "daftarPotongan": [
        {
         "jenis": "teks",
-        "teks": "Perhitungan ini menurut madzhab Hanafi."
+        "teks": "Perhitungan ini menurut mazhab Hanafi."
        }
       ],
       "refs": []
@@ -47769,7 +47775,7 @@
       "daftarPotongan": [
        {
         "jenis": "teks",
-        "teks": "Perhitungan ini menurut madzhab Maliki."
+        "teks": "Perhitungan ini menurut mazhab Maliki."
        }
       ],
       "refs": []
@@ -47818,7 +47824,7 @@
       "daftarPotongan": [
        {
         "jenis": "teks",
-        "teks": "Menurut madzhab Maliki, nenek ini tidak termasuk nenek yang mewarisi, jadi ia tergolong dzawil arham."
+        "teks": "Menurut mazhab Maliki, nenek ini tidak termasuk nenek yang mewarisi, jadi ia tergolong dzawil arham."
        }
       ],
       "refs": [
@@ -47986,7 +47992,7 @@
       "daftarPotongan": [
        {
         "jenis": "teks",
-        "teks": "Perhitungan ini menurut madzhab Maliki."
+        "teks": "Perhitungan ini menurut mazhab Maliki."
        }
       ],
       "refs": []
@@ -49047,7 +49053,7 @@
       "daftarPotongan": [
        {
         "jenis": "teks",
-        "teks": "Perhitungan ini menurut madzhab Hanafi."
+        "teks": "Perhitungan ini menurut mazhab Hanafi."
        }
       ],
       "refs": []
@@ -49337,7 +49343,7 @@
       "daftarPotongan": [
        {
         "jenis": "teks",
-        "teks": "Perhitungan ini menurut madzhab Hanafi."
+        "teks": "Perhitungan ini menurut mazhab Hanafi."
        }
       ],
       "refs": []
@@ -49791,7 +49797,7 @@
       "daftarPotongan": [
        {
         "jenis": "teks",
-        "teks": "Perhitungan ini menurut madzhab Hanbali."
+        "teks": "Perhitungan ini menurut mazhab Hanbali."
        }
       ],
       "refs": []
@@ -49840,7 +49846,7 @@
       "daftarPotongan": [
        {
         "jenis": "teks",
-        "teks": "Menurut madzhab Hanbali, nenek ini tidak termasuk nenek yang mewarisi, jadi ia tergolong dzawil arham."
+        "teks": "Menurut mazhab Hanbali, nenek ini tidak termasuk nenek yang mewarisi, jadi ia tergolong dzawil arham."
        }
       ],
       "refs": [
@@ -50008,7 +50014,7 @@
       "daftarPotongan": [
        {
         "jenis": "teks",
-        "teks": "Perhitungan ini menurut madzhab Hanbali."
+        "teks": "Perhitungan ini menurut mazhab Hanbali."
        }
       ],
       "refs": []
@@ -50352,7 +50358,7 @@
       "daftarPotongan": [
        {
         "jenis": "teks",
-        "teks": "Perhitungan ini menurut madzhab Maliki."
+        "teks": "Perhitungan ini menurut mazhab Maliki."
        }
       ],
       "refs": []
@@ -50401,7 +50407,7 @@
       "daftarPotongan": [
        {
         "jenis": "teks",
-        "teks": "Menurut madzhab Maliki, nenek ini tidak termasuk nenek yang mewarisi, jadi ia tergolong dzawil arham."
+        "teks": "Menurut mazhab Maliki, nenek ini tidak termasuk nenek yang mewarisi, jadi ia tergolong dzawil arham."
        }
       ],
       "refs": [
@@ -50569,7 +50575,7 @@
       "daftarPotongan": [
        {
         "jenis": "teks",
-        "teks": "Perhitungan ini menurut madzhab Maliki."
+        "teks": "Perhitungan ini menurut mazhab Maliki."
        }
       ],
       "refs": []
@@ -51633,7 +51639,7 @@
       "daftarPotongan": [
        {
         "jenis": "teks",
-        "teks": "Perhitungan ini menurut madzhab Hanbali."
+        "teks": "Perhitungan ini menurut mazhab Hanbali."
        }
       ],
       "refs": []
@@ -51924,7 +51930,7 @@
       "daftarPotongan": [
        {
         "jenis": "teks",
-        "teks": "Perhitungan ini menurut madzhab Hanbali."
+        "teks": "Perhitungan ini menurut mazhab Hanbali."
        }
       ],
       "refs": []
@@ -52380,7 +52386,7 @@
       "daftarPotongan": [
        {
         "jenis": "teks",
-        "teks": "Perhitungan ini menurut madzhab Hanafi."
+        "teks": "Perhitungan ini menurut mazhab Hanafi."
        }
       ],
       "refs": []
@@ -52671,7 +52677,7 @@
       "daftarPotongan": [
        {
         "jenis": "teks",
-        "teks": "Perhitungan ini menurut madzhab Hanafi."
+        "teks": "Perhitungan ini menurut mazhab Hanafi."
        }
       ],
       "refs": []
@@ -53127,7 +53133,7 @@
       "daftarPotongan": [
        {
         "jenis": "teks",
-        "teks": "Perhitungan ini menurut madzhab Maliki."
+        "teks": "Perhitungan ini menurut mazhab Maliki."
        }
       ],
       "refs": []
@@ -53418,7 +53424,7 @@
       "daftarPotongan": [
        {
         "jenis": "teks",
-        "teks": "Perhitungan ini menurut madzhab Maliki."
+        "teks": "Perhitungan ini menurut mazhab Maliki."
        }
       ],
       "refs": []
@@ -54594,7 +54600,7 @@
       "daftarPotongan": [
        {
         "jenis": "teks",
-        "teks": "Perhitungan ini menurut madzhab Maliki."
+        "teks": "Perhitungan ini menurut mazhab Maliki."
        }
       ],
       "refs": []
@@ -54884,7 +54890,7 @@
       "daftarPotongan": [
        {
         "jenis": "teks",
-        "teks": "Perhitungan ini menurut madzhab Maliki."
+        "teks": "Perhitungan ini menurut mazhab Maliki."
        }
       ],
       "refs": []
@@ -55338,7 +55344,7 @@
       "daftarPotongan": [
        {
         "jenis": "teks",
-        "teks": "Perhitungan ini menurut madzhab Hanbali."
+        "teks": "Perhitungan ini menurut mazhab Hanbali."
        }
       ],
       "refs": []
@@ -55629,7 +55635,7 @@
       "daftarPotongan": [
        {
         "jenis": "teks",
-        "teks": "Perhitungan ini menurut madzhab Hanbali."
+        "teks": "Perhitungan ini menurut mazhab Hanbali."
        }
       ],
       "refs": []
@@ -56085,7 +56091,7 @@
       "daftarPotongan": [
        {
         "jenis": "teks",
-        "teks": "Perhitungan ini menurut madzhab Hanafi."
+        "teks": "Perhitungan ini menurut mazhab Hanafi."
        }
       ],
       "refs": []
@@ -56376,7 +56382,7 @@
       "daftarPotongan": [
        {
         "jenis": "teks",
-        "teks": "Perhitungan ini menurut madzhab Hanafi."
+        "teks": "Perhitungan ini menurut mazhab Hanafi."
        }
       ],
       "refs": []
@@ -57856,7 +57862,7 @@
       "daftarPotongan": [
        {
         "jenis": "teks",
-        "teks": "Perhitungan ini menurut madzhab Hanafi."
+        "teks": "Perhitungan ini menurut mazhab Hanafi."
        }
       ],
       "refs": []
@@ -58256,7 +58262,7 @@
       "daftarPotongan": [
        {
         "jenis": "teks",
-        "teks": "Perhitungan ini menurut madzhab Hanafi."
+        "teks": "Perhitungan ini menurut mazhab Hanafi."
        }
       ],
       "refs": []
@@ -58907,7 +58913,7 @@
       "daftarPotongan": [
        {
         "jenis": "teks",
-        "teks": "Perhitungan ini menurut madzhab Hanbali."
+        "teks": "Perhitungan ini menurut mazhab Hanbali."
        }
       ],
       "refs": []
@@ -59316,7 +59322,7 @@
       "daftarPotongan": [
        {
         "jenis": "teks",
-        "teks": "Perhitungan ini menurut madzhab Hanbali."
+        "teks": "Perhitungan ini menurut mazhab Hanbali."
        }
       ],
       "refs": []
@@ -60684,7 +60690,7 @@
       "daftarPotongan": [
        {
         "jenis": "teks",
-        "teks": "Perhitungan ini menurut madzhab Hanbali."
+        "teks": "Perhitungan ini menurut mazhab Hanbali."
        }
       ],
       "refs": []
@@ -60974,7 +60980,7 @@
       "daftarPotongan": [
        {
         "jenis": "teks",
-        "teks": "Perhitungan ini menurut madzhab Hanbali."
+        "teks": "Perhitungan ini menurut mazhab Hanbali."
        }
       ],
       "refs": []
@@ -63301,7 +63307,7 @@
       "daftarPotongan": [
        {
         "jenis": "teks",
-        "teks": "Perhitungan ini menurut madzhab Maliki."
+        "teks": "Perhitungan ini menurut mazhab Maliki."
        }
       ],
       "refs": []
@@ -64049,7 +64055,7 @@
       "daftarPotongan": [
        {
         "jenis": "teks",
-        "teks": "Perhitungan ini menurut madzhab Maliki."
+        "teks": "Perhitungan ini menurut mazhab Maliki."
        }
       ],
       "refs": []
@@ -65201,7 +65207,7 @@
       "daftarPotongan": [
        {
         "jenis": "teks",
-        "teks": "Perhitungan ini menurut madzhab Hanbali."
+        "teks": "Perhitungan ini menurut mazhab Hanbali."
        }
       ],
       "refs": []
@@ -65294,7 +65300,7 @@
       "daftarPotongan": [
        {
         "jenis": "teks",
-        "teks": "Menurut madzhab Hanbali, saudara kandung tidak digabung dengan saudara seibu dalam kasus musyarrakah, jadi ia tidak mendapat sisa."
+        "teks": "Menurut mazhab Hanbali, saudara kandung tidak digabung dengan saudara seibu dalam kasus musyarrakah, jadi ia tidak mendapat sisa."
        }
       ],
       "refs": [
@@ -65939,7 +65945,7 @@
       "daftarPotongan": [
        {
         "jenis": "teks",
-        "teks": "Perhitungan ini menurut madzhab Hanbali."
+        "teks": "Perhitungan ini menurut mazhab Hanbali."
        }
       ],
       "refs": []
@@ -67099,7 +67105,7 @@
       "daftarPotongan": [
        {
         "jenis": "teks",
-        "teks": "Perhitungan ini menurut madzhab Hanafi."
+        "teks": "Perhitungan ini menurut mazhab Hanafi."
        }
       ],
       "refs": []
@@ -67192,7 +67198,7 @@
       "daftarPotongan": [
        {
         "jenis": "teks",
-        "teks": "Menurut madzhab Hanafi, saudara kandung tidak digabung dengan saudara seibu dalam kasus musyarrakah, jadi ia tidak mendapat sisa."
+        "teks": "Menurut mazhab Hanafi, saudara kandung tidak digabung dengan saudara seibu dalam kasus musyarrakah, jadi ia tidak mendapat sisa."
        }
       ],
       "refs": [
@@ -67837,7 +67843,7 @@
       "daftarPotongan": [
        {
         "jenis": "teks",
-        "teks": "Perhitungan ini menurut madzhab Hanafi."
+        "teks": "Perhitungan ini menurut mazhab Hanafi."
        }
       ],
       "refs": []
@@ -70217,7 +70223,7 @@
       "daftarPotongan": [
        {
         "jenis": "teks",
-        "teks": "Perhitungan ini menurut madzhab Hanbali."
+        "teks": "Perhitungan ini menurut mazhab Hanbali."
        }
       ],
       "refs": []
@@ -70757,7 +70763,7 @@
       "daftarPotongan": [
        {
         "jenis": "teks",
-        "teks": "Perhitungan ini menurut madzhab Hanbali."
+        "teks": "Perhitungan ini menurut mazhab Hanbali."
        }
       ],
       "refs": []
@@ -71464,7 +71470,7 @@
       "daftarPotongan": [
        {
         "jenis": "teks",
-        "teks": "Perhitungan ini menurut madzhab Maliki."
+        "teks": "Perhitungan ini menurut mazhab Maliki."
        }
       ],
       "refs": []
@@ -72004,7 +72010,7 @@
       "daftarPotongan": [
        {
         "jenis": "teks",
-        "teks": "Perhitungan ini menurut madzhab Maliki."
+        "teks": "Perhitungan ini menurut mazhab Maliki."
        }
       ],
       "refs": []
@@ -72711,7 +72717,7 @@
       "daftarPotongan": [
        {
         "jenis": "teks",
-        "teks": "Perhitungan ini menurut madzhab Hanafi."
+        "teks": "Perhitungan ini menurut mazhab Hanafi."
        }
       ],
       "refs": []
@@ -72812,7 +72818,7 @@
       "daftarPotongan": [
        {
         "jenis": "teks",
-        "teks": "Menurut madzhab Hanafi, kakek berkedudukan seperti ayah sehingga menghalangi saudara kandung dan sebapak."
+        "teks": "Menurut mazhab Hanafi, kakek berkedudukan seperti ayah sehingga menghalangi saudara kandung dan sebapak."
        }
       ],
       "refs": [
@@ -73103,7 +73109,7 @@
       "daftarPotongan": [
        {
         "jenis": "teks",
-        "teks": "Perhitungan ini menurut madzhab Hanafi."
+        "teks": "Perhitungan ini menurut mazhab Hanafi."
        }
       ],
       "refs": []
@@ -73810,7 +73816,8 @@
        }
       ],
       "refs": [
-       "R04-4"
+       "R04-4",
+       "R07-1"
       ],
       "subjek": [
        "I"
@@ -74056,7 +74063,7 @@
        },
        {
         "jenis": "teks",
-        "teks": "): setiap orang tetap mendapat jumlah bagian yang sama, tetapi karena harta sekarang dibagi 9, semua bagian berkurang secara sebanding."
+        "teks": "). Setiap orang tetap mendapat jumlah bagian yang sama, tetapi karena harta sekarang dibagi 9, semua bagian berkurang secara sebanding."
        }
       ],
       "refs": [
@@ -74375,7 +74382,8 @@
        }
       ],
       "refs": [
-       "R04-4"
+       "R04-4",
+       "R07-1"
       ]
      },
      {
@@ -74864,7 +74872,8 @@
        }
       ],
       "refs": [
-       "R04-4"
+       "R04-4",
+       "R07-1"
       ],
       "subjek": [
        "I"
@@ -75220,7 +75229,7 @@
       "daftarPotongan": [
        {
         "jenis": "teks",
-        "teks": "Perhitungan ini menurut madzhab Hanbali."
+        "teks": "Perhitungan ini menurut mazhab Hanbali."
        }
       ],
       "refs": []
@@ -75371,7 +75380,8 @@
        }
       ],
       "refs": [
-       "R04-4"
+       "R04-4",
+       "R07-1"
       ],
       "subjek": [
        "I"
@@ -75617,7 +75627,7 @@
        },
        {
         "jenis": "teks",
-        "teks": "): setiap orang tetap mendapat jumlah bagian yang sama, tetapi karena harta sekarang dibagi 9, semua bagian berkurang secara sebanding."
+        "teks": "). Setiap orang tetap mendapat jumlah bagian yang sama, tetapi karena harta sekarang dibagi 9, semua bagian berkurang secara sebanding."
        }
       ],
       "refs": [
@@ -75840,7 +75850,7 @@
       "daftarPotongan": [
        {
         "jenis": "teks",
-        "teks": "Perhitungan ini menurut madzhab Hanbali."
+        "teks": "Perhitungan ini menurut mazhab Hanbali."
        }
       ],
       "refs": []
@@ -75945,7 +75955,8 @@
        }
       ],
       "refs": [
-       "R04-4"
+       "R04-4",
+       "R07-1"
       ]
      },
      {
@@ -76443,7 +76454,8 @@
        }
       ],
       "refs": [
-       "R04-4"
+       "R04-4",
+       "R07-1"
       ],
       "subjek": [
        "I"
@@ -76799,7 +76811,7 @@
       "daftarPotongan": [
        {
         "jenis": "teks",
-        "teks": "Perhitungan ini menurut madzhab Maliki."
+        "teks": "Perhitungan ini menurut mazhab Maliki."
        }
       ],
       "refs": []
@@ -76950,7 +76962,8 @@
        }
       ],
       "refs": [
-       "R04-4"
+       "R04-4",
+       "R07-1"
       ],
       "subjek": [
        "I"
@@ -77196,7 +77209,7 @@
        },
        {
         "jenis": "teks",
-        "teks": "): setiap orang tetap mendapat jumlah bagian yang sama, tetapi karena harta sekarang dibagi 9, semua bagian berkurang secara sebanding."
+        "teks": "). Setiap orang tetap mendapat jumlah bagian yang sama, tetapi karena harta sekarang dibagi 9, semua bagian berkurang secara sebanding."
        }
       ],
       "refs": [
@@ -77419,7 +77432,7 @@
       "daftarPotongan": [
        {
         "jenis": "teks",
-        "teks": "Perhitungan ini menurut madzhab Maliki."
+        "teks": "Perhitungan ini menurut mazhab Maliki."
        }
       ],
       "refs": []
@@ -77524,7 +77537,8 @@
        }
       ],
       "refs": [
-       "R04-4"
+       "R04-4",
+       "R07-1"
       ]
      },
      {
@@ -78022,7 +78036,8 @@
        }
       ],
       "refs": [
-       "R04-4"
+       "R04-4",
+       "R07-1"
       ],
       "subjek": [
        "I"
@@ -78378,7 +78393,7 @@
       "daftarPotongan": [
        {
         "jenis": "teks",
-        "teks": "Perhitungan ini menurut madzhab Hanafi."
+        "teks": "Perhitungan ini menurut mazhab Hanafi."
        }
       ],
       "refs": []
@@ -78490,7 +78505,7 @@
       "daftarPotongan": [
        {
         "jenis": "teks",
-        "teks": "Menurut madzhab Hanafi, kakek berkedudukan seperti ayah sehingga menghalangi saudara kandung dan sebapak."
+        "teks": "Menurut mazhab Hanafi, kakek berkedudukan seperti ayah sehingga menghalangi saudara kandung dan sebapak."
        }
       ],
       "refs": [
@@ -78573,7 +78588,8 @@
        }
       ],
       "refs": [
-       "R04-4"
+       "R04-4",
+       "R07-1"
       ],
       "subjek": [
        "I"
@@ -78877,7 +78893,7 @@
       "daftarPotongan": [
        {
         "jenis": "teks",
-        "teks": "Perhitungan ini menurut madzhab Hanafi."
+        "teks": "Perhitungan ini menurut mazhab Hanafi."
        }
       ],
       "refs": []
@@ -79009,7 +79025,8 @@
        }
       ],
       "refs": [
-       "R04-4"
+       "R04-4",
+       "R07-1"
       ]
      },
      {
@@ -79376,7 +79393,8 @@
        }
       ],
       "refs": [
-       "R04-4"
+       "R04-4",
+       "R07-1"
       ],
       "subjek": [
        "I"
@@ -80608,7 +80626,7 @@
       "daftarPotongan": [
        {
         "jenis": "teks",
-        "teks": "Perhitungan ini menurut madzhab Hanbali."
+        "teks": "Perhitungan ini menurut mazhab Hanbali."
        }
       ],
       "refs": []
@@ -81042,7 +81060,7 @@
       "daftarPotongan": [
        {
         "jenis": "teks",
-        "teks": "Perhitungan ini menurut madzhab Hanbali."
+        "teks": "Perhitungan ini menurut mazhab Hanbali."
        }
       ],
       "refs": []
@@ -81639,7 +81657,7 @@
       "daftarPotongan": [
        {
         "jenis": "teks",
-        "teks": "Perhitungan ini menurut madzhab Maliki."
+        "teks": "Perhitungan ini menurut mazhab Maliki."
        }
       ],
       "refs": []
@@ -82073,7 +82091,7 @@
       "daftarPotongan": [
        {
         "jenis": "teks",
-        "teks": "Perhitungan ini menurut madzhab Maliki."
+        "teks": "Perhitungan ini menurut mazhab Maliki."
        }
       ],
       "refs": []
@@ -82670,7 +82688,7 @@
       "daftarPotongan": [
        {
         "jenis": "teks",
-        "teks": "Perhitungan ini menurut madzhab Hanafi."
+        "teks": "Perhitungan ini menurut mazhab Hanafi."
        }
       ],
       "refs": []
@@ -82801,7 +82819,7 @@
       "daftarPotongan": [
        {
         "jenis": "teks",
-        "teks": "Menurut madzhab Hanafi, kakek berkedudukan seperti ayah sehingga menghalangi saudara kandung dan sebapak."
+        "teks": "Menurut mazhab Hanafi, kakek berkedudukan seperti ayah sehingga menghalangi saudara kandung dan sebapak."
        }
       ],
       "refs": [
@@ -82815,7 +82833,7 @@
       "daftarPotongan": [
        {
         "jenis": "teks",
-        "teks": "Menurut madzhab Hanafi, kakek berkedudukan seperti ayah sehingga menghalangi saudara kandung dan sebapak."
+        "teks": "Menurut mazhab Hanafi, kakek berkedudukan seperti ayah sehingga menghalangi saudara kandung dan sebapak."
        }
       ],
       "refs": [
@@ -83010,7 +83028,7 @@
       "daftarPotongan": [
        {
         "jenis": "teks",
-        "teks": "Perhitungan ini menurut madzhab Hanafi."
+        "teks": "Perhitungan ini menurut mazhab Hanafi."
        }
       ],
       "refs": []
@@ -84702,7 +84720,7 @@
       "daftarPotongan": [
        {
         "jenis": "teks",
-        "teks": "Perhitungan ini menurut madzhab Hanbali."
+        "teks": "Perhitungan ini menurut mazhab Hanbali."
        }
       ],
       "refs": []
@@ -85200,7 +85218,7 @@
       "daftarPotongan": [
        {
         "jenis": "teks",
-        "teks": "Perhitungan ini menurut madzhab Hanbali."
+        "teks": "Perhitungan ini menurut mazhab Hanbali."
        }
       ],
       "refs": []
@@ -85905,7 +85923,7 @@
       "daftarPotongan": [
        {
         "jenis": "teks",
-        "teks": "Perhitungan ini menurut madzhab Maliki."
+        "teks": "Perhitungan ini menurut mazhab Maliki."
        }
       ],
       "refs": []
@@ -86403,7 +86421,7 @@
       "daftarPotongan": [
        {
         "jenis": "teks",
-        "teks": "Perhitungan ini menurut madzhab Maliki."
+        "teks": "Perhitungan ini menurut mazhab Maliki."
        }
       ],
       "refs": []
@@ -87108,7 +87126,7 @@
       "daftarPotongan": [
        {
         "jenis": "teks",
-        "teks": "Perhitungan ini menurut madzhab Hanafi."
+        "teks": "Perhitungan ini menurut mazhab Hanafi."
        }
       ],
       "refs": []
@@ -87209,7 +87227,7 @@
       "daftarPotongan": [
        {
         "jenis": "teks",
-        "teks": "Menurut madzhab Hanafi, kakek berkedudukan seperti ayah sehingga menghalangi saudara kandung dan sebapak."
+        "teks": "Menurut mazhab Hanafi, kakek berkedudukan seperti ayah sehingga menghalangi saudara kandung dan sebapak."
        }
       ],
       "refs": [
@@ -87516,7 +87534,7 @@
       "daftarPotongan": [
        {
         "jenis": "teks",
-        "teks": "Perhitungan ini menurut madzhab Hanafi."
+        "teks": "Perhitungan ini menurut mazhab Hanafi."
        }
       ],
       "refs": []
@@ -89462,7 +89480,7 @@
       "daftarPotongan": [
        {
         "jenis": "teks",
-        "teks": "Perhitungan ini menurut madzhab Hanbali."
+        "teks": "Perhitungan ini menurut mazhab Hanbali."
        }
       ],
       "refs": []
@@ -90005,7 +90023,7 @@
       "daftarPotongan": [
        {
         "jenis": "teks",
-        "teks": "Perhitungan ini menurut madzhab Hanbali."
+        "teks": "Perhitungan ini menurut mazhab Hanbali."
        }
       ],
       "refs": []
@@ -90826,7 +90844,7 @@
       "daftarPotongan": [
        {
         "jenis": "teks",
-        "teks": "Perhitungan ini menurut madzhab Maliki."
+        "teks": "Perhitungan ini menurut mazhab Maliki."
        }
       ],
       "refs": []
@@ -91369,7 +91387,7 @@
       "daftarPotongan": [
        {
         "jenis": "teks",
-        "teks": "Perhitungan ini menurut madzhab Maliki."
+        "teks": "Perhitungan ini menurut mazhab Maliki."
        }
       ],
       "refs": []
@@ -92190,7 +92208,7 @@
       "daftarPotongan": [
        {
         "jenis": "teks",
-        "teks": "Perhitungan ini menurut madzhab Hanafi."
+        "teks": "Perhitungan ini menurut mazhab Hanafi."
        }
       ],
       "refs": []
@@ -92292,7 +92310,7 @@
       "daftarPotongan": [
        {
         "jenis": "teks",
-        "teks": "Menurut madzhab Hanafi, kakek berkedudukan seperti ayah sehingga menghalangi saudara kandung dan sebapak."
+        "teks": "Menurut mazhab Hanafi, kakek berkedudukan seperti ayah sehingga menghalangi saudara kandung dan sebapak."
        }
       ],
       "refs": [
@@ -92661,7 +92679,7 @@
       "daftarPotongan": [
        {
         "jenis": "teks",
-        "teks": "Perhitungan ini menurut madzhab Hanafi."
+        "teks": "Perhitungan ini menurut mazhab Hanafi."
        }
       ],
       "refs": []
@@ -94941,7 +94959,7 @@
       "daftarPotongan": [
        {
         "jenis": "teks",
-        "teks": "Perhitungan ini menurut madzhab Hanbali."
+        "teks": "Perhitungan ini menurut mazhab Hanbali."
        }
       ],
       "refs": []
@@ -95530,7 +95548,7 @@
       "daftarPotongan": [
        {
         "jenis": "teks",
-        "teks": "Perhitungan ini menurut madzhab Hanbali."
+        "teks": "Perhitungan ini menurut mazhab Hanbali."
        }
       ],
       "refs": []
@@ -96470,7 +96488,7 @@
       "daftarPotongan": [
        {
         "jenis": "teks",
-        "teks": "Perhitungan ini menurut madzhab Maliki."
+        "teks": "Perhitungan ini menurut mazhab Maliki."
        }
       ],
       "refs": []
@@ -97059,7 +97077,7 @@
       "daftarPotongan": [
        {
         "jenis": "teks",
-        "teks": "Perhitungan ini menurut madzhab Maliki."
+        "teks": "Perhitungan ini menurut mazhab Maliki."
        }
       ],
       "refs": []
@@ -97999,7 +98017,7 @@
       "daftarPotongan": [
        {
         "jenis": "teks",
-        "teks": "Perhitungan ini menurut madzhab Hanafi."
+        "teks": "Perhitungan ini menurut mazhab Hanafi."
        }
       ],
       "refs": []
@@ -98111,7 +98129,7 @@
       "daftarPotongan": [
        {
         "jenis": "teks",
-        "teks": "Menurut madzhab Hanafi, kakek berkedudukan seperti ayah sehingga menghalangi saudara kandung dan sebapak."
+        "teks": "Menurut mazhab Hanafi, kakek berkedudukan seperti ayah sehingga menghalangi saudara kandung dan sebapak."
        }
       ],
       "refs": [
@@ -98545,7 +98563,7 @@
       "daftarPotongan": [
        {
         "jenis": "teks",
-        "teks": "Perhitungan ini menurut madzhab Hanafi."
+        "teks": "Perhitungan ini menurut mazhab Hanafi."
        }
       ],
       "refs": []
@@ -101005,7 +101023,7 @@
       "daftarPotongan": [
        {
         "jenis": "teks",
-        "teks": "Perhitungan ini menurut madzhab Hanbali."
+        "teks": "Perhitungan ini menurut mazhab Hanbali."
        }
       ],
       "refs": []
@@ -101599,7 +101617,7 @@
       "daftarPotongan": [
        {
         "jenis": "teks",
-        "teks": "Perhitungan ini menurut madzhab Hanbali."
+        "teks": "Perhitungan ini menurut mazhab Hanbali."
        }
       ],
       "refs": []
@@ -102602,7 +102620,7 @@
       "daftarPotongan": [
        {
         "jenis": "teks",
-        "teks": "Perhitungan ini menurut madzhab Maliki."
+        "teks": "Perhitungan ini menurut mazhab Maliki."
        }
       ],
       "refs": []
@@ -103196,7 +103214,7 @@
       "daftarPotongan": [
        {
         "jenis": "teks",
-        "teks": "Perhitungan ini menurut madzhab Maliki."
+        "teks": "Perhitungan ini menurut mazhab Maliki."
        }
       ],
       "refs": []
@@ -104199,7 +104217,7 @@
       "daftarPotongan": [
        {
         "jenis": "teks",
-        "teks": "Perhitungan ini menurut madzhab Hanafi."
+        "teks": "Perhitungan ini menurut mazhab Hanafi."
        }
       ],
       "refs": []
@@ -104308,7 +104326,7 @@
       "daftarPotongan": [
        {
         "jenis": "teks",
-        "teks": "Menurut madzhab Hanafi, kakek berkedudukan seperti ayah sehingga menghalangi saudara kandung dan sebapak."
+        "teks": "Menurut mazhab Hanafi, kakek berkedudukan seperti ayah sehingga menghalangi saudara kandung dan sebapak."
        }
       ],
       "refs": [
@@ -104322,7 +104340,7 @@
       "daftarPotongan": [
        {
         "jenis": "teks",
-        "teks": "Menurut madzhab Hanafi, kakek berkedudukan seperti ayah sehingga menghalangi saudara kandung dan sebapak."
+        "teks": "Menurut mazhab Hanafi, kakek berkedudukan seperti ayah sehingga menghalangi saudara kandung dan sebapak."
        }
       ],
       "refs": [
@@ -104336,7 +104354,7 @@
       "daftarPotongan": [
        {
         "jenis": "teks",
-        "teks": "Menurut madzhab Hanafi, kakek berkedudukan seperti ayah sehingga menghalangi saudara kandung dan sebapak."
+        "teks": "Menurut mazhab Hanafi, kakek berkedudukan seperti ayah sehingga menghalangi saudara kandung dan sebapak."
        }
       ],
       "refs": [
@@ -104350,7 +104368,7 @@
       "daftarPotongan": [
        {
         "jenis": "teks",
-        "teks": "Menurut madzhab Hanafi, kakek berkedudukan seperti ayah sehingga menghalangi saudara kandung dan sebapak."
+        "teks": "Menurut mazhab Hanafi, kakek berkedudukan seperti ayah sehingga menghalangi saudara kandung dan sebapak."
        }
       ],
       "refs": [
@@ -104364,7 +104382,7 @@
       "daftarPotongan": [
        {
         "jenis": "teks",
-        "teks": "Menurut madzhab Hanafi, kakek berkedudukan seperti ayah sehingga menghalangi saudara kandung dan sebapak."
+        "teks": "Menurut mazhab Hanafi, kakek berkedudukan seperti ayah sehingga menghalangi saudara kandung dan sebapak."
        }
       ],
       "refs": [
@@ -104671,7 +104689,7 @@
       "daftarPotongan": [
        {
         "jenis": "teks",
-        "teks": "Perhitungan ini menurut madzhab Hanafi."
+        "teks": "Perhitungan ini menurut mazhab Hanafi."
        }
       ],
       "refs": []
@@ -106152,7 +106170,7 @@
        },
        {
         "jenis": "teks",
-        "teks": "): setiap orang tetap mendapat jumlah bagian yang sama, tetapi karena harta sekarang dibagi 15, semua bagian berkurang secara sebanding."
+        "teks": "). Setiap orang tetap mendapat jumlah bagian yang sama, tetapi karena harta sekarang dibagi 15, semua bagian berkurang secara sebanding."
        }
       ],
       "refs": [
@@ -107638,7 +107656,7 @@
       "daftarPotongan": [
        {
         "jenis": "teks",
-        "teks": "Perhitungan ini menurut madzhab Hanbali."
+        "teks": "Perhitungan ini menurut mazhab Hanbali."
        }
       ],
       "refs": []
@@ -108147,7 +108165,7 @@
        },
        {
         "jenis": "teks",
-        "teks": "): setiap orang tetap mendapat jumlah bagian yang sama, tetapi karena harta sekarang dibagi 15, semua bagian berkurang secara sebanding."
+        "teks": "). Setiap orang tetap mendapat jumlah bagian yang sama, tetapi karena harta sekarang dibagi 15, semua bagian berkurang secara sebanding."
        }
       ],
       "refs": [
@@ -108346,7 +108364,7 @@
       "daftarPotongan": [
        {
         "jenis": "teks",
-        "teks": "Perhitungan ini menurut madzhab Hanbali."
+        "teks": "Perhitungan ini menurut mazhab Hanbali."
        }
       ],
       "refs": []
@@ -109651,7 +109669,7 @@
       "daftarPotongan": [
        {
         "jenis": "teks",
-        "teks": "Perhitungan ini menurut madzhab Maliki."
+        "teks": "Perhitungan ini menurut mazhab Maliki."
        }
       ],
       "refs": []
@@ -110160,7 +110178,7 @@
        },
        {
         "jenis": "teks",
-        "teks": "): setiap orang tetap mendapat jumlah bagian yang sama, tetapi karena harta sekarang dibagi 15, semua bagian berkurang secara sebanding."
+        "teks": "). Setiap orang tetap mendapat jumlah bagian yang sama, tetapi karena harta sekarang dibagi 15, semua bagian berkurang secara sebanding."
        }
       ],
       "refs": [
@@ -110359,7 +110377,7 @@
       "daftarPotongan": [
        {
         "jenis": "teks",
-        "teks": "Perhitungan ini menurut madzhab Maliki."
+        "teks": "Perhitungan ini menurut mazhab Maliki."
        }
       ],
       "refs": []
@@ -111664,7 +111682,7 @@
       "daftarPotongan": [
        {
         "jenis": "teks",
-        "teks": "Perhitungan ini menurut madzhab Hanafi."
+        "teks": "Perhitungan ini menurut mazhab Hanafi."
        }
       ],
       "refs": []
@@ -111788,7 +111806,7 @@
       "daftarPotongan": [
        {
         "jenis": "teks",
-        "teks": "Menurut madzhab Hanafi, kakek berkedudukan seperti ayah sehingga menghalangi saudara kandung dan sebapak."
+        "teks": "Menurut mazhab Hanafi, kakek berkedudukan seperti ayah sehingga menghalangi saudara kandung dan sebapak."
        }
       ],
       "refs": [
@@ -112204,7 +112222,7 @@
        },
        {
         "jenis": "teks",
-        "teks": "): setiap orang tetap mendapat jumlah bagian yang sama, tetapi karena harta sekarang dibagi 15, semua bagian berkurang secara sebanding."
+        "teks": "). Setiap orang tetap mendapat jumlah bagian yang sama, tetapi karena harta sekarang dibagi 15, semua bagian berkurang secara sebanding."
        }
       ],
       "refs": [
@@ -112382,7 +112400,7 @@
       "daftarPotongan": [
        {
         "jenis": "teks",
-        "teks": "Perhitungan ini menurut madzhab Hanafi."
+        "teks": "Perhitungan ini menurut mazhab Hanafi."
        }
       ],
       "refs": []
@@ -114865,7 +114883,7 @@
       "daftarPotongan": [
        {
         "jenis": "teks",
-        "teks": "Perhitungan ini menurut madzhab Hanbali."
+        "teks": "Perhitungan ini menurut mazhab Hanbali."
        }
       ],
       "refs": []
@@ -115356,7 +115374,7 @@
       "daftarPotongan": [
        {
         "jenis": "teks",
-        "teks": "Perhitungan ini menurut madzhab Hanbali."
+        "teks": "Perhitungan ini menurut mazhab Hanbali."
        }
       ],
       "refs": []
@@ -116093,7 +116111,7 @@
       "daftarPotongan": [
        {
         "jenis": "teks",
-        "teks": "Perhitungan ini menurut madzhab Maliki."
+        "teks": "Perhitungan ini menurut mazhab Maliki."
        }
       ],
       "refs": []
@@ -116584,7 +116602,7 @@
       "daftarPotongan": [
        {
         "jenis": "teks",
-        "teks": "Perhitungan ini menurut madzhab Maliki."
+        "teks": "Perhitungan ini menurut mazhab Maliki."
        }
       ],
       "refs": []
@@ -117321,7 +117339,7 @@
       "daftarPotongan": [
        {
         "jenis": "teks",
-        "teks": "Perhitungan ini menurut madzhab Hanafi."
+        "teks": "Perhitungan ini menurut mazhab Hanafi."
        }
       ],
       "refs": []
@@ -117463,7 +117481,7 @@
       "daftarPotongan": [
        {
         "jenis": "teks",
-        "teks": "Menurut madzhab Hanafi, kakek berkedudukan seperti ayah sehingga menghalangi saudara kandung dan sebapak."
+        "teks": "Menurut mazhab Hanafi, kakek berkedudukan seperti ayah sehingga menghalangi saudara kandung dan sebapak."
        }
       ],
       "refs": [
@@ -117477,7 +117495,7 @@
       "daftarPotongan": [
        {
         "jenis": "teks",
-        "teks": "Menurut madzhab Hanafi, kakek berkedudukan seperti ayah sehingga menghalangi saudara kandung dan sebapak."
+        "teks": "Menurut mazhab Hanafi, kakek berkedudukan seperti ayah sehingga menghalangi saudara kandung dan sebapak."
        }
       ],
       "refs": [
@@ -117784,7 +117802,7 @@
       "daftarPotongan": [
        {
         "jenis": "teks",
-        "teks": "Perhitungan ini menurut madzhab Hanafi."
+        "teks": "Perhitungan ini menurut mazhab Hanafi."
        }
       ],
       "refs": []
@@ -118486,7 +118504,7 @@
       "daftarPotongan": [
        {
         "jenis": "teks",
-        "teks": "Tidak ada ashabul furudh atau ashabah yang menerima sisa, dan baitul mal dianggap tidak tegak, maka harta diwarisi dzawil arham dengan cara tanzil: tiap orang didudukkan pada posisi ahli waris yang menjadi perantaranya."
+        "teks": "Tidak ada ashabul furudh atau ashabah yang menerima sisa, dan baitul mal dianggap tidak teratur. Karena itu harta diwarisi dzawil arham dengan cara tanzil: tiap orang ditempatkan di posisi ahli waris yang menjadi perantaranya."
        }
       ],
       "refs": [
@@ -118505,7 +118523,7 @@
        },
        {
         "jenis": "teks",
-        "teks": " didudukkan sebagai "
+        "teks": " ditempatkan di posisi "
        },
        {
         "jenis": "orang",
@@ -118538,7 +118556,7 @@
        },
        {
         "jenis": "teks",
-        "teks": " didudukkan sebagai "
+        "teks": " ditempatkan di posisi "
        },
        {
         "jenis": "orang",
@@ -118738,7 +118756,7 @@
       "daftarPotongan": [
        {
         "jenis": "teks",
-        "teks": "Tidak ada ashabul furudh atau ashabah yang menerima sisa, dan baitul mal dianggap tidak tegak, maka harta diwarisi dzawil arham dengan cara tanzil: tiap orang didudukkan pada posisi ahli waris yang menjadi perantaranya."
+        "teks": "Tidak ada ashabul furudh atau ashabah yang menerima sisa, dan baitul mal dianggap tidak teratur. Karena itu harta diwarisi dzawil arham dengan cara tanzil: tiap orang ditempatkan di posisi ahli waris yang menjadi perantaranya."
        }
       ],
       "refs": [
@@ -118757,7 +118775,7 @@
        },
        {
         "jenis": "teks",
-        "teks": " didudukkan sebagai "
+        "teks": " ditempatkan di posisi "
        },
        {
         "jenis": "orang",
@@ -118790,7 +118808,7 @@
        },
        {
         "jenis": "teks",
-        "teks": " didudukkan sebagai "
+        "teks": " ditempatkan di posisi "
        },
        {
         "jenis": "orang",
@@ -118990,7 +119008,7 @@
       "daftarPotongan": [
        {
         "jenis": "teks",
-        "teks": "لم يوجد صاحب فرض يُرَدّ عليه ولا عاصب، وبيت المال غير منتظم، فيرث ذوو الأرحام على مذهب أهل التنزيل: يُنزَّل كلٌّ منهم منزلة من أدلى به."
+        "teks": "لم يوجد صاحب فرض يُرَدّ عليه ولا عاصب، وبيت المال غير منتظم. فيرث ذوو الأرحام على مذهب أهل التنزيل: يُنزَّل كلٌّ منهم منزلة من أدلى به."
        }
       ],
       "refs": [
@@ -119232,7 +119250,7 @@
       "daftarPotongan": [
        {
         "jenis": "teks",
-        "teks": "Tidak ada ashabul furudh atau ashabah yang menerima sisa, dan baitul mal dianggap tidak tegak, maka harta diwarisi dzawil arham dengan cara tanzil: tiap orang didudukkan pada posisi ahli waris yang menjadi perantaranya."
+        "teks": "Tidak ada ashabul furudh atau ashabah yang menerima sisa, dan baitul mal dianggap tidak teratur. Karena itu harta diwarisi dzawil arham dengan cara tanzil: tiap orang ditempatkan di posisi ahli waris yang menjadi perantaranya."
        }
       ],
       "refs": [
@@ -119251,7 +119269,7 @@
        },
        {
         "jenis": "teks",
-        "teks": " didudukkan sebagai "
+        "teks": " ditempatkan di posisi "
        },
        {
         "jenis": "orang",
@@ -119284,7 +119302,7 @@
        },
        {
         "jenis": "teks",
-        "teks": " didudukkan sebagai "
+        "teks": " ditempatkan di posisi "
        },
        {
         "jenis": "orang",
@@ -119317,7 +119335,7 @@
        },
        {
         "jenis": "teks",
-        "teks": " didudukkan sebagai "
+        "teks": " ditempatkan di posisi "
        },
        {
         "jenis": "orang",
@@ -119535,7 +119553,7 @@
       "daftarPotongan": [
        {
         "jenis": "teks",
-        "teks": "Tidak ada ashabul furudh atau ashabah yang menerima sisa, dan baitul mal dianggap tidak tegak, maka harta diwarisi dzawil arham dengan cara tanzil: tiap orang didudukkan pada posisi ahli waris yang menjadi perantaranya."
+        "teks": "Tidak ada ashabul furudh atau ashabah yang menerima sisa, dan baitul mal dianggap tidak teratur. Karena itu harta diwarisi dzawil arham dengan cara tanzil: tiap orang ditempatkan di posisi ahli waris yang menjadi perantaranya."
        }
       ],
       "refs": [
@@ -119554,7 +119572,7 @@
        },
        {
         "jenis": "teks",
-        "teks": " didudukkan sebagai "
+        "teks": " ditempatkan di posisi "
        },
        {
         "jenis": "orang",
@@ -119587,7 +119605,7 @@
        },
        {
         "jenis": "teks",
-        "teks": " didudukkan sebagai "
+        "teks": " ditempatkan di posisi "
        },
        {
         "jenis": "orang",
@@ -119620,7 +119638,7 @@
        },
        {
         "jenis": "teks",
-        "teks": " didudukkan sebagai "
+        "teks": " ditempatkan di posisi "
        },
        {
         "jenis": "orang",
@@ -119838,7 +119856,7 @@
       "daftarPotongan": [
        {
         "jenis": "teks",
-        "teks": "لم يوجد صاحب فرض يُرَدّ عليه ولا عاصب، وبيت المال غير منتظم، فيرث ذوو الأرحام على مذهب أهل التنزيل: يُنزَّل كلٌّ منهم منزلة من أدلى به."
+        "teks": "لم يوجد صاحب فرض يُرَدّ عليه ولا عاصب، وبيت المال غير منتظم. فيرث ذوو الأرحام على مذهب أهل التنزيل: يُنزَّل كلٌّ منهم منزلة من أدلى به."
        }
       ],
       "refs": [
@@ -120131,7 +120149,7 @@
       "daftarPotongan": [
        {
         "jenis": "teks",
-        "teks": "Tidak ada ashabul furudh atau ashabah yang menerima sisa, dan baitul mal dianggap tidak tegak, maka harta diwarisi dzawil arham dengan cara tanzil: tiap orang didudukkan pada posisi ahli waris yang menjadi perantaranya."
+        "teks": "Tidak ada ashabul furudh atau ashabah yang menerima sisa, dan baitul mal dianggap tidak teratur. Karena itu harta diwarisi dzawil arham dengan cara tanzil: tiap orang ditempatkan di posisi ahli waris yang menjadi perantaranya."
        }
       ],
       "refs": [
@@ -120150,7 +120168,7 @@
        },
        {
         "jenis": "teks",
-        "teks": " didudukkan sebagai "
+        "teks": " ditempatkan di posisi "
        },
        {
         "jenis": "orang",
@@ -120183,7 +120201,7 @@
        },
        {
         "jenis": "teks",
-        "teks": " tidak mendapat bagian karena "
+        "teks": " terhalang karena "
        },
        {
         "jenis": "orang",
@@ -120315,7 +120333,7 @@
       "daftarPotongan": [
        {
         "jenis": "teks",
-        "teks": "Tidak ada ashabul furudh atau ashabah yang menerima sisa, dan baitul mal dianggap tidak tegak, maka harta diwarisi dzawil arham dengan cara tanzil: tiap orang didudukkan pada posisi ahli waris yang menjadi perantaranya."
+        "teks": "Tidak ada ashabul furudh atau ashabah yang menerima sisa, dan baitul mal dianggap tidak teratur. Karena itu harta diwarisi dzawil arham dengan cara tanzil: tiap orang ditempatkan di posisi ahli waris yang menjadi perantaranya."
        }
       ],
       "refs": [
@@ -120334,7 +120352,7 @@
        },
        {
         "jenis": "teks",
-        "teks": " didudukkan sebagai "
+        "teks": " ditempatkan di posisi "
        },
        {
         "jenis": "orang",
@@ -120367,7 +120385,7 @@
        },
        {
         "jenis": "teks",
-        "teks": " tidak mendapat bagian karena "
+        "teks": " terhalang karena "
        },
        {
         "jenis": "orang",
@@ -120499,7 +120517,7 @@
       "daftarPotongan": [
        {
         "jenis": "teks",
-        "teks": "لم يوجد صاحب فرض يُرَدّ عليه ولا عاصب، وبيت المال غير منتظم، فيرث ذوو الأرحام على مذهب أهل التنزيل: يُنزَّل كلٌّ منهم منزلة من أدلى به."
+        "teks": "لم يوجد صاحب فرض يُرَدّ عليه ولا عاصب، وبيت المال غير منتظم. فيرث ذوو الأرحام على مذهب أهل التنزيل: يُنزَّل كلٌّ منهم منزلة من أدلى به."
        }
       ],
       "refs": [
@@ -120673,7 +120691,7 @@
       "daftarPotongan": [
        {
         "jenis": "teks",
-        "teks": "Tidak ada ashabul furudh atau ashabah yang menerima sisa, dan baitul mal dianggap tidak tegak, maka harta diwarisi dzawil arham dengan cara tanzil: tiap orang didudukkan pada posisi ahli waris yang menjadi perantaranya."
+        "teks": "Tidak ada ashabul furudh atau ashabah yang menerima sisa, dan baitul mal dianggap tidak teratur. Karena itu harta diwarisi dzawil arham dengan cara tanzil: tiap orang ditempatkan di posisi ahli waris yang menjadi perantaranya."
        }
       ],
       "refs": [
@@ -120692,7 +120710,7 @@
        },
        {
         "jenis": "teks",
-        "teks": " didudukkan sebagai "
+        "teks": " ditempatkan di posisi "
        },
        {
         "jenis": "orang",
@@ -120725,7 +120743,7 @@
        },
        {
         "jenis": "teks",
-        "teks": " didudukkan sebagai "
+        "teks": " ditempatkan di posisi "
        },
        {
         "jenis": "orang",
@@ -120758,7 +120776,7 @@
        },
        {
         "jenis": "teks",
-        "teks": " didudukkan sebagai "
+        "teks": " ditempatkan di posisi "
        },
        {
         "jenis": "orang",
@@ -120791,7 +120809,7 @@
        },
        {
         "jenis": "teks",
-        "teks": " didudukkan sebagai "
+        "teks": " ditempatkan di posisi "
        },
        {
         "jenis": "orang",
@@ -121127,7 +121145,7 @@
       "daftarPotongan": [
        {
         "jenis": "teks",
-        "teks": "Tidak ada ashabul furudh atau ashabah yang menerima sisa, dan baitul mal dianggap tidak tegak, maka harta diwarisi dzawil arham dengan cara tanzil: tiap orang didudukkan pada posisi ahli waris yang menjadi perantaranya."
+        "teks": "Tidak ada ashabul furudh atau ashabah yang menerima sisa, dan baitul mal dianggap tidak teratur. Karena itu harta diwarisi dzawil arham dengan cara tanzil: tiap orang ditempatkan di posisi ahli waris yang menjadi perantaranya."
        }
       ],
       "refs": [
@@ -121146,7 +121164,7 @@
        },
        {
         "jenis": "teks",
-        "teks": " didudukkan sebagai "
+        "teks": " ditempatkan di posisi "
        },
        {
         "jenis": "orang",
@@ -121179,7 +121197,7 @@
        },
        {
         "jenis": "teks",
-        "teks": " didudukkan sebagai "
+        "teks": " ditempatkan di posisi "
        },
        {
         "jenis": "orang",
@@ -121212,7 +121230,7 @@
        },
        {
         "jenis": "teks",
-        "teks": " didudukkan sebagai "
+        "teks": " ditempatkan di posisi "
        },
        {
         "jenis": "orang",
@@ -121245,7 +121263,7 @@
        },
        {
         "jenis": "teks",
-        "teks": " didudukkan sebagai "
+        "teks": " ditempatkan di posisi "
        },
        {
         "jenis": "orang",
@@ -121581,7 +121599,7 @@
       "daftarPotongan": [
        {
         "jenis": "teks",
-        "teks": "لم يوجد صاحب فرض يُرَدّ عليه ولا عاصب، وبيت المال غير منتظم، فيرث ذوو الأرحام على مذهب أهل التنزيل: يُنزَّل كلٌّ منهم منزلة من أدلى به."
+        "teks": "لم يوجد صاحب فرض يُرَدّ عليه ولا عاصب، وبيت المال غير منتظم. فيرث ذوو الأرحام على مذهب أهل التنزيل: يُنزَّل كلٌّ منهم منزلة من أدلى به."
        }
       ],
       "refs": [
@@ -122025,7 +122043,7 @@
       "daftarPotongan": [
        {
         "jenis": "teks",
-        "teks": "Tidak ada ashabul furudh atau ashabah yang menerima sisa, dan baitul mal dianggap tidak tegak, maka harta diwarisi dzawil arham dengan cara tanzil: tiap orang didudukkan pada posisi ahli waris yang menjadi perantaranya."
+        "teks": "Tidak ada ashabul furudh atau ashabah yang menerima sisa, dan baitul mal dianggap tidak teratur. Karena itu harta diwarisi dzawil arham dengan cara tanzil: tiap orang ditempatkan di posisi ahli waris yang menjadi perantaranya."
        }
       ],
       "refs": [
@@ -122044,7 +122062,7 @@
        },
        {
         "jenis": "teks",
-        "teks": " didudukkan sebagai "
+        "teks": " ditempatkan di posisi "
        },
        {
         "jenis": "orang",
@@ -122077,7 +122095,7 @@
        },
        {
         "jenis": "teks",
-        "teks": " tidak mendapat bagian karena "
+        "teks": " terhalang karena "
        },
        {
         "jenis": "orang",
@@ -122209,7 +122227,7 @@
       "daftarPotongan": [
        {
         "jenis": "teks",
-        "teks": "Tidak ada ashabul furudh atau ashabah yang menerima sisa, dan baitul mal dianggap tidak tegak, maka harta diwarisi dzawil arham dengan cara tanzil: tiap orang didudukkan pada posisi ahli waris yang menjadi perantaranya."
+        "teks": "Tidak ada ashabul furudh atau ashabah yang menerima sisa, dan baitul mal dianggap tidak teratur. Karena itu harta diwarisi dzawil arham dengan cara tanzil: tiap orang ditempatkan di posisi ahli waris yang menjadi perantaranya."
        }
       ],
       "refs": [
@@ -122228,7 +122246,7 @@
        },
        {
         "jenis": "teks",
-        "teks": " didudukkan sebagai "
+        "teks": " ditempatkan di posisi "
        },
        {
         "jenis": "orang",
@@ -122261,7 +122279,7 @@
        },
        {
         "jenis": "teks",
-        "teks": " tidak mendapat bagian karena "
+        "teks": " terhalang karena "
        },
        {
         "jenis": "orang",
@@ -122393,7 +122411,7 @@
       "daftarPotongan": [
        {
         "jenis": "teks",
-        "teks": "لم يوجد صاحب فرض يُرَدّ عليه ولا عاصب، وبيت المال غير منتظم، فيرث ذوو الأرحام على مذهب أهل التنزيل: يُنزَّل كلٌّ منهم منزلة من أدلى به."
+        "teks": "لم يوجد صاحب فرض يُرَدّ عليه ولا عاصب، وبيت المال غير منتظم. فيرث ذوو الأرحام على مذهب أهل التنزيل: يُنزَّل كلٌّ منهم منزلة من أدلى به."
        }
       ],
       "refs": [
@@ -122567,7 +122585,7 @@
       "daftarPotongan": [
        {
         "jenis": "teks",
-        "teks": "Tidak ada ashabul furudh atau ashabah yang menerima sisa, dan baitul mal dianggap tidak tegak, maka harta diwarisi dzawil arham dengan cara tanzil: tiap orang didudukkan pada posisi ahli waris yang menjadi perantaranya."
+        "teks": "Tidak ada ashabul furudh atau ashabah yang menerima sisa, dan baitul mal dianggap tidak teratur. Karena itu harta diwarisi dzawil arham dengan cara tanzil: tiap orang ditempatkan di posisi ahli waris yang menjadi perantaranya."
        }
       ],
       "refs": [
@@ -122586,7 +122604,7 @@
        },
        {
         "jenis": "teks",
-        "teks": " didudukkan sebagai "
+        "teks": " ditempatkan di posisi "
        },
        {
         "jenis": "orang",
@@ -122619,7 +122637,7 @@
        },
        {
         "jenis": "teks",
-        "teks": " tidak mendapat bagian karena "
+        "teks": " terhalang karena "
        },
        {
         "jenis": "orang",
@@ -122751,7 +122769,7 @@
       "daftarPotongan": [
        {
         "jenis": "teks",
-        "teks": "Tidak ada ashabul furudh atau ashabah yang menerima sisa, dan baitul mal dianggap tidak tegak, maka harta diwarisi dzawil arham dengan cara tanzil: tiap orang didudukkan pada posisi ahli waris yang menjadi perantaranya."
+        "teks": "Tidak ada ashabul furudh atau ashabah yang menerima sisa, dan baitul mal dianggap tidak teratur. Karena itu harta diwarisi dzawil arham dengan cara tanzil: tiap orang ditempatkan di posisi ahli waris yang menjadi perantaranya."
        }
       ],
       "refs": [
@@ -122770,7 +122788,7 @@
        },
        {
         "jenis": "teks",
-        "teks": " didudukkan sebagai "
+        "teks": " ditempatkan di posisi "
        },
        {
         "jenis": "orang",
@@ -122803,7 +122821,7 @@
        },
        {
         "jenis": "teks",
-        "teks": " tidak mendapat bagian karena "
+        "teks": " terhalang karena "
        },
        {
         "jenis": "orang",
@@ -122935,7 +122953,7 @@
       "daftarPotongan": [
        {
         "jenis": "teks",
-        "teks": "لم يوجد صاحب فرض يُرَدّ عليه ولا عاصب، وبيت المال غير منتظم، فيرث ذوو الأرحام على مذهب أهل التنزيل: يُنزَّل كلٌّ منهم منزلة من أدلى به."
+        "teks": "لم يوجد صاحب فرض يُرَدّ عليه ولا عاصب، وبيت المال غير منتظم. فيرث ذوو الأرحام على مذهب أهل التنزيل: يُنزَّل كلٌّ منهم منزلة من أدلى به."
        }
       ],
       "refs": [
@@ -123109,7 +123127,7 @@
       "daftarPotongan": [
        {
         "jenis": "teks",
-        "teks": "Tidak ada ashabul furudh atau ashabah yang menerima sisa, dan baitul mal dianggap tidak tegak, maka harta diwarisi dzawil arham dengan cara tanzil: tiap orang didudukkan pada posisi ahli waris yang menjadi perantaranya."
+        "teks": "Tidak ada ashabul furudh atau ashabah yang menerima sisa, dan baitul mal dianggap tidak teratur. Karena itu harta diwarisi dzawil arham dengan cara tanzil: tiap orang ditempatkan di posisi ahli waris yang menjadi perantaranya."
        }
       ],
       "refs": [
@@ -123128,7 +123146,7 @@
        },
        {
         "jenis": "teks",
-        "teks": " didudukkan sebagai "
+        "teks": " ditempatkan di posisi "
        },
        {
         "jenis": "orang",
@@ -123161,7 +123179,7 @@
        },
        {
         "jenis": "teks",
-        "teks": " tidak mendapat bagian karena "
+        "teks": " terhalang karena "
        },
        {
         "jenis": "orang",
@@ -123293,7 +123311,7 @@
       "daftarPotongan": [
        {
         "jenis": "teks",
-        "teks": "Tidak ada ashabul furudh atau ashabah yang menerima sisa, dan baitul mal dianggap tidak tegak, maka harta diwarisi dzawil arham dengan cara tanzil: tiap orang didudukkan pada posisi ahli waris yang menjadi perantaranya."
+        "teks": "Tidak ada ashabul furudh atau ashabah yang menerima sisa, dan baitul mal dianggap tidak teratur. Karena itu harta diwarisi dzawil arham dengan cara tanzil: tiap orang ditempatkan di posisi ahli waris yang menjadi perantaranya."
        }
       ],
       "refs": [
@@ -123312,7 +123330,7 @@
        },
        {
         "jenis": "teks",
-        "teks": " didudukkan sebagai "
+        "teks": " ditempatkan di posisi "
        },
        {
         "jenis": "orang",
@@ -123345,7 +123363,7 @@
        },
        {
         "jenis": "teks",
-        "teks": " tidak mendapat bagian karena "
+        "teks": " terhalang karena "
        },
        {
         "jenis": "orang",
@@ -123477,7 +123495,7 @@
       "daftarPotongan": [
        {
         "jenis": "teks",
-        "teks": "لم يوجد صاحب فرض يُرَدّ عليه ولا عاصب، وبيت المال غير منتظم، فيرث ذوو الأرحام على مذهب أهل التنزيل: يُنزَّل كلٌّ منهم منزلة من أدلى به."
+        "teks": "لم يوجد صاحب فرض يُرَدّ عليه ولا عاصب، وبيت المال غير منتظم. فيرث ذوو الأرحام على مذهب أهل التنزيل: يُنزَّل كلٌّ منهم منزلة من أدلى به."
        }
       ],
       "refs": [
@@ -123651,7 +123669,7 @@
       "daftarPotongan": [
        {
         "jenis": "teks",
-        "teks": "Tidak ada ashabul furudh atau ashabah yang menerima sisa, dan baitul mal dianggap tidak tegak, maka harta diwarisi dzawil arham dengan cara tanzil: tiap orang didudukkan pada posisi ahli waris yang menjadi perantaranya."
+        "teks": "Tidak ada ashabul furudh atau ashabah yang menerima sisa, dan baitul mal dianggap tidak teratur. Karena itu harta diwarisi dzawil arham dengan cara tanzil: tiap orang ditempatkan di posisi ahli waris yang menjadi perantaranya."
        }
       ],
       "refs": [
@@ -123670,7 +123688,7 @@
        },
        {
         "jenis": "teks",
-        "teks": " didudukkan sebagai "
+        "teks": " ditempatkan di posisi "
        },
        {
         "jenis": "orang",
@@ -123703,7 +123721,7 @@
        },
        {
         "jenis": "teks",
-        "teks": " tidak mendapat bagian karena "
+        "teks": " terhalang karena "
        },
        {
         "jenis": "orang",
@@ -123835,7 +123853,7 @@
       "daftarPotongan": [
        {
         "jenis": "teks",
-        "teks": "Tidak ada ashabul furudh atau ashabah yang menerima sisa, dan baitul mal dianggap tidak tegak, maka harta diwarisi dzawil arham dengan cara tanzil: tiap orang didudukkan pada posisi ahli waris yang menjadi perantaranya."
+        "teks": "Tidak ada ashabul furudh atau ashabah yang menerima sisa, dan baitul mal dianggap tidak teratur. Karena itu harta diwarisi dzawil arham dengan cara tanzil: tiap orang ditempatkan di posisi ahli waris yang menjadi perantaranya."
        }
       ],
       "refs": [
@@ -123854,7 +123872,7 @@
        },
        {
         "jenis": "teks",
-        "teks": " didudukkan sebagai "
+        "teks": " ditempatkan di posisi "
        },
        {
         "jenis": "orang",
@@ -123887,7 +123905,7 @@
        },
        {
         "jenis": "teks",
-        "teks": " tidak mendapat bagian karena "
+        "teks": " terhalang karena "
        },
        {
         "jenis": "orang",
@@ -124019,7 +124037,7 @@
       "daftarPotongan": [
        {
         "jenis": "teks",
-        "teks": "لم يوجد صاحب فرض يُرَدّ عليه ولا عاصب، وبيت المال غير منتظم، فيرث ذوو الأرحام على مذهب أهل التنزيل: يُنزَّل كلٌّ منهم منزلة من أدلى به."
+        "teks": "لم يوجد صاحب فرض يُرَدّ عليه ولا عاصب، وبيت المال غير منتظم. فيرث ذوو الأرحام على مذهب أهل التنزيل: يُنزَّل كلٌّ منهم منزلة من أدلى به."
        }
       ],
       "refs": [
@@ -124193,7 +124211,7 @@
       "daftarPotongan": [
        {
         "jenis": "teks",
-        "teks": "Tidak ada ashabul furudh atau ashabah yang menerima sisa, dan baitul mal dianggap tidak tegak, maka harta diwarisi dzawil arham dengan cara tanzil: tiap orang didudukkan pada posisi ahli waris yang menjadi perantaranya."
+        "teks": "Tidak ada ashabul furudh atau ashabah yang menerima sisa, dan baitul mal dianggap tidak teratur. Karena itu harta diwarisi dzawil arham dengan cara tanzil: tiap orang ditempatkan di posisi ahli waris yang menjadi perantaranya."
        }
       ],
       "refs": [
@@ -124212,7 +124230,7 @@
        },
        {
         "jenis": "teks",
-        "teks": " didudukkan sebagai "
+        "teks": " ditempatkan di posisi "
        },
        {
         "jenis": "orang",
@@ -124245,7 +124263,7 @@
        },
        {
         "jenis": "teks",
-        "teks": " tidak mendapat bagian karena "
+        "teks": " terhalang karena "
        },
        {
         "jenis": "orang",
@@ -124278,7 +124296,7 @@
        },
        {
         "jenis": "teks",
-        "teks": " tidak mendapat bagian karena "
+        "teks": " terhalang karena "
        },
        {
         "jenis": "orang",
@@ -124410,7 +124428,7 @@
       "daftarPotongan": [
        {
         "jenis": "teks",
-        "teks": "Tidak ada ashabul furudh atau ashabah yang menerima sisa, dan baitul mal dianggap tidak tegak, maka harta diwarisi dzawil arham dengan cara tanzil: tiap orang didudukkan pada posisi ahli waris yang menjadi perantaranya."
+        "teks": "Tidak ada ashabul furudh atau ashabah yang menerima sisa, dan baitul mal dianggap tidak teratur. Karena itu harta diwarisi dzawil arham dengan cara tanzil: tiap orang ditempatkan di posisi ahli waris yang menjadi perantaranya."
        }
       ],
       "refs": [
@@ -124429,7 +124447,7 @@
        },
        {
         "jenis": "teks",
-        "teks": " didudukkan sebagai "
+        "teks": " ditempatkan di posisi "
        },
        {
         "jenis": "orang",
@@ -124462,7 +124480,7 @@
        },
        {
         "jenis": "teks",
-        "teks": " tidak mendapat bagian karena "
+        "teks": " terhalang karena "
        },
        {
         "jenis": "orang",
@@ -124495,7 +124513,7 @@
        },
        {
         "jenis": "teks",
-        "teks": " tidak mendapat bagian karena "
+        "teks": " terhalang karena "
        },
        {
         "jenis": "orang",
@@ -124627,7 +124645,7 @@
       "daftarPotongan": [
        {
         "jenis": "teks",
-        "teks": "لم يوجد صاحب فرض يُرَدّ عليه ولا عاصب، وبيت المال غير منتظم، فيرث ذوو الأرحام على مذهب أهل التنزيل: يُنزَّل كلٌّ منهم منزلة من أدلى به."
+        "teks": "لم يوجد صاحب فرض يُرَدّ عليه ولا عاصب، وبيت المال غير منتظم. فيرث ذوو الأرحام على مذهب أهل التنزيل: يُنزَّل كلٌّ منهم منزلة من أدلى به."
        }
       ],
       "refs": [
@@ -124834,7 +124852,7 @@
       "daftarPotongan": [
        {
         "jenis": "teks",
-        "teks": "Tidak ada ashabul furudh atau ashabah yang menerima sisa, dan baitul mal dianggap tidak tegak, maka harta diwarisi dzawil arham dengan cara tanzil: tiap orang didudukkan pada posisi ahli waris yang menjadi perantaranya."
+        "teks": "Tidak ada ashabul furudh atau ashabah yang menerima sisa, dan baitul mal dianggap tidak teratur. Karena itu harta diwarisi dzawil arham dengan cara tanzil: tiap orang ditempatkan di posisi ahli waris yang menjadi perantaranya."
        }
       ],
       "refs": [
@@ -124853,7 +124871,7 @@
        },
        {
         "jenis": "teks",
-        "teks": " didudukkan sebagai "
+        "teks": " ditempatkan di posisi "
        },
        {
         "jenis": "orang",
@@ -124886,7 +124904,7 @@
        },
        {
         "jenis": "teks",
-        "teks": " tidak mendapat bagian karena "
+        "teks": " terhalang karena "
        },
        {
         "jenis": "orang",
@@ -125018,7 +125036,7 @@
       "daftarPotongan": [
        {
         "jenis": "teks",
-        "teks": "Tidak ada ashabul furudh atau ashabah yang menerima sisa, dan baitul mal dianggap tidak tegak, maka harta diwarisi dzawil arham dengan cara tanzil: tiap orang didudukkan pada posisi ahli waris yang menjadi perantaranya."
+        "teks": "Tidak ada ashabul furudh atau ashabah yang menerima sisa, dan baitul mal dianggap tidak teratur. Karena itu harta diwarisi dzawil arham dengan cara tanzil: tiap orang ditempatkan di posisi ahli waris yang menjadi perantaranya."
        }
       ],
       "refs": [
@@ -125037,7 +125055,7 @@
        },
        {
         "jenis": "teks",
-        "teks": " didudukkan sebagai "
+        "teks": " ditempatkan di posisi "
        },
        {
         "jenis": "orang",
@@ -125070,7 +125088,7 @@
        },
        {
         "jenis": "teks",
-        "teks": " tidak mendapat bagian karena "
+        "teks": " terhalang karena "
        },
        {
         "jenis": "orang",
@@ -125202,7 +125220,7 @@
       "daftarPotongan": [
        {
         "jenis": "teks",
-        "teks": "لم يوجد صاحب فرض يُرَدّ عليه ولا عاصب، وبيت المال غير منتظم، فيرث ذوو الأرحام على مذهب أهل التنزيل: يُنزَّل كلٌّ منهم منزلة من أدلى به."
+        "teks": "لم يوجد صاحب فرض يُرَدّ عليه ولا عاصب، وبيت المال غير منتظم. فيرث ذوو الأرحام على مذهب أهل التنزيل: يُنزَّل كلٌّ منهم منزلة من أدلى به."
        }
       ],
       "refs": [
@@ -125376,7 +125394,7 @@
       "daftarPotongan": [
        {
         "jenis": "teks",
-        "teks": "Tidak ada ashabul furudh atau ashabah yang menerima sisa, dan baitul mal dianggap tidak tegak, maka harta diwarisi dzawil arham dengan cara tanzil: tiap orang didudukkan pada posisi ahli waris yang menjadi perantaranya."
+        "teks": "Tidak ada ashabul furudh atau ashabah yang menerima sisa, dan baitul mal dianggap tidak teratur. Karena itu harta diwarisi dzawil arham dengan cara tanzil: tiap orang ditempatkan di posisi ahli waris yang menjadi perantaranya."
        }
       ],
       "refs": [
@@ -125395,7 +125413,7 @@
        },
        {
         "jenis": "teks",
-        "teks": " didudukkan sebagai "
+        "teks": " ditempatkan di posisi "
        },
        {
         "jenis": "orang",
@@ -125428,7 +125446,7 @@
        },
        {
         "jenis": "teks",
-        "teks": " didudukkan sebagai "
+        "teks": " ditempatkan di posisi "
        },
        {
         "jenis": "orang",
@@ -125578,7 +125596,7 @@
       "daftarPotongan": [
        {
         "jenis": "teks",
-        "teks": "Tidak ada ashabul furudh atau ashabah yang menerima sisa, dan baitul mal dianggap tidak tegak, maka harta diwarisi dzawil arham dengan cara tanzil: tiap orang didudukkan pada posisi ahli waris yang menjadi perantaranya."
+        "teks": "Tidak ada ashabul furudh atau ashabah yang menerima sisa, dan baitul mal dianggap tidak teratur. Karena itu harta diwarisi dzawil arham dengan cara tanzil: tiap orang ditempatkan di posisi ahli waris yang menjadi perantaranya."
        }
       ],
       "refs": [
@@ -125597,7 +125615,7 @@
        },
        {
         "jenis": "teks",
-        "teks": " didudukkan sebagai "
+        "teks": " ditempatkan di posisi "
        },
        {
         "jenis": "orang",
@@ -125630,7 +125648,7 @@
        },
        {
         "jenis": "teks",
-        "teks": " didudukkan sebagai "
+        "teks": " ditempatkan di posisi "
        },
        {
         "jenis": "orang",
@@ -125780,7 +125798,7 @@
       "daftarPotongan": [
        {
         "jenis": "teks",
-        "teks": "لم يوجد صاحب فرض يُرَدّ عليه ولا عاصب، وبيت المال غير منتظم، فيرث ذوو الأرحام على مذهب أهل التنزيل: يُنزَّل كلٌّ منهم منزلة من أدلى به."
+        "teks": "لم يوجد صاحب فرض يُرَدّ عليه ولا عاصب، وبيت المال غير منتظم. فيرث ذوو الأرحام على مذهب أهل التنزيل: يُنزَّل كلٌّ منهم منزلة من أدلى به."
        }
       ],
       "refs": [
@@ -125972,7 +125990,7 @@
       "daftarPotongan": [
        {
         "jenis": "teks",
-        "teks": "Tidak ada ashabul furudh atau ashabah yang menerima sisa, dan baitul mal dianggap tidak tegak, maka harta diwarisi dzawil arham dengan cara tanzil: tiap orang didudukkan pada posisi ahli waris yang menjadi perantaranya."
+        "teks": "Tidak ada ashabul furudh atau ashabah yang menerima sisa, dan baitul mal dianggap tidak teratur. Karena itu harta diwarisi dzawil arham dengan cara tanzil: tiap orang ditempatkan di posisi ahli waris yang menjadi perantaranya."
        }
       ],
       "refs": [
@@ -125991,7 +126009,7 @@
        },
        {
         "jenis": "teks",
-        "teks": " didudukkan sebagai "
+        "teks": " ditempatkan di posisi "
        },
        {
         "jenis": "orang",
@@ -126024,7 +126042,7 @@
        },
        {
         "jenis": "teks",
-        "teks": " didudukkan sebagai "
+        "teks": " ditempatkan di posisi "
        },
        {
         "jenis": "orang",
@@ -126057,7 +126075,7 @@
        },
        {
         "jenis": "teks",
-        "teks": " didudukkan sebagai "
+        "teks": " ditempatkan di posisi "
        },
        {
         "jenis": "orang",
@@ -126090,7 +126108,7 @@
        },
        {
         "jenis": "teks",
-        "teks": " tidak mendapat bagian karena "
+        "teks": " terhalang karena "
        },
        {
         "jenis": "orang",
@@ -126360,7 +126378,7 @@
       "daftarPotongan": [
        {
         "jenis": "teks",
-        "teks": "Tidak ada ashabul furudh atau ashabah yang menerima sisa, dan baitul mal dianggap tidak tegak, maka harta diwarisi dzawil arham dengan cara tanzil: tiap orang didudukkan pada posisi ahli waris yang menjadi perantaranya."
+        "teks": "Tidak ada ashabul furudh atau ashabah yang menerima sisa, dan baitul mal dianggap tidak teratur. Karena itu harta diwarisi dzawil arham dengan cara tanzil: tiap orang ditempatkan di posisi ahli waris yang menjadi perantaranya."
        }
       ],
       "refs": [
@@ -126379,7 +126397,7 @@
        },
        {
         "jenis": "teks",
-        "teks": " didudukkan sebagai "
+        "teks": " ditempatkan di posisi "
        },
        {
         "jenis": "orang",
@@ -126412,7 +126430,7 @@
        },
        {
         "jenis": "teks",
-        "teks": " didudukkan sebagai "
+        "teks": " ditempatkan di posisi "
        },
        {
         "jenis": "orang",
@@ -126445,7 +126463,7 @@
        },
        {
         "jenis": "teks",
-        "teks": " didudukkan sebagai "
+        "teks": " ditempatkan di posisi "
        },
        {
         "jenis": "orang",
@@ -126478,7 +126496,7 @@
        },
        {
         "jenis": "teks",
-        "teks": " tidak mendapat bagian karena "
+        "teks": " terhalang karena "
        },
        {
         "jenis": "orang",
@@ -126748,7 +126766,7 @@
       "daftarPotongan": [
        {
         "jenis": "teks",
-        "teks": "لم يوجد صاحب فرض يُرَدّ عليه ولا عاصب، وبيت المال غير منتظم، فيرث ذوو الأرحام على مذهب أهل التنزيل: يُنزَّل كلٌّ منهم منزلة من أدلى به."
+        "teks": "لم يوجد صاحب فرض يُرَدّ عليه ولا عاصب، وبيت المال غير منتظم. فيرث ذوو الأرحام على مذهب أهل التنزيل: يُنزَّل كلٌّ منهم منزلة من أدلى به."
        }
       ],
       "refs": [
@@ -127126,7 +127144,7 @@
       "daftarPotongan": [
        {
         "jenis": "teks",
-        "teks": "Tidak ada ashabul furudh atau ashabah yang menerima sisa, dan baitul mal dianggap tidak tegak, maka harta diwarisi dzawil arham dengan cara tanzil: tiap orang didudukkan pada posisi ahli waris yang menjadi perantaranya."
+        "teks": "Tidak ada ashabul furudh atau ashabah yang menerima sisa, dan baitul mal dianggap tidak teratur. Karena itu harta diwarisi dzawil arham dengan cara tanzil: tiap orang ditempatkan di posisi ahli waris yang menjadi perantaranya."
        }
       ],
       "refs": [
@@ -127145,7 +127163,7 @@
        },
        {
         "jenis": "teks",
-        "teks": " didudukkan sebagai "
+        "teks": " ditempatkan di posisi "
        },
        {
         "jenis": "orang",
@@ -127178,7 +127196,7 @@
        },
        {
         "jenis": "teks",
-        "teks": " didudukkan sebagai "
+        "teks": " ditempatkan di posisi "
        },
        {
         "jenis": "orang",
@@ -127211,7 +127229,7 @@
        },
        {
         "jenis": "teks",
-        "teks": " didudukkan sebagai "
+        "teks": " ditempatkan di posisi "
        },
        {
         "jenis": "orang",
@@ -127429,7 +127447,7 @@
       "daftarPotongan": [
        {
         "jenis": "teks",
-        "teks": "Tidak ada ashabul furudh atau ashabah yang menerima sisa, dan baitul mal dianggap tidak tegak, maka harta diwarisi dzawil arham dengan cara tanzil: tiap orang didudukkan pada posisi ahli waris yang menjadi perantaranya."
+        "teks": "Tidak ada ashabul furudh atau ashabah yang menerima sisa, dan baitul mal dianggap tidak teratur. Karena itu harta diwarisi dzawil arham dengan cara tanzil: tiap orang ditempatkan di posisi ahli waris yang menjadi perantaranya."
        }
       ],
       "refs": [
@@ -127448,7 +127466,7 @@
        },
        {
         "jenis": "teks",
-        "teks": " didudukkan sebagai "
+        "teks": " ditempatkan di posisi "
        },
        {
         "jenis": "orang",
@@ -127481,7 +127499,7 @@
        },
        {
         "jenis": "teks",
-        "teks": " didudukkan sebagai "
+        "teks": " ditempatkan di posisi "
        },
        {
         "jenis": "orang",
@@ -127514,7 +127532,7 @@
        },
        {
         "jenis": "teks",
-        "teks": " didudukkan sebagai "
+        "teks": " ditempatkan di posisi "
        },
        {
         "jenis": "orang",
@@ -127732,7 +127750,7 @@
       "daftarPotongan": [
        {
         "jenis": "teks",
-        "teks": "لم يوجد صاحب فرض يُرَدّ عليه ولا عاصب، وبيت المال غير منتظم، فيرث ذوو الأرحام على مذهب أهل التنزيل: يُنزَّل كلٌّ منهم منزلة من أدلى به."
+        "teks": "لم يوجد صاحب فرض يُرَدّ عليه ولا عاصب، وبيت المال غير منتظم. فيرث ذوو الأرحام على مذهب أهل التنزيل: يُنزَّل كلٌّ منهم منزلة من أدلى به."
        }
       ],
       "refs": [
@@ -128025,7 +128043,7 @@
       "daftarPotongan": [
        {
         "jenis": "teks",
-        "teks": "Tidak ada ashabul furudh atau ashabah yang menerima sisa, dan baitul mal dianggap tidak tegak, maka harta diwarisi dzawil arham dengan cara tanzil: tiap orang didudukkan pada posisi ahli waris yang menjadi perantaranya."
+        "teks": "Tidak ada ashabul furudh atau ashabah yang menerima sisa, dan baitul mal dianggap tidak teratur. Karena itu harta diwarisi dzawil arham dengan cara tanzil: tiap orang ditempatkan di posisi ahli waris yang menjadi perantaranya."
        }
       ],
       "refs": [
@@ -128044,7 +128062,7 @@
        },
        {
         "jenis": "teks",
-        "teks": " didudukkan sebagai "
+        "teks": " ditempatkan di posisi "
        },
        {
         "jenis": "orang",
@@ -128077,7 +128095,7 @@
        },
        {
         "jenis": "teks",
-        "teks": " didudukkan sebagai "
+        "teks": " ditempatkan di posisi "
        },
        {
         "jenis": "orang",
@@ -128110,7 +128128,7 @@
        },
        {
         "jenis": "teks",
-        "teks": " didudukkan sebagai "
+        "teks": " ditempatkan di posisi "
        },
        {
         "jenis": "orang",
@@ -128390,7 +128408,7 @@
       "daftarPotongan": [
        {
         "jenis": "teks",
-        "teks": "Tidak ada ashabul furudh atau ashabah yang menerima sisa, dan baitul mal dianggap tidak tegak, maka harta diwarisi dzawil arham dengan cara tanzil: tiap orang didudukkan pada posisi ahli waris yang menjadi perantaranya."
+        "teks": "Tidak ada ashabul furudh atau ashabah yang menerima sisa, dan baitul mal dianggap tidak teratur. Karena itu harta diwarisi dzawil arham dengan cara tanzil: tiap orang ditempatkan di posisi ahli waris yang menjadi perantaranya."
        }
       ],
       "refs": [
@@ -128409,7 +128427,7 @@
        },
        {
         "jenis": "teks",
-        "teks": " didudukkan sebagai "
+        "teks": " ditempatkan di posisi "
        },
        {
         "jenis": "orang",
@@ -128442,7 +128460,7 @@
        },
        {
         "jenis": "teks",
-        "teks": " didudukkan sebagai "
+        "teks": " ditempatkan di posisi "
        },
        {
         "jenis": "orang",
@@ -128475,7 +128493,7 @@
        },
        {
         "jenis": "teks",
-        "teks": " didudukkan sebagai "
+        "teks": " ditempatkan di posisi "
        },
        {
         "jenis": "orang",
@@ -128755,7 +128773,7 @@
       "daftarPotongan": [
        {
         "jenis": "teks",
-        "teks": "لم يوجد صاحب فرض يُرَدّ عليه ولا عاصب، وبيت المال غير منتظم، فيرث ذوو الأرحام على مذهب أهل التنزيل: يُنزَّل كلٌّ منهم منزلة من أدلى به."
+        "teks": "لم يوجد صاحب فرض يُرَدّ عليه ولا عاصب، وبيت المال غير منتظم. فيرث ذوو الأرحام على مذهب أهل التنزيل: يُنزَّل كلٌّ منهم منزلة من أدلى به."
        }
       ],
       "refs": [
@@ -129145,7 +129163,7 @@
       "daftarPotongan": [
        {
         "jenis": "teks",
-        "teks": "Tidak ada ashabul furudh atau ashabah yang menerima sisa, dan baitul mal dianggap tidak tegak, maka harta diwarisi dzawil arham dengan cara tanzil: tiap orang didudukkan pada posisi ahli waris yang menjadi perantaranya."
+        "teks": "Tidak ada ashabul furudh atau ashabah yang menerima sisa, dan baitul mal dianggap tidak teratur. Karena itu harta diwarisi dzawil arham dengan cara tanzil: tiap orang ditempatkan di posisi ahli waris yang menjadi perantaranya."
        }
       ],
       "refs": [
@@ -129164,7 +129182,7 @@
        },
        {
         "jenis": "teks",
-        "teks": " didudukkan sebagai "
+        "teks": " ditempatkan di posisi "
        },
        {
         "jenis": "orang",
@@ -129364,7 +129382,7 @@
       "daftarPotongan": [
        {
         "jenis": "teks",
-        "teks": "Tidak ada ashabul furudh atau ashabah yang menerima sisa, dan baitul mal dianggap tidak tegak, maka harta diwarisi dzawil arham dengan cara tanzil: tiap orang didudukkan pada posisi ahli waris yang menjadi perantaranya."
+        "teks": "Tidak ada ashabul furudh atau ashabah yang menerima sisa, dan baitul mal dianggap tidak teratur. Karena itu harta diwarisi dzawil arham dengan cara tanzil: tiap orang ditempatkan di posisi ahli waris yang menjadi perantaranya."
        }
       ],
       "refs": [
@@ -129383,7 +129401,7 @@
        },
        {
         "jenis": "teks",
-        "teks": " didudukkan sebagai "
+        "teks": " ditempatkan di posisi "
        },
        {
         "jenis": "orang",
@@ -129574,7 +129592,7 @@
       "daftarPotongan": [
        {
         "jenis": "teks",
-        "teks": "لم يوجد صاحب فرض يُرَدّ عليه ولا عاصب، وبيت المال غير منتظم، فيرث ذوو الأرحام على مذهب أهل التنزيل: يُنزَّل كلٌّ منهم منزلة من أدلى به."
+        "teks": "لم يوجد صاحب فرض يُرَدّ عليه ولا عاصب، وبيت المال غير منتظم. فيرث ذوو الأرحام على مذهب أهل التنزيل: يُنزَّل كلٌّ منهم منزلة من أدلى به."
        }
       ],
       "refs": [
@@ -129783,7 +129801,7 @@
       "daftarPotongan": [
        {
         "jenis": "teks",
-        "teks": "Tidak ada ashabul furudh atau ashabah yang menerima sisa, dan baitul mal dianggap tidak tegak, maka harta diwarisi dzawil arham dengan cara tanzil: tiap orang didudukkan pada posisi ahli waris yang menjadi perantaranya."
+        "teks": "Tidak ada ashabul furudh atau ashabah yang menerima sisa, dan baitul mal dianggap tidak teratur. Karena itu harta diwarisi dzawil arham dengan cara tanzil: tiap orang ditempatkan di posisi ahli waris yang menjadi perantaranya."
        }
       ],
       "refs": [
@@ -129802,7 +129820,7 @@
        },
        {
         "jenis": "teks",
-        "teks": " didudukkan sebagai "
+        "teks": " ditempatkan di posisi "
        },
        {
         "jenis": "orang",
@@ -130002,7 +130020,7 @@
       "daftarPotongan": [
        {
         "jenis": "teks",
-        "teks": "Tidak ada ashabul furudh atau ashabah yang menerima sisa, dan baitul mal dianggap tidak tegak, maka harta diwarisi dzawil arham dengan cara tanzil: tiap orang didudukkan pada posisi ahli waris yang menjadi perantaranya."
+        "teks": "Tidak ada ashabul furudh atau ashabah yang menerima sisa, dan baitul mal dianggap tidak teratur. Karena itu harta diwarisi dzawil arham dengan cara tanzil: tiap orang ditempatkan di posisi ahli waris yang menjadi perantaranya."
        }
       ],
       "refs": [
@@ -130021,7 +130039,7 @@
        },
        {
         "jenis": "teks",
-        "teks": " didudukkan sebagai "
+        "teks": " ditempatkan di posisi "
        },
        {
         "jenis": "orang",
@@ -130212,7 +130230,7 @@
       "daftarPotongan": [
        {
         "jenis": "teks",
-        "teks": "لم يوجد صاحب فرض يُرَدّ عليه ولا عاصب، وبيت المال غير منتظم، فيرث ذوو الأرحام على مذهب أهل التنزيل: يُنزَّل كلٌّ منهم منزلة من أدلى به."
+        "teks": "لم يوجد صاحب فرض يُرَدّ عليه ولا عاصب، وبيت المال غير منتظم. فيرث ذوو الأرحام على مذهب أهل التنزيل: يُنزَّل كلٌّ منهم منزلة من أدلى به."
        }
       ],
       "refs": [
@@ -130427,7 +130445,7 @@
       "daftarPotongan": [
        {
         "jenis": "teks",
-        "teks": "Tidak ada ashabul furudh atau ashabah yang menerima sisa, dan baitul mal dianggap tidak tegak, maka harta diwarisi dzawil arham dengan cara tanzil: tiap orang didudukkan pada posisi ahli waris yang menjadi perantaranya."
+        "teks": "Tidak ada ashabul furudh atau ashabah yang menerima sisa, dan baitul mal dianggap tidak teratur. Karena itu harta diwarisi dzawil arham dengan cara tanzil: tiap orang ditempatkan di posisi ahli waris yang menjadi perantaranya."
        }
       ],
       "refs": [
@@ -130446,7 +130464,7 @@
        },
        {
         "jenis": "teks",
-        "teks": " didudukkan sebagai "
+        "teks": " ditempatkan di posisi "
        },
        {
         "jenis": "orang",
@@ -130715,7 +130733,7 @@
       "daftarPotongan": [
        {
         "jenis": "teks",
-        "teks": "Tidak ada ashabul furudh atau ashabah yang menerima sisa, dan baitul mal dianggap tidak tegak, maka harta diwarisi dzawil arham dengan cara tanzil: tiap orang didudukkan pada posisi ahli waris yang menjadi perantaranya."
+        "teks": "Tidak ada ashabul furudh atau ashabah yang menerima sisa, dan baitul mal dianggap tidak teratur. Karena itu harta diwarisi dzawil arham dengan cara tanzil: tiap orang ditempatkan di posisi ahli waris yang menjadi perantaranya."
        }
       ],
       "refs": [
@@ -130734,7 +130752,7 @@
        },
        {
         "jenis": "teks",
-        "teks": " didudukkan sebagai "
+        "teks": " ditempatkan di posisi "
        },
        {
         "jenis": "orang",
@@ -130994,7 +131012,7 @@
       "daftarPotongan": [
        {
         "jenis": "teks",
-        "teks": "لم يوجد صاحب فرض يُرَدّ عليه ولا عاصب، وبيت المال غير منتظم، فيرث ذوو الأرحام على مذهب أهل التنزيل: يُنزَّل كلٌّ منهم منزلة من أدلى به."
+        "teks": "لم يوجد صاحب فرض يُرَدّ عليه ولا عاصب، وبيت المال غير منتظم. فيرث ذوو الأرحام على مذهب أهل التنزيل: يُنزَّل كلٌّ منهم منزلة من أدلى به."
        }
       ],
       "refs": [
@@ -131231,7 +131249,7 @@
       "daftarPotongan": [
        {
         "jenis": "teks",
-        "teks": "Tidak ada ashabul furudh atau ashabah yang menerima sisa, dan baitul mal dianggap tidak tegak, maka harta diwarisi dzawil arham dengan cara tanzil: tiap orang didudukkan pada posisi ahli waris yang menjadi perantaranya."
+        "teks": "Tidak ada ashabul furudh atau ashabah yang menerima sisa, dan baitul mal dianggap tidak teratur. Karena itu harta diwarisi dzawil arham dengan cara tanzil: tiap orang ditempatkan di posisi ahli waris yang menjadi perantaranya."
        }
       ],
       "refs": [
@@ -131250,7 +131268,7 @@
        },
        {
         "jenis": "teks",
-        "teks": " didudukkan sebagai "
+        "teks": " ditempatkan di posisi "
        },
        {
         "jenis": "orang",
@@ -131283,7 +131301,7 @@
        },
        {
         "jenis": "teks",
-        "teks": " didudukkan sebagai "
+        "teks": " ditempatkan di posisi "
        },
        {
         "jenis": "orang",
@@ -131438,7 +131456,7 @@
       "daftarPotongan": [
        {
         "jenis": "teks",
-        "teks": "Tidak ada ashabul furudh atau ashabah yang menerima sisa, dan baitul mal dianggap tidak tegak, maka harta diwarisi dzawil arham dengan cara tanzil: tiap orang didudukkan pada posisi ahli waris yang menjadi perantaranya."
+        "teks": "Tidak ada ashabul furudh atau ashabah yang menerima sisa, dan baitul mal dianggap tidak teratur. Karena itu harta diwarisi dzawil arham dengan cara tanzil: tiap orang ditempatkan di posisi ahli waris yang menjadi perantaranya."
        }
       ],
       "refs": [
@@ -131457,7 +131475,7 @@
        },
        {
         "jenis": "teks",
-        "teks": " didudukkan sebagai "
+        "teks": " ditempatkan di posisi "
        },
        {
         "jenis": "orang",
@@ -131490,7 +131508,7 @@
        },
        {
         "jenis": "teks",
-        "teks": " didudukkan sebagai "
+        "teks": " ditempatkan di posisi "
        },
        {
         "jenis": "orang",
@@ -131645,7 +131663,7 @@
       "daftarPotongan": [
        {
         "jenis": "teks",
-        "teks": "لم يوجد صاحب فرض يُرَدّ عليه ولا عاصب، وبيت المال غير منتظم، فيرث ذوو الأرحام على مذهب أهل التنزيل: يُنزَّل كلٌّ منهم منزلة من أدلى به."
+        "teks": "لم يوجد صاحب فرض يُرَدّ عليه ولا عاصب، وبيت المال غير منتظم. فيرث ذوو الأرحام على مذهب أهل التنزيل: يُنزَّل كلٌّ منهم منزلة من أدلى به."
        }
       ],
       "refs": [
@@ -131842,7 +131860,7 @@
       "daftarPotongan": [
        {
         "jenis": "teks",
-        "teks": "Tidak ada ashabul furudh atau ashabah yang menerima sisa, dan baitul mal dianggap tidak tegak, maka harta diwarisi dzawil arham dengan cara tanzil: tiap orang didudukkan pada posisi ahli waris yang menjadi perantaranya."
+        "teks": "Tidak ada ashabul furudh atau ashabah yang menerima sisa, dan baitul mal dianggap tidak teratur. Karena itu harta diwarisi dzawil arham dengan cara tanzil: tiap orang ditempatkan di posisi ahli waris yang menjadi perantaranya."
        }
       ],
       "refs": [
@@ -131861,7 +131879,7 @@
        },
        {
         "jenis": "teks",
-        "teks": " didudukkan sebagai "
+        "teks": " ditempatkan di posisi "
        },
        {
         "jenis": "orang",
@@ -131894,7 +131912,7 @@
        },
        {
         "jenis": "teks",
-        "teks": " didudukkan sebagai "
+        "teks": " ditempatkan di posisi "
        },
        {
         "jenis": "orang",
@@ -132049,7 +132067,7 @@
       "daftarPotongan": [
        {
         "jenis": "teks",
-        "teks": "Tidak ada ashabul furudh atau ashabah yang menerima sisa, dan baitul mal dianggap tidak tegak, maka harta diwarisi dzawil arham dengan cara tanzil: tiap orang didudukkan pada posisi ahli waris yang menjadi perantaranya."
+        "teks": "Tidak ada ashabul furudh atau ashabah yang menerima sisa, dan baitul mal dianggap tidak teratur. Karena itu harta diwarisi dzawil arham dengan cara tanzil: tiap orang ditempatkan di posisi ahli waris yang menjadi perantaranya."
        }
       ],
       "refs": [
@@ -132068,7 +132086,7 @@
        },
        {
         "jenis": "teks",
-        "teks": " didudukkan sebagai "
+        "teks": " ditempatkan di posisi "
        },
        {
         "jenis": "orang",
@@ -132101,7 +132119,7 @@
        },
        {
         "jenis": "teks",
-        "teks": " didudukkan sebagai "
+        "teks": " ditempatkan di posisi "
        },
        {
         "jenis": "orang",
@@ -132256,7 +132274,7 @@
       "daftarPotongan": [
        {
         "jenis": "teks",
-        "teks": "لم يوجد صاحب فرض يُرَدّ عليه ولا عاصب، وبيت المال غير منتظم، فيرث ذوو الأرحام على مذهب أهل التنزيل: يُنزَّل كلٌّ منهم منزلة من أدلى به."
+        "teks": "لم يوجد صاحب فرض يُرَدّ عليه ولا عاصب، وبيت المال غير منتظم. فيرث ذوو الأرحام على مذهب أهل التنزيل: يُنزَّل كلٌّ منهم منزلة من أدلى به."
        }
       ],
       "refs": [
@@ -132453,7 +132471,7 @@
       "daftarPotongan": [
        {
         "jenis": "teks",
-        "teks": "Tidak ada ashabul furudh atau ashabah yang menerima sisa, dan baitul mal dianggap tidak tegak, maka harta diwarisi dzawil arham dengan cara tanzil: tiap orang didudukkan pada posisi ahli waris yang menjadi perantaranya."
+        "teks": "Tidak ada ashabul furudh atau ashabah yang menerima sisa, dan baitul mal dianggap tidak teratur. Karena itu harta diwarisi dzawil arham dengan cara tanzil: tiap orang ditempatkan di posisi ahli waris yang menjadi perantaranya."
        }
       ],
       "refs": [
@@ -132513,7 +132531,7 @@
        },
        {
         "jenis": "teks",
-        "teks": " didudukkan sebagai "
+        "teks": " ditempatkan di posisi "
        },
        {
         "jenis": "orang",
@@ -132645,7 +132663,7 @@
       "daftarPotongan": [
        {
         "jenis": "teks",
-        "teks": "Tidak ada ashabul furudh atau ashabah yang menerima sisa, dan baitul mal dianggap tidak tegak, maka harta diwarisi dzawil arham dengan cara tanzil: tiap orang didudukkan pada posisi ahli waris yang menjadi perantaranya."
+        "teks": "Tidak ada ashabul furudh atau ashabah yang menerima sisa, dan baitul mal dianggap tidak teratur. Karena itu harta diwarisi dzawil arham dengan cara tanzil: tiap orang ditempatkan di posisi ahli waris yang menjadi perantaranya."
        }
       ],
       "refs": [
@@ -132705,7 +132723,7 @@
        },
        {
         "jenis": "teks",
-        "teks": " didudukkan sebagai "
+        "teks": " ditempatkan di posisi "
        },
        {
         "jenis": "orang",
@@ -132837,7 +132855,7 @@
       "daftarPotongan": [
        {
         "jenis": "teks",
-        "teks": "لم يوجد صاحب فرض يُرَدّ عليه ولا عاصب، وبيت المال غير منتظم، فيرث ذوو الأرحام على مذهب أهل التنزيل: يُنزَّل كلٌّ منهم منزلة من أدلى به."
+        "teks": "لم يوجد صاحب فرض يُرَدّ عليه ولا عاصب، وبيت المال غير منتظم. فيرث ذوو الأرحام على مذهب أهل التنزيل: يُنزَّل كلٌّ منهم منزلة من أدلى به."
        }
       ],
       "refs": [
@@ -133008,7 +133026,7 @@
       "daftarPotongan": [
        {
         "jenis": "teks",
-        "teks": "Tidak ada ashabul furudh atau ashabah yang menerima sisa, dan baitul mal dianggap tidak tegak, maka harta diwarisi dzawil arham dengan cara tanzil: tiap orang didudukkan pada posisi ahli waris yang menjadi perantaranya."
+        "teks": "Tidak ada ashabul furudh atau ashabah yang menerima sisa, dan baitul mal dianggap tidak teratur. Karena itu harta diwarisi dzawil arham dengan cara tanzil: tiap orang ditempatkan di posisi ahli waris yang menjadi perantaranya."
        }
       ],
       "refs": [
@@ -133027,7 +133045,7 @@
        },
        {
         "jenis": "teks",
-        "teks": " didudukkan sebagai "
+        "teks": " ditempatkan di posisi "
        },
        {
         "jenis": "orang",
@@ -133060,7 +133078,7 @@
        },
        {
         "jenis": "teks",
-        "teks": " didudukkan sebagai "
+        "teks": " ditempatkan di posisi "
        },
        {
         "jenis": "orang",
@@ -133093,7 +133111,7 @@
        },
        {
         "jenis": "teks",
-        "teks": " didudukkan sebagai "
+        "teks": " ditempatkan di posisi "
        },
        {
         "jenis": "orang",
@@ -133126,7 +133144,7 @@
        },
        {
         "jenis": "teks",
-        "teks": " didudukkan sebagai "
+        "teks": " ditempatkan di posisi "
        },
        {
         "jenis": "orang",
@@ -133159,7 +133177,7 @@
        },
        {
         "jenis": "teks",
-        "teks": " didudukkan sebagai "
+        "teks": " ditempatkan di posisi "
        },
        {
         "jenis": "orang",
@@ -133574,7 +133592,7 @@
       "daftarPotongan": [
        {
         "jenis": "teks",
-        "teks": "Tidak ada ashabul furudh atau ashabah yang menerima sisa, dan baitul mal dianggap tidak tegak, maka harta diwarisi dzawil arham dengan cara tanzil: tiap orang didudukkan pada posisi ahli waris yang menjadi perantaranya."
+        "teks": "Tidak ada ashabul furudh atau ashabah yang menerima sisa, dan baitul mal dianggap tidak teratur. Karena itu harta diwarisi dzawil arham dengan cara tanzil: tiap orang ditempatkan di posisi ahli waris yang menjadi perantaranya."
        }
       ],
       "refs": [
@@ -133593,7 +133611,7 @@
        },
        {
         "jenis": "teks",
-        "teks": " didudukkan sebagai "
+        "teks": " ditempatkan di posisi "
        },
        {
         "jenis": "orang",
@@ -133626,7 +133644,7 @@
        },
        {
         "jenis": "teks",
-        "teks": " didudukkan sebagai "
+        "teks": " ditempatkan di posisi "
        },
        {
         "jenis": "orang",
@@ -133659,7 +133677,7 @@
        },
        {
         "jenis": "teks",
-        "teks": " didudukkan sebagai "
+        "teks": " ditempatkan di posisi "
        },
        {
         "jenis": "orang",
@@ -133692,7 +133710,7 @@
        },
        {
         "jenis": "teks",
-        "teks": " didudukkan sebagai "
+        "teks": " ditempatkan di posisi "
        },
        {
         "jenis": "orang",
@@ -133725,7 +133743,7 @@
        },
        {
         "jenis": "teks",
-        "teks": " didudukkan sebagai "
+        "teks": " ditempatkan di posisi "
        },
        {
         "jenis": "orang",
@@ -134140,7 +134158,7 @@
       "daftarPotongan": [
        {
         "jenis": "teks",
-        "teks": "لم يوجد صاحب فرض يُرَدّ عليه ولا عاصب، وبيت المال غير منتظم، فيرث ذوو الأرحام على مذهب أهل التنزيل: يُنزَّل كلٌّ منهم منزلة من أدلى به."
+        "teks": "لم يوجد صاحب فرض يُرَدّ عليه ولا عاصب، وبيت المال غير منتظم. فيرث ذوو الأرحام على مذهب أهل التنزيل: يُنزَّل كلٌّ منهم منزلة من أدلى به."
        }
       ],
       "refs": [
@@ -134696,7 +134714,7 @@
       "daftarPotongan": [
        {
         "jenis": "teks",
-        "teks": "Tidak ada ashabul furudh atau ashabah yang menerima sisa, dan baitul mal dianggap tidak tegak, maka harta diwarisi dzawil arham dengan cara tanzil: tiap orang didudukkan pada posisi ahli waris yang menjadi perantaranya."
+        "teks": "Tidak ada ashabul furudh atau ashabah yang menerima sisa, dan baitul mal dianggap tidak teratur. Karena itu harta diwarisi dzawil arham dengan cara tanzil: tiap orang ditempatkan di posisi ahli waris yang menjadi perantaranya."
        }
       ],
       "refs": [
@@ -134715,7 +134733,7 @@
        },
        {
         "jenis": "teks",
-        "teks": " didudukkan sebagai "
+        "teks": " ditempatkan di posisi "
        },
        {
         "jenis": "orang",
@@ -134748,7 +134766,7 @@
        },
        {
         "jenis": "teks",
-        "teks": " didudukkan sebagai "
+        "teks": " ditempatkan di posisi "
        },
        {
         "jenis": "orang",
@@ -134903,7 +134921,7 @@
       "daftarPotongan": [
        {
         "jenis": "teks",
-        "teks": "Tidak ada ashabul furudh atau ashabah yang menerima sisa, dan baitul mal dianggap tidak tegak, maka harta diwarisi dzawil arham dengan cara tanzil: tiap orang didudukkan pada posisi ahli waris yang menjadi perantaranya."
+        "teks": "Tidak ada ashabul furudh atau ashabah yang menerima sisa, dan baitul mal dianggap tidak teratur. Karena itu harta diwarisi dzawil arham dengan cara tanzil: tiap orang ditempatkan di posisi ahli waris yang menjadi perantaranya."
        }
       ],
       "refs": [
@@ -134922,7 +134940,7 @@
        },
        {
         "jenis": "teks",
-        "teks": " didudukkan sebagai "
+        "teks": " ditempatkan di posisi "
        },
        {
         "jenis": "orang",
@@ -134955,7 +134973,7 @@
        },
        {
         "jenis": "teks",
-        "teks": " didudukkan sebagai "
+        "teks": " ditempatkan di posisi "
        },
        {
         "jenis": "orang",
@@ -135110,7 +135128,7 @@
       "daftarPotongan": [
        {
         "jenis": "teks",
-        "teks": "لم يوجد صاحب فرض يُرَدّ عليه ولا عاصب، وبيت المال غير منتظم، فيرث ذوو الأرحام على مذهب أهل التنزيل: يُنزَّل كلٌّ منهم منزلة من أدلى به."
+        "teks": "لم يوجد صاحب فرض يُرَدّ عليه ولا عاصب، وبيت المال غير منتظم. فيرث ذوو الأرحام على مذهب أهل التنزيل: يُنزَّل كلٌّ منهم منزلة من أدلى به."
        }
       ],
       "refs": [
@@ -135307,7 +135325,7 @@
       "daftarPotongan": [
        {
         "jenis": "teks",
-        "teks": "Tidak ada ashabul furudh atau ashabah yang menerima sisa, dan baitul mal dianggap tidak tegak, maka harta diwarisi dzawil arham dengan cara tanzil: tiap orang didudukkan pada posisi ahli waris yang menjadi perantaranya."
+        "teks": "Tidak ada ashabul furudh atau ashabah yang menerima sisa, dan baitul mal dianggap tidak teratur. Karena itu harta diwarisi dzawil arham dengan cara tanzil: tiap orang ditempatkan di posisi ahli waris yang menjadi perantaranya."
        }
       ],
       "refs": [
@@ -135326,7 +135344,7 @@
        },
        {
         "jenis": "teks",
-        "teks": " didudukkan sebagai "
+        "teks": " ditempatkan di posisi "
        },
        {
         "jenis": "orang",
@@ -135359,7 +135377,7 @@
        },
        {
         "jenis": "teks",
-        "teks": " didudukkan sebagai "
+        "teks": " ditempatkan di posisi "
        },
        {
         "jenis": "orang",
@@ -135491,7 +135509,7 @@
       "daftarPotongan": [
        {
         "jenis": "teks",
-        "teks": "Tidak ada ashabul furudh atau ashabah yang menerima sisa, dan baitul mal dianggap tidak tegak, maka harta diwarisi dzawil arham dengan cara tanzil: tiap orang didudukkan pada posisi ahli waris yang menjadi perantaranya."
+        "teks": "Tidak ada ashabul furudh atau ashabah yang menerima sisa, dan baitul mal dianggap tidak teratur. Karena itu harta diwarisi dzawil arham dengan cara tanzil: tiap orang ditempatkan di posisi ahli waris yang menjadi perantaranya."
        }
       ],
       "refs": [
@@ -135510,7 +135528,7 @@
        },
        {
         "jenis": "teks",
-        "teks": " didudukkan sebagai "
+        "teks": " ditempatkan di posisi "
        },
        {
         "jenis": "orang",
@@ -135543,7 +135561,7 @@
        },
        {
         "jenis": "teks",
-        "teks": " didudukkan sebagai "
+        "teks": " ditempatkan di posisi "
        },
        {
         "jenis": "orang",
@@ -135675,7 +135693,7 @@
       "daftarPotongan": [
        {
         "jenis": "teks",
-        "teks": "لم يوجد صاحب فرض يُرَدّ عليه ولا عاصب، وبيت المال غير منتظم، فيرث ذوو الأرحام على مذهب أهل التنزيل: يُنزَّل كلٌّ منهم منزلة من أدلى به."
+        "teks": "لم يوجد صاحب فرض يُرَدّ عليه ولا عاصب، وبيت المال غير منتظم. فيرث ذوو الأرحام على مذهب أهل التنزيل: يُنزَّل كلٌّ منهم منزلة من أدلى به."
        }
       ],
       "refs": [
@@ -135849,7 +135867,7 @@
       "daftarPotongan": [
        {
         "jenis": "teks",
-        "teks": "Tidak ada ashabul furudh atau ashabah yang menerima sisa, dan baitul mal dianggap tidak tegak, maka harta diwarisi dzawil arham dengan cara tanzil: tiap orang didudukkan pada posisi ahli waris yang menjadi perantaranya."
+        "teks": "Tidak ada ashabul furudh atau ashabah yang menerima sisa, dan baitul mal dianggap tidak teratur. Karena itu harta diwarisi dzawil arham dengan cara tanzil: tiap orang ditempatkan di posisi ahli waris yang menjadi perantaranya."
        }
       ],
       "refs": [
@@ -135868,7 +135886,7 @@
        },
        {
         "jenis": "teks",
-        "teks": " didudukkan sebagai "
+        "teks": " ditempatkan di posisi "
        },
        {
         "jenis": "orang",
@@ -136000,7 +136018,7 @@
       "daftarPotongan": [
        {
         "jenis": "teks",
-        "teks": "Tidak ada ashabul furudh atau ashabah yang menerima sisa, dan baitul mal dianggap tidak tegak, maka harta diwarisi dzawil arham dengan cara tanzil: tiap orang didudukkan pada posisi ahli waris yang menjadi perantaranya."
+        "teks": "Tidak ada ashabul furudh atau ashabah yang menerima sisa, dan baitul mal dianggap tidak teratur. Karena itu harta diwarisi dzawil arham dengan cara tanzil: tiap orang ditempatkan di posisi ahli waris yang menjadi perantaranya."
        }
       ],
       "refs": [
@@ -136019,7 +136037,7 @@
        },
        {
         "jenis": "teks",
-        "teks": " didudukkan sebagai "
+        "teks": " ditempatkan di posisi "
        },
        {
         "jenis": "orang",
@@ -136151,7 +136169,7 @@
       "daftarPotongan": [
        {
         "jenis": "teks",
-        "teks": "لم يوجد صاحب فرض يُرَدّ عليه ولا عاصب، وبيت المال غير منتظم، فيرث ذوو الأرحام على مذهب أهل التنزيل: يُنزَّل كلٌّ منهم منزلة من أدلى به."
+        "teks": "لم يوجد صاحب فرض يُرَدّ عليه ولا عاصب، وبيت المال غير منتظم. فيرث ذوو الأرحام على مذهب أهل التنزيل: يُنزَّل كلٌّ منهم منزلة من أدلى به."
        }
       ],
       "refs": [
@@ -136292,7 +136310,7 @@
       "daftarPotongan": [
        {
         "jenis": "teks",
-        "teks": "Perhitungan ini menurut madzhab Hanbali."
+        "teks": "Perhitungan ini menurut mazhab Hanbali."
        }
       ],
       "refs": []
@@ -136301,7 +136319,7 @@
       "daftarPotongan": [
        {
         "jenis": "teks",
-        "teks": "Tidak ada ashabul furudh atau ashabah yang menerima sisa, dan baitul mal dianggap tidak tegak, maka harta diwarisi dzawil arham dengan cara tanzil: tiap orang didudukkan pada posisi ahli waris yang menjadi perantaranya."
+        "teks": "Tidak ada ashabul furudh atau ashabah yang menerima sisa, dan baitul mal dianggap tidak teratur. Karena itu harta diwarisi dzawil arham dengan cara tanzil: tiap orang ditempatkan di posisi ahli waris yang menjadi perantaranya."
        }
       ],
       "refs": [
@@ -136313,7 +136331,7 @@
       "daftarPotongan": [
        {
         "jenis": "teks",
-        "teks": "Menurut madzhab Hanbali, laki-laki dan perempuan dalam satu cabang dibagi sama rata bila ayah dan ibunya sama; pengecualiannya khal (2/3) dan khalah (1/3)."
+        "teks": "Menurut mazhab Hanbali, laki-laki dan perempuan dalam satu cabang dibagi sama rata bila ayah dan ibunya sama. Pengecualiannya khal (2/3) dan khalah (1/3)."
        }
       ],
       "refs": [
@@ -136335,7 +136353,7 @@
        },
        {
         "jenis": "teks",
-        "teks": " didudukkan sebagai "
+        "teks": " ditempatkan di posisi "
        },
        {
         "jenis": "orang",
@@ -136368,7 +136386,7 @@
        },
        {
         "jenis": "teks",
-        "teks": " didudukkan sebagai "
+        "teks": " ditempatkan di posisi "
        },
        {
         "jenis": "orang",
@@ -136523,7 +136541,7 @@
       "daftarPotongan": [
        {
         "jenis": "teks",
-        "teks": "Perhitungan ini menurut madzhab Hanbali."
+        "teks": "Perhitungan ini menurut mazhab Hanbali."
        }
       ],
       "refs": []
@@ -136532,7 +136550,7 @@
       "daftarPotongan": [
        {
         "jenis": "teks",
-        "teks": "Tidak ada ashabul furudh atau ashabah yang menerima sisa, dan baitul mal dianggap tidak tegak, maka harta diwarisi dzawil arham dengan cara tanzil: tiap orang didudukkan pada posisi ahli waris yang menjadi perantaranya."
+        "teks": "Tidak ada ashabul furudh atau ashabah yang menerima sisa, dan baitul mal dianggap tidak teratur. Karena itu harta diwarisi dzawil arham dengan cara tanzil: tiap orang ditempatkan di posisi ahli waris yang menjadi perantaranya."
        }
       ],
       "refs": [
@@ -136544,7 +136562,7 @@
       "daftarPotongan": [
        {
         "jenis": "teks",
-        "teks": "Menurut madzhab Hanbali, laki-laki dan perempuan dalam satu cabang dibagi sama rata bila ayah dan ibunya sama; pengecualiannya khal (2/3) dan khalah (1/3)."
+        "teks": "Menurut mazhab Hanbali, laki-laki dan perempuan dalam satu cabang dibagi sama rata bila ayah dan ibunya sama. Pengecualiannya khal (2/3) dan khalah (1/3)."
        }
       ],
       "refs": [
@@ -136566,7 +136584,7 @@
        },
        {
         "jenis": "teks",
-        "teks": " didudukkan sebagai "
+        "teks": " ditempatkan di posisi "
        },
        {
         "jenis": "orang",
@@ -136599,7 +136617,7 @@
        },
        {
         "jenis": "teks",
-        "teks": " didudukkan sebagai "
+        "teks": " ditempatkan di posisi "
        },
        {
         "jenis": "orang",
@@ -136763,7 +136781,7 @@
       "daftarPotongan": [
        {
         "jenis": "teks",
-        "teks": "لم يوجد صاحب فرض يُرَدّ عليه ولا عاصب، وبيت المال غير منتظم، فيرث ذوو الأرحام على مذهب أهل التنزيل: يُنزَّل كلٌّ منهم منزلة من أدلى به."
+        "teks": "لم يوجد صاحب فرض يُرَدّ عليه ولا عاصب، وبيت المال غير منتظم. فيرث ذوو الأرحام على مذهب أهل التنزيل: يُنزَّل كلٌّ منهم منزلة من أدلى به."
        }
       ],
       "refs": [
@@ -136975,7 +136993,7 @@
       "daftarPotongan": [
        {
         "jenis": "teks",
-        "teks": "Perhitungan ini menurut madzhab Hanbali."
+        "teks": "Perhitungan ini menurut mazhab Hanbali."
        }
       ],
       "refs": []
@@ -136984,7 +137002,7 @@
       "daftarPotongan": [
        {
         "jenis": "teks",
-        "teks": "Tidak ada ashabul furudh atau ashabah yang menerima sisa, dan baitul mal dianggap tidak tegak, maka harta diwarisi dzawil arham dengan cara tanzil: tiap orang didudukkan pada posisi ahli waris yang menjadi perantaranya."
+        "teks": "Tidak ada ashabul furudh atau ashabah yang menerima sisa, dan baitul mal dianggap tidak teratur. Karena itu harta diwarisi dzawil arham dengan cara tanzil: tiap orang ditempatkan di posisi ahli waris yang menjadi perantaranya."
        }
       ],
       "refs": [
@@ -137003,7 +137021,7 @@
        },
        {
         "jenis": "teks",
-        "teks": " didudukkan sebagai "
+        "teks": " ditempatkan di posisi "
        },
        {
         "jenis": "orang",
@@ -137036,7 +137054,7 @@
        },
        {
         "jenis": "teks",
-        "teks": " didudukkan sebagai "
+        "teks": " ditempatkan di posisi "
        },
        {
         "jenis": "orang",
@@ -137191,7 +137209,7 @@
       "daftarPotongan": [
        {
         "jenis": "teks",
-        "teks": "Perhitungan ini menurut madzhab Hanbali."
+        "teks": "Perhitungan ini menurut mazhab Hanbali."
        }
       ],
       "refs": []
@@ -137200,7 +137218,7 @@
       "daftarPotongan": [
        {
         "jenis": "teks",
-        "teks": "Tidak ada ashabul furudh atau ashabah yang menerima sisa, dan baitul mal dianggap tidak tegak, maka harta diwarisi dzawil arham dengan cara tanzil: tiap orang didudukkan pada posisi ahli waris yang menjadi perantaranya."
+        "teks": "Tidak ada ashabul furudh atau ashabah yang menerima sisa, dan baitul mal dianggap tidak teratur. Karena itu harta diwarisi dzawil arham dengan cara tanzil: tiap orang ditempatkan di posisi ahli waris yang menjadi perantaranya."
        }
       ],
       "refs": [
@@ -137219,7 +137237,7 @@
        },
        {
         "jenis": "teks",
-        "teks": " didudukkan sebagai "
+        "teks": " ditempatkan di posisi "
        },
        {
         "jenis": "orang",
@@ -137252,7 +137270,7 @@
        },
        {
         "jenis": "teks",
-        "teks": " didudukkan sebagai "
+        "teks": " ditempatkan di posisi "
        },
        {
         "jenis": "orang",
@@ -137416,7 +137434,7 @@
       "daftarPotongan": [
        {
         "jenis": "teks",
-        "teks": "لم يوجد صاحب فرض يُرَدّ عليه ولا عاصب، وبيت المال غير منتظم، فيرث ذوو الأرحام على مذهب أهل التنزيل: يُنزَّل كلٌّ منهم منزلة من أدلى به."
+        "teks": "لم يوجد صاحب فرض يُرَدّ عليه ولا عاصب، وبيت المال غير منتظم. فيرث ذوو الأرحام على مذهب أهل التنزيل: يُنزَّل كلٌّ منهم منزلة من أدلى به."
        }
       ],
       "refs": [
@@ -137613,7 +137631,7 @@
       "daftarPotongan": [
        {
         "jenis": "teks",
-        "teks": "Tidak ada ashabul furudh atau ashabah yang menerima sisa, dan baitul mal dianggap tidak tegak, maka harta diwarisi dzawil arham dengan cara tanzil: tiap orang didudukkan pada posisi ahli waris yang menjadi perantaranya."
+        "teks": "Tidak ada ashabul furudh atau ashabah yang menerima sisa, dan baitul mal dianggap tidak teratur. Karena itu harta diwarisi dzawil arham dengan cara tanzil: tiap orang ditempatkan di posisi ahli waris yang menjadi perantaranya."
        }
       ],
       "refs": [
@@ -137632,7 +137650,7 @@
        },
        {
         "jenis": "teks",
-        "teks": " didudukkan sebagai "
+        "teks": " ditempatkan di posisi "
        },
        {
         "jenis": "orang",
@@ -137665,7 +137683,7 @@
        },
        {
         "jenis": "teks",
-        "teks": " didudukkan sebagai "
+        "teks": " ditempatkan di posisi "
        },
        {
         "jenis": "orang",
@@ -137820,7 +137838,7 @@
       "daftarPotongan": [
        {
         "jenis": "teks",
-        "teks": "Tidak ada ashabul furudh atau ashabah yang menerima sisa, dan baitul mal dianggap tidak tegak, maka harta diwarisi dzawil arham dengan cara tanzil: tiap orang didudukkan pada posisi ahli waris yang menjadi perantaranya."
+        "teks": "Tidak ada ashabul furudh atau ashabah yang menerima sisa, dan baitul mal dianggap tidak teratur. Karena itu harta diwarisi dzawil arham dengan cara tanzil: tiap orang ditempatkan di posisi ahli waris yang menjadi perantaranya."
        }
       ],
       "refs": [
@@ -137839,7 +137857,7 @@
        },
        {
         "jenis": "teks",
-        "teks": " didudukkan sebagai "
+        "teks": " ditempatkan di posisi "
        },
        {
         "jenis": "orang",
@@ -137872,7 +137890,7 @@
        },
        {
         "jenis": "teks",
-        "teks": " didudukkan sebagai "
+        "teks": " ditempatkan di posisi "
        },
        {
         "jenis": "orang",
@@ -138027,7 +138045,7 @@
       "daftarPotongan": [
        {
         "jenis": "teks",
-        "teks": "لم يوجد صاحب فرض يُرَدّ عليه ولا عاصب، وبيت المال غير منتظم، فيرث ذوو الأرحام على مذهب أهل التنزيل: يُنزَّل كلٌّ منهم منزلة من أدلى به."
+        "teks": "لم يوجد صاحب فرض يُرَدّ عليه ولا عاصب، وبيت المال غير منتظم. فيرث ذوو الأرحام على مذهب أهل التنزيل: يُنزَّل كلٌّ منهم منزلة من أدلى به."
        }
       ],
       "refs": [
@@ -138224,7 +138242,7 @@
       "daftarPotongan": [
        {
         "jenis": "teks",
-        "teks": "Perhitungan ini menurut madzhab Hanbali."
+        "teks": "Perhitungan ini menurut mazhab Hanbali."
        }
       ],
       "refs": []
@@ -138233,7 +138251,7 @@
       "daftarPotongan": [
        {
         "jenis": "teks",
-        "teks": "Tidak ada ashabul furudh atau ashabah yang menerima sisa, dan baitul mal dianggap tidak tegak, maka harta diwarisi dzawil arham dengan cara tanzil: tiap orang didudukkan pada posisi ahli waris yang menjadi perantaranya."
+        "teks": "Tidak ada ashabul furudh atau ashabah yang menerima sisa, dan baitul mal dianggap tidak teratur. Karena itu harta diwarisi dzawil arham dengan cara tanzil: tiap orang ditempatkan di posisi ahli waris yang menjadi perantaranya."
        }
       ],
       "refs": [
@@ -138245,7 +138263,7 @@
       "daftarPotongan": [
        {
         "jenis": "teks",
-        "teks": "Menurut madzhab Hanbali, laki-laki dan perempuan dalam satu cabang dibagi sama rata bila ayah dan ibunya sama; pengecualiannya khal (2/3) dan khalah (1/3)."
+        "teks": "Menurut mazhab Hanbali, laki-laki dan perempuan dalam satu cabang dibagi sama rata bila ayah dan ibunya sama. Pengecualiannya khal (2/3) dan khalah (1/3)."
        }
       ],
       "refs": [
@@ -138267,7 +138285,7 @@
        },
        {
         "jenis": "teks",
-        "teks": " didudukkan sebagai "
+        "teks": " ditempatkan di posisi "
        },
        {
         "jenis": "orang",
@@ -138300,7 +138318,7 @@
        },
        {
         "jenis": "teks",
-        "teks": " didudukkan sebagai "
+        "teks": " ditempatkan di posisi "
        },
        {
         "jenis": "orang",
@@ -138455,7 +138473,7 @@
       "daftarPotongan": [
        {
         "jenis": "teks",
-        "teks": "Perhitungan ini menurut madzhab Hanbali."
+        "teks": "Perhitungan ini menurut mazhab Hanbali."
        }
       ],
       "refs": []
@@ -138464,7 +138482,7 @@
       "daftarPotongan": [
        {
         "jenis": "teks",
-        "teks": "Tidak ada ashabul furudh atau ashabah yang menerima sisa, dan baitul mal dianggap tidak tegak, maka harta diwarisi dzawil arham dengan cara tanzil: tiap orang didudukkan pada posisi ahli waris yang menjadi perantaranya."
+        "teks": "Tidak ada ashabul furudh atau ashabah yang menerima sisa, dan baitul mal dianggap tidak teratur. Karena itu harta diwarisi dzawil arham dengan cara tanzil: tiap orang ditempatkan di posisi ahli waris yang menjadi perantaranya."
        }
       ],
       "refs": [
@@ -138476,7 +138494,7 @@
       "daftarPotongan": [
        {
         "jenis": "teks",
-        "teks": "Menurut madzhab Hanbali, laki-laki dan perempuan dalam satu cabang dibagi sama rata bila ayah dan ibunya sama; pengecualiannya khal (2/3) dan khalah (1/3)."
+        "teks": "Menurut mazhab Hanbali, laki-laki dan perempuan dalam satu cabang dibagi sama rata bila ayah dan ibunya sama. Pengecualiannya khal (2/3) dan khalah (1/3)."
        }
       ],
       "refs": [
@@ -138498,7 +138516,7 @@
        },
        {
         "jenis": "teks",
-        "teks": " didudukkan sebagai "
+        "teks": " ditempatkan di posisi "
        },
        {
         "jenis": "orang",
@@ -138531,7 +138549,7 @@
        },
        {
         "jenis": "teks",
-        "teks": " didudukkan sebagai "
+        "teks": " ditempatkan di posisi "
        },
        {
         "jenis": "orang",
@@ -138695,7 +138713,7 @@
       "daftarPotongan": [
        {
         "jenis": "teks",
-        "teks": "لم يوجد صاحب فرض يُرَدّ عليه ولا عاصب، وبيت المال غير منتظم، فيرث ذوو الأرحام على مذهب أهل التنزيل: يُنزَّل كلٌّ منهم منزلة من أدلى به."
+        "teks": "لم يوجد صاحب فرض يُرَدّ عليه ولا عاصب، وبيت المال غير منتظم. فيرث ذوو الأرحام على مذهب أهل التنزيل: يُنزَّل كلٌّ منهم منزلة من أدلى به."
        }
       ],
       "refs": [
@@ -138907,7 +138925,7 @@
       "daftarPotongan": [
        {
         "jenis": "teks",
-        "teks": "Tidak ada ashabul furudh atau ashabah yang menerima sisa, dan baitul mal dianggap tidak tegak, maka harta diwarisi dzawil arham dengan cara tanzil: tiap orang didudukkan pada posisi ahli waris yang menjadi perantaranya."
+        "teks": "Tidak ada ashabul furudh atau ashabah yang menerima sisa, dan baitul mal dianggap tidak teratur. Karena itu harta diwarisi dzawil arham dengan cara tanzil: tiap orang ditempatkan di posisi ahli waris yang menjadi perantaranya."
        }
       ],
       "refs": [
@@ -138926,7 +138944,7 @@
        },
        {
         "jenis": "teks",
-        "teks": " didudukkan sebagai "
+        "teks": " ditempatkan di posisi "
        },
        {
         "jenis": "orang",
@@ -138959,7 +138977,7 @@
        },
        {
         "jenis": "teks",
-        "teks": " tidak mendapat bagian karena "
+        "teks": " terhalang karena "
        },
        {
         "jenis": "orang",
@@ -139091,7 +139109,7 @@
       "daftarPotongan": [
        {
         "jenis": "teks",
-        "teks": "Tidak ada ashabul furudh atau ashabah yang menerima sisa, dan baitul mal dianggap tidak tegak, maka harta diwarisi dzawil arham dengan cara tanzil: tiap orang didudukkan pada posisi ahli waris yang menjadi perantaranya."
+        "teks": "Tidak ada ashabul furudh atau ashabah yang menerima sisa, dan baitul mal dianggap tidak teratur. Karena itu harta diwarisi dzawil arham dengan cara tanzil: tiap orang ditempatkan di posisi ahli waris yang menjadi perantaranya."
        }
       ],
       "refs": [
@@ -139110,7 +139128,7 @@
        },
        {
         "jenis": "teks",
-        "teks": " didudukkan sebagai "
+        "teks": " ditempatkan di posisi "
        },
        {
         "jenis": "orang",
@@ -139143,7 +139161,7 @@
        },
        {
         "jenis": "teks",
-        "teks": " tidak mendapat bagian karena "
+        "teks": " terhalang karena "
        },
        {
         "jenis": "orang",
@@ -139275,7 +139293,7 @@
       "daftarPotongan": [
        {
         "jenis": "teks",
-        "teks": "لم يوجد صاحب فرض يُرَدّ عليه ولا عاصب، وبيت المال غير منتظم، فيرث ذوو الأرحام على مذهب أهل التنزيل: يُنزَّل كلٌّ منهم منزلة من أدلى به."
+        "teks": "لم يوجد صاحب فرض يُرَدّ عليه ولا عاصب، وبيت المال غير منتظم. فيرث ذوو الأرحام على مذهب أهل التنزيل: يُنزَّل كلٌّ منهم منزلة من أدلى به."
        }
       ],
       "refs": [
@@ -139449,7 +139467,7 @@
       "daftarPotongan": [
        {
         "jenis": "teks",
-        "teks": "Perhitungan ini menurut madzhab Hanbali."
+        "teks": "Perhitungan ini menurut mazhab Hanbali."
        }
       ],
       "refs": []
@@ -139458,7 +139476,7 @@
       "daftarPotongan": [
        {
         "jenis": "teks",
-        "teks": "Tidak ada ashabul furudh atau ashabah yang menerima sisa, dan baitul mal dianggap tidak tegak, maka harta diwarisi dzawil arham dengan cara tanzil: tiap orang didudukkan pada posisi ahli waris yang menjadi perantaranya."
+        "teks": "Tidak ada ashabul furudh atau ashabah yang menerima sisa, dan baitul mal dianggap tidak teratur. Karena itu harta diwarisi dzawil arham dengan cara tanzil: tiap orang ditempatkan di posisi ahli waris yang menjadi perantaranya."
        }
       ],
       "refs": [
@@ -139477,7 +139495,7 @@
        },
        {
         "jenis": "teks",
-        "teks": " didudukkan sebagai "
+        "teks": " ditempatkan di posisi "
        },
        {
         "jenis": "orang",
@@ -139510,7 +139528,7 @@
        },
        {
         "jenis": "teks",
-        "teks": " didudukkan sebagai "
+        "teks": " ditempatkan di posisi "
        },
        {
         "jenis": "orang",
@@ -139710,7 +139728,7 @@
       "daftarPotongan": [
        {
         "jenis": "teks",
-        "teks": "Perhitungan ini menurut madzhab Hanbali."
+        "teks": "Perhitungan ini menurut mazhab Hanbali."
        }
       ],
       "refs": []
@@ -139719,7 +139737,7 @@
       "daftarPotongan": [
        {
         "jenis": "teks",
-        "teks": "Tidak ada ashabul furudh atau ashabah yang menerima sisa, dan baitul mal dianggap tidak tegak, maka harta diwarisi dzawil arham dengan cara tanzil: tiap orang didudukkan pada posisi ahli waris yang menjadi perantaranya."
+        "teks": "Tidak ada ashabul furudh atau ashabah yang menerima sisa, dan baitul mal dianggap tidak teratur. Karena itu harta diwarisi dzawil arham dengan cara tanzil: tiap orang ditempatkan di posisi ahli waris yang menjadi perantaranya."
        }
       ],
       "refs": [
@@ -139738,7 +139756,7 @@
        },
        {
         "jenis": "teks",
-        "teks": " didudukkan sebagai "
+        "teks": " ditempatkan di posisi "
        },
        {
         "jenis": "orang",
@@ -139771,7 +139789,7 @@
        },
        {
         "jenis": "teks",
-        "teks": " didudukkan sebagai "
+        "teks": " ditempatkan di posisi "
        },
        {
         "jenis": "orang",
@@ -139980,7 +139998,7 @@
       "daftarPotongan": [
        {
         "jenis": "teks",
-        "teks": "لم يوجد صاحب فرض يُرَدّ عليه ولا عاصب، وبيت المال غير منتظم، فيرث ذوو الأرحام على مذهب أهل التنزيل: يُنزَّل كلٌّ منهم منزلة من أدلى به."
+        "teks": "لم يوجد صاحب فرض يُرَدّ عليه ولا عاصب، وبيت المال غير منتظم. فيرث ذوو الأرحام على مذهب أهل التنزيل: يُنزَّل كلٌّ منهم منزلة من أدلى به."
        }
       ],
       "refs": [
@@ -140222,7 +140240,7 @@
       "daftarPotongan": [
        {
         "jenis": "teks",
-        "teks": "Tidak ada ashabul furudh atau ashabah yang menerima sisa, dan baitul mal dianggap tidak tegak, maka harta diwarisi dzawil arham dengan cara tanzil: tiap orang didudukkan pada posisi ahli waris yang menjadi perantaranya."
+        "teks": "Tidak ada ashabul furudh atau ashabah yang menerima sisa, dan baitul mal dianggap tidak teratur. Karena itu harta diwarisi dzawil arham dengan cara tanzil: tiap orang ditempatkan di posisi ahli waris yang menjadi perantaranya."
        }
       ],
       "refs": [
@@ -140241,7 +140259,7 @@
        },
        {
         "jenis": "teks",
-        "teks": " didudukkan sebagai "
+        "teks": " ditempatkan di posisi "
        },
        {
         "jenis": "orang",
@@ -140274,7 +140292,7 @@
        },
        {
         "jenis": "teks",
-        "teks": " tidak mendapat bagian karena "
+        "teks": " terhalang karena "
        },
        {
         "jenis": "orang",
@@ -140406,7 +140424,7 @@
       "daftarPotongan": [
        {
         "jenis": "teks",
-        "teks": "Tidak ada ashabul furudh atau ashabah yang menerima sisa, dan baitul mal dianggap tidak tegak, maka harta diwarisi dzawil arham dengan cara tanzil: tiap orang didudukkan pada posisi ahli waris yang menjadi perantaranya."
+        "teks": "Tidak ada ashabul furudh atau ashabah yang menerima sisa, dan baitul mal dianggap tidak teratur. Karena itu harta diwarisi dzawil arham dengan cara tanzil: tiap orang ditempatkan di posisi ahli waris yang menjadi perantaranya."
        }
       ],
       "refs": [
@@ -140425,7 +140443,7 @@
        },
        {
         "jenis": "teks",
-        "teks": " didudukkan sebagai "
+        "teks": " ditempatkan di posisi "
        },
        {
         "jenis": "orang",
@@ -140458,7 +140476,7 @@
        },
        {
         "jenis": "teks",
-        "teks": " tidak mendapat bagian karena "
+        "teks": " terhalang karena "
        },
        {
         "jenis": "orang",
@@ -140590,7 +140608,7 @@
       "daftarPotongan": [
        {
         "jenis": "teks",
-        "teks": "لم يوجد صاحب فرض يُرَدّ عليه ولا عاصب، وبيت المال غير منتظم، فيرث ذوو الأرحام على مذهب أهل التنزيل: يُنزَّل كلٌّ منهم منزلة من أدلى به."
+        "teks": "لم يوجد صاحب فرض يُرَدّ عليه ولا عاصب، وبيت المال غير منتظم. فيرث ذوو الأرحام على مذهب أهل التنزيل: يُنزَّل كلٌّ منهم منزلة من أدلى به."
        }
       ],
       "refs": [
@@ -140764,7 +140782,7 @@
       "daftarPotongan": [
        {
         "jenis": "teks",
-        "teks": "Perhitungan ini menurut madzhab Hanbali."
+        "teks": "Perhitungan ini menurut mazhab Hanbali."
        }
       ],
       "refs": []
@@ -140773,7 +140791,7 @@
       "daftarPotongan": [
        {
         "jenis": "teks",
-        "teks": "Tidak ada ashabul furudh atau ashabah yang menerima sisa, dan baitul mal dianggap tidak tegak, maka harta diwarisi dzawil arham dengan cara tanzil: tiap orang didudukkan pada posisi ahli waris yang menjadi perantaranya."
+        "teks": "Tidak ada ashabul furudh atau ashabah yang menerima sisa, dan baitul mal dianggap tidak teratur. Karena itu harta diwarisi dzawil arham dengan cara tanzil: tiap orang ditempatkan di posisi ahli waris yang menjadi perantaranya."
        }
       ],
       "refs": [
@@ -140792,7 +140810,7 @@
        },
        {
         "jenis": "teks",
-        "teks": " didudukkan sebagai "
+        "teks": " ditempatkan di posisi "
        },
        {
         "jenis": "orang",
@@ -140825,7 +140843,7 @@
        },
        {
         "jenis": "teks",
-        "teks": " didudukkan sebagai "
+        "teks": " ditempatkan di posisi "
        },
        {
         "jenis": "orang",
@@ -141025,7 +141043,7 @@
       "daftarPotongan": [
        {
         "jenis": "teks",
-        "teks": "Perhitungan ini menurut madzhab Hanbali."
+        "teks": "Perhitungan ini menurut mazhab Hanbali."
        }
       ],
       "refs": []
@@ -141034,7 +141052,7 @@
       "daftarPotongan": [
        {
         "jenis": "teks",
-        "teks": "Tidak ada ashabul furudh atau ashabah yang menerima sisa, dan baitul mal dianggap tidak tegak, maka harta diwarisi dzawil arham dengan cara tanzil: tiap orang didudukkan pada posisi ahli waris yang menjadi perantaranya."
+        "teks": "Tidak ada ashabul furudh atau ashabah yang menerima sisa, dan baitul mal dianggap tidak teratur. Karena itu harta diwarisi dzawil arham dengan cara tanzil: tiap orang ditempatkan di posisi ahli waris yang menjadi perantaranya."
        }
       ],
       "refs": [
@@ -141053,7 +141071,7 @@
        },
        {
         "jenis": "teks",
-        "teks": " didudukkan sebagai "
+        "teks": " ditempatkan di posisi "
        },
        {
         "jenis": "orang",
@@ -141086,7 +141104,7 @@
        },
        {
         "jenis": "teks",
-        "teks": " didudukkan sebagai "
+        "teks": " ditempatkan di posisi "
        },
        {
         "jenis": "orang",
@@ -141295,7 +141313,7 @@
       "daftarPotongan": [
        {
         "jenis": "teks",
-        "teks": "لم يوجد صاحب فرض يُرَدّ عليه ولا عاصب، وبيت المال غير منتظم، فيرث ذوو الأرحام على مذهب أهل التنزيل: يُنزَّل كلٌّ منهم منزلة من أدلى به."
+        "teks": "لم يوجد صاحب فرض يُرَدّ عليه ولا عاصب، وبيت المال غير منتظم. فيرث ذوو الأرحام على مذهب أهل التنزيل: يُنزَّل كلٌّ منهم منزلة من أدلى به."
        }
       ],
       "refs": [
@@ -141537,7 +141555,7 @@
       "daftarPotongan": [
        {
         "jenis": "teks",
-        "teks": "Perhitungan ini menurut madzhab Hanbali."
+        "teks": "Perhitungan ini menurut mazhab Hanbali."
        }
       ],
       "refs": []
@@ -141546,7 +141564,7 @@
       "daftarPotongan": [
        {
         "jenis": "teks",
-        "teks": "Tidak ada ashabul furudh atau ashabah yang menerima sisa, dan baitul mal dianggap tidak tegak, maka harta diwarisi dzawil arham dengan cara tanzil: tiap orang didudukkan pada posisi ahli waris yang menjadi perantaranya."
+        "teks": "Tidak ada ashabul furudh atau ashabah yang menerima sisa, dan baitul mal dianggap tidak teratur. Karena itu harta diwarisi dzawil arham dengan cara tanzil: tiap orang ditempatkan di posisi ahli waris yang menjadi perantaranya."
        }
       ],
       "refs": [
@@ -141565,7 +141583,7 @@
        },
        {
         "jenis": "teks",
-        "teks": " didudukkan sebagai "
+        "teks": " ditempatkan di posisi "
        },
        {
         "jenis": "orang",
@@ -141598,7 +141616,7 @@
        },
        {
         "jenis": "teks",
-        "teks": " didudukkan sebagai "
+        "teks": " ditempatkan di posisi "
        },
        {
         "jenis": "orang",
@@ -141798,7 +141816,7 @@
       "daftarPotongan": [
        {
         "jenis": "teks",
-        "teks": "Perhitungan ini menurut madzhab Hanbali."
+        "teks": "Perhitungan ini menurut mazhab Hanbali."
        }
       ],
       "refs": []
@@ -141807,7 +141825,7 @@
       "daftarPotongan": [
        {
         "jenis": "teks",
-        "teks": "Tidak ada ashabul furudh atau ashabah yang menerima sisa, dan baitul mal dianggap tidak tegak, maka harta diwarisi dzawil arham dengan cara tanzil: tiap orang didudukkan pada posisi ahli waris yang menjadi perantaranya."
+        "teks": "Tidak ada ashabul furudh atau ashabah yang menerima sisa, dan baitul mal dianggap tidak teratur. Karena itu harta diwarisi dzawil arham dengan cara tanzil: tiap orang ditempatkan di posisi ahli waris yang menjadi perantaranya."
        }
       ],
       "refs": [
@@ -141826,7 +141844,7 @@
        },
        {
         "jenis": "teks",
-        "teks": " didudukkan sebagai "
+        "teks": " ditempatkan di posisi "
        },
        {
         "jenis": "orang",
@@ -141859,7 +141877,7 @@
        },
        {
         "jenis": "teks",
-        "teks": " didudukkan sebagai "
+        "teks": " ditempatkan di posisi "
        },
        {
         "jenis": "orang",
@@ -142068,7 +142086,7 @@
       "daftarPotongan": [
        {
         "jenis": "teks",
-        "teks": "لم يوجد صاحب فرض يُرَدّ عليه ولا عاصب، وبيت المال غير منتظم، فيرث ذوو الأرحام على مذهب أهل التنزيل: يُنزَّل كلٌّ منهم منزلة من أدلى به."
+        "teks": "لم يوجد صاحب فرض يُرَدّ عليه ولا عاصب، وبيت المال غير منتظم. فيرث ذوو الأرحام على مذهب أهل التنزيل: يُنزَّل كلٌّ منهم منزلة من أدلى به."
        }
       ],
       "refs": [
@@ -142310,7 +142328,7 @@
       "daftarPotongan": [
        {
         "jenis": "teks",
-        "teks": "Tidak ada ashabul furudh atau ashabah yang menerima sisa, dan baitul mal dianggap tidak tegak, maka harta diwarisi dzawil arham dengan cara tanzil: tiap orang didudukkan pada posisi ahli waris yang menjadi perantaranya."
+        "teks": "Tidak ada ashabul furudh atau ashabah yang menerima sisa, dan baitul mal dianggap tidak teratur. Karena itu harta diwarisi dzawil arham dengan cara tanzil: tiap orang ditempatkan di posisi ahli waris yang menjadi perantaranya."
        }
       ],
       "refs": [
@@ -142329,7 +142347,7 @@
        },
        {
         "jenis": "teks",
-        "teks": " didudukkan sebagai "
+        "teks": " ditempatkan di posisi "
        },
        {
         "jenis": "orang",
@@ -142362,7 +142380,7 @@
        },
        {
         "jenis": "teks",
-        "teks": " didudukkan sebagai "
+        "teks": " ditempatkan di posisi "
        },
        {
         "jenis": "orang",
@@ -142395,7 +142413,7 @@
        },
        {
         "jenis": "teks",
-        "teks": " didudukkan sebagai "
+        "teks": " ditempatkan di posisi "
        },
        {
         "jenis": "orang",
@@ -142613,7 +142631,7 @@
       "daftarPotongan": [
        {
         "jenis": "teks",
-        "teks": "Tidak ada ashabul furudh atau ashabah yang menerima sisa, dan baitul mal dianggap tidak tegak, maka harta diwarisi dzawil arham dengan cara tanzil: tiap orang didudukkan pada posisi ahli waris yang menjadi perantaranya."
+        "teks": "Tidak ada ashabul furudh atau ashabah yang menerima sisa, dan baitul mal dianggap tidak teratur. Karena itu harta diwarisi dzawil arham dengan cara tanzil: tiap orang ditempatkan di posisi ahli waris yang menjadi perantaranya."
        }
       ],
       "refs": [
@@ -142632,7 +142650,7 @@
        },
        {
         "jenis": "teks",
-        "teks": " didudukkan sebagai "
+        "teks": " ditempatkan di posisi "
        },
        {
         "jenis": "orang",
@@ -142665,7 +142683,7 @@
        },
        {
         "jenis": "teks",
-        "teks": " didudukkan sebagai "
+        "teks": " ditempatkan di posisi "
        },
        {
         "jenis": "orang",
@@ -142698,7 +142716,7 @@
        },
        {
         "jenis": "teks",
-        "teks": " didudukkan sebagai "
+        "teks": " ditempatkan di posisi "
        },
        {
         "jenis": "orang",
@@ -142916,7 +142934,7 @@
       "daftarPotongan": [
        {
         "jenis": "teks",
-        "teks": "لم يوجد صاحب فرض يُرَدّ عليه ولا عاصب، وبيت المال غير منتظم، فيرث ذوو الأرحام على مذهب أهل التنزيل: يُنزَّل كلٌّ منهم منزلة من أدلى به."
+        "teks": "لم يوجد صاحب فرض يُرَدّ عليه ولا عاصب، وبيت المال غير منتظم. فيرث ذوو الأرحام على مذهب أهل التنزيل: يُنزَّل كلٌّ منهم منزلة من أدلى به."
        }
       ],
       "refs": [
@@ -143209,7 +143227,7 @@
       "daftarPotongan": [
        {
         "jenis": "teks",
-        "teks": "Perhitungan ini menurut madzhab Hanbali."
+        "teks": "Perhitungan ini menurut mazhab Hanbali."
        }
       ],
       "refs": []
@@ -143218,7 +143236,7 @@
       "daftarPotongan": [
        {
         "jenis": "teks",
-        "teks": "Tidak ada ashabul furudh atau ashabah yang menerima sisa, dan baitul mal dianggap tidak tegak, maka harta diwarisi dzawil arham dengan cara tanzil: tiap orang didudukkan pada posisi ahli waris yang menjadi perantaranya."
+        "teks": "Tidak ada ashabul furudh atau ashabah yang menerima sisa, dan baitul mal dianggap tidak teratur. Karena itu harta diwarisi dzawil arham dengan cara tanzil: tiap orang ditempatkan di posisi ahli waris yang menjadi perantaranya."
        }
       ],
       "refs": [
@@ -143237,7 +143255,7 @@
        },
        {
         "jenis": "teks",
-        "teks": " didudukkan sebagai "
+        "teks": " ditempatkan di posisi "
        },
        {
         "jenis": "orang",
@@ -143270,7 +143288,7 @@
        },
        {
         "jenis": "teks",
-        "teks": " didudukkan sebagai "
+        "teks": " ditempatkan di posisi "
        },
        {
         "jenis": "orang",
@@ -143303,7 +143321,7 @@
        },
        {
         "jenis": "teks",
-        "teks": " didudukkan sebagai "
+        "teks": " ditempatkan di posisi "
        },
        {
         "jenis": "orang",
@@ -143521,7 +143539,7 @@
       "daftarPotongan": [
        {
         "jenis": "teks",
-        "teks": "Perhitungan ini menurut madzhab Hanbali."
+        "teks": "Perhitungan ini menurut mazhab Hanbali."
        }
       ],
       "refs": []
@@ -143530,7 +143548,7 @@
       "daftarPotongan": [
        {
         "jenis": "teks",
-        "teks": "Tidak ada ashabul furudh atau ashabah yang menerima sisa, dan baitul mal dianggap tidak tegak, maka harta diwarisi dzawil arham dengan cara tanzil: tiap orang didudukkan pada posisi ahli waris yang menjadi perantaranya."
+        "teks": "Tidak ada ashabul furudh atau ashabah yang menerima sisa, dan baitul mal dianggap tidak teratur. Karena itu harta diwarisi dzawil arham dengan cara tanzil: tiap orang ditempatkan di posisi ahli waris yang menjadi perantaranya."
        }
       ],
       "refs": [
@@ -143549,7 +143567,7 @@
        },
        {
         "jenis": "teks",
-        "teks": " didudukkan sebagai "
+        "teks": " ditempatkan di posisi "
        },
        {
         "jenis": "orang",
@@ -143582,7 +143600,7 @@
        },
        {
         "jenis": "teks",
-        "teks": " didudukkan sebagai "
+        "teks": " ditempatkan di posisi "
        },
        {
         "jenis": "orang",
@@ -143615,7 +143633,7 @@
        },
        {
         "jenis": "teks",
-        "teks": " didudukkan sebagai "
+        "teks": " ditempatkan di posisi "
        },
        {
         "jenis": "orang",
@@ -143842,7 +143860,7 @@
       "daftarPotongan": [
        {
         "jenis": "teks",
-        "teks": "لم يوجد صاحب فرض يُرَدّ عليه ولا عاصب، وبيت المال غير منتظم، فيرث ذوو الأرحام على مذهب أهل التنزيل: يُنزَّل كلٌّ منهم منزلة من أدلى به."
+        "teks": "لم يوجد صاحب فرض يُرَدّ عليه ولا عاصب، وبيت المال غير منتظم. فيرث ذوو الأرحام على مذهب أهل التنزيل: يُنزَّل كلٌّ منهم منزلة من أدلى به."
        }
       ],
       "refs": [
@@ -144199,7 +144217,7 @@
          },
          {
           "jenis": "teks",
-          "teks": " yang sampai kepada mereka, bukan pembagian waris atas seluruh harta mereka. Hutang, wasiat, dan harta lain milik mereka diselesaikan oleh ahli warisnya masing-masing."
+          "teks": " yang sampai kepada mereka, bukan pembagian waris atas seluruh harta mereka. Utang, wasiat, dan harta lain milik mereka diselesaikan oleh ahli warisnya masing-masing."
          }
         ],
         "refs": []
@@ -145066,7 +145084,7 @@
     ]
    },
    {
-    "judul": "Hasil akhir",
+    "judul": "Hasil akhir seluruh keluarga",
     "daftarBab": [
      {
       "judul": "Bagian akhir tiap ahli waris",
@@ -145222,7 +145240,7 @@
          },
          {
           "jenis": "teks",
-          "teks": " yang sampai kepada mereka, bukan pembagian waris atas seluruh harta mereka. Hutang, wasiat, dan harta lain milik mereka diselesaikan oleh ahli warisnya masing-masing."
+          "teks": " yang sampai kepada mereka, bukan pembagian waris atas seluruh harta mereka. Utang, wasiat, dan harta lain milik mereka diselesaikan oleh ahli warisnya masing-masing."
          }
         ],
         "refs": []
@@ -145917,7 +145935,7 @@
     ]
    },
    {
-    "judul": "Hasil akhir",
+    "judul": "Hasil akhir seluruh keluarga",
     "daftarBab": [
      {
       "judul": "Bagian akhir tiap ahli waris",
@@ -146073,7 +146091,7 @@
          },
          {
           "jenis": "teks",
-          "teks": " yang sampai kepada mereka, bukan pembagian waris atas seluruh harta mereka. Hutang, wasiat, dan harta lain milik mereka diselesaikan oleh ahli warisnya masing-masing."
+          "teks": " yang sampai kepada mereka, bukan pembagian waris atas seluruh harta mereka. Utang, wasiat, dan harta lain milik mereka diselesaikan oleh ahli warisnya masing-masing."
          }
         ],
         "refs": []
@@ -146998,7 +147016,7 @@
     ]
    },
    {
-    "judul": "Hasil akhir",
+    "judul": "Hasil akhir seluruh keluarga",
     "daftarBab": [
      {
       "judul": "Bagian akhir tiap ahli waris",
@@ -147129,7 +147147,7 @@
          },
          {
           "jenis": "teks",
-          "teks": " yang sampai kepada mereka, bukan pembagian waris atas seluruh harta mereka. Hutang, wasiat, dan harta lain milik mereka diselesaikan oleh ahli warisnya masing-masing."
+          "teks": " yang sampai kepada mereka, bukan pembagian waris atas seluruh harta mereka. Utang, wasiat, dan harta lain milik mereka diselesaikan oleh ahli warisnya masing-masing."
          }
         ],
         "refs": []
@@ -147846,7 +147864,7 @@
     ]
    },
    {
-    "judul": "Hasil akhir",
+    "judul": "Hasil akhir seluruh keluarga",
     "daftarBab": [
      {
       "judul": "Bagian akhir tiap ahli waris",
@@ -148032,7 +148050,7 @@
          },
          {
           "jenis": "teks",
-          "teks": " yang sampai kepada mereka, bukan pembagian waris atas seluruh harta mereka. Hutang, wasiat, dan harta lain milik mereka diselesaikan oleh ahli warisnya masing-masing."
+          "teks": " yang sampai kepada mereka, bukan pembagian waris atas seluruh harta mereka. Utang, wasiat, dan harta lain milik mereka diselesaikan oleh ahli warisnya masing-masing."
          }
         ],
         "refs": []
@@ -150976,7 +150994,7 @@
     ]
    },
    {
-    "judul": "Hasil akhir",
+    "judul": "Hasil akhir seluruh keluarga",
     "daftarBab": [
      {
       "judul": "Bagian akhir tiap ahli waris",
@@ -151180,7 +151198,7 @@
          },
          {
           "jenis": "teks",
-          "teks": " yang sampai kepada mereka, bukan pembagian waris atas seluruh harta mereka. Hutang, wasiat, dan harta lain milik mereka diselesaikan oleh ahli warisnya masing-masing."
+          "teks": " yang sampai kepada mereka, bukan pembagian waris atas seluruh harta mereka. Utang, wasiat, dan harta lain milik mereka diselesaikan oleh ahli warisnya masing-masing."
          }
         ],
         "refs": []
@@ -153602,7 +153620,7 @@
     ]
    },
    {
-    "judul": "Hasil akhir",
+    "judul": "Hasil akhir seluruh keluarga",
     "daftarBab": [
      {
       "judul": "Bagian akhir tiap ahli waris",
@@ -153762,7 +153780,7 @@
          },
          {
           "jenis": "teks",
-          "teks": " yang sampai kepada mereka, bukan pembagian waris atas seluruh harta mereka. Hutang, wasiat, dan harta lain milik mereka diselesaikan oleh ahli warisnya masing-masing."
+          "teks": " yang sampai kepada mereka, bukan pembagian waris atas seluruh harta mereka. Utang, wasiat, dan harta lain milik mereka diselesaikan oleh ahli warisnya masing-masing."
          }
         ],
         "refs": []
@@ -155395,7 +155413,7 @@
     ]
    },
    {
-    "judul": "Hasil akhir",
+    "judul": "Hasil akhir seluruh keluarga",
     "daftarBab": [
      {
       "judul": "Bagian akhir tiap ahli waris",
@@ -155580,7 +155598,7 @@
          },
          {
           "jenis": "teks",
-          "teks": " yang sampai kepada mereka, bukan pembagian waris atas seluruh harta mereka. Hutang, wasiat, dan harta lain milik mereka diselesaikan oleh ahli warisnya masing-masing."
+          "teks": " yang sampai kepada mereka, bukan pembagian waris atas seluruh harta mereka. Utang, wasiat, dan harta lain milik mereka diselesaikan oleh ahli warisnya masing-masing."
          }
         ],
         "refs": []
@@ -156901,7 +156919,7 @@
     ]
    },
    {
-    "judul": "Hasil akhir",
+    "judul": "Hasil akhir seluruh keluarga",
     "daftarBab": [
      {
       "judul": "Bagian akhir tiap ahli waris",
@@ -157075,7 +157093,7 @@
          },
          {
           "jenis": "teks",
-          "teks": " yang sampai kepada mereka, bukan pembagian waris atas seluruh harta mereka. Hutang, wasiat, dan harta lain milik mereka diselesaikan oleh ahli warisnya masing-masing."
+          "teks": " yang sampai kepada mereka, bukan pembagian waris atas seluruh harta mereka. Utang, wasiat, dan harta lain milik mereka diselesaikan oleh ahli warisnya masing-masing."
          }
         ],
         "refs": []
@@ -158170,7 +158188,7 @@
     ]
    },
    {
-    "judul": "Hasil akhir",
+    "judul": "Hasil akhir seluruh keluarga",
     "daftarBab": [
      {
       "judul": "Bagian akhir tiap ahli waris",
@@ -158308,7 +158326,7 @@
          },
          {
           "jenis": "teks",
-          "teks": " yang sampai kepada mereka, bukan pembagian waris atas seluruh harta mereka. Hutang, wasiat, dan harta lain milik mereka diselesaikan oleh ahli warisnya masing-masing."
+          "teks": " yang sampai kepada mereka, bukan pembagian waris atas seluruh harta mereka. Utang, wasiat, dan harta lain milik mereka diselesaikan oleh ahli warisnya masing-masing."
          }
         ],
         "refs": []
@@ -159162,7 +159180,7 @@
     ]
    },
    {
-    "judul": "Hasil akhir",
+    "judul": "Hasil akhir seluruh keluarga",
     "daftarBab": [
      {
       "judul": "Bagian akhir tiap ahli waris",
@@ -159300,7 +159318,7 @@
          },
          {
           "jenis": "teks",
-          "teks": " yang sampai kepada mereka, bukan pembagian waris atas seluruh harta mereka. Hutang, wasiat, dan harta lain milik mereka diselesaikan oleh ahli warisnya masing-masing."
+          "teks": " yang sampai kepada mereka, bukan pembagian waris atas seluruh harta mereka. Utang, wasiat, dan harta lain milik mereka diselesaikan oleh ahli warisnya masing-masing."
          }
         ],
         "refs": []
@@ -160431,7 +160449,7 @@
     ]
    },
    {
-    "judul": "Hasil akhir",
+    "judul": "Hasil akhir seluruh keluarga",
     "daftarBab": [
      {
       "judul": "Bagian akhir tiap ahli waris",
@@ -160587,7 +160605,7 @@
          },
          {
           "jenis": "teks",
-          "teks": " yang sampai kepada mereka, bukan pembagian waris atas seluruh harta mereka. Hutang, wasiat, dan harta lain milik mereka diselesaikan oleh ahli warisnya masing-masing."
+          "teks": " yang sampai kepada mereka, bukan pembagian waris atas seluruh harta mereka. Utang, wasiat, dan harta lain milik mereka diselesaikan oleh ahli warisnya masing-masing."
          }
         ],
         "refs": []
@@ -161480,7 +161498,7 @@
     ]
    },
    {
-    "judul": "Hasil akhir",
+    "judul": "Hasil akhir seluruh keluarga",
     "daftarBab": [
      {
       "judul": "Bagian akhir tiap ahli waris",
@@ -161658,7 +161676,7 @@
          },
          {
           "jenis": "teks",
-          "teks": " yang sampai kepada mereka, bukan pembagian waris atas seluruh harta mereka. Hutang, wasiat, dan harta lain milik mereka diselesaikan oleh ahli warisnya masing-masing."
+          "teks": " yang sampai kepada mereka, bukan pembagian waris atas seluruh harta mereka. Utang, wasiat, dan harta lain milik mereka diselesaikan oleh ahli warisnya masing-masing."
          }
         ],
         "refs": []
@@ -162082,7 +162100,7 @@
          },
          {
           "jenis": "teks",
-          "teks": "): setiap orang tetap mendapat jumlah bagian yang sama, tetapi karena harta sekarang dibagi 8, semua bagian berkurang secara sebanding."
+          "teks": "). Setiap orang tetap mendapat jumlah bagian yang sama, tetapi karena harta sekarang dibagi 8, semua bagian berkurang secara sebanding."
          }
         ],
         "refs": [
@@ -162526,7 +162544,7 @@
          },
          {
           "jenis": "teks",
-          "teks": "): setiap orang tetap mendapat jumlah bagian yang sama, tetapi karena harta sekarang dibagi 7, semua bagian berkurang secara sebanding."
+          "teks": "). Setiap orang tetap mendapat jumlah bagian yang sama, tetapi karena harta sekarang dibagi 7, semua bagian berkurang secara sebanding."
          }
         ],
         "refs": [
@@ -162740,7 +162758,7 @@
     ]
    },
    {
-    "judul": "Hasil akhir",
+    "judul": "Hasil akhir seluruh keluarga",
     "daftarBab": [
      {
       "judul": "Bagian akhir tiap ahli waris",
@@ -162911,7 +162929,7 @@
          },
          {
           "jenis": "teks",
-          "teks": " yang sampai kepada mereka, bukan pembagian waris atas seluruh harta mereka. Hutang, wasiat, dan harta lain milik mereka diselesaikan oleh ahli warisnya masing-masing."
+          "teks": " yang sampai kepada mereka, bukan pembagian waris atas seluruh harta mereka. Utang, wasiat, dan harta lain milik mereka diselesaikan oleh ahli warisnya masing-masing."
          }
         ],
         "refs": []
@@ -163740,7 +163758,7 @@
     ]
    },
    {
-    "judul": "Hasil akhir",
+    "judul": "Hasil akhir seluruh keluarga",
     "daftarBab": [
      {
       "judul": "Bagian akhir tiap ahli waris",
@@ -163933,7 +163951,7 @@
          },
          {
           "jenis": "teks",
-          "teks": " yang sampai kepada mereka, bukan pembagian waris atas seluruh harta mereka. Hutang, wasiat, dan harta lain milik mereka diselesaikan oleh ahli warisnya masing-masing."
+          "teks": " yang sampai kepada mereka, bukan pembagian waris atas seluruh harta mereka. Utang, wasiat, dan harta lain milik mereka diselesaikan oleh ahli warisnya masing-masing."
          }
         ],
         "refs": []
@@ -166885,7 +166903,7 @@
     ]
    },
    {
-    "judul": "Hasil akhir",
+    "judul": "Hasil akhir seluruh keluarga",
     "daftarBab": [
      {
       "judul": "Bagian akhir tiap ahli waris",
@@ -167175,7 +167193,7 @@
          },
          {
           "jenis": "teks",
-          "teks": " yang sampai kepada mereka, bukan pembagian waris atas seluruh harta mereka. Hutang, wasiat, dan harta lain milik mereka diselesaikan oleh ahli warisnya masing-masing."
+          "teks": " yang sampai kepada mereka, bukan pembagian waris atas seluruh harta mereka. Utang, wasiat, dan harta lain milik mereka diselesaikan oleh ahli warisnya masing-masing."
          }
         ],
         "refs": []
@@ -169705,7 +169723,7 @@
     ]
    },
    {
-    "judul": "Hasil akhir",
+    "judul": "Hasil akhir seluruh keluarga",
     "daftarBab": [
      {
       "judul": "Bagian akhir tiap ahli waris",
@@ -169973,7 +169991,7 @@
          },
          {
           "jenis": "teks",
-          "teks": " yang sampai kepada mereka, bukan pembagian waris atas seluruh harta mereka. Hutang, wasiat, dan harta lain milik mereka diselesaikan oleh ahli warisnya masing-masing."
+          "teks": " yang sampai kepada mereka, bukan pembagian waris atas seluruh harta mereka. Utang, wasiat, dan harta lain milik mereka diselesaikan oleh ahli warisnya masing-masing."
          }
         ],
         "refs": []
@@ -171718,7 +171736,7 @@
     ]
    },
    {
-    "judul": "Hasil akhir",
+    "judul": "Hasil akhir seluruh keluarga",
     "daftarBab": [
      {
       "judul": "Bagian akhir tiap ahli waris",
@@ -171871,7 +171889,7 @@
          },
          {
           "jenis": "teks",
-          "teks": " yang sampai kepada mereka, bukan pembagian waris atas seluruh harta mereka. Hutang, wasiat, dan harta lain milik mereka diselesaikan oleh ahli warisnya masing-masing."
+          "teks": " yang sampai kepada mereka, bukan pembagian waris atas seluruh harta mereka. Utang, wasiat, dan harta lain milik mereka diselesaikan oleh ahli warisnya masing-masing."
          }
         ],
         "refs": []
@@ -173258,7 +173276,7 @@
     ]
    },
    {
-    "judul": "Hasil akhir",
+    "judul": "Hasil akhir seluruh keluarga",
     "daftarBab": [
      {
       "judul": "Bagian akhir tiap ahli waris",

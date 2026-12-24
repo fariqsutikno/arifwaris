@@ -6,7 +6,7 @@ import { kasusBaru } from '../kasus';
 import { susunGaris, type Kotak, type Ruas } from '../hasil/garisPohon';
 import { BATAS_PER_BARIS, jumlahPerBaris, tataLetak } from '../hasil/tataLetak';
 import { buatSebutSimpul } from '../checklist';
-import { ID_RINGKAS_SAUDARA, kelompokSaudara, ringkaskanSaudara } from '../hasil/saudara';
+import { ID_RINGKAS_SAUDARA, kelompokAnakPerIbu, kelompokSaudara, ringkaskanSaudara } from '../hasil/saudara';
 import { susunBingkai } from '../hasil/garisPohon';
 
 const MAKS_LAYAR_PENUH = 8;
@@ -125,14 +125,23 @@ describe('pohon keluarga besar (B: ringkasan saudara, bingkai, sebutan)', () => 
     expect(kelompokSaudara(graf)).toEqual([]);
   });
 
+  it('anak pewaris dikelompokkan per ibu hanya bila ada dua ibu atau lebih (HSL-142)', () => {
+    const orang = (id: string, tambahan = {}) => ({ id, jenisKelamin: 'P', statusHidup: 'hidup', agama: 'islam', ...tambahan });
+    const graf = { idPewaris: 'P', orang: { P: orang('P', { jenisKelamin: 'L', statusHidup: 'wafat' }), I1: orang('I1'), I2: orang('I2'),
+      A1: orang('A1', { idAyah: 'P', idIbu: 'I1' }), A2: orang('A2', { idAyah: 'P', idIbu: 'I1' }), B1: orang('B1', { idAyah: 'P', idIbu: 'I2' }) },
+    pernikahan: [] } as unknown as GrafKeluarga;
+    expect(kelompokAnakPerIbu(graf)).toEqual([{ ibu: 'I1', anak: ['A1', 'A2'] }, { ibu: 'I2', anak: ['B1'] }]);
+    expect(kelompokAnakPerIbu({ ...graf, orang: { ...graf.orang, B1: { ...graf.orang.B1!, idIbu: 'I1' } } })).toEqual([]);
+  });
+
   it('penghubung tiri disebut "Istri lain ayah" dan "Suami ibu", bukan "Kerabat"; saudara memakai label pendek di pohon', () => {
     const graf = kasusPemilik();
     const sebut = buatSebutSimpul(graf);
     expect(sebut('O8')).toBe('Istri lain ayah');
     expect(sebut('O10')).toBe('Suami ibu');
-    expect(sebut('O5')).toBe('Saudara lk kandung');
+    expect(sebut('O5')).toBe('Saudara laki-laki kandung');
     expect(sebut('O6')).toBe('Saudari kandung 1');
-    expect(sebut('O9')).toBe('Saudara lk seayah');
-    expect(sebut('O11')).toBe('Saudara lk seibu');
+    expect(sebut('O9')).toBe('Saudara laki-laki sebapak');
+    expect(sebut('O11')).toBe('Saudara laki-laki seibu');
   });
 });

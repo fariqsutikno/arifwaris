@@ -1,28 +1,30 @@
 import { fireEvent, render, screen, within } from '@testing-library/react';
-import { beforeEach, expect, it } from 'vitest';
+import { beforeAll, beforeEach, expect, it } from 'vitest';
 import { Aplikasi } from '../Aplikasi';
+import { muatSemuaLayar } from '../layar/malas';
 
+beforeAll(muatSemuaLayar);
 beforeEach(() => { localStorage.clear(); localStorage.setItem('arif-waris:tur:wizard', '1'); window.location.hash = '#/hitung'; });
 
 it('alur penuh: beranda → wizard → hasil', () => {
   render(<Aplikasi />);
-  fireEvent.click(screen.getByRole('button', { name: /Mulai dari nol/ }));
-  fireEvent.click(screen.getByRole('radio', { name: /Belajar atau latihan soal/ }));
+  fireEvent.click(screen.getByRole('button', { name: /^Mulai dari nol/ }));
+  fireEvent.click(screen.getByRole('button', { name: /Belajar atau latihan soal/ }));
   fireEvent.click(screen.getByRole('radio', { name: /Laki-laki/ }));
   fireEvent.click(screen.getByRole('button', { name: /Lanjut: Harta/ }));
-  fireEvent.change(screen.getByLabelText('Total harta peninggalan'), { target: { value: '24.000.000' } });
+  fireEvent.change(screen.getByLabelText('Total tirkah'), { target: { value: '24.000.000' } });
   fireEvent.click(screen.getByRole('button', { name: /Lanjut: Keluarga/ }));
   fireEvent.click(screen.getByLabelText('Tambah Istri'));
   fireEvent.click(screen.getByLabelText('Tambah Anak laki-laki'));
   fireEvent.click(screen.getByRole('button', { name: /Lanjut: Periksa/ }));
   fireEvent.click(screen.getByRole('button', { name: /Lihat hasil/ }));
-  expect(screen.getByText('Nah, ini pembagiannya')).toBeTruthy();
+  expect(screen.getByText('Ini pembagiannya')).toBeTruthy();
 });
 
 it('autosave: kasus muncul lagi setelah render ulang', () => {
   const { unmount } = render(<Aplikasi />);
-  fireEvent.click(screen.getByRole('button', { name: /Mulai dari nol/ }));
-  fireEvent.click(screen.getByRole('radio', { name: /Belajar atau latihan soal/ }));
+  fireEvent.click(screen.getByRole('button', { name: /^Mulai dari nol/ }));
+  fireEvent.click(screen.getByRole('button', { name: /Belajar atau latihan soal/ }));
   fireEvent.click(screen.getByRole('radio', { name: /Laki-laki/ }));
   unmount();
   // Muat ulang di URL kasus: kembali ke langkah wizard yang sama.
@@ -36,15 +38,15 @@ it('autosave: kasus muncul lagi setelah render ulang', () => {
   expect(screen.getByRole('button', { name: /Lanjutkan/ })).toBeTruthy();
   // Belum lengkap pun tetap masuk riwayat, dengan tombol Lanjut.
   expect(screen.getByText(/Data belum lengkap · dibuka/)).toBeTruthy();
-  expect(screen.getByRole('button', { name: 'Lanjut' })).toBeTruthy();
+  expect(screen.getByRole('button', { name: /^Lanjut /  })).toBeTruthy();
 });
 
-it('beranda: dua aksi utama dan identitas tim', () => {
+it('beranda: dua aksi utama dan pintu ke halaman Tentang', () => {
   window.location.hash = '#/';
   render(<Aplikasi />);
-  expect(screen.getByRole('link', { name: /^Coba di Lab Hitung/ }).getAttribute('href')).toBe('#/hitung');
+  expect(screen.getByRole('link', { name: /^Coba hitung waris/ }).getAttribute('href')).toBe('#/hitung');
   expect(screen.getByRole('link', { name: /^Mulai belajar/ })).toBeTruthy();
-  expect(screen.getByRole('contentinfo', { name: 'Tentang LabWaris' }).textContent).toMatch(/Imam Syafi'i Jember/);
+  expect(screen.getAllByRole('link', { name: 'Tentang LabWaris' })[0]!.getAttribute('href')).toBe('#/tentang');
 });
 
 it('reset progres belajar minta diketik dulu', () => {

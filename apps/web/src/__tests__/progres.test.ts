@@ -21,16 +21,16 @@ test('progres tersimpan dengan slug lama tetap terbaca dan cocok ke pelajaran di
     '5-1-hajb': { pelajaranSlug: '5-1-hajb', selesai: true, diubahPada: WAKTU_LAMA },
   }));
   const selesai = bacaPelajaranSelesai();
-  expect(selesai).toEqual(new Set(['1-1-apa-itu-faraidh', '5-1-hajb']));
+  expect(selesai).toEqual(new Set(['1-1-apa-itu-faraidh', '5-1-hajb', '5-1b-hajb-hirman']));
   const slug = new Set(daftarPelajaran().map(pelajaran => pelajaran.slug));
   for (const lama of selesai) expect(slug.has(lama)).toBe(true);
   expect(daftarModul().map(modul => modul.nomor)).toEqual(Array.from({ length: 15 }, (_, indeks) => indeks + 1));
 });
 
 test('latihan: jumlah coba bertambah, jawaban & benar terakhir disimpan', () => {
-  catatLatihan('kuis', 'K-01', false, 2);
-  catatLatihan('kuis', 'K-01', true, 1);
-  expect(bacaProgresLatihan('kuis')['K-01']).toMatchObject({ jenis: 'kuis', benar: true, jumlahCoba: 2, jawabanTerakhir: 1 });
+  catatLatihan('kuis', 'K-01', false, 'p00000002');
+  catatLatihan('kuis', 'K-01', true, 'p00000001');
+  expect(bacaProgresLatihan('kuis')['K-01']).toMatchObject({ jenis: 'kuis', benar: true, jumlahCoba: 2, jawabanTerakhir: 'p00000001' });
   expect(bacaProgresLatihan('hitung')).toEqual({});
 });
 
@@ -54,7 +54,7 @@ test('isi rusak dibaca sebagai kosong', () => {
 
 test('reset menghapus progres & skor paket', () => {
   tandaiPelajaranSelesai('a');
-  catatLatihan('kuis', 'K-01', true, 0);
+  catatLatihan('kuis', 'K-01', true, 'p00000000');
   resetProgresBelajar();
   expect(bacaPelajaranSelesai().size).toBe(0);
   expect(bacaProgresLatihan('kuis')).toEqual({});
@@ -78,4 +78,20 @@ test('reset progres belajar ikut mengosongkan isian dan nomor percobaan soal', a
   simpanIsianSoal('K-01', { kepala: {}, sel: { a: { b: '1' } } }, 1);
   resetProgresBelajar();
   expect(bacaIsianSoal('K-01')).toBeNull();
+});
+
+// T095b: 5-1 dipecah.
+test('5-1 lama yang selesai menandai 5-1b juga, dan aman diulang', () => {
+  localStorage.setItem('arif-waris:progres-belajar', JSON.stringify({ '5-1-hajb': { pelajaranSlug: '5-1-hajb', selesai: true, diubahPada: WAKTU_LAMA } }));
+  const pertama = bacaProgresBelajar();
+  expect(pertama['5-1b-hajb-hirman']).toEqual({ pelajaranSlug: '5-1b-hajb-hirman', selesai: true, diubahPada: WAKTU_LAMA });
+  expect(bacaProgresBelajar()).toEqual(pertama);
+});
+
+test('menyelesaikan 5-1 versi baru tidak menandai 5-1b selesai', () => {
+  tandaiPelajaranSelesai('5-1-hajb');
+  expect(bacaPelajaranSelesai()).toEqual(new Set(['5-1-hajb']));
+  expect(bacaPelajaranSelesai()).toEqual(new Set(['5-1-hajb']));
+  tandaiPelajaranSelesai('5-1b-hajb-hirman');
+  expect(bacaPelajaranSelesai()).toEqual(new Set(['5-1-hajb', '5-1b-hajb-hirman']));
 });

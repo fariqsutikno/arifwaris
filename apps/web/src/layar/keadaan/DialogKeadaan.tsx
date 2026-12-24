@@ -124,7 +124,7 @@ export function DialogKeadaan({ kasus, idOrang, saatSelesai, saatBatal, mulaiDi 
       isi = { tanya: t('hitung.keadaan.tanya', { nama }), badan: <>
         {opsi([
           ['hidup', t('hitung.keadaan.masih_hidup')], ['wafat', t('hitung.keadaan.sudah_wafat')], ['hilang', t('hitung.keadaan.hilang')],
-          ...(layar.lain && bolehKhuntsa ? [['khuntsa', t('hitung.keadaan.kelamin_belum_jelas'), t('hitung.keadaan.kelamin_belum_jelas_ket')] as [string, string, string]] : []),
+          ...(layar.lain && bolehKhuntsa ? [['khuntsa', t('hitung.keadaan.kelamin_belum_jelas'), t('hitung.kanvas.kelamin_belum_jelas_alasan')] as [string, string, string]] : []),
         ])}
         {!layar.lain && <button type="button" className="tautan" onClick={() => setLayar({ jenis: 'keadaan', lain: true })}>{t('hitung.keadaan.keadaan_lain')}</button>}
       </> };
@@ -147,19 +147,19 @@ export function DialogKeadaan({ kasus, idOrang, saatSelesai, saatBatal, mulaiDi 
         ['belum', t('hitung.hilang.belum_ada')], ['sudah', t('hitung.hilang.sudah_ada')], ['takTahuKapan', t('hitung.hilang.pasti_wafat_tak_tahu_kapan')]]) };
       break;
     case 'serentak':
-      isi = { tanya: t('hitung.bersamaan.pasti_bersamaan', { nama, mayit }), keterangan: t('hitung.bersamaan.contoh'), badan:
+      isi = { tanya: t('hitung.bersamaan.pasti_bersamaan', { nama, mayit }), keterangan: `${t('hitung.bersamaan.contoh')} ${t('hitung.kanvas.bersamaan_alasan')}`, badan:
         opsi([['ya', t('hitung.bersamaan.ya_pasti')], ['tidak', t('hitung.bersamaan.tidak_pasti')]]) };
       break;
     case 'pernahTahu':
       isi = { tanya: t('hitung.bersamaan.pernah_tahu'), badan: opsi([
-        ['lupa', t('hitung.bersamaan.pernah_tahu_lupa')], ['tidakPernah', t('hitung.bersamaan.tidak_pernah_tahu')], ['tahu', t('hitung.bersamaan.sekarang_tahu')]]) };
+        ['lupa', t('hitung.bersamaan.pernah_tahu_lupa'), t('hitung.bersamaan.pernah_tahu_lupa_ket')], ['tidakPernah', t('hitung.bersamaan.tidak_pernah_tahu')], ['tahu', t('hitung.bersamaan.sekarang_tahu')]]) };
       break;
     case 'harta':
       isi = { tanya: t('hitung.bersamaan.harta_sendiri', { nama }), keterangan: t('hitung.bersamaan.harta_sendiri_ket'), badan:
         <IsianUang id={`${id}-harta`} label={t('hitung.bersamaan.harta_label', { nama })} nilai={hartaSendiri} saatUbah={setHartaSendiri} /> };
       break;
     case 'baligh':
-      isi = { tanya: t('hitung.keadaan.sudah_baligh', { nama }), keterangan: t('hitung.keadaan.baligh_ket'), badan:
+      isi = { tanya: t('hitung.keadaan.sudah_baligh', { nama }), keterangan: `${t('hitung.keadaan.baligh_ket')} ${t('hitung.kanvas.baligh_alasan')}`, badan:
         opsi([['belum', t('hitung.keadaan.belum_baligh'), t('hitung.keadaan.belum_baligh_ket')], ['sudah', t('hitung.keadaan.sudah_baligh_tetap'), t('hitung.keadaan.sudah_baligh_tetap_ket')]]) };
       break;
     case 'ditolak':

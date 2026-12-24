@@ -6,5 +6,5 @@ declare const __VERSI_ENGINE__: string | undefined;
 export const VERSI_ENGINE: string = typeof __VERSI_ENGINE__ === 'string' ? __VERSI_ENGINE__ : 'tak-diketahui';
 
 declare const __VERSI_APLIKASI__: string | undefined;
-/** Commit build dan tanggalnya, mis. "ad2a904·2026-12-14"; tampil di kaki beranda. */
+/** Versi yang tampil di Beranda dan dicatat pengamat uji (W-06). */
 export const VERSI_APLIKASI: string = typeof __VERSI_APLIKASI__ === 'string' ? __VERSI_APLIKASI__ : 'tak-diketahui';

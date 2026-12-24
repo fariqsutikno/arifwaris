@@ -4,7 +4,7 @@ modul: 8
 urutan: 3
 judul: Satu kasus dari awal sampai rupiah
 tujuan: Setelah pelajaran ini kamu bisa menjalankan satu pembagian dari harta bersih sampai nominal per orang.
-durasi: 10
+durasi: 8
 tahap: semua
 prasyarat: 8-2-takharuj
 singgung: 9-1-umariyyatain
@@ -22,7 +22,7 @@ Satu kasus utuh | dari harta bersih sampai rupiah
   Harta dan ahli waris | bersihkan hak atas tirkah -> #2
   Hajb | siapa gugur -> #3
   Bagian pasti | 1/8, 1/6, 2/3 -> #3
-  Ashl, aul, tashih | 24, 27, lalu 81 -> #4
+  Ashl, 'aul, tashih | 24, 27, lalu 81 -> #4
   Nominal | saham ÷ 81 × Rp135.000.000 -> #5
 ```
 
@@ -37,7 +37,7 @@ jawab: Saudara kandung tidak mendapat apa-apa karena ada ayah. Tiga anak perempu
 
 ```kasus
 judul: Studi kasus
-cerita: Perhatikan tiga perubahan berbeda: saudara gugur, ashl mengalami aul, dan bagian tiga anak perempuan memerlukan tashih.
+cerita: Perhatikan tiga perubahan berbeda: saudara gugur, ashl mengalami 'aul, dan bagian tiga anak perempuan memerlukan tashih.
 pewaris: L
 ahli waris: ISTRI, AYAH, IBU, 3 ANAK_PR, SAUDARA_KANDUNG
 harta: 135.000.000
@@ -88,11 +88,11 @@ Ayah menggugurkan saudara kandung. Bersama keturunan perempuan, ayah mendapat 1/
 rujukan: R06-3, R04-5
 ```
 
-## Dari ashl ke aul, lalu tashih
+## Dari ashl ke 'aul, lalu tashih
 
 Penyebut bersama untuk 1/8, 1/6, dan 2/3 ialah 24. Sahamnya: istri 3, ayah 4, ibu 4, dan anak perempuan 16. Jumlahnya 27. Karena melebihi 24, terjadi [[aul|'aul]] menjadi 27. Tidak tersisa harta untuk tambahan ayah sebagai ashabah.
 
-Namun, 16 saham untuk tiga anak perempuan belum habis dibagi tiga. Diperlukan [[tashih]] dengan pengali 3. Penyebut akhir menjadi 81: istri 9, ayah 12, ibu 12, dan tiga anak perempuan 48 bersama, yakni masing-masing 16. Aul menyesuaikan kelebihan tuntutan bagian, sedangkan tashih memastikan saham setiap orang bulat; keduanya tidak boleh tertukar.
+Namun, 16 saham untuk tiga anak perempuan belum habis dibagi tiga. Diperlukan [[tashih]] dengan pengali 3. Penyebut akhir menjadi 81: istri 9, ayah 12, ibu 12, dan tiga anak perempuan 48 bersama, yakni masing-masing 16. 'Aul menyesuaikan kelebihan tuntutan bagian, sedangkan tashih memastikan saham setiap orang bulat; keduanya tidak boleh tertukar.
 
 ```peraga
 judul: Lihat sendiri kotak yang meluap
@@ -108,9 +108,10 @@ penjelasan: Jumlah bagian 27 dari 24 kotak. Terapkan 'aul untuk melihat tiap bag
 kode: K-8.3-3
 tingkat: menengah
 tanya: Saham anak perempuan 16 dari 27 tidak habis dibagi tiga anak. Apa langkah yang tepat?
+- Ulangi 'aul menjadi 30 | Belum tepat. 'Aul hanya menyesuaikan kelebihan bagian, bukan pembagian dalam kelompok ([[#4]]).
 - Bulatkan rupiah per anak saja | Belum tepat. Saham harus bulat lebih dahulu, baru nominal ([[#4]]).
 * Tashih: kalikan semua saham dan penyebut dengan 3 | Tepat. Perbandingan terjaga, saham per orang menjadi bulat.
-- Ulangi 'aul menjadi 30 | Belum tepat. 'Aul hanya menyesuaikan kelebihan bagian, bukan pembagian dalam kelompok ([[#4]]).
+- Kurangi saham anak perempuan menjadi 15 supaya habis dibagi tiga | Belum tepat. Saham tidak boleh diubah; tashih mengalikan semua saham dan penyebut.
 pembahasan: Tashih menjadikan saham tiap orang bulat dengan pengali 3, sehingga penyebut akhir 81.
 rujukan: R10-2
 ```
@@ -118,13 +119,13 @@ rujukan: R10-2
 ```cara-berpikir
 judul: Pemeriksaan hisab
 Apakah semua bagian memiliki penyebut bersama? -> gunakan ashl 24
-Apakah jumlah saham melebihi ashl? -> 27 lebih besar daripada 24, sehingga aul menjadi 27
+Apakah jumlah saham melebihi ashl? -> 27 lebih besar daripada 24, sehingga 'aul menjadi 27
 Apakah saham kelompok habis dibagi anggotanya? -> 16 tidak habis dibagi 3; kalikan semua saham dan penyebut dengan 3
 Apakah saham individu berjumlah sama dengan penyebut akhir? -> 9 + 12 + 12 + 16 + 16 + 16 = 81
 ```
 
 ```dasar
-Ashl 24 hanya dapat mengalami aul menjadi 27. Tashih menjaga perbandingan bagian sambil menjadikan saham per orang bilangan bulat.
+Ashl 24 hanya dapat mengalami 'aul menjadi 27. Tashih menjaga perbandingan bagian sambil menjadikan saham per orang bilangan bulat.
 rujukan: R09-4, R10-2
 ```
 
@@ -161,17 +162,19 @@ tanya: Mengapa saudara kandung tidak mendapat bagian pada contoh ini?
 * Karena ada ayah | Tepat. Ayah menggugurkan saudara kandung.
 - Karena ada anak perempuan | Belum tepat. Anak perempuan tidak menggugurkan saudara kandung dengan alasan ini ([[#3]]).
 - Karena pembulatan rupiah | Belum tepat. Hajb diputuskan sebelum nominal ([[#3]]).
-pembahasan: Pisahkan keputusan hajb dari aul, tashih, dan pembulatan.
+- Karena 'aul menghabiskan sisa untuk ashabah | Belum tepat. Saudara kandung gugur oleh ayah (hajb), bukan karena kehabisan sisa.
+pembahasan: Pisahkan keputusan hajb dari 'aul, tashih, dan pembulatan.
 rujukan: R06-3
 ```
 
 ```soal
 kode: K-8.3-2
 tingkat: menengah
-tanya: Apa penyebut untuk konversi nominal setelah 24 mengalami aul menjadi 27 lalu tashih menjadi 81?
+tanya: Apa penyebut untuk konversi nominal setelah 24 mengalami 'aul menjadi 27 lalu tashih menjadi 81?
+- 108 | Belum tepat. Itu 27 dikali 4; pengali tashih di sini 3, jadi 81.
 * 81 | Tepat. Gunakan hasil akhir sesudah tashih.
-- 24 | Belum tepat. Angka ini belum mengakomodasi aul ([[#4]]).
 - 27 | Belum tepat. Angka ini belum membagi saham anak per orang secara bulat ([[#4]]).
+- 24 | Belum tepat. Angka ini belum mengakomodasi 'aul ([[#4]]).
 pembahasan: Penyebut nominal harus sama dengan penyebut saham akhir setiap orang.
 rujukan: R11-1
 ```
@@ -180,9 +183,10 @@ rujukan: R11-1
 kode: K-8.3-4
 tingkat: sulit
 tanya: Temanmu berkata, "Pakai penyebut 27 saja untuk rupiah, karena 27 sudah hasil 'aul." Bagaimana kamu menilainya?
-- Benar, 27 sudah penyebut akhir | Belum tepat. Masih ada tashih sesudah 'aul ([[#4]]).
-* Keliru: setelah tashih penyebut akhirnya 81, dan saham tiap orang harus memakai angka itu | Tepat. Nominal memakai saham dan penyebut terakhir ([[#5]]).
 - Keliru: pakai 24 karena itu ashl | Belum tepat. Ashl sudah berubah oleh 'aul dan tashih ([[#4]]).
+- Benar, 27 sudah penyebut akhir | Belum tepat. Masih ada tashih sesudah 'aul ([[#4]]).
+- Keliru: pakai 54 karena tashih menggandakan penyebut | Belum tepat. Pengali tashih di sini 3, bukan 2, jadi penyebut akhir 81.
+* Keliru: setelah tashih penyebut akhirnya 81, dan saham tiap orang harus memakai angka itu | Tepat. Nominal memakai saham dan penyebut terakhir ([[#5]]).
 pembahasan: Saham per anak 16 baru bermakna terhadap penyebut 81; penyebut 27 belum melalui tashih.
 rujukan: R11-1
 ```
@@ -192,7 +196,7 @@ rujukan: R11-1
 Setiap tahap menjawab pertanyaan yang berbeda dan menyerahkan hasilnya ke tahap berikutnya.
 
 - Harta bersih dan daftar ahli waris mendahului hajb.
-- Penetapan bagian mendahului ashl, aul, dan tashih.
+- Penetapan bagian mendahului ashl, 'aul, dan tashih.
 - Nominal memakai saham terakhir; selisih pembulatan tetap dilaporkan.
 
 Selanjutnya, pertanyaan ini diteruskan pada [[>9-1-umariyyatain]].

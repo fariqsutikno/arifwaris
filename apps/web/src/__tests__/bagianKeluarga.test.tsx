@@ -25,7 +25,7 @@ describe('isi bagian keluarga (spec kanvas 5.2)', () => {
     expect(document.querySelectorAll('[data-baris-orang]')).toHaveLength(4);
     klik('Tambah Istri');
     expect(document.querySelectorAll('[data-baris-orang]')).toHaveLength(4);
-    expect(screen.getByText(/maksimal 4/)).toBeTruthy();
+    expect(screen.getByText(/Paling banyak 4/)).toBeTruthy();
     unmount();
     render(<Uji awal={kasusBaru('P')} />);
     radio('Ya');
@@ -36,12 +36,12 @@ describe('isi bagian keluarga (spec kanvas 5.2)', () => {
 
   it('anak: penghitung Laki-laki dan Perempuan; tanpa calon ibu janin tidak ada pertanyaan hamil', () => {
     render(<Uji awal={dijawab(kasusBaru('L'), { PEWARIS: ['pasangan'] })} />);
-    expect(judulAktif()).toBe('Almarhum punya anak, termasuk yang sudah meninggal?');
+    expect(judulAktif()).toBe('Almarhum punya anak, termasuk yang sudah wafat?');
     radio('Ya');
     expect(screen.getByText('Laki-laki')).toBeTruthy();
     expect(screen.getByText('Perempuan')).toBeTruthy();
     klik('Tambah Anak laki-laki');
-    expect(screen.getByRole('group', { name: 'Anak laki-laki 1' })).toBeTruthy();
+    expect(screen.getByRole('group', { name: 'Anak laki-laki' })).toBeTruthy();
     expect(document.querySelector('[aria-labelledby]')).toBeTruthy();
     expect(screen.queryByText(/hamil|kandungan/i)).toBeNull();
   });
@@ -91,7 +91,7 @@ describe('isi bagian keluarga (spec kanvas 5.2)', () => {
 
   it('saudara tidak dirender bila ada anak laki-laki; Details "Kenapa kakak atau adik … tidak ditanyakan?" ada', () => {
     keAnakPewarisKarto();
-    expect(judulAktif()).toBe('Almarhum punya anak, termasuk yang sudah meninggal?');
+    expect(judulAktif()).toBe('Almarhum punya anak, termasuk yang sudah wafat?');
     expect(document.querySelector('.langkah-bagian')!.textContent).not.toContain('Kakak atau adik');
     expect(screen.getByText('Kenapa kakak atau adik almarhum tidak ditanyakan?')).toBeTruthy();
   });

@@ -21,7 +21,7 @@ import { denganSaranBelajar, pelajaranBerikutnya } from './saranBelajar';
 import { daftarPelajaran } from '../konten/sumber';
 import { bacaPelajaranSelesai } from '../progres';
 import { PintuAmin } from './PintuAmin';
-import { useSumberAmin } from './sumberAmin';
+import { kabarkanIzinKonteks, useSumberAmin } from './sumberAmin';
 
 interface Props {
   rute: Rute;
@@ -92,7 +92,7 @@ export function Amin({ rute, sesi, repoAkun, kasusTampil, soalHitungAktif, saatM
   useEffect(() => { if (!terbuka && kembaliKePintu.current) { kembaliKePintu.current = false; pintu.current?.focus(); } }, [terbuka]);
 
   const tanya = useCallback(async (pertanyaan: string, lanjutan?: Lanjutan) => {
-    if (!sumber.repo || sedangMenunggu.current) return;
+    if (!sumber.repo || !sumber.izinKonteks || sedangMenunggu.current) return;   // satu pintu klien; server menolak juga (SEC-018)
     sedangMenunggu.current = true;
     const kutipanKirim = kutipan ?? undefined;
     setPesan(daftar => [...daftar, { kunci: kunciBaru('t'), jenis: 'tanya', pertanyaan, ...(kutipanKirim ? { kutipan: kutipanKirim } : {}) }]);
@@ -116,9 +116,10 @@ export function Amin({ rute, sesi, repoAkun, kasusTampil, soalHitungAktif, saatM
       return;
     }
     if (balasan.saldo !== undefined) setSaldo(balasan.saldo);
-    const galat = balasan.galat === 'AMIN_MATI' ? 'GAGAL_AI' : balasan.galat;   // saklar dimatikan saat panel terbuka: tampil sebagai AMIN tak tersedia
+    if (balasan.galat === 'PERLU_PERSETUJUAN') kabarkanIzinKonteks(false);   // dicabut di perangkat lain: panel meminta izin lagi
+    const galat = balasan.galat === 'AMIN_MATI' ? 'GAGAL_AI' : balasan.galat === 'PERLU_PERSETUJUAN' ? 'IZIN_GAGAL' : balasan.galat;   // saklar dimatikan saat panel terbuka: tampil sebagai AMIN tak tersedia
     setPesan(daftar => [...daftar, { kunci: kunciBaru('g'), jenis: 'galat', galat, ...(balasan.terisiPada ? { terisiPada: balasan.terisiPada } : {}), ...(galat === 'KOIN_HABIS' && (balasan.saldo ?? 0) > 0 ? { batas: true } : {}) }]);
-  }, [sumber.repo, kutipan, kartu]);
+  }, [sumber.repo, sumber.izinKonteks, kutipan, kartu]);
 
   const nilai = useCallback((jawaban: Jawaban, isi: 1 | -1 | null) => {
     setPesan(daftar => daftar.map(butir => butir.jenis === 'jawab' && butir.jawaban.idPesan === jawaban.idPesan ? { ...butir, nilai: isi } : butir));
@@ -137,7 +138,7 @@ export function Amin({ rute, sesi, repoAkun, kasusTampil, soalHitungAktif, saatM
     <>
       <MenuSorot saatTanya={kutipanBaru => { setKutipan(kutipanBaru); setTerbuka(true); }} />
       {terbuka
-        ? <PanelAmin saldo={saldo} konteks={konteks} placeholder={placeholder} pesan={pesan} menunggu={menunggu} perluMasuk={!sumber.repo}
+        ? <PanelAmin saldo={saldo} konteks={konteks} placeholder={placeholder} pesan={pesan} menunggu={menunggu} perluMasuk={!sumber.repo} izinKonteks={sumber.izinKonteks}
             kutipan={kutipan} saatHapusKutipan={() => setKutipan(null)} saatTanya={isi => void tanya(isi)}
             saatLanjutan={lanjutan => void tanya(teksLanjutan(lanjutan), lanjutan)} saatNilai={nilai} saatBukaContoh={bukaContoh}
             saatIzinKonteks={() => void sumber.setIzinKonteks(true).catch(() => setPesan(daftar => [...daftar, { kunci: kunciBaru('g'), jenis: 'galat', galat: 'IZIN_GAGAL' }]))} saatMasuk={saatMasuk} saatTutup={tutupPanel} />

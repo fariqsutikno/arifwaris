@@ -81,7 +81,7 @@ export function AjuanSaya() {
       <h1 className="text-2xl font-bold">Ajuan saya</h1>
       <p className="text-sm text-muted-foreground">Hasil review perubahan yang Anda kirim: yang dikembalikan, yang masih menunggu, dan yang sudah tayang.</p>
       <Tabs defaultValue={perTab('perbaiki').length ? 'perbaiki' : 'menunggu'}>
-        <TabsList>
+        <TabsList className="h-auto max-w-full flex-wrap justify-start">
           {TAB_AJUAN.map(tab => <TabsTrigger key={tab} value={tab}>{LABEL_TAB_AJUAN[tab]} ({perTab(tab).length})</TabsTrigger>)}
         </TabsList>
         {TAB_AJUAN.map(tab => (
@@ -109,7 +109,7 @@ export function AjuanSaya() {
                     <div className="flex flex-wrap gap-2">
                       <TautanAksi butir={butir} bukaTeks={bukaTeks} />
                       {bolehBuang(butir) ? (
-                        <Button variant="outline" size="sm" onClick={() => void buang(butir)}>Buang perubahan ini</Button>
+                        <Button variant="link" size="sm" onClick={() => void buang(butir)}>Buang perubahan ini</Button>
                       ) : null}
                     </div>
                   </CardContent>

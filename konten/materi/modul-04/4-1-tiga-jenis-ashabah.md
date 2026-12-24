@@ -4,7 +4,7 @@ modul: 4
 urutan: 1
 judul: Tiga jenis ashabah
 tujuan: Setelah pelajaran ini kamu bisa membedakan tiga jenis ashabah dan menentukan siapa mengambil sisa.
-durasi: 10
+durasi: 8
 tahap: bagian
 prasyarat: 3-4-saudara-saudari
 singgung: 
@@ -84,7 +84,7 @@ rujukan: R05-1
 
 ### Karena bersama laki-laki yang mengashabahkannya
 
-[[bil-ghair]] berlaku pada empat pasangan: anak perempuan bersama anak laki-laki, cucu perempuan bersama cucu laki-laki, saudari kandung bersama saudara kandung, dan saudari sebapak bersama saudara sebapak. Di dalam kelompok tersebut, bagian laki-laki dua kali bagian perempuan.
+[[bil-ghair]] berlaku pada empat pasangan. Yaitu anak perempuan bersama anak laki-laki, cucu perempuan bersama cucu laki-laki, saudari kandung bersama saudara kandung, dan saudari sebapak bersama saudara sebapak. Di dalam kelompok tersebut, bagian laki-laki dua kali bagian perempuan.
 
 Pada kasus pembuka, istri mendapat 1/8. Sisanya dibagi kepada kedua anak dengan perbandingan 2:1. Anak perempuan tidak lagi mengambil 1/2, karena ia kini berbagi sisa bersama anak laki-laki.
 
@@ -94,9 +94,10 @@ Caranya sederhana: hitung "kepala". Setiap laki-laki dihitung dua, setiap peremp
 kode: K-4.1-3
 tingkat: menengah
 tanya: Sisa harta akan dibagi kepada dua anak laki-laki dan satu anak perempuan secara ashabah bil ghair. Sisa itu dibagi menjadi berapa bagian, dan berapa untuk anak perempuan?
-- 3 bagian, anak perempuan 1 | Belum tepat. Setiap anak laki-laki dihitung dua kepala.
 * 5 bagian, anak perempuan 1 | Tepat. Dua anak laki-laki = 4 kepala, satu anak perempuan = 1 kepala, jumlahnya 5.
 - 4 bagian, anak perempuan 2 | Belum tepat. Perempuan dihitung satu kepala, bukan dua.
+- 3 bagian, anak perempuan 1 | Belum tepat. Setiap anak laki-laki dihitung dua kepala.
+- 5 bagian, anak perempuan 2 | Belum tepat. Jumlah kepalanya benar (5), tetapi anak perempuan hanya 1 kepala; 4 bagian untuk kedua anak laki-laki.
 pembahasan: Pada bil ghair, laki-laki mendapat dua kali bagian perempuan. Jumlahkan kepala (laki-laki 2, perempuan 1), lalu bagi sisa dengan jumlah itu.
 rujukan: R05-4
 ```
@@ -165,9 +166,10 @@ menyusul: Video 3 menit bernarasi: tiga pintu menuju sisa harta (sendiri, ditari
 kode: K-4.1-1
 tingkat: menengah
 tanya: Anak perempuan hadir bersama anak laki-laki. Bagaimana ia mewarisi?
-* Ashabah bil ghair | Tepat. Kedua anak berbagi sisa dengan perbandingan laki-laki dua kali perempuan.
-- Tetap 1/2 | Belum tepat. Anak perempuan berbagi sisa bersama anak laki-laki ([[#2]]).
 - Ma'al ghair | Belum tepat. Ma'al ghair adalah kedudukan saudari bersama keturunan perempuan ([[#2]]).
+- Tetap 1/2 | Belum tepat. Anak perempuan berbagi sisa bersama anak laki-laki ([[#2]]).
+- Tetap 1/2, lalu anak laki-laki mengambil sisa | Belum tepat. Bersama anak laki-laki, anak perempuan kehilangan fardh 1/2 dan ikut mengambil sisa.
+* Ashabah bil ghair | Tepat. Kedua anak berbagi sisa dengan perbandingan laki-laki dua kali perempuan.
 pembahasan: Kedua anak berbagi sisa dengan perbandingan laki-laki dua kali perempuan.
 rujukan: R05-4
 ```
@@ -176,8 +178,9 @@ rujukan: R05-4
 kode: K-4.1-2
 tingkat: menengah
 tanya: Satu anak perempuan hadir bersama satu saudari kandung, tanpa ahli waris lain. Bagaimana bagian saudari?
-* Mengambil sisa | Tepat. Saudari menjadi ashabah ma'al ghair setelah anak perempuan menerima fardh.
 - Selalu gugur oleh anak perempuan | Belum tepat. Anak perempuan tidak menggugurkan saudari kandung ([[#2]]).
+- Mendapat 1/2 seperti anak perempuan | Belum tepat. Bersama anak perempuan, saudari kandung tidak mendapat fardh 1/2; ia mengambil sisa.
+* Mengambil sisa | Tepat. Saudari menjadi ashabah ma'al ghair setelah anak perempuan menerima fardh.
 - Dua kali bagian anak perempuan | Belum tepat. Keduanya tidak berbagi sebagai bil ghair ([[#2]]).
 pembahasan: Saudari menjadi ashabah ma'al ghair setelah anak perempuan menerima fardh.
 rujukan: R05-5
@@ -187,9 +190,10 @@ rujukan: R05-5
 kode: K-4.1-4
 tingkat: sulit
 tanya: Ahli waris: anak perempuan, saudari kandung, dan paman kandung. Seseorang berkata, "Sisa untuk laki-laki terdekat, jadi paman yang mengambil sisa setelah anak perempuan." Bagaimana kamu menilainya?
+- Keliru: paman dan saudari berbagi sisa 2:1 | Belum tepat. Paman bukan laki-laki sederajat dengan saudari, jadi bukan mu'ashshib-nya.
 - Benar, karena hanya paman yang laki-laki | Belum tepat. Saudari kandung ma'al ghair juga penerima sisa, dan ia lebih dekat ([[#2c]]).
 * Keliru: saudari kandung mengambil sisa sebagai ma'al ghair dan menggugurkan paman | Tepat. Ia berkekuatan seperti saudara kandung, yang lebih dekat daripada paman.
-- Keliru: paman dan saudari berbagi sisa 2:1 | Belum tepat. Paman bukan laki-laki sederajat dengan saudari, jadi bukan mu'ashshib-nya.
+- Keliru: sisa dibagi rata antara saudari kandung dan paman | Belum tepat. Saudari ma'al ghair lebih dekat daripada paman, jadi paman gugur.
 pembahasan: "Laki-laki terdekat" dibaca bersama kaidah ma'al ghair: saudari bersama keturunan perempuan menempati kedudukan saudara laki-lakinya.
 rujukan: R05-5
 ```

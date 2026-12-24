@@ -1,7 +1,7 @@
 // Periksa latihan: satu baris per mayit berisi ahli warisnya, dengan "ubah" ke kartu mayit itu di langkah Ahli waris,
 // lalu keadaan khusus (hilang, belum tahu, khuntsa, wafat sebelum mayit) dan baris harta yang dibagi.
 
-import type { IdOrang } from '@waris/engine';
+import { hitungTirkah, type IdOrang } from '@waris/engine';
 import { formatRupiah } from '../../format';
 import type { Kasus } from '../../kasus';
 import type { Aksi } from '../../keadaan';
@@ -47,8 +47,15 @@ function BarisKhususCerita({ kasus }: { kasus: Kasus }) {
       {kasus.gharqa && <p>{t('hitung.cerita.bersamaan', { daftar: kasus.gharqa.anggota.map(nama).join(', ') })}</p>}
       {orang.filter(o => o.statusHidup === 'mafqud').map(o => <p key={o.id}>{t('hitung.cerita.hilang', { nama: nama(o.id) })}</p>)}
       {orang.filter(o => o.statusHidup === 'dalamKandungan').map(o => <p key={o.id}>{o.idIbu ? t('hitung.janin.baris', { ibu: nama(o.idIbu) }) : t('hitung.penutup.status_dalam_kandungan')}</p>)}
-      <p>{t('hitung.cerita.harta_dibagi', { pewaris, jumlah: formatRupiah(kasus.tirkah.kotor) })}
+      <p>{kalimatHarta(kasus, pewaris)}
         {lanjutan.length > 0 && ` ${t('hitung.cerita.harta_sendiri_tidak', { daftar: lanjutan.join(', ') })}`}</p>
     </>
   );
+}
+
+/** Yang tertulis harus yang benar-benar dibagi: harta kotor dikurangi biaya jenazah, utang, dan wasiat (LAB-106). */
+function kalimatHarta(kasus: Kasus, pewaris: string): string {
+  const { kotor, bersih } = hitungTirkah(kasus.tirkah).jejak;
+  return bersih === kotor ? t('hitung.cerita.harta_dibagi', { pewaris, jumlah: formatRupiah(kotor) })
+    : t('hitung.cerita.harta_dibagi_dipotong', { pewaris, kotor: formatRupiah(kotor), potongan: formatRupiah(kotor - bersih), bersih: formatRupiah(bersih) });
 }

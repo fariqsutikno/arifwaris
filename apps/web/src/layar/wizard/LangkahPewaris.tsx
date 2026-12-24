@@ -8,7 +8,9 @@ import type { Kasus, Pintu, TanggalKira } from '../../kasus';
 import { namaSingkat } from '../../keadaanOrang';
 import { IsianTahun } from '../keluarga/IsianTahun';
 import { PertanyaanPintu } from './PertanyaanPintu';
+import { BATAS_NAMA_HURUF } from '../../pewaris';
 import { t } from '../../terjemah';
+import { bacaMentah, simpanMentah } from '../../penyimpanan';
 
 interface Props {
   kasus: Kasus | null;
@@ -32,6 +34,7 @@ export function LangkahPewaris({ kasus, saatPilih, saatGantiDanKosongkan, saatUb
   };
   return (
     <>
+      <SapaanDuka />
       <div className="kartu-pilihan-deret" role="radiogroup" aria-labelledby="pertanyaan-utama">
         {pilihan.map(([jenisKelamin, label, keterangan]) => (
           <button key={jenisKelamin} type="button" role="radio" aria-checked={pewaris?.jenisKelamin === jenisKelamin}
@@ -56,11 +59,25 @@ export function LangkahPewaris({ kasus, saatPilih, saatGantiDanKosongkan, saatUb
   );
 }
 
+const KUNCI_DUKA_DILIHAT = 'arif-waris:duka-dilihat';
+
+/** Sapaan satu kali di kartu pertama wizard (CPY-044): bisa ditutup dan tidak muncul lagi. */
+function SapaanDuka() {
+  const [terlihat, setTerlihat] = useState(() => bacaMentah(KUNCI_DUKA_DILIHAT) !== '1');
+  if (!terlihat) return null;
+  return (
+    <p className="caption-isian sapaan-duka">
+      {t('hitung.sapaan_duka')}{' '}
+      <button type="button" className="tautan" onClick={() => { simpanMentah(KUNCI_DUKA_DILIHAT, '1'); setTerlihat(false); }}>{t('umum.tutup')}</button>
+    </p>
+  );
+}
+
 /** Nama almarhum: ditanya di langkah 1 dan diingatkan lagi di awal langkah Keluarga, supaya semua kalimat dan pohon memakai namanya. */
 export function IsianNamaAlmarhum({ nama, saatUbah }: { nama: string; saatUbah: (nama: string) => void }) {
   return (
     <label className="isian isian-nama-almarhum"><span>{t('hitung.nama_almarhum_tanya')} <span className="opsional">{t('hitung.boleh_dikosongkan')}</span></span>
-      <input value={nama} autoComplete="off" onChange={event => saatUbah(event.target.value)} />
+      <input value={nama} maxLength={BATAS_NAMA_HURUF} autoComplete="off" onChange={event => saatUbah(event.target.value)} />
     </label>
   );
 }

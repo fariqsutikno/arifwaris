@@ -24,9 +24,13 @@ test('lengkapiIdentitas: id FAQ kosong diisi slug pertanyaan; yang sudah diisi t
 // teks_edukasi tidak dibuat dari portal (kuncinya dari kode aplikasi).
 const DIBUAT_DI_PORTAL = (jenis: string) => jenis !== 'teks_edukasi';
 
+// Slug adalah kunci tetap (tautan, riwayat): dua cheatsheet ini dibuat saat judulnya masih memakai "&", lalu judulnya
+// dibaca "dan" (commit 6c9bb8fe, CPY-027) tanpa mengganti slug. Slug entri baru tetap dari judul apa adanya.
+const SLUG_DARI_JUDUL_LAMA = new Set(['tabel-furudh-ahli-waris', 'ashl-aul-radd']);
+
 test('slugEntri = slug entri yang sudah ada di data produksi, untuk semua jenis yang dibuat di portal', () => {
   const beda = snapshot.konten
-    .filter(baris => DIBUAT_DI_PORTAL(baris.jenis))
+    .filter(baris => DIBUAT_DI_PORTAL(baris.jenis) && !SLUG_DARI_JUDUL_LAMA.has(baris.slug))
     .flatMap(baris => {
       const isi = bacaIsi(baris.jenis as JenisKonten, baris.isi);
       if (!isi.ok) return [`${baris.slug}: isi tidak sah`];

@@ -59,7 +59,7 @@ function sahamAkhir(hasil: Extract<ReturnType<typeof hitung>, { status: 'OK' }>)
   return { saham, penyebut };
 }
 
-describe('Overlay madzhab — kasus bab 18.2', () => {
+describe('Overlay mazhab — kasus bab 18.2', () => {
   for (const kasus of KASUS_MADZHAB) {
     for (const [ruleset, harapan] of Object.entries(kasus.harapan)) {
       test(`${kasus.id} ${kasus.kode} ${kasus.menguji} [${ruleset}]`, () => {
@@ -136,5 +136,69 @@ describe('Jejak KHILAF_MADZHAB', () => {
 
   test('[SYF] tidak pernah memancarkan KHILAF_MADZHAB', () => {
     for (const kasus of KASUS_MADZHAB) expect(khilaf(kasus.id, 'syafii'), kasus.id).toEqual([]);
+  });
+});
+
+describe('T032 (HSL-008): kakek bersama ibu / ibunya ayah', () => {
+  const penghubung = { statusHidup: 'wafat', penghubung: true } as const;
+
+  test('B04 (suami, ibu, kakek) [HNF]: tetap OK dan ibu 1/3 penuh membawa R07-1', () => {
+    const hasil = hitung(denganRuleset(BAB16_FIXTURES.find(fixture => fixture.id === 'C16-04')!.input, 'hanafi'));
+    expect(hasil.status).toBe('OK');
+    if (hasil.status !== 'OK') return;
+    const langkahIbu = hasil.jejak.find(langkah => langkah.jenis === 'FARDH' && langkah.kelompok === 'IBU');
+    expect(langkahIbu?.refs).toEqual(['R04-4', 'R07-1']);
+  });
+
+  test('kakek + ibunya ayah + anak lk: [SYF]/[HNB] OK, [HNF] TIDAK_DIDUKUNG R04-6 butir 3', () => {
+    const graf = {
+      idPewaris: 'PW',
+      orang: {
+        PW: p('PW', 'L', { statusHidup: 'wafat', idAyah: 'A' }),
+        A: p('A', 'L', { ...penghubung, idAyah: 'K', idIbu: 'N' }),
+        K: p('K', 'L'),
+        N: p('N', 'P'),
+        AL: p('AL', 'L', { idAyah: 'PW' }),
+      },
+      pernikahan: [],
+    };
+    expect(hitung(denganRuleset(input(graf), 'syafii')).status).toBe('OK');
+    expect(hitung(denganRuleset(input(graf), 'hanbali')).status).toBe('OK');
+    expect(hitung(denganRuleset(input(graf), 'hanafi'))).toMatchObject({ status: 'TIDAK_DIDUKUNG', refs: ['R04-6'] });
+  });
+});
+
+// T278: radd [HNB]/[HNF] = [SYF] default (sebanding fardh, kecuali pasangan). Mughni 6/295–296; Mabsuth 29/192–193.
+describe('K09-1 radd [HNB]/[HNF]', () => {
+  const ibu = p('IBU', 'P');
+  const grafAnakPrIbu = {
+    idPewaris: 'PW',
+    orang: { PW: p('PW', 'L', { statusHidup: 'wafat', idIbu: 'IBU' }), IBU: ibu, AP: p('AP', 'P', { idAyah: 'PW' }) },
+    pernikahan: [],
+  };
+  // Contoh Mabsuth 29/193: suami, ibu, anak pr → 16 (suami 4, anak pr 9, ibu 3).
+  const grafSuamiIbuAnakPr = {
+    idPewaris: 'PW',
+    orang: { PW: p('PW', 'P', { statusHidup: 'wafat', idIbu: 'IBU' }), IBU: ibu, SU: p('SU', 'L'), AP: p('AP', 'P', { idIbu: 'PW' }) },
+    pernikahan: [{ idSuami: 'SU', idIstri: 'PW', status: 'utuh' as const }],
+  };
+  for (const [nama, graf, harapan] of [
+    ['anak pr + ibu → 4', grafAnakPrIbu, { AP: 3n, IBU: 1n }],
+    ['suami + ibu + anak pr → 16', grafSuamiIbuAnakPr, { SU: 4n, AP: 9n, IBU: 3n }],
+  ] as const) {
+    for (const ruleset of ['hanbali', 'hanafi'] as const) {
+      test(`${ruleset}: ${nama}, sama dengan [SYF]`, () => {
+        const hasil = hitung(denganRuleset(input(graf), ruleset));
+        if (hasil.status !== 'OK') throw new Error(JSON.stringify(hasil));
+        periksaInvarian(graf, hasil);
+        const syafii = hitung(input(graf));
+        if (syafii.status !== 'OK') throw new Error('syafii');
+        expect(hasil.tabel).toEqual(syafii.tabel);
+        for (const [id, saham] of Object.entries(harapan)) expect(hasil.tabel.baris.find(b => b.anggota.includes(id))!.perOrang[id]!.saham).toBe(saham);
+      });
+    }
+  }
+  test('maliki: radd tetap TIDAK_DIDUKUNG', () => {
+    expect(hitung(denganRuleset(input(grafAnakPrIbu), 'maliki')).status).toBe('TIDAK_DIDUKUNG');
   });
 });

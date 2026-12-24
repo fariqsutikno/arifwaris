@@ -35,6 +35,12 @@ describe('halaman profil pemilik', () => {
     expect(screen.getByText('Masuk untuk menyimpan kemajuanmu dan punya profil.')).toBeTruthy();
   });
 
+  it('menyebut jumlah perubahan yang belum terkirim ke akun (SEC-042)', () => {
+    localStorage.setItem('arif-waris:antrean', JSON.stringify([{ tabel: 'hapus_latihan' }]));
+    render(<HalamanProfil sesi={sesi} repo={repoDengan(rekapKosong())} />);
+    expect(screen.getByText('1 perubahan belum terkirim. Coba lagi saat tersambung.')).toBeTruthy();
+  });
+
   it('belum pernah selesai soal: kepala + kartu "Profilmu masih kosong", tanpa Minggu ini', async () => {
     render(<HalamanProfil sesi={sesi} repo={repoDengan(rekapKosong())} />);
     expect(await screen.findByRole('heading', { name: 'Profilmu masih kosong' })).toBeTruthy();

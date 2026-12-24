@@ -28,3 +28,7 @@ Object.defineProperty(HTMLIFrameElement.prototype, 'contentDocument', {
     return dok;
   },
 });
+// Dialog konfirmasi (tanya) dipasang di luar pohon tes; tutup yang tersisa agar tidak menyembunyikan halaman tes berikutnya.
+import { afterEach } from 'vitest';
+import { bersihkanTanya } from '../konfirmasi';
+afterEach(bersihkanTanya);

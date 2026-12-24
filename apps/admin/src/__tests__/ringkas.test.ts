@@ -79,6 +79,7 @@ test('waktuRelatif', () => {
   expect(waktuRelatif('2026-09-27T11:59:30Z', sekarang)).toBe('baru saja');
   expect(waktuRelatif('2026-09-27T10:00:00Z', sekarang)).toBe('2 jam yang lalu');
   expect(waktuRelatif('2026-09-26T12:00:00Z', sekarang)).toBe('kemarin');
+  expect(waktuRelatif('2025-10-18T12:00:00Z', sekarang)).toBe('18 Okt 2025');
 });
 
 test('indeksSeret: posisi asal & tujuan, null bila tak berpindah', () => {

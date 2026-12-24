@@ -9,7 +9,7 @@ import { rupiah } from './format.js';
 import { jelaskan, type BabPenjelasan } from './narasi.js';
 import { labelPeran, urutanKe, type SebutanOrang } from './people.js';
 import {
-  gabungDan, buatBaris, kalimat, susun, tekankan, teksKamus, type BarisPenjelasan, type Kamus, type Penyusun, type Potongan, type Sisipan,
+  gabungDan, kalimatSelisihPembulatan, buatBaris, kalimat, susun, tekankan, teksKamus, type BarisPenjelasan, type Kamus, type Penyusun, type Potongan, type Sisipan,
 } from './segments.js';
 import { istilahNarasi } from './terms.js';
 
@@ -80,7 +80,7 @@ export function buatSebut(hasil: HasilOk, graf: GrafKeluarga, penyusun: Penyusun
   return id => {
     const label = labelDasar(id);
     const samaDengan = sePeran.get(label) ?? [id];
-    const teks = samaDengan.length > 1 && !graf.orang[id]?.nama ? `${label} ${urutanKe(penyusun, samaDengan.indexOf(id))}` : label;
+    const teks = samaDengan.length > 1 && !graf.orang[id]?.nama ? `${label} ${urutanKe(penyusun, samaDengan.indexOf(id), samaDengan.length)}` : label;
     return { jenis: 'orang', daftarIdOrang: [id], teks };
   };
 }
@@ -174,9 +174,7 @@ export function hasilAkhir(hasil: HasilOk, sebut: (id: IdOrang) => Potongan, pen
       .concat(kalimat`${teksTujuanSisa(penyusun, sisa.tujuan)}.`), ['R09-9']), 'perhatian'));
   }
   if (tampilkanNominal && pembulatan.sisaPembulatan > 0n) {
-    daftarBaris.push(buatBaris(susun(penyusun, 'narasi.umum.selisih_pembulatan', {
-      selisih: rupiah(pembulatan.sisaPembulatan), satuan: rupiah(pembulatan.satuan),
-    })));
+    daftarBaris.push(buatBaris(kalimatSelisihPembulatan(penyusun, pembulatan)));
   }
   return { judul: judulMunasakhat(penyusun, 'judul.hasil_akhir'), daftarBab: [{ judul: judulMunasakhat(penyusun, 'judul.bagian_akhir'), daftarBaris }] };
 }

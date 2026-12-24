@@ -15,11 +15,13 @@ const PANJANG_NAMA_MAKS = 24;
 const HARI_DI_KARTU = 7;
 const MS_HARI = 86_400_000;
 
-export function SapaHP({ sesi }: { sesi: Sesi | null }) {
+/** `tawarkanNama` baru true sesudah pengguna menerima nilai pertama (BRD-024): sebelumnya layar pertama bukan isian nama. */
+export function SapaHP({ sesi, tawarkanNama }: { sesi: Sesi | null; tawarkanNama: boolean }) {
   const [nama, setNama] = useState(() => bacaMentah(KUNCI_NAMA)?.trim() ?? '');
   const [mengubah, setMengubah] = useState(false);
   const namaTampil = nama || sesi?.nama?.trim().split(/\s+/)[0] || '';
-  const sedangMengisi = !namaTampil || mengubah;
+  const sedangMengisi = (!namaTampil && tawarkanNama) || mengubah;
+  const sapaanPertama = !namaTampil && !tawarkanNama;
 
   const simpan = (kejadian: FormEvent<HTMLFormElement>) => {
     kejadian.preventDefault();
@@ -33,11 +35,12 @@ export function SapaHP({ sesi }: { sesi: Sesi | null }) {
   return (
     <div className="sapa-hp">
       <div className="salam-hp">
-        <p className="ahlan">{namaTampil ? t('beranda.ahlan') : t('beranda.ahlan_tamu')}</p>
+        {sapaanPertama ? <p className="ajakan-hp">{t('beranda.sapa_tamu_judul')}</p> : <p className="ahlan">{namaTampil ? t('beranda.ahlan') : t('beranda.ahlan_tamu')}</p>}
         {namaTampil && <button type="button" className="nama-hp" aria-label={t('beranda.siapa_namamu')} onClick={() => setMengubah(true)}>
           <h1>{namaTampil}</h1><Ikon nama="pensil" ukuran={16} />
         </button>}
-        <p className="ajakan-hp">{t('beranda.sapa_ajakan')}</p>
+        {!sapaanPertama && <p className="ajakan-hp">{t('beranda.sapa_ajakan')}</p>}
+        {sapaanPertama && <button type="button" className="pil-hero pil-terang" onClick={() => document.querySelector('.contoh-hidup')?.scrollIntoView({ behavior: 'smooth' })}>{t('beranda.coba_contoh_kasus')}</button>}
         {!namaTampil && <h1 className="sembunyi-visual">{t('beranda.waris_itu_gampang_asal_tahu_urutannya')}</h1>}
       </div>
       {sedangMengisi && (
@@ -54,8 +57,8 @@ export function SapaHP({ sesi }: { sesi: Sesi | null }) {
   );
 }
 
-/** Tracker streak: hanya untuk yang sudah masuk; tamu di HP melihat ajakan masuk (bila akun tersedia), di desktop tidak ada. */
-export function KartuStreak({ sesi, saatMasuk }: { sesi: Sesi | null; saatMasuk?: (() => void) | undefined }) {
+/** Tracker streak: hanya untuk yang sudah masuk; tamu di HP melihat ajakan masuk (bila akun tersedia dan sudah ada kegiatan belajar), di desktop tidak ada. */
+export function KartuStreak({ sesi, saatMasuk, adaKegiatanBelajar }: { sesi: Sesi | null; saatMasuk?: (() => void) | undefined; adaKegiatanBelajar: boolean }) {
   const ringkasan = useRingkasanSaya();
   if (ringkasan) {
     // Hari-hari beruntun berakhir hari ini bila sudah aktif, selain itu kemarin (hari ini masih bisa menyelamatkannya).
@@ -72,6 +75,7 @@ export function KartuStreak({ sesi, saatMasuk }: { sesi: Sesi | null; saatMasuk?
           <div>
             <b className="angka-streak">{ringkasan.streakSekarang > 0 ? t('beranda.streak_hari', { jumlah: angka(String(ringkasan.streakSekarang)) }) : t('beranda.streak_mulai')}</b>
             <span>{ringkasan.streakSekarang === 0 ? t('beranda.streak_belum_mulai') : ringkasan.aktifHariIni ? t('beranda.streak_aman') : t('beranda.streak_belum_aman')}</span>
+            {ringkasan.streakTerpanjang > ringkasan.streakSekarang && <span>{t('beranda.streak_terpanjang', { jumlah: angka(String(ringkasan.streakTerpanjang)) })}</span>}
           </div>
           <span className="xp-streak">{t('beranda.xp_pekan', { xp: angka(String(ringkasan.xpMingguIni)) })}</span>
         </div>
@@ -85,7 +89,8 @@ export function KartuStreak({ sesi, saatMasuk }: { sesi: Sesi | null; saatMasuk?
       </section>
     );
   }
-  if (sesi || !saatMasuk) return null;
+  // Tamu baru diajak mengejar streak hanya sesudah ada kegiatan belajar (BRD-023).
+  if (sesi || !saatMasuk || !adaKegiatanBelajar) return null;
   return (
     <section className="kartu-streak tamu-streak">
       <span className="api-streak redup"><Ikon nama="api" ukuran={30} /></span>

@@ -25,6 +25,7 @@ export function PertanyaanPintu({ nama, nilai, saatPilih, tandai = false }: Prop
         ))}
       </div>
       {tandai && <p className="pesan-galat" id="pintu-galat">{t('hitung.kanvas.pintu_belum_dijawab')}</p>}
+      {nilai === 'tidakTahu' && <p className="catatan-info">{t('hitung.kanvas.pintu_tidak_tahu_ket')}</p>}
       {nilai === 'sudah' && <p className="catatan-info">{t('hitung.kanvas.pintu_sudah_pesan')}</p>}
     </section>
   );

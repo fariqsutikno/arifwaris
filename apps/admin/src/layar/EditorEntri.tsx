@@ -1,5 +1,5 @@
 // Editor entri: memuat entri beserta semua revisinya, menampilkan isi sebagai form per jenis (FormKonten; admin juga
-// punya tab JSON sebagai bagian lanjutan) + PemilihRefs. Keadaan layar (bisa disunting, menunggu review, terkunci
+// punya tab JSON hanya di build pengembangan, KODE_MENTAH_TERSEDIA) + PemilihRefs. Keadaan layar (bisa disunting, menunggu review, terkunci
 // beserta alasannya, atau di Sampah) diputuskan keadaanSunting; di sini hanya ditampilkan sebagai banner dua jalur
 // ("tayang di web" & "perubahan Anda") dan satu tombol utama per peran: penulis "Kirim untuk review", admin
 // "Terbitkan sekarang", dengan "Simpan draf" sebagai tombol kedua dan satu baris keterangan beda keduanya. Suntingan pertama membuat salinan kerja, berikutnya memperbaruinya.
@@ -14,7 +14,7 @@
 // langsung di sini (AksiReview, sama dengan Antrean review).
 import { useEffect, useMemo, useState, type ReactNode } from 'react';
 import { CircleAlert, CircleCheck, CircleDashed, Globe, PencilLine } from 'lucide-react';
-import { bacaIsi, bolehAbaikanRevisi, DAFTAR_KITAB, GLOSARIUM, ID_TUJUAN, JUDUL_BAB, keJson, periksaRefs, type IdTujuan, type IsiKonten, type JenisKonten } from '@waris/content';
+import { bacaIsi, bolehAbaikanRevisi, DAFTAR_KITAB, GLOSARIUM, ID_TUJUAN, JENIS_FIKIH, JUDUL_BAB, keJson, periksaRefs, type IdTujuan, type IsiKonten, type JenisKonten } from '@waris/content';
 import { KUNCI_CONTOH } from '@waris/web/contoh';
 import type { DrafKuisAi, RingkasanRevisi } from '@waris/data';
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
@@ -33,6 +33,7 @@ import { bidangIdentitas, punyaVersiArab } from '../editor/formulir';
 import { kodeBerikutnya, lengkapiIdentitas, slugEntri } from '../editor/identitas';
 import { opsiRujukan } from '../editor/rujukan';
 import { daftarKelengkapan, type ButirKelengkapan } from '../editor/kelengkapan';
+import { KonteksKode } from './EditorBlok';
 import { FormKonten, type OpsiRuntime, type PotonganForm } from './FormKonten';
 import { usePortal } from '../repo';
 import { tulisRute, type Kueri } from '../rute';
@@ -44,6 +45,7 @@ import { AksiReview } from './AksiReview';
 import { Perbandingan } from './Perbandingan';
 import { bidangBanding, daftarPerubahan, type PerubahanBidang } from '../editor/banding';
 import { RiwayatRevisi } from './RiwayatRevisi';
+import { tanya } from '../konfirmasi';
 import { lepasPenjaga, usePenjagaPerubahan } from '../penjaga';
 import { pesanGalat } from '../pesanGalat';
 
@@ -63,11 +65,14 @@ const OPSI_STATIS: OpsiRuntime = {
   kitab: DAFTAR_KITAB.map(({ judul }) => ({ nilai: judul, label: judul })),
   tujuanAmin: [{ nilai: '', label: 'Tanpa tujuan' }, ...ID_TUJUAN.map(id => ({ nilai: id, label: LABEL_TUJUAN[id] }))],
 };
-const PESAN_BUKA_KUNCI = 'Identitas ini dipakai di tautan yang sudah dibagikan dan progres belajar pengguna. Mengubahnya bisa memutus keduanya. Tetap buka kunci?';
+const PESAN_BUKA_KUNCI = 'Identitas ini dipakai di tautan yang sudah dibagikan dan progres belajar pengguna. Mengubahnya bisa memutus keduanya.';
 const ENTRI_BARU: EntriSunting = { revisiTerbitId: null, dihapus: false, dibuang: false, diarsipkan: false, semuaRevisi: [] };
 
 // basis = revisi yang isinya dimuat ke form (revisiBasis). entriId null = entri baru yang belum pernah disimpan.
 interface Muatan { jenis: JenisKonten; slug: string | null; entriId: string | null; entri: EntriSunting; basis: RingkasanRevisi | null }
+
+// Tab JSON memperlihatkan bentuk data mentah (slug, id video, dst): bukan bahasa penulis, jadi hanya untuk pengembang.
+const KODE_MENTAH_TERSEDIA = import.meta.env.DEV;
 
 export function EditorEntri(props: { entriId: string; saatJenisDiketahui?: (jenis: JenisKonten) => void } | { jenis: JenisKonten; awal?: Kueri | undefined }) {
   const { repo, sesi, peran } = usePortal();
@@ -143,7 +148,7 @@ export function EditorEntri(props: { entriId: string; saatJenisDiketahui?: (jeni
     // ponytail: memuat semua entri untuk menemukan jenis/slug satu entri; ganti dengan repo.konten.bacaEntri(entriId) bila jumlah entri besar.
     const semua = await repo.konten.daftarEntri();
     const ringkasan = semua.find(e => e.entriId === entriId);
-    if (!ringkasan) throw new Error(`entri ${entriId} tidak ditemukan`);
+    if (!ringkasan) throw new Error('Entri ini tidak ditemukan. Mungkin sudah dihapus atau alamatnya keliru.');
     const entri: EntriSunting = {
       revisiTerbitId: ringkasan.revisiTerbitId, dihapus: ringkasan.dihapus, dibuang: ringkasan.dibuang, diarsipkan: ringkasan.diarsipkan,
       semuaRevisi: await repo.konten.daftarRevisi(entriId),
@@ -262,15 +267,22 @@ export function EditorEntri(props: { entriId: string; saatJenisDiketahui?: (jeni
   const tarik = (revisiId: string) => jalankan(() => repo.editorial.tarik(revisiId));
   const abaikan = (revisiId: string) => jalankan(() => repo.editorial.abaikan(revisiId));
   const pulihkan = () => jalankan(() => repo.editorial.pulihkanEntri(muatan!.entriId!));
-  function buang(cara: 'langsung' | 'ajukan') {
-    const alasan = window.prompt(cara === 'ajukan'
-      ? 'Ajukan pemindahan ke Sampah? Entri tetap tampil di web sampai reviewer menyetujui.\nAlasan (opsional):'
-      : 'Pindahkan entri ini ke Sampah? Entri tidak tampil di web dan bisa dipulihkan kapan saja.\nAlasan (opsional):', '');
-    if (alasan === null) return;
-    void jalankan(async () => { await repo.editorial.buangEntri(muatan!.entriId!, alasan); });
+  async function buang(cara: 'langsung' | 'ajukan') {
+    const jawaban = await tanya(cara === 'ajukan'
+      ? { judul: 'Ajukan pemindahan ke Sampah?', isi: 'Entri tetap tampil di web sampai reviewer menyetujui.', labelLanjut: 'Ajukan', bahaya: true, alasan: { label: 'Alasan' } }
+      : { judul: 'Pindahkan entri ini ke Sampah?', isi: 'Entri tidak tampil di web dan bisa dipulihkan kapan saja.', labelLanjut: 'Pindahkan ke Sampah', bahaya: true, alasan: { label: 'Alasan' } });
+    if (!jawaban) return;
+    void jalankan(async () => { await repo.editorial.buangEntri(muatan!.entriId!, jawaban.alasan); });
   }
 
-  if (!muatan || !bentuk || !keadaan) return galat ? <Alert variant="destructive" role="alert"><AlertDescription>{galat}</AlertDescription></Alert> : null;
+  if (!muatan || !bentuk || !keadaan) {
+    return galat ? (
+      <div className="grid max-w-md gap-2">
+        <Alert variant="destructive" role="alert"><AlertDescription>{galat}</AlertDescription></Alert>
+        <a className="text-sm text-primary underline-offset-4 hover:underline" href={tulisRute({ layar: 'beranda' })}>Kembali ke Beranda</a>
+      </div>
+    ) : null;
+  }
   const sekarang = new Date();
   const relatif = (iso: string) => waktuRelatif(iso, sekarang);
   const terakhir = muatan.entri.semuaRevisi.at(-1) ?? null;
@@ -283,6 +295,7 @@ export function EditorEntri(props: { entriId: string; saatJenisDiketahui?: (jeni
   const bolehKirim = !sibuk && (kotor || !!salinanKerjaId || !muatan.entriId);
   const cara = muatan.entriId && keadaan.jenis !== 'sampah' ? caraBuang(muatan.entri, { peran, userId: sesi.userId, namaDari }) : null;
   const adaArab = punyaVersiArab(muatan.jenis);
+  const adaJson = peran === 'admin' && KODE_MENTAH_TERSEDIA;
   const judul = muatan.slug ? judulEntri({ slug: muatan.slug, revisiTerakhir: muatan.basis }) : `${LABEL_ISI[muatan.jenis]} baru`;
   const revisiTayang = muatan.entri.semuaRevisi.find(r => r.id === muatan.entri.revisiTerbitId) ?? null;
   const dikembalikan = keadaan.jenis === 'sunting' && !salinanKerjaId && terakhir?.status === 'dikembalikan' && !terakhir.hapus && !terakhir.diabaikan ? terakhir : null;
@@ -320,7 +333,7 @@ export function EditorEntri(props: { entriId: string; saatJenisDiketahui?: (jeni
           <AlertDescription>{dikembalikan.catatanReview} · Perbaiki di bawah lalu kirim lagi.
             {bolehBuangPerubahan ? (
               <span className="mt-2 flex flex-wrap items-center gap-2">
-                <Button variant="outline" size="sm" disabled={sibuk} onClick={() => void abaikan(dikembalikan.id)}>Buang perubahan ini</Button>
+                <Button variant="link" size="sm" disabled={sibuk} onClick={() => void abaikan(dikembalikan.id)}>Buang perubahan ini</Button>
                 <span className="text-muted-foreground">Kembali ke versi tayang tanpa menyunting.</span>
               </span>
             ) : null}
@@ -347,13 +360,13 @@ export function EditorEntri(props: { entriId: string; saatJenisDiketahui?: (jeni
         <div className={pratinjau ? 'grid gap-4' : 'contents'}>
         <Card>
           <CardContent>
-            {adaArab || peran === 'admin' || muatan.entriId ? (
+            {adaArab || adaJson || muatan.entriId ? (
               <Tabs value={tab} onValueChange={gantiTab}>
                 <TabsList>
                   <TabsTrigger value="form">Bahasa Indonesia</TabsTrigger>
                   {adaArab ? <TabsTrigger value="arab">Bahasa Arab</TabsTrigger> : null}
                   {muatan.entriId ? <TabsTrigger value="riwayat">Riwayat</TabsTrigger> : null}
-                  {peran === 'admin' ? <TabsTrigger value="json">Kode mentah</TabsTrigger> : null}
+                  {adaJson ? <TabsTrigger value="json">Kode mentah</TabsTrigger> : null}
                 </TabsList>
                 <TabsContent value="form" className="grid gap-3 pt-2">{isiUtama}</TabsContent>
                 {adaArab ? <TabsContent value="arab" className="pt-2">{formKonten('arab')}</TabsContent> : null}
@@ -385,7 +398,8 @@ export function EditorEntri(props: { entriId: string; saatJenisDiketahui?: (jeni
             {tab === 'json'
               ? <p className="text-sm text-muted-foreground">Selama di tab Kode mentah, info entri diubah lewat kode.</p>
               : formKonten('samping')}
-            <PemilihRefs nilai={refs} saatUbah={setRefs} bacaSaja={!bisaSunting} />
+            {/* Jenis tanpa klaim fikih (modul, kitab, cheatsheet, ...) tak butuh dalil; tetap tampil bila sudah terlanjur berisi (ADM-032). */}
+            {JENIS_FIKIH.includes(muatan.jenis) || refs.length > 0 ? <PemilihRefs nilai={refs} saatUbah={setRefs} bacaSaja={!bisaSunting} /> : null}
           </CardContent>
         </Card>
         </div>
@@ -396,14 +410,15 @@ export function EditorEntri(props: { entriId: string; saatJenisDiketahui?: (jeni
           </div>
         ) : null}
       </div>
-      <div className="flex flex-wrap gap-2">
+      {/* Lengket di dasar layar: materi panjang tak perlu digulir jauh untuk menyimpan (ADM-021). */}
+      <div className="sticky bottom-0 z-10 -mx-1 flex flex-wrap gap-2 border-t bg-background/95 px-1 py-2 backdrop-blur">
         {ajuanSaya ? <Button disabled={sibuk || !kotor} onClick={() => void simpanDulu()}>Simpan perubahan ajuan</Button> : null}
         {bisaSunting && !ajuanSaya && terbitLangsung ? <Button disabled={!bolehKirim} onClick={() => mintaKonfirmasi('terbitkan')}>Terbitkan sekarang</Button> : null}
         {bisaSunting && !ajuanSaya && !terbitLangsung ? <Button disabled={!bolehKirim} onClick={() => mintaKonfirmasi('kirim')}>Kirim untuk review</Button> : null}
-        {bisaSunting && !ajuanSaya ? <Button variant="outline" disabled={sibuk || (!kotor && !!muatan.entriId)} onClick={() => void simpanDulu()}>Simpan draf</Button> : null}
+        {bisaSunting && !ajuanSaya ? <Button variant="link" disabled={sibuk || (!kotor && !!muatan.entriId)} onClick={() => void simpanDulu()}>Simpan draf</Button> : null}
         {kotor ? <Button variant="link" disabled={sibuk} onClick={batalkanPerubahan}>Batalkan perubahan</Button> : null}
         {keadaan.jenis === 'menungguReview' && keadaan.bolehTarik ? (
-          <Button variant="outline" disabled={sibuk} onClick={() => void tarik(keadaan.revisi.id)}>
+          <Button variant="link" disabled={sibuk} onClick={() => void tarik(keadaan.revisi.id)}>
             {keadaan.revisi.hapus ? 'Batalkan pengajuan' : 'Tarik kembali'}
           </Button>
         ) : null}
@@ -463,11 +478,13 @@ export function EditorEntri(props: { entriId: string; saatJenisDiketahui?: (jeni
   );
 
   /** Isi versi lama → salinan kerja (dibuat atau diganti); versi tayang tidak berubah sampai diterbitkan lagi. */
-  function pakaiSebagaiDraf(revisi: RingkasanRevisi) {
-    const pesan = salinanKerjaId || kotor
-      ? 'Draf Anda yang belum dikirim akan diganti isi versi ini. Lanjutkan?'
-      : 'Buat draf baru dari isi versi ini? Versi yang tayang di web tidak berubah sampai draf diterbitkan.';
-    if (!window.confirm(pesan)) return;
+  async function pakaiSebagaiDraf(revisi: RingkasanRevisi) {
+    const menimpa = salinanKerjaId || kotor;
+    if (!await tanya({
+      judul: menimpa ? 'Ganti draf Anda dengan isi versi ini?' : 'Buat draf baru dari isi versi ini?',
+      isi: menimpa ? 'Draf Anda yang belum dikirim akan diganti.' : 'Versi yang tayang di web tidak berubah sampai draf diterbitkan.',
+      labelLanjut: menimpa ? 'Ganti draf' : 'Buat draf', bahaya: !!menimpa,
+    })) return;
     void jalankan(async () => {
       const isi = bacaIsi(muatan!.jenis, revisi.isi);
       if (!isi.ok) throw new Error(`Isi versi ini tidak bisa dibaca: ${isi.galat}`);
@@ -478,8 +495,9 @@ export function EditorEntri(props: { entriId: string; saatJenisDiketahui?: (jeni
   }
 
   /** Draf AI menggantikan pertanyaan, pilihan, dan pembahasan di form (belum disimpan); dalilnya ditambahkan ke rujukan. */
-  function terapkanDrafAi(draf: DrafKuisAi, bab: number) {
-    if (String(bentuk!.nilai.pertanyaan ?? '').trim() && !window.confirm('Pertanyaan, pilihan, dan pembahasan di form akan diganti draf AI. Lanjutkan?')) return;
+  async function terapkanDrafAi(draf: DrafKuisAi, bab: number) {
+    if (String(bentuk!.nilai.pertanyaan ?? '').trim()
+      && !await tanya({ judul: 'Ganti isi form dengan draf AI?', isi: 'Pertanyaan, pilihan, dan pembahasan di form akan diganti.', labelLanjut: 'Ganti', bahaya: true })) return;
     setBentuk({
       ...bentuk!,
       dasar: { ...bentuk!.dasar, dibantuAi: true },
@@ -519,11 +537,13 @@ export function EditorEntri(props: { entriId: string; saatJenisDiketahui?: (jeni
   }
 
   function formKonten(bagian: PotonganForm) {
-    const bukaKunciIdentitas = peran === 'admin' ? () => { if (window.confirm(PESAN_BUKA_KUNCI)) setBukaKunci(true); } : undefined;
+    const bukaKunciIdentitas = peran === 'admin' ? async () => { if (await tanya({ judul: 'Buka kunci identitas?', isi: PESAN_BUKA_KUNCI, labelLanjut: 'Buka kunci', bahaya: true })) setBukaKunci(true); } : undefined;
     return (
-      <FormKonten jenis={muatan!.jenis} form={bentuk!} saatUbah={setBentuk} bacaSaja={!bisaSunting} galatBidang={galatBidang} opsi={opsi}
-        bagian={bagian} identitasTerkunci={!!muatan!.entri.revisiTerbitId && !bukaKunci} saatBukaKunci={bukaKunciIdentitas}
-        saatSelesaiIsi={jalur => setDisentuh(lama => (lama.has(jalur) ? lama : new Set(lama).add(jalur)))} />
+      <KonteksKode.Provider value={peran === 'admin'}>
+        <FormKonten jenis={muatan!.jenis} form={bentuk!} saatUbah={setBentuk} bacaSaja={!bisaSunting} galatBidang={galatBidang} opsi={opsi}
+          bagian={bagian} identitasTerkunci={!!muatan!.entri.revisiTerbitId && !bukaKunci} saatBukaKunci={bukaKunciIdentitas}
+          saatSelesaiIsi={jalur => setDisentuh(lama => (lama.has(jalur) ? lama : new Set(lama).add(jalur)))} />
+      </KonteksKode.Provider>
     );
   }
 
@@ -534,8 +554,8 @@ export function EditorEntri(props: { entriId: string; saatJenisDiketahui?: (jeni
     return daftarKelengkapan(muatan!.jenis, bentuk!, semuaGalatBidang, rujukanWajib ? refs.length === 0 : null);
   }
 
-  function batalkanPerubahan() {
-    if (!window.confirm('Buang semua perubahan yang belum disimpan dan kembali ke versi tersimpan terakhir?')) return;
+  async function batalkanPerubahan() {
+    if (!await tanya({ judul: 'Buang semua perubahan?', isi: 'Perubahan yang belum disimpan dibuang dan isi kembali ke versi tersimpan terakhir.', labelLanjut: 'Buang perubahan', bahaya: true })) return;
     setBentuk(bentukAwal);
     setRefs(refsAwal);
     setTeksJson(teksJsonAwal);
@@ -687,14 +707,19 @@ async function muatOpsi(repo: ReturnType<typeof usePortal>['repo']): Promise<Ops
 /** Tautan teks (aksi sekunder) untuk menyalin JSON entri ke papan klip. */
 function TautanSalin({ teks }: { teks: string }) {
   const [tersalin, setTersalin] = useState(false);
+  const [gagal, setGagal] = useState(false);
   const salin = async () => {
-    await navigator.clipboard.writeText(teks);
-    setTersalin(true);
-    setTimeout(() => setTersalin(false), 2000);
+    try {
+      await navigator.clipboard.writeText(teks);
+      setTersalin(true);
+      setTimeout(() => setTersalin(false), 2000);
+    } catch {
+      setGagal(true);
+    }
   };
   return (
     <button type="button" className="shrink-0 text-xs text-primary underline-offset-4 hover:underline" onClick={() => void salin()}>
-      {tersalin ? 'Tersalin' : 'Salin JSON'}
+      {tersalin ? 'Tersalin' : gagal ? 'Tidak bisa menyalin; blok teksnya lalu salin manual' : 'Salin JSON'}
     </button>
   );
 }

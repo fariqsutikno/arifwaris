@@ -9,6 +9,8 @@ import { t } from '../terjemah';
 const ZOOM_MIN = 0.3;
 const ZOOM_MAKS = 2.5;
 const LANGKAH_ZOOM = 1.25;
+/** Di bawah ini teks simpul (14-16 px) jatuh di bawah ±11 px; pohon lebih lebar dari panel digeser, bukan diperkecil lagi (HSL-021). */
+const SKALA_TERBACA = 0.75;
 
 export function PanelPohon({ pohon, legenda, saatLayarPenuh, saatPutar }: { pohon: ReactNode; legenda: ReactNode; saatLayarPenuh: () => void; saatPutar?: (() => void) | undefined }) {
   const [zoom, setZoom] = useState<number | null>(null);
@@ -47,7 +49,7 @@ function useUkuranPas() {
       const lebar = badan.offsetWidth;
       const tinggi = badan.offsetHeight;
       if (!lebar || !tinggi) return;
-      const pas = Math.min(1, kotak.clientWidth / lebar);
+      const pas = Math.min(1, Math.max(SKALA_TERBACA, kotak.clientWidth / lebar));
       setUkuran(lama => (lama.lebar === lebar && lama.tinggi === tinggi && lama.pas === pas ? lama : { lebar, tinggi, pas }));
     };
     ukur();

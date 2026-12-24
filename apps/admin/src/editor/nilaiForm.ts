@@ -3,7 +3,7 @@
 // angka dari teks, kosong → hapus/null). Isi asal dipakai sebagai dasar supaya field tanpa bidang (mis. urutan materi)
 // tidak hilang. Hasil akhir SELALU lewat bacaIsi (Zod); galat dikembalikan per jalur bidang, tidak dilempar.
 import {
-  adalahKasusLama, bacaBlok, bacaIsi, bacaPotongan, DAFTAR_AYAT, keJson, tulisBlok, tulisPotongan,
+  adalahKasusLama, bacaBlok, bacaIsi, bacaPotongan, DAFTAR_AYAT, posisiSyahid, keJson, tulisBlok, tulisPotongan,
   type BarisAhwal, type Blok, type ContohKasus, type IsiKonten, type JenisKonten, type Potongan,
 } from '@waris/content';
 import { FORM_KONTEN, ISI_AWAL, type Bidang } from './formulir';
@@ -95,14 +95,14 @@ export function dariNilaiForm<J extends JenisKonten>(jenis: J, slug: string, for
   return { ok: false, ...petakanGalat(jenis, sah.galat), mentah };
 }
 
-/** Potongan ayat harus persis ada di teks ayat rujukan (aturan yang sama dengan periksaKonsistensi saat build). */
+/** Potongan ayat harus ada di teks ayat rujukan; pencocok posisiSyahid sama dengan periksaKonsistensi saat build (mengabaikan beda harakat/rasm). */
 function periksaPotonganAyat({ surah, ayat, syahid }: IsiKonten['syahid']): Record<string, string> {
   const teks = DAFTAR_AYAT.find(a => a.surah === surah && a.ayat === ayat)?.teks;
   if (teks === undefined) {
     const tersedia = DAFTAR_AYAT.map(a => `${a.surah} ${a.ayat}`).join(', ');
     return { ayat: `Teks ${surah} ayat ${ayat} belum ada di daftar ayat rujukan. Yang tersedia: ${tersedia}.` };
   }
-  return teks.includes(syahid) ? {} : { syahid: `Potongan ini tidak ditemukan persis di teks ${surah} ayat ${ayat}. Salin langsung dari teks ayatnya, termasuk harakat.` };
+  return posisiSyahid(teks, syahid) ? {} : { syahid: `Potongan ini tidak ditemukan persis di teks ${surah} ayat ${ayat}. Salin langsung dari teks ayatnya.` };
 }
 
 /** Galat bacaIsi ("jalur: pesan; ...") → galat per bidang (awalan jalur terpanjang) + sisanya di galat umum. */

@@ -14,14 +14,20 @@ export function gantiJenisKelaminPewaris(kasus: Kasus, jenisKelamin: 'L' | 'P'):
   return {
     ...baru, tirkah: kasus.tirkah, satuanPembulatan: kasus.satuanPembulatan,
     ...(kasus.rincianHarta ? { rincianHarta: kasus.rincianHarta } : {}),
+    ...(kasus.hamilDijawab ? { hamilDijawab: [] } : {}),
+    ...(kasus.hartaDilewati ? { hartaDilewati: true as const } : {}),
     ...(kasus.pintu ? { pintu: kasus.pintu } : {}),
     ...(tahunWafat ? { waktu: { [idPewaris]: { wafat: tahunWafat } } } : {}),
     graf: { ...baru.graf, orang: { [idPewaris]: pewaris } },
   };
 }
 
+/** Batas isian nama orang; nama lebih panjang merusak tata letak dan tidak pernah berguna [LAB-018]. */
+export const BATAS_NAMA_HURUF = 60;
+
 export function ubahNamaPewaris(kasus: Kasus, nama: string): Kasus {
   const { nama: _lama, ...tanpaNama } = kasus.graf.orang[kasus.graf.idPewaris]!;
-  const pewaris = nama ? { ...tanpaNama, nama } : tanpaNama;
+  // Nama hanya spasi sama dengan tanpa nama; spasi di ujung dibiarkan supaya orang bisa mengetik "Ahmad Fulan".
+  const pewaris = nama.trim() ? { ...tanpaNama, nama: nama.slice(0, BATAS_NAMA_HURUF) } : tanpaNama;
   return { ...kasus, graf: { ...kasus.graf, orang: { ...kasus.graf.orang, [kasus.graf.idPewaris]: pewaris } } };
 }

@@ -85,22 +85,43 @@ export function hapusAhliWaris(graf: GrafKeluarga, idOrang: IdOrang): GrafKeluar
   const adaKeturunan = Object.values(graf.orang).some(orang => orang.idAyah === idOrang || orang.idIbu === idOrang);
   if (adaKeturunan) return ubahOrang(graf, idOrang, { penghubung: true, statusHidup: 'wafat' });
   const { [idOrang]: _dihapus, ...orangSisa } = graf.orang;
-  return {
+  return bersihkanPenghubungYatim({
     ...graf,
     orang: orangSisa,
     pernikahan: graf.pernikahan.filter(nikah => nikah.idSuami !== idOrang && nikah.idIstri !== idOrang),
-  };
+  });
+}
+
+/** Penghubung dibuat otomatis (mis. orang tua yang dibutuhkan saudara). Bila tak ada lagi yang memakainya selain pewaris, ia ikut hilang,
+ *  supaya menghapus saudara tidak meninggalkan "Ayah dan Ibu sudah wafat" yang tak pernah dijawab pengguna. */
+function bersihkanPenghubungYatim(graf: GrafKeluarga): GrafKeluarga {
+  const yatim = Object.values(graf.orang).filter(orang => orang.penghubung && !orang.idAyah && !orang.idIbu
+    && Object.values(graf.orang).every(lain => (lain.idAyah !== orang.id && lain.idIbu !== orang.id) || lain.id === graf.idPewaris));
+  if (yatim.length === 0) return graf;
+  const hilang = new Set(yatim.map(orang => orang.id));
+  const orang = Object.fromEntries(Object.entries(graf.orang).filter(([id]) => !hilang.has(id)).map(([id, lain]) => {
+    const { idAyah, idIbu, ...inti } = lain;
+    return [id, { ...inti, ...(idAyah && !hilang.has(idAyah) ? { idAyah } : {}), ...(idIbu && !hilang.has(idIbu) ? { idIbu } : {}) }];
+  }));
+  const pernikahan = graf.pernikahan.filter(nikah => !hilang.has(nikah.idSuami) && !hilang.has(nikah.idIstri));
+  return bersihkanPenghubungYatim({ ...graf, orang, pernikahan });
 }
 
 // ─── Membangun orang per jenis ────────────────────────────────────────────────
 
 export type Hasil = { graf: GrafKeluarga; idOrang: IdOrang };
 
-/** Nama opsional seseorang; string kosong menghapus nama. */
+/** Karakter kontrol dan penimpa arah tulis (U+202A-202E, U+2066-2069): tak terlihat, bisa menipu tampilan nama [LAB-096]. */
+const KARAKTER_TAK_TERLIHAT = /[\u0000-\u001F\u007F-\u009F\u200E\u200F\u202A-\u202E\u2066-\u2069]/g;
+
+/**
+ * Nama opsional seseorang; string kosong atau hanya spasi menghapus nama. Spasi di ujung dibiarkan supaya orang bisa mengetik
+ * "Ahmad Fulan" (nilai kotak isian kembali dari sini, jadi spasi yang dipangkas hilang sebelum huruf berikutnya).
+ */
 export function ubahNama(graf: GrafKeluarga, idOrang: IdOrang, nama: string): GrafKeluarga {
   const { nama: _lama, ...tanpaNama } = graf.orang[idOrang]!;
-  const namaBersih = nama.trim();
-  return { ...graf, orang: { ...graf.orang, [idOrang]: namaBersih ? { ...tanpaNama, nama: namaBersih } : tanpaNama } };
+  const namaBersih = nama.replace(KARAKTER_TAK_TERLIHAT, '');
+  return { ...graf, orang: { ...graf.orang, [idOrang]: namaBersih.trim() ? { ...tanpaNama, nama: namaBersih } : tanpaNama } };
 }
 
 /** `sebagaiPenghubung`: dipakai saat jenis ini hanya dibutuhkan sebagai induk/orang tua. */

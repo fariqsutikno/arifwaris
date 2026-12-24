@@ -6,6 +6,7 @@ import { useEffect, useState } from 'react';
 import { type Peran } from '@waris/content';
 import type { PeranPengguna } from '@waris/data';
 import { usePortal } from '../repo';
+import { tanya } from '../konfirmasi';
 import { pesanGalat } from '../pesanGalat';
 import { Alert, AlertDescription } from '@/components/ui/alert';
 import { Button } from '@/components/ui/button';
@@ -67,11 +68,18 @@ export function KelolaPeran() {
 
   async function ubahPeran(baris: PeranPengguna, peran: Peran) {
     if (peran === baris.peran) return;
+    // Naik atau turun dari Admin mengubah siapa yang boleh mengatur peran; salah pilih tak boleh langsung tersimpan (ADM-004).
+    if ((peran === 'admin' || baris.peran === 'admin')
+      && !await tanya({
+        judul: `Ubah ${baris.email} dari ${LABEL_PERAN[baris.peran]} menjadi ${LABEL_PERAN[peran]}?`,
+        isi: peran === 'admin' ? 'Admin boleh mengatur semua peran.' : 'Akun ini kehilangan hak mengatur peran.',
+        labelLanjut: 'Ubah peran', bahaya: peran !== 'admin',
+      })) return;
     await atur(baris.email, peran, `${baris.email} sekarang ${LABEL_PERAN[peran]}.`);
   }
 
   async function cabut(baris: PeranPengguna) {
-    if (!window.confirm(`Cabut peran ${baris.email}? Akun ini tidak bisa lagi membuka portal.`)) return;
+    if (!await tanya({ judul: `Cabut peran ${baris.email}?`, isi: 'Akun ini tidak bisa lagi membuka portal.', labelLanjut: 'Cabut peran', bahaya: true })) return;
     await atur(baris.email, null, `Peran ${baris.email} dicabut.`);
   }
 
@@ -121,7 +129,7 @@ export function KelolaPeran() {
                       </NativeSelect>
                     </TableCell>
                     <TableCell className="text-right">
-                      <Button variant="outline" size="sm" onClick={() => void cabut(baris)} disabled={sibuk || diriSendiri}
+                      <Button variant="link" size="sm" onClick={() => void cabut(baris)} disabled={sibuk || diriSendiri}
                         title={diriSendiri ? ALASAN_DIRI_SENDIRI : undefined}>Cabut</Button>
                     </TableCell>
                   </TableRow>

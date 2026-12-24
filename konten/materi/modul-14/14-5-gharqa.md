@@ -3,8 +3,8 @@ slug: 14-5-gharqa
 modul: 14
 urutan: 5
 judul: Wafat bersamaan atau urutannya samar
-tujuan: Setelah pelajaran ini kamu bisa menentukan keputusan pembagian dan batas penerapannya pada kasus yang dibahas.
-durasi: 10
+tujuan: Setelah pelajaran ini kamu bisa menentukan apakah orang yang wafat berdekatan saling mewarisi.
+durasi: 6
 tahap: lanjutan
 prasyarat: 14-4-khuntsa-pola
 singgung: 14-6-gharqa-hanbali
@@ -12,9 +12,9 @@ singgung: 14-6-gharqa-hanbali
 
 ```alur
 tahap: lanjutan
-tanya: Apa yang perlu dipastikan sebelum bagian pada kasus ini dapat diserahkan?
+tanya: Apa yang diketahui tentang urutan wafat mereka?
 bekal: urutan keputusan dan hasil pelajaran [[>14-4-khuntsa-pola]]
-hasil: keputusan mengenai penerima, bagian yang pasti, dan hal yang perlu diselesaikan lebih dahulu
+hasil: keputusan saling mewarisi, tidak, atau ditahan
 ```
 
 ```peta
@@ -25,7 +25,7 @@ Gharqa | waktu wafat samar
     Terakhir terlupakan
     Pasti berurutan, tidak tahu siapa
     Tidak diketahui sama sekali
-  Warisan terpisah menurut Syafi’i -> #3
+  Warisan terpisah menurut Syafi'i -> #3
   Sengketa tentang urutan -> #4
 ```
 
@@ -46,44 +46,35 @@ jawab: Belum tentu. Yang menentukan adalah bukti urutan wafatnya, bukan tempat k
 |---|---|
 | Pasti serentak | Tidak saling mewarisi |
 | Pasti siapa terakhir | Yang terakhir mewarisi yang lebih dahulu |
-| Siapa terakhir semula diketahui, lalu terlupakan | Menurut Syafi’i ditahan sampai jelas atau berdamai |
-| Pasti berurutan, tidak tahu siapa | Menurut Syafi’i tidak saling mewarisi |
-| Tidak diketahui sama sekali | Menurut Syafi’i tidak saling mewarisi |
+| Siapa terakhir semula diketahui, lalu terlupakan | Menurut Syafi'i ditahan sampai jelas atau berdamai |
+| Pasti berurutan, tidak tahu siapa | Menurut Syafi'i tidak saling mewarisi |
+| Tidak diketahui sama sekali | Menurut Syafi'i tidak saling mewarisi |
 
-Keadaan kedua memakai munasakhat biasa. Jangan memasukkannya ke kelompok tidak saling mewarisi hanya karena kedua orang wafat dalam musibah yang sama.
-
-```dasar
-Ketentuan bagian ini mengikuti posisi Syafi’i dan rincian kaidah pada sumber pembahasan ini.
-rujukan: R13-10
-```
+Keadaan kedua memakai [[munasakhat|munasakhat]] biasa. Jangan memasukkannya ke kelompok tidak saling mewarisi hanya karena kedua orang wafat dalam musibah yang sama.
 
 ```soal
 kode: K-14.5-3
 tingkat: menengah
-tanya: Dua kerabat pasti wafat berurutan, tetapi tidak diketahui siapa yang lebih dahulu. Apa akibatnya menurut Syafi’i?
+tanya: Dua kerabat pasti wafat berurutan, tetapi tidak diketahui siapa yang lebih dahulu. Apa akibatnya menurut Syafi'i?
 - Ditahan sampai jelas atau berdamai | Belum tepat. Penahanan itu untuk keadaan "siapa terakhir pernah diketahui lalu terlupakan" ([[#2]]).
-* Tidak saling mewarisi | Tepat. Harta masing-masing dibagi kepada ahli warisnya yang hidup.
 - Memakai munasakhat biasa | Belum tepat. Munasakhat biasa untuk keadaan urutan yang pasti ([[#2]]).
-pembahasan: Pasti berurutan tetapi tidak diketahui siapa yang terakhir menurut Syafi’i tidak saling mewarisi.
+- Saling mewarisi dari harta asli masing-masing, seperti metode Hanbali | Belum tepat. Itu cara tilad-tharif Hanbali; menurut Syafi'i keduanya tidak saling mewarisi.
+* Tidak saling mewarisi | Tepat. Harta masing-masing dibagi kepada ahli warisnya yang hidup.
+pembahasan: Pasti berurutan tetapi tidak diketahui siapa yang terakhir menurut Syafi'i tidak saling mewarisi.
 rujukan: R13-10
 ```
 
 ```matriks
 kolom: Urutan tidak pernah diketahui | Urutan pernah diketahui lalu terlupakan
-Tindakan menurut Syafi’i | Tidak saling mewarisi, harta masing-masing dibagi terpisah | Ditahan sampai diingat atau para ahli waris berdamai
+Tindakan menurut Syafi'i | Tidak saling mewarisi, harta masing-masing dibagi terpisah | Ditahan sampai diingat atau para ahli waris berdamai
 Kekeliruan umum | Mencampur harta menjadi satu harta keluarga | Langsung membagi terpisah seperti keadaan yang tidak pernah diketahui
 ```
 
-## Warisan terpisah menurut Syafii
+## Warisan terpisah menurut Syafi'i
 
 Pada keadaan yang tidak saling mewarisi, setiap harta dibagi kepada ahli warisnya yang hidup tanpa memasukkan rekan yang wafat. Harta asli masing-masing tetap dibedakan; tidak dicampur menjadi satu harta keluarga.
 
 Keadaan siapa terakhir pernah diketahui lalu terlupakan mempunyai penahanan khusus sampai diingat atau para ahli waris berdamai. Karena itu, rumusan “semua urutan tidak diketahui langsung dibagi terpisah” terlalu luas. Periksa asal ketidakjelasannya sebelum menentukan tindakan.
-
-```dasar
-Ketentuan bagian ini mengikuti posisi Syafi’i dan rincian kaidah pada sumber pembahasan ini.
-rujukan: R13-10
-```
 
 ```cara-berpikir
 judul: Urutan memeriksa wafat samar
@@ -103,12 +94,7 @@ jawab: Karena urutannya pasti. Anak mewarisi ayah, lalu bagiannya masuk harta an
 
 Apabila pihak masing-masing mengklaim pewarisnya wafat belakangan, penetapan memerlukan bukti. Tanpa bukti atau ketika bukti bertentangan, sumber menyebut sumpah timbal balik, lalu tidak saling mewarisi. Ini penyelesaian sengketa, bukan pilihan angka di tabel.
 
-Hanbali mempunyai metode tilad–tharif untuk keadaan samar tertentu tanpa sengketa. Pembahasan [[>14-6-gharqa-hanbali]] menjelaskan metode itu dengan label madzhab yang tegas, agar tidak dianggap sebagai cara Syafi’i.
-
-```dasar
-Ketentuan bagian ini mengikuti posisi Syafi’i dan rincian kaidah pada sumber pembahasan ini.
-rujukan: R13-10
-```
+Hanbali mempunyai metode [[tilad|tilad]]–[[tharif|tharif]] untuk keadaan samar tertentu tanpa sengketa. Pembahasan [[>14-6-gharqa-hanbali]] menjelaskan metode itu dengan label mazhab yang tegas, agar tidak dianggap sebagai cara Syafi'i.
 
 ```video
 menyusul: Video 5 menit bernarasi: garis waktu dua orang wafat dalam satu musibah dengan lima kemungkinan urutan, dan panah warisan yang muncul atau padam di tiap keadaan.
@@ -119,7 +105,7 @@ menyusul: Video 5 menit bernarasi: garis waktu dua orang wafat dalam satu musiba
 Buka contoh berikut untuk mengikuti penerapan kaidah pada satu susunan keluarga. Periksa hubungan setiap penerima dan tahap yang menentukan haknya sebelum membandingkan angka akhir. Contoh ini merupakan latihan penerapan, bukan penetapan fakta bagi keluarga pembaca.
 
 ```kasus-berkas
-judul: Contoh penerapan Syafi’i
+judul: Contoh penerapan Syafi'i
 berkas: 14-gharqa-g1-syafii.waris.json
 harapan: lihat berkas
 ```
@@ -129,22 +115,22 @@ harapan: lihat berkas
 ```soal
 kode: K-14.5-1
 tingkat: dasar
-tanya: Jika pasti anak wafat sesudah ayah?
-* Anak mewarisi ayah, lalu bagiannya masuk harta anak | Tepat. Perhatikan syarat dan akibatnya pada penjelasan pelajaran ini.
+tanya: Jika dipastikan anak wafat sesudah ayah, bagaimana harta ayah mengalir?
 - Keduanya tidak saling mewarisi | Belum tepat. Urutan sudah pasti, sehingga memakai munasakhat. Lihat [[#2]].
 - Ayah mewarisi anak | Belum tepat. Yang lebih dahulu wafat tidak mewarisi yang belakangan. Lihat [[#3]].
-pembahasan: Anak mewarisi ayah, lalu bagiannya masuk harta anak. Keputusan mengikuti hubungan, keadaan, dan ketentuan yang telah dibedakan di atas.
+* Anak mewarisi ayah, lalu bagiannya masuk harta anak | Tepat. Yang wafat belakangan mewarisi yang lebih dahulu.
+pembahasan: Karena urutannya pasti, anak mewarisi ayah seperti munasakhat biasa, lalu bagiannya dibagi kepada ahli waris anak.
 rujukan: R13-10
 ```
 
 ```soal
 kode: K-14.5-2
 tingkat: dasar
-tanya: Siapa terakhir diketahui lalu terlupakan menurut Syafi’i?
-* Ditahan sampai jelas atau berdamai | Tepat. Perhatikan syarat dan akibatnya pada penjelasan pelajaran ini.
-- Langsung pakai tilad–tharif | Belum tepat. Itu metode Hanbali untuk keadaan yang dibahas terpisah. Lihat [[#2]].
+tanya: Menurut Syafi'i, apa yang dilakukan bila pernah diketahui siapa yang wafat lebih dulu, tetapi kemudian terlupakan?
 - Dianggap pasti serentak | Belum tepat. Lupa urutan bukan bukti wafat serentak. Lihat [[#3]].
-pembahasan: Ditahan sampai jelas atau berdamai. Keputusan mengikuti hubungan, keadaan, dan ketentuan yang telah dibedakan di atas.
+- Langsung pakai tilad–tharif | Belum tepat. Itu metode Hanbali untuk keadaan yang dibahas terpisah. Lihat [[#2]].
+* Ditahan sampai jelas atau berdamai | Tepat. Urutan itu masih mungkin diingat lagi.
+pembahasan: Menurut Syafi'i, bila siapa yang terakhir pernah diketahui lalu terlupakan, bagiannya ditahan sampai diingat atau para ahli waris berdamai.
 rujukan: R13-10
 ```
 
@@ -152,18 +138,19 @@ rujukan: R13-10
 kode: K-14.5-4
 tingkat: sulit
 tanya: Seseorang berkata, "Kalau urutan wafat tidak diketahui, langsung saja bagi terpisah." Bagaimana kamu menilainya?
-- Benar, tidak ada bedanya apa pun asal ketidakjelasannya | Belum tepat. Asal ketidakjelasan menentukan tindakan ([[#3]]).
 * Keliru: terlalu luas; bila siapa terakhir pernah diketahui lalu terlupakan, bagian ditahan sampai jelas atau berdamai | Tepat. Periksa asal ketidakjelasannya dulu.
 - Keliru: seharusnya selalu memakai tilad dan tharif | Belum tepat. Itu metode Hanbali ([[#4]]).
-pembahasan: Rumusan "semua urutan tidak diketahui langsung dibagi terpisah" terlalu luas untuk Syafi’i.
+- Benar, tidak ada bedanya apa pun asal ketidakjelasannya | Belum tepat. Asal ketidakjelasan menentukan tindakan ([[#3]]).
+- Keliru: bila urutan tidak diketahui, yang lebih tua dianggap wafat lebih dahulu | Belum tepat. Usia bukan dasar penentuan urutan wafat.
+pembahasan: Rumusan "semua urutan tidak diketahui langsung dibagi terpisah" terlalu luas untuk Syafi'i.
 rujukan: R13-10
 ```
 
 ## Ringkasnya
 
-Hubungan keluarga, status yang belum pasti, dan urutan wafat harus diperiksa sebelum pembayaran akhir. Bagian yang ditahan diselesaikan menurut keadaan yang terbukti.
+Asal ketidakjelasan urutan menentukan tindakannya.
 
-- Anak mewarisi ayah, lalu bagiannya masuk harta anak.
-- Ditahan sampai jelas atau berdamai.
+- Urutan yang pasti memakai munasakhat.
+- Urutan yang pernah diketahui lalu terlupakan ditahan.
 
 Pertanyaan berikutnya dilanjutkan pada [[>14-6-gharqa-hanbali]].

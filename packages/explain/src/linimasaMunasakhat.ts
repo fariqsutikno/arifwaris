@@ -3,6 +3,7 @@
 // Kalimat dari bab munasakhat (munasakhat.ts, templat diksi `narasi.munasakhat.*`); visual penyambungan dan hasil akhir = kotak
 // wakil berpenyebut jami'ah, isinya `rincian.sesudah` dari jejak MUNASAKHAT atau saham akhir engine. Tidak ada hitungan fikih di sini.
 
+import { jelaskanIstilahPertama } from './istilahPertama.js';
 import type { GrafKeluarga, IdOrang } from '@waris/engine';
 import type { Bab } from './cerita.js';
 import { buatKonteks } from './context.js';
@@ -40,7 +41,7 @@ export function susunLinimasaMunasakhat(hasil: HasilMunasakhatOk, graf: GrafKelu
   const idDalamRantai = new Set<string>([...Object.keys(hasil.saham), ...daftarGabungan.flatMap(satu => Object.keys(satu.rincian)), ...hasil.daftarLangkah.map(satu => satu.mayit)]);
   const nama = Object.fromEntries([...idDalamRantai].map(id => [id, id.startsWith(AWALAN_SISA)
     ? sebutPenerima(penyusun, id, sebut).map(potongan => potongan.teks).join('') : sebut(id).teks]));
-  return { tahap, tabel: hasil.daftarLangkah.map((langkah, urutan) => kolomTabel(langkah.hasil).filter(kolom => urutan === 0 || kolom.kolom !== 'nominal')), nama };
+  return { tahap: jelaskanIstilahPertama(tahap, penyusun), tabel: hasil.daftarLangkah.map((langkah, urutan) => kolomTabel(langkah.hasil).filter(kolom => urutan === 0 || kolom.kolom !== 'nominal')), nama };
 }
 
 // ─── Tahap ────────────────────────────────────────────────────────────────────
@@ -53,11 +54,19 @@ function tahapDariBab(id: Tahap['id'], bab: Bab): Tahap {
   return { id, judul: bab.judul, langkah: bab.daftarBaris.map(langkahDariBaris) };
 }
 
-/** "Menyambung bagian": kotak jami'ah baru berisi `sesudah` tiap orang (jami'ah sebelumnya × wafq mas'alah + saham mayit × wafq saham). */
+/**
+ * "Menyambung bagian": kotak jami'ah mulai kosong dan terisi satu orang per baris hasil gabungan (T287/HSL-057), isinya `sesudah` tiap orang
+ * (jami'ah sebelumnya × wafq mas'alah + saham mayit × wafq saham). Baris orang = baris tepat sebelum jembatan, sebanyak penerima.
+ */
 function tahapPenyambung(bab: Bab, gabungan: LangkahGabungan): Tahap {
   const langkah = bab.daftarBaris.map(langkahDariBaris);
   const isi = Object.entries(gabungan.rincian).map(([id, rincian]): IsiKotak => ({ kelompok: id, anggota: [id], jumlah: rincian.sesudah }));
-  langkah[0] = { ...langkah[0]!, visual: kotakJamiah(gabungan.jamiah, isi) };
+  const awalOrang = langkah.length - 1 - isi.length;
+  langkah[0] = { ...langkah[0]!, visual: { jenis: 'kotak', ...kotakWakil(gabungan.jamiah), isi: [] } };
+  isi.forEach((_, urut) => {
+    const sampai = isi.slice(0, urut + 1);
+    langkah[awalOrang + urut] = { ...langkah[awalOrang + urut]!, visual: urut === isi.length - 1 ? kotakJamiah(gabungan.jamiah, sampai) : { jenis: 'kotak', ...kotakWakil(gabungan.jamiah), isi: sampai } };
+  });
   return { id: 'menyambung', judul: bab.judul, langkah };
 }
 

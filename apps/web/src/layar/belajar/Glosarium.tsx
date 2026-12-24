@@ -27,8 +27,9 @@ export function Glosarium({ id }: { id?: string | undefined }) {
   }, [idTerpilih]);
 
   return (
-    <main className="halaman tumpuk">
+    <main className="halaman-beranda halaman-materi">
       <HeroMini judul={t('umum.glosarium')} keterangan={t('glosarium.arti_istilah_faraidh_dalam_bahasa_sehari')} ikon="glosarium" />
+      <div className="halaman tumpuk">
       <label className="isian">
         {t('glosarium.cari_istilah')}
         <input type="search" value={kataKunci} onChange={event => setKataKunci(event.target.value)} placeholder={t('glosarium.mis_sisa_ashabah_terhalang')} />
@@ -44,7 +45,7 @@ export function Glosarium({ id }: { id?: string | undefined }) {
             <dd>
               {entri.artiAwam && <p>{entri.artiAwam}</p>}
               <p className="keterangan">{entri.artiAwam ? `${t('glosarium.makna_teknis')}: ` : ''}{entri.makna}</p>
-              {entri.contoh && <p className="contoh-istilah"><b>{t('umum.contoh')}</b> {entri.contoh} <span className="keterangan">{t('glosarium.draf_belum_direview')}</span></p>}
+              {entri.contoh && <p className="contoh-istilah"><b>{t('umum.contoh')}</b> {entri.contoh}</p>}
               {(DIPAKAI_DI.get(entri.id) ?? []).length > 0 && (
                 <p className="dipakai-di">
                   <span className="keterangan">{t('glosarium.dipakai_di')} </span>
@@ -58,6 +59,7 @@ export function Glosarium({ id }: { id?: string | undefined }) {
           </div>
         ))}
       </dl>
+      </div>
     </main>
   );
 }

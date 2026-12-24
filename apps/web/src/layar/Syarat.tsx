@@ -2,22 +2,10 @@
 
 import { SISIPAN_KEBIJAKAN } from '../akun/persetujuan';
 import { t } from '../terjemah';
+import { HalamanHukum } from '../ui/HalamanHukum';
 
 export function Syarat() {
-  return (
-    <main className="halaman tumpuk">
-      <header className="tumpuk-rapat">
-        <h1>{t('syarat.judul', SISIPAN_KEBIJAKAN)}</h1>
-        <p className="catatan-info">{t('syarat.versi', SISIPAN_KEBIJAKAN)}</p>
-      </header>
-      {bagian().map(({ id, judul, isi }) => (
-        <section key={id} className="tumpuk-rapat" aria-labelledby={`syarat-${id}`}>
-          <h2 id={`syarat-${id}`}>{judul}</h2>
-          {isi.split('\n\n').map(paragraf => <p key={paragraf}>{paragraf}</p>)}
-        </section>
-      ))}
-    </main>
-  );
+  return <HalamanHukum awalan="syarat" judul={t('syarat.judul', SISIPAN_KEBIJAKAN)} versi={t('syarat.versi', SISIPAN_KEBIJAKAN)} bagian={bagian()} />;
 }
 
 // Kunci ditulis literal supaya uji cakupan diksi bisa memeriksanya.

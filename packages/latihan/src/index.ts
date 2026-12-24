@@ -11,6 +11,7 @@ export * from './tabel/model.js';
 export * from './tabel/susun.js';
 export * from './tabel/jangkar.js';
 export * from './tabel/kanonik.js';
+export { satukanIsianPerOrang } from './tabel/isian.js';
 export * from './tabel/nilai.js';
 export * from './tabel/susunGharqa.js';
 export * from './penilai.js';

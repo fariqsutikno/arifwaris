@@ -41,10 +41,10 @@ Dipusatkan di sini sesuai keputusan pemilik 2026-12-01 (definisi istilah diputus
 - **Daur (2-2)** hanya satu kalimat di KB 2.4 tanpa contoh dan tanpa kasus uji bernomor; tidak dirinci lebih jauh.
 - **Istibham waqt al-maut (2-2)** hanya menunjuk bab 13d; tidak dijelaskan ulang di modul 2.
 - **Kasus uji bernomor untuk pembunuh dan beda agama** tidak ada di bab 16 (hanya uji negatif tanpa angka), sehingga blok `kasus` pada 2-2 memakai susunan biasa yang dihitung engine.
-- **Susunan 10 laki-laki/7 perempuan (2-3)** hanya ada sebagai ringkasan nukilan lintas-madzhab di bab 03, bukan tabel tersendiri; daftarnya direkonstruksi dari kutipan Mughni dan 'Iqd dan sudah diperiksa QA-2.
-- **Selisih kerangka vs KB pada 2-1**: kerangka menyebut "tiga sebab", KB 02.3 menyebut empat sebab menurut [SYF]. Disetujui pemilik 2026-12-01: tiga sebab sebagai isi utama, sebab keempat (jihat al-Islam) disebut sebagai posisi madzhab Syafi'i dan disertai catatan Maliki (menyebut) dan Hanafi (cukup tiga sebab).
+- **Susunan 10 laki-laki/7 perempuan (2-3)** hanya ada sebagai ringkasan nukilan lintas-mazhab di bab 03, bukan tabel tersendiri; daftarnya direkonstruksi dari kutipan Mughni dan 'Iqd dan sudah diperiksa QA-2.
+- **Selisih kerangka vs KB pada 2-1**: kerangka menyebut "tiga sebab", KB 02.3 menyebut empat sebab menurut [SYF]. Disetujui pemilik 2026-12-01: tiga sebab sebagai isi utama, sebab keempat (jihat al-Islam) disebut sebagai posisi mazhab Syafi'i dan disertai catatan Maliki (menyebut) dan Hanafi (cukup tiga sebab).
 
 ## Gerbang
 
 - Tidak ada WAJIB terbuka; tidak ada sengketa-KB pada modul ini.
-- SARAN yang dibiarkan terbuka: 2-2 (3 butir) dan 2-3 (4 butir), semuanya soal diksi dan atribusi madzhab yang sudah tidak melanggar aturan tertulis.
+- SARAN yang dibiarkan terbuka: 2-2 (3 butir) dan 2-3 (4 butir), semuanya soal diksi dan atribusi mazhab yang sudah tidak melanggar aturan tertulis.

@@ -4,7 +4,7 @@ modul: 10
 urutan: 1
 judul: Titik khilaf dan muqasamah
 tujuan: Setelah pelajaran ini kamu bisa memilih bagian terbaik bagi kakek bersama saudara tanpa pemilik bagian pasti.
-durasi: 10
+durasi: 7
 tahap: bagian
 prasyarat: 9-2-musyarrakah
 singgung: 10-2-kakek-bersama-furudh
@@ -23,7 +23,7 @@ Seorang laki-laki wafat meninggalkan kakek dari jalur ayah dan seorang saudara l
 
 ```tebak
 tanya: Ayah menggugurkan semua saudara. Kakek itu "ayahnya ayah". Menurutmu, apakah kakek juga menggugurkan saudara kandung?
-jawab: Menurut madzhab Syafi'i tidak otomatis. Kakek dan saudara berbagi, dan kakek diberi pilihan bagian terbaik. Lihat tabelnya.
+jawab: Menurut mazhab Syafi'i tidak otomatis. Kakek dan saudara berbagi, dan kakek diberi pilihan bagian terbaik. Lihat tabelnya.
 ```
 
 ```kasus
@@ -58,20 +58,20 @@ ahli waris: AYAH, SAUDARA_KANDUNG
 penjelasan: Ayah mengambil seluruh sisa. Saudara kandung gugur (**hirman**).
 keadaan: Ada kakek
 ahli waris: KAKEK, SAUDARA_KANDUNG
-penjelasan: Kakek tidak mengambil semuanya. Saudara kandung tetap mendapat bagian, sebab dalam madzhab Syafi'i kakek berbagi dengan saudara.
+penjelasan: Kakek tidak mengambil semuanya. Saudara kandung tetap mendapat bagian, sebab dalam mazhab Syafi'i kakek berbagi dengan saudara.
 ```
 
-Dalam madzhab Syafi'i, saudara kandung dan sebapak tidak otomatis gugur oleh kakek. Posisi ini juga diikuti Maliki dan riwayat masyhur Hanbali.
+Dalam mazhab Syafi'i, saudara kandung dan sebapak tidak otomatis gugur oleh kakek. Posisi ini juga diikuti Maliki dan riwayat masyhur Hanbali.
 
 ```lipat
-judul: Madzhab Hanafi dan pilihan Ibnu 'Utsaimin
-Madzhab Hanafi menganggap kakek seperti ayah dalam menggugurkan saudara. Pilihan Ibnu 'Utsaimin yang sama dengan pendapat terakhir dicatat sebagai pembanding, bukan posisi Syafi'i.
+judul: Mazhab Hanafi dan pilihan Ibnu 'Utsaimin
+Mazhab Hanafi menganggap kakek seperti ayah dalam menggugurkan saudara. Pilihan Ibnu 'Utsaimin yang sama dengan pendapat terakhir dicatat sebagai pembanding, bukan posisi Syafi'i.
 
-Dalam pelajaran ini dan seterusnya, yang dipakai sebagai posisi utama tetap madzhab Syafi'i.
+Dalam pelajaran ini dan seterusnya, yang dipakai sebagai posisi utama tetap mazhab Syafi'i.
 ```
 
 ```dasar
-Raudhah ath-Thalibin menyatakan bahwa saudara tidak gugur oleh kakek menurut pendapat yang sahih. Pembahasan bagian bersama mengikuti madzhab Zaid bin Tsabit.
+Raudhah ath-Thalibin menyatakan bahwa saudara tidak gugur oleh kakek menurut pendapat yang sahih. Pembahasan bagian bersama mengikuti mazhab Zaid bin Tsabit.
 rujukan: R08-1, R08-6
 ```
 
@@ -124,10 +124,11 @@ Tabel ini menghitung unit saudara saja. Jangan memasukkan dua unit kakek saat me
 ```soal
 kode: K-10.1-3
 tingkat: menengah
-tanya: Kakek bersama satu saudara laki-laki dan dua saudari kandung, tanpa ashabul furudh lain. Berapa unit saudara, dan apa pilihan kakek?
-- Tiga unit, kakek memilih muqasamah | Belum tepat. Laki-laki dihitung dua unit dan perempuan satu unit, jadi unit saudara empat ([[#3]]).
+tanya: Kakek bersama satu saudara laki-laki dan dua saudari kandung, tanpa ashabul furudh lain. Saudara laki-laki dihitung dua unit dan saudari satu unit. Berapa jumlah unit saudara, dan apa pilihan kakek?
+- Empat unit, kakek memilih muqasamah karena muqasamah selalu didahulukan | Belum tepat. Jumlah unitnya benar, tetapi tidak ada pilihan yang didahulukan; pada empat unit keduanya sama besar.
 * Empat unit, muqasamah dan sepertiga sama besar | Tepat. Dua ditambah dua sama dengan empat, batas kesamaan kedua pilihan.
 - Enam unit, kakek memilih sepertiga | Belum tepat. Dua unit kakek tidak ikut dihitung saat membandingkan dengan batas empat ([[#3]]).
+- Tiga unit, kakek memilih muqasamah | Belum tepat. Laki-laki dihitung dua unit dan perempuan satu unit, jadi unit saudara empat ([[#3]]).
 pembahasan: Hitung unit saudara saja, tanpa unit kakek, lalu bandingkan dengan batas empat.
 rujukan: R08-2
 ```
@@ -178,9 +179,10 @@ kode: K-10.1-1
 tingkat: menengah
 tanya: Jika terdapat tiga saudara laki-laki kandung tanpa ashabul furudh, apa pilihan kakek?
 * 1/3 seluruh harta | Tepat. Nilainya lebih besar daripada muqasamah 1/4.
-- 1/4 karena muqasamah selalu wajib | Belum tepat. Kakek memilih yang lebih banyak ([[#3]]).
 - 1/3 ditambah 1/4 | Belum tepat. Keduanya pilihan, bukan hak yang dijumlahkan ([[#4]]).
-pembahasan: Periksa susunan lalu gunakan kaidah yang sesuai, sebelum mengubahnya menjadi saham.
+- 1/4 karena muqasamah selalu wajib | Belum tepat. Kakek memilih yang lebih banyak ([[#3]]).
+- 1/6 seluruh harta | Belum tepat. 1/6 adalah batas bawah bila ada ashabul furudh; tanpa furudh, pilihan kakek muqasamah atau 1/3.
+pembahasan: Bandingkan 1/3 seluruh harta dengan muqasamah. Bersama tiga saudara, muqasamah hanya memberi kakek 1/4, jadi ia mengambil 1/3.
 rujukan: R08-2
 ```
 
@@ -190,7 +192,8 @@ tingkat: menengah
 tanya: Kakek bersama dua saudara laki-laki, tanpa pemilik bagian pasti lain. Bagaimana kedua pilihannya?
 * Muqasamah dan sepertiga sama besar | Tepat. Empat unit saudara membuat kakek mendapat sepertiga lewat kedua cara.
 - Muqasamah selalu setengah | Belum tepat. Jumlah saudara memengaruhi hasilnya ([[#3]]).
-- Kakek selalu mengambil seluruh harta | Belum tepat. Dalam posisi Syafii, saudara tetap diperhitungkan ([[#2]]).
+- Kakek selalu mengambil seluruh harta | Belum tepat. Dalam posisi Syafi'i, saudara tetap diperhitungkan ([[#2]]).
+- Kakek mendapat 1/6 dan sisanya untuk dua saudara | Belum tepat. Tanpa pemilik bagian pasti, pilihannya muqasamah atau 1/3, bukan 1/6.
 pembahasan: Empat unit saudara adalah batas kesamaan dua pilihan.
 rujukan: R08-2
 ```
@@ -199,10 +202,11 @@ rujukan: R08-2
 kode: K-10.1-4
 tingkat: sulit
 tanya: Temanmu berkata, "Kakek itu seperti ayah, jadi saudara kandung pasti gugur, sama seperti jika ayah yang hadir." Bagaimana kamu menilainya?
-- Benar, kakek dan ayah selalu sama | Belum tepat. Ayah menggugurkan saudara, tetapi dalam madzhab Syafi'i kakek tidak otomatis demikian ([[#2]]).
-* Keliru menurut madzhab Syafi'i: kakek berbagi dengan saudara; pendapat temanmu adalah pendapat Hanafi | Tepat. Kakek mengambil pilihan terbaik, saudara kandung tidak otomatis gugur.
 - Keliru, kakek selalu hanya mendapat seperenam | Belum tepat. Bagian kakek bergantung pada perbandingan dua pilihan ([[#3]]).
-pembahasan: Pendapat teman itu ada, tetapi milik madzhab Hanafi dan bukan posisi Syafi'i yang dipakai di sini.
+* Keliru menurut mazhab Syafi'i: kakek berbagi dengan saudara; pendapat temanmu adalah pendapat Hanafi | Tepat. Kakek mengambil pilihan terbaik, saudara kandung tidak otomatis gugur.
+- Benar, kakek dan ayah selalu sama | Belum tepat. Ayah menggugurkan saudara, tetapi dalam mazhab Syafi'i kakek tidak otomatis demikian ([[#2]]).
+- Keliru menurut mazhab Syafi'i: kakek gugur oleh saudara kandung karena saudara lebih dekat | Belum tepat. Kakek tidak gugur oleh saudara; keduanya berbagi dengan pilihan terbaik bagi kakek.
+pembahasan: Pendapat teman itu ada, tetapi milik mazhab Hanafi dan bukan posisi Syafi'i yang dipakai di sini.
 rujukan: R08-1
 ```
 
@@ -211,7 +215,7 @@ rujukan: R08-1
 Bagian kakek ditetapkan setelah susunan keluarga diperiksa.
 
 - Gunakan kaidah pada pola yang tepat.
-- Bedakan penetapan bagian dari aul dan tashih.
+- Bedakan penetapan bagian dari 'aul dan tashih.
 - Periksa jumlah saham akhir sebelum konversi nominal.
 
 Selanjutnya, pertanyaan ini diteruskan pada [[>10-2-kakek-bersama-furudh]].

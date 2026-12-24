@@ -11,6 +11,7 @@ import { PanelTeks } from '../layar/PanelTeks';
 import { DialogSunting } from '../layar/EditorTeksAplikasi';
 import type { ButirTeks } from '../editor/teksAplikasi';
 import { layakDisunting } from '../editor/teksAplikasi';
+import { jawabDialog } from './dialog';
 
 async function siapkan() {
   const m = buatMemori({ refs: [], sesi: { userId: 'u-a', email: 'a@x.id' }, peran: { 'u-a': 'admin', 'u-p': 'penulis', 'u-r': 'reviewer' } });
@@ -62,11 +63,11 @@ test('tanpa cari: teks di layar ini; cari: semua teks dari dua sumber tanpa kunc
   expect(screen.getByText('Hitung warisan dengan tenang')).toBeTruthy();
   expect(screen.queryByText('Utang dilunasi sebelum harta dibagi.')).toBeNull();
   cari('e');
-  expect(screen.getByText('Utang dilunasi sebelum harta dibagi.')).toBeTruthy();
-  expect(screen.queryByText('Kembali')).toBeNull();
+  expect(screen.getByRole('article', { name: 'Utang dilunasi sebelum harta dibagi.' })).toBeTruthy();
+  expect(screen.queryByRole('article', { name: 'Kembali' })).toBeNull();
   expect(screen.queryByText(/beranda\.judul|harta\.penjelasan/)).toBeNull();
   fireEvent.click(screen.getByLabelText(/Tampilkan juga label pendek/));
-  expect(screen.getByText('Kembali')).toBeTruthy();
+  expect(screen.getByRole('article', { name: 'Kembali' })).toBeTruthy();
 });
 
 test('penulis: sunting teks → diajukan untuk review', async () => {
@@ -90,13 +91,12 @@ test('reviewer: riwayat teks menayangkan lagi versi lama', async () => {
   await m.diksi.ajukan(baru);
   m.masukSebagai({ userId: 'u-r', email: 'r@x.id' });
   await m.diksi.setujui(baru);
-  vi.spyOn(window, 'confirm').mockReturnValue(true);
   tampilkan(m, 'reviewer', 'u-r');
   const butir = await screen.findByRole('article', { name: 'Judul baru yang lebih panjang' });
   fireEvent.click(within(butir).getByRole('button', { name: 'Riwayat' }));
   fireEvent.click(await within(butir).findByRole('button', { name: 'Tayangkan lagi' }));
+  await jawabDialog('Tayangkan lagi');
   await waitFor(async () => expect((await m.diksi.bacaTerbit()).find(t => t.kunci === 'beranda.judul')?.id).toBe('Hitung warisan dengan tenang'));
-  vi.restoreAllMocks();
 });
 
 test('penulis: teks dikembalikan → buang perubahan, kembali ke teks tayang tanpa menyunting', async () => {

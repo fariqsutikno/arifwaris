@@ -7,6 +7,7 @@ import type { Peran } from '@waris/content';
 import { KonteksRepo } from '../repo';
 import { LayarMenu } from '../layar/DaftarKonten';
 import { DAFTAR_FAQ_UJI } from './contoh';
+import { jawabDialog } from './dialog';
 
 async function siapkanFaq() {
   const m = buatMemori({ refs: ['R05-1'], sesi: { userId: 'u1', email: 'a@x.id' }, peran: { u1: 'penulis' } });
@@ -57,12 +58,12 @@ test('beberapa pindahan lokal → satu kali aturUrutan saat Simpan urutan, lalu 
 test('Batal → susunan kembali, tidak ada yang dikirim', async () => {
   const { m } = await siapkanFaq();
   const mata = vi.spyOn(m.editorial, 'aturUrutan');
-  vi.spyOn(window, 'confirm').mockReturnValue(true);
   pasang(m, 'penulis');
   await aturUrutan();
   fireEvent.click(screen.getByRole('button', { name: 'Turunkan Apa itu tirkah?' }));
   fireEvent.click(screen.getByRole('button', { name: 'Batal' }));
-  expect(judulBaris()).toEqual(['Apa itu tirkah?', 'Siapa ashabah?']);
+  await jawabDialog('Buang');
+  await waitFor(() => expect(judulBaris()).toEqual(['Apa itu tirkah?', 'Siapa ashabah?']));
   expect(mata).not.toHaveBeenCalled();
   vi.restoreAllMocks();
 });

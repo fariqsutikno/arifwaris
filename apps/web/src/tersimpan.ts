@@ -12,11 +12,19 @@ const KUNCI_TERSIMPAN = 'arif-waris:tersimpan';
 
 export const BATAS_JUDUL = 80;
 
+/**
+ * Terbaru dulu. Salinan lama dari kasus yang sama (isi dan judul identik, id beda: tamu yang masuk dari dua perangkat) hanya disembunyikan
+ * di sini; barisnya tetap ada di penyimpanan dan di server (SEC-041).
+ */
 export function bacaTersimpan(): Array<{ id: string; judul: string; disimpanPada: string; kasus: Kasus }> {
+  const terlihat = new Set<string>();
   return semuaTersimpan().flatMap(baris => {
     const hasil = dariJson(JSON.stringify(baris.kasus));
     return hasil.berhasil ? [{ id: baris.id, judul: baris.judul, disimpanPada: baris.disimpanPada, kasus: hasil.kasus }] : [];
-  }).sort((a, b) => b.disimpanPada.localeCompare(a.disimpanPada));
+  }).sort((a, b) => b.disimpanPada.localeCompare(a.disimpanPada)).filter(baris => {
+    const kunci = `${baris.judul}\n${keJson(baris.kasus)}`;
+    return !terlihat.has(kunci) && !!terlihat.add(kunci);
+  });
 }
 
 /**
@@ -35,6 +43,9 @@ function judulOtomatis(baris: RiwayatTersimpan): boolean {
   const kasus = dariJson(JSON.stringify(baris.kasus));
   return kasus.berhasil && baris.judul === ringkasKasus(kasus.kasus).judul;
 }
+
+/** Lihat jumlahRiwayatTakTerbaca (SEC-038). */
+export const jumlahTersimpanTakTerbaca = (): number => semuaTersimpan().filter(baris => !dariJson(JSON.stringify(baris.kasus)).berhasil).length;
 
 export const bacaJudulTersimpan = (id: string): string | undefined => semuaTersimpan().find(baris => baris.id === id)?.judul;
 export const bacaWaktuSimpan = (id: string): string | undefined => semuaTersimpan().find(baris => baris.id === id)?.disimpanPada;

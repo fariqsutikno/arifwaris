@@ -1,5 +1,5 @@
 import { expect, it } from 'vitest';
-import { GALAT_TAUTAN_DIPAKAI } from '../antarmuka.js';
+import { BATAS_TAUTAN_BAGIKAN, GALAT_BATAS_TAUTAN, GALAT_TAUTAN_DIPAKAI } from '../antarmuka.js';
 import { buatMemori } from '../index.js';
 import { buatMemoriPengguna } from '../memori/pengguna.js';
 
@@ -30,6 +30,15 @@ it('akses email: anon diminta masuk, email terdaftar boleh, lain ditolak; privat
   expect(await bagikan.baca('pribadi')).toEqual({ status: 'tidak_ada' });
   bersama.masukSebagai({ userId: 'asing', email: 'asing@tes.local' });
   expect(await bagikan.baca('kasus-a')).toEqual({ status: 'tidak_boleh' });
+});
+
+it('tautan ke-51 ditolak, tetapi mengubah tautan yang sudah ada tetap boleh (T240)', async () => {
+  const bersama = buatMemori();
+  const { bagikan } = buatMemoriPengguna(bersama);
+  bersama.masukSebagai({ userId: 'p1', email: 'p1@tes.local' });
+  for (let nomor = 0; nomor < BATAS_TAUTAN_BAGIKAN; nomor++) await bagikan.simpan(`r${nomor}`, { slug: `kasus-${nomor}`, akses: 'tautan', email: [] }, {});
+  await expect(bagikan.simpan('baru', { slug: 'kasus-baru', akses: 'tautan', email: [] }, {})).rejects.toThrow(GALAT_BATAS_TAUTAN);
+  await expect(bagikan.simpan('r0', { slug: 'kasus-0', akses: 'privat', email: [] }, {})).resolves.toBeUndefined();
 });
 
 it('profil publik: tanpa persetujuan ditolak; setelah setuju terbaca tanpa login; pribadi = tidak ada; tarik persetujuan = pribadi', async () => {

@@ -28,9 +28,9 @@ export function Faq({ id, kasusSekarang, saatCoba }: Props) {
   }, [id]);
 
   return (
-    <main className="halaman tumpuk halaman-faq">
+    <main className="halaman-beranda halaman-materi halaman-faq">
       <HeroMini judul={t('umum.faq')} keterangan={t('faq.pertanyaan_yang_sering_muncul_soal_hukum')} ikon="tanya" />
-      <p className="lencana-draf">{t('umum.draf_belum_direview_tim_keilmuan')}</p>
+      <div className="halaman tumpuk">
       <label className="isian">
         {t('faq.cari_pertanyaan')}
         <input type="search" value={kataKunci} onChange={event => setKataKunci(event.target.value)} placeholder={t('faq.mis_anak_angkat_wasiat_hutang')} />
@@ -50,6 +50,7 @@ export function Faq({ id, kasusSekarang, saatCoba }: Props) {
           ))}
         </section>
       ))}
+      </div>
     </main>
   );
 }

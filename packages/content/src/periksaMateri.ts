@@ -64,7 +64,8 @@ export type Lapor = (baris: number, pesan: string) => void;
 function periksaKepala(pelajaran: Pelajaran, namaBerkas: string, konteks: KonteksPeriksa, galat: Lapor) {
   const namaDasar = namaBerkas.split('/').at(-1)!.replace(/\.md$/, '');
   if (namaDasar !== pelajaran.slug) galat(1, `slug "${pelajaran.slug}" tidak sama dengan nama berkas "${namaDasar}"`);
-  if (!pelajaran.slug.startsWith(`${pelajaran.modul}-${pelajaran.urutan}-`)) galat(1, `slug harus diawali "${pelajaran.modul}-${pelajaran.urutan}-" sesuai modul dan urutan`);
+  // Huruf sesudah urutan = pelajaran pecahan (5-1b) yang berbagi urutan dengan induknya.
+  if (!new RegExp(`^${pelajaran.modul}-${pelajaran.urutan}[a-z]?-`).test(pelajaran.slug)) galat(1, `slug harus diawali "${pelajaran.modul}-${pelajaran.urutan}-" sesuai modul dan urutan`);
   for (const slug of [...pelajaran.prasyarat ?? [], ...pelajaran.singgung ?? []]) {
     if (!konteks.slugDikenal.has(slug)) galat(1, `pelajaran "${slug}" tidak ada di kerangka kurikulum`);
   }

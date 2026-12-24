@@ -4,6 +4,7 @@
 // keadaan di keluarga ini → hitungan. Terlipat dengan jumlahnya: ahli waris lain yang terdampak. Ubah jumlah lewat tautan di kaki (modal kecil − n +).
 
 import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
+import { useKembalikanFokus } from '../ui/fokus';
 import type { GrafKeluarga, IdOrang, KunciAhliWaris } from '@waris/engine';
 import type { HasilOk } from '@waris/latihan';
 import { jelaskanOrang, type PenjelasanOrang } from '@waris/explain';
@@ -17,6 +18,7 @@ import type { BentukPecahan, RingkasanHasil } from './ringkasan';
 import { kelompokTertulis, pecahanTeks, persenTeks, teksKelompok } from './ringkasan';
 import { Ikon } from '../ui/Ikon';
 import { angka, bahasaArab, t } from '../terjemah';
+import { sebutanAlmarhum } from '../keadaanOrang';
 
 interface Props {
   id: IdOrang;
@@ -33,6 +35,7 @@ interface Props {
 }
 
 export function ModalOrang({ id, graf, ringkasan, daftarBab, hasil, bentuk, sedangMenebak, sembunyiNominal, saatTutup, saatUbah }: Props) {
+  useKembalikanFokus(saatTutup);
   const wadah = useRef<HTMLDivElement>(null);
   useEffect(() => { wadah.current?.querySelector<HTMLButtonElement>('[data-tutup]')?.focus(); }, []);
   // Esc menutup dari mana pun fokus berada (bukan hanya di dalam modal).
@@ -67,7 +70,7 @@ export function ModalOrang({ id, graf, ringkasan, daftarBab, hasil, bentuk, seda
 
   const adalahPewaris = id === graf.idPewaris;
   const statusKepala = sedangMenebak || adalahPewaris || !kelompok ? 'netral' : halang ? 'tidak' : 'menerima';
-  const labelStatus = adalahPewaris ? t('hitung.almarhum') : sedangMenebak || !kelompok ? peranDariMayit(graf, graf.idPewaris, id) ?? t('hitung.kerabat') : halang ? t('hitung.tidak_mendapat_bagian') : t('hitung.menerima_bagian');
+  const labelStatus = adalahPewaris ? sebutanAlmarhum(graf) : sedangMenebak || !kelompok ? peranDariMayit(graf, graf.idPewaris, id) ?? t('hitung.kerabat') : halang ? t('hitung.tidak_mendapat_bagian') : t('hitung.menerima_bagian');
   const kelompokPeran = kelompokTertulis(ringkasan, id, kelompok);
   const peran = adalahPewaris || !kelompokPeran ? undefined : teksKelompok(kelompokPeran);
   const orangTerdampak = [...new Set(orangDisebut(barisTerdampak))].filter(lain => lain !== id);
@@ -79,12 +82,12 @@ export function ModalOrang({ id, graf, ringkasan, daftarBab, hasil, bentuk, seda
           <div>
             <p className="peran-modal">{labelStatus}</p>
             <h2 id="judul-modal">{nama}</h2>
-            {peran && <p className="sub-modal">{peran}</p>}
+            {peran && <p className="sub-modal">{kelompok && kunci ? teksKelompok(kelompok, kunci) : peran}</p>}
           </div>
           <button type="button" className="tombol-ikon" data-tutup aria-label={t('umum.tutup')} onClick={saatTutup}><Ikon nama="salah" ukuran={18} /></button>
         </header>
         <div className="isi-modal">
-          {sedangMenebak && <p className="caption-isian">{t('hitung.mode_belajar_bagian_orang_ini_masih')}</p>}
+          {sedangMenebak && !adalahPewaris && <p className="caption-isian">{t('hitung.mode_belajar_bagian_orang_ini_masih')}</p>}
           {dapat && !sedangMenebak && (
             <div>
               <h3>{t('hitung.bagiannya_di_kasus_ini')}</h3>
@@ -97,7 +100,8 @@ export function ModalOrang({ id, graf, ringkasan, daftarBab, hasil, bentuk, seda
           )}
           {!sedangMenebak && (
             <>
-              {penjelasan && <h3 className="pertanyaan-modal"><Baris baris={{ daftarPotongan: penjelasan.pertanyaan, refs: [] }} /></h3>}
+              {/* Ahli waris yang kebagian 0 (qarib masy'um): pertanyaan "kenapa mendapat sisa" tidak berlaku. */}
+              {penjelasan && !(halang && ringkasan.statusOrang[id]?.jenis === 'ahliWaris') && <h3 className="pertanyaan-modal"><Baris baris={{ daftarPotongan: penjelasan.pertanyaan, refs: [] }} /></h3>}
               <ol className="alur-modal">
                 {(ahwal || penjelasan) && (
                   <Titik jenis="dasar" judul={penjelasan ? t('langkah.label_dasar') : t('hitung.kapan_dapat_berapa')}>
@@ -118,7 +122,6 @@ export function ModalOrang({ id, graf, ringkasan, daftarBab, hasil, bentuk, seda
                         </tbody>
                       </table>
                     )}
-                    {ahwal && <p className="caption-isian">{t('umum.draf_menunggu_pengecekan_tim_keilmuan')}</p>}
                   </Titik>
                 )}
                 {penjelasan ? (
@@ -153,11 +156,16 @@ export function ModalOrang({ id, graf, ringkasan, daftarBab, hasil, bentuk, seda
                     {dapat && (
                       <Titik jenis="kasus" judul={t('hitung.cara_menghitungnya')}>
                         <div className="langkah-hitung">
-                          <p>{t('hitung.harta_dibagi_menjadi_penyebut_bagian_yang', { penyebut: ringkasan.penyebut, nama, saham: dapat.saham })}</p>
-                          <p>
-                            {angka(String(dapat.saham))}/{angka(String(ringkasan.penyebut))} × {sembunyiNominal ? t('hitung.rp') : formatRupiah(ringkasan.tirkah.bersih)} = <b>{sembunyiNominal ? t('hitung.rp') : formatRupiah(dapat.nominal)}</b>
-                            {ringkasan.sisaPembulatan > 0n && <small> ({t('hitung.dibulatkan_ke_bawah')})</small>}
-                          </p>
+                          {ringkasan.jenis === 'gharqa'
+                            // Gharqa: saham di sini sudah rupiah dan tiap harta punya penyebut sendiri, jadi yang disebut rincian per harta.
+                            ? <p>{dapat.rincian} = <b>{sembunyiNominal ? t('hitung.rp') : formatRupiah(dapat.nominal)}</b></p>
+                            : <>
+                              <p>{t('hitung.harta_dibagi_menjadi_penyebut_bagian_yang', { penyebut: ringkasan.penyebut, nama, saham: dapat.saham })}</p>
+                              <p>
+                                {angka(String(dapat.saham))}/{angka(String(ringkasan.penyebut))} × {sembunyiNominal ? t('hitung.rp') : formatRupiah(ringkasan.tirkah.bersih)} = <b>{sembunyiNominal ? t('hitung.rp') : formatRupiah(dapat.nominal)}</b>
+                                {ringkasan.sisaPembulatan > 0n && <small> ({t('hitung.dibulatkan_ke_bawah')})</small>}
+                              </p>
+                            </>}
                         </div>
                       </Titik>
                     )}

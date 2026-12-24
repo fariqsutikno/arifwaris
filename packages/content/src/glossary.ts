@@ -2,6 +2,7 @@
 // Glosarium diambil langsung dari tabel KB bab 15 (Istilah | Arab | Makna | Arti awam | Contoh).
 // Tiap istilah diberi id slug; sinonim di kolom Istilah ("Ta'shib / 'Ashabah") ikut bisa dicari.
 import glosariumMd from '../../../docs/kb/15_glosarium.md?raw';
+import { GLOSARIUM_TAMBAHAN_MD, SINONIM_TAMBAHAN } from './glosariumTambahan.js';
 
 export interface EntriGlosarium {
   /** Slug istilah pertama; dipakai `packages/jelaskan` sebagai TermId. */
@@ -35,7 +36,13 @@ export function bacaGlosarium(teksMarkdown: string): EntriGlosarium[] {
 }
 
 
-export const GLOSARIUM: EntriGlosarium[] = bacaGlosarium(glosariumMd);
+const denganSinonimTambahan = (entri: EntriGlosarium): EntriGlosarium =>
+  ({ ...entri, sinonim: [...entri.sinonim, ...(SINONIM_TAMBAHAN[entri.id] ?? [])] });
+
+export const GLOSARIUM: EntriGlosarium[] = [
+  ...bacaGlosarium(glosariumMd).map(denganSinonimTambahan),
+  ...bacaGlosarium(GLOSARIUM_TAMBAHAN_MD),
+];
 
 const menurutSinonim = new Map(GLOSARIUM.flatMap(entri => entri.sinonim.map(sinonimIni => [sinonimIni, entri] as const)));
 export const cariIstilah = (id: string): EntriGlosarium | undefined => menurutSinonim.get(id);

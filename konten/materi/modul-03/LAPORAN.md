@@ -24,7 +24,7 @@ Cek akhir seluruh folder (`pnpm materi:cek konten/materi`): 12 berkas, 0 galat, 
 | Pelajaran | Butir | Status |
 |---|---|---|
 | 3-1 | 6, 7, 17 | syarat saudari kandung/sebapak menyebut kakek dan menautkan bab 08; ibu menghalangi semua nenek hanya ditautkan; tanpa KHI |
-| 3-2 | 7, 17 | ibu menghalangi semua nenek utuh; nenek pihak ibu tetap mewarisi meski ayah ada; khilaf K04-1/K04-2 disebut dengan madzhab |
+| 3-2 | 7, 17 | ibu menghalangi semua nenek utuh; nenek pihak ibu tetap mewarisi meski ayah ada; khilaf K04-1/K04-2 disebut dengan mazhab |
 | 3-3 | 6, 9, 17 | syarat saudari tidak dirinci di sini (ditautkan ke 3-4); anak laki-laki tidak pernah terhijab hirman disebut eksplisit |
 | 3-4 | 6, 9, 17 | kakek disebut pada syarat saudari kandung dan pembagian dialihkan ke bab 08, bukan disamakan dengan ayah; tanpa KHI |
 
@@ -43,7 +43,7 @@ Dipusatkan di sini sesuai keputusan pemilik 2026-12-01:
 - **Bagian saudari kandung saat menjadi penerima sisa** tidak dijelaskan besarannya di KB; 3-4 hanya menulis "mengambil sisa" tanpa angka tambahan.
 - **Contoh *qarib masy'um*** tidak ada di KB 4.11 sebagai kasus bernomor; 3-4 memakai susunan yang sama dengan kasus 17 bab 16 (suami, ibu, saudari kandung, saudara dan saudari sebapak).
 - **Catatan pemeriksa (G-Luar, calon permintaan)**: chip `[[...]]` bertooltip di dalam sel tabel tidak dikenali `materi:cek` (escape `\|` terbaca sebagai slug); sementara ini istilah dipindahkan ke prosa. Pemeriksa tidak diubah.
-- **Koherensi KB**: 04.8 menulis "sebagian riwayat Hanbali" untuk K04-2, sedangkan 18 menandai [HNB] "tidak terhijab (zhahir madzhab)". Materi mengikuti 04.8; perlu satu putusan redaksi KB (bukan keputusan orkestrator).
+- **Koherensi KB**: 04.8 menulis "sebagian riwayat Hanbali" untuk K04-2, sedangkan 18 menandai [HNB] "tidak terhijab (zhahir mazhab)". Materi mengikuti 04.8; perlu satu putusan redaksi KB (bukan keputusan orkestrator).
 
 ## Gerbang
 

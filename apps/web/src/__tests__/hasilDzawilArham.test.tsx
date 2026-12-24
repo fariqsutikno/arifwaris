@@ -92,7 +92,7 @@ describe.each([
     const layar = render(<Hasil kasus={kasus} idSesi="uji" tujuan={null} kirim={() => {}} />);
     let teks = layar.container.textContent!;
     let jendelaDibuka = 0;
-    for (const tombol of [...layar.container.querySelectorAll('.tabel-faraidh tbody tr[tabindex], tbody tr[tabindex]')]) {
+    for (const tombol of [...layar.container.querySelectorAll('tbody .orang-tombol')]) {
       fireEvent.click(tombol);
       const jendela = screen.queryByRole('dialog');
       if (!jendela) continue;

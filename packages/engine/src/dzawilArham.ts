@@ -69,7 +69,7 @@ function gerbangMadzhab(input: InputEngine): BukanOk | undefined {
   }
   // [K14-2] [HNF] metode qarabah belum diimplementasikan; [MLK] metodenya belum ada di matriks.
   if (input.ruleset === 'hanafi' || input.ruleset === 'maliki') {
-    return { status: 'TIDAK_DIDUKUNG', alasan: 'Metode pembagian dzawil arham untuk madzhab ini belum didukung.', refs: ['K14-2'] };
+    return { status: 'TIDAK_DIDUKUNG', alasan: 'Metode pembagian dzawil arham untuk mazhab ini belum didukung.', refs: ['K14-2'] };
   }
   return undefined;
 }
@@ -128,7 +128,7 @@ function saringMawani(input: InputEngine, calon: PeranAhliWaris[]):
   { boleh: PeranAhliWaris[]; statusMani: Record<IdOrang, StatusOrang>; jejak: LangkahJejak[] } | BukanOk {
   const pertanyaan: Pertanyaan[] = calon
     .filter(peran => input.graf.orang[peran.idOrang]!.agama === 'tidakDiketahui')
-    .map(peran => ({ idOrang: peran.idOrang, isian: 'agama', alasan: 'Agama belum diisi; beda agama menghalangi waris (bab 2.4).' }));
+    .map(peran => ({ idOrang: peran.idOrang, isian: 'agama', alasan: 'Agama belum diisi; beda agama menghalangi waris.' }));
   if (pertanyaan.length > 0) return { status: 'PERLU_INPUT', pertanyaan };
 
   const boleh: PeranAhliWaris[] = [];

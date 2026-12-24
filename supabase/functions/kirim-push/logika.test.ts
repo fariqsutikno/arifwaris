@@ -9,7 +9,7 @@ const kandidat = (isi: Partial<Kandidat>): Kandidat => ({
 
 test('streak terancam: judul dan isi dari diksi bawaan dengan sisipan', () => {
   expect(susunKabar(kandidat({}), {}, 'id')).toEqual({
-    judul: 'Streak 5 harimu belum aman', isi: 'Selesaikan satu pelajaran atau soal hari ini untuk menjaganya.', tautan: '#/belajar', tag: 'streak_terancam:2026-10-01',
+    judul: 'Kamu sudah 5 hari belajar berturut-turut', isi: 'Satu soal singkat hari ini melanjutkannya, atau lewati; tidak apa-apa.', tautan: '#/belajar', tag: 'streak_terancam:2026-10-01',
   });
 });
 
@@ -17,15 +17,12 @@ test('diksi terbit menang atas bawaan, dan bahasa Arab dipakai bila ada (selain 
   const teks = { 'notifikasi.streak_ingat_judul': { id: 'Awas, {jumlah} hari!', ar: 'انتبه {jumlah}' } };
   expect(susunKabar(kandidat({}), teks, 'id').judul).toBe('Awas, 5 hari!');
   expect(susunKabar(kandidat({}), teks, 'ar').judul).toBe('انتبه 5');
-  expect(susunKabar(kandidat({}), {}, 'ar').judul).toBe('Streak 5 harimu belum aman');
+  expect(susunKabar(kandidat({}), {}, 'ar').judul).toBe('Kamu sudah 5 hari belajar berturut-turut');
 });
 
-test('peringkat pekan: isi mengikuti arah', () => {
-  const pekan = (parameter: Kandidat['parameter']) => susunKabar(kandidat({ jenis: 'peringkat_pekan', mendesak: false, parameter, tautan: '#/peringkat' }), {}, 'id');
-  expect(pekan({ peringkat: 3, arah: 'naik', selisih: 2 })).toMatchObject({ judul: 'Peringkatmu pekan lalu: 3', isi: 'Naik 2 peringkat dari pekan sebelumnya.' });
-  expect(pekan({ peringkat: 5, arah: 'turun', selisih: 4 }).isi).toBe('Turun 4 peringkat dari pekan sebelumnya.');
-  expect(pekan({ peringkat: 1, arah: 'sama', selisih: 0 }).isi).toBe('Sama dengan pekan sebelumnya.');
-  expect(pekan({ peringkat: 1, arah: 'awal', selisih: 0 }).isi).toBe('Pekan baru sudah dimulai. Kumpulkan XP untuk naik peringkat.');
+test('ringkasan pekan lalu: hari belajar dan XP, tanpa arah peringkat (BRD-040)', () => {
+  const pekan = susunKabar(kandidat({ jenis: 'peringkat_pekan', mendesak: false, parameter: { hari: 4, xp: 120 }, tautan: '#/peringkat' }), {}, 'id');
+  expect(pekan).toMatchObject({ judul: 'Ringkasan pekan lalu', isi: 'Pekan lalu kamu belajar 4 hari dan mengumpulkan 120 XP.' });
 });
 
 test('pilihPerBatas: semua mendesak lolos, kabar biasa hanya satu per pengguna', () => {

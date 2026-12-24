@@ -5,6 +5,7 @@
 import type { IdOrang } from '@waris/engine';
 import { hitungIsian, labelOrangChecklist } from './checklist';
 import type { Kasus } from './kasus';
+import { urutanKata } from './urutanKata';
 import { daftarAlmarhum, kerabatDari, namaJelas, terapkanKeadaan } from './keadaanOrang';
 
 export const mayitLatihan = (kasus: Kasus): IdOrang[] => daftarAlmarhum(kasus);
@@ -23,14 +24,15 @@ export function tandaiWafatSebelumDibagi(kasus: Kasus, idOrang: IdOrang, wafat: 
 
 export { geserUrutan } from './antreanUrutan';
 
-/** Satu sumber penomoran: label yang kembar dalam satu daftar diberi nomor urut ("Anak laki-laki 1", "Anak laki-laki 2"). */
+/** Satu sumber penomoran: label yang kembar dalam satu daftar diberi urutan ("Anak laki-laki pertama", "Anak laki-laki kedua"). */
 export function nomorKembar(label: string[]): string[] {
   const urutan = new Map<string, number>();
   return label.map(satu => {
-    if (label.filter(lain => lain === satu).length < 2) return satu;
-    const nomor = (urutan.get(satu) ?? 0) + 1;
-    urutan.set(satu, nomor);
-    return `${satu} ${nomor}`;
+    const jumlah = label.filter(lain => lain === satu).length;
+    if (jumlah < 2) return satu;
+    const indeks = urutan.get(satu) ?? 0;
+    urutan.set(satu, indeks + 1);
+    return `${satu} ${urutanKata(indeks, jumlah)}`;
   });
 }
 

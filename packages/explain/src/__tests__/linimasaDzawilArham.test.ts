@@ -31,6 +31,15 @@ describe('linimasa dzawil arham', () => {
     expect(jumlah).toBeGreaterThan(5);
   });
 
+  it('DA-01: pohon tampil di tahap dzawil arham dan di hasil, langkah tanzil menyorot kerabat dan perantara (HSL-169)', () => {
+    const linimasa = linimasaDari('DA-01');
+    const arham = linimasa.tahap.find(satu => satu.id === 'dzawilArham')!;
+    expect(arham.langkah[0]!.visual?.jenis).toBe('pohon');
+    const menyorot = arham.langkah.filter(langkah => langkah.visual?.jenis === 'pohon' && Object.keys(langkah.visual.sorot).length === 2);
+    expect(menyorot.length).toBeGreaterThan(0);
+    expect(linimasa.tahap.find(satu => satu.id === 'hasil')!.langkah[0]!.visual?.jenis).toBe('pohon');
+  });
+
   it('DA-01 (khalah dan \'ammah): tanzil, bagi di antara perantara, lalu diturunkan', () => {
     const tahap = linimasaDari('DA-01').tahap.find(satu => satu.id === 'dzawilArham')!;
     const teks = tahap.langkah.map(langkah => keTeksBiasa(langkah.narasi)).join(' ');
@@ -39,5 +48,24 @@ describe('linimasa dzawil arham', () => {
     expect(teks).toContain('Bagian ayah, 2 dari 3, diteruskan kepada kerabat kedua');
     expect(teks).toContain('kerabat yang bukan penerima bagian pasti');
     expect(tahap.langkah.map(langkah => langkah.jenis)).toContain('jembatan');
+  });
+});
+
+describe('gabung pasangan dua langkah (HSL-161, KB 14.9)', () => {
+  const teksArham = (id: string) => linimasaDari(id).tahap.find(satu => satu.id === 'dzawilArham')!.langkah.map(langkah => keTeksBiasa(langkah.narasi)).join(' ');
+
+  it('DA-09 istri + anak saudari: fardh penuh dari 4 bagian, lalu sisa 3 untuk dzawil arham; 1 + 3 = 4', () => {
+    const teks = teksArham('DA-09');
+    expect(teks).toContain('mendapat 1/4 penuh dari 4 bagian, tanpa dikurangi.');
+    expect(teks).toContain('3 bagian sisanya untuk dzawil arham; 1 + 3 = 4.');
+  });
+
+  it('DA-08 suami: 1/2 penuh dari 2 bagian', () => {
+    expect(teksArham('DA-08')).toMatch(/mendapat 1\/2 penuh dari 2 bagian/);
+  });
+
+  it('DA-10 empat istri (tashih zaujiyyah): tetap kalimat perbandingan lama, tanpa klaim 1/4 penuh', () => {
+    expect(teksArham('DA-10')).not.toContain('penuh dari');
+    expect(teksArham('DA-10')).toContain('sehingga pembaginya menjadi 16.');
   });
 });

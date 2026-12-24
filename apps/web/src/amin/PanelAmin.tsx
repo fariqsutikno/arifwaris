@@ -27,6 +27,8 @@ interface Props {
   saatLanjutan: (lanjutan: Lanjutan) => void;
   saatNilai: (jawaban: Jawaban, nilai: 1 | -1 | null) => void;
   saatBukaContoh: (contoh: TabelContoh) => void;
+  /** Persetujuan `ai_konteks`: tanpa ini pertanyaan tidak dikirim (SEC-018). */
+  izinKonteks: boolean;
   saatIzinKonteks: () => void;
   saatMasuk: (() => void) | undefined;
   saatTutup: () => void;
@@ -37,6 +39,7 @@ const SARAN = ['amin.saran_mulai', 'amin.saran_simpan', 'amin.saran_beda'] as co
 export function PanelAmin(props: Props) {
   const { saldo, konteks, pesan, menunggu, perluMasuk, kutipan } = props;
   const [tulisan, setTulisan] = useState('');
+  const [cobaTanpaIzin, setCobaTanpaIzin] = useState(false);
   const akhir = useRef<HTMLDivElement>(null);
   const kolom = useRef<HTMLTextAreaElement>(null);
   const terakhirJawab = [...pesan].reverse().find(isi => isi.jenis === 'jawab')?.kunci;
@@ -50,7 +53,11 @@ export function PanelAmin(props: Props) {
     return () => document.removeEventListener('keydown', tutupDenganEsc);
   }, [props.saatTutup]);
 
-  const kirim = (pertanyaan: string) => { props.saatTanya(pertanyaan); setTulisan(''); };
+  const kirim = (pertanyaan: string) => {
+    if (!props.izinKonteks) return setCobaTanpaIzin(true);   // ketikan tetap ada; pesan di blok persetujuan menjelaskan
+    props.saatTanya(pertanyaan);
+    setTulisan('');
+  };
   const kirimTulisan = () => {
     const isi = tulisan.trim() || (kutipan ? t('amin.pertanyaan_bawaan') : '');
     if (isi && !menunggu && !perluMasuk) kirim(isi);
@@ -72,6 +79,7 @@ export function PanelAmin(props: Props) {
         {konteks.jenis === 'terbatas' && !perluMasuk && <button type="button" className="amin-tautan amin-redup" onClick={props.saatIzinKonteks}>{t('amin.izinkan')}</button>}
       </div>
       <div className="amin-isi" role="log">
+        {!perluMasuk && !props.izinKonteks && <MintaPersetujuan ditolak={cobaTanpaIzin} saatSetuju={props.saatIzinKonteks} />}
         {perluMasuk ? <PerluMasuk saatMasuk={props.saatMasuk} /> : pesan.length === 0 && <Kosong saatSaran={kirim} />}
         {!perluMasuk && pesan.map(isi => <Butir key={isi.kunci} butir={isi} terakhir={isi.kunci === terakhirJawab} {...props} />)}
         {menunggu && <p className="amin-menunggu">{t('amin.menunggu')}</p>}
@@ -87,8 +95,20 @@ export function PanelAmin(props: Props) {
           onKeyDown={event => { if (event.key === 'Enter' && !event.shiftKey) { event.preventDefault(); kirimTulisan(); } }} />
         <button type="submit" className="amin-kirim" aria-label={t('amin.kirim')} aria-disabled={menunggu || perluMasuk || undefined}><Ikon nama="kirim" ukuran={18} /></button>
       </form>
+      <p className="amin-sub">{t('amin.jangan_nama')}</p>
       <a className="amin-tautan amin-redup amin-percakapan" href={tautanAmin()}>{t('amin.percakapanmu')}</a>
     </aside>
+  );
+}
+
+function MintaPersetujuan({ ditolak, saatSetuju }: { ditolak: boolean; saatSetuju: () => void }) {
+  return (
+    <div className="amin-sistem amin-kuning">
+      <h3><Ikon nama="kunci" ukuran={18} />{t('amin.persetujuan_judul')}</h3>
+      <p>{t('amin.persetujuan_isi')}</p>
+      {ditolak && <p role="alert">{t('amin.persetujuan_kirim')}</p>}
+      <button type="button" className="amin-btn" onClick={saatSetuju}>{t('amin.persetujuan_setuju')}</button>
+    </div>
   );
 }
 

@@ -77,12 +77,13 @@ export function KartuLangkah({ daftarBab, dataPeran, ringkasan, sembunyiNominal,
         {terkunci && <span className="lencana-kunci"><Ikon nama="kunci" ukuran={14} /> {t('umum.terkunci')}</span>}
         <span className="panah-lipat" aria-hidden="true" />
       </button>
-      {modeBaru && linimasa && babak && <LangkahDemiLangkah linimasa={linimasa} babak={babak} ringkasanAkhir={ringkasan} sembunyiNominal={sembunyiNominal} pohon={pohon} saatTutup={() => setModeBaru(false)} />}
+      {modeBaru && linimasa && babak && <LangkahDemiLangkah linimasa={linimasa} babak={babak} ringkasanAkhir={ringkasan} dataPeran={dataPeran} sembunyiNominal={sembunyiNominal} pohon={pohon} saatTutup={() => setModeBaru(false)} />}
       {terbuka && (terkunci ? (
         <div className="isi-kartu-sisi">
           <div className="langkah-terkunci">
             <b>{t('hitung.jawab_soalnya_dulu')}</b>
-            <p>{t('hitung.langkah_perhitungan_terbuka_setelah_jawabanmu_di')} <i>{t('hitung.jawabanmu')}</i> {t('hitung.benar_atau_setelah_kamu_membuka_jawabannya')}</p>
+            <p>{t('hitung.langkah_terkunci_isi')}</p>
+            <button type="button" className="tautan-aksi" onClick={() => document.getElementById('judul-tabel-latihan')?.scrollIntoView({ block: 'center' })}>{t('hitung.ke_tabelmu')}</button>
           </div>
         </div>
       ) : (
@@ -101,7 +102,7 @@ export function KartuLangkah({ daftarBab, dataPeran, ringkasan, sembunyiNominal,
                   {daftarBab.map((bab, nomor) => (
                     <button key={nomor} type="button" aria-current={nomor === indeks ? 'step' : undefined}
                       className={dibaca.has(nomor) && nomor !== indeks ? 'kelar' : undefined} onClick={() => keLangkah(nomor)}>
-                      <b aria-hidden="true">{dibaca.has(nomor) && nomor !== indeks ? '✓' : nomor + 1}</b><span>{tanpaNomor(bab.bab.judul)}</span>
+                      <b aria-hidden="true">{dibaca.has(nomor) && nomor !== indeks ? <Ikon nama="benar" ukuran={14} /> : nomor + 1}</b><span>{tanpaNomor(bab.bab.judul)}</span>
                     </button>
                   ))}
                 </nav>

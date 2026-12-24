@@ -4,7 +4,7 @@
 
 import type { KunciAhliWaris } from '@waris/engine';
 import { tambahAhliWaris } from './checklist';
-import { KELOMPOK_CHECKLIST, kasusBaru, type Kasus } from './kasus';
+import { KELOMPOK_CHECKLIST, kasusBaruBertanyaHamil, type Kasus } from './kasus';
 import { adaSlotKosong } from './kelompok';
 import { t } from './terjemah';
 
@@ -26,7 +26,7 @@ export const SUSUNAN_CEPAT: SusunanCepat[] = [
 
 /** Susunan cepat = daftar ahli waris yang sudah pasti (seperti checklist lama): kelompok lain dianggap dijawab "tidak ada" (spec 9.2), dan pengisi tidak ditanya "Kamu". */
 export const kasusDariSusunan = (susunan: Pick<SusunanCepat, 'pewaris' | 'ahliWaris'>): Kasus => {
-  const kasus = susunan.ahliWaris.reduce((hasil, kunci) => ({ ...hasil, graf: tambahAhliWaris(hasil.graf, hasil.graf.idPewaris, kunci) }), kasusBaru(susunan.pewaris, 'nyata'));
+  const kasus = susunan.ahliWaris.reduce((hasil, kunci) => ({ ...hasil, graf: tambahAhliWaris(hasil.graf, hasil.graf.idPewaris, kunci) }), kasusBaruBertanyaHamil(susunan.pewaris, 'nyata'));
   const idPewaris = kasus.graf.idPewaris;
   // Bagian tetap yang slotnya kosong (mis. Ayah tidak disebut) tetap ditanya: keadaan Ayah tidak boleh ditebak.
   const dijawab = KELOMPOK_CHECKLIST.filter(jenis => !adaSlotKosong(kasus, { id: `${jenis}:${idPewaris}`, milik: idPewaris, jenis }));

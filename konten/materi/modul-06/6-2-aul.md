@@ -47,7 +47,7 @@ Persoalan ini diajukan kepada 'Umar bin al-Khaththab. Beliau memutuskan bahwa ti
 didahulukan. Penyebutnya diperbesar menjadi 7 sehingga bagian semua ahli waris berkurang secara sebanding dengan
 hak masing-masing.
 
-Bagian dua saudari berasal dari ayat kalalah. Cari sendiri kata kuncinya:
+Bagian dua saudari berasal dari ayat [[kalalah|kalalah]]. Cari sendiri kata kuncinya:
 
 ```ayat
 sumber: An-Nisa’ 176 (potongan)
@@ -75,7 +75,7 @@ Ibnu 'Abbas menyelisihi keputusan 'Umar setelah 'Umar wafat. Pendapat itu tidak 
 
 ### Definisi
 
-Secara istilah, [[aul|'aul]] adalah keadaan ketika jumlah saham melebihi penyebut bersama sehingga bagian setiap
+Secara istilah, [[aul|'aul]] adalah keadaan ketika jumlah [[saham|saham]] melebihi penyebut bersama sehingga bagian setiap
 ahli waris berkurang secara sebanding. Cara menyelesaikannya adalah dengan menjumlahkan seluruh saham, lalu
 menjadikan hasilnya sebagai penyebut baru. Saham setiap ahli waris tetap, sedangkan penyebutnya berubah.
 
@@ -171,9 +171,10 @@ penjelasan: Saham 3 + 2 + 8 = 13 dari penyebut 12. Penyebut naik menjadi 13 dan 
 kode: K-6.2-4
 tingkat: menengah
 tanya: Hitung dulu: seorang perempuan wafat meninggalkan suami, ibu, dan dua saudari kandung. Ibu 1/6 karena ada dua saudari. Berapa penyebut akhir setelah 'aul?
-- 6 | Belum tepat. Jumlah saham melebihi 6, jadi terjadi 'aul ([[#3]]).
 - 7 | Belum tepat. Angka 7 hanya jika ibu tidak ikut ([[#4a]]).
 * 8 | Tepat. Suami 3 + ibu 1 + dua saudari 4 = 8, jadi 'aul dari 6 ke 8.
+- 6 | Belum tepat. Jumlah saham melebihi 6, jadi terjadi 'aul ([[#3]]).
+- 9 | Belum tepat. Itu bila ibu mendapat 1/3; dengan dua saudari, ibu 1/6, jadi jumlahnya 8.
 pembahasan: Dari ashl 6, jumlah saham 3 + 1 + 4 = 8 dijadikan penyebut baru.
 rujukan: R09-3, R09-4
 ```
@@ -232,7 +233,7 @@ penjelasan: Saham 3 + 4 + 4 + 16 = 27 dari penyebut 24. Istri 1/8 menjadi 3/27, 
 
 **Asal nama:** kasus ini pernah ditanyakan kepada 'Ali bin Abi Thalib. Beliau langsung menjawab bahwa bagian
 seperdelapan milik istri telah berubah menjadi sepersembilan. Sebagian riwayat menyebutkan bahwa pertanyaan
-tersebut diajukan ketika beliau berada di atas mimbar. Karena itu, kasus ini dikenal sebagai al-Minbariyyah.
+tersebut diajukan ketika beliau berada di atas mimbar. Karena itu, kasus ini dikenal sebagai al-[[minbariyyah|Minbariyyah]].
 
 ```dasar
 Fatwa 'Ali diriwayatkan oleh al-Baihaqi dan Ibnu Abi Syaibah tanpa menyebut mimbar. Keterangan tentang mimbar terdapat pada sebagian jalur riwayat dan disebutkan dalam Raudhah ath-Thalibin.
@@ -290,9 +291,9 @@ rujukan: R09-4
 kode: K-6.2-2
 tingkat: dasar
 tanya: Pada kasus suami dan dua saudari kandung, bagaimana 'aul membagi harta?
-- Suami tetap mendapat 1/2, dan dua saudari mendapat sisanya | Belum tepat. Dalam 'aul, semua ahli waris berkurang, bukan hanya saudari ([[#2b]]).
 * Suami mendapat 3/7 dan dua saudari mendapat 4/7 | Tepat. Penyebut menjadi 7, sedangkan sahamnya tetap 3 dan 4.
 - Dua saudari gugur karena harta sudah habis | Belum tepat. Dua saudari adalah pemilik bagian pasti, sehingga tidak ada yang digugurkan.
+- Suami tetap mendapat 1/2, dan dua saudari mendapat sisanya | Belum tepat. Dalam 'aul, semua ahli waris berkurang, bukan hanya saudari ([[#2b]]).
 pembahasan: Jumlah saham 3 + 4 = 7 dijadikan sebagai penyebut yang baru.
 rujukan: R09-3
 ```
@@ -301,9 +302,10 @@ rujukan: R09-3
 kode: K-6.2-3
 tingkat: menengah
 tanya: Seorang perempuan wafat dan meninggalkan suami, dua saudari kandung, dan seorang paman kandung. Berapa bagian paman?
-- Ia mendapat sisa harta | Belum tepat. Bagian pasti suami dan dua saudari sudah melebihi harta, sehingga tidak ada sisa ([[#3]]).
-* Ia tidak mendapat apa pun | Tepat. Suami mendapat 3 dan dua saudari mendapat 4 dari 6, sehingga terjadi 'aul menjadi 7 dan ashabah tidak mendapat bagian.
 - Ia mendapat 1/6 | Belum tepat. Paman tidak memiliki bagian pasti.
+- Ia berbagi sisa dengan dua saudari kandung | Belum tepat. Tidak ada sisa; lagi pula saudari kandung di sini pemilik bagian pasti 2/3, bukan ashabah.
+* Ia tidak mendapat apa pun | Tepat. Suami mendapat 3 dan dua saudari mendapat 4 dari 6, sehingga terjadi 'aul menjadi 7 dan ashabah tidak mendapat bagian.
+- Ia mendapat sisa harta | Belum tepat. Bagian pasti suami dan dua saudari sudah melebihi harta, sehingga tidak ada sisa ([[#3]]).
 pembahasan: Ashabah hanya mengambil sisa harta, sedangkan dalam kasus 'aul tidak ada sisa harta.
 rujukan: R09-3, R06-7
 ```
@@ -312,9 +314,10 @@ rujukan: R09-3, R06-7
 kode: K-6.2-5
 tingkat: sulit
 tanya: Sari berkata, "Ashl 8 juga bisa 'aul menjadi 9 kalau ahli warisnya banyak." Bagaimana menilai pendapat Sari?
+- Benar, asal ibunya mendapat 1/6 | Belum tepat. Bagian ibu tidak mengubah daftar ashl yang dapat 'aul ([[#4]]).
 - Benar, 'aul bisa terjadi pada semua ashl | Belum tepat. Hanya ashl 6, 12, dan 24 yang dapat mengalami 'aul ([[#4]]).
 * Salah, ashl 8 tidak pernah mengalami 'aul; hasil 9 menandakan ada bagian yang keliru | Tepat. Ashl 2, 3, 4, dan 8 tidak pernah 'aul, jadi hitungannya perlu diperiksa ulang.
-- Benar, asal ibunya mendapat 1/6 | Belum tepat. Bagian ibu tidak mengubah daftar ashl yang dapat 'aul ([[#4]]).
+- Benar, tetapi hanya menjadi 9 bila ada suami | Belum tepat. Kehadiran suami tidak membuat ashl 8 dapat 'aul; hanya 6, 12, dan 24.
 pembahasan: Hanya tiga ashl yang dapat 'aul, dengan tujuan terbatas: 6 ke 7 sampai 10, 12 ke 13, 15, 17, dan 24 ke 27.
 rujukan: R09-4
 ```
@@ -326,7 +329,7 @@ Dengan cara ini, bagian semua ahli waris berkurang secara sebanding, sedangkan p
 mereka tetap sama.
 
 - 'Aul pertama kali diputuskan oleh 'Umar, kemudian menjadi ijma'.
-- Hanya tiga ashl yang dapat mengalami 'aul, yaitu ashl 6 (menjadi 7, 8, 9, atau 10), ashl 12 (menjadi 13, 15, atau 17), dan ashl 24 (menjadi 27). Angka di luar itu menandakan adanya kesalahan.
+- Hanya tiga ashl yang dapat mengalami 'aul, yaitu ashl 6, 12, dan 24. Ashl 6 menjadi 7, 8, 9, atau 10. Ashl 12 menjadi 13, 15, atau 17. Ashl 24 menjadi 27. Angka di luar itu menandakan adanya kesalahan.
 - Dua kasus yang memiliki nama adalah al-Minbariyyah (dari 24 menjadi 27) dan Umm al-Furukh (dari 6 menjadi 10).
 - Jika terjadi 'aul, ashabah tidak mendapat bagian apa pun.
 

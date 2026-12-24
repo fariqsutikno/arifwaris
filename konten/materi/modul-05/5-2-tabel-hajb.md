@@ -6,14 +6,14 @@ judul: Tabel hajb, cucu perempuan, dan saudari sebapak
 tujuan: Setelah pelajaran ini kamu bisa memeriksa penggugur setiap ahli waris dan pengecualian cucu perempuan serta saudari sebapak.
 durasi: 10
 tahap: hajb
-prasyarat: 5-1-hajb
+prasyarat: 5-1b-hajb-hirman
 singgung: 
 ---
 
 ```alur
 tahap: hajb
 tanya: Siapa menggugurkan siapa, dan kapan perempuan tetap mendapat melalui mu'ashshib?
-bekal: kaidah pada [[>5-1-hajb]]
+bekal: kaidah pada [[>5-1b-hajb-hirman]]
 hasil: daftar penerima yang siap ditentukan bagiannya
 ```
 
@@ -94,7 +94,7 @@ Kata “semua di atas” menunjukkan urutan kekuatan, bukan berarti semua orang 
 
 Cucu perempuan mendapat 1/6 bersama satu anak perempuan jika tidak ada [[muashshib|mu'ashshib]]. Ini adalah [[takmilah-tsulutsain|penyempurna 2/3]]. Jika anak perempuan berjumlah dua atau lebih, jatah 2/3 telah penuh sehingga cucu perempuan gugur, kecuali ada laki-laki yang mengashabahkannya.
 
-Cucu laki-laki sederajat membuatnya menjadi ashabah bil ghair. Cucu laki-laki yang lebih rendah juga dapat menariknya menjadi ashabah jika ia membutuhkan, yakni jika ia tidak mendapat bagian pasti karena 2/3 telah dihabiskan perempuan di atasnya. Keadaan ini disebut [[qarib-mubarak]]. Namun, bila cucu perempuan sudah menerima 1/6, laki-laki yang lebih rendah tidak mengubahnya menjadi ashabah.
+Cucu laki-laki sederajat membuatnya menjadi ashabah bil ghair. Cucu laki-laki yang lebih rendah juga dapat menariknya menjadi ashabah jika ia membutuhkan. Maksudnya, jika ia tidak mendapat bagian pasti karena 2/3 telah dihabiskan perempuan di atasnya. Keadaan ini disebut [[qarib-mubarak]]. Namun, bila cucu perempuan sudah menerima 1/6, laki-laki yang lebih rendah tidak mengubahnya menjadi ashabah.
 
 Kasus pembuka menampilkan dua anak perempuan yang menerima 2/3, kemudian cucu perempuan dan cucu laki-laki sederajat membagi sisa 1/3 dengan rasio 1:2. Kehadiran mu'ashshib membuat cucu perempuan yang tadinya gugur ikut mendapat bagian.
 
@@ -168,9 +168,10 @@ Kesalahan yang sering terjadi ialah menganggap semua laki-laki pada jalur keturu
 kode: K-5.2-1
 tingkat: menengah
 tanya: Dua anak perempuan hadir bersama cucu perempuan tanpa mu'ashshib. Bagaimana cucu perempuan?
-* Gugur | Tepat. Cucu perempuan gugur bersama dua anak perempuan atau lebih jika tidak ada mu'ashshib.
 - Selalu mendapat 1/6 | Belum tepat. Dua anak perempuan telah mengambil 2/3 ([[#2]]).
+* Gugur | Tepat. Cucu perempuan gugur bersama dua anak perempuan atau lebih jika tidak ada mu'ashshib.
 - Mendapat 1/2 | Belum tepat. Bagian tunggalnya tidak berlaku bersama dua anak perempuan ([[#2]]).
+- Mengambil sisa bersama dua anak perempuan | Belum tepat. Tanpa cucu laki-laki sebagai mu'ashshib, cucu perempuan tidak menerima sisa.
 pembahasan: Cucu perempuan gugur bersama dua anak perempuan atau lebih jika tidak ada mu'ashshib.
 rujukan: R04-13
 ```
@@ -182,6 +183,7 @@ tanya: Dua saudari kandung hadir bersama saudari sebapak dan anak laki-laki saud
 * Tidak | Tepat. Saudari sebapak tidak mempunyai qarib mubarak dari anak laki-laki saudara.
 - Ya, karena sama-sama sebapak | Belum tepat. Keponakan tidak berfungsi sebagai saudara sebapak ([[#2]]).
 - Ya, setiap ashabah laki-laki dapat mengashabahkannya | Belum tepat. Mu'ashshib saudari sebapak hanya saudara sebapak ([[#2]]).
+- Ya, tetapi hanya bila saudari kandungnya satu orang | Belum tepat. Jumlah saudari kandung tidak mengubah apa pun; keponakan tidak pernah mengashabahkan saudari sebapak.
 pembahasan: Saudari sebapak tidak mempunyai qarib mubarak dari anak laki-laki saudara.
 rujukan: R04-15
 ```
@@ -191,6 +193,7 @@ kode: K-5.2-3
 tingkat: menengah
 tanya: Satu anak perempuan hadir bersama cucu perempuan, tanpa cucu laki-laki. Berapa bagian cucu perempuan?
 - 1/2 | Belum tepat. Itu bagian bila ia sendirian ([[#3]]).
+- 1/3 | Belum tepat. Cucu perempuan tidak pernah mendapat 1/3; bersama satu anak perempuan ia mendapat 1/6.
 * 1/6 | Tepat. Ia menyempurnakan 2/3 bersama satu anak perempuan.
 - Gugur | Belum tepat. Gugur hanya bila anak perempuan dua atau lebih tanpa mu'ashshib ([[#3]]).
 pembahasan: Satu anak perempuan mengambil 1/2, cucu perempuan mengambil 1/6 sehingga genap 2/3.
@@ -201,9 +204,10 @@ rujukan: R04-12
 kode: K-5.2-4
 tingkat: sulit
 tanya: Temanmu berkata, "Ada cucu laki-laki di bawahnya, jadi cucu perempuan yang sudah mendapat 1/6 pasti ikut menjadi ashabah." Bagaimana kamu menilainya?
-- Benar, laki-laki selalu mengashabahkan perempuan di atasnya | Belum tepat. Kebutuhan tetap diperiksa ([[#3]]).
 * Keliru: bila cucu perempuan sudah mendapat 1/6, laki-laki yang lebih rendah tidak mengubahnya menjadi ashabah | Tepat. Qarib mubarak hanya untuk cucu perempuan yang tidak mendapat bagian pasti.
+- Benar, laki-laki selalu mengashabahkan perempuan di atasnya | Belum tepat. Kebutuhan tetap diperiksa ([[#3]]).
 - Keliru: cucu laki-laki yang lebih rendah menggugurkannya | Belum tepat. Yang lebih rendah tidak menggugurkan yang di atasnya ([[#3]]).
+- Keliru: cucu perempuan itu berbagi 1/6 dengan cucu laki-laki yang lebih rendah | Belum tepat. Cucu laki-laki yang lebih rendah mengambil sisa sendiri; 1/6 tetap utuh milik cucu perempuan.
 pembahasan: Cucu perempuan yang sudah menerima 1/6 tidak membutuhkan mu'ashshib, sehingga laki-laki yang lebih rendah tidak mengubah statusnya.
 rujukan: R04-13
 ```

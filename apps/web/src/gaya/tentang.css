@@ -1,0 +1,144 @@
+/* Halaman Tentang (acuan: docs/design/mockup-tentang.html). `.cabang` = garis dari satu induk ke beberapa anak; `naik` = anak di atas,
+   `rebah` = di HP garisnya pindah ke kiri dan kotaknya bertumpuk. */
+.isi-tentang{display:grid;gap:72px;max-width:1180px;margin:0 auto;padding:44px var(--sisi) 56px}
+.isi-tentang>section{min-width:0}
+.isi-tentang h2{margin:0 0 8px;font:600 30px/1.25 var(--font-display);letter-spacing:-.01em;text-wrap:balance}
+.isi-tentang h3{margin:0 0 6px;font:600 20px/1.3 var(--font-display)}
+.isi-tentang :is(p,ul,ol,dl,dd,figure){margin:0}
+.isi-tentang :is(ul,ol){padding:0;list-style:none}
+.isi-tentang .buka{max-width:66ch;margin-bottom:28px;font-size:17px;color:var(--ink-muted)}
+.isi-tentang .ya .ikon{color:var(--sukses)}
+.isi-tentang .belum .ikon{color:var(--aksen-tua)}
+.isi-tentang .tanda{display:inline-block;padding:2px 10px;border-radius:var(--radius-sm);background:var(--mint);font:600 14px/1.5 var(--font-sans);color:var(--ink)}
+
+.isi-tentang .cabang{display:grid;grid-auto-flow:column;grid-auto-columns:1fr}
+.isi-tentang .cabang>li{position:relative;padding:28px 8px 0}
+.isi-tentang .cabang>li::before{content:"";position:absolute;top:0;inset-inline:0;border-top:2px solid var(--garis-bagan)}
+.isi-tentang .cabang>li:first-child::before{inset-inline-start:50%}
+.isi-tentang .cabang>li:last-child::before{inset-inline-end:50%}
+.isi-tentang .cabang>li::after{content:"";position:absolute;top:0;inset-inline-start:calc(50% - 1px);height:28px;border-inline-start:2px solid var(--garis-bagan)}
+.isi-tentang .cabang.naik>li{display:flex;padding:0 8px 28px}
+.isi-tentang .cabang.naik>li>*{flex:1}
+.isi-tentang .cabang.naik>li::before,.isi-tentang .cabang.naik>li::after{top:auto;bottom:0}
+.isi-tentang .tiang{width:2px;height:28px;margin:0 auto;background:var(--garis-bagan)}
+.isi-tentang .kotak{padding:18px 20px;border:1px solid var(--divider);border-radius:var(--radius-md);background:var(--surface-raised)}
+.isi-tentang .kotak>b{display:block;font:600 17px/1.3 var(--font-display)}
+.isi-tentang .kotak>span{font-size:15px;color:var(--ink-muted)}
+.isi-tentang .simpul-bagan{width:fit-content;max-width:100%;margin:0 auto;padding:16px 26px;box-sizing:border-box;border-radius:var(--radius-md);background:var(--gradien-hero);color:var(--putih);text-align:center}
+.isi-tentang .simpul-bagan b{display:block;font:600 19px/1.3 var(--font-display)}
+.isi-tentang .simpul-bagan span{font-size:15px;color:rgba(255,255,255,.88)}
+
+.isi-tentang .kenal{display:grid;grid-template-columns:5fr 6fr;gap:48px;align-items:center}
+.isi-tentang .kenal p{max-width:44ch;font-size:18px;line-height:1.6}
+.isi-tentang .kenal p+p{margin-top:14px}
+.isi-tentang .contoh{padding:26px 18px 20px;border-radius:var(--radius-lg);background:var(--mint)}
+.isi-tentang .contoh .simpul-bagan{padding:10px 20px}
+.isi-tentang .contoh .simpul-bagan b{font-size:16px}
+.isi-tentang .contoh .cabang>li{padding-inline:4px}
+.isi-tentang .contoh .kotak{padding:12px 6px;border-color:transparent;border-radius:var(--radius-kartu);text-align:center}
+.isi-tentang .contoh .kotak b{font-size:14px}
+.isi-tentang .contoh .kotak strong{display:block;margin-top:4px;font:600 20px/1.3 var(--font-display)}
+.isi-tentang .contoh .kotak.tutup{border:2px dashed var(--garis-bagan);background:none}
+.isi-tentang .contoh .kotak.tutup strong{font-size:14px;line-height:26px;color:var(--ink-muted)}
+.isi-tentang .contoh figcaption{margin:16px 4px 0;padding:14px 16px;border-radius:var(--radius-kartu);background:var(--surface-raised);font-size:15px}
+
+.isi-tentang .ruang{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.isi-tentang .ruang li{padding:22px 20px 24px;border-radius:var(--radius-lg);background:var(--mint)}
+.isi-tentang .ruang li:nth-child(2){background:var(--pasangan)}
+.isi-tentang .ruang li:nth-child(3){background:var(--sun)}
+.isi-tentang .ruang li:nth-child(4){background:var(--leluhur)}
+.isi-tentang .ruang b{display:block;margin:22px 0 6px;font:600 20px/1.3 var(--font-display)}
+.isi-tentang .ruang p{font-size:15px}
+
+.isi-tentang .kotak dl{display:grid;gap:10px;margin-top:12px;font-size:15px}
+.isi-tentang .kotak dl>div{display:grid;grid-template-columns:20px 1fr;gap:10px}
+
+.isi-tentang .batas{display:grid;gap:22px;padding:32px;border-radius:var(--radius-lg);background:var(--gradien-hero);color:var(--putih)}
+.isi-tentang .batas>p{max-width:62ch;font-size:17px;color:rgba(255,255,255,.92)}
+.isi-tentang .dua-daftar{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.isi-tentang .dua-daftar>div{padding:20px 22px;border-radius:var(--radius-md);background:var(--surface-raised);color:var(--ink)}
+.isi-tentang .dua-daftar h3{font-size:18px}
+.isi-tentang .dua-daftar li{display:flex;gap:12px;padding:7px 0}
+.isi-tentang .dua-daftar .ikon,.isi-tentang .penutup-batas .ikon,.isi-tentang dl .ikon{flex:none;margin-top:2px}
+.isi-tentang .batas .penutup-batas{display:flex;gap:12px;max-width:none;font-weight:600}
+
+.isi-tentang .lapis{margin-bottom:12px;text-align:center;font-size:15px;font-weight:600;color:var(--ink-muted)}
+.isi-tentang .empat-dalil .kotak{padding:16px 12px;text-align:center}
+.isi-tentang .mazhab .kotak{height:100%;box-sizing:border-box}
+.isi-tentang .mazhab .tanda{display:block;width:fit-content;margin-top:10px;font-style:normal}
+.isi-tentang .catatan-dasar{max-width:80ch;margin:18px auto 0;text-align:center;font-size:15px;color:var(--ink-muted)}
+
+.isi-tentang .banding{display:grid;grid-template-columns:1fr 1fr;overflow:hidden;border:1px solid var(--divider);border-radius:var(--radius-lg);background:var(--surface-raised)}
+.isi-tentang .banding>*{padding:24px 26px}
+.isi-tentang .banding>div+div{background:var(--biru-awal)}
+.isi-tentang .banding>div+div .tanda{background:var(--surface-raised)}
+.isi-tentang .banding .tanda{margin-bottom:12px}
+.isi-tentang .rujukan-khi{grid-column:1/-1;border-top:1px solid var(--divider)}
+
+.isi-tentang .alur{display:grid;grid-template-columns:repeat(4,1fr);counter-reset:langkah}
+.isi-tentang .alur li{position:relative;padding:58px 24px 0 0;counter-increment:langkah}
+.isi-tentang .alur li::before{content:counter(langkah);position:absolute;top:0;inset-inline-start:0;display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--tabel-kepala);color:var(--putih);font:600 17px var(--font-display)}
+.isi-tentang .alur li:not(:last-child)::after{content:"";position:absolute;top:19px;inset-inline:40px 0;border-top:2px solid var(--garis-bagan)}
+.isi-tentang .alur b{font:600 17px/1.3 var(--font-display)}
+.isi-tentang .alur p{margin-top:4px;font-size:15px;color:var(--ink-muted)}
+.lembar-tentang{margin-top:36px;overflow:hidden;border:1px solid var(--divider);border-radius:var(--radius-lg);background:var(--surface-raised)}
+.lembar-tentang table{width:100%;border-collapse:collapse}
+.lembar-tentang :is(th,td){padding:16px 20px;border-top:1px solid var(--divider);text-align:start;vertical-align:top}
+.lembar-tentang thead th{border:0;padding-block:14px 10px;font-size:14px;font-weight:600;color:var(--ink-muted)}
+.lembar-tentang tbody th{font:600 17px/1.4 var(--font-display)}
+
+.lembar-tentang.tim{margin-top:0;padding:26px 28px}
+.tim h3{margin-bottom:14px;font-size:16px;color:var(--ink-muted)}
+.tim ul+h3{margin-top:28px;padding-top:24px;border-top:1px solid var(--divider)}
+.tim ul{display:grid;grid-template-columns:1fr 1fr;gap:22px 32px}
+.tim li>*{display:block}
+.tim b{font:600 18px/1.35 var(--font-display)}
+.tim em{font-style:normal;font-weight:600;color:var(--sukses)}
+.tim span{color:var(--ink-muted)}
+.isi-tentang .hubungi{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px 28px;padding:26px 28px;border-radius:var(--radius-lg);background:var(--mint)}
+.isi-tentang .hubungi h2{margin-bottom:4px;font-size:24px}
+
+@media (max-width:900px){
+  .isi-tentang .kenal{grid-template-columns:1fr;gap:28px}
+  .isi-tentang :is(.ruang,.alur){grid-template-columns:1fr 1fr}
+  .isi-tentang .alur{row-gap:28px}
+  .isi-tentang .alur li:nth-child(2)::after{display:none}
+  .isi-tentang .cabang.mazhab{grid-auto-flow:row;grid-template-columns:1fr 1fr}
+  .isi-tentang .cabang.mazhab>li{padding-top:12px}
+  .isi-tentang .cabang.mazhab>li::before,.isi-tentang .cabang.mazhab>li::after{display:none}
+}
+@media (max-width:560px){
+  .isi-tentang{gap:52px;padding-top:32px}
+  .isi-tentang h2{font-size:25px}
+  .isi-tentang .buka{margin-bottom:20px;font-size:16px}
+  .isi-tentang .kenal p{font-size:17px}
+  .isi-tentang .contoh{padding:20px 8px 14px}
+  .isi-tentang .contoh .cabang>li{padding-inline:3px}
+  .isi-tentang .contoh .kotak{padding:10px 2px}
+  .isi-tentang .contoh .kotak b{font-size:13px}
+  .isi-tentang .contoh .kotak strong{font-size:17px}
+  .isi-tentang .contoh .kotak.tutup strong{font-size:12px}
+  .isi-tentang .ruang{gap:10px}
+  .isi-tentang .ruang li{padding:18px 16px}
+  .isi-tentang .ruang b{margin-top:14px}
+  .isi-tentang .cabang.rebah{grid-auto-flow:row;grid-template-columns:1fr;margin-inline-start:12px;border-inline-start:2px solid var(--garis-bagan)}
+  .isi-tentang .cabang.rebah>li{padding:8px 0 8px 18px}
+  .isi-tentang .cabang.rebah>li::before{display:block;top:50%;bottom:auto;inset-inline:0 auto;width:18px}
+  .isi-tentang .cabang.rebah>li::after{display:none}
+  .isi-tentang .cabang.naik.rebah+.tiang{margin-inline-start:12px}
+  .isi-tentang .cabang.naik.rebah+.tiang+.simpul-bagan{width:100%}
+  .isi-tentang .cabang.empat-dalil{grid-auto-flow:row;grid-template-columns:1fr 1fr;gap:10px}
+  .isi-tentang .cabang.empat-dalil>li{padding:0}
+  .isi-tentang .cabang.empat-dalil>li::before,.isi-tentang .cabang.empat-dalil>li::after{display:none}
+  .isi-tentang .batas{padding:24px 16px 16px}
+  .isi-tentang :is(.dua-daftar,.banding,.alur),.tim ul{grid-template-columns:1fr}
+  .isi-tentang .banding>*{padding:20px 18px}
+  .isi-tentang .alur{row-gap:0}
+  .isi-tentang .alur li{min-height:66px;padding:6px 0 26px 58px;box-sizing:border-box}
+  .isi-tentang .alur li:not(:last-child)::after{display:block;top:40px;bottom:0;inset-inline:19px auto;border-top:0;border-inline-start:2px solid var(--garis-bagan)}
+  .lembar-tentang :is(th,td){padding:14px 12px;font-size:15px}
+  .lembar-tentang.tim,.isi-tentang .hubungi{padding:20px 18px}
+  .tim ul{gap:18px}
+  .isi-tentang .hubungi .aw-btn{width:100%}
+}
+.isi-tentang .hubungi .aw-btn{color:var(--on-primary)}

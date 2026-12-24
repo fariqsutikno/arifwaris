@@ -40,7 +40,7 @@ export function IsiKategori({ kategori }: { kategori: Kategori }) {
           <ul className="daftar-polos susunan-kartu">
             {DAFTAR_HADITS.map(hadits => <KartuHadits key={hadits.hadits} hadits={hadits} />)}
           </ul>
-          <p className="keterangan">{t('rujukan.nomor_hadits_bisa_berbeda_antar_cetakan')}</p>
+          <p className="keterangan">{t('rujukan.nomor_hadits_bisa_berbeda_antar_cetakan')} {t('rujukan.penomoran_hadits_dipakai')}</p>
         </section>
       )}
       {kategori.id === 'kitab' && <section className="deret-kitab">{DAFTAR_KITAB.map((_kitab, nomor) => <KartuKitab key={nomor} nomor={nomor} />)}</section>}
@@ -74,7 +74,7 @@ function DalilPerBab({ daftar }: { daftar: EntriRujukan[] }) {
         <span className="label-saring">{t('rujukan.saring_menurut_bab')}</span>
         <button type="button" className="pil-saring" aria-pressed={bab === undefined} onClick={() => setBab(undefined)}>{t('rujukan.semua_bab')}</button>
         {daftarBabDi(daftar).map(isi => (
-          <button key={isi} type="button" className="pil-saring" aria-pressed={bab === isi} onClick={() => setBab(isi)}>{`Bab ${angka(String(isi))}`}</button>
+          <button key={isi} type="button" className="pil-saring" aria-pressed={bab === isi} onClick={() => setBab(isi)}>{judulBab(isi)}</button>
         ))}
       </div>
       <div className="deret-bab">

@@ -23,7 +23,7 @@ export function buatAminSupabase(klien: SupabaseClient): RepositoriAmin {
       if (!baris?.length) throw new Error('Hanya admin yang bisa mengubah saklar AMIN.');
     },
     async tanyaAmin(permintaan) {
-      const { data, error } = await klien.functions.invoke('amin', { body: permintaan });
+      const { data, error } = await klien.functions.invoke('amin', { body: permintaan, timeout: 45_000 });
       if (!error) return data as BalasanAmin;
       // Galat HTTP fungsi (401/402/400/502) membawa BalasanAmin `ok: false` di badan; selain itu jaringan.
       const konteks = (error as { context?: Response }).context;

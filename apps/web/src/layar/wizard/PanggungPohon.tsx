@@ -34,7 +34,10 @@ export function PanggungPohon({ kasus, ubah, maksPerBaris, saatPilihOrang }: Pro
           <button type="button" className="tautan-teks tautan-pohon-lengkap" onClick={ringkasSaudara.saatBuka}>{t('hitung.kanvas.pohon_lengkap')}</button>
         </div>
       )}
-      {kasus && ubah && !saatPilihOrang && <PohonKeluarga kasus={kasus} ubah={ubah} {...(maksPerBaris ? { maksPerBaris } : {})} />}
+      {kasus && ubah && !saatPilihOrang && <>
+        <PohonKeluarga kasus={kasus} ubah={ubah} {...(maksPerBaris ? { maksPerBaris } : {})} />
+        <p className="petunjuk-panggung">{t('hitung.petunjuk_kerabat_lain')}</p>
+      </>}
       {kasus && !ubah && !saatPilihOrang && adaKerabat && (
         <div className="panggung-pohon pohon-samping">
           <PohonSusunan kasus={kasus} skalaMaks={1} ringkasSaudara={ringkasSaudara} {...(maksPerBaris ? { maksPerBaris } : {})} />
@@ -43,7 +46,7 @@ export function PanggungPohon({ kasus, ubah, maksPerBaris, saatPilihOrang }: Pro
       )}
       <RingkasanSamping kasus={kasus} />
       {/* Portal ke body: bar bawah dan dok wizard punya konteks tumpukan sendiri dan akan menutupi dialog bila ikut di dalamnya. */}
-      {kasus && lengkap && createPortal(<PohonLayarPenuh pohon={<PohonSusunan kasus={kasus} skalaMaks={1} maksPerBaris={MAKS_PER_BARIS_LENGKAP} tanpaPratinjau />} saatTutup={() => setLengkap(false)} />, document.body)}
+      {kasus && lengkap && createPortal(<PohonLayarPenuh pohon={<PohonSusunan kasus={kasus} skalaMaks={1} maksPerBaris={MAKS_PER_BARIS_LENGKAP} tanpaPratinjau />} saatTutup={() => setLengkap(false)} bisaKetukOrang={false} />, document.body)}
     </>
   );
 }

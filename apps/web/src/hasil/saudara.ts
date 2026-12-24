@@ -42,6 +42,19 @@ export function kelompokSaudara(graf: GrafKeluarga): KelompokSaudara[] {
 }
 
 /**
+ * Anak pewaris dikelompokkan per ibu bila ada dua ibu atau lebih (poligami, HSL-142), bahan bingkai/warna per ibu di pohon.
+ * Kosong bila hanya satu ibu: tanpa pembeda, bingkai tak menambah apa pun.
+ */
+export function kelompokAnakPerIbu(graf: GrafKeluarga): Array<{ ibu: IdOrang; anak: IdOrang[] }> {
+  const menurutIbu = new Map<IdOrang, IdOrang[]>();
+  for (const orang of Object.values(graf.orang)) {
+    if (orang.idAyah !== graf.idPewaris || !orang.idIbu || !graf.orang[orang.idIbu]) continue;
+    menurutIbu.set(orang.idIbu, [...(menurutIbu.get(orang.idIbu) ?? []), orang.id]);
+  }
+  return menurutIbu.size > 1 ? [...menurutIbu].map(([ibu, anak]) => ({ ibu, anak })) : [];
+}
+
+/**
  * Graf untuk pohon samping: semua saudara (beserta keturunan dan pasangan yang hanya terhubung lewat mereka) diganti satu simpul ringkasan
  * yang digantung di orang tua pewaris. Orang tua tiri (istri lain ayah, suami ibu) ikut hilang bila tidak punya hubungan lain.
  * Tanpa saudara, graf dikembalikan apa adanya.

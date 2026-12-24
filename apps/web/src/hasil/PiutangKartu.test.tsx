@@ -22,16 +22,16 @@ const tampilkan = (ruleset: InputEngine['ruleset'] = 'syafii') => {
   const hasil = hitung(masukan(ruleset));
   if (hasil.status !== 'OK') throw new Error(hasil.status);
   render(<PiutangKartu hasil={hasil} bersih={20n} penerima={penerima} />);
-  fireEvent.click(screen.getByRole('button', { name: /Ada ahli waris yang punya hutang/ }));
+  fireEvent.click(screen.getByRole('button', { name: /Ada ahli waris yang punya utang/ }));
 };
-const hutang = (nama: string, nilai: string) => fireEvent.change(screen.getByLabelText(`Hutang ${nama} ke almarhum`), { target: { value: nilai } });
+const hutang = (nama: string, nilai: string) => fireEvent.change(screen.getByLabelText(`Utang ${nama} ke almarhum`), { target: { value: nilai } });
 const pilih = (teks: RegExp) => fireEvent.click(screen.getByRole('radio', { name: teks }));
 
 describe('PiutangKartu', () => {
   it('tertutup sampai tautan diketuk; tanpa isian tidak ada hasil', () => {
     render(<PiutangKartu hasil={hitung(masukan('syafii')) as never} bersih={20n} penerima={penerima} />);
-    expect(screen.queryByLabelText('Hutang Anak 1 ke almarhum')).toBeNull();
-    fireEvent.click(screen.getByRole('button', { name: /Ada ahli waris yang punya hutang/ }));
+    expect(screen.queryByLabelText('Utang Anak 1 ke almarhum')).toBeNull();
+    fireEvent.click(screen.getByRole('button', { name: /Ada ahli waris yang punya utang/ }));
     expect(screen.queryByRole('table')).toBeNull();
   });
 
@@ -55,9 +55,9 @@ describe('PiutangKartu', () => {
     tampilkan();
     hutang('Anak 1', '5');
     pilih(/Menolak mengakui/);
-    expect(screen.getByText(/sama dengan hutangnya/)).toBeTruthy();
+    expect(screen.getByText(/sama dengan utangnya/)).toBeTruthy();
     hutang('Anak 1', '2');
-    expect(screen.getByText(/lebih besar dari hutangnya/)).toBeTruthy();
+    expect(screen.getByText(/lebih besar dari utangnya/)).toBeTruthy();
     expect(screen.getByText(/sisanya Rp 3 diambil dari barang/)).toBeTruthy();
   });
 
@@ -78,6 +78,6 @@ describe('PiutangKartu', () => {
   it('hutang melebihi harta → galat', () => {
     tampilkan();
     hutang('Anak 1', '21');
-    expect(screen.getByRole('alert').textContent).toContain('melebihi harta');
+    expect(screen.getByRole('alert').textContent).toContain('melebihi tirkah bersih');
   });
 });

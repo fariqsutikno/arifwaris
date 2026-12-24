@@ -1,17 +1,19 @@
 import { fireEvent, render, screen } from '@testing-library/react';
-import { beforeEach, describe, expect, it } from 'vitest';
+import { beforeAll, beforeEach, describe, expect, it } from 'vitest';
 import { tambahAhliWaris } from '../checklist';
 import { kasusBaru, keJson } from '../kasus';
 import { Aplikasi } from '../Aplikasi';
+import { muatSemuaLayar } from '../layar/malas';
 
+beforeAll(muatSemuaLayar);
 beforeEach(() => { localStorage.clear(); localStorage.setItem('arif-waris:tur:wizard', '1'); window.location.hash = '#/hitung'; });
 
 const denganIstri = () => { const k = kasusBaru('L', 'latihan'); return { ...k, graf: tambahAhliWaris(k.graf, 'PEWARIS', 'ISTRI') }; };
 
 const mulai = () => {
   render(<Aplikasi />);
-  fireEvent.click(screen.getByRole('button', { name: /Mulai dari nol/ }));
-  fireEvent.click(screen.getByRole('radio', { name: /Belajar atau latihan soal/ }));
+  fireEvent.click(screen.getByRole('button', { name: /^Mulai dari nol/ }));
+  fireEvent.click(screen.getByRole('button', { name: /Belajar atau latihan soal/ }));
 };
 
 it('skenario baru langsung membuka langkah pewaris tanpa pilihan bawaan', () => {
@@ -46,15 +48,15 @@ it('stepper tidak bisa membuka langkah yang belum boleh', () => {
 it('ulangi dari awal meminta konfirmasi di halaman', () => {
   mulai();
   fireEvent.click(screen.getByRole('radio', { name: /Laki-laki/ }));
-  fireEvent.click(screen.getByRole('button', { name: 'Reset skenario' }));
+  fireEvent.click(screen.getByRole('button', { name: 'Mulai kasus baru' }));
   expect(screen.getByRole('alertdialog')).toBeTruthy();
   expect(screen.getByRole('alertdialog').textContent).toMatch(/data belum lengkap/);
   fireEvent.click(screen.getByRole('button', { name: 'Batal' }));
   expect(screen.queryByRole('alertdialog')).toBeNull();
   expect(screen.getByRole('heading', { name: /laki-laki atau perempuan/i })).toBeTruthy();
-  fireEvent.click(screen.getByRole('button', { name: 'Reset skenario' }));
-  fireEvent.click(screen.getByRole('button', { name: 'Reset' }));
-  expect(screen.getByRole('button', { name: /Mulai dari nol/ })).toBeTruthy();
+  fireEvent.click(screen.getByRole('button', { name: 'Mulai kasus baru' }));
+  fireEvent.click(screen.getByRole('button', { name: 'Mulai baru' }));
+  expect(screen.getByRole('button', { name: /^Mulai dari nol/ })).toBeTruthy();
 });
 
 it('ringkasan kasus di samping langkah ikut terisi', () => {
@@ -78,32 +80,32 @@ describe('temuan review akhir', () => {
 
   it('setelah Reset, kasus lama tidak ditawarkan lagi', () => {
     isiKasus();
-    fireEvent.click(screen.getByRole('button', { name: 'Reset skenario' }));
-    fireEvent.click(screen.getByRole('button', { name: 'Reset' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Mulai kasus baru' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Mulai baru' }));
     expect(screen.queryByRole('button', { name: /Lanjutkan/ })).toBeNull();
   });
 
   it('skenario baru memberi tahu kasus berjalan tetap di riwayat, lalu ke pintu dan wizard', () => {
     isiKasus();
     fireEvent.click(screen.getByRole('button', { name: 'Kembali' }));
-    const tombol = screen.getByRole('button', { name: /mulai dari nol/i });
-    expect(tombol.textContent).toMatch(/tetap ada di Kasusmu/);
+    const tombol = screen.getByRole('button', { name: /^Mulai dari nol/ });
+    expect(screen.getByText(/tetap ada di Kasusmu/)).toBeTruthy();
     fireEvent.click(tombol);
     expect(screen.getByRole('heading', { name: 'Mau menghitung apa?' })).toBeTruthy();
-    fireEvent.click(screen.getByRole('radio', { name: /Belajar atau latihan soal/ }));
+    fireEvent.click(screen.getByRole('button', { name: /Belajar atau latihan soal/ }));
     expect(screen.getByRole('heading', { name: /laki-laki atau perempuan/i })).toBeTruthy();
   });
 
   it('menu Hitung selalu membuka awal Hitung, bukan langsung ke skenario', () => {
     isiKasus();
     fireEvent.click(screen.getAllByRole('link', { name: 'Lab Hitung' })[0]!);
-    expect(screen.getByRole('button', { name: /mulai dari nol/i })).toBeTruthy();
+    expect(screen.getByRole('button', { name: /^Mulai dari nol/ })).toBeTruthy();
     expect(screen.getByRole('button', { name: /Lanjutkan/ })).toBeTruthy();
   });
 
   it('dialog konfirmasi memfokuskan Batal dan tertutup dengan Esc', () => {
     isiKasus();
-    fireEvent.click(screen.getByRole('button', { name: 'Reset skenario' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Mulai kasus baru' }));
     expect(document.activeElement?.textContent).toBe('Batal');
     fireEvent.keyDown(document.activeElement!, { key: 'Escape' });
     expect(screen.queryByRole('alertdialog')).toBeNull();

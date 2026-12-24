@@ -38,11 +38,11 @@ export function Awal() {
     )}>
       <h2 className="judul-bagian-rujukan">{t('rujukan.jelajah_kategori')}</h2>
       <ul className="daftar-polos deret-ubin-rujukan">
-        {DAFTAR_KATEGORI.map((kategori, urutan) => (
+        {DAFTAR_KATEGORI.filter(kategori => jumlahDi(kategori) > 0).map((kategori, urutan) => ( // BRD-029: kartu kosong tak ditampilkan
           <li key={kategori.id}>
             <a className="ubin ubin-rujukan" style={{ '--i': urutan } as CSSProperties} href={tautanRujukan(kategori.id)}>
               <Ikon nama="rujukan" ukuran={120} />
-              <span className="angka-ubin">{angka(String(jumlahDi(kategori)))} <small>{t('rujukan.dalil')}</small></span>
+              <span className="angka-ubin">{angka(String(jumlahDi(kategori)))} <small>{kategori.jenis && kategori.id !== 'hisab' ? t('rujukan.dalil') : t('rujukan.butir')}</small></span>
               <b className="judul-ubin">{kategori.judul}</b>
               <span className="keterangan">{kategori.lead}</span>
               <span className="panah-bulat" aria-hidden="true">{panah()}</span>

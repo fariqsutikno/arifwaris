@@ -1,0 +1,542 @@
+# Distraktor kuis untuk ditinjau pemilik (T098b, BLJ-018)
+
+Tanggal: 2026-12-23. Persetujuan pemilik: Claude menulis distraktor, pemilik meninjau diff.
+
+Cakupan: 161 soal tingkat menengah/sulit di `konten/materi/modul-01..15` yang tadinya 3 pilihan kini 4 pilihan. Soal dasar tidak diubah. Teks soal, kunci, dan pilihan lama tidak diubah; hanya satu baris pilihan baru per soal.
+
+- Sebaran posisi kunci pada soal 4 pilihan (163): A 42, B 40, C 41, D 39 (sebelumnya pada 3 pilihan: A 54, B 54, C 53).
+- Kunci = pilihan terpanjang: 78 dari 163 (48%). Distraktor baru sengaja dibuat sepanjang kunci; sisa pola ini perlu menyunting kunci, di luar cakupan.
+- Pola "Temanmu berkata → Keliru": distraktor baru pada soal jenis ini umumnya juga diawali "Keliru: …" dengan alasan yang salah, sehingga kata "Keliru" tidak lagi menandai kunci.
+- Distraktor yang menyebut pendapat madzhab lain selalu diberi label madzhab (mis. K-14.5-3 "seperti metode Hanbali"). Titik khilaf yang dihindari: kakek menggugurkan saudara (Hanafi), batas kehamilan 2 tahun (Hanafi), ashabah ibu untuk anak li'an, murtad masuk Islam sebelum pembagian.
+- `pnpm materi:cek konten/materi`: 55 berkas, 0 galat, 0 peringatan. Tes `packages/content`: 132 lolos.
+- Hal yang ditemukan tapi tidak diubah: K-4.2-2 stem "Dua saudara" sementara umpan pilihan ketiga menyebut "Ketiganya"; K-1.4-2 pilihan lama "harus 2:1" adalah pendapat Hanbali (R01-12) tanpa label.
+
+Format: kode (berkas) — stem; distraktor baru; kenapa salah menurut KB [SYF] + rujukan.
+
+## modul-01
+
+- **K-1.1-2** (1-1-apa-itu-faraidh.md) — Dalam kasus pembuka, seseorang mengusulkan agar istri dan anak laki-laki langsung diberi masing-masing setengah. Apa yang perlu diluruskan?
+  - Distraktor baru: "Istri dan anak laki-laki dibagi 1:2 karena laki-laki mendapat dua kali perempuan"
+  - Kenapa salah: Rasio 2:1 hanya dalam ashabah bil ghair (anak lk–anak pr); istri ashabul furudh 1/8 bila ada anak. [R04-2, R05-4]
+- **K-1.1-5** (1-1-apa-itu-faraidh.md) — Budi menulis di catatannya: "Istri selalu mendapat 1/8." Bagaimana kamu menilai catatan itu?
+  - Distraktor baru: "Kurang lengkap: istri mendapat 1/8 hanya bila almarhum tidak punya anak"
+  - Kenapa salah: Syarat terbalik; 1/8 bila ada far'u warits. [R04-2]
+- **K-1.2-5** (1-2-harta-dibereskan-dulu.md) — Sisa harta Bu Ani setelah biaya jenazah dan hutang adalah Rp90.000.000. Ia berwasiat Rp40.000.000 untuk pesantren, dan ahli waris tidak menyetujui kelebihann…
+  - Distraktor baru: "Rp20.000.000, karena 1/3 dihitung dari wasiat yang diminta"
+  - Kenapa salah: Dasar 1/3 = harta setelah biaya dan hutang, bukan nilai wasiat. [R01-1, R01-4]
+- **K-1.2-2** (1-2-harta-dibereskan-dulu.md) — Wasiat untuk masjid melebihi 1/3 sisa harta. Seluruh ahli waris menyetujui kelebihannya setelah pewaris wafat. Bagaimana kedudukan kelebihan itu?
+  - Distraktor baru: "Kelebihannya berlaku, tetapi hanya separuh dari kelebihan itu"
+  - Kenapa salah: Ijazah seluruh ahli waris setelah wafat memberlakukan seluruh kelebihan; tidak ada aturan separuh. [R01-4, R01-7]
+- **K-1.2-3** (1-2-harta-dibereskan-dulu.md) — Seorang anak yang menjadi ahli waris menerima wasiat kurang dari 1/3. Ahli waris lain baru menyetujuinya ketika pewaris masih hidup. Apa yang perlu diperiksa…
+  - Distraktor baru: "Wasiat itu batal mutlak dan tidak dapat diperbaiki dengan persetujuan apa pun"
+  - Kenapa salah: [SYF] wasiat untuk ahli waris mauquf pada ijazah setelah wafat, bukan batal mutlak. [R01-5, R01-7]
+- **K-1.3-4** (1-3-peta-besar.md) — Andaikan harta bersih Pak Rahmat ternyata Rp240.000.000, sedangkan keluarganya sama. Berapa yang diterima istri?
+  - Distraktor baru: "Rp20.000.000"
+  - Kenapa salah: Salah hitung pecahan (1/12 alih-alih 1/8). [R04-2, R11-1]
+- **K-1.3-2** (1-3-peta-besar.md) — Bagian pasti istri dan ibu masih menyisakan harta, dan anak laki-laki berhak mengambil sisa itu. Apa keputusan yang tepat?
+  - Distraktor baru: "Bagi sisa rata kepada istri, ibu, dan anak laki-laki"
+  - Kenapa salah: Sisa milik ashabah saja; ashabul furudh tidak ikut berbagi sisa ketika ada ashabah. [R05-1, R01-3]
+- **K-1.3-5** (1-3-peta-besar.md) — Temanmu berkata, "Di kasus Pak Rahmat tidak ada 'aul, radd, dan tashih. Jadi tiga tahap itu boleh dilewati saja kalau kelihatannya tidak perlu." Bagaimana ka…
+  - Distraktor baru: "Kurang tepat: tashih boleh dilewati, tetapi 'aul dan radd wajib diperiksa"
+  - Kenapa salah: Tashih tetap tahap wajib; inkisar hanya diketahui setelah diperiksa. [R09-3, R10-2]
+- **K-1.4-4** (1-4-hibah-dan-harta-bersama.md) — Selama menikah, Bu Sari melakukan tiga hal. (1) Membayar uang muka mobil keluarga dari tabungannya. (2) Belanja sayur setiap hari dengan uangnya sendiri. (3)…
+  - Distraktor baru: "Hanya (1), karena kerja tanpa upah dianggap sukarela"
+  - Kenapa salah: KB 19: kerja yang lazim diupah menimbulkan hak upah wajar. [R19-5]
+- **K-1.4-2** (1-4-hibah-dan-harta-bersama.md) — Seorang ayah yang sehat memberi anak laki-laki dan anak perempuannya uang dalam jumlah sama. Bagaimana pemberian itu menurut pendapat Syafi'i yang lebih kuat?
+  - Distraktor baru: "Sah, tetapi harus menunggu ayah wafat agar berlaku"
+  - Kenapa salah: Hibah lazim dengan qabdh semasa hidup; menunggu wafat adalah ciri wasiat. [R01-10, R01-12]
+- **K-1.4-3** (1-4-hibah-dan-harta-bersama.md) — Dalam rekening usaha almarhum ada modal milik istrinya yang sudah jelas menurut bukti dan kesepakatan. Apa langkah sebelum menghitung warisan?
+  - Distraktor baru: "Bagikan saldo sebagai warisan, lalu istri mengambil modalnya dari bagian warisnya"
+  - Kenapa salah: Milik pasangan dipisahkan sebelum tirkah, tidak dicampur dengan bagian waris. [R19-5, R01-1]
+- **K-1.4-5** (1-4-hibah-dan-harta-bersama.md) — Seorang kerabat berkata, "Modal Bu Sari di toko sudah dikembalikan kepadanya. Jadi ia tidak perlu mendapat warisan lagi dari suaminya." Bagaimana kamu menila…
+  - Distraktor baru: "Keliru: modal itu harus dihitung ulang sebagai warisan lalu dibagi bersama"
+  - Kenapa salah: Modal milik istri bukan tirkah; menggabungkannya salah. [R19-5, R01-1]
+
+## modul-02
+
+- **K-2.1-5** (2-1-rukun-syarat-sebab.md) — Pak Darto wafat. Istrinya, Bu Rini, sedang menjalani iddah karena ditalak raj'i sebulan sebelumnya. Apakah Bu Rini mewarisi?
+  - Distraktor baru: "Ya, tetapi hanya bila suami sempat rujuk sebelum wafat"
+  - Kenapa salah: Istri iddah raj'i mewarisi tanpa syarat rujuk. [R02-12]
+- **K-2.1-2** (2-1-rukun-syarat-sebab.md) — Seorang laki-laki memerdekakan budaknya. Beberapa tahun kemudian budak itu wafat dan meninggalkan harta, sedangkan orang yang memerdekakan masih hidup. Bagai…
+  - Distraktor baru: "Anak-anak budak itu yang mewarisi, sedangkan mu'tiq hanya menerima bila tidak ada keturunan"
+  - Kenapa salah: Menyimpang dari arah wala'; kasus tidak menyebut keturunan sehingga mu'tiq yang mewarisi. [R02-10, R05-7]
+- **K-2.1-3** (2-1-rukun-syarat-sebab.md) — Seorang muslim wafat tanpa meninggalkan ahli waris dan tanpa kerabat yang dapat menggantikan kedudukan mereka. Menurut madzhab Syafi'i, ke mana hartanya?
+  - Distraktor baru: "Harta itu dibagi kepada fakir miskin di sekitar almarhum sebagai sedekah"
+  - Kenapa salah: [SYF] baitul mal adalah sebab keempat (jihat al-Islam). [R02-1]
+- **K-2.2-4** (2-2-penghalang-waris.md) — Rudi diserang kakaknya dan membela diri, sampai kakaknya wafat. Pengadilan menyatakan Rudi membela diri. Apakah Rudi mewarisi kakaknya menurut madzhab Syafi'…
+  - Distraktor baru: "Syafi'i: mewarisi. Hanbali: tidak mewarisi"
+  - Kenapa salah: Posisi dua madzhab ditukar. [R02-9]
+- **K-2.2-3** (2-2-penghalang-waris.md) — Seorang suami menalak ba'in istrinya ketika ia sedang sakit menjelang wafat, lalu suami itu wafat. Menurut pendapat yang dipakai madzhab Syafi'i, bagaimana h…
+  - Distraktor baru: "Ia mewarisi separuh bagian istri sebagai jalan tengah"
+  - Kenapa salah: Tidak ada pendapat 'separuh' di madzhab mana pun dalam KB; [SYF] jadid tidak mewarisi. [R02-3]
+- **K-2.2-5** (2-2-penghalang-waris.md) — Seorang anak laki-laki terbukti membunuh ayahnya. Pamannya berkata, "Anak laki-laki itu tidak pernah gugur, jadi ia tetap mewarisi." Bagaimana kamu menilainya?
+  - Distraktor baru: "Keliru: anak itu tetap mewarisi, tetapi bagiannya dikurangi sebagai hukuman"
+  - Kenapa salah: Pembunuhan menghalangi seluruh hak waris, bukan mengurangi. [R02-8, R02-9]
+- **K-2.3-2** (2-3-daftar-ahli-waris.md) — Bila seluruh ahli waris laki-laki hadir sekaligus, siapa yang benar-benar menerima bagian?
+  - Distraktor baru: "Ayah, anak laki-laki, suami, dan kakek"
+  - Kenapa salah: Kakek terhijab hirman oleh ayah. [R03-3, R06-3]
+- **K-2.3-3** (2-3-daftar-ahli-waris.md) — Seorang laki-laki wafat dan meninggalkan seorang cucu perempuan dari anak laki-lakinya serta seorang cucu perempuan dari anak perempuannya. Siapa yang termas…
+  - Distraktor baru: "Hanya cucu perempuan dari anak perempuan, karena ibunya masih hidup"
+  - Kenapa salah: Cucu dari anak pr = dzawil arham. [R03-7, R14-4]
+- **K-2.3-5** (2-3-daftar-ahli-waris.md) — Seseorang berpendapat, "Keponakan laki-laki kandung termasuk ahli waris. Jadi saudarinya, keponakan perempuan kandung, juga pasti ahli waris." Bagaimana kamu…
+  - Distraktor baru: "Keliru: keponakan perempuan kandung termasuk ahli waris, tetapi hanya bila tidak ada keponakan laki-laki"
+  - Kenapa salah: Bintul akh bukan ahli waris (dzawil arham) dalam keadaan apa pun. [R03-1, R14-4]
+- **K-2.4-2** (2-4-tiga-cara-mewarisi.md) — Ahli waris terdiri atas istri, anak perempuan, ayah, dan ibu. Bagaimana cara ayah mewarisi?
+  - Distraktor baru: "Ayah mengambil seluruh sisa tanpa bagian pasti karena ia laki-laki terdekat"
+  - Kenapa salah: Ayah bersama far'u warits pr: 1/6 + ta'shib. [R04-5, R03-6]
+- **K-2.4-3** (2-4-tiga-cara-mewarisi.md) — Seorang laki-laki wafat dan meninggalkan ibu, seorang paman dari pihak ibu, dan seorang bibi. Bagaimana kedudukan paman dan bibi itu?
+  - Distraktor baru: "Paman dari pihak ibu penerima sisa, bibi bukan ahli waris"
+  - Kenapa salah: Khal = dzawil arham, bukan ashabah. [R03-7, R14-4]
+- **K-2.4-5** (2-4-tiga-cara-mewarisi.md) — Seorang pelajar mencatat, "Bagian anak laki-laki adalah 13/24," setelah melihat kasus Pak Salim. Bagaimana kamu menilai catatan itu?
+  - Distraktor baru: "Kurang tepat: 13/24 adalah bagian pasti anak laki-laki bila ada istri dan ibu"
+  - Kenapa salah: Anak lk ashabah bi nafsihi, tidak punya fardh. [R03-6, R04-11]
+
+## modul-03
+
+- **K-3.1-4** (3-1-enam-bagian-pasti.md) — Pak Darman wafat meninggalkan dua istri. Istri pertama punya seorang anak dari Pak Darman, sedangkan istri kedua tidak punya anak. Kerabat berkata, "Istri ke…
+  - Distraktor baru: "Keliru: istri pertama 1/8, istri kedua tidak mendapat apa pun karena tidak punya anak"
+  - Kenapa salah: Hak waris istri karena nikah, bukan karena anak; para istri berbagi rata. [R04-2, R04-3, R02-12]
+- **K-3.2-2** (3-2-orang-tua-kakek-nenek.md) — Seorang perempuan wafat dan meninggalkan suami, kakek, serta ibu. Berapa bagian ibu?
+  - Distraktor baru: "1/2"
+  - Kenapa salah: Ibu tidak pernah mendapat 1/2; itu bagian suami. [R04-2, R04-4]
+- **K-3.2-3** (3-2-orang-tua-kakek-nenek.md) — Seorang laki-laki wafat dan meninggalkan ayah, ibu, serta nenek dari pihak ayahnya. Bagaimana kedudukan nenek itu?
+  - Distraktor baru: "Mendapat 1/6, karena ayah hanya menggugurkan nenek dari pihak ibu"
+  - Kenapa salah: Ayah menghijab nenek dari pihaknya, tidak dari pihak ibu; ibu menghijab semua nenek. [R04-10, R06-3]
+- **K-3.2-5** (3-2-orang-tua-kakek-nenek.md) — Ahli waris: ayah, ibu, dan dua saudara laki-laki kandung. Seseorang berkata, "Kedua saudara gugur karena ayah, jadi anggap saja mereka tidak ada. Ibu dapat 1…
+  - Distraktor baru: "Keliru: ibu mendapat 1/3 sisa setelah bagian ayah"
+  - Kenapa salah: 1/3 sisa khusus 'umariyyatain; jam' saudara menurunkan ibu ke 1/6. [R04-4, R07-1]
+- **K-3.3-2** (3-3-anak-cucu-saudari.md) — Seorang laki-laki wafat dan meninggalkan seorang anak perempuan serta seorang cucu perempuan dari anak laki-lakinya. Berapa bagian cucu perempuan?
+  - Distraktor baru: "1/3"
+  - Kenapa salah: Cucu pr: 1/2, 2/3, atau 1/6; tidak ada 1/3. [R04-12]
+- **K-3.3-3** (3-3-anak-cucu-saudari.md) — Seorang perempuan wafat dan meninggalkan dua anak perempuan serta seorang cucu perempuan dari anak laki-lakinya. Bagaimana kedudukan cucu perempuan itu?
+  - Distraktor baru: "Mendapat sisa bersama dua anak perempuan"
+  - Kenapa salah: Tanpa mu'ashshib, cucu pr gugur oleh dua anak pr. [R04-13]
+- **K-3.3-4** (3-3-anak-cucu-saudari.md) — Ahli waris: dua anak perempuan, seorang cucu perempuan, dan seorang cucu laki-laki sederajat (keduanya dari anak laki-laki). Temanmu berkata, "Cucu perempuan…
+  - Distraktor baru: "Keliru: cucu perempuan dan cucu laki-laki berbagi sisa sama rata"
+  - Kenapa salah: Ashabah bil ghair memakai 2:1, bukan rata. [R04-13, R05-4]
+- **K-3.4-2** (3-4-saudara-saudari.md) — Seorang perempuan wafat dan meninggalkan dua saudari kandung serta seorang saudari sebapak, tanpa ahli waris lain. Bagaimana kedudukan saudari sebapak?
+  - Distraktor baru: "Mengambil sisa bersama dua saudari kandung"
+  - Kenapa salah: Tanpa saudara lk sebapak, ukht li ab gugur oleh dua saudari kandung. [R04-14, R04-15]
+- **K-3.4-3** (3-4-saudara-saudari.md) — Seorang perempuan wafat dan meninggalkan suami, ibu, dua saudara seibu, dan seorang saudari seibu. Berapa bagian kelompok saudara seibu?
+  - Distraktor baru: "1/3 untuk dua saudara laki-laki, saudari seibu gugur"
+  - Kenapa salah: Saudara seibu lk tidak menghijab saudari seibu; berbagi rata. [R04-16]
+- **K-3.4-4** (3-4-saudara-saudari.md) — Ahli waris: seorang anak perempuan, seorang saudari kandung, dan seorang saudari sebapak. Temanmu menulis, "Saudari sebapak mendapat 1/6 penyempurna, karena …
+  - Distraktor baru: "Keliru: saudari sebapak mendapat 1/6, saudari kandung 1/3"
+  - Kenapa salah: Saudari bersama anak pr = ashabah ma'al ghair; saudari tidak pernah 1/3. [R05-5, R04-14]
+
+## modul-04
+
+- **K-4.1-3** (4-1-tiga-jenis-ashabah.md) — Sisa harta akan dibagi kepada dua anak laki-laki dan satu anak perempuan secara ashabah bil ghair. Sisa itu dibagi menjadi berapa bagian, dan berapa untuk an…
+  - Distraktor baru: "5 bagian, anak perempuan 2"
+  - Kenapa salah: Salah alokasi kepala: perempuan 1, tiap laki-laki 2. [R05-4]
+- **K-4.1-1** (4-1-tiga-jenis-ashabah.md) — Anak perempuan hadir bersama anak laki-laki. Bagaimana ia mewarisi?
+  - Distraktor baru: "Tetap 1/2, lalu anak laki-laki mengambil sisa"
+  - Kenapa salah: Anak pr bersama anak lk tidak punya fardh; ashabah bil ghair. [R04-11, R05-4]
+- **K-4.1-2** (4-1-tiga-jenis-ashabah.md) — Satu anak perempuan hadir bersama satu saudari kandung, tanpa ahli waris lain. Bagaimana bagian saudari?
+  - Distraktor baru: "Mendapat 1/2 seperti anak perempuan"
+  - Kenapa salah: Saudari bersama far'u warits pr = ma'al ghair, bukan fardh. [R05-5, R04-14]
+- **K-4.1-4** (4-1-tiga-jenis-ashabah.md) — Ahli waris: anak perempuan, saudari kandung, dan paman kandung. Seseorang berkata, "Sisa untuk laki-laki terdekat, jadi paman yang mengambil sisa setelah ana…
+  - Distraktor baru: "Keliru: sisa dibagi rata antara saudari kandung dan paman"
+  - Kenapa salah: Saudari ma'al ghair berkedudukan saudara kandung, menghijab paman. [R05-5, R05-3]
+- **K-4.2-3** (4-2-urutan-ashabah.md) — Keponakan laki-laki sebapak (anak saudara sebapak) bertemu paman kandung. Saringan mana yang memutuskan, dan siapa yang mengambil sisa?
+  - Distraktor baru: "Saringan arah; paman kandung menang karena arah paman lebih dahulu"
+  - Kenapa salah: Urutan jihah: ukhuwwah (dan keturunannya) sebelum 'umumah. [R05-2, R05-3]
+- **K-4.2-1** (4-2-urutan-ashabah.md) — Saudara sebapak hadir bersama anak laki-laki saudara kandung. Siapa mengambil sisa?
+  - Distraktor baru: "Keponakan kandung, karena saringan kuat diperiksa paling awal"
+  - Kenapa salah: Urutan saringan jihah → darajah → quwwah. [R05-3]
+- **K-4.2-2** (4-2-urutan-ashabah.md) — Dua saudara laki-laki kandung sama-sama berhak atas sisa. Bagaimana pembagiannya?
+  - Distraktor baru: "Masing-masing 1/6, sisanya ke baitul mal"
+  - Kenapa salah: Tertukar dengan saudara seibu; saudara kandung ashabah bi nafsihi. [R04-16, R05-3]
+- **K-4.2-4** (4-2-urutan-ashabah.md) — Sepupu laki-laki kandung (anak paman kandung) bertemu paman sebapak. Temanmu berkata, "Sepupu menang karena ia kandung." Bagaimana kamu menilainya?
+  - Distraktor baru: "Keliru: sepupu menang karena keturunan paman lebih dahulu arahnya"
+  - Kenapa salah: Satu jihah; darajah paman lebih dekat. [R05-3]
+- **K-4.3-1** (4-3-ayah-kakek-dan-wala.md) — Ayah hadir bersama seorang anak perempuan dan tidak ada ahli waris lain. Bagaimana ayah mewarisi?
+  - Distraktor baru: "Seluruh sisa saja, tanpa 1/6"
+  - Kenapa salah: Ayah bersama far'u warits pr: 1/6 + ta'shib. [R04-5]
+- **K-4.3-2** (4-3-ayah-kakek-dan-wala.md) — Ayah mu'tiq hadir bersama anak laki-laki mu'tiq dalam pewarisan wala'. Menurut Syafi'i, bagaimana kedudukannya?
+  - Distraktor baru: "Didahulukan atas anak laki-laki karena ayah lebih dekat ke mu'tiq"
+  - Kenapa salah: Wala' mengikuti urutan ashabah bi nafsihi: bunuwwah sebelum ubuwwah. [R05-7, R05-2]
+- **K-4.3-3** (4-3-ayah-kakek-dan-wala.md) — Ibu, ayah, dan satu anak perempuan hadir. Siapa yang mengambil sisa setelah bagian pasti, dan mengapa?
+  - Distraktor baru: "Ibu, karena ia mendapat 1/3 bila ayah hadir"
+  - Kenapa salah: Ibu 1/6 bersama far'u warits; ibu bukan ashabah. [R04-4]
+- **K-4.3-4** (4-3-ayah-kakek-dan-wala.md) — Temanmu berkata, "Rasio 2:1 berarti ayah harus mendapat dua kali anak perempuan." Bagaimana kamu menilainya?
+  - Distraktor baru: "Keliru: ayah dan anak perempuan selalu mendapat bagian sama besar"
+  - Kenapa salah: Tidak ada kaidah sama besar; ayah 1/6+sisa, anak pr 1/2. [R04-5, R04-11]
+
+## modul-05
+
+- **K-5.1-3** (5-1-hajb.md) — Ahli waris terdiri atas ibu, kakek, seorang saudara seibu, dan seorang paman kandung. Siapa yang gugur?
+  - Distraktor baru: "Hanya saudara seibu; paman mengambil sisa setelah ibu dan kakek"
+  - Kenapa salah: Kakek mendahului paman dalam urutan ashabah; kakek juga menghijab saudara seibu. [R06-3, R06-5, R05-2]
+- **K-5.1-4** (5-1-hajb.md) — Ahli waris terdiri atas ayah, ibu, dan dua saudara kandung. Temanmu berkata, "Kedua saudara gugur karena ayah, jadi dianggap tidak ada. Ibu tetap mendapat 1/…
+  - Distraktor baru: "Keliru: ibu mendapat 1/3 sisa setelah ayah"
+  - Kenapa salah: Jam' saudara → ibu 1/6; 1/3 sisa khusus 'umariyyatain. [R04-4, R06-6, R07-1]
+- **K-5.2-1** (5-2-tabel-hajb.md) — Dua anak perempuan hadir bersama cucu perempuan tanpa mu'ashshib. Bagaimana cucu perempuan?
+  - Distraktor baru: "Mengambil sisa bersama dua anak perempuan"
+  - Kenapa salah: Tanpa mu'ashshib, cucu pr gugur. [R04-13]
+- **K-5.2-2** (5-2-tabel-hajb.md) — Dua saudari kandung hadir bersama saudari sebapak dan anak laki-laki saudara sebapak. Apakah keponakan itu mengashabahkannya?
+  - Distraktor baru: "Ya, tetapi hanya bila saudari kandungnya satu orang"
+  - Kenapa salah: Saudari sebapak hanya diashabahkan saudara sebapak sederajat. [R04-15]
+- **K-5.2-3** (5-2-tabel-hajb.md) — Satu anak perempuan hadir bersama cucu perempuan, tanpa cucu laki-laki. Berapa bagian cucu perempuan?
+  - Distraktor baru: "1/3"
+  - Kenapa salah: Tidak ada fardh 1/3 bagi cucu pr. [R04-12]
+- **K-5.2-4** (5-2-tabel-hajb.md) — Temanmu berkata, "Ada cucu laki-laki di bawahnya, jadi cucu perempuan yang sudah mendapat 1/6 pasti ikut menjadi ashabah." Bagaimana kamu menilainya?
+  - Distraktor baru: "Keliru: cucu perempuan itu berbagi 1/6 dengan cucu laki-laki yang lebih rendah"
+  - Kenapa salah: 1/6 cucu pr tidak dibagi dengan ashabah yang lebih rendah. [R04-12, R04-13]
+
+## modul-06
+
+- **K-6.1-3** (6-1-ashlul-masalah.md) — Hitung dulu: bagian pasti yang hadir ialah 1/3 dan 1/4. Berapa ashl terkecil?
+  - Distraktor baru: "4"
+  - Kenapa salah: Ashl = KPK penyebut, harus habis dibagi 3 dan 4. [R09-1, R10-4]
+- **K-6.1-1** (6-1-ashlul-masalah.md) — Bagian pasti yang hadir ialah 1/4 dan 1/6. Berapa ashl terkecil?
+  - Distraktor baru: "6"
+  - Kenapa salah: KPK 4 dan 6 = 12. [R09-1, R10-4]
+- **K-6.1-2** (6-1-ashlul-masalah.md) — Hanya seorang anak laki-laki dan dua anak perempuan yang mewarisi. Berapa ashl?
+  - Distraktor baru: "2"
+  - Kenapa salah: Ashl ashabah murni = jumlah kepala tertimbang (2+1+1). [R09-2]
+- **K-6.1-4** (6-1-ashlul-masalah.md) — Rafi berkata, "Kalau 1/8 bertemu 1/6, ashl-nya pasti 8 × 6 = 48, karena perkalian selalu aman." Bagaimana menilai pendapat Rafi?
+  - Distraktor baru: "Kurang tepat, ashl terkecilnya 12 karena 12 bisa dibagi 6"
+  - Kenapa salah: 12 tidak habis dibagi 8; KPK = 24. [R09-1, R10-4]
+- **K-6.2-4** (6-2-aul.md) — Hitung dulu: seorang perempuan wafat meninggalkan suami, ibu, dan dua saudari kandung. Ibu 1/6 karena ada dua saudari. Berapa penyebut akhir setelah 'aul?
+  - Distraktor baru: "9"
+  - Kenapa salah: Jam' saudari menurunkan ibu ke 1/6 sehingga 3+1+4=8. [R04-4, R09-3]
+- **K-6.2-3** (6-2-aul.md) — Seorang perempuan wafat dan meninggalkan suami, dua saudari kandung, dan seorang paman kandung. Berapa bagian paman?
+  - Distraktor baru: "Ia berbagi sisa dengan dua saudari kandung"
+  - Kenapa salah: Furudh menghabiskan harta ('aul 7); ashabah gugur. [R06-7, R09-3]
+- **K-6.2-5** (6-2-aul.md) — Sari berkata, "Ashl 8 juga bisa 'aul menjadi 9 kalau ahli warisnya banyak." Bagaimana menilai pendapat Sari?
+  - Distraktor baru: "Benar, tetapi hanya menjadi 9 bila ada suami"
+  - Kenapa salah: Ashl 8 tidak pernah 'aul. [R09-4]
+- **K-6.3-3** (6-3-radd.md) — Hitung dulu: suami 1/4, lalu sisa 3/4 dibagi anak perempuan dan cucu perempuan menurut 3:1. Berapa bagian anak perempuan dari seluruh harta?
+  - Distraktor baru: "3/8"
+  - Kenapa salah: Radd mengikuti nisbah fardh, bukan rata. [R09-7, R09-10]
+- **K-6.3-1** (6-3-radd.md) — Anak perempuan dan ibu menerima radd. Bagaimana perbandingan akhir mereka?
+  - Distraktor baru: "1:3"
+  - Kenapa salah: Nisbah 1/2 : 1/6 = 3:1, bukan sebaliknya. [R09-7]
+- **K-6.3-2** (6-3-radd.md) — Suami hadir bersama satu anak perempuan tanpa ashabah. Apakah suami ikut mendapat radd?
+  - Distraktor baru: "Ya, tetapi hanya separuh sisa"
+  - Kenapa salah: Pasangan dikecualikan dari radd. [R09-9]
+- **K-6.3-4** (6-3-radd.md) — Rina berkata, "Supaya adil, sisa dibagi rata saja: anak perempuan dan ibu masing-masing mendapat setengah harta." Bagaimana menilai pendapat Rina?
+  - Distraktor baru: "Kurang tepat, karena ibu mengambil seluruh sisa sebagai radd"
+  - Kenapa salah: Radd dibagi proporsional ke semua ashabul furudh selain pasangan. [R09-7]
+
+## modul-07
+
+- **K-7.1-3** (7-1-empat-hubungan-bilangan.md) — Hitung dulu: pengali minimal (simpanan) dua kelompok adalah 6 dan 9. Berapa gabungan terkecilnya?
+  - Distraktor baru: "36"
+  - Kenapa salah: Bukan KPK terkecil (KPK 6,9 = 18). [R10-1, R10-4]
+- **K-7.1-1** (7-1-empat-hubungan-bilangan.md) — Pengali minimal (simpanan) dua kelompok adalah 4 dan 6. Berapa gabungan terkecil?
+  - Distraktor baru: "10"
+  - Kenapa salah: Simpanan digabung lewat nisab arba', bukan penjumlahan. [R10-1, R10-4]
+- **K-7.1-2** (7-1-empat-hubungan-bilangan.md) — Bagaimana menyebut hubungan 1 dan 4 dalam kaidah ini?
+  - Distraktor baru: "Tawafuq"
+  - Kenapa salah: Kaidah angka 1 = tabayun. [R10-5]
+- **K-7.1-4** (7-1-empat-hubungan-bilangan.md) — Dewi berkata, "Untuk 8 dan 12, ambil saja yang besar, jadi 12." Bagaimana menilai pendapat Dewi?
+  - Distraktor baru: "Kurang tepat, karena 8 dan 12 tabayun sehingga gabungannya 96"
+  - Kenapa salah: Salah klasifikasi: FPB 4 → tawafuq, KPK 24. [R10-1, R10-4]
+- **K-7.2-3** (7-2-tashih.md) — Hitung dulu: sebuah kelompok menerima 3 saham dan mempunyai 6 kepala. Berapa simpanannya?
+  - Distraktor baru: "3"
+  - Kenapa salah: Tertukar FPB dengan simpanan (ru'us/wafq). [R10-2]
+- **K-7.2-1** (7-2-tashih.md) — Ibu dan empat paman mempunyai ashl 3; paman bersama-sama menerima 2 saham. Berapa pengali minimal?
+  - Distraktor baru: "8"
+  - Kenapa salah: Pengali = ru'us ÷ FPB(saham, ru'us) = 2. [R10-2]
+- **K-7.2-2** (7-2-tashih.md) — Dua kelompok menyimpan pengali 3 dan 6. Berapa pengali bersama?
+  - Distraktor baru: "9"
+  - Kenapa salah: Tadakhul → ambil yang besar; bukan penjumlahan. [R10-1, R10-4]
+- **K-7.2-4** (7-2-tashih.md) — Tono berkata, "Dua kelompok menyimpan 2 dan 3, jadi ambil yang besar saja, yaitu 3." Bagaimana menilai pendapat Tono?
+  - Distraktor baru: "Salah, 2 dan 3 tawafuq sehingga pengali bersama 3"
+  - Kenapa salah: Salah klasifikasi tabayun sebagai tawafuq. [R10-1, R10-4]
+
+## modul-08
+
+- **K-8.1-1** (8-1-ke-rupiah.md) — Saham 3 tetap setelah ashl 6 mengalami 'aul menjadi 7. Pecahan nominal mana yang dipakai?
+  - Distraktor baru: "4/7"
+  - Kenapa salah: 'Aul hanya menaikkan penyebut; saham tetap. [R09-3, R11-1]
+- **K-8.1-2** (8-1-ke-rupiah.md) — Tiga orang masing-masing menerima Rp33.333.000 dari harta Rp100.000.000. Apa yang dicatat?
+  - Distraktor baru: "Rp1.000 dikembalikan kepada ketiganya sebagai radd"
+  - Kenapa salah: Selisih pembulatan dilaporkan terpisah; radd bukan mekanisme pembulatan. [R11-1, R09-7]
+- **K-8.1-4** (8-1-ke-rupiah.md) — Temanmu berkata, "Rp1.000 selisih itu wajar saja dimasukkan ke anak pertama biar total pas." Bagaimana kamu menilainya?
+  - Distraktor baru: "Keliru: selisih harus dibagi rata lagi sampai habis ke satuan rupiah terkecil"
+  - Kenapa salah: Selisih dilaporkan terpisah, tidak dibagikan diam-diam. [R11-1]
+- **K-8.2-3** (8-2-takharuj.md) — Ibu membayar suami dari harta pribadinya. Berapa saham ibu sekarang (dari penyebut 6)?
+  - Distraktor baru: "3 dari 6"
+  - Kenapa salah: Saham pembayar = saham asal + saham yang dibeli. [R11-2]
+- **K-8.2-1** (8-2-takharuj.md) — Suami keluar dengan menerima rumah dari tirkah. Saham ibu 2 dan paman 1. Bagaimana sisa tirkah dibagi?
+  - Distraktor baru: "Ibu 2/5 dan paman 1/5, sisanya disimpan untuk suami"
+  - Kenapa salah: Mutakharij keluar; sisa tirkah dibagi menurut saham yang tersisa. [R11-2, R11-3]
+- **K-8.2-2** (8-2-takharuj.md) — Ibu membayar hak suami dari harta pribadinya. Apa yang terjadi pada penyebut?
+  - Distraktor baru: "Menjadi 5 karena saham suami dihapus"
+  - Kenapa salah: Pembayaran pribadi memindahkan saham, penyebut tetap. [R11-2]
+- **K-8.2-4** (8-2-takharuj.md) — Temanmu berkata, "Karena suami sudah keluar, hitung ulang saja seolah suami tidak pernah ada, hasilnya pasti sama." Bagaimana kamu menilainya?
+  - Distraktor baru: "Keliru: suami tetap menerima bagiannya dari tirkah walaupun sudah keluar"
+  - Kenapa salah: Takharuj = melepas hak dengan imbalan. [R11-2]
+- **K-8.3-3** (8-3-satu-kasus-utuh.md) — Saham anak perempuan 16 dari 27 tidak habis dibagi tiga anak. Apa langkah yang tepat?
+  - Distraktor baru: "Kurangi saham anak perempuan menjadi 15 supaya habis dibagi tiga"
+  - Kenapa salah: Tashih menjaga nisbah dengan perkalian, tidak mengubah saham. [R10-2]
+- **K-8.3-1** (8-3-satu-kasus-utuh.md) — Mengapa saudara kandung tidak mendapat bagian pada contoh ini?
+  - Distraktor baru: "Karena 'aul menghabiskan sisa untuk ashabah"
+  - Kenapa salah: Saudara kandung terhijab hirman oleh ayah. [R06-3, R06-4]
+- **K-8.3-2** (8-3-satu-kasus-utuh.md) — Apa penyebut untuk konversi nominal setelah 24 mengalami 'aul menjadi 27 lalu tashih menjadi 81?
+  - Distraktor baru: "108"
+  - Kenapa salah: Pengali tashih = 3 (27×3=81). [R10-2, R11-1]
+- **K-8.3-4** (8-3-satu-kasus-utuh.md) — Temanmu berkata, "Pakai penyebut 27 saja untuk rupiah, karena 27 sudah hasil 'aul." Bagaimana kamu menilainya?
+  - Distraktor baru: "Keliru: pakai 54 karena tashih menggandakan penyebut"
+  - Kenapa salah: Pengali tashih ditentukan kepala dan saham (3), bukan selalu 2. [R10-2, R11-1]
+
+## modul-09
+
+- **K-9.1-3** (9-1-umariyyatain.md) — Istri, ayah, ibu. Berapa bagian ayah dari seluruh harta?
+  - Distraktor baru: "5/12"
+  - Kenapa salah: Ibu 1/3 sisa (=1/4) pada 'umariyyatain, bukan 1/3 penuh. [R07-1]
+- **K-9.1-1** (9-1-umariyyatain.md) — Suami, ayah, dan ibu saja. Berapa bagian ibu dari seluruh harta?
+  - Distraktor baru: "1/2"
+  - Kenapa salah: Tertukar dengan bagian suami. [R07-1, R04-2]
+- **K-9.1-2** (9-1-umariyyatain.md) — Suami, ibu, dan kakek. Apakah ibu tetap mendapat sepertiga sisa?
+  - Distraktor baru: "Tidak, ibu mendapat 1/6 karena ada kakek"
+  - Kenapa salah: Ibu turun ke 1/6 hanya oleh far'u warits atau jam' saudara. [R04-4, R07-1]
+- **K-9.1-4** (9-1-umariyyatain.md) — Temanmu berkata, "Pada susunan suami, ibu, dan kakek, ibu pasti sepertiga sisa juga, karena kakek sama seperti ayah." Bagaimana kamu menilainya?
+  - Distraktor baru: "Keliru: dengan kakek ibu mendapat 1/6"
+  - Kenapa salah: Kakek tidak termasuk penurun bagian ibu. [R04-4, R07-1]
+- **K-9.2-3** (9-2-musyarrakah.md) — Dari ashl 6, suami 3 dan ibu 1; dua saham tersisa untuk tiga saudara. Mengapa penyebut menjadi 18?
+  - Distraktor baru: "Karena saham dikali 3 supaya ibu mendapat 1/3"
+  - Kenapa salah: Pengali tashih dari kelompok saudara, ibu tetap 1/6. [R07-2, R10-2]
+- **K-9.2-1** (9-2-musyarrakah.md) — Pada musyarrakah Syafi'i, bagaimana saudara kandung dan seibu berbagi sepertiga?
+  - Distraktor baru: "Saudara seibu mengambil 1/3, saudara kandung mengambil sisanya"
+  - Kenapa salah: Pada musyarrakah furudh menghabiskan harta; [SYF] tasyrik. [R07-2, R06-7]
+- **K-9.2-2** (9-2-musyarrakah.md) — Saudara laki-laki kandung diganti saudara sebapak, unsur lain tetap. Apa hasilnya?
+  - Distraktor baru: "Saudara sebapak berbagi rata dengan saudara seibu karena sama-sama saudara"
+  - Kenapa salah: Musyarrakah batal bila saudara sebapak. [R07-3]
+- **K-9.2-4** (9-2-musyarrakah.md) — Temanmu berkata, "Karena Hanafi dan Hanbali tidak menerapkan tasyrik. Jadi saudara kandung di madzhab Syafi'i juga tidak mendapat apa pun pada kasus ini." Ba…
+  - Distraktor baru: "Keliru: Syafi'i memberi saudara kandung dua kali saudara seibu"
+  - Kenapa salah: Tasyrik = sama rata, tanpa 2:1. [R07-2]
+
+## modul-10
+
+- **K-10.1-3** (10-1-kakek-dan-saudara.md) — Kakek bersama satu saudara laki-laki dan dua saudari kandung, tanpa ashabul furudh lain. Saudara laki-laki dihitung dua unit dan saudari satu unit. Berapa ju…
+  - Distraktor baru: "Empat unit, kakek memilih muqasamah karena muqasamah selalu didahulukan"
+  - Kenapa salah: Kakek mengambil yang terbaik; pada 4 unit keduanya setara. [R08-2]
+- **K-10.1-1** (10-1-kakek-dan-saudara.md) — Jika terdapat tiga saudara laki-laki kandung tanpa ashabul furudh, apa pilihan kakek?
+  - Distraktor baru: "1/6 seluruh harta"
+  - Kenapa salah: Pilihan 1/6 hanya berlaku bila ada ashabul furudh. [R08-2, R08-3]
+- **K-10.1-2** (10-1-kakek-dan-saudara.md) — Kakek bersama dua saudara laki-laki, tanpa pemilik bagian pasti lain. Bagaimana kedua pilihannya?
+  - Distraktor baru: "Kakek mendapat 1/6 dan sisanya untuk dua saudara"
+  - Kenapa salah: Tanpa furudh tidak ada opsi 1/6. [R08-2]
+- **K-10.1-4** (10-1-kakek-dan-saudara.md) — Temanmu berkata, "Kakek itu seperti ayah, jadi saudara kandung pasti gugur, sama seperti jika ayah yang hadir." Bagaimana kamu menilainya?
+  - Distraktor baru: "Keliru menurut madzhab Syafi'i: kakek gugur oleh saudara kandung karena saudara lebih dekat"
+  - Kenapa salah: Tidak ada madzhab yang menggugurkan kakek oleh saudara; [SYF] keduanya berbagi. [R08-1, R08-2]
+- **K-10.2-3** (10-2-kakek-bersama-furudh.md) — Istri, kakek, dan tiga saudara kandung. Sisa sesudah istri 3/4. Berapa nilai sepertiga sisa, dan dibandingkan dengan apa?
+  - Distraktor baru: "1/6 seluruh harta, dibandingkan dengan 1/4"
+  - Kenapa salah: Salah hitung 1/3 × 3/4 = 1/4. [R08-3]
+- **K-10.2-1** (10-2-kakek-bersama-furudh.md) — Dalam contoh istri, kakek, tiga saudara kandung, apa yang dipilih kakek?
+  - Distraktor baru: "1/6 seluruh harta"
+  - Kenapa salah: Dari tiga pilihan, 1/3 sisa terbesar. [R08-3]
+- **K-10.2-2** (10-2-kakek-bersama-furudh.md) — Sisa setelah bagian pasti tepat seperenam, dan bukan akdariyyah. Bagaimana kakek dan saudara?
+  - Distraktor baru: "Kakek dan saudara berbagi seperenam itu dengan muqasamah"
+  - Kenapa salah: Sisa ≤ 1/6 → kakek 1/6, saudara gugur (kecuali akdariyyah). [R08-3]
+- **K-10.2-4** (10-2-kakek-bersama-furudh.md) — Temanmu berkata, "Kakek pasti mengambil sepertiga, sebab itulah hak terbesarnya bersama saudara." Bagaimana kamu menilainya?
+  - Distraktor baru: "Keliru: kakek mengambil sepertiga seluruh harta lebih dahulu, baru bagian pasti dibagikan"
+  - Kenapa salah: Furudh didahulukan; opsi kakek 1/3 al-baqi. [R08-3]
+- **K-10.3-3** (10-3-muaddah.md) — Kakek, dua saudara laki-laki kandung, dan satu saudara laki-laki sebapak. Siapa yang ikut dihitung terhadap kakek, dan siapa yang menerima bagian saudara?
+  - Distraktor baru: "Ketiganya dihitung; sebapak mendapat separuh bagian kandung"
+  - Kenapa salah: Mu'addah: sebapak dihitung, lalu bagiannya kembali ke kandung. [R08-4]
+- **K-10.3-1** (10-3-muaddah.md) — Kakek, saudara laki-laki kandung, saudara laki-laki sebapak. Siapa menerima dua pertiga setelah kakek?
+  - Distraktor baru: "Saudara sebapak, karena ia yang dihitung terakhir"
+  - Kenapa salah: Kandung didahulukan atas sebapak. [R08-4, R05-3]
+- **K-10.3-2** (10-3-muaddah.md) — Kakek, satu saudari kandung, dan satu saudara laki-laki sebapak. Apakah sebapak pasti mendapat nol?
+  - Distraktor baru: "Tidak, ia berbagi dengan saudari kandung dua banding satu"
+  - Kenapa salah: Satu saudari kandung mengambil sampai 1/2, sisa ke sebapak. [R08-4]
+- **K-10.3-4** (10-3-muaddah.md) — Temanmu berkata, "Saudara sebapak tidak mendapat bagian, jadi tidak perlu dihitung terhadap kakek." Bagaimana kamu menilainya?
+  - Distraktor baru: "Keliru: sebapak dihitung, dan bagian yang dihitung untuknya diberikan kepada kakek"
+  - Kenapa salah: Hasil mu'addah kembali ke kandung, bukan kakek. [R08-4]
+- **K-10.4-3** (10-4-akdariyyah.md) — Pada langkah pertama akdariyyah, berapa saham suami, ibu, kakek, dan saudari, dan berapa jumlah penyebutnya?
+  - Distraktor baru: "3, 2, 1, 3 dari 6"
+  - Kenapa salah: Jumlah saham 9 > 6 → 'aul ke 9. [R08-5, R09-3]
+- **K-10.4-1** (10-4-akdariyyah.md) — Apa hasil akhir saham kakek dan saudari dalam akdariyyah?
+  - Distraktor baru: "Kakek dan saudari masing-masing 6 dari 27"
+  - Kenapa salah: Akdariyyah: gabungan 12 dibagi 2:1 → 8 dan 4. [R08-5]
+- **K-10.4-2** (10-4-akdariyyah.md) — Suami pada pola akdariyyah diganti istri. Apakah penyelesaian khusus tetap dipakai?
+  - Distraktor baru: "Ya, karena istri dan suami sama-sama pasangan"
+  - Kenapa salah: Akdariyyah mensyaratkan suami; dengan istri sisa cukup sehingga kaidah umum berlaku. [R08-5, R08-3]
+- **K-10.4-4** (10-4-akdariyyah.md) — Temanmu berkata, "Setiap kali ada kakek bersama saudari, saudari pasti diberi fardh 1/2 seperti di akdariyyah." Bagaimana kamu menilainya?
+  - Distraktor baru: "Keliru: saudari bersama kakek selalu mendapat 1/6"
+  - Kenapa salah: Saudari tidak diberi fardh bersama kakek kecuali akdariyyah. [R08-5]
+
+## modul-11
+
+- **K-11.1-1** (11-1-munasakhat.md) — Satu mayit kedua mempunyai ahli waris yang semuanya baru. Apakah otomatis keadaan 2?
+  - Distraktor baru: "Bukan munasakhat, karena ahli warisnya orang baru"
+  - Kenapa salah: Munasakhat = ahli waris wafat sebelum pembagian, tidak bergantung pada siapa ahli warisnya. [R12-1, R12-5]
+- **K-11.1-2** (11-1-munasakhat.md) — Daftar ahli waris kedua sama dengan seluruh sisa ahli waris pertama, tetapi nisbahnya berubah. Termasuk keadaan apa?
+  - Distraktor baru: "Keadaan 2"
+  - Kenapa salah: Syarat keadaan 2 tidak terpenuhi; nisbah berubah → keadaan 3. [R12-2]
+- **K-11.1-3** (11-1-munasakhat.md) — Temanmu berkata, "Anak itu belum menerima uang, jadi haknya hilang dan harta dibagi tanpa dia." Bagaimana kamu menilainya?
+  - Distraktor baru: "Keliru: haknya berpindah ke baitul mal karena ia wafat sebelum menerima"
+  - Kenapa salah: Hak mayit kedua diwarisi ahli warisnya. [R12-1]
+- **K-11.2-1** (11-2-keadaan-pertama.md) — Ahli waris kedua hanya sebagian dari ahli waris pertama yang tersisa. Bolehkah langsung dianggap keadaan 1?
+  - Distraktor baru: "Boleh asal nisbah bagian mereka sama"
+  - Kenapa salah: Keadaan 1 mensyaratkan seluruh sisa ahli waris dan nisbah sama. [R12-2]
+- **K-11.2-2** (11-2-keadaan-pertama.md) — Pada M7, kenaikan 'aul 2 sedangkan saham mayit kedua 1. Apakah ikhtishar pasti ditolak?
+  - Distraktor baru: "Tidak, tetapi saham mayit kedua harus dinaikkan menjadi 2 dulu"
+  - Kenapa salah: Saham tidak diubah; kesetaraan hasil akhir yang dinilai. [R16-11]
+- **K-11.2-3** (11-2-keadaan-pertama.md) — Temanmu berkata, "Pada bentuk fardh saja, ikhtishar hanya sah kalau kenaikan 'aul masalah pertama sama dengan saham mayit kedua." Bagaimana kamu menilainya?
+  - Distraktor baru: "Keliru: ikhtishar tidak pernah sah bila ada 'aul"
+  - Kenapa salah: M7: ikhtishar sah walau ada 'aul. [R16-11]
+- **K-11.3-1** (11-3-keadaan-kedua.md) — Mengapa M8 dapat dikerjakan sebagai keadaan 2?
+  - Distraktor baru: "Karena masalah kedua mengalami 'aul"
+  - Kenapa salah: Keadaan ditentukan hubungan penerima. [R12-2]
+- **K-11.3-2** (11-3-keadaan-kedua.md) — Kebutuhan pengali M8 adalah 3, 3, 8, dan 1. Apa jami'ah dari penyebut pertama 24?
+  - Distraktor baru: "192"
+  - Kenapa salah: KPK(3,3,8,1)=24, bukan 8. [R16-12, R10-4]
+- **K-11.3-3** (11-3-keadaan-kedua.md) — Temanmu berkata, "Jami'ah M8 diperoleh dengan menjumlahkan semua penyebut kelompok." Bagaimana kamu menilainya?
+  - Distraktor baru: "Keliru: ambil pengali terbesar 8, jadi jami'ah 192"
+  - Kenapa salah: 3 dan 8 tabayun; KPK 24. [R16-12, R10-1]
+- **K-11.4-1** (11-4-keadaan-ketiga.md) — Saham mayit kedua 3 dan penyebut masalah kedua 3. Cabang apa yang dipakai?
+  - Distraktor baru: "Tawafuq"
+  - Kenapa salah: Habis dibagi → inqisam. [R12-2]
+- **K-11.4-2** (11-4-keadaan-ketiga.md) — Istri memperoleh 9 saham dari masalah pertama dan 7 sebagai ibu dari masalah kedua. Berapa hak akhirnya?
+  - Distraktor baru: "7 saham"
+  - Kenapa salah: Dua jalur hak orang yang sama dijumlahkan. [R12-4]
+- **K-11.4-3** (11-4-keadaan-ketiga.md) — Saham mayit kedua 8 dan penyebut masalah kedua 6. Cabang apa yang dipakai?
+  - Distraktor baru: "Tawafuq: FPB 2, wafq penyebut 4 dan wafq saham 3"
+  - Kenapa salah: Wafq tertukar. [R12-2]
+- **K-11.4-4** (11-4-keadaan-ketiga.md) — Saham mayit kedua 3 dan penyebut masalah kedua 6. Temanmu berkata, "6 habis dibagi 3, jadi ini inqisam." Bagaimana kamu menilainya?
+  - Distraktor baru: "Keliru: ini tadakhul, jadi ambil 6"
+  - Kenapa salah: Cabang munasakhat hanya inqisam/tawafuq/tabayun. [R12-2]
+- **K-11.5-3** (11-5-ikhtishar-dan-batas.md) — Saham akhir 6, 9, dan 3 dengan penyebut 18. Apa hasil ringkasnya?
+  - Distraktor baru: "3, 4½, dan 1½ dari 9"
+  - Kenapa salah: Ikhtishar dengan FPB semua angka, hasil bulat. [R12-3]
+- **K-11.5-1** (11-5-ikhtishar-dan-batas.md) — Semua saham akhir 24, 24, dan 8 dengan penyebut 56. Apa hasil ringkasnya?
+  - Distraktor baru: "6, 6, dan 2 dari 14"
+  - Kenapa salah: Belum dibagi FPB terbesar. [R12-2]
+- **K-11.5-2** (11-5-ikhtishar-dan-batas.md) — Apa yang diwakili nominal akhir pada munasakhat ini?
+  - Distraktor baru: "Bagian harta mayit kedua yang dibagikan kepada ahli warisnya"
+  - Kenapa salah: Cakupan munasakhat = harta mayit pertama. [R12-1]
+- **K-11.5-4** (11-5-ikhtishar-dan-batas.md) — Temanmu berkata, "Suami yang dapat 24 dari 56 lebih besar haknya daripada 3 dari 7, jadi peringkasan memperkecil haknya." Bagaimana kamu menilainya?
+  - Distraktor baru: "Keliru: peringkasan memang mengurangi hak, tetapi diizinkan demi kemudahan"
+  - Kenapa salah: Ikhtishar tidak mengubah nilai pecahan. [R12-2]
+
+## modul-12
+
+- **K-12.1-3** (12-1-dzawil-arham.md) — Seorang perempuan wafat meninggalkan suami dan anak laki-laki dari anak perempuannya. Apakah adanya suami menutup pembagian dzawil arham?
+  - Distraktor baru: "Tidak, tetapi suami turun ke 1/4 karena ada cucu"
+  - Kenapa salah: Pasangan mendapat fardh penuh bersama dzawil arham. [R14-12]
+- **K-12.1-4** (12-1-dzawil-arham.md) — Temanmu berkata, "Pewaris tidak punya anak laki-laki, jadi cucu dari anak perempuan pasti langsung mendapat harta." Bagaimana kamu menilainya?
+  - Distraktor baru: "Keliru: cucu dari anak perempuan baru mewarisi setelah semua dzawil arham lain dipanggil"
+  - Kenapa salah: Syarat dzawil arham: tidak ada ashabah, penerima radd, dan baitul mal tidak tegak. [R14-4, R14-5]
+- **K-12.2-3** (12-2-tanzil.md) — Pewaris tidak meninggalkan pasangan, dan satu-satunya kerabatnya adalah saudara seibu dari ayahnya (paman seibu) (syarat pewarisan dzawil arham terpenuhi). B…
+  - Distraktor baru: "Sebagai ayah, mendapat 1/6 dan sisanya ke baitul mal"
+  - Kenapa salah: Dzawil arham tunggal mengambil seluruh harta. [R14-9, R14-5]
+- **K-12.2-4** (12-2-tanzil.md) — Temanmu berkata, "Bibi dari ibu dan bibi dari ayah sama-sama bibi, jadi bagiannya sama." Bagaimana kamu menilainya?
+  - Distraktor baru: "Keliru: bibi dari ayah 1/3 dan bibi dari ibu 2/3"
+  - Kenapa salah: Tanzil: bibi dari ibu sebagai ibu (1/3), dari ayah sebagai ayah (sisa 2/3). [R14-6]
+- **K-12.3-3** (12-3-arham-sabq-dan-dua-jalur.md) — Pada contoh dua jalur dari kitab rujukan, hasilnya 4:1 bersama cucu laki-laki saudari sebapak. Berapa saham orang yang mempunyai dua jalur itu?
+  - Distraktor baru: "2 dari 5, jalur kandung dan seibu masing-masing 1"
+  - Kenapa salah: Saham jalur kandung 3 + seibu 1. [R14-11]
+- **K-12.3-4** (12-3-arham-sabq-dan-dua-jalur.md) — Temanmu berkata, "Anak perempuan bibi dari ayah kalah dari cucu perempuan lewat anak perempuan karena yang diukur adalah kedekatan kepada pewaris." Bagaimana…
+  - Distraktor baru: "Keliru: anak perempuan bibi menang karena perantaranya laki-laki"
+  - Kenapa salah: Sabq = langkah ke ahli waris perantara. [R14-10]
+- **K-12.4-3** (12-4-arham-pasangan-dan-aul.md) — Pewaris meninggalkan empat istri dan anak perempuan saudara. Berapa bagian tiap istri?
+  - Distraktor baru: "1/32"
+  - Kenapa salah: Dzawil arham tidak menurunkan pasangan; 1/4 ÷ 4. [R14-12, R04-3]
+- **K-12.4-4** (12-4-arham-pasangan-dan-aul.md) — Temanmu berkata, "Karena ada cucu dari anak perempuan, suami turun ke 1/4 dan ikut dikurangi 'aul." Bagaimana kamu menilainya?
+  - Distraktor baru: "Keliru: suami tetap 1/2, tetapi tetap ikut dikurangi 'aul"
+  - Kenapa salah: Pasangan dikeluarkan penuh; 'aul antarperantara. [R14-12, R14-13]
+
+## modul-13
+
+- **K-13.1-3** (13-1-taqdir-dan-mauquf.md) — Pada contoh penyebut 12 (ibu, saudara sebapak yang hadir, saudara sebapak yang hilang), ibu dibayar 2 dan saudara yang hadir 5. Berapa saham yang ditahan?
+  - Distraktor baru: "10"
+  - Kenapa salah: 12 − 2 − 5 = 5. [R13-4]
+- **K-13.1-4** (13-1-taqdir-dan-mauquf.md) — Seseorang berkata, "Yang hilang kemungkinan besar masih hidup, jadi berikan saja bagian penuhnya sekarang." Bagaimana kamu menilainya?
+  - Distraktor baru: "Keliru: yang hilang harus dianggap wafat, jadi bagiannya dibagi sekarang"
+  - Kenapa salah: Mafqud sebagai ahli waris: diambil yang terburuk bagi yang lain dan bagiannya mauquf. [R13-8, R13-18]
+- **K-13.2-3** (13-2-haml-syarat.md) — Bayi lahir hidup lima bulan setelah pewaris wafat. Ibunya sudah menjadi istri orang lain. Apakah keberadaannya saat wafat dapat ditetapkan?
+  - Distraktor baru: "Ya, tetapi hanya bila ibunya belum menikah lagi"
+  - Kenapa salah: <6 bulan cukup sebagai bukti wujud janin. [R13-1]
+- **K-13.2-4** (13-2-haml-syarat.md) — Seseorang berkata, "Bayi ini lahir tiga tahun setelah Pak Umar wafat, jadi pasti ahli waris karena masih di bawah empat tahun." Bagaimana kamu menilainya?
+  - Distraktor baru: "Keliru: bayi harus lahir sebelum harta dibagi, kalau tidak haknya gugur"
+  - Kenapa salah: [SYF] pembagian sebelum lahir boleh dengan menahan bagian. [R13-17, R13-1]
+- **K-13.3-3** (13-3-haml-bagian-ditahan.md) — Pak Ali meninggalkan istri yang hamil dan seorang anak laki-laki. Istri dibayar 1/8. Berapa yang ditahan?
+  - Distraktor baru: "7/16, separuh sisa untuk anak laki-laki dan separuh ditahan"
+  - Kenapa salah: [SYF] mitra ashabah haml tidak diberi apa pun. [R13-3, R13-15]
+- **K-13.3-4** (13-3-haml-bagian-ditahan.md) — Seseorang berkata, "Syafi'i memakai enam taqdir untuk janin, jadi anak laki-laki mendapat bagian terkecilnya sekarang." Bagaimana kamu menilainya?
+  - Distraktor baru: "Keliru: Syafi'i memakai empat taqdir, dan anak laki-laki mendapat bagian terkecil dari keempatnya"
+  - Kenapa salah: Empat taqdir [SYF] tidak memberi mitra ashabah apa pun. [R13-15, R13-20]
+- **K-13.4-3** (13-4-haml-contoh.md) — Dalam tabel taqdir ada dua sel bertuliskan "15 bersama". Berapa harta yang diwakili keduanya?
+  - Distraktor baru: "18"
+  - Kenapa salah: Sel 'bersama' = satu kelompok 15. [R13-4, R13-20]
+- **K-13.4-4** (13-4-haml-contoh.md) — Seseorang berkata, "Yang ditahan 15 dari 18 itu milik janin, jadi kalau bayi lahir mati hartanya hilang." Bagaimana kamu menilainya?
+  - Distraktor baru: "Keliru: bila lahir mati, 15 yang ditahan masuk baitul mal"
+  - Kenapa salah: Bayi lahir mati tidak mewarisi; mauquf kembali ke ahli waris lain. [R13-1, R13-4]
+
+## modul-14
+
+- **K-14.1-3** (14-1-mafqud-pewaris.md) — Pak Hamid divonis wafat tanpa tanggal kematian faktual. Seorang kerabatnya wafat sebelum vonis itu. Apakah kerabat itu menerima waris dari Pak Hamid?
+  - Distraktor baru: "Ya, karena ia hidup ketika masa tunggu dimulai"
+  - Kenapa salah: Ahli waris mafqud = yang hidup saat vonis. [R13-6, R13-7]
+- **K-14.1-4** (14-1-mafqud-pewaris.md) — Seseorang berkata, "Ahli waris dilihat pada hari Pak Hamid terakhir terlihat, karena itu hari ia pergi." Bagaimana kamu menilainya?
+  - Distraktor baru: "Keliru: yang dipakai hari ketika masa tunggu empat tahun berakhir, apa pun vonisnya"
+  - Kenapa salah: [SYF] masa tunggu = ijtihad hakim, bukan angka tetap. [R13-6, R13-7]
+- **K-14.2-3** (14-2-mafqud-ahli-waris.md) — Pada contoh, mafqud terbukti wafat sebelum pewaris. Berapa tambahan saham untuk ibu?
+  - Distraktor baru: "5"
+  - Kenapa salah: Mauquf 5 dibagi: ibu +2, saudara +3. [R13-8, R13-18]
+- **K-14.2-4** (14-2-mafqud-ahli-waris.md) — Seseorang berkata, "Saudara itu hilang, belum tentu ada, jadi bagian yang ditahan langsung dibagi kepada saudara yang hadir." Bagaimana kamu menilainya?
+  - Distraktor baru: "Keliru: bagian itu harus diserahkan ke baitul mal sampai ia kembali"
+  - Kenapa salah: Bagian mafqud mauquf, bukan ke baitul mal. [R13-8, R13-18]
+- **K-14.3-3** (14-3-khuntsa-jihah.md) — Khuntsa musykil adalah anak pewaris. Apa dua taqdirnya?
+  - Distraktor baru: "Saudara laki-laki dan saudari"
+  - Kenapa salah: Jihah tetap, hanya jenis kelamin yang di-taqdir. [R13-9]
+- **K-14.3-4** (14-3-khuntsa-jihah.md) — Seseorang berkata, "Khuntsa ini sudah dewasa dan tidak akan jelas lagi, jadi hartanya dirata-ratakan saja." Bagaimana kamu menilainya?
+  - Distraktor baru: "Keliru: menurut Syafi'i ia diberi bagian laki-laki karena lebih besar"
+  - Kenapa salah: [SYF] yakin dan mauquf. [R13-9]
+- **K-14.4-3** (14-4-khuntsa-pola.md) — Pada contoh cucu khuntsa, berapa bagian ayah bila cucu itu ternyata perempuan?
+  - Distraktor baru: "3/6"
+  - Kenapa salah: Ayah 1/6 + sisa 1/6 = 2/6. [R13-9, R04-5]
+- **K-14.4-4** (14-4-khuntsa-pola.md) — Seseorang menghitung rata-rata dua kolom taqdir pada contoh cucu dan berkata, "Ini cara Syafi'i." Bagaimana kamu menilainya?
+  - Distraktor baru: "Keliru: Syafi'i memberi khuntsa bagian terbesar dari dua taqdir"
+  - Kenapa salah: [SYF] yakin = terkecil bagi tiap pihak. [R13-9]
+- **K-14.5-3** (14-5-gharqa.md) — Dua kerabat pasti wafat berurutan, tetapi tidak diketahui siapa yang lebih dahulu. Apa akibatnya menurut Syafi'i?
+  - Distraktor baru: "Saling mewarisi dari harta asli masing-masing, seperti metode Hanbali"
+  - Kenapa salah: Opsi berlabel Hanbali; [SYF] tidak saling mewarisi. [R13-10, R13-19]
+- **K-14.5-4** (14-5-gharqa.md) — Seseorang berkata, "Kalau urutan wafat tidak diketahui, langsung saja bagi terpisah." Bagaimana kamu menilainya?
+  - Distraktor baru: "Keliru: bila urutan tidak diketahui, yang lebih tua dianggap wafat lebih dahulu"
+  - Kenapa salah: Tidak ada kaidah usia dalam gharqa. [R13-10]
+- **K-14.6-3** (14-6-gharqa-hanbali.md) — Zaid menerima sebagian harta dari Amr, rekan yang wafat bersamanya. Bagaimana kedudukan harta itu bagi Bakr, rekan yang lain?
+  - Distraktor baru: "Tilad Zaid, tetapi dibagi rata antara Bakr dan ahli waris Zaid"
+  - Kenapa salah: Tharif tidak diwarisi rekan musibah. [R13-19]
+- **K-14.6-4** (14-6-gharqa-hanbali.md) — Seseorang berkata, "Hanbali dan Syafi'i sama: keduanya memakai tilad dan tharif untuk gharqa." Bagaimana kamu menilainya?
+  - Distraktor baru: "Keliru: Syafi'i memakai tilad, Hanbali memakai pembagian terpisah"
+  - Kenapa salah: Posisi madzhab ditukar. [R13-10, R13-19]
+- **K-14.7-3** (14-7-gabungan-ketidakpastian.md) — Ada dua orang hilang dan dua khuntsa musykil. Berapa kombinasi dasar sebelum penyederhanaan?
+  - Distraktor baru: "4"
+  - Kenapa salah: Kombinasi dikalikan antarsumber. [R13-4, R13-9]
+- **K-14.7-4** (14-7-gabungan-ketidakpastian.md) — Seseorang berkata, "Jumlah kemungkinan melewati batas aplikasi, jadi anggap saja dua orang hilang itu wafat agar hitungannya ringan." Bagaimana kamu menilainya?
+  - Distraktor baru: "Keliru: anggap saja keduanya hidup agar bagian mereka aman"
+  - Kenapa salah: Tidak boleh menetapkan status mafqud tanpa dasar; yakin + mauquf. [R13-8]
+
+## modul-15
+
+- **K-15.1-3** (15-1-murtad.md) — Seorang muslim wafat. Saudaranya yang murtad (sudah ada putusan resmi) tetap tercantum di daftar. Bagaimana memperlakukannya?
+  - Distraktor baru: "Dikeluarkan setelah hajb dihitung, sehingga ia masih menggeser kerabat lain"
+  - Kenapa salah: Yang terkena mani' tidak menghijab. [R06-6, R02-6]
+- **K-15.1-4** (15-1-murtad.md) — Temanmu berkata, "Saudara yang murtad cuma gugur seperti saudara yang terhalang anak laki-laki, jadi sama saja." Bagaimana kamu menilainya?
+  - Distraktor baru: "Keliru: murtad tidak mewarisi, tetapi tetap menurunkan bagian kerabat lain seperti saudara yang terhijab"
+  - Kenapa salah: Mahjub bisa hajb nuqshan, mamnu' tidak. [R06-6, R02-6]
+- **K-15.2-3** (15-2-lian-dan-zina.md) — Anak li’an wafat meninggalkan ibu dan seorang saudara dari ibu. Bagaimana kedudukan saudara dari ibu itu?
+  - Distraktor baru: "Saudara sebapak"
+  - Kenapa salah: Li'an memutus jalur ayah; hubungan lewat ibu = seibu. [R13-11]
+- **K-15.2-4** (15-2-lian-dan-zina.md) — Temanmu berkata, "Paman dari ibu pasti ashabah anak li'an, karena ia keluarga terdekat yang tersisa." Bagaimana kamu menilainya?
+  - Distraktor baru: "Keliru menurut Syafi'i: paman dari ibu mendapat 1/6 sebagai bagian pasti"
+  - Kenapa salah: Khal bukan ashabul furudh. [R13-11, R14-4]
+- **K-15.3-3** (15-3-laqith.md) — Penemu laqith telah membiayai hidupnya selama bertahun-tahun. Mengapa ia tetap tidak mewarisinya?
+  - Distraktor baru: "Karena penemu baru mewarisi bila laqith tidak punya kerabat sama sekali"
+  - Kenapa salah: Penemu tidak punya sebab waris; harta ke baitul mal. [R13-14, R02-1]
+- **K-15.3-4** (15-3-laqith.md) — Temanmu berkata, "Karena penemu laqith sudah seperti ayahnya, otomatis ia ayah yang bisa mewarisi, dan ketentuannya sama dengan anak zina." Bagaimana kamu me…
+  - Distraktor baru: "Keliru: penemu mewarisi lewat wala', bukan lewat nasab"
+  - Kenapa salah: Wala' hanya bagi mu'tiq. [R13-14, R02-10]
+- **K-15.4-3** (15-4-fikih-dan-khi.md) — Cucu dari anak laki-laki yang wafat lebih dahulu, sedangkan ada anak laki-laki lain yang hidup. Menurut hitungan fikih Syafi'i, bagaimana kedudukan cucu?
+  - Distraktor baru: "Berbagi sisa dengan anak laki-laki"
+  - Kenapa salah: Anak lk menghijab cucu lk. [R06-3]
+- **K-15.4-4** (15-4-fikih-dan-khi.md) — Temanmu berkata, "Karena KHI berlaku di pengadilan, hasil kalkulator fikih sebaiknya diubah mengikuti KHI." Bagaimana kamu menilainya?
+  - Distraktor baru: "Keliru: hasil fikih dan KHI sebaiknya dirata-ratakan agar adil"
+  - Kenapa salah: KHI = informasi pembanding, bukan kalkulator. [R19-5]

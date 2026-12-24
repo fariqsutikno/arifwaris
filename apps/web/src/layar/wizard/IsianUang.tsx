@@ -1,9 +1,10 @@
-// Isian uang: prefix "Rp" di dalam kotak, titik ribuan langsung muncul saat mengetik, selain digit dibuang.
+// Isian uang: prefix "Rp" di dalam kotak, titik ribuan langsung muncul saat mengetik, teks yang akan mengubah angka diam-diam (desimal, minus, huruf, >15 angka) ditolak dengan pesan.
 // Nilai diserahkan sebagai bigint; kursor dijaga tetap setelah digit yang sama supaya mengetik di tengah tidak melompat.
 
-import { useLayoutEffect, useRef, type ReactNode } from 'react';
+import { useLayoutEffect, useRef, useState, type ReactNode } from 'react';
 import { InfoTip } from '../../ui/Tooltip';
 import { angkaLatin, t } from '../../terjemah';
+import { bacaRupiah, bacaRupiahTempelan } from './bacaRupiah';
 
 const ANGKA_INDONESIA = new Intl.NumberFormat('id-ID');
 
@@ -28,6 +29,8 @@ interface Props {
 export function IsianUang({ id, label, nilai, saatUbah, keterangan, info, besar, galat, ketukan }: Props) {
   const isian = useRef<HTMLInputElement>(null);
   const digitSebelumKursor = useRef<number | null>(null);
+  const [ditolak, setDitolak] = useState(false);
+  const pesanGalat = galat ?? (ditolak ? t('hitung.isian_uang_tolak') : undefined);
 
   useLayoutEffect(() => {
     const elemen = isian.current;
@@ -39,21 +42,23 @@ export function IsianUang({ id, label, nilai, saatUbah, keterangan, info, besar,
   return (
     <div className={besar ? 'isian-uang besar' : 'isian-uang'}>
       <div className="label-isian"><label htmlFor={id}>{label}</label>{info && <InfoTip label={t('hitung.tentang_label', { label })}>{info}</InfoTip>}</div>
-      <div className={['kotak-uang', galat && 'galat', ketukan && `kedip-${ketukan.kali % 2}`].filter(Boolean).join(' ')}>
+      <div className={['kotak-uang', pesanGalat && 'galat', ketukan && `kedip-${ketukan.kali % 2}`].filter(Boolean).join(' ')}>
         <span className="prefix-uang" aria-hidden="true">{t('hitung.rp_3')}</span>
         <input id={id} ref={isian} inputMode="numeric" autoComplete="off" placeholder="0" value={teksRibuan(nilai)}
-          {...(galat ? { 'aria-invalid': true } : {})}
-          {...(galat || keterangan ? { 'aria-describedby': [galat && `${id}-galat`, keterangan && `${id}-ket`].filter(Boolean).join(' ') } : {})}
+          {...(pesanGalat ? { 'aria-invalid': true } : {})}
+          {...(pesanGalat || keterangan ? { 'aria-describedby': [pesanGalat && `${id}-galat`, keterangan && `${id}-ket`].filter(Boolean).join(' ') } : {})}
           onChange={event => {
             const { selectionStart } = event.target;
             const value = angkaLatin(event.target.value);
+            const diterima = (event.nativeEvent as InputEvent).inputType === 'insertFromPaste' ? bacaRupiahTempelan(value) : bacaRupiah(value);
+            setDitolak(diterima === null);
+            if (diterima === null) return;
             digitSebelumKursor.current = value.slice(0, selectionStart ?? value.length).replace(/\D/g, '').length;
-            const digit = value.replace(/\D/g, '').replace(/^0+(?=\d)/, '');
-            saatUbah(digit ? BigInt(digit) : 0n);
+            saatUbah(diterima);
           }} />
       </div>
       {ketukan && <span key={ketukan.kali} className="label-melayang" aria-hidden="true">{ketukan.label}</span>}
-      {galat && <p className="pesan-galat" id={`${id}-galat`}>{galat}</p>}
+      {pesanGalat && <p className="pesan-galat" id={`${id}-galat`}>{pesanGalat}</p>}
       {keterangan && <p className="caption-isian" id={`${id}-ket`}>{keterangan}</p>}
     </div>
   );

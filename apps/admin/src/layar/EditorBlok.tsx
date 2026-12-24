@@ -3,7 +3,7 @@
 // disimpan tetap Markdown yang sama dengan tahap B (lalu Blok[] lewat dariNilaiForm). Nilai dari luar (tab JSON → Form)
 // yang berbeda dari yang terakhir dipancarkan memuat ulang dokumen. Tombol Markdown beralih ke textarea; Markdown awal
 // yang tak terbaca langsung dibuka di sana beserta galatnya supaya teks penulis tidak hilang.
-import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
+import { createContext, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import type { JSONContent } from '@tiptap/core';
 import { EditorContent, NodeViewWrapper, useEditor, type Editor, type ReactNodeViewProps } from '@tiptap/react';
 import {
@@ -40,6 +40,9 @@ interface Props {
 
 type Dialog = { jenis: 'istilah' } | { jenis: 'rujukan' } | { jenis: 'blok'; blok: Blok; saatSimpan: (blok: Blok) => void };
 
+/** false = editor non-admin: bantuan sintaks dan panel Sintaks blok disembunyikan; di Isi pelajaran tombol Markdown juga, kecuali isinya sudah terbuka sebagai Markdown (format baru atau Markdown rusak) (ADM-022). */
+export const KonteksKode = createContext(true);
+
 const BANTUAN_MARKDOWN_POTONGAN = 'Markdown: **tebal**, *miring*, [[id-istilah]], [R04-2] untuk dalil.';
 const BANTUAN_MARKDOWN: Record<ModeEditor, string> = {
   potongan: BANTUAN_MARKDOWN_POTONGAN,
@@ -49,6 +52,7 @@ const BANTUAN_MARKDOWN: Record<ModeEditor, string> = {
 export function EditorBlok({ label, nilai, saatUbah, mode, slug, bacaSaja, istilah, arab = false, galat = false, periksa = false }: Props) {
   const awal = useMemo(() => bacaMarkdown(mode, slug, nilai), []); // eslint-disable-line react-hooks/exhaustive-deps -- hanya nilai awal
   // Blok format baru hanya tampil sebagai kartu di tampilan teks, jadi pelajaran berformat baru langsung dibuka sebagai Markdown.
+  const kodeTersedia = useContext(KonteksKode);
   const [modeMarkdown, setModeMarkdown] = useState(!awal.ok || (periksa && memakaiFormatBaru(nilai)));
   const [galatMarkdown, setGalatMarkdown] = useState(awal.ok ? null : awal.galat);
   const [dialog, setDialog] = useState<Dialog | null>(null);
@@ -116,22 +120,24 @@ export function EditorBlok({ label, nilai, saatUbah, mode, slug, bacaSaja, istil
     <div className={cn('rounded-lg border bg-background', galat && 'border-destructive')}>
       <div className="flex flex-wrap items-center gap-0.5 border-b p-1">
         {!bacaSaja && !modeMarkdown ? <Toolbar editor={editor} mode={mode} bukaDialog={setDialog} /> : null}
-        <Button type="button" size="sm" variant={modeMarkdown ? 'secondary' : 'ghost'} className="ml-auto"
-          aria-label={modeMarkdown ? `Sunting ${label} sebagai teks` : `Sunting ${label} sebagai Markdown`}
-          onClick={() => (modeMarkdown ? keluarDariMarkdown() : setModeMarkdown(true))}>
-          <Code /> {modeMarkdown ? 'Tampilan teks' : 'Markdown'}
-        </Button>
+        {!periksa || kodeTersedia || modeMarkdown ? (
+          <Button type="button" size="sm" variant={modeMarkdown ? 'secondary' : 'ghost'} className="ml-auto"
+            aria-label={modeMarkdown ? `Sunting ${label} sebagai teks` : `Sunting ${label} sebagai Markdown`}
+            onClick={() => (modeMarkdown ? keluarDariMarkdown() : setModeMarkdown(true))}>
+            <Code /> {modeMarkdown ? 'Tampilan teks' : 'Markdown'}
+          </Button>
+        ) : null}
       </div>
       <div hidden={modeMarkdown}><EditorContent editor={editor} /></div>
       {modeMarkdown ? (
         <div className="grid gap-1 p-1">
           <Textarea aria-label={`${label} (Markdown)`} rows={mode === 'blok' ? 14 : 2} className={cn(mode === 'blok' && 'font-mono text-sm')}
             value={nilai} readOnly={bacaSaja} onChange={e => saatUbah(e.target.value)} {...(arab ? { dir: 'rtl', lang: 'ar' } : {})} />
-          <p className="px-2 text-xs text-muted-foreground">{BANTUAN_MARKDOWN[mode]}</p>
+          {kodeTersedia ? <p className="px-2 text-xs text-muted-foreground">{BANTUAN_MARKDOWN[mode]}</p> : null}
           {galatMarkdown ? <p className="px-2 text-sm text-destructive">Markdown belum terbaca: {galatMarkdown}</p> : null}
         </div>
       ) : null}
-      {periksa ? <PanelPemeriksa markdown={nilai} slug={slug} /> : null}
+      {periksa ? <PanelPemeriksa markdown={nilai} slug={slug} tampilSintaks={kodeTersedia} /> : null}
       <DialogIstilah buka={dialog?.jenis === 'istilah'} opsi={istilah} saatTutup={() => setDialog(null)}
         saatPilih={(id, teks) => { setDialog(null); sisip({ type: 'istilah', attrs: { id, teks: teksTerpilih() || teks } }); }} />
       <DialogRujukan buka={dialog?.jenis === 'rujukan'} saatTutup={() => setDialog(null)}

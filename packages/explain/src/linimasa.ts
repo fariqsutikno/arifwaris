@@ -7,10 +7,11 @@
 
 import type { SebutanOrang } from './people.js';
 import type { GrafKeluarga, IdOrang } from '@waris/engine';
-import { babAhliWaris, babBagian, babHarta, babHasil, babPembulatan, babPenyebut, babPenyesuaian, persamaanKotakAshl, type Bab } from './cerita.js';
+import { babAhliWaris, babBagian, pembukaanMadzhab, babHarta, babHasil, babPembulatan, babPenyebut, babPenyesuaian, persamaanKotakAshl, type Bab } from './cerita.js';
 import { buatKonteks, type HasilOk, type Konteks } from './context.js';
 import { adaDzawilArham } from './dzawilArham.js';
 import { babSisaHakDariKonteks } from './sisaHak.js';
+import { jelaskanIstilahPertama } from './istilahPertama.js';
 import { susunLinimasaDzawilArham } from './linimasaDzawilArham.js';
 import { LAMA, babAhliWarisSkrip, babBagianSkrip, babHartaSkrip, babHasilSkrip, babPembulatanSkrip, babPenyebutSkrip, babPenyesuaianSkrip, langkahPeta, type HasilSkrip } from './skrip.js';
 import { papanDari, type BarisPenjelasan, type Hitungan, type JenisLangkah, type Kamus } from './segments.js';
@@ -44,7 +45,8 @@ type VisualKotak = Extract<Visual, { jenis: 'kotak' }>;
 /** `hitungan`: baris hitung berlabel (label + isi) untuk tampilan fokus; `papan` tetap cadangan. */
 export interface Langkah { bagian: BagianLangkah; jenis?: JenisLangkah; hitungan?: Hitungan; narasi: BarisPenjelasan; papan: BarisPenjelasan; visual?: Visual; sel?: KodeSel[]; refs: string[] }
 /** `babak`: indeks tabel (satu mayit = satu babak) yang dibangun tahap ini; kosong = tahap tanpa tabel (pembukaan, penyambungan, hasil akhir). */
-export interface Tahap { id: IdTahap; judul: string; langkah: Langkah[]; babak?: number }
+/** `nama`: sebutan khusus tahap ini (mis. gharqa: ahli waris disebut relatif ke mayit tahap itu); menimpa `Linimasa.nama`. */
+export interface Tahap { id: IdTahap; judul: string; langkah: Langkah[]; babak?: number; nama?: Record<string, string> }
 export interface KolomTabel { kolom: KolomLinimasa; total?: bigint }
 /** `tabel[babak]`: kolom tabel tiap babak (kasus biasa satu babak, munasakhat satu per mayit). `nama`: sebutan orang yang menimpa nama dari ringkasan (lintas mayit). */
 export interface Linimasa { tahap: Tahap[]; tabel: KolomTabel[][]; nama?: Record<string, string> }
@@ -54,8 +56,12 @@ export const BATAS_KOTAK = 24n;
 
 export function susunLinimasa(hasil: HasilOk, graf: GrafKeluarga, opsi: { kamus: Kamus; sebutanOrang?: SebutanOrang }): Linimasa {
   // Dzawil arham: pembagi dari tanzil, bukan pipeline fardh/ashl; linimasanya sendiri (tanpa tabel bertahap).
-  if (adaDzawilArham(hasil)) return susunLinimasaDzawilArham(hasil, graf, opsi);
   const konteks = buatKonteks(hasil, graf, { kamus: opsi.kamus, bahasa: 'id' });
+  if (adaDzawilArham(hasil)) {
+    const linimasa = susunLinimasaDzawilArham(hasil, graf, opsi);
+    sebutMadzhab(linimasa.tahap, konteks);
+    return linimasa;
+  }
   const tahap = tahapBiasa(konteks, 0);
   const [pertama] = tahap;
   const [langkahPertama] = pertama?.langkah ?? [];
@@ -64,7 +70,17 @@ export function susunLinimasa(hasil: HasilOk, graf: GrafKeluarga, opsi: { kamus:
     // Visual tahap pertama sudah tampil sejak langkah pembuka.
     pertama.langkah.unshift({ bagian: 'hitung', jenis: 'peta', narasi: peta, papan: papanDari(peta), refs: [], ...(langkahPertama.visual ? { visual: langkahPertama.visual } : {}) });
   }
-  return { tahap, tabel: [kolomTabel(hasil)] };
+  sebutMadzhab(tahap, konteks);
+  return { tahap: jelaskanIstilahPertama(tahap, konteks.penyusun), tabel: [kolomTabel(hasil)] };
+}
+
+/** HSL-157: film non-[SYF] dibuka dengan langkah yang menyebut madzhabnya (sama dengan baris pembuka mode cerita). */
+function sebutMadzhab(tahap: Tahap[], konteks: Konteks): void {
+  const [pertama] = tahap;
+  const pembuka = pembukaanMadzhab(konteks.penyusun, konteks.hasil.ruleset);
+  if (!pertama || !pembuka) return;
+  const visual = pertama.langkah[0]?.visual;
+  pertama.langkah.unshift({ bagian: 'hitung', jenis: 'peta', narasi: pembuka, papan: papanDari(pembuka), refs: [], ...(visual ? { visual } : {}) });
 }
 
 const pilihBab = (skrip: HasilSkrip, lama: () => Bab | undefined): Bab | undefined => (skrip === LAMA ? lama() : skrip);
@@ -114,7 +130,23 @@ function susunTahap(konteks: Konteks, id: IdTahap, bab: Bab): Tahap {
     });
     langkah.splice(Math.max(langkah.length - 1, 0), 0, ...bertahap);
     langkah[0] = { ...langkah[0]!, visual: { ...visualTahap, isi: [] } };
-  } else if (visualTahap && langkah[0]) langkah[0] = { ...langkah[0], visual: visualTahap };
+  } else if (id === 'ahliWaris' && visualTahap?.jenis === 'pohon') {
+    bertahapkanPohon(langkah, visualTahap.sorot, konteks.hasil);
+  } else if (id === 'tashih' && visualTahap?.jenis === 'kotak' && langkah[0]) {
+    // HSL-182: kotak masih utuh (satuan sebelum tashih) sampai langkah "dipotong"; baru di situ gambar berganti ke potongan baru.
+    langkah[0] = { ...langkah[0], visual: visualSebelumTashih(konteks.hasil) };
+    const urutanPotong = bab.daftarBaris.findIndex(baris => baris.kotakBaru);
+    if (urutanPotong > 0) langkah[urutanPotong] = { ...langkah[urutanPotong]!, visual: visualTahap };
+    else langkah[0] = { ...langkah[0], visual: visualTahap };
+  } else if (visualTahap && langkah[0]) {
+    langkah[0] = { ...langkah[0], visual: visualTahap };
+    // HSL-108: bingkai lama bertahan sampai langkah "dipotong ulang"/"dibagi menurut perbandingan", lalu gambar berganti ke penyebut baru.
+    const urutanBaru = bab.daftarBaris.findIndex(baris => baris.kotakBaru);
+    if (visualTahap.jenis === 'kotak' && visualTahap.bingkai !== undefined && urutanBaru > 0) {
+      const { bingkai: _lama, ...tanpaBingkai } = visualTahap;
+      langkah[urutanBaru] = { ...langkah[urutanBaru]!, visual: tanpaBingkai };
+    }
+  }
   // Kolom yang dibahas tahap ini terisi penuh sebelum tahap selesai, walau narasinya tidak menyebut tiap orang.
   const terakhir = langkah.at(-1);
   if (kolom && terakhir) {
@@ -123,6 +155,24 @@ function susunTahap(konteks: Konteks, id: IdTahap, bab: Bab): Tahap {
     if (sisa.length) langkah[langkah.length - 1] = { ...terakhir, sel: [...(terakhir.sel ?? []), ...sisa] };
   }
   return { id, judul: bab.judul, langkah };
+}
+
+/**
+ * Tahap "siapa yang mewarisi": pohon mulai netral (semua kerabat), orang terkena mani' ditandai di barisnya, dan yang terhalang
+ * baru ditandai sesudah baris "menghalangi" (panah) lewat, yaitu di baris hitung pertama (HSL-053/H2-008). Hanya urutan sorot;
+ * keadaan akhir sama dengan `visualPohon` (jejak engine).
+ */
+function bertahapkanPohon(langkah: Langkah[], akhir: Record<IdOrang, PeranPohon>, hasil: HasilOk): void {
+  let sorot: Record<IdOrang, PeranPohon> = Object.fromEntries(Object.keys(akhir).map(id => [id, 'ahliWaris' as const]));
+  let tampil = '';
+  langkah.forEach((satu, indeks) => {
+    const subjek = satu.narasi.subjek ?? [];
+    if (satu.jenis === 'keluarga') for (const id of subjek) if (hasil.statusOrang[id]?.jenis === 'mamnu') sorot = { ...sorot, [id]: 'bukan' };
+    if (satu.jenis === 'hitung' || indeks === langkah.length - 1) sorot = akhir;
+    const kunci = JSON.stringify(sorot);
+    if (indeks === 0 || kunci !== tampil) langkah[indeks] = { ...satu, visual: { jenis: 'pohon', sorot } };
+    tampil = kunci;
+  });
 }
 
 function visualAwal(konteks: Konteks, id: IdTahap): Visual | undefined {
@@ -140,6 +190,11 @@ function visualAwal(konteks: Konteks, id: IdTahap): Visual | undefined {
   return undefined;
 }
 
+function visualSebelumTashih(hasil: HasilOk): VisualKotak {
+  const kolomDasar = hasil.tabel.totalKolom.aul !== undefined ? 'aul' : hasil.tabel.totalKolom.radd !== undefined ? 'radd' : 'ashl';
+  return visualKotak(hasil, kolomDasar, kotakWakil(hasil.tabel.totalKolom[kolomDasar]!));
+}
+
 function visualHarta(konteks: Konteks): Visual | undefined {
   const [tirkah] = konteks.daftarLangkah('TIRKAH');
   if (!tirkah) return undefined;
@@ -149,7 +204,7 @@ function visualHarta(konteks: Konteks): Visual | undefined {
   return { jenis: 'harta', baris: [{ kode: 'kotor', nilai: tirkah.kotor }, ...potongan.filter(baris => baris.nilai > 0n), { kode: 'bersih', nilai: tirkah.bersih }] };
 }
 
-function visualPohon(hasil: HasilOk): Visual {
+export function visualPohon(hasil: HasilOk): Visual {
   const sorot: Record<IdOrang, PeranPohon> = {};
   for (const [id, status] of Object.entries(hasil.statusOrang)) {
     if (status.jenis === 'ahliWaris') sorot[id] = 'ahliWaris';

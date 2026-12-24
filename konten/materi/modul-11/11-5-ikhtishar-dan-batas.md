@@ -4,7 +4,7 @@ modul: 11
 urutan: 5
 judul: Meringkas hasil dan batas munasakhat
 tujuan: Setelah pelajaran ini kamu bisa meringkas saham dengan faktor bersama dan menjelaskan harta mana yang dicakup munasakhat.
-durasi: 10
+durasi: 7
 tahap: lanjutan
 prasyarat: 11-4-keadaan-ketiga
 singgung: 12-1-dzawil-arham
@@ -66,9 +66,10 @@ rujukan: R12-2, R12-3
 kode: K-11.5-3
 tingkat: menengah
 tanya: Saham akhir 6, 9, dan 3 dengan penyebut 18. Apa hasil ringkasnya?
-* 2, 3, dan 1 dari 6 | Tepat. Seluruh saham dan penyebut dibagi FPB 3.
 - 2, 3, dan 1 dari 18 | Belum tepat. Penyebut juga harus dibagi faktor yang sama ([[#2]]).
 - 6, 9, dan 3 dari 6 | Belum tepat. Saham tidak boleh dibiarkan, padahal penyebut sudah dibagi ([[#2]]).
+* 2, 3, dan 1 dari 6 | Tepat. Seluruh saham dan penyebut dibagi FPB 3.
+- 3, 4½, dan 1½ dari 9 | Belum tepat. Saham harus tetap bulat; faktor yang dipakai FPB semua angka, yaitu 3.
 pembahasan: Peringkasan membagi semua saham dan penyebut dengan faktor yang sama.
 rujukan: R12-3
 ```
@@ -138,6 +139,7 @@ tanya: Semua saham akhir 24, 24, dan 8 dengan penyebut 56. Apa hasil ringkasnya?
 * 3, 3, dan 1 dari 7 | Tepat. Semua angka dibagi 8.
 - 3, 3, dan 1 dari 56 | Belum tepat. Penyebut juga harus dibagi faktor sama ([[#1]]).
 - 24, 24, dan 1 dari 7 | Belum tepat. Seluruh saham harus diperlakukan sama ([[#2]]).
+- 6, 6, dan 2 dari 14 | Belum tepat. Itu baru dibagi 4; FPB semua angka adalah 8, jadi hasil terkecilnya 3, 3, 1 dari 7.
 pembahasan: Peringkasan mempertahankan pecahan, bukan hanya mengecilkan sebagian angka.
 rujukan: R12-2
 ```
@@ -146,9 +148,10 @@ rujukan: R12-2
 kode: K-11.5-2
 tingkat: menengah
 tanya: Apa yang diwakili nominal akhir pada munasakhat ini?
+- Bagian harta mayit kedua yang dibagikan kepada ahli warisnya | Belum tepat. Yang diteruskan hanya saham mayit kedua dari harta pertama; harta pribadinya dihitung terpisah.
 * Bagian dari harta mayit pertama yang sampai kepada penerima akhir | Tepat. Harta pribadi mayit berikutnya terpisah.
-- Seluruh harta semua mayit digabung otomatis | Belum tepat. Batas cakupannya hanya harta pertama ([[#4]]).
 - Hak setelah semua utang pribadi setiap mayit otomatis dipotong | Belum tepat. Urusan itu tidak dihitung dalam penerusan saham ini ([[#4]]).
+- Seluruh harta semua mayit digabung otomatis | Belum tepat. Batas cakupannya hanya harta pertama ([[#4]]).
 pembahasan: Batas harta perlu disebut agar hasil tidak dianggap pembagian seluruh peninggalan mayit kedua.
 rujukan: R12-1
 ```
@@ -157,9 +160,10 @@ rujukan: R12-1
 kode: K-11.5-4
 tingkat: sulit
 tanya: Temanmu berkata, "Suami yang dapat 24 dari 56 lebih besar haknya daripada 3 dari 7, jadi peringkasan memperkecil haknya." Bagaimana kamu menilainya?
-- Benar, 24 lebih besar dari 3 | Belum tepat. Angka saham dibandingkan tanpa penyebutnya ([[#1]]).
-* Keliru: 24/56 sama dengan 3/7, jadi haknya tetap | Tepat. Peringkasan hanya mengubah ukuran saham.
 - Keliru: peringkasan sah kalau hanya saham suami yang dibagi 8 | Belum tepat. Seluruh saham dan penyebut dibagi faktor sama ([[#2]]).
+- Benar, 24 lebih besar dari 3 | Belum tepat. Angka saham dibandingkan tanpa penyebutnya ([[#1]]).
+- Keliru: peringkasan memang mengurangi hak, tetapi diizinkan demi kemudahan | Belum tepat. Peringkasan tidak mengurangi hak; 24/56 dan 3/7 adalah pecahan yang sama.
+* Keliru: 24/56 sama dengan 3/7, jadi haknya tetap | Tepat. Peringkasan hanya mengubah ukuran saham.
 pembahasan: Bandingkan pecahan, bukan angka saham saja.
 rujukan: R12-2
 ```

@@ -6,7 +6,7 @@
 
 import type { AlasanFardh, IdOrang } from '@waris/engine';
 import { PERAN_BERPENDAHULU, ceritaArba, opsiKakek, persamaanKotakAshl, teksTujuanSisa, type Bab } from './cerita.js';
-import { sebutKelompok, sebutSemua, type Konteks, type Langkah } from './context.js';
+import { hartaHabis, sebutKelompok, sebutSemua, type Konteks, type Langkah } from './context.js';
 import { rupiah, tulisPecahan } from './format.js';
 import { barisSkrip, buatBaris, denganHitungan, gabungDan, kalimat, labelHitung as labelHitungDiksi, susun, teksKamus, tekankan, type BarisPenjelasan, type JenisLangkah, type Potongan, type Sisipan } from './segments.js';
 import { istilah, istilahNarasi, type IdIstilah } from './terms.js';
@@ -42,6 +42,9 @@ export function langkahPeta(konteks: Konteks): BarisPenjelasan {
 
 // ─── Harta ────────────────────────────────────────────────────────────────────
 
+/** HSL-185: satu rujukan per klaim: urutan (R01-1), utang sebelum wasiat (R01-6), batas 1/3 (R01-4). Butir hak pada barang (K01-2) tidak dimodelkan engine. */
+const URUTAN_HAK_TIRKAH = ['R01-1', 'R01-6', 'R01-4'];
+
 export function babHartaSkrip(konteks: Konteks): HasilSkrip {
   const [tirkah] = konteks.daftarLangkah('TIRKAH');
   if (!tirkah || tirkah.kotor === 0n) return undefined;
@@ -53,7 +56,7 @@ export function babHartaSkrip(konteks: Konteks): HasilSkrip {
     const hitungHarta = denganHitungan(langkah(konteks, 'hitung', 'harta.tanpa_potongan', { pewaris, kotor }, { kotor }, ['R11-1']), labelHitung(konteks, 'harta'), kotor);
     return { judul, kolom: 'nominal', daftarBaris: [
       langkah(konteks, 'tanya', 'harta.tanya', { pewaris }, {}),
-      langkah(konteks, 'dasar', 'harta.dasar', { tirkah: istilahUmum(konteks, 'tirkah') }, {}, ['R01-4']),
+      langkah(konteks, 'dasar', 'harta.dasar', {}, {}, URUTAN_HAK_TIRKAH),
       langkah(konteks, 'keluarga', 'harta.tidak_ada_potongan', {}, {}, ['R01-4']),
       hitungHarta,
       denganHitungan(langkah(konteks, 'hitung', 'harta.tanpa_potongan_dikurangi', {}, {}, ['R01-4']), labelHitung(konteks, 'dikurangi'), `${nolRupiah} + ${nolRupiah} + ${nolRupiah}`),
@@ -63,7 +66,7 @@ export function babHartaSkrip(konteks: Konteks): HasilSkrip {
   }
   const daftarBaris = [
     langkah(konteks, 'tanya', 'harta.tanya', { pewaris }, {}),
-    langkah(konteks, 'dasar', 'harta.dasar', { tirkah: istilahUmum(konteks, 'tirkah') }, {}, ['R01-4']),
+    langkah(konteks, 'dasar', 'harta.dasar', {}, {}, URUTAN_HAK_TIRKAH),
   ];
   let sisa = tirkah.kotor;
   const kurangi = (apa: 'tajhiz' | 'hutang' | 'wasiat', nilai: bigint, refs: string[]) => {
@@ -72,14 +75,18 @@ export function babHartaSkrip(konteks: Konteks): HasilSkrip {
     daftarBaris.push(denganHitungan(langkah(konteks, 'hitung', 'harta.kurangi', { ...sisipan, apa: namaApa }, sisipan, refs), namaApa, `${sisipan.sebelum} − ${sisipan.nilai} = ${sisipan.sisa}`));
     sisa -= nilai;
   };
-  if (tirkah.tajhiz > 0n) kurangi('tajhiz', tirkah.tajhiz, tirkah.refs);
-  if (tirkah.hutang > 0n) kurangi('hutang', tirkah.hutang, tirkah.refs);
-  if (sisa === 0n && tirkah.hutang > 0n) daftarBaris.push(langkah(konteks, 'keluarga', 'harta.hutang_habis', {}, {}, tirkah.refs));
-  if (tirkah.wasiatButuhIjazah > 0n) {
+  if (tirkah.tajhizTerbayar > 0n) kurangi('tajhiz', tirkah.tajhizTerbayar, tirkah.refs);
+  if (tirkah.hutangTerbayar > 0n) kurangi('hutang', tirkah.hutangTerbayar, tirkah.refs);
+  if (hartaHabis(tirkah)) daftarBaris.push(langkah(konteks, 'keluarga', 'harta.habis', {}, {}, tirkah.refs));
+  else if (tirkah.wasiatButuhIjazah > 0n) {
     const sisipan = { diminta: rupiah(tirkah.wasiatDiminta), batas: rupiah(tirkah.wasiatBatas), dipakai: rupiah(tirkah.wasiatDipakai) };
     daftarBaris.push(tekankan(langkah(konteks, 'keluarga', 'harta.wasiat_melebihi', { pewaris, ...sisipan, kelebihan: rupiah(tirkah.wasiatButuhIjazah) }, sisipan, ['R01-4']), 'perhatian'));
   }
   if (tirkah.wasiatDipakai > 0n) kurangi('wasiat', tirkah.wasiatDipakai, ['R01-4']);
+  if (tirkah.wasiatTakTerpenuhi > 0n && !hartaHabis(tirkah)) {
+    const sisa = rupiah(tirkah.sisaSetelahHutang);
+    daftarBaris.push(langkah(konteks, 'keluarga', 'harta.wasiat_melebihi_sisa', { sisa }, { sisa }, ['R01-4']));
+  }
   const bersih = rupiah(tirkah.bersih);
   daftarBaris.push(
     denganHitungan(langkah(konteks, 'hitung', 'harta.jadi', { bersih }, { bersih }, ['R11-1']), labelHitung(konteks, 'harta_dibagi'), bersih),
@@ -100,7 +107,11 @@ export function babAhliWarisSkrip(konteks: Konteks): HasilSkrip {
   const bentuk = idKerabat.length > 1 ? 'jamak' : 'mufrad';
   const kerabat = sebutSemua(konteks, idKerabat);
   const daftarBaris = [langkah(konteks, 'tanya', `ahli_waris.tanya.${bentuk}`, { pewaris, kerabat }, bentuk === 'jamak' ? { jumlah: idKerabat.length } : {})];
-  const jembatan = langkah(konteks, 'jembatan', 'ahli_waris.jembatan', {}, {});
+  const tunggal = penerimaTunggalSeluruhHarta(konteks);
+  // HSL-159: satu ahli waris ashabah tunggal tak perlu kerangka bagian/asal masalah; satu kalimat lalu langsung ke hasil.
+  const jembatan = tunggal
+    ? langkah(konteks, 'keluarga', ['ahli_waris.tunggal.narasi', 'ahli_waris.tunggal.papan'], { siapa: konteks.sebutan.sebut([tunggal.id]) }, { siapa: konteks.sebutan.sebut([tunggal.id]) }, tunggal.refs, [tunggal.id])
+    : langkah(konteks, 'jembatan', 'ahli_waris.jembatan', {}, {});
 
   const daftarMani = konteks.daftarLangkah('MANI');
   if (daftarMani.length) {
@@ -122,17 +133,14 @@ export function babAhliWarisSkrip(konteks: Konteks): HasilSkrip {
   const daftarKhilaf = konteks.daftarLangkah('KHILAF_MADZHAB');
   if (kelompokHajb.size === 0 && daftarMani.length === 0 && daftarKhilaf.length === 0) {
     daftarBaris.push(denganHitungan(langkah(konteks, 'keluarga', [`ahli_waris.tidak_terhalang.${bentuk}.narasi`, 'ahli_waris.tidak_terhalang.papan'], {}, {}),
-      labelHitung(konteks, 'mewarisi'), sebutSemua(konteks, idAhliWaris)), jembatan);
+      labelHitung(konteks, 'mewarisi'), sebutSemua(konteks, idAhliWaris)));
+    daftarBaris.push(...barisTanpaBagian(konteks, idAhliWaris), jembatan);
     return { judul: judulSkrip(konteks, 'ahli_waris.judul'), daftarBaris, kolom: 'ahliWaris' };
   }
 
   const [pertama] = [...kelompokHajb.values()];
   if (pertama) daftarBaris.push(langkah(konteks, 'dasar', 'ahli_waris.dasar_hajb', { hajb_hirman: istilahUmum(konteks, 'hajb-hirman') }, {}, pertama.refs));
-  for (const { mahjub, hajib, refs } of kelompokHajb.values()) {
-    const sebutMahjub = sebutSemua(konteks, mahjub);
-    const sebutHajib = sebutSemua(konteks, hajib);
-    daftarBaris.push(langkah(konteks, 'keluarga', 'ahli_waris.terhalang', { mahjub: sebutMahjub, hajib: sebutHajib }, { hajib: sebutHajib, mahjub: sebutMahjub }, refs, mahjub));
-  }
+  // HSL-158: alasan khilaf madzhab dikemukakan dulu, baru kesimpulan 'terhalang'.
   for (const khilaf of daftarKhilaf) {
     const sisipan = {
       madzhab: teksKamus(konteks.penyusun, `narasi.umum.madzhab.${khilaf.ruleset}`),
@@ -140,9 +148,20 @@ export function babAhliWarisSkrip(konteks: Konteks): HasilSkrip {
     };
     const kalimatKhilaf = susun(konteks.penyusun, 'narasi.cerita.ahli_waris.khilaf', sisipan);
     daftarBaris.push({ ...buatBaris(kalimatKhilaf, khilaf.refs, khilaf.idOrang), jenis: 'keluarga', papan: kalimatKhilaf });
+    // [K07-1] yang tidak menggabung (Hanbali/Hanafi) dipertentangkan dengan Syafi'i dan Maliki yang menggabung.
+    if (khilaf.kode === 'K07-1') {
+      const kalimatBanding = susun(konteks.penyusun, 'narasi.cerita.ahli_waris.isi_khilaf.k07_1_banding', {});
+      daftarBaris.push({ ...buatBaris(kalimatBanding, khilaf.refs, khilaf.idOrang), jenis: 'keluarga', papan: kalimatBanding });
+    }
+  }
+  for (const { mahjub, hajib, refs } of kelompokHajb.values()) {
+    const sebutMahjub = sebutSemua(konteks, mahjub);
+    const sebutHajib = sebutSemua(konteks, hajib);
+    daftarBaris.push(langkah(konteks, 'keluarga', 'ahli_waris.terhalang', { mahjub: sebutMahjub, hajib: sebutHajib }, { hajib: sebutHajib, mahjub: sebutMahjub }, refs, mahjub));
   }
   const daftar = sebutSemua(konteks, idAhliWaris);
   daftarBaris.push(denganHitungan(langkah(konteks, 'hitung', 'ahli_waris.tinggal', { jumlah: idAhliWaris.length, daftar }, { daftar }), labelHitung(konteks, 'mewarisi'), daftar));
+  daftarBaris.push(...barisTanpaBagian(konteks, idAhliWaris));
   for (const { mahjub, hajib } of kelompokHajb.values()) {
     const sebutMahjub = sebutSemua(konteks, mahjub);
     const sebutHajib = sebutSemua(konteks, hajib);
@@ -172,7 +191,19 @@ export function bagianDipetakan(konteks: Konteks): boolean {
   });
 }
 
+/** Satu orang, ashabah saja (tanpa fardh), seluruh harta miliknya: bagian, asal masalah, penyesuaian, dan pembulatan tak membawa informasi baru. */
+function penerimaTunggalSeluruhHarta(konteks: Konteks): { id: IdOrang; refs: string[] } | undefined {
+  const { baris, totalKolom } = konteks.hasil.tabel;
+  const [satuBaris] = baris;
+  const [id] = satuBaris?.anggota ?? [];
+  if (baris.length !== 1 || satuBaris?.anggota.length !== 1 || id === undefined || satuBaris.fardh !== undefined || totalKolom.ashl !== 1n) return undefined;
+  if (totalKolom.aul !== undefined || totalKolom.radd !== undefined || totalKolom.tashih !== undefined) return undefined;
+  const ashabah = konteks.daftarLangkah('ASHABAH').find(satu => satu.kelompok === satuBaris.kelompok);
+  return ashabah ? { id, refs: ashabah.refs } : undefined;
+}
+
 export function babBagianSkrip(konteks: Konteks): HasilSkrip {
+  if (penerimaTunggalSeluruhHarta(konteks)) return undefined;
   const kelompokFardh = new Set(konteks.daftarLangkah('FARDH').map(satu => satu.kelompok));
   const adaAshabah = konteks.hasil.jejak.some(satu => satu.jenis === 'ASHABAH' && !kelompokFardh.has(satu.kelompok));
   if (!bagianDipetakan(konteks)) return LAMA;
@@ -214,7 +245,7 @@ export function barisFardh(konteks: Konteks, satu: Langkah<'FARDH'>, pewaris: Po
     case 'KALALAH':
       return [baris('bagian.kalalah', { pewaris, subjek, mendapat }, { ...papanBiasa, kalalah: istilahUmum(konteks, 'kalalah') })];
     case 'TANPA_MUASHSHIB':
-      return [baris([`bagian.tanpa_muashshib.${alasan.banyaknya > 1 ? 'jamak' : 'mufrad'}.narasi`, 'bagian.tanpa_muashshib.papan'],
+      return [baris([`bagian.tanpa_muashshib.${alasan.banyaknya > 1 ? 'jamak' : 'mufrad'}.narasi`, 'bagian.tanpa_muashshib.papan_tanpa'],
         { subjek, mendapat }, { ...papanBiasa, muashshib: istilahUmum(konteks, 'muashshib') })];
     case 'JAM_IKHWAH': {
       const nuqshan = konteks.daftarLangkah('HAJB_NUQSHAN').find(langkahIni => anggota.includes(langkahIni.terdampak));
@@ -249,6 +280,7 @@ export function barisFardh(konteks: Konteks, satu: Langkah<'FARDH'>, pewaris: Po
         return [
           baris('bagian.akdariyyah.dasar', { akdariyyah: istilahKasus(konteks, 'akdariyyah') }, {}, 'dasar'),
           baris('bagian.akdariyyah.kakek', { kakek, pecahan }, { kakek, pecahan }),
+          baris('bagian.akdariyyah.alasan', {}, {}, 'logika'), // [R08-5] alasan: saudari tak melebihi kakek tapi tak gugur
         ];
       }
       const saudari = sebutSemua(konteks, anggota.filter(id => !adalahKakek(id)));
@@ -271,6 +303,7 @@ export function barisFardh(konteks: Konteks, satu: Langkah<'FARDH'>, pewaris: Po
     case 'MUSYARRAKAH':
       return [
         baris('bagian.musyarrakah.dasar', { musyarrakah: istilahKasus(konteks, 'musyarrakah') }, {}, 'dasar'),
+        baris('bagian.musyarrakah.alasan', {}, {}, 'logika'), // [R07-2] tanpa tasyrik saudara kandung gugur
         baris('bagian.musyarrakah.bagian', { subjek, pecahan }, { subjek, pecahan }),
       ];
   }
@@ -352,6 +385,7 @@ function jembatanBagian(konteks: Konteks, adaAshabah: boolean): BarisPenjelasan 
 // ─── Memotong harta (asal masalah) ────────────────────────────────────────────
 
 export function babPenyebutSkrip(konteks: Konteks): HasilSkrip {
+  if (penerimaTunggalSeluruhHarta(konteks)) return undefined;
   const { baris, totalKolom } = konteks.hasil.tabel;
   const ashl = totalKolom.ashl!;
   if (baris.every(barisTabel => barisTabel.fardh === undefined)) return babPenyebutSemuaAshabah(konteks, ashl);
@@ -386,7 +420,7 @@ function babPenyebutSemuaAshabah(konteks: Konteks, ashl: bigint): Bab {
   // Tanpa tashih/'aul/radd, saham tiap orang = jatahnya; selain itu rinciannya tidak lagi jatah murni.
   if (totalKolom.tashih === undefined && totalKolom.aul === undefined && totalKolom.radd === undefined) {
     const rincian = gabungDan(konteks.penyusun, baris.flatMap(barisTabel => Object.entries(barisTabel.perOrang)).map(([id, orang]) =>
-      susun(konteks.penyusun, kunciKamus('ashl.jatah_orang'), { siapa: konteks.sebutan.sebut([id]), jatah: orang.saham })));
+      susun(konteks.penyusun, kunciKamus('ashl.jatah_orang_titik'), { siapa: konteks.sebutan.sebut([id]), jatah: orang.saham })));
     daftarBaris.push(langkah(konteks, 'hitung', 'ashl.jatah_total', { rincian, ashl }, { rincian, ashl }, ['R09-2']));
   }
   daftarBaris.push(denganHitungan(langkah(konteks, 'hitung', 'ashl.jadi', { ashl }, { ashl, ashlul_masalah: istilahUmum(konteks, 'ashlul-masalah') }, ['R09-2']), labelHitung(konteks, 'asal_masalah'), String(ashl)));
@@ -396,6 +430,7 @@ function babPenyebutSemuaAshabah(konteks: Konteks, ashl: bigint): Bab {
 // ─── Memeriksa jumlah bagian: 'adilah, 'aul, radd ─────────────────────────────
 
 export function babPenyesuaianSkrip(konteks: Konteks): HasilSkrip {
+  if (penerimaTunggalSeluruhHarta(konteks)) return undefined;
   const [sisaKeluar] = konteks.daftarLangkah('SISA_KELUAR');
   if (sisaKeluar) return barisSisaKeluar(konteks, sisaKeluar);
   const [kelas] = konteks.daftarLangkah('KELAS_MASALAH');
@@ -413,6 +448,15 @@ export function babPenyesuaianSkrip(konteks: Konteks): HasilSkrip {
     case 'raddA': case 'raddB':
       return barisRadd(konteks, kelas, rincian, tanya);
   }
+}
+
+/** Ahli waris yang tidak terhalang tetapi sahamnya 0 karena sisa sudah habis dibagi ashabul furudh [R05-1]. */
+function barisTanpaBagian(konteks: Konteks, idAhliWaris: IdOrang[]): BarisPenjelasan[] {
+  const { baris } = konteks.hasil.tabel;
+  const tanpaBagian = idAhliWaris.filter(id => !baris.some(barisTabel => (barisTabel.perOrang[id]?.saham ?? 0n) > 0n));
+  if (tanpaBagian.length === 0) return [];
+  const nama = sebutSemua(konteks, tanpaBagian);
+  return [langkah(konteks, 'keluarga', 'ahli_waris.tanpa_bagian', { nama }, { nama }, ['R05-1'], tanpaBagian)];
 }
 
 /** Hanya pasangan yang mewarisi [R09-9] (atau kebijakan baitul mal [R09-8]): sisa keluar dari ahli waris, tidak di-radd. */
@@ -447,7 +491,7 @@ function barisAul(konteks: Konteks, kelas: Langkah<'KELAS_MASALAH'>, rincian: st
   const contoh = konteks.hasil.tabel.baris[0]!;
   const sisipanContoh = { siapa: sebutKelompok(konteks, contoh.kelompok), kotak: contoh.sel['ashl']!, ashl, jumlah };
   const rincianKelompok = gabungDan(konteks.penyusun, konteks.hasil.tabel.baris.map(barisTabel =>
-    susun(konteks.penyusun, kunciKamus('aul.rincian_kelompok'), { siapa: sebutKelompok(konteks, barisTabel.kelompok), saham: barisTabel.sel['ashl']! })));
+    susun(konteks.penyusun, kunciKamus('aul.rincian_kelompok_titik'), { siapa: sebutKelompok(konteks, barisTabel.kelompok), saham: barisTabel.sel['ashl']! })));
   const nilaiTiapKelompok = konteks.hasil.tabel.baris.map(barisTabel => {
     const sisipan = { kotak: barisTabel.sel['ashl']!, jumlah, ashl };
     return barisNilai(konteks, barisTabel.kelompok, susun(konteks.penyusun, kunciKamus('aul.isi_nilai'), sisipan), refs);
@@ -457,8 +501,8 @@ function barisAul(konteks: Konteks, kelas: Langkah<'KELAS_MASALAH'>, rincian: st
       labelHitung(konteks, 'jumlah'), `${rincian}${jumlah} > ${ashl}`),
     langkah(konteks, 'tanya', 'aul.tanya', {}, {}),
     langkah(konteks, 'logika', 'aul.bersama', {}, {}, refs),
-    denganHitungan(langkah(konteks, 'logika', 'aul.potong_ulang', { jumlah, aul: istilahUmum(konteks, 'aul') }, { jumlah, aul: istilahUmum(konteks, 'aul') }, refs),
-      labelHitung(konteks, 'asal_naik'), `${ashl} → ${jumlah}`),
+    { ...denganHitungan(langkah(konteks, 'logika', 'aul.potong_ulang', { jumlah, aul: istilahUmum(konteks, 'aul') }, { jumlah, aul: istilahUmum(konteks, 'aul') }, refs),
+      labelHitung(konteks, 'asal_naik'), `${ashl} → ${jumlah}`), kotakBaru: true },
     langkah(konteks, 'logika', 'aul.contoh', sisipanContoh, { siapa: sisipanContoh.siapa, kotak: sisipanContoh.kotak, ashl, jumlah }, refs),
     ...nilaiTiapKelompok,
     langkah(konteks, 'hitung', 'aul.hasil', { jumlah, rincian: rincianKelompok }, { jumlah }, refs),
@@ -488,15 +532,17 @@ function barisRadd(konteks: Konteks, kelas: Langkah<'KELAS_MASALAH'>, rincian: s
     denganHitungan(langkah(konteks, 'hitung', 'radd.kurang', { rincian, jumlah, ashl, sisa }, { rincian, jumlah, ashl, sisa }, kelas.refs), labelHitung(konteks, 'jumlah'), `${rincian}${jumlah} < ${ashl}`),
     langkah(konteks, 'tanya', 'radd.tanya', { sisa }, { sisa }),
     langkah(konteks, 'dasar', 'radd.dasar', { radd: radd_ }, { radd: radd_ }, radd.refs),
+    // [R09-8] [SYF]: radd hanya karena baitul mal tidak tegak (K09-1); [HNB]/[HNF] radd tanpa syarat ini (T198a).
+    ...(konteks.hasil.ruleset === 'syafii' ? [langkah(konteks, 'dasar', 'radd.alasan_syafii', {}, {}, ['R09-8'])] : []),
     langkah(konteks, 'keluarga', 'radd.tanpa_ashabah', { sisa, penerima }, { sisa, penerima }, radd.refs),
   ];
   const rincianRadd = (hitungSaham: (kelompok: string) => bigint) => gabungDan(konteks.penyusun, kelompokPenerima.map(kelompok =>
-    susun(konteks.penyusun, kunciKamus('radd.rincian_penerima'), { siapa: sebutKelompok(konteks, kelompok), saham: hitungSaham(kelompok) })));
+    susun(konteks.penyusun, kunciKamus('radd.rincian_penerima_titik'), { siapa: sebutKelompok(konteks, kelompok), saham: hitungSaham(kelompok) })));
   const { zawjiyyah } = radd;
   if (!zawjiyyah) {
     const rincianBagian = rincianRadd(kelompok => radd.raddiyyah.saham[kelompok]!);
     daftarBaris.push(
-      langkah(konteks, 'logika', 'radd.perbandingan', { rincian: rincianBagian, ashl_radd: ashlRadd }, { perbandingan, ashl_radd: ashlRadd }, radd.refs),
+      { ...langkah(konteks, 'logika', 'radd.perbandingan', { rincian: rincianBagian, ashl_radd: ashlRadd }, { perbandingan, ashl_radd: ashlRadd }, radd.refs), kotakBaru: true },
       ...kelompokPenerima.map(kelompok => barisNilai(konteks, kelompok,
         susun(konteks.penyusun, kunciKamus('radd.isi_nilai'), { kotak: radd.raddiyyah.saham[kelompok]!, jumlah: ashlRadd }), radd.refs)),
       denganHitungan(langkah(konteks, 'hitung', 'radd.hasil', { rincian: rincianBagian, ashl_radd: ashlRadd }, { ashl_radd: ashlRadd }, radd.refs),
@@ -520,8 +566,8 @@ function barisRadd(konteks: Konteks, kelas: Langkah<'KELAS_MASALAH'>, rincian: s
   if (bandingkan && kelompokPenerima.length > 1) daftarBaris.push(barisNisabRadd(konteks, bandingkan));
   const totalRadd = konteks.hasil.tabel.totalKolom.radd!;
   const rincianAkhir = gabungDan(konteks.penyusun, baris.map(barisTabel => barisTabel.kelompok === zawjiyyah.kelompok
-    ? susun(konteks.penyusun, kunciKamus('radd.rincian_pasangan'), { siapa: sebutKelompok(konteks, barisTabel.kelompok), saham: barisTabel.sel['radd']!, fardh: fardhPasangan })
-    : susun(konteks.penyusun, kunciKamus('radd.rincian_penerima'), { siapa: sebutKelompok(konteks, barisTabel.kelompok), saham: barisTabel.sel['radd']! })));
+    ? susun(konteks.penyusun, kunciKamus('radd.rincian_pasangan_titik'), { siapa: sebutKelompok(konteks, barisTabel.kelompok), saham: barisTabel.sel['radd']!, fardh: fardhPasangan })
+    : susun(konteks.penyusun, kunciKamus('radd.rincian_penerima_titik'), { siapa: sebutKelompok(konteks, barisTabel.kelompok), saham: barisTabel.sel['radd']! })));
   daftarBaris.push(
     ...baris.map(barisTabel => barisNilai(konteks, barisTabel.kelompok, susun(konteks.penyusun, kunciKamus('radd.isi_nilai'), { kotak: barisTabel.sel['radd']!, jumlah: totalRadd }), radd.refs)),
     denganHitungan(langkah(konteks, 'hitung', 'radd.hasil', { rincian: rincianAkhir, ashl_radd: totalRadd }, { ashl_radd: totalRadd }, radd.refs),
@@ -537,14 +583,16 @@ function barisNisabRadd(konteks: Konteks, satu: Langkah<'PERBANDINGAN_NISAB'>): 
   const kalimatNisab = satu.hubungan === 'habis'
     ? susun(konteks.penyusun, kunci('habis'), { sisa, ashl_radd: ashlRadd, hasil })
     : satu.hubungan === 'tawafuq'
-      ? susun(konteks.penyusun, kunci('tawafuq'), { sisa, ashl_radd: ashlRadd, fpb, tawafuq: istilahUmum(konteks, 'tawafuq'), pengali: ashlRadd / fpb, hasil })
-      : susun(konteks.penyusun, kunci('tabayun'), { sisa, ashl_radd: ashlRadd, tabayun: istilahUmum(konteks, 'tabayun'), hasil });
+      // HSL-012: nisab arba' tidak dinamai di tahap radd; tahap ini sudah memuat istilah lain (maks. satu istilah baru per tahap).
+      ? susun(konteks.penyusun, kunci('tawafuq'), { sisa, ashl_radd: ashlRadd, fpb, pengali: ashlRadd / fpb, hasil })
+      : susun(konteks.penyusun, kunci('tabayun'), { sisa, ashl_radd: ashlRadd, hasil });
   return { ...buatBaris(kalimatNisab, satu.refs), jenis: 'logika', papan: kalimatNisab };
 }
 
 // ─── Supaya bagian jadi bulat (tashih) ────────────────────────────────────────
 
 export function babPembulatanSkrip(konteks: Konteks): HasilSkrip {
+  if (penerimaTunggalSeluruhHarta(konteks)) return undefined;
   const inkisar = konteks.daftarLangkah('PERBANDINGAN_NISAB').filter(satu => satu.tujuan === 'inkisar');
   if (inkisar.length === 0) return undefined;
   const [tashih] = konteks.daftarLangkah('TASHIH');
@@ -580,10 +628,15 @@ const satuanPembagi = (konteks: Konteks, ruus: bigint, jumlahAnggota: number): s
 
 function barisBagiRata(konteks: Konteks, inkisar: Inkisar[]): BarisPenjelasan[] {
   const [tunggal] = inkisar;
-  const sisipanTanya = (satu: Inkisar) => ({ saham: satu.a, ruus: satu.b, satuan: satuanPembagi(konteks, satu.b, konteks.anggotaDari(satu.kelompok!).length) });
-  const daftarBaris = [inkisar.length === 1 && tunggal
-    ? langkah(konteks, 'tanya', 'tashih.rata.tanya_satu', { siapa: sebutKelompok(konteks, tunggal.kelompok!), ...sisipanTanya(tunggal) }, sisipanTanya(tunggal))
-    : langkah(konteks, 'tanya', 'tashih.rata.tanya', {}, {})];
+  // HSL-119: satu kelompok yang pas dibagi = satu langkah ("4 ÷ 2 = 2, pas"), bukan tanya, jawab, dan simpulan terpisah.
+  if (inkisar.length === 1 && tunggal) {
+    const { a: saham, b: ruus } = tunggal;
+    const satuan = satuanPembagi(konteks, ruus, konteks.anggotaDari(tunggal.kelompok!).length);
+    const siapa = sebutKelompok(konteks, tunggal.kelompok!);
+    return [denganHitungan(langkah(konteks, 'hitung', 'tashih.rata.satu', { siapa, saham, ruus, satuan, hasil_bagi: saham / ruus }, { saham, ruus, hasil_bagi: saham / ruus }, [...tunggal.refs, 'R10-2']),
+      siapa, `${saham} ÷ ${ruus} = ${saham / ruus}`)];
+  }
+  const daftarBaris = [langkah(konteks, 'tanya', 'tashih.rata.tanya', {}, {})];
   for (const satu of inkisar) {
     const { a: saham, b: ruus } = satu;
     const satuan = satuanPembagi(konteks, ruus, konteks.anggotaDari(satu.kelompok!).length);
@@ -612,11 +665,17 @@ function barisTashih(konteks: Konteks, daftarInkisar: Inkisar[], tashih: Langkah
       daftarBaris.push(denganHitungan(langkah(konteks, 'hitung', 'tashih.rata.pas', { siapa, saham, ruus, satuan }, { saham, ruus, hasil_bagi: saham / ruus }, satu.refs), siapa, `${saham} ÷ ${ruus} = ${saham / ruus}`));
       continue;
     }
-    const sisipan = { saham, ruus, satuan, hasil_bagi: saham / ruus, sisa: saham % ruus };
-    const papan = { saham, ruus, hasil_bagi: saham / ruus, sisa: saham % ruus, hubungan: istilahUmum(konteks, satu.hubungan === 'tawafuq' ? 'tawafuq' : 'tabayun') };
+    // HSL-012: satu istilah baru per tahap, urutan KB 10.3 [R10-2]: inkisar, lalu juz'us sahm, lalu tashih.
+    const inkisar = istilahUmum(konteks, 'inkisar');
+    const sisipan = { saham, ruus, satuan, hasil_bagi: saham / ruus, sisa: saham % ruus, inkisar };
+    const papan = { saham, ruus, hasil_bagi: saham / ruus, sisa: saham % ruus, inkisar };
     daftarBaris.push(banyak
       ? langkah(konteks, 'keluarga', ['tashih.tidak_habis_kelompok.narasi', 'tashih.tidak_habis.papan'], { siapa, ...sisipan }, papan, satu.refs)
       : langkah(konteks, 'keluarga', 'tashih.tidak_habis', sisipan, papan, satu.refs));
+    const juzSahm = { saham, ruus, hasil: satu.hasil, juz_sahm: istilahUmum(konteks, 'juz-as-sahm') };
+    daftarBaris.push(denganHitungan(banyak
+      ? langkah(konteks, 'logika', ['tashih.juz_sahm_kelompok.narasi', 'tashih.juz_sahm.papan'], { siapa, ...juzSahm }, juzSahm, ['R10-2'])
+      : langkah(konteks, 'logika', 'tashih.juz_sahm', juzSahm, juzSahm, ['R10-2']), siapa, `${ruus} ÷ ${satu.fpb} = ${satu.hasil}`));
   }
 
   const simpanan = daftarInkisar.filter(satu => satu.hubungan !== 'habis');
@@ -629,8 +688,9 @@ function barisTashih(konteks: Konteks, daftarInkisar: Inkisar[], tashih: Langkah
       daftarBaris.push({ ...buatBaris(kalimatNisab, gabung.refs), jenis: 'logika', papan: kalimatNisab });
     }
   }
-  daftarBaris.push(denganHitungan(langkah(konteks, 'logika', 'tashih.potong', { pengali, dasar: tashih.dasar, hasil: tashih.hasil },
-    { pengali, dasar: tashih.dasar, hasil: tashih.hasil, tashih: istilahUmum(konteks, 'tashih') }, tashih.refs), labelHitung(konteks, 'tashih'), `${tashih.dasar} × ${pengali} = ${tashih.hasil}`));
+  // HSL-182: gambar kotak berganti ke potongan baru mulai di langkah ini; sebelumnya kotak masih utuh.
+  daftarBaris.push({ ...denganHitungan(langkah(konteks, 'logika', 'tashih.potong', { pengali, dasar: tashih.dasar, hasil: tashih.hasil, tashih: istilahUmum(konteks, 'tashih') },
+    { pengali, dasar: tashih.dasar, hasil: tashih.hasil, tashih: istilahUmum(konteks, 'tashih') }, tashih.refs), labelHitung(konteks, 'tashih'), `${tashih.dasar} × ${pengali} = ${tashih.hasil}`), kotakBaru: true });
   for (const { satu, siapa } of kelompok) {
     const potongKelompok = satu.a * pengali;
     const sisipan = { saham: satu.a, potong_kelompok: potongKelompok, ruus: satu.b };
@@ -654,8 +714,8 @@ function barisTashih(konteks: Konteks, daftarInkisar: Inkisar[], tashih: Langkah
   for (const { satu, anggota, siapa, satuan } of kelompok) {
     const barisKelompok = konteks.hasil.tabel.baris.find(barisTabel => barisTabel.kelompok === satu.kelompok)!;
     const total = satu.a * pengali;
-    const rincian = gabungDan(penyusun, anggota.map(id =>
-      susun(penyusun, kunciKamus('tashih.rincian_orang'), { siapa: konteks.sebutan.sebut([id]), saham: barisKelompok.perOrang[id]!.saham })));
+    const perOrangKelompok = Object.fromEntries(anggota.map(id => [id, barisKelompok.perOrang[id]!]));
+    const rincian = gabungDan(penyusun, ringkasPerSaham(konteks, perOrangKelompok, 'tashih.rincian_orang_titik', 'tashih.rincian_banyak_titik'));
     daftarBaris.push(denganHitungan(langkah(konteks, 'hitung', 'tashih.dibagi', { kelompok: siapa, saham: satu.a, pengali, total, ruus: satu.b, satuan, per: total / satu.b, rincian },
       { total, ruus: satu.b, per: total / satu.b, satuan }, tashih.refs), siapa, `${total} ÷ ${satu.b} = ${total / satu.b}`));
   }
@@ -666,6 +726,17 @@ function barisTashih(konteks: Konteks, daftarInkisar: Inkisar[], tashih: Langkah
 }
 
 // ─── Hasil akhir dan ringkasan ────────────────────────────────────────────────
+
+/** Mulai sebanyak ini orang bersaham sama, kalimat ringkasan menyebut mereka sekali ("30 anak laki-laki masing-masing 14/712"), supaya keluarga besar tetap terbaca (HSL-113). */
+const MIN_ORANG_DIRINGKAS_SEKALIGUS = 5;
+
+function ringkasPerSaham(konteks: Konteks, perOrang: Record<string, { saham: bigint }>, kunciSatu: string, kunciBanyak: string, penyebut?: bigint): Potongan[][] {
+  const perSaham = new Map<bigint, string[]>();
+  for (const [id, { saham }] of Object.entries(perOrang)) perSaham.set(saham, [...(perSaham.get(saham) ?? []), id]);
+  return [...perSaham].flatMap(([saham, ids]) => ids.length >= MIN_ORANG_DIRINGKAS_SEKALIGUS
+    ? [susun(konteks.penyusun, kunciKamus(kunciBanyak), { siapa: konteks.sebutan.sebut(ids), saham, ...(penyebut && { penyebut }) })]
+    : ids.map(id => susun(konteks.penyusun, kunciKamus(kunciSatu), { siapa: konteks.sebutan.sebut([id]), saham, ...(penyebut && { penyebut }) })));
+}
 
 export function babHasilSkrip(konteks: Konteks): HasilSkrip {
   const { tabel, pembulatan, sisaKeluar } = konteks.hasil;
@@ -678,21 +749,20 @@ export function babHasilSkrip(konteks: Konteks): HasilSkrip {
     daftarBaris.push(denganHitungan(langkah(konteks, 'hitung', 'hasil.satu_potong', sisipan, sisipan, ['R11-1']),
       labelHitung(konteks, 'satu_potong'), `${bersih} ÷ ${penyebut} = ${sisipan.nilai}`));
   }
-  const ringkasan: Potongan[][] = [];
+  const ringkasan: Potongan[][] = tabel.baris.flatMap(barisTabel => ringkasPerSaham(konteks, barisTabel.perOrang, 'hasil.ringkas_orang', 'hasil.ringkas_banyak', penyebut));
   for (const barisTabel of tabel.baris) {
     for (const [id, { saham, nominal }] of Object.entries(barisTabel.perOrang)) {
       const siapa = konteks.sebutan.sebut([id]);
-      ringkasan.push(susun(konteks.penyusun, kunciKamus('hasil.ringkas_orang'), { siapa, saham, penyebut }));
       if (saham === 0n) {
         const nol = susun(konteks.penyusun, 'narasi.cerita.hasil.orang_nol', { siapa });
         daftarBaris.push({ ...buatBaris(nol, ['R11-1'], [id]), jenis: 'hitung', papan: nol });
       } else if (konteks.tampilkanNominal) {
         const uang = rupiah(nominal);
-        daftarBaris.push(denganHitungan(langkah(konteks, 'hitung', 'hasil.orang_rupiah', { siapa, saham, nominal: uang }, { siapa, saham, penyebut, nominal: uang }, ['R11-1'], [id]),
+        daftarBaris.push(denganHitungan(langkah(konteks, 'hitung', 'hasil.orang_rupiah_titik', { siapa, saham, nominal: uang }, { siapa, saham, penyebut, nominal: uang }, ['R11-1'], [id]),
           siapa, `${saham}/${penyebut} × ${bersih} = ${uang}`));
       } else {
         const sisipan = { siapa, saham, penyebut };
-        daftarBaris.push(denganHitungan(langkah(konteks, 'hitung', 'hasil.orang_saham', sisipan, sisipan, ['R11-1'], [id]), siapa, `${saham}/${penyebut}`));
+        daftarBaris.push(denganHitungan(langkah(konteks, 'hitung', 'hasil.orang_saham_titik', sisipan, sisipan, ['R11-1'], [id]), siapa, `${saham}/${penyebut}`));
       }
     }
   }

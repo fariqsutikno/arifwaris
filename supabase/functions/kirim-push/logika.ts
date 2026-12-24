@@ -13,37 +13,28 @@ export interface Kabar { judul: string; isi: string; tautan: string; tag: string
 
 /** Kunci diksi yang dipakai server; sama dengan kunci notifikasi di klien supaya satu kalimat satu sumber (portal admin). */
 export const KUNCI_DIKSI = [
-  'notifikasi.streak_ingat_judul', 'notifikasi.streak_ingat_isi', 'notifikasi.pekan_judul',
-  'notifikasi.pekan_naik', 'notifikasi.pekan_turun', 'notifikasi.pekan_sama', 'notifikasi.pekan_awal',
+  'notifikasi.streak_ingat_judul', 'notifikasi.streak_ingat_isi', 'notifikasi.pekan_ringkas_judul', 'notifikasi.pekan_ringkas_isi',
 ] as const;
 
 /** Cadangan bila kunci belum terbit di DB (salinan snapshot web); diksi terbit selalu menang. */
 export const TEKS_BAWAAN: Teks = {
-  'notifikasi.streak_ingat_judul': { id: 'Streak {jumlah} harimu belum aman' },
-  'notifikasi.streak_ingat_isi': { id: 'Selesaikan satu pelajaran atau soal hari ini untuk menjaganya.' },
-  'notifikasi.pekan_judul': { id: 'Peringkatmu pekan lalu: {peringkat}' },
-  'notifikasi.pekan_naik': { id: 'Naik {selisih} peringkat dari pekan sebelumnya.' },
-  'notifikasi.pekan_turun': { id: 'Turun {selisih} peringkat dari pekan sebelumnya.' },
-  'notifikasi.pekan_sama': { id: 'Sama dengan pekan sebelumnya.' },
-  'notifikasi.pekan_awal': { id: 'Pekan baru sudah dimulai. Kumpulkan XP untuk naik peringkat.' },
+  'notifikasi.streak_ingat_judul': { id: 'Kamu sudah {jumlah} hari belajar berturut-turut' },
+  'notifikasi.streak_ingat_isi': { id: 'Satu soal singkat hari ini melanjutkannya, atau lewati; tidak apa-apa.' },
+  'notifikasi.pekan_ringkas_judul': { id: 'Ringkasan pekan lalu' },
+  'notifikasi.pekan_ringkas_isi': { id: 'Pekan lalu kamu belajar {hari} hari dan mengumpulkan {xp} XP.' },
 };
 
 const sisipkan = (teks: string, sisipan: Record<string, string | number>): string =>
   teks.replace(/\{(\w+)\}/g, (utuh, nama: string) => (nama in sisipan ? String(sisipan[nama]) : utuh));
 
-function kunciIsi(kandidat: Kandidat): string {
-  if (kandidat.jenis === 'streak_terancam') return 'notifikasi.streak_ingat_isi';
-  const arah = kandidat.parameter.arah;
-  return arah === 'naik' ? 'notifikasi.pekan_naik' : arah === 'turun' ? 'notifikasi.pekan_turun' : arah === 'sama' ? 'notifikasi.pekan_sama' : 'notifikasi.pekan_awal';
-}
-
 export function susunKabar(kandidat: Kandidat, teks: Teks, bahasa: Bahasa): Kabar {
-  const kunciJudul = kandidat.jenis === 'streak_terancam' ? 'notifikasi.streak_ingat_judul' : 'notifikasi.pekan_judul';
+  const [kunciJudul, kunciIsi] = kandidat.jenis === 'streak_terancam'
+    ? ['notifikasi.streak_ingat_judul', 'notifikasi.streak_ingat_isi'] : ['notifikasi.pekan_ringkas_judul', 'notifikasi.pekan_ringkas_isi'];
   const ambil = (kunci: string): string => {
     const butir = teks[kunci] ?? TEKS_BAWAAN[kunci]!;
     return sisipkan((bahasa === 'ar' ? butir.ar : null) ?? butir.id, kandidat.parameter);
   };
-  return { judul: ambil(kunciJudul), isi: ambil(kunciIsi(kandidat)), tautan: kandidat.tautan ?? '#/', tag: kandidat.kunci };
+  return { judul: ambil(kunciJudul), isi: ambil(kunciIsi), tautan: kandidat.tautan ?? '#/', tag: kandidat.kunci };
 }
 
 /** Semua kabar mendesak lolos; kabar biasa hanya satu per pengguna per putaran (batas harian lintas putaran dijaga SQL). */

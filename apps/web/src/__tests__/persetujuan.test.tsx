@@ -3,7 +3,7 @@ import { fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { expect, test, vi } from 'vitest';
 import { buatMemori, buatMemoriPengguna, GALAT_AKUN_PENULIS } from '@waris/data';
 import { DialogPersetujuan } from '../akun/DialogPersetujuan';
-import { ModalProfil } from '../akun/ModalProfil';
+import { HalamanPengaturan } from '../layar/profil/HalamanPengaturan';
 import { perluSetujuKebijakan, VERSI_KEBIJAKAN_PRIVASI } from '../akun/persetujuan';
 import { Peringkat } from '../layar/Peringkat';
 import { Privasi } from '../layar/Privasi';
@@ -17,20 +17,33 @@ test('perluSetujuKebijakan: belum pernah, versi lama, atau ditarik → perlu; ve
   expect(perluSetujuKebijakan([])).toBe(true);
   expect(perluSetujuKebijakan([{ jenis: 'kebijakan_privasi', versi: VERSI_KEBIJAKAN_PRIVASI - 1, setuju: true }])).toBe(true);
   expect(perluSetujuKebijakan([{ jenis: 'kebijakan_privasi', versi: VERSI_KEBIJAKAN_PRIVASI, setuju: false }])).toBe(true);
-  expect(perluSetujuKebijakan([{ jenis: 'kebijakan_privasi', versi: VERSI_KEBIJAKAN_PRIVASI, setuju: true }])).toBe(false);
+  const kebijakan = { jenis: 'kebijakan_privasi', versi: VERSI_KEBIJAKAN_PRIVASI, setuju: true } as const;
+  expect(perluSetujuKebijakan([kebijakan])).toBe(true); // usia_18 belum ada (SEC-012)
+  expect(perluSetujuKebijakan([kebijakan, { ...kebijakan, jenis: 'usia_18' }])).toBe(false);
 });
 
 test('dialog persetujuan: Setuju merekam versi kebijakan; tolak = keluar', async () => {
   const repo = siapkan();
   const saatSetuju = vi.fn(), saatKeluar = vi.fn();
   render(<DialogPersetujuan repo={repoDari(repo)} saatSetuju={saatSetuju} saatKeluar={saatKeluar} />);
-  expect(screen.getByRole('link', { name: /baca kebijakan lengkap/i }).getAttribute('href')).toBe('#/privasi');
-  expect(screen.getByRole('link', { name: /baca syarat layanan/i }).getAttribute('href')).toBe('#/syarat');
+  expect(screen.getByRole('link', { name: 'Kebijakan Privasi' }).getAttribute('href')).toBe('#/privasi');
+  expect(screen.getByRole('link', { name: 'Syarat Layanan' }).getAttribute('href')).toBe('#/syarat');
   fireEvent.click(screen.getByRole('button', { name: /tidak setuju, keluar/i }));
   expect(saatKeluar).toHaveBeenCalled();
-  fireEvent.click(screen.getByRole('button', { name: /^setuju$/i }));
+  fireEvent.click(screen.getByRole('button', { name: /^setuju dan lanjut$/i }));
+  expect(await screen.findByRole('alert')).toBeTruthy();
+  expect(saatSetuju).not.toHaveBeenCalled();
+  expect(await repo.pengguna.bacaPersetujuan()).toEqual([]);
+  fireEvent.click(screen.getByRole('checkbox', { name: /18 tahun/i }));
+  fireEvent.click(screen.getByRole('button', { name: /^setuju dan lanjut$/i }));
+  expect(saatSetuju).not.toHaveBeenCalled(); // centang izin data juga wajib (SEC-027)
+  fireEvent.click(screen.getByRole('checkbox', { name: /data pribadiku diproses/i }));
+  fireEvent.click(screen.getByRole('button', { name: /^setuju dan lanjut$/i }));
   await waitFor(() => expect(saatSetuju).toHaveBeenCalled());
-  expect(await repo.pengguna.bacaPersetujuan()).toEqual([{ jenis: 'kebijakan_privasi', versi: VERSI_KEBIJAKAN_PRIVASI, setuju: true }]);
+  expect(await repo.pengguna.bacaPersetujuan()).toEqual([
+    { jenis: 'kebijakan_privasi', versi: VERSI_KEBIJAKAN_PRIVASI, setuju: true },
+    { jenis: 'usia_18', versi: VERSI_KEBIJAKAN_PRIVASI, setuju: true },
+  ]);
 });
 
 test('halaman kebijakan memuat semua butir dan dan kontak', () => {
@@ -52,7 +65,7 @@ test('bagian AMIN: sebut penyedia, jujur soal pelatihan, tanpa janji, tanpa angk
 
 test('baris versi menampilkan nomor dan tanggal, bukan sisipan mentah', () => {
   render(<Privasi />);
-  expect(screen.getByText(`Versi ${VERSI_KEBIJAKAN_PRIVASI}, berlaku sejak 17 Desember 2026`)).toBeTruthy();
+  expect(screen.getByText(`Versi ${VERSI_KEBIJAKAN_PRIVASI}, berlaku sejak 23 Desember 2026`)).toBeTruthy();
 });
 
 test('halaman syarat layanan memuat semua butir', () => {
@@ -80,7 +93,7 @@ test('profil: unduh data berupa berkas JSON; hapus akun minta mengetik kalimat, 
   URL.createObjectURL = vi.fn(() => 'blob:uji');
   URL.revokeObjectURL = vi.fn();
   const klik = vi.spyOn(HTMLAnchorElement.prototype, 'click').mockImplementation(() => undefined);
-  render(<ModalProfil sesi={SESI} repo={repoDari(repo)} saatTutup={() => undefined} saatTersimpan={() => undefined} />);
+  render(<HalamanPengaturan sesi={SESI} repo={repoDari(repo)} />);
   fireEvent.click(await screen.findByRole('button', { name: /unduh dataku/i }));
   await waitFor(() => expect(klik).toHaveBeenCalled());
   expect(unduh).toHaveBeenCalled();
@@ -98,8 +111,8 @@ test('profil: unduh data berupa berkas JSON; hapus akun minta mengetik kalimat, 
 });
 
 test('kebijakan v2 (S9): akun yang menyetujui v1 diminta setuju ulang; halaman menyebut simpan otomatis di perangkat, retensi 30 hari, dan Hapus kasus ini', () => {
-  expect(VERSI_KEBIJAKAN_PRIVASI).toBe(8);
-  expect(perluSetujuKebijakan([{ jenis: 'kebijakan_privasi', versi: 6, setuju: true }])).toBe(true);
+  expect(VERSI_KEBIJAKAN_PRIVASI).toBe(9);
+  expect(perluSetujuKebijakan([{ jenis: 'kebijakan_privasi', versi: 8, setuju: true }])).toBe(true);
   render(<Privasi />);
   const teks = document.body.textContent ?? '';
   expect(teks).toMatch(/tersimpan otomatis di perangkat ini/);
@@ -109,7 +122,7 @@ test('kebijakan v2 (S9): akun yang menyetujui v1 diminta setuju ulang; halaman m
   expect(teks).toMatch(/Hapus kasus ini/);
 });
 
-test('ringkasan dialog persetujuan menyebut kasus ikut tersimpan di akun', () => {
+test('ringkasan dialog persetujuan menyebut hanya kasus yang disimpan yang ikut tersimpan di akun (SEC-037)', () => {
   render(<DialogPersetujuan repo={repoDari(siapkan())} saatSetuju={() => undefined} saatKeluar={() => undefined} />);
-  expect(document.body.textContent).toMatch(/Kasus hitunganmu ikut tersimpan di akun/);
+  expect(document.body.textContent).toMatch(/kasus yang kamu simpan bisa dibuka di perangkat lain/);
 });

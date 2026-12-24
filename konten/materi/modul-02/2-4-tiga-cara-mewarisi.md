@@ -19,7 +19,7 @@ hasil: cara mewarisi setiap ahli waris, yang siap diisi besar bagiannya pada tah
 
 ## Satu kasus, empat orang
 
-Pelajaran sebelumnya berhenti pada daftar nama. Daftar itu belum memberi tahu berapa bagian setiap orang, karena satu hal masih belum dibedakan: ada ahli waris yang bagiannya sudah pasti, ada yang mengambil sisa, dan ada yang bisa keduanya. Untuk melihat bedanya, perhatikan kasus berikut.
+Pelajaran sebelumnya berhenti pada daftar nama. Daftar itu belum memberi tahu berapa bagian setiap orang. Satu hal masih belum dibedakan. Ada ahli waris yang bagiannya sudah pasti, ada yang mengambil sisa, dan ada yang bisa keduanya. Untuk melihat bedanya, perhatikan kasus berikut.
 
 Pak Salim wafat dan meninggalkan istri, seorang anak laki-laki, ayah, dan ibunya.
 
@@ -209,9 +209,9 @@ menyusul: Video 3 menit bernarasi: kartu 25 ahli waris dipilah ke tiga keranjang
 kode: K-2.4-1
 tingkat: dasar
 tanya: Seorang laki-laki wafat dan meninggalkan istri, ibu, serta seorang saudara laki-laki kandung. Bagaimana cara saudara laki-laki itu mewarisi?
-- Ia menerima 1/6 sebagai bagian pasti | Belum tepat. Saudara laki-laki kandung tidak punya bagian pasti ([[#4]]).
 * Ia menerima sisa setelah bagian istri dan ibu diambil | Tepat. Anak laki-laki dan saudara laki-laki termasuk penerima sisa ([[#4]]).
-- Ia tidak mendapat apa pun karena ada ibu | Belum tepat. Ibu tidak menggugurkan saudara laki-laki; yang menggugurkannya anak laki-laki, cucu laki-laki, atau ayah ([[>5-1-hajb]]).
+- Ia tidak mendapat apa pun karena ada ibu | Belum tepat. Ibu tidak menggugurkan saudara laki-laki; yang menggugurkannya anak laki-laki, cucu laki-laki, atau ayah ([[>5-1b-hajb-hirman]]).
+- Ia menerima 1/6 sebagai bagian pasti | Belum tepat. Saudara laki-laki kandung tidak punya bagian pasti ([[#4]]).
 pembahasan: Penerima sisa tidak diberi pecahan tertentu, tetapi mengambil harta yang tersisa setelah bagian pasti dibagikan.
 rujukan: R03-6
 ```
@@ -220,9 +220,10 @@ rujukan: R03-6
 kode: K-2.4-2
 tingkat: menengah
 tanya: Ahli waris terdiri atas istri, anak perempuan, ayah, dan ibu. Bagaimana cara ayah mewarisi?
-- Bagian pasti saja, yaitu 1/6 | Belum lengkap. Ayah masih menambah dari sisa dalam keadaan ini ([[#5]]).
 * Bagian pasti 1/6 dan tambahan dari sisa | Tepat. Ayah dapat menerima keduanya sekaligus dalam satu kasus ([[#5]]).
+- Bagian pasti saja, yaitu 1/6 | Belum lengkap. Ayah masih menambah dari sisa dalam keadaan ini ([[#5]]).
 - Sisa saja, tanpa bagian pasti | Belum tepat. Bersama anak perempuan, ayah tetap menerima 1/6 ([[#5]]).
+- Ayah mengambil seluruh sisa tanpa bagian pasti karena ia laki-laki terdekat | Belum tepat. Bersama anak perempuan, ayah tetap menerima 1/6 dulu, lalu sisanya.
 pembahasan: Ayah dan kakek adalah satu-satunya ahli waris yang dapat menerima bagian pasti dan sisa sekaligus.
 rujukan: R03-6
 ```
@@ -231,9 +232,10 @@ rujukan: R03-6
 kode: K-2.4-3
 tingkat: menengah
 tanya: Seorang laki-laki wafat dan meninggalkan ibu, seorang paman dari pihak ibu, dan seorang bibi. Bagaimana kedudukan paman dan bibi itu?
-- Keduanya penerima sisa, karena tidak ada anak laki-laki | Belum tepat. Penerima sisa hanya nama-nama yang ada dalam daftar ([[#4]]).
 * Keduanya bukan penerima bagian pasti dan bukan penerima sisa | Tepat. Kerabat di luar 25 ahli waris termasuk dzawil arham ([[#6]]).
+- Keduanya penerima sisa, karena tidak ada anak laki-laki | Belum tepat. Penerima sisa hanya nama-nama yang ada dalam daftar ([[#4]]).
 - Keduanya penerima bagian pasti sebesar 1/6 | Belum tepat. Bagian pasti hanya untuk lima ahli waris pada [[#3]].
+- Paman dari pihak ibu penerima sisa, bibi bukan ahli waris | Belum tepat. Paman dari pihak ibu bernasab lewat perempuan; ia juga dzawil arham, sama seperti bibi.
 pembahasan: Paman dari pihak ibu dan bibi tidak termasuk 25 ahli waris, sehingga cara mewarisinya bukan bagian pasti dan bukan sisa.
 rujukan: R14-4, R14-5
 ```
@@ -242,9 +244,10 @@ rujukan: R14-4, R14-5
 kode: K-2.4-5
 tingkat: sulit
 tanya: Seorang pelajar mencatat, "Bagian anak laki-laki adalah 13/24," setelah melihat kasus Pak Salim. Bagaimana kamu menilai catatan itu?
-- Benar, karena itu hasil hitungan kasus Pak Salim | Belum tepat. Itu hasil satu kasus, bukan bagian anak laki-laki ([[#4]]).
 * Keliru: anak laki-laki tidak punya bagian tetap; ia mengambil sisa, yang besarnya bergantung pada ahli waris lain | Tepat. Di kasus lain sisanya bisa lebih besar atau lebih kecil.
 - Keliru, karena bagian anak laki-laki selalu 2/3 | Belum tepat. Anak laki-laki tidak punya pecahan tertentu sama sekali.
+- Benar, karena itu hasil hitungan kasus Pak Salim | Belum tepat. Itu hasil satu kasus, bukan bagian anak laki-laki ([[#4]]).
+- Kurang tepat: 13/24 adalah bagian pasti anak laki-laki bila ada istri dan ibu | Belum tepat. 13/24 bukan bagian pasti; anak laki-laki selalu mengambil sisa.
 pembahasan: Penerima sisa tidak punya angka tetap. Yang tetap hanyalah caranya: mengambil apa yang tersisa setelah bagian pasti dibagikan.
 rujukan: R03-6
 ```

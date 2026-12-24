@@ -110,12 +110,12 @@ function TabelPeraga({ hasil }: { hasil: HasilContoh }) {
   return (
     <div className="wadah-tabel-materi">
       <table className="tabel-materi">
-        <thead><tr><th>{t('belajar.kolom_ahli_waris')}</th><th className="angka">{t('belajar.kolom_bagian')}</th></tr></thead>
+        <thead><tr><th scope="col">{t('belajar.kolom_ahli_waris')}</th><th scope="col" className="angka">{t('belajar.kolom_bagian')}</th></tr></thead>
         <tbody>
           {hasil.perKunci.map(isi => (
-            <tr key={isi.kunci}><td>{namaKelompok(isi.label, isi.jumlahOrang)}</td><td className="angka">{angka(pecahanTeks(isi.saham, hasil.ringkasan.penyebut, 'sederhana'))}</td></tr>
+            <tr key={isi.kunci}><th scope="row">{namaKelompok(isi.label, isi.jumlahOrang)}</th><td className="angka">{angka(pecahanTeks(isi.saham, hasil.ringkasan.penyebut, 'sederhana'))}</td></tr>
           ))}
-          {hasil.tidakMenerima.map(kunci => <tr key={kunci} className="baris-gugur"><td>{labelKunci(kunci)}</td><td className="angka">{t('belajar.gugur')}</td></tr>)}
+          {hasil.tidakMenerima.map(kunci => <tr key={kunci} className="baris-gugur"><th scope="row">{labelKunci(kunci)}</th><td className="angka">{t('belajar.gugur')}</td></tr>)}
         </tbody>
       </table>
     </div>

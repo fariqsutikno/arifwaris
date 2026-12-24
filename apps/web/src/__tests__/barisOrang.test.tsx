@@ -33,6 +33,17 @@ function Uji({ awal, bagian, kunci, tandaiKurang = false, disorot }: { awal: Kas
 const radios = (kontainer: HTMLElement) => within(kontainer).getAllByRole('radio').map(r => r.textContent);
 
 describe('BarisOrang dan PenghitungOrang (spec kanvas 5.3, 5.4)', () => {
+  it('spasi ujung nama dipangkas saat kotak kehilangan fokus, bukan saat mengetik (T236e)', () => {
+    render(<Uji awal={kasusBaru('L')} bagian={PASANGAN} kunci="ISTRI" />);
+    fireEvent.click(screen.getByRole('button', { name: 'Tambah Istri' }));
+    const kotak = document.querySelector('.nama-isi') as HTMLInputElement;
+    fireEvent.change(kotak, { target: { value: 'Siti ' } });
+    expect(kotak.value).toBe('Siti ');
+    fireEvent.blur(kotak);
+    expect(kotak.value).toBe('Siti');
+    expect(Object.values(terakhir.graf.orang).some(orang => orang.nama === 'Siti')).toBe(true);
+  });
+
   it('+ menambah baris tanpa keadaan terpilih; Lanjut-nya tertahan (Review Focus 1)', () => {
     const { rerender } = render(<Uji awal={kasusBaru('L')} bagian={PASANGAN} kunci="ISTRI" />);
     fireEvent.click(screen.getByRole('button', { name: 'Tambah Istri' }));
@@ -49,11 +60,11 @@ describe('BarisOrang dan PenghitungOrang (spec kanvas 5.3, 5.4)', () => {
     const { kasus, ayah } = keluargaKarto();
     const { unmount } = render(<Uji awal={kasus} bagian={ORANG_TUA} kunci="AYAH" />);
     expect(radios(document.getElementById(`baris-${ayah}`)!.querySelector('[role=radiogroup]') as HTMLElement))
-      .toEqual(['Masih hidup', 'Sudah meninggal', 'Belum tahu']);
+      .toEqual(['Masih hidup', 'Sudah wafat', 'Belum tahu']);
     unmount();
     render(<Uji awal={kasus} bagian={PASANGAN} kunci="ISTRI" />);
     const baris = document.querySelector('[data-baris-orang]') as HTMLElement;
-    expect(radios(baris.querySelector('[role=radiogroup]') as HTMLElement)).toEqual(['Masih hidup', 'Sudah meninggal', 'Belum tahu']);
+    expect(radios(baris.querySelector('[role=radiogroup]') as HTMLElement)).toEqual(['Masih hidup', 'Sudah wafat', 'Belum tahu']);
     for (const nama of ['Lainnya', 'Hilang tanpa kabar', 'Sudah bercerai']) expect(within(baris).queryByRole('radio', { name: nama })).toBeNull();
   });
 
@@ -67,24 +78,34 @@ describe('BarisOrang dan PenghitungOrang (spec kanvas 5.3, 5.4)', () => {
     expect(within(baris).getByText(/Ditandai sudah dicerai almarhum/)).toBeTruthy();
   });
 
+  it('catatan hilang memuat tautan ke pertanyaan lanjutan (LAB-049)', () => {
+    let { kasus, id } = tambah(kasusBaru('L'), 'PEWARIS', 'ISTRI');
+    kasus = pilihKeadaan(kasus, id, 'hilang', 'PEWARIS');
+    kasus = jawabLanjutan(kasus, id, 'PEWARIS', { jenis: 'putusan', ada: false });
+    let dibuka = false;
+    render(<BarisOrang kasus={kasus} id={id} kunci="ISTRI" milik="PEWARIS" ubah={() => {}} tandaiKurang={false} disorot={false} keLanjutan={() => { dibuka = true; }} />);
+    fireEvent.click(screen.getByRole('button', { name: 'Ubah di pertanyaan lanjutan' }));
+    expect(dibuka).toBe(true);
+  });
+
   it('Sudah wafat: dua tahun menampilkan "Berarti sebelum"; tanpa tahun menampilkan pilihan Sebelum/Sesudah; tahun hanya lewat tautan "Ingat tahunnya?"', () => {
     let kasus = kasusBaru('L');
     kasus = aturTahunWafat(kasus, 'PEWARIS', { tahun: 1975, kiraKira: false });
     const { unmount } = render(<Uji awal={kasus} bagian={ANAK} kunci="ANAK_LK" />);
     fireEvent.click(screen.getByRole('button', { name: 'Tambah Anak laki-laki' }));
     const baris = () => document.querySelector('[data-baris-orang]') as HTMLElement;
-    fireEvent.click(within(baris()).getByRole('radio', { name: 'Sudah meninggal' }));
+    fireEvent.click(within(baris()).getByRole('radio', { name: 'Sudah wafat' }));
     expect(within(baris()).getByRole('radio', { name: 'Sebelum' })).toBeTruthy();
-    expect(within(baris()).queryByLabelText('Tahun meninggalnya', { exact: false })).toBeNull();
+    expect(within(baris()).queryByLabelText('Tahun wafatnya', { exact: false })).toBeNull();
     fireEvent.click(within(baris()).getByRole('button', { name: 'Ingat tahunnya?' }));
-    fireEvent.change(within(baris()).getByLabelText('Tahun meninggalnya', { exact: false }), { target: { value: '1970' } });
+    fireEvent.change(within(baris()).getByLabelText('Tahun wafatnya', { exact: false }), { target: { value: '1970' } });
     expect(within(baris()).queryByRole('button', { name: 'Ingat tahunnya?' })).toBeNull();
-    expect(within(baris()).getByText('Berarti sebelum almarhum meninggal (1975).')).toBeTruthy();
+    expect(within(baris()).getByText('Berarti sebelum almarhum wafat (1975).')).toBeTruthy();
     expect(within(baris()).queryByRole('radio', { name: 'Sebelum' })).toBeNull();
     unmount();
     render(<Uji awal={kasusBaru('L')} bagian={ANAK} kunci="ANAK_LK" />);
     fireEvent.click(screen.getByRole('button', { name: 'Tambah Anak laki-laki' }));
-    fireEvent.click(within(baris()).getByRole('radio', { name: 'Sudah meninggal' }));
+    fireEvent.click(within(baris()).getByRole('radio', { name: 'Sudah wafat' }));
     fireEvent.click(within(baris()).getByRole('radio', { name: 'Sesudah' }));
     expect(bagianLengkap(terakhir, ANAK)).toBe(true);
     expect(terakhir.belumDiisi).toBeUndefined();
@@ -114,11 +135,11 @@ describe('BarisOrang dan PenghitungOrang (spec kanvas 5.3, 5.4)', () => {
     expect(terakhir.graf.orang[budi]).toBeDefined();
   });
 
-  it('Belum tahu menampilkan catatan muncul lagi di Periksa', () => {
+  it('Belum tahu menampilkan catatan hasil baru bisa dihitung setelah dijawab di Periksa', () => {
     render(<Uji awal={kasusBaru('L')} bagian={ANAK} kunci="ANAK_LK" />);
     fireEvent.click(screen.getByRole('button', { name: 'Tambah Anak laki-laki' }));
     fireEvent.click(screen.getByRole('radio', { name: 'Belum tahu' }));
-    expect(screen.getByText(/muncul lagi di Periksa/)).toBeTruthy();
+    expect(screen.getByText(/dijawab di Periksa/)).toBeTruthy();
   });
 
   it('aksi pada baris = ikon + teks terlihat; tidak ada menu ⋯', () => {
@@ -131,14 +152,36 @@ describe('BarisOrang dan PenghitungOrang (spec kanvas 5.3, 5.4)', () => {
     expect(container.querySelector('[aria-haspopup]')).toBeNull();
   });
 
-  it('Bingung memilih? memuat arti tiga pil; khuntsa hanya untuk peran yang bisa', () => {
-    const { unmount } = render(<BingungMemilih daftarKunci={['AYAH', 'IBU']} />);
+  it('Bingung memilih? memuat arti tiga pil; khuntsa bukan pil keadaan (LAB-024)', () => {
+    render(<BingungMemilih daftarKunci={['AYAH', 'ANAK_LK']} />);
     const ringkas = document.querySelector('details')!.textContent!;
-    for (const kata of ['Masih hidup', 'Sudah meninggal', 'Belum tahu']) expect(ringkas).toContain(kata);
+    for (const kata of ['Masih hidup', 'Sudah wafat', 'Belum tahu']) expect(ringkas).toContain(kata);
     for (const kata of ['Hilang tanpa kabar', 'Sudah bercerai', 'Lainnya', 'Kelaminnya belum jelas']) expect(ringkas).not.toContain(kata);
-    unmount();
-    render(<BingungMemilih daftarKunci={['ANAK_LK']} />);
-    expect(document.querySelector('details')!.textContent).toContain('Kelaminnya belum jelas');
+  });
+
+  it('jenis kelamin ditanya terpisah untuk anak yang hidup; Belum jelas menandai khuntsa tanpa menahan Lanjut (LAB-024)', () => {
+    const { kasus, budi } = keluargaKarto();
+    render(<Uji awal={pilihKeadaan(kasus, budi, 'hidup', 'PEWARIS')} bagian={ANAK} kunci="ANAK_LK" />);
+    const baris = document.getElementById(`baris-${budi}`)!;
+    fireEvent.click(within(baris).getByRole('radio', { name: 'Belum jelas (khuntsa)' }));
+    expect(terakhir.graf.orang[budi]!.khuntsa).toBe('diharapkanJelas');
+    expect(within(baris).getByRole('radio', { name: 'Masih hidup' }).getAttribute('aria-checked')).toBe('true');
+    expect(terakhir.belumDiisi ?? []).not.toContain(budi);
+    fireEvent.click(within(baris).getByRole('radio', { name: 'Laki-laki' }));
+    expect(terakhir.graf.orang[budi]!.khuntsa).toBeUndefined();
+  });
+
+  it('waktu wafat punya pilihan ketiga Bersamaan yang membuka alur wafat bersamaan (LAB-024)', () => {
+    const { kasus, budi } = keluargaKarto();
+    render(<Uji awal={pilihKeadaan(kasus, budi, 'wafat', 'PEWARIS')} bagian={ANAK} kunci="ANAK_LK" />);
+    fireEvent.click(within(document.getElementById(`baris-${budi}`)!).getByRole('radio', { name: 'Bersamaan atau tidak diketahui urutannya' }));
+    expect(screen.getByRole('dialog')).toBeTruthy();
+  });
+
+  it('Ayah tidak ditanya jenis kelamin (LAB-088)', () => {
+    const { kasus, ayah } = keluargaKarto();
+    render(<Uji awal={pilihKeadaan(kasus, ayah, 'hidup', 'PEWARIS')} bagian={ORANG_TUA} kunci="AYAH" />);
+    expect(within(document.getElementById(`baris-${ayah}`)!).queryByText('Jenis kelaminnya?')).toBeNull();
   });
 
   it('baris disorot dapat digulir ke dalam pandangan: punya data-baris-orang dan kelas sorot', () => {
@@ -153,7 +196,7 @@ describe('BarisOrang dan PenghitungOrang (spec kanvas 5.3, 5.4)', () => {
 describe('tahun wafat yang diketik menentukan keadaan (review K1)', () => {
   const tahunDiisi = (baris: HTMLElement, nilai: string) => {
     fireEvent.click(within(baris).getByRole('button', { name: 'Ingat tahunnya?' }));
-    fireEvent.change(within(baris).getByLabelText('Tahun meninggalnya', { exact: false }), { target: { value: nilai } });
+    fireEvent.change(within(baris).getByLabelText('Tahun wafatnya', { exact: false }), { target: { value: nilai } });
   };
   const barisAnak = () => document.querySelector('[data-baris-orang]') as HTMLElement;
   const almarhum1990 = aturTahunWafat(kasusBaru('L'), 'PEWARIS', { tahun: 1990, kiraKira: false });
@@ -161,7 +204,7 @@ describe('tahun wafat yang diketik menentukan keadaan (review K1)', () => {
   it('Wafat lalu tahun 2000 (almarhum 1990): wafat sesudah dan masuk urutanWafat', () => {
     render(<Uji awal={almarhum1990} bagian={ANAK} kunci="ANAK_LK" />);
     fireEvent.click(screen.getByRole('button', { name: 'Tambah Anak laki-laki' }));
-    fireEvent.click(within(barisAnak()).getByRole('radio', { name: 'Sudah meninggal' }));
+    fireEvent.click(within(barisAnak()).getByRole('radio', { name: 'Sudah wafat' }));
     tahunDiisi(barisAnak(), '2000');
     expect(terakhir.urutanWafat).toHaveLength(1);
     expect(terakhir.belumDiisi).toBeUndefined();
@@ -170,7 +213,7 @@ describe('tahun wafat yang diketik menentukan keadaan (review K1)', () => {
   it('memilih Sebelum lalu mengetik 2000 memindahkan ke sesudah', () => {
     render(<Uji awal={almarhum1990} bagian={ANAK} kunci="ANAK_LK" />);
     fireEvent.click(screen.getByRole('button', { name: 'Tambah Anak laki-laki' }));
-    fireEvent.click(within(barisAnak()).getByRole('radio', { name: 'Sudah meninggal' }));
+    fireEvent.click(within(barisAnak()).getByRole('radio', { name: 'Sudah wafat' }));
     fireEvent.click(within(barisAnak()).getByRole('radio', { name: 'Sebelum' }));
     expect(terakhir.urutanWafat).toHaveLength(0);
     tahunDiisi(barisAnak(), '2000');

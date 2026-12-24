@@ -1,6 +1,7 @@
 // Linimasa taqdir dan gharqa: urutan tahap, meja berisi semua dunia, kotak jami'ah (diberikan + ditahan) pas, sebutan lengkap.
-import { hitungGharqa, hitungTaqdir, type InputEngine, type InputGharqa } from '@waris/engine';
+import { hitungGharqa, hitungTaqdir, type GrafKeluarga, type InputEngine, type InputGharqa } from '@waris/engine';
 import { describe, expect, it } from 'vitest';
+import { p } from '../../../engine/src/__tests__/fixtures/bab16.js';
 import { grafG1 } from '../../../engine/src/__tests__/fixtures/gharqa.js';
 import { TAQDIR_FIXTURES } from '../../../engine/src/__tests__/fixtures/taqdir.js';
 import { KUNCI_DITAHAN, susunLinimasaGharqa, susunLinimasaTaqdir } from '../linimasaKasusKhusus.js';
@@ -82,4 +83,21 @@ describe('susunLinimasaGharqa', () => {
       periksaKotak(linimasa);
     });
   }
+});
+
+// HSL-115: ahli waris harta mayit kedua disebut relatif ke mayit itu, bukan ke mayit pertama.
+describe('sebutan gharqa per harta', () => {
+  const graf: GrafKeluarga = { idPewaris: 'P', orang: {
+    P: p('P', 'L', { statusHidup: 'wafat' }), I: p('I', 'P'), D: p('D', 'P', { idAyah: 'P', idIbu: 'I' }),
+    X: p('X', 'L', { statusHidup: 'wafat', idAyah: 'P', idIbu: 'I' }) },
+  pernikahan: [{ idSuami: 'P', idIstri: 'I', status: 'utuh' }] };
+  it('istri mayit pertama menjadi "Ibu (dari anak laki-laki)" di harta anak, pada nama kotak dan kalimat', () => {
+    const dasar: InputEngine = { graf, tirkah: HARTA, pembulatan: { satuan: 1n }, konfigurasi: { kebijakanSisa: 'radd', talakBainSaatMaradh: 'qaulJadid' }, ruleset: 'syafii', versiKb: 'uji' };
+    const hasil = hitungGharqa({ dasar, anggota: ['P', 'X'], keadaan: 'terlupakan', tirkah: { P: HARTA } });
+    if (hasil.status !== 'OK' && hasil.status !== 'MAUQUF') throw new Error(hasil.status);
+    const linimasa = susunLinimasaGharqa(hasil, graf, 'terlupakan', { kamus: kamusSnapshot });
+    const nama = linimasa.tahap.filter(tahap => tahap.id === 'harta').map(tahap => tahap.nama!.I);
+    expect(nama).toContain('istri');
+    expect(nama.some(teks => /^ibu \(dari /.test(teks!))).toBe(true);
+  });
 });

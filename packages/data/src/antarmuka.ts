@@ -127,6 +127,8 @@ export interface Preferensi { isi: Record<string, unknown>; diubahPada: string }
 export interface Kegiatan {
   id: string; jenis: 'pelajaran' | 'soal' | 'kuis'; slug: string; benar: boolean | null;
   /** Pilihan pelajar pada kuis; server yang menilai benar/salahnya (spec 2.6). Tanpa ini kuis tidak dikirim. */
+  kodePilihan?: string;
+  /** Hanya entri antrean lama yang belum bisa dikonversi ke kode. */
   indeksPilihan?: number;
   /** Sesi kuis tempat jawaban ini (kejadian kuis server, spec latihan per bab 10.3). `tutup` = sesi selesai. */
   sesi?: { id: string; kodePaket: string; modulTerkunci: number | null; jumlahSoal: number; mode: 'langsung' | 'akhir'; tutup: boolean };
@@ -216,6 +218,8 @@ export interface BarisRiwayatServer {
 
 /** Persetujuan terekam (UU PDP): append-only di server; keadaan efektif = pilihan terakhir per jenis. */
 export type JenisPersetujuan = 'kebijakan_privasi' | 'papan_peringkat' | 'push' | 'ai_konteks' | 'usia_18' | 'kelas_berbagi_nilai' | 'profil_publik';
+/** Satu sesi masuk milik pengguna (perangkat). `agenPengguna` mentah dari peramban; tampilan menamainya. Tanpa alamat IP. */
+export interface PerangkatMasuk { idSesi: string; agenPengguna: string | null; masukPada: string; aktifTerakhir: string; perangkatIni: boolean }
 export interface PersetujuanSaya { jenis: JenisPersetujuan; versi: number; setuju: boolean }
 /** Kode galat dari hapus-akun: akun penulis/pemeriksa konten tidak bisa dihapus sendiri (jejak editorial). */
 export const GALAT_AKUN_PENULIS = 'AKUN_PENULIS';
@@ -230,6 +234,8 @@ export interface Profil {
   namaTampilan: string; ikutPapanPeringkat: boolean; tampilkanAvatar: boolean; zonaWaktu: string;
   /** Sakelar push per jenis (bawaan menyala di server); tidak ada = tidak diubah. */
   pushStreak?: boolean; pushPeringkat?: boolean;
+  /** Jeda push sampai waktu ini (ISO); null = dilanjutkan; tidak ada = tidak diubah (BRD-041). */
+  pushJedaSampai?: string | null;
 }
 /** Langganan Web Push satu perangkat; endpoint rahasia, hanya pemiliknya yang boleh membaca. */
 export interface LanggananPush { endpoint: string; p256dh: string; auth: string; bahasa: 'id' | 'ar' }
@@ -249,6 +255,8 @@ export interface PekanSaya {
   asalXp: { pelajaran: number; soal: number; kuis: number; hariAktif: number };
   /** Hari ISO (Senin = 1) yang terhitung hari belajar pekan ini. */
   hariBelajar: number[];
+  /** Jumlah hari belajar pekan lalu (bahan kabar Senin). */
+  hariPekanLalu: number;
 }
 
 /** Semua operasi milik pengguna yang sedang masuk; melempar 'belum masuk' bila tanpa sesi. */
@@ -281,11 +289,17 @@ export interface RepositoriPengguna {
   bacaSekitarSaya(): Promise<BarisSekitar[]>;
   /** Nama yang sah, tidak terlarang, dan tidak dipakai orang lain (nama milik sendiri tetap tersedia). */
   namaPenggunaTersedia(nama: string): Promise<boolean>;
-  /** Jawaban satu sesi kuis (untuk membuka hasilnya dari Riwayat di perangkat lain). `indeksPilihan` null = tidak dijawab. */
-  bacaJawabanKuis(idSesi: string): Promise<Array<{ soalKode: string; indeksPilihan: number | null }>>;
+  /** Jawaban satu sesi kuis (untuk membuka hasilnya dari Riwayat di perangkat lain). `pilihan`: kode pilihan, nomor urut (baris lama), atau null = tidak dijawab. */
+  bacaJawabanKuis(idSesi: string): Promise<Array<{ soalKode: string; pilihan: string | number | null }>>;
   /** `versi` = versi kebijakan yang dibaca saat memilih. Menarik persetujuan (setuju = false) langsung berlaku di server. */
   aturPersetujuan(jenis: JenisPersetujuan, setuju: boolean, versi: number): Promise<void>;
   bacaPersetujuan(): Promise<PersetujuanSaya[]>;
+  /** Perangkat yang sedang masuk ke akun ini (akun boleh masuk di banyak perangkat), terbaru dipakai dulu. */
+  bacaPerangkat(): Promise<PerangkatMasuk[]>;
+  /** Mengeluarkan satu perangkat; true bila sesinya ada dan milik pengguna. Token akses yang sudah terbit hidup sampai kedaluwarsa. */
+  keluarkanPerangkat(idSesi: string): Promise<boolean>;
+  /** Mengeluarkan semua perangkat selain yang dipakai; mengembalikan jumlahnya. */
+  keluarkanPerangkatLain(): Promise<number>;
   /** Salinan semua data milik pengguna (JSON siap simpan ke berkas). */
   unduhDataSaya(): Promise<unknown>;
   /** Menghapus akun beserta semua datanya di server. Melempar Error(GALAT_AKUN_PENULIS) untuk akun penulis. */
@@ -308,6 +322,9 @@ export type BacaBagikan =
   | { status: 'ok'; kasus: unknown; akses: AksesBagikan; milikSendiri: boolean }
   | { status: 'perlu_masuk' | 'tidak_boleh' | 'tidak_ada' };
 export const GALAT_TAUTAN_DIPAKAI = 'Tautan itu sudah dipakai kasus lain.';
+/** Maksimal tautan bagikan per akun (sama dengan trigger batasi_kasus_dibagikan); yang ke-51 ditolak. */
+export const BATAS_TAUTAN_BAGIKAN = 50;
+export const GALAT_BATAS_TAUTAN = 'batas_tautan_bagikan';
 export interface RepositoriBagikan {
   /** Pengaturan kasus milik pengguna dengan id riwayat itu; null = belum pernah dibagikan. */
   bacaPengaturan(idRiwayat: string): Promise<PengaturanBagikan | null>;

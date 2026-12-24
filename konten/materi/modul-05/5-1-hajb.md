@@ -2,19 +2,19 @@
 slug: 5-1-hajb
 modul: 5
 urutan: 1
-judul: Hajb, siapa tetap mendapat dan siapa tergeser
-tujuan: Setelah pelajaran ini kamu bisa menentukan, dalam satu kasus, siapa yang gugur dan siapa yang bagiannya berkurang, beserta alasannya.
-durasi: 20
+judul: Hajb dan bagian yang berkurang
+tujuan: Setelah pelajaran ini kamu bisa membedakan hajb nuqshan dari hirman, menyebut enam ahli waris yang tidak pernah gugur, dan menentukan bagian siapa yang berkurang beserta alasannya.
+durasi: 10
 tahap: hajb
 prasyarat: 2-3-daftar-ahli-waris, 3-1-enam-bagian-pasti, 4-2-urutan-ashabah
-singgung: 2-2-penghalang-waris, 10-1-kakek-dan-saudara
+singgung: 2-2-penghalang-waris, 5-1b-hajb-hirman
 ---
 
 ```alur
 tahap: hajb
-tanya: Dari ahli waris yang sah, siapa yang gugur karena ada ahli waris lain, dan siapa yang bagiannya berkurang?
+tanya: Dari ahli waris yang sah, siapa yang bagiannya berkurang karena ada ahli waris lain?
 bekal: daftar ahli waris ([[>2-3-daftar-ahli-waris]]) dan bagian pasti mereka ([[>3-1-enam-bagian-pasti]])
-hasil: daftar ahli waris yang benar-benar mendapat bagian, yang siap ditentukan besar bagiannya
+hasil: siapa yang tidak pernah gugur dan siapa yang bagiannya berkurang
 ```
 
 ```peta
@@ -22,9 +22,8 @@ Hajb | terhalang dari seluruh atau sebagian bagian
   Karena sifat | terkena penghalang waris, dianggap tidak ada -> #2b
   Karena orang lain | ada ahli waris yang lebih kuat -> #2b
     Nuqshan | bagian berkurang, 4 pemicu -> #4
-    Hirman | gugur seluruhnya, 5 kaidah -> #5
+    Hirman | gugur seluruhnya, dibahas di pelajaran berikutnya -> #2c
       6 yang tidak pernah gugur -> #3
-      Gugur, tetapi tetap mengurangi -> #6
 ```
 
 ## Gambaran masalahnya
@@ -32,21 +31,21 @@ Hajb | terhalang dari seluruh atau sebagian bagian
 Sebelum membahas istilah hajb lebih jauh, mari kita mulai dengan memperhatikan kasus berikut.
 
 ```tebak
-tanya: Pak Rahmat meninggalkan istri, anak laki-laki, ibu, dan kakak laki-laki kandung. Menurutmu, siapa yang tidak mendapat apa pun, dan bagian siapa yang lebih kecil dari biasanya?
-jawab: Kakak tidak mendapat apa pun, sedangkan istri tetap mendapat tetapi hanya 1/8. Penyebab keduanya sama: ada anak laki-laki.
+tanya: Pak Rahmat meninggalkan istri, anak laki-laki, ibu, dan saudara laki-laki kandung. Menurutmu, siapa yang tidak mendapat apa pun, dan bagian siapa yang lebih kecil dari biasanya?
+jawab: Saudara laki-laki tidak mendapat apa pun, sedangkan istri tetap mendapat tetapi hanya 1/8. Penyebab keduanya sama: ada anak laki-laki.
 ```
 
 ```kasus
-cerita: Pak Rahmat wafat. Ia meninggalkan seorang istri, seorang anak laki-laki, ibunya, dan seorang kakak laki-laki kandung.
+cerita: Pak Rahmat wafat. Ia meninggalkan seorang istri, seorang anak laki-laki, ibunya, dan seorang saudara laki-laki kandung.
 pewaris: L
 ahli waris: ISTRI, ANAK_LK, IBU, SAUDARA_KANDUNG
 harta: 120.000.000
 harapan: ISTRI 3, IBU 4, ANAK_LK 17; ashl 24
 ```
 
-Dari hasil tersebut, muncul dua pertanyaan. Mengapa kakak Pak Rahmat tidak mendapat apa pun, padahal ia saudara kandung almarhum? Lalu, mengapa istrinya hanya mendapat 1/8, padahal bagian istri yang mereka ketahui adalah 1/4?
+Dari hasil tersebut, muncul dua pertanyaan. Mengapa saudara Pak Rahmat tidak mendapat apa pun, padahal ia saudara kandung almarhum? Lalu, mengapa istrinya hanya mendapat 1/8, padahal bagian istri yang mereka ketahui adalah 1/4?
 
-Kedua pertanyaan tersebut menunjukkan dua keadaan yang berbeda. Kakak Pak Rahmat **kehilangan seluruh** bagiannya. Sementara itu, istrinya tetap mendapat warisan, tetapi bagiannya **berkurang**. Meskipun akibatnya berbeda, penyebabnya sama: ada anak laki-laki. Keadaan ketika seorang ahli waris tergeser karena adanya ahli waris lain disebut hajb.
+Kedua pertanyaan tersebut menunjukkan dua keadaan yang berbeda. Saudara Pak Rahmat **kehilangan seluruh** bagiannya. Sementara itu, istrinya tetap mendapat warisan, tetapi bagiannya **berkurang**. Meskipun akibatnya berbeda, penyebabnya sama: ada anak laki-laki. Keadaan ketika seorang ahli waris tergeser karena adanya ahli waris lain disebut hajb.
 
 ### Posisi hajb dalam alur pembagian
 
@@ -69,26 +68,26 @@ Seseorang dapat tidak memperoleh warisan karena dua sebab yang berbeda. Sebab pe
 | | Karena sifat (*bil awshaf*) | Karena orang lain (*bil asykhash*) |
 |---|---|---|
 | **Sebabnya** | Ada sesuatu pada dirinya, misalnya membunuh almarhum atau berbeda agama | Ada ahli waris lain yang lebih kuat atau lebih dekat kepada almarhum |
-| **Siapa yang dapat terkena** | Semua ahli waris, termasuk anak dan orang tua | Bergantung pada kedudukannya ([[#3]] dan [[#5]]) |
-| **Akibatnya** | Dianggap tidak ada, sehingga tidak mendapat bagian dan tidak memengaruhi siapa pun | Bagiannya berkurang atau gugur, dan yang gugur kadang masih memengaruhi ahli waris lain ([[#6]]) |
+| **Siapa yang dapat terkena** | Semua ahli waris, termasuk anak dan orang tua | Bergantung pada kedudukannya ([[#3]] dan [[>5-1b-hajb-hirman#1]]) |
+| **Akibatnya** | Dianggap tidak ada, sehingga tidak mendapat bagian dan tidak memengaruhi siapa pun | Bagiannya berkurang atau gugur, dan yang gugur kadang masih memengaruhi ahli waris lain ([[>5-1b-hajb-hirman#2]]) |
 
 Hajb karena sifat sebenarnya adalah [[mani|mani']] yang telah dibahas pada [[>2-2-penghalang-waris]]. Karena itu, pelajaran ini akan berfokus pada sebab yang kedua, yaitu ketika seorang ahli waris tergeser karena keberadaan ahli waris lain.
 
 ### Dua akibat: berkurang atau gugur
 
-Hajb karena adanya ahli waris lain terbagi menjadi dua. Pertama, [[hajb-nuqshan|hajb nuqshan]], yaitu ketika bagian seorang ahli waris berkurang, tetapi ia tetap mendapat warisan. Inilah yang dialami oleh istri Pak Rahmat. Kedua, [[hajb-hirman|hajb hirman]], yaitu ketika seorang ahli waris kehilangan seluruh bagiannya, seperti yang terjadi pada kakak Pak Rahmat.
+Hajb karena adanya ahli waris lain terbagi menjadi dua. Pertama, [[hajb-nuqshan|hajb nuqshan]], yaitu ketika bagian seorang ahli waris berkurang, tetapi ia tetap mendapat warisan. Inilah yang dialami oleh istri Pak Rahmat. Kedua, [[hajb-hirman|hajb hirman]], yaitu ketika seorang ahli waris kehilangan seluruh bagiannya, seperti yang terjadi pada saudara Pak Rahmat.
 
 ```peraga
 judul: Coba bandingkan
-pengantar: Perhatikan perubahan bagian istri dan kakak ketika almarhum mempunyai anak laki-laki. Contoh ini tidak menyertakan ibu agar jumlah kotaknya mudah dihitung.
+pengantar: Perhatikan perubahan bagian istri dan saudara laki-laki ketika almarhum mempunyai anak laki-laki. Contoh ini tidak menyertakan ibu agar jumlah kotaknya mudah dihitung.
 pewaris: L
 tampil: kotak
 keadaan: Tanpa anak
 ahli waris: ISTRI, SAUDARA_KANDUNG
-penjelasan: Istri mendapat 1/4, sedangkan kakak mengambil seluruh sisanya.
+penjelasan: Istri mendapat 1/4, sedangkan saudara laki-laki mengambil seluruh sisanya.
 keadaan: Ada anak laki-laki
 ahli waris: ISTRI, ANAK_LK, SAUDARA_KANDUNG
-penjelasan: Bagian istri turun menjadi 1/8 (**nuqshan**), sedangkan kakak kehilangan seluruh bagiannya (**hirman**).
+penjelasan: Bagian istri turun menjadi 1/8 (**nuqshan**), sedangkan saudara laki-laki kehilangan seluruh bagiannya (**hirman**).
 ```
 
 ```ingat
@@ -118,7 +117,7 @@ penutup: Ahli waris selain keenam orang ini **dapat** gugur dalam keadaan terten
 Ada dua hal yang perlu dibedakan. Pertama, tidak pernah gugur bukan berarti bagiannya tidak pernah berkurang. Bagian ayah, ibu, suami, dan istri tetap dapat berkurang ([[#4]]). Kedua, tidak pernah gugur karena ahli waris lain bukan berarti kebal dari penghalang waris. Seorang anak yang membunuh ayahnya tetap tidak mewarisi karena keadaan tersebut termasuk hajb karena sifat ([[#2b]]).
 
 ```dasar
-Hal ini disepakati oleh empat madzhab, sebagaimana disebutkan dalam Raudhah ath-Thalibin (Syafi'i), al-Mughni (Hanbali), Tuhfat al-Muluk (Hanafi), dan 'Iqd al-Jawahir (Maliki).
+Hal ini disepakati oleh empat mazhab, sebagaimana disebutkan dalam Raudhah ath-Thalibin (Syafi'i), al-Mughni (Hanbali), Tuhfat al-Muluk (Hanafi), dan 'Iqd al-Jawahir (Maliki).
 rujukan: R06-2
 ```
 
@@ -144,7 +143,7 @@ Di antara keempat ahli waris tersebut, ayah memiliki tiga keadaan. Jika almarhum
 
 ### Pemicu kedua: dua saudara atau lebih
 
-Bagian ibu juga turun dari 1/3 menjadi 1/6 jika almarhum memiliki [[jam-min-al-ikhwah|dua saudara atau lebih]], meskipun tidak memiliki anak. Saudara tersebut dapat berupa saudara kandung, sebapak, atau seibu, baik laki-laki maupun perempuan. Bahkan, saudara yang gugur tetap dihitung dalam keadaan ini. Alasannya akan dibahas pada [[#6]].
+Bagian ibu juga turun dari 1/3 menjadi 1/6 jika almarhum memiliki [[jam-min-al-ikhwah|dua saudara atau lebih]], meskipun tidak memiliki anak. Saudara tersebut dapat berupa saudara kandung, sebapak, atau seibu, baik laki-laki maupun perempuan. Bahkan, saudara yang gugur tetap dihitung dalam keadaan ini. Alasannya akan dibahas pada [[>5-1b-hajb-hirman#2]].
 
 ```ayat
 sumber: An-Nisa’ 11
@@ -178,183 +177,16 @@ judul: Cara mengingat: empat pemicu nuqshan
 - Berbagi | berbagi satu bagian, atau karena 'aul
 ```
 
-## Hajb hirman: lima kaidah
-
-Setelah membahas hajb nuqshan, kita beralih ke hajb hirman, yaitu hajb yang menggugurkan seluruh bagian seorang ahli waris. Daftar orang yang dapat menggugurkan dan digugurkan memang cukup panjang. Namun, kita tidak perlu menghafalnya satu per satu karena sebagian besar hubungan tersebut dapat dipahami melalui lima kaidah berikut.
-
-```video
-menyusul: Video 5 menit tentang lima kaidah hajb hirman dengan bantuan pohon keluarga.
-```
-
-### Kaidah pertama: yang terhubung melalui seseorang gugur oleh orang tersebut
-
-Jika hubungan seorang ahli waris dengan almarhum melewati orang lain, ia dapat gugur karena orang yang menjadi perantara tersebut. Cucu, misalnya, terhubung dengan almarhum melalui anak laki-laki. Karena itu, cucu gugur jika anak laki-laki masih hidup. Dengan kaidah yang sama, kakek gugur karena ayah, sedangkan nenek gugur karena ibu.
-
-Kaidah ini memiliki satu pengecualian, yaitu saudara seibu. Meskipun terhubung dengan almarhum melalui ibu, saudara seibu tetap dapat mewarisi bersama ibu.
-
-### Kaidah kedua: yang lebih dekat menggugurkan yang lebih jauh
-
-Dalam satu jenis kerabat, ahli waris yang lebih dekat dengan almarhum didahulukan. Pada jalur kerabat samping, urutannya dimulai dari saudara, kemudian keponakan, paman, dan sepupu. Kaidah yang sama berlaku pada keturunan dan leluhur. Karena itu, cucu menggugurkan cicit, sedangkan kakek yang lebih dekat menggugurkan kakek di atasnya.
-
-### Kaidah ketiga: keturunan laki-laki menutup seluruh kerabat samping
-
-Anak laki-laki, atau cucu laki-laki dari anak laki-laki, menggugurkan seluruh [[hawasyi]], yaitu saudara, keponakan, paman, dan sepupu. Kaidah ini menjelaskan mengapa kakak Pak Rahmat tidak mendapat bagian.
-
-### Kaidah keempat: ayah menutup seluruh kerabat samping, sedangkan kakek menutup sebagian
-
-Seperti anak laki-laki, ayah juga menggugurkan seluruh kerabat samping. Kakek memiliki cakupan yang lebih terbatas. Ia menggugurkan saudara seibu dan kerabat samping yang berada di bawah saudara, seperti keponakan, paman, dan sepupu. Kedudukan kakek ketika bersama saudara kandung atau sebapak dibahas secara khusus pada [[>10-1-kakek-dan-saudara]].
-
-### Kaidah kelima: saudara seibu paling mudah gugur
-
-Saudara seibu gugur karena adanya anak atau cucu, **baik laki-laki maupun perempuan**, serta karena adanya ayah atau kakek. Hal ini berbeda dengan saudara kandung, yang tidak gugur hanya karena ada anak perempuan.
-
-```dasar
-Gugurnya saudara kandung karena ayah, anak laki-laki, dan cucu laki-laki merupakan ijma', sebagaimana dinukil oleh Ibnu al-Mundzir dan an-Nawawi. Penghalang saudara seibu juga disepakati oleh empat madzhab.
-rujukan: R06-4, R06-5
-```
-
-```ingat
-judul: Cara mengingat: tiga kata
-- Melalui | perantara menutup jalan orang di belakangnya
-- Dekat | yang lebih dekat didahulukan
-- Lurus | garis lurus (keturunan dan ayah) menutup garis samping
-penutup: Saudara seibu adalah kerabat samping yang paling mudah gugur, karena **anak perempuan pun sudah cukup** untuk menggugurkannya.
-```
-
-### Urutan pemeriksaan saat menghitung
-
-Ketika menghadapi sebuah kasus, gunakan kelima kaidah tersebut dengan urutan berikut. Urutan ini sama dengan yang ditampilkan pada langkah hajb di Lab, sehingga hasilnya dapat dicocokkan ketika membuka contoh di sana.
-
-```cara-berpikir
-judul: Urutan memeriksa siapa yang gugur
-Apakah kerabat yang terkena penghalang waris sudah dikeluarkan? -> jika belum, keluarkan terlebih dahulu karena mereka tidak menggugurkan siapa pun
-Apakah ada anak laki-laki atau cucu laki-laki? -> seluruh saudara, keponakan, paman, dan sepupu gugur
-Apakah ada ayah? -> seluruh kerabat samping gugur, demikian pula kakek dan nenek dari pihak ayah
-Apakah ada ibu? -> seluruh nenek gugur
-Apakah ada anak atau cucu perempuan, atau kakek? -> saudara seibu gugur
-Apakah masih ada beberapa kerabat yang sejenis? -> yang lebih dekat menggugurkan yang lebih jauh
-```
-
-```simulasi
-judul: Coba sendiri: siapa yang gugur?
-pewaris: L
-pilihan: AYAH, ANAK_LK, ANAK_PR, CUCU_LK, KAKEK, SAUDARA_KANDUNG, SAUDARA_SEIBU, PAMAN_KANDUNG
-awal: AYAH, SAUDARA_KANDUNG, SAUDARA_SEIBU, PAMAN_KANDUNG
-tampil: status
-```
-
-Untuk melihat bagaimana beberapa kaidah digunakan sekaligus, perhatikan kasus berikut.
-
-```kasus
-cerita: Seorang suami wafat dan meninggalkan seorang istri, seorang anak perempuan, seorang saudara laki-laki sebapak, dan seorang paman kandung.
-pewaris: L
-ahli waris: ISTRI, ANAK_PR, SAUDARA_SEBAPAK, PAMAN_KANDUNG
-harta: 120.000.000
-harapan: ISTRI 1, ANAK_PR 4, SAUDARA_SEBAPAK 3; ashl 8
-keterangan: ISTRI turun dari 1/4 menjadi 1/8 karena ada anak ([[#4a]])
-keterangan: SAUDARA_SEBAPAK tetap mendapat sisa karena anak perempuan tidak menggugurkan saudara ([[#5c]])
-keterangan: PAMAN_KANDUNG gugur karena saudara lebih dekat daripada paman ([[#5b]])
-```
-
-> **Satu bentuk gugur yang lain** Ahli waris yang hanya mengambil sisa juga dapat gugur apabila bagian-bagian pasti telah menghabiskan seluruh harta. Dalam keadaan ini, ia gugur bukan karena ada ahli waris yang lebih dekat, melainkan karena tidak ada lagi sisa harta yang dapat diambil.
-
-```lipat
-judul: Kakek dan saudara menurut madzhab Hanafi
-Dalam madzhab Hanafi, kakek ikut menggugurkan saudara kandung dan sebapak, sebagaimana tercatat dalam Tuhfat al-Muluk. Karena itu pada [HNF] kaidah keempat di atas berubah. Pada [SYF] yang menjadi dasar aplikasi, kakek dan saudara berbagi menurut kaidah khusus pada [[>10-1-kakek-dan-saudara]]. Lima kaidah lain disepakati empat madzhab.
-```
-
-Daftar lengkap mengenai siapa menggugurkan siapa, termasuk kasus cucu perempuan dan saudari sebapak yang lebih rumit, akan dibahas pada [[>5-2-tabel-hajb]].
-
-## Gugur, tetapi tetap mengurangi
-
-Ada satu hal penting yang sering terlewat. Seorang ahli waris yang gugur karena adanya ahli waris lain masih dapat **mengurangi bagian ahli waris lain**. Sebaliknya, kerabat yang terkena penghalang waris dianggap tidak ada sehingga tidak memengaruhi pembagian.
-
-```peraga
-judul: Studi kasus
-pengantar: Seorang laki-laki wafat dan meninggalkan ayah, ibu, dan dua saudara laki-laki kandung. Kedua saudara gugur karena adanya ayah. Perhatikan bagian ibu pada kedua keadaan berikut.
-pewaris: L
-tampil: kotak-tabel
-keadaan: Kedua saudara gugur karena ayah
-ahli waris: AYAH, IBU, 2 SAUDARA_KANDUNG
-penjelasan: Meskipun gugur, kedua saudara tetap dihitung, sehingga **bagian ibu turun menjadi 1/6**.
-keadaan: Seandainya salah satu saudara adalah pembunuh
-ahli waris: AYAH, IBU, SAUDARA_KANDUNG
-penjelasan: Saudara yang membunuh dianggap tidak ada, sehingga saudara yang dihitung tinggal satu orang. Satu saudara tidak menurunkan bagian ibu, sehingga **bagian ibu kembali menjadi 1/3**.
-```
-
-Perbedaan hasil tersebut berasal dari perbedaan sebab yang telah dibahas pada [[#2b]]. Saudara yang gugur karena ayah tetap berstatus sebagai saudara almarhum. Ia hanya didahului oleh ahli waris yang lebih kuat. Sementara itu, saudara yang membunuh dianggap tidak ada sejak awal sehingga tidak dihitung sama sekali.
-
-| | Gugur karena orang lain (*mahjub*) | Terkena penghalang waris (*mamnu'*) |
-|---|---|---|
-| **Apakah mendapat bagian?** | Tidak | Tidak |
-| **Apakah dapat mengurangi bagian orang lain?** | Dapat, misalnya menurunkan bagian ibu menjadi 1/6 | Tidak, karena dianggap tidak ada |
-| **Contoh** | Saudara yang hadir bersama ayah | Saudara yang membunuh almarhum |
-
-```ingat
-- Gugur karena orang lain | tetap dihitung
-- Gugur karena sifat | tidak dihitung
-```
-
-```dasar
-Contoh ayah, ibu, dan dua saudara ini disebutkan secara langsung dalam Raudhah ath-Thalibin. Pendapat bahwa saudara yang gugur tetap menurunkan bagian ibu adalah pendapat jumhur ulama.
-rujukan: R06-6
-```
-
-## Empat kelompok ahli waris
-
-Seluruh pembahasan tersebut dapat diringkas menjadi empat kelompok. Pengelompokan ini didasarkan pada dua pertanyaan: apakah seorang ahli waris dapat menggugurkan orang lain, dan apakah ia sendiri dapat digugurkan?
-
-```matriks
-kolom: Dapat menggugurkan | Tidak menggugurkan
-Tidak dapat gugur | **Ayah, ibu, anak laki-laki, anak perempuan** menghalangi, tetapi tidak pernah terhalang | **Suami, istri** tidak menggugurkan dan tidak gugur
-Dapat gugur | **Cucu, kakek, nenek, saudara kandung dan sebapak, dan lainnya** dapat menggugurkan dan dapat gugur | **Saudara seibu** dapat gugur, tetapi tidak menggugurkan siapa pun
-```
-
-Pengelompokan ini dapat digunakan untuk memeriksa hasil perhitungan dengan cepat. Jika hasilnya menunjukkan bahwa istri menggugurkan seseorang, atau bahwa anak perempuan gugur karena ahli waris lain, berarti ada langkah yang perlu diperiksa kembali.
-
 ## Cek pemahaman
 
 ```soal
 kode: K-5.1-1
 tingkat: dasar
 tanya: Ahli waris terdiri atas ayah, ibu, dan dua saudara kandung. Berapa bagian ibu?
-- 1/3 | Belum tepat. Saudara memang gugur karena ayah, tetapi mereka tetap dihitung untuk menurunkan bagian ibu ([[#6]]).
-* 1/6 | Tepat. Dua saudara menurunkan bagian ibu menjadi 1/6, meskipun mereka sendiri gugur.
 - Tidak mendapat bagian | Belum tepat. Ibu termasuk enam ahli waris yang tidak pernah gugur ([[#3]]).
+* 1/6 | Tepat. Dua saudara menurunkan bagian ibu menjadi 1/6, meskipun mereka sendiri gugur.
+- 1/3 | Belum tepat. Saudara memang gugur karena ayah, tetapi mereka tetap dihitung untuk menurunkan bagian ibu ([[>5-1b-hajb-hirman#2]]).
 pembahasan: Ahli waris yang gugur karena orang lain tetap dapat mengurangi bagian ahli waris lain, sedangkan kerabat yang terkena penghalang waris tidak.
-rujukan: R06-6
-```
-
-```soal
-kode: K-5.1-2
-tingkat: dasar
-tanya: Seorang perempuan wafat dan meninggalkan suami, seorang anak perempuan, dan seorang saudara laki-laki seibu. Bagaimana kedudukan saudara seibu?
-- Ia mendapat bagian, karena anak perempuan tidak menggugurkan saudara | Belum tepat. Untuk saudara seibu, anak perempuan sudah cukup untuk menggugurkannya ([[#5e]]).
-* Ia gugur karena adanya anak perempuan | Tepat. Anak atau cucu, baik laki-laki maupun perempuan, menggugurkan saudara seibu.
-- Ia gugur karena adanya suami | Belum tepat. Suami tidak pernah menggugurkan siapa pun ([[#7]]).
-pembahasan: Saudara seibu gugur karena adanya anak atau cucu, baik laki-laki maupun perempuan, serta karena adanya ayah dan kakek.
-rujukan: R06-5
-```
-
-```soal
-kode: K-5.1-3
-tingkat: menengah
-tanya: Ahli waris terdiri atas ibu, kakek, seorang saudara seibu, dan seorang paman kandung. Siapa yang gugur?
-- Hanya paman | Belum tepat. Kakek juga menggugurkan saudara seibu ([[#5d]]).
-- Kakek, karena adanya ibu | Belum tepat. Ibu tidak menggugurkan kakek; yang menggugurkan kakek adalah ayah ([[#5a]]).
-* Saudara seibu dan paman | Tepat. Kakek menggugurkan saudara seibu dan kerabat samping yang berada di bawah saudara.
-pembahasan: Jika tidak ada ayah, kakek menempati kedudukan ayah terhadap saudara seibu dan kerabat samping di bawah saudara.
-rujukan: R06-3, R06-5
-```
-
-```soal
-kode: K-5.1-4
-tingkat: sulit
-tanya: Ahli waris terdiri atas ayah, ibu, dan dua saudara kandung. Temanmu berkata, "Kedua saudara gugur karena ayah, jadi dianggap tidak ada. Ibu tetap mendapat 1/3." Bagaimana kamu menilainya?
-- Benar, yang gugur tidak dihitung | Belum tepat. Yang tidak dihitung hanya yang terkena penghalang waris ([[#6]]).
-* Keliru: saudara yang gugur karena orang lain tetap dihitung, sehingga ibu mendapat 1/6 | Tepat. Gugur karena ayah berbeda dari terkena penghalang waris.
-- Keliru: ibu gugur karena ayah | Belum tepat. Ibu termasuk enam yang tidak pernah gugur ([[#3]]).
-pembahasan: Ayah hanya menggugurkan kedua saudara; mereka masih berstatus saudara sehingga menurunkan bagian ibu ke 1/6. Seandainya mereka pembunuh, mereka tidak dihitung dan ibu tetap 1/3.
 rujukan: R06-6
 ```
 
@@ -363,8 +195,6 @@ rujukan: R06-6
 Hajb adalah keadaan ketika seorang ahli waris tergeser karena adanya ahli waris lain. Sebelum memeriksa hajb, kerabat yang terkena penghalang waris harus dikeluarkan lebih dahulu karena mereka dianggap tidak ada.
 
 - **Hajb nuqshan** adalah berkurangnya bagian seorang ahli waris. Ada empat pemicu: adanya anak, dua saudara atau lebih, perempuan yang kedudukannya lebih kuat, serta berbagi bagian atau 'aul.
-- **Hajb hirman** adalah gugurnya seluruh bagian seorang ahli waris. Kaidahnya dapat diingat melalui tiga kata: melalui, dekat, dan lurus. Saudara seibu adalah kerabat yang paling mudah gugur.
 - Enam ahli waris yang tidak pernah gugur adalah ayah, ibu, anak laki-laki, anak perempuan, suami, dan istri.
-- Ahli waris yang gugur karena orang lain masih dapat mengurangi bagian ibu, sedangkan kerabat yang terkena penghalang waris tidak.
 
-Pada pelajaran berikutnya, kita akan melengkapi daftar siapa menggugurkan siapa, termasuk kedudukan cucu perempuan dan saudari sebapak.
+Pada pelajaran berikutnya, kita akan membahas [[>5-1b-hajb-hirman|siapa yang gugur seluruhnya]].

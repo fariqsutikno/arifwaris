@@ -40,7 +40,7 @@ export function KelompokDitahan({ ringkasan, judul, label = t('hasil.ditahan.dit
     <section aria-labelledby="judul-ditahan">
       <JudulKelompok id="judul-ditahan" judul={judul} jumlah={daftar.length} />
       <ul className="daftar-bagian kelompok-ditahan">
-        {daftar.map(orang => <BarisOrang key={orang.id} orang={orang} redup saatPilih={saatPilih} uang={label} pecahan={TEKS_SEBAB[orang.sebab]()} />)}
+        {daftar.map(orang => <BarisOrang key={orang.id} orang={orang} jenis={ringkasan.jenisKelamin[orang.id]} redup saatPilih={saatPilih} uang={label} pecahan={TEKS_SEBAB[orang.sebab]()} />)}
       </ul>
     </section>
   );
@@ -73,7 +73,7 @@ export function UbinMenunggu({ ringkasan, saatPilih, saatBagiSekarang }: Pick<Um
           <JudulKelompok judul={t('hasil.ditahan.sudah_pasti')} jumlah={ringkasan.penerima.length} />
           <ul className="daftar-bagian">
             {ringkasan.penerima.map(orang => (
-              <BarisOrang key={orang.id} orang={orang} saatPilih={saatPilih} uang={pecahanTeks(orang.saham, ringkasan.penyebut, 'sederhana')}
+              <BarisOrang key={orang.id} orang={orang} jenis={ringkasan.jenisKelamin[orang.id]} saatPilih={saatPilih} uang={pecahanTeks(orang.saham, ringkasan.penyebut, 'sederhana')}
                 pecahan={tetap(orang.id) ? persenTeks(orang.saham, ringkasan.penyebut) : t('hasil.ditahan.paling_sedikit')} />
             ))}
           </ul>
@@ -174,7 +174,7 @@ export function TabelPerHarta({ graf, ringkasan, daftarHarta, sembunyiNominal, s
               const { className, ...pemicu } = atribut(id);
               return (
                 <tr key={id} {...pemicu} className={className || undefined} {...bisaDipilih(id, saatPilih)}>
-                  <td className="kiri">{namaOrang(graf, ringkasan.statusOrang, id)}</td>
+                  <td className="kiri">{namaOrang(graf, harta.statusOrang, id)}</td>
                   <td className="angka">{angka(String(saham))}</td>
                   <td className="uang">{uangAtau(harta.nominal[id] ?? 0n, sembunyiNominal)}</td>
                 </tr>
@@ -186,6 +186,13 @@ export function TabelPerHarta({ graf, ringkasan, daftarHarta, sembunyiNominal, s
       ))}
     </div>
   );
+}
+
+/** Per harta (bukan hanya total), supaya bagian dari harta kedua tidak terbaca sebagai bagian anak dari harta pertama (saran reviewer U-04). */
+function rincianHarta(harta: HartaRingkas[], id: IdOrang, sembunyiNominal: boolean) {
+  const dapat = harta.filter(h => (h.nominal[id] ?? 0n) > 0n);
+  if (dapat.length < 2) return null;
+  return dapat.map(h => <small key={h.mayit} className="rincian-harta" style={{ display: 'block' }}>{t('hasil.titipan.harta_nama', { nama: h.nama })}: {uangAtau(h.nominal[id]!, sembunyiNominal)}</small>);
 }
 
 /** Gharqa keadaan 3 [R13-10] [SYF]: semua ditahan; total tiap orang per kemungkinan urutan, sebagai bahan musyawarah. */
@@ -208,13 +215,17 @@ export function UbinKemungkinanUrutan({ graf, ringkasan, sembunyiNominal, saatPi
               return (
                 <tr key={orang.id} {...pemicu} className={className || undefined} {...bisaDipilih(orang.id, saatPilih)}>
                   <td className="kiri">{orang.nama}</td>
-                  {skenario.map((sk, indeks) => <td key={indeks} className="uang">{uangAtau(total(sk.harta, orang.id), sembunyiNominal)}</td>)}
+                  {skenario.map((sk, indeks) => <td key={indeks} className="uang">
+                    {uangAtau(total(sk.harta, orang.id), sembunyiNominal)}
+                    {rincianHarta(sk.harta, orang.id, sembunyiNominal)}
+                  </td>)}
                 </tr>
               );
             })}
           </tbody>
         </table>
       </div>
+      <p className="sub-kartu">{t('hasil.gharqa.total_semua_harta')}</p>
     </section>
   );
 }

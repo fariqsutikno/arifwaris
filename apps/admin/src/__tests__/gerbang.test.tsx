@@ -13,6 +13,30 @@ test('sesi tanpa peran → belum punya akses + tombol keluar', async () => {
   render(<Portal repo={m} />);
   expect(await screen.findByText(/belum punya akses/i)).toBeTruthy();
   expect(screen.getByRole('button', { name: /keluar/i })).toBeTruthy();
+  expect(screen.getByText('a@x.id')).toBeTruthy();
+});
+test('layar masuk punya h1, dan tautan dalam dipulihkan setelah masuk (ADM-008, ADM-009)', async () => {
+  location.hash = '#/review';
+  const m = buatMemori();
+  let tujuanOAuth = '';
+  m.akun.masukGoogle = async (kembali: string) => { tujuanOAuth = kembali; };
+  const { unmount } = render(<Portal repo={m} />);
+  expect((await screen.findByRole('heading', { level: 1 })).textContent).toBeTruthy();
+  fireEvent.click(screen.getByRole('button', { name: /masuk dengan google/i }));
+  expect(tujuanOAuth).not.toContain('#');
+  unmount();
+  history.replaceState(null, '', '#');
+  const m2 = buatMemori({ sesi: { userId: 'u1', email: 'a@x.id' }, peran: { u1: 'admin' } });
+  render(<Portal repo={m2} />);
+  await screen.findByRole('link', { name: /antrean review/i });
+  expect(location.hash).toBe('#/review');
+  history.replaceState(null, '', '#');
+});
+test('selama memuat tampil keterangan, bukan layar kosong (ADM-001)', () => {
+  const m = buatMemori();
+  m.akun.sesi = () => new Promise(() => {});
+  render(<Portal repo={m} />);
+  expect(screen.getByRole('status').textContent).toMatch(/menyiapkan konten/i);
 });
 test('peran reviewer → navigasi tanpa menu Peran', async () => {
   const m = buatMemori({ sesi: { userId: 'u1', email: 'a@x.id' }, peran: { u1: 'reviewer' } });

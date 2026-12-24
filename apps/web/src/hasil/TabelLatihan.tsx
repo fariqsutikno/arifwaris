@@ -7,6 +7,7 @@
 
 import { Fragment, useEffect, useRef, useState } from 'react';
 import { Confetti } from '../ui/Confetti';
+import { fpb } from '@waris/math';
 import { DialogKonfirmasi } from '../ui/Dialog';
 import { BantuanKolom } from './BantuanKolom';
 import { kalimatPetunjuk } from './kalimatPetunjuk';
@@ -14,9 +15,17 @@ import { Tebal } from './Tebal';
 import { ID_KOLOM_PENGALI, KATA_HANGUS, isianDenganKolomDibuka, kolomSasaran, penandaXp, semuaKolomTabel, USAHA_SEBELUM_PETUNJUK } from '../tanggaBantuan';
 import { angka, angkaLatin, t } from '../terjemah';
 import { jenisDari } from '../checklist';
+import { bacaTanggaSoal, simpanTanggaSoal } from '../bantuanSoal';
 import { bacaIsianSoal, hapusIsianSoal, hitungTerisi, simpanIsianSoal } from '../isianSoal';
 import { LABEL_SEHARI } from '../konten/ahliWaris';
-import { ID_BARIS_MAUQUF, INDEKS_KONTRAS, nilaiSemuaKolom, petunjukKolom, PILIHAN_BAGIAN, putusanLatihan, type BarisSoal, type HasilNilai, type IsianTabel, type Jangkar, type KolomSoal, type KonteksPetunjuk, type ModeSoal, type PercobaanTabel, type TabelSoal } from '@waris/latihan';
+import { ID_BARIS_MAUQUF, INDEKS_KONTRAS, nilaiSemuaKolom, petunjukKolom, satukanIsianPerOrang, PILIHAN_BAGIAN, putusanLatihan, type BarisSoal, type HasilNilai, type IsianTabel, type Jangkar, type KolomSoal, type KonteksPetunjuk, type ModeSoal, type PercobaanTabel, type TabelSoal } from '@waris/latihan';
+
+// Id kolom tabel soal biasa (packages/latihan/src/tabel/susunBiasa.ts).
+const ID_KOLOM_BAGIAN = 'bagian';
+const ID_KOLOM_ASHL = 'ashl';
+const ID_KOLOM_AKHIR = 'akhir';
+// Nama kelompok dari engine untuk akdariyyah (packages/engine, tabel.baris[].kelompok).
+const KELOMPOK_AKDARIYYAH = 'AKDARIYYAH';
 
 interface Props {
   tabel: TabelSoal;
@@ -44,12 +53,14 @@ interface Props {
 /** Hubungan tabel dengan layar induk untuk tangga bantuan; pencatatan, XP, dan penyelesaian soal milik induk. */
 export interface BantuanTabel {
   konteks: KonteksPetunjuk;
-  xp: { bobot: number; masihAda: boolean; hangus: boolean };
+  /** tamu = belum masuk akun: XP tidak tersimpan, jadi tidak dijanjikan (LAT-028). */
+  xp: { bobot: number; masihAda: boolean; hangus: boolean; tamu?: boolean };
   saatPetunjuk: (idKolom: string, tingkat: 1 | 2) => void;
   saatBukaKolom: (idKolom: string) => void;
 }
 
-const BATAS_DIGIT = /^\d{0,6}$/;
+const MAKS_DIGIT_ISIAN = 6;
+const BATAS_DIGIT = new RegExp(`^\\d{0,${MAKS_DIGIT_ISIAN}}$`);
 const BAGIAN_TERHALANG = 'Terhalang';
 const adalahAshabah = (bagian: string | undefined) => bagian === 'Ashabah' || bagian === '1/6 + Ashabah';
 
@@ -90,10 +101,12 @@ const labelUntuk = (kolom: KolomSoal, nilai: string): string => (kolom.idJudul =
 
 export function TabelLatihan({ tabel, mode, jangkar, saatPercobaan, terbuka, bantuan, terkunci = false, namaDari = id => id, tanpaCara = false, kodeSoal, revisiSoal, saatKosongkan }: Props) {
   const judul = (kolom: KolomSoal) => judulKolomDari(kolom, namaDari);
-  const [isian, setIsian] = useState<IsianTabel>(() => (kodeSoal && bacaIsianSoal(kodeSoal, revisiSoal)?.isian) || { kepala: {}, sel: {} });
+  const [isian, setIsian] = useState<IsianTabel>(() => satukanIsianPerOrang(tabel, (kodeSoal && bacaIsianSoal(kodeSoal, revisiSoal)?.isian) || { kepala: {}, sel: {} }));
   const isianAwal = useRef(isian);
   const [hasil, setHasil] = useState<HasilNilai | null>(null);
-  const [tolakBulat, setTolakBulat] = useState(false);
+  // LAT-007: umpan menunjuk kolom salah pertama saja, tapi menyebut berapa kolom lain yang juga belum tepat (tanpa menamainya).
+  const [kolomSalahLain, setKolomSalahLain] = useState(0);
+  const [tolakBulat, setTolakBulat] = useState<'bukanBulat' | 'terlaluPanjang' | false>(false);
   const sudahBergabung = useRef(new Set<string>());
 
   // Setiap perubahan isian disimpan; kosong = hapus. Soal benar / jawaban dibuka dihapus oleh Hasil.
@@ -103,10 +116,17 @@ export function TabelLatihan({ tabel, mode, jangkar, saatPercobaan, terbuka, ban
   }, [isian]); // eslint-disable-line react-hooks/exhaustive-deps
 
   // Tangga bantuan per percobaan: usaha, kolom yang petunjuknya dibuka, kolom yang jawabannya dibuka, dan kolom sasaran tangga.
-  const [dibuka, setDibuka] = useState<ReadonlySet<string>>(new Set());
-  const [usaha, setUsaha] = useState(0);
-  const [salah, setSalah] = useState(0);
-  const [tingkatPetunjuk, setTingkatPetunjuk] = useState<Record<string, 1 | 2>>({});
+  // Dipulihkan dari perangkat supaya muat ulang tidak mengembalikan tangga ke nol sementara isian kembali (LAT-006).
+  const tanggaAwal = useRef(kodeSoal ? bacaTanggaSoal(kodeSoal, revisiSoal) : undefined).current;
+  const [dibuka, setDibuka] = useState<ReadonlySet<string>>(() => new Set(tanggaAwal?.dibuka ?? []));
+  const [usaha, setUsaha] = useState(tanggaAwal?.usaha ?? 0);
+  const [salah, setSalah] = useState(tanggaAwal?.salah ?? 0);
+  const [tingkatPetunjuk, setTingkatPetunjuk] = useState<Record<string, 1 | 2>>(tanggaAwal?.tingkatPetunjuk ?? {});
+  // Isian pada Periksa terakhir yang belum benar: Periksa ulang tanpa perubahan tidak dihitung dan tidak dilaporkan (LAT-006).
+  const terakhirDiperiksa = useRef(tanggaAwal?.terakhirDiperiksa);
+  useEffect(() => {
+    if (kodeSoal) simpanTanggaSoal(kodeSoal, { revisi: revisiSoal, usaha, salah, dibuka: [...dibuka], tingkatPetunjuk, terakhirDiperiksa: terakhirDiperiksa.current });
+  }, [usaha, salah, dibuka, tingkatPetunjuk]); // eslint-disable-line react-hooks/exhaustive-deps
   const [sasaran, setSasaran] = useState<string | null>(null);
   const [dialogBuka, setDialogBuka] = useState<string | 'semua' | null>(null);
 
@@ -122,8 +142,12 @@ export function TabelLatihan({ tabel, mode, jangkar, saatPercobaan, terbuka, ban
     const hasilKolom = nilaiSemuaKolom(tabel, efektif, jangkar);
     const nilai = putusanLatihan(hasilKolom);
     setHasil(nilai);
+    setKolomSalahLain(nilai.jenis === 'salah' ? hasilKolom.filter(kolom => kolom.status === 'salah').length - 1 : 0);
     setTolakBulat(false);
     setSasaran(nilai.jenis === 'benar' ? null : kolomSasaran(hasilKolom, dibuka));
+    const diperiksa = JSON.stringify(efektif);
+    if (nilai.jenis !== 'benar' && terakhirDiperiksa.current === diperiksa) return;
+    terakhirDiperiksa.current = diperiksa;
     if (nilai.jenis !== 'benar' && hitungTerisi(isian) > 0) setUsaha(jumlah => jumlah + 1);
     if (nilai.jenis === 'salah') setSalah(jumlah => jumlah + 1);
     if (nilai.jenis === 'belumLengkap') return;
@@ -131,7 +155,7 @@ export function TabelLatihan({ tabel, mode, jangkar, saatPercobaan, terbuka, ban
   };
   const kosongkan = () => {
     if (hitungTerisi(isian) > 0) saatKosongkan?.();
-    setIsian({ kepala: {}, sel: {} }); setHasil(null); setTolakBulat(false);
+    setIsian({ kepala: {}, sel: {} }); setHasil(null); setTolakBulat(false); terakhirDiperiksa.current = undefined;
     setDibuka(new Set()); setUsaha(0); setSalah(0); setTingkatPetunjuk({}); setSasaran(null);
   };
 
@@ -164,8 +188,12 @@ export function TabelLatihan({ tabel, mode, jangkar, saatPercobaan, terbuka, ban
   };
   // Hanya bilangan bulat (B2): ketikan lain ditolak utuh, kotak kembali ke isi terakhir yang sah.
   const isiAngka = (teks: string, simpan: (nilai: string) => void) => {
-    const latin = angkaLatin(teks);
-    if (BATAS_DIGIT.test(latin)) simpan(latin); else setTolakBulat(true);
+    // Pemisah ribuan ("1.000", "1 000") dibuang, bukan ditolak (LAT-010).
+    const latin = angkaLatin(teks).replace(/^(\d{1,3})((?:[.\s]\d{3})+)$/, (_, depan: string, ribuan: string) => depan + ribuan.replace(/[.\s]/g, ''));
+    if (BATAS_DIGIT.test(latin)) simpan(latin);
+    // Bilangan bulat yang kepanjangan dipotong dengan pesan batasnya; pesan 'hanya bilangan bulat' hanya untuk ketikan lain (LAT-017).
+    else if (/^\d+$/.test(latin)) { simpan(latin.slice(0, MAKS_DIGIT_ISIAN)); setTolakBulat('terlaluPanjang'); }
+    else setTolakBulat('bukanBulat');
   };
 
   const namaBaris = (baris: BarisSoal) => (baris.id === ID_BARIS_MAUQUF ? t('hitung.tabel.ditahan') : baris.nama);
@@ -183,19 +211,24 @@ export function TabelLatihan({ tabel, mode, jangkar, saatPercobaan, terbuka, ban
   };
 
   // B4: baris berurutan yang satu kelompok engine dan dipilih sama oleh pelajar bergabung langsung.
+  // LAT-020: setelah kuncinya terbuka, kolom Bagian ikut bergabung (akdariyyah: 2/3 satu sel bersama kakek dan saudari), kelompoknya sama dengan kolom Asal masalah.
+  // Saat masih diisi, tiap baris punya pilihannya sendiri, jadi tidak digabung.
   const rentangGabung = (kolom: KolomSoal): Map<number, number> => {
     const rentang = new Map<number, number>();
-    if (!kolom.gabungDari) return rentang;
+    const kolomBagian = kolom.id === ID_KOLOM_BAGIAN;
+    const idPilihan = kolom.gabungDari ?? (kolomBagian && kolomTerbuka(kolom.id) ? kolom.id : undefined);
+    if (!idPilihan) return rentang;
+    const idKelompok = kolomBagian ? ID_KOLOM_ASHL : kolom.id;
     const kelas = (baris: BarisSoal) => {
-      const bagian = bagianDipilih(baris, kolom.gabungDari!);
+      const bagian = bagianDipilih(baris, idPilihan);
       return !bagian || bagian === BAGIAN_TERHALANG ? undefined : adalahAshabah(bagian) ? 'ashabah' : bagian;
     };
     for (let awal = 0; awal < tabel.baris.length; awal++) {
-      const kelompok = tabel.baris[awal]!.kelompok[kolom.id];
+      const kelompok = tabel.baris[awal]!.kelompok[idKelompok];
       const jenis = kelas(tabel.baris[awal]!);
       if (kelompok === undefined || jenis === undefined) continue;
       let akhir = awal + 1;
-      while (akhir < tabel.baris.length && tabel.baris[akhir]!.kelompok[kolom.id] === kelompok && kelas(tabel.baris[akhir]!) === jenis) akhir++;
+      while (akhir < tabel.baris.length && tabel.baris[akhir]!.kelompok[idKelompok] === kelompok && kelas(tabel.baris[akhir]!) === jenis) akhir++;
       if (akhir - awal > 1) { rentang.set(awal, akhir - awal); awal = akhir - 1; }
     }
     return rentang;
@@ -223,7 +256,10 @@ export function TabelLatihan({ tabel, mode, jangkar, saatPercobaan, terbuka, ban
 
   function isiSel(baris: BarisSoal, kolom: KolomSoal, gabung: boolean) {
     const kunci = kunciSel(baris, kolom);
-    const label = `${judul(kolom)} ${namaBaris(baris)}`;
+    // Kepala kolom = asal masalah seluruhnya; sel baris = saham orang itu (LAT-018).
+    const label = kolom.idJudul === 'asalMasalah' ? t('hitung.tabel.saham_orang', { nama: namaBaris(baris) })
+      : kolom.idJudul === 'asalMasalahAkhir' ? t('hitung.tabel.saham_akhir_orang', { nama: namaBaris(baris) })
+      : `${judul(kolom)} ${namaBaris(baris)}`;
     if (kunci === undefined) return '–';
     if (jangkar?.idBaris === baris.id && jangkar.idKolom === kolom.id) return <span className="terisi">{angka(kunci)}</span>;
     if (kolom.terkunci) return <span className="terisi">{angka(kunci)}</span>;
@@ -242,6 +278,19 @@ export function TabelLatihan({ tabel, mode, jangkar, saatPercobaan, terbuka, ban
     return <>{kotakAngka(diisi, gabung ? `${judul(kolom)} ${t('hitung.tabel.bersama')}` : label, nilai => isiPilihan(baris.id, kolom.id, nilai))}{bersama}</>;
   }
 
+  /** [R08-5] akdariyyah: 2/3 digabung lalu dibagi ulang 2 : 1 antara kakek dan saudari; angka dari kolom saham akhir. */
+  function catatanAkdariyyah(kolom: KolomSoal, indeks: number, span: number) {
+    const kolomAkhir = tabel.kolom.find(lain => lain.id === ID_KOLOM_AKHIR);
+    const anggota = tabel.baris.slice(indeks, indeks + span);
+    if (kolom.id !== ID_KOLOM_BAGIAN || !kolomTerbuka(kolom.id) || anggota[0]!.kelompok[ID_KOLOM_ASHL] !== KELOMPOK_AKDARIYYAH || kolomAkhir?.kepala === undefined) return null;
+    const saham = anggota.map(baris => BigInt(baris.kunci[ID_KOLOM_AKHIR]!));
+    const faktor = saham.reduce((a, b) => fpb(a, b));
+    return <span className="bersama">{t('hitung.tabel.akdariyyah_dibagi_ulang', {
+      rasio: saham.map(isi => String(isi / faktor)).join(' : '), total: String(kolomAkhir.kepala),
+      rincian: anggota.map((baris, urut) => `${namaBaris(baris)} ${saham[urut]}`).join(', '),
+    })}</span>;
+  }
+
   function sel(kolom: KolomSoal, indeks: number, rentang: Map<number, number>, terlewat: Set<number>) {
     if (terlewat.has(indeks)) return null;
     const span = rentang.get(indeks) ?? 1;
@@ -250,7 +299,7 @@ export function TabelLatihan({ tabel, mode, jangkar, saatPercobaan, terbuka, ban
     const kunciGabung = `${kolom.id}|${indeks}|${span}`;
     const baru = span > 1 && !sudahBergabung.current.has(kunciGabung);
     const kelas = [tandai.has(`${kolom.id}|${baris.id}`) && 'keliru', baru && 'baru-gabung'].filter(Boolean).join(' ');
-    return <td key={kolom.id} className={kelas || undefined} rowSpan={span > 1 ? span : undefined}>{isiSel(baris, kolom, span > 1)}</td>;
+    return <td key={kolom.id} className={kelas || undefined} rowSpan={span > 1 ? span : undefined}>{isiSel(baris, kolom, span > 1)}{span > 1 && catatanAkdariyyah(kolom, indeks, span)}</td>;
   }
 
   const rentangPerKolom = new Map(tabel.kolom.map(kolom => [kolom.id, rentangGabung(kolom)]));
@@ -260,7 +309,7 @@ export function TabelLatihan({ tabel, mode, jangkar, saatPercobaan, terbuka, ban
   });
 
   const adaKolomDibuka = semuaKunci || dibuka.size > 0;
-  const umpan = semuaKunci || (selesai && adaKolomDibuka) ? { gaya: 'buka', teks: t('hitung.tabel.jawaban_dibuka') } : hasilUmpan(hasil, tabel, namaDari);
+  const umpan = semuaKunci || (selesai && adaKolomDibuka) ? { gaya: 'buka', teks: t('hitung.tabel.jawaban_dibuka') } : hasilUmpan(hasil, tabel, namaDari, kolomSalahLain);
   const judulKolomBantuan = (idKolom: string) => (idKolom === ID_KOLOM_PENGALI ? t('hitung.tabel.pengali') : judul(tabel.kolom.find(kolom => kolom.id === idKolom)!));
   // Tautan muncul di kolom pertama yang belum benar setelah 2 usaha; sesudah ada kolom dibuka, kolom berikutnya langsung dibantu.
   const tampilBantuan = !!bantuan && !selesai && !semuaKunci && !terkunci && sasaran !== null && (usaha >= USAHA_SEBELUM_PETUNJUK || dibuka.size > 0);
@@ -283,7 +332,7 @@ export function TabelLatihan({ tabel, mode, jangkar, saatPercobaan, terbuka, ban
       <section className="ubin-h tabel-latihan" aria-labelledby="judul-tabel-latihan">
         <h2 id="judul-tabel-latihan">{t('hitung.tabel.judul')}{penanda && (
           <span className={`penanda-xp ${penanda.jenis === 'bonus' ? '' : penanda.jenis === 'bonusLepas' ? 'lepas' : 'hangus'}`}>
-            {penanda.jenis === 'bonus' ? t('hitung.bantuan.xp', { dasar: penanda.dasar, bonus: penanda.bonus })
+            {bantuan?.xp.tamu ? t('hitung.bantuan.xp_masuk') : penanda.jenis === 'bonus' ? t('hitung.bantuan.xp', { dasar: penanda.dasar, bonus: penanda.bonus })
               : penanda.jenis === 'bonusLepas' ? t('hitung.bantuan.xp_bonus_lepas', { dasar: penanda.dasar }) : t('hitung.bantuan.xp_hangus')}
           </span>
         )}</h2>
@@ -327,7 +376,7 @@ export function TabelLatihan({ tabel, mode, jangkar, saatPercobaan, terbuka, ban
             </tbody>
           </table>
         </div>
-        {tolakBulat && <p className="petunjuk-bulat" role="status">{t('hitung.tabel.hanya_bilangan_bulat')}</p>}
+        {tolakBulat && <p className="petunjuk-bulat" role="status">{tolakBulat === 'terlaluPanjang' ? t('hitung.tabel.paling_banyak_angka', { jumlah: MAKS_DIGIT_ISIAN }) : t('hitung.tabel.hanya_bilangan_bulat')}</p>}
         {!selesai && !semuaKunci && (
           <div className="aksi-tabel">
             <button type="button" className="aw-btn aw-btn-primary" onClick={periksa}>{t('hitung.langkah_periksa')}</button>
@@ -380,14 +429,15 @@ function hitungKotak(tabel: TabelSoal, jangkar: Jangkar | null): number {
   return kepala + pengali + sel;
 }
 
-function hasilUmpan(hasil: HasilNilai | null, tabel: TabelSoal, namaDari: (id: string) => string): { gaya: string; teks: string } | null {
+function hasilUmpan(hasil: HasilNilai | null, tabel: TabelSoal, namaDari: (id: string) => string, kolomSalahLain = 0): { gaya: string; teks: string } | null {
   if (!hasil) return null;
   const judul = (idKolom: string) => judulKolomDari(tabel.kolom.find(kolom => kolom.id === idKolom)!, namaDari);
   // Baris Pengali bukan kolom di `tabel.kolom`; kalimatnya sendiri (B6 langkah 6).
   if (hasil.jenis !== 'benar' && hasil.idKolom === 'pengali') return hasil.jenis === 'belumLengkap'
     ? { gaya: 'kurang', teks: t('hitung.tabel.pengali_belum_lengkap') } : { gaya: 'salah', teks: t('hitung.tabel.pengali_belum_tepat') };
   if (hasil.jenis === 'belumLengkap') return { gaya: 'kurang', teks: t('hitung.tabel.kolom_belum_lengkap', { judul: judul(hasil.idKolom) }) };
-  if (hasil.jenis === 'salah') return { gaya: 'salah', teks: t('hitung.bantuan.umpan_kolom_salah', { judul: judul(hasil.idKolom) }) };
+  if (hasil.jenis === 'salah') return { gaya: 'salah', teks: [t('hitung.bantuan.umpan_kolom_salah', { judul: judul(hasil.idKolom) }),
+    kolomSalahLain > 0 ? t('hitung.bantuan.umpan_kolom_salah_lain', { jumlah: angka(String(kolomSalahLain)) }) : ''].filter(Boolean).join(' ') };
   if (hasil.bentukTerkecil.length === 0) return { gaya: 'benar', teks: t('hitung.tabel.benar_semua') };
   const daftar = hasil.bentukTerkecil.map(bentuk => t('hitung.tabel.butir_terkecil', { judul: judul(bentuk.idKolom), diisi: angka(String(bentuk.diisi)), terkecil: angka(String(bentuk.terkecil)) })).join(', ');
   return { gaya: 'benar', teks: t('hitung.tabel.benar_semua_terkecil', { daftar }) };

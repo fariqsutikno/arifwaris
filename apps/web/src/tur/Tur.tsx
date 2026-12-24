@@ -10,18 +10,29 @@ import { t } from '../terjemah';
 interface Props { daftar: LangkahTur[]; kunci: string; sedangBerjalan: boolean; saatSelesai: () => void }
 
 const JARAK_SOROT = 6;
+const TINGGI_POPUP_AWAL_PX = 180;
+const JARAK_LAYAR_PX = 16;
+/** Soal latihan memakai ulang layar Hasil, tetapi tur "Pohon keluarga" tak relevan di sana dan tirainya menelan klik pertama (LAT-030). */
+const RUTE_TANPA_TUR = '#/latihan';
 
-export function Tur({ daftar, kunci, sedangBerjalan, saatSelesai }: Props) {
+export function Tur({ daftar, kunci, sedangBerjalan: diminta, saatSelesai }: Props) {
+  const sedangBerjalan = diminta && !location.hash.startsWith(RUTE_TANPA_TUR);
   const tersedia = useTersedia(daftar, sedangBerjalan);
   const [indeks, setIndeks] = useState(0);
   const [kotak, setKotak] = useState<DOMRect | null>(null);
   const popup = useRef<HTMLDivElement>(null);
+  const [tinggiPopup, setTinggiPopup] = useState(TINGGI_POPUP_AWAL_PX);
   const langkahIni = tersedia[indeks];
+  const pemicu = useRef<HTMLElement | null>(null); // fokus kembali ke sini saat tur ditutup (BRD-012)
 
-  const selesai = useCallback(() => { tandaiTurDilihat(kunci); setIndeks(0); saatSelesai(); }, [kunci, saatSelesai]);
+  const selesai = useCallback(() => {
+    tandaiTurDilihat(kunci); setIndeks(0); saatSelesai();
+    pemicu.current?.focus?.(); pemicu.current = null;
+  }, [kunci, saatSelesai]);
 
   useLayoutEffect(() => {
     if (!sedangBerjalan || !langkahIni) return;
+    pemicu.current ??= document.activeElement instanceof HTMLElement ? document.activeElement : null;
     const elemen = document.querySelector(`[data-tur="${langkahIni.sasaran}"]`);
     elemen?.scrollIntoView?.({ block: 'center' });
     const ukur = () => setKotak(elemen?.getBoundingClientRect() ?? null);
@@ -29,6 +40,7 @@ export function Tur({ daftar, kunci, sedangBerjalan, saatSelesai }: Props) {
     window.addEventListener('scroll', ukur, { passive: true });
     window.addEventListener('resize', ukur);
     popup.current?.querySelector<HTMLButtonElement>('[data-utama]')?.focus();
+    if (popup.current) setTinggiPopup(popup.current.offsetHeight);
     return () => { window.removeEventListener('scroll', ukur); window.removeEventListener('resize', ukur); };
   }, [sedangBerjalan, langkahIni]);
 
@@ -41,7 +53,7 @@ export function Tur({ daftar, kunci, sedangBerjalan, saatSelesai }: Props) {
 
   if (!sedangBerjalan || !langkahIni) return null;
   const adalahTerakhir = indeks === tersedia.length - 1;
-  const posisiPopup = hitungPosisiPopup(kotak);
+  const posisiPopup = hitungPosisiPopup(kotak, tinggiPopup);
 
   return (
     <>
@@ -52,7 +64,7 @@ export function Tur({ daftar, kunci, sedangBerjalan, saatSelesai }: Props) {
           width: kotak.width + JARAK_SOROT * 2, height: kotak.height + JARAK_SOROT * 2,
         }} />
       )}
-      <div ref={popup} className="tur-pop" role="dialog" aria-label={t('umum.tur_singkat')} style={posisiPopup}>
+      <div ref={popup} className="tur-pop" role="dialog" aria-modal="true" aria-label={t('umum.tur_singkat')} style={posisiPopup}>
         <small>{indeks + 1} / {tersedia.length}</small>
         <h4>{langkahIni.judul}</h4>
         <p>{langkahIni.isi}</p>
@@ -60,7 +72,7 @@ export function Tur({ daftar, kunci, sedangBerjalan, saatSelesai }: Props) {
           <Tombol varian="ghost" kecil onClick={selesai}>{t('hitung.lewati')}</Tombol>
           <span className="pengisi" />
           <Tombol varian="sun" kecil data-utama onClick={() => (adalahTerakhir ? selesai() : setIndeks(indeks + 1))}>
-            {adalahTerakhir ? 'Selesai' : 'Lanjut'}
+            {adalahTerakhir ? t('umum.selesai_2') : t('hitung.lanjut')}
           </Tombol>
         </div>
       </div>
@@ -81,11 +93,13 @@ function useTersedia(daftar: LangkahTur[], sedangBerjalan: boolean): LangkahTur[
   return tersedia;
 }
 
-function hitungPosisiPopup(kotak: DOMRect | null): { top: number; left: number } {
-  if (!kotak) return { top: 80, left: 16 };
-  const tinggiPopup = 180, lebarPopup = 320, jarak = 14;
+/** Popup dijepit ke dalam viewport memakai tinggi nyata, supaya tombolnya tak jatuh di luar layar (LAT-030). */
+function hitungPosisiPopup(kotak: DOMRect | null, tinggiPopup: number): { top: number; left: number } {
+  const lebarPopup = 320, jarak = 14;
+  const batasBawah = window.innerHeight - tinggiPopup - JARAK_LAYAR_PX;
+  if (!kotak) return { top: Math.min(80, Math.max(JARAK_LAYAR_PX, batasBawah)), left: JARAK_LAYAR_PX };
   const muatDiBawah = kotak.bottom + jarak + tinggiPopup < window.innerHeight - 80;
-  const top = muatDiBawah ? kotak.bottom + jarak : Math.max(16, kotak.top - tinggiPopup - jarak);
-  const left = Math.max(16, Math.min(kotak.left, window.innerWidth - lebarPopup - 16));
-  return { top, left };
+  const top = muatDiBawah ? kotak.bottom + jarak : kotak.top - tinggiPopup - jarak;
+  const left = Math.max(JARAK_LAYAR_PX, Math.min(kotak.left, window.innerWidth - lebarPopup - JARAK_LAYAR_PX));
+  return { top: Math.max(JARAK_LAYAR_PX, Math.min(top, batasBawah)), left };
 }

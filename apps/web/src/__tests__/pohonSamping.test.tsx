@@ -45,7 +45,7 @@ describe('pohon samping langkah Keluarga (spec kanvas 5.11, 8)', () => {
     render(<Papan />);
     expect(document.querySelector('.grup h2')!.textContent).toBe('Orang tua almarhum');   // bagian pertama yang belum lengkap
     fireEvent.click(screen.getByRole('button', { name: 'ketuk' }));
-    expect(document.querySelector('.grup h2')!.textContent).toBe('Almarhum punya anak, termasuk yang sudah meninggal?');
+    expect(document.querySelector('.grup h2')!.textContent).toBe('Almarhum punya anak, termasuk yang sudah wafat?');
     const baris = document.getElementById(`baris-${rina}`)!;
     expect(baris.className).toContain('sorot-baris');
     expect(document.activeElement).toBe(baris);
@@ -72,8 +72,8 @@ describe('pohon samping langkah Keluarga (spec kanvas 5.11, 8)', () => {
   });
 });
 
-describe('penanda meninggal dan sebutan simpul penghubung (C5-2, C5-3)', () => {
-  it('penghubung memakai sebutan hubungan dan keterangan "meninggal lebih dulu", bukan pucat atau "Belum bernama"', () => {
+describe('penanda wafat dan sebutan simpul penghubung (C5-2, C5-3)', () => {
+  it('penghubung memakai sebutan hubungan dan keterangan "wafat lebih dulu", bukan pucat atau "Belum bernama"', () => {
     const dasar = kasusBaru('L');
     const kasus = { ...dasar, graf: tambahAhliWaris(dasar.graf, 'PEWARIS', 'PAMAN_KANDUNG') };
     const { container } = render(<PanggungPohon kasus={kasus} saatPilihOrang={() => undefined} />);

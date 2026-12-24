@@ -4,7 +4,7 @@ modul: 8
 urutan: 2
 judul: Takharuj, keluar dengan kesepakatan
 tujuan: Setelah pelajaran ini kamu bisa membedakan tiga bentuk takharuj dan menentukan saham yang dipakai sesudah kesepakatan.
-durasi: 10
+durasi: 7
 tahap: nominal
 prasyarat: 8-1-ke-rupiah
 singgung: 8-3-satu-kasus-utuh
@@ -44,7 +44,7 @@ harta: 120.000.000
 harapan: SUAMI 3, IBU 2, PAMAN_KANDUNG 1; ashl 6
 ```
 
-Pembagian semula tetap perlu diketahui. Tanpa itu, tidak jelas hak mana yang dilepas dan bagaimana hak ahli waris lain dibandingkan. Sesudah rumah dikeluarkan sebagai imbalan, sisa harta dibagikan kepada ibu dan paman dengan perbandingan 2 : 1, sehingga ibu menerima 2/3 sisa harta dan paman 1/3.
+Pembagian semula tetap perlu diketahui. Tanpa itu, tidak jelas hak mana yang dilepas dan bagaimana hak ahli waris lain dibandingkan. Sesudah rumah dikeluarkan sebagai imbalan, sisa harta dibagikan kepada ibu dan paman dengan perbandingan 2 : 1. Jadi ibu menerima 2/3 sisa harta dan paman 1/3.
 
 ## Kesepakatan atas hak yang telah diketahui
 
@@ -86,9 +86,10 @@ penutup: Tanya dulu **siapa yang membayar**; baru tentukan ke mana saham pindah.
 kode: K-8.2-3
 tingkat: menengah
 tanya: Ibu membayar suami dari harta pribadinya. Berapa saham ibu sekarang (dari penyebut 6)?
-- 2 dari 6 | Belum. Saham suami pindah kepada ibu sebagai pembayar ([[#4]]).
 * 5 dari 6 | Benar. 2 + 3 = 5, sedangkan paman tetap 1.
+- 2 dari 6 | Belum. Saham suami pindah kepada ibu sebagai pembayar ([[#4]]).
 - 2 dari 3 | Belum. Itu hasil bila imbalan dibayar dari tirkah ([[#4]]).
+- 3 dari 6 | Belum. Itu hanya saham suami yang dibeli; saham ibu sendiri (2) tetap ada, jadi 5.
 pembahasan: Pembayaran dari harta pribadi memindahkan saham kepada pembayar; penyebut tetap 6.
 rujukan: R11-2
 ```
@@ -111,7 +112,7 @@ Apakah imbalan dibayar dari harta pribadi? -> pindahkan saham kepada pembayar se
 Apakah kerelaan dan kecakapan pihak terkait sudah jelas? -> bila belum, jangan menganggap kesepakatan telah berlaku
 ```
 
-Jangan mencoret nama orang yang keluar lalu mengulangi hukum waris seolah ia tidak hidup ketika pewaris wafat. Takharuj memindahkan hak melalui kesepakatan sesudah pembagian normal diketahui; ia berbeda dari [[>5-1-hajb]], yang menentukan gugurnya hak karena ada ahli waris lain.
+Jangan mencoret nama orang yang keluar lalu mengulangi hukum waris seolah ia tidak hidup ketika pewaris wafat. Takharuj memindahkan hak melalui kesepakatan sesudah pembagian normal diketahui; ia berbeda dari [[>5-1b-hajb-hirman]], yang menentukan gugurnya hak karena ada ahli waris lain.
 
 ```tebak
 tanya: Jelaskan ke temanmu: apa bedanya suami yang "keluar" lewat takharuj dengan saudara yang "gugur" lewat hajb?
@@ -128,9 +129,10 @@ menyusul: Video 4 menit bernarasi: satu pembagian normal, lalu tiga jalur imbala
 kode: K-8.2-1
 tingkat: menengah
 tanya: Suami keluar dengan menerima rumah dari tirkah. Saham ibu 2 dan paman 1. Bagaimana sisa tirkah dibagi?
+- Ibu dan paman sama rata | Belum tepat. Perbandingan saham asal tetap 2 : 1 ([[#3]]).
 * Ibu 2/3, paman 1/3 | Tepat. Saham yang bertahan berjumlah 3.
 - Ibu tetap 2/6 dan paman 1/6 dari sisa tirkah | Belum tepat. Penyebut sisa saham perlu disesuaikan ([[#3]]).
-- Ibu dan paman sama rata | Belum tepat. Perbandingan saham asal tetap 2 : 1 ([[#3]]).
+- Ibu 2/5 dan paman 1/5, sisanya disimpan untuk suami | Belum tepat. Suami sudah keluar dengan rumah; sisa tirkah dibagi di antara saham yang bertahan, 2 : 1.
 pembahasan: Saham suami dihapus untuk pembagian sisa tirkah setelah imbalannya dikeluarkan.
 rujukan: R11-2
 ```
@@ -139,9 +141,10 @@ rujukan: R11-2
 kode: K-8.2-2
 tingkat: menengah
 tanya: Ibu membayar hak suami dari harta pribadinya. Apa yang terjadi pada penyebut?
-* Tetap 6 | Tepat. Saham suami berpindah ke ibu.
 - Menjadi 3 seperti pembayaran dari tirkah | Belum tepat. Sumber pembayaran berbeda ([[#3]]).
 - Selalu dihitung ulang tanpa suami menurut hajb | Belum tepat. Takharuj adalah kesepakatan atas hak, bukan hajb ([[#4]]).
+- Menjadi 5 karena saham suami dihapus | Belum tepat. Saham suami tidak dihapus; ia berpindah kepada ibu, jadi penyebut tetap 6.
+* Tetap 6 | Tepat. Saham suami berpindah ke ibu.
 pembahasan: Pembayaran pribadi memindahkan saham kepada pembayar tanpa mengurangi tirkah.
 rujukan: R11-2
 ```
@@ -151,6 +154,7 @@ kode: K-8.2-4
 tingkat: sulit
 tanya: Temanmu berkata, "Karena suami sudah keluar, hitung ulang saja seolah suami tidak pernah ada, hasilnya pasti sama." Bagaimana kamu menilainya?
 - Benar, hasilnya selalu sama | Belum tepat. Hasilnya bergantung pada sumber imbalan ([[#4]]).
+- Keliru: suami tetap menerima bagiannya dari tirkah walaupun sudah keluar | Belum tepat. Mutakharij melepas bagiannya dengan imbalan; ia tidak menerima lagi dari tirkah.
 * Keliru: takharuj dihitung dari pembagian normal, lalu hak dipindahkan menurut sumber imbalan | Tepat. Ia kesepakatan atas hak yang sudah diketahui, bukan hajb ([[#5]]).
 - Keliru: takharuj sama dengan hajb | Belum tepat. Hajb terjadi tanpa kesepakatan ([[#5]]).
 pembahasan: Pembagian normal tetap menjadi dasar, lalu hak berpindah sesuai siapa yang membayar imbalan.

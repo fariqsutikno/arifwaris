@@ -76,6 +76,7 @@ export function pertanyaanBagian(kasus: Kasus, bagian: Bagian): string {
 export function pesanKekurangan(kasus: Kasus, bagian: Bagian): string {
   const pesan = kekuranganBagian(kasus, bagian).map(kurang => {
     if (kurang.jenis === 'orang') return pesanBarisKurang(kasus, kurang.id, bagian.milik);
+    if (kurang.jenis === 'hamil') return t('hitung.kanvas.kurang_hamil', { nama: namaSingkat(kasus, kurang.id) });
     if (kurang.jenis === 'slot') return t('hitung.kanvas.kurang_keadaan', { nama: LABEL_SEHARI[kurang.kunci] ?? jenisDari(kurang.kunci)?.label ?? kurang.kunci });
     return PESAN_JAWABAN[bagian.jenis]();
   });

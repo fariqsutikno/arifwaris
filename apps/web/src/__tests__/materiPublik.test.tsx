@@ -7,16 +7,16 @@ import { Materi } from '../layar/belajar/Materi';
 import { ContohJadi } from '../layar/belajar/ContohJadi';
 import { kasusBaru, keJson, muatLokal, simpanLokal } from '../kasus';
 
-it('55 pelajaran tersedia tanpa duplikat dan semuanya berlabel draf', () => {
+it('56 pelajaran tersedia tanpa duplikat dan tanpa lencana draf (T035)', () => {
   const pelajaran = daftarPelajaran();
-  expect(pelajaran).toHaveLength(55);
+  expect(pelajaran).toHaveLength(56);
   expect(daftarModul()).toHaveLength(15);
   expect(daftarModul().find(modul => modul.nomor === 10)?.judul).toBe('Kakek dan saudara');
-  expect(new Set(pelajaran.map(isi => isi.slug)).size).toBe(55);
+  expect(new Set(pelajaran.map(isi => isi.slug)).size).toBe(56);
   expect(new Set(pelajaran.map(isi => isi.modul)).size).toBe(15);
   expect(pelajaran.every(isi => isi.perluCek)).toBe(true);
   render(<Materi slug="15-4-fikih-dan-khi" />);
-  expect(document.querySelector('.lencana-draf')?.textContent).toMatch(/draf/i);
+  expect(document.querySelector('.lencana-draf')).toBeNull();
 });
 
 it('setiap berkas contoh yang dirujuk terbaca dan dapat dihitung', () => {

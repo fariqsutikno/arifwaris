@@ -148,7 +148,7 @@ describe.each(DAFTAR_KELUARGA_LANJUTAN)('sampel keluarga %s', keluarga => {
     expect(new Set(sampel.map(isi => isi.kode)).size).toBe(sampel.length);
   });
 
-  test('sebagian besar sampel lolos engine, tingkat dan modul sesuai tabel, madzhab bawaan [SYF]', () => {
+  test('sebagian besar sampel lolos engine, tingkat dan modul sesuai tabel, mazhab bawaan [SYF]', () => {
     expect(sampel.length).toBeGreaterThan(0);
     expect(lolos.length).toBeGreaterThan(sampel.length / 2);
     for (const { soal } of lolos) {

@@ -7,7 +7,7 @@ tujuan: Setelah pelajaran ini kamu bisa menentukan bagian ayah, ibu, kakek, dan 
 durasi: 10
 tahap: bagian
 prasyarat: 3-1-enam-bagian-pasti
-singgung: 3-3-anak-cucu-saudari, 3-4-saudara-saudari, 9-1-umariyyatain, 5-1-hajb
+singgung: 3-3-anak-cucu-saudari, 3-4-saudara-saudari, 9-1-umariyyatain, 5-1-hajb, 5-1b-hajb-hirman
 ---
 
 ```alur
@@ -56,9 +56,9 @@ Ayah tidak pernah gugur. Kehadirannya justru menggugurkan keponakan, paman, dan 
 kode: K-3.2-4
 tingkat: dasar
 tanya: Pakai tabel tadi. Seorang laki-laki wafat meninggalkan ayah, istri, dan seorang cucu perempuan dari anak laki-laki. Bagaimana ayah mewarisi?
+- Seluruh sisa | Belum tepat. Itu bila tidak ada far'u warits sama sekali.
 - 1/6 saja | Belum tepat. Itu bila ada far'u warits laki-laki.
 * 1/6 dan sisa | Tepat. Cucu perempuan dari anak laki-laki adalah far'u warits perempuan, dan tidak ada far'u warits laki-laki.
-- Seluruh sisa | Belum tepat. Itu bila tidak ada far'u warits sama sekali.
 pembahasan: Cucu perempuan dari anak laki-laki termasuk far'u warits perempuan, sama seperti anak perempuan.
 rujukan: R04-5
 ```
@@ -96,7 +96,7 @@ terjemah: Kemenag RI
 
 Dua kata itu adalah وَلَدٌ (anak) dan إِخْوَةٌ (saudara-saudara). Dua pemicu inilah yang menurunkan ibu dari 1/3 ke 1/6. Salah satu pemicu saja sudah cukup, dan keduanya tidak perlu muncul bersamaan. Pemicu pertama adalah keberadaan far'u warits, laki-laki maupun perempuan. Pemicu kedua adalah [[jam-min-al-ikhwah|jam' min al-ikhwah]], yaitu dua orang saudara atau lebih. Saudara yang dihitung di sini mencakup saudara kandung, saudara sebapak, dan saudara seibu, laki-laki maupun perempuan.
 
-Satu hal penting melekat pada pemicu kedua: saudara yang sudah gugur pun tetap dihitung. Ayah memang menggugurkan seluruh saudara dari warisan, tetapi keberadaan mereka tetap menurunkan bagian ibu. Cara memeriksa siapa yang gugur dan siapa yang tetap mengurangi bagian orang lain diuraikan pada [[>5-1-hajb]].
+Satu hal penting melekat pada pemicu kedua: saudara yang sudah gugur pun tetap dihitung. Ayah memang menggugurkan seluruh saudara dari warisan, tetapi keberadaan mereka tetap menurunkan bagian ibu. Cara memeriksa siapa yang gugur dan siapa yang tetap mengurangi bagian orang lain diuraikan pada [[>5-1b-hajb-hirman#2]].
 
 ```tebak
 tanya: Ayah, ibu, seorang saudara kandung, dan seorang saudari kandung. Kedua saudara itu gugur karena ayah. Tebak: ibu mendapat 1/3 atau 1/6?
@@ -111,12 +111,12 @@ awal: AYAH, IBU
 tampil: bagian
 ```
 
-Mulai dari ayah dan ibu saja, lalu coba tiga hal: tambahkan satu saudara kandung (ibu tetap?), tambahkan juga saudari kandung (ibu berubah?), lalu hapus keduanya dan tambahkan anak perempuan.
+Mulai dari ayah dan ibu saja, lalu coba tiga hal. Tambahkan satu saudara kandung (ibu tetap?). Tambahkan juga saudari kandung (ibu berubah?). Terakhir, hapus keduanya dan tambahkan anak perempuan.
 
 Keadaan terakhir pada tabel muncul ketika almarhum meninggalkan pasangan, ayah, dan ibu, tanpa ahli waris lain. Ibu saat itu tidak mendapat 1/3 dari seluruh harta, melainkan 1/3 dari sisa setelah bagian pasangan diambil. Kasus ini punya nama sendiri, [[umariyyatain|'umariyyatain]], dan memakai bagian yang tidak berasal dari Al-Qur'an. Rinciannya dibahas penuh pada [[>9-1-umariyyatain]]; di sini cukup diingat bahwa ibu memakai 1/3 sisa, bukan 1/3 harta.
 
 ```dasar
-Bagian ibu ditetapkan surah An-Nisa' ayat 11: seperenam bila ada keturunan atau dua saudara, sepertiga bila tidak ada keduanya, dan sepertiga dari sisa pada 'umariyyatain. Madzhab Syafi'i dan jumhur menghitung dua saudara, bukan tiga.
+Bagian ibu ditetapkan surah An-Nisa' ayat 11: seperenam bila ada keturunan atau dua saudara, sepertiga bila tidak ada keduanya, dan sepertiga dari sisa pada 'umariyyatain. Mazhab Syafi'i dan jumhur menghitung dua saudara, bukan tiga.
 rujukan: R04-4
 ```
 
@@ -159,7 +159,7 @@ Bandingkan dengan keadaan seandainya ayah masih hidup. Sebab yang sama, yaitu ad
 Perbedaan lain muncul ketika kakek bertemu saudara kandung atau saudara sebapak. Ayah menggugurkan mereka tanpa perbedaan pendapat, sedangkan kakek tidak. Pertemuan itu justru mengubah bagian kakek: ia bisa berbagi sisa dengan mereka (*muqasamah*), atau bagiannya dibatasi 1/3. Aturannya dibahas pada [[>10-1-kakek-dan-saudara]].
 
 ```dasar
-An-Nawawi menyebutkan dalam Raudhah ath-Thalibin bahwa kakek sama dengan ayah dalam warisan, kecuali pada beberapa masalah. Untuk bagian pasti bersama sisa, yang paling sahih dan paling masyhur dalam madzhab Syafi'i adalah kakek mengikuti ayah.
+An-Nawawi menyebutkan dalam Raudhah ath-Thalibin bahwa kakek sama dengan ayah dalam warisan, kecuali pada beberapa masalah. Untuk bagian pasti bersama sisa, yang paling sahih dan paling masyhur dalam mazhab Syafi'i adalah kakek mengikuti ayah.
 rujukan: R04-6
 ```
 
@@ -193,17 +193,17 @@ Syaratnya sederhana: ibu tidak ada. Selama ibu masih hidup, seluruh nenek gugur,
 Ayah dan kakek tidak menggugurkan semua nenek. Ayah hanya menggugurkan nenek dari pihaknya, yaitu ibunya sendiri, sedangkan kakek hanya menggugurkan nenek yang terhubung kepada almarhum melalui dia ([[#4]]).
 
 ```dasar
-Hadits riwayat Abu Dawud dan at-Tirmidzi menyebutkan Rasulullah memberi nenek seperenam, dan para nenek berbagi angka itu. Ibnu al-Mundzir menukil kesepakatan ulama bahwa ibu menggugurkan semua nenek, dan bahwa ayah tidak menggugurkan nenek dari pihak ibu. Untuk nenek dari pihak ayah, madzhab Syafi'i bersama jumhur menyatakan ia gugur bila ayah ada; sebagian riwayat Hanbali menyatakan ia tetap mewarisi bersama ayah, dan pendapat itu hanya dicatat sebagai perbandingan.
+Hadits riwayat Abu Dawud dan at-Tirmidzi menyebutkan Rasulullah memberi nenek seperenam, dan para nenek berbagi angka itu. Ibnu al-Mundzir menukil kesepakatan ulama bahwa ibu menggugurkan semua nenek, dan bahwa ayah tidak menggugurkan nenek dari pihak ibu. Untuk nenek dari pihak ayah, mazhab Syafi'i bersama jumhur menyatakan ia gugur bila ayah ada. Sebagian riwayat Hanbali menyatakan ia tetap mewarisi bersama ayah, dan pendapat itu hanya dicatat sebagai perbandingan.
 rujukan: R04-7, R04-8, R04-10
 ```
 
 ```lipat
 judul: Hajb di antara sesama nenek
-Pada madzhab Syafi'i, nenek dekat dari pihak ibu menggugurkan nenek jauh dari pihak ayah, tetapi tidak sebaliknya: nenek dekat dari pihak ayah tidak menggugurkan nenek jauh dari pihak ibu. Bila keduanya sama-sama tidak gugur, mereka berbagi 1/6.
+Pada mazhab Syafi'i, nenek dekat dari pihak ibu menggugurkan nenek jauh dari pihak ayah. Tidak sebaliknya: nenek dekat dari pihak ayah tidak menggugurkan nenek jauh dari pihak ibu. Bila keduanya sama-sama tidak gugur, mereka berbagi 1/6.
 ```
 
 ```dasar
-Menurut pendapat yang lebih jelas dalam Raudhah ath-Thalibin, nenek dekat dari pihak ibu menggugurkan nenek jauh dari pihak ayah, sedangkan nenek dekat dari pihak ayah tidak menggugurkan nenek jauh dari pihak ibu. Madzhab Maliki sepakat dengan Syafi'i, sementara Hanafi dan Hanbali menggugurkan secara mutlak.
+Menurut pendapat yang lebih jelas dalam Raudhah ath-Thalibin, nenek dekat dari pihak ibu menggugurkan nenek jauh dari pihak ayah. Sebaliknya, nenek dekat dari pihak ayah tidak menggugurkan nenek jauh dari pihak ibu. Mazhab Maliki sepakat dengan Syafi'i, sementara Hanafi dan Hanbali menggugurkan secara mutlak.
 rujukan: R04-9
 ```
 
@@ -264,10 +264,10 @@ Beberapa kekeliruan berikut muncul ketika bagian orang tua dan kakek-nenek diten
 kode: K-3.2-1
 tingkat: dasar
 tanya: Seorang laki-laki wafat dan meninggalkan ayah, ibu, serta dua anak laki-laki. Berapa bagian ayah?
-- Seluruh sisa harta | Belum tepat. Sisa hanya berlaku bila tidak ada far'u warits ([[#2]]).
-- 1/6 dan sisa | Belum tepat. 1/6 bersama sisa berlaku bila keturunannya perempuan saja ([[#2]]).
 * 1/6 | Tepat. Ada far'u warits laki-laki, sehingga ayah hanya mendapat 1/6.
+- Seluruh sisa harta | Belum tepat. Sisa hanya berlaku bila tidak ada far'u warits ([[#2]]).
 - Tidak mendapat bagian | Belum tepat. Ayah tidak pernah gugur ([[#2]]).
+- 1/6 dan sisa | Belum tepat. 1/6 bersama sisa berlaku bila keturunannya perempuan saja ([[#2]]).
 pembahasan: Dua anak laki-laki termasuk far'u warits laki-laki, dan itu memutus jalan ayah untuk mengambil sisa.
 rujukan: R04-5
 ```
@@ -279,6 +279,7 @@ tanya: Seorang perempuan wafat dan meninggalkan suami, kakek, serta ibu. Berapa 
 - 1/3 sisa | Belum tepat. Sepertiga sisa hanya berlaku bila yang hadir ayah, bukan kakek ([[#4]]).
 - 1/6 | Belum tepat. 1/6 berlaku bila ada keturunan atau dua saudara ([[#3]]).
 * 1/3 | Tepat. Dengan kakek, susunannya bukan 'umariyyatain, sehingga ibu mendapat 1/3 penuh.
+- 1/2 | Belum tepat. 1/2 adalah bagian suami bila tidak ada anak, bukan bagian ibu.
 pembahasan: Kakek menggantikan ayah pada besar bagian, tetapi tidak pada 'umariyyatain. Karena itu ibu kembali mendapat 1/3 dari seluruh harta.
 rujukan: R04-4, R04-6
 ```
@@ -288,8 +289,9 @@ kode: K-3.2-3
 tingkat: menengah
 tanya: Seorang laki-laki wafat dan meninggalkan ayah, ibu, serta nenek dari pihak ayahnya. Bagaimana kedudukan nenek itu?
 - Mendapat 1/6 | Belum tepat. Ibu menggugurkan semua nenek ([[#5]]).
-- Mendapat 1/6 dibagi dua dengan nenek lain | Belum tepat. Pembagian 1/6 hanya berlaku di antara nenek yang tidak gugur ([[#5]]).
+- Mendapat 1/6, karena ayah hanya menggugurkan nenek dari pihak ibu | Belum tepat. Ayah menggugurkan nenek dari pihaknya sendiri, dan ibu menggugurkan semua nenek.
 * Gugur | Tepat. Ibu menggugurkan semua nenek, dan ayah juga menggugurkan nenek dari pihaknya.
+- Mendapat 1/6 dibagi dua dengan nenek lain | Belum tepat. Pembagian 1/6 hanya berlaku di antara nenek yang tidak gugur ([[#5]]).
 pembahasan: Dua penghalang bekerja sekaligus pada kasus ini: ibu menggugurkan seluruh nenek, sedangkan ayah menggugurkan nenek dari pihaknya.
 rujukan: R04-10, R06-3
 ```
@@ -298,20 +300,21 @@ rujukan: R04-10, R06-3
 kode: K-3.2-5
 tingkat: sulit
 tanya: Ahli waris: ayah, ibu, dan dua saudara laki-laki kandung. Seseorang berkata, "Kedua saudara gugur karena ayah, jadi anggap saja mereka tidak ada. Ibu dapat 1/3." Bagaimana kamu menilainya?
-- Benar, karena yang gugur tidak dihitung | Belum tepat. Itu berlaku bagi yang terkena penghalang waris, bukan yang gugur karena hajb ([[#3]]).
-* Keliru: saudara yang gugur karena ayah tetap menurunkan ibu ke 1/6 | Tepat. Mereka gugur karena hajb, bukan dianggap tidak ada.
 - Keliru: ibu juga gugur karena ada ayah | Belum tepat. Ibu tidak pernah gugur.
+* Keliru: saudara yang gugur karena ayah tetap menurunkan ibu ke 1/6 | Tepat. Mereka gugur karena hajb, bukan dianggap tidak ada.
+- Benar, karena yang gugur tidak dihitung | Belum tepat. Itu berlaku bagi yang terkena penghalang waris, bukan yang gugur karena hajb ([[#3]]).
+- Keliru: ibu mendapat 1/3 sisa setelah bagian ayah | Belum tepat. 1/3 sisa hanya pada 'umariyyatain (ada pasangan); di sini ada dua saudara, jadi ibu 1/6.
 pembahasan: Bedakan "gugur karena hajb" (tetap dihitung) dan "terkena penghalang waris" (dianggap tidak ada). Bandingkan dengan peraga di [[>2-2-penghalang-waris]].
 rujukan: R04-4
 ```
 
 ## Ringkasnya
 
-Ayah dan ibu tidak pernah gugur. Kakek baru mewarisi ketika ayah tidak ada, sedangkan nenek baru mewarisi ketika ibu tidak ada; nenek dari pihak ibu tetap mendapat bagian meski ayah masih hidup. Bagian ayah dan kakek bergantung pada keturunan almarhum, sedangkan bagian ibu bergantung pada keturunan dan jumlah saudara.
+Ayah dan ibu tidak pernah gugur. Kakek baru mewarisi ketika ayah tidak ada. Nenek baru mewarisi ketika ibu tidak ada. Nenek dari pihak ibu tetap mendapat bagian meski ayah masih hidup. Bagian ayah dan kakek bergantung pada keturunan almarhum, sedangkan bagian ibu bergantung pada keturunan dan jumlah saudara.
 
-- Ayah punya tiga keadaan: 1/6 bila ada far'u warits laki-laki, 1/6 dan sisa bila keturunannya perempuan saja, serta seluruh sisa bila tidak ada far'u warits.
+- Ayah punya tiga keadaan. Ia mendapat 1/6 bila ada far'u warits laki-laki. Ia mendapat 1/6 dan sisa bila keturunannya perempuan saja. Ia mendapat seluruh sisa bila tidak ada far'u warits.
 - Ibu mendapat 1/6 bila ada far'u warits atau dua saudara, dan 1/3 bila tidak ada keduanya. Pada 'umariyyatain ibu mendapat 1/3 sisa, dan rinciannya ada pada [[>9-1-umariyyatain]].
-- Kakek mengikuti ayah pada tiga keadaan bagian, tetapi tidak identik: ia tidak menggugurkan nenek dari pihak ayah, dan ibu mendapat 1/3 penuh ketika yang hadir kakek.
+- Kakek mengikuti ayah pada tiga keadaan bagian, tetapi tidak identik. Ia tidak menggugurkan nenek dari pihak ayah, dan ibu mendapat 1/3 penuh ketika yang hadir kakek.
 - Nenek mendapat 1/6 yang dibagi rata. Ibu menggugurkan semua nenek, ayah menggugurkan nenek dari pihaknya saja, dan nenek dekat dari pihak ibu menggugurkan nenek jauh dari pihak ayah, tetapi tidak sebaliknya.
 
 Bagian orang tua dan kakek-nenek sudah dapat ditentukan. Pertanyaan berikutnya menyangkut keturunan, yaitu bagian anak perempuan dan cucu perempuan, termasuk saat keduanya bertemu. Itulah yang dibahas pada [[>3-3-anak-cucu-saudari]].

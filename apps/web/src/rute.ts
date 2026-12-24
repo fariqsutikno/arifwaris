@@ -7,8 +7,8 @@
 // Segmen ekstra pada `/langkah/3/<n>` (URL lama dari alur Babak) diabaikan.
 
 import { JUMLAH_MODUL } from '@waris/content';
-import { aminDinyalakan, useAminDinyalakan } from './amin/saklar';
-import { useEffect, useState } from 'react';
+import { startTransition, useEffect, useState } from 'react';
+import { semuaLayarSiap } from './layar/malas';
 
 export type Rute =
   | { halaman: 'beranda' }
@@ -23,9 +23,11 @@ export type Rute =
   | { halaman: 'riwayat' }
   | { halaman: 'peringkat' }
   | { halaman: 'profil' }
+  | { halaman: 'pengaturan' }
   /** Profil orang lain, dibuka lewat `/@nama` (dipindah ke `#/@nama`). */
   | { halaman: 'profil-publik'; nama: string }
   | { halaman: 'amin' }
+  | { halaman: 'tentang' }
   | { halaman: 'privasi' }
   | { halaman: 'syarat' }
   | { halaman: 'dibagikan'; slug: string }
@@ -75,7 +77,9 @@ export function bacaRute(hash: string): Rute {
   }
   if (halaman?.startsWith('@') && halaman.length > 1) return { halaman: 'profil-publik', nama: halaman.slice(1) };
   if (halaman === 'k' && parameter) return { halaman: 'dibagikan', slug: parameter };
-  if (halaman === 'riwayat' || halaman === 'peringkat' || halaman === 'profil' || (halaman === 'amin' && aminDinyalakan()) || halaman === 'privasi' || halaman === 'syarat') return { halaman };
+  if (halaman === 'riwayat' || halaman === 'peringkat' || halaman === 'profil' || halaman === 'pengaturan' || halaman === 'amin' || halaman === 'tentang' || halaman === 'privasi' || halaman === 'syarat') return { halaman };
+  // Alamat halaman Cakupan lama (saran reviewer D-02): isinya kini bagian dari Tentang.
+  if (halaman === 'cakupan') return { halaman: 'tentang' };
   if (halaman === 'faq') return parameter ? { halaman, id: parameter } : { halaman };
   if (halaman === 'tanya-jawab') return parameter ? { halaman, slug: parameter } : { halaman };
   if (halaman === 'glosarium') return parameter ? { halaman, id: parameter } : { halaman };
@@ -111,12 +115,15 @@ export const tautanSoal = (kode: string) => `#/latihan/soal/${encodeURIComponent
 export const tautanRiwayat = () => '#/riwayat';
 export const tautanPeringkat = () => '#/peringkat';
 export const tautanProfil = () => '#/profil';
+export const tautanPengaturan = () => '#/pengaturan';
 /** Alamat `/@nama` hanya pintu masuk (rewrite ke index.html); aplikasi membaca hash, jadi dipindahkan sebelum render. */
 export function alihkanAlamatProfil(lokasi: { pathname: string }, riwayat: { replaceState: (data: null, judul: string, alamat: string) => void }): void {
   const cocok = /^\/@([^/]+)\/?$/.exec(lokasi.pathname);
   if (cocok) riwayat.replaceState(null, '', `/#/@${cocok[1]}`);
 }
+/** Percakapan lama: tetap terbuka saat AMIN dimatikan, supaya pemiliknya bisa membaca dan menghapusnya. */
 export const tautanAmin = () => '#/amin';
+export const tautanTentang = () => '#/tentang';
 export const tautanPrivasi = () => '#/privasi';
 export const tautanSyarat = () => '#/syarat';
 export const tautanFaq = (id?: string) => `#/faq${id ? `/${encodeURIComponent(id)}` : ''}`;
@@ -141,6 +148,7 @@ export function tautanInduk(rute: Rute): string {
     case 'materi': case 'faq': case 'glosarium': return tautanBelajar();
     case 'tanya-jawab': return rute.slug ? tautanTanyaJawab() : tautanBelajar();
     case 'riwayat': return TAUTAN_KALKULATOR;
+    case 'pengaturan': return tautanProfil();
     case 'rujukan': return rute.kode || rute.kitab !== undefined ? tautanRujukan(rute.kitab !== undefined ? 'kitab' : undefined) : tautanBelajar();
     case 'latihan': return rute.layar === 'utama' ? tautanBelajar() : tautanLatihan();
     default: return TAUTAN_BERANDA;
@@ -149,12 +157,14 @@ export function tautanInduk(rute: Rute): string {
 
 export function useRute(): Rute {
   const [rute, setRute] = useState(() => bacaRute(window.location.hash));
-  // Rute #/amin bergantung pada saklar yang dimuat belakangan: baca ulang rute saat saklar berubah.
-  const aminHidup = useAminDinyalakan();
-  useEffect(() => { setRute(bacaRute(window.location.hash)); }, [aminHidup]);
   useEffect(() => {
     // Pindah halaman mulai dari atas, seperti tautan biasa; Glosarium menggulir sendiri ke istilah yang dituju.
-    const saatBerubah = () => { window.scrollTo(0, 0); setRute(bacaRute(window.location.hash)); };
+    const saatBerubah = () => {
+      window.scrollTo(0, 0);
+      const pindah = () => setRute(bacaRute(window.location.hash));
+      // Berkas layar tujuan mungkin belum selesai dimuat: transisi menahan layar lama, bukan menampilkan layar kosong.
+      if (semuaLayarSiap()) pindah(); else startTransition(pindah);
+    };
     window.addEventListener('hashchange', saatBerubah);
     return () => window.removeEventListener('hashchange', saatBerubah);
   }, []);

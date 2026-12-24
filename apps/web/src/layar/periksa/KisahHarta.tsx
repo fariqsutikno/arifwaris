@@ -3,7 +3,7 @@
 // bisa dikontrol dari luar (Ubah dipandu membukanya); tanpa prop, komponen mengurusnya sendiri.
 
 import { useEffect, useState } from 'react';
-import type { IdOrang } from '@waris/engine';
+import type { IdOrang, KeadaanGharqa } from '@waris/engine';
 import type { Kasus, Peristiwa, TanggalKira } from '../../kasus';
 import type { Aksi } from '../../keadaan';
 import { namaSingkat } from '../../keadaanOrang';
@@ -37,12 +37,12 @@ export function KisahHarta({ kasus, ubah, kirim, babakDisunting, saatSunting, pe
   return (
     <section className="kartu tumpuk" aria-labelledby="judul-kisah">
       <h2 id="judul-kisah" className="judul-bagian-kecil">{t('hitung.periksa.kisah_judul', { nama: pemilik })}</h2>
-      <div className="linimasa">
+      <div className="linimasa" role="list">
         {kematianSebelum(kasus).map(id => (
           <div key={id} className="jeda sebelum"><div><small>{labelSebelum(tahunWafat(id), pemilik)}</small>{t('hitung.periksa.sebelum_pemilik', { nama: nama(id) })}</div></div>
         ))}
         {babak.map((satu, indeks) => (
-          <div key={satu.idMayit} className="langkah-kisah">
+          <div key={satu.idMayit} className="langkah-kisah" role="listitem">
             {indeks > 0 && <Jeda kata={kataJeda(jedaTahun(babak[indeks - 1]!.tahun, satu.tahun))} harta={harta} />}
             <BabakKisah kasus={kasus} babak={satu} ubah={ubah} kirim={kirim} terbuka={disunting === satu.idMayit}
               saatBuka={() => sunting(satu.idMayit)} saatTutup={() => sunting(null)} />
@@ -83,11 +83,18 @@ function kalimatCatatan(kasus: Kasus, jenis: string, orang: IdOrang[]): string {
   const daftar = orang.map(id => namaSingkat(kasus, id)).join(', ');
   const nama = daftar;
   switch (jenis) {
-    case 'bersamaan': return t('hitung.cerita.bersamaan', { daftar });
+    case 'bersamaan': return kalimatBersamaan(kasus.gharqa?.keadaan, daftar);
     case 'hilang': return t('hitung.cerita.hilang', { nama });
     case 'janin': return t('hitung.penutup.status_dalam_kandungan');
     default: return t('hitung.cerita.sesudah_dibagi', { nama });
   }
+}
+
+// Keadaan 13d.2 menentukan apa yang diketahui pengguna tentang urutan wafat; kalimat Periksa menyebutnya apa adanya.
+function kalimatBersamaan(keadaan: KeadaanGharqa | undefined, daftar: string): string {
+  if (keadaan === 'terlupakan') return t('hitung.cerita.bersamaan_terlupa', { daftar });
+  if (keadaan === 'berurutanTakDiketahui' || keadaan === 'tidakDiketahui') return t('hitung.cerita.bersamaan_tak_diketahui', { daftar });
+  return t('hitung.cerita.bersamaan', { daftar });
 }
 
 function kalimatPeristiwa(kasus: Kasus, peristiwa: Peristiwa): string {

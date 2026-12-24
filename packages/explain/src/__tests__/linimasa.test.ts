@@ -19,8 +19,29 @@ describe('susunLinimasa', () => {
     expect(linimasa.tahap.map(tahap => tahap.id)).toEqual(['ahliWaris', 'bagian', 'ashl', 'penyesuaian', 'tashih', 'hasil']);
     const kotak = (id: string) => linimasa.tahap.find(tahap => tahap.id === id)!.langkah[0]!.visual;
     expect(kotak('ashl')).toMatchObject({ jenis: 'kotak', jumlah: 8n, potong: 1n });
-    expect(kotak('tashih')).toMatchObject({ jenis: 'kotak', jumlah: 8n, potong: 3n });
+    // HSL-182: kotak masih utuh di langkah pembuka tashih; potongan baru muncul di langkah "dipotong".
+    expect(kotak('tashih')).toMatchObject({ jenis: 'kotak', jumlah: 8n, potong: 1n });
+    const sesudah = linimasa.tahap.find(tahap => tahap.id === 'tashih')!.langkah.find((langkah, urut) => urut > 0 && langkah.visual?.jenis === 'kotak')!.visual;
+    expect(sesudah).toMatchObject({ jenis: 'kotak', jumlah: 8n, potong: 3n });
     expect(linimasa.tabel[0]!.map(kolom => kolom.kolom)).toEqual(['bagian', 'ashl', 'tashih', 'nominal']);
+  });
+
+  it('C16-01: istilah saham diperkenalkan sekali, di langkah pertama tahap ashl (HSL-102)', () => {
+    const { linimasa } = linimasaDari(case01.input);
+    const kalimat = (langkah: { narasi: { daftarPotongan: Array<{ teks: string }> } }) => langkah.narasi.daftarPotongan.map(potongan => potongan.teks).join('');
+    const ashl = linimasa.tahap.find(tahap => tahap.id === 'ashl')!;
+    expect(kalimat(ashl.langkah[0]!)).toContain('disebut saham');
+    expect(ashl.langkah.slice(1).some(langkah => kalimat(langkah).includes('disebut saham'))).toBe(false);
+  });
+
+  it("C16-05 ('aul): bingkai 6 bertahan sampai langkah potong ulang, lalu kotak jadi 7 tanpa bingkai (HSL-108)", () => {
+    const { linimasa } = linimasaDari(case05.input);
+    const visual = linimasa.tahap.find(tahap => tahap.id === 'penyesuaian')!.langkah.map(langkah => langkah.visual);
+    expect(visual[0]).toMatchObject({ jenis: 'kotak', bingkai: 6n });
+    const berganti = visual.findIndex((satu, urut) => urut > 0 && satu?.jenis === 'kotak');
+    expect(berganti).toBeGreaterThan(0);
+    expect(visual[berganti]).toMatchObject({ jenis: 'kotak', jumlah: 7n });
+    expect((visual[berganti] as { bingkai?: bigint }).bingkai).toBeUndefined();
   });
 
   it('C16-02: tanpa tashih, tidak ada tahap tashih dan kolomnya', () => {
@@ -93,5 +114,62 @@ describe('kotakWakil', () => {
     expect(kotakWakil(24n)).toEqual({ jumlah: 24n, potong: 1n });
     expect(kotakWakil(72n)).toEqual({ jumlah: 24n, potong: 3n });
     expect(kotakWakil(288n)).toEqual({ jumlah: 24n, potong: 12n });
+  });
+});
+
+describe('arti istilah di papan (HSL-047)', () => {
+  it('klausa "artinya" muncul sekali per istilah dan hanya di papan khusus', () => {
+    const papan = BAB16_FIXTURES.flatMap(kasus => {
+      const hasil = hitung(kasus.input);
+      if (hasil.status !== 'OK') return [];
+      const semua = susunLinimasa(hasil, kasus.input.graf, { kamus: kamusSnapshot }).tahap.flatMap(tahap => tahap.langkah.map(langkah => langkah.papan.daftarPotongan.map(potongan => potongan.teks).join('')));
+      const dengan = semua.filter(teks => teks.includes('(artinya'));
+      expect(dengan.length).toBeLessThanOrEqual(9);
+      return dengan;
+    });
+    expect(papan.length).toBeGreaterThan(0);
+  });
+});
+
+describe('satu istilah baru per langkah (HSL-105)', () => {
+  it('tak ada papan dengan dua klausa "artinya"; tashih dan tawafuq ikut diberi arti', () => {
+    const teksPapan = BAB16_FIXTURES.flatMap(kasus => {
+      const hasil = hitung(kasus.input);
+      if (hasil.status !== 'OK') return [];
+      return susunLinimasa(hasil, kasus.input.graf, { kamus: kamusSnapshot }).tahap.flatMap(tahap => tahap.langkah.map(langkah => langkah.papan.daftarPotongan.map(potongan => potongan.teks).join('')));
+    });
+    expect(teksPapan.filter(teks => teks.split('(artinya').length > 2)).toEqual([]);
+    for (const arti of ['memperbesar angka pembagi', 'sama-sama bisa dibagi angka lain']) {
+      expect(teksPapan.some(teks => teks.includes(arti)), arti).toBe(true);
+    }
+  });
+});
+
+describe('pohon bertahap di tahap ahli waris (H2-008)', () => {
+  it('terhalang baru ditandai sesudah baris "menghalangi"; tahap berakhir dengan sorot akhir', () => {
+    let diperiksa = 0;
+    for (const kasus of BAB16_FIXTURES) {
+      const hasil = hitung(kasus.input);
+      if (hasil.status !== 'OK' || !Object.values(hasil.statusOrang).some(status => status.jenis === 'mahjub')) continue;
+      const tahap = susunLinimasa(hasil, kasus.input.graf, { kamus: kamusSnapshot }).tahap.find(satu => satu.id === 'ahliWaris');
+      const pohon = tahap?.langkah.flatMap(langkah => (langkah.visual?.jenis === 'pohon' ? [Object.values(langkah.visual.sorot)] : [])) ?? [];
+      if (!pohon.length) continue;
+      expect(pohon[0]).not.toContain('mahjub');
+      expect(pohon.at(-1)).toContain('mahjub');
+      diperiksa++;
+    }
+    expect(diperiksa).toBeGreaterThan(0);
+  });
+});
+
+
+describe('pembukaan mazhab (HSL-157)', () => {
+  it('non-Syafi\'i: langkah pertama film menyebut mazhab; Syafi\'i tidak', () => {
+    const pembuka = (ruleset: 'syafii' | 'hanafi') => {
+      const { linimasa } = linimasaDari({ ...case01.input, ruleset });
+      return JSON.stringify(linimasa.tahap[0]!.langkah[0]!.papan);
+    };
+    expect(pembuka('hanafi')).toContain('mazhab');
+    expect(pembuka('syafii')).not.toContain('Perhitungan ini menurut mazhab');
   });
 });

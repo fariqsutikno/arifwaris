@@ -7,6 +7,7 @@ import type { DiksiTerbit, RingkasanRevisiDiksi } from '@waris/data';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { useNamaTim } from '../hooks/useNamaTim';
+import { tanya } from '../konfirmasi';
 import { pesanGalat } from '../pesanGalat';
 import { usePortal } from '../repo';
 import { waktuRelatif } from '../ringkas';
@@ -54,7 +55,7 @@ function BarisRiwayatDiksi({ revisi, sedangTayang, bolehTayangkanLagi, saatBerub
   const [galat, setGalat] = useState<string | null>(null);
 
   async function tayangkanLagi() {
-    if (!window.confirm('Tayangkan lagi teks ini? Teks yang sekarang tayang di aplikasi akan digantikan.')) return;
+    if (!await tanya({ judul: 'Tayangkan lagi teks ini?', isi: 'Teks yang sekarang tayang di aplikasi akan digantikan.', labelLanjut: 'Tayangkan lagi' })) return;
     setGalat(null);
     try {
       await repo.diksi.terbitkanUlang(revisi.id);

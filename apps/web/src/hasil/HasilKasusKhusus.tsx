@@ -5,6 +5,7 @@ import type { HasilGharqa, HasilTaqdir, Pertanyaan } from '@waris/engine';
 import type { Kasus } from '../kasus';
 import type { Aksi } from '../keadaan';
 import { namaSingkat } from '../keadaanOrang';
+import { aksiUbahData, teksPertanyaan, teksTidakDidukung } from './teksAlasan';
 import { Tombol } from '../ui/komponen';
 import { t } from '../terjemah';
 
@@ -12,12 +13,12 @@ type HasilBelumSelesai = Extract<HasilTaqdir | HasilGharqa, { status: 'PERLU_INP
 interface Props { kasus: Kasus; hasil: HasilBelumSelesai; kirim: (aksi: Aksi) => void }
 
 export function PesanKasusKhusus({ kasus, hasil, kirim }: Props) {
-  const ubahData = <Tombol varian="secondary" onClick={() => kirim({ jenis: 'KE_LANGKAH', langkah: 3 })}>{t('hitung.ubah_data')}</Tombol>;
+  const ubahData = <Tombol varian="secondary" onClick={() => kirim(aksiUbahData(kasus, hasil.status === 'PERLU_INPUT' ? hasil.pertanyaan : undefined))}>{t('hitung.ubah_data')}</Tombol>;
   return (
     <main className="halaman tumpuk">
       <div className="kartu kartu-peringatan tumpuk" role="alert">
         {hasil.status === 'PERLU_INPUT' ? <PerluInput kasus={kasus} pertanyaan={hasil.pertanyaan} kirim={kirim} />
-          : <><h1 className="judul-langkah">{t('hitung.kasus_ini_belum_bisa_dihitung_di')}</h1><p>{hasil.alasan}</p></>}
+          : <><h1 className="judul-langkah">{t('hitung.kasus_ini_belum_bisa_dihitung_di')}</h1><p>{teksTidakDidukung(hasil, kasus.madzhab ?? 'syafii')}</p></>}
       </div>
       {ubahData}
     </main>
@@ -37,12 +38,12 @@ function PerluInput({ kasus, pertanyaan, kirim }: { kasus: Kasus; pertanyaan: Pe
             {pertanyaan.map(p => (
               <li key={p.idOrang} className="baris-kerabat">
                 <b>{namaSingkat(kasus, p.idOrang!)}</b>
-                <button type="button" className="tautan" onClick={() => kirim({ jenis: 'KE_LANGKAH', langkah: 3 })}>{t('hasil.titipan.pastikan')}</button>
+                <button type="button" className="tautan" onClick={() => kirim(aksiUbahData(kasus, [p]))}>{t('hasil.titipan.pastikan')}</button>
               </li>
             ))}
           </ul>
         </>
-      ) : <ul>{pertanyaan.map((p, indeks) => <li key={indeks}>{p.alasan}</li>)}</ul>}
+      ) : <ul>{pertanyaan.map((p, indeks) => <li key={indeks}>{teksPertanyaan(kasus, p)}</li>)}</ul>}
     </>
   );
 }

@@ -4,7 +4,7 @@ modul: 9
 urutan: 1
 judul: Al-'Umariyyatain
 tujuan: Setelah pelajaran ini kamu bisa menentukan bagian ibu pada dua susunan umariyyatain dan membedakannya dari susunan dengan kakek.
-durasi: 10
+durasi: 7
 tahap: bagian
 prasyarat: 8-3-satu-kasus-utuh
 singgung: 9-2-musyarrakah
@@ -26,7 +26,7 @@ Al-'Umariyyatain | ibu dan sepertiga yang perlu diperjelas -> #1
 
 ## Sepertiga yang perlu diperjelas
 
-Seorang perempuan wafat meninggalkan suami, ayah, dan ibu saja. Suami mendapat 1/2. Jika ibu langsung diberi 1/3 seluruh harta, ayah hanya memperoleh 1/6. Namun, menurut keputusan 'Umar yang diikuti madzhab Syafi'i dan jumhur, ibu mendapat 1/3 dari **sisa sesudah suami**, sehingga ayah mendapat dua kali bagian ibu.
+Seorang perempuan wafat meninggalkan suami, ayah, dan ibu saja. Suami mendapat 1/2. Jika ibu langsung diberi 1/3 seluruh harta, ayah hanya memperoleh 1/6. Namun, menurut keputusan 'Umar yang diikuti mazhab Syafi'i dan jumhur, ibu mendapat 1/3 dari **sisa sesudah suami**, sehingga ayah mendapat dua kali bagian ibu.
 
 ```kasus
 judul: Studi kasus
@@ -39,7 +39,7 @@ harapan: SUAMI 3, AYAH 2, IBU 1; ashl 6
 
 ```tebak
 tanya: Suami mengambil 1/2. Jika kamu ibu, "sepertiga" itu sepertiga dari apa: seluruh harta atau sisa sesudah suami? Tebak dulu, lalu cocokkan dengan ayat.
-jawab: Menurut 'Umar dan madzhab Syafi'i, sepertiga dari sisa sesudah suami, jadi ibu 1/6 dari seluruh harta. Ayat memakai kata "sepertiga"; dasar hitungnya diputuskan dalam putusan 'Umar.
+jawab: Menurut 'Umar dan mazhab Syafi'i, sepertiga dari sisa sesudah suami, jadi ibu 1/6 dari seluruh harta. Ayat memakai kata "sepertiga"; dasar hitungnya diputuskan dalam putusan 'Umar.
 ```
 
 ```ayat
@@ -119,6 +119,7 @@ tanya: Istri, ayah, ibu. Berapa bagian ayah dari seluruh harta?
 - 1/3 | Belum. Itu bagian ayah bila pasangannya suami ([[#2]]).
 * 1/2 | Benar. Istri 1/4, ibu sepertiga sisa = 1/4, ayah sisanya 1/2.
 - 1/4 | Belum. Itu bagian istri dan ibu ([[#2]]).
+- 5/12 | Belum. Itu bila ibu mendapat 1/3 penuh; pada 'umariyyatain ibu sepertiga sisa, sehingga ayah 1/2.
 pembahasan: Setelah istri 1/4 dan ibu 1/4, sisa seluruhnya milik ayah, yaitu 1/2.
 rujukan: R07-1
 ```
@@ -163,8 +164,9 @@ kode: K-9.1-1
 tingkat: menengah
 tanya: Suami, ayah, dan ibu saja. Berapa bagian ibu dari seluruh harta?
 * 1/6 | Tepat. Sepertiga dari sisa setengah adalah seperenam.
-- 1/3 | Belum tepat. Pada umariyyatain ibu mendapat sepertiga sisa ([[#2]]).
 - 1/4 | Belum tepat. Itu bagian ibu pada susunan dengan istri ([[#2]]).
+- 1/3 | Belum tepat. Pada umariyyatain ibu mendapat sepertiga sisa ([[#2]]).
+- 1/2 | Belum tepat. 1/2 adalah bagian suami; ibu mendapat sepertiga dari sisa setengah.
 pembahasan: Bagian pasangan diambil dahulu, kemudian ibu mendapat sepertiga sisa.
 rujukan: R07-1
 ```
@@ -173,9 +175,10 @@ rujukan: R07-1
 kode: K-9.1-2
 tingkat: menengah
 tanya: Suami, ibu, dan kakek. Apakah ibu tetap mendapat sepertiga sisa?
-* Tidak, ibu mendapat 1/3 penuh | Tepat. Kaidah umariyyatain tidak diperluas kepada kakek.
-- Ya, kakek selalu sama dengan ayah | Belum tepat. Ada batas khusus pada bagian ibu ([[#3]]).
 - Ibu gugur oleh kakek | Belum tepat. Kakek tidak menggugurkan ibu ([[#3]]).
+- Ya, kakek selalu sama dengan ayah | Belum tepat. Ada batas khusus pada bagian ibu ([[#3]]).
+- Tidak, ibu mendapat 1/6 karena ada kakek | Belum tepat. Kakek tidak menurunkan ibu ke 1/6; yang menurunkan ialah keturunan atau dua saudara.
+* Tidak, ibu mendapat 1/3 penuh | Tepat. Kaidah umariyyatain tidak diperluas kepada kakek.
 pembahasan: Susunan dengan kakek harus dibedakan dari pasangan, ayah, dan ibu.
 rujukan: R07-1
 ```
@@ -184,9 +187,10 @@ rujukan: R07-1
 kode: K-9.1-4
 tingkat: sulit
 tanya: Temanmu berkata, "Pada susunan suami, ibu, dan kakek, ibu pasti sepertiga sisa juga, karena kakek sama seperti ayah." Bagaimana kamu menilainya?
-- Benar, kakek selalu sama dengan ayah | Belum tepat. Ada batas khusus pada bagian ibu ([[#3]]).
 * Keliru: kaidah sepertiga sisa hanya untuk pasangan, ayah, dan ibu; dengan kakek ibu mendapat 1/3 penuh | Tepat. Susunan menentukan dasar bagian ibu ([[#3]]).
 - Keliru: ibu gugur oleh kakek | Belum tepat. Kakek tidak menggugurkan ibu ([[#3]]).
+- Benar, kakek selalu sama dengan ayah | Belum tepat. Ada batas khusus pada bagian ibu ([[#3]]).
+- Keliru: dengan kakek ibu mendapat 1/6 | Belum tepat. Kakek tidak menurunkan ibu; ibu mendapat 1/3 penuh.
 pembahasan: Dengan kakek ibu mendapat 1/3 seluruh harta (2 dari 6), suami 3, kakek 1.
 rujukan: R07-1
 ```

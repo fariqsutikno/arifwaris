@@ -36,7 +36,7 @@ export function Beranda() {
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="text-2xl font-bold">Assalamu'alaikum, {sesi.email.split('@')[0]}</h1>
+        <h1 className="text-2xl font-bold">Assalamu'alaikum, {sesi.nama?.trim() || sesi.email.split('@')[0]}</h1>
         <p className="text-muted-foreground">{LABEL_PERAN[peran]}</p>
       </div>
       {galat ? <PesanGalat pesan={galat} onCobaLagi={() => setMuatUlang(n => n + 1)} /> : null}
@@ -50,7 +50,7 @@ export function PesanGalat({ pesan, onCobaLagi }: { pesan: string; onCobaLagi: (
   return (
     <Alert variant="destructive" role="alert">
       <AlertDescription className="flex items-center justify-between gap-3">
-        {pesan}<Button variant="outline" size="sm" onClick={onCobaLagi}>Coba lagi</Button>
+        {pesan}<Button variant="link" size="sm" onClick={onCobaLagi}>Coba lagi</Button>
       </AlertDescription>
     </Alert>
   );
@@ -72,10 +72,10 @@ function IsiBeranda({ ringkasan, peran }: { ringkasan: RingkasanBeranda; peran: 
     <>
       <section aria-label="Ringkasan" className="grid grid-cols-2 gap-3 md:grid-cols-4">
         <KartuAngka label="Draf saya" angka={ringkasan.drafSaya} />
-        <KartuAngka label="Menunggu review" angka={ringkasan.menungguReview} />
+        <KartuAngka label="Menunggu review (semua)" angka={ringkasan.menungguReview} />
         <KartuAngka label="Dikembalikan ke saya" angka={ringkasan.dikembalikanKeSaya} peringatan={ringkasan.dikembalikanKeSaya > 0}
           href={menulis ? tulisRute({ layar: 'ajuan' }) : undefined} />
-        <KartuAngka label="Terbit" angka={ringkasan.terbit} />
+        <KartuAngka label="Terbit (semua)" angka={ringkasan.terbit} />
       </section>
       <div className="grid gap-4 md:grid-cols-[3fr_2fr]">
         <div className="grid gap-4">
@@ -133,7 +133,7 @@ function BarisBeranda({ entri, sekarang }: { entri: RingkasanEntri; sekarang: Da
   return (
     <li className="flex items-center gap-3 py-2">
       <span className="min-w-0 flex-1">
-        <a className="font-semibold hover:underline" href={tulisRute({ layar: 'entri', entriId: entri.entriId })}>{judulEntri(entri)}</a>
+        <a className="font-semibold hover:underline" href={tulisRute({ layar: 'entri', entriId: entri.entriId, slug: entri.slug })}>{judulEntri(entri)}</a>
         <span className="block text-sm text-muted-foreground">{LABEL_ISI[entri.jenis]}</span>
         {catatan ? <span className="block text-sm text-muted-foreground">{catatan}</span> : null}
       </span>

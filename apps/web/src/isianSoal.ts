@@ -5,6 +5,8 @@ import type { IsianTabel, KeputusanGharqa } from '@waris/latihan';
 import { bacaMentah, simpanMentah } from './penyimpanan';
 
 const KUNCI_ISIAN_SOAL = 'arif-waris:isian-soal';
+/** Isian soal yang lama tak disentuh dibuang supaya penyimpanan perangkat tidak membengkak (keputusan pemilik 2026-12-23). */
+export const BATAS_SOAL_BERISIAN = 200;
 
 export interface IsianSoal {
   isian: IsianTabel;
@@ -70,7 +72,24 @@ export function hapusSemuaIsianSoal(): void { simpanMentah(KUNCI_ISIAN_SOAL, '{}
 
 function tulis(kode: string, isi: IsianSoal | null): void {
   const { [kode]: _lama, ...sisa } = bacaSemuaIsianSoal();
-  simpanMentah(KUNCI_ISIAN_SOAL, JSON.stringify(isi ? { ...sisa, [kode]: isi } : sisa));
+  simpanMentah(KUNCI_ISIAN_SOAL, JSON.stringify(isi ? sisakanTerbaru({ ...sisa, [kode]: isi }) : sisa));
+}
+
+/** Tabel tiap harta gharqa (`kode:mayit`) dihitung dan dibuang bersama soalnya. */
+const kodeInduk = (kode: string): string => kode.split(':')[0]!;
+
+/** Entri tanpa isian (diubahPada 0, hanya nomor percobaan) tidak dihitung dan tidak dibuang: jangkarnya harus bertahan. */
+function sisakanTerbaru(semua: Record<string, IsianSoal>): Record<string, IsianSoal> {
+  const terakhirDiubah = new Map<string, number>();
+  for (const [kode, { diubahPada }] of Object.entries(semua)) {
+    if (diubahPada > 0) terakhirDiubah.set(kodeInduk(kode), Math.max(diubahPada, terakhirDiubah.get(kodeInduk(kode)) ?? 0));
+  }
+  if (terakhirDiubah.size <= BATAS_SOAL_BERISIAN) return semua;
+  const dibuang = new Set([...terakhirDiubah].sort((a, b) => b[1] - a[1]).slice(BATAS_SOAL_BERISIAN).map(([kode]) => kode));
+  return Object.fromEntries(Object.entries(semua).flatMap(([kode, isi]): [string, IsianSoal][] => {
+    if (!dibuang.has(kodeInduk(kode))) return [[kode, isi]];
+    return isi.percobaan ? [[kode, { isian: { kepala: {}, sel: {} }, diubahPada: 0, jumlahKotak: 0, percobaan: isi.percobaan }]] : [];
+  }));
 }
 
 /** Kotak yang sudah terisi (teks tak kosong), di kepala kolom, sel, maupun baris pengali. */

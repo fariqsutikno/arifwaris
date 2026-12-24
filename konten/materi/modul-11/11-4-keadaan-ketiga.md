@@ -4,7 +4,7 @@ modul: 11
 urutan: 4
 judul: Keadaan ketiga dan metode jami'ah
 tujuan: Setelah pelajaran ini kamu bisa menggabungkan dua masalah dan menjumlahkan hak orang yang menerima dari keduanya.
-durasi: 10
+durasi: 7
 tahap: lanjutan
 prasyarat: 11-3-keadaan-kedua
 singgung: 11-5-ikhtishar-dan-batas
@@ -49,9 +49,9 @@ Keadaan ketiga | cara umum untuk semua keadaan -> #2
     Tabayun
 ```
 
-Keadaan ketiga mencakup seluruh sisa ahli waris pertama dengan nisbah berbeda, sebagian saja dari ahli waris pertama, ahli waris lama ditambah orang baru, serta adanya mayit ketiga yang tidak mewarisi mayit pertama. Satu mayit kedua dengan penerima yang sepenuhnya baru juga dikerjakan dengan cara gabungan dua masalah ini.
+Keadaan ketiga mencakup seluruh sisa ahli waris pertama dengan nisbah berbeda. Termasuk juga bila sebagian saja dari ahli waris pertama, atau ahli waris lama ditambah orang baru. Begitu pula bila ada mayit ketiga yang tidak mewarisi mayit pertama. Satu mayit kedua dengan penerima yang sepenuhnya baru juga dikerjakan dengan cara gabungan dua masalah ini.
 
-Pada contoh pembuka, ibu dan saudara laki-laki adalah seluruh sisa penerima pertama, tetapi nisbahnya berbeda: di masalah pertama 3 : 14, sedangkan di masalah kedua 1 : 2. Karena itu, jangan membagi langsung kepada keduanya memakai bagian masalah pertama tanpa anak perempuan.
+Pada contoh pembuka, ibu dan saudara laki-laki adalah seluruh sisa penerima pertama. Namun nisbahnya berbeda: di masalah pertama 3 : 14, sedangkan di masalah kedua 1 : 2. Karena itu, jangan membagi langsung kepada keduanya memakai bagian masalah pertama tanpa anak perempuan.
 
 ```dasar
 Metode umum keadaan ketiga dapat dipakai untuk seluruh keadaan munasakhat. Keadaan pertama dan kedua hanya mempunyai cara peringkasan khusus.
@@ -134,8 +134,9 @@ kode: K-11.4-1
 tingkat: menengah
 tanya: Saham mayit kedua 3 dan penyebut masalah kedua 3. Cabang apa yang dipakai?
 * Inqisam, dengan tamatsul sebagai kasus khusus | Tepat. Saham habis dibagi penyebut.
-- Selalu tabayun | Belum tepat. Kedua angka mempunyai faktor bersama ([[#3]]).
 - Tadakhul sebagai cabang keempat | Belum tepat. Metode ini hanya mempunyai tiga cabang ([[#3]]).
+- Selalu tabayun | Belum tepat. Kedua angka mempunyai faktor bersama ([[#3]]).
+- Tawafuq | Belum tepat. Saham 3 habis dibagi penyebut 3, jadi tidak perlu wafq; ini inqisam.
 pembahasan: Perbandingan berarah: saham yang diteruskan harus cukup dibagi oleh masalah kedua.
 rujukan: R12-2
 ```
@@ -145,8 +146,9 @@ kode: K-11.4-2
 tingkat: menengah
 tanya: Istri memperoleh 9 saham dari masalah pertama dan 7 sebagai ibu dari masalah kedua. Berapa hak akhirnya?
 * 16 saham | Tepat. Dua jalur hak orang yang sama dijumlahkan.
-- Hanya 9 | Belum tepat. Hak dari masalah kedua belum ditambahkan ([[#4]]).
 - Dibuat dua orang terpisah | Belum tepat. Hubungan berubah, tetapi orangnya sama ([[#4]]).
+- Hanya 9 | Belum tepat. Hak dari masalah kedua belum ditambahkan ([[#4]]).
+- 7 saham | Belum tepat. Itu hanya hak dari masalah kedua; hak 9 dari masalah pertama ikut dijumlahkan.
 pembahasan: Identitas penerima tetap dipertahankan ketika hubungan terhadap mayit berubah.
 rujukan: R12-4
 ```
@@ -155,9 +157,10 @@ rujukan: R12-4
 kode: K-11.4-3
 tingkat: menengah
 tanya: Saham mayit kedua 8 dan penyebut masalah kedua 6. Cabang apa yang dipakai?
-* Tawafuq: FPB 2, wafq penyebut 3 dan wafq saham 4 | Tepat. Kedua angka mempunyai faktor bersama.
 - Tabayun karena 8 tidak habis dibagi 6 | Belum tepat. Tidak habis dibagi belum berarti tidak ada faktor bersama ([[#3]]).
 - Inqisam | Belum tepat. 8 tidak habis dibagi 6 ([[#3]]).
+- Tawafuq: FPB 2, wafq penyebut 4 dan wafq saham 3 | Belum tepat. Cabangnya benar, tetapi wafq tertukar: 6 ÷ 2 = 3 dan 8 ÷ 2 = 4.
+* Tawafuq: FPB 2, wafq penyebut 3 dan wafq saham 4 | Tepat. Kedua angka mempunyai faktor bersama.
 pembahasan: Bila ada FPB lebih dari 1 dan saham tidak habis dibagi, dipakai wafq.
 rujukan: R12-2
 ```
@@ -167,8 +170,9 @@ kode: K-11.4-4
 tingkat: sulit
 tanya: Saham mayit kedua 3 dan penyebut masalah kedua 6. Temanmu berkata, "6 habis dibagi 3, jadi ini inqisam." Bagaimana kamu menilainya?
 - Benar, 6 habis dibagi 3 | Belum tepat. Yang diperiksa ialah apakah saham habis dibagi penyebut ([[#3]]).
-* Keliru: 3 tidak habis dibagi 6, tetapi FPB-nya 3, jadi tawafuq | Tepat. Arah pembagiannya tidak boleh dibalik.
 - Keliru: ini tabayun | Belum tepat. Kedua angka mempunyai FPB 3 ([[#3]]).
+- Keliru: ini tadakhul, jadi ambil 6 | Belum tepat. Munasakhat memakai tiga cabang (inqisam, tawafuq, tabayun); di sini tawafuq.
+* Keliru: 3 tidak habis dibagi 6, tetapi FPB-nya 3, jadi tawafuq | Tepat. Arah pembagiannya tidak boleh dibalik.
 pembahasan: Jika penyebut kedua habis dibagi saham, itu belum berarti saham habis dibagi penyebut.
 rujukan: R12-2
 ```

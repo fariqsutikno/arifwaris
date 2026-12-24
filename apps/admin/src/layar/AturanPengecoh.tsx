@@ -10,6 +10,7 @@ import { Alert, AlertDescription } from '@/components/ui/alert';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
+import { tanya } from '../konfirmasi';
 import { pesanGalat } from '../pesanGalat';
 import { usePortal } from '../repo';
 import { IsiSoal } from './AntreanSoalKuis';
@@ -36,6 +37,11 @@ export function AturanPengecoh() {
   if (peran !== 'keilmuan' && peran !== 'admin') return <p>{t('soal_kuis.aturan.hanya_keilmuan')}</p>;
 
   async function ubah(aturan: KunciAturan, setuju: boolean) {
+    // Satu klik berlaku untuk semua soal bank yang memakai aturan ini, jadi dampaknya disebut dulu (ADM-020).
+    const nama = t(kunciDiksi(aturan, 'nama'));
+    if (!await tanya(setuju
+      ? { judul: `Setujui aturan "${nama}"?`, isi: 'Semua soal kuis yang memakai aturan ini (bisa ribuan) boleh tampil ke pelajar.', labelLanjut: 'Setujui' }
+      : { judul: `Cabut aturan "${nama}"?`, isi: 'Semua soal kuis yang memakai aturan ini (bisa ribuan) tidak lagi tampil ke pelajar.', labelLanjut: 'Cabut', bahaya: true })) return;
     setGalat(null);
     try {
       await (setuju ? repo.bank.setujui(aturan) : repo.bank.cabut(aturan));
@@ -71,7 +77,7 @@ function KartuAturan({ aturan, status, saatUbah }: { aturan: KunciAturan; status
         </div>
         {status === null ? null : <Badge variant={status ? 'secondary' : 'outline'}>{status ? t('soal_kuis.aturan.status_disetujui') : t('soal_kuis.aturan.status_belum')}</Badge>}
         {status === null ? null : status
-          ? <Button variant="outline" size="sm" onClick={() => saatUbah(false)}>{t('soal_kuis.aturan.cabut')}</Button>
+          ? <Button variant="link" size="sm" onClick={() => saatUbah(false)}>{t('soal_kuis.aturan.cabut')}</Button>
           : <Button size="sm" onClick={() => saatUbah(true)}>{t('soal_kuis.aturan.setujui')}</Button>}
       </CardHeader>
       <CardContent>

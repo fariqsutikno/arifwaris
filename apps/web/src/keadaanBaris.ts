@@ -5,8 +5,8 @@
 
 import type { IdOrang, KunciAhliWaris } from '@waris/engine';
 import type { Kasus, TanggalKira } from './kasus';
-import { alasanTidakDidukung, daftarAlmarhum, KHUNTSA_MUNGKIN, keadaanOrang, namaSingkat, terapkanKeadaan, type JawabanKeadaan } from './keadaanOrang';
-import { anggotaBagian, daftarBagian, kunciBagian, orangDiBaris, type Bagian, type JenisBagian } from './kelompok';
+import { alasanTidakDidukung, daftarAlmarhum, KHUNTSA_MUNGKIN, keadaanOrang, namaSingkat, nikahkan, terapkanKeadaan, type JawabanKeadaan } from './keadaanOrang';
+import { anggotaBagian, ayahHidupBagiIbu, daftarBagian, kunciBagian, orangDiBaris, type Bagian, type JenisBagian } from './kelompok';
 import { aturTahunWafat, waktuRelatif } from './silsilah';
 import { t } from './terjemah';
 
@@ -20,9 +20,14 @@ export type JawabanLanjutan =
 
 const PILIHAN_UMUM: PilihanKeadaan[] = ['hidup', 'wafat', 'belumTahu'];
 
-/** Hilang tanpa kabar dan cerai tidak jadi pil di kartu orang; keduanya dijawab di pertanyaan lanjutan akhir langkah (calonHilang, calonCerai). */
-export const pilihanKeadaan = (kunci: KunciAhliWaris | undefined): PilihanKeadaan[] =>
-  kunci && KHUNTSA_MUNGKIN.includes(kunci) ? [...PILIHAN_UMUM, 'khuntsa'] : PILIHAN_UMUM;
+/**
+ * Hilang tanpa kabar dan cerai tidak jadi pil di kartu orang; keduanya dijawab di pertanyaan lanjutan akhir langkah (calonHilang, calonCerai).
+ * Khuntsa juga bukan keadaan hidup/wafat: ditanya terpisah lewat "Jenis kelaminnya?" (LAB-024, kelaminBisaBelumJelas).
+ */
+export const pilihanKeadaan = (_kunci?: KunciAhliWaris): PilihanKeadaan[] => PILIHAN_UMUM;
+
+// [R13-9] 13c.1: pertanyaan kelamin hanya untuk peran yang bisa khuntsa; peran berkelamin tetap tidak ditanya (LAB-088).
+export const kelaminBisaBelumJelas = (kunci?: KunciAhliWaris): boolean => !!kunci && KHUNTSA_MUNGKIN.includes(kunci);
 
 /** `kunci`, `nomor` (urutan dalam perannya), dan `jenis` supaya daftar memakai sebutan yang sama dengan kartu orangnya. */
 export interface CalonLanjutan { id: IdOrang; milik: IdOrang; kunci: KunciAhliWaris; nomor: number; jenis: JenisBagian }
@@ -70,7 +75,8 @@ export function pilihKeadaan(kasus: Kasus, id: IdOrang, pilihan: PilihanKeadaan,
     case 'belumTahu': return tandaiBelumDiisi(terapkanKeadaan(dasar, id, { jenis: 'belumTahu' }), id, false);
     case 'wafat': return tandaiBelumDiisi(terapkanKeadaan(dasar, id, { jenis: 'wafatSebelum' }), id, true);     // sementara sampai sebelum/sesudah diketahui
     case 'hilang': return tandaiBelumDiisi(terapkanKeadaan(dasar, id, { jenis: 'hilang' }), id, true);          // menunggu putusan [R13-6]
-    case 'khuntsa': return tandaiBelumDiisi(terapkanKeadaan(dasar, id, { jenis: 'khuntsa', keadaan: 'diharapkanJelas' }), id, true);
+    // [R13-9] [SYF]: baligh atau belum tidak mengubah hasil, jadi baris langsung lengkap; pertanyaan baligh hanya keterangan untuk [HNB].
+    case 'khuntsa': return tandaiBelumDiisi(terapkanKeadaan(dasar, id, { jenis: 'khuntsa', keadaan: 'diharapkanJelas' }), id, false);
     case 'bercerai': return tandaiBelumDiisi(ubahStatusNikah(dasar, id, milik, 'talakRajiIddah'), id, true);
   }
 }
@@ -99,7 +105,7 @@ export function jawabLanjutan(kasus: Kasus, id: IdOrang, milik: IdOrang, jawaban
       const sesudah: JawabanKeadaan = { jenis: 'wafatSesudah', hartaSudahDibagi: false };
       // Kasus yang belum didukung engine (gharqa lain) dibiarkan tertunda; barisnya menampilkan alasan lewat alasanWafatSesudahDitolak.
       if (alasanTidakDidukung(denganTahun, id, sesudah)) return denganTahun;
-      return tandaiBelumDiisi(terapkanKeadaan(denganTahun, id, sesudah), id, false);
+      return nikahkanAyahDenganIbu(tandaiBelumDiisi(terapkanKeadaan(denganTahun, id, sesudah), id, false), id);
     }
     // [R13-18] butir 3: sudah ada putusan = diperlakukan seperti wafat, kapan wafatnya masih ditanya.
     case 'putusan': return jawaban.ada ? terapkanKeadaan(kasus, id, { jenis: 'wafatSebelum' }) : tandaiBelumDiisi(kasus, id, false);
@@ -107,6 +113,14 @@ export function jawabLanjutan(kasus: Kasus, id: IdOrang, milik: IdOrang, jawaban
     case 'baligh': return tandaiBelumDiisi(
       terapkanKeadaan(kasus, id, { jenis: 'khuntsa', keadaan: jawaban.sudah ? 'tidakDiharapkanJelas' : 'diharapkanJelas' }), id, false);
   }
+}
+
+/** [LAB-058] Ibu pewaris wafat sesudah sementara Ayah masih hidup: Ayah dicatat sebagai suaminya dan "Suami Ibu" dianggap sudah dijawab. */
+function nikahkanAyahDenganIbu(kasus: Kasus, idIbu: IdOrang): Kasus {
+  const idAyah = ayahHidupBagiIbu(kasus, idIbu);
+  if (!idAyah || kasus.graf.pernikahan.some(nikah => nikah.idIstri === idIbu)) return kasus;   // sudah ada suami tercatat: pengguna yang menentukan
+  const menikah = nikahkan(kasus, idAyah, idIbu);
+  return { ...menikah, kelompokDijawab: { ...menikah.kelompokDijawab, [idIbu]: [...(menikah.kelompokDijawab?.[idIbu] ?? []), 'pasangan'] } };
 }
 
 /** Teks alasan baris belum lengkap, null bila lengkap. `milik` = almarhum pemilik bagian (untuk "sebelum/sesudah {milik}"). */

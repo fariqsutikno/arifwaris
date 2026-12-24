@@ -38,7 +38,8 @@ export function PratinjauPohon({ children, saatBuka, label, skalaMaks = 1, inter
       {...(saatBuka ? { role: 'button', tabIndex: 0, 'aria-label': label ?? t('hitung.buka_pohon_layar_penuh'), onClick: saatBuka,
         onKeyDown: (e: React.KeyboardEvent) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); saatBuka(); } } } : { className: 'pratinjau-pohon murni' })}>
       <div className="pratinjau-isi" ref={isi}
-        style={{ transform: `scale(${ukuran.skala})`, insetInlineStart: `calc(50% - ${(ukuran.lebar * ukuran.skala) / 2}px)` }}>
+        style={{ transform: `scale(${ukuran.skala})`, ...(interaktif && { pointerEvents: 'auto' as const }), // CSS .pratinjau-isi mematikan pointer untuk pratinjau murni [LAB-079]
+ insetInlineStart: `calc(50% - ${(ukuran.lebar * ukuran.skala) / 2}px)` }}>
         {children}
       </div>
     </div>

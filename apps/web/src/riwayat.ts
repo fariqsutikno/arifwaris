@@ -4,19 +4,21 @@
 // di layar hasil memperbarui entri sesinya. Tiap entri mencatat sumbernya. Entri yang tidak dibuka lebih dari 30
 // hari dibuang. Beda dengan tersimpan.ts: hanya yang disimpan manual lewat tombol Simpan, tanpa kedaluwarsa.
 
-import type { KunciAhliWaris } from '@waris/engine';
+import { hitungTirkah, type KunciAhliWaris } from '@waris/engine';
 import { hitungIsian, jenisDari, daftarDzawilArham, peranDariMayit } from './checklist';
 import { adaJatahDzawilArham } from './ujiHipotetis';
 import { formatRupiah } from './format';
 import { dariJson, keJson, type Kasus } from './kasus';
 import { LABEL_SEHARI } from './konten/ahliWaris';
 import { perluPeriksaCerita } from './keadaanOrang';
+import { laporPenyimpananPenuh } from './penyimpanan';
 import { LANGKAH_HASIL, langkahTerjauh } from './layar/wizard/validasi';
 import { angka, bahasaArab, t } from './terjemah';
 
 const KUNCI_RIWAYAT = 'arif-waris:riwayat';
 const HARI = 24 * 60 * 60 * 1000;
-export const MASA_SIMPAN = 30 * HARI;
+export const HARI_SIMPAN = 30;
+export const MASA_SIMPAN = HARI_SIMPAN * HARI;
 /** Beranda Hitung menampilkan riwayat dua pekan terakhir; sisanya di halaman Riwayat. */
 export const MASA_BERANDA = 14 * HARI;
 
@@ -42,11 +44,16 @@ export function bacaRiwayat(): EntriRiwayat[] {
   });
 }
 
+/** Kasus pengguna yang ada di penyimpanan tetapi tak terbaca versi ini; ditampilkan sebagai jumlah, bukan disembunyikan diam-diam (SEC-038). */
+export const jumlahRiwayatTakTerbaca = (): number =>
+  bacaTersimpan().filter(entri => adalahKasusPengguna(entri.sumber ?? { jenis: 'sendiri' }) && !dariJson(entri.kasus).berhasil).length;
+
 /** Catat atau perbarui entri sesi `id`; `waktu` = terakhir dibuka/diubah. */
 export function catatRiwayat(id: string, kasus: Kasus, waktu: number, sumber: SumberRiwayat): void {
   const json = keJson(kasus);
   // Kasus yang persis sama (mis. dibuka lagi dari riwayat lalu tidak diubah) tidak dicatat dua kali.
-  const lain = bacaTersimpan().filter(entri => entri.id !== id && entri.kasus !== json && waktu - entri.waktu <= MASA_SIMPAN);
+  // Entri yang tak terbaca versi ini (dibuat versi aplikasi lain) tidak ikut dipangkas 30 hari: data yang tak bisa dibaca jangan dibuang (SEC-038).
+  const lain = bacaTersimpan().filter(entri => entri.id !== id && entri.kasus !== json && (waktu - entri.waktu <= MASA_SIMPAN || !dariJson(entri.kasus).berhasil));
   simpanTersimpan([{ id, waktu, sumber, kasus: json }, ...lain]);
 }
 
@@ -80,17 +87,25 @@ function dzawilArhamPenerima(kasus: Kasus): Array<readonly [string, number]> {
   return [...banyak];
 }
 
+/** Kerabat jauh (dzawil arham) tak punya kunci isian baku; judulnya memakai nama yang diisi, bukan "Belum ada ahli waris" (PRK-005). */
+function namaKerabat(kasus: Kasus): string {
+  const { graf } = kasus;
+  return Object.values(graf.orang).filter(orang => orang.id !== graf.idPewaris && !orang.penghubung && orang.nama).map(orang => orang.nama).join(t('hitung.teks'));
+}
+
 /** "Istri, 2 Anak perempuan, Ayah" dan "Rp 120.000.000" (atau "Data belum lengkap"). */
 export function ringkasKasus(kasus: Kasus): { judul: string; keterangan: string; lengkap: boolean } {
   const isian = hitungIsian(kasus.graf, kasus.graf.idPewaris);
   const berperan = Object.entries(isian).map(([kunci, daftar]) =>
     [LABEL_SEHARI[kunci as KunciAhliWaris] ?? jenisDari(kunci as KunciAhliWaris)?.label ?? kunci, daftar!.length] as const);
-  const judul = [...berperan, ...dzawilArhamPenerima(kasus)]
-    .map(([label, banyak]) => (banyak > 1 ? `${angka(String(banyak))} ${label}` : label))
-    .join(t('hitung.teks')) || t('hitung.belum_ada_ahli_waris');
+  const sebut = (daftar: Array<readonly [string, number]>) =>
+    daftar.map(([label, banyak]) => (banyak > 1 ? `${angka(String(banyak))} ${label}` : label)).join(t('hitung.teks'));
+  // Tanpa ahli waris berperan: nama yang diisi (PRK-005), baru sebutan dzawil arham bila semuanya tak bernama.
+  const judul = (berperan.length > 0 ? sebut([...berperan, ...dzawilArhamPenerima(kasus)]) : namaKerabat(kasus) || sebut(dzawilArhamPenerima(kasus)))
+    || t('hitung.belum_ada_ahli_waris');
   if (langkahTerjauh(kasus) !== LANGKAH_HASIL) return { judul, keterangan: t('hitung.data_belum_lengkap'), lengkap: false };
   const munasakhat = perluPeriksaCerita(kasus) ? t('hitung.penutup.ada_kondisi_khusus') : '';
-  return { judul, keterangan: `${formatRupiah(kasus.tirkah.kotor)}${munasakhat}`, lengkap: true };
+  return { judul, keterangan: `${t('hitung.kasusmu_dibagi', { jumlah: formatRupiah(hitungTirkah(kasus.tirkah).jejak.bersih) })}${munasakhat}`, lengkap: true };
 }
 
 function bacaTersimpan(): EntriTersimpan[] {
@@ -106,7 +121,8 @@ function simpanTersimpan(daftar: EntriTersimpan[]): void {
   try {
     localStorage.setItem(KUNCI_RIWAYAT, JSON.stringify(daftar));
   } catch {
-    // Mode privat / penyimpanan penuh: riwayat tidak disimpan, aplikasi tetap jalan.
+    // Mode privat / penyimpanan penuh: riwayat tidak disimpan, aplikasi tetap jalan, pengguna diberi tahu.
+    laporPenyimpananPenuh();
   }
 }
 

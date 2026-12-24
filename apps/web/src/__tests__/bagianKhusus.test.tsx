@@ -31,7 +31,7 @@ describe('BagianUrutan (spec kanvas 5.6)', () => {
   it('pertanyaan berpasangan menyebut A dan B; Sebelum menyelesaikan dan bagian lengkap', () => {
     const { kasus } = kartoBertahun();
     render(<Uji awal={kasus} bagian={ambil(kasus, 'urutan')} Isi={BagianUrutan} />);
-    expect(screen.getByText('Mbah Sumi meninggal sebelum atau sesudah Budi?')).toBeTruthy();
+    expect(screen.getByText('Mbah Sumi wafat sebelum atau sesudah Budi?')).toBeTruthy();
     expect(bagianLengkap(kasus, ambil(kasus, 'urutan'))).toBe(false);
     radio('Sebelum Budi');
     expect(bagianLengkap(terakhir, ambil(terakhir, 'urutan'))).toBe(true);
@@ -100,5 +100,12 @@ describe('BagianHalLain (spec kanvas 5.2)', () => {
     expect(terakhir.graf.orang[rina]!.agama).toBe('islam');
     expect(terakhir.kelompokDijawab?.PEWARIS).toContain('halLain');
     expect(dewi).toBeTruthy();
+  });
+
+  it('menyebut yang belum didukung (perbudakan, murtad, li\'an, wala\') dengan tautan ke materi bab 2 [R02-2][R13-13][R13-11][R05-7]', () => {
+    const { kasus } = keluargaKarto();
+    render(<Uji awal={kasus} bagian={ambil(kasus, 'halLain:PEWARIS')} Isi={BagianHalLain} />);
+    expect(screen.getByText(/Belum didukung kalkulator ini: perbudakan, murtad/)).toBeTruthy();
+    expect(screen.getByRole('link', { name: /penghalang waris/ }).getAttribute('href')).toBe('#/belajar/2-2-penghalang-waris');
   });
 });

@@ -5,6 +5,7 @@
 
 import type { IdOrang } from '@waris/engine';
 import type { Pecahan } from '@waris/math';
+import { rupiah } from './format.js';
 import type { IdIstilah } from './terms.js';
 
 /**
@@ -21,7 +22,7 @@ export type Potongan =
  * `penekanan`: `subjudul` = kalimat pembuka kelompok baris sesudahnya; `perhatian` = hal yang perlu disikapi pembaca
  * (mis. selisih pembulatan), supaya UI bisa memisahkannya dari uraian biasa.
  */
-export interface BarisPenjelasan { daftarPotongan: Potongan[]; refs: string[]; subjek?: IdOrang[]; penekanan?: 'subjudul' | 'perhatian'; jenis?: JenisLangkah; papan?: Potongan[]; hitungan?: Hitungan }
+export interface BarisPenjelasan { daftarPotongan: Potongan[]; refs: string[]; subjek?: IdOrang[]; penekanan?: 'subjudul' | 'perhatian'; jenis?: JenisLangkah; papan?: Potongan[]; hitungan?: Hitungan; /** Baris ini mengubah bingkai kotak 'aul/radd menjadi penyebut baru (gambar bergerak mulai di sini). */ kotakBaru?: true }
 
 /** Baris hitungan berlabel di layar ("Aminah" | "24 × 1/8 = 24 ÷ 8 = 3"); `papan` tetap cadangan untuk tampilan tanpa label. */
 export interface Hitungan { label: Potongan[]; isi: Potongan[] }
@@ -93,6 +94,14 @@ export function susun(penyusun: Penyusun, kunci: string, sisipan: Record<string,
   const daftarTeks = bagian.filter((_, i) => i % 2 === 0);
   const daftarSisipan = bagian.filter((_, i) => i % 2 === 1).map(nama => sisipan[nama]!);
   return kalimat(Object.assign([...daftarTeks], { raw: daftarTeks }) as TemplateStringsArray, ...daftarSisipan);
+}
+
+/** Satuan 1 = pembulatan ke rupiah: "(per Rp1)" tak bermakna bagi awam (HSL-122), jadi dibuang. */
+export function kalimatSelisihPembulatan(penyusun: Penyusun, pembulatan: { sisaPembulatan: bigint; satuan: bigint }): Potongan[] {
+  const selisih = rupiah(pembulatan.sisaPembulatan);
+  return pembulatan.satuan > 1n
+    ? susun(penyusun, 'narasi.umum.selisih_pembulatan', { selisih, satuan: rupiah(pembulatan.satuan) })
+    : susun(penyusun, 'narasi.umum.selisih_pembulatan_rupiah', { selisih });
 }
 
 /** Teks polos dari kamus (judul bab, label, penggalan yang dipilih kode). */

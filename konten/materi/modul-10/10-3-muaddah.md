@@ -4,7 +4,7 @@ modul: 10
 urutan: 3
 judul: Al-Mu'addah
 tujuan: Setelah pelajaran ini kamu bisa memperhitungkan saudara sebapak saat membandingkan bagian kakek dan menetapkan siapa menerima sisa.
-durasi: 10
+durasi: 7
 tahap: bagian
 prasyarat: 10-2-kakek-bersama-furudh
 singgung: 10-4-akdariyyah
@@ -70,6 +70,7 @@ tanya: Kakek, dua saudara laki-laki kandung, dan satu saudara laki-laki sebapak.
 - Hanya dua kandung dihitung, sebapak dicoret sejak awal | Belum tepat. Sebapak ikut dihitung terhadap kakek ([[#2]]).
 * Ketiganya dihitung; bagian saudara diterima kandung saja | Tepat. Sebapak dihitung tetapi tidak menerima bagian.
 - Ketiganya dihitung dan menerima sama rata | Belum tepat. Setelah hak kakek ditetapkan, kandung didahulukan atas sebapak ([[#2]]).
+- Ketiganya dihitung; sebapak mendapat separuh bagian kandung | Belum tepat. Setelah hak kakek ditetapkan, kandung mengambil bagian saudara; sebapak tidak menerima apa pun di sini.
 pembahasan: Pekerjaan pertama menghitung semua saudara untuk hak kakek; pekerjaan kedua memberi bagian saudara kepada kandung.
 rujukan: R08-4
 ```
@@ -80,8 +81,8 @@ rujukan: R08-4
 ```
 
 ```lipat
-judul: Bagaimana dengan madzhab lain?
-Rincian mu'addah ini sejalan dengan Hanbali dan Maliki; keduanya memakai rincian yang sama dengan posisi Syafi'i. Madzhab Hanafi tidak memakainya, sebab kakek menghijab saudara. Pelajaran ini memakai posisi Syafi'i.
+judul: Bagaimana dengan mazhab lain?
+Rincian mu'addah ini sejalan dengan Hanbali dan Maliki; keduanya memakai rincian yang sama dengan posisi Syafi'i. Mazhab Hanafi tidak memakainya, sebab kakek menghijab saudara. Pelajaran ini memakai posisi Syafi'i.
 ```
 
 ## Pengecualian satu saudari kandung
@@ -152,10 +153,11 @@ menyusul: Video 4 menit bernarasi: tiga kerabat (kakek, kandung, sebapak) berhit
 kode: K-10.3-1
 tingkat: menengah
 tanya: Kakek, saudara laki-laki kandung, saudara laki-laki sebapak. Siapa menerima dua pertiga setelah kakek?
-* Saudara kandung | Tepat. Sebapak ikut dihitung terhadap kakek, tetapi tidak menerima bagian.
 - Kandung dan sebapak sama rata | Belum tepat. Kedudukan menerima sisa berbeda ([[#2]]).
 - Kakek mengambil semuanya | Belum tepat. Dalam posisi Syafi'i saudara tidak otomatis gugur oleh kakek ([[#2]]).
-pembahasan: Periksa susunan lalu gunakan kaidah yang sesuai, sebelum mengubahnya menjadi saham.
+- Saudara sebapak, karena ia yang dihitung terakhir | Belum tepat. Saudara kandung lebih kuat dan didahulukan atas sebapak.
+* Saudara kandung | Tepat. Sebapak ikut dihitung terhadap kakek, tetapi tidak menerima bagian.
+pembahasan: Saudara sebapak ikut dihitung saat membandingkan bagian kakek, tetapi sesudah itu saudara kandung yang menerima sisanya.
 rujukan: R08-4
 ```
 
@@ -163,9 +165,10 @@ rujukan: R08-4
 kode: K-10.3-2
 tingkat: menengah
 tanya: Kakek, satu saudari kandung, dan satu saudara laki-laki sebapak. Apakah sebapak pasti mendapat nol?
-* Tidak, pada contoh ini ia mendapat sepersepuluh | Tepat. Masih ada sisa setelah kakek dan satu saudari kandung.
-- Ya, tanpa pengecualian | Belum tepat. Ada pengecualian satu saudari kandung ([[#3]]).
 - Tidak, ia selalu mendapat setengah | Belum tepat. Bagiannya bergantung pada sisa ([[#3]]).
+- Ya, tanpa pengecualian | Belum tepat. Ada pengecualian satu saudari kandung ([[#3]]).
+- Tidak, ia berbagi dengan saudari kandung dua banding satu | Belum tepat. Saudari kandung mengambil haknya sampai 1/2 lebih dahulu; sebapak hanya menerima kelebihannya.
+* Tidak, pada contoh ini ia mendapat sepersepuluh | Tepat. Masih ada sisa setelah kakek dan satu saudari kandung.
 pembahasan: Satu saudari kandung mengambil hingga setengah; sisa bila ada diberikan kepada sebapak.
 rujukan: R08-4
 ```
@@ -174,9 +177,10 @@ rujukan: R08-4
 kode: K-10.3-4
 tingkat: sulit
 tanya: Temanmu berkata, "Saudara sebapak tidak mendapat bagian, jadi tidak perlu dihitung terhadap kakek." Bagaimana kamu menilainya?
-- Benar, yang tidak mendapat tidak ikut dihitung | Belum tepat. Mencoret sebapak terlalu cepat membuat hak kakek keliru ([[#2]]).
-* Keliru: sebapak tetap dihitung untuk menetapkan hak kakek, walaupun kemudian tidak menerima bagian saudara | Tepat. Dua pekerjaan itu terpisah.
 - Keliru: sebapak harus mendapat bagian sama dengan kandung | Belum tepat. Kandung didahulukan atas sebapak setelah hak kakek ditetapkan ([[#2]]).
+- Keliru: sebapak dihitung, dan bagian yang dihitung untuknya diberikan kepada kakek | Belum tepat. Bagian hitungan sebapak dikembalikan kepada saudara kandung, bukan kepada kakek.
+* Keliru: sebapak tetap dihitung untuk menetapkan hak kakek, walaupun kemudian tidak menerima bagian saudara | Tepat. Dua pekerjaan itu terpisah.
+- Benar, yang tidak mendapat tidak ikut dihitung | Belum tepat. Mencoret sebapak terlalu cepat membuat hak kakek keliru ([[#2]]).
 pembahasan: Tanpa menghitung sebapak, kakek akan mendapat 1/2, bukan 1/3. Perhitungan hak kakek dan penerimaan sisa harus dipisah.
 rujukan: R08-4
 ```
@@ -186,7 +190,7 @@ rujukan: R08-4
 Bagian kakek ditetapkan setelah susunan keluarga diperiksa.
 
 - Gunakan kaidah pada pola yang tepat.
-- Bedakan penetapan bagian dari aul dan tashih.
+- Bedakan penetapan bagian dari 'aul dan tashih.
 - Periksa jumlah saham akhir sebelum konversi nominal.
 
 Selanjutnya, pertanyaan ini diteruskan pada [[>10-4-akdariyyah]].

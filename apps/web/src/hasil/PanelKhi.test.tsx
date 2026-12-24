@@ -11,11 +11,11 @@ const tampilkan = (saatTutup = vi.fn(), madzhab: 'syafii' | 'hanbali' = 'syafii'
 const buka = (judul: string) => fireEvent.click(screen.getByRole('button', { name: new RegExp(judul) }));
 
 describe('PanelKhi', () => {
-  it('judul, penanda hukum positif, pengantar dengan madzhab, dan penutup tampil; kartu tertutup', () => {
+  it('judul, penanda hukum positif, pengantar dengan mazhab, dan penutup tampil; kartu tertutup', () => {
     tampilkan();
     expect(screen.getByRole('dialog', { name: 'Kalau menurut KHI' })).toBeTruthy();
     expect(screen.getByText('Hukum positif, bukan fikih')).toBeTruthy();
-    expect(screen.getByText(/madzhab Syafi'i di layar ini/)).toBeTruthy();
+    expect(screen.getByText(/mazhab Syafi'i di layar ini/)).toBeTruthy();
     expect(screen.getByText(/bukan fatwa/)).toBeTruthy();
     expect(screen.getAllByRole('button', { expanded: false }).length).toBeGreaterThanOrEqual(2);
     expect(screen.queryByText('Bunyi KHI')).toBeNull();
@@ -26,7 +26,7 @@ describe('PanelKhi', () => {
     expect(screen.getAllByText('Pasal 185 KHI').length).toBeGreaterThan(0);
     buka('Cucu menggantikan orang tuanya');
     const judul = screen.getAllByRole('heading', { level: 3 }).map(h => h.textContent);
-    expect(judul).toEqual(['Bunyi KHI', 'Menurut praktik Pengadilan Agama', "Menurut fikih madzhab Syafi'i", 'Belum tersedia', 'Jika ingin selaras dengan fikih, yang dapat ditempuh', 'Perlu diperhatikan']);
+    expect(judul).toEqual(['Bunyi KHI', 'Menurut praktik Pengadilan Agama', "Menurut fikih mazhab Syafi'i", 'Belum tersedia', 'Jika ingin selaras dengan fikih, yang dapat ditempuh', 'Perlu diperhatikan']);
   });
 
   it('harta bersama: peringatan di atas bunyi KHI', () => {
@@ -45,10 +45,10 @@ describe('PanelKhi', () => {
     expect(screen.queryByText('Menurut praktik Pengadilan Agama')).toBeNull();
   });
 
-  it('madzhab pilihan mengganti judul dan isi bagian fikih', () => {
+  it('mazhab pilihan mengganti judul dan isi bagian fikih', () => {
     tampilkan(vi.fn(), 'hanbali');
     buka('Cucu menggantikan orang tuanya');
-    expect(screen.getByText('Menurut fikih madzhab Hanbali')).toBeTruthy();
+    expect(screen.getByText('Menurut fikih mazhab Hanbali')).toBeTruthy();
   });
 
   it('sumber tampil sebagai nama tanpa kode, dan bisa disembunyikan', () => {

@@ -37,10 +37,23 @@ describe('hasil kasus khusus (kerangka Hasil v6)', () => {
   });
   it('gharqa serentak: tidak saling mewarisi, total dengan rincian per harta, tabel per harta', () => {
     render(<Hasil kasus={bersamaan('serentak')} idSesi="s" tujuan="hitung" kirim={() => {}} />);
-    expect(screen.getByText(/tidak saling mewarisi/)).toBeTruthy();
+    expect(screen.getByText(/Mereka tidak saling mewarisi/)).toBeTruthy();
     expect(screen.getByRole('heading', { name: 'Tabel per harta' })).toBeTruthy();
     expect(screen.getAllByRole('columnheader', { name: /^Harta / }).length).toBe(2);
     expect(screen.getAllByText(/ dari /).length).toBeGreaterThan(0);
+  });
+  it('haml dengan sisa pembulatan: baris selisih tampil supaya daftar menutup ke total (HSL-024)', () => {
+    const dasar = dengan(k => ({ ...janin(k), pilihanJanin: 'hitungSekarang' as const, tirkah: { kotor: 1_200_007n, tajhiz: 0n, hutang: 0n, wasiat: 0n } }));
+    render(<Hasil kasus={dasar} idSesi="s" tujuan="hitung" kirim={() => {}} />);
+    expect(screen.getAllByText(/Sisa pembulatan/).length).toBeGreaterThan(0);
+  });
+  it('gharqa dua anak tanpa nama: kolom harta diberi nomor, tidak kembar (HSL-022)', () => {
+    const kasus = dengan((k) => Object.values(k.graf.orang).filter(o => o.idAyah === 'PEWARIS').reduce((hasil, anak) =>
+      terapkanKeadaan(hasil, anak.id, { jenis: 'bersamaan', keadaan: 'serentak', tirkah: { kotor: 300_000n, tajhiz: 0n, hutang: 0n, wasiat: 0n } }), k));
+    render(<Hasil kasus={kasus} idSesi="s" tujuan="hitung" kirim={() => {}} />);
+    const judul = screen.getAllByRole('columnheader', { name: /^Harta / }).map(kolom => kolom.textContent);
+    expect(new Set(judul).size).toBe(judul.length);
+    expect(judul.some(nama => /Anak laki-laki 1/.test(nama ?? ''))).toBe(true);
   });
   it('gharqa terlupakan [SYF]: semua ditahan, dua kemungkinan urutan', () => {
     render(<Hasil kasus={bersamaan('terlupakan')} idSesi="s" tujuan="hitung" kirim={() => {}} />);

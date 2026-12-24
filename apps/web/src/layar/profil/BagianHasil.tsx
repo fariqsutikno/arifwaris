@@ -8,7 +8,7 @@ import { gridKalender } from './profil';
 
 const URUTAN = ['dasar', 'menengah', 'sulit'] as const;
 const JENIS_HASIL = [
-  { kunci: 'mandiri', warna: 'var(--ls-ok)' }, { kunci: 'petunjuk', warna: '#d99a1e' }, { kunci: 'dibuka', warna: 'var(--danger)' },
+  { kunci: 'mandiri', warna: 'var(--ls-ok)' }, { kunci: 'petunjuk', warna: 'var(--hasil-petunjuk)' }, { kunci: 'dibuka', warna: 'var(--danger)' },
 ] as const;
 const namaHasil = (kunci: (typeof JENIS_HASIL)[number]['kunci']) => ({ mandiri: t('profil.hasil_tanpa_petunjuk'), petunjuk: t('profil.hasil_dengan_petunjuk'), dibuka: t('profil.hasil_lihat_jawaban') })[kunci];
 

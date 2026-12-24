@@ -193,7 +193,7 @@ describe('jalan keluar bila perantaranya belum tercatat', () => {
     expect(screen.queryByRole('alertdialog')).toBeNull();
     fireEvent.click(radio('Ya'));
     klik(/^Tambah.*[Pp]erempuan/);
-    fireEvent.click(radio('Sudah meninggal'));
+    fireEvent.click(radio('Sudah wafat'));
     fireEvent.click(radio('Sebelum'));
     klik(/^Lanjut/);
     fireEvent.click(radio('Ya'));

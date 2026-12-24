@@ -9,8 +9,9 @@ import { Istilah } from '../ui/Tooltip';
 import { angka, t } from '../terjemah';
 import { BarisOrang, JudulKelompok } from './KartuPembagian';
 import type { LangkahRantai } from './munasakhat';
-import { kunciDari, type RingkasanHasil } from './ringkasan';
+import { adalahDzawilArham, kunciDari, type RingkasanHasil } from './ringkasan';
 import { useAtributOrang } from './sorot';
+import { sebutanAlmarhum } from '../keadaanOrang';
 
 /** Rute ringkas lebih dari ini: langkah tengah disembunyikan dulu. */
 const BATAS_RUTE_PENUH = 5;
@@ -20,14 +21,34 @@ interface Umum { graf: GrafKeluarga; ringkasan: RingkasanHasil; rantai: LangkahR
 const uangAtau = (nilai: bigint, sembunyi: boolean) => (sembunyi ? t('hitung.rp') : formatRupiah(nilai));
 /** Mayit pertama tidak punya status di statusOrang (ia pewaris), jadi namanya diambil langsung dari graf. */
 const namaDi = (graf: GrafKeluarga, ringkasan: RingkasanHasil, id: IdOrang) =>
-  (id === graf.idPewaris ? graf.orang[id]?.nama?.trim() || t('hitung.almarhum') : namaOrang(graf, ringkasan.statusOrang, id));
+  (id === graf.idPewaris ? graf.orang[id]?.nama?.trim() || sebutanAlmarhum(graf) : namaOrang(graf, ringkasan.statusOrang, id));
+
+/** Penerima diberi nama lengkap dari ringkasan (termasuk peran lain di mayit berikutnya, PRK-002). */
+const namaPenerima = (graf: GrafKeluarga, ringkasan: RingkasanHasil, id: IdOrang) => ringkasan.penerima.find(orang => orang.id === id)?.nama ?? namaDi(graf, ringkasan, id);
 
 export function KotakYangDibagi({ graf, ringkasan }: { graf: GrafKeluarga; ringkasan: RingkasanHasil }) {
   return (
     <p className="kotak-dibagi">
       <b>{t('hasil.munasakhat.yang_dibagi_sekarang')}</b>{' '}
-      {t('hasil.munasakhat.yang_dibagi_isi', { nama: graf.orang[graf.idPewaris]?.nama?.trim() || t('hitung.almarhum'), jumlah: angka(String(ringkasan.penerima.length)) })}
+      {t('hasil.munasakhat.yang_dibagi_isi', { nama: graf.orang[graf.idPewaris]?.nama?.trim() || sebutanAlmarhum(graf), jumlah: angka(String(ringkasan.penerima.length)) })}
     </p>
+  );
+}
+
+/** Ringkasan tiap babak di atas tabel; ketukan menggulir ke "Urutan pembagian" tempat rinciannya (PRK-012). */
+export function KartuBabak({ graf, ringkasan, rantai }: Omit<Umum, 'sembunyiNominal'>) {
+  const keUrutan = () => document.getElementById('judul-urutan')?.scrollIntoView({ block: 'start', behavior: 'smooth' });
+  return (
+    <ol className="kartu-babak">
+      {rantai.map((langkah, indeks) => (
+        <li key={langkah.mayit}>
+          <button type="button" onClick={keUrutan}>
+            <small>{t('hasil.munasakhat.kartu_babak', { nomor: angka(String(indeks + 1)) })}</small>
+            <b>{t('hasil.munasakhat.kartu_babak_wafat', { nama: namaDi(graf, ringkasan, langkah.mayit) })}</b>
+          </button>
+        </li>
+      ))}
+    </ol>
   );
 }
 
@@ -39,7 +60,7 @@ export function KelompokMeninggal({ graf, ringkasan, rantai, sembunyiNominal, sa
       <JudulKelompok id="judul-meninggal" judul={t('hasil.munasakhat.meninggal_sebelum_dibagi')} jumlah={meninggal.length} />
       <ul className="daftar-bagian">
         {meninggal.map((langkah, indeks) => (
-          <BarisOrang key={langkah.mayit} redup saatPilih={saatPilih} uang={uangAtau(langkah.nominalMasuk, sembunyiNominal)}
+          <BarisOrang key={langkah.mayit} jenis={ringkasan.jenisKelamin[langkah.mayit]} redup saatPilih={saatPilih} uang={uangAtau(langkah.nominalMasuk, sembunyiNominal)}
             orang={{ id: langkah.mayit, nama: namaOrang(graf, ringkasan.statusOrang, langkah.mayit), kunci: kunciDari(ringkasan.statusOrang[langkah.mayit]) }}
             pecahan={t('hasil.munasakhat.dibagi_lagi_di_langkah', { langkah: angka(String(indeks + 2)) })} />
         ))}
@@ -58,6 +79,7 @@ export function UbinUrutanPembagian({ graf, ringkasan, rantai, sembunyiNominal, 
       {angka(`${indeks + 1}. `)}{nama(rantai[indeks]!.mayit)} · {sembunyiNominal ? t('hitung.rp') : formatRupiahRingkas(rantai[indeks]!.nominalMasuk)}
     </button>
   );
+  const rumus = rumusGabungan(graf, rantai);
   const indeksTampil = ruteTerbuka ? rantai.map((_, indeks) => indeks) : [0, 1, rantai.length - 1];
   return (
     <section className="ubin-h bento-s12 ubin-urutan" aria-labelledby="judul-urutan">
@@ -86,7 +108,7 @@ export function UbinUrutanPembagian({ graf, ringkasan, rantai, sembunyiNominal, 
             <tbody>
               {langkah.daftarBagian.map(bagian => (
                 <tr key={bagian.id} tabIndex={0} onClick={() => saatPilih(bagian.id)} onKeyDown={event => { if (event.key === 'Enter') saatPilih(bagian.id); }}>
-                  <td><b>{nama(bagian.id)}</b><small>{bagian.fardh ? t('hitung.bagian_tertentu_fardh', { fardh: angka(`${bagian.fardh.n}/${bagian.fardh.d}`) }) : t('hitung.sisa_ashabah')}</small></td>
+                  <td><b>{namaPenerima(graf, ringkasan, bagian.id)}</b><small>{bagian.fardh ? t('hitung.bagian_tertentu_fardh', { fardh: angka(`${bagian.fardh.n}/${bagian.fardh.d}`) }) : adalahDzawilArham(ringkasan.statusOrang[bagian.id]) ? t('hitung.bagian_kerabat_dzawil_arham') : t('hitung.sisa_ashabah')}</small></td>
                   <td className="uang">{uangAtau(bagian.nominal, sembunyiNominal)}
                     {bagian.diteruskanDiLangkah
                     ? <span className="terus">{t('hasil.munasakhat.dibagi_lagi_di_langkah', { langkah: angka(String(bagian.diteruskanDiLangkah)) })}</span>
@@ -97,8 +119,27 @@ export function UbinUrutanPembagian({ graf, ringkasan, rantai, sembunyiNominal, 
           </table>
         </div>
       </div>
+      {rumus.length > 0 && (
+        <div className="rumus-munasakhat">
+          <h3>{t('hasil.munasakhat.rumus_judul')}</h3>
+          <ul>{rumus.map(baris => <li key={baris.id}>{t('hasil.munasakhat.rumus_baris', {
+            nama: nama(baris.id), jumlah: angka(String(baris.jumlah)), lama: angka(String(baris.lama)), sebelum: angka(String(baris.sebelum)),
+            pengaliLama: angka(String(baris.pengaliLama)), baru: angka(String(baris.baru)), dariMayit: angka(String(baris.dariMayit)), pengaliBaru: angka(String(baris.pengaliBaru)),
+          })}</li>)}</ul>
+        </div>
+      )}
     </section>
   );
+}
+
+/** Orang yang bagiannya datang dari dua mayit di penggabungan terakhir: sebelum × pengali jami'ah lama + dari mayit × pengali saham = sesudah [R12-2]. */
+export function rumusGabungan(graf: GrafKeluarga, rantai: LangkahRantai[]) {
+  const gabung = rantai.filter(langkah => langkah.gabung).at(-1)?.gabung;
+  if (!gabung) return [];
+  return Object.entries(gabung.rincian).filter(([id, rincian]) => graf.orang[id] && rincian.sebelum > 0n && rincian.dariMayit > 0n).map(([id, rincian]) => ({
+    id, sebelum: rincian.sebelum, pengaliLama: gabung.wafqMasalah, lama: rincian.sebelum * gabung.wafqMasalah,
+    dariMayit: rincian.dariMayit, pengaliBaru: gabung.wafqSaham, baru: rincian.dariMayit * gabung.wafqSaham, jumlah: rincian.sesudah,
+  }));
 }
 
 /** Tabel munasakhat ala kitab (KB 12.3): kolom mas'alah tiap mayit (pengali di atasnya) lalu kolom jami'ah sesudahnya. */
@@ -108,7 +149,7 @@ export function TabelMunasakhatKitab({ graf, ringkasan, rantai, nominal, sembuny
   const daftarId = [...new Set(rantai.flatMap(langkah => langkah.daftarBagian.map(bagian => bagian.id)))];
   const judulSisa = new Map(ringkasan.daftarSisaKeluar.map(sisa => [sisa.id, `${sisa.judul} ${sisa.keterangan}`]));
   const idSisa = [...new Set(rantai.flatMap(langkah => Object.keys(langkah.gabung?.rincian ?? {}).filter(id => judulSisa.has(id))))];
-  const nama = (id: string) => judulSisa.get(id) ?? namaDi(graf, ringkasan, id);
+  const nama = (id: string) => judulSisa.get(id) ?? namaPenerima(graf, ringkasan, id);
   const sahamMasalah = (langkah: LangkahRantai, id: string) => langkah.daftarBagian.find(bagian => bagian.id === id)?.saham;
   const angkaSel = (nilai: bigint | undefined) => (nilai === undefined ? '' : angka(String(nilai)));
   return (
@@ -118,9 +159,9 @@ export function TabelMunasakhatKitab({ graf, ringkasan, rantai, nominal, sembuny
           <th rowSpan={2} className="kiri">{t('hitung.ahli_waris')}</th>
           {rantai.map((langkah, indeks) => [
             <th key={`m${indeks}`}>{t('hasil.munasakhat.masalah_nama', { nama: nama(langkah.mayit) })}
-              {langkah.gabung && <span className="pengali"> × {angka(String(langkah.gabung.wafqSaham))}</span>}</th>,
+              {langkah.gabung && <Istilah arti={t('hasil.munasakhat.dikali_supaya_bulat', { kali: angka(String(langkah.gabung.wafqSaham)) })}><span className="pengali"> × {angka(String(langkah.gabung.wafqSaham))}</span></Istilah>}</th>,
             langkah.gabung && <th key={`j${indeks}`} className="jami"><Istilah id="jamiah">{indeks === rantai.length - 1 ? t('hasil.munasakhat.jamiah_akhir') : t('hitung.jami_ah')}</Istilah>
-              <span className="pengali"> {t('hasil.munasakhat.lama_kali', { kali: angka(String(langkah.gabung.wafqMasalah)) })}</span></th>,
+              <Istilah arti={t('hasil.munasakhat.dikali_supaya_bulat', { kali: angka(String(langkah.gabung.wafqMasalah)) })}><span className="pengali"> {t('hasil.munasakhat.lama_kali', { kali: angka(String(langkah.gabung.wafqMasalah)) })}</span></Istilah></th>,
           ])}
           <th rowSpan={2}>{t('hitung.nominal')}</th>
         </tr>

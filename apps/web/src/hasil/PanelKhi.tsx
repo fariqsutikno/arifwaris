@@ -7,12 +7,14 @@ import { NAMA_SUMBER_KHI, type CatatanKhi } from '@waris/content';
 import { jelaskanCatatanKhi, type PenjelasanCatatanKhi } from '@waris/explain';
 import { kamusNarasi } from '../konten/kamusNarasi';
 import { namaMadzhab } from '../layar/DialogMadzhab';
+import { useKunciGulir } from '../ui/fokus';
 import { Ikon } from '../ui/Ikon';
 import { t } from '../terjemah';
 
 interface Props { daftar: readonly CatatanKhi[]; madzhab: Ruleset; saatTutup: () => void }
 
 export function PanelKhi({ daftar, madzhab, saatTutup }: Props) {
+  useKunciGulir();
   const id = useId();
   const tombolTutup = useRef<HTMLButtonElement>(null);
   const [tampilPraktik, setTampilPraktik] = useState(true);
@@ -31,7 +33,7 @@ export function PanelKhi({ daftar, madzhab, saatTutup }: Props) {
         <div className="kepala-panel-khi">
           <div className="baris-judul-khi">
             <h2 id={`${id}-judul`}>{t('hasil.khi.judul')}</h2>
-            <button type="button" className="tautan" ref={tombolTutup} onClick={saatTutup}>{t('umum.tutup')}</button>
+            <button type="button" className="tombol-ikon" ref={tombolTutup} aria-label={t('umum.tutup')} onClick={saatTutup}><Ikon nama="salah" ukuran={18} /></button>
           </div>
           {penanda && <span className="penanda-khi"><Ikon nama="info" ukuran={16} />{penanda}</span>}
           <p className="pengantar-khi">{t('hasil.khi.pengantar', { madzhab: namaMadzhab(madzhab) })}</p>

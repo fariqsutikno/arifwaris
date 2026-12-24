@@ -24,6 +24,13 @@ function Papan({ kasus, langkah }: { kasus: Kasus; langkah: number }) {
 const status = () => document.querySelector('.bar-bawah [role=status]')!.textContent;
 
 describe('Wizard latihan (rencana 3)', () => {
+  it('Periksa latihan menyebut harta yang benar-benar dibagi bila ada utang (LAB-106)', () => {
+    const { kasus: tanpaKeluarga, anak } = soal();
+    const kasus = tambah(tambah(tanpaKeluarga, anak, 'ISTRI'), 'PEWARIS', 'ANAK_PR');
+    render(<Papan kasus={{ ...kasus, tirkah: { ...kasus.tirkah, kotor: 750_000_000n, hutang: 50_000_000n } }} langkah={4} />);
+    expect(screen.getByText(/dikurangi biaya jenazah, utang, dan wasiat .*50\.000\.000, jadi .*700\.000\.000/)).toBeTruthy();
+  });
+
   it('langkah 3 merender kartu "Mayit pertama", bukan kanvas', () => {
     render(<Papan kasus={soal().kasus} langkah={3} />);
     expect(screen.getByRole('heading', { name: /Mayit pertama/ })).toBeTruthy();
@@ -60,7 +67,7 @@ describe('Wizard latihan (rencana 3)', () => {
     const [anakPr, istri] = [hitungIsian(kasus.graf, 'PEWARIS').ANAK_PR![0]!, hitungIsian(kasus.graf, 'PEWARIS').ISTRI![0]!];
     kasus = terapkanKeadaan(terapkanKeadaan(kasus, anakPr, { jenis: 'hilang' }), istri, { jenis: 'belumTahu' });
     render(<Papan kasus={kasus} langkah={4} />);
-    expect(screen.getByText(/Harta yang dibagi: harta .*1\.000\.000/)).toBeTruthy();
+    expect(screen.getByText(/Tirkah bersih: harta .*1\.000\.000/)).toBeTruthy();
     expect(screen.getByText(/sendiri tidak ikut dihitung/)).toBeTruthy();
     expect(screen.getByText(/hilang dan belum ada kabar/)).toBeTruthy();
     expect(screen.getAllByText(/: Belum tahu$/).length).toBeGreaterThan(0);   // istri juga muncul sebagai ibu di kartu anak

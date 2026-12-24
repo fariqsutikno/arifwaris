@@ -5,19 +5,20 @@ import type { IdOrang } from '@waris/engine';
 import type { Kasus } from './kasus';
 import { t } from './terjemah';
 
-export type WaktuMeninggal = 'lebihDulu' | 'sesudah' | 'bersamaan';
+export type WaktuMeninggal = 'lebihDulu' | 'sesudah' | 'bersamaan' | 'urutanLupa';
 
 /** Tahun bila diketahui; selain itu urutannya terhadap almarhum pemilik harta. */
 export function keteranganMeninggal(waktu: WaktuMeninggal, tahun?: number): string {
   if (tahun) return t('hitung.pohon.meninggal_tahun', { tahun: String(tahun) });
   if (waktu === 'sesudah') return t('hitung.pohon.meninggal_sesudah');
-  return waktu === 'bersamaan' ? t('hitung.pohon.meninggal_bersamaan') : t('hitung.pohon.meninggal_lebih_dulu');
+  if (waktu === 'bersamaan') return t('hitung.pohon.meninggal_bersamaan');
+  return waktu === 'urutanLupa' ? t('hitung.pohon.meninggal_urutan_lupa') : t('hitung.pohon.meninggal_lebih_dulu');
 }
 
 /** Null = bukan almarhum (atau pemilik harta sendiri, yang sudah disebut "Almarhum"). */
 export function waktuMeninggal(kasus: Kasus, id: IdOrang): WaktuMeninggal | null {
   if (id === kasus.graf.idPewaris) return null;
-  if (kasus.gharqa?.anggota.includes(id)) return 'bersamaan';
+  if (kasus.gharqa?.anggota.includes(id)) return kasus.gharqa.keadaan === 'serentak' ? 'bersamaan' : 'urutanLupa';
   if (kasus.urutanWafat.includes(id) || kasus.wafatSesudahDibagi?.includes(id)) return 'sesudah';
   const orang = kasus.graf.orang[id];
   return orang?.penghubung || orang?.statusHidup === 'wafat' ? 'lebihDulu' : null;

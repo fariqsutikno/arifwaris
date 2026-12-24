@@ -6,8 +6,9 @@
 
 import { putar } from '../../suara';
 import { useEffect, useRef, useState } from 'react';
-import { JUDUL_BAB, MODUL_DARI_BAB_KB, type SoalHitung, type SoalKuis } from '@waris/content';
+import { indeksPilihanBerkode, JUDUL_BAB, kodePilihan, MODUL_DARI_BAB_KB, type SoalHitung, type SoalKuis } from '@waris/content';
 import { daftarSoalKuis } from '../../konten/sumber';
+import { kodeJawaban } from '../../jawabanKuis';
 import { bacaPilihan, catatAktivitas, simpanPilihan } from '../../preferensi';
 import { bacaRekorPaket, catatLatihan, simpanSkorPaket } from '../../progres';
 import { tautanLatihan, tautanRiwayatLatihan } from '../../rute';
@@ -22,6 +23,7 @@ import { Sebaris } from './Sebaris';
 import { bacaPaketCampur, soalKuisCampur } from '../latihanSoal/paketKuis';
 import { bacaSesiKuisSelesai, bacaSesiKuisTertunda, catatSesiKuisSelesai, hapusSesiKuisTertunda, simpanSesiKuisTertunda } from '../latihanSoal/sesiKuisLokal';
 import { angka, t } from '../../terjemah';
+import { idAcak } from '../../idAcak';
 
 /** Kelompokkan per bab KB, urut nomor bab. */
 export function perBab<T extends { bab: number }>(daftar: T[]): Array<[number, T[]]> {
@@ -49,6 +51,12 @@ const formatDurasi = (detik: number) => {
 };
 const jamDigital = (detik: number) => angka(`${Math.floor(detik / 60)}:${String(detik % 60).padStart(2, '0')}`);
 const DETIK_PERINGATAN = 30;
+/** Pembaca layar hanya diberi tahu saat waktu melewati ambang ini, bukan tiap detik (WCAG 4.1.3). */
+const AMBANG_PENGUMUMAN_DETIK = [60, 30, 10];
+/** WCAG 2.2.1 (Timing Adjustable): sebelum waktu habis pengguna bisa memperpanjang dengan satu aksi, paling sedikit 10 kali.
+ * Tautan muncul sejak ambang pengumuman pertama (60 detik), lebih dari 20 detik yang diminta WCAG. */
+const TAMBAHAN_WAKTU_MS = 60_000;
+const BATAS_TAMBAH_WAKTU = 10;
 
 /** Fisher–Yates; urutan acak hanya di UI, bukan di engine. */
 function kocok(daftar: readonly SoalKuis[], acak: () => number): SoalKuis[] {
@@ -87,6 +95,10 @@ export const modulTerkunciPaket = (paket: string): number | null => {
   return cocok ? MODUL_DARI_BAB_KB[Number(cocok[1])] ?? null : null;
 };
 
+/** Kode pilihan untuk disimpan, dan sebaliknya nomor urut dari yang tersimpan. */
+const kodeTerpilih = (soal: SoalKuis, indeks: number | undefined): string | null => (indeks === undefined ? null : kodePilihan(soal.pilihan[indeks]!));
+const indeksTersimpan = (soal: SoalKuis, tersimpan: unknown): number | undefined => indeksPilihanBerkode(soal, kodeJawaban(soal.kode, tersimpan));
+
 /** Sesi tertunda paket ini yang soalnya masih dikenal; selain itu null (mulai baru). */
 function pulihkanSesi(paket: string) {
   const sesi = bacaSesiKuisTertunda().find(lama => lama.paket === paket);
@@ -100,16 +112,25 @@ export function SesiKuis({ paket, lanjut = false }: { paket: string; lanjut?: bo
   const [daftarSoal, setDaftarSoal] = useState(() => pulih?.soal ?? soalPaket(paket));
   const [tahap, setTahap] = useState<Tahap>(pulih ? 'mengerjakan' : 'awal');
   const [mode, setMode] = useState<ModePembahasan>(() => pulih?.sesi.mode ?? (bacaPilihan(KUNCI_MODE) === 'akhir' ? 'akhir' : 'langsung'));
-  const [idSesi, setIdSesi] = useState(() => pulih?.sesi.idSesi ?? crypto.randomUUID());
+  const [idSesi, setIdSesi] = useState(() => pulih?.sesi.idSesi ?? idAcak());
   const [posisi, setPosisi] = useState(pulih?.sesi.posisi ?? 0);
+  // Tombol lanjut tidak dimatikan membisu: ditekan sebelum menjawab, ia menjelaskan apa yang kurang (LAT-015).
+  const [mintaJawab, setMintaJawab] = useState(false);
+  useEffect(() => setMintaJawab(false), [posisi]);
+  const posisiAwal = useRef(posisi);
+  const pernahPindah = useRef(false);
+  if (posisi !== posisiAwal.current) pernahPindah.current = true;
   const [capaian, setCapaian] = useState<Capaian | null>(null);
   // Sesi "ulangi yang salah" hanya melatih; nilai terbaik paket tidak disentuh.
   const [ulangiSalah, setUlangiSalah] = useState(false);
   // Indeks = nomor soal; kosong = belum dijawab.
-  const [pilihan, setPilihan] = useState<Array<number | undefined>>(() => pulih?.sesi.pilihan.map(isi => isi ?? undefined) ?? []);
+  const [pilihan, setPilihan] = useState<Array<number | undefined>>(
+    () => pulih?.soal.map((soal, urutan) => indeksTersimpan(soal, pulih.sesi.pilihan[urutan])) ?? []);
   const judul = judulPaket(paket);
   // Mode ujian yang dilanjutkan mendapat waktu penuh lagi (USULAN: sisa waktu tidak disimpan).
   const [batasWaktu, setBatasWaktu] = useState<number | null>(() => (pulih?.sesi.mode === 'akhir' ? Date.now() + durasiUjian(pulih.soal.length) * 1000 : null));
+  const [kaliTambah, setKaliTambah] = useState(0);
+  useEffect(() => setKaliTambah(0), [idSesi, ulangiSalah]);
   const saatWaktuHabis = useRef<() => void>(() => {});
   const sisaDetik = useHitungMundur(tahap === 'mengerjakan' ? batasWaktu : null, () => saatWaktuHabis.current());
 
@@ -126,7 +147,7 @@ export function SesiKuis({ paket, lanjut = false }: { paket: string; lanjut?: bo
     if (tahap !== 'mengerjakan' || ulangiSalah) return;
     simpanSesiKuisTertunda({
       idSesi, paket, modulTerkunci: modulTerkunciPaket(paket), mode, kodeSoal: daftarSoal.map(soal => soal.kode),
-      pilihan: daftarSoal.map((_soal, urutan) => pilihan[urutan] ?? null), posisi, diubahPada: Date.now(),
+      pilihan: daftarSoal.map((soal, urutan) => kodeTerpilih(soal, pilihan[urutan])), posisi, diubahPada: Date.now(),
     });
   }, [tahap, ulangiSalah, idSesi, paket, mode, daftarSoal, pilihan, posisi]);
 
@@ -135,10 +156,12 @@ export function SesiKuis({ paket, lanjut = false }: { paket: string; lanjut?: bo
   const mulai = (modeBaru: ModePembahasan) => {
     simpanPilihan(KUNCI_MODE, modeBaru);
     setMode(modeBaru);
-    setDaftarSoal(soalPaket(paket));
+    // Waktu ujian dari paket yang benar-benar dikerjakan, bukan dari daftar sebelumnya (sesudah "ulangi yang belum benar" isinya lebih sedikit).
+    const soalBaru = soalPaket(paket);
+    setDaftarSoal(soalBaru);
     setPosisi(0);
     setPilihan([]);
-    setBatasWaktu(modeBaru === 'akhir' ? Date.now() + durasiUjian(daftarSoal.length) * 1000 : null);
+    setBatasWaktu(modeBaru === 'akhir' ? Date.now() + durasiUjian(soalBaru.length) * 1000 : null);
     setIdSesi(crypto.randomUUID());
     setUlangiSalah(false);
     setTahap('mengerjakan');
@@ -155,10 +178,20 @@ export function SesiKuis({ paket, lanjut = false }: { paket: string; lanjut?: bo
   };
 
   const judulTampil = ulangiSalah ? t('latihan.judul_ulangi_yang_salah', { judul }) : judul;
+  const ambangTerlewat = sisaDetik === null ? undefined : AMBANG_PENGUMUMAN_DETIK.filter(ambang => sisaDetik <= ambang).pop();
   const penandaWaktu = tahap === 'mengerjakan' && sisaDetik !== null && (
-    <span className={sisaDetik <= DETIK_PERINGATAN ? 'sisa-waktu hampir' : 'sisa-waktu'} role="timer" aria-label={t('latihan.sisa_waktu_durasi', { durasi: formatDurasi(sisaDetik) || t('latihan.jumlah_detik', { jumlah: 0 }) })}>
-      <Ikon nama="jam" ukuran={16} /> {jamDigital(sisaDetik)}
-    </span>
+    <>
+      <span className={sisaDetik <= DETIK_PERINGATAN ? 'sisa-waktu hampir' : 'sisa-waktu'} role="timer">
+        <Ikon nama="jam" ukuran={16} /> {jamDigital(sisaDetik)}
+      </span>
+      <span className="sembunyi-visual" aria-live="polite" aria-atomic="true">{kaliTambah > 0 && sisaDetik > AMBANG_PENGUMUMAN_DETIK[0]! ? t('latihan.waktu_ditambah') : ambangTerlewat ? t('latihan.waktu_hampir_habis', { durasi: formatDurasi(ambangTerlewat) }) : ''}</span>
+      {sisaDetik <= AMBANG_PENGUMUMAN_DETIK[0]! && kaliTambah < BATAS_TAMBAH_WAKTU && (
+        <button type="button" className="tautan-aksi" onClick={() => {
+          setBatasWaktu(batas => (batas === null ? batas : batas + TAMBAHAN_WAKTU_MS));
+          setKaliTambah(kali => kali + 1);
+        }}>{t('latihan.tambah_satu_menit')}</button>
+      )}
+    </>
   );
   const kepala = (
     <div className="bar-ujian">
@@ -205,13 +238,13 @@ export function SesiKuis({ paket, lanjut = false }: { paket: string; lanjut?: bo
     putar('selesai', 'belajar');
     // Jawaban membawa sesinya (kejadian kuis server); sesi "ulangi yang salah" hanya melatih, tidak jadi sesi.
     const sesiServer = ulangiSalah ? undefined : { id: idSesi, kodePaket: paket, modulTerkunci: modulTerkunciPaket(paket), jumlahSoal: daftarSoal.length, mode, tutup: true };
-    daftarSoal.forEach((soalIni, urutan) => catatLatihan('kuis', soalIni.kode, pilihan[urutan] === soalIni.indeksBenar, pilihan[urutan] ?? null, sesiServer));
+    daftarSoal.forEach((soalIni, urutan) => catatLatihan('kuis', soalIni.kode, pilihan[urutan] === soalIni.indeksBenar, kodeTerpilih(soalIni, pilihan[urutan]), sesiServer));
     const skor = `${benarSejauhIni}/${daftarSoal.length}`;
     if (!ulangiSalah) {
       hapusSesiKuisTertunda(paket);
       catatSesiKuisSelesai({
         id: idSesi, paket, modulTerkunci: modulTerkunciPaket(paket), mode, jumlah: daftarSoal.length, benar: benarSejauhIni, selesai: Date.now(),
-        jawaban: daftarSoal.map((soalIni, urutan) => ({ kode: soalIni.kode, pilihan: pilihan[urutan] ?? null })),
+        jawaban: daftarSoal.map((soalIni, urutan) => ({ kode: soalIni.kode, pilihan: kodeTerpilih(soalIni, pilihan[urutan]) })),
       });
     }
     if (ulangiSalah) {
@@ -226,8 +259,9 @@ export function SesiKuis({ paket, lanjut = false }: { paket: string; lanjut?: bo
   };
   saatWaktuHabis.current = selesaikan;
   const terakhir = posisi + 1 === daftarSoal.length;
-  // Mode latihan maju satu arah (jawaban langsung dibuka), jadi kotak nomor hanya bisa dipakai loncat di mode ujian.
-  const bolehLoncat = (urutan: number) => mode === 'akhir' && (urutan <= posisi || pilihan[urutan - 1] !== undefined);
+
+  // Soal yang sudah dijawab boleh dibuka lagi di kedua mode (mode latihan menampilkan pembahasannya lagi); soal berikutnya baru terbuka setelah soal sebelumnya dijawab.
+  const bolehLoncat = (urutan: number) => urutan <= posisi || pilihan[urutan - 1] !== undefined;
   const jenisNomor = (urutan: number) => {
     const dipilih = pilihan[urutan];
     if (dipilih === undefined) return undefined;
@@ -258,15 +292,16 @@ export function SesiKuis({ paket, lanjut = false }: { paket: string; lanjut?: bo
           </ol>
         </nav>
     </>}>
-      <KartuSoalKuis key={`${soal.kode}-${posisi}`} soal={soal} label={t('latihan.soal_nomor', { nomor: posisi + 1 })} sembunyikanLabel mode={mode} saatDijawab={jawab} dipilihAwal={pilihan[posisi]} />
+      <KartuSoalKuis key={`${soal.kode}-${posisi}`} soal={soal} label={t('latihan.soal_nomor', { nomor: posisi + 1 })} sembunyikanLabel mode={mode} saatDijawab={jawab} dipilihAwal={pilihan[posisi]} fokusSaatPasang={pernahPindah.current} />
       <div className="nav-langkah">
-        {mode === 'akhir' && posisi > 0
-          ? <button type="button" className="aw-btn aw-btn-secondary" onClick={() => setPosisi(posisi - 1)}>{t('latihan.soal_sebelumnya')}</button>
+        {posisi > 0
+          ? <button type="button" className="tautan-aksi" onClick={() => setPosisi(posisi - 1)}>{t('latihan.soal_sebelumnya')}</button>
           : <span />}
-        <button type="button" className="aw-btn aw-btn-primary" disabled={!sudahDijawab} onClick={() => (terakhir ? selesaikan() : setPosisi(posisi + 1))}>
+        <button type="button" className="aw-btn aw-btn-primary" aria-disabled={!sudahDijawab || undefined} onClick={() => (!sudahDijawab ? setMintaJawab(true) : terakhir ? selesaikan() : setPosisi(posisi + 1))}>
           {terakhir ? (mode === 'akhir' ? t('latihan.selesaikan') : t('hitung.lihat_hasil')) : t('latihan.soal_berikutnya')}
         </button>
       </div>
+      {mintaJawab && !sudahDijawab && <p className="kecil redup" role="status">{t('latihan.pilih_jawaban_dulu')}</p>}
     </Rangka>
   );
 }
@@ -279,17 +314,22 @@ function HasilKuis({ kepala, daftarSoal, pilihan, capaian, ulangiSalah, saatUlan
 }) {
   const benar = daftarSoal.filter((soal, urutan) => pilihan[urutan] === soal.indeksBenar).length;
   const persen = persenBulat({ benar, total: daftarSoal.length });
+  const tidakDijawab = daftarSoal.filter((_, urutan) => pilihan[urutan] === undefined).length;
+  // Fokus ke judul skor supaya pembaca layar langsung membaca hasil (LAT-003).
+  const judulSkor = useRef<HTMLHeadingElement>(null);
+  useEffect(() => { judulSkor.current?.focus(); }, []);
   return (
-    <Rangka kepala={kepala} hero={<div className="judul-hero-sesi"><h1>{t('latihan.skor')}</h1></div>}>
-      <div className="kartu ringkasan-kuis" aria-live="polite">
+    <Rangka kepala={kepala} hero={<div className="judul-hero-sesi"><h1 ref={judulSkor} tabIndex={-1}>{t('latihan.skor')}</h1></div>}>
+      <div className="kartu ringkasan-kuis">
         <div>
           <p className="label-langkah">{t('latihan.skor')}</p>
           <p className="skor-besar">{angka(String(benar))}<small>/{angka(String(daftarSoal.length))}</small></p>
         </div>
         <dl className="rincian-skor">
           <div className="skor-benar"><dt>{t('latihan.benar')}</dt><dd>{angka(String(benar))}</dd></div>
-          <div className="skor-salah"><dt>{t('latihan.salah')}</dt><dd>{angka(String(daftarSoal.length - benar))}</dd></div>
-          <div><dt>{t('latihan.nilai')}</dt><dd>{angka(String(persen))}</dd></div>
+          <div className="skor-salah"><dt>{t('latihan.salah')}</dt><dd>{angka(String(daftarSoal.length - benar - tidakDijawab))}</dd></div>
+          {tidakDijawab > 0 && <div><dt>{t('latihan.tidak_dijawab')}</dt><dd>{angka(String(tidakDijawab))}</dd></div>}
+          <div><dt>{t('latihan.nilai')}</dt><dd>{angka(String(persen))}%</dd></div>
         </dl>
         {capaian && <CapaianKuis capaian={capaian} />}
         {ulangiSalah && <p className="capaian-kuis keterangan">{t('latihan.nilai_terbaik_paket_tidak_berubah')}</p>}
@@ -297,8 +337,9 @@ function HasilKuis({ kepala, daftarSoal, pilihan, capaian, ulangiSalah, saatUlan
           {tinjau
             ? <a className="tautan-aksi" href={tinjau.tautanUlang}>{t('latihan.kerjakan_lagi')}</a>
             : benar < daftarSoal.length
-              ? <button type="button" className="aw-btn aw-btn-primary" onClick={saatUlangiSalah}>{t('latihan.ulangi_yang_salah')}</button>
+              ? <button type="button" className="aw-btn aw-btn-primary" onClick={saatUlangiSalah}>{t('latihan.ulangi_soal_belum_benar')}</button>
               : <button type="button" className="aw-btn aw-btn-primary" onClick={saatUlang}>{t('latihan.kerjakan_lagi')}</button>}
+          {!tinjau && benar < daftarSoal.length && <button type="button" className="tautan-aksi" onClick={saatUlang}>{t('latihan.kerjakan_lagi')}</button>}
           <a className="tautan-aksi" href={tinjau ? tautanRiwayatLatihan() : tautanLatihan('kuis')}>{tinjau ? t('latihan.riw_judul') : t('latihan.pilih_kuis_lain')}</a>
         </div>
       </div>
@@ -313,7 +354,7 @@ function HasilKuis({ kepala, daftarSoal, pilihan, capaian, ulangiSalah, saatUlan
               <li key={soal.kode}>
                 <details className={tepat ? 'butir-pembahasan benar' : 'butir-pembahasan salah'} open={!tepat}>
                   <summary>
-                    <span className="status-butir"><Ikon nama={tepat ? 'benar' : 'salah'} ukuran={16} />{tepat ? t('latihan.benar') : t('latihan.salah')}</span>
+                    <span className="status-butir"><Ikon nama={tepat ? 'benar' : 'salah'} ukuran={16} />{tepat ? t('latihan.benar') : dipilih === undefined ? t('latihan.tidak_dijawab') : t('latihan.salah')}</span>
                     <span className="soal-butir"><b>{t('latihan.soal_nomor_2', { nomor: urutan + 1 })}</b> <Sebaris isi={soal.pertanyaan} /></span>
                     <Ikon nama="kembali" ukuran={18} />
                   </summary>
@@ -351,18 +392,18 @@ function HasilKuis({ kepala, daftarSoal, pilihan, capaian, ulangiSalah, saatUlan
  */
 export function TinjauSesiKuis({ idSesi, sesi, repo }: { idSesi: string; sesi?: Sesi | null | undefined; repo?: RepoAkun | null | undefined }) {
   const lokal = bacaSesiKuisSelesai().find(isi => isi.id === idSesi);
-  const [dariServer, setDariServer] = useState<Array<{ kode: string; pilihan: number | null }> | null>(null);
+  const [dariServer, setDariServer] = useState<Array<{ kode: string; pilihan: unknown }> | null>(null);
   const [gagal, setGagal] = useState(false);
   useEffect(() => {
     if (lokal || !sesi || !repo) return;
     let dipakai = true;
-    repo.pengguna.bacaJawabanKuis(idSesi).then(baris => { if (dipakai) setDariServer(baris.map(isi => ({ kode: isi.soalKode, pilihan: isi.indeksPilihan }))); })
+    repo.pengguna.bacaJawabanKuis(idSesi).then(baris => { if (dipakai) setDariServer(baris.map(isi => ({ kode: isi.soalKode, pilihan: isi.pilihan }))); })
       .catch(() => { if (dipakai) setGagal(true); });
     return () => { dipakai = false; };
   }, [idSesi, lokal, sesi?.userId, repo]);
   const jawaban = lokal?.jawaban ?? dariServer;
   const semua = daftarSoalKuis();
-  const gabung = (jawaban ?? []).flatMap(isi => { const soal = semua.find(lain => lain.kode === isi.kode); return soal ? [{ soal, pilihan: isi.pilihan ?? undefined }] : []; });
+  const gabung = (jawaban ?? []).flatMap(isi => { const soal = semua.find(lain => lain.kode === isi.kode); return soal ? [{ soal, pilihan: indeksTersimpan(soal, isi.pilihan) }] : []; });
   const kepala = <div className="bar-ujian"><a className="keluar-ujian" href={tautanRiwayatLatihan()}><Ikon nama="kembali" ukuran={18} />{t('latihan.riw_judul')}</a></div>;
   if (gabung.length === 0) {
     return <Rangka kepala={kepala} hero={<div className="judul-hero-sesi"><h1>{t('latihan.skor')}</h1></div>}><p role={gagal || jawaban ? 'alert' : 'status'}>{t('latihan.riw_hasil_tidak_ada')}</p></Rangka>;

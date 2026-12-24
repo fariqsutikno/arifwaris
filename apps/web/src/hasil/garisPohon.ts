@@ -14,6 +14,8 @@ const JARAK_SAMPING = 14;
 const JARAK_BATANG_DARI_ANAK = 18;
 const SELISIH_BATANG = 9;
 const JUMLAH_TINGGI_BATANG = 4;
+/** Geseran batang turun satu induk ke kanan (masih di bawah kotaknya) bila lurus dengan batang anak keluarga lain (HSL-147). */
+const GESER_BATANG_BERIMPIT = 8;
 
 export const jalurDariRuas = (ruas: Ruas[]) => ruas.map(([x1, y1, x2, y2]) => `M${x1},${y1}L${x2},${y2}`).join('');
 
@@ -53,14 +55,23 @@ export function susunGaris(kotak: (id: IdOrang) => Kotak | null, letak: TataLeta
     return ujung?.titik;
   };
 
+  /** Batang dari bawah kotak induk; digeser bila lurus dengan batang tegak ke anak keluarga lain (anak istri 4 tepat di bawah istri 3). */
+  const batangDariKotak = (id: IdOrang, urutanKeluarga: number): [number, number] | null => {
+    const k = kotak(id);
+    if (!k) return null;
+    const berimpit = letak.keluarga.some((lain, urutan) => urutan !== urutanKeluarga
+      && lain.anak.some(idAnak => { const kotakAnak = kotak(idAnak); return !!kotakAnak && Math.abs(kotakAnak.tengahX - k.tengahX) < 1 && kotakAnak.atas > k.bawah; }));
+    return [berimpit ? Math.min(k.tengahX + GESER_BATANG_BERIMPIT, k.kanan - GESER_BATANG_BERIMPIT) : k.tengahX, k.bawah];
+  };
+
   const semuaKotak = letak.baris.flat().map(kotak).filter((k): k is Kotak => !!k);
   // Keluarga yang anaknya di baris sama mendapat ketinggian batang berbeda, supaya garis mendatarnya tidak menumpuk.
   const jumlahDiBaris = new Map<number, number>();
-  for (const { orangTua, anak } of letak.keluarga) {
+  letak.keluarga.forEach(({ orangTua, anak }, urutanKeluarga) => {
     const titikAwal = orangTua.length === 2 ? garisNikah(orangTua[0]!, orangTua[1]!)
-      : titikDariRel(orangTua[0]!) ?? (() => { const k = kotak(orangTua[0]!); return k ? [k.tengahX, k.bawah] as [number, number] : null; })();
+      : titikDariRel(orangTua[0]!) ?? batangDariKotak(orangTua[0]!, urutanKeluarga);
     const daftarAnak = anak.map(kotak).filter((k): k is Kotak => !!k);
-    if (!titikAwal || daftarAnak.length === 0) continue;
+    if (!titikAwal || daftarAnak.length === 0) return;
     // Anak yang terbungkus ke beberapa baris tampilan: tiap baris punya batang sendiri, disambung lewat batang samping di kiri.
     const barisTampil = [...new Set(daftarAnak.map(k => Math.round(k.atas)))].sort((a, b) => a - b);
     // Batang samping di kiri semua kotak pada baris tampil yang dilewatinya, supaya tidak menembus kotak kerabat lain di baris itu.
@@ -80,7 +91,7 @@ export function susunGaris(kotak: (id: IdOrang) => Kotak | null, letak: TataLeta
       ruas.push([Math.min(...semuaX), yBatang, Math.max(...semuaX), yBatang]);
       for (const k of anakBaris) ruas.push([k.tengahX, yBatang, k.tengahX, k.atas]);
     }
-  }
+  });
   for (const [a, b] of letak.pasanganSaja) garisNikah(a, b);
   return { ruas, cincin };
 }

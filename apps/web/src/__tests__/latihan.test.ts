@@ -81,7 +81,7 @@ describe('latihan (spec kanvas 6)', () => {
 
 describe('penomoran kembar', () => {
   it('nomorKembar hanya menomori label yang sama', () => {
-    expect(nomorKembar(['A', 'B', 'A'])).toEqual(['A 1', 'B', 'A 2']);
+    expect(nomorKembar(['A', 'B', 'A'])).toEqual(['A pertama', 'B', 'A kedua']);
   });
 
   it('dua orang bernama sama dalam satu kartu diberi nomor di chip', () => {
@@ -89,7 +89,7 @@ describe('penomoran kembar', () => {
     const [satu, dua] = hitungIsian(k.graf, 'PEWARIS').ANAK_LK!;
     const beri = (id: string) => { k = { ...k, graf: { ...k.graf, orang: { ...k.graf.orang, [id]: { ...k.graf.orang[id]!, nama: 'Budi' } } } }; };
     beri(satu!); beri(dua!);
-    expect(labelOrangDiKartu(k, 'PEWARIS').map(o => o.label)).toEqual(['Budi (Anak laki-laki) 1', 'Budi (Anak laki-laki) 2']);
+    expect(labelOrangDiKartu(k, 'PEWARIS').map(o => o.label)).toEqual(['Budi (Anak laki-laki) pertama', 'Budi (Anak laki-laki) kedua']);
   });
 
   it('judul mayit kembar bernomor dan unik', () => {

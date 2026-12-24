@@ -6,7 +6,10 @@ import type { PredikatSoal } from './tanggaBantuan';
 
 const KUNCI_BANTUAN_SOAL = 'arif-waris:bantuan-soal';
 
-export interface BantuanSoal { xpHangus: boolean; predikat?: PredikatSoal; /** Waktu aktif penyelesaian terakhir (detik), untuk kolom Waktu di Riwayat tamu. */ detikAktif?: number | undefined }
+/** Keadaan tangga bantuan percobaan yang sedang berjalan, supaya muat ulang tidak menghapusnya (LAT-006). */
+export interface TanggaTersimpan { revisi?: string | undefined; usaha: number; salah: number; dibuka: string[]; tingkatPetunjuk: Record<string, 1 | 2>; terakhirDiperiksa?: string | undefined }
+
+export interface BantuanSoal { xpHangus: boolean; tangga?: TanggaTersimpan; predikat?: PredikatSoal; /** Waktu aktif penyelesaian terakhir (detik), untuk kolom Waktu di Riwayat tamu. */ detikAktif?: number | undefined }
 
 function bacaSemua(): Record<string, BantuanSoal> {
   try {
@@ -27,4 +30,10 @@ const ubah = (kode: string, bagian: Partial<BantuanSoal>): void => {
 export const tandaiXpHangus = (kode: string): void => ubah(kode, { xpHangus: true });
 /** Penyelesaian baru menggantikan waktu penyelesaian lama (undefined = soal tak dihitung waktunya). */
 export const catatPredikatSoal = (kode: string, predikat: PredikatSoal, detikAktif?: number): void => ubah(kode, { predikat, detikAktif });
+export const simpanTanggaSoal = (kode: string, tangga: TanggaTersimpan): void => ubah(kode, { tangga });
+/** Tangga dari revisi soal lain tidak dipakai (kolomnya bisa berbeda). */
+export function bacaTanggaSoal(kode: string, revisi?: string): TanggaTersimpan | undefined {
+  const tangga = bacaBantuanSoal(kode).tangga;
+  return tangga && (tangga.revisi ?? undefined) === (revisi ?? undefined) ? tangga : undefined;
+}
 export const hapusSemuaBantuanSoal = (): void => { simpanMentah(KUNCI_BANTUAN_SOAL, '{}'); };

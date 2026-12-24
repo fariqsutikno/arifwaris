@@ -1,53 +1,30 @@
-// Panel kaca di hero Awal Lab (pola sama dengan panel "Lanjutkan" di Belajar): satu aksi utama. Ada kasus berjalan →
-// pohon keluarganya dan tombol Lanjutkan. Kasus lengkap memakai pohon + pita bagian dari engine (jalankan + ringkas,
-// sama dengan layar Hasil); kasus belum lengkap memakai pohon susunan saja, engine tidak dipanggil.
-// Tanpa kasus → tidak dirender (memulai ada di bagian Mulai kasus baru). Kasus apa pun yang berjalan (bahkan baru memilih jenis kelamin) bisa dilanjutkan.
+// Panel kaca di hero Awal Lab: pohon kasus terakhir dan satu aksi, Lanjutkan. Tanpa kasus → tidak dirender (memulai ada di
+// Kasus baru). Kasus apa pun yang berjalan (bahkan baru memilih jenis kelamin) bisa dilanjutkan; pohon muncul begitu ada kerabat.
 
-import { useMemo } from 'react';
-import { Pohon } from '../../hasil/Pohon';
-import { PratinjauPohon } from '../../hasil/PratinjauPohon';
-import { PenyediaSorot } from '../../hasil/sorot';
-import { bisaDiringkas, ringkas } from '../../hasil/ringkasan';
-import { jalankan } from '@waris/latihan';
 import type { Kasus } from '../../kasus';
 import { ringkasKasus } from '../../riwayat';
-import { PohonSusunan } from './PohonSusunan';
 import { panah, t } from '../../terjemah';
+import { PohonSusunan } from './PohonSusunan';
 
-const SKALA_MAKS = 1.3;
-// Warna ruas pita bagian, satu per penerima (sama dengan hero Beranda).
-const WARNA_RUAS = ['#6ee9b0', '#f6c86a', '#8ec5ff', '#f7a8c4', '#c9a8f7'];
+const SKALA_HERO = 1;
 
 interface Props { kasusTerakhir: Kasus | null; saatLanjut: () => void }
 
 export function HeroLab({ kasusTerakhir, saatLanjut }: Props) {
-  const ringkasan = useMemo(() => {
-    if (!kasusTerakhir || !ringkasKasus(kasusTerakhir).lengkap) return null;
-    const tampil = jalankan(kasusTerakhir);
-    return bisaDiringkas(tampil) ? ringkas(kasusTerakhir, tampil) : null;
-  }, [kasusTerakhir]);
   if (!kasusTerakhir) return null;
   const { judul, keterangan } = ringkasKasus(kasusTerakhir);
+  const adaKerabat = Object.keys(kasusTerakhir.graf.orang).length > 1;
   return (
-    <section className="panel-lab" aria-label={t('hitung.lab_pohon_kasus', { nama: judul })}>
-      <div className="lab-panggung">
-        {ringkasan
-          ? <PratinjauPohon skalaMaks={SKALA_MAKS}><PenyediaSorot><Pohon graf={kasusTerakhir.graf} ringkasan={ringkasan} urutanWafat={[]} bentuk="sederhana" sedangMenebak={false} sembunyiNominal={false} saatPilih={() => {}} /></PenyediaSorot></PratinjauPohon>
-          : <PohonSusunan kasus={kasusTerakhir} skalaMaks={SKALA_MAKS} />}
-        {ringkasan && (
-          <div className="pita-bagian" aria-hidden="true">
-            {ringkasan.penerima.map((orang, urutan) => (
-              <span key={orang.id} style={{ width: `${Number(orang.saham * 10000n / ringkasan.penyebut) / 100}%`, background: WARNA_RUAS[urutan % WARNA_RUAS.length] }} />
-            ))}
-          </div>
-        )}
-      </div>
-      <button type="button" className="pil-terang kartu-lanjut-hero" onClick={saatLanjut}>
-        <span className="label-langkah">{t('hitung.lab_lanjutkan')}</span>
-        <b>{judul}</b>
-        <span className="keterangan">{keterangan}</span>
-        <span className="panah-bulat" aria-hidden="true">{panah()}</span>
+    <div className="lab-panel">
+      {adaKerabat && <div aria-hidden="true"><PohonSusunan kasus={kasusTerakhir} skalaMaks={SKALA_HERO} /></div>}
+      <button type="button" className="lab-lanjut" onClick={saatLanjut}>
+        <span className="lab-lanjut-teks">
+          <small>{t('hitung.lab_lanjutkan')}</small>
+          <b>{judul}</b>
+          <small>{keterangan}</small>
+        </span>
+        <span className="lab-bulat" aria-hidden="true">{panah()}</span>
       </button>
-    </section>
+    </div>
   );
 }

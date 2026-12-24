@@ -183,7 +183,7 @@ function periksaKejadian(input: InputMunasakhat): Extract<HasilMunasakhat, { sta
     }
     if (metodeGharqa(input.dasar.ruleset, kejadian.keadaan).metode === 'skenario') {
       return { status: 'TIDAK_DIDUKUNG', mayit, refs: ['R13-10'],
-        alasan: 'Kelompok gharqa keadaan terlupakan [SYF] ditahan per skenario urutan (R13-10); belum didukung di tengah rantai munasakhat.' };
+        alasan: 'Kelompok gharqa keadaan terlupakan [SYF] ditahan per skenario urutan; belum didukung di tengah rantai munasakhat.' };
     }
   }
   return undefined;

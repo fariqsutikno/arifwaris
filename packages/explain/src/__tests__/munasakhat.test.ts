@@ -20,7 +20,7 @@ describe('M2 — penjelasan munasakhat', () => {
 
   test('susunan bagian: pembukaan, tiap mayit, hasil akhir', () => {
     expect(e.daftarBagian.map(potonganIni => potonganIni.judul)).toEqual([
-      'Kematian berantai', 'Pembagian harta almarhum', 'Bagian anak perempuan diteruskan', 'Hasil akhir',
+      'Kematian berantai', 'Pembagian harta almarhum', 'Bagian anak perempuan diteruskan', 'Hasil akhir seluruh keluarga',
     ]);
   });
 
@@ -31,7 +31,7 @@ describe('M2 — penjelasan munasakhat', () => {
       'Susunan ahli warisnya berubah dari satu kematian ke kematian berikutnya (keadaan ketiga), jadi bagian tiap orang yang wafat '
         + 'diteruskan satu per satu.',
       'Yang diteruskan hanyalah bagian dari harta almarhum yang sampai kepada mereka, bukan pembagian waris atas seluruh harta '
-        + 'mereka. Hutang, wasiat, dan harta lain milik mereka diselesaikan oleh ahli warisnya masing-masing.',
+        + 'mereka. Utang, wasiat, dan harta lain milik mereka diselesaikan oleh ahli warisnya masing-masing.',
     ]);
   });
 
@@ -63,7 +63,7 @@ describe('M2 — penjelasan munasakhat', () => {
 
   test('nominal hanya dari harta mayit pertama', () => {
     const e2 = jelaskanKasus({ ...M2.input, dasar: { ...M2.input.dasar, tirkah: { kotor: 72_000_000n, tajhiz: 0n, hutang: 0n, wasiat: 0n } } });
-    expect(daftarTeks(e2, 3).slice(1)).toEqual(['Istri: 16/72 (diringkas 2/9) = Rp16.000.000.', 'Anak laki-laki: 56/72 (diringkas 7/9) = Rp56.000.000.']);
+    expect(daftarTeks(e2, 3).slice(1)).toEqual(['Istri: 16/72 (diringkas 2/9) = Rp 16.000.000.', 'Anak laki-laki: 56/72 (diringkas 7/9) = Rp 56.000.000.']);
     expect(e2.daftarBagian[2]!.daftarBab.some(babIni => babIni.judul.includes('Menghitung harta'))).toBe(false);
   });
 });

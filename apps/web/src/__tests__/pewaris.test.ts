@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { tambahAhliWaris } from '../checklist';
 import { kasusBaru, type Kasus } from '../kasus';
-import { gantiJenisKelaminPewaris, ubahNamaPewaris } from '../pewaris';
+import { BATAS_NAMA_HURUF, gantiJenisKelaminPewaris, ubahNamaPewaris } from '../pewaris';
 
 describe('pewaris', () => {
   it('ganti jenis kelamin membawa jenisKasus, pintu, tahun wafat, harta, dan nama; keluarga dan kelompokDijawab kosong', () => {
@@ -29,5 +29,13 @@ describe('pewaris', () => {
     const bernama = ubahNamaPewaris(kasusBaru('L'), 'Karto');
     expect(bernama.graf.orang.PEWARIS?.nama).toBe('Karto');
     expect(ubahNamaPewaris(bernama, '').graf.orang.PEWARIS).not.toHaveProperty('nama');
+  });
+});
+
+describe('nama almarhum (LAB-018)', () => {
+  const namaDi = (kasus: Kasus) => kasus.graf.orang[kasus.graf.idPewaris]!.nama;
+  it('nama dipotong sampai batas dan nama hanya spasi dianggap kosong', () => {
+    expect(namaDi(ubahNamaPewaris(kasusBaru('L'), 'Z'.repeat(10_000)))).toHaveLength(BATAS_NAMA_HURUF);
+    expect(namaDi(ubahNamaPewaris(kasusBaru('L'), '   '))).toBeUndefined();
   });
 });

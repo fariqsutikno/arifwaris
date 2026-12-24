@@ -1,10 +1,11 @@
 // Langkah 3: dua kelompok. (1) "Dibayar dulu dari harta": jenazah → hutang → wasiat, berurutan, alasan di balik ikon ⓘ.
 // (2) "Yang akan dibagi": hitungan berjalan dari hitungTirkah engine, termasuk pemangkasan wasiat di atas 1/3.
 
-import { hitungTirkah } from '@waris/engine';
+import { hitungTirkah, potongTirkah } from '@waris/engine';
 import { formatRupiah } from '../../format';
 import type { Kasus } from '../../kasus';
 import { TEKS_KEWAJIBAN } from '../../konten/harta';
+import { CatatanPotongan } from './CatatanPotongan';
 import { IsianUang } from './IsianUang';
 import { t } from '../../terjemah';
 
@@ -12,7 +13,8 @@ interface Props { kasus: Kasus; ubah: (fungsiUbah: (kasus: Kasus) => Kasus) => v
 
 export function LangkahKewajiban({ kasus, ubah }: Props) {
   const { jejak } = hitungTirkah(kasus.tirkah);
-  const nilaiUntuk = { tajhiz: jejak.tajhiz, hutang: jejak.hutang, wasiat: jejak.wasiatDipakai };
+  const potongan = potongTirkah(kasus.tirkah);
+  const nilaiUntuk = { tajhiz: potongan.tajhizTerbayar, hutang: potongan.hutangTerbayar, wasiat: potongan.wasiatTerbayar };
   return (
     <div className="dua-kolom-isian">
       <section className="grup-isian" aria-labelledby="judul-potongan">
@@ -26,12 +28,6 @@ export function LangkahKewajiban({ kasus, ubah }: Props) {
               <IsianUang id={`kewajiban-${kunci}`} label={label} nilai={kasus.tirkah[kunci]} info={alasan}
                 {...(kunci === 'wasiat' ? { keterangan: t('hitung.maks_batas_1_3_dari_sisa', { batas: formatRupiah(jejak.wasiatBatas) }) } : {})}
                 saatUbah={nilai => ubah(k => ({ ...k, tirkah: { ...k.tirkah, [kunci]: nilai } }))} />
-              {kunci === 'wasiat' && jejak.wasiatButuhIjazah > 0n && (
-                <p className="peringatan-isian" role="status">
-                  {t('hitung.wasiat_dipangkas_jadi_dipakai_batas_1',
-                    { dipakai: formatRupiah(jejak.wasiatDipakai), lebih: formatRupiah(jejak.wasiatButuhIjazah) })}
-                </p>
-              )}
             </li>
           ))}
         </ol>
@@ -46,6 +42,7 @@ export function LangkahKewajiban({ kasus, ubah }: Props) {
           ))}
           <div className="garis-total"><b>{t('hitung.untuk_ahli_waris')}</b><b className="hitungan-total">{formatRupiah(jejak.bersih)}</b></div>
         </div>
+        <CatatanPotongan potongan={potongan} />
         <p className="catatan">{t('hitung.kewajiban_dibagi_ket')}</p>
       </section>
     </div>

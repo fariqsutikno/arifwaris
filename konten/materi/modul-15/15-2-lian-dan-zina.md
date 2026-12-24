@@ -3,8 +3,8 @@ slug: 15-2-lian-dan-zina
 modul: 15
 urutan: 2
 judul: Anak li'an dan anak zina
-tujuan: Setelah pelajaran ini kamu bisa menentukan keputusan pembagian dan batas penerapannya pada kasus yang dibahas.
-durasi: 10
+tujuan: Setelah pelajaran ini kamu bisa menentukan jalur waris anak li’an dan anak zina.
+durasi: 7
 tahap: ahli-waris
 prasyarat: 15-1-murtad
 singgung: 15-3-laqith
@@ -12,12 +12,14 @@ singgung: 15-3-laqith
 
 ```alur
 tahap: ahli-waris
-tanya: Apa yang perlu dipastikan sebelum bagian pada kasus ini dapat diserahkan?
+tanya: Lewat jalur siapa anak ini saling mewarisi?
 bekal: urutan keputusan dan hasil pelajaran [[>15-1-murtad]]
-hasil: keputusan mengenai penerima, bagian yang pasti, dan hal yang perlu diselesaikan lebih dahulu
+hasil: daftar kerabat yang sah dan arah sisa harta
 ```
 
 ## Gambaran masalah
+
+Anak li’an dan anak zina adalah istilah fikih untuk mengatur nasab dan waris, bukan penilaian terhadap anak. Anak tidak menanggung kesalahan orang tuanya.
 
 Seorang anak yang nasab ayahnya terputus melalui li’an masih mempunyai hubungan nasab dengan ibunya. Karena itu, daftar kerabatnya tidak boleh diputus seluruhnya hanya karena hubungan dengan ayah tidak menjadi jalur waris.
 
@@ -31,19 +33,21 @@ Anak li'an dan anak zina | jalur ayah putus, jalur ibu tetap
   Jalur ayah | tidak saling mewarisi -> #2
   Jalur ibu | tetap saling mewarisi -> #2
     Saudara dari ibu | menjadi saudara seibu -> #2
-  Ashabah ibu | tidak otomatis jadi ashabah anak -> #3
+  Ashabah ibu | bukan ashabah anak ini -> #3
   Akibat pada sisa | radd bila tidak ada ashabah yang sah -> #4
 ```
 
 ## Tulis jalur ibu dan ayah secara terpisah
 
-Pada anak li’an dan anak zina, tidak ada saling mewarisi dengan ayah biologis dan kerabat ayah melalui hubungan tersebut. Hubungan dengan ibu dan kerabat ibu tetap menjadi jalur saling mewarisi. Saudara dari ibu menjadi saudara seibu baginya.
+Pada anak li’an dan anak zina, tidak ada saling mewarisi dengan ayah biologis dan kerabat ayah melalui hubungan tersebut. Hubungan dengan ibu dan kerabat ibu tetap menjadi jalur saling mewarisi. Saudara dari ibu menjadi saudara seibu baginya. Termasuk saudara kembarnya: mereka saling mewarisi sebagai saudara seibu.
 
 ```matriks
 kolom: Jalur ayah | Jalur ibu
 Saling mewarisi | **Tidak** ada dengan ayah biologis dan kerabat ayah | **Tetap ada** dengan ibu dan kerabat ibu
 Saudara | Tidak dihitung dari jalur ini | Menjadi **saudara seibu**
 ```
+
+Anak zina diperlakukan seperti anak li’an, dengan satu beda penting. Nasabnya tidak bisa disambungkan ke laki-laki itu walaupun ia mengakuinya. Anak li’an tersambung lagi bila ayahnya menarik li’annya.
 
 Status hubungan nasab harus diketahui lebih dahulu; jangan menyimpulkannya dari nama keluarga atau dugaan tentang perkawinan. Ketentuan anak zina dan li’an dalam sumber ini tidak boleh langsung diperluas kepada seluruh persoalan pencatatan perkawinan.
 
@@ -54,36 +58,27 @@ judul: Cara mengingat: dua jalur
 penutup: Tulis kedua jalur **terpisah** sebelum menghitung.
 ```
 
-```dasar
-Ketentuan bagian ini mengikuti posisi Syafi’i dan rincian kaidah pada sumber pembahasan ini.
-rujukan: R13-11, R13-12
-```
-
 ```soal
 kode: K-15.2-3
 tingkat: menengah
 tanya: Anak li’an wafat meninggalkan ibu dan seorang saudara dari ibu. Bagaimana kedudukan saudara dari ibu itu?
-- Saudara kandung | Belum tepat. Jalur ayah terputus, jadi tidak ada saudara kandung dari jalur itu ([[#2]]).
-* Saudara seibu | Tepat. Saudara dari ibu menjadi saudara seibu baginya.
 - Bukan ahli waris sama sekali | Belum tepat. Hubungan dengan ibu dan kerabat ibu tetap menjadi jalur saling mewarisi ([[#2]]).
+* Saudara seibu | Tepat. Saudara dari ibu menjadi saudara seibu baginya.
+- Saudara kandung | Belum tepat. Jalur ayah terputus, jadi tidak ada saudara kandung dari jalur itu ([[#2]]).
+- Saudara sebapak | Belum tepat. Hubungannya lewat ibu, dan jalur ayah sudah terputus oleh li'an.
 pembahasan: Karena nasab ke ibu tetap ada, saudara dari ibu dikelompokkan sebagai saudara seibu.
 rujukan: R13-11
 ```
 
-## Ashabah ibu tidak otomatis menjadi ashabah anak
+## Ashabah ibu bukan ashabah anak ini
 
-Menurut Syafi’i, kerabat ashabah ibu tidak otomatis menjadi ashabah anak ini. Jika tidak ada ashabah yang sah, sisa dikembalikan dengan radd kepada penerimanya, seperti ibu atau saudara seibu, ketika baitul mal tidak teratur. Jika baitul mal syar’i tegak, berlaku arah ke baitul mal sesuai ketentuan radd.
+Menurut Syafi'i, kerabat ashabah ibu bukan ashabah anak ini. Jika tidak ada ashabah yang sah, sisa dikembalikan dengan [[radd|radd]] kepada penerimanya, seperti ibu atau saudara seibu, ketika baitul mal tidak teratur. Jika baitul mal syar’i tegak, berlaku arah ke baitul mal sesuai ketentuan radd.
 
 Rumusan itu tidak berarti anak tersebut sepanjang hidupnya mustahil mempunyai ashabah: keturunannya sendiri atau hubungan wala’ tetap mempunyai ketentuan masing-masing. Yang ditolak ialah menjadikan ashabah ibu sebagai ashabahnya hanya karena hubungan dengan ibu.
 
 ```lipat
 judul: Pendapat lain tentang ashabah ibu
-Pendapat Hanafi dan satu riwayat Hanbali mengenai ashabah ibu berbeda; jangan memasukkannya sebagai posisi Syafi’i. Ada juga pendapat lain bahwa ashabah ibu menjadi ashabahnya (disebut dari Ibnu Mas'ud dan Ibnu 'Umar), tetapi itu bukan pilihan Syafi'i.
-```
-
-```dasar
-Ketentuan bagian ini mengikuti posisi Syafi’i dan rincian kaidah pada sumber pembahasan ini.
-rujukan: R13-11, R13-12
+Pendapat Hanafi dan satu riwayat Hanbali mengenai ashabah ibu berbeda; jangan memasukkannya sebagai posisi Syafi'i. Ada juga pendapat lain bahwa ashabah ibu menjadi ashabahnya (disebut dari Ibnu Mas'ud dan Ibnu 'Umar), tetapi itu bukan pilihan Syafi'i.
 ```
 
 ## Periksa akibatnya pada sisa harta
@@ -104,11 +99,12 @@ Bila tidak ada, ke mana sisa? -> radd ke penerima bila baitul mal tidak teratur
 kode: K-15.2-4
 tingkat: sulit
 tanya: Temanmu berkata, "Paman dari ibu pasti ashabah anak li'an, karena ia keluarga terdekat yang tersisa." Bagaimana kamu menilainya?
-- Benar, kerabat ibu selalu menjadi ashabah | Belum tepat. Menurut Syafi'i ashabah ibu tidak otomatis menjadi ashabah anak ([[#3]]).
-* Keliru menurut Syafi'i: paman dari ibu bukan pengambil sisa sebagai ashabah; sisa dikembalikan lewat radd bila syaratnya terpenuhi | Tepat. Itu bedanya dengan pendapat lain.
+- Benar, kerabat ibu selalu menjadi ashabah | Belum tepat. Menurut Syafi'i ashabah ibu bukan ashabah anak ini ([[#3]]).
 - Keliru: paman dari ibu tidak punya hubungan apa pun | Belum tepat. Hubungan dengan kerabat ibu tetap ada, hanya bukan sebagai ashabah ([[#2]]).
+* Keliru menurut Syafi'i: paman dari ibu bukan pengambil sisa sebagai ashabah; sisa dikembalikan lewat radd bila syaratnya terpenuhi | Tepat. Itu bedanya dengan pendapat lain.
+- Keliru menurut Syafi'i: paman dari ibu mendapat 1/6 sebagai bagian pasti | Belum tepat. Paman dari ibu tidak pernah memiliki bagian pasti.
 pembahasan: Ada hubungan dengan kerabat ibu, tetapi hubungan itu tidak menjadikannya ashabah anak.
-rujukan: R13-12
+rujukan: R13-11
 ```
 
 ```tebak
@@ -135,30 +131,30 @@ harapan: IBU 1; ashl 1
 ```soal
 kode: K-15.2-1
 tingkat: dasar
-tanya: Dengan siapa jalur nasab waris tetap ada?
-* Ibu dan kerabat ibu menurut hubungan masing-masing | Tepat. Perhatikan syarat dan akibatnya pada penjelasan pelajaran ini.
+tanya: Setelah nasab ke ayah terputus karena li’an, dengan siapa jalur nasab waris anak itu tetap ada?
+- Tidak ada kerabat sama sekali | Belum tepat. Hubungan dengan ibu tetap ada. Lihat [[#2]].
 - Seluruh kerabat ayah biologis | Belum tepat. Jalur ayah yang dibahas terputus. Lihat [[#2]].
-- Tidak ada kerabat sama sekali | Belum tepat. Hubungan dengan ibu tetap ada. Lihat [[#3]].
-pembahasan: Ibu dan kerabat ibu menurut hubungan masing-masing. Keputusan mengikuti hubungan, keadaan, dan ketentuan yang telah dibedakan di atas.
+* Ibu dan kerabat ibu menurut hubungan masing-masing | Tepat. Yang terputus hanya jalur ayah.
+pembahasan: Li’an memutus saling mewarisi dengan ayah dan kerabat ayah, tetapi tidak memutus hubungan dengan ibu.
 rujukan: R13-11, R13-12
 ```
 
 ```soal
 kode: K-15.2-2
 tingkat: dasar
-tanya: Apakah ashabah ibu otomatis menjadi ashabah anak menurut Syafi’i?
-* Tidak | Tepat. Perhatikan syarat dan akibatnya pada penjelasan pelajaran ini.
-- Ya, selalu | Belum tepat. Itu bukan posisi Syafi’i. Lihat [[#2]].
+tanya: Apakah ashabah ibu menjadi ashabah anak li’an menurut Syafi'i?
+* Tidak | Tepat. Hubungan lewat ibu tidak membuat mereka ashabah anak ini.
 - Ya, jika harta belum habis | Belum tepat. Sisa harta tidak menciptakan hubungan ashabah. Lihat [[#3]].
-pembahasan: Tidak. Keputusan mengikuti hubungan, keadaan, dan ketentuan yang telah dibedakan di atas.
+- Ya, selalu | Belum tepat. Itu bukan posisi Syafi'i. Lihat [[#3]].
+pembahasan: Menurut Syafi'i, bila tidak ada ashabah yang sah, sisa dikembalikan dengan radd ketika baitul mal tidak teratur.
 rujukan: R13-11, R13-12
 ```
 
 ## Ringkasnya
 
-Penentuan status dan hubungan nasab mendahului penghitungan bagian. Jangan membentuk sebab waris hanya dari pengasuhan atau dugaan hubungan keluarga.
+Tulis jalur ayah dan ibu secara terpisah.
 
-- Ibu dan kerabat ibu menurut hubungan masing-masing.
-- Tidak.
+- Jalur ibu dan kerabat ibu tetap berlaku.
+- Ashabah ibu bukan ashabah anak menurut Syafi'i.
 
 Pertanyaan berikutnya dilanjutkan pada [[>15-3-laqith]].

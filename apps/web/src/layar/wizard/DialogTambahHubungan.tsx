@@ -11,13 +11,18 @@ import { DialogKonfirmasi } from '../../ui/Dialog';
 import { Pilihan } from './DialogTambahOrang';
 import { t } from '../../terjemah';
 
+// Kunci t() harus literal (dijaga tes diksi).
+const TAUTAN_TAMBAH_DULU = { pasangan: () => t('hitung.pohon.tambah_dulu_pasangan'), anak: () => t('hitung.pohon.tambah_dulu_anak'), saudara: () => t('hitung.pohon.tambah_dulu_saudara') };
+
 interface Props { kasus: Kasus; idPusat: IdOrang; hubungan: KunciHubungan; saatSelesai: (graf: GrafKeluarga) => void; saatBatal: () => void;
   /** Di isian keluarga orangnya sudah punya barisnya sendiri, jadi nama tidak wajib. */
   namaOpsional?: boolean;
-  /** Mengganti galat "perantaranya belum ada" dengan petunjuk dan tautan ke tempat mencatatnya. */
-  petunjukKosong?: (langkah: number) => ReactNode }
+  /** Perantara belum ada: tutup dialog ini dan buka dialog tambah perantara itu. */
+  saatTambahDulu?: (idOrang: IdOrang, aksi: 'pasangan' | 'anak' | 'saudara') => void;
+  /** Isian keluarga mengarahkan ke bagian tempat perantaranya dicatat; null = tidak ada arahan khusus. */
+  petunjukKosong?: () => ReactNode }
 
-export function DialogTambahHubungan({ kasus, idPusat, hubungan, saatSelesai, saatBatal, namaOpsional = false, petunjukKosong }: Props) {
+export function DialogTambahHubungan({ kasus, idPusat, hubungan, saatSelesai, saatBatal, namaOpsional = false, saatTambahDulu, petunjukKosong }: Props) {
   const jalur = HUBUNGAN[hubungan];
   const [nama, setNama] = useState('');
   const [jenisKelamin, setJenisKelamin] = useState<'L' | 'P' | null>(null);
@@ -32,11 +37,12 @@ export function DialogTambahHubungan({ kasus, idPusat, hubungan, saatSelesai, sa
   const jawab = (indeks: number, nilai: string) => setPilihan([...pilihan.slice(0, indeks), nilai]);
   return (
     <DialogKonfirmasi judul={t('hitung.pohon.judul_hubungan', { hubungan: jalur.label, nama: namaSingkat(kasus, idPusat) })} labelLanjut={t('hitung.pohon.simpan')} labelBatal={t('hitung.pohon.batal')}
-      lanjutNonaktif={!bisaSimpan} saatLanjut={() => { if ('graf' in hasil) saatSelesai(hasil.graf); }} saatBatal={saatBatal}>
+      lanjutNonaktif={!bisaSimpan} alasanNonaktif={t('umum.lengkapi_dulu')} saatLanjut={() => { if ('graf' in hasil) saatSelesai(hasil.graf); }} saatBatal={saatBatal}>
       <label className="isian isian-kecil">
         <span>{wajibNama ? t('hitung.pohon.nama_wajib') : t('hitung.pohon.nama_orang_opsional')}</span>
         <input type="text" value={nama} onChange={e => setNama(e.target.value)} autoComplete="off" />
       </label>
+      <p className="kecil redup">{t('hitung.pohon.catatan_nama')}</p>
       {jalur.tanyaKelamin && (
         <Pilihan label={t('hitung.pohon.kelamin')} nilai={jenisKelamin} saatPilih={nilai => setJenisKelamin(nilai as 'L' | 'P')}
           daftar={[{ nilai: 'L', label: t('hitung.pohon.laki_laki') }, { nilai: 'P', label: t('hitung.pohon.perempuan') }]} />
@@ -49,7 +55,14 @@ export function DialogTambahHubungan({ kasus, idPusat, hubungan, saatSelesai, sa
         <Pilihan label={hasil.pertanyaan.judul} nilai={pilihan[hasil.pertanyaan.indeks] ?? null} daftar={hasil.pertanyaan.pilihan}
           saatPilih={nilai => jawab(hasil.pertanyaan.indeks, nilai)} />
       )}
-      {'langkahKosong' in hasil && petunjukKosong ? petunjukKosong(hasil.langkahKosong!) : galat && <p role="alert" className="isian-salah">{galat}</p>}
+      {('perluDulu' in hasil && petunjukKosong?.()) || (galat && (
+        <p role="status">
+          {galat}
+          {'perluDulu' in hasil && hasil.perluDulu && saatTambahDulu && (
+            <> <button type="button" className="tautan-teks" onClick={() => saatTambahDulu(hasil.perluDulu!.idOrang, hasil.perluDulu!.aksi)}>{TAUTAN_TAMBAH_DULU[hasil.perluDulu.aksi]()}</button></>
+          )}
+        </p>
+      ))}
     </DialogKonfirmasi>
   );
 }

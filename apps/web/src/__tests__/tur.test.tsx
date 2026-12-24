@@ -39,3 +39,10 @@ it('Esc dan klik area gelap menutup tur', () => {
   fireEvent.click(document.querySelector('.tur-tirai')!);
   expect(saatSelesai).toHaveBeenCalledTimes(2);
 });
+
+it('tidak tampil di rute latihan (tirai tak boleh menelan klik soal)', () => {
+  location.hash = '#/latihan/soal/G1-B-1';
+  render(<Halaman saatSelesai={vi.fn()} />);
+  expect(screen.queryByRole('dialog', { name: 'Tur singkat' })).toBeNull();
+  location.hash = '';
+});

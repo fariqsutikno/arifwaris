@@ -4,22 +4,29 @@
 
 import { useState } from 'react';
 import type { TanggalKira } from '../../kasus';
+import { angkaLatin, t } from '../../terjemah';
 
 const PANJANG_TAHUN = 4;
+const TAHUN_TERAWAL = 1900;
 
 interface Props { label: string; petunjuk?: string; contoh?: string; fokus?: boolean; nilai: TanggalKira | undefined; saatUbah: (tanggal: TanggalKira | undefined) => void }
 
 export function IsianTahun({ label, petunjuk, contoh, fokus, nilai, saatUbah }: Props) {
   const [teks, setTeks] = useState(nilai ? String(nilai.tahun) : '');
   const ubahTeks = (mentah: string) => {
-    const angka = mentah.replace(/\D/g, '').slice(0, PANJANG_TAHUN);
+    const angka = angkaLatin(mentah).replace(/\D/g, '').slice(0, PANJANG_TAHUN);
     setTeks(angka);
-    saatUbah(angka && Number(angka) >= 1 ? { tahun: Number(angka), kiraKira: false } : undefined);
+    saatUbah(tahunWajar(angka) ? { tahun: Number(angka), kiraKira: false } : undefined);
   };
+  // Pesan hanya setelah empat angka lengkap; tahun yang tak wajar tidak disimpan (LAB-037).
+  const tidakWajar = teks.length === PANJANG_TAHUN && !tahunWajar(teks);
   return (
     <label className="isian isian-tahun">
       <span>{label}{petunjuk && <> <span className="opsional">{petunjuk}</span></>}</span>
-      <input autoFocus={fokus} inputMode="numeric" autoComplete="off" value={teks} {...(contoh ? { placeholder: contoh } : {})} onChange={event => ubahTeks(event.target.value)} />
+      <input autoFocus={fokus} inputMode="numeric" autoComplete="off" value={teks} {...(contoh ? { placeholder: contoh } : {})} aria-invalid={tidakWajar || undefined} onChange={event => ubahTeks(event.target.value)} />
+      {tidakWajar && <span className="isian-salah" role="alert">{t('hitung.kanvas.tahun_di_luar_rentang', { awal: String(TAHUN_TERAWAL), akhir: String(new Date().getFullYear()) })}</span>}
     </label>
   );
 }
+
+const tahunWajar = (angka: string) => angka.length === PANJANG_TAHUN && Number(angka) >= TAHUN_TERAWAL && Number(angka) <= new Date().getFullYear();

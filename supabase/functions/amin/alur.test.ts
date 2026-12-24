@@ -64,8 +64,9 @@ describe('contoh berangka [spec 7]', () => {
     expect(takDiminta.catatan.pesanDikirim).toHaveLength(1);
   });
   test('engine tak pasti (TIDAK_DIDUKUNG) mengisi kotak ahli "lainnya"; contoh dibuang tanpa panggilan ke-2', async () => {
-    const kartuHnb = { ...kartuHasil, kasus: { ...kartuHasil.kasus, madzhab: 'HNB' } };
-    const { hasil, catatan } = tanya({ keluaran: [ok('x ⟦0⟧.', { contohKasus: { pewaris: 'laki-laki', ahliWaris: [{ kunci: 'SAUDARA_SEIBU', jumlah: 1 }] } })] }, { kartu: kartuHnb });
+    // radd [MLK] masih TIDAK_DIDUKUNG (R09-7); [HNB] sah sejak T278
+    const kartuMlk = { ...kartuHasil, kasus: { ...kartuHasil.kasus, madzhab: 'MLK' } };
+    const { hasil, catatan } = tanya({ keluaran: [ok('x ⟦0⟧.', { contohKasus: { pewaris: 'laki-laki', ahliWaris: [{ kunci: 'SAUDARA_SEIBU', jumlah: 1 }] } })] }, { kartu: kartuMlk });
     expect((await hasil).badan).toMatchObject({ ok: true, jenis: 'jawaban', contoh: null, perluAhli: 'lainnya' });
     expect(catatan.pesanDikirim).toHaveLength(1);
   });
@@ -216,6 +217,20 @@ describe('cadangan kata kunci AI saat pencarian KB lemah [tingkat C]', () => {
     const { hasil, catatan } = tanyaUmum({ keluaran: ['bukan json', ok('Hajb adalah terhalangnya ahli waris ⟦0⟧.')], skorCari: 1 });
     expect((await hasil).status).toBe(200);
     expect(catatan.pemakaian[0]).toMatchObject({ fitur: 'amin_kata_kunci', berhasil: false });
+  });
+});
+
+describe('izin konteks dicabut (T327)', () => {
+  test('dibaca ulang tiap permintaan: sesudah dicabut tidak ada koin, penyedia, atau simpanan', async () => {
+    let berizin = true;
+    const palsu = buatGerbangPalsu({ keluaran: [ok()] });
+    palsu.gerbang.izinKonteks = async () => berizin;
+    const minta = () => jawab({ pertanyaan: 'Kenapa istri 1/8?', kartu: kartuHasil }, palsu.gerbang, mesin);
+    expect((await minta()).status).toBe(200);
+    const sebelum = structuredClone(palsu.catatan);
+    berizin = false;
+    expect(await minta()).toEqual({ status: 403, badan: { ok: false, galat: 'PERLU_PERSETUJUAN' } });
+    expect(palsu.catatan).toEqual(sebelum);
   });
 });
 

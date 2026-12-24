@@ -110,7 +110,7 @@ export function Wizard({ keadaan, kirim }: { keadaan: KeadaanAplikasi; kirim: (a
   );
   return (
     <main className="halaman-beranda halaman-wizard">
-      <KerangkaLangkah langkah={langkah} stepper={stepper} saatReset={() => setSedangReset(true)} ringkasan={<PanggungPohon kasus={kasus} maksPerBaris={3}
+      <KerangkaLangkah langkah={langkah} stepper={stepper} subjudul={kasus ? (nyata ? t('hitung.jalan_kasus_keluarga') : t('hitung.jalan_belajar')) : undefined} saatReset={() => setSedangReset(true)} ringkasan={<PanggungPohon kasus={kasus} maksPerBaris={3}
         {...(langkah === 3 ? (nyata ? { saatPilihOrang: (id: IdOrang) => setFokusOrang(sebelumnya => ({ id, kali: (sebelumnya?.kali ?? 0) + 1 })) } : { ubah }) : {})} />}>
         {langkah === 1 && <LangkahPewaris kasus={kasus} saatPilih={jenisKelamin => kirim({ jenis: 'PILIH_PEWARIS', jenisKelamin })}
           saatGantiDanKosongkan={jenisKelamin => ubah(k => gantiJenisKelaminPewaris(k, jenisKelamin))}
@@ -135,7 +135,7 @@ export function Wizard({ keadaan, kirim }: { keadaan: KeadaanAplikasi; kirim: (a
         </>}
       </KerangkaLangkah>
       {sedangReset && kasus && (
-        <KonfirmasiKasusBaru kasus={kasus} judul={t('umum.reset_skenario')} labelLanjut={t('umum.reset')} saatBatal={() => setSedangReset(false)}
+        <KonfirmasiKasusBaru kasus={kasus} saatBatal={() => setSedangReset(false)}
           saatLanjut={() => { setSedangReset(false); kirim({ jenis: 'ULANGI' }); }} />
       )}
       <BarBawah saatKembali={saatKembali} status={statusBar} aksi={aksiLanjut} />

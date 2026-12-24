@@ -4,7 +4,7 @@ modul: 11
 urutan: 3
 judul: Keadaan kedua: ahli waris tiap mayit terpisah
 tujuan: Setelah pelajaran ini kamu bisa mengenali kelompok penerima yang terpisah dan menyusun satu jami'ah bersama.
-durasi: 10
+durasi: 7
 tahap: lanjutan
 prasyarat: 11-2-keadaan-pertama
 singgung: 11-4-keadaan-ketiga
@@ -28,7 +28,7 @@ Seorang laki-laki meninggalkan istri, dua anak perempuan yang bukan anak istri i
 
 ```kasus-berkas
 judul: Pembagian berantai
-cerita: Kasus M8: anak perempuan pertama meninggalkan ibu, suami, dan anak laki-laki; anak perempuan kedua meninggalkan ibu dan anak laki-laki; paman meninggalkan istri dan anak laki-laki; istri pewaris pertama meninggalkan ibu dan ayah. Jami'ah akhirnya 576.
+cerita: Kasus M8: anak perempuan pertama meninggalkan ibu, suami, dan anak laki-laki. Anak perempuan kedua meninggalkan ibu dan anak laki-laki. Paman meninggalkan istri dan anak laki-laki. Istri pewaris pertama meninggalkan ibu dan ayah. Jami'ah akhirnya 576.
 berkas: 11-3-keadaan-kedua-m8.waris.json
 harapan: lihat berkas
 ```
@@ -47,7 +47,7 @@ Keadaan kedua | satu jami'ah bersama -> #1
   Hasil | saham akhir setiap kelompok -> #4
 ```
 
-Keadaan kedua bukan sekadar beberapa ahli waris wafat. Kelompok ahli waris setiap mayit berikutnya tidak saling mewarisi dari mayit pertama maupun mayit lain yang sedang diteruskan bagiannya, dan ada lebih dari satu mayit berikutnya seperti itu. Pada M8, para penerima akhir dalam tiap kelompok adalah orang berbeda; ibu anak pertama tidak disamakan dengan ibu anak kedua hanya karena sebutannya sama.
+Keadaan kedua bukan sekadar beberapa ahli waris wafat. Kelompok ahli waris setiap mayit berikutnya tidak saling mewarisi dari mayit pertama maupun mayit lain yang sedang diteruskan bagiannya. Selain itu, ada lebih dari satu mayit berikutnya seperti itu. Pada M8, para penerima akhir dalam tiap kelompok adalah orang berbeda; ibu anak pertama tidak disamakan dengan ibu anak kedua hanya karena sebutannya sama.
 
 Jika hanya satu mayit kedua mempunyai kelompok ahli waris baru, pakai keadaan ketiga sebagai gabungan dua masalah. Jika seorang penerima lama juga mewarisi mayit berikutnya, kelompok tidak sepenuhnya terpisah; periksa [[>11-4-keadaan-ketiga]].
 
@@ -133,9 +133,10 @@ menyusul: Video 4 menit bernarasi: empat kelompok keluarga yang terpisah menyatu
 kode: K-11.3-1
 tingkat: menengah
 tanya: Mengapa M8 dapat dikerjakan sebagai keadaan 2?
+- Karena angka 24 selalu berarti keadaan 2 | Belum tepat. Penyebut tidak menentukan keadaan ([[#2]]).
+- Karena masalah kedua mengalami 'aul | Belum tepat. 'Aul tidak menentukan keadaan; yang menentukan hubungan kelompok penerima.
 * Ada beberapa mayit berikutnya dan kelompok penerimanya sepenuhnya terpisah | Tepat. Kedua syarat dipenuhi.
 - Karena semua penerima pertama akhirnya wafat saja | Belum tepat. Hubungan kelompok juga harus diperiksa ([[#2]]).
-- Karena angka 24 selalu berarti keadaan 2 | Belum tepat. Penyebut tidak menentukan keadaan ([[#2]]).
 pembahasan: Keadaan ditentukan oleh hubungan penerima, bukan angka penyebut.
 rujukan: R12-2
 ```
@@ -144,9 +145,10 @@ rujukan: R12-2
 kode: K-11.3-2
 tingkat: menengah
 tanya: Kebutuhan pengali M8 adalah 3, 3, 8, dan 1. Apa jami'ah dari penyebut pertama 24?
-* 576 | Tepat. Pengali bersama 24, sehingga 24 dikalikan 24.
 - 72 | Belum tepat. Angka ini belum menampung kebutuhan pengali 8 ([[#3]]).
+* 576 | Tepat. Pengali bersama 24, sehingga 24 dikalikan 24.
 - 15 | Belum tepat. Pengali tidak dijumlahkan begitu saja ([[#3]]).
+- 192 | Belum tepat. Itu 24 dikali 8 saja; pengali bersama dari 3, 3, 8, dan 1 adalah 24.
 pembahasan: Gabungan kebutuhan pengali memakai hubungan bilangan, bukan penjumlahan.
 rujukan: R16-12
 ```
@@ -155,9 +157,10 @@ rujukan: R16-12
 kode: K-11.3-3
 tingkat: sulit
 tanya: Temanmu berkata, "Jami'ah M8 diperoleh dengan menjumlahkan semua penyebut kelompok." Bagaimana kamu menilainya?
-- Benar, penjumlahan paling aman | Belum tepat. Penyatuan memakai hubungan bilangan ([[#3]]).
-* Keliru: kebutuhan pengali digabung menjadi satu juz bersama 24, lalu dikalikan penyebut pertama 24 | Tepat. Hasilnya 576.
 - Keliru: semua kebutuhan pengali dikalikan, jadi 72 | Belum tepat. Kebutuhan pengali digabung dengan hubungan bilangan, bukan dikalikan semuanya ([[#3]]).
+- Benar, penjumlahan paling aman | Belum tepat. Penyatuan memakai hubungan bilangan ([[#3]]).
+- Keliru: ambil pengali terbesar 8, jadi jami'ah 192 | Belum tepat. 8 tidak habis dibagi 3; pengali bersamanya 24.
+* Keliru: kebutuhan pengali digabung menjadi satu juz bersama 24, lalu dikalikan penyebut pertama 24 | Tepat. Hasilnya 576.
 pembahasan: Pengali bersama menampung semua kelompok sekaligus; jami'ah 24 x 24 = 576.
 rujukan: R16-12
 ```

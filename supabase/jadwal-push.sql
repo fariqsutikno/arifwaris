@@ -1,7 +1,7 @@
 -- supabase/jadwal-push.sql
 -- BUKAN migrasi: jadwal pengiriman push berisi alamat proyek dan rahasia, jadi dipasang sekali per lingkungan (staging/produksi)
 -- dari SQL Editor, bukan dari `db reset`. Ganti <PROYEK> dan <CRON_RAHASIA> (nilai sama dengan secret CRON_RAHASIA di fungsi).
--- Menjalankan kirim-push tiap 15 menit (cukup untuk jendela jam: streak 17:00-19:59, peringkat Senin 08:00-09:59).
+-- Menjalankan kirim-push tiap 15 menit (cukup untuk jendela jam: streak 15:30-17:29, peringkat Senin 08:00-09:59).
 --
 -- Prasyarat sekali: aktifkan ekstensi pg_cron dan pg_net (Dashboard > Database > Extensions), lalu
 --   supabase secrets set VAPID_PUBLIK=... VAPID_PRIVAT=... VAPID_SUBJEK=mailto:... CRON_RAHASIA=...

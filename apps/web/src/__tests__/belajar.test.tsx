@@ -2,7 +2,9 @@ import { fireEvent, render, screen } from '@testing-library/react';
 import { expect, it } from 'vitest';
 import { RUJUKAN } from '@waris/content';
 import { glosarium } from '../konten/sumber';
+import { judulBab } from '../konten/judulBab';
 import { Glosarium } from '../layar/belajar/Glosarium';
+import { DAFTAR_KATEGORI, jumlahDi } from '../layar/rujukan/Kategori';
 import { KATEGORI_RUJUKAN, Rujukan } from '../layar/rujukan/Rujukan';
 
 it('glosarium menampilkan semua istilah dan bisa dicari lewat arti awam', () => {
@@ -29,10 +31,10 @@ it('rujukan: tiap dalil KB bisa dicapai dari salah satu kategori; detail menampi
   expect(screen.getByRole('heading', { level: 1 }).textContent).toBe(RUJUKAN.find(r => r.kode === 'R09-4')!.klaim);
 });
 
-it('rujukan tanpa kategori membuka Awal: ubin tiap kategori dan kolom cari', () => {
+it('rujukan tanpa kategori membuka Awal: ubin tiap kategori yang berisi (yang kosong tak ditampilkan) dan kolom cari', () => {
   render(<Rujukan />);
   expect(screen.getByRole('searchbox', { name: 'Cari dalil, surah, atau kitab' })).toBeTruthy();
-  for (const kategori of KATEGORI_RUJUKAN) expect(document.querySelector(`a[href="#/rujukan/${kategori}"]`), kategori).toBeTruthy();
+  for (const kategori of DAFTAR_KATEGORI) expect(!!document.querySelector(`a[href="#/rujukan/${kategori.id}"]`), kategori.id).toBe(jumlahDi(kategori) > 0);
 });
 
 it('rujukan: kata cari menampilkan hasil bertaut; tanpa hasil → pesan', () => {
@@ -60,7 +62,11 @@ it("rujukan Al-Qur'an: memilih hukum menyorot syahidnya; tab Arti/Tafsir yang ko
   const pertama = daftarSyahid()[0]!;
   expect(container.querySelector('mark.syahid')).toBeNull();
   fireEvent.click(screen.getByRole('button', { name: pertama.hukum }));
-  expect(container.querySelector('mark.syahid')?.textContent).toBe(pertama.syahid);
+  // T267: teks ayat Utsmani, syahid imla'i; yang disorot potongan Utsmani yang sepadan.
+  const { DAFTAR_AYAT, posisiSyahid } = await import('@waris/content');
+  const ayat = DAFTAR_AYAT.find(ayatIni => ayatIni.ayat === pertama.ayat)!;
+  expect(container.querySelector('mark.syahid')?.textContent).toBe(ayat.teks.slice(...posisiSyahid(ayat.teks, pertama.syahid)!));
+  expect(screen.getAllByText(/Terjemah Kemenag RI/)).toHaveLength(3);
   expect(screen.queryByRole('tab', { name: 'Arti' })).toBeNull();
   expect(screen.queryByText(/belum diisi/)).toBeNull();
 });
@@ -84,9 +90,9 @@ it('rujukan: kategori memakai baris tab (tanpa sidebar); filter bab menyempitkan
   const bab = [...new Set(dalil.map(isi => isi.bab))].sort((a, b) => a - b);
   const tautan = () => container.querySelectorAll('a[href^="#/rujukan/R"]').length;
   expect(tautan()).toBe(dalil.length);
-  fireEvent.click(screen.getByRole('button', { name: `Bab ${bab[0]}` }));
+  fireEvent.click(screen.getByRole('button', { name: judulBab(bab[0]!) }));
   expect(tautan()).toBe(dalil.filter(isi => isi.bab === bab[0]).length);
-  fireEvent.click(screen.getByRole('button', { name: 'Semua bab' }));
+  fireEvent.click(screen.getByRole('button', { name: 'Semua' }));
   expect(tautan()).toBe(dalil.length);
 });
 

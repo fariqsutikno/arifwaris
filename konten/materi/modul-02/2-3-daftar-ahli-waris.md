@@ -7,7 +7,7 @@ tujuan: Setelah pelajaran ini kamu bisa menyebutkan ahli waris yang mungkin hadi
 durasi: 12
 tahap: ahli-waris
 prasyarat: 2-2-penghalang-waris
-singgung: 2-4-tiga-cara-mewarisi, 12-1-dzawil-arham, 5-1-hajb
+singgung: 2-4-tiga-cara-mewarisi, 12-1-dzawil-arham, 5-1-hajb, 5-1b-hajb-hirman
 ---
 
 ```alur
@@ -29,7 +29,7 @@ Keluarga almarhum | tiga arah nasab
 
 ## Dua nama yang tidak ada di daftar
 
-Pak Hasan wafat dan meninggalkan istri, seorang anak laki-laki, serta seorang anak perempuan. Ketika keluarganya mengumpulkan nama kerabat, ada dua nama lain yang ikut diajukan: seorang bibi dari pihak ibu, yaitu adik perempuan ibu Pak Hasan, dan seorang keponakan perempuan, yaitu anak dari saudari perempuan Pak Hasan.
+Pak Hasan wafat dan meninggalkan istri, seorang anak laki-laki, serta seorang anak perempuan. Ketika keluarganya mengumpulkan nama kerabat, ada dua nama lain yang ikut diajukan. Yang pertama seorang bibi dari pihak ibu, yaitu adik perempuan ibu Pak Hasan. Yang kedua seorang keponakan perempuan, yaitu anak dari saudari perempuan Pak Hasan.
 
 ```tebak
 tanya: Bibi dan keponakan itu sering membantu keluarga Pak Hasan. Apakah mereka ikut mendapat bagian bersama istri dan kedua anaknya?
@@ -63,9 +63,9 @@ Kerabat yang dihubungkan oleh perempuan juga perlu diperhatikan. Seorang laki-la
 kode: K-2.3-4
 tingkat: dasar
 tanya: Pakai satu kaidah tadi. Dari empat kerabat laki-laki ini, mana yang **bukan** ahli waris?
+- Saudara laki-laki seibu | Belum tepat. Inilah satu-satunya pengecualian: terhubung lewat ibu, tetapi tetap mewarisi.
 - Anak laki-laki dari anak laki-laki | Belum tepat. Ia terhubung lewat jalur laki-laki, jadi ia cucu yang mewarisi.
 * Anak laki-laki dari anak perempuan | Tepat. Ia terhubung lewat perempuan dan bukan saudara seibu, jadi ia bukan ahli waris ([[#2]]).
-- Saudara laki-laki seibu | Belum tepat. Inilah satu-satunya pengecualian: terhubung lewat ibu, tetapi tetap mewarisi.
 pembahasan: Laki-laki yang bernasab melalui perempuan tidak mewarisi, kecuali saudara seibu.
 rujukan: R03-7
 ```
@@ -77,7 +77,7 @@ rujukan: R03-7
 
 ## Lima belas ahli waris laki-laki
 
-Daftar lengkap ahli waris laki-laki berisi lima belas nama. Jangan menghafalnya baris per baris; perhatikan polanya. Daftar itu bergerak dari yang paling dekat: ke bawah (anak, cucu), ke atas (ayah, kakek), lalu ke samping makin jauh (saudara, keponakan, paman, sepupu), dan ditutup dua sebab di luar nasab (suami, mu'tiq). Beberapa nama mewakili satu kelompok kerabat, misalnya cucu laki-laki mencakup cucu dari anak laki-laki beserta keturunannya ke bawah.
+Daftar lengkap ahli waris laki-laki berisi lima belas nama. Jangan menghafalnya baris per baris; perhatikan polanya. Daftar itu bergerak dari yang paling dekat: ke bawah (anak, cucu) dan ke atas (ayah, kakek). Setelah itu ke samping makin jauh (saudara, keponakan, paman, sepupu). Terakhir, daftar ditutup dua sebab di luar nasab (suami, mu'tiq). Beberapa nama mewakili satu kelompok kerabat, misalnya cucu laki-laki mencakup cucu dari anak laki-laki beserta keturunannya ke bawah.
 
 | No | Ahli waris | Keterangan |
 |---|---|---|
@@ -139,7 +139,7 @@ Ambil satu nama: saudara laki-laki. Dalam daftar di atas, nama itu muncul tiga k
 
 Sekarang gabungkan nama-nama yang sejenis itu. Daftar laki-laki menyusut menjadi sepuluh: anak, cucu laki-laki, ayah, kakek, saudara laki-laki, keponakan laki-laki selain seibu, paman selain seibu, sepupu, suami, dan mu'tiq. Daftar perempuan menyusut menjadi tujuh: anak perempuan, cucu perempuan, ibu, nenek, saudari, istri, dan mu'tiqah.
 
-Di kitab faraidh lain, kamu bisa menemukan salah satu dari dua hitungan ini. Keduanya berisi orang yang sama, hanya cara menyebut jalurnya yang berbeda: dirinci satu per satu atau digabung. Karena itu, tidak ada yang perlu dianggap keliru. Hitungan lima belas dan sepuluh adalah susunan Raudhah ath-Thalibin yang dipakai madzhab Syafi'i, sedangkan hitungan sepuluh dan tujuh adalah cara madzhab Hanbali dan Maliki.
+Di kitab faraidh lain, kamu bisa menemukan salah satu dari dua hitungan ini. Keduanya berisi orang yang sama, hanya cara menyebut jalurnya yang berbeda: dirinci satu per satu atau digabung. Karena itu, tidak ada yang perlu dianggap keliru. Hitungan lima belas dan sepuluh adalah susunan Raudhah ath-Thalibin yang dipakai mazhab Syafi'i, sedangkan hitungan sepuluh dan tujuh adalah cara mazhab Hanbali dan Maliki.
 
 ## Kalau semua ahli waris hadir sekaligus
 
@@ -180,7 +180,7 @@ Cocokkan hasil dua simulasi itu dengan tabel ringkas ini:
 
 Pada keadaan ketiga, suami dan istri tidak mungkin hadir bersamaan karena almarhum hanya satu orang.
 
-Dua hal perlu diperhatikan dari tabel itu. Pertama, kerabat yang paling jauh selalu tergeser oleh kerabat yang lebih dekat, sehingga paman dan sepupu tidak lagi menerima bagian. Kedua, yang hadir tetap memengaruhi bagian ahli waris lain walaupun ia sendiri tidak mendapat bagian ([[>5-1-hajb#6]]).
+Dua hal perlu diperhatikan dari tabel itu. Pertama, kerabat yang paling jauh selalu tergeser oleh kerabat yang lebih dekat, sehingga paman dan sepupu tidak lagi menerima bagian. Kedua, yang hadir tetap memengaruhi bagian ahli waris lain walaupun ia sendiri tidak mendapat bagian ([[>5-1b-hajb-hirman#2]]).
 
 ```dasar
 Susunan tiga keadaan ini disebutkan an-Nawawi dalam Raudhah ath-Thalibin.
@@ -203,13 +203,13 @@ Satu hal perlu dicatat: kerabat di luar daftar tidak sama dengan orang yang terk
 
 ```tebak
 tanya: Bayangkan kamu menjelaskan kepada keluarga Pak Hasan yang kecewa: mengapa bibinya tidak dihitung, padahal ia kerabat dekat dan bukan pembunuh atau beda agama? Jelaskan dalam dua kalimat.
-jawab: Bibi tidak termasuk dua puluh lima ahli waris dalam daftar faraidh; ia termasuk dzawil arham. Itu bukan karena ada penghalang pada dirinya, melainkan karena namanya memang tidak ada di daftar, dan dzawil arham baru mewarisi bila tidak ada ahli waris dari daftar itu.
+jawab: Bibi tidak termasuk dua puluh lima ahli waris dalam daftar faraidh; ia termasuk dzawil arham. Itu bukan karena ada penghalang pada dirinya, melainkan karena namanya memang tidak ada di daftar. Dzawil arham baru mewarisi bila tidak ada ahli waris dari daftar itu.
 ```
 
 Beberapa kekeliruan berikut muncul ketika daftar ahli waris disusun dari ingatan.
 
-- **Memasukkan semua kerabat ke dalam daftar.** Bibi, paman dari pihak ibu, dan anak saudari perempuan bukan ahli waris dari dua puluh lima nama, melainkan dzawil arham ([[#6]]).
-- **Menganggap anak dari anak perempuan sebagai cucu yang mewarisi.** Cucu yang masuk daftar adalah cucu dari anak laki-laki, karena tidak ada laki-laki yang bernasab melalui perempuan kecuali saudara seibu ([[#2]]).
+- **Memasukkan semua kerabat ke dalam daftar.** Bibi, paman dari pihak ibu, dan anak saudari perempuan bukan ahli waris dari dua puluh lima nama. Mereka dzawil arham ([[#6]]).
+- **Menganggap anak dari anak perempuan sebagai cucu yang mewarisi.** Cucu yang masuk daftar adalah cucu dari anak laki-laki. Sebabnya, tidak ada laki-laki yang bernasab melalui perempuan kecuali saudara seibu ([[#2]]).
 - **Mengira hanya ada satu paman dan satu sepupu.** Paman mencakup paman ayah dan paman kakek, sedangkan sepupu mencakup anak dari semua paman itu ([[#3]]).
 - **Menganggap hitungan 15 dan 10 bertentangan dengan 10 dan 7.** Keduanya berisi orang yang sama, hanya berbeda cara memerinci jalurnya ([[#4a]]).
 - **Menyimpulkan bagian dari daftar saja.** Daftar hanya menyebut siapa yang mungkin hadir, sedangkan besarnya bagian ditentukan cara mewarisi masing-masing ([[>2-4-tiga-cara-mewarisi]]).
@@ -220,10 +220,10 @@ Beberapa kekeliruan berikut muncul ketika daftar ahli waris disusun dari ingatan
 kode: K-2.3-1
 tingkat: dasar
 tanya: Seorang laki-laki wafat dan meninggalkan seorang bibi dari pihak ibu serta seorang anak laki-laki. Bagaimana kedudukan bibi itu?
-- Ia mendapat bagian karena termasuk ahli waris perempuan | Belum tepat. Bibi tidak termasuk sepuluh ahli waris perempuan ([[#4]]).
-* Ia bukan ahli waris dari dua puluh lima nama, tetapi dzawil arham | Tepat. Bibi termasuk kerabat di luar daftar ([[#6]]).
 - Ia terkena penghalang waris | Belum tepat. Penghalang waris adalah keadaan pada dirinya, sedangkan bibi hanya tidak termasuk daftar ([[#6]]).
-pembahasan: Bibi, paman dari pihak ibu, dan anak dari saudari perempuan termasuk dzawil arham, yang baru mewarisi bila tidak ada ahli waris dari dua puluh lima nama.
+* Ia bukan ahli waris dari dua puluh lima nama, tetapi dzawil arham | Tepat. Bibi termasuk kerabat di luar daftar ([[#6]]).
+- Ia mendapat bagian karena termasuk ahli waris perempuan | Belum tepat. Bibi tidak termasuk sepuluh ahli waris perempuan ([[#4]]).
+pembahasan: Bibi, paman dari pihak ibu, dan anak dari saudari perempuan termasuk dzawil arham. Mereka baru mewarisi bila tidak ada ahli waris dari dua puluh lima nama.
 rujukan: R03-7
 ```
 
@@ -231,9 +231,10 @@ rujukan: R03-7
 kode: K-2.3-2
 tingkat: menengah
 tanya: Bila seluruh ahli waris laki-laki hadir sekaligus, siapa yang benar-benar menerima bagian?
-- Ayah, anak laki-laki, cucu laki-laki, dan suami | Belum tepat. Cucu laki-laki gugur karena ada anak laki-laki ([[#5]]).
 * Ayah, anak laki-laki, dan suami | Tepat. Ketiganya tidak pernah gugur karena adanya ahli waris lain.
 - Ayah, anak laki-laki, suami, dan paman kandung | Belum tepat. Paman gugur karena ada anak laki-laki dan ayah ([[#5]]).
+- Ayah, anak laki-laki, cucu laki-laki, dan suami | Belum tepat. Cucu laki-laki gugur karena ada anak laki-laki ([[#5]]).
+- Ayah, anak laki-laki, suami, dan kakek | Belum tepat. Kakek gugur karena ada ayah.
 pembahasan: Dari seluruh ahli waris laki-laki, hanya ayah, anak laki-laki, dan suami yang menerima bagian bila semuanya hadir.
 rujukan: R03-3
 ```
@@ -242,9 +243,10 @@ rujukan: R03-3
 kode: K-2.3-3
 tingkat: menengah
 tanya: Seorang laki-laki wafat dan meninggalkan seorang cucu perempuan dari anak laki-lakinya serta seorang cucu perempuan dari anak perempuannya. Siapa yang termasuk ahli waris?
-- Keduanya termasuk ahli waris, karena sama-sama cucu perempuan | Belum tepat. Cucu perempuan yang masuk daftar hanya yang berasal dari anak laki-laki ([[#4]]).
+- Hanya cucu perempuan dari anak perempuan, karena ibunya masih hidup | Belum tepat. Cucu dari anak perempuan tidak bernasab lewat jalur laki-laki, jadi ia dzawil arham.
 * Hanya cucu perempuan dari anak laki-laki | Tepat. Cucu dari anak perempuan tidak bernasab melalui jalur laki-laki.
 - Keduanya bukan ahli waris, karena cucu tidak mewarisi selama ada anak | Belum tepat. Cucu perempuan dari anak laki-laki termasuk sepuluh ahli waris perempuan ([[#4]]).
+- Keduanya termasuk ahli waris, karena sama-sama cucu perempuan | Belum tepat. Cucu perempuan yang masuk daftar hanya yang berasal dari anak laki-laki ([[#4]]).
 pembahasan: Tidak ada laki-laki yang mewarisi melalui jalur perempuan kecuali saudara seibu, sehingga keturunan anak perempuan tidak termasuk dua puluh lima ahli waris.
 rujukan: R03-7
 ```
@@ -253,9 +255,10 @@ rujukan: R03-7
 kode: K-2.3-5
 tingkat: sulit
 tanya: Seseorang berpendapat, "Keponakan laki-laki kandung termasuk ahli waris. Jadi saudarinya, keponakan perempuan kandung, juga pasti ahli waris." Bagaimana kamu menilainya?
-- Benar, karena keduanya anak dari saudara laki-laki kandung yang sama | Belum tepat. Kedudukan dalam daftar tidak otomatis berlaku untuk saudari kandungnya ([[#4]]).
-* Keliru: keponakan perempuan tidak ada di sepuluh ahli waris perempuan, jadi ia dzawil arham | Tepat. Daftar perempuan tidak memuat keponakan, bibi, atau sepupu perempuan.
 - Benar, tetapi bagiannya setengah dari keponakan laki-laki | Belum tepat. Perbandingan 2:1 hanya berlaku bagi ahli waris yang ada di daftar.
+* Keliru: keponakan perempuan tidak ada di sepuluh ahli waris perempuan, jadi ia dzawil arham | Tepat. Daftar perempuan tidak memuat keponakan, bibi, atau sepupu perempuan.
+- Benar, karena keduanya anak dari saudara laki-laki kandung yang sama | Belum tepat. Kedudukan dalam daftar tidak otomatis berlaku untuk saudari kandungnya ([[#4]]).
+- Keliru: keponakan perempuan kandung termasuk ahli waris, tetapi hanya bila tidak ada keponakan laki-laki | Belum tepat. Keponakan perempuan tidak ada di daftar sepuluh ahli waris perempuan dalam keadaan apa pun.
 pembahasan: Daftar laki-laki dan perempuan tidak simetris. Periksa nama itu di tabel sepuluh ahli waris perempuan, bukan dengan menebak dari saudaranya.
 rujukan: R03-1
 ```
@@ -266,8 +269,8 @@ Daftar ahli waris disusun dari peta keluarga, bukan dari kedekatan perasaan. Ara
 
 - Ahli waris laki-laki berjumlah lima belas, mulai dari anak laki-laki sampai mu'tiq.
 - Ahli waris perempuan berjumlah sepuluh, mulai dari anak perempuan sampai mu'tiqah, dengan nenek dibedakan menurut jalurnya.
-- Bila nama-nama sejenis digabung, hitungannya menjadi sepuluh laki-laki dan tujuh perempuan, seperti cara madzhab Hanbali dan Maliki.
+- Bila nama-nama sejenis digabung, hitungannya menjadi sepuluh laki-laki dan tujuh perempuan, seperti cara mazhab Hanbali dan Maliki.
 - Bila semua ahli waris hadir, hanya ayah, ibu, anak laki-laki, anak perempuan, dan salah satu pasangan yang menerima bagian.
 - Kerabat di luar dua puluh lima nama disebut dzawil arham, dan bukan ahli waris dari daftar ini.
 
-Daftar ini belum memberi tahu berapa bagian setiap orang, karena satu hal masih belum dibedakan: ada ahli waris yang bagiannya sudah pasti, ada yang mengambil sisa, dan ada yang bisa keduanya. Pembagian itu dibahas pada [[>2-4-tiga-cara-mewarisi]].
+Daftar ini belum memberi tahu berapa bagian setiap orang. Satu hal masih belum dibedakan. Ada ahli waris yang bagiannya sudah pasti, ada yang mengambil sisa, dan ada yang bisa keduanya. Pembagian itu dibahas pada [[>2-4-tiga-cara-mewarisi]].

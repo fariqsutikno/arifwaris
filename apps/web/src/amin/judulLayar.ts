@@ -18,9 +18,11 @@ export function judulLayar(rute: Rute, kasusTampil: boolean): string {
     case 'tanya-jawab': return t('umum.tanya_jawab_kasus_waris');
     case 'riwayat': return t('amin.judul_riwayat');
     case 'peringkat': return t('amin.judul_peringkat');
+    case 'tentang': return t('tentang.judul');
     case 'privasi': case 'syarat': return t('amin.judul_kebijakan');
     case 'amin': return t('amin.judul_amin');
     case 'latihan': return t('amin.judul_belajar');
+    case 'pengaturan': return t('profil.pengaturan_akun');
     case 'profil': case 'profil-publik': return t('amin.judul_peringkat');
   }
 }

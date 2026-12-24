@@ -3,6 +3,7 @@
 // Satu-satunya pintu untuk menanyakannya: aminDinyalakan() (di luar React) dan useAminDinyalakan() (komponen).
 
 import { useSyncExternalStore } from 'react';
+import { modeUji } from '../modeUji';
 
 type Keadaan = 'memuat' | 'hidup' | 'mati';
 let keadaan: Keadaan = 'memuat';
@@ -11,7 +12,7 @@ const pendengar = new Set<() => void>();
 /** Hanya pengembangan lokal: AMIN palsu tak berguna bila tampilannya tersembunyi. Di build produksi nilainya konstanta false. */
 const penimpaLokal = () => import.meta.env.VITE_AMIN_PALSU === '1';
 
-export const aminDinyalakan = (): boolean => penimpaLokal() || keadaan === 'hidup';
+export const aminDinyalakan = (): boolean => !modeUji() && (penimpaLokal() || keadaan === 'hidup');
 
 export function useAminDinyalakan(): boolean {
   return useSyncExternalStore(langgan, aminDinyalakan);

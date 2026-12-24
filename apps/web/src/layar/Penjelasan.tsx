@@ -58,6 +58,9 @@ export function Baris({ baris }: { baris: BarisPenjelasan }) {
   );
 }
 
+/** HSL-176: judul R05-3 berisi tiga istilah Arab; arti awamnya ditulis di sebelahnya. */
+const KODE_URUTAN_ARAH = 'R05-3';
+
 /**
  * Dalil ditulis formal: klaim, sumber, teks ayat bila ada, dan peringatan status. Tanpa kode rujukan.
  * Di halaman Rujukan klaim sudah jadi judul dan tautan ke dirinya sendiri tidak perlu.
@@ -76,7 +79,7 @@ export function Dalil({ daftarKode, diHalamanRujukan }: { daftarKode: string[]; 
       {/* Di Hitung tiap dalil dilipat per klaim, supaya deretan dalil yang panjang tetap bisa dipindai. */}
       {daftarEntri.map(entri => diHalamanRujukan ? <div key={entri.kode}>{isi(entri)}</div> : (
         <details key={entri.kode} className="lipat-dalil">
-          <summary>{judulDalil(entri)}</summary>
+          <summary>{judulDalil(entri)}{entri.kode === KODE_URUTAN_ARAH && <small className="arti-awam-dalil"> ({t('hitung.dalil.arti_jihah_darajah_quwwah')})</small>}</summary>
           <div className="isi-dalil">
             {isi(entri)}
             <a className="tautan-kecil" href={tautanRujukan(entri.kode)}>{t('rujukan.lihat_di_halaman_rujukan')}</a>

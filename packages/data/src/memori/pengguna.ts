@@ -6,7 +6,7 @@ import type {
   BacaBagikan, BarisPeringkat, KabarPush, Kegiatan, PekanSaya, KirimanPercobaan, PersetujuanSaya, LanggananPush, PeriodePeringkat, Preferensi, Profil, ProgresBelajar, ProgresLatihan, RepositoriAkun,
   RepositoriBagikan, RepositoriPengguna, RepositoriPeringkat, RingkasanPeringkat, RiwayatTersimpan,
 } from '../antarmuka.js';
-import { GALAT_TAUTAN_DIPAKAI } from '../antarmuka.js';
+import { BATAS_TAUTAN_BAGIKAN, GALAT_BATAS_TAUTAN, GALAT_TAUTAN_DIPAKAI } from '../antarmuka.js';
 import type { MemoriBersama } from './konten.js';
 
 export interface NilaiPeringkat { ringkasan: RingkasanPeringkat; papan: Record<PeriodePeringkat, BarisPeringkat[]>; pekan?: PekanSaya }
@@ -90,6 +90,10 @@ export function buatMemoriPengguna(bersama: MemoriBersama): {
       }
     },
     async bacaPersetujuan() { return milikSaya(persetujuan); },
+    // Memori = satu perangkat; tidak ada sesi lain yang bisa dikeluarkan.
+    async bacaPerangkat() { return [{ idSesi: 'memori', agenPengguna: null, masukPada: new Date().toISOString(), aktifTerakhir: new Date().toISOString(), perangkatIni: true }]; },
+    async keluarkanPerangkat() { return false; },
+    async keluarkanPerangkatLain() { return 0; },
     async unduhDataSaya() {
       return { riwayat_hitung: milikSaya(riwayat), progres_belajar: milikSaya(belajar), progres_latihan: milikSaya(latihan), log_kegiatan: milikSaya(kegiatan),
         percobaan_soal: milikSaya(percobaan), persetujuan: milikSaya(persetujuan) };
@@ -150,6 +154,8 @@ export function buatMemoriPengguna(bersama: MemoriBersama): {
       if ([...dibagikan.values()].some(baris => baris.slug === pengaturan.slug && !(baris.pemilik === pemilik() && baris.idRiwayat === idRiwayat))) {
         throw new Error(GALAT_TAUTAN_DIPAKAI);
       }
+      const milikSaya = [...dibagikan.values()].filter(baris => baris.pemilik === pemilik());
+      if (!barisSaya(idRiwayat) && milikSaya.length >= BATAS_TAUTAN_BAGIKAN) throw new Error(GALAT_BATAS_TAUTAN);
       dibagikan.set(kunci(idRiwayat), { pemilik: pemilik(), idRiwayat, ...pengaturan, kasus, diubahPada: new Date().toISOString() });
     },
     async perbaruiKasus(idRiwayat, kasus) { const baris = barisSaya(idRiwayat); if (baris) { baris.kasus = kasus; baris.diubahPada = new Date().toISOString(); } },

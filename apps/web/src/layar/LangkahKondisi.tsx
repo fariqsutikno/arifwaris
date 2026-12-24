@@ -52,14 +52,14 @@ export function LangkahKondisi({ kasus, ubah, labelId = 'pertanyaan-utama' }: Pr
       </div>
       {adaKondisi && <>
       <Kondisi judul={t('hitung.kondisi_agama_judul')} keterangan={t('hitung.kondisi_agama_ket')}
-        akibat={t('hitung.kondisi_akibat')}>
+        akibat={t('hitung.kondisi_akibat')} adaPilihan={semuaAhliWaris.some(id => kasus.graf.orang[id]!.agama === 'nonIslam')}>
         {semuaAhliWaris.map(id => (
           <Centang key={id} label={label(id)} tercentang={kasus.graf.orang[id]!.agama === 'nonIslam'}
             saatUbah={tercentang => ubahOrang(id, { agama: tercentang ? 'nonIslam' : 'islam' })} />
         ))}
       </Kondisi>
       <Kondisi judul={t('hitung.kondisi_sebab_judul')} keterangan={t('hitung.kondisi_sebab_ket')}
-        akibat={t('hitung.kondisi_akibat')}>
+        akibat={t('hitung.kondisi_akibat')} adaPilihan={daftarAhliWaris.some(id => !!kasus.graf.orang[id]!.membunuhPewaris)}>
         {daftarAhliWaris.map(id => (
           <Centang key={id} label={label(id)} tercentang={!!kasus.graf.orang[id]!.membunuhPewaris}
             saatUbah={tercentang => ubahOrang(id, { membunuhPewaris: tercentang })} />
@@ -70,8 +70,8 @@ export function LangkahKondisi({ kasus, ubah, labelId = 'pertanyaan-utama' }: Pr
   );
 }
 
-function Kondisi({ judul, keterangan, akibat, terbukaAwal = false, children }: {
-  judul: string; keterangan: string; akibat: string; terbukaAwal?: boolean; children: ReactNode;
+function Kondisi({ judul, keterangan, akibat, adaPilihan, terbukaAwal = false, children }: {
+  judul: string; keterangan: string; akibat: string; adaPilihan: boolean; terbukaAwal?: boolean; children: ReactNode;
 }) {
   const [terbuka, setTerbuka] = useState(terbukaAwal);
   return (
@@ -80,7 +80,7 @@ function Kondisi({ judul, keterangan, akibat, terbukaAwal = false, children }: {
         <input type="checkbox" checked={terbuka} onChange={event => setTerbuka(event.target.checked)} />
         <span><b>{judul}</b><small>{keterangan}</small><span className="akibat"><em>{t('hitung.akibatnya')}</em> {akibat}</span></span>
       </label>
-      {terbuka && <div className="kondisi-isi">{children}</div>}
+      {terbuka && <div className="kondisi-isi">{children}{!adaPilihan && <p className="kecil redup" role="status">{t('hitung.kondisi_pilih_orang')}</p>}</div>}
     </div>
   );
 }

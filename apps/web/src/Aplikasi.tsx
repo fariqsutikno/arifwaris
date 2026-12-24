@@ -1,6 +1,6 @@
 // Rangkaian aplikasi: reducer keadaan, autosave, header global, dan pemilihan layar.
 
-import { useEffect, useReducer, useState } from 'react';
+import { useEffect, useReducer, useRef, useState } from 'react';
 import type { SoalHitung } from '@waris/content';
 import type { Sesi } from '@waris/data';
 import { muatRepoAkun, type RepoAkun } from './akun/klien';
@@ -9,56 +9,43 @@ import { StreakKepala } from './akun/StreakKepala';
 import { TombolAkun } from './akun/TombolAkun';
 import { LonceNotifikasi } from './notifikasi/LonceNotifikasi';
 import { SumberNotifikasi } from './notifikasi/SumberNotifikasi';
-import { keJson, keJsonDibagikan, muatLokal, simpanLokal, type Kasus } from './kasus';
+import { serahkanAset } from './notifikasi/perangkat';
+import { keJson, keJsonDibagikan, KUNCI_PENYIMPANAN, muatLokal, simpanLokal, type Kasus } from './kasus';
 import { TOTAL_LANGKAH, keadaanAwal, pengurangKeadaan, type Aksi, type KeadaanAplikasi } from './keadaan';
 import { TUR } from './konten/tur';
 import { bacaTujuan, catatAktivitas, simpanTujuan, sudahLihatTur, bacaBahasa, type Tujuan } from './preferensi';
+import { modeUji } from './modeUji';
 import { bacaProgresLatihan, catatLatihan } from './progres';
 import { judulSoalTampil } from './layar/belajar/judulSoal';
 import { t } from './terjemah';
 import { Tur } from './tur/Tur';
 import { Amin } from './amin/Amin';
 import { muatSaklarAmin, useAminDinyalakan } from './amin/saklar';
-import { PercakapanAmin } from './layar/PercakapanAmin';
-import { AwalHitung } from './layar/AwalHitung';
-import { PintuLab } from './layar/PintuLab';
 import { Beranda } from './layar/Beranda';
-import { Hasil } from './layar/Hasil';
+import {
+  AwalHitung, Belajar, ContohJadi, Faq, Glosarium, HalamanPengaturan, HalamanProfil, HalamanProfilPublik, HalamanRiwayat, Hasil, KasusDibagikan, Latihan,
+  Materi, PercakapanAmin, Peringkat, PilihanMenunggu, PintuLab, Privasi, Rujukan, Syarat, TanyaJawab, Tentang, Wizard, muatSemuaLayar,
+} from './layar/malas';
 import { Kepala } from './layar/Kepala';
-import { PilihanMenunggu } from './layar/PeriksaCerita';
-import { Wizard } from './layar/Wizard';
-import { Belajar } from './layar/belajar/Belajar';
-import { Faq } from './layar/belajar/Faq';
-import { TanyaJawab } from './layar/belajar/TanyaJawab';
-import { Glosarium } from './layar/belajar/Glosarium';
-import { Latihan } from './layar/belajar/Latihan';
-import { HalamanProfil } from './layar/profil/HalamanProfil';
-import { HalamanProfilPublik } from './layar/profil/HalamanProfilPublik';
-import { Materi } from './layar/belajar/Materi';
-import { ContohJadi } from './layar/belajar/ContohJadi';
 import { daftarSoalHitung } from './konten/sumber';
 import { adalahSoalBank, cariSoal, revisiIdSoal } from './bank/soalBank';
 import { bobotXpSoal } from './tanggaBantuan';
 import { judulTopik, urutanSoalHitung } from './layar/belajar/KuisKonsep';
-import { Rujukan } from './layar/rujukan/Rujukan';
 import { adalahKasusPengguna, bacaRiwayat, catatBilaBelumAda, catatRiwayat, type EntriRiwayat, type SumberRiwayat } from './riwayat';
 import { bacaSemuaIsianSoal, naikkanPercobaanSoal } from './isianSoal';
 import { soalSelesai, statusSoal } from './layar/belajar/statusSoal';
-import { HalamanRiwayat } from './layar/Riwayat';
-import { Peringkat } from './layar/Peringkat';
-import { Privasi } from './layar/Privasi';
-import { Syarat } from './layar/Syarat';
 import { DialogPersetujuan } from './akun/DialogPersetujuan';
-import { perluSetujuKebijakan } from './akun/persetujuan';
-import { KasusDibagikan } from './layar/KasusDibagikan';
+import { DialogKonfirmasi } from './ui/Dialog';
+import { perluSetujuKebijakan, pernahSetujuVersiLama } from './akun/persetujuan';
+import { KakiGlobal } from './ui/KakiGlobal';
 import { sudahDibagikan } from './bagikanLokal';
 import { kasusLengkap } from './layar/KonfirmasiKasusBaru';
-import { bolehDiHasil } from './layar/wizard/validasi';
+import { bolehDiHasil, LANGKAH_HASIL, langkahTerjauh } from './layar/wizard/validasi';
 import { TAUTAN_KALKULATOR, bacaRute, tautanKasus, tautanLatihan, tautanSoal, useRute } from './rute';
 import { KepalaHalaman } from './ui/KepalaHalaman';
 import { Dok } from './ui/Dok';
 import { Toast, type IsiToast } from './ui/Toast';
-import { hapusKasus, pulihkanKasus } from './kasusmu';
+import { PERISTIWA_KASUS_DIHAPUS, hapusKasus, pulihkanKasus, type RincianKasusDihapus } from './kasusmu';
 import { usePenjaga } from './ui/Penjaga';
 import { PembaruanKonten } from './ui/PembaruanKonten';
 import { kasusDariSoal } from '@waris/latihan';
@@ -86,6 +73,10 @@ export function Aplikasi() {
   const [sesi, setSesi] = useState<Sesi | null>(null);
   const [akunSiap, setAkunSiap] = useState(false);
   const [perluSetuju, setPerluSetuju] = useState(false);
+  const [pernahSetujuLama, setPernahSetujuLama] = useState(false);
+  // Akun lain masuk padahal perubahan akun sebelumnya belum terkirim: dialog menahan sinkron sampai dijawab (SEC-043).
+  const [gantiAkun, setGantiAkun] = useState<{ jumlah: number; jawab: (lanjut: boolean) => void } | null>(null);
+  const tanyaGantiAkun = (jumlah: number) => new Promise<boolean>(selesai => setGantiAkun({ jumlah, jawab: lanjut => { setGantiAkun(null); selesai(lanjut); } }));
   // ponytail: layar yang menyimpan data di useState awal (mis. DaftarRiwayat) baru segar setelah pindah halaman.
   const [, segarkanData] = useReducer((n: number) => n + 1, 0);
   useEffect(() => {
@@ -94,15 +85,20 @@ export function Aplikasi() {
       if (repo) setRepoAkun(repo);
       setAkunSiap(true);
       if (!repo) return;
-      setSesi(await mulaiSinkron(repo, segarkanData));
+      setSesi(await mulaiSinkron(repo, segarkanData, tanyaGantiAkun));
       if (location.search.includes('code=')) history.replaceState(null, '', location.pathname + location.hash);
     });
   }, []);
   // Persetujuan kebijakan privasi: ditanyakan sekali per versi; galat baca tidak memblokir pemakaian.
   useEffect(() => {
     if (!sesi || !repoAkun) return;
-    repoAkun.pengguna.bacaPersetujuan().then(daftar => setPerluSetuju(perluSetujuKebijakan(daftar))).catch(() => undefined);
+    repoAkun.pengguna.bacaPersetujuan().then(daftar => {
+      setPerluSetuju(perluSetujuKebijakan(daftar));
+      setPernahSetujuLama(pernahSetujuVersiLama(daftar));
+    }).catch(() => undefined);
   }, [sesi?.userId, repoAkun]);
+  // Layar pertama sudah tampil: muat layar lainnya di latar, lalu titipkan semua berkasnya ke service worker untuk dipakai luring.
+  useEffect(() => { void muatSemuaLayar().then(serahkanAset); }, []);
   // Hanya tersedia bila masuk akun: tautan bagikan baru bisa dihentikan/diubah lewat sini.
   const bagikanAkun = sesi ? repoAkun?.bagikan : undefined;
   const kirim = (aksi: Aksi) => {
@@ -140,6 +136,17 @@ export function Aplikasi() {
 
   // Soal dan contoh materi bukan "kasus terakhir": Lab Hitung tidak menawarkannya lagi lewat Lanjutkan.
   useEffect(() => { if (keadaan.kasus && adalahKasusPengguna(sumberSesi)) simpanLokal(keadaan.kasus); }, [keadaan.kasus, sumberSesi]);
+  // Tab lain menulis kasus tersimpan yang berbeda dari yang tampil di sini: terakhir menulis menang, jadi beri tahu dan tawarkan muat ulang (LAB-097).
+  const isiKasusSaatIni = useRef('');
+  isiKasusSaatIni.current = keadaan.kasus ? keJson(keadaan.kasus) : '';
+  useEffect(() => {
+    const saatTabLainMenulis = (peristiwa: StorageEvent) => {
+      if (peristiwa.key !== KUNCI_PENYIMPANAN || !peristiwa.newValue || peristiwa.newValue === isiKasusSaatIni.current || !isiKasusSaatIni.current) return;
+      setToast({ teks: t('hitung.kasus_diubah_tab_lain'), aksi: { label: t('hitung.kasus_diubah_tab_lain_muat'), saat: () => window.location.reload() } });
+    };
+    window.addEventListener('storage', saatTabLainMenulis);
+    return () => window.removeEventListener('storage', saatTabLainMenulis);
+  }, []);
   // Kasus yang sedang dibagikan: isi di server mengikuti perubahan pemilik (ditunda supaya tidak tiap ketikan).
   useEffect(() => {
     if (!keadaan.kasus || !sesi || !repoAkun || !sudahDibagikan(idSesi)) return;
@@ -165,14 +172,41 @@ export function Aplikasi() {
   const kasusTerakhir = adalahKasusPengguna(sumberSesi) ? muatLokalAtau(kasus) : muatLokal();
   const rute = useRute();
   const diKalkulator = rute.halaman === 'kalkulator';
+  const idKasusDiUrl = rute.halaman === 'kalkulator' ? rute.kasus?.id : undefined;
+  // Hash diambil saat render: efek sinkron URL di bawah menimpanya ke kasus lama sebelum efek pemulihan jalan (LAB-102).
+  const hashSaatRender = window.location.hash;
+  const idKasusDiUrlSebelumnya = useRef(idKasusDiUrl);
+  const kunciKasusSebelumnya = useRef('');
+  const hashTerakhir = useRef('');
   // URL mengikuti posisi kasus; replaceState tidak memicu hashchange dan tidak menambah riwayat browser.
   useEffect(() => {
-    if (!diKalkulator) return;
+    // Hash baru saja pindah ke kasus lain: efek pemulihan di bawah yang memutuskan, jangan ditimpa balik ke kasus lama (LAB-102, T276).
+    const urlBaruPindah = idKasusDiUrlSebelumnya.current !== idKasusDiUrl;
+    idKasusDiUrlSebelumnya.current = idKasusDiUrl;
+    if (!diKalkulator || (urlBaruPindah && idKasusDiUrl && idKasusDiUrl !== idSesi)) return;
     // Soal punya alamat sendiri (bukan id sesi): sesinya tidak masuk riwayat, jadi muat ulang harus membuka soalnya lagi.
     const tautan = sumberSesi.jenis === 'latihan' && kasus && layar !== 'awal'
       ? tautanSoal(sumberSesi.kode) : tautanKasus(idSesi, { layar, langkah: keadaan.langkah, ada: !!kasus });
-    if (window.location.hash !== tautan) history.replaceState(null, '', tautan);
-  }, [diKalkulator, idSesi, sumberSesi, layar, keadaan.langkah, !!kasus]);
+    // Pindah langkah/layar di kasus yang sama = satu entri riwayat (Back kembali ke langkah sebelumnya, LAB-016); pindah kasus/halaman menimpa.
+    const kunciKasus = `${diKalkulator}|${idSesi}`;
+    const sekasus = kunciKasusSebelumnya.current === kunciKasus;
+    kunciKasusSebelumnya.current = kunciKasus;
+    // Alamat berubah di luar tulisan kita (Back, ketikan): alamat yang jadi sumber, efek di bawah yang menyesuaikan layar.
+    const alamatDariLuar = !!hashTerakhir.current && window.location.hash !== hashTerakhir.current;
+    hashTerakhir.current = window.location.hash;
+    if (alamatDariLuar && sekasus) return;
+    if (window.location.hash !== tautan) { history[sekasus ? 'pushState' : 'replaceState'](null, '', tautan); hashTerakhir.current = tautan; }
+  }, [diKalkulator, idKasusDiUrl, idSesi, sumberSesi, layar, keadaan.langkah, !!kasus]);
+  // Back/Forward atau alamat diubah tangan di kasus yang sama (hashchange; pushState tidak memicunya): layar mengikuti alamat.
+  useEffect(() => {
+    if (!diKalkulator || sumberSesi.jenis === 'latihan' || rute.halaman !== 'kalkulator') return;
+    const tautanSekarang = tautanKasus(idSesi, { layar, langkah: keadaan.langkah, ada: !!kasus });
+    if (window.location.hash === tautanSekarang) return;
+    if (!rute.kasus) { if (layar !== 'pintu') kirimAsli({ jenis: 'KE_LAYAR', layar: 'awal' }); return; }
+    if (rute.kasus.id !== idSesi) return;
+    if (rute.kasus.layar === 'hasil' && !bolehDiHasil(kasus)) setToast({ teks: t('hitung.kasus_belum_lengkap_untuk_hasil') });   // LAB-093
+    kirimAsli(rute.kasus.layar === 'wizard' ? { jenis: 'KE_LANGKAH', langkah: rute.kasus.langkah ?? 1 } : { jenis: 'KE_LAYAR', layar: rute.kasus.layar });
+  }, [rute]);
   // Alamat soal di tab yang sama (muat ulang, tautan, tombol mundur): buka soalnya; kode tak dikenal → pesan umum + daftar Latihan.
   const kodeSoalDiUrl = rute.halaman === 'kalkulator' ? rute.soal : undefined;
   useEffect(() => {
@@ -183,26 +217,44 @@ export function Aplikasi() {
     window.location.hash = tautanLatihan('hitung');
   }, [kodeSoalDiUrl]);
   // Tautan/hash ke kasus lain di tab yang sama: URL jadi sumber, sama seperti muat ulang.
-  const idKasusDiUrl = rute.halaman === 'kalkulator' ? rute.kasus?.id : undefined;
   useEffect(() => {
     if (!idKasusDiUrl || idKasusDiUrl === idSesi) return;
-    const dariUrl = pulihDariUrl(window.location.hash, bacaTujuan());
-    if (!dariUrl) { setToast({ teks: t('hitung.kasus_tidak_ditemukan') }); return; }
+    const dariUrl = pulihDariUrl(hashSaatRender, bacaTujuan());
+    // Alamat rekaan: kasus lain tidak dibuka di bawah alamat yang salah; kembali ke Awal Lab dengan alamat bersih [LAB-015].
+    if (!dariUrl) {
+      setToast({ teks: t('hitung.kasus_tidak_ditemukan') });
+      kirim({ jenis: 'KE_LAYAR', layar: 'awal' });
+      window.location.hash = TAUTAN_KALKULATOR;
+      return;
+    }
     if (keadaan.kasus && adalahKasusPengguna(sumberSesi)) catatBilaBelumAda(idSesi, keadaan.kasus, Date.now());
     setSoalAktif(null);
     setIdSesi(dariUrl.id);
     setSumberSesi(dariUrl.sumber);
     kirimAsli({ jenis: 'PULIHKAN', keadaan: dariUrl.keadaan });
   }, [idKasusDiUrl]);
+  // Kasus dihapus dari Kasusmu: salinannya di memori ikut dibuang supaya Beranda/Hitung tidak menawarkannya lagi (LAB-010).
+  useEffect(() => {
+    const saatDihapus = (peristiwa: Event) => {
+      const { id, json } = (peristiwa as CustomEvent<RincianKasusDihapus>).detail;
+      // Cocokkan id dulu; JSON hanya untuk sesi yang belum masuk riwayat, supaya kasus lain berisi sama tidak ikut direset (T275).
+      const samaIsi = !!json && !!keadaan.kasus && keJson(keadaan.kasus) === json && !bacaRiwayat().some(entri => entri.id === idSesi);
+      if (id !== idSesi && !samaIsi) return;
+      simpanLokal(null);
+      mulaiSesiBaru();
+      kirimAsli({ jenis: 'ULANGI' });
+    };
+    window.addEventListener(PERISTIWA_KASUS_DIHAPUS, saatDihapus);
+    return () => window.removeEventListener(PERISTIWA_KASUS_DIHAPUS, saatDihapus);
+  }, [idSesi, keadaan.kasus]);
   const daftarTur = diKalkulator ? TUR[layar] ?? [] : [];
   // Keluar dari Hitung saat ada kasus di wizard/hasil: tanya dulu, dan beri tahu di mana kasusnya bisa dilanjutkan.
   const belumSelesai = !!kasus && layar !== 'awal' && layar !== 'hasil' && !kasusLengkap(kasus);
-  // Soal yang sedang ditebak punya isian tersimpan; kasus sendiri ada di riwayat. Pembahasan dan contoh materi tidak menyimpan apa-apa.
-  usePenjaga(diKalkulator && !!kasus && layar !== 'awal' && (!!soalAktif || adalahKasusPengguna(sumberSesi)), {
+  // Hanya isian yang belum selesai atau soal yang sedang ditebak yang ditanyakan; kasus lengkap sudah aman di Kasusmu (LAB-031).
+  usePenjaga(diKalkulator && !!kasus && layar !== 'awal' && (!!soalAktif || (belumSelesai && adalahKasusPengguna(sumberSesi))), {
     berlaku: href => !['kalkulator', 'riwayat'].includes(bacaRute(href).halaman),
     judul: belumSelesai ? t('umum.tinggalkan_isian') : t('umum.tinggalkan_ariflab'),
-    isi: <p>{belumSelesai ? t('umum.isian_belum_selesai_tersimpan') : soalAktif ? t('umum.tebakanmu_tersimpan_lanjutkan_dari_latihan')
-      : t('umum.kasusmu_tersimpan_di_riwayat_hitung_buka')}</p>,
+    isi: <p>{belumSelesai ? t('umum.isian_belum_selesai_tersimpan') : t('umum.tebakanmu_tersimpan_lanjutkan_dari_latihan')}</p>,
     labelTetap: belumSelesai ? t('umum.lanjut_mengisi') : t('umum.tetap_di_sini'),
     labelPergi: belumSelesai ? t('umum.tinggalkan_saja') : t('umum.pindah'),
   });
@@ -243,9 +295,12 @@ export function Aplikasi() {
     if (entri) bukaRiwayat(entri);
     else bukaDiHitung(kasusLama, { jenis: 'sendiri' });
   };
-  // Susunan cepat hanya mengisi ahli waris: langsung ke Hasil (saham); harta diisi lewat "Ubah harta" di sana.
+  // Susunan cepat hanya mengisi ahli waris: wizard dibuka di langkah pertama yang belum lengkap (harta, Ayah/Ibu), bukan Hasil
+  // "Pasti" yang berharta Rp 0 [LAB-012]. Kasus yang sudah lengkap (salinan kasus dibagikan) tetap langsung ke Hasil.
   const mulaiDari = (kasusBaru: Kasus) => {
     kirim({ jenis: 'MUAT', kasus: kasusBaru });
+    const langkahKosong = langkahTerjauh(kasusBaru);
+    if (langkahKosong < LANGKAH_HASIL) kirim({ jenis: 'KE_LANGKAH', langkah: langkahKosong });
     setSumberSesi({ jenis: 'sendiri' });
     window.location.hash = TAUTAN_KALKULATOR;
   };
@@ -272,29 +327,37 @@ export function Aplikasi() {
   };
   // Otomatis sekali di kunjungan pertama tiap layar yang punya tur.
   useEffect(() => {
-    if (daftarTur.length > 0 && !sudahLihatTur(layar)) setTurBerjalan(true);
+    if (daftarTur.length > 0 && !modeUji() && !sudahLihatTur(layar)) setTurBerjalan(true);
   }, [layar, diKalkulator]);
   return (
     <>
-      <Kepala halaman={rute.halaman}
-        adaTur={daftarTur.length > 0} saatKeHitung={keAwalHitung} saatTur={() => setTurBerjalan(true)} akun={<><StreakKepala sesi={sesi} repo={repoAkun} /><LonceNotifikasi sesi={sesi} repo={repoAkun} /><TombolAkun sesi={sesi} repo={repoAkun} /></>} />
+      <Kepala halaman={rute.halaman} soalLatihan={!!soalAktif}
+        saatKeHitung={keAwalHitung} akun={<><StreakKepala sesi={sesi} repo={repoAkun} /><LonceNotifikasi sesi={sesi} repo={repoAkun} /><TombolAkun sesi={sesi} repo={repoAkun} saatTur={daftarTur.length > 0 ? () => setTurBerjalan(true) : undefined} /></>} />
       {perluSetuju && repoAkun && rute.halaman !== 'privasi' && rute.halaman !== 'syarat' && (
-        <DialogPersetujuan repo={repoAkun} saatSetuju={() => setPerluSetuju(false)}
+        <DialogPersetujuan repo={repoAkun} versiBaru={pernahSetujuLama} saatSetuju={() => setPerluSetuju(false)}
           saatKeluar={() => void keluarDanBersihkan(repoAkun).finally(() => window.location.reload())} />
+      )}
+      {gantiAkun && (
+        <DialogKonfirmasi judul={t('akun.ganti_akun_judul')} labelLanjut={t('akun.ganti_akun_lanjut')} labelBatal={t('umum.batal')} bahaya
+          saatBatal={() => gantiAkun.jawab(false)} saatLanjut={() => gantiAkun.jawab(true)}>
+          <p>{t('akun.ganti_akun_isi', { jumlah: gantiAkun.jumlah })}</p>
+        </DialogKonfirmasi>
       )}
       <PembaruanKonten />
       <SumberNotifikasi sesi={sesi} repo={repoAkun} />
-      {!['beranda', 'kalkulator', 'belajar', 'materi', 'contoh', 'riwayat', 'latihan', 'rujukan', 'dibagikan', 'privasi', 'syarat', 'peringkat', 'profil', 'profil-publik'].includes(rute.halaman) && <KepalaHalaman rute={rute} />}
+      {!['beranda', 'kalkulator', 'belajar', 'materi', 'contoh', 'riwayat', 'latihan', 'rujukan', 'dibagikan', 'tentang', 'privasi', 'syarat', 'peringkat', 'profil', 'pengaturan', 'profil-publik', 'faq', 'glosarium', 'amin'].includes(rute.halaman) && !(rute.halaman === 'tanya-jawab' && !rute.slug) && <KepalaHalaman rute={rute} />}
       {rute.halaman === 'beranda' ? <Beranda kasusTerakhir={kasusTerakhir} saatKeHitung={keAwalHitung} saatCoba={cobaDiKalkulator} saatKerjakanSoal={soal => kerjakanSoal(soal)} sesi={sesi}
           saatMasuk={masukGoogle} />
         : rute.halaman === 'belajar' ? <Belajar />
         : rute.halaman === 'materi' ? <Materi slug={rute.slug} />
-        : rute.halaman === 'contoh' ? <ContohJadi slug={rute.slug} indeks={rute.indeks} />
+        : rute.halaman === 'contoh' ? <ContohJadi slug={rute.slug} indeks={rute.indeks} saatUbahSendiri={bukaContohAmin} />
         : rute.halaman === 'latihan' ? <Latihan layar={rute.layar} bab={rute.bab} sesiId={rute.sesiId} paket={rute.layar === 'kuis' ? rute.paket : undefined} lanjut={rute.layar === 'kuis' && rute.lanjut === true} kasusSekarang={kasus} sesi={sesi} repo={repoAkun} saatKerjakan={soal => kerjakanSoal(soal)} />
         : rute.halaman === 'profil' ? <HalamanProfil sesi={sesi} repo={repoAkun} masuk={masukGoogle} />
+        : rute.halaman === 'pengaturan' ? <HalamanPengaturan sesi={sesi} repo={repoAkun} masuk={masukGoogle} />
         : rute.halaman === 'profil-publik' ? <HalamanProfilPublik nama={rute.nama} repo={repoAkun} />
         : rute.halaman === 'peringkat' ? <Peringkat sesi={sesi} repo={repoAkun} />
         : rute.halaman === 'amin' ? <PercakapanAmin sesi={sesi} repoAkun={repoAkun} saatMasuk={masukGoogle} />
+        : rute.halaman === 'tentang' ? <Tentang />
         : rute.halaman === 'privasi' ? <Privasi />
         : rute.halaman === 'syarat' ? <Syarat />
         : rute.halaman === 'dibagikan' ? <KasusDibagikan slug={rute.slug} repo={repoAkun} menunggu={!akunSiap} saatMasuk={masukGoogle} saatSalin={mulaiDari} />
@@ -315,6 +378,7 @@ export function Aplikasi() {
             urutanLatihan={soalAktif ? urutanLatihanDari(soalAktif, kerjakanSoal) : undefined}
             salinan={adalahKasusPengguna(sumberSesi) || soalAktif ? undefined : { saatJadikanKasus: jadikanKasusSendiri, saatKerjakanUlang: sumberSesi.jenis === 'latihan' ? kerjakanUlangSoal : undefined, soal: sumberSesi.jenis === 'latihan' }} />}
       <Toast isi={toast} saatHilang={() => setToast(null)} />
+      <KakiGlobal />
       <Dok />
       {aminHidup && <Amin rute={rute} sesi={sesi} repoAkun={repoAkun} kasusTampil={rute.halaman === 'kalkulator' && layar === 'hasil' && !soalAktif ? kasus ?? undefined : undefined}
         soalHitungAktif={!!soalAktif} saatMasuk={masukGoogle} saatBukaDiLab={bukaContohAmin} />}

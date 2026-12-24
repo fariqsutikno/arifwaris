@@ -5,6 +5,7 @@ import { expect, test } from 'vitest';
 import { buatMemori, buatMemoriPengguna, type BarisPeringkat, type NilaiPeringkat } from '@waris/data';
 import { PERISTIWA_KEGIATAN_TERKIRIM } from '../akun/antrean';
 import { StreakKepala } from '../akun/StreakKepala';
+import { HalamanPengaturan } from '../layar/profil/HalamanPengaturan';
 import { Peringkat } from '../layar/Peringkat';
 
 const SESI = { userId: 'a', email: 'umar@tes.local', nama: 'Umar bin Khattab' };
@@ -59,7 +60,7 @@ test('streak header: layanan gagal → tidak tampil', async () => {
 test('papan: terbaca tanpa login, ajakan masuk berupa teks; ganti periode memuat ulang', async () => {
   render(<Peringkat sesi={null} repo={siapkan(null)} />);
   expect(await screen.findByText('Zaid')).toBeTruthy();
-  expect(screen.getByRole('button', { name: /masuk untuk mengumpulkan xp/i }).className).toContain('tautan-teks');
+  expect(screen.getByRole('button', { name: /masuk dengan google untuk mengumpulkan xp/i }).className).toContain('aw-btn-primary');
   fireEvent.click(screen.getByRole('tab', { name: /sepanjang waktu/i }));
   expect(await screen.findByText('90 XP')).toBeTruthy();
 });
@@ -76,27 +77,27 @@ test('papan gagal dimuat: pesan, bukan daftar kosong', async () => {
   expect(await screen.findByRole('alert')).toBeTruthy();
 });
 
+test('belum ikut papan: Ubah profil menuju Pengaturan akun', async () => {
+  render(<Peringkat sesi={SESI} repo={siapkan(SESI)} />);
+  expect((await screen.findByRole('link', { name: /ubah profil/i })).getAttribute('href')).toBe('#/pengaturan');
+});
+
 test('profil belum diatur: tidak ikut papan secara bawaan; memilih ikut tersimpan (julukan bawaan nama depan Google) dan terekam', async () => {
   const repo = siapkan(SESI);
-  render(<Peringkat sesi={SESI} repo={repo} />);
-  fireEvent.click(await screen.findByRole('button', { name: /ubah profil/i }));
-  const ikut = await screen.findByLabelText(/tampilkan namaku/i) as HTMLInputElement;
-  expect(ikut.checked).toBe(false);
+  render(<HalamanPengaturan sesi={SESI} repo={repo} />);
+  const ikut = await screen.findByRole('switch', { name: 'Papan peringkat' });
+  expect(ikut.getAttribute('aria-checked')).toBe('false');
   fireEvent.click(ikut);
-  fireEvent.click(screen.getByRole('button', { name: /simpan/i }));
-  await waitFor(() => expect(screen.queryByRole('dialog')).toBeNull());
+  await screen.findByText('Tersimpan');
   expect(await repo.pengguna.bacaProfil()).toMatchObject({ namaTampilan: 'Umar', ikutPapanPeringkat: true });
   expect(await repo.pengguna.bacaPersetujuan()).toMatchObject([{ jenis: 'papan_peringkat', setuju: true }]);
-  expect(screen.queryByText(/sedang disembunyikan/i)).toBeNull();
 });
 
 test('tanpa nama Google: julukan bawaan "Pengguna", bukan awalan email', async () => {
   const repo = siapkan({ ...SESI, userId: 'b' });
-  render(<Peringkat sesi={{ userId: 'b', email: 'rahasia@tes.local' }} repo={repo} />);
-  fireEvent.click(await screen.findByRole('button', { name: /ubah profil/i }));
-  fireEvent.click(await screen.findByLabelText(/tampilkan namaku/i));
-  fireEvent.click(screen.getByRole('button', { name: /simpan/i }));
-  await waitFor(() => expect(screen.queryByRole('dialog')).toBeNull());
+  render(<HalamanPengaturan sesi={{ userId: 'b', email: 'rahasia@tes.local' }} repo={repo} />);
+  fireEvent.click(await screen.findByRole('switch', { name: 'Papan peringkat' }));
+  await screen.findByText('Tersimpan');
   expect((await repo.pengguna.bacaProfil())?.namaTampilan).toBe('Pengguna');
 });
 
@@ -106,7 +107,7 @@ test('K1: hero memakai peringkat, naik dari pekan lalu, target ambang tanpa nama
   const repo = siapkan(SESI, {
     ...NILAI, papan: { minggu: papanPekan, semua: [] },
     pekan: { peringkat: 23, peringkatPekanLalu: 31, jumlahPeserta: 140, xp: 280, xpPekanLalu: 200,
-      asalXp: { pelajaran: 100, soal: 0, kuis: 170, hariAktif: 10 }, hariBelajar: [1, 2, 4] },
+      asalXp: { pelajaran: 100, soal: 0, kuis: 170, hariAktif: 10 }, hariBelajar: [1, 2, 4], hariPekanLalu: 3 },
   });
   render(<Peringkat sesi={SESI} repo={repo} />);
   expect(await screen.findByText('dari 140 peserta')).toBeTruthy();
@@ -115,4 +116,24 @@ test('K1: hero memakai peringkat, naik dari pekan lalu, target ambang tanpa nama
   expect(screen.getByRole('heading', { name: '30 XP lagi untuk masuk 20 besar' })).toBeTruthy();
   expect(screen.getByRole('img', { name: /Kuis 170 XP, Pelajaran 100 XP, Hari belajar 10 XP/ })).toBeTruthy();
   expect(screen.getByText(/Belum ada soal hitung pekan ini/)).toBeTruthy();
+});
+
+test('ikut papan: klik ganda saat menyimpan hanya sekali; gagal tersimpan tampil kabar (BRD-005)', async () => {
+  const repo = siapkan(SESI);
+  let jumlahPanggil = 0;
+  repo.pengguna.aturPersetujuan = async () => { jumlahPanggil += 1; throw new Error('putus'); };
+  render(<Peringkat sesi={SESI} repo={repo} />);
+  const tombol = await screen.findByRole('button', { name: /tampilkan namaku/i });
+  fireEvent.click(tombol);
+  fireEvent.click(tombol);
+  expect(await screen.findByRole('alert')).toBeTruthy();
+  expect(jumlahPanggil).toBe(1);
+});
+
+test('kartu streak Beranda: menampilkan terpanjang dan tanpa kata "menjaga" yang berbingkai ancaman (BRD-032)', async () => {
+  const { KartuStreak } = await import('../layar/beranda/SapaHP');
+  const repo = siapkan(SESI, { ...NILAI, ringkasan: { ...RINGKASAN, streakSekarang: 2, streakTerpanjang: 12 } });
+  render(<><StreakKepala sesi={SESI} repo={repo} /><KartuStreak sesi={SESI} adaKegiatanBelajar /></>);
+  expect(await screen.findByText('Terpanjangmu 12 hari')).toBeTruthy();
+  expect(screen.getByText('Satu kegiatan hari ini melanjutkannya')).toBeTruthy();
 });

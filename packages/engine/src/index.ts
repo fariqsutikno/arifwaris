@@ -8,7 +8,8 @@ export { DAFTAR_RULESET, ATURAN, type AturanMadzhab } from './rulesets/madzhab.j
 // Dipakai UI untuk menghitung isi checklist relatif ke seorang mayit (bukan untuk menghitung bagian).
 export { turunkanPeran } from './stages/derivasi.js';
 // Dipakai UI untuk hitungan berjalan "yang akan dibagi" di langkah Kewajiban (batas wasiat 1/3 tetap diputuskan engine).
-export { hitungTirkah } from './stages/tirkah.js';
+export { hitungTirkah, potongTirkah } from './stages/tirkah.js';
+export type { PotonganTirkah } from './stages/tirkah.js';
 export { hitungDzawilArham } from './dzawilArham.js';
 export { hitungTaqdir, BATAS_DUNIA, type OpsiTaqdir } from './taqdir.js';
 export { hitungGharqa } from './gharqa.js';

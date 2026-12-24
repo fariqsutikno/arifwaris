@@ -3,7 +3,7 @@
 // (mode privat, kuota, API tidak ada) = null / diam, web jatuh ke snapshot bawaan.
 import type { Snapshot } from '@waris/data/snapshot';
 
-const NAMA_DB = 'arif-waris-konten';
+export const NAMA_DB = 'arif-waris-konten';
 const TOKO = 'snapshot';
 const KUNCI = 'terakhir';
 

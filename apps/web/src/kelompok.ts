@@ -6,6 +6,7 @@ import type { IdOrang, KunciAhliWaris } from '@waris/engine';
 import { pertanyaanUrutanBerikut } from './antreanUrutan';
 import { daftarDzawilArham, daftarInduk, hitungIsian } from './checklist';
 import type { Kasus, Kelompok } from './kasus';
+import { calonIbuJanin } from './keadaanOrang';
 import { adaJatahDzawilArham, penambahanMengubah, posisiPerluDitanya } from './ujiHipotetis';
 
 export type JenisBagian = Kelompok | 'urutan' | 'kamu';
@@ -38,12 +39,27 @@ export function daftarBagian(kasus: Kasus): Bagian[] {
   for (const idAlmarhum of kasus.urutanWafat) {
     // Cabang: orang yang wafat sesudah pewaris, sebelum harta dibagi (spec 5.2).
     const istriPewaris = pasanganDari(kasus, idPewaris).includes(idAlmarhum);
-    const jenis: JenisBagian[] = istriPewaris ? ['anakBersama', 'orangTua', 'halLain'] : ['pasangan', 'anak', 'halLain'];
+    const jenis: JenisBagian[] = istriPewaris ? ['anakBersama', 'orangTua', 'halLain'] : suamiIbuSudahDiketahui(kasus, idAlmarhum) ? ['anak', 'halLain'] : ['pasangan', 'anak', 'halLain'];
     daftar.push(...jenis.map(j => buatBagian(j, idAlmarhum)));
   }
   if (kasus.urutanWafat.length >= MINIMAL_ALMARHUM_UNTUK_URUTAN) daftar.push(buatBagian('urutan', idPewaris));
   daftar.push(buatBagian('kamu', idPewaris));
   return daftar.flatMap(bagian => [bagian, ...bagianTurunan(kasus, bagian)]);
+}
+
+/** Ayah pewaris bila `idIbu` ibu pewaris dan Ayah masih hidup (bukan bagian urutan wafat); selain itu undefined. */
+export function ayahHidupBagiIbu(kasus: Kasus, idIbu: IdOrang): IdOrang | undefined {
+  const pewaris = kasus.graf.orang[kasus.graf.idPewaris];
+  const idAyah = pewaris?.idAyah;
+  const masihHidup = !!idAyah && kasus.graf.orang[idAyah]?.statusHidup === 'hidup' && !kasus.urutanWafat.includes(idAyah);
+  return masihHidup && pewaris.idIbu === idIbu ? idAyah : undefined;
+}
+
+/** [LAB-058] Ibu wafat sesudah, Ayah hidup dan sudah tercatat satu-satunya suaminya: "Suami Ibu" tak ditanya lagi, jawabannya dari kartu Ayah. */
+export function suamiIbuSudahDiketahui(kasus: Kasus, idIbu: IdOrang): boolean {
+  const idAyah = ayahHidupBagiIbu(kasus, idIbu);
+  const suami = pasanganDari(kasus, idIbu);
+  return !!idAyah && suami.length === 1 && suami[0] === idAyah;
 }
 
 /** Orang wafat (bukan pewaris) yang bagian "Anak X"-nya tampil: di situ anaknya bisa ditambah langsung dari pohon. */
@@ -59,7 +75,8 @@ export const bagianDariOrang = (kasus: Kasus, id: IdOrang): Bagian | null =>
 function wafatSebelum(kasus: Kasus, ids: IdOrang[]): IdOrang[] {
   const diUrutan = new Set(kasus.urutanWafat);
   const bersamaPewaris = new Set(kasus.gharqa?.anggota ?? []);
-  return ids.filter(id => kasus.graf.orang[id]?.statusHidup === 'wafat' && !diUrutan.has(id) && !bersamaPewaris.has(id));
+  // Pewaris sendiri ikut terdaftar sebagai anak ibu/ayahnya yang wafat sesudah; ia punya bagian 'Anak' sendiri, jangan dibuatkan lagi (LAB-058).
+  return ids.filter(id => id !== kasus.graf.idPewaris && kasus.graf.orang[id]?.statusHidup === 'wafat' && !diUrutan.has(id) && !bersamaPewaris.has(id));
 }
 
 /** Anak `milik` yang wafat sebelum harta dibagi. */
@@ -113,9 +130,9 @@ export function jauhLangsung(kasus: Kasus, milik: IdOrang): IdOrang[] {
   return semua.filter(id => !lewatKakek.includes(id) && ![orang[id]?.idAyah, orang[id]?.idIbu].some(induk => induk !== undefined && semua.includes(induk)));
 }
 
-/** Orang di baris `kunci` bagian itu; di kerabat jauh hanya yang langsung. */
+/** Orang di baris `kunci` bagian itu; di kerabat jauh hanya yang langsung. Janin tidak punya baris: ia dikelola pertanyaan hamil ibunya (LAB-021). */
 export const orangDiBaris = (kasus: Kasus, bagian: Bagian, kunci: KunciAhliWaris): IdOrang[] => {
-  const semua = orangDenganKunci(kasus, bagian.milik, kunci);
+  const semua = orangDenganKunci(kasus, bagian.milik, kunci).filter(id => kasus.graf.orang[id]!.statusHidup !== 'dalamKandungan');
   if (bagian.jenis !== 'jauh') return semua;
   const langsung = jauhLangsung(kasus, bagian.milik);
   return semua.filter(id => langsung.includes(id));
@@ -127,7 +144,7 @@ export function anggotaBagian(kasus: Kasus, bagian: Bagian): IdOrang[] {
     .filter(orang => !orang.penghubung && (orang.idAyah === idOrangTua || orang.idIbu === idOrangTua));
   switch (bagian.jenis) {
     case 'pasangan': return pasanganDari(kasus, bagian.milik).filter(id => adalahOrangNyata(kasus, id));
-    case 'anak': return anakDari(bagian.milik).map(orang => orang.id);
+    case 'anak': return anakDari(bagian.milik).filter(orang => orang.statusHidup !== 'dalamKandungan').map(orang => orang.id);   // janin: lewat pertanyaan hamil (LAB-021)
     // Anak pewaris bersama pemilik cabang; anak pewaris dari pasangan lain bukan anggota cabang ini.
     case 'anakBersama': return anakDari(graf.idPewaris)
       .filter(orang => orang.idAyah === bagian.milik || orang.idIbu === bagian.milik).map(orang => orang.id);
@@ -135,7 +152,10 @@ export function anggotaBagian(kasus: Kasus, bagian: Bagian): IdOrang[] {
       .filter((id): id is IdOrang => adalahOrangNyata(kasus, id));
     case 'jauh': return jauhLangsung(kasus, bagian.milik).filter(id => graf.orang[id]!.statusHidup !== 'wafat');
     case 'saudaraKakek': return saudaraKakek(kasus, bagian.milik).filter(id => graf.orang[id]!.statusHidup !== 'wafat');
-    case 'kakekNenek': case 'saudara': {
+    // Seperti orang tua: yang sudah wafat tetap anggota, supaya "Sebelum/Sesudah" yang belum dijawab menahan Lanjut [LAB-007].
+    case 'kakekNenek': return [...new Set((KUNCI_PER_KELOMPOK.kakekNenek ?? []).flatMap(kunci => orangDenganKunci(kasus, bagian.milik, kunci)))]
+      .filter(id => adalahOrangNyata(kasus, id));
+    case 'saudara': {
       const isian = hitungIsian(graf, bagian.milik);
       return (KUNCI_PER_KELOMPOK[bagian.jenis] ?? []).flatMap(kunci => isian[kunci] ?? []).filter(id => adalahOrangNyata(kasus, id));
     }
@@ -172,7 +192,7 @@ export const adaSlotKosong = (kasus: Kasus, bagian: Bagian): boolean =>
   && slotTetap(kasus, bagian).some(kunci => orangDenganKunci(kasus, bagian.milik, kunci).length === 0);
 
 /** Yang membuat bagian belum lengkap: pertanyaannya sendiri, baris tetap yang kosong, atau orang yang keadaannya belum rampung. Satu sumber untuk status dan pesan. */
-export type Kekurangan = { jenis: 'jawaban' } | { jenis: 'slot'; kunci: KunciAhliWaris } | { jenis: 'orang'; id: IdOrang };
+export type Kekurangan = { jenis: 'jawaban' } | { jenis: 'slot'; kunci: KunciAhliWaris } | { jenis: 'orang'; id: IdOrang } | { jenis: 'hamil'; id: IdOrang };
 
 export function kekuranganBagian(kasus: Kasus, bagian: Bagian): Kekurangan[] {
   if (bagian.jenis === 'kamu') return kasus.saya === undefined ? [{ jenis: 'jawaban' }] : [];
@@ -188,7 +208,23 @@ export function kekuranganBagian(kasus: Kasus, bagian: Bagian): Kekurangan[] {
     ...(terjawabOlehAnggota || sudahDijawab(kasus, bagian.milik, bagian.jenis) || slotKosong.length > 0 ? [] : [{ jenis: 'jawaban' } as const]),
     ...slotKosong.map(kunci => ({ jenis: 'slot', kunci }) as const),
     ...anggotaBagian(kasus, bagian).filter(id => belumDiisi.has(id)).map(id => ({ jenis: 'orang', id }) as const),
+    ...calonHamilBelumDijawab(kasus, bagian).map(id => ({ jenis: 'hamil', id }) as const),
   ];
+}
+
+/**
+ * Calon ibu janin [R13-1] yang pertanyaan hamilnya belum dijawab, ditanya di kartunya; yang tak punya kartu ditanya umum di bagian anak
+ * (bila bagian itu berisi). Kasus tanpa `hamilDijawab` (kasus lama, latihan) dianggap sudah dijawab "Tidak" (LAB-022).
+ */
+function calonHamilBelumDijawab(kasus: Kasus, bagian: Bagian): IdOrang[] {
+  if (!kasus.hamilDijawab || bagian.jenis === 'urutan' || bagian.jenis === 'kamu' || bagian.jenis === 'anakBersama') return [];
+  const sudah = new Set(kasus.hamilDijawab);
+  const hamil = (id: IdOrang) => Object.values(kasus.graf.orang).some(orang => orang.statusHidup === 'dalamKandungan' && orang.idIbu === id);
+  const calon = calonIbuJanin(kasus, bagian.milik).map(satu => satu.idIbu).filter(id => !sudah.has(id) && !hamil(id));
+  if (calon.length === 0) return [];
+  const diBagian = anggotaBagian(kasus, bagian);
+  const berkartu = (id: IdOrang) => daftarBagian(kasus).some(lain => lain.milik === bagian.milik && anggotaBagian(kasus, lain).includes(id));
+  return calon.filter(id => diBagian.includes(id) || (bagian.jenis === 'anak' && diBagian.length > 0 && !berkartu(id)));
 }
 
 export const bagianLengkap = (kasus: Kasus, bagian: Bagian): boolean => kekuranganBagian(kasus, bagian).length === 0;
@@ -276,4 +312,17 @@ export function bagianDilewati(kasus: Kasus): BagianDilewati[] {
     }
   }
   return dilewati;
+}
+
+/**
+ * [R13-8] Orang hilang (mafqud) yang membuat bagian ini ditanya: tanpa taqdir "ia sudah wafat", bagian itu tidak muncul.
+ * Untuk kalimat pengantar "aplikasi menghitung dua kemungkinan" (LAB-044); null bila bagian tampil karena sebab lain.
+ */
+export function mafqudPenyebab(kasus: Kasus, bagian: Bagian): IdOrang | null {
+  if (bagian.jenis !== 'kakekNenek' && bagian.jenis !== 'saudara' && bagian.jenis !== 'jauh' && bagian.jenis !== 'saudaraKakek') return null;
+  const mafqud = Object.values(kasus.graf.orang).filter(orang => orang.statusHidup === 'mafqud').map(orang => orang.id);
+  return mafqud.find(id => {
+    const hidup = { ...kasus, graf: { ...kasus.graf, orang: { ...kasus.graf.orang, [id]: { ...kasus.graf.orang[id]!, statusHidup: 'hidup' as const } } } };
+    return !daftarBagian(hidup).some(lain => lain.id === bagian.id);
+  }) ?? null;
 }

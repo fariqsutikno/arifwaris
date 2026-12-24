@@ -5,14 +5,13 @@
 
 import { useEffect, useState } from 'react';
 import type { BarisPeringkat, PekanSaya, PeriodePeringkat, Profil, Sesi } from '@waris/data';
-import { ModalProfil } from '../akun/ModalProfil';
 import { pekanPapan, perubahanPeringkat, targetTerdekat } from '../akun/pekanPeringkat';
 import { VERSI_KEBIJAKAN_PRIVASI } from '../akun/persetujuan';
 import { useRingkasanSaya } from '../akun/ringkasan';
 import type { RepoAkun } from '../akun/sinkron';
 import { daftarPelajaran } from '../konten/sumber';
 import { bacaPelajaranSelesai } from '../progres';
-import { tautanBelajar, tautanLatihan } from '../rute';
+import { tautanBelajar, tautanLatihan, tautanPengaturan } from '../rute';
 import { bahasaArab, t } from '../terjemah';
 import { Ikon } from '../ui/Ikon';
 
@@ -23,8 +22,9 @@ type Muatan<T> = { status: 'memuat' } | { status: 'gagal' } | { status: 'siap'; 
 export function Peringkat({ sesi, repo }: { sesi: Sesi | null; repo: RepoAkun | null }) {
   const [periode, setPeriode] = useState<PeriodePeringkat>('minggu');
   const [profil, setProfil] = useState<Profil | null>(null);
-  const [modalTerbuka, setModalTerbuka] = useState(false);
   const [versi, setVersi] = useState(0);
+  const [sedangMenyimpan, setSedangMenyimpan] = useState(false);
+  const [gagalMenyimpan, setGagalMenyimpan] = useState(false);
   const muatUlang = () => setVersi(lama => lama + 1);
 
   // Papan pekan ini selalu dimuat karena target di hero dihitung darinya, apa pun tab yang dibuka.
@@ -38,15 +38,17 @@ export function Peringkat({ sesi, repo }: { sesi: Sesi | null; repo: RepoAkun | 
     if (sesi && repo) repo.pengguna.bacaProfil().then(setProfil).catch(() => setProfil(null));
   }, [repo, sesi?.userId]);
 
+  // Klik kedua saat penyimpanan berjalan diabaikan: dulu dua klik beruntun menyalakan lalu mencabut persetujuan (BRD-005).
   const aturIkut = async (ikut: boolean) => {
-    if (!repo) return;
+    if (!repo || sedangMenyimpan) return;
+    setSedangMenyimpan(true);
+    setGagalMenyimpan(false);
     try {
       await repo.pengguna.aturPersetujuan('papan_peringkat', ikut, VERSI_KEBIJAKAN_PRIVASI);
       setProfil(await repo.pengguna.bacaProfil());
       muatUlang();
-    } catch { /* tautan tetap; coba lagi */ }
+    } catch { setGagalMenyimpan(true); } finally { setSedangMenyimpan(false); }
   };
-  const tersimpan = (baru: Profil) => { setProfil(baru); setModalTerbuka(false); muatUlang(); };
   const papanTampil = periode === 'minggu' ? papanPekan : papanSemua;
 
   return (
@@ -63,11 +65,12 @@ export function Peringkat({ sesi, repo }: { sesi: Sesi | null; repo: RepoAkun | 
           : <HeroPekan pekan={pekan.isi} papanPekan={papanPekan.status === 'siap' ? papanPekan.isi : []} />}
         {repo && sesi && (
           <p className="privasi-peringkat">
-            {profil?.ikutPapanPeringkat ? t('akun.namamu_tampil_sebagai', { nama: profil.namaTampilan }) : t('akun.namamu_disembunyikan_dari_papan')}{' '}
-            <button type="button" className="tautan-teks" onClick={() => void aturIkut(!profil?.ikutPapanPeringkat)}>
-              {profil?.ikutPapanPeringkat ? t('akun.sembunyikan_namaku_dari_papan') : t('akun.tampilkan_namaku_di_papan')}
+            {profil?.ikutPapanPeringkat ? t('akun.namamu_tampil_sebagai', { nama: profil.namaTampilan }) : `${t('akun.namamu_disembunyikan_dari_papan')} ${t('akun.ikut_papan_hanya_menampilkan_nama')}`}{' '}
+            <button type="button" className="tautan-teks" aria-busy={sedangMenyimpan} onClick={() => void aturIkut(!profil?.ikutPapanPeringkat)}>
+              {sedangMenyimpan ? t('akun.menyimpan') : profil?.ikutPapanPeringkat ? t('akun.sembunyikan_namaku_dari_papan') : t('akun.tampilkan_namaku_di_papan')}
             </button>{' '}
-            <button type="button" className="tautan-teks" onClick={() => setModalTerbuka(true)}>{t('akun.ubah_profil')}</button>
+            <a className="tautan-teks" href={tautanPengaturan()}>{t('akun.ubah_profil')}</a>
+            {gagalMenyimpan && <span role="alert" className="peringatan-isian"> {t('akun.pilihan_gagal_disimpan')}</span>}
           </p>
         )}
       </header>
@@ -82,9 +85,9 @@ export function Peringkat({ sesi, repo }: { sesi: Sesi | null; repo: RepoAkun | 
                 <button type="button" role="tab" aria-selected={periode === 'semua'} onClick={() => setPeriode('semua')}>{t('akun.sepanjang_waktu')}</button>
               </div>
             </div>
-            {papanTampil.status === 'memuat' ? <p className="keterangan" role="status">{t('akun.memuat')}</p>
+            {papanTampil.status === 'memuat' ? <div className="kerangka-peringkat" role="status" aria-label={t('akun.memuat')}><i /><i /><i /></div>
               : papanTampil.status === 'gagal' ? <p className="peringatan-isian" role="alert">{t('akun.papan_gagal_dimuat')}</p>
-              : papanTampil.isi.length === 0 ? <p className="keterangan">{periode === 'minggu' ? t('akun.belum_ada_xp_minggu_ini') : t('akun.belum_ada_peserta')}</p>
+              : papanTampil.isi.length === 0 ? <p className="keterangan">{periode === 'minggu' ? t('akun.belum_ada_xp_minggu_ini') : t('akun.belum_ada_peserta')} <a href={tautanLatihan()}>{t('akun.buka_latihan')}</a></p>
               : <DaftarPeringkat key={periode} daftar={papanTampil.isi} />}
           </section>
           <div className="kolom-peringkat">
@@ -97,10 +100,6 @@ export function Peringkat({ sesi, repo }: { sesi: Sesi | null; repo: RepoAkun | 
           </div>
         </div>
       )}
-
-      {modalTerbuka && sesi && repo && (
-        <ModalProfil sesi={sesi} repo={repo} saatTutup={() => setModalTerbuka(false)} saatTersimpan={tersimpan} />
-      )}
     </main>
   );
 }
@@ -108,10 +107,10 @@ export function Peringkat({ sesi, repo }: { sesi: Sesi | null; repo: RepoAkun | 
 function HeroTamu({ repo }: { repo: RepoAkun }) {
   const [galatMasuk, setGalatMasuk] = useState(false);
   return (
-    <div className="sapa-peringkat">
-      <p className="lead">{t('akun.xp_dari_pelajaran_soal_dan_kuis')}</p>
+    <div className="ubin-target ajakan-masuk">
+      <p className="label-ubin">{t('akun.xp_dari_pelajaran_soal_dan_kuis')}</p>
       <p>
-        <button type="button" className="tautan-teks" onClick={() => void repo.akun.masukGoogle(window.location.href).catch(() => setGalatMasuk(true))}>
+        <button type="button" className="aw-btn aw-btn-primary" onClick={() => void repo.akun.masukGoogle(window.location.href).catch(() => setGalatMasuk(true))}>
           {t('akun.masuk_untuk_ikut_papan_peringkat')}
         </button>
         {galatMasuk && <span role="alert" className="peringatan-isian"> {t('umum.layanan_akun_tidak_tersedia')}</span>}
@@ -123,14 +122,16 @@ function HeroTamu({ repo }: { repo: RepoAkun }) {
 function HeroPekan({ pekan, papanPekan }: { pekan: PekanSaya; papanPekan: readonly BarisPeringkat[] }) {
   const streak = useRingkasanSaya()?.streakSekarang ?? 0;
   const perubahan = perubahanPeringkat(pekan.peringkatPekanLalu, pekan.peringkat);
+  // BRD-036: di separuh bawah papan, XP sendiri jadi angka besar dan peringkat teks kecil, supaya bukan 'peringkat 140 dari 140' yang pertama terbaca.
+  const tampilkanXp = pekan.peringkat === null || pekan.peringkat * 2 > pekan.jumlahPeserta;
   const target = pekan.peringkat === null ? null : targetTerdekat(papanPekan, pekan.peringkat, pekan.xp);
   return (
     <div className="isi-hero-peringkat">
       <div className="sapa-peringkat">
-        <p className="label-hero">{pekan.peringkat === null ? t('akun.xp_mu_pekan_ini') : t('akun.peringkatmu_pekan_ini')}</p>
+        <p className="label-hero">{tampilkanXp ? t('akun.xp_mu_pekan_ini') : t('akun.peringkatmu_pekan_ini')}</p>
         <p className="angka-hero">
-          {pekan.peringkat ?? pekan.xp}
-          <small>{pekan.peringkat === null ? 'XP' : t('akun.dari_jumlah_peserta', { jumlah: pekan.jumlahPeserta })}</small>
+          {tampilkanXp ? pekan.xp : pekan.peringkat}
+          <small>{tampilkanXp ? 'XP' : t('akun.dari_jumlah_peserta', { jumlah: pekan.jumlahPeserta })}</small>
         </p>
         <p className="kalimat-hero">
           {perubahan && (
@@ -141,11 +142,12 @@ function HeroPekan({ pekan, papanPekan }: { pekan: PekanSaya; papanPekan: readon
                 : t('akun.turun_peringkat', { jumlah: perubahan.selisih })}
             </span>
           )}
-          {pekan.peringkat === null ? t('akun.pekan_lalu_xp', { lalu: pekan.xpPekanLalu }) : t('akun.xp_dan_pekan_lalu', { xp: pekan.xp, lalu: pekan.xpPekanLalu })}
+          {pekan.peringkat !== null && tampilkanXp && `${t('akun.peringkat_kecil', { peringkat: pekan.peringkat, jumlah: pekan.jumlahPeserta })} `}
+          {tampilkanXp ? t('akun.pekan_lalu_xp', { lalu: pekan.xpPekanLalu }) : t('akun.xp_dan_pekan_lalu', { xp: pekan.xp, lalu: pekan.xpPekanLalu })}
         </p>
         <p className="baris-hari">
           <HariPekan hariBelajar={pekan.hariBelajar} />
-          <span>{t('akun.hari_belajar_dan_streak', { hari: pekan.hariBelajar.length, streak })}</span>
+          {pekan.hariBelajar.length > 0 && <span>{t('akun.hari_belajar_dan_streak', { hari: pekan.hariBelajar.length, streak })}</span>}
         </p>
       </div>
       <div className="ubin-target">
@@ -178,7 +180,7 @@ function LanjutBelajar() {
   );
 }
 
-/** Tujuh kotak Senin–Minggu: terisi = belajar, garis = tidak, putus-putus = belum tiba. */
+/** Tujuh kotak Senin–Minggu: terisi putih = belajar, kotak redup bertitik = terlewat, putus-putus = belum tiba. */
 function HariPekan({ hariBelajar }: { hariBelajar: readonly number[] }) {
   const { senin, hariKe } = pekanPapan(new Date());
   const hurufHari = new Intl.DateTimeFormat(bahasaArab() ? 'ar' : 'id', { weekday: 'narrow', timeZone: 'UTC' });
@@ -219,14 +221,21 @@ function DaftarPeringkat({ daftar }: { daftar: readonly BarisPeringkat[] }) {
   );
 }
 
+/** Foto profil yang gagal dimuat (diblokir, kedaluwarsa) jatuh ke huruf awal nama, bukan kotak rusak (BRD-013). */
+function AvatarBaris({ avatar, nama }: { avatar: string | null; nama: string }) {
+  const [gagal, setGagal] = useState(false);
+  return avatar && !gagal
+    ? <img className="avatar-peringkat" src={avatar} alt="" referrerPolicy="no-referrer" onError={() => setGagal(true)} />
+    : <span className="avatar-peringkat" aria-hidden="true">{nama.slice(0, 1).toUpperCase()}</span>;
+}
+
 function BarisDaftar({ baris, adaCelah }: { baris: BarisPeringkat; adaCelah: boolean }) {
   return (
     <>
       {adaCelah && <li className="celah-peringkat" aria-hidden="true">⋮</li>}
       <li className={baris.saya ? 'baris-peringkat baris-saya' : 'baris-peringkat'} aria-current={baris.saya ? 'true' : undefined}>
         <span className="nomor-peringkat">{baris.peringkat}</span>
-        {baris.avatar ? <img className="avatar-peringkat" src={baris.avatar} alt="" referrerPolicy="no-referrer" />
-          : <span className="avatar-peringkat" aria-hidden="true">{baris.namaTampilan.slice(0, 1).toUpperCase()}</span>}
+        <AvatarBaris avatar={baris.avatar} nama={baris.namaTampilan} />
         <span className="nama-peringkat">{baris.namaTampilan}{baris.saya && <small> {t('akun.kamu')}</small>}</span>
         <b className="xp-peringkat">{t('akun.jumlah_xp', { jumlah: baris.xp })}</b>
       </li>

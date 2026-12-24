@@ -8,7 +8,7 @@ describe('penandaMeninggal', () => {
     expect(keteranganMeninggal('lebihDulu')).toBe('wafat sebelum almarhum');
     expect(keteranganMeninggal('sesudah')).toBe('wafat sesudah almarhum');
     expect(keteranganMeninggal('bersamaan')).toBe('wafat bersamaan');
-    expect(keteranganMeninggal('lebihDulu', 1990)).toBe('meninggal 1990');
+    expect(keteranganMeninggal('lebihDulu', 1990)).toBe('wafat 1990');
   });
 
   it('waktu: pemilik harta dan yang hidup tidak ditandai; penghubung, wafat, dan urutan wafat ditandai', () => {

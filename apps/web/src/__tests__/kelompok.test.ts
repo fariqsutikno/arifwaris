@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { kasusBaru, type Kasus, type Kelompok } from '../kasus';
-import { anggotaBagian, awalCabang, bagianDariOrang, bagianDilewati, bagianLengkap, daftarBagian } from '../kelompok';
+import { anggotaBagian, awalCabang, bagianDariOrang, bagianDilewati, bagianLengkap, daftarBagian, orangDiBaris } from '../kelompok';
 import { isiBarisTetap, tambahBaris } from '../isianBagian';
 import { statusKeluarga } from '../statusKeluarga';
 import { jalankan } from '@waris/latihan';
@@ -236,4 +236,31 @@ it('bagianDariOrang: Dewi → pasangan:{budi}; orang tak dikenal → null', () =
   const { kasus, budi, dewi } = keluargaKarto();
   expect(bagianDariOrang(kasus, dewi)?.id).toBe(`pasangan:${budi}`);
   expect(bagianDariOrang(kasus, 'tidak-ada')).toBeNull();
+});
+
+it('janin tidak menjadi anggota atau baris kartu Anak (LAB-021)', async () => {
+  const { tambahAhliWaris } = await import('../checklist');
+  const { tambahJanin } = await import('../keadaanOrang');
+  const { kasusBaru } = await import('../kasus');
+  let kasus = kasusBaru('L');
+  kasus = { ...kasus, graf: tambahAhliWaris(kasus.graf, 'PEWARIS', 'ISTRI') };
+  const idIstri = Object.keys(kasus.graf.orang).find(id => id !== 'PEWARIS')!;
+  kasus = tambahJanin(kasus, idIstri);
+  const bagian = { id: 'anak:PEWARIS', milik: 'PEWARIS', jenis: 'anak' } as const;
+  expect(anggotaBagian(kasus, bagian)).toEqual([]);
+  expect(orangDiBaris(kasus, bagian, 'ANAK_LK')).toEqual([]);
+});
+
+describe('pewaris sebagai anak ibunya yang wafat sesudah (LAB-058)', () => {
+  it('tidak melahirkan bagian "Anak" kedua milik pewaris', async () => {
+    const { kasusBaru } = await import('../kasus');
+    const { tambahAhliWaris } = await import('../checklist');
+    const { terapkanKeadaan } = await import('../keadaanOrang');
+    let kasus = kasusBaru('L');
+    kasus = { ...kasus, graf: tambahAhliWaris(tambahAhliWaris(kasus.graf, 'PEWARIS', 'AYAH'), 'PEWARIS', 'IBU') };
+    const ibu = Object.values(kasus.graf.orang).find(o => o.id !== 'PEWARIS' && o.jenisKelamin === 'P')!.id;
+    kasus = terapkanKeadaan(kasus, ibu, { jenis: 'wafatSesudah', hartaSudahDibagi: false });
+    const id = daftarBagian(kasus).map(bagian => bagian.id);
+    expect(new Set(id).size).toBe(id.length);
+  });
 });

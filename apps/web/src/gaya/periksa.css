@@ -1,44 +1,47 @@
 /* Periksa nyata (rencana 4): belum dipastikan, salin WA. Mengikuti mockup v5. */
 .belum-baris{display:flex;flex-direction:column;gap:8px;padding:12px 0;border-top:1px solid var(--divider)}
 .belum-baris .deret{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
-.terjawab{color:#1b7a4c;font-weight:600;font-size:13.5px;margin:0}
+.terjawab{color:var(--sukses);font-weight:600;font-size:14px;margin:0}
 .terjawab:empty{display:none}
-.wa{white-space:pre-wrap;font-size:14px;background:#fff;border:1px solid var(--divider);border-radius:16px 16px 16px 4px;padding:12px 14px;max-width:440px}
+.wa{white-space:pre-wrap;font-size:14px;background:var(--putih);border:1px solid var(--divider);border-radius:var(--radius-md) var(--radius-md) var(--radius-md) var(--radius-xs);padding:12px 14px;max-width:440px}
 
 /* Kisah harta per babak (rencana 4, tugas 5). Mengikuti mockup v5. */
 .linimasa{position:relative;display:flex;flex-direction:column;padding-left:34px}
 .linimasa::before{content:"";position:absolute;left:11px;top:8px;bottom:8px;width:2px;background:var(--outline)}
-.babak{position:relative;display:flex;flex-direction:column;gap:10px;padding:16px 18px;border-radius:22px;background:#fff;border:1px solid var(--divider)}
-.babak::before{content:"";position:absolute;left:-29px;top:20px;width:14px;height:14px;border-radius:50%;background:#fff;border:3px solid var(--ink)}
-.babak.kini::before{background:var(--keturunan);border-color:#1b7a4c}
+.babak{position:relative;display:flex;flex-direction:column;gap:10px;padding:16px 18px;border-radius:var(--radius-lg);background:var(--putih);border:1px solid var(--divider)}
+.babak::before{content:"";position:absolute;left:-29px;top:20px;width:14px;height:14px;border-radius:50%;background:var(--putih);border:3px solid var(--ink)}
+.babak.kini::before{background:var(--keturunan);border-color:var(--sukses)}
 .babak-kepala{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
-.babak .tahun-besar{font:500 30px/1 var(--font-display);letter-spacing:-.02em}
+.babak .tahun-besar{font:500 28px/1 var(--font-display);letter-spacing:-.02em}
 .babak .penanda-kini{font:600 12px var(--font-sans);letter-spacing:.04em;text-transform:uppercase;color:var(--ink-muted)}
-.babak .judul-babak{font:600 16px var(--font-sans);margin-top:4px}
+.babak .judul-babak{font:600 16px var(--font-sans);margin:4px 0 0}
+.babak-kepala .aksi-teks{min-height:32px}
 .babak .tubuh{display:flex;flex-direction:column;gap:14px}
-.babak p{font-size:15px}
-.lencana-urutan{font:600 12px var(--font-sans);background:var(--surface);border-radius:999px;padding:2px 8px;color:var(--ink-muted)}
-.jeda{position:relative;padding:14px 0 14px 2px;font-size:13.5px;color:var(--ink-muted);display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.babak p{font-size:16px}
+.lencana-urutan{font:600 12px var(--font-sans);background:var(--surface);border-radius:var(--radius-pill);padding:2px 8px;color:var(--ink-muted)}
+.jeda{position:relative;padding:14px 0 14px 2px;font-size:14px;color:var(--ink-muted);display:flex;gap:8px;align-items:center;flex-wrap:wrap}
 .jeda.sebelum{padding-top:0}
-.jeda .harta{display:inline-flex;align-items:center;gap:6px;background:var(--aksen-soft);color:var(--aksen-tua);border-radius:999px;padding:3px 10px;font-weight:600;font-size:12.5px}
-.sunting-babak{display:flex;flex-direction:column;gap:10px;background:var(--surface);border-radius:16px;padding:12px 14px}
-.langkah-ubah{font:600 13px var(--font-sans);color:var(--ink-muted)}
+.jeda .harta{display:inline-flex;align-items:center;gap:6px;background:var(--aksen-soft);color:var(--aksen-tua);border-radius:var(--radius-pill);padding:3px 10px;font-weight:600;font-size:12px}
+.sunting-babak{display:flex;flex-direction:column;gap:10px;background:var(--surface);border-radius:var(--radius-md);padding:12px 14px}
+.langkah-ubah{font:600 14px var(--font-sans);color:var(--ink-muted)}
 .deret.antar{justify-content:space-between}
 .ikon-atas{display:inline-flex;transform:rotate(90deg)}
 .ikon-bawah{display:inline-flex;transform:rotate(-90deg)}
 .ubah-panel{display:flex;flex-direction:column;gap:12px}
 /* Pohon kecil selebar kartu (di bawah kalimat), tata letak sama dengan pohon samping; kotak diperkecil, keterangan meninggal di bawah nama. */
+details.mini-pohon>summary{cursor:pointer;font-size:14px;font-weight:600;color:var(--ink-muted);padding:6px 0;list-style-position:inside}
+details.mini-pohon[open]>summary{margin-bottom:6px}
 .mini-pohon .pohon{--lebar-node:128px;--jarak-node:14px;padding:18px 10px 22px;gap:52px}
 .mini-pohon .pohon-baris{row-gap:14px}
 .mini-pohon .node-orang{gap:3px;padding:7px 8px;cursor:default}
-.mini-pohon .node-orang b{font-size:13px}
+.mini-pohon .node-orang b{font-size:14px}
 .mini-pohon .node-orang .peran-node{order:1}
-.peristiwa{display:flex;align-items:center;gap:8px;padding:8px 12px;margin:4px 0;border-radius:14px;background:var(--surface);font-size:14px}
+.peristiwa{display:flex;align-items:center;gap:8px;padding:8px 12px;margin:4px 0;border-radius:var(--radius-kartu);background:var(--surface);font-size:14px}
 .form-peristiwa{display:flex;flex-direction:column;gap:16px;background:var(--surface);border-radius:var(--radius-lg);padding:16px}
 .form-peristiwa .deret{display:flex;align-items:center;gap:16px}
 .form-peristiwa .titik-langkah{display:flex;gap:6px}
 .form-peristiwa .titik-langkah span{flex:1;height:4px;border-radius:2px;background:var(--ink-muted);opacity:.3}
 .form-peristiwa .titik-langkah span.on{background:var(--ink);opacity:1}
-.tanya-kejadian{margin:0;font:600 17px/1.35 var(--font-sans)}
-.peristiwa small,.jeda.sebelum small{display:block;color:var(--ink-muted);font-weight:600;font-size:12.5px}
-.babak .label-urutan{font:600 13px/1.3 var(--font-sans);color:var(--ink-muted)}
+.tanya-kejadian{margin:0;font:600 18px/1.35 var(--font-sans)}
+.peristiwa small,.jeda.sebelum small{display:block;color:var(--ink-muted);font-weight:600;font-size:12px}
+.babak .label-urutan{font:600 14px/1.3 var(--font-sans);color:var(--ink-muted)}

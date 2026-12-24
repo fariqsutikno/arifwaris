@@ -1,7 +1,7 @@
 // Penjelasan per orang (modal): Dasar → Di keluarga ini → Hitungan, dari jejak dan tabel engine.
 import { hitung, hitungDzawilArham } from '@waris/engine';
 import { describe, expect, it } from 'vitest';
-import { BAB16_FIXTURES, case01, case12, caseNominal } from '../../../engine/src/__tests__/fixtures/bab16.js';
+import { BAB16_FIXTURES, case01, case12, case19, caseNominal } from '../../../engine/src/__tests__/fixtures/bab16.js';
 import { DZAWIL_ARHAM_FIXTURES } from '../../../engine/src/__tests__/fixtures/dzawilArham.js';
 import { jelaskanOrang } from '../orang.js';
 import { KASUS_KAKEK } from './kasusKakek.js';
@@ -51,7 +51,16 @@ describe('jelaskanOrang', () => {
   it('kasus bernominal: baris rupiah di ujung hitungan', () => {
     const istri = penjelasanKelompok(caseNominal, 'ISTRI')!;
     expect(istri.hitungan.at(-1)!.label).toBe('Rupiah');
-    expect(teks(istri.hitungan.at(-1)!.isi)).toContain('3/24 × Rp80.000.000 =');
+    expect(teks(istri.hitungan.at(-1)!.isi)).toContain('3/24 × Rp 80.000.000 =');
+  });
+
+  it('HSL-188: hasil kali yang belum bulat ditulis apa adanya lalu dibulatkan, bukan disamakan dengan nominal', () => {
+    const masukan = { ...caseNominal.input, tirkah: { kotor: 120_001_500n, tajhiz: 0n, hutang: 0n, wasiat: 0n }, pembulatan: { satuan: 1000n } };
+    const hasil = hitung(masukan);
+    if (hasil.status !== 'OK') throw new Error('kasus tidak OK');
+    const idAnak = Object.keys(hasil.statusOrang).find(id => { const status = hasil.statusOrang[id]!; return 'peran' in status && status.peran.kunci === 'ANAK_LK'; })!;
+    const baris = jelaskanOrang(hasil, masukan.graf, idAnak, { kamus: kamusSnapshot })!.hitungan.at(-1)!;
+    expect(teks(baris.isi)).toMatch(/≈ Rp [\d.]+, dibulatkan ke bawah ke kelipatan Rp 1\.000 menjadi Rp/);
   });
 
   it('kasus kakek dan semua-ashabah: setiap orang yang diterangkan punya pertanyaan dan keluarga', () => {
@@ -77,7 +86,7 @@ describe('jelaskanOrang', () => {
         if (!penjelasan) continue;
         // Kerabat jauh yang terhalang tidak punya hitungan; pertanyaannya "kenapa tidak".
         if (penjelasan.hitungan.length === 0) {
-          expect(teks(penjelasan.pertanyaan), fixture.id).toBe('Kenapa tidak mendapat bagian?');
+          expect(teks(penjelasan.pertanyaan), fixture.id).toBe('Kenapa terhalang?');
           expect(penjelasan.keluarga.map(keTeksBiasa).join(' '), fixture.id).toContain('terhalang');
           continue;
         }
@@ -102,5 +111,24 @@ describe('jelaskanOrang', () => {
         expect(penjelasan.keluarga.length, `${fixture.id} ${id}`).toBeGreaterThan(0);
       }
     }
+  });
+});
+
+describe('paman terhalang: dasar urutan arah (HSL-176, T068b)', () => {
+  const dasarPaman = (ruleset: 'syafii' | 'hanafi') => {
+    const input = { ...case19.input, ruleset };
+    const hasil = hitung(input);
+    if (hasil.status !== 'OK') throw new Error('kasus tidak OK');
+    return jelaskanOrang(hasil, input.graf, 'AM1', { kamus: kamusSnapshot })!.dasar.map(keTeksBiasa).join(' ');
+  };
+
+  it('Syafi\'i: urutan arah, bukan "lebih dekat"', () => {
+    const teks = dasarPaman('syafii');
+    expect(teks).toContain('terhalang karena arah kekerabatannya ada di urutan belakang: anak, lalu ayah, lalu kakek dan saudara, lalu anak saudara, baru paman.');
+    expect(teks).toContain('Arah yang lebih awal didahulukan walaupun orangnya lebih jauh.');
+  });
+
+  it('Hanafi: ayah dan kakek satu arah (K05-1)', () => {
+    expect(dasarPaman('hanafi')).toContain('anak, lalu ayah dan kakek, lalu saudara, baru paman.');
   });
 });

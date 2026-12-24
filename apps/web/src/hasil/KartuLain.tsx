@@ -93,6 +93,9 @@ function BarisGharqa({ ringkasan, daftarMayit }: { ringkasan: RingkasanHasil; da
   );
 }
 
+/** Nama aksi pensil: "Ubah ahli waris" (nama baris ditulis huruf kecil di tengah kalimat). */
+const namaUbah = (baris: string) => t('hasil.ubah_baris', { nama: baris.toLowerCase() });
+
 export function UbinTentang({ namaMadzhab, ringkasan, satuanPembulatan, sembunyiNominal, saatUbahHarta, saatUbahMadzhab, saatUbahAhliWaris, saatUbahPembulatan, waktuHitung }: {
   /** Selain Syafi'i (bawaan, terverifikasi); sumbernya sekunder. */ namaMadzhab?: string | undefined; ringkasan: RingkasanHasil; satuanPembulatan: bigint; sembunyiNominal: boolean; saatUbahHarta?: (() => void) | undefined; saatUbahMadzhab?: (() => void) | undefined; saatUbahAhliWaris?: (() => void) | undefined;
   saatUbahPembulatan?: ((satuan: bigint) => void) | undefined;
@@ -107,14 +110,14 @@ export function UbinTentang({ namaMadzhab, ringkasan, satuanPembulatan, sembunyi
       <h3 className="kepala-info">{t('hasil.kasus')}</h3>
       <div className="daftar-info">
         <BarisInfo label={t('hasil.madzhab')} nilai={namaMadzhab ?? t('hasil.syafii')} keterangan={namaMadzhab ? t('hitung.madzhab_sumber_kitab', { nama: namaMadzhab }) : t('hasil.syafii_ket')}
-          ubah={saatUbahMadzhab && { nama: t('hitung.ganti_madzhab'), saat: saatUbahMadzhab }} />
+          ubah={saatUbahMadzhab && { nama: namaUbah(t('hasil.madzhab')), saat: saatUbahMadzhab }} />
         <BarisInfo label={t('hitung.harta_yang_dibagi')} nilai={uang(tirkah.bersih)} ubah={saatUbahHarta && { nama: t('hitung.ubah_harta'), saat: saatUbahHarta }}
-          keterangan={<>{t('hasil.rincian_harta', { kotor: uang(tirkah.kotor), jenazah: uang(tirkah.tajhiz), hutang: uang(tirkah.hutang), wasiat: uang(tirkah.wasiatDipakai) })}
+          keterangan={<>{t('hasil.rincian_harta', { kotor: uang(tirkah.kotor), jenazah: uang(tirkah.tajhizTerbayar), hutang: uang(tirkah.hutangTerbayar), wasiat: uang(tirkah.wasiatDipakai) })}
             {tirkah.wasiatButuhIjazah > 0n && <> · {t('hitung.wasiat_dipangkas_ke_batas_1_3', { lebih: uang(tirkah.wasiatButuhIjazah) })}</>}</>} />
-        <BarisInfo label={t('hitung.ahli_waris')} nilai={t('hasil.ringkas_ahli_waris', { penerima: angka(String(ringkasan.penerima.length)), tidak: angka(String(ringkasan.terhalang.length)) })}
-          ubah={saatUbahAhliWaris && { nama: t('hasil.ubah_baris', { nama: t('hitung.ahli_waris') }), saat: saatUbahAhliWaris }} />
+        <BarisInfo label={t('hitung.ahli_waris')} nilai={ringkasan.terhalang.length > 0 ? t('hasil.ringkas_ahli_waris', { penerima: angka(String(ringkasan.penerima.length)), tidak: angka(String(ringkasan.terhalang.length)) }) : t('hasil.ringkas_ahli_waris_semua', { penerima: angka(String(ringkasan.penerima.length)) })}
+          ubah={saatUbahAhliWaris && { nama: namaUbah(t('hitung.ahli_waris')), saat: saatUbahAhliWaris }} />
         <BarisInfo label={t('hasil.pembulatan')} nilai={t('hasil.ke_satuan', { satuan: PILIHAN_PEMBULATAN.find(pilihan => pilihan.satuan === satuanPembulatan)?.judul ?? formatRupiah(satuanPembulatan) })}
-          keterangan={t('hasil.dibulatkan_ke_bawah')} ubah={saatUbahPembulatan && { nama: t('hasil.ubah_baris', { nama: t('hasil.pembulatan') }), saat: () => setBukaBulat(true) }} />
+          keterangan={t('hasil.dibulatkan_ke_bawah')} ubah={saatUbahPembulatan && { nama: namaUbah(t('hasil.pembulatan')), saat: () => setBukaBulat(true) }} />
         <BarisInfo label={t('hasil.dihitung')} nilai={new Date(waktuHitung).toLocaleDateString(bahasaArab() ? 'ar-u-nu-arab' : 'id-ID', { day: 'numeric', month: 'long', year: 'numeric' })} />
       </div>
       {bukaBulat && saatUbahPembulatan && <ModalPembulatan satuan={satuanPembulatan} saatPilih={satuan => { saatUbahPembulatan(satuan); setBukaBulat(false); }} saatTutup={() => setBukaBulat(false)} />}
@@ -154,7 +157,10 @@ function BarisHitungan({ tentang }: { tentang: TentangKasus }) {
           keterangan={<>{t('hitung.bagian_sekelompok_ahli_waris_belum_habis')}{tentang.tashih.hubungan ? <>, <Nisbah hubungan={tentang.tashih.hubungan} /></> : ''}{t('hitung.jadi_semua_dikali_kali', { kali: String(tentang.tashih.jadi / tentang.tashih.dari) })}</>} />
       )}
       <BarisInfo label={t('hasil.aul_radd')}
-        nilai={tentang.aul ? <><Istilah id="aul">{t('hitung.aul')}</Istilah> {angka(`${tentang.aul.dari} ${panah()} ${tentang.aul.menjadi}`)}</>
+        nilai={tentang.tahapPenyesuaian ? (tentang.tahapPenyesuaian.length ? tentang.tahapPenyesuaian.map(({ tahap, aul }) => aul
+            ? t('hasil.tahap_aul', { tahap: angka(String(tahap)), dari: angka(String(aul.dari)), menjadi: angka(String(aul.menjadi)) })
+            : t('hasil.tahap_radd', { tahap: angka(String(tahap)) })).join(' · ') : t('hasil.tidak_ada'))
+          : tentang.aul ? <><Istilah id="aul">{t('hitung.aul')}</Istilah> {angka(`${tentang.aul.dari} ${panah()} ${tentang.aul.menjadi}`)}</>
           : tentang.kelas === 'raddA' || tentang.kelas === 'raddB' ? <Istilah id="radd">{t('hitung.radd')}</Istilah> : t('hasil.tidak_ada')}
         keterangan={tentang.aul ? t('hitung.asal_masalah_dinaikkan_supaya_semua_bagian') : undefined} />
       {tentang.jamiah !== undefined && <BarisInfo label={<Istilah id="jamiah">{t('hitung.jami_ah')}</Istilah>} nilai={angka(String(tentang.jamiah))} keterangan={t('hitung.mas_alah_gabungan_untuk_semua_mayit')} />}

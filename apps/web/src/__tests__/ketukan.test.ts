@@ -46,7 +46,7 @@ describe('sorot ketukan', () => {
   it('bab bagian: fardh/ashabah menurut tabel; bab harta tanpa orang menyorot pewaris', () => {
     const babBagian: BabPenjelasan = { judul: 'Bagian', kolom: 'bagian', daftarBaris: [{ daftarPotongan: [orang('ibu'), teks(' 1/6')], refs: [], subjek: ['ibu'] }] };
     expect(sorotKetukan(babBagian, 0, data, 1).peran.get('ibu')).toBe('fardh');
-    const babHarta: BabPenjelasan = { judul: 'Harta', kolom: 'nominal', daftarBaris: [{ daftarPotongan: [teks('Rp1')], refs: [] }] };
+    const babHarta: BabPenjelasan = { judul: 'Harta', kolom: 'nominal', daftarBaris: [{ daftarPotongan: [teks('Rp 1')], refs: [] }] };
     expect(Object.fromEntries(sorotKetukan(babHarta, 0, data, 1).peran)).toEqual({ p: 'pewaris' });
   });
 

@@ -17,7 +17,7 @@ const judulAktif = () => screen.getByRole('heading', { level: 2 }).textContent;
 describe('KanvasKeluarga (spec kanvas 5.1, 5.5)', () => {
   it('kasus kosong: hanya kartu Pasangan dan peta; bagian lain tidak dirender', () => {
     render(<Uji awal={kasusBaru('L')} />);
-    expect(judulAktif()).toBe('Waktu almarhum meninggal, apakah beliau punya istri?');
+    expect(judulAktif()).toBe('Waktu almarhum wafat, apakah beliau punya istri?');
     expect(screen.queryByText(/punya anak/)).toBeNull();
     expect(screen.getByText(/^0 dari \d+ bagian selesai$/)).toBeTruthy();
   });
@@ -25,10 +25,10 @@ describe('KanvasKeluarga (spec kanvas 5.1, 5.5)', () => {
   it('menjawab Tidak tidak memindahkan bagian sendiri; Lanjut membuka Anak dan meringkas Pasangan', () => {
     render(<Uji awal={kasusBaru('L')} />);
     fireEvent.click(screen.getByRole('radio', { name: 'Tidak' }));
-    expect(judulAktif()).toBe('Waktu almarhum meninggal, apakah beliau punya istri?');
+    expect(judulAktif()).toBe('Waktu almarhum wafat, apakah beliau punya istri?');
     expect(screen.getByText('Bagian ini sudah lengkap.')).toBeTruthy();
     fireEvent.click(screen.getByRole('button', { name: /Lanjut: Anak/ }));
-    expect(judulAktif()).toBe('Almarhum punya anak, termasuk yang sudah meninggal?');
+    expect(judulAktif()).toBe('Almarhum punya anak, termasuk yang sudah wafat?');
     const ringkasan = screen.getByRole('list', { name: 'Bagian yang sudah selesai' });
     expect(within(ringkasan).getByText('Istri almarhum')).toBeTruthy();
     expect(within(ringkasan).getByText('Tidak ada')).toBeTruthy();
@@ -49,22 +49,30 @@ describe('KanvasKeluarga (spec kanvas 5.1, 5.5)', () => {
   it('Lanjut saat bagian belum lengkap tidak pindah dan menandai kekurangan', () => {
     render(<Uji awal={kasusBaru('L')} />);
     fireEvent.click(screen.getByRole('button', { name: /Lanjut: Anak/ }));
-    expect(judulAktif()).toBe('Waktu almarhum meninggal, apakah beliau punya istri?');
+    expect(judulAktif()).toBe('Waktu almarhum wafat, apakah beliau punya istri?');
     expect(screen.getByText('Pilihan Ya atau Tidak belum dipilih.')).toBeTruthy();
+  });
+
+  it('Ya tanpa jumlah: pesan menyuruh mengisi jumlah, bukan memilih Ya/Tidak lagi (LAB-004)', () => {
+    render(<Uji awal={kasusBaru('L')} />);
+    fireEvent.click(screen.getByRole('radio', { name: 'Ya' }));
+    fireEvent.click(screen.getByRole('button', { name: /Lanjut: Anak/ }));
+    expect(screen.getByText('Isi jumlahnya dengan tombol +, atau pilih Tidak.')).toBeTruthy();
+    expect(screen.queryByText('Pilihan Ya atau Tidak belum dipilih.')).toBeNull();
   });
 
   it('pulih ke bagian pertama yang belum lengkap (Review Focus 5)', () => {
     const { kasus, rina } = keluargaKarto();
     const awal = { ...dijawab(kasus, { PEWARIS: ['pasangan', 'anak'] }), belumDiisi: [rina] };
     render(<Uji awal={awal} />);
-    expect(judulAktif()).toBe('Almarhum punya anak, termasuk yang sudah meninggal?');
+    expect(judulAktif()).toBe('Almarhum punya anak, termasuk yang sudah wafat?');
   });
 
   it('Ya → Tidak pada Anak berisi menampilkan konfirmasi yang menyebut seluruh keluarga cabang', () => {
     const { kasus, budi } = keluargaKarto();
     render(<Uji awal={dijawab(kasus, { PEWARIS: ['pasangan', 'anak'], [budi]: ['anak'] })} />);
     fireEvent.click(screen.getByRole('button', { name: 'Ubah Anak almarhum' }));
-    expect(judulAktif()).toBe('Almarhum punya anak, termasuk yang sudah meninggal?');
+    expect(judulAktif()).toBe('Almarhum punya anak, termasuk yang sudah wafat?');
     fireEvent.click(screen.getByRole('radio', { name: 'Tidak' }));
     const dialog = screen.getByRole('alertdialog');
     for (const nama of ['Dewi', 'Andi', 'Sari']) expect(dialog.textContent).toContain(nama);
@@ -84,14 +92,14 @@ describe('KanvasKeluarga (spec kanvas 5.1, 5.5)', () => {
     const peta = container.querySelector('.peta-bagian')!;
     expect(peta.querySelectorAll('button')).toHaveLength(0);
     expect(peta.querySelector('.pil, .aw-chip')).toBeNull();
-    expect(peta.textContent).toContain('Bagian ini bisa bertambah kalau ada yang meninggal sesudah almarhum.');
+    expect(peta.textContent).toContain('Bagian ini bisa bertambah kalau ada yang wafat sesudah almarhum.');
   });
 
   it('pengantar cabang tampil di kartu pertama cabang dan tidak di bagian pewaris', () => {
     const { kasus, sumi } = keluargaKarto();
     const pewaris = denganBagianTetapTerisi(dijawab(kasus, { PEWARIS: ['pasangan', 'anak', 'orangTua', 'kakekNenek', 'halLain'] }));
     render(<Uji awal={pewaris} />);
-    expect(screen.getByText(/Mbah Sumi meninggal sesudah almarhum, sebelum hartanya dibagi/)).toBeTruthy();
+    expect(screen.getByText(/Mbah Sumi wafat sesudah almarhum, sebelum hartanya dibagi/)).toBeTruthy();
     expect(sumi).toBeTruthy();
   });
 
@@ -103,5 +111,18 @@ describe('KanvasKeluarga (spec kanvas 5.1, 5.5)', () => {
     fireEvent.click(screen.getByRole('button', { name: 'Selesai, lanjut ke Periksa' }));
     expect(saatSelesai).not.toHaveBeenCalled();
     expect(screen.getByText('Pilihan Kamu belum dijawab.')).toBeTruthy();
+  });
+});
+
+describe('Kakek wafat tanpa Sebelum/Sesudah (LAB-007)', () => {
+  it('bagian kakek-nenek belum lengkap sampai waktu wafatnya dijawab', async () => {
+    const { isiBarisTetap } = await import('../isianBagian');
+    const { buatBagian, kekuranganBagian } = await import('../kelompok');
+    const kasus = kasusBaru('L');
+    const idPewaris = kasus.graf.idPewaris;
+    const denganAyahWafat = isiBarisTetap(kasus, buatBagian('orangTua', idPewaris), 'AYAH', 'wafat');
+    const bagian = buatBagian('kakekNenek', idPewaris);
+    const denganKakekWafat = isiBarisTetap(denganAyahWafat, bagian, 'KAKEK', 'wafat');
+    expect(kekuranganBagian(denganKakekWafat, bagian).some(kurang => kurang.jenis === 'orang')).toBe(true);
   });
 });

@@ -9,6 +9,7 @@ import { keJson, type JenisKonten, type Peran } from '@waris/content';
 import { KonteksRepo } from '../repo';
 import { EditorEntri } from '../layar/EditorEntri';
 import { DAFTAR_FAQ_UJI } from './contoh';
+import { jawabDialog } from './dialog';
 
 const SESI_PENULIS = { userId: 'u-p', email: 'p@x.id' };
 const SESI_ADMIN = { userId: 'u-a', email: 'a@x.id' };
@@ -125,10 +126,9 @@ test('entri terbit: identitas terkunci; admin bisa membuka kunci setelah konfirm
   expect((screen.getByLabelText('Pertanyaan') as HTMLInputElement).readOnly).toBe(false);
   expect((screen.getByLabelText('Alamat tautan') as HTMLInputElement).readOnly).toBe(true);
   expect(screen.getByText(/Terkunci karena sudah terbit/)).toBeTruthy();
-  const tanya = vi.spyOn(window, 'confirm').mockReturnValue(true);
   fireEvent.click(screen.getByRole('button', { name: 'Buka kunci' }));
-  expect((screen.getByLabelText('Alamat tautan') as HTMLInputElement).readOnly).toBe(false);
-  tanya.mockRestore();
+  await jawabDialog('Buka kunci');
+  await waitFor(() => expect((screen.getByLabelText('Alamat tautan') as HTMLInputElement).readOnly).toBe(false));
 });
 
 test('entri terbit, penulis: identitas terkunci tanpa tombol Buka kunci', async () => {
@@ -323,9 +323,9 @@ test('dikembalikan: catatan reviewer tampil, perbaikan langsung bisa dikirim lag
 test('Sampah entri tayang (penulis): ajukan dengan alasan, lalu batalkan', async () => {
   const m = siapkan();
   const { entriId } = await tayang(m);
-  vi.spyOn(window, 'prompt').mockReturnValue('duplikat');
   tampilkan(m, { entriId });
   fireEvent.click(await screen.findByRole('button', { name: 'Ajukan ke Sampah' }));
+  await jawabDialog('Ajukan', 'duplikat');
   await screen.findByText('Pemindahan ke Sampah diajukan oleh Anda · menunggu review');
   expect(await m.konten.bacaTerbit({ jenis: 'faq' })).toHaveLength(1);
   expect((await m.konten.daftarJejak(entriId)).map(j => [j.aksi, j.catatan])).toEqual([['buang_diajukan', 'duplikat']]);
@@ -337,13 +337,13 @@ test('Sampah entri tayang (penulis): ajukan dengan alasan, lalu batalkan', async
 test('Sampah entri belum tayang: batal prompt tidak berbuat apa-apa; pindahkan (baca-saja) lalu pulihkan', async () => {
   const m = siapkan();
   const { entriId } = await drafMilik(m);
-  const prompt = vi.spyOn(window, 'prompt').mockReturnValue(null);
   tampilkan(m, { entriId });
   fireEvent.click(await screen.findByRole('button', { name: 'Pindahkan ke Sampah' }));
+  await jawabDialog('Batal');
   expect((await m.konten.daftarEntri('faq'))[0]!.dibuang).toBe(false);
 
-  prompt.mockReturnValue('');
   klik('Pindahkan ke Sampah');
+  await jawabDialog('Pindahkan ke Sampah');
   await screen.findByText('Di Sampah · belum pernah tayang di web');
   expect((screen.getByLabelText('Pertanyaan') as HTMLInputElement).readOnly).toBe(true);
   expect(await m.konten.daftarRevisi(entriId)).toHaveLength(1);
@@ -373,9 +373,9 @@ test('Kelengkapan menandai bidang wajib & rujukan; Batalkan perubahan kembali ke
   expect(kelengkapan.textContent).toMatch(/Rujukan dalil.*belum diisi/);
   ketik('Pertanyaan', 'Apa itu tirkah?');
   expect(kelengkapan.textContent).toMatch(/Pertanyaan: sudah benar/);
-  vi.spyOn(window, 'confirm').mockReturnValue(true);
   klik('Batalkan perubahan');
-  expect((screen.getByLabelText('Pertanyaan') as HTMLInputElement).value).toBe('');
+  await jawabDialog('Buang perubahan');
+  await waitFor(() => expect((screen.getByLabelText('Pertanyaan') as HTMLInputElement).value).toBe(''));
   expect(screen.queryByRole('button', { name: 'Batalkan perubahan' })).toBeNull();
 });
 
@@ -396,6 +396,7 @@ test('reviewer membuka entri yang diajukan: perubahan tampil, Setujui di tempat 
   await screen.findByText('Perubahan yang diajukan');
   expect(screen.getAllByRole('insertion').map(e => e.textContent).join(' ')).toContain('baru');
   klik('Setujui');
+  await jawabDialog('Setujui');
   await waitFor(async () => expect((await m.konten.bacaTerbit({ jenis: 'faq' }))[0]!.revisiId).toBe(revisi));
 });
 
@@ -420,12 +421,12 @@ test('Riwayat: pakai versi lama sebagai draf → salinan kerja berisi versi itu,
   m.masukSebagai(SESI_ADMIN);
   const kedua = await m.editorial.buatDraf(entriId, 'faq', { ...DAFTAR_FAQ_UJI[0]!, pertanyaan: 'Versi dua' }, ['R09-7']);
   await m.editorial.terbitkanLangsung(kedua);
-  vi.spyOn(window, 'confirm').mockReturnValue(true);
   tampilkan(m, { entriId });
   await screen.findByText(/Tayang di web/);
   bukaTab(/Riwayat/);
   const baris = await screen.findByLabelText(`revisi ${pertama.slice(0, 8)}`);
   fireEvent.click(within(baris).getByRole('button', { name: 'Pakai versi ini sebagai draf' }));
+  await jawabDialog('Buat draf');
   await screen.findByText(/Draf tersimpan · belum dikirim/);
   expect((screen.getByLabelText('Pertanyaan') as HTMLInputElement).value).toBe(DAFTAR_FAQ_UJI[0]!.pertanyaan);
   expect((await m.konten.bacaTerbit({ jenis: 'faq' }))[0]!.revisiId).toBe(kedua);

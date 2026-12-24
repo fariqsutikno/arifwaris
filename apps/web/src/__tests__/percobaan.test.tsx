@@ -15,7 +15,7 @@ import { bukaSemuaKolomLewatTangga } from './bukaTangga';
 import { BATAS_PERCOBAAN_LOKAL, bacaPercobaan, catatPercobaan } from '../percobaan';
 import { bacaProgresLatihan, catatLatihan } from '../progres';
 
-// Jangkar soal berbenih idSesi; tes ini butuh jangkar = sel "Asal masalah" Istri (nilai acak 0).
+// Jangkar soal berbenih idSesi; tes ini butuh jangkar = sel "Ashl" Istri (nilai acak 0).
 vi.mock('../acakBerbenih', () => ({ acakDariBenih: () => () => 0 }));
 
 const kejadian = (id: string, lain: Partial<KejadianPercobaan> = {}): KejadianPercobaan => ({
@@ -107,8 +107,8 @@ describe('Hasil mencatat kejadian percobaan soal latihan', () => {
     const pilih = (nama: string, nilai: string) => fireEvent.change(screen.getByRole('combobox', { name: `Bagian ${nama}` }), { target: { value: nilai } });
     const ketik = (nama: string, nilai: string) => fireEvent.change(screen.getByRole('textbox', { name: nama }), { target: { value: nilai } });
     pilih('Istri', '1/8'); pilih('Anak laki-laki', 'Ashabah'); pilih('Anak perempuan', 'Ashabah');
-    ketik('Asal masalah', '8'); ketik('Asal masalah bersama', '7'); ketik('Asal masalah akhir', '24');
-    ketik('Asal masalah akhir Istri', '3'); ketik('Asal masalah akhir Anak laki-laki', '14'); ketik('Asal masalah akhir Anak perempuan', '7');
+    ketik('Ashl', '8'); ketik('Ashl bersama', '7'); ketik('Ashl akhir', '24');
+    ketik('Saham akhir Istri', '3'); ketik('Saham akhir Anak laki-laki', '14'); ketik('Saham akhir Anak perempuan', '7');
     fireEvent.click(screen.getByRole('button', { name: 'Periksa' }));
     const [buka, periksa] = bacaPercobaan() as [KejadianPercobaan, KejadianPercobaan];
     expect(buka).toMatchObject({ soalId: 'H-99', revisiSoal: 'rev-1', jenisSoal: 'biasa', mode: 'latihan', konteks: { jenis: 'mandiri' }, isian: null });

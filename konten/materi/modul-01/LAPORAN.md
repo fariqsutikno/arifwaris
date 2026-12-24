@@ -56,9 +56,9 @@ Belum terpenuhi: baru dua pelajaran lolos-QA dan cek seluruh folder menghasilkan
 | Pelajaran | Butir | Status menurut QA |
 |---|---|---|
 | 1-1 | 14,15; 4 sebagai pengecoh harga | status riwayat/nomor tepat; waktu penilaian barang tidak diajarkan sebagai hukum |
-| 1-2 | 1,2,5,17 | pengecualian wasiat setelah wafat lengkap; piutang termasuk; pembanding menamai madzhab |
+| 1-2 | 1,2,5,17 | pengecualian wasiat setelah wafat lengkap; piutang termasuk; pembanding menamai mazhab |
 | 1-3 | 8; batas3,16,17 | ashabah tanpa sisa dijelaskan; tidak mengurangi jenis kematian; KHI tidak dibahas; radd diberi kondisi/identitas Syafi'i |
-| 1-4 | 16,17 | tanpa KHI; sumber fatwa modern dinyatakan, bukan dinisbatkan sebagai madzhab klasik |
+| 1-4 | 16,17 | tanpa KHI; sumber fatwa modern dinyatakan, bukan dinisbatkan sebagai mazhab klasik |
 
 Tidak ada pertentangan KB dengan fakta wajib benar yang dilaporkan kedua QA.
 

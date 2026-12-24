@@ -30,7 +30,7 @@ export function Simulasi({ blok }: { blok: BlokSimulasi }) {
           const terhalang = hasil.ringkasan.terhalang.find(isi => isi.kunci === kunci);
           const status = menerima
             ? (blok.tampil === 'bagian' ? t('belajar.mendapat_bagian', { bagian: angka(pecahanTeks(menerima.saham, hasil.ringkasan.penyebut, 'sederhana')) }) : t('belajar.mendapat'))
-            : terhalang ? `${t('belajar.gugur')}: ${terhalang.alasan}` : t('belajar.tidak_ada_sisa');
+            : terhalang ? terhalang.alasan : t('belajar.tidak_ada_sisa');
           return <div key={kunci} className={menerima ? undefined : 'gugur'}><span>{labelKunci(kunci)}</span><b>{status}</b></div>;
         })}
       </div>

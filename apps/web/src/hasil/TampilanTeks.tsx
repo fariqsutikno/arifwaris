@@ -73,9 +73,9 @@ export function TampilanTeks({ linimasa, urutan, indeks, semua, babak, ringkasan
             <article key={tahap.id} className="kartu-tahap">
               {semua && <p className="ke-tahap">{t('langkah.tahap_dari', { nomor: angka(String(nomorTahap + 1)), total: angka(String(linimasa.tahap.length)) })}</p>}
               {semua && <h3>{tahap.judul}</h3>}
-              {meja && <MejaTaqdir visual={meja} ringkasan={ringkasanAkhir} sebutan={linimasa.nama} />}
+              {meja && <MejaTaqdir visual={meja} ringkasan={ringkasanAkhir} sebutan={tahap.nama ?? linimasa.nama} />}
               {harta && <HartaTabel baris={harta.baris} sembunyiNominal={sembunyiNominal} />}
-              {kotak && <KotakHarta visual={kotak} ringkasan={tahap.babak === undefined ? ringkasanAkhir : babak[tahap.babak]!.ringkasan} sebutan={tahap.babak === undefined ? linimasa.nama : undefined} />}
+              {kotak && <KotakHarta visual={kotak} ringkasan={tahap.babak === undefined ? ringkasanAkhir : babak[tahap.babak]!.ringkasan} sebutan={tahap.babak === undefined ? (tahap.nama ?? linimasa.nama) : undefined} />}
               {kelompokkan(tahap.langkah.map((langkah, nomor) => ({ langkah, nomor })).filter(({ nomor }) => nomor <= sampaiLangkah))
                 .map(kelompok => (
                   <div key={kelompok.isi[0]!.nomor} className={`bagian-langkah bagian-${kelompok.gaya}`}>

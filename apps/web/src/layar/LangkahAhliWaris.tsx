@@ -4,12 +4,13 @@
 
 import { useState } from 'react';
 import type { GrafKeluarga, IdOrang, KunciAhliWaris } from '@waris/engine';
-import { daftarInduk, hitungIsian, INDUK_BARU_WAFAT, jenisDari, kurangiAhliWaris, labelOrangChecklist, tambahAhliWaris, ubahNama } from '../checklist';
+import { batasJumlah, daftarInduk, hitungIsian, INDUK_BARU_WAFAT, jenisDari, kurangiAhliWaris, labelOrangChecklist, tambahAhliWaris, ubahNama } from '../checklist';
 import { INFO_TIDAK_ADA, KELUARGA_INTI, KERABAT_LAIN, KETERANGAN_HUBUNGAN, LABEL_SEHARI, sebutAlmarhum } from '../konten/ahliWaris';
 import { Arab, TombolIkon } from '../ui/Tooltip';
 import { useBahasa } from '../preferensi';
 import { labelArab } from '@waris/explain';
 import { kamusNarasi } from '../konten/kamusNarasi';
+import { DialogKonfirmasi } from '../ui/Dialog';
 import { t } from '../terjemah';
 import { PilihInduk } from './keluarga/PilihInduk';
 
@@ -91,9 +92,14 @@ export function BarisJumlah({ kunci, graf, idMayit, daftarOrang, saatTambah, saa
   const calonInduk = jenis?.kunciInduk ? daftarInduk(graf, idMayit, jenis.kunciInduk) : [];
   const [idInduk, setIdInduk] = useState<string | undefined>(undefined);
   const [namaTerbuka, setNamaTerbuka] = useState(false);
+  const [konfirmasiKurang, setKonfirmasiKurang] = useState(false);
   const indukTerpilih = idInduk === INDUK_BARU_WAFAT || (idInduk && calonInduk.includes(idInduk)) ? idInduk : calonInduk[0] ?? INDUK_BARU_WAFAT;
   const jumlah = daftarOrang.length;
-  const penuh = jenis?.maksimal !== undefined && jumlah >= jenis.maksimal;
+  const batas = batasJumlah(kunci);
+  const penuh = batas !== undefined && jumlah >= batas;
+  // Yang dikurangi selalu yang terakhir; orang yang sudah diberi nama tidak boleh hilang diam-diam (LAB-098).
+  const namaTerakhir = graf.orang[daftarOrang.at(-1) ?? '']?.nama;
+  const kurangi = () => (namaTerakhir ? setKonfirmasiKurang(true) : saatKurang());
   return (
     <li className={jumlah > 0 ? 'kontrol-jumlah ada' : 'kontrol-jumlah'} role="group" aria-label={label}>
       <div className="baris-kontrol">
@@ -110,11 +116,20 @@ export function BarisJumlah({ kunci, graf, idMayit, daftarOrang, saatTambah, saa
             <span>{t('umum.nama')}</span>
           </TombolIkon>
         )}
-        <button type="button" aria-label={t('hitung.kurangi_label', { label })} disabled={jumlah === 0} onClick={saatKurang}>−</button>
+        <button type="button" aria-label={t('hitung.kurangi_label', { label })} disabled={jumlah === 0} onClick={kurangi}>−</button>
         <span className="angka-kontrol" aria-live="polite">{jumlah}</span>
         <button type="button" aria-label={t('hitung.tambah_label', { label })} disabled={penuh} onClick={() => saatTambah(jenis?.kunciInduk ? indukTerpilih : undefined)}>+</button>
       </div>
+      {penuh && <p className="kecil redup" role="status">{t('hitung.batas_anak', { jumlah: String(batas) })}</p>}
+      {konfirmasiKurang && namaTerakhir && (
+        <DialogKonfirmasi bahaya judul={t('hitung.pohon.hapus_judul', { nama: namaTerakhir })} labelLanjut={t('hitung.pohon.hapus')} labelBatal={t('hitung.pohon.batal')}
+          saatBatal={() => setKonfirmasiKurang(false)} saatLanjut={() => { setKonfirmasiKurang(false); saatKurang(); }}>
+          <p>{t('hitung.pohon.hapus_biasa', { nama: namaTerakhir })}</p>
+        </DialogKonfirmasi>
+      )}
       {namaTerbuka && jumlah > 0 && (
+        <>
+        <p className="kecil redup">{t('hitung.nama_samaran')}</p>
         <ul className="daftar-nama">
           {daftarOrang.map((idOrang, indeks) => {
             const orang = graf.orang[idOrang]!;
@@ -131,6 +146,7 @@ export function BarisJumlah({ kunci, graf, idMayit, daftarOrang, saatTambah, saa
             );
           })}
         </ul>
+        </>
       )}
     </li>
   );

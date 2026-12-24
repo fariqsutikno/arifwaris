@@ -6,7 +6,7 @@
 // dan alasan sisanya (aksiDaftar.ts). Tiap baris punya menu ⋯ berisi aksi yang berlaku untuk entri itu; database tetap penjaga. Menu materi mengelompokkan materi di bawah modulnya, FAQ per kelompok (urutan diatur di dalam kelompok). Urutan diubah lewat mode
 // "Atur urutan" (admin/penulis): seret & naik/turun hanya mengubah susunan lokal, lalu Simpan urutan mengirim satu
 // kali. Data dari repo.konten.daftarEntri; perhitungan di ringkas.ts.
-import { useEffect, useState, type ReactNode } from 'react';
+import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { DndContext, KeyboardSensor, PointerSensor, closestCenter, useSensor, useSensors, type DragEndEvent } from '@dnd-kit/core';
 import { SortableContext, sortableKeyboardCoordinates, useSortable, verticalListSortingStrategy } from '@dnd-kit/sortable';
 import { CSS } from '@dnd-kit/utilities';
@@ -24,7 +24,7 @@ import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover
 import { NativeSelect, NativeSelectOption } from '@/components/ui/native-select';
 import { Skeleton } from '@/components/ui/skeleton';
 import { Tabs, TabsList, TabsTrigger } from '@/components/ui/tabs';
-import { LABEL_ISI, menuDari, type IsiMenu, type KunciMenu } from '../navigasi';
+import { LABEL_ISI, labelKalimat, menuDari, type IsiMenu, type KunciMenu } from '../navigasi';
 import {
   bacaSaring, saringTanpaStatus, diSampah, indeksSeret, jumlahPerTab, judulEntri, kelompokkanPerModul, LABEL_TAB, LABEL_URUTAN, nilaiBerbeda,
   nilaiIsi, pindahkan, SARING_AWAL, statusTampil, TAB_STATUS, tanggalLengkap, terapkanSaring, tulisSaring, waktuRelatif,
@@ -34,6 +34,7 @@ import { usePortal } from '../repo';
 import { teksRujukan } from '../editor/rujukan';
 import { aksiPeran, alasanTolak, HASIL_AKSI, LABEL_AKSI, ringkasAlasan, type AksiDaftar } from '../editor/aksiDaftar';
 import { lepasPenjaga, usePenjagaPerubahan } from '../penjaga';
+import { tanya, type OpsiTanya } from '../konfirmasi';
 import { useNamaTim } from '../hooks/useNamaTim';
 import { tulisRute, type Kueri } from '../rute';
 import { ChipStatus, PesanGalat } from './Beranda';
@@ -110,6 +111,8 @@ export function DaftarKonten({ jenis, menuMateri = false, saringAwal = SARING_AW
   const [modePilih, setModePilih] = useState(false);
   const [terpilih, setTerpilih] = useState<ReadonlySet<string>>(new Set());
   const [sibukMassal, setSibukMassal] = useState<AksiDaftar | null>(null);
+  const [kemajuan, setKemajuan] = useState(0);
+  const hentikanMassal = useRef(false);
   const [hasilMassal, setHasilMassal] = useState<{ jenis: 'sukses' | 'galat'; teks: string } | null>(null);
   // Mode atur urutan: urutanDraf = susunan lokal yang belum dikirim; null = mode mati. Semua seret/naik/turun hanya
   // mengubah susunan lokal; "Simpan urutan" mengirim satu kali (atur_urutan langsung terbit = satu versi konten).
@@ -181,8 +184,8 @@ export function DaftarKonten({ jenis, menuMateri = false, saringAwal = SARING_AW
     }
   }
 
-  function batalAturUrutan() {
-    if (urutanBerubah && !window.confirm('Buang perubahan urutan?')) return;
+  async function batalAturUrutan() {
+    if (urutanBerubah && !await tanya({ judul: 'Buang perubahan urutan?', labelLanjut: 'Buang', bahaya: true })) return;
     setUrutanDraf(null);
     setGalatUrutan(null);
   }
@@ -205,36 +208,44 @@ export function DaftarKonten({ jenis, menuMateri = false, saringAwal = SARING_AW
   }
 
   /** Konfirmasi / catatan sebelum aksi; null = dibatalkan pengguna. Kembalikan wajib bercatatan (satu untuk semua). */
-  function mintaCatatan(aksi: AksiDaftar, jumlah: number): string | null {
+  async function mintaCatatan(aksi: AksiDaftar, jumlah: number): Promise<string | null> {
     const sasaran = jumlah === 1 ? 'entri ini' : `${jumlah} entri`;
-    if (aksi === 'terbitkan' || aksi === 'setujui') return window.confirm(`${LABEL_AKSI[aksi]} ${sasaran}? Langsung tampil di web.`) ? '' : null;
-    if (aksi === 'sampah') return window.prompt(`Pindahkan ${sasaran} ke Sampah? Bisa dipulihkan kapan saja. Entri yang sudah terbit diajukan dulu bila Anda penulis.\nAlasan (opsional):`, '');
-    if (aksi === 'arsipkan') return window.prompt(`Arsipkan ${sasaran}? Ditarik dari web tapi tidak dibuang; bisa dikeluarkan dari Arsip kapan saja.\nAlasan (opsional):`, '');
-    if (aksi === 'kembalikan') {
-      const catatan = window.prompt(`Kembalikan ${sasaran} ke penulisnya. Catatan untuk penulis (wajib):`, '');
-      return catatan?.trim() ? catatan : null;
-    }
-    return '';
+    const alasanOpsional = { label: 'Alasan' };
+    const opsi: OpsiTanya | null =
+      aksi === 'terbitkan' || aksi === 'setujui' ? { judul: `${LABEL_AKSI[aksi]} ${sasaran}?`, isi: 'Langsung tampil di web.', labelLanjut: LABEL_AKSI[aksi] }
+      : aksi === 'sampah' ? { judul: `Pindahkan ${sasaran} ke Sampah?`, isi: 'Bisa dipulihkan kapan saja. Entri yang sudah terbit diajukan dulu bila Anda penulis.', labelLanjut: 'Pindahkan ke Sampah', bahaya: true, alasan: alasanOpsional }
+      : aksi === 'arsipkan' ? { judul: `Arsipkan ${sasaran}?`, isi: 'Ditarik dari web tapi tidak dibuang; bisa dikeluarkan dari Arsip kapan saja.', labelLanjut: 'Arsipkan', alasan: alasanOpsional }
+      : aksi === 'kembalikan' ? { judul: `Kembalikan ${sasaran} ke penulisnya?`, labelLanjut: 'Kirim pengembalian', alasan: { label: 'Catatan untuk penulis', wajib: true } }
+      : null;
+    if (!opsi) return '';
+    return (await tanya(opsi))?.alasan ?? null;
   }
 
   // Dijalankan berurutan supaya satu kegagalan tidak membatalkan yang lain; hasilnya diringkas dalam satu pesan.
   async function jalankanMassal(aksi: AksiDaftar, sasaran: RingkasanEntri[]) {
-    const catatan = mintaCatatan(aksi, sasaran.length);
+    const catatan = await mintaCatatan(aksi, sasaran.length);
     if (catatan === null) return;
+    hentikanMassal.current = false;
     setSibukMassal(aksi);
+    setKemajuan(0);
     setHasilMassal(null);
     const gagal: string[] = [];
+    let diproses = 0;
     for (const entri of sasaran) {
+      if (hentikanMassal.current) break; // yang sudah terlanjur diproses tidak diurungkan
+      diproses++;
       try {
         await jalankanPada(aksi, entri, catatan);
       } catch (e) {
         gagal.push(`${judulEntri(entri)}: ${pesanGalat(e)}`);
       }
+      setKemajuan(n => n + 1);
     }
-    const berhasil = sasaran.length - gagal.length;
+    const berhasil = diproses - gagal.length;
+    const dihentikan = diproses < sasaran.length ? ` ${sasaran.length - diproses} dihentikan sebelum diproses.` : '';
     setHasilMassal(gagal.length
-      ? { jenis: 'galat', teks: `${berhasil} ${HASIL_AKSI[aksi]}, ${gagal.length} gagal. ${gagal.join(' · ')}` }
-      : { jenis: 'sukses', teks: `${berhasil} entri ${HASIL_AKSI[aksi]}.` });
+      ? { jenis: 'galat', teks: `${berhasil} ${HASIL_AKSI[aksi]}, ${gagal.length} gagal.${dihentikan}\n${gagal.join('\n')}` }
+      : { jenis: 'sukses', teks: `${berhasil} entri ${HASIL_AKSI[aksi]}.${dihentikan}` });
     setTerpilih(new Set());
     setSibukMassal(null);
     setMuatUlang(n => n + 1);
@@ -316,6 +327,7 @@ export function DaftarKonten({ jenis, menuMateri = false, saringAwal = SARING_AW
               <div className="flex flex-wrap items-center gap-2">
                 <b className="text-sm">{dipilih.length ? `${dipilih.length} dipilih` : 'Centang entri yang ingin diproses'}</b>
                 {dipilih.length ? <Button size="sm" variant="ghost" disabled={!!sibukMassal} onClick={() => setTerpilih(new Set())}>Batal pilih</Button> : null}
+                {sibukMassal ? <Button size="sm" variant="ghost" onClick={() => { hentikanMassal.current = true; }}>Hentikan sisanya</Button> : null}
               </div>
               <ul className="grid gap-1.5 sm:grid-cols-2">
                 {aksiTersedia.map(aksi => {
@@ -325,7 +337,7 @@ export function DaftarKonten({ jenis, menuMateri = false, saringAwal = SARING_AW
                     <li key={aksi} className="grid justify-items-start gap-0.5">
                       <Button size="sm" variant={aksi === 'sampah' ? 'ghost' : 'secondary'} className={aksi === 'sampah' ? 'text-destructive' : undefined}
                         disabled={!!sibukMassal || bisa.length === 0} onClick={() => void jalankanMassal(aksi, bisa)}>
-                        {sibukMassal === aksi ? 'Memproses…' : `${LABEL_AKSI[aksi]} (${bisa.length})`}
+                        {sibukMassal === aksi ? `Memproses ${kemajuan}/${bisa.length}…` : `${LABEL_AKSI[aksi]} (${bisa.length})`}
                       </Button>
                       {alasan ? <span className="text-xs text-muted-foreground">{alasan}</span> : null}
                     </li>
@@ -338,12 +350,12 @@ export function DaftarKonten({ jenis, menuMateri = false, saringAwal = SARING_AW
       )}
       {hasilMassal ? (
         <Alert variant={hasilMassal.jenis === 'galat' ? 'destructive' : 'default'} role={hasilMassal.jenis === 'galat' ? 'alert' : 'status'}>
-          <AlertDescription>{hasilMassal.teks}</AlertDescription>
+          <AlertDescription className="whitespace-pre-line">{hasilMassal.teks}</AlertDescription>
         </Alert>
       ) : null}
       {daftar.length === 0 && !menuMateri ? (
         <p className="rounded-lg border border-dashed p-8 text-center text-muted-foreground">
-          Belum ada {LABEL_ISI[jenis].toLowerCase()}. Buat entri pertama lewat tombol di atas.
+          Belum ada {labelKalimat(jenis)}. Buat entri pertama lewat tombol di atas.
         </p>
       ) : null}
       {daftar.length > 0 && tampil.length === 0 ? (
@@ -465,7 +477,7 @@ function MenuBaris({ entri, aksi, bacaSaja, saatAksi }: {
         <Button variant="ghost" size="icon-sm" aria-label={`Aksi untuk ${judul}`}><Ellipsis /></Button>
       </PopoverTrigger>
       <PopoverContent align="end" className="grid w-56 gap-0.5 p-1 text-sm">
-        <a className="rounded-sm px-2 py-1.5 hover:bg-muted" href={tulisRute({ layar: 'entri', entriId: entri.entriId })}>{bacaSaja ? 'Buka' : 'Sunting'}</a>
+        <a className="rounded-sm px-2 py-1.5 hover:bg-muted" href={tulisRute({ layar: 'entri', entriId: entri.entriId, slug: entri.slug })}>{bacaSaja ? 'Buka' : 'Sunting'}</a>
         {aksi.map(a => (
           <button key={a} type="button" className={cn('rounded-sm px-2 py-1.5 text-left hover:bg-muted', a === 'sampah' && 'text-destructive')}
             onClick={() => pilih(a)}>{LABEL_AKSI[a]}</button>
@@ -493,7 +505,7 @@ function GrupMateri({ grup, baris, bolehSeret, saatPindah, bolehBuat }: {
       <div className="flex items-center gap-3 bg-muted px-4 py-2">
         <Badge variant="outline">{grup.nomor ?? '–'}</Badge>
         {grup.modul ? (
-          <a className="font-semibold hover:underline" href={tulisRute({ layar: 'entri', entriId: grup.modul.entriId })} aria-label={`Edit modul ${grup.judul}`}>{grup.judul}</a>
+          <a className="font-semibold hover:underline" href={tulisRute({ layar: 'entri', entriId: grup.modul.entriId, slug: grup.modul.slug })} aria-label={`Edit modul ${grup.judul}`}>{grup.judul}</a>
         ) : <b>{grup.judul}</b>}
         <span className="text-sm text-muted-foreground">{grup.materi.length} materi</span>
         <span className="ml-auto flex gap-1">
@@ -577,7 +589,7 @@ function BarisEntri({ entri, baris, pegangan }: { entri: RingkasanEntri; baris: 
       ) : null}
       {pegangan}
       <span className="min-w-0 flex-1">
-        <a className="font-semibold hover:underline" href={tulisRute({ layar: 'entri', entriId: entri.entriId })}>{judul}</a>
+        <a className="font-semibold hover:underline" href={tulisRute({ layar: 'entri', entriId: entri.entriId, slug: entri.slug })}>{judul}</a>
         <span className="flex flex-wrap items-center gap-x-2 text-xs text-muted-foreground">
           {info.join(' · ')}
           {isi?.perluCek === true ? <Badge variant="outline" className="h-4 px-1 text-[10px]">Perlu dicek</Badge> : null}

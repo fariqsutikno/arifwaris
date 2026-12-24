@@ -23,9 +23,9 @@ describe('blok materi baru', () => {
     expect(peraga.querySelector('.ket-peraga')?.textContent).toContain('Istri 1/8');
     const simulasi = container.querySelector('.simulasi') as HTMLElement;
     const status = () => [...simulasi.querySelectorAll('.status-orang div')].map(baris => baris.textContent);
-    expect(status().filter(teks => teks?.includes('gugur'))).toHaveLength(3);
+    expect(status().filter(teks => teks?.includes('Terhalang'))).toHaveLength(3);
     fireEvent.click(within(simulasi).getByRole('checkbox', { name: 'Ayah' }));
-    expect(status().filter(teks => teks?.includes('gugur'))).toHaveLength(1);
+    expect(status().filter(teks => teks?.includes('Terhalang'))).toHaveLength(1);
   });
 
   it("aul: sebelum 'aul pecahan nash dan kotak meluap, sesudahnya penyebut 7", () => {

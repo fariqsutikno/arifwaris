@@ -18,18 +18,26 @@ export function susunTabelBiasa(hasil: HasilEngine | HasilTaqdir, namaDari: (id:
   // [R09-1] kolom akhir = kolom terakhir yang ada: tashih, lalu 'aul/radd, lalu ashl.
   const kolomAkhir = (['tashih', 'radd', 'aul', 'ashl'] as const).find(kolom => tabel.totalKolom[kolom] !== undefined)!;
 
-  const baris: BarisSoal[] = tabel.baris.flatMap(kelompok => kelompok.anggota.map((id): BarisSoal => ({
-    id, nama: namaDari(id),
-    kunci: { [ID_BAGIAN]: labelBagian(kelompok), [ID_ASHL]: String(kelompok.sel.ashl), [ID_AKHIR]: String(kelompok.perOrang[id]!.saham) },
-    kelompok: kelompok.anggota.length > 1 ? { [ID_ASHL]: kelompok.kelompok } : {},
-  })));
+  // Akhir 'aul/radd = angka kelompok, satu sel bersama seperti Asal masalah (keputusan pemilik 2026-12-23, T110);
+  // selain itu (tashih, ashl) saham per orang, karena di situlah pembagian per kepala terlihat.
+  const akhirBersama = kolomAkhir === 'aul' || kolomAkhir === 'radd';
+
+  const baris: BarisSoal[] = tabel.baris.flatMap(kelompok => kelompok.anggota.map((id): BarisSoal => {
+    const bersama = kelompok.anggota.length > 1;
+    const akhir = bersama && akhirBersama ? kelompok.sel[kolomAkhir]! : kelompok.perOrang[id]!.saham;
+    return {
+      id, nama: namaDari(id),
+      kunci: { [ID_BAGIAN]: labelBagian(kelompok), [ID_ASHL]: String(kelompok.sel.ashl), [ID_AKHIR]: String(akhir) },
+      kelompok: bersama ? { [ID_ASHL]: kelompok.kelompok, ...(akhirBersama ? { [ID_AKHIR]: kelompok.kelompok } : {}) } : {},
+    };
+  }));
   for (const id of tabel.dikecualikan) baris.push({ id, nama: namaDari(id), kunci: { [ID_BAGIAN]: BAGIAN_TERHALANG }, kelompok: {} });
 
   return {
     kolom: [
       { id: ID_BAGIAN, idJudul: 'bagian', ...qDari('bagian'), jenis: 'pilih', pilihan: PILIHAN_BAGIAN },
       { id: ID_ASHL, idJudul: 'asalMasalah', ...qDari('asalMasalah'), jenis: 'bulat', kepala: tabel.totalKolom.ashl!, gabungDari: ID_BAGIAN },
-      { id: ID_AKHIR, idJudul: 'asalMasalahAkhir', ...qDari('asalMasalahAkhir'), jenis: 'bulat', kepala: tabel.totalKolom[kolomAkhir]! },
+      { id: ID_AKHIR, idJudul: 'asalMasalahAkhir', ...qDari('asalMasalahAkhir'), jenis: 'bulat', kepala: tabel.totalKolom[kolomAkhir]!, ...(akhirBersama ? { gabungDari: ID_BAGIAN } : {}) },
     ],
     baris,
   };

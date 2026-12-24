@@ -4,7 +4,7 @@ modul: 4
 urutan: 2
 judul: Urutan ashabah
 tujuan: Setelah pelajaran ini kamu bisa memilih ashabah yang didahulukan menurut arah, kedekatan, dan kekuatan hubungan.
-durasi: 10
+durasi: 7
 tahap: bagian
 prasyarat: 4-1-tiga-jenis-ashabah
 singgung: 
@@ -49,7 +49,7 @@ penutup: Saringan berikutnya baru dipakai kalau saringan sebelumnya **seri**.
 ### Arah hubungan didahulukan
 
 ```peta
-Urutan arah menurut madzhab Syafi'i | yang di atas mengalahkan yang di bawah
+Urutan arah menurut mazhab Syafi'i | yang di atas mengalahkan yang di bawah
   1. Keturunan laki-laki | anak, cucu dari anak laki-laki
   2. Ayah
   3. Kakek bersama saudara | kandung atau sebapak
@@ -58,7 +58,7 @@ Urutan arah menurut madzhab Syafi'i | yang di atas mengalahkan yang di bawah
   6. Wala' dan baitul mal
 ```
 
-Menurut madzhab Syafi'i, urutan *jihah* adalah keturunan laki-laki; ayah; kakek bersama saudara kandung atau sebapak; anak laki-laki saudara; paman beserta keturunan laki-laki mereka; lalu wala' dan baitul mal. Keturunan mencakup anak laki-laki dan cucu laki-laki dari anak laki-laki ke bawah. Jalur paman mencakup paman pewaris, kemudian paman ayah, lalu paman kakek beserta keturunan laki-laki mereka.
+Menurut mazhab Syafi'i, urutan *jihah* begini. Mulai dari keturunan laki-laki, ayah, lalu kakek bersama saudara kandung atau sebapak. Berikutnya anak laki-laki saudara, lalu paman beserta keturunan laki-laki mereka. Terakhir wala' dan baitul mal. Keturunan mencakup anak laki-laki dan cucu laki-laki dari anak laki-laki ke bawah. Jalur paman mencakup paman pewaris, kemudian paman ayah, lalu paman kakek beserta keturunan laki-laki mereka.
 
 Kakek dan saudara kandung atau sebapak berada pada kedudukan khusus: mereka dapat berbagi, bukan otomatis saling menggugurkan. Cara pembagiannya ada pada [[>10-1-kakek-dan-saudara]]. Kakek tetap menggugurkan anak laki-laki saudara, sekalipun kakek berada lebih tinggi dalam silsilah.
 
@@ -77,9 +77,10 @@ Itulah jawaban kasus pembuka. Saudara sebapak didahulukan daripada keponakan kan
 kode: K-4.2-3
 tingkat: menengah
 tanya: Keponakan laki-laki sebapak (anak saudara sebapak) bertemu paman kandung. Saringan mana yang memutuskan, dan siapa yang mengambil sisa?
-- Saringan kuat; paman kandung menang | Belum tepat. Saringan kuat baru dipakai bila arah dan derajat seri.
+- Saringan arah; paman kandung menang karena arah paman lebih dahulu | Belum tepat. Saringannya benar, tetapi urutannya terbalik: arah anak saudara lebih dahulu daripada arah paman.
 * Saringan arah; keponakan sebapak menang | Tepat. Arah anak saudara lebih dahulu daripada arah paman ([[#2a]]).
 - Saringan dekat; paman kandung menang karena lebih tua | Belum tepat. Usia bukan saringan, dan arah keduanya berbeda.
+- Saringan kuat; paman kandung menang | Belum tepat. Saringan kuat baru dipakai bila arah dan derajat seri.
 pembahasan: Arah diperiksa paling awal. Keponakan dan paman berasal dari arah yang berbeda, jadi saringan pertama sudah memutuskan.
 rujukan: R05-3
 ```
@@ -122,8 +123,8 @@ Apakah ada kakek bersama saudara? -> gunakan pembahasan khusus kakek dan saudara
 Jangan memulai dari kata “kandung”. Kata tersebut adalah pembanding terakhir, bukan tiket mendahului semua kerabat lain.
 
 ```lipat
-judul: Bagaimana menurut madzhab Hanafi?
-Dalam madzhab Hanafi, kakek menggugurkan saudara; perbedaan itu tidak dipakai sebagai posisi Syafi'i.
+judul: Bagaimana menurut mazhab Hanafi?
+Dalam mazhab Hanafi, kakek menggugurkan saudara; perbedaan itu tidak dipakai sebagai posisi Syafi'i.
 ```
 
 ```video
@@ -136,9 +137,10 @@ menyusul: Video 3 menit bernarasi: para calon penerima sisa berbaris melewati ti
 kode: K-4.2-1
 tingkat: menengah
 tanya: Saudara sebapak hadir bersama anak laki-laki saudara kandung. Siapa mengambil sisa?
-* Saudara sebapak | Tepat. Saudara didahulukan daripada anak saudara; kekuatan kandung tidak membalik urutan.
 - Keponakan kandung | Belum tepat. Kedekatan didahulukan sebelum kekuatan kandung ([[#2]]).
+* Saudara sebapak | Tepat. Saudara didahulukan daripada anak saudara; kekuatan kandung tidak membalik urutan.
 - Keduanya rata | Belum tepat. Kedudukan keduanya berbeda ([[#2]]).
+- Keponakan kandung, karena saringan kuat diperiksa paling awal | Belum tepat. Saringan kuat justru terakhir; derajat saudara lebih dekat daripada anak saudara.
 pembahasan: Saudara didahulukan daripada anak saudara; kekuatan kandung tidak membalik urutan.
 rujukan: R05-3
 ```
@@ -149,7 +151,8 @@ tingkat: menengah
 tanya: Dua saudara laki-laki kandung sama-sama berhak atas sisa. Bagaimana pembagiannya?
 * Rata per kepala | Tepat. Jika arah, derajat, dan kekuatan sama, ashabah berbagi rata.
 - Yang lebih tua dua kali lebih besar | Belum tepat. Usia bukan pembanding dalam urutan ini ([[#2]]).
-- Hanya yang tertua menerima | Belum tepat. Ketiganya sama dalam arah, derajat, dan kekuatan ([[#2]]).
+- Hanya yang tertua menerima | Belum tepat. Keduanya sama dalam arah, derajat, dan kekuatan ([[#2]]).
+- Masing-masing 1/6, sisanya ke baitul mal | Belum tepat. 1/6 adalah bagian saudara seibu; saudara kandung mengambil sisa dan berbagi rata.
 pembahasan: Jika arah, derajat, dan kekuatan sama, ashabah berbagi rata.
 rujukan: R05-3
 ```
@@ -158,9 +161,10 @@ rujukan: R05-3
 kode: K-4.2-4
 tingkat: sulit
 tanya: Sepupu laki-laki kandung (anak paman kandung) bertemu paman sebapak. Temanmu berkata, "Sepupu menang karena ia kandung." Bagaimana kamu menilainya?
-- Benar, kandung selalu mengalahkan sebapak | Belum tepat. Kandung adalah saringan terakhir ([[#2c]]).
 * Keliru: keduanya satu arah (paman dan keturunannya), dan paman lebih dekat derajatnya | Tepat. Saringan dekat sudah memutuskan sebelum saringan kuat dipakai.
+- Benar, kandung selalu mengalahkan sebapak | Belum tepat. Kandung adalah saringan terakhir ([[#2c]]).
 - Keliru: keduanya berbagi rata | Belum tepat. Mereka tidak seri pada saringan dekat.
+- Keliru: sepupu menang karena keturunan paman lebih dahulu arahnya | Belum tepat. Arahnya sama; yang memutuskan derajat, dan paman lebih dekat.
 pembahasan: Urutkan saringannya: arah sama, derajat berbeda, jadi paman sebapak yang mengambil sisa. Kata "kandung" tidak sempat diperiksa.
 rujukan: R05-3
 ```

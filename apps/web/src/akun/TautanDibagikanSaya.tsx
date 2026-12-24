@@ -4,8 +4,10 @@
 import { useEffect, useState } from 'react';
 import type { RepositoriBagikan, TautanDibagikanSaya } from '@waris/data';
 import { tandaiDibagikan } from '../bagikanLokal';
+import { bacaRiwayat, waktuRelatif } from '../riwayat';
 import { tautanBagikan } from '../rute';
 import { t } from '../terjemah';
+import { Ikon } from '../ui/Ikon';
 
 export function DaftarTautanDibagikan({ repo }: { repo: RepositoriBagikan }) {
   const [daftar, setDaftar] = useState<TautanDibagikanSaya[]>([]);
@@ -26,19 +28,20 @@ export function DaftarTautanDibagikan({ repo }: { repo: RepositoriBagikan }) {
   };
 
   if (daftar.length === 0 && !gagal) return null;
+  // Nama kasus hanya ada di perangkat pembuatnya; server menyimpan id riwayatnya saja.
+  const judulKasus = new Map(bacaRiwayat().map(entri => [entri.id, entri.judul]));
   return (
-    <section className="tumpuk-rapat" aria-labelledby="judul-tautan-saya">
-      <h3 id="judul-tautan-saya" className="keterangan">{t('akun.tautan_dibagikan')}</h3>
-      <ul className="tumpuk-rapat">
-        {daftar.map(tautan => (
-          <li key={tautan.idRiwayat} className="keterangan">
-            <code>{tautan.slug}</code> ({tautan.akses === 'email' ? t('bagikan.akses_email') : t('bagikan.akses_tautan')}){' '}
-            <a className="tautan-teks" href={tautanBagikan(tautan.slug)} target="_blank" rel="noopener">{t('akun.tautan_buka')}</a>{' '}
-            <button type="button" className="tautan-teks tautan-bahaya" onClick={() => void hentikan(tautan)}>{t('akun.tautan_hentikan')}</button>
-          </li>
-        ))}
-      </ul>
+    <>
+      {daftar.map(tautan => (
+        <div key={tautan.idRiwayat} className="baris-atur">
+          <Ikon nama="tautan" ukuran={22} />
+          <span className="teks-atur"><b>{judulKasus.get(tautan.idRiwayat) ?? t('profil.atur_tautan_tanpa_nama')}</b>
+            <small>{tautan.akses === 'email' ? t('bagikan.akses_email') : t('bagikan.akses_tautan')} · {waktuRelatif(Date.parse(tautan.diubahPada), Date.now())}</small></span>
+          <a className="aksi-atur" href={tautanBagikan(tautan.slug)}>{t('akun.tautan_buka')}</a>
+          <button type="button" className="aksi-atur bahaya" onClick={() => void hentikan(tautan)}>{t('akun.tautan_hentikan')}</button>
+        </div>
+      ))}
       {gagal && <p role="alert" className="peringatan-isian">{t('akun.tautan_gagal_dihentikan')}</p>}
-    </section>
+    </>
   );
 }

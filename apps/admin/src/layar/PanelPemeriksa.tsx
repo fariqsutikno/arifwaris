@@ -10,7 +10,7 @@ import { SINTAKS_BLOK, SINTAKS_TEKS } from '../editor/sintaksBlok';
 
 const JEDA_PERIKSA_MS = 400;
 
-export function PanelPemeriksa({ markdown, slug }: { markdown: string; slug: string }) {
+export function PanelPemeriksa({ markdown, slug, tampilSintaks = true }: { markdown: string; slug: string; tampilSintaks?: boolean }) {
   const [temuan, setTemuan] = useState<Temuan[] | null>(null);
   const [bukaSintaks, setBukaSintaks] = useState(false);
   useEffect(() => {
@@ -23,10 +23,12 @@ export function PanelPemeriksa({ markdown, slug }: { markdown: string; slug: str
     <div className="grid gap-2 border-t p-3 text-sm" aria-label="Pemeriksa isi pelajaran">
       <div className="flex flex-wrap items-center gap-3">
         <Ringkasan temuan={temuan} galat={galat} formatBaru={memakaiFormatBaru(markdown)} />
-        <Button type="button" variant="link" size="sm" className="ml-auto h-auto p-0 text-xs" aria-expanded={bukaSintaks}
-          onClick={() => setBukaSintaks(!bukaSintaks)}>
-          {bukaSintaks ? 'Tutup sintaks blok' : 'Sintaks blok'}
-        </Button>
+        {tampilSintaks ? (
+          <Button type="button" variant="link" size="sm" className="ml-auto h-auto p-0 text-xs" aria-expanded={bukaSintaks}
+            onClick={() => setBukaSintaks(!bukaSintaks)}>
+            {bukaSintaks ? 'Tutup sintaks blok' : 'Sintaks blok'}
+          </Button>
+        ) : null}
       </div>
       {temuan && temuan.length > 0 ? (
         <ul className="grid gap-1" aria-label="Temuan pemeriksa">
@@ -46,7 +48,7 @@ export function PanelPemeriksa({ markdown, slug }: { markdown: string; slug: str
 }
 
 function Ringkasan({ temuan, galat, formatBaru }: { temuan: Temuan[] | null; galat: number; formatBaru: boolean }) {
-  if (!formatBaru) return <span className="text-muted-foreground">Isi gaya lama: pemeriksa format baru tidak dijalankan.</span>;
+  if (!formatBaru) return <span className="text-muted-foreground">Isi ini ditulis dengan cara lama, jadi belum diperiksa.</span>;
   if (!temuan) return <span className="text-muted-foreground">Memeriksa...</span>;
   if (temuan.length === 0) return <span className="flex items-center gap-1.5"><CircleCheck className="size-4 text-emerald-600" aria-hidden /> Tidak ada temuan.</span>;
   const peringatan = temuan.length - galat;

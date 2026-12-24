@@ -1,4 +1,6 @@
 /* Font di-host lokal (variabel, OFL) supaya aplikasi tetap tampil benar tanpa internet.
-   Parkinsans = judul, Host Grotesk = isi. Noto Kufi Arabic masih dari Google Fonts (index.html). */
+   Parkinsans = judul, Host Grotesk = isi. Noto Kufi Arabic (OFL, subset Arab, lisensi di fonts/NotoKufiArabic-OFL.txt) juga lokal: tanpa permintaan ke Google. */
 @font-face{font-family:"Parkinsans";src:url("./fonts/Parkinsans.ttf") format("truetype");font-weight:300 800;font-style:normal;font-display:swap}
 @font-face{font-family:"Host Grotesk";src:url("./fonts/HostGrotesk.ttf") format("truetype");font-weight:300 800;font-style:normal;font-display:swap}
+@font-face{font-family:"Noto Kufi Arabic";src:url("./fonts/NotoKufiArabic-400.woff2") format("woff2");font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:"Noto Kufi Arabic";src:url("./fonts/NotoKufiArabic-600.woff2") format("woff2");font-weight:600;font-style:normal;font-display:swap}

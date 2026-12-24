@@ -44,7 +44,7 @@ describe('Dzawil arham bab 14 — regression [SYF]', () => {
   }
 });
 
-describe('Dzawil arham — overlay madzhab (K14-1..3)', () => {
+describe('Dzawil arham — overlay mazhab (K14-1..3)', () => {
   for (const kasus of KASUS_DZAWIL_ARHAM_MADZHAB) {
     for (const [ruleset, harapan] of Object.entries(kasus.harapan) as Array<[Ruleset, FixtureDzawilArham['harapan']]>) {
       test(`${kasus.id} [${ruleset}]`, () => periksa(hitungDzawilArham(dengan(kasus.graf, ruleset, kasus.konfigurasi)), harapan));
@@ -108,11 +108,11 @@ describe('Dzawil arham — temuan review akhir', () => {
   });
 });
 
-describe('Gerbang radd [HNB] di luar tanzil', () => {
-  test('radd biasa lewat hitung() publik tetap ditolak R09-7 (pengecualian [R14-9] hanya di dalam tanzil)', () => {
+describe('Gerbang radd [MLK] di luar tanzil', () => {
+  test('radd biasa lewat hitung() publik tetap ditolak R09-7 untuk [MLK] ([HNB]/[HNF] sah sejak T278; [R14-9] hanya di dalam tanzil)', () => {
     const graf = { idPewaris: 'D', orang: { D: { id: 'D', jenisKelamin: 'L' as const, statusHidup: 'wafat' as const, agama: 'islam' as const },
       A: { id: 'A', jenisKelamin: 'P' as const, statusHidup: 'hidup' as const, agama: 'islam' as const, idAyah: 'D' } }, pernikahan: [] };
-    const masukan = dengan(graf, 'hanbali');
+    const masukan = dengan(graf, 'maliki');
     const hasil = hitung(masukan);
     expect(hasil.status).toBe('TIDAK_DIDUKUNG');
     if (hasil.status === 'TIDAK_DIDUKUNG') expect(hasil.refs).toContain('R09-7');

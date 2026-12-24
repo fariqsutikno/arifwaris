@@ -4,7 +4,7 @@ modul: 10
 urutan: 2
 judul: Kakek bersama saudara dan ashabul furudh
 tujuan: Setelah pelajaran ini kamu bisa membandingkan tiga pilihan bagian kakek setelah bagian pasti diberikan.
-durasi: 10
+durasi: 7
 tahap: bagian
 prasyarat: 10-1-kakek-dan-saudara
 singgung: 10-3-muaddah
@@ -68,6 +68,7 @@ kode: K-10.2-3
 tingkat: menengah
 tanya: Istri, kakek, dan tiga saudara kandung. Sisa sesudah istri 3/4. Berapa nilai sepertiga sisa, dan dibandingkan dengan apa?
 - 1/3 dari seluruh harta, dibandingkan dengan 1/6 | Belum tepat. Dengan furudh, sepertiga dihitung dari sisa ([[#2]]).
+- 1/6 seluruh harta, dibandingkan dengan 1/4 | Belum tepat. Sepertiga dari sisa 3/4 adalah 1/4, bukan 1/6.
 * 1/4 seluruh harta, dibandingkan dengan 3/16 dan 1/6 | Tepat. Sepertiga dari 3/4 ialah 1/4, nilai terbesar dari tiga.
 - 3/16, karena muqasamah selalu menang | Belum tepat. Muqasamah hanya satu dari tiga pilihan yang dibandingkan ([[#2]]).
 pembahasan: Hitung sepertiga dari sisa, bukan dari seluruh harta, lalu bandingkan dengan dua pilihan lain.
@@ -144,7 +145,7 @@ Ganti-ganti bagian pasti (istri, ibu, anak perempuan) lalu amati kapan bagian ka
 judul: Membandingkan hak kakek
 Apakah pola akdariyyah terpenuhi? -> bila ya, gunakan penyelesaian khusus
 Berapa sisa sesudah pemilik bagian pasti lain mendapat haknya? -> jadikan sisa dasar dua pilihan pertama
-Apakah sisa seperenam atau kurang? -> tetapkan seperenam untuk kakek, aul bila perlu, saudara tidak mendapat bagian
+Apakah sisa seperenam atau kurang? -> tetapkan seperenam untuk kakek, 'aul bila perlu, saudara tidak mendapat bagian
 Jika sisa lebih besar, berapa tiga pilihan kakek? -> bandingkan secara tepat dan pilih yang terbesar
 Apakah ada campuran kandung dan sebapak? -> lanjutkan pemeriksaan muaddah sebelum menetapkan sisa saudara
 ```
@@ -166,10 +167,11 @@ menyusul: Video 4 menit bernarasi: kakek menimbang tiga nilai sambil bagian past
 kode: K-10.2-1
 tingkat: menengah
 tanya: Dalam contoh istri, kakek, tiga saudara kandung, apa yang dipilih kakek?
-* 1/3 sisa, yaitu 1/4 total | Tepat. Ini nilai terbesar di antara tiga pilihan.
-- 1/3 seluruh harta | Belum tepat. Dengan furudh, pilihan ini adalah sepertiga sisa ([[#2]]).
 - Muqasamah selalu, tanpa perbandingan | Belum tepat. Tiga pilihan harus diperiksa ([[#2]]).
-pembahasan: Periksa susunan lalu gunakan kaidah yang sesuai, sebelum mengubahnya menjadi saham.
+- 1/3 seluruh harta | Belum tepat. Dengan furudh, pilihan ini adalah sepertiga sisa ([[#2]]).
+- 1/6 seluruh harta | Belum tepat. 1/6 lebih kecil daripada 1/3 sisa (1/4); kakek mengambil yang terbesar.
+* 1/3 sisa, yaitu 1/4 total | Tepat. Ini nilai terbesar di antara tiga pilihan.
+pembahasan: Setelah bagian pasti, ada tiga pilihan untuk kakek. Di susunan ini 1/3 sisa (1/4 dari total) paling besar.
 rujukan: R08-3
 ```
 
@@ -177,9 +179,10 @@ rujukan: R08-3
 kode: K-10.2-2
 tingkat: menengah
 tanya: Sisa setelah bagian pasti tepat seperenam, dan bukan akdariyyah. Bagaimana kakek dan saudara?
-* Kakek mendapat seperenam, saudara tidak mendapat bagian | Tepat. Sisa tepat seperenam seluruhnya menjadi bagian kakek.
 - Keduanya selalu berbagi sama rata | Belum tepat. Ketentuan sisa seperenam berlaku sebelum pilihan biasa ([[#3]]).
+* Kakek mendapat seperenam, saudara tidak mendapat bagian | Tepat. Sisa tepat seperenam seluruhnya menjadi bagian kakek.
 - Saudara mendapat fardh tambahan | Belum tepat. Tidak ada fardh itu pada pola umum ini ([[#3]]).
+- Kakek dan saudara berbagi seperenam itu dengan muqasamah | Belum tepat. Hak kakek tidak boleh kurang dari 1/6; bila sisa tepat 1/6, seluruhnya milik kakek.
 pembahasan: Sisa seperenam atau kurang mempunyai ketentuan khusus bagi kakek.
 rujukan: R08-3
 ```
@@ -189,6 +192,7 @@ kode: K-10.2-4
 tingkat: sulit
 tanya: Temanmu berkata, "Kakek pasti mengambil sepertiga, sebab itulah hak terbesarnya bersama saudara." Bagaimana kamu menilainya?
 - Benar, sepertiga selalu terbesar | Belum tepat. Sepertiga seluruh harta hanya berlaku bila tidak ada pemilik bagian pasti lain ([[#2]]).
+- Keliru: kakek mengambil sepertiga seluruh harta lebih dahulu, baru bagian pasti dibagikan | Belum tepat. Bagian pasti diberikan lebih dahulu; sepertiga yang dibandingkan ialah sepertiga sisa.
 * Keliru: dengan bagian pasti lain, kakek membandingkan tiga pilihan dan sepertiga yang dipakai ialah sepertiga sisa | Tepat. Nilai terbesar dari tiga pilihan itulah yang diambil.
 - Keliru: kakek selalu mengambil seperenam | Belum tepat. Seperenam hanya menang ketika sisa kecil ([[#3]]).
 pembahasan: Dasar tiap pilihan berbeda. Tanpa menuliskan dasarnya, pilihan yang tampak besar bisa keliru.
@@ -200,7 +204,7 @@ rujukan: R08-3
 Bagian kakek ditetapkan setelah susunan keluarga diperiksa.
 
 - Gunakan kaidah pada pola yang tepat.
-- Bedakan penetapan bagian dari aul dan tashih.
+- Bedakan penetapan bagian dari 'aul dan tashih.
 - Periksa jumlah saham akhir sebelum konversi nominal.
 
 Selanjutnya, pertanyaan ini diteruskan pada [[>10-3-muaddah]].

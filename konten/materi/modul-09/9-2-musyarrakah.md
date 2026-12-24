@@ -3,8 +3,8 @@ slug: 9-2-musyarrakah
 modul: 9
 urutan: 2
 judul: Al-Musyarrakah
-tujuan: Setelah pelajaran ini kamu bisa mengenali syarat musyarrakah dan membagi sepertiga secara rata menurut madzhab Syafi'i.
-durasi: 10
+tujuan: Setelah pelajaran ini kamu bisa mengenali syarat musyarrakah dan membagi sepertiga secara rata menurut mazhab Syafi'i.
+durasi: 7
 tahap: bagian
 prasyarat: 9-1-umariyyatain
 singgung: 10-1-kakek-dan-saudara
@@ -29,11 +29,11 @@ Al-Musyarrakah | saudara kandung ikut sepertiga -> #1
 Seorang perempuan wafat meninggalkan suami, ibu, dua saudara laki-laki seibu, dan seorang saudara laki-laki kandung. Suami berhak atas 1/2, ibu 1/6 karena ada beberapa saudara, dan saudara seibu 1/3. Bagian pasti telah menghabiskan harta. Dengan kaidah sisa biasa, saudara kandung tidak memperoleh apa pun.
 
 ```tebak
-tanya: Dengan kaidah sisa biasa saudara kandung mendapat nol. Menurutmu, adilkah jika ia tetap kosong sementara saudara seibunya mendapat 1/3? Tebak dulu: apa alasan madzhab Syafi'i mengubahnya?
+tanya: Dengan kaidah sisa biasa saudara kandung mendapat nol. Menurutmu, adilkah jika ia tetap kosong sementara saudara seibunya mendapat 1/3? Tebak dulu: apa alasan mazhab Syafi'i mengubahnya?
 jawab: Pendapat Syafi'i menggabungkannya dengan saudara seibu karena mereka berkongsi ibu yang sama. Lihat ayat dan tabel berikut.
 ```
 
-Namun, susunan ini merupakan [[musyarrakah|al-Musyarrakah]]. Dalam madzhab Syafi'i, saudara kandung digabungkan dengan saudara seibu dalam bagian 1/3. Mereka berbagi sama rata karena diperhitungkan melalui hubungan ibu yang sama.
+Namun, susunan ini merupakan [[musyarrakah|al-Musyarrakah]]. Dalam mazhab Syafi'i, saudara kandung digabungkan dengan saudara seibu dalam bagian 1/3. Mereka berbagi sama rata karena diperhitungkan melalui hubungan ibu yang sama.
 
 ```ayat
 sumber: An-Nisa’ 12
@@ -42,7 +42,7 @@ arti: Tetapi jika saudara-saudara seibu itu lebih dari seorang, maka mereka bers
 terjemah: Kemenag RI
 ```
 
-Temukan kata "bersama-sama" dalam bagian yang sepertiga. Ayat ini memuat saudara seibu; menyertakan saudara kandung ke dalam sepertiga itu adalah pendapat madzhab Syafi'i, bukan bunyi ayat.
+Temukan kata "bersama-sama" dalam bagian yang sepertiga. Ayat ini memuat saudara seibu; menyertakan saudara kandung ke dalam sepertiga itu adalah pendapat mazhab Syafi'i, bukan bunyi ayat.
 
 ```kasus
 judul: Studi kasus
@@ -76,7 +76,7 @@ penutup: **Satu tamu hilang**, pintu sepertiga tidak terbuka untuk saudara kandu
 ```
 
 ```dasar
-Tasyrik adalah pendapat masyhur madzhab Syafi'i dalam Raudhah ath-Thalibin. Saudara kandung dan seibu berbagi sepertiga secara sama, laki-laki maupun perempuan.
+Tasyrik adalah pendapat masyhur mazhab Syafi'i dalam Raudhah ath-Thalibin. Saudara kandung dan seibu berbagi sepertiga secara sama, laki-laki maupun perempuan.
 rujukan: R07-2
 ```
 
@@ -86,15 +86,16 @@ Pada contoh pembuka, ashl 6 memberi suami 3 dan ibu 1. Dua saham tersisa dibagi 
 
 Jika ada saudari kandung bersama saudara laki-laki kandung dalam pola ini, ia juga ikut sama rata. Jangan memakai rasio 2 : 1 dari [[>4-1-tiga-jenis-ashabah]], karena pembagian sepertiga ini dilakukan melalui kesamaan ibu, bukan pembagian sisa biasa.
 
-Ada khilaf: madzhab Maliki juga menerapkan tasyrik, sedangkan Hanafi dan Hanbali tidak. Pada pendapat tanpa tasyrik, saudara kandung tidak mendapat bagian karena tidak ada sisa. Pendapat terakhir ini adalah pembanding, bukan posisi bawaan Syafi'i.
+Ada khilaf: mazhab Maliki juga menerapkan tasyrik, sedangkan Hanafi dan Hanbali tidak. Pada pendapat tanpa tasyrik, saudara kandung tidak mendapat bagian karena tidak ada sisa. Pendapat terakhir ini adalah pembanding, bukan posisi bawaan Syafi'i.
 
 ```soal
 kode: K-9.2-3
 tingkat: menengah
 tanya: Dari ashl 6, suami 3 dan ibu 1; dua saham tersisa untuk tiga saudara. Mengapa penyebut menjadi 18?
-- Karena terjadi 'aul | Belum tepat. Jumlah saham sama dengan ashl, tidak melebihi ([[#3]]).
-* Karena 2 saham tidak habis dibagi 3, maka ditashih dengan pengali 3 | Tepat. Suami 9, ibu 3, tiga saudara 2 masing-masing.
 - Karena saudara kandung dihitung dua kali | Belum tepat. Setiap saudara satu kepala ([[#3]]).
+- Karena terjadi 'aul | Belum tepat. Jumlah saham sama dengan ashl, tidak melebihi ([[#3]]).
+- Karena saham dikali 3 supaya ibu mendapat 1/3 | Belum tepat. Bagian ibu tetap 1/6; pengali 3 untuk membulatkan saham tiga saudara.
+* Karena 2 saham tidak habis dibagi 3, maka ditashih dengan pengali 3 | Tepat. Suami 9, ibu 3, tiga saudara 2 masing-masing.
 pembahasan: Tashih menjadikan saham tiap saudara bulat tanpa mengubah perbandingan.
 rujukan: R07-2
 ```
@@ -124,7 +125,7 @@ penjelasan: Saudara sebapak tidak ikut tasyrik dan tidak mendapat bagian.
 | Suami diganti istri | Ada sisa untuk saudara kandung; bukan musyarrakah |
 | Saudara seibu hanya satu | Ia mendapat 1/6 dan masih ada sisa untuk saudara kandung |
 | Saudara kandung diganti saudara sebapak | Saudara sebapak tidak ikut tasyrik dan tidak mendapat bagian |
-| Hanya ada saudari kandung tanpa saudara laki-laki kandung | Saudari mendapat fardh dan terjadi aul, bukan tasyrik |
+| Hanya ada saudari kandung tanpa saudara laki-laki kandung | Saudari mendapat fardh dan terjadi 'aul, bukan tasyrik |
 | Ada kakek | Periksa aturan kakek bersama saudara |
 
 ```dasar
@@ -167,9 +168,10 @@ menyusul: Video 4 menit bernarasi: empat tamu mengetuk pintu sepertiga; saat sat
 kode: K-9.2-1
 tingkat: menengah
 tanya: Pada musyarrakah Syafi'i, bagaimana saudara kandung dan seibu berbagi sepertiga?
+- Semua saudara kandung selalu gugur | Belum tepat. Posisi Syafi'i menerapkan penggabungan pada pola ini ([[#2]]).
+- Saudara seibu mengambil 1/3, saudara kandung mengambil sisanya | Belum tepat. Tidak ada sisa setelah suami, ibu, dan saudara seibu; karena itulah tasyrik dipakai.
 * Sama rata per orang | Tepat. Hubungan ibu yang sama menjadi dasar tasyrik.
 - Laki-laki dua kali perempuan | Belum tepat. Itu bukan rasio tasyrik ([[#3]]).
-- Semua saudara kandung selalu gugur | Belum tepat. Posisi Syafi'i menerapkan penggabungan pada pola ini ([[#2]]).
 pembahasan: Pembagian rata berlaku kepada saudara kandung yang ikut dan saudara seibu.
 rujukan: R07-2
 ```
@@ -181,6 +183,7 @@ tanya: Saudara laki-laki kandung diganti saudara sebapak, unsur lain tetap. Apa 
 * Saudara sebapak tidak mendapat bagian | Tepat. Ia tidak berkongsi ibu dan tidak ada sisa.
 - Ia ikut tasyrik seperti saudara kandung | Belum tepat. Syarat hubungan ibu tidak terpenuhi ([[#4]]).
 - Ia mendapat 1/6 tambahan | Belum tepat. Tidak ada fardh tersebut baginya ([[#4]]).
+- Saudara sebapak berbagi rata dengan saudara seibu karena sama-sama saudara | Belum tepat. Tasyrik bersandar pada hubungan ibu yang sama; saudara sebapak tidak memilikinya.
 pembahasan: Tasyrik tidak diperluas kepada saudara sebapak.
 rujukan: R07-3
 ```
@@ -188,10 +191,11 @@ rujukan: R07-3
 ```soal
 kode: K-9.2-4
 tingkat: sulit
-tanya: Temanmu berkata, "Karena Hanafi dan Hanbali tidak menerapkan tasyrik, saudara kandung di madzhab Syafi'i juga tidak mendapat apa pun pada kasus ini." Bagaimana kamu menilainya?
-- Benar, semua madzhab sama | Belum tepat. Syafi'i dan Maliki menerapkan tasyrik ([[#3]]).
-* Keliru: Syafi'i menerapkan tasyrik, sehingga saudara kandung ikut sepertiga | Tepat. Pendapat tanpa tasyrik hanya pembanding ([[#3]]).
+tanya: Temanmu berkata, "Karena Hanafi dan Hanbali tidak menerapkan tasyrik. Jadi saudara kandung di mazhab Syafi'i juga tidak mendapat apa pun pada kasus ini." Bagaimana kamu menilainya?
+- Benar, semua mazhab sama | Belum tepat. Syafi'i dan Maliki menerapkan tasyrik ([[#3]]).
 - Keliru: saudara kandung mendapat sisa 1/6 | Belum tepat. Pembagiannya sama rata dalam sepertiga ([[#3]]).
+* Keliru: Syafi'i menerapkan tasyrik, sehingga saudara kandung ikut sepertiga | Tepat. Pendapat tanpa tasyrik hanya pembanding ([[#3]]).
+- Keliru: Syafi'i memberi saudara kandung dua kali saudara seibu | Belum tepat. Dalam tasyrik semuanya dianggap saudara seibu dan berbagi rata.
 pembahasan: Dalam posisi Syafi'i, saudara kandung digabung dengan saudara seibu dan berbagi sepertiga sama rata.
 rujukan: R07-2
 ```

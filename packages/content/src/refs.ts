@@ -212,16 +212,51 @@ export const cariRujukan = (kode: string): EntriRujukan | undefined => menurutKo
 
 // ─── Teks ayat (KB bab 1.2) ───────────────────────────────────────────────────
 
-export interface Ayat { surah: string; ayat: number; teks: string }
+export interface Ayat { surah: string; ayat: number; teks: string; terjemah?: string; catatan?: string }
 
-/** Blok ayat bab 1.2: baris `**Surah: N** ...` diikuti kutipan `> teks`. */
+const AWALAN_TERJEMAH = 'Terjemah Kemenag RI: ';
+const AWALAN_CATATAN = 'Catatan: ';
+
+/** Blok ayat bab 1.2: baris `**Surah: N** ...`, kutipan `> teks`, lalu boleh `Terjemah Kemenag RI: ...` dan `Catatan: ...`. */
 export function bacaAyat(teksMarkdown: string): Ayat[] {
   const daftarBaris = teksMarkdown.split('\n');
   return daftarBaris.flatMap((baris, indeks) => {
     const judul = /^\*\*([A-Z][\w'-]*): (\d+)\*\*/.exec(baris);
     const barisBerikutnya = daftarBaris[indeks + 1];
-    return judul && barisBerikutnya?.startsWith('> ') ? [{ surah: judul[1]!, ayat: Number(judul[2]), teks: barisBerikutnya.slice(2).trim() }] : [];
+    if (!judul || !barisBerikutnya?.startsWith('> ')) return [];
+    const ambil = (selisih: number, awalan: string) => daftarBaris[indeks + selisih]?.startsWith(awalan) ? daftarBaris[indeks + selisih]!.slice(awalan.length).trim() : undefined;
+    const terjemah = ambil(2, AWALAN_TERJEMAH);
+    const catatan = terjemah === undefined ? undefined : ambil(3, AWALAN_CATATAN);
+    return [{ surah: judul[1]!, ayat: Number(judul[2]), teks: barisBerikutnya.slice(2).trim(), ...(terjemah && { terjemah }), ...(catatan && { catatan }) }];
   });
+}
+
+// Syahid di konten ditulis rasm imla'i, teks ayat di KB rasm Utsmani: dibandingkan tanpa harakat, tanda waqf,
+// alif (biasa, madd, wasl, khanjariyah) dan dengan alif maqshurah = ya'. Huruf lain tetap harus sama persis.
+const DIABAIKAN = /[\u064B-\u065F\u0670\u06D6-\u06ED\u0640\u0622\u0627\u0671]/;
+const SERAGAMKAN: Record<string, string> = { '\u0649': '\u064A' };
+
+/** Posisi [awal, akhir) syahid di teks ayat, setelah keduanya diseragamkan; undefined bila tidak ada. */
+export function posisiSyahid(teksAyat: string, syahid: string): [number, number] | undefined {
+  const seragam = (teks: string) => {
+    const huruf: string[] = []; const asal: number[] = [];
+    [...teks].forEach((karakter, indeks) => {
+      if (DIABAIKAN.test(karakter)) return;
+      if (/\s/.test(karakter)) { if (huruf.at(-1) !== ' ' && huruf.length > 0) { huruf.push(' '); asal.push(indeks); } return; }
+      huruf.push(SERAGAMKAN[karakter] ?? karakter); asal.push(indeks);
+    });
+    while (huruf.at(-1) === ' ') { huruf.pop(); asal.pop(); }
+    return { teks: huruf.join(''), asal };
+  };
+  const ayat = seragam(teksAyat);
+  const cari = seragam(syahid).teks;
+  const mulai = cari ? ayat.teks.indexOf(cari) : -1;
+  if (mulai < 0) return undefined;
+  const awal = ayat.asal[mulai]!;
+  const akhirSeragam = mulai + cari.length;
+  // Tanda yang menempel pada huruf terakhir (harakat, mad) ikut disorot sampai huruf berikutnya.
+  const akhir = akhirSeragam < ayat.asal.length ? ayat.asal[akhirSeragam]! : teksAyat.length;
+  return [awal, teksAyat.slice(awal, akhir).trimEnd().length + awal];
 }
 
 export const DAFTAR_AYAT: Ayat[] = bacaAyat(bab01);
@@ -257,24 +292,42 @@ export interface TampilanDalil {
   peringatan: string[];
 }
 
+/** Singkatan kitab KB bab 17.2 yang muncul di kolom Sumber ("RDH 6/16"); awam tidak membaca kode, jadi dibuka jadi nama kitabnya. */
+const NAMA_KITAB_SINGKAT: Record<string, string> = {
+  RDH: 'Raudhah ath-Thalibin', BHQ: 'as-Sunan al-Kubra (al-Baihaqi)', SSM: "Sunan Sa'id bin Manshur", MAR: "Mushannaf 'Abdurrazzaq",
+  MIS: 'Mushannaf Ibnu Abi Syaibah', MBS: 'al-Mabsuth', MGN: 'al-Mughni', BHR: "al-Bahr ar-Ra'iq", IQD: "'Iqd al-Jawahir ats-Tsaminah",
+  BMZ: 'Bahr al-Madzhab', LHM: "Kitab al-Fara'idh (al-Lahim)", ITH: "al-'Urudh at-Taqdimiyyah", IMN: "al-Ijma' (Ibnu al-Mundzir)",
+  IQN: "al-Iqna' (Ibnu al-Qaththan)", TSH: "Tashil al-Fara'idh", MYS: "al-Fara'idh al-Muyassar",
+};
+const bukaSingkatanKitab = (sumber: string) => sumber.replace(/\b([A-Z]{3}) (?=\d)/g, (utuh, kode: string) => (NAMA_KITAB_SINGKAT[kode] ? `${NAMA_KITAB_SINGKAT[kode]} ` : utuh));
+
+/** Token mesin (shamela:499/2307, hadits:bukhari:2742) milik tautan, bukan bacaan awam. */
+const tanpaTokenTautan = (sumber: string) => bukaSingkatanKitab(sumber).replace(/\b(?:shamela|hadits|quran|islamqa):\S+/g, '').replace(/\s*·\s*$/, '').replace(/\s{2,}/g, ' ').trim();
+const KODE_KHILAF = /^K\d+-\d+$/;
+const NAMA_MADZHAB: Record<string, string> = { SYF: "Syafi'i", HNB: 'Hanbali', HNF: 'Hanafi', MLK: 'Maliki' };
+/** Penanda KB "[SYF]" tidak dipahami awam; ganti dengan nama madzhab. */
+const namaMadzhabDiKlaim = (klaim: string) => klaim.replace(/\[(SYF|HNB|HNF|MLK)\]/g, (_, kode: string) => NAMA_MADZHAB[kode] ?? kode);
+
 /**
  * Engine-contract lapis 3: `KH` dilabeli kaidah hisab, `perluVerifikasi` diberi peringatan,
  * baris tanpa rujukan KB ditandai.
  */
 export function dalilUntuk(daftarKode: string[]): { daftarEntri: TampilanDalil[]; catatan: string[] } {
-  if (daftarKode.length === 0) return { daftarEntri: [], catatan: ['Langkah ini belum punya rujukan di KB.'] };
+  if (daftarKode.length === 0) return { daftarEntri: [], catatan: ['Langkah ini belum punya rujukan.'] };
   const daftarEntri: TampilanDalil[] = [];
   const catatan: string[] = [];
   for (const kode of daftarKode) {
     const rujukan = cariRujukan(kode);
     if (!rujukan) {
-      catatan.push(`Rujukan ${kode} belum tersedia di KB.`);
+      // Kode khilaf (K07-1 dst.) hidup di matriks KB 18, bukan di tabel "Dasar dan Rujukan"; kalimatnya sudah tampil di baris khilaf.
+      if (KODE_KHILAF.test(kode)) continue;
+      catatan.push(`Rujukan ${kode} belum tersedia.`);
       continue;
     }
     const peringatan: string[] = [];
     if (rujukan.daftarJenis.length === 1 && rujukan.daftarJenis[0] === 'KH') peringatan.push("Kaidah hisab (cara menghitung), bukan dalil syar'i.");
     if (rujukan.daftarJenis.length === 0) peringatan.push('Keterangan tambahan, bukan dalil.');
-    if (rujukan.status === 'perluVerifikasi') peringatan.push('Dasar ini belum dicek ke teks aslinya (bab 17.4).');
+    if (rujukan.status === 'perluVerifikasi') peringatan.push('Dasar ini belum dicek ke teks aslinya.');
     if (rujukan.dhaif) peringatan.push("Sanad hadits ini dha'if (lemah).");
     const ayat = rujukan.daftarJenis.includes('Q')
       ? rujukanAyat(rujukan.sumber).map(({ surah, ayat: nomor }) => {
@@ -283,9 +336,9 @@ export function dalilUntuk(daftarKode: string[]): { daftarEntri: TampilanDalil[]
       })
       : [];
     const tanpaTeks = ayat.filter(ayatIni => ayatIni.teks === undefined).map(ayatIni => ayatIni.label);
-    if (tanpaTeks.length > 0) peringatan.push(`Teks ayat ${tanpaTeks.join(', ')} belum ada di KB.`);
+    if (tanpaTeks.length > 0) peringatan.push(`Teks ayat ${tanpaTeks.join(', ')} belum tersedia.`);
     daftarEntri.push({
-      kode, klaim: rujukan.klaim, label: rujukan.daftarJenis.map(kodeJenis => LABEL_JENIS[kodeJenis]), sumber: rujukan.sumber,
+      kode, klaim: namaMadzhabDiKlaim(rujukan.klaim), label: rujukan.daftarJenis.map(kodeJenis => LABEL_JENIS[kodeJenis]), sumber: tanpaTokenTautan(rujukan.sumber),
       arab: rujukan.arab, ayat, kutipan: rujukan.kutipan, peringatan,
     });
   }

@@ -27,6 +27,18 @@ describe('PohonKeluarga: menu orang', () => {
     fireEvent.click(screen.getAllByRole('button', { name: /Buka menu/ })[0]!);
     expect(within(screen.getByRole('menu')).queryByRole('menuitem', { name: /Hapus/ })).toBeNull();
   });
+  it('anak hidup punya "Tandai wafat sebelum harta dibagi"; memilihnya mencatat urutan wafat (LAB-109)', () => {
+    render(<Uji awal={kasusAnak()} />);
+    const tombol = screen.getAllByRole('button', { name: /Buka menu/ });
+    fireEvent.click(tombol[tombol.length - 1]!);
+    pilihMenu(/Tandai wafat sebelum harta dibagi/);
+    expect(kasusTerakhir().urutanWafat).toHaveLength(1);
+  });
+  it('pewaris tidak punya tanda wafat sebelum dibagi', () => {
+    render(<PohonKeluarga kasus={kasusAnak()} ubah={() => {}} />);
+    fireEvent.click(screen.getAllByRole('button', { name: /Buka menu/ })[0]!);
+    expect(within(screen.getByRole('menu')).queryByRole('menuitem', { name: /Tandai wafat/ })).toBeNull();
+  });
   it('anak punya Ubah dan Hapus', () => {
     render(<PohonKeluarga kasus={kasusAnak()} ubah={() => {}} />);
     const tombol = screen.getAllByRole('button', { name: /Buka menu/ });
@@ -87,7 +99,7 @@ describe('PohonKeluarga: dialog', () => {
     const tombol = screen.getAllByRole('button', { name: /Buka menu/ });
     fireEvent.click(tombol.find(t => /Anak|anak/.test(t.getAttribute('aria-label') ?? ''))!);
     pilihMenu(/Hapus/);
-    expect(screen.getByRole('alertdialog').textContent).toMatch(/tetap ada di pohon sebagai orang yang sudah meninggal/);
+    expect(screen.getByRole('alertdialog').textContent).toMatch(/tetap ada di pohon sebagai orang yang sudah wafat/);
   });
   it('Hapus menjalankan rapikanKeadaan: id yang hilang tidak tersisa di urutan wafat', () => {
     let k = kasusBaru('L');
@@ -124,6 +136,14 @@ describe('PohonKeluarga: nama hubungan', () => {
     fireEvent.click(screen.getByRole('button', { name: /Tambah mertua, menantu, ipar/ }));
     fireEvent.click(screen.getByRole('button', { name: 'Menantu' }));
     expect(screen.getByText(/Tambahkan anaknya dulu/)).toBeTruthy();
+  });
+  it('Cicit tanpa cucu: pesan disertai tautan "Tambah anak dulu" yang membuka dialog tambah anak (LAB-057)', () => {
+    render(<Uji awal={kasusAnak()} />);
+    fireEvent.click(screen.getByRole('button', { name: /Tambah mertua, menantu, ipar/ }));
+    fireEvent.click(screen.getByRole('button', { name: 'Cicit' }));
+    expect(screen.queryByRole('alert')).toBeNull();
+    fireEvent.click(screen.getByRole('button', { name: 'Tambah anak dulu' }));
+    expect(screen.getByRole('heading', { name: /Tambah anak/i })).toBeTruthy();
   });
   it('kata "kerabat" tidak muncul di menu, tautan, atau dialog', () => {
     render(<Uji awal={kasusBaru('L')} />);

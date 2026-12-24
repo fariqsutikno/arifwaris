@@ -1,6 +1,6 @@
 export { GLOSARIUM, cariIstilah, bacaGlosarium, slug, type EntriGlosarium } from './glossary.js';
 export {
-  DAFTAR_AYAT, RUJUKAN, JUDUL_BAB, DAFTAR_KITAB, DAFTAR_HADITS, TITIK_DIKAJI, barisTabelBagian, rujukanAyat, dalilUntuk, cariRujukan, bacaAyat, bacaPerluVerifikasi, bacaRujukan, bacaKeberlakuan, KEBERLAKUAN, MATRIKS_KHILAF, cariTitikKhilaf, sqlDaftarRefs, uraiTokenTautan, uraiTautan,
+  DAFTAR_AYAT, RUJUKAN, JUDUL_BAB, DAFTAR_KITAB, DAFTAR_HADITS, TITIK_DIKAJI, barisTabelBagian, rujukanAyat, posisiSyahid, dalilUntuk, cariRujukan, bacaAyat, bacaPerluVerifikasi, bacaRujukan, bacaKeberlakuan, KEBERLAKUAN, MATRIKS_KHILAF, cariTitikKhilaf, sqlDaftarRefs, uraiTokenTautan, uraiTautan,
   type Ayat, type TampilanDalil, type RujukanTerbaca, type EntriRujukan, type JenisDalil, type Kitab, type Hadits, type TitikDikaji, type TautanRujukan, type JenisTautan, type Keberlakuan, type TitikKhilaf,
 } from './refs.js';
 export {
@@ -10,8 +10,9 @@ export {
   type NilaiBagian, type SimpulPeta, type KeadaanPeraga, type SoalMateri, type NomorBagian,
 } from './materi.js';
 export { adalahKasusLama, type SoalHitung, type SoalKuis, type Tingkat, type KasusSoal, type BerkasKasus } from './soal.js';
+export { kodePilihan, indeksPilihanBerkode } from './soal.js';
 export type { EntriFaq } from './faq.js';
-export { JENIS_TANYA_JAWAB, type KasusTanyaJawab, type JenisTanyaJawab } from './tanyaJawab.js';
+export { JENIS_TANYA_JAWAB, MADZHAB_TANYA_JAWAB, type KasusTanyaJawab, type JenisTanyaJawab, type MadzhabTanyaJawab } from './tanyaJawab.js';
 export type { Syahid, SumberKitab } from './pustaka.js';
 export {
   JENIS_KONTEN, JENIS_FIKIH, KELOMPOK_FAQ_NON_FIKIH, wajibRef, keJson, bacaIsi,

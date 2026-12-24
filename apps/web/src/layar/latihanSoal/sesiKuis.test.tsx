@@ -11,7 +11,10 @@ const mulai = () => {
   fireEvent.click(screen.getByRole('radio', { name: /Mode latihan/ }));
   fireEvent.click(screen.getByRole('button', { name: 'Mulai kuis' }));
 };
-const jawab = (huruf: string) => fireEvent.click(screen.getByRole('button', { name: new RegExp(`^${huruf}\\. `) }));
+const jawab = (huruf: string) => {
+  fireEvent.click(screen.getByRole('button', { name: new RegExp(`^${huruf}\\. `) }));
+  fireEvent.click(screen.getByRole('button', { name: 'Periksa' }));
+};
 
 describe('sesi kuis: tertunda dan selesai di perangkat', () => {
   it('bab KB utuh = kuis bab dengan modul terkunci; paket lain tanpa', () => {
@@ -29,7 +32,7 @@ describe('sesi kuis: tertunda dan selesai di perangkat', () => {
     const tertunda = bacaSesiKuisTertunda();
     expect(tertunda).toHaveLength(1);
     expect(tertunda[0]).toMatchObject({ paket: 'bab-1', modulTerkunci: 1, mode: 'langsung', posisi: 0 });
-    expect(tertunda[0]!.pilihan[0]).toBe(0);
+    expect(tertunda[0]!.pilihan[0]).toMatch(/^p[0-9a-f]{8}$/);
     expect(tertunda[0]!.kodeSoal).toHaveLength(daftar.length);
 
     cleanup();
@@ -77,8 +80,27 @@ describe('sesi kuis: tertunda dan selesai di perangkat', () => {
       fireEvent.click(screen.getByRole('button', { name: indeks + 1 < daftar.length ? 'Soal berikutnya' : 'Lihat hasil' }));
     });
     expect(bacaSesiKuisSelesai()).toHaveLength(1);
-    fireEvent.click(screen.getByRole('button', { name: 'Ulangi yang salah' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Ulangi soal yang belum benar' }));
     jawab('A');
     expect(bacaSesiKuisTertunda()).toEqual([]);
+  });
+
+  it('"Kerjakan lagi" ada juga saat masih ada yang salah, dan waktu ujiannya untuk seluruh paket, bukan sisa soal ulangan (K1-022, K1-024)', () => {
+    const daftar = soalPaket('bab-1');
+    const kerjakan = (soal: (typeof daftar)[number], indeksPilihan: number, terakhir: boolean) => {
+      fireEvent.click(screen.getByRole('button', { name: new RegExp(`^${'ABCD'[indeksPilihan]!}\\. `) }));
+      fireEvent.click(screen.getByRole('button', { name: terakhir ? 'Selesaikan' : 'Soal berikutnya' }));
+    };
+    render(<SesiKuis paket="bab-1" />);
+    fireEvent.click(screen.getByRole('radio', { name: /Mode ujian/ }));
+    fireEvent.click(screen.getByRole('button', { name: 'Mulai kuis' }));
+    const waktuPenuh = screen.getByRole('timer').textContent;
+    daftar.forEach((soal, indeks) => kerjakan(soal, indeks === 0 ? (soal.indeksBenar + 1) % soal.pilihan.length : soal.indeksBenar, indeks + 1 === daftar.length));
+    expect(screen.getByRole('button', { name: 'Kerjakan lagi' })).toBeTruthy();
+    fireEvent.click(screen.getByRole('button', { name: 'Ulangi soal yang belum benar' }));
+    expect(screen.getByRole('timer').textContent).not.toBe(waktuPenuh);
+    kerjakan(daftar[0]!, daftar[0]!.indeksBenar, true);
+    fireEvent.click(screen.getByRole('button', { name: 'Kerjakan lagi' }));
+    expect(screen.getByRole('timer').textContent).toBe(waktuPenuh);
   });
 });

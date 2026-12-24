@@ -4,7 +4,7 @@ modul: 6
 urutan: 1
 judul: Penyebut bersama (ashlul mas'alah)
 tujuan: Setelah pelajaran ini kamu bisa menentukan penyebut bersama dari bagian pasti atau kepala ashabah.
-durasi: 10
+durasi: 8
 tahap: ashl
 prasyarat: 5-2-tabel-hajb
 singgung: 
@@ -45,7 +45,7 @@ harapan: ISTRI 3, AYAH 4, IBU 4, ANAK_LK 13; ashl 24
 
 [[ashlul-masalah|Ashlul mas'alah]] adalah penyebut bersama terkecil untuk menuliskan bagian-bagian sebagai bilangan bulat. Pada pecahan 1/6, angka 1 menunjukkan banyaknya potongan yang diambil dan angka 6 menunjukkan banyaknya potongan sama besar dari seluruh harta. Pecahan 1/6 sama dengan 4/24: ukuran potongannya berubah, tetapi haknya tetap sama.
 
-Bilangan 24 pada kasus pembuka dapat dibagi habis oleh 8 maupun 6. Istri menerima 3 potong; ayah dan ibu masing-masing 4 potong; anak laki-laki mengambil sisa 13 potong. Banyaknya potongan itu disebut [[saham]]. Ashl bukan nominal uang, melainkan dasar perbandingan. Rupiah baru dihitung setelah pemeriksaan 'aul, radd, dan tashih selesai.
+Bilangan 24 pada kasus pembuka dapat dibagi habis oleh 8 maupun 6. Istri menerima 3 potong; ayah dan ibu masing-masing 4 potong; anak laki-laki mengambil sisa 13 potong. Banyaknya potongan itu disebut [[saham]]. Ashl bukan nominal uang, melainkan dasar perbandingan. Rupiah baru dihitung setelah semua penyesuaian saham selesai. Penyesuaian itu dibahas di pelajaran berikutnya.
 
 ```peraga
 judul: Lihat potongan harta tiap kasus
@@ -82,11 +82,11 @@ rujukan: R09-1
 
 ## Memilih jalan menurut cara mewarisi
 
-Cara menemukan ashl bergantung pada ahli waris yang benar-benar menerima setelah hajb. Jangan memasukkan penyebut dari kerabat yang sudah gugur.
+Cara menemukan ashl bergantung pada ahli waris yang benar-benar menerima setelah [[hajb|hajb]]. Jangan memasukkan penyebut dari kerabat yang sudah gugur.
 
 ### Jika semuanya ashabah
 
-Jika seluruh ahli waris mengambil sisa, hitung [[ruus|ru'us]] atau kepala. Tiga anak laki-laki mempunyai ashl 3 dan masing-masing satu saham. Jika laki-laki dan perempuan berbagi sebagai ashabah bil ghair, laki-laki dihitung dua kepala dan perempuan satu kepala. Seorang anak laki-laki bersama seorang anak perempuan mempunyai ashl 3, dengan saham 2 dan 1.
+Jika seluruh ahli waris mengambil sisa, hitung [[ruus|ru'us]] atau kepala. Tiga anak laki-laki mempunyai ashl 3 dan masing-masing satu saham. Jika laki-laki dan perempuan berbagi sebagai ashabah [[bil-ghair|bil ghair]], laki-laki dihitung dua kepala dan perempuan satu kepala. Seorang anak laki-laki bersama seorang anak perempuan mempunyai ashl 3, dengan saham 2 dan 1.
 
 Hitungan kepala ini mengikuti kelompok yang sedang berbagi; ia bukan perintah menggandakan seluruh laki-laki dalam semua kasus. Batas rasio 2:1 sudah dibahas pada [[>4-3-ayah-kakek-dan-wala]].
 
@@ -118,9 +118,10 @@ Pada kasus pembuka, 1/8 bertemu 1/6. Karena itu ashl 24, bukan 8 ditambah 6, dan
 kode: K-6.1-3
 tingkat: menengah
 tanya: Hitung dulu: bagian pasti yang hadir ialah 1/3 dan 1/4. Berapa ashl terkecil?
-- 7 | Belum tepat. Penyebut tidak dijumlahkan ([[#3c]]).
-* 12 | Tepat. 3 dan 4 tidak berbagi faktor, jadi KPK-nya 12.
 - 24 | Belum tepat. Bisa dibagi 3 dan 4, tetapi bukan yang terkecil ([[#3c]]).
+- 7 | Belum tepat. Penyebut tidak dijumlahkan ([[#3c]]).
+- 4 | Belum tepat. 4 tidak dapat dibagi 3; ashl harus dapat dibagi kedua penyebut.
+* 12 | Tepat. 3 dan 4 tidak berbagi faktor, jadi KPK-nya 12.
 pembahasan: KPK dari 3 dan 4 ialah 12.
 rujukan: R09-1, R10-4
 ```
@@ -164,9 +165,10 @@ Jangan menyamakan ashl dengan jumlah saham. Pada kasus biasa keduanya dapat sama
 kode: K-6.1-1
 tingkat: menengah
 tanya: Bagian pasti yang hadir ialah 1/4 dan 1/6. Berapa ashl terkecil?
-* 12 | Tepat. KPK dari 4 dan 6 ialah 12.
 - 10 | Belum tepat. Penyebut tidak dijumlahkan ([[#2]]).
 - 24 | Belum tepat. 24 dapat dipakai tetapi bukan yang terkecil ([[#2]]).
+- 6 | Belum tepat. 6 tidak dapat dibagi 4; ashl harus habis dibagi kedua penyebut.
+* 12 | Tepat. KPK dari 4 dan 6 ialah 12.
 pembahasan: KPK dari 4 dan 6 ialah 12.
 rujukan: R09-1, R10-4
 ```
@@ -175,9 +177,10 @@ rujukan: R09-1, R10-4
 kode: K-6.1-2
 tingkat: menengah
 tanya: Hanya seorang anak laki-laki dan dua anak perempuan yang mewarisi. Berapa ashl?
+- 6 | Belum tepat. Tidak ada fardh yang memerlukan penyebut 6 ([[#2]]).
 * 4 | Tepat. Jumlah kepala tertimbang adalah 2 + 1 + 1 = 4.
 - 3 | Belum tepat. Laki-laki dihitung dua dalam ashabah bil ghair ([[#2]]).
-- 6 | Belum tepat. Tidak ada fardh yang memerlukan penyebut 6 ([[#2]]).
+- 2 | Belum tepat. Itu hanya bila anak-anak dihitung per jenis; ashabah dihitung per kepala tertimbang.
 pembahasan: Jumlah kepala tertimbang adalah 2 + 1 + 1 = 4.
 rujukan: R09-2
 ```
@@ -186,9 +189,10 @@ rujukan: R09-2
 kode: K-6.1-4
 tingkat: sulit
 tanya: Rafi berkata, "Kalau 1/8 bertemu 1/6, ashl-nya pasti 8 × 6 = 48, karena perkalian selalu aman." Bagaimana menilai pendapat Rafi?
-- Benar, sebab perkalian selalu menghasilkan ashl | Belum tepat. Perkalian memang menghasilkan bilangan bulat, tetapi bukan penyebut terkecil ([[#3c]]).
-* Kurang tepat, ashl terkecilnya 24 karena 8 membagi 24 dan 6 membagi 24 | Tepat. Yang dicari ialah KPK, dan 48 hanya kelipatan dari 24.
 - Salah, ashl-nya 14 karena 8 + 6 | Belum tepat. Penyebut tidak dijumlahkan ([[#3c]]).
+- Kurang tepat, ashl terkecilnya 12 karena 12 bisa dibagi 6 | Belum tepat. 12 tidak dapat dibagi 8, jadi tidak memuat 1/8.
+* Kurang tepat, ashl terkecilnya 24 karena 8 membagi 24 dan 6 membagi 24 | Tepat. Yang dicari ialah KPK, dan 48 hanya kelipatan dari 24.
+- Benar, sebab perkalian selalu menghasilkan ashl | Belum tepat. Perkalian memang menghasilkan bilangan bulat, tetapi bukan penyebut terkecil ([[#3c]]).
 pembahasan: Ashl ialah penyebut bersama terkecil. Karena 8 dan 6 berbagi faktor 2, KPK-nya 24, setengah dari perkalian.
 rujukan: R09-1, R10-4
 ```

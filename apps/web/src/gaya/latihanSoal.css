@@ -1,6 +1,5 @@
 /* Halaman Latihan baru (spec 2026-12-13 §4, §5), tampilan dari docs/design/mockup-latihan-per-bab-v2.html.
    Kerangka hero gelap memakai .hero-beranda (beranda.css); di sini hanya yang khas. Awalan ls- supaya tidak bentrok dengan latihan.css lama. */
-:root{--ls-ok:#1b7a50;--ls-ok-soft:#dcefe4;--ls-rest:#dde6da;--ls-jingga-tinta:#8a330a;--ls-hero-redup:#d5e2dc;--ls-salah-hero:#ffc2b3}
 
 .ls-hero{grid-template-columns:minmax(0,1fr) 330px;align-items:end;gap:24px}
 .ls-hero-isi h1{font:600 clamp(34px,4.4vw,44px)/1.05 var(--font-display)}
@@ -9,7 +8,7 @@
 
 .ls-pil{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 20px;border-radius:var(--radius-pill);font:600 15px var(--font-sans);background:var(--primary);color:var(--on-primary);border:0;cursor:pointer;white-space:nowrap;text-decoration:none}
 .ls-pil-jingga{background:var(--aksen);color:var(--primary)}
-.ls-pil-putih{background:#fff;color:var(--ink)}
+.ls-pil-putih{background:var(--putih);color:var(--ink)}
 .ls-pil-besar{min-height:52px;padding:0 28px;font-size:16px}
 .ls-pil-kecil{min-height:40px;padding:0 16px;font-size:14px}
 .ls-pil:focus-visible,.ls-tautan:focus-visible,.ls-baris:focus-visible,.ls-buang:focus-visible,.ls-tutup:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
@@ -18,8 +17,8 @@
 .ls-nomor{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.22);border-radius:20px;padding:14px 16px}
 .ls-nomor label{display:block;font:600 14.5px var(--font-display)}
 .ls-nomor-bar{display:flex;gap:8px;margin-top:8px}
-.ls-nomor input{flex:1;min-width:0;height:44px;border-radius:var(--radius-pill);border:0;padding:0 16px;font:600 16px ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.06em;text-transform:uppercase;background:#fff;color:var(--ink)}
-.ls-nomor input::placeholder{color:#7c8781}
+.ls-nomor input{flex:1;min-width:0;height:44px;border-radius:var(--radius-pill);border:0;padding:0 16px;font:600 16px ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.06em;text-transform:uppercase;background:var(--putih);color:var(--ink)}
+.ls-nomor input::placeholder{color:var(--ls-isian-bayang)}
 .ls-nomor input:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
 .ls-nomor-pesan{font-size:13.5px;margin:8px 0 0;color:var(--ls-hero-redup);min-height:1em}
 .ls-nomor-pesan:empty{display:none}
@@ -68,7 +67,7 @@
 .ls-lipat summary:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
 .ls-kepala .ls-lipat{flex-basis:100%}
 .ls-arti{margin-top:12px;display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
-.ls-arti div{padding:14px 16px;border-radius:16px;background:#fff;border:1px solid var(--divider)}
+.ls-arti div{padding:14px 16px;border-radius:16px;background:var(--putih);border:1px solid var(--divider)}
 .ls-arti b{display:block;font:600 15px var(--font-display);margin:6px 0 2px}
 .ls-arti p{margin:0;font-size:14px;color:var(--ink-muted)}
 .ls-catatan-arti{font-size:13.5px;color:var(--ink-muted);margin:8px 0 0}
@@ -79,10 +78,10 @@
 .ls-dlg-isi{padding:22px 24px 8px;overflow:auto}
 .ls-dlg-kepala{display:flex;justify-content:space-between;align-items:center;gap:12px}
 .ls-dlg-kepala h2{margin:0;font:600 24px var(--font-display)}
-.ls-tutup{border:0;background:#fff;width:44px;height:44px;border-radius:50%;cursor:pointer;display:grid;place-items:center;flex:none;color:var(--ink)}
+.ls-tutup{border:0;background:var(--putih);width:44px;height:44px;border-radius:50%;cursor:pointer;display:grid;place-items:center;flex:none;color:var(--ink)}
 .ls-tanya{font:600 15px var(--font-display);margin:20px 0 8px}
 .ls-jenis{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.ls-jenis>button{all:unset;box-sizing:border-box;cursor:pointer;display:flex;flex-direction:column;gap:8px;padding:14px;border-radius:18px;background:#fff;box-shadow:inset 0 0 0 1.5px var(--divider)}
+.ls-jenis>button{all:unset;box-sizing:border-box;cursor:pointer;display:flex;flex-direction:column;gap:8px;padding:14px;border-radius:18px;background:var(--putih);box-shadow:inset 0 0 0 1.5px var(--divider)}
 .ls-jenis>button[aria-pressed=true]{box-shadow:inset 0 0 0 2.5px var(--primary)}
 .ls-jenis>button:focus-visible{outline:3px solid var(--focus)}
 .ls-jenis b{font:600 16px var(--font-display)}
@@ -90,25 +89,25 @@
 .ls-contoh{border-radius:12px;background:var(--surface);padding:10px;font-size:12.5px;color:var(--ink-muted)}
 .ls-contoh table{width:100%;border-collapse:collapse}
 .ls-contoh td{padding:3px 4px}
-.ls-kotak{display:block;height:18px;border-radius:5px;border:1.5px dashed #b9c6b6;background:#fff}
+.ls-kotak{display:block;height:18px;border-radius:5px;border:1.5px dashed var(--ls-garis-putus);background:var(--putih)}
 .ls-q{display:block;font-weight:600;color:var(--ink);margin-bottom:6px}
 .ls-opsi{display:flex;align-items:center;gap:6px;padding:3px 0}
-.ls-opsi i{width:12px;height:12px;border-radius:50%;border:1.5px solid #b9c6b6;display:block}
-.ls-radio-daftar{display:flex;flex-direction:column;border-radius:16px;background:#fff;box-shadow:inset 0 0 0 1px var(--divider)}
+.ls-opsi i{width:12px;height:12px;border-radius:50%;border:1.5px solid var(--ls-garis-putus);display:block}
+.ls-radio-daftar{display:flex;flex-direction:column;border-radius:16px;background:var(--putih);box-shadow:inset 0 0 0 1px var(--divider)}
 .ls-radio-daftar button{all:unset;box-sizing:border-box;cursor:pointer;display:grid;grid-template-columns:22px 1fr;gap:2px 12px;padding:12px 14px;align-items:center}
 .ls-radio-daftar button+button{border-top:1px solid var(--divider)}
 .ls-radio-daftar button:focus-visible{outline:3px solid var(--focus);outline-offset:-3px}
-.ls-bundar{width:20px;height:20px;border-radius:50%;border:2px solid #9aa79f;grid-row:1/3}
+.ls-bundar{width:20px;height:20px;border-radius:50%;border:2px solid var(--ls-radio);grid-row:1/3}
 .ls-radio-daftar button[aria-pressed=true] .ls-bundar{border:6px solid var(--primary)}
 .ls-radio-daftar b{font-weight:600;font-size:15px}
 .ls-radio-daftar small{grid-column:2;font-size:13.5px;color:var(--ink-muted)}
-.ls-seg{display:inline-flex;background:#fff;border-radius:99px;padding:4px;box-shadow:inset 0 0 0 1px var(--divider);flex-wrap:wrap}
+.ls-seg{display:inline-flex;background:var(--putih);border-radius:99px;padding:4px;box-shadow:inset 0 0 0 1px var(--divider);flex-wrap:wrap}
 .ls-seg-lanjut{margin-top:8px}
 .ls-seg button{border:0;background:none;border-radius:99px;padding:0 16px;min-height:38px;font:500 14.5px var(--font-sans);cursor:pointer;color:var(--ink)}
 .ls-seg button[aria-pressed=true]{background:var(--primary);color:var(--on-primary);font-weight:600}
 .ls-seg button:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
 .ls-grup-chip{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:10px}
-.ls-chip{border:0;border-radius:99px;padding:7px 13px;min-height:36px;font:500 14px var(--font-sans);cursor:pointer;background:#fff;color:var(--ink);box-shadow:inset 0 0 0 1px var(--divider)}
+.ls-chip{border:0;border-radius:99px;padding:7px 13px;min-height:36px;font:500 14px var(--font-sans);cursor:pointer;background:var(--putih);color:var(--ink);box-shadow:inset 0 0 0 1px var(--divider)}
 .ls-chip[aria-pressed=true]{background:var(--primary);color:var(--on-primary);box-shadow:none;font-weight:600}
 .ls-chip:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
 .ls-catatan{font-size:13.5px;color:var(--ink-muted);margin:8px 0 0}
@@ -141,18 +140,17 @@
 /* Bar kerja layar soal (T2): menggantikan bilah hero; kolom tengah kode + tingkat, kanan waktu aktif. */
 .ls-bar-kerja{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:12px;width:100%}
 .ls-bar-tengah{display:flex;gap:10px;align-items:center;justify-content:center}
-.ls-bar-tengah .ls-label{background:rgba(255,255,255,.16);color:#fff}
-.ls-kode{font:600 15px ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.06em;color:#fff}
+.ls-bar-tengah .ls-label{background:rgba(255,255,255,.16);color:var(--putih)}
+.ls-kode{font:600 15px ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.06em;color:var(--putih)}
 .ls-bar-kanan{display:flex;justify-content:flex-end;align-items:center;gap:12px}
-.ls-jam{font:600 30px/1 var(--font-display, var(--font-sans));font-variant-numeric:tabular-nums;color:#fff}
+.ls-jam{font:600 30px/1 var(--font-display, var(--font-sans));font-variant-numeric:tabular-nums;color:var(--putih)}
 .ls-jam[hidden]{display:none}
-.ls-jam.habis{color:#ffc2b3}
-.ls-jam small{display:block;font:500 12.5px var(--font-sans);color:#d5e2dc;text-align:right;margin-top:4px}
+.ls-jam.habis{color:var(--ls-salah-hero)}
+.ls-jam small{display:block;font:500 12.5px var(--font-sans);color:var(--ls-hero-redup);text-align:right;margin-top:4px}
 @media (max-width:640px){.ls-bar-kerja{grid-template-columns:1fr auto}.ls-bar-tengah{grid-column:1 / -1;order:3;justify-content:flex-start}}
 
 /* Riwayat dan halaman bab (T3): tabel riwayat, saringan, bagian halaman bab. */
-:root{--ls-amber:#8a5200;--ls-bad:#b8321f}
-.ls-balik{display:inline-flex;align-items:center;gap:6px;color:#fff;font-size:14px;text-decoration:none;margin-top:22px}
+.ls-balik{display:inline-flex;align-items:center;gap:6px;color:var(--putih);font-size:14px;text-decoration:none;margin-top:22px}
 .ls-balik:hover{text-decoration:underline}
 .ls-balik:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
 .ls-saring{display:flex;flex-wrap:wrap;gap:10px 22px;margin-bottom:14px}
@@ -192,33 +190,33 @@
 .ls-atas{font-size:14px;color:var(--ls-hero-redup);margin:14px 0 6px}
 .ls-status-hero{display:flex;align-items:center;gap:12px;margin-top:14px;font-size:15px}
 .ls-status-hero .ls-meter i{background:rgba(255,255,255,.22)}
-.ls-status-hero .ls-meter i.on{background:#7fdcae}
-.ls-tautan-terang{color:#fff;font-weight:600;font-size:15px;text-decoration:underline;text-underline-offset:3px}
+.ls-status-hero .ls-meter i.on{background:var(--ls-hero-ok)}
+.ls-tautan-terang{color:var(--putih);font-weight:600;font-size:15px;text-decoration:underline;text-underline-offset:3px}
 .ls-tautan-terang:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
 .ls-fakta{display:flex;flex-wrap:wrap;gap:10px 28px;margin:16px 0 0}
-.ls-fakta dt{font-size:13px;color:#cfe0d8}
+.ls-fakta dt{font-size:13px;color:var(--ls-hero-label)}
 .ls-fakta dd{margin:2px 0 0;font:600 16px var(--font-sans);display:flex;align-items:center;gap:8px}
 .ls-bentuk{display:inline-flex;gap:3px}
 .ls-bentuk i{width:10px;height:10px;border-radius:50%;display:block}
-.ls-bentuk .ls-h-mandiri{background:#7fdcae}.ls-bentuk .ls-h-petunjuk{background:#f0c070}.ls-bentuk .ls-h-dibuka{background:#ff9a85}
+.ls-bentuk .ls-h-mandiri{background:var(--ls-hero-ok)}.ls-bentuk .ls-h-petunjuk{background:var(--ls-hero-petunjuk)}.ls-bentuk .ls-h-dibuka{background:var(--ls-hero-dibuka)}
 .ls-menuju{padding:22px}
 .ls-anak-tangga{display:grid;grid-template-columns:repeat(4,1fr);position:relative}
 .ls-anak-tangga::before{content:"";position:absolute;left:12.5%;right:12.5%;top:17px;height:3px;background:var(--ls-rest)}
 .ls-langkah-isi{position:relative;display:flex;flex-direction:column;align-items:center;text-align:center;padding:0 8px}
-.ls-bulat{position:relative;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:#fff;border:3px solid var(--ls-rest);font:600 15px var(--font-display);color:var(--ink-muted)}
-.ls-langkah-isi.lewat .ls-bulat{background:var(--ls-ok);border-color:var(--ls-ok);color:#fff}
+.ls-bulat{position:relative;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:var(--putih);border:3px solid var(--ls-rest);font:600 15px var(--font-display);color:var(--ink-muted)}
+.ls-langkah-isi.lewat .ls-bulat{background:var(--ls-ok);border-color:var(--ls-ok);color:var(--putih)}
 .ls-langkah-isi.kini .ls-bulat{border-color:var(--aksen);color:var(--ink)}
 .ls-langkah-isi b{font:600 15px var(--font-display);margin-top:8px}
 .ls-langkah-isi span:last-child{font-size:13.5px;color:var(--ink-muted);max-width:22ch}
 .ls-syarat{margin-top:22px;border-top:1px solid var(--divider);padding-top:18px}
 .ls-syarat h3{margin:0;font:600 17px var(--font-display)}
 .ls-syarat ul{list-style:none;margin:12px 0 0;padding:0;display:flex;flex-direction:column;gap:10px}
-.ls-syarat li{display:grid;grid-template-columns:130px minmax(0,1fr) auto;gap:6px 18px;align-items:center;padding:14px 16px;border-radius:16px;background:#fff;border:1px solid var(--divider)}
+.ls-syarat li{display:grid;grid-template-columns:130px minmax(0,1fr) auto;gap:6px 18px;align-items:center;padding:14px 16px;border-radius:16px;background:var(--putih);border:1px solid var(--divider)}
 .ls-syarat li.ok{background:var(--ls-ok-soft);border-color:transparent}
 .ls-syarat li b{font:600 15.5px var(--font-display);display:block}
 .ls-titik{display:flex;gap:6px}
-.ls-titik i{width:22px;height:22px;border-radius:50%;border:2px dashed #b9c6b6;display:grid;place-items:center}
-.ls-titik i.on{background:var(--ls-ok);border:2px solid var(--ls-ok);color:#fff}
+.ls-titik i{width:22px;height:22px;border-radius:50%;border:2px dashed var(--ls-garis-putus);display:grid;place-items:center}
+.ls-titik i.on{background:var(--ls-ok);border:2px solid var(--ls-ok);color:var(--putih)}
 .ls-ambang{position:relative;height:10px;border-radius:9px;background:var(--ls-rest)}
 .ls-ambang i{position:absolute;left:0;top:0;bottom:0;border-radius:9px;background:var(--aksen)}
 .ls-ambang i.ok{background:var(--ls-ok)}
@@ -250,7 +248,7 @@
 /* Soal hari ini (spec §4.3, mockup v2 .soalHariIni): kartu biasa, tenang. */
 .ls-kepala-ket{margin:0;font-size:14px;color:var(--ink-muted)}
 .ls-sh{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:14px 18px;align-items:center;padding:18px 20px 16px}
-.ls-sh-tanggal{width:56px;border-radius:12px;background:#fff;text-align:center;overflow:hidden;box-shadow:inset 0 0 0 1px var(--kartu-tepi)}
+.ls-sh-tanggal{width:56px;border-radius:12px;background:var(--putih);text-align:center;overflow:hidden;box-shadow:inset 0 0 0 1px var(--kartu-tepi)}
 .ls-sh-tanggal span{display:block;background:var(--aksen-soft);color:var(--ls-jingga-tinta);font:600 11px var(--font-sans);padding:3px 0}
 .ls-sh-tanggal b{display:block;font:600 22px/1 var(--font-display);padding:6px 0}
 .ls-sh-teks h3{font:600 16px/1.35 var(--font-sans);margin:0}

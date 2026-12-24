@@ -6,6 +6,7 @@ import { useState } from 'react';
 import { createPortal } from 'react-dom';
 import { cariRujukan } from '@waris/content';
 import { tautanRujukan } from '../../rute';
+import { useKembalikanFokus } from '../../ui/fokus';
 import { Ikon } from '../../ui/Ikon';
 import { Dalil } from '../Penjelasan';
 import { t } from '../../terjemah';
@@ -26,6 +27,7 @@ export function ChipDalil({ kode }: { kode: string }) {
 }
 
 function LembarDalil({ kode, klaim, saatTutup }: { kode: string; klaim: string; saatTutup: () => void }) {
+  useKembalikanFokus(saatTutup);   // fokus kembali ke chip pemicu saat lembar ditutup (LAT-032)
   const rujukan = cariRujukan(kode);
   return (
     <div className="modal-latar" onClick={event => { if (event.target === event.currentTarget) saatTutup(); }}>
@@ -42,7 +44,7 @@ function LembarDalil({ kode, klaim, saatTutup }: { kode: string; klaim: string; 
           {rujukan && rujukan.arab.length === 0 && rujukan.kutipan && <p>{rujukan.kutipan}</p>}
         </div>
         <footer className="kaki-modal">
-          <a className="aw-btn aw-btn-secondary aw-btn-sm" href={tautanRujukan(kode)} onClick={saatTutup}>{t('rujukan.buka_di_rujukan')}</a>
+          <a className="tautan-aksi" href={tautanRujukan(kode)} onClick={saatTutup}>{t('rujukan.buka_di_rujukan')}</a>
         </footer>
       </div>
     </div>

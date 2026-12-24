@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import type { GrafKeluarga, IdOrang, KunciAhliWaris } from '@waris/engine';
-import { hitungIsian, tambahAhliWaris } from '../checklist';
+import { hitungIsian, labelOrangChecklist, tambahAhliWaris } from '../checklist';
 import { jalankan } from '@waris/latihan';
 import { kasusBaru } from '../kasus';
 import { HUBUNGAN, selesaikanJalur, type KunciHubungan } from '../hubunganPohon';
@@ -110,6 +110,15 @@ describe('pertanyaan, galat, dan penghubung', () => {
   it('tanpa anak: pesan "Tambahkan anaknya dulu"', () => {
     const hasil = selesaikanJalur(bangun([]), 'PEWARIS', 'menantu', { jenisKelamin: 'P' });
     expect('galat' in hasil && hasil.galat).toMatch(/anak/i);
+  });
+  it('cicit disebut "Cicit", bukan cucu kedua, dan dinomori terpisah dari cucu (LAB-054)', () => {
+    const g0 = bangun(['ANAK_LK']);
+    const g1 = (selesaikanJalur(g0, 'PEWARIS', 'cucu', { jenisKelamin: 'L' }) as { graf: GrafKeluarga }).graf;
+    const g2 = (selesaikanJalur(g1, 'PEWARIS', 'cicit', { jenisKelamin: 'L' }) as { graf: GrafKeluarga }).graf;
+    const label = Object.keys(g2.orang).filter(id => id !== 'PEWARIS').map(id => labelOrangChecklist(g2, 'PEWARIS', id));
+    expect(label).toContain('Cicit laki-laki');
+    expect(label.filter(l => /^Cucu/.test(l))).toHaveLength(1);
+    expect(label.some(l => /\d$/.test(l))).toBe(false);
   });
   it('jalur yang sama dua kali tidak menumpuk penghubung', () => {
     const g0 = bangun([]);

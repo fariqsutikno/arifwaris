@@ -79,3 +79,22 @@ describe('garis pohon: pasangan ganda (C5-1)', () => {
     expect(tembus).toEqual([]);
   });
 });
+
+describe('garis pohon: batang tak berimpit (HSL-147)', () => {
+  /** Dua ruas tegak di x yang sama dengan rentang y yang bertumpuk. */
+  const adaBatangBerimpit = (ruas: number[][]) => {
+    const tegak = ruas.filter(satu => satu[0] === satu[2]).map(satu => ({ x: satu[0]!, atas: Math.min(satu[1]!, satu[3]!), bawah: Math.max(satu[1]!, satu[3]!) }));
+    return tegak.some((a, i) => tegak.some((b, j) => j > i && a.x === b.x && Math.min(a.bawah, b.bawah) - Math.max(a.atas, b.atas) > 0));
+  };
+
+  it.each([[[0, 0, 1, 1]], [[1, 1, 2, 2]], [[0, 1, 1, 1]], [[1, 2, 3, 1]]])('empat istri dengan anak %j: tak ada dua batang tegak yang berimpit', anakPerIstri => {
+    let graf = kasusBaru('L').graf;
+    for (let i = 0; i < 4; i++) graf = tambahAhliWaris(graf, 'PEWARIS', 'ISTRI');
+    const istri = hitungIsian(graf, 'PEWARIS').ISTRI!;
+    anakPerIstri.forEach((jumlah, urutan) => { for (let anak = 0; anak < jumlah; anak++) graf = tambahAhliWaris(graf, istri[urutan]!, 'ANAK_LK'); });
+    const letak = tataLetak(graf);
+    const kotak = ukurKotak(letak.baris);
+    const { ruas } = susunGaris(id => kotak.get(id) ?? null, letak);
+    expect(adaBatangBerimpit(ruas)).toBe(false);
+  });
+});

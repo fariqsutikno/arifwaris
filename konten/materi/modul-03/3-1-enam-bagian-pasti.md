@@ -69,7 +69,7 @@ Perhatikan pula bahwa 1/8 hanya dimiliki satu ahli waris, yaitu istri. Cucu pere
 Bagian 1/2 dan 2/3 milik saudari kandung dan saudari sebapak juga bergantung pada beberapa syarat. Keduanya baru berlaku bila tidak ada anak atau cucu, tidak ada ayah atau kakek, dan tidak ada saudara laki-laki sederajat. Saudari sebapak menuntut satu syarat tambahan, yaitu tidak ada saudara atau saudari kandung. Keadaan-keadaan itu diuraikan pada [[>3-3-anak-cucu-saudari]] dan [[>3-4-saudara-saudari]].
 
 ```dasar
-Keenam bagian pasti ini ditetapkan dalam Al-Qur'an, yaitu surah An-Nisa' ayat 11, 12, dan 176. Rincian pemiliknya disebutkan an-Nawawi dalam Raudhah ath-Thalibin, kitab fara'idh: bagian yang ditentukan dalam kitab Allah ada enam, yaitu setengah, seperempat, seperdelapan, dua pertiga, sepertiga, dan seperenam.
+Keenam bagian pasti ini ditetapkan dalam Al-Qur'an, yaitu surah An-Nisa' ayat 11, 12, dan 176. Rincian pemiliknya disebutkan an-Nawawi dalam Raudhah ath-Thalibin, kitab fara'idh. Bagian yang ditentukan dalam kitab Allah ada enam: setengah, seperempat, seperdelapan, dua pertiga, sepertiga, dan seperenam.
 rujukan: R04-1
 ```
 
@@ -82,9 +82,9 @@ Di luar keenam bagian itu ada 1/3 sisa, yaitu sepertiga dari harta yang tersisa 
 
 Bagian pasangan bergantung pada satu hal saja, yaitu ada atau tidaknya keturunan almarhum. Keturunan yang dihitung di sini punya nama sendiri.
 
-[[faru-warits|far'u warits]] adalah keturunan yang berhak mewarisi, yaitu anak laki-laki, anak perempuan, cucu laki-laki dari anak laki-laki sampai ke bawah, dan cucu perempuan dari anak laki-laki sampai ke bawah. Yang menentukan bukan sekadar ada cucu, melainkan lewat siapa cucu itu terhubung.
+[[faru-warits|far'u warits]] adalah keturunan yang berhak mewarisi. Mereka adalah anak laki-laki, anak perempuan, cucu laki-laki dari anak laki-laki sampai ke bawah, dan cucu perempuan dari anak laki-laki sampai ke bawah. Yang menentukan bukan sekadar ada cucu, melainkan lewat siapa cucu itu terhubung.
 
-Di situlah letak perbedaannya. Anak dari anak perempuan **tidak** termasuk far'u warits. Cucu yang terhubung melalui anak perempuan bukan ahli waris dalam daftar 25, melainkan [[dzawil-arham|dzawil arham]], yaitu kerabat yang tidak punya bagian pasti dan tidak mengambil sisa ([[>12-1-dzawil-arham]]). Alasannya berhubungan dengan jalur nasab: keturunan yang bernasab melalui perempuan tidak mewarisi dengan bagian pasti maupun sisa, kecuali saudara seibu.
+Di situlah letak perbedaannya. Anak dari anak perempuan **tidak** termasuk far'u warits. Cucu yang terhubung melalui anak perempuan bukan ahli waris dalam daftar 25, melainkan [[dzawil-arham|dzawil arham]]. Artinya kerabat yang tidak punya bagian pasti dan tidak mengambil sisa ([[>12-1-dzawil-arham]]). Alasannya berhubungan dengan jalur nasab: keturunan yang bernasab melalui perempuan tidak mewarisi dengan bagian pasti maupun sisa, kecuali saudara seibu.
 
 Akibatnya sederhana, tetapi sering salah dipakai. Jika almarhum hanya meninggalkan cucu dari anak perempuannya, bagian istri tetap 1/4 dan bagian suami tetap 1/2, sebab dzawil arham bukan far'u warits. Sebaliknya, cucu laki-laki dari anak laki-laki sudah cukup untuk menurunkan bagian pasangan.
 
@@ -96,7 +96,7 @@ Far'u warits | keturunan yang berhak mewarisi
     Kedudukannya | dzawil arham
 ```
 
-Coba sendiri. Mulai dari istri dan seorang kakak laki-laki, lalu tambahkan keturunan satu per satu dan perhatikan bagian istri:
+Coba sendiri. Mulai dari istri dan seorang saudara laki-laki, lalu tambahkan keturunan satu per satu dan perhatikan bagian istri:
 
 ```simulasi
 judul: Coba sendiri: keturunan mana yang menurunkan bagian istri?
@@ -224,7 +224,7 @@ Ada pula bagian yang dimiliki bersama, bukan per orang: 1/8 untuk para istri, 1/
 
 ### Kaidah keempat: jumlah perempuan mengubah bentuk bagian
 
-Jumlah ahli waris perempuan juga mengubah bentuk bagiannya. Anak perempuan, cucu perempuan, saudari kandung, dan saudari sebapak tidak mewarisi 1/2 bersama perempuan lain yang sederajat; begitu jumlahnya dua atau lebih, bagian mereka berubah menjadi 2/3. Sementara itu, saudara seibu mendapat 1/6 ketika tunggal dan 1/3 ketika dua atau lebih. Kaidah ini tidak mengubah bagian para istri.
+Jumlah ahli waris perempuan juga mengubah bentuk bagiannya. Anak perempuan, cucu perempuan, saudari kandung, dan saudari sebapak tidak mewarisi 1/2 bersama perempuan lain yang sederajat. Begitu jumlahnya dua atau lebih, bagian mereka berubah menjadi 2/3. Sementara itu, saudara seibu mendapat 1/6 ketika tunggal dan 1/3 ketika dua atau lebih. Kaidah ini tidak mengubah bagian para istri.
 
 Tabel [[#2|enam bagian pasti]] hanya mendaftar bagian yang mungkin diterima; keempat kaidah di atas yang memilih mana yang dipakai saat dua ahli waris bertemu. Kerja kaidah pertama dan kaidah kedua akan terlihat jelas ketika membahas anak perempuan dan cucu ([[>3-3-anak-cucu-saudari]]) serta saudari kandung dan saudari sebapak ([[>3-4-saudara-saudari]]).
 
@@ -264,7 +264,7 @@ Beberapa kekeliruan berikut muncul ketika bagian pasangan ditentukan dari ingata
 - **Menurunkan bagian pasangan karena cucu dari anak perempuan.** Dzawil arham bukan far'u warits, sehingga bagian istri tetap 1/4 dan bagian suami tetap 1/2 ([[#3]]).
 - **Mengira hanya anak laki-laki yang menurunkan bagian.** Anak perempuan juga far'u warits. Kehadirannya sudah cukup untuk menurunkan suami ke 1/4 dan istri ke 1/8 ([[#3]]).
 - **Mengalikan bagian istri dengan jumlah istri.** Dua istri tidak mendapat bagian dua kali lipat. Bagian 1/4 atau 1/8 itu milik satu kelompok, lalu dibagi rata ([[#5a]]).
-- **Tertukar antara bagian suami dan bagian istri.** Pada keadaan yang sama, bagian suami dua kali bagian istri: 1/2 berbanding 1/4, dan 1/4 berbanding 1/8 ([[#4]] dan [[#5]]).
+- **Tertukar antara bagian suami dan bagian istri.** Pada keadaan yang sama, bagian suami dua kali bagian istri. Perbandingannya 1/2 berbanding 1/4, dan 1/4 berbanding 1/8 ([[#4]] dan [[#5]]).
 - **Mengira bagian pasti selalu utuh.** Bagian pasti dapat berkurang bila jumlah seluruh bagian melebihi harta, sedangkan cara mewarisinya tidak berubah ([[>6-2-aul]]).
 
 ## Cek pemahaman
@@ -284,8 +284,8 @@ rujukan: R04-2
 kode: K-3.1-2
 tingkat: dasar
 tanya: Seorang laki-laki wafat dan meninggalkan tiga istri, tanpa anak dan tanpa cucu. Berapa bagian ketiga istri bersama-sama?
-- 3/4 | Belum tepat. Bagian istri tidak dikalikan dengan jumlah istri ([[#5a]]).
 * 1/4 | Tepat. Ketiga istri berbagi 1/4 secara rata karena tidak ada far'u warits.
+- 3/4 | Belum tepat. Bagian istri tidak dikalikan dengan jumlah istri ([[#5a]]).
 - 1/8 | Belum tepat. 1/8 adalah bagian istri ketika almarhum meninggalkan far'u warits ([[#5]]).
 pembahasan: Bagian 1/4 atau 1/8 adalah bagian satu kelompok istri. Jumlah istri tidak menambah bagian kelompok itu, hanya memperkecil bagian setiap orang.
 rujukan: R04-3
@@ -295,10 +295,10 @@ rujukan: R04-3
 kode: K-3.1-3
 tingkat: menengah
 tanya: Seorang perempuan wafat dan meninggalkan suami, seorang anak perempuan, dan ayah. Berapa bagian suami?
-- 1/2 | Belum tepat. Anak perempuan termasuk far'u warits, sehingga bagian suami turun ([[#3]]).
 * 1/4 | Tepat. Suami mendapat 1/4 karena almarhumah meninggalkan far'u warits.
-- 1/8 | Belum tepat. 1/8 adalah bagian istri, bukan bagian suami ([[#4]]).
 - Tidak mendapat bagian karena ada ayah | Belum tepat. Suami tidak pernah gugur, dan ayah tidak menghalanginya ([[#4]]).
+- 1/8 | Belum tepat. 1/8 adalah bagian istri, bukan bagian suami ([[#4]]).
+- 1/2 | Belum tepat. Anak perempuan termasuk far'u warits, sehingga bagian suami turun ([[#3]]).
 pembahasan: Kehadiran anak, baik laki-laki maupun perempuan, sudah cukup untuk menurunkan bagian suami dari 1/2 menjadi 1/4.
 rujukan: R04-2, R04-11
 ```
@@ -307,10 +307,11 @@ rujukan: R04-2, R04-11
 kode: K-3.1-4
 tingkat: sulit
 tanya: Pak Darman wafat meninggalkan dua istri. Istri pertama punya seorang anak dari Pak Darman, sedangkan istri kedua tidak punya anak. Kerabat berkata, "Istri kedua dapat 1/4 karena ia tidak punya anak, istri pertama 1/8." Bagaimana kamu menilainya?
-- Benar, karena bagian dihitung per istri sesuai anaknya | Belum tepat. Yang dilihat keturunan suami, bukan keturunan tiap istri ([[#3]]).
+- Keliru: istri pertama 1/8, istri kedua tidak mendapat apa pun karena tidak punya anak | Belum tepat. Istri tanpa anak tetap ahli waris; para istri berbagi rata 1/8.
 * Keliru: keduanya berbagi 1/8, karena Pak Darman meninggalkan anak | Tepat. Far'u warits suami, dari istri mana pun, menurunkan bagian semua istri, dan bagian itu dibagi rata.
 - Keliru: keduanya masing-masing 1/8 | Belum tepat. Bagian istri milik satu kelompok, lalu dibagi rata ([[#5a]]).
-pembahasan: Dua hal sekaligus: far'u warits yang menurunkan bagian istri adalah keturunan suami dari istri mana pun, dan 1/8 itu dibagi rata di antara para istri.
+- Benar, karena bagian dihitung per istri sesuai anaknya | Belum tepat. Yang dilihat keturunan suami, bukan keturunan tiap istri ([[#3]]).
+pembahasan: Dua hal sekaligus: far'u warits yang menurunkan bagian istri adalah keturunan suami dari istri mana pun. Selain itu, 1/8 itu dibagi rata di antara para istri.
 rujukan: R04-2, R04-3
 ```
 
@@ -318,7 +319,7 @@ rujukan: R04-2, R04-3
 
 Bagian pasti adalah bagian yang besarnya ditentukan syariat, dan jumlahnya hanya enam: 1/2, 1/4, 1/8, 2/3, 1/3, dan 1/6. Bagian suami dan istri hanya berubah karena satu sebab, yaitu ada atau tidaknya far'u warits.
 
-- Far'u warits adalah keturunan yang berhak mewarisi, yaitu anak laki-laki, anak perempuan, serta cucu laki-laki dan cucu perempuan dari anak laki-laki sampai ke bawah. Anak dari anak perempuan tidak termasuk, karena bernasab melalui perempuan, sehingga kedudukannya adalah dzawil arham.
+- Far'u warits adalah keturunan yang berhak mewarisi. Mereka adalah anak laki-laki, anak perempuan, serta cucu laki-laki dan cucu perempuan dari anak laki-laki sampai ke bawah. Anak dari anak perempuan tidak termasuk, karena bernasab melalui perempuan, sehingga kedudukannya adalah dzawil arham.
 - Suami mendapat 1/2 bila tidak ada far'u warits, dan 1/4 bila ada.
 - Istri mendapat 1/4 bila tidak ada far'u warits, dan 1/8 bila ada. Beberapa istri berbagi bagian itu secara rata.
 - Empat kaidah umum furudh dipakai ketika dua ahli waris bertemu, dan rinciannya menyusul pada pelajaran tentang anak, cucu, dan saudari.

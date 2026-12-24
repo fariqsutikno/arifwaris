@@ -64,6 +64,15 @@ export function sisipanBerubah(asal: string, suntingan: string): { hilang: strin
   return { hilang: nama([...dulu].filter(k => !ada.has(k))), baru: nama([...ada].filter(k => !dulu.has(k))) };
 }
 
+/** Untuk kolom suntingan: `{pecahan}` tampil sebagai «pecahan bagian», kunci mentah tak pernah terlihat penulis. */
+export const tampilkanSisipan = (teks: string): string => teks.replace(POLA_SISIPAN, (_, kunci: string) => `«${namaSisipan(kunci)}»`);
+
+/** Kebalikan tampilkanSisipan; hanya «nama» milik sisipan templat asal yang dikembalikan, sisanya tetap teks biasa. */
+export function simpanSisipan(teks: string, asal: string): string {
+  const peta = new Map(sisipanDari(asal).map(kunci => [namaSisipan(kunci), kunci]));
+  return teks.replace(/«([^»]+)»/g, (utuh, nama: string) => (peta.has(nama) ? `{${peta.get(nama)}}` : utuh));
+}
+
 export const contohSisipan = (kunci: string): string | undefined =>
   SISIPAN_ISTILAH.has(kunci) ? kataBiasa(kunci) : CONTOH_SISIPAN[kunci];
 

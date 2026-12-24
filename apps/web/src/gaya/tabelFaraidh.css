@@ -1,0 +1,60 @@
+/* Tabel faraidh ala kitab, penanda L/P, dan batang bagian (acuan: docs/design/mockup-tabel-faraidh.html, T338). */
+
+.penanda-kelamin{flex:none;display:grid;place-items:center;width:22px;height:22px;border-radius:50%;color:var(--putih);font:700 12px/1 var(--font-sans);text-decoration:none}
+.penanda-kelamin.laki{background:var(--penanda-laki)}
+.penanda-kelamin.perempuan{background:var(--penanda-perempuan)}
+.faraidh .mahjub .penanda-kelamin,.baris-bagian.redup .penanda-kelamin{background:var(--penanda-gugur)}
+.penanda-kelamin.kosong{background:none!important}
+
+/* Wadah jadi acuan lebar: tabel di panel separuh layar laptop mengikuti aturan yang sama dengan di HP. */
+.wadah-tabel{container-type:inline-size;padding:0;overflow-x:auto}
+.wadah-tabel .pilih-tampilan-tabel{margin:0 0 12px}
+.pilih-tampilan-tabel button{min-height:44px}
+/* Pilihan dan keterangan ikut diam saat tabelnya digeser ke samping. */
+.wadah-tabel>:is(.pilih-tampilan-tabel,.kotak-kolom){position:sticky;inset-inline-start:0;max-width:100cqw;box-sizing:border-box}
+.wadah-tabel>.pilih-tampilan-tabel{width:fit-content}
+
+table.faraidh{width:100%;border-collapse:separate;border-spacing:0;border:1px solid var(--tabel-garis);border-radius:var(--radius-kartu);overflow:clip;background:var(--surface-raised);font:400 16px/1.4 var(--font-sans);font-variant-numeric:tabular-nums}
+.faraidh th,.faraidh td{padding:12px 14px;border-inline-start:1px solid var(--tabel-garis);border-top:1px solid var(--tabel-garis);text-align:center;vertical-align:middle;font-weight:400}
+.faraidh thead tr:first-child>*{border-top:0}
+.faraidh :is(th,td).kiri{border-inline-start:0;text-align:start}
+.faraidh thead th{background:var(--tabel-kepala);border-color:var(--tabel-kepala-garis);color:var(--putih);font:600 14px/1.3 var(--font-sans);vertical-align:bottom}
+.faraidh thead th small{display:block;margin-top:2px;font:600 20px/1.2 var(--font-display);color:inherit}
+.faraidh :is(th,td).uang{text-align:end;white-space:nowrap}
+.faraidh td.uang{font:600 17px/1.3 var(--font-display)}
+.faraidh td.angka{font-size:17px}
+.faraidh td.kiri{font-weight:600}
+.faraidh th.kolom-ketuk{cursor:pointer}
+.faraidh th.kolom-ketuk:hover{background:var(--tabel-kepala-pilih)}
+.faraidh th.kolom-ketuk.dipilih{background:var(--tabel-kepala-pilih);box-shadow:inset 0 -4px var(--aksen)}
+.faraidh td.dipilih-sel{background:var(--tabel-pilih)}
+.faraidh tbody tr:hover>td:not(.gabungan){background:var(--surface-sunken)}
+.faraidh tr.mahjub td{background:repeating-linear-gradient(135deg,var(--tabel-gugur-1) 0 8px,var(--tabel-gugur-2) 8px 10px);color:var(--ink-muted)}
+.faraidh .ket-mahjub{font-size:15px}
+.faraidh tfoot td{background:var(--mint);font-weight:700}
+.orang-sel{display:flex;align-items:center;gap:10px;font-weight:600;line-height:1.3;text-align:start}
+.orang-sel small,.bagian-sel small{display:block;font:400 14px/1.35 var(--font-sans);color:var(--ink-muted)}
+.bagian-sel{display:block;font:600 18px/1.3 var(--font-display)}
+.kotak-kolom{margin-top:10px;font-size:15px;line-height:1.5;color:var(--ink-muted)}
+.kotak-kolom:has(b){padding:12px 14px;border-radius:var(--radius-kartu);background:var(--tabel-pilih);color:var(--ink)}
+.kotak-kolom p{margin:4px 0 0}
+
+/* Ruang sempit: Lengkap melepas rupiah dan keterangan bagian (keduanya ada di Simpel dan di batang), lalu digulir bila tetap tak muat. */
+@container (max-width:560px){
+  .faraidh th,.faraidh td{padding:11px 7px}
+  .faraidh :is(th,td).kiri{padding-inline-start:12px}
+  .faraidh .orang-sel{gap:8px}
+  .faraidh td,.faraidh td.uang,.bagian-sel{font-size:16px}
+  .faraidh.lengkap:not(.diputar) .uang,.faraidh.lengkap .gabungan small{display:none}
+  .faraidh.lengkap thead th{font-size:13px}
+  .faraidh .kiri{position:sticky;inset-inline-start:0;z-index:1;min-width:124px}
+  .faraidh tbody tr:not(.mahjub,.terkait)>.kiri{background-color:var(--surface-raised)}
+}
+
+/* Batang per orang di "Siapa dapat berapa?": besar bagian sekilas, bukan pengganti tabel. */
+.batang-bagian{grid-column:2/-1;height:12px;border-radius:var(--radius-pill);background:var(--batang-latar);overflow:hidden}
+.batang-bagian>i{display:block;height:100%;border-radius:inherit;background:var(--batang)}
+.panel-tabel-hasil:has(table.simpel) .petunjuk-geser{display:none}
+/* Kepala gelap: tanda "?" dan kolom jami'ah ikut warna kepala, bukan warna badan tabel. */
+.faraidh thead .rahasia{color:inherit}
+.faraidh thead .jami{background:var(--tabel-kepala-pilih)}

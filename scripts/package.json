@@ -8,7 +8,9 @@
     "ekspor": "vite-node ekspor/main.ts",
     "pulihkan": "vite-node pulihkan/main.ts",
     "perbarui-diksi": "vite-node pulihkan/perbaruiDiksi.ts",
-    "diksi:tambah": "vite-node tambah-diksi.ts"
+    "diksi:tambah": "vite-node tambah-diksi.ts",
+    "diksi-ar:paket": "vite-node diksi-ar-paket.ts",
+    "diksi:ar-impor": "vite-node diksi-ar-impor.ts"
   },
   "dependencies": {
     "@supabase/supabase-js": "^2.117.1",

@@ -1,8 +1,12 @@
-// Dialog konfirmasi di halaman (tanpa window.confirm). Dua tombol sejajar selebar sama: Batal (fokus awal) dan
-// aksi lanjut. Esc = Batal. Untuk aksi yang sengaja dibuat berat (membuka jawaban di mode Belajar), `tahan`
+// Dialog konfirmasi di halaman (tanpa window.confirm). Aturan baku semua dialog (GAY-052..GAY-062): dua tombol sejajar
+// selebar sama, Batal sekunder (fokus awal, aksi aman) dan aksi lanjut primer, merah bila `bahaya`. Esc = Batal. Gulir
+// latar dikunci dan fokus kembali ke pemicu (ui/fokus.ts). Klik di latar hanya menutup dialog baca-saja; dialog berisian
+// atau pengambil keputusan tidak, supaya ketukan nyasar tak membuang isian. Untuk aksi yang sengaja dibuat berat (membuka jawaban di mode Belajar), `tahan`
 // mengganti tombol lanjut dengan tombol yang harus ditekan-tahan sampai penuh (mouse, sentuh, atau Spasi/Enter).
 
 import { useEffect, useId, useRef, useState, type ReactNode } from 'react';
+import { jebakTab, useKembalikanFokus } from './fokus';
+import { createPortal } from 'react-dom';
 import { Tombol } from './komponen';
 import { t } from '../terjemah';
 
@@ -18,22 +22,26 @@ interface Props {
   kataKunci?: string;
   /** Tombol lanjut nonaktif selama isian belum lengkap. */
   lanjutNonaktif?: boolean;
-  /** Aksi merusak (hapus): tombol lanjut merah di kanan, Batal berupa tautan di kiri. */
+  /** Kalimat di atas tombol selama lanjut nonaktif, supaya tombol abu-abu tidak membisu (LAB-073). */
+  alasanNonaktif?: string;
+  /** Aksi merusak (hapus, reset): tombol lanjut merah. */
   bahaya?: boolean;
   /** Salah ketik tidak menonaktifkan tombol lanjut: tombol tetap aktif dan memunculkan pesan (aturan produk: tombol tidak pernah nonaktif). */
   tanpaNonaktif?: boolean;
 }
 
-export function DialogKonfirmasi({ judul, children, labelLanjut, labelBatal = 'Batal', saatLanjut, saatBatal, tahan, kataKunci, lanjutNonaktif, bahaya, tanpaNonaktif }: Props) {
+export function DialogKonfirmasi({ judul, children, labelLanjut, labelBatal = 'Batal', saatLanjut, saatBatal, tahan, kataKunci, lanjutNonaktif, alasanNonaktif, bahaya, tanpaNonaktif }: Props) {
+  useKembalikanFokus();
   const id = useId();
   const [ketikan, setKetikan] = useState('');
   const cocok = !kataKunci || ketikan.trim() === kataKunci;
   const [salahKetik, setSalahKetik] = useState(false);
   const wadah = useRef<HTMLDivElement>(null);
   useEffect(() => { wadah.current?.querySelector<HTMLButtonElement>('[data-batal]')?.focus(); }, []);
-  return (
+  // Lewat portal ke body: dialog fixed di dalam leluhur ber-transform (kartu Kasusmu) terperangkap dan tertutup nav bawah (VIS-001).
+  return createPortal(
     <div className="konfirmasi" role="alertdialog" aria-modal="true" aria-labelledby={`${id}-judul`} aria-describedby={`${id}-isi`}
-      ref={wadah} onKeyDown={event => { if (event.key === 'Escape') saatBatal(); }}>
+      ref={wadah} onKeyDown={event => { if (event.key === 'Escape') saatBatal(); jebakTab(event); }}>
       <div className="konfirmasi-isi">
         <h2 id={`${id}-judul`}>{judul}</h2>
         <div id={`${id}-isi`} className="isi-konfirmasi">{children}</div>
@@ -44,15 +52,15 @@ export function DialogKonfirmasi({ judul, children, labelLanjut, labelBatal = 'B
             {salahKetik && <small className="isian-salah" role="alert">{t('profil.ketik_persis', { kata: kataKunci })}</small>}
           </label>
         )}
-        <div className={bahaya ? 'aksi-konfirmasi bahaya' : 'aksi-konfirmasi'}>
-          {bahaya
-            ? <button type="button" className="tautan-batal" data-batal onClick={saatBatal}>{labelBatal}</button>
-            : <Tombol data-batal onClick={saatBatal}>{labelBatal}</Tombol>}
+        {lanjutNonaktif && alasanNonaktif && <p className="kecil redup" role="status">{alasanNonaktif}</p>}
+        <div className="aksi-konfirmasi">
+          <Tombol varian="secondary" data-batal onClick={saatBatal}>{labelBatal}</Tombol>
           {tahan ? <TombolTahan label={labelLanjut} saatSelesai={saatLanjut} />
-            : <Tombol varian={bahaya ? 'danger' : 'secondary'} disabled={tanpaNonaktif ? lanjutNonaktif : !cocok || lanjutNonaktif} onClick={() => (cocok ? saatLanjut() : setSalahKetik(true))}>{labelLanjut}</Tombol>}
+            : <Tombol varian={bahaya ? 'danger' : 'primary'} disabled={tanpaNonaktif ? lanjutNonaktif : !cocok || lanjutNonaktif} onClick={() => (cocok ? saatLanjut() : setSalahKetik(true))}>{labelLanjut}</Tombol>}
         </div>
       </div>
-    </div>
+    </div>,
+    document.body,
   );
 }
 

@@ -5,7 +5,7 @@
 // galat ramah, dan saringValid saat baca.
 import type { SupabaseClient } from '@supabase/supabase-js';
 import { bacaIsi, keJson, type IsiKonten, type JenisKonten, type Peran } from '@waris/content';
-import { BATAS_AJUAN_SAYA, GALAT_TAUTAN_DIPAKAI, GalatPercobaan, type PersetujuanSaya } from '../antarmuka.js';
+import { BATAS_AJUAN_SAYA, GALAT_BATAS_TAUTAN, GALAT_TAUTAN_DIPAKAI, GalatPercobaan, type PerangkatMasuk, type PersetujuanSaya } from '../antarmuka.js';
 import type {
   HasilAi, HasilPercobaanServer, SoalHariIniServer, RepositoriAi,
   BacaBagikan, BarisPeringkat, PeranPengguna, RepositoriBagikan, RepositoriAkun, RepositoriDiksi, RepositoriEditorial, RepositoriKonten, RepositoriPengguna,
@@ -23,6 +23,9 @@ const RELASI_TERBIT = 'revisi_terbit:revisi!entri_konten_revisi_terbit_id_fkey(i
 const RELASI_TERBIT_DIKSI = 'revisi_terbit:revisi_diksi!diksi_revisi_terbit_id_fkey(id_teks, ar_teks)';
 
 const UKURAN_HALAMAN = 1000;
+// Fungsi edge yang menggantung tidak boleh menahan layar tanpa akhir (SEC-019); fungsi AI diberi waktu lebih panjang.
+const BATAS_FUNGSI_CEPAT_MS = 15_000;
+const BATAS_FUNGSI_AI_MS = 45_000;
 /** Satu halaman Riwayat (spec §8: 30 baris pertama + "Tampilkan 30 lagi"). */
 const BATAS_RIWAYAT_LATIHAN = 30;
 
@@ -178,7 +181,7 @@ export function buatRepositoriSupabase(klien: SupabaseClient) {
 
   // Satu pintu tulis untuk percobaan, kuis, dan pelajaran (edge function catat-percobaan); galat HTTP membawa kode di badan.
   const panggilCatat = async (body: Record<string, unknown>): Promise<{ data: unknown }> => {
-    const { data, error } = await klien.functions.invoke('catat-percobaan', { body });
+    const { data, error } = await klien.functions.invoke('catat-percobaan', { body, timeout: BATAS_FUNGSI_CEPAT_MS });
     if (error) {
       const respons = (error as { context?: Response }).context;
       const badan = await respons?.json?.().catch(() => null) as { galat?: string } | null | undefined;
@@ -214,9 +217,9 @@ export function buatRepositoriSupabase(klien: SupabaseClient) {
     },
     async catatKegiatan(baris) {
       // 'soal' tabel kini lewat kirimPercobaan; entri lama dan kuis tanpa pilihan tidak bisa dinilai server → dibuang.
-      if (baris.jenis === 'soal' || (baris.jenis === 'kuis' && baris.indeksPilihan === undefined)) return;
+      if (baris.jenis === 'soal' || (baris.jenis === 'kuis' && baris.kodePilihan === undefined && baris.indeksPilihan === undefined)) return;
       await panggilCatat(baris.jenis === 'kuis'
-        ? { jenis: 'kuis', id: baris.id, slug: baris.slug, indeksPilihan: baris.indeksPilihan, ...(baris.sesi ? { sesi: baris.sesi } : {}) }
+        ? { jenis: 'kuis', id: baris.id, slug: baris.slug, ...(baris.kodePilihan !== undefined ? { kodePilihan: baris.kodePilihan } : { indeksPilihan: baris.indeksPilihan }), ...(baris.sesi ? { sesi: baris.sesi } : {}) }
         : { jenis: 'pelajaran', id: baris.id, slug: baris.slug });
     },
     async kirimPercobaan(kiriman) {
@@ -249,14 +252,20 @@ export function buatRepositoriSupabase(klien: SupabaseClient) {
       return (await hasil(klien.rpc('riwayat_latihan_saya', { p_sebelum: sebelum ?? null, p_batas: batas })) as any[]).map(keBarisRiwayatLatihan);
     },
     async bacaJawabanKuis(idSesi) {
-      const baris = await hasil(klien.from('jawaban_kuis').select('soal_kode, indeks_pilihan').eq('id_sesi', idSesi).order('diterima_pada')) as any[];
-      return baris.map(isi => ({ soalKode: isi.soal_kode, indeksPilihan: isi.indeks_pilihan ?? null }));
+      const baris = await hasil(klien.from('jawaban_kuis').select('soal_kode, indeks_pilihan, kode_pilihan').eq('id_sesi', idSesi).order('diterima_pada')) as any[];
+      return baris.map(isi => ({ soalKode: isi.soal_kode, pilihan: isi.kode_pilihan ?? isi.indeks_pilihan ?? null }));
     },
     async aturPersetujuan(jenis, setuju, versi) { await hasil(klien.rpc('atur_persetujuan', { p_jenis: jenis, p_setuju: setuju, p_versi: versi })); },
     async bacaPersetujuan() { return await hasil(klien.rpc('persetujuan_saya')) as PersetujuanSaya[]; },
+    async bacaPerangkat() {
+      return (await hasil(klien.rpc('daftar_perangkat_saya')) as any[]).map((baris): PerangkatMasuk => ({
+        idSesi: baris.id_sesi, agenPengguna: baris.agen_pengguna, masukPada: baris.masuk_pada, aktifTerakhir: baris.aktif_terakhir, perangkatIni: baris.perangkat_ini }));
+    },
+    async keluarkanPerangkat(idSesi) { return (await hasil(klien.rpc('keluarkan_perangkat', { p_id_sesi: idSesi }))) as number > 0; },
+    async keluarkanPerangkatLain() { return await hasil(klien.rpc('keluarkan_perangkat_lain')) as number; },
     async unduhDataSaya() { return await hasil(klien.rpc('unduh_data_saya')); },
     async hapusAkun() {
-      const { error } = await klien.functions.invoke('hapus-akun');
+      const { error } = await klien.functions.invoke('hapus-akun', { timeout: BATAS_FUNGSI_CEPAT_MS });
       if (!error) return;
       const badan = await (error as { context?: Response }).context?.json?.().catch(() => null) as { galat?: string } | null | undefined;
       throw new Error(badan?.galat ?? 'GAGAL_MENGHAPUS');
@@ -266,7 +275,7 @@ export function buatRepositoriSupabase(klien: SupabaseClient) {
       return baris && {
         namaTampilan: baris.nama_tampilan, ikutPapanPeringkat: baris.ikut_papan_peringkat,
         tampilkanAvatar: baris.tampilkan_avatar, zonaWaktu: baris.zona_waktu,
-        pushStreak: baris.push_streak, pushPeringkat: baris.push_peringkat,
+        pushStreak: baris.push_streak, pushPeringkat: baris.push_peringkat, pushJedaSampai: baris.push_jeda_sampai,
         namaLengkap: baris.nama_lengkap, namaPengguna: baris.nama_pengguna, peran: baris.peran, institusi: baris.institusi, bio: baris.bio, publik: baris.publik,
       };
     },
@@ -283,6 +292,7 @@ export function buatRepositoriSupabase(klien: SupabaseClient) {
         ...(profil.publik === undefined ? {} : { publik: profil.publik }),
         ...(profil.pushStreak === undefined ? {} : { push_streak: profil.pushStreak }),
         ...(profil.pushPeringkat === undefined ? {} : { push_peringkat: profil.pushPeringkat }),
+        ...(profil.pushJedaSampai === undefined ? {} : { push_jeda_sampai: profil.pushJedaSampai }),
       }));
     },
     async simpanLangganan(langganan) {
@@ -326,7 +336,7 @@ export function buatRepositoriSupabase(klien: SupabaseClient) {
         peringkat: baris.peringkat, peringkatPekanLalu: baris.peringkat_pekan_lalu, jumlahPeserta: baris.jumlah_peserta,
         xp: baris.xp, xpPekanLalu: baris.xp_pekan_lalu,
         asalXp: { pelajaran: baris.xp_pelajaran, soal: baris.xp_soal, kuis: baris.xp_kuis, hariAktif: baris.xp_hari },
-        hariBelajar: baris.hari_belajar,
+        hariBelajar: baris.hari_belajar, hariPekanLalu: baris.hari_pekan_lalu,
       };
     },
   };
@@ -374,7 +384,7 @@ export function buatRepositoriSupabase(klien: SupabaseClient) {
         pemilik: await userId(), id_riwayat: idRiwayat, slug: pengaturan.slug, akses: pengaturan.akses, email: pengaturan.email,
         kasus, diubah_pada: new Date().toISOString(),
       }, { onConflict: 'pemilik,id_riwayat' });
-      if (error) throw new Error(error.code === '23505' ? GALAT_TAUTAN_DIPAKAI : error.message);
+      if (error) throw new Error(error.code === '23505' ? GALAT_TAUTAN_DIPAKAI : error.message.includes(GALAT_BATAS_TAUTAN) ? GALAT_BATAS_TAUTAN : error.message);
     },
     async perbaruiKasus(idRiwayat, kasus) {
       await hasil(klien.from('kasus_dibagikan').update({ kasus, diubah_pada: new Date().toISOString() }).eq('id_riwayat', idRiwayat));
@@ -396,7 +406,7 @@ export function buatRepositoriSupabase(klien: SupabaseClient) {
 
   const ai: RepositoriAi = {
     async bantu(permintaan) {
-      const { data, error } = await klien.functions.invoke('ai-bantu', { body: permintaan });
+      const { data, error } = await klien.functions.invoke('ai-bantu', { body: permintaan, timeout: BATAS_FUNGSI_AI_MS });
       if (error) {
         // Galat HTTP dari fungsi membawa pesan Indonesia di badan respons; selain itu (jaringan) pesan umum.
         const badan = await (error as { context?: Response }).context?.json?.().catch(() => null) as { galat?: string } | null | undefined;

@@ -37,9 +37,9 @@ it('kakak/adik langsung berupa baris − +, bisa dikurangi lagi', () => {
   render(<Uji />);
   bukaKerabatLain();
   const grup = screen.getByRole('region', { name: 'Kakak/adik almarhum' });
-  fireEvent.click(within(grup).getByRole('button', { name: 'Tambah Kakak/adik perempuan satu ayah' }));
+  fireEvent.click(within(grup).getByRole('button', { name: 'Tambah Saudari sebapak' }));
   expect(hitungIsian(grafTerakhir, 'PEWARIS').SAUDARI_SEBAPAK).toHaveLength(1);
-  fireEvent.click(within(grup).getByRole('button', { name: 'Kurangi Kakak/adik perempuan satu ayah' }));
+  fireEvent.click(within(grup).getByRole('button', { name: 'Kurangi Saudari sebapak' }));
   expect(hitungIsian(grafTerakhir, 'PEWARIS').SAUDARI_SEBAPAK ?? []).toHaveLength(0);
 });
 
@@ -70,7 +70,7 @@ it('urutan kerabat lain: kakek-nenek, cucu, kakak/adik, paman, keponakan', () =>
   render(<Uji />);
   bukaKerabatLain();
   const judul = [...document.querySelectorAll('h3')].map(h => h.textContent);
-  expect(judul).toEqual(['Keluarga inti', 'Kakek & nenek', 'Cucu', 'Kakak/adik almarhum', 'Paman & sepupu dari pihak ayah', 'Keponakan']);
+  expect(judul).toEqual(['Keluarga inti', 'Kakek dan nenek', 'Cucu', 'Kakak/adik almarhum', 'Paman dan sepupu dari pihak ayah', 'Keponakan']);
 });
 
 it('cucu dengan dua anak laki-laki: pilih dari siapa', () => {
@@ -89,7 +89,7 @@ it('dzawil arham tidak ditawarkan, tapi dijelaskan kenapa tidak ada', () => {
   render(<Uji />);
   bukaKerabatLain();
   expect(screen.queryByRole('button', { name: /Tambah .*ibunya ibu/ })).toBeNull();
-  expect(screen.getByText(/Kok kakek dari ibu/)).toBeTruthy();
+  expect(screen.getByText(/Mengapa kakek dari ibu/)).toBeTruthy();
 });
 
 it('cucu bisa dari anak laki-laki lain yang sudah wafat', () => {

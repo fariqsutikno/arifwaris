@@ -7,6 +7,7 @@ import type { Peran } from '@waris/content';
 import { KonteksRepo } from '../repo';
 import { AntreanReview } from '../layar/AntreanReview';
 import { DAFTAR_FAQ_UJI } from './contoh';
+import { jawabDialog } from './dialog';
 
 async function siapkan() {
   const m = buatMemori({ refs: ['R09-7'], sesi: { userId: 'u-p', email: 'p@x.id' }, peran: { 'u-p': 'penulis', 'u-r': 'reviewer' } });
@@ -45,16 +46,26 @@ test('antrean menampilkan butir konten & diksi dengan perbandingan per bidang', 
   expect(within(diksi).getByText('Bahasa Indonesia')).toBeTruthy();
 });
 
+test('revisi yatim (entri tak ditemukan) dilewati dengan peringatan; butir lain tetap tampil (ADM-006)', async () => {
+  const { m } = await siapkan();
+  m.konten.daftarEntri = async () => [];
+  tampilkan(m);
+  await butir(/^Kalkulator Waris/);
+  expect((await screen.findByRole('status')).textContent).toMatch(/1 revisi tidak ditampilkan/);
+  expect(screen.queryByRole('alert')).toBeNull();
+});
+
 test('Setujui butir konten → hilang dari antrean dan terbit', async () => {
   const { m } = await siapkan();
   tampilkan(m);
   fireEvent.click(within(await butir(/^Apa itu tirkah/)).getByRole('button', { name: 'Setujui' }));
+  await jawabDialog('Setujui');
   await waitFor(() => expect(screen.queryByRole('article', { name: /^Apa itu tirkah/ })).toBeNull());
   const terbit = await m.konten.bacaTerbit({ jenis: 'faq' });
   expect(terbit.map(t => t.slug)).toEqual(['apa-itu-tirkah']);
 });
 
-test('Kembalikan: kolom catatan baru muncul setelah diklik (terfokus), kirim tanpa catatan nonaktif, Batal kembali', async () => {
+test('Kembalikan: kolom catatan baru muncul setelah diklik (terfokus), kirim tanpa catatan ditolak dengan pesan, Batal kembali', async () => {
   const { m } = await siapkan();
   tampilkan(m);
   const diksi = await butir(/^Kalkulator Waris/);
@@ -66,9 +77,11 @@ test('Kembalikan: kolom catatan baru muncul setelah diklik (terfokus), kirim tan
   expect(within(diksi).getByRole('button', { name: 'Setujui' })).toBeTruthy();
   fireEvent.click(within(diksi).getByRole('button', { name: 'Kembalikan' }));
   const tombol = within(diksi).getByRole('button', { name: 'Kirim pengembalian' }) as HTMLButtonElement;
-  expect(tombol.disabled).toBe(true);
+  expect(tombol.disabled).toBe(false); // ADM-018: tidak abu-abu; kosong dijawab pesan di tempat
+  fireEvent.click(tombol);
+  expect(within(diksi).getByRole('alert').textContent).toMatch(/Catatan wajib diisi/);
+  expect(await m.diksi.daftarRevisi('beranda.judul')).toHaveLength(1);
   fireEvent.change(within(diksi).getByLabelText('Apa yang perlu diperbaiki?'), { target: { value: 'ejaan' } });
-  expect(tombol.disabled).toBe(false);
   fireEvent.click(tombol);
   await waitFor(async () => expect((await m.diksi.daftarRevisi('beranda.judul'))[0]!.status).toBe('dikembalikan'));
 });
@@ -102,6 +115,7 @@ test('galat repo tampil di butir itu', async () => {
   tampilkan(m);
   const konten = await butir(/^Apa itu tirkah/);
   fireEvent.click(within(konten).getByRole('button', { name: 'Setujui' }));
+  await jawabDialog('Setujui');
   expect((await within(konten).findByRole('alert')).textContent).toMatch(/Ditolak RLS/);
 });
 
@@ -119,6 +133,7 @@ test('pengajuan ke Sampah: berlabel & diterangkan, tanpa perbandingan & pratinja
   expect(hapus.querySelector('dd')).toBeNull();
   expect(within(hapus).queryByRole('button', { name: 'Pratinjau' })).toBeNull();
   fireEvent.click(within(hapus).getByRole('button', { name: 'Setujui' }));
+  await jawabDialog('Setujui');
   await waitFor(() => expect(screen.queryByRole('article', { name: /^Apa itu tirkah/ })).toBeNull());
   expect(await m.konten.bacaTerbit({ jenis: 'faq' })).toEqual([]);
 });

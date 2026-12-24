@@ -61,9 +61,9 @@ export type SebutanOrang = (id: IdOrang, idMayit: IdOrang) => string | undefined
 /** "Siti (bibi dari ibu, khalah)": sebutan yang sudah berkurung tidak dibungkus kurung lagi. */
 export const namaBersebutan = (nama: string, sebutan: string): string => `${nama} (${sebutan.replace(/ \(([^)]*)\)/, ', $1')})`;
 
-/** "pertama", "kedua", … lalu "ke-11". */
-export function urutanKe(penyusun: Penyusun, indeks: number): string {
-  return indeks < JUMLAH_URUTAN_BERNAMA
+/** "pertama", "kedua", … lalu "ke-11"; kelompok lebih dari sepuluh orang memakai "ke-N" sejak yang pertama supaya satu gaya (HSL-128). */
+export function urutanKe(penyusun: Penyusun, indeks: number, jumlah = 0): string {
+  return indeks < JUMLAH_URUTAN_BERNAMA && jumlah <= JUMLAH_URUTAN_BERNAMA
     ? teksKamus(penyusun, `narasi.umum.urutan_ke.${indeks + 1}`)
     : teksKamus(penyusun, 'narasi.umum.urutan_ke.lain', { nomor: String(indeks + 1) });
 }
@@ -102,7 +102,7 @@ export function buatSebutan(hasil: HasilOk, graf: GrafKeluarga, penyusun: Penyus
     const label = labelDari(id);
     if (nama) return sudahDisebut.has(id) ? nama : namaBersebutan(nama, label);
     const sePeran = peranSama.get(label) ?? [id];
-    return sePeran.length === 1 ? label : `${label} ${urutanKe(penyusun, sePeran.indexOf(id))}`;
+    return sePeran.length === 1 ? label : `${label} ${urutanKe(penyusun, sePeran.indexOf(id), sePeran.length)}`;
   };
 
   const sebut = (ids: IdOrang[]): Potongan => {

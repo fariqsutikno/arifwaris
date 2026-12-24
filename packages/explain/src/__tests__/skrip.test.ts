@@ -19,19 +19,51 @@ function langkahDari(fixture: typeof case01, idTahap: string): Langkah[] {
 const jenisDari = (daftar: Langkah[]) => daftar.map(satu => satu.jenis);
 const teksNarasi = (satu: Langkah) => keTeksBiasa(satu.narasi);
 
+describe('skrip harta: potongan melebihi harta (LAB-052, LAB-053)', () => {
+  const dengan = (tirkah: { kotor: bigint; tajhiz: bigint; hutang: bigint; wasiat: bigint }) => ({ ...caseNominal, input: { ...caseNominal.input, tirkah } });
+  const JUTA = 1_000_000n;
+
+  it('LAB-052: pengurangan memakai nilai terbayar, tanpa sisa negatif, lalu kalimat harta habis', () => {
+    const teks = langkahDari(dengan({ kotor: 100n * JUTA, tajhiz: 60n * JUTA, hutang: 50n * JUTA, wasiat: 0n }), 'harta').map(teksNarasi).join('\n');
+    expect(teks).not.toContain('−');
+    expect(teks).toContain('Harta Rp 40.000.000 dikurangi utang Rp 40.000.000, tersisa Rp 0.');
+    expect(teks).toContain('Harta habis untuk biaya jenazah dan utang, jadi tidak ada wasiat dan pembagian waris.');
+  });
+
+  it('LAB-053: wasiat di atas sisa disebut tak terpenuhi', () => {
+    const teks = langkahDari(dengan({ kotor: 100n * JUTA, tajhiz: 0n, hutang: 0n, wasiat: 200n * JUTA }), 'harta').map(teksNarasi).join('\n');
+    expect(teks).toContain('Bagian wasiat di atas Rp 100.000.000 tidak bisa dipenuhi dari tirkah.');
+  });
+});
+
+describe('skrip hasil: keluarga besar (HSL-113)', () => {
+  it('orang bersaham sama (≥5) disebut sekali dengan "masing-masing"; di bawah itu tetap satu per satu', () => {
+    const anak = (jumlah: number) => {
+      const daftar = Array.from({ length: jumlah }, (_, urut) => orangBab16(`S${urut}`, 'L', { idAyah: 'D' }));
+      const graf = { idPewaris: 'D', orang: { D: orangBab16('D', 'L', { statusHidup: 'wafat' }), ...Object.fromEntries(daftar.map(orang => [orang.id, orang])) }, pernikahan: [] };
+      const hasil = hitung(inputBab16(graf));
+      if (hasil.status !== 'OK') throw new Error('kasus tidak OK');
+      return susunLinimasa(hasil, graf, { kamus: kamusSnapshot });
+    };
+    const ringkas = (jumlah: number) => anak(jumlah).tahap.find(tahap => tahap.id === 'hasil')!.langkah.at(-1)!;
+    expect(teksNarasi(ringkas(6))).toMatch(/masing-masing 1\/6/);
+    expect(teksNarasi(ringkas(3))).not.toMatch(/masing-masing/);
+  });
+});
+
 describe('skrip belajar kasus biasa', () => {
   it('C16-01: tiap tahap berpola pertanyaan, dasar, keluarga, logika, hitungan, jembatan', () => {
     expect(jenisDari(langkahDari(case01, 'ahliWaris'))).toEqual(['peta', 'tanya', 'keluarga', 'jembatan']);
     expect(jenisDari(langkahDari(case01, 'bagian'))).toEqual(['dasar', 'dasar', 'keluarga', 'keluarga', 'jembatan']);
     expect(jenisDari(langkahDari(case01, 'ashl'))).toEqual(['logika', 'hitung', 'hitung', 'hitung']);
     expect(jenisDari(langkahDari(case01, 'penyesuaian'))).toEqual(['tanya', 'hitung']);
-    expect(jenisDari(langkahDari(case01, 'tashih'))).toEqual(['tanya', 'keluarga', 'keluarga', 'logika', 'logika', 'logika', 'hitung', 'hitung', 'jembatan']);
+    expect(jenisDari(langkahDari(case01, 'tashih'))).toEqual(['tanya', 'keluarga', 'keluarga', 'logika', 'logika', 'logika', 'logika', 'hitung', 'hitung', 'jembatan']);
     expect(jenisDari(langkahDari(case01, 'hasil'))).toEqual(['hitung', 'hitung', 'hitung', 'ringkas']);
   });
 
-  it('C16-01: baris hitung berlabel: asal masalah, jumlah, tashih, cek', () => {
+  it('C16-01: baris hitung berlabel: ashl, jumlah, tashih, cek', () => {
     const hitungan = (idTahap: string) => langkahDari(case01, idTahap).flatMap(satu => (satu.hitungan ? [[satu.hitungan.label, satu.hitungan.isi].map(daftar => daftar.map(potongan => potongan.teks).join(''))] : []));
-    expect(hitungan('ashl')).toEqual([['Istri', '8 × 1/8 = 8 ÷ 8 = 1'], ['Anak laki-laki dan anak perempuan', '8 − 1 = 7'], ['Asal masalah', '8']]);
+    expect(hitungan('ashl')).toEqual([['Istri', '8 × 1/8 = 8 ÷ 8 = 1'], ['Anak laki-laki dan anak perempuan', '8 − 1 = 7'], ['Ashl', '8']]);
     expect(hitungan('tashih')).toContainEqual(['Tashih', '8 × 3 = 24']);
     expect(hitungan('tashih')).toContainEqual(['Cek', '3 + 14 + 7 = 24']);
     expect(hitungan('ahliWaris')).toEqual([['Mewarisi', 'istri, anak laki-laki, dan anak perempuan']]);
@@ -52,7 +84,7 @@ describe('skrip belajar kasus biasa', () => {
   it('C16-01: angka tashih sama dengan tabel (21 potong, 14 dan 7, jumlah 24)', () => {
     const teks = langkahDari(case01, 'tashih').map(teksNarasi).join(' ');
     expect(teks).toContain('8 × 3 = 24 potong');
-    expect(teks).toContain('anak laki-laki 14 potong dan anak perempuan 7 potong');
+    expect(teks).toContain('anak laki-laki: 14 potong dan anak perempuan: 7 potong');
     expect(teks).toContain('Jumlahnya 24');
   });
 
@@ -60,12 +92,20 @@ describe('skrip belajar kasus biasa', () => {
     expect(teksNarasi(langkahDari(case05, 'bagian').at(-1)!)).toContain('belum bisa dijumlahkan');
     expect(jenisDari(langkahDari(case05, 'penyesuaian'))).toEqual(['tanya', 'hitung', 'tanya', 'logika', 'logika', 'logika', 'hitung', 'hitung', 'hitung']);
     expect(langkahDari(case05, 'penyesuaian').map(teksNarasi).join(' ')).toContain('7 kotak');
-    expect(jenisDari(langkahDari(case05, 'tashih'))).toEqual(['tanya', 'hitung', 'hitung', 'jembatan']);
+    expect(jenisDari(langkahDari(case05, 'tashih'))).toEqual(['hitung', 'jembatan']); // HSL-119: satu kelompok pas = satu langkah
   });
 
   it('C16-09 (radd tanpa pasangan): sisa ditanyakan, dasar radd, lalu dipotong ulang', () => {
-    expect(jenisDari(langkahDari(case09, 'penyesuaian'))).toEqual(['tanya', 'hitung', 'tanya', 'dasar', 'keluarga', 'logika', 'hitung', 'hitung', 'hitung']);
+    expect(jenisDari(langkahDari(case09, 'penyesuaian'))).toEqual(['tanya', 'hitung', 'tanya', 'dasar', 'dasar', 'keluarga', 'logika', 'hitung', 'hitung', 'hitung']);
     expect(teksNarasi(langkahDari(case09, 'penyesuaian').at(-1)!)).toContain('dari 4 kotak');
+    // T198a: [SYF] menyebut alasan radd (baitul mal tidak berjalan sesuai syariat) [R09-8].
+    expect(teksNarasi(langkahDari(case09, 'penyesuaian')[4]!)).toContain('baitul mal');
+  });
+
+  it("papan 'tanpa mu'ashshib' menyebut kata tanpa, bukan istilah telanjang yang tampak seperti ada mu'ashshib (HSL-103)", () => {
+    const papan = langkahDari(case09, 'bagian').map(satu => keTeksBiasa(satu.papan));
+    expect(papan.some(teks => teks.includes("tanpa mu'ashshib"))).toBe(true);
+    expect(papan.some(teks => /· mu'ashshib/.test(teks))).toBe(false);
   });
 
   it('C16-10 (radd dengan pasangan): pasangan dikunci, sisa dibagi, hasil 16 potong', () => {
@@ -79,9 +119,9 @@ describe('skrip belajar kasus biasa', () => {
     const harta = langkahDari(caseNominal, 'harta');
     expect(jenisDari(harta)).toEqual(['peta', 'tanya', 'dasar', 'hitung', 'hitung', 'keluarga', 'hitung', 'hitung', 'jembatan']);
     const teks = harta.map(teksNarasi).join(' ');
-    expect(teks).toContain('Harta Rp150.000.000 dikurangi biaya jenazah Rp5.000.000, tersisa Rp145.000.000');
+    expect(teks).toContain('Harta Rp 150.000.000 dikurangi biaya jenazah Rp 5.000.000, tersisa Rp 145.000.000');
     expect(teks).toContain('melebihi batas 1/3');
-    expect(teks).toContain('Jadi yang dibagi kepada ahli waris: Rp80.000.000');
+    expect(teks).toContain('Jadi yang dibagi kepada ahli waris: Rp 80.000.000');
   });
 
   it('C16-23 (tashih dua kelompok): pengali bersama dicari, tiap kelompok dibagi', () => {
@@ -104,6 +144,7 @@ describe('skrip belajar kasus biasa', () => {
     expect(teks).toContain('punya dua saudara atau lebih');
     expect(teks).toContain('Ini disebut al-Musyarrakah');
     expect(teks).toContain('sama rata per orang');
+    expect(teks).toContain('tanpa aturan ini saudara kandung tidak mendapat apa-apa'); // HSL-104
   });
 
   it('C16-12 (akdariyyah): dasar kasus khusus, kakek 1/6, saudari 1/2, gabungan dibagi 2 : 1', () => {
@@ -113,6 +154,7 @@ describe('skrip belajar kasus biasa', () => {
     expect(teks).toContain('Kakek diberi 1/6.');
     expect(teks).toContain('1/6 + 1/2 = 2/3');
     expect(teks).toContain('dua kali bagian saudari');
+    expect(teks).toContain('tetapi ia juga tidak boleh gugur'); // HSL-104
     expect(bagian.every(satu => satu.jenis)).toBe(true);
   });
 
@@ -148,7 +190,7 @@ describe('skrip belajar kasus biasa', () => {
     }
   });
 
-  it('khilaf madzhab: kalimat "Menurut madzhab …" masuk tahap siapa mewarisi, semua kasus overlay tidak melempar', () => {
+  it('khilaf mazhab: kalimat "Menurut mazhab …" masuk tahap siapa mewarisi, semua kasus overlay tidak melempar', () => {
     let jumlahKhilaf = 0;
     for (const kasus of KASUS_MADZHAB) {
       for (const ruleset of Object.keys(kasus.harapan) as Ruleset[]) {
@@ -159,10 +201,20 @@ describe('skrip belajar kasus biasa', () => {
         if (!hasil.jejak.some(satu => satu.jenis === 'KHILAF_MADZHAB')) continue;
         jumlahKhilaf++;
         const teks = linimasa.tahap.find(tahap => tahap.id === 'ahliWaris')!.langkah.map(teksNarasi).join(' ');
-        expect(teks, `${kasus.id} ${ruleset}`).toContain('Menurut madzhab');
+        expect(teks, `${kasus.id} ${ruleset}`).toContain('Menurut mazhab');
       }
     }
     expect(jumlahKhilaf).toBeGreaterThan(0);
+  });
+
+  it('T032: musyarrakah [HNB] menambah kalimat pembanding K07-1 dan mencatat saudara kandung tanpa bagian', () => {
+    const kasus = KASUS_MADZHAB.find(satu => satu.id === 'MZ8')!;
+    const masukan = { ...inputBab16(kasus.graf), ruleset: 'hanbali' as const };
+    const hasil = hitung(masukan);
+    if (hasil.status !== 'OK') throw new Error('kasus tidak OK');
+    const teks = susunLinimasa(hasil, masukan.graf, { kamus: kamusSnapshot }).tahap.find(tahap => tahap.id === 'ahliWaris')!.langkah.map(teksNarasi).join(' ');
+    expect(teks).toContain("Menurut mazhab Syafi'i dan Maliki, saudara kandung digabung dengan saudara seibu dalam sepertiga (musyarrakah).");
+    expect(teks).toContain('tidak terhalang, tetapi tidak mendapat bagian karena harta habis dibagi kepada ashabul furudh.');
   });
 
   it('hanya suami yang mewarisi: sisa keluar dijelaskan, bukan di-radd', () => {
@@ -222,12 +274,12 @@ describe('skrip belajar kasus biasa', () => {
     const teks = ashl.map(teksNarasi).join(' ');
     expect(teks).toContain('laki-laki 2, perempuan 1');
     expect(teks).toContain('Totalnya 5 jatah');
-    expect(teks).toContain('Angka 5 ini disebut asal masalah');
+    expect(teks).toContain('Angka 5 ini disebut ashl (asal masalah)');
   });
 
   it('kasus bernominal: ada langkah rupiah per orang dan pembukanya menyebut rupiah', () => {
     const hasil = langkahDari(caseNominal, 'hasil');
-    expect(hasil.some(satu => teksNarasi(satu).includes('potong: Rp'))).toBe(true);
+    expect(hasil.some(satu => teksNarasi(satu).includes('potong, jadi Rp'))).toBe(true);
     expect(teksNarasi(langkahDari(caseNominal, 'harta')[0]!)).toContain('tiga hal');
   });
 
@@ -243,5 +295,31 @@ describe('skrip belajar kasus biasa', () => {
         if (satu.jenis === 'tanya') expect(narasi, fixture.id).toMatch(/\?/);
       }
     }
+  });
+});
+
+describe('bab harta: urutan hak atas tirkah (HSL-184, HSL-185)', () => {
+  it('dasar menyebut urutan jenazah, utang, wasiat dari sisa; rujukan R01-1, R01-6, R01-4', () => {
+    const dasar = langkahDari(caseNominal, 'harta').find(satu => satu.jenis === 'dasar')!;
+    expect(teksNarasi(dasar)).toContain('Urutannya: biaya pengurusan jenazah, utang, lalu wasiat paling banyak 1/3 dari sisa.');
+    expect(dasar.refs).toEqual(['R01-1', 'R01-6', 'R01-4']);
+  });
+});
+
+describe('skrip penerima tunggal (HSL-159)', () => {
+  const sendiri = { input: inputBab16({
+    idPewaris: 'D',
+    orang: {
+      D: orangBab16('D', 'L', { statusHidup: 'wafat', idAyah: 'F1', idIbu: 'M1' }),
+      F1: orangBab16('F1', 'L', { statusHidup: 'wafat', penghubung: true, idAyah: 'GF1' }),
+      GF1: orangBab16('GF1', 'L'),
+      M1: orangBab16('M1', 'P', { statusHidup: 'wafat', penghubung: true }),
+    },
+    pernikahan: [],
+  }) } as typeof case01;
+
+  it('kakek sendirian: bagian, asal masalah, penyesuaian, dan pembulatan dilewati; satu kalimat lalu hasil', () => {
+    for (const tahap of ['bagian', 'ashl', 'penyesuaian', 'tashih']) expect(langkahDari(sendiri, tahap)).toEqual([]);
+    expect(teksNarasi(langkahDari(sendiri, 'ahliWaris').at(-1)!)).toContain('satu-satunya ahli waris');
   });
 });

@@ -1,6 +1,6 @@
 -- supabase/tests/database/23_xp_peralihan.test.sql
 -- Peralihan ke XP server (spec 2.5): soal yang sudah memberi XP lewat log_kegiatan lama tidak memberi lagi;
--- soal baru memberi bobotXp revisinya; percobaan apa pun menjadi hari aktif; klien tak bisa menulis log.
+-- soal baru memberi bobotXp revisinya; hanya aksi periksa/kirim menjadi hari aktif; klien tak bisa menulis log.
 begin;
 select plan(5);
 
@@ -31,7 +31,7 @@ select percobaan_uji(2, 'T-02', '00000000-0000-0000-0000-0000000000f4', 'periksa
 select is(xp_uji(), 32, 'soal baru memberi bobotXp revisi (20)');
 
 select percobaan_uji(3, 'T-02', '00000000-0000-0000-0000-0000000000f4', 'lihat_jawaban', null, '2026-11-02 12:00+07');
-select is(xp_uji(), 34, 'lihat jawaban hanya menambah hari aktif (2), bukan XP soal');
+select is(xp_uji(), 32, 'lihat jawaban tidak menjadi hari aktif dan tidak menambah XP soal (BRD-033)');
 
 set local role authenticated;
 set local request.jwt.claims = '{"sub": "00000000-0000-0000-0000-0000000000e1", "role": "authenticated"}';

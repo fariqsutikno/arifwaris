@@ -3,7 +3,7 @@
 // hash kunci disuntik pemanggil (edge function `catat-percobaan` yang mengurus identitas, basis data, urutan, dan laju).
 // Tidak ada koreksi diam-diam: kiriman yang melanggar ditolak utuh dengan kode galat.
 
-import type { KasusSoal } from '@waris/content';
+import { indeksPilihanBerkode, kodePilihan, type KasusSoal, type Potongan } from '@waris/content';
 import type { Ruleset } from '@waris/engine';
 import { angkaLatin } from './angka.js';
 import { adalahKodeGenerator } from './bank/kodeSoal.js';
@@ -11,6 +11,7 @@ import { REVISI_SOAL_BANK, soalHitungDariKode } from './bank/soalBank.js';
 import { jalankan, jenisSoalDari } from './jalankan.js';
 import { kasusDariSoal } from './soal.js';
 import type { IsianGharqa, JenisSoal, ModeSoal } from './kejadian.js';
+import { jangkarPerOrangLama } from './tabel/isian.js';
 import { calonJangkar } from './tabel/jangkar.js';
 import type { HasilKolom, IsianTabel, Jangkar, TabelSoal } from './tabel/model.js';
 import { nilaiSemuaKolom } from './tabel/nilai.js';
@@ -177,10 +178,9 @@ export function nilaiKiriman(kiriman: Kiriman, soal: SoalDimuat, versiEngine: st
   if (kiriman.bantuan && !kolomAda([susunan], kiriman.bantuan.idKolom)) return tolak('KOLOM_TIDAK_ADA');
   if (kiriman.aksi === 'buka' || kiriman.bantuan || (kiriman.aksi === 'lihatJawaban' && kiriman.isian === null))
     return { ok: true, penilaian: { ...dasar, hasilKolom: null, benarSemua: false } };
-  const isian = kiriman.isian!;
-  const galat = periksaIsian(susunan, isian, kiriman.jangkar);
-  if (galat) return tolak(galat);
-  const hasilKolom = nilaiSemuaKolom(susunan, isian, kiriman.jangkar);
+  const nilai = periksaLaluNilai(susunan, kiriman.isian!, kiriman.jangkar);
+  if (!nilai.ok) return nilai;
+  const { hasilKolom } = nilai;
   return { ok: true, penilaian: { ...dasar, hasilKolom, benarSemua: hasilKolom.every(kolom => kolom.status === 'benar') } };
 }
 
@@ -200,9 +200,9 @@ function nilaiGharqa(kiriman: Kiriman, soal: SoalGharqa, ruleset: Ruleset): Hasi
   for (const { mayit, isian, jangkar } of jawaban.harta) {
     const harta = soal.harta.find(kandidat => kandidat.mayit === mayit);
     if (!harta) return tolak('HARTA_TIDAK_ADA');
-    const galat = periksaIsian(harta.tabel, isian, jangkar);
-    if (galat) return tolak(galat);
-    const kolom = nilaiSemuaKolom(harta.tabel, isian, jangkar);
+    const nilai = periksaLaluNilai(harta.tabel, isian, jangkar);
+    if (!nilai.ok) return nilai;
+    const kolom = nilai.hasilKolom;
     hasilKolom.push(...kolom);
     benarPerHarta.set(mayit, kolom.every(hasil => hasil.status === 'benar'));
   }
@@ -211,6 +211,13 @@ function nilaiGharqa(kiriman: Kiriman, soal: SoalGharqa, ruleset: Ruleset): Hasi
 
 const kolomAda = (daftarTabel: readonly TabelSoal[], idKolom: string): boolean =>
   daftarTabel.some(tabel => tabel.kolom.some(kolom => kolom.id === idKolom) || (idKolom === 'pengali' && tabel.pengali !== undefined));
+
+function periksaLaluNilai(tabel: TabelSoal, isian: IsianTabel, jangkar: Jangkar | null): HasilCatat<{ hasilKolom: HasilKolom[] }> {
+  const lama = jangkarPerOrangLama(tabel, isian, jangkar);
+  const galat = periksaIsian(tabel, isian, lama ? null : jangkar);
+  if (galat) return tolak(galat);
+  return { ok: true, hasilKolom: lama ? nilaiSemuaKolom(tabel, lama.isian, lama.jangkar) : nilaiSemuaKolom(tabel, isian, jangkar) };
+}
 
 /** Kode galat pertama yang ditemukan, atau null bila isian sah. */
 function periksaIsian(tabel: TabelSoal, isian: IsianTabel, jangkar: Jangkar | null): string | null {
@@ -241,11 +248,14 @@ function periksaIsian(tabel: TabelSoal, isian: IsianTabel, jangkar: Jangkar | nu
 }
 
 // ── Kuis konsep dan pelajaran lewat fungsi yang sama (spec 2.6 akhir; audit T2): benar/salah kuis dihitung server. ──
-const KUNCI_KEGIATAN = { kuis: ['jenis', 'id', 'slug', 'indeksPilihan', 'sesi'], pelajaran: ['jenis', 'id', 'slug'] } as const;
+const KUNCI_KEGIATAN = { kuis: ['jenis', 'id', 'slug', 'kodePilihan', 'indeksPilihan', 'sesi'], pelajaran: ['jenis', 'id', 'slug'] } as const;
 const POLA_SLUG = /^[A-Za-z0-9-]{1,60}$/;
+const POLA_KODE_PILIHAN = /^p[0-9a-f]{8}$/;
 /** Sesi kuis tempat jawaban ini (spec 10.3); `tutup` = sesi selesai, dikirim bersama jawaban-jawabannya. */
 export interface SesiKuisKiriman { id: string; kodePaket: string; modulTerkunci: number | null; jumlahSoal: number; mode: 'langsung' | 'akhir'; tutup: boolean }
-export type KirimanKegiatan = { jenis: 'kuis'; id: string; slug: string; indeksPilihan: number; sesi?: SesiKuisKiriman } | { jenis: 'pelajaran'; id: string; slug: string };
+/** Kode pilihan (lihat kodePilihan); nomor urut hanya dari klien versi lama. */
+export type PilihanJawaban = string | number;
+export type KirimanKegiatan = { jenis: 'kuis'; id: string; slug: string; pilihan: PilihanJawaban; sesi?: SesiKuisKiriman } | { jenis: 'pelajaran'; id: string; slug: string };
 
 /** Mengenali kiriman kuis/pelajaran (`jenis` ada); kiriman soal tabel tidak punya kunci `jenis` → null. */
 export function bacaKirimanKegiatan(mentah: unknown, ukuranBadan: number): HasilCatat<{ kegiatan: KirimanKegiatan }> | null {
@@ -257,11 +267,12 @@ export function bacaKirimanKegiatan(mentah: unknown, ukuranBadan: number): Hasil
   if (!adalahTeks(mentah.id, POLA_UUID)) return tolak('ID_TIDAK_SAH');
   if (!adalahTeks(mentah.slug, POLA_SLUG)) return tolak('SLUG_TIDAK_SAH');
   if (jenis === 'pelajaran') return { ok: true, kegiatan: { jenis, id: mentah.id, slug: mentah.slug } };
-  const indeks = mentah.indeksPilihan;
-  if (typeof indeks !== 'number' || !Number.isInteger(indeks) || indeks < 0 || indeks > 9) return tolak('PILIHAN_TIDAK_SAH');
+  const pilihan = mentah.kodePilihan ?? mentah.indeksPilihan;
+  const sah = typeof pilihan === 'string' ? POLA_KODE_PILIHAN.test(pilihan) : Number.isInteger(pilihan) && (pilihan as number) >= 0 && (pilihan as number) <= 9;
+  if (!sah) return tolak('PILIHAN_TIDAK_SAH');
   const sesi = mentah.sesi === undefined ? undefined : bacaSesiKuis(mentah.sesi);
   if (sesi === null) return tolak('SESI_TIDAK_SAH');
-  return { ok: true, kegiatan: { jenis, id: mentah.id, slug: mentah.slug, indeksPilihan: indeks, ...(sesi ? { sesi } : {}) } };
+  return { ok: true, kegiatan: { jenis, id: mentah.id, slug: mentah.slug, pilihan: pilihan as PilihanJawaban, ...(sesi ? { sesi } : {}) } };
 }
 
 const KUNCI_SESI_KUIS = ['id', 'kodePaket', 'modulTerkunci', 'jumlahSoal', 'mode', 'tutup'];
@@ -280,6 +291,9 @@ function bacaSesiKuis(mentah: unknown): SesiKuisKiriman | null {
   return { id, kodePaket, modulTerkunci: modulTerkunci as number | null, jumlahSoal: jumlahSoal as number, mode, tutup };
 }
 
-/** Null bila indeks di luar daftar pilihan (kiriman karangan, ditolak). */
-export const nilaiKuis = (kuis: { pilihan: readonly unknown[]; indeksBenar: number }, indeksPilihan: number): boolean | null =>
-  indeksPilihan < kuis.pilihan.length ? indeksPilihan === kuis.indeksBenar : null;
+/** Null bila pilihan tidak ada di soal ini (kiriman karangan, ditolak). Mengembalikan juga nomor dan kode untuk dicatat. */
+export function nilaiKuis(kuis: { pilihan: readonly Potongan[][]; indeksBenar: number }, pilihan: PilihanJawaban) {
+  const indeks = typeof pilihan === 'number' ? (pilihan < kuis.pilihan.length ? pilihan : undefined) : indeksPilihanBerkode(kuis, pilihan);
+  if (indeks === undefined) return null;
+  return { benar: indeks === kuis.indeksBenar, indeksPilihan: indeks, kodePilihan: kodePilihan(kuis.pilihan[indeks]!) };
+}

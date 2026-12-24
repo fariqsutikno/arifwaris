@@ -10,9 +10,10 @@ const pelajaranSementara = Object.entries(berkasPelajaran).map(([nama, teks]) =>
 }));
 const berkasKasus = import.meta.glob('../../../../konten/materi/kasus/*.waris.json', { query: '?raw', import: 'default', eager: true });
 
-export function gabungMateriSementara(terbit: Pelajaran[]): Pelajaran[] {
+/** `dipertahankan` = slug yang sedang dipratinjau di portal admin: isinya tidak boleh ditimpa berkas repo. */
+export function gabungMateriSementara(terbit: Pelajaran[], dipertahankan: ReadonlySet<string> = new Set()): Pelajaran[] {
   const menurutSlug = new Map(terbit.map(pelajaran => [pelajaran.slug, pelajaran]));
-  for (const pelajaran of pelajaranSementara) menurutSlug.set(pelajaran.slug, pelajaran);
+  for (const pelajaran of pelajaranSementara.filter(p => !dipertahankan.has(p.slug))) menurutSlug.set(pelajaran.slug, pelajaran);
   return [...menurutSlug.values()].sort((kiri, kanan) => kiri.modul - kanan.modul || kiri.urutan - kanan.urutan);
 }
 

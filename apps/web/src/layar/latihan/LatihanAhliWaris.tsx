@@ -21,7 +21,6 @@ export function LatihanAhliWaris({ kasus, ubah, fokus }: Props) {
   }, [fokus]);
   return (
     <div className="tumpuk latihan-isian">
-      <p className="keterangan">{t('hitung.latihan.ketuk_tandai')}</p>
       {mayitLatihan(kasus).map((idMayit, indeks) => <KartuMayit key={idMayit} kasus={kasus} idMayit={idMayit} nomor={indeks + 1} ubah={ubah} />)}
       <UrutanWafatLatihan kasus={kasus} ubah={ubah} />
     </div>

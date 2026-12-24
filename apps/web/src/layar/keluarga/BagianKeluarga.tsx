@@ -15,6 +15,7 @@ import { t } from '../../terjemah';
 import { Ikon } from '../../ui/Ikon';
 import { DialogTambahHubungan } from '../wizard/DialogTambahHubungan';
 import { PertanyaanHamil } from '../keadaan/PertanyaanHamil';
+import { CatatanBelumDidukung } from './CatatanBelumDidukung';
 import { BagianHalLain } from './BagianHalLain';
 import { BagianKamu } from './BagianKamu';
 import { BagianUrutan } from './BagianUrutan';
@@ -24,6 +25,8 @@ import { PenghitungOrang } from './PenghitungOrang';
 interface Props {
   kasus: Kasus; bagian: Bagian; ubah: (f: (k: Kasus) => Kasus) => void;
   tandaiKurang: boolean; disorot: IdOrang | null; ya?: boolean;
+  /** Membuka kartu tempat pertanyaan lanjutan (hilang, cerai) diubah (LAB-049). */
+  keLanjutan?: () => void;
 }
 
 /** Dilihat dari kakek, saudara laki-lakinya adalah paman pewaris [R03-2]; baris ini memakai sebutan paman, bukan saudara. */
@@ -32,14 +35,14 @@ export const SEBUTAN_SAUDARA_KAKEK: Partial<Record<KunciAhliWaris, () => string>
   SAUDARA_SEBAPAK: () => t('hitung.kanvas.baris_paman_sebapak_ayah'),
 };
 
-export function BagianKeluarga({ kasus, bagian, ubah, tandaiKurang, disorot, ya = true, bukaBagian }: Props & { bukaBagian: (id: string) => void }) {
+export function BagianKeluarga({ kasus, bagian, ubah, tandaiKurang, disorot, ya = true, keLanjutan, bukaBagian }: Props & { bukaBagian: (id: string) => void }) {
   const barisDi = (kunci: KunciAhliWaris, sebutan?: string) => orangDiBaris(kasus, bagian, kunci).map(id => (
     <BarisOrang key={id} kasus={kasus} id={id} kunci={kunci} milik={bagian.milik} ubah={ubah} tandaiKurang={tandaiKurang} disorot={id === disorot}
-      {...(sebutan ? { sebutan } : {})} />
+      {...(sebutan ? { sebutan } : {})} {...(keLanjutan ? { keLanjutan } : {})} />
   ));
   const kelompokPeran = (kunci: KunciAhliWaris, label?: string, sebutan?: string) => (
     <div className="kelompok-peran" key={kunci}>
-      <PenghitungOrang kasus={kasus} bagian={bagian} kunci={kunci} ubah={ubah} {...(label ? { label } : {})} />
+      <PenghitungOrang kasus={kasus} bagian={bagian} kunci={kunci} ubah={ubah} {...(label ? { label } : {})} {...(sebutan ? { namaTombol: sebutan } : {})} />
       {barisDi(kunci, sebutan)}
     </div>
   );
@@ -64,10 +67,10 @@ export function BagianKeluarga({ kasus, bagian, ubah, tandaiKurang, disorot, ya 
       );
     case 'orangTua': case 'kakekNenek':
       return <>{slotTetap(kasus, bagian).map(kunci => <BarisTetap key={kunci} kasus={kasus} bagian={bagian} kunci={kunci} ubah={ubah}
-        tandaiKurang={tandaiKurang} disorot={disorot} />)}{bingung(slotTetap(kasus, bagian))}</>;
+        tandaiKurang={tandaiKurang} disorot={disorot} {...(keLanjutan ? { keLanjutan } : {})} />)}{bingung(slotTetap(kasus, bagian))}</>;
     case 'saudara': case 'jauh': {
       const daftar = KUNCI_PER_KELOMPOK[bagian.jenis] ?? [];
-      return !ya ? null : <>{daftar.map(kunci => kelompokPeran(kunci))}{bingung(daftar)}</>;
+      return !ya ? null : <>{daftar.map(kunci => kelompokPeran(kunci))}{bingung(daftar)}{bagian.jenis === 'jauh' && <CatatanBelumDidukung />}</>;
     }
     case 'saudaraKakek': {
       const daftar = KUNCI_PER_KELOMPOK.saudaraKakek ?? [];
@@ -132,10 +135,10 @@ function DzawilArham({ kasus, bagian, ubah, tandaiKurang, disorot, bukaBagian }:
 }
 
 /** Baris tetap (Ayah, Ibu, kakek, nenek): sudah ada orangnya → BarisOrang; belum → pilihan keadaan yang membuatnya. */
-function BarisTetap({ kasus, bagian, kunci, ubah, tandaiKurang, disorot }: Omit<Props, 'ya'> & { kunci: KunciAhliWaris }) {
+function BarisTetap({ kasus, bagian, kunci, ubah, tandaiKurang, disorot, keLanjutan }: Omit<Props, 'ya'> & { kunci: KunciAhliWaris }) {
   const [id] = orangDenganKunci(kasus, bagian.milik, kunci);
   const idLabel = useId();
-  if (id) return <BarisOrang kasus={kasus} id={id} kunci={kunci} milik={bagian.milik} ubah={ubah} tandaiKurang={tandaiKurang} disorot={id === disorot} bisaHapus={false} />;
+  if (id) return <BarisOrang kasus={kasus} id={id} kunci={kunci} milik={bagian.milik} ubah={ubah} tandaiKurang={tandaiKurang} disorot={id === disorot} bisaHapus={false} {...(keLanjutan ? { keLanjutan } : {})} />;
   const peran = namaPeran(kasus, kunci, bagian.milik);
   return (
     <div className={tandaiKurang ? 'orang kurang' : 'orang'} role="group" aria-label={peran} data-baris-tetap={kunci}

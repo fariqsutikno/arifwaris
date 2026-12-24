@@ -7,7 +7,7 @@ import type { RingkasanHasil } from './ringkasan';
 
 /** Cukup gelap untuk huruf putih di avatar (acuan-hasil-final.html). */
 export const PALET_ORANG = ['#b5653a', '#7d3c98', '#3f6b2a', '#2b6f8a', '#a0567a', '#c0503a', '#5a6826', '#226a88', '#9c5219', '#3a58b8'] as const;
-export const WARNA_NETRAL = '#9aa59e';
+export const WARNA_NETRAL = '#6b756f'; // huruf putih di atasnya >= 4,5:1 (VIS-025)
 
 const petaPerRingkasan = new WeakMap<RingkasanHasil, Map<IdOrang, string>>();
 

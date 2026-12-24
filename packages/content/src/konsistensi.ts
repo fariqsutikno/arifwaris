@@ -4,7 +4,7 @@
 // istilah KB. Dipakai skrip impor, tes snapshot web, dan portal sebelum menyimpan. Mengembalikan daftar pesan, tidak melempar.
 import { cariIstilah, GLOSARIUM } from './glossary.js';
 import type { Pelajaran } from './materi.js';
-import { cariRujukan, DAFTAR_AYAT, DAFTAR_KITAB, JUDUL_BAB } from './refs.js';
+import { cariRujukan, DAFTAR_AYAT, DAFTAR_KITAB, JUDUL_BAB, posisiSyahid } from './refs.js';
 import type { JenisKonten } from './skema.js';
 import type { Syahid, SumberKitab } from './pustaka.js';
 
@@ -56,7 +56,7 @@ function periksaKuisDiMateri(pelajaran: Pelajaran, kodeKuis: Set<string>): strin
 
 function periksaSyahid(syahid: Syahid): string[] {
   const ayat = DAFTAR_AYAT.find(ayatIni => ayatIni.surah === syahid.surah && ayatIni.ayat === syahid.ayat);
-  return ayat?.teks.includes(syahid.syahid) ? [] : [`syahid tidak ada persis di ${syahid.surah} ${syahid.ayat} (KB bab 1.2)`];
+  return ayat && posisiSyahid(ayat.teks, syahid.syahid) ? [] : [`syahid tidak ada di ${syahid.surah} ${syahid.ayat} (KB bab 1.2)`];
 }
 
 const adalahObjek = (nilai: unknown): nilai is Record<string, unknown> => typeof nilai === 'object' && nilai !== null;

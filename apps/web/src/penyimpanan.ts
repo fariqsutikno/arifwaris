@@ -5,6 +5,13 @@
 
 const cadangan = new Map<string, string>();
 
+/** Penulisan ke localStorage gagal (penuh / mode privat): layar memberi tahu pengguna, jangan diam-diam (LAB-094). */
+export const PERISTIWA_PENYIMPANAN_PENUH = 'arif-waris:penyimpanan-penuh';
+
+export function laporPenyimpananPenuh(): void {
+  if (typeof window !== 'undefined') window.dispatchEvent(new Event(PERISTIWA_PENYIMPANAN_PENUH));
+}
+
 export function bacaMentah(kunci: string): string | null {
   try {
     const nilai = localStorage.getItem(kunci);
@@ -23,6 +30,7 @@ export function simpanMentah(kunci: string, nilai: string): boolean {
   } catch {
     // Mode privat / penyimpanan penuh: cukup di memori.
     cadangan.set(kunci, nilai);
+    laporPenyimpananPenuh();
     return false;
   }
 }

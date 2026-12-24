@@ -45,3 +45,24 @@ export interface SoalKuis {
   /** `materi:<slug>` bila soal ini ditulis di pelajaran (sumber kebenarannya berkas materi, bukan portal). */
   sumber?: string;
 }
+
+/**
+ * Kode stabil sebuah pilihan kuis (FNV-1a 32-bit atas isinya): jawaban disimpan dengan kode ini, bukan nomor urut, sehingga
+ * urutan pilihan boleh berubah. Teks pilihan diubah = dianggap pilihan lain. Dibaca per bidang karena jsonb mengacak urutan kunci.
+ */
+export function kodePilihan(pilihan: readonly Potongan[]): string {
+  const isi = pilihan.map(potongan => {
+    const bidang = potongan as { jenis: string; teks?: string; kode?: string; slug?: string; bagian?: string; id?: string };
+    return [bidang.jenis, bidang.teks, bidang.kode, bidang.slug, bidang.bagian, bidang.id].join('\u0001');
+  // Ejaan baku "mazhab" menggantikan "madzhab"; kodenya tetap dihitung dari ejaan lama supaya jawaban yang tersimpan masih dikenali.
+  }).join('\u0002').replace(/([Mm])azhab/g, '$1adzhab');
+  let hash = 0x811c9dc5;
+  for (let indeks = 0; indeks < isi.length; indeks++) hash = Math.imul(hash ^ isi.charCodeAt(indeks), 0x01000193) >>> 0;
+  return `p${hash.toString(16).padStart(8, '0')}`;
+}
+
+/** Nomor urut pilihan berkode ini di soal; undefined bila tak ada (belum dijawab, atau teks pilihannya sudah diubah). */
+export function indeksPilihanBerkode(soal: { pilihan: readonly (readonly Potongan[])[] }, kode: string | null | undefined): number | undefined {
+  const indeks = soal.pilihan.findIndex(pilihan => kodePilihan(pilihan) === kode);
+  return indeks < 0 ? undefined : indeks;
+}

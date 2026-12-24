@@ -76,7 +76,7 @@ describe('kartu Lanjutkan: posisi dan waktu', () => {
 });
 
 describe('kartu Lanjutkan kuis', () => {
-  const sesiTertunda = { idSesi: 'u1', paket: 'bab-4', modulTerkunci: 3, mode: 'langsung' as const, kodeSoal: ['K-1', 'K-2', 'K-3', 'K-4'], pilihan: [0, 1, null, null], posisi: 2, diubahPada: Date.now() };
+  const sesiTertunda = { idSesi: 'u1', paket: 'bab-4', modulTerkunci: 3, mode: 'langsung' as const, kodeSoal: ['K-1', 'K-2', 'K-3', 'K-4'], pilihan: ['p0', 'p1', null, null], posisi: 2, diubahPada: Date.now() };
   it('menampilkan bab, jenis, progres, "Lanjut di soal n dari m" dan tautan lanjut', () => {
     simpanSesiKuisTertunda(sesiTertunda);
     tampil();

@@ -1,14 +1,16 @@
 // Soal hitung punya alamat #/latihan/soal/<kode>: muat ulang membuka soal yang sama dari bank soal + isianSoal (spec siklus kasus dan soal, B6).
 // Menggantikan pemulihan soal lewat riwayat/progresSoalLokal dari #53.
 import { cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/react';
-import { beforeEach, expect, test } from 'vitest';
+import { beforeAll, beforeEach, expect, test } from 'vitest';
 import { Aplikasi } from '../Aplikasi';
+import { muatSemuaLayar } from '../layar/malas';
 import { cariSoalHitung, daftarSoalHitung } from '../konten/sumber';
 import { bacaPercobaanSoal, bacaSemuaIsianSoal } from '../isianSoal';
 import { urutanSoalHitung } from '../layar/belajar/KuisKonsep';
 import { catatLatihan } from '../progres';
 import { bacaRiwayat } from '../riwayat';
 
+beforeAll(muatSemuaLayar);
 beforeEach(() => { cleanup(); localStorage.clear(); localStorage.setItem('arif-waris:tur:hasil', '1'); window.location.hash = '#/latihan/hitung'; });
 /** Soal belum disentuh dibuka lewat dialog Beri aku soal (bab dan tingkat bawaan). */
 const bukaSoalAcak = () => {

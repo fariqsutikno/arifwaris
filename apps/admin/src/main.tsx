@@ -15,7 +15,13 @@ const kunci = import.meta.env.VITE_SUPABASE_ANON_KEY as string | undefined;
 
 const akar = createRoot(document.getElementById('akar')!);
 if (!url || !kunci) {
-  akar.render(<StrictMode><p role="alert">env Supabase belum diatur</p></StrictMode>);
+  akar.render(<StrictMode>
+    <div className="grid min-h-svh place-items-center p-4">
+      <p role="alert" className="max-w-sm rounded-lg border p-4 text-sm">
+        Portal belum bisa dibuka karena sambungan ke basis data belum diatur di server ini. Beri tahu pengelola aplikasi.
+      </p>
+    </div>
+  </StrictMode>);
 } else {
   const repo = buatRepositoriSupabase(createClient(url, kunci));
   akar.render(<StrictMode><Portal repo={repo} /></StrictMode>);

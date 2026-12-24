@@ -27,6 +27,7 @@ const LABEL_PERAN = { admin: 'Admin', penulis: 'Penulis', reviewer: 'Reviewer', 
 export function menuAktif(rute: Rute, jenisEntri: JenisKonten | null): KunciAktif {
   switch (rute.layar) {
     case 'beranda': case 'review': case 'ajuan': case 'peran': case 'aturan': case 'pengaturan': return rute.layar;
+    case 'tidakAda': return null;
     case 'menu': return rute.menu;
     case 'entriBaru': return menuUntukJenis(rute.jenis).kunci;
     case 'entri': return jenisEntri ? menuUntukJenis(jenisEntri).kunci : null;
@@ -40,7 +41,7 @@ export function Kerangka({ rute, jenisEntri = null, onKeluar, children }: {
     <SidebarProvider>
       <SisiPortal rute={rute} jenisEntri={jenisEntri} onKeluar={onKeluar} />
       <SidebarInset>
-        <KepalaPortal judul={judulHalaman(menuAktif(rute, jenisEntri))} />
+        <KepalaPortal />
         <main className="w-full max-w-6xl p-4 md:p-8">{children}</main>
       </SidebarInset>
     </SidebarProvider>
@@ -48,23 +49,15 @@ export function Kerangka({ rute, jenisEntri = null, onKeluar, children }: {
 }
 
 // Tombol Menu tampil di semua lebar: laci di layar sempit, ciut/buka sidebar di layar lebar (juga lewat Ctrl+B).
-function KepalaPortal({ judul }: { judul: string }) {
+// Judul halaman hanya di H1 layarnya sendiri; bilah atas tak mengulanginya (ADM-012).
+function KepalaPortal() {
   const { toggleSidebar } = useSidebar();
   return (
     <header className="flex items-center gap-3 border-b px-4 py-2">
-      <Button variant="outline" size="sm" onClick={toggleSidebar}><IkonMenu />Menu</Button>
+      <Button variant="link" size="sm" onClick={toggleSidebar}><IkonMenu />Menu</Button>
       <b className="md:hidden">{NAMA_APLIKASI}</b>
-      <span className="hidden text-sm text-muted-foreground md:inline">{judul}</span>
     </header>
   );
-}
-
-const JUDUL_TETAP = { beranda: 'Beranda', review: 'Antrean review', ajuan: 'Ajuan saya', peran: 'Peran', aturan: 'Aturan pengecoh', pengaturan: 'Pengaturan' } as const;
-function judulHalaman(aktif: KunciAktif): string {
-  if (!aktif) return '';
-  if (aktif in JUDUL_TETAP) return JUDUL_TETAP[aktif as keyof typeof JUDUL_TETAP];
-  const menu = MENU_PORTAL.find(calon => calon.kunci === aktif);
-  return menu ? `${menu.grup} / ${menu.label}` : '';
 }
 
 function SisiPortal({ rute, jenisEntri, onKeluar }: { rute: Rute; jenisEntri: JenisKonten | null; onKeluar: () => void }) {
@@ -142,7 +135,7 @@ function SisiPortal({ rute, jenisEntri, onKeluar }: { rute: Rute; jenisEntri: Je
       <SidebarFooter>
         <span className="font-semibold break-all">{sesi.email}</span>
         <span className="text-sm text-muted-foreground">{LABEL_PERAN[peran]}</span>
-        <Button variant="outline" size="sm" onClick={onKeluar}><LogOut />Keluar</Button>
+        <Button variant="link" size="sm" onClick={onKeluar}><LogOut />Keluar</Button>
       </SidebarFooter>
     </Sidebar>
   );

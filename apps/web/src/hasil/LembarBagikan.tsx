@@ -3,6 +3,7 @@
 // Fokus pindah ke tautan Tutup saat dibuka dan kembali ke pemicu saat ditutup; Esc dan ketuk latar menutup.
 
 import { useEffect, useId, useRef } from 'react';
+import { useKunciGulir } from '../ui/fokus';
 import { Ikon, type NamaIkon } from '../ui/Ikon';
 import { t } from '../terjemah';
 
@@ -15,12 +16,14 @@ interface Props {
   saatKirim: () => void;
   saatSalin: () => void;
   saatUnduh: () => void;
+  saatCetak: () => void;
   saatTutup: () => void;
 }
 
-export function LembarBagikan({ teks, tautan, saatHapusKasus, saatKirim, saatSalin, saatUnduh, saatTutup }: Props) {
+export function LembarBagikan({ teks, tautan, saatHapusKasus, saatKirim, saatSalin, saatUnduh, saatCetak, saatTutup }: Props) {
   const id = useId();
   const tombolTutup = useRef<HTMLButtonElement>(null);
+  useKunciGulir();
   useEffect(() => {
     const pemicu = document.activeElement as HTMLElement | null;
     tombolTutup.current?.focus();
@@ -31,6 +34,7 @@ export function LembarBagikan({ teks, tautan, saatHapusKasus, saatKirim, saatSal
     { ikon: 'salin', judul: t('hasil.bagikan_lembar.salin'), keterangan: t('hasil.bagikan_lembar.salin_ket'), saatPilih: saatSalin },
     ...(tautan ? [{ ikon: 'tautan' as const, judul: tautan.judul, keterangan: t('hasil.bagikan_lembar.tautan_ket'), saatPilih: tautan.saatPilih }] : []),
     { ikon: 'unduh', judul: t('hasil.bagikan_lembar.unduh'), keterangan: t('hasil.bagikan_lembar.unduh_ket'), saatPilih: saatUnduh },
+    { ikon: 'unduh', judul: t('hasil.bagikan_lembar.cetak'), keterangan: t('hasil.bagikan_lembar.cetak_ket'), saatPilih: saatCetak },
   ];
   return (
     <div className="modal-latar" onClick={event => { if (event.target === event.currentTarget) saatTutup(); }}>
@@ -38,7 +42,7 @@ export function LembarBagikan({ teks, tautan, saatHapusKasus, saatKirim, saatSal
         onKeyDown={event => { if (event.key === 'Escape') { event.stopPropagation(); saatTutup(); } }}>
         <div className="kepala-lembar">
           <h2 id={`${id}-judul`}>{t('hasil.bagikan_lembar.judul')}</h2>
-          <button type="button" className="tautan" ref={tombolTutup} onClick={saatTutup}>{t('umum.tutup')}</button>
+          <button type="button" className="tombol-ikon" ref={tombolTutup} aria-label={t('umum.tutup')} onClick={saatTutup}><Ikon nama="salah" ukuran={18} /></button>
         </div>
         <p className="sub-lembar">{t('hasil.bagikan_lembar.pratinjau')}</p>
         <pre className="pratinjau-teks">{teks}</pre>
@@ -52,7 +56,7 @@ export function LembarBagikan({ teks, tautan, saatHapusKasus, saatKirim, saatSal
         {saatHapusKasus && <>
           <hr />
           <button type="button" className="tautan tautan-bahaya" onClick={saatHapusKasus}>{t('hasil.bagikan_lembar.hapus_kasus')}</button>
-          <p className="sub-lembar">{t('hasil.bagikan_lembar.hapus_kasus_ket')}</p>
+          <p className="sub-lembar">{tautan ? t('hasil.bagikan_lembar.hapus_kasus_ket') : t('hasil.bagikan_lembar.hapus_kasus_ket_perangkat')}</p>
         </>}
       </div>
     </div>

@@ -7,7 +7,7 @@
 
 import { adalahSoalBank } from '../bank/soalBank';
 import { useEffect, useMemo, useReducer, useRef, useState, type ReactNode } from 'react';
-import { hitungSisaHak, type IdOrang, type KunciAhliWaris, type Ruleset } from '@waris/engine';
+import { hitungSisaHak, type IdOrang, type Pertanyaan, type KunciAhliWaris, type Ruleset } from '@waris/engine';
 import { TAUTAN_LAPORAN } from '../konten/umum';
 import type { RepositoriBagikan } from '@waris/data';
 import { acakDariBenih } from '../acakBerbenih';
@@ -18,6 +18,7 @@ import { catatPercobaan, ringkasKunciTabel } from '../percobaan';
 import { VERSI_ENGINE } from '../versi';
 import { useBahasa, type Tujuan } from '../preferensi';
 import { PesanKasusKhusus } from '../hasil/HasilKasusKhusus';
+import { aksiUbahData, teksPertanyaan, teksTidakDidukung } from '../hasil/teksAlasan';
 import { KelompokDitahan, TabelKemungkinan, TabelPerHarta, TabelSkenarioGharqa, UbinDitahan, UbinKemungkinanUrutan, UbinMenunggu } from '../hasil/Ditahan';
 import { DaftarAksi, UbinJenisMasalah, UbinSelanjutnya, UbinTentang } from '../hasil/KartuLain';
 import { KartuLangkah } from '../hasil/KartuLangkah';
@@ -31,13 +32,14 @@ import { ModalOrang } from '../hasil/ModalOrang';
 import { LembarBagikan } from '../hasil/LembarBagikan';
 import { ModalUbahHarta } from '../hasil/ModalUbahHarta';
 import { ModalUbahJumlah } from '../hasil/ModalUbahJumlah';
-import { KelompokMeninggal, KotakYangDibagi, TabelMunasakhatKitab, UbinUrutanPembagian } from '../hasil/Munasakhat';
+import { KartuBabak, KelompokMeninggal, KotakYangDibagi, TabelMunasakhatKitab, UbinUrutanPembagian } from '../hasil/Munasakhat';
 import { rantaiMunasakhat } from '../hasil/munasakhat';
+import { lengkapiPenerimaMunasakhat } from '../hasil/penerimaMunasakhat';
 import { Pohon } from '../hasil/Pohon';
-import { tahunWafat as tahunWafatKasus } from '../penandaMeninggal';
+import { tahunWafat as tahunWafatKasus, waktuMeninggal } from '../penandaMeninggal';
 import { bisaTambahAnak } from '../kelompok';
 import { tambahAnakBernama } from '../isianBagian';
-import { namaSingkat } from '../keadaanOrang';
+import { namaSingkat, sebutanAlmarhum } from '../keadaanOrang';
 import { DialogTambahAnak } from './DialogTambahAnak';
 import { PohonLayarPenuh } from '../hasil/PohonLayarPenuh';
 import { adaTidakPas, adalahDzawilArham, pecahanTeks, persenTeks, ringkas, ringkasBiasa, type RingkasanHasil } from '../hasil/ringkasan';
@@ -51,14 +53,17 @@ import { PanelPohon } from '../hasil/PanelPohon';
 import { TabelFaraidh } from '../hasil/TabelFaraidh';
 import { bacaJudulTersimpan, ubahJudul } from '../tersimpan';
 import { susunTeksRingkasan } from '../hasil/ringkasanTeks';
+import { amatiHasil, kasusSebelumnya, potretDari, tutupPerubahan } from '../hasil/perubahan';
+import { PanelPerubahan } from '../hasil/PanelPerubahan';
 import { useSimpanOtomatis } from '../hasil/useSimpanOtomatis';
 import { Toast, type IsiToast } from '../ui/Toast';
 import { DialogNama } from './lab/DialogNama';
 import { DialogBagikan } from './DialogBagikan';
-import { BandingMadzhab } from './BandingMadzhab';
+import { BandingMadzhab, ModalBandingMadzhab } from './BandingMadzhab';
 import { catatanKhiUntuk } from '../hasil/catatanKhi';
 import { PanelKhi } from '../hasil/PanelKhi';
 import { DialogMadzhab, namaMadzhab } from './DialogMadzhab';
+import { DasarKeadaan } from '../hasil/DasarKeadaan';
 import { sudahDibagikan } from '../bagikanLokal';
 import { ringkasKasus } from '../riwayat';
 import { formatRupiah, formatRupiahRingkas, namaOrang } from '../format';
@@ -76,10 +81,12 @@ import { predikatDari, semuaKolomTabel, type PredikatSoal } from '../tanggaBantu
 import { PenutupSoal } from '../hasil/PenutupSoal';
 import type { BantuanTabel } from '../hasil/TabelLatihan';
 import { bacaProgresLatihan } from '../progres';
+import { akunLokal } from '../akun/antrean';
 import { Ikon } from '../ui/Ikon';
 import { KonfirmasiKasusBaru } from './KonfirmasiKasusBaru';
 import { daftarBabDari } from './Penjelasan';
-import { angka, t } from '../terjemah';
+import { angka, NAMA_APLIKASI, t } from '../terjemah';
+import { VERSI_APLIKASI } from '../versi';
 
 interface Props {
   kasus: Kasus;
@@ -123,7 +130,7 @@ const JEDA_SIMPAN_DETIK_MS = 5000;
 
 export function Hasil({ kasus, idSesi, tujuan, kirim, saatDikerjakan, soal, urutanLatihan, terkunci, hanyaBaca, bagikan, tanpaSimpan, saatHapusKasus, salinan, pita }: Props) {
   const tampil = useMemo(() => jalankan(kasus), [kasus]);
-  const tombolUbah = <Tombol varian="secondary" onClick={() => kirim({ jenis: 'KE_LANGKAH', langkah: 1 })}>{t('hitung.ubah_data')}</Tombol>;
+  const tombolUbah = (pertanyaan?: Pertanyaan[]) => <Tombol varian="secondary" onClick={() => kirim(aksiUbahData(kasus, pertanyaan))}>{t('hitung.ubah_data')}</Tombol>;
 
   if (tampil.jenis === 'galat') {
     return (
@@ -134,10 +141,10 @@ export function Hasil({ kasus, idSesi, tujuan, kirim, saatDikerjakan, soal, urut
           <p className="keterangan">{tampil.pesan}</p>
           <div className="chip-deret">
             <Tombol varian="secondary" onClick={() => void navigator.clipboard?.writeText(keJson(kasus)).catch(() => {})}>{t('hitung.salin_data_kasus')}</Tombol>
-            <a className="aw-btn aw-btn-ghost" href={TAUTAN_LAPORAN} target="_blank" rel="noopener">{t('umum.laporkan_ke_pengembang')}</a>
+            {TAUTAN_LAPORAN && <a className="aw-btn aw-btn-ghost" href={TAUTAN_LAPORAN} target="_blank" rel="noopener">{t('umum.laporkan_ke_pengembang')}</a>}
           </div>
         </div>
-        {tombolUbah}
+        {tombolUbah()}
       </main>
     );
   }
@@ -152,13 +159,13 @@ export function Hasil({ kasus, idSesi, tujuan, kirim, saatDikerjakan, soal, urut
         <div className="kartu kartu-peringatan tumpuk" role="alert">
           <h1 className="judul-langkah">{hasil.status === 'PERLU_INPUT' ? t('hitung.bentar_masih_ada_yang_perlu_diisi') : t('hitung.kasus_ini_belum_bisa_dihitung_di')}</h1>
           {hasil.status === 'PERLU_INPUT'
-            ? <ul>{hasil.pertanyaan.map((pertanyaan, indeks) => <li key={indeks}>{pertanyaan.alasan}</li>)}</ul>
-            : <p>{hasil.alasan}</p>}
+            ? <ul>{hasil.pertanyaan.map((pertanyaan, indeks) => <li key={indeks}>{teksPertanyaan(kasus, pertanyaan)}</li>)}</ul>
+            : <p>{teksTidakDidukung(hasil, kasus.madzhab ?? 'syafii')}</p>}
           {hasil.status === 'TIDAK_DIDUKUNG' && kasus.madzhab && !hanyaBaca && (
             <button type="button" className="tautan-aksi" onClick={() => kirim({ jenis: 'UBAH_KASUS', ubah: k => aturMadzhab(k, 'syafii') })}>{t('hitung.hitung_menurut_syafii')}</button>
           )}
         </div>
-        {tombolUbah}
+        {tombolUbah(hasil.status === 'PERLU_INPUT' ? hasil.pertanyaan : undefined)}
       </main>
     );
   }
@@ -169,7 +176,10 @@ export function Hasil({ kasus, idSesi, tujuan, kirim, saatDikerjakan, soal, urut
 function HasilOkLayar({ kasus, idSesi, tujuan, kirim, saatDikerjakan, soal, urutanLatihan, terkunci, hanyaBaca, bagikan, tanpaSimpan, saatHapusKasus, salinan, pita }: Props) {
   const [, segarkan] = useReducer((n: number) => n + 1, 0);
   const tampil = useMemo(() => jalankan(kasus), [kasus]);
-  const ringkasan = useMemo(() => ringkas(kasus, tampil), [kasus, tampil]);
+  const ringkasan = useMemo(() => {
+    const dasar = ringkas(kasus, tampil);
+    return tampil.jenis === 'munasakhat' && tampil.hasil.status === 'OK' ? lengkapiPenerimaMunasakhat(dasar, kasus.graf, tampil.hasil) : dasar;
+  }, [kasus, tampil]);
   const bahasa = useBahasa();
   const tampilPembulatan = useMemo(() => adaTidakPas(kasus), [kasus]);
   // Mafqud punya tabel faraidh isian; haml, khuntsa, menunggu kelahiran, dan gharqa belum punya mode Belajar: selalu tampil sebagai hasil hitung.
@@ -188,8 +198,8 @@ function HasilOkLayar({ kasus, idSesi, tujuan, kirim, saatDikerjakan, soal, urut
   useEffect(() => { document.body.classList.add('layar-hasil'); return () => document.body.classList.remove('layar-hasil'); }, []);
   const bolehUbah = !hanyaBaca && !(terkunci && adalahBelajar);
   const ubahData = () => kirim({ jenis: 'KE_LANGKAH', langkah: 1 });
-  // Mode belajar tidak punya tombol Bagikan (tempat tautan Hapus kasus ini di mode lain), jadi tautannya di kaki halaman.
-  const hapusDiKaki = adalahBelajar && !hanyaBaca && !!saatHapusKasus;
+  // Di kaki halaman semua mode: tempat yang terduga (HSL-018). Salinannya di lembar Bagikan dicabut setelah branch jurnal merge.
+  const hapusDiKaki = !hanyaBaca && !!saatHapusKasus;
 
   const [jawabanTerbuka, setJawabanTerbuka] = useState(!adalahBelajar);
   useEffect(() => { setJawabanTerbuka(!adalahBelajar); }, [adalahBelajar]);
@@ -214,6 +224,9 @@ function HasilOkLayar({ kasus, idSesi, tujuan, kirim, saatDikerjakan, soal, urut
   // Susunan cepat belum punya harta: rupiah tersembunyi sampai "Ubah harta" diisi, jadi tidak tampil "Rp 0".
   const hartaKosong = kasus.tirkah.kotor <= 0n;
   const sembunyiNominal = sembunyiManual || hartaKosong;
+  // W-02: bandingkan dengan hasil kasus ini sebelum diubah; soal latihan dan contoh bacaan tidak punya "sebelum".
+  const perubahan = bolehUbah && !soal && !adalahBelajar ? amatiHasil(idSesi, potretDari(ringkasan), kasus) : [];
+  const kasusLama = perubahan.length > 0 ? kasusSebelumnya() : undefined;
   const setSembunyiNominal = setSembunyiManual;
   const [namaTerbuka, setNamaTerbuka] = useState(false);
   const [waktuHitung] = useState(() => Date.now());
@@ -225,11 +238,14 @@ function HasilOkLayar({ kasus, idSesi, tujuan, kirim, saatDikerjakan, soal, urut
   const [kunciDiubah, setKunciDiubah] = useState<KunciAhliWaris | null>(null);
   const [ubahHartaTerbuka, setUbahHartaTerbuka] = useState(false);
   const [lembarTerbuka, setLembarTerbuka] = useState(false);
+  /** HSL-191: hapus dimulai dari lembar Bagikan, jadi Batal mengembalikan lembar itu. */
+  const [hapusDariLembar, setHapusDariLembar] = useState(false);
   const [bagikanTerbuka, setBagikanTerbuka] = useState(false);
   const [toast, setToast] = useState<IsiToast | null>(null);
   const [konfirmasiUlangi, setKonfirmasiUlangi] = useState(false);
   const [konfirmasiHapus, setKonfirmasiHapus] = useState(false);
   const [madzhabTerbuka, setMadzhabTerbuka] = useState(false);
+  const [bandingTerbuka, setBandingTerbuka] = useState(false);
   const madzhab = kasus.madzhab ?? 'syafii';
   const catatanKhi = useMemo(() => catatanKhiUntuk(kasus, tampil), [kasus, tampil]);
   const [khiTerbuka, setKhiTerbuka] = useState(false);
@@ -242,14 +258,14 @@ function HasilOkLayar({ kasus, idSesi, tujuan, kirim, saatDikerjakan, soal, urut
   const [putaranAliran, setPutaranAliran] = useState(1);
   const bolehAliran = !sedangMenebak && jumlahOrang <= BATAS_ALIRAN;
   const buatPohon = (aliran: boolean) => <Pohon key={aliran ? putaranAliran : 'diam'} graf={kasus.graf} ringkasan={ringkasan} urutanWafat={kasus.urutanWafat} bentuk={pengaturan.bentuk}
-    sedangMenebak={sedangMenebak} sembunyiNominal={sembunyiNominal} saatPilih={setOrangDipilih} aliran={aliran && bolehAliran} tahunWafat={id => tahunWafatKasus(kasus, id)} />;
+    sedangMenebak={sedangMenebak} sembunyiNominal={sembunyiNominal} saatPilih={setOrangDipilih} aliran={aliran && bolehAliran} tahunWafat={id => tahunWafatKasus(kasus, id)} waktuMeninggal={id => waktuMeninggal(kasus, id)} />;
   const pohon = buatPohon(false);
   // Jalan pintas di layar penuh: hanya mode hitung yang boleh mengubah data.
   const [anakDitambahDi, setAnakDitambahDi] = useState<IdOrang | null>(null);
   const bolehTambahAnak = !sedangMenebak && !hanyaBaca && !terkunci;
   const pohonLayarPenuh = !bolehTambahAnak ? pohon : (
     <Pohon graf={kasus.graf} ringkasan={ringkasan} urutanWafat={kasus.urutanWafat} bentuk={pengaturan.bentuk}
-      sedangMenebak={sedangMenebak} sembunyiNominal={sembunyiNominal} saatPilih={setOrangDipilih} tahunWafat={id => tahunWafatKasus(kasus, id)}
+      sedangMenebak={sedangMenebak} sembunyiNominal={sembunyiNominal} saatPilih={setOrangDipilih} tahunWafat={id => tahunWafatKasus(kasus, id)} waktuMeninggal={id => waktuMeninggal(kasus, id)}
       aksiNode={id => bisaTambahAnak(kasus, id) && (
         <button type="button" className="tambah-anak-node" aria-label={t('hitung.pohon.judul_tambah_anak', { nama: namaSingkat(kasus, id) })}
           onClick={() => setAnakDitambahDi(id)}><Ikon nama="tambah" /></button>
@@ -353,7 +369,7 @@ function HasilOkLayar({ kasus, idSesi, tujuan, kirim, saatDikerjakan, soal, urut
   const bantuanTabel: BantuanTabel | undefined = adaTabelSoal && !pengaturanKerja?.tanpaPetunjuk ? {
     konteks: konteksDariTampil(tampil),
     // Soal bank belum mendapat XP server (percobaannya hanya tercatat lokal), jadi tidak menjanjikan XP.
-    xp: soal && adalahSoalBank(soal.id) ? { bobot: 0, masihAda: false, hangus: false } : { bobot: soal?.bobotXp ?? 0, masihAda: !!soal && !bacaProgresLatihan('hitung')[soal.id], hangus: xpHangus },
+    xp: soal && adalahSoalBank(soal.id) ? { bobot: 0, masihAda: false, hangus: false } : { bobot: soal?.bobotXp ?? 0, masihAda: !!soal && !bacaProgresLatihan('hitung')[soal.id], hangus: xpHangus, tamu: !akunLokal() },
     saatPetunjuk: (idKolom, tingkat) => { bantuanPercobaan.current.petunjuk = true; setPetunjukDibuka(true); catat('petunjuk', { bantuan: { idKolom, tingkat } }); },
     saatBukaKolom: idKolom => {
       bantuanPercobaan.current.dibuka += 1;
@@ -403,12 +419,20 @@ function HasilOkLayar({ kasus, idSesi, tujuan, kirim, saatDikerjakan, soal, urut
   const kamu = kasus.saya ? ringkasan.penerima.find(orang => orang.id === kasus.saya) : undefined;
   const peranKamu = kamu?.kunci && jenisDari(kamu.kunci)?.label.toLowerCase();
   const namaMayit = (id: IdOrang) => namaSingkat(kasus, id);
-  const daftarMayit = ringkasan.gharqa ? ringkasan.gharqa.anggota.map(namaMayit) : [namaPewaris || t('hitung.almarhum'), ...kasus.urutanWafat.map(namaMayit)];
-  const hero = teksHero(ringkasan, daftarMayit, namaPewaris, madzhab);
-  const teksRingkasan = susunTeksRingkasan(ringkasan, kasus, { sembunyiNominal, bentuk: pengaturan.bentuk });
+  const daftarMayit = ringkasan.gharqa ? ringkasan.gharqa.anggota.map(namaMayit) : [namaPewaris || sebutanAlmarhum(kasus.graf), ...kasus.urutanWafat.map(namaMayit)];
+  const hero = teksHero(ringkasan, daftarMayit, namaPewaris, kasus.graf, madzhab);
+  const teksRingkasan = susunTeksRingkasan(ringkasan, kasus, {
+    sembunyiNominal, bentuk: pengaturan.bentuk,
+    jejak: { aplikasi: NAMA_APLIKASI, versi: VERSI_APLIKASI, tanggal: new Date(waktuHitung).toLocaleDateString('id-ID', { day: 'numeric', month: 'long', year: 'numeric' }) },
+  });
   const salinTeks = async () => {
     try { await navigator.clipboard.writeText(teksRingkasan); setToast({ teks: t('hasil.bagikan_lembar.teks_disalin') }); }
-    catch { setToast({ teks: t('hasil.bagikan_lembar.gagal_salin') }); }
+    catch {
+      // Papan klip ditolak: pratinjau langsung terpilih supaya bisa disalin dengan Ctrl+C atau tekan lama (PRK-009).
+      const pratinjau = document.querySelector('.pratinjau-teks');
+      if (pratinjau) window.getSelection()?.selectAllChildren(pratinjau);
+      setToast({ teks: t('hasil.bagikan_lembar.gagal_salin') });
+    }
   };
   const kirimTeks = async () => {
     // Dibatalkan pengguna = bukan galat; tanpa menu bagikan perangkat, teks disalin (pola ui/Bagikan.tsx).
@@ -420,7 +444,7 @@ function HasilOkLayar({ kasus, idSesi, tujuan, kirim, saatDikerjakan, soal, urut
   const labelSimpan = (jam: string | null) => jam ? (bagikan ? t('hasil.simpan.tersimpan_akun', { jam }) : t('hasil.simpan.tersimpan_perangkat', { jam }))
     : statusSimpan.jenis === 'tidak' ? t('hasil.simpan.di_perangkat') : t('hasil.simpan.tidak_disimpan');
   const jamSimpan = statusSimpan.jenis === 'tersimpan'
-    ? angka(statusSimpan.pada.toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' })) : null;
+    ? angka(statusSimpan.pada.toLocaleString('id-ID', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' }).replace(',', '')) : null;
 
   return (
     <main className={adalahBelajar ? 'halaman-hasil mode-belajar' : 'halaman-hasil'}>
@@ -440,7 +464,7 @@ function HasilOkLayar({ kasus, idSesi, tujuan, kirim, saatDikerjakan, soal, urut
           {!adalahBelajar && (
             <div className="kanan-bilah">
               {!hanyaBaca && <span className="status-simpan" role="status">{jamSimpan ? <><Ikon nama="benar" ukuran={14} />{labelSimpan(jamSimpan)}</> : labelSimpan(null)}</span>}
-              <span className={hero.ditahan ? 'status-hero tahan' : 'status-hero'}><i />{hero.status}</span>
+              <span className={hero.ditahan ? 'status-hero tahan' : 'status-hero'}><i />{hartaKosong && !hero.ditahan && !kasus.hartaDilewati ? t('hasil.status_menunggu_harta') : hero.status}</span>
               {!hanyaBaca && <button type="button" className="tautan-hero" onClick={() => setLembarTerbuka(true)}><Ikon nama="bagikan" ukuran={18} />{t('umum.bagikan')}</button>}
             </div>
           )}
@@ -480,7 +504,7 @@ function HasilOkLayar({ kasus, idSesi, tujuan, kirim, saatDikerjakan, soal, urut
                   <small>{kamu.rincian ?? <>{pecahanTeks(kamu.saham, ringkasan.penyebut, pengaturan.bentuk)} · {persenTeks(kamu.saham, ringkasan.penyebut)}</>}</small>
                 </button>
               )}
-              {ubinHero(ringkasan, sembunyiNominal).map(ubin => (
+              {ubinHero(ringkasan, sembunyiNominal, hartaKosong, !!kasus.hartaDilewati).map(ubin => (
                 <div key={ubin.label} className={ubin.tahan ? 'uh tahan' : ubin.lebar ? 'uh lebar' : 'uh'}><span className="lbl">{ubin.label}</span><b>{ubin.nilai}</b>{ubin.kecil && <small>{ubin.kecil}</small>}</div>
               ))}
             </div>
@@ -491,6 +515,8 @@ function HasilOkLayar({ kasus, idSesi, tujuan, kirim, saatDikerjakan, soal, urut
       {/* Bento (acuan-hasil-final.html): daftar + kolom info → pohon & tabel → bagikan · selanjutnya · pelajari.
           Ubin yang tidak ada isinya untuk kasus ini tidak dirender. HP: satu kolom, urutan = urutan DOM. */}
       <div className="tata-hasil">
+        <PanelPerubahan daftar={perubahan} tampilkanUang={!sembunyiNominal} saatTutup={() => { tutupPerubahan(); segarkan(); }}
+          saatKembali={kasusLama ? () => { tutupPerubahan(); kirim({ jenis: 'UBAH_KASUS', ubah: () => kasusLama }); } : undefined} />
         {soalGharqa && <GharqaLatihan soal={soalGharqa} namaDari={namaTabel} jangkar={jangkarGharqa} terbuka={jawabanTerbuka} bantuan={bantuanTabel}
           kodeSoal={soal?.id} revisiSoal={soal?.revisiId} saatKosongkan={saatKosongkanTabel} saatPercobaan={saatPercobaanTabel} />}
         {tabelSoal && <TabelLatihan kodeSoal={soal?.id} revisiSoal={soal?.revisiId} tabel={tabelSoal} namaDari={namaTabel} mode="latihan" jangkar={jangkarSoal} terbuka={jawabanTerbuka} bantuan={bantuanTabel} saatKosongkan={saatKosongkanTabel} saatPercobaan={saatPercobaanTabel} />}
@@ -522,6 +548,7 @@ function HasilOkLayar({ kasus, idSesi, tujuan, kirim, saatDikerjakan, soal, urut
           {hasilBiasa && !hartaKosong && !menunggu && !gharqaDitahan && !adalahBelajar && (
             <PiutangKartu hasil={hasilBiasa} bersih={ringkasan.tirkah.bersih} penerima={ringkasan.penerima.map(({ id, nama }) => ({ id, nama }))} />
           )}
+          <DasarKeadaan ringkasan={ringkasan} />
           {madzhab !== 'syafii' && <p className="catatan-madzhab">{t('hitung.madzhab_sumber_kitab', { nama: namaMadzhab(madzhab) })}</p>}
           {adalahBelajar && !sedangMenebak && (
             <BandingMadzhab kasus={kasus} aktif={madzhab} sembunyiNominal={sembunyiNominal}
@@ -556,6 +583,8 @@ function HasilOkLayar({ kasus, idSesi, tujuan, kirim, saatDikerjakan, soal, urut
               saatPutar={bolehAliran ? () => setPutaranAliran(putaranAliran + 1) : undefined} />
             {!sedangMenebak && <div className="panel-tabel-hasil">
               <h3 id="judul-tabel-faraidh" className="judul-panel">{umumRantai ? t('hasil.munasakhat.tabel_munasakhat') : ringkasan.taqdir ? t('hasil.ditahan.tabel_kemungkinan') : ringkasan.gharqa ? t('hasil.gharqa.tabel_per_harta') : t('hitung.tabel_faraidh')}</h3>
+              {umumRantai && <KartuBabak graf={kasus.graf} ringkasan={ringkasan} rantai={rantai!.langkah} />}
+              <p className="petunjuk-geser">{t('hasil.geser_tabel')}</p>
               <div className="wadah-tabel">{tabel}</div>
             </div>}
           </div>
@@ -566,7 +595,7 @@ function HasilOkLayar({ kasus, idSesi, tujuan, kirim, saatDikerjakan, soal, urut
           <p className="sub-kartu">{t('hasil.pelajari_sub')}</p>
           <KartuLangkah daftarBab={daftarBab} dataPeran={dataPeran} ringkasan={ringkasan} sembunyiNominal={sembunyiNominal} terkunci={sedangMenebak} adalahBelajar={adalahBelajar} pohon={pohon} linimasa={linimasa} babak={babakLinimasa} />
           {!adalahBelajar && bolehUbah && <DaftarAksi daftar={[
-            { ikon: 'rujukan', judul: t('hasil.bandingkan_madzhab'), keterangan: t('hasil.bandingkan_madzhab_ket'), saatPilih: () => setMadzhabTerbuka(true) },
+            { ikon: 'rujukan', judul: t('hasil.bandingkan_madzhab'), keterangan: t('hasil.bandingkan_madzhab_ket'), saatPilih: () => setBandingTerbuka(true) },
           ]} />}
         </section>
       </div>
@@ -578,20 +607,23 @@ function HasilOkLayar({ kasus, idSesi, tujuan, kirim, saatDikerjakan, soal, urut
             <span className="jumlah-khi">{t('hasil.khi.jumlah', { jumlah: catatanKhi.length })}</span>
           </p>
         )}
-        <p>{t('hitung.hasil_ini_menurut_madzhab_syafi_i')} {t('hitung.nemu_yang_janggal')} <a href={TAUTAN_LAPORAN} target="_blank" rel="noopener">{t('umum.laporkan_ke_pengembang')}</a>.</p>
+        <p className="hanya-cetak">{t('hasil.cetak_jejak', { aplikasi: NAMA_APLIKASI, versi: VERSI_APLIKASI, madzhab: namaMadzhab(madzhab), tanggal: new Date(waktuHitung).toLocaleDateString('id-ID', { day: 'numeric', month: 'long', year: 'numeric' }) })}</p>
+        <p>{t('hasil.kaki_menurut_madzhab', { nama: namaMadzhab(madzhab) })}{TAUTAN_LAPORAN && <> {t('hitung.nemu_yang_janggal')} <a href={TAUTAN_LAPORAN} target="_blank" rel="noopener">{t('umum.laporkan_ke_pengembang')}</a>.</>}</p>
         {(bolehUbah || hapusDiKaki) && (
           <div className="aksi-kaki">
             {bolehUbah && <button type="button" className="tautan-aksi" onClick={ubahData}>{t('hitung.ubah_data_2')}</button>}
-            {bolehUbah && <button type="button" className="tautan-aksi" onClick={() => setKonfirmasiUlangi(true)}>{t('umum.reset')}{t('hitung.skenario')}</button>}
+            {bolehUbah && <button type="button" className="tautan-aksi" onClick={() => setKonfirmasiUlangi(true)}>{t('umum.reset_skenario_2')}</button>}
             {hapusDiKaki && <button type="button" className="tautan-aksi tautan-bahaya" onClick={() => setKonfirmasiHapus(true)}>{t('hasil.bagikan_lembar.hapus_kasus')}</button>}
           </div>
         )}
       </footer>
       {konfirmasiUlangi && (
-        <KonfirmasiKasusBaru kasus={kasus} judul={t('umum.reset_skenario')} labelLanjut={t('umum.reset')} saatBatal={() => setKonfirmasiUlangi(false)}
+        <KonfirmasiKasusBaru kasus={kasus} saatBatal={() => setKonfirmasiUlangi(false)}
           saatLanjut={() => { setKonfirmasiUlangi(false); kirim({ jenis: 'ULANGI' }); }} />
       )}
 
+      {bandingTerbuka && <ModalBandingMadzhab kasus={kasus} aktif={madzhab} sembunyiNominal={sembunyiNominal} saatTutup={() => setBandingTerbuka(false)}
+        saatPilih={ruleset => { setBandingTerbuka(false); kirim({ jenis: 'UBAH_KASUS', ubah: k => aturMadzhab(k, ruleset) }); }} />}
       {khiTerbuka && <PanelKhi daftar={catatanKhi} madzhab={madzhab} saatTutup={() => setKhiTerbuka(false)} />}
       {madzhabTerbuka && <DialogMadzhab awal={madzhab} saatBatal={() => setMadzhabTerbuka(false)}
         saatPakai={ruleset => { setMadzhabTerbuka(false); kirim({ jenis: 'UBAH_KASUS', ubah: k => aturMadzhab(k, ruleset) }); }} />}
@@ -617,12 +649,13 @@ function HasilOkLayar({ kasus, idSesi, tujuan, kirim, saatDikerjakan, soal, urut
       {lembarTerbuka && (
         <LembarBagikan teks={teksRingkasan} saatTutup={() => setLembarTerbuka(false)}
           saatKirim={() => void kirimTeks()} saatSalin={() => void salinTeks()} saatUnduh={() => unduhKasus(kasus)}
+          saatCetak={() => { setLembarTerbuka(false); setTimeout(() => window.print(), 0); }}
           tautan={bagikan && bolehUbah ? { judul: sudahDibagikan(idSesi) ? t('bagikan.kelola') : t('hasil.bagikan_tautan'), saatPilih: () => { setLembarTerbuka(false); setBagikanTerbuka(true); } } : undefined}
-          saatHapusKasus={!hanyaBaca && saatHapusKasus ? () => { setLembarTerbuka(false); setKonfirmasiHapus(true); } : undefined} />
+          saatHapusKasus={!hanyaBaca && saatHapusKasus ? () => { setLembarTerbuka(false); setHapusDariLembar(true); setKonfirmasiHapus(true); } : undefined} />
       )}
       {konfirmasiHapus && (
-        <DialogKonfirmasi judul={t('hitung.hapus_kasus_ini')} labelLanjut={t('umum.hapus')} bahaya saatBatal={() => setKonfirmasiHapus(false)}
-          saatLanjut={() => { setKonfirmasiHapus(false); saatHapusKasus?.(); }}>
+        <DialogKonfirmasi judul={t('hitung.hapus_kasus_ini')} labelLanjut={t('umum.hapus')} bahaya saatBatal={() => { setKonfirmasiHapus(false); if (hapusDariLembar) setLembarTerbuka(true); setHapusDariLembar(false); }}
+          saatLanjut={() => { setKonfirmasiHapus(false); setHapusDariLembar(false); saatHapusKasus?.(); }}>
           <p>{tanpaSimpan ? t('hasil.hapus_kasus.isi_latihan') : t('hasil.hapus_kasus.isi')}</p>
           {bagikan && sudahDibagikan(idSesi) && <p>{t('hitung.hapus_kasus_tautan_dihentikan')}</p>}
         </DialogKonfirmasi>
@@ -642,21 +675,23 @@ function HasilOkLayar({ kasus, idSesi, tujuan, kirim, saatDikerjakan, soal, urut
 }
 
 /** Status, judul, dan kalimat hero menurut jenis kasus (acuan-hasil-final.html: Pasti / Sebagian ditahan / Ditunda / Ditahan). */
-function teksHero(ringkasan: RingkasanHasil, daftarMayit: string[], namaPewaris: string, madzhab: Ruleset): { status: string; ditahan: boolean; judul: string; kalimat: string } {
-  const nama = namaPewaris || t('hitung.almarhum');
+function teksHero(ringkasan: RingkasanHasil, daftarMayit: string[], namaPewaris: string, graf: Kasus['graf'], madzhab: Ruleset): { status: string; ditahan: boolean; judul: string; kalimat: string } {
+  const nama = namaPewaris || sebutanAlmarhum(graf);
   if (ringkasan.jenis === 'menunggu') return { status: t('hasil.ditahan.status_ditunda'), ditahan: true, judul: t('hasil.ditahan.judul_menunggu'), kalimat: t('hasil.titipan.menunggu_isi') };
   if (ringkasan.gharqa?.skenario) return { status: t('hasil.ditahan.ditahan'), ditahan: true, judul: t('hasil.gharqa.judul_ditahan'), kalimat: t('hasil.titipan.gharqa_ditahan') };
   if (ringkasan.gharqa) return { status: t('hasil.status_pasti'), ditahan: false, judul: t('hasil.pembagian_harta_nama', { nama: daftarMayit.join(t('umum.dan')) }), kalimat: t('hasil.titipan.gharqa_pembuka') };
   if (ringkasan.ditahan && ringkasan.ditahan.nominal > 0n) return { status: t('hasil.ditahan.status_sebagian'), ditahan: true, judul: t('hasil.ditahan.judul_sebagian', { nama }), kalimat: t('hasil.ditahan.kalimat_sebagian') };
   return {
-    status: t('hasil.status_pasti'), ditahan: false,
+    // Selain Syafi'i sebagian titik bersumber nukilan sekunder, jadi "Pasti" terlalu kuat (HSL-009).
+    status: madzhab === 'syafii' ? t('hasil.status_pasti') : t('hasil.status_sesuai_madzhab', { nama: namaMadzhab(madzhab) }), ditahan: false,
     judul: namaPewaris ? t('hasil.pembagian_harta_nama', { nama: namaPewaris }) : t('hitung.nah_ini_pembagiannya'),
-    kalimat: t('hasil.menurut_madzhab_dibagi', { nama: namaMadzhab(madzhab), jumlah: angka(String(ringkasan.penerima.length)) }),
+    kalimat: t('hasil.menurut_madzhab_dibagi', { nama: namaMadzhab(madzhab), jumlah: angka(String(ringkasan.penerima.length)) })
+      + (daftarMayit.length > 1 ? ` ${t('hasil.munasakhat.melalui_babak', { jumlah: angka(String(daftarMayit.length)) })}` : ''),
   };
 }
 
 /** Dua ubin kecil di hero (selain "Bagianmu"), menurut jenis kasus. */
-function ubinHero(ringkasan: RingkasanHasil, sembunyi: boolean): Array<{ label: string; nilai: string; kecil?: string; tahan?: boolean; lebar?: boolean }> {
+function ubinHero(ringkasan: RingkasanHasil, sembunyi: boolean, hartaKosong: boolean, hartaDilewati: boolean): Array<{ label: string; nilai: string; kecil?: string; tahan?: boolean; lebar?: boolean }> {
   const uang = (nilai: bigint) => (sembunyi ? t('hitung.rp') : formatRupiahRingkas(nilai));
   const daftarNama = (daftar: Array<{ nama: string }>) => daftar.map(orang => orang.nama).join(', ');
   const ditahan = ringkasan.ditahan;
@@ -674,16 +709,20 @@ function ubinHero(ringkasan: RingkasanHasil, sembunyi: boolean): Array<{ label: 
       { label: t('hasil.ditahan.ditahan'), nilai: uang(ditahan.nominal), kecil: t('hasil.ditahan.untuk_nama', { nama: daftarNama(ditahan.orang) }), tahan: true }];
   }
   // Ubin lebar penuh: nominal utuh seperti mockup (bukan ringkas).
+  // Harta 0 bukan "disembunyikan demi privasi": katakan belum diisi (HSL-016).
+  if (hartaKosong) return [{ label: t('hasil.harta_dibagi'), nilai: t('hasil.harta_belum_diisi'), kecil: hartaDilewati ? t('hasil.nominal_tidak_dihitung') : t('hasil.harta_belum_diisi_ket'), lebar: true }];
   return [{ label: t('hasil.harta_dibagi'), nilai: sembunyi ? t('hitung.rp') : formatRupiah(ringkasan.tirkah.bersih), kecil: t('hasil.sudah_bersih_utang_wasiat'), lebar: true }];
 }
 
-/** Tiga keadaan kotak di pohon kaca: wafat (garis putus), menerima (hijau), tidak menerima (redup). */
+/** Lima keadaan kotak di pohon kaca; gaya tiap swatch sama dengan kotaknya (komponen.css, blok "pohon kaca") (HSL-140). */
 function Legenda() {
   return (
     <div className="legenda" aria-label={t('hitung.keterangan_pohon')}>
-      <span><i className="kotak almarhum" />{t('hitung.legenda_wafat')}</span>
+      <span><i className="kotak almarhum" />{t('hitung.legenda_pewaris')}</span>
+      <span><i className="kotak meninggal" />{t('hitung.legenda_wafat')}</span>
       <span><i className="kotak menerima" />{t('hitung.legenda_menerima')}</span>
-      <span><i className="kotak putus" />{t('hitung.legenda_tidak_menerima')}</span>
+      <span><i className="kotak terhalang" />{t('hitung.legenda_terhalang')}</span>
+      <span><i className="kotak putus" />{t('hitung.legenda_tidak_mewarisi')}</span>
     </div>
   );
 }

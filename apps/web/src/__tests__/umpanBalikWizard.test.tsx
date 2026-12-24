@@ -27,7 +27,7 @@ describe('C1-1 tambah cepat terlihat menambah', () => {
   it('mengetik langsung membuang baris "sekarang" yang sudah basi', () => {
     render(<Papan kasus={{ ...kasusBaru('L'), pintu: 'baru' }} langkah={2} />);
     fireEvent.click(screen.getByRole('button', { name: '+1 jt' }));
-    fireEvent.change(screen.getByLabelText('Total harta peninggalan'), { target: { value: '5' } });
+    fireEvent.change(screen.getByLabelText('Total tirkah'), { target: { value: '5' } });
     expect(screen.queryByText(/Ditambah/)).toBeNull();
   });
 });
@@ -37,10 +37,10 @@ describe('C1-2/C1-3 Lanjut tertahan menandai isian', () => {
     render(<Papan kasus={{ ...kasusBaru('L'), pintu: 'baru' }} langkah={2} />);
     const lanjut = screen.getByRole('button', { name: /Lanjut: Keluarga/ });
     fireEvent.click(lanjut);
-    const isian = screen.getByLabelText('Total harta peninggalan');
+    const isian = screen.getByLabelText('Total tirkah');
     expect(isian.getAttribute('aria-invalid')).toBe('true');
     expect(document.querySelector('.kotak-uang')!.className).toContain('galat');
-    expect(screen.getByText(/Isi total harta, harus lebih dari Rp 0/)).toBeTruthy();
+    expect(screen.getAllByText(/Isi total harta, harus lebih dari Rp 0/).length).toBeGreaterThan(0);
     expect(document.activeElement).toBe(isian);
     expect(lanjut.hasAttribute('disabled')).toBe(false);
   });
@@ -61,11 +61,11 @@ describe('C2 komponen seragam', () => {
     expect(document.getElementById('tanya-kewajiban')!.closest('.grup-isian')).toBeTruthy();
   });
 
-  it('dialog bahaya: Hapus merah di kanan, Batal tautan di kiri dan berfokus awal', () => {
+  it('dialog bahaya: Hapus merah di kanan, Batal tombol sekunder di kiri dan berfokus awal', () => {
     render(<DialogKonfirmasi bahaya judul="Hapus Budi?" labelLanjut="Hapus" saatLanjut={() => undefined} saatBatal={() => undefined}><p>x</p></DialogKonfirmasi>);
     const [batal, hapus] = Array.from(document.querySelectorAll('.aksi-konfirmasi button'));
     expect(batal!.textContent).toBe('Batal');
-    expect(batal!.className).toBe('tautan-batal');
+    expect(batal!.className).toContain('aw-btn-secondary');
     expect(hapus!.className).toContain('aw-btn-danger');
     expect(document.activeElement).toBe(batal);
   });

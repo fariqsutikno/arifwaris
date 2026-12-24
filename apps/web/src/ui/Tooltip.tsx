@@ -5,6 +5,7 @@
 import { useId, useLayoutEffect, useRef, useState, type ReactNode } from 'react';
 import { cariIstilah } from '../konten/sumber';
 import { useBahasa } from '../preferensi';
+import { Ikon } from './Ikon';
 
 const JARAK = 8;
 
@@ -39,7 +40,8 @@ function useTooltip() {
     // Di HP satu ketukan memicu mouseenter + focus + click berurutan; kalau click membalik keadaan, tooltip
     // langsung tertutup lagi. Jadi ketukan selalu membuka; menutup lewat ketuk di luar (blur) atau Esc.
     onClick: () => setTerbuka(true),
-    onKeyDown: (event: React.KeyboardEvent) => { if (event.key === 'Escape') setTerbuka(false); },
+    // HSL-180: Esc pertama hanya menutup tooltip; lapisan di bawahnya (dialog pembahasan) tak ikut tertutup.
+    onKeyDown: (event: React.KeyboardEvent) => { if (event.key === 'Escape' && terbuka) { event.stopPropagation(); setTerbuka(false); } },
   };
   const isi = (konten: ReactNode) => terbuka && (
     <span ref={kotak} id={id} role="tooltip" className="tooltip" style={{ top: posisi.top, left: posisi.left }}>{konten}</span>
@@ -70,7 +72,7 @@ export function InfoTip({ label, children }: { label: string; children: ReactNod
   const { pemicuProps, isi } = useTooltip();
   return (
     <span className="info-tip">
-      <button type="button" className="tombol-info" aria-label={label} {...pemicuProps}>i</button>
+      <button type="button" className="tombol-info" aria-label={label} {...pemicuProps}><Ikon nama="info" ukuran={20} /></button>
       {isi(children)}
     </span>
   );

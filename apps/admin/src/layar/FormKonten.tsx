@@ -19,6 +19,7 @@ import { identitasOtomatis } from '../editor/identitas';
 import type { NilaiBidang, NilaiForm, NilaiPilihanKuis } from '../editor/nilaiForm';
 import { EditorBlok } from './EditorBlok';
 import { EditorKasus } from './EditorKasus';
+import { tanya } from '../konfirmasi';
 
 export type { Opsi };
 export type OpsiRuntime = Partial<Record<SumberOpsi, Opsi[]>>;
@@ -290,8 +291,8 @@ function EditorPilihanKuis({ label, nilai, saatUbah, bacaSaja, konteks, pembahas
     alasan: nilai.alasan?.filter((_, i) => i !== indeks) ?? null,
   });
   // Mematikan sakelar membuang penjelasan per pilihan; dikonfirmasi bila sudah ada isinya.
-  function alihAlasan(nyala: boolean) {
-    if (!nyala && nilai.alasan?.some(t => t.trim()) && !window.confirm('Hapus semua penjelasan per pilihan?')) return;
+  async function alihAlasan(nyala: boolean) {
+    if (!nyala && nilai.alasan?.some(t => t.trim()) && !await tanya({ judul: 'Hapus semua penjelasan per pilihan?', labelLanjut: 'Hapus', bahaya: true })) return;
     saatUbah({ ...nilai, alasan: nyala ? nilai.daftar.map(() => '') : null });
   }
   return (

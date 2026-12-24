@@ -114,7 +114,7 @@ test('akses email: tombol aktif hanya bila email sah, kesalahan ditunjuk saat me
   expect(screen.getByRole('button', { name: 'Selesai' })).toHaveProperty('disabled', false);
 });
 
-test('klik di luar dialog menutupnya; klik di dalam tidak', async () => {
+test('klik di luar dialog berisian tidak menutupnya (GAY-054); tombol Tutup menutup', async () => {
   const { bagikan } = siapkan();
   const saatTutup = vi.fn();
   render(<DialogBagikan idRiwayat="r1" kasus={kasus()} repo={bagikan} saatTutup={saatTutup} />);
@@ -123,6 +123,9 @@ test('klik di luar dialog menutupnya; klik di dalam tidak', async () => {
   fireEvent.mouseDown(screen.getByRole('radio', { name: /Hanya saya/ }));
   expect(saatTutup).not.toHaveBeenCalled();
   fireEvent.mouseDown(dialog);
+  fireEvent.click(dialog);
+  expect(saatTutup).not.toHaveBeenCalled();
+  fireEvent.click(screen.getAllByRole('button', { name: 'Tutup' })[1]!);
   expect(saatTutup).toHaveBeenCalledTimes(1);
 });
 

@@ -5,6 +5,7 @@ import { jalankan, type HasilMunasakhatOk } from '@waris/latihan';
 import { kasusBaru, type Kasus } from '../kasus';
 import { Hasil } from '../layar/Hasil';
 import { rantaiMunasakhat } from '../hasil/munasakhat';
+import { ringkas } from '../hasil/ringkasan';
 
 const HARTA = 300_000_000n;
 
@@ -20,6 +21,21 @@ function kasusBerlapis(): Kasus {
 }
 
 describe('hasil munasakhat', () => {
+  it('PRK-012: kalimat hero menyebut jumlah babak dan tiap babak punya kartu ringkas', () => {
+    render(<Hasil kasus={kasusBerlapis()} idSesi="uji-munasakhat-babak" tujuan="hitung" kirim={() => {}} />);
+    expect(screen.getByText(/dibagi melalui 2 babak/)).toBeTruthy();
+    expect(screen.getByText('Babak 1')).toBeTruthy();
+    expect(screen.getByText(/Wafat: Budi/)).toBeTruthy();
+    // HSL-144: anak Budi disebut dua sudut, bukan "Anak perempuan" yang relatif ke Budi saja.
+    expect(screen.getAllByText(/Cucu perempuan · anak Budi/).length).toBeGreaterThan(0);
+  });
+
+  it("panel Hitungan membaca 'aul/radd dari semua tahap (W-10): kasus tanpa penyesuaian = daftar kosong", () => {
+    const kasus = kasusBerlapis();
+    const { tentang } = ringkas(kasus, jalankan(kasus));
+    expect(tentang.tahapPenyesuaian).toEqual([]);
+  });
+
   it('rantai: kolom jami\'ah terakhir sama dengan engine, harta mengalir ke mayit kedua lalu diteruskan', () => {
     const kasus = kasusBerlapis();
     const tampil = jalankan(kasus);
@@ -38,15 +54,24 @@ describe('hasil munasakhat', () => {
     expect(rantai[1]!.daftarBagian.reduce((jumlah, bagian) => jumlah + bagian.nominal, 0n)).toBeLessThanOrEqual(rantai[1]!.nominalMasuk);
   });
 
-  it('layar: yang dibagi sekarang, meninggal sebelum dibagi, urutan pembagian, tabel munasakhat', () => {
+  it('layar: yang dibagi sekarang, wafat sebelum dibagi, urutan pembagian, tabel munasakhat', () => {
     render(<Hasil kasus={kasusBerlapis()} idSesi="uji-munasakhat" tujuan="hitung" kirim={() => {}} />);
     expect(screen.getByText(/Yang dibagi sekarang/)).toBeTruthy();
-    expect(screen.getByRole('heading', { name: /Meninggal sebelum dibagi/ })).toBeTruthy();
+    expect(screen.getByRole('heading', { name: /Wafat sebelum dibagi/ })).toBeTruthy();
     const urutan = screen.getByRole('region', { name: 'Urutan pembagian' });
     fireEvent.click(within(urutan).getByRole('button', { name: /^2\. Budi/ }));
-    expect(within(urutan).getByRole('heading', { name: /Budi .*meninggal/ })).toBeTruthy();
+    expect(within(urutan).getByRole('heading', { name: /Budi .*wafat/ })).toBeTruthy();
     expect(screen.getByRole('heading', { name: 'Tabel munasakhat' })).toBeTruthy();
     expect(screen.getAllByText(/Jami'ah akhir/).length).toBeGreaterThan(0);
+    // PRK-003: pengali kolom punya arti awam di tooltip.
+    const pengali = [...document.querySelectorAll('.tabel-munasakhat .pengali')].map(kolom => kolom.closest('.istilah')!);
+    expect(pengali.length).toBeGreaterThan(0);
+    fireEvent.focus(pengali[0]!);
+    expect(screen.getByRole('tooltip').textContent).toMatch(/^dikali \d+ supaya bagian tiap orang bulat$/);
+    // PRK-002: istri pewaris juga ibu mayit kedua, dan itu tertulis di daftar.
+    expect(screen.getAllByText(/Istri pertama \(juga Ibu dari Budi\)/).length).toBeGreaterThan(0);
+    // PRK-012: asal angka orang yang menerima dari dua mayit tertulis di daftar.
+    expect(screen.getAllByText(/= \d+ dari pembagian sebelumnya \+ \d+ dari Budi/).length).toBeGreaterThan(0);
   });
 
   it('langkah demi langkah: tahap per mayit, menyambung bagian, hasil akhir sampai Selesai', () => {
@@ -79,5 +104,15 @@ describe('hasil munasakhat', () => {
     expect(baris.length).toBeGreaterThan(0);
     expect(screen.queryByLabelText('Budi')).toBeNull();
     expect(idPenerima).toBeTruthy();
+  });
+
+  it('layar: panel "Apa yang berubah" muncul setelah susunan diubah, tidak muncul di hasil pertama (W-02)', () => {
+    const dasar = kasusBaru('L');
+    const awal: Kasus = { ...dasar, graf: ['ISTRI', 'ANAK_LK'].reduce((g, kunci) => tambahAhliWaris(g, 'PEWARIS', kunci as 'ISTRI'), dasar.graf), tirkah: { kotor: HARTA, tajhiz: 0n, hutang: 0n, wasiat: 0n } };
+    const { rerender } = render(<Hasil kasus={awal} idSesi="uji-perubahan" tujuan="hitung" kirim={() => {}} />);
+    expect(screen.queryByRole('heading', { name: 'Apa yang berubah' })).toBeNull();
+    rerender(<Hasil kasus={{ ...awal, graf: tambahAhliWaris(awal.graf, 'PEWARIS', 'AYAH') }} idSesi="uji-perubahan" tujuan="hitung" kirim={() => {}} />);
+    expect(screen.getByRole('heading', { name: 'Apa yang berubah' })).toBeTruthy();
+    expect(screen.getByText(/Anak laki-laki: 7\/8 → 17\/24/)).toBeTruthy();
   });
 });

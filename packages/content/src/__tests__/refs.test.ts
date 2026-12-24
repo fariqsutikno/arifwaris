@@ -1,5 +1,5 @@
 import { describe, expect, test } from 'vitest';
-import { DAFTAR_AYAT, DAFTAR_HADITS, DAFTAR_KITAB, JUDUL_BAB, TITIK_DIKAJI, RUJUKAN, rujukanAyat, dalilUntuk, cariRujukan, bacaAyat, bacaPerluVerifikasi, bacaRujukan, KEBERLAKUAN, MATRIKS_KHILAF, cariTitikKhilaf, sqlDaftarRefs, uraiTokenTautan, uraiTautan } from '../index.js';
+import { posisiSyahid, DAFTAR_AYAT, DAFTAR_HADITS, DAFTAR_KITAB, JUDUL_BAB, TITIK_DIKAJI, RUJUKAN, rujukanAyat, dalilUntuk, cariRujukan, bacaAyat, bacaPerluVerifikasi, bacaRujukan, KEBERLAKUAN, MATRIKS_KHILAF, cariTitikKhilaf, sqlDaftarRefs, uraiTokenTautan, uraiTautan } from '../index.js';
 import { BERLAKU_LINTAS_MADZHAB } from '../../../engine/src/rulesets/berlaku.js';
 
 describe('parseRefs — tabel "Dasar dan Rujukan"', () => {
@@ -74,8 +74,13 @@ describe('dalilFor — lapis 3 per baris penjelasan', () => {
   });
 
   test('baris tanpa rujukan dan kode yang tidak ada di KB ditandai', () => {
-    expect(dalilUntuk([])).toEqual({ daftarEntri: [], catatan: ['Langkah ini belum punya rujukan di KB.'] });
-    expect(dalilUntuk(['R99-1'])).toEqual({ daftarEntri: [], catatan: ['Rujukan R99-1 belum tersedia di KB.'] });
+    expect(dalilUntuk([])).toEqual({ daftarEntri: [], catatan: ['Langkah ini belum punya rujukan.'] });
+    expect(dalilUntuk(['R99-1'])).toEqual({ daftarEntri: [], catatan: ['Rujukan R99-1 belum tersedia.'] });
+    // HSL-007: kode khilaf tidak memunculkan catatan; penanda [SYF] diganti nama madzhab.
+    expect(dalilUntuk(['K07-1']).catatan).toEqual([]);
+    // HSL-013: identitas teknis tidak tampil.
+    expect(dalilUntuk(['R01-4']).daftarEntri[0]?.sumber).toBe("Al-Bukhari no. 2742; Muslim no. 1628, hadits Sa'd bin Abi Waqqash");
+    expect(dalilUntuk(['R05-2']).daftarEntri[0]?.klaim).toBe("Urutan ashabah menurut Syafi'i");
   });
 });
 
@@ -101,7 +106,7 @@ describe('teks ayat dari KB bab 1.2', () => {
     expect(r042!.ayat).toEqual([{ label: "An-Nisa' 12", teks: DAFTAR_AYAT[1]!.teks }]);
     const [r141] = dalilUntuk(['R14-1']).daftarEntri;
     expect(r141!.ayat).toEqual([{ label: 'Al-Anfal 75' }, { label: 'Al-Ahzab 6' }]);
-    expect(r141!.peringatan).toContain('Teks ayat Al-Anfal 75, Al-Ahzab 6 belum ada di KB.');
+    expect(r141!.peringatan).toContain('Teks ayat Al-Anfal 75, Al-Ahzab 6 belum tersedia.');
     expect(dalilUntuk(['R09-1']).daftarEntri[0]!.ayat).toEqual([]);   // bukan dalil Al-Qur'an
   });
 });
@@ -226,5 +231,18 @@ describe('Matriks khilaf bab 18.2', () => {
   const KODE_ENGINE = ['K02-3', 'K03-1', 'K04-1', 'K04-2', 'K04-3', 'K05-1', 'K07-1', 'K08-1', 'K09-1'];
   test.each(KODE_ENGINE)('%s yang dipakai engine ada di matriks', kode => {
     expect(cariTitikKhilaf(kode)).toBeDefined();
+  });
+});
+
+describe('ayat utuh Utsmani + syahid imla\'i (T267)', () => {
+  test('ketiga ayat punya terjemah Kemenag', () => {
+    expect(DAFTAR_AYAT.every(ayatIni => (ayatIni.terjemah ?? '').length > 0)).toBe(true);
+    expect(DAFTAR_AYAT[1]!.catatan).toContain('R04-17');
+  });
+  test('syahid imla\'i ditemukan di teks Utsmani, huruf berbeda tetap gagal', () => {
+    const teks = DAFTAR_AYAT[1]!.teks;
+    const posisi = posisiSyahid(teks, 'فَإِن كَانُوا أَكْثَرَ مِن ذَٰلِكَ فَهُمْ شُرَكَاءُ فِي الثُّلُثِ');
+    expect(posisi && teks.slice(...posisi)).toBe('فَإِن كَانُوٓا۟ أَكْثَرَ مِن ذَٰلِكَ فَهُمْ شُرَكَآءُ فِى ٱلثُّلُثِ');
+    expect(posisiSyahid(teks, 'فَلَهُنَّ الثُّلُثَانِ')).toBeUndefined();
   });
 });

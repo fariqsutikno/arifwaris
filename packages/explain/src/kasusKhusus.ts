@@ -8,7 +8,7 @@ import type { DuniaTaqdir, GrafKeluarga, HartaGharqa, HasilGharqa, HasilTaqdir, 
 import { rupiah } from './format.js';
 import type { BagianMunasakhat } from './munasakhat.js';
 import { labelPeran, urutanKe, type SebutanOrang } from './people.js';
-import { buatBaris, gabungDan, kalimat, susun, tekankan, teksKamus, type BarisPenjelasan, type Kamus, type Penyusun, type Potongan, type Sisipan } from './segments.js';
+import { buatBaris, kalimatSelisihPembulatan, gabungDan, kalimat, susun, tekankan, teksKamus, type BarisPenjelasan, type Kamus, type Penyusun, type Potongan, type Sisipan } from './segments.js';
 import { istilahNarasi } from './terms.js';
 
 export type TaqdirOk = Extract<HasilTaqdir, { status: 'OK' }>;
@@ -85,7 +85,7 @@ function pembagianSekarang(hasil: TaqdirOk, sebut: Sebut, penyusun: Penyusun): B
     ? taqdir(penyusun, 'pemberian.mauquf', { mauquf: istilahNarasi(penyusun, 'mauquf') }).concat(kalimat` ${hasil.mauquf}/${hasil.jamiah}${teksNominal(hasil.nominalMauquf)}.`)
     : taqdir(penyusun, 'pemberian.tanpa_mauquf'), refsPemberian(hasil)), 'perhatian'));
   if (tampilkanNominal && hasil.pembulatan.sisaPembulatan > 0n) {
-    daftarBaris.push(buatBaris(susun(penyusun, 'narasi.umum.selisih_pembulatan', { selisih: rupiah(hasil.pembulatan.sisaPembulatan), satuan: rupiah(hasil.pembulatan.satuan) })));
+    daftarBaris.push(buatBaris(kalimatSelisihPembulatan(penyusun, hasil.pembulatan)));
   }
   return { judul: teksKamus(penyusun, 'narasi.taqdir.judul.dibagi_sekarang'), daftarBab: [{ judul: teksKamus(penyusun, 'narasi.taqdir.judul.bagian_sekarang'), daftarBaris }] };
 }
@@ -162,7 +162,9 @@ export function jelaskanGharqa(hasil: GharqaSelesai, graf: GrafKeluarga, keadaan
         : metode === 'mauquf' ? { mauquf: istilahNarasi(penyusun, 'mauquf') } : {}), metode === 'tilad' ? ['R13-19'] : ['R13-10']),
     ] }],
   };
-  const babHarta = (harta: HartaGharqa) => ({
+  const babHarta = (harta: HartaGharqa) => {
+    const sebut = sebutHartaGharqa(graf, hasil, harta, penyusun);
+    return {
     judul: teksKamus(penyusun, 'narasi.gharqa.judul.harta', { mayit: teksSebut(sebut(harta.mayit)) }),
     daftarBaris: [
       ...harta.jejak.flatMap(langkah => (langkah.jenis === 'MUNASAKHAT' && langkah.refs.includes('R13-19')
@@ -176,7 +178,8 @@ export function jelaskanGharqa(hasil: GharqaSelesai, graf: GrafKeluarga, keadaan
         })),
       ...barisMauquf(harta),
     ],
-  });
+    };
+  };
   // 13.0b: ahli waris anggota memuat haml/mafqud → sebagian (atau [MLK] seluruh) harta ditahan.
   const barisMauquf = (harta: HartaGharqa): BarisPenjelasan[] => {
     if (harta.mauqufSemua) return [tekankan(buatBaris(gharqa(penyusun, 'harta_mauquf_semua', { madzhab: namaMadzhab(penyusun, harta.mauqufSemua.ruleset) }), harta.mauqufSemua.refs), 'perhatian')];
@@ -207,7 +210,7 @@ function buatSebut(graf: GrafKeluarga, daftarStatus: DaftarStatus, penyusun: Pen
   return id => {
     const teks = label(id);
     const samaDengan = sePeran.get(teks) ?? [id];
-    return { jenis: 'orang', daftarIdOrang: [id], teks: samaDengan.length > 1 && !graf.orang[id]?.nama ? `${teks} ${urutanKe(penyusun, samaDengan.indexOf(id))}` : teks };
+    return { jenis: 'orang', daftarIdOrang: [id], teks: samaDengan.length > 1 && !graf.orang[id]?.nama ? `${teks} ${urutanKe(penyusun, samaDengan.indexOf(id), samaDengan.length)}` : teks };
   };
 }
 
@@ -232,6 +235,25 @@ function sebutPenerima(penyusun: Penyusun, id: string, sebut: Sebut): Potongan[]
 }
 
 export const teksSebut = (potongan: Potongan): string => potongan.teks;
+
+/**
+ * Sebutan untuk satu harta gharqa. Harta mayit pertama memakai sebutan bersama; harta mayit lain menyebut ahli warisnya
+ * relatif ke mayit itu ("Ibu (dari almarhum kedua)"), bukan ke mayit pertama (HSL-115).
+ */
+export function sebutHartaGharqa(graf: GrafKeluarga, hasil: GharqaSelesai, harta: HartaGharqa, penyusun: Penyusun): Sebut {
+  const bersama = sebutGharqa(graf, hasil, penyusun);
+  const semuaHarta = hasil.status === 'OK' ? hasil.harta : hasil.skenario.flatMap(skenario => skenario.harta);
+  if (harta.mayit === semuaHarta[0]!.mayit || harta.daftarStatus.length === 0) return bersama;
+  const semuaDunia = semuaHarta.flatMap(satu => satu.daftarDunia ?? []);
+  const sendiri = buatSebut(graf, harta.daftarStatus, penyusun, id => sebutanSumber(semuaDunia, graf, id, penyusun));
+  const mayitBersama = bersama(harta.mayit).teks;
+  const mayit = graf.orang[harta.mayit]?.nama ? mayitBersama : mayitBersama.charAt(0).toLowerCase() + mayitBersama.slice(1);
+  return id => {
+    const sebutan = sendiri(id);
+    if (id === harta.mayit) return bersama(id);
+    return graf.orang[id]?.nama ? sebutan : { ...sebutan, teks: teksKamus(penyusun, 'narasi.gharqa.label_dari_mayit', { label: sebutan.teks, mayit }) };
+  };
+}
 
 // ─── Sebutan untuk linimasa ───────────────────────────────────────────────────
 

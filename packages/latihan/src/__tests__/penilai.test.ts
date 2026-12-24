@@ -127,6 +127,7 @@ describe('nilaiKiriman: isian terhadap tabel (spec 2.6 butir 5)', () => {
   });
 });
 
+import { kodePilihan } from '@waris/content';
 import { bacaKirimanKegiatan, nilaiKuis } from '../index.js';
 describe('kuis dan pelajaran lewat server', () => {
   test('soal tabel (tanpa kunci jenis) bukan kiriman kegiatan', () => expect(bacaKirimanKegiatan(dasar, 10)).toBeNull());
@@ -134,9 +135,15 @@ describe('kuis dan pelajaran lewat server', () => {
     const baca = bacaKirimanKegiatan({ jenis: 'kuis', id: UUID(1), slug: 'K-01', indeksPilihan: 2 }, 10);
     expect(baca && baca.ok).toBe(true);
     expect(bacaKirimanKegiatan({ jenis: 'kuis', id: UUID(1), slug: 'K-01', indeksPilihan: 2, benar: true }, 10)).toMatchObject({ ok: false, kode: 'KUNCI_TIDAK_DIKENAL' });
-    expect(nilaiKuis({ pilihan: [1, 2, 3], indeksBenar: 2 }, 2)).toBe(true);
-    expect(nilaiKuis({ pilihan: [1, 2, 3], indeksBenar: 2 }, 0)).toBe(false);
-    expect(nilaiKuis({ pilihan: [1, 2, 3], indeksBenar: 2 }, 7)).toBeNull();
+    const soal = { pilihan: ['satu', 'dua', 'tiga'].map(teks => [{ jenis: 'teks' as const, teks }]), indeksBenar: 2 };
+    const benar = kodePilihan(soal.pilihan[2]!);
+    expect(nilaiKuis(soal, benar)).toEqual({ benar: true, indeksPilihan: 2, kodePilihan: benar });
+    expect(nilaiKuis({ pilihan: [...soal.pilihan].reverse(), indeksBenar: 0 }, benar)).toMatchObject({ benar: true, indeksPilihan: 0 });
+    expect(nilaiKuis(soal, 0)).toMatchObject({ benar: false, kodePilihan: kodePilihan(soal.pilihan[0]!) });
+    expect(nilaiKuis(soal, 7)).toBeNull();
+    expect(nilaiKuis(soal, 'p00000000')).toBeNull();
+    expect(bacaKirimanKegiatan({ jenis: 'kuis', id: UUID(1), slug: 'K-01', kodePilihan: benar }, 10)).toMatchObject({ ok: true, kegiatan: { pilihan: benar } });
+    expect(bacaKirimanKegiatan({ jenis: 'kuis', id: UUID(1), slug: 'K-01', kodePilihan: 'dua' }, 10)).toMatchObject({ ok: false, kode: 'PILIHAN_TIDAK_SAH' });
   });
   describe('kuis bersesi (kejadian kuis server, spec 10.3)', () => {
     const sesi = { id: UUID(9), kodePaket: 'bab-4', modulTerkunci: 3, jumlahSoal: 5, mode: 'langsung', tutup: true };
@@ -279,5 +286,47 @@ describe('bantuan (tangga bantuan)', () => {
     const nilai = (idKolom: string) => { const b = baca({ ...dasar, aksi: 'bukaKolom', bantuan: { idKolom } }); return b.ok ? nilaiKiriman(b.kiriman, soal, 'uji') : b; };
     expect(nilai('zzz')).toMatchObject({ ok: false, kode: 'KOLOM_TIDAK_ADA' });
     expect(nilai('bagian')).toMatchObject({ ok: true, penilaian: { hasilKolom: null, benarSemua: false } });
+  });
+});
+
+// T110: H-17 (minbariyyah, 'aul 24 → 27). Klien lama yang mengirim antrean luring masih per orang, termasuk jangkarnya.
+describe("kiriman lama: jangkar per orang di sel yang kini bersama ('aul)", () => {
+  const soalAul = { kasus: { pewaris: 'L', ahliWaris: ['ISTRI', 'AYAH', 'IBU', 'ANAK_PR', 'ANAK_PR'], harta: 27_000_000n, harapan: { saham: {}, ashlAkhir: 27n } } as KasusSoal, revisiId: 'r' };
+  const buka = nilaiKiriman(kirimanDari({ aksi: 'buka' }), soalAul, 'uji');
+  if (!buka.ok) throw new Error(buka.kode);
+  const tabelAul = buka.penilaian.daftarTabel[0]!;
+  const putri = tabelAul.baris.filter(baris => baris.kelompok.akhir !== undefined).map(baris => baris.id);
+  /** Isian versi lama: 8 per anak perempuan, sel jangkar tidak ikut terkirim. */
+  const isianLama = (jangkar: string, saudarinya = '8', kepala = '27'): IsianTabel => ({
+    kepala: { ashl: '24', akhir: kepala },
+    sel: Object.fromEntries(tabelAul.baris.map(({ id, kunci }) => {
+      const { akhir, ...lain } = kunci;
+      return [id, id === jangkar ? lain : { ...lain, akhir: putri.includes(id) ? saudarinya : akhir! }];
+    })),
+  });
+  const kirim = (isian: IsianTabel, idBaris: string) => nilaiKiriman(kirimanDari({ isian, jangkar: { idBaris, idKolom: 'akhir' } }), soalAul, 'uji');
+  const benar = (hasil: ReturnType<typeof kirim>) => (hasil.ok ? hasil.penilaian.benarSemua : hasil.kode);
+
+  test('diterima dan benar, siapa pun anggota yang menjadi jangkar', () => {
+    expect(putri).toHaveLength(2);
+    for (const id of putri) expect(benar(kirim(isianLama(id), id))).toBe(true);
+  });
+  test('angka saudarinya salah atau kosong → tetap tidak benar', () => {
+    for (const id of putri) for (const salah of ['7', '16', '0', '']) expect(benar(kirim(isianLama(id, salah), id))).toBe(false);
+  });
+  test('kepala kelipatan tetap ditolak bila kolomnya berjangkar, walau jumlahnya sebanding', () => {
+    for (const id of putri) for (const angka of ['8', '16', '24']) expect(benar(kirim(isianLama(id, angka, '54'), id))).toBe(false);
+  });
+  test('sel jangkar yang ikut diisi, dan jangkar karangan di kolom bersama lain, tetap ditolak', () => {
+    const terisi = isianLama('');
+    expect(benar(kirim(terisi, putri[0]!))).toBe('JANGKAR_BUKAN_CALON');
+    const hasil = nilaiKiriman(kirimanDari({ isian: isianLama(putri[0]!), jangkar: { idBaris: putri[0]!, idKolom: 'ashl' } }), soalAul, 'uji');
+    expect(benar(hasil)).toBe('JANGKAR_BUKAN_CALON');
+  });
+  test('tanpa jangkar: angka per orang yang berbeda tidak dibenarkan karena jumlahnya kebetulan pas', () => {
+    const isian = isianLama('');
+    isian.sel[putri[0]!]!.akhir = '7'; isian.sel[putri[1]!]!.akhir = '9';
+    const hasil = nilaiKiriman(kirimanDari({ isian }), soalAul, 'uji');
+    expect(hasil.ok && hasil.penilaian.benarSemua).toBe(false);
   });
 });

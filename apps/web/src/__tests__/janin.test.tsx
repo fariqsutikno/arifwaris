@@ -3,6 +3,7 @@ import { useState } from 'react';
 import { expect, it } from 'vitest';
 import { tambahAhliWaris } from '../checklist';
 import { kasusBaru, rapikanKeadaan, type Kasus } from '../kasus';
+import { buatBagian, kekuranganBagian } from '../kelompok';
 import { PertanyaanHamil } from '../layar/keadaan/PertanyaanHamil';
 
 let terakhir: Kasus;
@@ -72,4 +73,15 @@ it('pilihan ayah janin menyebut almarhum, bukan "Kerabat"', () => {
   fireEvent.click(screen.getByRole('button', { name: /Lanjut/ }));
   expect(screen.getByRole('radio', { name: 'Almarhum' })).toBeTruthy();
   expect(screen.queryByRole('radio', { name: 'Kerabat' })).toBeNull();
+});
+
+it('janin dari pewaris menjawab bagian anak "Ya" (tidak macet di kanvas)', () => {
+  render(<Uji awal={keluargaAhmad()} />);
+  fireEvent.click(screen.getByRole('radio', { name: /^Ada$/ }));
+  fireEvent.click(screen.getByRole('button', { name: /Tambah/ }));
+  fireEvent.click(screen.getByRole('radio', { name: /Istri/ }));
+  fireEvent.click(screen.getByRole('button', { name: /Lanjut/ }));
+  fireEvent.click(screen.getAllByRole('radio')[0]!);
+  fireEvent.click(screen.getByRole('button', { name: /Lanjut/ }));
+  expect(kekuranganBagian(terakhir, buatBagian('anak', 'PEWARIS'))).not.toContainEqual({ jenis: 'jawaban' });
 });

@@ -4,6 +4,11 @@ import { useEffect, useState } from 'react';
 import { PERISTIWA_KONTEN_BARU } from '../konten/sinkron';
 import { t } from '../terjemah';
 import { Ikon } from './Ikon';
+import { IndikatorLuring } from './IndikatorLuring';
+import { PeringatanPenyimpanan } from './PeringatanPenyimpanan';
+
+/** Spanduk menimpa konten layar; sesudah ini hilang sendiri (kontennya sudah di cache, muat berikutnya otomatis memakainya). VIS-028 */
+const SPANDUK_HILANG_MS = 15_000;
 
 export function PembaruanKonten() {
   const [ada, setAda] = useState(false);
@@ -12,8 +17,16 @@ export function PembaruanKonten() {
     window.addEventListener(PERISTIWA_KONTEN_BARU, tandai);
     return () => window.removeEventListener(PERISTIWA_KONTEN_BARU, tandai);
   }, []);
-  if (!ada) return null;
+  useEffect(() => {
+    if (!ada) return;
+    const jam = window.setTimeout(() => setAda(false), SPANDUK_HILANG_MS);
+    return () => window.clearTimeout(jam);
+  }, [ada]);
+  if (!ada) return <><IndikatorLuring /><PeringatanPenyimpanan /></>;
   return (
+    <>
+    <IndikatorLuring />
+    <PeringatanPenyimpanan />
     <div className="pembaruan-konten" role="alert">
       <Ikon nama="segarkan" />
       <p>
@@ -22,5 +35,6 @@ export function PembaruanKonten() {
       </p>
       <button type="button" className="pembaruan-tutup" aria-label={t('umum.tutup')} onClick={() => setAda(false)}><Ikon nama="salah" ukuran={16} /></button>
     </div>
+    </>
   );
 }

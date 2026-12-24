@@ -119,7 +119,7 @@ describe.skipIf(!URL_DB)('supabase lokal', () => {
       .rejects.toThrow(/zona waktu/);
     expect((await biasa.peringkat.ringkasanSaya()).xpTotal).toBe(0);
     expect(await biasa.peringkat.pekanSaya()).toMatchObject({
-      peringkat: null, xp: 0, asalXp: { pelajaran: 0, soal: 0, kuis: 0, hariAktif: 0 }, hariBelajar: [],
+      peringkat: null, xp: 0, asalXp: { pelajaran: 0, soal: 0, kuis: 0, hariAktif: 0 }, hariBelajar: [], hariPekanLalu: 0,
     });
 
     const anonim = buatRepositoriSupabase(createClient(URL_DB!, KUNCI_ANON, { auth: { persistSession: false } }));

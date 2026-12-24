@@ -17,7 +17,7 @@ const namaKelompok = (kunci: KunciKelompok) => ({
   mengenal: t('profil.kel_mengenal'), menyaring: t('profil.kel_menyaring'), membagi: t('profil.kel_membagi'), menghitung: t('profil.kel_menghitung'), lanjutan: t('profil.kel_lanjutan'),
 })[kunci];
 const TINGKAT_DARI_ATAS = [4, 3, 2, 1, 0] as const;
-export const WARNA_TINGKAT = ['#c8d2c6', '#e0b25c', '#a7d5b9', '#4fa877', '#1b5e3d'] as const;
+export const WARNA_TINGKAT = ['var(--tingkat-0)', 'var(--tingkat-1)', 'var(--tingkat-2)', 'var(--tingkat-3)', 'var(--tingkat-4)'] as const;
 const URUTAN_TINGKAT_SOAL: readonly Tingkat[] = ['dasar', 'menengah', 'sulit'];
 
 export function BagianPenguasaan({ ringkasan, rekor, pengunjung = false }: { ringkasan: readonly BabRingkas[]; rekor: RekapLatihanServer['rekor']; pengunjung?: boolean }) {

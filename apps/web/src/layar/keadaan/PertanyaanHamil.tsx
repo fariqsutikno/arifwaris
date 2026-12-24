@@ -1,4 +1,4 @@
-// Pertanyaan hamil (spec 1.1, 1.3): bawaan "Tidak". "Ya" → dialog janin:
+// Pertanyaan hamil (spec 1.1, 1.3): kasus baru tanpa jawaban bawaan (wajib dipilih, LAB-022); kasus lama dan Latihan: bawaan "Tidak". "Ya" → dialog janin:
 // siapa → dari siapa → sudah lahir? Di kanvas ia ditanya per kartu calon ibu (`kartu`, siapa sudah jelas, jadi langkah "siapa" dilewati);
 // pertanyaan umum (tanpa `kartu`) hanya untuk calon di luar `kecuali` dan menyebut mereka, dan di Latihan untuk semua calon. Janin tersimpan sebagai satu node dalamKandungan per ibu [R13-3].
 // Bayi yang lahir lalu wafat diteruskan ke DialogKeadaan supaya masuk urutan wafat lewat jalur yang sama.
@@ -6,8 +6,9 @@
 import { useEffect, useId, useRef, useState } from 'react';
 import type { IdOrang } from '@waris/engine';
 import { hapusAhliWaris } from '../../checklist';
+import { tandaiDijawab } from '../../isianBagian';
 import type { Kasus } from '../../kasus';
-import { calonIbuJanin, janinLahir, namaSingkat, tambahJanin } from '../../keadaanOrang';
+import { babakAsal, calonIbuJanin, janinLahir, namaJelas, namaSingkat, tambahJanin } from '../../keadaanOrang';
 import { Tombol } from '../../ui/komponen';
 import { DialogKonfirmasi } from '../../ui/Dialog';
 import { DialogKeadaan } from './DialogKeadaan';
@@ -30,12 +31,21 @@ type LayarJanin =
 /** "Istri 1 atau Istri 2", "A, B, atau C". */
 const gabungAtau = (nama: string[]) => (nama.length <= 1 ? nama.join('') : `${nama.slice(0, -1).join(', ')} ${t('hitung.atau')} ${nama.at(-1)}`);
 
+/** Calon dari babak lain disebut dengan pemiliknya ('Istri almarhum'), supaya tidak terbaca istri {mayit} (LAB-062). */
+const namaCalon = (kasus: Kasus, idIbu: IdOrang, idMayit: IdOrang) => {
+  const asal = babakAsal(kasus, idIbu);
+  return asal && asal !== idMayit ? namaJelas(kasus, idIbu) : namaSingkat(kasus, idIbu);
+};
+
 export function PertanyaanHamil({ kasus, idMayit, ubah, kartu, kecuali }: Props) {
   const id = useId();
   const calon = calonIbuJanin(kasus, idMayit).filter(c => (kartu ? c.idIbu === kartu : !kecuali?.includes(c.idIbu)));
   const janinBabak = Object.values(kasus.graf.orang)
     .filter(o => o.statusHidup === 'dalamKandungan' && calon.some(c => c.idIbu === o.idIbu)).map(o => o.id);
   const [ada, setAda] = useState(janinBabak.length > 0);
+  // Kasus baru: belum dijawab sampai "Tidak" atau janin tercatat; kasus tanpa `hamilDijawab` dianggap sudah dijawab "Tidak".
+  const terjawab = !kasus.hamilDijawab || janinBabak.length > 0 || calon.every(satu => kasus.hamilDijawab!.includes(satu.idIbu));
+  const tandaiHamilDijawab = (k: Kasus): Kasus => (k.hamilDijawab ? { ...k, hamilDijawab: [...new Set([...k.hamilDijawab, ...calon.map(satu => satu.idIbu)])] } : k);
   const [layar, setLayar] = useState<LayarJanin | null>(null);
   const [pilihan, setPilihan] = useState<string | null>(null);
   const [bayiWafat, setBayiWafat] = useState<IdOrang | null>(null);
@@ -43,6 +53,8 @@ export function PertanyaanHamil({ kasus, idMayit, ubah, kartu, kecuali }: Props)
   const wadah = useRef<HTMLDivElement>(null);
   useEffect(() => { wadah.current?.querySelector<HTMLElement>('[role=radio]')?.focus(); }, [layar?.jenis]);
   const mayit = namaSingkat(kasus, idMayit);
+  // Kartu orang tak bernama di babak almarhum selain pewaris disebut dengan pemiliknya ("Istri Anak laki-laki"), bukan "Istri" saja (LAB-067).
+  const namaKartu = (idKartu: IdOrang) => (!kasus.graf.orang[idKartu]?.nama && idMayit !== kasus.graf.idPewaris ? `${namaSingkat(kasus, idKartu)} ${mayit}` : namaSingkat(kasus, idKartu));
 
   const hapusJanin = (daftar: IdOrang[]) => ubah(k => ({ ...k, graf: daftar.reduce((graf, idJanin) => hapusAhliWaris(graf, idJanin), k.graf) }));
   const ke = (berikut: LayarJanin | null) => { setLayar(berikut); setPilihan(null); };
@@ -53,9 +65,12 @@ export function PertanyaanHamil({ kasus, idMayit, ubah, kartu, kecuali }: Props)
       case 'siapa': return pilihan ? ke({ jenis: 'dariSiapa', idIbu: pilihan }) : undefined;
       case 'dariSiapa': {
         if (!pilihan) return;
-        const baru = tambahJanin(kasus, layar.idIbu, pilihan === 'lain' ? undefined : pilihan);
+        const idAyah = pilihan === 'lain' ? undefined : pilihan;
+        const baru = tambahJanin(kasus, layar.idIbu, idAyah);
         const idJanin = Object.keys(baru.graf.orang).find(idLain => !kasus.graf.orang[idLain])!;
-        ubah(() => baru);
+        const terjawab = tandaiHamilDijawab(baru);
+        // Janin adalah anak ayahnya: bagian anak sudah terjawab "Ya", jadi tidak dituntut lagi di kanvas [R13-1].
+        ubah(() => (idAyah ? tandaiDijawab(terjawab, idAyah, 'anak', true) : terjawab));
         return ke({ jenis: 'lahir', idJanin });
       }
       case 'lahir':
@@ -85,7 +100,9 @@ export function PertanyaanHamil({ kasus, idMayit, ubah, kartu, kecuali }: Props)
   };
   const mulaiDariKartu = () => (janinBabak.length === 0 && kartu ? ke({ jenis: 'dariSiapa', idIbu: kartu }) : undefined);
   const pilihAda = () => { setAda(true); mulaiDariKartu(); };
-  const pilihTidakAda = () => (janinBabak.length > 0 ? setKonfirmasiHapus(true) : setAda(false));
+  // Dialog dibatalkan sebelum ada janin: jawaban kembali ke "Tidak", bukan "Ya" tanpa janin (LAB-023).
+  const batalDialog = () => { ke(null); if (kartu && janinBabak.length === 0) setAda(false); };
+  const pilihTidakAda = () => { if (janinBabak.length > 0) { setKonfirmasiHapus(true); return; } setAda(false); ubah(tandaiHamilDijawab); };
 
   const opsi = (daftar: Array<[string, string, string?]>) => (
     <div className="daftar-pintu" role="radiogroup" aria-labelledby={`${id}-tanya`}>
@@ -123,13 +140,14 @@ export function PertanyaanHamil({ kasus, idMayit, ubah, kartu, kecuali }: Props)
     const bisaLanjut = pilihan !== null || (layar.jenis === 'jenisKelamin' && layar.anak.length > 0);
     return (
       <div className="konfirmasi" role="dialog" aria-modal="true" aria-labelledby={`${id}-tanya`} ref={wadah}
-        onKeyDown={event => { if (event.key === 'Escape') ke(null); }}>
+        onKeyDown={event => { if (event.key === 'Escape') batalDialog(); }}>
         <div className="konfirmasi-isi dialog-langkah">
           <h2 id={`${id}-tanya`}>{isi.tanya}</h2>
           {isi.keterangan && <p className="keterangan">{isi.keterangan}</p>}
           {isi.badan}
+          {!bisaLanjut && <p className="kecil redup" role="status">{t('hitung.janin.pilih_dulu')}</p>}
           <div className="aksi-konfirmasi">
-            <button type="button" className="tautan" onClick={() => ke(null)}>{t('umum.batal')}</button>
+            <button type="button" className="tautan" onClick={batalDialog}>{t('umum.batal')}</button>
             <Tombol disabled={!bisaLanjut} onClick={lanjut}>{t('umum.lanjut')}</Tombol>
           </div>
         </div>
@@ -145,17 +163,17 @@ export function PertanyaanHamil({ kasus, idMayit, ubah, kartu, kecuali }: Props)
         saatSelesai={kasusBaru => { setBayiWafat(null); ubah(() => kasusBaru); }} />}
       {konfirmasiHapus && (
         <DialogKonfirmasi judul={t('hitung.janin.hapus_judul')} labelLanjut={t('hitung.penutup.ya_hapus')}
-          saatBatal={() => setKonfirmasiHapus(false)} saatLanjut={() => { hapusJanin(janinBabak); setAda(false); setKonfirmasiHapus(false); }}>
+          saatBatal={() => setKonfirmasiHapus(false)} saatLanjut={() => { hapusJanin(janinBabak); ubah(tandaiHamilDijawab); setAda(false); setKonfirmasiHapus(false); }}>
           <p>{t('hitung.janin.hapus_isi')}</p>
         </DialogKonfirmasi>
       )}
       <section className="penutup-babak" aria-labelledby={`${id}-hamil`}>
         <h3 id={`${id}-hamil`} className={kartu ? 'keadaan-label' : 'pertanyaan-bagian'}>
-          {kartu ? t('hitung.janin.tanya_kartu', { mayit, nama: namaSingkat(kasus, kartu) }) : kecuali ? t('hitung.janin.tanya_calon', { mayit, calon: gabungAtau(calon.map(c => namaSingkat(kasus, c.idIbu))) }) : t('hitung.janin.tanya', { mayit })}
+          {kartu ? t('hitung.janin.tanya_kartu', { mayit, nama: namaKartu(kartu) }) : kecuali ? t('hitung.janin.tanya_calon', { mayit, calon: gabungAtau(calon.map(c => namaCalon(kasus, c.idIbu, idMayit))) }) : t('hitung.janin.tanya', { mayit })}
         </h3>
         <p className={kartu ? 'keterangan-kartu' : 'keterangan'}>{kartu ? t('hitung.janin.tanya_kartu_ket') : t('hitung.janin.tanya_ket')}</p>
         <div className="ya-tidak" role="radiogroup" aria-labelledby={`${id}-hamil`}>
-          <button type="button" role="radio" aria-checked={!ada} onClick={pilihTidakAda}>{kartu ? t('hitung.kanvas.tidak') : t('hitung.janin.tidak_ada')}</button>
+          <button type="button" role="radio" aria-checked={!ada && terjawab} onClick={pilihTidakAda}>{kartu ? t('hitung.kanvas.tidak') : t('hitung.janin.tidak_ada')}</button>
           <button type="button" role="radio" aria-checked={ada} onClick={pilihAda}>{kartu ? t('hitung.kanvas.ya') : t('hitung.janin.ada')}</button>
         </div>
         {ada && (

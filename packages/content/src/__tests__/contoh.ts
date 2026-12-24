@@ -33,7 +33,7 @@ export const CONTOH_SOAL_HITUNG: SoalHitung & { kasus: ContohKasus } = {
 };
 export const CONTOH_FAQ: EntriFaq = { id: 'apa-itu-tirkah', kelompok: 'Fikih', pertanyaan: 'Apa itu tirkah?', jawaban: CONTOH_BLOK.slice(0, 3) };
 export const CONTOH_TANYA_JAWAB: KasusTanyaJawab = {
-  slug: 'uji', judul: 'Uji', jenis: 'Fatwa', ringkasan: 'r', sumber: 's', kasus: CONTOH_BLOK.slice(2, 4), penyelesaian: CONTOH_BLOK.slice(5, 7),
+  slug: 'uji', judul: 'Uji', jenis: 'Fatwa', madzhab: 'Syafi\'i', ringkasan: 'r', sumber: 's', kasus: CONTOH_BLOK.slice(2, 4), penyelesaian: CONTOH_BLOK.slice(5, 7),
 };
 const ayat = DAFTAR_AYAT[0]!;
 export const CONTOH_SYAHID: Syahid = { surah: ayat.surah, ayat: ayat.ayat, hukum: 'h', syahid: ayat.teks.slice(0, 12), rujukan: 'R04-2' };

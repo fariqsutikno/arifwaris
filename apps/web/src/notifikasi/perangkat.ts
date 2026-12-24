@@ -3,6 +3,7 @@
 // tanpa kunci VITE_VAPID_PUBLIK atau tanpa login, hanya notifikasi lokal (tampil di perangkat saat aplikasi terbuka di latar).
 // Modul ini diimpor dari main.tsx supaya event beforeinstallprompt tidak terlewat.
 
+import { VERSI_KEBIJAKAN_PRIVASI } from '../akun/persetujuan';
 import type { RepoAkun } from '../akun/sinkron';
 import { bacaMentah, hapusMentah, simpanMentah } from '../penyimpanan';
 import type { Notifikasi } from './gudang';
@@ -38,6 +39,14 @@ export async function mintaIzinNotifikasi(): Promise<NotificationPermission | 't
   return Notification.requestPermission();
 }
 
+const MENIT_AWAL_PENGINGAT_STREAK = 15 * 60 + 30;
+const MENIT_AKHIR_PENGINGAT_STREAK = 17 * 60 + 30;
+/** Satu jendela dengan push server (kandidat_push): 15.30 sampai sebelum 17.30 waktu lokal, sebelum Maghrib di WIB/WITA/WIT (BRD-039, BRD-042). */
+export function dalamJendelaPengingatStreak(waktu: Date): boolean {
+  const menit = waktu.getHours() * 60 + waktu.getMinutes();
+  return menit >= MENIT_AWAL_PENGINGAT_STREAK && menit < MENIT_AKHIR_PENGINGAT_STREAK;
+}
+
 const KUNCI_PUSH_AKTIF = 'arif-waris:push-aktif';
 /** Perangkat ini sudah terdaftar menerima push server; kabar streak/peringkat tidak perlu ditampilkan dua kali. */
 export const pushAktif = (): boolean => bacaMentah(KUNCI_PUSH_AKTIF) === '1';
@@ -52,9 +61,25 @@ export async function tampilkanDiPerangkat(notifikasi: Notifikasi): Promise<void
   });
 }
 
+/** Berkas /assets/ (bernama hash) yang dimuat halaman ini, untuk disimpan service worker sebagai bekal luring. */
+export function alamatAsetDimuat(nama: readonly string[], asal: string): string[] {
+  return [...new Set(nama.filter(alamat => alamat.startsWith(`${asal}/`) && new URL(alamat).pathname.includes('/assets/')))];
+}
+
+const layananLuringAda = (): boolean => import.meta.env.PROD && 'serviceWorker' in navigator;
+
 /** Service worker hanya di build produksi: di dev ia menyimpan berkas lama dan membingungkan HMR. */
 export function daftarkanServiceWorker(): void {
-  if (import.meta.env.PROD && 'serviceWorker' in navigator) void navigator.serviceWorker.register('./sw.js').catch(() => undefined);
+  if (layananLuringAda()) void navigator.serviceWorker.register('./sw.js').catch(() => undefined);
+}
+
+/** Kunjungan pertama belum dilayani service worker, jadi setelah semua layar dimuat halaman menyerahkan daftar berkasnya (PWA-002). */
+export function serahkanAset(): void {
+  if (!layananLuringAda()) return;
+  void navigator.serviceWorker.ready.then(pendaftaran => {
+    const nama = performance.getEntriesByType('resource').map(isi => isi.name);
+    pendaftaran.active?.postMessage({ jenis: 'simpanBerkas', alamat: alamatAsetDimuat(nama, location.origin) });
+  }).catch(() => undefined);
 }
 
 const kunciVapid = (): string | undefined => import.meta.env.VITE_VAPID_PUBLIK as string | undefined;
@@ -76,6 +101,8 @@ export async function sinkronkanLangganan(repo: Pick<RepoAkun, 'pengguna'>, baha
       ?? await pendaftaran.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: dariBase64Url(kunci) as BufferSource });
     const { endpoint, keys } = langganan.toJSON();
     if (!endpoint || !keys?.p256dh || !keys.auth) return false;
+    // Catatan persetujuan lebih dulu dari langganan; gagal catat = langganan tidak disimpan (SEC-012). Sekali per perangkat, bukan tiap masuk.
+    if (!pushAktif()) await repo.pengguna.aturPersetujuan('push', true, VERSI_KEBIJAKAN_PRIVASI);
     await repo.pengguna.simpanLangganan({ endpoint, p256dh: keys.p256dh, auth: keys.auth, bahasa });
     simpanMentah(KUNCI_PUSH_AKTIF, '1');
     return true;
@@ -90,6 +117,7 @@ export async function cabutLangganan(repo: Pick<RepoAkun, 'pengguna'>): Promise<
   try {
     const langganan = await (await navigator.serviceWorker?.getRegistration())?.pushManager.getSubscription();
     if (langganan) {
+      await repo.pengguna.aturPersetujuan('push', false, VERSI_KEBIJAKAN_PRIVASI).catch(() => undefined);
       await repo.pengguna.hapusLangganan(langganan.endpoint).catch(() => undefined);
       await langganan.unsubscribe();
     }

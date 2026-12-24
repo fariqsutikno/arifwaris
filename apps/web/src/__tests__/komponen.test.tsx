@@ -10,9 +10,9 @@ it('KartuAhliWaris: tombol tambah/kurang terhubung', () => {
 });
 
 it('KartuAhliWaris mahjub: label kehalang, tanpa penghitung', () => {
-  render(<KartuAhliWaris nama="Saudara lk kandung" kelompok="saudara" adalahMahjub catatan="Kehalang oleh anak lk" />);
-  expect(screen.getByText('Kehalang (mahjub)')).toBeTruthy();
-  expect(screen.queryByLabelText('Tambah Saudara lk kandung')).toBeNull();
+  render(<KartuAhliWaris nama="Saudara laki-laki kandung" kelompok="saudara" adalahMahjub catatan="Kehalang oleh anak lk" />);
+  expect(screen.getByText('Terhalang (mahjub)')).toBeTruthy();
+  expect(screen.queryByLabelText('Tambah Saudara laki-laki kandung')).toBeNull();
 });
 
 it('LangkahHitung menampilkan kotak Kenapa', () => {

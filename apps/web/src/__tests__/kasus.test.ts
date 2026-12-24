@@ -1,7 +1,52 @@
 import { describe, expect, it } from 'vitest';
 import { tambahAhliWaris, hitungIsian, kurangiAhliWaris } from '../checklist';
 import { bacaBerkasKasus } from '@waris/latihan';
-import { dariJson, kasusBaru, keJson, keJsonDibagikan, rapikanKeadaan, type Kasus } from '../kasus';
+import { jalankan } from '@waris/latihan';
+import { dariBerkas, dariJson, kasusBaru, keJson, keJsonDibagikan, rapikanKeadaan, type Kasus } from '../kasus';
+
+describe('impor berkas v4 tanpa jawaban kelompok (LAB-092)', () => {
+  it('berkas berisi ahli waris tetapi tanpa kelompokDijawab dianggap sudah dijawab; kasus kosong tidak', () => {
+    const tanpaJawaban = (kasus: Kasus) => { const { kelompokDijawab: _k, ...sisa } = kasus; return keJson(sisa as Kasus); };
+    const berisi = { ...kasusBaru('L'), graf: tambahAhliWaris(kasusBaru('L').graf, 'PEWARIS', 'ANAK_LK') };
+    const hasil = dariBerkas(tanpaJawaban(berisi));
+    expect(hasil.berhasil && hasil.kasus.kelompokDijawab?.PEWARIS).toContain('anak');
+    const kosong = dariBerkas(tanpaJawaban(kasusBaru('L')));
+    expect(kosong.berhasil && kosong.kasus.kelompokDijawab).toBeUndefined();
+  });
+
+  // CLAUDE.md prinsip 5: jalan pintas impor tidak boleh menelan pertanyaan wajib; engine tetap bertanya.
+  it.each([
+    ['hidup/wafat belum tahu', { statusHidup: 'tidakDiketahui' as const }],
+    ['hidup tetapi agama kosong', { statusHidup: 'hidup' as const, agama: 'tidakDiketahui' as const }],
+  ])('orang berstatus belum pasti (%s) tetap menghasilkan PERLU_INPUT', (_nama, ubahan) => {
+    const awal = kasusBaru('L');
+    const graf = tambahAhliWaris(awal.graf, 'PEWARIS', 'ANAK_LK');
+    const [idAnak] = hitungIsian(graf, 'PEWARIS').ANAK_LK!;
+    const berkas = { ...awal, graf: { ...graf, orang: { ...graf.orang, [idAnak!]: { ...graf.orang[idAnak!]!, ...ubahan } } } };
+    const { kelompokDijawab: _k, ...tanpaJawaban } = berkas;
+    const dibuka = dariBerkas(keJson(tanpaJawaban as Kasus));
+    expect(dibuka.berhasil && dibuka.kasus.kelompokDijawab?.PEWARIS).toContain('anak');
+    const tampil = dibuka.berhasil && jalankan(dibuka.kasus);
+    expect(tampil && tampil.jenis === 'biasa' && tampil.hasil.status).toBe('PERLU_INPUT');
+  });
+});
+
+describe('impor berkas dengan istri melebihi batas (LAB-091)', () => {
+  it('lima istri sah ditolak saat dibuka, empat diterima', () => {
+    let graf = kasusBaru('L').graf;
+    for (let i = 0; i < 4; i++) graf = tambahAhliWaris(graf, 'PEWARIS', 'ISTRI');
+    const empat = { ...kasusBaru('L'), graf };
+    expect(dariBerkas(keJson(empat)).berhasil).toBe(true);
+    const nikahTerakhir = graf.pernikahan.at(-1)!;
+    const orangTerakhir = graf.orang[nikahTerakhir.idIstri]!;
+    const lima = { ...empat, graf: { ...graf,
+      orang: { ...graf.orang, ISTRI5: { ...orangTerakhir, id: 'ISTRI5' } },
+      pernikahan: [...graf.pernikahan, { ...nikahTerakhir, idIstri: 'ISTRI5' }] } };
+    const ditolak = dariBerkas(keJson(lima));
+    expect(ditolak.berhasil).toBe(false);
+    expect(!ditolak.berhasil && ditolak.pesan).toContain('lebih dari 4 istri');
+  });
+});
 
 describe('kasus', () => {
   it('round-trip JSON menjaga bigint', () => {
@@ -278,12 +323,12 @@ describe('kasus v4 (spec kanvas silsilah 9.1–9.2)', () => {
   });
 });
 
-describe('madzhab kasus', () => {
+describe('mazhab kasus', () => {
   it('ikut tersimpan', () => {
     const hasil = dariJson(keJson({ ...kasusBaru('L'), madzhab: 'hanafi' }));
     expect(hasil.berhasil && hasil.kasus.madzhab).toBe('hanafi');
   });
-  it('madzhab tak dikenal ditolak', () => {
+  it('mazhab tak dikenal ditolak', () => {
     expect(dariJson(keJson({ ...kasusBaru('L'), madzhab: 'zahiri' as never })).berhasil).toBe(false);
   });
 });

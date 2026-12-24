@@ -7,14 +7,13 @@ import { beforeEach, describe, expect, it } from 'vitest';
 import type { IdOrang } from '@waris/engine';
 import { ubahNama } from '../checklist';
 import { jawabHalLain } from '../halLain';
-import { isiBarisTetap, jawabAdaTidak, jawabAnakBersama, jawabKamu, slotTetap, tambahBaris } from '../isianBagian';
+import { BAGIAN_YA_TIDAK, isiBarisTetap, jawabAdaTidak, jawabAnakBersama, jawabKamu, slotTetap, tambahBaris } from '../isianBagian';
 import { jalankan, keInputEngine } from '@waris/latihan';
 import { dariJson, kasusBaru, keJson, rapikanKeadaan, type Kasus } from '../kasus';
 import { jawabLanjutan, pilihKeadaan, type PilihanKeadaan } from '../keadaanBaris';
 import { bagianLengkap, daftarBagian, type Bagian } from '../kelompok';
 import { KanvasKeluarga } from '../layar/keluarga/KanvasKeluarga';
 import { BarisOrang } from '../layar/keluarga/BarisOrang';
-import { PintuLab } from '../layar/PintuLab';
 import { Wizard } from '../layar/Wizard';
 import { aturTahunWafat, turunkanDariWaktu } from '../silsilah';
 import { keadaanAwal, pengurangKeadaan, type Aksi, type KeadaanAplikasi } from '../keadaan';
@@ -124,12 +123,9 @@ describe('aksesibilitas kanvas (spec kanvas 11.8)', () => {
     return <KanvasKeluarga kasus={kasus} ubah={f => setKasus(k => rapikanKeadaan(f(k)))} tandaiKurang={false} saatSelesai={() => undefined} />;
   };
 
-  it('radiogroup berlabel: Pintu, Ya/Tidak, keadaan', () => {
-    const { unmount } = render(<PintuLab saatPilih={() => undefined} />);
-    expect(screen.getByRole('radiogroup', { name: t('hitung.kanvas.pintu_judul') })).toBeTruthy();
-    unmount();
+  it('radiogroup berlabel: Ya/Tidak, keadaan', () => {
     render(<Papan awal={kasusBaru('L')} />);
-    expect(screen.getByRole('radiogroup', { name: 'Waktu almarhum meninggal, apakah beliau punya istri?' })).toBeTruthy();
+    expect(screen.getByRole('radiogroup', { name: 'Waktu almarhum wafat, apakah beliau punya istri?' })).toBeTruthy();
     fireEvent.click(screen.getByRole('radio', { name: 'Ya' }));
     fireEvent.click(screen.getByRole('button', { name: 'Tambah Istri' }));
     expect(screen.getByRole('radiogroup', { name: 'Keadaannya sekarang?' })).toBeTruthy();
@@ -174,5 +170,21 @@ describe('aksesibilitas kanvas (spec kanvas 11.8)', () => {
     for (const kunci of ['hitung.kanvas.tertahan', 'hitung.kanvas.ke_baris', 'hitung.kanvas.lanjut_ke', 'hitung.kanvas.kd_hidup']) {
       expect(t(kunci)).not.toBe(kunci);
     }
+  });
+});
+
+describe('bagian saudara kakek: Ya/Tidak (LAB-001)', () => {
+  it('kartu saudara kakek yang diminta pemeriksa kekurangan punya Ya/Tidak dan lengkap setelah "Tidak"', () => {
+    let kasus: Kasus = { ...kasusBaru('L'), tirkah: { kotor: HARTA, tajhiz: 0n, hutang: 0n, wasiat: 0n } };
+    kasus = aturTahunWafat(kasus, 'PEWARIS', { tahun: 2000, kiraKira: false });
+    for (let putaran = 0; putaran < 10; putaran++) {
+      const bagian = daftarBagian(kasus).find(satu => !bagianLengkap(kasus, satu) && ['orangTua', 'kakekNenek'].includes(satu.jenis));
+      if (!bagian) break;
+      kasus = orangTuaSudahWafat(kasus, bagian);
+    }
+    const saudaraKakek = daftarBagian(kasus).find(bagian => bagian.jenis === 'saudaraKakek' && !bagianLengkap(kasus, bagian))!;
+    expect(saudaraKakek).toBeTruthy();
+    expect(BAGIAN_YA_TIDAK).toContain(saudaraKakek.jenis);
+    expect(bagianLengkap(jawabAdaTidak(kasus, saudaraKakek, false), saudaraKakek)).toBe(true);
   });
 });

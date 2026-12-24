@@ -4,7 +4,7 @@ modul: 7
 urutan: 1
 judul: Empat hubungan bilangan
 tujuan: Setelah pelajaran ini kamu bisa membandingkan dua bilangan dan memilih bilangan gabungan terkecil.
-durasi: 10
+durasi: 8
 tahap: tashih
 prasyarat: 6-3-radd
 singgung: 
@@ -27,7 +27,7 @@ Nisab arba' | empat cara membandingkan dua bilangan
 
 ## Gambaran masalah
 
-Empat istri berbagi satu saham, sedangkan tiga saudara kandung berbagi tiga saham. Saham saudara sudah bulat per orang; saham para istri belum. Kita perlu memperbesar ukuran hitungan tanpa mengubah hak mereka.
+Empat istri berbagi satu [[saham|saham]], sedangkan tiga saudara kandung berbagi tiga saham. Saham saudara sudah bulat per orang; saham para istri belum. Kita perlu memperbesar ukuran hitungan tanpa mengubah hak mereka.
 
 ```tebak
 tanya: Hitung dulu: satu saham harus dibagi rata kepada empat istri, dan tiga saham sudah pas untuk tiga saudara. Seluruh saham dikalikan berapa agar semua bulat?
@@ -65,7 +65,9 @@ rujukan: R10-1, R10-4
 
 ### Memiliki faktor bersama: tawafuq
 
-[[tawafuq]] berarti kedua bilangan tidak saling membagi habis, tetapi mempunyai FPB lebih dari 1. Contohnya 4 dan 6: keduanya dapat dibagi 2, sehingga FPB-nya 2. [[wafq]] adalah bilangan dibagi FPB. Gabungannya 6 dikali wafq 4, yaitu 6 × 2 = 12.
+[[tawafuq]] berarti kedua bilangan tidak saling membagi habis, tetapi mempunyai FPB lebih dari 1. Contohnya 4 dan 6: keduanya dapat dibagi 2, sehingga FPB-nya 2. FPB adalah angka terbesar yang habis membagi keduanya.
+
+Dari FPB kita memperoleh [[wafq]], yaitu bilangan dibagi FPB. Gabungannya 6 dikali wafq 4, yaitu 6 × 2 = 12.
 
 Dua belas petak dapat dibagi menjadi tiga rangkaian empat atau dua rangkaian enam. Mengalikan langsung 4 × 6 menghasilkan 24, padahal setengahnya sudah cukup. Faktor bersama itulah yang mencegah pengali berlebihan.
 
@@ -94,9 +96,10 @@ penutup: Kalau salah satu bilangan **1**, langsung tabayun, sebelum memeriksa ya
 ```soal
 kode: K-7.1-3
 tingkat: menengah
-tanya: Hitung dulu: dua simpanan pengali adalah 6 dan 9. Berapa gabungan terkecilnya?
-- 54 | Belum tepat. 6 dan 9 sama-sama habis dibagi 3, jadi perkalian langsung berlebihan ([[#3c]]).
+tanya: Hitung dulu: pengali minimal (simpanan) dua kelompok adalah 6 dan 9. Berapa gabungan terkecilnya?
 - 9 | Belum tepat. 9 tidak habis dibagi 6 ([[#3b]]).
+- 54 | Belum tepat. 6 dan 9 sama-sama habis dibagi 3, jadi perkalian langsung berlebihan ([[#3c]]).
+- 36 | Belum tepat. 36 habis dibagi 6 dan 9, tetapi bukan yang terkecil; 18 sudah cukup.
 * 18 | Tepat. FPB 6 dan 9 ialah 3 (tawafuq); 6 dikali wafq 3 menghasilkan 18.
 pembahasan: 9 dibagi FPB 3 menghasilkan wafq 3; 6 × 3 = 18.
 rujukan: R10-4
@@ -142,7 +145,7 @@ rujukan: R10-5
 
 ## Memakai hubungan di tempat yang tepat
 
-Empat hubungan tidak hanya muncul pada tashih. Pada [[>6-1-ashlul-masalah]], kita menggabungkan penyebut bagian pasti untuk menemukan ashl. Pada [[>6-3-radd]], penyebut bagian pasangan dan perbandingan penerima radd juga perlu disatukan. Hak fikihnya telah ditentukan lebih dahulu; hubungan bilangan menjaga hitungannya tepat dan sekecil mungkin.
+Empat hubungan tidak hanya muncul pada tashih. Pada [[>6-1-ashlul-masalah]], kita menggabungkan penyebut bagian pasti untuk menemukan ashl. Pada [[>6-3-radd]], penyebut bagian pasangan dan perbandingan penerima [[radd|radd]] juga perlu disatukan. Hak fikihnya telah ditentukan lebih dahulu; hubungan bilangan menjaga hitungannya tepat dan sekecil mungkin.
 
 ```cara-berpikir
 Apakah salah satu bilangan 1? -> gunakan kaidah tabayun
@@ -152,7 +155,7 @@ Apakah FPB lebih dari 1? -> tawafuq, kalikan satu bilangan dengan wafq yang lain
 Jika FPB 1? -> tabayun, kalikan keduanya
 ```
 
-Kesalahan yang sering terjadi ialah selalu mengalikan, menyebut pasangan 1 dan 4 sebagai tadakhul, atau memakai rumus “ambil yang besar” ketika sedang mencari pengali satu kelompok. Periksa tujuan perbandingan lebih dahulu. Rincian yang terakhir akan langsung dipakai pada pelajaran tashih.
+Kesalahan yang sering terjadi ialah selalu mengalikan atau menyebut pasangan 1 dan 4 sebagai tadakhul. Ada juga yang memakai rumus “ambil yang besar” ketika sedang mencari pengali satu kelompok. Periksa tujuan perbandingan lebih dahulu. Rincian yang terakhir akan langsung dipakai pada pelajaran tashih.
 
 ```tebak
 tanya: Jelaskan ke temanmu: kenapa 4 dan 6 bergabung di 12, bukan 24, padahal 3 dan 4 bergabung di 12 dengan cara dikali?
@@ -168,10 +171,11 @@ menyusul: Video 3 menit bernarasi: dua deretan petak digabung menjadi satu deret
 ```soal
 kode: K-7.1-1
 tingkat: menengah
-tanya: Dua simpanan pengali adalah 4 dan 6. Berapa gabungan terkecil?
-* 12 | Tepat. 4 dan 6 tawafuq; 6 dikali wafq 4 menghasilkan 12.
+tanya: Pengali minimal (simpanan) dua kelompok adalah 4 dan 6. Berapa gabungan terkecil?
 - 24 | Belum tepat. Keduanya memiliki FPB 2 sehingga perkalian langsung berlebihan ([[#2]]).
+* 12 | Tepat. 4 dan 6 tawafuq; 6 dikali wafq 4 menghasilkan 12.
 - 6 | Belum tepat. 6 tidak habis dibagi 4 ([[#2]]).
+- 10 | Belum tepat. Simpanan tidak dijumlahkan; digabung dengan empat hubungan bilangan.
 pembahasan: 4 dan 6 tawafuq; 6 dikali wafq 4 menghasilkan 12.
 rujukan: R10-4
 ```
@@ -180,6 +184,7 @@ rujukan: R10-4
 kode: K-7.1-2
 tingkat: menengah
 tanya: Bagaimana menyebut hubungan 1 dan 4 dalam kaidah ini?
+- Tawafuq | Belum tepat. Tawafuq butuh faktor bersama lebih dari 1; bersama angka 1 selalu tabayun.
 * Tabayun | Tepat. Setiap bilangan bersama 1 disebut tabayun dalam kaidah hisab ini.
 - Tadakhul | Belum tepat. Kaidah angka 1 didahulukan ([[#2]]).
 - Tamatsul | Belum tepat. Keduanya tidak sama ([[#2]]).
@@ -191,9 +196,10 @@ rujukan: R10-5
 kode: K-7.1-4
 tingkat: sulit
 tanya: Dewi berkata, "Untuk 8 dan 12, ambil saja yang besar, jadi 12." Bagaimana menilai pendapat Dewi?
-- Benar, sebab 12 lebih besar dari 8 | Belum tepat. Mengambil yang besar hanya berlaku bila yang kecil habis membagi yang besar (tadakhul) ([[#3b]]).
-* Kurang tepat, karena 8 dan 12 tawafuq dengan FPB 4, sehingga gabungannya 24 | Tepat. 8 tidak membagi 12, FPB-nya 4, dan 8 × (12 ÷ 4) = 24.
 - Salah, jawabannya 96 karena keduanya dikalikan | Belum tepat. Perkalian langsung berlebihan bila ada faktor bersama ([[#3c]]).
+- Benar, sebab 12 lebih besar dari 8 | Belum tepat. Mengambil yang besar hanya berlaku bila yang kecil habis membagi yang besar (tadakhul) ([[#3b]]).
+- Kurang tepat, karena 8 dan 12 tabayun sehingga gabungannya 96 | Belum tepat. 8 dan 12 berbagi faktor 4, jadi tawafuq, bukan tabayun.
+* Kurang tepat, karena 8 dan 12 tawafuq dengan FPB 4, sehingga gabungannya 24 | Tepat. 8 tidak membagi 12, FPB-nya 4, dan 8 × (12 ÷ 4) = 24.
 pembahasan: 12 tidak habis dibagi 8, jadi bukan tadakhul. FPB 4 membuat gabungannya 8 × 3 = 24, bukan 12 dan bukan 96.
 rujukan: R10-1, R10-4
 ```

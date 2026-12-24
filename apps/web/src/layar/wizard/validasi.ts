@@ -1,7 +1,7 @@
 // Syarat lanjut tiap langkah wizard. Menerima Kasus (null = jenis kelamin belum dipilih);
 // menyerahkan alasan dalam bahasa pengguna, dipakai bar bawah dan untuk membatasi lompatan stepper.
 
-import { daftarDzawilArham, hitungIsian } from '../../checklist';
+import { kerabatDari } from '../../keadaanOrang';
 import { labelMayit, mayitTanpaAhliWaris } from '../../latihan';
 import type { Kasus } from '../../kasus';
 import { judulPendek } from '../../ringkasanBagian';
@@ -14,10 +14,10 @@ export function alasanBelumLengkap(kasus: Kasus | null, langkah: number): string
   if (!kasus) return t('hitung.pilih_dulu_jenis_kelamin_almarhum');
   // Kasus nyata: jawaban pintu tanpa bawaan, karena menentukan apakah munasakhat perlu ditanyakan (spec kanvas 4).
   if (langkah === 1 && kasus.jenisKasus === 'nyata' && !kasus.pintu) return t('hitung.kanvas.pintu_belum_dijawab');
-  if (langkah === 2 && kasus.tirkah.kotor <= 0n) return t('hitung.isi_total_harta_peninggalan_dulu_harus');
+  if (langkah === 2 && kasus.tirkah.kotor <= 0n && !kasus.hartaDilewati) return t('hitung.isi_total_harta_peninggalan_dulu_harus');
   if (langkah === 3 && kasus.jenisKasus === 'nyata') return alasanKanvasBelumLengkap(kasus);
   if (langkah === 3) {
-    if (!adaAhliWaris(kasus)) return t('hitung.tambahkan_minimal_satu_ahli_waris');
+    if (!adaAhliWaris(kasus)) return t('hitung.pintu_cepat_tanpa_ahli_waris');
     const kartuKurang = mayitTanpaAhliWaris(kasus);
     if (kartuKurang) return t('hitung.latihan.kartu_tanpa_ahli_waris', { nama: labelMayit(kasus, kartuKurang) });
   }
@@ -47,7 +47,6 @@ export function langkahTerjauh(kasus: Kasus | null): number {
 export const bolehDiHasil = (kasus: Kasus | null): boolean =>
   !!kasus && !alasanBelumLengkap(kasus, 1) && adaAhliWaris(kasus);
 
-// [R14-4] dzawil arham tidak punya kunci peran, tetapi bisa menjadi satu-satunya penerima.
+// Berdasar pohon, bukan daftar jenis checklist: kerabat jauh (khalah, 'ammah, cicit) hanya ada di pohon dan mewarisi lewat dzawil arham.
 export const adaAhliWaris = (kasus: Kasus): boolean =>
-  Object.values(hitungIsian(kasus.graf, kasus.graf.idPewaris)).some(daftar => (daftar?.length ?? 0) > 0)
-  || daftarDzawilArham(kasus.graf, kasus.graf.idPewaris).some(id => kasus.graf.orang[id]!.statusHidup !== 'wafat');
+  kerabatDari(kasus, kasus.graf.idPewaris).some(id => kasus.graf.orang[id]!.statusHidup !== 'wafat');

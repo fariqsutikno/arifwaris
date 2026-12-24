@@ -96,22 +96,25 @@ async function perbaruiCapaianAman(servis: Parameters<typeof perbaruiCapaianPeng
 
 // Kuis konsep dan pelajaran: benar/salah kuis dari revisi terbit di server; XP tetap dihitung SQL dari log_kegiatan (sekali per slug).
 type SesiKuis = { id: string; kodePaket: string; modulTerkunci: number | null; jumlahSoal: number; mode: 'langsung' | 'akhir'; tutup: boolean };
-async function catatKegiatan(url: string, userId: string, kegiatan: { jenis: 'kuis' | 'pelajaran'; id: string; slug: string; indeksPilihan?: number; sesi?: SesiKuis }) {
+async function catatKegiatan(url: string, userId: string, kegiatan: { jenis: 'kuis' | 'pelajaran'; id: string; slug: string; pilihan?: string | number; sesi?: SesiKuis }) {
   const servis = createClient(url, Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!, { auth: { persistSession: false } });
   const jenisKonten = kegiatan.jenis === 'kuis' ? 'soal_kuis' : 'materi';
   const { data: entri } = await servis.from('entri_konten').select('revisi_terbit_id').eq('jenis', jenisKonten).eq('slug', kegiatan.slug).maybeSingle();
   if (!entri?.revisi_terbit_id) return galat(400, 'KONTEN_TIDAK_TERBIT');
   let benar: boolean | null = null;
   let babKb: number | null = null;
+  let jawaban: { indeksPilihan: number; kodePilihan: string } | null = null;
   if (kegiatan.jenis === 'kuis') {
     const { data: revisi } = await servis.from('revisi').select('isi').eq('id', entri.revisi_terbit_id).single();
     const isi = bacaIsi('soal_kuis', revisi?.isi);
-    benar = isi.ok ? nilaiKuis(isi.isi, kegiatan.indeksPilihan!) : null;
-    if (benar === null) return galat(400, 'PILIHAN_TIDAK_SAH');
+    const nilai = isi.ok ? nilaiKuis(isi.isi, kegiatan.pilihan!) : null;
+    if (!nilai) return galat(400, 'PILIHAN_TIDAK_SAH');
+    benar = nilai.benar;
+    jawaban = nilai;
     babKb = isi.ok ? isi.isi.bab : null;
   }
   if (kegiatan.jenis === 'kuis' && kegiatan.sesi) {
-    const gagal = await catatJawabanSesi(servis, userId, kegiatan.sesi, { kode: kegiatan.slug, babKb, benar: benar!, indeksPilihan: kegiatan.indeksPilihan! });
+    const gagal = await catatJawabanSesi(servis, userId, kegiatan.sesi, { kode: kegiatan.slug, babKb, benar: benar!, indeksPilihan: jawaban!.indeksPilihan, kodePilihan: jawaban!.kodePilihan });
     if (gagal) return gagal;
   }
   // Kiriman ulang dengan id sama diabaikan (idempoten); waktu terjadi_pada dari server.
@@ -123,7 +126,7 @@ async function catatKegiatan(url: string, userId: string, kegiatan: { jenis: 'ku
 // Jawaban kuis dalam satu sesi (spec 10.3): sesi dibuat pada jawaban pertama; jawaban yang diganti (mode ujian) memperbarui baris
 // yang sama; `tutup` menandai sesi selesai lalu memperbarui capaian bab. Sesi milik pengguna lain ditolak.
 async function catatJawabanSesi(
-  servis: ReturnType<typeof createClient>, userId: string, sesi: SesiKuis, jawaban: { kode: string; babKb: number | null; benar: boolean; indeksPilihan: number },
+  servis: ReturnType<typeof createClient>, userId: string, sesi: SesiKuis, jawaban: { kode: string; babKb: number | null; benar: boolean; indeksPilihan: number; kodePilihan: string },
 ) {
   const { error: galatSesi } = await servis.from('sesi_kuis').upsert(
     { id: sesi.id, user_id: userId, kode_paket: sesi.kodePaket, modul_terkunci: sesi.modulTerkunci, jumlah_soal: sesi.jumlahSoal, mode: sesi.mode },
@@ -133,7 +136,7 @@ async function catatJawabanSesi(
   if (!milik) return galat(400, 'SESI_TIDAK_SAH');
   const modulSoal = jawaban.babKb !== null && MODUL_DARI_BAB_KB[jawaban.babKb] !== undefined ? [MODUL_DARI_BAB_KB[jawaban.babKb]] : [];
   const { error: galatJawaban } = await servis.from('jawaban_kuis').upsert(
-    { id: crypto.randomUUID(), user_id: userId, id_sesi: sesi.id, soal_kode: jawaban.kode, modul: modulSoal, benar: jawaban.benar, indeks_pilihan: jawaban.indeksPilihan, mode: sesi.mode },
+    { id: crypto.randomUUID(), user_id: userId, id_sesi: sesi.id, soal_kode: jawaban.kode, modul: modulSoal, benar: jawaban.benar, indeks_pilihan: jawaban.indeksPilihan, kode_pilihan: jawaban.kodePilihan, mode: sesi.mode },
     { onConflict: 'id_sesi,soal_kode' });
   if (galatJawaban) return galat(500, 'GAGAL_MENCATAT');
   if (!sesi.tutup) return null;

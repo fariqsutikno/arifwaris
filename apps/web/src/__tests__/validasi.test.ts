@@ -2,7 +2,7 @@ import { expect, it } from 'vitest';
 import { hitungIsian, tambahAhliWaris } from '../checklist';
 import { jawabHalLain } from '../halLain';
 import { isiBarisTetap, jawabAdaTidak, jawabKamu, slotTetap } from '../isianBagian';
-import { kasusBaru, type Kasus } from '../kasus';
+import { dariJson, kasusBaru, keJson, type Kasus } from '../kasus';
 import { bagianLengkap, daftarBagian } from '../kelompok';
 import { alasanBelumLengkap, langkahTerjauh, LANGKAH_HASIL } from '../layar/wizard/validasi';
 import { labelMayit, tandaiWafatSebelumDibagi } from '../latihan';
@@ -20,6 +20,14 @@ it('harta harus lebih dari 0', () => {
   expect(alasanBelumLengkap(kasus, 2)).toMatch(/harta/i);
   expect(langkahTerjauh(kasus)).toBe(2);
   expect(alasanBelumLengkap(denganHarta(kasus, 1n), 2)).toBeNull();
+});
+
+it('harta 0 yang sengaja dilewati tidak menahan wizard, dan tersimpan lewat berkas (LAB-019)', () => {
+  const kasus = { ...kasusBaru('L', 'latihan'), hartaDilewati: true as const };
+  expect(alasanBelumLengkap(kasus, 2)).toBeNull();
+  expect(langkahTerjauh(kasus)).toBe(3);
+  const baca = dariJson(keJson(kasus));
+  expect(baca.berhasil && baca.kasus.hartaDilewati).toBe(true);
 });
 
 it('minimal satu ahli waris sebelum lanjut dari langkah 3', () => {
@@ -74,4 +82,18 @@ it('latihan: langkah 3 tertahan selama ada kartu tanpa ahli waris, alasannya men
   expect(alasanBelumLengkap(kasus, 3)).toBe(t('hitung.latihan.kartu_tanpa_ahli_waris', { nama: labelMayit(kasus, anak) }));
   kasus = { ...kasus, graf: tambahAhliWaris(kasus.graf, anak, 'ANAK_LK') };
   expect(alasanBelumLengkap(kasus, 3)).toBeNull();
+});
+
+it('T033: kasus berisi hanya khalah dan \'ammah (dzawil arham) boleh ke Hasil dan engine menghitungnya (dzawil arham)', async () => {
+  const { selesaikanJalur } = await import('../hubunganPohon');
+  const { bolehDiHasil } = await import('../layar/wizard/validasi');
+  const ambil = (hasil: ReturnType<typeof selesaikanJalur>) => { if (!('graf' in hasil)) throw new Error(JSON.stringify(hasil)); return hasil.graf; };
+  let graf = kasusBaru('L', 'latihan').graf;
+  graf = ambil(selesaikanJalur(graf, 'PEWARIS', 'bibi', { pilihan: ['ibu'], nama: 'Khalah' }));
+  graf = ambil(selesaikanJalur(graf, 'PEWARIS', 'bibi', { pilihan: ['ayah'], nama: 'Ammah' }));
+  const kasus = { ...kasusBaru('L', 'latihan'), graf, tirkah: { kotor: 9_000_000n, tajhiz: 0n, hutang: 0n, wasiat: 0n } };
+  expect(bolehDiHasil(kasus)).toBe(true);
+  const { jalankan } = await import('@waris/latihan');
+  expect(jalankan(kasus).jenis).toBe('biasa');
+  expect(bolehDiHasil(kasusBaru('L', 'latihan'))).toBe(false);
 });
