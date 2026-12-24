@@ -70,15 +70,11 @@ const TAHAP: Array<(graf: GrafKeluarga, lipatan: Map<IdOrang, Lipatan>) => Kelom
   graf => {
     const berkeluarga = (id: IdOrang) => graf.pernikahan.some(n => n.idSuami === id || n.idIstri === id) || Object.values(graf.orang).some(o => o.idAyah === id || o.idIbu === id);
     const anak = anakPewaris(graf).filter(o => !berkeluarga(o.id));
-    const [{ idAyah = '', idIbu = '' } = {}] = anak;
-    const seibu = anak.every(o => (o.idIbu ?? '') === idIbu);
-    return anak.length > ANAK_TANPA_LIPAT ? [{ id: 'ANAK', sebutan: 'hitung.isian.pohon.anak', isi: anak.map(o => o.id), induk: { idAyah, ...(seibu ? { idIbu } : {}) } }] : [];
+    return anak.length > ANAK_TANPA_LIPAT ? [{ id: 'ANAK', sebutan: 'hitung.isian.pohon.anak', isi: anak.map(o => o.id), induk: indukBersama(anak) }] : [];
   },
   (graf, lipatan) => {
     const anak = anakPewaris(graf);
-    const berdua = anak.every(o => o.idAyah && o.idIbu === anak[0]!.idIbu);
-    const [{ idAyah = '', idIbu = '' } = {}] = anak;
-    return [{ id: 'KETURUNAN', sebutan: 'hitung.isian.pohon.anak_dan_keluarganya', dihitung: anak.flatMap(o => lipatan.get(o.id)?.isi ?? [o.id]).length, isi: kerabatDekat(graf).keturunan(graf.idPewaris), induk: { idAyah, ...(berdua ? { idIbu } : {}) } }];
+    return [{ id: 'KETURUNAN', sebutan: 'hitung.isian.pohon.anak_dan_keluarganya', dihitung: anak.flatMap(o => lipatan.get(o.id)?.isi ?? [o.id]).length, isi: kerabatDekat(graf).keturunan(graf.idPewaris), induk: indukBersama(anak) }];
   },
 ];
 
@@ -86,6 +82,14 @@ const TAHAP: Array<(graf: GrafKeluarga, lipatan: Map<IdOrang, Lipatan>) => Kelom
 const anggotaKotak = (kotak: IdOrang, isi: IdOrang[]) => kotak.startsWith(`${AWALAN_RINGKAS}CUCU:`) && isi.includes(kotak.slice(`${AWALAN_RINGKAS}CUCU:`.length));
 
 const anakPewaris = (graf: GrafKeluarga) => Object.values(graf.orang).filter(o => o.idAyah === graf.idPewaris || o.idIbu === graf.idPewaris);
+
+/** Orang tua yang sama untuk semua anak dalam kotak. Slot yang berbeda-beda dibuang, supaya kotak tidak digantung di ayah salah satu anak saja. */
+function indukBersama(anak: Orang[]): Pick<Orang, 'idAyah' | 'idIbu'> {
+  if (!anak.length) return {};
+  const bersama = (slot: 'idAyah' | 'idIbu') => (anak.every(o => o[slot] === anak[0]![slot]) ? anak[0]![slot] : undefined);
+  const [idAyah, idIbu] = [bersama('idAyah'), bersama('idIbu')];
+  return { ...(idAyah ? { idAyah } : {}), ...(idIbu ? { idIbu } : {}) };
+}
 
 function kerabatDekat(graf: GrafKeluarga) {
   const semua = Object.values(graf.orang);

@@ -41,12 +41,14 @@ test('keluarga acak', () => {
   for (let kali = 0; kali < 150; kali++) {
     const orang: Parameters<typeof buat>[0] = [['P', 'L', 'A', 'I'], ['A', 'L'], ['I', 'P']];
     const nikah: Array<[IdOrang, IdOrang]> = [];
+    const perempuan = !!r(2);
+    if (perempuan) orang[0] = ['P', 'P', 'A', 'I'];
     if (r(2)) { orang[1] = ['A', 'L', 'KA', 'NA']; orang.push(['KA', 'L'], ['NA', 'P']); for (let i = r(3); i--;) orang.push([`PM${i}`, 'L', 'KA', 'NA']); }
     if (r(2)) { orang[2] = ['I', 'P', undefined, 'NI']; orang.push(['NI', 'P']); }
     const istri = Array.from({ length: r(5) }, (_, i) => `S${i}`);
-    istri.forEach(id => { orang.push([id, 'P']); nikah.push(['P', id]); });
+    istri.forEach(id => { orang.push([id, perempuan ? 'L' : 'P']); nikah.push(perempuan ? [id, 'P'] : ['P', id]); });
     for (let i = r(6); i--;) {
-      orang.push([`N${i}`, r(2) ? 'L' : 'P', 'P', istri[r(istri.length + 1)]]);
+      orang.push([`N${i}`, r(2) ? 'L' : 'P', perempuan ? undefined : 'P', perempuan ? 'P' : istri[r(istri.length + 1)]]);
       if (!r(3)) { const L = orang.at(-1)![1] === 'L'; if (r(2)) { orang.push([`NS${i}`, L ? 'P' : 'L']); nikah.push(L ? [`N${i}`, `NS${i}`] : [`NS${i}`, `N${i}`]); }
         for (let j = 1 + r(3); j--;) orang.push([`C${i}${j}`, 'L', ...(L ? [`N${i}`] : [undefined, `N${i}`]) as [IdOrang?, IdOrang?]]); }
     }
@@ -54,6 +56,7 @@ test('keluarga acak', () => {
     const { graf, lipatan } = ringkaskanSampaiMuat(buat(orang, nikah), () => false, () => false);
     periksa(tataPohon(graf, U, 380), `terlipat ${kali}`);
     expect(Object.keys(graf.orang).length - lipatan.size + [...lipatan.values()].reduce((n, l) => n + l.isi.length, 0), `orang hilang ${kali}`).toBe(orang.length);
+    periksaTampil(buat(orang, nikah), graf, lipatan, tataPohon(graf, U, 380).kotak, `tampil ${kali}`);
   }
 });
 
@@ -95,4 +98,41 @@ test('pohon kecil dilipat bertahap, hanya sampai muat, dan yang punya harta send
   const tata = tataPohon(ringkas, U, 400);
   periksa(tata, 'terlipat');
   expect(tata.ruas.filter(r => r.milik === 'RINGKAS:ATAS:A|A')).toHaveLength(1);
+});
+
+/** Tiap orang tampil tepat sekali (di pohon atau di dalam lipatan), dan tiap kotak tergambar di pohon, jadi tersambung ke pewaris. */
+function periksaTampil(graf: GrafKeluarga, ringkas: GrafKeluarga, lipatan: Map<IdOrang, { isi: IdOrang[] }>, kotak: Map<IdOrang, unknown>, jejak: string) {
+  const tampil = [...Object.keys(ringkas.orang).filter(id => !id.startsWith('RINGKAS:')), ...[...lipatan.values()].flatMap(l => l.isi)];
+  expect(tampil.sort(), `${jejak}: orang hilang atau ganda`).toEqual(Object.keys(graf.orang).sort());
+  expect([...kotak.keys()].sort(), `${jejak}: kotak tidak tersambung`).toEqual(Object.keys(ringkas.orang).sort());
+}
+
+/** Pewaris perempuan: ayah anak boleh berbeda-beda (mantan suami), dan semua anak tercatat sebagai anak ibunya. */
+const pewarisPerempuan = (anak: Array<[IdOrang, IdOrang | undefined]>, suami: IdOrang[]) => buat([
+  ['P', 'P', 'A', 'I'], ['A', 'L'], ['I', 'P'], ...suami.map((id): [IdOrang, 'L'] => [id, 'L']),
+  ...anak.map(([id, ayah]): [IdOrang, 'L', IdOrang | undefined, IdOrang] => [id, 'L', ayah, 'P']),
+], suami.map((id): [IdOrang, IdOrang] => [id, 'P']));
+
+test.each([
+  ['dua anak tanpa ayah yang tercatat', [['N1', undefined], ['N2', undefined]], []],
+  ['satu anak berayah H, satu tanpa ayah', [['N1', 'H'], ['N2', undefined]], ['H']],
+  ['satu anak tanpa ayah, satu berayah H', [['N1', undefined], ['N2', 'H']], ['H']],
+] as Array<[string, Array<[IdOrang, IdOrang | undefined]>, IdOrang[]]>)('pewaris perempuan, lipatan keturunan: %s', (nama, anak, suami) => {
+  const graf = pewarisPerempuan(anak, suami);
+  const { graf: ringkas, lipatan } = ringkaskanSampaiMuat(graf, () => false, () => false);
+  const tata = tataPohon(ringkas, U);
+  periksaTampil(graf, ringkas, lipatan, tata.kotak, nama);
+  periksa(tata, nama);
+  expect(ringkas.orang['RINGKAS:KETURUNAN']!.idAyah, `${nama}: ayah hanya bila dimiliki semua anak`).toBeUndefined();
+});
+
+test('pewaris perempuan, lima anak dari lima ayah: kotak anak hanya memakai orang tua yang sama untuk semua anak', () => {
+  const anak: Array<[IdOrang, IdOrang]> = [1, 2, 3, 4, 5].map(i => [`N${i}`, `F${i}`]);
+  const graf = pewarisPerempuan(anak, anak.map(([, ayah]) => ayah));
+  const { graf: ringkas, lipatan } = ringkaskanSampaiMuat(graf, g => !!g.orang['RINGKAS:ANAK'], () => false);
+  const tata = tataPohon(ringkas, U);
+  periksaTampil(graf, ringkas, lipatan, tata.kotak, 'lima ayah');
+  periksa(tata, 'lima ayah');
+  expect(ringkas.orang['RINGKAS:ANAK']!.idIbu).toBe('P');
+  expect(ringkas.orang['RINGKAS:ANAK']!.idAyah).toBeUndefined();
 });
