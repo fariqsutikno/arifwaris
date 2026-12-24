@@ -191,7 +191,7 @@ describe('waktu wafat', () => {
     expect(gabung.gharqa?.anggota).toEqual(['PEWARIS', ali]);
     expect(gabung.graf.orang[ali!]!.statusHidup).toBe('wafat');
     expect(gabung.urutanWafat).toEqual([badu]);
-    expect(waktuTerpilih(gabung, ali!)).toBe('serentak');
+    expect(waktuTerpilih(gabung, ali!, 'PEWARIS')).toBe('serentak');
     const pisah = pisahkanKejadian(gabung, 'PEWARIS', ali!);
     expect([pisah.gharqa, pisah.urutanWafat, pisah.graf.orang[ali!]!.statusHidup]).toEqual([undefined, [ali, badu], 'hidup']);
   });
@@ -200,10 +200,10 @@ describe('waktu wafat', () => {
     const anak = istri!;
     const cucu = isi(kasus, anak, 'ANAK_LK', 'wafat');
     const dicatat = jawab(cucu.kasus, [`tempat:${cucu.id}`, `anak:${anak}`]);
-    expect(waktuTerpilih(dicatat, cucu.id)).toBeNull();
+    expect(waktuTerpilih(dicatat, cucu.id, anak)).toBeNull();
     const gabung = gabungKejadian(dicatat, anak, cucu.id, 'serentak');
-    expect(waktuTerpilih(gabung, cucu.id)).toBe('serentak');
-    expect(waktuTerpilih(gabung, anak)).toBe('sesudah');
+    expect(waktuTerpilih(gabung, cucu.id, anak)).toBe('serentak');
+    expect(waktuTerpilih(gabung, anak, 'PEWARIS')).toBe('sesudah');
     expect(cari(gabung, `anak:${anak}`)?.rincian?.map(satu => satu.jenis)).toEqual(['bersamaan']);
   });
   test('satu-satunya larangan: kelompok almarhum pertama berkeadaan sama', () => {

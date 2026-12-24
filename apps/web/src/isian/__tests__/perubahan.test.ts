@@ -9,7 +9,7 @@ import { daftarAlmarhum } from '../../keadaanDasar';
 import { anakDari, orangNyata, orangTetap } from '../kerabat';
 import { daftarKartu, kurangOrang, type Pertanyaan } from '../pertanyaan';
 import {
-  adakanTetap, alasanPenuh, aturHilang, aturKeadaan, aturTetap, aturWaktu, centang, hapusOrang, jawabAda, jawabAnakSiapa,
+  adakanTetap, alasanHamilPenuh, alasanPenuh, alasanTetapPenuh, aturHilang, aturKeadaan, aturTetap, aturWaktu, centang, hapusOrang, jawabAda, jawabAnakSiapa,
   jawabPilihan, rapikanOrang, tambahOrang,
 } from '../perubahan';
 import { waktuTerpilih, type Waktu } from '../waktuWafat';
@@ -39,7 +39,7 @@ function tambah(kasus: Kasus, idTanya: string, kunci: KunciAhliWaris, keadaan: K
 }
 function tetap(kasus: Kasus, idTanya: string, kunci: KunciAhliWaris, keadaan: Keadaan): [Kasus, IdOrang] {
   const [adanya, id] = adakanTetap(kasus, tanya(kasus, idTanya), kunci);
-  return [aturOrang(adanya, idTanya, id, keadaan), id];
+  return [aturOrang(adanya, idTanya, id!, keadaan), id!];
 }
 
 const MAKS_ALMARHUM_ACAK = 3;
@@ -158,6 +158,89 @@ test('batas punya alasan', () => {
   expect(tambahOrang(penuh, anak, 'ANAK_LK')).toBe(penuh);
 });
 
+// ─── Yang tertinggal ──────────────────────────────────────────────────────────
+
+const janin = (kasus: Kasus) => Object.values(kasus.graf.orang).filter(o => o.statusHidup === 'dalamKandungan');
+
+/** Ali wafat sesudah almarhum pertama, istrinya dijawab hamil. */
+function aliBeristriHamil() {
+  const [kasus, ali] = tambah(kasusBaru('L'), 'anak:PEWARIS', 'ANAK_LK', 'sesudah');
+  const [beristri, istri] = tambah(kasus, `pasangan:${ali}`, 'ISTRI');
+  const lengkap = lengkapiLewatPerubahan(beristri);
+  return { kasus: jawabPilihan(lengkap, tanya(lengkap, `hamil:${ali}:${istri}`), 'ya'), ali, istri };
+}
+
+test.each([
+  ['wafat sebelum', (kasus: Kasus, ali: IdOrang) => aturWaktu(kasus, tanya(kasus, 'anak:PEWARIS'), ali, 'sebelum')],
+  ['hidup', (kasus: Kasus, ali: IdOrang) => aturKeadaan(kasus, tanya(kasus, 'anak:PEWARIS'), ali, 'hidup')],
+  ['belum tahu', (kasus: Kasus, ali: IdOrang) => aturKeadaan(kasus, tanya(kasus, 'anak:PEWARIS'), ali, 'belumTahu')],
+])('I1: suami janin diganti %s: janin ikut terhapus dan dilaporkan', (_, ubah) => {
+  const { kasus, ali } = aliBeristriHamil();
+  const [anak] = janin(kasus);
+  const hasil = rapikanOrang(kasus, ubah(kasus, ali));
+  expect(janin(hasil.kasus)).toEqual([]);
+  expect(hasil.lenyap).toContain(anak!.id);
+  expect(Object.keys(hasil.kasus.jawaban!).filter(kunci => kunci.startsWith('hamil:'))).toEqual([]);
+});
+
+test.each([
+  ['dihapus', (kasus: Kasus, istri: IdOrang) => hapusOrang(kasus, tanya(kasus, 'pasangan:PEWARIS'), istri)],
+  ['dijawab Tidak', (kasus: Kasus) => jawabAda(kasus, tanya(kasus, 'pasangan:PEWARIS'), false)],
+  ['wafat sebelum', (kasus: Kasus, istri: IdOrang) => aturWaktu(kasus, tanya(kasus, 'pasangan:PEWARIS'), istri, 'sebelum')],
+])('I1: istri hamil %s: janin ikut terhapus', (_, ubah) => {
+  const [awal, istri] = tambah(kasusBaru('L'), 'pasangan:PEWARIS', 'ISTRI');
+  const lengkap = lengkapiLewatPerubahan(awal);
+  const kasus = jawabPilihan(lengkap, tanya(lengkap, `hamil:PEWARIS:${istri}`), 'ya');
+  const selesai = rapikanOrang(kasus, ubah(kasus, istri));
+  expect(janin(selesai.kasus)).toEqual([]);
+  expect(selesai.lenyap).toContain(janin(kasus)[0]!.id);
+});
+
+test('I1: kehamilan yang pertanyaannya disembunyikan sementara tetap dipertahankan', () => {
+  const { kasus, ali, istri } = aliBeristriHamil();
+  const { [`agama:${ali}`]: _agama, [`sebab:${ali}`]: _sebab, ...jawaban } = kasus.jawaban!;
+  const belumLengkap = tambahOrang({ ...kasus, jawaban }, tanya(kasus, `anak:${ali}`), 'ANAK_LK');
+  expect(cari(belumLengkap, `hamil:${ali}:${istri}`)).toBeUndefined();
+  expect(janin(rapikanOrang(kasus, belumLengkap).kasus)).toHaveLength(1);
+});
+
+test('I2: ibu yang dipilih lalu dihapus ditanyakan lagi, juga bila nomornya terpakai ulang', () => {
+  let kasus = kasusBaru('L');
+  let bela: IdOrang; let anak: IdOrang;
+  [kasus] = tambah(kasus, 'pasangan:PEWARIS', 'ISTRI');
+  [kasus, bela] = tambah(kasus, 'pasangan:PEWARIS', 'ISTRI');
+  [kasus, anak] = tambah(kasus, 'anak:PEWARIS', 'ANAK_LK', 'sesudah');
+  kasus = jawabPilihan(kasus, tanya(kasus, `ibu:${anak}`), bela);
+  const sesudah = rapikanOrang(kasus, hapusOrang(kasus, tanya(kasus, 'pasangan:PEWARIS'), bela)).kasus;
+  expect(sesudah.jawaban![`ibu:${anak}`]).toBeUndefined();
+  expect(tanya(sesudah, `ibu:${anak}`).kurang).not.toBeNull();
+});
+
+test('I3: yang bersamaan dengan almarhum lain tidak terbaca bersamaan di kartu pertama', () => {
+  const { kasus, id: [umar, b] } = susun(kasusBaru('L'), [PW, 'ANAK_LK', 'sebelum'], [PW, 'ANAK_LK', 'sesudah']);
+  const [beranak, cucu] = tambah(kasus, `anak:${umar}`, 'ANAK_LK', 'sesudah');
+  const kelompok = jawabPilihan(beranak, urutanDari(beranak, b!, cucu), 'serentak');
+  expect(waktuTerpilih(kelompok, cucu, PW)).toBe('sesudah');
+  const sebelum = aturWaktu(kelompok, tanya(kelompok, `anak:${umar}`), cucu, 'sebelum');
+  expect(waktuTerpilih(sebelum, cucu, PW)).toBe('sebelum');
+});
+
+test('M1: batas 200 menolak dengan alasan, bukan menghasilkan berkas yang ditolak', () => {
+  const besar = keluargaDengan(MAKS_ORANG);
+  const penuh = { ...besar, graf: { ...besar.graf, idPewaris: 'PW' } };
+  const p = { milik: 'PW', id: 'orangTua:PW' } as Pertanyaan;
+  const kosong = (['AYAH', 'IBU'] as const).filter(kunci => !orangTetap(penuh, 'PW', kunci));
+  expect(kosong.length).toBeGreaterThan(0);
+  for (const kunci of kosong) {
+    expect(alasanTetapPenuh(penuh, p, kunci)).toBe('Satu kasus paling banyak 200 orang.');
+    expect(adakanTetap(penuh, p, kunci)).toEqual([penuh, undefined]);
+    expect(aturTetap(penuh, p, kunci, 'hidup')).toBe(penuh);
+  }
+  const hamil = { milik: 'PW', id: 'hamil:PW:X' } as Pertanyaan;
+  expect(alasanHamilPenuh(penuh, hamil)).toBe('Satu kasus paling banyak 200 orang.');
+  expect(jawabPilihan(penuh, hamil, 'ya')).toBe(penuh);
+});
+
 // ─── Waktu wafat ──────────────────────────────────────────────────────────────
 
 test('mengganti waktu wafat tidak membuang catatan yang menyangkut orang lain', () => {
@@ -165,7 +248,7 @@ test('mengganti waktu wafat tidak membuang catatan yang menyangkut orang lain', 
   const [beranak, cucu] = tambah(kasus, `anak:${ali}`, 'ANAK_LK');
   const dicatat: Kasus = { ...beranak, dikandungSetelahWafat: { [cucu]: ali! }, peristiwa: [{ jenis: 'lahir', idOrang: cucu, sesudahWafat: ali! }] };
   const sesudah = aturWaktu(dicatat, tanya(dicatat, 'anak:PEWARIS'), ali!, 'serentak');
-  expect(waktuTerpilih(sesudah, ali!)).toBe('serentak');
+  expect(waktuTerpilih(sesudah, ali!, PW)).toBe('serentak');
   expect([sesudah.dikandungSetelahWafat, sesudah.peristiwa]).toEqual([dicatat.dikandungSetelahWafat, dicatat.peristiwa]);
   const kembali = aturWaktu(sesudah, tanya(sesudah, 'anak:PEWARIS'), ali!, 'sesudah');
   expect([kembali.gharqa, kembali.urutanWafat, kembali.dikandungSetelahWafat]).toEqual([undefined, [ali], dicatat.dikandungSetelahWafat]);
@@ -182,7 +265,7 @@ test('wafat bersamaan lewat pertanyaan anak susulan: dibandingkan dengan almarhu
   const [sesudah, cucu] = tambah(kasus, `anak:${umar}`, 'ANAK_LK', 'serentak');
   expect(sesudah.gharqa?.anggota).toEqual([PW, cucu]);
   expect(sesudah.graf.orang[umar!]!.statusHidup).toBe('wafat');
-  expect(waktuTerpilih(sesudah, cucu)).toBe('serentak');
+  expect(waktuTerpilih(sesudah, cucu, PW)).toBe('serentak');
 });
 
 test('kakek tetap bisa diisi walau ayahnya kakek sudah tercatat memegang peran yang sama', () => {
@@ -287,6 +370,21 @@ function acakDari(seed: number) {
   };
 }
 
+/** Janin selalu punya ibu hidup dan pertanyaan hamilnya (saat lengkap); jawaban ibu/ayah sama dengan graf. */
+function periksaTertinggal(kasus: Kasus, di: string): void {
+  const daftar = semua(kasus);
+  for (const o of janin(kasus)) {
+    expect(kasus.graf.orang[o.idIbu ?? '']?.statusHidup, `${di}: ibu janin`).toBe('hidup');
+    if (daftar.every(p => p.kurang === null)) {
+      expect(daftar.some(p => p.id.startsWith('hamil:') && p.id.endsWith(`:${o.idIbu}`) && kasus.jawaban?.[p.id] === 'ya'), `${di}: hamil`).toBe(true);
+    }
+  }
+  for (const [kunci, nilai] of Object.entries(kasus.jawaban ?? {})) {
+    const [jenis, anak = ''] = kunci.split(':');
+    if ((jenis === 'ibu' || jenis === 'ayah') && nilai !== 'lain') expect(kasus.graf.orang[anak]![jenis === 'ibu' ? 'idIbu' : 'idAyah'], `${di}: ${kunci}`).toBe(nilai);
+  }
+}
+
 test.each([1, 2, 3, 4, 5, 6])('isian acak lewat fungsi perubahan selalu bisa selesai (seed %i)', seed => {
   const acak = acakDari(seed);
   let kasus = kasusBaru(seed % 2 ? 'L' : 'P');
@@ -305,6 +403,7 @@ test.each([1, 2, 3, 4, 5, 6])('isian acak lewat fungsi perubahan selalu bisa sel
         () => aturWaktu(kasus, mundur, id, (['sebelum', 'sesudah', 'serentak', 'tidakDiketahui'] as const)[acak(4)]!),
         () => (mundur.bentuk === 'orang' ? jawabAda(kasus, mundur, false) : kasus)][acak(5)]!();
     kasus = rapikanOrang(kasus, sesudah).kasus;
+    periksaTertinggal(kasus, `seed ${seed} langkah ${langkah}`);
   }
   expect(semua(kasus).find(p => p.kurang !== null), 'buntu').toBeUndefined();
   expect(bacaBerkasKasus(keJson(kasus)).berhasil).toBe(true);

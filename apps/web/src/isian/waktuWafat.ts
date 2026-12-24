@@ -3,7 +3,7 @@
 
 import { orangDalamKejadian, type IdOrang, type InputTirkah, type KeadaanGharqa, type KejadianWafat } from '@waris/engine';
 import { rapikanKeadaan, type Kasus } from '../kasus';
-import { daftarAlmarhum, keadaanOrang, type KeadaanTampil } from '../keadaanDasar';
+import { keadaanOrang, type KeadaanTampil } from '../keadaanDasar';
 import { t } from '../terjemah';
 import { gabung, sebutan } from './sebutan';
 
@@ -27,14 +27,10 @@ export function kelompokBersama(kasus: Kasus, a: IdOrang, b: IdOrang): { anggota
 export const keadaanDi = (kasus: Kasus, milik: IdOrang, id: IdOrang): KeadaanTampil =>
   (kelompokBersama(kasus, milik, id) ? 'bersamaan' : keadaanOrang(kasus, id));
 
-/** Jawaban "kapan wafatnya" terhadap almarhum pemilik kartu tempat `id` dicatat; null = belum dijawab atau tidak wafat. */
-export function waktuTerpilih(kasus: Kasus, id: IdOrang): Waktu | null {
+/** Jawaban "kapan wafatnya" terhadap `milik`, almarhum pemilik kartu tempat `id` ditanyakan; null = belum dijawab atau tidak wafat. */
+export function waktuTerpilih(kasus: Kasus, id: IdOrang, milik: IdOrang): Waktu | null {
   if (kasus.belumDiisi?.includes(id)) return null;
-  const milik = kasus.jawaban?.[`tempat:${id}`]?.split(':')[1] ?? kasus.graf.idPewaris;
-  // Pertanyaan anak susulan milik orang yang bukan almarhum: pembandingnya almarhum kartu, jadi kelompok mana pun yang memuat `id` berlaku.
-  const bersama = daftarAlmarhum(kasus).includes(milik)
-    ? kelompokBersama(kasus, milik, id) ?? (kasus.gharqa?.anggota.includes(id) ? kasus.gharqa : undefined)
-    : kelompokBersama(kasus, id, id);
+  const bersama = kelompokBersama(kasus, milik, id);
   if (bersama) return waktuBersama(bersama.keadaan);
   const keadaan = keadaanOrang(kasus, id);
   return keadaan === 'wafatSebelum' ? 'sebelum' : keadaan === 'wafatSesudah' ? 'sesudah' : null;
