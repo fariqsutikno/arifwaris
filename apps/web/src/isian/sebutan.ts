@@ -4,7 +4,7 @@
 import { orangDalamKejadian, type IdOrang } from '@waris/engine';
 import { adaHubungan, labelOrangChecklist, ubahNama } from '../checklist';
 import type { Kasus } from '../kasus';
-import { anakDari, babakAsal, keadaanOrang, pasanganDari, sekali } from '../keadaanDasar';
+import { anakDari, babakAsal, daftarAlmarhum, keadaanOrang, pasanganDari, sekali, type KeadaanTampil } from '../keadaanDasar';
 import { t } from '../terjemah';
 
 /** Di tengah kalimat: almarhum tanpa nama ditulis kecil; sebagai judul pakai `kapital`. */
@@ -42,16 +42,19 @@ export interface Tampilan { judul: string; asal: string; keadaan: string; jenis:
 export function tampilkan(kasus: Kasus, id: IdOrang, peran = sebutPeran(kasus, id)): Tampilan {
   const { nama, jenisKelamin } = kasus.graf.orang[id]!;
   const [judul, asal] = pecahSebutan(peran);
-  const jenis = kasus.belumDiisi?.includes(id) ? 'belumDiisi' : keadaanOrang(kasus, id);
-  return { judul: nama?.trim() ? nama : judul, asal: nama?.trim() ? peran : asal, jenis, keadaan: KEADAAN_RINGKAS[jenis] ?? t('hitung.penutup.status_hidup'), kelamin: jenisKelamin };
+  const jenis = kasus.belumDiisi?.includes(id) ? 'belumDiisi' as const : keadaanOrang(kasus, id);
+  return { judul: nama?.trim() ? nama : judul, asal: nama?.trim() ? peran : asal, jenis, keadaan: KEADAAN_RINGKAS[jenis], kelamin: jenisKelamin };
 }
 const sebutPeran = (kasus: Kasus, id: IdOrang) =>
   kapital(sebutan(kasus.graf.orang[id]!.nama ? { ...kasus, graf: ubahNama(kasus.graf, id, '') } : kasus, id));
 
-/** Keadaan yang tidak ada di sini (hidup, khuntsa, dan seterusnya) tampil "masih hidup". */
-const KEADAAN_RINGKAS: Record<string, string> = {
-  belumDiisi: t('hitung.isian.keadaan.belum_diisi'), wafatSebelum: t('hitung.isian.keadaan.wafat_sebelum'), wafatSesudah: t('hitung.isian.keadaan.wafat_sesudah'),
-  bersamaan: t('hitung.penutup.status_bersamaan'), hilang: t('hitung.kanvas.ket_hilang'), belumTahu: t('hitung.kanvas.ket_belum_tahu'),
+const MASIH_HIDUP = t('hitung.penutup.status_hidup');
+/** Lengkap menurut tipe supaya keadaan baru tidak diam-diam tampil "masih hidup". */
+const KEADAAN_RINGKAS: Record<KeadaanTampil | 'belumDiisi', string> = {
+  hidup: MASIH_HIDUP, khuntsa: MASIH_HIDUP, dalamKandungan: MASIH_HIDUP, belumDiisi: t('hitung.isian.keadaan.belum_diisi'),
+  wafatSebelum: t('hitung.isian.keadaan.wafat_sebelum'), wafatSesudah: t('hitung.isian.keadaan.wafat_sesudah'),
+  wafatSesudahDibagi: t('hitung.penutup.status_wafat_sesudah_dibagi'), bersamaan: t('hitung.penutup.status_bersamaan'),
+  hilang: t('hitung.kanvas.ket_hilang'), belumTahu: t('hitung.kanvas.ket_belum_tahu'),
 };
 
 /** Kalimat yang menyebut orang; di layar, orangnya jadi pill berlambang. */
@@ -65,27 +68,40 @@ export function tandaiAkhir(kasus: Kasus, kalimat: string, calon: IdOrang[]): Te
 
 // ─── Penyusun sebutan ─────────────────────────────────────────────────────────
 
-/** Hubungan ke almarhum pemilik harta, sama dengan pohon. Yang tak punya hubungan ke pemilik disebut menurut babak asalnya. */
+/** Almarhum selain yang pertama yang harus ikut disebut, karena orang ini tak punya hubungan ke pemilik harta pertama. */
+const mayitDisebut = sekali((kasus: Kasus, id): IdOrang | undefined => {
+  const { graf } = kasus;
+  if (id === graf.idPewaris || graf.orang[id]!.nama?.trim() || adaHubungan(graf, graf.idPewaris, id)) return undefined;
+  const mayit = babakAsal(kasus, id);
+  const almarhum = daftarAlmarhum(kasus);
+  // Almarhum hanya disebut lewat almarhum sebelumnya, supaya dua orang tidak saling menunggu sebutan.
+  const giliran = almarhum.indexOf(id);
+  return mayit === graf.idPewaris || (giliran >= 0 && almarhum.indexOf(mayit!) > giliran) ? undefined : mayit;
+});
+
+/** Nama isian, atau hubungan ke pemilik harta (sama dengan pohon), atau ke `mayitDisebut` yang belum ikut ditulis. */
 const sebutanHubungan = sekali((kasus: Kasus, id): string => {
   const { graf } = kasus;
   const orang = graf.orang[id]!;
   if (orang.nama?.trim()) return orang.nama;
   if (id === graf.idPewaris) return orang.jenisKelamin === 'P' ? t('hitung.almarhumah') : t('hitung.almarhum');
-  const mayit = adaHubungan(graf, graf.idPewaris, id) ? graf.idPewaris : babakAsal(kasus, id) ?? graf.idPewaris;
   // Nama berisi spasi saja dibuang dulu; graf tanpa nama dipakai apa adanya supaya simpanan peran per graf tetap terpakai.
-  return labelOrangChecklist(orang.nama ? ubahNama(graf, id, '') : graf, mayit, id);
+  return labelOrangChecklist(orang.nama ? ubahNama(graf, id, '') : graf, mayitDisebut(kasus, id) ?? graf.idPewaris, id);
 });
 
-const tanpaHubungan = (label: string) => label.startsWith(t('hitung.kerabat'));
+const tanpaHubungan = (label: string) => label === t('hitung.kerabat') || label.startsWith(`${t('hitung.kerabat')} `);
 
 /** Dua orang tanpa nama tidak boleh bersebutan sama. */
 const sebutanUnik = sekali((kasus: Kasus, id): string => {
   const { orang } = kasus.graf;
   const dasar = sebutanHubungan(kasus, id);
+  if (orang[id]!.nama?.trim()) return dasar;
   if (tanpaHubungan(dasar)) return sebutanLewatKerabat(kasus, id) ?? dasar;
-  const kembar = orang[id]!.nama?.trim() ? [] : Object.keys(orang).filter(lain =>
-    !orang[lain]!.nama?.trim() && !orang[lain]!.penghubung && orang[lain]!.statusHidup !== 'dalamKandungan' && sebutanHubungan(kasus, lain) === dasar);
-  return kembar.length > 1 ? sebutanKe(dasar, kembar.indexOf(id) + 1) : dasar;
+  const mayit = mayitDisebut(kasus, id);
+  const kembar = Object.keys(orang).filter(lain => !orang[lain]!.nama?.trim() && !orang[lain]!.penghubung && orang[lain]!.statusHidup !== 'dalamKandungan'
+    && sebutanHubungan(kasus, lain) === dasar && mayitDisebut(kasus, lain) === mayit);
+  const bernomor = kembar.length > 1 ? sebutanKe(dasar, kembar.indexOf(id) + 1) : dasar;
+  return mayit ? sebutanDari(bernomor, sebutanUnik(kasus, mayit)) : bernomor;
 });
 
 /**

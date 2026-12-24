@@ -14,12 +14,12 @@ const orangPerKunci = sekali((kasus: Kasus, milikDanKunci) => {
   const [milik, kunci] = milikDanKunci.split('|') as [IdOrang, KunciAhliWaris];
   return semuaDenganKunci(kasus, milik, kunci).filter(id => kasus.graf.orang[id]!.statusHidup !== 'dalamKandungan');
 });
-export const orangDenganKunci = (kasus: Kasus, milik: IdOrang, kunci: KunciAhliWaris): IdOrang[] => orangPerKunci(kasus, `${milik}|${kunci}`);
+export const orangDenganKunci = (kasus: Kasus, milik: IdOrang, kunci: KunciAhliWaris): readonly IdOrang[] => orangPerKunci(kasus, `${milik}|${kunci}`);
 
 /** Pasangan yang pernikahannya masih ada sampai `mayit` wafat; yang wafat lebih dulu tidak. */
 export function pasanganBerlaku(kasus: Kasus, mayit: IdOrang): IdOrang[] {
   const { kejadian, giliran } = kejadianWafat(kasus, mayit);
-  const sebelumnya = new Set(kejadian.slice(0, giliran).flat());
+  const sebelumnya = new Set(kejadian.slice(0, Math.max(giliran, 0)).flat());
   return pasanganDari(kasus, mayit).filter(id => !sebelumnya.has(id) && (keadaanOrang(kasus, id) !== 'wafatSebelum' || kasus.belumDiisi?.includes(id)));
 }
 

@@ -26,6 +26,11 @@ describe('kerabat', () => {
     expect(pasanganBerlaku(wafat, 'PEWARIS')).toEqual([istri2]);
   });
 
+  it('untuk orang yang bukan almarhum, tidak ada pasangan yang dibuang', () => {
+    const { kasus, a, b, istri } = keluarga();
+    expect(pasanganBerlaku({ ...kasus, urutanWafat: [a, b] }, istri)).toEqual([a]);
+  });
+
   it('menghapus seseorang ikut menghapus keturunannya dan mengeluarkannya dari urutan wafat', () => {
     const { kasus, a, b, istri, cucu } = keluarga();
     const awal: Kasus = { ...kasus, urutanWafat: [{ anggota: [b, cucu], keadaan: 'serentak' }] };

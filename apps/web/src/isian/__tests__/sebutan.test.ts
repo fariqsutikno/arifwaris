@@ -56,6 +56,31 @@ describe('sebutan orang', () => {
     expect(namaSingkat(beriNama(kasus, istri, 'al-Fatih'), istri)).toBe('al-Fatih');
   });
 
+  it('anak pasangan yang wafat belakangan disebut lewat almarhumnya, tanpa nomor ganda', () => {
+    const a = tambah(kasusBaru('L'), 'PEWARIS', 'ANAK_LK');
+    const b = tambah(a.kasus, 'PEWARIS', 'ANAK_LK');
+    const istri = tambah(b.kasus, 'PEWARIS', 'ISTRI');
+    const c = tambah(istri.kasus, istri.id, 'ANAK_LK');
+    const d = tambah(c.kasus, istri.id, 'ANAK_LK');
+    // Ibu dua anak pewaris tidak dicatat: istri ini bukan ibu mereka.
+    const orang = { ...d.kasus.graf.orang };
+    for (const id of [a.id, b.id]) { const { idIbu: _ibu, ...tanpaIbu } = orang[id]!; orang[id] = tanpaIbu; }
+    const kasus = { ...d.kasus, graf: { ...d.kasus.graf, orang }, urutanWafat: [istri.id] };
+    const semua = [a, b, c, d].map(({ id }) => sebutan(kasus, id));
+    for (const satu of semua) expect(satu.match(/ke-/g)).toHaveLength(1);
+    expect(semua).toEqual(['Anak laki-laki ke-1', 'Anak laki-laki ke-2', 'Anak laki-laki ke-1 dari Istri', 'Anak laki-laki ke-2 dari Istri']);
+  });
+
+  it('nama yang berawalan "Kerabat" tetap dipakai sebagai nama', () => {
+    const anak = tambah(kasusBaru('L'), 'PEWARIS', 'ANAK_LK', { nama: 'Kerabatun' });
+    expect(sebutan(anak.kasus, anak.id)).toBe('Kerabatun');
+  });
+
+  it('wafat sesudah harta dibagi tidak tampil "masih hidup"', () => {
+    const { kasus, istri } = satuIstri();
+    expect(tampilkan({ ...kasus, wafatSesudahDibagi: [istri] }, istri).keadaan).toBe('wafat sesudah harta dibagi');
+  });
+
   it('almarhum tanpa nama: kecil di tengah kalimat, kapital sebagai nama', () => {
     expect(sebutan(kasusBaru('L'), 'PEWARIS')).toBe('almarhum');
     expect(namaSingkat(kasusBaru('L'), 'PEWARIS')).toBe('Almarhum');
