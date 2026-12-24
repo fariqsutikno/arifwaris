@@ -35849,6 +35849,34 @@
    "id": "Saudari {asal}",
    "ar": null,
    "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.kanvas.catat_dulu_anak",
+   "halaman": "hitung",
+   "id": "Catat dulu anak yang sudah wafat di bagian Anak. Sesudah itu anaknya ditanyakan di bagian tersendiri.",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.kanvas.catat_dulu_saudara",
+   "halaman": "hitung",
+   "id": "Catat dulu saudara yang sudah wafat di bagian Kakak atau adik. Sesudah itu anaknya ditanyakan di bagian tersendiri.",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.kanvas.catat_dulu_paman_bibi",
+   "halaman": "hitung",
+   "id": "Catat dulu paman atau bibinya: paman dari ayah di bagian Kerabat jauh, selain itu lewat pilihan di bagian ini.",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.kanvas.buka_bagian",
+   "halaman": "hitung",
+   "id": "Buka bagian {bagian}",
+   "ar": null,
+   "versiTerbit": 873
   }
  ]
 }

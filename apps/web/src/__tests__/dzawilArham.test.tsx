@@ -2,11 +2,11 @@
 import { fireEvent, render, screen, within } from '@testing-library/react';
 import { useState } from 'react';
 import { describe, expect, it } from 'vitest';
-import { hapusBaris, jawabAdaTidak, tambahDzawilArham } from '../isianBagian';
+import { hapusBaris, jawabAdaTidak, tambahBaris, tambahDzawilArham } from '../isianBagian';
 import { pilihKeadaan } from '../keadaanBaris';
 import { selesaikanJalur, type Jawaban, type KunciHubungan } from '../hubunganPohon';
 import { dariJson, keJson, rapikanKeadaan, type Kasus } from '../kasus';
-import { anggotaBagian, bagianLengkap } from '../kelompok';
+import { anggotaBagian, bagianLengkap, buatBagian, daftarBagian } from '../kelompok';
 import { labelBawaan } from '../checklist';
 import { KanvasKeluarga } from '../layar/keluarga/KanvasKeluarga';
 import { angka, bagian, isian, jawabSisanya, orangBaru, tambahOrang, tampil, type Awal } from './fixtures/isian';
@@ -123,5 +123,81 @@ describe('bagian dzawil arham di layar', () => {
     fireEvent.click(radio('Tidak'));
     expect(bagianLengkap(terakhir, bagian('dzawilArham'))).toBe(true);
     expect(radio('Tidak').getAttribute('aria-checked')).toBe('true');
+  });
+});
+
+/** Anak `idOrangTua` lewat bagian "Anak X", sudah dinyatakan masih hidup. */
+function tambahAnakDari(kasus: Kasus, idOrangTua: string, kunci: 'ANAK_LK' | 'ANAK_PR') {
+  const sesudah = tambahBaris(kasus, buatBagian('anak', idOrangTua), kunci);
+  const id = orangBaru(kasus, sesudah);
+  return { kasus: pilihKeadaan(sesudah, id, 'hidup', idOrangTua), id };
+}
+const belumLengkap = (kasus: Kasus) => daftarBagian(kasus)
+  .filter(satu => !['halLain', 'kamu', 'urutan'].includes(satu.jenis) && !bagianLengkap(kasus, satu)).map(satu => satu.id);
+
+describe('orang yang sudah tercatat lewat bagian lain [R14-5]', () => {
+  it('anak paman, dan sepupu laki-laki mengambil 1/1: dzawil arham tidak ditanya', () => {
+    const paman = tambahOrang(siap(YATIM), 'jauh', 'PAMAN_KANDUNG', 'wafat');
+    const lk = tambahAnakDari(paman.kasus, paman.id, 'ANAK_LK');
+    const pr = tambahAnakDari(lk.kasus, paman.id, 'ANAK_PR');
+    expect(angka(pr.kasus)).toEqual({ [lk.id]: '1/1' });
+    expect(tampil(pr.kasus, 'dzawilArham')).toBe(false);
+    expect(belumLengkap(pr.kasus)).toEqual([]);
+  });
+
+  it('anak perempuan wafat punya anak: bagiannya tampil dan sudah terjawab', () => {
+    const putri = tambahOrang(isian(YATIM), 'anak', 'ANAK_PR', 'wafat');
+    const cucu = tambahAnakDari(putri.kasus, putri.id, 'ANAK_PR');
+    const kasus = jawabSisanya(cucu.kasus);
+    expect(tampil(kasus, 'dzawilArham')).toBe(true);
+    expect(belumLengkap(kasus)).toEqual([]);
+    expect(angka(kasus)).toEqual({ [cucu.id]: '1/1' });
+  });
+
+  it('kasus lama: bibi lewat pohon pada keluarga beranak laki-laki tetap terlihat, bisa dihapus, tidak menagih', () => {
+    const awal = siap({ ...YATIM, anak: ['ANAK_LK'] });
+    const hasil = selesaikanJalur(awal.graf, 'PEWARIS', 'bibiDariAyah', {});
+    if (!('graf' in hasil)) throw new Error('bibi gagal dibuat');
+    const kasus = { ...awal, graf: hasil.graf };
+    expect(anggotaBagian(kasus, bagian('dzawilArham'))).toEqual([hasil.idBaru]);
+    expect(tampil(kasus, 'dzawilArham')).toBe(true);
+    expect(bagianLengkap(kasus, bagian('dzawilArham'))).toBe(true);
+    expect(tampil(hapusBaris(kasus, hasil.idBaru), 'dzawilArham')).toBe(false);
+  });
+});
+
+describe('jalan keluar bila perantaranya belum tercatat', () => {
+  const klik = (nama: string | RegExp) => fireEvent.click(screen.getByRole('button', { name: nama }));
+
+  it('"Tidak" pada anak, lalu Cucu: tautan ke bagian Anak, sampai cucu mendapat bagian', () => {
+    render(<Uji awal={siap(YATIM)} />);
+    fireEvent.click(radio('Ya'));
+    klik('Tambah kerabat dzawil arham');
+    klik('Cucu');
+    const dialog = screen.getByRole('alertdialog');
+    expect(dialog.textContent).toContain('Catat dulu anak yang sudah wafat di bagian Anak.');
+    expect(dialog.textContent).not.toContain('Tambahkan anaknya dulu.');
+    fireEvent.click(within(dialog).getByRole('button', { name: 'Buka bagian Anak' }));
+    expect(screen.queryByRole('alertdialog')).toBeNull();
+    fireEvent.click(radio('Ya'));
+    klik(/^Tambah.*[Pp]erempuan/);
+    fireEvent.click(radio('Sudah meninggal'));
+    fireEvent.click(radio('Sebelum'));
+    klik(/^Lanjut/);
+    fireEvent.click(radio('Ya'));
+    klik(/^Tambah.*[Pp]erempuan/);
+    fireEvent.click(radio('Masih hidup'));
+    const cucu = Object.values(terakhir.graf.orang).find(orang => orang.idIbu && orang.idIbu !== 'PEWARIS' && terakhir.graf.orang[orang.idIbu]?.idAyah === 'PEWARIS')!;
+    expect(angka(terakhir)).toEqual({ [cucu.id]: '1/1' });
+    expect(anggota()).toEqual([cucu.id]);
+  });
+
+  it('"Tidak" pada dzawil arham meminta konfirmasi yang menyebut siapa yang terhapus', () => {
+    const { kasus } = tambahHubungan(siap(YATIM), 'bibiDariAyah', { nama: 'Aminah' });
+    render(<Uji awal={{ ...kasus, kelompokDijawab: { ...kasus.kelompokDijawab, PEWARIS: kasus.kelompokDijawab!.PEWARIS!.filter(k => k !== 'dzawilArham') } }} />);
+    klik(/Ubah.*Dzawil arham|Dzawil arham.*Ubah|Ubah: Dzawil arham/);
+    fireEvent.click(radio('Tidak'));
+    expect(screen.getByRole('alertdialog').textContent).toContain('Aminah');
+    expect(anggota()).toHaveLength(1);
   });
 });

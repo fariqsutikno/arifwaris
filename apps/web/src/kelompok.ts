@@ -180,9 +180,11 @@ export function kekuranganBagian(kasus: Kasus, bagian: Bagian): Kekurangan[] {
   const belumDiisi = new Set(kasus.belumDiisi ?? []);
   const slotKosong = bagian.jenis === 'orangTua' || bagian.jenis === 'kakekNenek'
     ? slotTetap(kasus, bagian).filter(kunci => orangDenganKunci(kasus, bagian.milik, kunci).length === 0) : [];
+  // Dzawil arham yang sudah tercatat (lewat bagian lain atau pohon) sudah menjadi jawabannya sendiri.
+  const terjawabOlehAnggota = bagian.jenis === 'dzawilArham' && anggotaBagian(kasus, bagian).length > 0;
   return [
     // Baris tetap dijawab lewat barisnya sendiri; selama ada yang kosong, itulah yang disebut.
-    ...(sudahDijawab(kasus, bagian.milik, bagian.jenis) || slotKosong.length > 0 ? [] : [{ jenis: 'jawaban' } as const]),
+    ...(terjawabOlehAnggota || sudahDijawab(kasus, bagian.milik, bagian.jenis) || slotKosong.length > 0 ? [] : [{ jenis: 'jawaban' } as const]),
     ...slotKosong.map(kunci => ({ jenis: 'slot', kunci }) as const),
     ...anggotaBagian(kasus, bagian).filter(id => belumDiisi.has(id)).map(id => ({ jenis: 'orang', id }) as const),
   ];
@@ -206,11 +208,23 @@ function bagianPewaris(kasus: Kasus, idPewaris: IdOrang): Bagian[] {
   if (saudaraTampil) daftar.push(buatBagian('saudara', idPewaris));
   const saudaraSudahDilewati = !saudaraTampil || sudahDijawab(kasus, idPewaris, 'saudara');
   if (tampil('jauh', () => anakDijawab && saudaraSudahDilewati && perluDitanya('PAMAN_KANDUNG'))) daftar.push(buatBagian('jauh', idPewaris));
-  // [R14-5] baru ditanya sesudah semua ahli waris furudh dan ashabah terjawab, karena jawaban mereka yang menentukan sisanya.
-  const sebelumnyaDijawab = () => daftar.flatMap(bagian => [bagian, ...bagianTurunan(kasus, bagian)]).every(bagian => bagianLengkap(kasus, bagian));
-  if (tampil('dzawilArham', () => adaJatahDzawilArham(kasus) && sebelumnyaDijawab())) daftar.push(buatBagian('dzawilArham', idPewaris));
+  if (dzawilArhamTampil(kasus, idPewaris, daftar)) daftar.push(buatBagian('dzawilArham', idPewaris));
   daftar.push(buatBagian('halLain', idPewaris));
   return daftar;
+}
+
+/**
+ * [R14-5] Ditanya bila dzawil arham mendapat sesuatu, sesudah semua ahli waris furudh dan ashabah terjawab. Bila tidak,
+ * bagiannya hanya tampil untuk orang yang tidak punya tempat lain, supaya tetap terlihat dan bisa dihapus.
+ */
+function dzawilArhamTampil(kasus: Kasus, idPewaris: IdOrang, sebelumnya: Bagian[]): boolean {
+  if (sudahDijawab(kasus, idPewaris, 'dzawilArham')) return true;
+  const anggota = anggotaBagian(kasus, buatBagian('dzawilArham', idPewaris));
+  const semuaSebelumnya = () => sebelumnya.flatMap(bagian => [bagian, ...bagianTurunan(kasus, bagian)]);
+  if (adaJatahDzawilArham(kasus)) return anggota.length > 0 || semuaSebelumnya().every(bagian => bagianLengkap(kasus, bagian));
+  if (anggota.length === 0) return false;
+  const tercatatDiTempatLain = new Set(semuaSebelumnya().flatMap(bagian => anggotaBagian(kasus, bagian)));
+  return anggota.some(id => !tercatatDiTempatLain.has(id));
 }
 
 /** Bagian lintas-cabang (`urutan`, `kamu`) hanya satu per kasus, jadi id-nya tanpa pemilik. */

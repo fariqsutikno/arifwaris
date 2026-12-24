@@ -1,7 +1,7 @@
 // Dialog tambah orang lewat nama hubungan (mertua, menantu, besan, ipar, ...), spec Tahap 4 bagian 3.
 // Menerima Kasus + pusat + hubungan; menanyakan jangkar (lewat selesaikanJalur) hanya bila perlu; menyerahkan graf baru.
 
-import { useState } from 'react';
+import { useState, type ReactNode } from 'react';
 import type { GrafKeluarga, IdOrang } from '@waris/engine';
 import { HUBUNGAN, selesaikanJalur, type KunciHubungan } from '../../hubunganPohon';
 import type { Kasus } from '../../kasus';
@@ -13,9 +13,11 @@ import { t } from '../../terjemah';
 
 interface Props { kasus: Kasus; idPusat: IdOrang; hubungan: KunciHubungan; saatSelesai: (graf: GrafKeluarga) => void; saatBatal: () => void;
   /** Di isian keluarga orangnya sudah punya barisnya sendiri, jadi nama tidak wajib. */
-  namaOpsional?: boolean }
+  namaOpsional?: boolean;
+  /** Mengganti galat "perantaranya belum ada" dengan petunjuk dan tautan ke tempat mencatatnya. */
+  petunjukKosong?: (langkah: number) => ReactNode }
 
-export function DialogTambahHubungan({ kasus, idPusat, hubungan, saatSelesai, saatBatal, namaOpsional = false }: Props) {
+export function DialogTambahHubungan({ kasus, idPusat, hubungan, saatSelesai, saatBatal, namaOpsional = false, petunjukKosong }: Props) {
   const jalur = HUBUNGAN[hubungan];
   const [nama, setNama] = useState('');
   const [jenisKelamin, setJenisKelamin] = useState<'L' | 'P' | null>(null);
@@ -47,7 +49,7 @@ export function DialogTambahHubungan({ kasus, idPusat, hubungan, saatSelesai, sa
         <Pilihan label={hasil.pertanyaan.judul} nilai={pilihan[hasil.pertanyaan.indeks] ?? null} daftar={hasil.pertanyaan.pilihan}
           saatPilih={nilai => jawab(hasil.pertanyaan.indeks, nilai)} />
       )}
-      {galat && <p role="alert" className="isian-salah">{galat}</p>}
+      {'langkahKosong' in hasil && petunjukKosong ? petunjukKosong(hasil.langkahKosong!) : galat && <p role="alert" className="isian-salah">{galat}</p>}
     </DialogKonfirmasi>
   );
 }

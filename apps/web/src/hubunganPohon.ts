@@ -64,7 +64,7 @@ export interface Pilihan { nilai: string; label: string }
 export type HasilJalur =
   | { graf: GrafKeluarga; idBaru: IdOrang }
   | { pertanyaan: { indeks: number; judul: string; pilihan: Pilihan[] } }
-  | { galat: string };
+  | { galat: string; /** Langkah perantara yang orangnya belum tercatat. */ langkahKosong?: number };
 
 const JUDUL_TANYA = { orangTua: t('hitung.pohon.tanya_orang_tua'), pasangan: t('hitung.pohon.tanya_pasangan'), anak: t('hitung.pohon.tanya_anak'), saudara: t('hitung.pohon.tanya_saudara') };
 const GALAT_BELUM_ADA = { pasangan: t('hitung.pohon.belum_ada_pasangan'), anak: t('hitung.pohon.belum_ada_anak'), saudara: t('hitung.pohon.belum_ada_saudara') };
@@ -85,7 +85,7 @@ export function selesaikanJalur(graf: GrafKeluarga, idPusat: IdOrang, kunci: Kun
       continue;
     }
     const kandidat = kandidatLangkah(grafKini, sekarang, langkah, jalur.kecualiOrangTuaPusat ? idPusat : undefined);
-    if (kandidat.length === 0) return { galat: GALAT_BELUM_ADA[langkah] };
+    if (kandidat.length === 0) return { galat: GALAT_BELUM_ADA[langkah], langkahKosong: indeks };
     const dipilih = kandidat.length === 1 ? kandidat[0]!.nilai : jawaban.pilihan?.[indeks];
     if (!dipilih || !kandidat.some(pilihan => pilihan.nilai === dipilih)) {
       return { pertanyaan: { indeks, judul: JUDUL_TANYA[langkah], pilihan: kandidat } };

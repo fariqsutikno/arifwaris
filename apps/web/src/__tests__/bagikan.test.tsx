@@ -2,10 +2,11 @@ import { fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { beforeEach, expect, test, vi } from 'vitest';
 import { buatMemori, buatMemoriPengguna } from '@waris/data';
 import { tambahAhliWaris } from '../checklist';
-import { keJson, kasusBaru } from '../kasus';
+import { keJson, type Kasus, kasusBaru } from '../kasus';
 import { sudahDibagikan } from '../bagikanLokal';
 import { SLUG_BAGIKAN_TAUTAN } from '../rute';
 import { DialogBagikan } from '../layar/DialogBagikan';
+import { isian, jawabSisanya } from './fixtures/isian';
 import { KasusDibagikan } from '../layar/KasusDibagikan';
 
 const kasus = () => {
@@ -138,4 +139,24 @@ test('penerima: tautan umum tampil, slug asing tidak ditemukan, akses email mint
 
   render(<KasusDibagikan slug="teman" repo={repo} menunggu={false} saatMasuk={() => {}} saatSalin={() => {}} />);
   expect(await screen.findByText('Masuk dulu untuk membuka kasus ini')).toBeTruthy();
+});
+
+// Pertanyaan yang baru ada (dzawil arham; saudara yang hanya mengurangi) tidak boleh menutup tautan yang sudah beredar.
+const terjawabSemua = (awal: Kasus): Kasus => ({ ...awal, tirkah: { ...awal.tirkah, kotor: 1_000_000n }, saya: null, pintu: 'baru',
+  kelompokDijawab: { ...awal.kelompokDijawab, PEWARIS: [...awal.kelompokDijawab!.PEWARIS!, 'halLain'] } });
+
+test.each<[string, () => Kasus, boolean]>([
+  ['lama: ayah dan ibu saja', () => terjawabSemua(isian({})), true],
+  ['lama: istri saja', () => terjawabSemua(jawabSisanya(isian({ pasangan: true, ayah: 'wafat', ibu: 'wafat' }))), true],
+  ['setengah jadi: orang tua belum dijawab', () => {
+    const awal = terjawabSemua(isian({ pasangan: true }));
+    return { ...awal, kelompokDijawab: { PEWARIS: ['pasangan', 'anak'] } };
+  }, false],
+  ['setengah jadi: saudara yang mewarisi belum dijawab', () => terjawabSemua(isian({ pasangan: true, ayah: 'wafat' })), false],
+])('penerima tautan, kasus %s', async (_, buat, tampil) => {
+  const { bersama, bagikan, repo } = siapkan();
+  await bagikan.simpan('r1', { slug: 'k', akses: 'tautan', email: [] }, JSON.parse(keJson(buat())));
+  bersama.masukSebagai(null);
+  render(<KasusDibagikan slug="k" repo={repo} menunggu={false} saatSalin={() => {}} />);
+  expect(await screen.findByRole(tampil ? 'button' : 'heading', { name: tampil ? /Salin ke riwayatku/ : 'Kasus ini belum lengkap' })).toBeTruthy();
 });

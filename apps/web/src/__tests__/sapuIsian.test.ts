@@ -1,5 +1,6 @@
 // Menyapu isian acak ber-seed: sesudah semua bagian dijawab, menambah kerabat yang tidak pernah ditanyakan tidak boleh
-// mengubah hasil siapa pun. Hanya almarhum pertama (almarhum kedua dst. belum menanyakan saudara/kakek; di luar perbaikan ini).
+// mengubah hasil siapa pun. Yang TIDAK dicakup sapuan ini, jadi lulusnya tidak membuktikan apa pun tentangnya:
+// saudara kakek; orang hilang, beda agama, atau pembunuh (juga janin dan khuntsa); almarhum kedua dan seterusnya.
 import { describe, expect, it } from 'vitest';
 import { jalankan } from '@waris/latihan';
 import type { GrafKeluarga, IdOrang, KunciAhliWaris } from '@waris/engine';
