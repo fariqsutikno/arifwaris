@@ -1,10 +1,10 @@
 // Menyusun Kasus lewat fungsi isian (bukan graf buatan tangan), seperti pengguna menjawab kanvas, lalu membaca angka engine.
 import { jalankan } from '@waris/latihan';
 import type { IdOrang, KunciAhliWaris } from '@waris/engine';
-import { isiBarisTetap, jawabAdaTidak, tambahBaris } from '../../isianBagian';
+import { isiBarisTetap, jawabAdaTidak, orangDenganKunci, slotTetap, tambahBaris } from '../../isianBagian';
 import { jawabLanjutan, pilihKeadaan } from '../../keadaanBaris';
 import { kasusBaru, type Kasus } from '../../kasus';
-import { buatBagian, daftarBagian, type JenisBagian } from '../../kelompok';
+import { bagianLengkap, buatBagian, daftarBagian, type JenisBagian } from '../../kelompok';
 
 export const bagian = (jenis: JenisBagian) => buatBagian(jenis, 'PEWARIS');
 export const tampil = (kasus: Kasus, jenis: JenisBagian) => daftarBagian(kasus).some(satu => satu.id === bagian(jenis).id);
@@ -53,4 +53,19 @@ export function angka(kasus: Kasus): Record<IdOrang, string> {
   return Object.fromEntries(tabel.baris.flatMap(baris => Object.entries(baris.perOrang))
     .filter(([, sel]) => sel.saham > 0n)
     .map(([id, sel]) => { const pembagi = fpb(sel.saham, total); return [id, `${sel.saham / pembagi}/${total / pembagi}`]; }));
+}
+
+/** Jawab semua bagian keluarga pewaris sebelum dzawil arham: baris tetap yang kosong = wafat, pertanyaan lain = Tidak. */
+export function jawabSisanya(awal: Kasus): Kasus {
+  let kasus = awal;
+  for (;;) {
+    const belum = daftarBagian(kasus).find(satu => ['kakekNenek', 'saudaraKakek', 'saudara', 'jauh'].includes(satu.jenis) && !bagianLengkap(kasus, satu));
+    if (!belum) return kasus;
+    if (belum.jenis !== 'kakekNenek') { kasus = jawabAdaTidak(kasus, belum, false); continue; }
+    for (const kunci of slotTetap(kasus, belum).filter(satu => orangDenganKunci(kasus, 'PEWARIS', satu).length === 0)) {
+      kasus = isiBarisTetap(kasus, belum, kunci, 'wafat');
+      const id = orangDenganKunci(kasus, 'PEWARIS', kunci)[0]!;
+      kasus = jawabLanjutan(kasus, id, 'PEWARIS', { jenis: 'wafat', waktu: 'sebelum' });
+    }
+  }
 }

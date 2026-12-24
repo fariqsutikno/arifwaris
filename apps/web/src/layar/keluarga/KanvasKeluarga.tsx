@@ -33,7 +33,7 @@ interface Props {
 }
 
 /** Bagian yang dijawab Ya/Tidak di kartunya; bagian lain punya pertanyaan sendiri (Tugas 8 dan 9). */
-const BAGIAN_YA_TIDAK = ['pasangan', 'anak', 'saudara', 'jauh', 'saudaraKakek'];
+const BAGIAN_YA_TIDAK = ['pasangan', 'anak', 'saudara', 'jauh', 'saudaraKakek', 'dzawilArham'];
 
 /** Bagian saudara/jauh/kakek-nenek yang ditambahkan pengguna lewat "Tetap isi kerabat lain"; `setelah` = pemilik yang kelompoknya dilewati. */
 interface Tambahan { bagian: Bagian; setelah: IdOrang }

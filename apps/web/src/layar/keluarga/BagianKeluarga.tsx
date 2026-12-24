@@ -4,12 +4,15 @@
 
 import { useId, useState } from 'react';
 import type { IdOrang, KunciAhliWaris } from '@waris/engine';
+import { HUBUNGAN, HUBUNGAN_DZAWIL_ARHAM, type KunciHubungan } from '../../hubunganPohon';
 import type { Kasus } from '../../kasus';
-import { daftarAnakPewaris, isiBarisTetap, jawabAnakBersama, kunciBagian, orangDenganKunci, slotTetap, tandaiAnakBersama } from '../../isianBagian';
+import { daftarAnakPewaris, isiBarisTetap, jawabAnakBersama, kunciBagian, orangDenganKunci, slotTetap, tandaiAnakBersama, tambahDzawilArham } from '../../isianBagian';
 import { pilihanKeadaan } from '../../keadaanBaris';
 import { namaSingkat } from '../../keadaanOrang';
 import { anggotaBagian, bagianDijawab, daftarBagian, KUNCI_PER_KELOMPOK, orangDiBaris, type Bagian } from '../../kelompok';
 import { t } from '../../terjemah';
+import { Ikon } from '../../ui/Ikon';
+import { DialogTambahHubungan } from '../wizard/DialogTambahHubungan';
 import { PertanyaanHamil } from '../keadaan/PertanyaanHamil';
 import { BagianHalLain } from './BagianHalLain';
 import { BagianKamu } from './BagianKamu';
@@ -69,11 +72,39 @@ export function BagianKeluarga({ kasus, bagian, ubah, tandaiKurang, disorot, ya 
       const daftar = KUNCI_PER_KELOMPOK.saudaraKakek ?? [];
       return !ya ? null : <>{daftar.map(kunci => { const sebutan = SEBUTAN_SAUDARA_KAKEK[kunci]?.(); return kelompokPeran(kunci, sebutan, sebutan); })}{bingung(daftar)}</>;
     }
+    case 'dzawilArham': return !ya ? null : <DzawilArham kasus={kasus} bagian={bagian} ubah={ubah} tandaiKurang={tandaiKurang} disorot={disorot} />;
     case 'anakBersama': return <AnakBersama kasus={kasus} bagian={bagian} ubah={ubah} />;
     case 'halLain': return <BagianHalLain kasus={kasus} bagian={bagian} ubah={ubah} />;
     case 'urutan': return <BagianUrutan kasus={kasus} bagian={bagian} ubah={ubah} />;
     case 'kamu': return <BagianKamu kasus={kasus} bagian={bagian} ubah={ubah} />;
   }
+}
+
+/** Dzawil arham tidak punya daftar peran tetap: barisnya per orang, ditambah lewat nama hubungan. */
+function DzawilArham({ kasus, bagian, ubah, tandaiKurang, disorot }: Omit<Props, 'ya'>) {
+  const [daftarTerbuka, setDaftarTerbuka] = useState(false);
+  const [hubungan, setHubungan] = useState<KunciHubungan | null>(null);
+  return (
+    <>
+      {anggotaBagian(kasus, bagian).map(id => (
+        <BarisOrang key={id} kasus={kasus} id={id} milik={bagian.milik} ubah={ubah} tandaiKurang={tandaiKurang} disorot={id === disorot} />
+      ))}
+      <button type="button" className="aksi-teks" aria-expanded={daftarTerbuka} onClick={() => setDaftarTerbuka(buka => !buka)}>
+        <Ikon nama="tambah" ukuran={15} />{t('hitung.kanvas.tambah_dzawil_arham')}
+      </button>
+      {daftarTerbuka && (
+        <ul className="daftar-hubungan" aria-label={t('hitung.pohon.pilih_hubungan')}>
+          {HUBUNGAN_DZAWIL_ARHAM.map(kunci => (
+            <li key={kunci}><button type="button" className="tautan-teks" onClick={() => { setHubungan(kunci); setDaftarTerbuka(false); }}>{HUBUNGAN[kunci].label}</button></li>
+          ))}
+        </ul>
+      )}
+      {hubungan && (
+        <DialogTambahHubungan kasus={kasus} idPusat={bagian.milik} hubungan={hubungan} namaOpsional saatBatal={() => setHubungan(null)}
+          saatSelesai={graf => { ubah(k => tambahDzawilArham(k, graf)); setHubungan(null); }} />
+      )}
+    </>
+  );
 }
 
 /** Baris tetap (Ayah, Ibu, kakek, nenek): sudah ada orangnya → BarisOrang; belum → pilihan keadaan yang membuatnya. */

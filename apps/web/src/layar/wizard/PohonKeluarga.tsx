@@ -5,7 +5,7 @@
 import { useRef, useState } from 'react';
 import { bolehUbahJenisKelamin, type IdOrang } from '@waris/engine';
 import { hapusAhliWaris, ubahNama } from '../../checklist';
-import { HUBUNGAN, type KunciHubungan } from '../../hubunganPohon';
+import { HUBUNGAN, HUBUNGAN_UMUM, type KunciHubungan } from '../../hubunganPohon';
 import { aksiTersedia, bolehHapus, dampakHapus } from '../../kerabatPohon';
 import type { Kasus } from '../../kasus';
 import { namaSingkat } from '../../keadaanOrang';
@@ -48,7 +48,7 @@ export function PohonKeluarga({ kasus, ubah, maksPerBaris }: Props) {
         <button type="button" className="tautan-teks" aria-expanded={daftarHubungan} onClick={() => setDaftarHubungan(!daftarHubungan)}>{t('hitung.pohon.tautan_hubungan')}</button>
         {daftarHubungan && (
           <ul className="daftar-hubungan" aria-label={t('hitung.pohon.pilih_hubungan')}>
-            {(Object.keys(HUBUNGAN) as KunciHubungan[]).map(kunci => (
+            {HUBUNGAN_UMUM.map(kunci => (
               <li key={kunci}><button type="button" className="tautan-teks" onClick={() => { setHubungan(kunci); setDaftarHubungan(false); }}>{HUBUNGAN[kunci].label}</button></li>
             ))}
           </ul>

@@ -4,7 +4,7 @@
 
 import { useState } from 'react';
 import type { GrafKeluarga } from '@waris/engine';
-import { HUBUNGAN, type KunciHubungan } from '../../hubunganPohon';
+import { HUBUNGAN, HUBUNGAN_UMUM, type KunciHubungan } from '../../hubunganPohon';
 import type { Kasus } from '../../kasus';
 import { namaSingkat } from '../../keadaanOrang';
 import type { Bagian, BagianDilewati } from '../../kelompok';
@@ -40,7 +40,7 @@ export function KenapaTidakDitanya({ dilewati, kasus, sudahTetapIsi, saatTetapIs
             </button>
             {daftarHubungan && (
               <ul className="daftar-hubungan" aria-label={t('hitung.pohon.pilih_hubungan')}>
-                {(Object.keys(HUBUNGAN) as KunciHubungan[]).map(kunci => (
+                {HUBUNGAN_UMUM.map(kunci => (
                   <li key={kunci}><button type="button" className="tautan-teks" onClick={() => { setHubungan(kunci); setDaftarHubungan(false); }}>{HUBUNGAN[kunci].label}</button></li>
                 ))}
               </ul>

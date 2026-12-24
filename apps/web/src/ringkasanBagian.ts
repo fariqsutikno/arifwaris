@@ -18,14 +18,14 @@ const JUDUL: Record<Jenis, (nama: string) => string> = {
   orangTua: nama => t('hitung.kanvas.judul_orang_tua', { nama }), kakekNenek: nama => t('hitung.kanvas.judul_kakek_nenek', { nama }),
   saudara: nama => t('hitung.kanvas.judul_saudara', { nama }), jauh: nama => t('hitung.kanvas.judul_jauh', { nama }),
   saudaraKakek: nama => t('hitung.kanvas.judul_saudara_kakek', { nama }),
-  halLain: nama => t('hitung.kanvas.judul_hal_lain', { nama }), urutan: () => t('hitung.kanvas.judul_urutan'), kamu: () => t('hitung.kanvas.judul_kamu'),
+  halLain: nama => t('hitung.kanvas.judul_hal_lain', { nama }), dzawilArham: nama => t('hitung.kanvas.judul_dzawil_arham', { nama }), urutan: () => t('hitung.kanvas.judul_urutan'), kamu: () => t('hitung.kanvas.judul_kamu'),
 };
 const PENDEK: Record<Jenis, () => string> = {
   pasangan: () => t('hitung.kanvas.pendek_istri'), suami: () => t('hitung.kanvas.pendek_suami'),
   anak: () => t('hitung.kanvas.pendek_anak'), anakBersama: () => t('hitung.kanvas.pendek_anak'),
   orangTua: () => t('hitung.kanvas.pendek_orang_tua'), kakekNenek: () => t('hitung.kanvas.pendek_kakek_nenek'),
   saudara: () => t('hitung.kanvas.pendek_saudara'), jauh: () => t('hitung.kanvas.pendek_jauh'), saudaraKakek: () => t('hitung.kanvas.pendek_saudara_kakek'),
-  halLain: () => t('hitung.kanvas.pendek_hal_lain'), urutan: () => t('hitung.kanvas.pendek_urutan'), kamu: () => t('hitung.kanvas.pendek_kamu'),
+  halLain: () => t('hitung.kanvas.pendek_hal_lain'), dzawilArham: () => t('hitung.kanvas.pendek_dzawil_arham'), urutan: () => t('hitung.kanvas.pendek_urutan'), kamu: () => t('hitung.kanvas.pendek_kamu'),
 };
 const TANYA: Partial<Record<Jenis, (nama: string) => string>> = {
   pasangan: nama => t('hitung.kanvas.tanya_istri', { nama }), suami: nama => t('hitung.kanvas.tanya_suami', { nama }),
@@ -33,6 +33,7 @@ const TANYA: Partial<Record<Jenis, (nama: string) => string>> = {
   saudara: nama => t('hitung.kanvas.tanya_saudara', { nama }), jauh: nama => t('hitung.kanvas.tanya_jauh', { nama }),
   saudaraKakek: nama => t('hitung.kanvas.tanya_saudara_kakek', { nama }),
   halLain: nama => t('hitung.kanvas.tanya_hal_lain', { nama }),
+  dzawilArham: nama => t('hitung.kanvas.tanya_dzawil_arham', { nama }),
 };
 const TANYA_KAKEK_NENEK = {
   '': (nama: string) => t('hitung.kanvas.tanya_kakek_nenek', { nama }),
@@ -82,7 +83,7 @@ export function pesanKekurangan(kasus: Kasus, bagian: Bagian): string {
 }
 const PESAN_JAWABAN: Record<JenisBagian, () => string> = {
   pasangan: () => t('hitung.kanvas.kurang_ya_tidak'), anak: () => t('hitung.kanvas.kurang_ya_tidak'), saudara: () => t('hitung.kanvas.kurang_ya_tidak'),
-  jauh: () => t('hitung.kanvas.kurang_ya_tidak'), saudaraKakek: () => t('hitung.kanvas.kurang_ya_tidak'),
+  jauh: () => t('hitung.kanvas.kurang_ya_tidak'), dzawilArham: () => t('hitung.kanvas.kurang_ya_tidak'), saudaraKakek: () => t('hitung.kanvas.kurang_ya_tidak'),
   orangTua: () => t('hitung.kanvas.kurang_baris_tetap'), kakekNenek: () => t('hitung.kanvas.kurang_baris_tetap'),
   anakBersama: () => t('hitung.kanvas.kurang_anak_bersama'), halLain: () => t('hitung.kanvas.kurang_hal_lain'),
   urutan: () => t('hitung.kanvas.kurang_urutan'), kamu: () => t('hitung.kanvas.kurang_kamu'),

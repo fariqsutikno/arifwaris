@@ -2,7 +2,7 @@
 // apakah hasilnya berubah?" supaya hanya pertanyaan yang berpengaruh yang ditanyakan. Aturan hajb tetap di engine.
 // Hasil engine yang tidak OK, galat, atau kasus yang memuat orang belum pasti = "tetap tanya" (aman).
 
-import { hitungDzawilArham, hitungMunasakhat, type HasilEngine, type IdOrang, type KunciAhliWaris } from '@waris/engine';
+import { hitung, hitungDzawilArham, hitungMunasakhat, type HasilEngine, type IdOrang, type KunciAhliWaris, type Orang } from '@waris/engine';
 import { tambahAhliWaris } from './checklist';
 import { adaBelumPasti, keInputEngine } from '@waris/latihan';
 import type { Kasus } from './kasus';
@@ -47,6 +47,28 @@ export function penambahanMengubah(kasus: Kasus, idMayit: IdOrang, daftarKunci: 
   const sebelum = sidikSaham(kasus);
   const sesudah = sidikSaham({ ...kasus, graf });
   return sebelum === null || sesudah === null || sebelum !== sesudah;
+}
+
+/** [R14-5] Ada sisa (atau seluruh) harta pewaris yang jatuh ke dzawil arham, atau ke baitul mal hanya karena mereka tak tercatat. */
+export function adaJatahDzawilArham(kasus: Kasus): boolean {
+  try {
+    const dasar = keInputEngine(kasus);
+    const orang = Object.fromEntries(Object.entries(dasar.graf.orang).map(([id, satu]) => [id, saatPewarisWafat(kasus, satu)]));
+    const hasil = hitung({ ...dasar, graf: { ...dasar.graf, orang } });
+    if (hasil.status === 'OK') return !!hasil.sisaKeluar && hasil.sisaKeluar.tujuan !== 'baitulMalTeratur';
+    return true;   // tanpa ahli waris (FASE_DZAWIL_ARHAM) atau tak bisa diuji: tetap tanya
+  } catch {
+    return true;
+  }
+}
+
+/** Keadaan terburuk bagi harta pewaris: yang wafat belakangan masih hidup, yang belum pasti (mafqud, janin, khuntsa) tidak mendapat apa pun. */
+function saatPewarisWafat(kasus: Kasus, orang: Orang): Orang {
+  if (kasus.urutanWafat.includes(orang.id)) return { ...orang, statusHidup: 'hidup' };
+  const belumPasti = !!orang.khuntsa || (orang.statusHidup !== 'hidup' && orang.statusHidup !== 'wafat');
+  if (!belumPasti) return orang;
+  const { khuntsa: _khuntsa, ...tanpaKhuntsa } = orang;
+  return { ...tanpaKhuntsa, statusHidup: 'wafat' };
 }
 
 /** Apakah posisi `id` di urutan wafat mengubah saham akhir. Semua posisi dicoba (urutan wafat biasanya pendek). */

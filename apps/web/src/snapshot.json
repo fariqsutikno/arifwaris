@@ -35779,6 +35779,76 @@
    "id": "Saudara bisa mengurangi bagian ibu, walau tidak mewarisi.",
    "ar": null,
    "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.kanvas.judul_dzawil_arham",
+   "halaman": "hitung",
+   "id": "Dzawil arham {nama}",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.kanvas.pendek_dzawil_arham",
+   "halaman": "hitung",
+   "id": "Dzawil arham",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.kanvas.tanya_dzawil_arham",
+   "halaman": "hitung",
+   "id": "Apakah {nama} punya dzawil arham, yaitu kerabat di luar ahli waris di atas, misalnya bibi atau cucu dari anak perempuan?",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.kanvas.tambah_dzawil_arham",
+   "halaman": "hitung",
+   "id": "Tambah kerabat dzawil arham",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.pohon.hub_bibi_dari_ayah",
+   "halaman": "hitung",
+   "id": "Bibi dari ayah",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.pohon.hub_bibi_dari_ibu",
+   "halaman": "hitung",
+   "id": "Bibi dari ibu (khalah)",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.pohon.hub_paman_dari_ibu",
+   "halaman": "hitung",
+   "id": "Paman dari ibu (khal)",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.pohon.hub_paman_seibu_ayah",
+   "halaman": "hitung",
+   "id": "Paman seibu dari ayah",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.sebutan_saudara_orang_tua",
+   "halaman": "hitung",
+   "id": "Saudara {asal}",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.sebutan_saudari_orang_tua",
+   "halaman": "hitung",
+   "id": "Saudari {asal}",
+   "ar": null,
+   "versiTerbit": 873
   }
  ]
 }

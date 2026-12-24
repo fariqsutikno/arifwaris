@@ -21,8 +21,8 @@ export type JawabanLanjutan =
 const PILIHAN_UMUM: PilihanKeadaan[] = ['hidup', 'wafat', 'belumTahu'];
 
 /** Hilang tanpa kabar dan cerai tidak jadi pil di kartu orang; keduanya dijawab di pertanyaan lanjutan akhir langkah (calonHilang, calonCerai). */
-export const pilihanKeadaan = (kunci: KunciAhliWaris): PilihanKeadaan[] =>
-  KHUNTSA_MUNGKIN.includes(kunci) ? [...PILIHAN_UMUM, 'khuntsa'] : PILIHAN_UMUM;
+export const pilihanKeadaan = (kunci: KunciAhliWaris | undefined): PilihanKeadaan[] =>
+  kunci && KHUNTSA_MUNGKIN.includes(kunci) ? [...PILIHAN_UMUM, 'khuntsa'] : PILIHAN_UMUM;
 
 /** `kunci`, `nomor` (urutan dalam perannya), dan `jenis` supaya daftar memakai sebutan yang sama dengan kartu orangnya. */
 export interface CalonLanjutan { id: IdOrang; milik: IdOrang; kunci: KunciAhliWaris; nomor: number; jenis: JenisBagian }
@@ -37,7 +37,9 @@ export const calonCerai = (kasus: Kasus): CalonLanjutan[] => calonDi(kasus, bagi
 function calonDi(kasus: Kasus, bagianDipakai: (bagian: Bagian) => boolean, keadaanBoleh: Array<PilihanKeadaan | null>): CalonLanjutan[] {
   const dilihat = new Set<IdOrang>();
   // Dari anggotaBagian, bukan dari baris kartu: pasangan yang talaknya sudah bain bukan lagi ahli waris sehingga lepas dari baris, tapi tetap harus ada di daftar.
-  return daftarBagian(kasus).filter(bagian => bagian.jenis !== 'anakBersama' && bagianDipakai(bagian)).flatMap(bagian => {
+  return daftarBagian(kasus)
+    // ponytail: dzawil arham tanpa kunci peran, jadi belum ditawari "hilang tanpa kabar"; "Belum tahu" ada di barisnya.
+    .filter(bagian => bagian.jenis !== 'anakBersama' && bagian.jenis !== 'dzawilArham' && bagianDipakai(bagian)).flatMap(bagian => {
     const anggota = anggotaBagian(kasus, bagian);
     const kunciDari = (id: IdOrang) => kunciBagian(kasus, bagian).find(kunci => orangDiBaris(kasus, bagian, kunci).includes(id)) ?? kunciBagian(kasus, bagian)[0]!;
     return anggota.filter(id => !dilihat.has(id) && dilihat.add(id) && keadaanOrang(kasus, id) !== 'dalamKandungan' && keadaanBoleh.includes(keadaanTerpilih(kasus, id)))

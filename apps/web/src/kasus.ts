@@ -5,7 +5,7 @@ import { bacaBerkasKasus, keJson, type GalatKasus, type Kasus } from '@waris/lat
 import { t } from './terjemah';
 
 export {
-  SATUAN_PEMBULATAN, KATEGORI_HARTA, JENIS_KASUS, PINTU, KELOMPOK, kasusBaru, keJson, keJsonDibagikan, rapikanKeadaan,
+  SATUAN_PEMBULATAN, KATEGORI_HARTA, JENIS_KASUS, PINTU, KELOMPOK, KELOMPOK_CHECKLIST, kasusBaru, keJson, keJsonDibagikan, rapikanKeadaan,
 } from '@waris/latihan';
 export type {
   Kasus, KategoriHarta, JenisKasus, Pintu, Kelompok, TanggalKira, Peristiwa, HalBelumPasti, GharqaKasus,

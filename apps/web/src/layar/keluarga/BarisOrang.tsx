@@ -22,7 +22,7 @@ import { PertanyaanHamil } from '../keadaan/PertanyaanHamil';
 import { IsianTahun } from './IsianTahun';
 
 interface Props {
-  kasus: Kasus; id: IdOrang; kunci: KunciAhliWaris; milik: IdOrang;
+  kasus: Kasus; id: IdOrang; /** Kosong untuk dzawil arham. */ kunci?: KunciAhliWaris; milik: IdOrang;
   ubah: (f: (k: Kasus) => Kasus) => void;
   tandaiKurang: boolean; disorot: boolean;
   /** false untuk baris tetap (Ayah, Ibu, kakek, nenek): posisinya selalu ada, hanya keadaannya yang diubah. */
@@ -106,9 +106,10 @@ export const namaPeran = (kasus: Kasus, kunci: KunciAhliWaris, milik: IdOrang): 
  * "Anak laki-laki 2" bila perannya bisa lebih dari satu; urutannya menurut posisi di bagian. Keturunan orang lain selain pemilik harta
  * disebut menurut hubungannya ke pemilik ("Cucu laki-laki 1"), sama dengan pohon, supaya tidak bertabrakan dengan anak pemilik.
  */
-export function labelPeran(kasus: Kasus, id: IdOrang, kunci: KunciAhliWaris, milik: IdOrang, sebutan?: string): string {
+export function labelPeran(kasus: Kasus, id: IdOrang, kunci: KunciAhliWaris | undefined, milik: IdOrang, sebutan?: string): string {
   const { idPewaris } = kasus.graf;
   if (!sebutan && milik !== idPewaris && peranDariMayit(kasus.graf, idPewaris, id)) return labelBawaan(kasus.graf, idPewaris, id);
+  if (!kunci) return labelBawaan(kasus.graf, milik, id);
   const dasar = sebutan ?? namaPeran(kasus, kunci, milik);
   return adalahPeranTunggal(kunci) ? dasar : `${dasar} ${orangDenganKunci(kasus, milik, kunci).indexOf(id) + 1}`;
 }

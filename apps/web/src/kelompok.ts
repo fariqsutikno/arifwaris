@@ -4,9 +4,9 @@
 
 import type { IdOrang, KunciAhliWaris } from '@waris/engine';
 import { pertanyaanUrutanBerikut } from './antreanUrutan';
-import { daftarInduk, hitungIsian } from './checklist';
+import { daftarDzawilArham, daftarInduk, hitungIsian } from './checklist';
 import type { Kasus, Kelompok } from './kasus';
-import { penambahanMengubah, posisiPerluDitanya } from './ujiHipotetis';
+import { adaJatahDzawilArham, penambahanMengubah, posisiPerluDitanya } from './ujiHipotetis';
 
 export type JenisBagian = Kelompok | 'urutan' | 'kamu';
 export interface Bagian { id: string; milik: IdOrang; jenis: JenisBagian }
@@ -139,6 +139,7 @@ export function anggotaBagian(kasus: Kasus, bagian: Bagian): IdOrang[] {
       const isian = hitungIsian(graf, bagian.milik);
       return (KUNCI_PER_KELOMPOK[bagian.jenis] ?? []).flatMap(kunci => isian[kunci] ?? []).filter(id => adalahOrangNyata(kasus, id));
     }
+    case 'dzawilArham': return daftarDzawilArham(graf, bagian.milik);
     case 'halLain': case 'urutan': case 'kamu': return [];
   }
 }
@@ -150,7 +151,7 @@ export function kunciBagian(kasus: Kasus, bagian: Bagian): KunciAhliWaris[] {
     case 'anak': case 'anakBersama': return ['ANAK_LK', 'ANAK_PR'];
     case 'orangTua': return ['AYAH', 'IBU'];
     case 'kakekNenek': case 'saudara': case 'jauh': case 'saudaraKakek': return KUNCI_PER_KELOMPOK[bagian.jenis] ?? [];
-    case 'halLain': case 'urutan': case 'kamu': return [];
+    case 'dzawilArham': case 'halLain': case 'urutan': case 'kamu': return [];
   }
 }
 
@@ -205,6 +206,9 @@ function bagianPewaris(kasus: Kasus, idPewaris: IdOrang): Bagian[] {
   if (saudaraTampil) daftar.push(buatBagian('saudara', idPewaris));
   const saudaraSudahDilewati = !saudaraTampil || sudahDijawab(kasus, idPewaris, 'saudara');
   if (tampil('jauh', () => anakDijawab && saudaraSudahDilewati && perluDitanya('PAMAN_KANDUNG'))) daftar.push(buatBagian('jauh', idPewaris));
+  // [R14-5] baru ditanya sesudah semua ahli waris furudh dan ashabah terjawab, karena jawaban mereka yang menentukan sisanya.
+  const sebelumnyaDijawab = () => daftar.flatMap(bagian => [bagian, ...bagianTurunan(kasus, bagian)]).every(bagian => bagianLengkap(kasus, bagian));
+  if (tampil('dzawilArham', () => adaJatahDzawilArham(kasus) && sebelumnyaDijawab())) daftar.push(buatBagian('dzawilArham', idPewaris));
   daftar.push(buatBagian('halLain', idPewaris));
   return daftar;
 }

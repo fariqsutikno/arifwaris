@@ -4,7 +4,7 @@
 
 import type { KunciAhliWaris } from '@waris/engine';
 import { tambahAhliWaris } from './checklist';
-import { KELOMPOK, kasusBaru, type Kasus } from './kasus';
+import { KELOMPOK_CHECKLIST, kasusBaru, type Kasus } from './kasus';
 import { adaSlotKosong } from './kelompok';
 import { t } from './terjemah';
 
@@ -29,7 +29,7 @@ export const kasusDariSusunan = (susunan: Pick<SusunanCepat, 'pewaris' | 'ahliWa
   const kasus = susunan.ahliWaris.reduce((hasil, kunci) => ({ ...hasil, graf: tambahAhliWaris(hasil.graf, hasil.graf.idPewaris, kunci) }), kasusBaru(susunan.pewaris, 'nyata'));
   const idPewaris = kasus.graf.idPewaris;
   // Bagian tetap yang slotnya kosong (mis. Ayah tidak disebut) tetap ditanya: keadaan Ayah tidak boleh ditebak.
-  const dijawab = KELOMPOK.filter(jenis => !adaSlotKosong(kasus, { id: `${jenis}:${idPewaris}`, milik: idPewaris, jenis }));
+  const dijawab = KELOMPOK_CHECKLIST.filter(jenis => !adaSlotKosong(kasus, { id: `${jenis}:${idPewaris}`, milik: idPewaris, jenis }));
   // Susunan cepat tanpa urutan wafat: pintu pasti "baru" (sama dengan migrasiKeV4), jadi langsung ke langkah Harta.
   return { ...kasus, pintu: 'baru', kelompokDijawab: { [idPewaris]: dijawab }, saya: null };
 };

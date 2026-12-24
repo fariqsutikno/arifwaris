@@ -12,7 +12,7 @@ type Akhir =
   | { aksi: 'orangTua'; sebagai?: 'ayah' | 'ibu' }
   | { aksi: 'pasangan'; mantan?: true; /** Pasangan baru bukan orang tua dari anak pusat yang belum punya orang tua lain (ibu tiri, mantan). */ tanpaHubungkanAnak?: true }
   | { aksi: 'anak'; tiri?: true }
-  | { aksi: 'saudara'; jalur: JalurSaudara; jenisKelamin?: 'L' | 'P' };
+  | { aksi: 'saudara'; jalur: JalurSaudara; jenisKelamin?: 'L' | 'P'; /** Kandung, sebapak, atau seibu dipilih di dialog. */ tanyaJalur?: true };
 interface Jalur {
   label: string;
   perantara: Langkah[];
@@ -23,6 +23,8 @@ interface Jalur {
   wajibNama: boolean;
   /** Langkah pasangan tidak boleh memilih orang tua pusat sendiri (saudara tiri: istri ayah selain ibu pusat). */
   kecualiOrangTuaPusat?: true;
+  /** Sudah tercakup "Bibi"/"Paman" di daftar umum; hanya ditawarkan di bagian dzawil arham. */
+  khususDzawilArham?: true;
 }
 
 export const HUBUNGAN = {
@@ -47,10 +49,17 @@ export const HUBUNGAN = {
   ibuTiri: { label: t('hitung.pohon.hub_ibu_tiri'), perantara: ['ayah'], akhir: { aksi: 'pasangan', tanpaHubungkanAnak: true }, tanyaKelamin: false, wajibNama: true },
   saudaraTiri: { label: t('hitung.pohon.hub_saudara_tiri'), perantara: ['ayah', 'pasangan'], akhir: { aksi: 'anak', tiri: true }, tanyaKelamin: true, wajibNama: true, kecualiOrangTuaPusat: true },
   mantan: { label: t('hitung.pohon.hub_mantan'), perantara: [], akhir: { aksi: 'pasangan', mantan: true, tanpaHubungkanAnak: true }, tanyaKelamin: false, wajibNama: true },
+  bibiDariAyah: { label: t('hitung.pohon.hub_bibi_dari_ayah'), perantara: ['ayah'], akhir: { aksi: 'saudara', jalur: 'kandung', jenisKelamin: 'P', tanyaJalur: true }, tanyaKelamin: false, wajibNama: true, khususDzawilArham: true },
+  bibiDariIbu: { label: t('hitung.pohon.hub_bibi_dari_ibu'), perantara: ['ibu'], akhir: { aksi: 'saudara', jalur: 'kandung', jenisKelamin: 'P', tanyaJalur: true }, tanyaKelamin: false, wajibNama: true, khususDzawilArham: true },
+  pamanDariIbu: { label: t('hitung.pohon.hub_paman_dari_ibu'), perantara: ['ibu'], akhir: { aksi: 'saudara', jalur: 'kandung', jenisKelamin: 'L', tanyaJalur: true }, tanyaKelamin: false, wajibNama: true, khususDzawilArham: true },
+  pamanSeibuAyah: { label: t('hitung.pohon.hub_paman_seibu_ayah'), perantara: ['ayah'], akhir: { aksi: 'saudara', jalur: 'seibu', jenisKelamin: 'L' }, tanyaKelamin: false, wajibNama: true, khususDzawilArham: true },
 } satisfies Record<string, Jalur>;
 export type KunciHubungan = keyof typeof HUBUNGAN;
+export const HUBUNGAN_UMUM = (Object.keys(HUBUNGAN) as KunciHubungan[]).filter(kunci => !('khususDzawilArham' in HUBUNGAN[kunci]));
+/** [R14-4] Hubungan yang bisa menghasilkan dzawil arham (bab 14.2): lewat leluhur, lewat keturunan, lalu kerabat samping. */
+export const HUBUNGAN_DZAWIL_ARHAM: KunciHubungan[] = ['kakekDariIbu', 'buyut', 'cucu', 'cicit', 'keponakan', 'bibiDariAyah', 'bibiDariIbu', 'pamanDariIbu', 'pamanSeibuAyah', 'sepupu'];
 
-export interface Jawaban { jenisKelamin?: 'L' | 'P' | undefined; nama?: string | undefined; pilihan?: string[] | undefined }
+export interface Jawaban { jenisKelamin?: 'L' | 'P' | undefined; nama?: string | undefined; pilihan?: string[] | undefined; jalur?: JalurSaudara | undefined }
 export interface Pilihan { nilai: string; label: string }
 export type HasilJalur =
   | { graf: GrafKeluarga; idBaru: IdOrang }
@@ -127,7 +136,7 @@ function akhiri(graf: GrafKeluarga, dari: IdOrang, jalur: Jalur, jawaban: Jawaba
         return tambahDariOrang(graf, dari, { aksi: 'anak', jenisKelamin: jenisKelamin!, nama: jawaban.nama, ...(akhir.tiri ? { idPasangan: PASANGAN_LAIN } : perluTanya ? { idPasangan: dipilih } : {}) });
       }
       case 'saudara':
-        return tambahDariOrang(graf, dari, { aksi: 'saudara', jenisKelamin: jenisKelamin!, jalur: akhir.jalur, nama: jawaban.nama });
+        return tambahDariOrang(graf, dari, { aksi: 'saudara', jenisKelamin: jenisKelamin!, jalur: (akhir.tanyaJalur && jawaban.jalur) || akhir.jalur, nama: jawaban.nama });
     }
   } catch (galat) {
     return { galat: galat instanceof Error && !/sudah terisi/.test(galat.message) ? galat.message : t('hitung.pohon.sudah_terisi') };
