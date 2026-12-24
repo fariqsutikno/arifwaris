@@ -383,17 +383,17 @@ function HasilOkLayar({ kasus, idSesi, tujuan, kirim, saatDikerjakan, soal, urut
     if (hasilBiasa) return { linimasa: susunLinimasa({ ...hasilBiasa, jejak: [...hasilBiasa.jejak, ...jejakSisaHak] }, kasus.graf, opsiNarasi(kasus.graf)), babakLinimasa: adaDzawilArham ? [] : [{ hasil: hasilBiasa, ringkasan }] };
     if (hasilMunasakhat) {
       return {
-        linimasa: susunLinimasaMunasakhat(hasilMunasakhat, kasus.graf, { kamus: kamusNarasi }),
+        linimasa: susunLinimasaMunasakhat(hasilMunasakhat, kasus.graf, opsiNarasi(kasus.graf)),
         babakLinimasa: hasilMunasakhat.daftarLangkah.map(langkah => ({ hasil: langkah.hasil, ringkasan: ringkasBiasa({ ...kasus.graf, idPewaris: langkah.mayit }, langkah.hasil) })),
       };
     }
     // Taqdir/menunggu dan gharqa tidak punya tabel pipeline: tanpa babak.
     // 'menunggu' belum membagi apa pun (layar Hasil menyatakan itu), jadi tidak diceritakan sebagai "dibagi sekarang".
     if (tampil.jenis === 'taqdir' && tampil.hasil.status === 'OK') {
-      return { linimasa: susunLinimasaTaqdir(tampil.hasil, kasus.graf, { kamus: kamusNarasi }), babakLinimasa: [] };
+      return { linimasa: susunLinimasaTaqdir(tampil.hasil, kasus.graf, opsiNarasi(kasus.graf)), babakLinimasa: [] };
     }
     if (tampil.jenis === 'gharqa' && (tampil.hasil.status === 'OK' || tampil.hasil.status === 'MAUQUF') && kasus.gharqa) {
-      return { linimasa: susunLinimasaGharqa(tampil.hasil, kasus.graf, kasus.gharqa.keadaan, { kamus: kamusNarasi }), babakLinimasa: [] };
+      return { linimasa: susunLinimasaGharqa(tampil.hasil, kasus.graf, kasus.gharqa.keadaan, opsiNarasi(kasus.graf)), babakLinimasa: [] };
     }
     return { linimasa: null, babakLinimasa: null };
     }

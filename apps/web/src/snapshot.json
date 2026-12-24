@@ -23274,14 +23274,14 @@
   {
    "kunci": "hitung.pohon.meninggal_sesudah",
    "halaman": "hitung",
-   "id": "meninggal sesudah almarhum",
+   "id": "wafat sesudah almarhum",
    "ar": null,
    "versiTerbit": 873
   },
   {
    "kunci": "hitung.pohon.meninggal_bersamaan",
    "halaman": "hitung",
-   "id": "meninggal bersamaan",
+   "id": "wafat bersamaan",
    "ar": null,
    "versiTerbit": 873
   },
@@ -35833,20 +35833,6 @@
    "kunci": "hitung.pohon.hub_paman_seibu_ayah",
    "halaman": "hitung",
    "id": "Paman seibu dari ayah",
-   "ar": null,
-   "versiTerbit": 873
-  },
-  {
-   "kunci": "hitung.sebutan_saudara_orang_tua",
-   "halaman": "hitung",
-   "id": "Saudara {asal}",
-   "ar": null,
-   "versiTerbit": 873
-  },
-  {
-   "kunci": "hitung.sebutan_saudari_orang_tua",
-   "halaman": "hitung",
-   "id": "Saudari {asal}",
    "ar": null,
    "versiTerbit": 873
   },

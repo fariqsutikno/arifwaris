@@ -5,7 +5,7 @@
 // langkah. Visual diturunkan dari jejak dan tabel engine; tidak ada aturan fikih yang dihitung ulang di sini.
 // Belum: templat tanya/logika/jembatan per tahap, munasakhat, taqdir, gharqa (PR berikutnya di rencana).
 
-import type { SebutanOrang } from './dzawilArham.js';
+import type { SebutanOrang } from './people.js';
 import type { GrafKeluarga, IdOrang } from '@waris/engine';
 import { babAhliWaris, babBagian, babHarta, babHasil, babPembulatan, babPenyebut, babPenyesuaian, persamaanKotakAshl, type Bab } from './cerita.js';
 import { buatKonteks, type HasilOk, type Konteks } from './context.js';

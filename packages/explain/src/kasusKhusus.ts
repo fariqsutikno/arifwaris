@@ -7,7 +7,7 @@
 import type { DuniaTaqdir, GrafKeluarga, HartaGharqa, HasilGharqa, HasilTaqdir, IdOrang, KeadaanGharqa, NilaiTaqdir, Ruleset, StatusOrang } from '@waris/engine';
 import { rupiah } from './format.js';
 import type { BagianMunasakhat } from './munasakhat.js';
-import { labelPeran, urutanKe } from './people.js';
+import { labelPeran, urutanKe, type SebutanOrang } from './people.js';
 import { buatBaris, gabungDan, kalimat, susun, tekankan, teksKamus, type BarisPenjelasan, type Kamus, type Penyusun, type Potongan, type Sisipan } from './segments.js';
 import { istilahNarasi } from './terms.js';
 
@@ -26,9 +26,9 @@ const gharqa = (penyusun: Penyusun, kunci: string, sisipan: Record<string, Sisip
 
 // ─── Taqdir ───────────────────────────────────────────────────────────────────
 
-export function jelaskanTaqdir(hasil: TaqdirOk, graf: GrafKeluarga, opsi: { kamus: Kamus }): PenjelasanKasusKhusus {
+export function jelaskanTaqdir(hasil: TaqdirOk, graf: GrafKeluarga, opsi: { kamus: Kamus; sebutanOrang?: SebutanOrang }): PenjelasanKasusKhusus {
   const penyusun: Penyusun = { kamus: opsi.kamus, bahasa: 'id' };
-  const sebut = buatSebut(graf, hasil.daftarDunia.flatMap(dunia => dunia.daftarStatus), penyusun, id => sebutanSumber(hasil.daftarDunia, graf, id, penyusun));
+  const sebut = sebutTaqdir(graf, hasil, penyusun, opsi.sebutanOrang);
   return { daftarBagian: [
     pembukaanTaqdir(hasil, graf, sebut, penyusun),
     ...(adaKemungkinanLuar(hasil) ? [kemungkinan(hasil, graf, sebut, penyusun)] : []),
@@ -147,11 +147,10 @@ export const namaMadzhab = (penyusun: Penyusun, ruleset: Ruleset): string => tek
 
 // ─── Gharqa ───────────────────────────────────────────────────────────────────
 
-export function jelaskanGharqa(hasil: GharqaSelesai, graf: GrafKeluarga, keadaan: KeadaanGharqa, opsi: { kamus: Kamus }): PenjelasanKasusKhusus {
+export function jelaskanGharqa(hasil: GharqaSelesai, graf: GrafKeluarga, keadaan: KeadaanGharqa, opsi: { kamus: Kamus; sebutanOrang?: SebutanOrang }): PenjelasanKasusKhusus {
   const penyusun: Penyusun = { kamus: opsi.kamus, bahasa: 'id' };
   const semuaHarta = hasil.status === 'OK' ? hasil.harta : hasil.skenario.flatMap(skenario => skenario.harta);
-  const semuaDunia = semuaHarta.flatMap(harta => harta.daftarDunia ?? []);
-  const sebut = buatSebut(graf, semuaHarta.flatMap(harta => harta.daftarStatus), penyusun, id => sebutanSumber(semuaDunia, graf, id, penyusun));
+  const sebut = sebutGharqa(graf, hasil, penyusun, opsi.sebutanOrang);
   const anggota = (hasil.status === 'OK' ? hasil.harta : hasil.skenario[0]!.harta).map(harta => harta.mayit);
   const metode = hasil.status === 'OK' ? hasil.metode : 'mauquf';
 
@@ -201,8 +200,8 @@ export function jelaskanGharqa(hasil: GharqaSelesai, graf: GrafKeluarga, keadaan
  * Nama bila ada; pewaris; peran di mas'alah pertama yang memuatnya ("istri dari anak laki-laki" bila bukan mayit
  * utama); selain itu "kerabat". Sebutan kembar diberi urutan seperti munasakhat.
  */
-function buatSebut(graf: GrafKeluarga, daftarStatus: DaftarStatus, penyusun: Penyusun, khusus: (id: IdOrang) => string | undefined = () => undefined): Sebut {
-  const label = (id: IdOrang) => khusus(id) ?? labelDari(graf, daftarStatus, id, penyusun);
+function buatSebut(graf: GrafKeluarga, daftarStatus: DaftarStatus, penyusun: Penyusun, khusus: (id: IdOrang) => string | undefined = () => undefined, sebutanOrang?: SebutanOrang): Sebut {
+  const label = (id: IdOrang) => khusus(id) ?? labelDari(graf, daftarStatus, id, penyusun, sebutanOrang);
   const sePeran = new Map<string, IdOrang[]>();
   for (const id of Object.keys(graf.orang)) sePeran.set(label(id), [...(sePeran.get(label(id)) ?? []), id]);
   return id => {
@@ -212,7 +211,7 @@ function buatSebut(graf: GrafKeluarga, daftarStatus: DaftarStatus, penyusun: Pen
   };
 }
 
-function labelDari(graf: GrafKeluarga, daftarStatus: DaftarStatus, id: IdOrang, penyusun: Penyusun): string {
+function labelDari(graf: GrafKeluarga, daftarStatus: DaftarStatus, id: IdOrang, penyusun: Penyusun, sebutanOrang?: SebutanOrang): string {
   const orangIni = graf.orang[id];
   if (orangIni?.nama) return orangIni.nama;
   const labelPewaris = () => teksKamus(penyusun, orangIni?.jenisKelamin === 'P' ? 'narasi.umum.pewaris.p' : 'narasi.umum.pewaris.l');
@@ -220,12 +219,12 @@ function labelDari(graf: GrafKeluarga, daftarStatus: DaftarStatus, id: IdOrang, 
   if (id === mayitUtama) return labelPewaris();
   for (const { mayit, statusOrang } of daftarStatus) {
     const status = statusOrang[id];
-    if (mayit === id || !status || !('peran' in status) || status.peran.kunci === 'BUKAN_AHLI_WARIS') continue;
+    if (mayit === id || !status || !('peran' in status) || status.peran.kunci === 'BUKAN_AHLI_WARIS' || status.peran.kunci === 'DZAWIL_ARHAM') continue;
     const peran = labelPeran(penyusun, status.peran);
-    return mayit === mayitUtama ? peran : teksKamus(penyusun, 'narasi.munasakhat.label_dari', { label: peran, mayit: labelDari(graf, daftarStatus, mayit, penyusun) });
+    return mayit === mayitUtama ? peran : teksKamus(penyusun, 'narasi.munasakhat.label_dari', { label: peran, mayit: labelDari(graf, daftarStatus, mayit, penyusun, sebutanOrang) });
   }
   // Anggota gharqa yang tidak mewarisi siapa pun tetap "almarhum", diberi urutan oleh buatSebut.
-  return daftarStatus.some(({ mayit }) => mayit === id) ? labelPewaris() : teksKamus(penyusun, 'narasi.umum.kerabat');
+  return daftarStatus.some(({ mayit }) => mayit === id) ? labelPewaris() : sebutanOrang?.(id, mayitUtama) ?? teksKamus(penyusun, 'narasi.umum.kerabat');
 }
 
 function sebutPenerima(penyusun: Penyusun, id: string, sebut: Sebut): Potongan[] {
@@ -236,11 +235,11 @@ export const teksSebut = (potongan: Potongan): string => potongan.teks;
 
 // ─── Sebutan untuk linimasa ───────────────────────────────────────────────────
 
-export const sebutTaqdir = (graf: GrafKeluarga, hasil: TaqdirOk, penyusun: Penyusun): Sebut =>
-  buatSebut(graf, hasil.daftarDunia.flatMap(dunia => dunia.daftarStatus), penyusun, id => sebutanSumber(hasil.daftarDunia, graf, id, penyusun));
+export const sebutTaqdir = (graf: GrafKeluarga, hasil: TaqdirOk, penyusun: Penyusun, sebutanOrang?: SebutanOrang): Sebut =>
+  buatSebut(graf, hasil.daftarDunia.flatMap(dunia => dunia.daftarStatus), penyusun, id => sebutanSumber(hasil.daftarDunia, graf, id, penyusun), sebutanOrang);
 
-export function sebutGharqa(graf: GrafKeluarga, hasil: GharqaSelesai, penyusun: Penyusun): Sebut {
+export function sebutGharqa(graf: GrafKeluarga, hasil: GharqaSelesai, penyusun: Penyusun, sebutanOrang?: SebutanOrang): Sebut {
   const semuaHarta = hasil.status === 'OK' ? hasil.harta : hasil.skenario.flatMap(skenario => skenario.harta);
   const semuaDunia = semuaHarta.flatMap(harta => harta.daftarDunia ?? []);
-  return buatSebut(graf, semuaHarta.flatMap(harta => harta.daftarStatus), penyusun, id => sebutanSumber(semuaDunia, graf, id, penyusun));
+  return buatSebut(graf, semuaHarta.flatMap(harta => harta.daftarStatus), penyusun, id => sebutanSumber(semuaDunia, graf, id, penyusun), sebutanOrang);
 }

@@ -8,7 +8,7 @@ import type { GrafKeluarga, IdOrang, KodeKhilafOverlay, Ruleset } from '@waris/e
 import { angkaArab, barisSisaKeluar, gabungWa, type SebutArab } from './arab.js';
 import { ceritaSisaKeluar, type Bab } from './cerita.js';
 import type { HasilOk, Konteks } from './context.js';
-import { urutanKe } from './people.js';
+import { namaBersebutan, urutanKe, type SebutanOrang } from './people.js';
 import { buatBaris, gabungDan, susun, teksKamus, type BarisPenjelasan, type Potongan, type Sisipan } from './segments.js';
 import { istilah, istilahNarasi } from './terms.js';
 
@@ -104,9 +104,6 @@ function barisKhilaf(konteks: Konteks, baris: (potongan: Potongan[], refs: strin
 
 // ─── Sebutan orang ────────────────────────────────────────────────────────────
 
-/** Sebutan hubungan milik aplikasi ("saudari ayah") untuk dzawil arham; hanya dipakai di narasi Indonesia. */
-export type SebutanOrang = (id: IdOrang) => string | undefined;
-
 /**
  * Perantara sudah wafat dan dzawil arham tak punya peran di tabel (statusOrang.kunci = DZAWIL_ARHAM), jadi sebutan
  * biasa mengembalikan "kerabat" untuk semuanya. Di sini: perantara disebut menurut posisi tanzilnya ("ayah"), dzawil
@@ -130,10 +127,10 @@ export function buatSebutArham(konteks: Konteks, graf: GrafKeluarga, sebutDasar:
   const tunggal = (id: IdOrang): string => {
     const nama = graf.orang[id]?.nama;
     // Sebutan dari pemanggil sudah membedakan orangnya, jadi tidak dinomori lagi.
-    const dariPemanggil = !arab && !kunciPerantara.has(id) ? sebutanOrang?.(id) : undefined;
-    if (dariPemanggil) return !nama ? dariPemanggil : sudahDisebut.has(id) ? nama : `${nama} (${dariPemanggil})`;
+    const dariPemanggil = !arab && !kunciPerantara.has(id) ? sebutanOrang?.(id, graf.idPewaris) : undefined;
+    if (dariPemanggil) return !nama ? dariPemanggil : sudahDisebut.has(id) ? nama : namaBersebutan(nama, dariPemanggil);
     const label = labelDari(id);
-    if (nama) return sudahDisebut.has(id) ? nama : `${nama} (${label})`;
+    if (nama) return sudahDisebut.has(id) ? nama : namaBersebutan(nama, label);
     const sePeran = terlibat.filter(lain => labelDari(lain) === label);
     if (sePeran.length < 2) return label;
     const urutan = sePeran.indexOf(id);

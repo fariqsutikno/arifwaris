@@ -55,6 +55,12 @@ function labelDenganLeluhur(penyusun: Penyusun, kunci: string, generasi: number)
 
 const JUMLAH_URUTAN_BERNAMA = 10;
 
+/** Sebutan hubungan milik aplikasi ("bibi dari ayah") terhadap almarhum `idMayit`; hanya dipakai di narasi Indonesia. */
+export type SebutanOrang = (id: IdOrang, idMayit: IdOrang) => string | undefined;
+
+/** "Siti (bibi dari ibu, khalah)": sebutan yang sudah berkurung tidak dibungkus kurung lagi. */
+export const namaBersebutan = (nama: string, sebutan: string): string => `${nama} (${sebutan.replace(/ \(([^)]*)\)/, ', $1')})`;
+
 /** "pertama", "kedua", … lalu "ke-11". */
 export function urutanKe(penyusun: Penyusun, indeks: number): string {
   return indeks < JUMLAH_URUTAN_BERNAMA
@@ -73,14 +79,16 @@ export interface Sebutan {
   peranDari(id: IdOrang): PeranAhliWaris | undefined;
 }
 
-export function buatSebutan(hasil: HasilOk, graf: GrafKeluarga, penyusun: Penyusun): Sebutan {
+export function buatSebutan(hasil: HasilOk, graf: GrafKeluarga, penyusun: Penyusun, sebutanOrang?: SebutanOrang): Sebutan {
   const peranDari = (id: IdOrang) => {
     const status = hasil.statusOrang[id];
     return status && 'peran' in status ? status.peran : undefined;
   };
   const labelDari = (id: IdOrang) => {
     const peran = peranDari(id);
-    return peran ? labelPeran(penyusun, peran) : teksKamus(penyusun, 'narasi.umum.kerabat');
+    // Dzawil arham dan yang tak berperan tidak punya label narasi; tanpa sebutan aplikasi semuanya jadi "kerabat".
+    if (peran && peran.kunci !== 'DZAWIL_ARHAM') return labelPeran(penyusun, peran);
+    return sebutanOrang?.(id, graf.idPewaris) ?? teksKamus(penyusun, 'narasi.umum.kerabat');
   };
   const peranSama = new Map<string, IdOrang[]>();
   for (const id of Object.keys(graf.orang)) {
@@ -92,7 +100,7 @@ export function buatSebutan(hasil: HasilOk, graf: GrafKeluarga, penyusun: Penyus
   const tunggal = (id: IdOrang): string => {
     const nama = graf.orang[id]?.nama;
     const label = labelDari(id);
-    if (nama) return sudahDisebut.has(id) ? nama : `${nama} (${label})`;
+    if (nama) return sudahDisebut.has(id) ? nama : namaBersebutan(nama, label);
     const sePeran = peranSama.get(label) ?? [id];
     return sePeran.length === 1 ? label : `${label} ${urutanKe(penyusun, sePeran.indexOf(id))}`;
   };

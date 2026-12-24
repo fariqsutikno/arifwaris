@@ -6,7 +6,8 @@
 import type { GrafKeluarga, IdOrang } from '@waris/engine';
 import { persamaanKotakAshl } from './cerita.js';
 import { buatKonteks, type HasilOk, type Konteks, type Langkah } from './context.js';
-import { adaDzawilArham, buatSebutArham, type SebutanOrang } from './dzawilArham.js';
+import { adaDzawilArham, buatSebutArham } from './dzawilArham.js';
+import type { SebutanOrang } from './people.js';
 import { rupiah } from './format.js';
 import { barisAshabah, barisFardh, barisMuaddah, bagianDipetakan } from './skrip.js';
 import { barisTanzilOrang } from './skripDzawilArham.js';

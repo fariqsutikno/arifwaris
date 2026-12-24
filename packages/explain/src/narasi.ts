@@ -6,13 +6,14 @@ import type { GrafKeluarga } from '@waris/engine';
 import { angkaArab, babArab, babHasilArab, babTirkahArab, buatSebutArab, pembukaanMadzhabArab } from './arab.js';
 import { babCerita, babHarta, babHasil, pembukaanMadzhab, type Bab } from './cerita.js';
 import { buatKonteks, type HasilOk, type Konteks } from './context.js';
-import { adaDzawilArham, babDzawilArham, buatSebutArham, type SebutanOrang } from './dzawilArham.js';
+import { adaDzawilArham, babDzawilArham, buatSebutArham } from './dzawilArham.js';
+import type { SebutanOrang } from './people.js';
 import { babRingkas } from './ringkas.js';
 import { teksKamus, type Bahasa, type Kamus } from './segments.js';
 
 export type BabPenjelasan = Bab;
 export interface Penjelasan { daftarBab: BabPenjelasan[] }
-export interface OpsiPenjelasan { gaya?: 'cerita' | 'ringkas' | undefined; bahasa?: Bahasa; kamus: Kamus; sebutanOrang?: SebutanOrang }
+export interface OpsiPenjelasan { gaya?: 'cerita' | 'ringkas' | undefined; bahasa?: Bahasa; kamus: Kamus; sebutanOrang?: SebutanOrang | undefined }
 
 /**
  * Gaya 'cerita' (default) untuk orang awam; 'ringkas' untuk pelajar/ustadz. Bahasa 'ar' = pohon kalimat bergaya kitab
@@ -21,7 +22,7 @@ export interface OpsiPenjelasan { gaya?: 'cerita' | 'ringkas' | undefined; bahas
 export function jelaskan(hasil: HasilOk, graf: GrafKeluarga, opsi: OpsiPenjelasan): Penjelasan {
   const bahasa = opsi.bahasa ?? 'id';
   const arab = bahasa === 'ar';
-  const konteks = buatKonteks(hasil, graf, { kamus: opsi.kamus, bahasa });
+  const konteks = buatKonteks(hasil, graf, { kamus: opsi.kamus, bahasa }, bahasa === 'id' ? opsi.sebutanOrang : undefined);
   const daftarBab = adaDzawilArham(hasil) ? babUntukDzawilArham(konteks, graf, arab, opsi.sebutanOrang)
     : arab ? babArab(konteks, graf) : opsi.gaya === 'ringkas' ? babRingkas(konteks) : babCerita(konteks);
   const pembukaan = arab ? pembukaanMadzhabArab(konteks.penyusun, hasil.ruleset) : pembukaanMadzhab(konteks.penyusun, hasil.ruleset);

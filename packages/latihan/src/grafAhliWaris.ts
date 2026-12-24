@@ -217,8 +217,19 @@ function orangTuaLain(graf: GrafKeluarga, idOrangTua: IdOrang, idBukan: IdOrang,
 
 // ─── Utilitas graf ────────────────────────────────────────────────────────────
 
+// Sekali per (graf, mayit): layar menyebut tiap orang dari sini, dan menurunkan ulang tiap kali membuat render berdetik-detik.
+// Aman karena graf tidak pernah diubah di tempat; tiap perubahan menghasilkan objek baru.
+const PERAN_TERSIMPAN = new WeakMap<GrafKeluarga, Map<IdOrang, ReturnType<typeof turunkanPeran>['daftarPeran']>>();
+export function peranMenurut(graf: GrafKeluarga, idMayit: IdOrang) {
+  let perMayit = PERAN_TERSIMPAN.get(graf);
+  if (!perMayit) PERAN_TERSIMPAN.set(graf, (perMayit = new Map()));
+  let daftarPeran = perMayit.get(idMayit);
+  if (!daftarPeran) perMayit.set(idMayit, (daftarPeran = turunkanPeran({ ...graf, idPewaris: idMayit }, KONFIGURASI_BAWAAN).daftarPeran));
+  return daftarPeran;
+}
+
 export function kelompokkanPerKunci(graf: GrafKeluarga, idMayit: IdOrang, saring: (orang: Orang) => boolean) {
-  const { daftarPeran } = turunkanPeran({ ...graf, idPewaris: idMayit }, KONFIGURASI_BAWAAN);
+  const daftarPeran = peranMenurut(graf, idMayit);
   const hasil: Partial<Record<KunciAhliWaris, IdOrang[]>> = {};
   for (const idOrang of Object.keys(graf.orang)) {
     const kunci = daftarPeran[idOrang]?.kunci;

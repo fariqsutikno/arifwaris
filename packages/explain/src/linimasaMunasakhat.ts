@@ -8,12 +8,13 @@ import type { Bab } from './cerita.js';
 import { buatKonteks } from './context.js';
 import { kolomTabel, kotakWakil, tahapBiasa, type IsiKotak, type Langkah, type Linimasa, type Tahap, type Visual } from './linimasa.js';
 import { AWALAN_SISA, buatSebut, sebutPenerima, type HasilMunasakhatOk, type LangkahGabungan } from './munasakhat.js';
+import type { SebutanOrang } from './people.js';
 import { babAkhirSkrip, babPembukaanSkrip, babSambungSkrip } from './skripMunasakhat.js';
 import { papanDari, type Kamus, type Penyusun } from './segments.js';
 
-export function susunLinimasaMunasakhat(hasil: HasilMunasakhatOk, graf: GrafKeluarga, opsi: { kamus: Kamus }): Linimasa {
+export function susunLinimasaMunasakhat(hasil: HasilMunasakhatOk, graf: GrafKeluarga, opsi: { kamus: Kamus; sebutanOrang?: SebutanOrang }): Linimasa {
   const penyusun: Penyusun = { kamus: opsi.kamus, bahasa: 'id' };
-  const sebut = buatSebut(hasil, graf, penyusun);
+  const sebut = buatSebut(hasil, graf, penyusun, opsi.sebutanOrang);
   const daftarGabungan = hasil.jejak.filter((langkah): langkah is LangkahGabungan => langkah.jenis === 'MUNASAKHAT');
   const tahap: Tahap[] = [tahapDariBab('berantai', babPembukaanSkrip(hasil, sebut, penyusun))];
 
@@ -23,7 +24,7 @@ export function susunLinimasaMunasakhat(hasil: HasilMunasakhatOk, graf: GrafKelu
       ...graf, idPewaris: langkah.mayit,
       orang: urutan === 0 ? graf.orang : { ...graf.orang, [langkah.mayit]: { ...graf.orang[langkah.mayit]!, nama: sebut(langkah.mayit).teks } },
     };
-    const konteks = buatKonteks(langkah.hasil, grafMayit, { kamus: opsi.kamus, bahasa: 'id' });
+    const konteks = buatKonteks(langkah.hasil, grafMayit, { kamus: opsi.kamus, bahasa: 'id' }, opsi.sebutanOrang);
     const awalan = sebut(langkah.mayit).teks;
     // Hanya mayit pertama yang membawa harta; mayit berikutnya membagi saham, jadi kolom rupiahnya (Rp 0) tidak ditampilkan.
     const tanpaNominal = (kode: string) => urutan > 0 && kode.startsWith('nominal:');

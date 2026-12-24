@@ -5,7 +5,8 @@
 import type { GrafKeluarga } from '@waris/engine';
 import { babHarta, babHasil, type Bab } from './cerita.js';
 import { buatKonteks, type HasilOk, type Konteks } from './context.js';
-import { buatSebutArham, type SebutanOrang } from './dzawilArham.js';
+import { buatSebutArham } from './dzawilArham.js';
+import type { SebutanOrang } from './people.js';
 import type { IdTahap, Langkah, Linimasa, Tahap } from './linimasa.js';
 import { LAMA, babHartaSkrip, babHasilSkrip, type HasilSkrip } from './skrip.js';
 import { babDzawilArhamSkrip } from './skripDzawilArham.js';

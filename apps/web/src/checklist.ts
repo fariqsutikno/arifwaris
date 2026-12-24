@@ -2,11 +2,12 @@
 // Pembangunan graf (tambah/kurangi/hapus, kerabat per jenis) ada di @waris/latihan (murni, dipakai juga server);
 // berkas ini meneruskannya karena puluhan layar mengimpor dari sini, lalu menambah label dan sebutan tampil.
 
-import { KONFIGURASI_BAWAAN, turunkanPeran, type GrafKeluarga, type IdOrang, type KunciAhliWaris } from '@waris/engine';
+import { type GrafKeluarga, type IdOrang, type KunciAhliWaris } from '@waris/engine';
 import {
-  DAFTAR_JENIS_CHECKLIST, hitungIsian, kelompokkanPerKunci,
+  DAFTAR_JENIS_CHECKLIST, hitungIsian, kelompokkanPerKunci, peranMenurut,
   type JenisChecklist, type KelompokJenis,
 } from '@waris/latihan';
+import { namaBersebutan } from '@waris/explain';
 import { LABEL_SEHARI } from './konten/ahliWaris';
 import { t } from './terjemah';
 
@@ -53,7 +54,7 @@ export function peranDariMayit(graf: GrafKeluarga, idMayit: IdOrang, idOrang: Id
 
 /** [R14-4] Kerabat `idMayit` yang bukan ashabul furudh dan bukan ashabah, menurut engine; penghubung tidak ikut. */
 export const daftarDzawilArham = (graf: GrafKeluarga, idMayit: IdOrang): IdOrang[] =>
-  Object.values(turunkanPeran({ ...graf, idPewaris: idMayit }, KONFIGURASI_BAWAAN).daftarPeran)
+  Object.values(peranMenurut(graf, idMayit))
     .filter(peran => peran.kunci === 'DZAWIL_ARHAM' && !graf.orang[peran.idOrang]!.penghubung)
     .map(peran => peran.idOrang);
 
@@ -161,7 +162,7 @@ function labelDasar(graf: GrafKeluarga, idMayit: IdOrang, idOrang: IdOrang, kunc
 export function labelOrangChecklist(graf: GrafKeluarga, idMayit: IdOrang, idOrang: IdOrang, kunci?: KunciAhliWaris, singkat = false): string {
   const orang = graf.orang[idOrang]!;
   const { label, bernomor } = labelDasar(graf, idMayit, idOrang, kunci, singkat);
-  if (orang.nama) return `${orang.nama} (${label}${orang.penghubung ? t('hitung.sudah_wafat_2') : ''})`;
+  if (orang.nama) return namaBersebutan(orang.nama, `${label}${orang.penghubung ? t('hitung.sudah_wafat_2') : ''}`);
   if (orang.penghubung) return t('hitung.label_sudah_wafat', { label });
   return bernomor;
 }
@@ -173,7 +174,7 @@ export function buatSebutSimpul(graf: GrafKeluarga): (id: IdOrang) => string {
     const orang = graf.orang[id]!;
     if (orang.penghubung) {
       const label = hubunganKeMayit(graf, graf.idPewaris, id, undefined, true) ?? t('hitung.kerabat');
-      return orang.nama ? `${orang.nama} (${label})` : label;
+      return orang.nama ? namaBersebutan(orang.nama, label) : label;
     }
     return adaPeran.has(id) || !orang.nama ? labelOrangChecklist(graf, graf.idPewaris, id, undefined, true) : orang.nama;
   };

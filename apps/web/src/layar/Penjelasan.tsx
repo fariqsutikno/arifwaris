@@ -11,7 +11,7 @@ import type { Kasus } from '../kasus';
 import { tautanRujukan } from '../rute';
 import { Istilah } from '../ui/Tooltip';
 import type { Bahasa } from '../preferensi';
-import { kamusNarasi, opsiNarasi } from '../konten/kamusNarasi';
+import { opsiNarasi } from '../konten/kamusNarasi';
 import { judulDalil } from '../konten/judulDalil';
 
 const HURUF_ARAB = /[\u0600-\u06FF]/;
@@ -25,15 +25,15 @@ export function daftarBabDari(kasus: Kasus, tampil: HasilTampil, bahasa: Bahasa 
     return jelaskan({ ...tampil.hasil, jejak: [...tampil.hasil.jejak, ...jejakTambahan] }, kasus.graf, { bahasa: bahasa === 'ar' ? 'ar' : 'id', ...opsiNarasi(kasus.graf) }).daftarBab.map(bab => ({ bab }));
   }
   if (tampil.jenis === 'munasakhat' && tampil.hasil.status === 'OK') {
-    return jelaskanMunasakhat(tampil.hasil, kasus.graf, { kamus: kamusNarasi }).daftarBagian
+    return jelaskanMunasakhat(tampil.hasil, kasus.graf, opsiNarasi(kasus.graf)).daftarBagian
       .flatMap(bagian => bagian.daftarBab.map(bab => ({ judulBagian: bagian.judul, bab })));
   }
   if ((tampil.jenis === 'taqdir' || tampil.jenis === 'menunggu') && tampil.hasil.status === 'OK') {
-    return jelaskanTaqdir(tampil.hasil, kasus.graf, { kamus: kamusNarasi }).daftarBagian
+    return jelaskanTaqdir(tampil.hasil, kasus.graf, opsiNarasi(kasus.graf)).daftarBagian
       .flatMap(bagian => bagian.daftarBab.map(bab => ({ judulBagian: bagian.judul, bab })));
   }
   if (tampil.jenis === 'gharqa' && (tampil.hasil.status === 'OK' || tampil.hasil.status === 'MAUQUF') && kasus.gharqa) {
-    return jelaskanGharqa(tampil.hasil, kasus.graf, kasus.gharqa.keadaan, { kamus: kamusNarasi }).daftarBagian
+    return jelaskanGharqa(tampil.hasil, kasus.graf, kasus.gharqa.keadaan, opsiNarasi(kasus.graf)).daftarBagian
       .flatMap(bagian => bagian.daftarBab.map(bab => ({ judulBagian: bagian.judul, bab })));
   }
   return [];

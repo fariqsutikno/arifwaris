@@ -7,7 +7,7 @@ import type { GrafKeluarga, HasilMunasakhat, IdOrang, LangkahJejak } from '@wari
 import { teksTujuanSisa } from './cerita.js';
 import { rupiah } from './format.js';
 import { jelaskan, type BabPenjelasan } from './narasi.js';
-import { labelPeran, urutanKe } from './people.js';
+import { labelPeran, urutanKe, type SebutanOrang } from './people.js';
 import {
   gabungDan, buatBaris, kalimat, susun, tekankan, teksKamus, type BarisPenjelasan, type Kamus, type Penyusun, type Potongan, type Sisipan,
 } from './segments.js';
@@ -22,9 +22,9 @@ export interface PenjelasanMunasakhat { daftarBagian: BagianMunasakhat[] }
 
 export const AWALAN_SISA = 'sisaKeluar:';
 
-export function jelaskanMunasakhat(hasil: HasilOk, graf: GrafKeluarga, opsi: { gaya?: 'cerita' | 'ringkas' | undefined; kamus: Kamus }): PenjelasanMunasakhat {
+export function jelaskanMunasakhat(hasil: HasilOk, graf: GrafKeluarga, opsi: { gaya?: 'cerita' | 'ringkas' | undefined; kamus: Kamus; sebutanOrang?: SebutanOrang }): PenjelasanMunasakhat {
   const penyusun: Penyusun = { kamus: opsi.kamus, bahasa: 'id' };
-  const sebut = buatSebut(hasil, graf, penyusun);
+  const sebut = buatSebut(hasil, graf, penyusun, opsi.sebutanOrang);
   const daftarGabungan = hasil.jejak.filter((langkahIni): langkahIni is LangkahGabungan => langkahIni.jenis === 'MUNASAKHAT');
 
   const daftarBagian: BagianMunasakhat[] = [pembukaan(hasil, sebut, penyusun)];
@@ -33,7 +33,7 @@ export function jelaskanMunasakhat(hasil: HasilOk, graf: GrafKeluarga, opsi: { g
     // Mayit berikutnya disebut dengan perannya ("anak perempuan"), bukan "almarhumah", supaya jelas siapa yang wafat.
     const bernama = urutanKe === 0 ? graf
       : { ...graf, orang: { ...graf.orang, [langkah.mayit]: { ...graf.orang[langkah.mayit]!, nama: sebut(langkah.mayit).teks } } };
-    const daftarBab = jelaskan(langkah.hasil, { ...bernama, idPewaris: langkah.mayit }, { gaya: opsi.gaya, kamus: opsi.kamus }).daftarBab;
+    const daftarBab = jelaskan(langkah.hasil, { ...bernama, idPewaris: langkah.mayit }, { gaya: opsi.gaya, kamus: opsi.kamus, sebutanOrang: opsi.sebutanOrang }).daftarBab;
     const gabunganMayit = daftarGabungan.find(langkahIni => langkahIni.mayit === langkah.mayit);
     if (gabunganMayit) daftarBab.push(penggabungan(gabunganMayit, sebut, penyusun));
     daftarBagian.push({
@@ -51,7 +51,7 @@ export function jelaskanMunasakhat(hasil: HasilOk, graf: GrafKeluarga, opsi: { g
  * Tanpa nama, peran disebut terhadap mayit pertama yang ia warisi: "istri", "anak laki-laki dari istri".
  * Sebutan yang sama untuk dua orang diberi urutan ("anak perempuan pertama").
  */
-export function buatSebut(hasil: HasilOk, graf: GrafKeluarga, penyusun: Penyusun): (id: IdOrang) => Potongan {
+export function buatSebut(hasil: HasilOk, graf: GrafKeluarga, penyusun: Penyusun, sebutanOrang?: SebutanOrang): (id: IdOrang) => Potongan {
   const idPewaris = hasil.daftarLangkah[0]!.mayit;
   const ahliWarisDari = (id: IdOrang) => {
     for (const langkah of hasil.daftarLangkah) {
@@ -65,7 +65,8 @@ export function buatSebut(hasil: HasilOk, graf: GrafKeluarga, penyusun: Penyusun
     if (orangIni?.nama) return orangIni.nama;
     if (id === idPewaris) return teksKamus(penyusun, orangIni?.jenisKelamin === 'P' ? 'narasi.umum.pewaris.p' : 'narasi.umum.pewaris.l');
     const peran = ahliWarisDari(id);
-    if (!peran) return teksKamus(penyusun, 'narasi.umum.kerabat');
+    // Sama dengan kartu hasil akhir, yang menyebut mereka terhadap pewaris pertama.
+    if (!peran || peran.peran.kunci === 'DZAWIL_ARHAM') return sebutanOrang?.(id, idPewaris) ?? teksKamus(penyusun, 'narasi.umum.kerabat');
     const label = labelPeran(penyusun, peran.peran);
     return peran.mayit === idPewaris ? label : teksKamus(penyusun, 'narasi.munasakhat.label_dari', { label, mayit: labelDasar(peran.mayit) });
   };
