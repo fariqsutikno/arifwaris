@@ -33,7 +33,7 @@ it('hapus → konfirmasi → semua simpanan hilang, kembali ke Awal Hitung denga
   fireEvent.click(within(dialog).getByRole('button', { name: 'Hapus' }));
   expect(bacaRiwayat()).toEqual([]);
   expect(semuaTersimpan()).toEqual([]);
-  expect(screen.getByRole('button', { name: 'Buat kasus' })).toBeTruthy();
+  expect(screen.getByRole('button', { name: /^Mulai dari nol/ })).toBeTruthy();
   expect(window.location.hash).toBe('#/hitung');
   expect(screen.getByText('Kasus dihapus')).toBeTruthy();
   fireEvent.click(screen.getByRole('button', { name: 'Urungkan' }));

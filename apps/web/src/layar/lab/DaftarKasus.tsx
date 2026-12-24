@@ -1,5 +1,5 @@
 // "Kasusmu": semua kasus pengguna dalam satu daftar (kasusmu.ts). Di Awal Lab (ringkas) hanya beberapa yang terbaru
-// sebagai baris, dengan tautan ke halaman penuh. Di halaman penuh:
+// di rak miring, dengan tautan ke halaman penuh. Di halaman penuh:
 // kisi berkas, penyaring Semua/Tersimpan/Sementara (hanya bila dua jenis ada), kolom cari bila banyak, dan hapus semua sementara.
 
 import { useState } from 'react';
@@ -15,7 +15,7 @@ import { Toast, type IsiToast } from '../../ui/Toast';
 import { BerkasKasus } from './BerkasKasus';
 import { angka, t } from '../../terjemah';
 
-const JUMLAH_RINGKAS = 6;
+const JUMLAH_RINGKAS = 3;
 /** Halaman penuh juga mulai dari sejumlah ini supaya layar HP tidak berisi puluhan kartu sekaligus (VIS-016); mencari memunculkan semuanya. */
 const JUMLAH_AWAL_PENUH = 6;
 type Saring = 'semua' | 'tersimpan' | 'sementara';
@@ -41,8 +41,8 @@ export function DaftarKasus({ kasusSekarang, saatBuka, ringkas = false, bagikan 
   const dipangkas = !ringkas && !semuaTampil && !kata && hasilCari.length > JUMLAH_AWAL_PENUH;
   const tampil = ringkas ? daftar.slice(0, JUMLAH_RINGKAS) : dipangkas ? hasilCari.slice(0, JUMLAH_AWAL_PENUH) : hasilCari;
   const berkas = tampil.map(kasus => (
-    <li key={kasus.id} className={ringkas ? undefined : 'lab-berkas'}>
-      <BerkasKasus kasus={kasus} kasusSekarang={kasusSekarang} baris={ringkas} saatBuka={saatBuka} saatBerubah={segarkan} saatDihapus={sesudahDihapus} bagikan={bagikan} />
+    <li key={kasus.id} className="lab-berkas">
+      <BerkasKasus kasus={kasus} kasusSekarang={kasusSekarang} saatBuka={saatBuka} saatBerubah={segarkan} saatDihapus={sesudahDihapus} bagikan={bagikan} />
     </li>
   ));
 
@@ -79,7 +79,7 @@ export function DaftarKasus({ kasusSekarang, saatBuka, ringkas = false, bagikan 
         <p className="keterangan">{t('hitung.lab_tidak_ketemu')} <button type="button" className="tautan-aksi" onClick={() => { setKata(''); setSaring('semua'); }}>{t('hitung.lab_tampilkan_semua')}</button></p>
       )}
       {!ringkas && takTerbaca > 0 && <p className="keterangan" role="note">{t('hitung.kasusmu_versi_lain', { jumlah: angka(String(takTerbaca)) })}</p>}
-      {berkas.length > 0 && <ul className={ringkas ? 'daftar-polos lab-lembar' : 'daftar-polos lab-berkas-grid'}>{berkas}</ul>}
+      {berkas.length > 0 && <ul className={ringkas ? 'daftar-polos lab-rak' : 'daftar-polos lab-berkas-grid'}>{berkas}</ul>}
       {dipangkas && <button type="button" className="tautan-aksi" onClick={() => setSemuaTampil(true)}>{t('hitung.kasusmu_tampilkan_lebih')}</button>}
       {hapusSemua && (
         <DialogKonfirmasi judul={t('hitung.lab_hapus_semua_sementara_judul')} labelLanjut={t('umum.hapus_semua')} saatBatal={() => setHapusSemua(false)}

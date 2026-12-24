@@ -12,6 +12,8 @@ import { HalamanRiwayat } from '../layar/Riwayat';
 import { catatRiwayat, hapusRiwayat } from '../riwayat';
 import { bacaTersimpan, simpanKasus } from '../tersimpan';
 
+/** Kode soal bank asli; hurufnya memuat susunan keluarga. */
+const KODE_BANK = 'G1-B-000000000004J180';
 const sendiri = { jenis: 'sendiri' } as const;
 const kasusKe = (i: number) => {
   const dasar = kasusDariSusunan(SUSUNAN_CEPAT[0]!);
@@ -71,7 +73,7 @@ test('satu daftar: tersimpan (bernama) di depan, sementara sesudahnya, dengan st
   render(<DaftarKasus kasusSekarang={null} saatBuka={() => {}} ringkas />);
   expect(screen.getAllByRole('heading', { level: 3 }).map(el => el.textContent)).toEqual(['Keluarga T', 'Istri, Anak laki-laki, Anak perempuan']);
   expect(screen.getByText('Tersimpan')).toBeTruthy();
-  expect(screen.getByText('Belum disimpan, 30 hari lagi hilang')).toBeTruthy();
+  expect(screen.getByText('Sementara, 30 hari lagi')).toBeTruthy();
 });
 
 test('Simpan kasus sementara: beri nama lewat dialog, jadi tersimpan', () => {
@@ -111,10 +113,10 @@ test('Hapus kasus sementara dan tersimpan: ditanya dulu, lalu hilang dari semua 
   expect(screen.getAllByRole('heading', { level: 3 })).toHaveLength(1);
 });
 
-test('ringkas menampilkan 6 terbaru, dengan tautan Lihat semua', () => {
+test('ringkas menampilkan 3 terbaru, dengan tautan Lihat semua', () => {
   for (let i = 0; i < 8; i += 1) catatRiwayat(`k${i}`, kasusKe(i), Date.now() - i * 60_000, sendiri);
   render(<DaftarKasus kasusSekarang={null} saatBuka={() => {}} ringkas />);
-  expect(screen.getAllByRole('heading', { level: 3 })).toHaveLength(6);
+  expect(screen.getAllByRole('heading', { level: 3 })).toHaveLength(3);
   expect(screen.getByRole('link', { name: 'Lihat semua' })).toBeTruthy();
 });
 
@@ -144,14 +146,14 @@ test('halaman penuh: cari muncul bila lebih dari 8 kasus dan menyaring', () => {
 // ── Awal Lab ──
 const propsAwal = { kasusTersimpan: null, kirim: vi.fn(), saatLanjut: vi.fn(), saatBukaRiwayat: vi.fn(), saatImpor: vi.fn(), saatKerjakanSoal: vi.fn(), saatMulaiDari: vi.fn() };
 
-test('awal lab bersih: Kasus baru dan strip latihan, tanpa Kasusmu, "Buat kasus" selalu ada', () => {
+test('awal lab bersih: Kasus baru dan strip latihan, tanpa Kasusmu, "Mulai dari nol" selalu ada', () => {
   render(<AwalHitung {...propsAwal} />);
   expect(screen.getByRole('heading', { name: 'Lab Hitung' })).toBeTruthy();
   expect(screen.getByRole('heading', { name: 'Kasus baru' })).toBeTruthy();
   expect(screen.getByRole('heading', { name: 'Mau latihan dulu?' })).toBeTruthy();
   expect(screen.queryByRole('heading', { name: 'Kasusmu' })).toBeNull();
   expect(screen.queryByRole('button', { name: /Lanjutkan/ })).toBeNull();
-  expect(screen.getByRole('button', { name: 'Buat kasus' })).toBeTruthy();
+  expect(screen.getByRole('button', { name: /^Mulai dari nol/ })).toBeTruthy();
   expect(screen.getByRole('button', { name: 'Buka berkas kasus' })).toBeTruthy();
   fireEvent.click(screen.getByRole('button', { name: 'Beri aku soal' }));
   expect(screen.getByRole('dialog')).toBeTruthy();
@@ -168,11 +170,18 @@ test('soal terputus: strip hanya menyebut kode dan tingkat, Lanjutkan soal membu
   expect(saatKerjakanSoal).toHaveBeenCalledWith(soal);
 });
 
-test('ada kasus berjalan: lembar Kasus baru menegaskan kasusnya tetap ada', () => {
+test('soal bank terputus: kode aslinya (memuat susunan keluarga) tidak tampil', () => {
+  simpanIsianSoal(KODE_BANK, { kepala: {}, sel: { x: { y: '1/2' } } }, 6);
+  const { container } = render(<AwalHitung {...propsAwal} />);
+  expect(screen.getByRole('heading', { name: 'Soal belum selesai' })).toBeTruthy();
+  expect(container.textContent).not.toContain(KODE_BANK);
+});
+
+test('ada kasus berjalan: ubin Mulai dari nol menegaskan kasusnya tetap ada', () => {
   const kirim = vi.fn();
   render(<AwalHitung {...propsAwal} kasusTersimpan={kasusKe(0)} kirim={kirim} />);
   expect(screen.getByText(/tetap ada di Kasusmu/)).toBeTruthy();
-  fireEvent.click(screen.getByRole('button', { name: 'Buat kasus' }));
+  fireEvent.click(screen.getByRole('button', { name: /^Mulai dari nol/ }));
   expect(kirim).toHaveBeenCalledWith({ jenis: 'ULANGI' });
 });
 

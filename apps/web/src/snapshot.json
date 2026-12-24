@@ -39258,6 +39258,13 @@
    "id": "LabWaris membantu kamu menghitung warisan sekaligus paham alasannya.",
    "ar": null,
    "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.lab_soal_belum_selesai_tanpa_nomor",
+   "halaman": "hitung",
+   "id": "Soal belum selesai",
+   "ar": null,
+   "versiTerbit": 873
   }
  ]
 }

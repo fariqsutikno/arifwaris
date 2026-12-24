@@ -38,7 +38,7 @@ it('LAB-010: kasus yang dihapus tidak tersisa di simpanan otomatis dan layar kem
   render(<Aplikasi />);
   await act(async () => { hapusKasus('a'); });
   expect(localStorage.getItem('arif-waris:kasus')).toBeNull();
-  expect(screen.getByRole('button', { name: 'Buat kasus' })).toBeTruthy();
+  expect(screen.getByRole('button', { name: /^Mulai dari nol/ })).toBeTruthy();
 });
 
 it('LAB-102 [T276], LAB-015: alamat kasus yang tak ditemukan tidak ditimpa ke kasus lama; dinormalkan ke Awal Lab', async () => {
@@ -48,7 +48,7 @@ it('LAB-102 [T276], LAB-015: alamat kasus yang tak ditemukan tidak ditimpa ke ka
   expect(window.location.hash).toMatch(/^#\/hitung\/./);
   await act(async () => { window.location.hash = '#/hitung/tidak-ada'; await new Promise(selesai => setTimeout(selesai, 30)); });   // jsdom mengirim hashchange sesudah tugas berikutnya
   expect(window.location.hash).toBe('#/hitung');
-  expect(screen.getByRole('button', { name: 'Buat kasus' })).toBeTruthy();
+  expect(screen.getByRole('button', { name: /^Mulai dari nol/ })).toBeTruthy();
 });
 
 it('LAB-010 [T275]: menghapus kasus lain berisi sama tidak mereset kasus yang sedang dibuka', async () => {
@@ -60,9 +60,9 @@ it('LAB-010 [T275]: menghapus kasus lain berisi sama tidak mereset kasus yang se
   window.location.hash = '#/hitung';
   render(<Aplikasi />);
   await act(async () => { fireEvent.click(screen.getByRole('button', { name: /Lanjutkan/ })); });
-  expect(screen.queryByRole('button', { name: 'Buat kasus' })).toBeNull();
+  expect(screen.queryByRole('button', { name: /^Mulai dari nol/ })).toBeNull();
   await act(async () => { hapusKasus('c'); });
-  expect(screen.queryByRole('button', { name: 'Buat kasus' })).toBeNull();
+  expect(screen.queryByRole('button', { name: /^Mulai dari nol/ })).toBeNull();
 });
 
 it('LAB-042: #/hitung saat Hasil terbuka membuka Awal Lab, tidak tertinggal di Hasil', async () => {
@@ -71,5 +71,5 @@ it('LAB-042: #/hitung saat Hasil terbuka membuka Awal Lab, tidak tertinggal di H
   await act(async () => { fireEvent.click(screen.getAllByRole('button', { name: /^Lanjut / })[0]!); });
   expect(window.location.hash).toMatch(/^#\/hitung\/./);
   await act(async () => { window.location.hash = '#/hitung'; await new Promise(selesai => setTimeout(selesai, 30)); });
-  expect(screen.getByRole('button', { name: 'Buat kasus' })).toBeTruthy();
+  expect(screen.getByRole('button', { name: /^Mulai dari nol/ })).toBeTruthy();
 });

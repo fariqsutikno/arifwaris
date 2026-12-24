@@ -12,7 +12,7 @@ const denganIstri = () => { const k = kasusBaru('L', 'latihan'); return { ...k, 
 
 const mulai = () => {
   render(<Aplikasi />);
-  fireEvent.click(screen.getByRole('button', { name: 'Buat kasus' }));
+  fireEvent.click(screen.getByRole('button', { name: /^Mulai dari nol/ }));
   fireEvent.click(screen.getByRole('button', { name: /Belajar atau latihan soal/ }));
 };
 
@@ -56,7 +56,7 @@ it('ulangi dari awal meminta konfirmasi di halaman', () => {
   expect(screen.getByRole('heading', { name: /laki-laki atau perempuan/i })).toBeTruthy();
   fireEvent.click(screen.getByRole('button', { name: 'Mulai kasus baru' }));
   fireEvent.click(screen.getByRole('button', { name: 'Mulai baru' }));
-  expect(screen.getByRole('button', { name: 'Buat kasus' })).toBeTruthy();
+  expect(screen.getByRole('button', { name: /^Mulai dari nol/ })).toBeTruthy();
 });
 
 it('ringkasan kasus di samping langkah ikut terisi', () => {
@@ -88,7 +88,7 @@ describe('temuan review akhir', () => {
   it('skenario baru memberi tahu kasus berjalan tetap di riwayat, lalu ke pintu dan wizard', () => {
     isiKasus();
     fireEvent.click(screen.getByRole('button', { name: 'Kembali' }));
-    const tombol = screen.getByRole('button', { name: 'Buat kasus' });
+    const tombol = screen.getByRole('button', { name: /^Mulai dari nol/ });
     expect(screen.getByText(/tetap ada di Kasusmu/)).toBeTruthy();
     fireEvent.click(tombol);
     expect(screen.getByRole('heading', { name: 'Mau menghitung apa?' })).toBeTruthy();
@@ -99,7 +99,7 @@ describe('temuan review akhir', () => {
   it('menu Hitung selalu membuka awal Hitung, bukan langsung ke skenario', () => {
     isiKasus();
     fireEvent.click(screen.getAllByRole('link', { name: 'Lab Hitung' })[0]!);
-    expect(screen.getByRole('button', { name: 'Buat kasus' })).toBeTruthy();
+    expect(screen.getByRole('button', { name: /^Mulai dari nol/ })).toBeTruthy();
     expect(screen.getByRole('button', { name: /Lanjutkan/ })).toBeTruthy();
   });
 

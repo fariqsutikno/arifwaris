@@ -1,8 +1,8 @@
-// Awal Lab: tempat perjalanan kalkulator dimulai. Hero (Lanjutkan kasus terakhir, hanya bila ada), lalu satu lembar Kasus
-// baru (dari nol, susunan mirip, berkas), Kasusmu, dan strip Latihan. Skenario baru langsung ke wizard dalam mode Hitung kasus.
-// Strip Latihan hanya menampilkan kode dan tingkat soal (isi soal rahasia sebelum dikerjakan); soal tinggal di Latihan.
+// Awal Lab: tempat perjalanan kalkulator dimulai. Hero (Lanjutkan kasus terakhir, hanya bila ada), lalu ubin Kasus
+// baru (dari nol, susunan mirip, berkas), rak Kasusmu, dan strip Latihan. Skenario baru langsung ke wizard dalam mode Hitung kasus.
+// Strip Latihan hanya menampilkan nomor dan tingkat soal (isi soal rahasia sebelum dikerjakan); soal tinggal di Latihan.
 
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef, useState, type CSSProperties } from 'react';
 import { type SoalHitung, type Tingkat } from '@waris/content';
 import type { RepositoriBagikan } from '@waris/data';
 import { muatBankSoal } from '../bank/klienBank';
@@ -16,7 +16,8 @@ import { bacaAktivitas } from '../preferensi';
 import { bacaProgresLatihan } from '../progres';
 import type { EntriRiwayat } from '../riwayat';
 import { tautanLatihan } from '../rute';
-import { useCahayaIkutKursor } from '../ui/sorotan';
+import { Ikon } from '../ui/Ikon';
+import { sorotUbin, useCahayaIkutKursor } from '../ui/sorotan';
 import { DaftarKasus } from './lab/DaftarKasus';
 import { HeroLab } from './lab/HeroLab';
 import { MulaiCepat } from './lab/MulaiCepat';
@@ -25,6 +26,7 @@ import { soalTerputus } from './belajar/statusSoal';
 import { babSedangDipelajari } from './latihanSoal/babSedang';
 import { bacaPenguasaanPerangkat } from './latihanSoal/penguasaanPerangkat';
 import { useMulaiLatihan } from './latihanSoal/useMulaiLatihan';
+import { useNomorSoal } from './latihanSoal/useNomorSoal';
 
 export const TEKS_TINGKAT = (): Record<Tingkat, string> => ({ dasar: t('hitung.dasar'), menengah: t('hitung.menengah'), sulit: t('hitung.sulit') });
 
@@ -80,7 +82,7 @@ export function AwalHitung({ kasusTersimpan, kirim, saatLanjut, saatBukaRiwayat,
         <HeroLab kasusTerakhir={kasusTersimpan} saatLanjut={() => kasusTersimpan && saatLanjut(kasusTersimpan)} />
       </header>
 
-      <div className="tata-beranda">
+      <div className="tata-beranda" onPointerMove={sorotUbin}>
         <MulaiCepat saatPilih={mulaiDariSusunan} saatDariNol={mulaiBaru} adaKasusBerjalan={!!kasusTersimpan} saatImpor={() => inputFile.current?.click()} pesanImpor={pesan} />
         <DaftarKasus kasusSekarang={kasusTersimpan} saatBuka={saatBukaRiwayat} ringkas bagikan={bagikan} />
         <StripLatihan kasusSekarang={kasusTersimpan} saatKerjakan={saatKerjakanSoal} />
@@ -98,19 +100,23 @@ function StripLatihan({ kasusSekarang, saatKerjakan }: { kasusSekarang: Kasus | 
   const latihan = useMulaiLatihan({ ringkasan, babSedang, kasusSekarang, saatKerjakan, muatBank: muatBankSoal });
   const isian = bacaSemuaIsianSoal();
   const [soal] = soalTerputus(Object.keys(isian).map(cariSoal).filter((satu): satu is SoalHitung => satu !== undefined), bacaProgresLatihan('hitung'), isian);
+  const nomor = useNomorSoal(soal?.kode, muatBankSoal);
   const total = soal ? isian[soal.kode]!.jumlahKotak : 0;
+  const terisi = soal ? hitungTerisi(isian[soal.kode]!.isian) : 0;
+  const judul = !soal ? t('hitung.lab_mau_latihan') : nomor ? t('hitung.lab_soal_belum_selesai', { kode: nomor }) : t('hitung.lab_soal_belum_selesai_tanpa_nomor');
   return (
     <section className="bagian-lab lab-latih" aria-labelledby="judul-lab-latih">
       <div className="lab-latih-teks">
-        <h2 id="judul-lab-latih">{soal ? t('hitung.lab_soal_belum_selesai', { kode: soal.kode }) : t('hitung.lab_mau_latihan')}</h2>
+        <h2 id="judul-lab-latih">{judul}</h2>
         <p>{!soal ? t('hitung.lab_mau_latihan_ket')
           // Isian lama tanpa jumlah kotak: tingkatnya saja.
-          : total > 0 ? t('hitung.lab_soal_terisi', { tingkat: TEKS_TINGKAT()[soal.tingkat].toLowerCase(), terisi: hitungTerisi(isian[soal.kode]!.isian), total })
+          : total > 0 ? t('hitung.lab_soal_terisi', { tingkat: TEKS_TINGKAT()[soal.tingkat].toLowerCase(), terisi, total })
           : t('hitung.lab_soal_tingkat', { tingkat: TEKS_TINGKAT()[soal.tingkat].toLowerCase() })}</p>
+        {total > 0 && <div className="lab-kotak" aria-hidden="true" style={{ '--terisi': terisi, '--total': total } as CSSProperties} />}
       </div>
-      <button type="button" className="lab-pil" onClick={() => (soal ? latihan.bukaSoal(soal) : latihan.bukaDialog())}>{soal ? t('hitung.lab_lanjutkan_soal') : t('latihan.beri_aku_soal')}</button>
+      <button type="button" className="lab-pil" onClick={() => (soal ? latihan.bukaSoal(soal) : latihan.bukaDialog())}><Ikon nama={soal ? 'pensil' : 'acak'} ukuran={20} />{soal ? t('hitung.lab_lanjutkan_soal') : t('latihan.beri_aku_soal')}</button>
       {soal
-        ? <button type="button" className="tautan-aksi" onClick={() => latihan.bukaDialog()}>{t('hitung.lab_soal_lain')}</button>
+        ? <button type="button" className="tautan-aksi" onClick={() => latihan.bukaDialog()}><Ikon nama="acak" ukuran={18} />{t('hitung.lab_soal_lain')}</button>
         : <a className="tautan-aksi" href={tautanLatihan()}>{t('hitung.lab_buka_latihan')}</a>}
       {latihan.perangkat}
     </section>

@@ -8,7 +8,7 @@ beforeEach(() => { localStorage.clear(); localStorage.setItem('arif-waris:tur:wi
 
 it('alur penuh: beranda → wizard → hasil', () => {
   render(<Aplikasi />);
-  fireEvent.click(screen.getByRole('button', { name: 'Buat kasus' }));
+  fireEvent.click(screen.getByRole('button', { name: /^Mulai dari nol/ }));
   fireEvent.click(screen.getByRole('button', { name: /Belajar atau latihan soal/ }));
   fireEvent.click(screen.getByRole('radio', { name: /Laki-laki/ }));
   fireEvent.click(screen.getByRole('button', { name: /Lanjut: Harta/ }));
@@ -23,7 +23,7 @@ it('alur penuh: beranda → wizard → hasil', () => {
 
 it('autosave: kasus muncul lagi setelah render ulang', () => {
   const { unmount } = render(<Aplikasi />);
-  fireEvent.click(screen.getByRole('button', { name: 'Buat kasus' }));
+  fireEvent.click(screen.getByRole('button', { name: /^Mulai dari nol/ }));
   fireEvent.click(screen.getByRole('button', { name: /Belajar atau latihan soal/ }));
   fireEvent.click(screen.getByRole('radio', { name: /Laki-laki/ }));
   unmount();
