@@ -16,6 +16,15 @@ const orangPerKunci = sekali((kasus: Kasus, milikDanKunci) => {
 });
 export const orangDenganKunci = (kasus: Kasus, milik: IdOrang, kunci: KunciAhliWaris): readonly IdOrang[] => orangPerKunci(kasus, `${milik}|${kunci}`);
 
+/** Ayah, ibu, kakek, atau nenek dibaca dari nasabnya: peran engine yang sama bisa dipegang buyut yang sudah tercatat. */
+const NASAB_TETAP: Partial<Record<KunciAhliWaris, Array<'idAyah' | 'idIbu'>>> = {
+  AYAH: ['idAyah'], IBU: ['idIbu'], KAKEK: ['idAyah', 'idAyah'], NENEK_DARI_AYAH: ['idAyah', 'idIbu'], NENEK_DARI_IBU: ['idIbu', 'idIbu'],
+};
+export function orangTetap({ graf }: Kasus, milik: IdOrang, kunci: KunciAhliWaris): IdOrang | undefined {
+  const id = NASAB_TETAP[kunci]!.reduce<IdOrang | undefined>((anak, sisi) => anak && graf.orang[anak]![sisi], milik);
+  return id && !graf.orang[id]!.penghubung ? id : undefined;
+}
+
 /** Pasangan yang pernikahannya masih ada sampai `mayit` wafat; yang wafat lebih dulu tidak. */
 export function pasanganBerlaku(kasus: Kasus, mayit: IdOrang): IdOrang[] {
   const { kejadian, giliran } = kejadianWafat(kasus, mayit);
@@ -57,6 +66,13 @@ export function cabangLengkap(kasus: Kasus, idTanya: string, awal: IdOrang): IdO
 
 export const tanpaOrang = (kasus: Kasus, idTanya: string, id: IdOrang): Kasus =>
   hapusBaris(buang(kasus, cabangLengkap(kasus, idTanya, id), id), id);
+
+/**
+ * Kasus tanpa `ids` beserta cabangnya, hanya untuk dinilai engine. Penghubung yang tertinggal tidak memengaruhi hitungan,
+ * jadi tidak perlu dirapikan seperti penghapusan sungguhan (yang jauh lebih mahal).
+ */
+export const singkirkan = (kasus: Kasus, idTanya: string, ids: IdOrang[]): Kasus =>
+  (ids.length ? buang(kasus, ids.flatMap(id => [id, ...cabangLengkap(kasus, idTanya, id)]), ids[0]!) : kasus);
 
 /** Buang `ids` dan putuskan tautan orang tua ke mereka serta ke `dilepas`, yang penghapusannya diurus pemanggil. */
 function buang(kasus: Kasus, ids: IdOrang[], dilepas: IdOrang): Kasus {

@@ -38817,6 +38817,27 @@
    "id": "Pilih salah satu. Kalau urutan wafatnya tidak diketahui, pilih \"Tidak ada yang tahu\".",
    "ar": null,
    "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.isian.ket.saudara_mengurangi",
+   "halaman": "hitung",
+   "id": "Saudara bisa mengurangi bagian {siapa}, walau tidak mewarisi.",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.isian.sebab.penyebab",
+   "halaman": "hitung",
+   "id": "Karena {orang} menyebabkan {almarhum} wafat",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.isian.sebab.beda_agama",
+   "halaman": "hitung",
+   "id": "Karena {orang} tidak beragama Islam",
+   "ar": null,
+   "versiTerbit": 873
   }
  ]
 }

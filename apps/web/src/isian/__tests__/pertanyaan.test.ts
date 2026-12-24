@@ -1,69 +1,14 @@
 // Daftar pertanyaan isian: satu uji per temuan audit 2026-12-23, lalu waktu wafat dan siapa yang ditanya.
 import { describe, expect, test } from 'vitest';
-import type { IdOrang, KunciAhliWaris, Orang } from '@waris/engine';
-import { tambahAhliWaris, ubahOrang } from '../../checklist';
+import type { IdOrang } from '@waris/engine';
+import { ubahOrang } from '../../checklist';
 import { kasusBaru, type Kasus } from '../../kasus';
 import { daftarAlmarhum } from '../../keadaanDasar';
-import { daftarKartu, dicentang, kurangOrang, nilaiPilihan, petunjukOrang, type Pertanyaan } from '../pertanyaan';
-import { orangDenganKunci } from '../kerabat';
+import { daftarKartu, dicentang, kurangOrang, nilaiPilihan, petunjukOrang } from '../pertanyaan';
 import { saatWafat } from '../siapaDitanya';
 import { alasanWaktu, gabungKejadian, pisahkanKejadian, waktuTerpilih } from '../waktuWafat';
-import { beriNama } from './alat';
+import { bagian, cari, diKartu, isi, jawab, jawabSatu, lengkapi, semua, susun } from './keluargaUji';
 
-// ─── Menyusun keluarga ────────────────────────────────────────────────────────
-
-/** `wafat` = sudah dipilih wafat tetapi kapannya belum. */
-type Keadaan = 'hidup' | 'wafat' | 'sebelum' | 'sesudah' | 'belumTahu';
-interface Opsi { nama?: string; ubah?: Partial<Orang> }
-
-function isi(kasus: Kasus, milik: IdOrang, kunci: KunciAhliWaris, keadaan: Keadaan = 'hidup', { nama, ubah }: Opsi = {}): { kasus: Kasus; id: IdOrang } {
-  const graf = tambahAhliWaris(kasus.graf, milik, kunci, { tebakOrangTua: false });
-  const id = Object.keys(graf.orang).find(satu => !kasus.graf.orang[satu] && !graf.orang[satu]!.penghubung)!;
-  const status = keadaan === 'sebelum' || keadaan === 'wafat' ? { statusHidup: 'wafat' as const }
-    : keadaan === 'belumTahu' ? { statusHidup: 'tidakDiketahui' as const } : {};
-  const dasar: Kasus = { ...kasus, graf: ubahOrang(graf, id, { ...status, ...ubah }),
-    ...(keadaan === 'sesudah' ? { urutanWafat: [...kasus.urutanWafat, id] } : {}),
-    ...(keadaan === 'wafat' ? { belumDiisi: [...(kasus.belumDiisi ?? []), id] } : {}) };
-  return { kasus: nama ? beriNama(dasar, id, nama) : dasar, id };
-}
-
-/** Beberapa orang sekaligus di bawah satu `milik`; menyerahkan id-nya menurut urutan. */
-function susun(awal: Kasus, ...daftar: Array<[milik: IdOrang, kunci: KunciAhliWaris, keadaan?: Keadaan, opsi?: Opsi]>): { kasus: Kasus; id: IdOrang[] } {
-  return daftar.reduce<{ kasus: Kasus; id: IdOrang[] }>((hasil, [milik, kunci, keadaan, opsi]) => {
-    const satu = isi(hasil.kasus, milik, kunci, keadaan, opsi);
-    return { kasus: satu.kasus, id: [...hasil.id, satu.id] };
-  }, { kasus: awal, id: [] });
-}
-
-const jawab = (kasus: Kasus, ...pasangan: Array<[string, string]>): Kasus => ({ ...kasus, jawaban: { ...kasus.jawaban, ...Object.fromEntries(pasangan) } });
-const semua = (kasus: Kasus): Pertanyaan[] => daftarKartu(kasus).flatMap(kartu => kartu.daftar);
-const cari = (kasus: Kasus, id: string) => semua(kasus).find(p => p.id === id);
-const diKartu = (kasus: Kasus, milik: IdOrang) => daftarKartu(kasus).find(kartu => kartu.milik === milik)!.daftar.map(p => p.id);
-
-/** Menjawab semua yang kurang dengan jawaban paling pendek: tidak ada, wafat lebih dulu, Islam semua, tidak ada penyebab. */
-function lengkapi(awal: Kasus): Kasus {
-  const MAKS_LANGKAH = 200;
-  let kasus = awal;
-  for (let langkah = 0; langkah < MAKS_LANGKAH; langkah++) {
-    const p = semua(kasus).find(satu => satu.kurang !== null);
-    if (!p) return kasus;
-    kasus = jawabSatu(kasus, p);
-  }
-  throw new Error(`buntu di ${JSON.stringify(semua(kasus).find(satu => satu.kurang !== null))}`);
-}
-function jawabSatu(kasus: Kasus, p: Pertanyaan): Kasus {
-  const kabar = p.orang.find(id => kurangOrang(kasus, id) === 'kabar');
-  if (kabar) return jawab(kasus, [`hilang:${kabar}`, 'tidak']);
-  if (p.bentuk === 'tetap') {
-    return p.kunci.filter(kunci => !orangDenganKunci(kasus, p.milik, kunci).length).reduce((hasil, kunci) => isi(hasil, p.milik, kunci, 'sebelum').kasus, kasus);
-  }
-  if (p.bentuk === 'anakSiapa') return jawab(kasus, ...p.calon!.map((id): [string, string] => [`anakSiapa:${p.milik}:${id}`, 'tidak']));
-  if (p.id.startsWith('urutan:')) {
-    const urutan = daftarAlmarhum(kasus);
-    return jawab(kasus, [p.id, p.id.split(':').slice(1).sort((a, b) => urutan.indexOf(a) - urutan.indexOf(b))[0]!]);
-  }
-  return jawab(kasus, [p.id, p.id.startsWith('agama:') ? 'ya' : 'tidak']);
-}
 const takBisaDitekan = (kasus: Kasus) => semua(kasus).filter(p => p.kurang !== null && !p.kunci.length && !p.pilihan?.length && !p.calon?.length);
 
 // ─── Temuan audit ─────────────────────────────────────────────────────────────
@@ -295,3 +240,123 @@ describe('siapa yang ditanya', () => {
     expect(cari(terbunuh, 'sebab:PEWARIS')?.kurang).toBeNull();
   });
 });
+
+// ─── Tinjauan tugas 7: yang ditanya, lalu angka engine sesudah dijawab ────────
+
+const sendirian = (kasus: Kasus) => jawab(kasus, ['pasangan:PEWARIS', 'tidak'], ['anak:PEWARIS', 'tidak']);
+
+describe('tinjauan tugas 7', () => {
+  test('1: saudara yang hanya mengurangi ibu tetap ditanya, dengan alasannya [R06-1]', () => {
+    const { kasus, id: [ayah, ibu] } = susun(sendirian(kasusBaru('L')), ['PEWARIS', 'AYAH'], ['PEWARIS', 'IBU']);
+    const p = cari(kasus, 'saudara:PEWARIS')!;
+    expect(p.kunci).toContain('SAUDARA_KANDUNG');
+    expect(p.keterangan).toBe('Kakak atau adik, termasuk yang sudah wafat. Saudara bisa mengurangi bagian ibu, walau tidak mewarisi.');
+    const dua = susun(kasus, ['PEWARIS', 'SAUDARA_KANDUNG'], ['PEWARIS', 'SAUDARA_KANDUNG']).kasus;
+    expect(bagian(dua)).toEqual({ [ayah!]: '5/6', [ibu!]: '1/6' });
+    expect(cari(dua, 'saudara:PEWARIS')?.tidakDapat).toEqual({});
+  });
+
+  test('2: bila satu jenis saudara perlu, laki-laki dan perempuan ditawarkan [R08-3]', () => {
+    const dasar = susun(jawab(kasusBaru('P'), ['anak:PEWARIS', 'tidak']), ['PEWARIS', 'SUAMI'], ['PEWARIS', 'IBU'], ['PEWARIS', 'AYAH', 'sebelum'], ['PEWARIS', 'KAKEK']);
+    const [suami, ibu, , kakek] = dasar.id;
+    expect(cari(dasar.kasus, 'saudara:PEWARIS')?.kunci).toEqual(expect.arrayContaining(['SAUDARA_KANDUNG', 'SAUDARI_KANDUNG', 'SAUDARA_SEBAPAK', 'SAUDARI_SEBAPAK']));
+    const { kasus, id: [lk, pr] } = susun(dasar.kasus, ['PEWARIS', 'SAUDARA_KANDUNG'], ['PEWARIS', 'SAUDARI_KANDUNG']);
+    expect(bagian(kasus)).toEqual({ [suami!]: '1/2', [ibu!]: '1/6', [kakek!]: '1/6', [lk!]: '1/9', [pr!]: '1/18' });
+  });
+
+  test('3: anak dari yang wafat lebih dulu tetap ditanya walau orangnya tercatat di kartu lain', () => {
+    const { kasus, id: [putra, ayah, kakek] } = susun(kasusBaru('L'), ['PEWARIS', 'ANAK_LK'], ['PEWARIS', 'AYAH', 'sebelum'], ['PEWARIS', 'KAKEK', 'sesudah']);
+    expect(diKartu(kasus, kakek!)).toContain(`anak:${ayah}`);
+    const dicatat = isi(kasus, ayah!, 'ANAK_LK');
+    expect(bagian(dicatat.kasus)).toEqual({ [putra!]: '5/6', [dicatat.id]: '1/6' });
+  });
+
+  test.each([
+    ['penyebab wafat', (kasus: Kasus, id: IdOrang): Kasus => ({ ...jawab(kasus, ['sebab:PEWARIS', 'ada']), penyebabWafat: { PEWARIS: [id] } }),
+      'Karena Ali menyebabkan almarhum wafat'],
+    ['bukan Islam', (kasus: Kasus, id: IdOrang): Kasus => ({ ...jawab(kasus, ['agama:PEWARIS', 'tidak']), graf: ubahOrang(kasus.graf, id, { agama: 'nonIslam' }) }),
+      'Karena Ali tidak beragama Islam'],
+  ])('4: anak dari yang terhalang (%s) ditanya [R06-1]', (_, halangi, sebab) => {
+    const { kasus, id: [ali, ayah] } = susun(jawab(kasusBaru('L'), ['pasangan:PEWARIS', 'tidak']), ['PEWARIS', 'ANAK_LK', 'hidup', { nama: 'Ali' }], ['PEWARIS', 'AYAH']);
+    expect(cari(kasus, `anak:${ali}`)).toBeUndefined();
+    const terhalang = halangi(kasus, ali!);
+    expect(cari(terhalang, `anak:${ali}`)?.tambahan?.sebab).toBe(sebab);
+    const cucu = isi(terhalang, ali!, 'ANAK_LK');
+    expect(bagian(cucu.kasus)).toEqual({ [cucu.id]: '5/6', [ayah!]: '1/6' });
+  });
+
+  test('5: anak orang yang wafat bersamaan ditanya di kartunya sendiri bila tidak perlu di kartu sebelumnya', () => {
+    const { kasus, id: [a] } = susun(jawab(kasusBaru('L'), ['pasangan:PEWARIS', 'tidak']), ['PEWARIS', 'ANAK_LK', 'sesudah']);
+    const { kasus: cucu, id: [c1, c2] } = susun(kasus, [a!, 'ANAK_LK'], [a!, 'ANAK_LK']);
+    const bersama = gabungKejadian(cucu, a!, c1!, 'serentak');
+    expect(diKartu(bersama, c1!)).toContain(`anak:${c1}`);
+    expect(bagian(isi(bersama, c1!, 'ANAK_LK').kasus)).toEqual({ [c2!]: '1/1' });
+  });
+
+  test('6: nenek dari ayah ditanya walau nenek buyut sudah tercatat', () => {
+    const { kasus, id: [x, z] } = susun(jawab(kasusBaru('L'), ['pasangan:PEWARIS', 'tidak']),
+      ['PEWARIS', 'ANAK_LK', 'sebelum'], ['PEWARIS', 'ANAK_PR'], ['PEWARIS', 'IBU', 'sebelum']);
+    const y = isi(kasus, x!, 'ANAK_LK', 'sesudah');
+    const p = semua(lengkapiSampai(y.kasus, `kakekNenek:${y.id}`)).find(satu => satu.id === `kakekNenek:${y.id}`);
+    expect(p?.kunci).toContain('NENEK_DARI_AYAH');
+    const nenek = isi(y.kasus, y.id, 'NENEK_DARI_AYAH');
+    expect(bagian(nenek.kasus)).toEqual({ [z!]: '1/2', [nenek.id]: '1/2' });
+  });
+
+  test('3: keponakan lewat saudara yang tercatat di kartu lain tetap ditanya', () => {
+    const { kasus, id: [anakPr, saudaranya] } = susun(jawab(kasusBaru('L'), ['pasangan:PEWARIS', 'tidak']),
+      ['PEWARIS', 'ANAK_PR', 'sebelum'], ['PEWARIS', 'ANAK_PR', 'sesudah']);
+    expect(diKartu(lengkapi(kasus), saudaranya!)).toContain(`anak:${anakPr}`);
+  });
+
+  test('6: nenek dari ayah ditanya dan bisa dicatat walau nenek buyut masih hidup', () => {
+    const { kasus, id: [x, z, buyut] } = susun(jawab(kasusBaru('L'), ['pasangan:PEWARIS', 'tidak']),
+      ['PEWARIS', 'ANAK_LK', 'sebelum'], ['PEWARIS', 'ANAK_PR'], ['PEWARIS', 'IBU']);
+    const y = isi(kasus, x!, 'ANAK_LK', 'sesudah');
+    const p = cari(lengkapiSampai(y.kasus, `kakekNenek:${y.id}`), `kakekNenek:${y.id}`);
+    expect(p?.kunci).toContain('NENEK_DARI_AYAH');
+    const nenek = isi(y.kasus, y.id, 'NENEK_DARI_AYAH');
+    expect(bagian(nenek.kasus)).toEqual({ [buyut!]: '1/6', [z!]: '1/2', [nenek.id]: '1/3' });
+  });
+
+  test('kerabat yang terhalang disebut sebabnya, juga yang tetap ditampilkan', () => {
+    const dasar = susun(sendirian(kasusBaru('L')), ['PEWARIS', 'AYAH'], ['PEWARIS', 'IBU', 'sebelum']).kasus;
+    const { kasus } = susun(jawab(dasar, ['saudara:PEWARIS', 'ya']), ['PEWARIS', 'SAUDARA_KANDUNG']);
+    expect(cari(kasus, 'saudara:PEWARIS')?.tidakDapat?.SAUDARA_KANDUNG).toBe('Tidak mendapat bagian karena ada kerabat yang sudah kamu isi. Boleh dilewati.');
+  });
+
+  test('kelompok bersamaan tidak ditimpa diam-diam, dan almarhum pertama tidak dikeluarkan', () => {
+    const { kasus, id: [a, b, c] } = susun(kasusBaru('L'), ['PEWARIS', 'ANAK_LK', 'sesudah'], ['PEWARIS', 'ANAK_LK', 'sesudah'], ['PEWARIS', 'ANAK_LK', 'sesudah']);
+    const dua = gabungKejadian(kasus, a!, b!, 'serentak');
+    expect(gabungKejadian(dua, a!, c!, 'tidakDiketahui')).toBe(dua);
+    expect(gabungKejadian(dua, a!, b!, 'tidakDiketahui').urutanWafat[0]).toEqual({ anggota: [a, b], keadaan: 'tidakDiketahui' });
+    const pertama = gabungKejadian(kasus, 'PEWARIS', a!, 'serentak');
+    expect(pisahkanKejadian(pertama, a!, 'PEWARIS')).toBe(pertama);
+    expect(pisahkanKejadian(pertama, b!, a!)).toBe(pertama);
+  });
+
+  test('agama ditanya sekali per orang; tanpa keluarga tidak ditanya apa pun; yang hilang ikut ditanya [R13-6]', () => {
+    const kosong = lengkapi(sendirian(kasusBaru('L')));
+    expect(semua(kosong).filter(p => /^(agama|sebab):/.test(p.id) && !p.calon?.length)).toEqual([]);
+    const tanpaKeluarga = jawab(susun(sendirian(kasusBaru('L')), ['PEWARIS', 'AYAH', 'sebelum'], ['PEWARIS', 'IBU', 'sebelum']).kasus, ['saudara:PEWARIS', 'tidak']);
+    expect(semua(lengkapi(tanpaKeluarga)).some(p => p.id === 'agama:PEWARIS' || p.id === 'sebab:PEWARIS')).toBe(false);
+    const { kasus, id: [ibu, , anak] } = susun(kasusBaru('L'), ['PEWARIS', 'IBU', 'sesudah'], ['PEWARIS', 'ANAK_LK'], ['PEWARIS', 'ANAK_PR']);
+    const calon = semua(lengkapi(kasus)).filter(p => p.id.startsWith('agama:')).flatMap(p => p.calon!);
+    expect(calon).toContain(ibu);
+    expect(calon.length).toBe(new Set(calon).size);
+    const hilang: Kasus = { ...kasus, graf: ubahOrang(kasus.graf, anak!, { statusHidup: 'mafqud' }) };
+    const diminta = semua(lengkapi(hilang));
+    for (const awalan of ['agama:PEWARIS', 'sebab:PEWARIS']) expect(diminta.find(p => p.id === awalan)?.calon).toContain(anak);
+  });
+});
+
+/** Menjawab pertanyaan yang kurang sampai `id` muncul. */
+function lengkapiSampai(awal: Kasus, id: string): Kasus {
+  let kasus = awal;
+  for (let langkah = 0; langkah < 200 && !cari(kasus, id); langkah++) {
+    const p = semua(kasus).find(satu => satu.kurang !== null);
+    if (!p) return kasus;
+    kasus = jawabSatu(kasus, p);
+  }
+  return kasus;
+}

@@ -5,7 +5,7 @@ import type { IdOrang, KunciAhliWaris } from '@waris/engine';
 import type { Kasus } from '../kasus';
 import { keadaanTerpilih } from '../keadaanBaris';
 import { t } from '../terjemah';
-import { orangDenganKunci } from './kerabat';
+import { orangTetap } from './kerabat';
 import { daftarAlmarhum } from '../keadaanDasar';
 import { gabung, kapital, KEADAAN_RINGKAS, sebutan, tampilkan, type Tampilan } from './sebutan';
 import { perluDitanya } from './siapaDitanya';
@@ -71,6 +71,10 @@ export const semuaTerjawab = (l: Lembar): boolean => l.daftar.every(p => p.kuran
 
 export const gabungNama = (kasus: Kasus, ids: IdOrang[]): string =>
   (ids.length > MAKS_NAMA_DI_KALIMAT ? t('hitung.isian.yang_sudah_tercatat') : gabung(ids.map(id => sebutan(kasus, id))));
+
+/** Sebutan di tengah kalimat: nama apa adanya, hubungan ditulis kecil. */
+export const sebutDiKalimat = (kasus: Kasus, id: IdOrang): string =>
+  (kasus.graf.orang[id]!.nama ? sebutan(kasus, id) : sebutan(kasus, id).toLowerCase());
 
 export const sudahTercatat = (kasus: Kasus, ids: IdOrang[]): string =>
   t('hitung.isian.ket.sudah_tercatat', { daftar: ids.map(id => kapital(sebutan(kasus, id))).join(', ') });
@@ -159,7 +163,7 @@ export function tanyaTetap(l: Lembar, p: Pick<Pertanyaan, 'id' | 'pendek'> & {
   kunci: KunciAhliWaris[]; teks: (kunci: KunciAhliWaris[]) => string; alasan: (kunci: KunciAhliWaris[]) => string | undefined;
 }): void {
   const { kasus, milik } = l;
-  const orangDi = (kunci: KunciAhliWaris) => orangDenganKunci(kasus, milik, kunci)[0];
+  const orangDi = (kunci: KunciAhliWaris) => orangTetap(kasus, milik, kunci);
   const slot = p.kunci.filter(kunci => {
     const ada = orangDi(kunci);
     return ada ? belumBertempat(l, ada, p.id) : perluDitanya(kasus, milik, milik, kunci);

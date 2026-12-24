@@ -50,6 +50,11 @@ export function alasanWaktu(kasus: Kasus, id: IdOrang, milik: IdOrang, waktu: Wa
 export function gabungKejadian(kasus: Kasus, a: IdOrang, b: IdOrang, keadaan: 'serentak' | 'tidakDiketahui'): Kasus {
   const { idPewaris } = kasus.graf;
   const anggota = [...new Set([...sekejadian(kasus, a), ...sekejadian(kasus, b)])];
+  // Menambah orang ke kelompok tidak boleh mengubah keadaan yang sudah dipilih untuk anggota lain.
+  const menimpa = [kasus.gharqa, ...kasus.urutanWafat].some(kelompok => typeof kelompok === 'object'
+    && kelompok.anggota.some(id => id === a || id === b) && kelompok.anggota.some(id => id !== a && id !== b)
+    && waktuBersama(kelompok.keadaan) !== keadaan);
+  if (menimpa) return kasus;
   return anggota.includes(idPewaris) || anggota.some(id => kasus.gharqa?.anggota.includes(id))
     ? gabungAlmarhumPertama(kasus, [...new Set([idPewaris, ...(kasus.gharqa?.anggota ?? []), ...anggota])], keadaan)
     : gabungDiRantai(kasus, anggota, keadaan);
@@ -80,7 +85,11 @@ function gabungDiRantai(kasus: Kasus, anggota: IdOrang[], keadaan: KeadaanGharqa
 
 /** `pertama` wafat lebih dulu daripada `kedua`: keluar dari kelompok yang sama, atau bertukar tempat. */
 export function pisahkanKejadian(kasus: Kasus, pertama: IdOrang, kedua: IdOrang): Kasus {
-  if (kasus.gharqa?.anggota.includes(kedua)) return keluarDariAlmarhumPertama(kasus, kedua);
+  // Yang sekelompok dengan almarhum pertama hanya bisa dikeluarkan darinya; almarhum pertama sendiri tidak pernah keluar.
+  const kelompok = kasus.gharqa?.anggota ?? [kasus.graf.idPewaris];
+  if (kelompok.includes(kedua)) {
+    return kedua !== kasus.graf.idPewaris && kelompok.includes(pertama) ? keluarDariAlmarhumPertama(kasus, kedua) : kasus;
+  }
   const urutan = [...kasus.urutanWafat];
   const dari = urutan.findIndex(satu => memuat(satu, pertama));
   const ke = urutan.findIndex(satu => memuat(satu, kedua));

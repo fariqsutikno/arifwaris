@@ -9,11 +9,11 @@ import { calonIbuJanin } from '../keadaanOrang';
 import { t } from '../terjemah';
 import {
   barisOrang, belumBertempat, gabungNama, kurangOrang, MAKS_NAMA_DI_KALIMAT, SEBUTAN_TETAP, semuaTerjawab, sudahTercatat,
-  tambahPertanyaan, tanyaCentang, tanyaOrang, tanyaPilih, tanyaTetap, type Kartu, type Lembar, type Pertanyaan, type Susunan,
+  sebutDiKalimat, tambahPertanyaan, tanyaCentang, tanyaOrang, tanyaPilih, tanyaTetap, type Kartu, type Lembar, type Pertanyaan, type Susunan,
 } from './bentukPertanyaan';
-import { anakDari, orangDenganKunci, pasanganBerlaku, pasanganDari, sudahWafatSaat, tanpaJanin, tanpaOrang } from './kerabat';
+import { anakDari, orangDenganKunci, orangTetap, pasanganBerlaku, pasanganDari, singkirkan, sudahWafatSaat, tanpaJanin } from './kerabat';
 import { gabung, kapital, sebutan } from './sebutan';
-import { perluDitanya, perluJanin, saatWafat } from './siapaDitanya';
+import { dikurangiOleh, perluDitanya, perluJanin, saatWafat } from './siapaDitanya';
 import { keadaanDi, kelompokBersama, labelBersama } from './waktuWafat';
 
 export { dicentang, kurangOrang, nilaiPilihan, petunjukOrang, sebutTetap, SEBUTAN_TETAP } from './bentukPertanyaan';
@@ -49,6 +49,7 @@ function susunKartu(bersama: Susunan, milik: IdOrang, urutan: number): Kartu {
   tanyaKakekNenek(l);
   tanyaSaudara(l);
   tanyaKerabatJauh(l);
+  tanyaAnakKerabat(l);
   tanyaHalLain(l);
   return { milik, daftar: l.daftar };
 }
@@ -169,7 +170,15 @@ const SEBAB_ANAK_DITANYA: Partial<Record<string, (orang: string) => string>> = {
   belumTahu: orang => t('hitung.isian.sebab.belum_tahu', { orang }),
 };
 
+/** [R06-1] Yang terkena mani' dianggap tidak ada, jadi tidak menghijab anaknya sendiri: [R02-8] pembunuh, [R02-4] beda agama. */
+function sebabTerhalang(l: Lembar, id: IdOrang): string | undefined {
+  const orang = sebutan(l.kasus, id);
+  if (l.kasus.penyebabWafat?.[l.milik]?.includes(id)) return t('hitung.isian.sebab.penyebab', { orang, almarhum: l.M });
+  return l.kasus.graf.orang[id]!.agama === 'nonIslam' ? t('hitung.isian.sebab.beda_agama', { orang }) : undefined;
+}
+
 function anaknyaDitanya(l: Lembar, id: IdOrang): boolean {
+  if (sebabTerhalang(l, id)) return true;
   const keadaan = keadaanDi(l.kasus, l.milik, id);
   if (!SEBAB_ANAK_DITANYA[keadaan]) return false;
   return (keadaan !== 'belumTahu' && !l.kasus.belumDiisi?.includes(id)) || anakDari(l.kasus, id).some(anak => belumBertempat(l, anak, `anak:${id}`));
@@ -177,21 +186,27 @@ function anaknyaDitanya(l: Lembar, id: IdOrang): boolean {
 
 /** Anak `dari`, lalu cucu lewat anak yang tidak ikut mewarisi langsung; `dari` selain `milik` = pertanyaan susulan. */
 function tanyaAnak(l: Lembar, dari: IdOrang, tingkat = 0): void {
+  const semua = anakDari(l.kasus, dari);
+  if (perluTanyaAnak(l, dari, semua)) {
+    l.anakDiketahui.add(dari);
+    tanyaOrang(l, { id: `anak:${dari}`, pemilik: dari, kunci: ['ANAK_LK', 'ANAK_PR'], sebutan: t('hitung.isian.sebut.anak'), semua,
+      ...kalimatAnak(l, dari, semua.filter(anak => l.tercatat.has(anak)), tingkat) });
+  }
+  // Semua anak ditelusuri, juga yang barisnya ada di kartu lain. Almarhum berkartu ditanya di kartunya sendiri.
+  const berkartu = daftarAlmarhum(l.kasus);
+  semua.filter(anak => !berkartu.includes(anak) && anaknyaDitanya(l, anak)).forEach(anak => tanyaAnak(l, anak, tingkat + 1));
+}
+
+function perluTanyaAnak(l: Lembar, dari: IdOrang, semua: IdOrang[]): boolean {
   const { kasus, milik } = l;
-  const semua = anakDari(kasus, dari);
-  const id = `anak:${dari}`;
-  if (l.anakDiketahui.has(dari) && !semua.some(anak => belumBertempat(l, anak, id))) return;
-  l.anakDiketahui.add(dari);
-  if (dari !== milik && !semua.length && !perluDitanya(kasus, milik, dari, 'ANAK_LK') && !perluDitanya(kasus, milik, dari, 'ANAK_PR')) return;
-  const p = tanyaOrang(l, { id, pemilik: dari, kunci: ['ANAK_LK', 'ANAK_PR'], sebutan: t('hitung.isian.sebut.anak'), semua,
-    ...kalimatAnak(l, dari, semua.filter(anak => l.tercatat.has(anak)), tingkat) });
-  p.orang.filter(anak => anaknyaDitanya(l, anak)).forEach(anak => tanyaAnak(l, anak, tingkat + 1));
+  if (l.anakDiketahui.has(dari) && !semua.some(anak => belumBertempat(l, anak, `anak:${dari}`))) return false;
+  return dari === milik || semua.length > 0 || perluDitanya(kasus, milik, dari, 'ANAK_LK') || perluDitanya(kasus, milik, dari, 'ANAK_PR');
 }
 
 function kalimatAnak(l: Lembar, dari: IdOrang, lama: IdOrang[], tingkat: number): Pick<Pertanyaan, 'pendek' | 'teks' | 'keterangan' | 'tambahan'> {
   const orang = sebutan(l.kasus, dari);
   const sendiri = dari === l.milik;
-  const sebab = SEBAB_ANAK_DITANYA[keadaanDi(l.kasus, l.milik, dari)]?.(orang) ?? t('hitung.isian.sebab.wafat', { orang });
+  const sebab = sebabTerhalang(l, dari) ?? SEBAB_ANAK_DITANYA[keadaanDi(l.kasus, l.milik, dari)]?.(orang) ?? t('hitung.isian.sebab.wafat', { orang });
   const pendekSendiri = lama.length ? t('hitung.isian.pendek.anak_lain') : t('hitung.kanvas.pendek_anak');
   const pendekSusulan = lama.length ? t('hitung.isian.pendek.anak_orang_lain', { orang }) : t('hitung.isian.pendek.anak_orang', { orang });
   const keteranganBaru = sendiri ? t('hitung.isian.ket.anak_kandung') : t('hitung.isian.ket.anak_ikut');
@@ -203,7 +218,7 @@ function kalimatAnak(l: Lembar, dari: IdOrang, lama: IdOrang[], tingkat: number)
   };
 }
 
-// ─── Leluhur ──────────────────────────────────────────────────────────────────
+// ─── Orang tua, kakek, nenek ──────────────────────────────────────────────────
 
 /** Orang tua anak yang wafat belakangan: pilih dari istri atau suami yang tercatat, bukan membuat orang baru. */
 function tanyaIbuAtauAyah(l: Lembar): void {
@@ -248,7 +263,10 @@ const sebutKakekNenek = (slot: KunciAhliWaris[]): string => gabung([
 
 function tanyaKakekNenek(l: Lembar): void {
   const id = `kakekNenek:${l.milik}`;
-  const sudahBerisi = KAKEK_NENEK.some(kunci => orangDenganKunci(l.kasus, l.milik, kunci).some(satu => belumBertempat(l, satu, id)));
+  const sudahBerisi = KAKEK_NENEK.some(kunci => {
+    const ada = orangTetap(l.kasus, l.milik, kunci);
+    return !!ada && belumBertempat(l, ada, id);
+  });
   if (!semuaTerjawab(l) && !sudahBerisi) return;
   tanyaTetap(l, {
     id, pendek: t('hitung.isian.pendek.kakek_nenek'), kunci: KAKEK_NENEK,
@@ -281,29 +299,62 @@ function alasanKakekNenek(l: Lembar, slot: KunciAhliWaris[]): string | undefined
 
 // ─── Saudara dan kerabat jauh ─────────────────────────────────────────────────
 
+/** Apakah jenis ini menentukan sesuatu, dinilai pada `keadaan`. */
+type Perlu = (keadaan: Kasus, kunci: KunciAhliWaris) => boolean;
+
 /** Jenis kerabat dinilai seolah pertanyaan ini masih kosong, supaya isian di dalamnya tidak menghilangkan baris lain. */
-function jenisStabil(l: Lembar, id: string, jenis: KunciAhliWaris[], boleh: (kunci: KunciAhliWaris) => boolean) {
+function jenisStabil(
+  l: Lembar, id: string, jenis: KunciAhliWaris[], boleh: (kunci: KunciAhliWaris) => boolean, perlu: Perlu, mengurangi: Perlu = () => false,
+) {
   const { kasus, milik } = l;
   const isi = jenis.flatMap(kunci => orangDenganKunci(kasus, milik, kunci)).filter(satu => belumBertempat(l, satu, id));
-  const kosong = buang(kasus, id, isi);
+  const kosong = singkirkan(kasus, id, isi);
   const kunci = jenis.filter(satu => orangDenganKunci(kasus, milik, satu).some(orang => isi.includes(orang))
-    || (boleh(satu) && perluDitanya(kosong, milik, milik, satu)));
-  return { kunci, tidakDapat: alasanTidakDapat(l, id, isi, kunci) };
+    || (boleh(satu) && perlu(kosong, satu)));
+  // "Boleh dilewati" tidak berlaku bagi yang tidak mewarisi tetapi mengurangi bagian orang lain.
+  return { kunci, kosong, tidakDapat: alasanTidakDapat(l, id, isi, kunci.filter(satu => !mengurangi(kosong, satu)), perlu) };
 }
-const buang = (kasus: Kasus, idTanya: string, ids: IdOrang[]): Kasus =>
-  ids.reduce((hasil, id) => (hasil.graf.orang[id] ? tanpaOrang(hasil, idTanya, id) : hasil), kasus);
-
 /** Yang belum lengkap tidak ikut dinilai, supaya keterangannya tidak berkedip saat orang baru ditambahkan. */
-function alasanTidakDapat(l: Lembar, idTanya: string, isi: IdOrang[], kunci: KunciAhliWaris[]): Partial<Record<KunciAhliWaris, string>> {
-  const { kasus, milik } = l;
+function alasanTidakDapat(
+  l: Lembar, idTanya: string, isi: IdOrang[], kunci: KunciAhliWaris[], perlu: Perlu,
+): Partial<Record<KunciAhliWaris, string>> {
+  const { kasus } = l;
   const lengkap = isi.filter(id => kurangOrang(kasus, id) === null);
   if (!lengkap.length) return {};
-  const dasar = buang(kasus, idTanya, isi.filter(id => !lengkap.includes(id)));
-  return Object.fromEntries(kunci.filter(satu => !perluDitanya(dasar, milik, milik, satu)).map(satu => {
-    const sebab = lengkap.filter(id => perluDitanya(tanpaOrang(dasar, idTanya, id), milik, milik, satu))
-      .map(id => (kasus.graf.orang[id]!.nama ? sebutan(kasus, id) : sebutan(kasus, id).toLowerCase()));
+  const dasar = singkirkan(kasus, idTanya, isi.filter(id => !lengkap.includes(id)));
+  const penentu = calonPenentu(l, lengkap);
+  return Object.fromEntries(kunci.filter(satu => !perlu(dasar, satu)).map(satu => {
+    const sebab = penentu.filter(id => perlu(singkirkan(dasar, idTanya, [id]), satu)).map(id => sebutDiKalimat(kasus, id));
     return [satu, t('hitung.isian.ket.tidak_dapat', { sebab: sebab.length ? gabung(sebab) : t('hitung.isian.kerabat_diisi') })];
   }));
+}
+
+/**
+ * Yang kepergiannya seorang diri bisa mengubah hajb. Ambang hajb hanya "ada" dan "dua atau lebih" [R06-3], jadi jenis yang
+ * diisi tiga orang atau lebih tidak perlu dicoba satu per satu.
+ */
+function calonPenentu(l: Lembar, ids: IdOrang[]): IdOrang[] {
+  const banyak = [...SAUDARA, ...JAUH].map(kunci => orangDenganKunci(l.kasus, l.milik, kunci)).filter(sejenis => sejenis.length > 2).flat();
+  return ids.filter(id => !banyak.includes(id));
+}
+
+/** Kandung, sebapak, atau seibu: laki-laki dan perempuan satu jalur saling memengaruhi (ta'shib bil ghair, muqasamah [R08-3]). */
+const sejalur = (kunci: KunciAhliWaris): KunciAhliWaris[] => SAUDARA.filter(satu => satu.split('_')[1] === kunci.split('_')[1]);
+
+const saudaraMewarisi = (milik: IdOrang): Perlu => (keadaan, kunci) =>
+  sejalur(kunci).some(satu => perluDitanya(keadaan, milik, milik, satu));
+const saudaraMengurangi = (milik: IdOrang): Perlu => (keadaan, kunci) =>
+  sejalur(kunci).some(satu => dikurangiOleh(keadaan, milik, milik, satu).length > 0);
+
+/** Saudara ditanya tetapi tak satu jenis pun mewarisi: sebutkan bagian siapa yang dikuranginya. */
+function alasanSaudara(l: Lembar, kosong: Kasus, kunci: KunciAhliWaris[]): string {
+  const { milik } = l;
+  const dasar = t('hitung.isian.ket.saudara');
+  if (kunci.some(satu => perluDitanya(kosong, milik, milik, satu))) return dasar;
+  const dikurangi = [...new Set(kunci.flatMap(satu => dikurangiOleh(kosong, milik, milik, satu)))];
+  if (!dikurangi.length) return dasar;
+  const siapa = gabung(dikurangi.map(id => sebutDiKalimat(l.kasus, id)));
+  return `${dasar} ${t('hitung.isian.ket.saudara_mengurangi', { siapa })}`;
 }
 
 function tanyaSaudara(l: Lembar): void {
@@ -315,21 +366,34 @@ function tanyaSaudara(l: Lembar): void {
   const sudahDiketahui = (kunci: KunciAhliWaris) =>
     (!kunci.endsWith('SEIBU') && l.anakDiketahui.has(idAyah)) || (!kunci.endsWith('SEBAPAK') && l.anakDiketahui.has(idIbu));
   const semua = SAUDARA.flatMap(kunci => orangDenganKunci(kasus, milik, kunci));
-  const { kunci, tidakDapat } = jenisStabil(l, id, SAUDARA, satu => beres && !sudahDiketahui(satu));
+  const mewarisi = saudaraMewarisi(milik);
+  const mengurangi = saudaraMengurangi(milik);
+  const { kunci, kosong, tidakDapat } = jenisStabil(l, id, SAUDARA, satu => beres && !sudahDiketahui(satu),
+    (keadaan, satu) => mewarisi(keadaan, satu) || mengurangi(keadaan, satu), mengurangi);
   if (!kunci.length) return;
   const lama = semua.filter(satu => l.tercatat.has(satu));
   if (kunci.includes('SAUDARA_KANDUNG') && kunci.includes('SAUDARA_SEBAPAK')) l.anakDiketahui.add(idAyah);
   if (kunci.includes('SAUDARA_KANDUNG') && kunci.includes('SAUDARA_SEIBU')) l.anakDiketahui.add(idIbu);
-  const p = tanyaOrang(l, { id, kunci, tidakDapat, semua, sebutan: t('hitung.saudara'), pendek: t('hitung.isian.pendek.saudara'),
-    keterangan: t('hitung.isian.ket.saudara'), teks: lama.length ? t('hitung.isian.tanya.saudara_lain', { almarhum: l.M }) : t('hitung.isian.tanya.saudara', { almarhum: l.M }) });
-  p.orang.filter(satu => anaknyaDitanya(l, satu)).forEach(satu => tanyaAnak(l, satu, 1));
+  tanyaOrang(l, { id, kunci, tidakDapat, semua, sebutan: t('hitung.saudara'), pendek: t('hitung.isian.pendek.saudara'),
+    keterangan: alasanSaudara(l, kosong, kunci),
+    teks: lama.length ? t('hitung.isian.tanya.saudara_lain', { almarhum: l.M }) : t('hitung.isian.tanya.saudara', { almarhum: l.M }) });
+}
+
+/**
+ * Keturunan saudara, keponakan, paman, dan sepupu, juga yang barisnya ada di kartu lain (saudara almarhum kedua = anak almarhum
+ * pertama). Anak keponakan atau sepupu tidak punya jenis di daftar, jadi hanya bisa dicapai lewat orang tuanya.
+ */
+function tanyaAnakKerabat(l: Lembar): void {
+  const berkartu = daftarAlmarhum(l.kasus);
+  [...SAUDARA, ...JAUH].flatMap(kunci => orangDenganKunci(l.kasus, l.milik, kunci))
+    .filter(satu => !berkartu.includes(satu) && anaknyaDitanya(l, satu)).forEach(satu => tanyaAnak(l, satu, 1));
 }
 
 function tanyaKerabatJauh(l: Lembar): void {
   const id = `jauh:${l.milik}`;
   const beres = semuaTerjawab(l) || !!l.jawab[id];
   const semua = JAUH.flatMap(kunci => orangDenganKunci(l.kasus, l.milik, kunci));
-  const { kunci, tidakDapat } = jenisStabil(l, id, JAUH, () => beres);
+  const { kunci, tidakDapat } = jenisStabil(l, id, JAUH, () => beres, (keadaan, satu) => perluDitanya(keadaan, l.milik, l.milik, satu));
   if (!kunci.length) return;
   tanyaOrang(l, { id, kunci, tidakDapat, semua, sebutan: t('narasi.umum.kerabat'), pendek: t('hitung.isian.pendek.jauh'),
     teks: t('hitung.isian.tanya.jauh', { almarhum: l.M }), keterangan: t('hitung.isian.ket.jauh') });
@@ -339,13 +403,15 @@ function tanyaKerabatJauh(l: Lembar): void {
 
 /** Ditanya sesudah daftar keluarganya beres, karena calonnya diambil dari daftar itu. */
 function tanyaHalLain(l: Lembar): void {
-  if (!semuaTerjawab(l) && !l.jawab[`agama:${l.milik}`]) return;
+  // Jawabannya bisa memunculkan pertanyaan anak di atasnya; yang sudah dijawab tidak boleh ikut hilang.
+  if (!semuaTerjawab(l) && !l.jawab[`agama:${l.milik}`] && !l.jawab[`sebab:${l.milik}`]) return;
   tanyaKehamilan(l);
   const { kasus, milik } = l;
   const wafat = sudahWafatSaat(kasus, milik);
+  // [R13-6] yang hilang mungkin masih hidup, jadi agama dan perannya tetap ditanya.
   const berperan = new Set(Object.values(hitungIsian(kasus.graf, milik)).flat());
   const keluarga = Object.values(kasus.graf.orang)
-    .filter(orang => !wafat.has(orang.id) && orang.statusHidup === 'hidup' && !orang.penghubung && berperan.has(orang.id)).map(orang => orang.id);
+    .filter(orang => !wafat.has(orang.id) && (orang.statusHidup === 'hidup' || orang.statusHidup === 'mafqud') && !orang.penghubung && berperan.has(orang.id)).map(orang => orang.id);
   tanyaAgama(l, keluarga.filter(id => !l.ditanyaAgama.has(id)));
   tanyaSebabWafat(l, keluarga);
 }

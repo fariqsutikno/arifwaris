@@ -77,7 +77,10 @@ dan ringkasannya. Bentuknya enam: daftar orang, orang tetap (ayah, ibu, kakek, n
 
 ### 4.2 Siapa yang ditanya
 
-- **Engine yang memutuskan, untuk semua almarhum.** Kerabat ditanya hanya bila orang di posisi itu akan menerima harta.
+- **Engine yang memutuskan, untuk semua almarhum.** Kerabat ditanya hanya bila orang di posisi itu akan menerima harta atau mengubah bagian
+  orang lain (saudara yang terhijab tetap menurunkan ibu dari 1/3 ke 1/6 [R06-1]).
+- Anak dari yang terkena mani' (penyebab wafat, beda agama) ditanya: ia dianggap tidak ada [R06-1].
+- Belum ditanyakan: dzawil arham lewat jalur atas (bibi, khal, sepupu perempuan) dan kakek/nenek di atas satu tingkat.
 - Orang yang "belum tahu" atau hilang dicoba sebagai hidup dan sebagai wafat [R13-6]. Kerabat lain ditanya hanya bila salah satunya
   membutuhkannya. Lebih dari 3 orang: cukup dua kemungkinan, semua hidup atau semua wafat.
 - Yang wafat bersamaan tidak saling mewarisi [R13-10], jadi anaknya ditanya seperti anak orang yang wafat lebih dulu.

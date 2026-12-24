@@ -76,7 +76,9 @@ export interface OpsiTambah {
 export function tambahAhliWaris(graf: GrafKeluarga, idMayit: IdOrang, kunci: KunciAhliWaris, opsi: OpsiTambah = {}): GrafKeluarga {
   const jenis = jenisChecklistDari(kunci);
   if (!jenis) throw new Error(`jenis ${kunci} tidak ada di checklist`);
-  const sudahAda = hitungIsian(graf, idMayit)[kunci]?.length ?? 0;
+  // Leluhur dijaga oleh nasabnya (isiOrangTua menolak yang sudah terisi): buyut yang hidup memegang kunci yang sama
+  // dengan kakek atau nenek, dan tidak boleh membuat posisi yang masih kosong dianggap penuh.
+  const sudahAda = jenis.kelompok === 'leluhur' ? 0 : hitungIsian(graf, idMayit)[kunci]?.length ?? 0;
   if (jenis.maksimal !== undefined && sudahAda >= jenis.maksimal) throw new Error(`${kunci} maksimal ${jenis.maksimal}`);
   return bangun(graf, idMayit, kunci, false, opsi).graf;
 }

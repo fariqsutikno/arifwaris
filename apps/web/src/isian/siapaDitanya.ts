@@ -3,7 +3,8 @@
 
 import type { IdOrang, KunciAhliWaris } from '@waris/engine';
 import type { Kasus } from '../kasus';
-import { menerima, posisiPerluDitanya } from '../ujiHipotetis';
+import { tambahAhliWaris } from '../checklist';
+import { bagianPerOrang, menerima, posisiPerluDitanya } from '../ujiHipotetis';
 import { sudahWafatSaat, tanpaJanin } from './kerabat';
 
 /** Orang belum pasti dicoba satu per satu sampai batas ini; lebih dari itu cukup semua hidup atau semua wafat. */
@@ -27,6 +28,24 @@ export const perluDitanya = (kasus: Kasus, mayit: IdOrang, milik: IdOrang, kunci
   ingat(saatWafat(kasus, mayit), `${milik}|${kunci}`,
     keadaan => dunia(keadaan).some(satu => posisiPerluDitanya(satu, milik, kunci, { tebakOrangTua: false })));
 
+/**
+ * [R06-1] Yang bagiannya berkurang bila ada dua orang di posisi `kunci`, walau keduanya sendiri tidak mewarisi: yang terhijab
+ * tetap menghijab nuqshan (dua saudara menurunkan ibu 1/3 → 1/6). Dua, karena satu saudara belum mengubah apa pun.
+ */
+export const dikurangiOleh = (kasus: Kasus, mayit: IdOrang, milik: IdOrang, kunci: KunciAhliWaris): readonly IdOrang[] =>
+  ingat(saatWafat(kasus, mayit), `dikurangi|${milik}|${kunci}`, keadaan => [...new Set(dunia(keadaan).flatMap(satu => dikurangiDi(satu, milik, kunci)))]);
+
+function dikurangiDi(kasus: Kasus, milik: IdOrang, kunci: KunciAhliWaris): IdOrang[] {
+  const tambah = (graf: Kasus['graf']) => tambahAhliWaris(graf, milik, kunci, { tebakOrangTua: false });
+  const sebelum = bagianPerOrang(kasus);
+  const sesudah = sebelum && bagianPerOrang({ ...kasus, graf: tambah(tambah(kasus.graf)) });
+  if (!sebelum || !sesudah) return [];
+  return [...sebelum].filter(([id, [atas, bawah]]) => {
+    const [atasBaru, bawahBaru] = sesudah.get(id) ?? [0n, 1n];
+    return atasBaru * bawah < atas * bawahBaru;
+  }).map(([id]) => id);
+}
+
 /** [R13-1] Janin `idIbu` (laki-laki atau perempuan) akan mewarisi `milik`. */
 export const perluJanin = (kasus: Kasus, milik: IdOrang, idIbu: IdOrang, idAyah?: IdOrang): boolean =>
   ingat(saatWafat(kasus, milik), `janin|${idIbu}|${idAyah ?? ''}`, keadaan => dunia(keadaan).some(satu =>
@@ -48,12 +67,12 @@ const dengan = (kasus: Kasus, ids: IdOrang[], statusHidup: 'hidup' | 'wafat'): K
   orang: { ...kasus.graf.orang, ...Object.fromEntries(ids.map(id => [id, { ...kasus.graf.orang[id]!, statusHidup }])) } } });
 
 /** Uji engine diulang tiap ketukan padahal jawabannya jarang berubah; nama tidak memengaruhi hasil, jadi tidak ikut kunci. */
-const ingatan = new Map<string, boolean>();
-function ingat(kasus: Kasus, uji: string, hitung: (kasus: Kasus) => boolean): boolean {
+const ingatan = new Map<string, unknown>();
+function ingat<T>(kasus: Kasus, uji: string, hitung: (kasus: Kasus) => T): T {
   const { idPewaris, orang, pernikahan } = kasus.graf;
   const kunci = `${uji}|${idPewaris}|${JSON.stringify([orang, pernikahan, kasus.penyebabWafat, kasus.madzhab], (k, v) => (k === 'nama' ? undefined : v))}`;
   const lama = ingatan.get(kunci);
-  if (lama !== undefined) return lama;
+  if (lama !== undefined) return lama as T;
   if (ingatan.size > MAKS_INGATAN) ingatan.clear();
   const jawaban = hitung(kasus);
   ingatan.set(kunci, jawaban);

@@ -81,16 +81,21 @@ const adaSahamDi = (hasil: Extract<HasilEngine, { status: 'OK' }>, id: IdOrang) 
 
 const fpb = (a: bigint, b: bigint): bigint => (b === 0n ? a : fpb(b, a % b));
 
-/** Saham dinormalkan terhadap jami'ah supaya dua urutan dengan jami'ah berbeda tetap bisa dibandingkan. */
-function sidikSaham(kasus: Kasus): string | null {
+/** Bagian tiap penerima sebagai pecahan tersederhana (dibandingkan antar jami'ah berbeda); null = tidak bisa dihitung. */
+export function bagianPerOrang(kasus: Kasus): Map<IdOrang, readonly [bigint, bigint]> | null {
   if (tidakBisaDiuji(kasus)) return null;
   try {
     const hasil: HasilMunasakhatOk | { status: string } = hitungMunasakhatKasus(kasus);
     if (hasil.status !== 'OK') return null;
     const { saham, jamiah } = hasil as HasilMunasakhatOk;
-    return JSON.stringify(Object.entries(saham).filter(([, nilai]) => nilai > 0n).sort(([a], [b]) => a.localeCompare(b))
-      .map(([orang, nilai]) => { const pembagi = fpb(nilai, jamiah); return [orang, `${nilai / pembagi}/${jamiah / pembagi}`]; }));
+    return new Map(Object.entries(saham).filter(([, nilai]) => nilai > 0n)
+      .map(([orang, nilai]) => { const pembagi = fpb(nilai, jamiah); return [orang, [nilai / pembagi, jamiah / pembagi] as const]; }));
   } catch {
     return null;
   }
+}
+
+function sidikSaham(kasus: Kasus): string | null {
+  const bagian = bagianPerOrang(kasus);
+  return bagian && JSON.stringify([...bagian].sort(([a], [b]) => a.localeCompare(b)).map(([orang, [atas, bawah]]) => [orang, `${atas}/${bawah}`]));
 }
