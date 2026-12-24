@@ -48,8 +48,9 @@ function susunKartu(bersama: Susunan, milik: IdOrang, urutan: number): Kartu {
   tanyaOrangTua(l);
   tanyaKakekNenek(l);
   tanyaSaudara(l);
+  tanyaAnakKerabat(l, SAUDARA);
   tanyaKerabatJauh(l);
-  tanyaAnakKerabat(l);
+  tanyaAnakKerabat(l, JAUH);
   tanyaHalLain(l);
   return { milik, daftar: l.daftar };
 }
@@ -380,12 +381,13 @@ function tanyaSaudara(l: Lembar): void {
 }
 
 /**
+ * Dipanggil tepat sesudah pertanyaan jenisnya, supaya pertanyaan susulan menempel pada sebabnya.
  * Keturunan saudara, keponakan, paman, dan sepupu, juga yang barisnya ada di kartu lain (saudara almarhum kedua = anak almarhum
  * pertama). Anak keponakan atau sepupu tidak punya jenis di daftar, jadi hanya bisa dicapai lewat orang tuanya.
  */
-function tanyaAnakKerabat(l: Lembar): void {
+function tanyaAnakKerabat(l: Lembar, jenis: KunciAhliWaris[]): void {
   const berkartu = daftarAlmarhum(l.kasus);
-  [...SAUDARA, ...JAUH].flatMap(kunci => orangDenganKunci(l.kasus, l.milik, kunci))
+  jenis.flatMap(kunci => orangDenganKunci(l.kasus, l.milik, kunci))
     .filter(satu => !berkartu.includes(satu) && anaknyaDitanya(l, satu)).forEach(satu => tanyaAnak(l, satu, 1));
 }
 

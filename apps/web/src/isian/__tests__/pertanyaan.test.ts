@@ -6,7 +6,7 @@ import { kasusBaru, type Kasus } from '../../kasus';
 import { daftarAlmarhum } from '../../keadaanDasar';
 import { daftarKartu, dicentang, kurangOrang, nilaiPilihan, petunjukOrang } from '../pertanyaan';
 import { saatWafat } from '../siapaDitanya';
-import { alasanWaktu, gabungKejadian, pisahkanKejadian, waktuTerpilih } from '../waktuWafat';
+import { alasanWaktu, gabungKejadian, kelompokBersama, pisahkanKejadian, waktuTerpilih } from '../waktuWafat';
 import { bagian, cari, diKartu, isi, jawab, jawabSatu, lengkapi, semua, susun } from './keluargaUji';
 
 const takBisaDitekan = (kasus: Kasus) => semua(kasus).filter(p => p.kurang !== null && !p.kunci.length && !p.pilihan?.length && !p.calon?.length);
@@ -360,3 +360,46 @@ function lengkapiSampai(awal: Kasus, id: string): Kasus {
   }
   return kasus;
 }
+
+// ─── Tinjauan ulang tugas 7 ───────────────────────────────────────────────────
+
+test('C4: anak saudara yang wafat lebih dulu menempel tepat di bawah pertanyaan saudara, sebelum kerabat jauh', () => {
+  const { kasus, id: [, , , , umar] } = susun(sendirian(kasusBaru('L')), ['PEWARIS', 'AYAH', 'sebelum'], ['PEWARIS', 'IBU', 'sebelum'],
+    ['PEWARIS', 'KAKEK', 'sebelum'], ['PEWARIS', 'NENEK_DARI_IBU', 'sebelum'], ['PEWARIS', 'SAUDARA_KANDUNG', 'sebelum', { nama: 'Umar' }]);
+  const kartu = diKartu(lengkapi(kasus), 'PEWARIS');
+  expect(kartu.slice(kartu.indexOf('saudara:PEWARIS')).slice(0, 3)).toEqual(['saudara:PEWARIS', `anak:${umar}`, 'jauh:PEWARIS']);
+  const keponakan = isi(kasus, umar!, 'ANAK_LK');
+  const p = cari(keponakan.kasus, `anak:${umar}`)!;
+  expect([p.orang, p.kurang, p.tambahan?.sebab]).toEqual([[keponakan.id], null, 'Karena Umar wafat lebih dulu']);
+});
+
+test('2: saudari sebapak ikut ditawarkan bila hanya saudara sebapak yang mendapat bagian [R08-3]', () => {
+  const { kasus: dasar, id: [, ibu, a, b] } = susun(sendirian(kasusBaru('L')), ['PEWARIS', 'AYAH', 'sebelum'], ['PEWARIS', 'IBU', 'sesudah'],
+    ['PEWARIS', 'SAUDARI_KANDUNG'], ['PEWARIS', 'SAUDARI_KANDUNG']);
+  // Kedua saudari kandung dicatat sebagai anak di kartu ibu, jadi tetap dihitung saat pertanyaan saudara dinilai.
+  const kasus = lengkapi(jawab(dasar, [`tempat:${a}`, `anak:${ibu}`], [`tempat:${b}`, `anak:${ibu}`]));
+  expect(cari(kasus, 'saudara:PEWARIS')?.kunci).toEqual(expect.arrayContaining(['SAUDARA_SEBAPAK', 'SAUDARI_SEBAPAK']));
+});
+
+test('gabung yang ditolak selalu punya alasan', () => {
+  const { kasus, id: [a, b, c] } = susun(kasusBaru('L'), ['PEWARIS', 'ANAK_LK', 'sesudah', { nama: 'Ali' }], ['PEWARIS', 'ANAK_LK', 'sesudah', { nama: 'Badu' }],
+    ['PEWARIS', 'ANAK_LK', 'sesudah']);
+  const orang = ['PEWARIS', a!, b!, c!];
+  const uraian = (satu: Kasus) => JSON.stringify(satu, (_, v) => (typeof v === 'bigint' ? `${v}` : v));
+  const bisu = [kasus, gabungKejadian(kasus, a!, b!, 'serentak'), gabungKejadian(kasus, 'PEWARIS', a!, 'serentak')].flatMap(awal =>
+    orang.flatMap(milik => orang.filter(id => id !== milik && id !== 'PEWARIS').flatMap(id => (['serentak', 'tidakDiketahui'] as const)
+      .filter(waktu => uraian(gabungKejadian(awal, milik, id, waktu)) === uraian(awal)
+        && kelompokBersama(awal, milik, id)?.keadaan !== waktu && !alasanWaktu(awal, id, milik, waktu))
+      .map(waktu => `${milik} ${id} ${waktu} ${JSON.stringify(awal.urutanWafat)}`))));
+  expect(bisu).toEqual([]);
+  expect(alasanWaktu(gabungKejadian(kasus, a!, b!, 'serentak'), c!, a!, 'tidakDiketahui')).toBe('Harus sama dengan Badu, yang diisi "Bersamaan".');
+});
+
+test('anak sepupu yang wafat lebih dulu ditanya tepat sesudah kerabat jauh [R06-1]', () => {
+  const dasar = susun(sendirian(kasusBaru('L')), ['PEWARIS', 'AYAH', 'sebelum'], ['PEWARIS', 'IBU', 'sebelum'], ['PEWARIS', 'KAKEK', 'sebelum']).kasus;
+  const { kasus, id: [sepupu] } = susun(jawab(dasar, ['saudara:PEWARIS', 'tidak']), ['PEWARIS', 'SEPUPU_KANDUNG', 'sebelum', { nama: 'Umar' }]);
+  const kartu = diKartu(lengkapi(kasus), 'PEWARIS');
+  expect(kartu[kartu.indexOf('jauh:PEWARIS') + 1]).toBe(`anak:${sepupu}`);
+  const anak = isi(kasus, sepupu!, 'ANAK_LK');
+  expect(bagian(anak.kasus)).toEqual({ [anak.id]: '1/1' });
+});

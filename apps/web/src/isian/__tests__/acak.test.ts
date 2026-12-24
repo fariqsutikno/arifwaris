@@ -11,7 +11,7 @@ import { kasusBaru, type Kasus } from '../../kasus';
 import { daftarAlmarhum } from '../../keadaanDasar';
 import { daftarKartu, type Pertanyaan } from '../pertanyaan';
 import { gabungKejadian } from '../waktuWafat';
-import { bagian, isi, lengkapi, pecahan, semua } from './keluargaUji';
+import { bagian, isi, lengkapi, pecahan, semua, susun } from './keluargaUji';
 
 const JUMLAH = Number(process.env['ACAK'] ?? 6);
 const MODE = ['dasar', 'bersamaan', 'penyebab', 'agama'] as const;
@@ -108,22 +108,36 @@ function leluhurTinggi(kasus: Kasus, dengan: Kasus, id: IdOrang): boolean {
   return daftarAlmarhum(kasus).some(milik => induk(milik).flatMap(induk).flatMap(induk).includes(id));
 }
 
+/** Selain seorang: dua orang sejenis, dan saudara laki-laki dengan perempuan sejalur (dua saudara baru mengurangi ibu). */
+function pasangan(kunci: KunciAhliWaris): KunciAhliWaris[][] {
+  const lawan = kunci.startsWith('SAUDARA_') ? [kunci.replace('SAUDARA_', 'SAUDARI_') as KunciAhliWaris] : [];
+  return [[kunci], ...[kunci, ...lawan].map(kedua => [kunci, kedua])];
+}
+
 /**
- * Posisi yang tidak disebut pertanyaan mana pun, beserta keluarga sesudah orangnya ditambahkan. Ditunda: kakek/nenek di atas
- * satu tingkat, khuntsa, saudara kakek, anak dari "belum tahu" (semuanya tidak dibangkitkan di sini).
+ * Posisi yang tidak disebut pertanyaan mana pun, beserta keluarga sesudah orangnya (satu atau dua) ditambahkan. Ditunda:
+ * kakek/nenek di atas satu tingkat, khuntsa, saudara kakek, anak dari "belum tahu" (semuanya tidak dibangkitkan di sini).
  */
 function takDitanya(kasus: Kasus, daftar: Pertanyaan[]): Array<{ posisi: string; tambah: Kasus }> {
   const orang = Object.values(kasus.graf.orang).filter(o => !o.penghubung);
   const posisi = [
-    ...orang.flatMap(o => (['ANAK_LK', 'ANAK_PR'] as const).map((kunci): [IdOrang, KunciAhliWaris] => [o.id, kunci])),
+    ...orang.flatMap(o => (['ANAK_LK', 'ANAK_PR'] as const).map((kunci): [IdOrang, KunciAhliWaris[]] => [o.id, [kunci]])),
     // Cucu dicapai lewat anak tiap orang; keponakan dan sepupu lewat pertanyaan kerabat jauh atau anak.
     ...daftarAlmarhum(kasus).flatMap(milik => DAFTAR_JENIS_CHECKLIST
       .filter(jenis => !/^(ANAK|CUCU)_/.test(jenis.kunci) && jenis.kelompok !== 'pasangan')
-      .map((jenis): [IdOrang, KunciAhliWaris] => [milik, jenis.kunci])),
+      .flatMap(jenis => pasangan(jenis.kunci).map((kunci): [IdOrang, KunciAhliWaris[]] => [milik, kunci]))),
   ];
-  return posisi.flatMap(([milik, kunci]) => {
-    const satu = cobaTambah(kasus, milik, kunci);
-    return satu && !leluhurTinggi(kasus, satu.kasus, satu.id) && !dzawilArhamJalurAtas(kasus, satu.kasus, satu.id) && !bisaDicatat(kasus, daftar, satu.kasus, satu.id) ? [{ posisi: `${kunci} dari ${milik}`, tambah: satu.kasus }] : [];
+  return posisi.flatMap(([milik, daftarKunci]) => {
+    let tambah = kasus;
+    const baru: IdOrang[] = [];
+    for (const kunci of daftarKunci) {
+      const satu = cobaTambah(tambah, milik, kunci);
+      if (!satu) return [];
+      tambah = satu.kasus;
+      baru.push(satu.id);
+    }
+    const bolong = baru.some(id => !leluhurTinggi(kasus, tambah, id) && !dzawilArhamJalurAtas(kasus, tambah, id) && !bisaDicatat(kasus, daftar, tambah, id));
+    return bolong ? [{ posisi: `${daftarKunci.join('+')} dari ${milik}`, tambah }] : [];
   });
 }
 
@@ -139,20 +153,30 @@ function bagianSemua(kasus: Kasus, berkartu: IdOrang[]): string | null {
 const uraian = (kasus: Kasus) => JSON.stringify({ urutan: kasus.urutanWafat, gharqa: kasus.gharqa?.anggota, sebab: kasus.penyebabWafat,
   orang: Object.values(kasus.graf.orang).map(o => [o.id, o.jenisKelamin, o.statusHidup, o.penghubung ? 'ph' : '', o.idAyah ?? '-', o.idIbu ?? '-', o.agama === 'islam' ? '' : o.agama]) });
 
-function bolong(seed: number, mode: Mode): string[] {
-  const kasus = lengkapi(keluargaAcak(seed, mode));
+function bolong(nama: string, awal: Kasus): string[] {
+  const kasus = lengkapi(awal);
   const berkartu = daftarAlmarhum(kasus);
   const lama = bagianSemua(kasus, berkartu);
   if (lama === null) return [];
   return takDitanya(kasus, semua(kasus)).flatMap(({ posisi, tambah }) => {
     const baru = bagianSemua(tambah, berkartu);
-    return baru === null || baru === lama ? [] : [`${mode} seed ${seed}: ${posisi} ${uraian(kasus)}\n  ${lama}\n  ${baru}`];
+    return baru === null || baru === lama ? [] : [`${nama}: ${posisi} ${uraian(kasus)}\n  ${lama}\n  ${baru}`];
   });
 }
 
+/** Keluarga yang terlalu jarang muncul dari acak: saudara hanya mengurangi ibu, atau hanya sebagian jalurnya yang mendapat. */
+const TERARAH: Array<[nama: string, keluarga: () => Kasus]> = [
+  ['ayah dan ibu hidup tanpa anak', () => susun(kasusBaru('L'), ['PEWARIS', 'AYAH'], ['PEWARIS', 'IBU']).kasus],
+  ['suami, ibu, kakek; ayah wafat', () => susun(kasusBaru('P'), ['PEWARIS', 'SUAMI'], ['PEWARIS', 'IBU'], ['PEWARIS', 'AYAH', 'sebelum'], ['PEWARIS', 'KAKEK']).kasus],
+];
+
+test.each(TERARAH)('kerabat yang tidak ditanya tidak mengubah hasil: %s', (nama, keluarga) => {
+  expect(bolong(nama, keluarga()).slice(0, 5)).toEqual([]);
+});
+
 test.each(MODE)('kerabat yang tidak ditanya tidak mengubah hasil (%s)', mode => {
   const temuan: string[] = [];
-  for (let seed = 1; seed <= JUMLAH; seed++) temuan.push(...bolong(seed, mode).slice(0, 1));
+  for (let seed = 1; seed <= JUMLAH; seed++) temuan.push(...bolong(`${mode} seed ${seed}`, keluargaAcak(seed, mode)).slice(0, 1));
   if (temuan.length) console.log(temuan.map(satu => satu.split(' {')[0]).join('\n'));
   expect({ jumlah: temuan.length, contoh: temuan.slice(0, 5) }).toEqual({ jumlah: 0, contoh: [] });
   expect(daftarKartu(keluargaAcak(1, mode)).length).toBeGreaterThan(0);

@@ -37,13 +37,21 @@ export function waktuTerpilih(kasus: Kasus, id: IdOrang): Waktu | null {
   return keadaan === 'wafatSebelum' ? 'sebelum' : keadaan === 'wafatSesudah' ? 'sesudah' : null;
 }
 
-/** Kenapa satu pilihan waktu wafat belum bisa dipakai; null = bisa. Harta kelompok almarhum pertama dibagi dengan satu keadaan [R13-10]. */
+/** Kenapa satu pilihan waktu wafat belum bisa dipakai; null = bisa. Satu kelompok dibagi dengan satu keadaan [R13-10]. */
 export function alasanWaktu(kasus: Kasus, id: IdOrang, milik: IdOrang, waktu: Waktu): string | null {
-  const { gharqa, graf: { idPewaris } } = kasus;
-  if (!gharqa || milik !== idPewaris || waktu === 'sebelum' || waktu === 'sesudah' || waktu === waktuBersama(gharqa.keadaan)) return null;
-  const lain = gharqa.anggota.filter(satu => satu !== id && satu !== idPewaris);
-  if (!lain.length) return null;
-  return t('hitung.isian.waktu_harus_sama', { orang: gabung(lain.map(satu => sebutan(kasus, satu))), pilihan: labelBersama(waktuBersama(gharqa.keadaan)) });
+  if (waktu === 'sebelum' || waktu === 'sesudah') return null;
+  const penghalang = kelompokPenghalang(kasus, milik, id, waktu);
+  if (!penghalang) return null;
+  const lain = penghalang.anggota.filter(satu => satu !== id && satu !== milik);
+  return t('hitung.isian.waktu_harus_sama', { orang: gabung(lain.map(satu => sebutan(kasus, satu))), pilihan: labelBersama(waktuBersama(penghalang.keadaan)) });
+}
+
+/** Kelompok berkeadaan lain yang anggota lainnya akan ikut berubah bila `a` atau `b` digabung dengan `keadaan`. */
+function kelompokPenghalang(kasus: Kasus, a: IdOrang, b: IdOrang, keadaan: 'serentak' | 'tidakDiketahui') {
+  return [kasus.gharqa, ...kasus.urutanWafat].find(
+    (kelompok): kelompok is Exclude<KejadianWafat, IdOrang> => typeof kelompok === 'object'
+      && kelompok.anggota.some(id => id === a || id === b) && kelompok.anggota.some(id => id !== a && id !== b)
+      && waktuBersama(kelompok.keadaan) !== keadaan);
 }
 
 /** `b` wafat bersamaan `a` (atau urutannya tidak diketahui): kedua kejadiannya menjadi satu. */
@@ -51,10 +59,7 @@ export function gabungKejadian(kasus: Kasus, a: IdOrang, b: IdOrang, keadaan: 's
   const { idPewaris } = kasus.graf;
   const anggota = [...new Set([...sekejadian(kasus, a), ...sekejadian(kasus, b)])];
   // Menambah orang ke kelompok tidak boleh mengubah keadaan yang sudah dipilih untuk anggota lain.
-  const menimpa = [kasus.gharqa, ...kasus.urutanWafat].some(kelompok => typeof kelompok === 'object'
-    && kelompok.anggota.some(id => id === a || id === b) && kelompok.anggota.some(id => id !== a && id !== b)
-    && waktuBersama(kelompok.keadaan) !== keadaan);
-  if (menimpa) return kasus;
+  if (kelompokPenghalang(kasus, a, b, keadaan)) return kasus;
   return anggota.includes(idPewaris) || anggota.some(id => kasus.gharqa?.anggota.includes(id))
     ? gabungAlmarhumPertama(kasus, [...new Set([idPewaris, ...(kasus.gharqa?.anggota ?? []), ...anggota])], keadaan)
     : gabungDiRantai(kasus, anggota, keadaan);
