@@ -45,7 +45,8 @@ export function tampilkan(kasus: Kasus, id: IdOrang, peran = sebutPeran(kasus, i
   const jenis = kasus.belumDiisi?.includes(id) ? 'belumDiisi' as const : keadaanOrang(kasus, id);
   return { judul: nama?.trim() ? nama : judul, asal: nama?.trim() ? peran : asal, jenis, keadaan: KEADAAN_RINGKAS[jenis], kelamin: jenisKelamin };
 }
-const sebutPeran = (kasus: Kasus, id: IdOrang) =>
+/** Hubungannya saja, walau ia bernama. */
+export const sebutPeran = (kasus: Kasus, id: IdOrang) =>
   kapital(sebutan(kasus.graf.orang[id]!.nama ? { ...kasus, graf: ubahNama(kasus.graf, id, '') } : kasus, id));
 
 const MASIH_HIDUP = t('hitung.penutup.status_hidup');
