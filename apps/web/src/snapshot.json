@@ -39076,6 +39076,41 @@
    "id": "Bukan ahli waris ",
    "ar": null,
    "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.isian.hasil.urutan_terlupa",
+   "halaman": "hitung",
+   "id": "Urutan wafatnya pernah diketahui lalu terlupa, jadi pembagiannya ditahan dulu",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.isian.hasil.saling_mewarisi",
+   "halaman": "hitung",
+   "id": "Menurut madzhab Hanbali mereka saling mewarisi; rinciannya belum bisa ditampilkan di sini",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.isian.hasil.belum_didukung",
+   "halaman": "hitung",
+   "id": "Keadaan keluarga seperti ini belum bisa dihitung di aplikasi ini",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.isian.hasil.baitul_mal",
+   "halaman": "hitung",
+   "id": "Tidak ada ahli waris yang menerima, harta ke baitul mal",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.isian.hasil.belum_dikandung",
+   "halaman": "hitung",
+   "id": "Belum dikandung saat {almarhum} wafat",
+   "ar": null,
+   "versiTerbit": 873
   }
  ]
 }

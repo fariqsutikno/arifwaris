@@ -76,7 +76,8 @@ function barisKeadaan(kasus: Kasus, id: IdOrang, mayit: IdOrang | undefined): Ba
   // Sekelompok di tengah rantai: yang wafat bersamaan dengan `mayit`, bukan "sesudah" almarhum pertama.
   const tampil = keadaanOrang(kasus, id);
   if (tampil === 'wafatSesudah' && kelompokBersama(kasus, mayit, id)) return [isiKeadaan(mayit, 'bersamaan')];
-  return [isiKeadaan(idPewaris, tampil)];
+  // Pertanyaannya "sebelum atau sesudah {pemilik kartu}", jadi jawabannya disebut terhadap orang yang sama.
+  return [isiKeadaan(tampil === 'wafatSebelum' ? mayit : idPewaris, tampil)];
 }
 
 /** Kunci ANAK_LK/ANAK_PR tidak melihat orang tua satunya, jadi bagian mereka dari harta pewaris sama. */

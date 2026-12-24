@@ -1,11 +1,15 @@
 // Bagian tiap orang per harta. Menerima Kasus + orang; menyerahkan, untuk tiap almarhum, dapat atau tidak beserta alasannya.
 // Angka dan alasan dibaca dari engine (saham, statusOrang), tidak ditebak di sini.
 
-import { hitungDzawilArham, orangDalamKejadian, type IdOrang, type StatusOrang } from '@waris/engine';
+import {
+  ATURAN, hitungDzawilArham, metodeGharqa, orangDalamKejadian, terapkanMawani, turunkanPeran,
+  type IdOrang, type InputEngine, type KejadianWafat, type StatusOrang,
+} from '@waris/engine';
 import { adaBelumPasti, keInputEngine } from '@waris/latihan';
 import type { Kasus } from '../kasus';
 import { daftarAlmarhum, keadaanOrang, sekali } from '../keadaanDasar';
 import { t } from '../terjemah';
+import { sudahWafatSaat } from './kerabat';
 import { daftarKartu } from './pertanyaan';
 import { sebutan, tandaiAkhir, type Teks } from './sebutan';
 import { saatWafat } from './siapaDitanya';
@@ -13,37 +17,72 @@ import { kelompokBersama } from './waktuWafat';
 
 export interface HasilHarta { harta: string; status: 'ya' | 'tidak' | 'belum'; teks: string; sebab: Teks }
 
-interface Pembagian { penerima: Set<IdOrang>; statusOrang: Record<IdOrang, StatusOrang> }
+type Penghalang = 'belumPasti' | 'belumDidukung' | 'urutanTerlupa' | 'salingMewarisi';
+/** `tanpaAhliWaris` = harta ke baitul mal; `statusOrang` tetap memuat penghalang tiap orang. */
+type Pembagian = { penerima: Set<IdOrang>; statusOrang: Record<IdOrang, StatusOrang>; tanpaAhliWaris?: true } | { penghalang: Penghalang };
+
+/** Penolakan engine yang artinya tidak ada yang menerima: [R02-1], dan dzawil arham saat baitul mal tegak [R14-5] [K14-1]. */
+const REFS_KE_BAITUL_MAL = ['R02-1', 'R14-5', 'K14-1'];
 
 /** Selama kartunya belum lengkap, yang belum mendapat bagian bisa saja nanti mendapat. */
 export const kartuLengkap = (kasus: Kasus, mayit: IdOrang): boolean =>
   !!daftarKartu(kasus).find(kartu => kartu.milik === mayit)?.daftar.every(p => p.kurang === null);
 
 /** Yang menerima harta `mayit`; null = belum bisa dihitung. */
-export const penerimaHarta = (kasus: Kasus, mayit: IdOrang): Set<IdOrang> | null => bagiHarta(kasus, mayit)?.penerima ?? null;
+export function penerimaHarta(kasus: Kasus, mayit: IdOrang): Set<IdOrang> | null {
+  const pembagian = bagiHarta(kasus, mayit);
+  return 'penghalang' in pembagian ? null : pembagian.penerima;
+}
 
 /** Pembagian harta `mayit` saja, termasuk untuk yang wafat belakangan. Disimpan per kasus: dipakai semua orang. */
-const bagiHarta = sekali((kasus: Kasus, mayit): Pembagian | null => {
-  if (kasus.belumDiisi?.length) return null;
-  try {
-    // [R12-6] yang wafat bersamaan dengan `mayit` sudah tidak ada saat hartanya dibagi.
-    const saatItu = tanpaYangBelumDikandung(saatWafat(kasus, mayit), kasus, mayit);
-    // Engine satu harta menganggap yang belum pasti bukan ahli waris, jadi jawabannya tidak boleh dipakai [R13-6].
-    if (adaBelumPasti(saatItu) || Object.values(saatItu.graf.orang).some(o => !o.penghubung && o.statusHidup === 'tidakDiketahui')) return null;
-    const hasil = hitungDzawilArham(keInputEngine(saatItu));
-    if (hasil.status !== 'OK') return null;
-    const penerima = hasil.tabel.baris.flatMap(baris => Object.entries(baris.perOrang)).filter(([, o]) => o.saham > 0n).map(([id]) => id);
-    return { penerima: new Set(penerima), statusOrang: hasil.statusOrang };
-  } catch {
-    return null;
+const bagiHarta = sekali((kasus: Kasus, mayit): Pembagian => {
+  const gharqa = penghalangGharqa(kasus, mayit);
+  if (gharqa) return { penghalang: gharqa };
+  if (kasus.belumDiisi?.length) return { penghalang: 'belumPasti' };
+  // [R12-6] yang wafat bersamaan dengan `mayit` sudah tidak ada saat hartanya dibagi.
+  const saatItu = tanpaYangBelumDikandung(saatWafat(kasus, mayit), kasus, mayit);
+  // Engine satu harta menganggap yang belum pasti bukan ahli waris, jadi jawabannya tidak boleh dipakai [R13-6].
+  if (adaBelumPasti(saatItu) || Object.values(saatItu.graf.orang).some(o => !o.penghubung && o.statusHidup === 'tidakDiketahui')) return { penghalang: 'belumPasti' };
+  const input = keInputEngine(saatItu);
+  const hasil = hitungDzawilArham(input);
+  if (hasil.status === 'PERLU_INPUT') return { penghalang: 'belumPasti' };
+  if (hasil.status === 'TIDAK_DIDUKUNG') {
+    return REFS_KE_BAITUL_MAL.includes(hasil.refs[0]!) ? keBaitulMal(input) : { penghalang: 'belumDidukung' };
   }
+  const penerima = hasil.tabel.baris.flatMap(baris => Object.entries(baris.perOrang)).filter(([, o]) => o.saham > 0n).map(([id]) => id);
+  return { penerima: new Set(penerima), statusOrang: hasil.statusOrang };
 });
 
-/** Sama dengan engine munasakhat: yang dikandung sesudah seorang almarhum wafat tidak ada saat hartanya dan harta sebelumnya dibagi. */
+function keBaitulMal({ graf, konfigurasi, ruleset, penyebabWafat }: InputEngine): Pembagian {
+  const { daftarPeran } = turunkanPeran(graf, konfigurasi, ATURAN[ruleset]);
+  return { penerima: new Set(), statusOrang: terapkanMawani(graf, daftarPeran, ruleset, penyebabWafat).statusOrang, tanpaAhliWaris: true };
+}
+
+/**
+ * Kelompok yang tidak dibagi terpisah (tilad [R13-19], atau ditahan per urutan [R13-10]) mengubah harta anggotanya,
+ * jadi tidak boleh dihitung satu per satu. Yang ditolak engine seluruhnya menahan semua harta.
+ */
+function penghalangGharqa(kasus: Kasus, mayit: IdOrang): Penghalang | null {
+  if (!kasus.gharqa && !kasus.urutanWafat.some(satu => typeof satu === 'object')) return null;
+  const { ruleset } = keInputEngine(kasus);
+  const metode = (kelompok: Exclude<KejadianWafat, IdOrang>) => metodeGharqa(ruleset, kelompok.keadaan).metode;
+  const { gharqa } = kasus;
+  const pertama = gharqa && metode(gharqa);
+  const rantai = kasus.urutanWafat.filter(satu => typeof satu === 'object');
+  // Sama dengan penolakan hitungGharqa dan hitungMunasakhat.
+  if (rantai.some(satu => metode(satu) === 'skenario') || (pertama === 'tilad' && kasus.urutanWafat.length)
+    || (gharqa && Object.keys(kasus.dikandungSetelahWafat ?? {}).length)) return 'belumDidukung';
+  const kelompok = [...(gharqa ? [gharqa] : []), ...rantai].find(satu => satu.anggota.includes(mayit) && metode(satu) !== 'terpisah');
+  if (!kelompok) return null;
+  return metode(kelompok) === 'skenario' ? 'urutanTerlupa' : 'salingMewarisi';
+}
+
+/** [R13-1] Yang baru dikandung sesudah seorang almarhum wafat tidak ada saat hartanya dan harta sebelumnya dibagi. */
+const belumDikandung = (kasus: Kasus, mayit: IdOrang): IdOrang[] =>
+  Object.entries(kasus.dikandungSetelahWafat ?? {}).filter(([, acuan]) => sudahWafatSaat(kasus, acuan).has(mayit)).map(([id]) => id);
+
 function tanpaYangBelumDikandung(saatItu: Kasus, kasus: Kasus, mayit: IdOrang): Kasus {
-  const urutan = daftarAlmarhum(kasus);
-  const belum = new Set(Object.entries(kasus.dikandungSetelahWafat ?? {})
-    .filter(([, acuan]) => urutan.indexOf(mayit) <= Math.max(urutan.indexOf(acuan), 0)).map(([id]) => id));
+  const belum = new Set(belumDikandung(kasus, mayit));
   if (!belum.size) return saatItu;
   const orang = Object.fromEntries(Object.entries(saatItu.graf.orang).filter(([id]) => !belum.has(id)));
   return { ...saatItu, graf: { ...saatItu.graf, orang } };
@@ -53,18 +92,16 @@ function tanpaYangBelumDikandung(saatItu: Kasus, kasus: Kasus, mayit: IdOrang): 
 export function hasilTiapHarta(kasus: Kasus, id: IdOrang): HasilHarta[] {
   const orang = kasus.graf.orang[id];
   if (!orang || id === kasus.graf.idPewaris || orang.penghubung || kasus.belumDiisi?.includes(id)) return [];
-  const keadaan = keadaanOrang(kasus, id);
-  if (keadaan === 'wafatSebelum' || keadaan === 'bersamaan') return [tidakDariSemua(kasus, keadaan === 'bersamaan')];
+  if (keadaanOrang(kasus, id) === 'wafatSebelum') return [tidakDariSemua(kasus)];
   return hartaYangMungkin(kasus, id).map(mayit => hasilSatuHarta(kasus, mayit, id));
 }
 
 const namaHarta = (kasus: Kasus, mayit: IdOrang) => t('hitung.isian.hasil.harta', { almarhum: sebutan(kasus, mayit) });
-const tidakBersamaan = () => [t('hitung.isian.hasil.bersamaan')];
 
 /** Sebab "wafat lebih dulu" sudah tertulis di baris Keadaan, dan berlaku untuk semua harta. */
-const tidakDariSemua = (kasus: Kasus, bersamaan: boolean): HasilHarta => ({
+const tidakDariSemua = (kasus: Kasus): HasilHarta => ({
   harta: kasus.urutanWafat.length ? t('hitung.isian.hasil.semua_harta') : namaHarta(kasus, kasus.graf.idPewaris),
-  status: 'tidak', teks: t('hitung.tidak_mendapat_bagian'), sebab: bersamaan ? tidakBersamaan() : [],
+  status: 'tidak', teks: t('hitung.tidak_mendapat_bagian'), sebab: [],
 });
 
 /** Yang wafat belakangan hanya bisa mewarisi harta almarhum sampai kejadian wafatnya sendiri. */
@@ -76,25 +113,39 @@ function hartaYangMungkin(kasus: Kasus, id: IdOrang): IdOrang[] {
 
 function hasilSatuHarta(kasus: Kasus, mayit: IdOrang, id: IdOrang): HasilHarta {
   const harta = namaHarta(kasus, mayit);
-  // [R12-6]
-  if (kelompokBersama(kasus, mayit, id)) return { harta, status: 'tidak', teks: t('hitung.tidak_mendapat_bagian'), sebab: tidakBersamaan() };
+  const tidak = (sebab: Teks, teks = t('hitung.tidak_mendapat_bagian')): HasilHarta => ({ harta, status: 'tidak', teks, sebab });
   const pembagian = bagiHarta(kasus, mayit);
-  if (!pembagian) return belumTerhitung(kasus, mayit, harta);
+  const gharqa = 'penghalang' in pembagian && penghalangGharqa(kasus, mayit);
+  if (gharqa) return belumBisa(harta, gharqa);
+  // [R12-6]
+  if (kelompokBersama(kasus, mayit, id)) return tidak([t('hitung.isian.hasil.bersamaan')]);
+  // Anggota kelompok almarhum pertama, terhadap harta yang wafat belakangan.
+  if (keadaanOrang(kasus, id) === 'bersamaan') return tidak(kalimatTentang(kasus, t('hitung.isian.jelas.wafat_sebelum', { almarhum: sebutan(kasus, mayit) }), mayit));
+  if (belumDikandung(kasus, mayit).includes(id)) return tidak(kalimatTentang(kasus, t('hitung.isian.hasil.belum_dikandung', { almarhum: sebutan(kasus, mayit) }), mayit));
+  if ('penghalang' in pembagian) return belumTerhitung(kasus, mayit, harta, pembagian.penghalang);
   const dapat = pembagian.penerima.has(id);
   const lengkap = kartuLengkap(kasus, mayit);
-  const teks = dapat ? (lengkap ? t('hitung.isian.hasil.mendapat') : t('hitung.isian.hasil.sementara_mendapat'))
-    : (lengkap ? t('hitung.tidak_mendapat_bagian') : t('hitung.isian.hasil.sementara_tidak'));
-  if (!dapat) return { harta, status: 'tidak', teks, sebab: sebabTidakDapat(kasus, mayit, pembagian.statusOrang[id]) };
-  return { harta, status: 'ya', teks, sebab: daftarAlmarhum(kasus).includes(id) ? [t('hitung.isian.hasil.diteruskan')] : [] };
+  if (!dapat) return tidak(sebabTidakDapat(kasus, mayit, pembagian, id), lengkap ? t('hitung.tidak_mendapat_bagian') : t('hitung.isian.hasil.sementara_tidak'));
+  return { harta, status: 'ya', teks: lengkap ? t('hitung.isian.hasil.mendapat') : t('hitung.isian.hasil.sementara_mendapat'),
+    sebab: daftarAlmarhum(kasus).includes(id) ? [t('hitung.isian.hasil.diteruskan')] : [] };
 }
 
+const kalimatTentang = (kasus: Kasus, kalimat: string, mayit: IdOrang): Teks => tandaiAkhir(kasus, kalimat, [mayit]);
+
+const SEBAB_BELUM: Record<Penghalang, () => string> = {
+  belumPasti: () => t('hitung.isian.hasil.belum_pasti'), belumDidukung: () => t('hitung.isian.hasil.belum_didukung'),
+  urutanTerlupa: () => t('hitung.isian.hasil.urutan_terlupa'), salingMewarisi: () => t('hitung.isian.hasil.saling_mewarisi'),
+};
+const belumBisa = (harta: string, penghalang: Penghalang): HasilHarta =>
+  ({ harta, status: 'belum', teks: t('hitung.isian.hasil.belum_bisa'), sebab: [SEBAB_BELUM[penghalang]()] });
+
 /** Yang belum terjawab di keluarga `mayit`; kalau di sana sudah lengkap, di seluruh kasus. */
-function belumTerhitung(kasus: Kasus, mayit: IdOrang, harta: string): HasilHarta {
+function belumTerhitung(kasus: Kasus, mayit: IdOrang, harta: string, penghalang: Penghalang): HasilHarta {
   const belum = daftarKartu(kasus).flatMap(kartu => kartu.daftar.filter(p => p.kurang !== null).map(() => kartu.milik));
   const jumlah = belum.filter(milik => milik === mayit).length || belum.length;
   return jumlah
     ? { harta, status: 'belum', teks: t('hitung.isian.hasil.dihitung_nanti'), sebab: [t('hitung.isian.hasil.tinggal', { jumlah })] }
-    : { harta, status: 'belum', teks: t('hitung.isian.hasil.belum_bisa'), sebab: [t('hitung.isian.hasil.belum_pasti')] };
+    : belumBisa(harta, penghalang);
 }
 
 const SEBAB_MANI: Partial<Record<string, (almarhum: string) => string>> = {
@@ -102,14 +153,15 @@ const SEBAB_MANI: Partial<Record<string, (almarhum: string) => string>> = {
   qatl: almarhum => t('hitung.isian.hasil.penyebab', { almarhum }),
 };
 
-function sebabTidakDapat(kasus: Kasus, mayit: IdOrang, status: StatusOrang | undefined): Teks {
+function sebabTidakDapat(kasus: Kasus, mayit: IdOrang, { statusOrang, tanpaAhliWaris }: Extract<Pembagian, { penerima: unknown }>, id: IdOrang): Teks {
+  const status = statusOrang[id];
   switch (status?.jenis) {
     case 'mahjub': return [t('hitung.isian.hasil.terhalang'), ...status.oleh.flatMap((orang, nomor) => (nomor ? [', ', { orang }] : [{ orang }]))];
     case 'mamnu': {
       const kalimat = SEBAB_MANI[status.mani]?.(sebutan(kasus, mayit));
-      return kalimat ? tandaiAkhir(kasus, kalimat, [mayit]) : [];
+      return kalimat ? kalimatTentang(kasus, kalimat, mayit) : [];
     }
     case 'ahliWaris': return [t('hitung.isian.hasil.habis')];
-    default: return [t('hitung.isian.hasil.bukan'), { orang: mayit }];
+    default: return tanpaAhliWaris ? [t('hitung.isian.hasil.baitul_mal')] : [t('hitung.isian.hasil.bukan'), { orang: mayit }];
   }
 }

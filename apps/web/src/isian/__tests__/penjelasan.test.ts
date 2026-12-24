@@ -105,7 +105,11 @@ describe('harta tiap almarhum', () => {
     const pertama = lengkapi(gabungKejadian(dasar.kasus, 'PEWARIS', ali, 'serentak'));
     expect(penerimaHarta(pertama, 'PEWARIS')!.has(ali)).toBe(false);
     expect(penerimaHarta(pertama, ali)!.has('PEWARIS')).toBe(false);
-    expect(sebabPolos(pertama, ali)).toEqual([['Semua harta', 'tidak', 'Tidak mendapat bagian', 'Yang wafat bersamaan tidak saling mewarisi']]);
+    // M2: terhadap almarhum yang wafat belakangan, sebabnya "wafat lebih dulu", bukan "bersamaan".
+    expect(sebabPolos(pertama, ali)).toEqual([
+      ['Harta Ahmad', 'tidak', 'Tidak mendapat bagian', 'Yang wafat bersamaan tidak saling mewarisi'],
+      ['Harta Badu', 'tidak', 'Tidak mendapat bagian', 'Wafat lebih dulu dari Badu'],
+    ]);
   });
 
   test('belum terjawab: tidak menebak bagian, menyebut sisa pertanyaan', () => {
@@ -137,4 +141,82 @@ describe('harta tiap almarhum', () => {
     const kasus: Kasus = { ...lengkapi(dasar.kasus), dikandungSetelahWafat: { [putra]: 'PEWARIS' } };
     expect([...penerimaHarta(kasus, 'PEWARIS')!]).toEqual([putri]);
   });
+});
+
+describe('gharqa yang tidak dibagi terpisah: tidak ditebak', () => {
+  const keluarga = () => {
+    const dasar = susun(jawab(ahmad(), ['pasangan:PEWARIS', 'tidak']),
+      ['PEWARIS', 'ANAK_LK', 'sesudah', { nama: 'Hasan' }], ['PEWARIS', 'ANAK_PR', 'hidup', { nama: 'Siti' }]);
+    const [hasan, siti] = dasar.id as [IdOrang, IdOrang];
+    const wati = isi(dasar.kasus, hasan, 'ISTRI', 'hidup', { nama: 'Wati' });
+    return { kasus: lengkapi(gabungKejadian(wati.kasus, 'PEWARIS', hasan, 'tidakDiketahui')), hasan, siti, wati: wati.id };
+  };
+
+  test('[HNB] saling mewarisi dari tilad [R13-19]', () => {
+    const { kasus: dasar, hasan, siti, wati } = keluarga();
+    const kasus: Kasus = { ...dasar, madzhab: 'hanbali' };
+    const belum = [['Harta Ahmad', 'belum', 'Belum bisa dihitung',
+      'Menurut madzhab Hanbali mereka saling mewarisi; rinciannya belum bisa ditampilkan di sini']];
+    expect(penerimaHarta(kasus, 'PEWARIS')).toBeNull();
+    for (const id of [wati, siti, hasan]) expect(sebabPolos(kasus, id)).toEqual(belum);
+  });
+
+  test('[SYF] urutan terlupakan ditahan [R13-10]', () => {
+    const { kasus: dasar, hasan, siti } = keluarga();
+    const kasus: Kasus = { ...dasar, gharqa: { ...dasar.gharqa!, keadaan: 'terlupakan' } };
+    const belum = [['Harta Ahmad', 'belum', 'Belum bisa dihitung', 'Urutan wafatnya pernah diketahui lalu terlupa, jadi pembagiannya ditahan dulu']];
+    expect(penerimaHarta(kasus, 'PEWARIS')).toBeNull();
+    for (const id of [siti, hasan]) expect(sebabPolos(kasus, id)).toEqual(belum);
+  });
+
+  test('terlupakan di tengah rantai belum didukung engine, untuk semua harta', () => {
+    const dasar = susun(jawab(ahmad(), ['pasangan:PEWARIS', 'tidak']),
+      ['PEWARIS', 'ANAK_LK', 'sesudah', { nama: 'Ali' }], ['PEWARIS', 'ANAK_LK', 'sesudah', { nama: 'Badu' }], ['PEWARIS', 'ANAK_PR', 'hidup', { nama: 'Siti' }]);
+    const [ali, badu, siti] = dasar.id as [IdOrang, IdOrang, IdOrang];
+    const serentak = lengkapi(gabungKejadian(dasar.kasus, ali, badu, 'serentak'));
+    const kasus: Kasus = { ...serentak, urutanWafat: [{ anggota: [ali, badu], keadaan: 'terlupakan' }] };
+    expect(sebabPolos(kasus, siti).map(([, status, , sebab]) => [status, sebab])).toEqual(
+      Array(3).fill(['belum', 'Keadaan keluarga seperti ini belum bisa dihitung di aplikasi ini']));
+  });
+});
+
+describe('engine menolak: tidak disebut "belum pasti"', () => {
+  const anakTunggal = (ubah: (kasus: Kasus, anak: IdOrang) => Kasus) => {
+    const dasar = susun(jawab(ahmad(), ['pasangan:PEWARIS', 'tidak']), ['PEWARIS', 'ANAK_LK', 'hidup', { nama: 'Budi' }]);
+    return { kasus: lengkapi(ubah(lengkapi(dasar.kasus), dasar.id[0]!)), anak: dasar.id[0]! };
+  };
+
+  test.each([
+    ['Berbeda agama dengan Ahmad', (kasus: Kasus, anak: IdOrang): Kasus =>
+      ({ ...kasus, graf: { ...kasus.graf, orang: { ...kasus.graf.orang, [anak]: { ...kasus.graf.orang[anak]!, agama: 'nonIslam' } } } })],
+    ['Menjadi penyebab wafatnya Ahmad', (kasus: Kasus, anak: IdOrang): Kasus => ({ ...kasus, penyebabWafat: { PEWARIS: [anak] } })],
+  ])('tidak ada ahli waris, penghalangnya tetap disebut: %s', (sebab, ubah) => {
+    const { kasus, anak } = anakTunggal(ubah);
+    expect(penerimaHarta(kasus, 'PEWARIS')).toEqual(new Set());
+    expect(sebabPolos(kasus, anak)).toEqual([['Harta Ahmad', 'tidak', 'Tidak mendapat bagian', sebab]]);
+  });
+
+  test('madzhab yang metodenya belum ada', () => {
+    const dasar = susun(jawab(ahmad(), ['pasangan:PEWARIS', 'tidak']), ['PEWARIS', 'ANAK_PR', 'sebelum']);
+    const cucu = isi(dasar.kasus, dasar.id[0]!, 'ANAK_PR');
+    const kasus: Kasus = { ...lengkapi(cucu.kasus), madzhab: 'hanafi' };
+    expect(sebabPolos(kasus, cucu.id)).toEqual([['Harta Ahmad', 'belum', 'Belum bisa dihitung',
+      'Keadaan keluarga seperti ini belum bisa dihitung di aplikasi ini']]);
+  });
+});
+
+test('wafat lebih dulu disebut terhadap pemilik kartunya, bukan almarhum pertama', () => {
+  const dasar = susun(ahmad(), ['PEWARIS', 'ANAK_LK', 'sesudah', { nama: 'Ali' }]);
+  const rina = isi(dasar.kasus, dasar.id[0]!, 'ISTRI', 'sebelum', { nama: 'Rina' });
+  expect(teksPolos(rina.kasus, jelaskanOrang(rina.kasus, rina.id)!.baris.find(b => b.label === 'Keadaan')!.isi)).toBe('Wafat lebih dulu dari Ali');
+});
+
+test('dikandung: dihitung per kejadian seperti engine, dan sebabnya disebut', () => {
+  const dasar = susun(jawab(ahmad(), ['pasangan:PEWARIS', 'tidak']),
+    ['PEWARIS', 'ANAK_LK', 'sesudah', { nama: 'Ali' }], ['PEWARIS', 'ANAK_LK', 'sesudah', { nama: 'Badu' }], ['PEWARIS', 'ANAK_PR']);
+  const [ali, badu] = dasar.id as [IdOrang, IdOrang];
+  const bayi = isi(lengkapi(gabungKejadian(dasar.kasus, ali, badu, 'serentak')), badu, 'ANAK_LK', 'hidup', { nama: 'Bayi' });
+  const kasus: Kasus = { ...lengkapi(bayi.kasus), dikandungSetelahWafat: { [bayi.id]: ali } };
+  expect(penerimaHarta(kasus, badu)!.has(bayi.id)).toBe(false);
+  expect(sebabPolos(kasus, bayi.id)[0]).toEqual(['Harta Ahmad', 'tidak', 'Tidak mendapat bagian', 'Belum dikandung saat Ahmad wafat']);
 });
