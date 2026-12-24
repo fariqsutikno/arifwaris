@@ -123,7 +123,7 @@ export function jalankanTahapAhliWaris(input: InputEngine): HasilTahapAhliWaris 
   if (kandidat.length === 0) {
     return adaDzawilArham
       ? { status: 'TIDAK_DIDUKUNG', alasan: 'Tidak ada ashabul furudh/ashabah; pewarisan dzawil arham.', refs: ['R14-4'], kode: 'FASE_DZAWIL_ARHAM' }
-      : { status: 'TIDAK_DIDUKUNG', alasan: 'Tidak ada ahli waris; harta ke baitul mal.', refs: ['R02-1'] };
+      : { status: 'TIDAK_DIDUKUNG', alasan: 'Tidak ada ahli waris; harta ke baitul mal.', refs: ['R02-1'], kode: 'TANPA_AHLI_WARIS' };
   }
 
   // 1c. Hajb hirman: yang lebih dekat menghalangi yang lebih jauh.

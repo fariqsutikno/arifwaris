@@ -220,3 +220,34 @@ test('dikandung: dihitung per kejadian seperti engine, dan sebabnya disebut', ()
   expect(penerimaHarta(kasus, badu)!.has(bayi.id)).toBe(false);
   expect(sebabPolos(kasus, bayi.id)[0]).toEqual(['Harta Ahmad', 'tidak', 'Tidak mendapat bagian', 'Belum dikandung saat Ahmad wafat']);
 });
+
+// [R02-1] juga dipakai gerbang madzhab untuk "belum dikaji": jangan dibaca sebagai "harta ke baitul mal".
+test.each(['hanbali', 'hanafi'] as const)('hanya istri, %s: penolakan "belum dikaji" bukan "harta sudah habis"', madzhab => {
+  const { kasus: dasar, id: [istri] } = susun(ahmad(), ['PEWARIS', 'ISTRI', 'hidup', { nama: 'Rina' }]);
+  const kasus: Kasus = { ...lengkapi(dasar), madzhab };
+  expect(sebabPolos(kasus, istri!)).toEqual([['Harta Ahmad', 'belum', 'Belum bisa dihitung',
+    'Keadaan keluarga seperti ini belum bisa dihitung di aplikasi ini']]);
+});
+
+test.each(['sebelum', 'serentak', 'tidakDiketahui'] as const)('lahir sesudah Ali wafat tetapi urutannya %s: tidak melempar, sebabnya disebut', waktu => {
+  const dasar = susun(jawab(ahmad(), ['pasangan:PEWARIS', 'tidak']),
+    ['PEWARIS', 'ANAK_LK', 'sesudah', { nama: 'Ali' }], ['PEWARIS', 'ANAK_PR', 'hidup', { nama: 'Siti' }]);
+  const [ali, siti] = dasar.id as [IdOrang, IdOrang];
+  const bayi = isi(dasar.kasus, ali, 'ANAK_LK', 'sesudah', { nama: 'Bayi' });
+  const lengkap = lengkapi(bayi.kasus);
+  // Bayi wafat lebih dulu dari Ali (atau bersamaan), padahal tercatat baru lahir sesudah Ali wafat.
+  const urutanWafat: Kasus['urutanWafat'] = waktu === 'sebelum' ? [bayi.id, ali] : [{ anggota: [ali, bayi.id], keadaan: waktu }];
+  const kasus: Kasus = { ...lengkap, urutanWafat, dikandungSetelahWafat: { [bayi.id]: ali } };
+  for (const mayit of ['PEWARIS', ali, bayi.id]) expect(penerimaHarta(kasus, mayit)).toBeNull();
+  expect(sebabPolos(kasus, siti)[0]).toEqual(['Harta Ahmad', 'belum', 'Belum bisa dihitung',
+    'Bayi tercatat lahir sesudah Ali wafat, padahal wafatnya tidak sesudah Ali. Periksa urutan wafatnya']);
+});
+
+test.each(['syafii', 'hanbali'] as const)('cucu dari anak perempuan yang menjadi penyebab wafat, %s: sebabnya disebut', madzhab => {
+  const dasar = susun(jawab(ahmad(), ['pasangan:PEWARIS', 'tidak']), ['PEWARIS', 'ANAK_PR', 'sebelum', { nama: 'Putri' }]);
+  const cucu = isi(dasar.kasus, dasar.id[0]!, 'ANAK_PR', 'hidup', { nama: 'Cucu' });
+  const lengkap = lengkapi(cucu.kasus);
+  // Tanpa penerima, kartunya membuka pertanyaan lagi: lengkapi ulang.
+  const kasus = lengkapi({ ...lengkap, madzhab, penyebabWafat: { PEWARIS: [cucu.id] }, jawaban: { ...lengkap.jawaban, 'sebab:PEWARIS': 'ada' } });
+  expect(sebabPolos(kasus, cucu.id)).toEqual([['Harta Ahmad', 'tidak', 'Tidak mendapat bagian', 'Menjadi penyebab wafatnya Ahmad']]);
+});

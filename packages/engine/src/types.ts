@@ -240,7 +240,7 @@ export interface TanzilArham {
 
 export type HasilEngine =
   | { status: 'PERLU_INPUT'; pertanyaan: Pertanyaan[] }
-  | { status: 'TIDAK_DIDUKUNG'; alasan: string; refs: string[]; kode?: 'FASE_DZAWIL_ARHAM' | 'PERLU_TAQDIR' }
+  | { status: 'TIDAK_DIDUKUNG'; alasan: string; refs: string[]; kode?: 'FASE_DZAWIL_ARHAM' | 'TANPA_AHLI_WARIS' | 'PERLU_TAQDIR' }
   | { status: 'OK';
       statusOrang: Record<IdOrang, StatusOrang>;
       tabel: TabelMasalah;

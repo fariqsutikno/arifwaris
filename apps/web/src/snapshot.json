@@ -39111,6 +39111,13 @@
    "id": "Belum dikandung saat {almarhum} wafat",
    "ar": null,
    "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.isian.hasil.lahir_bertentangan",
+   "halaman": "hitung",
+   "id": "{anak} tercatat lahir sesudah {almarhum} wafat, padahal wafatnya tidak sesudah {almarhum}. Periksa urutan wafatnya",
+   "ar": null,
+   "versiTerbit": 873
   }
  ]
 }
