@@ -154,3 +154,18 @@ describe('Munasakhat — dzawil arham di mayit mana pun', () => {
     expect(hasil.sisaKeluar.map(sisa => sisa.tujuan)).toEqual(['baitulMalTeratur']);
   });
 });
+
+// [R13-1] janin mewarisi hanya bila sudah ada di rahim saat muwarrits wafat, juga bila ia sendiri kemudian wafat di rantai.
+describe('Munasakhat — dikandung sesudah seorang mayit wafat lalu ikut wafat', () => {
+  const orang = {
+    D: p('D', 'L', { statusHidup: 'wafat' }), A: p('A', 'L', { statusHidup: 'wafat', idAyah: 'D' }), S: p('S', 'P', { idAyah: 'D' }),
+  };
+  const bayi = p('B', 'L', { statusHidup: 'wafat', idAyah: 'A' });
+  const tanpaBayi = ok({ dasar: input({ idPewaris: 'D', orang, pernikahan: [] }), urutanWafat: ['A'] });
+
+  test('tidak mewarisi mayit itu, dan hasilnya sama dengan tanpa dia', () => {
+    const hasil = ok({ dasar: input({ idPewaris: 'D', orang: { ...orang, B: bayi }, pernikahan: [] }), urutanWafat: ['A', 'B'], dikandungSetelahWafat: { B: 'A' } });
+    expect(hasil.daftarLangkah.map(langkah => langkah.mayit)).toEqual(['D', 'A']);
+    expect(sebagaiPecahan(hasil.saham, hasil.jamiah)).toEqual(sebagaiPecahan(tanpaBayi.saham, tanpaBayi.jamiah));
+  });
+});

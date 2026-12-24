@@ -133,7 +133,10 @@ function beriPengali(rantai: BagianRantai[]) {
 function tentukanKeadaan(input: InputMunasakhat, urutan: IdOrang[], daftarLangkah: Array<{ mayit: IdOrang; hasil: HasilOk }>,
   saham: Saham, jamiah: bigint): 1 | 2 | 3 {
   const semuaWafat = grafPada(input, 0, urutan[0]!);
-  for (const idOrang of urutan) semuaWafat.orang[idOrang] = { ...semuaWafat.orang[idOrang]!, statusHidup: 'wafat' };
+  // Yang belum dikandung saat pewaris asal wafat tidak ada di graf ini [R13-1]: jangan dihidupkan lagi.
+  for (const idOrang of urutan) {
+    if (semuaWafat.orang[idOrang]) semuaWafat.orang[idOrang] = { ...semuaWafat.orang[idOrang], statusHidup: 'wafat' };
+  }
   const langsung = hitungDzawilArham({ ...input.dasar, tirkah: TANPA_TIRKAH, graf: semuaWafat });
   if (langsung.status === 'OK' && perbandinganSama(sahamDari(urutan[0]!, langsung), saham, jamiah)) return 1;
 
@@ -195,12 +198,16 @@ function grafPada(input: InputMunasakhat, urutanKe: number, idPewaris: IdOrang):
   const kejadian = [[graf.idPewaris], ...input.urutanWafat.map(peristiwa => (adalahKelompok(peristiwa) ? peristiwa.anggota : [peristiwa]))];
   const kejadianKe = (idOrang: IdOrang) => kejadian.findIndex(anggota => anggota.includes(idOrang));
   const belumDikandung = new Set(Object.entries(input.dikandungSetelahWafat ?? {})
-    .filter(([, idMayitAcuan]) => urutanKe <= kejadianKe(idMayitAcuan))
+    // Mayit yang sedang dihitung tetap ada di grafnya sendiri.
+    .filter(([idOrang, idMayitAcuan]) => idOrang !== idPewaris && urutanKe <= kejadianKe(idMayitAcuan))
     .map(([idOrang]) => idOrang));
 
   const orang = Object.fromEntries(Object.entries(graf.orang).filter(([id]) => !belumDikandung.has(id)));
   for (const [posisi, anggota] of kejadian.entries()) {
-    for (const idOrang of anggota) orang[idOrang] = { ...graf.orang[idOrang]!, statusHidup: posisi <= urutanKe ? 'wafat' : 'hidup' };
+    // [R13-1] yang belum dikandung tidak masuk lagi hanya karena ia sendiri ada di urutan wafat.
+    for (const idOrang of anggota.filter(id => !belumDikandung.has(id))) {
+      orang[idOrang] = { ...graf.orang[idOrang]!, statusHidup: posisi <= urutanKe ? 'wafat' : 'hidup' };
+    }
   }
   const pernikahan = graf.pernikahan.filter(nikah => !belumDikandung.has(nikah.idSuami) && !belumDikandung.has(nikah.idIstri));
   return { idPewaris, orang, pernikahan };
