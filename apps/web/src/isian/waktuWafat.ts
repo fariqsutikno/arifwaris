@@ -24,15 +24,19 @@ export function kelompokBersama(kasus: Kasus, a: IdOrang, b: IdOrang): { anggota
 }
 
 /** Keadaan `id` sebagaimana dibaca di kartu `milik`: sekelompok dengan `milik` = bersamaan, bukan "sesudah". */
-export const keadaanDi = (kasus: Kasus, milik: IdOrang, id: IdOrang): KeadaanTampil =>
-  (kelompokBersama(kasus, milik, id) ? 'bersamaan' : keadaanOrang(kasus, id));
+export function keadaanDi(kasus: Kasus, milik: IdOrang, id: IdOrang): KeadaanTampil {
+  if (kelompokBersama(kasus, milik, id)) return 'bersamaan';
+  const keadaan = keadaanOrang(kasus, id);
+  // Anggota kelompok almarhum pertama yang tidak sekelompok dengan `milik` wafat lebih dulu daripada `milik`.
+  return keadaan === 'bersamaan' ? 'wafatSebelum' : keadaan;
+}
 
 /** Jawaban "kapan wafatnya" terhadap `milik`, almarhum pemilik kartu tempat `id` ditanyakan; null = belum dijawab atau tidak wafat. */
 export function waktuTerpilih(kasus: Kasus, id: IdOrang, milik: IdOrang): Waktu | null {
   if (kasus.belumDiisi?.includes(id)) return null;
   const bersama = kelompokBersama(kasus, milik, id);
   if (bersama) return waktuBersama(bersama.keadaan);
-  const keadaan = keadaanOrang(kasus, id);
+  const keadaan = keadaanDi(kasus, milik, id);
   return keadaan === 'wafatSebelum' ? 'sebelum' : keadaan === 'wafatSesudah' ? 'sesudah' : null;
 }
 

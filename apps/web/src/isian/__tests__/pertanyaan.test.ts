@@ -403,3 +403,15 @@ test('anak sepupu yang wafat lebih dulu ditanya tepat sesudah kerabat jauh [R06-
   const anak = isi(kasus, sepupu!, 'ANAK_LK');
   expect(bagian(anak.kasus)).toEqual({ [anak.id]: '1/1' });
 });
+
+test('anggota kelompok almarhum pertama dibaca "wafat lebih dulu" di kartu almarhum rantai', () => {
+  const awal = susun(kasusBaru('L'), ['PEWARIS', 'ANAK_LK', 'hidup']);
+  const [anak] = awal.id as [IdOrang];
+  const cucu = isi(awal.kasus, anak, 'ANAK_LK', 'hidup');
+  const bersama = gabungKejadian(gabungKejadian(cucu.kasus, 'PEWARIS', anak, 'serentak'), 'PEWARIS', cucu.id, 'serentak');
+  const diganti = pisahkanKejadian(bersama, 'PEWARIS', anak);
+  expect(daftarAlmarhum(diganti)).toEqual(['PEWARIS', anak]);
+  expect(waktuTerpilih(diganti, cucu.id, anak)).toBe('sebelum');
+  const baris = semua(diganti).filter(p => p.milik === anak).flatMap(p => p.orang.map((id, i) => [id, p.rincian?.[i]?.jenis]));
+  expect(baris).toContainEqual([cucu.id, 'wafatSebelum']);
+});

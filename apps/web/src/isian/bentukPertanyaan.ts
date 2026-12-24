@@ -115,10 +115,12 @@ function ringkasKurang(daftar: Array<{ siapa: string; kurang: KurangOrang | null
 
 // ─── Daftar orang dan orang tetap ─────────────────────────────────────────────
 
-/** Baris orang di kartu `milik`; yang sekelompok dengan `milik` dibaca "bersamaan". */
+/** Baris orang di kartu `milik`; keadaannya dibaca terhadap `milik`, bukan terhadap almarhum pertama. */
 export function barisOrang(kasus: Kasus, milik: IdOrang, id: IdOrang, peran?: string): Tampilan {
   const baris = tampilkan(kasus, id, peran);
-  return kelompokBersama(kasus, milik, id) ? { ...baris, jenis: 'bersamaan', keadaan: KEADAAN_RINGKAS.bersamaan } : baris;
+  if (baris.jenis === 'belumDiisi') return baris;
+  const keadaan = keadaanDi(kasus, milik, id);
+  return { ...baris, jenis: keadaan, keadaan: KEADAAN_RINGKAS[keadaan] };
 }
 
 function sebutKeadaan(kasus: Kasus, milik: IdOrang, id: IdOrang): string {
