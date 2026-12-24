@@ -210,7 +210,7 @@ export type LangkahJejak = { tahap: Tahap; refs: string[] } & (
   // Sumber yang dilebur di dalam tiap dunia luar (13.0b butir 5): setengah-setengah atau paling merugikan khuntsa.
   | { jenis: 'TAQDIR_LEBUR'; aturan: 'setengah' | 'terburuk'; sumber: IdOrang[]; terpilih?: Record<IdOrang, NilaiTaqdir> }
   // Pemberian sekarang: aqall dari semua dunia; ditahan = haml/mafqud; kelasD = mitra ashabah haml [SYF] [R13-15].
-  | { jenis: 'TAQDIR_PEMBERIAN'; idOrang: IdOrang; alasan: 'aqall' | 'ditahan' | 'kelasD'; saham: bigint }
+  | { jenis: 'TAQDIR_PEMBERIAN'; idOrang: IdOrang; alasan: 'aqall' | 'ditahan' | 'kelasD' | 'lewatMitra'; saham: bigint; mitra?: IdOrang[] }
   | { jenis: 'MAUQUF'; saham: bigint; jamiah: bigint }
   // [R11-4] Tahap 6c: piutang pewaris pada seorang ahli waris. bagian = S, hutang = H.
   | { jenis: 'PIUTANG_AHLI_WARIS'; idOrang: IdOrang; keadaan: 'sama' | 'lebih' | 'kurang'; bagian: Uang; hutang: Uang;

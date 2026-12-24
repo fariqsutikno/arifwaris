@@ -1,4 +1,5 @@
 import { describe, expect, test } from 'vitest';
+import { hitungMunasakhat } from '../munasakhat.js';
 import { hitung } from '../pipeline.js';
 import { BATAS_DUNIA, hitungTaqdir } from '../taqdir.js';
 import type { GrafKeluarga, HasilTaqdir, InputEngine } from '../types.js';
@@ -244,5 +245,137 @@ describe('Taqdir haml — dunia yang jatuh ke dzawil arham [R13-4, R14-12, R14-1
   test('[R13-8] orang hilang + bibi: hilang hidup menghalangi bibi, wafat bibi mendapat sisa', () => {
     const hilang = { Q: p('Q', 'L', { idAyah: 'A', idIbu: 'M', statusHidup: 'mafqud' }) };
     periksa(keluarga({ ...istri, ...hilang, ...bibi }, [nikah('D', 'W')]), [4n, 4n], 4n, { W: 1n }, 3n);
+  });
+});
+
+// [R13-15] [SYF] 13a.4 + bab 12: bagian mitra ashabah haml belum pasti, jadi tidak bisa diteruskan ke ahli warisnya.
+// Gabungan "mitra ikut wafat" tidak dibahas eksplisit; ini turunan «الميراث لا يستحق بالشك» (Bahr al-Madzhab 7/493) dan bab 12.
+describe('Taqdir haml — mitra ashabah yang ikut wafat: bagian turunannya ditahan', () => {
+  const wafat = { statusHidup: 'wafat' as const };
+  const janin = (idAyah: string, idIbu: string) => p('J', 'L', { idAyah, idIbu, statusHidup: 'dalamKandungan' });
+  const nikah = (idSuami: string, idIstri: string) => ({ idSuami, idIstri, status: 'utuh' as const });
+  const pokok = {
+    D: p('D', 'L', wafat), W: p('W', 'P'), J: janin('D', 'W'),
+    X: p('X', 'L', { idAyah: 'D', idIbu: 'W' }), WX: p('WX', 'P'),
+  };
+  const kasus = (orang: GrafKeluarga['orang'], pernikahan = [nikah('D', 'W'), nikah('X', 'WX')]): InputEngine =>
+    input({ idPewaris: 'D', orang: { ...pokok, ...orang }, pernikahan });
+  const munasakhat = (masukan: InputEngine, urutanWafat: string[]): Ok => {
+    const hasil = hitungTaqdir(masukan, { urutanWafat });
+    if (hasil.status !== 'OK') throw new Error(JSON.stringify(hasil));
+    expect(jumlah(hasil.diberikan) + hasil.mauquf).toBe(hasil.jamiah);
+    for (const dunia of hasil.daftarDunia) expect(dunia.pengali * dunia.masalah).toBe(hasil.jamiah);
+    return hasil;
+  };
+  const pemberian = (hasil: Ok, id: string) => hasil.jejak.find(langkah => langkah.jenis === 'TAQDIR_PEMBERIAN' && langkah.idOrang === id);
+
+  test('istri anak lk yang wafat tidak diberi apa pun; ibu hanya menerima 1/8 dari suaminya', () => {
+    const hasil = munasakhat(kasus({}), ['X']);
+    expect(hasil.diberikan.WX).toBe(0n);
+    expect(hasil.diberikan.W! * 8n).toBe(hasil.jamiah);
+    expect(hasil.mauquf * 8n).toBe(7n * hasil.jamiah);
+    expect(pemberian(hasil, 'WX')).toMatchObject({ alasan: 'lewatMitra', mitra: ['X'] });
+    // Angka "jika terbukti" tidak berubah.
+    expect(hasil.daftarDunia.every(dunia => dunia.saham.WX! > 0n)).toBe(true);
+  });
+
+  test('dua tingkat: istri mitra ikut wafat, saudaranya juga tidak diberi apa pun', () => {
+    const hasil = munasakhat(kasus({ H: p('H', 'L', wafat), BX: p('BX', 'L', { idAyah: 'H' }), WX: p('WX', 'P', { idAyah: 'H' }) }), ['X', 'WX']);
+    expect(hasil.diberikan.BX).toBe(0n);
+    expect(pemberian(hasil, 'BX')).toMatchObject({ alasan: 'lewatMitra', mitra: ['X'] });
+  });
+
+  test('mitra yang juga mendapat bagian pasti dari mayit lain tetap memperoleh bagian pasti itu', () => {
+    // X anak istri kedua (W2). D wafat, lalu W2 wafat: 1/16 milik W2 pasti, seluruhnya ke X.
+    const masukan = kasus({ W2: p('W2', 'P'), X: p('X', 'L', { idAyah: 'D', idIbu: 'W2' }) },
+      [nikah('D', 'W'), nikah('D', 'W2'), nikah('X', 'WX')]);
+    const hasil = munasakhat(masukan, ['W2']);
+    expect(hasil.diberikan.X! * 16n).toBe(hasil.jamiah);
+    // ...dan meneruskannya: X wafat, istrinya 1/4 dari yang pasti saja.
+    const lanjut = munasakhat(masukan, ['W2', 'X']);
+    expect(lanjut.diberikan.WX! * 64n).toBe(lanjut.jamiah);
+  });
+
+  test('sebagai skenario urutan gharqa dan bersama orang hilang: tetap ditahan', () => {
+    const hasil = munasakhat(kasus({ Q: p('Q', 'L', { idAyah: 'D', idIbu: 'W', statusHidup: 'mafqud' }) }), ['X']);
+    expect(hasil.diberikan.WX).toBe(0n);
+  });
+
+  test('[HNB] mitra tetap diberi bagian terkecil dan meneruskannya', () => {
+    const hasil = munasakhat({ ...kasus({}), ruleset: 'hanbali' }, ['X']);
+    expect([hasil.diberikan.WX, hasil.diberikan.W, hasil.jamiah].map(String)).toMatchInlineSnapshot(`
+      [
+        "2730",
+        "6500",
+        "37440",
+      ]
+    `);
+  });
+
+  test('tanpa janin tidak berubah: istri anak lk menerima 1/4 dari bagiannya', () => {
+    const hasil = munasakhat(kasus({ J: p('J', 'L', { idAyah: 'D', idIbu: 'W' }) }), ['X']);
+    expect(hasil.diberikan.WX! * 64n).toBe(7n * hasil.jamiah);
+  });
+
+  test('tidak pernah melebihi hak sebenarnya, untuk 0–8 janin yang lahir', () => {
+    const susunan: Array<[GrafKeluarga['orang'], string[]]> = [
+      [{}, ['X']],
+      [{ H: p('H', 'L', wafat), BX: p('BX', 'L', { idAyah: 'H' }), WX: p('WX', 'P', { idAyah: 'H' }) }, ['X', 'WX']],
+      [{ S: p('S', 'P', { idAyah: 'D', idIbu: 'W' }), AX: p('AX', 'L', { idAyah: 'X', idIbu: 'WX' }) }, ['X']],
+      [{ S: p('S', 'P', { idAyah: 'D', idIbu: 'W' }) }, ['X', 'W']],
+    ];
+    for (const [tambahan, urutanWafat] of susunan) {
+      const masukan = kasus(tambahan);
+      const hasil = munasakhat(masukan, urutanWafat);
+      for (let jumlahLk = 0; jumlahLk <= 8; jumlahLk++) {
+        for (const jumlahPr of [0, 1, 2, 3]) {
+          const { J: _janin, ...orang } = masukan.graf.orang;
+          for (let ke = 0; ke < jumlahLk + jumlahPr; ke++) orang[`N${ke}`] = p(`N${ke}`, ke < jumlahLk ? 'L' : 'P', { idAyah: 'D', idIbu: 'W' });
+          const nyata = hitungMunasakhat({ dasar: { ...masukan, graf: { ...masukan.graf, orang } }, urutanWafat });
+          if (nyata.status !== 'OK') throw new Error(JSON.stringify(nyata));
+          for (const [id, saham] of Object.entries(hasil.diberikan)) {
+            expect(saham * nyata.jamiah <= (nyata.saham[id] ?? 0n) * hasil.jamiah, `${urutanWafat} ${id}: ${jumlahLk} lk ${jumlahPr} pr`).toBe(true);
+          }
+        }
+      }
+    }
+  });
+
+  test('fardh sekelompok dengan janin di taqdir lain (saudari seibu vs ibu yang wafat): tidak melebihi hak bila lahir 4 pr', () => {
+    const masukan = input({ idPewaris: 'D', pernikahan: [nikah('F', 'M'), nikah('D', 'W')], orang: {
+      F: p('F', 'L', wafat), M: p('M', 'P'), D: p('D', 'L', { ...wafat, idAyah: 'F', idIbu: 'M' }),
+      W: p('W', 'P'), U: p('U', 'P', { idAyah: 'F' }), I: p('I', 'P', { idIbu: 'M' }), J: janin('F', 'M'),
+    } });
+    const hasil = munasakhat(masukan, ['M']);
+    const { J: _janin, ...orang } = masukan.graf.orang;
+    for (let ke = 0; ke < 4; ke++) orang[`N${ke}`] = p(`N${ke}`, 'P', { idAyah: 'F', idIbu: 'M' });
+    const nyata = hitungMunasakhat({ dasar: { ...masukan, graf: { ...masukan.graf, orang } }, urutanWafat: ['M'] });
+    if (nyata.status !== 'OK') throw new Error(JSON.stringify(nyata));
+    expect(hasil.diberikan.I! * nyata.jamiah <= (nyata.saham.I ?? 0n) * hasil.jamiah).toBe(true);
+  });
+
+  describe('mitra dzawil arham / fardh yang ikut wafat: tidak diatur, tidak didukung', () => {
+    const galat = /[[\]]|KB|\b(X|J|SI|WS|M|H)\b/;
+    const tidakDidukung = (masukan: InputEngine, urutanWafat: string[]) => {
+      const hasil = hitungTaqdir(masukan, { urutanWafat });
+      expect(hasil.status).toBe('TIDAK_DIDUKUNG');
+      if (hasil.status === 'TIDAK_DIDUKUNG') expect(hasil.alasan).not.toMatch(galat);
+    };
+    const penghubung = { ...wafat, penghubung: true };
+    const leluhur = { F: p('F', 'L', penghubung), M: p('M', 'P', penghubung), D: p('D', 'L', { ...wafat, idAyah: 'F', idIbu: 'M' }) };
+
+    test('dzawil arham: keponakan pr seibu (satu perantara dengan janin) wafat', () => {
+      tidakDidukung(input({ idPewaris: 'D', pernikahan: [nikah('SI', 'WS')], orang: {
+        ...leluhur, SI: p('SI', 'L', { ...penghubung, idIbu: 'M' }), WS: p('WS', 'P'),
+        X: p('X', 'P', { idAyah: 'SI', idIbu: 'WS' }), J: janin('SI', 'WS'),
+      } }), ['X']);
+    });
+
+    test('fardh: saudara seibu (1/3 bersama janin) wafat', () => {
+      tidakDidukung(input({ idPewaris: 'D', pernikahan: [], orang: {
+        ...leluhur, M: p('M', 'P'), H: p('H', 'L', penghubung),
+        X: p('X', 'L', { idAyah: 'H', idIbu: 'M' }), J: janin('H', 'M'),
+      } }), ['X']);
+    });
   });
 });

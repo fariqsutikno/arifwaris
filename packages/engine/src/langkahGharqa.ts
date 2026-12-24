@@ -87,7 +87,7 @@ export interface HasilLangkahKelompok { saham: Saham; jamiah: bigint; jejak: Lan
  * `idPewaris = mayit`, tirkah nol.
  */
 export function terapkanKelompok(saham: Saham, jamiah: bigint, kelompok: KejadianGharqa,
-  inputAnggota: (mayit: IdOrang) => InputEngine): HasilLangkahKelompok | Gagal {
+  inputAnggota: (mayit: IdOrang) => InputEngine, tahanMitra?: ReadonlySet<IdOrang>): HasilLangkahKelompok | Gagal {
   const metode = metodeGharqa(inputAnggota(kelompok.anggota[0]!).ruleset, kelompok.keadaan);
   if (metode.metode === 'skenario') throw new Error('terapkanKelompok: kelompok bermetode skenario harus diekspansi lebih dulu');
 
@@ -119,7 +119,7 @@ export function terapkanKelompok(saham: Saham, jamiah: bigint, kelompok: Kejadia
     } else {
       const hasil = hitungDzawilArham(masukan);
       if (hasil.status !== 'OK') return { ...hasil, mayit };
-      sahamMasalah = sahamDari(mayit, hasil);
+      sahamMasalah = sahamDari(mayit, hasil, tahanMitra);
       jejak.push(...rekan.map((idRekan): LangkahJejak => ({ tahap: 'mawani', refs: [metode.rujukan], jenis: 'MANI', idOrang: idRekan, mani: 'istibham' })));
       langkahAnggota.push({ mayit, hasil });
     }

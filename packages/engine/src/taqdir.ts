@@ -7,7 +7,7 @@
 
 import { fpb, kpk } from '@waris/math';
 import { hitungDzawilArham } from './dzawilArham.js';
-import { idSisaKeluar, sahamDari, totalSaham, type Saham } from './gabung.js';
+import { AWALAN_TERTAHAN, idSisaKeluar, sahamDari, totalSaham, type Saham } from './gabung.js';
 import { hitungMunasakhat } from './munasakhat.js';
 import { bagikanNominal } from './stages/pembagian.js';
 import { turunkanPeran } from './stages/derivasi.js';
@@ -24,7 +24,12 @@ type Pemberian = 'aqall' | 'setengah' | 'terburuk';
 
 interface Sumber { id: IdOrang; jenis: 'haml' | 'mafqud' | 'khuntsa'; taqdir: NilaiTaqdir[]; pemberian: Pemberian }
 type DaftarStatus = DuniaTaqdir['daftarStatus'];
-interface HasilDunia { saham: Saham; kelompok: KelompokBersama[]; bagian?: BarisDunia[]; masalah: bigint; statusOrang: HasilOk['statusOrang']; daftarStatus: DaftarStatus; mitraAshabahHaml: Set<IdOrang>; mitraFardhHaml: Set<IdOrang>; mitraArhamHaml: Set<IdOrang> }
+interface HasilDunia { saham: Saham; kelompok: KelompokBersama[]; bagian?: BarisDunia[]; masalah: bigint; statusOrang: HasilOk['statusOrang']; daftarStatus: DaftarStatus; mitraAshabahHaml: Set<string>; mitraFardhHaml: Set<string>; mitraArhamHaml: Set<IdOrang>;
+  /** Penerima tiap mas'alah, urut wafat; pasangan mitra ditulis `mayit|orang` (pasanganMitra). */
+  daftarPenerima: Array<{ mayit: IdOrang; penerima: IdOrang[] }>;
+  /** Yang pasti saja, bila ada mitra haml yang bagiannya bisa berpindah lewat munasakhat. */
+  batasBawah?: BatasBawah }
+interface BatasBawah { saham: Saham; masalah: bigint }
 type HasilMayit = { mayit: IdOrang; hasil: HasilOk };
 
 export interface OpsiTaqdir {
@@ -79,13 +84,15 @@ export function hitungTaqdir(input: InputEngine, opsi: OpsiTaqdir = {}): HasilTa
   }
 
   // [R13-15] [SYF] mitra ashabah haml tidak diberi apa pun; mitra fardh sekelompok tidak ada di KB.
-  const kelasD = input.ruleset === 'syafii' ? new Set(mentah.flatMap(dunia => [...dunia.mitraAshabahHaml])) : new Set<IdOrang>();
-  const mitraFardh = mentah.flatMap(dunia => [...dunia.mitraFardhHaml]).filter(id => !kelasD.has(id));
+  const pasanganAshabah = new Set(mentah.flatMap(dunia => [...dunia.mitraAshabahHaml]));
+  const kelasD = input.ruleset === 'syafii' ? new Set([...pasanganAshabah].map(orangPasangan)) : new Set<IdOrang>();
+  const mitraFardh = mentah.flatMap(dunia => [...dunia.mitraFardhHaml]).filter(pasangan => !pasanganAshabah.has(pasangan));
   if (input.ruleset === 'syafii' && mitraFardh.length > 0) {
-    return { status: 'TIDAK_DIDUKUNG', alasan: `Berbagi fardh sekelompok dengan janin (${[...new Set(mitraFardh)].join(', ')}) belum ada aturannya di aplikasi ini untuk mazhab Syafi'i.`, refs: ['R13-4', 'R13-15'] };
+    return { status: 'TIDAK_DIDUKUNG', alasan: "Ada ahli waris yang berbagi satu bagian fardh dengan janin. Pembagian seperti ini belum ada aturannya di aplikasi ini untuk mazhab Syafi'i.", refs: ['R13-4', 'R13-15'] };
   }
 
-  const jamiah = mentah.reduce((hasil, dunia) => kpk(hasil, dunia.masalah), 1n);
+  // Batas bawah juga harus bulat di jami'ah, jadi mas'alahnya ikut di-KPK-kan.
+  const jamiah = mentah.reduce((hasil, dunia) => kpk(kpk(hasil, dunia.masalah), dunia.batasBawah?.masalah ?? 1n), 1n);
   const daftarDunia: DuniaTaqdir[] = mentah.map(dunia => {
     const juzSahm = jamiah / dunia.masalah;
     jejak.push({ tahap: 'taqdir', refs: ['R13-16'], jenis: 'TAQDIR_DUNIA', taqdir: dunia.taqdir, masalah: dunia.masalah, juzSahm, jamiah });
@@ -94,11 +101,15 @@ export function hitungTaqdir(input: InputEngine, opsi: OpsiTaqdir = {}): HasilTa
   });
 
   const ditahan = new Set(sumber.filter(sumberIni => sumberIni.jenis !== 'khuntsa').map(sumberIni => sumberIni.id));
-  const diberikan = beriAqall(daftarDunia, ditahan, kelasD, refsPemberian(input.ruleset, sumber), jejak);
+  const pasti = mentah.map((dunia, indeks) => dunia.batasBawah ? kalikan(dunia.batasBawah.saham, jamiah / dunia.batasBawah.masalah) : daftarDunia[indeks]!.saham);
+  const turunan = opsi.urutanWafat?.length ? turunanMitra(mentah, kelasD) : undefined;
+  const diberikan = beriAqall(daftarDunia, pasti, ditahan, kelasD, turunan, refsPemberian(input.ruleset, sumber), jejak);
   // [R13-3] [SYF] satu perantara dengan janin yang jumlahnya tak terbatas: aqall-nya tak bisa ditentukan dan tidak ada di KB.
-  const mitraArham = input.ruleset === 'syafii' ? [...new Set(mentah.flatMap(dunia => [...dunia.mitraArhamHaml]))].filter(id => (diberikan[id] ?? 0n) > 0n) : [];
+  // Perantara yang ikut wafat: bagiannya sudah berpindah, jadi sama tak bisa ditentukannya.
+  const mitraArham = input.ruleset === 'syafii'
+    ? [...new Set(mentah.flatMap(dunia => [...dunia.mitraArhamHaml]))].filter(id => (diberikan[id] ?? 0n) > 0n || opsi.urutanWafat?.includes(id)) : [];
   if (mitraArham.length > 0) {
-    return { status: 'TIDAK_DIDUKUNG', alasan: `Berbagi bagian dzawil arham dengan janin (${mitraArham.join(', ')}) belum diatur KB [SYF].`, refs: ['R13-4', 'R13-15'] };
+    return { status: 'TIDAK_DIDUKUNG', alasan: "Ada ahli waris dzawil arham yang berbagi bagian dengan janin. Pembagian seperti ini belum ada aturannya di aplikasi ini untuk mazhab Syafi'i.", refs: ['R13-4', 'R13-15'] };
   }
   const mauquf = jamiah - totalSaham(diberikan);
   periksaInvarianTaqdir(diberikan, mauquf, daftarDunia);
@@ -227,6 +238,7 @@ function leburDalam(input: InputEngine, opsi: OpsiTaqdir, taqdirLuar: Taqdir, da
     mitraAshabahHaml: new Set(daftarHasil.flatMap(dunia => [...dunia.mitraAshabahHaml])),
     mitraFardhHaml: new Set(daftarHasil.flatMap(dunia => [...dunia.mitraFardhHaml])),
     mitraArhamHaml: new Set(daftarHasil.flatMap(dunia => [...dunia.mitraArhamHaml])),
+    daftarPenerima: daftarHasil.flatMap(dunia => dunia.daftarPenerima),
   };
 }
 
@@ -241,12 +253,14 @@ function hitungDunia(input: InputEngine, opsi: OpsiTaqdir, taqdir: Taqdir): Hasi
   let saham: Saham;
   let kelompok: KelompokBersama[] = [];
   let bagian: BarisDunia[] | undefined;
+  let inputRantai: InputMunasakhat | undefined;
   if (opsi.hitungDuniaPasti) {
     const hasil = opsi.hitungDuniaPasti(inputDunia);
     if ('status' in hasil) return hasil;
     ({ saham, daftarHasil } = hasil);
   } else if (opsi.urutanWafat?.length) { // daftar kosong = tanpa munasakhat: jalur pipeline biasa (satu-satunya yang menyusun `bagian`)
-    const hasil = hitungMunasakhat({ dasar: inputDunia, urutanWafat: opsi.urutanWafat, ...(opsi.dikandungSetelahWafat ? { dikandungSetelahWafat: opsi.dikandungSetelahWafat } : {}) });
+    inputRantai = { dasar: inputDunia, urutanWafat: opsi.urutanWafat, ...(opsi.dikandungSetelahWafat ? { dikandungSetelahWafat: opsi.dikandungSetelahWafat } : {}) };
+    const hasil = hitungMunasakhat(inputRantai);
     if (hasil.status !== 'OK') return hasil;
     daftarHasil = hasil.daftarLangkah.map(langkah => ({ mayit: langkah.mayit, hasil: langkah.hasil }));
     saham = { ...hasil.saham, ...Object.fromEntries(hasil.sisaKeluar.map(sisa => [idSisaKeluar(sisa.mayit), sisa.saham])) };
@@ -257,11 +271,47 @@ function hitungDunia(input: InputEngine, opsi: OpsiTaqdir, taqdir: Taqdir): Hasi
     ({ saham, kelompok } = tanpaTashihJanin(gabungKembar(sahamDari(graf.idPewaris, hasil)), hasil, haml, hamlBersama(input, taqdir)));
     bagian = susunBagian(hasil, gabungKembar(saham), kelompok);
   }
+  const mitra = mitraHaml(daftarHasil, haml);
+  let batasBawah: BatasBawah | undefined;
+  if (input.ruleset === 'syafii' && inputRantai && (mitra.mitraAshabahHaml.size > 0 || mitra.mitraFardhHaml.size > 0)) {
+    const hasil = hitungBatasBawah(inputRantai, haml);
+    if ('status' in hasil) return hasil;
+    batasBawah = hasil;
+  }
   return {
+    ...(batasBawah ? { batasBawah } : {}),
+    daftarPenerima: daftarHasil.map(({ mayit, hasil }) => ({ mayit, penerima: Object.keys(gabungKembar(sahamDari(mayit, hasil))) })),
     saham: gabungKembar(saham), kelompok, ...(bagian ? { bagian } : {}), masalah: totalSaham(saham) + kelompok.reduce((jumlah, kelompokIni) => jumlah + kelompokIni.saham, 0n), statusOrang: daftarHasil[0]!.hasil.statusOrang,
     daftarStatus: daftarHasil.map(({ mayit, hasil }) => ({ mayit, statusOrang: hasil.statusOrang })),
-    ...mitraHaml(daftarHasil.map(({ hasil }) => hasil), haml),
+    ...mitra,
   };
+}
+
+/**
+ * [R13-15] + bab 12: rantai dihitung ulang dengan saham mitra haml ditahan di tiap mas'alah, sehingga yang
+ * berpindah ke ahli waris mitra hanya yang pasti. Gabungan "mitra ikut wafat" tidak dibahas eksplisit; ini turunan
+ * «الميراث لا يستحق بالشك» (ar-Ruyani, Bahr al-Madzhab 7/493) dan harta mayit berikutnya = yang ia terima (bab 12).
+ */
+function hitungBatasBawah(input: InputMunasakhat, haml: Set<IdOrang>): BatasBawah | Gagal {
+  const hasil = hitungMunasakhat(input, haml);
+  if (hasil.status !== 'OK') return hasil;
+  const semua = { ...hasil.saham, ...Object.fromEntries(hasil.sisaKeluar.map(sisa => [idSisaKeluar(sisa.mayit), sisa.saham])) };
+  const saham = gabungKembar(Object.fromEntries(Object.entries(semua).filter(([id]) => !id.startsWith(AWALAN_TERTAHAN))));
+  const faktor = Object.values(saham).reduce((a, b) => fpb(a, b), hasil.jamiah);
+  return { saham: Object.fromEntries(Object.entries(saham).map(([id, nilai]) => [id, nilai / faktor])), masalah: hasil.jamiah / faktor };
+}
+
+const kalikan = (saham: Saham, pengali: bigint): Saham => Object.fromEntries(Object.entries(saham).map(([id, nilai]) => [id, nilai * pengali]));
+
+/** Penerima → mitra ashabah haml yang wafat dan bagiannya (langsung atau bertingkat) turun kepadanya. */
+function turunanMitra(daftarDunia: HasilDunia[], kelasD: Set<IdOrang>): Map<IdOrang, Set<IdOrang>> {
+  const turunan = new Map<IdOrang, Set<IdOrang>>();
+  for (const { mayit, penerima } of daftarDunia.flatMap(dunia => dunia.daftarPenerima)) {
+    const asal = kelasD.has(mayit) ? [mayit] : [...turunan.get(mayit) ?? []];
+    if (asal.length === 0) continue;
+    for (const id of penerima) turunan.set(id, new Set([...turunan.get(id) ?? [], ...asal]));
+  }
+  return turunan;
 }
 
 /**
@@ -350,16 +400,19 @@ function gabungKembar(saham: Saham): Saham {
 
 /**
  * Orang (bukan janin) yang berbagi dengan janin. Satu baris tabel: ashabah → kelas D [R13-15]; fardh → belum diatur.
+ * Dicatat per mas'alah: ashabah di satu mayit tidak menutup fardh sekelompok di mayit lain.
  * Dzawil arham barisnya per orang, jadi dilihat dari perantara yang sama.
  */
-function mitraHaml(daftarHasil: HasilOk[], haml: Set<IdOrang>): Pick<HasilDunia, 'mitraAshabahHaml' | 'mitraFardhHaml' | 'mitraArhamHaml'> {
-  const mitraAshabahHaml = new Set<IdOrang>();
-  const mitraFardhHaml = new Set<IdOrang>();
-  for (const baris of daftarHasil.flatMap(hasil => hasil.tabel.baris)) {
-    if (!baris.anggota.some(id => haml.has(id))) continue;
-    for (const id of baris.anggota.filter(idAnggota => !haml.has(idAnggota))) (baris.ashabah ? mitraAshabahHaml : mitraFardhHaml).add(id);
+function mitraHaml(daftarHasil: HasilMayit[], haml: Set<IdOrang>): Pick<HasilDunia, 'mitraAshabahHaml' | 'mitraFardhHaml' | 'mitraArhamHaml'> {
+  const mitraAshabahHaml = new Set<string>();
+  const mitraFardhHaml = new Set<string>();
+  for (const { mayit, hasil } of daftarHasil) {
+    for (const baris of hasil.tabel.baris) {
+      if (!baris.anggota.some(id => haml.has(id))) continue;
+      for (const id of baris.anggota.filter(idAnggota => !haml.has(idAnggota))) (baris.ashabah ? mitraAshabahHaml : mitraFardhHaml).add(pasanganMitra(mayit, id));
+    }
   }
-  const mitraArhamHaml = new Set(daftarHasil.flatMap(hasil => {
+  const mitraArhamHaml = new Set(daftarHasil.flatMap(({ hasil }) => {
     const penerima = (hasil.tanzil?.didudukkan ?? []).filter(rute => rute.lolos && hasil.statusOrang[rute.idOrang]?.jenis === 'ahliWaris');
     const perantaraHaml = new Set(penerima.filter(rute => haml.has(rute.idOrang)).map(rute => rute.perantara));
     return penerima.filter(rute => !haml.has(rute.idOrang) && perantaraHaml.has(rute.perantara)).map(rute => rute.idOrang);
@@ -367,17 +420,29 @@ function mitraHaml(daftarHasil: HasilOk[], haml: Set<IdOrang>): Pick<HasilDunia,
   return { mitraAshabahHaml, mitraFardhHaml, mitraArhamHaml };
 }
 
+const PEMISAH_PASANGAN = '|';
+const pasanganMitra = (mayit: IdOrang, id: IdOrang): string => `${mayit}${PEMISAH_PASANGAN}${id}`;
+const orangPasangan = (pasangan: string): IdOrang => pasangan.slice(pasangan.indexOf(PEMISAH_PASANGAN) + 1);
+
 // ─── Pemberian ────────────────────────────────────────────────────────────────
 
-/** [R13-4] tiap orang diberi yang terkecil di semua dunia; haml/mafqud ditahan; kelas D [R13-15] → 0. */
-function beriAqall(daftarDunia: DuniaTaqdir[], ditahan: Set<IdOrang>, kelasD: Set<IdOrang>, refs: string[], jejak: LangkahJejak[]): Record<IdOrang, bigint> {
+/**
+ * [R13-4] tiap orang diberi yang terkecil di semua dunia (dari yang pasti); haml/mafqud ditahan; kelas D [R13-15] → 0,
+ * kecuali ia punya bagian pasti dari mayit lain dalam rantai munasakhat.
+ */
+function beriAqall(daftarDunia: DuniaTaqdir[], pasti: Saham[], ditahan: Set<IdOrang>, kelasD: Set<IdOrang>,
+  turunan: Map<IdOrang, Set<IdOrang>> | undefined, refs: string[], jejak: LangkahJejak[]): Record<IdOrang, bigint> {
   const semuaPenerima = [...new Set(daftarDunia.flatMap(dunia => [...Object.keys(dunia.saham), ...dunia.kelompok.flatMap(kelompok => kelompok.anggota)]))];
+  const terkecilDari = (daftarSaham: Saham[], id: IdOrang) =>
+    daftarSaham.reduce((terkecil, saham) => (saham[id] ?? 0n) < terkecil ? (saham[id] ?? 0n) : terkecil, daftarSaham[0]![id] ?? 0n);
   const diberikan: Record<IdOrang, bigint> = {};
   for (const id of semuaPenerima) {
-    const alasan = ditahan.has(id) ? 'ditahan' : kelasD.has(id) ? 'kelasD' : 'aqall';
-    const aqall = daftarDunia.reduce((terkecil, dunia) => (dunia.saham[id] ?? 0n) < terkecil ? (dunia.saham[id] ?? 0n) : terkecil, daftarDunia[0]!.saham[id] ?? 0n);
+    const aqall = terkecilDari(pasti, id);
+    const mitra = aqall === 0n && terkecilDari(daftarDunia.map(dunia => dunia.saham), id) > 0n ? [...turunan?.get(id) ?? []] : [];
+    const alasan = ditahan.has(id) ? 'ditahan' : kelasD.has(id) && (!turunan || aqall === 0n) ? 'kelasD' : mitra.length > 0 ? 'lewatMitra' : 'aqall';
     diberikan[id] = alasan === 'aqall' ? aqall : 0n;
-    jejak.push({ tahap: 'taqdir', refs: alasan === 'kelasD' ? ['R13-15'] : refs, jenis: 'TAQDIR_PEMBERIAN', idOrang: id, alasan, saham: diberikan[id]! });
+    jejak.push({ tahap: 'taqdir', refs: alasan === 'kelasD' || alasan === 'lewatMitra' ? ['R13-15'] : refs, jenis: 'TAQDIR_PEMBERIAN', idOrang: id, alasan,
+      saham: diberikan[id]!, ...(alasan === 'lewatMitra' ? { mitra } : {}) });
   }
   return diberikan;
 }
