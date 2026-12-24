@@ -52,7 +52,7 @@ const TAHAP: Array<(graf: GrafKeluarga, lipatan: Map<IdOrang, Lipatan>) => Kelom
     const istri = graf.pernikahan.filter(n => n.idSuami === anak.id).map(n => n.idIstri);
     // Anak beristri dua atau lebih: istri-istrinya ikut dilipat, supaya anaknya tetap satu kotak di daftar.
     if (istri.length > 1) return { id: `CUCU:${anak.id}`, sebutan: 'hitung.isian.pohon.istri_dan_cucu', isi: [...istri, ...isi], dihitung: istri.length + cucu.length, induk: { idAyah: anak.id } };
-    return { id: `CUCU:${anak.id}`, sebutan: 'hitung.isian.pohon.cucu', isi, dihitung: cucu.length, ...(cucu[0] ? { induk: cucu[0] } : {}) };
+    return { id: `CUCU:${anak.id}`, sebutan: 'hitung.isian.pohon.cucu', isi, dihitung: cucu.length, induk: indukBersama(cucu) };
   }),
   graf => {
     const { keturunan, langsung, garisSaudara, orangTua } = kerabatDekat(graf);

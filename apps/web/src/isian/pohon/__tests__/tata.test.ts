@@ -136,3 +136,27 @@ test('pewaris perempuan, lima anak dari lima ayah: kotak anak hanya memakai oran
   expect(ringkas.orang['RINGKAS:ANAK']!.idIbu).toBe('P');
   expect(ringkas.orang['RINGKAS:ANAK']!.idAyah).toBeUndefined();
 });
+
+test.each([
+  ['anak perempuan, cucu berayah berbeda', 'P', ['F1', 'F2'], { idAyah: undefined, idIbu: 'N1' }],
+  ['anak perempuan, satu cucu tanpa ayah', 'P', ['F1', undefined], { idAyah: undefined, idIbu: 'N1' }],
+  ['anak laki-laki, satu cucu tanpa ibu', 'L', ['F1', undefined], { idAyah: 'N1', idIbu: undefined }],
+] as Array<[string, 'L' | 'P', Array<IdOrang | undefined>, { idAyah?: IdOrang; idIbu?: IdOrang }]>)('kotak cucu hanya memakai orang tua yang sama: %s', (nama, kelamin, pasangan, harap) => {
+  const laki = kelamin === 'L';
+  const ada = pasangan.filter((id): id is IdOrang => !!id);
+  const graf = buat([['P', 'L'], ['N1', kelamin, 'P'], ...ada.map((id): [IdOrang, 'L' | 'P'] => [id, laki ? 'P' : 'L']),
+    ...pasangan.map((id, i): [IdOrang, 'L', IdOrang | undefined, IdOrang | undefined] => [`C${i}`, 'L', laki ? 'N1' : id, laki ? id : 'N1'])],
+  ada.map((id): [IdOrang, IdOrang] => (laki ? ['N1', id] : [id, 'N1'])));
+  const { graf: ringkas, lipatan } = ringkaskanSampaiMuat(graf, g => !!g.orang['RINGKAS:CUCU:N1'], () => false);
+  const kotak = ringkas.orang['RINGKAS:CUCU:N1']!;
+  expect({ idAyah: kotak.idAyah, idIbu: kotak.idIbu }).toEqual(harap);
+  const tata = tataPohon(ringkas, U);
+  periksaTampil(graf, ringkas, lipatan, tata.kotak, nama);
+  periksa(tata, nama);
+});
+
+test('kotak cucu dari anak laki-laki beristri dua, cucunya beribu berbeda: digantung di ayahnya saja', () => {
+  const graf = buat([['P', 'L'], ['N1', 'L', 'P'], ['M1', 'P'], ['M2', 'P'], ['C1', 'L', 'N1', 'M1'], ['C2', 'L', 'N1', 'M2']], [['N1', 'M1'], ['N1', 'M2']]);
+  const kotak = ringkaskanSampaiMuat(graf, g => !!g.orang['RINGKAS:CUCU:N1'], () => false).graf.orang['RINGKAS:CUCU:N1']!;
+  expect([kotak.idAyah, kotak.idIbu]).toEqual(['N1', undefined]);
+});
