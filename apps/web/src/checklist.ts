@@ -111,6 +111,7 @@ function jalurKeLeluhur(graf: GrafKeluarga, idDari: IdOrang, idLeluhur: IdOrang,
   return null;
 }
 const BATAS_TINGKAT_LELUHUR = 8;
+const TINGKAT_LELUHUR_RINGKAS = 4;
 
 /** Jalur [orang tua, ..., leluhur]: "Ayah", "Kakek dari ayah", lebih jauh "Ayah dari kakek dari ayah". */
 function sebutLeluhur(graf: GrafKeluarga, jalur: IdOrang[]): string {
@@ -119,6 +120,11 @@ function sebutLeluhur(graf: GrafKeluarga, jalur: IdOrang[]): string {
   if (jalur.length === 2) {
     const dariAyah = graf.orang[jalur[0]!]?.jenisKelamin === 'L';
     return t('hitung.sebutan_leluhur', { peran: laki ? t('hitung.sebutan_kakek') : t('hitung.sebutan_nenek'), asal: (dariAyah ? t('hitung.ayah') : t('hitung.ibu')).toLowerCase() });
+  }
+  // Rantai "ayah dari ayah dari ..." terlalu panjang terbaca; sejak tingkat ke-4 cukup sebut tingkat dan garis asalnya (saran reviewer W-10).
+  if (jalur.length >= TINGKAT_LELUHUR_RINGKAS) {
+    const garis = graf.orang[jalur[0]!]?.jenisKelamin === 'L' ? t('hitung.ayah') : t('hitung.ibu');
+    return t('hitung.sebutan_leluhur_jauh', { peran: laki ? t('hitung.sebutan_kakek') : t('hitung.sebutan_nenek'), tingkat: jalur.length, asal: garis.toLowerCase() });
   }
   return t('hitung.sebutan_leluhur', { peran: laki ? t('hitung.ayah') : t('hitung.ibu'), asal: sebutLeluhur(graf, jalur.slice(0, -1)).toLowerCase() });
 }

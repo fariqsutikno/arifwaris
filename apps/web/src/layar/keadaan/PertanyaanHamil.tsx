@@ -6,6 +6,7 @@
 import { useEffect, useId, useRef, useState } from 'react';
 import type { IdOrang } from '@waris/engine';
 import { hapusAhliWaris } from '../../checklist';
+import { tandaiDijawab } from '../../isianBagian';
 import type { Kasus } from '../../kasus';
 import { babakAsal, calonIbuJanin, janinLahir, namaJelas, namaSingkat, tambahJanin } from '../../keadaanOrang';
 import { Tombol } from '../../ui/komponen';
@@ -44,7 +45,7 @@ export function PertanyaanHamil({ kasus, idMayit, ubah, kartu, kecuali }: Props)
   const [ada, setAda] = useState(janinBabak.length > 0);
   // Kasus baru: belum dijawab sampai "Tidak" atau janin tercatat; kasus tanpa `hamilDijawab` dianggap sudah dijawab "Tidak".
   const terjawab = !kasus.hamilDijawab || janinBabak.length > 0 || calon.every(satu => kasus.hamilDijawab!.includes(satu.idIbu));
-  const tandaiDijawab = (k: Kasus): Kasus => (k.hamilDijawab ? { ...k, hamilDijawab: [...new Set([...k.hamilDijawab, ...calon.map(satu => satu.idIbu)])] } : k);
+  const tandaiHamilDijawab = (k: Kasus): Kasus => (k.hamilDijawab ? { ...k, hamilDijawab: [...new Set([...k.hamilDijawab, ...calon.map(satu => satu.idIbu)])] } : k);
   const [layar, setLayar] = useState<LayarJanin | null>(null);
   const [pilihan, setPilihan] = useState<string | null>(null);
   const [bayiWafat, setBayiWafat] = useState<IdOrang | null>(null);
@@ -64,9 +65,12 @@ export function PertanyaanHamil({ kasus, idMayit, ubah, kartu, kecuali }: Props)
       case 'siapa': return pilihan ? ke({ jenis: 'dariSiapa', idIbu: pilihan }) : undefined;
       case 'dariSiapa': {
         if (!pilihan) return;
-        const baru = tambahJanin(kasus, layar.idIbu, pilihan === 'lain' ? undefined : pilihan);
+        const idAyah = pilihan === 'lain' ? undefined : pilihan;
+        const baru = tambahJanin(kasus, layar.idIbu, idAyah);
         const idJanin = Object.keys(baru.graf.orang).find(idLain => !kasus.graf.orang[idLain])!;
-        ubah(() => tandaiDijawab(baru));
+        const terjawab = tandaiHamilDijawab(baru);
+        // Janin adalah anak ayahnya: bagian anak sudah terjawab "Ya", jadi tidak dituntut lagi di kanvas [R13-1].
+        ubah(() => (idAyah ? tandaiDijawab(terjawab, idAyah, 'anak', true) : terjawab));
         return ke({ jenis: 'lahir', idJanin });
       }
       case 'lahir':
@@ -98,7 +102,7 @@ export function PertanyaanHamil({ kasus, idMayit, ubah, kartu, kecuali }: Props)
   const pilihAda = () => { setAda(true); mulaiDariKartu(); };
   // Dialog dibatalkan sebelum ada janin: jawaban kembali ke "Tidak", bukan "Ya" tanpa janin (LAB-023).
   const batalDialog = () => { ke(null); if (kartu && janinBabak.length === 0) setAda(false); };
-  const pilihTidakAda = () => { if (janinBabak.length > 0) { setKonfirmasiHapus(true); return; } setAda(false); ubah(tandaiDijawab); };
+  const pilihTidakAda = () => { if (janinBabak.length > 0) { setKonfirmasiHapus(true); return; } setAda(false); ubah(tandaiHamilDijawab); };
 
   const opsi = (daftar: Array<[string, string, string?]>) => (
     <div className="daftar-pintu" role="radiogroup" aria-labelledby={`${id}-tanya`}>
@@ -159,7 +163,7 @@ export function PertanyaanHamil({ kasus, idMayit, ubah, kartu, kecuali }: Props)
         saatSelesai={kasusBaru => { setBayiWafat(null); ubah(() => kasusBaru); }} />}
       {konfirmasiHapus && (
         <DialogKonfirmasi judul={t('hitung.janin.hapus_judul')} labelLanjut={t('hitung.penutup.ya_hapus')}
-          saatBatal={() => setKonfirmasiHapus(false)} saatLanjut={() => { hapusJanin(janinBabak); ubah(tandaiDijawab); setAda(false); setKonfirmasiHapus(false); }}>
+          saatBatal={() => setKonfirmasiHapus(false)} saatLanjut={() => { hapusJanin(janinBabak); ubah(tandaiHamilDijawab); setAda(false); setKonfirmasiHapus(false); }}>
           <p>{t('hitung.janin.hapus_isi')}</p>
         </DialogKonfirmasi>
       )}

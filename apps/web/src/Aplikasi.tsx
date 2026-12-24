@@ -14,6 +14,7 @@ import { keJson, keJsonDibagikan, KUNCI_PENYIMPANAN, muatLokal, simpanLokal, typ
 import { TOTAL_LANGKAH, keadaanAwal, pengurangKeadaan, type Aksi, type KeadaanAplikasi } from './keadaan';
 import { TUR } from './konten/tur';
 import { bacaTujuan, catatAktivitas, simpanTujuan, sudahLihatTur, bacaBahasa, type Tujuan } from './preferensi';
+import { modeUji } from './modeUji';
 import { bacaProgresLatihan, catatLatihan } from './progres';
 import { judulSoalTampil } from './layar/belajar/judulSoal';
 import { t } from './terjemah';
@@ -326,7 +327,7 @@ export function Aplikasi() {
   };
   // Otomatis sekali di kunjungan pertama tiap layar yang punya tur.
   useEffect(() => {
-    if (daftarTur.length > 0 && !sudahLihatTur(layar)) setTurBerjalan(true);
+    if (daftarTur.length > 0 && !modeUji() && !sudahLihatTur(layar)) setTurBerjalan(true);
   }, [layar, diKalkulator]);
   return (
     <>

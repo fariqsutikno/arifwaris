@@ -78,6 +78,8 @@ export function bacaRute(hash: string): Rute {
   if (halaman?.startsWith('@') && halaman.length > 1) return { halaman: 'profil-publik', nama: halaman.slice(1) };
   if (halaman === 'k' && parameter) return { halaman: 'dibagikan', slug: parameter };
   if (halaman === 'riwayat' || halaman === 'peringkat' || halaman === 'profil' || halaman === 'pengaturan' || halaman === 'amin' || halaman === 'tentang' || halaman === 'privasi' || halaman === 'syarat') return { halaman };
+  // Alamat halaman Cakupan lama (saran reviewer D-02): isinya kini bagian dari Tentang.
+  if (halaman === 'cakupan') return { halaman: 'tentang' };
   if (halaman === 'faq') return parameter ? { halaman, id: parameter } : { halaman };
   if (halaman === 'tanya-jawab') return parameter ? { halaman, slug: parameter } : { halaman };
   if (halaman === 'glosarium') return parameter ? { halaman, id: parameter } : { halaman };

@@ -11,6 +11,7 @@ import { BarisOrang, JudulKelompok } from './KartuPembagian';
 import type { LangkahRantai } from './munasakhat';
 import { adalahDzawilArham, kunciDari, type RingkasanHasil } from './ringkasan';
 import { useAtributOrang } from './sorot';
+import { sebutanAlmarhum } from '../keadaanOrang';
 
 /** Rute ringkas lebih dari ini: langkah tengah disembunyikan dulu. */
 const BATAS_RUTE_PENUH = 5;
@@ -20,7 +21,7 @@ interface Umum { graf: GrafKeluarga; ringkasan: RingkasanHasil; rantai: LangkahR
 const uangAtau = (nilai: bigint, sembunyi: boolean) => (sembunyi ? t('hitung.rp') : formatRupiah(nilai));
 /** Mayit pertama tidak punya status di statusOrang (ia pewaris), jadi namanya diambil langsung dari graf. */
 const namaDi = (graf: GrafKeluarga, ringkasan: RingkasanHasil, id: IdOrang) =>
-  (id === graf.idPewaris ? graf.orang[id]?.nama?.trim() || t('hitung.almarhum') : namaOrang(graf, ringkasan.statusOrang, id));
+  (id === graf.idPewaris ? graf.orang[id]?.nama?.trim() || sebutanAlmarhum(graf) : namaOrang(graf, ringkasan.statusOrang, id));
 
 /** Penerima diberi nama lengkap dari ringkasan (termasuk peran lain di mayit berikutnya, PRK-002). */
 const namaPenerima = (graf: GrafKeluarga, ringkasan: RingkasanHasil, id: IdOrang) => ringkasan.penerima.find(orang => orang.id === id)?.nama ?? namaDi(graf, ringkasan, id);
@@ -29,7 +30,7 @@ export function KotakYangDibagi({ graf, ringkasan }: { graf: GrafKeluarga; ringk
   return (
     <p className="kotak-dibagi">
       <b>{t('hasil.munasakhat.yang_dibagi_sekarang')}</b>{' '}
-      {t('hasil.munasakhat.yang_dibagi_isi', { nama: graf.orang[graf.idPewaris]?.nama?.trim() || t('hitung.almarhum'), jumlah: angka(String(ringkasan.penerima.length)) })}
+      {t('hasil.munasakhat.yang_dibagi_isi', { nama: graf.orang[graf.idPewaris]?.nama?.trim() || sebutanAlmarhum(graf), jumlah: angka(String(ringkasan.penerima.length)) })}
     </p>
   );
 }

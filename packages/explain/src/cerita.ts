@@ -417,6 +417,8 @@ function ceritaRadd(konteks: Konteks, kelas: Langkah<'KELAS_MASALAH'>, rincian: 
       ashabah: istilahUmum(konteks, 'ashabah'), penerima, radd: istilahUmum(konteks, 'radd'),
     }),
     ...(zawjiyyah ? sambung(cerita(konteks, 'radd.pasangan_tidak_ikut', { pasangan: sebutKelompok(konteks, zawjiyyah.kelompok) })) : []),
+    // [R09-8] di madzhab Syafi'i radd bukan pendapat asal; hasil harus menyebut pendapat yang dipakainya (saran reviewer W-11).
+    ...(konteks.hasil.ruleset === 'syafii' ? sambung(cerita(konteks, 'radd.pendapat_syafii')) : []),
   ], kelas.refs)];
 
   if (!zawjiyyah) {

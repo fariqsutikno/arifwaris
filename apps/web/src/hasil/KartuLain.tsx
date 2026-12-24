@@ -156,7 +156,10 @@ function BarisHitungan({ tentang }: { tentang: TentangKasus }) {
           keterangan={<>{t('hitung.bagian_sekelompok_ahli_waris_belum_habis')}{tentang.tashih.hubungan ? <>, <Nisbah hubungan={tentang.tashih.hubungan} /></> : ''}{t('hitung.jadi_semua_dikali_kali', { kali: String(tentang.tashih.jadi / tentang.tashih.dari) })}</>} />
       )}
       <BarisInfo label={t('hasil.aul_radd')}
-        nilai={tentang.aul ? <><Istilah id="aul">{t('hitung.aul')}</Istilah> {angka(`${tentang.aul.dari} ${panah()} ${tentang.aul.menjadi}`)}</>
+        nilai={tentang.tahapPenyesuaian ? (tentang.tahapPenyesuaian.length ? tentang.tahapPenyesuaian.map(({ tahap, aul }) => aul
+            ? t('hasil.tahap_aul', { tahap: angka(String(tahap)), dari: angka(String(aul.dari)), menjadi: angka(String(aul.menjadi)) })
+            : t('hasil.tahap_radd', { tahap: angka(String(tahap)) })).join(' · ') : t('hasil.tidak_ada'))
+          : tentang.aul ? <><Istilah id="aul">{t('hitung.aul')}</Istilah> {angka(`${tentang.aul.dari} ${panah()} ${tentang.aul.menjadi}`)}</>
           : tentang.kelas === 'raddA' || tentang.kelas === 'raddB' ? <Istilah id="radd">{t('hitung.radd')}</Istilah> : t('hasil.tidak_ada')}
         keterangan={tentang.aul ? t('hitung.asal_masalah_dinaikkan_supaya_semua_bagian') : undefined} />
       {tentang.jamiah !== undefined && <BarisInfo label={<Istilah id="jamiah">{t('hitung.jami_ah')}</Istilah>} nilai={angka(String(tentang.jamiah))} keterangan={t('hitung.mas_alah_gabungan_untuk_semua_mayit')} />}

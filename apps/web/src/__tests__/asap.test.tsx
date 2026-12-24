@@ -18,7 +18,7 @@ it('alur penuh: beranda → wizard → hasil', () => {
   fireEvent.click(screen.getByLabelText('Tambah Anak laki-laki'));
   fireEvent.click(screen.getByRole('button', { name: /Lanjut: Periksa/ }));
   fireEvent.click(screen.getByRole('button', { name: /Lihat hasil/ }));
-  expect(screen.getByText('Nah, ini pembagiannya')).toBeTruthy();
+  expect(screen.getByText('Ini pembagiannya')).toBeTruthy();
 });
 
 it('autosave: kasus muncul lagi setelah render ulang', () => {

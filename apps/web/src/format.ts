@@ -61,12 +61,20 @@ export function penyebutAkhir(tabel: TabelMasalah): bigint {
  */
 export function namaOrang(graf: GrafKeluarga, statusOrang: Record<IdOrang, StatusOrang>, idOrang: IdOrang, gaya: 'sel' | 'urut' = 'sel', labelKhusus?: string): string {
   const nama = graf.orang[idOrang]?.nama;
-  const label = labelKhusus ?? labelDari(statusOrang[idOrang]);
+  const label = labelKhusus ?? labelOrang(graf, statusOrang, idOrang);
   if (nama) return `${nama} (${label})`;
-  const sePeran = Object.keys(statusOrang).filter(id => labelDari(statusOrang[id]) === label && !graf.orang[id]?.penghubung);
+  const sePeran = Object.keys(statusOrang).filter(id => labelOrang(graf, statusOrang, id) === label && !graf.orang[id]?.penghubung);
   if (sePeran.length < 2) return label;
   const indeks = sePeran.indexOf(idOrang);
   return `${label} ${gaya === 'urut' ? urutanKata(indeks, sePeran.length) : angka(String(indeks + 1))}`;
+}
+
+/** Janin dan khuntsa memegang peran anak di mesin, tetapi tidak boleh terbaca sebagai "Anak laki-laki". */
+function labelOrang(graf: GrafKeluarga, statusOrang: Record<IdOrang, StatusOrang>, id: IdOrang): string {
+  const orang = graf.orang[id];
+  if (orang?.statusHidup === 'dalamKandungan') return t('hitung.nama.janin');
+  if (orang?.khuntsa) return t('hitung.nama.anak_khuntsa');
+  return labelDari(statusOrang[id]);
 }
 
 export function labelDari(status: StatusOrang | undefined): string {

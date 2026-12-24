@@ -319,7 +319,7 @@
 
 ```json
 {
-  "id": "Kok kakek dari ibu, cucu dari anak perempuan, atau bibi tidak ada?",
+  "id": "Mengapa kakek dari ibu, cucu dari anak perempuan, atau bibi tidak ada?",
   "ar": "لماذا لا يوجد أبو الأم وأولاد البنت والعمة؟"
 }
 ```
@@ -605,7 +605,7 @@
 
 ```json
 {
-  "id": "Nggak ada? Biarkan kosong, dihitung Rp 0.",
+  "id": "Tidak ada? Biarkan kosong, dihitung Rp 0.",
   "ar": "لا يوجد؟ اتركها فارغة، تحسب صفرا."
 }
 ```
@@ -740,7 +740,7 @@
 
 ```json
 {
-  "id": "Habis ini ngapain?",
+  "id": "Langkah selanjutnya",
   "ar": "ماذا بعد؟"
 }
 ```
@@ -758,7 +758,7 @@
 
 ```json
 {
-  "id": "Ruang buat nyoba simulasi hitung waris. Masukin kasusnya, ikutin langkahnya, tiap angka dijelasin lengkap sama alasannya.",
+  "id": "Ruang untuk mencoba simulasi hitung waris. Masukkan kasusnya, ikuti langkahnya, dan tiap angka dijelaskan lengkap dengan alasannya.",
   "ar": "مساحة لتجربة حساب المواريث: أدخل المسألة، واتبع الخطوات، وكل رقم مشروح بعلته."
 }
 ```
@@ -911,7 +911,7 @@
 
 ```json
 {
-  "id": "Opsional. Kebanyakan kasus nggak butuh ini.",
+  "id": "Opsional. Kebanyakan kasus tidak membutuhkannya.",
   "ar": "اختياري. أكثر المسائل لا تحتاجه."
 }
 ```
@@ -929,7 +929,7 @@
 
 ```json
 {
-  "id": "Pastikan biaya jenazah dan hutang sudah beres.",
+  "id": "Pastikan biaya jenazah dan utang sudah diselesaikan.",
   "ar": "تأكدوا من سداد مؤن التجهيز والديون."
 }
 ```

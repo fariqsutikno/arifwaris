@@ -115,6 +115,10 @@ export function perluPeriksaCerita(kasus: Kasus): boolean {
     || Object.values(kasus.graf.orang).some(o => o.statusHidup === 'mafqud' || o.statusHidup === 'dalamKandungan' || !!o.khuntsa);
 }
 
+/** "Almarhum" atau "Almarhumah" menurut jenis kelamin pewaris; dipakai bila pewaris belum diberi nama. */
+export const sebutanAlmarhum = (graf: Kasus['graf']): string =>
+  graf.orang[graf.idPewaris]?.jenisKelamin === 'P' ? t('hitung.almarhumah') : t('hitung.almarhum');
+
 /**
  * Nama untuk kalimat: nama isian, atau sebutan hubungan ke almarhum pemilik harta ("Cucu laki-laki 1", "Istri Anak laki-laki 2"),
  * sama dengan pohon. Yang tak punya hubungan ke pemilik disebut menurut babak asalnya ("Anak laki-laki").
@@ -123,7 +127,7 @@ export function namaSingkat(kasus: Kasus, idOrang: IdOrang): string {
   const { graf } = kasus;
   const orang = graf.orang[idOrang]!;
   if (orang.nama) return orang.nama;
-  if (idOrang === graf.idPewaris) return orang.jenisKelamin === 'P' ? t('hitung.almarhumah') : t('hitung.almarhum');
+  if (idOrang === graf.idPewaris) return sebutanAlmarhum(graf);
   const mayit = adaHubungan(graf, graf.idPewaris, idOrang) ? graf.idPewaris : babakAsal(kasus, idOrang) ?? graf.idPewaris;
   return labelOrangChecklist(graf, mayit, idOrang);
 }

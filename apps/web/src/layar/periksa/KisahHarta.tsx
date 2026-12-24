@@ -3,7 +3,7 @@
 // bisa dikontrol dari luar (Ubah dipandu membukanya); tanpa prop, komponen mengurusnya sendiri.
 
 import { useEffect, useState } from 'react';
-import type { IdOrang } from '@waris/engine';
+import type { IdOrang, KeadaanGharqa } from '@waris/engine';
 import type { Kasus, Peristiwa, TanggalKira } from '../../kasus';
 import type { Aksi } from '../../keadaan';
 import { namaSingkat } from '../../keadaanOrang';
@@ -83,11 +83,18 @@ function kalimatCatatan(kasus: Kasus, jenis: string, orang: IdOrang[]): string {
   const daftar = orang.map(id => namaSingkat(kasus, id)).join(', ');
   const nama = daftar;
   switch (jenis) {
-    case 'bersamaan': return t('hitung.cerita.bersamaan', { daftar });
+    case 'bersamaan': return kalimatBersamaan(kasus.gharqa?.keadaan, daftar);
     case 'hilang': return t('hitung.cerita.hilang', { nama });
     case 'janin': return t('hitung.penutup.status_dalam_kandungan');
     default: return t('hitung.cerita.sesudah_dibagi', { nama });
   }
+}
+
+// Keadaan 13d.2 menentukan apa yang diketahui pengguna tentang urutan wafat; kalimat Periksa menyebutnya apa adanya.
+function kalimatBersamaan(keadaan: KeadaanGharqa | undefined, daftar: string): string {
+  if (keadaan === 'terlupakan') return t('hitung.cerita.bersamaan_terlupa', { daftar });
+  if (keadaan === 'berurutanTakDiketahui' || keadaan === 'tidakDiketahui') return t('hitung.cerita.bersamaan_tak_diketahui', { daftar });
+  return t('hitung.cerita.bersamaan', { daftar });
 }
 
 function kalimatPeristiwa(kasus: Kasus, peristiwa: Peristiwa): string {

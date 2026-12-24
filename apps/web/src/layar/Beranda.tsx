@@ -21,8 +21,9 @@ import { pisahKataAkhir, useCahayaIkutKursor } from '../ui/sorotan';
 import type { Sesi } from '@waris/data';
 import { ContohHidup } from './beranda/ContohHidup';
 import { KartuStreak, SapaHP } from './beranda/SapaHP';
-import { angka, panah, t } from '../terjemah';
+import { angka, NAMA_APLIKASI, panah, t } from '../terjemah';
 import { VERSI_APLIKASI } from '../versi';
+import { hapusDataPerangkat, modeUji } from '../modeUji';
 
 const JUMLAH_TANYA = 3;
 interface PropsBeranda {
@@ -126,7 +127,7 @@ export function Beranda({ kasusTerakhir, saatKeHitung, saatCoba, saatKerjakanSoa
       <footer className="br-tentang">
         <p>{t('beranda.tentang_ringkas')}</p>
         <a className="tautan-cari" href={tautanTentang()}>{t('tentang.judul')}</a>
-        <p className="versi-aplikasi">v{VERSI_APLIKASI}</p>
+        <p className="versi-aplikasi">v{VERSI_APLIKASI}{modeUji() && <> · <button type="button" className="tautan-aksi" onClick={hapusDataPerangkat}>{t('beranda.hapus_data_perangkat')}</button></>}</p>
       </footer>
     </main>
   );
