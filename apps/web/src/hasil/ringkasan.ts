@@ -130,6 +130,10 @@ export function urutkanBaris<T extends HasilOk['tabel']['baris'][number]>(daftar
 const menurutKelompok = <T extends { kelompok: Kelompok }>(daftar: T[]): T[] =>
   [...daftar].sort((a, b) => URUTAN_KELOMPOK[a.kelompok] - URUTAN_KELOMPOK[b.kelompok]);
 
+/** Dzawil arham tidak termasuk kelompok mana pun di tabel; kelompoknya hanya untuk warna, jangan ditulis. */
+export const kelompokTertulis = (ringkasan: RingkasanHasil, id: IdOrang, kelompok: Kelompok | undefined) =>
+  adalahDzawilArham(ringkasan.statusOrang[id]) ? undefined : kelompok;
+
 export function ringkasBiasa(graf: GrafKeluarga, hasil: HasilOk): RingkasanHasil {
   const penyebut = penyebutAkhir(hasil.tabel);
   const alasanPerKelompok = new Map(hasil.jejak.flatMap(langkah => (langkah.jenis === 'FARDH' ? [[langkah.kelompok, langkah.alasan.kode] as const] : [])));

@@ -1950,3 +1950,6 @@ table.faraidh{font-size:15.5px}
 
 @media (max-width:480px){.piutang-ahli-waris .kolom-bagian{display:none}}
 .versi-aplikasi { font-size: .8rem; opacity: .7; font-variant-numeric: tabular-nums; }
+.pohon-pas{width:100%;min-width:0;overflow:auto}
+/* min-width:100% + padding membuat pohon lebih lebar dari yang diukur, jadi masih menggulung setelah diskalakan. */
+.pohon-pas .pohon{box-sizing:border-box}

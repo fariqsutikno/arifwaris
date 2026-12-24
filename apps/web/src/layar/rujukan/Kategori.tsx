@@ -9,6 +9,7 @@ import { judulBab } from '../../konten/judulBab';
 import { Ikon } from '../../ui/Ikon';
 import { daftarBabDi, saringBab } from './cari';
 import { KartuAyat, KartuHadits, KartuKitab } from './KartuDalil';
+import { judulDalil } from '../../konten/judulDalil';
 
 export interface Kategori { id: string; judul: string; lead: string; jenis?: JenisDalil }
 
@@ -92,7 +93,7 @@ function KartuBab({ bab, daftar }: { bab: number; daftar: EntriRujukan[] }) {
         {daftar.map((rujukan, urutan) => (
           <li key={rujukan.kode} hidden={!semua && urutan >= BARIS_RINGKAS}>
             <a href={tautanRujukan(rujukan.kode)}>
-              <span>{rujukan.klaim}{rujukan.status === 'perluVerifikasi' ? ` ${t('rujukan.masih_dikaji_2')}` : ''}</span>
+              <span>{judulDalil(rujukan)}{rujukan.status === 'perluVerifikasi' ? ` ${t('rujukan.masih_dikaji_2')}` : ''}</span>
               <Ikon nama="buka" ukuran={16} />
             </a>
           </li>

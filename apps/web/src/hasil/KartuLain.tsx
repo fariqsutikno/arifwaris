@@ -2,6 +2,7 @@
 // Langkah selanjutnya. Semua angka dari ringkasan (engine); ubin tanpa isi tidak dirender pemanggil.
 
 import { useState, type ReactNode } from 'react';
+import { adalahDzawilArham } from './ringkasan';
 import { formatRupiah } from '../format';
 import { Ikon, type NamaIkon } from '../ui/Ikon';
 import { LANGKAH_SELANJUTNYA } from '../konten/ahwal';
@@ -45,7 +46,7 @@ export function UbinJenisMasalah({ ringkasan, daftarMayit }: { ringkasan: Ringka
         {ringkasan.taqdir ? <BarisBelumPasti ringkasan={ringkasan} />
           : ringkasan.gharqa ? <BarisGharqa ringkasan={ringkasan} daftarMayit={daftarMayit} />
           : <>
-            <BarisInfo label={t('hitung.jenis_kasus')} nilai={ringkasan.jenis === 'munasakhat' ? <Istilah id="munasakhat">{t('hitung.munasakhat')}</Istilah> : t('hasil.biasa')} />
+            <BarisInfo label={t('hitung.jenis_kasus')} nilai={jenisKasus(ringkasan)} />
             {jenis && <BarisInfo label={t('hasil.kondisi')} nilai={<Istilah id={jenis.istilah}>{jenis.nama}</Istilah>} keterangan={jenis.arti} />}
             <BarisInfo label={t('hasil.mayit')} nilai={daftarMayit.map((nama, urutan) => angka(`${urutan + 1}: ${nama}`)).join(' · ')} />
             <BarisInfo label={t('hasil.yang_dibagi')} nilai={t('hitung.harta_nama', { nama: daftarMayit[0] ?? '' })} />
@@ -185,4 +186,10 @@ export function UbinSelanjutnya() {
       </ol>
     </section>
   );
+}
+
+function jenisKasus(ringkasan: RingkasanHasil) {
+  if (ringkasan.jenis === 'munasakhat') return <Istilah id="munasakhat">{t('hitung.munasakhat')}</Istilah>;
+  const lewatDzawilArham = ringkasan.penerima.some(orang => adalahDzawilArham(ringkasan.statusOrang[orang.id]));
+  return lewatDzawilArham ? <Istilah id="dzawil-arham">{t('hitung.dzawil_arham')}</Istilah> : t('hasil.biasa');
 }

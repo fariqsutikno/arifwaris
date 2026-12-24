@@ -10,7 +10,7 @@ import type { IdOrang, TabelMasalah } from '@waris/engine';
 import type { KolomBab } from '@waris/explain';
 import { formatRupiah } from '../format';
 import type { HasilOk } from '@waris/latihan';
-import { adalahDzawilArham, teksKelompok, urutkanBaris, type RingkasanHasil } from './ringkasan';
+import { adalahDzawilArham, kelompokTertulis, teksKelompok, urutkanBaris, type RingkasanHasil } from './ringkasan';
 import type { Kelompok } from '../checklist';
 import { AngkaMasuk } from '../ui/AngkaMasuk';
 import { Istilah } from '../ui/Tooltip';
@@ -168,7 +168,7 @@ function TabelBiasa({ tabel, ringkasan, sembunyi, saatPilih }: {
             const { className, ...pemicuHover } = atribut(id);
             return (
               <tr key={id} {...pemicuHover} className={className || undefined} {...bisaDipilih(id, saatPilih)}>
-                <td className={kelas('kiri', sel('ahliWaris', [id]))}><Orang nama={orang?.nama ?? id} kelompok={orang?.kelompok} /></td>
+                <td className={kelas('kiri', sel('ahliWaris', [id]))}><Orang nama={orang?.nama ?? id} kelompok={kelompokTertulis(ringkasan, id, orang?.kelompok)} /></td>
                 {indeks === 0 && <>
                   {ada('bagian') && <td rowSpan={anggota.length} className={kelas(sel('bagian', anggota), pilih('bagian'))} data-anggota={anggota.join(' ')}>
                     {tertutup('bagian', anggota) ? RAHASIA : adalahDzawilArham(ringkasan.statusOrang[id]) ? (

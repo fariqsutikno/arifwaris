@@ -17,6 +17,7 @@ import { bisaMerekam, mulaiRekam, unduhVideo, type Rekaman } from './rekamVideo'
 import { babakDi, selSampai, urutanLinimasa, visualTerakhir, type PeragaBabak } from './urutanLinimasa';
 import { bacaMentah, simpanMentah } from '../penyimpanan';
 import { angka, t } from '../terjemah';
+import { PohonPas } from './PanelPohon';
 
 interface Props {
   linimasa: Linimasa;
@@ -46,6 +47,7 @@ export function LangkahDemiLangkah({ linimasa, babak, ringkasanAkhir, sembunyiNo
   const [kecepatan, setKecepatan] = useState<(typeof KECEPATAN)[number]>(1);
   const [suaraNyala, setSuaraNyala] = useState(() => bacaMentah(KUNCI_SUARA_SINEMA) !== 'mati');
   const [diam, setDiam] = useState(false);
+  const pohonPas = <PohonPas pohon={pohon} />;
   const [lapisan, setLapisan] = useState<'pohon' | 'tabel' | null>(null);
   const [merekam, setMerekam] = useState(false);
   const [menungguRekam, setMenungguRekam] = useState(false);
@@ -155,8 +157,8 @@ export function LangkahDemiLangkah({ linimasa, babak, ringkasanAkhir, sembunyiNo
       </header>
       <div className="badan-ldl">
         {sinema
-          ? <TampilanSinema linimasa={linimasa} urutan={urutan} indeks={indeks} babak={babak} ringkasanAkhir={ringkasanAkhir} sembunyiNominal={sembunyiNominal} pohon={pohon} />
-          : <TampilanTeks linimasa={linimasa} urutan={urutan} indeks={indeks} semua={semua} babak={babak} ringkasanAkhir={ringkasanAkhir} sembunyiNominal={sembunyiNominal} pohon={pohon} />}
+          ? <TampilanSinema linimasa={linimasa} urutan={urutan} indeks={indeks} babak={babak} ringkasanAkhir={ringkasanAkhir} sembunyiNominal={sembunyiNominal} pohon={pohonPas} />
+          : <TampilanTeks linimasa={linimasa} urutan={urutan} indeks={indeks} semua={semua} babak={babak} ringkasanAkhir={ringkasanAkhir} sembunyiNominal={sembunyiNominal} pohon={pohonPas} />}
       </div>
       <footer className="bawah-ldl">
         <div className="kemajuan-ldl">
@@ -186,7 +188,7 @@ export function LangkahDemiLangkah({ linimasa, babak, ringkasanAkhir, sembunyiNo
       {lapisan && (
         <div className="lapisan-ldl" role="dialog" aria-label={lapisan === 'pohon' ? t('langkah.pohon_keluarga') : t('langkah.tabel_faraidh')}>
           <div className="atas-lainnya"><b>{lapisan === 'pohon' ? t('langkah.pohon_keluarga') : t('langkah.tabel_faraidh')}</b><button type="button" className="tautan-ldl" onClick={() => setLapisan(null)}>{t('umum.tutup')}</button></div>
-          {lapisan === 'pohon' ? pohon : (
+          {lapisan === 'pohon' ? pohonPas : (
             <div className="wadah-tabel"><TabelLangkah kolom={linimasa.tabel[nomorBabak]!} hasil={babak[nomorBabak]!.hasil} ringkasan={babak[nomorBabak]!.ringkasan} sembunyiNominal={sembunyiNominal} {...selSampai(linimasa, urutan, indeks, nomorBabak)} kini={new Set()} /></div>
           )}
         </div>

@@ -12,6 +12,7 @@ import { tautanRujukan } from '../rute';
 import { Istilah } from '../ui/Tooltip';
 import type { Bahasa } from '../preferensi';
 import { kamusNarasi, opsiNarasi } from '../konten/kamusNarasi';
+import { judulDalil } from '../konten/judulDalil';
 
 const HURUF_ARAB = /[\u0600-\u06FF]/;
 
@@ -75,7 +76,7 @@ export function Dalil({ daftarKode, diHalamanRujukan }: { daftarKode: string[]; 
       {/* Di Hitung tiap dalil dilipat per klaim, supaya deretan dalil yang panjang tetap bisa dipindai. */}
       {daftarEntri.map(entri => diHalamanRujukan ? <div key={entri.kode}>{isi(entri)}</div> : (
         <details key={entri.kode} className="lipat-dalil">
-          <summary>{entri.klaim}</summary>
+          <summary>{judulDalil(entri)}</summary>
           <div className="isi-dalil">
             {isi(entri)}
             <a className="tautan-kecil" href={tautanRujukan(entri.kode)}>{t('rujukan.lihat_di_halaman_rujukan')}</a>
