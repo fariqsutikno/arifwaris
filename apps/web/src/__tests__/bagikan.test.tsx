@@ -6,7 +6,10 @@ import { keJson, type Kasus, kasusBaru } from '../kasus';
 import { sudahDibagikan } from '../bagikanLokal';
 import { SLUG_BAGIKAN_TAUTAN } from '../rute';
 import { DialogBagikan } from '../layar/DialogBagikan';
-import { isian, jawabSisanya } from './fixtures/isian';
+import { isian, jawabSisanya, orangBaru, tambahOrang } from './fixtures/isian';
+import { tambahBaris } from '../isianBagian';
+import { pilihKeadaan } from '../keadaanBaris';
+import { buatBagian } from '../kelompok';
 import { KasusDibagikan } from '../layar/KasusDibagikan';
 
 const kasus = () => {
@@ -148,6 +151,11 @@ const terjawabSemua = (awal: Kasus): Kasus => ({ ...awal, tirkah: { ...awal.tirk
 test.each<[string, () => Kasus, boolean]>([
   ['lama: ayah dan ibu saja', () => terjawabSemua(isian({})), true],
   ['lama: istri saja', () => terjawabSemua(jawabSisanya(isian({ pasangan: true, ayah: 'wafat', ibu: 'wafat' }))), true],
+  ['lama: cucu dari anak perempuan, dzawil arham belum ditanya', () => {
+    const putri = tambahOrang(isian({ ayah: 'wafat', ibu: 'wafat' }), 'anak', 'ANAK_PR', 'wafat');
+    const sesudah = tambahBaris(putri.kasus, buatBagian('anak', putri.id), 'ANAK_PR');
+    return terjawabSemua(jawabSisanya(pilihKeadaan(sesudah, orangBaru(putri.kasus, sesudah), 'hidup', putri.id)));
+  }, true],
   ['setengah jadi: orang tua belum dijawab', () => {
     const awal = terjawabSemua(isian({ pasangan: true }));
     return { ...awal, kelompokDijawab: { PEWARIS: ['pasangan', 'anak'] } };

@@ -8,6 +8,7 @@ import { selesaikanJalur, type Jawaban, type KunciHubungan } from '../hubunganPo
 import { dariJson, keJson, rapikanKeadaan, type Kasus } from '../kasus';
 import { anggotaBagian, bagianLengkap, buatBagian, daftarBagian } from '../kelompok';
 import { labelBawaan } from '../checklist';
+import { adaAhliWaris } from '../layar/wizard/validasi';
 import { KanvasKeluarga } from '../layar/keluarga/KanvasKeluarga';
 import { angka, bagian, isian, jawabSisanya, orangBaru, tambahOrang, tampil, type Awal } from './fixtures/isian';
 
@@ -145,13 +146,16 @@ describe('orang yang sudah tercatat lewat bagian lain [R14-5]', () => {
     expect(belumLengkap(pr.kasus)).toEqual([]);
   });
 
-  it('anak perempuan wafat punya anak: bagiannya tampil dan sudah terjawab', () => {
+  it('anak perempuan wafat punya anak: bibi tetap ditanya sebelum lanjut [R14-5]', () => {
     const putri = tambahOrang(isian(YATIM), 'anak', 'ANAK_PR', 'wafat');
     const cucu = tambahAnakDari(putri.kasus, putri.id, 'ANAK_PR');
     const kasus = jawabSisanya(cucu.kasus);
     expect(tampil(kasus, 'dzawilArham')).toBe(true);
-    expect(belumLengkap(kasus)).toEqual([]);
+    expect(belumLengkap(kasus)).toEqual(['dzawilArham:PEWARIS']);
     expect(angka(kasus)).toEqual({ [cucu.id]: '1/1' });
+    const bibi = tambahHubungan(kasus, 'bibiDariAyah');
+    expect(belumLengkap(bibi.kasus)).toEqual([]);
+    expect(angka(bibi.kasus)).toEqual({ [cucu.id]: '1/2', [bibi.id]: '1/2' });
   });
 
   it('kasus lama: bibi lewat pohon pada keluarga beranak laki-laki tetap terlihat, bisa dihapus, tidak menagih', () => {
@@ -163,6 +167,14 @@ describe('orang yang sudah tercatat lewat bagian lain [R14-5]', () => {
     expect(tampil(kasus, 'dzawilArham')).toBe(true);
     expect(bagianLengkap(kasus, bagian('dzawilArham'))).toBe(true);
     expect(tampil(hapusBaris(kasus, hasil.idBaru), 'dzawilArham')).toBe(false);
+  });
+});
+
+describe('dzawil arham sebagai satu-satunya penerima', () => {
+  it('bibi saja: keluarga dianggap cukup untuk ke Hasil', () => {
+    const { kasus } = tambahHubungan(siap(YATIM), 'bibiDariAyah');
+    expect(adaAhliWaris(kasus)).toBe(true);
+    expect(adaAhliWaris(siap(YATIM))).toBe(false);
   });
 });
 
@@ -190,12 +202,17 @@ describe('jalan keluar bila perantaranya belum tercatat', () => {
     const cucu = Object.values(terakhir.graf.orang).find(orang => orang.idIbu && orang.idIbu !== 'PEWARIS' && terakhir.graf.orang[orang.idIbu]?.idAyah === 'PEWARIS')!;
     expect(angka(terakhir)).toEqual({ [cucu.id]: '1/1' });
     expect(anggota()).toEqual([cucu.id]);
+    // Sudah ada "Ya" lewat cucu, tetapi bagiannya tetap dikunjungi; satu kali Lanjut dari sana cukup.
+    klik(/^Lanjut: Dzawil arham/);
+    expect(radio('Ya').getAttribute('aria-checked')).toBe('true');
+    expect(bagianLengkap(terakhir, bagian('dzawilArham'))).toBe(false);
+    klik(/^Lanjut/);
+    expect(bagianLengkap(terakhir, bagian('dzawilArham'))).toBe(true);
   });
 
   it('"Tidak" pada dzawil arham meminta konfirmasi yang menyebut siapa yang terhapus', () => {
     const { kasus } = tambahHubungan(siap(YATIM), 'bibiDariAyah', { nama: 'Aminah' });
     render(<Uji awal={{ ...kasus, kelompokDijawab: { ...kasus.kelompokDijawab, PEWARIS: kasus.kelompokDijawab!.PEWARIS!.filter(k => k !== 'dzawilArham') } }} />);
-    klik(/Ubah.*Dzawil arham|Dzawil arham.*Ubah|Ubah: Dzawil arham/);
     fireEvent.click(radio('Tidak'));
     expect(screen.getByRole('alertdialog').textContent).toContain('Aminah');
     expect(anggota()).toHaveLength(1);

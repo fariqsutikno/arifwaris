@@ -180,8 +180,9 @@ export function kekuranganBagian(kasus: Kasus, bagian: Bagian): Kekurangan[] {
   const belumDiisi = new Set(kasus.belumDiisi ?? []);
   const slotKosong = bagian.jenis === 'orangTua' || bagian.jenis === 'kakekNenek'
     ? slotTetap(kasus, bagian).filter(kunci => orangDenganKunci(kasus, bagian.milik, kunci).length === 0) : [];
-  // Dzawil arham yang sudah tercatat (lewat bagian lain atau pohon) sudah menjadi jawabannya sendiri.
-  const terjawabOlehAnggota = bagian.jenis === 'dzawilArham' && anggotaBagian(kasus, bagian).length > 0;
+  // Dzawil arham yang tercatat lewat bagian lain atau pohon cukup menjadi jawaban hanya bila mereka tak mendapat apa pun.
+  // [R14-5] bila berhak, bagiannya tetap harus dikunjungi: bisa masih ada yang belum tercatat.
+  const terjawabOlehAnggota = bagian.jenis === 'dzawilArham' && anggotaBagian(kasus, bagian).length > 0 && !adaJatahDzawilArham(kasus);
   return [
     // Baris tetap dijawab lewat barisnya sendiri; selama ada yang kosong, itulah yang disebut.
     ...(terjawabOlehAnggota || sudahDijawab(kasus, bagian.milik, bagian.jenis) || slotKosong.length > 0 ? [] : [{ jenis: 'jawaban' } as const]),
@@ -191,6 +192,11 @@ export function kekuranganBagian(kasus: Kasus, bagian: Bagian): Kekurangan[] {
 }
 
 export const bagianLengkap = (kasus: Kasus, bagian: Bagian): boolean => kekuranganBagian(kasus, bagian).length === 0;
+
+/** Dzawil arham yang sudah berisi tercentang "Ya": tinggal Lanjut ditekan di kartunya, selama tiap barisnya sudah rampung. */
+export const tinggalDilanjutkan = (kasus: Kasus, bagian: Bagian): boolean =>
+  bagian.jenis === 'dzawilArham' && anggotaBagian(kasus, bagian).length > 0
+  && kekuranganBagian(kasus, bagian).every(kurang => kurang.jenis === 'jawaban');
 
 function bagianPewaris(kasus: Kasus, idPewaris: IdOrang): Bagian[] {
   const perluDitanya = (kunci: KunciAhliWaris) => posisiPerluDitanya(kasus, idPewaris, kunci);

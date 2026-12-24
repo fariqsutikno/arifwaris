@@ -8,7 +8,7 @@ import type { Kasus } from '../../kasus';
 import { namaSingkat } from '../../keadaanOrang';
 import { dampakAdaKeTidak, jawabAdaTidak, tambahBaris } from '../../isianBagian';
 import {
-  anggotaBagian, awalCabang, bagianDijawab, bagianDilewati, bagianLengkap, daftarBagian, saudaraHanyaMengurangi, type Bagian, type BagianDilewati,
+  anggotaBagian, awalCabang, bagianDijawab, bagianDilewati, bagianLengkap, daftarBagian, saudaraHanyaMengurangi, tinggalDilanjutkan, type Bagian, type BagianDilewati,
 } from '../../kelompok';
 import { judulBagian, judulPendek, pertanyaanBagian, pesanKekurangan, ringkasanBagian } from '../../ringkasanBagian';
 import { t } from '../../terjemah';
@@ -54,7 +54,7 @@ export function KanvasKeluarga({ kasus, ubah, tandaiKurang, fokusBagian, fokusOr
   const sudahBerganti = useRef(false);
 
   const aktif = daftar.find(bagian => bagian.id === aktifId) ?? pertamaBelumLengkap();
-  const lengkap = bagianLengkap(kasus, aktif);
+  const lengkap = bagianLengkap(kasus, aktif) || tinggalDilanjutkan(kasus, aktif);
   const berikutnya = daftar.slice(daftar.indexOf(aktif) + 1).find(bagian => !bagianLengkap(kasus, bagian))
     ?? daftar.find(bagian => bagian.id !== aktif.id && !bagianLengkap(kasus, bagian));
 
@@ -99,6 +99,7 @@ export function KanvasKeluarga({ kasus, ubah, tandaiKurang, fokusBagian, fokusOr
       setTandaiLokal(true);
       return gulirKe(document.querySelector('[aria-invalid="true"]') ?? judulRef.current);
     }
+    if (!bagianLengkap(kasus, aktif)) ubah(k => jawabAdaTidak(k, aktif, true));
     if (berikutnya) pindahKe(berikutnya.id); else saatSelesai();
   };
   const jawabYa = (bagian: Bagian) => {

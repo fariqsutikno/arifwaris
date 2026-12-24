@@ -1,7 +1,7 @@
 // Syarat lanjut tiap langkah wizard. Menerima Kasus (null = jenis kelamin belum dipilih);
 // menyerahkan alasan dalam bahasa pengguna, dipakai bar bawah dan untuk membatasi lompatan stepper.
 
-import { hitungIsian } from '../../checklist';
+import { daftarDzawilArham, hitungIsian } from '../../checklist';
 import { labelMayit, mayitTanpaAhliWaris } from '../../latihan';
 import type { Kasus } from '../../kasus';
 import { judulPendek } from '../../ringkasanBagian';
@@ -47,5 +47,7 @@ export function langkahTerjauh(kasus: Kasus | null): number {
 export const bolehDiHasil = (kasus: Kasus | null): boolean =>
   !!kasus && !alasanBelumLengkap(kasus, 1) && adaAhliWaris(kasus);
 
+// [R14-4] dzawil arham tidak punya kunci peran, tetapi bisa menjadi satu-satunya penerima.
 export const adaAhliWaris = (kasus: Kasus): boolean =>
-  Object.values(hitungIsian(kasus.graf, kasus.graf.idPewaris)).some(daftar => (daftar?.length ?? 0) > 0);
+  Object.values(hitungIsian(kasus.graf, kasus.graf.idPewaris)).some(daftar => (daftar?.length ?? 0) > 0)
+  || daftarDzawilArham(kasus.graf, kasus.graf.idPewaris).some(id => kasus.graf.orang[id]!.statusHidup !== 'wafat');

@@ -9,7 +9,7 @@ import { selesaikanJalur, type KunciHubungan } from '../hubunganPohon';
 import { isiBarisTetap, jawabAdaTidak, orangDenganKunci, slotTetap, tambahBaris, tambahDzawilArham } from '../isianBagian';
 import { jawabLanjutan, pilihKeadaan } from '../keadaanBaris';
 import type { Kasus } from '../kasus';
-import { bagianLengkap, daftarBagian, KUNCI_PER_KELOMPOK, kunciBagian, type Bagian } from '../kelompok';
+import { anggotaBagian, bagianLengkap, buatBagian, daftarBagian, KUNCI_PER_KELOMPOK, kunciBagian, type Bagian } from '../kelompok';
 import { isian, orangBaru, tampil } from './fixtures/isian';
 
 const JUMLAH_KASUS = 300;
@@ -17,6 +17,7 @@ const JUMLAH_KASUS = 300;
 const PELUANG_TIDAK = 0.75;
 /** Ayah, ibu, kakek, nenek lebih sering sudah wafat, dengan alasan yang sama. */
 const PELUANG_HIDUP = 0.3;
+const PELUANG_ANAK_WAFAT = 0.3;
 /** Satu aliran untuk semua kasus: benih per kasus yang berdekatan menghasilkan pilihan pertama yang berkorelasi. */
 const BENIH = 20261224;
 const acakDari = (benih: number) => () => (benih = (benih * 48271) % 2147483647) / 2147483647;
@@ -38,6 +39,8 @@ function jawab(kasus: Kasus, bagian: Bagian, acak: Acak): Kasus {
         return acak() < PELUANG_HIDUP ? terisi : isiKeadaan(terisi, orangDenganKunci(terisi, bagian.milik, kunci)[0]!, bagian.milik, 'wafat');
       }, kasus);
   }
+  // Sudah berisi (dicatat lewat bagian lain): "Ya" sudah tercentang, pengguna tinggal menekan Lanjut.
+  if (bagian.jenis === 'dzawilArham' && anggotaBagian(kasus, bagian).length > 0) return jawabAdaTidak(kasus, bagian, true);
   if (acak() < PELUANG_TIDAK) return jawabAdaTidak(kasus, bagian, false);
   if (bagian.jenis === 'dzawilArham') {
     const hasil = selesaikanJalur(kasus.graf, bagian.milik, pilih(acak, HUBUNGAN_LANGSUNG), { nama: 'Zaid' });
@@ -55,6 +58,9 @@ function kasusAcak(acak: Acak): Kasus {
     kelamin: separuh() ? 'L' : 'P', pasangan: separuh(), ayah: acak() < PELUANG_HIDUP ? 'hidup' : 'wafat', ibu: acak() < PELUANG_HIDUP ? 'hidup' : 'wafat',
     anak: acak() < 0.6 ? [] : [pilih(acak, ['ANAK_LK', 'ANAK_PR'] as const)],
   });
+  for (const id of anggotaBagian(kasus, buatBagian('anak', 'PEWARIS'))) {
+    if (acak() < PELUANG_ANAK_WAFAT) kasus = isiKeadaan(kasus, id, 'PEWARIS', 'wafat');
+  }
   const BATAS_PUTARAN = 30;
   for (let putaran = 0; putaran < BATAS_PUTARAN; putaran++) {
     const belum = daftarBagian(kasus).find(satu => satu.jenis !== 'halLain' && satu.jenis !== 'kamu' && !bagianLengkap(kasus, satu));
@@ -90,7 +96,8 @@ function yangTidakDitanya(kasus: Kasus): Array<[string, Tambah]> {
   for (const jenis of ['saudara', 'jauh'] as const) {
     if (!tampil(kasus, jenis)) for (const kunci of KUNCI_PER_KELOMPOK[jenis]!) daftar.push([kunci, lewatKunci(kunci)]);
   }
-  if (!tampil(kasus, 'dzawilArham')) {
+  // Bagian yang tampil tetapi tidak pernah dikunjungi belum menanyakan apa pun.
+  if (!kasus.kelompokDijawab?.PEWARIS?.includes('dzawilArham')) {
     for (const hubungan of HUBUNGAN_LANGSUNG) daftar.push([hubungan, lewatHubungan(hubungan)]);
     daftar.push(['cucu dari anak pr', lewatYangWafat('ANAK_PR', 'ANAK_PR')], ['anak pr saudara', lewatYangWafat('SAUDARA_KANDUNG', 'ANAK_PR')]);
   }
