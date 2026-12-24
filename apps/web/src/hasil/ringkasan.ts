@@ -36,8 +36,8 @@ export interface Penerima {
 }
 
 /** Kenapa bagian seseorang ditahan (13.0b): menunggu kelahiran, kabar, kepastian, atau ingatan urutan wafat (gharqa keadaan 3). */
-export type SebabDitahan = 'bayi' | 'kabar' | 'bersamaBayi' | 'kepastian' | 'urutan';
-export interface OrangDitahan { id: IdOrang; nama: string; kunci: KunciAhliWaris | undefined; kelompok: Kelompok; sebab: SebabDitahan }
+export type SebabDitahan = 'bayi' | 'kabar' | 'bersamaBayi' | 'lewatMitra' | 'kepastian' | 'urutan';
+export interface OrangDitahan { id: IdOrang; nama: string; kunci: KunciAhliWaris | undefined; kelompok: Kelompok; sebab: SebabDitahan; mitra?: string }
 export type JenisBelumPasti = 'haml' | 'mafqud' | 'khuntsa';
 
 /** Satu harta anggota gharqa, dibagi sendiri (13d). */
@@ -260,7 +260,7 @@ function ringkasTaqdir(kasus: Kasus, hasil: TaqdirOk, jenis: 'taqdir' | 'menungg
   const orang = (id: IdOrang) => { const kunci = kunciDari(statusOrang[id]); return { id, nama: namaOrang(graf, statusOrang, id), kunci, kelompok: kelompokDari(kunci) }; };
   const penerima = menurutKelompok(Object.entries(hasil.diberikan).filter(([id, saham]) => saham > 0n && orangNyata(graf, id))
     .map(([id, saham]): Penerima => ({ ...orang(id), saham, nominal: hasil.nominal[id] ?? 0n, keterangan: '', ashabah: false })));
-  const ditahan = orangDitahan(graf, hasil.daftarDunia, hasil.diberikan, hasil.jejak).map(({ id, sebab }) => ({ ...orang(id), sebab }));
+  const ditahan = orangDitahan(graf, hasil.daftarDunia, hasil.diberikan, hasil.jejak).map(({ id, sebab, mitra }) => ({ ...orang(id), sebab, ...(mitra ? { mitra: mitra.map(idMitra => orang(idMitra).nama).join(', ') } : {}) }));
   const tidakMenerima = new Set([...penerima, ...ditahan].map(o => o.id));
   if (!hasil.daftarDunia.length) throw new Error('invarian taqdir: tanpa kemungkinan');
   const diberikanTotal = penerima.map(o => o.saham).reduce((jumlah, saham) => jumlah + saham, 0n);
@@ -288,8 +288,8 @@ const jenisBelumPasti = (graf: GrafKeluarga, id: IdOrang): JenisBelumPasti =>
   (graf.orang[id]?.statusHidup === 'dalamKandungan' ? 'haml' : graf.orang[id]?.statusHidup === 'mafqud' ? 'mafqud' : 'khuntsa');
 
 /** Yang belum menerima apa pun padahal punya bagian di salah satu kemungkinan, ditambah sumber ketidakpastian itu sendiri. */
-function orangDitahan(graf: GrafKeluarga, daftarDunia: DuniaTaqdir[], diberikan: Record<IdOrang, bigint>, jejak: LangkahJejak[]): Array<{ id: IdOrang; sebab: SebabDitahan }> {
-  const alasan = new Map(jejak.flatMap(langkah => (langkah.jenis === 'TAQDIR_PEMBERIAN' ? [[langkah.idOrang, langkah.alasan] as const] : [])));
+function orangDitahan(graf: GrafKeluarga, daftarDunia: DuniaTaqdir[], diberikan: Record<IdOrang, bigint>, jejak: LangkahJejak[]): Array<{ id: IdOrang; sebab: SebabDitahan; mitra?: IdOrang[] | undefined }> {
+  const alasan = new Map(jejak.flatMap(langkah => (langkah.jenis === 'TAQDIR_PEMBERIAN' ? [[langkah.idOrang, langkah] as const] : [])));
   const sumber = Object.keys(daftarDunia[0]?.taqdir ?? {});
   const punyaBagian = [...new Set(daftarDunia.flatMap(dunia => Object.keys(dunia.saham).filter(id => dunia.saham[id]! > 0n)))];
   // Sumber ketidakpastian selalu disebut (mis. khuntsa/mafqud yang sudah diberi aqall tetap menunggu sisanya).
@@ -299,7 +299,8 @@ function orangDitahan(graf: GrafKeluarga, daftarDunia: DuniaTaqdir[], diberikan:
     id,
     sebab: graf.orang[id]?.statusHidup === 'dalamKandungan' ? 'bayi' : graf.orang[id]?.statusHidup === 'mafqud' ? 'kabar'
       // [R13-15] [SYF] mitra ashabah haml tidak diberi apa pun (13a.4).
-      : alasan.get(id) === 'kelasD' ? 'bersamaBayi' : 'kepastian',
+      : alasan.get(id)?.alasan === 'kelasD' ? 'bersamaBayi' : alasan.get(id)?.alasan === 'lewatMitra' ? 'lewatMitra' : 'kepastian',
+    mitra: alasan.get(id)?.mitra,
   }));
 }
 
@@ -365,7 +366,7 @@ function ringkasGharqa(kasus: Kasus, hasil: GharqaSelesai): RingkasanHasil {
     sisaPembulatan: tirkah.bersih - dibagi - nominalMauquf,
     daftarSisaKeluar: nominalMauquf > 0n ? [{ id: 'mauquf', saham: nominalMauquf, nominal: nominalMauquf, judul: t('hasil.ditahan.ditahan'), keterangan: '', ditahan: true }] : [],
     tentang: { perHarta: harta.map(h => ({ nama: h.nama, jamiah: h.jamiah })) },
-    ...(nominalMauquf > 0n ? { ditahan: { nominal: nominalMauquf, orang: orangDitahan(graf, daftarDunia, diberikan, jejakSemua).filter(o => !terima.has(o.id)).map(({ id, sebab }) => ({ ...orang(id), sebab })) } } : {}),
+    ...(nominalMauquf > 0n ? { ditahan: { nominal: nominalMauquf, orang: orangDitahan(graf, daftarDunia, diberikan, jejakSemua).filter(o => !terima.has(o.id)).map(({ id, sebab, mitra }) => ({ ...orang(id), sebab, ...(mitra ? { mitra: mitra.map(idMitra => orang(idMitra).nama).join(', ') } : {}) })) } } : {}),
     gharqa: { keadaan: kasus.gharqa!.keadaan, anggota, harta },
   };
 }

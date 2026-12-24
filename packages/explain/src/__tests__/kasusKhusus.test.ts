@@ -97,3 +97,17 @@ describe('Penjelasan gharqa × taqdir (13.0b)', () => {
       'Seluruh harta ini ditahan sampai janin lahir, sesuai mazhab Maliki.');
   });
 });
+
+// [R13-15] mitra ashabah haml ikut wafat: ahli warisnya "ditahan", bukan "gugur" atau "terhalang".
+test('bagian yang turun lewat mitra janin disebut ditahan, dengan nama mitranya', () => {
+  const p = (id: string, jenisKelamin: 'L' | 'P', extra = {}) => ({ id, jenisKelamin, statusHidup: 'hidup' as const, agama: 'islam' as const, ...extra });
+  const graf: GrafKeluarga = { idPewaris: 'D', pernikahan: [{ idSuami: 'D', idIstri: 'W', status: 'utuh' }, { idSuami: 'X', idIstri: 'WX', status: 'utuh' }], orang: {
+    D: p('D', 'L', { statusHidup: 'wafat' }), W: p('W', 'P'), J: p('J', 'L', { idAyah: 'D', idIbu: 'W', statusHidup: 'dalamKandungan' }),
+    X: p('X', 'L', { idAyah: 'D', idIbu: 'W', nama: 'Umar' }), WX: p('WX', 'P', { nama: 'Aisyah' }),
+  } };
+  const { input: dasar } = TAQDIR_FIXTURES.find(butir => butir.id === 'H1-SYF')!;
+  const hasil = hitungTaqdir({ ...dasar, graf }, { urutanWafat: ['X'] });
+  if (hasil.status !== 'OK') throw new Error(hasil.status);
+  const teks = teksBagian(jelaskanTaqdir(hasil, graf, { kamus: kamusSnapshot }), 2);
+  expect(teks).toContain('Bagian Aisyah ditahan karena turun dari Umar, yang bagiannya menunggu janin lahir.');
+});

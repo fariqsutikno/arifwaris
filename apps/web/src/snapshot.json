@@ -39608,6 +39608,27 @@
    "id": "Qarabah menurut Hanafi: cara membagi per tingkat ushul (qaul Muhammad)",
    "ar": null,
    "versiTerbit": 873
+  },
+  {
+   "kunci": "narasi.taqdir.pemberian.lewat_mitra",
+   "halaman": "narasi",
+   "id": "Bagian {siapa} ditahan karena turun dari {mitra}, yang bagiannya menunggu janin lahir.",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hasil.ditahan.turun_dari_mitra",
+   "halaman": "hasil",
+   "id": "turun dari {mitra}, menunggu bayi lahir",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hasil.ditahan.dibuka_turun_dari_mitra",
+   "halaman": "hasil",
+   "id": "Dipastikan setelah bayi lahir; bagian ini turun dari {mitra}, yang bagiannya juga menunggu",
+   "ar": null,
+   "versiTerbit": 873
   }
  ]
 }

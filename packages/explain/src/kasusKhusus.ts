@@ -92,14 +92,16 @@ function pembagianSekarang(hasil: TaqdirOk, sebut: Sebut, penyusun: Penyusun): B
 
 export interface DataPemberian { jejak: TaqdirOk['jejak']; jamiah: bigint; nominal: Record<IdOrang, bigint>; adaKemungkinanLuar: boolean; teksNominal: (uang: bigint | undefined) => string }
 
-/** Satu baris per penerima: aqall, ditahan, kelas D, atau gugur — dari jejak TAQDIR_PEMBERIAN (juga dipakai harta gharqa). */
+/** Satu baris per penerima: aqall, ditahan, kelas D, turunan mitra, atau gugur — dari jejak TAQDIR_PEMBERIAN (juga dipakai harta gharqa). */
 export function barisPemberian(data: DataPemberian, sebut: Sebut, penyusun: Penyusun): BarisPenjelasan[] {
   return data.jejak.flatMap(langkah => {
     if (langkah.jenis !== 'TAQDIR_PEMBERIAN') return [];
     const siapa = sebutPenerima(penyusun, langkah.idOrang, sebut);
-    const kunci = langkah.alasan === 'kelasD' ? 'kelas_d' : langkah.alasan !== 'aqall' ? langkah.alasan
+    // [R13-15] bagian yang turun lewat mitra janin ditahan: sebut mitranya, bukan "gugur".
+    const mitra = gabungDan(penyusun, (langkah.mitra ?? []).map(id => [sebut(id)]));
+    const kunci = langkah.alasan === 'kelasD' ? 'kelas_d' : langkah.alasan === 'lewatMitra' ? 'lewat_mitra' : langkah.alasan !== 'aqall' ? langkah.alasan
       : langkah.saham === 0n ? (data.adaKemungkinanLuar ? 'gugur' : 'tidak_mendapat') : data.adaKemungkinanLuar ? 'aqall' : 'bagian';
-    return [buatBaris(taqdir(penyusun, `pemberian.${kunci}`, { siapa })
+    return [buatBaris(taqdir(penyusun, `pemberian.${kunci}`, langkah.mitra ? { siapa, mitra } : { siapa })
       .concat(langkah.saham > 0n ? kalimat` ${langkah.saham}/${data.jamiah}${data.teksNominal(data.nominal[langkah.idOrang])}.` : []), langkah.refs, [langkah.idOrang])];
   });
 }
