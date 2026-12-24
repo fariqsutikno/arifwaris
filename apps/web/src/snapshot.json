@@ -39118,6 +39118,69 @@
    "id": "{anak} tercatat lahir sesudah {almarhum} wafat, padahal wafatnya tidak sesudah {almarhum}. Periksa urutan wafatnya",
    "ar": null,
    "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.isian.pohon.saudara",
+   "halaman": "hitung",
+   "id": "{n} saudara",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.isian.pohon.kerabat_lain",
+   "halaman": "hitung",
+   "id": "{n} kerabat lain",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.isian.pohon.kerabat_ayah",
+   "halaman": "hitung",
+   "id": "{n} kerabat ayah",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.isian.pohon.kerabat_ibu",
+   "halaman": "hitung",
+   "id": "{n} kerabat ibu",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.isian.pohon.istri",
+   "halaman": "hitung",
+   "id": "{n} istri",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.isian.pohon.istri_dan_cucu",
+   "halaman": "hitung",
+   "id": "{n} istri dan cucu",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.isian.pohon.cucu",
+   "halaman": "hitung",
+   "id": "{n} cucu",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.isian.pohon.anak",
+   "halaman": "hitung",
+   "id": "{n} anak",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.isian.pohon.anak_dan_keluarganya",
+   "halaman": "hitung",
+   "id": "{n} anak dan keluarganya",
+   "ar": null,
+   "versiTerbit": 873
   }
  ]
 }
