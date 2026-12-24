@@ -104,12 +104,15 @@ function barisKhilaf(konteks: Konteks, baris: (potongan: Potongan[], refs: strin
 
 // ─── Sebutan orang ────────────────────────────────────────────────────────────
 
+/** Sebutan hubungan milik aplikasi ("saudari ayah") untuk dzawil arham; hanya dipakai di narasi Indonesia. */
+export type SebutanOrang = (id: IdOrang) => string | undefined;
+
 /**
  * Perantara sudah wafat dan dzawil arham tak punya peran di tabel (statusOrang.kunci = DZAWIL_ARHAM), jadi sebutan
  * biasa mengembalikan "kerabat" untuk semuanya. Di sini: perantara disebut menurut posisi tanzilnya ("ayah"), dzawil
  * arham sebagai "kerabat" (bernomor bila lebih dari satu), ahli waris biasa (pasangan) tetap lewat `sebutDasar`.
  */
-export function buatSebutArham(konteks: Konteks, graf: GrafKeluarga, sebutDasar: SebutArab): SebutArab {
+export function buatSebutArham(konteks: Konteks, graf: GrafKeluarga, sebutDasar: SebutArab, sebutanOrang?: SebutanOrang): SebutArab {
   const { penyusun } = konteks;
   const arab = penyusun.bahasa === 'ar';
   const kunciPerantara = new Map(konteks.daftarLangkah('DZAWIL_ARHAM_TANZIL').map(langkah => [langkah.perantara, langkah.kunciPerantara]));
@@ -126,6 +129,9 @@ export function buatSebutArham(konteks: Konteks, graf: GrafKeluarga, sebutDasar:
 
   const tunggal = (id: IdOrang): string => {
     const nama = graf.orang[id]?.nama;
+    // Sebutan dari pemanggil sudah membedakan orangnya, jadi tidak dinomori lagi.
+    const dariPemanggil = !arab && !kunciPerantara.has(id) ? sebutanOrang?.(id) : undefined;
+    if (dariPemanggil) return !nama ? dariPemanggil : sudahDisebut.has(id) ? nama : `${nama} (${dariPemanggil})`;
     const label = labelDari(id);
     if (nama) return sudahDisebut.has(id) ? nama : `${nama} (${label})`;
     const sePeran = terlibat.filter(lain => labelDari(lain) === label);

@@ -7,7 +7,7 @@ import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import type { GrafKeluarga, IdOrang, KunciAhliWaris } from '@waris/engine';
 import type { HasilOk } from '@waris/latihan';
 import { jelaskanOrang, type PenjelasanOrang } from '@waris/explain';
-import { kamusNarasi } from '../konten/kamusNarasi';
+import { kamusNarasi, opsiNarasi } from '../konten/kamusNarasi';
 import { hitungIsian, peranDariMayit } from '../checklist';
 import { formatRupiah, namaOrang } from '../format';
 import { barisBerlaku } from '../konten/ahwal';
@@ -44,7 +44,7 @@ export function ModalOrang({ id, graf, ringkasan, daftarBab, hasil, bentuk, seda
   // Gagal menyusun penjelasan baru = jatuh ke penjelasan lama; modal tetap terbuka.
   const penjelasan = useMemo(() => {
     if (!hasil) return undefined;
-    try { return jelaskanOrang(hasil, graf, id, { kamus: kamusNarasi }); } catch { return undefined; }
+    try { return jelaskanOrang(hasil, graf, id, opsiNarasi(graf)); } catch { return undefined; }
   }, [hasil, graf, id]);
 
   const dapat = ringkasan.penerima.find(orang => orang.id === id);

@@ -11,7 +11,7 @@ import type { Kasus } from '../kasus';
 import { tautanRujukan } from '../rute';
 import { Istilah } from '../ui/Tooltip';
 import type { Bahasa } from '../preferensi';
-import { kamusNarasi } from '../konten/kamusNarasi';
+import { kamusNarasi, opsiNarasi } from '../konten/kamusNarasi';
 
 const HURUF_ARAB = /[\u0600-\u06FF]/;
 
@@ -21,7 +21,7 @@ export interface BabBerjudul { judulBagian?: string; bab: BabPenjelasan }
 /** `jejakTambahan` = langkah jejak yang bukan milik engine utama (SISA_HAK, hanya bila kasus punya sudahDiterima); hanya untuk kasus biasa. */
 export function daftarBabDari(kasus: Kasus, tampil: HasilTampil, bahasa: Bahasa = 'id', jejakTambahan: LangkahJejak[] = []): BabBerjudul[] {
   if (tampil.jenis === 'biasa' && tampil.hasil.status === 'OK') {
-    return jelaskan({ ...tampil.hasil, jejak: [...tampil.hasil.jejak, ...jejakTambahan] }, kasus.graf, { bahasa: bahasa === 'ar' ? 'ar' : 'id', kamus: kamusNarasi }).daftarBab.map(bab => ({ bab }));
+    return jelaskan({ ...tampil.hasil, jejak: [...tampil.hasil.jejak, ...jejakTambahan] }, kasus.graf, { bahasa: bahasa === 'ar' ? 'ar' : 'id', ...opsiNarasi(kasus.graf) }).daftarBab.map(bab => ({ bab }));
   }
   if (tampil.jenis === 'munasakhat' && tampil.hasil.status === 'OK') {
     return jelaskanMunasakhat(tampil.hasil, kasus.graf, { kamus: kamusNarasi }).daftarBagian

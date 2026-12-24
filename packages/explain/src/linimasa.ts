@@ -5,6 +5,7 @@
 // langkah. Visual diturunkan dari jejak dan tabel engine; tidak ada aturan fikih yang dihitung ulang di sini.
 // Belum: templat tanya/logika/jembatan per tahap, munasakhat, taqdir, gharqa (PR berikutnya di rencana).
 
+import type { SebutanOrang } from './dzawilArham.js';
 import type { GrafKeluarga, IdOrang } from '@waris/engine';
 import { babAhliWaris, babBagian, babHarta, babHasil, babPembulatan, babPenyebut, babPenyesuaian, persamaanKotakAshl, type Bab } from './cerita.js';
 import { buatKonteks, type HasilOk, type Konteks } from './context.js';
@@ -51,7 +52,7 @@ export interface Linimasa { tahap: Tahap[]; tabel: KolomTabel[][]; nama?: Record
 /** Riset 29e: kotak digambar paling banyak sebanyak ini; bilangan lebih besar diwakili kotak yang dibelah. */
 export const BATAS_KOTAK = 24n;
 
-export function susunLinimasa(hasil: HasilOk, graf: GrafKeluarga, opsi: { kamus: Kamus }): Linimasa {
+export function susunLinimasa(hasil: HasilOk, graf: GrafKeluarga, opsi: { kamus: Kamus; sebutanOrang?: SebutanOrang }): Linimasa {
   // Dzawil arham: pembagi dari tanzil, bukan pipeline fardh/ashl; linimasanya sendiri (tanpa tabel bertahap).
   if (adaDzawilArham(hasil)) return susunLinimasaDzawilArham(hasil, graf, opsi);
   const konteks = buatKonteks(hasil, graf, { kamus: opsi.kamus, bahasa: 'id' });

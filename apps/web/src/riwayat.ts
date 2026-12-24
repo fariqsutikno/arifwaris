@@ -5,7 +5,8 @@
 // hari dibuang. Beda dengan tersimpan.ts: hanya yang disimpan manual lewat tombol Simpan, tanpa kedaluwarsa.
 
 import type { KunciAhliWaris } from '@waris/engine';
-import { hitungIsian, jenisDari } from './checklist';
+import { hitungIsian, jenisDari, daftarDzawilArham, peranDariMayit } from './checklist';
+import { adaJatahDzawilArham } from './ujiHipotetis';
 import { formatRupiah } from './format';
 import { dariJson, keJson, type Kasus } from './kasus';
 import { LABEL_SEHARI } from './konten/ahliWaris';
@@ -66,13 +67,27 @@ export function labelSumber(sumber: SumberRiwayat): string {
   }
 }
 
+/** Dzawil arham tidak punya kunci peran; disebut di judul hanya bila memang mendapat sesuatu. [sebutan, banyaknya] */
+function dzawilArhamPenerima(kasus: Kasus): Array<readonly [string, number]> {
+  const { graf } = kasus;
+  const orang = daftarDzawilArham(graf, graf.idPewaris).filter(id => graf.orang[id]!.statusHidup !== 'wafat');
+  if (orang.length === 0 || !adaJatahDzawilArham(kasus)) return [];
+  const banyak = new Map<string, number>();
+  for (const id of orang) {
+    const sebutan = peranDariMayit(graf, graf.idPewaris, id) ?? t('hitung.kerabat');
+    banyak.set(sebutan, (banyak.get(sebutan) ?? 0) + 1);
+  }
+  return [...banyak];
+}
+
 /** "Istri, 2 Anak perempuan, Ayah" dan "Rp 120.000.000" (atau "Data belum lengkap"). */
 export function ringkasKasus(kasus: Kasus): { judul: string; keterangan: string; lengkap: boolean } {
   const isian = hitungIsian(kasus.graf, kasus.graf.idPewaris);
-  const judul = Object.entries(isian).map(([kunci, daftar]) => {
-    const label = LABEL_SEHARI[kunci as KunciAhliWaris] ?? jenisDari(kunci as KunciAhliWaris)?.label ?? kunci;
-    return daftar!.length > 1 ? `${angka(String(daftar!.length))} ${label}` : label;
-  }).join(t('hitung.teks')) || t('hitung.belum_ada_ahli_waris');
+  const berperan = Object.entries(isian).map(([kunci, daftar]) =>
+    [LABEL_SEHARI[kunci as KunciAhliWaris] ?? jenisDari(kunci as KunciAhliWaris)?.label ?? kunci, daftar!.length] as const);
+  const judul = [...berperan, ...dzawilArhamPenerima(kasus)]
+    .map(([label, banyak]) => (banyak > 1 ? `${angka(String(banyak))} ${label}` : label))
+    .join(t('hitung.teks')) || t('hitung.belum_ada_ahli_waris');
   if (langkahTerjauh(kasus) !== LANGKAH_HASIL) return { judul, keterangan: t('hitung.data_belum_lengkap'), lengkap: false };
   const munasakhat = perluPeriksaCerita(kasus) ? t('hitung.penutup.ada_kondisi_khusus') : '';
   return { judul, keterangan: `${formatRupiah(kasus.tirkah.kotor)}${munasakhat}`, lengkap: true };

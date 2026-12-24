@@ -2,7 +2,7 @@
 
 import { fpb } from '@waris/math';
 import type { GrafKeluarga, IdOrang, StatusOrang, TabelMasalah } from '@waris/engine';
-import { jenisDari } from './checklist';
+import { jenisDari, labelBawaan } from './checklist';
 import { LABEL_SEHARI } from './konten/ahliWaris';
 import { angka, angkaLatin, t } from './terjemah';
 
@@ -55,13 +55,26 @@ export function penyebutAkhir(tabel: TabelMasalah): bigint {
 export function namaOrang(graf: GrafKeluarga, statusOrang: Record<IdOrang, StatusOrang>, idOrang: IdOrang): string {
   const nama = graf.orang[idOrang]?.nama;
   const label = labelDari(statusOrang[idOrang]);
+  if (label === TANPA_PERAN) return sebutMenurutHubungan(graf, idOrang);
   if (nama) return `${nama} (${label})`;
   const sePeran = Object.keys(statusOrang).filter(id => labelDari(statusOrang[id]) === label && !graf.orang[id]?.penghubung);
   return sePeran.length > 1 ? `${label} ${angka(String(sePeran.indexOf(idOrang) + 1))}` : label;
 }
 
+const TANPA_PERAN = 'Kerabat';
+
 export function labelDari(status: StatusOrang | undefined): string {
-  if (!status || !('peran' in status)) return 'Kerabat';
+  if (!status || !('peran' in status)) return TANPA_PERAN;
   const kunci = status.peran.kunci;
-  return kunci === 'DZAWIL_ARHAM' || kunci === 'BUKAN_AHLI_WARIS' ? 'Kerabat' : LABEL_SEHARI[kunci] ?? jenisDari(kunci)?.label ?? 'Kerabat';
+  return kunci === 'DZAWIL_ARHAM' || kunci === 'BUKAN_AHLI_WARIS' ? TANPA_PERAN : LABEL_SEHARI[kunci] ?? jenisDari(kunci)?.label ?? TANPA_PERAN;
+}
+
+/** Tanpa peran di tabel (dzawil arham, sudah wafat, bukan ahli waris): disebut seperti di isian, dari hubungannya. */
+function sebutMenurutHubungan(graf: GrafKeluarga, idOrang: IdOrang): string {
+  const sebutan = labelBawaan(graf, graf.idPewaris, idOrang);
+  if (graf.orang[idOrang]?.nama) return `${graf.orang[idOrang]!.nama} (${sebutan})`;
+  const senama = Object.values(graf.orang)
+    .filter(lain => !lain.nama && !lain.penghubung && lain.id !== graf.idPewaris && labelBawaan(graf, graf.idPewaris, lain.id) === sebutan)
+    .map(lain => lain.id);
+  return senama.length > 1 ? `${sebutan} ${angka(String(senama.indexOf(idOrang) + 1))}` : sebutan;
 }
