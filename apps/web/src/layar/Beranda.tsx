@@ -2,7 +2,7 @@
 // (kasus, belajar, soal) dari data perangkat ini, FAQ, pintu ke referensi, dan tautan ke halaman Tentang.
 // Semua angka dari penyimpanan lokal; bila kosong, tampil ajakan memulai, bukan angka nol yang menggantung.
 
-import { Suspense, useEffect, useRef, useState } from 'react';
+import { Suspense, useEffect, useRef, useState, type ReactNode } from 'react';
 import { hitungSoalDikerjakan } from '../bank/dikerjakanBank';
 import { formatAngka } from './belajar/formatJumlah';
 import { daftarFaq, daftarPelajaran, daftarSoalHitung } from '../konten/sumber';
@@ -21,6 +21,7 @@ import { pisahKataAkhir, useCahayaIkutKursor } from '../ui/sorotan';
 import type { Sesi } from '@waris/data';
 import { BlokMateri } from './malas';
 import { ContohHidup } from './beranda/ContohHidup';
+import { JalurPelajaran, PeragaKasus, PohonContoh, TabelKosong } from './beranda/Peraga';
 import { KartuStreak, SapaHP } from './beranda/SapaHP';
 import { angka, NAMA_APLIKASI, panah, t } from '../terjemah';
 import { VERSI_APLIKASI } from '../versi';
@@ -48,7 +49,9 @@ export function Beranda({ kasusTerakhir, saatKeHitung, saatCoba, saatKerjakanSoa
   const kuisTerakhir = bacaAktivitas().find(aktivitas => aktivitas.jenis === 'kuis');
   // Tanpa kasus yang sedang dimuat (misal sesudah reset), tetap tunjukkan entri riwayat terbaru,
   // supaya Beranda tidak bilang "belum ada" sementara Riwayat berisi.
-  const terakhir = kasusTerakhir ? ringkasKasus(kasusTerakhir) : entriTerbaru();
+  const entri = kasusTerakhir ? null : entriTerbaru();
+  const terakhir = kasusTerakhir ? ringkasKasus(kasusTerakhir) : entri;
+  const kasusKartu = kasusTerakhir ?? entri?.kasus;
   const adaKegiatanBelajar = jumlahSelesai > 0 || soalSelesai > 0 || !!terakhir;
   // Penanda halaman: latar sage, bingkai krem, nav menyatu dengan hero (CSS body.layar-beranda).
   useEffect(() => { document.body.classList.add('layar-beranda'); return () => document.body.classList.remove('layar-beranda'); }, []);
@@ -66,23 +69,26 @@ export function Beranda({ kasusTerakhir, saatKeHitung, saatCoba, saatKerjakanSoa
       ? { judul: terakhir.judul, keterangan: t('beranda.kasus_terakhir_keterangan', { keterangan: terakhir.keterangan }), aksi: t('beranda.lanjutkan_kasus') }
       : { judul: t('beranda.punya_kasus_sendiri'), keterangan: t('beranda.isi_keluarga_dan_hartanya'), aksi: t('beranda.mulai_hitung') }),
     tautan: TAUTAN_KALKULATOR, saatKlik: saatKeHitung,
+    peraga: kasusKartu ? <PeragaKasus kasus={kasusKartu} lengkap={terakhir?.lengkap ?? false} /> : <PohonContoh />,
   };
   const kartuBelajar: KartuLanjutan = {
     ...(!berikutnya ? { judul: t('beranda.semua_pelajaran_sudah_selesai'), keterangan: t('hitung.selesai_total_pelajaran', { selesai: jumlahSelesai, total: totalPelajaran }), aksi: t('beranda.lihat_materi') }
       : jumlahSelesai === 0 ? { judul: t('beranda.belajar_dari_awal'), keterangan: t('beranda.pelajaran_pertama_judul', { judul: berikutnya.judul }), aksi: t('beranda.mulai_belajar') }
       : { judul: berikutnya.judul, keterangan: t('beranda.pelajaran_berikutnya_progres', { selesai: angka(String(jumlahSelesai)), total: angka(String(totalPelajaran)) }), aksi: t('beranda.lanjutkan_belajar') }),
     tautan: tautanBelajar(berikutnya?.slug),
+    peraga: berikutnya && <JalurPelajaran berikutnya={berikutnya.slug} selesai={selesai} />,
   };
   // Soal yang belum dikerjakan hanya boleh tampil sebagai kode dan tingkat (susunan dan topiknya rahasia).
   const kartuSoal: KartuLanjutan = soalTerputusTerbaru && isianTerputus && saatKerjakanSoal ? {
     judul: judulSoalTampil(soalTerputusTerbaru, false),
     keterangan: t('beranda.tingkat_terisi', { tingkat: namaTingkatSoal(soalTerputusTerbaru.tingkat), terisi: angka(String(hitungTerisi(isianTerputus.isian))), total: angka(String(isianTerputus.jumlahKotak)) }),
     aksi: t('beranda.lanjutkan_soal'), saatKlik: () => saatKerjakanSoal(soalTerputusTerbaru),
+    peraga: <TabelKosong terisi={hitungTerisi(isianTerputus.isian)} total={isianTerputus.jumlahKotak} />,
   } : soalSelesai > 0 || kuisTerakhir ? {
     judul: t('hitung.jumlah_soal_hitung_dikerjakan', { jumlah: angka(formatAngka(soalSelesai)) }),
     keterangan: kuisTerakhir ? t('hitung.kuis_terakhir_judul_skor_skor', { judul: kuisTerakhir.judul, skor: kuisTerakhir.hasil ?? '' }) : t('beranda.belum_ada_kuis_yang_dikerjakan'),
-    aksi: t('beranda.lanjutkan_latihan'), tautan: tautanLatihan(),
-  } : { judul: t('beranda.coba_satu_soal'), keterangan: t('beranda.kami_pilihkan_untuk_pemula'), aksi: t('latihan.beri_aku_soal'), tautan: tautanLatihan() };
+    aksi: t('beranda.lanjutkan_latihan'), tautan: tautanLatihan(), peraga: <TabelKosong />,
+  } : { judul: t('beranda.coba_satu_soal'), keterangan: t('beranda.kami_pilihkan_untuk_pemula'), aksi: t('latihan.beri_aku_soal'), tautan: tautanLatihan(), peraga: <TabelKosong /> };
 
   return (
     <main className="halaman-beranda br-halaman">
@@ -148,10 +154,11 @@ function TanyaLipat({ entri, kasusSekarang, saatCoba }: { entri: EntriFaq; kasus
   );
 }
 
-interface KartuLanjutan { judul: string; keterangan: string; aksi: string; tautan?: string; saatKlik?: () => void }
+interface KartuLanjutan { judul: string; keterangan: string; aksi: string; tautan?: string; saatKlik?: () => void; peraga?: ReactNode }
 
-function Kartu({ judul, keterangan, aksi, tautan, saatKlik }: KartuLanjutan) {
-  const isi = <><b>{judul}</b><small>{keterangan}</small><span className="br-aksi">{aksi} <span aria-hidden="true">{panah()}</span></span></>;
+// Isi kartu hanya <span>: kartu bisa berupa <button>.
+function Kartu({ judul, keterangan, aksi, tautan, saatKlik, peraga }: KartuLanjutan) {
+  const isi = <>{peraga}<span className="br-teks"><b>{judul}</b><small>{keterangan}</small><span className="br-aksi">{aksi} <span aria-hidden="true">{panah()}</span></span></span></>;
   return tautan
     ? <a className="br-kartu" href={tautan} onClick={saatKlik}>{isi}</a>
     : <button type="button" className="br-kartu" onClick={saatKlik}>{isi}</button>;

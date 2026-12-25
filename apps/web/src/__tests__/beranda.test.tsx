@@ -1,8 +1,11 @@
 // Beranda: tim tampil di halaman Tentang; kartu Latihan jujur soal asal angka (BRD-003).
 import { fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { expect, test } from 'vitest';
+import { jalankan, kasusDariSoal } from '@waris/latihan';
 import { daftarFaq, daftarSoalHitung } from '../konten/sumber';
 import { Beranda } from '../layar/Beranda';
+import { PeragaKasus } from '../layar/beranda/Peraga';
+import { pecahanTeks, ringkas } from '../hasil/ringkasan';
 import { catatLatihan } from '../progres';
 
 const tampil = () => render(<Beranda kasusTerakhir={null} saatKeHitung={() => {}} saatCoba={() => {}} />);
@@ -37,4 +40,19 @@ test('tamu baru: sapaan menyebut apa ini + satu ajakan; tanpa isian nama dan tan
   expect(screen.getByRole('button', { name: 'Coba contoh kasus' })).toBeTruthy();
   expect(screen.queryByLabelText('Siapa namamu?')).toBeNull();
   expect(screen.queryByText(/mulai streak/i)).toBeNull();
+});
+
+test('kartu hitung: pohon contoh dari engine hanya untuk pengguna baru; pengguna lama melihat bagian ahli warisnya', () => {
+  localStorage.clear();
+  const pohon = tampil().container.querySelector('.br-pohon')!;
+  expect([...pohon.querySelectorAll('.angka')].map(angka => angka.textContent)).toEqual(['1/6', '1/6', '2/3']);
+  const kasus = kasusDariSoal(daftarSoalHitung()[0]!.kasus);
+  const lama = render(<Beranda kasusTerakhir={kasus} saatKeHitung={() => {}} saatCoba={() => {}} />).container;
+  expect(lama.querySelector('.br-pohon')).toBeNull();
+  expect(lama.querySelectorAll('.br-kartu .avatar-orang').length).toBeGreaterThan(0);
+  const siap = { ...kasus, tirkah: { ...kasus.tirkah, kotor: 72_000_000n } };
+  const ringkasan = ringkas(siap, jalankan(siap));
+  const { container } = render(<PeragaKasus kasus={siap} lengkap />);
+  expect([...container.querySelectorAll('.br-penerima b')].map(bagian => bagian.textContent))
+    .toEqual(ringkasan.penerima.slice(0, 3).map(orang => pecahanTeks(orang.saham, ringkasan.penyebut, 'sederhana')));
 });

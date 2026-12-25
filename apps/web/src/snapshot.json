@@ -39734,6 +39734,13 @@
    "id": "Hubungannya dengan ibu {nama}",
    "ar": null,
    "versiTerbit": 873
+  },
+  {
+   "kunci": "beranda.orang_lainnya",
+   "halaman": "beranda",
+   "id": "+{jumlah} orang lagi",
+   "ar": null,
+   "versiTerbit": 873
   }
  ]
 }
