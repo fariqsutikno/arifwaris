@@ -88,7 +88,8 @@ export function PohonKeluarga({ graf, isi, tetapTampil, sudahWafat, adaBelumLeng
   const pembuka = useRef<HTMLElement | null>(null);
   const layar = useSyncExternalStore(pantauUkuran, bacaUkuran);
   const adaBelum = (kelompok: Lipatan) => !!adaBelumLengkap && kelompok.isi.some(adaBelumLengkap);
-  const jangan = (id: IdOrang) => tetapTampil(id) || adalahLipatan(id);
+  // Anak dari kotak "kakek nenek ke atas" ikut bertahan, supaya kotaknya tidak menggantung.
+  const jangan = (id: IdOrang, idAyah?: IdOrang) => tetapTampil(id) || adalahLipatan(id) || (!!idAyah && adalahLipatan(idAyah));
 
   const ukur = (susunan: GrafKeluarga, terlipat: Map<IdOrang, IdOrang[]>, bentuk: Bentuk, ringkas: Map<IdOrang, Lipatan>) => ukurKotak([
     ...[...ringkas.values()].map(kelompok => ({ judul: kelompok.sebutan, kecil: [...(adaBelum(kelompok) ? [t('hitung.isian.pohon.ada_belum')] : []), t('hitung.isian.pohon.tampilkan')] })),
@@ -102,7 +103,7 @@ export function PohonKeluarga({ graf, isi, tetapTampil, sudahWafat, adaBelumLeng
   const samping = useMemo((): Susunan => {
     const lipat = lipatYangWafat(graf, sudahWafat);
     const susun = (susunan: GrafKeluarga, ringkas: Map<IdOrang, Lipatan>) => tataPohon(susunan, ukur(susunan, lipat.isi, BENTUK_SAMPING, ringkas), LEBAR_MAKS_SAMPING);
-    const hasil = ringkaskanSampaiMuat(lipat.graf, (susunan, ringkas) => { const { lebar, tinggi } = susun(susunan, ringkas); return lebar <= LEBAR_MAKS_SAMPING && tinggi <= TINGGI_NYAMAN_SAMPING; }, jangan);
+    const hasil = ringkaskanSampaiMuat(lipat.graf, (susunan, ringkas) => { const { lebar, tinggi } = susun(susunan, ringkas); return lebar <= LEBAR_MAKS_SAMPING && tinggi <= TINGGI_NYAMAN_SAMPING; }, id => jangan(id, lipat.graf.orang[id]?.idAyah));
     return { graf: hasil.graf, terlipat: lipat.isi, ringkas: hasil.lipatan, bentuk: BENTUK_SAMPING, tata: susun(hasil.graf, hasil.lipatan) };
   }, [graf, isi, tetapTampil, sudahWafat]);
 
@@ -128,7 +129,7 @@ export function PohonKeluarga({ graf, isi, tetapTampil, sudahWafat, adaBelumLeng
       return terbaik!;
     };
     const { graf: susunan, lipatan } = semua ? { graf: lipat.graf, lipatan: new Map<IdOrang, Lipatan>() }
-      : ringkaskanSampaiMuat(lipat.graf, (satu, ringkas) => susun(satu, ringkas).skala >= SKALA_TERBACA, jangan, dibuka);
+      : ringkaskanSampaiMuat(lipat.graf, (satu, ringkas) => susun(satu, ringkas).skala >= SKALA_TERBACA, id => jangan(id, lipat.graf.orang[id]?.idAyah), dibuka);
     const { bentuk, tata } = susun(susunan, lipatan);
     return { graf: susunan, terlipat: lipat.isi, ringkas: lipatan, bentuk, tata };
   }, [penuh, graf, isi, tetapTampil, sudahWafat, semua, dibuka, layar]);
@@ -164,12 +165,12 @@ export function PohonKeluarga({ graf, isi, tetapTampil, sudahWafat, adaBelumLeng
       onKeyDown={e => { if (e.key === 'Escape' && ditunjuk) { e.stopPropagation(); setDitunjuk(null); } }}>
       {tooltip && ditunjuk?.isConnected && <TooltipOrang dekat={ditunjuk}>{tooltip(ditunjuk.dataset.orang!, !!isi(ditunjuk.dataset.orang!).label)}</TooltipOrang>}
       {kepala}
-      <PratinjauPohon skalaMaks={1} interaktif tinggiMaks={TINGGI_MAKS_SAMPING}>{gambar(samping, bukaPenuh, saatPilih)}</PratinjauPohon>
+      <PratinjauPohon skalaMaks={1} skalaMin={SKALA_TERBACA} interaktif tinggiMaks={TINGGI_MAKS_SAMPING}>{gambar(samping, bukaPenuh, saatPilih)}</PratinjauPohon>
       {legenda?.(tampil(samping))}
       <button type="button" className="tautan-teks tautan-pohon-lengkap" onClick={bukaPenuh}>{t('hitung.kanvas.pohon_lengkap')}</button>
     </div>
     {lengkap && createPortal(<div className="pohon-baru"><PohonLayarPenuh key={`${semua}|${[...dibuka].join()}`} ukuranLayar={String(layar)} fokus={terakhirDibuka ? `[data-orang="${terakhirDibuka}"]` : '.w-almarhum'}
-      zoomPasMaks={ZOOM_PENUH_MAKS} pohon={gambar(lengkap, bukaKelompok)} saatTutup={tutupPenuh} bisaKetukOrang={false} kepala={kepala}
+      zoomPasMaks={ZOOM_PENUH_MAKS} zoomPasMin={SKALA_TERBACA} pohon={gambar(lengkap, bukaKelompok)} saatTutup={tutupPenuh} bisaKetukOrang={false} kepala={kepala}
       {...(tooltip ? { penjelasanOrang: (id: IdOrang) => tooltip(id, false) } : {})}
       legenda={<>{legenda?.(tampil(lengkap))}
         {adaLipatan && <button type="button" className="lipat-lagi" onPointerDown={e => e.stopPropagation()} onClick={() => { setTerakhirDibuka(null); setSemua(true); }}>{t('hitung.isian.pohon.tampilkan_semua')}</button>}

@@ -22,3 +22,13 @@ test.each(EKSTREM)('$nama', ({ nama, ukuran }) => {
   periksa(kecil, `${nama} ringkas`);
   expect(kecil.lebar).toBeLessThan(600); expect(kecil.tinggi).toBeLessThan(700);
 });
+
+test.each(EKSTREM)('$nama: sebagian penerima tetap tampil dan garisnya utuh', ({ nama, ukuran }) => {
+  const { graf } = keluargaEkstrem(ukuran).kasus;
+  const penerima = Object.keys(graf.orang).filter((_, i) => i % 9 === 4);
+  const ringkas = ringkaskanSampaiMuat(graf, () => false, id => penerima.includes(id));
+  expect(Object.keys(ringkas.graf.orang)).toEqual(expect.arrayContaining(penerima));
+  const tata = tataPohon(ringkas.graf, U, 430);
+  periksa(tata, `${nama} penerima`);
+  expect([...tata.kotak.keys()].sort()).toEqual(Object.keys(ringkas.graf.orang).sort());
+});

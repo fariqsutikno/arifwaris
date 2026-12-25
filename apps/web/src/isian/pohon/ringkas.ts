@@ -1,5 +1,5 @@
 // Pohon kecil: kelompok orang dilipat jadi satu kotak, bertahap dari yang paling jauh dari almarhum, hanya sampai pohonnya muat.
-// Yang punya harta sendiri (wafat belakangan) tidak pernah dilipat, karena pohonnya bisa dibuka dari pilihan harta.
+// Yang punya harta sendiri dan yang mendapat bagian tidak pernah dilipat, begitu juga penyambung garisnya [Pemilik].
 import type { GrafKeluarga, IdOrang, Orang } from '@waris/engine';
 import { t } from '../../terjemah';
 
@@ -9,7 +9,9 @@ const AWALAN_RINGKAS = 'RINGKAS:';
 const ISTRI_TANPA_LIPAT = 2;
 const ANAK_TANPA_LIPAT = 4;
 
-interface Kelompok { id: string; sebutan: (n: number) => string; isi: IdOrang[]; dihitung?: number; induk?: Pick<Orang, 'idAyah' | 'idIbu'>; menikahDengan?: IdOrang;
+interface Kelompok { id: string; sebutan: (n: number) => string; isi: IdOrang[];
+  /** Yang disebut jumlahnya di kotak, kalau tidak semua isinya. */
+  dihitung?: IdOrang[]; induk?: Pick<Orang, 'idAyah' | 'idIbu'>; menikahDengan?: IdOrang;
   /** Kotaknya menggantikan orang tua yang dilipat, jadi anak mereka tetap tersambung. */
   jadiOrangTua?: boolean }
 
@@ -30,7 +32,7 @@ function lipat({ graf, lipatan }: GrafRingkas, { id, sebutan, isi, dihitung, ind
   const pernikahan = graf.pernikahan.filter(n => orang[n.idSuami] && orang[n.idIstri]);
   return {
     graf: { ...graf, orang, pernikahan: menikahDengan ? [...pernikahan, { idSuami: menikahDengan, idIstri: kotak, status: 'utuh' }] : pernikahan },
-    lipatan: new Map([...[...lipatan].filter(([satu]) => !hilang.has(satu)), [kotak, { sebutan: sebutan(dihitung ?? semuaIsi.length), isi: semuaIsi }]]),
+    lipatan: new Map([...[...lipatan].filter(([satu]) => !hilang.has(satu)), [kotak, { sebutan: sebutan(dihitung?.filter(satu => semuaIsi.includes(satu)).length || semuaIsi.length), isi: semuaIsi }]]),
   };
 }
 
@@ -42,7 +44,7 @@ const TAHAP: Array<(graf: GrafKeluarga, lipatan: Map<IdOrang, Lipatan>) => Kelom
     const jauh = Object.keys(graf.orang).filter(id => !langsung.has(id) && !garisSaudara.includes(id));
     const anakLangsung = jauh.map(id => graf.orang[id]!).filter(o => [o.idAyah, o.idIbu].some(satu => satu && langsung.has(satu)));
     return [
-      { id: 'SAUDARA', sebutan: n => t('hitung.isian.pohon.saudara', { n }), isi: garisSaudara, dihitung: saudara.length, induk: pewaris },
+      { id: 'SAUDARA', sebutan: n => t('hitung.isian.pohon.saudara', { n }), isi: garisSaudara, dihitung: saudara, induk: pewaris },
       ...(anakLangsung.length ? [{ id: 'KERABAT', sebutan: (n: number) => t('hitung.isian.pohon.kerabat_lain', { n }), isi: jauh, induk: anakLangsung[0]! }] : []),
     ];
   },
@@ -51,8 +53,8 @@ const TAHAP: Array<(graf: GrafKeluarga, lipatan: Map<IdOrang, Lipatan>) => Kelom
     const cucu = isi.map(id => graf.orang[id]!).filter(o => o.idAyah === anak.id || o.idIbu === anak.id);
     const istri = graf.pernikahan.filter(n => n.idSuami === anak.id).map(n => n.idIstri);
     // Anak beristri dua atau lebih: istri-istrinya ikut dilipat, supaya anaknya tetap satu kotak di daftar.
-    if (istri.length > 1) return { id: `CUCU:${anak.id}`, sebutan: n => t('hitung.isian.pohon.istri_dan_cucu', { n }), isi: [...istri, ...isi], dihitung: istri.length + cucu.length, induk: { idAyah: anak.id } };
-    return { id: `CUCU:${anak.id}`, sebutan: n => t('hitung.isian.pohon.cucu', { n }), isi, dihitung: cucu.length, induk: indukBersama(cucu) };
+    if (istri.length > 1) return { id: `CUCU:${anak.id}`, sebutan: n => t('hitung.isian.pohon.istri_dan_cucu', { n }), isi: [...istri, ...isi], dihitung: [...istri, ...cucu.map(o => o.id)], induk: { idAyah: anak.id } };
+    return { id: `CUCU:${anak.id}`, sebutan: n => t('hitung.isian.pohon.cucu', { n }), isi, dihitung: cucu.map(o => o.id), induk: indukBersama(cucu) };
   }),
   graf => {
     const { keturunan, langsung, garisSaudara, orangTua } = kerabatDekat(graf);
@@ -74,9 +76,41 @@ const TAHAP: Array<(graf: GrafKeluarga, lipatan: Map<IdOrang, Lipatan>) => Kelom
   },
   (graf, lipatan) => {
     const anak = anakPewaris(graf);
-    return [{ id: 'KETURUNAN', sebutan: n => t('hitung.isian.pohon.anak_dan_keluarganya', { n }), dihitung: anak.flatMap(o => lipatan.get(o.id)?.isi ?? [o.id]).length, isi: kerabatDekat(graf).keturunan(graf.idPewaris), induk: indukBersama(anak) }];
+    return [{ id: 'KETURUNAN', sebutan: n => t('hitung.isian.pohon.anak_dan_keluarganya', { n }), dihitung: anak.flatMap(o => lipatan.get(o.id)?.isi ?? [o.id]), isi: kerabatDekat(graf).keturunan(graf.idPewaris), induk: indukBersama(anak) }];
   },
 ];
+
+/** `ids` beserta orang yang menyambungnya ke almarhum: leluhur mereka sampai bertemu garis atas almarhum, lalu garis itu turun. */
+function besertaPenyambung(graf: GrafKeluarga, ids: IdOrang[]): Set<IdOrang> {
+  const orangTua = (id: IdOrang) => [graf.orang[id]?.idAyah, graf.orang[id]?.idIbu].filter((satu): satu is IdOrang => !!satu && !!graf.orang[satu]);
+  /** Jarak ke atas dari almarhum: 0 dia sendiri, 1 ayah ibunya, dan seterusnya. */
+  const jarak = new Map<IdOrang, number>([[graf.idPewaris, 0]]);
+  for (const [id, n] of jarak) for (const atas of orangTua(id)) jarak.set(atas, n + 1);
+  const hasil = new Set(ids);
+  let teratas = 0;
+  for (const id of hasil) {
+    const n = jarak.get(id);
+    if (n === undefined) for (const atas of orangTua(id)) hasil.add(atas);
+    else teratas = Math.max(teratas, n);
+  }
+  for (const [id, n] of jarak) if (n <= teratas) hasil.add(id);
+  return hasil;
+}
+
+/** Yang bertahan dikeluarkan dari kelompok; sisanya digantung pada orang tuanya yang masih tampil. */
+function tanpaYangBertahan(graf: GrafKeluarga, kelompok: Kelompok, bertahan: ReadonlySet<IdOrang>): Kelompok {
+  const isi = kelompok.isi.filter(id => !bertahan.has(id));
+  if (isi.length === kelompok.isi.length) return kelompok;
+  const dilipat = new Set(isi);
+  // Garis ke orang yang masih tampil: orang tua yang ikut dilipat tidak dihitung.
+  const masihTampil = (atas?: IdOrang) => (atas && !dilipat.has(atas) ? atas : undefined);
+  const teratas = isi.map(id => graf.orang[id]!).map(o => ({ ...o, idAyah: masihTampil(o.idAyah), idIbu: masihTampil(o.idIbu) }) as Orang)
+    .filter(o => o.idAyah || o.idIbu);
+  const induk = indukBersama(teratas);
+  // Sisanya menggantung di orang tua yang berbeda-beda: satu kotak tidak bisa digaris, jadi tidak dilipat.
+  if (teratas.length && !induk.idAyah && !induk.idIbu) return { ...kelompok, isi: [] };
+  return { ...kelompok, isi, induk };
+}
 
 /** Cucu dari anak X sedang dibuka: X sendiri tidak boleh ikut terlipat. */
 const anggotaKotak = (kotak: IdOrang, isi: IdOrang[]) => kotak.startsWith(`${AWALAN_RINGKAS}CUCU:`) && isi.includes(kotak.slice(`${AWALAN_RINGKAS}CUCU:`.length));
@@ -107,13 +141,15 @@ function kerabatDekat(graf: GrafKeluarga) {
 
 /** `dibuka` = kotak yang sengaja ditampilkan pengguna; kelompok lain tetap dilipat supaya yang dibuka tidak tenggelam. */
 export function ringkaskanSampaiMuat(graf: GrafKeluarga, muat: (graf: GrafKeluarga, lipatan: Map<IdOrang, Lipatan>) => boolean, jangan: (id: IdOrang) => boolean, dibuka: ReadonlySet<IdOrang> = new Set()): GrafRingkas {
+  const bertahan = besertaPenyambung(graf, Object.keys(graf.orang).filter(jangan));
   let kini: GrafRingkas = { graf, lipatan: new Map() };
   for (const kelompok of TAHAP) {
     if (muat(kini.graf, kini.lipatan)) break;
     // Satu orang tidak dilipat: kotaknya sama besar, tetapi namanya hilang.
     for (const satu of kelompok(kini.graf, kini.lipatan)) {
       const memuatYangDibuka = [...dibuka].some(id => id === `${AWALAN_RINGKAS}${satu.id}` || anggotaKotak(id, satu.isi));
-      if (satu.isi.length > 1 && !satu.isi.some(jangan) && !memuatYangDibuka) kini = lipat(kini, satu);
+      const sisa = tanpaYangBertahan(kini.graf, satu, bertahan);
+      if (sisa.isi.length > 1 && !memuatYangDibuka) kini = lipat(kini, sisa);
     }
   }
   return kini;

@@ -35,12 +35,12 @@ export function PohonIsian({ kasus, sedangDiisi, saatPilih }: Props) {
   if (pilihan && pilihan.saatMengisi !== sedangDiisi) setPilihan(null);
   const harta = pilihan && almarhum.includes(pilihan.harta) ? pilihan.harta
     : almarhum.includes(sedangDiisi) ? sedangDiisi : kasus.graf.idPewaris;
-  const { isi, warna, pasti } = useMemo(() => bacaOrang(kasus, harta), [kasus, harta]);
+  const { isi, warna, pasti, penerima } = useMemo(() => bacaOrang(kasus, harta), [kasus, harta]);
   const dilipat = useMemo(() => ({
-    tetapTampil: (id: IdOrang) => daftarAlmarhum(kasus).includes(id),
+    tetapTampil: (id: IdOrang) => daftarAlmarhum(kasus).includes(id) || !!penerima?.has(id),
     sudahWafat: (id: IdOrang) => keadaanOrang(kasus, id) === 'wafatSebelum' && !kasus.belumDiisi?.includes(id),
     adaBelumLengkap: (id: IdOrang) => !!kasus.belumDiisi?.includes(id),
-  }), [kasus]);
+  }), [kasus, penerima]);
   if (Object.keys(kasus.graf.orang).length < 2) return null;
 
   const pilihHarta = almarhum.length > 1 && (
@@ -61,7 +61,7 @@ export function PohonIsian({ kasus, sedangDiisi, saatPilih }: Props) {
 }
 
 /** Isi kotak tiap orang saat harta `mayit` dibagi: nama besar, hubungannya di bawah, lalu keadaannya. */
-function bacaOrang(kasus: Kasus, mayit: IdOrang): { isi: (id: IdOrang) => IsiKotak; warna: (id: IdOrang) => Warna; pasti: boolean } {
+function bacaOrang(kasus: Kasus, mayit: IdOrang): { isi: (id: IdOrang) => IsiKotak; warna: (id: IdOrang) => Warna; pasti: boolean; penerima: Set<IdOrang> | null } {
   const { graf } = kasus;
   const penerima = penerimaHarta(kasus, mayit);
   const urutan = [graf.idPewaris, ...orangDalamKejadian(kasus.urutanWafat)];
@@ -108,7 +108,7 @@ function bacaOrang(kasus: Kasus, mayit: IdOrang): { isi: (id: IdOrang) => IsiKot
     tersimpan.set(id, ada);
     return ada;
   };
-  return { isi, warna, pasti };
+  return { isi, warna, pasti, penerima };
 }
 
 /** Siapa dia dan keadaannya, lalu hasilnya per harta. */

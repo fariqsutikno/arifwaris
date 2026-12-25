@@ -20,10 +20,10 @@ const JARAK_PAS_PX = 16;
 const FAKTOR_RUANG_PAS = 0.94;
 const RUANG_PETUNJUK_PX = 40;
 
-/** Skala dan posisi "pas": muat seluruhnya bila skala hasilnya masih terbaca, jika tidak sebesar ZOOM_PAS_MIN dan mulai dari kiri atas. */
-export function posisiPas(kotakLebar: number, kotakTinggi: number, isiLebar: number, isiTinggi: number, zoomMaks = 1): { z: number; x: number; y: number } {
+/** Skala dan posisi "pas": muat seluruhnya bila skala hasilnya masih terbaca, jika tidak sebesar zoomMin dan mulai dari kiri atas. */
+export function posisiPas(kotakLebar: number, kotakTinggi: number, isiLebar: number, isiTinggi: number, zoomMaks = 1, zoomMin = ZOOM_PAS_MIN): { z: number; x: number; y: number } {
   const muat = Math.min((kotakLebar / isiLebar) * FAKTOR_RUANG_PAS, (kotakTinggi / isiTinggi) * FAKTOR_RUANG_PAS, zoomMaks === 1 ? FAKTOR_RUANG_PAS : zoomMaks);
-  const z = Math.max(muat, ZOOM_PAS_MIN);
+  const z = Math.max(muat, zoomMin);
   const tengah = (kotak: number, isi: number) => Math.max(JARAK_PAS_PX, (kotak - isi * z) / 2);
   return { z, x: tengah(kotakLebar, isiLebar), y: tengah(kotakTinggi, isiTinggi) };
 }
@@ -35,6 +35,7 @@ interface Props {
   zoomAwal?: number;
   /** Pohon kecil di layar lebar boleh diperbesar sampai segini saat "pas ke layar". Bila tetap tak muat, `fokus` diletakkan di tengah. */
   zoomPasMaks?: number;
+  zoomPasMin?: number;
   fokus?: string;
   /** Isi tooltip saat kursor, ketukan, atau fokus ada di satu orang (`data-orang`). */
   penjelasanOrang?: (id: string) => ReactNode;
@@ -52,7 +53,7 @@ interface Props {
   bisaKetukOrang?: boolean;
 }
 
-export function PohonLayarPenuh({ pohon, zoomAwal = 1, legenda, sembunyiNominal, saatSembunyi, saatEkspor, saatTutup, bisaKetukOrang = true, zoomPasMaks = 1, fokus = '.w-almarhum', penjelasanOrang, kepala, ukuranLayar }: Props) {
+export function PohonLayarPenuh({ pohon, zoomAwal = 1, legenda, sembunyiNominal, saatSembunyi, saatEkspor, saatTutup, bisaKetukOrang = true, zoomPasMaks = 1, zoomPasMin, fokus = '.w-almarhum', penjelasanOrang, kepala, ukuranLayar }: Props) {
   const [ditunjuk, setDitunjuk] = useState<HTMLElement | null>(null);
   useKunciGulir();
   const panggung = useRef<HTMLDivElement>(null);
@@ -71,7 +72,7 @@ export function PohonLayarPenuh({ pohon, zoomAwal = 1, legenda, sembunyiNominal,
     if (!kotak || !pohonEl) return;
     if (zoomPasMaks === 1) { setPos(posisiPas(kotak.width, kotak.height, pohonEl.offsetWidth, pohonEl.offsetHeight)); return; }
     const tinggi = kotak.height - (panggung.current!.querySelector<HTMLElement>('.pohon-penuh-legenda')?.offsetHeight ?? 0) - RUANG_PETUNJUK_PX;
-    const utuh = posisiPas(kotak.width, tinggi, pohonEl.offsetWidth, pohonEl.offsetHeight, zoomPasMaks);
+    const utuh = posisiPas(kotak.width, tinggi, pohonEl.offsetWidth, pohonEl.offsetHeight, zoomPasMaks, zoomPasMin);
     const pusat = pohonEl.querySelector<HTMLElement>(fokus)?.closest<HTMLElement>('.tempat') ?? undefined;
     const geser = (ruang: number, ukuranIsi: number, awal: number, tengah?: number) => (ukuranIsi * utuh.z <= ruang || tengah === undefined ? awal
       : Math.min(JARAK_PAS_PX, Math.max(ruang - ukuranIsi * utuh.z - JARAK_PAS_PX, ruang / 2 - tengah * utuh.z)));

@@ -206,7 +206,10 @@ Pemilik menyerahkan caranya. Aturan yang dipasang di mockup **[Usulan]**:
 | Semua orang | Tidak ditampilkan | "Tampilkan semua orang", berpusat di almarhum, bisa digeser dan di-zoom |
 
 Urutan melipat, berhenti begitu muat: saudara dan kerabat jauh → cucu → kakek nenek ke atas → istri (lebih dari dua) → anak
-(lebih dari empat) → semua keturunan. Ayah, ibu, dan orang yang hartanya sedang dibagi tidak pernah dilipat. Kotak lipatan
+(lebih dari empat) → semua keturunan. Ayah, ibu, dan orang yang hartanya sedang dibagi tidak pernah dilipat.
+Yang menurut hitungan sementara mendapat bagian dari harta yang dipilih juga tidak pernah dilipat, begitu juga penyambung
+garisnya; sisa kelompoknya hanya dilipat bila masih bisa digaris ke satu orang tua. Kalau karena itu pohonnya tidak muat,
+pohonnya digeser dan tidak diperkecil di bawah skala terbaca (0,75) **[Pemilik]**. Kotak lipatan
 menyebut jumlah orangnya, dan "ada yang belum lengkap" bila perlu.
 
 ### 7.3 Hasil uji keluarga ekstrem
