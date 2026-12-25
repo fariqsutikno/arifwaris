@@ -24,9 +24,9 @@ const SAUDARA: KunciAhliWaris[] = ['SAUDARA_KANDUNG', 'SAUDARI_KANDUNG', 'SAUDAR
 const JAUH: KunciAhliWaris[] = ['KEPONAKAN_KANDUNG', 'KEPONAKAN_SEBAPAK', 'PAMAN_KANDUNG', 'PAMAN_SEBAPAK', 'SEPUPU_KANDUNG', 'SEPUPU_SEBAPAK'];
 const KAKEK_NENEK: KunciAhliWaris[] = ['KAKEK', 'NENEK_DARI_AYAH', 'NENEK_DARI_IBU'];
 
+/** Orang tetap di pertanyaan tempat ia ditambahkan (`tempat:`). Bila pertanyaan itu sudah tidak ada, ia dicarikan tempat lain. */
 export const daftarKartu: (kasus: Kasus) => Kartu[] = sekali((kasus: Kasus) => susunSemua(kasus));
 
-/** Orang tetap di pertanyaan tempat ia ditambahkan (`tempat:`). Bila pertanyaan itu sudah tidak ada, ia dicarikan tempat lain. */
 /** Pertanyaan tempat seseorang dijawab, dan almarhum pemilik kartunya; tujuan tautan "ubah" dari Periksa dan Hasil. */
 export function tempatOrang(kasus: Kasus, id: IdOrang): { idTanya: string; milik: IdOrang } | undefined {
   for (const kartu of daftarKartu(kasus)) {
@@ -563,9 +563,6 @@ function tanyaSebabWafat(l: Lembar, calon: IdOrang[]): void {
 }
 
 // ─── Kelengkapan ──────────────────────────────────────────────────────────────
-
-/** Ditaruh di `jawaban` begitu layar Keluarga baru mengubah kasus; ikut tersimpan, dan tanpa ":" tidak pernah dibuang. */
-export const TANDA_LAYAR_BARU = 'layarBaru';
 
 /** Satu bacaan untuk bar bawah, syarat lanjut, dan status Periksa. */
 export function ringkasKelengkapan(kasus: Kasus): { sisa: number; pertama: Pertanyaan | null; adaKerabatHidup: boolean } {

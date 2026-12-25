@@ -3,7 +3,8 @@ import { render, screen } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
 import type { KejadianWafat } from '@waris/engine';
 import { kasusMG1, kasusMG5 } from '../../../../packages/latihan/src/__tests__/fixtures/kasusV5';
-import { geserUrutan, jawabUrutanTertunda, orangUrutanBelumPasti } from '../antreanUrutan';
+import { geserUrutan } from '../antreanUrutan';
+import { semua } from '../isian/__tests__/keluargaUji';
 import { ringkas } from '../hasil/ringkasan';
 import type { Kasus } from '../kasus';
 import { daftarAlmarhum, keadaanOrang, terapkanKeadaan } from '../keadaanOrang';
@@ -27,7 +28,6 @@ describe('kelompok di urutan wafat', () => {
   it('digeser dan disisipi utuh; anggota yang ternyata hidup keluar dan sisanya menjadi orang biasa', () => {
     const kasus = denganDC();
     expect(geserUrutan(kasus, 'C', 1).urutanWafat).toEqual(['DC', BC]);
-    expect(jawabUrutanTertunda(kasus, 'DC', 'C', 'sebelum').urutanWafat).toEqual(['DC', BC]);
     expect(mulaiSisip(kasus, 'C')).toMatchObject({ awal: 1, calon: ['DC'] });
     expect(terapkanKeadaan(kasus, 'C', { jenis: 'hidup' }).urutanWafat).toEqual(['B', 'DC']);
   });
@@ -42,7 +42,7 @@ describe('kelompok di urutan wafat', () => {
   it('diurutkan menurut tahun anggotanya, dan anggotanya tidak ditanya urutannya', () => {
     const wafat = (tahun: number) => ({ wafat: { tahun, kiraKira: false } });
     expect(urutkanMenurutTahun({ ...denganDC(), waktu: { C: wafat(2020), DC: wafat(2019) } }).urutanWafat).toEqual(['DC', BC]);
-    expect(orangUrutanBelumPasti(denganDC())).toEqual(['DC']);
+    expect(semua(denganDC()).find(p => p.id === 'urutan:B:C')?.kurang ?? null).toBeNull();
   });
 
   it('daftar urutan menulis satu baris per kejadian', () => {

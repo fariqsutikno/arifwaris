@@ -1,30 +1,49 @@
 // Jawaban isian lama (versi 1–4: per kelompok, hamil, urutan yang ditunda) → `jawaban` per pertanyaan. Menerima Kasus
-// yang baru dibaca; menyerahkan Kasus dengan orang yang sama. Satu-satunya perubahan yang dibaca engine: urutan
+// yang baru dibaca beserta jawaban lamanya; menyerahkan Kasus dengan orang yang sama. Satu-satunya perubahan yang dibaca engine: urutan
 // "bersamaan atau tidak tahu" menjadi kelompok [R13-10].
 
 import { orangDalamKejadian, type IdOrang, type KejadianWafat } from '@waris/engine';
 import { daftarPeranDari } from './grafAhliWaris.js';
-import type { Kasus, Kelompok, TanggalKira } from './kasus.js';
+import type { Kasus, TanggalKira } from './kasus.js';
+
+export const KELOMPOK = ['pasangan', 'anak', 'orangTua', 'kakekNenek', 'saudara', 'jauh', 'saudaraKakek', 'anakBersama', 'halLain', 'dzawilArham'] as const;
+export type Kelompok = typeof KELOMPOK[number];
+/** Kelompok yang ikut tercakup checklist ahli waris; dzawil arham tidak pernah ada di sana, jadi tidak boleh dianggap sudah dijawab. */
+export const KELOMPOK_CHECKLIST: readonly Kelompok[] = KELOMPOK.filter(kelompok => kelompok !== 'dzawilArham');
+
+/** Jawaban isian lama (versi 1–4). Tidak disimpan lagi: dibaca sekali lalu diubah menjadi `jawaban`. */
+export interface IsianLama {
+  kelompokDijawab?: Record<IdOrang, Kelompok[]>;
+  hamilDijawab?: IdOrang[];
+  urutanDijawab?: IdOrang[];
+  urutanDitunda?: Array<{ a: IdOrang; b: IdOrang; bersamaan: boolean }>;
+}
+
+/**
+ * Di `jawaban`: kasusnya tidak diisi lewat pertanyaan (berkas versi 1–4, contoh, soal), jadi Hasil tidak menagih kelengkapan.
+ * Dilepas begitu jawabannya diubah di layar Keluarga. `susunan` = susunan cepat: Ayah dan Ibu yang belum disebut tetap ditanya.
+ */
+export const TANDA_DARI_LUAR = 'dariLuar';
 
 const PERAN_KELOMPOK: Partial<Record<Kelompok, RegExp>> = {
   saudara: /^SAUDAR/, jauh: /^(KEPONAKAN|PAMAN|SEPUPU)/, dzawilArham: /^DZAWIL_ARHAM/,
 };
 const yaTidak = (ada: boolean): string => (ada ? 'ya' : 'tidak');
 
-export function migrasiJawaban(kasus: Kasus, urutanSudahPasti: boolean): Kasus {
-  const { urutanWafat, sisaBelumPasti } = gabungYangBersamaan(kasus);
+export function migrasiJawaban(kasus: Kasus, lama: IsianLama, urutanSudahPasti: boolean): Kasus {
+  const urutanWafat = gabungYangBersamaan(kasus, lama);
   const jawaban = {
-    ...jawabanKelompok(kasus),
-    ...jawabanHamil(kasus),
-    ...jawabanUrutan(kasus, urutanWafat, urutanSudahPasti),
+    ...jawabanKelompok(kasus, lama),
+    ...jawabanHamil(kasus, lama),
+    ...jawabanUrutan(kasus, lama, urutanWafat, urutanSudahPasti),
+    [TANDA_DARI_LUAR]: 'ya',
   };
-  const { belumPasti: _lama, ...dasar } = kasus;
-  return { ...dasar, urutanWafat, jawaban, ...(sisaBelumPasti.length ? { belumPasti: sisaBelumPasti } : {}) };
+  return { ...kasus, urutanWafat, jawaban };
 }
 
 /** Kelompok yang sudah dijawab ("Tidak" juga jawaban). Orang tua, kakek, dan nenek terbaca dari graf. */
-function jawabanKelompok(kasus: Kasus): Record<string, string> {
-  return Object.fromEntries(Object.entries(kasus.kelompokDijawab ?? {}).flatMap(([milik, daftar]) =>
+function jawabanKelompok(kasus: Kasus, lama: IsianLama): Record<string, string> {
+  return Object.fromEntries(Object.entries(lama.kelompokDijawab ?? {}).flatMap(([milik, daftar]) =>
     daftar.flatMap(kelompok => jawabanSatuKelompok(kasus, milik, kelompok))));
 }
 
@@ -52,29 +71,29 @@ function jawabanSatuKelompok(kasus: Kasus, milik: IdOrang, kelompok: Kelompok): 
 }
 
 /** [R13-1] Calon ibu yang sudah ditanya, untuk tiap almarhum selain dirinya. */
-function jawabanHamil(kasus: Kasus): Record<string, string> {
+function jawabanHamil(kasus: Kasus, lama: IsianLama): Record<string, string> {
   const almarhum = [kasus.graf.idPewaris, ...orangDalamKejadian(kasus.urutanWafat)];
   const hamil = (idIbu: IdOrang) => Object.values(kasus.graf.orang).some(o => o.statusHidup === 'dalamKandungan' && o.idIbu === idIbu);
-  return Object.fromEntries((kasus.hamilDijawab ?? []).flatMap(idIbu =>
+  return Object.fromEntries((lama.hamilDijawab ?? []).flatMap(idIbu =>
     almarhum.filter(milik => milik !== idIbu).map(milik => [`hamil:${milik}:${idIbu}`, yaTidak(hamil(idIbu))])));
 }
 
-/** Urutan yang ditunda dengan "bersamaan atau tidak tahu" menjadi satu kejadian; yang sekadar ditunda dibuang supaya ditanya lagi. */
-function gabungYangBersamaan(kasus: Kasus) {
+/** Urutan yang ditunda dengan "bersamaan atau tidak tahu" menjadi satu kejadian; yang sekadar ditunda tidak dicatat, supaya ditanya lagi. */
+function gabungYangBersamaan(kasus: Kasus, lama: IsianLama): KejadianWafat[] {
   const urutanWafat: KejadianWafat[] = [...kasus.urutanWafat];
-  for (const hal of kasus.belumPasti ?? []) {
-    if (hal.jenis !== 'urutan' || !hal.bersamaan) continue;
+  for (const hal of lama.urutanDitunda ?? []) {
+    if (!hal.bersamaan) continue;
     const [awal, akhir] = [urutanWafat.indexOf(hal.a), urutanWafat.indexOf(hal.b)].sort((x, y) => x - y) as [number, number];
     if (awal < 0 || akhir - awal !== 1) continue;
     urutanWafat.splice(awal, 2, { anggota: urutanWafat.slice(awal, akhir + 1) as IdOrang[], keadaan: 'tidakDiketahui' });
   }
-  return { urutanWafat, sisaBelumPasti: (kasus.belumPasti ?? []).filter(hal => hal.jenis !== 'urutan') };
+  return urutanWafat;
 }
 
 /** Pasangan berurutan yang urutannya sudah dipastikan: dipilih pengguna, tahunnya berbeda, atau (versi 1–3) diisi berurutan. */
-function jawabanUrutan(kasus: Kasus, urutanWafat: KejadianWafat[], urutanSudahPasti: boolean): Record<string, string> {
-  const ditunda = (a: IdOrang, b: IdOrang) => !!kasus.belumPasti?.some(hal => hal.jenis === 'urutan' && [hal.a, hal.b].includes(a) && [hal.a, hal.b].includes(b));
-  const dipastikan = (a: IdOrang, b: IdOrang) => urutanSudahPasti || !!kasus.urutanDijawab?.some(id => id === a || id === b)
+function jawabanUrutan(kasus: Kasus, lama: IsianLama, urutanWafat: KejadianWafat[], urutanSudahPasti: boolean): Record<string, string> {
+  const ditunda = (a: IdOrang, b: IdOrang) => !!lama.urutanDitunda?.some(hal => [hal.a, hal.b].includes(a) && [hal.a, hal.b].includes(b));
+  const dipastikan = (a: IdOrang, b: IdOrang) => urutanSudahPasti || !!lama.urutanDijawab?.some(id => id === a || id === b)
     || berbedaWaktu(kasus.waktu?.[a]?.wafat, kasus.waktu?.[b]?.wafat);
   return Object.fromEntries(urutanWafat.flatMap((kejadian, i) => {
     const sebelumnya = urutanWafat[i - 1];

@@ -3,9 +3,8 @@
 
 import { kerabatDari } from '../../keadaanOrang';
 import { labelMayit, mayitTanpaAhliWaris } from '../../latihan';
-import type { Kasus } from '../../kasus';
-import { ringkasKelengkapan, TANDA_LAYAR_BARU, type Pertanyaan } from '../../isian/pertanyaan';
-import { statusKeluarga } from '../../statusKeluarga';
+import { TANDA_DARI_LUAR, type Kasus } from '../../kasus';
+import { daftarKartu, ringkasKelengkapan, type Pertanyaan } from '../../isian/pertanyaan';
 import { t } from '../../terjemah';
 
 export const LANGKAH_HASIL = 5;
@@ -30,13 +29,18 @@ function alasanKeluargaBelumLengkap(kasus: Kasus): string | null {
   return sisa ? t('hitung.isian.bar.tertahan', { n: sisa }) : null;
 }
 
+/** Kasus nyata yang diisi lewat pertanyaan harus lengkap; yang datang dari luar isian cukup punya ahli waris. */
+export const wajibLengkap = (kasus: Kasus): boolean => kasus.jenisKasus === 'nyata' && !kasus.jawaban?.[TANDA_DARI_LUAR];
+
 /**
- * Pertanyaan yang menahan kasus di luar langkah Keluarga (riwayat, tautan, stepper, Periksa). Kasus yang belum pernah diubah
- * di layar baru dan lengkap menurut isian lama tidak ditahan; pertanyaan barunya ditagih saat langkah Keluarga dibuka lagi.
+ * Pertanyaan yang menahan kasus di luar langkah Keluarga (riwayat, tautan, stepper, Periksa). Kasus dari luar isian tidak
+ * ditagih pertanyaan baru, kecuali ada orang yang belum rampung; susunan cepat masih ditanya Ayah dan Ibunya.
  */
 export function penahanKeluarga(kasus: Kasus): Pertanyaan | null {
-  if (!kasus.jawaban?.[TANDA_LAYAR_BARU] && !statusKeluarga(kasus).pertama) return null;
-  return ringkasKelengkapan(kasus).pertama;
+  const { pertama } = ringkasKelengkapan(kasus);
+  if (wajibLengkap(kasus) || !adaAhliWaris(kasus) || kasus.belumDiisi?.length) return pertama;
+  if (kasus.jawaban?.[TANDA_DARI_LUAR] !== 'susunan') return null;
+  return daftarKartu(kasus)[0]!.daftar.find(p => p.bentuk === 'tetap' && p.kurang !== null) ?? null;
 }
 
 /** Langkah terjauh yang boleh dibuka: langkah pertama yang belum lengkap, atau hasil bila semua lengkap. */
@@ -49,12 +53,12 @@ export function langkahTerjauh(kasus: Kasus | null): number {
 }
 
 /**
- * Hasil boleh dibuka bila jenis kasus/pintu sudah dijawab. Yang sudah diisi di layar Keluarga baru harus selesai dulu
- * (angkanya bisa salah), termasuk keluarga tanpa kerabat hidup. Selain itu cukup ada ahli waris: harta (langkah 2) boleh 0
- * dan susunan cepat (mulaiDari) sengaja langsung ke Hasil, jadi muat ulang di URL Hasil tidak boleh melemparnya ke wizard.
+ * Hasil boleh dibuka bila jenis kasus/pintu sudah dijawab. Yang diisi lewat pertanyaan harus selesai dulu (angkanya bisa
+ * salah), termasuk keluarga tanpa kerabat hidup. Selain itu cukup ada ahli waris: harta (langkah 2) boleh 0 dan susunan
+ * cepat (mulaiDari) sengaja langsung ke Hasil, jadi muat ulang di URL Hasil tidak boleh melemparnya ke wizard.
  */
 export const bolehDiHasil = (kasus: Kasus | null): boolean =>
-  !!kasus && !alasanBelumLengkap(kasus, 1) && (kasus.jawaban?.[TANDA_LAYAR_BARU] ? !ringkasKelengkapan(kasus).pertama : adaAhliWaris(kasus));
+  !!kasus && !alasanBelumLengkap(kasus, 1) && (wajibLengkap(kasus) ? !ringkasKelengkapan(kasus).pertama : adaAhliWaris(kasus));
 
 // Berdasar pohon, bukan daftar jenis checklist: kerabat jauh (khalah, 'ammah, cicit) hanya ada di pohon dan mewarisi lewat dzawil arham.
 export const adaAhliWaris = (kasus: Kasus): boolean =>

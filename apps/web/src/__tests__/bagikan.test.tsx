@@ -6,10 +6,7 @@ import { keJson, type Kasus, kasusBaru } from '../kasus';
 import { sudahDibagikan } from '../bagikanLokal';
 import { SLUG_BAGIKAN_TAUTAN } from '../rute';
 import { DialogBagikan } from '../layar/DialogBagikan';
-import { isian, jawabSisanya, orangBaru, tambahOrang } from './fixtures/isian';
-import { tambahBaris } from '../isianBagian';
-import { pilihKeadaan } from '../keadaanBaris';
-import { buatBagian } from '../kelompok';
+import { isian, jawabSisanya, tambahAnak, tambahOrang } from './fixtures/isian';
 import { KasusDibagikan } from '../layar/KasusDibagikan';
 
 const kasus = () => {
@@ -148,22 +145,20 @@ test('penerima: tautan umum tampil, slug asing tidak ditemukan, akses email mint
 });
 
 // Pertanyaan yang baru ada (dzawil arham; saudara yang hanya mengurangi) tidak boleh menutup tautan yang sudah beredar.
-const terjawabSemua = (awal: Kasus): Kasus => ({ ...awal, tirkah: { ...awal.tirkah, kotor: 1_000_000n }, saya: null, pintu: 'baru',
-  kelompokDijawab: { ...awal.kelompokDijawab, PEWARIS: [...awal.kelompokDijawab!.PEWARIS!, 'halLain'] } });
+const berharta = (awal: Kasus): Kasus => ({ ...awal, tirkah: { ...awal.tirkah, kotor: 1_000_000n }, saya: null, pintu: 'baru' });
+/** Tautan versi 4: jawaban per kelompok, tanpa `jawaban`. */
+const lama = (awal: Kasus, kelompok = ['pasangan', 'anak', 'orangTua', 'halLain']): Kasus =>
+  ({ ...berharta(awal), versi: 4, jawaban: undefined, kelompokDijawab: { PEWARIS: kelompok } }) as unknown as Kasus;
 
 test.each<[string, () => Kasus, boolean]>([
-  ['lama: ayah dan ibu saja', () => terjawabSemua(isian({})), true],
-  ['lama: istri saja', () => terjawabSemua(jawabSisanya(isian({ pasangan: true, ayah: 'wafat', ibu: 'wafat' }))), true],
+  ['lama: ayah dan ibu saja', () => lama(isian({})), true],
+  ['lama: istri saja', () => lama(jawabSisanya(isian({ pasangan: true, ayah: 'wafat', ibu: 'wafat' }))), true],
   ['lama: cucu dari anak perempuan, dzawil arham belum ditanya', () => {
     const putri = tambahOrang(isian({ ayah: 'wafat', ibu: 'wafat' }), 'anak', 'ANAK_PR', 'wafat');
-    const sesudah = tambahBaris(putri.kasus, buatBagian('anak', putri.id), 'ANAK_PR');
-    return terjawabSemua(jawabSisanya(pilihKeadaan(sesudah, orangBaru(putri.kasus, sesudah), 'hidup', putri.id)));
+    return lama(jawabSisanya(tambahAnak(putri.kasus, putri.id, 'ANAK_PR').kasus));
   }, true],
-  ['setengah jadi: orang tua belum dijawab', () => {
-    const awal = terjawabSemua(isian({ pasangan: true }));
-    return { ...awal, kelompokDijawab: { PEWARIS: ['pasangan', 'anak'] } };
-  }, false],
-  ['setengah jadi: saudara yang mewarisi belum dijawab', () => terjawabSemua(isian({ pasangan: true, ayah: 'wafat' })), false],
+  ['lama: dibuka walau saudara belum dijawab', () => lama(isian({ pasangan: true, ayah: 'wafat' }), ['pasangan', 'anak']), true],
+  ['baru, setengah jadi: saudara yang mewarisi belum dijawab', () => berharta(isian({ pasangan: true, ayah: 'wafat' })), false],
 ])('penerima tautan, kasus %s', async (_, buat, tampil) => {
   const { bersama, bagikan, repo } = siapkan();
   await bagikan.simpan('r1', { slug: 'k', akses: 'tautan', email: [] }, JSON.parse(keJson(buat())));

@@ -1,5 +1,4 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
-import { tundaUrutan } from '../antreanUrutan';
 import { statusPeriksa } from '../statusPeriksa';
 import { keluargaKarto, tambah } from './fixtures/kanvas';
 
@@ -9,11 +8,6 @@ vi.mock('../layar/wizard/validasi', () => ({ penahanKeluarga: () => keluarga.per
 beforeEach(() => { keluarga.pertama = null; });
 
 describe('statusPeriksa (rencana 4, P1)', () => {
-  it('urutan tertunda: aksi menunjuk urutannya, status menyebut pasangan, tidak ada "hitung dengan kemungkinan"', () => {
-    const { kasus, sumi, budi } = keluargaKarto();
-    expect(statusPeriksa(tundaUrutan(kasus, sumi, budi))).toEqual({
-      aksi: { jenis: 'urutan', a: sumi, b: budi }, status: 'Pastikan dulu urutan wafat Mbah Sumi dan Budi.' });
-  });
 
   it('tidak ada yang belum pasti: hitung; hilang (mafqud): hitung dengan kemungkinan', () => {
     const { kasus } = keluargaKarto();

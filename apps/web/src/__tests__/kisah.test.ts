@@ -31,10 +31,11 @@ describe('kisah (spec kanvas 7.3)', () => {
     expect(keadaanSaat(kasus, budi, 'PEWARIS')).toBe('hidup');
   });
 
-  it('urutan tertunda ditandai di babaknya', () => {
+  it('wafat bersamaan atau urutannya tak diketahui disebut di catatan, tidak disebut sesudah yang lain [R13-10]', () => {
     const { kasus, sumi, budi } = keluargaKarto();
-    const tertunda: Kasus = { ...kasus, belumPasti: [{ jenis: 'urutan', a: sumi, b: budi, bersamaan: false }] };
-    expect(babakKisah(tertunda).find(babak => babak.idMayit === sumi)!.urutanBelumPasti).toBe(true);
+    const bersama: Kasus = { ...kasus, urutanWafat: [{ anggota: [sumi, budi], keadaan: 'tidakDiketahui' }] };
+    expect(catatanKhusus(bersama)).toEqual(expect.arrayContaining([
+      expect.objectContaining({ jenis: 'bersamaBelakangan', orang: [sumi, budi], keadaan: 'tidakDiketahui' })]));
   });
 
   it('jedaTahun hanya bila dua tahun ada', () => {

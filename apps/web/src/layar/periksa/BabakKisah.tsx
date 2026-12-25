@@ -42,8 +42,7 @@ export function BabakKisah({ kasus, babak, ubah, kirim, terbuka, saatBuka, saatT
         <div>
           {babak.tahun ? <div className="tahun-besar">{babak.tahun.tahun}</div>
             : (babak.nomor > 0 || kematianSebelum(kasus).length > 0) && <div className="label-urutan">{t('hitung.periksa.label_lalu')}</div>}
-          <h3 className="judul-babak" id={idJudul}>{judulBabak}
-            {babak.urutanBelumPasti && !babak.tahun && <> <span className="lencana-urutan">{t('hitung.periksa.urutan_belum_pasti')}</span></>}</h3>
+          <h3 className="judul-babak" id={idJudul}>{judulBabak}</h3>
         </div>
         {!terbuka && <button type="button" ref={tombolUbah} className="aksi-teks" aria-label={`${t('hitung.periksa.ubah')} ${judulBabak}`} onClick={saatBuka}><Ikon nama="pensil" ukuran={15} />{t('hitung.periksa.ubah')}</button>}
       </div>
@@ -120,7 +119,7 @@ function Sunting({ kasus, babak, ubah, kirim, saatTutup }: Pick<Props, 'kasus' |
         <div className="pilihan-urutan">
           {daftarKartu(kasus).filter(kartu => kartu.milik === idMayit).flatMap(kartu => kartu.daftar).filter(p => p.bentuk === 'orang' || p.bentuk === 'tetap').map(p =>
             <button key={p.id} type="button" className="opsi-urutan"
-              onClick={() => kirim({ jenis: 'KE_LANGKAH', langkah: 3, fokusBagian: p.id, dariPeriksa: true })}>{p.pendek}</button>)}
+              onClick={() => kirim({ jenis: 'KE_LANGKAH', langkah: 3, fokusTanya: p.id, dariPeriksa: true })}>{p.pendek}</button>)}
         </div>
       </>}
       <div className="deret antar">

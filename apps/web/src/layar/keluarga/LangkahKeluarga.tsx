@@ -5,9 +5,9 @@
 import { useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import type { IdOrang } from '@waris/engine';
-import { keJson, rapikanKeadaan, type Kasus } from '../../kasus';
+import { keJson, rapikanKeadaan, TANDA_DARI_LUAR, type Kasus } from '../../kasus';
 import { daftarAlmarhum } from '../../keadaanDasar';
-import { daftarKartu, ringkasKelengkapan, TANDA_LAYAR_BARU, type Pertanyaan } from '../../isian/pertanyaan';
+import { daftarKartu, ringkasKelengkapan, type Pertanyaan } from '../../isian/pertanyaan';
 import { rapikanOrang } from '../../isian/perubahan';
 import { sebutan } from '../../isian/sebutan';
 import { t } from '../../terjemah';
@@ -87,7 +87,7 @@ export function LangkahKeluarga({ kasus, ubah, tertahan, fokusOrang, fokusTanya,
   const pakai = (sesudah: Kasus) => {
     // Tanda merah tetap sampai barisnya dibenahi; kalau hilang serentak, baris di bawahnya bergeser.
     // Ketukan yang tidak mengubah apa pun tidak boleh menahan kasus lama dengan aturan baru.
-    if (isiKasus(sesudah) !== isiKasus(kasus)) ubah(() => ({ ...sesudah, jawaban: { ...sesudah.jawaban, [TANDA_LAYAR_BARU]: 'ya' } }));
+    if (isiKasus(sesudah) !== isiKasus(kasus)) ubah(() => tanpaTandaDariLuar(sesudah));
     setDitahan(false); setDisorot(null);
     setDipakai(kali => kali + 1);
     if (!aktif) return;
@@ -132,10 +132,16 @@ export function LangkahKeluarga({ kasus, ubah, tertahan, fokusOrang, fokusTanya,
   );
 }
 
+/** Jawabannya sudah diubah di sini, jadi sejak sekarang kasusnya wajib lengkap. */
+function tanpaTandaDariLuar(kasus: Kasus): Kasus {
+  const { [TANDA_DARI_LUAR]: _lama, ...jawaban } = kasus.jawaban ?? {};
+  return { ...kasus, jawaban };
+}
+
 /** Bentuk baku, supaya perbedaan urutan kunci tidak terbaca sebagai perubahan. */
 const isiKasus = (kasus: Kasus): string => keJson(rapikanKeadaan(kasus));
 
-/** Yang akan hilang selain yang sengaja dihapus: orang, kehamilan, harta yang wafat bersamaan, penyebab wafat, catatan nikah dan urutan. */
+/** Yang akan hilang selain yang sengaja dihapus: orang, kehamilan, harta yang wafat bersamaan, penyebab wafat, dan catatan nikah. */
 function daftarIkutHilang(lama: Kasus, baru: Kasus, lenyap: IdOrang[], dijawab: Pertanyaan | undefined, dihapus: IdOrang | undefined): string[] {
   const [jenis, , idIbuDijawab] = dijawab?.id.split(':') ?? [];
   const orang = lenyap.filter(id => id !== dihapus).flatMap(id => {
@@ -159,10 +165,7 @@ function catatanIkutHilang(lama: Kasus, baru: Kasus, tinggal: (id: IdOrang) => b
   const nikah = (lama.peristiwa ?? []).flatMap(e => (e.jenis !== 'lahir' && tinggal(e.idOrang)
     && !baru.peristiwa?.some(s => s.jenis === e.jenis && s.idOrang === e.idOrang && s.sesudahWafat === e.sesudahWafat)
     ? [t('hitung.isian.dialog.pernikahan', { orang: sebutan(lama, e.idOrang) })] : []));
-  const urutan = (lama.belumPasti ?? []).flatMap(h => (h.jenis === 'urutan' && tinggal(h.a) && tinggal(h.b)
-    && !baru.belumPasti?.some(s => s.jenis === 'urutan' && s.a === h.a && s.b === h.b)
-    ? [t('hitung.isian.dialog.urutan', { a: sebutan(lama, h.a), b: sebutan(lama, h.b) })] : []));
-  return [...nikah, ...urutan];
+  return nikah;
 }
 
 /** "Baru" = menyelip di atas pertanyaan yang sudah dijawab; yang muncul paling bawah memang giliran berikutnya. */

@@ -40,14 +40,14 @@ describe('UbahDipandu', () => {
     expect(buka).toHaveBeenCalledWith(budi);
   });
 
-  it('Anggota keluarga → pilih bagian → KE_LANGKAH 3 dengan fokusBagian dan dariPeriksa', () => {
+  it('Anggota keluarga → pilih bagian → KE_LANGKAH 3 dengan fokusTanya dan dariPeriksa', () => {
     const { kasus } = keluargaKarto();
     const kirim = vi.fn();
     render(<Papan awal={kasus} kirim={kirim} />);
     mulai();
     fireEvent.click(screen.getByRole('button', { name: /Anggota keluarga/ }));
     fireEvent.click(screen.getAllByRole('button', { name: /anak/i })[0]!);
-    expect(kirim).toHaveBeenCalledWith(expect.objectContaining({ jenis: 'KE_LANGKAH', langkah: 3, dariPeriksa: true, fokusBagian: expect.any(String) }));
+    expect(kirim).toHaveBeenCalledWith(expect.objectContaining({ jenis: 'KE_LANGKAH', langkah: 3, dariPeriksa: true, fokusTanya: expect.any(String) }));
   });
 
   it('Peristiwa → saatBukaPeristiwa', () => {

@@ -4,21 +4,21 @@ import { kasusBaru, type Kasus } from '../kasus';
 import { BATAS_NAMA_HURUF, gantiJenisKelaminPewaris, ubahNamaPewaris } from '../pewaris';
 
 describe('pewaris', () => {
-  it('ganti jenis kelamin membawa jenisKasus, pintu, tahun wafat, harta, dan nama; keluarga dan kelompokDijawab kosong', () => {
+  it('ganti jenis kelamin membawa jenisKasus, pintu, tahun wafat, harta, dan nama; keluarga dan jawaban isian kosong', () => {
     const dasar = kasusBaru('L');
     const kasus: Kasus = {
       ...dasar,
       graf: tambahAhliWaris({ ...dasar.graf, orang: { PEWARIS: { ...dasar.graf.orang.PEWARIS!, nama: 'Karto' } } }, 'PEWARIS', 'ISTRI'),
       tirkah: { ...dasar.tirkah, kotor: 5_000_000n }, satuanPembulatan: 1000n,
       pintu: 'lama', waktu: { PEWARIS: { wafat: { tahun: 1975, kiraKira: false } } },
-      kelompokDijawab: { PEWARIS: ['anak'] },
+      jawaban: { 'anak:PEWARIS': 'tidak' },
     };
     const hasil = gantiJenisKelaminPewaris(kasus, 'P');
     expect(hasil).toMatchObject({ jenisKasus: 'nyata', pintu: 'lama', tirkah: { kotor: 5_000_000n }, satuanPembulatan: 1000n,
       waktu: { PEWARIS: { wafat: { tahun: 1975 } } } });
     expect(hasil.graf.orang.PEWARIS).toMatchObject({ nama: 'Karto', jenisKelamin: 'P' });
     expect(Object.keys(hasil.graf.orang)).toEqual(['PEWARIS']);
-    expect(hasil.kelompokDijawab).toBeUndefined();
+    expect(hasil.jawaban).toBeUndefined();
   });
 
   it('ganti jenis kelamin kasus latihan tetap latihan', () => {

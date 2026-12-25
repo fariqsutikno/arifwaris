@@ -5,12 +5,11 @@
 import { useEffect, useState } from 'react';
 import type { BacaBagikan } from '@waris/data';
 import type { RepoAkun } from '../akun/sinkron';
-import { dariJson, rapikanKeadaan, type Kasus, type Kelompok } from '../kasus';
+import { dariJson, rapikanKeadaan, type Kasus } from '../kasus';
 import type { Aksi } from '../keadaan';
 import { Hasil } from './Hasil';
 import { kasusLengkap } from './KonfirmasiKasusBaru';
 import { TAUTAN_BERANDA } from '../rute';
-import { posisiPerluDitanya } from '../ujiHipotetis';
 import { t } from '../terjemah';
 import { PesanHalaman } from '../ui/PesanHalaman';
 
@@ -39,7 +38,7 @@ export function KasusDibagikan({ slug, repo, menunggu, saatMasuk, saatSalin }: P
   if (hasil.status === 'perlu_masuk') return <Pesan judul={t('bagikan.perlu_masuk_judul')} isi={t('bagikan.perlu_masuk_isi')} saatMasuk={saatMasuk} />;
   if (hasil.status === 'tidak_boleh') return <Pesan judul={t('bagikan.tidak_boleh_judul')} isi={t('bagikan.tidak_boleh_isi')} />;
   if (hasil.status !== 'ok' || !kasus) return <Pesan judul={t('bagikan.tidak_ada_judul')} isi={t('bagikan.tidak_ada_isi')} />;
-  if (!lengkapBagiPenerima(kasus)) return <Pesan judul={t('bagikan.belum_lengkap_judul')} isi={t('bagikan.belum_lengkap_isi')} />;
+  if (!kasusLengkap(kasus)) return <Pesan judul={t('bagikan.belum_lengkap_judul')} isi={t('bagikan.belum_lengkap_isi')} />;
 
   // Perubahan (mis. pembulatan) hanya berlaku di layar ini; kasus di server tidak tersentuh.
   const kirim = (aksi: Aksi) => { if (aksi.jenis === 'UBAH_KASUS') setKasus(rapikanKeadaan(aksi.ubah(kasus))); };
@@ -52,17 +51,6 @@ export function KasusDibagikan({ slug, repo, menunggu, saatMasuk, saatSalin }: P
       <Hasil kasus={kasus} idSesi={`dibagikan-${slug}`} tujuan={null} kirim={kirim} hanyaBaca />
     </>
   );
-}
-
-/**
- * Seperti `kasusLengkap`, tetapi pertanyaan yang belum ada saat tautan lama dibuat tidak ikut ditagih: dzawil arham, dan
- * saudara yang tidak mewarisi (hanya mengubah bagian orang lain). Penerima tidak bisa menjawabnya.
- */
-function lengkapBagiPenerima(kasus: Kasus): boolean {
-  const { idPewaris } = kasus.graf;
-  const belumAdaDulu: Kelompok[] = posisiPerluDitanya(kasus, idPewaris, 'SAUDARA_KANDUNG') ? ['dzawilArham'] : ['dzawilArham', 'saudara'];
-  const dijawab = [...(kasus.kelompokDijawab?.[idPewaris] ?? []), ...belumAdaDulu];
-  return kasusLengkap({ ...kasus, kelompokDijawab: { ...kasus.kelompokDijawab, [idPewaris]: dijawab } });
 }
 
 // Satu aksi utama berupa pil: "Masuk" bila bisa, kalau tidak "Ke beranda" (aksi sekunder jadi tautan teks).

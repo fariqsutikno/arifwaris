@@ -1,7 +1,6 @@
 import { fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { useState } from 'react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { tundaUrutan } from '../antreanUrutan';
 import { daftarBelumPasti } from '../belumPasti';
 import type { Kasus } from '../kasus';
 import { BelumPasti } from '../layar/periksa/BelumPasti';
@@ -32,12 +31,6 @@ describe('BelumPasti di Periksa', () => {
     expect(screen.getByText('Tersimpan: Siti. Kisah ikut berubah.')).toBeTruthy();
   });
 
-  it('urutan tertunda: "Sebelum Budi" menyimpan urutan dan hal itu hilang', () => {
-    const { kasus, sumi, budi } = keluargaKarto();
-    render(<Papan awal={tundaUrutan(kasus, sumi, budi)} />);
-    fireEvent.click(screen.getByRole('radio', { name: 'Sebelum Budi' }));
-    expect(screen.getByTestId('sisa').textContent).toBe('0');
-  });
 
   it('"Lihat di Keluarga" memanggil saatLihatDiKeluarga dengan id orang, berupa tautan', () => {
     const { kasus, ibu } = kasusIbuBelumTahu();

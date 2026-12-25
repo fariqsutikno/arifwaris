@@ -49,7 +49,7 @@ export function aksiUbahData(kasus: Kasus, pertanyaan: Pertanyaan[] = []): Aksi 
   const orang = pertanyaan.find(p => p.idOrang && p.idOrang !== kasus.graf.idPewaris)?.idOrang;
   if (orang) {
     const tempat = tempatOrang(kasus, orang);
-    return { jenis: 'KE_LANGKAH', langkah: 3, fokus: orang, ...(tempat ? { fokusBagian: tempat.idTanya } : {}) };
+    return { jenis: 'KE_LANGKAH', langkah: 3, fokus: orang, ...(tempat ? { fokusTanya: tempat.idTanya } : {}) };
   }
   return { jenis: 'KE_LANGKAH', langkah: pertanyaan.length && pertanyaan.every(p => ISIAN_HARTA.has(p.isian)) ? 2 : 1 };
 }

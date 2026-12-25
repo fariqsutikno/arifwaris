@@ -1,11 +1,11 @@
-// Uji hipotetis (spec kanvas silsilah 9.3): UI bertanya ke engine "kalau ada orang di posisi ini / kalau urutannya begini,
+// Uji hipotetis (spec kanvas silsilah 9.3): UI bertanya ke engine "kalau ada orang di posisi ini,
 // apakah hasilnya berubah?" supaya hanya pertanyaan yang berpengaruh yang ditanyakan. Aturan hajb tetap di engine.
 // Hasil engine yang tidak OK, galat, atau kasus yang memuat orang belum pasti = "tetap tanya" (aman).
 
 import { hitung, hitungDzawilArham, hitungMunasakhat, orangDalamKejadian, type HasilEngine, type IdOrang, type KunciAhliWaris, type Orang } from '@waris/engine';
 import { tambahAhliWaris, ubahOrang } from './checklist';
 import { adaBelumPasti, keInputEngine, type OpsiTambah } from '@waris/latihan';
-import { saringUrutanWafat, type Kasus } from './kasus';
+import type { Kasus } from './kasus';
 
 type HasilMunasakhatOk = Extract<ReturnType<typeof hitungMunasakhat>, { status: 'OK' }>;
 
@@ -97,19 +97,6 @@ function saatPewarisWafat(kasus: Kasus, orang: Orang): Orang {
   if (!belumPasti) return orang;
   const { khuntsa: _khuntsa, ...tanpaKhuntsa } = orang;
   return { ...tanpaKhuntsa, statusHidup: 'wafat' };
-}
-
-/** Apakah posisi `id` di urutan wafat mengubah saham akhir. Semua posisi dicoba (urutan wafat biasanya pendek). */
-export function urutanBerpengaruh(kasus: Kasus, id: IdOrang): boolean {
-  const tanpa = saringUrutanWafat(kasus.urutanWafat, lain => lain !== id);
-  const sidikSemua = new Set<string>();
-  for (let posisi = 0; posisi <= tanpa.length; posisi++) {
-    const sidik = sidikSaham({ ...kasus, urutanWafat: [...tanpa.slice(0, posisi), id, ...tanpa.slice(posisi)] });
-    if (sidik === null) return true;
-    sidikSemua.add(sidik);
-    if (sidikSemua.size > 1) return true;
-  }
-  return false;
 }
 
 const hitungMunasakhatKasus = (kasus: Kasus) => hitungMunasakhat({

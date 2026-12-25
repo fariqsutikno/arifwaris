@@ -5,7 +5,7 @@
 
 import { DAFTAR_RULESET, orangDalamKejadian } from '@waris/engine';
 import type { GrafKeluarga, IdOrang, InputTirkah, KeadaanGharqa, KejadianGharqa, KejadianWafat, Orang, PenyebabWafat, Pernikahan, Ruleset } from '@waris/engine';
-import { migrasiJawaban } from './migrasiJawaban.js';
+import { KELOMPOK, KELOMPOK_CHECKLIST, migrasiJawaban, type IsianLama, type Kelompok } from './migrasiJawaban.js';
 
 export const SATUAN_PEMBULATAN = [1n, 100n, 1000n] as const;
 // Rincian harta hanya alat bantu mengisi total; engine tetap menerima `tirkah.kotor`.
@@ -21,18 +21,12 @@ export type JenisKasus = typeof JENIS_KASUS[number];
 /** Jawaban pertanyaan pintu "hartanya sudah dibagi?" (spec kanvas 4); kosong = belum dijawab, tanpa bawaan. */
 export const PINTU = ['baru', 'lama', 'sudah', 'tidakTahu'] as const;
 export type Pintu = typeof PINTU[number];
-export const KELOMPOK = ['pasangan', 'anak', 'orangTua', 'kakekNenek', 'saudara', 'jauh', 'saudaraKakek', 'anakBersama', 'halLain', 'dzawilArham'] as const;
-export type Kelompok = typeof KELOMPOK[number];
-/** Kelompok yang ikut tercakup checklist ahli waris; dzawil arham tidak pernah ada di sana, jadi tidak boleh dianggap sudah dijawab. */
-export const KELOMPOK_CHECKLIST: readonly Kelompok[] = KELOMPOK.filter(kelompok => kelompok !== 'dzawilArham');
 /** Presisi bebas: tahun saja sampai tanggal lengkap. Khusus UI; tidak pernah dikirim ke engine. */
 export interface TanggalKira { tahun: number; bulan?: number; hari?: number; kiraKira: boolean }
 export type Peristiwa =
   | { jenis: 'lahir'; idOrang: IdOrang; sesudahWafat: IdOrang }
   | { jenis: 'nikah' | 'cerai'; idOrang: IdOrang; idPasangan: IdOrang; sesudahWafat: IdOrang };
-export type HalBelumPasti =
-  | { jenis: 'urutan'; a: IdOrang; b: IdOrang; bersamaan: boolean }
-  | { jenis: 'lahir'; anak: IdOrang; almarhum: IdOrang };
+export type HalBelumPasti = { jenis: 'lahir'; anak: IdOrang; almarhum: IdOrang };
 
 export interface GharqaKasus extends KejadianGharqa { tirkah: Record<IdOrang, InputTirkah> }
 
@@ -65,21 +59,14 @@ export interface Kasus {
   /** Pintu masuk Lab (spec kanvas 3): latihan soal atau kasus keluarga nyata. */
   jenisKasus: JenisKasus;
   pintu?: Pintu;
-  /** Bagian yang sudah dijawab per orang ("Tidak" juga jawaban). Khusus UI. */
-  kelompokDijawab?: Record<IdOrang, Kelompok[]>;
   /** Baris hasil penghitung yang keadaannya belum dipilih. Khusus UI. */
   belumDiisi?: IdOrang[];
-  /** Calon ibu yang pertanyaan hamilnya sudah dijawab ("Tidak" juga jawaban). Khusus UI. Diberi `[]` oleh aplikasi saat membuat kasus nyata baru (`kasusNyataBaru`); kasus tanpa field ini
-   * dianggap sudah dijawab "Tidak" (LAB-022). */
-  hamilDijawab?: IdOrang[];
   /** Pengguna sengaja melewati harta (hanya ingin pecahan): harta 0 tidak lagi menahan wizard. Khusus UI. */
   hartaDilewati?: true;
   /** Jangkar diri; undefined = belum dijawab, null = mengisi untuk orang lain. Tidak ikut dibagikan. */
   saya?: IdOrang | null;
   waktu?: Record<IdOrang, { wafat?: TanggalKira; lahir?: TanggalKira }>;
   peristiwa?: Peristiwa[];
-  /** Orang di urutanWafat yang posisinya sudah dipastikan (berpasangan/diatur). Khusus UI. */
-  urutanDijawab?: IdOrang[];
   belumPasti?: HalBelumPasti[];
   /** Bagian warisan di muka yang sudah diterima per ahli waris, satuan terkecil, hanya nilai > 0 (spec 7b bagian 6; bab 11.3). */
   sudahDiterima?: Record<IdOrang, bigint>;
@@ -130,9 +117,9 @@ export class GalatKasus extends Error {
 export type HasilBacaKasus = { berhasil: true; kasus: Kasus } | { berhasil: false; galat: GalatKasus };
 
 /** Teks berkas → Kasus tervalidasi, atau galat berkode. */
-export function bacaBerkasKasus(teks: string): HasilBacaKasus {
+export function bacaBerkasKasus(teks: string, opsi: { dariImpor?: boolean } = {}): HasilBacaKasus {
   try {
-    return { berhasil: true, kasus: bacaKasus(JSON.parse(teks)) };
+    return { berhasil: true, kasus: bacaKasus(JSON.parse(teks), opsi.dariImpor) };
   } catch (galat) {
     if (galat instanceof GalatKasus) return { berhasil: false, galat };
     return { berhasil: false, galat: new GalatKasus('TIDAK_BISA_DIBACA', { pesan: galat instanceof Error ? galat.message : '' }) };
@@ -182,14 +169,11 @@ export function rapikanKeadaan(kasus: Kasus): Kasus {
 
   // Field v4 (spec kanvas 9.1): rujukan ke orang yang sudah tidak ada dibuang.
   const saringKunci = <T>(isi: Record<IdOrang, T> | undefined) => isi && Object.fromEntries(Object.entries(isi).filter(([id]) => ada(id)));
-  const kelompokDijawab = saringKunci(kasus.kelompokDijawab);
   const waktu = saringKunci(kasus.waktu);
   const belumDiisi = (kasus.belumDiisi ?? []).filter(ada);
-  const hamilDijawab = kasus.hamilDijawab?.filter(ada);
   const saya = kasus.saya === null ? null : kasus.saya !== undefined && ada(kasus.saya) ? kasus.saya : undefined;
   const peristiwa = (kasus.peristiwa ?? []).filter(e => ada(e.idOrang) && almarhum.has(e.sesudahWafat) && (e.jenis === 'lahir' || ada(e.idPasangan)));
-  const urutanDijawab = (kasus.urutanDijawab ?? []).filter(id => diUrutan.has(id));
-  const belumPasti = (kasus.belumPasti ?? []).filter(h => (h.jenis === 'urutan' ? diUrutan.has(h.a) && diUrutan.has(h.b) : ada(h.anak) && almarhum.has(h.almarhum)));
+  const belumPasti = (kasus.belumPasti ?? []).filter(h => ada(h.anak) && almarhum.has(h.almarhum));
 
   // Isian hanya berarti untuk orang yang masih ada dan bukan penghubung/almarhum; nilai 0 = belum menerima.
   const sudahDiterima = Object.entries(kasus.sudahDiterima ?? {})
@@ -204,7 +188,7 @@ export function rapikanKeadaan(kasus: Kasus): Kasus {
 
   const {
     penyebabWafat: _pw, penyebabDipindah: _pd, jawaban: _j, sudahDiterima: _sd, gharqa: _g, wafatSesudahDibagi: _w, dikandungSetelahWafat: _d, pilihanJanin: _p,
-    kelompokDijawab: _kd, waktu: _wk, belumDiisi: _bd, hamilDijawab: _hd, saya: _s, peristiwa: _pe, urutanDijawab: _ud, belumPasti: _bp, ...inti
+    waktu: _wk, belumDiisi: _bd, saya: _s, peristiwa: _pe, belumPasti: _bp, ...inti
   } = kasus;
   return {
     ...inti,
@@ -216,13 +200,10 @@ export function rapikanKeadaan(kasus: Kasus): Kasus {
     ...(wafatSesudahDibagi.length ? { wafatSesudahDibagi } : {}),
     ...(dikandung.length ? { dikandungSetelahWafat: Object.fromEntries(dikandung) } : {}),
     ...(adaJanin && kasus.pilihanJanin ? { pilihanJanin: kasus.pilihanJanin } : {}),
-    ...(kelompokDijawab ? { kelompokDijawab } : {}),
     ...(waktu ? { waktu } : {}),
     ...(belumDiisi.length ? { belumDiisi } : {}),
-    ...(hamilDijawab ? { hamilDijawab } : {}),
     ...(saya !== undefined ? { saya } : {}),
     ...(peristiwa.length ? { peristiwa } : {}),
-    ...(urutanDijawab.length ? { urutanDijawab } : {}),
     ...(belumPasti.length ? { belumPasti } : {}),
     ...(sudahDiterima.length ? { sudahDiterima: Object.fromEntries(sudahDiterima) } : {}),
   };
@@ -230,7 +211,7 @@ export function rapikanKeadaan(kasus: Kasus): Kasus {
 
 // ─── Validasi file ────────────────────────────────────────────────────────────
 
-function bacaKasus(data: unknown): Kasus {
+function bacaKasus(data: unknown, dariImpor = false): Kasus {
   const objek = wajibObjek(data, 'kasus');
   // Versi 1/2 = versi 3 tanpa field keadaan, jadi dibaca dengan aturan yang sama; v1–v3 dimigrasi ke v4, lalu v1–v4 ke v5.
   const versi = objek.versi as number;
@@ -254,7 +235,7 @@ function bacaKasus(data: unknown): Kasus {
     : bacaDikandung(objek.dikandungSetelahWafat, graf, [graf.idPewaris, ...idUrutanWafat, ...(gharqa?.anggota ?? [])]);
   const pilihanJanin = objek.pilihanJanin;
   if (pilihanJanin !== undefined && pilihanJanin !== 'tunggu' && pilihanJanin !== 'hitungSekarang') throw new GalatKasus('DATA_KEADAAN_RUSAK');
-  const tambahanV4 = versi >= 4 ? bacaTambahanV4(objek, graf) : migrasiKeV4(graf, idUrutanWafat);
+  const tambahanV4 = versi >= 4 ? bacaTambahanV4(objek, graf) : migrasiKeV4(idUrutanWafat);
   const tambahanV5 = versi === 5 ? bacaTambahanV5(objek, graf) : migrasiKeV5(objek.graf, graf.idPewaris);
   const semuaDaftar = [...idUrutanWafat, ...(gharqa?.anggota.filter(id => id !== graf.idPewaris) ?? []), ...(wafatSesudahDibagi ?? [])];
   if (new Set(semuaDaftar).size !== semuaDaftar.length) throw new GalatKasus('ORANG_WAFAT_DUA_KALI');
@@ -266,17 +247,23 @@ function bacaKasus(data: unknown): Kasus {
     ...(wafatSesudahDibagi ? { wafatSesudahDibagi } : {}), ...(dikandungSetelahWafat ? { dikandungSetelahWafat } : {}),
     ...(pilihanJanin ? { pilihanJanin } : {}), ...(sudahDiterima ? { sudahDiterima } : {}), ...(objek.nama ? { nama: objek.nama } : {}),
   };
-  return rapikanKeadaan(versi === 5 ? kasus : migrasiJawaban(kasus, versi < 4));
+  if (versi === 5) return rapikanKeadaan(kasus);
+  // LAB-092: berkas versi 4 buatan luar aplikasi tidak punya jawaban kelompok; ahli waris yang sudah tertulis dianggap jawabannya.
+  const tanpaJawaban = dariImpor && objek.kelompokDijawab === undefined
+    && Object.values(graf.orang).some(orang => orang.id !== graf.idPewaris && !orang.penghubung);
+  const lama = versi < 4 ? checklistLama(graf, idUrutanWafat)
+    : { ...bacaIsianLama(objek, graf), ...(tanpaJawaban ? checklistLama(graf, idUrutanWafat) : {}) };
+  return rapikanKeadaan(migrasiJawaban(kasus, lama, versi < 4));
 }
 
-/** Kasus v1–v3 (alur Babak): checklist lama menanyakan semua peran, jadi semua kelompok tiap almarhum dianggap dijawab. */
-function migrasiKeV4(graf: GrafKeluarga, urutanWafat: IdOrang[]): Pick<Kasus, 'jenisKasus' | 'pintu' | 'kelompokDijawab'> {
-  return {
-    jenisKasus: 'nyata',
-    pintu: urutanWafat.length ? 'lama' : 'baru',
-    kelompokDijawab: Object.fromEntries([graf.idPewaris, ...urutanWafat].map(id => [id, [...KELOMPOK_CHECKLIST]])),
-  };
+/** Kasus v1–v3 (alur Babak): kolom yang baru ada di versi 4. */
+function migrasiKeV4(urutanWafat: IdOrang[]): Pick<Kasus, 'jenisKasus' | 'pintu'> {
+  return { jenisKasus: 'nyata', pintu: urutanWafat.length ? 'lama' : 'baru' };
 }
+
+/** Checklist v1–v3 menanyakan semua peran, jadi semua kelompok tiap almarhum dianggap dijawab. */
+const checklistLama = (graf: GrafKeluarga, urutanWafat: IdOrang[]): IsianLama =>
+  ({ kelompokDijawab: Object.fromEntries([graf.idPewaris, ...urutanWafat].map(id => [id, [...KELOMPOK_CHECKLIST]])) });
 
 /** Versi 1–4 menandai orangnya, bukan almarhumnya; tanda itu dibuat untuk almarhum pertama [R02-8]. `rapikanKeadaan` membuang keterangan pindahnya bila tak ada almarhum lain. */
 function migrasiKeV5(grafMentah: unknown, idPewaris: IdOrang): Pick<Kasus, 'penyebabWafat' | 'penyebabDipindah'> {
@@ -329,20 +316,11 @@ function bacaTambahanV4(objek: Record<string, unknown>, graf: GrafKeluarga): Par
     if (!PINTU.includes(objek.pintu as Pintu)) throw salah();
     hasil.pintu = objek.pintu as Pintu;
   }
-  if (objek.kelompokDijawab !== undefined) {
-    const isi = wajibObjek(objek.kelompokDijawab, 'kelompok dijawab');
-    for (const [id, daftar] of Object.entries(isi)) {
-      if (!adaDiGraf(id) || !Array.isArray(daftar) || !daftar.every(k => KELOMPOK.includes(k as Kelompok))) throw salah();
-    }
-    hasil.kelompokDijawab = isi as Record<IdOrang, Kelompok[]>;
-  }
   if (objek.belumDiisi !== undefined) hasil.belumDiisi = bacaDaftarOrang(objek.belumDiisi, graf);
-  if (objek.hamilDijawab !== undefined) hasil.hamilDijawab = bacaDaftarOrang(objek.hamilDijawab, graf);
   if (objek.hartaDilewati !== undefined) {
     if (objek.hartaDilewati !== true) throw salah();
     hasil.hartaDilewati = true;
   }
-  if (objek.urutanDijawab !== undefined) hasil.urutanDijawab = bacaDaftarOrang(objek.urutanDijawab, graf);
   if (objek.saya !== undefined) {
     if (objek.saya !== null && !adaDiGraf(objek.saya)) throw salah();
     hasil.saya = objek.saya as IdOrang | null;
@@ -371,15 +349,41 @@ function bacaTambahanV4(objek: Record<string, unknown>, graf: GrafKeluarga): Par
     });
   }
   if (objek.belumPasti !== undefined) {
-    if (!Array.isArray(objek.belumPasti)) throw salah();
-    hasil.belumPasti = objek.belumPasti.map(mentah => {
-      const h = wajibObjek(mentah, 'belum pasti');
-      if (h.jenis === 'urutan' && adaDiGraf(h.a) && adaDiGraf(h.b) && typeof h.bersamaan === 'boolean') return { jenis: 'urutan', a: h.a, b: h.b, bersamaan: h.bersamaan } as HalBelumPasti;
+    // Urutan yang ditunda milik isian lama: dibaca bacaIsianLama, tidak disimpan lagi.
+    hasil.belumPasti = bacaDaftarBelumPasti(objek.belumPasti).filter(h => h.jenis !== 'urutan').map(h => {
       if (h.jenis === 'lahir' && adaDiGraf(h.anak) && adaDiGraf(h.almarhum)) return { jenis: 'lahir', anak: h.anak, almarhum: h.almarhum } as HalBelumPasti;
       throw salah();
     });
   }
   return hasil;
+}
+
+const bacaDaftarBelumPasti = (nilai: unknown): Array<Record<string, unknown>> => {
+  if (!Array.isArray(nilai)) throw new GalatKasus('DATA_KEADAAN_RUSAK');
+  return nilai.map(mentah => wajibObjek(mentah, 'belum pasti'));
+};
+
+/** Jawaban isian lama di berkas versi 4; hanya dipakai migrasiJawaban. */
+function bacaIsianLama(objek: Record<string, unknown>, graf: GrafKeluarga): IsianLama {
+  const salah = () => new GalatKasus('DATA_KEADAAN_RUSAK');
+  const adaDiGraf = (id: unknown): id is IdOrang => typeof id === 'string' && Object.hasOwn(graf.orang, id);
+  const lama: IsianLama = {};
+  if (objek.kelompokDijawab !== undefined) {
+    const isi = wajibObjek(objek.kelompokDijawab, 'kelompok dijawab');
+    for (const [id, daftar] of Object.entries(isi)) {
+      if (!adaDiGraf(id) || !Array.isArray(daftar) || !daftar.every(k => KELOMPOK.includes(k as Kelompok))) throw salah();
+    }
+    lama.kelompokDijawab = isi as Record<IdOrang, Kelompok[]>;
+  }
+  if (objek.hamilDijawab !== undefined) lama.hamilDijawab = bacaDaftarOrang(objek.hamilDijawab, graf);
+  if (objek.urutanDijawab !== undefined) lama.urutanDijawab = bacaDaftarOrang(objek.urutanDijawab, graf);
+  if (objek.belumPasti !== undefined) {
+    lama.urutanDitunda = bacaDaftarBelumPasti(objek.belumPasti).filter(h => h.jenis === 'urutan').map(h => {
+      if (!adaDiGraf(h.a) || !adaDiGraf(h.b) || typeof h.bersamaan !== 'boolean') throw salah();
+      return { a: h.a, b: h.b, bersamaan: h.bersamaan };
+    });
+  }
+  return lama;
 }
 
 function bacaTanggalKira(nilai: unknown): TanggalKira {

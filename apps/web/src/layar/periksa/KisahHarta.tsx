@@ -3,11 +3,11 @@
 // bisa dikontrol dari luar (Ubah dipandu membukanya); tanpa prop, komponen mengurusnya sendiri.
 
 import { useEffect, useState } from 'react';
-import type { IdOrang, KeadaanGharqa } from '@waris/engine';
+import { metodeGharqa, type IdOrang, type KeadaanGharqa, type Ruleset } from '@waris/engine';
 import type { Kasus, Peristiwa, TanggalKira } from '../../kasus';
 import type { Aksi } from '../../keadaan';
 import { namaSingkat } from '../../keadaanOrang';
-import { babakKisah, catatanKhusus, hidupSekarang, jedaTahun, kematianSebelum } from '../../kisah';
+import { babakKisah, catatanKhusus, type CatatanKhusus, hidupSekarang, jedaTahun, kematianSebelum } from '../../kisah';
 import { t } from '../../terjemah';
 import { Ikon } from '../../ui/Ikon';
 import { gulirKe } from '../keluarga/gulir';
@@ -64,7 +64,7 @@ export function KisahHarta({ kasus, ubah, kirim, babakDisunting, saatSunting, pe
       {formBuka ? <FormPeristiwa kasus={kasus} ubah={ubah} saatTutup={() => bukaForm(false)} /> : (
         <button type="button" className="aksi-teks" onClick={() => bukaForm(true)}><Ikon nama="tambah" ukuran={15} />{t('hitung.periksa.tambah_peristiwa')}</button>
       )}
-      {catatanKhusus(kasus).map(({ jenis, orang }) => <p key={jenis} className="kecil redup">{kalimatCatatan(kasus, jenis, orang)}</p>)}
+      {catatanKhusus(kasus).map(catatan => <p key={`${catatan.jenis}:${catatan.orang.join()}`} className="kecil redup">{kalimatCatatan(kasus, catatan)}</p>)}
       <p className="kecil redup">{t('hitung.periksa.catatan_harta', { nama: pemilik })}</p>
     </section>
   );
@@ -79,15 +79,22 @@ function Jeda({ kata, harta }: { kata: string; harta: string }) {
   return <div className="jeda">{kata} <span className="harta"><Ikon nama="rumah" ukuran={13} />{harta}</span></div>;
 }
 
-function kalimatCatatan(kasus: Kasus, jenis: string, orang: IdOrang[]): string {
+function kalimatCatatan(kasus: Kasus, { jenis, orang, keadaan }: CatatanKhusus): string {
   const daftar = orang.map(id => namaSingkat(kasus, id)).join(', ');
   const nama = daftar;
   switch (jenis) {
-    case 'bersamaan': return kalimatBersamaan(kasus.gharqa?.keadaan, daftar);
+    case 'bersamaan': return kalimatBersamaan(keadaan, daftar);
+    case 'bersamaBelakangan': return kalimatBelakangan(kasus.madzhab ?? 'syafii', keadaan!, daftar);
     case 'hilang': return t('hitung.cerita.hilang', { nama });
     case 'janin': return t('hitung.penutup.status_dalam_kandungan');
     default: return t('hitung.cerita.sesudah_dibagi', { nama });
   }
+}
+
+// Almarhum sesudah pewaris yang satu kejadian: "tidak saling mewarisi" hanya bila metode mazhabnya memang memisah [R13-10].
+function kalimatBelakangan(mazhab: Ruleset, keadaan: KeadaanGharqa, daftar: string): string {
+  if (metodeGharqa(mazhab, keadaan).metode !== 'terpisah') return kalimatBersamaan(keadaan, daftar);
+  return keadaan === 'serentak' ? t('hitung.cerita.bersamaan_belakangan', { daftar }) : t('hitung.cerita.urutan_tak_diketahui_belakangan', { daftar });
 }
 
 // Keadaan 13d.2 menentukan apa yang diketahui pengguna tentang urutan wafat; kalimat Periksa menyebutnya apa adanya.

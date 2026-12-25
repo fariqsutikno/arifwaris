@@ -5,7 +5,6 @@ import { jalankan } from '@waris/latihan';
 import { tambahAhliWaris } from '../../checklist';
 import { HUBUNGAN, selesaikanJalur, type Jawaban, type KunciHubungan } from '../../hubunganPohon';
 import { dariJson, kasusBaru, keJson, type Kasus } from '../../kasus';
-import { KUNCI_PER_KELOMPOK } from '../../kelompok';
 import { sebutan } from '../sebutan';
 import { daftarKartu, tempatOrang } from '../pertanyaan';
 import { aturKeadaan, hapusOrang, jawabAda, jawabPilihan, rapikanOrang, tambahKerabat } from '../perubahan';
@@ -119,6 +118,22 @@ describe('kapan ditanya dan angkanya [R14-5]', () => {
   });
 });
 
+it("'ammah sebagai ayah, khal sebagai ibu: 2/3 dan 1/3 [R14-5]", () => {
+  const bibi = tambahHubungan(siap(...YATIM), 'bibiDariAyah');
+  const paman = tambahHubungan(bibi.kasus, 'pamanDariIbu');
+  expect(bagian(paman.kasus)).toEqual({ [bibi.id]: '2/3', [paman.id]: '1/3' });
+});
+
+// Yang diketuk di dialog tambah = yang tertulis untuk orangnya.
+it.each([
+  ['kakekDariIbu', 'Kakek dari ibu'], ['bibiDariAyah', 'Bibi dari ayah'], ['bibiDariIbu', 'Bibi dari ibu (khalah)'],
+  ['pamanDariIbu', 'Paman dari ibu (khal)'], ['pamanSeibuAyah', 'Paman seibu dari ayah'],
+] as const)('sebutan %s sama dengan pilihannya', (hubungan, label) => {
+  const { kasus, id } = tambahHubungan(siap(...YATIM), hubungan);
+  expect(HUBUNGAN[hubungan].label).toBe(label);
+  expect(sebutan(kasus, id)).toBe(label);
+});
+
 describe('penghapusan', () => {
   it('"Tidak" menghapus kerabatnya dan menyebutnya', () => {
     const { kasus, id } = tambahHubungan(siap(...YATIM), 'bibiDariAyah');
@@ -199,7 +214,14 @@ describe('tiap jenis kerabat tidak hilang diam-diam', () => {
     bertahan(lengkapi(aturKeadaan(rapi.kasus, tempat, id, 'hidup')), id, kunci);
   });
 
-  const jenis = Object.entries(KUNCI_PER_KELOMPOK).flatMap(([kelompok, daftar]) => daftar!.map((kunci): [string, KunciAhliWaris] => [kelompok, kunci]));
+  // `saudaraKakek` = saudara laki-laki kakek, yaitu paman ayah bagi almarhum [R03-2].
+  const KUNCI_PER_KELOMPOK: Record<string, KunciAhliWaris[]> = {
+    kakekNenek: ['KAKEK', 'NENEK_DARI_AYAH', 'NENEK_DARI_IBU'],
+    saudara: ['SAUDARA_KANDUNG', 'SAUDARI_KANDUNG', 'SAUDARA_SEBAPAK', 'SAUDARI_SEBAPAK', 'SAUDARA_SEIBU', 'SAUDARI_SEIBU'],
+    jauh: ['KEPONAKAN_KANDUNG', 'KEPONAKAN_SEBAPAK', 'PAMAN_KANDUNG', 'PAMAN_SEBAPAK', 'SEPUPU_KANDUNG', 'SEPUPU_SEBAPAK'],
+    saudaraKakek: ['SAUDARA_KANDUNG', 'SAUDARA_SEBAPAK'],
+  };
+  const jenis = Object.entries(KUNCI_PER_KELOMPOK).flatMap(([kelompok, daftar]) => daftar.map((kunci): [string, KunciAhliWaris] => [kelompok, kunci]));
   it.each(jenis)('%s %s: kasus lama', (kelompok, kunci) => {
     let kasus = keluarga(...YATIM, [PW, 'ISTRI']).kasus;
     let milik = PW;

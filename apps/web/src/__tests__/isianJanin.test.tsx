@@ -1,35 +1,30 @@
 // Isian saat ada janin, keterangan wafat di pohon, dan dialog tambah kerabat yang tombolnya tak pernah nonaktif.
-import { fireEvent, render, screen } from '@testing-library/react';
-import { useState } from 'react';
-import { describe, expect, it, vi } from 'vitest';
 import type { IdOrang } from '@waris/engine';
+import { fireEvent, render, screen } from '@testing-library/react';
+import { describe, expect, it, vi } from 'vitest';
 import { labelBawaan, tambahAhliWaris } from '../checklist';
-import { dampakAdaKeTidak, jawabAdaTidak } from '../isianBagian';
-import { kasusBaru, rapikanKeadaan, type Kasus } from '../kasus';
+import { kasusBaru, type Kasus } from '../kasus';
 import { jawabLanjutan, pilihKeadaan } from '../keadaanBaris';
 import { namaSingkat, tambahJanin } from '../keadaanOrang';
-import { anggotaBagian, bagianLengkap, buatBagian, daftarBagian, kekuranganBagian } from '../kelompok';
 import { DialogKeadaan } from '../layar/keadaan/DialogKeadaan';
 import { PilihanMenunggu } from '../layar/PeriksaCerita';
 import { KisahHarta } from '../layar/periksa/KisahHarta';
 import { DialogTambahHubungan } from '../layar/wizard/DialogTambahHubungan';
 import { DialogTambahOrang } from '../layar/wizard/DialogTambahOrang';
 import { RingkasanSamping } from '../layar/wizard/RingkasanSamping';
-import { KanvasKeluarga } from '../layar/keluarga/KanvasKeluarga';
 import { keteranganMeninggal, waktuMeninggal } from '../penandaMeninggal';
-import { pertanyaanBagian, ringkasanBagian } from '../ringkasanBagian';
 import { penambahanMengubah, posisiPerluDitanya } from '../ujiHipotetis';
+import { cari } from '../isian/__tests__/keluargaUji';
+import { jawabAda } from '../isian/perubahan';
 import { tambah } from './fixtures/kanvas';
 
-const ANAK = buatBagian('anak', 'PEWARIS');
-const SAUDARA = buatBagian('saudara', 'PEWARIS');
 const adaJanin = (kasus: Kasus) => Object.values(kasus.graf.orang).some(orang => orang.statusHidup === 'dalamKandungan');
 const idJanin = (kasus: Kasus) => Object.values(kasus.graf.orang).find(orang => orang.statusHidup === 'dalamKandungan')!.id;
 
-/** Istri hamil dari almarhum; bagian lain belum dijawab. */
+/** Istri hamil dari almarhum; pertanyaan lain belum dijawab. */
 function istriHamil(): Kasus {
-  const istri = tambah({ ...kasusBaru('L'), hamilDijawab: [], kelompokDijawab: { PEWARIS: ['pasangan'] } }, 'PEWARIS', 'ISTRI');
-  return { ...tambahJanin(istri.kasus, istri.id, 'PEWARIS'), hamilDijawab: [istri.id] };
+  const istri = tambah(kasusBaru('L'), 'PEWARIS', 'ISTRI');
+  return tambahJanin(istri.kasus, istri.id, 'PEWARIS');
 }
 /** Ibu hamil dari ayah almarhum: janinnya saudara kandung. */
 function ibuHamil(ayah: 'hidup' | 'wafat'): Kasus {
@@ -38,42 +33,22 @@ function ibuHamil(ayah: 'hidup' | 'wafat'): Kasus {
   return tambahJanin(dua.kasus, dua.id, satu.id);
 }
 
-function Kanvas({ awal, fokus, saatUbah }: { awal: Kasus; fokus: string; saatUbah: (kasus: Kasus) => void }) {
-  const [kasus, setKasus] = useState(awal);
-  saatUbah(kasus);
-  return <KanvasKeluarga kasus={kasus} ubah={f => setKasus(k => rapikanKeadaan(f(k)))} tandaiKurang={false} saatSelesai={() => {}} fokusBagian={{ id: fokus, kali: 1 }} />;
-}
+import { jawabSisanya } from './fixtures/isian';
 
-describe('bagian Anak dan Saudara sesudah janin dicatat', () => {
-  it('Anak tetap ditanyakan, dan pertanyaannya menyisihkan yang masih dikandung', () => {
-    const kasus = istriHamil();
-    expect(kekuranganBagian(kasus, ANAK)).toContainEqual({ jenis: 'jawaban' });
-    expect(pertanyaanBagian(kasus, ANAK)).toMatch(/^Selain yang masih dikandung/);
+describe('pertanyaan Anak dan Saudara sesudah janin dicatat', () => {
+  it('Anak tetap ditanyakan', () => {
+    expect(cari(istriHamil(), 'anak:PEWARIS')!.kurang).not.toBeNull();
   });
 
-  it.each([['Anak', istriHamil(), ANAK], ['Saudara', ibuHamil('wafat'), SAUDARA]] as const)('%s dijawab Tidak: janin tetap ada, tanpa peringatan "ikut terhapus"', (_nama, kasus, bagian) => {
-    expect(anggotaBagian(kasus, bagian)).toEqual([]);
-    expect(dampakAdaKeTidak(kasus, bagian)).toEqual([]);
-    const sesudah = jawabAdaTidak(kasus, bagian, false);
+  it.each([['Anak', istriHamil(), 'anak:PEWARIS'], ['Saudara', ibuHamil('wafat'), 'saudara:PEWARIS']] as const)('%s dijawab Tidak: janin tetap ada', (_nama, kasus, id) => {
+    // Saudara baru muncul sesudah pertanyaan sebelumnya dijawab.
+    const awal = id === 'saudara:PEWARIS' ? jawabSisanya(kasus, id) : kasus;
+    const p = cari(awal, id)!;
+    expect(p.orang).toEqual([]);
+    const sesudah = jawabAda(awal, p, false);
     expect(adaJanin(sesudah)).toBe(true);
-    expect(bagianLengkap(sesudah, bagian)).toBe(true);
-    expect(ringkasanBagian(sesudah, bagian)).toBe('Janin');
+    expect(cari(sesudah, id)!.kurang).toBeNull();
   });
-
-  it('bayi yang ternyata sudah lahir tampil sebagai anak; Lanjut langsung menjawab bagian Anak', () => {
-    const anak = tambah({ ...kasusBaru('L'), kelompokDijawab: { PEWARIS: ['pasangan'] } }, 'PEWARIS', 'ANAK_LK');
-    let kini = anak.kasus;
-    render(<Kanvas awal={anak.kasus} fokus={ANAK.id} saatUbah={kasus => { kini = kasus; }} />);
-    fireEvent.click(screen.getByRole('button', { name: /^(Lanjut|Selesai)/ }));
-    expect(bagianLengkap(kini, ANAK)).toBe(true);
-  });
-});
-
-it('dzawil arham dijawab Tidak: janin anak perempuan tetap ada', () => {
-  const putri = tambah(kasusBaru('L'), 'PEWARIS', 'ANAK_PR');
-  const suami = { ...putri.kasus.graf.orang[putri.id]!, id: 'MANTU', jenisKelamin: 'L' as const, idAyah: undefined, idIbu: undefined };
-  const kasus = tambahJanin({ ...putri.kasus, graf: { ...putri.kasus.graf, orang: { ...putri.kasus.graf.orang, MANTU: suami } } } as unknown as Kasus, putri.id, 'MANTU');
-  expect(adaJanin(jawabAdaTidak(kasus, buatBagian('dzawilArham', 'PEWARIS'), false))).toBe(true);
 });
 
 describe('sebutan janin', () => {
@@ -112,7 +87,7 @@ describe('keterangan wafat di pohon', () => {
   });
 
   it('kakek yang hanya menyambungkan paman dan belum ditanya tidak ditandai wafat', () => {
-    const dasar = { ...kasusBaru('L'), kelompokDijawab: { PEWARIS: ['orangTua'] } } as Kasus;
+    const dasar = kasusBaru('L');
     const kasus = { ...dasar, graf: tambahAhliWaris(dasar.graf, 'PEWARIS', 'PAMAN_KANDUNG') };
     const kakek = kasus.graf.orang[kasus.graf.orang.PEWARIS!.idAyah!]!.idAyah as IdOrang;
     expect(waktuMeninggal(kasus, kakek)).toBeNull();
@@ -132,7 +107,6 @@ describe('siapa yang ditanya bila ada janin', () => {
     kasus = tambah(kasus, 'PEWARIS', 'AYAH').kasus;
     kasus = tambah(kasus, 'PEWARIS', 'IBU').kasus;
     expect(penambahanMengubah(kasus, 'PEWARIS', ['SAUDARA_KANDUNG', 'SAUDARA_KANDUNG'])).toBe(true);
-    expect(daftarBagian({ ...kasus, kelompokDijawab: { PEWARIS: ['pasangan', 'anak', 'orangTua'] } }).map(bagian => bagian.jenis)).toContain('saudara');
   });
 
   it('ayah wafat dan janinnya bisa perempuan: paman tetap ditanya', () => {

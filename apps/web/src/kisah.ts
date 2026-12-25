@@ -2,7 +2,7 @@
 // urutan wafat) beserta siapa yang masih ada, siapa yang sudah tiada, yang belum pasti, dan peristiwa sesudahnya.
 // Hanya fakta isian: tidak ada siapa-mendapat-apa di sini (fikih tetap di engine).
 
-import type { IdOrang } from '@waris/engine';
+import type { IdOrang, KeadaanGharqa } from '@waris/engine';
 import type { Kasus, Peristiwa, TanggalKira } from './kasus';
 import { daftarDzawilArham, hitungIsian } from './checklist';
 import { daftarAlmarhum } from './keadaanOrang';
@@ -14,7 +14,6 @@ export interface BabakKisah {
   /** 0 = pemilik harta. */
   nomor: number;
   tahun?: TanggalKira;
-  urutanBelumPasti: boolean;
   pasangan: IdOrang[]; anak: IdOrang[]; orangTua: IdOrang[];
   /** Kerabat lain yang masih ada: saudara, cucu, kakek-nenek, paman, dzawil arham, dst. */
   lain: IdOrang[];
@@ -22,10 +21,9 @@ export interface BabakKisah {
   belumPasti: IdOrang[];
   peristiwaSesudah: Peristiwa[];
 }
-export type JenisCatatanKhusus = 'bersamaan' | 'hilang' | 'janin' | 'sesudahDibagi';
+export type JenisCatatanKhusus = 'bersamaan' | 'bersamaBelakangan' | 'hilang' | 'janin' | 'sesudahDibagi';
 
 export function babakKisah(kasus: Kasus): BabakKisah[] {
-  const tertunda = new Set((kasus.belumPasti ?? []).flatMap(hal => (hal.jenis === 'urutan' ? [hal.a, hal.b] : [])));
   return daftarAlmarhum(kasus).map((idMayit, nomor) => {
     const [pasangan, anak, orangTua] = [pasanganDari(kasus, idMayit), anakDari(kasus, idMayit), orangTuaDari(kasus, idMayit)];
     const kerabat = [...pasangan, ...anak, ...orangTua];
@@ -35,7 +33,6 @@ export function babakKisah(kasus: Kasus): BabakKisah[] {
     const tahun = kasus.waktu?.[idMayit]?.wafat;
     return {
       idMayit, nomor, ...(tahun ? { tahun } : {}),
-      urutanBelumPasti: tertunda.has(idMayit),
       pasangan: pasangan.filter(ada), anak: anak.filter(ada), orangTua: orangTua.filter(ada), lain: lain.filter(ada),
       sudahTiada: kerabat.filter(id => keadaanSaat(kasus, id, idMayit) === 'mati'),
       belumPasti: [...kerabat, ...lain].filter(id => keadaanSaat(kasus, id, idMayit) === 'tahu'),
@@ -70,10 +67,16 @@ export function hidupSekarang(kasus: Kasus): IdOrang[] {
     .filter(orang => !orang.penghubung && !almarhum.has(orang.id) && orang.statusHidup === 'hidup').map(orang => orang.id);
 }
 
-export function catatanKhusus(kasus: Kasus): Array<{ jenis: JenisCatatanKhusus; orang: IdOrang[] }> {
+export interface CatatanKhusus { jenis: JenisCatatanKhusus; orang: IdOrang[]; keadaan?: KeadaanGharqa }
+
+export function catatanKhusus(kasus: Kasus): CatatanKhusus[] {
   const orang = Object.values(kasus.graf.orang).filter(satu => !satu.penghubung);
-  const daftar: Array<{ jenis: JenisCatatanKhusus; orang: IdOrang[] }> = [
-    { jenis: 'bersamaan', orang: kasus.gharqa?.anggota ?? [] },
+  // [R13-10] yang wafat bersamaan atau tak diketahui urutannya, juga yang sesudah almarhum pertama.
+  const belakangan = kasus.urutanWafat.flatMap((kejadian): CatatanKhusus[] => (typeof kejadian === 'string' ? []
+    : [{ jenis: 'bersamaBelakangan', orang: kejadian.anggota, keadaan: kejadian.keadaan }]));
+  const daftar: CatatanKhusus[] = [
+    { jenis: 'bersamaan', orang: kasus.gharqa?.anggota ?? [], ...(kasus.gharqa ? { keadaan: kasus.gharqa.keadaan } : {}) },
+    ...belakangan,
     { jenis: 'hilang', orang: orang.filter(satu => satu.statusHidup === 'mafqud').map(satu => satu.id) },
     { jenis: 'janin', orang: orang.filter(satu => satu.statusHidup === 'dalamKandungan').map(satu => satu.id) },
     { jenis: 'sesudahDibagi', orang: kasus.wafatSesudahDibagi ?? [] },

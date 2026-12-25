@@ -63,7 +63,7 @@ export function UbahDipandu({ kasus, ubah, kirim, saatBukaBabak, saatBukaPeristi
       {apa === 'orang' && <div className="pilihan-urutan">
         {daftarKartu(kasus).flatMap(kartu => kartu.daftar.filter(p => p.bentuk === 'orang' || p.bentuk === 'tetap').map(p =>
           opsi(p.pendek, t('hitung.isian.kartu.judul', { nama: sebutan(kasus, kartu.milik) }),
-            () => kirim({ jenis: 'KE_LANGKAH', langkah: 3, fokusBagian: p.id, dariPeriksa: true }), p.id)))}
+            () => kirim({ jenis: 'KE_LANGKAH', langkah: 3, fokusTanya: p.id, dariPeriksa: true }), p.id)))}
       </div>}
       {apa && <button type="button" className="aksi-teks mulai" onClick={pilihLain}><Ikon nama="kembali" ukuran={15} />{t('hitung.periksa.pilih_lain')}</button>}
     </section>

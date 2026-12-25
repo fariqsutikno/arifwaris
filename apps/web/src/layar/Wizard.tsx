@@ -72,11 +72,10 @@ export function Wizard({ keadaan, kirim }: { keadaan: KeadaanAplikasi; kirim: (a
   const periksa = nyata && langkah === TOTAL_LANGKAH && kasus ? statusPeriksa(kasus) : null;
   const dariPeriksa = nyata && langkah === 3 && !!keadaan.dariPeriksa;
   const lihatDiKeluarga = (idTanya?: string, fokus?: IdOrang) => kirim({ jenis: 'KE_LANGKAH', langkah: 3, dariPeriksa: true,
-    ...(idTanya ? { fokusBagian: idTanya } : {}), ...(fokus ? { fokus } : {}) });
+    ...(idTanya ? { fokusTanya: idTanya } : {}), ...(fokus ? { fokus } : {}) });
   const saatKlikPeriksa = () => {
     const aksi = periksa?.aksi;
     if (aksi?.jenis === 'keluarga') return lihatDiKeluarga(aksi.idTanya);
-    if (aksi?.jenis === 'urutan') return gulirKe(document.getElementById(`belum-urutan-${aksi.a}-${aksi.b}`));
     if (aksi?.jenis === 'pastikan') return gulirKe(document.getElementById(`belum-keadaan-${aksi.orang}`));
     saatLanjut();
   };
@@ -120,7 +119,7 @@ export function Wizard({ keadaan, kirim }: { keadaan: KeadaanAplikasi; kirim: (a
           saatPilihPintu={pintu => ubah(k => ({ ...k, pintu }))} tandaiKurang={tertahan} />}
         {kasus && langkah === 2 && <><LangkahHarta kasus={kasus} ubah={ubah} tandaiKurang={tertahan} /><KewajibanOpsional kasus={kasus} ubah={ubah} /></>}
         {kasus && isiKeluarga && <LangkahKeluarga kasus={kasus} ubah={ubah} tertahan={tertahanIsian} tempatKemajuan={tempatKemajuan} saatKartu={setSedangDiisi}
-          fokusOrang={fokusOrang ?? (keadaan.fokus ? { id: keadaan.fokus, kali: 0 } : undefined)} fokusTanya={keadaan.fokusBagian} />}
+          fokusOrang={fokusOrang ?? (keadaan.fokus ? { id: keadaan.fokus, kali: 0 } : undefined)} fokusTanya={keadaan.fokusTanya} />}
         {kasus && langkah === 3 && !nyata && <LatihanAhliWaris kasus={kasus} ubah={ubah} {...(keadaan.fokus ? { fokus: keadaan.fokus } : {})} />}
         {kasus && langkah === 4 && <>
           {nyata && <BelumPasti kasus={kasus} ubah={ubah} saatLihatDiKeluarga={id => lihatDiKeluarga(tempatOrang(kasus, id)?.idTanya, id)} />}

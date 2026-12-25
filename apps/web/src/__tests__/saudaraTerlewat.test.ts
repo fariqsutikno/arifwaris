@@ -1,15 +1,17 @@
 // Saudara yang mengubah bagian orang lain harus ditanyakan, walau satu saudara lk tidak menerima apa pun (KB 06, 08).
 import { describe, expect, it } from 'vitest';
-import { saudaraHanyaMengurangi } from '../kelompok';
-import { angka, isian, tambahOrang, tampil, type Awal } from './fixtures/isian';
+import { cari, lengkapi } from '../isian/__tests__/keluargaUji';
+import { angka, isian, jawabSisanya, tambahOrang, tampil, type Awal } from './fixtures/isian';
 import type { KunciAhliWaris } from '@waris/engine';
 
 /** Isi bagian saudara lewat isian, lalu kembalikan angka: [ayah/kakek/pasangan/ibu..., saudara...]. */
+/** Saudara tak berbagian tetapi ditanya: kartunya menyebut siapa yang bagiannya dikurangi. */
+const keteranganSaudara = (awal: Awal): string => cari(jawabSisanya(isian(awal), 'saudara:PEWARIS'), 'saudara:PEWARIS')!.keterangan!;
 function denganSaudara(awal: Awal, ...kunci: KunciAhliWaris[]) {
   let kasus = isian(awal);
   expect(tampil(kasus, 'saudara')).toBe(true);
   const ids = kunci.map(satu => { const hasil = tambahOrang(kasus, 'saudara', satu); kasus = hasil.kasus; return hasil.id; });
-  const saham = angka(kasus);
+  const saham = angka(lengkapi(kasus));
   const { idAyah, idIbu } = kasus.graf.orang.PEWARIS!;
   const idPasangan = kasus.graf.pernikahan.find(n => n.idSuami === 'PEWARIS' || n.idIstri === 'PEWARIS');
   const kakek = idAyah ? kasus.graf.orang[idAyah]!.idAyah : undefined;
@@ -22,10 +24,10 @@ const jadd = (awal: Awal = {}): Awal => ({ ayah: 'wafat', kakek: true, ...awal }
 
 describe('saudara ditanya bila mengubah bagian siapa pun [R06, R08]', () => {
   it('ayah + ibu: dua saudara membuat ibu 1/6, ayah 5/6 [R06-6]', () => {
-    const tanpa = isian({});
+    const tanpa = lengkapi(isian({}));
     expect([angka(tanpa)[tanpa.graf.orang.PEWARIS!.idIbu!], angka(tanpa)[tanpa.graf.orang.PEWARIS!.idAyah!]]).toEqual(['1/3', '2/3']);
     expect(denganSaudara({}, 'SAUDARA_KANDUNG', 'SAUDARA_KANDUNG')).toMatchObject({ ibu: '1/6', ayah: '5/6', saudara: [undefined, undefined] });
-    expect(saudaraHanyaMengurangi(tanpa)).toBe(true);
+    expect(keteranganSaudara({})).toContain('ibu');
   });
 
   it.each<[string, Awal]>([
@@ -39,7 +41,7 @@ describe('saudara ditanya bila mengubah bagian siapa pun [R06, R08]', () => {
   it('suami + ibu + kakek: tampil walau satu saudara lk mendapat 0', () => {
     const awal = jadd({ kelamin: 'P', pasangan: true });
     expect(denganSaudara(awal)).toMatchObject({ pasangan: '1/2', ibu: '1/3', kakek: '1/6' });
-    expect(saudaraHanyaMengurangi(isian(awal))).toBe(false);
+    expect(keteranganSaudara(awal)).not.toContain('mengurangi');
   });
 
   it('akdariyyah: suami 9, ibu 6, kakek 8, saudari 4 dari 27 [R08-5]', () => {

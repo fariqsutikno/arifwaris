@@ -2,15 +2,15 @@ import { fireEvent, render, screen, within } from '@testing-library/react';
 import { useState } from 'react';
 import { describe, expect, it } from 'vitest';
 import { Hasil } from '../layar/Hasil';
-import { anggotaBagian, buatBagian } from '../kelompok';
-import { kasusBaru, type Kasus, type Kelompok } from '../kasus';
+import { cari, lengkapi } from '../isian/__tests__/keluargaUji';
+import { kasusBaru, type Kasus } from '../kasus';
 import type { Aksi } from '../keadaan';
 import { tambah } from './fixtures/kanvas';
 
 function keponakanWafat() {
   const istri = tambah(kasusBaru('L'), 'PEWARIS', 'ISTRI');
   const { kasus, id } = tambah(istri.kasus, 'PEWARIS', 'KEPONAKAN_KANDUNG', { nama: 'Joko', statusHidup: 'wafat' });
-  return { awal: { ...kasus, kelompokDijawab: { PEWARIS: ['pasangan', 'anak', 'orangTua', 'saudara', 'jauh'] as Kelompok[] } }, joko: id };
+  return { awal: lengkapi(kasus), joko: id };
 }
 
 let kasusTerakhir: Kasus;
@@ -36,7 +36,7 @@ describe('jalan pintas tambah anak di pohon layar penuh', () => {
     expect(screen.queryByRole('button', { name: 'Tambah anak Joko' })).toBeNull();
   });
 
-  it('Simpan tanpa kelamin memberi tahu; dengan kelamin menambah anak ke bagian "Anak Joko"', () => {
+  it('Simpan tanpa kelamin memberi tahu; dengan kelamin menambah anak ke pertanyaan anak Joko', () => {
     const { awal, joko } = keponakanWafat();
     render(<Uji awal={awal} />);
     bukaLayarPenuh();
@@ -47,7 +47,7 @@ describe('jalan pintas tambah anak di pohon layar penuh', () => {
     expect(within(form).getByText('Pilih laki-laki atau perempuan.')).toBeTruthy();
     fireEvent.click(within(form).getByRole('radio', { name: 'Laki-laki' }));
     fireEvent.click(within(form).getByRole('button', { name: 'Simpan' }));
-    const anggota = anggotaBagian(kasusTerakhir, buatBagian('anak', joko));
+    const anggota = cari(kasusTerakhir, `anak:${joko}`)!.orang;
     expect(anggota.map(id => kasusTerakhir.graf.orang[id]!.nama)).toEqual(['Doni']);
     expect(screen.queryByRole('dialog', { name: 'Tambah anak Joko' })).toBeNull();
   });

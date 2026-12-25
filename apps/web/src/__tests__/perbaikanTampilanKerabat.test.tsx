@@ -3,17 +3,13 @@ import { fireEvent, render, screen } from '@testing-library/react';
 import { useState } from 'react';
 import { describe, expect, it } from 'vitest';
 import { sebutanHubungan } from '../format';
-import { tambahBaris } from '../isianBagian';
 import { dariBerkas, keJson, rapikanKeadaan, type Kasus } from '../kasus';
-import { pilihKeadaan } from '../keadaanBaris';
-import { buatBagian } from '../kelompok';
 import { kasusDariSusunan, SUSUNAN_CEPAT } from '../lab';
 import { PertanyaanHamil } from '../layar/keadaan/PertanyaanHamil';
-import { KanvasKeluarga } from '../layar/keluarga/KanvasKeluarga';
 import { KisahHarta } from '../layar/periksa/KisahHarta';
 import { PanggungPohon } from '../layar/wizard/PanggungPohon';
 import { ringkasKasus } from '../riwayat';
-import { isian, jawabSisanya, orangBaru, tambahOrang } from './fixtures/isian';
+import { isian, jawabSisanya, tambahAnak, tambahOrang } from './fixtures/isian';
 import { keluargaBudi, tambah } from './fixtures/kanvas';
 import { kasusBaru } from '../kasus';
 
@@ -24,10 +20,9 @@ function tigaCucuDariAnakPr() {
   const putri = tambahOrang(isian(YATIM), 'anak', 'ANAK_PR', 'wafat');
   let kasus = { ...putri.kasus, graf: { ...putri.kasus.graf, orang: { ...putri.kasus.graf.orang, [putri.id]: { ...putri.kasus.graf.orang[putri.id]!, nama: 'Siti' } } } };
   const cucu = [0, 1, 2].map(() => {
-    const sesudah = tambahBaris(kasus, buatBagian('anak', putri.id), 'ANAK_LK');
-    const id = orangBaru(kasus, sesudah);
-    kasus = pilihKeadaan(sesudah, id, 'hidup', putri.id);
-    return id;
+    const satu = tambahAnak(kasus, putri.id, 'ANAK_LK');
+    kasus = satu.kasus;
+    return satu.id;
   });
   kasus = jawabSisanya(kasus);
   kasus = { ...kasus, graf: { ...kasus.graf, orang: { ...kasus.graf.orang, [cucu[0]!]: { ...kasus.graf.orang[cucu[0]!]!, nama: 'Umar' } } } };
@@ -47,11 +42,10 @@ it('judul riwayat kasus dzawil arham hanya menyebut yang hidup; yang tak bernama
 });
 
 it('berkas tanpa jawaban kelompok: dzawil arham yang belum pernah ditanya tidak dianggap terjawab', () => {
-  const { kelompokDijawab: _buang, ...berkas } = keluargaBudi().kasus;
-  const hasil = dariBerkas(keJson(berkas as Kasus));
+  const hasil = dariBerkas(JSON.stringify({ ...JSON.parse(keJson(keluargaBudi().kasus)), versi: 4, jawaban: undefined }));
   if (!hasil.berhasil) throw new Error(hasil.pesan);
-  expect(hasil.kasus.kelompokDijawab!.PEWARIS).toContain('saudara');
-  expect(hasil.kasus.kelompokDijawab!.PEWARIS).not.toContain('dzawilArham');
+  expect(hasil.kasus.jawaban!['saudara:PEWARIS']).toBe('ya');
+  expect(hasil.kasus.jawaban!['dzawilArham:PEWARIS']).toBeUndefined();
 });
 
 it('kisah di Periksa menyebut semua kerabat hidup yang diisi, termasuk saudara', () => {
@@ -61,26 +55,12 @@ it('kisah di Periksa menyebut semua kerabat hidup yang diisi, termasuk saudara',
   expect(teks).toContain('Rina');
 });
 
-function Kanvas({ awal, fokus }: { awal: Kasus; fokus: string }) {
-  const [kasus, setKasus] = useState(awal);
-  return <KanvasKeluarga kasus={kasus} ubah={f => setKasus(k => rapikanKeadaan(f(k)))} tandaiKurang={false} saatSelesai={() => {}} fokusBagian={{ id: fokus, kali: 1 }} />;
-}
-
-it('dzawil arham dijawab Ya tanpa orang: diminta menambah kerabatnya, bukan memilih Ya/Tidak', () => {
-  render(<Kanvas awal={jawabSisanya(isian(YATIM))} fokus="dzawilArham:PEWARIS" />);
-  fireEvent.click(screen.getByRole('radio', { name: 'Ya' }));
-  fireEvent.click(screen.getByRole('button', { name: /^(Lanjut|Selesai)/ }));
-  expect(screen.getByText('Tambahkan kerabatnya dulu, atau pilih Tidak.')).toBeTruthy();
-  expect(screen.queryByText('Pilihan Ya atau Tidak belum dipilih.')).toBeNull();
-});
-
-function Hamil({ kartu }: { kartu?: string }) {
+function Hamil() {
   const [kasus, setKasus] = useState(() => {
     const istri = tambah(kasusBaru('L'), 'PEWARIS', 'ISTRI');
     return tambah(istri.kasus, 'PEWARIS', 'ANAK_LK').kasus;
   });
-  const idIstri = Object.values(kasus.graf.orang).find(orang => orang.jenisKelamin === 'P')!.id;
-  return <PertanyaanHamil kasus={kasus} idMayit="PEWARIS" ubah={f => setKasus(k => rapikanKeadaan(f(k)))} {...(kartu ? { kartu: idIstri } : {})} />;
+  return <PertanyaanHamil kasus={kasus} idMayit="PEWARIS" ubah={f => setKasus(k => rapikanKeadaan(f(k)))} />;
 }
 
 describe('dialog janin', () => {
@@ -90,9 +70,17 @@ describe('dialog janin', () => {
     fireEvent.click(lanjut);
   };
 
+  /** "Ada" → tambah → pilih ibunya. */
+  const bukaDialog = () => {
+    fireEvent.click(screen.getByRole('radio', { name: 'Ada' }));
+    fireEvent.click(screen.getByRole('button', { name: /Tambah/ }));
+    fireEvent.click(screen.getByRole('radio', { name: /Istri/ }));
+    fireEvent.click(screen.getByRole('button', { name: /Lanjut/ }));
+  };
+
   it('tombol Lanjut tidak pernah nonaktif; ditekan tanpa pilihan menunjukkan yang kurang', () => {
-    render(<Hamil kartu="istri" />);
-    fireEvent.click(screen.getByRole('radio', { name: 'Ya' }));
+    render(<Hamil />);
+    bukaDialog();
     expect(screen.queryByText('Pilih salah satu dulu untuk lanjut.')).toBeNull();
     tekanLanjut();
     expect(screen.getByText('Pilih salah satu dulu untuk lanjut.')).toBeTruthy();
@@ -104,9 +92,9 @@ describe('dialog janin', () => {
     expect(screen.getByRole('heading', { name: 'Bayinya sudah lahir?' })).toBeTruthy();
   });
 
-  it('di kartu calon ibu, hapus janin tidak sama namanya dengan hapus orang', () => {
-    render(<Hamil kartu="istri" />);
-    fireEvent.click(screen.getByRole('radio', { name: 'Ya' }));
+  it('hapus janin tidak sama namanya dengan hapus orang', () => {
+    render(<Hamil />);
+    bukaDialog();
     fireEvent.click(screen.getAllByRole('radio').find(radio => radio.textContent === 'Almarhum')!);
     tekanLanjut();
     fireEvent.click(screen.getByRole('radio', { name: /Belum lahir/ }));

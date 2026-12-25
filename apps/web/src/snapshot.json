@@ -41694,6 +41694,20 @@
    "id": "urutan wafat {a} dan {b} yang belum dipastikan",
    "ar": null,
    "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.cerita.bersamaan_belakangan",
+   "halaman": "hitung",
+   "id": "{daftar} wafat pada waktu yang bersamaan, jadi mereka tidak saling mewarisi.",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.cerita.urutan_tak_diketahui_belakangan",
+   "halaman": "hitung",
+   "id": "Tidak diketahui siapa yang wafat lebih dulu di antara {daftar}, jadi mereka tidak saling mewarisi.",
+   "ar": null,
+   "versiTerbit": 873
   }
  ]
 }

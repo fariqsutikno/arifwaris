@@ -2,17 +2,17 @@
 // atau Kasus baru. Aturan fikih tidak ada di sini.
 
 import { orangDalamKejadian, type IdOrang, type KunciAhliWaris } from '@waris/engine';
-import { hapusBaris } from '../isianBagian';
+import { daftarInduk } from '../checklist';
 import { rapikanKeadaan, saringUrutanWafat, type Kasus } from '../kasus';
 import { daftarAlmarhum, keadaanOrang, pasanganDari, sekali } from '../keadaanDasar';
-import { orangDenganKunci as semuaDenganKunci } from '../kelompok';
+import { hapusOrangDariKasus } from './hapus';
 
 export { anakDari, pasanganDari, sekali } from '../keadaanDasar';
 
 /** Janin bukan orang di daftar: ia dikelola pertanyaan hamil ibunya. */
 const orangPerKunci = sekali((kasus: Kasus, milikDanKunci) => {
   const [milik, kunci] = milikDanKunci.split('|') as [IdOrang, KunciAhliWaris];
-  return semuaDenganKunci(kasus, milik, kunci).filter(id => kasus.graf.orang[id]!.statusHidup !== 'dalamKandungan');
+  return daftarInduk(kasus.graf, milik, kunci).filter(id => !kasus.graf.orang[id]!.penghubung && kasus.graf.orang[id]!.statusHidup !== 'dalamKandungan');
 });
 export const orangDenganKunci = (kasus: Kasus, milik: IdOrang, kunci: KunciAhliWaris): readonly IdOrang[] => orangPerKunci(kasus, `${milik}|${kunci}`);
 
@@ -83,7 +83,7 @@ function leluhurKeluarga({ graf }: Kasus): Set<IdOrang> {
 
 // Leluhur cukup dihapus barisnya: tautan anak-anaknya harus tetap, ia menjadi penghubung.
 export const tanpaOrang = (kasus: Kasus, idTanya: string, id: IdOrang): Kasus =>
-  hapusBaris(leluhurKeluarga(kasus).has(id) ? kasus : buang(kasus, cabangLengkap(kasus, idTanya, id), id), id);
+  hapusOrangDariKasus(leluhurKeluarga(kasus).has(id) ? kasus : buang(kasus, cabangLengkap(kasus, idTanya, id), id), id);
 
 /**
  * Kasus tanpa `ids` beserta cabangnya, hanya untuk dinilai engine. Penghubung yang tertinggal tidak memengaruhi hitungan,

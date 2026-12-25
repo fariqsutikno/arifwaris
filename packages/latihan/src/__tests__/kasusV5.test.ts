@@ -30,9 +30,9 @@ describe('berkas lama', () => {
     expect(jalankan(baca(kasusLama()))).toMatchObject({ jenis: 'munasakhat', hasil: { jamiah: 4n, saham: { BADU: 1n, DEDI: 3n } } });
   });
 
-  test('v4: bagian yang sudah dijawab (termasuk dzawil arham) dan jawaban hamil tidak hilang', () => {
-    const jawaban = { kelompokDijawab: { PW: ['anak', 'dzawilArham', 'halLain'], ALI: ['pasangan'] }, hamilDijawab: ['DEDI'] };
-    expect(baca(kasusLama(jawaban))).toMatchObject(jawaban);
+  test('v4: bagian yang sudah dijawab (termasuk dzawil arham) dan jawaban hamil menjadi jawaban isian', () => {
+    const lama = { kelompokDijawab: { PW: ['anak', 'dzawilArham', 'halLain'], ALI: ['pasangan'] }, hamilDijawab: ['PW', 'ALI', 'DEDI'] };
+    expect(baca(kasusLama(lama)).jawaban).toMatchObject({ 'anak:PW': 'ya', 'dzawilArham:PW': 'tidak', 'pasangan:ALI': 'tidak', 'hamil:ALI:PW': 'tidak' });
   });
 
   test('penyebabDipindah hanya bila angkanya bisa berubah', () => {

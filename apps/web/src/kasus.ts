@@ -1,44 +1,30 @@
 // Sisi web dari Kasus: penyimpanan lokal dan pesan galat berbahasa. Tipe, pembuatan, dan validasi berkas ada di
 // @waris/latihan (murni, dipakai juga server); berkas ini meneruskan namanya karena puluhan layar mengimpor dari sini.
 
-import { orangDalamKejadian } from '@waris/engine';
-import { bacaBerkasKasus, kasusBaru, keJson, KELOMPOK_CHECKLIST, type GalatKasus, type JenisKasus, type Kasus } from '@waris/latihan';
+import { bacaBerkasKasus, keJson, type GalatKasus, type JenisKasus, type Kasus } from '@waris/latihan';
 import { batasJumlah } from './checklist';
 import { laporPenyimpananPenuh } from './penyimpanan';
 import { t } from './terjemah';
 
 export {
-  SATUAN_PEMBULATAN, KATEGORI_HARTA, JENIS_KASUS, PINTU, KELOMPOK, KELOMPOK_CHECKLIST, kasusBaru, keJson, keJsonDibagikan, rapikanKeadaan, aturPenyebabWafat, saringUrutanWafat,
+  SATUAN_PEMBULATAN, KATEGORI_HARTA, JENIS_KASUS, PINTU, TANDA_DARI_LUAR, kasusBaru, keJson, keJsonDibagikan, rapikanKeadaan, aturPenyebabWafat, saringUrutanWafat,
 } from '@waris/latihan';
 export type {
-  Kasus, KategoriHarta, JenisKasus, Pintu, Kelompok, TanggalKira, Peristiwa, HalBelumPasti, GharqaKasus,
+  Kasus, KategoriHarta, JenisKasus, Pintu, TanggalKira, Peristiwa, HalBelumPasti, GharqaKasus,
 } from '@waris/latihan';
-
-/** Kasus nyata yang dibuat pengguna: pertanyaan hamil tiap calon ibu wajib dijawab (LAB-022); kasus lama tanpa `hamilDijawab` tidak ditahan. */
-export const kasusBaruBertanyaHamil = (jenisKelamin: 'L' | 'P', jenisKasus: JenisKasus = 'nyata'): Kasus =>
-  ({ ...kasusBaru(jenisKelamin, jenisKasus), ...(jenisKasus === 'nyata' ? { hamilDijawab: [] } : {}) });
 
 export const KUNCI_PENYIMPANAN = 'arif-waris:kasus';
 
-export function dariJson(teks: string): { berhasil: true; kasus: Kasus } | { berhasil: false; pesan: string } {
-  const hasil = bacaBerkasKasus(teks);
+export function dariJson(teks: string, opsi: { dariImpor?: boolean } = {}): { berhasil: true; kasus: Kasus } | { berhasil: false; pesan: string } {
+  const hasil = bacaBerkasKasus(teks, opsi);
   return hasil.berhasil ? hasil : { berhasil: false, pesan: pesanGalat(hasil.galat) };
 }
 
-/**
- * Berkas yang dibuka pengguna lewat "Buka berkas". Berkas yang sudah berisi ahli waris tetapi tanpa jawaban kelompok (dibuat di luar wizard)
- * dianggap sudah dijawab seperti migrasi berkas lama (kecuali dzawil arham, yang belum tentu pernah ditanya), supaya langkah 2-5 tidak terkunci dan jawaban tidak diulang (LAB-092).
- * Hanya di jalur impor: kasus tersimpan yang setengah terisi tidak boleh dianggap selesai.
- */
+/** Berkas yang dibuka pengguna lewat "Buka berkas". */
 export function dariBerkas(teks: string): ReturnType<typeof dariJson> {
-  const hasil = dariJson(teks);
+  const hasil = dariJson(teks, { dariImpor: true });
   if (hasil.berhasil && istriMelebihiBatas(hasil.kasus)) return { berhasil: false, pesan: t('hitung.berkas_istri_melebihi_batas', { batas: batasJumlah('ISTRI')! }) };
-  if (!hasil.berhasil || hasil.kasus.kelompokDijawab) return hasil;
-  const { graf, urutanWafat } = hasil.kasus;
-  const adaAhliWaris = Object.values(graf.orang).some(orang => orang.id !== graf.idPewaris && !orang.penghubung);
-  if (!adaAhliWaris) return hasil;
-  const kelompokDijawab = Object.fromEntries([graf.idPewaris, ...orangDalamKejadian(urutanWafat)].map(id => [id, [...KELOMPOK_CHECKLIST]]));
-  return { berhasil: true, kasus: { ...hasil.kasus, kelompokDijawab } };
+  return hasil;
 }
 
 /** Mesin menolak lebih dari 4 istri yang masih sah [R04-3]; berkas seperti itu ditolak sejak dibuka, bukan baru di Hasil (LAB-091). */

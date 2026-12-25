@@ -38,8 +38,8 @@ import { rantaiMunasakhat } from '../hasil/munasakhat';
 import { lengkapiPenerimaMunasakhat } from '../hasil/penerimaMunasakhat';
 import { Pohon } from '../hasil/Pohon';
 import { tahunWafat as tahunWafatKasus, waktuMeninggal } from '../penandaMeninggal';
-import { bisaTambahAnak } from '../kelompok';
-import { tambahAnakBernama } from '../isianBagian';
+import { daftarKartu } from '../isian/pertanyaan';
+import { tambahAnakBernama } from '../isian/perubahan';
 import { namaSingkat, sebutanAlmarhum } from '../keadaanOrang';
 import { DialogTambahAnak } from './DialogTambahAnak';
 import { PohonLayarPenuh } from '../hasil/PohonLayarPenuh';
@@ -267,7 +267,7 @@ function HasilOkLayar({ kasus, idSesi, tujuan, kirim, saatDikerjakan, soal, urut
   const pohonLayarPenuh = !bolehTambahAnak ? pohon : (
     <Pohon graf={kasus.graf} ringkasan={ringkasan} urutanWafat={orangDalamKejadian(kasus.urutanWafat)} bentuk={pengaturan.bentuk}
       sedangMenebak={sedangMenebak} sembunyiNominal={sembunyiNominal} saatPilih={setOrangDipilih} tahunWafat={id => tahunWafatKasus(kasus, id)} waktuMeninggal={id => waktuMeninggal(kasus, id)}
-      aksiNode={id => bisaTambahAnak(kasus, id) && (
+      aksiNode={id => pertanyaanAnak(kasus, id) && (
         <button type="button" className="tambah-anak-node" aria-label={t('hitung.pohon.judul_tambah_anak', { nama: namaSingkat(kasus, id) })}
           onClick={() => setAnakDitambahDi(id)}><Ikon nama="tambah" /></button>
       )} />
@@ -643,7 +643,10 @@ function HasilOkLayar({ kasus, idSesi, tujuan, kirim, saatDikerjakan, soal, urut
       {anakDitambahDi && (
         <DialogTambahAnak namaOrangTua={namaSingkat(kasus, anakDitambahDi)} saatBatal={() => setAnakDitambahDi(null)}
           saatSimpan={(jenisKelamin, nama) => {
-            kirim({ jenis: 'UBAH_KASUS', ubah: k => tambahAnakBernama(k, anakDitambahDi, jenisKelamin, nama) });
+            kirim({ jenis: 'UBAH_KASUS', ubah: k => {
+              const p = pertanyaanAnak(k, anakDitambahDi);
+              return p ? tambahAnakBernama(k, p, jenisKelamin, nama) : k;
+            } });
             setAnakDitambahDi(null);
           }} />
       )}
@@ -732,4 +735,10 @@ function Legenda() {
       <span><i className="kotak putus" />{t('hitung.legenda_tidak_mewarisi')}</span>
     </div>
   );
+}
+
+/** Pertanyaan anak milik orang wafat (bukan almarhum pertama): di situ anaknya bisa ditambah langsung dari pohon. */
+function pertanyaanAnak(kasus: Kasus, id: IdOrang) {
+  if (id === kasus.graf.idPewaris || kasus.graf.orang[id]?.statusHidup !== 'wafat') return undefined;
+  return daftarKartu(kasus).flatMap(kartu => kartu.daftar).find(p => p.id === `anak:${id}`);
 }

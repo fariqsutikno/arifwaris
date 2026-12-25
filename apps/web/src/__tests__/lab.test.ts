@@ -2,7 +2,7 @@ import { expect, test } from 'vitest';
 import { BATAS_TAMPIL_CARI, SUSUNAN_CEPAT, cariEntri, kasusDariSusunan } from '../lab';
 import { langkahTerjauh } from '../layar/wizard/validasi';
 import { hitungIsian } from '../checklist';
-import { daftarBagian } from '../kelompok';
+import { cari } from '../isian/__tests__/keluargaUji';
 
 test('cariEntri tidak peka huruf besar dan mencari judul serta keterangan', () => {
   const daftar = [{ judul: 'Keluarga Budi', keterangan: 'Rp 1' }, { judul: 'Istri, Ayah', keterangan: 'Data belum lengkap' }];
@@ -24,10 +24,9 @@ test('tiap susunan cepat menghasilkan kasus sah dengan ahli waris sesuai', () =>
 
 test('susunan cepat tidak menandai dijawab bagian tetap yang slotnya kosong (Ayah tidak disebut)', () => {
   const ibuSaudara = kasusDariSusunan(SUSUNAN_CEPAT.find(satu => satu.kunci === 'ibu-saudara')!);
-  expect(ibuSaudara.kelompokDijawab?.PEWARIS).not.toContain('orangTua');
+  expect(cari(ibuSaudara, 'orangTua:PEWARIS')!.kurang).not.toBeNull();   // Ayah masih ditanya
   const orangTuaAnak = kasusDariSusunan(SUSUNAN_CEPAT.find(satu => satu.kunci === 'orang-tua-anak')!);
-  expect(orangTuaAnak.kelompokDijawab?.PEWARIS).toContain('orangTua');
-  expect(daftarBagian(orangTuaAnak).length).toBeGreaterThan(0);
+  expect(cari(orangTuaAnak, 'orangTua:PEWARIS')!.kurang).toBeNull();
 });
 
 test('susunan cepat sudah menjawab pintu, jadi wizard mulai dari langkah Harta', async () => {

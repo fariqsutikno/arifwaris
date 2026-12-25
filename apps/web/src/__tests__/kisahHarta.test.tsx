@@ -18,6 +18,17 @@ const kartoBertahun = () => {
 const babak = (nama: RegExp) => screen.getByRole('article', { name: nama });
 
 describe('KisahHarta', () => {
+  it.each([
+    ['serentak', undefined, /wafat pada waktu yang bersamaan, jadi mereka tidak saling mewarisi/],
+    ['tidakDiketahui', undefined, /Tidak diketahui siapa yang wafat lebih dulu.+tidak saling mewarisi/],
+    // [K13d-1] [HNB] saling mewarisi dari tilad: kalimat "tidak saling mewarisi" tidak boleh muncul.
+    ['tidakDiketahui', 'hanbali', /hasilnya mengikuti mazhab yang dipilih/],
+  ] as const)('dua almarhum sesudah pewaris, %s %s: disebut apa adanya [R13-10]', (keadaan, madzhab, kalimat) => {
+    const { kasus, sumi, budi } = keluargaKarto();
+    render(<Papan awal={{ ...kasus, urutanWafat: [{ anggota: [sumi, budi], keadaan }], ...(madzhab ? { madzhab } : {}) }} />);
+    expect(screen.getByText(kalimat)).toBeTruthy();
+  });
+
   it('tiga babak dengan tahun besar; babak tanpa tahun berlabel "Lalu", bukan "?"', () => {
     render(<Papan awal={kartoBertahun().kasus} />);
     expect(screen.getAllByRole('article').filter(a => a.className.includes('babak') && !a.className.includes('kini'))).toHaveLength(3);

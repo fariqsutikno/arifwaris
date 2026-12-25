@@ -4,8 +4,7 @@
 
 import type { KunciAhliWaris } from '@waris/engine';
 import { tambahAhliWaris } from './checklist';
-import { KELOMPOK_CHECKLIST, kasusBaruBertanyaHamil, type Kasus } from './kasus';
-import { adaSlotKosong } from './kelompok';
+import { kasusBaru, TANDA_DARI_LUAR, type Kasus } from './kasus';
 import { t } from './terjemah';
 
 export const BATAS_TAMPIL_CARI = 8;
@@ -24,12 +23,9 @@ export const SUSUNAN_CEPAT: SusunanCepat[] = [
   { kunci: 'ibu-saudara', label: () => t('hitung.lab_cepat_ibu_saudara'), pewaris: 'L', ahliWaris: ['IBU', 'SAUDARA_KANDUNG', 'SAUDARI_KANDUNG'] },
 ];
 
-/** Susunan cepat = daftar ahli waris yang sudah pasti (seperti checklist lama): kelompok lain dianggap dijawab "tidak ada" (spec 9.2), dan pengisi tidak ditanya "Kamu". */
+/** Susunan cepat = ahli waris yang sudah pasti: kerabat lain dianggap tidak ada, tetapi Ayah dan Ibu yang tidak disebut tetap ditanya. */
 export const kasusDariSusunan = (susunan: Pick<SusunanCepat, 'pewaris' | 'ahliWaris'>): Kasus => {
-  const kasus = susunan.ahliWaris.reduce((hasil, kunci) => ({ ...hasil, graf: tambahAhliWaris(hasil.graf, hasil.graf.idPewaris, kunci) }), kasusBaruBertanyaHamil(susunan.pewaris, 'nyata'));
-  const idPewaris = kasus.graf.idPewaris;
-  // Bagian tetap yang slotnya kosong (mis. Ayah tidak disebut) tetap ditanya: keadaan Ayah tidak boleh ditebak.
-  const dijawab = KELOMPOK_CHECKLIST.filter(jenis => !adaSlotKosong(kasus, { id: `${jenis}:${idPewaris}`, milik: idPewaris, jenis }));
-  // Susunan cepat tanpa urutan wafat: pintu pasti "baru" (sama dengan migrasiKeV4), jadi langsung ke langkah Harta.
-  return { ...kasus, pintu: 'baru', kelompokDijawab: { [idPewaris]: dijawab }, saya: null };
+  const kasus = susunan.ahliWaris.reduce((hasil, kunci) => ({ ...hasil, graf: tambahAhliWaris(hasil.graf, hasil.graf.idPewaris, kunci) }), kasusBaru(susunan.pewaris));
+  // Susunan cepat tanpa urutan wafat: pintu pasti "baru", jadi langsung ke langkah Harta.
+  return { ...kasus, pintu: 'baru', jawaban: { [TANDA_DARI_LUAR]: 'susunan' }, saya: null };
 };

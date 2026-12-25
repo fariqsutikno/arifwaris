@@ -1,7 +1,7 @@
 // Sesudah ayah atau ibu seorang almarhum dijawab, anak lain dari pasangan itu ditanyakan juga, bukan ditebak seibu atau sebapak. [KB 00 konvensi 4]
 import { describe, expect, it } from 'vitest';
 import type { IdOrang } from '@waris/engine';
-import { hapusBaris } from '../../isianBagian';
+import { hapusOrangDariKasus } from '../hapus';
 import { kasusBaru, type Kasus } from '../../kasus';
 import { hapusOrang, jawabAnakSiapa, jawabPilihan, aturTetap, rapikanOrang } from '../perubahan';
 import { bagian, cari, lengkapi, semua, susun } from './keluargaUji';
@@ -76,7 +76,7 @@ it('istri hidup + sepupu, cucu paman wafat sesudahnya: hapus istri, sepupu tetap
   // Tanpa `lengkapi`: ia mengisi paman sebagai kakek si cucu, sehingga bukan penghubung lagi.
   const idPaman = cucu.kasus.graf.orang[sepupu]!.idAyah!;
   expect(cucu.kasus.graf.orang[idPaman]!.penghubung).toBe(true);
-  const sesudah = hapusBaris(cucu.kasus, istri);
+  const sesudah = hapusOrangDariKasus(cucu.kasus, istri);
   expect(sesudah.graf.orang[sepupu]!.idAyah).toBe(idPaman);
   expect(bagian(lengkapi(sesudah))).toEqual({ [sepupu]: '1/1' });
 });

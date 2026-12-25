@@ -7,13 +7,10 @@ import { useState } from 'react';
 import type { KunciAhliWaris } from '@waris/engine';
 import { beforeEach, expect, test } from 'vitest';
 import { ubahNama } from '../checklist';
-import { jawabHalLain } from '../halLain';
-import { isiBarisTetap, jawabAdaTidak, jawabKamu, slotTetap } from '../isianBagian';
-import { bagianLengkap, daftarBagian } from '../kelompok';
 import { bolehDiHasil, penahanKeluarga } from '../layar/wizard/validasi';
 import { kasusLama } from '../../../../packages/latihan/src/__tests__/fixtures/kasusV5';
 import { ringkasKelengkapan } from '../isian/pertanyaan';
-import { dariJson, kasusBaru, keJson, type Kasus } from '../kasus';
+import { dariJson, kasusBaru, keJson, TANDA_DARI_LUAR, type Kasus } from '../kasus';
 import { keadaanAwal, pengurangKeadaan, type Aksi, type KeadaanAplikasi } from '../keadaan';
 import { daftarKartu } from '../isian/pertanyaan';
 import { aturKeadaan, aturTetap, aturWaktu, jawabAda, jawabPilihan, tambahOrang } from '../isian/perubahan';
@@ -74,7 +71,7 @@ const denganAliBercucu = () => {
 let kini: Kasus;
 function Papan({ kasus, fokus }: { kasus: Kasus; fokus?: string | undefined }) {
   const [keadaan, setKeadaan] = useState<KeadaanAplikasi>(() =>
-    pengurangKeadaan(keadaanAwal(kasus, null), { jenis: 'KE_LANGKAH', langkah: 3, ...(fokus ? { fokusBagian: fokus } : {}) }));
+    pengurangKeadaan(keadaanAwal(kasus, null), { jenis: 'KE_LANGKAH', langkah: 3, ...(fokus ? { fokusTanya: fokus } : {}) }));
   kini = keadaan.kasus!;
   return <Wizard keadaan={keadaan} kirim={(aksi: Aksi) => setKeadaan(k => pengurangKeadaan(k, aksi))} />;
 }
@@ -395,18 +392,10 @@ test.each([1, 2, 3, 4, 5, 6])('klik acak %i: yang tampil tidak hilang, yang dite
 
 // ─── Putaran 1 ────────────────────────────────────────────────────────────────
 
-/** Kasus yang lengkap menurut isian lama: pasangan dan anak tidak ada, ayah dan ibu hidup, tanpa jawaban layar baru. */
+/** Kasus yang datang dari berkas versi 4: pasangan dan anak tidak ada, ayah dan ibu hidup, tanpa jawaban pertanyaan baru. */
 function lengkapLama(): Kasus {
-  let kasus = ahmad();
-  for (let putaran = 0; putaran < 30; putaran++) {
-    const bagian = daftarBagian(kasus).find(satu => !bagianLengkap(kasus, satu));
-    if (!bagian) return kasus;
-    if (bagian.jenis === 'orangTua') for (const kunci of slotTetap(kasus, bagian)) kasus = isiBarisTetap(kasus, bagian, kunci, 'hidup');
-    else if (bagian.jenis === 'halLain') kasus = jawabHalLain(kasus, bagian.milik, false);
-    else if (bagian.jenis === 'kamu') kasus = jawabKamu(kasus, null);
-    else kasus = jawabAdaTidak(kasus, bagian, false);
-  }
-  throw new Error('tidak konvergen');
+  const kasus = isi(isi(ahmad(), 'PEWARIS', 'AYAH').kasus, 'PEWARIS', 'IBU').kasus;
+  return { ...kasus, jawaban: { [TANDA_DARI_LUAR]: 'ya' } };
 }
 const muatUlang = (kasus: Kasus): Kasus => {
   const baca = dariJson(keJson(kasus));
@@ -498,7 +487,8 @@ test('kasus yang belum selesai di layar baru tidak sampai ke Hasil, juga lewat m
 });
 
 test('kasus lama yang tak tersentuh tetap boleh ke Hasil walau kurang', () => {
-  const lama = jalankan(ahmad(), [orangBaru('pasangan:', 'ISTRI', 'Siti')]);
+  const isian = jalankan(ahmad(), [orangBaru('pasangan:', 'ISTRI', 'Siti')]);
+  const lama = { ...isian, jawaban: { ...isian.jawaban, [TANDA_DARI_LUAR]: 'ya' } };
   expect(bolehDiHasil(lama)).toBe(true);
   expect(sesudahMuat(lama).layar).toBe('hasil');
 });
@@ -514,26 +504,24 @@ test('menekan pilihan yang sudah terpilih tidak menandai kasus lama', () => {
   buka(lengkapLama());
   tekan(tombol(/^Ubah jawaban: .*masih hidup/));
   tekan(pilihan(orang('Ayah'), 'Masih hidup'));
-  expect(kini.jawaban?.layarBaru).toBeUndefined();
+  expect(kini.jawaban?.[TANDA_DARI_LUAR]).toBe('ya');
 });
 
-test('menamai posisi yang masih kosong menandai kasus lama, karena orangnya baru ditambahkan', () => {
+test('menamai posisi yang masih kosong melepas penanda kasus lama, karena orangnya baru ditambahkan', () => {
   buka(jalankan(ahmad(), [jawabDulu('pasangan:', 'tidak'), jawabDulu('anak:', 'tidak')]));
   beriNama('Ayah', 'Hasan');
-  expect(kini.jawaban?.layarBaru).toBe('ya');
+  expect(kini.jawaban?.[TANDA_DARI_LUAR]).toBeUndefined();
 });
 
-test('dialog menyebut catatan pernikahan dan urutan yang belum dipastikan yang ikut hilang', () => {
+test('dialog menyebut catatan pernikahan yang ikut hilang', () => {
   const dasar = jalankan(ayahWafatBelakangan(), []);
   const id = (nama: string) => Object.values(dasar.graf.orang).find(o => o.nama === nama)!.id;
   const p = cari(dasar, 'orangTua:')!;
   const duaWafat = aturWaktu(aturKeadaan(dasar, p, id('Aminah'), 'wafat'), p, id('Aminah'), 'sesudah');
   buka({ ...duaWafat,
-    peristiwa: [{ jenis: 'cerai', idOrang: id('Siti'), idPasangan: 'PEWARIS', sesudahWafat: id('Hasan') }],
-    belumPasti: [{ jenis: 'urutan', a: id('Hasan'), b: id('Aminah'), bersamaan: false }] }, 'orangTua:PEWARIS');
+    peristiwa: [{ jenis: 'cerai', idOrang: id('Siti'), idPasangan: 'PEWARIS', sesudahWafat: id('Hasan') }] }, 'orangTua:PEWARIS');
   tekan(pilihan(orang('Hasan'), 'Masih hidup'));
   expect(dialog()!.textContent).toContain('catatan pernikahan atau perceraian Siti');
-  expect(dialog()!.textContent).toContain('urutan wafat Hasan dan Aminah');
 }, 60000);
 
 test('kasus versi 4: urutan yang "belum tahu" ditanya lagi, dan Hasil tetap bisa dibuka', () => {
