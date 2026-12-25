@@ -70,7 +70,8 @@ export function IsianUang({ id, label, nilai, saatUbah, keterangan, info, besar,
             const { selectionStart } = event.target;
             const value = angkaLatin(event.target.value);
             const { inputType = '', data } = event.nativeEvent as InputEvent;
-            const ditempel = inputType === 'insertFromPaste';
+            // Selain diketik atau dihapus (tempel, seret-lepas, ganti otomatis), teksnya datang sudah utuh. Komposisi = ketikan papan ketik HP.
+            const ditempel = inputType !== 'insertText' && inputType !== 'insertCompositionText' && !inputType.startsWith('delete');
             const diurai = uraiRupiah(ditempel ? normalkanTempelan(value) : value);
             // Menghapus dari angka yang titiknya sudah benar = menghapus dari angka terformat [T271]. Panjang teks saja
             // tidak cukup: menimpa pilihan juga memendekkannya.

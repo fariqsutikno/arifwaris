@@ -8,6 +8,7 @@ import { useKunciGulir } from '../ui/fokus';
 import { hitungPosisi, TombolIkon } from '../ui/Tooltip';
 import { Ikon } from '../ui/Ikon';
 import { t } from '../terjemah';
+import { LEBAR_CETAK_PX } from './PanelPohon';
 
 const ZOOM_MIN = 0.3;
 const ZOOM_MAKS = 4;
@@ -74,7 +75,8 @@ export function PohonLayarPenuh({ pohon, zoomAwal = 1, legenda, sembunyiNominal,
     const kotak = panggung.current?.getBoundingClientRect();
     const pohonEl = isi.current;
     if (!kotak || !pohonEl) return;
-    if (zoomPasMaks === 1) { setPos(posisiPas(kotak.width, kotak.height, pohonEl.offsetWidth, pohonEl.offsetHeight)); return; }
+    // Skala cetak dipasang di sini karena hanya di sini lebar asli pohon diukur.
+    pohonEl.style.setProperty('--skala-cetak', String(Math.min(1, LEBAR_CETAK_PX / pohonEl.offsetWidth)));
     const tinggi = kotak.height - (panggung.current!.querySelector<HTMLElement>('.pohon-penuh-legenda')?.offsetHeight ?? 0) - RUANG_PETUNJUK_PX;
     const utuh = posisiPas(kotak.width, tinggi, pohonEl.offsetWidth, pohonEl.offsetHeight, zoomPasMaks, zoomPasMin);
     const pusat = pohonEl.querySelector<HTMLElement>(fokus)?.closest<HTMLElement>('.tempat') ?? undefined;

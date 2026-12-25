@@ -13,10 +13,10 @@ import { LapisanPanah, useIsiNodeHasil, type IsiNode, type PropsPohon } from './
 import { LegendaSorot, useAtributOrang, useSorot } from './sorot';
 
 /** Lebih lebar dari kotak isian: rupiah miliaran harus muat sebaris. */
-const BENTUK_HASIL: Bentuk = { lebar: 150, ruang: 132, lambangSebaris: 24 };
+export const BENTUK_HASIL: Bentuk = { lebar: 150, ruang: 132, lambangSebaris: 24, tepi: 8 };
 
 export function PohonHasil(props: PropsPohon) {
-  const { graf, ringkasan, saatPilih, aliran } = props;
+  const { graf, ringkasan, saatPilih, aliran, sedangMenebak } = props;
   const isiNode = useIsiNodeHasil(props);
   const atribut = useAtributOrang();
   const { langkah } = useSorot();
@@ -32,10 +32,9 @@ export function PohonHasil(props: PropsPohon) {
     return nama && id !== graf.idPewaris ? { judul: nama, hubungan: namaOrang(tanpaNama, ringkasan.statusOrang, id) } : { judul: node.nama, hubungan: '' };
   };
   const keKotak = (id: IdOrang, node: IsiNode): IsiKotak => ({
-    warna: warnaKotak(node), ...namaKotak(id, node), keadaan: node.peran,
+    warna: warnaKotak(node, sedangMenebak), ...namaKotak(id, node), keadaan: node.peran, isi: node.isi,
     // Penghubung tidak punya penjelasan untuk dibuka.
-    ...(node.kelas === 'penghubung' ? {} : { label: '' }),
-    isi: <>{node.isi}{node.kelas !== 'penghubung' && <span className="hanya-pembaca">. {t('hitung.pohon.petunjuk_lihat_penjelasan')}</span>}</>,
+    ...(node.kelas === 'penghubung' ? {} : { label: '', petunjuk: t('hitung.pohon.petunjuk_lihat_penjelasan') }),
   });
   // Ukuran dari keadaan akhir, supaya pohon tidak melompat saat langkah diputar.
   const ukuran = ukurKotak(Object.keys(susunan.orang).map(id => {
@@ -64,7 +63,9 @@ export function PohonHasil(props: PropsPohon) {
   );
 }
 
-function warnaKotak({ kelas, tambahan }: IsiNode): string {
+function warnaKotak({ kelas, tambahan }: IsiNode, sedangMenebak: boolean): string {
+  // Saat menebak, kotak tidak boleh membedakan penerima, yang terhalang, dan yang tidak mewarisi.
+  if (sedangMenebak && (kelas === 'putus' || kelas.startsWith('g-'))) return 'tidak-dapat';
   if (kelas === 'almarhum' || kelas === 'terhalang' || kelas === 'putus') return kelas;
   if (kelas === 'meninggal' || tambahan === 'meninggal') return 'wafat';
   return kelas === 'penghubung' ? 'penghubung' : 'dapat';

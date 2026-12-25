@@ -31,7 +31,8 @@ export function PohonKecil({ kasus, babak }: { kasus: Kasus; babak: BabakKisah }
   }), BENTUK_KECIL);
   return (
     <div className="pohon-baru pohon-hasil">
-      <Bagan tata={tataPohon(graf, ukuran, LEBAR_MAKS_KECIL)} sempit kotak={id => <KotakOrang id={id} kelamin={lambangDari(graf.orang[id]!)} isi={isi(id)} saatPilih={undefined} />} />
+      <Bagan tata={tataPohon(graf, ukuran, LEBAR_MAKS_KECIL)} sempit kotak={id => <KotakOrang id={id} kelamin={lambangDari(graf.orang[id]!)} isi={isi(id)} saatPilih={undefined}
+        atribut={{ role: 'group', 'aria-label': isi(id).judul }} />} />
     </div>
   );
 }

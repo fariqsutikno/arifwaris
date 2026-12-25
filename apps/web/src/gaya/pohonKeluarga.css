@@ -89,7 +89,7 @@
 .pohon-baru.pohon-hasil .simpul{position:relative}
 .pohon-baru .simpul.w-dapat .alasan-node,.pohon-baru.pohon-hasil .simpul .alasan-node{color:inherit;font:600 12px/1.25 var(--font-sans)}
 .pohon-hasil .simpul .dapat-node{display:flex;flex-direction:column;align-items:center;gap:1px;font:400 12px/1.25 var(--font-sans)}
-.pohon-hasil .simpul .frac{font-weight:700}
+.pohon-hasil .simpul .frac{height:auto;padding:0;border:0;background:none;color:inherit;font:700 12px/1.25 var(--font-sans)}
 .pohon-hasil .simpul .angka{white-space:nowrap}
 /* <b> di "semula → menjadi" bukan nama orang. */
 .pohon-baru.pohon-hasil .bagan.sempit .simpul .ubah-node b{display:inline;font:700 12px/1.25 var(--font-sans)}

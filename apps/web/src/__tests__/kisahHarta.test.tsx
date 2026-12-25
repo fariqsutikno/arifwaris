@@ -73,21 +73,24 @@ describe('KisahHarta', () => {
 
   it('kisah tidak menyebut angka bagian atau "mendapat"', () => {
     const { container } = render(<Papan awal={kartoBertahun().kasus} />);
-    const tanpaTahun = container.textContent!.replace(/\d{4}|\d+ tahun/g, '');
+    // Nomor sebutan hubungan ("Anak laki-laki ke-2") di pohon kecil bukan angka bagian.
+    const tanpaTahun = container.textContent!.replace(/\d{4}|\d+ tahun|ke-\d+/g, '');
     expect(tanpaTahun).not.toMatch(/\d+\/\d+|Rp|mendapat|\d/);
   });
 
   it('pohon kecil babak Budi: Mbah Sumi berlatar abu dengan keterangan "wafat lebih dulu", bukan dicoret', () => {
     render(<Papan awal={kartoBertahun().kasus} />);
     const simpul = within(babak(/Budi wafat/)).getByRole('group', { name: /Mbah Sumi/ });
-    expect(simpul.className).toContain('meninggal');
+    expect(simpul.className).toContain('w-wafat');
     expect(simpul.textContent).toContain('wafat sebelum almarhum');
   });
 
   it('pohon kecil memakai sebutan dari sudut almarhum walau "saya" dipilih, tanpa "-mu"', () => {
     const { kasus, andi } = kartoBertahun();
     render(<Papan awal={{ ...kasus, saya: andi }} />);
-    const nama = within(babak(/Budi wafat/)).getAllByRole('group').map(simpul => simpul.getAttribute('aria-label')!);
+    const nama = [...babak(/Budi wafat/).querySelectorAll('[data-orang]')].map(simpul => simpul.getAttribute('aria-label') ?? '');
+    expect(nama.length).toBeGreaterThan(0);
+    expect(nama.every(Boolean)).toBe(true);
     expect(nama.filter(isi => /mu\b/.test(isi))).toEqual([]);
   });
 

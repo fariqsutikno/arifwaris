@@ -47,7 +47,7 @@ export function PohonIsian({ kasus, sedangDiisi, saatPilih }: Props) {
   const pilih = (id: IdOrang) => setPilihan({ saatMengisi: sedangDiisi, harta: id });
   // Radiogroup: satu perhentian Tab, panah kiri/kanan berpindah pilihan.
   const saatPanah = (e: KeyboardEvent<HTMLDivElement>) => {
-    const arah = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
+    const arah = e.key === 'ArrowRight' || e.key === 'ArrowDown' ? 1 : e.key === 'ArrowLeft' || e.key === 'ArrowUp' ? -1 : 0;
     if (!arah) return;
     e.preventDefault();
     const ke = (almarhum.indexOf(harta) + arah + almarhum.length) % almarhum.length;

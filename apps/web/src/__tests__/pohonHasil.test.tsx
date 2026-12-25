@@ -1,4 +1,6 @@
 // Pohon di Hasil dan Periksa sama dengan pohon isian, tanpa kehilangan isi dan kemampuan pohon Hasil yang lama.
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
 import { act, fireEvent, render, screen, within } from '@testing-library/react';
 import { useEffect } from 'react';
 import { afterEach, beforeEach, expect, it, vi } from 'vitest';
@@ -7,7 +9,10 @@ import { jalankan } from '@waris/latihan';
 import { kasusBaru, type Kasus } from '../kasus';
 import { babakKisah } from '../kisah';
 import { ringkas } from '../hasil/ringkasan';
-import { PohonHasil } from '../hasil/PohonHasil';
+import { BENTUK_HASIL, PohonHasil } from '../hasil/PohonHasil';
+import { PanelPohon } from '../hasil/PanelPohon';
+import { PohonMuat } from '../hasil/TampilanSinema';
+import { ukurKotak } from '../layar/keluarga/PohonKeluarga';
 import { PohonLayarPenuh } from '../hasil/PohonLayarPenuh';
 import { PenyediaSorot, useSorot, type SorotLangkah } from '../hasil/sorot';
 import { PohonIsian } from '../layar/keluarga/PohonIsian';
@@ -194,4 +199,85 @@ it('di layar selebar HP keturunan disusun ke bawah; di layar lebar tetap sebaris
   expect(urutan(document.body).length).toBe(4);
   act(() => { window.innerWidth = 390; window.dispatchEvent(new Event('resize')); });
   expect(urutan(document.body).length).toBeGreaterThan(4);
+});
+
+const css = (nama: string) => readFileSync(join(__dirname, '..', 'gaya', nama), 'utf8');
+
+it('V1: aturan pohon lama tidak mengenai tulisan di kotak Hasil di layar penuh', () => {
+  render(<div className="pohon-penuh-isi"><Hasilkan kasus={duaIstri()} /></div>);
+  const pemilih = [...css('komponen.css').matchAll(/^(:is\(\.pratinjau-isi,\.pohon-penuh-isi\)[^{]*)\{/gm)]
+    .flatMap(([, deret]) => deret!.split(/,(?=:is)/)).map(satu => satu.replace(/::?(after|before|hover)/g, ''));
+  expect(pemilih.length).toBeGreaterThan(10);
+  expect(pemilih.filter(satu => document.querySelector(`${satu}`)?.closest('.pohon-hasil'))).toEqual([]);
+});
+
+it('V3: tinggi kotak menampung nama tiga baris, pecahan, dan nominal dengan jarak', () => {
+  const { tinggi } = ukurKotak([{ judul: 'Anak laki-laki dari anak perempuan', kecil: ['1/6', 'Rp 4.000.000'] }], BENTUK_HASIL);
+  // tepi+garis 14, tiga baris nama 17, pecahan 15, nominal 14px 18, selebihnya jarak
+  expect(tinggi).toBeGreaterThanOrEqual(106);
+});
+
+it('V9: jenis kelamin dibacakan sebelum petunjuk "lihat penjelasan"', () => {
+  render(<Hasilkan kasus={duaIstri()} />);
+  expect(screen.getByRole('button', { name: /^Ani/ }).textContent).toMatch(/, perempuan\. .*penjelasan/i);
+});
+
+it('V11: saat menebak, semua yang hidup berkotak sama, penerima maupun bukan', () => {
+  const kasus = duaIstri();
+  render(<PenyediaSorot><PohonHasil graf={kasus.graf} ringkasan={ringkas(kasus, jalankan(kasus))} urutanWafat={[]} bentuk="sederhana" sedangMenebak sembunyiNominal={false} saatPilih={() => {}} /></PenyediaSorot>);
+  const kelas = ['Ani', 'Budi', 'Hasan', 'Siti'].map(nama => kotak(nama).className);
+  expect(new Set(kelas)).toEqual(new Set(['simpul w-tidak-dapat']));
+});
+
+const panel = () => render(<PanelPohon pohon={<p>pohon</p>} legenda={null} saatLayarPenuh={() => {}} />);
+const gayaIsi = () => document.querySelector<HTMLElement>('.pohon-diskala>div')!.style.transform;
+
+it('V2: "Pas ke layar" memuat seluruh pohon; bukaan awal tetap terbaca', () => {
+  vi.spyOn(HTMLElement.prototype, 'offsetWidth', 'get').mockReturnValue(551);
+  vi.spyOn(Element.prototype, 'clientWidth', 'get').mockReturnValue(395);
+  panel();
+  expect(gayaIsi()).toBe('scale(0.75)');
+  fireEvent.click(screen.getByRole('button', { name: 'Pas ke layar' }));
+  expect(gayaIsi()).toBe(`scale(${395 / 551})`);
+});
+
+it('V11: pohon yang lebih lebar dari kertas diperkecil saat dicetak', () => {
+  vi.spyOn(HTMLElement.prototype, 'offsetWidth', 'get').mockReturnValue(1360);
+  panel();
+  expect(document.querySelector<HTMLElement>('.pohon-diskala')!.style.getPropertyValue('--skala-cetak')).toBe('0.5');
+  expect(css('cetak.css')).toMatch(/\.pohon-diskala>div[^{]*\{[^}]*var\(--skala-cetak/);
+});
+
+it('V4/V7: pohon yang tak muat dibuka di almarhum, di atas ruang legenda', () => {
+  lebarPanggung = 390;
+  vi.spyOn(HTMLElement.prototype, 'offsetWidth', 'get').mockImplementation(function (this: HTMLElement) { return this.className === 'tempat' ? 150 : 3000; });
+  vi.spyOn(HTMLElement.prototype, 'offsetHeight', 'get').mockImplementation(function (this: HTMLElement) { return this.className === 'pohon-penuh-legenda' ? 100 : this.className === 'tempat' ? 60 : 300; });
+  vi.spyOn(HTMLElement.prototype, 'offsetLeft', 'get').mockReturnValue(2000);
+  render(<PohonLayarPenuh pohon={<div className="tempat"><div className="w-almarhum" /></div>} legenda="legenda" saatTutup={() => {}} />);
+  // x: almarhum (tengah 2075) di tengah panggung 390 pada skala 0,7; y: (800 − 100 legenda − 40 petunjuk − 300 × 0,7) / 2
+  expect(transform()).toBe(`translate(${390 / 2 - 2075 * 0.7}px, ${(660 - 300 * 0.7) / 2}px) scale(0.7)`);
+});
+
+it('V6: panggung sinema yang tak muat digulir mendatar ke orang yang disorot, bukan dipotong', () => {
+  vi.spyOn(Element.prototype, 'clientWidth', 'get').mockReturnValue(760);
+  vi.spyOn(Element.prototype, 'scrollWidth', 'get').mockReturnValue(3813);
+  vi.spyOn(Element.prototype, 'getBoundingClientRect').mockImplementation(function (this: Element) {
+    const [left, right] = this.classList.contains('sorot-langkah') ? [1500, 1575] : [0, 760];
+    return { left, right, top: 0, bottom: 300, width: right - left, height: 300 } as DOMRect;
+  });
+  const gulir = vi.fn();
+  Element.prototype.scrollBy = gulir;
+  render(<div className="visual-sinema"><PohonMuat indeks={0}><p className="sorot-langkah">x</p></PohonMuat></div>);
+  expect(document.querySelector<HTMLElement>('.pohon-sinema')!.style.overflow).not.toBe('hidden');
+  const wadah = gulir.mock.contexts.findIndex(el => (el as Element).className === 'pohon-sinema');
+  expect(gulir.mock.calls[wadah]![0]).toMatchObject({ left: 815 });
+});
+
+it('V10: pilihan harta juga menurut panah atas/bawah', () => {
+  render(<PohonIsian kasus={bersamaan()} sedangDiisi="H" />);
+  const radio = () => screen.getAllByRole('radio');
+  fireEvent.keyDown(radio()[0]!, { key: 'ArrowDown' });
+  expect(radio()[1]!.getAttribute('aria-checked')).toBe('true');
+  fireEvent.keyDown(radio()[1]!, { key: 'ArrowUp' });
+  expect(radio()[0]!.getAttribute('aria-checked')).toBe('true');
 });

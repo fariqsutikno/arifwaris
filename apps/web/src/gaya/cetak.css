@@ -7,4 +7,16 @@
   body { background: #fff; color: #000; }
   .halaman, main { max-width: none; padding: 0; }
   table, .kartu-utama, .ubin-h { break-inside: avoid; }
+  /* Pohon lebar tidak bisa digulir di kertas. */
+  .wadah-pohon, .pohon-pas { overflow: visible !important; }
+  .pohon-diskala { width: auto !important; height: calc(var(--tinggi-asli) * var(--skala-cetak, 1)) !important; overflow: hidden; }
+  .pohon-diskala>div { transform: scale(var(--skala-cetak, 1)) !important; }
+  /* "Cetak pohon" dari layar penuh: hanya pohonnya, utuh. */
+  body:has(.pohon-penuh) * { visibility: hidden; }
+  body:has(.pohon-penuh) .pohon-penuh, body:has(.pohon-penuh) .pohon-penuh-isi * { visibility: visible; }
+  .pohon-penuh { position: absolute; inset: 0 0 auto; }
+  .pohon-penuh-atas, .pohon-penuh-petunjuk, .pohon-penuh-legenda { display: none; }
+  .pohon-penuh-panggung { overflow: visible; contain: none; }
+  .pohon-penuh-isi { transform: scale(var(--skala-cetak, 1)) !important; }
+  .pohon-penuh-isi .pohon-baru.pohon-hasil { background: var(--hero-2); }
 }

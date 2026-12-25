@@ -14,7 +14,7 @@ import { Ikon } from '../../ui/Ikon';
 import { Sebutan } from './BarisJawaban';
 
 /** `label` = nama tombolnya (kosong = dinamai isinya); tanpa label, menekan kotak tidak melakukan apa-apa sehingga ia bukan tombol. */
-export interface IsiKotak { warna: string; judul: string; hubungan: string; keadaan: string; label?: string; isi?: ReactNode }
+export interface IsiKotak { warna: string; judul: string; hubungan: string; keadaan: string; label?: string; isi?: ReactNode; /** Dibacakan paling akhir, sesudah kelaminnya. */ petunjuk?: string }
 
 interface Props {
   graf: GrafKeluarga;
@@ -32,7 +32,7 @@ interface Props {
 }
 
 /** Lebar kotak, dan ruang tulisan di dalamnya (px). Di kotak sempit lambangnya sebaris dengan nama, jadi mengurangi baris pertama saja. */
-export interface Bentuk { lebar: number; ruang: number; lambangSebaris: number }
+export interface Bentuk { lebar: number; ruang: number; lambangSebaris: number; /** Tambahan tinggi bila isi kotak lebih dari sekadar nama. */ tepi?: number }
 const BENTUK_LENGKAP: Bentuk = { lebar: 188, ruang: 129, lambangSebaris: 0 };
 const BENTUK_SAMPING: Bentuk = { lebar: 122, ruang: 104, lambangSebaris: 24 };
 /** Dipakai bila kotak biasa membuat pohonnya tidak muat di panel. */
@@ -70,8 +70,8 @@ const banyakBaris = (teks: string, ruang: number, lebarHuruf: number, terpakai =
   return baris;
 };
 /** Semua kotak setinggi yang tulisannya paling panjang, supaya seragam dan tidak ada yang sesak. */
-export const ukurKotak = (tulisan: Array<{ judul: string; kecil: string[] }>, { lebar, ruang, lambangSebaris }: Bentuk) => ({
-  lebar, tinggi: Math.max(TINGGI_KOTAK_MIN, ...tulisan.map(({ judul, kecil }) => RUANG_TEPI_KOTAK + banyakBaris(judul, ruang, HURUF_NAMA.lebar, lambangSebaris) * HURUF_NAMA.tinggi
+export const ukurKotak = (tulisan: Array<{ judul: string; kecil: string[] }>, { lebar, ruang, lambangSebaris, tepi = 0 }: Bentuk) => ({
+  lebar, tinggi: Math.max(TINGGI_KOTAK_MIN, ...tulisan.map(({ judul, kecil }) => RUANG_TEPI_KOTAK + tepi + banyakBaris(judul, ruang, HURUF_NAMA.lebar, lambangSebaris) * HURUF_NAMA.tinggi
     + kecil.reduce((n, teks) => n + banyakBaris(teks, ruang, HURUF_KECIL.lebar) * HURUF_KECIL.tinggi, 0))),
 });
 
@@ -193,7 +193,7 @@ export function KotakOrang({ id, kelamin, isi, saatPilih, atribut = {} }: { id: 
   const namaDulu = isi.label === '';
   const dalam = <><i className={kelasLambang(kelamin)} {...(namaDulu ? { 'aria-hidden': true } : { role: 'img', 'aria-label': namaKelamin(kelamin) })}>{kelamin}</i>
     <span className="tulisan"><b data-jk={kelamin}><Sebutan teks={isi.judul} /></b>{isi.hubungan && <span className="hubungan"><Sebutan teks={isi.hubungan} /></span>}
-      {isi.keadaan && <span className={isi.warna === 'belum' ? 'hanya-pembaca' : 'keadaan'}>{isi.keadaan}</span>}{isi.isi}{namaDulu && <span className="hanya-pembaca">, {namaKelamin(kelamin)}</span>}</span></>;
+      {isi.keadaan && <span className={isi.warna === 'belum' ? 'hanya-pembaca' : 'keadaan'}>{isi.keadaan}</span>}{isi.isi}{namaDulu && <span className="hanya-pembaca">, {namaKelamin(kelamin)}{isi.petunjuk && `. ${isi.petunjuk}`}</span>}</span></>;
   const kelas = ['simpul', `w-${isi.warna}`, atribut.className].filter(Boolean).join(' ');
   return saatPilih && isi.label !== undefined
     ? <button type="button" {...atribut} data-orang={id} className={kelas} aria-label={isi.label ? kapital(isi.label) : undefined} onClick={() => saatPilih(id)}>{dalam}</button>

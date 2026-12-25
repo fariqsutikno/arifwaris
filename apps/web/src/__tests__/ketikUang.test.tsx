@@ -142,3 +142,11 @@ it('Q5: pesan dibuang saat "tidak punya harta" mengatur nilai yang sama-sama 0',
   fireEvent.click(screen.getByRole('button', { name: 'tidak punya' }));
   expect([kotak().value, pesan()]).toEqual(['0', null]);
 });
+
+// V8: seret-lepas dan penggantian teks (ejaan otomatis) sama utuhnya dengan tempelan.
+it.each(['insertFromDrop', 'insertReplacementText'])('%s "1.5000" tidak diam-diam menjadi 15.000', inputType => {
+  ketik('999999999');
+  fireEvent.input(kotak(), { target: { value: '1.5000' }, inputType });
+  expect(tersimpan()).not.toBe('15000');
+  expect(pesan()).not.toBeNull();
+});

@@ -113,7 +113,7 @@ export function geseranKeOrang(orang: DOMRect, bidang: DOMRect): { x: number; y:
 
 /** Pohon lebih lebar dari panggung (390 px) dikecilkan sampai muat, bukan dipotong: langkah ini justru menyatakan siapa yang mewarisi (HSL-100). Garis pohon digambar di ruang lokal, jadi ikut mengecil. */
 const SKALA_POHON_MINIMUM = 0.5;
-function PohonMuat({ indeks, children }: { indeks: number; children: ReactNode }) {
+export function PohonMuat({ indeks, children }: { indeks: number; children: ReactNode }) {
   const luar = useRef<HTMLDivElement>(null);
   const gerakKurang = useGerakDikurangi();
   const dalam = useRef<HTMLDivElement>(null);
@@ -128,7 +128,8 @@ function PohonMuat({ indeks, children }: { indeks: number; children: ReactNode }
       if (skala === 1) return;
       isi.style.transform = `scale(${skala})`;
       wadah.style.height = `${isi.offsetHeight * skala}px`;
-      wadah.style.overflow = 'hidden'; // tata letak asli masih selebar isi; tanpa ini muncul bilah gulir
+      // Tata letak asli masih selebar isi, jadi bilah gulir disembunyikan; kecuali pada skala terkecil pun tidak muat.
+      if (lebarAsli * skala <= wadah.clientWidth + 1) wadah.style.overflow = 'hidden';
     };
     sesuaikan();
     window.addEventListener('resize', sesuaikan);
@@ -138,12 +139,16 @@ function PohonMuat({ indeks, children }: { indeks: number; children: ReactNode }
   useEffect(() => {
     const wadah = luar.current;
     const bidang = wadah?.closest<HTMLElement>('.visual-sinema');
-    if (!wadah || !bidang || gerakKurang) return;
+    if (!wadah || !bidang) return;
     const gulirKeOrangDibahas = () => {
       const orang = wadah.querySelector('.sorot-langkah');
       if (!orang) return false;
-      const { x, y } = geseranKeOrang(orang.getBoundingClientRect(), bidang.getBoundingClientRect());
-      if (x || y) bidang.scrollBy({ left: x, top: y, behavior: 'smooth' });
+      // Mendatar yang menggulir adalah wadah pohon, tegak yang menggulir adalah bidang visualnya.
+      const behavior = gerakKurang ? 'auto' as const : 'smooth' as const;
+      const { x } = geseranKeOrang(orang.getBoundingClientRect(), wadah.getBoundingClientRect());
+      if (x) wadah.scrollBy({ left: x, behavior });
+      const { y } = geseranKeOrang(orang.getBoundingClientRect(), bidang.getBoundingClientRect());
+      if (y) bidang.scrollBy({ top: y, behavior });
       return true;
     };
     if (gulirKeOrangDibahas()) return;
