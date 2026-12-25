@@ -54,8 +54,7 @@ export const tanpaJanin = (kasus: Kasus, idIbu?: IdOrang): Kasus => ({ ...kasus,
 /** Ikut terhapus: keturunannya (bukan anak dari pasangan yang dihapus) dan orang yang dicatat di kartunya sendiri. Janin ikut, tapi tidak disebut. */
 export function cabangLengkap(kasus: Kasus, idTanya: string, awal: IdOrang): IdOrang[] {
   const ikut = new Set([awal]);
-  // Keturunan kakek dari ibu atau buyut adalah keluarga almarhum sendiri, bukan cabang yang ikut terhapus.
-  if (leluhurPewaris(kasus).has(awal)) return [];
+  if (leluhurKeluarga(kasus).has(awal)) return [];
   for (const id of ikut) {
     for (const o of Object.values(kasus.graf.orang)) {
       if (o.id === kasus.graf.idPewaris) continue;
@@ -67,15 +66,18 @@ export function cabangLengkap(kasus: Kasus, idTanya: string, awal: IdOrang): IdO
   return [...ikut].slice(1);
 }
 
-function leluhurPewaris({ graf }: Kasus): Set<IdOrang> {
-  const hasil = new Set([graf.idPewaris]);
+/** Leluhur pewaris dan pasangannya: keturunan mereka keluarga sendiri, bukan cabang yang ikut terhapus. */
+function leluhurKeluarga({ graf }: Kasus): Set<IdOrang> {
+  const awal = [graf.idPewaris, ...graf.pernikahan.flatMap(n => (n.idSuami === graf.idPewaris ? [n.idIstri] : n.idIstri === graf.idPewaris ? [n.idSuami] : []))];
+  const hasil = new Set(awal);
   for (const id of hasil) for (const induk of [graf.orang[id]?.idAyah, graf.orang[id]?.idIbu]) if (induk) hasil.add(induk);
-  hasil.delete(graf.idPewaris);
+  awal.forEach(id => hasil.delete(id));
   return hasil;
 }
 
+// Leluhur cukup dihapus barisnya: tautan anak-anaknya harus tetap, ia menjadi penghubung.
 export const tanpaOrang = (kasus: Kasus, idTanya: string, id: IdOrang): Kasus =>
-  hapusBaris(buang(kasus, cabangLengkap(kasus, idTanya, id), id), id);
+  hapusBaris(leluhurKeluarga(kasus).has(id) ? kasus : buang(kasus, cabangLengkap(kasus, idTanya, id), id), id);
 
 /**
  * Kasus tanpa `ids` beserta cabangnya, hanya untuk dinilai engine. Penghubung yang tertinggal tidak memengaruhi hitungan,

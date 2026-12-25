@@ -258,7 +258,9 @@ export function rapikanOrang(sebelum: Kasus, diubah: Kasus): { kasus: Kasus; len
   const bertempat = new Set(semua.flatMap(p => p.orang));
   // Yang sejak awal tidak punya pertanyaan (mertua, ipar, buyut dari berkas lama) bukan kehilangan tempat: biarkan.
   const dulu = new Set(daftarKartu(sebelum).flatMap(kartu => kartu.daftar.flatMap(p => p.orang)));
-  const takPernahBertempat = new Set(orangNyata(sebelum).filter(id => !dulu.has(id)));
+  // Kecuali yang perubahan ini putuskan dari keluarga (mertua sesudah istri dihapus): ia ikut hilang dan disebut.
+  const [tadinya, kini] = [terhubungKeAlmarhum(sebelum), terhubungKeAlmarhum(sesudah)];
+  const takPernahBertempat = new Set(orangNyata(sebelum).filter(id => !dulu.has(id) && (kini.has(id) || !tadinya.has(id))));
   const tanpaTempat = orangNyata(sesudah).filter(id => !bertempat.has(id) && !takPernahBertempat.has(id)).reverse();
   if (tanpaTempat.length) {
     return rapikanOrang(sebelum, rapikanJawaban(tanpaTempat.reduce((kasus, id) => (kasus.graf.orang[id] ? hapusBaris(kasus, id) : kasus), sesudah)));
@@ -266,6 +268,16 @@ export function rapikanOrang(sebelum: Kasus, diubah: Kasus): { kasus: Kasus; len
   const tercatat = [...orangNyata(sebelum), ...daftarJanin(sebelum).map(janin => janin.id)];
   const masih = new Set([...orangNyata(sesudah), ...daftarJanin(sesudah).map(janin => janin.id)]);
   return { kasus: sesudah, lenyap: tercatat.filter(id => !masih.has(id)) };
+}
+
+/** Yang tersambung ke seorang almarhum lewat orang tua, anak, atau pernikahan. */
+function terhubungKeAlmarhum(kasus: Kasus): Set<IdOrang> {
+  const { orang, pernikahan } = kasus.graf;
+  const sisi = [...pernikahan.map(n => [n.idSuami, n.idIstri]),
+    ...Object.values(orang).flatMap(o => [o.idAyah, o.idIbu].flatMap(induk => (induk ? [[o.id, induk]] : [])))] as Array<[IdOrang, IdOrang]>;
+  const hasil = new Set(daftarAlmarhum(kasus));
+  for (const id of hasil) for (const [a, b] of sisi) { if (a === id) hasil.add(b); if (b === id) hasil.add(a); }
+  return hasil;
 }
 
 /**

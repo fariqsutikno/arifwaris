@@ -65,3 +65,18 @@ test('mengetuk kotaknya di pohon membuka pertanyaan dzawil arham', () => {
   render(<LangkahKeluarga kasus={lengkap} ubah={() => {}} tertahan={0} fokusOrang={{ id: hasil.idBaru, kali: 1 }} />);
   expect(screen.getByRole('heading', { level: 3 }).textContent).toContain('dzawil arham');
 });
+
+test('agama dan penyebab wafat yang muncul karena bibi ditambahkan diberi tanda baru', () => {
+  const awal = lengkapi(susun(kasusBaru('L'), ['PEWARIS', 'AYAH', 'sebelum'], ['PEWARIS', 'IBU', 'sebelum']).kasus);
+  const { 'dzawilArham:PEWARIS': _, ...jawaban } = awal.jawaban!;
+  render(<Uji awal={{ ...awal, jawaban }} />);
+  expect(daftarKartu(terakhir)[0]!.daftar.some(p => p.id.startsWith('agama:'))).toBe(false);
+  fireEvent.click(radio('Ya'));
+  klik('Tambah kerabat dzawil arham');
+  klik('Bibi dari ayah');
+  fireEvent.click(within(screen.getByRole('alertdialog')).getByRole('button', { name: 'Simpan' }));
+  fireEvent.click(within(screen.getByRole('group', { name: 'Bibi dari ayah' })).getByRole('radio', { name: 'Masih hidup' }));
+  klik(/^Lanjut/);
+  expect(screen.getByRole('heading', { level: 3 }).textContent).toContain('Islam');
+  expect(document.querySelector('.tanda-tambahan')?.textContent).toContain('Karena jawaban tentang');
+});

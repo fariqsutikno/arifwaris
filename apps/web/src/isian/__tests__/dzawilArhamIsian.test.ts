@@ -7,7 +7,7 @@ import { dariJson, kasusBaru, keJson, type Kasus } from '../../kasus';
 import { KUNCI_PER_KELOMPOK } from '../../kelompok';
 import { sebutan } from '../sebutan';
 import { aturKeadaan, hapusOrang, jawabAda, jawabPilihan, rapikanOrang, tambahKerabat } from '../perubahan';
-import { bagian, cari, lengkapi, semua, susun } from './keluargaUji';
+import { bagian, cari, isi, jawab, lengkapi, semua, susun } from './keluargaUji';
 
 const PW = 'PEWARIS';
 const DA = `dzawilArham:${PW}`;
@@ -154,13 +154,26 @@ const PERLU_DULU: Partial<Record<KunciHubungan, KunciHubungan[]>> = {
   cicit: ['cucu'], sepupu: ['paman'], besan: ['menantu'], cucuMenantu: ['cucu'], saudaraTiri: ['ibuTiri'],
 };
 const JAWABAN: Jawaban = { jenisKelamin: 'L', pilihan: ['ayah', 'ayah'] };
-const ubahTakBerhubungan = (kasus: Kasus): Kasus =>
-  jawabPilihan(kasus, { id: `sebab:${PW}`, milik: PW, bentuk: 'centang', teks: '', pendek: '', kunci: [], orang: [], kurang: null, ringkas: '' }, 'tidak');
-function bertahan(kasus: Kasus, id: IdOrang) {
-  const rapi = rapikanOrang(kasus, ubahTakBerhubungan(kasus));
-  expect(rapi.lenyap).toEqual([]);
-  expect(rapi.kasus.graf.orang[id]?.penghubung).toBeFalsy();
-  expect(rapi.kasus.graf.orang[id]).toBeDefined();
+const LEWAT_ISTRI = ['mertua', 'iparSaudaraPasangan', 'anakTiri'];
+/** Perubahan nyata yang tak menyangkut kerabat yang diuji: tambah anak laki-laki, hapus istri. */
+function ubahTakBerhubungan(kasus: Kasus, id: IdOrang, nama: string): Array<[string, Kasus]> {
+  const hasil: Array<[string, Kasus]> = [['tambah anak', lengkapi(susun(kasus, [PW, 'ANAK_LK']).kasus)]];
+  const idIstri = kasus.graf.pernikahan.find(nikah => nikah.idSuami === PW)!.idIstri;
+  const tempat = semua(kasus).find(p => p.orang.includes(idIstri));
+  // Yang hubungannya hanya lewat istri memang ikut terputus.
+  if (tempat && idIstri !== id && !LEWAT_ISTRI.includes(nama)) hasil.push(['hapus istri', hapusOrang(kasus, tempat, idIstri)]);
+  return hasil;
+}
+/** Tanpa pertanyaan sejak awal: bukan ahli waris dan bukan dzawil arham, hanya dicatat di pohon. */
+const TANPA_PERTANYAAN = ['mertua', 'iparSaudaraPasangan', 'menantu', 'iparPasanganSaudara', 'anakTiri', 'ayahTiri', 'ibuTiri', 'saudaraTiri', 'besan', 'cucuMenantu'];
+function bertahan(kasus: Kasus, id: IdOrang, nama: string) {
+  expect(semua(kasus).some(p => p.orang.includes(id)) || TANPA_PERTANYAAN.includes(nama), `${nama} punya pertanyaan`).toBe(true);
+  for (const [apa, diubah] of ubahTakBerhubungan(kasus, id, nama)) {
+    const rapi = rapikanOrang(kasus, diubah);
+    expect(rapi.lenyap, apa).not.toContain(id);
+    expect(rapi.kasus.graf.orang[id], apa).toBeDefined();
+    expect(rapi.kasus.graf.orang[id]!.penghubung, apa).toBeFalsy();
+  }
 }
 
 describe('tiap jenis kerabat tidak hilang diam-diam', () => {
@@ -169,7 +182,7 @@ describe('tiap jenis kerabat tidak hilang diam-diam', () => {
   it.each(Object.keys(HUBUNGAN) as KunciHubungan[])('hubungan %s: kasus lama', kunci => {
     const awal = dasar()(PERLU_DULU[kunci] ?? []);
     const hasil = grafHubungan(awal, kunci, JAWABAN);
-    bertahan(lengkapi({ ...awal, graf: hasil.graf }), hasil.idBaru);
+    bertahan(lengkapi({ ...awal, graf: hasil.graf }), hasil.idBaru, kunci);
   });
 
   it.each(Object.keys(HUBUNGAN) as KunciHubungan[])('hubungan %s: ditambahkan lewat pertanyaan', kunci => {
@@ -180,12 +193,13 @@ describe('tiap jenis kerabat tidak hilang diam-diam', () => {
     const rapi = rapikanOrang(awal, sesudah);
     expect(rapi.lenyap).toEqual([]);
     expect(rapi.kasus.graf.orang[id]).toBeDefined();
-    bertahan(rapi.kasus, id);
+    const tempat = semua(rapi.kasus).find(p => p.orang.includes(id))!;
+    bertahan(lengkapi(aturKeadaan(rapi.kasus, tempat, id, 'hidup')), id, kunci);
   });
 
   const jenis = Object.entries(KUNCI_PER_KELOMPOK).flatMap(([kelompok, daftar]) => daftar!.map((kunci): [string, KunciAhliWaris] => [kelompok, kunci]));
   it.each(jenis)('%s %s: kasus lama', (kelompok, kunci) => {
-    let kasus = keluarga(...YATIM).kasus;
+    let kasus = keluarga(...YATIM, [PW, 'ISTRI']).kasus;
     let milik = PW;
     if (kelompok === 'saudaraKakek') {
       const kakek = susun(kasus, [PW, 'KAKEK', 'sebelum']);
@@ -194,6 +208,110 @@ describe('tiap jenis kerabat tidak hilang diam-diam', () => {
     }
     const graf = tambahAhliWaris(kasus.graf, milik, kunci);
     const id = Object.keys(graf.orang).find(satu => !graf.orang[satu]!.penghubung && (!kasus.graf.orang[satu] || kasus.graf.orang[satu]!.penghubung))!;
-    bertahan(lengkapi({ ...kasus, graf }), id);
+    bertahan(lengkapi({ ...kasus, graf }), id, kunci);
+  });
+});
+
+// ─── Putaran perbaikan 1 ───────────────────────────────────────────────────────
+
+const simpan = (kasus: Kasus, hubungan: KunciHubungan, jawaban: Jawaban = {}): { kasus: Kasus; id: IdOrang } => {
+  const hasil = grafHubungan(kasus, hubungan, jawaban);
+  return { kasus: { ...kasus, graf: hasil.graf }, id: hasil.idBaru };
+};
+/** Seperti di layar: hapus dari pertanyaan tempatnya, lalu rapikan. */
+function hapus(kasus: Kasus, id: IdOrang) {
+  return rapikanOrang(kasus, hapusOrang(kasus, semua(kasus).find(p => p.orang.includes(id))!, id));
+}
+
+describe('menghapus kakek dari ibu atau buyut tidak memutus nasab keluarga sendiri', () => {
+  it.each<[string, 'kandung' | 'sebapak']>([['khalah kandung', 'kandung'], ['khalah sebapak', 'sebapak']])('%s + khalah seibu: 3/4 dan 1/4 tetap', (_, jalur) => {
+    const satu = tambahHubungan(siap(...YATIM), 'bibiDariIbu', { jalur });
+    const dua = tambahHubungan(satu.kasus, 'bibiDariIbu', { jalur: 'seibu' });
+    const harapan = { [satu.id]: '3/4', [dua.id]: '1/4' };
+    expect(bagian(dua.kasus)).toEqual(harapan);
+    for (const [hubungan, jawaban] of [['kakekDariIbu', {}], ['buyut', { jenisKelamin: 'L', pilihan: ['ibu', 'ayah'] }]] as Array<[KunciHubungan, Jawaban]>) {
+      const leluhur = tambahHubungan(dua.kasus, hubungan, jawaban);
+      const rapi = hapus(leluhur.kasus, leluhur.id);
+      expect(rapi.lenyap).toEqual([leluhur.id]);
+      expect(bagian(lengkapi(rapi.kasus))).toEqual(harapan);
+    }
+  });
+
+  it('kakek dari ibu milik istri yang wafat: istri dan anaknya tidak ikut hilang', () => {
+    const awal = keluarga(...YATIM, [PW, 'ISTRI', 'sesudah']);
+    const istriId = awal.id[2]!;
+    const dasar = susun(awal.kasus, [istriId, 'AYAH']);
+    const lengkap = lengkapi(dasar.kasus);
+    const rapi = hapus(lengkap, dasar.id[0]!);
+    expect(rapi.lenyap).toEqual([dasar.id[0]]);
+    expect(rapi.kasus.graf.orang[istriId]).toBeDefined();
+  });
+});
+
+describe('hanya dzawil arham yang menjawab "Ya"', () => {
+  const ya = (kasus: Kasus) => jawabAda(kasus, cari(kasus, DA)!, true);
+
+  const wafatDulu = (kasus: Kasus, id: IdOrang): Kasus => ({ ...kasus, belumDiisi: (kasus.belumDiisi ?? []).filter(satu => satu !== id),
+    graf: { ...kasus.graf, orang: { ...kasus.graf.orang, [id]: { ...kasus.graf.orang[id]!, statusHidup: 'wafat' } } } });
+
+  it('buyut wafat saja belum menjawab', () => {
+    const awal = ya(siap(...YATIM));
+    const sesudah = tambahKerabat(awal, cari(awal, DA)!, grafHubungan(awal, 'buyut', { jenisKelamin: 'L', pilihan: ['ayah', 'ayah'] }).graf);
+    const id = orangBaru(awal, sesudah);
+    const kasus = wafatDulu(sesudah, id);
+    expect(cari(kasus, DA)!.orang).toEqual([id]);
+    expect(cari(kasus, DA)!.kurang).toContain('Tambah kerabat dzawil arham');
+  });
+
+  it('keponakan laki-laki (bukan dzawil arham) di pertanyaan lain tidak membuat "Ya" terjawab', () => {
+    const awal = ya(siap(...YATIM, [PW, 'SAUDARA_KANDUNG', 'sebelum']));
+    const sesudah = tambahKerabat(awal, cari(awal, DA)!, grafHubungan(awal, 'keponakan', { jenisKelamin: 'L' }).graf);
+    const id = orangBaru(awal, sesudah);
+    const kasus = wafatDulu(sesudah, id);
+    expect(cari(kasus, DA)!.orang).toEqual([]);
+    expect(cari(kasus, DA)!.kurang).toContain('Tambah kerabat dzawil arham');
+  });
+});
+
+describe('yang ikut terhitung punya tempat, tanpa disebut dzawil arham', () => {
+  it('buyut dari berkas lama (anak pr + buyut) bertempat dan bisa dihapus', () => {
+    const awal = lengkapi(keluarga(...YATIM, [PW, 'ANAK_PR']).kasus);
+    const buyut = simpan(awal, 'buyut', { jenisKelamin: 'L', pilihan: ['ayah', 'ayah'] });
+    expect(Object.values(bagian(buyut.kasus)).sort()).toEqual(['1/2', '1/2']);
+    const tanya = cari(buyut.kasus, DA)!;
+    expect(tanya.orang).toEqual([buyut.id]);
+    expect(tanya.teks).not.toContain('dzawil arham');
+    expect(tanya.pendek).not.toMatch(/dzawil arham/i);
+    expect(tanya.kurang).toBeNull();
+    expect(buyut.kasus.jawaban?.[DA]).toBeUndefined();
+    expect(hapus(buyut.kasus, buyut.id).lenyap).toEqual([buyut.id]);
+  });
+});
+
+describe('yang terputus karena penghapusan ikut dihapus dan disebut', () => {
+  it.each<[KunciHubungan, KunciAhliWaris]>([['mertua', 'ISTRI'], ['iparSaudaraPasangan', 'ISTRI'], ['anakTiri', 'ISTRI'], ['menantu', 'ANAK_LK']])('%s', (hubungan, induk) => {
+    const awal = keluarga(...YATIM, [PW, induk]);
+    const lain = simpan(lengkapi(awal.kasus), hubungan, { jenisKelamin: 'L' });
+    const rapi = hapus(lain.kasus, awal.id[2]!);
+    expect(rapi.kasus.graf.orang[lain.id]).toBeUndefined();
+    expect(rapi.lenyap).toContain(lain.id);
+  });
+});
+
+describe('ringkasan', () => {
+  it('"Ya" yang orangnya tercatat di pertanyaan lain tidak diringkas "Tidak ada"', () => {
+    const awal = keluarga(...YATIM, [PW, 'ANAK_PR', 'sebelum']);
+    const { kasus } = tambahHubungan(lengkapi(awal.kasus), 'cucu', { jenisKelamin: 'P' });
+    expect(cari(kasus, DA)!.ringkas).toBe('Ya');
+  });
+});
+
+describe('sebutan lewat almarhum keturunannya', () => {
+  it('keturunan yang bernama tetap bisa jadi rujukan', () => {
+    const awal = keluarga(...YATIM, [PW, 'ANAK_PR', 'sebelum']);
+    const cucu = isi(awal.kasus, awal.id[2]!, 'ANAK_PR', 'hidup', { nama: 'Budi' });
+    const orang = { ...cucu.kasus.graf.orang, SUAMI: { id: 'SUAMI', jenisKelamin: 'L' as const, statusHidup: 'hidup' as const, agama: 'islam' as const },
+      [cucu.id]: { ...cucu.kasus.graf.orang[cucu.id]!, idAyah: 'SUAMI' } };
+expect(sebutan({ ...cucu.kasus, graf: { ...cucu.kasus.graf, orang } }, 'SUAMI')).toContain('Budi');
   });
 });

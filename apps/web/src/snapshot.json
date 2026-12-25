@@ -41575,6 +41575,20 @@
    "id": "Buka pertanyaan itu",
    "ar": null,
    "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.isian.pendek.kerabat_lain",
+   "halaman": "hitung",
+   "id": "Kerabat lain",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.isian.tanya.kerabat_lain",
+   "halaman": "hitung",
+   "id": "Apakah kerabat {almarhum} yang lain ini memang ada?",
+   "ar": null,
+   "versiTerbit": 873
   }
  ]
 }

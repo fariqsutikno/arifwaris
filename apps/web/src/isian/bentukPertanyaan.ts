@@ -25,6 +25,8 @@ export interface Pertanyaan {
   /** Pilihan yang belum bisa dipakai, beserta alasannya untuk ditulis di layar. */
   terkunci?: Partial<Record<string, string>>;
   calon?: IdOrang[];
+  /** Isinya bukan dzawil arham dan tak ada jatah untuk mereka: tautan tambahnya tidak ditawarkan. */
+  tanpaTambah?: boolean;
   /** Kalimat apa yang belum dijawab; null = lengkap. */
   kurang: string | null;
   ringkas: string;
@@ -136,16 +138,17 @@ function sebutKeadaan(kasus: Kasus, milik: IdOrang, id: IdOrang): string {
 
 /** Pertanyaan "Ada …?" berisi orang; `semua` = calon isinya, yang sudah bertempat di tempat lain disaring. */
 export function tanyaOrang(l: Lembar, p: Pick<Pertanyaan, 'id' | 'teks' | 'pendek' | 'kunci' | 'sebutan' | 'tidakDapat' | 'tambahan' | 'keterangan'>
-  & { pemilik?: IdOrang; semua: IdOrang[]; kurangKosong?: string; sudahDitambah?: boolean }): Pertanyaan {
-  const { semua, pemilik = l.milik, kurangKosong, sudahDitambah = false, ...sisa } = p;
+  & { pemilik?: IdOrang; semua: IdOrang[]; kurangKosong?: string; terisi?: boolean; tanpaTambah?: boolean }): Pertanyaan {
+  const { semua, pemilik = l.milik, kurangKosong, terisi, ...sisa } = p;
   const isi = semua.filter(id => belumBertempat(l, id, p.id));
   const jawaban = l.jawab[p.id];
   const kurang = ringkasKurang(isi.map(id => ({ siapa: sebutan(l.kasus, id), kurang: kurangOrang(l.kasus, id) })))
-    ?? (isi.length || jawaban === 'tidak' || (jawaban === 'ya' && sudahDitambah) ? null
+    ?? ((terisi ?? isi.length > 0) || jawaban === 'tidak' ? null
       : jawaban === 'ya' ? kurangKosong ?? t('hitung.isian.kurang.tambahkan', { sebutan: p.sebutan! }) : t('hitung.isian.kurang.ya_tidak'));
   return tambahPertanyaan(l, { ...sisa, milik: pemilik, bentuk: 'orang', orang: isi, kurang,
     rincian: isi.map(id => barisOrang(l.kasus, pemilik, id)),
-    ringkas: isi.length ? isi.map(id => sebutKeadaan(l.kasus, pemilik, id)).join(', ') : t('umum.tidak_ada') });
+    ringkas: isi.length ? isi.map(id => sebutKeadaan(l.kasus, pemilik, id)).join(', ')
+      : jawaban === 'ya' ? t('hitung.kanvas.ya') : t('umum.tidak_ada') });
 }
 
 export const SEBUTAN_TETAP: Partial<Record<KunciAhliWaris, string>> = {

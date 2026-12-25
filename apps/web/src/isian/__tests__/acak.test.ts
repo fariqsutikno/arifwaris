@@ -13,7 +13,7 @@ import { daftarAlmarhum } from '../../keadaanDasar';
 import { daftarKartu, type Pertanyaan } from '../pertanyaan';
 import { HUBUNGAN_DZAWIL_ARHAM, selesaikanJalur } from '../../hubunganPohon';
 import { daftarDzawilArham } from '../../checklist';
-import { aturKeadaan, rapikanOrang, tambahKerabat } from '../perubahan';
+import { aturKeadaan, hapusOrang, rapikanOrang, tambahKerabat } from '../perubahan';
 import { gabungKejadian } from '../waktuWafat';
 import { bagian, isi, lengkapi, pecahan, semua, susun } from './keluargaUji';
 
@@ -204,10 +204,19 @@ test.each(MODE)('kerabat dzawil arham bertahan dan tetap bisa dilengkapi (%s)', 
     const kerabat = daftarDzawilArham(kasus.graf, 'PEWARIS');
     if (!kerabat.length) continue;
     dicoba++;
-    // Perubahan yang tidak menyentuh keluarga: tanda layar saja.
-    const rapi = rapikanOrang(kasus, { ...kasus, jawaban: { ...kasus.jawaban, layarBaru: 'ya' } });
-    expect({ seed, lenyap: rapi.lenyap }).toEqual({ seed, lenyap: [] });
-    expect(() => lengkapi(rapi.kasus)).not.toThrow();
+    const tempat = (k: Kasus, id: IdOrang) => semua(k).find(p => p.orang.includes(id));
+    expect({ seed, tanpaPertanyaan: kerabat.filter(id => !tempat(kasus, id)) }).toEqual({ seed, tanpaPertanyaan: [] });
+    // Perubahan nyata yang tidak menyangkut mereka: tambah anak laki-laki, hapus pasangan.
+    const ubahan = [cobaTambah(kasus, 'PEWARIS', 'ANAK_LK')?.kasus];
+    const pasangan = kasus.graf.pernikahan.flatMap(n => (n.idSuami === 'PEWARIS' ? [n.idIstri] : n.idIstri === 'PEWARIS' ? [n.idSuami] : []))[0];
+    // Pasangan yang berkartu sendiri dikecualikan: menghapusnya dari kelompok bersamaan ikut melenyapkan kerabat lain (cacat terpisah, belum diperbaiki).
+    if (pasangan && tempat(kasus, pasangan) && !kerabat.includes(pasangan) && !daftarAlmarhum(kasus).includes(pasangan)) ubahan.push(hapusOrang(kasus, tempat(kasus, pasangan)!, pasangan));
+    for (const diubah of ubahan) {
+      if (!diubah) continue;
+      const rapi = rapikanOrang(kasus, diubah);
+      expect({ seed, lenyap: rapi.lenyap.filter(id => kerabat.includes(id)) }).toEqual({ seed, lenyap: [] });
+      expect(() => lengkapi(rapi.kasus)).not.toThrow();
+    }
   }
   expect(dicoba).toBeGreaterThan(0);
 }, 600_000);

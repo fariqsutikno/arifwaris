@@ -22,10 +22,10 @@
 .pohon-baru .legenda-pohon .contoh{box-sizing:border-box;width:22px;height:16px;border:2px solid;border-radius:4px}
 .pohon-baru .simpul.w-almarhum,.pohon-baru .contoh.w-almarhum{background:var(--pohon-pemilik);border-color:var(--putih)}
 .pohon-baru .simpul.w-dapat,.pohon-baru .contoh.w-dapat{background:var(--pohon-dapat);border-color:var(--pohon-dapat-garis)}
-.pohon-baru .simpul.w-tidak-dapat,.pohon-baru .contoh.w-tidak-dapat{background:var(--putih);border-color:var(--pohon-tidak-garis)}
+.pohon-baru .simpul.w-tidak-dapat,.pohon-baru .contoh.w-tidak-dapat{background:var(--putih);border-color:var(--pohon-belum-garis)}
 .pohon-baru .simpul.w-wafat,.pohon-baru .contoh.w-wafat{background:var(--pohon-wafat);border-color:var(--pohon-wafat-garis);color:var(--putih)}
-.pohon-baru .simpul.w-belum-pasti,.pohon-baru .contoh.w-belum-pasti{background:var(--putih);border:2px dashed var(--pohon-tidak-garis)}
-.pohon-baru .simpul.w-tidak-mendapat,.pohon-baru .contoh.w-tidak-mendapat{background:var(--putih);border:3px double var(--pohon-tidak-garis)}
+.pohon-baru .simpul.w-belum-pasti,.pohon-baru .contoh.w-belum-pasti{background:var(--putih);border:2px dashed var(--pohon-belum-garis)}
+.pohon-baru .simpul.w-tidak-mendapat,.pohon-baru .contoh.w-tidak-mendapat{background:var(--putih);border:3px double var(--pohon-belum-garis)}
 .pohon-baru .simpul.w-belum,.pohon-baru .contoh.w-belum{background:var(--pohon-belum);border:2px dashed var(--pohon-belum-garis)}
 .pohon-baru .simpul.lipatan{flex-direction:column;align-items:flex-start;justify-content:center;gap:1px;background:rgba(255,255,255,.08);border:2px dashed rgba(255,255,255,.55);color:var(--putih)}
 .pohon-baru .simpul .buka{text-decoration:underline;text-underline-offset:3px;font-weight:600}

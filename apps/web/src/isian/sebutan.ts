@@ -118,7 +118,7 @@ function sebutanLewatKerabat(kasus: Kasus, id: IdOrang): string | undefined {
   const giliran = urutan.indexOf(id);
   const sebelumnya = giliran < 0 ? urutan : urutan.slice(0, giliran);
   // Keturunannya yang sendiri disebut lewat orang tuanya tidak bisa jadi rujukan: keduanya akan saling menunggu.
-  const menungguDia = (lain: IdOrang) => (tanpaHubungan(sebutanHubungan(kasus, lain)) || disebutLewatOrangTua(graf, graf.idPewaris, lain))
+  const menungguDia = (lain: IdOrang) => !graf.orang[lain]!.nama && (tanpaHubungan(sebutanHubungan(kasus, lain)) || disebutLewatOrangTua(graf, graf.idPewaris, lain))
     && adalahKeturunan(graf, lain, id);
   for (const mayit of sebelumnya.filter(lain => !menungguDia(lain))) {
     const label = labelOrangChecklist(graf, mayit, id);

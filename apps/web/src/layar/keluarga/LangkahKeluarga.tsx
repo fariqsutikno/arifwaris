@@ -151,7 +151,8 @@ function daftarIkutHilang(lama: Kasus, baru: Kasus, lenyap: IdOrang[], dijawab: 
 
 /** "Baru" = menyelip di atas pertanyaan yang sudah dijawab; yang muncul paling bawah memang giliran berikutnya. */
 function sebabPertanyaanBaru(lama: Pertanyaan[], daftar: Pertanyaan[], diubah: Pertanyaan, sebab: Record<string, string>): Record<string, string> {
-  const terakhirDijawab = daftar.map(p => p.kurang === null).lastIndexOf(true);
+  // Yang sedang diubah ikut dihitung sebagai sudah dilewati, walau orang barunya belum lengkap.
+  const terakhirDijawab = Math.max(daftar.map(p => p.kurang === null).lastIndexOf(true), daftar.findIndex(p => p.id === diubah.id));
   const hal = diubah.pendek.charAt(0).toLowerCase() + diubah.pendek.slice(1);
   return Object.fromEntries(daftar
     .filter((p, i) => p.kurang !== null && (sebab[p.id] || (i < terakhirDijawab && !lama.some(satu => satu.id === p.id))))

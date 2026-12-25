@@ -85,7 +85,7 @@ function AdaOrang(props: Dasar) {
         pilihan={[['ya', t('hitung.kanvas.ya')], ['tidak', t('hitung.kanvas.tidak')]]} terkunci={penuh ? { ya: penuh } : undefined}
         saatPilih={nilai => ubahJawaban(nilai === 'ya' && langsungTambah ? tambahOrang(kasus, p, p.kunci[0]!) : jawabAda(kasus, p, nilai === 'ya'))} />
       {ada && <DaftarOrang {...props} />}
-      {ada && p.id.startsWith('dzawilArham:') && <TambahKerabat {...props} />}
+      {ada && !p.tanpaTambah && p.id.startsWith('dzawilArham:') && <TambahKerabat {...props} />}
     </>
   );
 }
