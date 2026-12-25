@@ -19,6 +19,7 @@ import './gaya/profil.css';
 import './gaya/wizard.css';
 import './gaya/keluarga.css';
 import './gaya/isian.css';
+import './gaya/pohonKeluarga.css';
 import './gaya/periksa.css';
 import './gaya/tabelLatihan.css';
 import './gaya/tabelFaraidh.css';

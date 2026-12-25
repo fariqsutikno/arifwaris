@@ -41372,6 +41372,160 @@
    "id": "Masih ada yang belum diisi.",
    "ar": null,
    "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.isian.pohon.pemilik_harta",
+   "halaman": "hitung",
+   "id": "Pemilik harta",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.isian.pohon.belum_lengkap",
+   "halaman": "hitung",
+   "id": "Belum lengkap",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.isian.pohon.pilih_harta",
+   "halaman": "hitung",
+   "id": "Pohon menampilkan harta siapa?",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.isian.pohon.dalam_kandungan",
+   "halaman": "hitung",
+   "id": "dalam kandungan",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.isian.pohon.kakek_nenek_ke_atas",
+   "halaman": "hitung",
+   "id": "Kakek nenek ke atas",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.isian.pohon.jumlah_wafat",
+   "halaman": "hitung",
+   "id": "{n} orang, sudah wafat",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.isian.pohon.tampilkan",
+   "halaman": "hitung",
+   "id": "Tampilkan",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.isian.pohon.ada_belum",
+   "halaman": "hitung",
+   "id": "ada yang belum lengkap",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.isian.pohon.tampilkan_semua",
+   "halaman": "hitung",
+   "id": "Tampilkan semua orang",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.isian.pohon.sembunyikan_lagi",
+   "halaman": "hitung",
+   "id": "Sembunyikan lagi",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.isian.pohon.ke_isian",
+   "halaman": "hitung",
+   "id": "Ke isian {nama}",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.isian.pohon.klik_menjawab",
+   "halaman": "hitung",
+   "id": "Klik untuk menjawab",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.isian.pohon.klik_mengubah",
+   "halaman": "hitung",
+   "id": "Klik untuk mengubah",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.isian.pohon.lajur_buyut",
+   "halaman": "hitung",
+   "id": "Buyut",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.isian.pohon.lajur_kakek_nenek",
+   "halaman": "hitung",
+   "id": "Kakek nenek",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.isian.pohon.lajur_orang_tua",
+   "halaman": "hitung",
+   "id": "Orang tua",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.isian.pohon.lajur_seangkatan",
+   "halaman": "hitung",
+   "id": "Seangkatan {nama}",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.isian.pohon.lajur_anak",
+   "halaman": "hitung",
+   "id": "Anak",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.isian.pohon.lajur_cucu",
+   "halaman": "hitung",
+   "id": "Cucu",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.isian.pohon.lajur_cicit",
+   "halaman": "hitung",
+   "id": "Cicit",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.isian.pohon.lajur_atas_buyut",
+   "halaman": "hitung",
+   "id": "Di atas buyut",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.isian.pohon.lajur_bawah_cicit",
+   "halaman": "hitung",
+   "id": "Di bawah cicit",
+   "ar": null,
+   "versiTerbit": 873
   }
  ]
 }

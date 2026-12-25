@@ -26,12 +26,14 @@ interface Props {
   fokusTanya?: string | undefined;
   /** Tempat kemajuan di bar bawah. */
   tempatKemajuan?: HTMLElement | null;
+  /** Kartu almarhum yang sedang diisi, untuk pohon di sampingnya. */
+  saatKartu?: (milik: IdOrang) => void;
 }
 
 /** Perubahan yang menghapus lebih dari yang sengaja dihapus, menunggu persetujuan. */
 interface Ditunda { kasus: Kasus; ikutHilang: string[]; dihapus: IdOrang | undefined }
 
-export function LangkahKeluarga({ kasus, ubah, tertahan, fokusOrang, fokusTanya, tempatKemajuan }: Props) {
+export function LangkahKeluarga({ kasus, ubah, tertahan, fokusOrang, fokusTanya, tempatKemajuan, saatKartu }: Props) {
   /** Pertanyaan yang sengaja dibuka lewat "Ubah"; selain itu yang terbuka = yang pertama belum lengkap. */
   const [dibuka, setDibuka] = useState<string | null>(fokusTanya ?? null);
   const [tandai, setTandai] = useState(false);
@@ -52,6 +54,7 @@ export function LangkahKeluarga({ kasus, ubah, tertahan, fokusOrang, fokusTanya,
   const buka = (idTanya: string) => { setDibuka(idTanya); setTandai(false); setDisorot(null); keTanya(); };
 
   useEffect(tahanPosisi, []);
+  useEffect(() => { saatKartu?.(kartuAktif?.milik ?? kasus.graf.idPewaris); }, [kartuAktif?.milik]);
   useEffect(() => {
     if (!gerak) return;
     perlihatkan(document.querySelector<HTMLElement>('.orang[aria-invalid="true"]') ?? document.getElementById('tanya-aktif') ?? document.getElementById('semua-terjawab'));

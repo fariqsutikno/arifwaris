@@ -45,6 +45,7 @@ export function Wizard({ keadaan, kirim }: { keadaan: KeadaanAplikasi; kirim: (a
   const [tempatKemajuan, setTempatKemajuan] = useState<HTMLElement | null>(null);
   // `kali` bertambah tiap ketukan supaya ketukan berulang pada simpul yang sama tetap memicu gulir.
   const [fokusOrang, setFokusOrang] = useState<{ id: IdOrang; kali: number }>();
+  const [sedangDiisi, setSedangDiisi] = useState<IdOrang>();
   const [babakDisunting, setBabakDisunting] = useState<IdOrang | null>(null);
   const [peristiwaTerbuka, setPeristiwaTerbuka] = useState(false);
   const ubah = (fungsiUbah: (kasus: Kasus) => Kasus) => kirim({ jenis: 'UBAH_KASUS', ubah: fungsiUbah });
@@ -110,7 +111,7 @@ export function Wizard({ keadaan, kirim }: { keadaan: KeadaanAplikasi; kirim: (a
   );
   return (
     <main className="halaman-beranda halaman-wizard">
-      <KerangkaLangkah langkah={langkah} stepper={stepper} subjudul={kasus ? (nyata ? t('hitung.jalan_kasus_keluarga') : t('hitung.jalan_belajar')) : undefined} saatReset={() => setSedangReset(true)} ringkasan={<PanggungPohon kasus={kasus} maksPerBaris={3}
+      <KerangkaLangkah langkah={langkah} stepper={stepper} subjudul={kasus ? (nyata ? t('hitung.jalan_kasus_keluarga') : t('hitung.jalan_belajar')) : undefined} saatReset={() => setSedangReset(true)} ringkasan={<PanggungPohon kasus={kasus} maksPerBaris={3} sedangDiisi={sedangDiisi}
         {...(langkah === 3 ? (nyata ? { saatPilihOrang: (id: IdOrang) => setFokusOrang(sebelumnya => ({ id, kali: (sebelumnya?.kali ?? 0) + 1 })) } : { ubah }) : {})} />}>
         {langkah === 1 && <LangkahPewaris kasus={kasus} saatPilih={jenisKelamin => kirim({ jenis: 'PILIH_PEWARIS', jenisKelamin })}
           saatGantiDanKosongkan={jenisKelamin => ubah(k => gantiJenisKelaminPewaris(k, jenisKelamin))}
@@ -118,7 +119,7 @@ export function Wizard({ keadaan, kirim }: { keadaan: KeadaanAplikasi; kirim: (a
           saatUbahTahun={tahun => ubah(k => aturTahunWafat(k, k.graf.idPewaris, tahun))}
           saatPilihPintu={pintu => ubah(k => ({ ...k, pintu }))} tandaiKurang={tertahan} />}
         {kasus && langkah === 2 && <><LangkahHarta kasus={kasus} ubah={ubah} tandaiKurang={tertahan} /><KewajibanOpsional kasus={kasus} ubah={ubah} /></>}
-        {kasus && isiKeluarga && <LangkahKeluarga kasus={kasus} ubah={ubah} tertahan={tertahanIsian} tempatKemajuan={tempatKemajuan}
+        {kasus && isiKeluarga && <LangkahKeluarga kasus={kasus} ubah={ubah} tertahan={tertahanIsian} tempatKemajuan={tempatKemajuan} saatKartu={setSedangDiisi}
           fokusOrang={fokusOrang ?? (keadaan.fokus ? { id: keadaan.fokus, kali: 0 } : undefined)} fokusTanya={keadaan.fokusBagian} />}
         {kasus && langkah === 3 && !nyata && <LatihanAhliWaris kasus={kasus} ubah={ubah} {...(keadaan.fokus ? { fokus: keadaan.fokus } : {})} />}
         {kasus && langkah === 4 && <>
