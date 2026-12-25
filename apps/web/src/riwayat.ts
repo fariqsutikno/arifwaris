@@ -60,7 +60,12 @@ export function catatRiwayat(id: string, kasus: Kasus, waktu: number, sumber: Su
 /** Catat kasus sebagai entri baru hanya bila isinya belum ada di riwayat (mis. kasus tersimpan dari versi lama). */
 export function catatBilaBelumAda(id: string, kasus: Kasus, waktu: number): void {
   const json = keJson(kasus);
-  if (!bacaTersimpan().some(entri => entri.kasus === json)) catatRiwayat(id, kasus, waktu, { jenis: 'sendiri' });
+  // Entri versi lama dibaca dulu: kasus yang sama tertulis berbeda sesudah dinaikkan versinya.
+  const isiSama = (tersimpan: string) => {
+    const dibaca = dariJson(tersimpan);
+    return dibaca.berhasil && keJson(dibaca.kasus) === json;
+  };
+  if (!bacaTersimpan().some(entri => entri.kasus === json || isiSama(entri.kasus))) catatRiwayat(id, kasus, waktu, { jenis: 'sendiri' });
 }
 
 export const hapusRiwayat = (id?: string): void => simpanTersimpan(id ? bacaTersimpan().filter(entri => entri.id !== id) : []);

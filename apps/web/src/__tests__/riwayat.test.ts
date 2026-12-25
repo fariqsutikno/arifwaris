@@ -1,7 +1,8 @@
 import { beforeEach, expect, it } from 'vitest';
 import { tambahAhliWaris } from '../checklist';
-import { kasusBaru } from '../kasus';
-import { MASA_SIMPAN, bacaRiwayat, catatRiwayat, hapusRiwayat, jumlahRiwayatTakTerbaca, labelSumber, ringkasKasus, waktuRelatif } from '../riwayat';
+import { CONTOH_LAMA } from '../../../../packages/latihan/src/__tests__/fixtures/kasusV5';
+import { dariJson, kasusBaru } from '../kasus';
+import { MASA_SIMPAN, bacaRiwayat, catatBilaBelumAda, catatRiwayat, hapusRiwayat, jumlahRiwayatTakTerbaca, labelSumber, ringkasKasus, waktuRelatif } from '../riwayat';
 
 const sendiri = { jenis: 'sendiri' } as const;
 
@@ -42,4 +43,14 @@ it('entri versi lain: dihitung, tidak tampil, tidak terpangkas 30 hari (SEC-038)
   expect(jumlahRiwayatTakTerbaca()).toBe(1);
   catatRiwayat('baru', kasusBaru('L', 'latihan'), MASA_SIMPAN * 3, { jenis: 'sendiri' });
   expect(jumlahRiwayatTakTerbaca()).toBe(1);
+});
+
+it.each([1, 2, 3, 4] as const)('kasus versi %i yang sudah ada di riwayat tidak dicatat lagi sesudah dibaca ulang', versi => {
+  localStorage.setItem('arif-waris:riwayat', JSON.stringify([{ id: 'lama', waktu: 1, sumber: sendiri, kasus: CONTOH_LAMA[versi] }]));
+  const dibaca = dariJson(CONTOH_LAMA[versi]);
+  if (!dibaca.berhasil) throw new Error('contoh tidak terbaca');
+  catatBilaBelumAda('baru', dibaca.kasus, 2);
+  expect(bacaRiwayat().map(entri => entri.id)).toEqual(['lama']);
+  catatBilaBelumAda('lain', kasus('ISTRI'), 3);
+  expect(bacaRiwayat().map(entri => entri.id)).toEqual(['lain', 'lama']);
 });
