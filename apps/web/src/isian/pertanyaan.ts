@@ -81,7 +81,7 @@ function susunKartu(bersama: Susunan, milik: IdOrang, urutan: number): Lembar {
   tanyaUrutan(l);
   const menikahDulu = pasanganWafatDulu(l);
   tanyaPasangan(l, menikahDulu);
-  tanyaAnakBersama(l, menikahDulu);
+  tanyaAnakBersama(l);
   tanyaAnak(l, milik);
   tanyaIbuAtauAyah(l);
   tanyaOrangTua(l);
@@ -195,11 +195,24 @@ function tanyaNikah(l: Lembar, id: IdOrang): void {
 
 // ─── Keturunan ────────────────────────────────────────────────────────────────
 
-/** Anak dari pernikahan dengan almarhum sebelumnya: siapa saja yang juga anak `milik`. */
-function tanyaAnakBersama(l: Lembar, menikahDulu: IdOrang[]): void {
+/**
+ * Suami, istri, atau mantannya yang kartunya sudah lewat, termasuk yang wafat bersamaan [R13-10]: anaknya sudah dicatat di
+ * sana, jadi di kartu ini tinggal dipilih. Mantan dikenali dari anak bersama mereka.
+ */
+function orangTuaBerkartu(l: Lembar): IdOrang[] {
+  const { kasus, milik } = l;
+  const orangTuaLain = anakDari(kasus, milik).map(id => kasus.graf.orang[id]![l.laki ? 'idIbu' : 'idAyah']);
+  return [...new Set([...pasanganDari(kasus, milik), ...orangTuaLain])].filter((id): id is IdOrang => !!id && l.sudahLewat.has(id));
+}
+
+/** Anak yang tercatat di kartu orang tuanya yang lain: siapa saja yang juga anak `milik`. */
+function tanyaAnakBersama(l: Lembar): void {
   const { kasus, milik } = l;
   const slot = l.laki ? 'idAyah' : 'idIbu';
-  const calon = [...new Set(menikahDulu.flatMap(id => anakDari(kasus, id)))].filter(id => !kasus.graf.orang[id]![slot] || kasus.graf.orang[id]![slot] === milik);
+  // `milik` tercatat karena ditanyakan sebagai orang tuanya: menanyakan balik hanya membuka jalan untuk memutusnya.
+  const sudahPasti = (id: IdOrang) => id === kasus.graf.idPewaris || l.jawab[`tempat:${milik}`] === `orangTua:${id}`;
+  const calon = [...new Set(orangTuaBerkartu(l).flatMap(id => anakDari(kasus, id)))].filter(id => !sudahPasti(id)
+    && (!kasus.graf.orang[id]![slot] || kasus.graf.orang[id]![slot] === milik));
   const almarhum = l.M;
   tanyaAnakSiapa(l, milik, calon, {
     id: `anakSiapa:${milik}`, pendek: t('hitung.isian.pendek.anak_bersama'), teks: t('hitung.isian.tanya.anak_siapa', { almarhum }),
