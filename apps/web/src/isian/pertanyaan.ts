@@ -450,23 +450,40 @@ function tanyaDzawilArham(l: Lembar): void {
   const id = `dzawilArham:${milik}`;
   const kerabat = new Set(daftarDzawilArham(kasus.graf, milik));
   const terhitung = new Set(Object.values(hitungIsian(kasus.graf, milik)).flatMap(ids => ids ?? []));
-  // Di sini bertempat: dzawil arham, yang ditambahkan dari sini, dan yang ikut terhitung tetapi tak punya pertanyaan lain.
-  const calon = orangNyata(kasus).filter(satu => kerabat.has(satu) || l.jawab[tandaLewatDzawil(satu)] || (terhitung.has(satu) && belumBertempat(l, satu, id)));
+  const adaJatah = adaJatahDzawilArham(kasus);
+  // Yang ditambahkan dari sini dan tidak diambil pertanyaan lain tetap bertempat di sini.
+  let calon = orangNyata(kasus).filter(satu => kerabat.has(satu) || l.jawab[tandaLewatDzawil(satu)]);
+  // Terhitung engine tetapi tak punya pertanyaan lain: dipisah, supaya "Tidak" dzawil arham tidak menghapusnya.
+  let lain = orangNyata(kasus).filter(satu => terhitung.has(satu) && !calon.includes(satu) && belumBertempat(l, satu, `kerabatLain:${milik}`));
+  if (!adaJatah && !calon.some(satu => kerabat.has(satu))) {
+    lain = [...calon.filter(satu => belumBertempat(l, satu, id)), ...lain];
+    calon = [];
+  }
+  tanyaKerabatDzawil(l, id, calon, kerabat, adaJatah);
+  tanyaKerabatLain(l, lain);
+}
+
+function tanyaKerabatDzawil(l: Lembar, id: string, calon: IdOrang[], kerabat: Set<IdOrang>, adaJatah: boolean): void {
   const isi = calon.filter(satu => belumBertempat(l, satu, id));
   const jawaban = l.jawab[id];
-  const adaJatah = adaJatahDzawilArham(kasus);
   // Yang sudah dijawab atau berisi tidak berkedip saat jawaban lain diubah.
   if (!isi.length && jawaban !== 'tidak' && !(adaJatah && (jawaban === 'ya' || semuaTerjawab(l)))) return;
   const lama = calon.filter(satu => !isi.includes(satu));
   // Hanya dzawil arham yang menjawab "Ya"; yang lain sekadar bertempat, dan tanpa jatah tak ada yang perlu dijawab.
   const terisi = isi.some(satu => kerabat.has(satu)) || (jawaban === 'ya' && lama.some(satu => kerabat.has(satu) && l.jawab[tandaLewatDzawil(satu)]))
     || (isi.length > 0 && !adaJatah);
-  const tanpaTambah = !adaJatah && !calon.some(satu => kerabat.has(satu));
-  const pendek = tanpaTambah ? t('hitung.isian.pendek.kerabat_lain') : t('hitung.kanvas.pendek_dzawil_arham');
-  tanyaOrang(l, { id, kunci: [], sebutan: pendek, semua: calon, pendek, terisi, tanpaTambah, kurangKosong: t('hitung.isian.kurang.dzawil'),
-    ...(tanpaTambah ? { teks: t('hitung.isian.tanya.kerabat_lain', { almarhum: l.M }) }
-      : lama.length ? { teks: t('hitung.isian.tanya.dzawil_lain', { almarhum: l.M }), keterangan: sudahTercatat(kasus, lama) }
-        : { teks: t('hitung.kanvas.tanya_dzawil_arham', { nama: l.M }) }) });
+  const pendek = t('hitung.kanvas.pendek_dzawil_arham');
+  tanyaOrang(l, { id, kunci: [], sebutan: pendek, semua: calon, pendek, terisi, kurangKosong: t('hitung.isian.kurang.dzawil'),
+    ...(lama.length ? { teks: t('hitung.isian.tanya.dzawil_lain', { almarhum: l.M }), keterangan: sudahTercatat(l.kasus, lama) }
+      : { teks: t('hitung.kanvas.tanya_dzawil_arham', { nama: l.M }) }) });
+}
+
+/** Sekadar tempat untuk membuka dan mengubah mereka: tidak ada yang perlu dijawab. */
+function tanyaKerabatLain(l: Lembar, lain: IdOrang[]): void {
+  if (!lain.length) return;
+  const pendek = t('hitung.isian.pendek.kerabat_lain');
+  tanyaOrang(l, { id: `kerabatLain:${l.milik}`, kunci: [], sebutan: pendek, semua: lain, pendek, terisi: true,
+    teks: t('hitung.isian.tanya.kerabat_lain', { almarhum: l.M }) });
 }
 
 // ─── Kehamilan, agama, penyebab wafat ─────────────────────────────────────────

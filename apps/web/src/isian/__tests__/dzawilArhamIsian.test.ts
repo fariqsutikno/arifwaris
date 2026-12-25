@@ -1,6 +1,7 @@
 // Dzawil arham di isian per almarhum: kapan ditanya, angka waris, dan tidak ada kerabat yang hilang diam-diam. [bab 14]
 import { describe, expect, it } from 'vitest';
 import type { IdOrang, KunciAhliWaris } from '@waris/engine';
+import { jalankan } from '@waris/latihan';
 import { tambahAhliWaris } from '../../checklist';
 import { HUBUNGAN, selesaikanJalur, type Jawaban, type KunciHubungan } from '../../hubunganPohon';
 import { dariJson, kasusBaru, keJson, type Kasus } from '../../kasus';
@@ -278,7 +279,7 @@ describe('yang ikut terhitung punya tempat, tanpa disebut dzawil arham', () => {
     const awal = lengkapi(keluarga(...YATIM, [PW, 'ANAK_PR']).kasus);
     const buyut = simpan(awal, 'buyut', { jenisKelamin: 'L', pilihan: ['ayah', 'ayah'] });
     expect(Object.values(bagian(buyut.kasus)).sort()).toEqual(['1/2', '1/2']);
-    const tanya = cari(buyut.kasus, DA)!;
+    const tanya = cari(buyut.kasus, `kerabatLain:${PW}`)!;
     expect(tanya.orang).toEqual([buyut.id]);
     expect(tanya.teks).not.toContain('dzawil arham');
     expect(tanya.pendek).not.toMatch(/dzawil arham/i);
@@ -313,5 +314,36 @@ describe('sebutan lewat almarhum keturunannya', () => {
     const orang = { ...cucu.kasus.graf.orang, SUAMI: { id: 'SUAMI', jenisKelamin: 'L' as const, statusHidup: 'hidup' as const, agama: 'islam' as const },
       [cucu.id]: { ...cucu.kasus.graf.orang[cucu.id]!, idAyah: 'SUAMI' } };
     expect(sebutan({ ...cucu.kasus, graf: { ...cucu.kasus.graf, orang } }, 'SUAMI')).toContain('Budi');
+  });
+});
+
+describe('yang bertempat hanya karena terhitung punya pertanyaannya sendiri', () => {
+  const KL = `kerabatLain:${PW}`;
+  it('buyut mafqud + istri: "Tidak" dzawil arham tidak menghapusnya, kasusnya selesai, 3 saham ditahan [R13-6]', () => {
+    const awal = keluarga(...YATIM, [PW, 'ISTRI']);
+    const buyut = simpan(awal.kasus, 'buyut', { jenisKelamin: 'L', pilihan: ['ayah', 'ayah'] });
+    const hilang: Kasus = { ...buyut.kasus, graf: { ...buyut.kasus.graf,
+      orang: { ...buyut.kasus.graf.orang, [buyut.id]: { ...buyut.kasus.graf.orang[buyut.id]!, statusHidup: 'mafqud' } } } };
+    let kasus = lengkapi(hilang);
+    expect(cari(kasus, KL)!.orang).toEqual([buyut.id]);
+    const da = cari(kasus, DA);
+    if (da) kasus = lengkapi(rapikanOrang(kasus, jawabAda(kasus, da, false)).kasus);
+    expect(kasus.graf.orang[buyut.id]).toBeDefined();
+    expect(belum(kasus)).toEqual([]);
+    const tampil = jalankan(kasus);
+    // [R13-6] bagian kakek buyut yang mafqud ditahan.
+    expect(tampil).toMatchObject({ jenis: 'taqdir', hasil: { status: 'OK', jamiah: 4n, mauquf: 3n, diberikan: { [awal.id[2]!]: 1n } } });
+  });
+
+  it('cucu yang ditambah dari dzawil arham tetap tersimpan saat ayahnya jadi masih hidup', () => {
+    const awal = keluarga(...YATIM, [PW, 'ANAK_LK', 'sebelum']);
+    const anak = awal.id[2]!;
+    const cucu = susun(awal.kasus, [anak, 'ANAK_LK']);
+    const lengkap = lengkapi(cucu.kasus);
+    const tempat = semua(lengkap).find(p => p.orang.includes(anak))!;
+    const rapi = rapikanOrang(lengkap, aturKeadaan(lengkap, tempat, anak, 'hidup'));
+    expect(rapi.lenyap).toEqual([]);
+    expect(cari(rapi.kasus, KL)!.orang).toEqual([cucu.id[0]]);
+    expect(cari(rapi.kasus, KL)!.kurang).toBeNull();
   });
 });

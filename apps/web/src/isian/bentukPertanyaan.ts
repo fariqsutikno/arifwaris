@@ -25,8 +25,6 @@ export interface Pertanyaan {
   /** Pilihan yang belum bisa dipakai, beserta alasannya untuk ditulis di layar. */
   terkunci?: Partial<Record<string, string>>;
   calon?: IdOrang[];
-  /** Isinya bukan dzawil arham dan tak ada jatah untuk mereka: tautan tambahnya tidak ditawarkan. */
-  tanpaTambah?: boolean;
   /** Kalimat apa yang belum dijawab; null = lengkap. */
   kurang: string | null;
   ringkas: string;
@@ -138,7 +136,7 @@ function sebutKeadaan(kasus: Kasus, milik: IdOrang, id: IdOrang): string {
 
 /** Pertanyaan "Ada …?" berisi orang; `semua` = calon isinya, yang sudah bertempat di tempat lain disaring. */
 export function tanyaOrang(l: Lembar, p: Pick<Pertanyaan, 'id' | 'teks' | 'pendek' | 'kunci' | 'sebutan' | 'tidakDapat' | 'tambahan' | 'keterangan'>
-  & { pemilik?: IdOrang; semua: IdOrang[]; kurangKosong?: string; terisi?: boolean; tanpaTambah?: boolean }): Pertanyaan {
+  & { pemilik?: IdOrang; semua: IdOrang[]; kurangKosong?: string; terisi?: boolean }): Pertanyaan {
   const { semua, pemilik = l.milik, kurangKosong, terisi, ...sisa } = p;
   const isi = semua.filter(id => belumBertempat(l, id, p.id));
   const jawaban = l.jawab[p.id];
