@@ -12,7 +12,7 @@ import { orangDenganKunci, orangTetap } from '../../isian/kerabat';
 import { bolehKhuntsa } from '../../keadaanOrang';
 import { daftarKartu, dicentang, kurangOrang, nilaiPilihan, petunjukOrang, SEBUTAN_TETAP, sebutTetap, type Pertanyaan } from '../../isian/pertanyaan';
 import {
-  adakanTetap, alasanHamilPenuh, alasanKerabatPenuh, alasanPenuh, alasanTetapPenuh, aturHilang, aturKeadaan, aturTetap, aturWaktu, centang, hapusOrang,
+  adakanTetap, alasanHamilPenuh, alasanJaninLainPenuh, alasanKerabatPenuh, alasanPenuh, alasanTetapPenuh, aturHilang, aturKeadaan, aturTetap, aturWaktu, centang, hapusOrang,
   aturKhuntsa, tandaiKhuntsa, jawabAda, jawabAnakSiapa, jawabPilihan, lewati, tambahKerabat, tambahOrang,
 } from '../../isian/perubahan';
 import { kapital, pecahSebutan, perluNama, sebutan, sebutPeran, tampilkan } from '../../isian/sebutan';
@@ -127,7 +127,9 @@ function TambahKerabat({ kasus, p, ubahJawaban, bukaTanya }: Dasar) {
 function Centang({ kasus, p, tandai, ubahJawaban }: Dasar) {
   const jawaban = kasus.jawaban?.[p.id];
   const terpilih = dicentang(kasus, p);
-  const judul = p.id.startsWith('agama:') ? t('hitung.isian.centang.bukan_islam') : t('hitung.isian.centang.siapa');
+  const hamilLain = p.id.startsWith('hamilLain:');
+  const judul = p.id.startsWith('agama:') ? t('hitung.isian.centang.bukan_islam') : hamilLain ? t('hitung.isian.centang.ayah_janin') : t('hitung.isian.centang.siapa');
+  const penuh = hamilLain ? alasanJaninLainPenuh(kasus) : null;
   return (
     <>
       <Pilihan label={p.teks} salah={tandai && p.kurang !== null && !jawaban} terpilih={jawaban} pilihan={p.pilihan!} saatPilih={nilai => ubahJawaban(jawabPilihan(kasus, p, nilai))} />
@@ -139,6 +141,7 @@ function Centang({ kasus, p, tandai, ubahJawaban }: Dasar) {
           </label></li>)}
         </ul>
       )}
+      {penuh && jawaban === 'ada' && <p className="kecil salah" role="status">{penuh}</p>}
     </>
   );
 }

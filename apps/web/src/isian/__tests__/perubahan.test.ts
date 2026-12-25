@@ -376,7 +376,9 @@ function periksaTertinggal(kasus: Kasus, di: string): void {
   for (const o of janin(kasus)) {
     expect(kasus.graf.orang[o.idIbu ?? '']?.statusHidup, `${di}: ibu janin`).toBe('hidup');
     if (daftar.every(p => p.kurang === null)) {
-      expect(daftar.some(p => p.id.startsWith('hamil:') && p.id.endsWith(`:${o.idIbu}`) && kasus.jawaban?.[p.id] === 'ya'), `${di}: hamil`).toBe(true);
+      // Lewat ibunya (`hamil:`), atau lewat ayahnya bila ibunya tidak tercatat (`hamilLain:`).
+      expect(daftar.some(p => (p.id.startsWith('hamil:') && p.id.endsWith(`:${o.idIbu}`) && kasus.jawaban?.[p.id] === 'ya')
+        || (p.id.startsWith('hamilLain:') && kasus.jawaban?.[p.id] === 'ada' && !!p.calon?.includes(o.idAyah!))), `${di}: hamil`).toBe(true);
     }
   }
   for (const [kunci, nilai] of Object.entries(kasus.jawaban ?? {})) {

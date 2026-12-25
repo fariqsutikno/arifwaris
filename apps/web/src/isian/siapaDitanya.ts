@@ -6,12 +6,14 @@ import type { Kasus } from '../kasus';
 import { tambahAhliWaris } from '../checklist';
 import { sekali } from '../keadaanDasar';
 import { bagianPerOrang, menerima, posisiPerluDitanya } from '../ujiHipotetis';
-import { sudahWafatSaat, tanpaJanin } from './kerabat';
+import { janinBerperan } from '../keadaanOrang';
+import { janinLainDari, sudahWafatSaat, tanpaJanin } from './kerabat';
 
 /** Orang belum pasti dicoba dalam semua kombinasinya sampai batas ini (tiga yang hilang atau dua janin); lebih dari itu semuanya disamakan. */
 const MAKS_DUNIA_DIUJI = 9;
 const MAKS_INGATAN = 5000;
 const ID_JANIN_UJI = 'UJI_JANIN';
+const ID_IBU_UJI = 'UJI_IBU_JANIN';
 
 /** Kasus sebagaimana saat `mayit` wafat: hanya hartanya yang diuji, dan yang wafat sebelum atau bersamaan dengannya sudah tiada [R13-10]. */
 export const saatWafat = (kasus: Kasus, mayit: IdOrang): Kasus => keadaanSaatWafat(kasus, mayit);
@@ -43,8 +45,12 @@ const bagianSekarang = sekali((kasus: Kasus) => bagianPerOrang(kasus));
 
 function dikurangiDi(kasus: Kasus, milik: IdOrang, kunci: KunciAhliWaris): IdOrang[] {
   const tambah = (graf: Kasus['graf']) => tambahAhliWaris(graf, milik, kunci, { tebakOrangTua: false });
+  return berkurangDi(kasus, { ...kasus, graf: tambah(tambah(kasus.graf)) });
+}
+
+function berkurangDi(kasus: Kasus, bertambah: Kasus): IdOrang[] {
   const sebelum = bagianSekarang(kasus);
-  const sesudah = sebelum && bagianPerOrang({ ...kasus, graf: tambah(tambah(kasus.graf)) });
+  const sesudah = sebelum && bagianPerOrang(bertambah);
   if (!sebelum || !sesudah) return [];
   return [...sebelum].filter(([id, [atas, bawah]]) => {
     const [atasBaru, bawahBaru] = sesudah.get(id) ?? [0n, 1n];
@@ -52,13 +58,41 @@ function dikurangiDi(kasus: Kasus, milik: IdOrang, kunci: KunciAhliWaris): IdOra
   }).map(([id]) => id);
 }
 
-/** [R13-1] Janin `idIbu` (laki-laki atau perempuan) akan mewarisi `milik`. Janin yang sudah tercatat tidak ikut menilai kehamilannya sendiri. */
+/**
+ * [R13-1] Janin `idIbu` akan mewarisi `milik`, atau mengurangi bagian orang lain walau ia sendiri terhijab [R06-6]; untuk yang
+ * kedua dicoba kembar, karena jumlahnya tidak dibatasi [R13-3]. Janin yang sudah tercatat tidak ikut menilai kehamilannya sendiri.
+ */
 export const perluJanin = (kasus: Kasus, milik: IdOrang, idIbu: IdOrang, idAyah?: IdOrang): boolean =>
   ingat(saatWafat(tanpaJanin(kasus, idIbu), milik), `janin|${idIbu}|${idAyah ?? ''}`, keadaan => dunia(keadaan).some(satu =>
-    (['L', 'P'] as const).some(jenisKelamin => menerima(denganJanin(satu, jenisKelamin, idIbu, idAyah), ID_JANIN_UJI, milik))));
+    (['L', 'P'] as const).some(kelamin => menerima(denganJanin(satu, [kelamin], idIbu, idAyah), ID_JANIN_UJI, milik)
+      || berkurangDi(satu, denganJanin(satu, [kelamin, kelamin], idIbu, idAyah)).length > 0)));
 
-const denganJanin = (kasus: Kasus, jenisKelamin: 'L' | 'P', idIbu: IdOrang, idAyah?: IdOrang): Kasus => ({ ...kasus, graf: { ...kasus.graf,
-  orang: { ...kasus.graf.orang, [ID_JANIN_UJI]: { id: ID_JANIN_UJI, jenisKelamin, statusHidup: 'hidup', agama: 'islam', idIbu, ...(idAyah ? { idAyah } : {}) } } } });
+/** [R13-1] 13a.1: laki-laki yang anaknya dari perempuan lain, bila masih dalam kandungan, akan mewarisi `milik` atau mengurangi bagian orang lain. */
+export const perluJaninLain = (kasus: Kasus, milik: IdOrang, idAyah: IdOrang): boolean =>
+  janinBerperan(saatWafat(tanpaJanin(kasus), milik), milik, { idAyah }) && perluJanin(tanpaJaninLain(kasus, idAyah), milik, ID_IBU_UJI, idAyah);
+
+const tanpaJaninLain = (kasus: Kasus, idAyah: IdOrang): Kasus => {
+  const janin = janinLainDari(kasus, idAyah);
+  return janin ? tanpaJanin(kasus, janin.idIbu) : kasus;
+};
+
+/** Harta `milik` terbagi sama, siapa pun dari `calonAyah` (atau orang lain) ayah janin itu. */
+export const samaSiapaPunAyahnya = (kasus: Kasus, milik: IdOrang, idIbu: IdOrang, calonAyah: IdOrang[]): boolean =>
+  new Set([undefined, ...calonAyah].map(idAyah => akibatJanin(kasus, milik, idIbu, idAyah))).size === 1;
+
+/** Bagian semua orang bila lahir satu atau kembar [R13-20][R13-21], sebagai teks untuk dibandingkan. */
+const akibatJanin = (kasus: Kasus, milik: IdOrang, idIbu: IdOrang, idAyah?: IdOrang): string =>
+  ingat(saatWafat(tanpaJanin(kasus, idIbu), milik), `akibatJanin|${idIbu}|${idAyah ?? ''}`, keadaan => dunia(keadaan).flatMap(satu =>
+    ([['L'], ['L', 'L'], ['P'], ['P', 'P']] as const).map(kelamin => {
+      const bagian = bagianPerOrang(denganJanin(satu, kelamin, idIbu, idAyah));
+      return bagian ? [...bagian].map(([id, [atas, bawah]]) => `${id}=${atas}/${bawah}`).sort().join() : `? ${idAyah}`;
+    })).join('|'));
+
+function denganJanin(kasus: Kasus, kelamin: ReadonlyArray<'L' | 'P'>, idIbu: IdOrang, idAyah?: IdOrang): Kasus {
+  const janin = kelamin.map((jenisKelamin, i): Orang => ({ id: i ? `${ID_JANIN_UJI}_${i}` : ID_JANIN_UJI, jenisKelamin, statusHidup: 'hidup', agama: 'islam', idIbu, ...(idAyah ? { idAyah } : {}) }));
+  const ibuUji: Record<IdOrang, Orang> = kasus.graf.orang[idIbu] ? {} : { [idIbu]: { id: idIbu, jenisKelamin: 'P', statusHidup: 'hidup', agama: 'islam', penghubung: true } };
+  return { ...kasus, graf: { ...kasus.graf, orang: { ...kasus.graf.orang, ...ibuUji, ...Object.fromEntries(janin.map(satu => [satu.id, satu])) } } };
+}
 
 /** "Belum tahu" tidak berarti "tanya semuanya": yang belum tahu atau hilang dicoba sebagai hidup dan wafat [R13-6], janin menurut taqdirnya [R13-3]. */
 const dunia = sekali((kasus: Kasus): Kasus[] => {

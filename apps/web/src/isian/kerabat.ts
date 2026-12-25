@@ -71,6 +71,11 @@ export function mungkinOrangTuanya({ graf: { orang }, jawaban }: Kasus, anak: Id
 export const tanpaJanin = (kasus: Kasus, idIbu?: IdOrang): Kasus => ({ ...kasus, graf: { ...kasus.graf,
   orang: Object.fromEntries(Object.entries(kasus.graf.orang).filter(([, o]) => o.statusHidup !== 'dalamKandungan' || (idIbu !== undefined && o.idIbu !== idIbu))) } });
 
+/** Di `jawaban`: janin dari perempuan yang tidak tercatat. Ibunya penghubung, sama seperti istri yang dihapus, jadi perlu tanda sendiri. */
+export const tandaJaninLain = (idJanin: IdOrang): string => `janinLain:${idJanin}`;
+export const janinLainDari = ({ graf: { orang }, jawaban }: Kasus, idAyah: IdOrang) =>
+  Object.values(orang).find(satu => satu.statusHidup === 'dalamKandungan' && satu.idAyah === idAyah && jawaban?.[tandaJaninLain(satu.id)] === 'ya');
+
 /** Ikut terhapus: keturunannya (bukan anak dari pasangan yang dihapus) dan orang yang dicatat di kartunya sendiri. Janin ikut, tapi tidak disebut. */
 export function cabangLengkap(kasus: Kasus, idTanya: string, awal: IdOrang): IdOrang[] {
   const ikut = new Set([awal]);

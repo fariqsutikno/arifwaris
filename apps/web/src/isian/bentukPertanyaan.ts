@@ -5,7 +5,7 @@ import type { IdOrang, KunciAhliWaris } from '@waris/engine';
 import type { Kasus } from '../kasus';
 import { keadaanTerpilih } from '../keadaanBaris';
 import { t } from '../terjemah';
-import { orangTetap } from './kerabat';
+import { janinLainDari, orangTetap } from './kerabat';
 import { daftarAlmarhum } from '../keadaanDasar';
 import { gabung, kapital, KEADAAN_RINGKAS, sebutan, tampilkan, type Tampilan } from './sebutan';
 import { perluDitanya } from './siapaDitanya';
@@ -47,6 +47,8 @@ export interface Susunan {
   ditanyaAgama: Set<IdOrang>;
   /** Pasangan orang tua yang sudah ditanyakan saudaranya; dua almarhum bersaudara cukup ditanya sekali. */
   ditanyaAnakSiapa: Set<string>;
+  /** Laki-laki yang janinnya dari perempuan lain sudah disebut di kartu sebelumnya. */
+  janinLainDisebut: Set<IdOrang>;
   /** Orang yang semua anaknya sudah ditanyakan, lewat pertanyaan anak atau pertanyaan saudara anaknya. */
   anakDiketahui: Set<IdOrang | undefined>;
 }
@@ -214,9 +216,10 @@ export function nilaiPilihan(kasus: Kasus, p: Pick<Pertanyaan, 'id'>): string | 
   return jawaban === dulu || alasanTahun(kasus, kemudian, dulu) ? dulu : undefined;
 }
 
-/** Orang yang tercentang pada `agama:` dan `sebab:`; faktanya sendiri yang disimpan, bukan daftarnya. */
+/** Orang yang tercentang pada `agama:`, `sebab:`, dan `hamilLain:`; faktanya sendiri yang disimpan, bukan daftarnya. */
 export function dicentang(kasus: Kasus, p: Pick<Pertanyaan, 'id' | 'milik' | 'calon'>): IdOrang[] {
   const kena = p.id.startsWith('agama:') ? (id: IdOrang) => kasus.graf.orang[id]!.agama !== 'islam'
+    : p.id.startsWith('hamilLain:') ? (id: IdOrang) => !!janinLainDari(kasus, id)
     : (id: IdOrang) => !!kasus.penyebabWafat?.[p.milik]?.includes(id);
   return (p.calon ?? []).filter(kena);
 }

@@ -141,20 +141,27 @@ export function nikahkan(kasus: Kasus, idMayit: IdOrang, idPasangan: IdOrang): K
   return rapikanKeadaan({ ...kasus, graf: { ...kasus.graf, pernikahan: [...kasus.graf.pernikahan, { idSuami, idIstri, status: 'utuh' }] } });
 }
 
-/** [R13-1] 13a.1: perempuan yang janinnya — dari suaminya di data, atau dari suami lain — punya peran ahli waris bagi `idMayit`. */
-export function calonIbuJanin(kasus: Kasus, idMayit: IdOrang): Array<{ idIbu: IdOrang; idAyahSah?: IdOrang }> {
+/**
+ * [R13-1] 13a.1: perempuan yang janinnya — dari suaminya di data, atau dari suami lain — punya peran ahli waris bagi `idMayit`.
+ * `calonAyah` = ayah anak-anaknya, bila pernikahannya tidak tercatat; janinnya bisa dari salah seorang dari mereka.
+ */
+export function calonIbuJanin(kasus: Kasus, idMayit: IdOrang): Array<{ idIbu: IdOrang; idAyahSah?: IdOrang; calonAyah: IdOrang[] }> {
   const { graf } = kasus;
   const perempuan = Object.values(graf.orang).filter(o => o.jenisKelamin === 'P' && !o.khuntsa && !o.penghubung && o.statusHidup === 'hidup' && o.id !== idMayit);
-  const mewarisi = (idIbu: IdOrang, idAyah?: IdOrang) => {
-    const uji = tambahOrangBaru(graf, { jenisKelamin: 'L', idIbu, ...(idAyah ? { idAyah } : {}) });
-    const kunci = turunkanPeran({ ...uji.graf, idPewaris: idMayit }, KONFIGURASI_BAWAAN).daftarPeran[uji.idOrang]?.kunci;
-    return !!kunci && kunci !== 'BUKAN_AHLI_WARIS' && kunci !== 'DZAWIL_ARHAM';
-  };
+  const mewarisi = (idIbu: IdOrang, idAyah?: IdOrang) => janinBerperan(kasus, idMayit, { idIbu, ...(idAyah ? { idAyah } : {}) });
   return perempuan.flatMap(ibu => {
     const suami = graf.pernikahan.find(n => n.idIstri === ibu.id && n.status !== 'talakBain')?.idSuami;
-    if (suami && mewarisi(ibu.id, suami)) return [{ idIbu: ibu.id, idAyahSah: suami }];
-    return mewarisi(ibu.id) ? [{ idIbu: ibu.id }] : [];
+    if (suami && mewarisi(ibu.id, suami)) return [{ idIbu: ibu.id, idAyahSah: suami, calonAyah: [] }];
+    const calonAyah = [...new Set(Object.values(graf.orang).flatMap(o => (o.idIbu === ibu.id && o.idAyah && !graf.orang[o.idAyah]!.penghubung ? [o.idAyah] : [])))];
+    return mewarisi(ibu.id) || calonAyah.some(ayah => mewarisi(ibu.id, ayah)) ? [{ idIbu: ibu.id, calonAyah }] : [];
   });
+}
+
+/** [R13-1] Janin dengan orang tua itu termasuk ahli waris `idMayit` (di luar dzawil arham), terhijab atau tidak. */
+export function janinBerperan({ graf }: Kasus, idMayit: IdOrang, orangTua: { idIbu?: IdOrang; idAyah?: IdOrang }): boolean {
+  const uji = tambahOrangBaru(graf, { jenisKelamin: 'L', ...orangTua });
+  const kunci = turunkanPeran({ ...uji.graf, idPewaris: idMayit }, KONFIGURASI_BAWAAN).daftarPeran[uji.idOrang]?.kunci;
+  return !!kunci && kunci !== 'BUKAN_AHLI_WARIS' && kunci !== 'DZAWIL_ARHAM';
 }
 
 /** Satu node mewakili seluruh janin (types.ts); jenis kelamin hanya pengisi, taqdir menentukan. [R13-3] */

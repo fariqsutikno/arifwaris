@@ -40847,6 +40847,48 @@
    "id": "Belum dijawab. Kalau orangnya tidak ada di daftar, pilih \"Orang lain\".",
    "ar": null,
    "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.isian.sebut.janin_dari",
+   "halaman": "hitung",
+   "id": "janin yang dikandung {orang}",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.isian.pendek.hamil_lain",
+   "halaman": "hitung",
+   "id": "Perempuan lain yang hamil",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.isian.tanya.hamil_lain",
+   "halaman": "hitung",
+   "id": "Waktu {almarhum} wafat, adakah perempuan lain yang sedang hamil dari kerabat laki-lakinya?",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.isian.ket.hamil_lain",
+   "halaman": "hitung",
+   "id": "Misalnya istri lain ayah, atau istri dari anak, saudara, atau paman, walaupun suaminya sudah wafat. Bayinya bisa ikut menentukan pembagian.",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.isian.centang.ayah_janin",
+   "halaman": "hitung",
+   "id": "Siapa ayah bayinya?",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.isian.sebut.perempuan_hamil",
+   "halaman": "hitung",
+   "id": "perempuan yang hamil dari {orang}",
+   "ar": null,
+   "versiTerbit": 873
   }
  ]
 }

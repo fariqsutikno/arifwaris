@@ -54,9 +54,11 @@ const ahmad = (): Kasus => {
   const kasus = kasusBaru('L');
   return { ...kasus, pintu: 'baru', tirkah: { ...kasus.tirkah, kotor: 1_000_000n }, graf: ubahNama(kasus.graf, 'PEWARIS', 'Ahmad') };
 };
+/** Janin ibu terhalang ayah, tetapi mengurangi bagian ibu [R06-6]; begitu juga anak ayah dari istri lain. */
+const kehamilanIbu: Langkah = kasus => jawabDulu('hamilLain:', 'tidak')(jawabDulu(`hamil:PEWARIS:${kasus.graf.orang.PEWARIS!.idIbu}`, 'tidak')(kasus));
 const ayahWafatBelakangan = () => jalankan(ahmad(), [
   orangBaru('pasangan:', 'ISTRI', 'Siti'), jawabDulu('anak:', 'tidak'), orangTuaDiisi('AYAH', 'wafat', 'Hasan', 'sesudah'), orangTuaDiisi('IBU', 'hidup', 'Aminah'),
-  jawabDulu('saudara:', 'tidak'), jawabDulu('hamil:', 'tidak'), jawabDulu('agama:PEWARIS', 'ya'), jawabDulu('sebab:PEWARIS', 'tidak')]);
+  jawabDulu('saudara:', 'tidak'), jawabDulu('hamil:', 'tidak'), kehamilanIbu, jawabDulu('agama:PEWARIS', 'ya'), jawabDulu('sebab:PEWARIS', 'tidak')]);
 const tanpaKerabat = () => jalankan(ahmad(), [
   jawabDulu('pasangan:', 'tidak'), jawabDulu('anak:', 'tidak'), k => lengkapi(k)]);
 const denganAliBercucu = () => {
