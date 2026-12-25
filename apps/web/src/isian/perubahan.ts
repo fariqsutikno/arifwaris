@@ -14,7 +14,7 @@ import { t } from '../terjemah';
 import { orangDenganKunci, orangNyata, orangTetap, pasanganBerlaku, pasanganDari, tanpaJanin, tanpaOrang } from './kerabat';
 import { daftarKartu, type Pertanyaan } from './pertanyaan';
 import { perluJanin, saatWafat } from './siapaDitanya';
-import { gabungKejadian, pisahkanKejadian, waktuTerpilih, type Waktu } from './waktuWafat';
+import { gabungKejadian, kelompokBersama, pisahkanKejadian, waktuTerpilih, type Waktu } from './waktuWafat';
 
 type KeadaanDipilih = Extract<PilihanKeadaan, 'hidup' | 'wafat' | 'belumTahu'>;
 
@@ -144,12 +144,13 @@ export function aturHilang(kasus: Kasus, id: IdOrang, hilang: boolean): Kasus {
 
 export function jawabPilihan(kasus: Kasus, p: Pertanyaan, nilai: string): Kasus {
   const [jenis, milik = '', lain = ''] = p.id.split(':');
+  if (p.terkunci?.[nilai]) return kasus;
   // Ditolak batas: "ya" tidak dicatat, supaya tidak terbaca hamil tanpa janin.
   if (jenis === 'hamil' && nilai === 'ya' && alasanHamilPenuh(kasus, p)) return kasus;
+  if (jenis === 'urutan') return jawabUrutan(kasus, milik, lain, nilai);
   const terapkan: Record<string, () => Kasus> = {
     nikah: () => jawabNikah(kasus, milik, lain, nilai === 'ya'),
     hamil: () => (nilai === kasus.jawaban?.[p.id] ? kasus : jawabHamil(kasus, milik, lain, nilai === 'ya')),
-    urutan: () => jawabUrutan(kasus, milik, lain, nilai),
     ibu: () => jawabOrangTua(kasus, milik, 'idIbu', p.id, nilai),
     ayah: () => jawabOrangTua(kasus, milik, 'idAyah', p.id, nilai),
     agama: () => (nilai === 'ya' ? (p.calon ?? []).reduce((hasil, id) => aturAgama(hasil, id, false), kasus) : kasus),
@@ -198,8 +199,23 @@ function jawabHamil(kasus: Kasus, milik: IdOrang, idIbu: IdOrang, hamil: boolean
 function jawabUrutan(kasus: Kasus, a: IdOrang, b: IdOrang, nilai: string): Kasus {
   const urutan = daftarAlmarhum(kasus);
   const [dulu, kemudian] = [a, b].sort((x, y) => urutan.indexOf(x) - urutan.indexOf(y)) as [IdOrang, IdOrang];
-  if (nilai === 'serentak' || nilai === 'tidakDiketahui') return gabungKejadian(kasus, dulu, kemudian, nilai);
-  return pisahkanKejadian(kasus, nilai, nilai === a ? b : a);
+  const idTanya = `urutan:${a}:${b}`;
+  if (nilai === 'serentak' || nilai === 'tidakDiketahui') return catat(gabungKejadian(kasus, dulu, kemudian, nilai), { [idTanya]: nilai });
+  const belakangan = nilai === a ? b : a;
+  return catat(catatBersebelahan(pisahkanKejadian(kasus, nilai, belakangan), nilai, belakangan), { [idTanya]: nilai });
+}
+
+/**
+ * Bertukar tempat mengubah siapa yang bersebelahan di daftar almarhum, jadi pertanyaannya pindah ke pasangan lain. Urutan
+ * pasangan baru itu sudah terjawab oleh pilihan ini; tanpa dicatat, ia ditanyakan lagi seolah tombolnya tidak bekerja.
+ */
+function catatBersebelahan(kasus: Kasus, pertama: IdOrang, kedua: IdOrang): Kasus {
+  const urutan = daftarAlmarhum(kasus);
+  const sekelompok = (satu: IdOrang, lain: IdOrang) => satu === lain || !!kelompokBersama(kasus, satu, lain);
+  const batas = urutan.findIndex((satu, i) => i > 0 && sekelompok(urutan[i - 1]!, pertama) && sekelompok(satu, kedua));
+  if (batas < 0) return kasus;
+  const [sebelum, sesudah] = [urutan[batas - 1]!, urutan[batas]!];
+  return catat(kasus, { [`urutan:${[sebelum, sesudah].sort().join(':')}`]: sebelum });
 }
 
 function jawabOrangTua(kasus: Kasus, anak: IdOrang, slot: 'idAyah' | 'idIbu', idTanya: string, nilai: string): Kasus {

@@ -22,6 +22,8 @@ export interface Pertanyaan {
   /** Sebutan untuk "Tekan + untuk menambah {sebutan}". */
   sebutan?: string;
   pilihan?: Array<[nilai: string, label: string]>;
+  /** Pilihan yang belum bisa dipakai, beserta alasannya untuk ditulis di layar. */
+  terkunci?: Partial<Record<string, string>>;
   calon?: IdOrang[];
   /** Kalimat apa yang belum dijawab; null = lengkap. */
   kurang: string | null;
@@ -202,7 +204,7 @@ export function dicentang(kasus: Kasus, p: Pick<Pertanyaan, 'id' | 'milik' | 'ca
   return (p.calon ?? []).filter(kena);
 }
 
-export function tanyaPilih(l: Lembar, p: Pick<Pertanyaan, 'id' | 'teks' | 'pendek' | 'pilihan'>
+export function tanyaPilih(l: Lembar, p: Pick<Pertanyaan, 'id' | 'teks' | 'pendek' | 'pilihan' | 'terkunci'>
   & { bentuk?: Bentuk; kurang?: string; singkat?: Record<string, string> }): void {
   const { singkat, kurang, ...sisa } = p;
   const nilai = nilaiPilihan(l.kasus, p);

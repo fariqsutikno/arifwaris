@@ -123,7 +123,15 @@ function sebutanLewatKerabat(kasus: Kasus, id: IdOrang): string | undefined {
   const punyaSebutanSendiri = (satu: IdOrang) =>
     !!graf.orang[satu]!.nama || [graf.idPewaris, ...sebelumnya].some(mayit => mayit === satu || !tanpaHubungan(labelOrangChecklist(graf, mayit, satu)));
   const orangTua = [idAyah, idIbu].find(satu => satu && !graf.orang[satu]!.penghubung && (giliran < 0 || punyaSebutanSendiri(satu)));
-  if (!orangTua) return undefined;
+  if (!orangTua) {
+    // Urutan wafat bisa menaruhnya sebelum satu-satunya orang yang menghubungkannya (ibu atau saudara seibu istri yang wafat
+    // lebih dulu daripada istri itu), jadi terakhir dicoba lewat almarhum sesudahnya dan lewat anaknya.
+    for (const mayit of [...urutan.slice(giliran + 1), ...anakDari(kasus, id)].filter(punyaSebutanSendiri)) {
+      const label = labelOrangChecklist(graf, mayit, id);
+      if (!tanpaHubungan(label)) return sebutanDari(label, sebutanUnik(kasus, mayit));
+    }
+    return undefined;
+  }
   const sejenis = anakDari(kasus, orangTua).filter(satu => graf.orang[satu]!.jenisKelamin === jenisKelamin && !graf.orang[satu]!.nama);
   const anak = jenisKelamin === 'L' ? t('hitung.anak_laki_laki') : t('hitung.anak_perempuan');
   return sebutanDari(sejenis.length > 1 ? sebutanKe(anak, sejenis.indexOf(id) + 1) : anak, sebutanUnik(kasus, orangTua));

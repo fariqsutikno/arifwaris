@@ -14,7 +14,7 @@ import {
 import { anakDari, orangDenganKunci, orangTetap, pasanganBerlaku, pasanganDari, singkirkan, sudahWafatSaat, tanpaJanin } from './kerabat';
 import { gabung, kapital, sebutan } from './sebutan';
 import { dikurangiOleh, perluDitanya, perluJanin, saatWafat } from './siapaDitanya';
-import { keadaanDi, kelompokBersama, labelBersama } from './waktuWafat';
+import { alasanWaktu, keadaanDi, kelompokBersama, labelBersama } from './waktuWafat';
 
 export { dicentang, kurangOrang, nilaiPilihan, petunjukOrang, sebutTetap, SEBUTAN_TETAP } from './bentukPertanyaan';
 export type { Bentuk, Kartu, KurangOrang, Pertanyaan } from './bentukPertanyaan';
@@ -64,8 +64,13 @@ function tanyaUrutan(l: Lembar): void {
   const pasangan = [sebelumnya, l.milik].sort();
   const [a, b] = pasangan.map(id => kapital(sebutan(l.kasus, id))) as [string, string];
   const id = `urutan:${pasangan.join(':')}`;
+  // Satu kelompok dibagi dengan satu keadaan [R13-10], sama seperti pilihan waktu di baris orang.
+  const terkunci = Object.fromEntries((['serentak', 'tidakDiketahui'] as const).flatMap(waktu => {
+    const alasan = alasanWaktu(l.kasus, l.milik, sebelumnya, waktu);
+    return alasan ? [[waktu, alasan]] : [];
+  }));
   tanyaPilih(l, {
-    id, bentuk: 'pilih', pendek: t('hitung.kanvas.judul_urutan'), teks: t('hitung.isian.tanya.urutan', { a: sebutan(l.kasus, sebelumnya), b: l.M }),
+    id, terkunci, bentuk: 'pilih', pendek: t('hitung.kanvas.judul_urutan'), teks: t('hitung.isian.tanya.urutan', { a: sebutan(l.kasus, sebelumnya), b: l.M }),
     pilihan: [...pasangan.map((satu, i) => [satu, [a, b][i]!] as [string, string]),
       ['serentak', labelBersama('serentak')], ['tidakDiketahui', labelBersama('tidakDiketahui')]],
     singkat: {

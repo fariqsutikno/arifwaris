@@ -38,6 +38,20 @@ describe('sebutan orang', () => {
     expect(pecahSebutan(sebutan(kasus, cucu.id))).toEqual(['Anak laki-laki', 'dari Anak perempuan']);
   });
 
+  it('ibu suami yang diurutkan wafat sebelum suaminya: disebut lewat anaknya, bukan "Kerabat"', () => {
+    const suami = tambah(kasusBaru('P'), 'PEWARIS', 'SUAMI');
+    const ibu = tambah(suami.kasus, suami.id, 'IBU');
+    const kasus = { ...ibu.kasus, urutanWafat: [ibu.id, suami.id] };
+    expect(sebutan(kasus, ibu.id)).toBe('Ibu dari Suami');
+  });
+
+  it('saudara istri yang diurutkan wafat sebelum istri itu: disebut lewat istri', () => {
+    const istri = tambah(kasusBaru('L'), 'PEWARIS', 'ISTRI');
+    const saudara = tambah(istri.kasus, istri.id, 'SAUDARA_SEIBU');
+    const kasus = { ...saudara.kasus, urutanWafat: [saudara.id, istri.id] };
+    expect(sebutan(kasus, saudara.id)).toBe('Saudara laki-laki seibu dari Istri');
+  });
+
   it('anak dari ayah beristri dua menyebut ibunya', () => {
     const { kasus, istri2 } = duaIstri();
     const anak = tambah(kasus, 'PEWARIS', 'ANAK_LK', { idIbu: istri2 });
