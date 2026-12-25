@@ -154,10 +154,22 @@ const SEMUA = ['pasangan', 'anak', 'orangTua', 'kakekNenek', 'saudara', 'jauh', 
 const anakWafatSesudah = (kelompok: string[]): Kasus => {
   const anak = tambahOrang(isian({ pasangan: true }), 'anak', 'ANAK_LK', 'hidup');
   const kasus = lama(anak.kasus, kelompok);
-  return { ...kasus, urutanWafat: [anak.id], graf: { ...kasus.graf, orang: { ...kasus.graf.orang, [anak.id]: { ...kasus.graf.orang[anak.id]!, statusHidup: 'wafat' } } } };
+  return { ...kasus, urutanWafat: [anak.id] };
+};
+
+/** Almarhumah dengan ayah, ibu, suami, dan anak laki-laki; suaminya wafat sesudahnya. */
+const suamiWafatSesudah = (kartuSuami?: string[]): Kasus => {
+  const awal = isian({ kelamin: 'P', pasangan: true, anak: ['ANAK_LK'] });
+  const suami = awal.graf.pernikahan.find(n => n.idIstri === awal.graf.idPewaris)!.idSuami;
+  const kasus = lama(awal);
+  const [idAnak, anak] = Object.entries(kasus.graf.orang).find(([, o]) => o.idIbu === awal.graf.idPewaris)!;
+  const graf = { ...kasus.graf, orang: { ...kasus.graf.orang, [idAnak]: { ...anak, idAyah: suami } } };
+  return { ...kasus, graf, urutanWafat: [suami], kelompokDijawab: { PEWARIS: ['pasangan', 'anak', 'orangTua', 'halLain'], ...(kartuSuami && { [suami]: kartuSuami }) } } as unknown as Kasus;
 };
 
 test.each<[string, () => Kasus, boolean]>([
+  ['lama: suami wafat sesudahnya, sudah lengkap', () => suamiWafatSesudah(['anakBersama', 'orangTua', 'halLain']), true],
+  ['lama, setengah jadi: suami wafat sesudahnya, keluarganya belum ditanya', () => suamiWafatSesudah(), false],
   ['lama: ayah dan ibu saja', () => lama(isian({})), true],
   ['lama: istri saja', () => lama(jawabSisanya(isian({ pasangan: true, ayah: 'wafat', ibu: 'wafat' })), SEMUA), true],
   ['lama: cucu dari anak perempuan, dzawil arham belum ditanya', () => {

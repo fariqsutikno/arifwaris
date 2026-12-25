@@ -54,15 +54,16 @@ export function migrasiJawaban(kasus: Kasus, lama: IsianLama, urutanSudahPasti: 
 function adaKelompokWajibTerlewat(kasus: Kasus, lama: IsianLama): boolean {
   const { idPewaris, orang, pernikahan } = kasus.graf;
   const pasanganDari = (id: IdOrang) => pernikahan.flatMap(n => (n.idSuami === id ? [n.idIstri] : n.idIstri === id ? [n.idSuami] : []));
+  const almarhum = [idPewaris, ...orangDalamKejadian(kasus.urutanWafat)];
   const wajib = (milik: IdOrang): Kelompok[] => {
     if (milik === idPewaris) return ['pasangan', 'anak', 'orangTua', 'halLain'];
-    if (pasanganDari(idPewaris).includes(milik) && orang[milik]?.jenisKelamin === 'P') return ['anakBersama', 'orangTua', 'halLain'];
+    if (pasanganDari(idPewaris).includes(milik)) return ['anakBersama', 'orangTua', 'halLain'];
     // Ibu yang ayah si mayit (masih hidup) satu-satunya suaminya tidak ditanya pasangan lagi.
     const ayah = orang[idPewaris]?.idAyah;
-    const suamiDiketahui = orang[idPewaris]?.idIbu === milik && !!ayah && orang[ayah]?.statusHidup === 'hidup' && pasanganDari(milik).join() === ayah;
+    const suamiDiketahui = orang[idPewaris]?.idIbu === milik && !!ayah && orang[ayah]?.statusHidup === 'hidup' && !almarhum.includes(ayah) && pasanganDari(milik).join() === ayah;
     return suamiDiketahui ? ['anak', 'halLain'] : ['pasangan', 'anak', 'halLain'];
   };
-  return [idPewaris, ...orangDalamKejadian(kasus.urutanWafat)].some(milik => wajib(milik).some(k => !lama.kelompokDijawab?.[milik]?.includes(k)));
+  return almarhum.some(milik => wajib(milik).some(k => !lama.kelompokDijawab?.[milik]?.includes(k)));
 }
 
 /** Kelompok yang sudah dijawab ("Tidak" juga jawaban). Orang tua, kakek, dan nenek terbaca dari graf. */
