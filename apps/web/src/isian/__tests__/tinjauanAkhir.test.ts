@@ -483,3 +483,50 @@ describe('X2: perempuan hamil yang belum tercatat (istri lain ayah, janda anak) 
     expect(idTanya(lengkapi(k))).not.toContain(`hamilLain:${PW}`);
   });
 });
+
+describe('kehamilan yang ditanyakan di dua kartu: ayah wafat lebih dulu, ibu hidup, saudari kandung wafat sesudah almarhum', () => {
+  const adaJanin = (kasus: Kasus) => Object.values(kasus.graf.orang).some(o => o.statusHidup === 'dalamKandungan');
+  function duaKartu() {
+    let k = berharta(720n);
+    let ayah: IdOrang; let ibu: IdOrang; let saudari: IdOrang;
+    [k, ayah] = tetap(k, PW, 'AYAH', 'sebelum');
+    [k, ibu] = tetap(k, PW, 'IBU');
+    [k, saudari] = tambah(lengkapiSebelum(k, `saudara:${PW}`), `saudara:${PW}`, 'SAUDARI_KANDUNG', 'sesudah');
+    k = lengkapi(k);
+    const sebut = (kasus: Kasus, milik: IdOrang, ya: boolean) => {
+      const id = `hamilLain:${milik}`;
+      const terbuka = pilih(kasus, id, ya ? 'ada' : 'tidak');
+      return ya ? terapkan(terbuka, satu => centang(satu, tanya(satu, id), ayah, true)) : terbuka;
+    };
+    return { k, ayah, ibu, saudari, sebut };
+  }
+
+  test('kartu saudari Ya + Ayah, lalu Tidak: janinnya hilang dan ibu kembali menerima semuanya', () => {
+    const { k, ayah, ibu, saudari, sebut } = duaKartu();
+    expect(bagian(k)).toEqual({ [ibu]: '1/1' });
+    const diakui = sebut(k, saudari, true);
+    expect(adaJanin(diakui)).toBe(true);
+    expect(tanya(diakui, `hamilLain:${saudari}`).calon).toContain(ayah);
+    const dibatalkan = sebut(diakui, saudari, false);
+    expect(adaJanin(dibatalkan)).toBe(false);
+    expect(bagian(lengkapi(dibatalkan))).toEqual({ [ibu]: '1/1' });
+  });
+
+  test('diakui di kedua kartu lalu dibatalkan di kartu pertama: pengakuan kartu saudari tetap berlaku', () => {
+    const { k, saudari, ayah, sebut } = duaKartu();
+    const kedua = sebut(sebut(k, saudari, true), PW, true);
+    expect(cari(kedua, `hamilLain:${saudari}`)?.calon ?? []).not.toContain(ayah);
+    const pertamaTidak = sebut(kedua, PW, false);
+    expect(adaJanin(pertamaTidak)).toBe(true);
+    expect(dicentang(pertamaTidak, tanya(pertamaTidak, `hamilLain:${saudari}`))).toEqual([ayah]);
+    expect(adaJanin(sebut(pertamaTidak, saudari, false))).toBe(false);
+  });
+
+  test('almarhum yang kartunya mengakui ternyata masih hidup: janinnya tidak ikut dihitung diam-diam', () => {
+    const { k, saudari, ibu, sebut } = duaKartu();
+    const hidup = (kasus: Kasus) => terapkan(kasus, satu => aturKeadaan(satu, tanya(satu, `saudara:${PW}`), saudari, 'hidup'));
+    expect(adaJanin(hidup(sebut(k, saudari, true)))).toBe(false);
+    const idHamil = `hamil:${saudari}:${ibu}`;
+    expect(adaJanin(hidup(pilih(k, idHamil, 'ya')))).toBe(false);
+  });
+});

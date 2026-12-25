@@ -76,6 +76,11 @@ export const tandaJaninLain = (idJanin: IdOrang): string => `janinLain:${idJanin
 export const janinLainDari = ({ graf: { orang }, jawaban }: Kasus, idAyah: IdOrang) =>
   Object.values(orang).find(satu => satu.statusHidup === 'dalamKandungan' && satu.idAyah === idAyah && jawaban?.[tandaJaninLain(satu.id)] === 'ya');
 
+/** Di `jawaban`: `idAyah` dicentang di kartu `milik`. Disimpan per kartu, karena janinnya satu tetapi bisa disebut di beberapa kartu. */
+export const tandaDisebut = (milik: IdOrang, idAyah: IdOrang): string => `janinDari:${milik}:${idAyah}`;
+export const kartuPenyebut = (kasus: Kasus, idAyah: IdOrang): IdOrang[] => daftarPemilikHarta(kasus)
+  .filter(milik => kasus.jawaban?.[`hamilLain:${milik}`] === 'ada' && kasus.jawaban[tandaDisebut(milik, idAyah)] === 'ya');
+
 /** Ikut terhapus: keturunannya (bukan anak dari pasangan yang dihapus) dan orang yang dicatat di kartunya sendiri. Janin ikut, tapi tidak disebut. */
 export function cabangLengkap(kasus: Kasus, idTanya: string, awal: IdOrang): IdOrang[] {
   const ikut = new Set([awal]);

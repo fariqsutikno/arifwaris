@@ -12,7 +12,7 @@ import {
   barisOrang, belumBertempat, dicentang, gabungNama, kurangOrang, nilaiPilihan, MAKS_NAMA_DI_KALIMAT, SEBUTAN_TETAP, semuaTerjawab, sebutTetap, sudahTercatat,
   sebutDiKalimat, tambahPertanyaan, tanyaCentang, tanyaOrang, tanyaPilih, tanyaTetap, tandaLewatDzawil, type Kartu, type Lembar, type Pertanyaan, type Susunan,
 } from './bentukPertanyaan';
-import { anakDari, ditanyaDiKartuSendiri, janinLainDari, mungkinOrangTuanya, orangDenganKunci, orangNyata, orangTetap, pasanganBerlaku, pasanganDari, singkirkan, sudahWafatSaat, tanpaJanin } from './kerabat';
+import { anakDari, ditanyaDiKartuSendiri, janinLainDari, kartuPenyebut, mungkinOrangTuanya, orangDenganKunci, orangNyata, orangTetap, pasanganBerlaku, pasanganDari, singkirkan, sudahWafatSaat, tanpaJanin } from './kerabat';
 import { gabung, kapital, sebutan, sebutDiKartu, sebutPeran } from './sebutan';
 import { dikurangiOleh, perluDitanya, perluJanin, perluJaninLain, samaSiapaPunAyahnya, saatWafat } from './siapaDitanya';
 import { alasanTahun, alasanWaktu, keadaanDi, kelompokBersama, labelBersama } from './waktuWafat';
@@ -32,8 +32,8 @@ export function tempatOrang(kasus: Kasus, id: IdOrang): { idTanya: string; milik
   for (const kartu of daftarKartu(kasus)) {
     // Janin tidak tercatat di daftar orang pertanyaan mana pun: tempatnya pertanyaan kehamilan ibunya.
     const orang = kasus.graf.orang[id];
-    const adalahTempatJanin = (satu: Pertanyaan) => orang?.statusHidup === 'dalamKandungan' && (satu.id === `hamil:${kartu.milik}:${orang.idIbu}`
-      || (satu.id.startsWith('hamilLain:') && janinLainDari(kasus, orang.idAyah ?? '')?.id === id && !!satu.calon?.includes(orang.idAyah!)));
+    const adalahTempatJanin = (satu: Pertanyaan) => orang?.statusHidup === 'dalamKandungan' && ((satu.id === `hamil:${kartu.milik}:${orang.idIbu}` && kasus.jawaban?.[satu.id] !== 'tidak')
+      || (satu.id.startsWith('hamilLain:') && janinLainDari(kasus, orang.idAyah ?? '')?.id === id && dicentang(kasus, satu).includes(orang.idAyah!)));
     const p = kartu.daftar.find(satu => satu.orang.includes(id) || adalahTempatJanin(satu));
     if (p) return { idTanya: p.id, milik: kartu.milik };
   }
@@ -693,7 +693,7 @@ function tanyaKehamilan(l: Lembar): void {
       pilihan: [['ya', t('hitung.kanvas.ya')], ['tidak', t('hitung.kanvas.tidak')]] });
     const janin = Object.values(kasus.graf.orang).find(satu => satu.statusHidup === 'dalamKandungan' && satu.idIbu === idIbu);
     // [KB 00 konvensi 4] ayahnya menentukan kandung, sebapak, atau seibu; ditanya hanya bila itu mengubah bagian.
-    if (janin && (l.jawab[`ayah:${janin.id}`] || !samaSiapaPunAyahnya(kasus, milik, idIbu, calonAyah))) {
+    if (janin && l.jawab[id] === 'ya' && (l.jawab[`ayah:${janin.id}`] || !samaSiapaPunAyahnya(kasus, milik, idIbu, calonAyah))) {
       pilihOrangTua(l, janin.id, 'ayah', { orang: t('hitung.isian.sebut.janin_dari', { orang }) });
     }
   }
@@ -707,7 +707,7 @@ function tanyaKehamilanLain(l: Lembar): void {
   const { kasus, milik } = l;
   const id = `hamilLain:${milik}`;
   const calon = Object.values(kasus.graf.orang).filter(satu => satu.jenisKelamin === 'L' && !satu.khuntsa && !satu.penghubung && satu.statusHidup !== 'dalamKandungan'
-    && satu.id !== milik && !l.janinLainDisebut.has(satu.id) && ((!!l.jawab[id] && !!janinLainDari(kasus, satu.id)) || perluJaninLain(kasus, milik, satu.id))).map(satu => satu.id);
+    && satu.id !== milik && !l.janinLainDisebut.has(satu.id) && (kartuPenyebut(kasus, satu.id).includes(milik) || perluJaninLain(kasus, milik, satu.id))).map(satu => satu.id);
   if (!calon.length) return;
   tanyaCentang(l, { id, pendek: t('hitung.isian.pendek.hamil_lain'), calon, buka: 'ada',
     pilihan: [['tidak', t('hitung.kanvas.tidak')], ['ada', t('hitung.kanvas.ya')]],

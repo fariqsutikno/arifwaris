@@ -10,8 +10,8 @@ import { keadaanTerpilih, pilihKeadaan, tandaiBelumDiisi, type PilihanKeadaan } 
 import { berhartaBersamaan, daftarAlmarhum, daftarPemilikHarta, keadaanOrang } from '../keadaanDasar';
 import { bolehKhuntsa, calonIbuJanin, nikahkan, tambahJanin, terapkanKeadaan } from '../keadaanOrang';
 import { t } from '../terjemah';
-import { ditanyaDiKartuSendiri, janinLainDari, orangDenganKunci, orangNyata, orangTetap, pasanganBerlaku, pasanganDari, tandaJaninLain, tanpaJanin, tanpaOrang } from './kerabat';
-import { dicentang, tandaLewatDzawil } from './bentukPertanyaan';
+import { ditanyaDiKartuSendiri, janinLainDari, kartuPenyebut, orangDenganKunci, orangNyata, orangTetap, pasanganBerlaku, pasanganDari, sudahWafatSaat, tandaDisebut, tandaJaninLain, tanpaJanin, tanpaOrang } from './kerabat';
+import { tandaLewatDzawil } from './bentukPertanyaan';
 import { hapusOrangDariKasus } from './hapus';
 import { daftarKartu, type Pertanyaan } from './pertanyaan';
 import { sebutan } from './sebutan';
@@ -225,7 +225,7 @@ export function jawabPilihan(kasus: Kasus, p: Pertanyaan, nilai: string): Kasus 
     ibu: () => jawabOrangTua(kasus, milik, 'idIbu', p.id, nilai),
     ayah: () => jawabOrangTua(kasus, milik, 'idAyah', p.id, nilai),
     agama: () => (nilai === 'ya' ? (p.calon ?? []).reduce((hasil, id) => aturAgama(hasil, id, false), kasus) : kasus),
-    hamilLain: () => (nilai === 'tidak' ? dicentang(kasus, p).reduce((hasil, id) => aturJaninLain(hasil, id, false), kasus) : kasus),
+    hamilLain: () => (nilai === 'tidak' ? tanpaSebutan(kasus, milik) : kasus),
     sebab: () => aturPenyebab(kasus, p.milik, nilai === 'tidak' ? [] : kasus.penyebabWafat?.[p.milik] ?? []),
   };
   return catat(terapkan[jenis!]?.() ?? kasus, { [p.id]: nilai });
@@ -236,7 +236,7 @@ export const lewati = (kasus: Kasus, p: Pick<Pertanyaan, 'id'>): Kasus => catat(
 
 export function centang(kasus: Kasus, p: Pertanyaan, id: IdOrang, ya: boolean): Kasus {
   if (p.id.startsWith('agama:')) return aturAgama(kasus, id, ya);
-  if (p.id.startsWith('hamilLain:')) return aturJaninLain(kasus, id, ya);
+  if (p.id.startsWith('hamilLain:')) return aturJaninLain(kasus, p.milik, id, ya);
   const lain = (kasus.penyebabWafat?.[p.milik] ?? []).filter(satu => satu !== id);
   return aturPenyebab(kasus, p.milik, ya ? [...lain, id] : lain);
 }
@@ -263,28 +263,48 @@ function jawabNikah(kasus: Kasus, milik: IdOrang, pasangan: IdOrang, ya: boolean
   return nikahkan(diganti.reduce(hapusOrangDariKasus, kasus), milik, pasangan);
 }
 
-/** [R13-1] Satu node janin per ibu; yang sudah tercatat dipertahankan, dan ayahnya dilengkapi begitu pernikahan ibunya diketahui. */
+/**
+ * [R13-1] Satu node janin per ibu; yang sudah tercatat dipertahankan, dan ayahnya dilengkapi begitu pernikahan ibunya diketahui.
+ * Janin yang tercatat masih di kandungan sampai sekarang: hamil waktu satu almarhum wafat berarti juga hamil waktu almarhum
+ * sesudahnya wafat, jadi jawaban kartu lain yang bertentangan ikut disamakan.
+ */
 function jawabHamil(kasus: Kasus, milik: IdOrang, idIbu: IdOrang, hamil: boolean): Kasus {
   const { idAyahSah } = calonIbuJanin(saatWafat(tanpaJanin(kasus), milik), milik).find(satu => satu.idIbu === idIbu) ?? {};
+  const giliran = (mayit: IdOrang) => sudahWafatSaat(kasus, mayit).size;
+  const terjawab = daftarPemilikHarta(kasus).filter(mayit => mayit !== milik && kasus.jawaban?.[`hamil:${mayit}:${idIbu}`]);
+  const ikut = terjawab.filter(mayit => (hamil ? giliran(mayit) >= giliran(milik) : giliran(mayit) <= giliran(milik)));
+  const selaras = catat(kasus, Object.fromEntries(ikut.map(mayit => [`hamil:${mayit}:${idIbu}`, hamil ? 'ya' : 'tidak'])));
   const lama = daftarJanin(kasus).find(janin => janin.idIbu === idIbu);
-  if (!hamil) return lama ? tanpaJaninItu(kasus, lama.id) : kasus;
-  if (!lama) return tambahJanin(kasus, idIbu, idAyahSah);
-  return idAyahSah && !lama.idAyah && !kasus.jawaban?.[`ayah:${lama.id}`] ? { ...kasus, graf: ubahOrang(kasus.graf, lama.id, { idAyah: idAyahSah }) } : kasus;
+  if (!hamil) {
+    const masihDiakui = terjawab.some(mayit => selaras.jawaban![`hamil:${mayit}:${idIbu}`] === 'ya');
+    return lama && !masihDiakui ? tanpaJaninItu(selaras, lama.id) : selaras;
+  }
+  if (!lama) return tambahJanin(selaras, idIbu, idAyahSah);
+  return idAyahSah && !lama.idAyah && !kasus.jawaban?.[`ayah:${lama.id}`] ? { ...selaras, graf: ubahOrang(kasus.graf, lama.id, { idAyah: idAyahSah }) } : selaras;
 }
 
 const tanpaJaninItu = (kasus: Kasus, id: IdOrang): Kasus =>
   ({ ...kasus, graf: { ...kasus.graf, orang: Object.fromEntries(Object.entries(kasus.graf.orang).filter(([satu]) => satu !== id)) } });
 
-/** Janin `idAyah` dari perempuan yang tidak tercatat: engine butuh ibunya [R13-3], jadi ia dibuat sebagai penghubung. */
-function aturJaninLain(kasus: Kasus, idAyah: IdOrang, hamil: boolean): Kasus {
-  const lama = janinLainDari(kasus, idAyah);
-  if (!!lama === hamil) return kasus;
-  if (lama) return tanpaJaninItu(tanpaJaninItu(kasus, lama.id), lama.idIbu!);
+/** Janin `idAyah` dari perempuan yang tidak tercatat, disebut di kartu `milik`. Engine butuh ibunya [R13-3], jadi ia dibuat sebagai penghubung. */
+function aturJaninLain(kasus: Kasus, milik: IdOrang, idAyah: IdOrang, hamil: boolean): Kasus {
+  if (!hamil) return tanpaJaninTakDisebut(tanpaJawaban(kasus, tandaDisebut(milik, idAyah)));
+  if (janinLainDari(kasus, idAyah)) return catat(kasus, { [tandaDisebut(milik, idAyah)]: 'ya' });
   if (alasanJaninLainPenuh(kasus)) return kasus;
   const { graf, idOrang } = tambahOrangBaru(kasus.graf, { jenisKelamin: 'P', penghubung: true, nama: t('hitung.isian.sebut.perempuan_hamil', { orang: sebutan(kasus, idAyah) }) });
   const hasil = tambahJanin({ ...kasus, graf }, idOrang, idAyah);
-  return catat(hasil, { [tandaJaninLain(daftarJanin(hasil).find(janin => janin.idIbu === idOrang)!.id)]: 'ya' });
+  const { id } = daftarJanin(hasil).find(janin => janin.idIbu === idOrang)!;
+  return catat(hasil, { [tandaJaninLain(id)]: 'ya', [tandaDisebut(milik, idAyah)]: 'ya' });
 }
+
+/** Kartu `milik` dijawab "Tidak": semua centangnya dilepas, termasuk yang tersembunyi karena sudah disebut di kartu sebelumnya. */
+const tanpaSebutan = (kasus: Kasus, milik: IdOrang): Kasus => tanpaJaninTakDisebut(Object.keys(kasus.jawaban ?? {})
+  .filter(kunci => kunci.startsWith(tandaDisebut(milik, ''))).reduce(tanpaJawaban, kasus));
+
+/** Janin lewat ayahnya hanya ada selama satu kartu almarhum menyebutnya. */
+const tanpaJaninTakDisebut = (kasus: Kasus): Kasus => daftarJanin(kasus)
+  .filter(janin => kasus.jawaban?.[tandaJaninLain(janin.id)] === 'ya' && !kartuPenyebut(kasus, janin.idAyah ?? '').length)
+  .reduce((hasil, janin) => tanpaJaninItu(tanpaJaninItu(hasil, janin.id), janin.idIbu!), kasus);
 /** Janin dari perempuan yang belum tercatat menambah dua orang. */
 export const alasanJaninLainPenuh = (kasus: Kasus): string | null =>
   (Object.keys(kasus.graf.orang).length + 2 > MAKS_ORANG ? pesanKasusPenuh() : null);
@@ -420,14 +440,15 @@ function terhubungKeAlmarhum(kasus: Kasus): Set<IdOrang> {
  * [R13-1] Janin bertahan selama ibunya masih calon ibu bagi seorang almarhum yang kehamilannya dijawab "ya" atau perlu
  * ditanya. Bukan "pertanyaannya sedang tampil": pertanyaan hamil disembunyikan sementara selagi ada yang belum terisi.
  */
-function tanpaKehamilanBasi(kasus: Kasus): Kasus {
-  const adalahLain = (janin: Orang) => !!janin.idAyah && !kasus.graf.orang[janin.idAyah]?.penghubung && janinLainDari(kasus, janin.idAyah)?.id === janin.id;
-  const basi = daftarJanin(kasus).filter(janin => !adalahLain(janin) && !daftarPemilikHarta(kasus).some(mayit =>
-    calonIbuJanin(saatWafat(tanpaJanin(kasus), mayit), mayit).some(({ idIbu }) => idIbu === janin.idIbu
-      && (kasus.jawaban?.[`hamil:${mayit}:${idIbu}`] === 'ya' || perluJanin(kasus, mayit, idIbu, janin.idAyah)))));
-  if (!basi.length) return kasus;
-  const ibuLain = (id: IdOrang) => basi.some(janin => janin.idIbu === id && kasus.jawaban?.[tandaJaninLain(janin.id)]);
-  const orang = Object.fromEntries(Object.entries(kasus.graf.orang).filter(([id]) => !basi.some(janin => janin.id === id) && !ibuLain(id)));
+function tanpaKehamilanBasi(semula: Kasus): Kasus {
+  const kasus = tanpaJaninTakDisebut(semula);
+  const basi = daftarJanin(kasus).filter(janin => kasus.jawaban?.[tandaJaninLain(janin.id)] !== 'ya' && !daftarPemilikHarta(kasus).some(mayit =>
+    calonIbuJanin(saatWafat(tanpaJanin(kasus), mayit), mayit).some(({ idIbu }) => {
+      const jawaban = kasus.jawaban?.[`hamil:${mayit}:${idIbu}`];
+      return idIbu === janin.idIbu && (jawaban === 'ya' || (!jawaban && perluJanin(kasus, mayit, idIbu, janin.idAyah)));
+    })));
+  if (!basi.length) return kasus === semula ? kasus : rapikanKeadaan(kasus);
+  const orang = Object.fromEntries(Object.entries(kasus.graf.orang).filter(([id]) => !basi.some(janin => janin.id === id)));
   const jawaban = Object.fromEntries(Object.entries(kasus.jawaban ?? {}).filter(([kunci, nilai]) =>
     !(nilai === 'ya' && kunci.startsWith('hamil:') && basi.some(janin => kunci.endsWith(`:${janin.idIbu}`)))));
   return rapikanKeadaan({ ...kasus, jawaban, graf: { ...kasus.graf, orang } });
