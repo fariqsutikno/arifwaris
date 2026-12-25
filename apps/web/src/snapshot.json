@@ -40592,7 +40592,7 @@
   {
    "kunci": "hitung.isian.kamu.orang_lain",
    "halaman": "hitung",
-   "id": "Bukan, saya mengisi untuk orang lain",
+   "id": "Bukan keluarga, hanya membantu mengisi",
    "ar": null,
    "versiTerbit": 873
   },
@@ -40621,6 +40621,41 @@
    "kunci": "hitung.isian.tanya.saudara_kakek",
    "halaman": "hitung",
    "id": "Apakah {orang} punya saudara laki-laki?",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.isian.rujukan_kartu",
+   "halaman": "hitung",
+   "id": "{hubungan} {pemilik} ({sebutan} {almarhum})",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.isian.kurang.baligh",
+   "halaman": "hitung",
+   "id": "Baligh atau belumnya {siapa} belum dipilih.",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.isian.petunjuk.baligh",
+   "halaman": "hitung",
+   "id": "Pilih salah satu: sudah baligh atau belum.",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.isian.jelas.label_baligh",
+   "halaman": "hitung",
+   "id": "Baligh",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.isian.jelas.sudah_baligh_atau_belum",
+   "halaman": "hitung",
+   "id": "Sudah baligh atau belum?",
    "ar": null,
    "versiTerbit": 873
   }

@@ -93,12 +93,14 @@ export const sudahTercatat = (kasus: Kasus, ids: IdOrang[]): string =>
 // ─── Kekurangan per orang ─────────────────────────────────────────────────────
 
 /** Apa yang belum dijawab tentang satu orang; satu-satunya tempat aturannya. */
-export type KurangOrang = 'keadaan' | 'waktu' | 'kabar';
+export type KurangOrang = 'keadaan' | 'waktu' | 'kabar' | 'baligh';
 export function kurangOrang(kasus: Kasus, id: IdOrang): KurangOrang | null {
   const terpilih = keadaanTerpilih(kasus, id);
   if (terpilih === null) return 'keadaan';
   if (terpilih === 'wafat' && kasus.belumDiisi?.includes(id)) return 'waktu';
   if (terpilih === 'belumTahu' && !kasus.jawaban?.[`hilang:${id}`]) return 'kabar';
+  // Hanya yang ditandai di isian ini (`tandaiKhuntsa`); khuntsa tersimpan yang sudah bernilai tidak ditagih.
+  if (terpilih === 'khuntsa' && kasus.jawaban?.[`baligh:${id}`]) return 'baligh';
   return null;
 }
 
@@ -106,6 +108,7 @@ export function kurangOrang(kasus: Kasus, id: IdOrang): KurangOrang | null {
 export function petunjukOrang(kasus: Kasus, kurang: KurangOrang, id: IdOrang | undefined, milik: IdOrang): string {
   if (kurang === 'keadaan') return t('hitung.isian.petunjuk.keadaan');
   if (kurang === 'kabar') return t('hitung.isian.petunjuk.kabar');
+  if (kurang === 'baligh') return t('hitung.isian.petunjuk.baligh');
   return id && !alasanWaktu(kasus, id, milik, 'tidakDiketahui') ? t('hitung.isian.petunjuk.waktu_tak_tahu') : t('hitung.isian.petunjuk.waktu');
 }
 
@@ -113,6 +116,7 @@ const KALIMAT_KURANG: Record<KurangOrang, (siapa: string) => string> = {
   keadaan: siapa => t('hitung.isian.kurang.belum_diisi', { siapa }),
   waktu: siapa => t('hitung.isian.kurang.waktu', { siapa }),
   kabar: siapa => t('hitung.isian.kurang.kabar', { siapa }),
+  baligh: siapa => t('hitung.isian.kurang.baligh', { siapa }),
 };
 /** Di kaki kartu: siapa saja yang kurang, dan kurang apa. */
 function ringkasKurang(daftar: Array<{ siapa: string; kurang: KurangOrang | null }>): string | null {

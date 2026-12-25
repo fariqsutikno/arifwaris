@@ -13,7 +13,7 @@ import {
   sebutDiKalimat, tambahPertanyaan, tanyaCentang, tanyaOrang, tanyaPilih, tanyaTetap, tandaLewatDzawil, type Kartu, type Lembar, type Pertanyaan, type Susunan,
 } from './bentukPertanyaan';
 import { anakDari, ditanyaDiKartuSendiri, orangDenganKunci, orangNyata, orangTetap, pasanganBerlaku, pasanganDari, singkirkan, sudahWafatSaat, tanpaJanin } from './kerabat';
-import { gabung, kapital, sebutan, sebutPeran } from './sebutan';
+import { gabung, kapital, sebutan, sebutDiKartu, sebutPeran } from './sebutan';
 import { dikurangiOleh, perluDitanya, perluJanin, saatWafat } from './siapaDitanya';
 import { alasanWaktu, keadaanDi, kelompokBersama, labelBersama } from './waktuWafat';
 
@@ -263,7 +263,7 @@ const SEBAB_ANAK_DITANYA: Partial<Record<string, (orang: string) => string>> = {
 
 /** [R06-1] Yang terkena mani' dianggap tidak ada, jadi tidak menghijab anaknya sendiri: [R02-8] pembunuh, [R02-4] beda agama. */
 function sebabTerhalang(l: Lembar, id: IdOrang): string | undefined {
-  const orang = sebutan(l.kasus, id);
+  const orang = sebutDiKartu(l.kasus, id, l.milik);
   if (l.kasus.penyebabWafat?.[l.milik]?.includes(id)) return t('hitung.isian.sebab.penyebab', { orang, almarhum: l.M });
   return l.kasus.graf.orang[id]!.agama === 'nonIslam' ? t('hitung.isian.sebab.beda_agama', { orang }) : undefined;
 }
@@ -295,11 +295,13 @@ function perluTanyaAnak(l: Lembar, dari: IdOrang, semua: IdOrang[]): boolean {
 }
 
 function kalimatAnak(l: Lembar, dari: IdOrang, lama: IdOrang[], tingkat: number): Pick<Pertanyaan, 'pendek' | 'teks' | 'keterangan' | 'tambahan'> {
-  const orang = sebutan(l.kasus, dari);
+  const orang = sebutDiKartu(l.kasus, dari, l.milik);
+  // Label pendek tetap ringkas; kalimat panjangnya sudah ada di pertanyaan.
+  const orangPendek = sebutan(l.kasus, dari);
   const sendiri = dari === l.milik;
   const sebab = sebabTerhalang(l, dari) ?? SEBAB_ANAK_DITANYA[keadaanDi(l.kasus, l.milik, dari)]?.(orang) ?? t('hitung.isian.sebab.wafat', { orang });
   const pendekSendiri = lama.length ? t('hitung.isian.pendek.anak_lain') : t('hitung.kanvas.pendek_anak');
-  const pendekSusulan = lama.length ? t('hitung.isian.pendek.anak_orang_lain', { orang }) : t('hitung.isian.pendek.anak_orang', { orang });
+  const pendekSusulan = lama.length ? t('hitung.isian.pendek.anak_orang_lain', { orang: orangPendek }) : t('hitung.isian.pendek.anak_orang', { orang: orangPendek });
   const keteranganBaru = sendiri ? t('hitung.isian.ket.anak_kandung') : t('hitung.isian.ket.anak_ikut');
   return {
     pendek: sendiri ? pendekSendiri : pendekSusulan,
@@ -514,9 +516,10 @@ function tanyaSaudaraKakek(l: Lembar): void {
   if (!kakek || l.ditanyaAnakSiapa.has(id)) return;
   const semua = saudaraKakek(kasus, milik);
   const sudahAda = !!l.jawab[id] || semua.some(satu => belumBertempat(l, satu, id));
-  if (!sudahAda && !(semuaTerjawab(l) && SAUDARA_LAKI.some(kunci => perluDitanya(kasus, milik, kakek, kunci)))) return;
+  // Sudah tercatat semua di pertanyaan lain (paman di kartu sebelumnya): bertanya lagi membuat orang kedua.
+  if (!sudahAda && (semua.length || !(semuaTerjawab(l) && SAUDARA_LAKI.some(kunci => perluDitanya(kasus, milik, kakek, kunci))))) return;
   l.ditanyaAnakSiapa.add(id);
-  const orang = sebutan(kasus, kakek);
+  const orang = sebutDiKartu(kasus, kakek, milik, t('narasi.umum.ahli_waris.kakek'));
   tanyaOrang(l, { id, pemilik: kakek, kunci: SAUDARA_LAKI, semua, sebutan: t('hitung.saudara'), pendek: t('hitung.isian.pendek.saudara_kakek'),
     teks: t('hitung.isian.tanya.saudara_kakek', { orang }),
     ...(keadaanDi(kasus, milik, kakek) === 'hidup' ? {} : { tambahan: { tingkat: 1, sebab: t('hitung.isian.sebab.wafat', { orang }) } }) });

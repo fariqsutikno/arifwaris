@@ -50,7 +50,7 @@ export function KartuAlmarhum({ kasus, daftarKartu, nomor, aktif, gambarAktif, s
           const susulan = p.tambahan ? ' susulan' : '';
           const gaya = { '--tingkat': p.tambahan?.tingkat ?? 0 } as CSSProperties;
           if (p === aktif) return <li key={p.id} className={`terbuka${susulan}`} style={gaya}>{gambarAktif(p)}</li>;
-          if (p.kurang !== null) return <li key={p.id} className={`belum${susulan}`} style={gaya}><span className="titik" />{p.teks}</li>;
+          if (p.kurang !== null || p.menunggu) return <li key={p.id} className={`belum${susulan}`} style={gaya}><span className="titik" />{p.teks}</li>;
           return <BarisRingkas key={p.id} label={p.pendek} judul={p.teks} tingkat={p.tambahan?.tingkat ?? 0} saatUbah={() => saatUbah(p.id)}
             isi={p.rincian?.length ? <DaftarRingkas orang={p.rincian} /> : p.ringkas} />;
         })}

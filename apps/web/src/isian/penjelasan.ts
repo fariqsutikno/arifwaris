@@ -72,6 +72,8 @@ function barisKeadaan(kasus: Kasus, id: IdOrang, mayit: IdOrang | undefined): Ba
       { label: t('hitung.isian.jelas.label_kapan'), isi: [t('hitung.isian.jelas.sebelum_atau_sesudah', { almarhum: sebutan(kasus, mayit) })], kosong: true }];
     case 'kabar': return [{ label: keadaan, isi: [t('hitung.kanvas.kd_belum_tahu')] },
       { label: t('hitung.isian.jelas.label_kabar'), isi: [t('hitung.isian.jelas.hilang_atau_tidak')], kosong: true }];
+    case 'baligh': return [{ label: keadaan, isi: [t('hitung.penutup.status_khuntsa')] },
+      { label: t('hitung.isian.jelas.label_baligh'), isi: [t('hitung.isian.jelas.sudah_baligh_atau_belum')], kosong: true }];
   }
   // Sekelompok di tengah rantai: yang wafat bersamaan dengan `mayit`, bukan "sesudah" almarhum pertama.
   const tampil = keadaanOrang(kasus, id);

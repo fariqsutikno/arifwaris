@@ -75,6 +75,19 @@ export function tandaiAkhir(kasus: Kasus, kalimat: string, calon: IdOrang[]): Te
   return cocok ? [kalimat.slice(0, -sebutan(kasus, cocok).length), { orang: cocok }] : [kalimat];
 }
 
+/**
+ * Di kartu almarhum belakangan, "Ayah" atau "Anak perempuan" tanpa nama terbaca sebagai milik pemilik kartu, padahal
+ * dihitung dari almarhum pertama: sebut menurut pemilik kartunya, sebutan lamanya di dalam kurung.
+ */
+export function sebutDiKartu(kasus: Kasus, id: IdOrang, milik: IdOrang, peran?: string): string {
+  const { graf } = kasus;
+  const dasar = sebutan(kasus, id);
+  if (milik === graf.idPewaris || id === milik || id === graf.idPewaris || graf.orang[id]!.nama?.trim() || pecahSebutan(dasar)[1]) return dasar;
+  const hubungan = peran ?? labelOrangChecklist(graf, milik, id);
+  if (tanpaHubungan(hubungan)) return dasar;
+  return t('hitung.isian.rujukan_kartu', { hubungan: hubungan.toLowerCase(), pemilik: sebutan(kasus, milik), sebutan: dasar, almarhum: sebutan(kasus, graf.idPewaris) });
+}
+
 // ─── Penyusun sebutan ─────────────────────────────────────────────────────────
 
 /** Almarhum selain yang pertama yang harus ikut disebut, karena orang ini tak punya hubungan ke pemilik harta pertama. */

@@ -79,6 +79,9 @@
 .kanvas-keluarga .deret-tanya>.terjawab>.aksi-teks{height:34px;min-height:34px;padding-block:0;margin-block:0;align-self:start}
 .kanvas-keluarga .terjawab:has(+.terjawab)::before{content:"";position:absolute;left:11px;top:33px;bottom:0;width:2px;background:var(--keturunan)}
 .kanvas-keluarga .terjawab.susulan:has(+.terjawab)::before{left:27px}
+/* Garis kolom menjorok hanya bila baris berikutnya juga menjorok; garis utama tetap menerus melewati baris menjorok. */
+.kanvas-keluarga .terjawab.susulan:has(+.terjawab:not(.susulan))::before{content:none}
+.kanvas-keluarga .terjawab.susulan:has(~.terjawab:not(.susulan))::after{content:"";position:absolute;left:calc(8px - var(--tingkat)*22px);top:0;bottom:0;width:2px;background:var(--keturunan)}
 @container(max-width:480px){.kanvas-keluarga .deret-tanya>.terjawab{grid-template-columns:24px minmax(0,1fr) auto}.kanvas-keluarga .terjawab .jawaban{grid-column:2/4;grid-row:2}}
 .kanvas-keluarga .daftar-ringkas .lambang{width:24px;height:24px;font-size:12px;font-style:normal}
 .kanvas-keluarga .daftar-ringkas b{font-weight:600}

@@ -4,7 +4,7 @@ import { useState } from 'react';
 import { afterEach, expect, test } from 'vitest';
 import type { IdOrang } from '@waris/engine';
 import { daftarKartu, ringkasKelengkapan } from '../isian/pertanyaan';
-import { aturKeadaan, aturKhuntsa, aturWaktu, jawabAda, jawabPilihan, lewati, rapikanOrang, tambahOrang } from '../isian/perubahan';
+import { aturKeadaan, aturKhuntsa, aturWaktu, hapusOrang, jawabAda, jawabPilihan, lewati, rapikanOrang, tambahOrang, tandaiKhuntsa } from '../isian/perubahan';
 import { sebutan, tampilkan } from '../isian/sebutan';
 import { bagian, cari, diKartu, isi, lengkapi, semua, susun } from '../isian/__tests__/keluargaUji';
 import { kasusBaru, TANDA_DARI_LUAR, type Kasus } from '../kasus';
@@ -186,9 +186,84 @@ test('"Kamu siapanya" muncul paling akhir, bisa dilewati, dan tidak dihitung', (
   expect(terakhir.saya).toBe(anak);
 });
 
-test('"Bukan, saya mengisi untuk orang lain" tersimpan; kasus yang sudah menjawab tidak ditanya lagi', () => {
+test('"Bukan keluarga, hanya membantu mengisi" tersimpan; kasus yang sudah menjawab tidak ditanya lagi', () => {
   const { kasus } = denganAnak();
   const p = cari(kasus, 'kamu')!;
+  expect(p.pilihan!.at(-1)).toEqual(['lain', 'Bukan keluarga, hanya membantu mengisi']);
   expect(jawabPilihan(kasus, p, 'lain').saya).toBeNull();
   expect(cari(lewati(kasus, p), 'kamu')!.ringkas).toBe('dilewati');
+});
+
+// ─── Temuan tinjauan ─────────────────────────────────────────────────────────
+
+test('di kartu belakangan, kerabat almarhum pertama yang tanpa nama disebut menurut pemilik kartunya', () => {
+  const awal = susun(kasusBaru('L'), ['PEWARIS', 'ANAK_LK', 'sesudah'], ['PEWARIS', 'AYAH', 'sebelum'], ['PEWARIS', 'IBU', 'sebelum']);
+  const [anak, ayah] = awal.id as [IdOrang, IdOrang];
+  const kakek = `saudaraKakek:${ayah}`;
+  const hasil = lengkapi(awal.kasus);
+  expect(diKartu(hasil, anak)).toContain(kakek);
+  const p = cari(hasil, kakek)!;
+  expect(p.teks).toBe('Apakah kakek Anak laki-laki (Ayah almarhum) punya saudara laki-laki?');
+  expect(p.tambahan!.sebab).toBe('Karena kakek Anak laki-laki (Ayah almarhum) sudah wafat');
+  const bernama = { ...hasil, graf: { ...hasil.graf, orang: { ...hasil.graf.orang, [ayah]: { ...hasil.graf.orang[ayah]!, nama: 'Umar' } } } };
+  expect(cari(bernama, kakek)!.teks).toBe('Apakah Umar punya saudara laki-laki?');
+});
+
+test('saudara kakek yang sudah tercatat sebagai paman di kartu pertama tidak ditanya lagi', () => {
+  const awal = susun(kasusBaru('L'), ['PEWARIS', 'ANAK_PR', 'sesudah'], ['PEWARIS', 'AYAH', 'sebelum'], ['PEWARIS', 'IBU', 'sebelum']);
+  const [anak, ayah] = awal.id as [IdOrang, IdOrang];
+  expect(cari(lengkapi(awal.kasus), `saudaraKakek:${ayah}`)).toBeDefined();
+  const paman = isi(awal.kasus, 'PEWARIS', 'PAMAN_KANDUNG');
+  const hasil = lengkapi(paman.kasus);
+  expect(diKartu(hasil, anak)).not.toContain(`saudaraKakek:${ayah}`);
+  expect(semua(hasil).filter(p => p.orang.includes(paman.id))).toHaveLength(1);
+});
+
+test('"Kamu" yang masih menunggu tidak digambar sebagai dilewati', () => {
+  const { kasus } = denganAnak();
+  render(<Uji awal={kasus} />);
+  klik(/Ubah jawaban: .*punya anak/);
+  expect(screen.queryByText('dilewati')).toBeNull();
+  expect(screen.getByText(/^Kamu siapanya/).closest('li')!.className).toBe('belum');
+});
+
+test.each(['wafat', 'hapus'] as const)('orang yang dipilih sebagai "saya" lalu %s: pertanyaannya muncul lagi', cara => {
+  const { kasus, anak } = denganAnak();
+  const dipilih = jawabPilihan(kasus, cari(kasus, 'kamu')!, anak);
+  const p = cari(dipilih, 'anak:PEWARIS')!;
+  const hasil = rapikanOrang(dipilih, cara === 'wafat' ? aturKeadaan(dipilih, p, anak, 'wafat') : hapusOrang(dipilih, p, anak)).kasus;
+  expect(hasil.saya).toBeUndefined();
+  expect(hasil.jawaban!['kamu']).toBeUndefined();
+});
+
+test('khuntsa baru: baligh belum terpilih dan harus dijawab; yang tersimpan dengan nilai tidak ditagih', () => {
+  const { kasus, anak } = denganAnakTerjawab();
+  const tersimpan = lengkapi(aturKhuntsa(kasus, anak, 'diharapkanJelas'));
+  expect(sisa(tersimpan)).toBe(0);
+  const baru = tandaiKhuntsa(tersimpan, anak);
+  expect(cari(baru, 'anak:PEWARIS')!.kurang).not.toBeNull();
+  expect(sisa(baru)).toBe(1);
+  expect(sisa(aturKhuntsa(baru, anak, 'diharapkanJelas'))).toBe(0);
+  render(<Uji awal={baru} />);
+  expect(radio('Belum').getAttribute('aria-checked')).toBe('false');
+  fireEvent.click(radio('Belum'));
+  expect(sisa(terakhir)).toBe(0);
+  expect(radio('Belum').getAttribute('aria-checked')).toBe('true');
+});
+
+test('baris yang belum diisi, ditandai khuntsa lalu dibatalkan, kembali belum diisi', () => {
+  const { kasus } = denganAnak();
+  const ada = tambahOrang(kasus, cari(kasus, 'anak:PEWARIS')!, 'ANAK_PR');
+  const id = cari(ada, 'anak:PEWARIS')!.orang.at(-1)!;
+  const batal = aturKhuntsa(tandaiKhuntsa(ada, id), id, null);
+  expect(batal.belumDiisi).toEqual([id]);
+  expect(batal.jawaban).toEqual(ada.jawaban);
+});
+
+test('di kartu belakangan, "punya anak" tentang paman menyebut paman milik siapa', () => {
+  const awal = susun(kasusBaru('L'), ['PEWARIS', 'ANAK_LK', 'sesudah'], ['PEWARIS', 'AYAH', 'sebelum'], ['PEWARIS', 'IBU', 'sebelum']);
+  const anak = awal.id[0]!;
+  const paman = isi(lengkapi(awal.kasus), anak, 'PAMAN_KANDUNG', 'sebelum');
+  const p = cari(paman.kasus, `anak:${paman.id}`)!;
+  expect(p.teks).toMatch(/^Apakah .+ Anak laki-laki \(.+ almarhum\) punya anak\?$/);
 });

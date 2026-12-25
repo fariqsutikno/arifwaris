@@ -13,7 +13,7 @@ import { bolehKhuntsa } from '../../keadaanOrang';
 import { daftarKartu, dicentang, kurangOrang, nilaiPilihan, petunjukOrang, SEBUTAN_TETAP, sebutTetap, type Pertanyaan } from '../../isian/pertanyaan';
 import {
   adakanTetap, alasanHamilPenuh, alasanKerabatPenuh, alasanPenuh, alasanTetapPenuh, aturHilang, aturKeadaan, aturTetap, aturWaktu, centang, hapusOrang,
-  aturKhuntsa, jawabAda, jawabAnakSiapa, jawabPilihan, lewati, tambahKerabat, tambahOrang,
+  aturKhuntsa, tandaiKhuntsa, jawabAda, jawabAnakSiapa, jawabPilihan, lewati, tambahKerabat, tambahOrang,
 } from '../../isian/perubahan';
 import { kapital, pecahSebutan, perluNama, sebutan, sebutPeran, tampilkan } from '../../isian/sebutan';
 import { alasanWaktu, labelBersama, waktuTerpilih, type Waktu } from '../../isian/waktuWafat';
@@ -338,13 +338,13 @@ function IsianKeadaan({ kasus, p, mayit, id, jawab, siapa, penuh, ...sisa }: Pro
         </div>
       )}
       {id && !khuntsa && (terpilih === null || terpilih === 'hidup') && bolehKhuntsa(kasus, id) && (
-        <button type="button" className="tautan-teks" onClick={() => { sisa.saatBuka(); sisa.ubahJawaban(aturKhuntsa(kasus, id, 'diharapkanJelas')); }}>{t('hitung.isian.khuntsa.tautan')}</button>
+        <button type="button" className="tautan-teks" onClick={() => { sisa.saatBuka(); sisa.ubahJawaban(tandaiKhuntsa(kasus, id)); }}>{t('hitung.isian.khuntsa.tautan')}</button>
       )}
       {id && khuntsa && (
         <div className="kapan">
           <p className="kecil redup">{t('hitung.isian.khuntsa.arti')}</p>
           <span className="keadaan-label">{t('hitung.isian.khuntsa.baligh', { siapa })}</span>
-          <Pilihan kelas="seg" label={t('hitung.isian.khuntsa.baligh', { siapa })} terpilih={khuntsa}
+          <Pilihan kelas="seg" label={t('hitung.isian.khuntsa.baligh', { siapa })} terpilih={kasus.jawaban?.[`baligh:${id}`] ? undefined : khuntsa}
             pilihan={[['diharapkanJelas', t('hitung.keadaan.belum_baligh')], ['tidakDiharapkanJelas', t('hitung.keadaan.sudah_baligh_tetap')]]}
             saatPilih={nilai => { sisa.saatBuka(); sisa.ubahJawaban(aturKhuntsa(kasus, id, nilai as NonNullable<typeof khuntsa>)); }} />
           <button type="button" className="tautan-teks" onClick={() => { sisa.saatBuka(); sisa.ubahJawaban(aturKhuntsa(kasus, id, null)); }}>{t('hitung.isian.khuntsa.batal')}</button>

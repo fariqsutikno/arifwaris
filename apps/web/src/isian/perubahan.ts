@@ -7,7 +7,7 @@ import { MAKS_ORANG } from '@waris/latihan';
 import { batasJumlah, tambahAhliWaris, ubahNama, ubahOrang } from '../checklist';
 import { aturPenyebabWafat, rapikanKeadaan, saringUrutanWafat, type Kasus } from '../kasus';
 import { keadaanTerpilih, pilihKeadaan, tandaiBelumDiisi, type PilihanKeadaan } from '../keadaanBaris';
-import { daftarAlmarhum } from '../keadaanDasar';
+import { daftarAlmarhum, keadaanOrang } from '../keadaanDasar';
 import { bolehKhuntsa, calonIbuJanin, nikahkan, tambahJanin, terapkanKeadaan } from '../keadaanOrang';
 import { t } from '../terjemah';
 import { ditanyaDiKartuSendiri, orangDenganKunci, orangNyata, orangTetap, pasanganBerlaku, pasanganDari, tanpaJanin, tanpaOrang } from './kerabat';
@@ -109,15 +109,26 @@ export function jawabAda(kasus: Kasus, p: Pertanyaan, ada: boolean): Kasus {
 
 export function aturKeadaan(kasus: Kasus, p: Pertanyaan, id: IdOrang, pilihan: KeadaanDipilih): Kasus {
   // Khuntsa tampil sebagai "masih hidup"; menekannya lagi tidak boleh membuang keterangan kelaminnya.
-  if (pilihan === 'hidup' && keadaanTerpilih(kasus, id) === 'khuntsa') return kasus;
-  return rapikanJawaban(pilihKeadaan(tanpaJawaban(kasus, `hilang:${id}`), id, pilihan, p.milik));
+  if (pilihan === 'hidup' && keadaanTerpilih(kasus, id) === 'khuntsa') return tanpaJawaban(kasus, `khuntsaDariKosong:${id}`);
+  const bersih = [`hilang:${id}`, `baligh:${id}`, `khuntsaDariKosong:${id}`].reduce(tanpaJawaban, kasus);
+  return rapikanJawaban(pilihKeadaan(bersih, id, pilihan, p.milik));
 }
 
 /** [R13-9] Menandai atau (null) membatalkan khuntsa; jenis kelamin yang tercatat tidak disentuh, jadi pembatalan mengembalikannya. */
 export function aturKhuntsa(kasus: Kasus, id: IdOrang, keadaan: Orang['khuntsa'] | null): Kasus {
   if (keadaan ? !bolehKhuntsa(kasus, id) : !kasus.graf.orang[id]!.khuntsa) return kasus;
   const hasil = terapkanKeadaan(kasus, id, keadaan ? { jenis: 'khuntsa', keadaan } : { jenis: 'hidup' });
-  return rapikanJawaban(tandaiBelumDiisi(tanpaJawaban(hasil, `hilang:${id}`), id, false));
+  // Dibatalkan: baris yang tadinya belum diisi kembali belum diisi, bukan diam-diam "masih hidup".
+  const dariKosong = !keadaan && !!kasus.jawaban?.[`khuntsaDariKosong:${id}`];
+  const usang = [`hilang:${id}`, `baligh:${id}`, ...(keadaan ? [] : [`khuntsaDariKosong:${id}`])];
+  return rapikanJawaban(tandaiBelumDiisi(usang.reduce(tanpaJawaban, hasil), id, dariKosong));
+}
+
+/** Tanda khuntsa dari isian. [K13c-1] baligh tidak ditebak: nilai di graf hanya pengisi sampai pengguna menjawab. */
+export function tandaiKhuntsa(kasus: Kasus, id: IdOrang): Kasus {
+  const hasil = aturKhuntsa(kasus, id, 'diharapkanJelas');
+  if (hasil === kasus) return kasus;
+  return catat(hasil, { [`baligh:${id}`]: 'tanya', ...(kasus.belumDiisi?.includes(id) ? { [`khuntsaDariKosong:${id}`]: 'ya' } : {}) });
 }
 
 export function aturTetap(kasus: Kasus, p: Pertanyaan, kunci: KunciAhliWaris, pilihan: KeadaanDipilih): Kasus {
@@ -383,5 +394,14 @@ function rapikanJawaban(kasus: Kasus): Kasus {
     if ((jenis !== 'ibu' && jenis !== 'ayah') || nilai === 'lain') return true;
     return kasus.graf.orang[ids[0]!]![jenis === 'ibu' ? 'idIbu' : 'idAyah'] === nilai;
   };
-  return { ...kasus, jawaban: Object.fromEntries(Object.entries(kasus.jawaban ?? {}).filter(berlaku)) };
+  return tanpaSayaBasi({ ...kasus, jawaban: Object.fromEntries(Object.entries(kasus.jawaban ?? {}).filter(berlaku)) });
+}
+
+/** Yang dipilih sebagai "saya" lalu dihapus atau tak lagi hidup: jawabannya dibuang, supaya boleh ditanya lagi. */
+function tanpaSayaBasi(kasus: Kasus): Kasus {
+  const dipilih = kasus.saya === undefined ? kasus.jawaban?.['kamu'] : kasus.saya;
+  if (!dipilih || dipilih === 'lain' || dipilih === 'lewati') return kasus;
+  if (kasus.graf.orang[dipilih] && ['hidup', 'khuntsa'].includes(keadaanOrang(kasus, dipilih))) return kasus;
+  const { saya: _lama, ...inti } = kasus;
+  return tanpaJawaban(inti, 'kamu');
 }
