@@ -100,8 +100,9 @@ export function sebutanHubungan(graf: GrafKeluarga, idMayit: IdOrang, idOrang: I
   const senama = Object.values(graf.orang)
     .filter(lain => !lain.nama && !lain.penghubung && lain.id !== idMayit && label.get(lain.id) === sebutan)
     .map(lain => lain.id);
-  if (senama.length < 2) return sebutan;
   const indeks = senama.indexOf(idOrang);
+  // Yang bernama (atau penghubung) tidak ikut dinomori, walau sehubungan dengan yang tak bernama.
+  if (senama.length < 2 || indeks < 0) return sebutan;
   return `${sebutan} ${gaya === 'urut' ? urutanKata(indeks, senama.length) : angka(String(indeks + 1))}`;
 }
 

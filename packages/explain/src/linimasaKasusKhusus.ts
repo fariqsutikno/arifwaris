@@ -48,7 +48,7 @@ export function susunLinimasaGharqa(hasil: GharqaSelesai, graf: GrafKeluarga, ke
     : hasil.skenario.map(skenario => ({ judul: teksKamus(penyusun, 'narasi.gharqa.judul.skenario', { urutan: skenario.urutan.map(id => teksSebut(sebut(id))).join(' → ') }), harta: skenario.harta }));
   for (const { judul: judulSkenario, harta: daftarHarta } of daftarSkenario) {
     for (const harta of daftarHarta) {
-      const sebutHarta = sebutHartaGharqa(graf, hasil, harta, penyusun);
+      const sebutHarta = sebutHartaGharqa(graf, hasil, harta, penyusun, opsi.sebutanOrang);
       const bab = babHartaGharqaSkrip(harta, sebutHarta, penyusun);
       tahap.push({ ...tahapHarta(judulSkenario ? `${judulSkenario}: ${bab.judul}` : bab.judul, bab, harta), nama: nama(penyusun, sebutHarta, [...Object.keys(harta.saham), harta.mayit]) });
     }

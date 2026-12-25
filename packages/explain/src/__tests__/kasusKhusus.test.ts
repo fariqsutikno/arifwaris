@@ -1,8 +1,9 @@
 import { hitungGharqa, hitungTaqdir, type GrafKeluarga, type InputEngine, type InputGharqa } from '@waris/engine';
-import { describe, expect, test } from 'vitest';
+import { describe, expect, test, it } from 'vitest';
 import { grafG1 } from '../../../engine/src/__tests__/fixtures/gharqa.js';
 import { TAQDIR_FIXTURES } from '../../../engine/src/__tests__/fixtures/taqdir.js';
 import { jelaskanGharqa, jelaskanTaqdir, keTeksBiasa, type PenjelasanKasusKhusus } from '../index.js';
+import { sebutHartaGharqa } from '../kasusKhusus.js';
 import { kamusSnapshot } from './kamus.js';
 
 const SEJUTA = { kotor: 7_200_000n, tajhiz: 0n, hutang: 0n, wasiat: 0n };
@@ -110,4 +111,13 @@ test('bagian yang turun lewat mitra janin disebut ditahan, dengan nama mitranya'
   if (hasil.status !== 'OK') throw new Error(hasil.status);
   const teks = teksBagian(jelaskanTaqdir(hasil, graf, { kamus: kamusSnapshot }), 2);
   expect(teks).toContain('Bagian Aisyah ditahan karena turun dari Umar, yang bagiannya menunggu janin lahir.');
+});
+
+it('sebutan harta gharqa memakai sebutan pemanggil, bukan "kerabat ke-N"', () => {
+  const statusOrang = {};
+  const harta = (mayit: string) => ({ mayit, daftarStatus: [{ mayit, statusOrang }], daftarDunia: [] });
+  const hasil = { status: 'OK', harta: [harta('ZAID'), harta('AMR')] } as unknown as Parameters<typeof sebutHartaGharqa>[1];
+  const graf = { ...grafG1, orang: { ...grafG1.orang, ASING: { ...grafG1.orang.ZAID!, id: 'ASING', nama: '' } } };
+  const sebut = sebutHartaGharqa(graf, hasil, (hasil as { harta: Parameters<typeof sebutHartaGharqa>[2][] }).harta[1]!, { kamus: kamusSnapshot, bahasa: 'id' }, () => 'bibi dari ayah');
+  expect(sebut('ASING').teks).toContain('ibi dari ayah');
 });

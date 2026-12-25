@@ -165,7 +165,7 @@ export function jelaskanGharqa(hasil: GharqaSelesai, graf: GrafKeluarga, keadaan
     ] }],
   };
   const babHarta = (harta: HartaGharqa) => {
-    const sebut = sebutHartaGharqa(graf, hasil, harta, penyusun);
+    const sebut = sebutHartaGharqa(graf, hasil, harta, penyusun, opsi.sebutanOrang);
     return {
     judul: teksKamus(penyusun, 'narasi.gharqa.judul.harta', { mayit: teksSebut(sebut(harta.mayit)) }),
     daftarBaris: [
@@ -242,12 +242,12 @@ export const teksSebut = (potongan: Potongan): string => potongan.teks;
  * Sebutan untuk satu harta gharqa. Harta mayit pertama memakai sebutan bersama; harta mayit lain menyebut ahli warisnya
  * relatif ke mayit itu ("Ibu (dari almarhum kedua)"), bukan ke mayit pertama (HSL-115).
  */
-export function sebutHartaGharqa(graf: GrafKeluarga, hasil: GharqaSelesai, harta: HartaGharqa, penyusun: Penyusun): Sebut {
-  const bersama = sebutGharqa(graf, hasil, penyusun);
+export function sebutHartaGharqa(graf: GrafKeluarga, hasil: GharqaSelesai, harta: HartaGharqa, penyusun: Penyusun, sebutanOrang?: SebutanOrang): Sebut {
+  const bersama = sebutGharqa(graf, hasil, penyusun, sebutanOrang);
   const semuaHarta = hasil.status === 'OK' ? hasil.harta : hasil.skenario.flatMap(skenario => skenario.harta);
   if (harta.mayit === semuaHarta[0]!.mayit || harta.daftarStatus.length === 0) return bersama;
   const semuaDunia = semuaHarta.flatMap(satu => satu.daftarDunia ?? []);
-  const sendiri = buatSebut(graf, harta.daftarStatus, penyusun, id => sebutanSumber(semuaDunia, graf, id, penyusun));
+  const sendiri = buatSebut(graf, harta.daftarStatus, penyusun, id => sebutanSumber(semuaDunia, graf, id, penyusun), sebutanOrang);
   const mayitBersama = bersama(harta.mayit).teks;
   const mayit = graf.orang[harta.mayit]?.nama ? mayitBersama : mayitBersama.charAt(0).toLowerCase() + mayitBersama.slice(1);
   return id => {
