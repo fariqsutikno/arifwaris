@@ -302,3 +302,44 @@ describe('Putaran perbaikan 1', () => {
     expect(document.activeElement).toBe(pilihan);
   });
 });
+
+describe('Putaran perbaikan 2', () => {
+  const isian = () => screen.getByLabelText<HTMLInputElement>('Total tirkah');
+  const isi = (value: string) => { fireEvent.change(isian(), { target: { value } }); fireEvent.blur(isian()); };
+  const diHarta = () => screen.queryByLabelText('Total tirkah');
+  const langkahHarta = () => render(<PapanWizard kasus={{ ...kasusBaru('L'), pintu: 'baru' }} langkah={2} />);
+
+  it('Q3: pesan penolakan uang menahan Lanjut sekali; yang kedua jalan', () => {
+    langkahHarta();
+    isi('15');
+    isi('15a');
+    lanjut();
+    expect(document.activeElement).toBe(isian());
+    lanjut();
+    expect(diHarta()).toBeNull();
+  });
+
+  it('Q4: sesudah isinya diubah, ditegur lagi', () => {
+    langkahHarta();
+    isi('15');
+    isi('15a');
+    lanjut();
+    isi('15b');
+    lanjut();
+    expect(diHarta()).toBeTruthy();
+    lanjut();
+    expect(diHarta()).toBeNull();
+  });
+
+  it('Q4: tahun yang diubah lalu kembali setengah jadi ditegur lagi', () => {
+    render(<PapanWizard kasus={{ ...kasusBaru('L'), pintu: 'baru' }} />);
+    const tahun = document.querySelector<HTMLInputElement>('.isian-tahun input')!;
+    const isiTahun = (value: string) => { fireEvent.change(tahun, { target: { value } }); fireEvent.blur(tahun); };
+    isiTahun('19');
+    lanjut();
+    isiTahun('1');
+    isiTahun('19');
+    lanjut();
+    expect(diHarta()).toBeNull();
+  });
+});

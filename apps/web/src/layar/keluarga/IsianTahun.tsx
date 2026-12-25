@@ -5,7 +5,7 @@
 import { useId, useState } from 'react';
 import type { TanggalKira } from '../../kasus';
 import { angkaLatin, t } from '../../terjemah';
-import { gulirKe } from './gulir';
+import { lupakanTeguran } from '../../ui/tahanIsian';
 
 const PANJANG_TAHUN = 4;
 const TAHUN_TERAWAL = 1900;
@@ -31,25 +31,12 @@ export function IsianTahun({ label, petunjuk, contoh, fokus, nilai, saatUbah }: 
   return (
     <label className="isian isian-tahun">
       <span id={`${id}-label`}>{label}{petunjuk && <> <span className="opsional">{petunjuk}</span></>}</span>
-      <input autoFocus={fokus} inputMode="numeric" autoComplete="off" value={teks} {...(contoh ? { placeholder: contoh } : {})} aria-invalid={galat ? true : undefined} onChange={event => ubahTeks(event.target.value)}
-        onBlur={() => setDitinggalkan(true)} data-setengah={setengah || undefined}
+      <input autoFocus={fokus} inputMode="numeric" autoComplete="off" value={teks} {...(contoh ? { placeholder: contoh } : {})} aria-invalid={galat ? true : undefined} onChange={event => { lupakanTeguran(event.target); ubahTeks(event.target.value); }}
+        onBlur={() => setDitinggalkan(true)} data-tahan={setengah || undefined}
         aria-labelledby={`${id}-label`} aria-describedby={galat ? `${id}-galat` : undefined} />
       {galat && <span className="isian-salah" role="alert" id={`${id}-galat`}>{galat}</span>}
     </label>
   );
-}
-
-/**
- * Dipanggil sebelum Lanjut/Selesai. Tahun setengah jadi tidak tersimpan, jadi ditahan sekali dengan fokus ke kotaknya
- * (pesannya sudah tampil sejak kotak ditinggalkan). Ketukan kedua jalan: tahun boleh kosong.
- */
-export function tahanTahunSetengah(): boolean {
-  const kotak = document.querySelector<HTMLInputElement>('.isian-tahun input[data-setengah]');
-  if (!kotak || kotak.dataset['ditegur'] === kotak.value) return false;
-  kotak.dataset['ditegur'] = kotak.value;
-  kotak.focus();
-  gulirKe(kotak);
-  return true;
 }
 
 const tahunWajar = (angka: string) => angka.length === PANJANG_TAHUN && Number(angka) >= TAHUN_TERAWAL && Number(angka) <= new Date().getFullYear();

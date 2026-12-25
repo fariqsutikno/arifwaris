@@ -22,7 +22,7 @@ import { BelumPasti } from './periksa/BelumPasti';
 import { KisahHarta } from './periksa/KisahHarta';
 import { UbahDipandu } from './periksa/UbahDipandu';
 import { gulirKe } from './keluarga/gulir';
-import { tahanTahunSetengah } from './keluarga/IsianTahun';
+import { tahanIsianBermasalah } from '../ui/tahanIsian';
 import { LangkahKondisi } from './LangkahKondisi';
 import { LangkahHarta } from './wizard/LangkahHarta';
 import { KewajibanOpsional } from './wizard/KewajibanOpsional';
@@ -54,7 +54,7 @@ export function Wizard({ keadaan, kirim }: { keadaan: KeadaanAplikasi; kirim: (a
   const alasan = alasanBelumLengkap(kasus, langkah);
   const isiKeluarga = nyata && langkah === 3;
   const saatLanjut = () => {
-    if (tahanTahunSetengah()) return;
+    if (tahanIsianBermasalah()) return;
     // Janin belum lahir: pilihan menunggu dulu ([R13-17]), kecuali sudah dipilih.
     if (langkah === TOTAL_LANGKAH) return kirim({ jenis: 'KE_LAYAR', layar: kasus && adaJaninBelumLahir(kasus) && !kasus.pilihanJanin ? 'cerita' : 'hasil' });
     kirim({ jenis: 'KE_LANGKAH', langkah: langkah + 1 });
@@ -88,7 +88,7 @@ export function Wizard({ keadaan, kirim }: { keadaan: KeadaanAplikasi; kirim: (a
     kemungkinan: { label: t('hitung.periksa.hitung_kemungkinan'), sebagai: 'tombol' as const },
     hitung: { label: t('hitung.periksa.hitung'), sebagai: 'tombol' as const },
   }[periksa.aksi.jenis];
-  const aksiLanjut = dariPeriksa ? { label: t('hitung.periksa.kembali_ke_periksa'), sebagai: 'tombol' as const, saatKlik: () => kirim({ jenis: 'KE_LANGKAH', langkah: TOTAL_LANGKAH }) }
+  const aksiLanjut = dariPeriksa ? { label: t('hitung.periksa.kembali_ke_periksa'), sebagai: 'tombol' as const, saatKlik: () => { if (!tahanIsianBermasalah()) kirim({ jenis: 'KE_LANGKAH', langkah: TOTAL_LANGKAH }); } }
     : aksiPeriksa ? { ...aksiPeriksa, saatKlik: saatKlikPeriksa } : {
     label: berikut ? t('hitung.lanjut_nama', { nama: berikut.nama }) : t('hitung.lihat_hasil'),
     sebagai: 'tombol' as const,

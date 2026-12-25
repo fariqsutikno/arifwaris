@@ -2,6 +2,7 @@
 // Nilai diserahkan sebagai bigint; kursor dijaga tetap setelah digit yang sama supaya mengetik di tengah tidak melompat.
 
 import { useLayoutEffect, useRef, useState, type ReactNode } from 'react';
+import { lupakanTeguran } from '../../ui/tahanIsian';
 import { InfoTip } from '../../ui/Tooltip';
 import { angkaLatin, t } from '../../terjemah';
 import { MAKS_DIGIT_UANG, normalkanTempelan, pisahTitik, uraiRupiah, type SebabTolak } from './bacaRupiah';
@@ -63,7 +64,9 @@ export function IsianUang({ id, label, nilai, saatUbah, keterangan, info, besar,
           })}
           {...(pesanGalat ? { 'aria-invalid': true } : {})}
           {...(pesanGalat || keterangan ? { 'aria-describedby': [pesanGalat && `${id}-galat`, keterangan && `${id}-ket`].filter(Boolean).join(' ') } : {})}
+          data-tahan={catatan?.sebab ? true : undefined}
           onChange={event => {
+            lupakanTeguran(event.target);
             const { selectionStart } = event.target;
             const value = angkaLatin(event.target.value);
             const ditempel = (event.nativeEvent as InputEvent).inputType === 'insertFromPaste';
