@@ -40826,6 +40826,13 @@
    "id": "Tahunnya sudah diisi: {dulu} wafat {tahun_dulu}, {kemudian} wafat {tahun_kemudian}. Kalau keliru, ubah tahunnya di langkah Periksa.",
    "ar": null,
    "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.isian.ket.anak_bersama_di_kartunya",
+   "halaman": "hitung",
+   "id": "Kalau ada anak bersama {orang} yang belum tercatat, tambahkan di kartu {orang}.",
+   "ar": null,
+   "versiTerbit": 873
   }
  ]
 }

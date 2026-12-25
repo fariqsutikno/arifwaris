@@ -319,10 +319,13 @@ function kalimatAnak(l: Lembar, dari: IdOrang, lama: IdOrang[], tingkat: number)
   const pendekSendiri = lama.length ? t('hitung.isian.pendek.anak_lain') : t('hitung.kanvas.pendek_anak');
   const pendekSusulan = lama.length ? t('hitung.isian.pendek.anak_orang_lain', { orang: orangPendek }) : t('hitung.isian.pendek.anak_orang', { orang: orangPendek });
   const keteranganBaru = sendiri ? t('hitung.isian.ket.anak_kandung') : t('hitung.isian.ket.anak_ikut');
+  // Anak yang ditambahkan di kartu ini tidak dianggap anak suami atau istrinya: anak bersama ditambahkan di kartu mereka.
+  const orangTuaLain = sendiri ? gabung(orangTuaBerkartu(l).map(id => sebutan(l.kasus, id))) : '';
   return {
     pendek: sendiri ? pendekSendiri : pendekSusulan,
     teks: lama.length ? t('hitung.isian.tanya.anak_lain', { orang }) : t('hitung.isian.tanya.anak', { orang }),
-    keterangan: lama.length ? sudahTercatat(l.kasus, lama) : keteranganBaru,
+    keterangan: [lama.length ? sudahTercatat(l.kasus, lama) : keteranganBaru,
+      ...(orangTuaLain ? [t('hitung.isian.ket.anak_bersama_di_kartunya', { orang: orangTuaLain })] : [])].join(' '),
     ...(sendiri ? {} : { tambahan: { tingkat, sebab } }),
   };
 }

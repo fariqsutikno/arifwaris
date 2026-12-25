@@ -205,3 +205,13 @@ describe('I3: cucu yang terhalang di harta kakeknya ditanya anaknya, walau ayahn
     expect([hasil[cucuPr], hasil[cicit]]).toEqual(['13/36', '1/12']);
   });
 });
+
+test('M2: kartu istri menyebut di mana anak bersama yang terlupa ditambahkan', () => {
+  let k = berharta(240n);
+  let istri: IdOrang;
+  [k, istri] = tambah(k, `pasangan:${PW}`, 'ISTRI', 'sesudah');
+  expect(tanya(k, `anak:${istri}`).keterangan).toContain('tambahkan di kartu almarhum');
+  expect(tanya(k, `anak:${PW}`).keterangan).not.toContain('tambahkan');
+  [k] = tambah(k, `anak:${PW}`, 'ANAK_PR');
+  expect(tanya(k, `anak:${istri}`).keterangan).toContain('tambahkan di kartu almarhum');
+});
