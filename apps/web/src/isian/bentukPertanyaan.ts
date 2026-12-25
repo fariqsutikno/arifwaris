@@ -43,9 +43,9 @@ export interface Susunan {
   jawab: Record<string, string>;
   tercatat: Set<IdOrang>;
   ditanyaAgama: Set<IdOrang>;
-  /** Orang yang semua anaknya sudah ditanyakan, lewat pertanyaan anak atau pertanyaan saudara anaknya. */
   /** Pasangan orang tua yang sudah ditanyakan saudaranya; dua almarhum bersaudara cukup ditanya sekali. */
   ditanyaAnakSiapa: Set<string>;
+  /** Orang yang semua anaknya sudah ditanyakan, lewat pertanyaan anak atau pertanyaan saudara anaknya. */
   anakDiketahui: Set<IdOrang | undefined>;
 }
 

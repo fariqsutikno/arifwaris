@@ -245,6 +245,11 @@ function jawabOrangTua(kasus: Kasus, anak: IdOrang, slot: 'idAyah' | 'idIbu', id
 function lepaskanSaudara(kasus: Kasus, anak: IdOrang, slot: 'idAyah' | 'idIbu', lama: IdOrang): Kasus {
   const ortuLain = kasus.graf.orang[anak]![slot === 'idAyah' ? 'idIbu' : 'idAyah'];
   if (!ortuLain || ditanyaDiKartuSendiri(kasus, lama, ortuLain)) return kasus;
+  // Jawaban "anak siapa" dibuat di kartu almarhum pertama dari pasangan itu; koreksi di kartu sesudahnya hanya mengenai dirinya.
+  const slotLain = slot === 'idAyah' ? 'idIbu' : 'idAyah';
+  const penanya = daftarAlmarhum(kasus).find(id => id === anak
+    || (kasus.graf.orang[id]![slot] === lama && kasus.graf.orang[id]![slotLain] === ortuLain));
+  if (penanya !== anak) return kasus;
   const jenis = slot === 'idAyah' ? 'ayah' : 'ibu';
   const awalan = `anakSiapa:${lama}:`;
   const jawaban = Object.entries(kasus.jawaban ?? {});
@@ -272,7 +277,11 @@ export function jawabAnakSiapa(kasus: Kasus, p: Pertanyaan, id: IdOrang, ya: boo
   const slot = kasus.graf.orang[p.milik]!.jenisKelamin === 'L' ? 'idAyah' : 'idIbu';
   const { [slot]: _lama, ...sisa } = kasus.graf.orang[id]!;
   const orang = { ...kasus.graf.orang, [id]: ya ? { ...sisa, [slot]: p.milik } : sisa };
-  return catat({ ...kasus, graf: { ...kasus.graf, orang } }, { [`anakSiapa:${p.milik}:${id}`]: ya ? 'ya' : 'tidak' });
+  // Pilihan ibu atau ayah di kartu orang itu sendiri ikut, supaya kedua kartu tidak bertentangan.
+  const pilihan = `${slot === 'idAyah' ? 'ayah' : 'ibu'}:${id}`;
+  const lama = kasus.jawaban?.[pilihan];
+  return catat({ ...kasus, graf: { ...kasus.graf, orang } }, { [`anakSiapa:${p.milik}:${id}`]: ya ? 'ya' : 'tidak',
+    ...(lama !== undefined && (ya || lama === p.milik) ? { [pilihan]: ya ? p.milik : 'lain' } : {}) });
 }
 
 // ─── Merapikan ────────────────────────────────────────────────────────────────

@@ -179,3 +179,25 @@ describe('kalimatnya menyebut almarhum, bukan orang tuanya', () => {
     expect(tanya.pilihanAnak!.ya).toBe(`${kata[0]!.toUpperCase()}${kata.slice(1)} sama`);
   });
 });
+
+it('mengoreksi ayah almarhum kedua tidak menyentuh jawaban "anak siapa" di kartu pertama', () => {
+  const awal = susun(kasusBaru('P'), [PW, 'AYAH', 'sebelum'], [PW, 'IBU', 'sebelum'], [PW, 'SUAMI', 'sebelum'],
+    [PW, 'ANAK_LK', 'sesudah'], [PW, 'ANAK_LK', 'sesudah'], [PW, 'ANAK_LK'], [PW, 'ANAK_PR']);
+  const [, , suami, anak1, anak2, anak3, anakPr] = awal.id as [IdOrang, IdOrang, IdOrang, IdOrang, IdOrang, IdOrang, IdOrang];
+  const diKartuSatu = jawabBerurut(jawabOrangTua(awal.kasus, 'ayah', anak1, suami), suami, false, true, false);
+  const salah = jawabOrangTua(diKartuSatu, 'ayah', anak2, suami);
+  const koreksi = jawabOrangTua(salah, 'ayah', anak2, 'lain');
+  expect(koreksi.graf.orang[anak3]!.idAyah).toBe(suami);
+  expect([anak2, anak3, anakPr].map(id => koreksi.jawaban![`anakSiapa:${suami}:${id}`])).toEqual(['tidak', 'ya', 'tidak']);
+});
+
+it('"ayahnya sama" di kartu saudaranya memperbarui pilihan "orang lain" di kartu orang itu', () => {
+  const awal = duaAlmarhum();
+  const lain = jawabOrangTua(awal.kasus, 'ayah', awal.anak2, 'lain');
+  const p = tanyaBersama(lain, awal.suami)!;
+  const sama = jawabAnakSiapa(lain, p, awal.anak2, true);
+  expect(sama.jawaban![`ayah:${awal.anak2}`]).toBe(awal.suami);
+  const lagi = jawabAnakSiapa(sama, p, awal.anak2, false);
+  expect(lagi.jawaban![`ayah:${awal.anak2}`]).toBe('lain');
+  expect(lagi.graf.orang[awal.anak2]!.idAyah).toBeUndefined();
+});
