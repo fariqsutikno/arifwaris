@@ -27,10 +27,12 @@ it('teks yang akan mengubah angka (huruf, desimal, minus) ditolak dengan pesan, 
   fireEvent.change(isian, { target: { value: '12' } });
   for (const teks of ['12a3', '1,5', '-5000']) {
     fireEvent.change(isian, { target: { value: teks } });
-    expect(isian.value).toBe('12');
+    expect(isian.value).toBe(teks);
+    expect(terakhir.tirkah.kotor).toBe(12n);
     expect(screen.getByText(/Tulis |tidak bisa minus/)).toBeTruthy();
   }
   fireEvent.change(isian, { target: { value: 'Rp 1.500.000,00' } });
+  fireEvent.blur(isian);
   expect(isian.value).toBe('1.500.000');
   expect(screen.queryByText(/Tulis |tidak bisa minus/)).toBeNull();
 });

@@ -32,31 +32,40 @@ interface Props {
 export function IsianUang({ id, label, nilai, saatUbah, keterangan, info, besar, galat, ketukan, tampilkanNol }: Props) {
   const isian = useRef<HTMLInputElement>(null);
   const digitSebelumKursor = useRef<number | null>(null);
-  const [ditolak, setDitolak] = useState<SebabTolak>();
-  const pesanGalat = galat ?? (ditolak && pesanTolak(ditolak));
+  // `teks` = draf yang ditampilkan apa adanya: yang ditolak atau berkoma. Kalau dibuang dari kotak, ketikan berikutnya
+  // menyambung ke angka lama ("1500,50" jadi 150.050). `nilai` = yang tersimpan saat catatan dibuat.
+  const [catatan, setCatatan] = useState<{ teks?: string; sebab?: SebabTolak; nilai: bigint }>();
+  // Nilai diubah dari luar (Tambah cepat, Kosongkan): draf dan pesannya basi.
+  if (catatan && catatan.nilai !== nilai) setCatatan(undefined);
+  const draf = catatan?.teks;
+  const pesanGalat = galat ?? (catatan?.sebab && pesanTolak(catatan.sebab));
 
   useLayoutEffect(() => {
     const elemen = isian.current;
     if (!elemen || digitSebelumKursor.current === null || document.activeElement !== elemen) return;
     elemen.setSelectionRange(...Array(2).fill(posisiSetelahDigit(elemen.value, digitSebelumKursor.current)) as [number, number]);
     digitSebelumKursor.current = null;
-  }, [nilai]);
+  }, [nilai, draf]);
 
   return (
     <div className={besar ? 'isian-uang besar' : 'isian-uang'}>
       <div className="label-isian"><label htmlFor={id}>{label}</label>{info && <InfoTip label={t('hitung.tentang_label', { label })}>{info}</InfoTip>}</div>
       <div className={['kotak-uang', pesanGalat && 'galat', ketukan && `kedip-${ketukan.kali % 2}`].filter(Boolean).join(' ')}>
         <span className="prefix-uang" aria-hidden="true">{t('hitung.rp_3')}</span>
-        <input id={id} ref={isian} inputMode="numeric" autoComplete="off" placeholder="0" value={tampilkanNol && nilai === 0n ? '0' : teksRibuan(nilai)}
+        <input id={id} ref={isian} inputMode="numeric" autoComplete="off" placeholder="0" value={draf ?? (tampilkanNol && nilai === 0n ? '0' : teksRibuan(nilai))}
+          onBlur={() => setCatatan(lama => lama?.sebab && { sebab: lama.sebab, nilai: lama.nilai })}
           {...(pesanGalat ? { 'aria-invalid': true } : {})}
           {...(pesanGalat || keterangan ? { 'aria-describedby': [pesanGalat && `${id}-galat`, keterangan && `${id}-ket`].filter(Boolean).join(' ') } : {})}
           onChange={event => {
             const { selectionStart } = event.target;
             const value = angkaLatin(event.target.value);
-            const diterima = uraiRupiah((event.nativeEvent as InputEvent).inputType === 'insertFromPaste' ? normalkanTempelan(value) : value);
-            setDitolak(typeof diterima === 'string' ? diterima : undefined);
-            if (typeof diterima === 'string') return;
-            digitSebelumKursor.current = value.slice(0, selectionStart ?? value.length).replace(/\D/g, '').length;
+            const ditempel = (event.nativeEvent as InputEvent).inputType === 'insertFromPaste';
+            const diterima = uraiRupiah(ditempel ? normalkanTempelan(value) : value);
+            if (typeof diterima === 'string') return setCatatan({ teks: value, sebab: diterima, nilai });
+            // Tempelan yang sah sudah utuh, jadi langsung diformat.
+            const masihDiketik = !ditempel && value.includes(',');
+            setCatatan(masihDiketik ? { teks: value, nilai: diterima } : undefined);
+            if (!masihDiketik) digitSebelumKursor.current = value.slice(0, selectionStart ?? value.length).replace(/\D/g, '').length;
             saatUbah(diterima, !/\d/.test(value));
           }} />
       </div>
