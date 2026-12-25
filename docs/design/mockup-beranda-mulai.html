@@ -179,6 +179,6 @@ function gambar(){
   const d=DATA[pilih.u];document.getElementById('j1').textContent=d.judul;document.getElementById('isi').innerHTML=GAMBAR[pilih.v](d);
   document.querySelectorAll('[data-atur] button').forEach(b=>b.setAttribute('aria-pressed',pilih[b.parentNode.dataset.atur]===b.dataset.v));
 }
-document.addEventListener('click',e=>{const b=e.target.closest('[data-atur] button');if(b){pilih[b.parentNode.dataset.atur]=b.dataset.v;history.replaceState(null,'','?'+new URLSearchParams(pilih));gambar()}else if(e.target.closest('a'))e.preventDefault()});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-atur] button');if(b){pilih[b.parentNode.dataset.atur]=b.dataset.v;gambar()}else if(e.target.closest('a'))e.preventDefault()});
 gambar();
 </script></body></html>
