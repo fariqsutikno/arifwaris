@@ -1,15 +1,15 @@
 // Siapa yang perlu ditanya diputuskan engine, sama untuk almarhum pertama maupun berikutnya. Menerima Kasus, almarhum yang
 // hartanya diuji, dan posisi kerabat; menyerahkan ya/tidak. Aturan hajb tetap di engine.
 
-import type { IdOrang, KunciAhliWaris } from '@waris/engine';
+import type { IdOrang, KunciAhliWaris, Orang } from '@waris/engine';
 import type { Kasus } from '../kasus';
 import { tambahAhliWaris } from '../checklist';
 import { sekali } from '../keadaanDasar';
 import { bagianPerOrang, menerima, posisiPerluDitanya } from '../ujiHipotetis';
 import { sudahWafatSaat, tanpaJanin } from './kerabat';
 
-/** Orang belum pasti dicoba satu per satu sampai batas ini; lebih dari itu cukup semua hidup atau semua wafat. */
-const MAKS_BELUM_PASTI_DIUJI = 3;
+/** Orang belum pasti dicoba dalam semua kombinasinya sampai batas ini (tiga yang hilang atau dua janin); lebih dari itu semuanya disamakan. */
+const MAKS_DUNIA_DIUJI = 9;
 const MAKS_INGATAN = 5000;
 const ID_JANIN_UJI = 'UJI_JANIN';
 
@@ -52,25 +52,31 @@ function dikurangiDi(kasus: Kasus, milik: IdOrang, kunci: KunciAhliWaris): IdOra
   }).map(([id]) => id);
 }
 
-/** [R13-1] Janin `idIbu` (laki-laki atau perempuan) akan mewarisi `milik`. */
+/** [R13-1] Janin `idIbu` (laki-laki atau perempuan) akan mewarisi `milik`. Janin yang sudah tercatat tidak ikut menilai kehamilannya sendiri. */
 export const perluJanin = (kasus: Kasus, milik: IdOrang, idIbu: IdOrang, idAyah?: IdOrang): boolean =>
-  ingat(saatWafat(kasus, milik), `janin|${idIbu}|${idAyah ?? ''}`, keadaan => dunia(keadaan).some(satu =>
+  ingat(saatWafat(tanpaJanin(kasus, idIbu), milik), `janin|${idIbu}|${idAyah ?? ''}`, keadaan => dunia(keadaan).some(satu =>
     (['L', 'P'] as const).some(jenisKelamin => menerima(denganJanin(satu, jenisKelamin, idIbu, idAyah), ID_JANIN_UJI, milik))));
 
 const denganJanin = (kasus: Kasus, jenisKelamin: 'L' | 'P', idIbu: IdOrang, idAyah?: IdOrang): Kasus => ({ ...kasus, graf: { ...kasus.graf,
   orang: { ...kasus.graf.orang, [ID_JANIN_UJI]: { id: ID_JANIN_UJI, jenisKelamin, statusHidup: 'hidup', agama: 'islam', idIbu, ...(idAyah ? { idAyah } : {}) } } } });
 
-/** "Belum tahu" tidak berarti "tanya semuanya": yang belum tahu atau hilang dicoba sebagai hidup dan sebagai wafat [R13-6]. */
+/** "Belum tahu" tidak berarti "tanya semuanya": yang belum tahu atau hilang dicoba sebagai hidup dan wafat [R13-6], janin menurut taqdirnya [R13-3]. */
 const dunia = sekali((kasus: Kasus): Kasus[] => {
-  const dasar = tanpaJanin(kasus);
-  const belumPasti = Object.values(dasar.graf.orang)
-    .filter(orang => orang.statusHidup === 'tidakDiketahui' || orang.statusHidup === 'mafqud').map(orang => orang.id);
-  const coba = ['hidup', 'wafat'] as const;
-  if (belumPasti.length > MAKS_BELUM_PASTI_DIUJI) return coba.map(status => dengan(dasar, belumPasti, status));
-  return belumPasti.reduce<Kasus[]>((daftar, id) => daftar.flatMap(satu => coba.map(status => dengan(satu, [id], status))), [dasar]);
+  const belumPasti = Object.values(kasus.graf.orang).filter(orang => taqdirDari(orang).length > 0);
+  const semuaDunia = belumPasti.reduce((jumlah, orang) => jumlah * taqdirDari(orang).length, 1);
+  if (semuaDunia > MAKS_DUNIA_DIUJI) {
+    return TAQDIR_JANIN.map(taqdir => belumPasti.reduce((satu, { id, statusHidup }) =>
+      dengan(satu, id, statusHidup === 'dalamKandungan' ? taqdir : { statusHidup: taqdir.statusHidup }), kasus));
+  }
+  return belumPasti.reduce<Kasus[]>((daftar, orang) => daftar.flatMap(satu => taqdirDari(orang).map(taqdir => dengan(satu, orang.id, taqdir))), [kasus]);
 });
-const dengan = (kasus: Kasus, ids: IdOrang[], statusHidup: 'hidup' | 'wafat'): Kasus => ({ ...kasus, graf: { ...kasus.graf,
-  orang: { ...kasus.graf.orang, ...Object.fromEntries(ids.map(id => [id, { ...kasus.graf.orang[id]!, statusHidup }])) } } });
+type Taqdir = { statusHidup: 'hidup' | 'wafat'; jenisKelamin?: 'L' | 'P' };
+const TAQDIR_ORANG: Taqdir[] = [{ statusHidup: 'hidup' }, { statusHidup: 'wafat' }];
+const TAQDIR_JANIN: Taqdir[] = [{ statusHidup: 'wafat' }, { statusHidup: 'hidup', jenisKelamin: 'L' }, { statusHidup: 'hidup', jenisKelamin: 'P' }];
+const taqdirDari = ({ statusHidup }: Orang): Taqdir[] =>
+  (statusHidup === 'dalamKandungan' ? TAQDIR_JANIN : statusHidup === 'tidakDiketahui' || statusHidup === 'mafqud' ? TAQDIR_ORANG : []);
+const dengan = (kasus: Kasus, id: IdOrang, taqdir: Taqdir): Kasus => ({ ...kasus, graf: { ...kasus.graf,
+  orang: { ...kasus.graf.orang, [id]: { ...kasus.graf.orang[id]!, ...taqdir } } } });
 
 /** Uji engine diulang tiap ketukan padahal jawabannya jarang berubah; nama tidak memengaruhi hasil, jadi tidak ikut kunci. */
 const ingatan = new Map<string, unknown>();

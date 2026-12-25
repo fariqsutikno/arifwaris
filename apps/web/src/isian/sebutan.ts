@@ -16,7 +16,9 @@ export function sebutan(kasus: Kasus, id: IdOrang): string {
   if (id === idPewaris) return dasar.toLowerCase();
   // Anak dari ayah beristri lebih dari satu: ibunya disebut kalau sudah diketahui.
   const ibuPerluDisebut = idAyah === idPewaris && idIbu && !orang[idIbu]!.penghubung && pasanganDari(kasus, idPewaris).length > 1;
-  return ibuPerluDisebut ? sebutanDari(dasar, sebutan(kasus, idIbu)) : dasar;
+  if (!ibuPerluDisebut) return dasar;
+  // [R13-1] satu catatan janin per ibu, jadi ibunya sudah cukup membedakan; tanpa "ke-N".
+  return sebutanDari(orang[id]!.statusHidup === 'dalamKandungan' ? t('hitung.nama.janin') : dasar, sebutan(kasus, idIbu));
 }
 
 /** Nama tidak wajib; hanya diminta bila sebutannya bernomor (ada yang sejenis) atau orangnya akan punya kartu sendiri. */

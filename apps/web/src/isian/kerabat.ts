@@ -47,8 +47,9 @@ function kejadianWafat(kasus: Kasus, mayit: IdOrang): { kejadian: IdOrang[][]; g
 export const orangNyata = ({ graf }: Kasus): IdOrang[] =>
   Object.values(graf.orang).filter(o => !o.penghubung && o.statusHidup !== 'dalamKandungan' && o.id !== graf.idPewaris).map(o => o.id);
 
-export const tanpaJanin = (kasus: Kasus): Kasus => ({ ...kasus, graf: { ...kasus.graf,
-  orang: Object.fromEntries(Object.entries(kasus.graf.orang).filter(([, o]) => o.statusHidup !== 'dalamKandungan')) } });
+/** `idIbu` diisi: hanya janin ibu itu yang dikeluarkan. */
+export const tanpaJanin = (kasus: Kasus, idIbu?: IdOrang): Kasus => ({ ...kasus, graf: { ...kasus.graf,
+  orang: Object.fromEntries(Object.entries(kasus.graf.orang).filter(([, o]) => o.statusHidup !== 'dalamKandungan' || (idIbu !== undefined && o.idIbu !== idIbu))) } });
 
 /** Ikut terhapus: keturunannya (bukan anak dari pasangan yang dihapus) dan orang yang dicatat di kartunya sendiri. Janin ikut, tapi tidak disebut. */
 export function cabangLengkap(kasus: Kasus, idTanya: string, awal: IdOrang): IdOrang[] {
