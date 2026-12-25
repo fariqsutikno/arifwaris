@@ -5,6 +5,7 @@
 
 import { DAFTAR_RULESET, orangDalamKejadian } from '@waris/engine';
 import type { GrafKeluarga, IdOrang, InputTirkah, KeadaanGharqa, KejadianGharqa, KejadianWafat, Orang, PenyebabWafat, Pernikahan, Ruleset } from '@waris/engine';
+import { migrasiJawaban } from './migrasiJawaban.js';
 
 export const SATUAN_PEMBULATAN = [1n, 100n, 1000n] as const;
 // Rincian harta hanya alat bantu mengisi total; engine tetap menerima `tirkah.kotor`.
@@ -265,7 +266,7 @@ function bacaKasus(data: unknown): Kasus {
     ...(wafatSesudahDibagi ? { wafatSesudahDibagi } : {}), ...(dikandungSetelahWafat ? { dikandungSetelahWafat } : {}),
     ...(pilihanJanin ? { pilihanJanin } : {}), ...(sudahDiterima ? { sudahDiterima } : {}), ...(objek.nama ? { nama: objek.nama } : {}),
   };
-  return rapikanKeadaan(kasus);
+  return rapikanKeadaan(versi === 5 ? kasus : migrasiJawaban(kasus, versi < 4));
 }
 
 /** Kasus v1–v3 (alur Babak): checklist lama menanyakan semua peran, jadi semua kelompok tiap almarhum dianggap dijawab. */
