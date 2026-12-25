@@ -393,7 +393,7 @@ describe('X2: kehamilan ditanya bila janinnya mengubah bagian siapa pun, dan dar
   });
 });
 
-test('X2: menjawab "hamil" lagi di kartu berikutnya mempertahankan janin dan jawaban siapa ayahnya', () => {
+test('X2: menyelesaikan kartu berikutnya mempertahankan janin dan jawaban siapa ayahnya', () => {
   let k = berharta(720n);
   let ibu: IdOrang; let saudara: IdOrang;
   [k] = tetap(k, PW, 'AYAH', 'sebelum');
@@ -403,10 +403,9 @@ test('X2: menjawab "hamil" lagi di kartu berikutnya mempertahankan janin dan jaw
   k = pilih(lengkapiSebelum(k, `hamil:${PW}:${ibu}`), `hamil:${PW}:${ibu}`, 'ya');
   const janin = Object.values(k.graf.orang).find(o => o.statusHidup === 'dalamKandungan')!.id;
   k = pilih(k, `ayah:${janin}`, k.graf.orang[PW]!.idAyah!);
-  k = lengkapiSebelum(k, `hamil:${saudara}:${ibu}`);
-  const lagi = rapikanOrang(k, jawabPilihan(k, tanya(k, `hamil:${saudara}:${ibu}`), 'ya'));
-  expect(lagi.lenyap).toEqual([]);
-  expect(lagi.kasus.graf.orang[janin]).toEqual(k.graf.orang[janin]);
+  const selesai = lengkapi(k);
+  expect(idTanya(selesai)).not.toContain(`hamil:${saudara}:${ibu}`);
+  expect(selesai.graf.orang[janin]).toEqual(k.graf.orang[janin]);
 });
 
 describe('X2: perempuan hamil yang belum tercatat (istri lain ayah, janda anak) ditanyakan lewat ayah janinnya [R13-1]', () => {
@@ -527,14 +526,15 @@ describe('kehamilan yang ditanyakan di dua kartu: ayah wafat lebih dulu, ibu hid
     expect(bagian(lengkapi(dibatalkan))).toEqual({ [ibu]: '1/1' });
   });
 
-  test('diakui di kedua kartu lalu dibatalkan di kartu pertama: pengakuan kartu saudari tetap berlaku', () => {
+  test('sudah disebut di kartu pertama: kartu saudari tidak menanyakannya lagi, dan jawaban lamanya dibuang', () => {
     const { k, saudari, ayah, sebut } = duaKartu();
-    const kedua = sebut(sebut(k, saudari, true), PW, true);
-    expect(cari(kedua, `hamilLain:${saudari}`)?.calon ?? []).not.toContain(ayah);
-    const pertamaTidak = sebut(kedua, PW, false);
-    expect(adaJanin(pertamaTidak)).toBe(true);
-    expect(dicentang(pertamaTidak, tanya(pertamaTidak, `hamilLain:${saudari}`))).toEqual([ayah]);
-    expect(adaJanin(sebut(pertamaTidak, saudari, false))).toBe(false);
+    const idKedua = `hamilLain:${saudari}`;
+    const keduanya = sebut(sebut(k, saudari, true), PW, true);
+    expect(cari(keduanya, idKedua)?.calon ?? []).not.toContain(ayah);
+    expect(keduanya.jawaban![idKedua]).toBeUndefined();
+    const pertamaTidak = sebut(keduanya, PW, false);
+    expect(adaJanin(pertamaTidak)).toBe(false);
+    expect(tanya(pertamaTidak, idKedua).kurang).not.toBeNull();
   });
 
   test('almarhum yang kartunya mengakui ternyata masih hidup: janinnya tidak ikut dihitung diam-diam', () => {
@@ -567,15 +567,39 @@ describe('kehamilan yang ditanyakan di dua kartu: ayah wafat lebih dulu, ibu hid
     expect(bayi.map(id => lahir.graf.orang[id]!.idIbu)).toEqual([diakui.graf.orang[janin]!.idIbu, diakui.graf.orang[janin]!.idIbu]);
   });
 
-  test('ibu hamil waktu almarhum pertama wafat berarti juga hamil waktu saudari wafat, dan sebaliknya', () => {
+  // `dalamKandungan` = belum lahir sampai sekarang, jadi yang sudah dikandung waktu almarhum pertama wafat juga dikandung waktu saudari wafat.
+  test('ibu hamil waktu almarhum pertama wafat: kartu saudari tidak menanyakannya lagi, hanya ayah janinnya bila perlu', () => {
     const { k, ibu, saudari } = duaKartu();
     const [pertama, kedua] = [`hamil:${PW}:${ibu}`, `hamil:${saudari}:${ibu}`];
     const hamil = pilih(k, pertama, 'ya');
-    expect([hamil.jawaban![kedua], hamil.dikandungSetelahWafat]).toEqual(['ya', undefined]);
-    const pertamaTidak = pilih(hamil, pertama, 'tidak');
-    expect([pertamaTidak.jawaban![kedua], adaJanin(pertamaTidak)]).toEqual(['ya', true]);
-    const keduanyaTidak = pilih(hamil, kedua, 'tidak');
-    expect([keduanyaTidak.jawaban![pertama], adaJanin(keduanyaTidak)]).toEqual(['tidak', false]);
+    expect(cari(hamil, kedua)).toBeUndefined();
+    expect([hamil.jawaban![kedua], hamil.dikandungSetelahWafat]).toEqual([undefined, undefined]);
+    expect(idTanya(hamil).filter(id => id.startsWith('ayah:'))).toHaveLength(1);
+    const batal = pilih(hamil, pertama, 'tidak');
+    expect(adaJanin(batal)).toBe(false);
+    expect(tanya(batal, kedua).kurang).not.toBeNull();
+  });
+
+  test('"Tidak" di kartu saudari tidak mengubah jawaban kartu pertama', () => {
+    const { k, ibu, saudari } = duaKartu();
+    const kedua = `hamil:${saudari}:${ibu}`;
+    const bolakBalik = pilih(pilih(k, kedua, 'ya'), kedua, 'tidak');
+    expect(bolakBalik.jawaban![`hamil:${PW}:${ibu}`]).toBe('tidak');
+    expect(bagian(lengkapi(bolakBalik))).toEqual({ [ibu]: '1/1' });
+  });
+
+  test('kasus tersimpan yang memuat kedua jawaban: yang di kartu pertama berlaku', () => {
+    const { k, ayah, ibu, saudari } = duaKartu();
+    const [pertama, kedua] = [`hamil:${PW}:${ibu}`, `hamil:${saudari}:${ibu}`];
+    const diakui = pilih(k, pertama, 'ya');
+    const hamil = lengkapi(pilih(diakui, idTanya(diakui).find(id => id.startsWith('ayah:'))!, ayah));
+    for (const nilai of ['ya', 'tidak']) {
+      const tersimpan = { ...hamil, jawaban: { ...hamil.jawaban, [kedua]: nilai } };
+      expect(cari(tersimpan, kedua)).toBeUndefined();
+      const dibuka = terapkan(tersimpan, satu => ({ ...satu }));
+      expect(dibuka.jawaban).toEqual(hamil.jawaban);
+      expect(ditahan(dibuka)).toEqual(ditahan(hamil));
+    }
   });
 
   test('saudari sebapak dicatat sesudah janin istri lain ayah, lalu centangnya dilepas: ibu saudari itu tidak ikut terhapus', () => {

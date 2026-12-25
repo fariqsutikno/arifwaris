@@ -14,7 +14,7 @@ import {
 } from './bentukPertanyaan';
 import { anakDari, ditanyaDiKartuSendiri, janinLainDari, kartuPenyebut, mungkinOrangTuanya, orangDenganKunci, orangNyata, orangTetap, pasanganBerlaku, pasanganDari, singkirkan, sudahWafatSaat, tanpaJanin } from './kerabat';
 import { gabung, kapital, sebutan, sebutDiKartu, sebutPeran } from './sebutan';
-import { dikurangiOleh, perluDitanya, perluJanin, perluJaninLain, samaSiapaPunAyahnya, saatWafat } from './siapaDitanya';
+import { calonIbuDiKartu, dikurangiOleh, perluDitanya, perluJanin, perluJaninLain, samaSiapaPunAyahnya, saatWafat } from './siapaDitanya';
 import { alasanTahun, alasanWaktu, keadaanDi, kelompokBersama, labelBersama } from './waktuWafat';
 
 export { dicentang, kurangOrang, nilaiPilihan, petunjukOrang, sebutTetap, SEBUTAN_TETAP } from './bentukPertanyaan';
@@ -680,22 +680,28 @@ function tanyaHalLain(l: Lembar): void {
   tanyaSebabWafat(l, keluarga);
 }
 
-/** [R13-1] Hanya calon ibu yang janinnya bisa mewarisi; relevan atau tidaknya diuji ke engine. */
+/**
+ * [R13-1] Hanya calon ibu yang janinnya bisa mewarisi; relevan atau tidaknya diuji ke engine. Janin yang tercatat belum lahir
+ * sampai sekarang, jadi yang sudah diakui di kartu lebih awal pasti masih dikandung di kartu ini: tidak ditanyakan lagi.
+ */
 function tanyaKehamilan(l: Lembar): void {
   const { kasus, milik } = l;
-  for (const { idIbu, idAyahSah, calonAyah } of calonIbuJanin(saatWafat(tanpaJanin(kasus), milik), milik)) {
-    // Suaminya sudah wafat lebih dulu: kehamilannya sudah ditanyakan di kartu suaminya.
-    if (idAyahSah && idAyahSah !== milik && l.sudahLewat.has(idAyahSah)) continue;
+  const pemilikHarta = daftarPemilikHarta(kasus);
+  for (const { idIbu, idAyahSah, calonAyah } of calonIbuDiKartu(kasus, milik)) {
     const id = `hamil:${milik}:${idIbu}`;
-    if (!l.jawab[id] && ![idAyahSah, ...calonAyah].some(ayah => perluJanin(kasus, milik, idIbu, ayah))) continue;
     const orang = sebutan(kasus, idIbu);
-    tanyaPilih(l, { id, pendek: t('hitung.isian.pendek.kehamilan', { orang }), teks: t('hitung.isian.tanya.hamil', { almarhum: l.M, orang }),
-      pilihan: [['ya', t('hitung.kanvas.ya')], ['tidak', t('hitung.kanvas.tidak')]] });
-    const janin = Object.values(kasus.graf.orang).find(satu => satu.statusHidup === 'dalamKandungan' && satu.idIbu === idIbu);
-    // [KB 00 konvensi 4] ayahnya menentukan kandung, sebapak, atau seibu; ditanya hanya bila itu mengubah bagian.
-    if (janin && l.jawab[id] === 'ya' && (l.jawab[`ayah:${janin.id}`] || !samaSiapaPunAyahnya(kasus, milik, idIbu, calonAyah))) {
-      pilihOrangTua(l, janin.id, 'ayah', { orang: t('hitung.isian.sebut.janin_dari', { orang }) });
+    const sudahDiakui = pemilikHarta.slice(0, l.urutan).some(mayit => l.jawab[`hamil:${mayit}:${idIbu}`] === 'ya');
+    if (!sudahDiakui) {
+      if (!l.jawab[id] && ![idAyahSah, ...calonAyah].some(ayah => perluJanin(kasus, milik, idIbu, ayah))) continue;
+      tanyaPilih(l, { id, pendek: t('hitung.isian.pendek.kehamilan', { orang }), teks: t('hitung.isian.tanya.hamil', { almarhum: l.M, orang }),
+        pilihan: [['ya', t('hitung.kanvas.ya')], ['tidak', t('hitung.kanvas.tidak')]] });
+      if (l.jawab[id] !== 'ya') continue;
     }
+    const janin = Object.values(kasus.graf.orang).find(satu => satu.statusHidup === 'dalamKandungan' && satu.idIbu === idIbu);
+    // [KB 00 konvensi 4] ayahnya menentukan kandung, sebapak, atau seibu; ditanya di kartu pertama yang bagiannya berubah karenanya.
+    const ayahPenting = (mayit: IdOrang) => calonIbuDiKartu(kasus, mayit).some(calon => calon.idIbu === idIbu && !samaSiapaPunAyahnya(kasus, mayit, idIbu, calon.calonAyah));
+    const tetapTampil = !sudahDiakui && !!janin && !!l.jawab[`ayah:${janin.id}`] && !pemilikHarta.slice(l.urutan + 1).some(ayahPenting);
+    if (janin && (tetapTampil || ayahPenting(milik))) pilihOrangTua(l, janin.id, 'ayah', { orang: t('hitung.isian.sebut.janin_dari', { orang }) });
   }
 }
 

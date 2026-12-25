@@ -4,9 +4,9 @@
 import type { IdOrang, KunciAhliWaris, Orang } from '@waris/engine';
 import type { Kasus } from '../kasus';
 import { tambahAhliWaris } from '../checklist';
-import { sekali } from '../keadaanDasar';
+import { daftarPemilikHarta, sekali } from '../keadaanDasar';
 import { bagianPerOrang, menerima, posisiPerluDitanya } from '../ujiHipotetis';
-import { janinBerperan } from '../keadaanOrang';
+import { calonIbuJanin, janinBerperan } from '../keadaanOrang';
 import { janinLainDari, sudahWafatSaat, tanpaJanin } from './kerabat';
 
 /** Orang belum pasti dicoba dalam semua kombinasinya sampai batas ini (tiga yang hilang atau dua janin); lebih dari itu semuanya disamakan. */
@@ -72,6 +72,13 @@ export const perluJanin = (kasus: Kasus, milik: IdOrang, idIbu: IdOrang, idAyah?
   ingat(saatWafat(tanpaJanin(kasus, idIbu), milik), `janin|${idIbu}|${idAyah ?? ''}`, keadaan => dunia(keadaan).some(satu =>
     (['L', 'P'] as const).some(kelamin => menerima(denganJanin(satu, [kelamin], idIbu, idAyah), ID_JANIN_UJI, milik)
       || berkurangDi(satu, denganJanin(satu, [kelamin, kelamin], idIbu, idAyah)).length > 0)));
+
+/** [R13-1] Perempuan yang kehamilannya ditanyakan di kartu `milik`. Bila suaminya wafat lebih dulu, itu sudah ditanyakan di kartu suaminya. */
+export const calonIbuDiKartu = (kasus: Kasus, milik: IdOrang): ReturnType<typeof calonIbuJanin> => {
+  const pemilikHarta = daftarPemilikHarta(kasus);
+  const lebihDulu = new Set(pemilikHarta.slice(0, pemilikHarta.indexOf(milik)));
+  return calonIbuJanin(saatWafat(tanpaJanin(kasus), milik), milik).filter(({ idAyahSah }) => !idAyahSah || !lebihDulu.has(idAyahSah));
+};
 
 /** [R13-1] 13a.1: laki-laki yang anaknya dari perempuan lain, bila masih dalam kandungan, akan mewarisi `milik` atau mengurangi bagian orang lain. */
 export const perluJaninLain = (kasus: Kasus, milik: IdOrang, idAyah: IdOrang): boolean =>
