@@ -304,6 +304,8 @@ describe('yang ikut terhitung punya tempat, tanpa disebut dzawil arham', () => {
     expect(Object.values(bagian(buyut.kasus)).sort()).toEqual(['1/2', '1/2']);
     const tanya = cari(buyut.kasus, `kerabatLain:${PW}`)!;
     expect(tanya.orang).toEqual([buyut.id]);
+    expect(tanya.teks).toMatch(/^Apakah .+ punya kerabat lain\?$/);
+    expect(tanya.keterangan).toBe('Yang sudah tercatat di kasus ini ada di bawah.');
     // Tautan "ubah" di Periksa dan Hasil membuka pertanyaan tempat orangnya.
     expect(tempatOrang(buyut.kasus, buyut.id)).toEqual({ idTanya: `kerabatLain:${PW}`, milik: PW });
     for (const kartu of daftarKartu(buyut.kasus)) for (const p of kartu.daftar) for (const id of p.orang) {

@@ -41586,7 +41586,7 @@
   {
    "kunci": "hitung.isian.tanya.kerabat_lain",
    "halaman": "hitung",
-   "id": "Apakah kerabat {almarhum} yang lain ini memang ada?",
+   "id": "Apakah {almarhum} punya kerabat lain?",
    "ar": null,
    "versiTerbit": 873
   },
@@ -41706,6 +41706,13 @@
    "kunci": "hitung.cerita.urutan_tak_diketahui_belakangan",
    "halaman": "hitung",
    "id": "Tidak diketahui siapa yang wafat lebih dulu di antara {daftar}, jadi mereka tidak saling mewarisi.",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.isian.keterangan.kerabat_lain",
+   "halaman": "hitung",
+   "id": "Yang sudah tercatat di kasus ini ada di bawah.",
    "ar": null,
    "versiTerbit": 873
   }

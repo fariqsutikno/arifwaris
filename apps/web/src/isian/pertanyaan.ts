@@ -533,7 +533,7 @@ function tanyaKerabatLain(l: Lembar, lain: IdOrang[]): void {
   if (!lain.length) return;
   const pendek = t('hitung.isian.pendek.kerabat_lain');
   tanyaOrang(l, { id: `kerabatLain:${l.milik}`, kunci: [], sebutan: pendek, semua: lain, pendek, terisi: true,
-    teks: t('hitung.isian.tanya.kerabat_lain', { almarhum: l.M }) });
+    teks: t('hitung.isian.tanya.kerabat_lain', { almarhum: l.M }), keterangan: t('hitung.isian.keterangan.kerabat_lain') });
 }
 
 // ─── Kehamilan, agama, penyebab wafat ─────────────────────────────────────────
