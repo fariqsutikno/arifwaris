@@ -300,9 +300,8 @@ function tanyaAnak(l: Lembar, dari: IdOrang, tingkat = 0): void {
     tanyaOrang(l, { id: `anak:${dari}`, pemilik: dari, kunci: ['ANAK_LK', 'ANAK_PR'], sebutan: t('hitung.isian.sebut.anak'), semua,
       ...kalimatAnak(l, dari, semua.filter(anak => l.tercatat.has(anak)), tingkat) });
   }
-  // Semua anak ditelusuri, juga yang barisnya ada di kartu lain. Almarhum berkartu ditanya di kartunya sendiri.
-  const berkartu = daftarPemilikHarta(l.kasus);
-  semua.filter(anak => !berkartu.includes(anak) && anaknyaDitanya(l, anak)).forEach(anak => tanyaAnak(l, anak, tingkat + 1));
+  // Semua anak ditelusuri, juga yang barisnya ada di kartu lain.
+  tanyaAnakMereka(l, semua, tingkat + 1);
 }
 
 function perluTanyaAnak(l: Lembar, dari: IdOrang, semua: IdOrang[]): boolean {
@@ -506,7 +505,9 @@ function tanyaAnakKerabat(l: Lembar, jenis: KunciAhliWaris[], kecuali: IdOrang[]
 
 function tanyaAnakMereka(l: Lembar, orang: IdOrang[], tingkat: number): void {
   const berkartu = daftarPemilikHarta(l.kasus);
-  orang.filter(satu => !berkartu.includes(satu) && anaknyaDitanya(l, satu)).forEach(satu => tanyaAnak(l, satu, tingkat));
+  // Almarhum berkartu ditanya anaknya di kartunya sendiri. Bila kartu itu sudah lewat, keturunannya tetap ditelusuri: yang
+  // mewarisi di sana bisa terhalang di sini, sehingga anaknya naik [R06-1].
+  orang.filter(satu => (berkartu.includes(satu) ? l.sudahLewat.has(satu) : anaknyaDitanya(l, satu))).forEach(satu => tanyaAnak(l, satu, tingkat));
 }
 
 function tanyaKerabatJauh(l: Lembar): void {

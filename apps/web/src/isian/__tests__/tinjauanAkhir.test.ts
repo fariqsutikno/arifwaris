@@ -9,7 +9,7 @@ import { orangTetap } from '../kerabat';
 import { nilaiPilihan, type Pertanyaan } from '../pertanyaan';
 import { aturHartaBersamaan, aturKeadaan, aturTetap, aturWaktu, jawabAnakSiapa, jawabPilihan, rapikanOrang, tambahOrang } from '../perubahan';
 import type { Waktu } from '../waktuWafat';
-import { bagian, cari, lengkapi, semua } from './keluargaUji';
+import { bagian, cari, diKartu, lengkapi, semua } from './keluargaUji';
 
 const PW = 'PEWARIS';
 const JUTA = 1_000_000n;
@@ -173,5 +173,35 @@ describe('I2: urutan wafat yang bertentangan dengan tahunnya', () => {
     const p = tanya(kasus, `urutan:${[b, c].sort().join(':')}`);
     expect(p.terkunci![c]).toContain('2010');
     expect(nilaiPilihan(kasus, p)).toBe(b);
+  });
+});
+
+describe('I3: cucu yang terhalang di harta kakeknya ditanya anaknya, walau ayahnya punya kartu sendiri [R06-1]', () => {
+  function cucuPenyebab() {
+    let k = berharta(480n);
+    let ayah: IdOrang; let cucuLk: IdOrang; let cucuPr: IdOrang;
+    [k, cucuLk] = tambah(k, `anak:${PW}`, 'ANAK_LK');
+    [k, cucuPr] = tambah(k, `anak:${PW}`, 'ANAK_PR');
+    [k, ayah] = tetap(k, PW, 'AYAH', 'sesudah');
+    expect(idTanya(k)).not.toContain(`anak:${cucuLk}`);
+    k = { ...k, penyebabWafat: { [ayah]: [cucuLk] }, jawaban: { ...k.jawaban, [`sebab:${ayah}`]: 'ada' } };
+    return { k, ayah, cucuLk, cucuPr };
+  }
+
+  test('ditanya sekali di kartu kakek', () => {
+    const { k, ayah, cucuLk } = cucuPenyebab();
+    expect(idTanya(k).filter(id => id === `anak:${cucuLk}`)).toHaveLength(1);
+    expect(tanya(k, `anak:${cucuLk}`).milik).toBe(cucuLk);
+    expect(diKartu(k, ayah)).toContain(`anak:${cucuLk}`);
+    expect(idTanya(k).filter(id => id === `anak:${PW}`)).toHaveLength(1);
+  });
+
+  test('cicit laki-laki mengambil sisa harta kakek buyutnya', () => {
+    const { k: awal, cucuLk, cucuPr } = cucuPenyebab();
+    const [k, cicit] = tambah(awal, `anak:${cucuLk}`, 'ANAK_LK');
+    // Almarhum: ayah 1/6 (80 jt), O2 dan O3 berbagi 400 jt 2:1. Harta ayah 80 jt: cucu pr 1/2, cicit lk sisanya; O2 terhalang [R02-8].
+    // (400/3 + 40) / 480 = 13/36; 40/480 = 1/12.
+    const hasil = bagian(lengkapi(k));
+    expect([hasil[cucuPr], hasil[cicit]]).toEqual(['13/36', '1/12']);
   });
 });
