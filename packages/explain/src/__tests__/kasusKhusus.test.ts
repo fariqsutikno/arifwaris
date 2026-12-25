@@ -2,7 +2,7 @@ import { hitungGharqa, hitungTaqdir, type GrafKeluarga, type InputEngine, type I
 import { describe, expect, test, it } from 'vitest';
 import { grafG1 } from '../../../engine/src/__tests__/fixtures/gharqa.js';
 import { TAQDIR_FIXTURES } from '../../../engine/src/__tests__/fixtures/taqdir.js';
-import { jelaskanGharqa, jelaskanTaqdir, keTeksBiasa, type PenjelasanKasusKhusus } from '../index.js';
+import { jelaskanGharqa, jelaskanTaqdir, keTeksBiasa, susunLinimasaTaqdir, type PenjelasanKasusKhusus } from '../index.js';
 import { sebutHartaGharqa } from '../kasusKhusus.js';
 import { kamusSnapshot } from './kamus.js';
 
@@ -111,6 +111,9 @@ test('bagian yang turun lewat mitra janin disebut ditahan, dengan nama mitranya'
   if (hasil.status !== 'OK') throw new Error(hasil.status);
   const teks = teksBagian(jelaskanTaqdir(hasil, graf, { kamus: kamusSnapshot }), 2);
   expect(teks).toContain('Bagian Aisyah ditahan karena turun dari Umar, yang bagiannya menunggu janin lahir.');
+  expect(teks).toContain('Istri menerima bagian yang sudah pasti: 312/2496. Bagian yang turun dari Umar ditahan sampai janin lahir.');
+  const semua = [jelaskanTaqdir(hasil, graf, { kamus: kamusSnapshot }), susunLinimasaTaqdir(hasil, graf, { kamus: kamusSnapshot })];
+  expect(JSON.stringify(semua, (_, nilai) => typeof nilai === 'bigint' ? String(nilai) : nilai)).not.toMatch(/bagian terkecilnya di antara|persekutuan terkecil/);
 });
 
 it('sebutan harta gharqa memakai sebutan pemanggil, bukan "kerabat ke-N"', () => {

@@ -438,11 +438,14 @@ function beriAqall(daftarDunia: DuniaTaqdir[], pasti: Saham[], ditahan: Set<IdOr
   const diberikan: Record<IdOrang, bigint> = {};
   for (const id of semuaPenerima) {
     const aqall = terkecilDari(pasti, id);
-    const mitra = aqall === 0n && terkecilDari(daftarDunia.map(dunia => dunia.saham), id) > 0n ? [...turunan?.get(id) ?? []] : [];
-    const alasan = ditahan.has(id) ? 'ditahan' : kelasD.has(id) && (!turunan || aqall === 0n) ? 'kelasD' : mitra.length > 0 ? 'lewatMitra' : 'aqall';
+    // Lebih kecil daripada kolom kemungkinan mana pun hanya terjadi karena ada yang tertahan di rantai: catat asalnya
+    // (mitra yang wafat; dirinya sendiri bila ia mitra yang juga punya bagian pasti dari mayit lain).
+    const kurangDariKolom = aqall < terkecilDari(daftarDunia.map(dunia => dunia.saham), id);
+    const mitra = !kurangDariKolom ? [] : kelasD.has(id) ? [id] : [...turunan?.get(id) ?? []];
+    const alasan = ditahan.has(id) ? 'ditahan' : kelasD.has(id) && (!turunan || aqall === 0n) ? 'kelasD' : aqall === 0n && mitra.length > 0 ? 'lewatMitra' : 'aqall';
     diberikan[id] = alasan === 'aqall' ? aqall : 0n;
     jejak.push({ tahap: 'taqdir', refs: alasan === 'kelasD' || alasan === 'lewatMitra' ? ['R13-15'] : refs, jenis: 'TAQDIR_PEMBERIAN', idOrang: id, alasan,
-      saham: diberikan[id]!, ...(alasan === 'lewatMitra' ? { mitra } : {}) });
+      saham: diberikan[id]!, ...(alasan === 'lewatMitra' || (alasan === 'aqall' && mitra.length > 0) ? { mitra } : {}) });
   }
   return diberikan;
 }

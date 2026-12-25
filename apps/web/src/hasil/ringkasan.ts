@@ -2,6 +2,7 @@
 // Semua angka diambil dari engine (tabel, statusOrang, jejak); di sini hanya dipilih, diberi nama, dan diformat.
 
 import { hitungTirkah, type DuniaTaqdir, type GrafKeluarga, type HartaGharqa, type HasilGharqa, type HasilTaqdir, type IdOrang, type InputTirkah, type KeadaanGharqa, type KunciAhliWaris, type LangkahJejak, type StatusOrang } from '@waris/engine';
+import { adaBagianTurunan } from '@waris/explain';
 import { fpb } from '@waris/math';
 import { DAFTAR_JENIS, jenisDari, type Kelompok } from '../checklist';
 import { labelHubungan } from '../checklist';
@@ -78,7 +79,7 @@ export interface RingkasanHasil {
   jenisKelamin: Record<IdOrang, 'L' | 'P'>;
   /** Taqdir/gharqa: harta (rupiah) yang ditahan dan siapa yang menunggu. */
   ditahan?: { nominal: bigint; orang: OrangDitahan[] };
-  taqdir?: { daftarDunia: DuniaTaqdir[]; diberikan: Record<IdOrang, bigint>; mauquf: bigint; sumber: Array<{ id: IdOrang; nama: string; jenis: JenisBelumPasti }> };
+  taqdir?: { daftarDunia: DuniaTaqdir[]; diberikan: Record<IdOrang, bigint>; mauquf: bigint; adaBagianTurunan: boolean; sumber: Array<{ id: IdOrang; nama: string; jenis: JenisBelumPasti }> };
   gharqa?: { keadaan: KeadaanGharqa; anggota: IdOrang[]; harta: HartaRingkas[]; skenario?: Array<{ urutan: IdOrang[]; harta: HartaRingkas[] }> };
 }
 
@@ -279,6 +280,7 @@ function ringkasTaqdir(kasus: Kasus, hasil: TaqdirOk, jenis: 'taqdir' | 'menungg
     ditahan: { nominal: hasil.nominalMauquf, orang: ditahan },
     taqdir: {
       daftarDunia: hasil.daftarDunia, diberikan: hasil.diberikan, mauquf: hasil.mauquf,
+      adaBagianTurunan: adaBagianTurunan(hasil),
       sumber: Object.keys(hasil.daftarDunia[0]!.taqdir).filter(id => orangNyata(graf, id)).map(id => ({ id, nama: namaOrang(graf, statusOrang, id), jenis: jenisBelumPasti(graf, id) })),
     },
   };

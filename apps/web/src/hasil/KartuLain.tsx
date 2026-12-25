@@ -60,7 +60,7 @@ const JENIS_BELUM_PASTI: Record<JenisBelumPasti, string> = { haml: 'haml', mafqu
 
 /** Taqdir / menunggu (13a–c): sumber yang belum pasti, jumlah kemungkinan, dan cara pemberiannya. */
 function BarisBelumPasti({ ringkasan }: { ringkasan: RingkasanHasil }) {
-  const { sumber, daftarDunia } = ringkasan.taqdir!;
+  const { sumber, daftarDunia, adaBagianTurunan } = ringkasan.taqdir!;
   const jenisAda = [...new Set(sumber.map(s => s.jenis))];
   const menunggu = ringkasan.jenis === 'menunggu';
   return (
@@ -69,7 +69,7 @@ function BarisBelumPasti({ ringkasan }: { ringkasan: RingkasanHasil }) {
       <BarisInfo label={t('hasil.kondisi')} nilai={menunggu ? t('hasil.ditahan.kondisi_menunggu') : t('hasil.ditahan.jumlah_kemungkinan', { jumlah: angka(String(daftarDunia.length)) })} />
       <BarisInfo label={t('hasil.ditahan.yang_belum_pasti')} nilai={sumber.map(s => s.nama).join(' · ')} />
       <BarisInfo label={t('hasil.yang_dibagi')} nilai={menunggu ? t('hasil.ditahan.belum_dibagi')
-        : <><Istilah id="aqall">{t('hasil.ditahan.bagian_terkecil')}</Istilah>{t('hasil.ditahan.sisanya')}<Istilah id="mauquf">{t('hasil.ditahan.ditahan_kecil')}</Istilah></>} />
+        : <><Istilah id="aqall">{adaBagianTurunan ? t('hasil.ditahan.bagian_pasti') : t('hasil.ditahan.bagian_terkecil')}</Istilah>{t('hasil.ditahan.sisanya')}<Istilah id="mauquf">{t('hasil.ditahan.ditahan_kecil')}</Istilah></>} />
     </>
   );
 }

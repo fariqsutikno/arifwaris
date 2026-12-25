@@ -26914,7 +26914,7 @@
   {
    "kunci": "narasi.langkah.taqdir.kemungkinan.banyak.narasi",
    "halaman": "narasi",
-   "id": "Ada {jumlah} kemungkinan, jadi ada {jumlah} mas'alah yang berjalan sendiri-sendiri, dengan ashlul mas'alah {daftar}. Semuanya disamakan memakai kelipatan persekutuan terkecilnya, {angka}, yang disebut {jamiah}.",
+   "id": "Ada {jumlah} kemungkinan, jadi ada {jumlah} mas'alah yang berjalan sendiri-sendiri, dengan ashlul mas'alah {daftar}. Semuanya disamakan dalam satu angka, {angka}, yang disebut {jamiah}.",
    "ar": null,
    "versiTerbit": 873
   },
@@ -39641,6 +39641,48 @@
    "kunci": "hitung.janin.hapus_janin",
    "halaman": "hitung",
    "id": "Hapus janin",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "narasi.taqdir.pemberian.sebagian",
+   "halaman": "narasi",
+   "id": "{siapa} menerima bagian yang sudah pasti: {angka}. Bagian yang turun dari {mitra} ditahan sampai janin lahir.",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "narasi.taqdir.pemberian.sebagian_sendiri",
+   "halaman": "narasi",
+   "id": "{siapa} menerima bagian yang sudah pasti: {angka}. Bagian yang ia dapat bersama janin ditahan sampai janin lahir.",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "narasi.taqdir.pembukaan.aqall_pasti",
+   "halaman": "narasi",
+   "id": "Setiap ahli waris sekarang diberi bagian yang sudah pasti. Bagian yang turun dari ahli waris yang masih menunggu janin lahir belum pasti, jadi ada yang menerima kurang daripada angka terkecilnya di tabel kemungkinan. Sisanya ditahan ({mauquf}) sampai keadaannya jelas atau para ahli waris berdamai.",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "narasi.langkah.taqdir.belum.dasar_pasti.narasi",
+   "halaman": "narasi",
+   "id": "Harta tetap bisa dibagi sekarang. Tiap orang diberi bagian yang sudah pasti ia terima apa pun yang terjadi. Bagian yang turun dari ahli waris yang masih menunggu janin lahir belum pasti, jadi ditahan juga. Semua yang ditahan ({mauquf}) menunggu sampai keadaannya jelas atau para ahli waris berdamai.",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "narasi.langkah.taqdir.belum.dasar_pasti.papan",
+   "halaman": "narasi",
+   "id": "Dibagi sekarang, sisanya ditahan",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hasil.ditahan.bagian_pasti",
+   "halaman": "hasil",
+   "id": "Bagian yang sudah pasti",
    "ar": null,
    "versiTerbit": 873
   }

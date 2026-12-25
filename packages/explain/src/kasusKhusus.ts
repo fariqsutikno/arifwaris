@@ -37,6 +37,9 @@ export function jelaskanTaqdir(hasil: TaqdirOk, graf: GrafKeluarga, opsi: { kamu
 }
 
 /** Semua sumber dilebur (setengah/terburuk) → satu dunia tanpa taqdir luar: tidak ada tabel kemungkinan. */
+/** [R13-15] ada yang diberi kurang daripada kolom kemungkinannya karena bagiannya menunggu janin lahir. */
+export const adaBagianTurunan = (hasil: TaqdirOk): boolean => hasil.jejak.some(langkah => langkah.jenis === 'TAQDIR_PEMBERIAN' && langkah.mitra !== undefined);
+
 export const adaKemungkinanLuar = (hasil: TaqdirOk): boolean => hasil.daftarDunia.some(dunia => Object.keys(dunia.taqdir).length > 0);
 
 function pembukaanTaqdir(hasil: TaqdirOk, graf: GrafKeluarga, sebut: Sebut, penyusun: Penyusun): BagianMunasakhat {
@@ -57,7 +60,7 @@ function pembukaanTaqdir(hasil: TaqdirOk, graf: GrafKeluarga, sebut: Sebut, peny
       : taqdir(penyusun, 'pembukaan.terburuk', { siapa: sebut(langkah.sumber[0]!), kemungkinan: teksTaqdir(penyusun, graf, langkah.terpilih ?? {}, sebut) }), langkah.refs, langkah.sumber));
     break;   // aturan lebur sama di semua dunia luar; cukup diceritakan sekali
   }
-  if (hasil.daftarDunia.length > 1) daftarBaris.push(buatBaris(taqdir(penyusun, 'pembukaan.aqall', { mauquf: istilahNarasi(penyusun, 'mauquf') }), refsPemberian(hasil)));
+  if (hasil.daftarDunia.length > 1) daftarBaris.push(buatBaris(taqdir(penyusun, adaBagianTurunan(hasil) ? 'pembukaan.aqall_pasti' : 'pembukaan.aqall', { mauquf: istilahNarasi(penyusun, 'mauquf') }), refsPemberian(hasil)));
   return { judul: teksKamus(penyusun, 'narasi.taqdir.judul.belum_pasti'), daftarBab: [{ judul: teksKamus(penyusun, 'narasi.taqdir.judul.apa_yang_terjadi'), daftarBaris }] };
 }
 
@@ -97,12 +100,18 @@ export function barisPemberian(data: DataPemberian, sebut: Sebut, penyusun: Peny
   return data.jejak.flatMap(langkah => {
     if (langkah.jenis !== 'TAQDIR_PEMBERIAN') return [];
     const siapa = sebutPenerima(penyusun, langkah.idOrang, sebut);
-    // [R13-15] bagian yang turun lewat mitra janin ditahan: sebut mitranya, bukan "gugur".
+    const nilai = kalimat`${langkah.saham}/${data.jamiah}${data.teksNominal(data.nominal[langkah.idOrang])}`;
+    // [R13-15] bagian yang turun lewat mitra janin ditahan: sebut mitranya, bukan "gugur" atau "terkecil".
+    if (langkah.alasan === 'aqall' && langkah.mitra) {
+      const sendiri = langkah.mitra.includes(langkah.idOrang);
+      const mitraAsal = gabungDan(penyusun, langkah.mitra.map(id => [sebut(id)]));
+      return [buatBaris(taqdir(penyusun, sendiri ? 'pemberian.sebagian_sendiri' : 'pemberian.sebagian', sendiri ? { siapa, angka: nilai } : { siapa, angka: nilai, mitra: mitraAsal }), langkah.refs, [langkah.idOrang])];
+    }
     const mitra = gabungDan(penyusun, (langkah.mitra ?? []).map(id => [sebut(id)]));
     const kunci = langkah.alasan === 'kelasD' ? 'kelas_d' : langkah.alasan === 'lewatMitra' ? 'lewat_mitra' : langkah.alasan !== 'aqall' ? langkah.alasan
       : langkah.saham === 0n ? (data.adaKemungkinanLuar ? 'gugur' : 'tidak_mendapat') : data.adaKemungkinanLuar ? 'aqall' : 'bagian';
     return [buatBaris(taqdir(penyusun, `pemberian.${kunci}`, langkah.mitra ? { siapa, mitra } : { siapa })
-      .concat(langkah.saham > 0n ? kalimat` ${langkah.saham}/${data.jamiah}${data.teksNominal(data.nominal[langkah.idOrang])}.` : []), langkah.refs, [langkah.idOrang])];
+      .concat(langkah.saham > 0n ? kalimat` ${nilai}.` : []), langkah.refs, [langkah.idOrang])];
   });
 }
 

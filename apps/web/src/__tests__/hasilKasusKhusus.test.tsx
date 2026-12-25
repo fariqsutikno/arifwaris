@@ -44,6 +44,7 @@ describe('hasil kasus khusus (kerangka Hasil v6)', () => {
     });
     render(<Hasil kasus={kasus} idSesi="s" tujuan="hitung" kirim={() => {}} />);
     expect(screen.getAllByText(/turun dari .*, menunggu bayi lahir/).length).toBeGreaterThan(0);
+    expect(screen.getByRole('region', { name: 'Kasus ini termasuk apa?' }).textContent).toContain('Bagian yang sudah pasti; sisanya ditahan');
   });
   it('gharqa serentak: tidak saling mewarisi, total dengan rincian per harta, tabel per harta', () => {
     render(<Hasil kasus={bersamaan('serentak')} idSesi="s" tujuan="hitung" kirim={() => {}} />);

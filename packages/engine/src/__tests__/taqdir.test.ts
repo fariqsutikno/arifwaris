@@ -275,6 +275,9 @@ describe('Taqdir haml — mitra ashabah yang ikut wafat: bagian turunannya ditah
     expect(hasil.diberikan.W! * 8n).toBe(hasil.jamiah);
     expect(hasil.mauquf * 8n).toBe(7n * hasil.jamiah);
     expect(pemberian(hasil, 'WX')).toMatchObject({ alasan: 'lewatMitra', mitra: ['X'] });
+    // W menerima 1/8 dari suaminya saja, lebih kecil daripada kolom mana pun: ditandai beserta mitra asalnya.
+    expect(hasil.daftarDunia.every(dunia => dunia.saham.W! > hasil.diberikan.W!)).toBe(true);
+    expect(pemberian(hasil, 'W')).toMatchObject({ alasan: 'aqall', mitra: ['X'] });
     // Angka "jika terbukti" tidak berubah.
     expect(hasil.daftarDunia.every(dunia => dunia.saham.WX! > 0n)).toBe(true);
   });
@@ -291,6 +294,7 @@ describe('Taqdir haml — mitra ashabah yang ikut wafat: bagian turunannya ditah
       [nikah('D', 'W'), nikah('D', 'W2'), nikah('X', 'WX')]);
     const hasil = munasakhat(masukan, ['W2']);
     expect(hasil.diberikan.X! * 16n).toBe(hasil.jamiah);
+    expect(pemberian(hasil, 'X')).toMatchObject({ alasan: 'aqall', mitra: ['X'] });   // sisanya dari ashabah bersama janin
     // ...dan meneruskannya: X wafat, istrinya 1/4 dari yang pasti saja.
     const lanjut = munasakhat(masukan, ['W2', 'X']);
     expect(lanjut.diberikan.WX! * 64n).toBe(lanjut.jamiah);
@@ -355,7 +359,7 @@ describe('Taqdir haml — mitra ashabah yang ikut wafat: bagian turunannya ditah
   });
 
   describe('mitra dzawil arham / fardh yang ikut wafat: tidak diatur, tidak didukung', () => {
-    const galat = /[[\]]|KB|\b(X|J|SI|WS|M|H)\b/;
+    const galat = /[[\]]|KB|\b(X|J|SI|WS|M|H|Y)\b/;
     const tidakDidukung = (masukan: InputEngine, urutanWafat: string[]) => {
       const hasil = hitungTaqdir(masukan, { urutanWafat });
       expect(hasil.status).toBe('TIDAK_DIDUKUNG');
@@ -367,7 +371,7 @@ describe('Taqdir haml — mitra ashabah yang ikut wafat: bagian turunannya ditah
     test('dzawil arham: keponakan pr seibu (satu perantara dengan janin) wafat', () => {
       tidakDidukung(input({ idPewaris: 'D', pernikahan: [nikah('SI', 'WS')], orang: {
         ...leluhur, SI: p('SI', 'L', { ...penghubung, idIbu: 'M' }), WS: p('WS', 'P'),
-        X: p('X', 'P', { idAyah: 'SI', idIbu: 'WS' }), J: janin('SI', 'WS'),
+        X: p('X', 'P', { idAyah: 'SI', idIbu: 'WS' }), Y: p('Y', 'P', { idAyah: 'SI', idIbu: 'WS' }), J: janin('SI', 'WS'),
       } }), ['X']);
     });
 
