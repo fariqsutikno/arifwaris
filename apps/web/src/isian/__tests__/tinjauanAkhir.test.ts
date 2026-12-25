@@ -446,37 +446,22 @@ describe('X2: perempuan hamil yang belum tercatat (istri lain ayah, janda anak) 
     expect(ditahan(lengkapi(janinLain(k, ayah, true)))).toEqual({ diberi: { [ayah]: 480n, [ibu]: 120n }, ditahan: 120n });
   });
 
-  test('ayah wafat sesudahnya dan istri lainnya kini tercatat: satu janin, bukan dua', () => {
+  test.each(['istri lain dulu', 'ibu dulu'])('istri lain ayah dan ibu sama-sama hamil dari ayah (%s): dua janin, tidak dilebur', urutan => {
     let k = berharta(720n);
-    let ayah: IdOrang; let istriLain: IdOrang;
-    [k, ayah] = tetap(k, PW, 'AYAH', 'sesudah');
-    [k] = tetap(k, PW, 'IBU');
-    k = janinLain(pilih(lengkapiSebelum(k, `hamilLain:${PW}`), `hamilLain:${PW}`, 'ada'), ayah, true);
-    const janin = Object.values(k.graf.orang).filter(o => o.statusHidup === 'dalamKandungan');
-    k = lengkapiSebelum(k, `pasangan:${ayah}`);
-    [k, istriLain] = tambah(k, `pasangan:${ayah}`, 'ISTRI');
-    k = pilih(lengkapiSebelum(k, `hamil:${ayah}:${istriLain}`), `hamil:${ayah}:${istriLain}`, 'ya');
-    expect(Object.values(k.graf.orang).filter(o => o.statusHidup === 'dalamKandungan')).toEqual([{ ...janin[0]!, idIbu: istriLain }]);
-    expect([k.jawaban![`hamilLain:${PW}`], k.jawaban![`hamil:${PW}:${istriLain}`]]).toEqual(['tidak', 'ya']);
-    expect(k.graf.orang[janin[0]!.idIbu!]).toBeUndefined();
-  });
-
-  test('istri lain ayah baru tercatat sebagai ibu almarhum berikutnya: satu janin sesudah ayah janinnya dijawab, tanpa peringatan', () => {
-    let k = berharta(720n);
-    let ayah: IdOrang; let saudara: IdOrang;
+    let ayah: IdOrang; let ibu: IdOrang;
     [k, ayah] = tetap(k, PW, 'AYAH', 'sebelum');
-    [k] = tetap(k, PW, 'IBU', 'sebelum');
-    k = lengkapiSebelum(k, `saudara:${PW}`);
-    [k, saudara] = tambah(k, `saudara:${PW}`, 'SAUDARA_SEBAPAK', 'sesudah');
-    k = janinLain(pilih(lengkapiSebelum(k, `hamilLain:${PW}`), `hamilLain:${PW}`, 'ada'), ayah, true);
-    let ibuSaudara: IdOrang;
-    [k, ibuSaudara] = tetap(lengkapiSebelum(k, `orangTua:${saudara}`), saudara, 'IBU');
-    k = pilih(lengkapiSebelum(k, `hamil:${PW}:${ibuSaudara}`), `hamil:${PW}:${ibuSaudara}`, 'ya');
-    const janin = Object.values(k.graf.orang).find(o => o.statusHidup === 'dalamKandungan' && o.idIbu === ibuSaudara)!;
-    const hasil = rapikanOrang(k, jawabPilihan(k, tanya(k, `ayah:${janin.id}`), ayah));
-    expect(hasil.lenyap).toEqual([]);
-    expect(Object.values(hasil.kasus.graf.orang).filter(o => o.statusHidup === 'dalamKandungan')).toEqual([{ ...janin, idAyah: ayah }]);
-    expect(hasil.kasus.jawaban![`hamilLain:${PW}`]).toBe('tidak');
+    [k, ibu] = tetap(k, PW, 'IBU');
+    const istriLain = (kasus: Kasus) => janinLain(pilih(lengkapiSebelum(kasus, `hamilLain:${PW}`), `hamilLain:${PW}`, 'ada'), ayah, true);
+    const ibuHamil = (kasus: Kasus) => {
+      const hamil = pilih(lengkapiSebelum(kasus, `hamil:${PW}:${ibu}`), `hamil:${PW}:${ibu}`, 'ya');
+      const janin = Object.values(hamil.graf.orang).find(o => o.statusHidup === 'dalamKandungan' && o.idIbu === ibu)!.id;
+      return cari(hamil, `ayah:${janin}`) ? pilih(hamil, `ayah:${janin}`, ayah) : hamil;
+    };
+    k = urutan === 'ibu dulu' ? istriLain(ibuHamil(k)) : ibuHamil(istriLain(k));
+    const janin = Object.values(k.graf.orang).filter(o => o.statusHidup === 'dalamKandungan');
+    expect(janin.map(o => o.idAyah)).toEqual([ayah, ayah]);
+    expect(janin.filter(o => o.idIbu === ibu)).toHaveLength(1);
+    expect([k.jawaban![`hamilLain:${PW}`], k.jawaban![`hamil:${PW}:${ibu}`]]).toEqual(['ada', 'ya']);
   });
 
   test('laki-lakinya dihapus: janinnya ikut hilang dan dilaporkan, tanpa sisa', () => {

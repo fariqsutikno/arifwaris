@@ -223,7 +223,7 @@ export function jawabPilihan(kasus: Kasus, p: Pertanyaan, nilai: string): Kasus 
     nikah: () => jawabNikah(kasus, milik, lain, nilai === 'ya'),
     hamil: () => (nilai === kasus.jawaban?.[p.id] ? kasus : jawabHamil(kasus, milik, lain, nilai === 'ya')),
     ibu: () => jawabOrangTua(kasus, milik, 'idIbu', p.id, nilai),
-    ayah: () => tanpaJaninLainKembar(jawabOrangTua(kasus, milik, 'idAyah', p.id, nilai), milik, nilai),
+    ayah: () => jawabOrangTua(kasus, milik, 'idAyah', p.id, nilai),
     agama: () => (nilai === 'ya' ? (p.calon ?? []).reduce((hasil, id) => aturAgama(hasil, id, false), kasus) : kasus),
     hamilLain: () => (nilai === 'tidak' ? dicentang(kasus, p).reduce((hasil, id) => aturJaninLain(hasil, id, false), kasus) : kasus),
     sebab: () => aturPenyebab(kasus, p.milik, nilai === 'tidak' ? [] : kasus.penyebabWafat?.[p.milik] ?? []),
@@ -268,32 +268,8 @@ function jawabHamil(kasus: Kasus, milik: IdOrang, idIbu: IdOrang, hamil: boolean
   const { idAyahSah } = calonIbuJanin(saatWafat(tanpaJanin(kasus), milik), milik).find(satu => satu.idIbu === idIbu) ?? {};
   const lama = daftarJanin(kasus).find(janin => janin.idIbu === idIbu);
   if (!hamil) return lama ? tanpaJaninItu(kasus, lama.id) : kasus;
-  const lain = !lama && idAyahSah ? janinLainDari(kasus, idAyahSah) : undefined;
-  if (lain) return ibuJaninDikenal(kasus, lain, idIbu);
   if (!lama) return tambahJanin(kasus, idIbu, idAyahSah);
   return idAyahSah && !lama.idAyah && !kasus.jawaban?.[`ayah:${lama.id}`] ? { ...kasus, graf: ubahOrang(kasus.graf, lama.id, { idAyah: idAyahSah }) } : kasus;
-}
-
-/** Janin yang tadinya hanya disebut lewat ayahnya ternyata dikandung istri yang kini tercatat: satu janin, bukan dua. */
-function ibuJaninDikenal(kasus: Kasus, janin: Orang, idIbu: IdOrang): Kasus {
-  const pindah = tanpaJaninItu({ ...kasus, graf: ubahOrang(kasus.graf, janin.id, { idIbu }) }, janin.idIbu!);
-  const hasil = tanpaJawaban(pindah, tandaJaninLain(janin.id));
-  return catat(hasil, jawabanLewatIbu(kasus, hasil, idIbu));
-}
-
-/** Sama, bila janin ibunya sudah tercatat dan baru sekarang diketahui siapa ayahnya. */
-function tanpaJaninLainKembar(kasus: Kasus, idJanin: IdOrang, idAyah: IdOrang): Kasus {
-  const { statusHidup, idIbu } = kasus.graf.orang[idJanin]!;
-  if (statusHidup !== 'dalamKandungan' || !idIbu || !janinLainDari(kasus, idAyah)) return kasus;
-  const hasil = aturJaninLain(kasus, idAyah, false);
-  return catat(hasil, jawabanLewatIbu(kasus, hasil, idIbu));
-}
-
-/** Kartu yang menyebut janin itu lewat ayahnya kini menyebutnya lewat ibunya. */
-function jawabanLewatIbu(sebelum: Kasus, sesudah: Kasus, idIbu: IdOrang): Record<string, string> {
-  const masihAda = Object.keys(sesudah.graf.orang).some(id => janinLainDari(sesudah, id));
-  const penyebut = Object.entries(sebelum.jawaban ?? {}).flatMap(([kunci, nilai]) => (kunci.startsWith('hamilLain:') && nilai === 'ada' ? [kunci] : []));
-  return Object.fromEntries(penyebut.flatMap(kunci => [...(masihAda ? [] : [[kunci, 'tidak']]), [`hamil:${kunci.split(':')[1]}:${idIbu}`, 'ya']]));
 }
 
 const tanpaJaninItu = (kasus: Kasus, id: IdOrang): Kasus =>
@@ -427,9 +403,7 @@ export function rapikanOrang(sebelum: Kasus, diubah: Kasus): { kasus: Kasus; len
   }
   const tercatat = [...orangNyata(sebelum), ...daftarJanin(sebelum).map(janin => janin.id)];
   const masih = new Set([...orangNyata(sesudah), ...daftarJanin(sesudah).map(janin => janin.id)]);
-  // Janin yang ternyata sama dengan janin istri ayahnya tidak hilang, hanya tidak lagi dicatat dua kali.
-  const ternyataSama = (id: IdOrang) => sebelum.jawaban?.[tandaJaninLain(id)] === 'ya' && daftarJanin(sesudah).some(janin => janin.idAyah === sebelum.graf.orang[id]!.idAyah);
-  return { kasus: sesudah, lenyap: tercatat.filter(id => !masih.has(id) && !ternyataSama(id)) };
+  return { kasus: sesudah, lenyap: tercatat.filter(id => !masih.has(id)) };
 }
 
 /** Yang tersambung ke seorang almarhum lewat orang tua, anak, atau pernikahan. */
