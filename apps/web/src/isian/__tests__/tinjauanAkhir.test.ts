@@ -3,6 +3,7 @@
 import { describe, expect, test } from 'vitest';
 import type { IdOrang, KunciAhliWaris } from '@waris/engine';
 import { jalankan } from '@waris/latihan';
+import { ubahNama } from '../../checklist';
 import { kasusBaru, type Kasus } from '../../kasus';
 import { keadaanAwal, pengurangKeadaan } from '../../keadaan';
 import { janinLahir } from '../../keadaanOrang';
@@ -463,6 +464,19 @@ describe('X2: perempuan hamil yang belum tercatat (istri lain ayah, janda anak) 
     expect(janin.map(o => o.idAyah)).toEqual([ayah, ayah]);
     expect(janin.filter(o => o.idIbu === ibu)).toHaveLength(1);
     expect([k.jawaban![`hamilLain:${PW}`], k.jawaban![`hamil:${PW}:${ibu}`]]).toEqual(['ada', 'ya']);
+  });
+
+  test('sebutan ibu janinnya mengikuti nama dan nomor laki-lakinya yang sekarang', () => {
+    let k = berharta(720n);
+    let anak: IdOrang; let kedua: IdOrang;
+    [k, anak] = tambah(k, `anak:${PW}`, 'ANAK_LK', 'sebelum');
+    k = janinLain(pilih(lengkapiSebelum(k, `hamilLain:${PW}`), `hamilLain:${PW}`, 'ada'), anak, true);
+    const ibuJanin = Object.values(k.graf.orang).find(o => o.statusHidup === 'dalamKandungan')!.idIbu!;
+    [k, kedua] = tambah(k, `anak:${PW}`, 'ANAK_LK', 'sebelum');
+    expect(sebutan(k, ibuJanin)).toBe('perempuan yang hamil dari Anak laki-laki ke-1');
+    k = terapkan(k, satu => ({ ...satu, graf: ubahNama(satu.graf, anak, 'Hasan') }));
+    expect(sebutan(k, ibuJanin)).toBe('perempuan yang hamil dari Hasan');
+    expect(k.graf.orang[kedua]).toBeDefined();
   });
 
   test('laki-lakinya dihapus: janinnya ikut hilang dan dilaporkan, tanpa sisa', () => {

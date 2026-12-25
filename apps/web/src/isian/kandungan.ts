@@ -1,10 +1,12 @@
 // Yang diturunkan dari jawaban kehamilan. Menerima Kasus; menyerahkan Kasus yang sama, dengan catatan sejak almarhum mana
-// tiap janin belum dikandung. Dijalankan sesudah setiap perubahan, karena urutan wafat bisa berubah belakangan.
+// tiap janin belum dikandung dan sebutan ibunya. Dijalankan sesudah setiap perubahan, karena urutan wafat dan nama bisa berubah belakangan.
 
 import type { IdOrang, Orang } from '@waris/engine';
 import type { Kasus } from '../kasus';
 import { daftarPemilikHarta } from '../keadaanDasar';
+import { t } from '../terjemah';
 import { kartuPenyebut, sudahWafatSaat, tandaJaninLain } from './kerabat';
+import { sebutan } from './sebutan';
 
 export function selaraskanKandungan(kasus: Kasus): Kasus {
   const janin = Object.values(kasus.graf.orang).filter(orang => orang.statusHidup === 'dalamKandungan');
@@ -16,7 +18,17 @@ export function selaraskanKandungan(kasus: Kasus): Kasus {
     if (almarhum) catatan[satu.id] = almarhum;
     else delete catatan[satu.id];
   }
-  return Object.keys(catatan).length ? { ...inti, dikandungSetelahWafat: catatan } : inti;
+  const hasil = ibuDisebutLewatAyah(inti, janin);
+  return Object.keys(catatan).length ? { ...hasil, dikandungSetelahWafat: catatan } : hasil;
+}
+
+/** Ibu yang tidak tercatat hanya dikenal lewat ayah janinnya, jadi sebutannya disusun ulang bila nama atau nomor laki-laki itu berubah. */
+function ibuDisebutLewatAyah(kasus: Kasus, janin: Orang[]): Kasus {
+  const lewatAyah = janin.filter(({ id, idAyah, idIbu }) => kasus.jawaban?.[tandaJaninLain(id)] === 'ya' && !!idAyah && !!idIbu);
+  if (!lewatAyah.length) return kasus;
+  const ibu = lewatAyah.map(({ idAyah, idIbu }) =>
+    [idIbu!, { ...kasus.graf.orang[idIbu!]!, nama: t('hitung.isian.sebut.perempuan_hamil', { orang: sebutan(kasus, idAyah!) }) }] as const);
+  return { ...kasus, graf: { ...kasus.graf, orang: { ...kasus.graf.orang, ...Object.fromEntries(ibu) } } };
 }
 
 /** [R13-1] syarat 1: almarhum terakhir yang kartunya menjawab "tidak hamil", sebelum kartu pertama yang menjawab "hamil". */

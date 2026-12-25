@@ -15,7 +15,6 @@ import { ditanyaDiKartuSendiri, janinLainDari, kartuPenyebut, orangDenganKunci, 
 import { tandaLewatDzawil } from './bentukPertanyaan';
 import { hapusOrangDariKasus } from './hapus';
 import { daftarKartu, type Pertanyaan } from './pertanyaan';
-import { sebutan } from './sebutan';
 import { perluJanin, saatWafat } from './siapaDitanya';
 import { alasanWaktu, gabungKejadian, kelompokBersama, pisahkanKejadian, waktuTerpilih, type Waktu } from './waktuWafat';
 
@@ -292,7 +291,7 @@ function aturJaninLain(kasus: Kasus, milik: IdOrang, idAyah: IdOrang, hamil: boo
   if (!hamil) return tanpaJaninTakDisebut(tanpaJawaban(kasus, tandaDisebut(milik, idAyah)));
   if (janinLainDari(kasus, idAyah)) return catat(kasus, { [tandaDisebut(milik, idAyah)]: 'ya' });
   if (alasanJaninLainPenuh(kasus)) return kasus;
-  const { graf, idOrang } = tambahOrangBaru(kasus.graf, { jenisKelamin: 'P', penghubung: true, nama: t('hitung.isian.sebut.perempuan_hamil', { orang: sebutan(kasus, idAyah) }) });
+  const { graf, idOrang } = tambahOrangBaru(kasus.graf, { jenisKelamin: 'P', penghubung: true });
   const hasil = tambahJanin({ ...kasus, graf }, idOrang, idAyah);
   const { id } = daftarJanin(hasil).find(janin => janin.idIbu === idOrang)!;
   return catat(hasil, { [tandaJaninLain(id)]: 'ya', [tandaDisebut(milik, idAyah)]: 'ya' });
