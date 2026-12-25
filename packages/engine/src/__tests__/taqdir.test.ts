@@ -409,3 +409,27 @@ describe('Taqdir haml — mitra ashabah yang ikut wafat: bagian turunannya ditah
     });
   });
 });
+
+// [KH] Janin dari ibu yang berbeda bisa sebaris tetapi kepalanya tak sama (satu perempuan + perempuan berbilang), jadi tashihnya tidak selalu bisa dilepas.
+describe('Taqdir haml — dua istri sama-sama hamil', () => {
+  const orang = (id: string, jenisKelamin: 'L' | 'P', tambahan = {}) => ({ id, jenisKelamin, statusHidup: 'hidup' as const, agama: 'islam' as const, ...tambahan });
+  const janin = (id: string, idIbu: string) => orang(id, 'L', { idAyah: 'M', idIbu, statusHidup: 'dalamKandungan' });
+  const dasar: GrafKeluarga = {
+    idPewaris: 'M',
+    pernikahan: [{ idSuami: 'M', idIstri: 'A', status: 'utuh' }, { idSuami: 'M', idIstri: 'B', status: 'utuh' }],
+    orang: { M: orang('M', 'L', { statusHidup: 'wafat' }), A: orang('A', 'P'), B: orang('B', 'P'), JA: janin('JA', 'A'), JB: janin('JB', 'B') } as GrafKeluarga['orang'],
+  };
+  const denganIbu: GrafKeluarga = { ...dasar, orang: { ...dasar.orang, M: { ...dasar.orang.M!, idIbu: 'I' }, I: orang('I', 'P') as GrafKeluarga['orang'][string] } };
+
+  test.each([['tanpa ahli waris lain', dasar], ['dengan ibu', denganIbu]] as const)('%s: istri masing-masing 1/16, sisanya ditahan', (_nama, graf) => {
+    // [R02-1] sisa ke baitul mal (semua janin lahir wafat) belum dikaji untuk [HNB], jadi [HNB] diuji bila ada ibu saja.
+    for (const ruleset of graf === denganIbu ? ['syafii', 'hanbali'] as const : ['syafii'] as const) {
+      const hasil = ok({ ...input(graf), ruleset });
+      expect(hasil.diberikan.A).toBe(hasil.diberikan.B);
+      expect(hasil.diberikan.A! * 16n).toBe(hasil.jamiah);
+      expect(jumlah(hasil.diberikan) + hasil.mauquf).toBe(hasil.jamiah);
+      for (const dunia of hasil.daftarDunia) expect(jumlah(dunia.saham) + dunia.kelompok.reduce((a, b) => a + b.saham, 0n)).toBe(hasil.jamiah);
+      if (graf === denganIbu) expect(hasil.diberikan.I! * 6n).toBe(hasil.jamiah);
+    }
+  });
+});

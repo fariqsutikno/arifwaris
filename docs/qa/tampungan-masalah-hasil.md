@@ -28,3 +28,8 @@ Sekarang fokus ke bagian isian. Jangan mengerjakan daftar ini tanpa dibahas; mas
 ## Perlu keputusan
 17. [SYF] kakek yang berbagi dengan janin saudara diberi 0. Sesuai KB 13a.4, tetapi perlu dilihat lagi apakah ada bagian pasti minimalnya.
 18. Soal janin di bank soal produksi: ±10% (1.070 dari 10.478 soal yang bisa dibangkitkan) kini lima kemungkinan, bukan empat [R13-21]. Token label `dunia:4` di basis data untuk soal itu sudah basi; perlu diperbarui saat bank dibangun ulang.
+
+## Tambahan 2026-12-25 (tinjauan opus)
+- Narasi [SYF] menyebut "lahir dua anak laki-laki/perempuan", padahal maksudnya dua atau lebih (tabel sudah "berbilang").
+- Empat janin, atau tiga janin + dua orang hilang, melewati batas 256 kemungkinan sebelum disatukan, jadi hasilnya "perlu input".
+- Mitra janin yang masih hidup dan juga mewarisi dari mitra lain yang wafat: kalimatnya hanya menyebut dirinya.

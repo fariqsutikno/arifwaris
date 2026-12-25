@@ -146,7 +146,7 @@ export function PertanyaanHamil({ kasus, idMayit, ubah, kartu, kecuali }: Props)
           <h2 id={`${id}-tanya`}>{isi.tanya}</h2>
           {isi.keterangan && <p className="keterangan">{isi.keterangan}</p>}
           {isi.badan}
-          {ditekanKosong && !pilihan && <p className="pesan-galat" role="status">{t('hitung.janin.pilih_dulu')}</p>}
+          {ditekanKosong && !pilihan && <p className="pesan-galat" role="alert">{t('hitung.janin.pilih_dulu')}</p>}
           <div className="aksi-konfirmasi">
             <button type="button" className="tautan" onClick={batalDialog}>{t('umum.batal')}</button>
             <Tombol onClick={() => (bisaLanjut ? lanjut() : setDitekanKosong(true))}>{t('umum.lanjut')}</Tombol>

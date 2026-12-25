@@ -165,7 +165,7 @@ export function anggotaBagian(kasus: Kasus, bagian: Bagian): IdOrang[] {
       const isian = hitungIsian(graf, bagian.milik);
       return (KUNCI_PER_KELOMPOK[bagian.jenis] ?? []).flatMap(kunci => isian[kunci] ?? []).filter(id => adalahOrangNyata(kasus, id) && !adalahJanin(kasus, id));
     }
-    case 'dzawilArham': return daftarDzawilArham(graf, bagian.milik);
+    case 'dzawilArham': return daftarDzawilArham(graf, bagian.milik).filter(id => !adalahJanin(kasus, id));
     case 'halLain': case 'urutan': case 'kamu': return [];
   }
 }

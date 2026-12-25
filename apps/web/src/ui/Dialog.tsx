@@ -51,7 +51,7 @@ export function DialogKonfirmasi({ judul, children, labelLanjut, labelBatal = 'B
             {salahKetik && <small className="isian-salah" role="alert">{t('profil.ketik_persis', { kata: kataKunci })}</small>}
           </label>
         )}
-        {ditekanKurang && pesanKurang && <p className="pesan-galat" role="status">{pesanKurang}</p>}
+        {ditekanKurang && pesanKurang && <p className="pesan-galat" role="alert">{pesanKurang}</p>}
         <div className="aksi-konfirmasi">
           <Tombol varian="secondary" data-batal onClick={saatBatal}>{labelBatal}</Tombol>
           {tahan ? <TombolTahan label={labelLanjut} saatSelesai={saatLanjut} />

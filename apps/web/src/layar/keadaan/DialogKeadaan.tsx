@@ -176,7 +176,7 @@ export function DialogKeadaan({ kasus, idOrang, saatSelesai, saatBatal, mulaiDi 
         <h2 id={`${id}-tanya`}>{isi.tanya}</h2>
         {isi.keterangan && <p className="keterangan">{isi.keterangan}</p>}
         {isi.badan}
-        {ditekanKosong && !bisaLanjut && <p className="pesan-galat" role="status">{t('hitung.janin.pilih_dulu')}</p>}
+        {ditekanKosong && !bisaLanjut && <p className="pesan-galat" role="alert">{t('hitung.janin.pilih_dulu')}</p>}
         <div className="aksi-konfirmasi">
           <button type="button" className="tautan" onClick={kembali}>{riwayat.length ? t('umum.kembali_2') : t('umum.batal')}</button>
           <Tombol onClick={() => (bisaLanjut ? lanjut() : setDitekanKosong(true))}>{layar.jenis === 'ditolak' ? t('umum.tutup') : t('umum.lanjut')}</Tombol>
