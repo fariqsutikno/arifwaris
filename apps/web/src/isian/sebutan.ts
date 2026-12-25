@@ -117,7 +117,10 @@ function sebutanLewatKerabat(kasus: Kasus, id: IdOrang): string | undefined {
   const urutan = orangDalamKejadian(kasus.urutanWafat);
   const giliran = urutan.indexOf(id);
   const sebelumnya = giliran < 0 ? urutan : urutan.slice(0, giliran);
-  for (const mayit of sebelumnya) {
+  // Keturunannya yang sendiri disebut lewat orang tuanya tidak bisa jadi rujukan: keduanya akan saling menunggu.
+  const menungguDia = (lain: IdOrang) => (tanpaHubungan(sebutanHubungan(kasus, lain)) || disebutLewatOrangTua(graf, graf.idPewaris, lain))
+    && adalahKeturunan(graf, lain, id);
+  for (const mayit of sebelumnya.filter(lain => !menungguDia(lain))) {
     const label = labelOrangChecklist(graf, mayit, id);
     if (!tanpaHubungan(label)) return sebutanDari(label, sebutanUnik(kasus, mayit));
   }
@@ -129,7 +132,7 @@ function sebutanLewatKerabat(kasus: Kasus, id: IdOrang): string | undefined {
   if (!orangTua) {
     // Urutan wafat bisa menaruhnya sebelum satu-satunya orang yang menghubungkannya (ibu atau saudara seibu istri yang wafat
     // lebih dulu daripada istri itu), jadi terakhir dicoba lewat almarhum sesudahnya dan lewat anaknya.
-    for (const mayit of [...urutan.slice(giliran + 1), ...anakDari(kasus, id)].filter(punyaSebutanSendiri)) {
+    for (const mayit of [...urutan.slice(giliran + 1), ...anakDari(kasus, id)].filter(lain => punyaSebutanSendiri(lain) && !menungguDia(lain))) {
       const label = labelOrangChecklist(graf, mayit, id);
       if (!tanpaHubungan(label)) return sebutanDari(label, sebutanUnik(kasus, mayit));
     }
@@ -138,4 +141,8 @@ function sebutanLewatKerabat(kasus: Kasus, id: IdOrang): string | undefined {
   const sejenis = anakDari(kasus, orangTua).filter(satu => graf.orang[satu]!.jenisKelamin === jenisKelamin && !graf.orang[satu]!.nama);
   const anak = jenisKelamin === 'L' ? t('hitung.anak_laki_laki') : t('hitung.anak_perempuan');
   return sebutanDari(sejenis.length > 1 ? sebutanKe(anak, sejenis.indexOf(id) + 1) : anak, sebutanUnik(kasus, orangTua));
+}
+
+function adalahKeturunan(graf: Kasus['graf'], id: IdOrang, leluhur: IdOrang): boolean {
+  return [graf.orang[id]?.idAyah, graf.orang[id]?.idIbu].some(induk => !!induk && (induk === leluhur || adalahKeturunan(graf, induk, leluhur)));
 }

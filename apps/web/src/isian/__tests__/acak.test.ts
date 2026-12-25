@@ -1,5 +1,6 @@
 // Keluarga acak ber-seed: kerabat yang tidak pernah ditanyakan, bila ternyata ada, tidak boleh mengubah hasil.
 // `ACAK=500` memperbesar jumlah keluarga per mode untuk pemeriksaan sekali jalan.
+// Dzawil arham yang tercatat tidak hilang karena jawaban lain, dan tak membuat pertanyaan yang buntu.
 // Ditunda dan dikecualikan: kakek/nenek di atas satu tingkat, anak dari "belum tahu", khuntsa, saudara kakek,
 // dan dzawil arham lewat jalur atas. Harta anggota bersamaan yang tanpa kartu belum dinilai (tugas 15–16).
 import { expect, test } from 'vitest';
@@ -10,6 +11,9 @@ import { ubahOrang } from '../../checklist';
 import { kasusBaru, type Kasus } from '../../kasus';
 import { daftarAlmarhum } from '../../keadaanDasar';
 import { daftarKartu, type Pertanyaan } from '../pertanyaan';
+import { HUBUNGAN_DZAWIL_ARHAM, selesaikanJalur } from '../../hubunganPohon';
+import { daftarDzawilArham } from '../../checklist';
+import { aturKeadaan, rapikanOrang, tambahKerabat } from '../perubahan';
 import { gabungKejadian } from '../waktuWafat';
 import { bagian, isi, lengkapi, pecahan, semua, susun } from './keluargaUji';
 
@@ -180,4 +184,30 @@ test.each(MODE)('kerabat yang tidak ditanya tidak mengubah hasil (%s)', mode => 
   if (temuan.length) console.log(temuan.map(satu => satu.split(' {')[0]).join('\n'));
   expect({ jumlah: temuan.length, contoh: temuan.slice(0, 5) }).toEqual({ jumlah: 0, contoh: [] });
   expect(daftarKartu(keluargaAcak(1, mode)).length).toBeGreaterThan(0);
+}, 600_000);
+
+test.each(MODE)('kerabat dzawil arham bertahan dan tetap bisa dilengkapi (%s)', mode => {
+  let dicoba = 0;
+  for (let seed = 1; seed <= JUMLAH * 5; seed++) {
+    const acak = acakDari(seed + 7919);
+    let kasus = keluargaAcak(seed, mode);
+    for (let i = 1 + acak(2); i > 0; i--) {
+      const hasil = selesaikanJalur(kasus.graf, 'PEWARIS', HUBUNGAN_DZAWIL_ARHAM[acak(HUBUNGAN_DZAWIL_ARHAM.length)]!,
+        { jenisKelamin: acak(2) ? 'L' : 'P', pilihan: [acak(2) ? 'ayah' : 'ibu', 'ayah'] });
+      if (!('graf' in hasil)) continue;
+      const p = { id: 'dzawilArham:PEWARIS', milik: 'PEWARIS', bentuk: 'orang' as const, teks: '', pendek: '', kunci: [], orang: [], kurang: null, ringkas: '' };
+      const sesudah = tambahKerabat(kasus, p, hasil.graf);
+      const baru = (sesudah.belumDiisi ?? []).filter(id => !kasus.belumDiisi?.includes(id));
+      kasus = baru.reduce((satu, id) => aturKeadaan(satu, p, id, 'hidup'), sesudah);
+    }
+    kasus = lengkapi(kasus);
+    const kerabat = daftarDzawilArham(kasus.graf, 'PEWARIS');
+    if (!kerabat.length) continue;
+    dicoba++;
+    // Perubahan yang tidak menyentuh keluarga: tanda layar saja.
+    const rapi = rapikanOrang(kasus, { ...kasus, jawaban: { ...kasus.jawaban, layarBaru: 'ya' } });
+    expect({ seed, lenyap: rapi.lenyap }).toEqual({ seed, lenyap: [] });
+    expect(() => lengkapi(rapi.kasus)).not.toThrow();
+  }
+  expect(dicoba).toBeGreaterThan(0);
 }, 600_000);

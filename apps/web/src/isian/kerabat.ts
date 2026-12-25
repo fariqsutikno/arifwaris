@@ -54,6 +54,8 @@ export const tanpaJanin = (kasus: Kasus, idIbu?: IdOrang): Kasus => ({ ...kasus,
 /** Ikut terhapus: keturunannya (bukan anak dari pasangan yang dihapus) dan orang yang dicatat di kartunya sendiri. Janin ikut, tapi tidak disebut. */
 export function cabangLengkap(kasus: Kasus, idTanya: string, awal: IdOrang): IdOrang[] {
   const ikut = new Set([awal]);
+  // Keturunan kakek dari ibu atau buyut adalah keluarga almarhum sendiri, bukan cabang yang ikut terhapus.
+  if (leluhurPewaris(kasus).has(awal)) return [];
   for (const id of ikut) {
     for (const o of Object.values(kasus.graf.orang)) {
       if (o.id === kasus.graf.idPewaris) continue;
@@ -63,6 +65,13 @@ export function cabangLengkap(kasus: Kasus, idTanya: string, awal: IdOrang): IdO
     }
   }
   return [...ikut].slice(1);
+}
+
+function leluhurPewaris({ graf }: Kasus): Set<IdOrang> {
+  const hasil = new Set([graf.idPewaris]);
+  for (const id of hasil) for (const induk of [graf.orang[id]?.idAyah, graf.orang[id]?.idIbu]) if (induk) hasil.add(induk);
+  hasil.delete(graf.idPewaris);
+  return hasil;
 }
 
 export const tanpaOrang = (kasus: Kasus, idTanya: string, id: IdOrang): Kasus =>

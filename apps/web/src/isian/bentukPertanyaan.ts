@@ -60,6 +60,9 @@ export interface Lembar extends Susunan {
 
 export const MAKS_NAMA_DI_KALIMAT = 3;
 
+/** Di `jawaban`: orang yang ditambahkan lewat pertanyaan dzawil arham. */
+export const tandaLewatDzawil = (id: IdOrang): string => `dzawil:${id}`;
+
 export const belumBertempat = (l: Susunan, id: IdOrang, idTanya: string): boolean =>
   !l.tercatat.has(id) && (l.jawab[`tempat:${id}`] ?? idTanya) === idTanya;
 
@@ -133,13 +136,13 @@ function sebutKeadaan(kasus: Kasus, milik: IdOrang, id: IdOrang): string {
 
 /** Pertanyaan "Ada …?" berisi orang; `semua` = calon isinya, yang sudah bertempat di tempat lain disaring. */
 export function tanyaOrang(l: Lembar, p: Pick<Pertanyaan, 'id' | 'teks' | 'pendek' | 'kunci' | 'sebutan' | 'tidakDapat' | 'tambahan' | 'keterangan'>
-  & { pemilik?: IdOrang; semua: IdOrang[] }): Pertanyaan {
-  const { semua, pemilik = l.milik, ...sisa } = p;
+  & { pemilik?: IdOrang; semua: IdOrang[]; kurangKosong?: string; sudahDitambah?: boolean }): Pertanyaan {
+  const { semua, pemilik = l.milik, kurangKosong, sudahDitambah = false, ...sisa } = p;
   const isi = semua.filter(id => belumBertempat(l, id, p.id));
   const jawaban = l.jawab[p.id];
   const kurang = ringkasKurang(isi.map(id => ({ siapa: sebutan(l.kasus, id), kurang: kurangOrang(l.kasus, id) })))
-    ?? (isi.length || jawaban === 'tidak' ? null
-      : jawaban === 'ya' ? t('hitung.isian.kurang.tambahkan', { sebutan: p.sebutan! }) : t('hitung.isian.kurang.ya_tidak'));
+    ?? (isi.length || jawaban === 'tidak' || (jawaban === 'ya' && sudahDitambah) ? null
+      : jawaban === 'ya' ? kurangKosong ?? t('hitung.isian.kurang.tambahkan', { sebutan: p.sebutan! }) : t('hitung.isian.kurang.ya_tidak'));
   return tambahPertanyaan(l, { ...sisa, milik: pemilik, bentuk: 'orang', orang: isi, kurang,
     rincian: isi.map(id => barisOrang(l.kasus, pemilik, id)),
     ringkas: isi.length ? isi.map(id => sebutKeadaan(l.kasus, pemilik, id)).join(', ') : t('umum.tidak_ada') });

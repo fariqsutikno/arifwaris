@@ -113,7 +113,7 @@ export function LangkahKeluarga({ kasus, ubah, tertahan, fokusOrang, fokusTanya,
             const berikut = belum.find(lain => lain.id !== p.id);
             const kartuBerikut = berikut && kartu.find(k => k.daftar.includes(berikut))!;
             return <PertanyaanTerbuka key={p.id} kasus={kasus} p={p} mayit={daftarAlmarhum(kasus).includes(p.milik) ? p.milik : satu.milik} baru={baru[p.id]}
-              tandai={tandai} disorot={disorot} ubahJawaban={ubahJawaban} simpanNama={simpanNama} saatLanjut={lanjut}
+              tandai={tandai} disorot={disorot} bukaTanya={buka} ubahJawaban={ubahJawaban} simpanNama={simpanNama} saatLanjut={lanjut}
               labelLanjut={!kartuBerikut ? t('hitung.isian.selesai') : kartuBerikut === satu ? t('hitung.isian.lanjut') : t('hitung.isian.lanjut_keluarga', { nama: sebutan(kasus, kartuBerikut.milik) })} />;
           }} />
       ))}

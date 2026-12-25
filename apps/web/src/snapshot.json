@@ -41533,6 +41533,48 @@
    "id": "Belum pasti",
    "ar": null,
    "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.isian.tanya.dzawil_lain",
+   "halaman": "hitung",
+   "id": "Apakah {almarhum} punya dzawil arham lain, yaitu kerabat di luar ahli waris di atas, misalnya bibi atau cucu dari anak perempuan?",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.isian.kurang.dzawil",
+   "halaman": "hitung",
+   "id": "Belum ada yang ditambahkan. Pilih \"Tambah kerabat dzawil arham\", atau pilih \"Tidak\" kalau memang tidak ada.",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.isian.dzawil.catat_anak",
+   "halaman": "hitung",
+   "id": "Catat dulu anak yang sudah wafat di pertanyaan tentang anak. Sesudah itu anaknya ditanyakan tersendiri.",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.isian.dzawil.catat_saudara",
+   "halaman": "hitung",
+   "id": "Catat dulu saudara yang sudah wafat di pertanyaan tentang saudara. Sesudah itu pilih Keponakan lagi di sini.",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.isian.dzawil.catat_paman",
+   "halaman": "hitung",
+   "id": "Catat dulu paman atau bibinya: paman dari ayah di pertanyaan tentang paman dan sepupu, selain itu lewat pilihan di sini.",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.isian.dzawil.buka",
+   "halaman": "hitung",
+   "id": "Buka pertanyaan itu",
+   "ar": null,
+   "versiTerbit": 873
   }
  ]
 }

@@ -4,7 +4,7 @@
 
 import { useId, useState } from 'react';
 import type { IdOrang, KunciAhliWaris } from '@waris/engine';
-import { HUBUNGAN, HUBUNGAN_DZAWIL_ARHAM, type KunciHubungan } from '../../hubunganPohon';
+import type { KunciHubungan } from '../../hubunganPohon';
 import type { Kasus } from '../../kasus';
 import { daftarAnakPewaris, isiBarisTetap, jawabAnakBersama, kunciBagian, orangDenganKunci, slotTetap, tandaiAnakBersama, tambahDzawilArham } from '../../isianBagian';
 import { pilihanKeadaan } from '../../keadaanBaris';
@@ -12,8 +12,7 @@ import { namaSingkat } from '../../keadaanOrang';
 import { anggotaBagian, bagianDijawab, daftarBagian, KUNCI_PER_KELOMPOK, orangDiBaris, type Bagian } from '../../kelompok';
 import { judulPendek } from '../../ringkasanBagian';
 import { t } from '../../terjemah';
-import { Ikon } from '../../ui/Ikon';
-import { DialogTambahHubungan } from '../wizard/DialogTambahHubungan';
+import { TambahDzawilArham } from './TambahDzawilArham';
 import { PertanyaanHamil } from '../keadaan/PertanyaanHamil';
 import { CatatanBelumDidukung } from './CatatanBelumDidukung';
 import { BagianHalLain } from './BagianHalLain';
@@ -94,9 +93,7 @@ const PERANTARA_KOSONG: Partial<Record<KunciHubungan, { jenis: 'anak' | 'saudara
 
 /** Dzawil arham tidak punya daftar peran tetap: barisnya per orang, ditambah lewat nama hubungan. */
 function DzawilArham({ kasus, bagian, ubah, tandaiKurang, disorot, bukaBagian }: Omit<Props, 'ya'> & { bukaBagian: (id: string) => void }) {
-  const [daftarTerbuka, setDaftarTerbuka] = useState(false);
-  const [hubungan, setHubungan] = useState<KunciHubungan | null>(null);
-  const petunjukKosong = (kunci: KunciHubungan) => {
+  const petunjukKosong = (kunci: KunciHubungan, tutup: () => void) => {
     const petunjuk = PERANTARA_KOSONG[kunci];
     if (!petunjuk) return null;
     const tujuan = daftarBagian(kasus).find(satu => satu.id === `${petunjuk.jenis}:${bagian.milik}`);
@@ -104,7 +101,7 @@ function DzawilArham({ kasus, bagian, ubah, tandaiKurang, disorot, bukaBagian }:
       <>
         <p className="pesan-galat">{petunjuk.kalimat()}</p>
         {tujuan && (
-          <button type="button" className="tautan-teks" onClick={() => { setHubungan(null); bukaBagian(tujuan.id); }}>
+          <button type="button" className="tautan-teks" onClick={() => { tutup(); bukaBagian(tujuan.id); }}>
             {t('hitung.kanvas.buka_bagian', { bagian: judulPendek(kasus, tujuan) })}
           </button>
         )}
@@ -116,20 +113,7 @@ function DzawilArham({ kasus, bagian, ubah, tandaiKurang, disorot, bukaBagian }:
       {anggotaBagian(kasus, bagian).map(id => (
         <BarisOrang key={id} kasus={kasus} id={id} milik={bagian.milik} ubah={ubah} tandaiKurang={tandaiKurang} disorot={id === disorot} />
       ))}
-      <button type="button" className="aksi-teks" aria-expanded={daftarTerbuka} onClick={() => setDaftarTerbuka(buka => !buka)}>
-        <Ikon nama="tambah" ukuran={15} />{t('hitung.kanvas.tambah_dzawil_arham')}
-      </button>
-      {daftarTerbuka && (
-        <ul className="daftar-hubungan" aria-label={t('hitung.pohon.pilih_hubungan')}>
-          {HUBUNGAN_DZAWIL_ARHAM.map(kunci => (
-            <li key={kunci}><button type="button" className="tautan-teks" onClick={() => { setHubungan(kunci); setDaftarTerbuka(false); }}>{HUBUNGAN[kunci].label}</button></li>
-          ))}
-        </ul>
-      )}
-      {hubungan && (
-        <DialogTambahHubungan kasus={kasus} idPusat={bagian.milik} hubungan={hubungan} namaOpsional saatBatal={() => setHubungan(null)} petunjukKosong={() => petunjukKosong(hubungan)}
-          saatSelesai={graf => { ubah(k => tambahDzawilArham(k, graf)); setHubungan(null); }} />
-      )}
+      <TambahDzawilArham kasus={kasus} idPusat={bagian.milik} petunjukKosong={petunjukKosong} saatSelesai={graf => ubah(k => tambahDzawilArham(k, graf))} />
     </>
   );
 }

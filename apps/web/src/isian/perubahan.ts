@@ -12,6 +12,7 @@ import { daftarAlmarhum } from '../keadaanDasar';
 import { calonIbuJanin, nikahkan, tambahJanin, terapkanKeadaan } from '../keadaanOrang';
 import { t } from '../terjemah';
 import { orangDenganKunci, orangNyata, orangTetap, pasanganBerlaku, pasanganDari, tanpaJanin, tanpaOrang } from './kerabat';
+import { tandaLewatDzawil } from './bentukPertanyaan';
 import { daftarKartu, type Pertanyaan } from './pertanyaan';
 import { perluJanin, saatWafat } from './siapaDitanya';
 import { gabungKejadian, kelompokBersama, pisahkanKejadian, waktuTerpilih, type Waktu } from './waktuWafat';
@@ -26,6 +27,15 @@ export function tambahOrang(kasus: Kasus, p: Pertanyaan, kunci: KunciAhliWaris):
   const id = Object.keys(graf.orang).find(satu => !kasus.graf.orang[satu] && !graf.orang[satu]!.penghubung)!;
   return catat(tandaiBelumDiisi(rapikanKeadaan({ ...kasus, graf }), id, true), { [p.id]: 'ya', [`tempat:${id}`]: p.id });
 }
+
+/** Kerabat yang dipilih lewat nama hubungan (dzawil arham): `graf` = hasil `selesaikanJalur`, bisa membawa penghubung. */
+export function tambahKerabat(kasus: Kasus, p: Pick<Pertanyaan, 'id'>, graf: GrafKeluarga): Kasus {
+  if (alasanKerabatPenuh(graf)) return kasus;
+  const id = Object.keys(graf.orang).find(satu => !graf.orang[satu]!.penghubung && (!kasus.graf.orang[satu] || kasus.graf.orang[satu]!.penghubung));
+  if (!id) return kasus;
+  return catat(tandaiBelumDiisi(rapikanKeadaan({ ...kasus, graf }), id, true), { [p.id]: 'ya', [tandaLewatDzawil(id)]: 'ya' });
+}
+export const alasanKerabatPenuh = (graf: GrafKeluarga): string | null => (melebihiBatasOrang(graf) ? pesanKasusPenuh() : null);
 
 /** Kenapa jenis ini tidak bisa ditambah lagi; null = masih bisa. Suami atau istri yang wafat sebelum `p.milik` tidak mengurangi jatah: ia boleh menikah lagi. */
 export function alasanPenuh(kasus: Kasus, p: Pick<Pertanyaan, 'milik'>, kunci: KunciAhliWaris): string | null {
@@ -246,7 +256,10 @@ export function rapikanOrang(sebelum: Kasus, diubah: Kasus): { kasus: Kasus; len
   const yaKosong = semua.find(p => p.id.startsWith('pasangan:') && !p.orang.length && sesudah.jawaban?.[p.id] === 'ya');
   if (yaKosong) return rapikanOrang(sebelum, tanpaJawaban(sesudah, yaKosong.id));
   const bertempat = new Set(semua.flatMap(p => p.orang));
-  const tanpaTempat = orangNyata(sesudah).filter(id => !bertempat.has(id)).reverse();
+  // Yang sejak awal tidak punya pertanyaan (mertua, ipar, buyut dari berkas lama) bukan kehilangan tempat: biarkan.
+  const dulu = new Set(daftarKartu(sebelum).flatMap(kartu => kartu.daftar.flatMap(p => p.orang)));
+  const takPernahBertempat = new Set(orangNyata(sebelum).filter(id => !dulu.has(id)));
+  const tanpaTempat = orangNyata(sesudah).filter(id => !bertempat.has(id) && !takPernahBertempat.has(id)).reverse();
   if (tanpaTempat.length) {
     return rapikanOrang(sebelum, rapikanJawaban(tanpaTempat.reduce((kasus, id) => (kasus.graf.orang[id] ? hapusBaris(kasus, id) : kasus), sesudah)));
   }

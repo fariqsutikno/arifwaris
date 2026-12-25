@@ -294,12 +294,16 @@ test('mengganti waktu wafat yang menghilangkan harta yang wafat bersamaan disebu
   expect(dialog()!.textContent).toContain('harta Hasan');
 });
 
-// Bibi belum punya pertanyaan (tugas berikutnya): selama itu, menghapusnya tidak boleh tanpa ditanya.
-test('kerabat tanpa pertanyaan tidak dihapus diam-diam', () => {
+// Bibi (dzawil arham) tidak lenyap karena jawaban lain; ia hanya terhapus lewat pertanyaannya sendiri, dan itu ditanya dulu.
+test('bibi tidak dihapus diam-diam', () => {
   const { kasus, id: ayah } = tambahDiGraf(ahmad(), 'PEWARIS', 'AYAH', { statusHidup: 'wafat' });
   const { kasus: berbibi, id: bibi } = isi(kasus, ayah, 'SAUDARI_KANDUNG', 'hidup', { nama: 'Bibi' });
   buka(berbibi);
   expect(kini.graf.orang[bibi]).toBeDefined();
+  jawab('Tidak');
+  expect(dialog()).toBeNull();
+  expect(kini.graf.orang[bibi]).toBeDefined();
+  tekan(tombol(/^Ubah jawaban: Apakah .*dzawil arham/));
   jawab('Tidak');
   expect(dialog()!.textContent).toContain('Bibi');
   tekan(tombol('Batal'));

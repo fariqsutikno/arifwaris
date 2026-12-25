@@ -2,16 +2,17 @@
 // Menerima Kasus; menyerahkan satu kartu per almarhum berisi deret Pertanyaan. Urutan pertanyaan di kartu ada di `susunKartu`.
 
 import type { IdOrang, KunciAhliWaris } from '@waris/engine';
-import { batasJumlah, hitungIsian } from '../checklist';
+import { batasJumlah, daftarDzawilArham, hitungIsian } from '../checklist';
 import type { Kasus } from '../kasus';
 import { daftarAlmarhum, sekali } from '../keadaanDasar';
 import { calonIbuJanin } from '../keadaanOrang';
 import { t } from '../terjemah';
+import { adaJatahDzawilArham } from '../ujiHipotetis';
 import {
   barisOrang, belumBertempat, gabungNama, kurangOrang, MAKS_NAMA_DI_KALIMAT, SEBUTAN_TETAP, semuaTerjawab, sudahTercatat,
-  sebutDiKalimat, tambahPertanyaan, tanyaCentang, tanyaOrang, tanyaPilih, tanyaTetap, type Kartu, type Lembar, type Pertanyaan, type Susunan,
+  sebutDiKalimat, tambahPertanyaan, tanyaCentang, tanyaOrang, tanyaPilih, tanyaTetap, tandaLewatDzawil, type Kartu, type Lembar, type Pertanyaan, type Susunan,
 } from './bentukPertanyaan';
-import { anakDari, orangDenganKunci, orangTetap, pasanganBerlaku, pasanganDari, singkirkan, sudahWafatSaat, tanpaJanin } from './kerabat';
+import { anakDari, orangDenganKunci, orangNyata, orangTetap, pasanganBerlaku, pasanganDari, singkirkan, sudahWafatSaat, tanpaJanin } from './kerabat';
 import { gabung, kapital, sebutan } from './sebutan';
 import { dikurangiOleh, perluDitanya, perluJanin, saatWafat } from './siapaDitanya';
 import { alasanWaktu, keadaanDi, kelompokBersama, labelBersama } from './waktuWafat';
@@ -28,14 +29,17 @@ export const daftarKartu: (kasus: Kasus) => Kartu[] = sekali((kasus: Kasus) => s
 /** Orang tetap di pertanyaan tempat ia ditambahkan (`tempat:`). Bila pertanyaan itu sudah tidak ada, ia dicarikan tempat lain. */
 function susunSemua(kasus: Kasus): Kartu[] {
   const bersama: Susunan = { kasus, jawab: kasus.jawaban ?? {}, tercatat: new Set([kasus.graf.idPewaris]), ditanyaAgama: new Set(), anakDiketahui: new Set() };
-  const daftar = daftarAlmarhum(kasus).map((milik, urutan) => susunKartu(bersama, milik, urutan));
+  const lembar = daftarAlmarhum(kasus).map((milik, urutan) => susunKartu(bersama, milik, urutan));
+  // Sesudah semua kartu: yang sudah punya tempat (cucu di pertanyaan anak almarhum berikutnya) tidak direbut.
+  tanyaDzawilArham(lembar[0]!);
+  const daftar = lembar.map(({ milik, daftar }): Kartu => ({ milik, daftar }));
   const bertempat = new Set(daftar.flatMap(kartu => kartu.daftar.flatMap(p => p.orang)));
   const terlantar = Object.keys(bersama.jawab).filter(kunci => kunci.startsWith('tempat:') && !bertempat.has(kunci.slice('tempat:'.length)));
   if (!terlantar.length) return daftar;
   return susunSemua({ ...kasus, jawaban: Object.fromEntries(Object.entries(bersama.jawab).filter(([kunci]) => !terlantar.includes(kunci))) });
 }
 
-function susunKartu(bersama: Susunan, milik: IdOrang, urutan: number): Kartu {
+function susunKartu(bersama: Susunan, milik: IdOrang, urutan: number): Lembar {
   const { kasus } = bersama;
   const l: Lembar = { ...bersama, milik, urutan, M: sebutan(kasus, milik), laki: kasus.graf.orang[milik]!.jenisKelamin === 'L',
     sudahLewat: new Set(daftarAlmarhum(kasus).slice(0, urutan + 1)), daftar: [] };
@@ -52,7 +56,7 @@ function susunKartu(bersama: Susunan, milik: IdOrang, urutan: number): Kartu {
   tanyaKerabatJauh(l);
   tanyaAnakKerabat(l, JAUH);
   tanyaHalLain(l);
-  return { milik, daftar: l.daftar };
+  return l;
 }
 
 // ─── Urutan wafat ─────────────────────────────────────────────────────────────
@@ -406,6 +410,31 @@ function tanyaKerabatJauh(l: Lembar): void {
     teks: t('hitung.isian.tanya.jauh', { almarhum: l.M }), keterangan: t('hitung.isian.ket.jauh') });
 }
 
+// ─── Dzawil arham ─────────────────────────────────────────────────────────────
+
+/**
+ * Hanya di kartu almarhum pertama, dan di akhirnya: jawaban agama dan penyebab wafat ikut menentukan apakah ada jatahnya.
+ * [R14-5] ditanya bila sisa atau seluruh harta bisa jatuh kepada mereka.
+ */
+function tanyaDzawilArham(l: Lembar): void {
+  const { kasus, milik } = l;
+  const id = `dzawilArham:${milik}`;
+  const kerabat = new Set(daftarDzawilArham(kasus.graf, milik));
+  // Yang ditambahkan dari sini dan tidak diambil pertanyaan lain tetap bertempat di sini.
+  const calon = orangNyata(kasus).filter(satu => kerabat.has(satu) || l.jawab[tandaLewatDzawil(satu)]);
+  const isi = calon.filter(satu => belumBertempat(l, satu, id));
+  const jawaban = l.jawab[id];
+  // Yang sudah dijawab atau berisi tidak berkedip saat jawaban lain diubah.
+  if (!isi.length && jawaban !== 'tidak' && !(adaJatahDzawilArham(kasus) && (jawaban === 'ya' || semuaTerjawab(l)))) return;
+  const lama = calon.filter(satu => !isi.includes(satu));
+  tanyaOrang(l, { id, kunci: [], sebutan: t('hitung.kanvas.pendek_dzawil_arham'), semua: calon, pendek: t('hitung.kanvas.pendek_dzawil_arham'),
+    kurangKosong: t('hitung.isian.kurang.dzawil'),
+    // Yang baru ditambahkan lalu pindah ke pertanyaan anaknya tetap menjawab "Ya".
+    sudahDitambah: lama.some(satu => l.jawab[tandaLewatDzawil(satu)]),
+    ...(lama.length ? { teks: t('hitung.isian.tanya.dzawil_lain', { almarhum: l.M }), keterangan: sudahTercatat(kasus, lama) }
+      : { teks: t('hitung.kanvas.tanya_dzawil_arham', { nama: l.M }) }) });
+}
+
 // ─── Kehamilan, agama, penyebab wafat ─────────────────────────────────────────
 
 /** Ditanya sesudah daftar keluarganya beres, karena calonnya diambil dari daftar itu. */
@@ -417,6 +446,8 @@ function tanyaHalLain(l: Lembar): void {
   const wafat = sudahWafatSaat(kasus, milik);
   // [R13-6] yang hilang mungkin masih hidup, jadi agama dan perannya tetap ditanya.
   const berperan = new Set(Object.values(hitungIsian(kasus.graf, milik)).flat());
+  // Dzawil arham tidak punya jenis, tetapi agama dan perannya dalam wafatnya tetap menentukan [R02-4][R02-8].
+  if (l.urutan === 0) daftarDzawilArham(kasus.graf, milik).forEach(id => berperan.add(id));
   const keluarga = Object.values(kasus.graf.orang)
     .filter(orang => !wafat.has(orang.id) && (orang.statusHidup === 'hidup' || orang.statusHidup === 'mafqud') && !orang.penghubung && berperan.has(orang.id)).map(orang => orang.id);
   tanyaAgama(l, keluarga.filter(id => !l.ditanyaAgama.has(id)));

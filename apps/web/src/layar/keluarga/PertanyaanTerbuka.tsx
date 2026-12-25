@@ -7,11 +7,12 @@ import { ubahNama } from '../../checklist';
 import { KETERANGAN_HUBUNGAN, LABEL_SEHARI } from '../../konten/ahliWaris';
 import type { Kasus } from '../../kasus';
 import { keadaanTerpilih } from '../../keadaanBaris';
+import type { KunciHubungan } from '../../hubunganPohon';
 import { orangDenganKunci, orangTetap } from '../../isian/kerabat';
-import { dicentang, kurangOrang, nilaiPilihan, petunjukOrang, SEBUTAN_TETAP, sebutTetap, type Pertanyaan } from '../../isian/pertanyaan';
+import { daftarKartu, dicentang, kurangOrang, nilaiPilihan, petunjukOrang, SEBUTAN_TETAP, sebutTetap, type Pertanyaan } from '../../isian/pertanyaan';
 import {
-  adakanTetap, alasanHamilPenuh, alasanPenuh, alasanTetapPenuh, aturHilang, aturKeadaan, aturTetap, aturWaktu, centang, hapusOrang,
-  jawabAda, jawabAnakSiapa, jawabPilihan, tambahOrang,
+  adakanTetap, alasanHamilPenuh, alasanKerabatPenuh, alasanPenuh, alasanTetapPenuh, aturHilang, aturKeadaan, aturTetap, aturWaktu, centang, hapusOrang,
+  jawabAda, jawabAnakSiapa, jawabPilihan, tambahKerabat, tambahOrang,
 } from '../../isian/perubahan';
 import { kapital, pecahSebutan, perluNama, sebutan, sebutPeran, tampilkan } from '../../isian/sebutan';
 import { alasanWaktu, labelBersama, waktuTerpilih, type Waktu } from '../../isian/waktuWafat';
@@ -19,12 +20,14 @@ import { t } from '../../terjemah';
 import { Ikon } from '../../ui/Ikon';
 import { Tombol } from '../../ui/komponen';
 import { JudulBernama, JudulOrang, Keadaan, Sebutan } from './BarisJawaban';
+import { TambahDzawilArham } from './TambahDzawilArham';
 
 interface Dasar {
   kasus: Kasus; p: Pertanyaan;
   /** Almarhum pemilik kartunya; waktu wafat dibandingkan dengan dia, juga di pertanyaan susulan. */
   mayit: IdOrang;
   tandai: boolean; disorot: IdOrang | null;
+  bukaTanya: (idTanya: string) => void;
   /** `dihapus` = orang yang memang sengaja dihapus; kalau ada yang lain ikut hilang, layar bertanya dulu. */
   ubahJawaban: (kasus: Kasus, dihapus?: IdOrang) => void;
   simpanNama: (kasus: Kasus) => void;
@@ -82,6 +85,37 @@ function AdaOrang(props: Dasar) {
         pilihan={[['ya', t('hitung.kanvas.ya')], ['tidak', t('hitung.kanvas.tidak')]]} terkunci={penuh ? { ya: penuh } : undefined}
         saatPilih={nilai => ubahJawaban(nilai === 'ya' && langsungTambah ? tambahOrang(kasus, p, p.kunci[0]!) : jawabAda(kasus, p, nilai === 'ya'))} />
       {ada && <DaftarOrang {...props} />}
+      {ada && p.id.startsWith('dzawilArham:') && <TambahKerabat {...props} />}
+    </>
+  );
+}
+
+/** Perantara yang belum tercatat dicatat di pertanyaannya sendiri; dari dialognya bisa langsung ke sana. */
+const PERANTARA_KOSONG: Partial<Record<KunciHubungan, { jenis: 'anak' | 'saudara' | 'jauh'; kalimat: () => string }>> = {
+  cucu: { jenis: 'anak', kalimat: () => t('hitung.isian.dzawil.catat_anak') },
+  cicit: { jenis: 'anak', kalimat: () => t('hitung.isian.dzawil.catat_anak') },
+  keponakan: { jenis: 'saudara', kalimat: () => t('hitung.isian.dzawil.catat_saudara') },
+  sepupu: { jenis: 'jauh', kalimat: () => t('hitung.isian.dzawil.catat_paman') },
+};
+
+function TambahKerabat({ kasus, p, ubahJawaban, bukaTanya }: Dasar) {
+  const [penuh, setPenuh] = useState<string | null>(null);
+  const petunjukKosong = (hubungan: KunciHubungan, tutup: () => void) => {
+    const petunjuk = PERANTARA_KOSONG[hubungan];
+    if (!petunjuk) return null;
+    const tujuan = daftarKartu(kasus)[0]!.daftar.find(satu => satu.id === `${petunjuk.jenis}:${p.milik}`);
+    return (
+      <>
+        <p className="pesan-galat">{petunjuk.kalimat()}</p>
+        {tujuan && <button type="button" className="tautan-teks" onClick={() => { tutup(); bukaTanya(tujuan.id); }}>{t('hitung.isian.dzawil.buka')}</button>}
+      </>
+    );
+  };
+  return (
+    <>
+      <TambahDzawilArham kasus={kasus} idPusat={p.milik} petunjukKosong={petunjukKosong}
+        saatSelesai={graf => { const alasan = alasanKerabatPenuh(graf); setPenuh(alasan); if (!alasan) ubahJawaban(tambahKerabat(kasus, p, graf)); }} />
+      {penuh && <p className="kecil salah" role="status">{penuh}</p>}
     </>
   );
 }
