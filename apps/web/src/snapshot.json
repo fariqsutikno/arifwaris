@@ -40833,6 +40833,20 @@
    "id": "Kalau ada anak bersama {orang} yang belum tercatat, tambahkan di kartu {orang}.",
    "ar": null,
    "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.isian.tanya.siapa_kakek_nenek",
+   "halaman": "hitung",
+   "id": "Siapa {orang}?",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.isian.kurang.siapa_kakek_nenek",
+   "halaman": "hitung",
+   "id": "Belum dijawab. Kalau orangnya tidak ada di daftar, pilih \"Orang lain\".",
+   "ar": null,
+   "versiTerbit": 873
   }
  ]
 }

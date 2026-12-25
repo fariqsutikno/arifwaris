@@ -9,7 +9,7 @@ import { calonIbuJanin } from '../keadaanOrang';
 import { t } from '../terjemah';
 import { adaJatahDzawilArham } from '../ujiHipotetis';
 import {
-  barisOrang, belumBertempat, gabungNama, kurangOrang, nilaiPilihan, MAKS_NAMA_DI_KALIMAT, SEBUTAN_TETAP, semuaTerjawab, sudahTercatat,
+  barisOrang, belumBertempat, gabungNama, kurangOrang, nilaiPilihan, MAKS_NAMA_DI_KALIMAT, SEBUTAN_TETAP, semuaTerjawab, sebutTetap, sudahTercatat,
   sebutDiKalimat, tambahPertanyaan, tanyaCentang, tanyaOrang, tanyaPilih, tanyaTetap, tandaLewatDzawil, type Kartu, type Lembar, type Pertanyaan, type Susunan,
 } from './bentukPertanyaan';
 import { anakDari, ditanyaDiKartuSendiri, mungkinOrangTuanya, orangDenganKunci, orangNyata, orangTetap, pasanganBerlaku, pasanganDari, singkirkan, sudahWafatSaat, tanpaJanin } from './kerabat';
@@ -350,14 +350,17 @@ function calonOrangTua(l: Lembar, anak: IdOrang, siapa: 'ibu' | 'ayah'): IdOrang
   return pasanganAtauMantan(l.kasus, diketahui, anakDari(l.kasus, diketahui).filter(satu => satu !== anak)).filter(satu => sudahDisebut || mungkinOrangTuanya(l.kasus, anak, slot, satu));
 }
 
-function pilihOrangTua(l: Lembar, anak: IdOrang, siapa: 'ibu' | 'ayah'): void {
+/** `kunci` = kakek atau nenek pemilik kartu yang dicari; disebut begitu, supaya tidak terbaca "ayah ayah Cucu". */
+function pilihOrangTua(l: Lembar, anak: IdOrang, siapa: 'ibu' | 'ayah', kunci?: KunciAhliWaris): void {
   const orang = sebutDiKartu(l.kasus, anak, l.milik);
   const id = `${siapa}:${anak}`;
   const calon = calonOrangTua(l, anak, siapa);
   if (!calon.length || l.ditanyaAnakSiapa.has(id)) return;
   l.ditanyaAnakSiapa.add(id);
-  const kalimat = siapa === 'ibu'
-    ? { pendek: t('hitung.isian.pendek.ibu', { orang }), teks: t('hitung.isian.tanya.ibu', { orang }), kurang: t('hitung.isian.kurang.ibu') }
+  const kakekNenek = kunci && !l.kasus.graf.orang[anak]!.nama?.trim() ? sebutTetap(l.kasus, l.milik, kunci) : undefined;
+  const kalimat = kakekNenek
+    ? { pendek: kakekNenek, teks: t('hitung.isian.tanya.siapa_kakek_nenek', { orang: kakekNenek.charAt(0).toLowerCase() + kakekNenek.slice(1) }), kurang: t('hitung.isian.kurang.siapa_kakek_nenek') }
+    : siapa === 'ibu' ? { pendek: t('hitung.isian.pendek.ibu', { orang }), teks: t('hitung.isian.tanya.ibu', { orang }), kurang: t('hitung.isian.kurang.ibu') }
     : { pendek: t('hitung.isian.pendek.ayah', { orang }), teks: t('hitung.isian.tanya.ayah', { orang }), kurang: t('hitung.isian.kurang.ayah') };
   tanyaPilih(l, { id, bentuk: 'pilih', ...kalimat,
     pilihan: [...calon.map(satu => [satu, kapital(sebutan(l.kasus, satu))] as [string, string]), ['lain', t('hitung.isian.pilihan.orang_lain')]] });
@@ -376,7 +379,7 @@ function tanyaOrangTuaDariOrangTua(l: Lembar): void {
     const orangTua = l.kasus.graf.orang[l.milik]![slot];
     if (!orangTua) return;
     const perlu = semuaTerjawab(l) && !orangTetap(l.kasus, l.milik, kunci) && perluDitanya(l.kasus, l.milik, l.milik, kunci);
-    if (perlu || l.jawab[`${siapa}:${orangTua}`]) pilihOrangTua(l, orangTua, siapa);
+    if (perlu || l.jawab[`${siapa}:${orangTua}`]) pilihOrangTua(l, orangTua, siapa, kunci);
   });
 }
 

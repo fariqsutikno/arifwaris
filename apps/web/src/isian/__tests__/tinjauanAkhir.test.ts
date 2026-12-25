@@ -322,3 +322,16 @@ describe('X3: baris orang memakai urutan yang dipakai hitungan', () => {
     for (const satu of ['sebelum', 'sesudah', 'serentak', 'tidakDiketahui'] as const) expect(alasanWaktu(k, menantu, anak, satu)).toBeNull();
   });
 });
+
+test('X4: orang tua dari ayah almarhum berikutnya disebut kakek atau nenek, bukan "ayah ayah"', () => {
+  let k = berharta(720n);
+  let anak: IdOrang; let cucu: IdOrang;
+  [k] = tambah(k, `pasangan:${PW}`, 'ISTRI');
+  [k, anak] = tambah(k, `anak:${PW}`, 'ANAK_LK', 'sebelum');
+  [k, cucu] = tambah(k, `anak:${anak}`, 'ANAK_LK', 'sesudah');
+  for (let i = 0; i < 40 && !cari(k, `ibu:${anak}`); i++) k = terapkan(k, satu => jawabSatu(satu, semua(satu).find(p => p.kurang !== null)!));
+  const p = tanya(k, `ibu:${anak}`);
+  expect([p.milik, p.teks, p.pendek]).toEqual([cucu, 'Siapa nenek Cucu laki-laki dari pihak ayah?', 'Nenek Cucu laki-laki dari pihak ayah']);
+  const bernama = { ...k, graf: { ...k.graf, orang: { ...k.graf.orang, [anak]: { ...k.graf.orang[anak]!, nama: 'Hasan' } } } };
+  expect(tanya(bernama, `ibu:${anak}`).teks).toBe('Siapa ibu Hasan?');
+});
