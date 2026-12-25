@@ -219,6 +219,19 @@ test('saudara kakek yang sudah tercatat sebagai paman di kartu pertama tidak dit
   expect(semua(hasil).filter(p => p.orang.includes(paman.id))).toHaveLength(1);
 });
 
+test('paman yang dicatat sebagai saudara kakek di kartu belakangan terlihat tercatat di kartu pertama, tetap satu tempat', () => {
+  const awal = susun(kasusBaru('L'), ['PEWARIS', 'ANAK_PR', 'sesudah'], ['PEWARIS', 'AYAH', 'sebelum'], ['PEWARIS', 'IBU', 'sebelum']);
+  const [anak, ayah] = awal.id as [IdOrang, IdOrang];
+  const id = `saudaraKakek:${ayah}`;
+  const dasar = lengkapi(awal.kasus);
+  const ada = tambahOrang(dasar, cari(dasar, id)!, 'SAUDARA_KANDUNG');
+  const paman = cari(ada, id)!.orang[0]!;
+  const hasil = lengkapi(aturKeadaan(ada, cari(ada, id)!, paman, 'hidup'));
+  expect(diKartu(hasil, anak)).toContain(id);
+  expect(semua(hasil).filter(p => p.orang.includes(paman)).map(p => p.id)).toEqual([id]);
+  expect(cari(hasil, 'jauh:PEWARIS')!.keterangan).toContain(`Sudah tercatat: ${sebutan(hasil, paman)}`);
+});
+
 test('"Kamu" yang masih menunggu tidak digambar sebagai dilewati', () => {
   const { kasus } = denganAnak();
   render(<Uji awal={kasus} />);

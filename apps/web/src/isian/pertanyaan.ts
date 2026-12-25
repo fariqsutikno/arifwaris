@@ -495,8 +495,11 @@ function tanyaKerabatJauh(l: Lembar): void {
   const tanpaMereka = { ...l, tercatat: new Set([...l.tercatat, ...dikecualikan]) };
   const { kunci, tidakDapat } = jenisStabil(tanpaMereka, id, JAUH, () => beres, (keadaan, satu) => perluDitanya(keadaan, l.milik, l.milik, satu));
   if (!kunci.length) return;
+  // Paman yang dicatat sebagai saudara kakek di kartu lain tetap terlihat di sini, supaya tidak ditambahkan untuk kedua kalinya.
+  const diSaudaraKakek = semua.filter(satu => l.jawab[`tempat:${satu}`]?.startsWith('saudaraKakek:'));
+  const keterangan = [t('hitung.isian.ket.jauh'), ...(diSaudaraKakek.length ? [sudahTercatat(l.kasus, diSaudaraKakek)] : [])].join(' ');
   tanyaOrang(l, { id, kunci, tidakDapat, semua, sebutan: t('narasi.umum.kerabat'), pendek: t('hitung.isian.pendek.jauh'),
-    teks: t('hitung.isian.tanya.jauh', { almarhum: l.M }), keterangan: t('hitung.isian.ket.jauh') });
+    teks: t('hitung.isian.tanya.jauh', { almarhum: l.M }), keterangan });
 }
 
 // ─── Saudara kakek ────────────────────────────────────────────────────────────
