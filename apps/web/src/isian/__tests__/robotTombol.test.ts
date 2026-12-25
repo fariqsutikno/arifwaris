@@ -16,7 +16,7 @@ import {
 } from '../perubahan';
 import { sebutan } from '../sebutan';
 import { alasanWaktu, kelompokBersama, waktuTerpilih, type Waktu } from '../waktuWafat';
-import { semua } from './keluargaUji';
+import { cari, semua, susun } from './keluargaUji';
 
 const BENIH = Number(process.env['BENIH'] ?? 1);
 const PUTARAN = Number(process.env['PUTARAN'] ?? 8);
@@ -137,12 +137,16 @@ function selisihTempat(kasus: Kasus): string | null {
 const sidikJawaban = (kasus: Kasus, p: Pertanyaan) =>
   p.orang.map(id => `${id}:${keadaanDipilih(kasus, id)}:${waktuTerpilih(kasus, id, mayitPembanding(kasus, p))}`).join();
 
+/** Semua yang bisa diubah satu ketukan; harta yang wafat bersamaan berupa bigint. */
+const sidikKasus = (kasus: Kasus) => JSON.stringify([kasus.graf, kasus.urutanWafat, kasus.gharqa, kasus.jawaban, kasus.penyebabWafat],
+  (_, nilai: unknown) => (typeof nilai === 'bigint' ? String(nilai) : nilai));
+
 /** Keluhan atas satu ketukan; null = ketukan itu jujur. */
 function periksaKetukan(kasus: Kasus, p: Pertanyaan, tombol: Tombol, lama: Pertanyaan[]): string | null {
   const { kasus: sesudah, lenyap } = rapikanOrang(kasus, tombol.tekan());
   if (tombol.alasan) {
     if (tombol.terpilih(sesudah)) return `ADA ALASAN TAPI DITERIMA (${tombol.alasan})`;
-    return JSON.stringify(sesudah.graf) === JSON.stringify(kasus.graf) && !lenyap.length ? null : 'DITOLAK TAPI MENGUBAH';
+    return sidikKasus(sesudah) === sidikKasus(kasus) && !lenyap.length ? null : 'DITOLAK TAPI MENGUBAH';
   }
   if (!tombol.terpilih(sesudah) && !lenyap.length) return 'DITOLAK DIAM-DIAM';
   const masih = new Set(orangNyata(sesudah));
@@ -286,3 +290,24 @@ test.each([['L', true], ['P', true], ['L', false], ['P', false]] as const)('meng
     expect(langkah, `benih ${benih} buntu`).toBeLessThan(MAKS_LANGKAH_MAJU);
   }
 }, 3_600_000);
+
+// ─── Dua keadaan yang jarang dicapai robot ────────────────────────────────────
+
+/** Almarhum pertama dan anak-anaknya yang wafat sesudahnya, menurut urutan dicatat. */
+const anakWafatSesudah = (banyak: number) => susun(kasusBaru('L'), ...Array.from({ length: banyak }, () => ['PEWARIS', 'ANAK_LK', 'sesudah'] as ['PEWARIS', 'ANAK_LK', 'sesudah']));
+const urutanAntara = (kasus: Kasus, a: IdOrang, b: IdOrang) => cari(kasus, `urutan:${[a, b].sort().join(':')}`)!;
+
+test('pilihan urutan yang terkunci tidak mengubah apa pun', () => {
+  const { kasus: awal, id: [a, b, c] } = anakWafatSesudah(3);
+  const kasus = jawabPilihan(awal, urutanAntara(awal, a!, b!), 'serentak');
+  const p = urutanAntara(kasus, b!, c!);
+  expect(p.terkunci?.['tidakDiketahui']).toBeTruthy();
+  expect(jawabPilihan(kasus, p, 'tidakDiketahui')).toBe(kasus);
+});
+
+test('urutan dibalik di sebelah kelompok: pasangan bersebelahan yang baru terbaca terjawab', () => {
+  const { kasus: awal, id: [a, b, c] } = anakWafatSesudah(3);
+  const serentak = jawabPilihan(awal, urutanAntara(awal, b!, c!), 'serentak');
+  const kasus = jawabPilihan(serentak, urutanAntara(serentak, a!, b!), b!);
+  expect(nilaiPilihan(kasus, urutanAntara(kasus, c!, a!))).toBe(c);
+});
