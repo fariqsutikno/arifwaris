@@ -8,7 +8,7 @@ import { kasusBaru, type Kasus } from '../../kasus';
 import { keadaanAwal, pengurangKeadaan } from '../../keadaan';
 import { janinLahir } from '../../keadaanOrang';
 import { orangTetap } from '../kerabat';
-import { dicentang, nilaiPilihan, tempatOrang, type Pertanyaan } from '../pertanyaan';
+import { daftarKartu, dicentang, nilaiPilihan, tempatOrang, type Pertanyaan } from '../pertanyaan';
 import { aturHartaBersamaan, aturHilang, aturKeadaan, aturTetap, aturWaktu, centang, hapusOrang, jawabAnakSiapa, jawabPilihan, rapikanOrang, tambahOrang } from '../perubahan';
 import { sebutan } from '../sebutan';
 import { alasanWaktu, waktuTerpilih, type Waktu } from '../waktuWafat';
@@ -576,5 +576,21 @@ describe('kehamilan yang ditanyakan di dua kartu: ayah wafat lebih dulu, ibu hid
     expect([pertamaTidak.jawaban![kedua], adaJanin(pertamaTidak)]).toEqual(['ya', true]);
     const keduanyaTidak = pilih(hamil, kedua, 'tidak');
     expect([keduanyaTidak.jawaban![pertama], adaJanin(keduanyaTidak)]).toEqual(['tidak', false]);
+  });
+
+  test('saudari sebapak dicatat sesudah janin istri lain ayah, lalu centangnya dilepas: ibu saudari itu tidak ikut terhapus', () => {
+    let k = berharta(720n);
+    let ayah: IdOrang; let saudari: IdOrang;
+    [k, ayah] = tetap(k, PW, 'AYAH', 'sebelum');
+    k = lengkapi(k);
+    const id = `hamilLain:${PW}`;
+    k = terapkan(pilih(k, id, 'ada'), satu => centang(satu, tanya(satu, id), ayah, true));
+    [k, saudari] = tambah(k, `saudara:${PW}`, 'SAUDARI_SEBAPAK');
+    const dilepas = terapkan(k, satu => centang(satu, tanya(satu, id), ayah, false));
+    expect(adaJanin(dilepas)).toBe(false);
+    const idIbu = dilepas.graf.orang[saudari]!.idIbu!;
+    expect(dilepas.graf.orang[idIbu]).toBeDefined();
+    expect(dilepas.graf.orang[idIbu]!.nama).toBeUndefined();
+    expect(() => daftarKartu(dilepas)).not.toThrow();
   });
 });

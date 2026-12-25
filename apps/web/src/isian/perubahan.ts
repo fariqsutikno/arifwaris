@@ -304,7 +304,15 @@ const tanpaSebutan = (kasus: Kasus, milik: IdOrang): Kasus => tanpaJaninTakDiseb
 /** Janin lewat ayahnya hanya ada selama satu kartu almarhum menyebutnya. */
 const tanpaJaninTakDisebut = (kasus: Kasus): Kasus => daftarJanin(kasus)
   .filter(janin => kasus.jawaban?.[tandaJaninLain(janin.id)] === 'ya' && !kartuPenyebut(kasus, janin.idAyah ?? '').length)
-  .reduce((hasil, janin) => tanpaJaninItu(tanpaJaninItu(hasil, janin.id), janin.idIbu!), kasus);
+  .reduce((hasil, janin) => tanpaIbuJanin(tanpaJaninItu(hasil, janin.id), janin.idIbu!), kasus);
+
+/** Ibu penghubung bisa sudah dipakai saudara sebapak yang dicatat sesudahnya; ia tetap ada, hanya bukan lagi "perempuan yang hamil". */
+function tanpaIbuJanin(kasus: Kasus, idIbu: IdOrang): Kasus {
+  if (!Object.values(kasus.graf.orang).some(orang => orang.idIbu === idIbu)) return tanpaJaninItu(kasus, idIbu);
+  const { nama: _sebutan, ...ibu } = kasus.graf.orang[idIbu]!;
+  return { ...kasus, graf: { ...kasus.graf, orang: { ...kasus.graf.orang, [idIbu]: ibu } } };
+}
+
 /** Janin dari perempuan yang belum tercatat menambah dua orang. */
 export const alasanJaninLainPenuh = (kasus: Kasus): string | null =>
   (Object.keys(kasus.graf.orang).length + 2 > MAKS_ORANG ? pesanKasusPenuh() : null);
