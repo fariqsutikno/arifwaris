@@ -255,7 +255,7 @@ test('mengubah ukuran jendela tidak memasang ulang layar penuh (zoom dan geseran
 test('kelompok wafat bersamaan: warnanya sama dari harta yang mana pun', () => {
   const b = isi(ahmad(), 'PEWARIS', 'SAUDARA_KANDUNG', 'hidup', { nama: 'Bakar' });
   const c = isi(b.kasus, 'PEWARIS', 'SAUDARA_KANDUNG', 'hidup', { nama: 'Cecep' });
-  const kasus: Kasus = { ...c.kasus, urutanWafat: [{ anggota: [b.id, c.id], keadaan: 'bersamaan' }] };
+  const kasus: Kasus = { ...c.kasus, urutanWafat: [{ anggota: [b.id, c.id], keadaan: 'serentak' }] };
   gambar(kasus, b.id);
   expect([warna('Bakar'), warna('Cecep')]).toEqual(['almarhum', 'wafat']);
   tekan(screen.getByRole('radio', { name: 'Harta Cecep' }));
