@@ -20,21 +20,20 @@ interface Props {
   tahan?: boolean;
   /** Tantangan ketik: tombol lanjut baru aktif setelah kalimat ini diketik persis. Untuk aksi yang tidak bisa dibatalkan. */
   kataKunci?: string;
-  /** Tombol lanjut nonaktif selama isian belum lengkap. */
-  lanjutNonaktif?: boolean;
-  /** Kalimat di atas tombol selama lanjut nonaktif, supaya tombol abu-abu tidak membisu (LAB-073). */
-  alasanNonaktif?: string;
+  /** Yang masih kurang; tombol lanjut tetap aktif dan menampilkan kalimat ini saat ditekan. */
+  pesanKurang?: string | undefined;
   /** Aksi merusak (hapus, reset): tombol lanjut merah. */
   bahaya?: boolean;
   /** Salah ketik tidak menonaktifkan tombol lanjut: tombol tetap aktif dan memunculkan pesan (aturan produk: tombol tidak pernah nonaktif). */
   tanpaNonaktif?: boolean;
 }
 
-export function DialogKonfirmasi({ judul, children, labelLanjut, labelBatal = 'Batal', saatLanjut, saatBatal, tahan, kataKunci, lanjutNonaktif, alasanNonaktif, bahaya, tanpaNonaktif }: Props) {
+export function DialogKonfirmasi({ judul, children, labelLanjut, labelBatal = 'Batal', saatLanjut, saatBatal, tahan, kataKunci, pesanKurang, bahaya, tanpaNonaktif }: Props) {
   useKembalikanFokus();
   const id = useId();
   const [ketikan, setKetikan] = useState('');
   const cocok = !kataKunci || ketikan.trim() === kataKunci;
+  const [ditekanKurang, setDitekanKurang] = useState(false);
   const [salahKetik, setSalahKetik] = useState(false);
   const wadah = useRef<HTMLDivElement>(null);
   useEffect(() => { wadah.current?.querySelector<HTMLButtonElement>('[data-batal]')?.focus(); }, []);
@@ -52,11 +51,11 @@ export function DialogKonfirmasi({ judul, children, labelLanjut, labelBatal = 'B
             {salahKetik && <small className="isian-salah" role="alert">{t('profil.ketik_persis', { kata: kataKunci })}</small>}
           </label>
         )}
-        {lanjutNonaktif && alasanNonaktif && <p className="kecil redup" role="status">{alasanNonaktif}</p>}
+        {ditekanKurang && pesanKurang && <p className="pesan-galat" role="status">{pesanKurang}</p>}
         <div className="aksi-konfirmasi">
           <Tombol varian="secondary" data-batal onClick={saatBatal}>{labelBatal}</Tombol>
           {tahan ? <TombolTahan label={labelLanjut} saatSelesai={saatLanjut} />
-            : <Tombol varian={bahaya ? 'danger' : 'primary'} disabled={tanpaNonaktif ? lanjutNonaktif : !cocok || lanjutNonaktif} onClick={() => (cocok ? saatLanjut() : setSalahKetik(true))}>{labelLanjut}</Tombol>}
+            : <Tombol varian={bahaya ? 'danger' : 'primary'} disabled={!tanpaNonaktif && !cocok} onClick={() => (pesanKurang ? setDitekanKurang(true) : cocok ? saatLanjut() : setSalahKetik(true))}>{labelLanjut}</Tombol>}
         </div>
       </div>
     </div>,

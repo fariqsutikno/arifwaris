@@ -107,7 +107,7 @@ export function jalankanTahapAhliWaris(input: InputEngine): HasilTahapAhliWaris 
   const adaNenekLain = Object.values(daftarPeran)
     .some(peran => (peran.kunci === 'NENEK_DARI_AYAH' || peran.kunci === 'NENEK_DARI_IBU') && !nenekDuaQarabah.includes(peran.idOrang));
   if (aturan.nenekDuaQarabah === 'tidakDidukung' && nenekDuaQarabah.length > 0 && adaNenekLain) {
-    return { status: 'TIDAK_DIDUKUNG', alasan: `Nenek dengan dua qarabah (${nenekDuaQarabah.join(', ')}) yang berkumpul dengan nenek lain belum didukung untuk madzhab ini (tidak ada nash).`, refs: ['K04-3'] };
+    return { status: 'TIDAK_DIDUKUNG', alasan: `Nenek dengan dua qarabah (${nenekDuaQarabah.join(', ')}) yang berkumpul dengan nenek lain belum didukung untuk mazhab ini (tidak ada nash).`, refs: ['K04-3'] };
   }
   // [K04-3] per jihat hanya untuk qarabah yang bisa diukur menurut KB.
   const takTerukur = qarabahTakTerukur(graf, nenekDuaQarabah, aturan, konfigurasi);

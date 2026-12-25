@@ -6,14 +6,15 @@ import type { GrafKeluarga } from '@waris/engine';
 import { babHarta, babHasil, type Bab } from './cerita.js';
 import { buatKonteks, type HasilOk, type Konteks } from './context.js';
 import { buatSebutArham } from './dzawilArham.js';
+import type { SebutanOrang } from './people.js';
 import { visualPohon, type IdTahap, type Langkah, type Linimasa, type PeranPohon, type Tahap } from './linimasa.js';
 import { LAMA, babHartaSkrip, babHasilSkrip, type HasilSkrip } from './skrip.js';
 import { babDzawilArhamSkrip } from './skripDzawilArham.js';
 import { papanDari, type BarisPenjelasan, type Kamus } from './segments.js';
 
-export function susunLinimasaDzawilArham(hasil: HasilOk, graf: GrafKeluarga, opsi: { kamus: Kamus }): Linimasa {
+export function susunLinimasaDzawilArham(hasil: HasilOk, graf: GrafKeluarga, opsi: { kamus: Kamus; sebutanOrang?: SebutanOrang }): Linimasa {
   const dasar = buatKonteks(hasil, graf, { kamus: opsi.kamus, bahasa: 'id' });
-  const sebut = buatSebutArham(dasar, graf, ids => dasar.sebutan.sebut(ids));
+  const sebut = buatSebutArham(dasar, graf, ids => dasar.sebutan.sebut(ids), opsi.sebutanOrang);
   const konteks: Konteks = { ...dasar, sebutan: { ...dasar.sebutan, sebut } };
   const pilih = (skrip: HasilSkrip, lama: () => Bab | undefined): Bab | undefined => (skrip === LAMA ? lama() : skrip);
   const daftar: Array<[IdTahap, Bab | undefined]> = [

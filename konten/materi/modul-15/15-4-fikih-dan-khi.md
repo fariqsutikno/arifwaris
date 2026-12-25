@@ -36,7 +36,7 @@ jawab: Belum tentu. Dalam fikih Syafi'i cucu dari anak laki-laki terhijab oleh a
 
 ## Dua dasar pembahasan yang berbeda
 
-**KHI adalah hukum positif, bukan fikih.** KHI digunakan dalam lingkungan Pengadilan Agama Indonesia. Informasi KHI dalam ArifLab merupakan pembanding konsep; ia bukan madzhab tambahan dan tidak menggantikan hasil kalkulator fikih.
+**KHI adalah hukum positif, bukan fikih.** KHI digunakan dalam lingkungan Pengadilan Agama Indonesia. Informasi KHI dalam ArifLab merupakan pembanding konsep; ia bukan mazhab tambahan dan tidak menggantikan hasil kalkulator fikih.
 
 Pisahkan bunyi pasal, praktik peradilan, dan pendapat fikih. Sebuah putusan atau pedoman praktik tidak selalu mempunyai cakupan persis sama dengan kalimat pasalnya. Pelajaran ini tidak menghitung pembagian menurut KHI dan tidak menyimpulkan putusan untuk perkara keluarga tertentu.
 
@@ -78,7 +78,7 @@ Pasal 209 mengatur wasiat wajibah bagi anak angkat atau orang tua angkat yang ti
 
 Pasal 96 menyebut separuh harta bersama menjadi hak pasangan yang hidup lebih lama; Pasal 171(e) membedakan harta bawaan dengan bagian pewaris dari harta bersama. Bagian pasangan atas kepemilikan harta dipisahkan sebelum pembagian waris; ia berbeda dari bagian suami atau istri sebagai ahli waris.
 
-Pada fikih pembanding, kepemilikan suami dan istri terpisah. Harta campuran dipisahkan menurut kepemilikan, kesepakatan, dan pembuktian yang sesuai; nikah tidak otomatis mencampur seluruh harta. Prinsip yang dikutip mengenai hak harta pasangan berasal dari keputusan lembaga fatwa modern, bukan klaim ijma’ madzhab klasik. Lihat [[>1-4-hibah-dan-harta-bersama]].
+Pada fikih pembanding, kepemilikan suami dan istri terpisah. Harta campuran dipisahkan menurut kepemilikan, kesepakatan, dan pembuktian yang sesuai; nikah tidak otomatis mencampur seluruh harta. Prinsip yang dikutip mengenai hak harta pasangan berasal dari keputusan lembaga fatwa modern, bukan klaim ijma’ mazhab klasik. Lihat [[>1-4-hibah-dan-harta-bersama]].
 
 Pasal 211 menyebut hibah orang tua kepada anak dapat diperhitungkan sebagai warisan. Jangan mengurangi bagian fikih seorang anak secara otomatis hanya karena ia pernah menerima pemberian: hibah yang sah dengan serah terima perlu dibedakan dari warisan.
 
@@ -161,7 +161,7 @@ kode: K-15.4-4
 tingkat: sulit
 tanya: Temanmu berkata, "Karena KHI berlaku di pengadilan, hasil kalkulator fikih sebaiknya diubah mengikuti KHI." Bagaimana kamu menilainya?
 * Keliru: KHI hukum positif yang dibaca sebagai pembanding, bukan pengganti hitungan fikih | Tepat. Perbedaan tidak diselesaikan dengan menukar hasil secara otomatis ([[#2]]).
-- Benar, KHI menggantikan fikih | Belum tepat. KHI bukan madzhab dan tidak menggantikan hasil fikih ([[#2]]).
+- Benar, KHI menggantikan fikih | Belum tepat. KHI bukan mazhab dan tidak menggantikan hasil fikih ([[#2]]).
 - Keliru: KHI sama persis dengan fikih Syafi'i | Belum tepat. Cucu dan pengganti dibahas berbeda ([[#3]]).
 - Keliru: hasil fikih dan KHI sebaiknya dirata-ratakan agar adil | Belum tepat. KHI hanya panel pembanding tanpa angka; tidak ada penggabungan hasil.
 pembahasan: Panel KHI memberi informasi pembanding tanpa angka; hitungan tetap fikih.

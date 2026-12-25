@@ -21,7 +21,10 @@ export function PenghitungOrang({ kasus, bagian, kunci, label, namaTombol, ubah 
   // Label tampil boleh berupa pertanyaan (Berapa istri?); tombolnya tetap menyebut perannya.
   const peran = namaTombol ?? sebutAlmarhum(LABEL_SEHARI[kunci] ?? jenis?.label ?? kunci, kasus.graf.orang[bagian.milik]?.jenisKelamin ?? 'L'); // [LAB-005] sebutan terlihat = nama aksesibel
   const nama = label ?? peran;
-  const jumlah = orangDiBaris(kasus, bagian, kunci).length;
+  const daftarOrang = orangDiBaris(kasus, bagian, kunci);
+  const jumlah = daftarOrang.length;
+  // Leluhur yang sudah wafat ikut terhitung di baris; tanpa keterangan, angka di sini terbaca sebagai yang masih hidup (saran reviewer W-10).
+  const jumlahWafat = daftarOrang.filter(id => kasus.graf.orang[id]?.statusHidup === 'wafat').length;
   const calonInduk = jenis?.kunciInduk ? daftarInduk(kasus.graf, bagian.milik, jenis.kunciInduk) : [];
   const indukTerpilih = idIndukPilihan === INDUK_BARU_WAFAT || (idIndukPilihan && calonInduk.includes(idIndukPilihan))
     ? idIndukPilihan : calonInduk[0] ?? INDUK_BARU_WAFAT;
@@ -57,6 +60,7 @@ export function PenghitungOrang({ kasus, bagian, kunci, label, namaTombol, ubah 
           <button type="button" aria-label={t('hitung.tambah_label', { label: peran })} aria-disabled={penuh ? true : undefined} onClick={tambah}>+</button>
         </span>
       </div>
+      {jumlahWafat > 0 && <p className="kecil redup">{t('hitung.kanvas.jumlah_wafat', { n: jumlahWafat })}</p>}
       {pesan && <p className="kecil redup" role="status">{pesan}</p>}
     </div>
   );

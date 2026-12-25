@@ -151,7 +151,7 @@ Putusan rasa: di bawah contoh (pembanding6-2-aul, Mengapa disebut berkurang seca
 3. “Ada dua pemeriksaan yang berbeda di sini” → Sebelum membayar kewajiban dari peninggalan, kita perlu memastikan bahwa harta itu memang milik pewaris. Harta milik pasangan dan pemberian semasa hidup dibahas tersendiri pada [[>1-4-hibah-dan-harta-bersama]]. Dalam contoh Pak Hasan, Rp150.000.000 sudah merupakan harta miliknya; biaya, hutang, dan wasiatnya belum diselesaikan.
 
 </details>
-| 1-2-k1 | QA-2 | WAJIB | Kapan persetujuan mulai mengikat? · “Ada pendapat pembanding yang menganggap persetujuan saat sakit menjelang wafat sudah mengikat” | Pembanding belum menamai madzhab. Usulan: Menurut madzhab Maliki, persetujuan saat sakit menjelang wafat sudah mengikat. Jangan dinisbatkan Hanbali umum. | KB1.4 K01-1;18.2 K01-1;daftar-periksa Isi | terbuka |
+| 1-2-k1 | QA-2 | WAJIB | Kapan persetujuan mulai mengikat? · “Ada pendapat pembanding yang menganggap persetujuan saat sakit menjelang wafat sudah mengikat” | Pembanding belum menamai mazhab. Usulan: Menurut mazhab Maliki, persetujuan saat sakit menjelang wafat sudah mengikat. Jangan dinisbatkan Hanbali umum. | KB1.4 K01-1;18.2 K01-1;daftar-periksa Isi | terbuka |
 Hasil QA-2 putaran1: 1 WAJIB,0 SARAN;36 klaim unik beserta pengulangan diperiksa. Poin wajib lengkap; fakta1/2/5 sesuai,17 selaras dengan satu kekurangan penamaan. Tidak ada hal substantif tak ditemukan KB.
 <details><summary>Peta klaim QA-2 (36 klaim unik, pengulangan pada alur/soal/cara berpikir/ringkasan tercakup)</summary>
 
@@ -222,12 +222,12 @@ Penulis: b1/b2/b3/k1 diperbaiki. Mesin: 0 galat, 0 peringatan.
 | 1-2-b1 | QA-1 | WAJIB | Hutang kepada Allah dan kepada manusia · “Wasiat disebut lebih dahulu untuk menekankan perhatian terhadapnya” | Sumber internal diganti penjelasan langsung. | panduan-gaya 2/8/9; contoh6-2 Mengapa disebut berkurang secara sebanding | diperbaiki |
 | 1-2-b2 | QA-1 | WAJIB | Cek pemahaman · “Kelebihan wasiat untuk masjid dapat dilaksanakan karena seluruh ahli waris menyetujuinya” | Pembahasan menjelaskan jawaban kepada pelajar. | format-materi4 soal; panduan-gaya9; contoh K-6.2-2 | diperbaiki |
 | 1-2-b3 | QA-1 | SARAN | Apa saja yang termasuk tirkah? · “Sebelum membayar kewajiban dari peninggalan” | Pembuka menjadi tindakan konkret. | panduan-gaya4/8 | diperbaiki |
-| 1-2-k1 | QA-2 | WAJIB | Kapan persetujuan mulai mengikat? · “Menurut madzhab Maliki, persetujuan saat sakit menjelang wafat sudah mengikat” | Pembanding sesuai matriks, utama tetap Syafi'i. | KB1.4 K01-1 [R01-7];18.2 K01-1;daftar-periksa Isi | diperbaiki |
+| 1-2-k1 | QA-2 | WAJIB | Kapan persetujuan mulai mengikat? · “Menurut mazhab Maliki, persetujuan saat sakit menjelang wafat sudah mengikat” | Pembanding sesuai matriks, utama tetap Syafi'i. | KB1.4 K01-1 [R01-7];18.2 K01-1;daftar-periksa Isi | diperbaiki |
 Hasil: QA-1 bersih; QA-2 bersih; 36 klaim unik beserta pengulangan diperiksa. 0 WAJIB/0 SARAN terbuka. Poin wajib lengkap, fakta1/2/5 terpenuhi,17 selaras. Tidak ada klaim tanpa dasar. Kedua QA membaca ulang berkas; perubahan fikih juga dicek rasa.
 Putusan rasa: setara contoh (pembahasan K-1.2-2 dibanding K-6.2-2; pembanding Maliki dibanding pembatasan cakupan 5-1 bagian Dua sebab). Seluruh alur terhubung, tidak ada temuan baru.
 <details><summary>Tiga paragraf paling kaku (QA-1)</summary>
 
-1. “Setelah harta milik pewaris diketahui…” → Setelah mengetahui harta milik pewaris, kita memeriksa hak yang harus diselesaikan dari harta itu. Menurut madzhab Syafi'i yang dipakai dalam pelajaran ini, urutannya adalah hak atas barang tertentu, biaya jenazah, hutang, wasiat yang sah, lalu warisan.
+1. “Setelah harta milik pewaris diketahui…” → Setelah mengetahui harta milik pewaris, kita memeriksa hak yang harus diselesaikan dari harta itu. Menurut mazhab Syafi'i yang dipakai dalam pelajaran ini, urutannya adalah hak atas barang tertentu, biaya jenazah, hutang, wasiat yang sah, lalu warisan.
 2. “Jadi, wasiat di atas 1/3 tidak selalu berakhir pada jumlah yang sama” → Jumlah wasiat yang dilaksanakan bergantung pada persetujuan ahli waris setelah pewaris wafat. Pada kasus pembuka, mereka tidak menyetujui kelebihannya. Karena itu, Rp120.000.000 dikurangi wasiat Rp40.000.000 menyisakan **Rp80.000.000** untuk warisan. Itulah jumlah yang dipakai dalam tabel.
 3. “Aplikasi membatasi wasiat yang melebihi 1/3 sampai batas 1/3…” → Aplikasi baru menghitung keadaan ketika ahli waris tidak menyetujui kelebihan wasiat. Karena itu, wasiat yang dihitung paling banyak 1/3. Batas aplikasi ini tidak berarti bahwa setiap kelebihan wasiat selalu batal. Tabel kasus pembuka di Lab sudah memakai harta bersih Rp80.000.000.
 
@@ -407,7 +407,7 @@ Putusan rasa: di bawah contoh. Pembuka sebanding5-1 Gambaran masalahnya; bagian 
 40. Kesepakatan/bukti/sumbangan menentukan; sengketa alatbukti syar'i →19.1 [R19-5].
 41. Bagian pasangan dipisah sebelum tirkah →19.4 [R19-5].
 42. Modal dan waris dua kedudukan,hak sebelumwaris →19.1/3–4 [R19-5];1.4 [R01-1].
-43. Lembaga fatwa modern bukan madzhab klasik,Lajnah al-Ijtihad wa al-Fatwa1444H →19.1/tabel [R19-5].
+43. Lembaga fatwa modern bukan mazhab klasik,Lajnah al-Ijtihad wa al-Fatwa1444H →19.1/tabel [R19-5].
 44. Modal/pembelian tanah,mobil,perabot hak sesuai sumbangan,sengketa pengadilan/penengah →19.3butir1–2 [R19-5].
 45. Kerja usaha suami lazim upah menghasilkan ujrah mitsl bila belum ditentukan →19.3butir3 [R19-5].
 46. Konsumsi habis tak diganti,layanan lazim bukanhutang →19.3butir4 [R19-5].

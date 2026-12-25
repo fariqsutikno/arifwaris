@@ -44,7 +44,7 @@ describe('Dzawil arham bab 14 — regression [SYF]', () => {
   }
 });
 
-describe('Dzawil arham — overlay madzhab (K14-1..3)', () => {
+describe('Dzawil arham — overlay mazhab (K14-1..3)', () => {
   for (const kasus of KASUS_DZAWIL_ARHAM_MADZHAB) {
     for (const [ruleset, harapan] of Object.entries(kasus.harapan) as Array<[Ruleset, FixtureDzawilArham['harapan']]>) {
       test(`${kasus.id} [${ruleset}]`, () => periksa(hitungDzawilArham(dengan(kasus.graf, ruleset, kasus.konfigurasi)), harapan));

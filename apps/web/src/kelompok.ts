@@ -4,10 +4,10 @@
 
 import { orangDalamKejadian, type IdOrang, type KunciAhliWaris } from '@waris/engine';
 import { pertanyaanUrutanBerikut } from './antreanUrutan';
-import { daftarInduk, hitungIsian } from './checklist';
+import { daftarDzawilArham, daftarInduk, hitungIsian } from './checklist';
 import type { Kasus, Kelompok } from './kasus';
 import { calonIbuJanin } from './keadaanOrang';
-import { posisiPerluDitanya } from './ujiHipotetis';
+import { adaJatahDzawilArham, penambahanMengubah, posisiPerluDitanya } from './ujiHipotetis';
 
 export type JenisBagian = Kelompok | 'urutan' | 'kamu';
 export interface Bagian { id: string; milik: IdOrang; jenis: JenisBagian }
@@ -22,6 +22,16 @@ export const KUNCI_PER_KELOMPOK: Partial<Record<Kelompok, KunciAhliWaris[]>> = {
   // Dilihat dari kakek: saudara laki-lakinya = paman ayah bagi pewaris [R03-2].
   saudaraKakek: ['SAUDARA_KANDUNG', 'SAUDARA_SEBAPAK'],
 };
+
+// [R06-6] saudara yang terhijab tetap mengurangi ibu bila berdua atau lebih, jadi satu orang hipotetis tidak cukup.
+const SEPASANG_SAUDARA: KunciAhliWaris[] = ['SAUDARA_KANDUNG', 'SAUDARA_KANDUNG'];
+
+const saudaraBisaMenerima = (kasus: Kasus): boolean =>
+  KUNCI_PER_KELOMPOK.saudara!.some(kunci => posisiPerluDitanya(kasus, kasus.graf.idPewaris, kunci));
+
+/** Saudara tidak menerima apa pun tetapi mengubah bagian orang lain; kartunya memberi alasan kenapa ditanyakan. */
+export const saudaraHanyaMengurangi = (kasus: Kasus): boolean =>
+  !saudaraBisaMenerima(kasus) && penambahanMengubah(kasus, kasus.graf.idPewaris, SEPASANG_SAUDARA);
 
 export function daftarBagian(kasus: Kasus): Bagian[] {
   const { idPewaris } = kasus.graf;
@@ -128,6 +138,12 @@ export const orangDiBaris = (kasus: Kasus, bagian: Bagian, kunci: KunciAhliWaris
   return semua.filter(id => langsung.includes(id));
 };
 
+/** [R13-1] Janin yang seperan dengan isi bagian ini. Ia dicatat lewat pertanyaan hamil ibunya, jadi tidak menjawab dan tidak ikut terhapus di sini. */
+export const janinDiBagian = (kasus: Kasus, bagian: Bagian): IdOrang[] =>
+  kunciBagian(kasus, bagian).flatMap(kunci => orangDenganKunci(kasus, bagian.milik, kunci)).filter(id => adalahJanin(kasus, id));
+
+const adalahJanin = (kasus: Kasus, id: IdOrang) => kasus.graf.orang[id]!.statusHidup === 'dalamKandungan';
+
 export function anggotaBagian(kasus: Kasus, bagian: Bagian): IdOrang[] {
   const { graf } = kasus;
   const anakDari = (idOrangTua: IdOrang) => Object.values(graf.orang)
@@ -140,15 +156,16 @@ export function anggotaBagian(kasus: Kasus, bagian: Bagian): IdOrang[] {
       .filter(orang => orang.idAyah === bagian.milik || orang.idIbu === bagian.milik).map(orang => orang.id);
     case 'orangTua': return [graf.orang[bagian.milik]?.idAyah, graf.orang[bagian.milik]?.idIbu]
       .filter((id): id is IdOrang => adalahOrangNyata(kasus, id));
-    case 'jauh': return jauhLangsung(kasus, bagian.milik).filter(id => graf.orang[id]!.statusHidup !== 'wafat');
-    case 'saudaraKakek': return saudaraKakek(kasus, bagian.milik).filter(id => graf.orang[id]!.statusHidup !== 'wafat');
+    case 'jauh': return jauhLangsung(kasus, bagian.milik).filter(id => graf.orang[id]!.statusHidup !== 'wafat' && !adalahJanin(kasus, id));
+    case 'saudaraKakek': return saudaraKakek(kasus, bagian.milik).filter(id => graf.orang[id]!.statusHidup !== 'wafat' && !adalahJanin(kasus, id));
     // Seperti orang tua: yang sudah wafat tetap anggota, supaya "Sebelum/Sesudah" yang belum dijawab menahan Lanjut [LAB-007].
     case 'kakekNenek': return [...new Set((KUNCI_PER_KELOMPOK.kakekNenek ?? []).flatMap(kunci => orangDenganKunci(kasus, bagian.milik, kunci)))]
       .filter(id => adalahOrangNyata(kasus, id));
     case 'saudara': {
       const isian = hitungIsian(graf, bagian.milik);
-      return (KUNCI_PER_KELOMPOK[bagian.jenis] ?? []).flatMap(kunci => isian[kunci] ?? []).filter(id => adalahOrangNyata(kasus, id));
+      return (KUNCI_PER_KELOMPOK[bagian.jenis] ?? []).flatMap(kunci => isian[kunci] ?? []).filter(id => adalahOrangNyata(kasus, id) && !adalahJanin(kasus, id));
     }
+    case 'dzawilArham': return daftarDzawilArham(graf, bagian.milik);
     case 'halLain': case 'urutan': case 'kamu': return [];
   }
 }
@@ -160,7 +177,7 @@ export function kunciBagian(kasus: Kasus, bagian: Bagian): KunciAhliWaris[] {
     case 'anak': case 'anakBersama': return ['ANAK_LK', 'ANAK_PR'];
     case 'orangTua': return ['AYAH', 'IBU'];
     case 'kakekNenek': case 'saudara': case 'jauh': case 'saudaraKakek': return KUNCI_PER_KELOMPOK[bagian.jenis] ?? [];
-    case 'halLain': case 'urutan': case 'kamu': return [];
+    case 'dzawilArham': case 'halLain': case 'urutan': case 'kamu': return [];
   }
 }
 
@@ -189,9 +206,12 @@ export function kekuranganBagian(kasus: Kasus, bagian: Bagian): Kekurangan[] {
   const belumDiisi = new Set(kasus.belumDiisi ?? []);
   const slotKosong = bagian.jenis === 'orangTua' || bagian.jenis === 'kakekNenek'
     ? slotTetap(kasus, bagian).filter(kunci => orangDenganKunci(kasus, bagian.milik, kunci).length === 0) : [];
+  // Dzawil arham yang tercatat lewat bagian lain atau pohon cukup menjadi jawaban hanya bila mereka tak mendapat apa pun.
+  // [R14-5] bila berhak, bagiannya tetap harus dikunjungi: bisa masih ada yang belum tercatat.
+  const terjawabOlehAnggota = bagian.jenis === 'dzawilArham' && anggotaBagian(kasus, bagian).length > 0 && !adaJatahDzawilArham(kasus);
   return [
     // Baris tetap dijawab lewat barisnya sendiri; selama ada yang kosong, itulah yang disebut.
-    ...(sudahDijawab(kasus, bagian.milik, bagian.jenis) || slotKosong.length > 0 ? [] : [{ jenis: 'jawaban' } as const]),
+    ...(terjawabOlehAnggota || sudahDijawab(kasus, bagian.milik, bagian.jenis) || slotKosong.length > 0 ? [] : [{ jenis: 'jawaban' } as const]),
     ...slotKosong.map(kunci => ({ jenis: 'slot', kunci }) as const),
     ...anggotaBagian(kasus, bagian).filter(id => belumDiisi.has(id)).map(id => ({ jenis: 'orang', id }) as const),
     ...calonHamilBelumDijawab(kasus, bagian).map(id => ({ jenis: 'hamil', id }) as const),
@@ -215,6 +235,11 @@ function calonHamilBelumDijawab(kasus: Kasus, bagian: Bagian): IdOrang[] {
 
 export const bagianLengkap = (kasus: Kasus, bagian: Bagian): boolean => kekuranganBagian(kasus, bagian).length === 0;
 
+/** Bagian yang sudah berisi lewat jalan lain (dzawil arham; bayi yang sudah lahir) tercentang "Ya": tinggal Lanjut ditekan di kartunya, selama tiap barisnya rampung. */
+export const tinggalDilanjutkan = (kasus: Kasus, bagian: Bagian): boolean =>
+  (bagian.jenis === 'dzawilArham' || bagian.jenis === 'anak') && anggotaBagian(kasus, bagian).length > 0
+  && kekuranganBagian(kasus, bagian).every(kurang => kurang.jenis === 'jawaban');
+
 function bagianPewaris(kasus: Kasus, idPewaris: IdOrang): Bagian[] {
   const perluDitanya = (kunci: KunciAhliWaris) => posisiPerluDitanya(kasus, idPewaris, kunci);
   // Sudah berisi atau sudah dijawab selalu tampil; selain itu menunggu uji hipotetis.
@@ -226,12 +251,28 @@ function bagianPewaris(kasus: Kasus, idPewaris: IdOrang): Bagian[] {
   // Menunggu keadaan Ayah dan Ibu dijawab; sesudahnya engine yang menentukan (Ayah wafat, belum tahu, atau hilang sama saja bagi uji).
   const orangTuaSudahDijawab = sudahDijawab(kasus, idPewaris, 'orangTua');
   if (tampil('kakekNenek', () => orangTuaSudahDijawab && KUNCI_PER_KELOMPOK.kakekNenek!.some(perluDitanya))) daftar.push(buatBagian('kakekNenek', idPewaris));
-  const saudaraTampil = tampil('saudara', () => anakDijawab && perluDitanya('SAUDARA_KANDUNG'));
+  const saudaraTampil = tampil('saudara', () => anakDijawab
+    && (saudaraBisaMenerima(kasus) || penambahanMengubah(kasus, idPewaris, SEPASANG_SAUDARA)));
   if (saudaraTampil) daftar.push(buatBagian('saudara', idPewaris));
   const saudaraSudahDilewati = !saudaraTampil || sudahDijawab(kasus, idPewaris, 'saudara');
   if (tampil('jauh', () => anakDijawab && saudaraSudahDilewati && perluDitanya('PAMAN_KANDUNG'))) daftar.push(buatBagian('jauh', idPewaris));
+  if (dzawilArhamTampil(kasus, idPewaris, daftar)) daftar.push(buatBagian('dzawilArham', idPewaris));
   daftar.push(buatBagian('halLain', idPewaris));
   return daftar;
+}
+
+/**
+ * [R14-5] Ditanya bila dzawil arham mendapat sesuatu, sesudah semua ahli waris furudh dan ashabah terjawab. Bila tidak,
+ * bagiannya hanya tampil untuk orang yang tidak punya tempat lain, supaya tetap terlihat dan bisa dihapus.
+ */
+function dzawilArhamTampil(kasus: Kasus, idPewaris: IdOrang, sebelumnya: Bagian[]): boolean {
+  if (sudahDijawab(kasus, idPewaris, 'dzawilArham')) return true;
+  const anggota = anggotaBagian(kasus, buatBagian('dzawilArham', idPewaris));
+  const semuaSebelumnya = () => sebelumnya.flatMap(bagian => [bagian, ...bagianTurunan(kasus, bagian)]);
+  if (adaJatahDzawilArham(kasus)) return anggota.length > 0 || semuaSebelumnya().every(bagian => bagianLengkap(kasus, bagian));
+  if (anggota.length === 0) return false;
+  const tercatatDiTempatLain = new Set(semuaSebelumnya().flatMap(bagian => anggotaBagian(kasus, bagian)));
+  return anggota.some(id => !tercatatDiTempatLain.has(id));
 }
 
 /** Bagian lintas-cabang (`urutan`, `kamu`) hanya satu per kasus, jadi id-nya tanpa pemilik. */

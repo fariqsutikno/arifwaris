@@ -62,7 +62,8 @@ describe('kasus 10 — mode cerita tanpa nama', () => {
     expect(daftarTeks(e, 4)).toEqual([
       'Jumlah semua bagian 3 + 6 + 2 = 11, padahal ada 12. Masih tersisa 1 bagian, dan tidak ada ahli waris yang berhak atas sisa (ashabah). '
         + 'Sisa itu dikembalikan kepada anak perempuan dan cucu perempuan dari anak laki-laki sesuai besar bagian mereka (radd). '
-        + 'Suami tidak ikut, karena suami/istri tidak menerima radd.',
+        + 'Suami tidak ikut, karena suami/istri tidak menerima radd. '
+        + "Ini memakai pendapat ulama Syafi'iyah belakangan: sisa dikembalikan kepada ahli waris bila baitul mal tidak tertata. Pendapat asal mazhab menyerahkan sisa ke baitul mal.",
       'Pertama, bagian suami diselesaikan dulu: 1/4 berarti dari 4 bagian ia mendapat 1, dan sisanya 3 bagian.',
       'Kedua, anak perempuan dan cucu perempuan dari anak laki-laki berbagi sisa itu dengan perbandingan 3 : 1, totalnya 4 bagian.',
       'Ketiga, 3 bagian tidak bisa dibagi rata menjadi 4, dan keduanya tidak punya faktor bersama (tabayun). '
@@ -325,23 +326,23 @@ describe('K07-1 musyarrakah [HNB] tanpa tasyrik', () => {
   });
 });
 
-describe('Narasi overlay madzhab', () => {
+describe('Narasi overlay mazhab', () => {
   const teksKasus = (id: string, ruleset: InputEngine['ruleset'], mode?: 'arab') => {
     const kasus = KASUS_MADZHAB.find(k => k.id === id)!;
     return jelaskanKasus({ ...bab16.input(kasus.graf), ruleset }, mode).daftarBab.flatMap(bab => bab.daftarBaris.map(keTeksBiasa));
   };
 
-  test("pembukaan menyebut madzhab bila bukan Syafi'i", () => {
-    expect(teksKasus('MZ1', 'hanbali')[0]).toBe('Perhitungan ini menurut madzhab Hanbali.');
-    expect(teksKasus('MZ1', 'syafii').some(t => t.startsWith('Perhitungan ini menurut madzhab'))).toBe(false);
+  test("pembukaan menyebut mazhab bila bukan Syafi'i", () => {
+    expect(teksKasus('MZ1', 'hanbali')[0]).toBe('Perhitungan ini menurut mazhab Hanbali.');
+    expect(teksKasus('MZ1', 'syafii').some(t => t.startsWith('Perhitungan ini menurut mazhab'))).toBe(false);
   });
 
   test.each([
-    ['MZ1', 'hanbali', 'Menurut madzhab Hanbali, nenek dari pihak ayah tetap mewarisi bersama ayah.'],
-    ['MZ2', 'hanbali', 'Menurut madzhab Hanbali, nenek yang lebih dekat menghalangi nenek yang lebih jauh dari pihak mana pun.'],
-    ['MZ3', 'maliki', 'Menurut madzhab Maliki, nenek ini tidak termasuk nenek yang mewarisi, jadi ia tergolong dzawil arham.'],
-    ['MZ8', 'hanafi', 'Menurut madzhab Hanafi, saudara kandung tidak digabung dengan saudara seibu dalam kasus musyarrakah, jadi ia tidak mendapat sisa.'],
-    ['MZ9', 'hanafi', 'Menurut madzhab Hanafi, kakek berkedudukan seperti ayah sehingga menghalangi saudara kandung dan sebapak.'],
+    ['MZ1', 'hanbali', 'Menurut mazhab Hanbali, nenek dari pihak ayah tetap mewarisi bersama ayah.'],
+    ['MZ2', 'hanbali', 'Menurut mazhab Hanbali, nenek yang lebih dekat menghalangi nenek yang lebih jauh dari pihak mana pun.'],
+    ['MZ3', 'maliki', 'Menurut mazhab Maliki, nenek ini tidak termasuk nenek yang mewarisi, jadi ia tergolong dzawil arham.'],
+    ['MZ8', 'hanafi', 'Menurut mazhab Hanafi, saudara kandung tidak digabung dengan saudara seibu dalam kasus musyarrakah, jadi ia tidak mendapat sisa.'],
+    ['MZ9', 'hanafi', 'Menurut mazhab Hanafi, kakek berkedudukan seperti ayah sehingga menghalangi saudara kandung dan sebapak.'],
   ] as const)('%s [%s]', (id, ruleset, kalimat) => {
     expect(teksKasus(id, ruleset)).toContain(kalimat);
   });

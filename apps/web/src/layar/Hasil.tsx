@@ -36,23 +36,25 @@ import { KartuBabak, KelompokMeninggal, KotakYangDibagi, TabelMunasakhatKitab, U
 import { rantaiMunasakhat } from '../hasil/munasakhat';
 import { lengkapiPenerimaMunasakhat } from '../hasil/penerimaMunasakhat';
 import { Pohon } from '../hasil/Pohon';
-import { tahunWafat as tahunWafatKasus } from '../penandaMeninggal';
+import { tahunWafat as tahunWafatKasus, waktuMeninggal } from '../penandaMeninggal';
 import { bisaTambahAnak } from '../kelompok';
 import { tambahAnakBernama } from '../isianBagian';
-import { namaSingkat } from '../keadaanOrang';
+import { namaSingkat, sebutanAlmarhum } from '../keadaanOrang';
 import { DialogTambahAnak } from './DialogTambahAnak';
 import { PohonLayarPenuh } from '../hasil/PohonLayarPenuh';
 import { adaTidakPas, adalahDzawilArham, pecahanTeks, persenTeks, ringkas, ringkasBiasa, type RingkasanHasil } from '../hasil/ringkasan';
 import { jenisDari } from '../checklist';
 import { kelompokWafat, susunLinimasa, susunLinimasaGharqa, susunLinimasaMunasakhat, susunLinimasaTaqdir, type Linimasa } from '@waris/explain';
 import type { PeragaBabak } from '../hasil/urutanLinimasa';
-import { kamusNarasi } from '../konten/kamusNarasi';
+import { kamusNarasi, opsiNarasi } from '../konten/kamusNarasi';
 import { unduhKasus } from '../berkas';
 import { PenyediaSorot } from '../hasil/sorot';
 import { PanelPohon } from '../hasil/PanelPohon';
 import { TabelFaraidh } from '../hasil/TabelFaraidh';
 import { bacaJudulTersimpan, ubahJudul } from '../tersimpan';
 import { susunTeksRingkasan } from '../hasil/ringkasanTeks';
+import { amatiHasil, kasusSebelumnya, potretDari, tutupPerubahan } from '../hasil/perubahan';
+import { PanelPerubahan } from '../hasil/PanelPerubahan';
 import { useSimpanOtomatis } from '../hasil/useSimpanOtomatis';
 import { Toast, type IsiToast } from '../ui/Toast';
 import { DialogNama } from './lab/DialogNama';
@@ -61,6 +63,7 @@ import { BandingMadzhab, ModalBandingMadzhab } from './BandingMadzhab';
 import { catatanKhiUntuk } from '../hasil/catatanKhi';
 import { PanelKhi } from '../hasil/PanelKhi';
 import { DialogMadzhab, namaMadzhab } from './DialogMadzhab';
+import { DasarKeadaan } from '../hasil/DasarKeadaan';
 import { sudahDibagikan } from '../bagikanLokal';
 import { ringkasKasus } from '../riwayat';
 import { formatRupiah, formatRupiahRingkas, gabungNama, namaOrang } from '../format';
@@ -82,7 +85,8 @@ import { akunLokal } from '../akun/antrean';
 import { Ikon } from '../ui/Ikon';
 import { KonfirmasiKasusBaru } from './KonfirmasiKasusBaru';
 import { daftarBabDari } from './Penjelasan';
-import { angka, t } from '../terjemah';
+import { angka, NAMA_APLIKASI, t } from '../terjemah';
+import { VERSI_APLIKASI } from '../versi';
 
 interface Props {
   kasus: Kasus;
@@ -137,7 +141,7 @@ export function Hasil({ kasus, idSesi, tujuan, kirim, saatDikerjakan, soal, urut
           <p className="keterangan">{tampil.pesan}</p>
           <div className="chip-deret">
             <Tombol varian="secondary" onClick={() => void navigator.clipboard?.writeText(keJson(kasus)).catch(() => {})}>{t('hitung.salin_data_kasus')}</Tombol>
-            <a className="aw-btn aw-btn-ghost" href={TAUTAN_LAPORAN} target="_blank" rel="noopener">{t('umum.laporkan_ke_pengembang')}</a>
+            {TAUTAN_LAPORAN && <a className="aw-btn aw-btn-ghost" href={TAUTAN_LAPORAN} target="_blank" rel="noopener">{t('umum.laporkan_ke_pengembang')}</a>}
           </div>
         </div>
         {tombolUbah()}
@@ -220,6 +224,9 @@ function HasilOkLayar({ kasus, idSesi, tujuan, kirim, saatDikerjakan, soal, urut
   // Susunan cepat belum punya harta: rupiah tersembunyi sampai "Ubah harta" diisi, jadi tidak tampil "Rp 0".
   const hartaKosong = kasus.tirkah.kotor <= 0n;
   const sembunyiNominal = sembunyiManual || hartaKosong;
+  // W-02: bandingkan dengan hasil kasus ini sebelum diubah; soal latihan dan contoh bacaan tidak punya "sebelum".
+  const perubahan = bolehUbah && !soal && !adalahBelajar ? amatiHasil(idSesi, potretDari(ringkasan), kasus) : [];
+  const kasusLama = perubahan.length > 0 ? kasusSebelumnya() : undefined;
   const setSembunyiNominal = setSembunyiManual;
   const [namaTerbuka, setNamaTerbuka] = useState(false);
   const [waktuHitung] = useState(() => Date.now());
@@ -251,14 +258,14 @@ function HasilOkLayar({ kasus, idSesi, tujuan, kirim, saatDikerjakan, soal, urut
   const [putaranAliran, setPutaranAliran] = useState(1);
   const bolehAliran = !sedangMenebak && jumlahOrang <= BATAS_ALIRAN;
   const buatPohon = (aliran: boolean) => <Pohon key={aliran ? putaranAliran : 'diam'} graf={kasus.graf} ringkasan={ringkasan} urutanWafat={orangDalamKejadian(kasus.urutanWafat)} bentuk={pengaturan.bentuk}
-    sedangMenebak={sedangMenebak} sembunyiNominal={sembunyiNominal} saatPilih={setOrangDipilih} aliran={aliran && bolehAliran} tahunWafat={id => tahunWafatKasus(kasus, id)} />;
+    sedangMenebak={sedangMenebak} sembunyiNominal={sembunyiNominal} saatPilih={setOrangDipilih} aliran={aliran && bolehAliran} tahunWafat={id => tahunWafatKasus(kasus, id)} waktuMeninggal={id => waktuMeninggal(kasus, id)} />;
   const pohon = buatPohon(false);
   // Jalan pintas di layar penuh: hanya mode hitung yang boleh mengubah data.
   const [anakDitambahDi, setAnakDitambahDi] = useState<IdOrang | null>(null);
   const bolehTambahAnak = !sedangMenebak && !hanyaBaca && !terkunci;
   const pohonLayarPenuh = !bolehTambahAnak ? pohon : (
     <Pohon graf={kasus.graf} ringkasan={ringkasan} urutanWafat={orangDalamKejadian(kasus.urutanWafat)} bentuk={pengaturan.bentuk}
-      sedangMenebak={sedangMenebak} sembunyiNominal={sembunyiNominal} saatPilih={setOrangDipilih} tahunWafat={id => tahunWafatKasus(kasus, id)}
+      sedangMenebak={sedangMenebak} sembunyiNominal={sembunyiNominal} saatPilih={setOrangDipilih} tahunWafat={id => tahunWafatKasus(kasus, id)} waktuMeninggal={id => waktuMeninggal(kasus, id)}
       aksiNode={id => bisaTambahAnak(kasus, id) && (
         <button type="button" className="tambah-anak-node" aria-label={t('hitung.pohon.judul_tambah_anak', { nama: namaSingkat(kasus, id) })}
           onClick={() => setAnakDitambahDi(id)}><Ikon nama="tambah" /></button>
@@ -389,20 +396,20 @@ function HasilOkLayar({ kasus, idSesi, tujuan, kirim, saatDikerjakan, soal, urut
     try { return susunSemuaLinimasa(); } catch { return { linimasa: null, babakLinimasa: null }; } // gagal menyusun = pakai daftar lama, layar Hasil tetap hidup
     function susunSemuaLinimasa(): { linimasa: Linimasa | null; babakLinimasa: PeragaBabak[] | null } {
     if (sedangMenebak) return { linimasa: null, babakLinimasa: null };
-    if (hasilBiasa) return { linimasa: susunLinimasa({ ...hasilBiasa, jejak: [...hasilBiasa.jejak, ...jejakSisaHak] }, kasus.graf, { kamus: kamusNarasi }), babakLinimasa: adaDzawilArham ? [] : [{ hasil: hasilBiasa, ringkasan }] };
+    if (hasilBiasa) return { linimasa: susunLinimasa({ ...hasilBiasa, jejak: [...hasilBiasa.jejak, ...jejakSisaHak] }, kasus.graf, opsiNarasi(kasus.graf)), babakLinimasa: adaDzawilArham ? [] : [{ hasil: hasilBiasa, ringkasan }] };
     if (hasilMunasakhat) {
       return {
-        linimasa: susunLinimasaMunasakhat(hasilMunasakhat, kasus.graf, { kamus: kamusNarasi }),
+        linimasa: susunLinimasaMunasakhat(hasilMunasakhat, kasus.graf, opsiNarasi(kasus.graf)),
         babakLinimasa: hasilMunasakhat.daftarLangkah.map(langkah => ({ hasil: langkah.hasil, ringkasan: ringkasBiasa({ ...kasus.graf, idPewaris: langkah.mayit }, langkah.hasil) })),
       };
     }
     // Taqdir/menunggu dan gharqa tidak punya tabel pipeline: tanpa babak.
     // 'menunggu' belum membagi apa pun (layar Hasil menyatakan itu), jadi tidak diceritakan sebagai "dibagi sekarang".
     if (tampil.jenis === 'taqdir' && tampil.hasil.status === 'OK') {
-      return { linimasa: susunLinimasaTaqdir(tampil.hasil, kasus.graf, { kamus: kamusNarasi }), babakLinimasa: [] };
+      return { linimasa: susunLinimasaTaqdir(tampil.hasil, kasus.graf, opsiNarasi(kasus.graf)), babakLinimasa: [] };
     }
     if (tampil.jenis === 'gharqa' && (tampil.hasil.status === 'OK' || tampil.hasil.status === 'MAUQUF') && kasus.gharqa) {
-      return { linimasa: susunLinimasaGharqa(tampil.hasil, kasus.graf, kasus.gharqa.keadaan, { kamus: kamusNarasi }), babakLinimasa: [] };
+      return { linimasa: susunLinimasaGharqa(tampil.hasil, kasus.graf, kasus.gharqa.keadaan, opsiNarasi(kasus.graf)), babakLinimasa: [] };
     }
     return { linimasa: null, babakLinimasa: null };
     }
@@ -412,11 +419,14 @@ function HasilOkLayar({ kasus, idSesi, tujuan, kirim, saatDikerjakan, soal, urut
   const kamu = kasus.saya ? ringkasan.penerima.find(orang => orang.id === kasus.saya) : undefined;
   const peranKamu = kamu?.kunci && jenisDari(kamu.kunci)?.label.toLowerCase();
   const namaMayit = (id: IdOrang) => namaSingkat(kasus, id);
-  const daftarMayit = ringkasan.gharqa ? ringkasan.gharqa.anggota.map(namaMayit) : [namaPewaris || t('hitung.almarhum'), ...orangDalamKejadian(kasus.urutanWafat).map(namaMayit)];
+  const daftarMayit = ringkasan.gharqa ? ringkasan.gharqa.anggota.map(namaMayit) : [namaPewaris || sebutanAlmarhum(kasus.graf), ...orangDalamKejadian(kasus.urutanWafat).map(namaMayit)];
   // Gharqa: `daftarMayit` = kelompoknya (dipakai judul); yang wafat sesudahnya ikut dihitung sebagai almarhum.
   const jumlahMayit = daftarMayit.length + (ringkasan.gharqa ? ringkasan.meninggalSebelumDibagi?.length ?? 0 : 0);
-  const hero = teksHero(ringkasan, daftarMayit, namaPewaris, madzhab);
-  const teksRingkasan = susunTeksRingkasan(ringkasan, kasus, { sembunyiNominal, bentuk: pengaturan.bentuk });
+  const hero = teksHero(ringkasan, daftarMayit, namaPewaris, kasus.graf, madzhab);
+  const teksRingkasan = susunTeksRingkasan(ringkasan, kasus, {
+    sembunyiNominal, bentuk: pengaturan.bentuk,
+    jejak: { aplikasi: NAMA_APLIKASI, versi: VERSI_APLIKASI, tanggal: new Date(waktuHitung).toLocaleDateString('id-ID', { day: 'numeric', month: 'long', year: 'numeric' }) },
+  });
   const salinTeks = async () => {
     try { await navigator.clipboard.writeText(teksRingkasan); setToast({ teks: t('hasil.bagikan_lembar.teks_disalin') }); }
     catch {
@@ -507,6 +517,8 @@ function HasilOkLayar({ kasus, idSesi, tujuan, kirim, saatDikerjakan, soal, urut
       {/* Bento (acuan-hasil-final.html): daftar + kolom info → pohon & tabel → bagikan · selanjutnya · pelajari.
           Ubin yang tidak ada isinya untuk kasus ini tidak dirender. HP: satu kolom, urutan = urutan DOM. */}
       <div className="tata-hasil">
+        <PanelPerubahan daftar={perubahan} tampilkanUang={!sembunyiNominal} saatTutup={() => { tutupPerubahan(); segarkan(); }}
+          saatKembali={kasusLama ? () => { tutupPerubahan(); kirim({ jenis: 'UBAH_KASUS', ubah: () => kasusLama }); } : undefined} />
         {!sedangMenebak && kasus.penyebabDipindah && <p className="catatan-info bento-s12">{t('hasil.diperbarui_penyebab', { nama: namaPenyebabWafat(kasus) })}</p>}
         {soalGharqa && <GharqaLatihan soal={soalGharqa} namaDari={namaTabel} jangkar={jangkarGharqa} terbuka={jawabanTerbuka} bantuan={bantuanTabel}
           kodeSoal={soal?.id} revisiSoal={soal?.revisiId} saatKosongkan={saatKosongkanTabel} saatPercobaan={saatPercobaanTabel} />}
@@ -539,6 +551,7 @@ function HasilOkLayar({ kasus, idSesi, tujuan, kirim, saatDikerjakan, soal, urut
           {hasilBiasa && !hartaKosong && !menunggu && !gharqaDitahan && !adalahBelajar && (
             <PiutangKartu hasil={hasilBiasa} bersih={ringkasan.tirkah.bersih} penerima={ringkasan.penerima.map(({ id, nama }) => ({ id, nama }))} />
           )}
+          <DasarKeadaan ringkasan={ringkasan} />
           {madzhab !== 'syafii' && <p className="catatan-madzhab">{t('hitung.madzhab_sumber_kitab', { nama: namaMadzhab(madzhab) })}</p>}
           {adalahBelajar && !sedangMenebak && (
             <BandingMadzhab kasus={kasus} aktif={madzhab} sembunyiNominal={sembunyiNominal}
@@ -597,7 +610,8 @@ function HasilOkLayar({ kasus, idSesi, tujuan, kirim, saatDikerjakan, soal, urut
             <span className="jumlah-khi">{t('hasil.khi.jumlah', { jumlah: catatanKhi.length })}</span>
           </p>
         )}
-        <p>{t('hitung.hasil_ini_menurut_madzhab_syafi_i')} {t('hitung.nemu_yang_janggal')} <a href={TAUTAN_LAPORAN} target="_blank" rel="noopener">{t('umum.laporkan_ke_pengembang')}</a>.</p>
+        <p className="hanya-cetak">{t('hasil.cetak_jejak', { aplikasi: NAMA_APLIKASI, versi: VERSI_APLIKASI, madzhab: namaMadzhab(madzhab), tanggal: new Date(waktuHitung).toLocaleDateString('id-ID', { day: 'numeric', month: 'long', year: 'numeric' }) })}</p>
+        <p>{t('hasil.kaki_menurut_madzhab', { nama: namaMadzhab(madzhab) })}{TAUTAN_LAPORAN && <> {t('hitung.nemu_yang_janggal')} <a href={TAUTAN_LAPORAN} target="_blank" rel="noopener">{t('umum.laporkan_ke_pengembang')}</a>.</>}</p>
         {(bolehUbah || hapusDiKaki) && (
           <div className="aksi-kaki">
             {bolehUbah && <button type="button" className="tautan-aksi" onClick={ubahData}>{t('hitung.ubah_data_2')}</button>}
@@ -638,6 +652,7 @@ function HasilOkLayar({ kasus, idSesi, tujuan, kirim, saatDikerjakan, soal, urut
       {lembarTerbuka && (
         <LembarBagikan teks={teksRingkasan} saatTutup={() => setLembarTerbuka(false)}
           saatKirim={() => void kirimTeks()} saatSalin={() => void salinTeks()} saatUnduh={() => unduhKasus(kasus)}
+          saatCetak={() => { setLembarTerbuka(false); setTimeout(() => window.print(), 0); }}
           tautan={bagikan && bolehUbah ? { judul: sudahDibagikan(idSesi) ? t('bagikan.kelola') : t('hasil.bagikan_tautan'), saatPilih: () => { setLembarTerbuka(false); setBagikanTerbuka(true); } } : undefined}
           saatHapusKasus={!hanyaBaca && saatHapusKasus ? () => { setLembarTerbuka(false); setHapusDariLembar(true); setKonfirmasiHapus(true); } : undefined} />
       )}
@@ -666,8 +681,8 @@ function HasilOkLayar({ kasus, idSesi, tujuan, kirim, saatDikerjakan, soal, urut
 const namaPenyebabWafat = (kasus: Kasus) => gabungNama((kasus.penyebabWafat?.[kasus.graf.idPewaris] ?? []).map(id => namaSingkat(kasus, id)));
 
 /** Status, judul, dan kalimat hero menurut jenis kasus (acuan-hasil-final.html: Pasti / Sebagian ditahan / Ditunda / Ditahan). */
-function teksHero(ringkasan: RingkasanHasil, daftarMayit: string[], namaPewaris: string, madzhab: Ruleset): { status: string; ditahan: boolean; judul: string; kalimat: string } {
-  const nama = namaPewaris || t('hitung.almarhum');
+function teksHero(ringkasan: RingkasanHasil, daftarMayit: string[], namaPewaris: string, graf: Kasus['graf'], madzhab: Ruleset): { status: string; ditahan: boolean; judul: string; kalimat: string } {
+  const nama = namaPewaris || sebutanAlmarhum(graf);
   if (ringkasan.jenis === 'menunggu') return { status: t('hasil.ditahan.status_ditunda'), ditahan: true, judul: t('hasil.ditahan.judul_menunggu'), kalimat: t('hasil.titipan.menunggu_isi') };
   if (ringkasan.gharqa?.skenario) return { status: t('hasil.ditahan.ditahan'), ditahan: true, judul: t('hasil.gharqa.judul_ditahan'), kalimat: t('hasil.titipan.gharqa_ditahan') };
   if (ringkasan.gharqa) return { status: t('hasil.status_pasti'), ditahan: false, judul: t('hasil.pembagian_harta_nama', { nama: daftarMayit.join(t('umum.dan')) }), kalimat: t('hasil.titipan.gharqa_pembuka') };

@@ -9,6 +9,7 @@ import { sebutGharqa, sebutHartaGharqa, sebutTaqdir, teksSebut, type GharqaSeles
 import { babHartaGharqaSkrip, babPembukaanGharqaSkrip } from './skripGharqa.js';
 import { babBelumPastiSkrip, babKemungkinanSkrip, babPemberianSkrip } from './skripTaqdir.js';
 import { kotakWakil, type IsiKotak, type Langkah, type Linimasa, type Tahap, type Visual } from './linimasa.js';
+import type { SebutanOrang } from './people.js';
 import { sebutPenerima } from './munasakhat.js';
 import type { Kamus, Penyusun } from './segments.js';
 import { papanDari, teksKamus } from './segments.js';
@@ -16,9 +17,9 @@ import { papanDari, teksKamus } from './segments.js';
 /** Kunci baris "bagian yang ditahan" di kotak jami'ah (bukan orang; sebutannya dari diksi). */
 export const KUNCI_DITAHAN = 'ditahan';
 
-export function susunLinimasaTaqdir(hasil: TaqdirOk, graf: GrafKeluarga, opsi: { kamus: Kamus }): Linimasa {
+export function susunLinimasaTaqdir(hasil: TaqdirOk, graf: GrafKeluarga, opsi: { kamus: Kamus; sebutanOrang?: SebutanOrang }): Linimasa {
   const penyusun: Penyusun = { kamus: opsi.kamus, bahasa: 'id' };
-  const sebut = sebutTaqdir(graf, hasil, penyusun);
+  const sebut = sebutTaqdir(graf, hasil, penyusun, opsi.sebutanOrang);
   const meja = (sorot?: number): Visual => ({
     jenis: 'meja', jamiah: hasil.jamiah, ...(sorot === undefined ? {} : { sorot }),
     dunia: hasil.daftarDunia.map(dunia => ({ masalah: dunia.masalah, isi: isiDariSaham(dunia.saham) })),
@@ -36,9 +37,9 @@ export function susunLinimasaTaqdir(hasil: TaqdirOk, graf: GrafKeluarga, opsi: {
   return { tahap, tabel: [], nama: nama(penyusun, sebut, [...Object.keys(hasil.diberikan), ...hasil.daftarDunia.flatMap(dunia => Object.keys(dunia.saham))]) };
 }
 
-export function susunLinimasaGharqa(hasil: GharqaSelesai, graf: GrafKeluarga, keadaan: KeadaanGharqa, opsi: { kamus: Kamus }): Linimasa {
+export function susunLinimasaGharqa(hasil: GharqaSelesai, graf: GrafKeluarga, keadaan: KeadaanGharqa, opsi: { kamus: Kamus; sebutanOrang?: SebutanOrang }): Linimasa {
   const penyusun: Penyusun = { kamus: opsi.kamus, bahasa: 'id' };
-  const sebut = sebutGharqa(graf, hasil, penyusun);
+  const sebut = sebutGharqa(graf, hasil, penyusun, opsi.sebutanOrang);
   const pembukaan = babPembukaanGharqaSkrip(hasil, keadaan, sebut, penyusun);
   const tahap: Tahap[] = [tahapDariBab('wafatBersamaan', pembukaan.judul, pembukaan)];
   // OK: satu daftar harta. MAUQUF: satu daftar harta per skenario urutan, judul tahap diawali urutannya.
@@ -47,7 +48,7 @@ export function susunLinimasaGharqa(hasil: GharqaSelesai, graf: GrafKeluarga, ke
     : hasil.skenario.map(skenario => ({ judul: teksKamus(penyusun, 'narasi.gharqa.judul.skenario', { urutan: skenario.urutan.map(id => teksSebut(sebut(id))).join(' → ') }), harta: skenario.harta }));
   for (const { judul: judulSkenario, harta: daftarHarta } of daftarSkenario) {
     for (const harta of daftarHarta) {
-      const sebutHarta = sebutHartaGharqa(graf, hasil, harta, penyusun);
+      const sebutHarta = sebutHartaGharqa(graf, hasil, harta, penyusun, opsi.sebutanOrang);
       const bab = babHartaGharqaSkrip(harta, sebutHarta, penyusun);
       tahap.push({ ...tahapHarta(judulSkenario ? `${judulSkenario}: ${bab.judul}` : bab.judul, bab, harta), nama: nama(penyusun, sebutHarta, [...Object.keys(harta.saham), harta.mayit]) });
     }

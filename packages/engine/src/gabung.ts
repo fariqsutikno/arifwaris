@@ -11,12 +11,23 @@ export type Saham = Record<string, bigint>;
 export const AWALAN_SISA = 'sisaKeluar:';
 export const idSisaKeluar = (mayit: IdOrang): IdSisaKeluar => `${AWALAN_SISA}${mayit}`;
 
-/** Saham mas'alah seorang mayit, termasuk sisa yang keluar [R09-9] supaya jumlahnya = tashih. */
-export function sahamDari(mayit: IdOrang, hasil: HasilOk): Saham {
+export const AWALAN_TERTAHAN = 'tertahan:';
+
+/**
+ * Saham mas'alah seorang mayit, termasuk sisa yang keluar [R09-9] supaya jumlahnya = tashih.
+ * `tahanMitra` (janin [SYF]): saham bukan-janin di baris yang memuat janin [R13-15] belum pasti, jadi tidak atas nama
+ * orangnya (tidak bisa diteruskan bab 12) melainkan masuk pos tertahan mayit ini. Termasuk baris fardh: fardh sekelompok
+ * hanya lolos ke sini bila orang yang sama berbagi ashabah dengan janin di taqdir lain, dan bagian per kepalanya ikut
+ * menyusut bila janinnya lebih banyak daripada yang ditaqdirkan.
+ */
+export function sahamDari(mayit: IdOrang, hasil: HasilOk, tahanMitra?: ReadonlySet<IdOrang>): Saham {
   const saham: Saham = {};
   for (const barisTabel of hasil.tabel.baris) {
+    const ditahan = tahanMitra !== undefined && barisTabel.anggota.some(id => tahanMitra.has(id));
     for (const [idOrang, selOrang] of Object.entries(barisTabel.perOrang)) {
-      if (selOrang.saham > 0n) saham[idOrang] = selOrang.saham;
+      if (selOrang.saham === 0n) continue;
+      if (ditahan && !tahanMitra.has(idOrang)) saham[AWALAN_TERTAHAN + mayit] = (saham[AWALAN_TERTAHAN + mayit] ?? 0n) + selOrang.saham;
+      else saham[idOrang] = selOrang.saham;
     }
   }
   if (hasil.sisaKeluar) saham[idSisaKeluar(mayit)] = hasil.sisaKeluar.saham;

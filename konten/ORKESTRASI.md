@@ -252,7 +252,7 @@ Topik wajib soal: `konsep:murtad`, `konsep:lian-dan-zina`, `konsep:laqith`, `kon
 
 ## Catatan pemilik
 - 2026-12-01: **"lanjut modul 2–15 otomatis, per modul"** (keputusan G-Pilot). Pemilik menilai hasil per modul, bukan per pelajaran; pekerjaan berhenti hanya pada G-KB, G-Luar, G-Revisi, dan G-Gagal.
-- 2026-12-01: ikhtilaf pelajaran 2-1 disetujui. Tiga sebab (nasab, pernikahan, wala') menjadi isi utama; sebab keempat jihat al-Islam disajikan sebagai posisi madzhab Syafi'i dan disebut singkat.
+- 2026-12-01: ikhtilaf pelajaran 2-1 disetujui. Tiga sebab (nasab, pernikahan, wala') menjadi isi utama; sebab keempat jihat al-Islam disajikan sebagai posisi mazhab Syafi'i dan disebut singkat.
 - 2026-12-01: istilah *fardhu kifayah* pada pelajaran 1-1 **ditunda**. Definisi istilah asing dikumpulkan lebih dahulu dan diputuskan terpusat di akhir, bukan per pelajaran.
 - 2026-12-01: G-Luar dibuka untuk dua perbaikan pemeriksa: mengenali kode `R19-5` (KB bab 19) dan tidak membaca `QA.md` sebagai berkas pelajaran.
 
@@ -270,7 +270,7 @@ Topik wajib soal: `konsep:murtad`, `konsep:lian-dan-zina`, `konsep:laqith`, `kon
 - **Modul 3**: selesai, 4/4 lolos-QA, `QA.md` dan `LAPORAN.md` ada, PR #80, cek folder 12 berkas 0 galat/1 peringatan (peringatan = durasi 1-1). PR modul 3 (base `materi/modul-02`). Tidak ada WAJIB terbuka, tidak ada sengketa-KB, tidak ada pelajaran ditahan.
 - **Berikutnya: modul 4** (KB bab 05, 3 pelajaran: 4-1-tiga-jenis-ashabah, 4-2-urutan-ashabah, 4-3-ayah-kakek-dan-wala). Cabang `materi/modul-04` dibuat dari `materi/modul-03` (modul 3 belum digabung). Prasyarat 4-1 (3-4) sudah lolos-QA. Pola kerja: satu Penulis per pelajaran, QA-1 ∥ QA-2 pada versi yang sama, satu commit per pelajaran lolos QA, lalu LAPORAN dan PR.
 - **Calon G-Luar (belum diminta)**: chip `[[...]]` bertooltip di dalam sel tabel tidak dikenali `materi:cek` (escape `\|` terbaca sebagai slug); sementara ini istilah dipindahkan ke prosa. Menunggu keputusan pemilik; pemeriksa tidak diubah.
-- **Catatan koherensi KB untuk pemilik**: 04.8 menulis "sebagian riwayat Hanbali" untuk K04-2, sedangkan 18 menandai [HNB] "tidak terhijab (zhahir madzhab)". Materi mengikuti 04.8.
+- **Catatan koherensi KB untuk pemilik**: 04.8 menulis "sebagian riwayat Hanbali" untuk K04-2, sedangkan 18 menandai [HNB] "tidak terhijab (zhahir mazhab)". Materi mengikuti 04.8.
 - **Jangan lupa**: `scripts/materi-periksa.test.ts` masih untracked (bukan buatan orkestrator); pemilik yang memutuskan mau di-commit atau tidak.
 
 - Cek akhir oleh Penulis: `pnpm materi:cek konten/materi`, exit1; 5berkas,3galat,1peringatan. R19-5 dua lokasi; QA.md tanpa kepala pelajaran ditolak. Kebutuhan G-Luar tambahan: kecualikan log QA atau revisi kontrak lokasi panduan; jangan membuat kepala pelajaran palsu. Kegagalan R19-5 baru kedua; tidak diulang.

@@ -45,7 +45,7 @@ function periksaWafatSesudahnya(input: InputGharqa, { metode }: MetodeGharqa): G
   if (new Set(yangWafat).size !== yangWafat.length) throw new Error('gharqa: seseorang tercatat wafat dua kali');
   if (metode === 'tilad') {
     return { status: 'TIDAK_DIDUKUNG', refs: ['R13-19'],
-      alasan: 'Saling mewarisi antar korban (madzhab Hanbali) lalu ada ahli waris yang wafat sesudahnya belum didukung di aplikasi ini.' };
+      alasan: 'Saling mewarisi antar korban (mazhab Hanbali) lalu ada ahli waris yang wafat sesudahnya belum didukung di aplikasi ini.' };
   }
   // Lebih ketat dari perlu (MG7): orang hilang atau janin yang bukan kerabat siapa pun di kelompok ini juga ikut menolak.
   if (adaTaqdir(input)) {

@@ -10,10 +10,12 @@ import { useKembalikanFokus } from '../../ui/fokus';
 import { Ikon } from '../../ui/Ikon';
 import { Dalil } from '../Penjelasan';
 import { t } from '../../terjemah';
+import { judulDalil } from '../../konten/judulDalil';
 
 export function ChipDalil({ kode }: { kode: string }) {
   const [terbuka, setTerbuka] = useState(false);
-  const klaim = cariRujukan(kode)?.klaim ?? kode;
+  const rujukan = cariRujukan(kode);
+  const klaim = rujukan ? judulDalil(rujukan) : kode;
   return (
     <>
       <button type="button" className="chip-dalil" aria-haspopup="dialog" aria-label={`${t('rujukan.dalil')}: ${klaim}`} onClick={() => setTerbuka(true)}>

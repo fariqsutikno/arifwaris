@@ -2,7 +2,7 @@
 // hubungannya ke almarhum yang cukup untuk membedakannya dari orang lain ("Istri ke-2", "Anak laki-laki dari Istri ke-1").
 
 import { orangDalamKejadian, type IdOrang } from '@waris/engine';
-import { adaHubungan, labelOrangChecklist, ubahNama } from '../checklist';
+import { adaHubungan, disebutLewatOrangTua, labelOrangChecklist, ubahNama } from '../checklist';
 import type { Kasus } from '../kasus';
 import { anakDari, babakAsal, daftarAlmarhum, keadaanOrang, pasanganDari, sekali, type KeadaanTampil } from '../keadaanDasar';
 import { t } from '../terjemah';
@@ -97,7 +97,8 @@ const sebutanUnik = sekali((kasus: Kasus, id): string => {
   const { orang } = kasus.graf;
   const dasar = sebutanHubungan(kasus, id);
   if (orang[id]!.nama?.trim()) return dasar;
-  if (tanpaHubungan(dasar)) return sebutanLewatKerabat(kasus, id) ?? dasar;
+  // Cucu dari dua anak perempuan bersebutan sama terhadap almarhum; orang tuanya yang membedakan.
+  if (tanpaHubungan(dasar) || disebutLewatOrangTua(kasus.graf, kasus.graf.idPewaris, id)) return sebutanLewatKerabat(kasus, id) ?? dasar;
   const mayit = mayitDisebut(kasus, id);
   const kembar = Object.keys(orang).filter(lain => !orang[lain]!.nama?.trim() && !orang[lain]!.penghubung && orang[lain]!.statusHidup !== 'dalamKandungan'
     && sebutanHubungan(kasus, lain) === dasar && mayitDisebut(kasus, lain) === mayit);

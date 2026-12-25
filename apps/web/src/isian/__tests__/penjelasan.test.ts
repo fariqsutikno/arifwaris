@@ -156,7 +156,7 @@ describe('gharqa yang tidak dibagi terpisah: tidak ditebak', () => {
     const { kasus: dasar, hasan, siti, wati } = keluarga();
     const kasus: Kasus = { ...dasar, madzhab: 'hanbali' };
     const belum = [['Harta Ahmad', 'belum', 'Belum bisa dihitung',
-      'Menurut madzhab Hanbali mereka saling mewarisi; rinciannya belum bisa ditampilkan di sini']];
+      'Menurut mazhab Hanbali mereka saling mewarisi; rinciannya belum bisa ditampilkan di sini']];
     expect(penerimaHarta(kasus, 'PEWARIS')).toBeNull();
     for (const id of [wati, siti, hasan]) expect(sebabPolos(kasus, id)).toEqual(belum);
   });

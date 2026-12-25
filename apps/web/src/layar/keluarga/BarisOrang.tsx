@@ -26,7 +26,7 @@ import { PertanyaanHamil } from '../keadaan/PertanyaanHamil';
 import { IsianTahun } from './IsianTahun';
 
 interface Props {
-  kasus: Kasus; id: IdOrang; kunci: KunciAhliWaris; milik: IdOrang;
+  kasus: Kasus; id: IdOrang; /** Kosong untuk dzawil arham. */ kunci?: KunciAhliWaris; milik: IdOrang;
   ubah: (f: (k: Kasus) => Kasus) => void;
   tandaiKurang: boolean; disorot: boolean;
   /** false untuk baris tetap (Ayah, Ibu, kakek, nenek): posisinya selalu ada, hanya keadaannya yang diubah. */
@@ -72,7 +72,7 @@ export function BarisOrang({ kasus, id, kunci, milik, ubah, tandaiKurang, disoro
   const ikutTerhapus = akanHapus ? orangYangHilang(kasus, hapusBaris(kasus, id)).filter(lain => lain !== id) : [];
   const dampak = dampakHapus(kasus.graf, id);
   // Peran bernomor: menghapus satu menggeser nomor yang di bawahnya (Istri 3 jadi Istri 2); disebut di dialog, tidak diam-diam (LAB-065).
-  const kembar = adalahPeranTunggal(kunci) ? [] : orangDenganKunci(kasus, milik, kunci);
+  const kembar = !kunci || adalahPeranTunggal(kunci) ? [] : orangDenganKunci(kasus, milik, kunci);
   const urutanDiBawah = kembar.indexOf(id) >= 0 ? kembar.slice(kembar.indexOf(id) + 1).map((_, j) => kembar.indexOf(id) + 2 + j) : [];
   const nomorBergeser = urutanDiBawah.length > 0
     ? t('hitung.kanvas.nomor_bergeser', { dasar: peran.replace(/ \d+$/, ''), lama: urutanDiBawah.join(' dan '), baru: urutanDiBawah.map(nomor => nomor - 1).join(' dan ') }) : null;
@@ -135,9 +135,10 @@ export const namaPeran = (kasus: Kasus, kunci: KunciAhliWaris, milik: IdOrang): 
  * "Anak laki-laki kedua" bila perannya bisa lebih dari satu; urutannya menurut posisi di bagian. Keturunan orang lain selain pemilik harta
  * disebut menurut hubungannya ke pemilik ("Cucu laki-laki pertama"), sama dengan pohon, supaya tidak bertabrakan dengan anak pemilik.
  */
-export function labelPeran(kasus: Kasus, id: IdOrang, kunci: KunciAhliWaris, milik: IdOrang, sebutan?: string): string {
+export function labelPeran(kasus: Kasus, id: IdOrang, kunci: KunciAhliWaris | undefined, milik: IdOrang, sebutan?: string): string {
   const { idPewaris } = kasus.graf;
   if (!sebutan && milik !== idPewaris && peranDariMayit(kasus.graf, idPewaris, id)) return labelBawaan(kasus.graf, idPewaris, id);
+  if (!kunci) return labelBawaan(kasus.graf, milik, id);
   const dasar = sebutan ?? namaPeran(kasus, kunci, milik);
   // Nomor hanya bila ada dua atau lebih dengan peran yang sama; satu-satunya anak perempuan tetap "Anak perempuan", sama dengan pohon dan Hasil (LAB-104).
   const sepeken = orangDenganKunci(kasus, milik, kunci);

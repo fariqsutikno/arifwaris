@@ -5,6 +5,7 @@ import { jalankan, type HasilMunasakhatOk } from '@waris/latihan';
 import { kasusBaru, type Kasus } from '../kasus';
 import { Hasil } from '../layar/Hasil';
 import { rantaiMunasakhat } from '../hasil/munasakhat';
+import { ringkas } from '../hasil/ringkasan';
 
 const HARTA = 300_000_000n;
 
@@ -27,6 +28,21 @@ describe('hasil munasakhat', () => {
     expect(screen.getByText(/Wafat: Budi/)).toBeTruthy();
     // HSL-144: anak Budi disebut dua sudut, bukan "Anak perempuan" yang relatif ke Budi saja.
     expect(screen.getAllByText(/Cucu perempuan · anak Budi/).length).toBeGreaterThan(0);
+  });
+
+  it("panel Hitungan membaca 'aul/radd dari semua tahap (W-10): kasus tanpa penyesuaian = daftar kosong", () => {
+    const kasus = kasusBerlapis();
+    const { tentang } = ringkas(kasus, jalankan(kasus));
+    expect(tentang.tahapPenyesuaian).toEqual([]);
+  });
+
+  it('[R13-10] tahap radd anak yang wafat bersamaan memakai satu nomor, sama dengan urutan pembagian', () => {
+    const awal = kasusBaru('L');
+    let graf = ['ISTRI', 'ANAK_LK', 'ANAK_LK'].reduce((g, kunci) => tambahAhliWaris(g, 'PEWARIS', kunci as 'ISTRI'), awal.graf);
+    const anggota = hitungIsian(graf, 'PEWARIS').ANAK_LK!;
+    graf = anggota.reduce((g, id) => tambahAhliWaris(g, id, 'ANAK_PR'), graf);
+    const kasus: Kasus = { ...awal, graf, urutanWafat: [{ anggota, keadaan: 'serentak' }], tirkah: { kotor: HARTA, tajhiz: 0n, hutang: 0n, wasiat: 0n } };
+    expect(ringkas(kasus, jalankan(kasus)).tentang.tahapPenyesuaian).toEqual([{ tahap: 2 }, { tahap: 2 }]);
   });
 
   it('rantai: kolom jami\'ah terakhir sama dengan engine, harta mengalir ke mayit kedua lalu diteruskan', () => {
@@ -97,5 +113,15 @@ describe('hasil munasakhat', () => {
     expect(baris.length).toBeGreaterThan(0);
     expect(screen.queryByLabelText('Budi')).toBeNull();
     expect(idPenerima).toBeTruthy();
+  });
+
+  it('layar: panel "Apa yang berubah" muncul setelah susunan diubah, tidak muncul di hasil pertama (W-02)', () => {
+    const dasar = kasusBaru('L');
+    const awal: Kasus = { ...dasar, graf: ['ISTRI', 'ANAK_LK'].reduce((g, kunci) => tambahAhliWaris(g, 'PEWARIS', kunci as 'ISTRI'), dasar.graf), tirkah: { kotor: HARTA, tajhiz: 0n, hutang: 0n, wasiat: 0n } };
+    const { rerender } = render(<Hasil kasus={awal} idSesi="uji-perubahan" tujuan="hitung" kirim={() => {}} />);
+    expect(screen.queryByRole('heading', { name: 'Apa yang berubah' })).toBeNull();
+    rerender(<Hasil kasus={{ ...awal, graf: tambahAhliWaris(awal.graf, 'PEWARIS', 'AYAH') }} idSesi="uji-perubahan" tujuan="hitung" kirim={() => {}} />);
+    expect(screen.getByRole('heading', { name: 'Apa yang berubah' })).toBeTruthy();
+    expect(screen.getByText(/Anak laki-laki: 7\/8 → 17\/24/)).toBeTruthy();
   });
 });

@@ -7,7 +7,9 @@ import type { IdOrang } from '@waris/engine';
 import type { Kasus } from '../../kasus';
 import { namaSingkat } from '../../keadaanOrang';
 import { BAGIAN_YA_TIDAK, dampakAdaKeTidak, jawabAdaTidak, tambahBaris } from '../../isianBagian';
-import { anggotaBagian, awalCabang, bagianDijawab, bagianDilewati, bagianLengkap, daftarBagian, mafqudPenyebab, type Bagian, type BagianDilewati } from '../../kelompok';
+import {
+  anggotaBagian, awalCabang, bagianDijawab, bagianDilewati, bagianLengkap, daftarBagian, mafqudPenyebab, saudaraHanyaMengurangi, tinggalDilanjutkan, type Bagian, type BagianDilewati,
+} from '../../kelompok';
 import { judulBagian, judulPendek, pertanyaanBagian, pesanKekurangan, ringkasanBagian } from '../../ringkasanBagian';
 import { t } from '../../terjemah';
 import { DialogKonfirmasi } from '../../ui/Dialog';
@@ -49,7 +51,7 @@ export function KanvasKeluarga({ kasus, ubah, tandaiKurang, fokusBagian, fokusOr
   const sudahBerganti = useRef(false);
 
   const aktif = daftar.find(bagian => bagian.id === aktifId) ?? pertamaBelumLengkap();
-  const lengkap = bagianLengkap(kasus, aktif);
+  const lengkap = bagianLengkap(kasus, aktif) || tinggalDilanjutkan(kasus, aktif);
   const berikutnya = daftar.slice(daftar.indexOf(aktif) + 1).find(bagian => !bagianLengkap(kasus, bagian))
     ?? daftar.find(bagian => bagian.id !== aktif.id && !bagianLengkap(kasus, bagian));
 
@@ -94,6 +96,7 @@ export function KanvasKeluarga({ kasus, ubah, tandaiKurang, fokusBagian, fokusOr
       setTandaiLokal(true);
       return gulirKe(document.querySelector('[aria-invalid="true"]') ?? judulRef.current);
     }
+    if (!bagianLengkap(kasus, aktif)) ubah(k => jawabAdaTidak(k, aktif, true));
     if (berikutnya) pindahKe(berikutnya.id); else saatSelesai();
   };
   const jawabYa = (bagian: Bagian) => {
@@ -134,8 +137,10 @@ export function KanvasKeluarga({ kasus, ubah, tandaiKurang, fokusBagian, fokusOr
         ? <Fragment key={bagian.id}>
           {aktif.jenis === 'kamu' && <PertanyaanLanjutan kasus={kasus} ubah={ubah} />}
           <KartuBagian label={judulBagian(kasus, aktif)} pertanyaan={pertanyaanBagian(kasus, aktif)} masuk={animasiMasuk}
-            pengantar={aktif.jenis === 'kamu' ? t('hitung.kanvas.keterangan_kamu') : awalCabang(kasus, aktif) ? t('hitung.kanvas.pengantar_cabang', { almarhum: namaSingkat(kasus, aktif.milik), pewaris: namaSingkat(kasus, kasus.graf.idPewaris) }) : pengantarMafqud(kasus, aktif)}
-            judulRef={judulRef} lengkap={lengkap} tandai={tandaiLokal || (tandaiKurang && !lengkap)} pesanKurang={lengkap ? '' : ya && adalahYaTidak && anggotaBagian(kasus, aktif).length === 0 ? t('hitung.kanvas.kurang_isi_jumlah') : pesanKekurangan(kasus, aktif)}
+            pengantar={aktif.jenis === 'kamu' ? t('hitung.kanvas.keterangan_kamu') : awalCabang(kasus, aktif) ? t('hitung.kanvas.pengantar_cabang', { almarhum: namaSingkat(kasus, aktif.milik), pewaris: namaSingkat(kasus, kasus.graf.idPewaris) })
+              : aktif.jenis === 'saudara' && saudaraHanyaMengurangi(kasus) ? t('hitung.kanvas.saudara_mengurangi') : pengantarMafqud(kasus, aktif)}
+            judulRef={judulRef} lengkap={lengkap} tandai={tandaiLokal || (tandaiKurang && !lengkap)} pesanKurang={lengkap ? '' : ya && adalahYaTidak && anggotaBagian(kasus, aktif).length === 0
+              ? (aktif.jenis === 'dzawilArham' ? t('hitung.kanvas.kurang_isi_kerabat') : t('hitung.kanvas.kurang_isi_jumlah')) : pesanKekurangan(kasus, aktif)}
             labelLanjut={berikutnya ? t('hitung.kanvas.lanjut_ke', { bagian: judulPendek(kasus, berikutnya) }) : t('hitung.kanvas.selesai_ke_periksa')}
             saatLanjut={lanjut}>
             {adalahYaTidak && (
@@ -143,7 +148,7 @@ export function KanvasKeluarga({ kasus, ubah, tandaiKurang, fokusBagian, fokusOr
                 saatYa={() => jawabYa(aktif)} saatTidak={() => saatPilihTidak(aktif)} />
             )}
             <BagianKeluarga kasus={kasus} bagian={aktif} ubah={ubah} ya={ya} disorot={disorot} tandaiKurang={tandaiLokal || (tandaiKurang && !lengkap)}
-              keLanjutan={() => pindahKe('kamu')} />
+              keLanjutan={() => pindahKe('kamu')} bukaBagian={pindahKe} />
             {aktif.jenis === 'anak' && bagianDilewati(kasus).filter(satu => satu.milik === aktif.milik).map(satu => (
               <KenapaTidakDitanya key={`${satu.jenis}:${satu.sebab ?? ''}`} dilewati={satu} kasus={kasus}
                 sudahTetapIsi={satu.jenis !== 'anakDariWafat' && tambahan.some(lain => lain.bagian.id === bagianTambahan(satu).id)} saatTetapIsi={() => tetapIsi(satu)}

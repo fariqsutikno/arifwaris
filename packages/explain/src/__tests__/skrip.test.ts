@@ -190,7 +190,7 @@ describe('skrip belajar kasus biasa', () => {
     }
   });
 
-  it('khilaf madzhab: kalimat "Menurut madzhab …" masuk tahap siapa mewarisi, semua kasus overlay tidak melempar', () => {
+  it('khilaf mazhab: kalimat "Menurut mazhab …" masuk tahap siapa mewarisi, semua kasus overlay tidak melempar', () => {
     let jumlahKhilaf = 0;
     for (const kasus of KASUS_MADZHAB) {
       for (const ruleset of Object.keys(kasus.harapan) as Ruleset[]) {
@@ -201,7 +201,7 @@ describe('skrip belajar kasus biasa', () => {
         if (!hasil.jejak.some(satu => satu.jenis === 'KHILAF_MADZHAB')) continue;
         jumlahKhilaf++;
         const teks = linimasa.tahap.find(tahap => tahap.id === 'ahliWaris')!.langkah.map(teksNarasi).join(' ');
-        expect(teks, `${kasus.id} ${ruleset}`).toContain('Menurut madzhab');
+        expect(teks, `${kasus.id} ${ruleset}`).toContain('Menurut mazhab');
       }
     }
     expect(jumlahKhilaf).toBeGreaterThan(0);
@@ -213,7 +213,7 @@ describe('skrip belajar kasus biasa', () => {
     const hasil = hitung(masukan);
     if (hasil.status !== 'OK') throw new Error('kasus tidak OK');
     const teks = susunLinimasa(hasil, masukan.graf, { kamus: kamusSnapshot }).tahap.find(tahap => tahap.id === 'ahliWaris')!.langkah.map(teksNarasi).join(' ');
-    expect(teks).toContain("Menurut madzhab Syafi'i dan Maliki, saudara kandung digabung dengan saudara seibu dalam sepertiga (musyarrakah).");
+    expect(teks).toContain("Menurut mazhab Syafi'i dan Maliki, saudara kandung digabung dengan saudara seibu dalam sepertiga (musyarrakah).");
     expect(teks).toContain('tidak terhalang, tetapi tidak mendapat bagian karena harta habis dibagi kepada ashabul furudh.');
   });
 

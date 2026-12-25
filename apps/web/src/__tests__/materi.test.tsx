@@ -31,13 +31,16 @@ describe('tanda baca sesudah kotak sebaris (T330)', () => {
 });
 
 describe('halaman belajar', () => {
-  it('beranda belajar: lanjutkan pelajaran pertama, lalu kelompok Belajar → Latihan → Cari tahu (Cheatsheet hanya bila ada berkasnya)', () => {
+  it('beranda belajar: lanjutkan pelajaran pertama, empat tahap modul, lalu soal dan cari tahu (Cheatsheet hanya bila ada berkasnya)', () => {
     render(<Belajar />);
-    const lanjut = screen.getByRole('link', { name: new RegExp(daftarPelajaran()[0]!.judul) });
-    expect(lanjut.getAttribute('href')).toBe(`#/belajar/${daftarPelajaran()[0]!.slug}`);
-    expect(screen.getByLabelText(/^Progres 0%/)).toBeTruthy();
-    expect(screen.getAllByRole('heading', { level: 2 }).map(judul => judul.textContent)).toEqual(['Belajar', 'Latihan', 'Cari tahu']);   // BLJ-013: lembar tanpa berkas tak dirender
-    expect(within(screen.getByRole('region', { name: 'Latihan' })).getAllByRole('link')).toHaveLength(3);
+    const pertama = daftarPelajaran()[0]!;
+    const [lanjut] = screen.getAllByRole('link', { name: new RegExp(pertama.judul) });
+    expect(lanjut!.getAttribute('href')).toBe(`#/belajar/${pertama.slug}`);
+    expect(screen.getAllByRole('heading', { level: 2 }).map(judul => judul.textContent))
+      .toEqual(['Dasar', 'Siapa dapat berapa', 'Menghitung', 'Kasus khusus', 'Sudah belajar? Coba soalnya', 'Cari tahu']);   // BLJ-013: lembar tanpa berkas tak dirender
+    expect(within(screen.getByRole('region', { name: 'Sudah belajar? Coba soalnya' })).getAllByRole('link')).toHaveLength(2);
+    expect(document.querySelectorAll('details[open]')).toHaveLength(1);
+    expect(document.querySelectorAll('.bj-pelajaran a')).toHaveLength(56);
     expect(screen.queryByText(/^Segera hadir:/)).toBeNull();
     expect(daftarPelajaran()).toHaveLength(56);
   });

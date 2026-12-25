@@ -2,8 +2,8 @@
 // apakah hasilnya berubah?" supaya hanya pertanyaan yang berpengaruh yang ditanyakan. Aturan hajb tetap di engine.
 // Hasil engine yang tidak OK, galat, atau kasus yang memuat orang belum pasti = "tetap tanya" (aman).
 
-import { hitungDzawilArham, hitungMunasakhat, type HasilEngine, type IdOrang, type KunciAhliWaris } from '@waris/engine';
-import { tambahAhliWaris } from './checklist';
+import { hitung, hitungDzawilArham, hitungMunasakhat, orangDalamKejadian, type HasilEngine, type IdOrang, type KunciAhliWaris, type Orang } from '@waris/engine';
+import { tambahAhliWaris, ubahOrang } from './checklist';
 import { adaBelumPasti, keInputEngine, type OpsiTambah } from '@waris/latihan';
 import { saringUrutanWafat, type Kasus } from './kasus';
 
@@ -13,24 +13,31 @@ type HasilMunasakhatOk = Extract<ReturnType<typeof hitungMunasakhat>, { status: 
 const tidakBisaDiuji = (kasus: Kasus) => adaBelumPasti(kasus)
   || Object.values(kasus.graf.orang).some(orang => !orang.penghubung && orang.statusHidup === 'tidakDiketahui');
 
-/** Lebih dari ini, kombinasi taqdir mafqud tidak diuji satu per satu (tetap tanya, aman). */
-const BATAS_MAFQUD_DIUJI = 3;
+/** Lebih dari ini, kombinasi taqdir tidak diuji satu per satu (tetap tanya, aman). Cukup untuk tiga mafqud atau dua janin. */
+const BATAS_DUNIA_DIUJI = 9;
+
+/** [R13-8] mafqud: hidup atau wafat. [R13-3] janin: lahir tidak hidup, laki-laki, atau perempuan. */
+const TAQDIR: Partial<Record<Orang['statusHidup'], Array<Partial<Orang>>>> = {
+  mafqud: [{ statusHidup: 'hidup' }, { statusHidup: 'wafat' }],
+  dalamKandungan: [{ statusHidup: 'wafat' }, { statusHidup: 'hidup', jenisKelamin: 'L' }, { statusHidup: 'hidup', jenisKelamin: 'P' }],
+};
 
 /**
- * [R13-8] mafqud dihitung dalam dua taqdir (hidup, wafat): posisi berpengaruh bila menerima di salah satunya. Jadi kerabat yang hanya
- * naik saat si mafqud wafat tetap ditanya, dan yang tidak menerima di taqdir mana pun tidak (LAB-044). Hajb tetap diputuskan engine.
+ * Yang belum pasti dihitung menurut tiap taqdirnya: posisi berpengaruh bila menerima di salah satunya. Jadi kerabat yang hanya
+ * naik saat si mafqud wafat atau janin lahir tidak hidup tetap ditanya, dan yang tidak menerima di taqdir mana pun tidak (LAB-044). Hajb tetap diputuskan engine.
  */
-function duniaMafqud(kasus: Kasus): Kasus[] | null {
-  const mafqud = Object.values(kasus.graf.orang).filter(orang => orang.statusHidup === 'mafqud').map(orang => orang.id);
-  const lainBelumPasti = Object.values(kasus.graf.orang).some(orang => orang.statusHidup === 'dalamKandungan' || !!orang.khuntsa);
-  if (mafqud.length === 0 || lainBelumPasti || mafqud.length > BATAS_MAFQUD_DIUJI) return null;
-  return mafqud.reduce<Kasus[]>((daftar, idMafqud) => daftar.flatMap(dunia => (['hidup', 'wafat'] as const).map(statusHidup =>
-    ({ ...dunia, graf: { ...dunia.graf, orang: { ...dunia.graf.orang, [idMafqud]: { ...dunia.graf.orang[idMafqud]!, statusHidup } } } }))), [kasus]);
+function duniaTaqdir(kasus: Kasus): Kasus[] | null {
+  const semua = Object.values(kasus.graf.orang);
+  const belumPasti = semua.filter(orang => TAQDIR[orang.statusHidup]);
+  const jumlahDunia = belumPasti.reduce((jumlah, orang) => jumlah * TAQDIR[orang.statusHidup]!.length, 1);
+  if (belumPasti.length === 0 || semua.some(orang => !!orang.khuntsa) || jumlahDunia > BATAS_DUNIA_DIUJI) return null;
+  return belumPasti.reduce<Kasus[]>((daftar, orang) => daftar.flatMap(dunia => TAQDIR[orang.statusHidup]!.map(taqdir =>
+    ({ ...dunia, graf: ubahOrang(dunia.graf, orang.id, taqdir) }))), [kasus]);
 }
 
 /** Apakah `id` menerima saham. Bila `mayitKonteks` punya sisa yang keluar ke dzawil arham, kerabat jauhnya dianggap berpengaruh. */
 export function menerima(kasus: Kasus, id: IdOrang, mayitKonteks?: IdOrang): boolean {
-  const dunia = duniaMafqud(kasus);
+  const dunia = duniaTaqdir(kasus);
   if (dunia) return dunia.some(satu => menerima(satu, id, mayitKonteks));
   if (tidakBisaDiuji(kasus)) return true;
   try {
@@ -55,6 +62,41 @@ export function posisiPerluDitanya(kasus: Kasus, idMayit: IdOrang, kunci: KunciA
   const idBaru = Object.keys(graf.orang).find(id => !kasus.graf.orang[id] && !graf.orang[id]!.penghubung);
   if (!idBaru) return true;
   return menerima({ ...kasus, graf }, idBaru, idMayit);
+}
+
+/** Apakah menambah orang di semua posisi `daftarKunci` sekaligus mengubah bagian siapa pun, termasuk bila yang ditambah tidak menerima apa pun. */
+export function penambahanMengubah(kasus: Kasus, idMayit: IdOrang, daftarKunci: KunciAhliWaris[]): boolean {
+  let graf = kasus.graf;
+  try { for (const kunci of daftarKunci) graf = tambahAhliWaris(graf, idMayit, kunci); } catch { return false; }
+  const dunia = duniaTaqdir(kasus) ?? [kasus];
+  const duniaBertambah = duniaTaqdir({ ...kasus, graf }) ?? [{ ...kasus, graf }];
+  return dunia.some((satu, urutan) => {
+    const sebelum = sidikSaham(satu);
+    const sesudah = sidikSaham(duniaBertambah[urutan]!);
+    return sebelum === null || sesudah === null || sebelum !== sesudah;
+  });
+}
+
+/** [R14-5] Ada sisa (atau seluruh) harta pewaris yang jatuh ke dzawil arham, atau ke baitul mal hanya karena mereka tak tercatat. */
+export function adaJatahDzawilArham(kasus: Kasus): boolean {
+  try {
+    const dasar = keInputEngine(kasus);
+    const orang = Object.fromEntries(Object.entries(dasar.graf.orang).map(([id, satu]) => [id, saatPewarisWafat(kasus, satu)]));
+    const hasil = hitung({ ...dasar, graf: { ...dasar.graf, orang } });
+    if (hasil.status === 'OK') return !!hasil.sisaKeluar && hasil.sisaKeluar.tujuan !== 'baitulMalTeratur';
+    return true;   // tanpa ahli waris (FASE_DZAWIL_ARHAM) atau tak bisa diuji: tetap tanya
+  } catch {
+    return true;
+  }
+}
+
+/** Keadaan terburuk bagi harta pewaris: yang wafat belakangan masih hidup, yang belum pasti (mafqud, janin, khuntsa) tidak mendapat apa pun. */
+function saatPewarisWafat(kasus: Kasus, orang: Orang): Orang {
+  if (orangDalamKejadian(kasus.urutanWafat).includes(orang.id)) return { ...orang, statusHidup: 'hidup' };
+  const belumPasti = !!orang.khuntsa || (orang.statusHidup !== 'hidup' && orang.statusHidup !== 'wafat');
+  if (!belumPasti) return orang;
+  const { khuntsa: _khuntsa, ...tanpaKhuntsa } = orang;
+  return { ...tanpaKhuntsa, statusHidup: 'wafat' };
 }
 
 /** Apakah posisi `id` di urutan wafat mengubah saham akhir. Semua posisi dicoba (urutan wafat biasanya pendek). */

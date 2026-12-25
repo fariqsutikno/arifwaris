@@ -113,7 +113,7 @@ Putusan rasa: di bawah contoh (pembanding: `contoh/5-1-hajb.md` pembuka dan "Ena
 | 3-2-r2-6 | QA-1 | SARAN | setelah blok `cara-berpikir` | Dua baris kosong; berkas lain satu. | format-materi | diperbaiki |
 | ortu-r2-1 | QA-2 | WAJIB | "Ringkasnya" · "nenek yang lebih dekat menggugurkan yang lebih jauh" | Generalisasi tanpa syarat; posisi [SYF] asimetris, yang ditulis justru posisi Hanafi/Hanbali. | 04.8 [R04-9]; K04-1 | diperbaiki |
 | ortu-r2-2 | QA-2 | SARAN | "Ringkasnya" · "kakek dan nenek baru mewarisi ketika ayah dan ibu tidak ada" | Syarat kakek dan nenek digabung. | 04.5–4.6; 04.8 [R04-10] | diperbaiki |
-| ortu-r2-3 | QA-2 | SARAN | "Nenek" · "Madzhab Hanafi dan Hanbali berbeda pada satu titik" | Klaim hajb antar-nenek tanpa blok `dasar` bertoken R04-9. | 04.8 [R04-9] | diperbaiki |
+| ortu-r2-3 | QA-2 | SARAN | "Nenek" · "Mazhab Hanafi dan Hanbali berbeda pada satu titik" | Klaim hajb antar-nenek tanpa blok `dasar` bertoken R04-9. | 04.8 [R04-9] | diperbaiki |
 | ortu-r2-4 | QA-2 | SARAN | "Kakek menggantikan ayah" · "Perbedaan lain di luar bagian" | Pertemuan kakek–saudara justru mengubah bagian kakek. | 04.6 butir 3; 08 | diperbaiki |
 | ortu-r2-5 | QA-2 | SARAN | "Cek pemahaman" K-3.2-3 · "rujukan: R04-9, R04-10" | R04-9 tidak menopang klaim soal. | 04.8 [R04-10] | diperbaiki |
 
@@ -146,7 +146,7 @@ SARAN yang dibiarkan terbuka (tidak melanggar aturan tertulis):
 <details><summary>Tiga paragraf paling kaku (QA-1, putaran penutup)</summary>
 
 1. "Perbedaan pertama menyangkut…" → dibuka dari isi: "Ayah menggugurkannya karena nenek itu ibunya sendiri. Kakek tidak, karena nenek tersebut tidak terhubung kepada almarhum melalui kakek."
-2. "…tetapi tidak sebaliknya: nenek dekat dari pihak ayah…" → "Pada madzhab Syafi'i, jalur ibu lebih kuat: nenek dekat dari pihak ibu menggugurkan nenek jauh dari pihak ayah, sedangkan jalur ayah tidak."
+2. "…tetapi tidak sebaliknya: nenek dekat dari pihak ayah…" → "Pada mazhab Syafi'i, jalur ibu lebih kuat: nenek dekat dari pihak ibu menggugurkan nenek jauh dari pihak ayah, sedangkan jalur ayah tidak."
 3. "Dua pemicu inilah… Pemicu pertama adalah… Pemicu kedua adalah…" → satu kalimat: "Ada dua hal yang menurunkan ibu dari 1/3 ke 1/6: adanya far'u warits, atau adanya dua saudara atau lebih. Salah satunya saja sudah cukup."
 
 </details>

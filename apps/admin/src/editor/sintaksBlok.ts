@@ -29,7 +29,7 @@ export const SINTAKS_BLOK: SintaksBlok[] = [
   { nama: 'ingat', fungsi: 'Cara mengingat: 2 sampai 4 butir "- kata kunci | penjelasan", boleh diakhiri "penutup:".',
     contoh: '```ingat\n- Lewat | perantaramu menutup jalanmu (5a)\n- Dekat | yang lebih dekat didahulukan (5b)\n```' },
   { nama: 'dasar', fungsi: 'Sumber dalil: satu kalimat untuk pelajar, lalu baris "rujukan:" berisi kode dari tabel Dasar dan Rujukan.',
-    contoh: '```dasar\nDisepakati empat madzhab.\nrujukan: R06-2\n```' },
+    contoh: '```dasar\nDisepakati empat mazhab.\nrujukan: R06-2\n```' },
   { nama: 'tebak', fungsi: 'Pertanyaan sebelum penjelasan; jawabannya dibuka pelajar.',
     contoh: '```tebak\ntanya: Apakah kedua saudara mendapat warisan?\njawab: Tidak, selama ayah ada ([[#5d]]).\n```' },
   { nama: 'ayat', fungsi: 'Potongan ayat atau matan hadits: teks Arab besar lalu artinya. Ambil teks dan terjemah dari sumber terverifikasi.',

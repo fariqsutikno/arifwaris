@@ -6,7 +6,7 @@ import type { Kasus } from './kasus';
 import { keadaanTerpilih, pesanBarisKurang } from './keadaanBaris';
 import { keadaanOrang, namaSingkat } from './keadaanOrang';
 import { wakilKejadian } from './urutan';
-import { anggotaBagian, bagianDijawab, kekuranganBagian, type Bagian, type JenisBagian } from './kelompok';
+import { anggotaBagian, bagianDijawab, janinDiBagian, kekuranganBagian, type Bagian, type JenisBagian } from './kelompok';
 import { jenisDari } from './checklist';
 import { LABEL_SEHARI } from './konten/ahliWaris';
 import { t } from './terjemah';
@@ -19,14 +19,14 @@ const JUDUL: Record<Jenis, (nama: string) => string> = {
   orangTua: nama => t('hitung.kanvas.judul_orang_tua', { nama }), kakekNenek: nama => t('hitung.kanvas.judul_kakek_nenek', { nama }),
   saudara: nama => t('hitung.kanvas.judul_saudara', { nama }), jauh: nama => t('hitung.kanvas.judul_jauh', { nama }),
   saudaraKakek: nama => t('hitung.kanvas.judul_saudara_kakek', { nama }),
-  halLain: nama => t('hitung.kanvas.judul_hal_lain', { nama }), urutan: () => t('hitung.kanvas.judul_urutan'), kamu: () => t('hitung.kanvas.judul_kamu'),
+  halLain: nama => t('hitung.kanvas.judul_hal_lain', { nama }), dzawilArham: nama => t('hitung.kanvas.judul_dzawil_arham', { nama }), urutan: () => t('hitung.kanvas.judul_urutan'), kamu: () => t('hitung.kanvas.judul_kamu'),
 };
 const PENDEK: Record<Jenis, () => string> = {
   pasangan: () => t('hitung.kanvas.pendek_istri'), suami: () => t('hitung.kanvas.pendek_suami'),
   anak: () => t('hitung.kanvas.pendek_anak'), anakBersama: () => t('hitung.kanvas.pendek_anak'),
   orangTua: () => t('hitung.kanvas.pendek_orang_tua'), kakekNenek: () => t('hitung.kanvas.pendek_kakek_nenek'),
   saudara: () => t('hitung.kanvas.pendek_saudara'), jauh: () => t('hitung.kanvas.pendek_jauh'), saudaraKakek: () => t('hitung.kanvas.pendek_saudara_kakek'),
-  halLain: () => t('hitung.kanvas.pendek_hal_lain'), urutan: () => t('hitung.kanvas.pendek_urutan'), kamu: () => t('hitung.kanvas.pendek_kamu'),
+  halLain: () => t('hitung.kanvas.pendek_hal_lain'), dzawilArham: () => t('hitung.kanvas.pendek_dzawil_arham'), urutan: () => t('hitung.kanvas.pendek_urutan'), kamu: () => t('hitung.kanvas.pendek_kamu'),
 };
 const TANYA: Partial<Record<Jenis, (nama: string) => string>> = {
   pasangan: nama => t('hitung.kanvas.tanya_istri', { nama }), suami: nama => t('hitung.kanvas.tanya_suami', { nama }),
@@ -34,6 +34,10 @@ const TANYA: Partial<Record<Jenis, (nama: string) => string>> = {
   saudara: nama => t('hitung.kanvas.tanya_saudara', { nama }), jauh: nama => t('hitung.kanvas.tanya_jauh', { nama }),
   saudaraKakek: nama => t('hitung.kanvas.tanya_saudara_kakek', { nama }),
   halLain: nama => t('hitung.kanvas.tanya_hal_lain', { nama }),
+  dzawilArham: nama => t('hitung.kanvas.tanya_dzawil_arham', { nama }),
+};
+const TANYA_SELAIN_JANIN: Partial<Record<Jenis, (nama: string) => string>> = {
+  anak: nama => t('hitung.kanvas.tanya_anak_selain_janin', { nama }), saudara: nama => t('hitung.kanvas.tanya_saudara_selain_janin', { nama }),
 };
 const TANYA_KAKEK_NENEK = {
   '': (nama: string) => t('hitung.kanvas.tanya_kakek_nenek', { nama }),
@@ -68,7 +72,10 @@ export function pertanyaanBagian(kasus: Kasus, bagian: Bagian): string {
     // Pertanyaan berpasangan urutan ditampilkan BagianUrutan sendiri (ia memegang langkah pencarian biner yang sedang berjalan).
     case 'urutan': return judulBagian(kasus, bagian);
     case 'kamu': return t('hitung.kanvas.tanya_kamu', { almarhum: nama });
-    default: return TANYA[jenisTampil(kasus, bagian)]!(nama);
+    default: {
+      const jenis = jenisTampil(kasus, bagian);
+      return ((janinDiBagian(kasus, bagian).length > 0 && TANYA_SELAIN_JANIN[jenis]) || TANYA[jenis]!)(nama);
+    }
   }
 }
 
@@ -84,7 +91,7 @@ export function pesanKekurangan(kasus: Kasus, bagian: Bagian): string {
 }
 const PESAN_JAWABAN: Record<JenisBagian, () => string> = {
   pasangan: () => t('hitung.kanvas.kurang_ya_tidak'), anak: () => t('hitung.kanvas.kurang_ya_tidak'), saudara: () => t('hitung.kanvas.kurang_ya_tidak'),
-  jauh: () => t('hitung.kanvas.kurang_ya_tidak'), saudaraKakek: () => t('hitung.kanvas.kurang_ya_tidak'),
+  jauh: () => t('hitung.kanvas.kurang_ya_tidak'), dzawilArham: () => t('hitung.kanvas.kurang_ya_tidak'), saudaraKakek: () => t('hitung.kanvas.kurang_ya_tidak'),
   orangTua: () => t('hitung.kanvas.kurang_baris_tetap'), kakekNenek: () => t('hitung.kanvas.kurang_baris_tetap'),
   anakBersama: () => t('hitung.kanvas.kurang_anak_bersama'), halLain: () => t('hitung.kanvas.kurang_hal_lain'),
   urutan: () => t('hitung.kanvas.kurang_urutan'), kamu: () => t('hitung.kanvas.kurang_kamu'),
@@ -100,7 +107,7 @@ export function ringkasanBagian(kasus: Kasus, bagian: Bagian): string {
       ? t('hitung.kanvas.ringkas_sama_anak', { nama: namaSingkat(kasus, kasus.graf.idPewaris) }) : t('hitung.kanvas.ringkas_tidak_semua');
     case 'halLain': return ringkasHalLain(kasus, bagian);
     default: {
-      const anggota = anggotaBagian(kasus, bagian);
+      const anggota = [...anggotaBagian(kasus, bagian), ...(bagianDijawab(kasus, bagian) ? janinDiBagian(kasus, bagian) : [])];
       return anggota.length === 0 ? (bagianDijawab(kasus, bagian) ? t('hitung.kanvas.ringkas_tidak_ada') : '')
         : anggota.map(id => `${namaSingkat(kasus, id)}${keterangan(kasus, id)}`).join(', ');
     }

@@ -95,3 +95,5 @@ details.rinci>div{margin-top:6px;font-size:14px;color:var(--ink-muted);backgroun
 /* pohon samping: saudara diringkas jadi satu simpul putus-putus yang membuka pohon lengkap */
 .node-orang.ringkas-saudara{border-style:dashed;cursor:pointer}
 .node-orang.ringkas-saudara .rincian-ringkas{font-size:12px;font-weight:400;line-height:1.3}
+/* Tanpa avatar: nama dan rincian selebar kotak, bukan masuk kolom avatar 30px milik pohon pratinjau. */
+.node-orang.ringkas-saudara :is(b,.rincian-ringkas){grid-column:1/-1}

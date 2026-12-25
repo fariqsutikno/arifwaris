@@ -24,7 +24,7 @@ describe('skema isi konten', () => {
     bolakBalik('syahid', CONTOH_SYAHID);
   });
 
-  test('madzhab tanya jawab wajib dan dibatasi (T126a)', () => {
+  test('mazhab tanya jawab wajib dan dibatasi (T126a)', () => {
     const { madzhab: _, ...tanpaMadzhab } = CONTOH_TANYA_JAWAB;
     expect(bacaIsi('tanya_jawab', tanpaMadzhab).ok).toBe(false);
     expect(bacaIsi('tanya_jawab', { ...CONTOH_TANYA_JAWAB, madzhab: 'Zhahiri' }).ok).toBe(false);

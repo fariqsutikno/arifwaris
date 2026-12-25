@@ -69,7 +69,7 @@ function gerbangMadzhab(input: InputEngine): BukanOk | undefined {
   }
   // [K14-2] [HNF] metode qarabah belum diimplementasikan; [MLK] metodenya belum ada di matriks.
   if (input.ruleset === 'hanafi' || input.ruleset === 'maliki') {
-    return { status: 'TIDAK_DIDUKUNG', alasan: 'Metode pembagian dzawil arham untuk madzhab ini belum didukung.', refs: ['K14-2'] };
+    return { status: 'TIDAK_DIDUKUNG', alasan: 'Metode pembagian dzawil arham untuk mazhab ini belum didukung.', refs: ['K14-2'] };
   }
   return undefined;
 }

@@ -35,9 +35,20 @@ describe('hasil kasus khusus (kerangka Hasil v6)', () => {
     expect(screen.getAllByText(/berbagi sisa dengan bayi/).length).toBeGreaterThan(0);
     expect(screen.getByText(/menunggu bayi lahir/)).toBeTruthy();
   });
+  it('haml [SYF]: anak lk mitra wafat → istrinya "turun dari" dia, ditahan (R13-15)', () => {
+    const kasus = dengan((k, anak) => {
+      const denganJanin = janin(k);
+      const istriAnak = { id: 'WX', jenisKelamin: 'P' as const, nama: 'Aisyah', statusHidup: 'hidup' as const, agama: 'islam' as const };
+      return { ...denganJanin, urutanWafat: [anak], graf: { ...denganJanin.graf, orang: { ...denganJanin.graf.orang, WX: istriAnak, [anak]: { ...denganJanin.graf.orang[anak]!, statusHidup: 'wafat' } },
+        pernikahan: [...denganJanin.graf.pernikahan, { idSuami: anak, idIstri: 'WX', status: 'utuh' }] } };
+    });
+    render(<Hasil kasus={kasus} idSesi="s" tujuan="hitung" kirim={() => {}} />);
+    expect(screen.getAllByText(/turun dari .*, menunggu bayi lahir/).length).toBeGreaterThan(0);
+    expect(screen.getByRole('region', { name: 'Kasus ini termasuk apa?' }).textContent).toContain('Bagian yang sudah pasti; sisanya ditahan');
+  });
   it('gharqa serentak: tidak saling mewarisi, total dengan rincian per harta, tabel per harta', () => {
     render(<Hasil kasus={bersamaan('serentak')} idSesi="s" tujuan="hitung" kirim={() => {}} />);
-    expect(screen.getByText(/tidak saling mewarisi/)).toBeTruthy();
+    expect(screen.getByText(/Mereka tidak saling mewarisi/)).toBeTruthy();
     expect(screen.getByRole('heading', { name: 'Tabel per harta' })).toBeTruthy();
     expect(screen.getAllByRole('columnheader', { name: /^Harta / }).length).toBe(2);
     expect(screen.getAllByText(/ dari /).length).toBeGreaterThan(0);

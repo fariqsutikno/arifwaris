@@ -36,32 +36,32 @@ function Uji({ awal, idSesi = 'sesi-uji', tujuan = 'hitung', saatDikerjakan, tan
 }
 const kotorTersimpan = () => (semuaTersimpan()[0]!.kasus as { tirkah: { kotor: string } }).tirkah.kotor;
 const pembagian = () => screen.getByRole('region', { name: /^(Siapa dapat berapa\?|Jawabanmu|Kunci jawaban)$/ });
-describe('Bandingkan madzhab di Hasil biasa (HSL-004)', () => {
-  const buka = (awal: Kasus) => { render(<Uji awal={awal} />); fireEvent.click(screen.getByRole('button', { name: /Bandingkan madzhab/ })); return screen.getByRole('dialog', { name: 'Kata madzhab lain' }); };
+describe('Bandingkan mazhab di Hasil biasa (HSL-004)', () => {
+  const buka = (awal: Kasus) => { render(<Uji awal={awal} />); fireEvent.click(screen.getByRole('button', { name: /Bandingkan mazhab/ })); return screen.getByRole('dialog', { name: 'Kata mazhab lain' }); };
 
-  it('kasus yang beda antar madzhab: tabel empat kolom, nama madzhab bisa dipilih', () => {
+  it('kasus yang beda antar mazhab: tabel empat kolom, nama mazhab bisa dipilih', () => {
     const dialog = buka(buat(['KAKEK', 'SAUDARA_KANDUNG'], { kotor: 12_000_000n, tajhiz: 0n, hutang: 0n, wasiat: 0n }));
     expect(within(dialog).getAllByRole('columnheader').map(kolom => kolom.textContent)).toContain('Hanafi');
     fireEvent.click(within(dialog).getByRole('button', { name: 'Hanafi' }));
     expect(aksiTerakhir?.jenis).toBe('UBAH_KASUS');
-    expect(screen.queryByRole('dialog', { name: 'Kata madzhab lain' })).toBeNull();
+    expect(screen.queryByRole('dialog', { name: 'Kata mazhab lain' })).toBeNull();
   });
 
   it('radd (anak perempuan + ibu): Syafi\'i, Hanbali, Hanafi terisi, Maliki \'Belum didukung\' (T030, T278)', () => {
     const dialog = buka(buat(['ANAK_PR', 'IBU'], { kotor: 12_000_000n, tajhiz: 0n, hutang: 0n, wasiat: 0n }));
     expect(within(dialog).getAllByText('Belum didukung')).toHaveLength(1 * 2);
-    expect(within(dialog).getByText('Madzhab Maliki belum bisa menghitung kasus ini.')).toBeTruthy();
+    expect(within(dialog).getByText('Mazhab Maliki belum bisa menghitung kasus ini.')).toBeTruthy();
   });
 
-  it('kasus yang sama di keempat madzhab: dijelaskan, bukan dialog pilih satu', () => {
+  it('kasus yang sama di keempat mazhab: dijelaskan, bukan dialog pilih satu', () => {
     const dialog = buka(c1601());
-    expect(within(dialog).getByText('Keempat madzhab memberi pembagian yang sama untuk kasus ini.')).toBeTruthy();
+    expect(within(dialog).getByText('Keempat mazhab memberi pembagian yang sama untuk kasus ini.')).toBeTruthy();
     expect(within(dialog).queryByRole('radio')).toBeNull();
   });
 });
 
-describe('chip status hero menurut madzhab (HSL-009)', () => {
-  it('Syafi\'i: Pasti; madzhab lain: Sesuai <madzhab>', () => {
+describe('chip status hero menurut mazhab (HSL-009)', () => {
+  it('Syafi\'i: Pasti; mazhab lain: Sesuai <mazhab>', () => {
     const { unmount } = render(<Uji awal={c1601()} />);
     expect(screen.getByText('Pasti')).toBeTruthy();
     unmount();
@@ -82,7 +82,7 @@ describe('harta belum diisi (HSL-016)', () => {
 describe('layar hasil', () => {
   it('pembagian per orang dan yang terhalang beserta alasannya', () => {
     render(<Uji awal={prototipe()} />);
-    expect(screen.getByRole('heading', { name: 'Nah, ini pembagiannya' })).toBeTruthy();
+    expect(screen.getByRole('heading', { name: 'Ini pembagiannya' })).toBeTruthy();
     expect(within(pembagian()).getAllByText('Rp 16.666.666').length).toBe(2);   // ibu dan ayah
     expect(within(screen.getByRole('region', { name: /^Tidak mendapat bagian/ })).getByText(/Terhalang oleh Anak laki-laki dan Ayah/)).toBeTruthy();
   });
@@ -98,7 +98,7 @@ describe('layar hasil', () => {
   });
 
   it('urutan bento mengikuti acuan: pembagian, jenis masalah, tentang, pohon & tabel, bagikan, selanjutnya, pelajari; aksi sekunder berupa tautan (tanpa bar menempel)', () => {
-    render(<Uji awal={prototipe()} />);
+    render(<Uji awal={prototipe()} idSesi="sesi-urutan-bento" />);
     const judul = [...document.querySelectorAll('.tata-hasil h2')].map(isi => isi.textContent);
     expect(judul).toEqual(['Siapa dapat berapa?', 'Kasus ini termasuk apa?', 'Apa yang dipakai di hitungan ini?', 'Bagaimana keluarga ini dibagi?', 'Langkah selanjutnya', 'Pelajari cara menghitungnya']);
     expect(document.querySelector('.bar-bawah')).toBeNull();
@@ -126,7 +126,7 @@ describe('layar hasil', () => {
 
   it('kasus yang sudah bulat tidak menampilkan kartu pembulatan maupun selisih', () => {
     render(<Uji awal={c1601()} />);
-    expect(screen.queryByText(/nggak bulat/)).toBeNull();
+    expect(screen.queryByText(/tidak bulat/)).toBeNull();
     expect(screen.queryByText(/Selisih/)).toBeNull();
   });
 
@@ -134,15 +134,14 @@ describe('layar hasil', () => {
     render(<Uji awal={prototipe()} />);
     fireEvent.click(screen.getByRole('button', { name: 'Sembunyikan nominal' }));
     expect(within(pembagian()).queryByText('Rp 16.666.666')).toBeNull();
-    expect(within(pembagian()).getAllByText(/^1\/6$/).length).toBeGreaterThan(0);
-    expect(within(pembagian()).queryByText(/%/)).toBeNull(); // persen tidak lagi di baris
+    expect(within(pembagian()).getAllByText(/^1\/6 · /).length).toBeGreaterThan(0);
   });
 
   it('bentuk pecahan bisa diganti ke penyebut sama', () => {
     render(<Uji awal={prototipe()} />);
     fireEvent.click(screen.getByRole('radio', { name: 'Saham' }));
-    expect(within(pembagian()).getAllByText(/^12\/72$/).length).toBeGreaterThanOrEqual(2);
-    expect(within(pembagian()).queryAllByText(/^1\/6$/)).toHaveLength(0);
+    expect(within(pembagian()).getAllByText(/^12\/72 · /).length).toBeGreaterThanOrEqual(2);
+    expect(within(pembagian()).queryAllByText(/^1\/6 · /)).toHaveLength(0);
   });
 
   it('mode belajar menyembunyikan semua jawaban sampai diminta', () => {
@@ -220,6 +219,7 @@ describe('layar hasil', () => {
 
   it('tabel faraidh ala kitab: ashl dan tashih', () => {
     render(<Uji awal={prototipe()} />);
+    fireEvent.click(screen.getByRole('radio', { name: 'Lengkap' }));
     const tabel = screen.getByRole('table');
     expect(within(tabel).getByText(/Ashl/)).toBeTruthy();
     expect(within(tabel).getByText('24', { selector: 'th small' })).toBeTruthy();
@@ -341,13 +341,14 @@ describe('layar hasil', () => {
     expect(mode().querySelector('table')).toBeNull();
   });
 
-  it('Atur kolom menyembunyikan kolom tabel; kepala kolom yang disembunyikan tak lagi bisa dipilih', () => {
+  it('kembali ke Simpel menutup penjelasan kolom yang ikut hilang (T338)', () => {
     render(<Uji awal={prototipe()} />);
-    const tabel = screen.getByRole('table');
-    expect(within(tabel).getByText(/Ashl/)).toBeTruthy();
-    fireEvent.click(screen.getByRole('checkbox', { name: 'Ashl' }));
+    fireEvent.click(screen.getByRole('radio', { name: 'Lengkap' }));
+    fireEvent.click(within(screen.getByRole('table')).getByRole('button', { name: 'Ashl' }));
+    expect(screen.getByText('Dasar')).toBeTruthy();
+    fireEvent.click(screen.getByRole('radio', { name: 'Simpel' }));
     expect(within(screen.getByRole('table')).queryByText(/Ashl/)).toBeNull();
-    expect(screen.getByText(/3 dari 5|4 dari 5/)).toBeTruthy();
+    expect(screen.queryByText('Dasar')).toBeNull();
   });
 
   it('pintasan "Ubah ahli waris" membuka langkah ahli waris', () => {
@@ -358,6 +359,7 @@ describe('layar hasil', () => {
 
   it('istilah di tabel faraidh punya tooltip', () => {
     render(<Uji awal={prototipe()} />);
+    fireEvent.click(screen.getByRole('radio', { name: 'Lengkap' }));
     fireEvent.focus(within(screen.getByRole('table')).getByText('Tashih'));
     expect(screen.getByRole('tooltip').textContent).toMatch(/pembagi/);
   });
@@ -423,9 +425,9 @@ describe('layar hasil', () => {
     const hero = document.querySelector('.hero-hasil')!;
     expect([...hero.querySelectorAll('button')].map(tombol => tombol.textContent?.trim()).filter(Boolean)).toEqual(['Periksa', 'Bagikan']);
     expect(hero.querySelector('.tab-kecil, .pil-hero, .fakta-hero')).toBeNull();
-    expect(hero.textContent).toMatch(/Menurut madzhab Syafi'i, dibagi ke 3 orang\./);
+    expect(hero.textContent).toMatch(/Menurut mazhab Syafi'i, dibagi ke 3 orang\./);
     expect(screen.queryByRole('button', { name: /Coba tebak dulu/ })).toBeNull();
-    expect(screen.getByRole('button', { name: /Bandingkan madzhab/ })).toBeTruthy();
+    expect(screen.getByRole('button', { name: /Bandingkan mazhab/ })).toBeTruthy();
   });
 
   it('kasus yang tidak didukung tampil sebagai pesan', () => {
@@ -466,16 +468,16 @@ describe('layar hasil', () => {
     expect(semuaTersimpan()).toHaveLength(0);
   });
 
-  it('lembar Bagikan: pratinjau teks, empat aksi (tanpa tautan bila belum masuk), tanpa PDF/PNG; Esc menutup dan fokus kembali', () => {
+  it('lembar Bagikan: pratinjau teks, lima aksi (tanpa tautan bila belum masuk), tanpa PDF/PNG; Esc menutup dan fokus kembali', () => {
     localStorage.clear();
     render(<Uji awal={c1601()} />);
     const tautan = within(document.querySelector('.bilah-hero')!).getByRole('button', { name: 'Bagikan' });
     tautan.focus();
     fireEvent.click(tautan);
     const lembar = screen.getByRole('dialog', { name: 'Bagikan hasil ini' });
-    expect(within(lembar).getByText(/Pembagian waris .*\(madzhab Syafi'i\)/)).toBeTruthy();
+    expect(within(lembar).getByText(/Pembagian waris .*\(mazhab Syafi'i\)/)).toBeTruthy();
     expect(within(lembar).getAllByRole('button').map(tombol => tombol.querySelector('b')?.textContent ?? tombol.getAttribute('aria-label') ?? tombol.textContent))
-      .toEqual(['Tutup', 'Kirim ke WhatsApp atau aplikasi lain', 'Salin teks', 'Unduh file kasus']);
+      .toEqual(['Tutup', 'Kirim ke WhatsApp atau aplikasi lain', 'Salin teks', 'Unduh file kasus', 'Cetak hasil']);
     expect(lembar.textContent).not.toMatch(/PDF|PNG|Segera hadir/);
     expect(document.activeElement?.getAttribute('aria-label')).toBe('Tutup');
     fireEvent.keyDown(lembar, { key: 'Escape' });

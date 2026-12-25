@@ -51,5 +51,6 @@ export const HalamanPengaturan = layarMalas(() => import('./profil/HalamanPengat
 export const HalamanProfilPublik = layarMalas(() => import('./profil/HalamanProfilPublik'), modul => modul.HalamanProfilPublik);
 export const KasusDibagikan = layarMalas(() => import('./KasusDibagikan'), modul => modul.KasusDibagikan);
 export const PercakapanAmin = layarMalas(() => import('./PercakapanAmin'), modul => modul.PercakapanAmin);
+export const Tentang = layarMalas(() => import('./Tentang'), modul => modul.Tentang);
 export const Privasi = layarMalas(() => import('./Privasi'), modul => modul.Privasi);
 export const Syarat = layarMalas(() => import('./Syarat'), modul => modul.Syarat);

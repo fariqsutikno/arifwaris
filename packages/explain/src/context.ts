@@ -2,7 +2,7 @@
 // dan akses cepat ke langkah jejak per jenis.
 
 import type { HasilEngine, GrafKeluarga, IdOrang, LangkahJejak } from '@waris/engine';
-import { buatSebutan, type Sebutan } from './people.js';
+import { buatSebutan, type Sebutan, type SebutanOrang } from './people.js';
 import { gabungDan, type Penyusun, type Potongan } from './segments.js';
 
 export type HasilOk = Extract<HasilEngine, { status: 'OK' }>;
@@ -24,12 +24,12 @@ export interface Konteks {
   tampilkanNominal: boolean;
 }
 
-export function buatKonteks(hasil: HasilOk, graf: GrafKeluarga, penyusun: Penyusun): Konteks {
+export function buatKonteks(hasil: HasilOk, graf: GrafKeluarga, penyusun: Penyusun, sebutanOrang?: SebutanOrang): Konteks {
   const { totalKolom } = hasil.tabel;
   return {
     hasil,
     penyusun,
-    sebutan: buatSebutan(hasil, graf, penyusun),
+    sebutan: buatSebutan(hasil, graf, penyusun, sebutanOrang),
     daftarLangkah: <K extends LangkahJejak['jenis']>(jenis: K) => hasil.jejak.filter((langkahIni): langkahIni is Langkah<K> => langkahIni.jenis === jenis),
     anggotaDari: kelompok => hasil.tabel.baris.find(r => r.kelompok === kelompok)?.anggota ?? [],
     penyebutAkhir: totalKolom.tashih ?? totalKolom.radd ?? totalKolom.aul ?? totalKolom.ashl!,

@@ -12,7 +12,7 @@ it('id yang tidak ada → Awal Hitung dengan pesan umum; id dari URL tidak tampi
   window.location.hash = '#/hitung/rahasia-abc123';
   const { container } = render(<Aplikasi />);
   expect(screen.getByText(PESAN)).toBeTruthy();
-  expect(screen.getByRole('button', { name: /Mulai dari nol/ })).toBeTruthy();
+  expect(screen.getByRole('button', { name: /^Mulai dari nol/ })).toBeTruthy();
   expect(container.textContent).not.toMatch(/rahasia-abc123/);
   expect(window.location.hash).toBe('#/hitung');
 });

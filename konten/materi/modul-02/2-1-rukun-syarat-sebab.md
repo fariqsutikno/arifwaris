@@ -113,7 +113,7 @@ Syarat ketiga, sebab atau *jihat* warisnya diketahui. Artinya, hubungan antara c
 
 ## Tiga sebab yang disepakati
 
-Syarat ketiga menyebut tiga jenis hubungan. Ketiganya disebut sebab waris, yaitu hal yang membuat seseorang berhak menerima warisan dari orang lain. Sebab pertama adalah nasab atau kekerabatan, sebab kedua pernikahan, dan sebab ketiga wala'. Ketiganya disepakati oleh semua madzhab.
+Syarat ketiga menyebut tiga jenis hubungan. Ketiganya disebut sebab waris, yaitu hal yang membuat seseorang berhak menerima warisan dari orang lain. Sebab pertama adalah nasab atau kekerabatan, sebab kedua pernikahan, dan sebab ketiga wala'. Ketiganya disepakati oleh semua mazhab.
 
 ### Nasab: jalur ke atas, ke bawah, dan ke samping
 
@@ -160,7 +160,7 @@ Ketentuan tentang *talak ba'in* inilah yang menjawab pertanyaan pertama pada [[#
 
 ```lipat
 judul: Bagaimana kalau talak ba'in dijatuhkan saat sakit menjelang wafat?
-Ada satu keadaan yang perlu diperiksa tersendiri, yaitu *talak ba'in* yang dijatuhkan ketika suami sedang sakit menjelang wafat. Diduga talak itu dipakai untuk menghalangi istri dari warisan. Menurut madzhab Syafi'i dalam pendapat yang dipakai, istri yang ditalak ba'in dalam keadaan seperti itu tidak mewarisi. Hal seperti itu perlu ditelusuri lebih lanjut, karena tuduhan menghalangi warisan harus dibuktikan ([[>2-2-penghalang-waris]]). Pada kasus Pak Rahmat, talak itu sudah terjadi beberapa tahun sebelum wafat, sehingga keadaan tersebut tidak berlaku.
+Ada satu keadaan yang perlu diperiksa tersendiri, yaitu *talak ba'in* yang dijatuhkan ketika suami sedang sakit menjelang wafat. Diduga talak itu dipakai untuk menghalangi istri dari warisan. Menurut mazhab Syafi'i dalam pendapat yang dipakai, istri yang ditalak ba'in dalam keadaan seperti itu tidak mewarisi. Hal seperti itu perlu ditelusuri lebih lanjut, karena tuduhan menghalangi warisan harus dibuktikan ([[>2-2-penghalang-waris]]). Pada kasus Pak Rahmat, talak itu sudah terjadi beberapa tahun sebelum wafat, sehingga keadaan tersebut tidak berlaku.
 ```
 
 ```soal
@@ -204,19 +204,19 @@ Wala' hanya bagi orang yang memerdekakan, dan kedudukannya dalam waris sebanding
 rujukan: R02-10, R02-11
 ```
 
-### Sebab keempat menurut madzhab Syafi'i
+### Sebab keempat menurut mazhab Syafi'i
 
-Menurut madzhab Syafi'i, sebab waris tidak berhenti pada tiga. Ada sebab keempat, yaitu *jihat al-Islam*: baitul mal mewarisi harta orang yang tidak meninggalkan ahli waris, sebagai ashabah kaum muslimin.
+Menurut mazhab Syafi'i, sebab waris tidak berhenti pada tiga. Ada sebab keempat, yaitu *jihat al-Islam*: baitul mal mewarisi harta orang yang tidak meninggalkan ahli waris, sebagai ashabah kaum muslimin.
 
 ```lipat
-judul: Bagaimana menurut madzhab lain?
-Tiga sebab sebelumnya disepakati semua madzhab, sedangkan sebab keempat tidak demikian. Madzhab Maliki juga menyebut jihat al-Islam sebagai sebab yang bersifat umum, sedangkan madzhab Hanafi cukup dengan tiga sebab.
+judul: Bagaimana menurut mazhab lain?
+Tiga sebab sebelumnya disepakati semua mazhab, sedangkan sebab keempat tidak demikian. Mazhab Maliki juga menyebut jihat al-Islam sebagai sebab yang bersifat umum, sedangkan mazhab Hanafi cukup dengan tiga sebab.
 ```
 
 Sebab ini muncul dalam pembahasan nanti, ketika kita membicarakan harta yang tidak menemukan penerima di antara kerabat ([[>12-1-dzawil-arham]]).
 
 ```dasar
-Madzhab Syafi'i menyebut empat sebab waris: qarabah, nikah, wala', dan jihat al-Islam. Raudhah ath-Thalibin menyebut susunan ini sebagai pendapat yang sahih dan masyhur.
+Mazhab Syafi'i menyebut empat sebab waris: qarabah, nikah, wala', dan jihat al-Islam. Raudhah ath-Thalibin menyebut susunan ini sebagai pendapat yang sahih dan masyhur.
 rujukan: R02-1
 ```
 
@@ -280,12 +280,12 @@ rujukan: R02-10
 ```soal
 kode: K-2.1-3
 tingkat: menengah
-tanya: Seorang muslim wafat tanpa meninggalkan ahli waris dan tanpa kerabat yang dapat menggantikan kedudukan mereka. Menurut madzhab Syafi'i, ke mana hartanya?
+tanya: Seorang muslim wafat tanpa meninggalkan ahli waris dan tanpa kerabat yang dapat menggantikan kedudukan mereka. Menurut mazhab Syafi'i, ke mana hartanya?
 - Harta itu dibagikan kepada tetangga yang merawat almarhum semasa hidup | Belum tepat. Merawat bukan sebab waris, dan tetangga tidak terhubung melalui nasab, nikah, atau wala' ([[#4]]).
 - Harta itu ditahan dan tidak dibagikan sampai ada kerabat yang menuntut | Belum tepat. Harta yang tidak menemukan penerima di antara kerabat tetap punya tujuan ([[#4d]]).
 - Harta itu dibagi kepada fakir miskin di sekitar almarhum sebagai sedekah | Belum tepat. Menurut Syafi'i, harta tanpa ahli waris masuk baitul mal sebagai ashabah kaum muslimin, bukan disedekahkan langsung.
-* Harta itu menjadi bagian baitul mal melalui jihat al-Islam | Tepat. Jihat al-Islam adalah sebab keempat menurut madzhab Syafi'i.
-pembahasan: Menurut madzhab Syafi'i sebab waris ada empat. Tiga yang pertama disepakati semua madzhab, sedangkan yang keempat adalah jihat al-Islam, yaitu baitul mal sebagai ashabah kaum muslimin.
+* Harta itu menjadi bagian baitul mal melalui jihat al-Islam | Tepat. Jihat al-Islam adalah sebab keempat menurut mazhab Syafi'i.
+pembahasan: Menurut mazhab Syafi'i sebab waris ada empat. Tiga yang pertama disepakati semua mazhab, sedangkan yang keempat adalah jihat al-Islam, yaitu baitul mal sebagai ashabah kaum muslimin.
 rujukan: R02-1
 ```
 
@@ -295,7 +295,7 @@ Sebelum menghitung, pastikan lebih dahulu siapa saja yang benar-benar berhak men
 
 - Ada tiga rukun yang harus lengkap: *muwarrits*, *warits*, dan *mauruts*. Bila satu tidak ada, warisan tidak berjalan.
 - Ada tiga syarat: kematian pewaris terbukti, hidupnya ahli waris terbukti walau hanya sesaat, dan sebab warisnya diketahui.
-- Sebab waris yang disepakati semua madzhab ada tiga: nasab, pernikahan, dan wala'. Madzhab Syafi'i menambahkan sebab keempat, yaitu jihat al-Islam melalui baitul mal.
+- Sebab waris yang disepakati semua mazhab ada tiga: nasab, pernikahan, dan wala'. Mazhab Syafi'i menambahkan sebab keempat, yaitu jihat al-Islam melalui baitul mal.
 - Yang tidak punya sebab waris tidak masuk daftar, sekalipun tinggal serumah atau pernah terikat pernikahan.
 
 Daftar yang sudah bersih dari dua kekeliruan tadi belum tentu menerima bagian, karena masih ada keadaan pada diri seseorang yang menghalangi waris. Itulah yang dibahas pada [[>2-2-penghalang-waris]].

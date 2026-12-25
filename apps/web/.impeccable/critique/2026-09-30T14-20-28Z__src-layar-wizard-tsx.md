@@ -38,10 +38,10 @@ Detector: TSX 0; CSS 160 (1 layout-transition komponen.css:142; 159 drift DESIGN
 - [P2] Hasil tak dibangun di sekitar Nama—Rp; dok FAQ menutupi nominal; header 1280 buang Rujukan; dua bar bawah ponsel; target sentuh 36px.
 
 ## Persona red flags
-Jordan: "Lab" jargon, 14 pilihan, 12px pertanyaan duka, 31/180, ♂/♀. Casey: dua bar bawah, ikon tanpa label, scrollY=184, babak tak terlihat. Sam: Kerabat lain disabled (LangkahAhliWaris.tsx:53), h1→h3, glyph ▾, <44px. Ustadz: tanpa madzhab (jalankan.ts:29), tanpa tabel per masalah, "Normal ('adilah)", tanpa status sumber.
+Jordan: "Lab" jargon, 14 pilihan, 12px pertanyaan duka, 31/180, ♂/♀. Casey: dua bar bawah, ikon tanpa label, scrollY=184, babak tak terlihat. Sam: Kerabat lain disabled (LangkahAhliWaris.tsx:53), h1→h3, glyph ▾, <44px. Ustadz: tanpa mazhab (jalankan.ts:29), tanpa tabel per masalah, "Normal ('adilah)", tanpa status sumber.
 
 ## Minor
 Stepper.tsx:18 centang; H1 babak 2 sama; KHI gono-gini framing; 23 titik kosong Latihan; transisi kartu ganti skema; tombol berbingkai untuk aksi sekunder (lihat semua soal, Buka/Lanjut riwayat, Ubah harta, Ubah data).
 
 ## Questions
-Apa pembenaran AwalHitung? Wizard sebenarnya 4 langkah? Kenapa munasakhat tampil sama dengan kasus biasa? Register nada terpisah untuk momen duka? Awam perlu pemilih madzhab atau cukup "ada pendapat lain" di hasil? Tampilan mana rumah langkah Keluarga bila cerita/pohon/daftar menulis graf yang sama?
+Apa pembenaran AwalHitung? Wizard sebenarnya 4 langkah? Kenapa munasakhat tampil sama dengan kasus biasa? Register nada terpisah untuk momen duka? Awam perlu pemilih mazhab atau cukup "ada pendapat lain" di hasil? Tampilan mana rumah langkah Keluarga bila cerita/pohon/daftar menulis graf yang sama?

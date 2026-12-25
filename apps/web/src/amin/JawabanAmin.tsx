@@ -8,6 +8,8 @@ import { LABEL_SEHARI } from '../konten/ahliWaris';
 import { Ikon, type NamaIkon } from '../ui/Ikon';
 import { t } from '../terjemah';
 import { labelTujuan, tautanTujuan } from './tujuan';
+import { RUJUKAN } from '@waris/content';
+import { judulDalil } from '../konten/judulDalil';
 
 interface Props {
   jawaban: Jawaban;
@@ -31,7 +33,7 @@ export function JawabanAmin({ jawaban, nilai, saatLanjutan, saatNilai, saatBukaC
           {dalil.map((butir, urutan) => (
             <div key={urutan}>
               {butir.kutipan && <p className="amin-dalil-ar" lang="ar" dir="rtl">{butir.kutipan}</p>}
-              <p className="amin-dalil-terjemah">{butir.klaim}</p>
+              <p className="amin-dalil-terjemah">{judulDalil(RUJUKAN.find(rujukan => rujukan.klaim === butir.klaim) ?? { kode: '', klaim: butir.klaim })}</p>
               <p className="amin-dalil-sumber">{butir.sumber}</p>
             </div>
           ))}

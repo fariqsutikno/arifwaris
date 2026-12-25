@@ -8,6 +8,7 @@ import { judulBab } from '../../konten/judulBab';
 import { penggunaanDalil } from './cari';
 import { Dalil } from '../Penjelasan';
 import { Kerangka } from './Kerangka';
+import { judulDalil } from '../../konten/judulDalil';
 
 export function DetailDalil({ kode }: { kode: string }) {
   const rujukan = cariRujukan(kode);
@@ -24,7 +25,7 @@ export function DetailDalil({ kode }: { kode: string }) {
     )
   );
   return (
-    <Kerangka label={judulBab(rujukan.bab)} judul={rujukan.klaim} kembali={tautanRujukan()} tambahan={label}>
+    <Kerangka label={judulBab(rujukan.bab)} judul={judulDalil(rujukan)} kembali={tautanRujukan()} tambahan={label}>
       <section className="susunan-kartu">
         <div className="kartu-dalil"><Dalil daftarKode={[rujukan.kode]} diHalamanRujukan /></div>
         {rujukan.arab.map(teks => <blockquote key={teks} lang="ar" dir="rtl" className="kutipan-arab kartu-dalil">{teks}</blockquote>)}

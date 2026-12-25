@@ -17,17 +17,19 @@ const bisaDipilih = (id: IdOrang, saatPilih: (id: IdOrang) => void) => ({
   tabIndex: 0, onClick: () => saatPilih(id), onKeyDown: (event: React.KeyboardEvent) => { if (event.key === 'Enter') saatPilih(id); },
 });
 
-const TEKS_SEBAB: Record<SebabDitahan, () => string> = {
+const TEKS_SEBAB: Record<SebabDitahan, (mitra: string) => string> = {
   bayi: () => t('hasil.titipan.menunggu_bayi'),
   kabar: () => t('hasil.titipan.menunggu_kabar'),
   bersamaBayi: () => t('hasil.ditahan.berbagi_dengan_bayi'),
+  lewatMitra: mitra => t('hasil.ditahan.turun_dari_mitra', { mitra }),
   kepastian: () => t('hasil.titipan.menunggu_kepastian'),
   urutan: () => t('hasil.ditahan.menunggu_urutan'),
 };
-const DIBUKA_SETELAH: Record<SebabDitahan, () => string> = {
+const DIBUKA_SETELAH: Record<SebabDitahan, (mitra: string) => string> = {
   bayi: () => t('hasil.ditahan.dibuka_bayi'),
   kabar: () => t('hasil.ditahan.dibuka_kabar'),
   bersamaBayi: () => t('hasil.ditahan.dibuka_bersama_bayi'),
+  lewatMitra: mitra => t('hasil.ditahan.dibuka_turun_dari_mitra', { mitra }),
   kepastian: () => t('hasil.ditahan.dibuka_kepastian'),
   urutan: () => t('hasil.ditahan.dibuka_urutan'),
 };
@@ -40,7 +42,7 @@ export function KelompokDitahan({ ringkasan, judul, label = t('hasil.ditahan.dit
     <section aria-labelledby="judul-ditahan">
       <JudulKelompok id="judul-ditahan" judul={judul} jumlah={daftar.length} />
       <ul className="daftar-bagian kelompok-ditahan">
-        {daftar.map(orang => <BarisOrang key={orang.id} orang={orang} redup saatPilih={saatPilih} uang={label} pecahan={TEKS_SEBAB[orang.sebab]()} />)}
+        {daftar.map(orang => <BarisOrang key={orang.id} orang={orang} jenis={ringkasan.jenisKelamin[orang.id]} redup saatPilih={saatPilih} uang={label} pecahan={TEKS_SEBAB[orang.sebab](orang.mitra ?? '')} />)}
       </ul>
     </section>
   );
@@ -54,7 +56,7 @@ export function UbinDitahan({ ringkasan, sembunyiNominal }: Pick<Umum, 'ringkasa
       <h2 id="judul-uang-ditahan">{t('hasil.ditahan.uang_ditahan')} <small><Istilah id="mauquf">{t('hasil.titipan.istilah')}</Istilah></small></h2>
       <p className="sub-kartu">{uangAtau(ditahan.nominal, sembunyiNominal)} · {t('hasil.ditahan.jangan_dipakai')}</p>
       <ul className="baris-ditahan">
-        {ditahan.orang.map(orang => <li key={orang.id}><b>{orang.nama}</b><span>{DIBUKA_SETELAH[orang.sebab]()}</span></li>)}
+        {ditahan.orang.map(orang => <li key={orang.id}><b>{orang.nama}</b><span>{DIBUKA_SETELAH[orang.sebab](orang.mitra ?? '')}</span></li>)}
       </ul>
     </section>
   );
@@ -73,7 +75,7 @@ export function UbinMenunggu({ ringkasan, saatPilih, saatBagiSekarang }: Pick<Um
           <JudulKelompok judul={t('hasil.ditahan.sudah_pasti')} jumlah={ringkasan.penerima.length} />
           <ul className="daftar-bagian">
             {ringkasan.penerima.map(orang => (
-              <BarisOrang key={orang.id} orang={orang} saatPilih={saatPilih} uang={pecahanTeks(orang.saham, ringkasan.penyebut, 'sederhana')}
+              <BarisOrang key={orang.id} orang={orang} jenis={ringkasan.jenisKelamin[orang.id]} saatPilih={saatPilih} uang={pecahanTeks(orang.saham, ringkasan.penyebut, 'sederhana')}
                 pecahan={tetap(orang.id) ? persenTeks(orang.saham, ringkasan.penyebut) : t('hasil.ditahan.paling_sedikit')} />
             ))}
           </ul>
@@ -91,14 +93,15 @@ export function UbinMenunggu({ ringkasan, saatPilih, saatBagiSekarang }: Pick<Um
   );
 }
 
-// tanpaBatas: haml [SYF] (jumlah janin tak dibatasi, R13-20): 'lk' = laki-laki berapa pun, 'duaPr' = perempuan berbilang.
-function teksTaqdir(nilai: NilaiTaqdir, khuntsa: boolean, tanpaBatas: boolean): string {
+// tanpaBatas: haml [SYF] (jumlah janin tak dibatasi, R13-20): 'duaPr' = perempuan berbilang; 'lk' = laki-laki
+// berapa pun, kecuali satu dan berbilang memang dipisah (lakiDipisah) karena bagian ahli waris berbeda.
+function teksTaqdir(nilai: NilaiTaqdir, khuntsa: boolean, { tanpaBatas, lakiDipisah }: { tanpaBatas: boolean; lakiDipisah: boolean }): string {
   switch (nilai) {
     case 'mati': return t('hasil.titipan.taqdir_mati');
     case 'hidup': return t('hasil.titipan.taqdir_hidup');
-    case 'lk': return khuntsa ? t('hasil.titipan.taqdir_khuntsa_lk') : tanpaBatas ? t('hasil.titipan.taqdir_lk_berapa_pun') : t('hasil.titipan.taqdir_lk');
+    case 'lk': return khuntsa ? t('hasil.titipan.taqdir_khuntsa_lk') : tanpaBatas && !lakiDipisah ? t('hasil.titipan.taqdir_lk_berapa_pun') : t('hasil.titipan.taqdir_lk');
     case 'pr': return khuntsa ? t('hasil.titipan.taqdir_khuntsa_pr') : t('hasil.titipan.taqdir_pr');
-    case 'duaLk': return t('hasil.titipan.taqdir_dua_lk');
+    case 'duaLk': return tanpaBatas ? t('hasil.titipan.taqdir_lk_berbilang') : t('hasil.titipan.taqdir_dua_lk');
     case 'duaPr': return tanpaBatas ? t('hasil.titipan.taqdir_pr_berbilang') : t('hasil.titipan.taqdir_dua_pr');
     case 'lkPr': return t('hasil.titipan.taqdir_lk_pr');
   }
@@ -110,9 +113,13 @@ export function TabelKemungkinan({ graf, ringkasan, sembunyiNominal, saatPilih }
   const taqdir = ringkasan.taqdir;
   if (!taqdir) return null;
   const jamiah = ringkasan.penyebut;
-  const daftarId = [...ringkasan.penerima.map(o => o.id), ...(ringkasan.ditahan?.orang ?? []).map(o => o.id)];
-  // Model [SYF] terlihat dari datanya: ada taqdir perempuan berbilang tetapi tidak ada "2 laki-laki".
-  const tanpaBatas = (id: string) => { const nilaiAda = new Set(taqdir.daftarDunia.map(dunia => dunia.taqdir[id])); return nilaiAda.has('duaPr') && !nilaiAda.has('duaLk'); };
+  // Yang sudah menerima sebagian ada di kedua daftar; di tabel cukup satu baris.
+  const daftarId = [...new Set([...ringkasan.penerima.map(o => o.id), ...(ringkasan.ditahan?.orang ?? []).map(o => o.id)])];
+  // Model [SYF] terlihat dari datanya: ada taqdir perempuan berbilang tetapi tidak ada "laki-laki dan perempuan" ([HNB]).
+  const modelHaml = (id: string) => {
+    const nilaiAda = new Set(taqdir.daftarDunia.map(dunia => dunia.taqdir[id]));
+    return { tanpaBatas: nilaiAda.has('duaPr') && !nilaiAda.has('lkPr'), lakiDipisah: nilaiAda.has('duaLk') };
+  };
   return (
     <table className="faraidh tabel-kemungkinan">
       <thead>
@@ -120,7 +127,7 @@ export function TabelKemungkinan({ graf, ringkasan, sembunyiNominal, saatPilih }
           <th rowSpan={2} className="kiri">{t('hitung.ahli_waris')}</th>
           {taqdir.daftarDunia.map((dunia, indeks) => (
             <th key={indeks}>{Object.entries(dunia.taqdir).map(([id, nilai]) => (
-              <span key={id} className="ket">{graf.orang[id]?.nama?.trim() || namaOrang(graf, ringkasan.statusOrang, id)}: {teksTaqdir(nilai, !!graf.orang[id]?.khuntsa, tanpaBatas(id))}</span>
+              <span key={id} className="ket">{graf.orang[id]?.nama?.trim() || namaOrang(graf, ringkasan.statusOrang, id)}: {teksTaqdir(nilai, !!graf.orang[id]?.khuntsa, modelHaml(id))}</span>
             ))}<span className="pengali">× {angka(String(jamiah / dunia.masalah))}</span></th>
           ))}
           <th className="jami">{t('hasil.ditahan.diberi_sekarang')}</th>
@@ -174,7 +181,7 @@ export function TabelPerHarta({ graf, ringkasan, daftarHarta, sembunyiNominal, s
               const { className, ...pemicu } = atribut(id);
               return (
                 <tr key={id} {...pemicu} className={className || undefined} {...bisaDipilih(id, saatPilih)}>
-                  <td className="kiri">{namaOrang(graf, ringkasan.statusOrang, id)}</td>
+                  <td className="kiri">{namaOrang(graf, harta.statusOrang, id)}</td>
                   <td className="angka">{angka(String(saham))}</td>
                   <td className="uang">{uangAtau(harta.nominal[id] ?? 0n, sembunyiNominal)}</td>
                 </tr>
@@ -193,6 +200,13 @@ export function TabelPerHarta({ graf, ringkasan, daftarHarta, sembunyiNominal, s
       ))}
     </div>
   );
+}
+
+/** Per harta (bukan hanya total), supaya bagian dari harta kedua tidak terbaca sebagai bagian anak dari harta pertama (saran reviewer U-04). */
+function rincianHarta(harta: HartaRingkas[], id: IdOrang, sembunyiNominal: boolean) {
+  const dapat = harta.filter(h => (h.nominal[id] ?? 0n) > 0n);
+  if (dapat.length < 2) return null;
+  return dapat.map(h => <small key={h.mayit} className="rincian-harta" style={{ display: 'block' }}>{t('hasil.titipan.harta_nama', { nama: h.nama })}: {uangAtau(h.nominal[id]!, sembunyiNominal)}</small>);
 }
 
 /** Gharqa keadaan 3 [R13-10] [SYF]: semua ditahan; total tiap orang per kemungkinan urutan, sebagai bahan musyawarah. */
@@ -215,7 +229,10 @@ export function UbinKemungkinanUrutan({ graf, ringkasan, sembunyiNominal, saatPi
               return (
                 <tr key={orang.id} {...pemicu} className={className || undefined} {...bisaDipilih(orang.id, saatPilih)}>
                   <td className="kiri">{orang.nama}</td>
-                  {skenario.map((sk, indeks) => <td key={indeks} className="uang">{uangAtau(total(sk.harta, orang.id), sembunyiNominal)}</td>)}
+                  {skenario.map((sk, indeks) => <td key={indeks} className="uang">
+                    {uangAtau(total(sk.harta, orang.id), sembunyiNominal)}
+                    {rincianHarta(sk.harta, orang.id, sembunyiNominal)}
+                  </td>)}
                 </tr>
               );
             })}
@@ -228,6 +245,7 @@ export function UbinKemungkinanUrutan({ graf, ringkasan, sembunyiNominal, saatPi
           </tbody>
         </table>
       </div>
+      <p className="sub-kartu">{t('hasil.gharqa.total_semua_harta')}</p>
     </section>
   );
 }

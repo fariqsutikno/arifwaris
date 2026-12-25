@@ -1,8 +1,9 @@
 import { hitungGharqa, hitungTaqdir, type GrafKeluarga, type InputEngine, type InputGharqa } from '@waris/engine';
-import { describe, expect, test } from 'vitest';
+import { describe, expect, test, it } from 'vitest';
 import { grafG1 } from '../../../engine/src/__tests__/fixtures/gharqa.js';
 import { TAQDIR_FIXTURES } from '../../../engine/src/__tests__/fixtures/taqdir.js';
-import { jelaskanGharqa, jelaskanTaqdir, keTeksBiasa, type PenjelasanKasusKhusus } from '../index.js';
+import { jelaskanGharqa, jelaskanTaqdir, keTeksBiasa, susunLinimasaTaqdir, type PenjelasanKasusKhusus } from '../index.js';
+import { sebutHartaGharqa } from '../kasusKhusus.js';
 import { kamusSnapshot } from './kamus.js';
 
 const SEJUTA = { kotor: 7_200_000n, tajhiz: 0n, hutang: 0n, wasiat: 0n };
@@ -43,7 +44,7 @@ describe('Penjelasan taqdir', () => {
   test('X2 [HNF]: khuntsa disebut dengan dua kemungkinan perannya; tanpa tabel kemungkinan', () => {
     const penjelasan = taqdir('X2-HNF');
     expect(judul(penjelasan)).toEqual(['Ahli waris yang belum pasti', 'Yang dibagi sekarang']);
-    expect(teksBagian(penjelasan, 0)[2]).toContain('Menurut madzhab Hanafi, khuntsa (saudara laki-laki sebapak atau saudara perempuan sebapak) diberi');
+    expect(teksBagian(penjelasan, 0)[2]).toContain('Menurut mazhab Hanafi, khuntsa (saudara laki-laki sebapak atau saudara perempuan sebapak) diberi');
     expect(teksBagian(penjelasan, 1)).toContain('Tidak ada bagian yang ditahan.');
   });
 
@@ -94,6 +95,32 @@ describe('Penjelasan gharqa × taqdir (13.0b)', () => {
   test('[MLK] harta yang ditahan seluruhnya dijelaskan, bukan dikosongkan', () => {
     const { AD1: _a, AD2: _b, ZD: _c, ...orang } = grafHaml.orang;
     expect(teksBagian(jelaskan('maliki', { ...grafHaml, orang }), 1)).toContain(
-      'Seluruh harta ini ditahan sampai janin lahir, sesuai madzhab Maliki.');
+      'Seluruh harta ini ditahan sampai janin lahir, sesuai mazhab Maliki.');
   });
+});
+
+// [R13-15] mitra ashabah haml ikut wafat: ahli warisnya "ditahan", bukan "gugur" atau "terhalang".
+test('bagian yang turun lewat mitra janin disebut ditahan, dengan nama mitranya', () => {
+  const p = (id: string, jenisKelamin: 'L' | 'P', extra = {}) => ({ id, jenisKelamin, statusHidup: 'hidup' as const, agama: 'islam' as const, ...extra });
+  const graf: GrafKeluarga = { idPewaris: 'D', pernikahan: [{ idSuami: 'D', idIstri: 'W', status: 'utuh' }, { idSuami: 'X', idIstri: 'WX', status: 'utuh' }], orang: {
+    D: p('D', 'L', { statusHidup: 'wafat' }), W: p('W', 'P'), J: p('J', 'L', { idAyah: 'D', idIbu: 'W', statusHidup: 'dalamKandungan' }),
+    X: p('X', 'L', { idAyah: 'D', idIbu: 'W', nama: 'Umar' }), WX: p('WX', 'P', { nama: 'Aisyah' }),
+  } };
+  const { input: dasar } = TAQDIR_FIXTURES.find(butir => butir.id === 'H1-SYF')!;
+  const hasil = hitungTaqdir({ ...dasar, graf }, { urutanWafat: ['X'] });
+  if (hasil.status !== 'OK') throw new Error(hasil.status);
+  const teks = teksBagian(jelaskanTaqdir(hasil, graf, { kamus: kamusSnapshot }), 2);
+  expect(teks).toContain('Bagian Aisyah ditahan karena turun dari Umar, yang bagiannya menunggu janin lahir.');
+  expect(teks).toContain('Istri menerima bagian yang sudah pasti: 312/2496. Bagian yang turun dari Umar ditahan sampai janin lahir.');
+  const semua = [jelaskanTaqdir(hasil, graf, { kamus: kamusSnapshot }), susunLinimasaTaqdir(hasil, graf, { kamus: kamusSnapshot })];
+  expect(JSON.stringify(semua, (_, nilai) => typeof nilai === 'bigint' ? String(nilai) : nilai)).not.toMatch(/bagian terkecilnya di antara|persekutuan terkecil/);
+});
+
+it('sebutan harta gharqa memakai sebutan pemanggil, bukan "kerabat ke-N"', () => {
+  const statusOrang = {};
+  const harta = (mayit: string) => ({ mayit, daftarStatus: [{ mayit, statusOrang }], daftarDunia: [] });
+  const hasil = { status: 'OK', harta: [harta('ZAID'), harta('AMR')] } as unknown as Parameters<typeof sebutHartaGharqa>[1];
+  const graf = { ...grafG1, orang: { ...grafG1.orang, ASING: { ...grafG1.orang.ZAID!, id: 'ASING', nama: '' } } };
+  const sebut = sebutHartaGharqa(graf, hasil, (hasil as { harta: Parameters<typeof sebutHartaGharqa>[2][] }).harta[1]!, { kamus: kamusSnapshot, bahasa: 'id' }, () => 'bibi dari ayah');
+  expect(sebut('ASING').teks).toContain('ibi dari ayah');
 });

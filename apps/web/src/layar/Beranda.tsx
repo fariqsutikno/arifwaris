@@ -1,44 +1,31 @@
-// Beranda gaya Logivo: hero gelap berisi contoh hitungan hidup (ContohHidup) dengan dua ajakan, lalu ubin status pengguna di
-// perangkat ini (kasus terakhir, progres belajar, latihan), FAQ, pintu ke referensi, dan identitas tim penyusun.
+// Beranda gaya Logivo: hero gelap berisi contoh hitungan hidup (ContohHidup) dengan dua ajakan, lalu satu baris "Lanjutkan"
+// (kasus, belajar, soal) dari data perangkat ini, FAQ, pintu ke referensi, dan tautan ke halaman Tentang.
 // Semua angka dari penyimpanan lokal; bila kosong, tampil ajakan memulai, bukan angka nol yang menggantung.
 
-import { useEffect, useRef, type CSSProperties } from 'react';
+import { useEffect, useRef } from 'react';
 import { hitungSoalDikerjakan } from '../bank/dikerjakanBank';
-import { useTotalBank } from '../bank/useTotalBank';
 import { formatAngka } from './belajar/formatJumlah';
 import { daftarFaq, daftarPelajaran, daftarSoalHitung } from '../konten/sumber';
 import { bacaSemuaIsianSoal, hitungTerisi } from '../isianSoal';
 import { judulSoalTampil } from './belajar/judulSoal';
-import { judulTopik } from './belajar/KuisKonsep';
+import { namaTingkatSoal } from './latihanSoal/teksTingkat';
 import { soalTerputus } from './belajar/statusSoal';
 import type { SoalHitung } from '@waris/content';
 import type { Kasus } from '../kasus';
 import { bacaAktivitas } from '../preferensi';
 import { bacaPelajaranSelesai, bacaProgresLatihan } from '../progres';
 import { bacaRiwayat, ringkasKasus, type EntriRiwayat } from '../riwayat';
-import { TAUTAN_KALKULATOR, tautanBelajar, tautanFaq, tautanTanyaJawab, tautanGlosarium, tautanLatihan, tautanRujukan } from '../rute';
+import { TAUTAN_KALKULATOR, tautanBelajar, tautanFaq, tautanTanyaJawab, tautanGlosarium, tautanLatihan, tautanRujukan, tautanTentang } from '../rute';
 import { Ikon } from '../ui/Ikon';
-import { pisahKataAkhir, sorotUbin, useCahayaIkutKursor } from '../ui/sorotan';
+import { pisahKataAkhir, useCahayaIkutKursor } from '../ui/sorotan';
 import type { Sesi } from '@waris/data';
 import { ContohHidup } from './beranda/ContohHidup';
 import { KartuStreak, SapaHP } from './beranda/SapaHP';
-import { angka, panah, t } from '../terjemah';
+import { angka, NAMA_APLIKASI, panah, t } from '../terjemah';
 import { VERSI_APLIKASI } from '../versi';
+import { hapusDataPerangkat, modeUji } from '../modeUji';
 
 const JUMLAH_TANYA = 3;
-// Hanya tautan yang sudah terverifikasi boleh diberi `situs`; tautan pribadi tebakan dicabut (BRD-002), nama tanpa situs tampil teks biasa.
-const KAMPUS = { nama: "STDI Imam Syafi'i Jember", situs: 'https://stdiis.ac.id' };
-const TIM: { nama: string; peran: string; situs?: string }[] = [
-  { nama: t('beranda.fariq_bin_sutikno'), peran: t('beranda.menulis_kodenya') },
-  { nama: t('beranda.ridha_ar_rasyid'), peran: t('beranda.mengujinya') },
-  { nama: t('beranda.muhammad_fatih_ikhsan'), peran: t('beranda.menjaga_ilmunya') },
-  { nama: t('beranda.riyan_maulana_sidiq'), peran: t('beranda.menjaga_ilmunya') },
-];
-const PEMBIMBING: { nama: string; situs?: string }[] = [
-  { nama: t('beranda.ustaz_muhammad_yassir_m_h') },
-  { nama: t('beranda.ustaz_arif_husnul_khuluq_m_h') },
-];
-
 interface PropsBeranda {
   kasusTerakhir: Kasus | null;
   saatKeHitung: () => void;
@@ -55,7 +42,6 @@ export function Beranda({ kasusTerakhir, saatKeHitung, saatCoba, saatKerjakanSoa
   const jumlahSelesai = daftarPelajaran().filter(pelajaran => selesai.has(pelajaran.slug)).length;
   const berikutnya = daftarPelajaran().find(pelajaran => !selesai.has(pelajaran.slug));
   const soalSelesai = hitungSoalDikerjakan(bacaProgresLatihan('hitung'));
-  const totalBank = useTotalBank();
   const isianSoal = bacaSemuaIsianSoal();
   const soalTerputusTerbaru = soalTerputus(daftarSoalHitung(), bacaProgresLatihan('hitung'), isianSoal)[0];
   const kuisTerakhir = bacaAktivitas().find(aktivitas => aktivitas.jenis === 'kuis');
@@ -66,12 +52,39 @@ export function Beranda({ kasusTerakhir, saatKeHitung, saatCoba, saatKerjakanSoa
   // Penanda halaman: latar sage, bingkai krem, nav menyatu dengan hero (CSS body.layar-beranda).
   useEffect(() => { document.body.classList.add('layar-beranda'); return () => document.body.classList.remove('layar-beranda'); }, []);
   const [judulAwal, kataTekanan] = pisahKataAkhir(t('beranda.waris_itu_gampang_asal_tahu_urutannya'));
-  const totalPelajaran = daftarPelajaran().length;
   const hero = useRef<HTMLElement>(null);
   useCahayaIkutKursor(hero);
+  const totalPelajaran = daftarPelajaran().length;
+  const isianTerputus = soalTerputusTerbaru && isianSoal[soalTerputusTerbaru.kode]!;
+  const belumApaApa = !adaKegiatanBelajar && !isianTerputus && !kuisTerakhir;
+  const faq = daftarFaq().slice(0, JUMLAH_TANYA);
+
+  // Tiga kartu "Lanjutkan"; tiap kartu memilih sendiri antara versi pengguna baru dan versi yang kembali.
+  const kartuKasus: KartuLanjutan = {
+    ...(terakhir
+      ? { judul: terakhir.judul, keterangan: t('beranda.kasus_terakhir_keterangan', { keterangan: terakhir.keterangan }), aksi: t('beranda.lanjutkan_kasus') }
+      : { judul: t('beranda.punya_kasus_sendiri'), keterangan: t('beranda.isi_keluarga_dan_hartanya'), aksi: t('beranda.mulai_hitung') }),
+    tautan: TAUTAN_KALKULATOR, saatKlik: saatKeHitung,
+  };
+  const kartuBelajar: KartuLanjutan = {
+    ...(!berikutnya ? { judul: t('beranda.semua_pelajaran_sudah_selesai'), keterangan: t('hitung.selesai_total_pelajaran', { selesai: jumlahSelesai, total: totalPelajaran }), aksi: t('beranda.lihat_materi') }
+      : jumlahSelesai === 0 ? { judul: t('beranda.belajar_dari_awal'), keterangan: t('beranda.pelajaran_pertama_judul', { judul: berikutnya.judul }), aksi: t('beranda.mulai_belajar') }
+      : { judul: berikutnya.judul, keterangan: t('beranda.pelajaran_berikutnya_progres', { selesai: angka(String(jumlahSelesai)), total: angka(String(totalPelajaran)) }), aksi: t('beranda.lanjutkan_belajar') }),
+    tautan: tautanBelajar(berikutnya?.slug),
+  };
+  // Soal yang belum dikerjakan hanya boleh tampil sebagai kode dan tingkat (susunan dan topiknya rahasia).
+  const kartuSoal: KartuLanjutan = soalTerputusTerbaru && isianTerputus && saatKerjakanSoal ? {
+    judul: judulSoalTampil(soalTerputusTerbaru, false),
+    keterangan: t('beranda.tingkat_terisi', { tingkat: namaTingkatSoal(soalTerputusTerbaru.tingkat), terisi: angka(String(hitungTerisi(isianTerputus.isian))), total: angka(String(isianTerputus.jumlahKotak)) }),
+    aksi: t('beranda.lanjutkan_soal'), saatKlik: () => saatKerjakanSoal(soalTerputusTerbaru),
+  } : soalSelesai > 0 || kuisTerakhir ? {
+    judul: t('hitung.jumlah_soal_hitung_dikerjakan', { jumlah: angka(formatAngka(soalSelesai)) }),
+    keterangan: kuisTerakhir ? t('hitung.kuis_terakhir_judul_skor_skor', { judul: kuisTerakhir.judul, skor: kuisTerakhir.hasil ?? '' }) : t('beranda.belum_ada_kuis_yang_dikerjakan'),
+    aksi: t('beranda.lanjutkan_latihan'), tautan: tautanLatihan(),
+  } : { judul: t('beranda.coba_satu_soal'), keterangan: t('beranda.kami_pilihkan_untuk_pemula'), aksi: t('latihan.beri_aku_soal'), tautan: tautanLatihan() };
 
   return (
-    <main className="halaman-beranda">
+    <main className="halaman-beranda br-halaman">
       <header className="hero-beranda" ref={hero}>
         <div className="sapa-beranda">
           <h1>{judulAwal} <span className="tekanan">{kataTekanan}</span></h1>
@@ -86,99 +99,47 @@ export function Beranda({ kasusTerakhir, saatKeHitung, saatCoba, saatKerjakanSoa
         <ContohHidup saatCoba={saatCoba} />
       </header>
 
-      <div className="tata-beranda" onPointerMove={sorotUbin}>
-        <h2 className="judul-bagian">{t('beranda.mulai_dari_mana')}</h2>
-        <a className="ubin ubin-kasus" style={{ '--i': 0 } as CSSProperties} href={TAUTAN_KALKULATOR} onClick={saatKeHitung}>
-          <Ikon nama="hitung" ukuran={150} /><span className="panah-bulat" aria-hidden="true">{panah()}</span>
-          <span className="label-langkah">{terakhir ? t('beranda.kasus_terakhir') : t('beranda.punya_kasus_sendiri')}</span>
-          {terakhir ? <><b className="judul-ubin">{terakhir.judul}</b><span className="keterangan">{terakhir.keterangan}</span></>
-            : <><b className="judul-ubin">{t('beranda.mulai_hitung')}</b><span className="keterangan">{t('beranda.isi_data_almarhum_ahli_waris_dan')}</span></>}
-          <span className="aksi-status">{terakhir ? t('beranda.lanjutkan_kasus') : t('beranda.mulai_hitung')} {panah()}</span>
-        </a>
-        {soalTerputusTerbaru && saatKerjakanSoal && (
-          <button type="button" className="ubin ubin-latihan ubin-soal-terputus" style={{ '--i': 1 } as CSSProperties} onClick={() => saatKerjakanSoal(soalTerputusTerbaru)}>
-            <span className="panah-bulat" aria-hidden="true">{panah()}</span>
-            <span className="label-langkah">{t('beranda.lanjutkan_soal')}</span>
-            <b className="judul-ubin">{judulSoalTampil(soalTerputusTerbaru, false)} · {judulTopik(soalTerputusTerbaru.bab)}</b>
-            <span className="keterangan">{t('beranda.isian_tersimpan', { terisi: angka(String(hitungTerisi(isianSoal[soalTerputusTerbaru.kode]!.isian))), total: angka(String(isianSoal[soalTerputusTerbaru.kode]!.jumlahKotak)) })}</span>
-            <span className="aksi-status">{t('hitung.lab_lanjutkan')} {panah()}</span>
-          </button>
-        )}
-        <a className="ubin ubin-belajar" style={{ '--i': 1 } as CSSProperties} href={tautanBelajar(berikutnya?.slug)}>
-          <span className="panah-bulat" aria-hidden="true">{panah()}</span>
-          <Cincin selesai={jumlahSelesai} total={totalPelajaran} />
-          <span className="isi-ubin">
-            <span className="label-langkah">{t('umum.belajar')}</span>
-            <b className="judul-ubin">{t('hitung.selesai_total_pelajaran', { selesai: jumlahSelesai, total: totalPelajaran })}</b>
-            <span className="keterangan">{berikutnya ? t('hitung.berikutnya_judul', { judul: berikutnya.judul }) : t('beranda.semua_pelajaran_sudah_selesai')}</span>
-            <span className="aksi-status">{jumlahSelesai === 0 ? t('beranda.mulai_belajar') : berikutnya ? t('beranda.lanjutkan_belajar') : t('beranda.lihat_materi')} {panah()}</span>
-          </span>
-        </a>
-        <a className="ubin ubin-latihan" style={{ '--i': 2 } as CSSProperties} href={tautanLatihan()}>
-          <Ikon nama="kuis" ukuran={130} /><span className="panah-bulat" aria-hidden="true">{panah()}</span>
-          <span className="label-langkah">{t('umum.latihan')}</span>
-          <b className="judul-ubin">{t('hitung.jumlah_soal_hitung_dikerjakan', { jumlah: angka(formatAngka(soalSelesai)) })}</b>
-          {totalBank !== null && <span className="keterangan">{t('latihan.jumlah_soal_tersedia', { jumlah: angka(formatAngka(totalBank)) })}</span>}
-          <span className="keterangan">{kuisTerakhir ? t('hitung.kuis_terakhir_judul_skor_skor', { judul: kuisTerakhir.judul, skor: kuisTerakhir.hasil ?? '' }) : t('beranda.belum_ada_kuis_yang_dikerjakan')}</span>
-          <span className="aksi-status">{soalSelesai === 0 && !kuisTerakhir ? t('beranda.mulai_latihan') : t('beranda.lanjutkan_latihan')} {panah()}</span>
-        </a>
-        <KartuStreak sesi={sesi} saatMasuk={saatMasuk} adaKegiatanBelajar={adaKegiatanBelajar} />
-        <section className="ubin ubin-tanya" style={{ '--i': 3 } as CSSProperties} aria-labelledby="judul-tanya">
-          <p id="judul-tanya" className="label-langkah">{t('beranda.dari_faq')}</p>
-          <ol className="daftar-polos daftar-tanya">
-            {daftarFaq().slice(0, JUMLAH_TANYA).map((entri, urutan) => (
-              <li key={entri.id}><a className="baris-tanya" href={tautanFaq(entri.id)}><span className="nomor-tanya" aria-hidden="true">{angka(String(urutan + 1))}</span><b>{entri.pertanyaan}</b></a></li>
-            ))}
-          </ol>
-          <a href={tautanFaq()} className="aksi-status">{t('hitung.semua_pertanyaan')} {panah()}</a>
+      <div className="tata-beranda">
+        <section className="br-bagian" aria-labelledby="judul-lanjutkan">
+          <h2 id="judul-lanjutkan" className="judul-bagian">{belumApaApa ? t('beranda.mulai_dari_mana') : t('beranda.lanjutkan')}</h2>
+          <div className="br-lanjut">{[kartuKasus, kartuBelajar, kartuSoal].map(kartu => <Kartu key={kartu.aksi} {...kartu} />)}</div>
         </section>
-
+        <KartuStreak sesi={sesi} saatMasuk={saatMasuk} adaKegiatanBelajar={adaKegiatanBelajar} />
+        {faq.length > 0 && (
+          <section className="br-bagian" aria-labelledby="judul-tanya">
+            <div className="br-kepala">
+              <h2 id="judul-tanya" className="judul-bagian">{t('beranda.sering_ditanyakan')}</h2>
+              <a className="tautan-cari" href={tautanFaq()}>{t('hitung.semua_pertanyaan')}</a>
+            </div>
+            <div className="br-lembar">
+              {faq.map(entri => <a key={entri.id} className="br-baris" href={tautanFaq(entri.id)}><span className="br-isi"><b>{entri.pertanyaan}</b></span><Ikon nama="kanan" ukuran={18} /></a>)}
+            </div>
+          </section>
+        )}
         <nav className="cari-tahu" aria-labelledby="judul-cari">
           <p id="judul-cari" className="label-langkah">{t('beranda.cari_tahu')}</p>
           <a className="tautan-cari" href={tautanGlosarium()}><Ikon nama="glosarium" ukuran={20} />{t('umum.glosarium')}</a>
           <a className="tautan-cari" href={tautanRujukan()}><Ikon nama="rujukan" ukuran={20} />{t('umum.rujukan')}</a>
-          <a className="tautan-cari" href={tautanFaq()}><Ikon nama="tanya" ukuran={20} />{t('umum.faq')}</a>
           <a className="tautan-cari" href={tautanTanyaJawab()}><Ikon nama="tanya" ukuran={20} />{t('umum.tanya_jawab')}</a>
         </nav>
       </div>
 
-      <footer className="tentang-tim" aria-labelledby="judul-tentang">
-        <p id="judul-tentang" className="label-langkah">{t('beranda.tentang_arif')}</p>
-        <p>
-          {t('hitung.aplikasi_ini_berawal_dari_tugas_akhir')} <Nama {...KAMPUS} />.
-          {' '}{t('hitung.kami_ingin_ilmu_faraidh_terasa_dekat')}
-        </p>
-        <p>{t('beranda.tentang_materi_ai')}</p>
-        <p>
-          {TIM.map((orang, i) => (
-            <span key={orang.nama}>{i > 0 && (i === TIM.length - 1 ? t('hitung.dan_2') : t('hitung.teks'))}<Nama {...orang} /> {orang.peran}</span>
-          ))}.
-          {' '}{t('hitung.semuanya_berjalan_di_bawah_bimbingan')} {PEMBIMBING.map((orang, i) => (
-            <span key={orang.nama}>{i > 0 && t('umum.dan')}<Nama {...orang} /></span>
-          ))}.
-        </p>
-        <p className="versi-aplikasi">v{VERSI_APLIKASI}</p>
+      <footer className="br-tentang">
+        <p>{t('beranda.tentang_ringkas')}</p>
+        <a className="tautan-cari" href={tautanTentang()}>{t('tentang.judul')}</a>
+        <p className="versi-aplikasi">v{VERSI_APLIKASI}{modeUji() && <> · <button type="button" className="tautan-aksi" onClick={hapusDataPerangkat}>{t('beranda.hapus_data_perangkat')}</button></>}</p>
       </footer>
     </main>
   );
 }
 
-/** Cincin progres belajar; angkanya juga tertulis di judul ubin, jadi cincin ini hiasan data (aria-hidden). */
-function Cincin({ selesai, total }: { selesai: number; total: number }) {
-  const jari = 40;
-  const keliling = 2 * Math.PI * jari;
-  return (
-    <svg className="cincin-beranda" viewBox="0 0 100 100" aria-hidden="true">
-      <circle cx="50" cy="50" r={jari} className="cincin-latar" />
-      <circle cx="50" cy="50" r={jari} className="cincin-isi" transform="rotate(-90 50 50)"
-        strokeDasharray={keliling} style={{ '--panjang': keliling, '--sisa': keliling * (1 - selesai / Math.max(1, total)) } as CSSProperties} />
-      <text x="50" y="50" className="persen-cincin" textAnchor="middle" dominantBaseline="central">{angka(String(Math.round((selesai / Math.max(1, total)) * 100)))}%</text>
-    </svg>
-  );
-}
+interface KartuLanjutan { judul: string; keterangan: string; aksi: string; tautan?: string; saatKlik?: () => void }
 
-function Nama({ nama, situs }: { nama: string; situs?: string }) {
-  return situs ? <a className="tautan-lembut" href={situs} target="_blank" rel="noreferrer">{nama}</a> : <>{nama}</>;
+function Kartu({ judul, keterangan, aksi, tautan, saatKlik }: KartuLanjutan) {
+  const isi = <><b>{judul}</b><small>{keterangan}</small><span className="br-aksi">{aksi} <span aria-hidden="true">{panah()}</span></span></>;
+  return tautan
+    ? <a className="br-kartu" href={tautan} onClick={saatKlik}>{isi}</a>
+    : <button type="button" className="br-kartu" onClick={saatKlik}>{isi}</button>;
 }
 
 const entriTerbaru = () => bacaRiwayat().reduce<EntriRiwayat | null>(

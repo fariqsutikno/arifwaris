@@ -27,7 +27,8 @@ type HasilOk = Extract<HasilEngine, { status: 'OK' }>;
 
 const TANPA_TIRKAH = { kotor: 0n, tajhiz: 0n, hutang: 0n, wasiat: 0n };
 
-export function hitungMunasakhat(input: InputMunasakhat): HasilMunasakhat {
+/** `tahanMitra`: hitung hanya yang pasti berpindah (lihat sahamDari); yang tertahan keluar sebagai pos `tertahan:<mayit>`. */
+export function hitungMunasakhat(input: InputMunasakhat, tahanMitra?: ReadonlySet<IdOrang>): HasilMunasakhat {
   const tidakSah = periksaKejadian(input);
   if (tidakSah) return tidakSah;
   const kejadian: KejadianWafat[] = [input.dasar.graf.idPewaris, ...input.urutanWafat];
@@ -43,7 +44,7 @@ export function hitungMunasakhat(input: InputMunasakhat): HasilMunasakhat {
   for (const [urutanKe, peristiwa] of kejadian.entries()) {
     if (adalahKelompok(peristiwa)) {
       const inputAnggota = (mayit: IdOrang) => ({ ...input.dasar, tirkah: TANPA_TIRKAH, graf: grafPada(input, urutanKe, mayit) });
-      const hasilKelompok = terapkanKelompok(saham, jamiah, peristiwa, inputAnggota);
+      const hasilKelompok = terapkanKelompok(saham, jamiah, peristiwa, inputAnggota, tahanMitra);
       if ('status' in hasilKelompok) return { ...hasilKelompok, mayit: hasilKelompok.mayit ?? peristiwa.anggota[0]! };
       for (const langkah of hasilKelompok.daftarLangkah) {
         if (langkah.hasil.sisaKeluar) tujuanSisa[idSisaKeluar(langkah.mayit)] = langkah.hasil.sisaKeluar.tujuan;
@@ -67,7 +68,7 @@ export function hitungMunasakhat(input: InputMunasakhat): HasilMunasakhat {
     if (hasil.sisaKeluar) tujuanSisa[idSisaKeluar(mayit)] = hasil.sisaKeluar.tujuan;
     daftarLangkah.push({ mayit, hasil });
 
-    const sahamMasalah = sahamDari(mayit, hasil);
+    const sahamMasalah = sahamDari(mayit, hasil, tahanMitra);
     const masalah = total(sahamMasalah);
     let gabunganIni: JejakGabungan | undefined;
     if (urutanKe === 0) {

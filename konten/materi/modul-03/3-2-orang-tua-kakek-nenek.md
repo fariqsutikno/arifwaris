@@ -116,7 +116,7 @@ Mulai dari ayah dan ibu saja, lalu coba tiga hal. Tambahkan satu saudara kandung
 Keadaan terakhir pada tabel muncul ketika almarhum meninggalkan pasangan, ayah, dan ibu, tanpa ahli waris lain. Ibu saat itu tidak mendapat 1/3 dari seluruh harta, melainkan 1/3 dari sisa setelah bagian pasangan diambil. Kasus ini punya nama sendiri, [[umariyyatain|'umariyyatain]], dan memakai bagian yang tidak berasal dari Al-Qur'an. Rinciannya dibahas penuh pada [[>9-1-umariyyatain]]; di sini cukup diingat bahwa ibu memakai 1/3 sisa, bukan 1/3 harta.
 
 ```dasar
-Bagian ibu ditetapkan surah An-Nisa' ayat 11: seperenam bila ada keturunan atau dua saudara, sepertiga bila tidak ada keduanya, dan sepertiga dari sisa pada 'umariyyatain. Madzhab Syafi'i dan jumhur menghitung dua saudara, bukan tiga.
+Bagian ibu ditetapkan surah An-Nisa' ayat 11: seperenam bila ada keturunan atau dua saudara, sepertiga bila tidak ada keduanya, dan sepertiga dari sisa pada 'umariyyatain. Mazhab Syafi'i dan jumhur menghitung dua saudara, bukan tiga.
 rujukan: R04-4
 ```
 
@@ -159,7 +159,7 @@ Bandingkan dengan keadaan seandainya ayah masih hidup. Sebab yang sama, yaitu ad
 Perbedaan lain muncul ketika kakek bertemu saudara kandung atau saudara sebapak. Ayah menggugurkan mereka tanpa perbedaan pendapat, sedangkan kakek tidak. Pertemuan itu justru mengubah bagian kakek: ia bisa berbagi sisa dengan mereka (*muqasamah*), atau bagiannya dibatasi 1/3. Aturannya dibahas pada [[>10-1-kakek-dan-saudara]].
 
 ```dasar
-An-Nawawi menyebutkan dalam Raudhah ath-Thalibin bahwa kakek sama dengan ayah dalam warisan, kecuali pada beberapa masalah. Untuk bagian pasti bersama sisa, yang paling sahih dan paling masyhur dalam madzhab Syafi'i adalah kakek mengikuti ayah.
+An-Nawawi menyebutkan dalam Raudhah ath-Thalibin bahwa kakek sama dengan ayah dalam warisan, kecuali pada beberapa masalah. Untuk bagian pasti bersama sisa, yang paling sahih dan paling masyhur dalam mazhab Syafi'i adalah kakek mengikuti ayah.
 rujukan: R04-6
 ```
 
@@ -193,17 +193,17 @@ Syaratnya sederhana: ibu tidak ada. Selama ibu masih hidup, seluruh nenek gugur,
 Ayah dan kakek tidak menggugurkan semua nenek. Ayah hanya menggugurkan nenek dari pihaknya, yaitu ibunya sendiri, sedangkan kakek hanya menggugurkan nenek yang terhubung kepada almarhum melalui dia ([[#4]]).
 
 ```dasar
-Hadits riwayat Abu Dawud dan at-Tirmidzi menyebutkan Rasulullah memberi nenek seperenam, dan para nenek berbagi angka itu. Ibnu al-Mundzir menukil kesepakatan ulama bahwa ibu menggugurkan semua nenek, dan bahwa ayah tidak menggugurkan nenek dari pihak ibu. Untuk nenek dari pihak ayah, madzhab Syafi'i bersama jumhur menyatakan ia gugur bila ayah ada. Sebagian riwayat Hanbali menyatakan ia tetap mewarisi bersama ayah, dan pendapat itu hanya dicatat sebagai perbandingan.
+Hadits riwayat Abu Dawud dan at-Tirmidzi menyebutkan Rasulullah memberi nenek seperenam, dan para nenek berbagi angka itu. Ibnu al-Mundzir menukil kesepakatan ulama bahwa ibu menggugurkan semua nenek, dan bahwa ayah tidak menggugurkan nenek dari pihak ibu. Untuk nenek dari pihak ayah, mazhab Syafi'i bersama jumhur menyatakan ia gugur bila ayah ada. Sebagian riwayat Hanbali menyatakan ia tetap mewarisi bersama ayah, dan pendapat itu hanya dicatat sebagai perbandingan.
 rujukan: R04-7, R04-8, R04-10
 ```
 
 ```lipat
 judul: Hajb di antara sesama nenek
-Pada madzhab Syafi'i, nenek dekat dari pihak ibu menggugurkan nenek jauh dari pihak ayah. Tidak sebaliknya: nenek dekat dari pihak ayah tidak menggugurkan nenek jauh dari pihak ibu. Bila keduanya sama-sama tidak gugur, mereka berbagi 1/6.
+Pada mazhab Syafi'i, nenek dekat dari pihak ibu menggugurkan nenek jauh dari pihak ayah. Tidak sebaliknya: nenek dekat dari pihak ayah tidak menggugurkan nenek jauh dari pihak ibu. Bila keduanya sama-sama tidak gugur, mereka berbagi 1/6.
 ```
 
 ```dasar
-Menurut pendapat yang lebih jelas dalam Raudhah ath-Thalibin, nenek dekat dari pihak ibu menggugurkan nenek jauh dari pihak ayah. Sebaliknya, nenek dekat dari pihak ayah tidak menggugurkan nenek jauh dari pihak ibu. Madzhab Maliki sepakat dengan Syafi'i, sementara Hanafi dan Hanbali menggugurkan secara mutlak.
+Menurut pendapat yang lebih jelas dalam Raudhah ath-Thalibin, nenek dekat dari pihak ibu menggugurkan nenek jauh dari pihak ayah. Sebaliknya, nenek dekat dari pihak ayah tidak menggugurkan nenek jauh dari pihak ibu. Mazhab Maliki sepakat dengan Syafi'i, sementara Hanafi dan Hanbali menggugurkan secara mutlak.
 rujukan: R04-9
 ```
 

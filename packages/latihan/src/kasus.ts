@@ -20,8 +20,10 @@ export type JenisKasus = typeof JENIS_KASUS[number];
 /** Jawaban pertanyaan pintu "hartanya sudah dibagi?" (spec kanvas 4); kosong = belum dijawab, tanpa bawaan. */
 export const PINTU = ['baru', 'lama', 'sudah', 'tidakTahu'] as const;
 export type Pintu = typeof PINTU[number];
-export const KELOMPOK = ['pasangan', 'anak', 'orangTua', 'kakekNenek', 'saudara', 'jauh', 'saudaraKakek', 'anakBersama', 'halLain'] as const;
+export const KELOMPOK = ['pasangan', 'anak', 'orangTua', 'kakekNenek', 'saudara', 'jauh', 'saudaraKakek', 'anakBersama', 'halLain', 'dzawilArham'] as const;
 export type Kelompok = typeof KELOMPOK[number];
+/** Kelompok yang ikut tercakup checklist ahli waris; dzawil arham tidak pernah ada di sana, jadi tidak boleh dianggap sudah dijawab. */
+export const KELOMPOK_CHECKLIST: readonly Kelompok[] = KELOMPOK.filter(kelompok => kelompok !== 'dzawilArham');
 /** Presisi bebas: tahun saja sampai tanggal lengkap. Khusus UI; tidak pernah dikirim ke engine. */
 export interface TanggalKira { tahun: number; bulan?: number; hari?: number; kiraKira: boolean }
 export type Peristiwa =
@@ -271,7 +273,7 @@ function migrasiKeV4(graf: GrafKeluarga, urutanWafat: IdOrang[]): Pick<Kasus, 'j
   return {
     jenisKasus: 'nyata',
     pintu: urutanWafat.length ? 'lama' : 'baru',
-    kelompokDijawab: Object.fromEntries([graf.idPewaris, ...urutanWafat].map(id => [id, [...KELOMPOK]])),
+    kelompokDijawab: Object.fromEntries([graf.idPewaris, ...urutanWafat].map(id => [id, [...KELOMPOK_CHECKLIST]])),
   };
 }
 

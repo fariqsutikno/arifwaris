@@ -104,8 +104,8 @@ Selain hubungan nasab, ada [[wala|wala']], yaitu hubungan waris karena memerdeka
 Menurut Syafi'i, tidak ada bagian pasti dalam wala'. Ayah atau kakek orang yang memerdekakan menerima sebagai ashabah murni; mereka gugur bila ada anak laki-laki orang yang memerdekakan. Ini berbeda dari mewarisi harta anaknya sendiri melalui nasab. Perempuan tidak menerima wala' hanya karena ia termasuk pemilik bagian pasti dari orang yang memerdekakan; perempuan yang memerdekakan sendiri dapat menerimanya.
 
 ```lipat
-judul: Bagaimana menurut madzhab Hanbali?
-Masyhur madzhab Hanbali memberi ayah atau kakek mu'tiq 1/6 bersama anak laki-laki mu'tiq. Itu adalah perbedaan madzhab, bukan aturan utama Syafi'i, sehingga tidak dipakai pada hitungan madzhab Syafi'i di aplikasi.
+judul: Bagaimana menurut mazhab Hanbali?
+Masyhur mazhab Hanbali memberi ayah atau kakek mu'tiq 1/6 bersama anak laki-laki mu'tiq. Itu adalah perbedaan mazhab, bukan aturan utama Syafi'i, sehingga tidak dipakai pada hitungan mazhab Syafi'i di aplikasi.
 ```
 
 ```ayat

@@ -30,6 +30,11 @@ describe('berkas lama', () => {
     expect(jalankan(baca(kasusLama()))).toMatchObject({ jenis: 'munasakhat', hasil: { jamiah: 4n, saham: { BADU: 1n, DEDI: 3n } } });
   });
 
+  test('v4: bagian yang sudah dijawab (termasuk dzawil arham) dan jawaban hamil tidak hilang', () => {
+    const jawaban = { kelompokDijawab: { PW: ['anak', 'dzawilArham', 'halLain'], ALI: ['pasangan'] }, hamilDijawab: ['DEDI'] };
+    expect(baca(kasusLama(jawaban))).toMatchObject(jawaban);
+  });
+
   test('penyebabDipindah hanya bila angkanya bisa berubah', () => {
     const kasus = baca(kasusLama({ urutanWafat: [] }));
     expect(kasus.penyebabWafat).toEqual({ PW: ['BADU'] });

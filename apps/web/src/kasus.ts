@@ -2,13 +2,13 @@
 // @waris/latihan (murni, dipakai juga server); berkas ini meneruskan namanya karena puluhan layar mengimpor dari sini.
 
 import { orangDalamKejadian } from '@waris/engine';
-import { bacaBerkasKasus, kasusBaru, keJson, KELOMPOK, type GalatKasus, type JenisKasus, type Kasus } from '@waris/latihan';
+import { bacaBerkasKasus, kasusBaru, keJson, KELOMPOK_CHECKLIST, type GalatKasus, type JenisKasus, type Kasus } from '@waris/latihan';
 import { batasJumlah } from './checklist';
 import { laporPenyimpananPenuh } from './penyimpanan';
 import { t } from './terjemah';
 
 export {
-  SATUAN_PEMBULATAN, KATEGORI_HARTA, JENIS_KASUS, PINTU, KELOMPOK, kasusBaru, keJson, keJsonDibagikan, rapikanKeadaan, aturPenyebabWafat, saringUrutanWafat,
+  SATUAN_PEMBULATAN, KATEGORI_HARTA, JENIS_KASUS, PINTU, KELOMPOK, KELOMPOK_CHECKLIST, kasusBaru, keJson, keJsonDibagikan, rapikanKeadaan, aturPenyebabWafat, saringUrutanWafat,
 } from '@waris/latihan';
 export type {
   Kasus, KategoriHarta, JenisKasus, Pintu, Kelompok, TanggalKira, Peristiwa, HalBelumPasti, GharqaKasus,
@@ -27,7 +27,7 @@ export function dariJson(teks: string): { berhasil: true; kasus: Kasus } | { ber
 
 /**
  * Berkas yang dibuka pengguna lewat "Buka berkas". Berkas yang sudah berisi ahli waris tetapi tanpa jawaban kelompok (dibuat di luar wizard)
- * dianggap sudah dijawab semuanya seperti migrasi berkas lama, supaya langkah 2-5 tidak terkunci dan jawaban tidak diulang (LAB-092).
+ * dianggap sudah dijawab seperti migrasi berkas lama (kecuali dzawil arham, yang belum tentu pernah ditanya), supaya langkah 2-5 tidak terkunci dan jawaban tidak diulang (LAB-092).
  * Hanya di jalur impor: kasus tersimpan yang setengah terisi tidak boleh dianggap selesai.
  */
 export function dariBerkas(teks: string): ReturnType<typeof dariJson> {
@@ -37,7 +37,7 @@ export function dariBerkas(teks: string): ReturnType<typeof dariJson> {
   const { graf, urutanWafat } = hasil.kasus;
   const adaAhliWaris = Object.values(graf.orang).some(orang => orang.id !== graf.idPewaris && !orang.penghubung);
   if (!adaAhliWaris) return hasil;
-  const kelompokDijawab = Object.fromEntries([graf.idPewaris, ...orangDalamKejadian(urutanWafat)].map(id => [id, [...KELOMPOK]]));
+  const kelompokDijawab = Object.fromEntries([graf.idPewaris, ...orangDalamKejadian(urutanWafat)].map(id => [id, [...KELOMPOK_CHECKLIST]]));
   return { berhasil: true, kasus: { ...hasil.kasus, kelompokDijawab } };
 }
 

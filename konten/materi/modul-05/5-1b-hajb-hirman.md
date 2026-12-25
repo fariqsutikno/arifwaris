@@ -55,7 +55,7 @@ Seperti anak laki-laki, ayah juga menggugurkan seluruh kerabat samping. Kakek me
 Saudara seibu gugur karena adanya anak atau cucu, **baik laki-laki maupun perempuan**, serta karena adanya ayah atau kakek. Hal ini berbeda dengan saudara kandung, yang tidak gugur hanya karena ada anak perempuan.
 
 ```dasar
-Gugurnya saudara kandung karena ayah, anak laki-laki, dan cucu laki-laki merupakan ijma', sebagaimana dinukil oleh Ibnu al-Mundzir dan an-Nawawi. Penghalang saudara seibu juga disepakati oleh empat madzhab.
+Gugurnya saudara kandung karena ayah, anak laki-laki, dan cucu laki-laki merupakan ijma', sebagaimana dinukil oleh Ibnu al-Mundzir dan an-Nawawi. Penghalang saudara seibu juga disepakati oleh empat mazhab.
 rujukan: R06-4, R06-5
 ```
 
@@ -105,8 +105,8 @@ keterangan: PAMAN_KANDUNG gugur karena saudara lebih dekat daripada paman ([[#1b
 > **Satu bentuk gugur yang lain** Ahli waris yang hanya mengambil sisa juga dapat gugur apabila bagian-bagian pasti telah menghabiskan seluruh harta. Dalam keadaan ini, ia gugur bukan karena ada ahli waris yang lebih dekat, melainkan karena tidak ada lagi sisa harta yang dapat diambil.
 
 ```lipat
-judul: Kakek dan saudara menurut madzhab Hanafi
-Dalam madzhab Hanafi, kakek ikut menggugurkan saudara kandung dan sebapak, sebagaimana tercatat dalam Tuhfat al-Muluk. Karena itu pada madzhab Hanafi kaidah keempat di atas berubah. Pada madzhab Syafi'i yang menjadi dasar aplikasi, kakek dan saudara berbagi menurut kaidah khusus pada [[>10-1-kakek-dan-saudara]]. Lima kaidah lain disepakati empat madzhab.
+judul: Kakek dan saudara menurut mazhab Hanafi
+Dalam mazhab Hanafi, kakek ikut menggugurkan saudara kandung dan sebapak, sebagaimana tercatat dalam Tuhfat al-Muluk. Karena itu pada mazhab Hanafi kaidah keempat di atas berubah. Pada mazhab Syafi'i yang menjadi dasar aplikasi, kakek dan saudara berbagi menurut kaidah khusus pada [[>10-1-kakek-dan-saudara]]. Lima kaidah lain disepakati empat mazhab.
 ```
 
 Daftar lengkap mengenai siapa menggugurkan siapa, termasuk kasus cucu perempuan dan saudari sebapak yang lebih rumit, akan dibahas pada [[>5-2-tabel-hajb]].

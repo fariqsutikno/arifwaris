@@ -7,13 +7,11 @@
 import type { ReactNode } from 'react';
 import { useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
-import { AvatarOrang } from './AvatarOrang';
-import { warnaOrang } from './warnaOrang';
-import { jenisDari } from '../checklist';
+import { PenandaKelamin, type JenisKelamin } from './PenandaKelamin';
 import { formatRupiah } from '../format';
 import { PILIHAN_PEMBULATAN } from '../konten/harta';
 import type { BentukPecahan, Penerima, RingkasanHasil, Terhalang } from './ringkasan';
-import { pecahanTeks, persenTeks } from './ringkasan';
+import { pecahanTeks, peranDari, persenTeks } from './ringkasan';
 import { Confetti } from '../ui/Confetti';
 import { UmpanBalikBenar } from './UmpanBalikBenar';
 import { useAtributOrang } from './sorot';
@@ -52,11 +50,8 @@ interface Props {
   kelompokTambahan?: ReactNode;
 }
 
-/** Peran di bawah nama ("Istri"), kecuali namanya memang sudah peran itu. */
-const peranDari = (orang: Pick<Penerima, 'nama' | 'kunci'>) => {
-  const label = orang.kunci && jenisDari(orang.kunci)?.label;
-  return label && !orang.nama.startsWith(label) ? label : undefined;
-};
+/** Lebar batang saja, bukan jalur hitung. */
+const persenLebar = (saham: bigint, penyebut: bigint) => `${Number(saham * 10000n / penyebut) / 100}%`;
 
 export function KartuPembagian(props: Props) {
   const { ringkasan, pengaturan, sembunyiNominal } = props;
@@ -115,8 +110,8 @@ export function KartuPembagian(props: Props) {
           {adaDaftarPenerima && <JudulKelompok judul={t('hasil.penerima')} jumlah={tampilPenerima ? ringkasan.penerima.length : ringkasan.daftarSisaKeluar.filter(sisa => !sisa.ditahan && tampil(sisa.id)).length} />}
           <ul className="daftar-bagian">
             {tampilPenerima && ringkasan.penerima.map(orang => (
-              <BarisOrang key={orang.id} orang={orang} warna={warnaOrang(ringkasan, orang.id)} berbeda={!!props.idBerbeda?.has(orang.id)} saatPilih={props.saatPilihOrang}
-                uang={uang(orang.nominal)} pecahan={orang.rincian ?? pecahanTeks(orang.saham, ringkasan.penyebut, pengaturan.bentuk)} />
+              <BarisOrang key={orang.id} orang={orang} jenis={ringkasan.jenisKelamin[orang.id]} porsi={persenLebar(orang.saham, ringkasan.penyebut)} berbeda={!!props.idBerbeda?.has(orang.id)} saatPilih={props.saatPilihOrang}
+                uang={uang(orang.nominal)} pecahan={orang.rincian ?? `${pecahanTeks(orang.saham, ringkasan.penyebut, pengaturan.bentuk)} · ${persenTeks(orang.saham, ringkasan.penyebut)}`} />
             ))}
             {ringkasan.daftarSisaKeluar.filter(sisa => !sisa.ditahan && tampil(sisa.id)).map(sisa => (
               <li key={sisa.id}>
@@ -134,12 +129,14 @@ export function KartuPembagian(props: Props) {
             <section aria-labelledby="judul-tidak-dapat">
               <JudulKelompok id="judul-tidak-dapat" judul={t('hitung.tidak_mendapat_bagian')} jumlah={ringkasan.terhalang.length} />
               <ul className="daftar-bagian">
-                {ringkasan.terhalang.map(orang => <BarisOrang key={orang.id} orang={orang} berbeda={!!props.idBerbeda?.has(orang.id)} redup saatPilih={props.saatPilihOrang} uang={uang(0n)} pecahan={orang.alasan} />)}
+                {ringkasan.terhalang.map(orang => <BarisOrang key={orang.id} orang={orang} jenis={ringkasan.jenisKelamin[orang.id]} berbeda={!!props.idBerbeda?.has(orang.id)} redup saatPilih={props.saatPilihOrang} uang={uang(0n)} pecahan={orang.alasan} />)}
               </ul>
             </section>
           )}
           <dl className="penjumlahan">
-            <BarisPenyaring label={labelDiterima} nilai={uang(totalDiterima)} aktif={saring?.kunci === KUNCI_DITERIMA} saatKetuk={() => ketuk(KUNCI_DITERIMA, labelDiterima)} />
+            {ringkasan.penerima.length > 0 && (
+              <BarisPenyaring label={labelDiterima} nilai={uang(totalDiterima)} aktif={saring?.kunci === KUNCI_DITERIMA} saatKetuk={() => ketuk(KUNCI_DITERIMA, labelDiterima)} />
+            )}
             {ringkasan.daftarSisaKeluar.map(sisa => (
               <BarisPenyaring key={sisa.id} label={sisa.judul} nilai={uang(sisa.nominal)} aktif={saring?.kunci === sisa.id} saatKetuk={() => ketuk(sisa.id, sisa.judul)} />
             ))}
@@ -168,8 +165,8 @@ export function JudulKelompok({ id, judul, jumlah, aksi }: { id?: string; judul:
   return <h3 className="judul-kelompok" id={id}><span>{judul}</span><span>{t('hasil.jumlah_orang', { jumlah: angka(String(jumlah)) })}{aksi}</span></h3>;
 }
 
-export function BarisOrang({ orang, warna, redup = false, berbeda = false, saatPilih, uang, pecahan }: {
-  orang: Pick<Penerima | Terhalang, 'id' | 'nama' | 'kunci'>; warna?: string; redup?: boolean; /** Bagiannya berbeda dari Syafi'i menurut madzhab terpilih. */ berbeda?: boolean; saatPilih: (id: string) => void; uang: string; pecahan: ReactNode;
+export function BarisOrang({ orang, jenis, porsi, redup = false, berbeda = false, saatPilih, uang, pecahan }: {
+  orang: Pick<Penerima | Terhalang, 'id' | 'nama' | 'kunci'>; jenis: JenisKelamin | undefined; /** Panjang batang (persen dari harta); tanpa ini tidak ada batang. */ porsi?: string; redup?: boolean; /** Bagiannya berbeda dari Syafi'i menurut mazhab terpilih. */ berbeda?: boolean; saatPilih: (id: string) => void; uang: string; pecahan: ReactNode;
 }) {
   const atribut = useAtributOrang();
   const { className, ...pemicu } = atribut(orang.id);
@@ -177,10 +174,11 @@ export function BarisOrang({ orang, warna, redup = false, berbeda = false, saatP
   return (
     <li>
       <button type="button" {...pemicu} className={['baris-bagian', redup && 'redup', className].filter(Boolean).join(' ')} onClick={() => saatPilih(orang.id)}>
-        <AvatarOrang nama={orang.nama} warna={warna} ukuran={40} />
+        <PenandaKelamin jenis={jenis} />
         <span className="nama-bagian">{orang.nama}{peran && <small>{peran}</small>}{berbeda && <small className="label-beda-madzhab">{t('hitung.berbeda_dari_syafii')}</small>}</span>
         <span className="jumlah-bagian"><span className="angka">{uang}</span><small>{pecahan}</small></span>
         <Ikon nama="kanan" ukuran={18} />
+        {porsi && <span className="batang-bagian" aria-hidden="true"><i style={{ width: porsi }} /></span>}
       </button>
     </li>
   );

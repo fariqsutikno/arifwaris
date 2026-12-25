@@ -89,7 +89,7 @@ it('dzawil arham tidak ditawarkan, tapi dijelaskan kenapa tidak ada', () => {
   render(<Uji />);
   bukaKerabatLain();
   expect(screen.queryByRole('button', { name: /Tambah .*ibunya ibu/ })).toBeNull();
-  expect(screen.getByText(/Kok kakek dari ibu/)).toBeTruthy();
+  expect(screen.getByText(/Mengapa kakek dari ibu/)).toBeTruthy();
 });
 
 it('cucu bisa dari anak laki-laki lain yang sudah wafat', () => {

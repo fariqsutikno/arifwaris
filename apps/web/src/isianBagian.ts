@@ -15,7 +15,7 @@ export { kunciBagian, orangDenganKunci, slotTetap };
 const BAGIAN_BERCABANG: Kelompok[] = ['anak', 'saudara', 'jauh', 'saudaraKakek'];
 const BAGIAN_TETAP: Kelompok[] = ['orangTua', 'kakekNenek'];
 /** Satu-satunya daftar bagian ber-Ya/Tidak; kartu dan pemeriksa kekurangan memakainya bersama [LAB-001]. */
-export const BAGIAN_YA_TIDAK: Kelompok[] = ['pasangan', 'anak', 'saudara', 'jauh', 'saudaraKakek'];
+export const BAGIAN_YA_TIDAK: Kelompok[] = ['pasangan', 'anak', 'saudara', 'jauh', 'saudaraKakek', 'dzawilArham'];
 
 export const adalahBagianTetap = (bagian: Bagian): boolean => BAGIAN_TETAP.some(jenis => jenis === bagian.jenis);
 
@@ -23,7 +23,8 @@ export function jawabAdaTidak(kasus: Kasus, bagian: Bagian, ada: boolean): Kasus
   const jenis = jenisKelompok(bagian);
   if (!jenis) return kasus;
   // "Ya" tanpa anggota belum jawaban: bagian terbuka lagi sampai baris pertama ditambah.
-  if (ada) return anggotaBagian(kasus, bagian).length ? kasus : tandaiDijawab(kasus, bagian.milik, jenis, false);
+  // Yang sudah berisi lewat jalan lain (cucu di bawah anak perempuan, bayi yang sudah lahir) terjawab oleh "Ya" itu sendiri.
+  if (ada) return tandaiDijawab(kasus, bagian.milik, jenis, anggotaBagian(kasus, bagian).length > 0);
   return tandaiDijawab(hapusAnggota(kasus, bagian), bagian.milik, jenis, true);
 }
 
@@ -45,6 +46,16 @@ export function tambahBaris(kasus: Kasus, bagian: Bagian, kunci: KunciAhliWaris,
   if (!id || !jenis) return denganOrang;
   // Baris pertama berarti jawabannya "Ya"; keadaannya belum dipilih, jadi baris menahan lanjut.
   return tandaiDijawab(tandaiBelumDiisi(denganOrang, id, true), bagian.milik, jenis, true);
+}
+
+/** Orang yang baru dibuat lewat nama hubungan (termasuk penghubung yang dihidupkan) di bagian dzawil arham. */
+export function tambahDzawilArham(kasus: Kasus, graf: GrafKeluarga): Kasus {
+  const id = Object.keys(graf.orang).find(lain => !graf.orang[lain]!.penghubung && (!kasus.graf.orang[lain] || kasus.graf.orang[lain]!.penghubung));
+  if (!id) return kasus;
+  const denganOrang = tandaiBelumDiisi({ ...kasus, graf }, id, true);
+  const bagian = buatBagian('dzawilArham', graf.idPewaris);
+  // Hubungan yang ternyata ashabah tampil di bagiannya sendiri dan tidak menjawab pertanyaan ini.
+  return anggotaBagian(denganOrang, bagian).includes(id) ? tandaiDijawab(denganOrang, bagian.milik, 'dzawilArham', true) : denganOrang;
 }
 
 /** Anak baru `idOrangTua` dengan nama (boleh kosong); keadaannya masih ditanya seperti baris baru lain. */
@@ -158,9 +169,12 @@ function hapusAnggota(kasus: Kasus, bagian: Bagian): Kasus {
   const jenis = jenisKelompok(bagian);
   if (!jenis) return kasus;
   const { graf } = kasus;
-  const awal = jenis === 'anak'
+  // Tidak ikut membuang cabang: di antara dzawil arham ada leluhur (kakek dari ibu) yang keturunannya bukan milik bagian ini.
+  if (jenis === 'dzawilArham') return hapusBiasa(kasus, anggotaBagian(kasus, bagian));
+  const semua = jenis === 'anak'
     ? Object.values(graf.orang).filter(orang => orang.idAyah === bagian.milik || orang.idIbu === bagian.milik).map(orang => orang.id)
     : kunciBagian(kasus, bagian).flatMap(kunci => daftarInduk(graf, bagian.milik, kunci));
+  const awal = semua.filter(id => graf.orang[id]!.statusHidup !== 'dalamKandungan');   // janin dihapus lewat pertanyaan hamil
   if (awal.length === 0) return kasus;
   return BAGIAN_BERCABANG.includes(jenis) ? buangOrang(kasus, cabangDari(graf, awal, bagian.milik)) : hapusBiasa(kasus, awal);
 }

@@ -81,8 +81,8 @@ rujukan: R08-4
 ```
 
 ```lipat
-judul: Bagaimana dengan madzhab lain?
-Rincian mu'addah ini sejalan dengan Hanbali dan Maliki; keduanya memakai rincian yang sama dengan posisi Syafi'i. Madzhab Hanafi tidak memakainya, sebab kakek menghijab saudara. Pelajaran ini memakai posisi Syafi'i.
+judul: Bagaimana dengan mazhab lain?
+Rincian mu'addah ini sejalan dengan Hanbali dan Maliki; keduanya memakai rincian yang sama dengan posisi Syafi'i. Mazhab Hanafi tidak memakainya, sebab kakek menghijab saudara. Pelajaran ini memakai posisi Syafi'i.
 ```
 
 ## Pengecualian satu saudari kandung

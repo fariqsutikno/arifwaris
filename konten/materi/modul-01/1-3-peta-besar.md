@@ -67,12 +67,12 @@ Pelajaran sebelumnya menjelaskan cara memperoleh harta bersih. Tahap itu menjadi
 
 ### Harta bersih: berapa yang siap dibagi?
 
-Harta dan hak yang ditinggalkan orang yang wafat disebut [[tirkah]]. Jumlahnya belum tentu sama dengan warisan yang akan dibagi. Menurut madzhab Syafi'i, kita menyelesaikan hak yang melekat pada barang tertentu, biaya pengurusan jenazah yang wajar, hutang, lalu wasiat yang sah. Sisanya menjadi harta bersih untuk ahli waris.
+Harta dan hak yang ditinggalkan orang yang wafat disebut [[tirkah]]. Jumlahnya belum tentu sama dengan warisan yang akan dibagi. Menurut mazhab Syafi'i, kita menyelesaikan hak yang melekat pada barang tertentu, biaya pengurusan jenazah yang wajar, hutang, lalu wasiat yang sah. Sisanya menjadi harta bersih untuk ahli waris.
 
 Dalam kasus Pak Rahmat, seluruh hak tersebut sudah diselesaikan dan tersisa Rp120.000.000. Angka inilah yang kita bawa sampai tahap terakhir. Jika yang diketahui baru harta awal, kita belum dapat memakai angka itu sebagai harta yang siap dibagi. Urutan lengkapnya sudah dibahas dalam [[>1-2-harta-dibereskan-dulu]].
 
 ```dasar
-Urutan hak atas tirkah menurut madzhab Syafi'i mendahulukan hak atas barang tertentu, pengurusan jenazah, hutang, dan wasiat sebelum warisan.
+Urutan hak atas tirkah menurut mazhab Syafi'i mendahulukan hak atas barang tertentu, pengurusan jenazah, hutang, dan wasiat sebelum warisan.
 rujukan: R01-1
 ```
 

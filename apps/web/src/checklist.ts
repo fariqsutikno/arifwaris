@@ -2,11 +2,12 @@
 // Pembangunan graf (tambah/kurangi/hapus, kerabat per jenis) ada di @waris/latihan (murni, dipakai juga server);
 // berkas ini meneruskannya karena puluhan layar mengimpor dari sini, lalu menambah label dan sebutan tampil.
 
-import type { GrafKeluarga, IdOrang, KunciAhliWaris } from '@waris/engine';
+import { type GrafKeluarga, type IdOrang, type KunciAhliWaris } from '@waris/engine';
 import {
-  DAFTAR_JENIS_CHECKLIST, hitungIsian, kelompokkanPerKunci,
+  DAFTAR_JENIS_CHECKLIST, hitungIsian, kelompokkanPerKunci, daftarPeranDari,
   type JenisChecklist, type KelompokJenis,
 } from '@waris/latihan';
+import { namaBersebutan } from '@waris/explain';
 import { LABEL_SEHARI } from './konten/ahliWaris';
 import { t } from './terjemah';
 
@@ -46,6 +47,8 @@ export const batasJumlah = (kunci: KunciAhliWaris): number | undefined =>
 
 /** Hubungan ke `idMayit` tanpa nomor ("Anak laki-laki", "Kakek dari ibu"); undefined bila tidak bisa diturunkan dari graf. */
 export function peranDariMayit(graf: GrafKeluarga, idMayit: IdOrang, idOrang: IdOrang, kunci?: KunciAhliWaris, singkat = false): string | undefined {
+  // Kelaminnya belum diketahui, jadi peran yang dipinjamkan ke engine tidak boleh terbaca.
+  if (graf.orang[idOrang]?.statusHidup === 'dalamKandungan') return t('hitung.nama.janin');
   const kunciOrang = kunci ?? (Object.entries(hitungIsian(graf, idMayit)).find(([, ids]) => ids!.includes(idOrang))?.[0] as KunciAhliWaris | undefined);
   // Leluhur disebut menurut jalurnya, hidup atau wafat: ayahnya kakek berperan KAKEK di engine, tetapi bukan "Kakek dari ayah".
   const jalur = jalurKeLeluhur(graf, idMayit, idOrang);
@@ -56,7 +59,45 @@ export function peranDariMayit(graf: GrafKeluarga, idMayit: IdOrang, idOrang: Id
   if (tiri) return tiri;
   // Yang sudah wafat tidak masuk hitungIsian, tetapi hubungannya tetap bisa disebut ("Anak laki-laki", bukan "Kerabat").
   const kunciWafat = Object.entries(kelompokkanPerKunci(graf, idMayit, () => true)).find(([, ids]) => ids!.includes(idOrang))?.[0] as KunciAhliWaris | undefined;
-  return kunciWafat && labelPeran(kunciWafat, singkat);
+  if (kunciWafat) return labelPeran(kunciWafat, singkat);
+  return daftarDzawilArham(graf, idMayit).includes(idOrang) ? sebutDzawilArham(graf, idMayit, idOrang) : undefined;
+}
+
+/** [R14-4] Kerabat `idMayit` yang bukan ashabul furudh dan bukan ashabah, menurut engine; penghubung tidak ikut. */
+export const daftarDzawilArham = (graf: GrafKeluarga, idMayit: IdOrang): IdOrang[] =>
+  Object.values(daftarPeranDari(graf, idMayit))
+    .filter(peran => peran.kunci === 'DZAWIL_ARHAM' && !graf.orang[peran.idOrang]!.penghubung)
+    .map(peran => peran.idOrang);
+
+/** Dzawil arham yang hanya bisa disebut lewat orang tuanya sendiri (cucu dari anak perempuan), bukan saudara orang tua almarhum. */
+export const disebutLewatOrangTua = (graf: GrafKeluarga, idMayit: IdOrang, idOrang: IdOrang): boolean =>
+  daftarDzawilArham(graf, idMayit).includes(idOrang) && !jalurKeLeluhur(graf, idMayit, idOrang) && !sebutSaudaraOrangTua(graf, idMayit, idOrang);
+
+/** Saudara orang tua menurut pilihan dialog ("Bibi dari ayah"); selain itu lewat perantaranya ("Anak perempuan dari anak perempuan"). */
+function sebutDzawilArham(graf: GrafKeluarga, idMayit: IdOrang, idOrang: IdOrang): string | undefined {
+  const saudaraOrangTua = sebutSaudaraOrangTua(graf, idMayit, idOrang);
+  if (saudaraOrangTua) return saudaraOrangTua;
+  const { idAyah, idIbu, jenisKelamin } = graf.orang[idOrang]!;
+  for (const idOrangTua of [idAyah, idIbu]) {
+    const asal = idOrangTua && peranDariMayit(graf, idMayit, idOrangTua);
+    if (asal) return t('hitung.sebutan_leluhur', { peran: jenisKelamin === 'L' ? t('hitung.anak_laki_laki') : t('hitung.anak_perempuan'), asal: asal.toLowerCase() });
+  }
+  return undefined;
+}
+
+function sebutSaudaraOrangTua(graf: GrafKeluarga, idMayit: IdOrang, idOrang: IdOrang): string | undefined {
+  const orang = graf.orang[idOrang]!;
+  const laki = orang.jenisKelamin === 'L';
+  const mayit = graf.orang[idMayit]!;
+  for (const [idOrangTua, dariAyah] of [[mayit.idAyah, true], [mayit.idIbu, false]] as const) {
+    const orangTua = idOrangTua ? graf.orang[idOrangTua] : undefined;
+    const bersaudara = !!orangTua && ((!!orang.idAyah && orang.idAyah === orangTua.idAyah) || (!!orang.idIbu && orang.idIbu === orangTua.idIbu));
+    // Sama dengan pilihan di dialog tambah, supaya yang diketuk = yang tertulis. Laki-laki sisi ayah di sini pasti seibu:
+    // yang kandung atau sebapak adalah ashabah, bukan dzawil arham.
+    if (bersaudara) return dariAyah ? (laki ? t('hitung.pohon.hub_paman_seibu_ayah') : t('hitung.pohon.hub_bibi_dari_ayah'))
+      : (laki ? t('hitung.pohon.hub_paman_dari_ibu') : t('hitung.pohon.hub_bibi_dari_ibu'));
+  }
+  return undefined;
 }
 
 const labelPeran = (kunci: KunciAhliWaris, singkat: boolean): string | undefined =>
@@ -112,6 +153,7 @@ function jalurKeLeluhur(graf: GrafKeluarga, idDari: IdOrang, idLeluhur: IdOrang,
   return null;
 }
 const BATAS_TINGKAT_LELUHUR = 8;
+const TINGKAT_LELUHUR_RINGKAS = 4;
 
 /** Jalur [orang tua, ..., leluhur]: "Ayah", "Kakek dari ayah", lebih jauh "Ayah dari kakek dari ayah". */
 function sebutLeluhur(graf: GrafKeluarga, jalur: IdOrang[]): string {
@@ -120,6 +162,11 @@ function sebutLeluhur(graf: GrafKeluarga, jalur: IdOrang[]): string {
   if (jalur.length === 2) {
     const dariAyah = graf.orang[jalur[0]!]?.jenisKelamin === 'L';
     return t('hitung.sebutan_leluhur', { peran: laki ? t('hitung.sebutan_kakek') : t('hitung.sebutan_nenek'), asal: (dariAyah ? t('hitung.ayah') : t('hitung.ibu')).toLowerCase() });
+  }
+  // Rantai "ayah dari ayah dari ..." terlalu panjang terbaca; sejak tingkat ke-4 cukup sebut tingkat dan garis asalnya (saran reviewer W-10).
+  if (jalur.length >= TINGKAT_LELUHUR_RINGKAS) {
+    const garis = graf.orang[jalur[0]!]?.jenisKelamin === 'L' ? t('hitung.ayah') : t('hitung.ibu');
+    return t('hitung.sebutan_leluhur_jauh', { peran: laki ? t('hitung.sebutan_kakek') : t('hitung.sebutan_nenek'), tingkat: jalur.length, asal: garis.toLowerCase() });
   }
   return t('hitung.sebutan_leluhur', { peran: laki ? t('hitung.ayah') : t('hitung.ibu'), asal: sebutLeluhur(graf, jalur.slice(0, -1)).toLowerCase() });
 }
@@ -143,12 +190,16 @@ function labelDasar(graf: GrafKeluarga, idMayit: IdOrang, idOrang: IdOrang, kunc
   // Cicit (tiga tingkat di bawah mayit) memegang peran cucu di engine; sebutannya tetap "Cicit" supaya tidak terbaca cucu kedua (LAB-054).
   const adalahCicit = (id: IdOrang) => (kunciOrang === 'CUCU_LK' || kunciOrang === 'CUCU_PR') && jalurKeLeluhur(graf, id, idMayit)?.length === TINGKAT_CICIT;
   const cicit = adalahCicit(idOrang);
-  const label = cicit ? (kunciOrang === 'CUCU_LK' ? t('hitung.cicit_laki_laki') : t('hitung.cicit_perempuan'))
+  const label = cicit && graf.orang[idOrang]!.statusHidup !== 'dalamKandungan' ? (kunciOrang === 'CUCU_LK' ? t('hitung.cicit_laki_laki') : t('hitung.cicit_perempuan'))
     : hubunganKeMayit(graf, idMayit, idOrang, kunciOrang, singkat) ?? t('hitung.kerabat');
+  const adalahJanin = (id: IdOrang) => graf.orang[id]!.statusHidup === 'dalamKandungan';
   // Hanya yang bersebutan sama yang dinomori (kakek dan ayahnya kakek satu peran, tetapi sebutannya beda). Yang sudah wafat ikut dihitung: nomor tidak boleh bergeser saat keadaan orang lain diubah, dan dua orang tidak boleh bersebutan sama.
   const semua = kelompokkanPerKunci(graf, idMayit, () => true);
   const kunciNomor = kunciOrang ?? (Object.entries(semua).find(([, ids]) => ids!.includes(idOrang))?.[0] as KunciAhliWaris | undefined);
-  const sePeran = (kunciNomor ? semua[kunciNomor] ?? [] : []).filter(id => adalahCicit(id) === cicit && (cicit || (hubunganKeMayit(graf, idMayit, id, undefined, singkat) ?? t('hitung.kerabat')) === label) && !graf.orang[id]!.penghubung && graf.orang[id]!.statusHidup !== 'dalamKandungan');
+  // Dzawil arham tidak punya kunci peran, jadi yang senama dinomori di antara sesamanya; janin dinomori di antara janin.
+  const sePeran = adalahJanin(idOrang) ? Object.keys(graf.orang).filter(adalahJanin)
+    : kunciNomor ? (semua[kunciNomor] ?? []).filter(id => adalahCicit(id) === cicit && (cicit || (hubunganKeMayit(graf, idMayit, id, undefined, singkat) ?? t('hitung.kerabat')) === label) && !graf.orang[id]!.penghubung && !adalahJanin(id))
+    : daftarDzawilArham(graf, idMayit).filter(lain => peranDariMayit(graf, idMayit, lain) === label);
   const urutan = sePeran.indexOf(idOrang);
   return { label, bernomor: sePeran.length > 1 && urutan >= 0 ? t('hitung.isian.sebutan_ke', { sebutan: label, nomor: urutan + 1 }) : label };
 }
@@ -157,7 +208,7 @@ function labelDasar(graf: GrafKeluarga, idMayit: IdOrang, idOrang: IdOrang, kunc
 export function labelOrangChecklist(graf: GrafKeluarga, idMayit: IdOrang, idOrang: IdOrang, kunci?: KunciAhliWaris, singkat = false): string {
   const orang = graf.orang[idOrang]!;
   const { label, bernomor } = labelDasar(graf, idMayit, idOrang, kunci, singkat);
-  if (orang.nama) return `${orang.nama} (${label}${orang.penghubung ? t('hitung.sudah_wafat_2') : ''})`;
+  if (orang.nama) return namaBersebutan(orang.nama, `${label}${orang.penghubung ? t('hitung.sudah_wafat_2') : ''}`);
   if (orang.penghubung) return t('hitung.label_sudah_wafat', { label });
   return bernomor;
 }
@@ -169,7 +220,7 @@ export function buatSebutSimpul(graf: GrafKeluarga): (id: IdOrang) => string {
     const orang = graf.orang[id]!;
     if (orang.penghubung) {
       const label = hubunganKeMayit(graf, graf.idPewaris, id, undefined, true) ?? t('hitung.kerabat');
-      return orang.nama ? `${orang.nama} (${label})` : label;
+      return orang.nama ? namaBersebutan(orang.nama, label) : label;
     }
     return adaPeran.has(id) || !orang.nama ? labelOrangChecklist(graf, graf.idPewaris, id, undefined, true) : orang.nama;
   };

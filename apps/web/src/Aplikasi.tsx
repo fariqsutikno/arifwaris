@@ -14,6 +14,7 @@ import { keJson, keJsonDibagikan, KUNCI_PENYIMPANAN, muatLokal, simpanLokal, typ
 import { TOTAL_LANGKAH, keadaanAwal, pengurangKeadaan, type Aksi, type KeadaanAplikasi } from './keadaan';
 import { TUR } from './konten/tur';
 import { bacaTujuan, catatAktivitas, simpanTujuan, sudahLihatTur, bacaBahasa, type Tujuan } from './preferensi';
+import { modeUji } from './modeUji';
 import { bacaProgresLatihan, catatLatihan } from './progres';
 import { judulSoalTampil } from './layar/belajar/judulSoal';
 import { t } from './terjemah';
@@ -23,7 +24,7 @@ import { muatSaklarAmin, useAminDinyalakan } from './amin/saklar';
 import { Beranda } from './layar/Beranda';
 import {
   AwalHitung, Belajar, ContohJadi, Faq, Glosarium, HalamanPengaturan, HalamanProfil, HalamanProfilPublik, HalamanRiwayat, Hasil, KasusDibagikan, Latihan,
-  Materi, PercakapanAmin, Peringkat, PilihanMenunggu, PintuLab, Privasi, Rujukan, Syarat, TanyaJawab, Wizard, muatSemuaLayar,
+  Materi, PercakapanAmin, Peringkat, PilihanMenunggu, PintuLab, Privasi, Rujukan, Syarat, TanyaJawab, Tentang, Wizard, muatSemuaLayar,
 } from './layar/malas';
 import { Kepala } from './layar/Kepala';
 import { daftarSoalHitung } from './konten/sumber';
@@ -326,7 +327,7 @@ export function Aplikasi() {
   };
   // Otomatis sekali di kunjungan pertama tiap layar yang punya tur.
   useEffect(() => {
-    if (daftarTur.length > 0 && !sudahLihatTur(layar)) setTurBerjalan(true);
+    if (daftarTur.length > 0 && !modeUji() && !sudahLihatTur(layar)) setTurBerjalan(true);
   }, [layar, diKalkulator]);
   return (
     <>
@@ -344,7 +345,7 @@ export function Aplikasi() {
       )}
       <PembaruanKonten />
       <SumberNotifikasi sesi={sesi} repo={repoAkun} />
-      {!['beranda', 'kalkulator', 'belajar', 'materi', 'contoh', 'riwayat', 'latihan', 'rujukan', 'dibagikan', 'privasi', 'syarat', 'peringkat', 'profil', 'pengaturan', 'profil-publik', 'faq', 'glosarium', 'amin'].includes(rute.halaman) && !(rute.halaman === 'tanya-jawab' && !rute.slug) && <KepalaHalaman rute={rute} />}
+      {!['beranda', 'kalkulator', 'belajar', 'materi', 'contoh', 'riwayat', 'latihan', 'rujukan', 'dibagikan', 'tentang', 'privasi', 'syarat', 'peringkat', 'profil', 'pengaturan', 'profil-publik', 'faq', 'glosarium', 'amin'].includes(rute.halaman) && !(rute.halaman === 'tanya-jawab' && !rute.slug) && <KepalaHalaman rute={rute} />}
       {rute.halaman === 'beranda' ? <Beranda kasusTerakhir={kasusTerakhir} saatKeHitung={keAwalHitung} saatCoba={cobaDiKalkulator} saatKerjakanSoal={soal => kerjakanSoal(soal)} sesi={sesi}
           saatMasuk={masukGoogle} />
         : rute.halaman === 'belajar' ? <Belajar />
@@ -356,6 +357,7 @@ export function Aplikasi() {
         : rute.halaman === 'profil-publik' ? <HalamanProfilPublik nama={rute.nama} repo={repoAkun} />
         : rute.halaman === 'peringkat' ? <Peringkat sesi={sesi} repo={repoAkun} />
         : rute.halaman === 'amin' ? <PercakapanAmin sesi={sesi} repoAkun={repoAkun} saatMasuk={masukGoogle} />
+        : rute.halaman === 'tentang' ? <Tentang />
         : rute.halaman === 'privasi' ? <Privasi />
         : rute.halaman === 'syarat' ? <Syarat />
         : rute.halaman === 'dibagikan' ? <KasusDibagikan slug={rute.slug} repo={repoAkun} menunggu={!akunSiap} saatMasuk={masukGoogle} saatSalin={mulaiDari} />

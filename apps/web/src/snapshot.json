@@ -371,7 +371,7 @@
       "isi": [
        {
         "jenis": "teks",
-        "teks": "Tidak lewat jalur waris. Sebab mewarisi menurut madzhab Syafi'i hanya empat: nikah, kekerabatan (nasab), wala', dan jihat al-Islam "
+        "teks": "Tidak lewat jalur waris. Sebab mewarisi menurut mazhab Syafi'i hanya empat: nikah, kekerabatan (nasab), wala', dan jihat al-Islam "
        },
        {
         "jenis": "rujukan",
@@ -755,7 +755,7 @@
        },
        {
         "jenis": "teks",
-        "teks": ". Radd dipakai karena baitul mal yang dikelola sesuai syariat tidak berjalan; ini pendapat yang dipilih para muhaqqiq madzhab Syafi'i untuk keadaan tersebut "
+        "teks": ". Radd dipakai karena baitul mal yang dikelola sesuai syariat tidak berjalan; ini pendapat yang dipilih para muhaqqiq mazhab Syafi'i untuk keadaan tersebut "
        },
        {
         "jenis": "rujukan",
@@ -862,7 +862,7 @@
        },
        {
         "jenis": "teks",
-        "teks": " punya aturan khusus: sebagian harta ditahan sampai statusnya jelas. Rincian menurut madzhab Syafi'i masih dilengkapi, jadi kalkulator belum menghitungnya "
+        "teks": " punya aturan khusus: sebagian harta ditahan sampai statusnya jelas. Rincian menurut mazhab Syafi'i masih dilengkapi, jadi kalkulator belum menghitungnya "
        },
        {
         "jenis": "rujukan",
@@ -931,14 +931,14 @@
    "isi": {
     "id": "madzhab-apa-yang-dipakai",
     "kelompok": "Pakai aplikasi",
-    "pertanyaan": "Madzhab apa yang dipakai?",
+    "pertanyaan": "Mazhab apa yang dipakai?",
     "jawaban": [
      {
       "jenis": "paragraf",
       "isi": [
        {
         "jenis": "teks",
-        "teks": "Hasil bawaan memakai madzhab Syafi'i; Hanbali, Hanafi, dan Maliki bisa dipilih di layar Hasil dan dibandingkan di Banding madzhab. KHI tampil sebagai informasi pembanding (hukum positif), bukan hasil hitung."
+        "teks": "Hasil bawaan memakai mazhab Syafi'i; Hanbali, Hanafi, dan Maliki bisa dipilih di layar Hasil dan dibandingkan di Banding mazhab. KHI tampil sebagai informasi pembanding (hukum positif), bukan hasil hitung."
        }
       ]
      }
@@ -1443,7 +1443,7 @@
       "isi": [
        {
         "jenis": "teks",
-        "teks": "Tirkah tidak langsung dibagi. Menurut madzhab Syafi'i urutannya begini "
+        "teks": "Tirkah tidak langsung dibagi. Menurut mazhab Syafi'i urutannya begini "
        },
        {
         "jenis": "rujukan",
@@ -1829,7 +1829,7 @@
       "isi": [
        {
         "jenis": "teks",
-        "teks": "Menurut madzhab Syafi'i sebabnya ada empat "
+        "teks": "Menurut mazhab Syafi'i sebabnya ada empat "
        },
        {
         "jenis": "rujukan",
@@ -2027,7 +2027,7 @@
        },
        {
         "jenis": "teks",
-        "teks": ". Menurut madzhab Syafi'i ada lima "
+        "teks": ". Menurut mazhab Syafi'i ada lima "
        },
        {
         "jenis": "rujukan",
@@ -2094,7 +2094,7 @@
         },
         {
          "jenis": "teks",
-         "teks": ". Menurut madzhab Syafi'i ini berlaku untuk "
+         "teks": ". Menurut mazhab Syafi'i ini berlaku untuk "
         },
         {
          "jenis": "tebal",
@@ -4495,7 +4495,7 @@
       "isi": [
        {
         "jenis": "teks",
-        "teks": "Urutan arah menurut madzhab Syafi'i"
+        "teks": "Urutan arah menurut mazhab Syafi'i"
        }
       ]
      },
@@ -6171,7 +6171,7 @@
     "pertanyaan": [
      {
       "jenis": "teks",
-      "teks": "Mana yang didahulukan dari tirkah menurut madzhab Syafi'i?"
+      "teks": "Mana yang didahulukan dari tirkah menurut mazhab Syafi'i?"
      }
     ],
     "pilihan": [
@@ -6204,7 +6204,7 @@
     "pembahasan": [
      {
       "jenis": "teks",
-      "teks": "Menurut madzhab Syafi'i, hak yang melekat pada barang tirkah (seperti barang gadai atau harta yang wajib dizakati) didahulukan bahkan atas biaya jenazah. Urutannya: hak atas barang → biaya jenazah → hutang → wasiat → warisan "
+      "teks": "Menurut mazhab Syafi'i, hak yang melekat pada barang tirkah (seperti barang gadai atau harta yang wajib dizakati) didahulukan bahkan atas biaya jenazah. Urutannya: hak atas barang → biaya jenazah → hutang → wasiat → warisan "
      },
      {
       "jenis": "rujukan",
@@ -6295,7 +6295,7 @@
     "pertanyaan": [
      {
       "jenis": "teks",
-      "teks": "Contoh fiktif: Pak Darman wafat dalam kecelakaan yang tidak sengaja disebabkan oleh keponakannya, yang juga ahli warisnya. Menurut madzhab Syafi'i, apakah keponakan itu mewarisi Pak Darman?"
+      "teks": "Contoh fiktif: Pak Darman wafat dalam kecelakaan yang tidak sengaja disebabkan oleh keponakannya, yang juga ahli warisnya. Menurut mazhab Syafi'i, apakah keponakan itu mewarisi Pak Darman?"
      }
     ],
     "pilihan": [
@@ -6328,7 +6328,7 @@
     "pembahasan": [
      {
       "jenis": "teks",
-      "teks": "Tidak mewarisi. Menurut madzhab Syafi'i semua bentuk pembunuhan menghalangi waris, termasuk yang tidak sengaja dan yang terjadi lewat sebab (Raudhah 6/31). Dalilnya hadits «القاتل لا يرث», yang sanadnya dha'if tetapi dikuatkan riwayat lain, termasuk ucapan 'Umar: «لا يرث القاتل خطأ ولا عمدا» "
+      "teks": "Tidak mewarisi. Menurut mazhab Syafi'i semua bentuk pembunuhan menghalangi waris, termasuk yang tidak sengaja dan yang terjadi lewat sebab (Raudhah 6/31). Dalilnya hadits «القاتل لا يرث», yang sanadnya dha'if tetapi dikuatkan riwayat lain, termasuk ucapan 'Umar: «لا يرث القاتل خطأ ولا عمدا» "
      },
      {
       "jenis": "rujukan",
@@ -7663,7 +7663,7 @@
    "urutan": 35,
    "revisiId": "ef9f780f-4f4f-4295-8f69-2322a7820d54",
    "isi": {
-    "id": "Kok kakek dari ibu, cucu dari anak perempuan, atau bibi tidak ada?",
+    "id": "Mengapa kakek dari ibu, cucu dari anak perempuan, atau bibi tidak ada?",
     "ar": "لماذا لا يوجد أبو الأم وأولاد البنت والعمة؟"
    },
    "refs": [],
@@ -8272,7 +8272,7 @@
    "urutan": 80,
    "revisiId": "53475ebe-5b2b-45af-a9a8-7f1a06a25d47",
    "isi": {
-    "id": "Habis ini ngapain?",
+    "id": "Langkah selanjutnya",
     "ar": "ماذا بعد؟"
    },
    "refs": [],
@@ -8298,7 +8298,7 @@
    "urutan": 82,
    "revisiId": "ee88ed47-edb4-42b5-8471-3c729ad0e7dc",
    "isi": {
-    "id": "Ruang buat nyoba simulasi hitung waris. Masukin kasusnya, ikutin langkahnya, tiap angka dijelasin lengkap sama alasannya.",
+    "id": "Ruang untuk mencoba simulasi hitung waris. Masukkan kasusnya, ikuti langkahnya, dan tiap angka dijelaskan lengkap dengan alasannya.",
     "ar": "مساحة لتجربة حساب المواريث: أدخل المسألة، واتبع الخطوات، وكل رقم مشروح بعلته."
    },
    "refs": [],
@@ -8480,7 +8480,7 @@
    "urutan": 96,
    "revisiId": "2117dff6-f061-47a8-a17b-2386cc1b0da5",
    "isi": {
-    "id": "Masukkan semua keluarga yang masih hidup waktu almarhum meninggal. Nanti dihitung siapa yang dapat.",
+    "id": "Masukkan semua keluarga yang masih hidup waktu almarhum wafat. Nanti dihitung siapa yang dapat.",
     "ar": "أدخل كل الأقارب الأحياء عند موت الميت، ثم يحسب من يرث."
    },
    "refs": [],
@@ -8519,7 +8519,7 @@
    "urutan": 99,
    "revisiId": "16a007cd-d406-4339-901d-a9b2c4205811",
    "isi": {
-    "id": "Opsional. Kebanyakan kasus nggak butuh ini.",
+    "id": "Opsional. Kebanyakan kasus tidak membutuhkannya.",
     "ar": "اختياري. أكثر المسائل لا تحتاجه."
    },
    "refs": [],
@@ -8545,7 +8545,7 @@
    "urutan": 100,
    "revisiId": "6e3b0cca-00b2-4689-afb0-0b7122e92a96",
    "isi": {
-    "id": "Pastikan biaya jenazah dan hutang sudah beres.",
+    "id": "Pastikan biaya jenazah dan utang sudah diselesaikan.",
     "ar": "تأكدوا من سداد مؤن التجهيز والديون."
    },
    "refs": [],
@@ -9127,7 +9127,7 @@
   {
    "kunci": "belajar.semua_pelajaran_sudah_selesai_mantap",
    "halaman": "belajar",
-   "id": "Semua pelajaran sudah selesai. Mantap!",
+   "id": "Semua pelajaran sudah selesai. Selamat!",
    "ar": "أتممت جميع الدروس. أحسنت!",
    "versiTerbit": 268
   },
@@ -9232,7 +9232,7 @@
   {
    "kunci": "beranda.hitung_pembagian_warisan_menurut_madzhab_syafi",
    "halaman": "beranda",
-   "id": "Hitung pembagian warisan menurut madzhab Syafi'i, lengkap dengan alasan tiap angkanya. Bisa dibandingkan dengan madzhab Hanbali, Hanafi, dan Maliki. Pelajari ilmunya pelan-pelan.",
+   "id": "Hitung pembagian warisan menurut mazhab Syafi'i, lengkap dengan alasan tiap angkanya. Bisa dibandingkan dengan mazhab Hanbali, Hanafi, dan Maliki. Pelajari ilmunya pelan-pelan.",
    "ar": "احسب قسمة التركة على مذهب الشافعي مع تعليل كل رقم، وتعلم العلم خطوة خطوة.",
    "versiTerbit": 283
   },
@@ -9512,7 +9512,7 @@
   {
    "kunci": "hitung.ada_angka_yang_nggak_bulat_dibulatkan",
    "halaman": "hitung",
-   "id": "Ada angka yang nggak bulat · dibulatkan ke {satuan}",
+   "id": "Ada angka yang tidak bulat · dibulatkan ke {satuan}",
    "ar": "أرقام غير صحيحة · تقرب إلى {satuan}",
    "versiTerbit": 323
   },
@@ -9869,7 +9869,7 @@
   {
    "kunci": "hitung.bentar_masih_ada_yang_perlu_diisi",
    "halaman": "hitung",
-   "id": "Bentar, masih ada yang perlu diisi",
+   "id": "Sebentar, masih ada yang perlu diisi",
    "ar": "مهلا، بقي ما يجب إدخاله",
    "versiTerbit": 373
   },
@@ -10170,7 +10170,7 @@
   {
    "kunci": "hitung.file_nya_nggak_bisa_dibuka_pesan",
    "halaman": "hitung",
-   "id": "File-nya nggak bisa dibuka: {pesan}",
+   "id": "Berkas tidak bisa dibuka: {pesan}",
    "ar": "تعذر فتح الملف: {pesan}",
    "versiTerbit": 413
   },
@@ -10240,7 +10240,7 @@
   {
    "kunci": "hitung.habis_ini_ngapain",
    "halaman": "hitung",
-   "id": "Habis ini ngapain?",
+   "id": "Langkah selanjutnya",
    "ar": "ماذا بعد؟",
    "versiTerbit": 422
   },
@@ -10310,7 +10310,7 @@
   {
    "kunci": "hitung.hasil_ini_menurut_madzhab_syafi_i",
    "halaman": "hitung",
-   "id": "Hasil ini menurut madzhab Syafi'i. Untuk pembagian nyata, musyawarahkan dengan ahli faraidh atau ustadz setempat.",
+   "id": "Hasil ini menurut mazhab Syafi'i. Untuk pembagian nyata, musyawarahkan dengan ahli faraidh atau ustadz setempat.",
    "ar": "هذه النتيجة على مذهب الشافعي. وللقسمة الحقيقية شاوروا أهل الفرائض أو عالما محليا.",
    "versiTerbit": 432
   },
@@ -10506,7 +10506,7 @@
   {
    "kunci": "hitung.kamu_belum_nyoba_jawab_sama_sekali",
    "halaman": "hitung",
-   "id": "Kamu belum nyoba jawab sama sekali. Sekali coba dulu, yuk.",
+   "id": "Kamu belum mencoba menjawab sama sekali. Coba sekali dulu.",
    "ar": "لم تجرب الإجابة بعد. جرب مرة واحدة.",
    "versiTerbit": 461
   },
@@ -10814,7 +10814,7 @@
   {
    "kunci": "hitung.leluhur",
    "halaman": "hitung",
-   "id": "leluhur",
+   "id": "orang tua / kakek-nenek",
    "ar": "الأصول",
    "versiTerbit": 504
   },
@@ -10982,7 +10982,7 @@
   {
    "kunci": "hitung.nah_ini_pembagiannya",
    "halaman": "hitung",
-   "id": "Nah, ini pembagiannya",
+   "id": "Ini pembagiannya",
    "ar": "هذه هي القسمة",
    "versiTerbit": 529
   },
@@ -11514,7 +11514,7 @@
   {
    "kunci": "hitung.semua_jawaban_langsung_kebuka_kamu_nggak",
    "halaman": "hitung",
-   "id": "Semua jawaban langsung kebuka, kamu nggak bisa nebak kasus ini lagi.",
+   "id": "Semua jawaban sudah terbuka, jadi kasus ini tidak bisa ditebak lagi.",
    "ar": "ستفتح كل الإجابات، ولن تستطيع تخمين هذه المسألة مرة أخرى.",
    "versiTerbit": 602
   },
@@ -12046,7 +12046,7 @@
   {
    "kunci": "hitung.urutin_dari_yang_wafat_duluan",
    "halaman": "hitung",
-   "id": "Urutin dari yang wafat duluan.",
+   "id": "Urutkan dari yang wafat lebih dulu.",
    "ar": "رتبهم من الأسبق موتا.",
    "versiTerbit": 681
   },
@@ -12060,7 +12060,7 @@
   {
    "kunci": "hitung.waduh_ada_yang_nggak_beres_di",
    "halaman": "hitung",
-   "id": "Waduh, ada yang nggak beres di mesin hitungnya",
+   "id": "Maaf, ada yang tidak beres di mesin hitungnya",
    "ar": "عذرا، حدث خلل في محرك الحساب",
    "versiTerbit": 682
   },
@@ -12487,7 +12487,7 @@
   {
    "kunci": "rujukan.al_qur_an_sunnah_atsar_ijma",
    "halaman": "rujukan",
-   "id": "Al-Qur'an, sunnah, atsar, ijma', dan kitab madzhab yang menjadi dasar tiap hukum di aplikasi ini.",
+   "id": "Al-Qur'an, sunnah, atsar, ijma', dan kitab mazhab yang menjadi dasar tiap hukum di aplikasi ini.",
    "ar": "القرآن والسنة والآثار والإجماع وكتب المذهب التي بنيت عليها أحكام هذا التطبيق.",
    "versiTerbit": 741
   },
@@ -12620,7 +12620,7 @@
   {
    "kunci": "rujukan.kitab_madzhab",
    "halaman": "rujukan",
-   "id": "Kitab madzhab",
+   "id": "Kitab mazhab",
    "ar": "كتب المذهب",
    "versiTerbit": 760
   },
@@ -13152,7 +13152,7 @@
   {
    "kunci": "umum.oke_paham",
    "halaman": "umum",
-   "id": "Oke, paham",
+   "id": "Paham",
    "ar": "حسنا، فهمت",
    "versiTerbit": 832
   },
@@ -14062,7 +14062,7 @@
   {
    "kunci": "narasi.umum.pembukaan_madzhab",
    "halaman": "narasi",
-   "id": "Perhitungan ini menurut madzhab {madzhab}.",
+   "id": "Perhitungan ini menurut mazhab {madzhab}.",
    "ar": null,
    "versiTerbit": 873
   },
@@ -14356,7 +14356,7 @@
   {
    "kunci": "narasi.cerita.ahli_waris.khilaf",
    "halaman": "narasi",
-   "id": "Menurut madzhab {madzhab}, {isi}.",
+   "id": "Menurut mazhab {madzhab}, {isi}.",
    "ar": null,
    "versiTerbit": 873
   },
@@ -15945,7 +15945,7 @@
   {
    "kunci": "narasi.arab.pembukaan_madzhab",
    "halaman": "narasi",
-   "id": "Masalah ini menurut madzhab {madzhab}.",
+   "id": "Masalah ini menurut mazhab {madzhab}.",
    "ar": "هذه المسألة على المذهب {madzhab}.",
    "versiTerbit": 873
   },
@@ -16302,7 +16302,7 @@
   {
    "kunci": "narasi.arab.waratsah.khilaf",
    "halaman": "narasi",
-   "id": "Menurut madzhab {madzhab}: {isi}.",
+   "id": "Menurut mazhab {madzhab}: {isi}.",
    "ar": "على المذهب {madzhab}: {isi}.",
    "versiTerbit": 873
   },
@@ -16974,7 +16974,7 @@
   {
    "kunci": "narasi.dzawil_arham.khilaf_k14_3",
    "halaman": "narasi",
-   "id": "Menurut madzhab {madzhab}, laki-laki dan perempuan dalam satu cabang dibagi sama rata bila ayah dan ibunya sama. Pengecualiannya khal (2/3) dan khalah (1/3).",
+   "id": "Menurut mazhab {madzhab}, laki-laki dan perempuan dalam satu cabang dibagi sama rata bila ayah dan ibunya sama. Pengecualiannya khal (2/3) dan khalah (1/3).",
    "ar": "على المذهب {madzhab}: يُسوّى بين الذكر والأنثى إن اتحد أبواهما، إلا الخال (الثلثان) والخالة (الثلث).",
    "versiTerbit": 873
   },
@@ -17100,14 +17100,14 @@
   {
    "kunci": "narasi.taqdir.pembukaan.setengah",
    "halaman": "narasi",
-   "id": "Menurut madzhab {madzhab}, untuk {siapa} bagian tiap orang adalah rata-rata dari semua kemungkinan jenis kelaminnya, sehingga tidak ada yang ditahan karenanya.",
+   "id": "Menurut mazhab {madzhab}, untuk {siapa} bagian tiap orang adalah rata-rata dari semua kemungkinan jenis kelaminnya, sehingga tidak ada yang ditahan karenanya.",
    "ar": null,
    "versiTerbit": 873
   },
   {
    "kunci": "narasi.taqdir.pembukaan.terburuk",
    "halaman": "narasi",
-   "id": "Menurut madzhab Hanafi, {siapa} diberi kemungkinan yang paling kecil baginya, yaitu jika {kemungkinan}; ahli waris lain mengikuti kemungkinan itu.",
+   "id": "Menurut mazhab Hanafi, {siapa} diberi kemungkinan yang paling kecil baginya, yaitu jika {kemungkinan}; ahli waris lain mengikuti kemungkinan itu.",
    "ar": null,
    "versiTerbit": 873
   },
@@ -17359,7 +17359,7 @@
   {
    "kunci": "narasi.gharqa.metode.tilad",
    "halaman": "narasi",
-   "id": "Menurut madzhab Hanbali mereka saling mewarisi dari harta asli ({tilad}) saja. Tiap orang bergiliran dianggap wafat lebih dulu, lalu yang diwarisi rekannya diteruskan hanya kepada ahli waris rekan itu yang masih hidup.",
+   "id": "Menurut mazhab Hanbali mereka saling mewarisi dari harta asli ({tilad}) saja. Tiap orang bergiliran dianggap wafat lebih dulu, lalu yang diwarisi rekannya diteruskan hanya kepada ahli waris rekan itu yang masih hidup.",
    "ar": null,
    "versiTerbit": 873
   },
@@ -17415,7 +17415,7 @@
   {
    "kunci": "narasi.gharqa.harta_mauquf_semua",
    "halaman": "narasi",
-   "id": "Seluruh harta ini ditahan sampai janin lahir, sesuai madzhab {madzhab}.",
+   "id": "Seluruh harta ini ditahan sampai janin lahir, sesuai mazhab {madzhab}.",
    "ar": null,
    "versiTerbit": 873
   },
@@ -17625,7 +17625,7 @@
   {
    "kunci": "hitung.hilang.pasti_wafat_tak_tahu_kapan",
    "halaman": "hitung",
-   "id": "Ternyata sudah pasti wafat, tapi tidak tahu kapan",
+   "id": "Ternyata sudah pasti wafat, tetapi tidak tahu kapan",
    "ar": null,
    "versiTerbit": 873
   },
@@ -17667,7 +17667,7 @@
   {
    "kunci": "hitung.bersamaan.pernah_tahu_lupa",
    "halaman": "hitung",
-   "id": "Pernah tahu, tapi sekarang lupa",
+   "id": "Pernah tahu, tetapi sekarang lupa",
    "ar": null,
    "versiTerbit": 873
   },
@@ -17948,13 +17948,6 @@
    "kunci": "hitung.janin.ubah",
    "halaman": "hitung",
    "id": "Ubah",
-   "ar": null,
-   "versiTerbit": 873
-  },
-  {
-   "kunci": "hitung.janin.hapus",
-   "halaman": "hitung",
-   "id": "Hapus",
    "ar": null,
    "versiTerbit": 873
   },
@@ -18360,7 +18353,7 @@
   {
    "kunci": "hitung.menurut_madzhab_syafii",
    "halaman": "hitung",
-   "id": "Menurut madzhab Syafi'i",
+   "id": "Menurut mazhab Syafi'i",
    "ar": null,
    "versiTerbit": 873
   },
@@ -18948,7 +18941,7 @@
   {
    "kunci": "beranda.sapa_ajakan",
    "halaman": "beranda",
-   "id": "Siap eksplorasi faraidh?",
+   "id": "Mau menghitung faraidh hari ini?",
    "ar": null,
    "versiTerbit": 873
   },
@@ -19032,14 +19025,14 @@
   {
    "kunci": "hitung.lab_lihat_semua",
    "halaman": "hitung",
-   "id": "Lihat semua kasus ({jumlah})",
+   "id": "Lihat semua",
    "ar": null,
    "versiTerbit": 873
   },
   {
    "kunci": "hitung.lab_impor",
    "halaman": "hitung",
-   "id": "Punya berkas kasus? Buka berkas kasus",
+   "id": "Buka berkas kasus",
    "ar": null,
    "versiTerbit": 873
   },
@@ -19592,7 +19585,7 @@
   {
    "kunci": "rujukan.lead_kitab",
    "halaman": "rujukan",
-   "id": "Kitab madzhab yang menjadi sumber. Baca langsung di sini atau buka di situs sumbernya.",
+   "id": "Kitab mazhab yang menjadi sumber. Baca langsung di sini atau buka di situs sumbernya.",
    "ar": null,
    "versiTerbit": 873
   },
@@ -20559,13 +20552,6 @@
    "kunci": "hitung.pohon.pasangan_lain_tidak_dicatat",
    "halaman": "hitung",
    "id": "Pasangan lain, tidak dicatat",
-   "ar": null,
-   "versiTerbit": 873
-  },
-  {
-   "kunci": "hitung.pohon.jalur_saudara",
-   "halaman": "hitung",
-   "id": "Saudara ini",
    "ar": null,
    "versiTerbit": 873
   },
@@ -22903,21 +22889,21 @@
   {
    "kunci": "hitung.menurut_madzhab",
    "halaman": "hitung",
-   "id": "Menurut madzhab {nama}",
+   "id": "Menurut mazhab {nama}",
    "ar": null,
    "versiTerbit": 873
   },
   {
    "kunci": "hitung.ganti_madzhab",
    "halaman": "hitung",
-   "id": "ganti madzhab",
+   "id": "ganti mazhab",
    "ar": null,
    "versiTerbit": 873
   },
   {
    "kunci": "hitung.pilih_madzhab",
    "halaman": "hitung",
-   "id": "Pilih madzhab",
+   "id": "Pilih mazhab",
    "ar": null,
    "versiTerbit": 873
   },
@@ -22973,7 +22959,7 @@
   {
    "kunci": "hitung.madzhab_sumber_sekunder",
    "halaman": "hitung",
-   "id": "Madzhab {nama} di sini mengikuti nukilan Lahim dan Ithraa (sumber sekunder, belum dicocokkan ke kitab induk madzhab itu).",
+   "id": "Mazhab {nama} di sini mengikuti nukilan Lahim dan Ithraa (sumber sekunder, belum dicocokkan ke kitab induk mazhab itu).",
    "ar": null,
    "versiTerbit": 873
   },
@@ -22994,7 +22980,7 @@
   {
    "kunci": "hitung.banding_madzhab_judul",
    "halaman": "hitung",
-   "id": "Kata madzhab lain",
+   "id": "Kata mazhab lain",
    "ar": null,
    "versiTerbit": 873
   },
@@ -23666,7 +23652,7 @@
   {
    "kunci": "hasil.madzhab",
    "halaman": "hasil",
-   "id": "Madzhab",
+   "id": "Mazhab",
    "ar": null,
    "versiTerbit": 873
   },
@@ -23862,7 +23848,7 @@
   {
    "kunci": "hasil.bandingkan_madzhab",
    "halaman": "hasil",
-   "id": "Bandingkan madzhab",
+   "id": "Bandingkan mazhab",
    "ar": null,
    "versiTerbit": 873
   },
@@ -24086,7 +24072,7 @@
   {
    "kunci": "hasil.ditahan.dibuka_bersama_bayi",
    "halaman": "hasil",
-   "id": "Dipastikan setelah bayi lahir; menurut madzhab Syafi'i jumlah bayi tidak dibatasi, jadi bagiannya belum diberi",
+   "id": "Dipastikan setelah bayi lahir; menurut mazhab Syafi'i jumlah bayi tidak dibatasi, jadi bagiannya belum diberi",
    "ar": null,
    "versiTerbit": 873
   },
@@ -25185,7 +25171,7 @@
   {
    "kunci": "narasi.langkah.bagian.jembatan.ada_sisa.narasi",
    "halaman": "narasi",
-   "id": "Bagian pasti sudah ketemu, tapi \"sisa\" belum berupa angka. Supaya bisa dihitung, harta dipotong dulu.",
+   "id": "Bagian pasti sudah diketahui, tetapi \"sisa\" belum berupa angka. Supaya bisa dihitung, harta dipotong dulu.",
    "ar": null,
    "versiTerbit": 873
   },
@@ -25675,7 +25661,7 @@
   {
    "kunci": "narasi.langkah.aul.potong_ulang.narasi",
    "halaman": "narasi",
-   "id": "Jalan keluarnya: harta yang sama dipotong ulang menjadi {jumlah}. Kotaknya lebih kecil, tapi semua bagian muat. Ini disebut {aul}.",
+   "id": "Jalan keluarnya: harta yang sama dipotong ulang menjadi {jumlah}. Kotaknya lebih kecil, tetapi semua bagian muat. Ini disebut {aul}.",
    "ar": null,
    "versiTerbit": 873
   },
@@ -25892,14 +25878,14 @@
   {
    "kunci": "narasi.langkah.radd.nisab.tawafuq.narasi",
    "halaman": "narasi",
-   "id": "Tapi {sisa} kotak tidak habis dibagi {ashl_radd} bagian, walau keduanya sama-sama bisa dibagi {fpb}. Jadi semua kotak dipotong {pengali}: harta menjadi {hasil} potong.",
+   "id": "Tetapi {sisa} kotak tidak habis dibagi {ashl_radd} bagian, walau keduanya sama-sama bisa dibagi {fpb}. Jadi semua kotak dipotong {pengali}: harta menjadi {hasil} potong.",
    "ar": null,
    "versiTerbit": 873
   },
   {
    "kunci": "narasi.langkah.radd.nisab.tabayun.narasi",
    "halaman": "narasi",
-   "id": "Tapi {sisa} kotak tidak habis dibagi {ashl_radd} bagian, dan keduanya tidak punya faktor bersama. Jadi semua kotak dipotong {ashl_radd}: harta menjadi {hasil} potong.",
+   "id": "Tetapi {sisa} kotak tidak habis dibagi {ashl_radd} bagian, dan keduanya tidak punya faktor bersama. Jadi semua kotak dipotong {ashl_radd}: harta menjadi {hasil} potong.",
    "ar": null,
    "versiTerbit": 873
   },
@@ -25976,7 +25962,7 @@
   {
    "kunci": "narasi.langkah.orang.aul",
    "halaman": "narasi",
-   "id": "{kotak} dari {ashl} menjadi {kotak} dari {aul}: kotaknya tetap {kotak}, tapi bingkai kini diisi {aul} kotak",
+   "id": "{kotak} dari {ashl} menjadi {kotak} dari {aul}: kotaknya tetap {kotak}, tetapi bingkai kini diisi {aul} kotak",
    "ar": null,
    "versiTerbit": 873
   },
@@ -26186,7 +26172,7 @@
   {
    "kunci": "narasi.langkah.bagian.musyarrakah.dasar.narasi",
    "halaman": "narasi",
-   "id": "Ada satu kasus khusus: suami, ibu, dua saudara seibu atau lebih, dan saudara laki-laki kandung. Bagian pasti sudah menghabiskan harta, tapi saudara kandung digabung dengan saudara seibu karena sama-sama anak ibu. Ini disebut {musyarrakah}.",
+   "id": "Ada satu kasus khusus: suami, ibu, dua saudara seibu atau lebih, dan saudara laki-laki kandung. Bagian pasti sudah menghabiskan harta, tetapi saudara kandung digabung dengan saudara seibu karena sama-sama anak ibu. Ini disebut {musyarrakah}.",
    "ar": null,
    "versiTerbit": 873
   },
@@ -26214,7 +26200,7 @@
   {
    "kunci": "narasi.langkah.bagian.jam_ikhwah.dasar.narasi",
    "halaman": "narasi",
-   "id": "{subjek} mendapat {dari}, tapi turun menjadi {pecahan} bila {pewaris} punya dua saudara atau lebih, termasuk saudara yang terhalang.",
+   "id": "{subjek} mendapat {dari}, tetapi turun menjadi {pecahan} bila {pewaris} punya dua saudara atau lebih, termasuk saudara yang terhalang.",
    "ar": null,
    "versiTerbit": 873
   },
@@ -26333,7 +26319,7 @@
   {
    "kunci": "narasi.langkah.bagian.akdariyyah.dasar.narasi",
    "halaman": "narasi",
-   "id": "Ada satu kasus khusus: suami, ibu, kakek, dan satu saudari kandung atau sebapak. Biasanya saudari tidak diberi bagian pasti bersama kakek, tapi di sini ia diberi, lalu bagiannya digabung dengan bagian kakek dan dibagi ulang. Ini disebut {akdariyyah}.",
+   "id": "Ada satu kasus khusus: suami, ibu, kakek, dan satu saudari kandung atau sebapak. Biasanya saudari tidak diberi bagian pasti bersama kakek, tetapi di sini ia diberi, lalu bagiannya digabung dengan bagian kakek dan dibagi ulang. Ini disebut {akdariyyah}.",
    "ar": null,
    "versiTerbit": 873
   },
@@ -26697,7 +26683,7 @@
   {
    "kunci": "narasi.langkah.munasakhat.sambung.tanya.narasi",
    "halaman": "narasi",
-   "id": "{siapa} mendapat {saham} dari {sebelum} bagian, tapi pembagian ahli warisnya memakai {masalah} bagian. Bagaimana menyambungkannya?",
+   "id": "{siapa} mendapat {saham} dari {sebelum} bagian, tetapi pembagian ahli warisnya memakai {masalah} bagian. Bagaimana menyambungkannya?",
    "ar": null,
    "versiTerbit": 873
   },
@@ -26914,7 +26900,7 @@
   {
    "kunci": "narasi.langkah.taqdir.kemungkinan.banyak.narasi",
    "halaman": "narasi",
-   "id": "Ada {jumlah} kemungkinan, jadi ada {jumlah} mas'alah yang berjalan sendiri-sendiri, dengan ashlul mas'alah {daftar}. Semuanya disamakan memakai kelipatan persekutuan terkecilnya, {angka}, yang disebut {jamiah}.",
+   "id": "Ada {jumlah} kemungkinan, jadi ada {jumlah} mas'alah yang berjalan sendiri-sendiri, dengan ashlul mas'alah {daftar}. Semuanya disamakan dalam satu angka, {angka}, yang disebut {jamiah}.",
    "ar": null,
    "versiTerbit": 873
   },
@@ -27425,7 +27411,7 @@
   {
    "kunci": "hasil.menurut_madzhab_dibagi",
    "halaman": "hasil",
-   "id": "Menurut madzhab {nama}, dibagi ke {jumlah} orang.",
+   "id": "Menurut mazhab {nama}, dibagi ke {jumlah} orang.",
    "ar": null,
    "versiTerbit": 873
   },
@@ -27523,7 +27509,7 @@
   {
    "kunci": "hasil.ringkasan_teks.judul",
    "halaman": "hasil",
-   "id": "Pembagian waris {nama} (madzhab {madzhab})",
+   "id": "Pembagian waris {nama} (mazhab {madzhab})",
    "ar": null,
    "versiTerbit": 873
   },
@@ -28692,7 +28678,7 @@
   {
    "kunci": "syarat.hasil_isi",
    "halaman": "syarat",
-   "id": "Hasil mengikuti madzhab yang kamu pilih (bawaan: Syafi'i) dan sumber yang ditampilkan di tiap langkah. Itu alat bantu belajar dan perhitungan awal, bukan fatwa, bukan putusan pengadilan, dan bukan nasihat hukum.\n\nUntuk pembagian waris yang sebenarnya, periksa fakta, dokumen, utang, wasiat, hibah, dan ahli warismu bersama ulama atau lembaga fatwa, serta pengadilan agama, notaris, atau penasihat hukum yang berwenang. Hukum positif (misalnya KHI) ditandai terpisah dari fikih; menyebut sebuah aturan tidak berarti kami memberi pendapat hukum atas kasusmu.\n\nKasus yang aturannya belum didukung atau datanya kurang akan ditandai, bukan ditebak. Namun sistem tidak selalu bisa mengenali setiap kekurangan atau keadaan khusus, jadi tidak adanya peringatan bukan jaminan bahwa kasusnya lengkap atau hasilnya benar.\n\nKamu bertanggung jawab memeriksa data yang kamu isi dan hasilnya sebelum mengandalkannya. Sejauh diizinkan hukum, kami tidak bertanggung jawab atas keputusan yang kamu ambil hanya dari hasil aplikasi tanpa memeriksanya ke pihak berwenang.",
+   "id": "Hasil mengikuti mazhab yang kamu pilih (bawaan: Syafi'i) dan sumber yang ditampilkan di tiap langkah. Itu alat bantu belajar dan perhitungan awal, bukan fatwa, bukan putusan pengadilan, dan bukan nasihat hukum.\n\nUntuk pembagian waris yang sebenarnya, periksa fakta, dokumen, utang, wasiat, hibah, dan ahli warismu bersama ulama atau lembaga fatwa, serta pengadilan agama, notaris, atau penasihat hukum yang berwenang. Hukum positif (misalnya KHI) ditandai terpisah dari fikih; menyebut sebuah aturan tidak berarti kami memberi pendapat hukum atas kasusmu.\n\nKasus yang aturannya belum didukung atau datanya kurang akan ditandai, bukan ditebak. Namun sistem tidak selalu bisa mengenali setiap kekurangan atau keadaan khusus, jadi tidak adanya peringatan bukan jaminan bahwa kasusnya lengkap atau hasilnya benar.\n\nKamu bertanggung jawab memeriksa data yang kamu isi dan hasilnya sebelum mengandalkannya. Sejauh diizinkan hukum, kami tidak bertanggung jawab atas keputusan yang kamu ambil hanya dari hasil aplikasi tanpa memeriksanya ke pihak berwenang.",
    "ar": null,
    "versiTerbit": 873
   },
@@ -29126,14 +29112,14 @@
   {
    "kunci": "narasi.khi.label.fikih",
    "halaman": "narasi",
-   "id": "Menurut fikih madzhab {madzhab}",
+   "id": "Menurut fikih mazhab {madzhab}",
    "ar": null,
    "versiTerbit": 873
   },
   {
    "kunci": "narasi.khi.label.fikih_cadangan",
    "halaman": "narasi",
-   "id": "Madzhab {madzhab} belum dibahas pada butir ini; berikut menurut madzhab {pembanding}",
+   "id": "Mazhab {madzhab} belum dibahas pada butir ini; berikut menurut mazhab {pembanding}",
    "ar": null,
    "versiTerbit": 873
   },
@@ -29245,7 +29231,7 @@
   {
    "kunci": "hasil.khi.pengantar",
    "halaman": "hasil",
-   "id": "Pengadilan Agama memakai Kompilasi Hukum Islam (KHI). Berikut yang berbeda atau perlu diketahui dibanding hasil fikih madzhab {madzhab} di layar ini. KHI adalah hukum positif, bukan fikih, dan tidak ada hasil hitung KHI di sini.",
+   "id": "Pengadilan Agama memakai Kompilasi Hukum Islam (KHI). Berikut yang berbeda atau perlu diketahui dibanding hasil fikih mazhab {madzhab} di layar ini. KHI adalah hukum positif, bukan fikih, dan tidak ada hasil hitung KHI di sini.",
    "ar": null,
    "versiTerbit": 873
   },
@@ -29861,14 +29847,14 @@
   {
    "kunci": "hitung.madzhab_sumber_kitab",
    "halaman": "hitung",
-   "id": "Madzhab {nama} di sini mengikuti kitab madzhab itu sendiri. Sebagian kecil titik masih bersumber nukilan Lahim dan Ithraa; tiap titik menyebut sumbernya.",
+   "id": "Mazhab {nama} di sini mengikuti kitab mazhab itu sendiri. Sebagian kecil titik masih bersumber nukilan Lahim dan Ithraa; tiap titik menyebut sumbernya.",
    "ar": null,
    "versiTerbit": 873
   },
   {
    "kunci": "hitung.banding_madzhab_sumber_kitab",
    "halaman": "hitung",
-   "id": "Hanbali, Hanafi, Maliki menurut kitab madzhab masing-masing; sumber disebut di tiap titik.",
+   "id": "Hanbali, Hanafi, Maliki menurut kitab mazhab masing-masing; sumber disebut di tiap titik.",
    "ar": null,
    "versiTerbit": 873
   },
@@ -30470,21 +30456,21 @@
   {
    "kunci": "soal_kuis.tanya.bagian",
    "halaman": "soal_kuis",
-   "id": "Menurut madzhab Syafi'i, berapa bagian akhir {siapa} dari seluruh harta?",
+   "id": "Menurut mazhab Syafi'i, berapa bagian akhir {siapa} dari seluruh harta?",
    "ar": null,
    "versiTerbit": 873
   },
   {
    "kunci": "soal_kuis.tanya.bagian_banyak",
    "halaman": "soal_kuis",
-   "id": "Menurut madzhab Syafi'i, berapa bagian akhir {siapa} secara keseluruhan (bukan per orang) dari seluruh harta?",
+   "id": "Menurut mazhab Syafi'i, berapa bagian akhir {siapa} secara keseluruhan (bukan per orang) dari seluruh harta?",
    "ar": null,
    "versiTerbit": 873
   },
   {
    "kunci": "soal_kuis.tanya.gugur",
    "halaman": "soal_kuis",
-   "id": "Menurut madzhab Syafi'i, siapa yang tidak mendapat bagian karena terhalang (hajb hirman)?",
+   "id": "Menurut mazhab Syafi'i, siapa yang tidak mendapat bagian karena terhalang (hajb hirman)?",
    "ar": null,
    "versiTerbit": 873
   },
@@ -30498,7 +30484,7 @@
   {
    "kunci": "soal_kuis.tanya.ashabah",
    "halaman": "soal_kuis",
-   "id": "Menurut madzhab Syafi'i, siapa yang menerima sisa harta sebagai ashabah?",
+   "id": "Menurut mazhab Syafi'i, siapa yang menerima sisa harta sebagai ashabah?",
    "ar": null,
    "versiTerbit": 873
   },
@@ -31205,28 +31191,28 @@
   {
    "kunci": "amin.madzhab_hnb",
    "halaman": "amin",
-   "id": "Madzhab Hanbali",
+   "id": "Mazhab Hanbali",
    "ar": null,
    "versiTerbit": 873
   },
   {
    "kunci": "amin.madzhab_hnf",
    "halaman": "amin",
-   "id": "Madzhab Hanafi",
+   "id": "Mazhab Hanafi",
    "ar": null,
    "versiTerbit": 873
   },
   {
    "kunci": "amin.madzhab_mlk",
    "halaman": "amin",
-   "id": "Madzhab Maliki",
+   "id": "Mazhab Maliki",
    "ar": null,
    "versiTerbit": 873
   },
   {
    "kunci": "amin.madzhab_syf",
    "halaman": "amin",
-   "id": "Madzhab Syafi'i",
+   "id": "Mazhab Syafi'i",
    "ar": null,
    "versiTerbit": 873
   },
@@ -31422,7 +31408,7 @@
   {
    "kunci": "amin.pertanyaan_bawaan",
    "halaman": "amin",
-   "id": "Ini maksudnya gimana?",
+   "id": "Maksudnya bagaimana?",
    "ar": null,
    "versiTerbit": 873
   },
@@ -31800,7 +31786,7 @@
   {
    "kunci": "privasi.amin_isi",
    "halaman": "privasi",
-   "id": "AMIN adalah teman belajar di dalam aplikasi. Kamu bisa bertanya soal waris atau cara memakai aplikasi. Jawabannya dibuat oleh kecerdasan buatan (AI) milik pihak lain, bukan oleh kami.\n\nAMIN sedang dinonaktifkan sementara. Selama itu tidak ada pertanyaan baru yang dikirim ke penyedia AI.\n\nJawaban AMIN bisa saja kurang tepat. AMIN bukan fatwa dan bukan nasihat hukum. Untuk kasus nyata, tanyakan ke ulama atau ahli yang berwenang.\n\nAMIN hanya menjawab kalau kamu memberi izin. Izinnya diminta terpisah sebelum pertanyaan pertama. Tanpa izin itu, tidak ada yang dikirim ke layanan AI. Izinnya bisa kamu cabut di Pengaturan akun kapan saja, dan sejak itu AMIN berhenti menjawab.\n\nYang kami kirim ke layanan AI setiap kali kamu bertanya: judul halaman yang sedang kamu buka; pertanyaan yang kamu ketik; teks yang kamu sorot di layar bila kamu memakai \"tanya soal ini\" (paling banyak 500 karakter); beberapa potongan materi dan panduan dari kami; dan sampai 6 pesan terakhir di percakapan yang sama.\n\nBila kamu bertanya sambil melihat hasil hitungan, kami juga mengirim ringkasannya: madzhab, sebutan ahli waris seperti \"istri\" atau \"anak laki-laki\", jumlahnya, statusnya, dan bagiannya dalam pecahan. Nama orang dan nominal harta tidak ikut dikirim.\n\nYang tidak kami kirim: nama atau email akunmu, foto, dan riwayat belajarmu. Tetapi apa yang kamu ketik atau sorot sendiri ikut terkirim apa adanya, dan kami tidak bisa menyaring semuanya. Jangan menulis nama orang, alamat, nomor identitas, atau jumlah harta di pertanyaanmu.\n\nSiapa yang menerima: pertanyaanmu lewat sebuah layanan perantara AI pihak ketiga, lalu sampai ke penyedia model AI, saat ini DeepSeek. Mereka bukan bagian dari kami. Penyedia dan layanan perantara bisa berganti; bila itu terjadi, kebijakan ini diperbarui dan kamu diminta menyetujuinya lagi.\n\nPelatihan model: kami meminta penyedia agar tidak memakai data kami untuk melatih model mereka. Tetapi kebijakan pihak ketiga ada di luar kendali kami, jadi kami tidak bisa menjamin hal itu. Kami sendiri tidak melatih model AI memakai datamu.\n\nData yang kamu kirim ke AMIN diproses di luar Indonesia. Artinya datamu berpindah lintas negara. Dasarnya izin AMIN yang kamu berikan, dan kami tetap bertanggung jawab atas pemrosesan itu. Hakmu di bagian \"Hakmu\" tetap berlaku, termasuk mencabut izin AMIN di Pengaturan akun atau menghapus akunmu.\n\nPercakapan yang kami simpan: pertanyaanmu, jawaban AMIN, dan penilaian jempolmu disimpan di akunmu supaya bisa kamu baca lagi di halaman Percakapan AMIN. Hanya kamu yang bisa melihatnya. Kamu bisa menghapus satu percakapan atau semuanya kapan saja, dan percakapan ikut dalam berkas \"Unduh dataku\". Bila kamu menghapus akun, semua percakapan dan catatan koinmu ikut terhapus. Ringkasan hasil hitungan yang dikirim sebagai konteks tidak kami simpan.\n\nBiaya: saat ini AMIN gratis dengan jatah harian, dihitung dengan koin. Koin bukan uang dan tidak bisa dipindah atau diuangkan. Bila kelak AMIN berbayar, kami memberi tahu lebih dulu.",
+   "id": "AMIN adalah teman belajar di dalam aplikasi. Kamu bisa bertanya soal waris atau cara memakai aplikasi. Jawabannya dibuat oleh kecerdasan buatan (AI) milik pihak lain, bukan oleh kami.\n\nAMIN sedang dinonaktifkan sementara. Selama itu tidak ada pertanyaan baru yang dikirim ke penyedia AI.\n\nJawaban AMIN bisa saja kurang tepat. AMIN bukan fatwa dan bukan nasihat hukum. Untuk kasus nyata, tanyakan ke ulama atau ahli yang berwenang.\n\nAMIN hanya menjawab kalau kamu memberi izin. Izinnya diminta terpisah sebelum pertanyaan pertama. Tanpa izin itu, tidak ada yang dikirim ke layanan AI. Izinnya bisa kamu cabut di Pengaturan akun kapan saja, dan sejak itu AMIN berhenti menjawab.\n\nYang kami kirim ke layanan AI setiap kali kamu bertanya: judul halaman yang sedang kamu buka; pertanyaan yang kamu ketik; teks yang kamu sorot di layar bila kamu memakai \"tanya soal ini\" (paling banyak 500 karakter); beberapa potongan materi dan panduan dari kami; dan sampai 6 pesan terakhir di percakapan yang sama.\n\nBila kamu bertanya sambil melihat hasil hitungan, kami juga mengirim ringkasannya: mazhab, sebutan ahli waris seperti \"istri\" atau \"anak laki-laki\", jumlahnya, statusnya, dan bagiannya dalam pecahan. Nama orang dan nominal harta tidak ikut dikirim.\n\nYang tidak kami kirim: nama atau email akunmu, foto, dan riwayat belajarmu. Tetapi apa yang kamu ketik atau sorot sendiri ikut terkirim apa adanya, dan kami tidak bisa menyaring semuanya. Jangan menulis nama orang, alamat, nomor identitas, atau jumlah harta di pertanyaanmu.\n\nSiapa yang menerima: pertanyaanmu lewat sebuah layanan perantara AI pihak ketiga, lalu sampai ke penyedia model AI, saat ini DeepSeek. Mereka bukan bagian dari kami. Penyedia dan layanan perantara bisa berganti; bila itu terjadi, kebijakan ini diperbarui dan kamu diminta menyetujuinya lagi.\n\nPelatihan model: kami meminta penyedia agar tidak memakai data kami untuk melatih model mereka. Tetapi kebijakan pihak ketiga ada di luar kendali kami, jadi kami tidak bisa menjamin hal itu. Kami sendiri tidak melatih model AI memakai datamu.\n\nData yang kamu kirim ke AMIN diproses di luar Indonesia. Artinya datamu berpindah lintas negara. Dasarnya izin AMIN yang kamu berikan, dan kami tetap bertanggung jawab atas pemrosesan itu. Hakmu di bagian \"Hakmu\" tetap berlaku, termasuk mencabut izin AMIN di Pengaturan akun atau menghapus akunmu.\n\nPercakapan yang kami simpan: pertanyaanmu, jawaban AMIN, dan penilaian jempolmu disimpan di akunmu supaya bisa kamu baca lagi di halaman Percakapan AMIN. Hanya kamu yang bisa melihatnya. Kamu bisa menghapus satu percakapan atau semuanya kapan saja, dan percakapan ikut dalam berkas \"Unduh dataku\". Bila kamu menghapus akun, semua percakapan dan catatan koinmu ikut terhapus. Ringkasan hasil hitungan yang dikirim sebagai konteks tidak kami simpan.\n\nBiaya: saat ini AMIN gratis dengan jatah harian, dihitung dengan koin. Koin bukan uang dan tidak bisa dipindah atau diuangkan. Bila kelak AMIN berbayar, kami memberi tahu lebih dulu.",
    "ar": null,
    "versiTerbit": 873
   },
@@ -35881,14 +35867,14 @@
   {
    "kunci": "hitung.banding_madzhab_sama",
    "halaman": "hitung",
-   "id": "Keempat madzhab memberi pembagian yang sama untuk kasus ini.",
+   "id": "Keempat mazhab memberi pembagian yang sama untuk kasus ini.",
    "ar": null,
    "versiTerbit": 873
   },
   {
    "kunci": "hitung.banding_madzhab_tak_lengkap",
    "halaman": "hitung",
-   "id": "Kasus ini belum bisa dihitung di semua madzhab, jadi perbandingannya belum bisa ditampilkan. Kamu masih bisa memilih satu madzhab lewat Ganti madzhab.",
+   "id": "Kasus ini belum bisa dihitung di semua mazhab, jadi perbandingannya belum bisa ditampilkan. Kamu masih bisa memilih satu mazhab lewat Ganti mazhab.",
    "ar": null,
    "versiTerbit": 873
   },
@@ -35930,21 +35916,21 @@
   {
    "kunci": "hasil.alasan.belum_tersedia_radd",
    "halaman": "hasil",
-   "id": "Pembagian sisa (radd) belum tersedia untuk madzhab {nama}.",
+   "id": "Pembagian sisa (radd) belum tersedia untuk mazhab {nama}.",
    "ar": null,
    "versiTerbit": 873
   },
   {
    "kunci": "hasil.alasan.belum_tersedia_dzawil_arham",
    "halaman": "hasil",
-   "id": "Pembagian untuk dzawil arham belum tersedia untuk madzhab {nama}.",
+   "id": "Pembagian untuk dzawil arham belum tersedia untuk mazhab {nama}.",
    "ar": null,
    "versiTerbit": 873
   },
   {
    "kunci": "hasil.alasan.belum_tersedia_umum",
    "halaman": "hasil",
-   "id": "Sebagian aturan yang dipakai kasus ini belum tersedia untuk madzhab {nama}.",
+   "id": "Sebagian aturan yang dipakai kasus ini belum tersedia untuk mazhab {nama}.",
    "ar": null,
    "versiTerbit": 873
   },
@@ -36049,14 +36035,14 @@
   {
    "kunci": "hitung.banding_madzhab_sebagian",
    "halaman": "hitung",
-   "id": "Madzhab {daftar} belum bisa menghitung kasus ini.",
+   "id": "Mazhab {daftar} belum bisa menghitung kasus ini.",
    "ar": null,
    "versiTerbit": 873
   },
   {
    "kunci": "narasi.cerita.ahli_waris.isi_khilaf.k07_1_banding",
    "halaman": "narasi",
-   "id": "Menurut madzhab Syafi'i dan Maliki, saudara kandung digabung dengan saudara seibu dalam sepertiga (musyarrakah).",
+   "id": "Menurut mazhab Syafi'i dan Maliki, saudara kandung digabung dengan saudara seibu dalam sepertiga (musyarrakah).",
    "ar": null,
    "versiTerbit": 873
   },
@@ -36805,7 +36791,7 @@
   {
    "kunci": "hitung.madzhab_sumber_per_titik_semua",
    "halaman": "hitung",
-   "id": "Di madzhab selain Syafi'i, sumbernya disebut di tiap titik yang berbeda.",
+   "id": "Di mazhab selain Syafi'i, sumbernya disebut di tiap titik yang berbeda.",
    "ar": null,
    "versiTerbit": 873
   },
@@ -37274,7 +37260,7 @@
   {
    "kunci": "narasi.langkah.radd.alasan_syafii.narasi",
    "halaman": "narasi",
-   "id": "Menurut madzhab Syafi'i, asalnya sisa harta diserahkan ke baitul mal. Tetapi bila baitul mal tidak dikelola sesuai syariat, seperti sekarang, pendapat yang lebih kuat menurut para muhaqqiq madzhab adalah sisa dikembalikan kepada ahli waris.",
+   "id": "Menurut mazhab Syafi'i, asalnya sisa harta diserahkan ke baitul mal. Tetapi bila baitul mal tidak dikelola sesuai syariat, seperti sekarang, pendapat yang lebih kuat menurut para muhaqqiq mazhab adalah sisa dikembalikan kepada ahli waris.",
    "ar": null,
    "versiTerbit": 873
   },
@@ -37358,49 +37344,49 @@
   {
    "kunci": "tanya_jawab.madzhab_syafii",
    "halaman": "tanya_jawab",
-   "id": "Madzhab: Syafi'i",
+   "id": "Mazhab: Syafi'i",
    "ar": "المذهب: الشافعي",
    "versiTerbit": 873
   },
   {
    "kunci": "tanya_jawab.madzhab_hanbali",
    "halaman": "tanya_jawab",
-   "id": "Madzhab: Hanbali",
+   "id": "Mazhab: Hanbali",
    "ar": "المذهب: الحنبلي",
    "versiTerbit": 873
   },
   {
    "kunci": "tanya_jawab.madzhab_hanafi",
    "halaman": "tanya_jawab",
-   "id": "Madzhab: Hanafi",
+   "id": "Mazhab: Hanafi",
    "ar": "المذهب: الحنفي",
    "versiTerbit": 873
   },
   {
    "kunci": "tanya_jawab.madzhab_maliki",
    "halaman": "tanya_jawab",
-   "id": "Madzhab: Maliki",
+   "id": "Mazhab: Maliki",
    "ar": "المذهب: المالكي",
    "versiTerbit": 873
   },
   {
    "kunci": "tanya_jawab.madzhab_disepakati",
    "halaman": "tanya_jawab",
-   "id": "Disepakati empat madzhab",
+   "id": "Disepakati empat mazhab",
    "ar": "متفق عليه بين المذاهب الأربعة",
    "versiTerbit": 873
   },
   {
    "kunci": "tanya_jawab.madzhab_belum",
    "halaman": "tanya_jawab",
-   "id": "Madzhab: belum dipastikan",
+   "id": "Mazhab: belum dipastikan",
    "ar": "المذهب: لم يُحدَّد بعد",
    "versiTerbit": 873
   },
   {
    "kunci": "tanya_jawab.madzhab_beda",
    "halaman": "tanya_jawab",
-   "id": "Jawaban ini mengikuti madzhab {madzhab}; hasil bawaan aplikasi memakai madzhab Syafi'i, jadi angkanya bisa berbeda.",
+   "id": "Jawaban ini mengikuti mazhab {madzhab}; hasil bawaan aplikasi memakai mazhab Syafi'i, jadi angkanya bisa berbeda.",
    "ar": "هذا الجواب على مذهب {madzhab}، والنتيجة الافتراضية في التطبيق على المذهب الشافعي، فقد تختلف الأرقام.",
    "versiTerbit": 873
   },
@@ -37477,7 +37463,7 @@
   {
    "kunci": "hitung.kanvas.baligh_alasan",
    "halaman": "hitung",
-   "id": "Menurut madzhab Hanbali, khuntsa yang sudah baligh dan tetap belum jelas dibagi setengah bagian laki-laki dan setengah bagian perempuan. Menurut madzhab Syafi'i jawaban ini tidak mengubah hasil. (Sumber madzhab Hanbali: Lahim, hlm. 155)",
+   "id": "Menurut mazhab Hanbali, khuntsa yang sudah baligh dan tetap belum jelas dibagi setengah bagian laki-laki dan setengah bagian perempuan. Menurut mazhab Syafi'i jawaban ini tidak mengubah hasil. (Sumber mazhab Hanbali: Lahim, hlm. 155)",
    "ar": null,
    "versiTerbit": 873
   },
@@ -37982,6 +37968,1770 @@
    "kunci": "privasi.nama_kebijakan",
    "halaman": "privasi",
    "id": "Kebijakan Privasi",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hasil.penanda_laki",
+   "halaman": "hasil",
+   "id": "L",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hasil.penanda_perempuan",
+   "halaman": "hasil",
+   "id": "P",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hasil.tampilan_tabel",
+   "halaman": "hasil",
+   "id": "Tampilan tabel",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hasil.tabel_simpel",
+   "halaman": "hasil",
+   "id": "Simpel",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hasil.tabel_lengkap",
+   "halaman": "hasil",
+   "id": "Lengkap",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hasil.kolom_diterima",
+   "halaman": "hasil",
+   "id": "Diterima",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.dasar_per_orang",
+   "halaman": "hitung",
+   "id": "Saham satu kelompok dibagi ke tiap orang di dalamnya. Kelompok yang isinya satu orang sahamnya tetap.",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "tentang.judul",
+   "halaman": "tentang",
+   "id": "Tentang LabWaris",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "tentang.lead",
+   "halaman": "tentang",
+   "id": "Laboratorium digital untuk mempelajari ilmu faraidh secara interaktif.",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "tentang.labwaris",
+   "halaman": "tentang",
+   "id": "LabWaris",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "tentang.kenal_judul",
+   "halaman": "tentang",
+   "id": "Mengenal LabWaris",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "tentang.kenal_1",
+   "halaman": "tentang",
+   "id": "LabWaris menghubungkan pembelajaran teori dengan praktik perhitungan kewarisan. Kamu tidak hanya tahu bagian tiap ahli waris, tetapi juga paham bagaimana dan mengapa bagian itu ditetapkan.",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "tentang.kenal_2",
+   "halaman": "tentang",
+   "id": "Bisa dipakai siapa saja: pemula, santri, pelajar, mahasiswa, masyarakat umum, pengajar, dan praktisi.",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "tentang.contoh_almarhum",
+   "halaman": "tentang",
+   "id": "Almarhum",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "tentang.contoh_istri",
+   "halaman": "tentang",
+   "id": "Istri",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "tentang.contoh_istri_bagian",
+   "halaman": "tentang",
+   "id": "1/8",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "tentang.contoh_ibu",
+   "halaman": "tentang",
+   "id": "Ibu",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "tentang.contoh_ibu_bagian",
+   "halaman": "tentang",
+   "id": "1/6",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "tentang.contoh_anak",
+   "halaman": "tentang",
+   "id": "Anak",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "tentang.contoh_anak_bagian",
+   "halaman": "tentang",
+   "id": "sisa",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "tentang.contoh_saudara",
+   "halaman": "tentang",
+   "id": "Saudara",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "tentang.contoh_saudara_bagian",
+   "halaman": "tentang",
+   "id": "terhalang",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "tentang.contoh_tanya",
+   "halaman": "tentang",
+   "id": "Kenapa saudara tidak dapat?",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "tentang.contoh_jawab",
+   "halaman": "tentang",
+   "id": "Karena almarhum punya anak laki-laki.",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "tentang.ruang_judul",
+   "halaman": "tentang",
+   "id": "Apa yang bisa dilakukan di LabWaris?",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "tentang.ruang_buka",
+   "halaman": "tentang",
+   "id": "Ada empat ruang yang saling melengkapi.",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "tentang.ruang_belajar",
+   "halaman": "tentang",
+   "id": "Mempelajari ilmu faraidh bertahap, dari mengenal ahli waris sampai kondisi khusus.",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "tentang.ruang_lab_judul",
+   "halaman": "tentang",
+   "id": "Lab Hitung",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "tentang.ruang_lab",
+   "halaman": "tentang",
+   "id": "Menyusun kasus, mengubah ahli warisnya, dan melihat bagiannya ikut berubah.",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "tentang.ruang_latihan",
+   "halaman": "tentang",
+   "id": "Menguji pemahaman lewat latihan dan studi kasus.",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "tentang.ruang_rujukan",
+   "halaman": "tentang",
+   "id": "Menelusuri dalil, atsar, kitab fikih, dan sumber hukum di balik hasilnya.",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "tentang.kenapa_judul",
+   "halaman": "tentang",
+   "id": "Kenapa ada LabWaris?",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "tentang.kenapa_buka",
+   "halaman": "tentang",
+   "id": "Ilmu faraidh tidak selalu mudah dipelajari. Cara belajar yang ada masing-masing membantu, tetapi masih menyisakan kekurangan.",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "tentang.membantu",
+   "halaman": "tentang",
+   "id": "Membantu",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "tentang.kurangnya",
+   "halaman": "tentang",
+   "id": "Kurangnya",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "tentang.kitab",
+   "halaman": "tentang",
+   "id": "Kitab dan buku",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "tentang.kitab_bantu",
+   "halaman": "tentang",
+   "id": "Menjadi dasar keilmuan",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "tentang.kitab_kurang",
+   "halaman": "tentang",
+   "id": "Belum cukup menunjukkan cara tiap ketentuan bekerja dalam satu kasus",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "tentang.kalkulator",
+   "halaman": "tentang",
+   "id": "Kalkulator waris",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "tentang.kalkulator_bantu",
+   "halaman": "tentang",
+   "id": "Menghitung bagian ahli waris",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "tentang.kalkulator_kurang",
+   "halaman": "tentang",
+   "id": "Belum tentu menjelaskan proses dan alasannya",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "tentang.ai",
+   "halaman": "tentang",
+   "id": "AI generatif",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "tentang.ai_bantu",
+   "halaman": "tentang",
+   "id": "Menjawab pertanyaan apa saja",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "tentang.ai_kurang",
+   "halaman": "tentang",
+   "id": "Belum tentu sesuai dengan kaidah fikih",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "tentang.kenapa_labwaris",
+   "halaman": "tentang",
+   "id": "Mencoba kasus, melihat bagiannya berubah, dan membaca alasan beserta rujukannya",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "tentang.batas_judul",
+   "halaman": "tentang",
+   "id": "Alat bantu belajar dan perhitungan, bukan penetapan hukum",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "tentang.batas_isi",
+   "halaman": "tentang",
+   "id": "Hasilnya bergantung pada data yang dimasukkan. LabWaris tidak menggantikan guru, ustaz, ahli faraidh, maupun lembaga peradilan.",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "tentang.didukung",
+   "halaman": "tentang",
+   "id": "Sudah didukung",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "tentang.didukung_1",
+   "halaman": "tentang",
+   "id": "Suami, istri, anak, orang tua, kakek, nenek, saudara, hingga kerabat lainnya",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "tentang.didukung_2",
+   "halaman": "tentang",
+   "id": "Ahli waris yang meninggal sebelum harta dibagikan (munasakhat)",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "tentang.didukung_3",
+   "halaman": "tentang",
+   "id": "Janin (haml), orang hilang (mafqud), khuntsa, dan meninggal bersamaan (gharqa)",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "tentang.didukung_4",
+   "halaman": "tentang",
+   "id": "Berbagai kasus khusus dalam ilmu faraidh",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "tentang.didukung_5",
+   "halaman": "tentang",
+   "id": "Biaya pengurusan jenazah, utang, dan wasiat",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "tentang.belum",
+   "halaman": "tentang",
+   "id": "Belum didukung",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "tentang.belum_1",
+   "halaman": "tentang",
+   "id": "Takharuj (mundur dari hak waris dengan imbalan)",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "tentang.belum_2",
+   "halaman": "tentang",
+   "id": "Anak temuan (laqith)",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "tentang.belum_3",
+   "halaman": "tentang",
+   "id": "Orang yang murtad",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "tentang.belum_4",
+   "halaman": "tentang",
+   "id": "Anak hasil li'an dan anak zina",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "tentang.belum_5",
+   "halaman": "tentang",
+   "id": "Wala' (hak waris karena memerdekakan budak)",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "tentang.belum_6",
+   "halaman": "tentang",
+   "id": "Almarhum yang bukan muslim",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "tentang.belum_7",
+   "halaman": "tentang",
+   "id": "Beberapa kondisi khusus lainnya",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "tentang.batas_akhir",
+   "halaman": "tentang",
+   "id": "Untuk kasus yang belum didukung, jangan menjadikan hasil perhitungan sebagai dasar pembagian.",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "tentang.dasar_judul",
+   "halaman": "tentang",
+   "id": "Dari mana dasar hukumnya?",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "tentang.dasar_buka",
+   "halaman": "tentang",
+   "id": "Setiap aturan bisa ditelusuri dari hasil hitungan, ke kitabnya, sampai ke dalilnya.",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "tentang.dalil",
+   "halaman": "tentang",
+   "id": "Dalil",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "tentang.quran",
+   "halaman": "tentang",
+   "id": "Al-Qur'an",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "tentang.quran_isi",
+   "halaman": "tentang",
+   "id": "An-Nisa' 11, 12, dan 176",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "tentang.hadits",
+   "halaman": "tentang",
+   "id": "Hadits",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "tentang.hadits_isi",
+   "halaman": "tentang",
+   "id": "Teks, perawi, dan nomornya",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "tentang.ijma",
+   "halaman": "tentang",
+   "id": "Ijma'",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "tentang.ijma_isi",
+   "halaman": "tentang",
+   "id": "Disertai ulama yang menukilkannya",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "tentang.atsar",
+   "halaman": "tentang",
+   "id": "Atsar sahabat",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "tentang.atsar_isi",
+   "halaman": "tentang",
+   "id": "Pendapat dan keputusan sahabat Nabi",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "tentang.kitab_fikih",
+   "halaman": "tentang",
+   "id": "Dijelaskan ulama dalam kitab fikih",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "tentang.kitab_fikih_isi",
+   "halaman": "tentang",
+   "id": "Kamu memilih satu dari empat mazhab",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "tentang.syafii",
+   "halaman": "tentang",
+   "id": "Syafi'i",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "tentang.syafii_isi",
+   "halaman": "tentang",
+   "id": "Raudhah ath-Thalibin karya Imam an-Nawawi, diperiksa juga lewat Bahr al-Madzhab",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "tentang.bawaan",
+   "halaman": "tentang",
+   "id": "Pilihan bawaan",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "tentang.hanbali",
+   "halaman": "tentang",
+   "id": "Hanbali",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "tentang.hanbali_isi",
+   "halaman": "tentang",
+   "id": "Al-Mughni karya Ibnu Qudamah",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "tentang.hanafi",
+   "halaman": "tentang",
+   "id": "Hanafi",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "tentang.hanafi_isi",
+   "halaman": "tentang",
+   "id": "Al-Mabsuth karya as-Sarakhsi",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "tentang.maliki",
+   "halaman": "tentang",
+   "id": "Maliki",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "tentang.maliki_isi",
+   "halaman": "tentang",
+   "id": "'Iqd al-Jawahir ats-Tsaminah karya Ibnu Syas dan Mawahib al-Jalil",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "tentang.dasar_catatan",
+   "halaman": "tentang",
+   "id": "Pada beberapa bagian, pendapat suatu mazhab dikutip lewat kitab perbandingan antarmazhab.",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "tentang.khi_judul",
+   "halaman": "tentang",
+   "id": "Bagaimana dengan KHI?",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "tentang.khi_buka",
+   "halaman": "tentang",
+   "id": "Kompilasi Hukum Islam (KHI) adalah salah satu acuan Pengadilan Agama di Indonesia. Beberapa ketentuannya berbeda dari fikih, jadi kami pisahkan.",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "tentang.fikih",
+   "halaman": "tentang",
+   "id": "Fikih",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "tentang.fikih_judul",
+   "halaman": "tentang",
+   "id": "Menentukan hasil hitungan",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "tentang.fikih_isi",
+   "halaman": "tentang",
+   "id": "Perhitungan mengikuti mazhab yang kamu pilih.",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "tentang.positif",
+   "halaman": "tentang",
+   "id": "Hukum positif, bukan fikih",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "tentang.positif_judul",
+   "halaman": "tentang",
+   "id": "Ditampilkan sebagai pembanding",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "tentang.positif_isi",
+   "halaman": "tentang",
+   "id": "Misalnya ahli waris pengganti dan wasiat wajibah. Tidak ada hitungan versi KHI.",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "tentang.khi_rujukan",
+   "halaman": "tentang",
+   "id": "Rujukan KHI:",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "tentang.khi_rujukan_isi",
+   "halaman": "tentang",
+   "id": "teks KHI, pedoman peradilan agama, serta ketentuan dan putusan Mahkamah Agung.",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "tentang.periksa_judul",
+   "halaman": "tentang",
+   "id": "Bagaimana kami memeriksa ketepatannya?",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "tentang.periksa_buka",
+   "halaman": "tentang",
+   "id": "Begini cara kami menyusun dan menguji mesin hitungnya.",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "tentang.periksa_1",
+   "halaman": "tentang",
+   "id": "Disusun dari kaidah fikih",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "tentang.periksa_1_isi",
+   "halaman": "tentang",
+   "id": "Tiap langkah bisa dijelaskan dan ditelusuri dasarnya.",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "tentang.periksa_2",
+   "halaman": "tentang",
+   "id": "Diuji dengan contoh kasus",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "tentang.periksa_2_isi",
+   "halaman": "tentang",
+   "id": "Memakai berbagai susunan ahli waris.",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "tentang.periksa_3",
+   "halaman": "tentang",
+   "id": "Dicocokkan",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "tentang.periksa_3_isi",
+   "halaman": "tentang",
+   "id": "Dibandingkan dengan rujukan kitab dan hitungan manual.",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "tentang.periksa_4",
+   "halaman": "tentang",
+   "id": "Diperbaiki",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "tentang.periksa_4_isi",
+   "halaman": "tentang",
+   "id": "Temuan pengujian menjadi bahan perbaikan aplikasi.",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "tentang.tabel_bagian",
+   "halaman": "tentang",
+   "id": "Bagian",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "tentang.tabel_ai",
+   "halaman": "tentang",
+   "id": "Peran AI generatif",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "tentang.tabel_penentu",
+   "halaman": "tentang",
+   "id": "Penentunya",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "tentang.materi",
+   "halaman": "tentang",
+   "id": "Materi belajar",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "tentang.materi_ai",
+   "halaman": "tentang",
+   "id": "Membantu menyusun sebagian draf",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "tentang.materi_penentu",
+   "halaman": "tentang",
+   "id": "Tinjauan tim",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "tentang.hitungan",
+   "halaman": "tentang",
+   "id": "Hasil hitungan",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "tentang.hitungan_ai",
+   "halaman": "tentang",
+   "id": "Tidak dipakai",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "tentang.hitungan_penentu",
+   "halaman": "tentang",
+   "id": "Mesin hitung berbasis kaidah fikih",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "tentang.tim_judul",
+   "halaman": "tentang",
+   "id": "Siapa di balik LabWaris?",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "tentang.tim_buka",
+   "halaman": "tentang",
+   "id": "Alumni dan mahasiswa STDI Imam Syafi'i Jember, dengan latar belakang Hukum Keluarga Islam dan pengembangan teknologi.",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "tentang.pembina",
+   "halaman": "tentang",
+   "id": "Pembina Akademik",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "tentang.dosen",
+   "halaman": "tentang",
+   "id": "Dosen STDI Imam Syafi'i Jember",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "tentang.yassir",
+   "halaman": "tentang",
+   "id": "Muhammad Yassir, Lc., M.H.",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "tentang.arif",
+   "halaman": "tentang",
+   "id": "Arif Husnul Khuluq, S.H., M.H.",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "tentang.pengembang",
+   "halaman": "tentang",
+   "id": "Tim Pengembang",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "tentang.fariq",
+   "halaman": "tentang",
+   "id": "Fariq bin Sutikno",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "tentang.fariq_peran",
+   "halaman": "tentang",
+   "id": "Project Lead dan Full Stack Developer",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "tentang.fariq_tugas",
+   "halaman": "tentang",
+   "id": "Memimpin perancangan dan pengembangan LabWaris",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "tentang.riyan",
+   "halaman": "tentang",
+   "id": "Riyan Maulana Sidiq",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "tentang.riyan_peran",
+   "halaman": "tentang",
+   "id": "Penanggung Jawab Materi Fikih",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "tentang.riyan_tugas",
+   "halaman": "tentang",
+   "id": "Menelaah materi fikih mawaris, kaidah perhitungan, dan rujukan kitab",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "tentang.fatih",
+   "halaman": "tentang",
+   "id": "Muhammad Fatih Ikhsan",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "tentang.fatih_peran",
+   "halaman": "tentang",
+   "id": "Penanggung Jawab Hukum Positif",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "tentang.fatih_tugas",
+   "halaman": "tentang",
+   "id": "Menelaah materi KHI dan ketentuan hukum positif",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "tentang.ridha",
+   "halaman": "tentang",
+   "id": "Muhammad Ridha Ar Rasyid",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "tentang.ridha_peran",
+   "halaman": "tentang",
+   "id": "Quality Assurance",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "tentang.ridha_tugas",
+   "halaman": "tentang",
+   "id": "Menguji aplikasi dan memeriksa hasil perhitungan",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "tentang.keliru_judul",
+   "halaman": "tentang",
+   "id": "Menemukan kekeliruan?",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "tentang.keliru_isi",
+   "halaman": "tentang",
+   "id": "Kami terbuka untuk masukan, koreksi, diskusi, dan kerja sama.",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "tentang.hubungi",
+   "halaman": "tentang",
+   "id": "Hubungi Kami",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.lab_lead",
+   "halaman": "hitung",
+   "id": "Masukkan keluarga dan hartanya. Setiap angka dijelaskan alasannya.",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.lab_kasus_baru",
+   "halaman": "hitung",
+   "id": "Kasus baru",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.lab_dari_nol_tanya",
+   "halaman": "hitung",
+   "id": "Kami tanya satu per satu, dari siapa yang wafat sampai hartanya.",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.lab_buat_kasus",
+   "halaman": "hitung",
+   "id": "Buat kasus",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.lab_susunan_mirip",
+   "halaman": "hitung",
+   "id": "Atau pilih susunan yang mirip",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.lab_belum_disimpan",
+   "halaman": "hitung",
+   "id": "Belum disimpan, {jumlah} hari lagi hilang",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.lab_mau_latihan",
+   "halaman": "hitung",
+   "id": "Mau latihan dulu?",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.lab_mau_latihan_ket",
+   "halaman": "hitung",
+   "id": "Kami pilihkan soal yang cocok untuk pemula. Kamu isi bagiannya, lalu kami periksa.",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.lab_buka_latihan",
+   "halaman": "hitung",
+   "id": "Buka Latihan",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.lab_soal_belum_selesai",
+   "halaman": "hitung",
+   "id": "Soal {kode} belum selesai",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.lab_soal_terisi",
+   "halaman": "hitung",
+   "id": "Tingkat {tingkat}, terisi {terisi} dari {total}.",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.lab_soal_tingkat",
+   "halaman": "hitung",
+   "id": "Tingkat {tingkat}.",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.lab_lanjutkan_soal",
+   "halaman": "hitung",
+   "id": "Lanjutkan soal",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.lab_soal_lain",
+   "halaman": "hitung",
+   "id": "Beri aku soal lain",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "belajar.tahap_dasar",
+   "halaman": "belajar",
+   "id": "Dasar",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "belajar.tahap_dasar_ringkas",
+   "halaman": "belajar",
+   "id": "Apa yang dibagi dan siapa yang berhak.",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "belajar.tahap_berapa",
+   "halaman": "belajar",
+   "id": "Siapa dapat berapa",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "belajar.tahap_berapa_ringkas",
+   "halaman": "belajar",
+   "id": "Bagian pasti, sisa, dan siapa yang tergeser.",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "belajar.tahap_hitung",
+   "halaman": "belajar",
+   "id": "Menghitung",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "belajar.tahap_hitung_ringkas",
+   "halaman": "belajar",
+   "id": "Dari pecahan sampai rupiah.",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "belajar.tahap_khusus",
+   "halaman": "belajar",
+   "id": "Kasus khusus",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "belajar.tahap_khusus_ringkas",
+   "halaman": "belajar",
+   "id": "Untuk keadaan yang tidak biasa.",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "belajar.tahap_nomor",
+   "halaman": "belajar",
+   "id": "Tahap {nomor}",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "belajar.jumlah_modul_berurutan",
+   "halaman": "belajar",
+   "id": "{jumlah} modul berurutan, dari pengantar sampai kasus khusus.",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "belajar.lanjutkan_modul",
+   "halaman": "belajar",
+   "id": "Lanjutkan modul {nomor}",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "belajar.modul_nomor_judul",
+   "halaman": "belajar",
+   "id": "Modul {nomor}, {judul}",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "belajar.pelajaran_indeks_dari_total",
+   "halaman": "belajar",
+   "id": "Pelajaran {indeks} dari {total}",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "belajar.selesai_dari_total_pelajaran",
+   "halaman": "belajar",
+   "id": "{selesai} dari {total} pelajaran selesai",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "belajar.sudah_belajar_coba_soalnya",
+   "halaman": "belajar",
+   "id": "Sudah belajar? Coba soalnya",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "belajar.isi_bagian_lalu_kami_periksa",
+   "halaman": "belajar",
+   "id": "Isi bagian tiap ahli waris, lalu kami periksa",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "belajar.kuis_konsep",
+   "halaman": "belajar",
+   "id": "Kuis konsep",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "belajar.pilihan_ganda_per_modul_atau_campuran",
+   "halaman": "belajar",
+   "id": "Pilihan ganda per modul, atau campuran",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "belajar.modul_selesai",
+   "halaman": "belajar",
+   "id": "Selesai",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "belajar.beres_dari_total",
+   "halaman": "belajar",
+   "id": "{selesai} dari {total}",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "belajar.jumlah_pelajaran",
+   "halaman": "belajar",
+   "id": "{jumlah} pelajaran",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "beranda.lanjutkan",
+   "halaman": "beranda",
+   "id": "Lanjutkan",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "beranda.kasus_terakhir_keterangan",
+   "halaman": "beranda",
+   "id": "Kasus terakhir. {keterangan}",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "beranda.isi_keluarga_dan_hartanya",
+   "halaman": "beranda",
+   "id": "Isi keluarga dan hartanya, lihat bagian tiap orang",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "beranda.belajar_dari_awal",
+   "halaman": "beranda",
+   "id": "Belajar dari awal",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "beranda.pelajaran_pertama_judul",
+   "halaman": "beranda",
+   "id": "Pelajaran pertama: {judul}",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "beranda.pelajaran_berikutnya_progres",
+   "halaman": "beranda",
+   "id": "Pelajaran berikutnya, {selesai} dari {total} selesai",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "beranda.tingkat_terisi",
+   "halaman": "beranda",
+   "id": "Tingkat {tingkat}, terisi {terisi} dari {total}",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "beranda.coba_satu_soal",
+   "halaman": "beranda",
+   "id": "Coba satu soal",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "beranda.kami_pilihkan_untuk_pemula",
+   "halaman": "beranda",
+   "id": "Kami pilihkan yang cocok untuk pemula",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "beranda.sering_ditanyakan",
+   "halaman": "beranda",
+   "id": "Sering ditanyakan",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "beranda.tentang_ringkas",
+   "halaman": "beranda",
+   "id": "LabWaris membantu kamu menghitung warisan sekaligus paham alasannya.",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.lab_soal_belum_selesai_tanpa_nomor",
+   "halaman": "hitung",
+   "id": "Soal belum selesai",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "narasi.cerita.radd.pendapat_syafii",
+   "halaman": "narasi",
+   "id": "Ini memakai pendapat ulama Syafi'iyah belakangan: sisa dikembalikan kepada ahli waris bila baitul mal tidak tertata. Pendapat asal mazhab menyerahkan sisa ke baitul mal.",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hasil.tahap_radd",
+   "halaman": "hasil",
+   "id": "Radd di tahap {tahap}",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hasil.tahap_aul",
+   "halaman": "hasil",
+   "id": "'Aul di tahap {tahap}: {dari} → {menjadi}",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hasil.perubahan.judul",
+   "halaman": "hasil",
+   "id": "Apa yang berubah",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hasil.perubahan.ket",
+   "halaman": "hasil",
+   "id": "Dibandingkan dengan hasil sebelum kamu mengubah susunan keluarga atau harta.",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hasil.perubahan.berubah",
+   "halaman": "hasil",
+   "id": "{nama}: {lama} → {baru}",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hasil.perubahan.baru",
+   "halaman": "hasil",
+   "id": "{nama}: sekarang mendapat {baru}",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hasil.perubahan.terhalang",
+   "halaman": "hasil",
+   "id": "{nama}: {lama} → tidak mendapat bagian ({alasan})",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hasil.perubahan.dihapus",
+   "halaman": "hasil",
+   "id": "{nama}: dikeluarkan dari susunan (sebelumnya {lama})",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hasil.perubahan.selisih",
+   "halaman": "hasil",
+   "id": "selisih {uang}",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hasil.perubahan.tutup",
+   "halaman": "hasil",
+   "id": "Tutup",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "beranda.hapus_data_perangkat",
+   "halaman": "beranda",
+   "id": "Hapus semua data di perangkat ini",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "rujukan.butir",
+   "halaman": "rujukan",
+   "id": "Butir",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hasil.kaki_menurut_madzhab",
+   "halaman": "hasil",
+   "id": "Hasil ini menurut mazhab {nama}. Untuk pembagian nyata, musyawarahkan dengan ahli faraidh atau ustadz setempat.",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.cerita.bersamaan_terlupa",
+   "halaman": "hitung",
+   "id": "{daftar} meninggal dalam kejadian yang sama, dan urutan wafatnya terlupa. Harta tiap orang dihitung sendiri-sendiri; hasilnya mengikuti mazhab yang dipilih.",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.cerita.bersamaan_tak_diketahui",
+   "halaman": "hitung",
+   "id": "{daftar} meninggal dalam kejadian yang sama, dan tidak diketahui siapa yang wafat lebih dulu. Harta tiap orang dihitung sendiri-sendiri; hasilnya mengikuti mazhab yang dipilih.",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hasil.dasar_hukum",
+   "halaman": "hasil",
+   "id": "Dasar hukumnya",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hasil.ringkasan_teks.jejak",
+   "halaman": "hasil",
+   "id": "Dihitung dengan {aplikasi} versi {versi}, {tanggal}.",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.pohon.meninggal_urutan_lupa",
+   "halaman": "hitung",
+   "id": "wafat, urutannya tidak diketahui",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.pohon.ditahan",
+   "halaman": "hitung",
+   "id": "Bagian ditahan",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.nama.janin",
+   "halaman": "hitung",
+   "id": "Janin",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.nama.anak_khuntsa",
+   "halaman": "hitung",
+   "id": "Anak (kelamin belum jelas)",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.kanvas.jumlah_wafat",
+   "halaman": "hitung",
+   "id": "{n} di antaranya sudah wafat",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hasil.perubahan.kembali",
+   "halaman": "hasil",
+   "id": "Kembali ke susunan sebelumnya",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hasil.gharqa.total_semua_harta",
+   "halaman": "hasil",
+   "id": "Angka tiap orang adalah jumlah dari semua harta almarhum. Rincian per harta ada di Tabel per harta di bawah.",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hasil.bagikan_lembar.cetak",
+   "halaman": "hasil",
+   "id": "Cetak hasil",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hasil.bagikan_lembar.cetak_ket",
+   "halaman": "hasil",
+   "id": "Halaman cetak memuat hasil, versi aplikasi, dan mazhab",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hasil.cetak_jejak",
+   "halaman": "hasil",
+   "id": "Dihitung dengan {aplikasi} versi {versi}, {tanggal}. Mazhab: {madzhab}.",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.sebutan_leluhur_jauh",
+   "halaman": "hitung",
+   "id": "{peran} tingkat {tingkat} dari {asal}",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hasil.perubahan.nominal_saja",
+   "halaman": "hasil",
+   "id": "{nama}: {uang}, bagiannya tetap {bagian}",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.kanvas.saudara_mengurangi",
+   "halaman": "hitung",
+   "id": "Saudara bisa mengurangi bagian ibu, walau tidak mewarisi.",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.kanvas.judul_dzawil_arham",
+   "halaman": "hitung",
+   "id": "Dzawil arham {nama}",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.kanvas.pendek_dzawil_arham",
+   "halaman": "hitung",
+   "id": "Dzawil arham",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.kanvas.tanya_dzawil_arham",
+   "halaman": "hitung",
+   "id": "Apakah {nama} punya dzawil arham, yaitu kerabat di luar ahli waris di atas, misalnya bibi atau cucu dari anak perempuan?",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.kanvas.tambah_dzawil_arham",
+   "halaman": "hitung",
+   "id": "Tambah kerabat dzawil arham",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.pohon.hub_bibi_dari_ayah",
+   "halaman": "hitung",
+   "id": "Bibi dari ayah",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.pohon.hub_bibi_dari_ibu",
+   "halaman": "hitung",
+   "id": "Bibi dari ibu (khalah)",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.pohon.hub_paman_dari_ibu",
+   "halaman": "hitung",
+   "id": "Paman dari ibu (khal)",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.pohon.hub_paman_seibu_ayah",
+   "halaman": "hitung",
+   "id": "Paman seibu dari ayah",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.kanvas.catat_dulu_anak",
+   "halaman": "hitung",
+   "id": "Catat dulu anak yang sudah wafat di bagian Anak. Sesudah itu anaknya ditanyakan di bagian tersendiri.",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.kanvas.catat_dulu_saudara",
+   "halaman": "hitung",
+   "id": "Catat dulu saudara yang sudah wafat di bagian Kakak atau adik. Sesudah itu pilih Keponakan lagi di sini.",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.kanvas.catat_dulu_paman_bibi",
+   "halaman": "hitung",
+   "id": "Catat dulu paman atau bibinya: paman dari ayah di bagian Kerabat jauh, selain itu lewat pilihan di bagian ini.",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.kanvas.buka_bagian",
+   "halaman": "hitung",
+   "id": "Buka bagian {bagian}",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "rujukan.judul_awam.r11_1",
+   "halaman": "rujukan",
+   "id": "Qismah at-tirkah (pembagian tirkah)",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "rujukan.judul_awam.r14_8",
+   "halaman": "rujukan",
+   "id": "Laki-laki dan perempuan 2:1, kecuali anak saudara seibu",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "rujukan.judul_awam.r14_10",
+   "halaman": "rujukan",
+   "id": "Menurut Syafi'i, yang lebih dulu sampai ke ahli waris (sabq) didahulukan di antara semua dzawil arham; bila seri, dipakai tanzil dan hajb di antara para perantara",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "rujukan.judul_awam.r14_12",
+   "halaman": "rujukan",
+   "id": "Suami atau istri mendapat fardh penuh; tata kerjanya mengikuti munasakhat keadaan 3",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "rujukan.judul_awam.r14_14",
+   "halaman": "rujukan",
+   "id": "Qarabah menurut Hanafi: tujuh shinf, derajat, anak ahli waris",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "rujukan.judul_awam.r14_15",
+   "halaman": "rujukan",
+   "id": "Qarabah menurut Hanafi: cara membagi per tingkat ushul (qaul Muhammad)",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "narasi.taqdir.pemberian.lewat_mitra",
+   "halaman": "narasi",
+   "id": "Bagian {siapa} ditahan karena turun dari {mitra}, yang bagiannya menunggu janin lahir.",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hasil.ditahan.turun_dari_mitra",
+   "halaman": "hasil",
+   "id": "turun dari {mitra}, menunggu bayi lahir",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hasil.ditahan.dibuka_turun_dari_mitra",
+   "halaman": "hasil",
+   "id": "Dipastikan setelah bayi lahir; bagian ini turun dari {mitra}, yang bagiannya juga menunggu",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.kanvas.kurang_isi_kerabat",
+   "halaman": "hitung",
+   "id": "Tambahkan kerabatnya dulu, atau pilih Tidak.",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.janin.hapus_janin",
+   "halaman": "hitung",
+   "id": "Hapus janin",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "narasi.taqdir.pemberian.sebagian",
+   "halaman": "narasi",
+   "id": "{siapa} menerima bagian yang sudah pasti: {angka}. Bagian yang turun dari {mitra} ditahan sampai janin lahir.",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "narasi.taqdir.pemberian.sebagian_sendiri",
+   "halaman": "narasi",
+   "id": "{siapa} menerima bagian yang sudah pasti: {angka}. Bagian yang ia dapat bersama janin ditahan sampai janin lahir.",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "narasi.taqdir.pembukaan.aqall_pasti",
+   "halaman": "narasi",
+   "id": "Setiap ahli waris sekarang diberi bagian yang sudah pasti. Bagian yang turun dari ahli waris yang masih menunggu janin lahir belum pasti, jadi ada yang menerima kurang daripada angka terkecilnya di tabel kemungkinan. Sisanya ditahan ({mauquf}) sampai keadaannya jelas atau para ahli waris berdamai.",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "narasi.langkah.taqdir.belum.dasar_pasti.narasi",
+   "halaman": "narasi",
+   "id": "Harta tetap bisa dibagi sekarang. Tiap orang diberi bagian yang sudah pasti ia terima apa pun yang terjadi. Bagian yang turun dari ahli waris yang masih menunggu janin lahir belum pasti, jadi ditahan juga. Semua yang ditahan ({mauquf}) menunggu sampai keadaannya jelas atau para ahli waris berdamai.",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "narasi.langkah.taqdir.belum.dasar_pasti.papan",
+   "halaman": "narasi",
+   "id": "Dibagi sekarang, sisanya ditahan",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hasil.ditahan.bagian_pasti",
+   "halaman": "hasil",
+   "id": "Bagian yang sudah pasti",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hasil.titipan.taqdir_lk_berbilang",
+   "halaman": "hasil",
+   "id": "Laki-laki berbilang",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.tabel.kemungkinan.haml_dua_lk",
+   "halaman": "hitung",
+   "id": "laki-laki berbilang",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.kanvas.tanya_anak_selain_janin",
+   "halaman": "hitung",
+   "id": "Selain yang masih dikandung, {nama} punya anak lain, termasuk yang sudah wafat?",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.kanvas.tanya_saudara_selain_janin",
+   "halaman": "hitung",
+   "id": "Selain yang masih dikandung, {nama} punya kakak atau adik, termasuk yang sudah wafat?",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.pohon.meninggal_belum_dijawab",
+   "halaman": "hitung",
+   "id": "wafat",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.periksa.janin_belum_lahir",
+   "halaman": "hitung",
+   "id": "{daftar} belum lahir.",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.pohon.hubungan_dengan",
+   "halaman": "hitung",
+   "id": "Hubungannya dengan {nama}",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.pohon.hubungan_dengan_ayah",
+   "halaman": "hitung",
+   "id": "Hubungannya dengan ayah {nama}",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.pohon.hubungan_dengan_ibu",
+   "halaman": "hitung",
+   "id": "Hubungannya dengan ibu {nama}",
    "ar": null,
    "versiTerbit": 873
   },
@@ -39087,7 +40837,7 @@
   {
    "kunci": "hitung.isian.hasil.saling_mewarisi",
    "halaman": "hitung",
-   "id": "Menurut madzhab Hanbali mereka saling mewarisi; rinciannya belum bisa ditampilkan di sini",
+   "id": "Menurut mazhab Hanbali mereka saling mewarisi; rinciannya belum bisa ditampilkan di sini",
    "ar": null,
    "versiTerbit": 873
   },

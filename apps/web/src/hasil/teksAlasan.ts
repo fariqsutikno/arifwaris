@@ -13,7 +13,7 @@ const KODE_RADD = 'R09-7';
 /** Satu-satunya penolakan berkode ini: kelompok terlupakan [SYF] di tengah rantai (MG2). */
 const KODE_TERLUPAKAN_DI_RANTAI = 'R13-10';
 const KODE_DZAWIL_ARHAM = /^(R14-|K14-|R09-9$)/;
-const POLA_GERBANG = /^Kasus ini menyentuh aturan yang belum dikaji untuk madzhab/;
+const POLA_GERBANG = /^Kasus ini menyentuh aturan yang belum dikaji untuk mazhab/;
 
 /** Buang rujukan bab/KB dari kalimat bebas engine: "(bab 2.4)", "(13c.1)", "KB [SYF]", "bab 08". */
 export const bersihkanKodeTeknis = (teks: string): string => teks

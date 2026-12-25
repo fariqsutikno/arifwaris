@@ -2,6 +2,7 @@
 // Langkah selanjutnya. Semua angka dari ringkasan (engine); ubin tanpa isi tidak dirender pemanggil.
 
 import { useState, type ReactNode } from 'react';
+import { adalahDzawilArham } from './ringkasan';
 import { formatRupiah } from '../format';
 import { Ikon, type NamaIkon } from '../ui/Ikon';
 import { LANGKAH_SELANJUTNYA } from '../konten/ahwal';
@@ -45,7 +46,7 @@ export function UbinJenisMasalah({ ringkasan, daftarMayit }: { ringkasan: Ringka
         {ringkasan.taqdir ? <BarisBelumPasti ringkasan={ringkasan} />
           : ringkasan.gharqa ? <BarisGharqa ringkasan={ringkasan} daftarMayit={daftarMayit} />
           : <>
-            <BarisInfo label={t('hitung.jenis_kasus')} nilai={ringkasan.jenis === 'munasakhat' ? <Istilah id="munasakhat">{t('hitung.munasakhat')}</Istilah> : t('hasil.biasa')} />
+            <BarisInfo label={t('hitung.jenis_kasus')} nilai={jenisKasus(ringkasan)} />
             {jenis && <BarisInfo label={t('hasil.kondisi')} nilai={<Istilah id={jenis.istilah}>{jenis.nama}</Istilah>} keterangan={jenis.arti} />}
             <BarisInfo label={t('hasil.mayit')} nilai={daftarMayit.map((nama, urutan) => angka(`${urutan + 1}: ${nama}`)).join(' · ')} />
             <BarisInfo label={t('hasil.yang_dibagi')} nilai={t('hitung.harta_nama', { nama: daftarMayit[0] ?? '' })} />
@@ -59,7 +60,7 @@ const JENIS_BELUM_PASTI: Record<JenisBelumPasti, string> = { haml: 'haml', mafqu
 
 /** Taqdir / menunggu (13a–c): sumber yang belum pasti, jumlah kemungkinan, dan cara pemberiannya. */
 function BarisBelumPasti({ ringkasan }: { ringkasan: RingkasanHasil }) {
-  const { sumber, daftarDunia } = ringkasan.taqdir!;
+  const { sumber, daftarDunia, adaBagianTurunan } = ringkasan.taqdir!;
   const jenisAda = [...new Set(sumber.map(s => s.jenis))];
   const menunggu = ringkasan.jenis === 'menunggu';
   return (
@@ -68,7 +69,7 @@ function BarisBelumPasti({ ringkasan }: { ringkasan: RingkasanHasil }) {
       <BarisInfo label={t('hasil.kondisi')} nilai={menunggu ? t('hasil.ditahan.kondisi_menunggu') : t('hasil.ditahan.jumlah_kemungkinan', { jumlah: angka(String(daftarDunia.length)) })} />
       <BarisInfo label={t('hasil.ditahan.yang_belum_pasti')} nilai={sumber.map(s => s.nama).join(' · ')} />
       <BarisInfo label={t('hasil.yang_dibagi')} nilai={menunggu ? t('hasil.ditahan.belum_dibagi')
-        : <><Istilah id="aqall">{t('hasil.ditahan.bagian_terkecil')}</Istilah>{t('hasil.ditahan.sisanya')}<Istilah id="mauquf">{t('hasil.ditahan.ditahan_kecil')}</Istilah></>} />
+        : <><Istilah id="aqall">{adaBagianTurunan ? t('hasil.ditahan.bagian_pasti') : t('hasil.ditahan.bagian_terkecil')}</Istilah>{t('hasil.ditahan.sisanya')}<Istilah id="mauquf">{t('hasil.ditahan.ditahan_kecil')}</Istilah></>} />
     </>
   );
 }
@@ -157,7 +158,10 @@ function BarisHitungan({ tentang }: { tentang: TentangKasus }) {
           keterangan={<>{t('hitung.bagian_sekelompok_ahli_waris_belum_habis')}{tentang.tashih.hubungan ? <>, <Nisbah hubungan={tentang.tashih.hubungan} /></> : ''}{t('hitung.jadi_semua_dikali_kali', { kali: String(tentang.tashih.jadi / tentang.tashih.dari) })}</>} />
       )}
       <BarisInfo label={t('hasil.aul_radd')}
-        nilai={tentang.aul ? <><Istilah id="aul">{t('hitung.aul')}</Istilah> {angka(`${tentang.aul.dari} ${panah()} ${tentang.aul.menjadi}`)}</>
+        nilai={tentang.tahapPenyesuaian ? (tentang.tahapPenyesuaian.length ? tentang.tahapPenyesuaian.map(({ tahap, aul }) => aul
+            ? t('hasil.tahap_aul', { tahap: angka(String(tahap)), dari: angka(String(aul.dari)), menjadi: angka(String(aul.menjadi)) })
+            : t('hasil.tahap_radd', { tahap: angka(String(tahap)) })).join(' · ') : t('hasil.tidak_ada'))
+          : tentang.aul ? <><Istilah id="aul">{t('hitung.aul')}</Istilah> {angka(`${tentang.aul.dari} ${panah()} ${tentang.aul.menjadi}`)}</>
           : tentang.kelas === 'raddA' || tentang.kelas === 'raddB' ? <Istilah id="radd">{t('hitung.radd')}</Istilah> : t('hasil.tidak_ada')}
         keterangan={tentang.aul ? t('hitung.asal_masalah_dinaikkan_supaya_semua_bagian') : undefined} />
       {tentang.jamiah !== undefined && <BarisInfo label={<Istilah id="jamiah">{t('hitung.jami_ah')}</Istilah>} nilai={angka(String(tentang.jamiah))} keterangan={t('hitung.mas_alah_gabungan_untuk_semua_mayit')} />}
@@ -189,4 +193,10 @@ export function UbinSelanjutnya() {
       </ol>
     </section>
   );
+}
+
+function jenisKasus(ringkasan: RingkasanHasil) {
+  if (ringkasan.jenis === 'munasakhat') return <Istilah id="munasakhat">{t('hitung.munasakhat')}</Istilah>;
+  const lewatDzawilArham = ringkasan.penerima.some(orang => adalahDzawilArham(ringkasan.statusOrang[orang.id]));
+  return lewatDzawilArham ? <Istilah id="dzawil-arham">{t('hitung.dzawil_arham')}</Istilah> : t('hasil.biasa');
 }

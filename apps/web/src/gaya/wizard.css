@@ -86,12 +86,6 @@ body.layar-hasil .halaman-hasil>.kaki-hasil{padding:14px var(--sisi) 0}
 .pertanyaan-bagian{margin:10px 0 0;color:var(--ink);font:600 18px/1.35 var(--font-sans);letter-spacing:0;text-transform:none}
 
 /* pita bagian di kartu Pembagian: seluruh harta sesuai skala, menunjuk ruas menyorot orangnya */
-.pita-hasil{display:flex;gap:3px;height:16px;margin:4px 0 14px}
-.pita-hasil .ruas{display:block;min-width:6px;height:100%;border-radius:var(--radius-pill);cursor:pointer;transform-origin:left;animation:isi-bar .9s .1s cubic-bezier(.3,.8,.2,1) both;transition:opacity .2s,transform .2s}
-.pita-hasil .ruas.sisa{cursor:default;background:repeating-linear-gradient(135deg,var(--outline) 0 4px,transparent 4px 8px);border:1px dashed var(--outline)}
-.pita-hasil:has(.terkait) .ruas:not(.terkait){opacity:.3}
-.pita-hasil .ruas.terkait{transform:scaleY(1.35)}
-@media (prefers-reduced-motion:reduce){.pita-hasil .ruas{animation:none;transition:none}}
 
 /* aliran harta di pratinjau pohon Hasil: garis tergambar, lalu bagian tiba di tiap penerima (~2,5 detik, sekali; "Putar ulang" mengulang) */
 @keyframes gambar-garis{to{stroke-dashoffset:0}}
@@ -158,7 +152,9 @@ body.layar-hasil .halaman-hasil>.kaki-hasil{padding:14px var(--sisi) 0}
 .panggung-pohon .pratinjau-isi .pohon{--lebar-node:122px;--jarak-node:14px;padding:18px 10px 22px;gap:56px}
 /* Baris yang terbungkus tetap satu generasi: jaraknya jauh lebih rapat daripada jarak antargenerasi */
 .panggung-pohon .pratinjau-isi .pohon-baris{row-gap:14px}
-.panggung-pohon .pratinjau-isi .node-orang{gap:2px 6px;padding:7px 8px}
+/* Tanpa avatar (sama dengan pohon Hasil): inisialnya mengulang sebutan, dan tempatnya membuat "perempuan" patah di tengah kata. */
+.panggung-pohon .pratinjau-isi .node-orang{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:2px;min-height:44px;padding:7px 9px;overflow-wrap:break-word}
+.panggung-pohon .pratinjau-isi .node-orang .avatar-orang{display:none}
 .panggung-pohon .pratinjau-isi .node-orang b{font-size:14px}
 
 /* Pertanyaan di langkah Almarhum: satu ukuran untuk semua (nama, tahun, sudah dibagi), karena tidak ada yang lebih mendesak. */
@@ -211,12 +207,12 @@ body.layar-hasil .halaman-hasil>.kaki-hasil{padding:14px var(--sisi) 0}
 }
 /* [VIS-008] Tabel lebar di HP: kolom nama tetap terlihat saat tabel digeser ke samping. */
 @media (max-width:560px){
-  .wadah-tabel table.faraidh :is(th,td):first-child,.wadah-tabel-materi table :is(th,td):first-child{position:sticky;inset-inline-start:0;z-index:1;background:var(--surface-raised)}
+  .wadah-tabel-materi table :is(th,td):first-child{position:sticky;inset-inline-start:0;z-index:1;background:var(--surface-raised)}
 }
 
 /* [VIS-011][VIS-026][VIS-027] Penggulir horizontal bertanda: bayangan tepi muncul hanya di sisi yang masih bisa digulir
    (teknik background-attachment:local; penutup = warna kartu). */
-.wadah-tabel,.wadah-tabel-materi,.wadah-tabel-latihan{
+.wadah-tabel-materi,.wadah-tabel-latihan{
   background:
     linear-gradient(to right,var(--surface-raised) 30%,transparent) left center/32px 100% no-repeat local,
     linear-gradient(to left,var(--surface-raised) 30%,transparent) right center/32px 100% no-repeat local,

@@ -7,6 +7,7 @@ import { hapusAhliWaris, labelOrangChecklist, tambahOrangBaru } from './checklis
 import { kapital, sebutan } from './isian/sebutan';
 import { babakAsal, daftarAlmarhum, keadaanOrang, kerabatDari } from './keadaanDasar';
 import { rapikanKeadaan, saringUrutanWafat, type Kasus } from './kasus';
+import { t } from './terjemah';
 
 export { babakAsal, daftarAlmarhum, keadaanOrang, kerabatDari };
 export type { KeadaanTampil } from './keadaanDasar';
@@ -93,6 +94,10 @@ export function perluPeriksaCerita(kasus: Kasus): boolean {
   return kasus.urutanWafat.length > 0 || !!kasus.gharqa || !!kasus.wafatSesudahDibagi?.length
     || Object.values(kasus.graf.orang).some(o => o.statusHidup === 'mafqud' || o.statusHidup === 'dalamKandungan' || !!o.khuntsa);
 }
+
+/** "Almarhum" atau "Almarhumah" menurut jenis kelamin pewaris; dipakai bila pewaris belum diberi nama. */
+export const sebutanAlmarhum = (graf: Kasus['graf']): string =>
+  graf.orang[graf.idPewaris]?.jenisKelamin === 'P' ? t('hitung.almarhumah') : t('hitung.almarhum');
 
 /** Sebutan yang sama dengan isian dan pohon, sebagai nama: almarhum tanpa nama tetap berkapital. */
 export const namaSingkat = (kasus: Kasus, idOrang: IdOrang): string =>

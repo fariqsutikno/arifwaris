@@ -64,14 +64,18 @@ function narasi(kasus: Kasus, babak: DataBabak, nama: string, pemilik: string): 
   // Daftar yang membuka kalimat diawali huruf besar walau diawali sebutan "-mu" (pamanmu, nenekmu).
   const awalKapital = (teks: string) => teks.charAt(0).toUpperCase() + teks.slice(1);
   const tiada = babak.sudahTiada.filter(id => id !== kasus.graf.idPewaris);   // pemilik sudah jelas wafat lebih dulu
-  const pasti = (ids: IdOrang[]) => ids.filter(id => !babak.belumPasti.includes(id));
-  const ditinggalkan = [...pasti(babak.pasangan), ...pasti(babak.anak), ...pasti(babak.orangTua)];
+  const janin = babak.belumPasti.filter(id => kasus.graf.orang[id]!.statusHidup === 'dalamKandungan');
+  // Khuntsa juga "belum pasti", tetapi kelaminnya, bukan hidupnya.
+  const belumPastiHidup = babak.belumPasti.filter(id => !janin.includes(id) && !kasus.graf.orang[id]!.khuntsa);
+  const pasti = (ids: IdOrang[]) => ids.filter(id => !janin.includes(id) && !belumPastiHidup.includes(id));
+  const ditinggalkan = [...pasti(babak.pasangan), ...pasti(babak.anak), ...pasti(babak.orangTua), ...pasti(babak.lain)];
   return (
     <>
       {babak.nomor === 0 ? t('hitung.periksa.babak_pembuka_pertama', { nama }) : t('hitung.periksa.babak_pembuka_lanjut', { nama, pemilik })}
       {ditinggalkan.length > 0 && ` ${t('hitung.periksa.meninggalkan', { daftar: gabung(ditinggalkan) })}`}
       {tiada.length > 0 && ` ${t('hitung.periksa.sudah_tiada', { daftar: awalKapital(gabung(tiada)) })}`}
-      {babak.belumPasti.length > 0 && <> <em>{t('hitung.periksa.belum_dipastikan_hidup', { daftar: awalKapital(gabung(babak.belumPasti)) })}</em></>}
+      {janin.length > 0 && ` ${t('hitung.periksa.janin_belum_lahir', { daftar: awalKapital(gabung(janin)) })}`}
+      {belumPastiHidup.length > 0 && <> <em>{t('hitung.periksa.belum_dipastikan_hidup', { daftar: awalKapital(gabung(belumPastiHidup)) })}</em></>}
       {babak.nomor > 0 && ` ${t('hitung.periksa.bagian_jadi_milik', { nama, pemilik })}`}
     </>
   );

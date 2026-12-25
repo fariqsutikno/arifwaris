@@ -117,7 +117,7 @@ penutup: Ahli waris selain keenam orang ini **dapat** gugur dalam keadaan terten
 Ada dua hal yang perlu dibedakan. Pertama, tidak pernah gugur bukan berarti bagiannya tidak pernah berkurang. Bagian ayah, ibu, suami, dan istri tetap dapat berkurang ([[#4]]). Kedua, tidak pernah gugur karena ahli waris lain bukan berarti kebal dari penghalang waris. Seorang anak yang membunuh ayahnya tetap tidak mewarisi karena keadaan tersebut termasuk hajb karena sifat ([[#2b]]).
 
 ```dasar
-Hal ini disepakati oleh empat madzhab, sebagaimana disebutkan dalam Raudhah ath-Thalibin (Syafi'i), al-Mughni (Hanbali), Tuhfat al-Muluk (Hanafi), dan 'Iqd al-Jawahir (Maliki).
+Hal ini disepakati oleh empat mazhab, sebagaimana disebutkan dalam Raudhah ath-Thalibin (Syafi'i), al-Mughni (Hanbali), Tuhfat al-Muluk (Hanafi), dan 'Iqd al-Jawahir (Maliki).
 rujukan: R06-2
 ```
 

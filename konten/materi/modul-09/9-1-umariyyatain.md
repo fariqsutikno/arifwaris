@@ -26,7 +26,7 @@ Al-'Umariyyatain | ibu dan sepertiga yang perlu diperjelas -> #1
 
 ## Sepertiga yang perlu diperjelas
 
-Seorang perempuan wafat meninggalkan suami, ayah, dan ibu saja. Suami mendapat 1/2. Jika ibu langsung diberi 1/3 seluruh harta, ayah hanya memperoleh 1/6. Namun, menurut keputusan 'Umar yang diikuti madzhab Syafi'i dan jumhur, ibu mendapat 1/3 dari **sisa sesudah suami**, sehingga ayah mendapat dua kali bagian ibu.
+Seorang perempuan wafat meninggalkan suami, ayah, dan ibu saja. Suami mendapat 1/2. Jika ibu langsung diberi 1/3 seluruh harta, ayah hanya memperoleh 1/6. Namun, menurut keputusan 'Umar yang diikuti mazhab Syafi'i dan jumhur, ibu mendapat 1/3 dari **sisa sesudah suami**, sehingga ayah mendapat dua kali bagian ibu.
 
 ```kasus
 judul: Studi kasus
@@ -39,7 +39,7 @@ harapan: SUAMI 3, AYAH 2, IBU 1; ashl 6
 
 ```tebak
 tanya: Suami mengambil 1/2. Jika kamu ibu, "sepertiga" itu sepertiga dari apa: seluruh harta atau sisa sesudah suami? Tebak dulu, lalu cocokkan dengan ayat.
-jawab: Menurut 'Umar dan madzhab Syafi'i, sepertiga dari sisa sesudah suami, jadi ibu 1/6 dari seluruh harta. Ayat memakai kata "sepertiga"; dasar hitungnya diputuskan dalam putusan 'Umar.
+jawab: Menurut 'Umar dan mazhab Syafi'i, sepertiga dari sisa sesudah suami, jadi ibu 1/6 dari seluruh harta. Ayat memakai kata "sepertiga"; dasar hitungnya diputuskan dalam putusan 'Umar.
 ```
 
 ```ayat

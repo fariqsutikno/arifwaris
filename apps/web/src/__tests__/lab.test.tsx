@@ -1,6 +1,8 @@
 import { fireEvent, render, screen, within } from '@testing-library/react';
 import { beforeEach, expect, test, vi } from 'vitest';
+import { simpanIsianSoal } from '../isianSoal';
 import { kasusBaru } from '../kasus';
+import { daftarSoalHitung } from '../konten/sumber';
 import { SUSUNAN_CEPAT, kasusDariSusunan } from '../lab';
 import { AwalHitung } from '../layar/AwalHitung';
 import { DaftarKasus } from '../layar/lab/DaftarKasus';
@@ -10,6 +12,8 @@ import { HalamanRiwayat } from '../layar/Riwayat';
 import { catatRiwayat, hapusRiwayat } from '../riwayat';
 import { bacaTersimpan, simpanKasus } from '../tersimpan';
 
+/** Kode soal bank asli; hurufnya memuat susunan keluarga. */
+const KODE_BANK = 'G1-B-000000000004J180';
 const sendiri = { jenis: 'sendiri' } as const;
 const kasusKe = (i: number) => {
   const dasar = kasusDariSusunan(SUSUNAN_CEPAT[0]!);
@@ -54,13 +58,6 @@ test('hero kasus yang baru memilih jenis kelamin tetap bisa dilanjutkan', () => 
   expect(screen.getByRole('button', { name: /Lanjutkan/ })).toBeTruthy();
 });
 
-test('hero kasus lengkap: pohon dengan hasil engine dan pita bagian', () => {
-  // Susunan dengan Ayah dan Ibu: bagian Orang tua baru lengkap bila kedua posisinya terisi.
-  const dasar = kasusDariSusunan(SUSUNAN_CEPAT.find(satu => satu.kunci === 'orang-tua-anak')!);
-  const { container } = render(<HeroLab kasusTerakhir={{ ...dasar, pintu: 'baru', hamilDijawab: Object.keys(dasar.graf.orang), tirkah: { ...dasar.tirkah, kotor: 240_000_000n } }} saatLanjut={() => {}} />);
-  expect(container.querySelector('.pita-bagian')).toBeTruthy();
-});
-
 // ── Kasusmu ──
 test('Kasusmu tanpa kasus: ringkas tidak dirender, halaman penuh memberi petunjuk', () => {
   const { container, unmount } = render(<DaftarKasus kasusSekarang={null} saatBuka={() => {}} ringkas />);
@@ -76,7 +73,7 @@ test('satu daftar: tersimpan (bernama) di depan, sementara sesudahnya, dengan st
   render(<DaftarKasus kasusSekarang={null} saatBuka={() => {}} ringkas />);
   expect(screen.getAllByRole('heading', { level: 3 }).map(el => el.textContent)).toEqual(['Keluarga T', 'Istri, Anak laki-laki, Anak perempuan']);
   expect(screen.getByText('Tersimpan')).toBeTruthy();
-  expect(screen.getByText(/Sementara · 30 hari lagi/)).toBeTruthy();
+  expect(screen.getByText('Sementara, 30 hari lagi')).toBeTruthy();
 });
 
 test('Simpan kasus sementara: beri nama lewat dialog, jadi tersimpan', () => {
@@ -116,11 +113,11 @@ test('Hapus kasus sementara dan tersimpan: ditanya dulu, lalu hilang dari semua 
   expect(screen.getAllByRole('heading', { level: 3 })).toHaveLength(1);
 });
 
-test('ringkas menampilkan 6 terbaru dan tautan ke semua bila lebih banyak', () => {
+test('ringkas menampilkan 3 terbaru, dengan tautan Lihat semua', () => {
   for (let i = 0; i < 8; i += 1) catatRiwayat(`k${i}`, kasusKe(i), Date.now() - i * 60_000, sendiri);
   render(<DaftarKasus kasusSekarang={null} saatBuka={() => {}} ringkas />);
-  expect(screen.getAllByRole('heading', { level: 3 })).toHaveLength(6);
-  expect(screen.getByRole('link', { name: /Lihat semua kasus \(8\)/ })).toBeTruthy();
+  expect(screen.getAllByRole('heading', { level: 3 })).toHaveLength(3);
+  expect(screen.getByRole('link', { name: 'Lihat semua' })).toBeTruthy();
 });
 
 test('halaman penuh: penyaring hanya bila dua jenis ada; cari hanya bila banyak; hapus semua sementara menyisakan tersimpan', () => {
@@ -149,21 +146,42 @@ test('halaman penuh: cari muncul bila lebih dari 8 kasus dan menyaring', () => {
 // ── Awal Lab ──
 const propsAwal = { kasusTersimpan: null, kirim: vi.fn(), saatLanjut: vi.fn(), saatBukaRiwayat: vi.fn(), saatImpor: vi.fn(), saatKerjakanSoal: vi.fn(), saatMulaiDari: vi.fn() };
 
-test('awal lab bersih: tiga bagian berbeda tujuan, tanpa Kasusmu, "Mulai dari nol" selalu ada', () => {
+test('awal lab bersih: Kasus baru dan strip latihan, tanpa Kasusmu, "Mulai dari nol" selalu ada', () => {
   render(<AwalHitung {...propsAwal} />);
-  expect(screen.getByRole('heading', { name: 'Mulai kasus baru' })).toBeTruthy();
-  expect(screen.getByRole('heading', { name: 'Berlatih dengan soal' })).toBeTruthy();
+  expect(screen.getByRole('heading', { name: 'Lab Hitung' })).toBeTruthy();
+  expect(screen.getByRole('heading', { name: 'Kasus baru' })).toBeTruthy();
+  expect(screen.getByRole('heading', { name: 'Mau latihan dulu?' })).toBeTruthy();
   expect(screen.queryByRole('heading', { name: 'Kasusmu' })).toBeNull();
-  expect(screen.getByRole('button', { name: /Mulai dari nol/ })).toBeTruthy();
-  expect(screen.getByRole('button', { name: /Buka berkas kasus/ })).toBeTruthy();
+  expect(screen.queryByRole('button', { name: /Lanjutkan/ })).toBeNull();
+  expect(screen.getByRole('button', { name: /^Mulai dari nol/ })).toBeTruthy();
+  expect(screen.getByRole('button', { name: 'Buka berkas kasus' })).toBeTruthy();
+  fireEvent.click(screen.getByRole('button', { name: 'Beri aku soal' }));
+  expect(screen.getByRole('dialog')).toBeTruthy();
 });
 
-test('ada kasus berjalan: muncul "Mulai dari nol" yang menegaskan kasusnya tetap ada', () => {
+test('soal terputus: strip hanya menyebut kode dan tingkat, Lanjutkan soal membukanya', () => {
+  const soal = daftarSoalHitung()[0]!;
+  simpanIsianSoal(soal.kode, { kepala: {}, sel: { x: { y: '1/2' } } }, 6);
+  const saatKerjakanSoal = vi.fn();
+  const { container } = render(<AwalHitung {...propsAwal} saatKerjakanSoal={saatKerjakanSoal} />);
+  expect(screen.getByRole('heading', { name: `Soal ${soal.kode} belum selesai` })).toBeTruthy();
+  expect(container.querySelector('.lab-latih p')!.textContent).toBe('Tingkat dasar, terisi 1 dari 6.');
+  fireEvent.click(screen.getByRole('button', { name: 'Lanjutkan soal' }));
+  expect(saatKerjakanSoal).toHaveBeenCalledWith(soal);
+});
+
+test('soal bank terputus: kode aslinya (memuat susunan keluarga) tidak tampil', () => {
+  simpanIsianSoal(KODE_BANK, { kepala: {}, sel: { x: { y: '1/2' } } }, 6);
+  const { container } = render(<AwalHitung {...propsAwal} />);
+  expect(screen.getByRole('heading', { name: 'Soal belum selesai' })).toBeTruthy();
+  expect(container.textContent).not.toContain(KODE_BANK);
+});
+
+test('ada kasus berjalan: ubin Mulai dari nol menegaskan kasusnya tetap ada', () => {
   const kirim = vi.fn();
   render(<AwalHitung {...propsAwal} kasusTersimpan={kasusKe(0)} kirim={kirim} />);
-  const tombol = screen.getByRole('button', { name: /Mulai dari nol/ });
-  expect(tombol.textContent).toMatch(/tetap ada di Kasusmu/);
-  fireEvent.click(tombol);
+  expect(screen.getByText(/tetap ada di Kasusmu/)).toBeTruthy();
+  fireEvent.click(screen.getByRole('button', { name: /^Mulai dari nol/ }));
   expect(kirim).toHaveBeenCalledWith({ jenis: 'ULANGI' });
 });
 

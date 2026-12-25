@@ -7,6 +7,7 @@ import type { GrafKeluarga, IdOrang } from '@waris/engine';
 import { persamaanKotakAshl } from './cerita.js';
 import { buatKonteks, type HasilOk, type Konteks, type Langkah } from './context.js';
 import { adaDzawilArham, buatSebutArham } from './dzawilArham.js';
+import type { SebutanOrang } from './people.js';
 import { rupiah } from './format.js';
 import { barisAshabah, barisFardh, barisMuaddah, bagianDipetakan } from './skrip.js';
 import { barisTanzilOrang } from './skripDzawilArham.js';
@@ -24,10 +25,10 @@ export interface PenjelasanOrang {
 
 const kunci = (nama: string) => `narasi.langkah.orang.${nama}`;
 
-export function jelaskanOrang(hasil: HasilOk, graf: GrafKeluarga, idOrang: IdOrang, opsi: { kamus: Kamus }): PenjelasanOrang | undefined {
+export function jelaskanOrang(hasil: HasilOk, graf: GrafKeluarga, idOrang: IdOrang, opsi: { kamus: Kamus; sebutanOrang?: SebutanOrang }): PenjelasanOrang | undefined {
   const dasar = buatKonteks(hasil, graf, { kamus: opsi.kamus, bahasa: 'id' });
   // Dzawil arham: orang disebut menurut posisi tanzilnya, bukan "kerabat" (sama dengan linimasanya).
-  const konteks = adaDzawilArham(hasil) ? { ...dasar, sebutan: { ...dasar.sebutan, sebut: buatSebutArham(dasar, graf, ids => dasar.sebutan.sebut(ids)) } } : dasar;
+  const konteks = adaDzawilArham(hasil) ? { ...dasar, sebutan: { ...dasar.sebutan, sebut: buatSebutArham(dasar, graf, ids => dasar.sebutan.sebut(ids), opsi.sebutanOrang) } } : dasar;
   if (!bagianDipetakan(konteks)) return undefined;
   const tanzil = konteks.daftarLangkah('DZAWIL_ARHAM_TANZIL').find(satu => satu.idOrang === idOrang);
   if (tanzil) return orangDzawilArham(konteks, idOrang, tanzil);

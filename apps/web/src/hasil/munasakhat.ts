@@ -40,9 +40,7 @@ export interface LangkahRantai {
 
 export function rantaiMunasakhat(hasil: HasilMunasakhatOk, hartaBersih: bigint, satuan: bigint): LangkahRantai[] {
   const babakIni = babakRantai(hasil);
-  const daftarKelompok = kelompokWafat(hasil);
-  let nomor = 0;
-  const nomorDari = babakIni.map(({ mayit }, indeks) => (indeks && isSekelompok(daftarKelompok, babakIni[indeks - 1]!.mayit, mayit) ? nomor : ++nomor));
+  const nomorDari = nomorBabak(hasil, babakIni);
   const indeksDari = new Map(babakIni.map(({ mayit }, indeks) => [mayit, indeks]));
   const rupiah = (pembilang: bigint, penyebut: bigint) => hartaBersih * pembilang / penyebut / satuan * satuan;
 
@@ -62,6 +60,13 @@ export function rantaiMunasakhat(hasil: HasilMunasakhatOk, hartaBersih: bigint, 
   }
   cocokkanJamiah(hasil, rantai);
   return rantai;
+}
+
+/** Nomor langkah yang tampil untuk tiap babak; anggota yang wafat bersamaan berbagi satu nomor [R13-10]. */
+export function nomorBabak(hasil: HasilMunasakhatOk, daftarBabak: BabakRantai[]): number[] {
+  const daftarKelompok = kelompokWafat(hasil);
+  let nomor = 0;
+  return daftarBabak.map(({ mayit }, indeks) => (indeks && isSekelompok(daftarKelompok, daftarBabak[indeks - 1]!.mayit, mayit) ? nomor : ++nomor));
 }
 
 type BagianMasalah = Omit<BagianLangkah, 'nominal' | 'diteruskanDiLangkah'>;

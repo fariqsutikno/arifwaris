@@ -208,6 +208,7 @@ wc -l < "$CAD/kunci-berubah.txt"      # 331
 3. Kunci baru: `pnpm konten:pulihkan`. Perintah ini menerbitkan **semua** isi snapshot yang belum terbit, termasuk konten selain diksi, dan tidak punya mode kering. 👤 Bila ada konten yang sengaja ditarik dari produksi, jangan jalankan; terbitkan kunci baru lewat portal.
 4. Kunci yang tidak dipakai lagi (`notifikasi.peringkat_*`, `notifikasi.pekan_*` lama, `narasi.langkah.tashih.rata.tanya_satu.*`) biarkan; tidak tampil di mana pun.
 5. 👤 29 butir konten ikut berubah di snapshot tetapi **tidak** ditimpa skrip karena sudah terbit: 3 FAQ (`apakah-data-yang-saya-isi-dikirim-ke-server`, `madzhab-apa-yang-dipakai`, `kasus-apa-yang-belum-bisa-dihitung`), 2 cheatsheet (`tabel-furudh-ahli-waris`, `ashl-aul-radd`), soal `K-03`, dan 23 `teks_edukasi`. Selaraskan lewat portal; FAQ data pribadi didahulukan.
+   Tambahan T338 (ejaan "mazhab"): FAQ `apakah-anak-angkat-mendapat-warisan`, `kalau-ahli-warisnya-hanya-anak-perempuan-sisa-hartanya-ke-mana`, `bagaimana-dengan-anak-dalam-kandungan-atau-orang-yang-hilang`, dan soal `K-01`. Jumlah kunci di atas dihitung sebelum T338; hitung ulang dengan perintah yang sama.
 
 Periksa: jalankan lagi butir 2, semua baris "sudah sama"; muat ulang web dua kali dan tidak ada kunci mentah (`hitung.xxx`) di Beranda, Hasil, Profil.
 **Mundur:** terbitkan lagi revisi lama kunci itu lewat portal.

@@ -22,6 +22,7 @@ import { bisaMerekam, mulaiRekam, taksiranMb, unduhVideo, namaBerkasRekaman, typ
 import { babakDi, selSampai, urutanLinimasa, visualTerakhir, type PeragaBabak } from './urutanLinimasa';
 import { bacaMentah, simpanMentah } from '../penyimpanan';
 import { angka, t } from '../terjemah';
+import { PohonPas } from './PanelPohon';
 import { suaraAktif } from '../tampilan';
 
 interface Props {
@@ -64,6 +65,7 @@ export function LangkahDemiLangkah({ linimasa: linimasaAsli, babak, ringkasanAkh
   const [kecepatan, setKecepatan] = useState<(typeof KECEPATAN)[number]>(() => KECEPATAN.find(nilai => String(nilai) === bacaMentah(KUNCI_KECEPATAN)) ?? 1); // HSL-073
   const [suaraNyala, setSuaraNyala] = useState(() => suaraAktif('hitung')); // HSL-056: ikut pengaturan suara global; tombol di Lainnya hanya menimpa untuk sesi ini
   const [diam, setDiam] = useState(false);
+  const pohonPas = <PohonPas pohon={pohon} />;
   const [lapisan, setLapisan] = useState<'pohon' | 'tabel' | null>(null);
   const [merekam, setMerekam] = useState(false);
   const [menungguRekam, setMenungguRekam] = useState(false);
@@ -269,8 +271,8 @@ export function LangkahDemiLangkah({ linimasa: linimasaAsli, babak, ringkasanAkh
       {pesanRekam && <p className="catatan-rekam" role="alert">{pesanRekam === 'gagal' ? t('langkah.rekam_gagal') : pesanRekam === 'ditolak' ? t('langkah.rekam_ditolak') : t('langkah.rekam_dihentikan')}</p>}
       <div className="badan-ldl">
         {sinema
-          ? <TampilanSinema linimasa={linimasa} urutan={urutan} indeks={indeks} babak={babak} ringkasanAkhir={ringkasanAkhir} sembunyiNominal={sembunyiNominal} pohon={pohon} kecepatan={kecepatan} />
-          : <TampilanTeks linimasa={linimasa} urutan={urutan} indeks={indeks} semua={semua} babak={babak} ringkasanAkhir={ringkasanAkhir} sembunyiNominal={sembunyiNominal} pohon={pohon} />}
+          ? <TampilanSinema linimasa={linimasa} urutan={urutan} indeks={indeks} babak={babak} ringkasanAkhir={ringkasanAkhir} sembunyiNominal={sembunyiNominal} pohon={pohonPas} kecepatan={kecepatan} />
+          : <TampilanTeks linimasa={linimasa} urutan={urutan} indeks={indeks} semua={semua} babak={babak} ringkasanAkhir={ringkasanAkhir} sembunyiNominal={sembunyiNominal} pohon={pohonPas} />}
       </div>
       <footer className="bawah-ldl">
         {sinema && !sudahDiputar && !semua && <p className="petunjuk-putar">{t('langkah.petunjuk_putar')}</p>}
@@ -307,7 +309,7 @@ export function LangkahDemiLangkah({ linimasa: linimasaAsli, babak, ringkasanAkh
       {lapisan && (
         <div className="lapisan-ldl" role="dialog" aria-label={lapisan === 'pohon' ? t('langkah.pohon_keluarga') : t('langkah.tabel_faraidh')}>
           <div className="atas-lainnya"><b>{lapisan === 'pohon' ? t('langkah.pohon_keluarga') : t('langkah.tabel_faraidh')}</b><button type="button" className="tautan-ldl" onClick={() => setLapisan(null)}>{t('umum.tutup')}</button></div>
-          {lapisan === 'pohon' ? pohon : (
+          {lapisan === 'pohon' ? pohonPas : (
             <div className="wadah-tabel"><TabelLangkah kolom={linimasa.tabel[nomorBabak]!} hasil={babak[nomorBabak]!.hasil} ringkasan={babak[nomorBabak]!.ringkasan} sembunyiNominal={sembunyiNominal} {...selSampai(linimasa, urutan, indeks, nomorBabak)} kini={new Set()} /></div>
           )}
         </div>
