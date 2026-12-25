@@ -214,7 +214,7 @@ function buangPenghubungYatim(kasus: Kasus, lewatLeluhur = false): Kasus {
     const daftar = Object.values(graf.orang);
     // Dengan `lewatLeluhur`: kakek-nenek dari ayah hanya berguna bila masih ada kerabat lain di bawahnya (LAB-026). Orang tua langsung almarhum
     // yang baru dihapus tetap ada supaya bisa dipilih lagi.
-    const garis = lewatLeluhur ? leluhurDan(graf.orang, almarhum) : almarhum;
+    const garis = lewatLeluhur ? new Set([...almarhum, ...leluhurDan(graf.orang, new Set([graf.idPewaris]))]) : almarhum;
     const orangTuaLangsung = new Set([...almarhum].flatMap(id => [graf.orang[id]?.idAyah, graf.orang[id]?.idIbu]));
     const yatim = daftar.find(orang => orang.penghubung && !(lewatLeluhur && orangTuaLangsung.has(orang.id))
       && daftar.every(anak => (anak.idAyah !== orang.id && anak.idIbu !== orang.id) || garis.has(anak.id)));

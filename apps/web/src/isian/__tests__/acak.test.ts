@@ -209,8 +209,7 @@ test.each(MODE)('kerabat dzawil arham bertahan dan tetap bisa dilengkapi (%s)', 
     // Perubahan nyata yang tidak menyangkut mereka: tambah anak laki-laki, hapus pasangan.
     const ubahan = [cobaTambah(kasus, 'PEWARIS', 'ANAK_LK')?.kasus];
     const pasangan = kasus.graf.pernikahan.flatMap(n => (n.idSuami === 'PEWARIS' ? [n.idIstri] : n.idIstri === 'PEWARIS' ? [n.idSuami] : []))[0];
-    // Pasangan yang berkartu sendiri dikecualikan: menghapusnya dari kelompok bersamaan ikut melenyapkan kerabat lain (cacat terpisah, belum diperbaiki).
-    if (pasangan && tempat(kasus, pasangan) && !kerabat.includes(pasangan) && !daftarAlmarhum(kasus).includes(pasangan)) ubahan.push(hapusOrang(kasus, tempat(kasus, pasangan)!, pasangan));
+    if (pasangan && tempat(kasus, pasangan) && !kerabat.includes(pasangan)) ubahan.push(hapusOrang(kasus, tempat(kasus, pasangan)!, pasangan));
     for (const diubah of ubahan) {
       if (!diubah) continue;
       const rapi = rapikanOrang(kasus, diubah);

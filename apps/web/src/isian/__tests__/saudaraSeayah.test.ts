@@ -1,6 +1,7 @@
 // Sesudah ayah atau ibu seorang almarhum dijawab, anak lain dari pasangan itu ditanyakan juga, bukan ditebak seibu atau sebapak. [KB 00 konvensi 4]
 import { describe, expect, it } from 'vitest';
 import type { IdOrang } from '@waris/engine';
+import { hapusBaris } from '../../isianBagian';
 import { kasusBaru, type Kasus } from '../../kasus';
 import { hapusOrang, jawabAnakSiapa, jawabPilihan, aturTetap, rapikanOrang } from '../perubahan';
 import { bagian, cari, lengkapi, semua, susun } from './keluargaUji';
@@ -64,4 +65,18 @@ it('tanpa saudara yang ayahnya belum tercatat, tidak ada pertanyaan tambahan', (
   const awal = susun(kasusBaru('P'), [PW, 'SUAMI', 'sebelum'], [PW, 'ANAK_LK', 'sesudah']);
   const kasus = jawabOrangTua(lengkapi(awal.kasus), 'ayah', awal.id[1]!, awal.id[0]!);
   expect(semua(kasus).filter(p => p.bentuk === 'anakSiapa')).toEqual([]);
+});
+
+// Menghapus pasangan tidak boleh memutus cabang paman demi almarhum yang lain.
+it('istri hidup + sepupu, cucu paman wafat sesudahnya: hapus istri, sepupu tetap mewarisi', () => {
+  // Pamannya tak pernah dicatat sendiri: ia penghubung yang dibuat demi sepupu.
+  const awal = susun(kasusBaru('L'), [PW, 'AYAH', 'sebelum'], [PW, 'IBU', 'sebelum'], [PW, 'ISTRI'], [PW, 'SEPUPU_KANDUNG']);
+  const [, , istri, sepupu] = awal.id as [IdOrang, IdOrang, IdOrang, IdOrang];
+  const cucu = susun(awal.kasus, [sepupu, 'ANAK_LK', 'sesudah']);
+  // Tanpa `lengkapi`: ia mengisi paman sebagai kakek si cucu, sehingga bukan penghubung lagi.
+  const idPaman = cucu.kasus.graf.orang[sepupu]!.idAyah!;
+  expect(cucu.kasus.graf.orang[idPaman]!.penghubung).toBe(true);
+  const sesudah = hapusBaris(cucu.kasus, istri);
+  expect(sesudah.graf.orang[sepupu]!.idAyah).toBe(idPaman);
+  expect(bagian(lengkapi(sesudah))).toEqual({ [sepupu]: '1/1' });
 });
