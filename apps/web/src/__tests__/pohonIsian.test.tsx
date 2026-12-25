@@ -20,7 +20,10 @@ const aturLayar = (lebar: number, tinggi: number) => act(() => {
   Object.assign(window, { innerWidth: lebar, innerHeight: tinggi });
   window.dispatchEvent(new Event('resize'));
 });
-afterEach(() => aturLayar(...LAYAR_AWAL));
+afterEach(() => {
+  vi.restoreAllMocks();
+  aturLayar(...LAYAR_AWAL);
+});
 
 const ahmad = (): Kasus => {
   const kasus = kasusBaru('L');
@@ -304,7 +307,6 @@ test('layar penuh diputar: pas ulang selama belum di-zoom atau digeser sendiri',
   const awal = geseran();
   aturLayar(812, 375);
   expect(geseran()).not.toBe(awal);
-  vi.restoreAllMocks();
 });
 
 test('layar penuh diputar sesudah digeser sendiri: zoom dan geseran dipertahankan; "Pas ke layar" mengaktifkan lagi', () => {
@@ -320,5 +322,9 @@ test('layar penuh diputar sesudah digeser sendiri: zoom dan geseran dipertahanka
   const pas = geseran();
   aturLayar(375, 812);
   expect(geseran()).not.toBe(pas);
-  vi.restoreAllMocks();
+});
+
+test('aturan contoh legenda ditulis sebelum warna .w-*, supaya garis putus-putus dan garis ganda tidak tertimpa', () => {
+  const css = readFileSync(join(__dirname, '../gaya/pohonKeluarga.css'), 'utf8');
+  expect(css.indexOf('.legenda-pohon .contoh{')).toBeLessThan(css.indexOf('.contoh.w-'));
 });

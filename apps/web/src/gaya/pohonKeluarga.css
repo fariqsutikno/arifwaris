@@ -18,6 +18,8 @@
 .pohon-baru .lambang{flex:none;display:grid;place-items:center;width:26px;height:26px;font:700 13px/1 var(--font-sans);color:var(--putih)}
 .pohon-baru .lambang.L{border-radius:50%;background:var(--penanda-laki)}
 .pohon-baru .lambang.P{border-radius:50%;background:var(--penanda-perempuan)}
+/* Contoh legenda harus sebelum .w-*: spesifisitasnya sama, jadi gaya garis di bawah yang menang. */
+.pohon-baru .legenda-pohon .contoh{box-sizing:border-box;width:22px;height:16px;border:2px solid;border-radius:4px}
 .pohon-baru .simpul.w-almarhum,.pohon-baru .contoh.w-almarhum{background:var(--pohon-pemilik);border-color:var(--putih)}
 .pohon-baru .simpul.w-dapat,.pohon-baru .contoh.w-dapat{background:var(--pohon-dapat);border-color:var(--pohon-dapat-garis)}
 .pohon-baru .simpul.w-tidak-dapat,.pohon-baru .contoh.w-tidak-dapat{background:var(--putih);border-color:var(--pohon-tidak-garis)}
@@ -29,7 +31,6 @@
 .pohon-baru .simpul .buka{text-decoration:underline;text-underline-offset:3px;font-weight:600}
 .pohon-baru .legenda-pohon{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px 14px;font:400 13px/1.3 var(--font-sans);color:var(--putih)}
 .pohon-baru .legenda-pohon li{display:flex;align-items:center;gap:6px}
-.pohon-baru .legenda-pohon .contoh{box-sizing:border-box;width:18px;height:14px;border:2px solid;border-radius:4px}
 .pohon-baru .legenda-pohon .lambang{width:18px;height:18px;font-size:11px}
 .pohon-baru.pohon-samping .legenda-pohon{margin-top:14px;justify-content:center}
 .pohon-baru .pohon-penuh-isi .bagan{margin:24px 30px}
