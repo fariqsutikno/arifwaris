@@ -11,6 +11,7 @@ import { hitungSisaHak, orangDalamKejadian, type IdOrang, type Pertanyaan, type 
 import { TAUTAN_LAPORAN } from '../konten/umum';
 import type { RepositoriBagikan } from '@waris/data';
 import { acakDariBenih } from '../acakBerbenih';
+import { idAcak } from '../idAcak';
 import { keJson, type Kasus } from '../kasus';
 import { TOTAL_LANGKAH, type Aksi } from '../keadaan';
 import { jalankan, jenisSoalDari, nomorDariUrutan, konteksDariTampil, namaKasusDariJejak, pilihJangkar, susunSoalGharqa, susunTabelSoal, type HasilOk, type IdSoal, type KejadianPercobaan, type NamaKasus, type PercobaanTabel } from '@waris/latihan';
@@ -314,13 +315,13 @@ function HasilOkLayar({ kasus, idSesi, tujuan, kirim, saatDikerjakan, soal, urut
     if (!soal) return;
     naikkanPercobaanSoal(soal.id);
     setKosongkanKe(n => n + 1);
-    sesiSoal.current = { id: crypto.randomUUID(), mulai: Date.now() };
+    sesiSoal.current = { id: idAcak(), mulai: Date.now() };
     bantuanPercobaan.current = { petunjuk: false, dibuka: 0 };
     catat('buka');
   };
   // ── Kejadian percobaan (S4): satu sesi per soal yang dibuka; Periksa berulang berbagi id sesi.
   // Kosongkan yang memulai percobaan baru = sesi baru (id + waktu mulai), supaya server tidak mencampur dua percobaan.
-  const sesiSoal = useRef({ id: crypto.randomUUID(), mulai: waktuHitung });
+  const sesiSoal = useRef({ id: idAcak(), mulai: waktuHitung });
   // Bar kerja (T2): hanya selama soal bertabel sedang ditebak. Waktu aktif diteruskan dari isian tersimpan (Lanjutkan).
   const kerjaAktif = !!soal && adaTabelSoal && sedangMenebak;
   const pengaturanKerja = useMemo(() => (soal ? bacaPengaturanKerja(soal.id) : null), [soal?.id]); // eslint-disable-line react-hooks/exhaustive-deps
@@ -356,7 +357,7 @@ function HasilOkLayar({ kasus, idSesi, tujuan, kirim, saatDikerjakan, soal, urut
   const catat = (aksi: KejadianPercobaan['aksi'], bagian: Partial<Pick<KejadianPercobaan, 'isian' | 'jangkar' | 'hasilKolom' | 'benarSemua' | 'bantuan' | 'detikAktif'>> = {}) => {
     if (!soal) return;
     catatPercobaan({
-      id: crypto.randomUUID(), idSesiSoal: sesiSoal.current.id, soalId: soal.id, revisiSoal: soal.revisiId, jenisSoal: jenisSoalDari(kasus, tampil),
+      id: idAcak(), idSesiSoal: sesiSoal.current.id, soalId: soal.id, revisiSoal: soal.revisiId, jenisSoal: jenisSoalDari(kasus, tampil),
       mode: 'latihan', konteks: { jenis: 'mandiri' }, aksi, isian: null, jangkar: null, hasilKolom: null, benarSemua: false,
       dimulaiPada: new Date(sesiSoal.current.mulai).toISOString(),
       // 'bawaan' = KONFIGURASI_BAWAAN, satu-satunya konfigurasi khilaf internal yang dipakai jalankan().
