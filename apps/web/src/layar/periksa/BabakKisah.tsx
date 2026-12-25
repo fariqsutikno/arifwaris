@@ -11,6 +11,7 @@ import { posisiWafat, wakilKejadian } from '../../urutan';
 import { kematianSebelum, type BabakKisah as DataBabak } from '../../kisah';
 import { bisaDiubah, daftarKartu } from '../../isian/pertanyaan';
 import { sebutanDariSaya } from '../../sebutan';
+import { sebutan } from '../../isian/sebutan';
 import { aturTahunWafat } from '../../silsilah';
 import { t } from '../../terjemah';
 import { Ikon } from '../../ui/Ikon';
@@ -36,6 +37,8 @@ export function BabakKisah({ kasus, babak, ubah, kirim, terbuka, saatBuka, saatT
     else if (pernahTerbuka.current) { pernahTerbuka.current = false; tombolUbah.current?.focus(); }
   }, [terbuka]);
   const judulBabak = t('hitung.periksa.babak_wafat', { nama });
+  // Wafat bersamaan baru ketahuan di langkah Keluarga, sesudah langkah Harta terlewati.
+  const belumBerharta = babak.nomor === 0 ? (kasus.gharqa?.anggota ?? []).filter(id => id !== babak.idMayit && !kasus.gharqa!.tirkah[id]) : [];
   return (
     <article className="babak" id={`babak-${babak.idMayit}`} aria-labelledby={idJudul}>
       <div className="babak-kepala">
@@ -48,6 +51,8 @@ export function BabakKisah({ kasus, babak, ubah, kirim, terbuka, saatBuka, saatT
       </div>
       <div className="tubuh">
         <p data-testid="narasi">{narasi(kasus, babak, nama, pemilik)}</p>
+        {belumBerharta.map(id => <button key={id} type="button" className="aksi-teks"
+          onClick={() => kirim({ jenis: 'KE_LANGKAH', langkah: 2, fokus: id, dariPeriksa: true })}>{t('hitung.periksa.isi_harta', { nama: sebutan(kasus, id) })}</button>)}
         {/* Cerita dulu, pohon dilipat di bawahnya (PRK-004): yang dicari di Periksa adalah kisahnya. */}
         <details className="mini-pohon"><summary>{t('hitung.periksa.lihat_pohon_babak')}</summary><PohonKecil kasus={kasus} babak={babak} /></details>
       </div>

@@ -40658,6 +40658,41 @@
    "id": "Sudah baligh atau belum?",
    "ar": null,
    "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.isian.kartu.bersamaan",
+   "halaman": "hitung",
+   "id": "{orang} wafat bersamaan dengan {pertama}, atau tidak ada yang tahu siapa lebih dulu, jadi hartanya dibagi sendiri.",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.periksa.isi_harta",
+   "halaman": "hitung",
+   "id": "Isi harta {nama}",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.harta_bersamaan.tidak_punya",
+   "halaman": "hitung",
+   "id": "{nama} tidak punya harta (Rp 0)",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.harta_bersamaan.nol",
+   "halaman": "hitung",
+   "id": "Dicatat: {nama} tidak punya harta (Rp 0).",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.harta_bersamaan.tersimpan",
+   "halaman": "hitung",
+   "id": "Data {daftar} tetap tersimpan, dan tampil lagi di langkah Keluarga bila harta {nama} diisi lebih dari Rp 0.",
+   "ar": null,
+   "versiTerbit": 873
   }
  ]
 }

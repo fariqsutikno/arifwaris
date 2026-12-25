@@ -4,14 +4,14 @@
 import type { IdOrang, Orang } from '@waris/engine';
 import { hapusAhliWaris } from '../checklist';
 import { rapikanKeadaan, type Kasus } from '../kasus';
-import { daftarAlmarhum } from '../keadaanDasar';
+import { daftarPemilikHarta } from '../keadaanDasar';
 import { orangTerputus } from '../keadaanOrang';
 
 export const hapusOrangDariKasus = (kasus: Kasus, id: IdOrang): Kasus => hapusBiasa(kasus, [id]);
 
 /** Penghubung yang tak lagi menghubungkan siapa pun selain almarhum (mis. ayah yang dibuat demi seorang paman) ikut dibuang. */
 function buangPenghubungYatim(kasus: Kasus, lewatLeluhur = false): Kasus {
-  const almarhum = new Set(daftarAlmarhum(kasus));
+  const almarhum = new Set(daftarPemilikHarta(kasus));
   let graf = kasus.graf;
   for (;;) {
     const daftar = Object.values(graf.orang);

@@ -70,7 +70,7 @@ export function Wizard({ keadaan, kirim }: { keadaan: KeadaanAplikasi; kirim: (a
   };
   // Periksa nyata: aksi utama dan status menurut kelengkapan Keluarga dan hal yang belum pasti (rencana 4, P1).
   const periksa = nyata && langkah === TOTAL_LANGKAH && kasus ? statusPeriksa(kasus) : null;
-  const dariPeriksa = nyata && langkah === 3 && !!keadaan.dariPeriksa;
+  const dariPeriksa = nyata && (langkah === 2 || langkah === 3) && !!keadaan.dariPeriksa;
   const lihatDiKeluarga = (idTanya?: string, fokus?: IdOrang) => kirim({ jenis: 'KE_LANGKAH', langkah: 3, dariPeriksa: true,
     ...(idTanya ? { fokusTanya: idTanya } : {}), ...(fokus ? { fokus } : {}) });
   const saatKlikPeriksa = () => {
@@ -116,7 +116,7 @@ export function Wizard({ keadaan, kirim }: { keadaan: KeadaanAplikasi; kirim: (a
           saatUbahNama={nama => ubah(k => ubahNamaPewaris(k, nama))}
           saatUbahTahun={tahun => ubah(k => aturTahunWafat(k, k.graf.idPewaris, tahun))}
           saatPilihPintu={pintu => ubah(k => ({ ...k, pintu }))} tandaiKurang={tertahan} />}
-        {kasus && langkah === 2 && <><LangkahHarta kasus={kasus} ubah={ubah} tandaiKurang={tertahan} /><KewajibanOpsional kasus={kasus} ubah={ubah} /></>}
+        {kasus && langkah === 2 && <><LangkahHarta kasus={kasus} ubah={ubah} tandaiKurang={tertahan} fokus={keadaan.fokus} /><KewajibanOpsional kasus={kasus} ubah={ubah} /></>}
         {kasus && isiKeluarga && <LangkahKeluarga kasus={kasus} ubah={ubah} tertahan={tertahanIsian} tempatKemajuan={tempatKemajuan} saatKartu={setSedangDiisi}
           fokusOrang={fokusOrang ?? (keadaan.fokus ? { id: keadaan.fokus, kali: 0 } : undefined)} fokusTanya={keadaan.fokusTanya} />}
         {kasus && langkah === 3 && !nyata && <LatihanAhliWaris kasus={kasus} ubah={ubah} {...(keadaan.fokus ? { fokus: keadaan.fokus } : {})} />}

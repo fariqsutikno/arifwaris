@@ -4,6 +4,7 @@
 import type { CSSProperties, ReactNode } from 'react';
 import { ubahNama } from '../../checklist';
 import type { Kasus } from '../../kasus';
+import { daftarAlmarhum } from '../../keadaanDasar';
 import type { Kartu, Pertanyaan } from '../../isian/pertanyaan';
 import { sebutan } from '../../isian/sebutan';
 import { t } from '../../terjemah';
@@ -38,13 +39,16 @@ export function KartuAlmarhum({ kasus, daftarKartu, nomor, aktif, gambarAktif, s
     );
   }
   const idJudul = `judul-${milik}`;
+  // -1 = wafat bersamaan dengan almarhum pertama: hartanya sendiri, bukan terusan.
+  const giliran = daftarAlmarhum(kasus).indexOf(milik);
   const heading = <h2 id={idJudul}>{judul}</h2>;
   const nama = kasus.graf.orang[milik]!.nama ?? '';
   return (
     <section className="grup" aria-labelledby={idJudul}>
       <div><span className="label">{daftarKartu.length > 1 ? t('hitung.isian.kartu.nomor', { nomor: nomor + 1, total: daftarKartu.length }) : t('hitung.isian.kartu.keluarga')}</span></div>
       {nomor === 0 ? heading : <JudulBernama siapa={M} minta={!nama} nilai={nama} saatIsi={isi => simpanNama({ ...kasus, graf: ubahNama(kasus.graf, milik, isi) })}>{heading}</JudulBernama>}
-      {nomor > 0 && <p className="kecil redup sebab-kartu">{nomor === 1 ? t('hitung.isian.kartu.diteruskan', { orang: sebelumnya }) : t('hitung.isian.kartu.diteruskan_belum_dibagi')}</p>}
+      {nomor > 0 && <p className="kecil redup sebab-kartu">{giliran < 0 ? t('hitung.isian.kartu.bersamaan', { orang: M, pertama: sebutan(kasus, kasus.graf.idPewaris) })
+        : giliran === 1 ? t('hitung.isian.kartu.diteruskan', { orang: sebutan(kasus, kasus.graf.idPewaris) }) : t('hitung.isian.kartu.diteruskan_belum_dibagi')}</p>}
       <ul className="deret-tanya">
         {daftar.map(p => {
           const susulan = p.tambahan ? ' susulan' : '';

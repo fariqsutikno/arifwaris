@@ -6,7 +6,7 @@ import { KONFIGURASI_BAWAAN, orangDalamKejadian, turunkanPeran, type IdOrang, ty
 import { daftarPeranDari } from '@waris/latihan';
 import { hapusAhliWaris, labelOrangChecklist, tambahOrangBaru } from './checklist';
 import { kapital, sebutan } from './isian/sebutan';
-import { babakAsal, daftarAlmarhum, keadaanOrang, kerabatDari } from './keadaanDasar';
+import { babakAsal, daftarAlmarhum, daftarPemilikHarta, keadaanOrang, kerabatDari } from './keadaanDasar';
 import { rapikanKeadaan, saringUrutanWafat, type Kasus } from './kasus';
 import { t } from './terjemah';
 
@@ -30,7 +30,7 @@ export const KHUNTSA_MUNGKIN: KunciAhliWaris[] = ['ANAK_LK', 'ANAK_PR', 'CUCU_LK
 export function bolehKhuntsa(kasus: Kasus, idOrang: IdOrang): boolean {
   const beristriAtauBersuami = kasus.graf.pernikahan.some(n => n.idSuami === idOrang || n.idIstri === idOrang);
   const beranak = Object.values(kasus.graf.orang).some(o => o.idAyah === idOrang || o.idIbu === idOrang);
-  return !beristriAtauBersuami && !beranak && daftarAlmarhum(kasus).some(mayit =>
+  return !beristriAtauBersuami && !beranak && daftarPemilikHarta(kasus).some(mayit =>
     (KHUNTSA_MUNGKIN as string[]).includes(daftarPeranDari(kasus.graf, mayit)[idOrang]?.kunci ?? ''));
 }
 

@@ -7,7 +7,7 @@ import {
 } from '@waris/engine';
 import { adaBelumPasti, keInputEngine } from '@waris/latihan';
 import type { Kasus } from '../kasus';
-import { daftarAlmarhum, keadaanOrang, sekali } from '../keadaanDasar';
+import { berhartaBersamaan, daftarAlmarhum, daftarPemilikHarta, keadaanOrang, sekali } from '../keadaanDasar';
 import { t } from '../terjemah';
 import { sudahWafatSaat } from './kerabat';
 import { daftarKartu } from './pertanyaan';
@@ -116,8 +116,9 @@ const tidakDariSemua = (kasus: Kasus): HasilHarta => ({
 /** Yang wafat belakangan hanya bisa mewarisi harta almarhum sampai kejadian wafatnya sendiri. */
 function hartaYangMungkin(kasus: Kasus, id: IdOrang): IdOrang[] {
   const kejadianKe = kasus.urutanWafat.findIndex(satu => orangDalamKejadian([satu]).includes(id));
-  if (kejadianKe < 0) return daftarAlmarhum(kasus);
-  return [kasus.graf.idPewaris, ...orangDalamKejadian(kasus.urutanWafat.slice(0, kejadianKe + 1))].filter(mayit => mayit !== id);
+  const mungkin = kejadianKe < 0 ? daftarPemilikHarta(kasus)
+    : [kasus.graf.idPewaris, ...berhartaBersamaan(kasus), ...orangDalamKejadian(kasus.urutanWafat.slice(0, kejadianKe + 1))];
+  return mungkin.filter(mayit => mayit !== id);
 }
 
 function hasilSatuHarta(kasus: Kasus, mayit: IdOrang, id: IdOrang): HasilHarta {

@@ -1,15 +1,13 @@
 // Kapan seseorang wafat terhadap seorang almarhum, dan kelompok yang wafat bersamaan. Menerima Kasus; menyerahkan
 // jawaban waktunya, alasan pilihan yang tidak bisa dipakai, atau Kasus baru dengan kelompok digabung atau dipisah.
 
-import { orangDalamKejadian, type IdOrang, type InputTirkah, type KeadaanGharqa, type KejadianWafat } from '@waris/engine';
+import { orangDalamKejadian, type IdOrang, type KeadaanGharqa, type KejadianWafat } from '@waris/engine';
 import { rapikanKeadaan, type Kasus } from '../kasus';
 import { keadaanOrang, type KeadaanTampil } from '../keadaanDasar';
 import { t } from '../terjemah';
 import { gabung, sebutan } from './sebutan';
 
 export type Waktu = 'sebelum' | 'sesudah' | 'sesudahDibagi' | 'serentak' | 'tidakDiketahui';
-
-const TIRKAH_KOSONG: InputTirkah = { kotor: 0n, tajhiz: 0n, hutang: 0n, wasiat: 0n };
 
 /** Keadaan gharqa yang lebih rinci (dari Periksa) bagi isian sama dengan "tidak ada yang tahu". */
 export const waktuBersama = (keadaan: KeadaanGharqa): 'serentak' | 'tidakDiketahui' => (keadaan === 'serentak' ? 'serentak' : 'tidakDiketahui');
@@ -78,7 +76,8 @@ const sekejadian = (kasus: Kasus, id: IdOrang): IdOrang[] => {
 /** Anggota kelompok almarhum pertama tercatat wafat di graf; yang di urutan wafat tercatat hidup (bentuk Kasus). */
 function gabungAlmarhumPertama(kasus: Kasus, anggota: IdOrang[], keadaan: KeadaanGharqa): Kasus {
   const lain = anggota.filter(id => id !== kasus.graf.idPewaris);
-  const tirkah = Object.fromEntries(lain.map(id => [id, kasus.gharqa?.tirkah[id] ?? TIRKAH_KOSONG]));
+  // Harta yang belum diisi tidak diberi nilai: berbeda dari Rp 0.
+  const tirkah = kasus.gharqa?.tirkah ?? {};
   const dasar = aturStatus(lepasTanda(kasus, anggota), lain, 'wafat');
   return rapikanKeadaan({ ...dasar, urutanWafat: dasar.urutanWafat.filter(satu => !anggota.some(id => memuat(satu, id))),
     gharqa: { anggota, keadaan, tirkah } });

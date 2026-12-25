@@ -4,7 +4,7 @@
 import { orangDalamKejadian, type IdOrang, type KunciAhliWaris } from '@waris/engine';
 import { daftarInduk } from '../checklist';
 import { rapikanKeadaan, saringUrutanWafat, type Kasus } from '../kasus';
-import { daftarAlmarhum, keadaanOrang, pasanganDari, sekali } from '../keadaanDasar';
+import { daftarPemilikHarta, keadaanOrang, pasanganDari, sekali } from '../keadaanDasar';
 import { hapusOrangDariKasus } from './hapus';
 
 export { anakDari, pasanganDari, sekali } from '../keadaanDasar';
@@ -49,7 +49,7 @@ export const orangNyata = ({ graf }: Kasus): IdOrang[] =>
 
 /** Pasangan yang wafat lebih dulu di urutan almarhum sudah ditanyakan anaknya di kartu `ortu` sendiri. */
 export function ditanyaDiKartuSendiri(kasus: Kasus, ortu: IdOrang, ortuLain: IdOrang): boolean {
-  const urutan = daftarAlmarhum(kasus);
+  const urutan = daftarPemilikHarta(kasus);
   return urutan.includes(ortu) && urutan.includes(ortuLain) && urutan.indexOf(ortuLain) < urutan.indexOf(ortu);
 }
 

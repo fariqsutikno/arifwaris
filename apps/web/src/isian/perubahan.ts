@@ -7,7 +7,7 @@ import { MAKS_ORANG } from '@waris/latihan';
 import { batasJumlah, tambahAhliWaris, ubahNama, ubahOrang } from '../checklist';
 import { aturPenyebabWafat, rapikanKeadaan, saringUrutanWafat, type Kasus } from '../kasus';
 import { keadaanTerpilih, pilihKeadaan, tandaiBelumDiisi, type PilihanKeadaan } from '../keadaanBaris';
-import { daftarAlmarhum, keadaanOrang } from '../keadaanDasar';
+import { berhartaBersamaan, daftarAlmarhum, daftarPemilikHarta, keadaanOrang } from '../keadaanDasar';
 import { bolehKhuntsa, calonIbuJanin, nikahkan, tambahJanin, terapkanKeadaan } from '../keadaanOrang';
 import { t } from '../terjemah';
 import { ditanyaDiKartuSendiri, orangDenganKunci, orangNyata, orangTetap, pasanganBerlaku, pasanganDari, tanpaJanin, tanpaOrang } from './kerabat';
@@ -105,6 +105,23 @@ export function jawabAda(kasus: Kasus, p: Pertanyaan, ada: boolean): Kasus {
   return catat(dasar, { [p.id]: ada ? 'ya' : 'tidak' });
 }
 
+// ─── Harta yang wafat bersamaan ───────────────────────────────────────────────
+
+/** `undefined` = belum diisi, berbeda dari Rp 0 yang dinyatakan sendiri. */
+export function aturHartaBersamaan(kasus: Kasus, id: IdOrang, kotor: bigint | undefined): Kasus {
+  const { [id]: lama, ...lain } = kasus.gharqa!.tirkah;
+  const tirkah = kotor === undefined ? lain : { ...lain, [id]: { tajhiz: 0n, hutang: 0n, wasiat: 0n, ...lama, kotor } };
+  return { ...kasus, gharqa: { ...kasus.gharqa!, tirkah } };
+}
+
+/** Yang hanya ditanyakan di kartu `id` dan sedang tak tampil karena hartanya tidak lebih dari Rp 0; datanya tetap disimpan. */
+export function tersimpanDiKartu(kasus: Kasus, id: IdOrang): IdOrang[] {
+  if (berhartaBersamaan(kasus).includes(id)) return [];
+  const bertempat = new Set(daftarKartu(kasus).flatMap(kartu => kartu.daftar.flatMap(p => p.orang)));
+  const kartu = daftarKartu(aturHartaBersamaan(kasus, id, 1n)).find(satu => satu.milik === id)!;
+  return kartu.daftar.flatMap(p => p.orang).filter(orang => !bertempat.has(orang));
+}
+
 // ─── Keadaan dan waktu wafat ──────────────────────────────────────────────────
 
 export function aturKeadaan(kasus: Kasus, p: Pertanyaan, id: IdOrang, pilihan: KeadaanDipilih): Kasus {
@@ -150,7 +167,7 @@ export function aturWaktu(kasus: Kasus, p: Pertanyaan, id: IdOrang, waktu: Waktu
 }
 
 /** "Sebelum/sesudah" di pertanyaan susulan (anak dari yang bukan almarhum) dibandingkan dengan almarhum pemilik kartunya. */
-const almarhumPembanding = (kasus: Kasus, p: Pertanyaan): IdOrang => (daftarAlmarhum(kasus).includes(p.milik) ? p.milik
+const almarhumPembanding = (kasus: Kasus, p: Pertanyaan): IdOrang => (daftarPemilikHarta(kasus).includes(p.milik) ? p.milik
   : daftarKartu(kasus).find(kartu => kartu.daftar.some(satu => satu.id === p.id))!.milik);
 
 function wafatLebihDulu(kasus: Kasus, id: IdOrang): Kasus {
@@ -364,7 +381,7 @@ function terhubungKeAlmarhum(kasus: Kasus): Set<IdOrang> {
  * ditanya. Bukan "pertanyaannya sedang tampil": pertanyaan hamil disembunyikan sementara selagi ada yang belum terisi.
  */
 function tanpaKehamilanBasi(kasus: Kasus): Kasus {
-  const basi = daftarJanin(kasus).filter(janin => !daftarAlmarhum(kasus).some(mayit =>
+  const basi = daftarJanin(kasus).filter(janin => !daftarPemilikHarta(kasus).some(mayit =>
     calonIbuJanin(saatWafat(tanpaJanin(kasus), mayit), mayit).some(({ idIbu, idAyahSah }) => idIbu === janin.idIbu
       && (kasus.jawaban?.[`hamil:${mayit}:${idIbu}`] === 'ya' || perluJanin(kasus, mayit, idIbu, idAyahSah)))));
   if (!basi.length) return kasus;

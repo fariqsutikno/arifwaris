@@ -6,7 +6,7 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import type { IdOrang } from '@waris/engine';
 import { keJson, rapikanKeadaan, TANDA_DARI_LUAR, type Kasus } from '../../kasus';
-import { daftarAlmarhum } from '../../keadaanDasar';
+import { daftarPemilikHarta } from '../../keadaanDasar';
 import { daftarKartu, ringkasKelengkapan, type Pertanyaan, sesuaikanLama } from '../../isian/pertanyaan';
 import { rapikanOrang } from '../../isian/perubahan';
 import { sebutan } from '../../isian/sebutan';
@@ -122,7 +122,7 @@ export function LangkahKeluarga({ kasus: tersimpan, ubah, tertahan, fokusOrang, 
           gambarAktif={p => {
             const berikut = belum.find(lain => lain.id !== p.id) ?? semua.find(lain => lain.menunggu && lain.id !== p.id);
             const kartuBerikut = berikut && kartu.find(k => k.daftar.includes(berikut))!;
-            return <PertanyaanTerbuka key={p.id} kasus={kasus} p={p} mayit={daftarAlmarhum(kasus).includes(p.milik) ? p.milik : satu.milik} baru={baru[p.id]}
+            return <PertanyaanTerbuka key={p.id} kasus={kasus} p={p} mayit={daftarPemilikHarta(kasus).includes(p.milik) ? p.milik : satu.milik} baru={baru[p.id]}
               tandai={tandai} disorot={disorot} bukaTanya={buka} ubahJawaban={ubahJawaban} simpanNama={simpanNama} saatLanjut={lanjut}
               labelLanjut={!kartuBerikut ? t('hitung.isian.selesai') : kartuBerikut === satu ? t('hitung.isian.lanjut') : t('hitung.isian.lanjut_keluarga', { nama: sebutan(kasus, kartuBerikut.milik) })} />;
           }} />

@@ -4,7 +4,7 @@
 import type { IdOrang, KunciAhliWaris } from '@waris/engine';
 import { batasJumlah, daftarDzawilArham, hitungIsian } from '../checklist';
 import { TANDA_DARI_LUAR, type Kasus } from '../kasus';
-import { daftarAlmarhum, keadaanOrang, sekali } from '../keadaanDasar';
+import { daftarAlmarhum, daftarPemilikHarta, keadaanOrang, sekali } from '../keadaanDasar';
 import { calonIbuJanin } from '../keadaanOrang';
 import { t } from '../terjemah';
 import { adaJatahDzawilArham } from '../ujiHipotetis';
@@ -63,7 +63,7 @@ export function sesuaikanLama(kasus: Kasus): Kasus {
 
 function susunSemua(kasus: Kasus): Kartu[] {
   const bersama: Susunan = { kasus, jawab: kasus.jawaban ?? {}, tercatat: new Set([kasus.graf.idPewaris]), ditanyaAgama: new Set(), ditanyaAnakSiapa: new Set(), anakDiketahui: new Set() };
-  const lembar = daftarAlmarhum(kasus).map((milik, urutan) => susunKartu(bersama, milik, urutan));
+  const lembar = daftarPemilikHarta(kasus).map((milik, urutan) => susunKartu(bersama, milik, urutan));
   // Sesudah semua kartu: yang sudah punya tempat (cucu di pertanyaan anak almarhum berikutnya) tidak direbut.
   tanyaDzawilArham(lembar[0]!);
   tanyaKamu(lembar);
@@ -77,7 +77,7 @@ function susunSemua(kasus: Kasus): Kartu[] {
 function susunKartu(bersama: Susunan, milik: IdOrang, urutan: number): Lembar {
   const { kasus } = bersama;
   const l: Lembar = { ...bersama, milik, urutan, M: sebutan(kasus, milik), laki: kasus.graf.orang[milik]!.jenisKelamin === 'L',
-    sudahLewat: new Set(daftarAlmarhum(kasus).slice(0, urutan + 1)), daftar: [] };
+    sudahLewat: new Set(daftarPemilikHarta(kasus).slice(0, urutan + 1)), daftar: [] };
   tanyaUrutan(l);
   const menikahDulu = pasanganWafatDulu(l);
   tanyaPasangan(l, menikahDulu);
@@ -100,8 +100,10 @@ function susunKartu(bersama: Susunan, milik: IdOrang, urutan: number): Lembar {
 
 /** Hanya bila ada dua orang yang wafat sesudah almarhum pertama. */
 function tanyaUrutan(l: Lembar): void {
-  if (l.urutan < 2) return;
-  const sebelumnya = daftarAlmarhum(l.kasus)[l.urutan - 1]!;
+  const rantai = daftarAlmarhum(l.kasus);
+  const giliran = rantai.indexOf(l.milik);
+  if (giliran < 2) return;
+  const sebelumnya = rantai[giliran - 1]!;
   const pasangan = [sebelumnya, l.milik].sort();
   const [a, b] = pasangan.map(id => kapital(sebutan(l.kasus, id))) as [string, string];
   const id = `urutan:${pasangan.join(':')}`;
@@ -284,7 +286,7 @@ function tanyaAnak(l: Lembar, dari: IdOrang, tingkat = 0): void {
       ...kalimatAnak(l, dari, semua.filter(anak => l.tercatat.has(anak)), tingkat) });
   }
   // Semua anak ditelusuri, juga yang barisnya ada di kartu lain. Almarhum berkartu ditanya di kartunya sendiri.
-  const berkartu = daftarAlmarhum(l.kasus);
+  const berkartu = daftarPemilikHarta(l.kasus);
   semua.filter(anak => !berkartu.includes(anak) && anaknyaDitanya(l, anak)).forEach(anak => tanyaAnak(l, anak, tingkat + 1));
 }
 
@@ -482,7 +484,7 @@ function tanyaAnakKerabat(l: Lembar, jenis: KunciAhliWaris[], kecuali: IdOrang[]
 }
 
 function tanyaAnakMereka(l: Lembar, orang: IdOrang[], tingkat: number): void {
-  const berkartu = daftarAlmarhum(l.kasus);
+  const berkartu = daftarPemilikHarta(l.kasus);
   orang.filter(satu => !berkartu.includes(satu) && anaknyaDitanya(l, satu)).forEach(satu => tanyaAnak(l, satu, tingkat));
 }
 

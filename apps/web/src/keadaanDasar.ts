@@ -21,6 +21,14 @@ export function sekali<Dasar extends object, Hasil>(hitung: (dasar: Dasar, kunci
 /** Almarhum pertama lalu yang wafat sesudahnya, urut wafat; anggota satu kelompok berurutan. */
 export const daftarAlmarhum = (kasus: Kasus): IdOrang[] => [kasus.graf.idPewaris, ...orangDalamKejadian(kasus.urutanWafat)];
 
+/** Yang wafat bersamaan dengan almarhum pertama dan hartanya sudah diisi lebih dari Rp 0. */
+export const berhartaBersamaan = (kasus: Kasus): IdOrang[] => (kasus.gharqa?.anggota ?? [])
+  .filter(id => id !== kasus.graf.idPewaris && (kasus.gharqa!.tirkah[id]?.kotor ?? 0n) > 0n);
+
+/** Yang hartanya dibagi sendiri, urut kartu: almarhum pertama, yang bersamaan dengannya dan berharta [R13-10], lalu rantai wafat. */
+export const daftarPemilikHarta = (kasus: Kasus): IdOrang[] =>
+  [kasus.graf.idPewaris, ...berhartaBersamaan(kasus), ...orangDalamKejadian(kasus.urutanWafat)];
+
 /** Orang yang punya peran (ahli waris, mahjub, atau dzawil arham) bila `idMayit` pewarisnya. */
 export function kerabatDari(kasus: Kasus, idMayit: IdOrang): IdOrang[] {
   const daftarPeran = daftarPeranDari(kasus.graf, idMayit);

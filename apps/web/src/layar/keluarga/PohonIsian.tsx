@@ -5,7 +5,7 @@ import { useMemo, useState } from 'react';
 import { orangDalamKejadian, type IdOrang } from '@waris/engine';
 import { buatSebutSimpul } from '../../checklist';
 import type { Kasus } from '../../kasus';
-import { daftarAlmarhum, keadaanOrang } from '../../keadaanDasar';
+import { daftarPemilikHarta, keadaanOrang } from '../../keadaanDasar';
 import { belumAdaSaatWafat, hasilTiapHarta, kartuLengkap, penerimaHarta } from '../../isian/pembagian';
 import { sudahWafatSaat } from '../../isian/kerabat';
 import { jelaskanOrang } from '../../isian/penjelasan';
@@ -29,7 +29,7 @@ const LEGENDA: Record<Warna, (pasti: boolean) => string> = {
 interface Props { kasus: Kasus; sedangDiisi: IdOrang; saatPilih: (id: IdOrang) => void }
 
 export function PohonIsian({ kasus, sedangDiisi, saatPilih }: Props) {
-  const almarhum = daftarAlmarhum(kasus);
+  const almarhum = daftarPemilikHarta(kasus);
   // Pilihan sendiri berlaku sampai pengguna pindah mengisi kartu lain.
   const [pilihan, setPilihan] = useState<{ saatMengisi: IdOrang; harta: IdOrang } | null>(null);
   if (pilihan && pilihan.saatMengisi !== sedangDiisi) setPilihan(null);
@@ -37,7 +37,7 @@ export function PohonIsian({ kasus, sedangDiisi, saatPilih }: Props) {
     : almarhum.includes(sedangDiisi) ? sedangDiisi : kasus.graf.idPewaris;
   const { isi, warna, pasti, penerima } = useMemo(() => bacaOrang(kasus, harta), [kasus, harta]);
   const dilipat = useMemo(() => ({
-    tetapTampil: (id: IdOrang) => daftarAlmarhum(kasus).includes(id) || !!penerima?.has(id),
+    tetapTampil: (id: IdOrang) => daftarPemilikHarta(kasus).includes(id) || !!penerima?.has(id),
     sudahWafat: (id: IdOrang) => keadaanOrang(kasus, id) === 'wafatSebelum' && !kasus.belumDiisi?.includes(id),
     adaBelumLengkap: (id: IdOrang) => !!kasus.belumDiisi?.includes(id),
   }), [kasus, penerima]);
