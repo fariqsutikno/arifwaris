@@ -656,3 +656,46 @@ describe('tanda "belum dikandung" yang bukan berasal dari jawaban kehamilan teta
     expect(sesudah.dikandungSetelahWafat).toBeUndefined();
   });
 });
+
+// I2: satu kehamilan disebut dua kali: "perempuan lain, dari Ayah", lalu istri lain Ayah itu sendiri dicatat.
+describe('istri lain ayah dicatat sesudah kehamilannya disebut lewat ayah', () => {
+  function istriDicatatBelakangan(saudara: 'SAUDARI_KANDUNG' | 'SAUDARA_KANDUNG', sebutDulu: boolean) {
+    let k: Kasus = { ...berharta(720n), madzhab: 'hanbali' };
+    let ayah: IdOrang; let ibu: IdOrang; let kerabat: IdOrang; let istri: IdOrang;
+    [k, ayah] = tetap(k, PW, 'AYAH', 'sesudah');
+    [k, ibu] = tetap(k, PW, 'IBU');
+    [k, kerabat] = tambah(lengkapiSebelum(k, `saudara:${PW}`), `saudara:${PW}`, saudara);
+    k = lengkapi(k);
+    const idLain = `hamilLain:${PW}`;
+    if (sebutDulu) k = terapkan(pilih(k, idLain, 'ada'), satu => centang(satu, tanya(satu, idLain), ayah, true));
+    [k, istri] = tambah(k, `pasangan:${ayah}`, 'ISTRI');
+    k = lengkapiSebelum(k, `hamil:${PW}:${istri}`);
+    return { k, ibu, kerabat, istri, idHamil: `hamil:${PW}:${istri}`, idLain };
+  }
+  const nilai = (kasus: Kasus, id: string) => tanya(kasus, id).pilihan!.map(([satu]) => satu);
+  const janinDi = (kasus: Kasus) => Object.values(kasus.graf.orang).filter(o => o.statusHidup === 'dalamKandungan');
+
+  test.each([['SAUDARI_KANDUNG', 105n, 435n], ['SAUDARA_KANDUNG', 175n, 365n]] as const)('[HNB] %s: "kehamilan yang sudah disebut" sama dengan hanya istri itu yang hamil', (saudara, bagianKerabat, mauquf) => {
+    const { k, ibu, kerabat, istri, idHamil, idLain } = istriDicatatBelakangan(saudara, true);
+    expect(nilai(k, idHamil)).toEqual(['sama', 'ya', 'tidak']);
+    const dipindah = pilih(k, idHamil, 'sama');
+    expect(janinDi(dipindah).map(o => o.idIbu)).toEqual([istri]);
+    expect([dipindah.jawaban![idHamil], dipindah.jawaban![idLain]]).toEqual(['ya', 'tidak']);
+    expect(nilai(dipindah, idHamil)).toEqual(['ya', 'tidak']);
+    const benar = { diberi: { [ibu]: 120n, [istri]: 60n, [kerabat]: bagianKerabat }, ditahan: mauquf };
+    expect(ditahan(lengkapi(dipindah))).toEqual(benar);
+    expect(ditahan({ ...lengkapi(dipindah), madzhab: 'syafii' })).toEqual({ diberi: { [ibu]: 120n, [istri]: 60n }, ditahan: 540n });
+    const pembanding = istriDicatatBelakangan(saudara, false);
+    expect(nilai(pembanding.k, pembanding.idHamil)).toEqual(['ya', 'tidak']);
+    expect(Object.values(ditahan(lengkapi(pilih(pembanding.k, pembanding.idHamil, 'ya'))).diberi)).toEqual(Object.values(benar.diberi));
+  });
+
+  test('"kehamilan lain" mencatat dua janin, dan masih bisa diganti; "Tidak" membiarkan yang sudah disebut', () => {
+    const { k, istri, idHamil } = istriDicatatBelakangan('SAUDARI_KANDUNG', true);
+    const dua = pilih(k, idHamil, 'ya');
+    expect(janinDi(dua)).toHaveLength(2);
+    expect(janinDi(pilih(dua, idHamil, 'sama')).map(o => o.idIbu)).toEqual([istri]);
+    expect(janinDi(pilih(dua, idHamil, 'tidak')).map(o => o.idIbu)).not.toContain(istri);
+    expect(janinDi(pilih(k, idHamil, 'tidak'))).toHaveLength(1);
+  });
+});

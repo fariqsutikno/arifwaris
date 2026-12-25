@@ -40889,6 +40889,20 @@
    "id": "perempuan yang hamil dari {orang}",
    "ar": null,
    "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.isian.pilihan.hamil_sudah_disebut",
+   "halaman": "hitung",
+   "id": "Ya, kehamilan yang sudah disebut",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.isian.pilihan.hamil_lain",
+   "halaman": "hitung",
+   "id": "Ya, kehamilan lain",
+   "ar": null,
+   "versiTerbit": 873
   }
  ]
 }

@@ -218,6 +218,7 @@ export function jawabPilihan(kasus: Kasus, p: Pertanyaan, nilai: string): Kasus 
   if (p.id === 'kamu') return catat({ ...kasus, saya: nilai === 'lain' ? null : nilai }, { kamu: nilai });
   // Ditolak batas: "ya" tidak dicatat, supaya tidak terbaca hamil tanpa janin.
   if (jenis === 'hamil' && nilai === 'ya' && alasanHamilPenuh(kasus, p)) return kasus;
+  if (jenis === 'hamil' && nilai === 'sama') return samakanKehamilan(kasus, milik, lain);
   if (jenis === 'urutan') return jawabUrutan(kasus, milik, lain, nilai);
   const terapkan: Record<string, () => Kasus> = {
     nikah: () => jawabNikah(kasus, milik, lain, nilai === 'ya'),
@@ -273,6 +274,21 @@ function jawabHamil(kasus: Kasus, milik: IdOrang, idIbu: IdOrang, hamil: boolean
   const { idAyahSah } = calonIbuJanin(saatWafat(tanpaJanin(kasus), milik), milik).find(satu => satu.idIbu === idIbu) ?? {};
   if (!lama) return tambahJanin(kasus, idIbu, idAyahSah);
   return idAyahSah && !lama.idAyah && !kasus.jawaban?.[`ayah:${lama.id}`] ? { ...kasus, graf: ubahOrang(kasus.graf, lama.id, { idAyah: idAyahSah }) } : kasus;
+}
+
+/** Janin yang tadinya disebut lewat ayahnya ternyata janin `idIbu`: semua kartu yang menyebutnya kini mengakui kehamilan `idIbu`. */
+function samakanKehamilan(kasus: Kasus, milik: IdOrang, idIbu: IdOrang): Kasus {
+  const { idAyahSah } = calonIbuDiKartu(kasus, milik).find(satu => satu.idIbu === idIbu) ?? {};
+  const janin = idAyahSah && janinLainDari(kasus, idAyahSah);
+  if (!janin) return kasus;
+  const penyebut = kartuPenyebut(kasus, idAyahSah);
+  const tercatatDua = daftarJanin(kasus).find(satu => satu.idIbu === idIbu);
+  const satuJanin = tercatatDua ? tanpaJaninItu(kasus, tercatatDua.id) : kasus;
+  const dipindah = tanpaIbuJanin({ ...satuJanin, graf: ubahOrang(satuJanin.graf, janin.id, { idIbu }) }, janin.idIbu!);
+  const tanpaCentang = penyebut.reduce((hasil, mayit) => tanpaJawaban(hasil, tandaDisebut(mayit, idAyahSah)), tanpaJawaban(dipindah, tandaJaninLain(janin.id)));
+  const tanpaPerempuanLain = penyebut.filter(mayit => !Object.keys(tanpaCentang.jawaban ?? {}).some(kunci => kunci.startsWith(tandaDisebut(mayit, ''))));
+  return catat(tanpaCentang, Object.fromEntries([
+    ...tanpaPerempuanLain.map(mayit => [`hamilLain:${mayit}`, 'tidak']), ...[...penyebut, milik].map(mayit => [`hamil:${mayit}:${idIbu}`, 'ya'])]));
 }
 
 const tanpaJaninItu = (kasus: Kasus, id: IdOrang): Kasus =>

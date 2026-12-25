@@ -694,7 +694,9 @@ function tanyaKehamilan(l: Lembar): void {
     if (!sudahDiakui) {
       if (!l.jawab[id] && ![idAyahSah, ...calonAyah].some(ayah => perluJanin(kasus, milik, idIbu, ayah))) continue;
       tanyaPilih(l, { id, pendek: t('hitung.isian.pendek.kehamilan', { orang }), teks: t('hitung.isian.tanya.hamil', { almarhum: l.M, orang }),
-        pilihan: [['ya', t('hitung.kanvas.ya')], ['tidak', t('hitung.kanvas.tidak')]] });
+        pilihan: [...(bisaKehamilanYangSama(kasus, milik, idIbu, idAyahSah)
+          ? [['sama', t('hitung.isian.pilihan.hamil_sudah_disebut')], ['ya', t('hitung.isian.pilihan.hamil_lain')]] as Array<[string, string]>
+          : [['ya', t('hitung.kanvas.ya')]] as Array<[string, string]>), ['tidak', t('hitung.kanvas.tidak')]] });
       if (l.jawab[id] !== 'ya') continue;
     }
     const janin = Object.values(kasus.graf.orang).find(satu => satu.statusHidup === 'dalamKandungan' && satu.idIbu === idIbu);
@@ -704,6 +706,10 @@ function tanyaKehamilan(l: Lembar): void {
     if (janin && (tetapTampil || ayahPenting(milik))) pilihOrangTua(l, janin.id, 'ayah', { orang: t('hitung.isian.sebut.janin_dari', { orang }) });
   }
 }
+
+/** Suaminya sudah disebut di "perempuan lain yang hamil": mungkin perempuan itu dia. Tidak mungkin bila kartu yang menyebutnya menjawab ia tidak hamil. */
+const bisaKehamilanYangSama = (kasus: Kasus, milik: IdOrang, idIbu: IdOrang, idSuami?: IdOrang): boolean => !!idSuami && !!janinLainDari(kasus, idSuami)
+  && !kartuPenyebut(kasus, idSuami).some(mayit => mayit !== milik && kasus.jawaban?.[`hamil:${mayit}:${idIbu}`] === 'tidak');
 
 /**
  * [R13-1] 13a.1: istri lain ayah, janda anak, dan istri kerabat lain tidak dicatat di isian; kehamilannya ditanyakan lewat
