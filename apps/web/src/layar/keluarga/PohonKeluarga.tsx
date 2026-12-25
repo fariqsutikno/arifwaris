@@ -35,6 +35,8 @@ interface Props {
 interface Bentuk { lebar: number; ruang: number; lambangSebaris: number }
 const BENTUK_LENGKAP: Bentuk = { lebar: 188, ruang: 129, lambangSebaris: 0 };
 const BENTUK_SAMPING: Bentuk = { lebar: 122, ruang: 104, lambangSebaris: 24 };
+/** Dipakai bila kotak biasa membuat pohonnya tidak muat di panel. */
+const BENTUK_RAPAT: Bentuk = { lebar: 100, ruang: 82, lambangSebaris: 24 };
 const HURUF_NAMA = { lebar: 8, tinggi: 17 };
 const HURUF_KECIL = { lebar: 6.3, tinggi: 15 };
 const TINGGI_KOTAK_MIN = 56;
@@ -43,7 +45,6 @@ const RUANG_TEPI_KOTAK = 18;
 const LEBAR_MAKS_SAMPING = 430;
 /** Lebih tinggi dari ini, ringkasan kasus di bawah pohon terdorong terlalu jauh; kelompoknya mulai dilipat. */
 const TINGGI_NYAMAN_SAMPING = 560;
-const TINGGI_MAKS_SAMPING = 900;
 /** Layar penuh: kotaknya boleh diperbesar sampai segini di layar lebar. */
 const ZOOM_PENUH_MAKS = 1.5;
 const LEBAR_LAJUR_PX = 128;
@@ -87,9 +88,10 @@ export function PohonKeluarga({ graf, isi, tetapTampil, sudahWafat, adaBelumLeng
   const [terakhirDibuka, setTerakhirDibuka] = useState<IdOrang | null>(null);
   const pembuka = useRef<HTMLElement | null>(null);
   const layar = useSyncExternalStore(pantauUkuran, bacaUkuran);
+  /** 0 = belum terukur. */
+  const [lebarPanel, setLebarPanel] = useState(0);
   const adaBelum = (kelompok: Lipatan) => !!adaBelumLengkap && kelompok.isi.some(adaBelumLengkap);
-  // Anak dari kotak "kakek nenek ke atas" ikut bertahan, supaya kotaknya tidak menggantung.
-  const jangan = (id: IdOrang, idAyah?: IdOrang) => tetapTampil(id) || adalahLipatan(id) || (!!idAyah && adalahLipatan(idAyah));
+  const jangan = (id: IdOrang) => tetapTampil(id) || adalahLipatan(id);
 
   const ukur = (susunan: GrafKeluarga, terlipat: Map<IdOrang, IdOrang[]>, bentuk: Bentuk, ringkas: Map<IdOrang, Lipatan>) => ukurKotak([
     ...[...ringkas.values()].map(kelompok => ({ judul: kelompok.sebutan, kecil: [...(adaBelum(kelompok) ? [t('hitung.isian.pohon.ada_belum')] : []), t('hitung.isian.pohon.tampilkan')] })),
@@ -102,10 +104,16 @@ export function PohonKeluarga({ graf, isi, tetapTampil, sudahWafat, adaBelumLeng
 
   const samping = useMemo((): Susunan => {
     const lipat = lipatYangWafat(graf, sudahWafat);
-    const susun = (susunan: GrafKeluarga, ringkas: Map<IdOrang, Lipatan>) => tataPohon(susunan, ukur(susunan, lipat.isi, BENTUK_SAMPING, ringkas), LEBAR_MAKS_SAMPING);
-    const hasil = ringkaskanSampaiMuat(lipat.graf, (susunan, ringkas) => { const { lebar, tinggi } = susun(susunan, ringkas); return lebar <= LEBAR_MAKS_SAMPING && tinggi <= TINGGI_NYAMAN_SAMPING; }, id => jangan(id, lipat.graf.orang[id]?.idAyah));
-    return { graf: hasil.graf, terlipat: lipat.isi, ringkas: hasil.lipatan, bentuk: BENTUK_SAMPING, tata: susun(hasil.graf, hasil.lipatan) };
-  }, [graf, isi, tetapTampil, sudahWafat]);
+    // Selebar apa pohon boleh disusun supaya muat di panel tanpa tulisannya mengecil melewati batas.
+    const lebarMuat = lebarPanel ? Math.min(LEBAR_MAKS_SAMPING, lebarPanel / SKALA_TERBACA) : LEBAR_MAKS_SAMPING;
+    const coba = (bentuk: Bentuk): Susunan => {
+      const susun = (susunan: GrafKeluarga, ringkas: Map<IdOrang, Lipatan>) => tataPohon(susunan, ukur(susunan, lipat.isi, bentuk, ringkas), lebarMuat);
+      const hasil = ringkaskanSampaiMuat(lipat.graf, (susunan, ringkas) => { const { lebar, tinggi } = susun(susunan, ringkas); return lebar <= lebarMuat && tinggi <= TINGGI_NYAMAN_SAMPING; }, jangan);
+      return { graf: hasil.graf, terlipat: lipat.isi, ringkas: hasil.lipatan, bentuk, tata: susun(hasil.graf, hasil.lipatan) };
+    };
+    const biasa = coba(BENTUK_SAMPING);
+    return biasa.tata.lebar <= lebarMuat ? biasa : coba(BENTUK_RAPAT);
+  }, [graf, isi, tetapTampil, sudahWafat, lebarPanel]);
 
   const lengkap = useMemo((): Susunan | null => {
     if (!penuh) return null;
@@ -129,7 +137,7 @@ export function PohonKeluarga({ graf, isi, tetapTampil, sudahWafat, adaBelumLeng
       return terbaik!;
     };
     const { graf: susunan, lipatan } = semua ? { graf: lipat.graf, lipatan: new Map<IdOrang, Lipatan>() }
-      : ringkaskanSampaiMuat(lipat.graf, (satu, ringkas) => susun(satu, ringkas).skala >= SKALA_TERBACA, id => jangan(id, lipat.graf.orang[id]?.idAyah), dibuka);
+      : ringkaskanSampaiMuat(lipat.graf, (satu, ringkas) => susun(satu, ringkas).skala >= SKALA_TERBACA, jangan, dibuka);
     const { bentuk, tata } = susun(susunan, lipatan);
     return { graf: susunan, terlipat: lipat.isi, ringkas: lipatan, bentuk, tata };
   }, [penuh, graf, isi, tetapTampil, sudahWafat, semua, dibuka, layar]);
@@ -142,7 +150,7 @@ export function PohonKeluarga({ graf, isi, tetapTampil, sudahWafat, adaBelumLeng
   const bukaKelompok = (id: IdOrang) => { setTerakhirDibuka(graf.orang[id.split(':').at(-1)!]?.id ?? null); setDibuka(new Set([...dibuka, id])); };
 
   const gambar = (susunan: Susunan, saatLipatan: (id: IdOrang) => void, pilih?: (id: IdOrang) => void) => (
-    <Bagan tata={susunan.tata} berlajur={susunan.bentuk === BENTUK_LENGKAP} sempit={susunan.bentuk === BENTUK_SAMPING} nama={graf.orang[graf.idPewaris]!.nama || t('hitung.almarhum').toLowerCase()} kotak={id => {
+    <Bagan tata={susunan.tata} berlajur={susunan.bentuk === BENTUK_LENGKAP} sempit={susunan.bentuk !== BENTUK_LENGKAP} nama={graf.orang[graf.idPewaris]!.nama || t('hitung.almarhum').toLowerCase()} kotak={id => {
       if (adalahLipatan(id)) {
         return <button type="button" className="simpul lipatan" data-lipatan onClick={() => saatLipatan(id)}><b>{t('hitung.isian.pohon.kakek_nenek_ke_atas')}</b>
           <span>{t('hitung.isian.pohon.jumlah_wafat', { n: susunan.terlipat.get(id)!.length })}</span><span className="buka">{t('hitung.isian.pohon.tampilkan')}</span></button>;
@@ -165,7 +173,7 @@ export function PohonKeluarga({ graf, isi, tetapTampil, sudahWafat, adaBelumLeng
       onKeyDown={e => { if (e.key === 'Escape' && ditunjuk) { e.stopPropagation(); setDitunjuk(null); } }}>
       {tooltip && ditunjuk?.isConnected && <TooltipOrang dekat={ditunjuk}>{tooltip(ditunjuk.dataset.orang!, !!isi(ditunjuk.dataset.orang!).label)}</TooltipOrang>}
       {kepala}
-      <PratinjauPohon skalaMaks={1} skalaMin={SKALA_TERBACA} interaktif tinggiMaks={TINGGI_MAKS_SAMPING}>{gambar(samping, bukaPenuh, saatPilih)}</PratinjauPohon>
+      <PratinjauPohon skalaMaks={1} skalaMin={SKALA_TERBACA} interaktif tinggiMaks={Infinity} fokus=".w-almarhum" saatUkurLebar={setLebarPanel}>{gambar(samping, bukaPenuh, saatPilih)}</PratinjauPohon>
       {legenda?.(tampil(samping))}
       <button type="button" className="tautan-teks tautan-pohon-lengkap" onClick={bukaPenuh}>{t('hitung.kanvas.pohon_lengkap')}</button>
     </div>

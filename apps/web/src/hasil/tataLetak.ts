@@ -25,7 +25,8 @@ export function jumlahPerBaris(jumlah: number, maks: number = BATAS_PER_BARIS): 
 
 // ponytail: urutan dalam baris memakai rata-rata posisi kerabat (heuristik), garis bisa bersilangan pada keluarga
 // yang sangat bercabang; ganti dengan algoritma tata letak pohon bila kasus seperti itu sering muncul.
-export function tataLetak(graf: GrafKeluarga): TataLetak {
+/** `saudaraOrtuDiSisi`: saudara ayah di kiri ayah dan saudara ibu di kanan ibu, supaya garisnya tidak menyeberangi pasangan itu. */
+export function tataLetak(graf: GrafKeluarga, saudaraOrtuDiSisi = false): TataLetak {
   const generasi = hitungGenerasi(graf);
   const semuaGenerasi = [...new Set(generasi.values())].sort((a, b) => a - b);
   const barisMenurutGenerasi = new Map(semuaGenerasi.map(g => [g, [...generasi].filter(([, gen]) => gen === g).map(([id]) => id)]));
@@ -47,8 +48,19 @@ export function tataLetak(graf: GrafKeluarga): TataLetak {
   // Ke atas: tiap orang diletakkan di atas anak-anaknya.
   for (const g of semuaGenerasi.filter(g => g < 0).reverse()) {
     const bawah = barisMenurutGenerasi.get(g + 1)!;
-    barisMenurutGenerasi.set(g, rapikanPasangan(urutkanMenurut(barisMenurutGenerasi.get(g)!, id => rataRataIndeks(anakDari(id), bawah), graf), pasanganDari));
+    const deret = rapikanPasangan(urutkanMenurut(barisMenurutGenerasi.get(g)!, id => rataRataIndeks(anakDari(id), bawah), graf), pasanganDari);
+    barisMenurutGenerasi.set(g, g === -1 && saudaraOrtuDiSisi ? sisihkanSaudaraOrtu(deret) : deret);
   }
+  function sisihkanSaudaraOrtu(deret: IdOrang[]): IdOrang[] {
+    const { idAyah, idIbu } = graf.orang[graf.idPewaris]!;
+    const saudara = (id: IdOrang, ortu?: IdOrang) => !!ortu && !!graf.orang[ortu] && id !== idAyah && id !== idIbu
+      && [graf.orang[id]!.idAyah, graf.orang[id]!.idIbu].some(atas => !!atas && (atas === graf.orang[ortu]!.idAyah || atas === graf.orang[ortu]!.idIbu));
+    // Pasangan saudara ikut ke sisinya.
+    const sisi = (id: IdOrang) => (id === idAyah || id === idIbu ? 0
+      : [id, ...pasanganDari(id)].some(satu => saudara(satu, idAyah)) ? -1 : [id, ...pasanganDari(id)].some(satu => saudara(satu, idIbu)) ? 1 : 0);
+    return [...deret].sort((a, b) => sisi(a) - sisi(b));
+  }
+
   // Kerabat dan pewaris diurutkan ulang di bawah orang tua masing-masing, supaya saudara sekandung, seayah, dan seibu
   // mengelompok di bawah pasangan orang tuanya dan garisnya tidak bersilangan. Pewaris paling akhir di kelompoknya; pasangannya menempel di kanannya.
   const atas = barisMenurutGenerasi.get(-1);
@@ -130,7 +142,7 @@ function gabungKeluarga(daftar: Keluarga[]): Keluarga[] {
 }
 
 /** Generasi relatif ke pewaris lewat penelusuran: orang tua −1, anak +1, pasangan sama. */
-function hitungGenerasi(graf: GrafKeluarga): Map<IdOrang, number> {
+export function hitungGenerasi(graf: GrafKeluarga): Map<IdOrang, number> {
   const generasi = new Map<IdOrang, number>([[graf.idPewaris, 0]]);
   const antrean = [graf.idPewaris];
   while (antrean.length > 0) {

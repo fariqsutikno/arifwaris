@@ -32,7 +32,10 @@ test('yang sudah wafat dilipat, kecuali yang menghubungkan kerabat lain', () => 
   const orang: Parameters<typeof buat>[0] = [['P', 'L', 'A', 'I'], ['A', 'L', 'KA', 'NA'], ['I', 'P', undefined, 'NI'], ['KA', 'L', 'B1'], ['NA', 'P'], ['NI', 'P'], ['B1', 'L']];
   const wafat = (id: IdOrang) => ['KA', 'NA', 'NI', 'B1'].includes(id);
   expect([...lipatYangWafat(buat(orang), wafat).isi].map(([id, isi]) => [id, isi.length])).toEqual([['LIPAT:A', 3], ['LIPAT:I', 1]]);
-  expect([...lipatYangWafat(buat([...orang, ['PAMAN', 'L', 'KA', 'NA']]), wafat).isi].map(([id]) => id).sort()).toEqual(['LIPAT:I', 'LIPAT:KA']);
+  // Kakek-nenek dengan dua anak: tetap satu kotak, garisnya ke keduanya.
+  const berdua = lipatYangWafat(buat([...orang, ['PAMAN', 'L', 'KA', 'NA']]), wafat);
+  expect([...berdua.isi].map(([id, isi]) => [id, isi.length])).toEqual([['LIPAT:A', 3], ['LIPAT:I', 1]]);
+  expect(berdua.graf.orang['PAMAN']!.idAyah).toBe('LIPAT:A');
 });
 
 test('keluarga acak', () => {

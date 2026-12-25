@@ -41,7 +41,7 @@ function daftarPasangan(graf: GrafKeluarga, keluarga: Keluarga[]): Array<[IdOran
 
 /** Urutan tiap baris; istri/suami yang lebih dari satu mengapit orangnya, lalu keturunan mengikuti urutan orang tuanya. */
 function urutanBaris(graf: GrafKeluarga, pasangan: Array<[IdOrang, IdOrang]>): IdOrang[][] {
-  const { baris, rel } = tataLetak(graf);
+  const { baris, rel } = tataLetak(graf, true);
   const digantung = new Set(rel.flatMap(r => r.pasangan));
   const hasil = baris.filter(deret => !deret.every(id => digantung.has(id))).map(deret => [...deret]);
   for (const { induk, pasangan: daftar } of rel) {
@@ -92,14 +92,14 @@ function tingkatkan(rentang: Array<[number, number]>): number[] {
 }
 
 export function tataPohon(graf: GrafKeluarga, ukuran: Ukuran, lebarMaks = Infinity): Tata {
-  const melebar = susun(graf, ukuran, false)!;
+  const melebar = susun(graf, ukuran, false, lebarMaks)!;
   if (melebar.lebar <= lebarMaks) return melebar;
-  const menurun = susun(graf, ukuran, true);
+  const menurun = susun(graf, ukuran, true, lebarMaks);
   return menurun && menurun.lebar < melebar.lebar ? menurun : melebar;
 }
 
 /** null = keturunan pewaris tidak bisa dijadikan daftar ke bawah. */
-function susun(graf: GrafKeluarga, ukuran: Ukuran, tumpuk: boolean): Tata | null {
+function susun(graf: GrafKeluarga, ukuran: Ukuran, tumpuk: boolean, lebarMaks: number): Tata | null {
   const { lebar: L, tinggi: T } = ukuran;
   const keluarga = daftarKeluarga(graf);
   const pasangan = daftarPasangan(graf, keluarga);
@@ -151,6 +151,17 @@ function susun(graf: GrafKeluarga, ukuran: Ukuran, tumpuk: boolean): Tata | null
     for (let r = 1; r < baris.length; r++) kumpulkan(baris[r]!, r, true);
     for (let r = baris.length - 2; r >= 0; r--) kumpulkan(baris[r]!, r, false);
     if (geserTerjauh < GESER_DIABAIKAN) break;
+  }
+
+  // Terlalu lebar: baris yang menjorok digeser utuh ke dalam rentang baris terlebar. Garisnya boleh berbelok, asal muat.
+  if (Math.max(...x.values()) - Math.min(...x.values()) + L > lebarMaks) {
+    const rentang = baris.map(deret => [x.get(deret[0]!)!, x.get(deret.at(-1)!)!] as const);
+    const [awal, akhir] = rentang.reduce((a, b) => (b[1] - b[0] > a[1] - a[0] ? b : a));
+    baris.forEach((deret, r) => {
+      const [a, b] = rentang[r]!;
+      const geser = a < awal ? awal - a : b > akhir ? akhir - b : 0;
+      for (const id of deret) x.set(id, x.get(id)! + geser);
+    });
   }
 
   const ruas: Ruas[] = [];
@@ -268,7 +279,7 @@ function susunKeturunan(graf: GrafKeluarga, keluarga: Keluarga[], pasangan: Arra
 
 const AWALAN_LIPAT = 'LIPAT:';
 export const adalahLipatan = (id: IdOrang) => id.startsWith(AWALAN_LIPAT);
-/** Kakek-nenek ke atas yang semuanya sudah wafat lebih dulu dan tidak menghubungkan kerabat lain dilipat jadi satu kotak di atas anaknya. */
+/** Kakek-nenek ke atas yang sudah wafat lebih dulu dilipat jadi satu kotak; garisnya turun ke semua anak mereka. */
 export function lipatYangWafat(graf: GrafKeluarga, sudahWafat: (id: IdOrang) => boolean): { graf: GrafKeluarga; isi: Map<IdOrang, IdOrang[]> } {
   const { orang, idPewaris } = graf;
   const orangTua = (id: IdOrang) => [orang[id]?.idAyah, orang[id]?.idIbu].filter((satu): satu is IdOrang => !!satu && !!orang[satu]);
@@ -280,18 +291,23 @@ export function lipatYangWafat(graf: GrafKeluarga, sudahWafat: (id: IdOrang) => 
   for (let berubah = true; berubah;) {
     berubah = false;
     for (const id of dilipat) {
-      if (anak(id).length > 1 || [...orangTua(id), ...pasangan(id)].some(lain => !dilipat.has(lain))) { dilipat.delete(id); berubah = true; }
+      // Satu kotak hanya untuk satu pasang orang tua. Penghubung bersaudara banyak tetap tampil: tanpa kotak, anak-anaknya terputus.
+      if (new Set(anak(id).map(satu => orangTua(satu).join())).size > 1 || (orang[id]!.penghubung && anak(id).length > 1)
+        || [...orangTua(id), ...pasangan(id)].some(lain => !dilipat.has(lain))) { dilipat.delete(id); berubah = true; }
     }
   }
   const isi = new Map<IdOrang, IdOrang[]>();
   const sisa = Object.fromEntries(Object.entries(orang).filter(([id]) => !dilipat.has(id)));
+  const kotakMenurutOrtu = new Map<string, IdOrang>();
   for (const id of Object.keys(sisa)) {
     const terlipat = keAtas(orangTua(id)).filter(satu => dilipat.has(satu));
     if (!orangTua(id).some(satu => dilipat.has(satu))) continue;
     const { idAyah: _a, idIbu: _i, ...inti } = sisa[id]!;
     const dikenal = terlipat.filter(satu => !orang[satu]!.penghubung);
     if (!dikenal.length) { sisa[id] = inti; continue; }
-    const kotak = `${AWALAN_LIPAT}${id}`;
+    const kunci = orangTua(id).join();
+    const kotak = kotakMenurutOrtu.get(kunci) ?? `${AWALAN_LIPAT}${id}`;
+    kotakMenurutOrtu.set(kunci, kotak);
     isi.set(kotak, dikenal);
     sisa[kotak] = { id: kotak, jenisKelamin: 'L', statusHidup: 'wafat', agama: 'islam' };
     sisa[id] = { ...inti, idAyah: kotak };

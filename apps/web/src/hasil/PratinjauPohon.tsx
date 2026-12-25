@@ -6,10 +6,14 @@ import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from 're
 import { t } from '../terjemah';
 
 const TINGGI_MAKS = 360;
+const RUANG_BILAH_PX = 10;
 
-export function PratinjauPohon({ children, saatBuka, label, skalaMaks = 1, interaktif = false, tinggiMaks = TINGGI_MAKS, skalaMin = 0 }: { children: ReactNode; saatBuka?: () => void; label?: string; skalaMaks?: number; interaktif?: boolean; tinggiMaks?: number;
+export function PratinjauPohon({ children, saatBuka, label, skalaMaks = 1, interaktif = false, tinggiMaks = TINGGI_MAKS, skalaMin = 0, fokus, saatUkurLebar }: { children: ReactNode; saatBuka?: () => void; label?: string; skalaMaks?: number; interaktif?: boolean; tinggiMaks?: number;
   /** Lebih kecil dari ini tulisannya tidak terbaca: pohonnya digeser. */
-  skalaMin?: number }) {
+  skalaMin?: number;
+  /** Saat digeser, yang diperlihatkan pertama kali. */
+  fokus?: string;
+  saatUkurLebar?: (lebar: number) => void }) {
   const wadah = useRef<HTMLDivElement>(null);
   const isi = useRef<HTMLDivElement>(null);
   const [ukuran, setUkuran] = useState({ skala: 1, lebar: 0, tinggi: 0, digeser: false });
@@ -19,6 +23,7 @@ export function PratinjauPohon({ children, saatBuka, label, skalaMaks = 1, inter
     const pohon = isi.current;
     if (!kotak || !pohon) return;
     const ukur = () => {
+      saatUkurLebar?.(kotak.clientWidth);
       const lebar = pohon.offsetWidth;
       const tinggi = pohon.offsetHeight;
       if (!lebar || !tinggi) return;
@@ -31,13 +36,18 @@ export function PratinjauPohon({ children, saatBuka, label, skalaMaks = 1, inter
     pengamat?.observe(kotak);
     pengamat?.observe(pohon);
     return () => pengamat?.disconnect();
-  }, [skalaMaks, tinggiMaks, skalaMin]);
+  }, [skalaMaks, tinggiMaks, skalaMin, saatUkurLebar]);
+
+  useLayoutEffect(() => {
+    const sasaran = ukuran.digeser && fokus ? isi.current?.querySelector(fokus)?.closest<HTMLElement>('.tempat') : null;
+    if (sasaran && wadah.current) wadah.current.scrollLeft = (sasaran.offsetLeft + sasaran.offsetWidth / 2) * ukuran.skala - wadah.current.clientWidth / 2;
+  }, [ukuran, fokus]);
 
   // Isi pratinjau tidak interaktif; React 18 belum mengenal atribut inert, jadi dipasang langsung.
   useEffect(() => { if (!interaktif) isi.current?.setAttribute('inert', ''); }, [interaktif]);
 
   return (
-    <div className="pratinjau-pohon" ref={wadah} style={{ height: Math.min(ukuran.tinggi * ukuran.skala, ukuran.digeser ? tinggiMaks : Infinity) || undefined, ...(ukuran.digeser && { overflow: 'auto' }) }}
+    <div className="pratinjau-pohon" ref={wadah} style={{ height: ukuran.tinggi * ukuran.skala + (ukuran.digeser ? RUANG_BILAH_PX : 0) || undefined, ...(ukuran.digeser && { overflowX: 'auto' as const, overflowY: 'hidden' as const }) }}
       {...(saatBuka ? { role: 'button', tabIndex: 0, 'aria-label': label ?? t('hitung.buka_pohon_layar_penuh'), onClick: saatBuka,
         onKeyDown: (e: React.KeyboardEvent) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); saatBuka(); } } } : { className: 'pratinjau-pohon murni' })}>
       <div className="pratinjau-isi" ref={isi}

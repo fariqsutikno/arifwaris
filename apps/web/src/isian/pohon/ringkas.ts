@@ -1,6 +1,7 @@
 // Pohon kecil: kelompok orang dilipat jadi satu kotak, bertahap dari yang paling jauh dari almarhum, hanya sampai pohonnya muat.
 // Yang punya harta sendiri dan yang mendapat bagian tidak pernah dilipat, begitu juga penyambung garisnya [Pemilik].
 import type { GrafKeluarga, IdOrang, Orang } from '@waris/engine';
+import { hitungGenerasi } from '../../hasil/tataLetak';
 import { t } from '../../terjemah';
 
 export interface Lipatan { sebutan: string; isi: IdOrang[] }
@@ -80,6 +81,12 @@ const TAHAP: Array<(graf: GrafKeluarga, lipatan: Map<IdOrang, Lipatan>) => Kelom
   },
 ];
 
+/** Penghubung tidak dihitung: ia hanya ada untuk menyambung anaknya, jadi boleh hilang bersama anaknya. */
+const banyakTerputus = (graf: GrafKeluarga) => {
+  const tersambung = hitungGenerasi(graf);
+  return Object.values(graf.orang).filter(o => !o.penghubung && !tersambung.has(o.id)).length;
+};
+
 /** `ids` beserta orang yang menyambungnya ke almarhum: leluhur mereka sampai bertemu garis atas almarhum, lalu garis itu turun. */
 function besertaPenyambung(graf: GrafKeluarga, ids: IdOrang[]): Set<IdOrang> {
   const orangTua = (id: IdOrang) => [graf.orang[id]?.idAyah, graf.orang[id]?.idIbu].filter((satu): satu is IdOrang => !!satu && !!graf.orang[satu]);
@@ -90,8 +97,10 @@ function besertaPenyambung(graf: GrafKeluarga, ids: IdOrang[]): Set<IdOrang> {
   let teratas = 0;
   for (const id of hasil) {
     const n = jarak.get(id);
-    if (n === undefined) for (const atas of orangTua(id)) hasil.add(atas);
-    else teratas = Math.max(teratas, n);
+    if (n !== undefined) { teratas = Math.max(teratas, n); continue; }
+    const atas = orangTua(id);
+    // Tanpa orang tua di pohon, ia tersambung lewat pernikahannya.
+    for (const satu of atas.length ? atas : graf.pernikahan.flatMap(nk => (nk.idSuami === id ? [nk.idIstri] : nk.idIstri === id ? [nk.idSuami] : []))) if (graf.orang[satu]) hasil.add(satu);
   }
   for (const [id, n] of jarak) if (n <= teratas) hasil.add(id);
   return hasil;
@@ -107,8 +116,6 @@ function tanpaYangBertahan(graf: GrafKeluarga, kelompok: Kelompok, bertahan: Rea
   const teratas = isi.map(id => graf.orang[id]!).map(o => ({ ...o, idAyah: masihTampil(o.idAyah), idIbu: masihTampil(o.idIbu) }) as Orang)
     .filter(o => o.idAyah || o.idIbu);
   const induk = indukBersama(teratas);
-  // Sisanya menggantung di orang tua yang berbeda-beda: satu kotak tidak bisa digaris, jadi tidak dilipat.
-  if (teratas.length && !induk.idAyah && !induk.idIbu) return { ...kelompok, isi: [] };
   return { ...kelompok, isi, induk };
 }
 
@@ -149,7 +156,10 @@ export function ringkaskanSampaiMuat(graf: GrafKeluarga, muat: (graf: GrafKeluar
     for (const satu of kelompok(kini.graf, kini.lipatan)) {
       const memuatYangDibuka = [...dibuka].some(id => id === `${AWALAN_RINGKAS}${satu.id}` || anggotaKotak(id, satu.isi));
       const sisa = tanpaYangBertahan(kini.graf, satu, bertahan);
-      if (sisa.isi.length > 1 && !memuatYangDibuka) kini = lipat(kini, sisa);
+      if (sisa.isi.length < 2 || memuatYangDibuka) continue;
+      const dilipat = lipat(kini, sisa);
+      // Kalau ada yang jadi tidak tergambar (kotaknya atau orang lain terputus dari almarhum), kelompok ini dibiarkan terbuka.
+      if (banyakTerputus(dilipat.graf) <= banyakTerputus(kini.graf)) kini = dilipat;
     }
   }
   return kini;

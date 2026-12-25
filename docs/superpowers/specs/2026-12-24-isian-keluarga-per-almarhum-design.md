@@ -209,7 +209,11 @@ Urutan melipat, berhenti begitu muat: saudara dan kerabat jauh → cucu → kake
 (lebih dari empat) → semua keturunan. Ayah, ibu, dan orang yang hartanya sedang dibagi tidak pernah dilipat.
 Yang menurut hitungan sementara mendapat bagian dari harta yang dipilih juga tidak pernah dilipat, begitu juga penyambung
 garisnya; sisa kelompoknya hanya dilipat bila masih bisa digaris ke satu orang tua. Kalau karena itu pohonnya tidak muat,
-pohonnya digeser dan tidak diperkecil di bawah skala terbaca (0,75) **[Pemilik]**. Kotak lipatan
+pohonnya digeser dan tidak diperkecil di bawah skala terbaca (0,75) **[Pemilik]**.
+Penerima harta selalu kelihatan di panel samping **[Pemilik]**. Urutan usahanya: lipat yang bukan penerima dan bukan
+penyambung (kakek nenek yang sudah wafat jadi satu kotak yang garisnya turun ke semua anaknya); saudara ayah di kiri ayah dan
+saudara ibu di kanan ibu; kotak dirapatkan lalu diperkecil sampai 0,75; baru digeser, mendatar saja. Tinggi panel mengikuti
+isinya. Kelompok yang bila dilipat memutus seseorang dari almarhum dibiarkan terbuka. Kotak lipatan
 menyebut jumlah orangnya, dan "ada yang belum lengkap" bila perlu.
 
 ### 7.3 Hasil uji keluarga ekstrem

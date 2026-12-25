@@ -1,8 +1,9 @@
 // Pohon keluarga ekstrem: tidak ada yang bertumpuk, garis tidak menembus kotak, tidak ada orang hilang, dan tetap cepat.
 import { expect, test } from 'vitest';
+import type { GrafKeluarga } from '@waris/engine';
 import { EKSTREM, keluargaEkstrem } from './ekstrem';
 import { ringkaskanSampaiMuat } from '../ringkas';
-import { tataPohon } from '../tata';
+import { adalahLipatan, lipatYangWafat, tataPohon } from '../tata';
 import { periksa } from './tata.periksa';
 
 const U = { lebar: 122, tinggi: 80 };
@@ -23,12 +24,37 @@ test.each(EKSTREM)('$nama', ({ nama, ukuran }) => {
   expect(kecil.lebar).toBeLessThan(600); expect(kecil.tinggi).toBeLessThan(700);
 });
 
-test.each(EKSTREM)('$nama: sebagian penerima tetap tampil dan garisnya utuh', ({ nama, ukuran }) => {
-  const { graf } = keluargaEkstrem(ukuran).kasus;
-  const penerima = Object.keys(graf.orang).filter((_, i) => i % 9 === 4);
-  const ringkas = ringkaskanSampaiMuat(graf, () => false, id => penerima.includes(id));
-  expect(Object.keys(ringkas.graf.orang)).toEqual(expect.arrayContaining(penerima));
+/** Setiap orang yang tergambar tanpa pelipatan ada di gambar, atau di isi kotak yang tergambar. */
+function periksaTakAdaYangHilang(graf: GrafKeluarga, benih: number, jejak: string) {
+  let acak = benih;
+  const r = (n: number) => { acak = (acak * 1103515245 + 12345) % 2147483648; return Math.floor(acak / 2147483648 * n); };
+  const penerima = new Set([graf.idPewaris, ...Object.keys(graf.orang).filter(() => !r(2 + r(8)))]);
+  const lipat = lipatYangWafat(graf, id => graf.orang[id]!.statusHidup === 'wafat' && !penerima.has(id));
+  const ringkas = ringkaskanSampaiMuat(lipat.graf, () => false, id => penerima.has(id) || adalahLipatan(id));
   const tata = tataPohon(ringkas.graf, U, 430);
-  periksa(tata, `${nama} penerima`);
-  expect([...tata.kotak.keys()].sort()).toEqual(Object.keys(ringkas.graf.orang).sort());
+  periksa(tata, jejak);
+  const kotak = [...tata.kotak.keys()];
+  expect(kotak.sort(), `${jejak}: kotak tidak tergambar`).toEqual(Object.keys(ringkas.graf.orang).sort());
+  const terwakili = new Set(kotak.flatMap(id => [id, ...(ringkas.lipatan.get(id)?.isi ?? []), ...(lipat.isi.get(id) ?? [])]));
+  for (const id of [...terwakili]) for (const satu of lipat.isi.get(id) ?? []) terwakili.add(satu);
+  expect([...tataPohon(graf, U).kotak.keys()].filter(id => !graf.orang[id]!.penghubung && !terwakili.has(id)), `${jejak}: hilang`).toEqual([]);
+  for (const id of penerima) expect(kotak, `${jejak}: penerima ${id}`).toContain(id);
+}
+
+test.each(EKSTREM)('$nama: tidak ada orang hilang, penerima tergambar', ({ nama, ukuran }) => {
+  const { graf } = keluargaEkstrem(ukuran).kasus;
+  for (let benih = 1; benih <= 3; benih++) periksaTakAdaYangHilang(graf, benih, `${nama} ${benih}`);
+});
+
+test('keluarga wajar acak: tidak ada orang hilang, penerima tergambar', () => {
+  let acak = 3;
+  const r = (n: number) => { acak = (acak * 1103515245 + 12345) % 2147483648; return Math.floor(acak / 2147483648 * n); };
+  for (let kali = 0; kali < 150; kali++) {
+    const { graf } = keluargaEkstrem({ istri: r(3), anakTiapIstri: r(4), cucuTiapAnak: r(3), cicitTiapCucu: r(2), saudara: r(4), keponakan: r(3), paman: r(3), sepupu: r(3), istriAyah: r(2), anakBeristriDua: !r(4) }).kasus;
+    // Kerabat yang beristri dua, termasuk saudara almarhum (bentuk temuan tinjauan).
+    const laki = Object.values(graf.orang).filter(o => o.jenisKelamin === 'L' && o.id !== graf.idPewaris);
+    const suami = laki[r(laki.length)];
+    if (suami) for (const id of ['W1', 'W2']) { graf.orang[id] = { id, jenisKelamin: 'P', statusHidup: 'hidup', agama: 'islam' }; graf.pernikahan.push({ idSuami: suami.id, idIstri: id, status: 'utuh' }); }
+    periksaTakAdaYangHilang(graf, kali + 1, `acak ${kali}`);
+  }
 });

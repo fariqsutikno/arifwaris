@@ -77,3 +77,5 @@
 .pohon-baru .pohon-penuh-panggung{user-select:none;-webkit-user-select:none}
 /* "ke-1" dan "laki-laki" tidak boleh terbelah di tanda hubungnya. */
 .pohon-baru .tak-terpotong,.tooltip-orang .tak-terpotong{white-space:nowrap}
+/* Bilah geser mendatar di panel gelap. */
+.pohon-baru .pratinjau-pohon{scrollbar-width:thin;scrollbar-color:rgba(255,255,255,.45) transparent}
