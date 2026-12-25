@@ -20,13 +20,19 @@ export const saatWafat = (kasus: Kasus, mayit: IdOrang): Kasus => keadaanSaatWaf
 
 /** Satu objek per kasus dan almarhum, supaya semua uji di bawah berbagi sidik, dunia, dan peran yang sudah dihitung. */
 const keadaanSaatWafat = sekali((kasus: Kasus, mayit): Kasus => {
-  const { gharqa: _g, penyebabWafat, ...inti } = kasus;
+  const { gharqa: _g, penyebabWafat, dikandungSetelahWafat, ...inti } = kasus;
   const sudahWafat = sudahWafatSaat(kasus, mayit);
-  const orang = Object.fromEntries(Object.entries(kasus.graf.orang).map(([id, satu]) =>
+  const catatan = Object.entries(dikandungSetelahWafat ?? {});
+  const adalahJanin = (id: IdOrang) => kasus.graf.orang[id]?.statusHidup === 'dalamKandungan';
+  // [R13-1] janin yang belum dikandung waktu itu tidak ikut; sisanya memang sudah ada, jadi catatannya tidak diperlukan lagi.
+  const belumAda = new Set(catatan.filter(([id, almarhum]) => adalahJanin(id) && sudahWafatSaat(kasus, almarhum).has(mayit)).map(([id]) => id));
+  const lahir = catatan.filter(([id]) => kasus.graf.orang[id] && !adalahJanin(id));
+  const orang = Object.fromEntries(Object.entries(kasus.graf.orang).filter(([id]) => !belumAda.has(id)).map(([id, satu]) =>
     [id, sudahWafat.has(id) ? { ...satu, statusHidup: 'wafat' as const } : satu]));
   // [R02-8] penghalang qatl hanya terhadap yang dibunuhnya.
   const penyebab = penyebabWafat?.[mayit];
-  return { ...inti, ...(penyebab ? { penyebabWafat: { [mayit]: penyebab } } : {}), urutanWafat: [], graf: { ...kasus.graf, idPewaris: mayit, orang } };
+  return { ...inti, ...(penyebab ? { penyebabWafat: { [mayit]: penyebab } } : {}), ...(lahir.length ? { dikandungSetelahWafat: Object.fromEntries(lahir) } : {}),
+    urutanWafat: [], graf: { ...kasus.graf, idPewaris: mayit, orang } };
 });
 
 /** Apakah orang di posisi `kunci` dari `milik` akan menerima harta `mayit`. */

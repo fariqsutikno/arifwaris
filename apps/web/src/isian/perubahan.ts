@@ -10,6 +10,7 @@ import { keadaanTerpilih, pilihKeadaan, tandaiBelumDiisi, type PilihanKeadaan } 
 import { berhartaBersamaan, daftarAlmarhum, daftarPemilikHarta, keadaanOrang } from '../keadaanDasar';
 import { bolehKhuntsa, calonIbuJanin, nikahkan, tambahJanin, terapkanKeadaan } from '../keadaanOrang';
 import { t } from '../terjemah';
+import { selaraskanKandungan } from './kandungan';
 import { ditanyaDiKartuSendiri, janinLainDari, kartuPenyebut, orangDenganKunci, orangNyata, orangTetap, pasanganBerlaku, pasanganDari, sudahWafatSaat, tandaDisebut, tandaJaninLain, tanpaJanin, tanpaOrang } from './kerabat';
 import { tandaLewatDzawil } from './bentukPertanyaan';
 import { hapusOrangDariKasus } from './hapus';
@@ -402,7 +403,7 @@ export function jawabAnakSiapa(kasus: Kasus, p: Pertanyaan, id: IdOrang, ya: boo
  * terlihat; `lenyap` = semua yang hilang akibat perubahan ini, untuk diberitahukan sebelum dipakai.
  */
 export function rapikanOrang(sebelum: Kasus, diubah: Kasus): { kasus: Kasus; lenyap: IdOrang[] } {
-  const sesudah = tanpaKehamilanBasi(rapikanJawaban(diubah));
+  const sesudah = selaraskanKandungan(tanpaKehamilanBasi(rapikanJawaban(diubah)));
   const semua = daftarKartu(sesudah).flatMap(kartu => kartu.daftar);
   // "Ya" yang orangnya sudah tidak ada lagi bukan jawaban; dibiarkan, layarnya menampilkan Ya terpilih tanpa isian apa pun.
   const yaKosong = semua.find(p => p.id.startsWith('pasangan:') && !p.orang.length && sesudah.jawaban?.[p.id] === 'ya');

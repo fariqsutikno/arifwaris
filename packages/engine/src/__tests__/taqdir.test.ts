@@ -162,6 +162,19 @@ describe('Taqdir — perilaku lain', () => {
     expect(hasil.mauquf).toBe(0n);
   });
 
+  // [R13-1] syarat 1: ia harus sudah ada di rahim saat muwarrits wafat; berlaku juga untuk taqdir kembar.
+  test('janin yang baru dikandung sesudah D wafat hanya ikut di harta S, juga bila kembar', () => {
+    const graf: GrafKeluarga = { idPewaris: 'D', pernikahan: [], orang: {
+      D: p('D', 'L', { statusHidup: 'wafat', idAyah: 'A', idIbu: 'I' }), A: p('A', 'L', { statusHidup: 'wafat' }), I: p('I', 'P'),
+      S: p('S', 'P', { statusHidup: 'wafat', idAyah: 'A', idIbu: 'I' }), J: p('J', 'L', { statusHidup: 'dalamKandungan', idAyah: 'A', idIbu: 'I' }) } };
+    const hasil = hitungTaqdir(input(graf), { urutanWafat: ['S'], dikandungSetelahWafat: { J: 'D' } });
+    if (hasil.status !== 'OK') throw new Error(JSON.stringify(hasil));
+    for (const { daftarStatus } of hasil.daftarDunia) expect(Object.keys(daftarStatus[0]!.statusOrang).filter(id => id.startsWith('J'))).toEqual([]);
+    // Harta D tanpa janin: ibu 1/3, saudari 1/2, radd → 2/5 dan 3/5. Dari 3/5 milik S, ibu pasti dapat 1/6 (bila janinnya berbilang).
+    expect(positif(hasil.diberikan)).toEqual({ I: hasil.jamiah / 2n });
+    expect(hasil.mauquf * 2n).toBe(hasil.jamiah);
+  });
+
   test('13.0b butir 2: taqdir + munasakhat — bagian saudara hadir yang wafat berpindah ke anaknya', () => {
     const graf = { ...GRAF.grafF1, orang: { ...GRAF.grafF1.orang,
       S: { ...GRAF.grafF1.orang.S!, statusHidup: 'wafat' as const }, N: { id: 'N', jenisKelamin: 'L' as const, idAyah: 'S', statusHidup: 'hidup' as const, agama: 'islam' as const } } };

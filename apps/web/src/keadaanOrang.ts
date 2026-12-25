@@ -178,16 +178,24 @@ export function janinLahir(kasus: Kasus, idJanin: IdOrang, kelahiran: KelahiranJ
   const janin = kasus.graf.orang[idJanin]!;
   const induk = { ...(janin.idAyah ? { idAyah: janin.idAyah } : {}), ...(janin.idIbu ? { idIbu: janin.idIbu } : {}) };
   const tanpaJanin = { ...kasus, graf: hapusAhliWaris(kasus.graf, idJanin) };
+  // Ibu yang hanya tercatat demi janin ini ikut terbuang bersamanya, padahal bayinya masih anaknya.
+  const denganInduk = { ...tanpaJanin.graf, orang: { ...tanpaJanin.graf.orang,
+    ...Object.fromEntries(Object.values(induk).map(id => [id, kasus.graf.orang[id]!])) } };
+  // [R13-1] yang baru dikandung sesudah seorang almarhum wafat tetap bukan ahli warisnya sesudah lahir.
+  const almarhum = kasus.dikandungSetelahWafat?.[idJanin];
+  const denganKandunganJanin = (sesudah: Kasus): Kasus => (almarhum
+    ? Object.keys(sesudah.graf.orang).filter(id => !denganInduk.orang[id]).reduce((hasil, id) => aturDikandung(hasil, id, almarhum), sesudah)
+    : rapikanKeadaan(sesudah));
   switch (kelahiran.jenis) {
     case 'belum': return { kasus };
     case 'tanpaKehidupan': return { kasus: rapikanKeadaan(tanpaJanin) };   // [R13-2] syarat istihlal tidak terpenuhi
     case 'hidup': {
-      const graf = kelahiran.anak.reduce((g, jenisKelamin) => tambahOrangBaru(g, { jenisKelamin, ...induk }).graf, tanpaJanin.graf);
-      return { kasus: rapikanKeadaan({ ...tanpaJanin, graf }) };
+      const graf = kelahiran.anak.reduce((g, jenisKelamin) => tambahOrangBaru(g, { jenisKelamin, ...induk }).graf, denganInduk);
+      return { kasus: denganKandunganJanin({ ...tanpaJanin, graf }) };
     }
     case 'lahirLaluWafat': {
-      const bayi = tambahOrangBaru(tanpaJanin.graf, { jenisKelamin: kelahiran.jenisKelamin, ...induk });
-      return { kasus: rapikanKeadaan({ ...tanpaJanin, graf: bayi.graf }), idBayiWafat: bayi.idOrang };
+      const bayi = tambahOrangBaru(denganInduk, { jenisKelamin: kelahiran.jenisKelamin, ...induk });
+      return { kasus: denganKandunganJanin({ ...tanpaJanin, graf: bayi.graf }), idBayiWafat: bayi.idOrang };
     }
   }
 }

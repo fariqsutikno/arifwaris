@@ -5,6 +5,7 @@ import type { IdOrang, KunciAhliWaris } from '@waris/engine';
 import { jalankan } from '@waris/latihan';
 import { kasusBaru, type Kasus } from '../../kasus';
 import { keadaanAwal, pengurangKeadaan } from '../../keadaan';
+import { janinLahir } from '../../keadaanOrang';
 import { orangTetap } from '../kerabat';
 import { dicentang, nilaiPilihan, tempatOrang, type Pertanyaan } from '../pertanyaan';
 import { aturHartaBersamaan, aturHilang, aturKeadaan, aturTetap, aturWaktu, centang, hapusOrang, jawabAnakSiapa, jawabPilihan, rapikanOrang, tambahOrang } from '../perubahan';
@@ -528,5 +529,38 @@ describe('kehamilan yang ditanyakan di dua kartu: ayah wafat lebih dulu, ibu hid
     expect(adaJanin(hidup(sebut(k, saudari, true)))).toBe(false);
     const idHamil = `hamil:${saudari}:${ibu}`;
     expect(adaJanin(hidup(pilih(k, idHamil, 'ya')))).toBe(false);
+  });
+
+  // [R13-1] syarat 1: sudah ada di rahim saat muwarrits wafat. Kartu pertama dijawab "tidak hamil", jadi janinnya hanya ikut di harta saudari.
+  test.each(['hamilLain', 'hamil'])('diakui hanya di kartu saudari (%s): harta almarhum pertama dibagi tanpa janin itu', jenis => {
+    const { k, ayah, ibu, saudari, sebut } = duaKartu();
+    // Ibu 2/5 dari almarhum (radd), lalu paling sedikit 1/6 dari 3/5 milik saudari.
+    let diakui = sebut(k, saudari, true);
+    if (jenis === 'hamil') {
+      diakui = pilih(k, `hamil:${saudari}:${ibu}`, 'ya');
+      const janin = Object.values(diakui.graf.orang).find(o => o.statusHidup === 'dalamKandungan')!.id;
+      diakui = pilih(diakui, `ayah:${janin}`, ayah);
+    }
+    expect(ditahan(lengkapi(diakui))).toEqual({ diberi: { [ibu]: 360n }, ditahan: 360n });
+    const janin = Object.values(diakui.graf.orang).find(o => o.statusHidup === 'dalamKandungan')!.id;
+    expect(diakui.dikandungSetelahWafat).toEqual({ [janin]: PW });
+    // Pertanyaan kartu pertama tidak berubah karena janin yang belum ada waktu itu.
+    expect(idTanya(diakui).filter(id => id.endsWith(PW))).toEqual(idTanya(k).filter(id => id.endsWith(PW)));
+    // Lahir selamat: tetap bukan ahli waris almarhum pertama.
+    const lahir = janinLahir(diakui, janin, { jenis: 'hidup', anak: ['L', 'P'] }).kasus;
+    const bayi = Object.keys(lahir.graf.orang).filter(id => id === janin || !diakui.graf.orang[id]);
+    expect(lahir.dikandungSetelahWafat).toEqual({ [bayi[0]!]: PW, [bayi[1]!]: PW });
+    expect(bayi.map(id => lahir.graf.orang[id]!.idIbu)).toEqual([diakui.graf.orang[janin]!.idIbu, diakui.graf.orang[janin]!.idIbu]);
+  });
+
+  test('ibu hamil waktu almarhum pertama wafat berarti juga hamil waktu saudari wafat, dan sebaliknya', () => {
+    const { k, ibu, saudari } = duaKartu();
+    const [pertama, kedua] = [`hamil:${PW}:${ibu}`, `hamil:${saudari}:${ibu}`];
+    const hamil = pilih(k, pertama, 'ya');
+    expect([hamil.jawaban![kedua], hamil.dikandungSetelahWafat]).toEqual(['ya', undefined]);
+    const pertamaTidak = pilih(hamil, pertama, 'tidak');
+    expect([pertamaTidak.jawaban![kedua], adaJanin(pertamaTidak)]).toEqual(['ya', true]);
+    const keduanyaTidak = pilih(hamil, kedua, 'tidak');
+    expect([keduanyaTidak.jawaban![pertama], adaJanin(keduanyaTidak)]).toEqual(['tidak', false]);
   });
 });

@@ -3,6 +3,7 @@
 // perpindahan langkah dibatasi validasi supaya stepper tidak bisa melompati isian yang belum lengkap.
 
 import { bolehUbahJenisKelamin, type IdOrang } from '@waris/engine';
+import { selaraskanKandungan } from './isian/kandungan';
 import { kasusBaru, rapikanKeadaan, type JenisKasus, type Kasus } from './kasus';
 import type { Tujuan } from './preferensi';
 import { turunkanDariWaktu } from './silsilah';
@@ -57,7 +58,7 @@ export function pengurangKeadaan(keadaan: KeadaanAplikasi, aksi: Aksi): KeadaanA
     }
     case 'UBAH_KASUS': {
       if (!keadaan.kasus) return keadaan;
-      const kasus = rapikanKeadaan(turunkanDariWaktu(aksi.ubah(keadaan.kasus)));
+      const kasus = selaraskanKandungan(rapikanKeadaan(turunkanDariWaktu(aksi.ubah(keadaan.kasus))));
       const { fokus: _lama, fokusTanya: _tanya, ...tanpaFokus } = keadaan;
       return { ...tanpaFokus, kasus };
     }

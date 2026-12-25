@@ -263,7 +263,7 @@ function hitungDunia(input: InputEngine, opsi: OpsiTaqdir, taqdir: Taqdir): Hasi
     if ('status' in hasil) return hasil;
     ({ saham, daftarHasil } = hasil);
   } else if (opsi.urutanWafat?.length) { // daftar kosong = tanpa munasakhat: jalur pipeline biasa (satu-satunya yang menyusun `bagian`)
-    inputRantai = { dasar: inputDunia, urutanWafat: opsi.urutanWafat, ...(opsi.dikandungSetelahWafat ? { dikandungSetelahWafat: opsi.dikandungSetelahWafat } : {}) };
+    inputRantai = { dasar: inputDunia, urutanWafat: opsi.urutanWafat, ...(opsi.dikandungSetelahWafat ? { dikandungSetelahWafat: denganKembar(opsi.dikandungSetelahWafat, graf) } : {}) };
     const hasil = hitungMunasakhat(inputRantai);
     if (hasil.status !== 'OK') return hasil;
     daftarHasil = hasil.daftarLangkah.map(langkah => ({ mayit: langkah.mayit, hasil: langkah.hasil }));
@@ -391,6 +391,11 @@ function grafPasti(graf: GrafKeluarga, taqdir: Taqdir): GrafKeluarga {
   }
   return { ...graf, orang };
 }
+
+/** [R13-1] syarat 1: kembarannya dikandung bersamaan, jadi juga belum ada saat almarhum itu wafat. */
+const denganKembar = (dikandungSetelahWafat: Record<IdOrang, IdOrang>, graf: GrafKeluarga): Record<IdOrang, IdOrang> =>
+  Object.fromEntries(Object.entries(dikandungSetelahWafat).flatMap(([id, mayit]) =>
+    [id, id + AKHIRAN_KEMBAR].filter(satu => satu === id || graf.orang[satu]).map(satu => [satu, mayit])));
 
 const idAsalKembar = (id: IdOrang): IdOrang => id.endsWith(AKHIRAN_KEMBAR) ? id.slice(0, -AKHIRAN_KEMBAR.length) : id;
 
