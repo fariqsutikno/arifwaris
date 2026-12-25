@@ -1,6 +1,6 @@
 // Panggung gelap di samping pertanyaan wizard: pohon keluarga susunan sekarang, lalu ringkasan kasus.
-// Langkah Keluarga kasus nyata memakai pohon isian; latihan (ada `ubah`) memakai pohon yang bisa ditambah dari pewaris;
-// di langkah lain hanya-baca dan baru muncul setelah ada kerabat.
+// Kasus nyata memakai pohon isian (hanya-baca di luar langkah Keluarga); latihan memakai pohon yang bisa ditambah dari
+// pewaris, dan di langkah lain pohon ringkas. Keduanya baru muncul setelah ada kerabat.
 
 import { useState } from 'react';
 import { createPortal } from 'react-dom';
@@ -27,6 +27,7 @@ interface Props {
 export function PanggungPohon({ kasus, ubah, maksPerBaris, saatPilihOrang, sedangDiisi }: Props) {
   const [lengkap, setLengkap] = useState(false);
   const adaKerabat = !!kasus && Object.keys(kasus.graf.orang).length > 1;
+  const nyata = kasus?.jenisKasus === 'nyata';
   const ringkasSaudara = { saatBuka: () => setLengkap(true) };
   return (
     <>
@@ -35,7 +36,8 @@ export function PanggungPohon({ kasus, ubah, maksPerBaris, saatPilihOrang, sedan
         <PohonKeluarga kasus={kasus} ubah={ubah} {...(maksPerBaris ? { maksPerBaris } : {})} />
         <p className="petunjuk-panggung">{t('hitung.petunjuk_kerabat_lain')}</p>
       </>}
-      {kasus && !ubah && !saatPilihOrang && adaKerabat && (
+      {kasus && !ubah && !saatPilihOrang && nyata && <PohonIsian kasus={kasus} sedangDiisi={kasus.graf.idPewaris} />}
+      {kasus && !ubah && !saatPilihOrang && !nyata && adaKerabat && (
         <div className="panggung-pohon pohon-samping">
           <PohonSusunan kasus={kasus} skalaMaks={1} ringkasSaudara={ringkasSaudara} {...(maksPerBaris ? { maksPerBaris } : {})} />
           <button type="button" className="tautan-teks tautan-pohon-lengkap" onClick={ringkasSaudara.saatBuka}>{t('hitung.kanvas.pohon_lengkap')}</button>

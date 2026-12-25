@@ -1,0 +1,197 @@
+// Pohon di Hasil dan Periksa sama dengan pohon isian, tanpa kehilangan isi dan kemampuan pohon Hasil yang lama.
+import { act, fireEvent, render, screen, within } from '@testing-library/react';
+import { useEffect } from 'react';
+import { afterEach, beforeEach, expect, it, vi } from 'vitest';
+import type { GrafKeluarga, IdOrang, Orang } from '@waris/engine';
+import { jalankan } from '@waris/latihan';
+import { kasusBaru, type Kasus } from '../kasus';
+import { babakKisah } from '../kisah';
+import { ringkas } from '../hasil/ringkasan';
+import { PohonHasil } from '../hasil/PohonHasil';
+import { PohonLayarPenuh } from '../hasil/PohonLayarPenuh';
+import { PenyediaSorot, useSorot, type SorotLangkah } from '../hasil/sorot';
+import { PohonIsian } from '../layar/keluarga/PohonIsian';
+import { PohonKecil } from '../layar/periksa/PohonKecil';
+import { PanggungPohon } from '../layar/wizard/PanggungPohon';
+import { isi, lengkapi, susun } from '../isian/__tests__/keluargaUji';
+import { EKSTREM, keluargaEkstrem } from '../isian/pohon/__tests__/ekstrem';
+
+beforeEach(() => localStorage.clear());
+const LEBAR_AWAL = window.innerWidth;
+afterEach(() => { window.innerWidth = LEBAR_AWAL; vi.restoreAllMocks(); });
+
+const berharta = (kasus: Kasus): Kasus => ({ ...kasus, pintu: 'baru', tirkah: { ...kasus.tirkah, kotor: 24_000_000n } });
+/** Dua istri, anak dari istri pertama, ayah hidup, saudara terhalang. */
+const duaIstri = () => {
+  const { kasus, id } = susun(berharta(kasusBaru('L')), ['PEWARIS', 'ISTRI', 'hidup', { nama: 'Siti' }], ['PEWARIS', 'ISTRI', 'hidup', { nama: 'Rina' }]);
+  let k = isi(kasus, 'PEWARIS', 'ANAK_PR', 'hidup', { nama: 'Ani', ubah: { idIbu: id[0]! } }).kasus;
+  k = isi(k, 'PEWARIS', 'AYAH', 'hidup', { nama: 'Hasan' }).kasus;
+  k = isi(k, 'PEWARIS', 'SAUDARA_KANDUNG', 'hidup', { nama: 'Budi' }).kasus;
+  return lengkapi(k);
+};
+
+function Hasilkan({ kasus, sorot, saatPilih = () => {} }: { kasus: Kasus; sorot?: SorotLangkah; saatPilih?: (id: IdOrang) => void }) {
+  return <PenyediaSorot><Isi kasus={kasus} saatPilih={saatPilih} {...(sorot ? { sorot } : {})} /></PenyediaSorot>;
+}
+function Isi({ kasus, sorot, saatPilih }: { kasus: Kasus; sorot?: SorotLangkah; saatPilih: (id: IdOrang) => void }) {
+  const { setLangkah } = useSorot();
+  useEffect(() => { if (sorot) setLangkah(sorot); }, []);
+  return <PohonHasil graf={kasus.graf} ringkasan={ringkas(kasus, jalankan(kasus))} urutanWafat={[]} bentuk="sederhana" sedangMenebak={false} sembunyiNominal={false} saatPilih={saatPilih} />;
+}
+/** Baris = tinggi kotak; dalam satu baris urut kiri ke kanan. */
+function urutan(wadah: ParentNode): string[][] {
+  const baris = new Map<number, Array<[number, string]>>();
+  for (const kotak of wadah.querySelectorAll<HTMLElement>('.tempat')) {
+    // Kotak lipatan milik isian tidak punya pasangan di Hasil.
+    const id = kotak.querySelector<HTMLElement>('[data-orang]')?.dataset['orang'];
+    if (!id) continue;
+    const atas = parseFloat(kotak.style.top);
+    baris.set(atas, [...(baris.get(atas) ?? []), [parseFloat(kotak.style.left), id]]);
+  }
+  return [...baris].sort(([a], [b]) => a - b).map(([, deret]) => deret.sort(([a], [b]) => a - b).map(([, id]) => id));
+}
+const kotak = (nama: string, di: ParentNode = document) => [...di.querySelectorAll<HTMLElement>('.simpul')].find(satu => satu.querySelector('b')?.textContent === nama)!;
+
+it('dua istri: urutan kiri ke kanan tiap generasi sama dengan pohon isian', () => {
+  const kasus = duaIstri();
+  const isian = render(<PohonIsian kasus={kasus} sedangDiisi="PEWARIS" />);
+  fireEvent.click(screen.getByRole('button', { name: 'Lihat pohon lengkap' }));
+  const diIsian = urutan(document.querySelector('.pohon-penuh')!);
+  isian.unmount();
+  render(<Hasilkan kasus={kasus} />);
+  // Isian melipat kakek nenek yang sudah wafat; Hasil tetap menampilkannya, jadi yang dibandingkan orang yang ada di keduanya.
+  const ada = new Set(diIsian.flat());
+  expect(urutan(document.querySelector('.pohon-hasil')!).map(deret => deret.filter(id => ada.has(id))).filter(deret => deret.length)).toEqual(diIsian);
+  expect(diIsian.length).toBe(3);
+});
+
+it('kotak memuat bagian, nominal, terhalang beserta alasannya; menekannya memanggil saatPilih', () => {
+  const saatPilih = vi.fn();
+  render(<Hasilkan kasus={duaIstri()} saatPilih={saatPilih} />);
+  const ani = kotak('Ani');
+  expect(ani.querySelector('.frac')!.textContent).toMatch(/\//);
+  expect(ani.querySelector('.angka')!.textContent).toContain('Rp 12.000.000');
+  expect(ani.className).toContain('w-dapat');
+  const budi = kotak('Budi');
+  expect(budi.className).toContain('w-terhalang');
+  expect(budi.textContent).toContain('Terhalang');
+  expect(budi.querySelector('.alasan-node')!.textContent).not.toBe('');
+  expect(budi.textContent).toMatch(/Saudara laki-laki/);
+  fireEvent.click(screen.getByRole('button', { name: /^Ani/ }));
+  expect(saatPilih).toHaveBeenCalled();
+});
+
+it('sorotan langkah: kelas peran, yang lain redup, panah berlabel, dan legendanya', () => {
+  const kasus = duaIstri();
+  const id = (nama: string) => Object.values(kasus.graf.orang).find(o => o.nama === nama)!.id;
+  render(<Hasilkan kasus={kasus} sorot={{ peran: new Map([[id('Budi'), 'mahjub']]), kolom: undefined, ketukan: 1, panah: [[id('Hasan'), id('Budi'), 'menghalangi']] }} />);
+  expect(kotak('Budi').className).toContain('sorot-langkah sorot-mahjub');
+  expect(document.querySelector('.pohon-hasil')!.className).toContain('redup');
+  expect(document.querySelector('.label-panah')!.textContent).toBe('menghalangi');
+  expect(document.querySelector('.legenda-sorot')!.textContent).toContain('Terhalang');
+});
+
+it('keluarga besar: tidak ada lipatan, tiap orang punya tepat satu kotak ber-data-orang', () => {
+  const { kasus } = keluargaEkstrem(EKSTREM[1]!.ukuran); // 54 orang
+  render(<Hasilkan kasus={berharta(kasus)} />);
+  expect(document.querySelector('[data-ringkas], [data-lipatan]')).toBeNull();
+  const ids = [...document.querySelectorAll<HTMLElement>('[data-orang]')].map(e => e.dataset['orang']);
+  expect(ids.sort()).toEqual(Object.values(kasus.graf.orang).filter(o => !o.penghubung).map(o => o.id).sort());
+});
+
+const janinDanSaudara = () => {
+  const istri = isi(berharta(kasusBaru('L')), 'PEWARIS', 'ISTRI', 'hidup', { nama: 'Siti' });
+  const janin = isi(istri.kasus, 'PEWARIS', 'ANAK_LK', 'hidup', { ubah: { statusHidup: 'dalamKandungan', idIbu: istri.id } });
+  return isi(janin.kasus, 'PEWARIS', 'SAUDARA_KANDUNG', 'hidup').kasus;
+};
+
+it('panel Periksa memakai pohon isian: janin "Janin", saudara tidak diringkas, bukan tombol', () => {
+  render(<PanggungPohon kasus={janinDanSaudara()} />);
+  const samping = document.querySelector<HTMLElement>('.pohon-samping')!;
+  expect(samping.querySelector('.bagan')).not.toBeNull();
+  expect([...samping.querySelectorAll('.simpul b')].map(b => b.textContent)).toContain('Janin');
+  expect(samping.textContent).not.toMatch(/Saudara: \d|1 kandung/);
+  expect(within(samping).queryByRole('button', { name: /^Ke isian/ })).toBeNull();
+});
+
+it('pohon kecil per babak: bentuk kotak sama, janin disebut "Janin"', () => {
+  const kasus = janinDanSaudara();
+  render(<PohonKecil kasus={kasus} babak={babakKisah(kasus)[0]!} />);
+  expect([...document.querySelectorAll('.bagan .simpul b')].map(b => b.textContent)).toContain('Janin');
+});
+
+const orang = (id: string, asal: Partial<Orang> = {}): Orang => ({ id, nama: id, jenisKelamin: 'L', statusHidup: 'hidup', agama: 'islam', ...asal });
+/** H dan saudaranya S wafat bersamaan, masing-masing meninggalkan istri. */
+const bersamaan = (): Kasus => {
+  const graf: GrafKeluarga = {
+    idPewaris: 'H',
+    orang: Object.fromEntries([orang('F', { statusHidup: 'wafat' }), orang('H', { statusHidup: 'wafat', idAyah: 'F' }), orang('S', { statusHidup: 'wafat', idAyah: 'F' }),
+      orang('I', { jenisKelamin: 'P' }), orang('J', { jenisKelamin: 'P' })].map(o => [o.id, o])),
+    pernikahan: [{ idSuami: 'H', idIstri: 'I', status: 'utuh' }, { idSuami: 'S', idIstri: 'J', status: 'utuh' }],
+  };
+  const harta = { kotor: 2400n, tajhiz: 0n, hutang: 0n, wasiat: 0n };
+  return { ...kasusBaru('L'), graf, tirkah: harta, gharqa: { anggota: ['H', 'S'], keadaan: 'serentak', tirkah: { S: harta } } };
+};
+
+it('wafat bersamaan: harta tiap anggota bisa dipilih, anggota lain tidak ditandai penerima', () => {
+  const panel = render(<PanggungPohon kasus={bersamaan()} />);
+  expect(kotak('S').className).not.toContain('w-dapat');
+  fireEvent.click(screen.getByRole('radio', { name: 'Harta S' }));
+  expect([kotak('S').className, kotak('H').className.includes('w-dapat')]).toEqual([expect.stringContaining('w-almarhum'), false]);
+  panel.unmount();
+  render(<Hasilkan kasus={bersamaan()} />);
+  expect(kotak('S').className).toContain('w-wafat');
+});
+
+it('pilihan harta: panah kiri/kanan memindahkan pilihan dan fokus', () => {
+  render(<PohonIsian kasus={bersamaan()} sedangDiisi="H" />);
+  const radio = () => screen.getAllByRole<HTMLButtonElement>('radio');
+  const keadaan = () => radio().map(r => [r.getAttribute('aria-checked'), r.tabIndex]);
+  expect(keadaan()).toEqual([['true', 0], ['false', -1]]);
+  radio()[0]!.focus();
+  fireEvent.keyDown(radio()[0]!, { key: 'ArrowRight' });
+  expect(keadaan()).toEqual([['false', -1], ['true', 0]]);
+  expect(document.activeElement).toBe(radio()[1]);
+  fireEvent.keyDown(radio()[1]!, { key: 'ArrowRight' });
+  expect(document.activeElement).toBe(radio()[0]);
+});
+
+const transform = () => document.querySelector<HTMLElement>('.pohon-penuh-isi')!.style.transform;
+let lebarPanggung = 1000;
+/** jsdom tidak mengukur apa pun: tanpa ini "pas ke layar" menghasilkan NaN. */
+beforeEach(() => {
+  lebarPanggung = 1000;
+  vi.spyOn(Element.prototype, 'getBoundingClientRect').mockImplementation(() => ({ left: 0, top: 0, right: lebarPanggung, bottom: 800, width: lebarPanggung, height: 800 }) as DOMRect);
+  vi.spyOn(HTMLElement.prototype, 'offsetWidth', 'get').mockReturnValue(100);
+  vi.spyOn(HTMLElement.prototype, 'offsetHeight', 'get').mockReturnValue(100);
+});
+
+it('layar penuh: tombol panah dengan sasaran document tidak galat; di pilihan harta tidak menggeser pohon', () => {
+  const galat = vi.fn((e: ErrorEvent) => e.preventDefault());
+  window.addEventListener('error', galat);
+  render(<PohonLayarPenuh pohon={<p>isi</p>} saatTutup={() => {}} kepala={<div role="radiogroup"><button type="button" role="radio" aria-checked>a</button></div>} />);
+  const awal = transform();
+  fireEvent.keyDown(screen.getByRole('radio'), { key: 'ArrowRight' });
+  expect(transform()).toBe(awal);
+  fireEvent.keyDown(document, { key: 'ArrowRight' });
+  window.removeEventListener('error', galat);
+  expect(galat).not.toHaveBeenCalled();
+  expect(transform()).not.toBe(awal);
+});
+
+it('layar penuh dipaskan lagi saat ukuran layar berubah', () => {
+  render(<PohonLayarPenuh pohon={<p>isi</p>} saatTutup={() => {}} />);
+  const awal = transform();
+  act(() => { lebarPanggung = 400; window.innerWidth = 400; window.dispatchEvent(new Event('resize')); });
+  expect(transform()).not.toBe(awal);
+});
+
+it('di layar selebar HP keturunan disusun ke bawah; di layar lebar tetap sebaris', () => {
+  let kasus = berharta(kasusBaru('L'));
+  for (const nama of ['A', 'B', 'C', 'D']) kasus = isi(kasus, 'PEWARIS', 'ANAK_LK', 'hidup', { nama }).kasus;
+  kasus = lengkapi(kasus);
+  render(<Hasilkan kasus={kasus} />);
+  expect(urutan(document.body).length).toBe(4);
+  act(() => { window.innerWidth = 390; window.dispatchEvent(new Event('resize')); });
+  expect(urutan(document.body).length).toBeGreaterThan(4);
+});

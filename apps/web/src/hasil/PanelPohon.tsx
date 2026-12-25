@@ -53,6 +53,9 @@ function useUkuranPas() {
       setUkuran(lama => (lama.lebar === lebar && lama.tinggi === tinggi && lama.pas === pas ? lama : { lebar, tinggi, pas }));
     };
     ukur();
+    // Pohon yang lebih lebar dari panel dibuka di almarhum, bukan di ujung kirinya.
+    const almarhum = badan.querySelector<HTMLElement>('.w-almarhum')?.closest<HTMLElement>('.tempat');
+    if (almarhum) kotak.scrollLeft = (almarhum.offsetLeft + almarhum.offsetWidth / 2) * Math.max(SKALA_TERBACA, Math.min(1, kotak.clientWidth / badan.offsetWidth)) - kotak.clientWidth / 2;
     const pengamat = typeof ResizeObserver === 'undefined' ? null : new ResizeObserver(ukur);
     pengamat?.observe(kotak);
     pengamat?.observe(badan);

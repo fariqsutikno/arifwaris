@@ -2,7 +2,7 @@
 // Mengetuk orang membuka penjelasannya lewat saatPilih milik <Pohon/> (modal orang yang sudah ada).
 // Bagikan: cetak, atau buka dialog Ekspor yang sudah ada. Escape menutup, kecuali ada modal di atasnya.
 
-import { useEffect, useId, useLayoutEffect, useRef, useState, type ReactNode } from 'react';
+import { useEffect, useId, useLayoutEffect, useRef, useState, useSyncExternalStore, type ReactNode } from 'react';
 import { createPortal } from 'react-dom';
 import { useKunciGulir } from '../ui/fokus';
 import { hitungPosisi, TombolIkon } from '../ui/Tooltip';
@@ -19,6 +19,10 @@ const ZOOM_PAS_MIN = 0.7;
 const JARAK_PAS_PX = 16;
 const FAKTOR_RUANG_PAS = 0.94;
 const RUANG_PETUNJUK_PX = 40;
+
+const pantauUkuran = (kabari: () => void) => { window.addEventListener('resize', kabari); return () => window.removeEventListener('resize', kabari); };
+/** "lebarxtinggi" jendela; komponen yang memakainya digambar ulang saat ukurannya berubah. */
+export const useUkuranLayar = (): string => useSyncExternalStore(pantauUkuran, () => `${window.innerWidth}x${window.innerHeight}`);
 
 /** Skala dan posisi "pas": muat seluruhnya bila skala hasilnya masih terbaca, jika tidak sebesar zoomMin dan mulai dari kiri atas. */
 export function posisiPas(kotakLebar: number, kotakTinggi: number, isiLebar: number, isiTinggi: number, zoomMaks = 1, zoomMin = ZOOM_PAS_MIN): { z: number; x: number; y: number } {
@@ -42,8 +46,6 @@ interface Props {
   /** Baris di antara judul dan pohon, mis. pilihan harta siapa yang ditampilkan. */
   kepala?: ReactNode;
   legenda?: ReactNode;
-  /** Berubah saat ukuran jendela berubah (mis. layar diputar): pohon dipaskan lagi selama pengguna belum mengatur sendiri. */
-  ukuranLayar?: string;
   /** Tanpa saatSembunyi dan saatEkspor (mis. pohon di wizard, belum ada nominal) tombol itu tidak tampil. */
   sembunyiNominal?: boolean;
   saatSembunyi?: () => void;
@@ -53,7 +55,9 @@ interface Props {
   bisaKetukOrang?: boolean;
 }
 
-export function PohonLayarPenuh({ pohon, zoomAwal = 1, legenda, sembunyiNominal, saatSembunyi, saatEkspor, saatTutup, bisaKetukOrang = true, zoomPasMaks = 1, zoomPasMin, fokus = '.w-almarhum', penjelasanOrang, kepala, ukuranLayar }: Props) {
+export function PohonLayarPenuh({ pohon, zoomAwal = 1, legenda, sembunyiNominal, saatSembunyi, saatEkspor, saatTutup, bisaKetukOrang = true, zoomPasMaks = 1, zoomPasMin, fokus = '.w-almarhum', penjelasanOrang, kepala }: Props) {
+  // Layar diputar atau diubah ukurannya: pohon dipaskan lagi selama pengguna belum mengatur sendiri.
+  const ukuranLayar = useUkuranLayar();
   const [ditunjuk, setDitunjuk] = useState<HTMLElement | null>(null);
   useKunciGulir();
   const panggung = useRef<HTMLDivElement>(null);
@@ -110,7 +114,8 @@ export function PohonLayarPenuh({ pohon, zoomAwal = 1, legenda, sembunyiNominal,
         if (ditunjuk) setDitunjuk(null); else if (menuBagikan) setMenuBagikan(false); else saatTutup();
       } else if (e.key === '+' || e.key === '=') zoomDi(LANGKAH_ZOOM);
       else if (e.key === '-') zoomDi(1 / LANGKAH_ZOOM);
-      else if (e.key.startsWith('Arrow') && !(e.target as HTMLElement).closest('input, select, a')) {
+      // Sasaran bisa berupa document (tak ada yang difokus), yang tidak punya closest.
+      else if (e.key.startsWith('Arrow') && !(e.target instanceof Element && e.target.closest('input, select, a, [role=radiogroup]'))) {
         const dx = e.key === 'ArrowLeft' ? LANGKAH_GESER : e.key === 'ArrowRight' ? -LANGKAH_GESER : 0;
         const dy = e.key === 'ArrowUp' ? LANGKAH_GESER : e.key === 'ArrowDown' ? -LANGKAH_GESER : 0;
         aturSendiri(lama => ({ ...lama, x: lama.x + dx, y: lama.y + dy }));

@@ -1,7 +1,7 @@
 // Pohon di samping isian. Menerima Kasus + almarhum yang kartunya terbuka; memutuskan isi dan warna tiap kotak
 // menurut harta yang dipilih, legendanya, dan tooltip orang. Gambarnya PohonKeluarga.
 
-import { useMemo, useState } from 'react';
+import { useMemo, useState, type KeyboardEvent } from 'react';
 import { orangDalamKejadian, type IdOrang } from '@waris/engine';
 import { buatSebutSimpul } from '../../checklist';
 import type { Kasus } from '../../kasus';
@@ -26,7 +26,8 @@ const LEGENDA: Record<Warna, (pasti: boolean) => string> = {
   'belum-pasti': () => t('hitung.isian.pohon.belum_pasti'), wafat: () => t('hitung.isian.keadaan.sudah_wafat'), belum: () => t('hitung.isian.pohon.belum_lengkap'),
 };
 
-interface Props { kasus: Kasus; sedangDiisi: IdOrang; saatPilih: (id: IdOrang) => void }
+/** Tanpa saatPilih (panel Periksa) kotaknya bukan tombol. */
+interface Props { kasus: Kasus; sedangDiisi: IdOrang; saatPilih?: (id: IdOrang) => void }
 
 export function PohonIsian({ kasus, sedangDiisi, saatPilih }: Props) {
   const almarhum = daftarPemilikHarta(kasus);
@@ -43,9 +44,19 @@ export function PohonIsian({ kasus, sedangDiisi, saatPilih }: Props) {
   }), [kasus, penerima]);
   if (Object.keys(kasus.graf.orang).length < 2) return null;
 
+  const pilih = (id: IdOrang) => setPilihan({ saatMengisi: sedangDiisi, harta: id });
+  // Radiogroup: satu perhentian Tab, panah kiri/kanan berpindah pilihan.
+  const saatPanah = (e: KeyboardEvent<HTMLDivElement>) => {
+    const arah = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
+    if (!arah) return;
+    e.preventDefault();
+    const ke = (almarhum.indexOf(harta) + arah + almarhum.length) % almarhum.length;
+    pilih(almarhum[ke]!);
+    e.currentTarget.querySelectorAll<HTMLElement>('[role=radio]')[ke]!.focus();
+  };
   const pilihHarta = almarhum.length > 1 && (
-    <div className="pilih-harta" role="radiogroup" aria-label={t('hitung.isian.pohon.pilih_harta')}>
-      {almarhum.map(id => <button key={id} type="button" role="radio" aria-checked={harta === id} onClick={() => setPilihan({ saatMengisi: sedangDiisi, harta: id })}>
+    <div className="pilih-harta" role="radiogroup" aria-label={t('hitung.isian.pohon.pilih_harta')} onKeyDown={saatPanah}>
+      {almarhum.map(id => <button key={id} type="button" role="radio" aria-checked={harta === id} tabIndex={harta === id ? 0 : -1} onClick={() => pilih(id)}>
         {t('hitung.isian.hasil.harta', { almarhum: sebutan(kasus, id) })}</button>)}
     </div>
   );
@@ -56,7 +67,7 @@ export function PohonIsian({ kasus, sedangDiisi, saatPilih }: Props) {
       <li><i className="lambang L" aria-hidden="true">L</i>{t('hitung.laki_laki')}</li><li><i className="lambang P" aria-hidden="true">P</i>{t('hitung.perempuan')}</li>
     </ul>;
   };
-  return <PohonKeluarga graf={kasus.graf} isi={isi} {...dilipat} saatPilih={saatPilih} kepala={pilihHarta} legenda={legenda}
+  return <PohonKeluarga graf={kasus.graf} isi={isi} {...dilipat} {...(saatPilih ? { saatPilih } : {})} kepala={pilihHarta} legenda={legenda}
     tooltip={(id, bisaDiklik) => <IsiTooltip kasus={kasus} id={id} bisaDiklik={bisaDiklik} />} />;
 }
 

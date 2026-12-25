@@ -41,8 +41,8 @@
 .pohon-baru .bagan.sempit .simpul{display:grid;place-content:center;padding:5px 7px;text-align:center;position:relative}
 .pohon-baru .bagan.sempit .simpul .tulisan{align-items:center}
 .pohon-baru .bagan.sempit .simpul b{display:block}
-.pohon-baru .bagan.sempit .simpul:not(.lipatan) b::before{content:attr(data-jk);display:inline-block;width:18px;height:18px;margin-right:6px;border-radius:50%;background:var(--penanda-laki);color:var(--putih);font:700 10px/18px var(--font-sans);text-align:center;vertical-align:1px}
-.pohon-baru .bagan.sempit .simpul b[data-jk=P]::before{background:var(--penanda-perempuan)}
+.pohon-baru .bagan.sempit .simpul:not(.lipatan) .tulisan>b::before{content:attr(data-jk);display:inline-block;width:18px;height:18px;margin-right:6px;border-radius:50%;background:var(--penanda-laki);color:var(--putih);font:700 10px/18px var(--font-sans);text-align:center;vertical-align:1px}
+.pohon-baru .bagan.sempit .simpul .tulisan>b[data-jk=P]::before{background:var(--penanda-perempuan)}
 .pohon-baru .bagan.sempit .simpul>.lambang{position:absolute;width:1px;height:1px;overflow:hidden;opacity:0}
 .pohon-baru.pohon-samping .tautan-pohon-lengkap{display:block;margin:12px auto 0}
 @media(max-width:560px){.pohon-baru .pohon-penuh-atas{flex-wrap:nowrap;gap:8px}.pohon-baru .pohon-penuh-atas h2{font-size:17px}.pohon-baru .pohon-penuh-alat{flex-wrap:nowrap;gap:6px}}
@@ -80,3 +80,33 @@
 .pohon-baru .tak-terpotong,.tooltip-orang .tak-terpotong{white-space:nowrap}
 /* Bilah geser mendatar di panel gelap. */
 .pohon-baru .pratinjau-pohon{scrollbar-width:thin;scrollbar-color:rgba(255,255,255,.45) transparent}
+/* Pohon Hasil dan pohon kecil Periksa: kotak isian di bidang gelapnya sendiri, juga di panel terang dan saat dicetak. */
+.pohon-baru.pohon-hasil{box-sizing:border-box;width:max-content;min-width:100%;padding:18px 16px 22px;border-radius:var(--radius-md);background:var(--hero-2);-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.pohon-hasil .bidang-pohon{position:relative;width:max-content;margin:0 auto}
+.wadah-pohon:has(.pohon-hasil),.pohon-pas:has(.pohon-hasil){background:var(--hero-2)}
+.pohon-penuh-isi .pohon-baru.pohon-hasil{background:none;padding:24px 30px}
+.mini-pohon .pohon-baru.pohon-hasil{overflow-x:auto;width:auto;min-width:0}
+.pohon-baru.pohon-hasil .simpul{position:relative}
+.pohon-baru .simpul.w-dapat .alasan-node,.pohon-baru.pohon-hasil .simpul .alasan-node{color:inherit;font:600 12px/1.25 var(--font-sans)}
+.pohon-hasil .simpul .dapat-node{display:flex;flex-direction:column;align-items:center;gap:1px;font:400 12px/1.25 var(--font-sans)}
+.pohon-hasil .simpul .frac{font-weight:700}
+.pohon-hasil .simpul .angka{white-space:nowrap}
+/* <b> di "semula → menjadi" bukan nama orang. */
+.pohon-baru.pohon-hasil .bagan.sempit .simpul .ubah-node b{display:inline;font:700 12px/1.25 var(--font-sans)}
+.pohon-baru .simpul.w-putus,.pohon-baru .simpul.w-penghubung{background:var(--pohon-belum);border:2px dashed var(--pohon-belum-garis)}
+.pohon-baru .simpul.w-terhalang{background:var(--pohon-belum);border:2px dashed var(--danger)}
+.panel-pohon-hasil .legenda .kotak.almarhum,.pohon-penuh-legenda .legenda .kotak.almarhum{background:var(--pohon-pemilik);border-color:var(--pohon-garis)}
+.panel-pohon-hasil .legenda .kotak.meninggal,.pohon-penuh-legenda .legenda .kotak.meninggal{background:var(--pohon-wafat);border-color:var(--pohon-wafat-garis)}
+.panel-pohon-hasil .legenda .kotak.menerima,.pohon-penuh-legenda .legenda .kotak.menerima{background:var(--pohon-dapat);border-color:var(--pohon-dapat-garis)}
+.panel-pohon-hasil .legenda .kotak.terhalang,.pohon-penuh-legenda .legenda .kotak.terhalang{background:var(--pohon-belum);border:2px dashed var(--danger);opacity:1}
+.panel-pohon-hasil .legenda .kotak.putus,.pohon-penuh-legenda .legenda .kotak.putus{background:var(--pohon-belum);border:2px dashed var(--pohon-belum-garis);opacity:1}
+/* Sorot langkah dan silang, sama dengan .node-orang di komponen.css. */
+.pohon-baru.pohon-hasil.redup .simpul:not(.sorot-langkah){opacity:.45}
+.pohon-baru.pohon-hasil .simpul.terkait{outline:2px solid var(--putih);outline-offset:2px}
+.pohon-baru.pohon-hasil .simpul.sorot-langkah{outline:4px solid var(--c);outline-offset:3px;animation:nyala 1.1s ease-out 2;z-index:1}
+.pohon-hasil .simpul.sorot-mahjub::before,.pohon-hasil .simpul.sorot-bukan::before{content:"";position:absolute;inset:4px;z-index:2;pointer-events:none;border-radius:8px;
+  background:linear-gradient(to top right,transparent calc(50% - 2.5px),var(--c) calc(50% - 2.5px) calc(50% + 2.5px),transparent calc(50% + 2.5px)),
+             linear-gradient(to bottom right,transparent calc(50% - 2.5px),var(--c) calc(50% - 2.5px) calc(50% + 2.5px),transparent calc(50% + 2.5px));
+  animation:gores .5s ease-out both}
+.pohon-hasil>.legenda-sorot{color:var(--ink)}
+@media (prefers-reduced-motion:reduce){.pohon-baru.pohon-hasil .simpul.sorot-langkah,.pohon-hasil .simpul::before{animation:none}}

@@ -95,6 +95,9 @@ body.layar-hasil .halaman-hasil>.kaki-hasil{padding:14px var(--sisi) 0}
   .pohon.aliran .garis-pohon path{stroke-dasharray:1;stroke-dashoffset:1;animation:gambar-garis 1s .1s ease-out forwards}
   .pohon.aliran .garis-pohon circle{animation:cincin-muncul .4s .7s both}
   .pohon.aliran .node-orang{animation:bagian-tiba .5s calc(.9s + var(--urut,0) * .22s) cubic-bezier(.2,.7,.2,1) both}
+  .pohon-hasil.aliran .bagan path{stroke-dasharray:1;stroke-dashoffset:1;animation:gambar-garis 1s .1s ease-out forwards}
+  .pohon-hasil.aliran .bagan circle{animation:cincin-muncul .4s .7s both}
+  .pohon-hasil.aliran .simpul{animation:bagian-tiba .5s calc(.9s + var(--urut,0) * .22s) cubic-bezier(.2,.7,.2,1) both}
 }
 .kaki-pohon .tautan-hero{min-height:32px;font-size:14px;margin-inline-start:auto}
 

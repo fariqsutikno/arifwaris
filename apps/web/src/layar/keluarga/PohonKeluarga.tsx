@@ -1,10 +1,10 @@
 // Gambar pohon keluarga: panel samping dan layar penuh. Menerima graf + isi tiap kotak dari pemanggil; memutuskan
 // hanya letak, garis, dan kelompok mana yang dilipat. Arti warna, legenda, dan tooltip milik pemanggil.
 
-import { useMemo, useRef, useState, useSyncExternalStore, type ReactNode } from 'react';
+import { useMemo, useRef, useState, type HTMLAttributes, type ReactNode } from 'react';
 import { createPortal, flushSync } from 'react-dom';
 import type { GrafKeluarga, IdOrang } from '@waris/engine';
-import { PohonLayarPenuh, TooltipOrang } from '../../hasil/PohonLayarPenuh';
+import { PohonLayarPenuh, TooltipOrang, useUkuranLayar } from '../../hasil/PohonLayarPenuh';
 import { PratinjauPohon } from '../../hasil/PratinjauPohon';
 import { ringkaskanSampaiMuat, type Lipatan } from '../../isian/pohon/ringkas';
 import { adalahLipatan, lipatYangWafat, tataPohon, type Tata } from '../../isian/pohon/tata';
@@ -13,7 +13,7 @@ import { t } from '../../terjemah';
 import { Ikon } from '../../ui/Ikon';
 import { Sebutan } from './BarisJawaban';
 
-/** `label` = nama tombolnya; tanpa label, menekan kotak tidak melakukan apa-apa sehingga ia bukan tombol. */
+/** `label` = nama tombolnya (kosong = dinamai isinya); tanpa label, menekan kotak tidak melakukan apa-apa sehingga ia bukan tombol. */
 export interface IsiKotak { warna: string; judul: string; hubungan: string; keadaan: string; label?: string; isi?: ReactNode }
 
 interface Props {
@@ -32,7 +32,7 @@ interface Props {
 }
 
 /** Lebar kotak, dan ruang tulisan di dalamnya (px). Di kotak sempit lambangnya sebaris dengan nama, jadi mengurangi baris pertama saja. */
-interface Bentuk { lebar: number; ruang: number; lambangSebaris: number }
+export interface Bentuk { lebar: number; ruang: number; lambangSebaris: number }
 const BENTUK_LENGKAP: Bentuk = { lebar: 188, ruang: 129, lambangSebaris: 0 };
 const BENTUK_SAMPING: Bentuk = { lebar: 122, ruang: 104, lambangSebaris: 24 };
 /** Dipakai bila kotak biasa membuat pohonnya tidak muat di panel. */
@@ -52,7 +52,7 @@ const TEPI_PENUH_PX = 60;
 /** Di bawah ini tulisan kotak sulit dibaca; kerabat jauh dilipat dulu, dan bisa ditampilkan lagi. */
 const SKALA_TERBACA = 0.75;
 /** Hanya layar selebar HP yang menyusun anak ke bawah. Di layar lebih lebar pohon tetap melebar per generasi; yang tidak muat digeser. */
-const LEBAR_LAYAR_HP = 640;
+export const LEBAR_LAYAR_HP = 640;
 /** Judul, pilihan harta, dan keterangan warna di layar penuh. */
 const TINGGI_KEPALA_PENUH_PX = 220;
 
@@ -70,13 +70,10 @@ const banyakBaris = (teks: string, ruang: number, lebarHuruf: number, terpakai =
   return baris;
 };
 /** Semua kotak setinggi yang tulisannya paling panjang, supaya seragam dan tidak ada yang sesak. */
-const ukurKotak = (tulisan: Array<{ judul: string; kecil: string[] }>, { lebar, ruang, lambangSebaris }: Bentuk) => ({
+export const ukurKotak = (tulisan: Array<{ judul: string; kecil: string[] }>, { lebar, ruang, lambangSebaris }: Bentuk) => ({
   lebar, tinggi: Math.max(TINGGI_KOTAK_MIN, ...tulisan.map(({ judul, kecil }) => RUANG_TEPI_KOTAK + banyakBaris(judul, ruang, HURUF_NAMA.lebar, lambangSebaris) * HURUF_NAMA.tinggi
     + kecil.reduce((n, teks) => n + banyakBaris(teks, ruang, HURUF_KECIL.lebar) * HURUF_KECIL.tinggi, 0))),
 });
-
-const pantauUkuran = (kabari: () => void) => { window.addEventListener('resize', kabari); return () => window.removeEventListener('resize', kabari); };
-const bacaUkuran = () => `${window.innerWidth}x${window.innerHeight}`;
 
 interface Susunan { graf: GrafKeluarga; terlipat: Map<IdOrang, IdOrang[]>; ringkas: Map<IdOrang, Lipatan>; bentuk: Bentuk; tata: Tata }
 
@@ -87,7 +84,7 @@ export function PohonKeluarga({ graf, isi, tetapTampil, sudahWafat, adaBelumLeng
   const [semua, setSemua] = useState(false);
   const [terakhirDibuka, setTerakhirDibuka] = useState<IdOrang | null>(null);
   const pembuka = useRef<HTMLElement | null>(null);
-  const layar = useSyncExternalStore(pantauUkuran, bacaUkuran);
+  const layar = useUkuranLayar();
   /** 0 = belum terukur. */
   const [lebarPanel, setLebarPanel] = useState(0);
   const adaBelum = (kelompok: Lipatan) => !!adaBelumLengkap && kelompok.isi.some(adaBelumLengkap);
@@ -167,17 +164,19 @@ export function PohonKeluarga({ graf, isi, tetapTampil, sudahWafat, adaBelumLeng
   const adaLipatan = !!lengkap && lengkap.ringkas.size + lengkap.terlipat.size > 0;
   const tunjuk = (sasaran: EventTarget) => setDitunjuk((sasaran as Element).closest<HTMLElement>('[data-orang]'));
 
+  const bisaDiklik = (id: IdOrang) => !!saatPilih && isi(id).label !== undefined;
+
   return <>
     <div className="panggung-pohon pohon-samping pohon-baru" onPointerLeave={() => setDitunjuk(null)} onClick={() => setDitunjuk(null)}
       onPointerOver={e => { if (e.pointerType !== 'touch') tunjuk(e.target); }} onFocus={e => tunjuk(e.target)} onBlur={() => setDitunjuk(null)}
       onKeyDown={e => { if (e.key === 'Escape' && ditunjuk) { e.stopPropagation(); setDitunjuk(null); } }}>
-      {tooltip && ditunjuk?.isConnected && <TooltipOrang dekat={ditunjuk}>{tooltip(ditunjuk.dataset.orang!, !!isi(ditunjuk.dataset.orang!).label)}</TooltipOrang>}
+      {tooltip && ditunjuk?.isConnected && <TooltipOrang dekat={ditunjuk}>{tooltip(ditunjuk.dataset.orang!, bisaDiklik(ditunjuk.dataset.orang!))}</TooltipOrang>}
       {kepala}
       <PratinjauPohon skalaMaks={1} skalaMin={SKALA_TERBACA} interaktif tinggiMaks={Infinity} fokus=".w-almarhum" saatUkurLebar={setLebarPanel}>{gambar(samping, bukaPenuh, saatPilih)}</PratinjauPohon>
       {legenda?.(tampil(samping))}
       <button type="button" className="tautan-teks tautan-pohon-lengkap" onClick={bukaPenuh}>{t('hitung.kanvas.pohon_lengkap')}</button>
     </div>
-    {lengkap && createPortal(<div className="pohon-baru"><PohonLayarPenuh key={`${semua}|${[...dibuka].join()}`} ukuranLayar={String(layar)} fokus={terakhirDibuka ? `[data-orang="${terakhirDibuka}"]` : '.w-almarhum'}
+    {lengkap && createPortal(<div className="pohon-baru"><PohonLayarPenuh key={`${semua}|${[...dibuka].join()}`} fokus={terakhirDibuka ? `[data-orang="${terakhirDibuka}"]` : '.w-almarhum'}
       zoomPasMaks={ZOOM_PENUH_MAKS} zoomPasMin={SKALA_TERBACA} pohon={gambar(lengkap, bukaKelompok)} saatTutup={tutupPenuh} bisaKetukOrang={false} kepala={kepala}
       {...(tooltip ? { penjelasanOrang: (id: IdOrang) => tooltip(id, false) } : {})}
       legenda={<>{legenda?.(tampil(lengkap))}
@@ -187,14 +186,18 @@ export function PohonKeluarga({ graf, isi, tetapTampil, sudahWafat, adaBelumLeng
 }
 
 /** Selalu bisa difokus supaya tooltipnya terbaca dengan papan ketik, walaupun bukan tombol. */
-function KotakOrang({ id, kelamin, isi, saatPilih }: { id: IdOrang; kelamin: Lambang; isi: IsiKotak; saatPilih: ((id: IdOrang) => void) | undefined }) {
-  const dalam = <><i className={kelasLambang(kelamin)} role="img" aria-label={namaKelamin(kelamin)}>{kelamin}</i>
+export function KotakOrang({ id, kelamin, isi, saatPilih, atribut = {} }: { id: IdOrang; kelamin: Lambang; isi: IsiKotak; saatPilih: ((id: IdOrang) => void) | undefined;
+  /** Sorotan dan urutan aliran milik pohon Hasil. */
+  atribut?: HTMLAttributes<HTMLElement> }) {
+  // Tombol yang dinamai isinya harus mulai dari nama orangnya, jadi kelaminnya dibacakan di akhir.
+  const namaDulu = isi.label === '';
+  const dalam = <><i className={kelasLambang(kelamin)} {...(namaDulu ? { 'aria-hidden': true } : { role: 'img', 'aria-label': namaKelamin(kelamin) })}>{kelamin}</i>
     <span className="tulisan"><b data-jk={kelamin}><Sebutan teks={isi.judul} /></b>{isi.hubungan && <span className="hubungan"><Sebutan teks={isi.hubungan} /></span>}
-      {isi.keadaan && <span className={isi.warna === 'belum' ? 'hanya-pembaca' : 'keadaan'}>{isi.keadaan}</span>}{isi.isi}</span></>;
-  const kelas = `simpul w-${isi.warna}`;
-  return saatPilih && isi.label
-    ? <button type="button" data-orang={id} className={kelas} aria-label={kapital(isi.label)} onClick={() => saatPilih(id)}>{dalam}</button>
-    : <div data-orang={id} className={kelas} tabIndex={0}>{dalam}</div>;
+      {isi.keadaan && <span className={isi.warna === 'belum' ? 'hanya-pembaca' : 'keadaan'}>{isi.keadaan}</span>}{isi.isi}{namaDulu && <span className="hanya-pembaca">, {namaKelamin(kelamin)}</span>}</span></>;
+  const kelas = ['simpul', `w-${isi.warna}`, atribut.className].filter(Boolean).join(' ');
+  return saatPilih && isi.label !== undefined
+    ? <button type="button" {...atribut} data-orang={id} className={kelas} aria-label={isi.label ? kapital(isi.label) : undefined} onClick={() => saatPilih(id)}>{dalam}</button>
+    : <div {...atribut} data-orang={id} className={kelas} tabIndex={0}>{dalam}</div>;
 }
 
 const LAJUR: Record<string, () => string> = {
@@ -205,13 +208,13 @@ const namaLajur = (generasi: number, nama: string) => (generasi === 0 ? t('hitun
   : LAJUR[generasi]?.() ?? (generasi < 0 ? t('hitung.isian.pohon.lajur_atas_buyut') : t('hitung.isian.pohon.lajur_bawah_cicit')));
 
 /** Garis + kotak pada posisi tetap; `berlajur` = tiap generasi diberi jalur dan namanya. */
-function Bagan({ tata, kotak, nama, berlajur, sempit }: { berlajur: boolean; sempit: boolean; tata: Tata; kotak: (id: IdOrang) => ReactNode; nama: string }) {
+export function Bagan({ tata, kotak, nama = '', berlajur = false, sempit }: { berlajur?: boolean; sempit: boolean; tata: Tata; kotak: (id: IdOrang) => ReactNode; nama?: string }) {
   const lajur = berlajur ? LEBAR_LAJUR_PX : 0;
   return (
     <div className={sempit ? 'bagan sempit' : 'bagan'} role="group" aria-label={t('hitung.pohon_keluarga')} style={{ width: tata.lebar + lajur, height: tata.tinggi }}>
       {berlajur && tata.baris.map(({ generasi, y }) => <div key={generasi} className="lajur" style={{ top: y - 10, height: tata.tinggiKotak + 20 }}><span>{namaLajur(generasi, nama)}</span></div>)}
       <svg aria-hidden="true" style={{ left: lajur }} width={tata.lebar} height={tata.tinggi}>
-        <path d={tata.ruas.map(({ titik: [a, b, c, d] }) => `M${a},${b}L${c},${d}`).join('')} />
+        <path pathLength={1} d={tata.ruas.map(({ titik: [a, b, c, d] }) => `M${a},${b}L${c},${d}`).join('')} />
         {tata.cincin.map(([x, y]) => <circle key={`${x}-${y}`} cx={x} cy={y} r={5} />)}
       </svg>
       {[...tata.kotak].map(([id, { x, y, lebar, tinggi }]) => <div key={id} className="tempat" style={{ left: x + lajur, top: y, width: lebar, height: tinggi }}>{kotak(id)}</div>)}

@@ -43,14 +43,24 @@ interface Props {
   waktuMeninggal?: (id: IdOrang) => WaktuMeninggal | null;
 }
 
-export function Pohon({ graf, ringkasan, urutanWafat, bentuk, sedangMenebak, sembunyiNominal, saatPilih, aliran, aksiNode, tahunWafat, waktuMeninggal }: Props) {
+export type PropsPohon = Props;
+
+export function Pohon(props: Props) {
+  const { graf, saatPilih, aliran } = props;
+  const isiNode = useIsiNodeHasil(props);
+  const { langkah } = useSorot();
+  return <PohonDasar graf={graf} isiNode={isiNode} saatPilih={saatPilih} redup={!!langkah && langkah.peran.size > 0} aliran={!!aliran && !langkah} />;
+}
+
+/** Isi tiap kotak pohon Hasil, dipakai juga PohonHasil. `sorot` null = keadaan akhir, di luar langkah yang sedang diputar. */
+export function useIsiNodeHasil({ graf, ringkasan, urutanWafat, bentuk, sedangMenebak, sembunyiNominal, aksiNode, tahunWafat, waktuMeninggal }: Props) {
   const penerima = new Map(ringkasan.penerima.map(orang => [orang.id, orang]));
   const urutan = new Map(ringkasan.penerima.map((orang, indeks) => [orang.id, indeks]));
   const terhalang = new Map(ringkasan.terhalang.map(orang => [orang.id, orang]));
   const ditahan = new Set((ringkasan.ditahan?.orang ?? []).map(orang => orang.id));
   const { langkah } = useSorot();
   const sebut = buatSebutSimpul(graf);
-  const isiNodeDasar = (id: IdOrang): IsiNode => {
+  const isiNodeDasar = (id: IdOrang, sorot: typeof langkah): IsiNode => {
     const orang = graf.orang[id]!;
     const almarhum = id === graf.idPewaris || urutanWafat.includes(id);
     const dapat = penerima.get(id);
@@ -62,29 +72,30 @@ export function Pohon({ graf, ringkasan, urutanWafat, bentuk, sedangMenebak, sem
     if (almarhum) return { kelas: 'meninggal', peran: keteranganMeninggal(waktuMeninggal?.(id) ?? 'sesudah', tahunWafat?.(id)), nama };
     if (orang.statusHidup === 'wafat') return { kelas: 'meninggal', peran: keteranganMeninggal(waktuMeninggal?.(id) ?? 'lebihDulu', tahunWafat?.(id)), nama };
     if (sedangMenebak) return { kelas: dapat || halang ? `g-${(dapat ?? halang)!.kelompok}` : 'putus', peran: '', nama };
-    const ubah = langkah?.ubah?.get(id);
-    if (ubah) return { kelas: dapat ? `g-${dapat.kelompok}` : 'terhalang', peran: '', nama, isi: <UbahNode key={langkah!.ketukan} ubah={ubah} /> };
-    if (dapat && langkah?.kolomTerbuka && !langkah.kolomTerbuka.has('perOrang')) {
-      const bagianTerbuka = langkah.kolomTerbuka.has('bagian') && (langkah.kolom !== 'bagian' || !langkah.terungkap || langkah.terungkap.has(id));
+    const ubah = sorot?.ubah?.get(id);
+    if (ubah) return { kelas: dapat ? `g-${dapat.kelompok}` : 'terhalang', peran: '', nama, isi: <UbahNode key={sorot!.ketukan} ubah={ubah} /> };
+    if (dapat && sorot?.kolomTerbuka && !sorot.kolomTerbuka.has('perOrang')) {
+      const bagianTerbuka = sorot.kolomTerbuka.has('bagian') && (sorot.kolom !== 'bagian' || !sorot.terungkap || sorot.terungkap.has(id));
       return { kelas: `g-${dapat.kelompok}`, peran: '', nama, isi: <span className="dapat-node"><span className="frac">{bagianTerbuka ? bagianFardh(dapat) : '?'}</span></span> };
     }
     if (dapat) return {
       kelas: `g-${dapat.kelompok}`, peran: '', nama, urut: urutan.get(id)!,
+      teks: [pecahanTeks(dapat.saham, ringkasan.penyebut, bentuk), sembunyiNominal ? t('hitung.rp') : formatRupiah(dapat.nominal)],
       isi: <span className="dapat-node"><span className="frac">{pecahanTeks(dapat.saham, ringkasan.penyebut, bentuk)}</span>
         <span className="angka">{sembunyiNominal ? t('hitung.rp') : formatRupiah(dapat.nominal)}</span></span>,
     };
-    if (ditahan.has(id)) return { kelas: 'putus', peran: '', nama, isi: <span className="alasan-node">{t('hitung.pohon.ditahan')}</span> };
-    if (halang) return { kelas: 'terhalang', peran: t('hitung.terhalang'), nama, isi: <span className="alasan-node">{halang.alasan}</span> };
-    return { kelas: 'putus', peran: '', nama, isi: <span className="alasan-node">{alasanTidakMewarisi(ringkasan.statusOrang[id])}</span> };
+    const alasan = (teks: string) => ({ teks: [teks], isi: <span className="alasan-node">{teks}</span> });
+    if (ditahan.has(id)) return { kelas: 'putus', peran: '', nama, ...alasan(t('hitung.pohon.ditahan')) };
+    if (halang) return { kelas: 'terhalang', peran: t('hitung.terhalang'), nama, ...alasan(halang.alasan) };
+    return { kelas: 'putus', peran: '', nama, ...alasan(alasanTidakMewarisi(ringkasan.statusOrang[id])) };
   };
-  const isiNode = (id: IdOrang): IsiNode => {
+  return (id: IdOrang, sorot = langkah): IsiNode => {
     const aksi = aksiNode?.(id);
-    const dasar = { ...isiNodeDasar(id), warna: warnaOrang(ringkasan, id) };
+    const dasar = { ...isiNodeDasar(id, sorot), warna: warnaOrang(ringkasan, id) };
     // HSL-143: penghubung dibuat sistem untuk menyambung generasi; pohon tak menyatakan fakta yang tak diberikan pengguna, jadi bukan "meninggal sebelum almarhum".
     if (graf.orang[id]?.penghubung && !tahunWafat?.(id)) return { ...dasar, tambahan: '', peran: t('hitung.pohon.penghubung_tak_disebut'), ...(aksi && { aksi }) };
     return aksi ? { ...dasar, aksi } : dasar;
   };
-  return <PohonDasar graf={graf} isiNode={isiNode} saatPilih={saatPilih} redup={!!langkah && langkah.peran.size > 0} aliran={!!aliran && !langkah} />;
 }
 
 /** HSL-146: simpul bergaris putus menyebut alasannya bila engine memberi: talak ba'in [R02-3], atau dzawil arham yang kalah dari ahli waris pokok [R14-1..R14-5]. */
@@ -102,7 +113,7 @@ function UbahNode({ ubah }: { ubah: { dari: string; menjadi: string } }) {
   return <span className="ubah-node"><s>{ubah.dari}</s><span aria-hidden="true">{panah()}</span><b>{ubah.menjadi}</b></span>;
 }
 
-export interface IsiNode { /** Warna avatar (warnaOrang.ts); tanpa ini warna per nama. */ warna?: string; /** Urutan tiba bagian pada aliran harta (indeks penerima); tanpa ini node hanya memudar masuk. */ urut?: number; kelas: string; /** Kelas tambahan yang tidak dipakai logika pohon (mis. gaya menurut keadaan). */ tambahan?: string; peran: string; nama: string; isi?: ReactNode; /** Tombol kecil di pojok node (mis. hapus); node jadi kotak biasa, bukan tombol. */ aksi?: ReactNode; /** Simpul bukan orang (mis. ringkasan saudara): tanpa avatar. */ tanpaAvatar?: boolean }
+export interface IsiNode { /** Warna avatar (warnaOrang.ts); tanpa ini warna per nama. */ warna?: string; /** Tulisan di dalam `isi`, untuk memperkirakan tinggi kotak di PohonHasil. */ teks?: string[]; /** Urutan tiba bagian pada aliran harta (indeks penerima); tanpa ini node hanya memudar masuk. */ urut?: number; kelas: string; /** Kelas tambahan yang tidak dipakai logika pohon (mis. gaya menurut keadaan). */ tambahan?: string; peran: string; nama: string; isi?: ReactNode; /** Tombol kecil di pojok node (mis. hapus); node jadi kotak biasa, bukan tombol. */ aksi?: ReactNode; /** Simpul bukan orang (mis. ringkasan saudara): tanpa avatar. */ tanpaAvatar?: boolean }
 
 /** Tata letak + garis pohon untuk graf apa pun; isi tiap node ditentukan pemanggil. */
 export function PohonDasar({ graf, isiNode, saatPilih, redup = false, aliran = false, maksPerBaris = BATAS_PER_BARIS, pilihPenghubung = false, labelPilih, bisaPilih, bingkaiSaudara = true }: {
@@ -122,8 +133,6 @@ export function PohonDasar({ graf, isiNode, saatPilih, redup = false, aliran = f
   const wadah = useRef<HTMLDivElement>(null);
   const garis = useGarisPohon(wadah, letak, bingkaiSaudara ? kelompokSaudara(graf).map(k => ({ label: labelBingkai(k.jenis), anak: k.anak })) : []);
   const atribut = useAtributOrang();
-  const { langkah } = useSorot();
-  const panah = usePanahSorot(wadah, langkah?.panah ?? []);
   return (
     <div className="pohon-wadah">
       {redup && <LegendaSorot />}
@@ -135,15 +144,7 @@ export function PohonDasar({ graf, isiNode, saatPilih, redup = false, aliran = f
           <path d={garis.jalur} pathLength={1} />
           {garis.cincin.map(([x, y], urutan) => <circle key={`${x}-${y}-${urutan}`} cx={x} cy={y} r={5} />)}
         </svg>
-        {panah.length > 0 && (
-          <svg className="panah-pohon" aria-hidden="true" key={langkah?.ketukan}>
-            <defs><marker id="ujung-panah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0L10,5L0,10z" /></marker></defs>
-            {panah.map(({ jalur }) => <path key={jalur} d={jalur} pathLength={1} markerEnd="url(#ujung-panah)" />)}
-          </svg>
-        )}
-        {/* Beberapa penyebab ke orang yang sama cukup satu label. */}
-        {panah.filter((isi, urutan) => panah.findIndex(lain => lain.ke === isi.ke && lain.label === isi.label) === urutan)
-          .map(({ jalur, x, y, label }) => <span key={`${langkah?.ketukan}${jalur}`} className="label-panah" style={{ left: x, top: y }}>{label}</span>)}
+        <LapisanPanah wadah={wadah} />
         {letak.baris.map((baris, indeksBaris) => (
           <div className="pohon-baris" key={indeksBaris} style={lebarMaksBaris(baris.length, maksPerBaris)}>
             {baris.map(id => {
@@ -180,6 +181,23 @@ export function PohonDasar({ graf, isiNode, saatPilih, redup = false, aliran = f
       </div>
     </div>
   );
+}
+
+/** Panah sebab-akibat langkah yang sedang diputar, di atas kotak di dalam `wadah` (dicari lewat data-orang). */
+export function LapisanPanah({ wadah }: { wadah: React.RefObject<HTMLDivElement> }) {
+  const { langkah } = useSorot();
+  const panah = usePanahSorot(wadah, langkah?.panah ?? []);
+  return <>
+    {panah.length > 0 && (
+      <svg className="panah-pohon" aria-hidden="true" key={langkah?.ketukan}>
+        <defs><marker id="ujung-panah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0L10,5L0,10z" /></marker></defs>
+        {panah.map(({ jalur }) => <path key={jalur} d={jalur} pathLength={1} markerEnd="url(#ujung-panah)" />)}
+      </svg>
+    )}
+    {/* Beberapa penyebab ke orang yang sama cukup satu label. */}
+    {panah.filter((isi, urutan) => panah.findIndex(lain => lain.ke === isi.ke && lain.label === isi.label) === urutan)
+      .map(({ jalur, x, y, label }) => <span key={`${langkah?.ketukan}${jalur}`} className="label-panah" style={{ left: x, top: y }}>{label}</span>)}
+  </>;
 }
 
 /** Satu baris yang melebihi batas dibungkus rata (jumlahPerBaris di tataLetak.ts); lebar maksimumnya dihitung dari lebar node di CSS. */
