@@ -8480,7 +8480,7 @@
    "urutan": 96,
    "revisiId": "2117dff6-f061-47a8-a17b-2386cc1b0da5",
    "isi": {
-    "id": "Masukkan semua keluarga yang masih hidup waktu almarhum meninggal. Nanti dihitung siapa yang dapat.",
+    "id": "Masukkan semua keluarga yang masih hidup waktu almarhum wafat. Nanti dihitung siapa yang dapat.",
     "ar": "أدخل كل الأقارب الأحياء عند موت الميت، ثم يحسب من يرث."
    },
    "refs": [],
@@ -39627,6 +39627,20 @@
    "kunci": "hasil.ditahan.dibuka_turun_dari_mitra",
    "halaman": "hasil",
    "id": "Dipastikan setelah bayi lahir; bagian ini turun dari {mitra}, yang bagiannya juga menunggu",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.kanvas.kurang_isi_kerabat",
+   "halaman": "hitung",
+   "id": "Tambahkan kerabatnya dulu, atau pilih Tidak.",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.janin.hapus_janin",
+   "halaman": "hitung",
+   "id": "Hapus janin",
    "ar": null,
    "versiTerbit": 873
   }

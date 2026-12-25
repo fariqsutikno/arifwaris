@@ -3,6 +3,7 @@
 
 import type { IdOrang } from '@waris/engine';
 import type { Kasus } from './kasus';
+import { daftarAlmarhum } from './keadaanOrang';
 import { t } from './terjemah';
 
 export type WaktuMeninggal = 'lebihDulu' | 'sesudah' | 'bersamaan' | 'urutanLupa';
@@ -20,8 +21,16 @@ export function waktuMeninggal(kasus: Kasus, id: IdOrang): WaktuMeninggal | null
   if (id === kasus.graf.idPewaris) return null;
   if (kasus.gharqa?.anggota.includes(id)) return kasus.gharqa.keadaan === 'serentak' ? 'bersamaan' : 'urutanLupa';
   if (kasus.urutanWafat.includes(id) || kasus.wafatSesudahDibagi?.includes(id)) return 'sesudah';
+  if (belumDitanya(kasus, id)) return null;
   const orang = kasus.graf.orang[id];
   return orang?.penghubung || orang?.statusHidup === 'wafat' ? 'lebihDulu' : null;
+}
+
+/** Penghubung di posisi orang tua yang belum dijawab (mis. Ayah pada susunan cepat) belum diketahui, bukan wafat. */
+function belumDitanya(kasus: Kasus, id: IdOrang): boolean {
+  const { graf, kelompokDijawab } = kasus;
+  return !!kelompokDijawab && !!graf.orang[id]?.penghubung && daftarAlmarhum(kasus)
+    .some(milik => (graf.orang[milik]?.idAyah === id || graf.orang[milik]?.idIbu === id) && !kelompokDijawab[milik]?.includes('orangTua'));
 }
 
 export const tahunWafat = (kasus: Kasus, id: IdOrang): number | undefined => kasus.waktu?.[id]?.wafat?.tahun;
