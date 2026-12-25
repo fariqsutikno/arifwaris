@@ -39685,6 +39685,20 @@
    "id": "Bagian yang sudah pasti",
    "ar": null,
    "versiTerbit": 873
+  },
+  {
+   "kunci": "hasil.titipan.taqdir_lk_berbilang",
+   "halaman": "hasil",
+   "id": "Laki-laki berbilang",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.tabel.kemungkinan.haml_dua_lk",
+   "halaman": "hitung",
+   "id": "laki-laki berbilang",
+   "ar": null,
+   "versiTerbit": 873
   }
  ]
 }

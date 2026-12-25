@@ -136,7 +136,7 @@ describe('graf keluarga lanjutan', () => {
 });
 
 const BATAS_SAMPEL = 120;
-const MAKS_DUNIA: Record<string, number> = { haml: 4, mafqud: 2, khuntsa: 2 };
+const MAKS_DUNIA: Record<string, number> = { haml: 5, mafqud: 2, khuntsa: 2 };
 const MODUL: Record<NamaKeluargaLanjutan, number> = { munasakhat: 11, dzawilArham: 12, haml: 13, mafqud: 14, khuntsa: 14, gharqa: 14 };
 
 describe.each(DAFTAR_KELUARGA_LANJUTAN)('sampel keluarga %s', keluarga => {
@@ -209,8 +209,10 @@ describe('titik blocked haml [SYF]', () => {
       expect(janin).toHaveLength(1);
       expect(Object.values(soal.kasus.graf.orang).some(orang => orang.idAyah === janin[0]!.id || orang.idIbu === janin[0]!.id)).toBe(false);
       if (tampil.jenis !== 'taqdir' || tampil.hasil.status !== 'OK') throw new Error('harus OK');
-      // [R13-20] [SYF] empat taqdir; [R13-15] mitra ashabah janin bernilai 0 di `diberikan`.
-      expect(tampil.hasil.daftarDunia.length).toBeLessThanOrEqual(4);
+      // [R13-20] [SYF] empat taqdir, lima bila satu dan banyak laki-laki berbeda [R13-21]; "lkPr" hanya milik model [HNB].
+      // [R13-15] mitra ashabah janin bernilai 0 di `diberikan`.
+      expect(tampil.hasil.daftarDunia.length).toBeLessThanOrEqual(5);
+      expect(tampil.hasil.daftarDunia.some(dunia => dunia.taqdir[janin[0]!.id] === 'lkPr')).toBe(false);
       for (const langkah of tampil.hasil.jejak) {
         if (langkah.jenis === 'TAQDIR_PEMBERIAN' && langkah.alasan === 'kelasD') expect(langkah.saham).toBe(0n);
       }

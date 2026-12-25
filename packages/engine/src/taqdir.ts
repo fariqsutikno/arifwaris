@@ -29,6 +29,7 @@ interface HasilDunia { saham: Saham; kelompok: KelompokBersama[]; bagian?: Baris
   daftarPenerima: Array<{ mayit: IdOrang; penerima: IdOrang[] }>;
   /** Yang pasti saja, bila ada mitra haml yang bagiannya bisa berpindah lewat munasakhat. */
   batasBawah?: BatasBawah }
+type DuniaMentah = { taqdir: Taqdir } & HasilDunia;
 interface BatasBawah { saham: Saham; masalah: bigint }
 type HasilMayit = { mayit: IdOrang; hasil: HasilOk };
 
@@ -49,11 +50,12 @@ const KUNCI_MAUQUF = 'mauquf:';
 
 // [R13-3] [HNB] enam taqdir operasional (batas dua janin).
 const ENAM_TAQDIR_HAML: NilaiTaqdir[] = ['mati', 'lk', 'pr', 'duaLk', 'duaPr', 'lkPr'];
-// [R13-20] [SYF] empat taqdir: jumlah janin tak dibatasi, jadi 'lk' mewakili laki-laki berapa pun dan 'duaPr' mewakili
-// perempuan berbilang (bagian pemilik fardh sama berapa pun jumlahnya); mitra ashabah haml tetap 0 lewat kelas D [R13-15].
-const EMPAT_TAQDIR_HAML_SYAFII: NilaiTaqdir[] = ['mati', 'lk', 'pr', 'duaPr'];
+// [R13-20] [SYF] jumlah janin tak dibatasi: 'duaLk' mewakili laki-laki berbilang, 'duaPr' perempuan berbilang (bagian
+// pemilik fardh sama untuk dua ke atas); mitra ashabah haml tetap 0 lewat kelas D [R13-15]. 'duaLk' dilepas lagi oleh
+// `satukanTaqdirLaki` bila hasilnya sama dengan 'lk', sehingga umumnya tinggal empat taqdir.
+const TAQDIR_HAML_SYAFII: NilaiTaqdir[] = ['mati', 'lk', 'duaLk', 'pr', 'duaPr'];
 const TAQDIR_HAML: Record<Ruleset, NilaiTaqdir[] | undefined> = {
-  syafii: EMPAT_TAQDIR_HAML_SYAFII,
+  syafii: TAQDIR_HAML_SYAFII,
   hanbali: ENAM_TAQDIR_HAML,        // [K13a-3] dua lk atau dua pr
   hanafi: ['mati', 'lk', 'pr'],     // [K13a-3] fatwa: bagian satu anak
   maliki: undefined,                // [K13a-2] tidak dibagi sampai lahir
@@ -76,12 +78,13 @@ export function hitungTaqdir(input: InputEngine, opsi: OpsiTaqdir = {}): HasilTa
   }
 
   const jejak: LangkahJejak[] = [];
-  const mentah: Array<{ taqdir: Taqdir } & HasilDunia> = [];
+  const semuaDunia: DuniaMentah[] = [];
   for (const taqdirLuar of kartesius(luar)) {
     const dunia = leburDalam(input, opsi, taqdirLuar, dalam, jejak);
     if ('status' in dunia) return dunia;
-    mentah.push({ ...dunia, taqdir: taqdirLuar });
+    semuaDunia.push({ ...dunia, taqdir: taqdirLuar });
   }
+  const mentah = input.ruleset === 'syafii' ? satukanTaqdirLaki(semuaDunia, sumber.filter(sumberIni => sumberIni.jenis === 'haml').map(sumberIni => sumberIni.id)) : semuaDunia;
 
   // [R13-15] [SYF] mitra ashabah haml tidak diberi apa pun; mitra fardh sekelompok tidak ada di KB.
   const pasanganAshabah = new Set(mentah.flatMap(dunia => [...dunia.mitraAshabahHaml]));
@@ -362,10 +365,10 @@ function susunBagian(hasil: HasilOk, saham: Saham, kelompok: KelompokBersama[]):
   return [...new Map(semuaBaris.map(barisIni => [barisIni.anggota.join(), barisIni])).values()];
 }
 
-/** [R13-20] [SYF] janin yang taqdirnya "laki-laki" atau "perempuan berbilang": jumlah kepalanya tak diketahui. */
+/** [R13-20] [SYF] janin yang taqdirnya laki-laki (satu atau berbilang) atau perempuan berbilang: jumlah kepalanya tak diketahui. */
 function hamlBersama(input: InputEngine, taqdir: Taqdir): Set<IdOrang> {
   if (input.ruleset !== 'syafii') return new Set();
-  return new Set(Object.entries(taqdir).filter(([id, nilai]) => input.graf.orang[id]!.statusHidup === 'dalamKandungan' && (nilai === 'lk' || nilai === 'duaPr'))
+  return new Set(Object.entries(taqdir).filter(([id, nilai]) => input.graf.orang[id]!.statusHidup === 'dalamKandungan' && (nilai === 'lk' || nilai === 'duaLk' || nilai === 'duaPr'))
     .flatMap(([id]) => [id, id + AKHIRAN_KEMBAR]));
 }
 
@@ -423,6 +426,27 @@ function mitraHaml(daftarHasil: HasilMayit[], haml: Set<IdOrang>): Pick<HasilDun
 const PEMISAH_PASANGAN = '|';
 const pasanganMitra = (mayit: IdOrang, id: IdOrang): string => `${mayit}${PEMISAH_PASANGAN}${id}`;
 const orangPasangan = (pasangan: string): IdOrang => pasangan.slice(pasangan.indexOf(PEMISAH_PASANGAN) + 1);
+
+/**
+ * [R13-21] Satu laki-laki dan laki-laki berbilang hanya dipisah bila bagian pasti seorang ahli waris berbeda di antara
+ * keduanya, mis. ibu mayit yang hamil: seorang saudara tidak menghajbnya, dua saudara menghajbnya ke 1/6 (al-Hawi 8/171).
+ * Mitra haml tidak dibandingkan: bagiannya memang bergantung jumlah janin dan sudah ditahan [R13-15].
+ */
+function satukanTaqdirLaki(daftarDunia: DuniaMentah[], daftarHaml: IdOrang[]): DuniaMentah[] {
+  const kunciDunia = (taqdir: Taqdir) => JSON.stringify(Object.entries(taqdir));
+  const menurutTaqdir = new Map(daftarDunia.map(dunia => [kunciDunia(dunia.taqdir), dunia]));
+  const samaDenganSatuLaki = (dunia: DuniaMentah, haml: IdOrang): boolean => {
+    const satuLaki = menurutTaqdir.get(kunciDunia({ ...dunia.taqdir, [haml]: 'lk' }))!;
+    const mitra = new Set([...dunia.mitraAshabahHaml, ...satuLaki.mitraAshabahHaml].map(orangPasangan));
+    const pastiA = dunia.batasBawah ?? dunia;
+    const pastiB = satuLaki.batasBawah ?? satuLaki;
+    return [...new Set([...Object.keys(pastiA.saham), ...Object.keys(pastiB.saham)])]
+      .filter(id => !daftarHaml.includes(id) && !mitra.has(id))
+      .every(id => (pastiA.saham[id] ?? 0n) * pastiB.masalah === (pastiB.saham[id] ?? 0n) * pastiA.masalah);
+  };
+  const dilepas = daftarHaml.filter(haml => daftarDunia.filter(dunia => dunia.taqdir[haml] === 'duaLk').every(dunia => samaDenganSatuLaki(dunia, haml)));
+  return daftarDunia.filter(dunia => !dilepas.some(haml => dunia.taqdir[haml] === 'duaLk'));
+}
 
 // ─── Pemberian ────────────────────────────────────────────────────────────────
 

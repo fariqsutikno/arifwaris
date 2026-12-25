@@ -49,6 +49,32 @@ describe('Taqdir — perilaku lain', () => {
     expect(ok(input(GRAF.grafF1)).daftarDunia.map(dunia => dunia.taqdir)).toEqual([{ Q: 'hidup' }, { Q: 'mati' }]);
   });
 
+  describe('[R13-20] [SYF] ibu mayit yang hamil, janin satu-satunya saudara: laki-laki berbilang menghajb ibu ke 1/6', () => {
+    const { S: _saudara, ...tanpaSaudara } = GRAF.grafH1.orang;
+    const ibuHamil: GrafKeluarga = { ...GRAF.grafH1, orang: tanpaSaudara };
+
+    const setara = (saham: bigint | undefined, jamiah: bigint, pembilang: bigint, penyebut: bigint) => expect(saham! * penyebut).toBe(pembilang * jamiah);
+
+    test('hanya ibu: diberi 1/6, bukan 1/5 dari radd perempuan berbilang', () => {
+      const hasil = ok(input(ibuHamil));
+      expect(hasil.daftarDunia.map(dunia => dunia.taqdir.J)).toEqual(['mati', 'lk', 'duaLk', 'pr', 'duaPr']);
+      setara(hasil.diberikan.I, hasil.jamiah, 1n, 6n);
+    });
+
+    test('al-Hawi 8/171: suami + ibu hamil dari ayah mayit → suami 3/8, ibu 1/8, ditahan 4/8; satu lk ibu 1/3, dua lk 1/6', () => {
+      const mayit = ibuHamil.orang[ibuHamil.idPewaris]!;
+      const graf: GrafKeluarga = { ...ibuHamil,
+        orang: { ...ibuHamil.orang, [mayit.id]: { ...mayit, jenisKelamin: 'P' }, SUAMI: p('SUAMI', 'L') },
+        pernikahan: [...ibuHamil.pernikahan, { idSuami: 'SUAMI', idIstri: mayit.id, status: 'utuh' }] };
+      const hasil = ok(input(graf));
+      setara(hasil.diberikan.SUAMI, hasil.jamiah, 3n, 8n);
+      setara(hasil.diberikan.I, hasil.jamiah, 1n, 8n);
+      const dunia = (nilai: string) => hasil.daftarDunia.find(duniaIni => duniaIni.taqdir.J === nilai)!;
+      setara(dunia('lk').saham.I, hasil.jamiah, 1n, 3n);
+      setara(dunia('duaLk').saham.I, hasil.jamiah, 1n, 6n);
+    });
+  });
+
   test('haml di taqdir 2 lk: saham kedua janin digabung ke node haml', () => {
     const duaLk = ok({ ...input(GRAF.grafH1), ruleset: 'hanbali' }).daftarDunia.find(dunia => dunia.taqdir.J === 'duaLk')!;
     expect(duaLk.saham).toEqual({ I: 12n, S: 20n, J: 40n });
