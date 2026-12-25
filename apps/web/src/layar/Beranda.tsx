@@ -2,7 +2,7 @@
 // (kasus, belajar, soal) dari data perangkat ini, FAQ, pintu ke referensi, dan tautan ke halaman Tentang.
 // Semua angka dari penyimpanan lokal; bila kosong, tampil ajakan memulai, bukan angka nol yang menggantung.
 
-import { useEffect, useRef } from 'react';
+import { Suspense, useEffect, useRef, useState } from 'react';
 import { hitungSoalDikerjakan } from '../bank/dikerjakanBank';
 import { formatAngka } from './belajar/formatJumlah';
 import { daftarFaq, daftarPelajaran, daftarSoalHitung } from '../konten/sumber';
@@ -10,15 +10,16 @@ import { bacaSemuaIsianSoal, hitungTerisi } from '../isianSoal';
 import { judulSoalTampil } from './belajar/judulSoal';
 import { namaTingkatSoal } from './latihanSoal/teksTingkat';
 import { soalTerputus } from './belajar/statusSoal';
-import type { SoalHitung } from '@waris/content';
+import type { EntriFaq, SoalHitung } from '@waris/content';
 import type { Kasus } from '../kasus';
 import { bacaAktivitas } from '../preferensi';
 import { bacaPelajaranSelesai, bacaProgresLatihan } from '../progres';
 import { bacaRiwayat, ringkasKasus, type EntriRiwayat } from '../riwayat';
-import { TAUTAN_KALKULATOR, tautanBelajar, tautanFaq, tautanTanyaJawab, tautanGlosarium, tautanLatihan, tautanRujukan, tautanTentang } from '../rute';
+import { TAUTAN_KALKULATOR, tautanBelajar, tautanFaq, tautanTanyaJawab, tautanGlosarium, tautanLatihan, tautanRujukan } from '../rute';
 import { Ikon } from '../ui/Ikon';
 import { pisahKataAkhir, useCahayaIkutKursor } from '../ui/sorotan';
 import type { Sesi } from '@waris/data';
+import { BlokMateri } from './malas';
 import { ContohHidup } from './beranda/ContohHidup';
 import { KartuStreak, SapaHP } from './beranda/SapaHP';
 import { angka, NAMA_APLIKASI, panah, t } from '../terjemah';
@@ -112,7 +113,7 @@ export function Beranda({ kasusTerakhir, saatKeHitung, saatCoba, saatKerjakanSoa
               <a className="tautan-cari" href={tautanFaq()}>{t('hitung.semua_pertanyaan')}</a>
             </div>
             <div className="br-lembar">
-              {faq.map(entri => <a key={entri.id} className="br-baris" href={tautanFaq(entri.id)}><span className="br-isi"><b>{entri.pertanyaan}</b></span><Ikon nama="kanan" ukuran={18} /></a>)}
+              {faq.map(entri => <TanyaLipat key={entri.id} entri={entri} kasusSekarang={kasusTerakhir} saatCoba={saatCoba} />)}
             </div>
           </section>
         )}
@@ -126,10 +127,24 @@ export function Beranda({ kasusTerakhir, saatKeHitung, saatCoba, saatKerjakanSoa
 
       <footer className="br-tentang">
         <p>{t('beranda.tentang_ringkas')}</p>
-        <a className="tautan-cari" href={tautanTentang()}>{t('tentang.judul')}</a>
         <p className="versi-aplikasi">v{VERSI_APLIKASI}{modeUji() && <> · <button type="button" className="tautan-aksi" onClick={hapusDataPerangkat}>{t('beranda.hapus_data_perangkat')}</button></>}</p>
       </footer>
     </main>
+  );
+}
+
+/** Pertanyaan dijawab di tempat. Isinya baru dimuat saat dibuka supaya unduhan pertama Beranda tetap kecil. */
+function TanyaLipat({ entri, kasusSekarang, saatCoba }: { entri: EntriFaq; kasusSekarang: Kasus | null; saatCoba: (kasus: Kasus) => void }) {
+  const [pernahDibuka, setPernahDibuka] = useState(false);
+  return (
+    <details className="br-tanya" onToggle={peristiwa => { if (peristiwa.currentTarget.open) setPernahDibuka(true); }}>
+      <summary className="br-baris"><span className="br-isi"><b>{entri.pertanyaan}</b></span><Ikon nama="kanan" ukuran={18} /></summary>
+      {pernahDibuka && (
+        <div className="isi-materi br-jawaban">
+          <Suspense fallback={null}>{entri.jawaban.map((blok, urutan) => <BlokMateri key={urutan} blok={blok} kasusSekarang={kasusSekarang} saatCoba={saatCoba} />)}</Suspense>
+        </div>
+      )}
+    </details>
   );
 }
 

@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mockup: Beranda, Mulai dari mana</title>
+<style>
+@font-face{font-family:Parkinsans;src:url("../../apps/web/src/gaya/fonts/Parkinsans.ttf");font-weight:300 800}
+@font-face{font-family:"Host Grotesk";src:url("../../apps/web/src/gaya/fonts/HostGrotesk.ttf");font-weight:300 800}
+/* salinan token.css; --krem dari beranda.css */
+:root{--surface:#eef3e8;--surface-raised:#ffffff;--surface-sunken:#e4ece1;--outline:#c9d4c6;--divider:#dfe6dc;--ink:#14181a;--ink-muted:#525c57;--primary:#0e0f10;--putih:#ffffff;--mint:#dcefe2;--sun:#fde6d8;--lime:#d3ebaa;--focus:#f2682a;--aksen:#f2682a;--hero-1:#0a2326;--hero-2:#0f3a38;--hero-3:#0b2a2b;--gradien-hero:linear-gradient(135deg,var(--hero-1),var(--hero-2) 60%,var(--hero-3));--sukses:#0b6b3a;--font-display:"Parkinsans",system-ui,sans-serif;--font-sans:"Host Grotesk",system-ui,sans-serif;--radius-sm:8px;--radius-kartu:12px;--radius-md:16px;--radius-lg:24px;--radius-pill:999px;--shadow-kartu:0 2px 8px rgba(20,40,30,.10);--shadow-dialog:0 8px 24px rgba(20,40,30,.12);--krem:#f6f2e9;}
+*{box-sizing:border-box}body{margin:0;background:var(--krem);color:var(--ink);font:400 16px/1.5 var(--font-sans)}
+h2,h3,p,ol,ul{margin:0;padding:0}ol,ul{list-style:none}[hidden]{display:none!important}
+h2,h3{font-family:var(--font-display);letter-spacing:-.02em;line-height:1.2;text-wrap:balance}
+a{color:inherit;text-decoration:none}button{font:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--focus);outline-offset:3px}
+svg{display:block;flex:none}
+
+/* pemilih: alat mockup, bukan bagian desain */
+.alat{display:flex;flex-wrap:wrap;gap:8px;padding:8px 12px;background:var(--surface-raised);border-bottom:2px dashed var(--outline);font-size:14px}
+.alat div{display:flex;flex-wrap:wrap;gap:2px;padding:3px;border-radius:var(--radius-lg);background:var(--surface-sunken)}
+.alat button{min-height:44px;padding:0 14px;border:0;border-radius:var(--radius-pill);background:none;color:var(--ink);font-weight:600}
+.alat [aria-pressed=true]{background:var(--primary);color:var(--putih)}
+
+.halaman{--sisi:max(24px,calc((100% - 1320px)/2));--jarak:48px}
+
+/* potongan bawah hero */
+.hero{padding:28px var(--sisi) 60px;color:var(--putih);background:radial-gradient(520px circle at 80% 70%,rgba(255,150,40,.5),transparent 70%),var(--gradien-hero)}
+.pita{display:flex;gap:3px;height:14px;margin-bottom:12px}.pita i{border-radius:var(--radius-pill)}
+.legenda{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:14px}.legenda li{display:flex;align-items:center;gap:7px}.legenda i{width:10px;height:10px;border-radius:50%}
+.hero-aksi{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px 20px;margin-top:18px}
+.hero-aksi p{font-size:14px}
+.pil{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 24px;border-radius:var(--radius-pill);background:var(--primary);color:var(--putih);font-weight:600;white-space:nowrap}
+.pil.terang{background:var(--putih);color:var(--ink)}
+.pil.kaca{background:rgba(255,255,255,.14);color:var(--putih)}
+
+/* lembar krem yang menimpa hero (pola Hasil, wizard.css); jarak antarbagian satu angka */
+.lembar-isi{position:relative;margin-top:-30px;padding:32px var(--sisi) var(--jarak);display:flex;flex-direction:column;gap:var(--jarak);border-radius:var(--radius-lg) var(--radius-lg) 0 0;background:var(--krem);box-shadow:0 -10px 40px rgba(0,0,0,.18)}
+.bagian{display:flex;flex-direction:column;gap:16px;min-width:0}
+.bagian h2{font-size:22px;font-weight:600}
+.kepala{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:0 16px}
+.teks{display:inline-flex;align-items:center;gap:8px;min-height:44px;font-weight:600;text-decoration:underline;text-decoration-color:var(--outline);text-underline-offset:4px}
+a:hover>.teks,.teks:hover{text-decoration-color:currentColor}
+.kotak{min-width:0;border-radius:var(--radius-lg);border:1px solid var(--divider);background:var(--surface-raised)}
+a.kartu{transition:box-shadow .2s,transform .2s}a.kartu:hover{transform:translateY(-3px);box-shadow:var(--shadow-dialog)}
+.ket{font-size:14px;color:var(--ink-muted)}
+
+.lembar{overflow:hidden}.lembar>*+*{border-top:1px solid var(--divider)}
+.baris{display:flex;align-items:center;gap:16px;min-height:68px;padding:14px 20px}
+.baris:hover{background:var(--surface)}a.baris:focus-visible{outline-offset:-3px}
+.baris>.badan{flex:1;min-width:0}.baris b{display:block;font-weight:600;line-height:1.4}
+.baris>svg{color:var(--ink-muted)}
+.ikon-bulat{display:grid;place-items:center;width:52px;height:52px;flex:none;border-radius:var(--radius-md);background:var(--surface-sunken)}
+
+/* pohon mini */
+.pohon{width:100%;max-width:340px;margin:auto}
+.pohon text{text-anchor:middle;fill:var(--ink);font:500 13px var(--font-sans)}
+.pohon .angka{font:700 18px var(--font-display)}
+.pohon rect{fill:var(--putih);stroke:var(--outline)}
+.pohon .mati rect{fill:var(--surface-sunken);stroke:var(--ink-muted);stroke-dasharray:5 4}
+.pohon path{fill:none;stroke:var(--ink-muted);stroke-width:2}
+.gelap .pohon rect{stroke:none}.gelap .pohon path{stroke:rgba(255,255,255,.7)}
+.gelap .pohon .mati rect{fill:var(--hero-1);stroke:var(--putih)}.gelap .pohon .mati text{fill:var(--putih)}
+.gelap{border:0;color:var(--putih);background:radial-gradient(420px 280px at 95% 110%,rgba(255,150,40,.45),transparent 70%),var(--gradien-hero)}
+.gelap .ket{color:rgba(255,255,255,.85)}
+
+/* jalur pelajaran */
+.jalur{width:100%;margin:auto 0}
+.jalur li{position:relative;display:flex;align-items:center;gap:12px;min-height:52px;font-size:14px;line-height:1.35}
+.jalur li+li::before{content:"";position:absolute;left:13px;top:-12px;height:24px;width:2px;background:var(--outline)}
+.jalur i{display:grid;place-items:center;width:28px;height:28px;flex:none;border-radius:50%;border:2px solid var(--outline);background:var(--putih);font:600 13px var(--font-display)}
+.jalur .lewat i{border-color:var(--sukses);background:var(--sukses);color:var(--putih)}
+.jalur .kini{font-weight:700}.jalur .kini i{border-color:var(--ink);background:var(--ink);color:var(--putih)}
+/* isian pecahan kosong */
+.isian{display:flex;align-items:center;justify-content:center;gap:14px;margin:auto;font-weight:600}
+.pecahan{display:flex;flex-direction:column;align-items:center;gap:6px}
+.pecahan i{width:56px;height:44px;border:2px dashed var(--ink-muted);border-radius:var(--radius-sm);background:var(--putih)}
+.pecahan u{width:72px;height:3px;background:var(--ink)}
+.bilah{width:100%;height:10px;border-radius:var(--radius-pill);background:var(--putih);overflow:hidden}.bilah i{display:block;width:44%;height:100%;background:var(--sukses)}
+
+/* A */
+.tiga{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.tiga>a{display:flex;flex-direction:column;gap:6px;padding:16px}
+.peraga{display:flex;flex-direction:column;justify-content:center;min-height:208px;margin-bottom:10px;padding:14px;border-radius:var(--radius-md);background:var(--surface)}
+.gelap .peraga{background:rgba(0,0,0,.2)}
+.tiga h3,.isi-a h3{font-size:20px}
+.isi-a{display:flex;flex:1;flex-direction:column;align-items:flex-start;gap:6px;min-width:0;padding:0 6px}
+.isi-a .aksi{margin-top:auto}.isi-a .pil{margin-bottom:6px}
+
+/* B */
+.besar{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:center;padding:32px}
+.besar h3{font-size:30px;margin-bottom:8px}.besar .pil{margin-top:20px}.besar .ket{font-size:16px;max-width:38ch}
+
+/* C */
+.ringkas .baris{padding:18px 20px}
+.ringkas .ikon-bulat{width:56px;height:56px}
+.ringkas h3{font-size:18px}
+.ringkas .aksi{flex:none}
+
+@media (max-width:900px){
+  .halaman{--sisi:16px}
+  .tiga{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .tiga>a:first-child{grid-column:1/-1;flex-direction:row;gap:16px}
+  .tiga>a:first-child .peraga{flex:1.2;margin:0}
+  .tiga>a:first-child .isi-a{justify-content:center}.tiga>a:first-child .aksi{margin-top:8px}
+}
+@media (max-width:600px){
+  .halaman{--jarak:36px}
+  .hero{padding-top:18px}.hero-aksi .pil{width:100%}
+  .tiga{grid-template-columns:minmax(0,1fr)}
+  .tiga>a:first-child{flex-direction:column;gap:6px}.tiga>a:first-child .peraga{flex:none;margin-bottom:10px}
+  .peraga{min-height:184px}
+  .besar{grid-template-columns:minmax(0,1fr);padding:20px;gap:20px}.besar h3{font-size:24px}.besar .pil{width:100%}
+  .baris{padding:14px 16px}
+  /* C: aksi turun ke bawah teks supaya keterangan tidak terjepit */
+  .ringkas .baris{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 14px;align-items:start;padding:16px}
+  .ringkas .ikon-bulat{width:44px;height:44px;grid-row:span 2}
+  .ringkas .aksi{grid-column:2;justify-self:start}
+  .ringkas .pil{margin-top:8px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}a.kartu:hover{transform:none}}
+</style></head><body>
+<div class="alat">
+  <div role="group" aria-label="Pilihan desain" data-atur="v"><button data-v="a">A. Tiga kartu berperaga</button><button data-v="b">B. Satu besar, dua baris</button><button data-v="c">C. Daftar ringkas</button></div>
+  <div role="group" aria-label="Jenis pengguna" data-atur="u"><button data-v="baru">Pengguna baru</button><button data-v="lama">Pengguna lama</button></div>
+</div>
+<main class="halaman">
+  <header class="hero">
+    <div class="pita" aria-hidden="true"><i style="flex:3;background:#6ee9b0"></i><i style="flex:14;background:#f6c86a"></i><i style="flex:7;background:#8ec5ff"></i></div>
+    <ul class="legenda"><li><i style="background:#6ee9b0"></i>Istri <b>12,5%</b></li><li><i style="background:#f6c86a"></i>Anak laki-laki <b>58,33%</b></li><li><i style="background:#8ec5ff"></i>Anak perempuan <b>29,17%</b></li></ul>
+    <div class="hero-aksi"><p>Contoh hitungan sungguhan. Pilih keadaan keluarga lain, bagian tiap orang ikut berubah.</p><a class="pil kaca" href="#">Coba kasus ini di Lab Hitung</a></div>
+  </header>
+  <div class="lembar-isi">
+    <section class="bagian" aria-labelledby="j1"><h2 id="j1"></h2><div id="isi"></div></section>
+    <section class="bagian" aria-labelledby="j2">
+      <div class="kepala"><h2 id="j2">Sering ditanyakan</h2><a class="teks" href="#">Semua pertanyaan</a></div>
+      <div class="kotak lembar" id="faq"></div>
+    </section>
+  </div>
+</main>
+<script>
+const ik=(d,u=24)=>`<svg width="${u}" height="${u}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
+// jalur ikon disalin dari ui/Ikon.tsx
+const I={hitung:'<rect x="4" y="2" width="16" height="20" rx="3"/><path d="M8 6h8M8 11h.01M12 11h.01M16 11h.01M8 15h.01M12 15h.01M16 15v3M8 18h4"/>',
+pelajaran:'<path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5z"/><path d="M4 20.5A2.5 2.5 0 0 0 6.5 23H20v-5"/><path d="M9 8h7M9 12h5"/>',
+soal:'<path d="M4 20h4L19 9l-4-4L4 16v4z"/><path d="M13.5 6.5l4 4"/>',benar:'<path d="M5 12.5l4.5 4.5L19 7.5"/>',kanan:'<path d="M9 6l6 6-6 6"/>'};
+const panah=' <span aria-hidden="true">→</span>';
+const aksiTeks=a=>`<span>${a}${panah}</span>`; // satu anak, supaya garis bawah tidak terputus
+
+const simpul=(x,y,nama,angka,kelas='')=>`<g class="${kelas}"><rect x="${x-58}" y="${y}" width="116" height="${angka?58:40}" rx="10"/><text x="${x}" y="${y+(angka?22:25)}">${nama}</text>${angka?`<text class="angka" x="${x}" y="${y+46}">${angka}</text>`:''}</g>`;
+const pohon=`<svg class="pohon" viewBox="0 0 320 172" role="img" aria-label="Pohon keluarga: istri 1/8, anak laki-laki 7/12, anak perempuan 7/24">
+<path d="M142 29H188M165 29V86M80 108V86H244V108"/>${simpul(84,9,'Almarhum','','mati')}${simpul(246,0,'Istri','1/8')}${simpul(80,108,'Anak laki-laki','7/12')}${simpul(244,108,'Anak perempuan','7/24')}</svg>`;
+
+const jalur=butir=>`<ol class="jalur">${butir.map(([n,j,k])=>`<li class="${k}"><i>${k==='lewat'?ik(I.benar,16):n}</i><span>${j}</span></li>`).join('')}</ol>`;
+const isianBaru=`<div class="isian" role="img" aria-label="Kotak isian pecahan yang masih kosong">Bagian <span class="pecahan" aria-hidden="true"><i></i><u></u><i></i></span></div>`;
+const isianLama=`<div class="isian" style="flex-direction:column;width:100%">${isianBaru.replace('margin:auto','')}<div class="bilah" role="img" aria-label="4 dari 9 kotak terisi"><i></i></div></div>`;
+
+// judul pelajaran dari konten/materi, pertanyaan dari snapshot FAQ
+const DATA={
+ baru:{judul:'Mulai dari mana?',
+  hitung:{h:'Punya kasus sendiri?',k:'Isi keluarga dan hartanya, lihat bagian tiap orang.',a:'Mulai di Lab Hitung'},
+  belajar:{h:'Belajar dari awal',k:'Pelajaran pertama: Apa itu faraidh.',a:'Mulai belajar',j:[[1,'Apa itu faraidh','kini'],[2,'Harta yang dibagi, dan yang dibereskan dulu',''],[3,'Peta besar: alur membagi warisan','']]},
+  soal:{h:'Coba satu soal',k:'Kami pilihkan yang cocok untuk pemula.',a:'Beri aku soal',p:isianBaru}},
+ lama:{judul:'Lanjutkan',
+  hitung:{h:'Istri, 1 anak laki-laki, 1 anak perempuan',k:'Kasus terakhirmu.',a:'Lanjutkan kasus'},
+  belajar:{h:'Hibah semasa hidup dan harta suami-istri',k:'Pelajaran berikutnya, 3 dari 56 selesai.',a:'Lanjutkan belajar',j:[[3,'Peta besar: alur membagi warisan','lewat'],[4,'Hibah semasa hidup dan harta suami-istri','kini'],[5,'Rukun, syarat, dan sebab waris','']]},
+  soal:{h:'Soal 1.204',k:'Mudah · 4 dari 9 kotak terisi',a:'Lanjutkan soal',p:isianLama}}};
+
+const kartu=(x,peraga,gelap)=>`<a href="#" class="kartu kotak ${gelap?'gelap':''}"><div class="peraga">${peraga}</div><div class="isi-a"><h3>${x.h}</h3><p class="ket">${x.k}</p><span class="aksi ${gelap?'pil terang':'teks'}">${aksiTeks(x.a)}</span></div></a>`;
+const baris=(x,ikon,aksi)=>`<a href="#" class="baris"><span class="ikon-bulat">${ik(I[ikon])}</span><span class="badan"><h3>${x.h}</h3><span class="ket">${x.k}</span></span>${aksi}</a>`;
+const GAMBAR={
+ a:d=>`<div class="tiga">${kartu(d.hitung,pohon,true)}${kartu(d.belajar,jalur(d.belajar.j))}${kartu(d.soal,d.soal.p)}</div>`,
+ b:d=>`<div class="bagian"><a href="#" class="kartu kotak gelap besar"><div><h3>${d.hitung.h}</h3><p class="ket">${d.hitung.k}</p><span class="pil terang">${d.hitung.a}${panah}</span></div>${pohon}</a>
+   <div class="kotak lembar">${baris(d.belajar,'pelajaran',ik(I.kanan,20))}${baris(d.soal,'soal',ik(I.kanan,20))}</div></div>`,
+ c:d=>`<div class="kotak lembar ringkas">${baris(d.hitung,'hitung',`<span class="aksi pil">${d.hitung.a}${panah}</span>`)}${baris(d.belajar,'pelajaran',`<span class="aksi teks">${aksiTeks(d.belajar.a)}</span>`)}${baris(d.soal,'soal',`<span class="aksi teks">${aksiTeks(d.soal.a)}</span>`)}</div>`};
+
+document.getElementById('faq').innerHTML=['Apakah anak angkat mendapat warisan?','Istri yang sudah dicerai, apakah masih mewarisi?','Keluarga yang beda agama, apakah mewarisi?']
+ .map(t=>`<a href="#" class="baris"><span class="badan"><b>${t}</b></span>${ik(I.kanan,18)}</a>`).join('');
+
+const q=new URLSearchParams(location.search), pilih={v:q.get('v')||'a',u:q.get('u')||'baru'};
+function gambar(){
+  const d=DATA[pilih.u];document.getElementById('j1').textContent=d.judul;document.getElementById('isi').innerHTML=GAMBAR[pilih.v](d);
+  document.querySelectorAll('[data-atur] button').forEach(b=>b.setAttribute('aria-pressed',pilih[b.parentNode.dataset.atur]===b.dataset.v));
+}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-atur] button');if(b){pilih[b.parentNode.dataset.atur]=b.dataset.v;history.replaceState(null,'','?'+new URLSearchParams(pilih));gambar()}else if(e.target.closest('a'))e.preventDefault()});
+gambar();
+</script></body></html>

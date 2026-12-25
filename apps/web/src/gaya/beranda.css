@@ -109,10 +109,19 @@ a.ubin:hover>svg.ikon{transform:rotate(0) scale(1.08);opacity:.16}
 .br-isi{flex:1;min-width:0;display:flex;flex-direction:column}
 .br-isi b{font-weight:600;line-height:1.4}
 .br-isi small{font-size:14px;color:var(--ink-muted)}
+.br-tanya>summary{list-style:none}
+.br-tanya>summary::-webkit-details-marker{display:none}
+.br-tanya>summary>svg{transition:transform .2s}
+.br-tanya[open]>summary>svg{transform:rotate(90deg)}
+.br-jawaban{padding:0 20px 18px}
 .br-bulat{flex:none;display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:var(--surface-sunken);font:600 14px var(--font-display)}
 
 .br-tentang{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 32px;margin:22px var(--sisi) 0;padding-top:20px;border-top:1px solid var(--divider)}
 .br-tentang p{margin:0;max-width:62ch}
+/* Jarak antarbagian Beranda lebih lebar daripada jarak judul ke isinya, supaya tiap judul terbaca milik isi di bawahnya. */
+.br-halaman .tata-beranda{row-gap:48px;padding-top:36px}
+.br-halaman .br-bagian .judul-bagian{margin-top:0}
+.br-halaman .cari-tahu{padding-block:0}
 /* Beranda langsung tampil: tanpa animasi masuk (halaman lain yang memakai kerangka ini tidak diubah). */
 .br-halaman :is(.sapa-hp,.kartu-streak){animation:none}
 
@@ -151,6 +160,8 @@ a.ubin:hover>svg.ikon{transform:rotate(0) scale(1.08);opacity:.16}
   .br-lanjut{grid-template-columns:1fr}
   .br-kartu,.br-kartu:first-child{min-height:132px}
   .br-baris{padding:12px 16px}
+  .br-jawaban{padding:0 16px 16px}
+  .br-halaman .tata-beranda{row-gap:36px;padding-top:28px}
   .pilih-contoh{flex-wrap:nowrap;max-width:100%;overflow-x:auto;scrollbar-width:none}
   .pilih-contoh button{flex:none}
   .pilih-contoh{-webkit-mask-image:linear-gradient(90deg,#000 88%,transparent);mask-image:linear-gradient(90deg,#000 88%,transparent)}
@@ -158,6 +169,7 @@ a.ubin:hover>svg.ikon{transform:rotate(0) scale(1.08);opacity:.16}
 @media (prefers-reduced-motion:reduce){
   .hero-beranda::after{animation:none}
   .panggung-contoh,.ubin{animation:none}
+  .br-tanya>summary>svg{transition:none}
   .tekanan::after{animation:none;transform:none}
   .pita-bagian span,.ringkasan-contoh{animation:none}
   .tautan-lanjut:hover .panah-kecil{transform:none}

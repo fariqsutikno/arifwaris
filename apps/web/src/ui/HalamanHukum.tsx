@@ -15,7 +15,7 @@ export function HalamanHukum({ awalan, judul, versi, bagian, intinya }: Props) {
     <main className="halaman-beranda halaman-materi halaman-hukum">
       <header className="hero-materi">
         <div className="baris-hero-materi">
-          <TombolKembali href={TAUTAN_BERANDA} />
+          <TombolKembali href={TAUTAN_BERANDA} keAsal />
         </div>
         <p className="label-langkah">{versi}</p>
         <h1>{judul}</h1>
