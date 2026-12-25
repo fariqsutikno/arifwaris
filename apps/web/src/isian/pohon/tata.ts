@@ -291,8 +291,9 @@ export function lipatYangWafat(graf: GrafKeluarga, sudahWafat: (id: IdOrang) => 
   for (let berubah = true; berubah;) {
     berubah = false;
     for (const id of dilipat) {
-      // Satu kotak hanya untuk satu pasang orang tua. Penghubung bersaudara banyak tetap tampil: tanpa kotak, anak-anaknya terputus.
-      if (new Set(anak(id).map(satu => orangTua(satu).join())).size > 1 || (orang[id]!.penghubung && anak(id).length > 1)
+      // Satu kotak hanya untuk satu pasang orang tua, dan anaknya terlipat semua atau tampil semua: kalau sebagian, saudara yang
+      // tampil mendapat kotak yang tak tersambung. Penghubung bersaudara banyak tetap tampil: tanpa kotak, anak-anaknya terputus.
+      if (new Set(anak(id).map(satu => orangTua(satu).join())).size > 1 || new Set(anak(id).map(satu => dilipat.has(satu))).size > 1 || (orang[id]!.penghubung && anak(id).length > 1)
         || [...orangTua(id), ...pasangan(id)].some(lain => !dilipat.has(lain))) { dilipat.delete(id); berubah = true; }
     }
   }

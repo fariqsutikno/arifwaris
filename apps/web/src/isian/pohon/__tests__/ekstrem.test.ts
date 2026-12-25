@@ -55,6 +55,24 @@ test('keluarga wajar acak: tidak ada orang hilang, penerima tergambar', () => {
     const laki = Object.values(graf.orang).filter(o => o.jenisKelamin === 'L' && o.id !== graf.idPewaris);
     const suami = laki[r(laki.length)];
     if (suami) for (const id of ['W1', 'W2']) { graf.orang[id] = { id, jenisKelamin: 'P', statusHidup: 'hidup', agama: 'islam' }; graf.pernikahan.push({ idSuami: suami.id, idIstri: id, status: 'utuh' }); }
+    // Buyut dengan saudara kakek: leluhur yang salah satu anaknya tetap tampil.
+    for (const kakek of ['KA', 'KI']) if (r(2)) {
+      const nenek = `N${kakek[1]}`;
+      graf.orang[nenek] = { ...graf.orang[nenek]!, statusHidup: 'wafat' };
+      graf.orang[`B${kakek}`] = { id: `B${kakek}`, jenisKelamin: 'L', statusHidup: 'wafat', agama: 'islam' };
+      graf.orang[kakek] = { ...graf.orang[kakek]!, statusHidup: 'wafat', idAyah: `B${kakek}` };
+      graf.orang[`SK${kakek}`] = { id: `SK${kakek}`, jenisKelamin: 'L', statusHidup: r(3) ? 'hidup' : 'wafat', agama: 'islam', idAyah: `B${kakek}` };
+    }
     periksaTakAdaYangHilang(graf, kali + 1, `acak ${kali}`);
   }
+});
+
+test('buyut wafat yang punya dua anak tidak dilipat, jadi saudara kakek tetap tergambar', () => {
+  const orang = (id: string, lain: object = {}) => [id, { id, jenisKelamin: 'L', statusHidup: 'wafat', agama: 'islam', ...lain }] as const;
+  const graf = { idPewaris: 'P', pernikahan: [], orang: Object.fromEntries([
+    orang('BUYUT'), orang('KAKEK', { idAyah: 'BUYUT' }), orang('SAUDARA_KAKEK', { idAyah: 'BUYUT', statusHidup: 'hidup' }),
+    orang('AYAH', { idAyah: 'KAKEK' }), orang('P', { idAyah: 'AYAH' }),
+  ]) } as unknown as GrafKeluarga;
+  const lipat = lipatYangWafat(graf, id => graf.orang[id]!.statusHidup === 'wafat');
+  expect([...tataPohon(lipat.graf, U, 430).kotak.keys()]).toContain('SAUDARA_KAKEK');
 });
