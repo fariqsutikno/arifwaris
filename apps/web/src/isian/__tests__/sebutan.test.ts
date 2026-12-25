@@ -52,6 +52,26 @@ describe('sebutan orang', () => {
     expect(sebutan(kasus, saudara.id)).toBe('Saudara laki-laki seibu dari Istri');
   });
 
+  it('anak dari almarhum belakangan disebut lewat orang tuanya, bukan lewat almarhum yang wafat lebih dulu darinya', () => {
+    const putra = tambah(kasusBaru('L'), 'PEWARIS', 'ANAK_LK');
+    const putri = tambah(putra.kasus, 'PEWARIS', 'ANAK_PR');
+    const suami = tambah(putri.kasus, putri.id, 'SUAMI', { statusHidup: 'wafat' });
+    const cucu = tambah(suami.kasus, putri.id, 'ANAK_LK');
+    const cucuLagi = tambah(cucu.kasus, putri.id, 'ANAK_LK');
+    const kasus = { ...cucuLagi.kasus, urutanWafat: [putra.id, putri.id] };
+    expect(sebutan(kasus, cucu.id)).toBe('Anak laki-laki ke-1 dari Anak perempuan');
+    expect(sebutan(kasus, cucuLagi.id)).toBe('Anak laki-laki ke-2 dari Anak perempuan');
+    expect(sebutan({ ...cucu.kasus, urutanWafat: [putra.id, putri.id] }, cucu.id)).toBe('Anak laki-laki dari Anak perempuan');
+  });
+
+  it('pasangan almarhum belakangan disebut lewat pasangannya sendiri', () => {
+    const putri = tambah(kasusBaru('L'), 'PEWARIS', 'ANAK_PR');
+    const putra = tambah(putri.kasus, 'PEWARIS', 'ANAK_LK');
+    const menantu = tambah(putra.kasus, putra.id, 'ISTRI');
+    const kasus = { ...menantu.kasus, urutanWafat: [putri.id, putra.id] };
+    expect(sebutan(kasus, menantu.id)).toBe('Istri Anak laki-laki');
+  });
+
   it('anak dari ayah beristri dua menyebut ibunya', () => {
     const { kasus, istri2 } = duaIstri();
     const anak = tambah(kasus, 'PEWARIS', 'ANAK_LK', { idIbu: istri2 });

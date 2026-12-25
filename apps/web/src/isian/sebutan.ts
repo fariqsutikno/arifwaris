@@ -120,15 +120,20 @@ function sebutanLewatKerabat(kasus: Kasus, id: IdOrang): string | undefined {
   // Keturunannya yang sendiri disebut lewat orang tuanya tidak bisa jadi rujukan: keduanya akan saling menunggu.
   const menungguDia = (lain: IdOrang) => !graf.orang[lain]!.nama && (tanpaHubungan(sebutanHubungan(kasus, lain)) || disebutLewatOrangTua(graf, graf.idPewaris, lain))
     && adalahKeturunan(graf, lain, id);
-  for (const mayit of sebelumnya.filter(lain => !menungguDia(lain))) {
+  const { idAyah, idIbu, jenisKelamin } = graf.orang[id]!;
+  // Orang tuanya yang almarhum atau anak si mayit lebih dekat daripada almarhum lain, yang menghubungkannya memutar.
+  const orangTuaDekat = [idAyah, idIbu].find(satu => satu && !graf.orang[satu]!.penghubung && sebelumnya.includes(satu))
+    ?? [idAyah, idIbu].find(satu => satu && !graf.orang[satu]!.penghubung && [graf.orang[satu]!.idAyah, graf.orang[satu]!.idIbu].includes(graf.idPewaris));
+  const pasangan = pasanganDari(kasus, id);
+  const rujukan = orangTuaDekat ? [] : [...sebelumnya].sort((a, b) => Number(pasangan.includes(b)) - Number(pasangan.includes(a)));
+  for (const mayit of rujukan.filter(lain => !menungguDia(lain))) {
     const label = labelOrangChecklist(graf, mayit, id);
     if (!tanpaHubungan(label)) return sebutanDari(label, sebutanUnik(kasus, mayit));
   }
-  const { idAyah, idIbu, jenisKelamin } = graf.orang[id]!;
   // Almarhum hanya boleh disebut lewat orang tua yang sebutannya tidak balik merujuk ke dia ("Ibu dari X" ↔ "Anak dari Y").
   const punyaSebutanSendiri = (satu: IdOrang) =>
     !!graf.orang[satu]!.nama || [graf.idPewaris, ...sebelumnya].some(mayit => mayit === satu || !tanpaHubungan(labelOrangChecklist(graf, mayit, satu)));
-  const orangTua = [idAyah, idIbu].find(satu => satu && !graf.orang[satu]!.penghubung && (giliran < 0 || punyaSebutanSendiri(satu)));
+  const orangTua = [orangTuaDekat, idAyah, idIbu].find(satu => satu && !graf.orang[satu]!.penghubung && (giliran < 0 || punyaSebutanSendiri(satu)));
   if (!orangTua) {
     // Urutan wafat bisa menaruhnya sebelum satu-satunya orang yang menghubungkannya (ibu atau saudara seibu istri yang wafat
     // lebih dulu daripada istri itu), jadi terakhir dicoba lewat almarhum sesudahnya dan lewat anaknya.
