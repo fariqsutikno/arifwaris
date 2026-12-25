@@ -203,9 +203,14 @@ function tanyaNikah(l: Lembar, id: IdOrang): void {
  * sana, jadi di kartu ini tinggal dipilih. Mantan dikenali dari anak bersama mereka.
  */
 function orangTuaBerkartu(l: Lembar): IdOrang[] {
-  const { kasus, milik } = l;
-  const orangTuaLain = anakDari(kasus, milik).map(id => kasus.graf.orang[id]![l.laki ? 'idIbu' : 'idAyah']);
-  return [...new Set([...pasanganDari(kasus, milik), ...orangTuaLain])].filter((id): id is IdOrang => !!id && l.sudahLewat.has(id));
+  return pasanganAtauMantan(l.kasus, l.milik, anakDari(l.kasus, l.milik)).filter(id => l.sudahLewat.has(id));
+}
+
+function pasanganAtauMantan(kasus: Kasus, id: IdOrang, anaknya: IdOrang[]): IdOrang[] {
+  const { graf } = kasus;
+  const slotLain = graf.orang[id]!.jenisKelamin === 'L' ? 'idIbu' : 'idAyah';
+  const orangTuaLain = anaknya.map(anak => graf.orang[anak]![slotLain]).filter((satu): satu is IdOrang => !!satu && !graf.orang[satu]!.penghubung);
+  return [...new Set([...pasanganDari(kasus, id), ...orangTuaLain])];
 }
 
 /** Anak yang tercatat di kartu orang tuanya yang lain: siapa saja yang juga anak `milik`. */
@@ -338,14 +343,14 @@ function tanyaIbuAtauAyah(l: Lembar): void {
   if (l.urutan > 0) (['ibu', 'ayah'] as const).forEach(siapa => pilihOrangTua(l, l.milik, siapa));
 }
 
-/** Suami atau istri (yang tercatat) dari orang tua yang lain; kosong = tidak ada yang bisa dipilih, atau orangnya sudah disebut. */
+/** Suami, istri, atau mantan (yang tercatat) dari orang tua yang lain; kosong = tidak ada yang bisa dipilih, atau orangnya sudah disebut. */
 function calonOrangTua(l: Lembar, anak: IdOrang, siapa: 'ibu' | 'ayah'): IdOrang[] {
   const { graf: { orang } } = l.kasus;
   const [slot, slotLain] = siapa === 'ibu' ? ['idIbu', 'idAyah'] as const : ['idAyah', 'idIbu'] as const;
   const [tercatat, diketahui] = [orang[anak]![slot], orang[anak]![slotLain]];
   const sudahDisebut = !!tercatat && !orang[tercatat]!.penghubung;
   if (!diketahui || orang[diketahui]!.penghubung || (sudahDisebut && !l.jawab[`${siapa}:${anak}`])) return [];
-  return pasanganDari(l.kasus, diketahui).filter(satu => sudahDisebut || mungkinOrangTuanya(l.kasus, anak, slot, satu));
+  return pasanganAtauMantan(l.kasus, diketahui, anakDari(l.kasus, diketahui).filter(satu => satu !== anak)).filter(satu => sudahDisebut || mungkinOrangTuanya(l.kasus, anak, slot, satu));
 }
 
 function pilihOrangTua(l: Lembar, anak: IdOrang, siapa: 'ibu' | 'ayah'): void {

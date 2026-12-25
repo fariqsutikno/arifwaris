@@ -135,6 +135,22 @@ describe('I1: ayah atau ibu yang sudah tercatat sebagai suami atau istri dipilih
   });
 });
 
+test('I1: mantan istri ayah yang sudah tercatat sebagai ibu almarhum ditawarkan sebagai ibu saudaranya', () => {
+  let k = berharta(720n);
+  let ayah: IdOrang; let ibu: IdOrang; let saudara: IdOrang; let ibuTiri: IdOrang | undefined;
+  [k, ayah] = tetap(k, PW, 'AYAH', 'sesudah');
+  [k, ibu] = tetap(k, PW, 'IBU');
+  k = pilih(k, `nikah:${ayah}:${ibu}`, 'tidak');
+  [k, saudara] = tambah(k, `anak:${ayah}`, 'ANAK_LK', 'sesudah');
+  expect(tanya(k, `ibu:${saudara}`).pilihan!.map(([nilai]) => nilai)).toEqual([ibu, 'lain']);
+  expect(pilih(k, `ibu:${saudara}`, ibu).graf.orang[saudara]!.idIbu).toBe(ibu);
+  // Ibu lain yang baru dicatat untuknya bukan pilihan di pertanyaannya sendiri.
+  k = pilih(k, `ibu:${saudara}`, 'lain');
+  [k, ibuTiri] = tetap(k, saudara, 'IBU');
+  expect(ibuTiri).not.toBe(ibu);
+  expect(tanya(k, `ibu:${saudara}`).pilihan!.map(([nilai]) => nilai)).toEqual([ibu, 'lain']);
+});
+
 describe('I1, satu tingkat di atasnya: kakek atau nenek yang sudah tercatat sebagai suami atau istri almarhum pertama', () => {
   function cucuWafat() {
     let k = berharta(720n);
