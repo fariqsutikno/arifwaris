@@ -150,14 +150,24 @@ const berharta = (awal: Kasus): Kasus => ({ ...awal, tirkah: { ...awal.tirkah, k
 const lama = (awal: Kasus, kelompok = ['pasangan', 'anak', 'orangTua', 'halLain']): Kasus =>
   ({ ...berharta(awal), versi: 4, jawaban: undefined, kelompokDijawab: { PEWARIS: kelompok } }) as unknown as Kasus;
 
+const SEMUA = ['pasangan', 'anak', 'orangTua', 'kakekNenek', 'saudara', 'jauh', 'halLain'];
+const anakWafatSesudah = (kelompok: string[]): Kasus => {
+  const anak = tambahOrang(isian({ pasangan: true }), 'anak', 'ANAK_LK', 'hidup');
+  const kasus = lama(anak.kasus, kelompok);
+  return { ...kasus, urutanWafat: [anak.id], graf: { ...kasus.graf, orang: { ...kasus.graf.orang, [anak.id]: { ...kasus.graf.orang[anak.id]!, statusHidup: 'wafat' } } } };
+};
+
 test.each<[string, () => Kasus, boolean]>([
   ['lama: ayah dan ibu saja', () => lama(isian({})), true],
-  ['lama: istri saja', () => lama(jawabSisanya(isian({ pasangan: true, ayah: 'wafat', ibu: 'wafat' }))), true],
+  ['lama: istri saja', () => lama(jawabSisanya(isian({ pasangan: true, ayah: 'wafat', ibu: 'wafat' })), SEMUA), true],
   ['lama: cucu dari anak perempuan, dzawil arham belum ditanya', () => {
     const putri = tambahOrang(isian({ ayah: 'wafat', ibu: 'wafat' }), 'anak', 'ANAK_PR', 'wafat');
-    return lama(jawabSisanya(tambahAnak(putri.kasus, putri.id, 'ANAK_PR').kasus));
+    return lama(jawabSisanya(tambahAnak(putri.kasus, putri.id, 'ANAK_PR').kasus), SEMUA);
   }, true],
-  ['lama: dibuka walau saudara belum dijawab', () => lama(isian({ pasangan: true, ayah: 'wafat' }), ['pasangan', 'anak']), true],
+  ['lama, setengah jadi: orang tua belum dijawab', () => lama(isian({ pasangan: true }), ['pasangan', 'anak']), false],
+  ['lama, setengah jadi: hanya istri yang dijawab', () => lama(isian({ pasangan: true }), ['pasangan']), false],
+  ['lama, setengah jadi: saudara yang mewarisi belum dijawab', () => lama(isian({ pasangan: true, ayah: 'wafat' })), false],
+  ['lama, setengah jadi: anak wafat sesudahnya, keluarganya belum ditanya', () => anakWafatSesudah(SEMUA), false],
   ['baru, setengah jadi: saudara yang mewarisi belum dijawab', () => berharta(isian({ pasangan: true, ayah: 'wafat' })), false],
 ])('penerima tautan, kasus %s', async (_, buat, tampil) => {
   const { bersama, bagikan, repo } = siapkan();

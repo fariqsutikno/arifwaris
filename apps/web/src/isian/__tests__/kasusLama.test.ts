@@ -4,7 +4,9 @@ import { p } from '@waris/engine/fixtures/bab16';
 import { describe, expect, it } from 'vitest';
 import { dariJson, type Kasus } from '../../kasus';
 import { kasusLengkap } from '../../layar/KonfirmasiKasusBaru';
-import { bolehDiHasil } from '../../layar/wizard/validasi';
+import { bolehDiHasil, langkahTerjauh } from '../../layar/wizard/validasi';
+import { ringkasKasus } from '../../riwayat';
+import { t } from '../../terjemah';
 import { keadaanAwal, pengurangKeadaan } from '../../keadaan';
 import { sesuaikanLama, tempatOrang } from '../pertanyaan';
 import { cari, semua } from './keluargaUji';
@@ -30,7 +32,7 @@ function berkas(ubah: object = {}, tambahan: ReturnType<typeof p>[] = [], nikahL
 const LENGKAP = ['pasangan', 'anak', 'orangTua', 'kakekNenek', 'saudara', 'jauh', 'halLain', 'dzawilArham'];
 
 describe('urutan yang dulu ditunda (F1)', () => {
-  const kasus = () => berkas({ urutanWafat: ['ALI', 'BADU'], kelompokDijawab: { PW: LENGKAP },
+  const kasus = () => berkas({ urutanWafat: ['ALI', 'BADU'], kelompokDijawab: { PW: LENGKAP, ALI: LENGKAP, BADU: LENGKAP },
     belumPasti: [{ jenis: 'urutan', a: 'ALI', b: 'BADU', bersamaan: false }] });
 
   it('kasusnya tetap terbuka di Hasil, riwayat, dan tautan bagikan, dengan urutan yang tersimpan', () => {
@@ -43,6 +45,17 @@ describe('urutan yang dulu ditunda (F1)', () => {
   it('isian tetap menanyakannya', () => {
     expect(cari(kasus(), 'urutan:ALI:BADU')!.kurang).not.toBeNull();
   });
+});
+
+it.each<[string, object]>([
+  ['hanya istri yang dijawab', { urutanWafat: [], kelompokDijawab: { PW: ['pasangan'] } }],
+  ['anak wafat sesudahnya, keluarganya belum ditanya', { kelompokDijawab: { PW: LENGKAP } }],
+])('kasus lama setengah terisi (%s) tetap belum lengkap, tetapi Hasil bisa dibuka lewat alamat', (_, ubah) => {
+  const kasus = berkas(ubah);
+  expect(kasusLengkap(kasus)).toBe(false);   // lanjutkan, pengingat, tautan
+  expect(langkahTerjauh(kasus)).toBe(3);
+  expect(ringkasKasus(kasus)).toMatchObject({ lengkap: false, keterangan: t('hitung.data_belum_lengkap') });
+  expect(bolehDiHasil(kasus)).toBe(true);
 });
 
 it('tanda penyebab wafat lama pada kerabat almarhum berikutnya tidak dijawabkan "tidak ada" untuknya (F2)', () => {

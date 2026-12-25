@@ -7,7 +7,7 @@ import { laporPenyimpananPenuh } from './penyimpanan';
 import { t } from './terjemah';
 
 export {
-  SATUAN_PEMBULATAN, KATEGORI_HARTA, JENIS_KASUS, PINTU, TANDA_DARI_LUAR, kasusBaru, keJson, keJsonDibagikan, rapikanKeadaan, aturPenyebabWafat, saringUrutanWafat,
+  SATUAN_PEMBULATAN, KATEGORI_HARTA, JENIS_KASUS, PINTU, TANDA_BELUM_LENGKAP, TANDA_DARI_LUAR, TANDA_KAKEK_NENEK_DIJAWAB, kasusBaru, keJson, keJsonDibagikan, rapikanKeadaan, aturPenyebabWafat, saringUrutanWafat,
 } from '@waris/latihan';
 export type {
   Kasus, KategoriHarta, JenisKasus, Pintu, TanggalKira, Peristiwa, HalBelumPasti, GharqaKasus,

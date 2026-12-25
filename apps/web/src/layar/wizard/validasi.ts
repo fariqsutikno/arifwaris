@@ -1,9 +1,11 @@
 // Syarat lanjut tiap langkah wizard. Menerima Kasus (null = jenis kelamin belum dipilih);
 // menyerahkan alasan dalam bahasa pengguna, dipakai bar bawah dan untuk membatasi lompatan stepper.
 
+import type { KunciAhliWaris } from '@waris/engine';
 import { kerabatDari } from '../../keadaanOrang';
 import { labelMayit, mayitTanpaAhliWaris } from '../../latihan';
-import { TANDA_DARI_LUAR, type Kasus } from '../../kasus';
+import { TANDA_BELUM_LENGKAP, TANDA_DARI_LUAR, TANDA_KAKEK_NENEK_DIJAWAB, type Kasus } from '../../kasus';
+import { posisiPerluDitanya } from '../../ujiHipotetis';
 import { daftarKartu, ringkasKelengkapan, type Pertanyaan } from '../../isian/pertanyaan';
 import { t } from '../../terjemah';
 
@@ -34,13 +36,31 @@ export const wajibLengkap = (kasus: Kasus): boolean => kasus.jenisKasus === 'nya
 
 /**
  * Pertanyaan yang menahan kasus di luar langkah Keluarga (riwayat, tautan, stepper, Periksa). Kasus dari luar isian tidak
- * ditagih pertanyaan baru, kecuali ada orang yang belum rampung; susunan cepat masih ditanya Ayah dan Ibunya.
+ * ditagih pertanyaan baru, kecuali ada orang yang belum rampung atau isian lamanya berhenti di tengah; susunan cepat masih
+ * ditanya Ayah dan Ibunya.
  */
 export function penahanKeluarga(kasus: Kasus): Pertanyaan | null {
   const { pertama } = ringkasKelengkapan(kasus);
-  if (wajibLengkap(kasus) || !adaAhliWaris(kasus) || kasus.belumDiisi?.length) return pertama;
+  if (wajibLengkap(kasus) || !adaAhliWaris(kasus) || kasus.belumDiisi?.length || terhentiDiTengah(kasus)) return pertama;
   if (kasus.jawaban?.[TANDA_DARI_LUAR] !== 'susunan') return null;
   return daftarKartu(kasus)[0]!.daftar.find(p => p.bentuk === 'tetap' && p.kurang !== null) ?? null;
+}
+
+/** Kelompok isian versi 4 yang hanya ditanya bila orang di salah satu posisinya akan menerima. */
+const KELOMPOK_BERSYARAT: Record<string, KunciAhliWaris[]> = {
+  kakekNenek: ['KAKEK', 'NENEK_DARI_AYAH', 'NENEK_DARI_IBU'],
+  saudara: ['SAUDARA_KANDUNG', 'SAUDARI_KANDUNG', 'SAUDARA_SEBAPAK', 'SAUDARI_SEBAPAK', 'SAUDARA_SEIBU', 'SAUDARI_SEIBU'],
+  jauh: ['PAMAN_KANDUNG'],
+};
+
+/** Berkas versi 4 yang pertanyaan wajibnya belum habis dijawab. */
+function terhentiDiTengah(kasus: Kasus): boolean {
+  if (kasus.jawaban?.[TANDA_DARI_LUAR] !== 'ya') return false;
+  if (kasus.jawaban[TANDA_BELUM_LENGKAP]) return true;
+  const { idPewaris } = kasus.graf;
+  const dijawab = (kelompok: string) => !!kasus.jawaban![kelompok === 'kakekNenek' ? TANDA_KAKEK_NENEK_DIJAWAB : `${kelompok}:${idPewaris}`];
+  return Object.entries(KELOMPOK_BERSYARAT).some(([kelompok, daftarKunci]) =>
+    !dijawab(kelompok) && daftarKunci.some(kunci => posisiPerluDitanya(kasus, idPewaris, kunci)));
 }
 
 /** Langkah terjauh yang boleh dibuka: langkah pertama yang belum lengkap, atau hasil bila semua lengkap. */

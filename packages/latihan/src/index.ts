@@ -31,4 +31,4 @@ export * from './penguasaan/levelPelajar.js';
 export * from './kecakapan/profilKecakapan.js';
 export * from './lencana/index.js';
 export * from './soalHariIni.js';
-export { TANDA_DARI_LUAR } from './migrasiJawaban.js';
+export { TANDA_BELUM_LENGKAP, TANDA_DARI_LUAR, TANDA_KAKEK_NENEK_DIJAWAB } from './migrasiJawaban.js';

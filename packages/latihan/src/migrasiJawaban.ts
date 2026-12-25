@@ -24,6 +24,10 @@ export interface IsianLama {
  * Dilepas begitu jawabannya diubah di layar Keluarga. `susunan` = susunan cepat: Ayah dan Ibu yang belum disebut tetap ditanya.
  */
 export const TANDA_DARI_LUAR = 'dariLuar';
+/** Di `jawaban`, bersama `dariLuar`: isian lamanya berhenti di tengah, jadi kasusnya tetap dianggap belum lengkap. */
+export const TANDA_BELUM_LENGKAP = 'belumLengkap';
+/** Di `jawaban`: isian lama sudah menanyakan kakek-nenek si mayit; jawaban itu tidak punya pertanyaan padanan di `jawaban`. */
+export const TANDA_KAKEK_NENEK_DIJAWAB = 'kakekNenekDijawab';
 
 const PERAN_KELOMPOK: Partial<Record<Kelompok, RegExp>> = {
   saudara: /^SAUDAR/, jauh: /^(KEPONAKAN|PAMAN|SEPUPU)/, dzawilArham: /^DZAWIL_ARHAM/,
@@ -37,8 +41,28 @@ export function migrasiJawaban(kasus: Kasus, lama: IsianLama, urutanSudahPasti: 
     ...jawabanHamil(kasus, lama),
     ...jawabanUrutan(kasus, lama, urutanWafat, urutanSudahPasti),
     [TANDA_DARI_LUAR]: 'ya',
+    ...(adaKelompokWajibTerlewat(kasus, lama) && { [TANDA_BELUM_LENGKAP]: 'ya' }),
+    ...(lama.kelompokDijawab?.[kasus.graf.idPewaris]?.includes('kakekNenek') && { [TANDA_KAKEK_NENEK_DIJAWAB]: 'ya' }),
   };
   return { ...kasus, urutanWafat, jawaban };
+}
+
+/**
+ * Kelompok yang menurut isian versi 4 selalu ditanya untuk tiap almarhum. Yang bersyarat (kakek-nenek, saudara, kerabat jauh)
+ * perlu uji hipotetis, jadi diperiksa di aplikasi.
+ */
+function adaKelompokWajibTerlewat(kasus: Kasus, lama: IsianLama): boolean {
+  const { idPewaris, orang, pernikahan } = kasus.graf;
+  const pasanganDari = (id: IdOrang) => pernikahan.flatMap(n => (n.idSuami === id ? [n.idIstri] : n.idIstri === id ? [n.idSuami] : []));
+  const wajib = (milik: IdOrang): Kelompok[] => {
+    if (milik === idPewaris) return ['pasangan', 'anak', 'orangTua', 'halLain'];
+    if (pasanganDari(idPewaris).includes(milik) && orang[milik]?.jenisKelamin === 'P') return ['anakBersama', 'orangTua', 'halLain'];
+    // Ibu yang ayah si mayit (masih hidup) satu-satunya suaminya tidak ditanya pasangan lagi.
+    const ayah = orang[idPewaris]?.idAyah;
+    const suamiDiketahui = orang[idPewaris]?.idIbu === milik && !!ayah && orang[ayah]?.statusHidup === 'hidup' && pasanganDari(milik).join() === ayah;
+    return suamiDiketahui ? ['anak', 'halLain'] : ['pasangan', 'anak', 'halLain'];
+  };
+  return [idPewaris, ...orangDalamKejadian(kasus.urutanWafat)].some(milik => wajib(milik).some(k => !lama.kelompokDijawab?.[milik]?.includes(k)));
 }
 
 /** Kelompok yang sudah dijawab ("Tidak" juga jawaban). Orang tua, kakek, dan nenek terbaca dari graf. */
