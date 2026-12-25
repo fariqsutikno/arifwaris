@@ -3,6 +3,7 @@
 // yaitu almarhum pertama (pewaris, lalu urutan wafat) yang menjadikan orang itu kerabat.
 
 import { KONFIGURASI_BAWAAN, orangDalamKejadian, turunkanPeran, type IdOrang, type InputTirkah, type KeadaanGharqa, type KunciAhliWaris } from '@waris/engine';
+import { daftarPeranDari } from '@waris/latihan';
 import { hapusAhliWaris, labelOrangChecklist, tambahOrangBaru } from './checklist';
 import { kapital, sebutan } from './isian/sebutan';
 import { babakAsal, daftarAlmarhum, keadaanOrang, kerabatDari } from './keadaanDasar';
@@ -24,6 +25,14 @@ export type JawabanKeadaan =
 export const KHUNTSA_MUNGKIN: KunciAhliWaris[] = ['ANAK_LK', 'ANAK_PR', 'CUCU_LK', 'CUCU_PR', 'SAUDARA_KANDUNG', 'SAUDARI_KANDUNG',
   'SAUDARA_SEBAPAK', 'SAUDARI_SEBAPAK', 'SAUDARA_SEIBU', 'SAUDARI_SEIBU', 'KEPONAKAN_KANDUNG', 'KEPONAKAN_SEBAPAK',
   'PAMAN_KANDUNG', 'PAMAN_SEBAPAK', 'SEPUPU_KANDUNG', 'SEPUPU_SEBAPAK'];
+
+/** [R13-9] Khuntsa tidak mungkin sebagai orang tua atau pasangan, dan hanya di jihah yang ada di `KHUNTSA_MUNGKIN`, terhadap almarhum mana pun. */
+export function bolehKhuntsa(kasus: Kasus, idOrang: IdOrang): boolean {
+  const beristriAtauBersuami = kasus.graf.pernikahan.some(n => n.idSuami === idOrang || n.idIstri === idOrang);
+  const beranak = Object.values(kasus.graf.orang).some(o => o.idAyah === idOrang || o.idIbu === idOrang);
+  return !beristriAtauBersuami && !beranak && daftarAlmarhum(kasus).some(mayit =>
+    (KHUNTSA_MUNGKIN as string[]).includes(daftarPeranDari(kasus.graf, mayit)[idOrang]?.kunci ?? ''));
+}
 
 /** Terapkan satu jawaban. Keadaan lama orang itu dibersihkan dulu; orang yang tak lagi kerabat almarhum mana pun dihapus. */
 export function terapkanKeadaan(kasus: Kasus, idOrang: IdOrang, jawaban: JawabanKeadaan): Kasus {
@@ -135,7 +144,7 @@ export function nikahkan(kasus: Kasus, idMayit: IdOrang, idPasangan: IdOrang): K
 /** [R13-1] 13a.1: perempuan yang janinnya — dari suaminya di data, atau dari suami lain — punya peran ahli waris bagi `idMayit`. */
 export function calonIbuJanin(kasus: Kasus, idMayit: IdOrang): Array<{ idIbu: IdOrang; idAyahSah?: IdOrang }> {
   const { graf } = kasus;
-  const perempuan = Object.values(graf.orang).filter(o => o.jenisKelamin === 'P' && !o.penghubung && o.statusHidup === 'hidup' && o.id !== idMayit);
+  const perempuan = Object.values(graf.orang).filter(o => o.jenisKelamin === 'P' && !o.khuntsa && !o.penghubung && o.statusHidup === 'hidup' && o.id !== idMayit);
   const mewarisi = (idIbu: IdOrang, idAyah?: IdOrang) => {
     const uji = tambahOrangBaru(graf, { jenisKelamin: 'L', idIbu, ...(idAyah ? { idAyah } : {}) });
     const kunci = turunkanPeran({ ...uji.graf, idPewaris: idMayit }, KONFIGURASI_BAWAAN).daftarPeran[uji.idOrang]?.kunci;

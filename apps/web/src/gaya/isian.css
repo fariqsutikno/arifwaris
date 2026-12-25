@@ -63,6 +63,7 @@
 .kanvas-keluarga .lambang{flex:none;display:grid;place-items:center;width:26px;height:26px;font:700 13px/1 var(--font-sans);color:var(--putih)}
 .kanvas-keluarga .lambang.L{border-radius:50%;background:var(--penanda-laki)}
 .kanvas-keluarga .lambang.P{border-radius:50%;background:var(--penanda-perempuan)}
+.kanvas-keluarga .lambang.belum{border-radius:50%;background:var(--abu-sedang)}
 .kanvas-keluarga .daftar-ringkas{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px;min-width:0}
 .kanvas-keluarga .kartu-almarhum .daftar-ringkas{margin-top:8px}
 /* Pil = keterangan, bukan tombol: garis tipis, tanpa bayangan, tanpa kursor. */

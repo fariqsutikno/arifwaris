@@ -50,7 +50,7 @@ export function LangkahKeluarga({ kasus: tersimpan, ubah, tertahan, fokusOrang, 
   const kartu = daftarKartu(kasus);
   const semua = kartu.flatMap(satu => satu.daftar);
   const belum = semua.filter(p => p.kurang !== null);
-  const aktif = semua.find(p => p.id === dibuka) ?? belum[0];
+  const aktif = semua.find(p => p.id === dibuka) ?? belum[0] ?? semua.find(p => p.menunggu);
   const kartuAktif = kartu.find(satu => satu.daftar.includes(aktif!));
   const keTanya = () => setGerak(kali => kali + 1);
   const buka = (idTanya: string) => { setDibuka(idTanya); setTandai(false); setDisorot(null); keTanya(); };
@@ -103,7 +103,12 @@ export function LangkahKeluarga({ kasus: tersimpan, ubah, tertahan, fokusOrang, 
     if (ikutHilang.length) setDitunda({ kasus: rapi, ikutHilang, dihapus }); else pakai(rapi);
   };
   // Memberi nama bukan menjawab: jawaban tersimpan, termasuk penanda kasus lama, tidak disentuh.
-  const simpanNama = (bernama: Kasus) => ubah(() => ({ ...bernama, ...(tersimpan.jawaban ? { jawaban: tersimpan.jawaban } : {}) }));
+  // "Kamu siapanya" juga lewat sini: kasus lama tidak boleh ditagih lengkap hanya karena menjawabnya.
+  const simpanNama = (bernama: Kasus) => {
+    const kamu = bernama.jawaban?.['kamu'];
+    const jawaban = { ...tersimpan.jawaban, ...(kamu ? { kamu } : {}) };
+    ubah(() => ({ ...bernama, ...(Object.keys(jawaban).length ? { jawaban } : {}) }));
+  };
 
   const banyakBaru = belum.filter(p => baru[p.id]).length;
   const pesan = belum.length
@@ -115,7 +120,7 @@ export function LangkahKeluarga({ kasus: tersimpan, ubah, tertahan, fokusOrang, 
       {kartu.map((satu, nomor) => satu.daftar.length > 0 && (
         <KartuAlmarhum key={satu.milik} kasus={kasus} daftarKartu={kartu} nomor={nomor} aktif={satu === kartuAktif ? aktif : undefined} saatUbah={buka} simpanNama={simpanNama}
           gambarAktif={p => {
-            const berikut = belum.find(lain => lain.id !== p.id);
+            const berikut = belum.find(lain => lain.id !== p.id) ?? semua.find(lain => lain.menunggu && lain.id !== p.id);
             const kartuBerikut = berikut && kartu.find(k => k.daftar.includes(berikut))!;
             return <PertanyaanTerbuka key={p.id} kasus={kasus} p={p} mayit={daftarAlmarhum(kasus).includes(p.milik) ? p.milik : satu.milik} baru={baru[p.id]}
               tandai={tandai} disorot={disorot} bukaTanya={buka} ubahJawaban={ubahJawaban} simpanNama={simpanNama} saatLanjut={lanjut}

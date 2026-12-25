@@ -7,7 +7,7 @@ import { keadaanOrang, type KeadaanTampil } from '../keadaanDasar';
 import { t } from '../terjemah';
 import { gabung, sebutan } from './sebutan';
 
-export type Waktu = 'sebelum' | 'sesudah' | 'serentak' | 'tidakDiketahui';
+export type Waktu = 'sebelum' | 'sesudah' | 'sesudahDibagi' | 'serentak' | 'tidakDiketahui';
 
 const TIRKAH_KOSONG: InputTirkah = { kotor: 0n, tajhiz: 0n, hutang: 0n, wasiat: 0n };
 
@@ -37,12 +37,13 @@ export function waktuTerpilih(kasus: Kasus, id: IdOrang, milik: IdOrang): Waktu 
   const bersama = kelompokBersama(kasus, milik, id);
   if (bersama) return waktuBersama(bersama.keadaan);
   const keadaan = keadaanDi(kasus, milik, id);
+  if (keadaan === 'wafatSesudahDibagi') return 'sesudahDibagi';
   return keadaan === 'wafatSebelum' ? 'sebelum' : keadaan === 'wafatSesudah' ? 'sesudah' : null;
 }
 
 /** Kenapa satu pilihan waktu wafat belum bisa dipakai; null = bisa. Satu kelompok dibagi dengan satu keadaan [R13-10]. */
 export function alasanWaktu(kasus: Kasus, id: IdOrang, milik: IdOrang, waktu: Waktu): string | null {
-  if (waktu === 'sebelum' || waktu === 'sesudah') return null;
+  if (waktu !== 'serentak' && waktu !== 'tidakDiketahui') return null;
   const penghalang = kelompokPenghalang(kasus, milik, id, waktu);
   if (!penghalang) return null;
   const lain = penghalang.anggota.filter(satu => satu !== id && satu !== milik);

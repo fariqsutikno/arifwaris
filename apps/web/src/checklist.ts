@@ -45,11 +45,24 @@ export const MAKS_ANAK = 30;
 export const batasJumlah = (kunci: KunciAhliWaris): number | undefined =>
   kunci === 'ANAK_LK' || kunci === 'ANAK_PR' ? MAKS_ANAK : jenisDari(kunci)?.maksimal;
 
+/** Khuntsa memegang peran laki-laki atau perempuan di engine, tetapi sebutannya tidak boleh memastikan kelaminnya [R13-9]. */
+function sebutKhuntsa(kunci: KunciAhliWaris): string {
+  const [jenis, jalur] = kunci.split('_');
+  if (jenis === 'CUCU') return t('hitung.nama.khuntsa_cucu');
+  if (jenis === 'KEPONAKAN') return t('hitung.nama.khuntsa_keponakan');
+  if (jenis === 'PAMAN') return t('hitung.nama.khuntsa_paman');
+  if (jenis === 'SEPUPU') return t('hitung.nama.khuntsa_sepupu');
+  if (jenis === 'ANAK') return t('hitung.nama.anak_khuntsa');
+  return jalur === 'KANDUNG' ? t('hitung.nama.khuntsa_saudara_kandung')
+    : jalur === 'SEBAPAK' ? t('hitung.nama.khuntsa_saudara_sebapak') : t('hitung.nama.khuntsa_saudara_seibu');
+}
+
 /** Hubungan ke `idMayit` tanpa nomor ("Anak laki-laki", "Kakek dari ibu"); undefined bila tidak bisa diturunkan dari graf. */
 export function peranDariMayit(graf: GrafKeluarga, idMayit: IdOrang, idOrang: IdOrang, kunci?: KunciAhliWaris, singkat = false): string | undefined {
   // Kelaminnya belum diketahui, jadi peran yang dipinjamkan ke engine tidak boleh terbaca.
   if (graf.orang[idOrang]?.statusHidup === 'dalamKandungan') return t('hitung.nama.janin');
   const kunciOrang = kunci ?? (Object.entries(hitungIsian(graf, idMayit)).find(([, ids]) => ids!.includes(idOrang))?.[0] as KunciAhliWaris | undefined);
+  if (graf.orang[idOrang]?.khuntsa && kunciOrang) return sebutKhuntsa(kunciOrang);
   // Leluhur disebut menurut jalurnya, hidup atau wafat: ayahnya kakek berperan KAKEK di engine, tetapi bukan "Kakek dari ayah".
   const jalur = jalurKeLeluhur(graf, idMayit, idOrang);
   if (jalur && jalur.length > 1) return sebutLeluhur(graf, jalur);
@@ -190,7 +203,8 @@ function labelDasar(graf: GrafKeluarga, idMayit: IdOrang, idOrang: IdOrang, kunc
   // Cicit (tiga tingkat di bawah mayit) memegang peran cucu di engine; sebutannya tetap "Cicit" supaya tidak terbaca cucu kedua (LAB-054).
   const adalahCicit = (id: IdOrang) => (kunciOrang === 'CUCU_LK' || kunciOrang === 'CUCU_PR') && jalurKeLeluhur(graf, id, idMayit)?.length === TINGKAT_CICIT;
   const cicit = adalahCicit(idOrang);
-  const label = cicit && graf.orang[idOrang]!.statusHidup !== 'dalamKandungan' ? (kunciOrang === 'CUCU_LK' ? t('hitung.cicit_laki_laki') : t('hitung.cicit_perempuan'))
+  const label = cicit && graf.orang[idOrang]!.khuntsa ? t('hitung.nama.khuntsa_cicit')
+    : cicit && graf.orang[idOrang]!.statusHidup !== 'dalamKandungan' ? (kunciOrang === 'CUCU_LK' ? t('hitung.cicit_laki_laki') : t('hitung.cicit_perempuan'))
     : hubunganKeMayit(graf, idMayit, idOrang, kunciOrang, singkat) ?? t('hitung.kerabat');
   const adalahJanin = (id: IdOrang) => graf.orang[id]!.statusHidup === 'dalamKandungan';
   // Hanya yang bersebutan sama yang dinomori (kakek dan ayahnya kakek satu peran, tetapi sebutannya beda). Yang sudah wafat ikut dihitung: nomor tidak boleh bergeser saat keadaan orang lain diubah, dan dua orang tidak boleh bersebutan sama.

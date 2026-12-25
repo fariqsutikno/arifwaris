@@ -6,13 +6,14 @@ import type { IdOrang } from '@waris/engine';
 import { ubahNama } from '../../checklist';
 import { kasusBaru, type Kasus } from '../../kasus';
 import { keadaanTerpilih } from '../../keadaanBaris';
+import { bolehKhuntsa } from '../../keadaanOrang';
 import { daftarAlmarhum } from '../../keadaanDasar';
 import { t } from '../../terjemah';
 import { orangNyata, orangTetap } from '../kerabat';
 import { daftarKartu, dicentang, kurangOrang, nilaiPilihan, type Pertanyaan } from '../pertanyaan';
 import {
-  adakanTetap, alasanHamilPenuh, alasanPenuh, alasanTetapPenuh, aturHilang, aturKeadaan, aturTetap, aturWaktu, centang, hapusOrang, jawabAda,
-  jawabAnakSiapa, jawabPilihan, rapikanOrang, tambahOrang,
+  adakanTetap, alasanHamilPenuh, alasanPenuh, alasanTetapPenuh, aturHilang, aturKeadaan, aturKhuntsa, aturTetap, aturWaktu, centang, hapusOrang, jawabAda,
+  jawabAnakSiapa, jawabPilihan, lewati, rapikanOrang, tambahOrang,
 } from '../perubahan';
 import { sebutan } from '../sebutan';
 import { alasanWaktu, kelompokBersama, waktuTerpilih, type Waktu } from '../waktuWafat';
@@ -55,7 +56,7 @@ interface Tombol {
 
 const keadaanDipilih = (kasus: Kasus, id: IdOrang) => {
   const satu = keadaanTerpilih(kasus, id);
-  return satu === 'hilang' ? 'belumTahu' : satu;
+  return satu === 'hilang' ? 'belumTahu' : satu === 'khuntsa' ? 'hidup' : satu;
 };
 const orangDi = (kasus: Kasus, idTanya: string) => semua(kasus).find(p => p.id === idTanya)?.orang ?? [];
 
@@ -69,13 +70,16 @@ function tombolOrang(kasus: Kasus, p: Pertanyaan, id: IdOrang): Tombol[] {
   const terpilih = keadaanDipilih(kasus, id);
   if (terpilih === 'wafat') {
     const mayit = mayitPembanding(kasus, p);
-    for (const waktu of WAKTU) daftar.push({ nama: `waktu ${waktu}`, tekan: () => aturWaktu(kasus, p, id, waktu),
+    for (const waktu of kasus.pintu === 'sudah' ? [...WAKTU, 'sesudahDibagi' as const] : WAKTU) daftar.push({ nama: `waktu ${waktu}`, tekan: () => aturWaktu(kasus, p, id, waktu),
       alasan: alasanWaktu(kasus, id, mayit, waktu), terpilih: s => waktuTerpilih(s, id, mayit) === waktu });
   }
   if (terpilih === 'belumTahu') for (const hilang of [true, false]) {
     daftar.push({ nama: `hilang ${hilang}`, tekan: () => aturHilang(kasus, id, hilang),
       terpilih: s => s.jawaban?.[`hilang:${id}`] === (hilang ? 'ya' : 'tidak') && (keadaanTerpilih(s, id) === 'hilang') === hilang });
   }
+  if ((terpilih === null || terpilih === 'hidup') && bolehKhuntsa(kasus, id)) daftar.push({ nama: 'khuntsa', tekan: () => aturKhuntsa(kasus, id, 'diharapkanJelas'),
+    terpilih: s => !!s.graf.orang[id]?.khuntsa });
+  if (kasus.graf.orang[id]!.khuntsa) daftar.push({ nama: 'batal khuntsa', tekan: () => aturKhuntsa(kasus, id, null), terpilih: s => !s.graf.orang[id]?.khuntsa });
   daftar.push({ nama: 'nama', tekan: () => ({ ...kasus, graf: ubahNama(kasus.graf, id, `Orang ${id}`) }),
     terpilih: s => s.graf.orang[id]?.nama === `Orang ${id}` });
   return daftar.map(tombol => ({ ...tombol, siapa: id }));
@@ -111,6 +115,7 @@ function tombolDi(kasus: Kasus, p: Pertanyaan): Tombol[] {
     daftar.push({ nama: 'nama (baru)', alasan, terpilih: s => !!orangBaru(s) && s.graf.orang[orangBaru(s)!]!.nama === 'Orang baru',
       tekan: () => { const [adanya, baru] = adakanTetap(kasus, p, kunci); return baru ? { ...adanya, graf: ubahNama(adanya.graf, baru, 'Orang baru') } : adanya; } });
   }
+  if (p.menunggu) daftar.push({ nama: 'lewati', tekan: () => lewati(kasus, p), terpilih: s => s.jawaban?.[p.id] === 'lewati' });
   for (const [nilai] of p.pilihan ?? []) {
     daftar.push({ nama: p.bentuk === 'pilih' ? `pilih ${p.id.startsWith('urutan:') ? (nilai in kasus.graf.orang ? 'orang' : nilai) : ''}` : `jawab ${nilai}`,
       nilai, tekan: () => jawabPilihan(kasus, p, nilai), alasan: p.id.startsWith('hamil:') && nilai === 'ya' ? alasanHamilPenuh(kasus, p) : p.terkunci?.[nilai],
@@ -138,7 +143,7 @@ const sidikJawaban = (kasus: Kasus, p: Pertanyaan) =>
   p.orang.map(id => `${id}:${keadaanDipilih(kasus, id)}:${waktuTerpilih(kasus, id, mayitPembanding(kasus, p))}`).join();
 
 /** Semua yang bisa diubah satu ketukan; harta yang wafat bersamaan berupa bigint. */
-const sidikKasus = (kasus: Kasus) => JSON.stringify([kasus.graf, kasus.urutanWafat, kasus.gharqa, kasus.jawaban, kasus.penyebabWafat],
+const sidikKasus = (kasus: Kasus) => JSON.stringify([kasus.graf, kasus.urutanWafat, kasus.gharqa, kasus.jawaban, kasus.penyebabWafat, kasus.wafatSesudahDibagi, kasus.saya],
   (_, nilai: unknown) => (typeof nilai === 'bigint' ? String(nilai) : nilai));
 
 /** Keluhan atas satu ketukan; null = ketukan itu jujur. */
@@ -152,7 +157,7 @@ function periksaKetukan(kasus: Kasus, p: Pertanyaan, tombol: Tombol, lama: Perta
   const masih = new Set(orangNyata(sesudah));
   if (orangNyata(kasus).some(id => !masih.has(id) && !lenyap.includes(id))) return 'MENGHAPUS DIAM-DIAM';
   // Menambah orang atau memberi nama tidak pantas menghapus siapa pun.
-  if (lenyap.length && /^(tambah|nama|waktu sesudah)/.test(tombol.nama)) return `MENGHAPUS TANPA ALASAN ${lenyap.join()}`;
+  if (lenyap.length && /^(tambah|nama|waktu sesudah$)/.test(tombol.nama)) return `MENGHAPUS TANPA ALASAN ${lenyap.join()}`;
   const selisih = selisihTempat(sesudah);
   if (selisih) return `TANPA TEMPAT ${selisih}`;
   const kini = semua(sesudah);
@@ -192,7 +197,7 @@ test(`semua tombol (benih ${BENIH}, ${PUTARAN} keluarga): terpilih, beralasan, a
   for (let benih = BENIH; benih < BENIH + PUTARAN; benih++) {
     const acak = acakDari(benih);
     const pilih = <T,>(daftar: readonly T[]) => daftar[acak(daftar.length)]!;
-    let kasus = kasusBaru(benih % 2 ? 'L' : 'P');
+    let kasus: Kasus = { ...kasusBaru(benih % 2 ? 'L' : 'P'), ...(benih % 4 < 2 ? { pintu: 'sudah' as const } : {}) };
     const jalan: string[] = [];
     for (let langkah = 0; langkah < LANGKAH_ROBOT; langkah++) {
       const daftar = semua(kasus);
@@ -260,7 +265,8 @@ function jawabSatu(kasus: Kasus, p: Pertanyaan, acak: Acak, sederhana: boolean):
   if (p.bentuk === 'tetap') return aturTetap(kasus, p, p.kunci.find(kunci => !orangTetap(kasus, p.milik, kunci))!, keadaan());
   if (p.bentuk === 'orang') {
     const mauTambah = acak(10) < (Object.keys(kasus.graf.orang).length > 14 ? 1 : 4);
-    return kasus.jawaban?.[p.id] === 'ya' || mauTambah ? tambahOrang(kasus, p, pilih(p.kunci)) : jawabAda(kasus, p, false);
+    // Dzawil arham tidak punya jenis di penghitung: hanya bisa dijawab "Tidak" di sini.
+    return p.kunci.length && (kasus.jawaban?.[p.id] === 'ya' || mauTambah) ? tambahOrang(kasus, p, pilih(p.kunci)) : jawabAda(kasus, p, false);
   }
   if (p.bentuk === 'anakSiapa') return jawabAnakSiapa(kasus, p, p.calon!.find(id => !kasus.jawaban?.[`anakSiapa:${p.milik}:${id}`])!, acak(10) < 7);
   if (p.bentuk === 'centang' && kasus.jawaban?.[p.id]) return centang(kasus, p, pilih(p.calon!), true);

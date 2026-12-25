@@ -256,7 +256,8 @@ test('janin ikut terhapus disebut sebagai kehamilan; menjawab ulang "hamil" send
   const dasar = jalankan(ahmad(), [orangBaru('pasangan:', 'ISTRI', 'Siti'), jawabDulu('anak:', 'tidak')]);
   const hamil = lengkapi(dasar);
   const tanya = cari(hamil, 'hamil:PEWARIS')!;
-  buka(jawabPilihan(hamil, tanya, 'ya'));
+  // "Kamu siapanya" sudah dijawab, supaya kartunya menyusut sesudah semua beres.
+  buka({ ...jawabPilihan(hamil, tanya, 'ya'), saya: null });
   const ubahHamil = () => { tekan(tombol('Ubah keluarga Ahmad')); tekan(tombol(`Ubah jawaban: ${tanya.teks}`)); };
   const adaJanin = () => Object.values(kini.graf.orang).some(o => o.statusHidup === 'dalamKandungan');
   expect(adaJanin()).toBe(true);

@@ -8,7 +8,7 @@ import { PohonLayarPenuh, TooltipOrang } from '../../hasil/PohonLayarPenuh';
 import { PratinjauPohon } from '../../hasil/PratinjauPohon';
 import { ringkaskanSampaiMuat, type Lipatan } from '../../isian/pohon/ringkas';
 import { adalahLipatan, lipatYangWafat, tataPohon, type Tata } from '../../isian/pohon/tata';
-import { kapital } from '../../isian/sebutan';
+import { kapital, kelasLambang, lambangDari, namaKelamin, type Lambang } from '../../isian/sebutan';
 import { t } from '../../terjemah';
 import { Ikon } from '../../ui/Ikon';
 import { Sebutan } from './BarisJawaban';
@@ -160,7 +160,7 @@ export function PohonKeluarga({ graf, isi, tetapTampil, sudahWafat, adaBelumLeng
         return <button type="button" className="simpul lipatan" data-ringkas onClick={() => saatLipatan(id)}><b><Sebutan teks={kelompok.sebutan} /></b>
           {adaBelum(kelompok) && <span>{t('hitung.isian.pohon.ada_belum')}</span>}<span className="buka">{t('hitung.isian.pohon.tampilkan')}</span></button>;
       }
-      return <KotakOrang id={id} kelamin={graf.orang[id]!.jenisKelamin} isi={isi(id)} saatPilih={pilih} />;
+      return <KotakOrang id={id} kelamin={lambangDari(graf.orang[id]!)} isi={isi(id)} saatPilih={pilih} />;
     }} />
   );
   const tampil = (susunan: Susunan) => [...susunan.tata.kotak.keys()].filter(id => graf.orang[id]);
@@ -187,9 +187,8 @@ export function PohonKeluarga({ graf, isi, tetapTampil, sudahWafat, adaBelumLeng
 }
 
 /** Selalu bisa difokus supaya tooltipnya terbaca dengan papan ketik, walaupun bukan tombol. */
-function KotakOrang({ id, kelamin, isi, saatPilih }: { id: IdOrang; kelamin: 'L' | 'P'; isi: IsiKotak; saatPilih: ((id: IdOrang) => void) | undefined }) {
-  const namaKelamin = kelamin === 'L' ? t('hitung.isian.laki_laki') : t('hitung.isian.perempuan');
-  const dalam = <><i className={`lambang ${kelamin}`} role="img" aria-label={namaKelamin}>{kelamin}</i>
+function KotakOrang({ id, kelamin, isi, saatPilih }: { id: IdOrang; kelamin: Lambang; isi: IsiKotak; saatPilih: ((id: IdOrang) => void) | undefined }) {
+  const dalam = <><i className={kelasLambang(kelamin)} role="img" aria-label={namaKelamin(kelamin)}>{kelamin}</i>
     <span className="tulisan"><b data-jk={kelamin}><Sebutan teks={isi.judul} /></b>{isi.hubungan && <span className="hubungan"><Sebutan teks={isi.hubungan} /></span>}
       {isi.keadaan && <span className={isi.warna === 'belum' ? 'hanya-pembaca' : 'keadaan'}>{isi.keadaan}</span>}{isi.isi}</span></>;
   const kelas = `simpul w-${isi.warna}`;

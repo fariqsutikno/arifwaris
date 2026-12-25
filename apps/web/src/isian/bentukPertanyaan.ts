@@ -27,6 +27,8 @@ export interface Pertanyaan {
   calon?: IdOrang[];
   /** Kalimat pilihan "anak siapa"; `label` = nama aksesibilitas tiap calon. */
   pilihanAnak?: { ya: string; bukan: string; label: Record<IdOrang, string> };
+  /** Pertanyaan tidak wajib yang belum dijawab atau dilewati: tetap dibuka sesudah yang lain beres, tanpa menahan apa pun. */
+  menunggu?: boolean;
   /** Kalimat apa yang belum dijawab; null = lengkap. */
   kurang: string | null;
   ringkas: string;
@@ -197,6 +199,7 @@ export function tanyaTetap(l: Lembar, p: Pick<Pertanyaan, 'id' | 'pendek'> & {
 /** Pilihan yang sedang terpilih. Urutan wafat dibaca dari kasus: jawaban yang bertentangan dengan urutan tercatat bukan jawaban. */
 export function nilaiPilihan(kasus: Kasus, p: Pick<Pertanyaan, 'id'>): string | undefined {
   const jawaban = kasus.jawaban?.[p.id];
+  if (p.id === 'kamu') return kasus.saya === null ? 'lain' : kasus.saya;
   const [jenis, a = '', b = ''] = p.id.split(':');
   if (jenis !== 'urutan') return jawaban;
   const bersama = kelompokBersama(kasus, a, b);

@@ -18,6 +18,7 @@
 .pohon-baru .lambang{flex:none;display:grid;place-items:center;width:26px;height:26px;font:700 13px/1 var(--font-sans);color:var(--putih)}
 .pohon-baru .lambang.L{border-radius:50%;background:var(--penanda-laki)}
 .pohon-baru .lambang.P{border-radius:50%;background:var(--penanda-perempuan)}
+.pohon-baru .lambang.belum{border-radius:50%;background:var(--abu-sedang)}
 /* Contoh legenda harus sebelum .w-*: spesifisitasnya sama, jadi gaya garis di bawah yang menang. */
 .pohon-baru .legenda-pohon .contoh{box-sizing:border-box;width:22px;height:16px;border:2px solid;border-radius:4px}
 .pohon-baru .simpul.w-almarhum,.pohon-baru .contoh.w-almarhum{background:var(--pohon-pemilik);border-color:var(--putih)}

@@ -9,10 +9,11 @@ import type { Kasus } from '../../kasus';
 import { keadaanTerpilih } from '../../keadaanBaris';
 import type { KunciHubungan } from '../../hubunganPohon';
 import { orangDenganKunci, orangTetap } from '../../isian/kerabat';
+import { bolehKhuntsa } from '../../keadaanOrang';
 import { daftarKartu, dicentang, kurangOrang, nilaiPilihan, petunjukOrang, SEBUTAN_TETAP, sebutTetap, type Pertanyaan } from '../../isian/pertanyaan';
 import {
   adakanTetap, alasanHamilPenuh, alasanKerabatPenuh, alasanPenuh, alasanTetapPenuh, aturHilang, aturKeadaan, aturTetap, aturWaktu, centang, hapusOrang,
-  jawabAda, jawabAnakSiapa, jawabPilihan, tambahKerabat, tambahOrang,
+  aturKhuntsa, jawabAda, jawabAnakSiapa, jawabPilihan, lewati, tambahKerabat, tambahOrang,
 } from '../../isian/perubahan';
 import { kapital, pecahSebutan, perluNama, sebutan, sebutPeran, tampilkan } from '../../isian/sebutan';
 import { alasanWaktu, labelBersama, waktuTerpilih, type Waktu } from '../../isian/waktuWafat';
@@ -46,6 +47,8 @@ export function PertanyaanTerbuka({ saatLanjut, labelLanjut, baru, ...dasar }: P
   const jawaban = kasus.jawaban?.[p.id];
   const kurang = tandai ? p.kurang : null;
   const ada = p.orang.length > 0 || jawaban === 'ya';
+  // Jawaban yang tidak menyentuh keluarga langsung menutup pertanyaannya.
+  const simpanSampingan = (baru: Kasus) => { dasar.simpanNama(baru); saatLanjut(); };
   return (
     <div className="tanya-terbuka" id={`tanya-${p.id}`}>
       {(p.tambahan || baru) && <p className="tanda-tambahan">{p.tambahan?.sebab ?? baru}</p>}
@@ -54,7 +57,8 @@ export function PertanyaanTerbuka({ saatLanjut, labelLanjut, baru, ...dasar }: P
       {p.bentuk === 'orang' && <AdaOrang {...dasar} />}
       {p.bentuk === 'tetap' && <DaftarTetap {...dasar} />}
       {SEKALI_KETUK.includes(p.bentuk) && <Pilihan label={p.teks} salah={kurang !== null} terpilih={nilaiPilihan(kasus, p)} pilihan={p.pilihan!}
-        terkunci={terkunciPilihan(kasus, p)} saatPilih={nilai => ubahJawaban(jawabPilihan(kasus, p, nilai))} />}
+        terkunci={terkunciPilihan(kasus, p)} saatPilih={nilai => (p.id === 'kamu' ? simpanSampingan(jawabPilihan(kasus, p, nilai)) : ubahJawaban(jawabPilihan(kasus, p, nilai)))} />}
+      {p.menunggu && <button type="button" className="tautan-teks" onClick={() => simpanSampingan(lewati(kasus, p))}>{t('hitung.isian.kamu.lewati')}</button>}
       {p.bentuk === 'centang' && <Centang {...dasar} />}
       {p.bentuk === 'anakSiapa' && <AnakSiapa {...dasar} />}
       <div className="kaki-grup">
@@ -219,10 +223,11 @@ function DaftarTetap(props: Dasar) {
 
 function DaftarOrang(props: Dasar) {
   const { kasus, p, disorot, ubahJawaban } = props;
-  const sejenis = (kunci: KunciAhliWaris) => p.orang.filter(id => orangDenganKunci(kasus, p.milik, kunci).includes(id));
+  // Khuntsa tidak dihitung di kelompok laki-laki atau perempuan [R13-9]; barisnya di bawah.
+  const sejenis = (kunci: KunciAhliWaris) => p.orang.filter(id => !kasus.graf.orang[id]!.khuntsa && orangDenganKunci(kasus, p.milik, kunci).includes(id));
   const urutanTampil = [...new Set([...p.kunci.flatMap(sejenis), ...p.orang])];
   const sifat = useBarisTerbuka(props, urutanTampil.map(id => ({ kunci: id, id })));
-  const tanpaJenis = p.orang.filter(id => !p.kunci.some(kunci => orangDenganKunci(kasus, p.milik, kunci).includes(id)));
+  const tanpaJenis = p.orang.filter(id => !p.kunci.some(kunci => sejenis(kunci).includes(id)));
   const baris = (id: IdOrang, kunci: KunciAhliWaris) =>
     <BarisOrang key={id} {...props} kunci={kunci} id={id} {...sifat({ kunci: id, id })} disorot={disorot === id} bisaHapus />;
   return (
@@ -307,9 +312,10 @@ function BarisOrang(props: PropsBaris) {
 function IsianKeadaan({ kasus, p, mayit, id, jawab, siapa, penuh, ...sisa }: PropsBaris & { siapa: string; penuh: string | null }) {
   const kunci = sisa.kunci as KunciAhliWaris;
   const mentah = id ? keadaanTerpilih(kasus, id) : null;
-  const terpilih = mentah === 'hilang' ? 'belumTahu' : mentah;
+  const terpilih = mentah === 'hilang' ? 'belumTahu' : mentah === 'khuntsa' ? 'hidup' : mentah;
   const M = sebutan(kasus, mayit);
   const waktu = id ? waktuTerpilih(kasus, id, mayit) : null;
+  const khuntsa = id ? kasus.graf.orang[id]!.khuntsa : undefined;
   const pilih = (nilai: KeadaanDipilih) => jawab(p.bentuk === 'tetap' ? aturTetap(kasus, p, kunci, nilai) : aturKeadaan(kasus, p, id!, nilai));
   return (
     <>
@@ -321,11 +327,27 @@ function IsianKeadaan({ kasus, p, mayit, id, jawab, siapa, penuh, ...sisa }: Pro
           <span className="keadaan-label">{t('hitung.isian.waktu.tanya', { siapa })}</span>
           <Pilihan kelas="seg" label={t('hitung.isian.waktu.tanya', { siapa })} terpilih={waktu ?? undefined}
             pilihan={[['sebelum', t('hitung.isian.waktu.lebih_dulu', { almarhum: M })], ['sesudah', t('hitung.isian.waktu.sesudah', { almarhum: M })],
+              // Tetap tampil bila sudah terpilih, supaya mengubah jawaban "sudah dibagi" tidak menyembunyikan keadaannya.
+              ...(kasus.pintu === 'sudah' || waktu === 'sesudahDibagi' ? [['sesudahDibagi', t('hitung.isian.waktu.sesudah_dibagi')] as [string, string]] : []),
               ['serentak', labelBersama('serentak')], ['tidakDiketahui', labelBersama('tidakDiketahui')]]}
             terkunci={Object.fromEntries((['serentak', 'tidakDiketahui'] as const).flatMap(satu => { const alasan = alasanWaktu(kasus, id, mayit, satu); return alasan ? [[satu, alasan]] : []; }))}
             saatPilih={nilai => jawab(aturWaktu(kasus, p, id, nilai as Waktu))} />
+          {waktu === 'sesudahDibagi' && <p className="kecil redup">{t('hitung.isian.waktu.tetap_menerima', { siapa })}</p>}
           {waktu === 'sesudah' && <p className="kecil redup">{t('hitung.isian.waktu.kartu_berikutnya', { siapa })}</p>}
           {(waktu === 'serentak' || waktu === 'tidakDiketahui') && <p className="kecil redup">{t('hitung.isian.waktu.tidak_saling', { almarhum: kapital(M), siapa })}</p>}
+        </div>
+      )}
+      {id && !khuntsa && (terpilih === null || terpilih === 'hidup') && bolehKhuntsa(kasus, id) && (
+        <button type="button" className="tautan-teks" onClick={() => { sisa.saatBuka(); sisa.ubahJawaban(aturKhuntsa(kasus, id, 'diharapkanJelas')); }}>{t('hitung.isian.khuntsa.tautan')}</button>
+      )}
+      {id && khuntsa && (
+        <div className="kapan">
+          <p className="kecil redup">{t('hitung.isian.khuntsa.arti')}</p>
+          <span className="keadaan-label">{t('hitung.isian.khuntsa.baligh', { siapa })}</span>
+          <Pilihan kelas="seg" label={t('hitung.isian.khuntsa.baligh', { siapa })} terpilih={khuntsa}
+            pilihan={[['diharapkanJelas', t('hitung.keadaan.belum_baligh')], ['tidakDiharapkanJelas', t('hitung.keadaan.sudah_baligh_tetap')]]}
+            saatPilih={nilai => { sisa.saatBuka(); sisa.ubahJawaban(aturKhuntsa(kasus, id, nilai as NonNullable<typeof khuntsa>)); }} />
+          <button type="button" className="tautan-teks" onClick={() => { sisa.saatBuka(); sisa.ubahJawaban(aturKhuntsa(kasus, id, null)); }}>{t('hitung.isian.khuntsa.batal')}</button>
         </div>
       )}
       {id && terpilih === 'belumTahu' && (

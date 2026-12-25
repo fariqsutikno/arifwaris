@@ -2,13 +2,13 @@
 // pernah diubah di tempat). Pemanggil meneruskannya ke `rapikanOrang` untuk membuang yang kehilangan tempat dan
 // memberitahukan apa saja yang ikut hilang. Aturan fikih tidak ada di sini.
 
-import { orangDalamKejadian, type GrafKeluarga, type IdOrang, type KunciAhliWaris } from '@waris/engine';
+import { orangDalamKejadian, type GrafKeluarga, type IdOrang, type KunciAhliWaris, type Orang } from '@waris/engine';
 import { MAKS_ORANG } from '@waris/latihan';
 import { batasJumlah, tambahAhliWaris, ubahNama, ubahOrang } from '../checklist';
 import { aturPenyebabWafat, rapikanKeadaan, saringUrutanWafat, type Kasus } from '../kasus';
-import { pilihKeadaan, tandaiBelumDiisi, type PilihanKeadaan } from '../keadaanBaris';
+import { keadaanTerpilih, pilihKeadaan, tandaiBelumDiisi, type PilihanKeadaan } from '../keadaanBaris';
 import { daftarAlmarhum } from '../keadaanDasar';
-import { calonIbuJanin, nikahkan, tambahJanin, terapkanKeadaan } from '../keadaanOrang';
+import { bolehKhuntsa, calonIbuJanin, nikahkan, tambahJanin, terapkanKeadaan } from '../keadaanOrang';
 import { t } from '../terjemah';
 import { ditanyaDiKartuSendiri, orangDenganKunci, orangNyata, orangTetap, pasanganBerlaku, pasanganDari, tanpaJanin, tanpaOrang } from './kerabat';
 import { tandaLewatDzawil } from './bentukPertanyaan';
@@ -108,7 +108,16 @@ export function jawabAda(kasus: Kasus, p: Pertanyaan, ada: boolean): Kasus {
 // ─── Keadaan dan waktu wafat ──────────────────────────────────────────────────
 
 export function aturKeadaan(kasus: Kasus, p: Pertanyaan, id: IdOrang, pilihan: KeadaanDipilih): Kasus {
+  // Khuntsa tampil sebagai "masih hidup"; menekannya lagi tidak boleh membuang keterangan kelaminnya.
+  if (pilihan === 'hidup' && keadaanTerpilih(kasus, id) === 'khuntsa') return kasus;
   return rapikanJawaban(pilihKeadaan(tanpaJawaban(kasus, `hilang:${id}`), id, pilihan, p.milik));
+}
+
+/** [R13-9] Menandai atau (null) membatalkan khuntsa; jenis kelamin yang tercatat tidak disentuh, jadi pembatalan mengembalikannya. */
+export function aturKhuntsa(kasus: Kasus, id: IdOrang, keadaan: Orang['khuntsa'] | null): Kasus {
+  if (keadaan ? !bolehKhuntsa(kasus, id) : !kasus.graf.orang[id]!.khuntsa) return kasus;
+  const hasil = terapkanKeadaan(kasus, id, keadaan ? { jenis: 'khuntsa', keadaan } : { jenis: 'hidup' });
+  return rapikanJawaban(tandaiBelumDiisi(tanpaJawaban(hasil, `hilang:${id}`), id, false));
 }
 
 export function aturTetap(kasus: Kasus, p: Pertanyaan, kunci: KunciAhliWaris, pilihan: KeadaanDipilih): Kasus {
@@ -125,6 +134,7 @@ export function aturWaktu(kasus: Kasus, p: Pertanyaan, id: IdOrang, waktu: Waktu
   if (waktuTerpilih(kasus, id, mayit) === waktu) return kasus;
   if (waktu === 'sebelum') return rapikanJawaban(wafatLebihDulu(kasus, id));
   if (waktu === 'sesudah') return rapikanJawaban(wafatBelakangan(kasus, mayit, id));
+  if (waktu === 'sesudahDibagi') return rapikanJawaban(wafatSesudahDibagi(kasus, id));
   return rapikanJawaban(gabungKejadian(kasus, mayit, id, waktu));
 }
 
@@ -146,6 +156,12 @@ function wafatBelakangan(kasus: Kasus, mayit: IdOrang, id: IdOrang): Kasus {
   return rapikanKeadaan({ ...dasar, graf: ubahOrang(dasar.graf, id, { statusHidup: 'hidup' }), urutanWafat: [...dasar.urutanWafat, id] });
 }
 
+/** Hartanya sudah dibagi sebelum ia wafat: tetap menerima bagian, tidak masuk urutan wafat (bab 12.7). */
+function wafatSesudahDibagi(kasus: Kasus, id: IdOrang): Kasus {
+  const dasar = tandaiBelumDiisi(lepasDariDaftarWafat(kasus, id), id, false);
+  return rapikanKeadaan({ ...dasar, graf: ubahOrang(dasar.graf, id, { statusHidup: 'hidup' }), wafatSesudahDibagi: [...(dasar.wafatSesudahDibagi ?? []), id] });
+}
+
 function lepasDariDaftarWafat(kasus: Kasus, id: IdOrang): Kasus {
   const lain = (satu: IdOrang) => satu !== id;
   return { ...kasus, urutanWafat: saringUrutanWafat(kasus.urutanWafat, lain),
@@ -162,6 +178,7 @@ export function aturHilang(kasus: Kasus, id: IdOrang, hilang: boolean): Kasus {
 export function jawabPilihan(kasus: Kasus, p: Pertanyaan, nilai: string): Kasus {
   const [jenis, milik = '', lain = ''] = p.id.split(':');
   if (p.terkunci?.[nilai]) return kasus;
+  if (p.id === 'kamu') return catat({ ...kasus, saya: nilai === 'lain' ? null : nilai }, { kamu: nilai });
   // Ditolak batas: "ya" tidak dicatat, supaya tidak terbaca hamil tanpa janin.
   if (jenis === 'hamil' && nilai === 'ya' && alasanHamilPenuh(kasus, p)) return kasus;
   if (jenis === 'urutan') return jawabUrutan(kasus, milik, lain, nilai);
@@ -175,6 +192,9 @@ export function jawabPilihan(kasus: Kasus, p: Pertanyaan, nilai: string): Kasus 
   };
   return catat(terapkan[jenis!]?.() ?? kasus, { [p.id]: nilai });
 }
+
+/** Pertanyaan yang tidak wajib ditutup tanpa jawaban. */
+export const lewati = (kasus: Kasus, p: Pick<Pertanyaan, 'id'>): Kasus => catat(kasus, { [p.id]: 'lewati' });
 
 export function centang(kasus: Kasus, p: Pertanyaan, id: IdOrang, ya: boolean): Kasus {
   if (p.id.startsWith('agama:')) return aturAgama(kasus, id, ya);

@@ -1,7 +1,7 @@
 // Satu sebutan per orang untuk kartu, pohon, dan hasil. Menerima Kasus + orang; menyerahkan nama isian, atau sebutan
 // hubungannya ke almarhum yang cukup untuk membedakannya dari orang lain ("Istri ke-2", "Anak laki-laki dari Istri ke-1").
 
-import { orangDalamKejadian, type IdOrang } from '@waris/engine';
+import { orangDalamKejadian, type IdOrang, type Orang } from '@waris/engine';
 import { adaHubungan, disebutLewatOrangTua, labelOrangChecklist, ubahNama } from '../checklist';
 import type { Kasus } from '../kasus';
 import { anakDari, babakAsal, daftarAlmarhum, keadaanOrang, pasanganDari, sekali, type KeadaanTampil } from '../keadaanDasar';
@@ -38,14 +38,20 @@ export const pecahSebutan = (teks: string): [judul: string, keterangan: string] 
   return batas < 0 ? [teks, ''] : [teks.slice(0, batas), teks.slice(batas + 1)];
 };
 
-export interface Tampilan { judul: string; asal: string; keadaan: string; jenis: string; kelamin: 'L' | 'P' }
+/** `?` = khuntsa. */
+export type Lambang = 'L' | 'P' | '?';
+export interface Tampilan { judul: string; asal: string; keadaan: string; jenis: string; kelamin: Lambang }
+export const lambangDari = ({ jenisKelamin, khuntsa }: Orang): Lambang => (khuntsa ? '?' : jenisKelamin);
+export const namaKelamin = (kelamin: Lambang): string => (kelamin === '?' ? t('hitung.penutup.status_khuntsa')
+  : kelamin === 'L' ? t('hitung.isian.laki_laki') : t('hitung.isian.perempuan'));
+export const kelasLambang = (kelamin: Lambang): string => `lambang ${kelamin === '?' ? 'belum' : kelamin}`;
 
 /** Nama sebagai judul; hubungan sebagai `asal`, keadaan terpisah. `peran` = hubungan tanpa nama. */
 export function tampilkan(kasus: Kasus, id: IdOrang, peran = sebutPeran(kasus, id)): Tampilan {
-  const { nama, jenisKelamin } = kasus.graf.orang[id]!;
+  const { nama } = kasus.graf.orang[id]!;
   const [judul, asal] = pecahSebutan(peran);
   const jenis = kasus.belumDiisi?.includes(id) ? 'belumDiisi' as const : keadaanOrang(kasus, id);
-  return { judul: nama?.trim() ? nama : judul, asal: nama?.trim() ? peran : asal, jenis, keadaan: KEADAAN_RINGKAS[jenis], kelamin: jenisKelamin };
+  return { judul: nama?.trim() ? nama : judul, asal: nama?.trim() ? peran : asal, jenis, keadaan: KEADAAN_RINGKAS[jenis], kelamin: lambangDari(kasus.graf.orang[id]!) };
 }
 /** Hubungannya saja, walau ia bernama. */
 export const sebutPeran = (kasus: Kasus, id: IdOrang) =>
@@ -146,9 +152,11 @@ function sebutanLewatKerabat(kasus: Kasus, id: IdOrang): string | undefined {
     return undefined;
   }
   // Kelamin janin belum diketahui, yang tercatat hanya pengisi; jadi ia bernomor di antara sesama janin, bukan di antara anak.
-  const sejenis = (adalahJanin ? janinDari(graf, orangTua) : anakDari(kasus, orangTua).filter(satu => graf.orang[satu]!.jenisKelamin === jenisKelamin))
+  const { khuntsa } = graf.orang[id]!;
+  const sejenis = (adalahJanin ? janinDari(graf, orangTua)
+    : anakDari(kasus, orangTua).filter(satu => (khuntsa ? !!graf.orang[satu]!.khuntsa : !graf.orang[satu]!.khuntsa && graf.orang[satu]!.jenisKelamin === jenisKelamin)))
     .filter(satu => !graf.orang[satu]!.nama);
-  const anak = adalahJanin ? t('hitung.nama.janin') : jenisKelamin === 'L' ? t('hitung.anak_laki_laki') : t('hitung.anak_perempuan');
+  const anak = adalahJanin ? t('hitung.nama.janin') : khuntsa ? t('hitung.nama.anak_khuntsa') : jenisKelamin === 'L' ? t('hitung.anak_laki_laki') : t('hitung.anak_perempuan');
   return sebutanDari(sejenis.length > 1 ? sebutanKe(anak, sejenis.indexOf(id) + 1) : anak, sebutanUnik(kasus, orangTua));
 }
 

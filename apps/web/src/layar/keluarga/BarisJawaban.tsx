@@ -2,7 +2,7 @@
 // "Beri nama". Menerima teks jadi dari isian/; tidak memutuskan apa pun tentang kelengkapan.
 
 import { useState, type CSSProperties, type ReactNode } from 'react';
-import type { Tampilan } from '../../isian/sebutan';
+import { kelasLambang, namaKelamin, type Tampilan } from '../../isian/sebutan';
 import { BATAS_NAMA_HURUF } from '../../pewaris';
 import { t } from '../../terjemah';
 import { Ikon } from '../../ui/Ikon';
@@ -23,7 +23,7 @@ export function BarisRingkas({ label, judul, isi, saatUbah, tingkat = 0 }: { lab
 export const DaftarRingkas = ({ orang }: { orang: Tampilan[] }) => (
   <ul className="daftar-ringkas">{orang.map((satu, nomor) => (
     <li key={nomor}>
-      <i className={`lambang ${satu.kelamin}`} role="img" aria-label={satu.kelamin === 'L' ? t('hitung.isian.laki_laki') : t('hitung.isian.perempuan')}>{satu.kelamin}</i>
+      <i className={kelasLambang(satu.kelamin)} role="img" aria-label={namaKelamin(satu.kelamin)}>{satu.kelamin}</i>
       <JudulOrang {...satu} /><Keadaan {...satu} />
     </li>
   ))}</ul>

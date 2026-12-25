@@ -66,17 +66,23 @@ const dunia = sekali((kasus: Kasus): Kasus[] => {
   const semuaDunia = belumPasti.reduce((jumlah, orang) => jumlah * taqdirDari(orang).length, 1);
   if (semuaDunia > MAKS_DUNIA_DIUJI) {
     return TAQDIR_JANIN.map(taqdir => belumPasti.reduce((satu, { id, statusHidup }) =>
-      dengan(satu, id, statusHidup === 'dalamKandungan' ? taqdir : { statusHidup: taqdir.statusHidup }), kasus));
+      dengan(satu, id, statusHidup === 'dalamKandungan' ? taqdir
+        : kasus.graf.orang[id]!.khuntsa ? { statusHidup: 'hidup', ...(taqdir.jenisKelamin ? { jenisKelamin: taqdir.jenisKelamin } : {}) }
+        : { statusHidup: taqdir.statusHidup }), kasus));
   }
   return belumPasti.reduce<Kasus[]>((daftar, orang) => daftar.flatMap(satu => taqdirDari(orang).map(taqdir => dengan(satu, orang.id, taqdir))), [kasus]);
 });
 type Taqdir = { statusHidup: 'hidup' | 'wafat'; jenisKelamin?: 'L' | 'P' };
 const TAQDIR_ORANG: Taqdir[] = [{ statusHidup: 'hidup' }, { statusHidup: 'wafat' }];
 const TAQDIR_JANIN: Taqdir[] = [{ statusHidup: 'wafat' }, { statusHidup: 'hidup', jenisKelamin: 'L' }, { statusHidup: 'hidup', jenisKelamin: 'P' }];
-const taqdirDari = ({ statusHidup }: Orang): Taqdir[] =>
-  (statusHidup === 'dalamKandungan' ? TAQDIR_JANIN : statusHidup === 'tidakDiketahui' || statusHidup === 'mafqud' ? TAQDIR_ORANG : []);
-const dengan = (kasus: Kasus, id: IdOrang, taqdir: Taqdir): Kasus => ({ ...kasus, graf: { ...kasus.graf,
-  orang: { ...kasus.graf.orang, [id]: { ...kasus.graf.orang[id]!, ...taqdir } } } });
+// [R13-9] khuntsa dicoba sebagai laki-laki dan perempuan, supaya kerabat yang berpengaruh di salah satunya tetap ditanya.
+const TAQDIR_KHUNTSA: Taqdir[] = [{ statusHidup: 'hidup', jenisKelamin: 'L' }, { statusHidup: 'hidup', jenisKelamin: 'P' }];
+const taqdirDari = ({ statusHidup, khuntsa }: Orang): Taqdir[] =>
+  (khuntsa ? TAQDIR_KHUNTSA : statusHidup === 'dalamKandungan' ? TAQDIR_JANIN : statusHidup === 'tidakDiketahui' || statusHidup === 'mafqud' ? TAQDIR_ORANG : []);
+const dengan = (kasus: Kasus, id: IdOrang, taqdir: Taqdir): Kasus => {
+  const { khuntsa: _khuntsa, ...orang } = kasus.graf.orang[id]!;
+  return { ...kasus, graf: { ...kasus.graf, orang: { ...kasus.graf.orang, [id]: { ...orang, ...taqdir } } } };
+};
 
 /** Uji engine diulang tiap ketukan padahal jawabannya jarang berubah; nama tidak memengaruhi hasil, jadi tidak ikut kunci. */
 const ingatan = new Map<string, unknown>();

@@ -40469,6 +40469,160 @@
    "id": "Yang sudah tercatat di kasus ini ada di bawah.",
    "ar": null,
    "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.nama.khuntsa_cucu",
+   "halaman": "hitung",
+   "id": "Cucu (kelamin belum jelas)",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.nama.khuntsa_cicit",
+   "halaman": "hitung",
+   "id": "Cicit (kelamin belum jelas)",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.nama.khuntsa_saudara_kandung",
+   "halaman": "hitung",
+   "id": "Saudara kandung (kelamin belum jelas)",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.nama.khuntsa_saudara_sebapak",
+   "halaman": "hitung",
+   "id": "Saudara sebapak (kelamin belum jelas)",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.nama.khuntsa_saudara_seibu",
+   "halaman": "hitung",
+   "id": "Saudara seibu (kelamin belum jelas)",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.nama.khuntsa_keponakan",
+   "halaman": "hitung",
+   "id": "Keponakan (kelamin belum jelas)",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.nama.khuntsa_paman",
+   "halaman": "hitung",
+   "id": "Paman atau bibi (kelamin belum jelas)",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.nama.khuntsa_sepupu",
+   "halaman": "hitung",
+   "id": "Sepupu (kelamin belum jelas)",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.isian.khuntsa.tautan",
+   "halaman": "hitung",
+   "id": "Jenis kelaminnya belum jelas",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.isian.khuntsa.arti",
+   "halaman": "hitung",
+   "id": "Ini disebut khuntsa: kelaminnya belum bisa dipastikan, baik dari tanda tubuh maupun keterangan dokter atau hakim.",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.isian.khuntsa.baligh",
+   "halaman": "hitung",
+   "id": "{siapa} sudah baligh (dewasa)?",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.isian.khuntsa.batal",
+   "halaman": "hitung",
+   "id": "Batalkan, jenis kelaminnya sudah jelas",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.isian.waktu.sesudah_dibagi",
+   "halaman": "hitung",
+   "id": "Sesudah hartanya dibagi",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.isian.waktu.tetap_menerima",
+   "halaman": "hitung",
+   "id": "{siapa} tetap mendapat bagian, jadi tidak perlu kartu sendiri.",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.isian.kamu.tanya",
+   "halaman": "hitung",
+   "id": "Kamu siapanya {almarhum}?",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.isian.kamu.pendek",
+   "halaman": "hitung",
+   "id": "Kamu",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.isian.kamu.keterangan",
+   "halaman": "hitung",
+   "id": "Tidak wajib. Hanya dipakai untuk menandai bagianmu di hasil.",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.isian.kamu.orang_lain",
+   "halaman": "hitung",
+   "id": "Bukan, saya mengisi untuk orang lain",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.isian.kamu.lewati",
+   "halaman": "hitung",
+   "id": "Lewati",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.isian.kamu.dilewati",
+   "halaman": "hitung",
+   "id": "dilewati",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.isian.pendek.saudara_kakek",
+   "halaman": "hitung",
+   "id": "Saudara kakek",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.isian.tanya.saudara_kakek",
+   "halaman": "hitung",
+   "id": "Apakah {orang} punya saudara laki-laki?",
+   "ar": null,
+   "versiTerbit": 873
   }
  ]
 }
