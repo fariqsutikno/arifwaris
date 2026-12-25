@@ -1,8 +1,11 @@
 import { describe, expect, it } from 'vitest';
-import { kasusBaru } from '../../kasus';
+import type { IdOrang, KunciAhliWaris } from '@waris/engine';
+import { acakDariBenih } from '../../acakBerbenih';
+import { kasusBaru, type Kasus } from '../../kasus';
+import { pasanganDari } from '../../keadaanDasar';
 import { namaSingkat } from '../../keadaanOrang';
 import { perluNama, pecahSebutan, sebutan, tampilkan, tandaiAkhir, teksPolos } from '../sebutan';
-import { beriNama, duaIstri, labelKotak, satuIstri, tambah } from './alat';
+import { beriNama, duaIstri, labelKotak, satuIstri, saudaraSeibuDenganJanin, tambah } from './alat';
 
 describe('sebutan orang', () => {
   it('dua istri tanpa nama bernomor dan diminta nama; sesudah diberi nama tidak lagi', () => {
@@ -64,6 +67,48 @@ describe('sebutan orang', () => {
     expect(sebutan({ ...cucu.kasus, urutanWafat: [putra.id, putri.id] }, cucu.id)).toBe('Anak laki-laki dari Anak perempuan');
   });
 
+  it.each([0, 1, 2])('janin dari saudara seibu yang wafat belakangan disebut janin, dengan %i anak yang sudah lahir', jumlahAnak => {
+    const { kasus, janin, anak } = saudaraSeibuDenganJanin({ jumlahAnak, jumlahIstriHamil: 1 });
+    expect(janin.map(id => sebutan(kasus, id))).toEqual(['Janin dari Saudara laki-laki seibu']);
+    expect(anak.map(id => sebutan(kasus, id))).toEqual([[], ['Anak laki-laki dari Saudara laki-laki seibu'],
+      ['Anak laki-laki ke-1 dari Saudara laki-laki seibu', 'Anak laki-laki ke-2 dari Saudara laki-laki seibu']][jumlahAnak]);
+  });
+
+  it('dua istri hamil dari saudara seibu: janin bernomor di antara sesama janin', () => {
+    const { kasus, janin } = saudaraSeibuDenganJanin({ jumlahAnak: 1, jumlahIstriHamil: 2 });
+    expect(janin.map(id => sebutan(kasus, id))).toEqual(['Janin ke-1 dari Saudara laki-laki seibu', 'Janin ke-2 dari Saudara laki-laki seibu']);
+  });
+
+  it('janin yang orang tuanya masih hidup disebut lewat orang tuanya, bukan lewat almarhum yang bukan orang tuanya', () => {
+    const putra = tambah(kasusBaru('L'), 'PEWARIS', 'ANAK_LK');
+    const saudari = tambah(putra.kasus, 'PEWARIS', 'SAUDARI_SEIBU');
+    const keponakan = tambah(saudari.kasus, saudari.id, 'ANAK_LK');
+    const istri = tambah(keponakan.kasus, keponakan.id, 'ISTRI');
+    const janin = tambah(istri.kasus, keponakan.id, 'ANAK_LK', { idIbu: istri.id, statusHidup: 'dalamKandungan' });
+    const kasus = { ...janin.kasus, urutanWafat: [putra.id] };
+    expect(sebutan(kasus, janin.id)).toBe(`Janin dari ${sebutan(kasus, keponakan.id)}`);
+  });
+
+  it('keluarga acak dengan janin dan 2–3 almarhum: tidak ada sebutan kembar atau "ke-0"', () => {
+    const acakNol1 = acakDariBenih('janin-sebutan');
+    const acak = (batas: number) => Math.floor(acakNol1() * batas);
+    let jumlahJaninLewatOrangTua = 0;
+    for (let ke = 0; ke < 300; ke++) {
+      const kasus = keluargaAcakBerjanin(acak);
+      const yangDisebut = Object.values(kasus.graf.orang).filter(orang => !orang.penghubung);
+      const semua = yangDisebut.map(orang => sebutan(kasus, orang.id));
+      const keterangan = `keluarga ke-${ke}: ${semua.join('; ')}`;
+      expect(new Set(semua).size, keterangan).toBe(semua.length);
+      expect(semua.join('; '), keterangan).not.toMatch(/ke-0/);
+      yangDisebut.forEach((orang, urutan) => {
+        if (orang.statusHidup !== 'dalamKandungan') return;
+        expect(semua[urutan], keterangan).toMatch(/^Janin/);
+        if (semua[urutan]!.includes(' dari ')) jumlahJaninLewatOrangTua++;
+      });
+    }
+    expect(jumlahJaninLewatOrangTua).toBeGreaterThan(0);
+  });
+
   it('pasangan almarhum belakangan disebut lewat pasangannya sendiri', () => {
     const putri = tambah(kasusBaru('L'), 'PEWARIS', 'ANAK_PR');
     const putra = tambah(putri.kasus, 'PEWARIS', 'ANAK_LK');
@@ -120,3 +165,24 @@ describe('sebutan orang', () => {
     expect(namaSingkat(kasusBaru('L'), 'PEWARIS')).toBe('Almarhum');
   });
 });
+
+const PERAN_ACAK: KunciAhliWaris[] = ['ANAK_LK', 'ANAK_LK', 'ANAK_PR', 'ANAK_PR', 'SAUDARA_KANDUNG', 'SAUDARI_KANDUNG', 'SAUDARA_SEIBU', 'SAUDARI_SEBAPAK', 'CUCU_LK'];
+
+/** Almarhum pertama dan satu atau dua almarhum belakangan; tiap almarhum punya kerabat acak dan boleh punya janin. */
+function keluargaAcakBerjanin(acak: (batas: number) => number): Kasus {
+  let kasus = kasusBaru(acak(2) ? 'L' : 'P');
+  const isiKeluarga = (idMayit: IdOrang) => {
+    if (!pasanganDari(kasus, idMayit).length) kasus = tambah(kasus, idMayit, kasus.graf.orang[idMayit]!.jenisKelamin === 'L' ? 'ISTRI' : 'SUAMI').kasus;
+    for (let sisa = 1 + acak(5); sisa > 0; sisa--) kasus = tambah(kasus, idMayit, PERAN_ACAK[acak(PERAN_ACAK.length)]!).kasus;
+    if (acak(2)) kasus = tambah(kasus, idMayit, 'ANAK_LK', { statusHidup: 'dalamKandungan' }).kasus;
+  };
+  isiKeluarga('PEWARIS');
+  const urutanWafat: IdOrang[] = [];
+  for (let sisa = 1 + acak(2); sisa > 0; sisa--) {
+    const calon = Object.values(kasus.graf.orang).filter(orang => orang.id !== 'PEWARIS' && !orang.penghubung && orang.statusHidup === 'hidup' && !urutanWafat.includes(orang.id));
+    const idMayit = calon[acak(calon.length)]!.id;
+    urutanWafat.push(idMayit);
+    isiKeluarga(idMayit);
+  }
+  return { ...kasus, urutanWafat };
+}

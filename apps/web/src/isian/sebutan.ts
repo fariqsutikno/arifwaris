@@ -120,12 +120,14 @@ function sebutanLewatKerabat(kasus: Kasus, id: IdOrang): string | undefined {
   // Keturunannya yang sendiri disebut lewat orang tuanya tidak bisa jadi rujukan: keduanya akan saling menunggu.
   const menungguDia = (lain: IdOrang) => !graf.orang[lain]!.nama && (tanpaHubungan(sebutanHubungan(kasus, lain)) || disebutLewatOrangTua(graf, graf.idPewaris, lain))
     && adalahKeturunan(graf, lain, id);
-  const { idAyah, idIbu, jenisKelamin } = graf.orang[id]!;
+  const { idAyah, idIbu, jenisKelamin, statusHidup } = graf.orang[id]!;
+  const adalahJanin = statusHidup === 'dalamKandungan';
   // Orang tuanya yang almarhum atau anak si mayit lebih dekat daripada almarhum lain, yang menghubungkannya memutar.
   const orangTuaDekat = [idAyah, idIbu].find(satu => satu && !graf.orang[satu]!.penghubung && sebelumnya.includes(satu))
     ?? [idAyah, idIbu].find(satu => satu && !graf.orang[satu]!.penghubung && [graf.orang[satu]!.idAyah, graf.orang[satu]!.idIbu].includes(graf.idPewaris));
   const pasangan = pasanganDari(kasus, id);
-  const rujukan = orangTuaDekat ? [] : [...sebelumnya].sort((a, b) => Number(pasangan.includes(b)) - Number(pasangan.includes(a)));
+  // Terhadap almarhum mana pun labelnya "Janin", jadi janin hanya boleh disebut lewat orang tuanya sendiri.
+  const rujukan = orangTuaDekat || adalahJanin ? [] : [...sebelumnya].sort((a, b) => Number(pasangan.includes(b)) - Number(pasangan.includes(a)));
   for (const mayit of rujukan.filter(lain => !menungguDia(lain))) {
     const label = labelOrangChecklist(graf, mayit, id);
     if (!tanpaHubungan(label)) return sebutanDari(label, sebutanUnik(kasus, mayit));
@@ -143,10 +145,15 @@ function sebutanLewatKerabat(kasus: Kasus, id: IdOrang): string | undefined {
     }
     return undefined;
   }
-  const sejenis = anakDari(kasus, orangTua).filter(satu => graf.orang[satu]!.jenisKelamin === jenisKelamin && !graf.orang[satu]!.nama);
-  const anak = jenisKelamin === 'L' ? t('hitung.anak_laki_laki') : t('hitung.anak_perempuan');
+  // Kelamin janin belum diketahui, yang tercatat hanya pengisi; jadi ia bernomor di antara sesama janin, bukan di antara anak.
+  const sejenis = (adalahJanin ? janinDari(graf, orangTua) : anakDari(kasus, orangTua).filter(satu => graf.orang[satu]!.jenisKelamin === jenisKelamin))
+    .filter(satu => !graf.orang[satu]!.nama);
+  const anak = adalahJanin ? t('hitung.nama.janin') : jenisKelamin === 'L' ? t('hitung.anak_laki_laki') : t('hitung.anak_perempuan');
   return sebutanDari(sejenis.length > 1 ? sebutanKe(anak, sejenis.indexOf(id) + 1) : anak, sebutanUnik(kasus, orangTua));
 }
+
+const janinDari = (graf: Kasus['graf'], id: IdOrang): IdOrang[] =>
+  Object.values(graf.orang).filter(o => o.statusHidup === 'dalamKandungan' && (o.idAyah === id || o.idIbu === id)).map(o => o.id);
 
 function adalahKeturunan(graf: Kasus['graf'], id: IdOrang, leluhur: IdOrang): boolean {
   return [graf.orang[id]?.idAyah, graf.orang[id]?.idIbu].some(induk => !!induk && (induk === leluhur || adalahKeturunan(graf, induk, leluhur)));
