@@ -17,12 +17,17 @@ export type AksiPeriksa =
 
 export interface StatusPeriksa { aksi: AksiPeriksa; status: string | null }
 
+const MAKS_NAMA_DI_STATUS = 3;
+
 export function statusPeriksa(kasus: Kasus): StatusPeriksa {
   const pertama = penahanKeluarga(kasus);
   if (pertama) return { aksi: { jenis: 'keluarga', idTanya: pertama.id }, status: t('hitung.periksa.keluarga_belum_lengkap', { bagian: pertama.pendek }) };
   if (!bisaDihitungDenganKemungkinan(kasus)) {
     const orang = daftarBelumPasti(kasus).map(hal => hal.orang);
-    return { aksi: { jenis: 'pastikan', orang: orang[0]! }, status: t('hitung.periksa.belum_dipastikan_hidup', { daftar: orang.map(id => namaSingkat(kasus, id)).join(', ') }) };
+    // Lebih dari itu bar bawah jadi terlalu panjang; namanya sudah tertulis di daftar "Belum dipastikan".
+    const status = orang.length > MAKS_NAMA_DI_STATUS ? t('hitung.periksa.n_orang_belum_dipastikan', { n: orang.length })
+      : t('hitung.periksa.belum_dipastikan_hidup', { daftar: orang.map(id => namaSingkat(kasus, id)).join(', ') });
+    return { aksi: { jenis: 'pastikan', orang: orang[0]! }, status };
   }
   const kemungkinan = orangBelumPasti(kasus);
   if (kemungkinan.length > 0) return { aksi: { jenis: 'kemungkinan' }, status: t('hitung.periksa.n_belum', { jumlah: kemungkinan.length }) };

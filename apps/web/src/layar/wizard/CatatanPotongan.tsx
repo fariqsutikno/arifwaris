@@ -20,7 +20,7 @@ export function CatatanPotongan({ potongan }: { potongan: PotonganTirkah }) {
     <>
       {takTertutup.filter(pos => pos.kurang > 0n).map(pos => (
         <p key={pos.kunci} className="peringatan-isian" role="status">
-          {t('hitung.kewajiban.tak_tertutup', { pos: labelPos(pos.kunci), terbayar: formatRupiah(pos.terbayar), kurang: formatRupiah(pos.kurang) })}
+          {t('hitung.kewajiban.kurang_untuk', { pos: labelPos(pos.kunci).toLocaleLowerCase('id'), terbayar: formatRupiah(pos.terbayar), kurang: formatRupiah(pos.kurang) })}
         </p>
       ))}
       {hartaHabis && <p className="peringatan-isian" role="status">{t('hitung.kewajiban.harta_habis')}</p>}
@@ -28,7 +28,7 @@ export function CatatanPotongan({ potongan }: { potongan: PotonganTirkah }) {
         <p className="peringatan-isian" role="status">{t('hitung.kewajiban.ijazah', { lebih: formatRupiah(potongan.ijazahKelebihan) })}</p>
       )}
       {potongan.wasiatTakTerpenuhi > 0n && potongan.sisaSetelahHutang > 0n && (
-        <p className="peringatan-isian" role="status">{t('hitung.kewajiban.wasiat_melebihi_sisa', { sisa: formatRupiah(potongan.sisaSetelahHutang) })}</p>
+        <p className="peringatan-isian" role="status">{t('hitung.kewajiban.wasiat_di_atas_sisa', { sisa: formatRupiah(potongan.sisaSetelahHutang) })}</p>
       )}
     </>
   );

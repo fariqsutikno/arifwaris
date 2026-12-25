@@ -9,7 +9,7 @@ import { t } from '../terjemah';
 const denganHarta = (kasus: Kasus, kotor: bigint): Kasus => ({ ...kasus, tirkah: { ...kasus.tirkah, kotor } });
 
 it('langkah 1 butuh jenis kelamin (kasus belum ada)', () => {
-  expect(alasanBelumLengkap(null, 1)).toMatch(/jenis kelamin/);
+  expect(alasanBelumLengkap(null, 1)).toMatch(/^Jenis kelamin/);
   expect(langkahTerjauh(null)).toBe(1);
 });
 
@@ -45,7 +45,7 @@ it('mayit lanjutan tanpa ahli waris hidup belum lengkap', () => {
 });
 
 it('langkah 1 kasus nyata butuh jawaban pintu; latihan tidak', () => {
-  expect(alasanBelumLengkap(kasusBaru('L'), 1)).toMatch(/Pilih salah satu/);
+  expect(alasanBelumLengkap(kasusBaru('L'), 1)).toMatch(/^Belum dijawab: apakah harta .+ sudah dibagi\?$/);
   expect(alasanBelumLengkap({ ...kasusBaru('L'), pintu: 'tidakTahu' }, 1)).toBeNull();
   expect(alasanBelumLengkap(kasusBaru('L', 'latihan'), 1)).toBeNull();
   expect(langkahTerjauh(kasusBaru('L'))).toBe(1);

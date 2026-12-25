@@ -23,8 +23,8 @@ export function LangkahHarta({ kasus, ubah, tandaiKurang = false, fokus }: Props
   const [cara, setCara] = useState<'total' | 'rinci'>(kasus.rincianHarta ? 'rinci' : 'total');
   const [tanyaKosongkan, setTanyaKosongkan] = useState(false);
   const [ketukan, setKetukan] = useState<{ kali: number; tambahan: bigint; total: bigint }>();
-  // Kalimat yang sama dengan bar bawah (satu sumber: validasi), supaya galat harta 0 tidak tampil dua versi [LAB-019].
-  const galatTotal = (tandaiKurang && alasanBelumLengkap(kasus, 2)) || undefined;
+  // Syaratnya satu sumber dengan bar bawah (validasi); di sini kalimatnya cara menjawab, di bar apa yang kurang [LAB-019].
+  const totalKurang = tandaiKurang && !!alasanBelumLengkap(kasus, 2);
   // Ketikan atau kosongkan membuat baris "sekarang ..." basi, jadi dibuang.
   const ketikTotal = (kotor: bigint) => { setKetukan(undefined); aturTotal(kotor); };
   const tambahCepat = (nilai: bigint) => {
@@ -66,7 +66,8 @@ export function LangkahHarta({ kasus, ubah, tandaiKurang = false, fokus }: Props
         {cara === 'total' ? (
           <div className="tumpuk-rapat">
             <IsianUang id="harta-total" label={t('hitung.total_harta_peninggalan')} besar nilai={kasus.tirkah.kotor} saatUbah={ketikTotal}
-              info={TEKS_HARTA.presisi} galat={galatTotal} ketukan={ketukan && { kali: ketukan.kali, label: labelTambahCepat(ketukan.tambahan) }} />
+              info={TEKS_HARTA.presisi}
+              galat={totalKurang ? t('hitung.harta.isi_atau_lewati', { tautan: t('hitung.lewati_harta') }) : undefined} ketukan={ketukan && { kali: ketukan.kali, label: labelTambahCepat(ketukan.tambahan) }} />
             <div className="tambah-cepat" aria-label={t('hitung.tambah_cepat')}>
               <span className="caption-isian">{t('hitung.tambah_cepat')}</span>
               {TEKS_HARTA.tambahCepat.map(nilai => (
@@ -87,12 +88,16 @@ export function LangkahHarta({ kasus, ubah, tandaiKurang = false, fokus }: Props
           </div>
         ) : (
           <div className="rincian-harta">
-            {KATEGORI_HARTA.map((kategori, indeks) => (
-              <IsianUang key={kategori} galat={indeks === 0 ? galatTotal : undefined} id={`harta-${kategori}`} label={KATEGORI_HARTA_TEKS[kategori].label}
+            {KATEGORI_HARTA.map(kategori => (
+              <IsianUang key={kategori} id={`harta-${kategori}`} label={KATEGORI_HARTA_TEKS[kategori].label}
                 nilai={kasus.rincianHarta?.[kategori] ?? 0n} saatUbah={jumlah => aturRincian(kategori, jumlah)}
                 info={KATEGORI_HARTA_TEKS[kategori].contoh} />
             ))}
-            <div className="total-rincian"><span>{t('hitung.total_harta_peninggalan')}</span><b>{formatRupiah(kasus.tirkah.kotor)}</b></div>
+            {/* Jenis mana pun boleh diisi, jadi yang ditandai baris totalnya, bukan salah satu kotak. */}
+            <div className="total-rincian" {...(totalKurang ? { role: 'group', 'aria-label': t('hitung.total_harta_peninggalan'), 'aria-invalid': true, 'aria-describedby': 'rincian-galat', tabIndex: -1 } : {})}>
+              <span>{t('hitung.total_harta_peninggalan')}</span><b>{formatRupiah(kasus.tirkah.kotor)}</b>
+            </div>
+            {totalKurang && <p className="pesan-galat" id="rincian-galat">{t('hitung.harta.isi_minimal_satu')}</p>}
           </div>
         )}
 

@@ -18,13 +18,18 @@ export function IsianTahun({ label, petunjuk, contoh, fokus, nilai, saatUbah }: 
     setTeks(angka);
     saatUbah(tahunWajar(angka) ? { tahun: Number(angka), kiraKira: false } : undefined);
   };
-  // Pesan hanya setelah empat angka lengkap; tahun yang tak wajar tidak disimpan (LAB-037).
-  const tidakWajar = teks.length === PANJANG_TAHUN && !tahunWajar(teks);
+  const [ditinggalkan, setDitinggalkan] = useState(false);
+  // Tahun tak wajar (LAB-037) dan tahun setengah jadi tidak disimpan, jadi harus dikatakan. Yang setengah jadi baru
+  // ditegur sesudah kotaknya ditinggalkan supaya tidak menyela ketikan.
+  const galat = teks.length === PANJANG_TAHUN
+    ? !tahunWajar(teks) && t('hitung.kanvas.tahun_di_luar_rentang', { awal: String(TAHUN_TERAWAL), akhir: String(new Date().getFullYear()) })
+    : teks.length > 0 && ditinggalkan && t('hitung.kanvas.tahun_kurang_angka');
   return (
     <label className="isian isian-tahun">
       <span>{label}{petunjuk && <> <span className="opsional">{petunjuk}</span></>}</span>
-      <input autoFocus={fokus} inputMode="numeric" autoComplete="off" value={teks} {...(contoh ? { placeholder: contoh } : {})} aria-invalid={tidakWajar || undefined} onChange={event => ubahTeks(event.target.value)} />
-      {tidakWajar && <span className="isian-salah" role="alert">{t('hitung.kanvas.tahun_di_luar_rentang', { awal: String(TAHUN_TERAWAL), akhir: String(new Date().getFullYear()) })}</span>}
+      <input autoFocus={fokus} inputMode="numeric" autoComplete="off" value={teks} {...(contoh ? { placeholder: contoh } : {})} aria-invalid={galat ? true : undefined} onChange={event => ubahTeks(event.target.value)}
+        onFocus={() => setDitinggalkan(false)} onBlur={() => setDitinggalkan(true)} />
+      {galat && <span className="isian-salah" role="alert">{galat}</span>}
     </label>
   );
 }

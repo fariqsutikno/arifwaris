@@ -10371,13 +10371,6 @@
    "versiTerbit": 440
   },
   {
-   "kunci": "hitung.isi_total_harta_peninggalan_dulu_harus",
-   "halaman": "hitung",
-   "id": "Isi total harta, harus lebih dari Rp 0.",
-   "ar": "أدخل مجموع التركة أولا، ويجب أن يزيد على الصفر.",
-   "versiTerbit": 442
-  },
-  {
    "kunci": "hitung.isian_yang_sekarang_tersimpan_di_riwayat",
    "halaman": "hitung",
    "id": "Isian yang sekarang tersimpan di Kasusmu sebagai data belum lengkap. Kamu bisa melanjutkannya kapan saja.",
@@ -11251,13 +11244,6 @@
    "id": "Pewaris tidak boleh ada di daftar yang wafat sesudahnya.",
    "ar": null,
    "versiTerbit": 869
-  },
-  {
-   "kunci": "hitung.pilih_dulu_jenis_kelamin_almarhum",
-   "halaman": "hitung",
-   "id": "Pilih dulu jenis kelamin almarhum.",
-   "ar": "اختر جنس الميت أولا.",
-   "versiTerbit": 566
   },
   {
    "kunci": "hitung.pindah_ke_hitung_kasus",
@@ -21179,13 +21165,6 @@
    "versiTerbit": 873
   },
   {
-   "kunci": "hitung.kanvas.pintu_belum_dijawab",
-   "halaman": "hitung",
-   "id": "Pilih salah satu jawaban.",
-   "ar": null,
-   "versiTerbit": 873
-  },
-  {
    "kunci": "hitung.penutup.status_belum_tahu",
    "halaman": "hitung",
    "id": "Belum tahu",
@@ -22260,13 +22239,6 @@
    "kunci": "hitung.periksa.kejadian_langkah",
    "halaman": "hitung",
    "id": "Langkah {n} dari {total}",
-   "ar": null,
-   "versiTerbit": 873
-  },
-  {
-   "kunci": "hitung.periksa.kejadian_pilih_dulu",
-   "halaman": "hitung",
-   "id": "Pilih salah satu dulu.",
    "ar": null,
    "versiTerbit": 873
   },
@@ -34612,13 +34584,6 @@
    "versiTerbit": 873
   },
   {
-   "kunci": "hitung.isian_uang_tolak",
-   "halaman": "hitung",
-   "id": "Isi bilangan bulat rupiah saja, tanpa koma, minus, atau huruf, paling banyak 15 angka.",
-   "ar": null,
-   "versiTerbit": 873
-  },
-  {
    "kunci": "umum.penyimpanan_penuh",
    "halaman": "umum",
    "id": "Penyimpanan di perangkat ini penuh atau dimatikan, jadi perubahan terbaru tidak tersimpan dan bisa hilang saat halaman dimuat ulang. Unduh berkas kasus dari layar Hasil, atau kosongkan ruang penyimpanan peramban.",
@@ -34647,13 +34612,6 @@
    "versiTerbit": 873
   },
   {
-   "kunci": "hitung.kewajiban.tak_tertutup",
-   "halaman": "hitung",
-   "id": "{pos} terbayar {terbayar} · tidak tertutup tirkah {kurang}",
-   "ar": null,
-   "versiTerbit": 873
-  },
-  {
    "kunci": "hitung.kewajiban.harta_habis",
    "halaman": "hitung",
    "id": "Harta habis untuk biaya jenazah dan utang, jadi tidak ada wasiat dan pembagian waris.",
@@ -34664,13 +34622,6 @@
    "kunci": "hitung.kewajiban.ijazah",
    "halaman": "hitung",
    "id": "Wasiat dipangkas ke sepertiga. Kelebihan sampai {lebih} hanya bisa berlaku bila semua ahli waris menyetujuinya sesudah pewaris wafat; kalkulator ini tidak menghitung persetujuan itu.",
-   "ar": null,
-   "versiTerbit": 873
-  },
-  {
-   "kunci": "hitung.kewajiban.wasiat_melebihi_sisa",
-   "halaman": "hitung",
-   "id": "Bagian wasiat di atas {sisa} tidak bisa dipenuhi dari tirkah.",
    "ar": null,
    "versiTerbit": 873
   },
@@ -40712,6 +40663,118 @@
    "kunci": "hitung.isian.ringkas.saudara_kakek",
    "halaman": "hitung",
    "id": "Sudah dicatat sebagai saudara kakek",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.pewaris_kelamin_belum_dipilih",
+   "halaman": "hitung",
+   "id": "Jenis kelamin almarhum belum dipilih.",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.pewaris_kelamin_pilih",
+   "halaman": "hitung",
+   "id": "Pilih salah satu: laki-laki atau perempuan.",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.kanvas.pintu_kurang",
+   "halaman": "hitung",
+   "id": "Belum dijawab: apakah harta {nama} sudah dibagi?",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.kanvas.pintu_cara_menjawab",
+   "halaman": "hitung",
+   "id": "Pilih salah satu. Kalau tidak yakin, pilih \"{pilihan}\".",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.kanvas.tahun_kurang_angka",
+   "halaman": "hitung",
+   "id": "Tulis 4 angka, misalnya 1975, atau kosongkan.",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.harta.total_belum_diisi",
+   "halaman": "hitung",
+   "id": "Total harta belum diisi.",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.harta.isi_atau_lewati",
+   "halaman": "hitung",
+   "id": "Isi jumlahnya, atau tekan \"{tautan}\" di bawah.",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.harta.isi_minimal_satu",
+   "halaman": "hitung",
+   "id": "Isi minimal satu jenis harta, atau lewati langkah ini.",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.isian_uang.tanpa_koma",
+   "halaman": "hitung",
+   "id": "Tulis tanpa koma, sampai rupiah penuh.",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.isian_uang.tanpa_huruf",
+   "halaman": "hitung",
+   "id": "Tulis angkanya saja, tanpa huruf.",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.isian_uang.tanpa_minus",
+   "halaman": "hitung",
+   "id": "Jumlahnya tidak bisa minus.",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.isian_uang.terlalu_panjang",
+   "halaman": "hitung",
+   "id": "Paling banyak {maks} angka.",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.kewajiban.kurang_untuk",
+   "halaman": "hitung",
+   "id": "Harta tidak cukup untuk {pos}. Terbayar {terbayar}, masih kurang {kurang}.",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.kewajiban.wasiat_di_atas_sisa",
+   "halaman": "hitung",
+   "id": "Sesudah biaya jenazah dan utang, harta tersisa {sisa}. Wasiat di atas jumlah itu tidak bisa dipenuhi.",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.periksa.kejadian_pilih_kapan",
+   "halaman": "hitung",
+   "id": "Pilih kapan kejadiannya, sesudah siapa wafat.",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.periksa.n_orang_belum_dipastikan",
+   "halaman": "hitung",
+   "id": "{n} orang belum dipastikan masih hidup atau tidak.",
    "ar": null,
    "versiTerbit": 873
   }

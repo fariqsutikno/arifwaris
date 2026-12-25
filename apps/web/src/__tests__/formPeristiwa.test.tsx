@@ -56,7 +56,7 @@ describe('Tambah kejadian (dialog bertahap)', () => {
     render(<Papan awal={kasus} />);
     buka(); pilih('Ada yang lahir'); pilih('Andi');
     simpan();
-    expect(screen.getByText('Pilih salah satu dulu.')).toBeTruthy();
+    expect(screen.getByText('Pilih kapan kejadiannya, sesudah siapa wafat.')).toBeTruthy();
     expect(terbaru.peristiwa).toBeUndefined();
     fireEvent.click(screen.getByRole('button', { name: 'Kembali' }));
     expect(screen.getByText('Siapa?')).toBeTruthy();

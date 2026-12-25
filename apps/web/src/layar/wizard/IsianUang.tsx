@@ -4,7 +4,7 @@
 import { useLayoutEffect, useRef, useState, type ReactNode } from 'react';
 import { InfoTip } from '../../ui/Tooltip';
 import { angkaLatin, t } from '../../terjemah';
-import { bacaRupiah, bacaRupiahTempelan } from './bacaRupiah';
+import { MAKS_DIGIT_UANG, normalkanTempelan, uraiRupiah, type SebabTolak } from './bacaRupiah';
 
 const ANGKA_INDONESIA = new Intl.NumberFormat('id-ID');
 
@@ -32,8 +32,8 @@ interface Props {
 export function IsianUang({ id, label, nilai, saatUbah, keterangan, info, besar, galat, ketukan, tampilkanNol }: Props) {
   const isian = useRef<HTMLInputElement>(null);
   const digitSebelumKursor = useRef<number | null>(null);
-  const [ditolak, setDitolak] = useState(false);
-  const pesanGalat = galat ?? (ditolak ? t('hitung.isian_uang_tolak') : undefined);
+  const [ditolak, setDitolak] = useState<SebabTolak>();
+  const pesanGalat = galat ?? (ditolak && pesanTolak(ditolak));
 
   useLayoutEffect(() => {
     const elemen = isian.current;
@@ -53,9 +53,9 @@ export function IsianUang({ id, label, nilai, saatUbah, keterangan, info, besar,
           onChange={event => {
             const { selectionStart } = event.target;
             const value = angkaLatin(event.target.value);
-            const diterima = (event.nativeEvent as InputEvent).inputType === 'insertFromPaste' ? bacaRupiahTempelan(value) : bacaRupiah(value);
-            setDitolak(diterima === null);
-            if (diterima === null) return;
+            const diterima = uraiRupiah((event.nativeEvent as InputEvent).inputType === 'insertFromPaste' ? normalkanTempelan(value) : value);
+            setDitolak(typeof diterima === 'string' ? diterima : undefined);
+            if (typeof diterima === 'string') return;
             digitSebelumKursor.current = value.slice(0, selectionStart ?? value.length).replace(/\D/g, '').length;
             saatUbah(diterima, !/\d/.test(value));
           }} />
@@ -65,6 +65,15 @@ export function IsianUang({ id, label, nilai, saatUbah, keterangan, info, besar,
       {keterangan && <p className="caption-isian" id={`${id}-ket`}>{keterangan}</p>}
     </div>
   );
+}
+
+function pesanTolak(sebab: SebabTolak): string {
+  switch (sebab) {
+    case 'koma': return t('hitung.isian_uang.tanpa_koma');
+    case 'huruf': return t('hitung.isian_uang.tanpa_huruf');
+    case 'minus': return t('hitung.isian_uang.tanpa_minus');
+    case 'panjang': return t('hitung.isian_uang.terlalu_panjang', { maks: String(MAKS_DIGIT_UANG) });
+  }
 }
 
 /** Posisi kursor di teks berformat tepat setelah digit ke-n. */

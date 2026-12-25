@@ -97,7 +97,8 @@ export function Wizard({ keadaan, kirim }: { keadaan: KeadaanAplikasi; kirim: (a
   // Langkah Keluarga mengurus fokusnya sendiri (pindah pertanyaan dulu, baru fokus).
   useEffect(() => {
     if (!tertahan || isiKeluarga) return;
-    const salah = document.querySelector<HTMLElement>('[aria-invalid="true"]');
+    // Kotak tahun boleh kosong, jadi galatnya bukan yang menahan Lanjut.
+    const salah = document.querySelector<HTMLElement>('[aria-invalid="true"]:not(.isian-tahun input)');
     salah?.focus();
     gulirKe(salah);
   }, [tertahan]);
