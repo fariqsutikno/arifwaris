@@ -64,19 +64,6 @@ export function posisiPerluDitanya(kasus: Kasus, idMayit: IdOrang, kunci: KunciA
   return menerima({ ...kasus, graf }, idBaru, idMayit);
 }
 
-/** Apakah menambah orang di semua posisi `daftarKunci` sekaligus mengubah bagian siapa pun, termasuk bila yang ditambah tidak menerima apa pun. */
-export function penambahanMengubah(kasus: Kasus, idMayit: IdOrang, daftarKunci: KunciAhliWaris[]): boolean {
-  let graf = kasus.graf;
-  try { for (const kunci of daftarKunci) graf = tambahAhliWaris(graf, idMayit, kunci); } catch { return false; }
-  const dunia = duniaTaqdir(kasus) ?? [kasus];
-  const duniaBertambah = duniaTaqdir({ ...kasus, graf }) ?? [{ ...kasus, graf }];
-  return dunia.some((satu, urutan) => {
-    const sebelum = sidikSaham(satu);
-    const sesudah = sidikSaham(duniaBertambah[urutan]!);
-    return sebelum === null || sesudah === null || sebelum !== sesudah;
-  });
-}
-
 /** [R14-5] Ada sisa (atau seluruh) harta pewaris yang jatuh ke dzawil arham, atau ke baitul mal hanya karena mereka tak tercatat. */
 export function adaJatahDzawilArham(kasus: Kasus): boolean {
   try {
@@ -122,9 +109,4 @@ export function bagianPerOrang(kasus: Kasus): Map<IdOrang, readonly [bigint, big
   } catch {
     return null;
   }
-}
-
-function sidikSaham(kasus: Kasus): string | null {
-  const bagian = bagianPerOrang(kasus);
-  return bagian && JSON.stringify([...bagian].sort(([a], [b]) => a.localeCompare(b)).map(([orang, [atas, bawah]]) => [orang, `${atas}/${bawah}`]));
 }

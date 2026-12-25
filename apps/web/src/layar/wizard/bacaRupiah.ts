@@ -48,5 +48,3 @@ export function bacaRupiah(teks: string): bigint | null {
   const hasil = uraiRupiah(teks);
   return typeof hasil === 'bigint' ? hasil : null;
 }
-
-export const bacaRupiahTempelan = (teks: string): bigint | null => bacaRupiah(normalkanTempelan(teks));

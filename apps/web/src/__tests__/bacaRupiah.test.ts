@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { bacaRupiah, bacaRupiahTempelan } from '../layar/wizard/bacaRupiah';
+import { bacaRupiah, normalkanTempelan } from '../layar/wizard/bacaRupiah';
 
 describe('bacaRupiah [LAB-003]', () => {
   it.each([
@@ -11,8 +11,8 @@ describe('bacaRupiah [LAB-003]', () => {
     expect(bacaRupiah(teks)).toBeNull());
 
   it('tempelan gaya Inggris: titik+sen dibaca sen, ribuan tetap ribuan [T271]', () => {
-    expect(bacaRupiahTempelan('1000.00')).toBe(1000n);
-    expect(bacaRupiahTempelan('1.500.000')).toBe(1_500_000n);
-    expect(bacaRupiahTempelan('1000.50')).toBeNull();
+    expect(bacaRupiah(normalkanTempelan('1000.00'))).toBe(1000n);
+    expect(bacaRupiah(normalkanTempelan('1.500.000'))).toBe(1_500_000n);
+    expect(bacaRupiah(normalkanTempelan('1000.50'))).toBeNull();
   });
 });

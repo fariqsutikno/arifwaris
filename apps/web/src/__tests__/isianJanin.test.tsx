@@ -13,9 +13,10 @@ import { DialogTambahHubungan } from '../layar/wizard/DialogTambahHubungan';
 import { DialogTambahOrang } from '../layar/wizard/DialogTambahOrang';
 import { RingkasanSamping } from '../layar/wizard/RingkasanSamping';
 import { keteranganMeninggal, waktuMeninggal } from '../penandaMeninggal';
-import { penambahanMengubah, posisiPerluDitanya } from '../ujiHipotetis';
+import { posisiPerluDitanya } from '../ujiHipotetis';
 import { cari } from '../isian/__tests__/keluargaUji';
 import { jawabAda } from '../isian/perubahan';
+import { dikurangiOleh } from '../isian/siapaDitanya';
 import { tambah } from './fixtures/kanvas';
 
 const adaJanin = (kasus: Kasus) => Object.values(kasus.graf.orang).some(orang => orang.statusHidup === 'dalamKandungan');
@@ -105,8 +106,9 @@ describe('siapa yang ditanya bila ada janin', () => {
   it('saudara tetap ditanya: mengurangi ibu bila janin lahir tidak hidup [R06-6]', () => {
     let kasus = istriHamil();
     kasus = tambah(kasus, 'PEWARIS', 'AYAH').kasus;
-    kasus = tambah(kasus, 'PEWARIS', 'IBU').kasus;
-    expect(penambahanMengubah(kasus, 'PEWARIS', ['SAUDARA_KANDUNG', 'SAUDARA_KANDUNG'])).toBe(true);
+    const ibu = tambah(kasus, 'PEWARIS', 'IBU');
+    kasus = ibu.kasus;
+    expect(dikurangiOleh(kasus, 'PEWARIS', 'PEWARIS', 'SAUDARA_KANDUNG')).toContain(ibu.id);
   });
 
   it('ayah wafat dan janinnya bisa perempuan: paman tetap ditanya', () => {

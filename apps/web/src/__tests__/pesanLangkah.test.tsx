@@ -14,7 +14,7 @@ import { Wizard } from '../layar/Wizard';
 import { LangkahHarta } from '../layar/wizard/LangkahHarta';
 import { LangkahKewajiban } from '../layar/wizard/LangkahKewajiban';
 import { daftarKartu } from '../isian/pertanyaan';
-import { bacaRupiah, bacaRupiahTempelan } from '../layar/wizard/bacaRupiah';
+import { bacaRupiah } from '../layar/wizard/bacaRupiah';
 import { statusPeriksa } from '../statusPeriksa';
 import { keluargaKarto, tambah } from './fixtures/kanvas';
 
@@ -223,7 +223,7 @@ describe('Putaran perbaikan 1', () => {
 
   it('P4: akhiran ",-" sah; minus hanya bila tandanya di depan angka', () => {
     for (const teks of ['Rp 1.500.000,-', 'Rp. 1.500.000,–', '1.500.000,—']) {
-      expect([bacaRupiah(teks), bacaRupiahTempelan(teks)]).toEqual([1_500_000n, 1_500_000n]);
+      expect(bacaRupiah(teks)).toBe(1_500_000n);
     }
     render(<Harta />);
     ketik('Total tirkah', '5-');
