@@ -7,6 +7,7 @@ import { HUBUNGAN, selesaikanJalur, type Jawaban, type KunciHubungan } from '../
 import { dariJson, kasusBaru, keJson, type Kasus } from '../../kasus';
 import { KUNCI_PER_KELOMPOK } from '../../kelompok';
 import { sebutan } from '../sebutan';
+import { daftarKartu, tempatOrang } from '../pertanyaan';
 import { aturKeadaan, hapusOrang, jawabAda, jawabPilihan, rapikanOrang, tambahKerabat } from '../perubahan';
 import { bagian, cari, isi, jawab, lengkapi, semua, susun } from './keluargaUji';
 
@@ -281,6 +282,11 @@ describe('yang ikut terhitung punya tempat, tanpa disebut dzawil arham', () => {
     expect(Object.values(bagian(buyut.kasus)).sort()).toEqual(['1/2', '1/2']);
     const tanya = cari(buyut.kasus, `kerabatLain:${PW}`)!;
     expect(tanya.orang).toEqual([buyut.id]);
+    // Tautan "ubah" di Periksa dan Hasil membuka pertanyaan tempat orangnya.
+    expect(tempatOrang(buyut.kasus, buyut.id)).toEqual({ idTanya: `kerabatLain:${PW}`, milik: PW });
+    for (const kartu of daftarKartu(buyut.kasus)) for (const p of kartu.daftar) for (const id of p.orang) {
+      expect(tempatOrang(buyut.kasus, id)).toEqual({ idTanya: p.id, milik: kartu.milik });
+    }
     expect(tanya.teks).not.toContain('dzawil arham');
     expect(tanya.pendek).not.toMatch(/dzawil arham/i);
     expect(tanya.kurang).toBeNull();

@@ -109,11 +109,13 @@ export function DialogKeadaan({ kasus, idOrang, saatSelesai, saatBatal, mulaiDi 
   };
   const kembali = () => { const lalu = riwayat.at(-1); if (!lalu) return saatBatal(); setRiwayat(riwayat.slice(0, -1)); setLayar(lalu); setPilihan(null); setDitekanKosong(false); };
 
-  const opsi = (daftar: Array<[string, string, string?]>) => (
+  /** `terkunci`: pilihannya tetap tampil, keterangannya berisi alasan kenapa tidak bisa dipakai. */
+  const opsi = (daftar: Array<[string, string, string?, boolean?]>) => (
     <div className="daftar-pintu" role="radiogroup" aria-labelledby={`${id}-tanya`}>
-      {daftar.map(([nilai, label, keterangan]) => (
-        <button key={nilai} type="button" role="radio" aria-checked={pilihan === nilai} className="pilihan-pintu" onClick={() => setPilihan(nilai)}>
-          <i aria-hidden="true" /><span className="teks-pintu"><span>{label}</span>{keterangan && <small>{keterangan}</small>}</span>
+      {daftar.map(([nilai, label, keterangan, terkunci]) => (
+        <button key={nilai} type="button" role="radio" aria-checked={pilihan === nilai} className="pilihan-pintu"
+          {...(terkunci ? { 'aria-disabled': true, 'aria-describedby': `${id}-${nilai}` } : {})} onClick={() => { if (!terkunci) setPilihan(nilai); }}>
+          <i aria-hidden="true" /><span className="teks-pintu"><span>{label}</span>{keterangan && <small id={`${id}-${nilai}`}>{keterangan}</small>}</span>
         </button>
       ))}
     </div>
@@ -151,10 +153,12 @@ export function DialogKeadaan({ kasus, idOrang, saatSelesai, saatBatal, mulaiDi 
       isi = { tanya: t('hitung.bersamaan.pasti_bersamaan', { nama, mayit }), keterangan: `${t('hitung.bersamaan.contoh')} ${t('hitung.kanvas.bersamaan_alasan')}`, badan:
         opsi([['ya', t('hitung.bersamaan.ya_pasti')], ['tidak', t('hitung.bersamaan.tidak_pasti')]]) };
       break;
-    case 'pernahTahu':
+    case 'pernahTahu': {
+      const lupaTerkunci = !!alasanTidakDidukung(kasus, idOrang, { jenis: 'bersamaan', keadaan: 'terlupakan', tirkah: TANPA_HARTA });
       isi = { tanya: t('hitung.bersamaan.pernah_tahu'), badan: opsi([
-        ['lupa', t('hitung.bersamaan.pernah_tahu_lupa'), t('hitung.bersamaan.pernah_tahu_lupa_ket')], ['tidakPernah', t('hitung.bersamaan.tidak_pernah_tahu')], ['tahu', t('hitung.bersamaan.sekarang_tahu')]]) };
+        ['lupa', t('hitung.bersamaan.pernah_tahu_lupa'), lupaTerkunci ? t('hitung.isian.lupa_belum_bisa') : t('hitung.bersamaan.pernah_tahu_lupa_ket'), lupaTerkunci], ['tidakPernah', t('hitung.bersamaan.tidak_pernah_tahu')], ['tahu', t('hitung.bersamaan.sekarang_tahu')]]) };
       break;
+    }
     case 'harta':
       isi = { tanya: t('hitung.bersamaan.harta_sendiri', { nama }), keterangan: t('hitung.bersamaan.harta_sendiri_ket'), badan:
         <IsianUang id={`${id}-harta`} label={t('hitung.bersamaan.harta_label', { nama })} nilai={hartaSendiri} saatUbah={setHartaSendiri} /> };

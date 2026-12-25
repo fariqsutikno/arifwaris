@@ -10,12 +10,15 @@ import { ubahNama } from '../checklist';
 import { jawabHalLain } from '../halLain';
 import { isiBarisTetap, jawabAdaTidak, jawabKamu, slotTetap } from '../isianBagian';
 import { bagianLengkap, daftarBagian } from '../kelompok';
-import { penahanKeluarga } from '../layar/wizard/validasi';
+import { bolehDiHasil, penahanKeluarga } from '../layar/wizard/validasi';
+import { kasusLama } from '../../../../packages/latihan/src/__tests__/fixtures/kasusV5';
+import { ringkasKelengkapan } from '../isian/pertanyaan';
 import { dariJson, kasusBaru, keJson, type Kasus } from '../kasus';
 import { keadaanAwal, pengurangKeadaan, type Aksi, type KeadaanAplikasi } from '../keadaan';
 import { daftarKartu } from '../isian/pertanyaan';
 import { aturKeadaan, aturTetap, aturWaktu, jawabAda, jawabPilihan, tambahOrang } from '../isian/perubahan';
 import { isi, lengkapi } from '../isian/__tests__/keluargaUji';
+import { jalankan as hitung } from '@waris/latihan';
 import { Wizard } from '../layar/Wizard';
 import { t } from '../terjemah';
 import { tambah as tambahDiGraf } from './fixtures/kanvas';
@@ -69,12 +72,13 @@ const denganAliBercucu = () => {
 // ─── Layar ────────────────────────────────────────────────────────────────────
 
 let kini: Kasus;
-function Papan({ kasus }: { kasus: Kasus }) {
-  const [keadaan, setKeadaan] = useState<KeadaanAplikasi>(() => pengurangKeadaan(keadaanAwal(kasus, null), { jenis: 'KE_LANGKAH', langkah: 3 }));
+function Papan({ kasus, fokus }: { kasus: Kasus; fokus?: string | undefined }) {
+  const [keadaan, setKeadaan] = useState<KeadaanAplikasi>(() =>
+    pengurangKeadaan(keadaanAwal(kasus, null), { jenis: 'KE_LANGKAH', langkah: 3, ...(fokus ? { fokusBagian: fokus } : {}) }));
   kini = keadaan.kasus!;
   return <Wizard keadaan={keadaan} kirim={(aksi: Aksi) => setKeadaan(k => pengurangKeadaan(k, aksi))} />;
 }
-const buka = (kasus: Kasus = ahmad()) => render(<Papan kasus={kasus} />);
+const buka = (kasus: Kasus = ahmad(), fokus?: string) => render(<Papan kasus={kasus} fokus={fokus} />);
 
 const tekan = (tombol: Element) => fireEvent.click(tombol);
 const tombol = (nama: string | RegExp) => screen.getByRole('button', { name: nama });
@@ -426,7 +430,7 @@ test('kasus lama yang diubah di layar baru ditahan menurut aturan baru, juga ses
   expect(penahanKeluarga(muatUlang(kini))).not.toBeNull();
 });
 
-test('mengubah keadaan orang saja (tanpa jawaban tercatat) sudah membuat aturan baru berlaku sesudah muat ulang', () => {
+test('mengubah keadaan orang saja sudah membuat aturan baru berlaku sesudah muat ulang', () => {
   buka(lengkapLama());
   tekan(within(terbuka()!).getByRole('radio', { name: 'Tidak' }));
   expect(penahanKeluarga(muatUlang(kini))).not.toBeNull();
@@ -480,4 +484,62 @@ test('CSS: pilihan terkunci di Ya/Tidak tampak terkunci, tanpa aturan mati', () 
   const css = readFileSync(join(__dirname, '..', 'gaya', 'isian.css'), 'utf8');
   expect(css).toMatch(/\.ya-tidak button\[aria-disabled=true\]/);
   expect(css).not.toMatch(/\.kanvas-keluarga (html|\.kanvas-keluarga)/);
+});
+
+// ─── Tugas 14 ─────────────────────────────────────────────────────────────────
+
+const bertanda = (kasus: Kasus): Kasus => ({ ...kasus, jawaban: { ...kasus.jawaban, layarBaru: 'ya' } });
+const sesudahMuat = (kasus: Kasus) => pengurangKeadaan(keadaanAwal(null, null), { jenis: 'MUAT', kasus });
+
+test('kasus yang belum selesai di layar baru tidak sampai ke Hasil, juga lewat muat', () => {
+  const kurang = bertanda(jalankan(ahmad(), [orangBaru('pasangan:', 'ISTRI', 'Siti')]));
+  expect(bolehDiHasil(kurang)).toBe(false);
+  expect(sesudahMuat(kurang)).toMatchObject({ layar: 'wizard', langkah: 3 });
+});
+
+test('kasus lama yang tak tersentuh tetap boleh ke Hasil walau kurang', () => {
+  const lama = jalankan(ahmad(), [orangBaru('pasangan:', 'ISTRI', 'Siti')]);
+  expect(bolehDiHasil(lama)).toBe(true);
+  expect(sesudahMuat(lama).layar).toBe('hasil');
+});
+
+test('keluarga tanpa kerabat hidup yang sudah dijawab sampai ke Hasil, juga sesudah dimuat ulang', () => {
+  const sendirian = bertanda(tanpaKerabat());
+  expect(bolehDiHasil(sendirian)).toBe(true);
+  expect(bolehDiHasil(muatUlang(sendirian))).toBe(true);
+  expect(hitung(muatUlang(sendirian)).jenis).not.toBe('galat');
+});
+
+test('menekan pilihan yang sudah terpilih tidak menandai kasus lama', () => {
+  buka(lengkapLama());
+  tekan(tombol(/^Ubah jawaban: .*masih hidup/));
+  tekan(pilihan(orang('Ayah'), 'Masih hidup'));
+  expect(kini.jawaban?.layarBaru).toBeUndefined();
+});
+
+test('menamai posisi yang masih kosong menandai kasus lama, karena orangnya baru ditambahkan', () => {
+  buka(jalankan(ahmad(), [jawabDulu('pasangan:', 'tidak'), jawabDulu('anak:', 'tidak')]));
+  beriNama('Ayah', 'Hasan');
+  expect(kini.jawaban?.layarBaru).toBe('ya');
+});
+
+test('dialog menyebut catatan pernikahan dan urutan yang belum dipastikan yang ikut hilang', () => {
+  const dasar = jalankan(ayahWafatBelakangan(), []);
+  const id = (nama: string) => Object.values(dasar.graf.orang).find(o => o.nama === nama)!.id;
+  const p = cari(dasar, 'orangTua:')!;
+  const duaWafat = aturWaktu(aturKeadaan(dasar, p, id('Aminah'), 'wafat'), p, id('Aminah'), 'sesudah');
+  buka({ ...duaWafat,
+    peristiwa: [{ jenis: 'cerai', idOrang: id('Siti'), idPasangan: 'PEWARIS', sesudahWafat: id('Hasan') }],
+    belumPasti: [{ jenis: 'urutan', a: id('Hasan'), b: id('Aminah'), bersamaan: false }] }, 'orangTua:PEWARIS');
+  tekan(pilihan(orang('Hasan'), 'Masih hidup'));
+  expect(dialog()!.textContent).toContain('catatan pernikahan atau perceraian Siti');
+  expect(dialog()!.textContent).toContain('urutan wafat Hasan dan Aminah');
+}, 60000);
+
+test('kasus versi 4: urutan yang "belum tahu" ditanya lagi, dan Hasil tetap bisa dibuka', () => {
+  const baca = dariJson(kasusLama({ urutanWafat: ['ALI', 'DEDI'], belumPasti: [{ jenis: 'urutan', a: 'ALI', b: 'DEDI', bersamaan: false }] }));
+  if (!baca.berhasil) throw new Error(baca.pesan);
+  expect(cari(baca.kasus, 'urutan:ALI:DEDI')!.kurang).not.toBeNull();
+  expect(bolehDiHasil({ ...baca.kasus, pintu: 'lama' })).toBe(true);
+  expect(ringkasKelengkapan(baca.kasus).sisa).toBeGreaterThan(0);
 });

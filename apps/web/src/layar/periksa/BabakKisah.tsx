@@ -9,8 +9,7 @@ import type { Aksi } from '../../keadaan';
 import { namaSingkat } from '../../keadaanOrang';
 import { posisiWafat, wakilKejadian } from '../../urutan';
 import { kematianSebelum, type BabakKisah as DataBabak } from '../../kisah';
-import { daftarBagian } from '../../kelompok';
-import { judulBagian } from '../../ringkasanBagian';
+import { daftarKartu } from '../../isian/pertanyaan';
 import { sebutanDariSaya } from '../../sebutan';
 import { aturTahunWafat } from '../../silsilah';
 import { t } from '../../terjemah';
@@ -119,9 +118,9 @@ function Sunting({ kasus, babak, ubah, kirim, saatTutup }: Pick<Props, 'kasus' |
       {apa === 'orang' && <>
         <span className="langkah-ubah">{t('hitung.periksa.bagian_mana')}</span>
         <div className="pilihan-urutan">
-          {daftarBagian(kasus).filter(b => b.milik === idMayit && b.jenis !== 'urutan' && b.jenis !== 'kamu').map(b =>
-            <button key={b.id} type="button" className="opsi-urutan"
-              onClick={() => kirim({ jenis: 'KE_LANGKAH', langkah: 3, fokusBagian: b.id, dariPeriksa: true })}>{judulBagian(kasus, b)}</button>)}
+          {daftarKartu(kasus).filter(kartu => kartu.milik === idMayit).flatMap(kartu => kartu.daftar).filter(p => p.bentuk === 'orang' || p.bentuk === 'tetap').map(p =>
+            <button key={p.id} type="button" className="opsi-urutan"
+              onClick={() => kirim({ jenis: 'KE_LANGKAH', langkah: 3, fokusBagian: p.id, dariPeriksa: true })}>{p.pendek}</button>)}
         </div>
       </>}
       <div className="deret antar">

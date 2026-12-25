@@ -27,6 +27,15 @@ const KAKEK_NENEK: KunciAhliWaris[] = ['KAKEK', 'NENEK_DARI_AYAH', 'NENEK_DARI_I
 export const daftarKartu: (kasus: Kasus) => Kartu[] = sekali((kasus: Kasus) => susunSemua(kasus));
 
 /** Orang tetap di pertanyaan tempat ia ditambahkan (`tempat:`). Bila pertanyaan itu sudah tidak ada, ia dicarikan tempat lain. */
+/** Pertanyaan tempat seseorang dijawab, dan almarhum pemilik kartunya; tujuan tautan "ubah" dari Periksa dan Hasil. */
+export function tempatOrang(kasus: Kasus, id: IdOrang): { idTanya: string; milik: IdOrang } | undefined {
+  for (const kartu of daftarKartu(kasus)) {
+    const p = kartu.daftar.find(satu => satu.orang.includes(id));
+    if (p) return { idTanya: p.id, milik: kartu.milik };
+  }
+  return undefined;
+}
+
 function susunSemua(kasus: Kasus): Kartu[] {
   const bersama: Susunan = { kasus, jawab: kasus.jawaban ?? {}, tercatat: new Set([kasus.graf.idPewaris]), ditanyaAgama: new Set(), ditanyaAnakSiapa: new Set(), anakDiketahui: new Set() };
   const lembar = daftarAlmarhum(kasus).map((milik, urutan) => susunKartu(bersama, milik, urutan));

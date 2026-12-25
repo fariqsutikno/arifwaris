@@ -277,7 +277,8 @@ function BarisOrang(props: PropsBaris) {
   const penuh = !id && p.bentuk === 'tetap' ? alasanTetapPenuh(kasus, p, kunci) : null;
   const isiNama = (nama: string) => {
     const [adanya, idnya] = id ? [kasus, id] as const : adakanTetap(kasus, p, kunci);
-    if (idnya) simpanNama({ ...adanya, graf: ubahNama(adanya.graf, idnya, nama) });
+    // Menamai posisi kosong menambah orang, jadi diperlakukan seperti perubahan jawaban.
+    if (idnya) (id ? simpanNama : ubahJawaban)({ ...adanya, graf: ubahNama(adanya.graf, idnya, nama) });
   };
   const [sebutanPendek, asal] = pecahSebutan(peran);
   const judul = orang?.nama || sebutanPendek;

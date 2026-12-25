@@ -6,7 +6,8 @@ import { bolehUbahJenisKelamin, type IdOrang } from '@waris/engine';
 import { kasusBaruBertanyaHamil, rapikanKeadaan, type JenisKasus, type Kasus } from './kasus';
 import type { Tujuan } from './preferensi';
 import { turunkanDariWaktu } from './silsilah';
-import { LANGKAH_HASIL, langkahTerjauh } from './layar/wizard/validasi';
+import { LANGKAH_HASIL, bolehDiHasil, langkahTerjauh } from './layar/wizard/validasi';
+import { TANDA_LAYAR_BARU } from './isian/pertanyaan';
 
 export const TOTAL_LANGKAH = 4;
 export type Layar = 'awal' | 'pintu' | 'wizard' | 'cerita' | 'hasil' | 'belajar';
@@ -41,7 +42,12 @@ export function pengurangKeadaan(keadaan: KeadaanAplikasi, aksi: Aksi): KeadaanA
     case 'MULAI': return { ...keadaan, layar: 'pintu', langkah: 1, kasus: null, jenisKasus: null };
     case 'PILIH_JENIS_KASUS': return { ...keadaan, layar: 'wizard', langkah: 1, jenisKasus: aksi.jenisKasus };
     case 'PILIH_PEWARIS': return { ...keadaan, kasus: pilihPewaris(keadaan.kasus, aksi.jenisKelamin, keadaan.jenisKasus) };
-    case 'MUAT': return { ...keadaan, layar: 'hasil', langkah: TOTAL_LANGKAH, kasus: aksi.kasus, jenisKasus: aksi.kasus.jenisKasus };
+    case 'MUAT': {
+      // Isian layar baru yang belum selesai dibuka di langkah Keluarga, bukan di Hasil.
+      const belumSelesai = !!aksi.kasus.jawaban?.[TANDA_LAYAR_BARU] && !bolehDiHasil(aksi.kasus);
+      return { ...keadaan, layar: belumSelesai ? 'wizard' : 'hasil', langkah: belumSelesai ? 3 : TOTAL_LANGKAH,
+        kasus: aksi.kasus, jenisKasus: aksi.kasus.jenisKasus };
+    }
     case 'KE_LANGKAH': {
       // Kembali ke Periksa selalu boleh meski perubahan tadi membuat Keluarga belum lengkap; Periksa sendiri yang menyebutnya.
       const batas = keadaan.dariPeriksa ? TOTAL_LANGKAH : Math.min(TOTAL_LANGKAH, langkahTerjauh(keadaan.kasus));

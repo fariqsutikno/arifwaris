@@ -49,12 +49,12 @@ export function langkahTerjauh(kasus: Kasus | null): number {
 }
 
 /**
- * Hasil boleh dibuka bila jenis kasus/pintu sudah dijawab dan ada ahli waris. Harta (langkah 2) boleh 0 dan bagian
- * kanvas yang belum ditanya boleh menunggu: susunan cepat (mulaiDari) sengaja langsung ke Hasil dengan keduanya,
- * jadi muat ulang di URL Hasil tidak boleh melemparnya ke wizard.
+ * Hasil boleh dibuka bila jenis kasus/pintu sudah dijawab. Yang sudah diisi di layar Keluarga baru harus selesai dulu
+ * (angkanya bisa salah), termasuk keluarga tanpa kerabat hidup. Selain itu cukup ada ahli waris: harta (langkah 2) boleh 0
+ * dan susunan cepat (mulaiDari) sengaja langsung ke Hasil, jadi muat ulang di URL Hasil tidak boleh melemparnya ke wizard.
  */
 export const bolehDiHasil = (kasus: Kasus | null): boolean =>
-  !!kasus && !alasanBelumLengkap(kasus, 1) && adaAhliWaris(kasus);
+  !!kasus && !alasanBelumLengkap(kasus, 1) && (kasus.jawaban?.[TANDA_LAYAR_BARU] ? !ringkasKelengkapan(kasus).pertama : adaAhliWaris(kasus));
 
 // Berdasar pohon, bukan daftar jenis checklist: kerabat jauh (khalah, 'ammah, cicit) hanya ada di pohon dan mewarisi lewat dzawil arham.
 export const adaAhliWaris = (kasus: Kasus): boolean =>

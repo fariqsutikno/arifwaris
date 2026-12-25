@@ -5,7 +5,7 @@ import type { Pertanyaan, Ruleset } from '@waris/engine';
 import type { Kasus } from '../kasus';
 import { namaSingkat } from '../keadaanOrang';
 import type { Aksi } from '../keadaan';
-import { bagianDariOrang } from '../kelompok';
+import { tempatOrang } from '../isian/pertanyaan';
 import { namaMadzhab } from '../layar/DialogMadzhab';
 import { t } from '../terjemah';
 
@@ -48,8 +48,8 @@ const ISIAN_HARTA = new Set<Pertanyaan['isian']>(['pembulatan', 'hutangKePewaris
 export function aksiUbahData(kasus: Kasus, pertanyaan: Pertanyaan[] = []): Aksi {
   const orang = pertanyaan.find(p => p.idOrang && p.idOrang !== kasus.graf.idPewaris)?.idOrang;
   if (orang) {
-    const bagian = bagianDariOrang(kasus, orang);
-    return { jenis: 'KE_LANGKAH', langkah: 3, fokus: orang, ...(bagian ? { fokusBagian: bagian.id } : {}) };
+    const tempat = tempatOrang(kasus, orang);
+    return { jenis: 'KE_LANGKAH', langkah: 3, fokus: orang, ...(tempat ? { fokusBagian: tempat.idTanya } : {}) };
   }
   return { jenis: 'KE_LANGKAH', langkah: pertanyaan.length && pertanyaan.every(p => ISIAN_HARTA.has(p.isian)) ? 2 : 1 };
 }

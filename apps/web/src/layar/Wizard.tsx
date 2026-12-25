@@ -8,7 +8,7 @@ import type { Kasus } from '../kasus';
 import { mayitTanpaAhliWaris } from '../latihan';
 import { gantiJenisKelaminPewaris, ubahNamaPewaris } from '../pewaris';
 import { aturTahunWafat } from '../silsilah';
-import { bagianDariOrang } from '../kelompok';
+import { tempatOrang } from '../isian/pertanyaan';
 import { statusPeriksa } from '../statusPeriksa';
 import { geraknyaDikurangi } from '../tampilan';
 import { t } from '../terjemah';
@@ -71,11 +71,11 @@ export function Wizard({ keadaan, kirim }: { keadaan: KeadaanAplikasi; kirim: (a
   // Periksa nyata: aksi utama dan status menurut kelengkapan Keluarga dan hal yang belum pasti (rencana 4, P1).
   const periksa = nyata && langkah === TOTAL_LANGKAH && kasus ? statusPeriksa(kasus) : null;
   const dariPeriksa = nyata && langkah === 3 && !!keadaan.dariPeriksa;
-  const lihatDiKeluarga = (idBagian?: string, fokus?: IdOrang) => kirim({ jenis: 'KE_LANGKAH', langkah: 3, dariPeriksa: true,
-    ...(idBagian ? { fokusBagian: idBagian } : {}), ...(fokus ? { fokus } : {}) });
+  const lihatDiKeluarga = (idTanya?: string, fokus?: IdOrang) => kirim({ jenis: 'KE_LANGKAH', langkah: 3, dariPeriksa: true,
+    ...(idTanya ? { fokusBagian: idTanya } : {}), ...(fokus ? { fokus } : {}) });
   const saatKlikPeriksa = () => {
     const aksi = periksa?.aksi;
-    if (aksi?.jenis === 'keluarga') return lihatDiKeluarga(aksi.idBagian);
+    if (aksi?.jenis === 'keluarga') return lihatDiKeluarga(aksi.idTanya);
     if (aksi?.jenis === 'urutan') return gulirKe(document.getElementById(`belum-urutan-${aksi.a}-${aksi.b}`));
     if (aksi?.jenis === 'pastikan') return gulirKe(document.getElementById(`belum-keadaan-${aksi.orang}`));
     saatLanjut();
@@ -123,7 +123,7 @@ export function Wizard({ keadaan, kirim }: { keadaan: KeadaanAplikasi; kirim: (a
           fokusOrang={fokusOrang ?? (keadaan.fokus ? { id: keadaan.fokus, kali: 0 } : undefined)} fokusTanya={keadaan.fokusBagian} />}
         {kasus && langkah === 3 && !nyata && <LatihanAhliWaris kasus={kasus} ubah={ubah} {...(keadaan.fokus ? { fokus: keadaan.fokus } : {})} />}
         {kasus && langkah === 4 && <>
-          {nyata && <BelumPasti kasus={kasus} ubah={ubah} saatLihatDiKeluarga={id => lihatDiKeluarga(bagianDariOrang(kasus, id)?.id, id)} />}
+          {nyata && <BelumPasti kasus={kasus} ubah={ubah} saatLihatDiKeluarga={id => lihatDiKeluarga(tempatOrang(kasus, id)?.idTanya, id)} />}
           {nyata && <UbahDipandu kasus={kasus} ubah={ubah} kirim={kirim} saatBukaBabak={setBabakDisunting} saatBukaPeristiwa={() => setPeristiwaTerbuka(true)} />}
           {nyata ? <KisahHarta kasus={kasus} ubah={ubah} kirim={kirim} babakDisunting={babakDisunting} saatSunting={setBabakDisunting}
             peristiwaTerbuka={peristiwaTerbuka} saatPeristiwa={setPeristiwaTerbuka} /> : <RingkasanLatihan kasus={kasus} kirim={kirim} />}

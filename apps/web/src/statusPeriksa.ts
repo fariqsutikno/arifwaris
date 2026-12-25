@@ -10,7 +10,7 @@ import { penahanKeluarga } from './layar/wizard/validasi';
 import { t } from './terjemah';
 
 export type AksiPeriksa =
-  | { jenis: 'keluarga'; idBagian: string }
+  | { jenis: 'keluarga'; idTanya: string }
   | { jenis: 'urutan'; a: IdOrang; b: IdOrang }
   | { jenis: 'pastikan'; orang: IdOrang }
   | { jenis: 'kemungkinan' }
@@ -20,7 +20,7 @@ export interface StatusPeriksa { aksi: AksiPeriksa; status: string | null }
 
 export function statusPeriksa(kasus: Kasus): StatusPeriksa {
   const pertama = penahanKeluarga(kasus);
-  if (pertama) return { aksi: { jenis: 'keluarga', idBagian: pertama.id }, status: t('hitung.periksa.keluarga_belum_lengkap', { bagian: pertama.pendek }) };
+  if (pertama) return { aksi: { jenis: 'keluarga', idTanya: pertama.id }, status: t('hitung.periksa.keluarga_belum_lengkap', { bagian: pertama.pendek }) };
   if (!bisaDihitungDenganKemungkinan(kasus)) {
     const belumPasti = daftarBelumPasti(kasus);
     const urutan = belumPasti.find((hal): hal is Extract<HalBelumPastiTampil, { jenis: 'urutan' }> => hal.jenis === 'urutan');

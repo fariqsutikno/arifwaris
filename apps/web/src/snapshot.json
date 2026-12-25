@@ -41673,6 +41673,27 @@
    "id": "Apakah ibu {orang} sama dengan ibu {nama}?",
    "ar": null,
    "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.isian.lupa_belum_bisa",
+   "halaman": "hitung",
+   "id": "Belum bisa dihitung di aplikasi ini kalau yang wafat lebih dari satu rombongan.",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.isian.dialog.pernikahan",
+   "halaman": "hitung",
+   "id": "catatan pernikahan atau perceraian {orang}",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.isian.dialog.urutan",
+   "halaman": "hitung",
+   "id": "urutan wafat {a} dan {b} yang belum dipastikan",
+   "ar": null,
+   "versiTerbit": 873
   }
  ]
 }

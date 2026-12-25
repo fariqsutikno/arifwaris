@@ -30,6 +30,6 @@ describe('statusPeriksa (rencana 4, P1)', () => {
 
   it('Keluarga belum lengkap menang atas yang lain', () => {
     keluarga.pertama = { id: 'pasangan:PEWARIS', milik: 'PEWARIS', jenis: 'pasangan' };
-    expect(statusPeriksa(keluargaKarto().kasus).aksi).toEqual({ jenis: 'keluarga', idBagian: 'pasangan:PEWARIS' });
+    expect(statusPeriksa(keluargaKarto().kasus).aksi).toEqual({ jenis: 'keluarga', idTanya: 'pasangan:PEWARIS' });
   });
 });

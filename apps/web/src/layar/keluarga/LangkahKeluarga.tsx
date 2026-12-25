@@ -5,7 +5,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import type { IdOrang } from '@waris/engine';
-import type { Kasus } from '../../kasus';
+import { keJson, rapikanKeadaan, type Kasus } from '../../kasus';
 import { daftarAlmarhum } from '../../keadaanDasar';
 import { daftarKartu, ringkasKelengkapan, TANDA_LAYAR_BARU, type Pertanyaan } from '../../isian/pertanyaan';
 import { rapikanOrang } from '../../isian/perubahan';
@@ -86,7 +86,9 @@ export function LangkahKeluarga({ kasus, ubah, tertahan, fokusOrang, fokusTanya,
   };
   const pakai = (sesudah: Kasus) => {
     // Tanda merah tetap sampai barisnya dibenahi; kalau hilang serentak, baris di bawahnya bergeser.
-    ubah(() => ({ ...sesudah, jawaban: { ...sesudah.jawaban, [TANDA_LAYAR_BARU]: 'ya' } })); setDitahan(false); setDisorot(null);
+    // Ketukan yang tidak mengubah apa pun tidak boleh menahan kasus lama dengan aturan baru.
+    if (isiKasus(sesudah) !== isiKasus(kasus)) ubah(() => ({ ...sesudah, jawaban: { ...sesudah.jawaban, [TANDA_LAYAR_BARU]: 'ya' } }));
+    setDitahan(false); setDisorot(null);
     setDipakai(kali => kali + 1);
     if (!aktif) return;
     const daftarBaru = daftarKartu(sesudah).flatMap(satu => satu.daftar);
@@ -130,7 +132,10 @@ export function LangkahKeluarga({ kasus, ubah, tertahan, fokusOrang, fokusTanya,
   );
 }
 
-/** Yang akan hilang selain yang sengaja dihapus: orang, kehamilan, harta yang wafat bersamaan, penyebab wafat. */
+/** Bentuk baku, supaya perbedaan urutan kunci tidak terbaca sebagai perubahan. */
+const isiKasus = (kasus: Kasus): string => keJson(rapikanKeadaan(kasus));
+
+/** Yang akan hilang selain yang sengaja dihapus: orang, kehamilan, harta yang wafat bersamaan, penyebab wafat, catatan nikah dan urutan. */
 function daftarIkutHilang(lama: Kasus, baru: Kasus, lenyap: IdOrang[], dijawab: Pertanyaan | undefined, dihapus: IdOrang | undefined): string[] {
   const [jenis, , idIbuDijawab] = dijawab?.id.split(':') ?? [];
   const orang = lenyap.filter(id => id !== dihapus).flatMap(id => {
@@ -146,7 +151,18 @@ function daftarIkutHilang(lama: Kasus, baru: Kasus, lenyap: IdOrang[], dijawab: 
   const sebab = jenis === 'sebab' ? [] : Object.entries(lama.penyebabWafat ?? {})
     .filter(([mayit, daftar]) => daftar.some(id => !lenyap.includes(id) && id !== dihapus) && !baru.penyebabWafat?.[mayit]?.length)
     .map(([mayit]) => t('hitung.isian.dialog.sebab', { orang: sebutan(lama, mayit) }));
-  return [...orang, ...harta, ...sebab];
+  return [...orang, ...harta, ...sebab, ...catatanIkutHilang(lama, baru, id => id !== dihapus && !lenyap.includes(id))];
+}
+
+/** Catatan tentang orang yang tetap ada; yang orangnya ikut hilang sudah tersebut lewat namanya. */
+function catatanIkutHilang(lama: Kasus, baru: Kasus, tinggal: (id: IdOrang) => boolean): string[] {
+  const nikah = (lama.peristiwa ?? []).flatMap(e => (e.jenis !== 'lahir' && tinggal(e.idOrang)
+    && !baru.peristiwa?.some(s => s.jenis === e.jenis && s.idOrang === e.idOrang && s.sesudahWafat === e.sesudahWafat)
+    ? [t('hitung.isian.dialog.pernikahan', { orang: sebutan(lama, e.idOrang) })] : []));
+  const urutan = (lama.belumPasti ?? []).flatMap(h => (h.jenis === 'urutan' && tinggal(h.a) && tinggal(h.b)
+    && !baru.belumPasti?.some(s => s.jenis === 'urutan' && s.a === h.a && s.b === h.b)
+    ? [t('hitung.isian.dialog.urutan', { a: sebutan(lama, h.a), b: sebutan(lama, h.b) })] : []));
+  return [...nikah, ...urutan];
 }
 
 /** "Baru" = menyelip di atas pertanyaan yang sudah dijawab; yang muncul paling bawah memang giliran berikutnya. */
