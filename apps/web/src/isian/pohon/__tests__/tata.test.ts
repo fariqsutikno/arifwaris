@@ -138,9 +138,9 @@ test('pewaris perempuan, lima anak dari lima ayah: kotak anak hanya memakai oran
 });
 
 test.each([
-  ['anak perempuan, cucu berayah berbeda', 'P', ['F1', 'F2'], { idAyah: undefined, idIbu: 'N1' }],
-  ['anak perempuan, satu cucu tanpa ayah', 'P', ['F1', undefined], { idAyah: undefined, idIbu: 'N1' }],
-  ['anak laki-laki, satu cucu tanpa ibu', 'L', ['F1', undefined], { idAyah: 'N1', idIbu: undefined }],
+  ['anak perempuan, cucu berayah berbeda', 'P', ['F1', 'F2'], { idIbu: 'N1' }],
+  ['anak perempuan, satu cucu tanpa ayah', 'P', ['F1', undefined], { idIbu: 'N1' }],
+  ['anak laki-laki, satu cucu tanpa ibu', 'L', ['F1', undefined], { idAyah: 'N1' }],
 ] as Array<[string, 'L' | 'P', Array<IdOrang | undefined>, { idAyah?: IdOrang; idIbu?: IdOrang }]>)('kotak cucu hanya memakai orang tua yang sama: %s', (nama, kelamin, pasangan, harap) => {
   const laki = kelamin === 'L';
   const ada = pasangan.filter((id): id is IdOrang => !!id);
