@@ -44,7 +44,7 @@ export function pengurangKeadaan(keadaan: KeadaanAplikasi, aksi: Aksi): KeadaanA
     case 'MUAT': {
       // Isian yang belum selesai dibuka di langkah Keluarga, bukan di Hasil.
       const belumSelesai = wajibLengkap(aksi.kasus) && !bolehDiHasil(aksi.kasus);
-      return { ...keadaan, layar: belumSelesai ? 'wizard' : 'hasil', langkah: belumSelesai ? 3 : TOTAL_LANGKAH,
+      return { ...keadaan, layar: belumSelesai ? 'wizard' : 'hasil', langkah: belumSelesai ? langkahTerjauh(aksi.kasus) : TOTAL_LANGKAH,
         kasus: aksi.kasus, jenisKasus: aksi.kasus.jenisKasus };
     }
     case 'KE_LANGKAH': {

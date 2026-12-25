@@ -9,7 +9,7 @@ import type { Aksi } from '../../keadaan';
 import { namaSingkat } from '../../keadaanOrang';
 import { posisiWafat, wakilKejadian } from '../../urutan';
 import { kematianSebelum, type BabakKisah as DataBabak } from '../../kisah';
-import { daftarKartu } from '../../isian/pertanyaan';
+import { bisaDiubah, daftarKartu } from '../../isian/pertanyaan';
 import { sebutanDariSaya } from '../../sebutan';
 import { aturTahunWafat } from '../../silsilah';
 import { t } from '../../terjemah';
@@ -117,7 +117,7 @@ function Sunting({ kasus, babak, ubah, kirim, saatTutup }: Pick<Props, 'kasus' |
       {apa === 'orang' && <>
         <span className="langkah-ubah">{t('hitung.periksa.bagian_mana')}</span>
         <div className="pilihan-urutan">
-          {daftarKartu(kasus).filter(kartu => kartu.milik === idMayit).flatMap(kartu => kartu.daftar).filter(p => p.bentuk === 'orang' || p.bentuk === 'tetap').map(p =>
+          {daftarKartu(kasus).filter(kartu => kartu.milik === idMayit).flatMap(kartu => kartu.daftar).filter(bisaDiubah).map(p =>
             <button key={p.id} type="button" className="opsi-urutan"
               onClick={() => kirim({ jenis: 'KE_LANGKAH', langkah: 3, fokusTanya: p.id, dariPeriksa: true })}>{p.pendek}</button>)}
         </div>

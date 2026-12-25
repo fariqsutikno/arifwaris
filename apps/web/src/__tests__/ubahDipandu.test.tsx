@@ -5,6 +5,7 @@ import { keadaanOrang } from '../keadaanOrang';
 import type { Kasus } from '../kasus';
 import type { Aksi } from '../keadaan';
 import { UbahDipandu } from '../layar/periksa/UbahDipandu';
+import { lengkapi } from '../isian/__tests__/keluargaUji';
 import { keluargaKarto } from './fixtures/kanvas';
 
 function Papan({ awal, kirim = () => {}, bukaBabak = () => {}, bukaPeristiwa = () => {} }:
@@ -48,6 +49,13 @@ describe('UbahDipandu', () => {
     fireEvent.click(screen.getByRole('button', { name: /Anggota keluarga/ }));
     fireEvent.click(screen.getAllByRole('button', { name: /anak/i })[0]!);
     expect(kirim).toHaveBeenCalledWith(expect.objectContaining({ jenis: 'KE_LANGKAH', langkah: 3, dariPeriksa: true, fokusTanya: expect.any(String) }));
+  });
+
+  it('Anggota keluarga memuat juga pertanyaan yang sudah terjawab, seperti agama (F4)', () => {
+    render(<Papan awal={lengkapi(keluargaKarto().kasus)} />);
+    mulai();
+    fireEvent.click(screen.getByRole('button', { name: /Anggota keluarga/ }));
+    expect(screen.getAllByRole('button', { name: /agama/i }).length).toBeGreaterThan(0);
   });
 
   it('Peristiwa → saatBukaPeristiwa', () => {

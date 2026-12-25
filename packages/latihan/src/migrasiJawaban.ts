@@ -61,7 +61,11 @@ function jawabanSatuKelompok(kasus: Kasus, milik: IdOrang, kelompok: Kelompok): 
       .map((anak): [string, string] => [`anakSiapa:${milik}:${anak.id}`, yaTidak(anak.idAyah === milik || anak.idIbu === milik)]);
     case 'halLain': {
       const bedaAgama = nyata.some(satu => satu.statusHidup !== 'wafat' && !!peran[satu.id] && satu.agama !== 'islam');
-      return [[`agama:${milik}`, yaTidak(!bedaAgama)], [`sebab:${milik}`, kasus.penyebabWafat?.[milik]?.length ? 'ada' : 'tidak']];
+      const agama: [string, string] = [`agama:${milik}`, yaTidak(!bedaAgama)];
+      // [R02-8] Tanda lama dibuat untuk almarhum pertama. Bila yang ditandai juga kerabat almarhum ini, penyebab wafatnya belum pernah dijawab.
+      const { idPewaris } = kasus.graf;
+      const belumPernahDitanya = milik !== idPewaris && !!kasus.penyebabDipindah && !!kasus.penyebabWafat?.[idPewaris]?.some(id => peran[id]);
+      return belumPernahDitanya ? [agama] : [agama, [`sebab:${milik}`, kasus.penyebabWafat?.[milik]?.length ? 'ada' : 'tidak']];
     }
     default: {
       const pola = PERAN_KELOMPOK[kelompok];
@@ -83,9 +87,11 @@ function gabungYangBersamaan(kasus: Kasus, lama: IsianLama): KejadianWafat[] {
   const urutanWafat: KejadianWafat[] = [...kasus.urutanWafat];
   for (const hal of lama.urutanDitunda ?? []) {
     if (!hal.bersamaan) continue;
-    const [awal, akhir] = [urutanWafat.indexOf(hal.a), urutanWafat.indexOf(hal.b)].sort((x, y) => x - y) as [number, number];
+    // Salah satunya bisa sudah tergabung lewat pasangan sebelumnya.
+    const posisi = (id: IdOrang) => urutanWafat.findIndex(kejadian => orangDalamKejadian([kejadian]).includes(id));
+    const [awal, akhir] = [posisi(hal.a), posisi(hal.b)].sort((x, y) => x - y) as [number, number];
     if (awal < 0 || akhir - awal !== 1) continue;
-    urutanWafat.splice(awal, 2, { anggota: urutanWafat.slice(awal, akhir + 1) as IdOrang[], keadaan: 'tidakDiketahui' });
+    urutanWafat.splice(awal, 2, { anggota: orangDalamKejadian(urutanWafat.slice(awal, akhir + 1)), keadaan: 'tidakDiketahui' });
   }
   return urutanWafat;
 }

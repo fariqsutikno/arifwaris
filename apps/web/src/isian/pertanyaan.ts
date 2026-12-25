@@ -3,7 +3,7 @@
 
 import type { IdOrang, KunciAhliWaris } from '@waris/engine';
 import { batasJumlah, daftarDzawilArham, hitungIsian } from '../checklist';
-import type { Kasus } from '../kasus';
+import { TANDA_DARI_LUAR, type Kasus } from '../kasus';
 import { daftarAlmarhum, sekali } from '../keadaanDasar';
 import { calonIbuJanin } from '../keadaanOrang';
 import { t } from '../terjemah';
@@ -25,15 +25,40 @@ const JAUH: KunciAhliWaris[] = ['KEPONAKAN_KANDUNG', 'KEPONAKAN_SEBAPAK', 'PAMAN
 const KAKEK_NENEK: KunciAhliWaris[] = ['KAKEK', 'NENEK_DARI_AYAH', 'NENEK_DARI_IBU'];
 
 /** Orang tetap di pertanyaan tempat ia ditambahkan (`tempat:`). Bila pertanyaan itu sudah tidak ada, ia dicarikan tempat lain. */
-export const daftarKartu: (kasus: Kasus) => Kartu[] = sekali((kasus: Kasus) => susunSemua(kasus));
+export const daftarKartu: (kasus: Kasus) => Kartu[] = sekali((kasus: Kasus) => susunSemua(sesuaikanLama(kasus)));
 
 /** Pertanyaan tempat seseorang dijawab, dan almarhum pemilik kartunya; tujuan tautan "ubah" dari Periksa dan Hasil. */
 export function tempatOrang(kasus: Kasus, id: IdOrang): { idTanya: string; milik: IdOrang } | undefined {
   for (const kartu of daftarKartu(kasus)) {
-    const p = kartu.daftar.find(satu => satu.orang.includes(id));
+    // Janin tidak tercatat di daftar orang pertanyaan mana pun: tempatnya pertanyaan kehamilan ibunya.
+    const janin = kasus.graf.orang[id]?.statusHidup === 'dalamKandungan' ? `hamil:${kartu.milik}:${kasus.graf.orang[id]!.idIbu}` : undefined;
+    const p = kartu.daftar.find(satu => satu.orang.includes(id) || satu.id === janin);
     if (p) return { idTanya: p.id, milik: kartu.milik };
   }
   return undefined;
+}
+
+/** Daftar "Ubah" di Periksa: yang menerima orang, ditambah semua yang sudah terjawab (agama, penyebab wafat, hamil, dan lainnya). */
+export const bisaDiubah = (p: Pertanyaan): boolean => p.kurang === null || p.bentuk === 'orang' || p.bentuk === 'tetap';
+
+/**
+ * Jawaban migrasi dari isian lama yang tidak punya padanan di susunan kartu ini: "ya" pada pertanyaan yang orangnya
+ * tercatat di kartu lain dibaca "tidak ada lagi", dan jawaban hamil untuk yang tak pernah ditanya dibuang.
+ */
+export function sesuaikanLama(kasus: Kasus): Kasus {
+  if (kasus.jawaban?.[TANDA_DARI_LUAR] !== 'ya') return kasus;
+  const ditanyaHamil = (milik: IdOrang, idIbu: IdOrang) => !!kasus.graf.orang[milik]
+    && calonIbuJanin(saatWafat(tanpaJanin(kasus), milik), milik).some(calon => calon.idIbu === idIbu);
+  const jawaban = Object.fromEntries(Object.entries(kasus.jawaban).filter(([kunci]) => {
+    const [jenis, milik, idIbu] = kunci.split(':');
+    return jenis !== 'hamil' || ditanyaHamil(milik!, idIbu!);
+  }));
+  for (;;) {
+    const kosong = susunSemua({ ...kasus, jawaban }).flatMap(kartu => kartu.daftar)
+      .filter(p => p.bentuk === 'orang' && !p.orang.length && jawaban[p.id] === 'ya');
+    if (!kosong.length) return { ...kasus, jawaban };
+    kosong.forEach(p => { jawaban[p.id] = 'tidak'; });
+  }
 }
 
 function susunSemua(kasus: Kasus): Kartu[] {

@@ -500,6 +500,15 @@ test('keluarga tanpa kerabat hidup yang sudah dijawab sampai ke Hasil, juga sesu
   expect(hitung(muatUlang(sendirian)).jenis).not.toBe('galat');
 });
 
+test('kasus lama yang diubah menyimpan jawaban seperti yang tampil di layar (F3)', () => {
+  // "Ya" hasil migrasi pada pertanyaan yang orangnya tercatat di kartu lain tidak boleh berubah jadi tagihan.
+  const lama = lengkapLama();
+  buka({ ...lama, jawaban: { ...lama.jawaban, 'pasangan:PEWARIS': 'ya' } }, 'orangTua:PEWARIS');
+  tekan(pilihan(orang('Ayah'), 'Sudah wafat'));
+  expect(kini.jawaban?.[TANDA_DARI_LUAR]).toBeUndefined();
+  expect(kini.jawaban?.['pasangan:PEWARIS']).toBe('tidak');
+});
+
 test('menekan pilihan yang sudah terpilih tidak menandai kasus lama', () => {
   buka(lengkapLama());
   tekan(tombol(/^Ubah jawaban: .*masih hidup/));

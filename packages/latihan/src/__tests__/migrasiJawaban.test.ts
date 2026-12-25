@@ -56,6 +56,11 @@ describe('urutan wafat', () => {
     expect(kasus).not.toHaveProperty('belumPasti');
     expect(kasus.jawaban?.['urutan:ALI:BADU']).toBeUndefined();
   });
+  test('dua pasangan "bersamaan" yang berbagi orang menjadi satu kelompok [R13-10]', () => {
+    const pasangan = (a: string, b: string) => ({ jenis: 'urutan', a, b, bersamaan: true });
+    const kasus = baca(mentah({ urutanWafat: ['ALI', 'BADU', 'CICI'], belumPasti: [pasangan('ALI', 'BADU'), pasangan('BADU', 'CICI')] }));
+    expect(kasus.urutanWafat).toEqual([{ anggota: ['ALI', 'BADU', 'CICI'], keadaan: 'tidakDiketahui' }]);
+  });
   test.each([
     ['dipastikan pengguna', { urutanDijawab: ['BADU'] }],
     ['tahunnya berbeda', { waktu: { ALI: { wafat: { tahun: 2020, kiraKira: false } }, BADU: { wafat: { tahun: 2021, kiraKira: false } } } }],

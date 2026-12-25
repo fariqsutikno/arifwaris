@@ -2,12 +2,12 @@
 // lewat `ubah`. Yang ditanya dan yang kurang hanya dari daftarKartu; tiap perubahan jawaban lewat rapikanOrang, dan
 // kalau ada yang ikut hilang selain yang sengaja dihapus, ditanyakan dulu.
 
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import type { IdOrang } from '@waris/engine';
 import { keJson, rapikanKeadaan, TANDA_DARI_LUAR, type Kasus } from '../../kasus';
 import { daftarAlmarhum } from '../../keadaanDasar';
-import { daftarKartu, ringkasKelengkapan, type Pertanyaan } from '../../isian/pertanyaan';
+import { daftarKartu, ringkasKelengkapan, type Pertanyaan, sesuaikanLama } from '../../isian/pertanyaan';
 import { rapikanOrang } from '../../isian/perubahan';
 import { sebutan } from '../../isian/sebutan';
 import { t } from '../../terjemah';
@@ -33,7 +33,7 @@ interface Props {
 /** Perubahan yang menghapus lebih dari yang sengaja dihapus, menunggu persetujuan. */
 interface Ditunda { kasus: Kasus; ikutHilang: string[]; dihapus: IdOrang | undefined }
 
-export function LangkahKeluarga({ kasus, ubah, tertahan, fokusOrang, fokusTanya, tempatKemajuan, saatKartu }: Props) {
+export function LangkahKeluarga({ kasus: tersimpan, ubah, tertahan, fokusOrang, fokusTanya, tempatKemajuan, saatKartu }: Props) {
   /** Pertanyaan yang sengaja dibuka lewat "Ubah"; selain itu yang terbuka = yang pertama belum lengkap. */
   const [dibuka, setDibuka] = useState<string | null>(fokusTanya ?? null);
   const [tandai, setTandai] = useState(false);
@@ -44,6 +44,8 @@ export function LangkahKeluarga({ kasus, ubah, tertahan, fokusOrang, fokusTanya,
   const [baru, setBaru] = useState<Record<string, string>>({});
   const [ditunda, setDitunda] = useState<Ditunda | null>(null);
   const [dipakai, setDipakai] = useState(0);
+  // Kasus lama disesuaikan dulu, lalu diisi seperti kasus biasa; penandanya baru benar-benar lepas bila ada jawaban yang diubah.
+  const kasus = useMemo(() => tanpaTandaDariLuar(sesuaikanLama(tersimpan)), [tersimpan]);
 
   const kartu = daftarKartu(kasus);
   const semua = kartu.flatMap(satu => satu.daftar);
@@ -87,7 +89,7 @@ export function LangkahKeluarga({ kasus, ubah, tertahan, fokusOrang, fokusTanya,
   const pakai = (sesudah: Kasus) => {
     // Tanda merah tetap sampai barisnya dibenahi; kalau hilang serentak, baris di bawahnya bergeser.
     // Ketukan yang tidak mengubah apa pun tidak boleh menahan kasus lama dengan aturan baru.
-    if (isiKasus(sesudah) !== isiKasus(kasus)) ubah(() => tanpaTandaDariLuar(sesudah));
+    if (isiKasus(sesudah) !== isiKasus(kasus)) ubah(() => sesudah);
     setDitahan(false); setDisorot(null);
     setDipakai(kali => kali + 1);
     if (!aktif) return;
@@ -100,7 +102,8 @@ export function LangkahKeluarga({ kasus, ubah, tertahan, fokusOrang, fokusTanya,
     const ikutHilang = daftarIkutHilang(kasus, rapi, lenyap, aktif, dihapus);
     if (ikutHilang.length) setDitunda({ kasus: rapi, ikutHilang, dihapus }); else pakai(rapi);
   };
-  const simpanNama = (bernama: Kasus) => ubah(() => bernama);
+  // Memberi nama bukan menjawab: jawaban tersimpan, termasuk penanda kasus lama, tidak disentuh.
+  const simpanNama = (bernama: Kasus) => ubah(() => ({ ...bernama, ...(tersimpan.jawaban ? { jawaban: tersimpan.jawaban } : {}) }));
 
   const banyakBaru = belum.filter(p => baru[p.id]).length;
   const pesan = belum.length
@@ -132,9 +135,9 @@ export function LangkahKeluarga({ kasus, ubah, tertahan, fokusOrang, fokusTanya,
   );
 }
 
-/** Jawabannya sudah diubah di sini, jadi sejak sekarang kasusnya wajib lengkap. */
 function tanpaTandaDariLuar(kasus: Kasus): Kasus {
-  const { [TANDA_DARI_LUAR]: _lama, ...jawaban } = kasus.jawaban ?? {};
+  if (kasus.jawaban?.[TANDA_DARI_LUAR] === undefined) return kasus;
+  const { [TANDA_DARI_LUAR]: _lama, ...jawaban } = kasus.jawaban;
   return { ...kasus, jawaban };
 }
 

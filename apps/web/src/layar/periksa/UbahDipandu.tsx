@@ -7,7 +7,7 @@ import type { IdOrang } from '@waris/engine';
 import type { Kasus } from '../../kasus';
 import type { Aksi } from '../../keadaan';
 import { daftarAlmarhum, namaSingkat } from '../../keadaanOrang';
-import { daftarKartu, tempatOrang } from '../../isian/pertanyaan';
+import { bisaDiubah, daftarKartu, tempatOrang } from '../../isian/pertanyaan';
 import { sebutan } from '../../isian/sebutan';
 import { t } from '../../terjemah';
 import { Ikon } from '../../ui/Ikon';
@@ -61,7 +61,7 @@ export function UbahDipandu({ kasus, ubah, kirim, saatBukaBabak, saatBukaPeristi
         {daftarAlmarhum(kasus).map(id => opsi(nama(id), kasus.waktu?.[id]?.wafat?.tahun?.toString() ?? t('hitung.periksa.tahun_belum_diisi'), () => { saatBukaBabak(id); tutup(); }))}
       </div>}
       {apa === 'orang' && <div className="pilihan-urutan">
-        {daftarKartu(kasus).flatMap(kartu => kartu.daftar.filter(p => p.bentuk === 'orang' || p.bentuk === 'tetap').map(p =>
+        {daftarKartu(kasus).flatMap(kartu => kartu.daftar.filter(bisaDiubah).map(p =>
           opsi(p.pendek, t('hitung.isian.kartu.judul', { nama: sebutan(kasus, kartu.milik) }),
             () => kirim({ jenis: 'KE_LANGKAH', langkah: 3, fokusTanya: p.id, dariPeriksa: true }), p.id)))}
       </div>}
