@@ -261,3 +261,64 @@ test('kelompok wafat bersamaan: warnanya sama dari harta yang mana pun', () => {
   tekan(screen.getByRole('radio', { name: 'Harta Cecep' }));
   expect([warna('Bakar'), warna('Cecep')]).toEqual(['wafat', 'almarhum']);
 });
+
+test('harta belum terhitung: almarhum yang wafat sesudahnya tetap berwarna wafat', () => {
+  const dasar = ayahWafatBelakangan();
+  const janin = isi(dasar, 'PEWARIS', 'ANAK_LK', 'hidup', { ubah: { statusHidup: 'dalamKandungan' } });
+  gambar(janin.kasus);
+  expect([warna('Ahmad'), warna('Hasan')]).toEqual(['almarhum', 'wafat']);
+});
+
+test('wafat sesudah dibagi: sebelum kartunya lengkap tidak diwakili "Masih hidup"', () => {
+  const ayah = isi(ahmad(), 'PEWARIS', 'AYAH', 'hidup', { nama: 'Hasan' });
+  // Ada janin: harta belum bisa dihitung.
+  const janin = isi(ayah.kasus, 'PEWARIS', 'ANAK_LK', 'hidup', { ubah: { statusHidup: 'dalamKandungan' } });
+  gambar({ ...janin.kasus, wafatSesudahDibagi: [ayah.id] });
+  expect(warna('Hasan')).toBe('wafat');
+  expect(legenda()).toContain('Sudah wafat');
+  expect(legenda()).not.toContain('Masih hidup');
+});
+
+test('janin yang dikandung sesudah pemilik harta wafat: tidak mendapat, sama dengan tooltip', () => {
+  const janin = isi(ahmad(), 'PEWARIS', 'ANAK_LK', 'hidup', { ubah: { statusHidup: 'dalamKandungan' } });
+  gambar({ ...janin.kasus, dikandungSetelahWafat: { [janin.id]: 'PEWARIS' } });
+  expect(warna('Janin')).toBe('tidak-mendapat');
+  expect(legenda()).toContain('Tidak mendapat bagian');
+  fireEvent.pointerOver(kotak('Janin'));
+  expect(screen.getByRole('tooltip').textContent).toContain('Tidak mendapat bagian');
+});
+
+/** jsdom tanpa tata letak: panggung seukuran jendela, pohon 1000 x 600. */
+function ukurPalsu() {
+  vi.spyOn(HTMLElement.prototype, 'getBoundingClientRect').mockImplementation(() => ({ width: innerWidth, height: innerHeight, top: 0, left: 0, right: innerWidth, bottom: innerHeight, x: 0, y: 0 }) as DOMRect);
+  vi.spyOn(HTMLElement.prototype, 'offsetWidth', 'get').mockReturnValue(1000);
+  vi.spyOn(HTMLElement.prototype, 'offsetHeight', 'get').mockReturnValue(600);
+}
+const geseran = () => penuh().querySelector<HTMLElement>('[style*="transform"]')!.style.transform;
+
+test('layar penuh diputar: pas ulang selama belum di-zoom atau digeser sendiri', () => {
+  ukurPalsu();
+  aturLayar(375, 812);
+  gambar(ayahWafatBelakangan());
+  bukaPenuh();
+  const awal = geseran();
+  aturLayar(812, 375);
+  expect(geseran()).not.toBe(awal);
+  vi.restoreAllMocks();
+});
+
+test('layar penuh diputar sesudah digeser sendiri: zoom dan geseran dipertahankan; "Pas ke layar" mengaktifkan lagi', () => {
+  ukurPalsu();
+  aturLayar(375, 812);
+  gambar(ayahWafatBelakangan());
+  bukaPenuh();
+  fireEvent.keyDown(document.body, { key: 'ArrowLeft' });
+  const digeser = geseran();
+  aturLayar(812, 375);
+  expect(geseran()).toBe(digeser);
+  tekan(within(penuh()).getByRole('button', { name: 'Pas ke layar' }));
+  const pas = geseran();
+  aturLayar(375, 812);
+  expect(geseran()).not.toBe(pas);
+  vi.restoreAllMocks();
+});

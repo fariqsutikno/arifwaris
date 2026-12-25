@@ -6,7 +6,7 @@ import { orangDalamKejadian, type IdOrang } from '@waris/engine';
 import { buatSebutSimpul } from '../../checklist';
 import type { Kasus } from '../../kasus';
 import { daftarAlmarhum, keadaanOrang } from '../../keadaanDasar';
-import { hasilTiapHarta, kartuLengkap, penerimaHarta } from '../../isian/pembagian';
+import { belumAdaSaatWafat, hasilTiapHarta, kartuLengkap, penerimaHarta } from '../../isian/pembagian';
 import { sudahWafatSaat } from '../../isian/kerabat';
 import { jelaskanOrang } from '../../isian/penjelasan';
 import { daftarKartu } from '../../isian/pertanyaan';
@@ -16,12 +16,13 @@ import { Ikon } from '../../ui/Ikon';
 import { Sebutan } from './BarisJawaban';
 import { PohonKeluarga, type IsiKotak } from './PohonKeluarga';
 
-type Warna = 'almarhum' | 'dapat' | 'tidak-dapat' | 'belum-pasti' | 'wafat' | 'belum';
+type Warna = 'almarhum' | 'dapat' | 'tidak-dapat' | 'tidak-mendapat' | 'belum-pasti' | 'wafat' | 'belum';
 /** `pasti` = kartu harta yang dipilih sudah lengkap; sebelum itu yang belum mendapat masih bisa mendapat. */
 const LEGENDA: Record<Warna, (pasti: boolean) => string> = {
   almarhum: () => t('hitung.isian.pohon.pemilik_harta'),
   dapat: pasti => (pasti ? t('hitung.isian.hasil.mendapat') : t('hitung.isian.hasil.sementara_mendapat')),
   'tidak-dapat': pasti => (pasti ? t('hitung.tidak_mendapat_bagian') : t('hitung.isian.keadaan.masih_hidup')),
+  'tidak-mendapat': () => t('hitung.tidak_mendapat_bagian'),
   'belum-pasti': () => t('hitung.isian.pohon.belum_pasti'), wafat: () => t('hitung.isian.keadaan.sudah_wafat'), belum: () => t('hitung.isian.pohon.belum_lengkap'),
 };
 
@@ -68,13 +69,19 @@ function bacaOrang(kasus: Kasus, mayit: IdOrang): { isi: (id: IdOrang) => IsiKot
   // Sebutan biasa menambahkan "(sudah wafat)" pada penghubung, padahal keadaannya belum ditanyakan.
   const sebutPenghubung = buatSebutSimpul({ ...graf, orang: Object.fromEntries(Object.entries(graf.orang).map(([id, { nama: _nama, ...orang }]) => [id, orang])) });
   const wafatSaatIni = sudahWafatSaat(kasus, mayit);
-  const sudahWafat = (id: IdOrang) => (urutan.includes(id) ? wafatSaatIni.has(id)
+  const sudahWafat = (id: IdOrang) => (urutan.includes(id) ? !penerima || wafatSaatIni.has(id)
     : ['wafatSebelum', 'bersamaan'].includes(keadaanOrang(kasus, id)));
+  const pasti = !!penerima && kartuLengkap(kasus, mayit);
+  const belumAda = new Set(belumAdaSaatWafat(kasus, mayit));
   const warna = (id: IdOrang): Warna => {
     if (id === mayit) return 'almarhum';
     if (graf.orang[id]!.penghubung || kasus.belumDiisi?.includes(id)) return 'belum';
     if (sudahWafat(id)) return 'wafat';
     if (penerima?.has(id)) return 'dapat';
+    // Saat belum pasti, kotak putih berarti "masih hidup"; yang berikut butuh keterangan lain.
+    if (!pasti && belumAda.has(id)) return 'tidak-mendapat';
+    if (belumAda.has(id)) return 'tidak-dapat';
+    if (!pasti && keadaanOrang(kasus, id) === 'wafatSesudahDibagi') return 'wafat';
     return belumPasti(id) ? 'belum-pasti' : 'tidak-dapat';
   };
   const belumPasti = (id: IdOrang) => graf.orang[id]!.statusHidup === 'dalamKandungan' || ['hilang', 'belumTahu'].includes(keadaanOrang(kasus, id));
@@ -101,7 +108,7 @@ function bacaOrang(kasus: Kasus, mayit: IdOrang): { isi: (id: IdOrang) => IsiKot
     tersimpan.set(id, ada);
     return ada;
   };
-  return { isi, warna, pasti: !!penerima && kartuLengkap(kasus, mayit) };
+  return { isi, warna, pasti };
 }
 
 /** Siapa dia dan keadaannya, lalu hasilnya per harta. */

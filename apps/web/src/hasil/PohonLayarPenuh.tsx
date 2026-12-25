@@ -41,6 +41,8 @@ interface Props {
   /** Baris di antara judul dan pohon, mis. pilihan harta siapa yang ditampilkan. */
   kepala?: ReactNode;
   legenda?: ReactNode;
+  /** Berubah saat ukuran jendela berubah (mis. layar diputar): pohon dipaskan lagi selama pengguna belum mengatur sendiri. */
+  ukuranLayar?: string;
   /** Tanpa saatSembunyi dan saatEkspor (mis. pohon di wizard, belum ada nominal) tombol itu tidak tampil. */
   sembunyiNominal?: boolean;
   saatSembunyi?: () => void;
@@ -50,7 +52,7 @@ interface Props {
   bisaKetukOrang?: boolean;
 }
 
-export function PohonLayarPenuh({ pohon, zoomAwal = 1, legenda, sembunyiNominal, saatSembunyi, saatEkspor, saatTutup, bisaKetukOrang = true, zoomPasMaks = 1, fokus = '.w-almarhum', penjelasanOrang, kepala }: Props) {
+export function PohonLayarPenuh({ pohon, zoomAwal = 1, legenda, sembunyiNominal, saatSembunyi, saatEkspor, saatTutup, bisaKetukOrang = true, zoomPasMaks = 1, fokus = '.w-almarhum', penjelasanOrang, kepala, ukuranLayar }: Props) {
   const [ditunjuk, setDitunjuk] = useState<HTMLElement | null>(null);
   useKunciGulir();
   const panggung = useRef<HTMLDivElement>(null);
@@ -61,6 +63,7 @@ export function PohonLayarPenuh({ pohon, zoomAwal = 1, legenda, sembunyiNominal,
   const titik = useRef(new Map<number, { x: number; y: number }>());
   const jarakCubit = useRef<number | null>(null);
   const seret = useRef<{ x: number; y: number; px: number; py: number; geser: boolean } | null>(null);
+  const diaturSendiri = useRef(false);
 
   const pas = () => {
     const kotak = panggung.current?.getBoundingClientRect();
@@ -75,7 +78,8 @@ export function PohonLayarPenuh({ pohon, zoomAwal = 1, legenda, sembunyiNominal,
     setPos({ z: utuh.z, x: geser(kotak.width, pohonEl.offsetWidth, utuh.x, pusat && pusat.offsetLeft + pusat.offsetWidth / 2),
       y: geser(tinggi, pohonEl.offsetHeight, utuh.y, pusat && pusat.offsetTop + pusat.offsetHeight / 2) });
   };
-  const zoomDi = (faktor: number, cx?: number, cy?: number) => setPos(lama => {
+  const aturSendiri = (ubah: (lama: Posisi) => Posisi) => { diaturSendiri.current = true; setPos(ubah); };
+  const zoomDi = (faktor: number, cx?: number, cy?: number) => aturSendiri(lama => {
     const kotak = panggung.current?.getBoundingClientRect();
     const px = cx ?? (kotak?.width ?? 0) / 2;
     const py = cy ?? (kotak?.height ?? 0) / 2;
@@ -84,10 +88,12 @@ export function PohonLayarPenuh({ pohon, zoomAwal = 1, legenda, sembunyiNominal,
   });
 
   useLayoutEffect(() => {
+    if (diaturSendiri.current) return;
     pas();
     if (zoomAwal !== 1) zoomDi(zoomAwal);
-    // eslint-disable-next-line react-hooks/exhaustive-deps -- hanya saat dibuka
-  }, []);
+    diaturSendiri.current = false;
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- hanya saat dibuka dan saat ukuran layar berubah
+  }, [ukuranLayar]);
 
   // Fokus ke panggung (HSL-086: panah langsung menggeser), kembalikan fokus saat ditutup.
   useEffect(() => {
@@ -106,7 +112,7 @@ export function PohonLayarPenuh({ pohon, zoomAwal = 1, legenda, sembunyiNominal,
       else if (e.key.startsWith('Arrow') && !(e.target as HTMLElement).closest('input, select, a')) {
         const dx = e.key === 'ArrowLeft' ? LANGKAH_GESER : e.key === 'ArrowRight' ? -LANGKAH_GESER : 0;
         const dy = e.key === 'ArrowUp' ? LANGKAH_GESER : e.key === 'ArrowDown' ? -LANGKAH_GESER : 0;
-        setPos(lama => ({ ...lama, x: lama.x + dx, y: lama.y + dy }));
+        aturSendiri(lama => ({ ...lama, x: lama.x + dx, y: lama.y + dy }));
       }
     };
     document.addEventListener('keydown', saatKunci);
@@ -132,7 +138,7 @@ export function PohonLayarPenuh({ pohon, zoomAwal = 1, legenda, sembunyiNominal,
     const { scrollLeft, scrollTop } = el;
     if (!scrollLeft && !scrollTop) return;
     el.scrollTo(0, 0);
-    setPos(lama => ({ ...lama, x: lama.x - scrollLeft, y: lama.y - scrollTop }));
+    aturSendiri(lama => ({ ...lama, x: lama.x - scrollLeft, y: lama.y - scrollTop }));
   };
 
   // Dua jari = cubit (zoom di titik tengah); satu jari = seret. Jari kedua membatalkan seret agar cubit tak menggeser pohon (HSL-087).
@@ -157,7 +163,7 @@ export function PohonLayarPenuh({ pohon, zoomAwal = 1, legenda, sembunyiNominal,
     const dx = e.clientX - s.x;
     const dy = e.clientY - s.y;
     if (!s.geser && Math.hypot(dx, dy) > AMBANG_SERET) { s.geser = true; setDiseret(true); panggung.current?.setPointerCapture(e.pointerId); }
-    if (s.geser) setPos(lama => ({ ...lama, x: s.px + dx, y: s.py + dy }));
+    if (s.geser) aturSendiri(lama => ({ ...lama, x: s.px + dx, y: s.py + dy }));
   };
   const selesaiSeret = (e: React.PointerEvent) => { titik.current.delete(e.pointerId); jarakCubit.current = null; seret.current = null; setDiseret(false); };
 
@@ -168,7 +174,7 @@ export function PohonLayarPenuh({ pohon, zoomAwal = 1, legenda, sembunyiNominal,
         <div className="pohon-penuh-alat">
           <TombolIkon className="alat-bulat" label={t('hitung.perkecil')} aria-disabled={pos.z <= ZOOM_MIN} onClick={() => zoomDi(1 / LANGKAH_ZOOM)}><Ikon nama="zoomKeluar" /></TombolIkon>
           <TombolIkon className="alat-bulat" label={t('hitung.perbesar')} aria-disabled={pos.z >= ZOOM_MAKS} onClick={() => zoomDi(LANGKAH_ZOOM)}><Ikon nama="zoomMasuk" /></TombolIkon>
-          <TombolIkon className="alat-bulat" label={t('hitung.pas_ke_layar')} onClick={pas}><Ikon nama="fokus" /></TombolIkon>
+          <TombolIkon className="alat-bulat" label={t('hitung.pas_ke_layar')} onClick={() => { diaturSendiri.current = false; pas(); }}><Ikon nama="fokus" /></TombolIkon>
           {saatSembunyi && <button type="button" className="alat-teks" onClick={saatSembunyi}>{sembunyiNominal ? t('hitung.tampilkan_nominal') : t('hitung.sembunyikan_nominal')}</button>}
         </div>
         <div className="pohon-penuh-alat">

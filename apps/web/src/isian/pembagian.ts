@@ -82,6 +82,10 @@ function penghalangGharqa(kasus: Kasus, mayit: IdOrang): Penghalang | null {
 const belumDikandung = (kasus: Kasus, mayit: IdOrang): IdOrang[] =>
   Object.entries(kasus.dikandungSetelahWafat ?? {}).filter(([, acuan]) => sudahWafatSaat(kasus, acuan).has(mayit)).map(([id]) => id);
 
+/** [R13-1] Yang sudah pasti tidak mendapat harta `mayit` meski belum terhitung, sama dengan urutan periksa hasilSatuHarta. */
+export const belumAdaSaatWafat = (kasus: Kasus, mayit: IdOrang): IdOrang[] =>
+  lahirBertentangan(kasus) || penghalangGharqa(kasus, mayit) ? [] : belumDikandung(kasus, mayit);
+
 /** [R13-1] Tercatat dikandung sesudah seorang almarhum wafat, padahal wafatnya sendiri tidak sesudah itu. */
 const lahirBertentangan = (kasus: Kasus): [anak: IdOrang, almarhum: IdOrang] | undefined =>
   Object.entries(kasus.dikandungSetelahWafat ?? {}).find(([anak, almarhum]) => sudahWafatSaat(kasus, almarhum).has(anak));
