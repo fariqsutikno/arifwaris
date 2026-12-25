@@ -19,6 +19,8 @@ const PUTARAN = 250;
 /** Berhenti lebih awal begitu tidak ada kotak yang bergeser lebih dari ini (px). */
 const GESER_DIABAIKAN = 0.05;
 const TOLERANSI_LURUS = 4;
+/** Seberapa kuat orang yang tidak tersambung ke orang tua atau anak menahan tetangganya; kecil, supaya ia yang mengalah. */
+const BOBOT_TAK_TERIKAT = 0.05;
 
 interface Keluarga { orangTua: IdOrang[]; anak: IdOrang[] }
 const rata = (angka: number[]) => angka.reduce((a, b) => a + b, 0) / angka.length;
@@ -123,33 +125,49 @@ function susun(graf: GrafKeluarga, ukuran: Ukuran, tumpuk: boolean, lebarMaks: n
   const tampil = keluarga.map(k => ({ ...k, anak: k.anak.filter(id => nomorBaris.has(id)) })).filter(k => k.anak.length && k.orangTua.every(id => nomorBaris.has(id)));
   const semuaTerikat = new Set(tampil.flatMap(k => [...k.anak, ...k.orangTua]));
   const terikat = (id: IdOrang) => semuaTerikat.has(id);
-  /** Dihitung sekali: gantungan tiap keluarga dan baris tempat anak serta orang tuanya. */
+  /** Dihitung sekali: gantungan tiap keluarga, dikelompokkan menurut baris yang disentuhnya. */
   const ikatan = tampil.map(({ orangTua, anak }) => ({ anak, induk: gantungan(orangTua), barisAnak: nomorBaris.get(anak[0]!)!, barisInduk: nomorBaris.get(orangTua[0]!)! }));
+  const ikatanBaris = baris.map((_, r) => ikatan.filter(k => k.barisAnak === r || k.barisInduk === r));
+  const berorangTua = new Set(tampil.flatMap(k => k.anak));
+  // Pasangan yang masing-masing punya orang tua di pohon boleh berjauhan: di atasnya berdiri dua keluarga besar.
+  const pasanganRapat = baris.map(deret => deret.slice(1).map((id, i) => [deret[i]!, id] as const).filter(([a, b]) => menikah(a, b) && !(berorangTua.has(a) && berorangTua.has(b))));
+  const renggangPasangan = 2 * (L + JARAK_NIKAH);
+  const jarakBaris = baris.map(deret => deret.slice(1).map((id, i) => L + (menikah(id, deret[i]!) ? JARAK_NIKAH : JARAK)));
   let geserTerjauh = 0;
   const pusat = (ids: IdOrang[]) => rata(ids.map(id => x.get(id)!));
-  const tarik = (deret: IdOrang[], tarikan: Map<IdOrang, number[]>) => {
-    const ingin = deret.map(id => x.get(id)! + (tarikan.has(id) ? rata(tarikan.get(id)!) : 0));
-    const jarak = deret.slice(1).map((id, i) => L + (menikah(id, deret[i]!) ? JARAK_NIKAH : JARAK));
-    rapatkan(ingin, deret.map(id => (terikat(id) ? 1 : 0.05)), jarak).forEach((posisi, i) => { geserTerjauh = Math.max(geserTerjauh, Math.abs(posisi - x.get(deret[i]!)!)); x.set(deret[i]!, posisi); });
-  };
-  const kumpulkan = (deret: IdOrang[], r: number, keAnak: boolean) => {
-    const tarikan = new Map<IdOrang, number[]>();
-    for (const { induk, anak, barisAnak, barisInduk } of ikatan) {
-      if ((keAnak ? barisAnak : barisInduk) !== r) continue;
+  /**
+   * Orang tua dan anak menarik baris ini bersamaan, sama kuat ke dua arah. Kalau bergantian, tuntutan yang tak bisa dipenuhi bersama
+   * (mis. anak seibu di samping anak sekandung) tidak pernah saling meniadakan: tiap putaran mendorong sebagian pohon menjauh tanpa henti.
+   */
+  const seimbangkan = (deret: IdOrang[], r: number) => {
+    const tarikan = new Map<IdOrang, { gaya: number; bobot: number }>();
+    const tarik = (id: IdOrang, selisih: number, bobot: number) => {
+      const ada = tarikan.get(id) ?? { gaya: 0, bobot: 0 };
+      tarikan.set(id, { gaya: ada.gaya + selisih * bobot, bobot: ada.bobot + bobot });
+    };
+    for (const { induk, anak, barisAnak } of ikatanBaris[r]!) {
       const selisih = pusat(induk) - pusat(anak);
-      for (const id of keAnak ? anak : induk) tarikan.set(id, [...(tarikan.get(id) ?? []), keAnak ? selisih : -selisih]);
+      if (barisAnak === r) for (const id of anak) tarik(id, selisih, 1 / anak.length);
+      else for (const id of induk) tarik(id, -selisih, 1 / induk.length);
+    }
+    for (const [kiri, kanan] of pasanganRapat[r]!) {
+      const lebih = x.get(kanan)! - x.get(kiri)! - renggangPasangan;
+      // Keduanya bergerak, jadi masing-masing menempuh separuhnya.
+      if (lebih > 0) { tarik(kiri, lebih / 2, 2); tarik(kanan, -lebih / 2, 2); }
     }
     // Yang tidak punya orang tua atau anak di pohon menempel ke pasangannya, bukan tertinggal di pinggir.
     deret.forEach((id, i) => {
       const pasangannya = [deret[i - 1], deret[i + 1]].find(lain => lain && menikah(id, lain));
-      if (!terikat(id) && pasangannya) tarikan.set(id, [x.get(pasangannya)! + (deret[i + 1] === pasangannya ? -1 : 1) * (L + JARAK_NIKAH) - x.get(id)!]);
+      if (!terikat(id) && pasangannya) tarikan.set(id, { gaya: BOBOT_TAK_TERIKAT * (x.get(pasangannya)! + (deret[i + 1] === pasangannya ? -1 : 1) * (L + JARAK_NIKAH) - x.get(id)!), bobot: BOBOT_TAK_TERIKAT });
     });
-    tarik(deret, tarikan);
+    const ingin = deret.map(id => { const satu = tarikan.get(id); return x.get(id)! + (satu ? satu.gaya / satu.bobot : 0); });
+    rapatkan(ingin, deret.map(id => tarikan.get(id)?.bobot ?? BOBOT_TAK_TERIKAT), jarakBaris[r]!)
+      .forEach((posisi, i) => { geserTerjauh = Math.max(geserTerjauh, Math.abs(posisi - x.get(deret[i]!)!)); x.set(deret[i]!, posisi); });
   };
   for (let putaran = 0; putaran < PUTARAN; putaran++) {
     geserTerjauh = 0;
-    for (let r = 1; r < baris.length; r++) kumpulkan(baris[r]!, r, true);
-    for (let r = baris.length - 2; r >= 0; r--) kumpulkan(baris[r]!, r, false);
+    for (let r = 1; r < baris.length; r++) seimbangkan(baris[r]!, r);
+    for (let r = baris.length - 2; r >= 0; r--) seimbangkan(baris[r]!, r);
     if (geserTerjauh < GESER_DIABAIKAN) break;
   }
 
