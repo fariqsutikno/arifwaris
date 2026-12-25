@@ -9,7 +9,7 @@ import { orangTetap } from './kerabat';
 import { daftarAlmarhum } from '../keadaanDasar';
 import { gabung, kapital, KEADAAN_RINGKAS, sebutan, tampilkan, type Tampilan } from './sebutan';
 import { perluDitanya } from './siapaDitanya';
-import { alasanWaktu, keadaanDi, kelompokBersama, waktuBersama } from './waktuWafat';
+import { alasanTahun, alasanWaktu, keadaanDi, kelompokBersama, waktuBersama } from './waktuWafat';
 
 export type Bentuk = 'orang' | 'tetap' | 'yaTidak' | 'pilih' | 'centang' | 'anakSiapa';
 export interface Pertanyaan {
@@ -209,7 +209,9 @@ export function nilaiPilihan(kasus: Kasus, p: Pick<Pertanyaan, 'id'>): string | 
   const bersama = kelompokBersama(kasus, a, b);
   if (bersama) return waktuBersama(bersama.keadaan);
   const urutan = daftarAlmarhum(kasus);
-  return jawaban === (urutan.indexOf(a) < urutan.indexOf(b) ? a : b) ? jawaban : undefined;
+  const [dulu, kemudian] = urutan.indexOf(a) < urutan.indexOf(b) ? [a, b] : [b, a];
+  // Tahunnya sudah menentukan urutannya: terjawab, walau dulu dipilih lain.
+  return jawaban === dulu || alasanTahun(kasus, kemudian, dulu) ? dulu : undefined;
 }
 
 /** Orang yang tercentang pada `agama:` dan `sebab:`; faktanya sendiri yang disimpan, bukan daftarnya. */

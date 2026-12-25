@@ -6,7 +6,7 @@ import { jalankan } from '@waris/latihan';
 import { kasusBaru, type Kasus } from '../../kasus';
 import { keadaanAwal, pengurangKeadaan } from '../../keadaan';
 import { orangTetap } from '../kerabat';
-import type { Pertanyaan } from '../pertanyaan';
+import { nilaiPilihan, type Pertanyaan } from '../pertanyaan';
 import { aturHartaBersamaan, aturKeadaan, aturTetap, aturWaktu, jawabAnakSiapa, jawabPilihan, rapikanOrang, tambahOrang } from '../perubahan';
 import type { Waktu } from '../waktuWafat';
 import { bagian, cari, lengkapi, semua } from './keluargaUji';
@@ -132,5 +132,46 @@ describe('I1: ayah atau ibu yang sudah tercatat sebagai suami atau istri dipilih
     expect(idTanya(k)).not.toContain(`orangTua:${anak}`);
     expect(tanya(pilih(k, `ibu:${anak}`, 'lain'), `orangTua:${anak}`).kunci).toEqual(['IBU']);
     expect(idTanya(pilih(k, `ibu:${anak}`, istri))).not.toContain(`orangTua:${anak}`);
+  });
+});
+
+describe('I2: urutan wafat yang bertentangan dengan tahunnya', () => {
+  const bertahun = (kasus: Kasus, tahun: Record<IdOrang, number>): Kasus => terapkan({ ...kasus,
+    waktu: Object.fromEntries(Object.entries(tahun).map(([id, satu]) => [id, { wafat: { tahun: satu, kiraKira: false } }])) }, k => k);
+  function duaAnak() {
+    let k = berharta(720n);
+    let a: IdOrang; let b: IdOrang;
+    [k, a] = tambah(k, `anak:${PW}`, 'ANAK_LK', 'sesudah');
+    [k, b] = tambah(k, `anak:${PW}`, 'ANAK_LK', 'sesudah');
+    return { k, a, b, id: `urutan:${[a, b].sort().join(':')}` };
+  }
+
+  test('dikunci beserta tahunnya; jawabannya mengikuti tahun dan tidak hilang', () => {
+    const { k, a, b, id } = duaAnak();
+    const kasus = bertahun(pilih(k, id, b), { [a]: 2010, [b]: 2012 });
+    const p = tanya(kasus, id);
+    expect(Object.keys(p.terkunci!).sort()).toEqual([b, 'serentak', 'tidakDiketahui'].sort());
+    expect(p.terkunci![b]).toContain('2010');
+    expect(p.terkunci![b]).toContain('2012');
+    expect([p.kurang, nilaiPilihan(kasus, p)]).toEqual([null, a]);
+    for (const nilai of [b, 'serentak', 'tidakDiketahui']) expect(pilih(kasus, id, nilai)).toEqual(kasus);
+  });
+
+  test('tahun yang sama, atau hanya satu yang bertahun, tidak mengunci apa pun', () => {
+    const { k, a, b, id } = duaAnak();
+    for (const tahun of [{ [a]: 2010, [b]: 2010 }, { [a]: 2010 }]) {
+      const kasus = bertahun(k, tahun);
+      expect(tanya(kasus, id).terkunci).toEqual({});
+      expect(pilih(kasus, id, b).urutanWafat).toEqual([b, a]);
+    }
+  });
+
+  test('tahun anggota kelompoknya ikut menentukan', () => {
+    const { k, a, b, id } = duaAnak();
+    const [tiga, c] = tambah(pilih(k, id, 'tidakDiketahui'), `anak:${PW}`, 'ANAK_LK', 'sesudah');
+    const kasus = bertahun(tiga, { [a]: 2010, [c]: 2012 });
+    const p = tanya(kasus, `urutan:${[b, c].sort().join(':')}`);
+    expect(p.terkunci![c]).toContain('2010');
+    expect(nilaiPilihan(kasus, p)).toBe(b);
   });
 });

@@ -15,7 +15,7 @@ import {
 import { anakDari, ditanyaDiKartuSendiri, mungkinOrangTuanya, orangDenganKunci, orangNyata, orangTetap, pasanganBerlaku, pasanganDari, singkirkan, sudahWafatSaat, tanpaJanin } from './kerabat';
 import { gabung, kapital, sebutan, sebutDiKartu, sebutPeran } from './sebutan';
 import { dikurangiOleh, perluDitanya, perluJanin, saatWafat } from './siapaDitanya';
-import { alasanWaktu, keadaanDi, kelompokBersama, labelBersama } from './waktuWafat';
+import { alasanTahun, alasanWaktu, keadaanDi, kelompokBersama, labelBersama } from './waktuWafat';
 
 export { dicentang, kurangOrang, nilaiPilihan, petunjukOrang, sebutTetap, SEBUTAN_TETAP } from './bentukPertanyaan';
 export type { Bentuk, Kartu, KurangOrang, Pertanyaan } from './bentukPertanyaan';
@@ -108,10 +108,12 @@ function tanyaUrutan(l: Lembar): void {
   const [a, b] = pasangan.map(id => kapital(sebutan(l.kasus, id))) as [string, string];
   const id = `urutan:${pasangan.join(':')}`;
   // Satu kelompok dibagi dengan satu keadaan [R13-10], sama seperti pilihan waktu di baris orang.
-  const terkunci = Object.fromEntries((['serentak', 'tidakDiketahui'] as const).flatMap(waktu => {
-    const alasan = alasanWaktu(l.kasus, l.milik, sebelumnya, waktu);
-    return alasan ? [[waktu, alasan]] : [];
-  }));
+  const bersama = !!kelompokBersama(l.kasus, sebelumnya, l.milik);
+  const lawanTahun: Array<[IdOrang, string | null]> = [[sebelumnya, alasanTahun(l.kasus, sebelumnya, l.milik)], [l.milik, alasanTahun(l.kasus, l.milik, sebelumnya)]];
+  const tahunBerbeda = bersama ? null : lawanTahun.find(([, alasan]) => alasan)?.[1] ?? null;
+  const alasanKunci: Array<[string, string | null]> = [...lawanTahun,
+    ...(['serentak', 'tidakDiketahui'] as const).map((waktu): [string, string | null] => [waktu, tahunBerbeda ?? alasanWaktu(l.kasus, l.milik, sebelumnya, waktu)])];
+  const terkunci = Object.fromEntries(alasanKunci.flatMap(([nilai, alasan]) => (alasan ? [[nilai, alasan]] : [])));
   tanyaPilih(l, {
     id, terkunci, bentuk: 'pilih', pendek: t('hitung.kanvas.judul_urutan'), teks: t('hitung.isian.tanya.urutan', { a: sebutan(l.kasus, sebelumnya), b: l.M }),
     pilihan: [...pasangan.map((satu, i) => [satu, [a, b][i]!] as [string, string]),

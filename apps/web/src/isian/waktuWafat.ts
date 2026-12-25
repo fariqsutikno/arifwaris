@@ -3,9 +3,10 @@
 
 import { orangDalamKejadian, type IdOrang, type KeadaanGharqa, type KejadianWafat } from '@waris/engine';
 import { rapikanKeadaan, type Kasus } from '../kasus';
-import { keadaanOrang, type KeadaanTampil } from '../keadaanDasar';
+import { daftarAlmarhum, keadaanOrang, type KeadaanTampil } from '../keadaanDasar';
+import { urutkanMenurutTahun, wakilBertahun } from '../silsilah';
 import { t } from '../terjemah';
-import { gabung, sebutan } from './sebutan';
+import { gabung, kapital, sebutan } from './sebutan';
 
 export type Waktu = 'sebelum' | 'sesudah' | 'sesudahDibagi' | 'serentak' | 'tidakDiketahui';
 
@@ -110,6 +111,21 @@ export function pisahkanKejadian(kasus: Kasus, pertama: IdOrang, kedua: IdOrang)
     urutan.splice(ke, 0, ...urutan.splice(dari, 1));
   }
   return rapikanKeadaan({ ...kasus, urutanWafat: urutan });
+}
+
+/**
+ * Kenapa `pertama` tidak bisa dipilih wafat lebih dulu daripada `kedua`: tahun yang sudah diisi mengembalikan urutannya
+ * begitu disimpan. null = bisa.
+ */
+export function alasanTahun(kasus: Kasus, pertama: IdOrang, kedua: IdOrang): string | null {
+  const dipilih = urutkanMenurutTahun(pisahkanKejadian(kasus, pertama, kedua));
+  const urutan = daftarAlmarhum(dipilih);
+  if (urutan.indexOf(pertama) < urutan.indexOf(kedua)) return null;
+  const [dulu, kemudian] = [kedua, pertama].map(id => wakilBertahun(dipilih, dipilih.urutanWafat.find(satu => memuat(satu, id))!));
+  if (!dulu || !kemudian) return null;
+  const tahun = (id: IdOrang) => String(kasus.waktu![id]!.wafat!.tahun);
+  return t('hitung.isian.urutan_dari_tahun', { dulu: kapital(sebutan(kasus, dulu)), tahun_dulu: tahun(dulu),
+    kemudian: sebutan(kasus, kemudian), tahun_kemudian: tahun(kemudian) });
 }
 
 function keluarDariAlmarhumPertama(kasus: Kasus, id: IdOrang): Kasus {

@@ -40819,6 +40819,13 @@
    "id": "+{jumlah} orang lagi",
    "ar": null,
    "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.isian.urutan_dari_tahun",
+   "halaman": "hitung",
+   "id": "Tahunnya sudah diisi: {dulu} wafat {tahun_dulu}, {kemudian} wafat {tahun_kemudian}. Kalau keliru, ubah tahunnya di langkah Periksa.",
+   "ar": null,
+   "versiTerbit": 873
   }
  ]
 }

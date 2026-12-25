@@ -20,10 +20,13 @@ export function waktuRelatif(kasus: Kasus, id: IdOrang, relatifKe: IdOrang): 'se
   return banding === -1 ? 'sebelum' : banding === 1 ? 'sesudah' : null;
 }
 
+/** Anggota yang tahunnya mewakili kejadian itu: yang pertama terisi. */
+export const wakilBertahun = (kasus: Kasus, kejadian: KejadianWafat): IdOrang | undefined =>
+  orangDalamKejadian([kejadian]).find(id => kasus.waktu?.[id]?.wafat !== undefined);
+
 /** Kejadian bertahun (kelompok: tahun anggota pertama yang terisi) diurutkan di antara sesamanya; yang tanpa tahun tetap di posisinya (jawaban berpasangan tidak ditimpa). */
 export function urutkanMenurutTahun(kasus: Kasus): Kasus {
-  const tanggalWafat = (kejadian: KejadianWafat) =>
-    orangDalamKejadian([kejadian]).map(id => kasus.waktu?.[id]?.wafat).find(tanggal => tanggal !== undefined);
+  const tanggalWafat = (kejadian: KejadianWafat) => kasus.waktu?.[wakilBertahun(kasus, kejadian) ?? '']?.wafat;
   const posisiBertahun = kasus.urutanWafat.flatMap((kejadian, indeks) => (tanggalWafat(kejadian) ? [indeks] : []));
   const bertahun = posisiBertahun.map(indeks => kasus.urutanWafat[indeks]!);
   // Sisip stabil: hanya pindah bila pasti lebih awal; seri atau tak terbanding tetap di tempat.
