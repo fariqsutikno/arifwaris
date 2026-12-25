@@ -146,8 +146,8 @@ function sebutKeadaan(kasus: Kasus, milik: IdOrang, id: IdOrang): string {
 
 /** Pertanyaan "Ada …?" berisi orang; `semua` = calon isinya, yang sudah bertempat di tempat lain disaring. */
 export function tanyaOrang(l: Lembar, p: Pick<Pertanyaan, 'id' | 'teks' | 'pendek' | 'kunci' | 'sebutan' | 'tidakDapat' | 'tambahan' | 'keterangan'>
-  & { pemilik?: IdOrang; semua: IdOrang[]; kurangKosong?: string; terisi?: boolean }): Pertanyaan {
-  const { semua, pemilik = l.milik, kurangKosong, terisi, ...sisa } = p;
+  & { pemilik?: IdOrang; semua: IdOrang[]; kurangKosong?: string; terisi?: boolean; ringkasKosong?: string | undefined }): Pertanyaan {
+  const { semua, pemilik = l.milik, kurangKosong, terisi, ringkasKosong = t('umum.tidak_ada'), ...sisa } = p;
   const isi = semua.filter(id => belumBertempat(l, id, p.id));
   const jawaban = l.jawab[p.id];
   const kurang = ringkasKurang(isi.map(id => ({ siapa: sebutan(l.kasus, id), kurang: kurangOrang(l.kasus, id) })))
@@ -156,7 +156,7 @@ export function tanyaOrang(l: Lembar, p: Pick<Pertanyaan, 'id' | 'teks' | 'pende
   return tambahPertanyaan(l, { ...sisa, milik: pemilik, bentuk: 'orang', orang: isi, kurang,
     rincian: isi.map(id => barisOrang(l.kasus, pemilik, id)),
     ringkas: isi.length ? isi.map(id => sebutKeadaan(l.kasus, pemilik, id)).join(', ')
-      : jawaban === 'ya' ? t('hitung.kanvas.ya') : t('umum.tidak_ada') });
+      : jawaban === 'ya' ? t('hitung.kanvas.ya') : ringkasKosong });
 }
 
 export const SEBUTAN_TETAP: Partial<Record<KunciAhliWaris, string>> = {

@@ -117,10 +117,18 @@ export function aturHartaBersamaan(kasus: Kasus, id: IdOrang, kotor: bigint | un
 /** Yang hanya ditanyakan di kartu `id` dan sedang tak tampil karena hartanya tidak lebih dari Rp 0; datanya tetap disimpan. */
 export function tersimpanDiKartu(kasus: Kasus, id: IdOrang): IdOrang[] {
   if (berhartaBersamaan(kasus).includes(id)) return [];
-  const bertempat = new Set(daftarKartu(kasus).flatMap(kartu => kartu.daftar.flatMap(p => p.orang)));
+  const bertempat = new Set(orangDiKartu(kasus));
   const kartu = daftarKartu(aturHartaBersamaan(kasus, id, 1n)).find(satu => satu.milik === id)!;
   return kartu.daftar.flatMap(p => p.orang).filter(orang => !bertempat.has(orang));
 }
+
+const orangDiKartu = (kasus: Kasus): IdOrang[] => daftarKartu(kasus).flatMap(kartu => kartu.daftar.flatMap(p => p.orang));
+
+const anggotaBersamaan = (kasus: Kasus): IdOrang[] => (kasus.gharqa?.anggota ?? []).filter(id => id !== kasus.graf.idPewaris);
+
+/** Termasuk kartu anggota `anggota` walau sedang tak tampil karena hartanya tidak lebih dari Rp 0. */
+const orangDiKartuSemuaAnggota = (kasus: Kasus, anggota: IdOrang[]): IdOrang[] =>
+  orangDiKartu(anggota.reduce((hasil, id) => aturHartaBersamaan(hasil, id, 1n), kasus));
 
 // ─── Keadaan dan waktu wafat ──────────────────────────────────────────────────
 
@@ -351,9 +359,13 @@ export function rapikanOrang(sebelum: Kasus, diubah: Kasus): { kasus: Kasus; len
   // "Ya" yang orangnya sudah tidak ada lagi bukan jawaban; dibiarkan, layarnya menampilkan Ya terpilih tanpa isian apa pun.
   const yaKosong = semua.find(p => p.id.startsWith('pasangan:') && !p.orang.length && sesudah.jawaban?.[p.id] === 'ya');
   if (yaKosong) return rapikanOrang(sebelum, tanpaJawaban(sesudah, yaKosong.id));
-  const bertempat = new Set(semua.flatMap(p => p.orang));
+  const bertempat = new Set(orangDiKartu(sesudah));
   // Yang sejak awal tidak punya pertanyaan (mertua, ipar, buyut dari berkas lama) bukan kehilangan tempat: biarkan.
-  const dulu = new Set(daftarKartu(sebelum).flatMap(kartu => kartu.daftar.flatMap(p => p.orang)));
+  const dulu = new Set(orangDiKartuSemuaAnggota(sebelum, anggotaBersamaan(sebelum)));
+  // Keluarga yang tersimpan (kartunya tak tampil) bertahan selama anggotanya tetap di kelompok; keluar berarti hilang dan disebut.
+  const tampilDulu = new Set(orangDiKartu(sebelum));
+  const masihBersamaan = anggotaBersamaan(sesudah).filter(id => anggotaBersamaan(sebelum).includes(id));
+  for (const id of orangDiKartuSemuaAnggota(sesudah, masihBersamaan)) if (dulu.has(id) && !tampilDulu.has(id)) bertempat.add(id);
   // Kecuali yang perubahan ini putuskan dari keluarga (mertua sesudah istri dihapus): ia ikut hilang dan disebut.
   const [tadinya, kini] = [terhubungKeAlmarhum(sebelum), terhubungKeAlmarhum(sesudah)];
   const takPernahBertempat = new Set(orangNyata(sebelum).filter(id => !dulu.has(id) && (kini.has(id) || !tadinya.has(id))));

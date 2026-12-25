@@ -89,7 +89,7 @@ function BarisGharqa({ ringkasan, daftarMayit }: { ringkasan: RingkasanHasil; da
       <BarisInfo label={t('hasil.kondisi')} nilai={KONDISI_GHARQA[keadaan]()} />
       <BarisInfo label={t('hasil.mayit')} nilai={daftarMayit.join(' · ')} />
       {ringkasan.meninggalSebelumDibagi && <BarisInfo label={t('hasil.munasakhat.meninggal_sebelum_dibagi')} nilai={ringkasan.meninggalSebelumDibagi.join(' · ')} />}
-      <BarisInfo label={t('hasil.yang_dibagi')} nilai={keadaan === 'terlupakan' ? t('hasil.gharqa.ditahan_dulu') : t('hasil.gharqa.harta_terpisah', { jumlah: angka(String(daftarMayit.length)) })} />
+      <BarisInfo label={t('hasil.yang_dibagi')} nilai={keadaan === 'terlupakan' ? t('hasil.gharqa.ditahan_dulu') : t('hasil.gharqa.harta_terpisah', { jumlah: angka(String(ringkasan.gharqa!.harta.length)) })} />
     </>
   );
 }

@@ -117,7 +117,7 @@ function Sunting({ kasus, babak, ubah, kirim, saatTutup }: Pick<Props, 'kasus' |
       </>}
       {apa === 'keadaan' && siapa && <>
         <span className="langkah-ubah">{t('hitung.periksa.keadaan_sekarang', { nama: namaSingkat(kasus, siapa) })}</span>
-        <JawabKeadaan kasus={kasus} id={siapa} milik={idMayit} ubah={ubah} />
+        <JawabKeadaan kasus={kasus} id={siapa} milik={idMayit} ubah={ubah} kirim={kirim} />
       </>}
       {apa === 'orang' && <>
         <span className="langkah-ubah">{t('hitung.periksa.bagian_mana')}</span>

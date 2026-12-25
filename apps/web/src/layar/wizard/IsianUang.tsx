@@ -15,7 +15,10 @@ interface Props {
   id: string;
   label: string;
   nilai: bigint;
-  saatUbah: (nilai: bigint) => void;
+  /** `kosong` = tak ada angka yang diketik, berbeda dari "0". */
+  saatUbah: (nilai: bigint, kosong: boolean) => void;
+  /** Rp 0 yang dinyatakan ditulis "0", bukan dibiarkan kosong. */
+  tampilkanNol?: boolean;
   keterangan?: ReactNode;
   /** Penjelasan panjang di balik ikon ⓘ di samping label. */
   info?: ReactNode;
@@ -26,7 +29,7 @@ interface Props {
   ketukan?: { kali: number; label: string } | undefined;
 }
 
-export function IsianUang({ id, label, nilai, saatUbah, keterangan, info, besar, galat, ketukan }: Props) {
+export function IsianUang({ id, label, nilai, saatUbah, keterangan, info, besar, galat, ketukan, tampilkanNol }: Props) {
   const isian = useRef<HTMLInputElement>(null);
   const digitSebelumKursor = useRef<number | null>(null);
   const [ditolak, setDitolak] = useState(false);
@@ -44,7 +47,7 @@ export function IsianUang({ id, label, nilai, saatUbah, keterangan, info, besar,
       <div className="label-isian"><label htmlFor={id}>{label}</label>{info && <InfoTip label={t('hitung.tentang_label', { label })}>{info}</InfoTip>}</div>
       <div className={['kotak-uang', pesanGalat && 'galat', ketukan && `kedip-${ketukan.kali % 2}`].filter(Boolean).join(' ')}>
         <span className="prefix-uang" aria-hidden="true">{t('hitung.rp_3')}</span>
-        <input id={id} ref={isian} inputMode="numeric" autoComplete="off" placeholder="0" value={teksRibuan(nilai)}
+        <input id={id} ref={isian} inputMode="numeric" autoComplete="off" placeholder="0" value={tampilkanNol && nilai === 0n ? '0' : teksRibuan(nilai)}
           {...(pesanGalat ? { 'aria-invalid': true } : {})}
           {...(pesanGalat || keterangan ? { 'aria-describedby': [pesanGalat && `${id}-galat`, keterangan && `${id}-ket`].filter(Boolean).join(' ') } : {})}
           onChange={event => {
@@ -54,7 +57,7 @@ export function IsianUang({ id, label, nilai, saatUbah, keterangan, info, besar,
             setDitolak(diterima === null);
             if (diterima === null) return;
             digitSebelumKursor.current = value.slice(0, selectionStart ?? value.length).replace(/\D/g, '').length;
-            saatUbah(diterima);
+            saatUbah(diterima, !/\d/.test(value));
           }} />
       </div>
       {ketukan && <span key={ketukan.kali} className="label-melayang" aria-hidden="true">{ketukan.label}</span>}

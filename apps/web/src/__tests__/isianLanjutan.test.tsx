@@ -229,7 +229,8 @@ test('paman yang dicatat sebagai saudara kakek di kartu belakangan terlihat terc
   const hasil = lengkapi(aturKeadaan(ada, cari(ada, id)!, paman, 'hidup'));
   expect(diKartu(hasil, anak)).toContain(id);
   expect(semua(hasil).filter(p => p.orang.includes(paman)).map(p => p.id)).toEqual([id]);
-  expect(cari(hasil, 'jauh:PEWARIS')!.keterangan).toContain(`Sudah tercatat: ${sebutan(hasil, paman)}`);
+  expect(cari(hasil, 'jauh:PEWARIS')!.keterangan).toContain('sudah dicatat sebagai saudara kakek. Tambahkan hanya yang lain.');
+  expect(cari(hasil, 'jauh:PEWARIS')!.ringkas).toBe('Sudah dicatat sebagai saudara kakek');
 });
 
 test('"Kamu" yang masih menunggu tidak digambar sebagai dilewati', () => {

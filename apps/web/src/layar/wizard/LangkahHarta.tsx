@@ -116,7 +116,7 @@ function HartaBersamaan({ kasus, ubah }: Pick<Props, 'kasus' | 'ubah'>) {
     const atur = (nilai: bigint | undefined) => ubah(k => aturHartaBersamaan(k, id, nilai));
     return (
       <section key={id} className="grup-isian" aria-label={t('hitung.isian.hasil.harta', { almarhum: nama })}>
-        <IsianUang id={`harta-bersamaan-${id}`} label={t('hitung.isian.hasil.harta', { almarhum: nama })} nilai={kotor ?? 0n} saatUbah={nilai => atur(nilai || undefined)} />
+        <IsianUang id={`harta-bersamaan-${id}`} label={t('hitung.isian.hasil.harta', { almarhum: nama })} nilai={kotor ?? 0n} tampilkanNol={kotor === 0n} saatUbah={(nilai, kosong) => atur(kosong ? undefined : nilai)} />
         {kotor === 0n ? <p className="catatan-info" role="status">{t('hitung.harta_bersamaan.nol', { nama })}</p>
           : !kotor && <button type="button" className="tautan-teks" onClick={() => atur(0n)}>{t('hitung.harta_bersamaan.tidak_punya', { nama })}</button>}
         {tersimpan.length > 0 && <p className="catatan-info">{t('hitung.harta_bersamaan.tersimpan', { daftar: gabung(tersimpan.map(orang => sebutan(kasus, orang))), nama })}</p>}

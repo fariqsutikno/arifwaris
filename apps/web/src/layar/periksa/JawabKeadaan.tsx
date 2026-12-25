@@ -3,13 +3,20 @@
 
 import type { IdOrang } from '@waris/engine';
 import type { Kasus } from '../../kasus';
+import type { Aksi } from '../../keadaan';
+import { tempatOrang } from '../../isian/pertanyaan';
 import { jawabLanjutan, pilihKeadaan } from '../../keadaanBaris';
 import { keadaanOrang, namaSingkat } from '../../keadaanOrang';
 import { t } from '../../terjemah';
 
-interface Props { kasus: Kasus; id: IdOrang; milik: IdOrang; ubah: (f: (k: Kasus) => Kasus) => void }
+interface Props { kasus: Kasus; id: IdOrang; milik: IdOrang; ubah: (f: (k: Kasus) => Kasus) => void; kirim: (aksi: Aksi) => void }
 
-export function JawabKeadaan({ kasus, id, milik, ubah }: Props) {
+export function JawabKeadaan({ kasus, id, milik, ubah, kirim }: Props) {
+  // Mengubahnya di tempat membuang harta dan keluarganya tanpa pemberitahuan; pertanyaan di Keluarga punya dialognya.
+  if (kasus.gharqa?.anggota.includes(id)) {
+    return <button type="button" className="aksi-teks mulai" onClick={() => kirim({ jenis: 'KE_LANGKAH', langkah: 3, fokusTanya: tempatOrang(kasus, id)!.idTanya, dariPeriksa: true })}>
+      {t('hitung.periksa.ubah_di_keluarga', { nama: namaSingkat(kasus, id) })}</button>;
+  }
   const keadaan = keadaanOrang(kasus, id);
   const nama = namaSingkat(kasus, milik);
   const wafat = (waktu: 'sebelum' | 'sesudah') => (k: Kasus) =>

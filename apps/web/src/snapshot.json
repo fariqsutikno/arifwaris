@@ -40693,6 +40693,27 @@
    "id": "Data {daftar} tetap tersimpan, dan tampil lagi di langkah Keluarga bila harta {nama} diisi lebih dari Rp 0.",
    "ar": null,
    "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.periksa.ubah_di_keluarga",
+   "halaman": "hitung",
+   "id": "Ubah keadaan {nama} di Keluarga",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.isian.ket.sudah_saudara_kakek",
+   "halaman": "hitung",
+   "id": "{daftar} sudah dicatat sebagai saudara kakek. Tambahkan hanya yang lain.",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.isian.ringkas.saudara_kakek",
+   "halaman": "hitung",
+   "id": "Sudah dicatat sebagai saudara kakek",
+   "ar": null,
+   "versiTerbit": 873
   }
  ]
 }

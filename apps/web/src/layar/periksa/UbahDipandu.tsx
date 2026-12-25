@@ -56,7 +56,7 @@ export function UbahDipandu({ kasus, ubah, kirim, saatBukaBabak, saatBukaPeristi
         {opsi(t('hitung.periksa.apa_peristiwa'), t('hitung.periksa.apa_peristiwa_ket'), saatBukaPeristiwa)}
       </div>}
       {apa === 'keadaan' && !siapa && <div className="pilihan-urutan">{orangLain.map(id => opsi(nama(id), undefined, () => setSiapa(id)))}</div>}
-      {apa === 'keadaan' && siapa && <JawabKeadaan kasus={kasus} id={siapa} milik={tempatOrang(kasus, siapa)?.milik ?? idPewaris} ubah={ubah} />}
+      {apa === 'keadaan' && siapa && <JawabKeadaan kasus={kasus} id={siapa} milik={tempatOrang(kasus, siapa)?.milik ?? idPewaris} ubah={ubah} kirim={kirim} />}
       {apa === 'waktu' && <div className="pilihan-urutan">
         {daftarAlmarhum(kasus).map(id => opsi(nama(id), kasus.waktu?.[id]?.wafat?.tahun?.toString() ?? t('hitung.periksa.tahun_belum_diisi'), () => { saatBukaBabak(id); tutup(); }))}
       </div>}
