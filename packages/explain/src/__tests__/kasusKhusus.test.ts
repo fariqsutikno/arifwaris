@@ -55,7 +55,7 @@ describe('Penjelasan taqdir', () => {
   test('F1: mafqud ditahan; pembuka menyebut hukum asal hidup', () => {
     const penjelasan = taqdir('F1');
     expect(teksBagian(penjelasan, 0)[1]).toContain('Hukum asalnya ia masih hidup');
-    expect(teksBagian(penjelasan, 2)).toContain('Bagian saudara laki-laki sebapak kedua ditahan seluruhnya.');
+    expect(teksBagian(penjelasan, 2)).toContain('Bagian saudara laki-laki sebapak ke-2 ditahan seluruhnya.');
   });
 });
 

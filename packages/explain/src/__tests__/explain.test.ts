@@ -103,10 +103,10 @@ describe('nama opsional', () => {
     const e = jelaskanKasus(bab16.case06.input);
     expect(daftarTeks(e, 2)).toContain("Kedua anak perempuan berbagi 2/3 sama rata karena jumlahnya lebih dari satu dan tidak ada laki-laki sederajat "
       + "yang membuat mereka ikut mengambil sisa (mu'ashshib).");
-    // Urutan mengikuti urutan input: D1 = pertama, D2 = kedua.
+    // Urutan mengikuti urutan input: D1 = ke-1, D2 = ke-2.
     const hasil = e.daftarBab[e.daftarBab.length - 1]!.daftarBaris.map(l => l.daftarPotongan[0]);
-    expect(hasil).toContainEqual({ jenis: 'orang', daftarIdOrang: ['D1'], teks: 'Anak perempuan pertama' });
-    expect(hasil).toContainEqual({ jenis: 'orang', daftarIdOrang: ['D2'], teks: 'Anak perempuan kedua' });
+    expect(hasil).toContainEqual({ jenis: 'orang', daftarIdOrang: ['D1'], teks: 'Anak perempuan ke-1' });
+    expect(hasil).toContainEqual({ jenis: 'orang', daftarIdOrang: ['D2'], teks: 'Anak perempuan ke-2' });
   });
 
   test('[R04-3] istri-istri berbagi rata, bukan masing-masing mendapat 1/4', () => {

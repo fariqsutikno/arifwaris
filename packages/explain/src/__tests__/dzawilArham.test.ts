@@ -22,6 +22,6 @@ test('DA-08: baris sisa keluar hanya menyebut suami sebagai penerima fardh, buka
 test('DA-14: dzawil arham yang terhalang mani (beda agama) disebut beserta sebabnya', () => {
   const teks = teksCerita('DA-14');
   expect(teks.filter(baris => baris.includes('berbeda agama'))).toHaveLength(1);
-  expect(teks.join('\n')).toMatch(/Kerabat pertama tidak mendapat warisan karena berbeda agama/);
+  expect(teks.join('\n')).toMatch(/Kerabat ke-1 tidak mendapat warisan karena berbeda agama/);
   expect(teksCerita('DA-14', 'ar').join('\n')).toContain('اختلاف الدين');
 });

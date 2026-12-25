@@ -221,7 +221,7 @@ function buatSebut(graf: GrafKeluarga, daftarStatus: DaftarStatus, penyusun: Pen
   return id => {
     const teks = label(id);
     const samaDengan = sePeran.get(teks) ?? [id];
-    return { jenis: 'orang', daftarIdOrang: [id], teks: samaDengan.length > 1 && !graf.orang[id]?.nama ? `${teks} ${urutanKe(penyusun, samaDengan.indexOf(id), samaDengan.length)}` : teks };
+    return { jenis: 'orang', daftarIdOrang: [id], teks: samaDengan.length > 1 && !graf.orang[id]?.nama ? `${teks} ${urutanKe(penyusun, samaDengan.indexOf(id))}` : teks };
   };
 }
 

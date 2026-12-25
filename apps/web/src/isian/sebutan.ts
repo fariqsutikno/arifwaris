@@ -5,6 +5,7 @@ import { orangDalamKejadian, type IdOrang } from '@waris/engine';
 import { adaHubungan, disebutLewatOrangTua, labelOrangChecklist, ubahNama } from '../checklist';
 import type { Kasus } from '../kasus';
 import { anakDari, babakAsal, daftarAlmarhum, keadaanOrang, pasanganDari, sekali, type KeadaanTampil } from '../keadaanDasar';
+import { sebutanKe } from '../format';
 import { t } from '../terjemah';
 
 /** Di tengah kalimat: almarhum tanpa nama ditulis kecil; sebagai judul pakai `kapital`. */
@@ -29,7 +30,6 @@ export const kapital = (teks: string) => teks.charAt(0).toUpperCase() + teks.sli
 export const gabung = (daftar: string[]) => (daftar.length < 2 ? daftar.join('') : `${daftar.slice(0, -1).join(', ')}${t('umum.dan')}${daftar.at(-1)}`);
 
 const sebutanDari = (siapa: string, orang: string) => t('hitung.isian.sebutan_dari', { sebutan: siapa, orang });
-const sebutanKe = (siapa: string, nomor: number) => t('hitung.isian.sebutan_ke', { sebutan: siapa, nomor });
 
 /** "Anak laki-laki dari Istri ke-1" → judul "Anak laki-laki", keterangan "dari Istri ke-1". */
 export const pecahSebutan = (teks: string): [judul: string, keterangan: string] => {

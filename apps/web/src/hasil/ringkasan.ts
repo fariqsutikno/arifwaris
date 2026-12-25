@@ -170,7 +170,7 @@ export function ringkasBiasa(graf: GrafKeluarga, hasil: HasilOk): RingkasanHasil
   const penerima = barisUrut.flatMap(baris => Object.entries(baris.perOrang).filter(([, { saham }]) => saham > 0n).map(([id, { saham, nominal }]): Penerima => {
     const kunci = kunciDari(hasil.statusOrang[id]);
     return {
-      id, nama: namaOrang(graf, hasil.statusOrang, id, 'urut'), namaSel: namaOrang(graf, hasil.statusOrang, id), kunci, kelompok: kelompokDari(kunci), saham, nominal,
+      id, nama: namaOrang(graf, hasil.statusOrang, id), namaSel: namaOrang(graf, hasil.statusOrang, id), kunci, kelompok: kelompokDari(kunci), saham, nominal,
       keterangan: keteranganBagian(graf, hasil.statusOrang, baris, id, jadd.get(baris.kelompok)) + asalInduk(graf, hasil.statusOrang, id, kunci),
       ...(baris.fardh ? { fardh: { n: baris.fardh.n, d: baris.fardh.d } } : {}),
       ashabah: !!baris.ashabah,
@@ -183,7 +183,7 @@ export function ringkasBiasa(graf: GrafKeluarga, hasil: HasilOk): RingkasanHasil
       ...daftarTerhalang(graf, hasil.statusOrang),
       ...barisUrut.flatMap(tanpaBagian).map((id): Terhalang => {
         const kunci = kunciDari(hasil.statusOrang[id]);
-        return { id, nama: namaOrang(graf, hasil.statusOrang, id, 'urut'), namaSel: namaOrang(graf, hasil.statusOrang, id), kunci, kelompok: kelompokDari(kunci), alasan: t('hitung.tidak_ada_sisa_untuknya') };
+        return { id, nama: namaOrang(graf, hasil.statusOrang, id), namaSel: namaOrang(graf, hasil.statusOrang, id), kunci, kelompok: kelompokDari(kunci), alasan: t('hitung.tidak_ada_sisa_untuknya') };
       }),
     ]),
     tirkah: langkahTirkah(hasil.jejak),
@@ -222,11 +222,11 @@ function ringkasMunasakhat(kasus: Kasus, hasil: HasilMunasakhatOk): RingkasanHas
   const statusOrang = gabungStatus(hasil.daftarLangkah.map(langkah => langkah.hasil.statusOrang));
   const labelDuaSudut = labelDuaSudutMunasakhat(graf, hasil);
   /** Satu nama per orang di seluruh hasil: penerima, yang terhalang, dan asal sisa yang keluar. */
-  const namaTahap = (id: IdOrang, gaya: 'sel' | 'urut' = 'urut') => namaOrang(graf, statusOrang, id, gaya, labelDuaSudut[id]);
+  const namaTahap = (id: IdOrang) => namaOrang(graf, statusOrang, id, labelDuaSudut[id]);
   const penerima = menurutKelompok(Object.entries(hasil.saham).filter(([, saham]) => saham > 0n).map(([id, saham]): Penerima => {
     const kunci = kunciDari(statusOrang[id]);
     return {
-      id, nama: namaTahap(id), namaSel: namaTahap(id, 'sel'), kunci, kelompok: kelompokDari(kunci), saham,
+      id, nama: namaTahap(id), namaSel: namaTahap(id), kunci, kelompok: kelompokDari(kunci), saham,
       nominal: hasil.nominal[id] ?? 0n, keterangan: t('hitung.saham_dari_jamiah_saham_jami_ah', { saham, jamiah: hasil.jamiah }), ashabah: false,
     };
   }));
@@ -503,7 +503,7 @@ function daftarTerhalang(graf: GrafKeluarga, statusOrang: Record<IdOrang, Status
     const alasan = status.jenis === 'mahjub'
       ? t('hitung.terhalang_oleh_oleh', { oleh: (penghalangTetap.length ? penghalangTetap : status.oleh).map(idLain => namaOrang(graf, statusOrang, idLain)).join(t('umum.dan')) })
       : t('hitung.tidak_mewarisi_karena_alasan', { alasan: ALASAN_MANI[status.mani] });
-    return [{ id, nama: namaOrang(graf, statusOrang, id, 'urut'), namaSel: namaOrang(graf, statusOrang, id), kunci, kelompok: kelompokDari(kunci), alasan }];
+    return [{ id, nama: namaOrang(graf, statusOrang, id), namaSel: namaOrang(graf, statusOrang, id), kunci, kelompok: kelompokDari(kunci), alasan }];
   });
 }
 

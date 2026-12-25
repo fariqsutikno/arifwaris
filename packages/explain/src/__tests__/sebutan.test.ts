@@ -25,8 +25,8 @@ describe('labelPeran bertingkat (bab 3.1–3.2 "dan seterusnya ke bawah")', () =
 
 describe('urutanKe (HSL-128)', () => {
   it('kelompok sampai sepuluh orang memakai kata, lebih dari itu angka sejak yang pertama', () => {
-    expect(urutanKe(penyusunTes(), 0, 10)).toBe('pertama');
-    expect(urutanKe(penyusunTes(), 0, 11)).toBe('ke-1');
-    expect(urutanKe(penyusunTes(), 10, 11)).toBe('ke-11');
+    expect(urutanKe(penyusunTes(), 0)).toBe('ke-1');
+    expect(urutanKe(penyusunTes(), 1)).toBe('ke-2');
+    expect(urutanKe(penyusunTes(), 10)).toBe('ke-11');
   });
 });

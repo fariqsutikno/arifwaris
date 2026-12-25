@@ -78,7 +78,7 @@ describe('hasil munasakhat', () => {
     fireEvent.focus(pengali[0]!);
     expect(screen.getByRole('tooltip').textContent).toMatch(/^dikali \d+ supaya bagian tiap orang bulat$/);
     // PRK-002: istri pewaris juga ibu mayit kedua, dan itu tertulis di daftar.
-    expect(screen.getAllByText(/Istri pertama \(juga Ibu dari Budi\)/).length).toBeGreaterThan(0);
+    expect(screen.getAllByText(/Istri ke-1 \(juga Ibu dari Budi\)/).length).toBeGreaterThan(0);
     // PRK-012: asal angka orang yang menerima dari dua mayit tertulis di daftar.
     expect(screen.getAllByText(/= \d+ dari pembagian sebelumnya \+ \d+ dari Budi/).length).toBeGreaterThan(0);
   });

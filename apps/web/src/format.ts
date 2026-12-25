@@ -6,7 +6,6 @@ import { namaBersebutan } from '@waris/explain';
 import { jenisDari, labelHubungan } from './checklist';
 import { LABEL_SEHARI } from './konten/ahliWaris';
 import { angka, angkaLatin, bahasaArab, t } from './terjemah';
-import { urutanKata } from './urutanKata';
 
 const ANGKA_INDONESIA = new Intl.NumberFormat('id-ID');
 const URUTAN_PENYEBUT = ['ashl', 'aul', 'radd', 'tashih'] as const;
@@ -61,18 +60,20 @@ export const gabungNama = (daftar: string[]): string => new Intl.ListFormat(baha
 
 /**
  * Nama tampil: "Ahmad (Anak laki-laki)" bila bernama, kalau tidak label peran + urutan.
- * 'sel' (default, tabel dan simpul sempit): "Anak laki-laki 2"; 'urut' (daftar, kartu): "Anak laki-laki kedua" (HSL-193).
+ * Yang kembar dinomori "Anak laki-laki ke-2", sama di semua layar.
  */
-export function namaOrang(graf: GrafKeluarga, statusOrang: Record<IdOrang, StatusOrang>, idOrang: IdOrang, gaya: 'sel' | 'urut' = 'sel', labelKhusus?: string): string {
+export function namaOrang(graf: GrafKeluarga, statusOrang: Record<IdOrang, StatusOrang>, idOrang: IdOrang, labelKhusus?: string): string {
   const nama = graf.orang[idOrang]?.nama;
   const label = labelKhusus ?? labelOrang(graf, statusOrang, idOrang);
-  if (label === TANPA_PERAN) return sebutMenurutHubungan(graf, idOrang, gaya);
+  if (label === TANPA_PERAN) return sebutMenurutHubungan(graf, idOrang);
   if (nama) return namaBersebutan(nama, label);
   const sePeran = Object.keys(statusOrang).filter(id => labelOrang(graf, statusOrang, id) === label && !graf.orang[id]?.penghubung);
   if (sePeran.length < 2) return label;
   const indeks = sePeran.indexOf(idOrang);
-  return `${label} ${gaya === 'urut' ? urutanKata(indeks, sePeran.length) : angka(String(indeks + 1))}`;
+  return sebutanKe(label, indeks + 1);
 }
+
+export const sebutanKe = (sebutan: string, nomor: number): string => t('hitung.isian.sebutan_ke', { sebutan, nomor });
 
 /** Janin dan khuntsa memegang peran anak di mesin, tetapi tidak boleh terbaca sebagai "Anak laki-laki". */
 function labelOrang(graf: GrafKeluarga, statusOrang: Record<IdOrang, StatusOrang>, id: IdOrang): string {
@@ -91,13 +92,13 @@ export function labelDari(status: StatusOrang | undefined): string {
 }
 
 /** Tanpa peran di tabel (dzawil arham, sudah wafat, bukan ahli waris): disebut seperti di isian, dari hubungannya. */
-function sebutMenurutHubungan(graf: GrafKeluarga, idOrang: IdOrang, gaya: 'sel' | 'urut'): string {
+function sebutMenurutHubungan(graf: GrafKeluarga, idOrang: IdOrang): string {
   const nama = graf.orang[idOrang]?.nama;
-  return nama ? namaBersebutan(nama, labelTersimpan(graf, graf.idPewaris).get(idOrang)!) : sebutanHubungan(graf, graf.idPewaris, idOrang, gaya);
+  return nama ? namaBersebutan(nama, labelTersimpan(graf, graf.idPewaris).get(idOrang)!) : sebutanHubungan(graf, graf.idPewaris, idOrang);
 }
 
 /** Sebutan tanpa nama terhadap `idMayit`, bernomor bila kembar; dipakai kartu/tabel dan narasi supaya keduanya sama. */
-export function sebutanHubungan(graf: GrafKeluarga, idMayit: IdOrang, idOrang: IdOrang, gaya: 'sel' | 'urut' = 'urut'): string {
+export function sebutanHubungan(graf: GrafKeluarga, idMayit: IdOrang, idOrang: IdOrang): string {
   const label = labelTersimpan(graf, idMayit);
   const sebutan = label.get(idOrang)!;
   const senama = Object.values(graf.orang)
@@ -106,7 +107,7 @@ export function sebutanHubungan(graf: GrafKeluarga, idMayit: IdOrang, idOrang: I
   const indeks = senama.indexOf(idOrang);
   // Yang bernama (atau penghubung) tidak ikut dinomori, walau sehubungan dengan yang tak bernama.
   if (senama.length < 2 || indeks < 0) return sebutan;
-  return `${sebutan} ${gaya === 'urut' ? urutanKata(indeks, senama.length) : angka(String(indeks + 1))}`;
+  return sebutanKe(sebutan, indeks + 1);
 }
 
 // Sekali per (graf, mayit): tiap penyebutan membandingkan semua orang, dan menurunkan label berulang membuat render berdetik-detik.

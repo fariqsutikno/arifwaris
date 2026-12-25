@@ -85,7 +85,7 @@ export function buatSebut(hasil: HasilOk, graf: GrafKeluarga, penyusun: Penyusun
   return id => {
     const label = labelDasar(id);
     const samaDengan = sePeran.get(label) ?? [id];
-    const teks = samaDengan.length > 1 && !graf.orang[id]?.nama ? `${label} ${urutanKe(penyusun, samaDengan.indexOf(id), samaDengan.length)}` : label;
+    const teks = samaDengan.length > 1 && !graf.orang[id]?.nama ? `${label} ${urutanKe(penyusun, samaDengan.indexOf(id))}` : label;
     return { jenis: 'orang', daftarIdOrang: [id], teks };
   };
 }

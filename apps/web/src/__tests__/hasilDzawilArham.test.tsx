@@ -113,7 +113,7 @@ it('dua orang dengan hubungan yang sama tetap bisa dibedakan', () => {
   for (let ke = 0; ke < 2; ke++) kasus = tambahOrang(kasus, 'anak', 'ANAK_PR', 'wafat').kasus;
   const sebutan = Object.keys(kasus.graf.orang).filter(id => kasus.graf.orang[id]!.idAyah === 'PEWARIS')
     .map(id => namaOrang(kasus.graf, {}, id));
-  expect(sebutan).toEqual(['Anak perempuan 1', 'Anak perempuan 2']);
+  expect(sebutan).toEqual(['Anak perempuan ke-1', 'Anak perempuan ke-2']);
 });
 
 /** Istri + dua bibi; yang kedua diberi keadaan lain. */
