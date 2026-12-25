@@ -67,27 +67,30 @@ function periksaKandungan(input: InputGharqa): Gagal | undefined {
 /** Tiap anggota jadi pewaris; anggota lain wafat sehingga tidak mewarisi (mani' istibham, bab 02). */
 function terpisah(input: InputGharqa, rujukan: string): HasilGharqa {
   const harta: HartaGharqa[] = [];
+  let dilewati: Gagal | undefined;
   for (const mayit of input.anggota) {
-    const istibham: LangkahJejak[] = input.anggota.filter(id => id !== mayit)
-      .map(id => ({ tahap: 'mawani', refs: [rujukan], jenis: 'MANI', idOrang: id, mani: 'istibham' }));
-    const inputMayit = inputSebagaiPewaris(input, mayit);
-    if (adaTaqdir(input)) {
-      const hasil = hartaTaqdir(input, mayit, inputMayit, {}, istibham);
-      if ('status' in hasil) return hasil;
-      harta.push(hasil);
-      continue;
-    }
-    if (input.wafatSesudahnya?.length) {
-      const hasil = hartaMunasakhat(input, mayit, input.wafatSesudahnya, istibham);
-      if ('status' in hasil) return hasil;
-      harta.push(hasil);
-      continue;
-    }
-    const hasil = hitungDzawilArham(inputMayit);
-    if (hasil.status !== 'OK') return { ...hasil, mayit };
-    harta.push({ ...susunHarta(input, mayit, sahamDari(mayit, hasil), [...istibham, ...hasil.jejak], [{ mayit, statusOrang: hasil.statusOrang }]), hasilBiasa: hasil });
+    const hasil = hartaTerpisah(input, mayit, rujukan);
+    if (!('status' in hasil)) harta.push(hasil);
+    // Tanpa harta tidak ada yang dibagi, jadi ketiadaan ahli warisnya tidak boleh menggagalkan harta anggota lain.
+    else if (tanpaYangDibagi(input, mayit, hasil)) dilewati = hasil;
+    else return hasil;
   }
+  if (harta.length === 0 && dilewati) return dilewati;
   return { status: 'OK', metode: 'terpisah', harta };
+}
+
+const tanpaYangDibagi = (input: InputGharqa, mayit: IdOrang, gagal: Gagal): boolean =>
+  gagal.status === 'TIDAK_DIDUKUNG' && gagal.kode === 'TANPA_AHLI_WARIS' && hitungTirkah(tirkahDari(input, mayit)).bersih === 0n;
+
+function hartaTerpisah(input: InputGharqa, mayit: IdOrang, rujukan: string): HartaGharqa | Gagal {
+  const istibham: LangkahJejak[] = input.anggota.filter(id => id !== mayit)
+    .map(id => ({ tahap: 'mawani', refs: [rujukan], jenis: 'MANI', idOrang: id, mani: 'istibham' }));
+  const inputMayit = inputSebagaiPewaris(input, mayit);
+  if (adaTaqdir(input)) return hartaTaqdir(input, mayit, inputMayit, {}, istibham);
+  if (input.wafatSesudahnya?.length) return hartaMunasakhat(input, mayit, input.wafatSesudahnya, istibham);
+  const hasil = hitungDzawilArham(inputMayit);
+  if (hasil.status !== 'OK') return { ...hasil, mayit };
+  return { ...susunHarta(input, mayit, sahamDari(mayit, hasil), [...istibham, ...hasil.jejak], [{ mayit, statusOrang: hasil.statusOrang }]), hasilBiasa: hasil };
 }
 
 // ─── [HNB] tilad–tharif ───────────────────────────────────────────────────────

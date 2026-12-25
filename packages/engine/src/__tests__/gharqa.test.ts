@@ -258,3 +258,47 @@ describe('Gharqa lalu ada yang wafat sesudahnya [R12-6]', () => {
     expect(() => gharqaBC({ dasar, keadaan: 'tidakDiketahui', wafatSesudahnya: [{ anggota: ['DC', 'B'], keadaan: 'serentak' }] })).toThrow('tercatat wafat dua kali');
   });
 });
+
+describe('anggota tanpa harta dan tanpa ahli waris tidak menggagalkan harta anggota lain', () => {
+  // Suami dan istri tanpa anak wafat bersamaan; suami punya saudara kandung, keluarga istri tidak dicatat.
+  const harta = (kotor: bigint) => ({ kotor, tajhiz: 0n, hutang: 0n, wasiat: 0n });
+  const suamiIstri = (tambahan: Parameters<typeof p>[] = []): GrafKeluarga => ({
+    idPewaris: 'S',
+    orang: Object.fromEntries([p('AYAH', 'L', { statusHidup: 'wafat' }), p('IBU', 'P', { statusHidup: 'wafat' }),
+      p('S', 'L', { statusHidup: 'wafat', idAyah: 'AYAH', idIbu: 'IBU' }), p('I', 'P', { statusHidup: 'wafat' }),
+      p('SDR', 'L', { idAyah: 'AYAH', idIbu: 'IBU' }), ...tambahan.map(argumen => p(...argumen))].map(orang => [orang.id, orang])),
+    pernikahan: [{ idSuami: 'S', idIstri: 'I', status: 'utuh' }],
+  });
+  const hitung = (graf: GrafKeluarga, lain: Partial<InputGharqa> = {}) => hitungGharqa(
+    { dasar: input(graf), anggota: ['S', 'I'], keadaan: 'serentak', tirkah: { S: harta(1200n) }, ...lain });
+
+  test('biasa: hanya harta suami, seluruhnya untuk saudaranya', () => {
+    const hasil = ok(hitung(suamiIstri()));
+    expect(hasil.harta.map(satu => [satu.mayit, satu.nominal])).toEqual([['S', { SDR: 1200n }]]);
+  });
+
+  test('harta habis oleh hutang sama dengan tidak ada yang dibagi', () => {
+    const hasil = ok(hitung(suamiIstri(), { tirkah: { S: harta(1200n), I: { ...harta(100n), hutang: 100n } } }));
+    expect(hasil.harta.map(satu => satu.mayit)).toEqual(['S']);
+  });
+
+  test('ada orang hilang (taqdir): harta suami tetap dibagi', () => {
+    const hasil = ok(hitung(suamiIstri([['SDR2', 'L', { idAyah: 'AYAH', idIbu: 'IBU', statusHidup: 'mafqud' }]])));
+    expect(hasil.harta.map(satu => [satu.mayit, satu.nominal.SDR, satu.nominalMauquf])).toEqual([['S', 600n, 600n]]);
+  });
+
+  test('ada yang wafat sesudahnya: harta suami diteruskan', () => {
+    const graf = suamiIstri([['ANAK_SDR', 'L', { idAyah: 'SDR' }]]);
+    const hasil = ok(hitung(graf, { wafatSesudahnya: ['SDR'] }));
+    expect(hasil.harta.map(satu => [satu.mayit, satu.nominal])).toEqual([['S', { ANAK_SDR: 1200n }]]);
+  });
+
+  test('anggota berharta tanpa ahli waris tetap TIDAK_DIDUKUNG', () => {
+    expect(hitung(suamiIstri(), { tirkah: { S: harta(1200n), I: harta(100n) } })).toMatchObject({ status: 'TIDAK_DIDUKUNG', mayit: 'I' });
+  });
+
+  test('tak seorang anggota pun bisa dibagi: tetap TIDAK_DIDUKUNG', () => {
+    const { SDR: _sdr, ...orang } = suamiIstri().orang;
+    expect(hitung({ ...suamiIstri(), orang }, { tirkah: {} })).toMatchObject({ status: 'TIDAK_DIDUKUNG' });
+  });
+});
