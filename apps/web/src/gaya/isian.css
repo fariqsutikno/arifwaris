@@ -112,3 +112,11 @@ html:has(.kanvas-keluarga){overflow-anchor:none}
 .kemajuan .garis i{display:block;height:100%;background:var(--sukses)}
 @media(prefers-reduced-motion:no-preference){.kemajuan .garis i{transition:width .25s}}
 @media(max-width:560px){.bar-bawah .alasan:has(.kemajuan){flex-basis:100%;max-width:none}}
+
+/* Tempat garis penghubung antar-centang; warna dan huruf dikembalikan karena `.terjawab` juga dipakai periksa.css. */
+.kanvas-keluarga .terjawab,.kanvas-keluarga .kartu-almarhum{position:relative}
+.kanvas-keluarga .terjawab{color:inherit;font-size:inherit;font-weight:inherit}
+/* "Ubah" di pojok judul, supaya baris orang memakai lebar penuh kartu. */
+.kanvas-keluarga .isi:has(.daftar-ringkas)+.aksi-teks{position:absolute;top:6px;right:0}
+.kanvas-keluarga .kartu-almarhum .isi:has(.daftar-ringkas)+.aksi-teks{right:18px}
+.kanvas-keluarga .isi:has(.daftar-ringkas)>:first-child{padding-right:84px}
