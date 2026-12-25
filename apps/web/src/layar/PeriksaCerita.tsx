@@ -25,7 +25,7 @@ export function PilihanMenunggu({ kirim }: { kirim: (aksi: Aksi) => void }) {
           <span>{t('hitung.cerita.hitung_sekarang')}</span><small>{t('hitung.cerita.hitung_sekarang_ket')}</small>
         </button>
       </div>
-      {ditekanKosong && !pilihan && <p className="pesan-galat" role="status">{t('hitung.janin.pilih_dulu')}</p>}
+      {ditekanKosong && !pilihan && <p className="pesan-galat" role="alert">{t('hitung.janin.pilih_dulu')}</p>}
       <div className="chip-deret">
         <button type="button" className="tautan" onClick={() => kirim({ jenis: 'KE_LANGKAH', langkah: 4 })}>{t('umum.kembali_2')}</button>
         <Tombol onClick={lanjut}>{t('umum.lanjut')}</Tombol>

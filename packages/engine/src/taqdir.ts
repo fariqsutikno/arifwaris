@@ -339,8 +339,10 @@ function tanpaTashihJanin(saham: Saham, hasil: HasilOk, haml: Set<IdOrang>, bers
     const ruus = bobot.reduce((a, b) => a + b, 0n) / faktor;
     juzTanpaJanin = kpk(juzTanpaJanin, ruus / fpb(barisIni.sel[kolomDasar]!, ruus));
   }
-  const pembagi = totalKolom.tashih / totalKolom[kolomDasar]! / juzTanpaJanin;
   const idBersama = new Set(kelompokBersama.flatMap(barisIni => barisIni.anggota));
+  // Janin dari ibu yang berbeda bisa sebaris dengan kepala tak sama (satu dan berbilang): tashihnya dilepas sejauh saham tiap janin tetap bulat.
+  const pembagi = Object.entries(saham).filter(([id]) => haml.has(id) && !idBersama.has(id))
+    .reduce((faktor, [, nilai]) => fpb(faktor, nilai), totalKolom.tashih / totalKolom[kolomDasar]! / juzTanpaJanin);
   const kelompok = kelompokBersama.map(barisIni => {
     const jumlahKelompok = Object.values(barisIni.perOrang).reduce((jumlah, selOrang) => jumlah + selOrang.saham, 0n);
     if (jumlahKelompok % pembagi !== 0n) throw new Error('invariant taqdir: saham kelompok bersama tidak habis dibagi saat melepas tashih');

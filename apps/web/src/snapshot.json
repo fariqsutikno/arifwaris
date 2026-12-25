@@ -39647,14 +39647,14 @@
   {
    "kunci": "narasi.taqdir.pembukaan.aqall_pasti",
    "halaman": "narasi",
-   "id": "Setiap ahli waris sekarang diberi bagian yang sudah pasti. Bagian yang turun dari ahli waris yang masih menunggu janin lahir belum pasti, jadi ada yang menerima kurang daripada angka terkecilnya di tabel kemungkinan. Sisanya ditahan ({mauquf}) sampai keadaannya jelas atau para ahli waris berdamai.",
+   "id": "Setiap ahli waris sekarang diberi bagian yang sudah pasti. Bagian yang masih bergantung pada kelahiran janin, baik yang didapat bersama janin maupun yang turun dari ahli waris yang mendapatnya bersama janin, belum dibagikan. Karena itu ada yang menerima kurang daripada angka terkecilnya di tabel kemungkinan. Sisanya ditahan ({mauquf}) sampai keadaannya jelas atau para ahli waris berdamai.",
    "ar": null,
    "versiTerbit": 873
   },
   {
    "kunci": "narasi.langkah.taqdir.belum.dasar_pasti.narasi",
    "halaman": "narasi",
-   "id": "Harta tetap bisa dibagi sekarang. Tiap orang diberi bagian yang sudah pasti ia terima apa pun yang terjadi. Bagian yang turun dari ahli waris yang masih menunggu janin lahir belum pasti, jadi ditahan juga. Semua yang ditahan ({mauquf}) menunggu sampai keadaannya jelas atau para ahli waris berdamai.",
+   "id": "Harta tetap bisa dibagi sekarang. Tiap orang diberi bagian yang sudah pasti ia terima apa pun yang terjadi. Bagian yang masih bergantung pada kelahiran janin, baik yang didapat bersama janin maupun yang turun lewat ahli waris lain, ditahan juga. Semua yang ditahan ({mauquf}) menunggu sampai keadaannya jelas atau para ahli waris berdamai.",
    "ar": null,
    "versiTerbit": 873
   },

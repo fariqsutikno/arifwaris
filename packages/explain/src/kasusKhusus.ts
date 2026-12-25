@@ -36,10 +36,10 @@ export function jelaskanTaqdir(hasil: TaqdirOk, graf: GrafKeluarga, opsi: { kamu
   ] };
 }
 
-/** Semua sumber dilebur (setengah/terburuk) → satu dunia tanpa taqdir luar: tidak ada tabel kemungkinan. */
 /** [R13-15] ada yang diberi kurang daripada kolom kemungkinannya karena bagiannya menunggu janin lahir. */
 export const adaBagianTurunan = (hasil: TaqdirOk): boolean => hasil.jejak.some(langkah => langkah.jenis === 'TAQDIR_PEMBERIAN' && langkah.mitra !== undefined);
 
+/** Semua sumber dilebur (setengah/terburuk) → satu dunia tanpa taqdir luar: tidak ada tabel kemungkinan. */
 export const adaKemungkinanLuar = (hasil: TaqdirOk): boolean => hasil.daftarDunia.some(dunia => Object.keys(dunia.taqdir).length > 0);
 
 function pembukaanTaqdir(hasil: TaqdirOk, graf: GrafKeluarga, sebut: Sebut, penyusun: Penyusun): BagianMunasakhat {

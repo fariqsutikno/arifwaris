@@ -69,6 +69,13 @@ describe('bagian Anak dan Saudara sesudah janin dicatat', () => {
   });
 });
 
+it('dzawil arham dijawab Tidak: janin anak perempuan tetap ada', () => {
+  const putri = tambah(kasusBaru('L'), 'PEWARIS', 'ANAK_PR');
+  const suami = { ...putri.kasus.graf.orang[putri.id]!, id: 'MANTU', jenisKelamin: 'L' as const, idAyah: undefined, idIbu: undefined };
+  const kasus = tambahJanin({ ...putri.kasus, graf: { ...putri.kasus.graf, orang: { ...putri.kasus.graf.orang, MANTU: suami } } } as unknown as Kasus, putri.id, 'MANTU');
+  expect(adaJanin(jawabAdaTidak(kasus, buatBagian('dzawilArham', 'PEWARIS'), false))).toBe(true);
+});
+
 describe('sebutan janin', () => {
   it('janin tidak disebut "Anak laki-laki" dan tidak ikut dinomori bersama anak yang sudah lahir', () => {
     const { kasus, id } = tambah(istriHamil(), 'PEWARIS', 'ANAK_LK');
