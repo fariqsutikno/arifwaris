@@ -11,9 +11,12 @@
   .wadah-pohon, .pohon-pas { overflow: visible !important; }
   .pohon-diskala { width: auto !important; height: calc(var(--tinggi-asli) * var(--skala-cetak, 1)) !important; overflow: hidden; }
   .pohon-diskala>div { transform: scale(var(--skala-cetak, 1)) !important; }
-  /* "Cetak pohon" dari layar penuh: hanya pohonnya, utuh. */
-  body:has(.pohon-penuh) * { visibility: hidden; }
-  body:has(.pohon-penuh) .pohon-penuh, body:has(.pohon-penuh) .pohon-penuh-isi * { visibility: visible; }
+  /* Dialog yang terbuka mengunci gulir body; tanpa ini cetakannya terpotong satu halaman. */
+  body { overflow: visible !important; }
+  /* Dari layar penuh ada dua cetakan: "Cetak pohon" (hanya pohonnya, utuh) dan laporan lewat Ekspor (tanpa pohon layar penuh). */
+  body:not(.cetak-pohon) .pohon-penuh { display: none; }
+  body.cetak-pohon * { visibility: hidden; }
+  body.cetak-pohon .pohon-penuh, body.cetak-pohon .pohon-penuh-isi * { visibility: visible; }
   .pohon-penuh { position: absolute; inset: 0 0 auto; }
   .pohon-penuh-atas, .pohon-penuh-petunjuk, .pohon-penuh-legenda { display: none; }
   .pohon-penuh-panggung { overflow: visible; contain: none; }

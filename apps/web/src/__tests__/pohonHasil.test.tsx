@@ -14,7 +14,7 @@ import { PanelPohon } from '../hasil/PanelPohon';
 import { PohonMuat } from '../hasil/TampilanSinema';
 import { ukurKotak } from '../layar/keluarga/PohonKeluarga';
 import { PohonLayarPenuh } from '../hasil/PohonLayarPenuh';
-import { PenyediaSorot, useSorot, type SorotLangkah } from '../hasil/sorot';
+import { PenyediaSorot, useAtributOrang, useSorot, type SorotLangkah } from '../hasil/sorot';
 import { PohonIsian } from '../layar/keluarga/PohonIsian';
 import { PohonKecil } from '../layar/periksa/PohonKecil';
 import { PanggungPohon } from '../layar/wizard/PanggungPohon';
@@ -270,7 +270,7 @@ it('V6: panggung sinema yang tak muat digulir mendatar ke orang yang disorot, bu
   render(<div className="visual-sinema"><PohonMuat indeks={0}><p className="sorot-langkah">x</p></PohonMuat></div>);
   expect(document.querySelector<HTMLElement>('.pohon-sinema')!.style.overflow).not.toBe('hidden');
   const wadah = gulir.mock.contexts.findIndex(el => (el as Element).className === 'pohon-sinema');
-  expect(gulir.mock.calls[wadah]![0]).toMatchObject({ left: 815 });
+  expect(gulir.mock.calls[wadah]![0]).toMatchObject({ left: 1158 });
 });
 
 it('V10: pilihan harta juga menurut panah atas/bawah', () => {
@@ -280,4 +280,54 @@ it('V10: pilihan harta juga menurut panah atas/bawah', () => {
   expect(radio()[1]!.getAttribute('aria-checked')).toBe('true');
   fireEvent.keyDown(radio()[1]!, { key: 'ArrowUp' });
   expect(radio()[0]!.getAttribute('aria-checked')).toBe('true');
+});
+
+it('V12: aturan garis pohon tidak mengenai ikon tombol di dalam kotak', () => {
+  render(<div className="pohon-baru pohon-hasil aliran"><div className="bagan"><svg /><div className="tempat"><button type="button"><svg className="ikon"><path /><circle /></svg></button></div></div></div>);
+  const ikon = [...document.querySelectorAll('.ikon, .ikon *')];
+  const pemilih = [css('pohonKeluarga.css'), css('wizard.css')].join('').match(/[^{}\n;]*\.bagan[^{}]*?(?:svg|path|circle)(?=\s*\{)/g)!;
+  expect(pemilih.length).toBeGreaterThanOrEqual(5);
+  expect(pemilih.filter(satu => ikon.some(el => el.matches(satu.trim())))).toEqual([]);
+});
+
+it('V13: hanya "Cetak pohon" yang menandai body; sesudah dicetak tandanya dilepas', () => {
+  const cetak = vi.fn(() => expect(document.body.classList.contains('cetak-pohon')).toBe(true));
+  window.print = cetak;
+  render(<PohonLayarPenuh pohon={<p>isi</p>} saatTutup={() => {}} saatEkspor={() => {}} />);
+  fireEvent.click(screen.getByRole('button', { name: 'Bagikan' }));
+  fireEvent.click(screen.getByRole('menuitem', { name: /cetak/i }));
+  expect(cetak).toHaveBeenCalled();
+  act(() => { window.dispatchEvent(new Event('afterprint')); });
+  expect(document.body.classList.contains('cetak-pohon')).toBe(false);
+});
+
+/** Meniru pohon: kelas sorot berasal dari langkah, yang dipasang sesudah panggungnya digambar. */
+function DuaOrang() {
+  const atribut = useAtributOrang();
+  return <><p id="a" {...atribut('a')}>a</p><p id="b" {...atribut('b')}>b</p></>;
+}
+function Panggung({ sorot }: { sorot: SorotLangkah }) {
+  const { setLangkah } = useSorot();
+  useEffect(() => { setLangkah(sorot); }, []);
+  return <div className="visual-sinema"><PohonMuat indeks={0}><DuaOrang /></PohonMuat></div>;
+}
+
+it.each([
+  ['peran pokok', [], 'penyebab', 'mahjub'],
+  ['ujung panah', [['a', 'b', 'menghalangi']], 'ahliWaris', 'ahliWaris'],
+] as const)('V6: yang dipusatkan pokok langkahnya (%s), bukan yang pertama di DOM', (_, panah, peranA, peranB) => {
+  vi.spyOn(Element.prototype, 'clientWidth', 'get').mockReturnValue(400);
+  vi.spyOn(Element.prototype, 'clientHeight', 'get').mockReturnValue(300);
+  vi.spyOn(Element.prototype, 'scrollWidth', 'get').mockReturnValue(3000);
+  vi.spyOn(Element.prototype, 'scrollHeight', 'get').mockReturnValue(1400);
+  vi.spyOn(Element.prototype, 'getBoundingClientRect').mockImplementation(function (this: Element) {
+    const [left, top] = this.id === 'a' ? [100, 50] : this.id === 'b' ? [1500, 700] : [0, 0];
+    const [width, height] = this.id ? [100, 60] : [400, 300];
+    return { left, top, right: left + width, bottom: top + height, width, height } as DOMRect;
+  });
+  const gulir = vi.fn();
+  Element.prototype.scrollBy = gulir;
+  render(<PenyediaSorot><Panggung sorot={{ peran: new Map([['a', peranA], ['b', peranB]]), kolom: undefined, panah: panah.map(satu => [...satu]), ketukan: 1 }} /></PenyediaSorot>);
+  // Keduanya tak muat sekaligus: b (yang terhalang) dipusatkan.
+  expect(gulir.mock.calls[0]![0]).toMatchObject({ left: 1350, top: 580 });
 });

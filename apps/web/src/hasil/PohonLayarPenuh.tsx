@@ -193,7 +193,7 @@ export function PohonLayarPenuh({ pohon, zoomAwal = 1, legenda, sembunyiNominal,
             {menuBagikan && (
               <div className="menu-bagikan-isi" role="menu">
                 <button type="button" role="menuitem" onClick={() => { setMenuBagikan(false); saatEkspor?.(); }}><Ikon nama="unduh" /> {t('hitung.ekspor')}</button>
-                <button type="button" role="menuitem" onClick={() => { setMenuBagikan(false); window.print(); }}><Ikon nama="berkas" /> {t('hitung.cetak_pohon')}</button>
+                <button type="button" role="menuitem" onClick={() => { setMenuBagikan(false); cetakPohon(); }}><Ikon nama="berkas" /> {t('hitung.cetak_pohon')}</button>
               </div>
             )}
           </div>}
@@ -228,6 +228,13 @@ export function TooltipOrang({ dekat, children }: { dekat: HTMLElement; children
     return () => dekat.removeAttribute('aria-describedby');
   }, [dekat]);
   return createPortal(<div ref={kotak} id={id} role="tooltip" className="tooltip tooltip-orang" style={posisi}>{children}</div>, document.body);
+}
+
+/** Kelas di body membedakan cetakan ini dari cetak laporan (cetak.css); dilepas sesudah dialog cetak selesai. */
+function cetakPohon() {
+  document.body.classList.add('cetak-pohon');
+  window.addEventListener('afterprint', () => document.body.classList.remove('cetak-pohon'), { once: true });
+  window.print();
 }
 
 const layarSentuh = (): boolean => !!window.matchMedia?.('(pointer: coarse)').matches;

@@ -12,6 +12,7 @@ import { TabelLangkah } from './TabelLangkah';
 import { terbangkanAngka } from './terbangAngka';
 import { babakDi, selSampai, visualTerakhir, type PeragaBabak, type Posisi } from './urutanLinimasa';
 import type { RingkasanHasil } from './ringkasan';
+import { useSorot, type PeranSorot, type SorotLangkah } from './sorot';
 
 interface Props {
   linimasa: Linimasa;
@@ -111,6 +112,44 @@ export function geseranKeOrang(orang: DOMRect, bidang: DOMRect): { x: number; y:
   return { x: sumbu(orang.left, orang.right, bidang.left, bidang.right), y: sumbu(orang.top, orang.bottom, bidang.top, bidang.bottom) };
 }
 
+/** Peran yang menjadi pokok sebuah langkah, yang paling utama dulu: yang dibahas nasibnya, baru penyebabnya. */
+const URUTAN_POKOK: PeranSorot[] = ['mahjub', 'bukan', 'fardh', 'ashabah', 'dzawilArham', 'ahliWaris', 'penyebab', 'pewaris'];
+
+const bungkus = (daftar: Element[]) => {
+  const kotak = daftar.map(orang => orang.getBoundingClientRect());
+  return { left: Math.min(...kotak.map(k => k.left)), top: Math.min(...kotak.map(k => k.top)), right: Math.max(...kotak.map(k => k.right)), bottom: Math.max(...kotak.map(k => k.bottom)) };
+};
+
+/** Semua yang tersorot bila muat di pandangan; bila tidak, kedua ujung panahnya, lalu peran pokoknya; bila masih tidak,
+ * satu orang: yang ditunjuk panah, atau yang pertama dari peran pokok. */
+function sasaranSorot(sorot: Element[], panah: SorotLangkah['panah'], lebar: number, tinggi: number) {
+  const milik = (ids: string[]) => sorot.filter(orang => ids.includes(orang.getAttribute('data-orang')!));
+  const berpanah = milik(panah.flatMap(([dari, ke]) => [dari, ke]));
+  const pokok = URUTAN_POKOK.map(peran => sorot.filter(orang => orang.classList.contains(`sorot-${peran}`))).find(daftar => daftar.length) ?? sorot;
+  const terdampak = milik(panah.map(([, ke]) => ke));
+  return [sorot, berpanah, pokok].filter(daftar => daftar.length).map(bungkus).find(k => k.right - k.left <= lebar && k.bottom - k.top <= tinggi)
+    ?? bungkus((terdampak.length ? terdampak : pokok).slice(0, 1));
+}
+
+/** Pusatkan di wadah pohon (dua arah), lalu gulir leluhurnya secukupnya bila masih di luar layar (di HP wadahnya tidak menggulir tegak). */
+function gulirKeSorot(wadah: HTMLElement, sorot: Element[], panah: SorotLangkah['panah'], behavior: ScrollBehavior) {
+  let { left, top, right, bottom } = sasaranSorot(sorot, panah, wadah.clientWidth, wadah.clientHeight);
+  for (let el: HTMLElement | null = wadah; el && el !== document.body; el = el.parentElement) {
+    if (el !== wadah && !/auto|scroll/.test(`${getComputedStyle(el).overflowX} ${getComputedStyle(el).overflowY}`) && !el.matches('.visual-sinema')) continue;
+    const pandang = el.getBoundingClientRect();
+    const { x, y } = el === wadah
+      ? { x: (left + right - pandang.left - pandang.right) / 2, y: (top + bottom - pandang.top - pandang.bottom) / 2 }
+      : geseranKeOrang({ left, top, right, bottom } as DOMRect, pandang);
+    // Yang benar-benar tergeser dibatasi ujung gulirnya; leluhur berikutnya menghitung dari posisi sesudahnya.
+    // Dibulatkan: geseran sepersekian piksel membatalkan gulir halus yang sedang berjalan.
+    const dx = Math.round(Math.max(-el.scrollLeft, Math.min(x, el.scrollWidth - el.clientWidth - el.scrollLeft)));
+    const dy = Math.round(Math.max(-el.scrollTop, Math.min(y, el.scrollHeight - el.clientHeight - el.scrollTop)));
+    if (!dx && !dy) continue;
+    el.scrollBy({ left: dx, top: dy, behavior });
+    left -= dx; right -= dx; top -= dy; bottom -= dy;
+  }
+}
+
 /** Pohon lebih lebar dari panggung (390 px) dikecilkan sampai muat, bukan dipotong: langkah ini justru menyatakan siapa yang mewarisi (HSL-100). Garis pohon digambar di ruang lokal, jadi ikut mengecil. */
 const SKALA_POHON_MINIMUM = 0.5;
 export function PohonMuat({ indeks, children }: { indeks: number; children: ReactNode }) {
@@ -121,40 +160,36 @@ export function PohonMuat({ indeks, children }: { indeks: number; children: Reac
     const wadah = luar.current, isi = dalam.current;
     if (!wadah || !isi) return;
     const sesuaikan = () => {
-      isi.style.transform = ''; wadah.style.height = ''; wadah.style.overflow = '';
+      isi.style.transform = ''; wadah.style.height = ''; wadah.style.overflowX = '';
       const lebarAsli = isi.scrollWidth;
       if (!lebarAsli || !wadah.clientWidth) return;
       const skala = Math.max(SKALA_POHON_MINIMUM, Math.min(1, wadah.clientWidth / lebarAsli));
       if (skala === 1) return;
       isi.style.transform = `scale(${skala})`;
       wadah.style.height = `${isi.offsetHeight * skala}px`;
-      // Tata letak asli masih selebar isi, jadi bilah gulir disembunyikan; kecuali pada skala terkecil pun tidak muat.
-      if (lebarAsli * skala <= wadah.clientWidth + 1) wadah.style.overflow = 'hidden';
+      // Tata letak asli masih selebar isi, jadi bilah gulir mendatar disembunyikan; kecuali pada skala terkecil pun tidak muat.
+      if (lebarAsli * skala <= wadah.clientWidth + 1) wadah.style.overflowX = 'hidden';
     };
     sesuaikan();
     window.addEventListener('resize', sesuaikan);
     return () => window.removeEventListener('resize', sesuaikan);
   });
-  // Orang yang dibahas langkah ini (kelas sorot-langkah dipasang sesudah render, jadi diamati) digulirkan ke pandangan hanya bila di luar panggung.
+  // Orang yang dibahas langkah ini digeser ke pandangan. Diikutkan `langkah` sorot, bukan hanya `indeks`: sorotnya dipasang
+  // LangkahDemiLangkah sesudah indeks berganti.
+  const { langkah } = useSorot();
   useEffect(() => {
     const wadah = luar.current;
-    const bidang = wadah?.closest<HTMLElement>('.visual-sinema');
-    if (!wadah || !bidang) return;
-    const gulirKeOrangDibahas = () => {
-      const orang = wadah.querySelector('.sorot-langkah');
-      if (!orang) return false;
-      // Mendatar yang menggulir adalah wadah pohon, tegak yang menggulir adalah bidang visualnya.
-      const behavior = gerakKurang ? 'auto' as const : 'smooth' as const;
-      const { x } = geseranKeOrang(orang.getBoundingClientRect(), wadah.getBoundingClientRect());
-      if (x) wadah.scrollBy({ left: x, behavior });
-      const { y } = geseranKeOrang(orang.getBoundingClientRect(), bidang.getBoundingClientRect());
-      if (y) bidang.scrollBy({ top: y, behavior });
-      return true;
+    if (!wadah) return;
+    const geser = () => {
+      const sorot = [...wadah.querySelectorAll('.sorot-langkah')];
+      if (sorot.length) gulirKeSorot(wadah, sorot, langkah?.panah ?? [], gerakKurang ? 'auto' : 'smooth');
     };
-    if (gulirKeOrangDibahas()) return;
-    const amati = new MutationObserver(() => { if (gulirKeOrangDibahas()) amati.disconnect(); });
-    amati.observe(wadah, { subtree: true, attributes: true, attributeFilter: ['class'] });
+    geser();
+    // Selama papan lama memudar tinggi wadah belum tetap, jadi dipusatkan ulang tiap ukurannya berubah.
+    if (typeof ResizeObserver === 'undefined') return;
+    const amati = new ResizeObserver(geser);
+    amati.observe(wadah);
     return () => amati.disconnect();
-  }, [indeks, gerakKurang]);
+  }, [indeks, langkah, gerakKurang]);
   return <div className="pohon-sinema" ref={luar}><div className="pohon-sinema-isi" ref={dalam}>{children}</div></div>;
 }

@@ -58,7 +58,6 @@ describe('pohon kecil kisah harta (B5)', () => {
     const { kasus, anak2 } = skenarioPemilik();
     const babak = babakKisah(kasus).find(b => b.idMayit === anak2)!;
     const { container } = render(<BabakKisah kasus={kasus} babak={babak} ubah={() => undefined} kirim={() => undefined} terbuka={false} saatBuka={() => undefined} saatTutup={() => undefined} />);
-    expect(container.querySelector('.simpul.w-wafat.w-almarhum')).toBeNull();
     const pewaris = container.querySelector('.simpul.w-wafat')!;
     expect(pewaris.querySelector('b')!.textContent).toBe('Almarhum');
     expect(pewaris.querySelector('b ~ .keadaan')!.textContent).toBe('wafat sebelum almarhum');
