@@ -27,5 +27,11 @@ export const SUSUNAN_CEPAT: SusunanCepat[] = [
 export const kasusDariSusunan = (susunan: Pick<SusunanCepat, 'pewaris' | 'ahliWaris'>): Kasus => {
   const kasus = susunan.ahliWaris.reduce((hasil, kunci) => ({ ...hasil, graf: tambahAhliWaris(hasil.graf, hasil.graf.idPewaris, kunci) }), kasusBaru(susunan.pewaris));
   // Susunan cepat tanpa urutan wafat: pintu pasti "baru", jadi langsung ke langkah Harta.
-  return { ...kasus, pintu: 'baru', jawaban: { [TANDA_DARI_LUAR]: 'susunan' }, saya: null };
+  const disebut = (pola: RegExp) => susunan.ahliWaris.some(kunci => pola.test(kunci));
+  const jawaban = {
+    [TANDA_DARI_LUAR]: 'susunan',
+    ...(!disebut(/^(SUAMI|ISTRI)$/) && { [`pasangan:${kasus.graf.idPewaris}`]: 'tidak' }),
+    ...(!disebut(/^ANAK_/) && { [`anak:${kasus.graf.idPewaris}`]: 'tidak' }),
+  };
+  return { ...kasus, pintu: 'baru', jawaban, saya: null };
 };

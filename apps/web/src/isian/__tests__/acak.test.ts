@@ -17,7 +17,7 @@ import { aturKeadaan, hapusOrang, rapikanOrang, tambahKerabat } from '../perubah
 import { gabungKejadian } from '../waktuWafat';
 import { bagian, isi, lengkapi, pecahan, semua, susun } from './keluargaUji';
 
-const JUMLAH = Number(process.env['ACAK'] ?? 6);
+const JUMLAH = Number(process.env['ACAK'] ?? 8);
 const MODE = ['dasar', 'bersamaan', 'penyebab', 'agama'] as const;
 type Mode = typeof MODE[number];
 const MAKS_ORANG = 7;

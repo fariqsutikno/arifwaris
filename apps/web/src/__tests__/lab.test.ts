@@ -1,5 +1,6 @@
 import { expect, test } from 'vitest';
 import { BATAS_TAMPIL_CARI, SUSUNAN_CEPAT, cariEntri, kasusDariSusunan } from '../lab';
+import { semua } from '../isian/__tests__/keluargaUji';
 import { langkahTerjauh } from '../layar/wizard/validasi';
 import { hitungIsian } from '../checklist';
 import { cari } from '../isian/__tests__/keluargaUji';
@@ -32,4 +33,11 @@ test('susunan cepat tidak menandai dijawab bagian tetap yang slotnya kosong (Aya
 test('susunan cepat sudah menjawab pintu, jadi wizard mulai dari langkah Harta', async () => {
   const { langkahTerjauh } = await import('../layar/wizard/validasi');
   expect(langkahTerjauh(kasusDariSusunan(SUSUNAN_CEPAT[0]!))).toBe(2);
+});
+
+test('susunan cepat tidak menanyakan lagi kerabat yang tidak disebut; yang tersisa hanya orang tua', () => {
+  for (const susunan of SUSUNAN_CEPAT) {
+    const kurang = semua(kasusDariSusunan(susunan)).filter(p => p.kurang !== null);
+    expect(kurang.filter(p => p.bentuk !== 'tetap' && !/^(agama|sebab):/.test(p.id)).map(p => `${susunan.kunci} ${p.id}`)).toEqual([]);
+  }
 });

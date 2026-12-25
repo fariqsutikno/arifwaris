@@ -81,7 +81,6 @@ export function Wizard({ keadaan, kirim }: { keadaan: KeadaanAplikasi; kirim: (a
   };
   const aksiPeriksa = !periksa ? null : {
     keluarga: { label: t('hitung.periksa.lihat_di_keluarga'), sebagai: 'tautan' as const },
-    urutan: { label: t('hasil.titipan.pastikan'), sebagai: 'tombol' as const },
     pastikan: { label: t('hasil.titipan.pastikan'), sebagai: 'tombol' as const },
     kemungkinan: { label: t('hitung.periksa.hitung_kemungkinan'), sebagai: 'tombol' as const },
     hitung: { label: t('hitung.periksa.hitung'), sebagai: 'tombol' as const },
