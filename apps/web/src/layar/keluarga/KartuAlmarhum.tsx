@@ -31,7 +31,7 @@ export function KartuAlmarhum({ kasus, daftarKartu, nomor, aktif, gambarAktif, s
       <section className={beres ? 'kartu-almarhum beres' : 'kartu-almarhum menunggu'} aria-label={judul}>
         <span className="cek">{beres ? <Ikon nama="benar" ukuran={15} /> : nomor + 1}</span>
         <div className="isi"><b>{judul}</b>{beres && rincian.length ? <DaftarRingkas orang={rincian} />
-          : <span>{beres ? t('hitung.isian.kartu.tanpa_tambahan') : t('hitung.isian.kartu.menunggu', { nama: sebelumnya })}</span>}</div>
+          : <span>{beres ? t('hitung.isian.kartu.tanpa_tambahan') : nomor ? t('hitung.isian.kartu.menunggu', { nama: sebelumnya }) : t('hitung.isian.kartu.belum_lengkap')}</span>}</div>
         {beres && <button type="button" className="aksi-teks" aria-label={t('hitung.isian.kartu.ubah', { nama: M })} onClick={() => saatUbah(daftar[0]!.id)}>
           <Ikon nama="pensil" ukuran={15} />{t('hitung.isian.baris.ubah')}</button>}
       </section>

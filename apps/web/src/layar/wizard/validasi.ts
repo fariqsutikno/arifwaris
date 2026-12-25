@@ -4,7 +4,7 @@
 import { kerabatDari } from '../../keadaanOrang';
 import { labelMayit, mayitTanpaAhliWaris } from '../../latihan';
 import type { Kasus } from '../../kasus';
-import { ringkasKelengkapan, type Pertanyaan } from '../../isian/pertanyaan';
+import { ringkasKelengkapan, TANDA_LAYAR_BARU, type Pertanyaan } from '../../isian/pertanyaan';
 import { statusKeluarga } from '../../statusKeluarga';
 import { t } from '../../terjemah';
 
@@ -31,11 +31,13 @@ function alasanKeluargaBelumLengkap(kasus: Kasus): string | null {
 }
 
 /**
- * Pertanyaan yang menahan kasus di luar langkah Keluarga (riwayat, tautan, stepper, Periksa). Kasus yang lengkap menurut
- * isian lama tidak ditahan; pertanyaan yang belum pernah ada baru ditagih saat langkah Keluarga dibuka lagi.
+ * Pertanyaan yang menahan kasus di luar langkah Keluarga (riwayat, tautan, stepper, Periksa). Kasus yang belum pernah diubah
+ * di layar baru dan lengkap menurut isian lama tidak ditahan; pertanyaan barunya ditagih saat langkah Keluarga dibuka lagi.
  */
-export const penahanKeluarga = (kasus: Kasus): Pertanyaan | null =>
-  (statusKeluarga(kasus).pertama ? ringkasKelengkapan(kasus).pertama : null);
+export function penahanKeluarga(kasus: Kasus): Pertanyaan | null {
+  if (!kasus.jawaban?.[TANDA_LAYAR_BARU] && !statusKeluarga(kasus).pertama) return null;
+  return ringkasKelengkapan(kasus).pertama;
+}
 
 /** Langkah terjauh yang boleh dibuka: langkah pertama yang belum lengkap, atau hasil bila semua lengkap. */
 export function langkahTerjauh(kasus: Kasus | null): number {

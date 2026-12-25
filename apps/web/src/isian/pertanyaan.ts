@@ -457,6 +457,9 @@ function tanyaSebabWafat(l: Lembar, calon: IdOrang[]): void {
 
 // ─── Kelengkapan ──────────────────────────────────────────────────────────────
 
+/** Ditaruh di `jawaban` begitu layar Keluarga baru mengubah kasus; ikut tersimpan, dan tanpa ":" tidak pernah dibuang. */
+export const TANDA_LAYAR_BARU = 'layarBaru';
+
 /** Satu bacaan untuk bar bawah, syarat lanjut, dan status Periksa. */
 export function ringkasKelengkapan(kasus: Kasus): { sisa: number; pertama: Pertanyaan | null; adaKerabatHidup: boolean } {
   const belum = daftarKartu(kasus).flatMap(kartu => kartu.daftar).filter(p => p.kurang !== null);

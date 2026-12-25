@@ -1,10 +1,16 @@
 // Langkah Keluarga, satu kartu per almarhum: menekan tombol yang benar-benar ada, lewat Wizard. Yang dijaga: pilihan yang
 // ditekan terpilih atau menjelaskan kenapa tidak bisa, tidak ada yang hilang diam-diam, dan tidak ada nama kunci yang bocor.
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
 import { fireEvent, render, screen, within } from '@testing-library/react';
 import { useState } from 'react';
 import type { KunciAhliWaris } from '@waris/engine';
 import { beforeEach, expect, test } from 'vitest';
 import { ubahNama } from '../checklist';
+import { jawabHalLain } from '../halLain';
+import { isiBarisTetap, jawabAdaTidak, jawabKamu, slotTetap } from '../isianBagian';
+import { bagianLengkap, daftarBagian } from '../kelompok';
+import { penahanKeluarga } from '../layar/wizard/validasi';
 import { dariJson, kasusBaru, keJson, type Kasus } from '../kasus';
 import { keadaanAwal, pengurangKeadaan, type Aksi, type KeadaanAplikasi } from '../keadaan';
 import { daftarKartu } from '../isian/pertanyaan';
@@ -378,3 +384,96 @@ test.each([1, 2, 3, 4, 5, 6])('klik acak %i: yang tampil tidak hilang, yang dite
     }
   }
 }, 60000);
+
+// ─── Putaran 1 ────────────────────────────────────────────────────────────────
+
+/** Kasus yang lengkap menurut isian lama: pasangan dan anak tidak ada, ayah dan ibu hidup, tanpa jawaban layar baru. */
+function lengkapLama(): Kasus {
+  let kasus = ahmad();
+  for (let putaran = 0; putaran < 30; putaran++) {
+    const bagian = daftarBagian(kasus).find(satu => !bagianLengkap(kasus, satu));
+    if (!bagian) return kasus;
+    if (bagian.jenis === 'orangTua') for (const kunci of slotTetap(kasus, bagian)) kasus = isiBarisTetap(kasus, bagian, kunci, 'hidup');
+    else if (bagian.jenis === 'halLain') kasus = jawabHalLain(kasus, bagian.milik, false);
+    else if (bagian.jenis === 'kamu') kasus = jawabKamu(kasus, null);
+    else kasus = jawabAdaTidak(kasus, bagian, false);
+  }
+  throw new Error('tidak konvergen');
+}
+const muatUlang = (kasus: Kasus): Kasus => {
+  const baca = dariJson(keJson(kasus));
+  if (!baca.berhasil) throw new Error(baca.pesan);
+  return baca.kasus;
+};
+
+test('kasus lama yang lengkap tidak ditahan, juga sesudah dimuat ulang', () => {
+  expect(penahanKeluarga(lengkapLama())).toBeNull();
+  expect(penahanKeluarga(muatUlang(lengkapLama()))).toBeNull();
+});
+
+test('kasus lama yang diubah di layar baru ditahan menurut aturan baru, juga sesudah dimuat ulang', () => {
+  buka(lengkapLama());
+  jawab('Tidak'); jawab('Tidak');
+  while (!terbuka()!.textContent!.includes('beragama Islam')) {
+    if (within(terbuka()!).queryByRole('radio', { name: 'Tidak' })) jawab('Tidak'); else tekan(kaki());
+  }
+  tekan(within(terbuka()!).getAllByRole('radio')[1]!);   // "Tidak semuanya", tanpa mencentang siapa pun
+  expect(penahanKeluarga(kini)).not.toBeNull();
+  expect(penahanKeluarga(muatUlang(kini))).not.toBeNull();
+});
+
+test('mengubah keadaan orang saja (tanpa jawaban tercatat) sudah membuat aturan baru berlaku sesudah muat ulang', () => {
+  buka(lengkapLama());
+  tekan(within(terbuka()!).getByRole('radio', { name: 'Tidak' }));
+  expect(penahanKeluarga(muatUlang(kini))).not.toBeNull();
+});
+
+const tekanSungguhan = (sasaran: HTMLElement) => { sasaran.focus(); tekan(sasaran); };
+const anakLaki = () => { buka(); jawab('Tidak'); jawab('Ya'); tambah('Anak laki-laki'); };
+
+test('menghapus orang terakhir: fokus pindah ke pertanyaannya', () => {
+  anakLaki();
+  tekanSungguhan(tombol('Hapus Anak laki-laki'));
+  expect(document.activeElement?.id).toBe('tanya-aktif');
+});
+
+test('menghapus lewat dialog: fokus pindah ke pertanyaannya', () => {
+  buka(denganAliBercucu());
+  tekan(tombol('Ubah jawaban: Apakah Ahmad punya anak?'));
+  tekan(tombol('Ubah Ali'));
+  tekanSungguhan(tombol('Hapus Ali'));
+  tekanSungguhan(tombol('Ya, hapus'));
+  expect(document.activeElement?.id).toBe('tanya-aktif');
+});
+
+test('"−" yang jadi tersembunyi: fokus tidak tertinggal di sana', () => {
+  anakLaki(); tekan(pilihan(orang('Anak laki-laki'), 'Masih hidup')); tambah('Anak laki-laki');
+  tekanSungguhan(tombol('Kurangi Anak laki-laki'));
+  expect(document.activeElement?.closest('[hidden]')).toBeNull();
+  expect(document.activeElement).not.toBe(document.body);
+});
+
+test('menekan pilihan terkunci mengubah isi status', () => {
+  buka(); keOrangTua(); wafat('Ayah', 'Bersamaan'); wafat('Ibu', 'Sesudah Ahmad');
+  const status = () => [...orang('Ibu').querySelectorAll('[role=status]')].map(satu => satu.textContent).join('|');
+  const terkunci = pilihan(orang('Ibu'), 'Tidak ada yang tahu');   // membuka barisnya dulu
+  const sebelum = status();
+  tekan(terkunci);
+  expect(status()).not.toBe(sebelum);
+  expect(status()).toContain('Ayah');
+});
+
+test('kartu pertama yang belum lengkap tidak menyebut "sesudah keluarga" tanpa nama', () => {
+  const dasar = lengkapi(ayahWafatBelakangan());
+  const { 'sebab:PEWARIS': _lama, ...jawaban } = dasar.jawaban!;
+  buka({ ...dasar, jawaban });
+  const ubahHasan = screen.queryByRole('button', { name: 'Ubah keluarga Hasan' });
+  tekan(ubahHasan!);
+  expect(document.querySelector('.kartu-almarhum.menunggu .isi')!.textContent).not.toContain('Ditanyakan sesudah keluarga');
+});
+
+test('CSS: pilihan terkunci di Ya/Tidak tampak terkunci, tanpa aturan mati', () => {
+  const css = readFileSync(join(__dirname, '..', 'gaya', 'isian.css'), 'utf8');
+  expect(css).toMatch(/\.ya-tidak button\[aria-disabled=true\]/);
+  expect(css).not.toMatch(/\.kanvas-keluarga (html|\.kanvas-keluarga)/);
+});

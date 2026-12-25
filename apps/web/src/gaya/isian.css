@@ -28,15 +28,12 @@
 .kanvas-keluarga .tanya-terbuka .orang{position:relative;display:block}
 .kanvas-keluarga .tanya-terbuka .orang>.hapus{position:absolute;top:6px;right:10px;margin:0}
 /* Pilihan yang belum bisa dipakai: tetap tampil dan terbaca, garisnya putus-putus, alasannya di bawah. */
-.kanvas-keluarga .seg button[aria-disabled=true]{border-style:dashed;color:var(--ink-muted);background:none;cursor:help}
+.kanvas-keluarga .seg button[aria-disabled=true],.kanvas-keluarga .ya-tidak button[aria-disabled=true]{border-style:dashed;color:var(--ink-muted);background:none;cursor:help}
 .kanvas-keluarga .alasan-kunci{margin:0;font-size:14px;line-height:1.5;color:var(--ink-muted)}
 .kanvas-keluarga .alasan-kunci.salah{color:var(--ls-jingga-tinta)}
+.kanvas-keluarga .alasan-kunci:empty{position:absolute}
 .kanvas-keluarga .kapan p{margin:0}
 .kanvas-keluarga .tak-terpotong{white-space:nowrap}
-/* Penahan gulir bawaan browser berpegangan pada elemen di bawah isian sehingga halaman meloncat; diganti tahanPosisi (main.tsx). */
-.kanvas-keluarga html{overflow-anchor:none}
-/* Ruang cadangan: isian yang memendek di dasar halaman tidak menarik tombolnya turun. */
-.kanvas-keluarga .kanvas-keluarga{padding-bottom:140px}
 /* Judul orang + "Beri nama" dalam satu baris setinggi kolom isiannya. */
 .kanvas-keluarga .judul-bernama{display:flex;align-items:first baseline;gap:2px 12px;min-height:44px;min-width:0}
 .kanvas-keluarga .judul-bernama .judul,.kanvas-keluarga span.judul{display:flex;flex-direction:column;gap:1px;min-width:0}

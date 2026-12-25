@@ -41365,6 +41365,13 @@
    "id": "penyebab wafat {orang}",
    "ar": null,
    "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.isian.kartu.belum_lengkap",
+   "halaman": "hitung",
+   "id": "Masih ada yang belum diisi.",
+   "ar": null,
+   "versiTerbit": 873
   }
  ]
 }

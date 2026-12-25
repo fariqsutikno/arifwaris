@@ -7,7 +7,7 @@ import { createPortal } from 'react-dom';
 import type { IdOrang } from '@waris/engine';
 import type { Kasus } from '../../kasus';
 import { daftarAlmarhum } from '../../keadaanDasar';
-import { daftarKartu, ringkasKelengkapan, type Pertanyaan } from '../../isian/pertanyaan';
+import { daftarKartu, ringkasKelengkapan, TANDA_LAYAR_BARU, type Pertanyaan } from '../../isian/pertanyaan';
 import { rapikanOrang } from '../../isian/perubahan';
 import { sebutan } from '../../isian/sebutan';
 import { t } from '../../terjemah';
@@ -41,6 +41,7 @@ export function LangkahKeluarga({ kasus, ubah, tertahan, fokusOrang, fokusTanya,
   /** Pertanyaan yang muncul akibat mengubah jawaban lama → kalimat sebabnya. */
   const [baru, setBaru] = useState<Record<string, string>>({});
   const [ditunda, setDitunda] = useState<Ditunda | null>(null);
+  const [dipakai, setDipakai] = useState(0);
 
   const kartu = daftarKartu(kasus);
   const semua = kartu.flatMap(satu => satu.daftar);
@@ -60,6 +61,11 @@ export function LangkahKeluarga({ kasus, ubah, tertahan, fokusOrang, fokusTanya,
     const p = fokusOrang && semua.find(satu => satu.orang.includes(fokusOrang.id));
     if (p) { setDibuka(p.id); setDisorot(fokusOrang.id); }
   }, [fokusOrang?.id, fokusOrang?.kali]);
+  // Yang ditekan bisa ikut hilang (Hapus, "−"); fokusnya jangan jatuh ke body.
+  useEffect(() => {
+    const fokus = document.activeElement;
+    if (dipakai && (fokus === document.body || fokus?.closest('[hidden]'))) document.getElementById('tanya-aktif')?.focus({ preventScroll: true });
+  }, [dipakai]);
   const tertahanAwal = useRef(tertahan);
   useEffect(() => {
     if (tertahan === tertahanAwal.current) return;
@@ -77,7 +83,8 @@ export function LangkahKeluarga({ kasus, ubah, tertahan, fokusOrang, fokusTanya,
   };
   const pakai = (sesudah: Kasus) => {
     // Tanda merah tetap sampai barisnya dibenahi; kalau hilang serentak, baris di bawahnya bergeser.
-    ubah(() => sesudah); setDitahan(false); setDisorot(null);
+    ubah(() => ({ ...sesudah, jawaban: { ...sesudah.jawaban, [TANDA_LAYAR_BARU]: 'ya' } })); setDitahan(false); setDisorot(null);
+    setDipakai(kali => kali + 1);
     if (!aktif) return;
     const daftarBaru = daftarKartu(sesudah).flatMap(satu => satu.daftar);
     setBaru(lama => sebabPertanyaanBaru(semua, daftarBaru, aktif, lama));

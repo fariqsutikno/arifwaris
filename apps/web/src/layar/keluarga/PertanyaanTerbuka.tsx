@@ -140,7 +140,9 @@ function Pilihan({ label, pilihan, terpilih, saatPilih, salah, kelas = 'ya-tidak
           onClick={() => { setDitekan(kunci ?? null); if (!kunci) saatPilih(nilai); }}>{teks}</button>;
       })}
     </div>
-    {alasan.map((satu, nomor) => <p key={satu} id={`${id}-${nomor}`} className={ditekan === satu ? 'alasan-kunci salah' : 'alasan-kunci hanya-pembaca'} role="status">{satu}</p>)}
+    {alasan.map((satu, nomor) => <p key={satu} id={`${id}-${nomor}`} className="hanya-pembaca">{satu}</p>)}
+    {/* Wadahnya sudah ada sebelum ditekan, supaya isinya yang baru diumumkan. */}
+    {alasan.length > 0 && <p className="alasan-kunci salah" role="status">{ditekan && alasan.includes(ditekan) ? ditekan : ''}</p>}
   </>;
 }
 
