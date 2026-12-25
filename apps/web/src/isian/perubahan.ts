@@ -294,12 +294,16 @@ function catatBersebelahan(kasus: Kasus, pertama: IdOrang, kedua: IdOrang): Kasu
 function jawabOrangTua(kasus: Kasus, anak: IdOrang, slot: 'idAyah' | 'idIbu', idTanya: string, nilai: string): Kasus {
   const { [slot]: lama, ...sisa } = kasus.graf.orang[anak]!;
   // "Orang lain" ditekan lagi: orang lain yang sudah dicatat dipertahankan.
-  const dipertahankan = nilai === 'lain' && kasus.jawaban?.[idTanya] === 'lain' && lama ? { [slot]: lama } : {};
+  // Penghubungnya juga: itu yang menandai ia saudara sebapak atau seibu, dan diisi begitu orang tuanya ditanyakan.
+  const dipertahankan = nilai === 'lain' && lama && (kasus.jawaban?.[idTanya] === 'lain' || kasus.graf.orang[lama]!.penghubung) ? { [slot]: lama } : {};
   const orang: GrafKeluarga['orang'][string] = nilai === 'lain' ? { ...sisa, ...dipertahankan } : { ...sisa, [slot]: nilai };
   const hasil = { ...kasus, graf: { ...kasus.graf, orang: { ...kasus.graf.orang, [anak]: orang } } };
   const dipilih = hasil.graf.orang[anak]![slot];
-  return selaraskanAnakSiapa(lama && lama !== dipilih ? lepaskanSaudara(hasil, anak, slot, lama) : hasil, anak, slot, dipilih);
+  return selaraskanAnakSiapa(lama && lama !== dipilih ? tanpaPenghubungLama(lepaskanSaudara(hasil, anak, slot, lama), lama) : hasil, anak, slot, dipilih);
 }
+
+/** Penghubung yang digantikan orang sungguhan dibuang, kecuali masih dipakai saudaranya. */
+const tanpaPenghubungLama = (kasus: Kasus, lama: IdOrang): Kasus => (kasus.graf.orang[lama]?.penghubung ? hapusOrangDariKasus(kasus, lama) : kasus);
 
 /**
  * Jawaban "orang tuanya sama" berlaku untuk orang tua yang lama; begitu diganti, tautan yang dibuatnya dilepas supaya
@@ -338,12 +342,15 @@ function selaraskanAnakSiapa(kasus: Kasus, anak: IdOrang, slot: 'idAyah' | 'idIb
 
 export function jawabAnakSiapa(kasus: Kasus, p: Pertanyaan, id: IdOrang, ya: boolean): Kasus {
   const slot = kasus.graf.orang[p.milik]!.jenisKelamin === 'L' ? 'idAyah' : 'idIbu';
-  const { [slot]: _lama, ...sisa } = kasus.graf.orang[id]!;
-  const orang = { ...kasus.graf.orang, [id]: ya ? { ...sisa, [slot]: p.milik } : sisa };
+  const { [slot]: tercatat, ...sisa } = kasus.graf.orang[id]!;
+  // "Bukan" tidak memutus penghubung: ia tetap saudara sebapak atau seibu yang orang tuanya belum disebut.
+  const penghubung = tercatat && kasus.graf.orang[tercatat]!.penghubung ? tercatat : undefined;
+  const orang = { ...kasus.graf.orang, [id]: ya ? { ...sisa, [slot]: p.milik } : penghubung ? kasus.graf.orang[id]! : sisa };
   // Pilihan ibu atau ayah di kartu orang itu sendiri ikut, supaya kedua kartu tidak bertentangan.
   const pilihan = `${slot === 'idAyah' ? 'ayah' : 'ibu'}:${id}`;
   const lama = kasus.jawaban?.[pilihan];
-  return catat({ ...kasus, graf: { ...kasus.graf, orang } }, { [`anakSiapa:${p.milik}:${id}`]: ya ? 'ya' : 'tidak',
+  const hasil = { ...kasus, graf: { ...kasus.graf, orang } };
+  return catat(ya && penghubung ? tanpaPenghubungLama(hasil, penghubung) : hasil, { [`anakSiapa:${p.milik}:${id}`]: ya ? 'ya' : 'tidak',
     ...(lama !== undefined && (ya || lama === p.milik) ? { [pilihan]: ya ? p.milik : 'lain' } : {}) });
 }
 

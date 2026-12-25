@@ -83,3 +83,54 @@ describe('C1: anak yang sudah tercatat dipilih, bukan dicatat dua kali, untuk or
     expect(bagian(lengkapi(k))).toEqual({ [saudara]: '1/1' });
   });
 });
+
+describe('I1: ayah atau ibu yang sudah tercatat sebagai suami atau istri dipilih, bukan dicatat dua kali [KB 00 konvensi 4]', () => {
+  test('ibu lalu saudari seibu wafat: suami ibu ditawarkan sebagai ayah saudari', () => {
+    let k = berharta(720n);
+    let ibu: IdOrang; let saudari: IdOrang; let suami: IdOrang;
+    [k, ibu] = tetap(k, PW, 'IBU', 'sesudah');
+    k = lengkapi({ ...k, jawaban: { ...k.jawaban, [`saudara:${PW}`]: 'ya' } });
+    [k, saudari] = tambah(k, `saudara:${PW}`, 'SAUDARI_SEIBU', 'sesudah');
+    [k, suami] = tambah(k, `pasangan:${ibu}`, 'SUAMI');
+    expect(tanya(k, `ayah:${saudari}`).pilihan!.map(([nilai]) => nilai)).toEqual([suami, 'lain']);
+    k = pilih(k, `ayah:${saudari}`, suami);
+    expect(k.graf.orang[saudari]!.idAyah).toBe(suami);
+    expect(Object.values(k.graf.orang).filter(o => o.penghubung && !Object.values(k.graf.orang).some(a => a.idAyah === o.id || a.idIbu === o.id))).toEqual([]);
+    expect(Object.keys(bagian(lengkapi(k)))).toEqual([suami]);
+  });
+
+  test('ayah lalu saudari sebapak wafat: ibu tiri ditawarkan, ibu almarhum tidak; saudara sebapak lain ditanyakan', () => {
+    let k = berharta(720n);
+    let ayah: IdOrang; let ibu: IdOrang; let saudari: IdOrang; let saudara: IdOrang; let ibuTiri: IdOrang;
+    [k, ayah] = tetap(k, PW, 'AYAH', 'sesudah');
+    [k, ibu] = tetap(k, PW, 'IBU');
+    k = lengkapi({ ...k, jawaban: { ...k.jawaban, [`saudara:${PW}`]: 'ya' } });
+    [k, saudari] = tambah(k, `saudara:${PW}`, 'SAUDARI_SEBAPAK', 'sesudah');
+    expect(idTanya(k)).not.toContain(`ibu:${saudari}`);
+    [k, saudara] = tambah(k, `saudara:${PW}`, 'SAUDARA_SEBAPAK');
+    // Dicatat sebagai saudara sebapak: sudah pasti ibunya bukan ibu almarhum.
+    expect(idTanya(k).filter(id => id.startsWith(`anakSiapa:${ibu}`))).toEqual([]);
+    k = pilih(k, `nikah:${ayah}:${ibu}`, 'ya');
+    [k, ibuTiri] = tambah(k, `pasangan:${ayah}`, 'ISTRI');
+    expect(tanya(k, `ibu:${saudari}`).pilihan!.map(([nilai]) => nilai)).toEqual([ibuTiri, 'lain']);
+    k = pilih(k, `ibu:${saudari}`, ibuTiri);
+    const p = tanya(k, `anakSiapa:${ibuTiri}:${ayah}`);
+    expect([p.calon, p.kurang === null]).toEqual([[saudara], false]);
+    const bukan = anakSiapa(k, p.id, saudara, false);
+    expect(tanya(bukan, p.id).kurang).toBeNull();
+    expect(idTanya(bukan).filter(id => id.startsWith(`anakSiapa:${ibu}`))).toEqual([]);
+    k = anakSiapa(k, p.id, saudara, true);
+    expect(k.graf.orang[saudara]!.idIbu).toBe(ibuTiri);
+  });
+
+  test('"Siapa ibunya?" belum dijawab: ibunya tidak ditanyakan untuk kedua kalinya di pertanyaan orang tua', () => {
+    let k = berharta(720n);
+    let istri: IdOrang; let anak: IdOrang;
+    [k, istri] = tambah(k, `pasangan:${PW}`, 'ISTRI');
+    [k, anak] = tambah(k, `anak:${PW}`, 'ANAK_LK', 'sesudah');
+    expect(idTanya(k)).toContain(`ibu:${anak}`);
+    expect(idTanya(k)).not.toContain(`orangTua:${anak}`);
+    expect(tanya(pilih(k, `ibu:${anak}`, 'lain'), `orangTua:${anak}`).kunci).toEqual(['IBU']);
+    expect(idTanya(pilih(k, `ibu:${anak}`, istri))).not.toContain(`orangTua:${anak}`);
+  });
+});

@@ -53,6 +53,20 @@ export function ditanyaDiKartuSendiri(kasus: Kasus, ortu: IdOrang, ortuLain: IdO
   return urutan.includes(ortu) && urutan.includes(ortuLain) && urutan.indexOf(ortuLain) < urutan.indexOf(ortu);
 }
 
+/**
+ * Apakah `ortu` mungkin orang tua `anak` yang belum disebut. Saudara sebapak atau seibu dicatat dengan penghubung: orangnya
+ * belum disebut, tetapi pasti bukan orang tua saudara tempat ia dicatat. Saudara yang orang tuanya baru dipilih lewat
+ * pertanyaan tidak membawa kepastian itu.
+ */
+export function mungkinOrangTuanya({ graf: { orang }, jawaban }: Kasus, anak: IdOrang, slot: 'idAyah' | 'idIbu', ortu: IdOrang): boolean {
+  const tercatat = orang[anak]![slot];
+  if (!tercatat) return true;
+  if (!orang[tercatat]!.penghubung) return false;
+  const [slotLain, siapa] = slot === 'idAyah' ? ['idIbu', 'ayah'] as const : ['idAyah', 'ibu'] as const;
+  return !Object.values(orang).some(saudara => saudara[slot] === ortu && saudara[slotLain] === orang[anak]![slotLain]
+    && !jawaban?.[`${siapa}:${saudara.id}`] && !jawaban?.[`anakSiapa:${ortu}:${saudara.id}`]);
+}
+
 /** `idIbu` diisi: hanya janin ibu itu yang dikeluarkan. */
 export const tanpaJanin = (kasus: Kasus, idIbu?: IdOrang): Kasus => ({ ...kasus, graf: { ...kasus.graf,
   orang: Object.fromEntries(Object.entries(kasus.graf.orang).filter(([, o]) => o.statusHidup !== 'dalamKandungan' || (idIbu !== undefined && o.idIbu !== idIbu))) } });
