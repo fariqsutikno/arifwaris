@@ -15,6 +15,7 @@ import { kasusBaru, rapikanKeadaan, type Kasus } from '../kasus';
 import { Hasil } from '../layar/Hasil';
 import { JawabKeadaan } from '../layar/periksa/JawabKeadaan';
 import { Wizard } from '../layar/Wizard';
+import { KisahHarta } from '../layar/periksa/KisahHarta';
 import { PohonIsian } from '../layar/keluarga/PohonIsian';
 import { LangkahHarta } from '../layar/wizard/LangkahHarta';
 
@@ -262,4 +263,38 @@ test('kelompok yang wafat belakangan (tanpa kelompok pertama): tidak saling mewa
   if (tampil.jenis !== 'munasakhat' || tampil.hasil.status !== 'OK') throw new Error(tampil.jenis);
   // Ahmad: istri 15 juta, tiap anak 52,5 juta. Ali → Nenek 1/6, Umar 5/6; istri → Nenek 1/6, Umar 5/6.
   expect(Object.fromEntries(Object.entries(tampil.hasil.nominal).filter(([, rp]) => rp > 0n))).toEqual({ [berumar.id]: 108_750_000n, [nenek.id]: 11_250_000n });
+});
+
+// ─── Kalimat Periksa ──────────────────────────────────────────────────────────
+
+const kisah = (kasus: Kasus) => render(<KisahHarta kasus={kasus} ubah={() => undefined} kirim={() => undefined} />).container.textContent!;
+
+test('yang wafat bersamaan tidak disebut wafat sebelumnya; disebut sekali sebagai wafat bersamaan', () => {
+  const { kasus, ali } = ahmadDanAli();
+  const teks = kisah(lengkapi(kasus));
+  expect(teks).not.toContain(`${sebutan(kasus, ali)} wafat.Sebelum`);
+  expect(teks).not.toMatch(/Ali wafat\.|Ali[^.]*sudah wafat sebelumnya/);
+  expect(teks.match(/wafat dalam kejadian yang sama/g)).toHaveLength(1);
+  expect(teks).toMatch(/Almarhum dan Ali wafat dalam kejadian yang sama/);
+  expect(teks).not.toContain('wafat sebelum almarhumAli');   // pohon kecil babak
+});
+
+test('babak kelompok yang wafat belakangan tidak menyebut rekannya wafat sebelumnya', () => {
+  const dasar = keluargaAhmad();
+  const lanjutan = denganAhliWarisLanjutan(dasar.kasus, dasar.umar, dasar.istri);
+  const berurutan = wafatSesudah(wafatSesudah(lanjutan.kasus, dasar.istri), dasar.umar);
+  const kasus = lengkapi(gabungKejadian(berurutan, dasar.istri, dasar.umar, 'serentak'));
+  kisah(kasus);
+  const cerita = screen.getAllByTestId('narasi').map(satu => satu.textContent ?? '');
+  const sudahTiada = cerita.flatMap(teks => teks.split('.').filter(kalimat => kalimat.includes('sudah wafat sebelumnya')));
+  // Babak Umar tidak menyebut ibunya, dan babak ibunya tidak menyebut Umar.
+  expect(cerita).toHaveLength(3);
+  expect(sudahTiada.join()).not.toMatch(/Umar|(^|,) Istri sudah/);
+});
+
+test('catatan "harta orang lain dihitung terpisah" tidak tampil bila harta yang wafat bersamaan ikut dibagi', () => {
+  const { kasus, ali } = ahmadDanAli();
+  expect(kisah(lengkapi(kasus))).toContain('dihitung terpisah');
+  cleanup();
+  expect(kisah(lengkapi(aturHartaBersamaan(kasus, ali, JUTA_120)))).not.toContain('dihitung terpisah');
 });

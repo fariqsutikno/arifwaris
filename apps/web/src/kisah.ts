@@ -6,6 +6,7 @@ import type { IdOrang, KeadaanGharqa } from '@waris/engine';
 import type { Kasus, Peristiwa, TanggalKira } from './kasus';
 import { daftarDzawilArham, hitungIsian } from './checklist';
 import { daftarAlmarhum } from './keadaanOrang';
+import { kelompokBersama } from './isian/waktuWafat';
 import { posisiWafat } from './urutan';
 
 export type KeadaanSaat = 'pusat' | 'hidup' | 'mati' | 'tahu';
@@ -54,7 +55,7 @@ export function keadaanSaat(kasus: Kasus, id: IdOrang, idMayitBabak: IdOrang): K
 export function kematianSebelum(kasus: Kasus): IdOrang[] {
   const pemilik = kasus.graf.idPewaris;
   return [...pasanganDari(kasus, pemilik), ...anakDari(kasus, pemilik), ...orangTuaDari(kasus, pemilik)]
-    .filter(id => kasus.graf.orang[id]!.statusHidup === 'wafat');
+    .filter(id => kasus.graf.orang[id]!.statusHidup === 'wafat' && !kelompokBersama(kasus, pemilik, id));
 }
 
 export function jedaTahun(a?: TanggalKira, b?: TanggalKira): number | null {

@@ -9,6 +9,7 @@ import type { Aksi } from '../../keadaan';
 import { namaSingkat } from '../../keadaanOrang';
 import { posisiWafat, wakilKejadian } from '../../urutan';
 import { kematianSebelum, type BabakKisah as DataBabak } from '../../kisah';
+import { kelompokBersama } from '../../isian/waktuWafat';
 import { bisaDiubah, daftarKartu } from '../../isian/pertanyaan';
 import { sebutanDariSaya } from '../../sebutan';
 import { sebutan } from '../../isian/sebutan';
@@ -66,7 +67,8 @@ function narasi(kasus: Kasus, babak: DataBabak, nama: string, pemilik: string): 
   const gabung = (ids: IdOrang[]) => { const nama = ids.map(orang); return nama.length <= 1 ? nama.join('') : `${nama.slice(0, -1).join(', ')} ${t('hitung.cerita.dan')} ${nama.at(-1)}`; };
   // Daftar yang membuka kalimat diawali huruf besar walau diawali sebutan "-mu" (pamanmu, nenekmu).
   const awalKapital = (teks: string) => teks.charAt(0).toUpperCase() + teks.slice(1);
-  const tiada = babak.sudahTiada.filter(id => id !== kasus.graf.idPewaris);   // pemilik sudah jelas wafat lebih dulu
+  // Pemilik sudah jelas wafat lebih dulu; yang sekejadian disebut di catatan sebagai wafat bersamaan [R13-10].
+  const tiada = babak.sudahTiada.filter(id => id !== kasus.graf.idPewaris && !kelompokBersama(kasus, babak.idMayit, id));
   const janin = babak.belumPasti.filter(id => kasus.graf.orang[id]!.statusHidup === 'dalamKandungan');
   // Khuntsa juga "belum pasti", tetapi kelaminnya, bukan hidupnya.
   const belumPastiHidup = babak.belumPasti.filter(id => !janin.includes(id) && !kasus.graf.orang[id]!.khuntsa);

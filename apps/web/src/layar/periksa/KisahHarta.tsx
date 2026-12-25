@@ -7,6 +7,8 @@ import { metodeGharqa, type IdOrang, type KeadaanGharqa, type Ruleset } from '@w
 import type { Kasus, Peristiwa, TanggalKira } from '../../kasus';
 import type { Aksi } from '../../keadaan';
 import { namaSingkat } from '../../keadaanOrang';
+import { berhartaBersamaan } from '../../keadaanDasar';
+import { gabung } from '../../isian/sebutan';
 import { babakKisah, catatanKhusus, type CatatanKhusus, hidupSekarang, jedaTahun, kematianSebelum } from '../../kisah';
 import { t } from '../../terjemah';
 import { Ikon } from '../../ui/Ikon';
@@ -65,7 +67,8 @@ export function KisahHarta({ kasus, ubah, kirim, babakDisunting, saatSunting, pe
         <button type="button" className="aksi-teks" onClick={() => bukaForm(true)}><Ikon nama="tambah" ukuran={15} />{t('hitung.periksa.tambah_peristiwa')}</button>
       )}
       {catatanKhusus(kasus).map(catatan => <p key={`${catatan.jenis}:${catatan.orang.join()}`} className="kecil redup">{kalimatCatatan(kasus, catatan)}</p>)}
-      <p className="kecil redup">{t('hitung.periksa.catatan_harta', { nama: pemilik })}</p>
+      {/* Harta yang wafat bersamaan ikut dibagi di Hasil, jadi kalimat ini hanya benar tanpa harta itu. */}
+      {berhartaBersamaan(kasus).length === 0 && <p className="kecil redup">{t('hitung.periksa.catatan_harta', { nama: pemilik })}</p>}
     </section>
   );
 }
@@ -80,7 +83,7 @@ function Jeda({ kata, harta }: { kata: string; harta: string }) {
 }
 
 function kalimatCatatan(kasus: Kasus, { jenis, orang, keadaan }: CatatanKhusus): string {
-  const daftar = orang.map(id => namaSingkat(kasus, id)).join(', ');
+  const daftar = gabung(orang.map(id => namaSingkat(kasus, id)));
   const nama = daftar;
   switch (jenis) {
     case 'bersamaan': return kalimatBersamaan(keadaan, daftar);
