@@ -301,6 +301,16 @@ it('V13: hanya "Cetak pohon" yang menandai body; sesudah dicetak tandanya dilepa
   expect(document.body.classList.contains('cetak-pohon')).toBe(false);
 });
 
+it('"Cetak pohon" membuang tempat halaman di belakangnya, tetapi tidak pembungkus maupun isi pohonnya', () => {
+  render(<main data-testid="pembungkus"><p data-testid="belakang">hasil</p>
+    <div className="pohon-penuh"><div className="pohon-penuh-panggung"><div className="pohon-penuh-isi"><p data-testid="isi">pohon</p></div></div></div></main>);
+  document.body.classList.add('cetak-pohon');
+  const pemilih = css('cetak.css').match(/body\.cetak-pohon [^{}]+(?=\{ display: none)/g)!.map(satu => satu.trim());
+  const dibuang = (id: string) => pemilih.some(satu => screen.getByTestId(id).matches(satu));
+  expect([dibuang('belakang'), dibuang('pembungkus'), dibuang('isi')]).toEqual([true, false, false]);
+  document.body.classList.remove('cetak-pohon');
+});
+
 /** Meniru pohon: kelas sorot berasal dari langkah, yang dipasang sesudah panggungnya digambar. */
 function DuaOrang() {
   const atribut = useAtributOrang();
