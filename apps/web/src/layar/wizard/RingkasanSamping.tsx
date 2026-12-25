@@ -2,7 +2,7 @@
 // supaya layar tidak terasa kosong dan pengguna tahu posisinya. Angka "yang dibagi" dari hitungTirkah engine.
 
 import { hitungTirkah, type IdOrang } from '@waris/engine';
-import { hitungIsian, labelHubungan } from '../../checklist';
+import { daftarDzawilArham, hitungIsian, labelHubungan } from '../../checklist';
 import { formatRupiah } from '../../format';
 import type { Kasus } from '../../kasus';
 import { labelOrangChecklist } from '../LangkahAhliWaris';
@@ -12,7 +12,7 @@ import { t } from '../../terjemah';
 export function RingkasanSamping({ kasus }: { kasus: Kasus | null }) {
   const pewaris = kasus?.graf.orang[kasus.graf.idPewaris];
   const tirkah = kasus ? hitungTirkah(kasus.tirkah).jejak : null;
-  const ahliWaris = kasus ? Object.values(hitungIsian(kasus.graf, kasus.graf.idPewaris)).flat() as IdOrang[] : [];
+  const ahliWaris = kasus ? [...Object.values(hitungIsian(kasus.graf, kasus.graf.idPewaris)).flat() as IdOrang[], ...daftarDzawilArham(kasus.graf, kasus.graf.idPewaris)] : [];
   const daftarKondisi = kasus ? barisKondisi(kasus, ahliWaris) : [];
   return (
     <div className="ringkasan-samping">
@@ -27,7 +27,7 @@ export function RingkasanSamping({ kasus }: { kasus: Kasus | null }) {
         )}
         <Baris label={t('hitung.ringkasan_keluarga_diisi')} terisi={ahliWaris.length > 0}>
           {ahliWaris.length === 0 ? t('umum.belum_ada') : (
-            <ul>{barisAhliWaris(kasus!).map(teks => <li key={teks}>{teks}</li>)}</ul>
+            <ul>{barisAhliWaris(kasus!, ahliWaris).map(teks => <li key={teks}>{teks}</li>)}</ul>
           )}
         </Baris>
         <Baris label={t('hitung.kondisi_khusus')} terisi={daftarKondisi.length > 0}>
@@ -49,15 +49,14 @@ function barisKondisi(kasus: Kasus, ahliWaris: IdOrang[]): string[] {
 }
 
 /** Yang tanpa nama dan sepengan digabung ("Anak perempuan ×2"); yang bernama tetap per orang. */
-function barisAhliWaris(kasus: Kasus): string[] {
-  const { graf } = kasus;
-  return Object.entries(hitungIsian(graf, graf.idPewaris)).flatMap(([, ids = []]) => {
-    const tanpaNama = ids.filter(id => !graf.orang[id]!.nama && !graf.orang[id]!.penghubung);
-    const lainnya = ids.filter(id => !tanpaNama.includes(id)).map(id => labelOrangChecklist(graf, graf.idPewaris, id));
-    if (tanpaNama.length === 0) return lainnya;
-    const label = labelHubungan(graf, graf.idPewaris, tanpaNama[0]!) ?? t('hitung.kerabat');
-    return [tanpaNama.length > 1 ? `${label} ×${tanpaNama.length}` : label, ...lainnya];
-  });
+function barisAhliWaris({ graf }: Kasus, ids: IdOrang[]): string[] {
+  const jumlah = new Map<string, number>();
+  for (const id of ids) {
+    const { nama, penghubung } = graf.orang[id]!;
+    const label = nama || penghubung ? labelOrangChecklist(graf, graf.idPewaris, id) : labelHubungan(graf, graf.idPewaris, id) ?? t('hitung.kerabat');
+    jumlah.set(label, (jumlah.get(label) ?? 0) + 1);
+  }
+  return [...jumlah].map(([label, banyak]) => (banyak > 1 ? `${label} ×${banyak}` : label));
 }
 
 function Baris({ label, terisi, children }: { label: string; terisi: boolean; children: React.ReactNode }) {

@@ -7,8 +7,9 @@ import { t } from '../terjemah';
 
 export function PilihanMenunggu({ kirim }: { kirim: (aksi: Aksi) => void }) {
   const [pilihan, setPilihan] = useState<'tunggu' | 'hitungSekarang' | null>(null);
+  const [ditekanKosong, setDitekanKosong] = useState(false);
   const lanjut = () => {
-    if (!pilihan) return;
+    if (!pilihan) return setDitekanKosong(true);
     kirim({ jenis: 'UBAH_KASUS', ubah: k => ({ ...k, pilihanJanin: pilihan }) });
     kirim({ jenis: 'KE_LAYAR', layar: 'hasil' });
   };
@@ -24,9 +25,10 @@ export function PilihanMenunggu({ kirim }: { kirim: (aksi: Aksi) => void }) {
           <span>{t('hitung.cerita.hitung_sekarang')}</span><small>{t('hitung.cerita.hitung_sekarang_ket')}</small>
         </button>
       </div>
+      {ditekanKosong && !pilihan && <p className="pesan-galat" role="status">{t('hitung.janin.pilih_dulu')}</p>}
       <div className="chip-deret">
         <button type="button" className="tautan" onClick={() => kirim({ jenis: 'KE_LANGKAH', langkah: 4 })}>{t('umum.kembali_2')}</button>
-        <Tombol disabled={!pilihan} onClick={lanjut}>{t('umum.lanjut')}</Tombol>
+        <Tombol onClick={lanjut}>{t('umum.lanjut')}</Tombol>
       </div>
     </main>
   );

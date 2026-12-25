@@ -34,7 +34,7 @@ export function DialogTambahOrang({ kasus, idOrang, aksi, saatSelesai, saatBatal
   };
   return (
     <DialogKonfirmasi judul={judul(aksi, namaSingkat(kasus, idOrang))} labelLanjut={t('hitung.pohon.simpan')} labelBatal={t('hitung.pohon.batal')}
-      lanjutNonaktif={!lengkap} alasanNonaktif={t('umum.lengkapi_dulu')} saatLanjut={simpan} saatBatal={saatBatal}>
+      pesanKurang={lengkap ? undefined : t('umum.lengkapi_dulu')} saatLanjut={simpan} saatBatal={saatBatal}>
       <label className="isian isian-kecil">
         <span>{t('hitung.pohon.nama_orang_opsional')}</span>
         <input type="text" value={nama} onChange={e => setNama(e.target.value)} autoComplete="off" />
@@ -53,7 +53,7 @@ export function DialogTambahOrang({ kasus, idOrang, aksi, saatSelesai, saatBatal
           daftar={[...hidup.map(id => ({ nilai: id, label: namaSingkat(kasus, id) })), { nilai: PASANGAN_LAIN, label: t('hitung.pohon.pasangan_lain_tidak_dicatat') }]} />
       )}
       {aksi === 'saudara' && (
-        <Pilihan label={t('hitung.pohon.jalur_saudara')} nilai={jalur} saatPilih={v => setJalur(v as JalurSaudara)}
+        <Pilihan label={t('hitung.pohon.hubungan_dengan', { nama: namaSingkat(kasus, idOrang) })} nilai={jalur} saatPilih={v => setJalur(v as JalurSaudara)}
           daftar={[{ nilai: 'kandung', label: t('hitung.pohon.jalur_kandung') }, { nilai: 'sebapak', label: t('hitung.pohon.jalur_sebapak') }, { nilai: 'seibu', label: t('hitung.pohon.jalur_seibu') }]} />
       )}
     </DialogKonfirmasi>

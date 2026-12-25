@@ -23,9 +23,8 @@ export function jawabAdaTidak(kasus: Kasus, bagian: Bagian, ada: boolean): Kasus
   const jenis = jenisKelompok(bagian);
   if (!jenis) return kasus;
   // "Ya" tanpa anggota belum jawaban: bagian terbuka lagi sampai baris pertama ditambah.
-  // Dzawil arham bisa sudah tercatat lewat bagian lain (cucu di bawah anak perempuan), jadi "Ya" di sini sudah sebuah jawaban.
-  if (ada && jenis === 'dzawilArham') return tandaiDijawab(kasus, bagian.milik, jenis, anggotaBagian(kasus, bagian).length > 0);
-  if (ada) return anggotaBagian(kasus, bagian).length ? kasus : tandaiDijawab(kasus, bagian.milik, jenis, false);
+  // Yang sudah berisi lewat jalan lain (cucu di bawah anak perempuan, bayi yang sudah lahir) terjawab oleh "Ya" itu sendiri.
+  if (ada) return tandaiDijawab(kasus, bagian.milik, jenis, anggotaBagian(kasus, bagian).length > 0);
   return tandaiDijawab(hapusAnggota(kasus, bagian), bagian.milik, jenis, true);
 }
 
@@ -172,9 +171,10 @@ function hapusAnggota(kasus: Kasus, bagian: Bagian): Kasus {
   const { graf } = kasus;
   // Tidak ikut membuang cabang: di antara dzawil arham ada leluhur (kakek dari ibu) yang keturunannya bukan milik bagian ini.
   if (jenis === 'dzawilArham') return hapusBiasa(kasus, anggotaBagian(kasus, bagian));
-  const awal = jenis === 'anak'
+  const semua = jenis === 'anak'
     ? Object.values(graf.orang).filter(orang => orang.idAyah === bagian.milik || orang.idIbu === bagian.milik).map(orang => orang.id)
     : kunciBagian(kasus, bagian).flatMap(kunci => daftarInduk(graf, bagian.milik, kunci));
+  const awal = semua.filter(id => graf.orang[id]!.statusHidup !== 'dalamKandungan');   // janin dihapus lewat pertanyaan hamil
   if (awal.length === 0) return kasus;
   return BAGIAN_BERCABANG.includes(jenis) ? buangOrang(kasus, cabangDari(graf, awal, bagian.milik)) : hapusBiasa(kasus, awal);
 }

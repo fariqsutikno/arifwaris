@@ -6,7 +6,6 @@
 import { useEffect, useId, useRef, useState } from 'react';
 import type { IdOrang } from '@waris/engine';
 import { hapusAhliWaris } from '../../checklist';
-import { tandaiDijawab } from '../../isianBagian';
 import type { Kasus } from '../../kasus';
 import { babakAsal, calonIbuJanin, janinLahir, namaJelas, namaSingkat, tambahJanin } from '../../keadaanOrang';
 import { Tombol } from '../../ui/komponen';
@@ -70,9 +69,8 @@ export function PertanyaanHamil({ kasus, idMayit, ubah, kartu, kecuali }: Props)
         const idAyah = pilihan === 'lain' ? undefined : pilihan;
         const baru = tambahJanin(kasus, layar.idIbu, idAyah);
         const idJanin = Object.keys(baru.graf.orang).find(idLain => !kasus.graf.orang[idLain])!;
-        const terjawab = tandaiHamilDijawab(baru);
-        // Janin adalah anak ayahnya: bagian anak sudah terjawab "Ya", jadi tidak dituntut lagi di kanvas [R13-1].
-        ubah(() => (idAyah ? tandaiDijawab(terjawab, idAyah, 'anak', true) : terjawab));
+        // Bagian Anak tidak ikut dijawab di sini: anak yang sudah lahir masih harus ditanyakan.
+        ubah(() => tandaiHamilDijawab(baru));
         return ke({ jenis: 'lahir', idJanin });
       }
       case 'lahir':

@@ -17952,13 +17952,6 @@
    "versiTerbit": 873
   },
   {
-   "kunci": "hitung.janin.hapus",
-   "halaman": "hitung",
-   "id": "Hapus",
-   "ar": null,
-   "versiTerbit": 873
-  },
-  {
    "kunci": "hitung.janin.tidak_ada_calon",
    "halaman": "hitung",
    "id": "Tidak ada anggota keluarga yang janinnya bisa mewarisi.",
@@ -20559,13 +20552,6 @@
    "kunci": "hitung.pohon.pasangan_lain_tidak_dicatat",
    "halaman": "hitung",
    "id": "Pasangan lain, tidak dicatat",
-   "ar": null,
-   "versiTerbit": 873
-  },
-  {
-   "kunci": "hitung.pohon.jalur_saudara",
-   "halaman": "hitung",
-   "id": "Saudara ini",
    "ar": null,
    "versiTerbit": 873
   },
@@ -39697,6 +39683,55 @@
    "kunci": "hitung.tabel.kemungkinan.haml_dua_lk",
    "halaman": "hitung",
    "id": "laki-laki berbilang",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.kanvas.tanya_anak_selain_janin",
+   "halaman": "hitung",
+   "id": "Selain yang masih dikandung, {nama} punya anak lain, termasuk yang sudah wafat?",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.kanvas.tanya_saudara_selain_janin",
+   "halaman": "hitung",
+   "id": "Selain yang masih dikandung, {nama} punya kakak atau adik, termasuk yang sudah wafat?",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.pohon.meninggal_belum_dijawab",
+   "halaman": "hitung",
+   "id": "wafat",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.periksa.janin_belum_lahir",
+   "halaman": "hitung",
+   "id": "{daftar} belum lahir.",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.pohon.hubungan_dengan",
+   "halaman": "hitung",
+   "id": "Hubungannya dengan {nama}",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.pohon.hubungan_dengan_ayah",
+   "halaman": "hitung",
+   "id": "Hubungannya dengan ayah {nama}",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.pohon.hubungan_dengan_ibu",
+   "halaman": "hitung",
+   "id": "Hubungannya dengan ibu {nama}",
    "ar": null,
    "versiTerbit": 873
   }

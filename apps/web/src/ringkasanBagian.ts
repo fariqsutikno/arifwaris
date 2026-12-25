@@ -5,7 +5,7 @@ import type { IdOrang } from '@waris/engine';
 import type { Kasus } from './kasus';
 import { keadaanTerpilih, pesanBarisKurang } from './keadaanBaris';
 import { keadaanOrang, namaSingkat } from './keadaanOrang';
-import { anggotaBagian, bagianDijawab, kekuranganBagian, type Bagian, type JenisBagian } from './kelompok';
+import { anggotaBagian, bagianDijawab, janinDiBagian, kekuranganBagian, type Bagian, type JenisBagian } from './kelompok';
 import { jenisDari } from './checklist';
 import { LABEL_SEHARI } from './konten/ahliWaris';
 import { t } from './terjemah';
@@ -34,6 +34,9 @@ const TANYA: Partial<Record<Jenis, (nama: string) => string>> = {
   saudaraKakek: nama => t('hitung.kanvas.tanya_saudara_kakek', { nama }),
   halLain: nama => t('hitung.kanvas.tanya_hal_lain', { nama }),
   dzawilArham: nama => t('hitung.kanvas.tanya_dzawil_arham', { nama }),
+};
+const TANYA_SELAIN_JANIN: Partial<Record<Jenis, (nama: string) => string>> = {
+  anak: nama => t('hitung.kanvas.tanya_anak_selain_janin', { nama }), saudara: nama => t('hitung.kanvas.tanya_saudara_selain_janin', { nama }),
 };
 const TANYA_KAKEK_NENEK = {
   '': (nama: string) => t('hitung.kanvas.tanya_kakek_nenek', { nama }),
@@ -68,7 +71,10 @@ export function pertanyaanBagian(kasus: Kasus, bagian: Bagian): string {
     // Pertanyaan berpasangan urutan ditampilkan BagianUrutan sendiri (ia memegang langkah pencarian biner yang sedang berjalan).
     case 'urutan': return judulBagian(kasus, bagian);
     case 'kamu': return t('hitung.kanvas.tanya_kamu', { almarhum: nama });
-    default: return TANYA[jenisTampil(kasus, bagian)]!(nama);
+    default: {
+      const jenis = jenisTampil(kasus, bagian);
+      return ((janinDiBagian(kasus, bagian).length > 0 && TANYA_SELAIN_JANIN[jenis]) || TANYA[jenis]!)(nama);
+    }
   }
 }
 
@@ -100,7 +106,7 @@ export function ringkasanBagian(kasus: Kasus, bagian: Bagian): string {
       ? t('hitung.kanvas.ringkas_sama_anak', { nama: namaSingkat(kasus, kasus.graf.idPewaris) }) : t('hitung.kanvas.ringkas_tidak_semua');
     case 'halLain': return ringkasHalLain(kasus, bagian);
     default: {
-      const anggota = anggotaBagian(kasus, bagian);
+      const anggota = [...anggotaBagian(kasus, bagian), ...(bagianDijawab(kasus, bagian) ? janinDiBagian(kasus, bagian) : [])];
       return anggota.length === 0 ? (bagianDijawab(kasus, bagian) ? t('hitung.kanvas.ringkas_tidak_ada') : '')
         : anggota.map(id => `${namaSingkat(kasus, id)}${keterangan(kasus, id)}`).join(', ');
     }

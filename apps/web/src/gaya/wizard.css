@@ -152,7 +152,9 @@ body.layar-hasil .halaman-hasil>.kaki-hasil{padding:14px var(--sisi) 0}
 .panggung-pohon .pratinjau-isi .pohon{--lebar-node:122px;--jarak-node:14px;padding:18px 10px 22px;gap:56px}
 /* Baris yang terbungkus tetap satu generasi: jaraknya jauh lebih rapat daripada jarak antargenerasi */
 .panggung-pohon .pratinjau-isi .pohon-baris{row-gap:14px}
-.panggung-pohon .pratinjau-isi .node-orang{gap:2px 6px;padding:7px 8px}
+/* Tanpa avatar (sama dengan pohon Hasil): inisialnya mengulang sebutan, dan tempatnya membuat "perempuan" patah di tengah kata. */
+.panggung-pohon .pratinjau-isi .node-orang{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:2px;min-height:44px;padding:7px 9px;overflow-wrap:break-word}
+.panggung-pohon .pratinjau-isi .node-orang .avatar-orang{display:none}
 .panggung-pohon .pratinjau-isi .node-orang b{font-size:14px}
 
 /* Pertanyaan di langkah Almarhum: satu ukuran untuk semua (nama, tahun, sudah dibagi), karena tidak ada yang lebih mendesak. */

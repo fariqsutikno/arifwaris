@@ -48,6 +48,8 @@ export const batasJumlah = (kunci: KunciAhliWaris): number | undefined =>
 
 /** Hubungan ke `idMayit` tanpa nomor ("Anak laki-laki", "Kakek dari ibu"); undefined bila tidak bisa diturunkan dari graf. */
 export function peranDariMayit(graf: GrafKeluarga, idMayit: IdOrang, idOrang: IdOrang, kunci?: KunciAhliWaris, singkat = false): string | undefined {
+  // Kelaminnya belum diketahui, jadi peran yang dipinjamkan ke engine tidak boleh terbaca.
+  if (graf.orang[idOrang]?.statusHidup === 'dalamKandungan') return t('hitung.nama.janin');
   const kunciOrang = kunci ?? (Object.entries(hitungIsian(graf, idMayit)).find(([, ids]) => ids!.includes(idOrang))?.[0] as KunciAhliWaris | undefined);
   if (kunciOrang) return labelPeran(kunciOrang, singkat);
   const jalur = jalurKeLeluhur(graf, idMayit, idOrang);
@@ -176,10 +178,12 @@ function labelDasar(graf: GrafKeluarga, idMayit: IdOrang, idOrang: IdOrang, kunc
   // Cicit (tiga tingkat di bawah mayit) memegang peran cucu di engine; sebutannya tetap "Cicit" supaya tidak terbaca cucu kedua (LAB-054).
   const adalahCicit = (id: IdOrang) => (kunciOrang === 'CUCU_LK' || kunciOrang === 'CUCU_PR') && jalurKeLeluhur(graf, id, idMayit)?.length === TINGKAT_CICIT;
   const cicit = adalahCicit(idOrang);
-  const label = cicit ? (kunciOrang === 'CUCU_LK' ? t('hitung.cicit_laki_laki') : t('hitung.cicit_perempuan'))
+  const label = cicit && graf.orang[idOrang]!.statusHidup !== 'dalamKandungan' ? (kunciOrang === 'CUCU_LK' ? t('hitung.cicit_laki_laki') : t('hitung.cicit_perempuan'))
     : hubunganKeMayit(graf, idMayit, idOrang, kunciOrang, singkat) ?? t('hitung.kerabat');
-  // Dzawil arham tidak punya kunci peran, jadi yang senama dinomori di antara sesamanya.
-  const sePeran = kunciOrang ? (isian[kunciOrang] ?? []).filter(id => adalahCicit(id) === cicit)
+  const adalahJanin = (id: IdOrang) => graf.orang[id]!.statusHidup === 'dalamKandungan';
+  // Dzawil arham tidak punya kunci peran, jadi yang senama dinomori di antara sesamanya; janin dinomori di antara janin.
+  const sePeran = adalahJanin(idOrang) ? Object.keys(graf.orang).filter(adalahJanin)
+    : kunciOrang ? (isian[kunciOrang] ?? []).filter(id => adalahCicit(id) === cicit && !adalahJanin(id))
     : daftarDzawilArham(graf, idMayit).filter(lain => peranDariMayit(graf, idMayit, lain) === label);
   const urutan = sePeran.indexOf(idOrang);
   // Tempat sempit (kotak pohon) tetap angka; selebihnya kata urutan (HSL-193).

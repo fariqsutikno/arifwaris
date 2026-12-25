@@ -3,7 +3,7 @@
 // Hasil engine yang tidak OK, galat, atau kasus yang memuat orang belum pasti = "tetap tanya" (aman).
 
 import { hitung, hitungDzawilArham, hitungMunasakhat, type HasilEngine, type IdOrang, type KunciAhliWaris, type Orang } from '@waris/engine';
-import { tambahAhliWaris } from './checklist';
+import { tambahAhliWaris, ubahOrang } from './checklist';
 import { adaBelumPasti, keInputEngine } from '@waris/latihan';
 import type { Kasus } from './kasus';
 
@@ -13,24 +13,31 @@ type HasilMunasakhatOk = Extract<ReturnType<typeof hitungMunasakhat>, { status: 
 const tidakBisaDiuji = (kasus: Kasus) => adaBelumPasti(kasus)
   || Object.values(kasus.graf.orang).some(orang => !orang.penghubung && orang.statusHidup === 'tidakDiketahui');
 
-/** Lebih dari ini, kombinasi taqdir mafqud tidak diuji satu per satu (tetap tanya, aman). */
-const BATAS_MAFQUD_DIUJI = 3;
+/** Lebih dari ini, kombinasi taqdir tidak diuji satu per satu (tetap tanya, aman). Cukup untuk tiga mafqud atau dua janin. */
+const BATAS_DUNIA_DIUJI = 9;
+
+/** [R13-8] mafqud: hidup atau wafat. [R13-3] janin: lahir tidak hidup, laki-laki, atau perempuan. */
+const TAQDIR: Partial<Record<Orang['statusHidup'], Array<Partial<Orang>>>> = {
+  mafqud: [{ statusHidup: 'hidup' }, { statusHidup: 'wafat' }],
+  dalamKandungan: [{ statusHidup: 'wafat' }, { statusHidup: 'hidup', jenisKelamin: 'L' }, { statusHidup: 'hidup', jenisKelamin: 'P' }],
+};
 
 /**
- * [R13-8] mafqud dihitung dalam dua taqdir (hidup, wafat): posisi berpengaruh bila menerima di salah satunya. Jadi kerabat yang hanya
- * naik saat si mafqud wafat tetap ditanya, dan yang tidak menerima di taqdir mana pun tidak (LAB-044). Hajb tetap diputuskan engine.
+ * Yang belum pasti dihitung menurut tiap taqdirnya: posisi berpengaruh bila menerima di salah satunya. Jadi kerabat yang hanya
+ * naik saat si mafqud wafat atau janin lahir tidak hidup tetap ditanya, dan yang tidak menerima di taqdir mana pun tidak (LAB-044). Hajb tetap diputuskan engine.
  */
-function duniaMafqud(kasus: Kasus): Kasus[] | null {
-  const mafqud = Object.values(kasus.graf.orang).filter(orang => orang.statusHidup === 'mafqud').map(orang => orang.id);
-  const lainBelumPasti = Object.values(kasus.graf.orang).some(orang => orang.statusHidup === 'dalamKandungan' || !!orang.khuntsa);
-  if (mafqud.length === 0 || lainBelumPasti || mafqud.length > BATAS_MAFQUD_DIUJI) return null;
-  return mafqud.reduce<Kasus[]>((daftar, idMafqud) => daftar.flatMap(dunia => (['hidup', 'wafat'] as const).map(statusHidup =>
-    ({ ...dunia, graf: { ...dunia.graf, orang: { ...dunia.graf.orang, [idMafqud]: { ...dunia.graf.orang[idMafqud]!, statusHidup } } } }))), [kasus]);
+function duniaTaqdir(kasus: Kasus): Kasus[] | null {
+  const semua = Object.values(kasus.graf.orang);
+  const belumPasti = semua.filter(orang => TAQDIR[orang.statusHidup]);
+  const jumlahDunia = belumPasti.reduce((jumlah, orang) => jumlah * TAQDIR[orang.statusHidup]!.length, 1);
+  if (belumPasti.length === 0 || semua.some(orang => !!orang.khuntsa) || jumlahDunia > BATAS_DUNIA_DIUJI) return null;
+  return belumPasti.reduce<Kasus[]>((daftar, orang) => daftar.flatMap(dunia => TAQDIR[orang.statusHidup]!.map(taqdir =>
+    ({ ...dunia, graf: ubahOrang(dunia.graf, orang.id, taqdir) }))), [kasus]);
 }
 
 /** Apakah `id` menerima saham. Bila `mayitKonteks` punya sisa yang keluar ke dzawil arham, kerabat jauhnya dianggap berpengaruh. */
 export function menerima(kasus: Kasus, id: IdOrang, mayitKonteks?: IdOrang): boolean {
-  const dunia = duniaMafqud(kasus);
+  const dunia = duniaTaqdir(kasus);
   if (dunia) return dunia.some(satu => menerima(satu, id, mayitKonteks));
   if (tidakBisaDiuji(kasus)) return true;
   try {
@@ -61,9 +68,13 @@ export function posisiPerluDitanya(kasus: Kasus, idMayit: IdOrang, kunci: KunciA
 export function penambahanMengubah(kasus: Kasus, idMayit: IdOrang, daftarKunci: KunciAhliWaris[]): boolean {
   let graf = kasus.graf;
   try { for (const kunci of daftarKunci) graf = tambahAhliWaris(graf, idMayit, kunci); } catch { return false; }
-  const sebelum = sidikSaham(kasus);
-  const sesudah = sidikSaham({ ...kasus, graf });
-  return sebelum === null || sesudah === null || sebelum !== sesudah;
+  const dunia = duniaTaqdir(kasus) ?? [kasus];
+  const duniaBertambah = duniaTaqdir({ ...kasus, graf }) ?? [{ ...kasus, graf }];
+  return dunia.some((satu, urutan) => {
+    const sebelum = sidikSaham(satu);
+    const sesudah = sidikSaham(duniaBertambah[urutan]!);
+    return sebelum === null || sesudah === null || sebelum !== sesudah;
+  });
 }
 
 /** [R14-5] Ada sisa (atau seluruh) harta pewaris yang jatuh ke dzawil arham, atau ke baitul mal hanya karena mereka tak tercatat. */

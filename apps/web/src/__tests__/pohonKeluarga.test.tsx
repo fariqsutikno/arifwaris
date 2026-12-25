@@ -58,6 +58,12 @@ const kasusTerakhir = () => (globalThis as { __kasus?: Kasus }).__kasus!;
 const bukaMenuPewaris = () => fireEvent.click(screen.getAllByRole('button', { name: /Buka menu/ })[0]!);
 const pilihMenu = (nama: RegExp) => fireEvent.click(within(screen.getByRole('menu')).getByRole('menuitem', { name: nama }));
 
+/** Simpan tetap bisa ditekan; yang kurang disebut dan dialog tetap terbuka. */
+function simpanDitahan() {
+  fireEvent.click(screen.getByRole('button', { name: 'Simpan' }));
+  expect(screen.getByText(/Lengkapi isian di atas dulu/)).toBeTruthy();
+}
+
 describe('PohonKeluarga: dialog', () => {
   it('+ Anak: pilih laki-laki, isi nama, simpan → anak bernama masuk graf', () => {
     render(<Uji awal={kasusBaru('L')} />);
@@ -67,10 +73,10 @@ describe('PohonKeluarga: dialog', () => {
     fireEvent.click(screen.getByRole('button', { name: 'Simpan' }));
     expect(Object.values(kasusTerakhir().graf.orang).some(o => o.nama === 'Budi' && o.idAyah === 'PEWARIS')).toBe(true);
   });
-  it('+ Anak tanpa memilih jenis kelamin: Simpan nonaktif', () => {
+  it('+ Anak tanpa memilih jenis kelamin: Simpan menyebut yang kurang', () => {
     render(<Uji awal={kasusBaru('L')} />);
     bukaMenuPewaris(); pilihMenu(/\+ Anak/);
-    expect((screen.getByRole('button', { name: 'Simpan' }) as HTMLButtonElement).disabled).toBe(true);
+    simpanDitahan();
   });
   it('+ Pasangan tanpa pertanyaan tambahan: langsung bisa Simpan', () => {
     render(<Uji awal={kasusBaru('L')} />);
@@ -84,7 +90,7 @@ describe('PohonKeluarga: dialog', () => {
     render(<Uji awal={k} />);
     bukaMenuPewaris(); pilihMenu(/\+ Anak/);
     fireEvent.click(screen.getByRole('radio', { name: 'Laki-laki' }));
-    expect((screen.getByRole('button', { name: 'Simpan' }) as HTMLButtonElement).disabled).toBe(true);
+    simpanDitahan();
     fireEvent.click(screen.getByRole('radio', { name: 'Pasangan lain, tidak dicatat' }));
     fireEvent.click(screen.getByRole('button', { name: 'Simpan' }));
     expect(Object.values(kasusTerakhir().graf.orang).filter(o => o.idAyah === 'PEWARIS' && !o.idIbu)).toHaveLength(1);
@@ -124,9 +130,9 @@ describe('PohonKeluarga: nama hubungan', () => {
     fireEvent.click(screen.getByRole('button', { name: /Tambah mertua, menantu, ipar/ }));
     fireEvent.click(screen.getByRole('button', { name: 'Mertua' }));
     fireEvent.click(screen.getByRole('radio', { name: 'Laki-laki' }));
-    expect((screen.getByRole('button', { name: 'Simpan' }) as HTMLButtonElement).disabled).toBe(true);
+    simpanDitahan();
     fireEvent.change(screen.getByLabelText(/^Nama/), { target: { value: '   ' } });
-    expect((screen.getByRole('button', { name: 'Simpan' }) as HTMLButtonElement).disabled).toBe(true);
+    simpanDitahan();
     fireEvent.change(screen.getByLabelText(/^Nama/), { target: { value: 'Pak Harjo' } });
     fireEvent.click(screen.getByRole('button', { name: 'Simpan' }));
     expect(Object.values(kasusTerakhir().graf.orang).some(o => o.nama === 'Pak Harjo')).toBe(true);

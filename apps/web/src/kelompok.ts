@@ -138,6 +138,12 @@ export const orangDiBaris = (kasus: Kasus, bagian: Bagian, kunci: KunciAhliWaris
   return semua.filter(id => langsung.includes(id));
 };
 
+/** [R13-1] Janin yang seperan dengan isi bagian ini. Ia dicatat lewat pertanyaan hamil ibunya, jadi tidak menjawab dan tidak ikut terhapus di sini. */
+export const janinDiBagian = (kasus: Kasus, bagian: Bagian): IdOrang[] =>
+  kunciBagian(kasus, bagian).flatMap(kunci => orangDenganKunci(kasus, bagian.milik, kunci)).filter(id => adalahJanin(kasus, id));
+
+const adalahJanin = (kasus: Kasus, id: IdOrang) => kasus.graf.orang[id]!.statusHidup === 'dalamKandungan';
+
 export function anggotaBagian(kasus: Kasus, bagian: Bagian): IdOrang[] {
   const { graf } = kasus;
   const anakDari = (idOrangTua: IdOrang) => Object.values(graf.orang)
@@ -150,14 +156,14 @@ export function anggotaBagian(kasus: Kasus, bagian: Bagian): IdOrang[] {
       .filter(orang => orang.idAyah === bagian.milik || orang.idIbu === bagian.milik).map(orang => orang.id);
     case 'orangTua': return [graf.orang[bagian.milik]?.idAyah, graf.orang[bagian.milik]?.idIbu]
       .filter((id): id is IdOrang => adalahOrangNyata(kasus, id));
-    case 'jauh': return jauhLangsung(kasus, bagian.milik).filter(id => graf.orang[id]!.statusHidup !== 'wafat');
-    case 'saudaraKakek': return saudaraKakek(kasus, bagian.milik).filter(id => graf.orang[id]!.statusHidup !== 'wafat');
+    case 'jauh': return jauhLangsung(kasus, bagian.milik).filter(id => graf.orang[id]!.statusHidup !== 'wafat' && !adalahJanin(kasus, id));
+    case 'saudaraKakek': return saudaraKakek(kasus, bagian.milik).filter(id => graf.orang[id]!.statusHidup !== 'wafat' && !adalahJanin(kasus, id));
     // Seperti orang tua: yang sudah wafat tetap anggota, supaya "Sebelum/Sesudah" yang belum dijawab menahan Lanjut [LAB-007].
     case 'kakekNenek': return [...new Set((KUNCI_PER_KELOMPOK.kakekNenek ?? []).flatMap(kunci => orangDenganKunci(kasus, bagian.milik, kunci)))]
       .filter(id => adalahOrangNyata(kasus, id));
     case 'saudara': {
       const isian = hitungIsian(graf, bagian.milik);
-      return (KUNCI_PER_KELOMPOK[bagian.jenis] ?? []).flatMap(kunci => isian[kunci] ?? []).filter(id => adalahOrangNyata(kasus, id));
+      return (KUNCI_PER_KELOMPOK[bagian.jenis] ?? []).flatMap(kunci => isian[kunci] ?? []).filter(id => adalahOrangNyata(kasus, id) && !adalahJanin(kasus, id));
     }
     case 'dzawilArham': return daftarDzawilArham(graf, bagian.milik);
     case 'halLain': case 'urutan': case 'kamu': return [];
@@ -229,9 +235,9 @@ function calonHamilBelumDijawab(kasus: Kasus, bagian: Bagian): IdOrang[] {
 
 export const bagianLengkap = (kasus: Kasus, bagian: Bagian): boolean => kekuranganBagian(kasus, bagian).length === 0;
 
-/** Dzawil arham yang sudah berisi tercentang "Ya": tinggal Lanjut ditekan di kartunya, selama tiap barisnya sudah rampung. */
+/** Bagian yang sudah berisi lewat jalan lain (dzawil arham; bayi yang sudah lahir) tercentang "Ya": tinggal Lanjut ditekan di kartunya, selama tiap barisnya rampung. */
 export const tinggalDilanjutkan = (kasus: Kasus, bagian: Bagian): boolean =>
-  bagian.jenis === 'dzawilArham' && anggotaBagian(kasus, bagian).length > 0
+  (bagian.jenis === 'dzawilArham' || bagian.jenis === 'anak') && anggotaBagian(kasus, bagian).length > 0
   && kekuranganBagian(kasus, bagian).every(kurang => kurang.jenis === 'jawaban');
 
 function bagianPewaris(kasus: Kasus, idPewaris: IdOrang): Bagian[] {

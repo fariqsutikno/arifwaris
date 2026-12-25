@@ -40,12 +40,13 @@ export function DialogKeadaan({ kasus, idOrang, saatSelesai, saatBatal, mulaiDi 
     ? { jenis: alasanTidakDidukung(kasus, idOrang, { jenis: 'bersamaan', keadaan: 'serentak', tirkah: TANPA_HARTA }) ? 'ditolak' : 'serentak' }
     : { jenis: 'keadaan', lain: false }));
   const [pilihan, setPilihan] = useState<string | null>(null);
+  const [ditekanKosong, setDitekanKosong] = useState(false);
   const [hartaSendiri, setHartaSendiri] = useState(0n);
   const [riwayat, setRiwayat] = useState<Layar[]>([]);
   const wadah = useRef<HTMLDivElement>(null);
   useEffect(() => { wadah.current?.querySelector<HTMLElement>('[role=radio]')?.focus(); }, [layar]);
 
-  const ke = (berikut: Layar) => { setRiwayat([...riwayat, layar]); setLayar(berikut); setPilihan(null); };
+  const ke = (berikut: Layar) => { setRiwayat([...riwayat, layar]); setLayar(berikut); setPilihan(null); setDitekanKosong(false); };
   const selesai = (jawaban: JawabanKeadaan) => {
     if (alasanTidakDidukung(kasus, idOrang, jawaban)) return ke({ jenis: 'ditolak' });
     saatSelesai(terapkanKeadaan(kasus, idOrang, jawaban));
@@ -106,7 +107,7 @@ export function DialogKeadaan({ kasus, idOrang, saatSelesai, saatBatal, mulaiDi 
       case 'ditolak': return saatBatal();
     }
   };
-  const kembali = () => { const lalu = riwayat.at(-1); if (!lalu) return saatBatal(); setRiwayat(riwayat.slice(0, -1)); setLayar(lalu); setPilihan(null); };
+  const kembali = () => { const lalu = riwayat.at(-1); if (!lalu) return saatBatal(); setRiwayat(riwayat.slice(0, -1)); setLayar(lalu); setPilihan(null); setDitekanKosong(false); };
 
   const opsi = (daftar: Array<[string, string, string?]>) => (
     <div className="daftar-pintu" role="radiogroup" aria-labelledby={`${id}-tanya`}>
@@ -175,9 +176,10 @@ export function DialogKeadaan({ kasus, idOrang, saatSelesai, saatBatal, mulaiDi 
         <h2 id={`${id}-tanya`}>{isi.tanya}</h2>
         {isi.keterangan && <p className="keterangan">{isi.keterangan}</p>}
         {isi.badan}
+        {ditekanKosong && !bisaLanjut && <p className="pesan-galat" role="status">{t('hitung.janin.pilih_dulu')}</p>}
         <div className="aksi-konfirmasi">
           <button type="button" className="tautan" onClick={kembali}>{riwayat.length ? t('umum.kembali_2') : t('umum.batal')}</button>
-          <Tombol disabled={!bisaLanjut} onClick={lanjut}>{layar.jenis === 'ditolak' ? t('umum.tutup') : t('umum.lanjut')}</Tombol>
+          <Tombol onClick={() => (bisaLanjut ? lanjut() : setDitekanKosong(true))}>{layar.jenis === 'ditolak' ? t('umum.tutup') : t('umum.lanjut')}</Tombol>
         </div>
       </div>
     </div>

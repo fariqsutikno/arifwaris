@@ -37,7 +37,7 @@ export function DialogTambahHubungan({ kasus, idPusat, hubungan, saatSelesai, sa
   const jawab = (indeks: number, nilai: string) => setPilihan([...pilihan.slice(0, indeks), nilai]);
   return (
     <DialogKonfirmasi judul={t('hitung.pohon.judul_hubungan', { hubungan: jalur.label, nama: namaSingkat(kasus, idPusat) })} labelLanjut={t('hitung.pohon.simpan')} labelBatal={t('hitung.pohon.batal')}
-      lanjutNonaktif={!bisaSimpan} alasanNonaktif={t('umum.lengkapi_dulu')} saatLanjut={() => { if ('graf' in hasil) saatSelesai(hasil.graf); }} saatBatal={saatBatal}>
+      pesanKurang={bisaSimpan ? undefined : t('umum.lengkapi_dulu')} saatLanjut={() => { if ('graf' in hasil) saatSelesai(hasil.graf); }} saatBatal={saatBatal}>
       <label className="isian isian-kecil">
         <span>{wajibNama ? t('hitung.pohon.nama_wajib') : t('hitung.pohon.nama_orang_opsional')}</span>
         <input type="text" value={nama} onChange={e => setNama(e.target.value)} autoComplete="off" />
@@ -48,7 +48,7 @@ export function DialogTambahHubungan({ kasus, idPusat, hubungan, saatSelesai, sa
           daftar={[{ nilai: 'L', label: t('hitung.pohon.laki_laki') }, { nilai: 'P', label: t('hitung.pohon.perempuan') }]} />
       )}
       {'tanyaJalur' in jalur.akhir && (
-        <Pilihan label={t('hitung.pohon.jalur_saudara')} nilai={jalurSaudara} saatPilih={nilai => setJalurSaudara(nilai as JalurSaudara)}
+        <Pilihan label={jalur.perantara[0] === 'ayah' ? t('hitung.pohon.hubungan_dengan_ayah', { nama: namaSingkat(kasus, idPusat) }) : t('hitung.pohon.hubungan_dengan_ibu', { nama: namaSingkat(kasus, idPusat) })} nilai={jalurSaudara} saatPilih={nilai => setJalurSaudara(nilai as JalurSaudara)}
           daftar={[{ nilai: 'kandung', label: t('hitung.pohon.jalur_kandung') }, { nilai: 'sebapak', label: t('hitung.pohon.jalur_sebapak') }, { nilai: 'seibu', label: t('hitung.pohon.jalur_seibu') }]} />
       )}
       {'pertanyaan' in hasil && (
