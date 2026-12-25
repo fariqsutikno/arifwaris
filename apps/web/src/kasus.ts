@@ -1,7 +1,7 @@
 // Sisi web dari Kasus: penyimpanan lokal dan pesan galat berbahasa. Tipe, pembuatan, dan validasi berkas ada di
 // @waris/latihan (murni, dipakai juga server); berkas ini meneruskan namanya karena puluhan layar mengimpor dari sini.
 
-import { bacaBerkasKasus, kasusBaru, keJson, KELOMPOK, type GalatKasus, type JenisKasus, type Kasus } from '@waris/latihan';
+import { bacaBerkasKasus, kasusBaru, keJson, KELOMPOK_CHECKLIST, type GalatKasus, type JenisKasus, type Kasus } from '@waris/latihan';
 import { batasJumlah } from './checklist';
 import { laporPenyimpananPenuh } from './penyimpanan';
 import { t } from './terjemah';
@@ -26,7 +26,7 @@ export function dariJson(teks: string): { berhasil: true; kasus: Kasus } | { ber
 
 /**
  * Berkas yang dibuka pengguna lewat "Buka berkas". Berkas yang sudah berisi ahli waris tetapi tanpa jawaban kelompok (dibuat di luar wizard)
- * dianggap sudah dijawab semuanya seperti migrasi berkas lama, supaya langkah 2-5 tidak terkunci dan jawaban tidak diulang (LAB-092).
+ * dianggap sudah dijawab seperti migrasi berkas lama (kecuali dzawil arham, yang belum tentu pernah ditanya), supaya langkah 2-5 tidak terkunci dan jawaban tidak diulang (LAB-092).
  * Hanya di jalur impor: kasus tersimpan yang setengah terisi tidak boleh dianggap selesai.
  */
 export function dariBerkas(teks: string): ReturnType<typeof dariJson> {
@@ -36,7 +36,7 @@ export function dariBerkas(teks: string): ReturnType<typeof dariJson> {
   const { graf, urutanWafat } = hasil.kasus;
   const adaAhliWaris = Object.values(graf.orang).some(orang => orang.id !== graf.idPewaris && !orang.penghubung);
   if (!adaAhliWaris) return hasil;
-  const kelompokDijawab = Object.fromEntries([graf.idPewaris, ...urutanWafat].map(id => [id, [...KELOMPOK]]));
+  const kelompokDijawab = Object.fromEntries([graf.idPewaris, ...urutanWafat].map(id => [id, [...KELOMPOK_CHECKLIST]]));
   return { berhasil: true, kasus: { ...hasil.kasus, kelompokDijawab } };
 }
 

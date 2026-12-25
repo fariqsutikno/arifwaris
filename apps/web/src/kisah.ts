@@ -4,6 +4,7 @@
 
 import type { IdOrang } from '@waris/engine';
 import type { Kasus, Peristiwa, TanggalKira } from './kasus';
+import { daftarDzawilArham, hitungIsian } from './checklist';
 import { daftarAlmarhum } from './keadaanOrang';
 
 export type KeadaanSaat = 'pusat' | 'hidup' | 'mati' | 'tahu';
@@ -14,6 +15,8 @@ export interface BabakKisah {
   tahun?: TanggalKira;
   urutanBelumPasti: boolean;
   pasangan: IdOrang[]; anak: IdOrang[]; orangTua: IdOrang[];
+  /** Kerabat lain yang masih ada: saudara, cucu, kakek-nenek, paman, dzawil arham, dst. */
+  lain: IdOrang[];
   sudahTiada: IdOrang[];
   belumPasti: IdOrang[];
   peristiwaSesudah: Peristiwa[];
@@ -25,14 +28,16 @@ export function babakKisah(kasus: Kasus): BabakKisah[] {
   return daftarAlmarhum(kasus).map((idMayit, nomor) => {
     const [pasangan, anak, orangTua] = [pasanganDari(kasus, idMayit), anakDari(kasus, idMayit), orangTuaDari(kasus, idMayit)];
     const kerabat = [...pasangan, ...anak, ...orangTua];
+    const lain = [...new Set([...Object.values(hitungIsian(kasus.graf, idMayit)).flat(), ...daftarDzawilArham(kasus.graf, idMayit)])]
+      .filter(id => !kerabat.includes(id));
     const ada = (id: IdOrang) => ['hidup', 'tahu'].includes(keadaanSaat(kasus, id, idMayit));
     const tahun = kasus.waktu?.[idMayit]?.wafat;
     return {
       idMayit, nomor, ...(tahun ? { tahun } : {}),
       urutanBelumPasti: tertunda.has(idMayit),
-      pasangan: pasangan.filter(ada), anak: anak.filter(ada), orangTua: orangTua.filter(ada),
+      pasangan: pasangan.filter(ada), anak: anak.filter(ada), orangTua: orangTua.filter(ada), lain: lain.filter(ada),
       sudahTiada: kerabat.filter(id => keadaanSaat(kasus, id, idMayit) === 'mati'),
-      belumPasti: kerabat.filter(id => keadaanSaat(kasus, id, idMayit) === 'tahu'),
+      belumPasti: [...kerabat, ...lain].filter(id => keadaanSaat(kasus, id, idMayit) === 'tahu'),
       peristiwaSesudah: (kasus.peristiwa ?? []).filter(peristiwa => peristiwa.sesudahWafat === idMayit),
     };
   });

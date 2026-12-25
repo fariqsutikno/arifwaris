@@ -64,7 +64,7 @@ function narasi(kasus: Kasus, babak: DataBabak, nama: string, pemilik: string): 
   const awalKapital = (teks: string) => teks.charAt(0).toUpperCase() + teks.slice(1);
   const tiada = babak.sudahTiada.filter(id => id !== kasus.graf.idPewaris);   // pemilik sudah jelas wafat lebih dulu
   const pasti = (ids: IdOrang[]) => ids.filter(id => !babak.belumPasti.includes(id));
-  const ditinggalkan = [...pasti(babak.pasangan), ...pasti(babak.anak), ...pasti(babak.orangTua)];
+  const ditinggalkan = [...pasti(babak.pasangan), ...pasti(babak.anak), ...pasti(babak.orangTua), ...pasti(babak.lain)];
   return (
     <>
       {babak.nomor === 0 ? t('hitung.periksa.babak_pembuka_pertama', { nama }) : t('hitung.periksa.babak_pembuka_lanjut', { nama, pemilik })}

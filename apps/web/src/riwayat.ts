@@ -4,9 +4,9 @@
 // di layar hasil memperbarui entri sesinya. Tiap entri mencatat sumbernya. Entri yang tidak dibuka lebih dari 30
 // hari dibuang. Beda dengan tersimpan.ts: hanya yang disimpan manual lewat tombol Simpan, tanpa kedaluwarsa.
 
-import { hitungTirkah, type KunciAhliWaris } from '@waris/engine';
+import { hitungTirkah, type IdOrang, type KunciAhliWaris } from '@waris/engine';
 import { hitungIsian, jenisDari, daftarDzawilArham, peranDariMayit } from './checklist';
-import { adaJatahDzawilArham } from './ujiHipotetis';
+import { adaJatahDzawilArham, menerima } from './ujiHipotetis';
 import { formatRupiah } from './format';
 import { dariJson, keJson, type Kasus } from './kasus';
 import { LABEL_SEHARI } from './konten/ahliWaris';
@@ -74,11 +74,15 @@ export function labelSumber(sumber: SumberRiwayat): string {
   }
 }
 
-/** Dzawil arham tidak punya kunci peran; disebut di judul hanya bila memang mendapat sesuatu. [sebutan, banyaknya] */
-function dzawilArhamPenerima(kasus: Kasus): Array<readonly [string, number]> {
+/** Dzawil arham tidak punya kunci peran; disebut di judul hanya yang hidup dan memang mendapat sesuatu. */
+function dzawilArhamPenerima(kasus: Kasus): IdOrang[] {
   const { graf } = kasus;
-  const orang = daftarDzawilArham(graf, graf.idPewaris).filter(id => graf.orang[id]!.statusHidup !== 'wafat');
-  if (orang.length === 0 || !adaJatahDzawilArham(kasus)) return [];
+  const hidup = daftarDzawilArham(graf, graf.idPewaris).filter(id => graf.orang[id]!.statusHidup !== 'wafat');
+  return hidup.length > 0 && adaJatahDzawilArham(kasus) ? hidup.filter(id => menerima(kasus, id)) : [];
+}
+
+/** [sebutan hubungan, banyaknya] */
+function hitungPerSebutan({ graf }: Kasus, orang: IdOrang[]): Array<readonly [string, number]> {
   const banyak = new Map<string, number>();
   for (const id of orang) {
     const sebutan = peranDariMayit(graf, graf.idPewaris, id) ?? t('hitung.kerabat');
@@ -100,8 +104,12 @@ export function ringkasKasus(kasus: Kasus): { judul: string; keterangan: string;
     [LABEL_SEHARI[kunci as KunciAhliWaris] ?? jenisDari(kunci as KunciAhliWaris)?.label ?? kunci, daftar!.length] as const);
   const sebut = (daftar: Array<readonly [string, number]>) =>
     daftar.map(([label, banyak]) => (banyak > 1 ? `${angka(String(banyak))} ${label}` : label)).join(t('hitung.teks'));
-  // Tanpa ahli waris berperan: nama yang diisi (PRK-005), baru sebutan dzawil arham bila semuanya tak bernama.
-  const judul = (berperan.length > 0 ? sebut([...berperan, ...dzawilArhamPenerima(kasus)]) : namaKerabat(kasus) || sebut(dzawilArhamPenerima(kasus)))
+  // Tanpa ahli waris berperan: dzawil arham penerima (nama, atau hubungannya bila tak bernama); tanpa mereka, nama yang diisi (PRK-005).
+  const jauh = dzawilArhamPenerima(kasus);
+  const namaJauh = jauh.flatMap(id => (kasus.graf.orang[id]!.nama ? [[kasus.graf.orang[id]!.nama!, 1] as const] : []));
+  const takBernama = hitungPerSebutan(kasus, jauh.filter(id => !kasus.graf.orang[id]!.nama));
+  const judul = (berperan.length > 0 ? sebut([...berperan, ...hitungPerSebutan(kasus, jauh)])
+    : jauh.length > 0 ? sebut([...namaJauh, ...takBernama]) : namaKerabat(kasus))
     || t('hitung.belum_ada_ahli_waris');
   if (langkahTerjauh(kasus) !== LANGKAH_HASIL) return { judul, keterangan: t('hitung.data_belum_lengkap'), lengkap: false };
   const munasakhat = perluPeriksaCerita(kasus) ? t('hitung.penutup.ada_kondisi_khusus') : '';
