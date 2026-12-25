@@ -4,7 +4,7 @@
 import { orangDalamKejadian, type IdOrang, type KunciAhliWaris } from '@waris/engine';
 import { hapusBaris } from '../isianBagian';
 import { rapikanKeadaan, saringUrutanWafat, type Kasus } from '../kasus';
-import { keadaanOrang, pasanganDari, sekali } from '../keadaanDasar';
+import { daftarAlmarhum, keadaanOrang, pasanganDari, sekali } from '../keadaanDasar';
 import { orangDenganKunci as semuaDenganKunci } from '../kelompok';
 
 export { anakDari, pasanganDari, sekali } from '../keadaanDasar';
@@ -46,6 +46,12 @@ function kejadianWafat(kasus: Kasus, mayit: IdOrang): { kejadian: IdOrang[][]; g
 
 export const orangNyata = ({ graf }: Kasus): IdOrang[] =>
   Object.values(graf.orang).filter(o => !o.penghubung && o.statusHidup !== 'dalamKandungan' && o.id !== graf.idPewaris).map(o => o.id);
+
+/** Pasangan yang wafat lebih dulu di urutan almarhum sudah ditanyakan anaknya di kartu `ortu` sendiri. */
+export function ditanyaDiKartuSendiri(kasus: Kasus, ortu: IdOrang, ortuLain: IdOrang): boolean {
+  const urutan = daftarAlmarhum(kasus);
+  return urutan.includes(ortu) && urutan.includes(ortuLain) && urutan.indexOf(ortuLain) < urutan.indexOf(ortu);
+}
 
 /** `idIbu` diisi: hanya janin ibu itu yang dikeluarkan. */
 export const tanpaJanin = (kasus: Kasus, idIbu?: IdOrang): Kasus => ({ ...kasus, graf: { ...kasus.graf,

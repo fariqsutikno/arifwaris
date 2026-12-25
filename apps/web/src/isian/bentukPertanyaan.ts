@@ -25,6 +25,8 @@ export interface Pertanyaan {
   /** Pilihan yang belum bisa dipakai, beserta alasannya untuk ditulis di layar. */
   terkunci?: Partial<Record<string, string>>;
   calon?: IdOrang[];
+  /** Kalimat pilihan "anak siapa"; `label` = nama aksesibilitas tiap calon. */
+  pilihanAnak?: { ya: string; bukan: string; label: Record<IdOrang, string> };
   /** Kalimat apa yang belum dijawab; null = lengkap. */
   kurang: string | null;
   ringkas: string;
@@ -42,6 +44,8 @@ export interface Susunan {
   tercatat: Set<IdOrang>;
   ditanyaAgama: Set<IdOrang>;
   /** Orang yang semua anaknya sudah ditanyakan, lewat pertanyaan anak atau pertanyaan saudara anaknya. */
+  /** Pasangan orang tua yang sudah ditanyakan saudaranya; dua almarhum bersaudara cukup ditanya sekali. */
+  ditanyaAnakSiapa: Set<string>;
   anakDiketahui: Set<IdOrang | undefined>;
 }
 

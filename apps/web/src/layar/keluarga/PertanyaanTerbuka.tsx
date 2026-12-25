@@ -140,7 +140,7 @@ function Centang({ kasus, p, tandai, ubahJawaban }: Dasar) {
 }
 
 function AnakSiapa({ kasus, p, tandai, ubahJawaban }: Dasar) {
-  const M = sebutan(kasus, p.milik);
+  const { ya, bukan, label } = p.pilihanAnak!;
   return (
     <>{p.calon!.map(id => {
       const terpilih = kasus.jawaban?.[`anakSiapa:${p.milik}:${id}`];
@@ -148,8 +148,7 @@ function AnakSiapa({ kasus, p, tandai, ubahJawaban }: Dasar) {
       return (
         <div role="group" aria-label={kapital(sebutan(kasus, id))} className={salah ? 'orang kurang' : 'orang'} key={id} {...(salah ? { 'aria-invalid': true } : {})}><div className="kol-orang">
           <JudulOrang {...tampilkan(kasus, id)} />
-          <Pilihan kelas="seg" label={t('hitung.isian.anak_siapa.label', { nama: sebutan(kasus, id), almarhum: M })} terpilih={terpilih}
-            pilihan={[['ya', t('hitung.isian.anak_siapa.ya', { almarhum: M })], ['tidak', t('hitung.isian.anak_siapa.bukan')]]}
+          <Pilihan kelas="seg" label={label[id]!} terpilih={terpilih} pilihan={[['ya', ya], ['tidak', bukan]]}
             saatPilih={nilai => ubahJawaban(jawabAnakSiapa(kasus, p, id, nilai === 'ya'))} />
         </div></div>
       );

@@ -12,7 +12,7 @@ import {
   barisOrang, belumBertempat, gabungNama, kurangOrang, MAKS_NAMA_DI_KALIMAT, SEBUTAN_TETAP, semuaTerjawab, sudahTercatat,
   sebutDiKalimat, tambahPertanyaan, tanyaCentang, tanyaOrang, tanyaPilih, tanyaTetap, tandaLewatDzawil, type Kartu, type Lembar, type Pertanyaan, type Susunan,
 } from './bentukPertanyaan';
-import { anakDari, orangDenganKunci, orangNyata, orangTetap, pasanganBerlaku, pasanganDari, singkirkan, sudahWafatSaat, tanpaJanin } from './kerabat';
+import { anakDari, ditanyaDiKartuSendiri, orangDenganKunci, orangNyata, orangTetap, pasanganBerlaku, pasanganDari, singkirkan, sudahWafatSaat, tanpaJanin } from './kerabat';
 import { gabung, kapital, sebutan } from './sebutan';
 import { dikurangiOleh, perluDitanya, perluJanin, saatWafat } from './siapaDitanya';
 import { alasanWaktu, keadaanDi, kelompokBersama, labelBersama } from './waktuWafat';
@@ -28,7 +28,7 @@ export const daftarKartu: (kasus: Kasus) => Kartu[] = sekali((kasus: Kasus) => s
 
 /** Orang tetap di pertanyaan tempat ia ditambahkan (`tempat:`). Bila pertanyaan itu sudah tidak ada, ia dicarikan tempat lain. */
 function susunSemua(kasus: Kasus): Kartu[] {
-  const bersama: Susunan = { kasus, jawab: kasus.jawaban ?? {}, tercatat: new Set([kasus.graf.idPewaris]), ditanyaAgama: new Set(), anakDiketahui: new Set() };
+  const bersama: Susunan = { kasus, jawab: kasus.jawaban ?? {}, tercatat: new Set([kasus.graf.idPewaris]), ditanyaAgama: new Set(), ditanyaAnakSiapa: new Set(), anakDiketahui: new Set() };
   const lembar = daftarAlmarhum(kasus).map((milik, urutan) => susunKartu(bersama, milik, urutan));
   // Sesudah semua kartu: yang sudah punya tempat (cucu di pertanyaan anak almarhum berikutnya) tidak direbut.
   tanyaDzawilArham(lembar[0]!);
@@ -162,7 +162,13 @@ function tanyaAnakBersama(l: Lembar, menikahDulu: IdOrang[]): void {
   const { kasus, milik } = l;
   const slot = l.laki ? 'idAyah' : 'idIbu';
   const calon = [...new Set(menikahDulu.flatMap(id => anakDari(kasus, id)))].filter(id => !kasus.graf.orang[id]![slot] || kasus.graf.orang[id]![slot] === milik);
-  tanyaAnakSiapa(l, `anakSiapa:${milik}`, milik, calon);
+  const almarhum = l.M;
+  tanyaAnakSiapa(l, milik, calon, {
+    id: `anakSiapa:${milik}`, pendek: t('hitung.isian.pendek.anak_bersama'), teks: t('hitung.isian.tanya.anak_siapa', { almarhum }),
+    kurang: orang => t('hitung.isian.kurang.anak_siapa', { orang, almarhum }),
+    ya: t('hitung.isian.anak_siapa.ya', { almarhum }), bukan: t('hitung.isian.anak_siapa.bukan'),
+    label: nama => t('hitung.isian.anak_siapa.label', { nama, almarhum }),
+  });
 }
 
 /**
@@ -172,31 +178,41 @@ function tanyaAnakBersama(l: Lembar, menikahDulu: IdOrang[]): void {
 function tanyaSaudaraSeayahSeibu(l: Lembar): void {
   const { kasus, milik } = l;
   const { orang } = kasus.graf;
-  const urutan = daftarAlmarhum(kasus);
   for (const [slot, slotLain] of [['idAyah', 'idIbu'], ['idIbu', 'idAyah']] as const) {
     const [ortu, ortuLain] = [orang[milik]![slot], orang[milik]![slotLain]];
     if (!ortu || !ortuLain || orang[ortu]!.penghubung) continue;
-    // Pasangan yang wafat lebih dulu di urutan almarhum sudah ditanyakan di kartu `ortu` sendiri.
-    if (urutan.includes(ortu) && urutan.includes(ortuLain) && urutan.indexOf(ortuLain) < urutan.indexOf(ortu)) continue;
-    const calon = anakDari(kasus, ortuLain).filter(id => id !== milik && orang[id]!.statusHidup !== 'dalamKandungan'
-      && (!orang[id]![slot] || (orang[id]![slot] === ortu && !!l.jawab[`anakSiapa:${ortu}:${id}`])));
     const id = `anakSiapa:${ortu}:${ortuLain}`;
-    if (!l.daftar.some(p => p.id === id)) tanyaAnakSiapa(l, id, ortu, calon);
+    if (ditanyaDiKartuSendiri(kasus, ortu, ortuLain) || l.ditanyaAnakSiapa.has(id)) continue;
+    const calon = anakDari(kasus, ortuLain).filter(anak => anak !== milik && orang[anak]!.statusHidup !== 'dalamKandungan'
+      && (!orang[anak]![slot] || (orang[anak]![slot] === ortu && !!l.jawab[`anakSiapa:${ortu}:${anak}`])));
+    if (calon.length) l.ditanyaAnakSiapa.add(id);
+    tanyaAnakSiapa(l, ortu, calon, { id, ...(slot === 'idAyah' ? kalimatSeayah(l.M) : kalimatSeibu(l.M)) });
   }
 }
 
+type KalimatAnakSiapa = Pick<Pertanyaan, 'pendek' | 'teks'> & {
+  kurang: (orang: string) => string; ya: string; bukan: string; label: (orang: string) => string;
+};
+const kalimatSeayah = (nama: string): KalimatAnakSiapa => ({
+  pendek: t('hitung.isian.pendek.seayah'), teks: t('hitung.isian.tanya.seayah', { nama }), kurang: orang => t('hitung.isian.kurang.seayah', { orang }),
+  ya: t('hitung.isian.seayah.ya'), bukan: t('hitung.isian.seayah.bukan'), label: orang => t('hitung.isian.seayah.label', { orang, nama }),
+});
+const kalimatSeibu = (nama: string): KalimatAnakSiapa => ({
+  pendek: t('hitung.isian.pendek.seibu'), teks: t('hitung.isian.tanya.seibu', { nama }), kurang: orang => t('hitung.isian.kurang.seibu', { orang }),
+  ya: t('hitung.isian.seibu.ya'), bukan: t('hitung.isian.seibu.bukan'), label: orang => t('hitung.isian.seibu.label', { orang, nama }),
+});
+
 /** Siapa di antara `calon` yang anak `ortu`. */
-function tanyaAnakSiapa(l: Lembar, id: string, ortu: IdOrang, calon: IdOrang[]): void {
+function tanyaAnakSiapa(l: Lembar, ortu: IdOrang, calon: IdOrang[], kalimat: KalimatAnakSiapa & { id: string }): void {
   const { kasus } = l;
   if (!calon.length) return;
   const slot = kasus.graf.orang[ortu]!.jenisKelamin === 'L' ? 'idAyah' : 'idIbu';
-  const nama = sebutan(kasus, ortu);
   const belum = calon.filter(anak => !l.jawab[`anakSiapa:${ortu}:${anak}`]);
   const miliknya = calon.filter(anak => kasus.graf.orang[anak]![slot] === ortu);
   tambahPertanyaan(l, {
-    id, milik: ortu, bentuk: 'anakSiapa', pendek: t('hitung.isian.pendek.anak_bersama'), orang: [], kunci: [], calon,
-    teks: t('hitung.isian.tanya.anak_siapa', { almarhum: nama }),
-    kurang: belum.length ? t('hitung.isian.kurang.anak_siapa', { orang: kapital(gabungNama(kasus, belum)), almarhum: nama }) : null,
+    id: kalimat.id, milik: ortu, bentuk: 'anakSiapa', pendek: kalimat.pendek, teks: kalimat.teks, orang: [], kunci: [], calon,
+    pilihanAnak: { ya: kalimat.ya, bukan: kalimat.bukan, label: Object.fromEntries(calon.map(anak => [anak, kalimat.label(sebutan(kasus, anak))])) },
+    kurang: belum.length ? kalimat.kurang(kapital(gabungNama(kasus, belum))) : null,
     rincian: miliknya.map(anak => barisOrang(kasus, ortu, anak)), ringkas: miliknya.length ? miliknya.map(anak => kapital(sebutan(kasus, anak))).join(', ') : t('umum.tidak_ada'),
   });
 }

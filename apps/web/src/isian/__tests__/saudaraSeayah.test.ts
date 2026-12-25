@@ -80,3 +80,102 @@ it('istri hidup + sepupu, cucu paman wafat sesudahnya: hapus istri, sepupu tetap
   expect(sesudah.graf.orang[sepupu]!.idAyah).toBe(idPaman);
   expect(bagian(lengkapi(sesudah))).toEqual({ [sepupu]: '1/1' });
 });
+
+const jawabBerurut = (kasus: Kasus, idOrangTua: IdOrang, ...ya: boolean[]) => {
+  const p = tanyaBersama(kasus, idOrangTua)!;
+  return p.calon!.reduce((hasil, id, i) => jawabAnakSiapa(hasil, p, id, ya[i]!), kasus);
+};
+
+describe('jawaban campuran', () => {
+  // [bab 06] saudara kandung menghijab sebapak; seibu 1/6 di samping sebapak.
+  it.each<[string, 'L' | 'P', 'ayah' | 'ibu', boolean[], string, string]>([
+    ['ibu: sama, lain', 'L', 'ibu', [true, false], '4/5', '1/5'], ['ibu: lain, sama', 'L', 'ibu', [false, true], '3/5', '2/5'],
+    ['ayah: sama, lain', 'P', 'ayah', [true, false], '11/15', '4/15'], ['ayah: lain, sama', 'P', 'ayah', [false, true], '1/2', '1/2'],
+  ])('%s', (_, jenis, siapa, ya, anak2, anakPr) => {
+    const awal = keluarga(jenis, 'sebelum');
+    const kasus = jawabBerurut(jawabOrangTua(lengkapi(awal.kasus), siapa, awal.anak1, awal.idPasangan), awal.idPasangan, ...ya);
+    expect(bagian(lengkapi(kasus))).toEqual({ [awal.anak2]: anak2, [awal.anakPr]: anakPr });
+  });
+});
+
+describe.each<['L' | 'P', 'ayah' | 'ibu']>([['L', 'ibu'], ['P', 'ayah']])('%s: %s diganti', (jenis, siapa) => {
+  const pasangan = jenis === 'L' ? 'ISTRI' : 'SUAMI';
+  const slot = siapa === 'ibu' ? 'idIbu' : 'idAyah';
+  function susunan() {
+    const { kasus, id } = susun(kasusBaru(jenis), [PW, 'AYAH', 'sebelum'], [PW, 'IBU', 'sebelum'], [PW, pasangan, 'sebelum'],
+      [PW, 'ANAK_LK', 'sesudah'], [PW, 'ANAK_LK'], [PW, 'ANAK_PR']);
+    const [, , pertama, anak1, anak2, anakPr] = id as IdOrang[] as [IdOrang, IdOrang, IdOrang, IdOrang, IdOrang, IdOrang];
+    // Suami kedua ditambahkan langsung ke graf: daftar isian tidak menerima dua suami sekaligus.
+    const kedua = 'KEDUA';
+    kasus.graf.orang[kedua] = { id: kedua, jenisKelamin: jenis === 'L' ? 'P' : 'L', statusHidup: 'wafat', agama: 'islam' };
+    kasus.graf.pernikahan.push(jenis === 'L' ? { idSuami: PW, idIstri: kedua, status: 'utuh' } : { idSuami: kedua, idIstri: PW, status: 'utuh' });
+    const dijawab = jawabBerurut(jawabOrangTua(lengkapi(kasus), siapa, anak1, pertama), pertama, true, false);
+    return { dijawab, pertama, kedua, anak1, anak2, anakPr };
+  }
+
+  it('saudaranya dilepas dan ditanyakan ulang', () => {
+    const awal = susunan();
+    const diganti = jawabOrangTua(awal.dijawab, siapa, awal.anak1, awal.kedua);
+    expect(diganti.graf.orang[awal.anak2]![slot]).toBeUndefined();
+    expect(Object.keys(diganti.jawaban!).filter(k => k.startsWith(`anakSiapa:${awal.pertama}:`))).toEqual([]);
+    expect(tanyaBersama(diganti, awal.kedua)!.calon).toEqual([awal.anak2, awal.anakPr]);
+    expect(tanyaBersama(diganti, awal.kedua)!.kurang).not.toBeNull();
+  });
+
+  it('"orang lain" juga melepasnya', () => {
+    const awal = susunan();
+    const diganti = jawabOrangTua(awal.dijawab, siapa, awal.anak1, 'lain');
+    expect(diganti.graf.orang[awal.anak2]![slot]).toBeUndefined();
+  });
+
+  it('tautan yang bukan dari jawaban itu tidak disentuh', () => {
+    const awal = susunan();
+    const orang = { ...awal.dijawab.graf.orang, [awal.anakPr]: { ...awal.dijawab.graf.orang[awal.anakPr]!, [slot]: awal.pertama } };
+    const { [`anakSiapa:${awal.pertama}:${awal.anakPr}`]: _, ...jawaban } = awal.dijawab.jawaban!;
+    const diganti = jawabOrangTua({ ...awal.dijawab, jawaban, graf: { ...awal.dijawab.graf, orang } }, siapa, awal.anak1, awal.kedua);
+    expect(diganti.graf.orang[awal.anakPr]![slot]).toBe(awal.pertama);
+    expect(tanyaBersama(diganti, awal.kedua)!.calon).toEqual([awal.anak2]);
+  });
+});
+
+/** Pewaris perempuan, suami wafat lebih dulu; dua anak lk wafat sesudahnya, satu anak pr hidup. */
+function duaAlmarhum() {
+  const { kasus, id } = susun(kasusBaru('P'), [PW, 'AYAH', 'sebelum'], [PW, 'IBU', 'sebelum'], [PW, 'SUAMI', 'sebelum'],
+    [PW, 'ANAK_LK', 'sesudah'], [PW, 'ANAK_LK', 'sesudah'], [PW, 'ANAK_PR']);
+  const [, , suami, anak1, anak2] = id as IdOrang[] as [IdOrang, IdOrang, IdOrang, IdOrang, IdOrang, IdOrang];
+  // Tanpa `lengkapi`: ia menjawab ayah anak ke-2 "orang lain", sehingga anak ke-2 bukan calon lagi.
+  return { kasus: jawabOrangTua(kasus, 'ayah', anak1, suami), suami, anak1, anak2 };
+}
+
+it('dua almarhum bersaudara: pertanyaannya sekali saja, di kartu pertama', () => {
+  const awal = duaAlmarhum();
+  const kasus = jawabSemua(awal.kasus, awal.suami, true);
+  const id = semua(kasus).filter(p => p.milik === awal.suami && p.bentuk === 'anakSiapa').map(p => p.id);
+  expect(id).toEqual([`anakSiapa:${awal.suami}:${PW}`]);
+});
+
+it('ayah dipilih di kartunya sendiri memperbarui jawaban "lain" di kartu saudaranya', () => {
+  const awal = duaAlmarhum();
+  const lain = jawabSemua(awal.kasus, awal.suami, false);
+  expect(lain.jawaban![`anakSiapa:${awal.suami}:${awal.anak2}`]).toBe('tidak');
+  const kasus = jawabOrangTua(lain, 'ayah', awal.anak2, awal.suami);
+  expect(kasus.jawaban![`anakSiapa:${awal.suami}:${awal.anak2}`]).toBe('ya');
+});
+
+it.each([[false, undefined], [true, 'O3']])('almarhum kedua yang tertaut lewat jawaban ikut dilepas (memilih sendiri: %s)', (sendiri, ayah) => {
+  const awal = duaAlmarhum();
+  let kasus = jawabSemua(awal.kasus, awal.suami, true);
+  if (sendiri) kasus = { ...kasus, jawaban: { ...kasus.jawaban, [`ayah:${awal.anak2}`]: awal.suami } };
+  const diganti = jawabOrangTua(kasus, 'ayah', awal.anak1, 'lain');
+  expect(diganti.graf.orang[awal.anak2]!.idAyah).toBe(ayah);
+});
+
+describe('kalimatnya menyebut almarhum, bukan orang tuanya', () => {
+  it.each<['L' | 'P', 'ayah' | 'ibu', string]>([['P', 'ayah', 'ayahnya'], ['L', 'ibu', 'ibunya']])('%s %s', (jenis, siapa, kata) => {
+    const awal = keluarga(jenis, 'sebelum');
+    const tanya = tanyaBersama(jawabOrangTua(lengkapi(awal.kasus), siapa, awal.anak1, awal.idPasangan), awal.idPasangan)!;
+    expect(tanya.teks).toMatch(new RegExp(`^Siapa saja yang ${kata} sama dengan Anak laki-laki`));
+    expect(tanya.kurang).toContain(`${kata[0]!.toUpperCase()}${kata.slice(1)} sama`);
+    expect(tanya.pilihanAnak!.ya).toBe(`${kata[0]!.toUpperCase()}${kata.slice(1)} sama`);
+  });
+});

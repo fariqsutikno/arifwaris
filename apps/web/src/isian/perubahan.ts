@@ -11,7 +11,7 @@ import { pilihKeadaan, tandaiBelumDiisi, type PilihanKeadaan } from '../keadaanB
 import { daftarAlmarhum } from '../keadaanDasar';
 import { calonIbuJanin, nikahkan, tambahJanin, terapkanKeadaan } from '../keadaanOrang';
 import { t } from '../terjemah';
-import { orangDenganKunci, orangNyata, orangTetap, pasanganBerlaku, pasanganDari, tanpaJanin, tanpaOrang } from './kerabat';
+import { ditanyaDiKartuSendiri, orangDenganKunci, orangNyata, orangTetap, pasanganBerlaku, pasanganDari, tanpaJanin, tanpaOrang } from './kerabat';
 import { tandaLewatDzawil } from './bentukPertanyaan';
 import { daftarKartu, type Pertanyaan } from './pertanyaan';
 import { perluJanin, saatWafat } from './siapaDitanya';
@@ -232,8 +232,40 @@ function jawabOrangTua(kasus: Kasus, anak: IdOrang, slot: 'idAyah' | 'idIbu', id
   const { [slot]: lama, ...sisa } = kasus.graf.orang[anak]!;
   // "Orang lain" ditekan lagi: orang lain yang sudah dicatat dipertahankan.
   const dipertahankan = nilai === 'lain' && kasus.jawaban?.[idTanya] === 'lain' && lama ? { [slot]: lama } : {};
-  const orang = nilai === 'lain' ? { ...sisa, ...dipertahankan } : { ...sisa, [slot]: nilai };
-  return { ...kasus, graf: { ...kasus.graf, orang: { ...kasus.graf.orang, [anak]: orang } } };
+  const orang: GrafKeluarga['orang'][string] = nilai === 'lain' ? { ...sisa, ...dipertahankan } : { ...sisa, [slot]: nilai };
+  const hasil = { ...kasus, graf: { ...kasus.graf, orang: { ...kasus.graf.orang, [anak]: orang } } };
+  const dipilih = hasil.graf.orang[anak]![slot];
+  return selaraskanAnakSiapa(lama && lama !== dipilih ? lepaskanSaudara(hasil, anak, slot, lama) : hasil, anak, slot, dipilih);
+}
+
+/**
+ * Jawaban "orang tuanya sama" berlaku untuk orang tua yang lama; begitu diganti, tautan yang dibuatnya dilepas supaya
+ * ditanyakan ulang. Dibiarkan: jawaban dari kartu orang tua itu sendiri, dan saudara yang memilih orang tua itu di kartunya sendiri.
+ */
+function lepaskanSaudara(kasus: Kasus, anak: IdOrang, slot: 'idAyah' | 'idIbu', lama: IdOrang): Kasus {
+  const ortuLain = kasus.graf.orang[anak]![slot === 'idAyah' ? 'idIbu' : 'idAyah'];
+  if (!ortuLain || ditanyaDiKartuSendiri(kasus, lama, ortuLain)) return kasus;
+  const jenis = slot === 'idAyah' ? 'ayah' : 'ibu';
+  const awalan = `anakSiapa:${lama}:`;
+  const jawaban = Object.entries(kasus.jawaban ?? {});
+  const dilepas = new Set(jawaban.filter(([kunci, nilai]) => kunci.startsWith(awalan) && nilai === 'ya').map(([kunci]) => kunci.slice(awalan.length)));
+  const orang = Object.fromEntries(Object.entries(kasus.graf.orang).map(([id, satu]) => {
+    if (!dilepas.has(id) || satu[slot] !== lama || kasus.jawaban?.[`${jenis}:${id}`] === lama) return [id, satu];
+    const { [slot]: _lama, ...sisa } = satu;
+    return [id, sisa];
+  }));
+  return { ...kasus, graf: { ...kasus.graf, orang }, jawaban: Object.fromEntries(jawaban.filter(([kunci]) => !kunci.startsWith(awalan))) };
+}
+
+/** Jawaban "anak siapa" di kartu lain tentang `anak` mengikuti orang tua yang baru dipilih di kartunya sendiri. */
+function selaraskanAnakSiapa(kasus: Kasus, anak: IdOrang, slot: 'idAyah' | 'idIbu', dipilih: IdOrang | undefined): Kasus {
+  const kelamin = slot === 'idAyah' ? 'L' : 'P';
+  const baru = Object.keys(kasus.jawaban ?? {}).flatMap((kunci): Array<[string, string]> => {
+    const [jenis, ortu = '', siapa] = kunci.split(':');
+    if (jenis !== 'anakSiapa' || siapa !== anak || kasus.graf.orang[ortu]?.jenisKelamin !== kelamin) return [];
+    return [[kunci, ortu === dipilih ? 'ya' : 'tidak']];
+  });
+  return catat(kasus, Object.fromEntries(baru));
 }
 
 export function jawabAnakSiapa(kasus: Kasus, p: Pertanyaan, id: IdOrang, ya: boolean): Kasus {

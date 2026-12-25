@@ -41589,6 +41589,90 @@
    "id": "Apakah kerabat {almarhum} yang lain ini memang ada?",
    "ar": null,
    "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.isian.tanya.seayah",
+   "halaman": "hitung",
+   "id": "Siapa saja yang ayahnya sama dengan {nama}?",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.isian.tanya.seibu",
+   "halaman": "hitung",
+   "id": "Siapa saja yang ibunya sama dengan {nama}?",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.isian.pendek.seayah",
+   "halaman": "hitung",
+   "id": "Ayah yang sama",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.isian.pendek.seibu",
+   "halaman": "hitung",
+   "id": "Ibu yang sama",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.isian.kurang.seayah",
+   "halaman": "hitung",
+   "id": "{orang} belum dijawab. Pilih \"Ayahnya sama\" atau \"Ayahnya lain\".",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.isian.kurang.seibu",
+   "halaman": "hitung",
+   "id": "{orang} belum dijawab. Pilih \"Ibunya sama\" atau \"Ibunya lain\".",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.isian.seayah.ya",
+   "halaman": "hitung",
+   "id": "Ayahnya sama",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.isian.seayah.bukan",
+   "halaman": "hitung",
+   "id": "Ayahnya lain",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.isian.seayah.label",
+   "halaman": "hitung",
+   "id": "Apakah ayah {orang} sama dengan ayah {nama}?",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.isian.seibu.ya",
+   "halaman": "hitung",
+   "id": "Ibunya sama",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.isian.seibu.bukan",
+   "halaman": "hitung",
+   "id": "Ibunya lain",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.isian.seibu.label",
+   "halaman": "hitung",
+   "id": "Apakah ibu {orang} sama dengan ibu {nama}?",
+   "ar": null,
+   "versiTerbit": 873
   }
  ]
 }

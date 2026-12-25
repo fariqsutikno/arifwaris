@@ -112,8 +112,10 @@ Pertanyaan yang muncul karena satu orang (misalnya anak dari anak yang wafat) me
 ### 4.5 Orang tua anak tidak ditebak
 
 `tambahAhliWaris` di `packages/latihan` menganggap satu-satunya istri sebagai ibu semua anak. Di isian baru anggapan itu dilepas.
-Menjawab ayah atau ibu seorang almarhum tidak menautkan saudaranya: anak lain ditanyakan, "anak siapa" saja [KB 00 konvensi 4].
-Ibu atau ayahnya ditanya hanya bila jawabannya memengaruhi hasil, yaitu saat anak atau orang tuanya wafat belakangan
+Ibu atau ayahnya ditanya hanya bila jawabannya memengaruhi hasil, yaitu saat anak atau orang tuanya wafat belakangan.
+Menjawabnya tidak menautkan saudaranya: selama ada anak lain dari pasangan itu yang ayah atau ibunya belum tercatat, mereka wajib
+ditanya ("Siapa saja yang ayahnya sama dengan …?"), tanpa menimbang pengaruhnya ke hasil, karena nasab tidak ditebak [KB 00 konvensi 4].
+Mengganti ayah atau ibu itu melepas tautan yang dibuat jawaban tersebut, supaya ditanyakan ulang.
 **[Pemilik]**. Jalur latihan tetap memakai perilaku lama, karena soal memang ditulis dengan anggapan itu.
 
 ### 4.6 Nama
