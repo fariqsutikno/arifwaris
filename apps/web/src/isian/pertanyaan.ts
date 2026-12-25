@@ -172,12 +172,12 @@ function kalimatPasangan(l: Lembar, lain: IdOrang[], menikahDulu: IdOrang[]): Pi
   };
 }
 
-/** Orang tua anak `milik` yang belum tercatat sebagai pasangannya. */
+/** Orang tua anak `milik` yang belum tercatat sebagai pasangannya. [R13-6] yang hilang dihukumi masih hidup, jadi hanya yang pasti wafat dilewati. */
 function calonNikah(l: Lembar): IdOrang[] {
   const { kasus, milik } = l;
   const { orang } = kasus.graf;
   const orangTuaBersama = [...new Set(anakDari(kasus, milik).map(id => orang[id]![l.laki ? 'idIbu' : 'idAyah']))]
-    .filter((id): id is IdOrang => !!id && !orang[id]!.penghubung && orang[id]!.statusHidup === 'hidup' && !l.sudahLewat.has(id));
+    .filter((id): id is IdOrang => !!id && !orang[id]!.penghubung && orang[id]!.statusHidup !== 'wafat' && !l.sudahLewat.has(id));
   const masihBisaMenikah = pasanganBerlaku(kasus, milik).length < batasJumlah(l.laki ? 'ISTRI' : 'SUAMI')!;
   return orangTuaBersama.filter(id => l.jawab[`nikah:${milik}:${id}`] || (masihBisaMenikah && !pasanganDari(kasus, milik).includes(id)));
 }

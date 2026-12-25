@@ -7,7 +7,7 @@ import { kasusBaru, type Kasus } from '../../kasus';
 import { keadaanAwal, pengurangKeadaan } from '../../keadaan';
 import { orangTetap } from '../kerabat';
 import { nilaiPilihan, type Pertanyaan } from '../pertanyaan';
-import { aturHartaBersamaan, aturKeadaan, aturTetap, aturWaktu, jawabAnakSiapa, jawabPilihan, rapikanOrang, tambahOrang } from '../perubahan';
+import { aturHartaBersamaan, aturHilang, aturKeadaan, aturTetap, aturWaktu, jawabAnakSiapa, jawabPilihan, rapikanOrang, tambahOrang } from '../perubahan';
 import type { Waktu } from '../waktuWafat';
 import { bagian, cari, diKartu, jawabSatu, lengkapi, semua } from './keluargaUji';
 
@@ -261,4 +261,29 @@ test('M2: kartu istri menyebut di mana anak bersama yang terlupa ditambahkan', (
   expect(tanya(k, `anak:${PW}`).keterangan).not.toContain('tambahkan');
   [k] = tambah(k, `anak:${PW}`, 'ANAK_PR');
   expect(tanya(k, `anak:${istri}`).keterangan).toContain('tambahkan di kartu almarhum');
+});
+
+const hilang = (kasus: Kasus, id: IdOrang): Kasus => terapkan(terapkan(kasus, k => aturKeadaan(k, tanya(k, `orangTua:${PW}`), id, 'belumTahu')), k => aturHilang(k, id, true));
+/** Rupiah (juta) yang diserahkan sekarang, dan yang ditahan. */
+function ditahan(kasus: Kasus): { diberi: Record<IdOrang, bigint>; ditahan: bigint } {
+  const tampil = jalankan(kasus);
+  if (tampil.jenis !== 'taqdir' || tampil.hasil.status !== 'OK') throw new Error(tampil.jenis);
+  const { nominal, nominalMauquf } = tampil.hasil;
+  return { diberi: Object.fromEntries(Object.entries(nominal).filter(([, n]) => n > 0n).map(([id, n]) => [id, n / JUTA])), ditahan: nominalMauquf / JUTA };
+}
+
+describe('X1: orang tua yang hilang dihukumi masih hidup, jadi pernikahannya tetap ditanya [R13-6]', () => {
+  test('ayah wafat sesudah almarhum, ibu hilang: "masih istrinya?" ditanyakan dan mengubah angkanya', () => {
+    let k = berharta(720n);
+    let ayah: IdOrang; let ibu: IdOrang; let nenek: IdOrang;
+    [k, ayah] = tetap(k, PW, 'AYAH', 'sesudah');
+    [k, ibu] = tetap(k, PW, 'IBU');
+    k = hilang(k, ibu);
+    [k, nenek] = tetap(k, ayah, 'IBU');
+    const nikah = `nikah:${ayah}:${ibu}`;
+    expect(tanya(k, nikah).kurang).not.toBeNull();
+    // Ibu hidup: ayah 2/3 (480 jt), dan sebagai istrinya ibu mengambil 1/4 dari itu. Ibu sudah wafat: semuanya lewat ayah ke nenek.
+    expect(ditahan(lengkapi(pilih(k, nikah, 'ya')))).toEqual({ diberi: { [nenek]: 360n }, ditahan: 360n });
+    expect(ditahan(lengkapi(pilih(k, nikah, 'tidak')))).toEqual({ diberi: { [nenek]: 480n }, ditahan: 240n });
+  });
 });
