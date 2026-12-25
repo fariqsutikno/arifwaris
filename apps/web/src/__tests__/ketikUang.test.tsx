@@ -22,7 +22,8 @@ function tekan(tombol: string) {
   const { value, selectionStart, selectionEnd } = isian;
   const awal = tombol === '\b' && selectionStart === selectionEnd ? Math.max(0, selectionStart! - 1) : selectionStart!;
   const sisipan = tombol === '\b' ? '' : tombol;
-  fireEvent.change(isian, { target: { value: value.slice(0, awal) + sisipan + value.slice(selectionEnd!), selectionStart: awal + sisipan.length, selectionEnd: awal + sisipan.length } });
+  fireEvent.input(isian, { target: { value: value.slice(0, awal) + sisipan + value.slice(selectionEnd!), selectionStart: awal + sisipan.length, selectionEnd: awal + sisipan.length },
+    ...(sisipan ? { inputType: 'insertText', data: sisipan } : { inputType: 'deleteContentBackward' }) });
 }
 function ketik(teks: string) {
   render(<Uji />);
@@ -92,6 +93,18 @@ it('tempelan yang titiknya tidak membentuk ribuan disimpan bagian depannya dan d
   render(<Uji />);
   fireEvent.input(kotak(), { target: { value: '1.5000' }, inputType: 'insertFromPaste' });
   expect([tersimpan(), kotak().value, pesan()]).toEqual(['1', '1', SEN]);
+});
+
+it('menimpa pilihan bukan menghapus: titik pada tempelan atau ketikan penggantinya tetap diperiksa', () => {
+  ketik('999999999');
+  fireEvent.input(kotak(), { target: { value: '1.5000' }, inputType: 'insertFromPaste' });
+  expect([tersimpan(), pesan()]).toEqual(['1', SEN]);
+  cleanup();
+  ketik('1500000');
+  kotak().setSelectionRange(0, kotak().value.length);
+  for (const tombol of '.5') tekan(tombol);
+  fireEvent.blur(kotak());
+  expect([tersimpan(), pesan()]).toEqual(['0', SEN]);
 });
 
 // Teks sah menurut aturan: angka dengan titik ribuan utuh (boleh ",0", ",00", ",-", ".-") atau ribuan gaya Inggris dua koma ke atas.

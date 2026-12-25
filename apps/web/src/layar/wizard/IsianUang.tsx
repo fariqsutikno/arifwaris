@@ -69,11 +69,14 @@ export function IsianUang({ id, label, nilai, saatUbah, keterangan, info, besar,
             lupakanTeguran(event.target);
             const { selectionStart } = event.target;
             const value = angkaLatin(event.target.value);
-            const ditempel = (event.nativeEvent as InputEvent).inputType === 'insertFromPaste';
+            const { inputType = '', data } = event.nativeEvent as InputEvent;
+            const ditempel = inputType === 'insertFromPaste';
             const diurai = uraiRupiah(ditempel ? normalkanTempelan(value) : value);
-            // Menghapus dari angka yang titiknya sudah benar = menghapus dari angka terformat [T271].
-            const menghapusDariSah = value.length < ditampilkan.length && !catatan?.sebab && pisahTitik(ditampilkan).sah;
-            const bertitik = jumlahTitik(value) > 0 && !menghapusDariSah && (!!catatan?.bertitik || jumlahTitik(value) > jumlahTitik(ditampilkan));
+            // Menghapus dari angka yang titiknya sudah benar = menghapus dari angka terformat [T271]. Panjang teks saja
+            // tidak cukup: menimpa pilihan juga memendekkannya.
+            const menghapusDariSah = inputType.startsWith('delete') && !catatan?.sebab && pisahTitik(ditampilkan).sah;
+            const bertitik = jumlahTitik(value) > 0 && !menghapusDariSah
+              && (ditempel || !!data?.includes('.') || !!catatan?.bertitik || jumlahTitik(value) > jumlahTitik(ditampilkan));
             if (typeof diurai === 'string') return setCatatan({ teks: value, sebab: diurai, bertitik, nilai, nol });
             const titik = bertitik ? pisahTitik(value) : undefined;
             const diterima = titik ? titik.nilai : diurai;
