@@ -109,11 +109,8 @@ function tanyaUrutan(l: Lembar): void {
   const [a, b] = pasangan.map(id => kapital(sebutan(l.kasus, id))) as [string, string];
   const id = `urutan:${pasangan.join(':')}`;
   // Satu kelompok dibagi dengan satu keadaan [R13-10], sama seperti pilihan waktu di baris orang.
-  const bersama = !!kelompokBersama(l.kasus, sebelumnya, l.milik);
-  const lawanTahun: Array<[IdOrang, string | null]> = [[sebelumnya, alasanTahun(l.kasus, sebelumnya, l.milik)], [l.milik, alasanTahun(l.kasus, l.milik, sebelumnya)]];
-  const tahunBerbeda = bersama ? null : lawanTahun.find(([, alasan]) => alasan)?.[1] ?? null;
-  const alasanKunci: Array<[string, string | null]> = [...lawanTahun,
-    ...(['serentak', 'tidakDiketahui'] as const).map((waktu): [string, string | null] => [waktu, tahunBerbeda ?? alasanWaktu(l.kasus, l.milik, sebelumnya, waktu)])];
+  const alasanKunci: Array<[string, string | null]> = [[sebelumnya, alasanTahun(l.kasus, sebelumnya, l.milik)], [l.milik, alasanTahun(l.kasus, l.milik, sebelumnya)],
+    ...(['serentak', 'tidakDiketahui'] as const).map((waktu): [string, string | null] => [waktu, alasanWaktu(l.kasus, l.milik, sebelumnya, waktu)])];
   const terkunci = Object.fromEntries(alasanKunci.flatMap(([nilai, alasan]) => (alasan ? [[nilai, alasan]] : [])));
   tanyaPilih(l, {
     id, terkunci, bentuk: 'pilih', pendek: t('hitung.kanvas.judul_urutan'), teks: t('hitung.isian.tanya.urutan', { a: sebutan(l.kasus, sebelumnya), b: l.M }),

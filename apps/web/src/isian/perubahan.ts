@@ -15,7 +15,7 @@ import { tandaLewatDzawil } from './bentukPertanyaan';
 import { hapusOrangDariKasus } from './hapus';
 import { daftarKartu, type Pertanyaan } from './pertanyaan';
 import { perluJanin, saatWafat } from './siapaDitanya';
-import { gabungKejadian, kelompokBersama, pisahkanKejadian, waktuTerpilih, type Waktu } from './waktuWafat';
+import { alasanWaktu, gabungKejadian, kelompokBersama, pisahkanKejadian, waktuTerpilih, type Waktu } from './waktuWafat';
 
 type KeadaanDipilih = Extract<PilihanKeadaan, 'hidup' | 'wafat' | 'belumTahu'>;
 
@@ -167,7 +167,7 @@ export function aturTetap(kasus: Kasus, p: Pertanyaan, kunci: KunciAhliWaris, pi
  */
 export function aturWaktu(kasus: Kasus, p: Pertanyaan, id: IdOrang, waktu: Waktu): Kasus {
   const mayit = almarhumPembanding(kasus, p);
-  if (waktuTerpilih(kasus, id, mayit) === waktu) return kasus;
+  if (waktuTerpilih(kasus, id, mayit) === waktu || alasanWaktu(kasus, id, mayit, waktu)) return kasus;
   if (waktu === 'sebelum') return rapikanJawaban(wafatLebihDulu(kasus, id));
   if (waktu === 'sesudah') return rapikanJawaban(wafatBelakangan(kasus, mayit, id));
   if (waktu === 'sesudahDibagi') return rapikanJawaban(wafatSesudahDibagi(kasus, id));

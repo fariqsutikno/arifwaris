@@ -8,7 +8,7 @@ import { keadaanAwal, pengurangKeadaan } from '../../keadaan';
 import { orangTetap } from '../kerabat';
 import { nilaiPilihan, type Pertanyaan } from '../pertanyaan';
 import { aturHartaBersamaan, aturHilang, aturKeadaan, aturTetap, aturWaktu, jawabAnakSiapa, jawabPilihan, rapikanOrang, tambahOrang } from '../perubahan';
-import type { Waktu } from '../waktuWafat';
+import { alasanWaktu, waktuTerpilih, type Waktu } from '../waktuWafat';
 import { bagian, cari, diKartu, jawabSatu, lengkapi, semua } from './keluargaUji';
 
 const PW = 'PEWARIS';
@@ -285,5 +285,40 @@ describe('X1: orang tua yang hilang dihukumi masih hidup, jadi pernikahannya tet
     // Ibu hidup: ayah 2/3 (480 jt), dan sebagai istrinya ibu mengambil 1/4 dari itu. Ibu sudah wafat: semuanya lewat ayah ke nenek.
     expect(ditahan(lengkapi(pilih(k, nikah, 'ya')))).toEqual({ diberi: { [nenek]: 360n }, ditahan: 360n });
     expect(ditahan(lengkapi(pilih(k, nikah, 'tidak')))).toEqual({ diberi: { [nenek]: 480n }, ditahan: 240n });
+  });
+});
+
+describe('X3: baris orang memakai urutan yang dipakai hitungan', () => {
+  /** Anak wafat sesudah almarhum, lalu istrinya wafat; tahun mereka diisi di Periksa. */
+  function anakDanMenantu(tahunAnak: number, tahunMenantu: number) {
+    let k = berharta(720n);
+    let anak: IdOrang; let menantu: IdOrang;
+    [k, anak] = tambah(k, `anak:${PW}`, 'ANAK_LK', 'sesudah');
+    [k, menantu] = tambah(k, `pasangan:${anak}`, 'ISTRI', 'sesudah');
+    k = terapkan({ ...k, waktu: { [anak]: { wafat: { tahun: tahunAnak, kiraKira: false } }, [menantu]: { wafat: { tahun: tahunMenantu, kiraKira: false } } } }, satu => satu);
+    return { k, anak, menantu, id: semua(k).find(p => p.orang.includes(menantu))!.id };
+  }
+
+  test('tahun menempatkannya lebih dulu: tampil "sebelum", dan pilihan lain dikunci dengan tahunnya', () => {
+    const { k, anak, menantu, id } = anakDanMenantu(2012, 2010);
+    expect(k.urutanWafat).toEqual([menantu, anak]);
+    expect(waktuTerpilih(k, menantu, anak)).toBe('sebelum');
+    expect(alasanWaktu(k, menantu, anak, 'sebelum')).toBeNull();
+    for (const lain of ['sesudah', 'serentak', 'tidakDiketahui'] as const) {
+      expect(alasanWaktu(k, menantu, anak, lain)).toContain('2010');
+      expect(terapkan(k, satu => aturWaktu(satu, tanya(satu, id), menantu, lain))).toEqual(k);
+    }
+  });
+
+  test('tahun menempatkannya belakangan: "sebelum" dikunci', () => {
+    const { k, anak, menantu } = anakDanMenantu(2010, 2012);
+    expect(waktuTerpilih(k, menantu, anak)).toBe('sesudah');
+    expect(alasanWaktu(k, menantu, anak, 'sebelum')).toContain('2012');
+    expect(alasanWaktu(k, menantu, anak, 'sesudah')).toBeNull();
+  });
+
+  test('tahun yang sama tidak mengunci apa pun', () => {
+    const { k, anak, menantu } = anakDanMenantu(2010, 2010);
+    for (const satu of ['sebelum', 'sesudah', 'serentak', 'tidakDiketahui'] as const) expect(alasanWaktu(k, menantu, anak, satu)).toBeNull();
   });
 });

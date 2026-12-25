@@ -27,7 +27,9 @@ export function keadaanDi(kasus: Kasus, milik: IdOrang, id: IdOrang): KeadaanTam
   if (kelompokBersama(kasus, milik, id)) return 'bersamaan';
   const keadaan = keadaanOrang(kasus, id);
   // Anggota kelompok almarhum pertama yang tidak sekelompok dengan `milik` wafat lebih dulu daripada `milik`.
-  return keadaan === 'bersamaan' ? 'wafatSebelum' : keadaan;
+  if (keadaan === 'bersamaan') return 'wafatSebelum';
+  const urutan = daftarAlmarhum(kasus);
+  return keadaan === 'wafatSesudah' && urutan.indexOf(id) < urutan.indexOf(milik) ? 'wafatSebelum' : keadaan;
 }
 
 /** Jawaban "kapan wafatnya" terhadap `milik`, almarhum pemilik kartu tempat `id` ditanyakan; null = belum dijawab atau tidak wafat. */
@@ -42,11 +44,26 @@ export function waktuTerpilih(kasus: Kasus, id: IdOrang, milik: IdOrang): Waktu 
 
 /** Kenapa satu pilihan waktu wafat belum bisa dipakai; null = bisa. Satu kelompok dibagi dengan satu keadaan [R13-10]. */
 export function alasanWaktu(kasus: Kasus, id: IdOrang, milik: IdOrang, waktu: Waktu): string | null {
-  if (waktu !== 'serentak' && waktu !== 'tidakDiketahui') return null;
+  const lawanTahun = alasanWaktuDariTahun(kasus, id, milik, waktu);
+  if (lawanTahun || (waktu !== 'serentak' && waktu !== 'tidakDiketahui')) return lawanTahun;
   const penghalang = kelompokPenghalang(kasus, milik, id, waktu);
   if (!penghalang) return null;
   const lain = penghalang.anggota.filter(satu => satu !== id && satu !== milik);
   return t('hitung.isian.waktu_harus_sama', { orang: gabung(lain.map(satu => sebutan(kasus, satu))), pilihan: labelBersama(waktuBersama(penghalang.keadaan)) });
+}
+
+/** Pilihan yang bertentangan dengan tahun yang sudah diisi. Yang belum di urutan wafat dinilai seolah ditaruh di akhirnya. */
+function alasanWaktuDariTahun(kasus: Kasus, id: IdOrang, milik: IdOrang, waktu: Waktu): string | null {
+  const urutan = orangDalamKejadian(kasus.urutanWafat);
+  if (!urutan.includes(milik) || waktu === 'sesudahDibagi') return null;
+  const tercatat = urutan.includes(id);
+  const berurutan = tercatat ? kasus : kasus.gharqa?.anggota.includes(id) ? pisahkanKejadian(kasus, kasus.graf.idPewaris, id)
+    : { ...aturStatus(kasus, [id], 'hidup'), urutanWafat: [...kasus.urutanWafat, id] };
+  const lebihDulu = tercatat ? alasanTahun(berurutan, id, milik) : null;
+  if (waktu === 'sebelum') return lebihDulu;
+  const belakangan = alasanTahun(berurutan, milik, id);
+  if (waktu === 'sesudah') return belakangan;
+  return kelompokBersama(kasus, id, milik) ? null : lebihDulu ?? belakangan;
 }
 
 /** Kelompok berkeadaan lain yang anggota lainnya akan ikut berubah bila `a` atau `b` digabung dengan `keadaan`. */

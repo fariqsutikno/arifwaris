@@ -330,7 +330,7 @@ function IsianKeadaan({ kasus, p, mayit, id, jawab, siapa, penuh, ...sisa }: Pro
               // Tetap tampil bila sudah terpilih, supaya mengubah jawaban "sudah dibagi" tidak menyembunyikan keadaannya.
               ...(kasus.pintu === 'sudah' || waktu === 'sesudahDibagi' ? [['sesudahDibagi', t('hitung.isian.waktu.sesudah_dibagi')] as [string, string]] : []),
               ['serentak', labelBersama('serentak')], ['tidakDiketahui', labelBersama('tidakDiketahui')]]}
-            terkunci={Object.fromEntries((['serentak', 'tidakDiketahui'] as const).flatMap(satu => { const alasan = alasanWaktu(kasus, id, mayit, satu); return alasan ? [[satu, alasan]] : []; }))}
+            terkunci={Object.fromEntries((['sebelum', 'sesudah', 'serentak', 'tidakDiketahui'] as const).flatMap(satu => { const alasan = alasanWaktu(kasus, id, mayit, satu); return alasan ? [[satu, alasan]] : []; }))}
             saatPilih={nilai => jawab(aturWaktu(kasus, p, id, nilai as Waktu))} />
           {waktu === 'sesudahDibagi' && <p className="kecil redup">{t('hitung.isian.waktu.tetap_menerima', { siapa })}</p>}
           {waktu === 'sesudah' && <p className="kecil redup">{t('hitung.isian.waktu.kartu_berikutnya', { siapa })}</p>}
