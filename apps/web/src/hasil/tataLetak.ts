@@ -32,11 +32,11 @@ export function tataLetak(graf: GrafKeluarga, saudaraOrtuDiSisi = false): TataLe
   const barisMenurutGenerasi = new Map(semuaGenerasi.map(g => [g, [...generasi].filter(([, gen]) => gen === g).map(([id]) => id)]));
 
   // Pasangan = yang tercatat menikah ditambah ayah-ibu dari anak yang sama (pernikahan orang tua sering tidak dicatat, hanya tersirat dari anak).
-  const pasanganDari = (id: IdOrang) => [...new Set([
+  const pasanganDari = diingat((id: IdOrang) => [...new Set([
     ...graf.pernikahan.flatMap(nikah => nikah.idSuami === id ? [nikah.idIstri] : nikah.idIstri === id ? [nikah.idSuami] : []),
     ...Object.values(graf.orang).flatMap(anak => anak.idAyah === id && anak.idIbu ? [anak.idIbu] : anak.idIbu === id && anak.idAyah ? [anak.idAyah] : []),
-  ])].filter(idLain => graf.orang[idLain]);
-  const anakDari = (id: IdOrang) => Object.values(graf.orang).filter(orang => orang.idAyah === id || orang.idIbu === id).map(orang => orang.id);
+  ])].filter(idLain => graf.orang[idLain]));
+  const anakDari = diingat((id: IdOrang) => Object.values(graf.orang).filter(orang => orang.idAyah === id || orang.idIbu === id).map(orang => orang.id));
   const orangTuaDari = (id: IdOrang) => [graf.orang[id]?.idAyah, graf.orang[id]?.idIbu].filter((x): x is IdOrang => !!x);
 
   // Baris pewaris: kerabat lain di kiri, pewaris, lalu pasangannya di kanan.
@@ -57,8 +57,8 @@ export function tataLetak(graf: GrafKeluarga, saudaraOrtuDiSisi = false): TataLe
     for (const [id, garis] of garisKePewaris) for (const atas of orangTuaDari(id)) if (generasi.has(atas)) garisKePewaris.set(atas, [atas, ...garis]);
     /** [letak leluhur di baris ini yang segaris dengannya, jarak ke luar darinya]. */
     const letak = (id: IdOrang): [number, number] | undefined => {
-      if (garisKePewaris.has(id)) return [deret.indexOf(id), 0];
-      for (let atas = orangTuaDari(id), tingkat = 1; atas.length; atas = atas.flatMap(orangTuaDari), tingkat++) {
+      if (garisKePewaris.has(id)) return deret.includes(id) ? [deret.indexOf(id), 0] : undefined;
+      for (let atas = orangTuaDari(id), tingkat = 1; atas.length && tingkat <= generasi.size; atas = atas.flatMap(orangTuaDari), tingkat++) {
         const garis = atas.map(satu => garisKePewaris.get(satu)).find(satu => satu);
         const leluhur = garis?.find(satu => generasi.get(satu) === g);
         if (!leluhur) continue;
@@ -68,9 +68,18 @@ export function tataLetak(graf: GrafKeluarga, saudaraOrtuDiSisi = false): TataLe
       }
       return undefined;
     };
-    // Pasangan kerabat ikut ke sisinya.
-    const kunci = new Map(deret.map(id => [id, letak(id) ?? pasanganDari(id).map(letak).find(satu => satu) ?? [Number.MAX_SAFE_INTEGER, 0] as [number, number]]));
-    return [...deret].sort((a, b) => kunci.get(a)![0] - kunci.get(b)![0] || kunci.get(a)![1] - kunci.get(b)![1]);
+    // Yang tidak segaris (ipar, besan, suami lain ibu tiri) ikut kerabat terdekat yang menyambungnya, lewat pernikahan atau anak, berapa langkah pun.
+    // Keluarga pasangan pewaris di ujung kanan, searah dengan pasangannya.
+    const palingLuar = Number.MAX_SAFE_INTEGER;
+    const kunci = new Map<IdOrang, [number, number]>(pasanganDari(graf.idPewaris).map(id => [id, [palingLuar, 0]]));
+    for (const id of generasi.keys()) { const satu = letak(id); if (satu) kunci.set(id, satu); }
+    for (const [id, satu] of kunci) for (const lain of [...pasanganDari(id), ...anakDari(id), ...orangTuaDari(id)]) {
+      if (generasi.has(lain) && !kunci.has(lain) && !garisKePewaris.has(lain)) kunci.set(lain, satu);
+    }
+    // Yang tersambung hanya lewat garis pewaris sendiri (mis. mertuanya) tetap di sebelah tetangganya semula.
+    deret.forEach((id, i) => { if (!kunci.has(id)) kunci.set(id, i ? [kunci.get(deret[i - 1]!)![0], palingLuar] : [-1, 0]); });
+    const urut = [...deret].sort((a, b) => kunci.get(a)![0] - kunci.get(b)![0] || kunci.get(a)![1] - kunci.get(b)![1]);
+    return rapikanPasangan(urut, pasanganDari);
   }
 
   // Kerabat dan pewaris diurutkan ulang di bawah orang tua masing-masing, supaya saudara sekandung, seayah, dan seibu
@@ -81,6 +90,8 @@ export function tataLetak(graf: GrafKeluarga, saudaraOrtuDiSisi = false): TataLe
     berurutan.splice(berurutan.indexOf(graf.idPewaris) + 1, 0, ...pasanganPewaris);
     barisMenurutGenerasi.set(0, berurutan);
   }
+  // Pasangan pewaris yang juga berpasangan dengan orang lain membentuk rantai; tanpa ini mereka terselip di antara suami-istri.
+  if (saudaraOrtuDiSisi) barisMenurutGenerasi.set(0, rapikanPasangan(barisMenurutGenerasi.get(0)!, pasanganDari));
   // Ke bawah: anak di bawah orang tuanya, pasangan tepat di sebelahnya.
   for (const g of semuaGenerasi.filter(g => g > 0)) {
     const atasnya = barisMenurutGenerasi.get(g - 1)!;
@@ -151,6 +162,16 @@ function gabungKeluarga(daftar: Keluarga[]): Keluarga[] {
     if (ada) ada.anak.push(...k.anak); else menurutKunci.set(kunci, { orangTua: k.orangTua, anak: [...k.anak] });
   }
   return [...menurutKunci.values()];
+}
+
+/** Kerabat satu orang ditanyakan berulang kali, dan tiap jawaban menelusuri seluruh keluarga. */
+function diingat(cari: (id: IdOrang) => IdOrang[]): (id: IdOrang) => IdOrang[] {
+  const jawaban = new Map<IdOrang, IdOrang[]>();
+  return id => {
+    const ada = jawaban.get(id) ?? cari(id);
+    jawaban.set(id, ada);
+    return ada;
+  };
 }
 
 /** Generasi relatif ke pewaris lewat penelusuran: orang tua −1, anak +1, pasangan sama. */

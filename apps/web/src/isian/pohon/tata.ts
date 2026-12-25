@@ -125,19 +125,33 @@ function susun(graf: GrafKeluarga, ukuran: Ukuran, tumpuk: boolean, lebarMaks: n
   const tampil = keluarga.map(k => ({ ...k, anak: k.anak.filter(id => nomorBaris.has(id)) })).filter(k => k.anak.length && k.orangTua.every(id => nomorBaris.has(id)));
   const semuaTerikat = new Set(tampil.flatMap(k => [...k.anak, ...k.orangTua]));
   const terikat = (id: IdOrang) => semuaTerikat.has(id);
-  /** Dihitung sekali: gantungan tiap keluarga, dikelompokkan menurut baris yang disentuhnya. */
-  const ikatan = tampil.map(({ orangTua, anak }) => ({ anak, induk: gantungan(orangTua), barisAnak: nomorBaris.get(anak[0]!)!, barisInduk: nomorBaris.get(orangTua[0]!)! }));
-  const ikatanBaris = baris.map((_, r) => ikatan.filter(k => k.barisAnak === r || k.barisInduk === r));
+  // Pernikahan antargenerasi bisa menaruh orang tua sebaris dengan anaknya; ia tidak mungkin tepat di atasnya, jadi tidak ditarik.
+  const ikatan = tampil.map(({ orangTua, anak }) => {
+    const induk = gantungan(orangTua);
+    return { induk, anak: anak.filter(id => induk.every(atas => nomorBaris.get(atas) !== nomorBaris.get(id))) };
+  }).filter(k => k.anak.length);
+  /** Dihitung sekali: keluarga yang disentuh tiap baris. */
+  const ikatanBaris = baris.map((_, r) => ikatan.flatMap(({ induk, anak }) => {
+    const sebaris = (id: IdOrang) => nomorBaris.get(id) === r;
+    const [indukSebaris, anakSebaris] = [induk.filter(sebaris), anak.filter(sebaris)];
+    return indukSebaris.length || anakSebaris.length ? [{ induk, anak, indukSebaris, anakSebaris }] : [];
+  }));
   const berorangTua = new Set(tampil.flatMap(k => k.anak));
-  // Pasangan yang masing-masing punya orang tua di pohon boleh berjauhan: di atasnya berdiri dua keluarga besar.
-  const pasanganRapat = baris.map(deret => deret.slice(1).map((id, i) => [deret[i]!, id] as const).filter(([a, b]) => menikah(a, b) && !(berorangTua.has(a) && berorangTua.has(b))));
-  const renggangPasangan = 2 * (L + JARAK_NIKAH);
+  const renggangWajar = 2 * (L + JARAK_NIKAH);
+  const pasanganSebelah = baris.map(deret => deret.slice(1).map((id, i) => [deret[i]!, id] as const).filter(([a, b]) => menikah(a, b))
+    .map(([kiri, kanan]) => {
+      // Yang tidak punya orang tua atau anak di pohon menempel ke pasangannya, bukan tertinggal di pinggir.
+      if (!terikat(kiri) || !terikat(kanan)) return { kiri, kanan, bobot: BOBOT_TAK_TERIKAT, renggangMaks: L + JARAK_NIKAH };
+      // Pasangan yang masing-masing punya orang tua di pohon boleh berjauhan: di atasnya berdiri dua keluarga besar.
+      return { kiri, kanan, bobot: 1, renggangMaks: berorangTua.has(kiri) && berorangTua.has(kanan) ? Infinity : renggangWajar };
+    }));
   const jarakBaris = baris.map(deret => deret.slice(1).map((id, i) => L + (menikah(id, deret[i]!) ? JARAK_NIKAH : JARAK)));
   let geserTerjauh = 0;
   const pusat = (ids: IdOrang[]) => rata(ids.map(id => x.get(id)!));
   /**
    * Orang tua dan anak menarik baris ini bersamaan, sama kuat ke dua arah. Kalau bergantian, tuntutan yang tak bisa dipenuhi bersama
    * (mis. anak seibu di samping anak sekandung) tidak pernah saling meniadakan: tiap putaran mendorong sebagian pohon menjauh tanpa henti.
+   * Karena itu setiap tarikan di sini berbalas: yang menarik ikut tertarik sama kuat.
    */
   const seimbangkan = (deret: IdOrang[], r: number) => {
     const tarikan = new Map<IdOrang, { gaya: number; bobot: number }>();
@@ -145,21 +159,18 @@ function susun(graf: GrafKeluarga, ukuran: Ukuran, tumpuk: boolean, lebarMaks: n
       const ada = tarikan.get(id) ?? { gaya: 0, bobot: 0 };
       tarikan.set(id, { gaya: ada.gaya + selisih * bobot, bobot: ada.bobot + bobot });
     };
-    for (const { induk, anak, barisAnak } of ikatanBaris[r]!) {
-      const selisih = pusat(induk) - pusat(anak);
-      if (barisAnak === r) for (const id of anak) tarik(id, selisih, 1 / anak.length);
-      else for (const id of induk) tarik(id, -selisih, 1 / induk.length);
+    for (const { induk, anak, indukSebaris, anakSebaris } of ikatanBaris[r]!) {
+      // Seluruh yang bergerak bersama menutup selisihnya tepat sekali; kalau melampaui, simpangannya membesar tiap putaran.
+      const porsi = anakSebaris.length / anak.length + indukSebaris.length / induk.length;
+      const selisih = (pusat(induk) - pusat(anak)) / porsi;
+      for (const id of anakSebaris) tarik(id, selisih, porsi / anak.length);
+      for (const id of indukSebaris) tarik(id, -selisih, porsi / induk.length);
     }
-    for (const [kiri, kanan] of pasanganRapat[r]!) {
-      const lebih = x.get(kanan)! - x.get(kiri)! - renggangPasangan;
+    for (const { kiri, kanan, renggangMaks, bobot } of pasanganSebelah[r]!) {
+      const lebih = x.get(kanan)! - x.get(kiri)! - renggangMaks;
       // Keduanya bergerak, jadi masing-masing menempuh separuhnya.
-      if (lebih > 0) { tarik(kiri, lebih / 2, 2); tarik(kanan, -lebih / 2, 2); }
+      if (lebih > 0) { tarik(kiri, lebih / 2, 2 * bobot); tarik(kanan, -lebih / 2, 2 * bobot); }
     }
-    // Yang tidak punya orang tua atau anak di pohon menempel ke pasangannya, bukan tertinggal di pinggir.
-    deret.forEach((id, i) => {
-      const pasangannya = [deret[i - 1], deret[i + 1]].find(lain => lain && menikah(id, lain));
-      if (!terikat(id) && pasangannya) tarikan.set(id, { gaya: BOBOT_TAK_TERIKAT * (x.get(pasangannya)! + (deret[i + 1] === pasangannya ? -1 : 1) * (L + JARAK_NIKAH) - x.get(id)!), bobot: BOBOT_TAK_TERIKAT });
-    });
     const ingin = deret.map(id => { const satu = tarikan.get(id); return x.get(id)! + (satu ? satu.gaya / satu.bobot : 0); });
     rapatkan(ingin, deret.map(id => tarikan.get(id)?.bobot ?? BOBOT_TAK_TERIKAT), jarakBaris[r]!)
       .forEach((posisi, i) => { geserTerjauh = Math.max(geserTerjauh, Math.abs(posisi - x.get(deret[i]!)!)); x.set(deret[i]!, posisi); });
@@ -279,7 +290,7 @@ function susun(graf: GrafKeluarga, ukuran: Ukuran, tumpuk: boolean, lebarMaks: n
 interface KeluargaBawah { orangTua: IdOrang[]; anak: Cabang[] }
 interface Cabang { id: IdOrang; pasangannya?: IdOrang; isi: KeluargaBawah[] }
 type Sumber = KeluargaBawah & { titik: [number, number] };
-/** Keturunan pewaris per pasangan orang tuanya. null = ada yang tidak muat di daftar: beristri dua, atau orang di luar garis keturunan pewaris. */
+/** Keturunan pewaris per pasangan orang tuanya. null = ada yang tidak muat di daftar: beristri dua, menantu yang orang tuanya ikut tampil (garisnya tak tergambar), atau orang di luar garis keturunan pewaris. */
 function susunKeturunan(graf: GrafKeluarga, keluarga: Keluarga[], pasangan: Array<[IdOrang, IdOrang]>, bawahnya: IdOrang[]): KeluargaBawah[] | null {
   const sudah = new Set<IdOrang>();
   const pasanganDari = (id: IdOrang) => pasangan.filter(p => p.includes(id)).map(([a, b]) => (a === id ? b : a));
@@ -291,7 +302,9 @@ function susunKeturunan(graf: GrafKeluarga, keluarga: Keluarga[], pasangan: Arra
     return { id, ...(pasangannya ? { pasangannya } : {}), isi: keluargaDari(id) };
   }
   const hasil = keluargaDari(graf.idPewaris);
-  const sederhana = bawahnya.every(id => sudah.has(id) && pasanganDari(id).length <= 1);
+  const sebagaiAnak = new Set<IdOrang>(keluarga.filter(k => k.orangTua.some(id => id === graf.idPewaris || sudah.has(id))).flatMap(k => k.anak));
+  const berorangTua = (id: IdOrang) => keluarga.some(k => k.anak.includes(id));
+  const sederhana = bawahnya.every(id => sudah.has(id) && pasanganDari(id).length <= 1 && (sebagaiAnak.has(id) || !berorangTua(id)));
   return sederhana && sudah.size === bawahnya.length ? hasil : null;
 }
 

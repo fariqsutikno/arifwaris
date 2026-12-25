@@ -15,7 +15,8 @@ export function pembuatKeluarga() {
   return { lahir, nikah, graf };
 }
 
-export function keluargaAcak(benih: number): GrafKeluarga {
+/** `denganIpar`: pasangan yang masuk lewat pernikahan juga punya orang tua, saudara, atau pasangan lain, berantai. */
+export function keluargaAcak(benih: number, denganIpar = false): GrafKeluarga {
   let keadaan = benih * 7919 + 17;
   const acak = (n: number) => { keadaan = (keadaan * 1103515245 + 12345) % 2147483648; return Math.floor(keadaan / 2147483648 * n); };
   const { lahir, nikah, graf } = pembuatKeluarga();
@@ -47,5 +48,22 @@ export function keluargaAcak(benih: number): GrafKeluarga {
   beratas('P', jenisPewaris, 1 + acak(3));
   for (let i = acak(3); i--;) { const lain = lahir(`S${i}`, jenisPewaris === 'L' ? 'P' : 'L'); if (jenisPewaris === 'L') nikah('P', lain); else nikah(lain, 'P'); }
   beranak('P', jenisPewaris, 3);
+  if (!denganIpar) return graf();
+  const { orang, pernikahan } = graf();
+  const antrean = pernikahan.flatMap(n => [n.idSuami, n.idIstri]).filter(id => id !== 'P' && !orang[id]!.idAyah && !orang[id]!.idIbu);
+  // Pasangan lain ikut masuk antrean, jadi iparnya berantai.
+  for (const id of antrean) {
+    const jenis = orang[id]!.jenisKelamin as Kelamin;
+    if (!acak(3)) {
+      const [ayah, ibu] = [lahir(`X${nomor++}`, 'L'), acak(2) ? lahir(`X${nomor++}`, 'P') : undefined];
+      lahir(id, jenis, ayah, ibu);
+      if (acak(2)) lahir(`X${nomor++}`, kelamin(), ayah, ibu);
+    }
+    if (!acak(3)) {
+      const lain = lahir(`X${nomor++}`, jenis === 'L' ? 'P' : 'L');
+      if (jenis === 'L') nikah(id, lain); else nikah(lain, id);
+      antrean.push(lain);
+    }
+  }
   return graf();
 }
