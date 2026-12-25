@@ -43,6 +43,11 @@ test('janin yang tercatat menjadi "ya"', () => {
   expect(baca(isi).jawaban).toMatchObject({ 'hamil:PW:SITI': 'ya' });
 });
 
+test('[R13-1] janin yang baru dikandung sesudah seorang almarhum wafat: "tidak" di kartu almarhum itu dan sebelumnya', () => {
+  const isi = mentah({ graf: graf([p('JANIN', 'L', { idAyah: 'PW', idIbu: 'SITI', statusHidup: 'dalamKandungan' })]), hamilDijawab: ['SITI'], dikandungSetelahWafat: { JANIN: 'ALI' } });
+  expect(baca(isi).jawaban).toMatchObject({ 'hamil:PW:SITI': 'tidak', 'hamil:ALI:SITI': 'tidak', 'hamil:BADU:SITI': 'ya' });
+});
+
 describe('urutan wafat', () => {
   const tunda = (bersamaan: boolean) => mentah({ belumPasti: [{ jenis: 'urutan', a: 'BADU', b: 'ALI', bersamaan }] });
   test('"bersamaan atau tidak tahu" menjadi kelompok [R13-10]', () => {

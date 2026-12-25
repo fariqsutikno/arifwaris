@@ -10,11 +10,13 @@ import { sebutan } from './sebutan';
 
 export function selaraskanKandungan(kasus: Kasus): Kasus {
   const janin = Object.values(kasus.graf.orang).filter(orang => orang.statusHidup === 'dalamKandungan');
-  if (!janin.length) return kasus;
   const { dikandungSetelahWafat, ...inti } = kasus;
-  const catatan = { ...dikandungSetelahWafat };
+  const catatan = Object.fromEntries(Object.entries(dikandungSetelahWafat ?? {}).filter(([id]) => kasus.graf.orang[id]));
   for (const satu of janin) {
-    const almarhum = belumDikandungSaat(kasus, satu);
+    const mengakui = kartuPengaku(kasus, satu);
+    // Dari berkas lama atau kejadian "lahir" di Periksa: bukan jawaban kehamilan yang mencatatnya, jadi tidak dihitung ulang.
+    if (!mengakui.length || kasus.peristiwa?.some(e => e.jenis === 'lahir' && e.idOrang === satu.id)) continue;
+    const almarhum = belumDikandungSaat(kasus, satu, mengakui);
     if (almarhum) catatan[satu.id] = almarhum;
     else delete catatan[satu.id];
   }
@@ -31,15 +33,18 @@ function ibuDisebutLewatAyah(kasus: Kasus, janin: Orang[]): Kasus {
   return { ...kasus, graf: { ...kasus.graf, orang: { ...kasus.graf.orang, ...Object.fromEntries(ibu) } } };
 }
 
+const disebutLewatAyah = (kasus: Kasus, idJanin: IdOrang) => kasus.jawaban?.[tandaJaninLain(idJanin)] === 'ya';
+
+/** Almarhum yang kartunya menjawab bahwa janin ini sudah dikandung. */
+const kartuPengaku = (kasus: Kasus, { id, idIbu, idAyah }: Orang): IdOrang[] => (disebutLewatAyah(kasus, id) ? kartuPenyebut(kasus, idAyah!)
+  : daftarPemilikHarta(kasus).filter(mayit => kasus.jawaban?.[`hamil:${mayit}:${idIbu}`] === 'ya'));
+
 /** [R13-1] syarat 1: almarhum terakhir yang kartunya menjawab "tidak hamil", sebelum kartu pertama yang menjawab "hamil". */
-function belumDikandungSaat(kasus: Kasus, { id, idIbu, idAyah }: Orang): IdOrang | undefined {
-  const pemilikHarta = daftarPemilikHarta(kasus);
+function belumDikandungSaat(kasus: Kasus, { id, idIbu, idAyah }: Orang, mengakui: IdOrang[]): IdOrang | undefined {
   const giliran = (mayit: IdOrang) => sudahWafatSaat(kasus, mayit).size;
-  const lewatAyah = kasus.jawaban?.[tandaJaninLain(id)] === 'ya';
-  const mengakui = lewatAyah ? kartuPenyebut(kasus, idAyah!) : pemilikHarta.filter(mayit => kasus.jawaban?.[`hamil:${mayit}:${idIbu}`] === 'ya');
-  if (!mengakui.length) return undefined;
   const pertama = Math.min(...mengakui.map(giliran));
   // Kartu ayahnya sendiri menanyakan "perempuan lain" dari kerabatnya, bukan dari dia, jadi tidak berkata apa-apa tentang janin ini.
-  const menyangkal = (mayit: IdOrang) => (lewatAyah ? mayit !== idAyah && !!kasus.jawaban?.[`hamilLain:${mayit}`] : kasus.jawaban?.[`hamil:${mayit}:${idIbu}`] === 'tidak');
-  return pemilikHarta.filter(mayit => giliran(mayit) < pertama && menyangkal(mayit)).at(-1);
+  const menyangkal = (mayit: IdOrang) => (disebutLewatAyah(kasus, id) ? mayit !== idAyah && !!kasus.jawaban?.[`hamilLain:${mayit}`]
+    : kasus.jawaban?.[`hamil:${mayit}:${idIbu}`] === 'tidak');
+  return daftarPemilikHarta(kasus).filter(mayit => giliran(mayit) < pertama && menyangkal(mayit)).at(-1);
 }

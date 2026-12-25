@@ -6,7 +6,7 @@ import { jalankan } from '@waris/latihan';
 import { ubahNama } from '../../checklist';
 import { kasusBaru, type Kasus } from '../../kasus';
 import { keadaanAwal, pengurangKeadaan } from '../../keadaan';
-import { janinLahir } from '../../keadaanOrang';
+import { janinLahir, tambahJanin } from '../../keadaanOrang';
 import { orangTetap } from '../kerabat';
 import { daftarKartu, dicentang, nilaiPilihan, tempatOrang, type Pertanyaan } from '../pertanyaan';
 import { aturHartaBersamaan, aturHilang, aturKeadaan, aturTetap, aturWaktu, centang, hapusOrang, jawabAnakSiapa, jawabPilihan, rapikanOrang, tambahOrang } from '../perubahan';
@@ -592,5 +592,43 @@ describe('kehamilan yang ditanyakan di dua kartu: ayah wafat lebih dulu, ibu hid
     expect(dilepas.graf.orang[idIbu]).toBeDefined();
     expect(dilepas.graf.orang[idIbu]!.nama).toBeUndefined();
     expect(() => daftarKartu(dilepas)).not.toThrow();
+  });
+});
+
+// I1: tanda dari berkas lama dan dari kejadian "lahir" di Periksa bukan milik pertanyaan kehamilan, jadi tidak boleh ikut terhapus [R13-1].
+describe('tanda "belum dikandung" yang bukan berasal dari jawaban kehamilan tetap berlaku', () => {
+  const ubahNamaSaja = (kasus: Kasus) => pengurangKeadaan({ ...keadaanAwal(null, null), kasus }, { jenis: 'UBAH_KASUS', ubah: k => ({ ...k, nama: 'x' }) }).kasus!;
+  function ibuHamil() {
+    let k = berharta(720n);
+    let ayah: IdOrang; let ibu: IdOrang; let saudari: IdOrang;
+    [k, ayah] = tetap(k, PW, 'AYAH', 'sebelum');
+    [k, ibu] = tetap(k, PW, 'IBU');
+    [k, saudari] = tambah(lengkapiSebelum(k, `saudara:${PW}`), `saudara:${PW}`, 'SAUDARI_KANDUNG', 'sesudah');
+    const kasus = tambahJanin(lengkapi(k), ibu, ayah);
+    const janin = Object.values(kasus.graf.orang).find(o => o.statusHidup === 'dalamKandungan')!.id;
+    return { kasus, ibu, saudari, janin, benar: { diberi: { [ibu]: 360n }, ditahan: 360n } };
+  }
+
+  test('kasus lama bertanda: mengubah nama tidak mengubah angka', () => {
+    const { kasus, janin, benar } = ibuHamil();
+    const { jawaban: _j, ...tanpaJawaban } = kasus;
+    const sesudah = ubahNamaSaja({ ...tanpaJawaban, dikandungSetelahWafat: { [janin]: PW } } as Kasus);
+    expect(sesudah.dikandungSetelahWafat).toEqual({ [janin]: PW });
+    expect(ditahan(sesudah)).toEqual(benar);
+  });
+
+  test('"Ada yang lahir" di Periksa berlaku walau kehamilannya dijawab lewat isian', () => {
+    const { kasus, ibu, janin, benar } = ibuHamil();
+    const diakui = { ...kasus, jawaban: { ...kasus.jawaban, [`hamil:${PW}:${ibu}`]: 'ya' } };
+    const sesudah = ubahNamaSaja({ ...diakui, peristiwa: [{ jenis: 'lahir', idOrang: janin, sesudahWafat: PW }] });
+    expect(sesudah.dikandungSetelahWafat).toEqual({ [janin]: PW });
+    expect(ditahan(sesudah)).toEqual(benar);
+  });
+
+  test('tanda milik janin yang sudah terhapus ikut dibuang', () => {
+    const { kasus, janin } = ibuHamil();
+    const { [janin]: _hapus, ...orang } = kasus.graf.orang;
+    const sesudah = rapikanOrang(kasus, { ...kasus, dikandungSetelahWafat: { [janin]: PW }, graf: { ...kasus.graf, orang } }).kasus;
+    expect(sesudah.dikandungSetelahWafat).toBeUndefined();
   });
 });

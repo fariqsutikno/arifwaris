@@ -102,9 +102,13 @@ function jawabanSatuKelompok(kasus: Kasus, milik: IdOrang, kelompok: Kelompok): 
 /** [R13-1] Calon ibu yang sudah ditanya, untuk tiap almarhum selain dirinya. */
 function jawabanHamil(kasus: Kasus, lama: IsianLama): Record<string, string> {
   const almarhum = [kasus.graf.idPewaris, ...orangDalamKejadian(kasus.urutanWafat)];
-  const hamil = (idIbu: IdOrang) => Object.values(kasus.graf.orang).some(o => o.statusHidup === 'dalamKandungan' && o.idIbu === idIbu);
-  return Object.fromEntries((lama.hamilDijawab ?? []).flatMap(idIbu =>
-    almarhum.filter(milik => milik !== idIbu).map(milik => [`hamil:${milik}:${idIbu}`, yaTidak(hamil(idIbu))])));
+  const janinDari = (idIbu: IdOrang) => Object.values(kasus.graf.orang).find(o => o.statusHidup === 'dalamKandungan' && o.idIbu === idIbu);
+  const sudahDikandung = (janin: IdOrang, milik: IdOrang) =>
+    almarhum.indexOf(milik) > almarhum.indexOf(kasus.dikandungSetelahWafat?.[janin] ?? '');
+  return Object.fromEntries((lama.hamilDijawab ?? []).flatMap(idIbu => {
+    const janin = janinDari(idIbu);
+    return almarhum.filter(milik => milik !== idIbu).map(milik => [`hamil:${milik}:${idIbu}`, yaTidak(!!janin && sudahDikandung(janin.id, milik))]);
+  }));
 }
 
 /** Urutan yang ditunda dengan "bersamaan atau tidak tahu" menjadi satu kejadian; yang sekadar ditunda tidak dicatat, supaya ditanya lagi. */
