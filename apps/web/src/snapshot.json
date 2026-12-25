@@ -40805,6 +40805,13 @@
    "id": "{daftar}. Harta {pemilik} akan dihitung untuk mereka, masing-masing untuk keluarganya sendiri.",
    "ar": null,
    "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.isian_uang.tanpa_sen",
+   "halaman": "hitung",
+   "id": "Tulis sampai rupiah penuh, tanpa sen.",
+   "ar": null,
+   "versiTerbit": 873
   }
  ]
 }

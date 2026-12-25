@@ -4,7 +4,7 @@
 import { useLayoutEffect, useRef, useState, type ReactNode } from 'react';
 import { InfoTip } from '../../ui/Tooltip';
 import { angkaLatin, t } from '../../terjemah';
-import { MAKS_DIGIT_UANG, normalkanTempelan, uraiRupiah, type SebabTolak } from './bacaRupiah';
+import { MAKS_DIGIT_UANG, normalkanTempelan, pisahTitik, uraiRupiah, type SebabTolak } from './bacaRupiah';
 
 const ANGKA_INDONESIA = new Intl.NumberFormat('id-ID');
 
@@ -32,12 +32,15 @@ interface Props {
 export function IsianUang({ id, label, nilai, saatUbah, keterangan, info, besar, galat, ketukan, tampilkanNol }: Props) {
   const isian = useRef<HTMLInputElement>(null);
   const digitSebelumKursor = useRef<number | null>(null);
-  // `teks` = draf yang ditampilkan apa adanya: yang ditolak atau berkoma. Kalau dibuang dari kotak, ketikan berikutnya
-  // menyambung ke angka lama ("1500,50" jadi 150.050). `nilai` = yang tersimpan saat catatan dibuat.
-  const [catatan, setCatatan] = useState<{ teks?: string; sebab?: SebabTolak; nilai: bigint }>();
-  // Nilai diubah dari luar (Tambah cepat, Kosongkan): draf dan pesannya basi.
-  if (catatan && catatan.nilai !== nilai) setCatatan(undefined);
+  // `teks` = draf yang ditampilkan apa adanya: yang ditolak, berkoma, atau bertitik ketikan sendiri. Kalau dibuang dari
+  // kotak, ketikan berikutnya menyambung ke angka lama ("1500,50" jadi 150.050). `nilai` dan `nol` (Rp 0 dinyatakan)
+  // = yang tersimpan saat catatan dibuat.
+  const [catatan, setCatatan] = useState<{ teks?: string; sebab?: SebabTolak; bertitik?: boolean; nilai: bigint; nol: boolean }>();
+  const nol = !!tampilkanNol;
+  // Diatur dari luar (Tambah cepat, Kosongkan, "tidak punya harta"): draf dan pesannya basi.
+  if (catatan && (catatan.nilai !== nilai || catatan.nol !== nol)) setCatatan(undefined);
   const draf = catatan?.teks;
+  const ditampilkan = draf ?? (nol && nilai === 0n ? '0' : teksRibuan(nilai));
   // Sebab penolakan menang atas pesan "belum diisi": tanpa itu ketikannya hilang tanpa penjelasan.
   const pesanGalat = catatan?.sebab ? pesanTolak(catatan.sebab) : galat;
 
@@ -53,21 +56,31 @@ export function IsianUang({ id, label, nilai, saatUbah, keterangan, info, besar,
       <div className="label-isian"><label htmlFor={id}>{label}</label>{info && <InfoTip label={t('hitung.tentang_label', { label })}>{info}</InfoTip>}</div>
       <div className={['kotak-uang', pesanGalat && 'galat', ketukan && `kedip-${ketukan.kali % 2}`].filter(Boolean).join(' ')}>
         <span className="prefix-uang" aria-hidden="true">{t('hitung.rp_3')}</span>
-        <input id={id} ref={isian} inputMode="numeric" autoComplete="off" placeholder="0" value={draf ?? (tampilkanNol && nilai === 0n ? '0' : teksRibuan(nilai))}
-          onBlur={() => setCatatan(lama => lama?.sebab && { sebab: lama.sebab, nilai: lama.nilai })}
+        <input id={id} ref={isian} inputMode="numeric" autoComplete="off" placeholder="0" value={ditampilkan}
+          onBlur={() => setCatatan(lama => {
+            const sebab = lama?.sebab ?? (lama?.bertitik && lama.teks && !pisahTitik(lama.teks).sah ? 'sen' : undefined);
+            return lama && sebab && { sebab, nilai: lama.nilai, nol: lama.nol };
+          })}
           {...(pesanGalat ? { 'aria-invalid': true } : {})}
           {...(pesanGalat || keterangan ? { 'aria-describedby': [pesanGalat && `${id}-galat`, keterangan && `${id}-ket`].filter(Boolean).join(' ') } : {})}
           onChange={event => {
             const { selectionStart } = event.target;
             const value = angkaLatin(event.target.value);
             const ditempel = (event.nativeEvent as InputEvent).inputType === 'insertFromPaste';
-            const diterima = uraiRupiah(ditempel ? normalkanTempelan(value) : value);
-            if (typeof diterima === 'string') return setCatatan({ teks: value, sebab: diterima, nilai });
-            // Tempelan yang sah sudah utuh, jadi langsung diformat.
-            const masihDiketik = !ditempel && value.includes(',');
-            setCatatan(masihDiketik ? { teks: value, nilai: diterima } : undefined);
+            const diurai = uraiRupiah(ditempel ? normalkanTempelan(value) : value);
+            // Menghapus dari angka yang titiknya sudah benar = menghapus dari angka terformat [T271].
+            const menghapusDariSah = value.length < ditampilkan.length && !catatan?.sebab && pisahTitik(ditampilkan).sah;
+            const bertitik = jumlahTitik(value) > 0 && !menghapusDariSah && (!!catatan?.bertitik || jumlahTitik(value) > jumlahTitik(ditampilkan));
+            if (typeof diurai === 'string') return setCatatan({ teks: value, sebab: diurai, bertitik, nilai, nol });
+            const titik = bertitik ? pisahTitik(value) : undefined;
+            const diterima = titik ? titik.nilai : diurai;
+            const kosong = !/\d/.test(value);
+            const baru = { nilai: diterima, nol: tampilkanNol !== undefined && !kosong && diterima === 0n };
+            // Tempelan sudah utuh, jadi langsung diformat (dan ditegur bila titiknya tidak membentuk ribuan).
+            const masihDiketik = !ditempel && (bertitik || value.includes(',') || (kosong && value !== ''));
+            setCatatan(masihDiketik ? { teks: value, bertitik, ...baru } : titik && !titik.sah ? { sebab: 'sen', ...baru } : undefined);
             if (!masihDiketik) digitSebelumKursor.current = value.slice(0, selectionStart ?? value.length).replace(/\D/g, '').length;
-            saatUbah(diterima, !/\d/.test(value));
+            saatUbah(diterima, kosong);
           }} />
       </div>
       {ketukan && <span key={ketukan.kali} className="label-melayang" aria-hidden="true">{ketukan.label}</span>}
@@ -82,9 +95,13 @@ function pesanTolak(sebab: SebabTolak): string {
     case 'koma': return t('hitung.isian_uang.tanpa_koma');
     case 'huruf': return t('hitung.isian_uang.tanpa_huruf');
     case 'minus': return t('hitung.isian_uang.tanpa_minus');
+    case 'sen': return t('hitung.isian_uang.tanpa_sen');
     case 'panjang': return t('hitung.isian_uang.terlalu_panjang', { maks: String(MAKS_DIGIT_UANG) });
   }
 }
+
+/** Titik milik angkanya; titik pada "Rp." tidak dihitung. */
+const jumlahTitik = (teks: string): number => teks.replace(/^\s*rp\.?/i, '').split('.').length - 1;
 
 /** Posisi kursor di teks berformat tepat setelah digit ke-n. */
 function posisiSetelahDigit(teks: string, jumlahDigit: number): number {

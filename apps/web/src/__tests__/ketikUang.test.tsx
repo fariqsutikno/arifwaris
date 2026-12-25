@@ -3,6 +3,7 @@
 import { cleanup, fireEvent, render, screen } from '@testing-library/react';
 import { useState } from 'react';
 import { afterEach, expect, it } from 'vitest';
+import { acakDariBenih } from '../acakBerbenih';
 import { IsianUang } from '../layar/wizard/IsianUang';
 
 afterEach(cleanup);
@@ -58,4 +59,73 @@ it('draf dan pesannya dibuang bila nilai diubah dari luar', () => {
   ketik('1500,5');
   fireEvent.click(screen.getByRole('button', { name: 'tambah' }));
   expect([kotak().value, pesan()]).toEqual(['1.001.500', null]);
+});
+
+const SEN = 'Tulis sampai rupiah penuh, tanpa sen.';
+
+it.each([
+  ['1500,500', '1500', KOMA], ['1.500,000', '1500', KOMA], ['1.5,000.000', '1', KOMA], ['12,5,000', '12', KOMA], ['1,500', '1', KOMA],
+  ['1,500,000', '1500000', null], ['1500,0', '1500', null], ['1500,-', '1500', null],
+  ['1500.50', '1500', SEN], ['1.5', '1', SEN], ['.5', '0', SEN], ['1.5000', '1', SEN], ['1500.', '1500', SEN],
+  ['1.500.000', '1500000', null], ['1500.000', '1500000', null], ['1500000', '1500000', null],
+  ['Rp 1.500.000.-', '1500000', null], ['Rp. 5000', '5000', null],
+])('"%s" diketik tombol demi tombol: sesudah ditinggalkan tersimpan %s', (teks, nilai, galat) => {
+  ketik(teks);
+  fireEvent.blur(kotak());
+  expect([tersimpan(), kotak().value, pesan()]).toEqual([nilai, nilai === '0' ? '' : Number(nilai).toLocaleString('id-ID'), galat]);
+});
+
+it('selama masih mengetik, titik yang kelompoknya belum lengkap tidak ditegur', () => {
+  ketik('1.5');
+  expect([kotak().value, tersimpan(), pesan()]).toEqual(['1.5', '1', null]);
+});
+
+it('menghapus digit dari angka yang titiknya sudah benar tetap membaca titik sebagai ribuan [T271]', () => {
+  ketik('15000\b');
+  expect([kotak().value, tersimpan()]).toEqual(['1.500', '1500']);
+  cleanup();
+  ketik('1.500.000\b');
+  expect([kotak().value, tersimpan(), pesan()]).toEqual(['150.000', '150000', null]);
+});
+
+it('tempelan yang titiknya tidak membentuk ribuan disimpan bagian depannya dan ditegur', () => {
+  render(<Uji />);
+  fireEvent.input(kotak(), { target: { value: '1.5000' }, inputType: 'insertFromPaste' });
+  expect([tersimpan(), kotak().value, pesan()]).toEqual(['1', '1', SEN]);
+});
+
+// Teks sah menurut aturan: angka dengan titik ribuan utuh (boleh ",0", ",00", ",-", ".-") atau ribuan gaya Inggris dua koma ke atas.
+const TEKS_SAH = /^(?:\d*|\d+(?:\.\d{3})*(?:,0{1,2}|[,.]-)?|\d{1,3}(?:,\d{3}){2,})$/;
+
+it('acak: sesudah ditinggalkan yang tampil = yang tersimpan, tidak pernah membesar, dan teks tak sah selalu ditegur', () => {
+  const tombol = ['0', '0', '0', '1', '5', '9', '.', ',', 'a', '-', '\b'];
+  const acak = acakDariBenih('isian-uang');
+  for (let putaran = 0; putaran < 600; putaran++) {
+    const urutan = Array.from({ length: 1 + Math.floor(acak() * 11) }, () => tombol[Math.floor(acak() * tombol.length)]!);
+    render(<Uji />);
+    kotak().focus();
+    for (const satu of urutan) tekan(satu);
+    const terlihat = kotak().value;
+    fireEvent.blur(kotak());
+    const jejak = `${JSON.stringify(urutan.join(''))} terlihat "${terlihat}"`;
+    const nilai = BigInt(tersimpan()!);
+    expect(kotak().value, jejak).toBe(nilai === 0n ? '' : Number(nilai).toLocaleString('id-ID'));
+    const angkaDiketik = urutan.join('').replace(/\D/g, '');
+    expect(nilai <= BigInt(angkaDiketik || '0'), jejak).toBe(true);
+    if (!TEKS_SAH.test(terlihat)) expect(pesan(), jejak).not.toBeNull();
+    cleanup();
+  }
+});
+
+it('Q5: pesan dibuang saat "tidak punya harta" mengatur nilai yang sama-sama 0', () => {
+  function Bersamaan() {
+    const [kotor, setKotor] = useState<bigint>();
+    return <><IsianUang id="uang" label="Harta" nilai={kotor ?? 0n} tampilkanNol={kotor === 0n} saatUbah={(n, kosong) => setKotor(kosong ? undefined : n)} />
+      <button type="button" onClick={() => setKotor(0n)}>tidak punya</button></>;
+  }
+  render(<Bersamaan />);
+  tekan('a');
+  expect(pesan()).not.toBeNull();
+  fireEvent.click(screen.getByRole('button', { name: 'tidak punya' }));
+  expect([kotak().value, pesan()]).toEqual(['0', null]);
 });
