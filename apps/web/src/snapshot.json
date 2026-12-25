@@ -40798,6 +40798,13 @@
    "id": "Tidak diketahui siapa yang wafat lebih dulu di antara {pertama} dan {orang}, jadi hartanya dibagi sendiri.",
    "ar": null,
    "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.periksa.hari_ini_isi_berharta_banyak",
+   "halaman": "hitung",
+   "id": "{daftar}. Harta {pemilik} akan dihitung untuk mereka, masing-masing untuk keluarganya sendiri.",
+   "ar": null,
+   "versiTerbit": 873
   }
  ]
 }

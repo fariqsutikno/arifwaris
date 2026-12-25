@@ -22,6 +22,7 @@ import { BelumPasti } from './periksa/BelumPasti';
 import { KisahHarta } from './periksa/KisahHarta';
 import { UbahDipandu } from './periksa/UbahDipandu';
 import { gulirKe } from './keluarga/gulir';
+import { tahanTahunSetengah } from './keluarga/IsianTahun';
 import { LangkahKondisi } from './LangkahKondisi';
 import { LangkahHarta } from './wizard/LangkahHarta';
 import { KewajibanOpsional } from './wizard/KewajibanOpsional';
@@ -39,7 +40,8 @@ export function Wizard({ keadaan, kirim }: { keadaan: KeadaanAplikasi; kirim: (a
   // Kasus nyata memakai kanvas per bagian; latihan memakai kartu per mayit (rencana 3).
   const nyata = kasus?.jenisKasus === 'nyata';
   const [sedangReset, setSedangReset] = useState(false);
-  const [tertahan, setTertahan] = useState(false);
+  // Jumlah ketukan yang tertahan, supaya ketukan berikutnya memindahkan fokus lagi.
+  const [tertahan, setTertahan] = useState(0);
   // Ketukan "Lanjut: Periksa" yang tertahan, dan tempat kemajuan isian di bar bawah.
   const [tertahanIsian, setTertahanIsian] = useState(0);
   const [tempatKemajuan, setTempatKemajuan] = useState<HTMLElement | null>(null);
@@ -52,6 +54,7 @@ export function Wizard({ keadaan, kirim }: { keadaan: KeadaanAplikasi; kirim: (a
   const alasan = alasanBelumLengkap(kasus, langkah);
   const isiKeluarga = nyata && langkah === 3;
   const saatLanjut = () => {
+    if (tahanTahunSetengah()) return;
     // Janin belum lahir: pilihan menunggu dulu ([R13-17]), kecuali sudah dipilih.
     if (langkah === TOTAL_LANGKAH) return kirim({ jenis: 'KE_LAYAR', layar: kasus && adaJaninBelumLahir(kasus) && !kasus.pilihanJanin ? 'cerita' : 'hasil' });
     kirim({ jenis: 'KE_LANGKAH', langkah: langkah + 1 });
@@ -62,7 +65,7 @@ export function Wizard({ keadaan, kirim }: { keadaan: KeadaanAplikasi; kirim: (a
   // Tombol lanjut tidak pernah nonaktif: bila isian kurang, klik hanya menahan dan mengumumkan alasannya; tanda hilang saat isian diubah.
   const berikut = LANGKAH_WIZARD[langkah];
   const saatKlikTertahan = () => {
-    setTertahan(true);
+    setTertahan(kali => kali + 1);
     if (isiKeluarga) setTertahanIsian(kali => kali + 1);
     // Latihan: gulir ke kartu mayit yang belum punya ahli waris hidup.
     const kartuKurang = kasus && !nyata && langkah === 3 ? mayitTanpaAhliWaris(kasus) : null;
@@ -93,7 +96,7 @@ export function Wizard({ keadaan, kirim }: { keadaan: KeadaanAplikasi; kirim: (a
   };
   const statusBar = dariPeriksa ? t('hitung.periksa.sedang_dari_periksa') : periksa ? periksa.status
     : isiKeluarga ? <span className="tempat-kemajuan" ref={setTempatKemajuan} /> : tertahan ? alasan : null;
-  useEffect(() => setTertahan(false), [kasus, langkah]);
+  useEffect(() => setTertahan(0), [kasus, langkah]);
   // Langkah Keluarga mengurus fokusnya sendiri (pindah pertanyaan dulu, baru fokus).
   useEffect(() => {
     if (!tertahan || isiKeluarga) return;
@@ -116,8 +119,8 @@ export function Wizard({ keadaan, kirim }: { keadaan: KeadaanAplikasi; kirim: (a
           saatGantiDanKosongkan={jenisKelamin => ubah(k => gantiJenisKelaminPewaris(k, jenisKelamin))}
           saatUbahNama={nama => ubah(k => ubahNamaPewaris(k, nama))}
           saatUbahTahun={tahun => ubah(k => aturTahunWafat(k, k.graf.idPewaris, tahun))}
-          saatPilihPintu={pintu => ubah(k => ({ ...k, pintu }))} tandaiKurang={tertahan} />}
-        {kasus && langkah === 2 && <><LangkahHarta kasus={kasus} ubah={ubah} tandaiKurang={tertahan} fokus={keadaan.fokus} /><KewajibanOpsional kasus={kasus} ubah={ubah} /></>}
+          saatPilihPintu={pintu => ubah(k => ({ ...k, pintu }))} tandaiKurang={tertahan > 0} />}
+        {kasus && langkah === 2 && <><LangkahHarta kasus={kasus} ubah={ubah} tandaiKurang={tertahan > 0} fokus={keadaan.fokus} /><KewajibanOpsional kasus={kasus} ubah={ubah} /></>}
         {kasus && isiKeluarga && <LangkahKeluarga kasus={kasus} ubah={ubah} tertahan={tertahanIsian} tempatKemajuan={tempatKemajuan} saatKartu={setSedangDiisi}
           fokusOrang={fokusOrang ?? (keadaan.fokus ? { id: keadaan.fokus, kali: 0 } : undefined)} fokusTanya={keadaan.fokusTanya} />}
         {kasus && langkah === 3 && !nyata && <LatihanAhliWaris kasus={kasus} ubah={ubah} {...(keadaan.fokus ? { fokus: keadaan.fokus } : {})} />}

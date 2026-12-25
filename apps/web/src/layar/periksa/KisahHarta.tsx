@@ -62,8 +62,7 @@ export function KisahHarta({ kasus, ubah, kirim, babakDisunting, saatSunting, pe
             <div className="penanda-kini">{t('hitung.periksa.hari_ini')}</div>
             <div className="judul-babak">{t('hitung.periksa.yang_masih_hidup')}</div>
           </div></div>
-          <p>{pemilikLain.length > 0 ? t('hitung.periksa.hari_ini_isi_bersamaan', { daftar: hidup, pemilik, lain: gabung(pemilikLain) })
-            : t('hitung.periksa.hari_ini_isi', { daftar: hidup, pemilik })}</p>
+          <p>{kalimatHariIni(hidup, pemilik, pemilikLain)}</p>
         </article>
       </div>
       {formBuka ? <FormPeristiwa kasus={kasus} ubah={ubah} saatTutup={() => bukaForm(false)} /> : (
@@ -73,6 +72,13 @@ export function KisahHarta({ kasus, ubah, kirim, babakDisunting, saatSunting, pe
       {pemilikLain.length === 0 && <p className="kecil redup">{t('hitung.periksa.catatan_harta', { nama: pemilik })}</p>}
     </section>
   );
+}
+
+function kalimatHariIni(daftar: string, pemilik: string, pemilikLain: string[]): string {
+  if (pemilikLain.length === 0) return t('hitung.periksa.hari_ini_isi', { daftar, pemilik });
+  if (pemilikLain.length === 1) return t('hitung.periksa.hari_ini_isi_bersamaan', { daftar, pemilik, lain: pemilikLain[0]! });
+  const semua = `${[pemilik, ...pemilikLain.slice(0, -1)].join(', ')},${t('umum.dan')}${pemilikLain.at(-1)}`;
+  return t('hitung.periksa.hari_ini_isi_berharta_banyak', { daftar, pemilik: semua });
 }
 
 const labelSebelum = (tahun: TanggalKira | undefined, pemilik: string) =>

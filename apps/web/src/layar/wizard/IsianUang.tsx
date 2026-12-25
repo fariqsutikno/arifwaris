@@ -38,7 +38,8 @@ export function IsianUang({ id, label, nilai, saatUbah, keterangan, info, besar,
   // Nilai diubah dari luar (Tambah cepat, Kosongkan): draf dan pesannya basi.
   if (catatan && catatan.nilai !== nilai) setCatatan(undefined);
   const draf = catatan?.teks;
-  const pesanGalat = galat ?? (catatan?.sebab && pesanTolak(catatan.sebab));
+  // Sebab penolakan menang atas pesan "belum diisi": tanpa itu ketikannya hilang tanpa penjelasan.
+  const pesanGalat = catatan?.sebab ? pesanTolak(catatan.sebab) : galat;
 
   useLayoutEffect(() => {
     const elemen = isian.current;

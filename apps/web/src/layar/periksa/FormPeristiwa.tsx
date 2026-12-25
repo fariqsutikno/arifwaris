@@ -23,7 +23,8 @@ export function FormPeristiwa({ kasus, ubah, saatTutup }: Props) {
   const [siapa, setSiapa] = useState<IdOrang>();
   const [pasangan, setPasangan] = useState<IdOrang>();
   const [kapan, setKapan] = useState<IdOrang>();
-  const [belumDipilih, setBelumDipilih] = useState(false);
+  // Jumlah ketukan Simpan yang tertahan; tiap ketukan memindahkan fokus lagi.
+  const [belumDipilih, setBelumDipilih] = useState(0);
 
   const pilihanRef = useRef<HTMLDivElement>(null);
   // Sesudah render, supaya pembaca layar sudah mendapat tanda galatnya saat fokus pindah.
@@ -41,11 +42,11 @@ export function FormPeristiwa({ kasus, ubah, saatTutup }: Props) {
   const idPasangan = pasangan && calonPasangan.includes(pasangan) ? pasangan : undefined;
   const sesudahWafat = kapan && calonWaktu.includes(kapan) ? kapan : undefined;
 
-  const maju = () => { setBelumDipilih(false); setPosisi(posisi + 1); };
+  const maju = () => { setBelumDipilih(0); setPosisi(posisi + 1); };
   const pilihLalu = (aturNilai: () => void) => { aturNilai(); maju(); };
-  const mundur = () => { setBelumDipilih(false); setPosisi(posisi - 1); };
+  const mundur = () => { setBelumDipilih(0); setPosisi(posisi - 1); };
   const simpan = () => {
-    if (!jenis || !siapa || !sesudahWafat || (adaPasangan && !idPasangan)) { setBelumDipilih(true); return; }
+    if (!jenis || !siapa || !sesudahWafat || (adaPasangan && !idPasangan)) { setBelumDipilih(kali => kali + 1); return; }
     const baru: Peristiwa = jenis === 'lahir' ? { jenis, idOrang: siapa, sesudahWafat } : { jenis, idOrang: siapa, idPasangan: idPasangan!, sesudahWafat };
     ubah(k => ({ ...k, peristiwa: [...(k.peristiwa ?? []), baru] }));
     saatTutup();
@@ -80,9 +81,9 @@ export function FormPeristiwa({ kasus, ubah, saatTutup }: Props) {
       {langkah === 'siapa' && daftar(t('hitung.periksa.peristiwa_siapa'), siapa, orang.map(orangSebagai), id => pilihLalu(() => setSiapa(id)))}
       {langkah === 'pasangan' && daftar(t('hitung.periksa.pasangan_siapa'), idPasangan, calonPasangan.map(orangSebagai), id => pilihLalu(() => setPasangan(id)))}
       {langkah === 'kapan' && <>
-        {daftar(t('hitung.periksa.peristiwa_kapan'), sesudahWafat, calonWaktu.map(waktuSebagai), id => { setBelumDipilih(false); setKapan(id); })}
+        {daftar(t('hitung.periksa.peristiwa_kapan'), sesudahWafat, calonWaktu.map(waktuSebagai), id => { setBelumDipilih(0); setKapan(id); })}
         <p className="kecil redup">{t('hitung.periksa.peristiwa_keterangan')}</p>
-        {belumDipilih && <p className="pesan-galat" id="kejadian-galat">{t('hitung.periksa.kejadian_pilih_kapan')}</p>}
+        {belumDipilih > 0 && <p className="pesan-galat" id="kejadian-galat">{t('hitung.periksa.kejadian_pilih_kapan')}</p>}
       </>}
       <div className="deret antar">
         <button type="button" className="tautan" onClick={saatTutup}>{t('hitung.periksa.batal')}</button>

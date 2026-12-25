@@ -1,5 +1,6 @@
 // Pesan di langkah Almarhum, Harta, dan Periksa (docs/qa/pesan-langkah-lain-2026-12-23.md): di dekat isian = cara menjawab,
 // di bar bawah = apa yang kurang.
+import { readFileSync } from 'node:fs';
 import { cleanup, fireEvent, render, screen } from '@testing-library/react';
 import { useReducer, useState } from 'react';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
@@ -13,6 +14,7 @@ import { Wizard } from '../layar/Wizard';
 import { LangkahHarta } from '../layar/wizard/LangkahHarta';
 import { LangkahKewajiban } from '../layar/wizard/LangkahKewajiban';
 import { daftarKartu } from '../isian/pertanyaan';
+import { bacaRupiah, bacaRupiahTempelan } from '../layar/wizard/bacaRupiah';
 import { statusPeriksa } from '../statusPeriksa';
 import { keluargaKarto, tambah } from './fixtures/kanvas';
 
@@ -74,6 +76,13 @@ describe('Almarhum', () => {
   });
 });
 
+const SEBAB: Array<[string, string]> = [
+  ['1,5', 'Tulis tanpa koma, sampai rupiah penuh.'],
+  ['abc', 'Tulis angkanya saja, tanpa huruf.'],
+  ['-1', 'Jumlahnya tidak bisa minus.'],
+  ['1234567890123456', 'Paling banyak 15 angka.'],
+];
+
 describe('Harta', () => {
   it('4. total Rp 0: kotak menyebut cara melewati dengan teks tautannya, bar menyebut yang kurang', () => {
     render(<PapanWizard kasus={{ ...kasusBaru('L'), pintu: 'baru' }} langkah={2} />);
@@ -98,12 +107,6 @@ describe('Harta', () => {
     expect(status()).toBe('Total harta belum diisi.');
   });
 
-  const SEBAB: Array<[string, string]> = [
-    ['1,5', 'Tulis tanpa koma, sampai rupiah penuh.'],
-    ['abc', 'Tulis angkanya saja, tanpa huruf.'],
-    ['-1', 'Jumlahnya tidak bisa minus.'],
-    ['1234567890123456', 'Paling banyak 15 angka.'],
-  ];
   it.each(SEBAB)('6. "%s" ditolak dengan sebabnya saja', (teks, pesan) => {
     render(<Harta />);
     ketik('Total tirkah', teks);
@@ -202,5 +205,100 @@ describe('Kalimat yang wafat bersamaan (sisa tugas 16)', () => {
     const kartu = daftarKartu(kasus);
     render(<KartuAlmarhum kasus={kasus} daftarKartu={kartu} nomor={1} aktif={kartu[1]!.daftar[0]!} gambarAktif={() => null} saatUbah={() => undefined} simpanNama={() => undefined} />);
     expect(document.querySelector('.sebab-kartu')!.textContent).toBe(pesan);
+  });
+});
+
+describe('Putaran perbaikan 1', () => {
+  it('P1: tiap pilihan bertanda `galat` punya aturan CSS', () => {
+    const css = readFileSync('src/gaya/komponen.css', 'utf8');
+    for (const pemilih of ['.kartu-pilihan-deret.galat', '.daftar-pintu.galat']) expect(css).toContain(pemilih);
+  });
+
+  it.each(SEBAB)('P2: "%s" sesudah Lanjut tertahan: sebab penolakan menggantikan pesan kosong', (teks, pesan) => {
+    render(<PapanWizard kasus={{ ...kasusBaru('L'), pintu: 'baru' }} langkah={2} />);
+    lanjut();
+    ketik('Total tirkah', teks);
+    expect(galat(screen.getByLabelText('Total tirkah'))).toBe(pesan);
+  });
+
+  it('P4: akhiran ",-" sah; minus hanya bila tandanya di depan angka', () => {
+    for (const teks of ['Rp 1.500.000,-', 'Rp. 1.500.000,–', '1.500.000,—']) {
+      expect([bacaRupiah(teks), bacaRupiahTempelan(teks)]).toEqual([1_500_000n, 1_500_000n]);
+    }
+    render(<Harta />);
+    ketik('Total tirkah', '5-');
+    expect(screen.queryByText('Jumlahnya tidak bisa minus.')).toBeNull();
+    ketik('Total tirkah', 'Rp -5');
+    expect(screen.getByText('Jumlahnya tidak bisa minus.')).toBeTruthy();
+  });
+
+  const tahun = () => document.querySelector<HTMLInputElement>('.isian-tahun input')!;
+  const PESAN_TAHUN = 'Tulis 4 angka, misalnya 1975, atau kosongkan.';
+  const isiTahun = (value: string) => { fireEvent.change(tahun(), { target: { value } }); fireEvent.blur(tahun()); };
+  const langkahSatu = () => render(<PapanWizard kasus={{ ...kasusBaru('L'), pintu: 'baru' }} />);
+  const judulHarta = () => screen.queryByLabelText('Total tirkah');
+
+  it('P5: tahun setengah jadi menahan Lanjut sekali; yang kedua jalan', () => {
+    langkahSatu();
+    isiTahun('19');
+    lanjut();
+    expect(judulHarta()).toBeNull();
+    expect(document.activeElement).toBe(tahun());
+    expect(galat(tahun())).toBe(PESAN_TAHUN);
+    lanjut();
+    expect(judulHarta()).toBeTruthy();
+  });
+
+  it('P5: tahun yang dikosongkan tidak menahan; pesan bukan bagian nama isian', () => {
+    langkahSatu();
+    isiTahun('19');
+    expect(screen.getByRole('textbox', { name: /wafat/ })).toBe(tahun());
+    expect(screen.queryByRole('textbox', { name: /Tulis 4 angka/ })).toBeNull();
+    isiTahun('');
+    lanjut();
+    expect(judulHarta()).toBeTruthy();
+  });
+
+  it('P5: Selesai di babak Periksa juga menahan sekali', () => {
+    render(<KisahHarta kasus={keluargaKarto().kasus} ubah={() => undefined} kirim={() => undefined} />);
+    fireEvent.click(screen.getAllByRole('button', { name: /^Ubah/ })[0]!);
+    fireEvent.click(screen.getByRole('button', { name: /^Tahun/ }));
+    isiTahun('19');
+    const selesai = () => fireEvent.click(screen.getByRole('button', { name: 'Selesai' }));
+    selesai();
+    expect(document.activeElement).toBe(tahun());
+    selesai();
+    expect(document.querySelector('.isian-tahun')).toBeNull();
+  });
+
+  it('P6: dua anggota berharta disebut dalam satu deret', () => {
+    const { kasus: dasar, ali } = ahmadDanAli();
+    const { kasus, id: umar } = tambah(dasar, 'PEWARIS', 'ANAK_LK', { nama: 'Umar', statusHidup: 'wafat' });
+    const harta = { kotor: 1n, tajhiz: 0n, hutang: 0n, wasiat: 0n };
+    render(<KisahHarta kasus={{ ...kasus, gharqa: { ...kasus.gharqa!, anggota: [...kasus.gharqa!.anggota, umar], tirkah: { [ali]: harta, [umar]: harta } } }}
+      ubah={() => undefined} kirim={() => undefined} />);
+    expect(screen.getByText(/Harta almarhum, Ali, dan Umar akan dihitung untuk mereka, masing-masing untuk keluarganya sendiri\./)).toBeTruthy();
+  });
+
+  it('P7: menekan Lanjut lagi saat masih tertahan memindahkan fokus lagi', () => {
+    render(<PapanWizard />);
+    lanjut();
+    const pilihan = screen.getByRole('radiogroup');
+    (document.activeElement as HTMLElement).blur();
+    lanjut();
+    expect(document.activeElement).toBe(pilihan);
+  });
+
+  it('P7: menekan "Simpan kejadian" lagi memindahkan fokus lagi', () => {
+    render(<KisahHarta kasus={keluargaKarto().kasus} ubah={() => undefined} kirim={() => undefined} />);
+    for (const nama of [/Ada kejadian lain/]) fireEvent.click(screen.getByRole('button', { name: nama }));
+    fireEvent.click(screen.getByRole('radio', { name: 'Ada yang lahir' }));
+    fireEvent.click(screen.getByRole('radio', { name: 'Andi' }));
+    const simpan = () => fireEvent.click(screen.getByRole('button', { name: 'Simpan kejadian' }));
+    simpan();
+    const pilihan = screen.getByRole('radiogroup');
+    (document.activeElement as HTMLElement).blur();
+    simpan();
+    expect(document.activeElement).toBe(pilihan);
   });
 });

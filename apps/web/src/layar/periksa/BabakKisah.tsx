@@ -16,7 +16,7 @@ import { sebutan } from '../../isian/sebutan';
 import { aturTahunWafat } from '../../silsilah';
 import { t } from '../../terjemah';
 import { Ikon } from '../../ui/Ikon';
-import { IsianTahun } from '../keluarga/IsianTahun';
+import { IsianTahun, tahanTahunSetengah } from '../keluarga/IsianTahun';
 import { JawabKeadaan } from './JawabKeadaan';
 import { PohonKecil } from './PohonKecil';
 
@@ -131,7 +131,7 @@ function Sunting({ kasus, babak, ubah, kirim, saatTutup }: Pick<Props, 'kasus' |
       </>}
       <div className="deret antar">
         {apa ? <button type="button" className="aksi-teks" onClick={pilihLain}><Ikon nama="kembali" ukuran={15} />{t('hitung.periksa.pilih_lain')}</button> : <span />}
-        <button type="button" className="aksi-teks" onClick={saatTutup}><Ikon nama="benar" ukuran={15} />{t('hitung.periksa.selesai')}</button>
+        <button type="button" className="aksi-teks" onClick={() => { if (!tahanTahunSetengah()) saatTutup(); }}><Ikon nama="benar" ukuran={15} />{t('hitung.periksa.selesai')}</button>
       </div>
     </div>
   );

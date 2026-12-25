@@ -185,7 +185,7 @@ body{margin:0;font-family:var(--font-sans);background:var(--surface);color:var(-
 .isian-uang{position:relative}
 .kotak-uang.galat{border-color:var(--danger)}
 .pesan-galat{margin:0;color:var(--danger);font:600 14px/1.4 var(--font-sans)}
-.ya-tidak.galat,.daftar-pintu.galat{outline:2px solid var(--danger);outline-offset:4px;border-radius:var(--radius-kartu)}
+.ya-tidak.galat,.daftar-pintu.galat,.kartu-pilihan-deret.galat{outline:2px solid var(--danger);outline-offset:4px;border-radius:var(--radius-kartu)}
 .baris-ketukan{flex-basis:100%}
 .label-melayang{position:absolute;inset-inline-end:14px;top:22px;pointer-events:none;font:700 14px var(--font-sans);color:var(--ink);background:var(--surface-raised);border-radius:var(--radius-pill);padding:2px 8px;box-shadow:var(--shadow-kartu);opacity:0}
 @keyframes kedip-uang{from{background:var(--aksen-soft)}}

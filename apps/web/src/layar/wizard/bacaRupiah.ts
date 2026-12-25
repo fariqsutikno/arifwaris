@@ -8,8 +8,10 @@ export const MAKS_DIGIT_UANG = 15;
 export type SebabTolak = 'koma' | 'huruf' | 'minus' | 'panjang';
 
 export function uraiRupiah(teks: string): bigint | SebabTolak {
-  const tanpaRp = teks.trim().replace(/^rp\.?\s*/i, '');
-  if (/[^\d.,\s]/.test(tanpaRp)) return /[-−]/.test(tanpaRp) && !/\p{L}/u.test(tanpaRp) ? 'minus' : 'huruf';
+  if (/^\s*(rp\.?\s*)?[-−–]/i.test(teks)) return 'minus';
+  // ",-" di ujung = penulisan lazim "tanpa sen".
+  const tanpaRp = teks.trim().replace(/^rp\.?\s*/i, '').replace(/,\s*[-–—]$/, '');
+  if (/[^\d.,\s]/.test(tanpaRp)) return 'huruf';
   // Titik = pemisah ribuan id-ID (menghapus satu digit dari "15.000" memberi "15.00" = 1.500, bukan sen) [T271].
   // ",00" di ujung = sen nol: aman dibuang. Sen bukan nol tidak dibulatkan diam-diam.
   const sen = /,(\d{0,2})$/.exec(tanpaRp);
