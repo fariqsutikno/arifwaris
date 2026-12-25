@@ -85,7 +85,7 @@ summary.judul-modul-sidebar:focus-visible{outline:3px solid var(--focus);outline
 .bar-baca>span{display:block;height:100%;background:var(--aksen);transition:width .15s linear}
 
 /* daftar bagian (di kanan dan di menu bilah) */
-.daftar-bagian{display:flex;flex-direction:column;gap:2px}
+:where(.daftar-polos).daftar-bagian{display:flex;flex-direction:column;gap:2px}
 .tautan-bagian{display:flex;background:none;gap:10px;align-items:baseline;padding:7px 10px;border-radius:var(--radius-kartu);color:var(--ink-muted);text-decoration:none;font:500 14px/1.4 var(--font-sans)}
 .tautan-bagian:hover{background:var(--surface-sunken);color:var(--ink)}
 .tautan-bagian[aria-current=location]{background:var(--surface-sunken);color:var(--ink);font-weight:700}
@@ -127,10 +127,11 @@ a.tautan-bab:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
 .blok-materi{margin:18px 0 24px;padding:20px;border:var(--border-w) solid var(--divider);border-radius:var(--radius-lg)}
 .aksi-teks{padding:0;border:0;background:none;color:var(--ink);font:600 16px var(--font-sans);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
 .aksi-teks:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
-.segmen{display:inline-flex;flex-wrap:wrap;gap:4px;margin:0 0 14px;padding:4px;border-radius:var(--radius-pill);background:var(--surface-sunken)}
-.segmen button{min-height:36px;padding:6px 14px;border:0;border-radius:var(--radius-pill);background:none;color:var(--ink);font:600 14px var(--font-sans);cursor:pointer}
-.segmen button[aria-pressed=true]{background:var(--surface-raised);box-shadow:0 1px 3px rgba(0,0,0,.12)}
-.segmen button:focus-visible{outline:3px solid var(--focus);outline-offset:1px}
+/* Dibatasi ke halaman materi: "segmen", "simpul", dan "batang" juga dipakai layar lain. */
+:where(.halaman-materi) .segmen{display:inline-flex;flex-wrap:wrap;gap:4px;margin:0 0 14px;padding:4px;border-radius:var(--radius-pill);background:var(--surface-sunken)}
+:where(.halaman-materi) .segmen button{min-height:36px;padding:6px 14px;border:0;border-radius:var(--radius-pill);background:none;color:var(--ink);font:600 14px var(--font-sans);cursor:pointer}
+:where(.halaman-materi) .segmen button[aria-pressed=true]{background:var(--surface-raised);box-shadow:0 1px 3px rgba(0,0,0,.12)}
+:where(.halaman-materi) .segmen button:focus-visible{outline:3px solid var(--focus);outline-offset:1px}
 
 /* alur: posisi pelajaran dalam pipeline pembagian */
 .blok-alur{margin:0 0 24px;padding:18px 20px;border-radius:var(--radius-lg);background:var(--krem)}
@@ -168,13 +169,13 @@ a.tautan-bab:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
 :where(.peta-bab) .pohon li:last-child::before{border-right:2px solid var(--outline);border-radius:0 var(--radius-sm) 0 0}
 :where(.peta-bab) .pohon li:first-child::after{border-radius:var(--radius-sm) 0 0 0}
 :where(.peta-bab) .pohon ul::before{content:"";position:absolute;top:0;left:50%;height:22px;border-left:2px solid var(--outline)}
-.simpul{display:inline-flex;flex-direction:column;gap:2px;min-width:104px;max-width:150px;padding:7px 10px;border:var(--border-w) solid var(--outline);border-radius:var(--radius-kartu);background:var(--surface-raised);color:var(--ink);font-size:14px;line-height:1.3;text-decoration:none}
-.simpul b{font:600 14px var(--font-display)}
-.simpul small{font-size:12px;color:var(--ink-muted)}
-a.simpul:hover{border-color:var(--ink)}
-a.simpul:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
-.simpul.akar{border-color:var(--primary);background:var(--primary);color:var(--on-primary)}
-.simpul.akar small{color:rgba(255,255,255,.78)}
+:where(.peta-bab) .simpul{display:inline-flex;flex-direction:column;gap:2px;min-width:104px;max-width:150px;padding:7px 10px;border:var(--border-w) solid var(--outline);border-radius:var(--radius-kartu);background:var(--surface-raised);color:var(--ink);font-size:14px;line-height:1.3;text-decoration:none}
+:where(.peta-bab) .simpul b{font:600 14px var(--font-display)}
+:where(.peta-bab) .simpul small{font-size:12px;color:var(--ink-muted)}
+:where(.peta-bab) a.simpul:hover{border-color:var(--ink)}
+:where(.peta-bab) a.simpul:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+:where(.peta-bab) .simpul.akar{border-color:var(--primary);background:var(--primary);color:var(--on-primary)}
+:where(.peta-bab) .simpul.akar small{color:rgba(255,255,255,.78)}
 /* menurun: dipasang Peta (BlokIsi.tsx) saat pohon bercabang tidak muat */
 .peta-bab.menurun{overflow:visible}
 .peta-bab.menurun{
@@ -204,7 +205,7 @@ a.simpul:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
 /* bandingan: batang pecahan */
 .daftar-batang{display:grid;gap:12px}
 .baris-batang{display:grid;grid-template-columns:110px minmax(0,1fr) 96px;gap:12px;align-items:center;font-size:16px}
-.batang{height:22px;overflow:hidden;border-radius:var(--radius-sm);background:var(--surface-sunken)}
+:where(.baris-batang) .batang{height:22px;overflow:hidden;border-radius:var(--radius-sm);background:var(--surface-sunken)}
 .isi-batang{display:block;height:100%;border-radius:var(--radius-sm);background:var(--sorot-fardh);transition:width .5s ease}
 .isi-batang.sisa{background:repeating-linear-gradient(45deg,var(--sorot-fardh) 0 6px,var(--sorot-ashabah) 6px 12px)}
 .baris-batang .nilai{font-variant-numeric:tabular-nums}
