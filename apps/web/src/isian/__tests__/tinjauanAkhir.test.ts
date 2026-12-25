@@ -9,7 +9,7 @@ import { orangTetap } from '../kerabat';
 import { nilaiPilihan, type Pertanyaan } from '../pertanyaan';
 import { aturHartaBersamaan, aturKeadaan, aturTetap, aturWaktu, jawabAnakSiapa, jawabPilihan, rapikanOrang, tambahOrang } from '../perubahan';
 import type { Waktu } from '../waktuWafat';
-import { bagian, cari, diKartu, lengkapi, semua } from './keluargaUji';
+import { bagian, cari, diKartu, jawabSatu, lengkapi, semua } from './keluargaUji';
 
 const PW = 'PEWARIS';
 const JUTA = 1_000_000n;
@@ -132,6 +132,37 @@ describe('I1: ayah atau ibu yang sudah tercatat sebagai suami atau istri dipilih
     expect(idTanya(k)).not.toContain(`orangTua:${anak}`);
     expect(tanya(pilih(k, `ibu:${anak}`, 'lain'), `orangTua:${anak}`).kunci).toEqual(['IBU']);
     expect(idTanya(pilih(k, `ibu:${anak}`, istri))).not.toContain(`orangTua:${anak}`);
+  });
+});
+
+describe('I1, satu tingkat di atasnya: kakek atau nenek yang sudah tercatat sebagai suami atau istri almarhum pertama', () => {
+  function cucuWafat() {
+    let k = berharta(720n);
+    let istri: IdOrang; let anak: IdOrang; let cucu: IdOrang;
+    [k, istri] = tambah(k, `pasangan:${PW}`, 'ISTRI');
+    [k, anak] = tambah(k, `anak:${PW}`, 'ANAK_PR', 'sebelum');
+    [k, cucu] = tambah(k, `anak:${anak}`, 'ANAK_PR', 'sesudah');
+    const kakekNenek = `kakekNenek:${cucu}`;
+    // Sampai ibunya ditanyakan: semua sebelum itu dijawab paling pendek.
+    for (let i = 0; i < 40 && !cari(k, `ibu:${anak}`); i++) k = terapkan(k, satu => jawabSatu(satu, semua(satu).find(p => p.kurang !== null)!));
+    return { k, istri, anak, cucu, kakekNenek };
+  }
+
+  test('ditanya ibunya siapa dulu; istri almarhum yang dipilih menjadi neneknya, bukan orang baru', () => {
+    const { k, istri, anak, kakekNenek } = cucuWafat();
+    const p = tanya(k, `ibu:${anak}`);
+    expect([p.pilihan!.map(([nilai]) => nilai), p.kurang === null]).toEqual([[istri, 'lain'], false]);
+    expect(cari(k, kakekNenek)?.kunci ?? []).not.toContain('NENEK_DARI_IBU');
+    const dipilih = pilih(k, p.id, istri);
+    expect(dipilih.graf.orang[anak]!.idIbu).toBe(istri);
+    expect(cari(dipilih, kakekNenek)?.kunci ?? []).not.toContain('NENEK_DARI_IBU');
+    expect(tanya(dipilih, p.id).kurang).toBeNull();
+    expect(orangTetap(pilih(dipilih, p.id, 'lain'), anak, 'IBU')).toBeUndefined();
+  });
+
+  test('"Orang lain": neneknya ditanyakan seperti biasa', () => {
+    const { k, anak, kakekNenek } = cucuWafat();
+    expect(tanya(pilih(k, `ibu:${anak}`, 'lain'), kakekNenek).kunci).toContain('NENEK_DARI_IBU');
   });
 });
 
