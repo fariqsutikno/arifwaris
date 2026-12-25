@@ -94,7 +94,7 @@ dan ringkasannya. Bentuknya enam: daftar orang, orang tetap (ayah, ibu, kakek, n
 2. Pernikahan dengan orang yang sudah tercatat, lalu istri atau suami lain
 3. Anak bersama, lalu anak lain
 4. Ibu atau ayah almarhum, dipilih dari yang sudah tercatat (hanya almarhum kedua dan seterusnya)
-5. Ayah dan ibu, lalu kakek dan nenek
+5. Ayah dan ibu, lalu anak lain dari pasangan itu yang ayah atau ibunya belum tercatat ("anak siapa", wajib dijawab), lalu kakek dan nenek
 6. Saudara, lalu keponakan, paman, dan sepupu
 7. Kehamilan, agama, penyebab wafat
 
@@ -112,6 +112,7 @@ Pertanyaan yang muncul karena satu orang (misalnya anak dari anak yang wafat) me
 ### 4.5 Orang tua anak tidak ditebak
 
 `tambahAhliWaris` di `packages/latihan` menganggap satu-satunya istri sebagai ibu semua anak. Di isian baru anggapan itu dilepas.
+Menjawab ayah atau ibu seorang almarhum tidak menautkan saudaranya: anak lain ditanyakan, "anak siapa" saja [KB 00 konvensi 4].
 Ibu atau ayahnya ditanya hanya bila jawabannya memengaruhi hasil, yaitu saat anak atau orang tuanya wafat belakangan
 **[Pemilik]**. Jalur latihan tetap memakai perilaku lama, karena soal memang ditulis dengan anggapan itu.
 

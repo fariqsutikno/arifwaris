@@ -312,6 +312,6 @@ describe('sebutan lewat almarhum keturunannya', () => {
     const cucu = isi(awal.kasus, awal.id[2]!, 'ANAK_PR', 'hidup', { nama: 'Budi' });
     const orang = { ...cucu.kasus.graf.orang, SUAMI: { id: 'SUAMI', jenisKelamin: 'L' as const, statusHidup: 'hidup' as const, agama: 'islam' as const },
       [cucu.id]: { ...cucu.kasus.graf.orang[cucu.id]!, idAyah: 'SUAMI' } };
-expect(sebutan({ ...cucu.kasus, graf: { ...cucu.kasus.graf, orang } }, 'SUAMI')).toContain('Budi');
+    expect(sebutan({ ...cucu.kasus, graf: { ...cucu.kasus.graf, orang } }, 'SUAMI')).toContain('Budi');
   });
 });

@@ -50,6 +50,7 @@ function susunKartu(bersama: Susunan, milik: IdOrang, urutan: number): Lembar {
   tanyaAnak(l, milik);
   tanyaIbuAtauAyah(l);
   tanyaOrangTua(l);
+  tanyaSaudaraSeayahSeibu(l);
   tanyaKakekNenek(l);
   tanyaSaudara(l);
   tanyaAnakKerabat(l, SAUDARA);
@@ -161,14 +162,42 @@ function tanyaAnakBersama(l: Lembar, menikahDulu: IdOrang[]): void {
   const { kasus, milik } = l;
   const slot = l.laki ? 'idAyah' : 'idIbu';
   const calon = [...new Set(menikahDulu.flatMap(id => anakDari(kasus, id)))].filter(id => !kasus.graf.orang[id]![slot] || kasus.graf.orang[id]![slot] === milik);
+  tanyaAnakSiapa(l, `anakSiapa:${milik}`, milik, calon);
+}
+
+/**
+ * Ayah atau ibu `milik` baru menautkan dia seorang. Anak lain dari pasangannya ditanyakan juga, bukan ditebak seibu atau sebapak
+ * [KB 00 konvensi 4].
+ */
+function tanyaSaudaraSeayahSeibu(l: Lembar): void {
+  const { kasus, milik } = l;
+  const { orang } = kasus.graf;
+  const urutan = daftarAlmarhum(kasus);
+  for (const [slot, slotLain] of [['idAyah', 'idIbu'], ['idIbu', 'idAyah']] as const) {
+    const [ortu, ortuLain] = [orang[milik]![slot], orang[milik]![slotLain]];
+    if (!ortu || !ortuLain || orang[ortu]!.penghubung) continue;
+    // Pasangan yang wafat lebih dulu di urutan almarhum sudah ditanyakan di kartu `ortu` sendiri.
+    if (urutan.includes(ortu) && urutan.includes(ortuLain) && urutan.indexOf(ortuLain) < urutan.indexOf(ortu)) continue;
+    const calon = anakDari(kasus, ortuLain).filter(id => id !== milik && orang[id]!.statusHidup !== 'dalamKandungan'
+      && (!orang[id]![slot] || (orang[id]![slot] === ortu && !!l.jawab[`anakSiapa:${ortu}:${id}`])));
+    const id = `anakSiapa:${ortu}:${ortuLain}`;
+    if (!l.daftar.some(p => p.id === id)) tanyaAnakSiapa(l, id, ortu, calon);
+  }
+}
+
+/** Siapa di antara `calon` yang anak `ortu`. */
+function tanyaAnakSiapa(l: Lembar, id: string, ortu: IdOrang, calon: IdOrang[]): void {
+  const { kasus } = l;
   if (!calon.length) return;
-  const belum = calon.filter(id => !l.jawab[`anakSiapa:${milik}:${id}`]);
-  const miliknya = calon.filter(id => kasus.graf.orang[id]![slot] === milik);
+  const slot = kasus.graf.orang[ortu]!.jenisKelamin === 'L' ? 'idAyah' : 'idIbu';
+  const nama = sebutan(kasus, ortu);
+  const belum = calon.filter(anak => !l.jawab[`anakSiapa:${ortu}:${anak}`]);
+  const miliknya = calon.filter(anak => kasus.graf.orang[anak]![slot] === ortu);
   tambahPertanyaan(l, {
-    id: `anakSiapa:${milik}`, milik, bentuk: 'anakSiapa', pendek: t('hitung.isian.pendek.anak_bersama'), orang: [], kunci: [], calon,
-    teks: t('hitung.isian.tanya.anak_siapa', { almarhum: l.M }),
-    kurang: belum.length ? t('hitung.isian.kurang.anak_siapa', { orang: kapital(gabungNama(kasus, belum)), almarhum: l.M }) : null,
-    rincian: miliknya.map(id => barisOrang(kasus, milik, id)), ringkas: miliknya.length ? miliknya.map(id => kapital(sebutan(kasus, id))).join(', ') : t('umum.tidak_ada'),
+    id, milik: ortu, bentuk: 'anakSiapa', pendek: t('hitung.isian.pendek.anak_bersama'), orang: [], kunci: [], calon,
+    teks: t('hitung.isian.tanya.anak_siapa', { almarhum: nama }),
+    kurang: belum.length ? t('hitung.isian.kurang.anak_siapa', { orang: kapital(gabungNama(kasus, belum)), almarhum: nama }) : null,
+    rincian: miliknya.map(anak => barisOrang(kasus, ortu, anak)), ringkas: miliknya.length ? miliknya.map(anak => kapital(sebutan(kasus, anak))).join(', ') : t('umum.tidak_ada'),
   });
 }
 
