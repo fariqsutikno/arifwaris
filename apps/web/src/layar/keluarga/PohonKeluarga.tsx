@@ -168,7 +168,7 @@ export function PohonKeluarga({ graf, isi, tetapTampil, sudahWafat, adaBelumLeng
       {legenda?.(tampil(samping))}
       <button type="button" className="tautan-teks tautan-pohon-lengkap" onClick={bukaPenuh}>{t('hitung.kanvas.pohon_lengkap')}</button>
     </div>
-    {lengkap && createPortal(<div className="pohon-baru"><PohonLayarPenuh key={`${semua}|${[...dibuka].join()}|${layar}`} fokus={terakhirDibuka ? `[data-orang="${terakhirDibuka}"]` : '.w-almarhum'}
+    {lengkap && createPortal(<div className="pohon-baru"><PohonLayarPenuh key={`${semua}|${[...dibuka].join()}`} fokus={terakhirDibuka ? `[data-orang="${terakhirDibuka}"]` : '.w-almarhum'}
       zoomPasMaks={ZOOM_PENUH_MAKS} pohon={gambar(lengkap, bukaKelompok)} saatTutup={tutupPenuh} bisaKetukOrang={false} kepala={kepala}
       {...(tooltip ? { penjelasanOrang: (id: IdOrang) => tooltip(id, false) } : {})}
       legenda={<>{legenda?.(tampil(lengkap))}

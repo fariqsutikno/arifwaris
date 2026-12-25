@@ -46,10 +46,12 @@ const bagiHarta = sekali((kasus: Kasus, mayit): Pembagian => {
   if (hasil.status === 'PERLU_INPUT') return { penghalang: 'belumPasti' };
   if (hasil.status === 'TIDAK_DIDUKUNG') {
     // Kode, bukan refs: [R02-1] juga muncul sebagai "belum dikaji untuk madzhab ini".
-    return hasil.kode === 'TANPA_AHLI_WARIS' ? keBaitulMal(input) : { penghalang: 'belumDidukung' };
+    if (hasil.kode !== 'TANPA_AHLI_WARIS') return { penghalang: 'belumDidukung' };
+    // Selama kartunya belum lengkap, "tidak ada yang menerima" bukan hasil: ahli warisnya belum ditanyakan.
+    return kartuLengkap(kasus, mayit) ? keBaitulMal(input) : { penghalang: 'belumPasti' };
   }
   const penerima = hasil.tabel.baris.flatMap(baris => Object.entries(baris.perOrang)).filter(([, o]) => o.saham > 0n).map(([id]) => id);
-  return { penerima: new Set(penerima), statusOrang: hasil.statusOrang };
+  return penerima.length || kartuLengkap(kasus, mayit) ? { penerima: new Set(penerima), statusOrang: hasil.statusOrang } : { penghalang: 'belumPasti' };
 });
 
 function keBaitulMal({ graf, konfigurasi, ruleset, penyebabWafat }: InputEngine): Pembagian {

@@ -7,6 +7,7 @@ import { buatSebutSimpul } from '../../checklist';
 import type { Kasus } from '../../kasus';
 import { daftarAlmarhum, keadaanOrang } from '../../keadaanDasar';
 import { hasilTiapHarta, kartuLengkap, penerimaHarta } from '../../isian/pembagian';
+import { sudahWafatSaat } from '../../isian/kerabat';
 import { jelaskanOrang } from '../../isian/penjelasan';
 import { daftarKartu } from '../../isian/pertanyaan';
 import { kapital, KEADAAN_RINGKAS, pecahSebutan, sebutan, sebutPeran, type Teks } from '../../isian/sebutan';
@@ -15,12 +16,13 @@ import { Ikon } from '../../ui/Ikon';
 import { Sebutan } from './BarisJawaban';
 import { PohonKeluarga, type IsiKotak } from './PohonKeluarga';
 
-type Warna = 'almarhum' | 'dapat' | 'tidak-dapat' | 'wafat' | 'belum';
+type Warna = 'almarhum' | 'dapat' | 'tidak-dapat' | 'belum-pasti' | 'wafat' | 'belum';
 /** `pasti` = kartu harta yang dipilih sudah lengkap; sebelum itu yang belum mendapat masih bisa mendapat. */
 const LEGENDA: Record<Warna, (pasti: boolean) => string> = {
-  almarhum: () => t('hitung.isian.pohon.pemilik_harta'), dapat: () => t('hitung.isian.hasil.mendapat'),
+  almarhum: () => t('hitung.isian.pohon.pemilik_harta'),
+  dapat: pasti => (pasti ? t('hitung.isian.hasil.mendapat') : t('hitung.isian.hasil.sementara_mendapat')),
   'tidak-dapat': pasti => (pasti ? t('hitung.tidak_mendapat_bagian') : t('hitung.isian.keadaan.masih_hidup')),
-  wafat: () => t('hitung.isian.keadaan.sudah_wafat'), belum: () => t('hitung.isian.pohon.belum_lengkap'),
+  'belum-pasti': () => t('hitung.isian.pohon.belum_pasti'), wafat: () => t('hitung.isian.keadaan.sudah_wafat'), belum: () => t('hitung.isian.pohon.belum_lengkap'),
 };
 
 interface Props { kasus: Kasus; sedangDiisi: IdOrang; saatPilih: (id: IdOrang) => void }
@@ -29,7 +31,8 @@ export function PohonIsian({ kasus, sedangDiisi, saatPilih }: Props) {
   const almarhum = daftarAlmarhum(kasus);
   // Pilihan sendiri berlaku sampai pengguna pindah mengisi kartu lain.
   const [pilihan, setPilihan] = useState<{ saatMengisi: IdOrang; harta: IdOrang } | null>(null);
-  const harta = pilihan?.saatMengisi === sedangDiisi && almarhum.includes(pilihan.harta) ? pilihan.harta
+  if (pilihan && pilihan.saatMengisi !== sedangDiisi) setPilihan(null);
+  const harta = pilihan && almarhum.includes(pilihan.harta) ? pilihan.harta
     : almarhum.includes(sedangDiisi) ? sedangDiisi : kasus.graf.idPewaris;
   const { isi, warna, pasti } = useMemo(() => bacaOrang(kasus, harta), [kasus, harta]);
   const dilipat = useMemo(() => ({
@@ -49,7 +52,7 @@ export function PohonIsian({ kasus, sedangDiisi, saatPilih }: Props) {
     const ada = new Set(tampil.map(warna));
     return <ul className="legenda-pohon">
       {(Object.keys(LEGENDA) as Warna[]).filter(satu => ada.has(satu)).map(satu => <li key={satu}><i className={`contoh w-${satu}`} />{LEGENDA[satu](pasti)}</li>)}
-      <li><i className="lambang L">L</i>{t('hitung.laki_laki')}</li><li><i className="lambang P">P</i>{t('hitung.perempuan')}</li>
+      <li><i className="lambang L" aria-hidden="true">L</i>{t('hitung.laki_laki')}</li><li><i className="lambang P" aria-hidden="true">P</i>{t('hitung.perempuan')}</li>
     </ul>;
   };
   return <PohonKeluarga graf={kasus.graf} isi={isi} {...dilipat} saatPilih={saatPilih} kepala={pilihHarta} legenda={legenda}
@@ -64,21 +67,26 @@ function bacaOrang(kasus: Kasus, mayit: IdOrang): { isi: (id: IdOrang) => IsiKot
   const ditanya = new Set(daftarKartu(kasus).flatMap(kartu => kartu.daftar.flatMap(p => p.orang)));
   // Sebutan biasa menambahkan "(sudah wafat)" pada penghubung, padahal keadaannya belum ditanyakan.
   const sebutPenghubung = buatSebutSimpul({ ...graf, orang: Object.fromEntries(Object.entries(graf.orang).map(([id, { nama: _nama, ...orang }]) => [id, orang])) });
-  // Selama harta belum bisa dihitung, semua almarhum lain ditandai wafat.
-  const sudahWafat = (id: IdOrang) => (urutan.includes(id) ? !penerima || urutan.indexOf(id) < urutan.indexOf(mayit)
+  const wafatSaatIni = sudahWafatSaat(kasus, mayit);
+  const sudahWafat = (id: IdOrang) => (urutan.includes(id) ? wafatSaatIni.has(id)
     : ['wafatSebelum', 'bersamaan'].includes(keadaanOrang(kasus, id)));
   const warna = (id: IdOrang): Warna => {
     if (id === mayit) return 'almarhum';
     if (graf.orang[id]!.penghubung || kasus.belumDiisi?.includes(id)) return 'belum';
     if (sudahWafat(id)) return 'wafat';
-    return penerima?.has(id) ? 'dapat' : 'tidak-dapat';
+    if (penerima?.has(id)) return 'dapat';
+    return belumPasti(id) ? 'belum-pasti' : 'tidak-dapat';
   };
+  const belumPasti = (id: IdOrang) => graf.orang[id]!.statusHidup === 'dalamKandungan' || ['hilang', 'belumTahu'].includes(keadaanOrang(kasus, id));
   const keadaan = (id: IdOrang) => {
     const { penghubung, statusHidup } = graf.orang[id]!;
     if (id === graf.idPewaris) return '';
     if (penghubung) return t('hitung.isian.keadaan.belum_diisi');
     if (kasus.belumDiisi?.includes(id)) return t('hitung.isian.keadaan.belum_lengkap');
-    return statusHidup === 'dalamKandungan' ? t('hitung.isian.pohon.dalam_kandungan') : KEADAAN_RINGKAS[keadaanOrang(kasus, id)];
+    if (statusHidup === 'dalamKandungan') return t('hitung.isian.pohon.dalam_kandungan');
+    const ringkas = KEADAAN_RINGKAS[keadaanOrang(kasus, id)];
+    // Di pohon, warna kotak sudah mengatakan orangnya masih hidup.
+    return ringkas === t('hitung.penutup.status_hidup') ? '' : ringkas;
   };
   const baca = (id: IdOrang): IsiKotak => {
     const { nama, penghubung } = graf.orang[id]!;

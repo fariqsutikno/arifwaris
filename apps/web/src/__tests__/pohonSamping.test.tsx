@@ -64,8 +64,9 @@ describe('pohon samping langkah Keluarga (spec kanvas 5.11, 8)', () => {
     const dasar = kasusBaru('L');
     const kasus = { ...dasar, graf: tambahAhliWaris(dasar.graf, 'PEWARIS', 'PAMAN_KANDUNG') };
     const { container } = render(<PanggungPohon kasus={kasus} saatPilihOrang={() => undefined} />);
-    const penghubung = Object.values(kasus.graf.orang).find(o => o.penghubung)!.id;
-    expect(container.querySelector(`[data-orang="${penghubung}"]`)?.tagName ?? 'DIV').toBe('DIV');
+    const penghubung = container.querySelectorAll('.simpul.w-belum');
+    expect(penghubung.length).toBeGreaterThan(0);
+    expect([...penghubung].map(satu => satu.tagName)).toEqual([...penghubung].map(() => 'DIV'));
     expect(screen.getAllByRole('button').filter(tombol => (tombol as HTMLButtonElement).disabled)).toEqual([]);
     expect(screen.queryByRole('button', { name: /Ke isian almarhum/i })).toBeNull();
     expect(container.querySelector('[data-orang="PEWARIS"]')!.tagName).toBe('DIV');

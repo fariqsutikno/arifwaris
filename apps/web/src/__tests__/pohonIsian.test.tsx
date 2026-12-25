@@ -55,6 +55,7 @@ test('pilihan harta mengikuti kartu yang diisi; warna berubah, bentuk pohon teta
   expect([warna('Hasan'), warna('Ahmad'), warna('Siti'), warna('Aminah')]).toEqual(['dapat', 'almarhum', 'dapat', 'dapat']);
   expect(letak()).toEqual(awal);
   expect(legenda()).toEqual(['Pemilik harta', 'Mendapat bagian', 'Laki-laki', 'Perempuan']);
+  expect([...samping().querySelectorAll('.legenda-pohon .lambang')].map(i => i.getAttribute('aria-hidden'))).toEqual(['true', 'true']);
 });
 
 test('belum lengkap: tidak ada yang tampak wafat atau tidak mendapat tanpa dijawab; legenda hanya yang tampil', () => {
@@ -140,6 +141,7 @@ test('laptop 1366: pohon lengkap melebar per generasi; kelompok yang dibuka tida
   const kelompok = () => [...penuh().querySelectorAll('[data-ringkas]')].map(satu => satu.querySelector('b')!.textContent);
   const awal = kelompok();
   expect(awal.length).toBeGreaterThan(1);
+  expect(barisAnak(kasus).length).toBeGreaterThan(0);
   expect(barisAnak(kasus).filter(y => y.size > 1)).toEqual([]);
   tekan(penuh().querySelector('[data-ringkas]')!);
   expect(kelompok()).toEqual(expect.arrayContaining(awal.slice(1)));
@@ -179,4 +181,83 @@ test('CSS mockup yang pernah tertinggal: kerangka posisi, letak garis, tulisan t
   expect(css).toMatch(/\.pohon-baru \.bagan \.tempat\{position:absolute\}/);
   expect(css).toMatch(/\.pohon-baru \.pohon-penuh-panggung\{user-select:none/);
   expect(css).toMatch(/\.tak-terpotong\{white-space:nowrap\}/);
+});
+
+test('pilihan harta dilupakan begitu pindah kartu, juga sesudah kembali', () => {
+  const kasus = lengkapi(ayahWafatBelakangan());
+  const hasan = idNama(kasus, 'Hasan');
+  const { rerender } = gambar(kasus, hasan);
+  const terpilih = () => screen.getByRole('radio', { checked: true }).textContent;
+  tekan(screen.getByRole('radio', { name: 'Harta Ahmad' }));
+  rerender(<PohonIsian kasus={kasus} sedangDiisi="PEWARIS" saatPilih={vi.fn()} />);
+  rerender(<PohonIsian kasus={kasus} sedangDiisi={hasan} saatPilih={vi.fn()} />);
+  expect(terpilih()).toBe('Harta Hasan');
+});
+
+test('kartu harta belum dijawab: tidak disebut baitul mal, legenda penerima "Sementara"', () => {
+  const kasus = ayahWafatBelakangan();
+  gambar(kasus, idNama(kasus, 'Hasan'));
+  for (const nama of ['Aminah', 'Siti']) {
+    fireEvent.pointerOver(kotak(nama));
+    const teks = screen.getByRole('tooltip').textContent!;
+    expect(teks).not.toContain('baitul mal');
+    expect(teks).toMatch(/Dihitung sesudah semua terjawabTinggal \d+ pertanyaan lagi/);
+    expect(warna(nama)).toBe('tidak-dapat');
+  }
+  expect(legenda()).toContain('Masih hidup');
+  tekan(screen.getByRole('radio', { name: 'Harta Ahmad' }));
+  expect(samping().querySelector('.simpul.w-dapat')).not.toBeNull();
+  expect(legenda()).toContain('Sementara: mendapat bagian');
+  expect(legenda()).not.toContain('Mendapat bagian');
+});
+
+test('kotak orang yang masih hidup tidak menulis "masih hidup", samping maupun layar penuh', () => {
+  gambar(ayahWafatBelakangan());
+  bukaPenuh();
+  for (const di of [samping(), penuh()]) {
+    expect([...di.querySelectorAll('.simpul')].map(satu => satu.textContent).join()).not.toMatch(/masih hidup/i);
+    expect(kotak('Hasan', di).textContent).toContain('wafat belakangan');
+  }
+});
+
+test('hilang dan dalam kandungan tidak diwakili legenda "Masih hidup"', () => {
+  const istri = isi(ahmad(), 'PEWARIS', 'ISTRI', 'hidup', { nama: 'Siti' });
+  const janin = isi(istri.kasus, 'PEWARIS', 'ANAK_LK', 'hidup', { ubah: { statusHidup: 'dalamKandungan', idIbu: istri.id } });
+  const hilang = isi(janin.kasus, 'PEWARIS', 'IBU', 'hidup', { nama: 'Aminah', ubah: { statusHidup: 'mafqud' } });
+  gambar(hilang.kasus);
+  expect([warna('Janin'), warna('Aminah')]).toEqual(['belum-pasti', 'belum-pasti']);
+  expect(legenda()).toContain('Belum pasti');
+  expect(kotak('Aminah').textContent).toContain('hilang');
+});
+
+test('kakek nenek yang wafat lebih dulu dilipat; dibuka di layar penuh lalu disembunyikan lagi', () => {
+  const ayah = isi(ahmad(), 'PEWARIS', 'AYAH', 'sebelum', { nama: 'Hasan' });
+  const kakek = isi(ayah.kasus, ayah.id, 'AYAH', 'sebelum', { nama: 'Umar' });
+  gambar(isi(kakek.kasus, ayah.id, 'IBU', 'sebelum', { nama: 'Zainab' }).kasus);
+  expect(samping().querySelector('.lipatan')!.textContent).toContain('2 orang, sudah wafat');
+  bukaPenuh();
+  tekan(penuh().querySelector('[data-lipatan]')!);
+  expect(penuh().querySelector('[data-lipatan]')).toBeNull();
+  expect(kotak('Umar', penuh())).toBeDefined();
+  tekan(within(penuh()).getByRole('button', { name: /Sembunyikan lagi/ }));
+  expect(penuh().querySelector('[data-lipatan]')).not.toBeNull();
+});
+
+test('mengubah ukuran jendela tidak memasang ulang layar penuh (zoom dan geseran tetap)', () => {
+  gambar(ayahWafatBelakangan());
+  bukaPenuh();
+  const awal = penuh();
+  aturLayar(900, 600);
+  expect(penuh()).toBe(awal);
+});
+
+/** Dua saudara wafat bersamaan [B, C] sesudah almarhum: saling dianggap sudah wafat di harta masing-masing [R13-10]. */
+test('kelompok wafat bersamaan: warnanya sama dari harta yang mana pun', () => {
+  const b = isi(ahmad(), 'PEWARIS', 'SAUDARA_KANDUNG', 'hidup', { nama: 'Bakar' });
+  const c = isi(b.kasus, 'PEWARIS', 'SAUDARA_KANDUNG', 'hidup', { nama: 'Cecep' });
+  const kasus: Kasus = { ...c.kasus, urutanWafat: [{ anggota: [b.id, c.id], keadaan: 'bersamaan' }] };
+  gambar(kasus, b.id);
+  expect([warna('Bakar'), warna('Cecep')]).toEqual(['almarhum', 'wafat']);
+  tekan(screen.getByRole('radio', { name: 'Harta Cecep' }));
+  expect([warna('Bakar'), warna('Cecep')]).toEqual(['wafat', 'almarhum']);
 });
