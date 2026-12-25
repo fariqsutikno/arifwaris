@@ -454,3 +454,12 @@ function tanyaSebabWafat(l: Lembar, calon: IdOrang[]): void {
     pilihan: [['tidak', t('umum.tidak_ada')], ['ada', t('umum.ada')]],
     teks: t('hitung.isian.tanya.sebab', { almarhum: l.M }), keterangan: t('hitung.isian.ket.sebab') });
 }
+
+// ─── Kelengkapan ──────────────────────────────────────────────────────────────
+
+/** Satu bacaan untuk bar bawah, syarat lanjut, dan status Periksa. */
+export function ringkasKelengkapan(kasus: Kasus): { sisa: number; pertama: Pertanyaan | null; adaKerabatHidup: boolean } {
+  const belum = daftarKartu(kasus).flatMap(kartu => kartu.daftar).filter(p => p.kurang !== null);
+  const adaKerabatHidup = Object.values(kasus.graf.orang).some(orang => orang.statusHidup !== 'wafat' && !orang.penghubung);
+  return { sisa: belum.length, pertama: belum[0] ?? null, adaKerabatHidup };
+}

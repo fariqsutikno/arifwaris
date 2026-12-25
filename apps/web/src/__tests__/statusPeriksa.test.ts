@@ -5,7 +5,7 @@ import { keluargaKarto, tambah } from './fixtures/kanvas';
 
 // Karto penuh sulit dilengkapi lewat wawancara; kelengkapan Keluarga diuji di wizardPeriksa, di sini hanya urutan prioritasnya.
 const keluarga = vi.hoisted(() => ({ pertama: null as { id: string; milik: string; jenis: string } | null }));
-vi.mock('../statusKeluarga', () => ({ statusKeluarga: () => ({ sisa: keluarga.pertama ? 1 : 0, pertama: keluarga.pertama, status: '' }) }));
+vi.mock('../layar/wizard/validasi', () => ({ penahanKeluarga: () => keluarga.pertama }));
 beforeEach(() => { keluarga.pertama = null; });
 
 describe('statusPeriksa (rencana 4, P1)', () => {

@@ -1,0 +1,60 @@
+// Satu kartu per almarhum. Kartu yang sedang diisi menampilkan deret pertanyaannya; yang lain menyusut jadi ringkasan
+// dengan "Ubah", atau menunggu gilirannya. Menerima Kartu dari daftarKartu; pertanyaan aktif digambar pemanggil.
+
+import type { CSSProperties, ReactNode } from 'react';
+import { ubahNama } from '../../checklist';
+import type { Kasus } from '../../kasus';
+import type { Kartu, Pertanyaan } from '../../isian/pertanyaan';
+import { sebutan } from '../../isian/sebutan';
+import { t } from '../../terjemah';
+import { Ikon } from '../../ui/Ikon';
+import { BarisRingkas, DaftarRingkas, JudulBernama } from './BarisJawaban';
+
+interface Props {
+  kasus: Kasus; daftarKartu: Kartu[]; nomor: number;
+  /** Pertanyaan yang terbuka bila ada di kartu ini. */
+  aktif: Pertanyaan | undefined;
+  gambarAktif: (p: Pertanyaan) => ReactNode;
+  saatUbah: (idTanya: string) => void;
+  simpanNama: (kasus: Kasus) => void;
+}
+
+export function KartuAlmarhum({ kasus, daftarKartu, nomor, aktif, gambarAktif, saatUbah, simpanNama }: Props) {
+  const { milik, daftar } = daftarKartu[nomor]!;
+  const M = sebutan(kasus, milik);
+  const judul = t('hitung.isian.kartu.judul', { nama: M });
+  const sebelumnya = nomor > 0 ? sebutan(kasus, daftarKartu[nomor - 1]!.milik) : '';
+  if (!aktif) {
+    const beres = daftar.every(p => p.kurang === null);
+    const rincian = daftar.flatMap(p => p.rincian ?? []);
+    return (
+      <section className={beres ? 'kartu-almarhum beres' : 'kartu-almarhum menunggu'} aria-label={judul}>
+        <span className="cek">{beres ? <Ikon nama="benar" ukuran={15} /> : nomor + 1}</span>
+        <div className="isi"><b>{judul}</b>{beres && rincian.length ? <DaftarRingkas orang={rincian} />
+          : <span>{beres ? t('hitung.isian.kartu.tanpa_tambahan') : t('hitung.isian.kartu.menunggu', { nama: sebelumnya })}</span>}</div>
+        {beres && <button type="button" className="aksi-teks" aria-label={t('hitung.isian.kartu.ubah', { nama: M })} onClick={() => saatUbah(daftar[0]!.id)}>
+          <Ikon nama="pensil" ukuran={15} />{t('hitung.isian.baris.ubah')}</button>}
+      </section>
+    );
+  }
+  const idJudul = `judul-${milik}`;
+  const heading = <h2 id={idJudul}>{judul}</h2>;
+  const nama = kasus.graf.orang[milik]!.nama ?? '';
+  return (
+    <section className="grup" aria-labelledby={idJudul}>
+      <div><span className="label">{daftarKartu.length > 1 ? t('hitung.isian.kartu.nomor', { nomor: nomor + 1, total: daftarKartu.length }) : t('hitung.isian.kartu.keluarga')}</span></div>
+      {nomor === 0 ? heading : <JudulBernama siapa={M} minta={!nama} nilai={nama} saatIsi={isi => simpanNama({ ...kasus, graf: ubahNama(kasus.graf, milik, isi) })}>{heading}</JudulBernama>}
+      {nomor > 0 && <p className="kecil redup sebab-kartu">{nomor === 1 ? t('hitung.isian.kartu.diteruskan', { orang: sebelumnya }) : t('hitung.isian.kartu.diteruskan_belum_dibagi')}</p>}
+      <ul className="deret-tanya">
+        {daftar.map(p => {
+          const susulan = p.tambahan ? ' susulan' : '';
+          const gaya = { '--tingkat': p.tambahan?.tingkat ?? 0 } as CSSProperties;
+          if (p === aktif) return <li key={p.id} className={`terbuka${susulan}`} style={gaya}>{gambarAktif(p)}</li>;
+          if (p.kurang !== null) return <li key={p.id} className={`belum${susulan}`} style={gaya}><span className="titik" />{p.teks}</li>;
+          return <BarisRingkas key={p.id} label={p.pendek} judul={p.teks} tingkat={p.tambahan?.tingkat ?? 0} saatUbah={() => saatUbah(p.id)}
+            isi={p.rincian?.length ? <DaftarRingkas orang={p.rincian} /> : p.ringkas} />;
+        })}
+      </ul>
+    </section>
+  );
+}

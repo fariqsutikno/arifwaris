@@ -4,7 +4,7 @@
 import { kerabatDari } from '../../keadaanOrang';
 import { labelMayit, mayitTanpaAhliWaris } from '../../latihan';
 import type { Kasus } from '../../kasus';
-import { judulPendek } from '../../ringkasanBagian';
+import { ringkasKelengkapan, type Pertanyaan } from '../../isian/pertanyaan';
 import { statusKeluarga } from '../../statusKeluarga';
 import { t } from '../../terjemah';
 
@@ -15,7 +15,7 @@ export function alasanBelumLengkap(kasus: Kasus | null, langkah: number): string
   // Kasus nyata: jawaban pintu tanpa bawaan, karena menentukan apakah munasakhat perlu ditanyakan (spec kanvas 4).
   if (langkah === 1 && kasus.jenisKasus === 'nyata' && !kasus.pintu) return t('hitung.kanvas.pintu_belum_dijawab');
   if (langkah === 2 && kasus.tirkah.kotor <= 0n && !kasus.hartaDilewati) return t('hitung.isi_total_harta_peninggalan_dulu_harus');
-  if (langkah === 3 && kasus.jenisKasus === 'nyata') return alasanKanvasBelumLengkap(kasus);
+  if (langkah === 3 && kasus.jenisKasus === 'nyata') return alasanKeluargaBelumLengkap(kasus);
   if (langkah === 3) {
     if (!adaAhliWaris(kasus)) return t('hitung.pintu_cepat_tanpa_ahli_waris');
     const kartuKurang = mayitTanpaAhliWaris(kasus);
@@ -24,17 +24,24 @@ export function alasanBelumLengkap(kasus: Kasus | null, langkah: number): string
   return null;
 }
 
-/** Kasus nyata: lengkap bila semua bagian kanvas lengkap dan ada ahli waris; kalimatnya menyebut sisa dan bagian pertama (spec 5.9). */
-function alasanKanvasBelumLengkap(kasus: Kasus): string | null {
-  const { sisa, pertama } = statusKeluarga(kasus);
-  if (pertama) return t('hitung.kanvas.tertahan', { n: sisa, bagian: judulPendek(kasus, pertama) });
-  return adaAhliWaris(kasus) ? null : t('hitung.tambahkan_minimal_satu_ahli_waris');
+/** Kasus nyata: lengkap bila semua pertanyaan terjawab; tanpa kerabat yang hidup pun boleh lanjut (A6). */
+function alasanKeluargaBelumLengkap(kasus: Kasus): string | null {
+  const { sisa } = ringkasKelengkapan(kasus);
+  return sisa ? t('hitung.isian.bar.tertahan', { n: sisa }) : null;
 }
+
+/**
+ * Pertanyaan yang menahan kasus di luar langkah Keluarga (riwayat, tautan, stepper, Periksa). Kasus yang lengkap menurut
+ * isian lama tidak ditahan; pertanyaan yang belum pernah ada baru ditagih saat langkah Keluarga dibuka lagi.
+ */
+export const penahanKeluarga = (kasus: Kasus): Pertanyaan | null =>
+  (statusKeluarga(kasus).pertama ? ringkasKelengkapan(kasus).pertama : null);
 
 /** Langkah terjauh yang boleh dibuka: langkah pertama yang belum lengkap, atau hasil bila semua lengkap. */
 export function langkahTerjauh(kasus: Kasus | null): number {
   for (let langkah = 1; langkah < LANGKAH_HASIL; langkah++) {
-    if (alasanBelumLengkap(kasus, langkah)) return langkah;
+    const kurang = langkah === 3 && kasus?.jenisKasus === 'nyata' ? penahanKeluarga(kasus) : alasanBelumLengkap(kasus, langkah);
+    if (kurang) return langkah;
   }
   return LANGKAH_HASIL;
 }

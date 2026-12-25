@@ -1,0 +1,114 @@
+/* Kartu keluarga (mockup isian per almarhum, docs/design/mockup-isian-per-almarhum.html). Melengkapi keluarga.css;
+   semua selektor dibatasi ke kanvas supaya nama kelas umum (.belum, .pil, .judul) tidak bocor ke layar lain. */
+.kanvas-keluarga .deret-tanya{list-style:none;margin:0;padding:0;display:flex;flex-direction:column}
+.kanvas-keluarga .deret-tanya>li{border-top:1px solid var(--divider)}
+.kanvas-keluarga .terjawab .aksi-teks,.kanvas-keluarga .kartu-almarhum .aksi-teks{margin:0 -10px 0 0;min-height:40px}
+.kanvas-keluarga .terjawab .cek,.kanvas-keluarga .kartu-almarhum .cek{flex:none;box-sizing:border-box;padding:0;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;background:var(--keturunan);font:600 13px var(--font-sans)}
+.kanvas-keluarga .belum{display:flex;gap:12px;align-items:center;padding:12px 0;font-size:14px;color:var(--ink-muted)}
+.kanvas-keluarga .belum .titik{flex:none;width:24px;height:24px;box-sizing:border-box;border-radius:50%;border:1px dashed var(--ls-radio)}
+.kanvas-keluarga .terbuka{padding:18px 0}
+.kanvas-keluarga .tanya-terbuka{display:flex;flex-direction:column;gap:14px}
+@media(prefers-reduced-motion:no-preference){.kanvas-keluarga .tanya-terbuka{animation:grup-muncul .3s cubic-bezier(.2,.7,.2,1)}}
+.kanvas-keluarga .tanya-terbuka h3{margin:0;font:600 20px/1.3 var(--font-sans)}
+.kanvas-keluarga .tanya-terbuka h3:focus{outline:none}
+.kanvas-keluarga .tanya-terbuka h3+.keterangan-kartu{margin-top:-8px}
+.kanvas-keluarga .tanya-terbuka .kaki-grup{border-top:0;padding-top:0}
+.kanvas-keluarga .kelompok-peran+.kelompok-peran{border-top:1px solid var(--divider);padding-top:10px}
+.kanvas-keluarga .hitung-lebar{justify-content:space-between;flex-wrap:nowrap}
+.kanvas-keluarga .hitung-lebar .nama-kontrol{font-size:16px}
+.kanvas-keluarga .hitung-lebar small{display:block;font-weight:400;font-size:14px;color:var(--ink-muted)}
+.kanvas-keluarga .hitung button[hidden]{display:block;visibility:hidden}
+.kanvas-keluarga .kartu-almarhum{display:flex;gap:12px;align-items:flex-start;padding:14px 18px;border-radius:var(--radius-lg);background:var(--surface-raised);border:1px solid var(--divider)}
+.kanvas-keluarga .kartu-almarhum .isi{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.kanvas-keluarga .kartu-almarhum .isi>span{font-size:14px;color:var(--ink-muted)}
+.kanvas-keluarga .kartu-almarhum.menunggu{background:none;border-style:dashed;border-color:var(--ls-radio)}
+.kanvas-keluarga .kartu-almarhum.menunggu .cek{background:none;border:1px solid var(--ls-radio);box-sizing:border-box}
+.kanvas-keluarga .tanya-terbuka .kaki-grup:not(:has(button)):not(:has(.salah)){display:none}
+/* Hapus di pojok, supaya pilihan keadaan memakai lebar penuh di HP. */
+.kanvas-keluarga .tanya-terbuka .orang{position:relative;display:block}
+.kanvas-keluarga .tanya-terbuka .orang>.hapus{position:absolute;top:6px;right:10px;margin:0}
+/* Pilihan yang belum bisa dipakai: tetap tampil dan terbaca, garisnya putus-putus, alasannya di bawah. */
+.kanvas-keluarga .seg button[aria-disabled=true]{border-style:dashed;color:var(--ink-muted);background:none;cursor:help}
+.kanvas-keluarga .alasan-kunci{margin:0;font-size:14px;line-height:1.5;color:var(--ink-muted)}
+.kanvas-keluarga .alasan-kunci.salah{color:var(--ls-jingga-tinta)}
+.kanvas-keluarga .kapan p{margin:0}
+.kanvas-keluarga .tak-terpotong{white-space:nowrap}
+/* Penahan gulir bawaan browser berpegangan pada elemen di bawah isian sehingga halaman meloncat; diganti tahanPosisi (main.tsx). */
+.kanvas-keluarga html{overflow-anchor:none}
+/* Ruang cadangan: isian yang memendek di dasar halaman tidak menarik tombolnya turun. */
+.kanvas-keluarga .kanvas-keluarga{padding-bottom:140px}
+/* Judul orang + "Beri nama" dalam satu baris setinggi kolom isiannya. */
+.kanvas-keluarga .judul-bernama{display:flex;align-items:first baseline;gap:2px 12px;min-height:44px;min-width:0}
+.kanvas-keluarga .judul-bernama .judul,.kanvas-keluarga span.judul{display:flex;flex-direction:column;gap:1px;min-width:0}
+.kanvas-keluarga .judul-bernama h2{margin:0}
+.kanvas-keluarga .beri-nama{flex:none;display:inline-flex;align-items:center;gap:5px;min-height:44px;padding:0 6px;border:0;background:none;color:var(--ink-muted);font:500 14px var(--font-sans);cursor:pointer;white-space:nowrap}
+.kanvas-keluarga .beri-nama:hover{text-decoration:underline;text-underline-offset:3px}
+.kanvas-keluarga .beri-nama:focus-visible{outline:3px solid var(--focus);outline-offset:1px;border-radius:var(--radius-sm)}
+.kanvas-keluarga .beri-nama.minta{color:var(--sukses);font-weight:600}
+.kanvas-keluarga .judul-bernama input{flex:0 1 260px;min-width:0;height:44px;padding:0;border:0;border-radius:0;background:linear-gradient(var(--ink),var(--ink)) 0 34px/100% 1.5px no-repeat;color:var(--ink);font:600 16px/1.5 var(--font-sans)}
+.kanvas-keluarga .grup>.judul-bernama input{font:var(--h2-bagian)}
+/* Yang sedang diketik dan garis bawahnya sudah jadi penanda fokus; namanya disembunyikan karena digantikan isiannya. */
+.kanvas-keluarga .judul-bernama input:focus{outline:0;background-size:100% 2.5px}
+.kanvas-keluarga .judul-bernama input::placeholder{font-weight:400}
+.kanvas-keluarga .judul.mengetik>:not(.peran){display:none}
+.kanvas-keluarga .judul-bernama input::placeholder{color:var(--ink-muted)}
+/* Orang yang tidak sedang diisi: satu baris. */
+.kanvas-keluarga .tanya-terbuka .orang{padding:6px 12px}
+.kanvas-keluarga .tanya-terbuka .orang.isi-terbuka{padding-bottom:12px}
+.kanvas-keluarga .tanya-terbuka .orang:not(.isi-terbuka){display:flex;align-items:center;background:none;border-color:var(--divider)}
+.kanvas-keluarga .tanya-terbuka .orang.kurang{border-color:var(--aksen)}
+.kanvas-keluarga .orang:not(.isi-terbuka) .kol-orang{flex:1;flex-direction:row;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:0 12px}
+.kanvas-keluarga .orang.kurang .buka-baris{flex:none;margin:0 -8px 0 0}
+.kanvas-keluarga .orang.isi-terbuka:has(>.hapus) .judul-bernama{padding-right:96px}
+/* Pertanyaan tambahan menjorok di bawah jawaban yang memunculkannya. */
+.kanvas-keluarga .deret-tanya>.susulan{margin-inline-start:calc(var(--tingkat)*22px);padding-inline-start:16px;border-inline-start:3px solid var(--tingkat-3)}
+.kanvas-keluarga .tanda-tambahan{margin:0 0 -8px;font-size:14px;color:var(--tingkat-4)}
+.kanvas-keluarga .lambang{flex:none;display:grid;place-items:center;width:26px;height:26px;font:700 13px/1 var(--font-sans);color:var(--putih)}
+.kanvas-keluarga .lambang.L{border-radius:50%;background:var(--penanda-laki)}
+.kanvas-keluarga .lambang.P{border-radius:50%;background:var(--penanda-perempuan)}
+.kanvas-keluarga .daftar-ringkas{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px;min-width:0}
+.kanvas-keluarga .kartu-almarhum .daftar-ringkas{margin-top:8px}
+/* Pil = keterangan, bukan tombol: garis tipis, tanpa bayangan, tanpa kursor. */
+.kanvas-keluarga .daftar-ringkas li,.kanvas-keluarga .pil{display:inline-flex;flex-wrap:wrap;gap:0 8px;align-items:center;max-width:100%;min-height:34px;box-sizing:border-box;padding:3px 12px 3px 5px;border:1px solid var(--divider);border-radius:17px}
+.kanvas-keluarga .pil{padding:3px 12px;color:var(--ink-muted);font-weight:500}
+.kanvas-keluarga .daftar-ringkas .judul{flex-direction:row;flex-wrap:wrap;align-items:baseline;gap:0 6px}
+.kanvas-keluarga .daftar-ringkas .keadaan-orang:not(.k-hidup){margin-right:-6px;padding:0 8px}
+/* Jawaban: centang, label, pil, Ubah. Garis menyambung centang ke centang. */
+.kanvas-keluarga .deret-tanya{container-type:inline-size}
+.kanvas-keluarga .deret-tanya>.terjawab{display:grid;grid-template-columns:24px 112px minmax(0,1fr) auto;gap:0 12px;align-items:start;padding:0 0 20px;border-top:0}
+.kanvas-keluarga .terjawab .cek{margin-top:5px}
+.kanvas-keluarga .label-jawab{padding:6px 0;font-size:15px;line-height:22px;color:var(--ink-muted)}
+.kanvas-keluarga .deret-tanya>.terjawab>.aksi-teks{height:34px;min-height:34px;padding-block:0;margin-block:0;align-self:start}
+.kanvas-keluarga .terjawab:has(+.terjawab)::before{content:"";position:absolute;left:11px;top:33px;bottom:0;width:2px;background:var(--keturunan)}
+.kanvas-keluarga .terjawab.susulan:has(+.terjawab)::before{left:27px}
+@container(max-width:480px){.kanvas-keluarga .deret-tanya>.terjawab{grid-template-columns:24px minmax(0,1fr) auto}.kanvas-keluarga .terjawab .jawaban{grid-column:2/4;grid-row:2}}
+.kanvas-keluarga .daftar-ringkas .lambang{width:24px;height:24px;font-size:12px;font-style:normal}
+.kanvas-keluarga .daftar-ringkas b{font-weight:600}
+.kanvas-keluarga .keadaan-orang{flex:none;font-size:14px;color:var(--ink-muted);text-align:end}
+.kanvas-keluarga .keadaan-orang:not(.k-hidup){padding:2px 10px;border-radius:var(--radius-pill);background:var(--ls-rest);color:var(--abu-tua);font-weight:600}
+.kanvas-keluarga .keadaan-orang.k-wafatSesudah{background:var(--lencana-emas-1);color:var(--lencana-emas-tinta)}
+.kanvas-keluarga .keadaan-orang.k-belumDiisi{padding:0;background:none;color:var(--ls-jingga-tinta)}
+.kanvas-keluarga .sebab-kartu{margin:-6px 0 0}
+.kanvas-keluarga .orang .judul-bernama{flex-wrap:wrap;column-gap:4px}
+.kanvas-keluarga .orang .judul-bernama .judul{display:contents}
+.kanvas-keluarga .orang .judul-bernama .peran{order:1;flex-basis:100%;margin-top:-10px}
+.kanvas-keluarga .tanya-terbuka .orang:not(.isi-terbuka),.kanvas-keluarga .orang:not(.isi-terbuka) .kol-orang{align-items:first baseline}
+
+/* Kartu selebar panel pohon di atasnya (sempit) atau kolomnya (lebar). */
+.lembar-wizard .kerangka-utama{max-width:none}
+.lembar-wizard .kerangka-langkah[data-langkah="3"]:not(.tanpa-samping){grid-template-columns:minmax(0,1fr) minmax(280px,34%)}
+@media (max-width:900px){.lembar-wizard .kerangka-langkah[data-langkah="3"]:not(.tanpa-samping){grid-template-columns:minmax(0,1fr)}}
+/* Penahan gulir bawaan browser berpegangan pada elemen di bawah isian sehingga halaman meloncat; diganti tahanPosisi. */
+html:has(.kanvas-keluarga){overflow-anchor:none}
+/* Ruang cadangan: isian yang memendek di dasar halaman tidak menarik tombolnya turun. */
+.kanvas-keluarga{padding-bottom:140px}
+/* Kemajuan di bar bawah: satu baris dan garis tipis. */
+.tempat-kemajuan{display:contents}
+.bar-bawah .alasan:has(.kemajuan){flex:0 1 auto;max-width:360px}
+.kemajuan{display:grid;gap:6px;min-width:180px}
+.kemajuan>span:first-child{display:flex;gap:16px;justify-content:space-between;color:var(--ink-muted);font-weight:500}
+.kemajuan b{color:var(--ink);font-weight:600;white-space:nowrap}
+.garis{height:3px;border-radius:2px;background:var(--outline);overflow:hidden}
+.kemajuan .garis i{display:block;height:100%;background:var(--sukses)}
+@media(prefers-reduced-motion:no-preference){.kemajuan .garis i{transition:width .25s}}
+@media(max-width:560px){.bar-bawah .alasan:has(.kemajuan){flex-basis:100%;max-width:none}}

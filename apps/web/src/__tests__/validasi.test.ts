@@ -1,9 +1,7 @@
 import { expect, it } from 'vitest';
 import { hitungIsian, tambahAhliWaris } from '../checklist';
-import { jawabHalLain } from '../halLain';
-import { isiBarisTetap, jawabAdaTidak, jawabKamu, slotTetap } from '../isianBagian';
+import { lengkapi } from '../isian/__tests__/keluargaUji';
 import { dariJson, kasusBaru, keJson, type Kasus } from '../kasus';
-import { bagianLengkap, daftarBagian } from '../kelompok';
 import { alasanBelumLengkap, langkahTerjauh, LANGKAH_HASIL } from '../layar/wizard/validasi';
 import { labelMayit, tandaiWafatSebelumDibagi } from '../latihan';
 import { t } from '../terjemah';
@@ -53,19 +51,12 @@ it('langkah 1 kasus nyata butuh jawaban pintu; latihan tidak', () => {
   expect(langkahTerjauh(kasusBaru('L'))).toBe(1);
 });
 
-it('langkahTerjauh kasus nyata berhenti di 3 selama ada bagian belum lengkap dan naik ke hasil bila semua lengkap', () => {
+it('langkahTerjauh kasus nyata berhenti di 3 selama ada pertanyaan belum terjawab dan naik ke hasil bila semua terjawab', () => {
   const kasus = { ...denganHarta(kasusBaru('L'), 1_000_000n), pintu: 'baru' as const };
   expect(langkahTerjauh(kasus)).toBe(3);
-  expect(alasanBelumLengkap(kasus, 3)).toMatch(/^Masih \d+ bagian, lanjutkan dari Istri\.$/);
-  const bagian = (jenis: 'pasangan' | 'anak') => ({ id: `${jenis}:PEWARIS`, milik: 'PEWARIS', jenis });
-  let lengkap = jawabAdaTidak(jawabAdaTidak(kasus, bagian('pasangan'), false), bagian('anak'), false);
-  for (const bagianTetap of daftarBagian(lengkap)) {
-    if (bagianLengkap(lengkap, bagianTetap)) continue;
-    if (bagianTetap.jenis === 'orangTua') for (const kunci of slotTetap(lengkap, bagianTetap)) lengkap = isiBarisTetap(lengkap, bagianTetap, kunci, 'hidup');
-    else if (bagianTetap.jenis === 'halLain') lengkap = jawabHalLain(lengkap, bagianTetap.milik, false);
-    else if (bagianTetap.jenis === 'kamu') lengkap = jawabKamu(lengkap, null);
-    else lengkap = jawabAdaTidak(lengkap, bagianTetap, false);
-  }
+  expect(alasanBelumLengkap(kasus, 3)).toMatch(/^Belum bisa lanjut, masih ada \d+ pertanyaan\.$/);
+  const lengkap = lengkapi(kasus);
+  expect(alasanBelumLengkap(lengkap, 3)).toBeNull();
   expect(langkahTerjauh(lengkap)).toBe(LANGKAH_HASIL);
 });
 

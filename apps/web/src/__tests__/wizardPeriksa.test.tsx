@@ -53,7 +53,8 @@ describe('Periksa nyata: status dan perpindahan ke Keluarga (rencana 4, tugas 4)
   it('"Lihat di Keluarga" membuka bagian orang itu dengan barisnya disorot; bar bawah "Kembali ke Periksa"', () => {
     render(<Papan kasus={kasusIbuBelumTahu()} />);
     fireEvent.click(screen.getByRole('button', { name: 'Lihat di Keluarga' }));
-    expect(document.querySelector('.grup h2')!.textContent).toBe('Orang tua almarhum');
+    expect(document.querySelector('.grup h2')!.textContent).toBe('Keluarga almarhum');
+    expect(document.querySelector('.tanya-terbuka h3')!.textContent).toMatch(/ayah dan ibu/);
     expect(document.activeElement?.id).toMatch(/^baris-/);
     expect(status()).toBe('Kamu sedang mengubah dari Periksa.');
     expect(aksiUtama().textContent).toBe('Kembali ke Periksa');

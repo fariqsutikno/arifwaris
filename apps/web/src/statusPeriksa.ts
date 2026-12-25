@@ -6,8 +6,7 @@ import { orangBelumPasti } from '@waris/latihan';
 import { bisaDihitungDenganKemungkinan, daftarBelumPasti, type HalBelumPastiTampil } from './belumPasti';
 import type { Kasus } from './kasus';
 import { namaSingkat } from './keadaanOrang';
-import { judulPendek } from './ringkasanBagian';
-import { statusKeluarga } from './statusKeluarga';
+import { penahanKeluarga } from './layar/wizard/validasi';
 import { t } from './terjemah';
 
 export type AksiPeriksa =
@@ -20,8 +19,8 @@ export type AksiPeriksa =
 export interface StatusPeriksa { aksi: AksiPeriksa; status: string | null }
 
 export function statusPeriksa(kasus: Kasus): StatusPeriksa {
-  const { pertama } = statusKeluarga(kasus);
-  if (pertama) return { aksi: { jenis: 'keluarga', idBagian: pertama.id }, status: t('hitung.periksa.keluarga_belum_lengkap', { bagian: judulPendek(kasus, pertama) }) };
+  const pertama = penahanKeluarga(kasus);
+  if (pertama) return { aksi: { jenis: 'keluarga', idBagian: pertama.id }, status: t('hitung.periksa.keluarga_belum_lengkap', { bagian: pertama.pendek }) };
   if (!bisaDihitungDenganKemungkinan(kasus)) {
     const belumPasti = daftarBelumPasti(kasus);
     const urutan = belumPasti.find((hal): hal is Extract<HalBelumPastiTampil, { jenis: 'urutan' }> => hal.jenis === 'urutan');
