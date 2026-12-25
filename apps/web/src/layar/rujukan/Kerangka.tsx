@@ -14,7 +14,7 @@ export function Kerangka({ label, judul, lead, kembali, tambahan, children }: Pr
     <div className="halaman-beranda halaman-materi halaman-rujukan">
       <header className="hero-materi">
         <div className="baris-hero-materi">
-          <TombolKembali href={kembali} />
+          <TombolKembali href={kembali} keAsal />
           <Bagikan judul={t('umum.rujukan_faraidh')} tautan={window.location.hash} />
         </div>
         {label && <p className="label-langkah">{label}</p>}

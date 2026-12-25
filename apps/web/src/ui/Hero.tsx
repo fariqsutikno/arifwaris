@@ -15,7 +15,7 @@ export function HeroMini({ judul, keterangan, ikon }: { judul: string; keteranga
   return (
     <header className="hero-materi hero-mini">
       <div className="baris-hero-materi">
-        <TombolKembali href={tautanInduk(rute)} />
+        <TombolKembali href={tautanInduk(rute)} keAsal />
         {judulTautan && <Bagikan judul={judulTautan} tautan={window.location.hash} />}
       </div>
       <div className="isi-hero-mini">

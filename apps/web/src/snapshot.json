@@ -40812,6 +40812,13 @@
    "id": "Tulis sampai rupiah penuh, tanpa sen.",
    "ar": null,
    "versiTerbit": 873
+  },
+  {
+   "kunci": "beranda.orang_lainnya",
+   "halaman": "beranda",
+   "id": "+{jumlah} orang lagi",
+   "ar": null,
+   "versiTerbit": 873
   }
  ]
 }

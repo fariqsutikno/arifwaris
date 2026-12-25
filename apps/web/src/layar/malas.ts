@@ -38,6 +38,7 @@ export const Hasil = layarMalas(muatLab, modul => modul.Hasil);
 
 export const Belajar = layarMalas(() => import('./belajar/Belajar'), modul => modul.Belajar);
 export const Materi = layarMalas(() => import('./belajar/Materi'), modul => modul.Materi);
+export const BlokMateri = layarMalas(() => import('./belajar/Materi'), modul => modul.BlokMateri);
 export const ContohJadi = layarMalas(() => import('./belajar/ContohJadi'), modul => modul.ContohJadi);
 export const Latihan = layarMalas(() => import('./belajar/Latihan'), modul => modul.Latihan);
 export const Faq = layarMalas(() => import('./belajar/Faq'), modul => modul.Faq);
