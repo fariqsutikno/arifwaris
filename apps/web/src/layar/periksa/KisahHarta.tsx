@@ -36,6 +36,8 @@ export function KisahHarta({ kasus, ubah, kirim, babakDisunting, saatSunting, pe
   const harta = t('hitung.periksa.harta_belum_dibagi', { nama: pemilik });
   const tahunWafat = (id: IdOrang): TanggalKira | undefined => kasus.waktu?.[id]?.wafat;
   const hidup = hidupSekarang(kasus).map(nama).join(', ');
+  // Harta yang wafat bersamaan ikut dibagi di Hasil, untuk keluarganya sendiri [R13-10].
+  const pemilikLain = berhartaBersamaan(kasus).map(nama);
   return (
     <section className="kartu tumpuk" aria-labelledby="judul-kisah">
       <h2 id="judul-kisah" className="judul-bagian-kecil">{t('hitung.periksa.kisah_judul', { nama: pemilik })}</h2>
@@ -60,15 +62,15 @@ export function KisahHarta({ kasus, ubah, kirim, babakDisunting, saatSunting, pe
             <div className="penanda-kini">{t('hitung.periksa.hari_ini')}</div>
             <div className="judul-babak">{t('hitung.periksa.yang_masih_hidup')}</div>
           </div></div>
-          <p>{t('hitung.periksa.hari_ini_isi', { daftar: hidup, pemilik })}</p>
+          <p>{pemilikLain.length > 0 ? t('hitung.periksa.hari_ini_isi_bersamaan', { daftar: hidup, pemilik, lain: gabung(pemilikLain) })
+            : t('hitung.periksa.hari_ini_isi', { daftar: hidup, pemilik })}</p>
         </article>
       </div>
       {formBuka ? <FormPeristiwa kasus={kasus} ubah={ubah} saatTutup={() => bukaForm(false)} /> : (
         <button type="button" className="aksi-teks" onClick={() => bukaForm(true)}><Ikon nama="tambah" ukuran={15} />{t('hitung.periksa.tambah_peristiwa')}</button>
       )}
       {catatanKhusus(kasus).map(catatan => <p key={`${catatan.jenis}:${catatan.orang.join()}`} className="kecil redup">{kalimatCatatan(kasus, catatan)}</p>)}
-      {/* Harta yang wafat bersamaan ikut dibagi di Hasil, jadi kalimat ini hanya benar tanpa harta itu. */}
-      {berhartaBersamaan(kasus).length === 0 && <p className="kecil redup">{t('hitung.periksa.catatan_harta', { nama: pemilik })}</p>}
+      {pemilikLain.length === 0 && <p className="kecil redup">{t('hitung.periksa.catatan_harta', { nama: pemilik })}</p>}
     </section>
   );
 }
@@ -102,8 +104,8 @@ function kalimatBelakangan(mazhab: Ruleset, keadaan: KeadaanGharqa, daftar: stri
 
 // Keadaan 13d.2 menentukan apa yang diketahui pengguna tentang urutan wafat; kalimat Periksa menyebutnya apa adanya.
 function kalimatBersamaan(keadaan: KeadaanGharqa | undefined, daftar: string): string {
-  if (keadaan === 'terlupakan') return t('hitung.cerita.bersamaan_terlupa', { daftar });
-  if (keadaan === 'berurutanTakDiketahui' || keadaan === 'tidakDiketahui') return t('hitung.cerita.bersamaan_tak_diketahui', { daftar });
+  if (keadaan === 'terlupakan') return t('hitung.cerita.urutan_terlupa', { daftar });
+  if (keadaan === 'berurutanTakDiketahui' || keadaan === 'tidakDiketahui') return t('hitung.cerita.siapa_dulu_tak_diketahui', { daftar });
   return t('hitung.cerita.bersamaan', { daftar });
 }
 

@@ -38133,20 +38133,6 @@
    "versiTerbit": 873
   },
   {
-   "kunci": "hitung.cerita.bersamaan_terlupa",
-   "halaman": "hitung",
-   "id": "{daftar} meninggal dalam kejadian yang sama, dan urutan wafatnya terlupa. Harta tiap orang dihitung sendiri-sendiri; hasilnya mengikuti mazhab yang dipilih.",
-   "ar": null,
-   "versiTerbit": 873
-  },
-  {
-   "kunci": "hitung.cerita.bersamaan_tak_diketahui",
-   "halaman": "hitung",
-   "id": "{daftar} meninggal dalam kejadian yang sama, dan tidak diketahui siapa yang wafat lebih dulu. Harta tiap orang dihitung sendiri-sendiri; hasilnya mengikuti mazhab yang dipilih.",
-   "ar": null,
-   "versiTerbit": 873
-  },
-  {
    "kunci": "hasil.dasar_hukum",
    "halaman": "hasil",
    "id": "Dasar hukumnya",
@@ -40611,13 +40597,6 @@
    "versiTerbit": 873
   },
   {
-   "kunci": "hitung.isian.kartu.bersamaan",
-   "halaman": "hitung",
-   "id": "{orang} wafat bersamaan dengan {pertama}, atau tidak ada yang tahu siapa lebih dulu, jadi hartanya dibagi sendiri.",
-   "ar": null,
-   "versiTerbit": 873
-  },
-  {
    "kunci": "hitung.periksa.isi_harta",
    "halaman": "hitung",
    "id": "Isi harta {nama}",
@@ -40775,6 +40754,48 @@
    "kunci": "hitung.periksa.n_orang_belum_dipastikan",
    "halaman": "hitung",
    "id": "{n} orang belum dipastikan masih hidup atau tidak.",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.periksa.hari_ini_isi_bersamaan",
+   "halaman": "hitung",
+   "id": "{daftar}. Harta {pemilik} dan harta {lain} akan dihitung untuk mereka, masing-masing untuk keluarganya sendiri.",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.cerita.urutan_terlupa",
+   "halaman": "hitung",
+   "id": "Urutan wafat {daftar} terlupa. Harta tiap orang dihitung sendiri-sendiri; hasilnya mengikuti mazhab yang dipilih.",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.cerita.siapa_dulu_tak_diketahui",
+   "halaman": "hitung",
+   "id": "Tidak diketahui siapa yang wafat lebih dulu di antara {daftar}. Harta tiap orang dihitung sendiri-sendiri; hasilnya mengikuti mazhab yang dipilih.",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.isian.kartu.wafat_serentak",
+   "halaman": "hitung",
+   "id": "{orang} wafat bersamaan dengan {pertama}, jadi hartanya dibagi sendiri.",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.isian.kartu.urutan_terlupa",
+   "halaman": "hitung",
+   "id": "Urutan wafat {pertama} dan {orang} terlupa, jadi hartanya dibagi sendiri.",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.isian.kartu.siapa_dulu_tak_diketahui",
+   "halaman": "hitung",
+   "id": "Tidak diketahui siapa yang wafat lebih dulu di antara {pertama} dan {orang}, jadi hartanya dibagi sendiri.",
    "ar": null,
    "versiTerbit": 873
   }

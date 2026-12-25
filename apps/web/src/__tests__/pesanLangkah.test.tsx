@@ -3,14 +3,16 @@
 import { cleanup, fireEvent, render, screen } from '@testing-library/react';
 import { useReducer, useState } from 'react';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
-import { aturKeadaan, aturWaktu } from '../isian/perubahan';
+import { aturHartaBersamaan, aturKeadaan, aturWaktu } from '../isian/perubahan';
 import { cari, susun } from '../isian/__tests__/keluargaUji';
 import { kasusBaru, TANDA_DARI_LUAR, type Kasus } from '../kasus';
 import { keadaanAwal, pengurangKeadaan, type Aksi } from '../keadaan';
+import { KartuAlmarhum } from '../layar/keluarga/KartuAlmarhum';
 import { KisahHarta } from '../layar/periksa/KisahHarta';
 import { Wizard } from '../layar/Wizard';
 import { LangkahHarta } from '../layar/wizard/LangkahHarta';
 import { LangkahKewajiban } from '../layar/wizard/LangkahKewajiban';
+import { daftarKartu } from '../isian/pertanyaan';
 import { statusPeriksa } from '../statusPeriksa';
 import { keluargaKarto, tambah } from './fixtures/kanvas';
 
@@ -166,3 +168,39 @@ function ahmadDanAli(keadaan: 'serentak' | 'terlupakan' | 'tidakDiketahui' = 'se
   const bersamaan = aturWaktu(wafat, cari(wafat, 'anak:PEWARIS')!, ali, 'serentak');
   return { kasus: { ...bersamaan, gharqa: { ...bersamaan.gharqa!, keadaan } } as Kasus, ali };
 }
+
+describe('Kalimat yang wafat bersamaan (sisa tugas 16)', () => {
+  const kisah = (kasus: Kasus) => render(<KisahHarta kasus={kasus} ubah={() => undefined} kirim={() => undefined} />).container.textContent!;
+
+  it('tidak ada yang tahu: tidak menyatakan satu kejadian', () => {
+    const teks = kisah(ahmadDanAli('tidakDiketahui').kasus);
+    expect(teks).toContain('Tidak diketahui siapa yang wafat lebih dulu di antara almarhum dan Ali. Harta tiap orang');
+    expect(teks).not.toContain('kejadian yang sama');
+  });
+
+  it('terlupa: "wafat", tanpa menambah fakta', () => {
+    const teks = kisah(ahmadDanAli('terlupakan').kasus);
+    expect(teks).toContain('Urutan wafat almarhum dan Ali terlupa. Harta tiap orang');
+    expect(teks).not.toMatch(/meninggal dalam|kejadian yang sama/);
+  });
+
+  it('"Yang masih hidup" menyebut harta yang wafat bersamaan bila ia berharta', () => {
+    const { kasus, ali } = ahmadDanAli();
+    expect(kisah(aturHartaBersamaan(kasus, ali, 120_000_000n)))
+      .toContain('Harta almarhum dan harta Ali akan dihitung untuk mereka, masing-masing untuk keluarganya sendiri.');
+    cleanup();
+    expect(kisah(kasus)).toContain('Harta almarhum akan dihitung untuk mereka, mengikuti urutan kisah di atas.');
+  });
+
+  it.each([
+    ['serentak', 'Ali wafat bersamaan dengan almarhum, jadi hartanya dibagi sendiri.'],
+    ['tidakDiketahui', 'Tidak diketahui siapa yang wafat lebih dulu di antara almarhum dan Ali, jadi hartanya dibagi sendiri.'],
+    ['terlupakan', 'Urutan wafat almarhum dan Ali terlupa, jadi hartanya dibagi sendiri.'],
+  ] as const)('kartu anggota (%s): hanya yang sesuai jawaban', (keadaan, pesan) => {
+    const { kasus: awal, ali } = ahmadDanAli(keadaan);
+    const kasus = aturHartaBersamaan(awal, ali, 120_000_000n);
+    const kartu = daftarKartu(kasus);
+    render(<KartuAlmarhum kasus={kasus} daftarKartu={kartu} nomor={1} aktif={kartu[1]!.daftar[0]!} gambarAktif={() => null} saatUbah={() => undefined} simpanNama={() => undefined} />);
+    expect(document.querySelector('.sebab-kartu')!.textContent).toBe(pesan);
+  });
+});

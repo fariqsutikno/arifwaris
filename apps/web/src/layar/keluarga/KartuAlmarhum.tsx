@@ -1,6 +1,7 @@
 // Satu kartu per almarhum. Kartu yang sedang diisi menampilkan deret pertanyaannya; yang lain menyusut jadi ringkasan
 // dengan "Ubah", atau menunggu gilirannya. Menerima Kartu dari daftarKartu; pertanyaan aktif digambar pemanggil.
 
+import type { KeadaanGharqa } from '@waris/engine';
 import type { CSSProperties, ReactNode } from 'react';
 import { ubahNama } from '../../checklist';
 import type { Kasus } from '../../kasus';
@@ -47,7 +48,7 @@ export function KartuAlmarhum({ kasus, daftarKartu, nomor, aktif, gambarAktif, s
     <section className="grup" aria-labelledby={idJudul}>
       <div><span className="label">{daftarKartu.length > 1 ? t('hitung.isian.kartu.nomor', { nomor: nomor + 1, total: daftarKartu.length }) : t('hitung.isian.kartu.keluarga')}</span></div>
       {nomor === 0 ? heading : <JudulBernama siapa={M} minta={!nama} nilai={nama} saatIsi={isi => simpanNama({ ...kasus, graf: ubahNama(kasus.graf, milik, isi) })}>{heading}</JudulBernama>}
-      {nomor > 0 && <p className="kecil redup sebab-kartu">{giliran < 0 ? t('hitung.isian.kartu.bersamaan', { orang: M, pertama: sebutan(kasus, kasus.graf.idPewaris) })
+      {nomor > 0 && <p className="kecil redup sebab-kartu">{giliran < 0 ? sebabDibagiSendiri(kasus.gharqa!.keadaan, M, sebutan(kasus, kasus.graf.idPewaris))
         : giliran === 1 ? t('hitung.isian.kartu.diteruskan', { orang: sebutan(kasus, kasus.graf.idPewaris) }) : t('hitung.isian.kartu.diteruskan_belum_dibagi')}</p>}
       <ul className="deret-tanya">
         {daftar.map(p => {
@@ -61,4 +62,11 @@ export function KartuAlmarhum({ kasus, daftarKartu, nomor, aktif, gambarAktif, s
       </ul>
     </section>
   );
+}
+
+/** Hanya menyebut yang dijawab pengguna tentang urutan wafatnya. */
+function sebabDibagiSendiri(keadaan: KeadaanGharqa, orang: string, pertama: string): string {
+  if (keadaan === 'serentak') return t('hitung.isian.kartu.wafat_serentak', { orang, pertama });
+  if (keadaan === 'terlupakan') return t('hitung.isian.kartu.urutan_terlupa', { orang, pertama });
+  return t('hitung.isian.kartu.siapa_dulu_tak_diketahui', { orang, pertama });
 }
