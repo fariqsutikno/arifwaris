@@ -1,7 +1,8 @@
 // Pembacaan Kasus yang dipakai lapisan sebutan dan isian: siapa almarhum, keadaan seseorang, pasangan dan anaknya.
 // Menerima Kasus, tidak mengubahnya. Di bawah keadaanOrang supaya sebutan bisa dipakai di sana tanpa impor melingkar.
 
-import { KONFIGURASI_BAWAAN, orangDalamKejadian, turunkanPeran, type IdOrang } from '@waris/engine';
+import { orangDalamKejadian, type IdOrang } from '@waris/engine';
+import { daftarPeranDari } from '@waris/latihan';
 import type { Kasus } from './kasus';
 
 export type KeadaanTampil = 'hidup' | 'belumTahu' | 'wafatSebelum' | 'wafatSesudah' | 'wafatSesudahDibagi' | 'bersamaan' | 'hilang' | 'dalamKandungan' | 'khuntsa';
@@ -22,7 +23,7 @@ export const daftarAlmarhum = (kasus: Kasus): IdOrang[] => [kasus.graf.idPewaris
 
 /** Orang yang punya peran (ahli waris, mahjub, atau dzawil arham) bila `idMayit` pewarisnya. */
 export function kerabatDari(kasus: Kasus, idMayit: IdOrang): IdOrang[] {
-  const { daftarPeran } = turunkanPeran({ ...kasus.graf, idPewaris: idMayit }, KONFIGURASI_BAWAAN);
+  const daftarPeran = daftarPeranDari(kasus.graf, idMayit);
   return Object.keys(kasus.graf.orang).filter(id => id !== idMayit && !kasus.graf.orang[id]!.penghubung
     && daftarPeran[id] && daftarPeran[id]!.kunci !== 'BUKAN_AHLI_WARIS');
 }

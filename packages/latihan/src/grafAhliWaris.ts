@@ -115,7 +115,10 @@ const KARAKTER_TAK_TERLIHAT = /[\u0000-\u001F\u007F-\u009F\u200E\u200F\u202A-\u2
 export function ubahNama(graf: GrafKeluarga, idOrang: IdOrang, nama: string): GrafKeluarga {
   const { nama: _lama, ...tanpaNama } = graf.orang[idOrang]!;
   const namaBersih = nama.replace(KARAKTER_TAK_TERLIHAT, '');
-  return { ...graf, orang: { ...graf.orang, [idOrang]: namaBersih.trim() ? { ...tanpaNama, nama: namaBersih } : tanpaNama } };
+  const bernama = { ...graf, orang: { ...graf.orang, [idOrang]: namaBersih.trim() ? { ...tanpaNama, nama: namaBersih } : tanpaNama } };
+  // Peran tidak bergantung pada nama, jadi graf yang hanya beda nama berbagi simpanannya.
+  peranTersimpan.set(bernama, simpananPeran(graf));
+  return bernama;
 }
 
 /** `sebagaiPenghubung`: dipakai saat jenis ini hanya dibutuhkan sebagai induk/orang tua. */
@@ -242,13 +245,18 @@ type DaftarPeran = ReturnType<typeof turunkanPeran>['daftarPeran'];
 
 /**
  * Menyebut satu orang saja butuh peran semua orang, jadi diturunkan sekali per graf per mayit. Aman karena graf tidak
- * pernah diubah di tempat (setiap perubahan membuat objek baru); simpanannya tidak keluar dari modul ini.
+ * pernah diubah di tempat (setiap perubahan membuat objek baru); simpanannya hanya dibaca di luar.
  */
 const peranTersimpan = new WeakMap<GrafKeluarga, Map<IdOrang, DaftarPeran>>();
 
-function daftarPeranDari(graf: GrafKeluarga, idMayit: IdOrang): DaftarPeran {
+function simpananPeran(graf: GrafKeluarga): Map<IdOrang, DaftarPeran> {
   const perMayit = peranTersimpan.get(graf) ?? new Map<IdOrang, DaftarPeran>();
   peranTersimpan.set(graf, perMayit);
+  return perMayit;
+}
+
+export function daftarPeranDari(graf: GrafKeluarga, idMayit: IdOrang): DaftarPeran {
+  const perMayit = simpananPeran(graf);
   const daftarPeran = perMayit.get(idMayit) ?? turunkanPeran({ ...graf, idPewaris: idMayit }, KONFIGURASI_BAWAAN).daftarPeran;
   perMayit.set(idMayit, daftarPeran);
   return daftarPeran;
