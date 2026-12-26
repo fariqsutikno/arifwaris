@@ -56,8 +56,11 @@ Daftar kodenya: [kode-soal-berubah-2026-12-26.txt](kode-soal-berubah-2026-12-26.
 
 ## E. Kejanggalan kecil di isian
 
-31. Janin berlambang "L", padahal kelaminnya belum diketahui.
-32. Pertanyaan agama untuk satu orang masih memakai "Ya, semuanya / Tidak semuanya".
-33. "Misalnya: … Mantan istri" bisa muncul berdampingan dengan "Sudah tercatat: Mantan istri almarhum pertama".
-34. "Ya, semuanya" dan "Tidak ada" langsung mengosongkan centang yang sudah dipilih.
-35. Pada keluarga yang rumit, sebutan orang bisa panjang atau menjadi "Kerabat".
+Dibetulkan 2026-12-26: lambang janin, pilihan jawaban agama untuk satu orang, dan sebutan "Mantan istri" yang tertukar antarkartu. Untuk no. 12 kini ada keterangan di baris orangnya.
+
+31. "Ya, semuanya" dan "Tidak ada" mengosongkan centang yang sudah dipilih. Sengaja dibiarkan: jawabannya memang berarti tidak ada yang dicentang.
+32. Pada keluarga yang rumit, sebutan orang bisa panjang atau menjadi "Kerabat".
+
+## F. Sebelum push main
+
+Push ke main otomatis menayangkan aplikasi lewat Vercel. Per 2026-12-26 basis data produksi belum menerima 14 berkas migrasi yang ada di main lokal, belum punya teks baru, dan fungsi server belum dipasang ulang.
