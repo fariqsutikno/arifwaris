@@ -44,3 +44,8 @@ Sekarang fokus ke bagian isian. Jangan mengerjakan daftar ini tanpa dibahas; mas
 - Tampilan Hasil untuk orang yang dikeluarkan karena dikandung sesudah almarhum wafat belum dilihat.
 - Cetak pohon dengan ±54 orang: hurufnya kecil. Ctrl+P saat layar penuh mencetak halaman Hasil, bukan pohonnya.
 - Catatan KHI membaca silsilah tanpa menyaring orang yang dikandung sesudah almarhum wafat.
+- Harta belum diisi dan ada janin: Hasil bercap "Pasti" dan berjudul "Ini pembagiannya", padahal 2/3 harta ditahan.
+- Judul "2 Anak laki-laki" padahal salah satunya masih janin.
+- Ibu dari anak yang wafat belakangan disebut "Kerabat" di daftar penerima.
+- "Beberapa anak perempuan" berdampingan dengan "dua anak perempuan" di tabel kemungkinan membingungkan.
+- Sel janin "—" di tabel kemungkinan, walau angkanya bisa ditentukan.
