@@ -20,7 +20,6 @@ export interface Orang {
    */
   statusHidup: 'hidup' | 'wafat' | 'tidakDiketahui' | 'dalamKandungan' | 'mafqud';
   agama: 'islam' | 'nonIslam' | 'tidakDiketahui';
-  membunuhPewaris?: boolean;   // [SYF] semua bentuk pembunuhan (bab 02)
   penghubung?: boolean;    // node penghubung buatan sistem
   /** Khuntsa musykil (13c); `jenisKelamin` diabaikan. Keadaan menentukan perlakuan [HNB] (K13c-1). */
   khuntsa?: 'diharapkanJelas' | 'tidakDiharapkanJelas';
@@ -243,7 +242,7 @@ export interface TanzilArham {
 
 export type HasilEngine =
   | { status: 'PERLU_INPUT'; pertanyaan: Pertanyaan[] }
-  | { status: 'TIDAK_DIDUKUNG'; alasan: string; refs: string[]; kode?: 'FASE_DZAWIL_ARHAM' | 'PERLU_TAQDIR' }
+  | { status: 'TIDAK_DIDUKUNG'; alasan: string; refs: string[]; kode?: 'FASE_DZAWIL_ARHAM' | 'TANPA_AHLI_WARIS' | 'PERLU_TAQDIR' }
   | { status: 'OK';
       statusOrang: Record<IdOrang, StatusOrang>;
       tabel: TabelMasalah;
@@ -278,7 +277,11 @@ export interface InputEngine {
   konfigurasi: KonfigurasiMadzhab;
   ruleset: Ruleset;
   versiKb: string;
+  penyebabWafat?: PenyebabWafat;
 }
+
+/** Almarhum → orang yang menyebabkan wafatnya; penghalang qatl hanya terhadap almarhum itu [R02-8]. */
+export type PenyebabWafat = Record<IdOrang, IdOrang[]>;
 
 // ─── Munasakhat (bab 12) ──────────────────────────────────────────────────────
 
@@ -334,7 +337,8 @@ export type HasilMunasakhat =
 // ─── Taqdir (bab 13): haml, mafqud, khuntsa ──────────────────────────────────
 
 /** Kemungkinan status satu sumber ketidakpastian (13a.5, 13b.5, 13c.3). */
-export type NilaiTaqdir = 'mati' | 'hidup' | 'lk' | 'pr' | 'duaLk' | 'duaPr' | 'lkPr';
+// 'duaPr' pada [SYF] berarti perempuan berbilang; 'tepatDuaPr' hanya muncul bila tepat dua anak perlu dihitung tersendiri [R13-23].
+export type NilaiTaqdir = 'mati' | 'hidup' | 'lk' | 'pr' | 'duaLk' | 'duaPr' | 'tepatDuaPr' | 'lkPr';
 
 /** Satu dunia luar (sumber yang diberi aqall); sumber setengah/terburuk sudah dilebur di dalamnya. */
 /** Kelompok ashabah yang sahamnya ditulis bersama, tanpa angka per kepala (jumlah janin tak diketahui) [R13-20]. */
@@ -400,6 +404,13 @@ export interface InputGharqa {
   dasar: InputEngine;
   anggota: IdOrang[];
   keadaan: KeadaanGharqa;
+  /**
+   * Yang wafat setelah kelompok ini tetapi sebelum pembagian, urut waktu wafat [R12-6]: bagiannya dari tiap harta
+   * anggota diteruskan seperti munasakhat (bab 12). Kosong = tidak ada.
+   */
+  wafatSesudahnya?: KejadianWafat[];
+  /** Anak → almarhum yang wafat sebelum anak itu dikandung [R13-1]. Belum didukung di sini: bila terisi, hasilnya TIDAK_DIDUKUNG. */
+  dikandungSetelahWafat?: Record<IdOrang, IdOrang>;
   /** Tirkah masing-masing anggota; tanpa entri → 0. */
   tirkah?: Record<IdOrang, InputTirkah>;
 }
@@ -421,7 +432,7 @@ export interface HartaGharqa {
   nominalMauquf: Uang;
   /** Tabel "jika terbukti X" bila harta ini memuat taqdir. */
   daftarDunia?: DuniaTaqdir[];
-  /** Hasil mas'alah biasa harta ini (tabel faraidhnya) bila tidak saling mewarisi dan tanpa taqdir [R13-10]; sumber tabel soal latihan. */
+  /** Hasil mas'alah biasa harta ini (tabel faraidhnya) bila tidak saling mewarisi, tanpa taqdir, dan tanpa `wafatSesudahnya` [R13-10]; sumber tabel soal latihan. */
   hasilBiasa?: Extract<HasilEngine, { status: 'OK' }>;
   /** [K13a-2] [MLK]: harta ini tidak dibagi sampai janin lahir; saham kosong, seluruh harta bersih ditahan. */
   mauqufSemua?: { alasan: string; refs: string[]; ruleset: Ruleset };

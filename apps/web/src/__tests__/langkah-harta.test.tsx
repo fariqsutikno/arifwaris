@@ -27,12 +27,14 @@ it('teks yang akan mengubah angka (huruf, desimal, minus) ditolak dengan pesan, 
   fireEvent.change(isian, { target: { value: '12' } });
   for (const teks of ['12a3', '1,5', '-5000']) {
     fireEvent.change(isian, { target: { value: teks } });
-    expect(isian.value).toBe('12');
-    expect(screen.getByText(/bilangan bulat rupiah/)).toBeTruthy();
+    expect(isian.value).toBe(teks);
+    expect(terakhir.tirkah.kotor).toBe(12n);
+    expect(screen.getByText(/Tulis |tidak bisa minus/)).toBeTruthy();
   }
   fireEvent.change(isian, { target: { value: 'Rp 1.500.000,00' } });
+  fireEvent.blur(isian);
   expect(isian.value).toBe('1.500.000');
-  expect(screen.queryByText(/bilangan bulat rupiah/)).toBeNull();
+  expect(screen.queryByText(/Tulis |tidak bisa minus/)).toBeNull();
 });
 
 it('tambah cepat menambah ke total', () => {
@@ -81,14 +83,14 @@ const teksCatatan = () => screen.queryAllByRole('status').map(el => el.textConte
 
 it('kewajiban melebihi harta [LAB-052]: hutang hanya dari sisa setelah jenazah, selisih disebut', () => {
   render(<Uji Langkah={LangkahKewajiban} awal={tirkahUji(100n, 60n, 50n, 0n)} />);
-  expect(teksCatatan()).toContain('Utang terbayar Rp 40.000.000 · tidak tertutup tirkah Rp 10.000.000');
+  expect(teksCatatan()).toContain('Harta tidak cukup untuk utang. Terbayar Rp 40.000.000, masih kurang Rp 10.000.000.');
   expect(teksCatatan()).toContain('Harta habis untuk biaya jenazah dan utang, jadi tidak ada wasiat dan pembagian waris.');
   expect(screen.getByText('−Rp 40.000.000')).toBeTruthy();
 });
 
 it('hutang melebihi harta [LAB-009]: wasiat tak terbayar dan tanpa janji persetujuan ahli waris', () => {
   render(<Uji Langkah={LangkahKewajiban} awal={tirkahUji(100n, 0n, 150n, 50n)} />);
-  expect(teksCatatan()).toContain('Utang terbayar Rp 100.000.000 · tidak tertutup tirkah Rp 50.000.000');
+  expect(teksCatatan()).toContain('Harta tidak cukup untuk utang. Terbayar Rp 100.000.000, masih kurang Rp 50.000.000.');
   expect(teksCatatan()).not.toMatch(/menyetujuinya/);
   expect(screen.getByText('Rp 0', { selector: '.hitungan-total' })).toBeTruthy();
 });
@@ -96,7 +98,7 @@ it('hutang melebihi harta [LAB-009]: wasiat tak terbayar dan tanpa janji persetu
 it('wasiat melebihi harta [LAB-053]: kelebihan hanya sampai sisa, bagian di atas sisa tak terpenuhi', () => {
   render(<Uji Langkah={LangkahKewajiban} awal={tirkahUji(100n, 0n, 0n, 200n)} />);
   expect(teksCatatan()).toContain('Kelebihan sampai Rp 66.666.667 hanya bisa berlaku');
-  expect(teksCatatan()).toContain('Bagian wasiat di atas Rp 100.000.000 tidak bisa dipenuhi dari tirkah.');
+  expect(teksCatatan()).toContain('Sesudah biaya jenazah dan utang, harta tersisa Rp 100.000.000. Wasiat di atas jumlah itu tidak bisa dipenuhi.');
 });
 
 it('LAB-064: pindah ke rinci membawa total yang sudah ada ke "Lainnya", bukan kolom kosong', () => {

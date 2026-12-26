@@ -46,7 +46,7 @@ describe('rujukan KB (bab 01–14, 16, 19)', () => {
   test('kode unik dan lengkap', () => {
     const daftarKode = RUJUKAN.map(r => r.kode);
     expect(new Set(daftarKode).size).toBe(daftarKode.length);
-    expect(daftarKode.length).toBe(154);
+    expect(daftarKode.length).toBe(157);
   });
 
   test('status dan jenis', () => {
@@ -67,8 +67,11 @@ describe('dalilFor — lapis 3 per baris penjelasan', () => {
   test('peringatan: kaidah hisab, dha\'if, bukan dalil', () => {
     const warn = (kode: string) => dalilUntuk([kode]).daftarEntri[0]!.peringatan;
     expect(warn('R09-10')).toEqual(["Kaidah hisab (cara menghitung), bukan dalil syar'i."]);
-    // tidak ada lagi kode KB berstatus perluVerifikasi (2026-11-22); uji ulang bila ada
-    // (dalilUntuk menerima kode dan membaca KB global, jadi tidak bisa diuji dengan fixture)
+    for (const kode of ['R13-22', 'R13-23']) { // bab 17.4
+      expect(cariRujukan(kode)).toMatchObject({ status: 'perluVerifikasi' });
+      expect(warn(kode)).toEqual(["Masih dikaji. Yang masih dibutuhkan: nash Syafi'i yang menyebut kasus haml ini persis."]);
+    }
+    expect(warn('R13-24')).toEqual([]);
     expect(warn('R01-8')).toEqual(["Sanad hadits ini dha'if (lemah)."]);
     expect(warn('R05-9')).toEqual(['Keterangan tambahan, bukan dalil.']);
   });
@@ -117,7 +120,7 @@ describe('daftar pustaka bab 17', () => {
     expect(DAFTAR_KITAB[0]!.judul).toBe("Raudhah ath-Thalibin wa 'Umdah al-Muftin");
     expect(DAFTAR_HADITS.length).toBe(15);
     expect(DAFTAR_HADITS[0]).toMatchObject({ takhrij: 'Al-Bukhari 6732; Muslim 1615 · hadits:bukhari:6732 hadits:muslim:1615', status: "Muttafaq 'alaih" });
-    expect(TITIK_DIKAJI.map(titik => titik.kode)).toEqual([]);
+    expect(TITIK_DIKAJI.map(titik => titik.kode)).toEqual(['R13-22', 'R13-23']);
   });
 
   test('judul bab dari frontmatter', () => {

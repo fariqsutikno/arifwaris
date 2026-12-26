@@ -4853,7 +4853,7 @@
         "daftarIdOrang": [
          "UK1"
         ],
-        "teks": "Saudara perempuan kandung pertama"
+        "teks": "Saudara perempuan kandung ke-1"
        },
        {
         "jenis": "teks",
@@ -4874,7 +4874,7 @@
         "daftarIdOrang": [
          "UK2"
         ],
-        "teks": "Saudara perempuan kandung kedua"
+        "teks": "Saudara perempuan kandung ke-2"
        },
        {
         "jenis": "teks",
@@ -5170,7 +5170,7 @@
         "daftarIdOrang": [
          "UK1"
         ],
-        "teks": "Saudara perempuan kandung pertama"
+        "teks": "Saudara perempuan kandung ke-1"
        },
        {
         "jenis": "teks",
@@ -5188,7 +5188,7 @@
         "daftarIdOrang": [
          "UK2"
         ],
-        "teks": "Saudara perempuan kandung kedua"
+        "teks": "Saudara perempuan kandung ke-2"
        },
        {
         "jenis": "teks",
@@ -6148,7 +6148,7 @@
         "daftarIdOrang": [
          "D1"
         ],
-        "teks": "Anak perempuan pertama"
+        "teks": "Anak perempuan ke-1"
        },
        {
         "jenis": "teks",
@@ -6169,7 +6169,7 @@
         "daftarIdOrang": [
          "D2"
         ],
-        "teks": "Anak perempuan kedua"
+        "teks": "Anak perempuan ke-2"
        },
        {
         "jenis": "teks",
@@ -6715,7 +6715,7 @@
         "daftarIdOrang": [
          "D1"
         ],
-        "teks": "Anak perempuan pertama"
+        "teks": "Anak perempuan ke-1"
        },
        {
         "jenis": "teks",
@@ -6733,7 +6733,7 @@
         "daftarIdOrang": [
          "D2"
         ],
-        "teks": "Anak perempuan kedua"
+        "teks": "Anak perempuan ke-2"
        },
        {
         "jenis": "teks",
@@ -7998,7 +7998,7 @@
         "daftarIdOrang": [
          "UM1"
         ],
-        "teks": "Saudara perempuan seibu pertama"
+        "teks": "Saudara perempuan seibu ke-1"
        },
        {
         "jenis": "teks",
@@ -8019,7 +8019,7 @@
         "daftarIdOrang": [
          "UM2"
         ],
-        "teks": "Saudara perempuan seibu kedua"
+        "teks": "Saudara perempuan seibu ke-2"
        },
        {
         "jenis": "teks",
@@ -8040,7 +8040,7 @@
         "daftarIdOrang": [
          "UK1"
         ],
-        "teks": "Saudara perempuan kandung pertama"
+        "teks": "Saudara perempuan kandung ke-1"
        },
        {
         "jenis": "teks",
@@ -8061,7 +8061,7 @@
         "daftarIdOrang": [
          "UK2"
         ],
-        "teks": "Saudara perempuan kandung kedua"
+        "teks": "Saudara perempuan kandung ke-2"
        },
        {
         "jenis": "teks",
@@ -8577,7 +8577,7 @@
         "daftarIdOrang": [
          "UM1"
         ],
-        "teks": "Saudara perempuan seibu pertama"
+        "teks": "Saudara perempuan seibu ke-1"
        },
        {
         "jenis": "teks",
@@ -8595,7 +8595,7 @@
         "daftarIdOrang": [
          "UM2"
         ],
-        "teks": "Saudara perempuan seibu kedua"
+        "teks": "Saudara perempuan seibu ke-2"
        },
        {
         "jenis": "teks",
@@ -8613,7 +8613,7 @@
         "daftarIdOrang": [
          "UK1"
         ],
-        "teks": "Saudara perempuan kandung pertama"
+        "teks": "Saudara perempuan kandung ke-1"
        },
        {
         "jenis": "teks",
@@ -8631,7 +8631,7 @@
         "daftarIdOrang": [
          "UK2"
         ],
-        "teks": "Saudara perempuan kandung kedua"
+        "teks": "Saudara perempuan kandung ke-2"
        },
        {
         "jenis": "teks",
@@ -13690,7 +13690,7 @@
         "daftarIdOrang": [
          "US1"
         ],
-        "teks": "Saudara laki-laki seibu pertama"
+        "teks": "Saudara laki-laki seibu ke-1"
        },
        {
         "jenis": "teks",
@@ -13711,7 +13711,7 @@
         "daftarIdOrang": [
          "US2"
         ],
-        "teks": "Saudara laki-laki seibu kedua"
+        "teks": "Saudara laki-laki seibu ke-2"
        },
        {
         "jenis": "teks",
@@ -14179,7 +14179,7 @@
         "daftarIdOrang": [
          "US1"
         ],
-        "teks": "Saudara laki-laki seibu pertama"
+        "teks": "Saudara laki-laki seibu ke-1"
        },
        {
         "jenis": "teks",
@@ -14197,7 +14197,7 @@
         "daftarIdOrang": [
          "US2"
         ],
-        "teks": "Saudara laki-laki seibu kedua"
+        "teks": "Saudara laki-laki seibu ke-2"
        },
        {
         "jenis": "teks",
@@ -16917,7 +16917,7 @@
         "daftarIdOrang": [
          "US1"
         ],
-        "teks": "Saudara laki-laki seibu pertama"
+        "teks": "Saudara laki-laki seibu ke-1"
        },
        {
         "jenis": "teks",
@@ -16938,7 +16938,7 @@
         "daftarIdOrang": [
          "US2"
         ],
-        "teks": "Saudara laki-laki seibu kedua"
+        "teks": "Saudara laki-laki seibu ke-2"
        },
        {
         "jenis": "teks",
@@ -17472,7 +17472,7 @@
         "daftarIdOrang": [
          "US1"
         ],
-        "teks": "Saudara laki-laki seibu pertama"
+        "teks": "Saudara laki-laki seibu ke-1"
        },
        {
         "jenis": "teks",
@@ -17490,7 +17490,7 @@
         "daftarIdOrang": [
          "US2"
         ],
-        "teks": "Saudara laki-laki seibu kedua"
+        "teks": "Saudara laki-laki seibu ke-2"
        },
        {
         "jenis": "teks",
@@ -18555,7 +18555,7 @@
         "daftarIdOrang": [
          "AK1"
         ],
-        "teks": "Saudara laki-laki kandung pertama"
+        "teks": "Saudara laki-laki kandung ke-1"
        },
        {
         "jenis": "teks",
@@ -18576,7 +18576,7 @@
         "daftarIdOrang": [
          "AK2"
         ],
-        "teks": "Saudara laki-laki kandung kedua"
+        "teks": "Saudara laki-laki kandung ke-2"
        },
        {
         "jenis": "teks",
@@ -18597,7 +18597,7 @@
         "daftarIdOrang": [
          "AK3"
         ],
-        "teks": "Saudara laki-laki kandung ketiga"
+        "teks": "Saudara laki-laki kandung ke-3"
        },
        {
         "jenis": "teks",
@@ -18949,7 +18949,7 @@
         "daftarIdOrang": [
          "AK1"
         ],
-        "teks": "Saudara laki-laki kandung pertama"
+        "teks": "Saudara laki-laki kandung ke-1"
        },
        {
         "jenis": "teks",
@@ -18967,7 +18967,7 @@
         "daftarIdOrang": [
          "AK2"
         ],
-        "teks": "Saudara laki-laki kandung kedua"
+        "teks": "Saudara laki-laki kandung ke-2"
        },
        {
         "jenis": "teks",
@@ -18985,7 +18985,7 @@
         "daftarIdOrang": [
          "AK3"
         ],
-        "teks": "Saudara laki-laki kandung ketiga"
+        "teks": "Saudara laki-laki kandung ke-3"
        },
        {
         "jenis": "teks",
@@ -19879,7 +19879,7 @@
         "daftarIdOrang": [
          "AK1"
         ],
-        "teks": "Saudara laki-laki kandung pertama"
+        "teks": "Saudara laki-laki kandung ke-1"
        },
        {
         "jenis": "teks",
@@ -19917,7 +19917,7 @@
         "daftarIdOrang": [
          "AK2"
         ],
-        "teks": "Saudara laki-laki kandung kedua"
+        "teks": "Saudara laki-laki kandung ke-2"
        },
        {
         "jenis": "teks",
@@ -26003,7 +26003,7 @@
         "daftarIdOrang": [
          "D1"
         ],
-        "teks": "Anak perempuan pertama"
+        "teks": "Anak perempuan ke-1"
        },
        {
         "jenis": "teks",
@@ -26024,7 +26024,7 @@
         "daftarIdOrang": [
          "D2"
         ],
-        "teks": "Anak perempuan kedua"
+        "teks": "Anak perempuan ke-2"
        },
        {
         "jenis": "teks",
@@ -26409,7 +26409,7 @@
         "daftarIdOrang": [
          "D1"
         ],
-        "teks": "Anak perempuan pertama"
+        "teks": "Anak perempuan ke-1"
        },
        {
         "jenis": "teks",
@@ -26427,7 +26427,7 @@
         "daftarIdOrang": [
          "D2"
         ],
-        "teks": "Anak perempuan kedua"
+        "teks": "Anak perempuan ke-2"
        },
        {
         "jenis": "teks",
@@ -31680,7 +31680,7 @@
         "daftarIdOrang": [
          "W1"
         ],
-        "teks": "Istri pertama"
+        "teks": "Istri ke-1"
        },
        {
         "jenis": "teks",
@@ -31701,7 +31701,7 @@
         "daftarIdOrang": [
          "W2"
         ],
-        "teks": "Istri kedua"
+        "teks": "Istri ke-2"
        },
        {
         "jenis": "teks",
@@ -31722,7 +31722,7 @@
         "daftarIdOrang": [
          "W3"
         ],
-        "teks": "Istri ketiga"
+        "teks": "Istri ke-3"
        },
        {
         "jenis": "teks",
@@ -31743,7 +31743,7 @@
         "daftarIdOrang": [
          "W4"
         ],
-        "teks": "Istri keempat"
+        "teks": "Istri ke-4"
        },
        {
         "jenis": "teks",
@@ -31764,7 +31764,7 @@
         "daftarIdOrang": [
          "AK1"
         ],
-        "teks": "Saudara laki-laki kandung pertama"
+        "teks": "Saudara laki-laki kandung ke-1"
        },
        {
         "jenis": "teks",
@@ -31785,7 +31785,7 @@
         "daftarIdOrang": [
          "AK2"
         ],
-        "teks": "Saudara laki-laki kandung kedua"
+        "teks": "Saudara laki-laki kandung ke-2"
        },
        {
         "jenis": "teks",
@@ -31806,7 +31806,7 @@
         "daftarIdOrang": [
          "AK3"
         ],
-        "teks": "Saudara laki-laki kandung ketiga"
+        "teks": "Saudara laki-laki kandung ke-3"
        },
        {
         "jenis": "teks",
@@ -32121,7 +32121,7 @@
         "daftarIdOrang": [
          "W1"
         ],
-        "teks": "Istri pertama"
+        "teks": "Istri ke-1"
        },
        {
         "jenis": "teks",
@@ -32139,7 +32139,7 @@
         "daftarIdOrang": [
          "W2"
         ],
-        "teks": "Istri kedua"
+        "teks": "Istri ke-2"
        },
        {
         "jenis": "teks",
@@ -32157,7 +32157,7 @@
         "daftarIdOrang": [
          "W3"
         ],
-        "teks": "Istri ketiga"
+        "teks": "Istri ke-3"
        },
        {
         "jenis": "teks",
@@ -32175,7 +32175,7 @@
         "daftarIdOrang": [
          "W4"
         ],
-        "teks": "Istri keempat"
+        "teks": "Istri ke-4"
        },
        {
         "jenis": "teks",
@@ -32193,7 +32193,7 @@
         "daftarIdOrang": [
          "AK1"
         ],
-        "teks": "Saudara laki-laki kandung pertama"
+        "teks": "Saudara laki-laki kandung ke-1"
        },
        {
         "jenis": "teks",
@@ -32211,7 +32211,7 @@
         "daftarIdOrang": [
          "AK2"
         ],
-        "teks": "Saudara laki-laki kandung kedua"
+        "teks": "Saudara laki-laki kandung ke-2"
        },
        {
         "jenis": "teks",
@@ -32229,7 +32229,7 @@
         "daftarIdOrang": [
          "AK3"
         ],
-        "teks": "Saudara laki-laki kandung ketiga"
+        "teks": "Saudara laki-laki kandung ke-3"
        },
        {
         "jenis": "teks",
@@ -33275,7 +33275,7 @@
         "daftarIdOrang": [
          "AB1"
         ],
-        "teks": "Saudara laki-laki sebapak pertama"
+        "teks": "Saudara laki-laki sebapak ke-1"
        },
        {
         "jenis": "teks",
@@ -33296,7 +33296,7 @@
         "daftarIdOrang": [
          "AB2"
         ],
-        "teks": "Saudara laki-laki sebapak kedua"
+        "teks": "Saudara laki-laki sebapak ke-2"
        },
        {
         "jenis": "teks",
@@ -33317,7 +33317,7 @@
         "daftarIdOrang": [
          "AB3"
         ],
-        "teks": "Saudara laki-laki sebapak ketiga"
+        "teks": "Saudara laki-laki sebapak ke-3"
        },
        {
         "jenis": "teks",
@@ -33721,7 +33721,7 @@
         "daftarIdOrang": [
          "AB1"
         ],
-        "teks": "Saudara laki-laki sebapak pertama"
+        "teks": "Saudara laki-laki sebapak ke-1"
        },
        {
         "jenis": "teks",
@@ -33739,7 +33739,7 @@
         "daftarIdOrang": [
          "AB2"
         ],
-        "teks": "Saudara laki-laki sebapak kedua"
+        "teks": "Saudara laki-laki sebapak ke-2"
        },
        {
         "jenis": "teks",
@@ -33757,7 +33757,7 @@
         "daftarIdOrang": [
          "AB3"
         ],
-        "teks": "Saudara laki-laki sebapak ketiga"
+        "teks": "Saudara laki-laki sebapak ke-3"
        },
        {
         "jenis": "teks",
@@ -57159,7 +57159,7 @@
         "daftarIdOrang": [
          "G"
         ],
-        "teks": "Nenek dari pihak ayah pertama"
+        "teks": "Nenek dari pihak ayah ke-1"
        },
        {
         "jenis": "teks",
@@ -57180,7 +57180,7 @@
         "daftarIdOrang": [
          "H"
         ],
-        "teks": "Nenek dari pihak ayah kedua"
+        "teks": "Nenek dari pihak ayah ke-2"
        },
        {
         "jenis": "teks",
@@ -57465,7 +57465,7 @@
         "daftarIdOrang": [
          "G"
         ],
-        "teks": "Nenek dari pihak ayah pertama"
+        "teks": "Nenek dari pihak ayah ke-1"
        },
        {
         "jenis": "teks",
@@ -57483,7 +57483,7 @@
         "daftarIdOrang": [
          "H"
         ],
-        "teks": "Nenek dari pihak ayah kedua"
+        "teks": "Nenek dari pihak ayah ke-2"
        },
        {
         "jenis": "teks",
@@ -58192,7 +58192,7 @@
         "daftarIdOrang": [
          "G"
         ],
-        "teks": "Nenek dari pihak ayah pertama"
+        "teks": "Nenek dari pihak ayah ke-1"
        },
        {
         "jenis": "teks",
@@ -58213,7 +58213,7 @@
         "daftarIdOrang": [
          "H"
         ],
-        "teks": "Nenek dari pihak ayah kedua"
+        "teks": "Nenek dari pihak ayah ke-2"
        },
        {
         "jenis": "teks",
@@ -58507,7 +58507,7 @@
         "daftarIdOrang": [
          "G"
         ],
-        "teks": "Nenek dari pihak ayah pertama"
+        "teks": "Nenek dari pihak ayah ke-1"
        },
        {
         "jenis": "teks",
@@ -58525,7 +58525,7 @@
         "daftarIdOrang": [
          "H"
         ],
-        "teks": "Nenek dari pihak ayah kedua"
+        "teks": "Nenek dari pihak ayah ke-2"
        },
        {
         "jenis": "teks",
@@ -59252,7 +59252,7 @@
         "daftarIdOrang": [
          "G"
         ],
-        "teks": "Nenek dari pihak ayah pertama"
+        "teks": "Nenek dari pihak ayah ke-1"
        },
        {
         "jenis": "teks",
@@ -59273,7 +59273,7 @@
         "daftarIdOrang": [
          "H"
         ],
-        "teks": "Nenek dari pihak ayah kedua"
+        "teks": "Nenek dari pihak ayah ke-2"
        },
        {
         "jenis": "teks",
@@ -59567,7 +59567,7 @@
         "daftarIdOrang": [
          "G"
         ],
-        "teks": "Nenek dari pihak ayah pertama"
+        "teks": "Nenek dari pihak ayah ke-1"
        },
        {
         "jenis": "teks",
@@ -59585,7 +59585,7 @@
         "daftarIdOrang": [
          "H"
         ],
-        "teks": "Nenek dari pihak ayah kedua"
+        "teks": "Nenek dari pihak ayah ke-2"
        },
        {
         "jenis": "teks",
@@ -88586,7 +88586,7 @@
         "daftarIdOrang": [
          "AP1"
         ],
-        "teks": "Anak perempuan pertama"
+        "teks": "Anak perempuan ke-1"
        },
        {
         "jenis": "teks",
@@ -88607,7 +88607,7 @@
         "daftarIdOrang": [
          "AP2"
         ],
-        "teks": "Anak perempuan kedua"
+        "teks": "Anak perempuan ke-2"
        },
        {
         "jenis": "teks",
@@ -88991,7 +88991,7 @@
         "daftarIdOrang": [
          "AP1"
         ],
-        "teks": "Anak perempuan pertama"
+        "teks": "Anak perempuan ke-1"
        },
        {
         "jenis": "teks",
@@ -89009,7 +89009,7 @@
         "daftarIdOrang": [
          "AP2"
         ],
-        "teks": "Anak perempuan kedua"
+        "teks": "Anak perempuan ke-2"
        },
        {
         "jenis": "teks",
@@ -89932,7 +89932,7 @@
         "daftarIdOrang": [
          "AP1"
         ],
-        "teks": "Anak perempuan pertama"
+        "teks": "Anak perempuan ke-1"
        },
        {
         "jenis": "teks",
@@ -89953,7 +89953,7 @@
         "daftarIdOrang": [
          "AP2"
         ],
-        "teks": "Anak perempuan kedua"
+        "teks": "Anak perempuan ke-2"
        },
        {
         "jenis": "teks",
@@ -90346,7 +90346,7 @@
         "daftarIdOrang": [
          "AP1"
         ],
-        "teks": "Anak perempuan pertama"
+        "teks": "Anak perempuan ke-1"
        },
        {
         "jenis": "teks",
@@ -90364,7 +90364,7 @@
         "daftarIdOrang": [
          "AP2"
         ],
-        "teks": "Anak perempuan kedua"
+        "teks": "Anak perempuan ke-2"
        },
        {
         "jenis": "teks",
@@ -91296,7 +91296,7 @@
         "daftarIdOrang": [
          "AP1"
         ],
-        "teks": "Anak perempuan pertama"
+        "teks": "Anak perempuan ke-1"
        },
        {
         "jenis": "teks",
@@ -91317,7 +91317,7 @@
         "daftarIdOrang": [
          "AP2"
         ],
-        "teks": "Anak perempuan kedua"
+        "teks": "Anak perempuan ke-2"
        },
        {
         "jenis": "teks",
@@ -91710,7 +91710,7 @@
         "daftarIdOrang": [
          "AP1"
         ],
-        "teks": "Anak perempuan pertama"
+        "teks": "Anak perempuan ke-1"
        },
        {
         "jenis": "teks",
@@ -91728,7 +91728,7 @@
         "daftarIdOrang": [
          "AP2"
         ],
-        "teks": "Anak perempuan kedua"
+        "teks": "Anak perempuan ke-2"
        },
        {
         "jenis": "teks",
@@ -92609,7 +92609,7 @@
         "daftarIdOrang": [
          "AP1"
         ],
-        "teks": "Anak perempuan pertama"
+        "teks": "Anak perempuan ke-1"
        },
        {
         "jenis": "teks",
@@ -92630,7 +92630,7 @@
         "daftarIdOrang": [
          "AP2"
         ],
-        "teks": "Anak perempuan kedua"
+        "teks": "Anak perempuan ke-2"
        },
        {
         "jenis": "teks",
@@ -92979,7 +92979,7 @@
         "daftarIdOrang": [
          "AP1"
         ],
-        "teks": "Anak perempuan pertama"
+        "teks": "Anak perempuan ke-1"
        },
        {
         "jenis": "teks",
@@ -92997,7 +92997,7 @@
         "daftarIdOrang": [
          "AP2"
         ],
-        "teks": "Anak perempuan kedua"
+        "teks": "Anak perempuan ke-2"
        },
        {
         "jenis": "teks",
@@ -99926,7 +99926,7 @@
         "daftarIdOrang": [
          "SK1"
         ],
-        "teks": "Saudara perempuan kandung pertama"
+        "teks": "Saudara perempuan kandung ke-1"
        },
        {
         "jenis": "teks",
@@ -99947,7 +99947,7 @@
         "daftarIdOrang": [
          "SK2"
         ],
-        "teks": "Saudara perempuan kandung kedua"
+        "teks": "Saudara perempuan kandung ke-2"
        },
        {
         "jenis": "teks",
@@ -99968,7 +99968,7 @@
         "daftarIdOrang": [
          "SK3"
         ],
-        "teks": "Saudara perempuan kandung ketiga"
+        "teks": "Saudara perempuan kandung ke-3"
        },
        {
         "jenis": "teks",
@@ -99989,7 +99989,7 @@
         "daftarIdOrang": [
          "SK4"
         ],
-        "teks": "Saudara perempuan kandung keempat"
+        "teks": "Saudara perempuan kandung ke-4"
        },
        {
         "jenis": "teks",
@@ -100010,7 +100010,7 @@
         "daftarIdOrang": [
          "SK5"
         ],
-        "teks": "Saudara perempuan kandung kelima"
+        "teks": "Saudara perempuan kandung ke-5"
        },
        {
         "jenis": "teks",
@@ -100390,7 +100390,7 @@
         "daftarIdOrang": [
          "SK1"
         ],
-        "teks": "Saudara perempuan kandung pertama"
+        "teks": "Saudara perempuan kandung ke-1"
        },
        {
         "jenis": "teks",
@@ -100408,7 +100408,7 @@
         "daftarIdOrang": [
          "SK2"
         ],
-        "teks": "Saudara perempuan kandung kedua"
+        "teks": "Saudara perempuan kandung ke-2"
        },
        {
         "jenis": "teks",
@@ -100426,7 +100426,7 @@
         "daftarIdOrang": [
          "SK3"
         ],
-        "teks": "Saudara perempuan kandung ketiga"
+        "teks": "Saudara perempuan kandung ke-3"
        },
        {
         "jenis": "teks",
@@ -100444,7 +100444,7 @@
         "daftarIdOrang": [
          "SK4"
         ],
-        "teks": "Saudara perempuan kandung keempat"
+        "teks": "Saudara perempuan kandung ke-4"
        },
        {
         "jenis": "teks",
@@ -100462,7 +100462,7 @@
         "daftarIdOrang": [
          "SK5"
         ],
-        "teks": "Saudara perempuan kandung kelima"
+        "teks": "Saudara perempuan kandung ke-5"
        },
        {
         "jenis": "teks",
@@ -101505,7 +101505,7 @@
         "daftarIdOrang": [
          "SK1"
         ],
-        "teks": "Saudara perempuan kandung pertama"
+        "teks": "Saudara perempuan kandung ke-1"
        },
        {
         "jenis": "teks",
@@ -101526,7 +101526,7 @@
         "daftarIdOrang": [
          "SK2"
         ],
-        "teks": "Saudara perempuan kandung kedua"
+        "teks": "Saudara perempuan kandung ke-2"
        },
        {
         "jenis": "teks",
@@ -101547,7 +101547,7 @@
         "daftarIdOrang": [
          "SK3"
         ],
-        "teks": "Saudara perempuan kandung ketiga"
+        "teks": "Saudara perempuan kandung ke-3"
        },
        {
         "jenis": "teks",
@@ -101568,7 +101568,7 @@
         "daftarIdOrang": [
          "SK4"
         ],
-        "teks": "Saudara perempuan kandung keempat"
+        "teks": "Saudara perempuan kandung ke-4"
        },
        {
         "jenis": "teks",
@@ -101589,7 +101589,7 @@
         "daftarIdOrang": [
          "SK5"
         ],
-        "teks": "Saudara perempuan kandung kelima"
+        "teks": "Saudara perempuan kandung ke-5"
        },
        {
         "jenis": "teks",
@@ -101978,7 +101978,7 @@
         "daftarIdOrang": [
          "SK1"
         ],
-        "teks": "Saudara perempuan kandung pertama"
+        "teks": "Saudara perempuan kandung ke-1"
        },
        {
         "jenis": "teks",
@@ -101996,7 +101996,7 @@
         "daftarIdOrang": [
          "SK2"
         ],
-        "teks": "Saudara perempuan kandung kedua"
+        "teks": "Saudara perempuan kandung ke-2"
        },
        {
         "jenis": "teks",
@@ -102014,7 +102014,7 @@
         "daftarIdOrang": [
          "SK3"
         ],
-        "teks": "Saudara perempuan kandung ketiga"
+        "teks": "Saudara perempuan kandung ke-3"
        },
        {
         "jenis": "teks",
@@ -102032,7 +102032,7 @@
         "daftarIdOrang": [
          "SK4"
         ],
-        "teks": "Saudara perempuan kandung keempat"
+        "teks": "Saudara perempuan kandung ke-4"
        },
        {
         "jenis": "teks",
@@ -102050,7 +102050,7 @@
         "daftarIdOrang": [
          "SK5"
         ],
-        "teks": "Saudara perempuan kandung kelima"
+        "teks": "Saudara perempuan kandung ke-5"
        },
        {
         "jenis": "teks",
@@ -103102,7 +103102,7 @@
         "daftarIdOrang": [
          "SK1"
         ],
-        "teks": "Saudara perempuan kandung pertama"
+        "teks": "Saudara perempuan kandung ke-1"
        },
        {
         "jenis": "teks",
@@ -103123,7 +103123,7 @@
         "daftarIdOrang": [
          "SK2"
         ],
-        "teks": "Saudara perempuan kandung kedua"
+        "teks": "Saudara perempuan kandung ke-2"
        },
        {
         "jenis": "teks",
@@ -103144,7 +103144,7 @@
         "daftarIdOrang": [
          "SK3"
         ],
-        "teks": "Saudara perempuan kandung ketiga"
+        "teks": "Saudara perempuan kandung ke-3"
        },
        {
         "jenis": "teks",
@@ -103165,7 +103165,7 @@
         "daftarIdOrang": [
          "SK4"
         ],
-        "teks": "Saudara perempuan kandung keempat"
+        "teks": "Saudara perempuan kandung ke-4"
        },
        {
         "jenis": "teks",
@@ -103186,7 +103186,7 @@
         "daftarIdOrang": [
          "SK5"
         ],
-        "teks": "Saudara perempuan kandung kelima"
+        "teks": "Saudara perempuan kandung ke-5"
        },
        {
         "jenis": "teks",
@@ -103575,7 +103575,7 @@
         "daftarIdOrang": [
          "SK1"
         ],
-        "teks": "Saudara perempuan kandung pertama"
+        "teks": "Saudara perempuan kandung ke-1"
        },
        {
         "jenis": "teks",
@@ -103593,7 +103593,7 @@
         "daftarIdOrang": [
          "SK2"
         ],
-        "teks": "Saudara perempuan kandung kedua"
+        "teks": "Saudara perempuan kandung ke-2"
        },
        {
         "jenis": "teks",
@@ -103611,7 +103611,7 @@
         "daftarIdOrang": [
          "SK3"
         ],
-        "teks": "Saudara perempuan kandung ketiga"
+        "teks": "Saudara perempuan kandung ke-3"
        },
        {
         "jenis": "teks",
@@ -103629,7 +103629,7 @@
         "daftarIdOrang": [
          "SK4"
         ],
-        "teks": "Saudara perempuan kandung keempat"
+        "teks": "Saudara perempuan kandung ke-4"
        },
        {
         "jenis": "teks",
@@ -103647,7 +103647,7 @@
         "daftarIdOrang": [
          "SK5"
         ],
-        "teks": "Saudara perempuan kandung kelima"
+        "teks": "Saudara perempuan kandung ke-5"
        },
        {
         "jenis": "teks",
@@ -104732,7 +104732,7 @@
         "daftarIdOrang": [
          "SK1"
         ],
-        "teks": "Saudara perempuan kandung pertama"
+        "teks": "Saudara perempuan kandung ke-1"
        },
        {
         "jenis": "teks",
@@ -104770,7 +104770,7 @@
         "daftarIdOrang": [
          "SK2"
         ],
-        "teks": "Saudara perempuan kandung kedua"
+        "teks": "Saudara perempuan kandung ke-2"
        },
        {
         "jenis": "teks",
@@ -104808,7 +104808,7 @@
         "daftarIdOrang": [
          "SK3"
         ],
-        "teks": "Saudara perempuan kandung ketiga"
+        "teks": "Saudara perempuan kandung ke-3"
        },
        {
         "jenis": "teks",
@@ -104846,7 +104846,7 @@
         "daftarIdOrang": [
          "SK4"
         ],
-        "teks": "Saudara perempuan kandung keempat"
+        "teks": "Saudara perempuan kandung ke-4"
        },
        {
         "jenis": "teks",
@@ -104884,7 +104884,7 @@
         "daftarIdOrang": [
          "SK5"
         ],
-        "teks": "Saudara perempuan kandung kelima"
+        "teks": "Saudara perempuan kandung ke-5"
        },
        {
         "jenis": "teks",
@@ -106278,7 +106278,7 @@
         "daftarIdOrang": [
          "AP1"
         ],
-        "teks": "Anak perempuan pertama"
+        "teks": "Anak perempuan ke-1"
        },
        {
         "jenis": "teks",
@@ -106299,7 +106299,7 @@
         "daftarIdOrang": [
          "AP2"
         ],
-        "teks": "Anak perempuan kedua"
+        "teks": "Anak perempuan ke-2"
        },
        {
         "jenis": "teks",
@@ -106902,7 +106902,7 @@
         "daftarIdOrang": [
          "AP1"
         ],
-        "teks": "Anak perempuan pertama"
+        "teks": "Anak perempuan ke-1"
        },
        {
         "jenis": "teks",
@@ -106920,7 +106920,7 @@
         "daftarIdOrang": [
          "AP2"
         ],
-        "teks": "Anak perempuan kedua"
+        "teks": "Anak perempuan ke-2"
        },
        {
         "jenis": "teks",
@@ -108273,7 +108273,7 @@
         "daftarIdOrang": [
          "AP1"
         ],
-        "teks": "Anak perempuan pertama"
+        "teks": "Anak perempuan ke-1"
        },
        {
         "jenis": "teks",
@@ -108294,7 +108294,7 @@
         "daftarIdOrang": [
          "AP2"
         ],
-        "teks": "Anak perempuan kedua"
+        "teks": "Anak perempuan ke-2"
        },
        {
         "jenis": "teks",
@@ -108906,7 +108906,7 @@
         "daftarIdOrang": [
          "AP1"
         ],
-        "teks": "Anak perempuan pertama"
+        "teks": "Anak perempuan ke-1"
        },
        {
         "jenis": "teks",
@@ -108924,7 +108924,7 @@
         "daftarIdOrang": [
          "AP2"
         ],
-        "teks": "Anak perempuan kedua"
+        "teks": "Anak perempuan ke-2"
        },
        {
         "jenis": "teks",
@@ -110286,7 +110286,7 @@
         "daftarIdOrang": [
          "AP1"
         ],
-        "teks": "Anak perempuan pertama"
+        "teks": "Anak perempuan ke-1"
        },
        {
         "jenis": "teks",
@@ -110307,7 +110307,7 @@
         "daftarIdOrang": [
          "AP2"
         ],
-        "teks": "Anak perempuan kedua"
+        "teks": "Anak perempuan ke-2"
        },
        {
         "jenis": "teks",
@@ -110919,7 +110919,7 @@
         "daftarIdOrang": [
          "AP1"
         ],
-        "teks": "Anak perempuan pertama"
+        "teks": "Anak perempuan ke-1"
        },
        {
         "jenis": "teks",
@@ -110937,7 +110937,7 @@
         "daftarIdOrang": [
          "AP2"
         ],
-        "teks": "Anak perempuan kedua"
+        "teks": "Anak perempuan ke-2"
        },
        {
         "jenis": "teks",
@@ -112330,7 +112330,7 @@
         "daftarIdOrang": [
          "AP1"
         ],
-        "teks": "Anak perempuan pertama"
+        "teks": "Anak perempuan ke-1"
        },
        {
         "jenis": "teks",
@@ -112351,7 +112351,7 @@
         "daftarIdOrang": [
          "AP2"
         ],
-        "teks": "Anak perempuan kedua"
+        "teks": "Anak perempuan ke-2"
        },
        {
         "jenis": "teks",
@@ -112943,7 +112943,7 @@
         "daftarIdOrang": [
          "AP1"
         ],
-        "teks": "Anak perempuan pertama"
+        "teks": "Anak perempuan ke-1"
        },
        {
         "jenis": "teks",
@@ -112961,7 +112961,7 @@
         "daftarIdOrang": [
          "AP2"
         ],
-        "teks": "Anak perempuan kedua"
+        "teks": "Anak perempuan ke-2"
        },
        {
         "jenis": "teks",
@@ -118519,7 +118519,7 @@
         "daftarIdOrang": [
          "KL1"
         ],
-        "teks": "Kerabat pertama"
+        "teks": "Kerabat ke-1"
        },
        {
         "jenis": "teks",
@@ -118552,7 +118552,7 @@
         "daftarIdOrang": [
          "AM1"
         ],
-        "teks": "Kerabat kedua"
+        "teks": "Kerabat ke-2"
        },
        {
         "jenis": "teks",
@@ -118634,7 +118634,7 @@
         "daftarIdOrang": [
          "AM1"
         ],
-        "teks": "kerabat kedua"
+        "teks": "kerabat ke-2"
        },
        {
         "jenis": "teks",
@@ -118670,7 +118670,7 @@
         "daftarIdOrang": [
          "KL1"
         ],
-        "teks": "kerabat pertama"
+        "teks": "kerabat ke-1"
        },
        {
         "jenis": "teks",
@@ -118707,7 +118707,7 @@
         "daftarIdOrang": [
          "AM1"
         ],
-        "teks": "Kerabat kedua"
+        "teks": "Kerabat ke-2"
        },
        {
         "jenis": "teks",
@@ -118728,7 +118728,7 @@
         "daftarIdOrang": [
          "KL1"
         ],
-        "teks": "Kerabat pertama"
+        "teks": "Kerabat ke-1"
        },
        {
         "jenis": "teks",
@@ -118771,7 +118771,7 @@
         "daftarIdOrang": [
          "KL1"
         ],
-        "teks": "Kerabat pertama"
+        "teks": "Kerabat ke-1"
        },
        {
         "jenis": "teks",
@@ -118804,7 +118804,7 @@
         "daftarIdOrang": [
          "AM1"
         ],
-        "teks": "Kerabat kedua"
+        "teks": "Kerabat ke-2"
        },
        {
         "jenis": "teks",
@@ -118886,7 +118886,7 @@
         "daftarIdOrang": [
          "AM1"
         ],
-        "teks": "kerabat kedua"
+        "teks": "kerabat ke-2"
        },
        {
         "jenis": "teks",
@@ -118922,7 +118922,7 @@
         "daftarIdOrang": [
          "KL1"
         ],
-        "teks": "kerabat pertama"
+        "teks": "kerabat ke-1"
        },
        {
         "jenis": "teks",
@@ -118959,7 +118959,7 @@
         "daftarIdOrang": [
          "AM1"
         ],
-        "teks": "Kerabat kedua"
+        "teks": "Kerabat ke-2"
        },
        {
         "jenis": "teks",
@@ -118980,7 +118980,7 @@
         "daftarIdOrang": [
          "KL1"
         ],
-        "teks": "Kerabat pertama"
+        "teks": "Kerabat ke-1"
        },
        {
         "jenis": "teks",
@@ -119265,7 +119265,7 @@
         "daftarIdOrang": [
          "A1"
         ],
-        "teks": "Kerabat pertama"
+        "teks": "Kerabat ke-1"
        },
        {
         "jenis": "teks",
@@ -119298,7 +119298,7 @@
         "daftarIdOrang": [
          "A2"
         ],
-        "teks": "Kerabat kedua"
+        "teks": "Kerabat ke-2"
        },
        {
         "jenis": "teks",
@@ -119331,7 +119331,7 @@
         "daftarIdOrang": [
          "A3"
         ],
-        "teks": "Kerabat ketiga"
+        "teks": "Kerabat ke-3"
        },
        {
         "jenis": "teks",
@@ -119431,7 +119431,7 @@
         "daftarIdOrang": [
          "A2"
         ],
-        "teks": "kerabat kedua"
+        "teks": "kerabat ke-2"
        },
        {
         "jenis": "teks",
@@ -119467,7 +119467,7 @@
         "daftarIdOrang": [
          "A1"
         ],
-        "teks": "kerabat pertama"
+        "teks": "kerabat ke-1"
        },
        {
         "jenis": "teks",
@@ -119504,7 +119504,7 @@
         "daftarIdOrang": [
          "A1"
         ],
-        "teks": "Kerabat pertama"
+        "teks": "Kerabat ke-1"
        },
        {
         "jenis": "teks",
@@ -119525,7 +119525,7 @@
         "daftarIdOrang": [
          "A2"
         ],
-        "teks": "Kerabat kedua"
+        "teks": "Kerabat ke-2"
        },
        {
         "jenis": "teks",
@@ -119568,7 +119568,7 @@
         "daftarIdOrang": [
          "A1"
         ],
-        "teks": "Kerabat pertama"
+        "teks": "Kerabat ke-1"
        },
        {
         "jenis": "teks",
@@ -119601,7 +119601,7 @@
         "daftarIdOrang": [
          "A2"
         ],
-        "teks": "Kerabat kedua"
+        "teks": "Kerabat ke-2"
        },
        {
         "jenis": "teks",
@@ -119634,7 +119634,7 @@
         "daftarIdOrang": [
          "A3"
         ],
-        "teks": "Kerabat ketiga"
+        "teks": "Kerabat ke-3"
        },
        {
         "jenis": "teks",
@@ -119734,7 +119734,7 @@
         "daftarIdOrang": [
          "A2"
         ],
-        "teks": "kerabat kedua"
+        "teks": "kerabat ke-2"
        },
        {
         "jenis": "teks",
@@ -119770,7 +119770,7 @@
         "daftarIdOrang": [
          "A1"
         ],
-        "teks": "kerabat pertama"
+        "teks": "kerabat ke-1"
        },
        {
         "jenis": "teks",
@@ -119807,7 +119807,7 @@
         "daftarIdOrang": [
          "A1"
         ],
-        "teks": "Kerabat pertama"
+        "teks": "Kerabat ke-1"
        },
        {
         "jenis": "teks",
@@ -119828,7 +119828,7 @@
         "daftarIdOrang": [
          "A2"
         ],
-        "teks": "Kerabat kedua"
+        "teks": "Kerabat ke-2"
        },
        {
         "jenis": "teks",
@@ -120164,7 +120164,7 @@
         "daftarIdOrang": [
          "X2"
         ],
-        "teks": "Kerabat kedua"
+        "teks": "Kerabat ke-2"
        },
        {
         "jenis": "teks",
@@ -120197,7 +120197,7 @@
         "daftarIdOrang": [
          "X1"
         ],
-        "teks": "Kerabat pertama"
+        "teks": "Kerabat ke-1"
        },
        {
         "jenis": "teks",
@@ -120208,7 +120208,7 @@
         "daftarIdOrang": [
          "X2"
         ],
-        "teks": "kerabat kedua"
+        "teks": "kerabat ke-2"
        },
        {
         "jenis": "teks",
@@ -120268,7 +120268,7 @@
         "daftarIdOrang": [
          "X2"
         ],
-        "teks": "kerabat kedua"
+        "teks": "kerabat ke-2"
        },
        {
         "jenis": "teks",
@@ -120305,7 +120305,7 @@
         "daftarIdOrang": [
          "X2"
         ],
-        "teks": "Kerabat kedua"
+        "teks": "Kerabat ke-2"
        },
        {
         "jenis": "teks",
@@ -120348,7 +120348,7 @@
         "daftarIdOrang": [
          "X2"
         ],
-        "teks": "Kerabat kedua"
+        "teks": "Kerabat ke-2"
        },
        {
         "jenis": "teks",
@@ -120381,7 +120381,7 @@
         "daftarIdOrang": [
          "X1"
         ],
-        "teks": "Kerabat pertama"
+        "teks": "Kerabat ke-1"
        },
        {
         "jenis": "teks",
@@ -120392,7 +120392,7 @@
         "daftarIdOrang": [
          "X2"
         ],
-        "teks": "kerabat kedua"
+        "teks": "kerabat ke-2"
        },
        {
         "jenis": "teks",
@@ -120452,7 +120452,7 @@
         "daftarIdOrang": [
          "X2"
         ],
-        "teks": "kerabat kedua"
+        "teks": "kerabat ke-2"
        },
        {
         "jenis": "teks",
@@ -120489,7 +120489,7 @@
         "daftarIdOrang": [
          "X2"
         ],
-        "teks": "Kerabat kedua"
+        "teks": "Kerabat ke-2"
        },
        {
         "jenis": "teks",
@@ -120706,7 +120706,7 @@
         "daftarIdOrang": [
          "MGF"
         ],
-        "teks": "Kerabat pertama"
+        "teks": "Kerabat ke-1"
        },
        {
         "jenis": "teks",
@@ -120739,7 +120739,7 @@
         "daftarIdOrang": [
          "B1"
         ],
-        "teks": "Kerabat kedua"
+        "teks": "Kerabat ke-2"
        },
        {
         "jenis": "teks",
@@ -120772,7 +120772,7 @@
         "daftarIdOrang": [
          "B2"
         ],
-        "teks": "Kerabat ketiga"
+        "teks": "Kerabat ke-3"
        },
        {
         "jenis": "teks",
@@ -120805,7 +120805,7 @@
         "daftarIdOrang": [
          "B3"
         ],
-        "teks": "Kerabat keempat"
+        "teks": "Kerabat ke-4"
        },
        {
         "jenis": "teks",
@@ -120909,7 +120909,7 @@
         "daftarIdOrang": [
          "MGF"
         ],
-        "teks": "kerabat pertama"
+        "teks": "kerabat ke-1"
        },
        {
         "jenis": "teks",
@@ -120945,7 +120945,7 @@
         "daftarIdOrang": [
          "B3"
         ],
-        "teks": "kerabat keempat"
+        "teks": "kerabat ke-4"
        },
        {
         "jenis": "teks",
@@ -120981,7 +120981,7 @@
         "daftarIdOrang": [
          "B1"
         ],
-        "teks": "kerabat kedua"
+        "teks": "kerabat ke-2"
        },
        {
         "jenis": "teks",
@@ -121017,7 +121017,7 @@
         "daftarIdOrang": [
          "B2"
         ],
-        "teks": "kerabat ketiga"
+        "teks": "kerabat ke-3"
        },
        {
         "jenis": "teks",
@@ -121054,7 +121054,7 @@
         "daftarIdOrang": [
          "B1"
         ],
-        "teks": "Kerabat kedua"
+        "teks": "Kerabat ke-2"
        },
        {
         "jenis": "teks",
@@ -121075,7 +121075,7 @@
         "daftarIdOrang": [
          "B2"
         ],
-        "teks": "Kerabat ketiga"
+        "teks": "Kerabat ke-3"
        },
        {
         "jenis": "teks",
@@ -121096,7 +121096,7 @@
         "daftarIdOrang": [
          "B3"
         ],
-        "teks": "Kerabat keempat"
+        "teks": "Kerabat ke-4"
        },
        {
         "jenis": "teks",
@@ -121117,7 +121117,7 @@
         "daftarIdOrang": [
          "MGF"
         ],
-        "teks": "Kerabat pertama"
+        "teks": "Kerabat ke-1"
        },
        {
         "jenis": "teks",
@@ -121160,7 +121160,7 @@
         "daftarIdOrang": [
          "MGF"
         ],
-        "teks": "Kerabat pertama"
+        "teks": "Kerabat ke-1"
        },
        {
         "jenis": "teks",
@@ -121193,7 +121193,7 @@
         "daftarIdOrang": [
          "B1"
         ],
-        "teks": "Kerabat kedua"
+        "teks": "Kerabat ke-2"
        },
        {
         "jenis": "teks",
@@ -121226,7 +121226,7 @@
         "daftarIdOrang": [
          "B2"
         ],
-        "teks": "Kerabat ketiga"
+        "teks": "Kerabat ke-3"
        },
        {
         "jenis": "teks",
@@ -121259,7 +121259,7 @@
         "daftarIdOrang": [
          "B3"
         ],
-        "teks": "Kerabat keempat"
+        "teks": "Kerabat ke-4"
        },
        {
         "jenis": "teks",
@@ -121363,7 +121363,7 @@
         "daftarIdOrang": [
          "MGF"
         ],
-        "teks": "kerabat pertama"
+        "teks": "kerabat ke-1"
        },
        {
         "jenis": "teks",
@@ -121399,7 +121399,7 @@
         "daftarIdOrang": [
          "B3"
         ],
-        "teks": "kerabat keempat"
+        "teks": "kerabat ke-4"
        },
        {
         "jenis": "teks",
@@ -121435,7 +121435,7 @@
         "daftarIdOrang": [
          "B1"
         ],
-        "teks": "kerabat kedua"
+        "teks": "kerabat ke-2"
        },
        {
         "jenis": "teks",
@@ -121471,7 +121471,7 @@
         "daftarIdOrang": [
          "B2"
         ],
-        "teks": "kerabat ketiga"
+        "teks": "kerabat ke-3"
        },
        {
         "jenis": "teks",
@@ -121508,7 +121508,7 @@
         "daftarIdOrang": [
          "B1"
         ],
-        "teks": "Kerabat kedua"
+        "teks": "Kerabat ke-2"
        },
        {
         "jenis": "teks",
@@ -121529,7 +121529,7 @@
         "daftarIdOrang": [
          "B2"
         ],
-        "teks": "Kerabat ketiga"
+        "teks": "Kerabat ke-3"
        },
        {
         "jenis": "teks",
@@ -121550,7 +121550,7 @@
         "daftarIdOrang": [
          "B3"
         ],
-        "teks": "Kerabat keempat"
+        "teks": "Kerabat ke-4"
        },
        {
         "jenis": "teks",
@@ -121571,7 +121571,7 @@
         "daftarIdOrang": [
          "MGF"
         ],
-        "teks": "Kerabat pertama"
+        "teks": "Kerabat ke-1"
        },
        {
         "jenis": "teks",
@@ -122058,7 +122058,7 @@
         "daftarIdOrang": [
          "X2"
         ],
-        "teks": "Kerabat kedua"
+        "teks": "Kerabat ke-2"
        },
        {
         "jenis": "teks",
@@ -122091,7 +122091,7 @@
         "daftarIdOrang": [
          "X1"
         ],
-        "teks": "Kerabat pertama"
+        "teks": "Kerabat ke-1"
        },
        {
         "jenis": "teks",
@@ -122102,7 +122102,7 @@
         "daftarIdOrang": [
          "X2"
         ],
-        "teks": "kerabat kedua"
+        "teks": "kerabat ke-2"
        },
        {
         "jenis": "teks",
@@ -122162,7 +122162,7 @@
         "daftarIdOrang": [
          "X2"
         ],
-        "teks": "kerabat kedua"
+        "teks": "kerabat ke-2"
        },
        {
         "jenis": "teks",
@@ -122199,7 +122199,7 @@
         "daftarIdOrang": [
          "X2"
         ],
-        "teks": "Kerabat kedua"
+        "teks": "Kerabat ke-2"
        },
        {
         "jenis": "teks",
@@ -122242,7 +122242,7 @@
         "daftarIdOrang": [
          "X2"
         ],
-        "teks": "Kerabat kedua"
+        "teks": "Kerabat ke-2"
        },
        {
         "jenis": "teks",
@@ -122275,7 +122275,7 @@
         "daftarIdOrang": [
          "X1"
         ],
-        "teks": "Kerabat pertama"
+        "teks": "Kerabat ke-1"
        },
        {
         "jenis": "teks",
@@ -122286,7 +122286,7 @@
         "daftarIdOrang": [
          "X2"
         ],
-        "teks": "kerabat kedua"
+        "teks": "kerabat ke-2"
        },
        {
         "jenis": "teks",
@@ -122346,7 +122346,7 @@
         "daftarIdOrang": [
          "X2"
         ],
-        "teks": "kerabat kedua"
+        "teks": "kerabat ke-2"
        },
        {
         "jenis": "teks",
@@ -122383,7 +122383,7 @@
         "daftarIdOrang": [
          "X2"
         ],
-        "teks": "Kerabat kedua"
+        "teks": "Kerabat ke-2"
        },
        {
         "jenis": "teks",
@@ -122600,7 +122600,7 @@
         "daftarIdOrang": [
          "SiA"
         ],
-        "teks": "Kerabat kedua"
+        "teks": "Kerabat ke-2"
        },
        {
         "jenis": "teks",
@@ -122633,7 +122633,7 @@
         "daftarIdOrang": [
          "AMA"
         ],
-        "teks": "Kerabat pertama"
+        "teks": "Kerabat ke-1"
        },
        {
         "jenis": "teks",
@@ -122644,7 +122644,7 @@
         "daftarIdOrang": [
          "SiA"
         ],
-        "teks": "kerabat kedua"
+        "teks": "kerabat ke-2"
        },
        {
         "jenis": "teks",
@@ -122704,7 +122704,7 @@
         "daftarIdOrang": [
          "SiA"
         ],
-        "teks": "kerabat kedua"
+        "teks": "kerabat ke-2"
        },
        {
         "jenis": "teks",
@@ -122741,7 +122741,7 @@
         "daftarIdOrang": [
          "SiA"
         ],
-        "teks": "Kerabat kedua"
+        "teks": "Kerabat ke-2"
        },
        {
         "jenis": "teks",
@@ -122784,7 +122784,7 @@
         "daftarIdOrang": [
          "SiA"
         ],
-        "teks": "Kerabat kedua"
+        "teks": "Kerabat ke-2"
        },
        {
         "jenis": "teks",
@@ -122817,7 +122817,7 @@
         "daftarIdOrang": [
          "AMA"
         ],
-        "teks": "Kerabat pertama"
+        "teks": "Kerabat ke-1"
        },
        {
         "jenis": "teks",
@@ -122828,7 +122828,7 @@
         "daftarIdOrang": [
          "SiA"
         ],
-        "teks": "kerabat kedua"
+        "teks": "kerabat ke-2"
        },
        {
         "jenis": "teks",
@@ -122888,7 +122888,7 @@
         "daftarIdOrang": [
          "SiA"
         ],
-        "teks": "kerabat kedua"
+        "teks": "kerabat ke-2"
        },
        {
         "jenis": "teks",
@@ -122925,7 +122925,7 @@
         "daftarIdOrang": [
          "SiA"
         ],
-        "teks": "Kerabat kedua"
+        "teks": "Kerabat ke-2"
        },
        {
         "jenis": "teks",
@@ -123142,7 +123142,7 @@
         "daftarIdOrang": [
          "A1"
         ],
-        "teks": "Kerabat pertama"
+        "teks": "Kerabat ke-1"
        },
        {
         "jenis": "teks",
@@ -123175,7 +123175,7 @@
         "daftarIdOrang": [
          "X2"
         ],
-        "teks": "Kerabat kedua"
+        "teks": "Kerabat ke-2"
        },
        {
         "jenis": "teks",
@@ -123186,7 +123186,7 @@
         "daftarIdOrang": [
          "A1"
         ],
-        "teks": "kerabat pertama"
+        "teks": "kerabat ke-1"
        },
        {
         "jenis": "teks",
@@ -123246,7 +123246,7 @@
         "daftarIdOrang": [
          "A1"
         ],
-        "teks": "kerabat pertama"
+        "teks": "kerabat ke-1"
        },
        {
         "jenis": "teks",
@@ -123283,7 +123283,7 @@
         "daftarIdOrang": [
          "A1"
         ],
-        "teks": "Kerabat pertama"
+        "teks": "Kerabat ke-1"
        },
        {
         "jenis": "teks",
@@ -123326,7 +123326,7 @@
         "daftarIdOrang": [
          "A1"
         ],
-        "teks": "Kerabat pertama"
+        "teks": "Kerabat ke-1"
        },
        {
         "jenis": "teks",
@@ -123359,7 +123359,7 @@
         "daftarIdOrang": [
          "X2"
         ],
-        "teks": "Kerabat kedua"
+        "teks": "Kerabat ke-2"
        },
        {
         "jenis": "teks",
@@ -123370,7 +123370,7 @@
         "daftarIdOrang": [
          "A1"
         ],
-        "teks": "kerabat pertama"
+        "teks": "kerabat ke-1"
        },
        {
         "jenis": "teks",
@@ -123430,7 +123430,7 @@
         "daftarIdOrang": [
          "A1"
         ],
-        "teks": "kerabat pertama"
+        "teks": "kerabat ke-1"
        },
        {
         "jenis": "teks",
@@ -123467,7 +123467,7 @@
         "daftarIdOrang": [
          "A1"
         ],
-        "teks": "Kerabat pertama"
+        "teks": "Kerabat ke-1"
        },
        {
         "jenis": "teks",
@@ -123684,7 +123684,7 @@
         "daftarIdOrang": [
          "A1"
         ],
-        "teks": "Kerabat pertama"
+        "teks": "Kerabat ke-1"
        },
        {
         "jenis": "teks",
@@ -123717,7 +123717,7 @@
         "daftarIdOrang": [
          "A2"
         ],
-        "teks": "Kerabat kedua"
+        "teks": "Kerabat ke-2"
        },
        {
         "jenis": "teks",
@@ -123728,7 +123728,7 @@
         "daftarIdOrang": [
          "A1"
         ],
-        "teks": "kerabat pertama"
+        "teks": "kerabat ke-1"
        },
        {
         "jenis": "teks",
@@ -123788,7 +123788,7 @@
         "daftarIdOrang": [
          "A1"
         ],
-        "teks": "kerabat pertama"
+        "teks": "kerabat ke-1"
        },
        {
         "jenis": "teks",
@@ -123825,7 +123825,7 @@
         "daftarIdOrang": [
          "A1"
         ],
-        "teks": "Kerabat pertama"
+        "teks": "Kerabat ke-1"
        },
        {
         "jenis": "teks",
@@ -123868,7 +123868,7 @@
         "daftarIdOrang": [
          "A1"
         ],
-        "teks": "Kerabat pertama"
+        "teks": "Kerabat ke-1"
        },
        {
         "jenis": "teks",
@@ -123901,7 +123901,7 @@
         "daftarIdOrang": [
          "A2"
         ],
-        "teks": "Kerabat kedua"
+        "teks": "Kerabat ke-2"
        },
        {
         "jenis": "teks",
@@ -123912,7 +123912,7 @@
         "daftarIdOrang": [
          "A1"
         ],
-        "teks": "kerabat pertama"
+        "teks": "kerabat ke-1"
        },
        {
         "jenis": "teks",
@@ -123972,7 +123972,7 @@
         "daftarIdOrang": [
          "A1"
         ],
-        "teks": "kerabat pertama"
+        "teks": "kerabat ke-1"
        },
        {
         "jenis": "teks",
@@ -124009,7 +124009,7 @@
         "daftarIdOrang": [
          "A1"
         ],
-        "teks": "Kerabat pertama"
+        "teks": "Kerabat ke-1"
        },
        {
         "jenis": "teks",
@@ -124226,7 +124226,7 @@
         "daftarIdOrang": [
          "A2"
         ],
-        "teks": "Kerabat kedua"
+        "teks": "Kerabat ke-2"
        },
        {
         "jenis": "teks",
@@ -124259,7 +124259,7 @@
         "daftarIdOrang": [
          "A1"
         ],
-        "teks": "Kerabat pertama"
+        "teks": "Kerabat ke-1"
        },
        {
         "jenis": "teks",
@@ -124270,7 +124270,7 @@
         "daftarIdOrang": [
          "A2"
         ],
-        "teks": "kerabat kedua"
+        "teks": "kerabat ke-2"
        },
        {
         "jenis": "teks",
@@ -124292,7 +124292,7 @@
         "daftarIdOrang": [
          "A3"
         ],
-        "teks": "Kerabat ketiga"
+        "teks": "Kerabat ke-3"
        },
        {
         "jenis": "teks",
@@ -124303,7 +124303,7 @@
         "daftarIdOrang": [
          "A2"
         ],
-        "teks": "kerabat kedua"
+        "teks": "kerabat ke-2"
        },
        {
         "jenis": "teks",
@@ -124363,7 +124363,7 @@
         "daftarIdOrang": [
          "A2"
         ],
-        "teks": "kerabat kedua"
+        "teks": "kerabat ke-2"
        },
        {
         "jenis": "teks",
@@ -124400,7 +124400,7 @@
         "daftarIdOrang": [
          "A2"
         ],
-        "teks": "Kerabat kedua"
+        "teks": "Kerabat ke-2"
        },
        {
         "jenis": "teks",
@@ -124443,7 +124443,7 @@
         "daftarIdOrang": [
          "A2"
         ],
-        "teks": "Kerabat kedua"
+        "teks": "Kerabat ke-2"
        },
        {
         "jenis": "teks",
@@ -124476,7 +124476,7 @@
         "daftarIdOrang": [
          "A1"
         ],
-        "teks": "Kerabat pertama"
+        "teks": "Kerabat ke-1"
        },
        {
         "jenis": "teks",
@@ -124487,7 +124487,7 @@
         "daftarIdOrang": [
          "A2"
         ],
-        "teks": "kerabat kedua"
+        "teks": "kerabat ke-2"
        },
        {
         "jenis": "teks",
@@ -124509,7 +124509,7 @@
         "daftarIdOrang": [
          "A3"
         ],
-        "teks": "Kerabat ketiga"
+        "teks": "Kerabat ke-3"
        },
        {
         "jenis": "teks",
@@ -124520,7 +124520,7 @@
         "daftarIdOrang": [
          "A2"
         ],
-        "teks": "kerabat kedua"
+        "teks": "kerabat ke-2"
        },
        {
         "jenis": "teks",
@@ -124580,7 +124580,7 @@
         "daftarIdOrang": [
          "A2"
         ],
-        "teks": "kerabat kedua"
+        "teks": "kerabat ke-2"
        },
        {
         "jenis": "teks",
@@ -124617,7 +124617,7 @@
         "daftarIdOrang": [
          "A2"
         ],
-        "teks": "Kerabat kedua"
+        "teks": "Kerabat ke-2"
        },
        {
         "jenis": "teks",
@@ -124867,7 +124867,7 @@
         "daftarIdOrang": [
          "AM"
         ],
-        "teks": "Kerabat pertama"
+        "teks": "Kerabat ke-1"
        },
        {
         "jenis": "teks",
@@ -124900,7 +124900,7 @@
         "daftarIdOrang": [
          "A1"
         ],
-        "teks": "Kerabat kedua"
+        "teks": "Kerabat ke-2"
        },
        {
         "jenis": "teks",
@@ -124911,7 +124911,7 @@
         "daftarIdOrang": [
          "AM"
         ],
-        "teks": "kerabat pertama"
+        "teks": "kerabat ke-1"
        },
        {
         "jenis": "teks",
@@ -124971,7 +124971,7 @@
         "daftarIdOrang": [
          "AM"
         ],
-        "teks": "kerabat pertama"
+        "teks": "kerabat ke-1"
        },
        {
         "jenis": "teks",
@@ -125008,7 +125008,7 @@
         "daftarIdOrang": [
          "AM"
         ],
-        "teks": "Kerabat pertama"
+        "teks": "Kerabat ke-1"
        },
        {
         "jenis": "teks",
@@ -125051,7 +125051,7 @@
         "daftarIdOrang": [
          "AM"
         ],
-        "teks": "Kerabat pertama"
+        "teks": "Kerabat ke-1"
        },
        {
         "jenis": "teks",
@@ -125084,7 +125084,7 @@
         "daftarIdOrang": [
          "A1"
         ],
-        "teks": "Kerabat kedua"
+        "teks": "Kerabat ke-2"
        },
        {
         "jenis": "teks",
@@ -125095,7 +125095,7 @@
         "daftarIdOrang": [
          "AM"
         ],
-        "teks": "kerabat pertama"
+        "teks": "kerabat ke-1"
        },
        {
         "jenis": "teks",
@@ -125155,7 +125155,7 @@
         "daftarIdOrang": [
          "AM"
         ],
-        "teks": "kerabat pertama"
+        "teks": "kerabat ke-1"
        },
        {
         "jenis": "teks",
@@ -125192,7 +125192,7 @@
         "daftarIdOrang": [
          "AM"
         ],
-        "teks": "Kerabat pertama"
+        "teks": "Kerabat ke-1"
        },
        {
         "jenis": "teks",
@@ -125409,7 +125409,7 @@
         "daftarIdOrang": [
          "AM"
         ],
-        "teks": "Kerabat pertama"
+        "teks": "Kerabat ke-1"
        },
        {
         "jenis": "teks",
@@ -125442,7 +125442,7 @@
         "daftarIdOrang": [
          "A1"
         ],
-        "teks": "Kerabat kedua"
+        "teks": "Kerabat ke-2"
        },
        {
         "jenis": "teks",
@@ -125531,7 +125531,7 @@
         "daftarIdOrang": [
          "AM"
         ],
-        "teks": "kerabat pertama"
+        "teks": "kerabat ke-1"
        },
        {
         "jenis": "teks",
@@ -125568,7 +125568,7 @@
         "daftarIdOrang": [
          "AM"
         ],
-        "teks": "Kerabat pertama"
+        "teks": "Kerabat ke-1"
        },
        {
         "jenis": "teks",
@@ -125611,7 +125611,7 @@
         "daftarIdOrang": [
          "AM"
         ],
-        "teks": "Kerabat pertama"
+        "teks": "Kerabat ke-1"
        },
        {
         "jenis": "teks",
@@ -125644,7 +125644,7 @@
         "daftarIdOrang": [
          "A1"
         ],
-        "teks": "Kerabat kedua"
+        "teks": "Kerabat ke-2"
        },
        {
         "jenis": "teks",
@@ -125733,7 +125733,7 @@
         "daftarIdOrang": [
          "AM"
         ],
-        "teks": "kerabat pertama"
+        "teks": "kerabat ke-1"
        },
        {
         "jenis": "teks",
@@ -125770,7 +125770,7 @@
         "daftarIdOrang": [
          "AM"
         ],
-        "teks": "Kerabat pertama"
+        "teks": "Kerabat ke-1"
        },
        {
         "jenis": "teks",
@@ -126005,7 +126005,7 @@
         "daftarIdOrang": [
          "BK"
         ],
-        "teks": "Kerabat kedua"
+        "teks": "Kerabat ke-2"
        },
        {
         "jenis": "teks",
@@ -126038,7 +126038,7 @@
         "daftarIdOrang": [
          "BB"
         ],
-        "teks": "Kerabat ketiga"
+        "teks": "Kerabat ke-3"
        },
        {
         "jenis": "teks",
@@ -126071,7 +126071,7 @@
         "daftarIdOrang": [
          "BI"
         ],
-        "teks": "Kerabat keempat"
+        "teks": "Kerabat ke-4"
        },
        {
         "jenis": "teks",
@@ -126104,7 +126104,7 @@
         "daftarIdOrang": [
          "X"
         ],
-        "teks": "Kerabat pertama"
+        "teks": "Kerabat ke-1"
        },
        {
         "jenis": "teks",
@@ -126117,7 +126117,7 @@
          "BB",
          "BI"
         ],
-        "teks": "kerabat kedua, kerabat ketiga, dan kerabat keempat"
+        "teks": "kerabat ke-2, kerabat ke-3, dan kerabat ke-4"
        },
        {
         "jenis": "teks",
@@ -126199,7 +126199,7 @@
         "daftarIdOrang": [
          "BB"
         ],
-        "teks": "kerabat ketiga"
+        "teks": "kerabat ke-3"
        },
        {
         "jenis": "teks",
@@ -126235,7 +126235,7 @@
         "daftarIdOrang": [
          "BI"
         ],
-        "teks": "kerabat keempat"
+        "teks": "kerabat ke-4"
        },
        {
         "jenis": "teks",
@@ -126271,7 +126271,7 @@
         "daftarIdOrang": [
          "BK"
         ],
-        "teks": "kerabat kedua"
+        "teks": "kerabat ke-2"
        },
        {
         "jenis": "teks",
@@ -126308,7 +126308,7 @@
         "daftarIdOrang": [
          "BB"
         ],
-        "teks": "Kerabat ketiga"
+        "teks": "Kerabat ke-3"
        },
        {
         "jenis": "teks",
@@ -126329,7 +126329,7 @@
         "daftarIdOrang": [
          "BI"
         ],
-        "teks": "Kerabat keempat"
+        "teks": "Kerabat ke-4"
        },
        {
         "jenis": "teks",
@@ -126350,7 +126350,7 @@
         "daftarIdOrang": [
          "BK"
         ],
-        "teks": "Kerabat kedua"
+        "teks": "Kerabat ke-2"
        },
        {
         "jenis": "teks",
@@ -126393,7 +126393,7 @@
         "daftarIdOrang": [
          "BK"
         ],
-        "teks": "Kerabat kedua"
+        "teks": "Kerabat ke-2"
        },
        {
         "jenis": "teks",
@@ -126426,7 +126426,7 @@
         "daftarIdOrang": [
          "BB"
         ],
-        "teks": "Kerabat ketiga"
+        "teks": "Kerabat ke-3"
        },
        {
         "jenis": "teks",
@@ -126459,7 +126459,7 @@
         "daftarIdOrang": [
          "BI"
         ],
-        "teks": "Kerabat keempat"
+        "teks": "Kerabat ke-4"
        },
        {
         "jenis": "teks",
@@ -126492,7 +126492,7 @@
         "daftarIdOrang": [
          "X"
         ],
-        "teks": "Kerabat pertama"
+        "teks": "Kerabat ke-1"
        },
        {
         "jenis": "teks",
@@ -126505,7 +126505,7 @@
          "BB",
          "BI"
         ],
-        "teks": "kerabat kedua, kerabat ketiga, dan kerabat keempat"
+        "teks": "kerabat ke-2, kerabat ke-3, dan kerabat ke-4"
        },
        {
         "jenis": "teks",
@@ -126587,7 +126587,7 @@
         "daftarIdOrang": [
          "BB"
         ],
-        "teks": "kerabat ketiga"
+        "teks": "kerabat ke-3"
        },
        {
         "jenis": "teks",
@@ -126623,7 +126623,7 @@
         "daftarIdOrang": [
          "BI"
         ],
-        "teks": "kerabat keempat"
+        "teks": "kerabat ke-4"
        },
        {
         "jenis": "teks",
@@ -126659,7 +126659,7 @@
         "daftarIdOrang": [
          "BK"
         ],
-        "teks": "kerabat kedua"
+        "teks": "kerabat ke-2"
        },
        {
         "jenis": "teks",
@@ -126696,7 +126696,7 @@
         "daftarIdOrang": [
          "BB"
         ],
-        "teks": "Kerabat ketiga"
+        "teks": "Kerabat ke-3"
        },
        {
         "jenis": "teks",
@@ -126717,7 +126717,7 @@
         "daftarIdOrang": [
          "BI"
         ],
-        "teks": "Kerabat keempat"
+        "teks": "Kerabat ke-4"
        },
        {
         "jenis": "teks",
@@ -126738,7 +126738,7 @@
         "daftarIdOrang": [
          "BK"
         ],
-        "teks": "Kerabat kedua"
+        "teks": "Kerabat ke-2"
        },
        {
         "jenis": "teks",
@@ -127159,7 +127159,7 @@
         "daftarIdOrang": [
          "AM1"
         ],
-        "teks": "Kerabat pertama"
+        "teks": "Kerabat ke-1"
        },
        {
         "jenis": "teks",
@@ -127192,7 +127192,7 @@
         "daftarIdOrang": [
          "NS"
         ],
-        "teks": "Kerabat kedua"
+        "teks": "Kerabat ke-2"
        },
        {
         "jenis": "teks",
@@ -127225,7 +127225,7 @@
         "daftarIdOrang": [
          "NP"
         ],
-        "teks": "Kerabat ketiga"
+        "teks": "Kerabat ke-3"
        },
        {
         "jenis": "teks",
@@ -127325,7 +127325,7 @@
         "daftarIdOrang": [
          "NP"
         ],
-        "teks": "kerabat ketiga"
+        "teks": "kerabat ke-3"
        },
        {
         "jenis": "teks",
@@ -127361,7 +127361,7 @@
         "daftarIdOrang": [
          "AM1"
         ],
-        "teks": "kerabat pertama"
+        "teks": "kerabat ke-1"
        },
        {
         "jenis": "teks",
@@ -127398,7 +127398,7 @@
         "daftarIdOrang": [
          "AM1"
         ],
-        "teks": "Kerabat pertama"
+        "teks": "Kerabat ke-1"
        },
        {
         "jenis": "teks",
@@ -127419,7 +127419,7 @@
         "daftarIdOrang": [
          "NP"
         ],
-        "teks": "Kerabat ketiga"
+        "teks": "Kerabat ke-3"
        },
        {
         "jenis": "teks",
@@ -127462,7 +127462,7 @@
         "daftarIdOrang": [
          "AM1"
         ],
-        "teks": "Kerabat pertama"
+        "teks": "Kerabat ke-1"
        },
        {
         "jenis": "teks",
@@ -127495,7 +127495,7 @@
         "daftarIdOrang": [
          "NS"
         ],
-        "teks": "Kerabat kedua"
+        "teks": "Kerabat ke-2"
        },
        {
         "jenis": "teks",
@@ -127528,7 +127528,7 @@
         "daftarIdOrang": [
          "NP"
         ],
-        "teks": "Kerabat ketiga"
+        "teks": "Kerabat ke-3"
        },
        {
         "jenis": "teks",
@@ -127628,7 +127628,7 @@
         "daftarIdOrang": [
          "NP"
         ],
-        "teks": "kerabat ketiga"
+        "teks": "kerabat ke-3"
        },
        {
         "jenis": "teks",
@@ -127664,7 +127664,7 @@
         "daftarIdOrang": [
          "AM1"
         ],
-        "teks": "kerabat pertama"
+        "teks": "kerabat ke-1"
        },
        {
         "jenis": "teks",
@@ -127701,7 +127701,7 @@
         "daftarIdOrang": [
          "AM1"
         ],
-        "teks": "Kerabat pertama"
+        "teks": "Kerabat ke-1"
        },
        {
         "jenis": "teks",
@@ -127722,7 +127722,7 @@
         "daftarIdOrang": [
          "NP"
         ],
-        "teks": "Kerabat ketiga"
+        "teks": "Kerabat ke-3"
        },
        {
         "jenis": "teks",
@@ -128058,7 +128058,7 @@
         "daftarIdOrang": [
          "Z"
         ],
-        "teks": "Kerabat pertama"
+        "teks": "Kerabat ke-1"
        },
        {
         "jenis": "teks",
@@ -128091,7 +128091,7 @@
         "daftarIdOrang": [
          "Z"
         ],
-        "teks": "Kerabat pertama"
+        "teks": "Kerabat ke-1"
        },
        {
         "jenis": "teks",
@@ -128124,7 +128124,7 @@
         "daftarIdOrang": [
          "Y"
         ],
-        "teks": "Kerabat kedua"
+        "teks": "Kerabat ke-2"
        },
        {
         "jenis": "teks",
@@ -128217,7 +128217,7 @@
         "daftarIdOrang": [
          "Z"
         ],
-        "teks": "kerabat pertama"
+        "teks": "kerabat ke-1"
        },
        {
         "jenis": "teks",
@@ -128253,7 +128253,7 @@
         "daftarIdOrang": [
          "Y"
         ],
-        "teks": "kerabat kedua"
+        "teks": "kerabat ke-2"
        },
        {
         "jenis": "teks",
@@ -128289,7 +128289,7 @@
         "daftarIdOrang": [
          "Z"
         ],
-        "teks": "kerabat pertama"
+        "teks": "kerabat ke-1"
        },
        {
         "jenis": "teks",
@@ -128310,7 +128310,7 @@
         "daftarIdOrang": [
          "Z"
         ],
-        "teks": "Kerabat pertama"
+        "teks": "Kerabat ke-1"
        },
        {
         "jenis": "teks",
@@ -128359,7 +128359,7 @@
         "daftarIdOrang": [
          "Y"
         ],
-        "teks": "Kerabat kedua"
+        "teks": "Kerabat ke-2"
        },
        {
         "jenis": "teks",
@@ -128380,7 +128380,7 @@
         "daftarIdOrang": [
          "Z"
         ],
-        "teks": "Kerabat pertama"
+        "teks": "Kerabat ke-1"
        },
        {
         "jenis": "teks",
@@ -128423,7 +128423,7 @@
         "daftarIdOrang": [
          "Z"
         ],
-        "teks": "Kerabat pertama"
+        "teks": "Kerabat ke-1"
        },
        {
         "jenis": "teks",
@@ -128456,7 +128456,7 @@
         "daftarIdOrang": [
          "Z"
         ],
-        "teks": "Kerabat pertama"
+        "teks": "Kerabat ke-1"
        },
        {
         "jenis": "teks",
@@ -128489,7 +128489,7 @@
         "daftarIdOrang": [
          "Y"
         ],
-        "teks": "Kerabat kedua"
+        "teks": "Kerabat ke-2"
        },
        {
         "jenis": "teks",
@@ -128582,7 +128582,7 @@
         "daftarIdOrang": [
          "Z"
         ],
-        "teks": "kerabat pertama"
+        "teks": "kerabat ke-1"
        },
        {
         "jenis": "teks",
@@ -128618,7 +128618,7 @@
         "daftarIdOrang": [
          "Y"
         ],
-        "teks": "kerabat kedua"
+        "teks": "kerabat ke-2"
        },
        {
         "jenis": "teks",
@@ -128654,7 +128654,7 @@
         "daftarIdOrang": [
          "Z"
         ],
-        "teks": "kerabat pertama"
+        "teks": "kerabat ke-1"
        },
        {
         "jenis": "teks",
@@ -128675,7 +128675,7 @@
         "daftarIdOrang": [
          "Z"
         ],
-        "teks": "Kerabat pertama"
+        "teks": "Kerabat ke-1"
        },
        {
         "jenis": "teks",
@@ -128724,7 +128724,7 @@
         "daftarIdOrang": [
          "Y"
         ],
-        "teks": "Kerabat kedua"
+        "teks": "Kerabat ke-2"
        },
        {
         "jenis": "teks",
@@ -128745,7 +128745,7 @@
         "daftarIdOrang": [
          "Z"
         ],
-        "teks": "Kerabat pertama"
+        "teks": "Kerabat ke-1"
        },
        {
         "jenis": "teks",
@@ -130414,7 +130414,7 @@
          "W3",
          "W4"
         ],
-        "teks": "istri pertama, istri kedua, istri ketiga, dan istri keempat"
+        "teks": "istri ke-1, istri ke-2, istri ke-3, dan istri ke-4"
        },
        {
         "jenis": "teks",
@@ -130580,7 +130580,7 @@
         "daftarIdOrang": [
          "W1"
         ],
-        "teks": "Istri pertama"
+        "teks": "Istri ke-1"
        },
        {
         "jenis": "teks",
@@ -130601,7 +130601,7 @@
         "daftarIdOrang": [
          "W2"
         ],
-        "teks": "Istri kedua"
+        "teks": "Istri ke-2"
        },
        {
         "jenis": "teks",
@@ -130622,7 +130622,7 @@
         "daftarIdOrang": [
          "W3"
         ],
-        "teks": "Istri ketiga"
+        "teks": "Istri ke-3"
        },
        {
         "jenis": "teks",
@@ -130643,7 +130643,7 @@
         "daftarIdOrang": [
          "W4"
         ],
-        "teks": "Istri keempat"
+        "teks": "Istri ke-4"
        },
        {
         "jenis": "teks",
@@ -130702,7 +130702,7 @@
          "W3",
          "W4"
         ],
-        "teks": "istri pertama, istri kedua, istri ketiga, dan istri keempat"
+        "teks": "istri ke-1, istri ke-2, istri ke-3, dan istri ke-4"
        },
        {
         "jenis": "teks",
@@ -130868,7 +130868,7 @@
         "daftarIdOrang": [
          "W1"
         ],
-        "teks": "Istri pertama"
+        "teks": "Istri ke-1"
        },
        {
         "jenis": "teks",
@@ -130889,7 +130889,7 @@
         "daftarIdOrang": [
          "W2"
         ],
-        "teks": "Istri kedua"
+        "teks": "Istri ke-2"
        },
        {
         "jenis": "teks",
@@ -130910,7 +130910,7 @@
         "daftarIdOrang": [
          "W3"
         ],
-        "teks": "Istri ketiga"
+        "teks": "Istri ke-3"
        },
        {
         "jenis": "teks",
@@ -130931,7 +130931,7 @@
         "daftarIdOrang": [
          "W4"
         ],
-        "teks": "Istri keempat"
+        "teks": "Istri ke-4"
        },
        {
         "jenis": "teks",
@@ -131264,7 +131264,7 @@
         "daftarIdOrang": [
          "XL"
         ],
-        "teks": "Kerabat pertama"
+        "teks": "Kerabat ke-1"
        },
        {
         "jenis": "teks",
@@ -131297,7 +131297,7 @@
         "daftarIdOrang": [
          "XP"
         ],
-        "teks": "Kerabat kedua"
+        "teks": "Kerabat ke-2"
        },
        {
         "jenis": "teks",
@@ -131369,7 +131369,7 @@
          "XL",
          "XP"
         ],
-        "teks": "kerabat pertama dan kerabat kedua"
+        "teks": "kerabat ke-1 dan kerabat ke-2"
        },
        {
         "jenis": "teks",
@@ -131407,7 +131407,7 @@
         "daftarIdOrang": [
          "XL"
         ],
-        "teks": "Kerabat pertama"
+        "teks": "Kerabat ke-1"
        },
        {
         "jenis": "teks",
@@ -131428,7 +131428,7 @@
         "daftarIdOrang": [
          "XP"
         ],
-        "teks": "Kerabat kedua"
+        "teks": "Kerabat ke-2"
        },
        {
         "jenis": "teks",
@@ -131471,7 +131471,7 @@
         "daftarIdOrang": [
          "XL"
         ],
-        "teks": "Kerabat pertama"
+        "teks": "Kerabat ke-1"
        },
        {
         "jenis": "teks",
@@ -131504,7 +131504,7 @@
         "daftarIdOrang": [
          "XP"
         ],
-        "teks": "Kerabat kedua"
+        "teks": "Kerabat ke-2"
        },
        {
         "jenis": "teks",
@@ -131576,7 +131576,7 @@
          "XL",
          "XP"
         ],
-        "teks": "kerabat pertama dan kerabat kedua"
+        "teks": "kerabat ke-1 dan kerabat ke-2"
        },
        {
         "jenis": "teks",
@@ -131614,7 +131614,7 @@
         "daftarIdOrang": [
          "XL"
         ],
-        "teks": "Kerabat pertama"
+        "teks": "Kerabat ke-1"
        },
        {
         "jenis": "teks",
@@ -131635,7 +131635,7 @@
         "daftarIdOrang": [
          "XP"
         ],
-        "teks": "Kerabat kedua"
+        "teks": "Kerabat ke-2"
        },
        {
         "jenis": "teks",
@@ -131875,7 +131875,7 @@
         "daftarIdOrang": [
          "KH"
         ],
-        "teks": "Kerabat pertama"
+        "teks": "Kerabat ke-1"
        },
        {
         "jenis": "teks",
@@ -131908,7 +131908,7 @@
         "daftarIdOrang": [
          "KL"
         ],
-        "teks": "Kerabat kedua"
+        "teks": "Kerabat ke-2"
        },
        {
         "jenis": "teks",
@@ -131980,7 +131980,7 @@
          "KH",
          "KL"
         ],
-        "teks": "kerabat pertama dan kerabat kedua"
+        "teks": "kerabat ke-1 dan kerabat ke-2"
        },
        {
         "jenis": "teks",
@@ -132018,7 +132018,7 @@
         "daftarIdOrang": [
          "KH"
         ],
-        "teks": "Kerabat pertama"
+        "teks": "Kerabat ke-1"
        },
        {
         "jenis": "teks",
@@ -132039,7 +132039,7 @@
         "daftarIdOrang": [
          "KL"
         ],
-        "teks": "Kerabat kedua"
+        "teks": "Kerabat ke-2"
        },
        {
         "jenis": "teks",
@@ -132082,7 +132082,7 @@
         "daftarIdOrang": [
          "KH"
         ],
-        "teks": "Kerabat pertama"
+        "teks": "Kerabat ke-1"
        },
        {
         "jenis": "teks",
@@ -132115,7 +132115,7 @@
         "daftarIdOrang": [
          "KL"
         ],
-        "teks": "Kerabat kedua"
+        "teks": "Kerabat ke-2"
        },
        {
         "jenis": "teks",
@@ -132187,7 +132187,7 @@
          "KH",
          "KL"
         ],
-        "teks": "kerabat pertama dan kerabat kedua"
+        "teks": "kerabat ke-1 dan kerabat ke-2"
        },
        {
         "jenis": "teks",
@@ -132225,7 +132225,7 @@
         "daftarIdOrang": [
          "KH"
         ],
-        "teks": "Kerabat pertama"
+        "teks": "Kerabat ke-1"
        },
        {
         "jenis": "teks",
@@ -132246,7 +132246,7 @@
         "daftarIdOrang": [
          "KL"
         ],
-        "teks": "Kerabat kedua"
+        "teks": "Kerabat ke-2"
        },
        {
         "jenis": "teks",
@@ -132486,7 +132486,7 @@
         "daftarIdOrang": [
          "NS"
         ],
-        "teks": "Kerabat pertama"
+        "teks": "Kerabat ke-1"
        },
        {
         "jenis": "teks",
@@ -132527,7 +132527,7 @@
         "daftarIdOrang": [
          "X"
         ],
-        "teks": "Kerabat kedua"
+        "teks": "Kerabat ke-2"
        },
        {
         "jenis": "teks",
@@ -132598,7 +132598,7 @@
         "daftarIdOrang": [
          "X"
         ],
-        "teks": "kerabat kedua"
+        "teks": "kerabat ke-2"
        },
        {
         "jenis": "teks",
@@ -132635,7 +132635,7 @@
         "daftarIdOrang": [
          "X"
         ],
-        "teks": "Kerabat kedua"
+        "teks": "Kerabat ke-2"
        },
        {
         "jenis": "teks",
@@ -132678,7 +132678,7 @@
         "daftarIdOrang": [
          "NS"
         ],
-        "teks": "Kerabat pertama"
+        "teks": "Kerabat ke-1"
        },
        {
         "jenis": "teks",
@@ -132719,7 +132719,7 @@
         "daftarIdOrang": [
          "X"
         ],
-        "teks": "Kerabat kedua"
+        "teks": "Kerabat ke-2"
        },
        {
         "jenis": "teks",
@@ -132790,7 +132790,7 @@
         "daftarIdOrang": [
          "X"
         ],
-        "teks": "kerabat kedua"
+        "teks": "kerabat ke-2"
        },
        {
         "jenis": "teks",
@@ -132827,7 +132827,7 @@
         "daftarIdOrang": [
          "X"
         ],
-        "teks": "Kerabat kedua"
+        "teks": "Kerabat ke-2"
        },
        {
         "jenis": "teks",
@@ -133041,7 +133041,7 @@
         "daftarIdOrang": [
          "N1"
         ],
-        "teks": "Kerabat pertama"
+        "teks": "Kerabat ke-1"
        },
        {
         "jenis": "teks",
@@ -133052,7 +133052,7 @@
         "daftarIdOrang": [
          "SiK1"
         ],
-        "teks": "saudara perempuan kandung pertama"
+        "teks": "saudara perempuan kandung ke-1"
        },
        {
         "jenis": "teks",
@@ -133074,7 +133074,7 @@
         "daftarIdOrang": [
          "N2"
         ],
-        "teks": "Kerabat kedua"
+        "teks": "Kerabat ke-2"
        },
        {
         "jenis": "teks",
@@ -133085,7 +133085,7 @@
         "daftarIdOrang": [
          "SiK2"
         ],
-        "teks": "saudara perempuan kandung kedua"
+        "teks": "saudara perempuan kandung ke-2"
        },
        {
         "jenis": "teks",
@@ -133107,7 +133107,7 @@
         "daftarIdOrang": [
          "N3"
         ],
-        "teks": "Kerabat ketiga"
+        "teks": "Kerabat ke-3"
        },
        {
         "jenis": "teks",
@@ -133118,7 +133118,7 @@
         "daftarIdOrang": [
          "SI1"
         ],
-        "teks": "saudara laki-laki seibu pertama"
+        "teks": "saudara laki-laki seibu ke-1"
        },
        {
         "jenis": "teks",
@@ -133140,7 +133140,7 @@
         "daftarIdOrang": [
          "N4"
         ],
-        "teks": "Kerabat keempat"
+        "teks": "Kerabat ke-4"
        },
        {
         "jenis": "teks",
@@ -133151,7 +133151,7 @@
         "daftarIdOrang": [
          "SI2"
         ],
-        "teks": "saudara laki-laki seibu kedua"
+        "teks": "saudara laki-laki seibu ke-2"
        },
        {
         "jenis": "teks",
@@ -133173,7 +133173,7 @@
         "daftarIdOrang": [
          "KL"
         ],
-        "teks": "Kerabat kelima"
+        "teks": "Kerabat ke-5"
        },
        {
         "jenis": "teks",
@@ -133221,7 +133221,7 @@
         "daftarIdOrang": [
          "SI1"
         ],
-        "teks": "saudara laki-laki seibu pertama"
+        "teks": "saudara laki-laki seibu ke-1"
        },
        {
         "jenis": "teks",
@@ -133232,7 +133232,7 @@
         "daftarIdOrang": [
          "SI2"
         ],
-        "teks": "saudara laki-laki seibu kedua"
+        "teks": "saudara laki-laki seibu ke-2"
        },
        {
         "jenis": "teks",
@@ -133243,7 +133243,7 @@
         "daftarIdOrang": [
          "SiK1"
         ],
-        "teks": "saudara perempuan kandung pertama"
+        "teks": "saudara perempuan kandung ke-1"
        },
        {
         "jenis": "teks",
@@ -133254,7 +133254,7 @@
         "daftarIdOrang": [
          "SiK2"
         ],
-        "teks": "saudara perempuan kandung kedua"
+        "teks": "saudara perempuan kandung ke-2"
        },
        {
         "jenis": "teks",
@@ -133299,7 +133299,7 @@
         "daftarIdOrang": [
          "KL"
         ],
-        "teks": "kerabat kelima"
+        "teks": "kerabat ke-5"
        },
        {
         "jenis": "teks",
@@ -133324,7 +133324,7 @@
         "daftarIdOrang": [
          "SI1"
         ],
-        "teks": "saudara laki-laki seibu pertama"
+        "teks": "saudara laki-laki seibu ke-1"
        },
        {
         "jenis": "teks",
@@ -133335,7 +133335,7 @@
         "daftarIdOrang": [
          "N3"
         ],
-        "teks": "kerabat ketiga"
+        "teks": "kerabat ke-3"
        },
        {
         "jenis": "teks",
@@ -133360,7 +133360,7 @@
         "daftarIdOrang": [
          "SI2"
         ],
-        "teks": "saudara laki-laki seibu kedua"
+        "teks": "saudara laki-laki seibu ke-2"
        },
        {
         "jenis": "teks",
@@ -133371,7 +133371,7 @@
         "daftarIdOrang": [
          "N4"
         ],
-        "teks": "kerabat keempat"
+        "teks": "kerabat ke-4"
        },
        {
         "jenis": "teks",
@@ -133396,7 +133396,7 @@
         "daftarIdOrang": [
          "SiK1"
         ],
-        "teks": "saudara perempuan kandung pertama"
+        "teks": "saudara perempuan kandung ke-1"
        },
        {
         "jenis": "teks",
@@ -133407,7 +133407,7 @@
         "daftarIdOrang": [
          "N1"
         ],
-        "teks": "kerabat pertama"
+        "teks": "kerabat ke-1"
        },
        {
         "jenis": "teks",
@@ -133432,7 +133432,7 @@
         "daftarIdOrang": [
          "SiK2"
         ],
-        "teks": "saudara perempuan kandung kedua"
+        "teks": "saudara perempuan kandung ke-2"
        },
        {
         "jenis": "teks",
@@ -133443,7 +133443,7 @@
         "daftarIdOrang": [
          "N2"
         ],
-        "teks": "kerabat kedua"
+        "teks": "kerabat ke-2"
        },
        {
         "jenis": "teks",
@@ -133480,7 +133480,7 @@
         "daftarIdOrang": [
          "KL"
         ],
-        "teks": "Kerabat kelima"
+        "teks": "Kerabat ke-5"
        },
        {
         "jenis": "teks",
@@ -133501,7 +133501,7 @@
         "daftarIdOrang": [
          "N1"
         ],
-        "teks": "Kerabat pertama"
+        "teks": "Kerabat ke-1"
        },
        {
         "jenis": "teks",
@@ -133522,7 +133522,7 @@
         "daftarIdOrang": [
          "N2"
         ],
-        "teks": "Kerabat kedua"
+        "teks": "Kerabat ke-2"
        },
        {
         "jenis": "teks",
@@ -133543,7 +133543,7 @@
         "daftarIdOrang": [
          "N3"
         ],
-        "teks": "Kerabat ketiga"
+        "teks": "Kerabat ke-3"
        },
        {
         "jenis": "teks",
@@ -133564,7 +133564,7 @@
         "daftarIdOrang": [
          "N4"
         ],
-        "teks": "Kerabat keempat"
+        "teks": "Kerabat ke-4"
        },
        {
         "jenis": "teks",
@@ -133607,7 +133607,7 @@
         "daftarIdOrang": [
          "N1"
         ],
-        "teks": "Kerabat pertama"
+        "teks": "Kerabat ke-1"
        },
        {
         "jenis": "teks",
@@ -133618,7 +133618,7 @@
         "daftarIdOrang": [
          "SiK1"
         ],
-        "teks": "saudara perempuan kandung pertama"
+        "teks": "saudara perempuan kandung ke-1"
        },
        {
         "jenis": "teks",
@@ -133640,7 +133640,7 @@
         "daftarIdOrang": [
          "N2"
         ],
-        "teks": "Kerabat kedua"
+        "teks": "Kerabat ke-2"
        },
        {
         "jenis": "teks",
@@ -133651,7 +133651,7 @@
         "daftarIdOrang": [
          "SiK2"
         ],
-        "teks": "saudara perempuan kandung kedua"
+        "teks": "saudara perempuan kandung ke-2"
        },
        {
         "jenis": "teks",
@@ -133673,7 +133673,7 @@
         "daftarIdOrang": [
          "N3"
         ],
-        "teks": "Kerabat ketiga"
+        "teks": "Kerabat ke-3"
        },
        {
         "jenis": "teks",
@@ -133684,7 +133684,7 @@
         "daftarIdOrang": [
          "SI1"
         ],
-        "teks": "saudara laki-laki seibu pertama"
+        "teks": "saudara laki-laki seibu ke-1"
        },
        {
         "jenis": "teks",
@@ -133706,7 +133706,7 @@
         "daftarIdOrang": [
          "N4"
         ],
-        "teks": "Kerabat keempat"
+        "teks": "Kerabat ke-4"
        },
        {
         "jenis": "teks",
@@ -133717,7 +133717,7 @@
         "daftarIdOrang": [
          "SI2"
         ],
-        "teks": "saudara laki-laki seibu kedua"
+        "teks": "saudara laki-laki seibu ke-2"
        },
        {
         "jenis": "teks",
@@ -133739,7 +133739,7 @@
         "daftarIdOrang": [
          "KL"
         ],
-        "teks": "Kerabat kelima"
+        "teks": "Kerabat ke-5"
        },
        {
         "jenis": "teks",
@@ -133787,7 +133787,7 @@
         "daftarIdOrang": [
          "SI1"
         ],
-        "teks": "saudara laki-laki seibu pertama"
+        "teks": "saudara laki-laki seibu ke-1"
        },
        {
         "jenis": "teks",
@@ -133798,7 +133798,7 @@
         "daftarIdOrang": [
          "SI2"
         ],
-        "teks": "saudara laki-laki seibu kedua"
+        "teks": "saudara laki-laki seibu ke-2"
        },
        {
         "jenis": "teks",
@@ -133809,7 +133809,7 @@
         "daftarIdOrang": [
          "SiK1"
         ],
-        "teks": "saudara perempuan kandung pertama"
+        "teks": "saudara perempuan kandung ke-1"
        },
        {
         "jenis": "teks",
@@ -133820,7 +133820,7 @@
         "daftarIdOrang": [
          "SiK2"
         ],
-        "teks": "saudara perempuan kandung kedua"
+        "teks": "saudara perempuan kandung ke-2"
        },
        {
         "jenis": "teks",
@@ -133865,7 +133865,7 @@
         "daftarIdOrang": [
          "KL"
         ],
-        "teks": "kerabat kelima"
+        "teks": "kerabat ke-5"
        },
        {
         "jenis": "teks",
@@ -133890,7 +133890,7 @@
         "daftarIdOrang": [
          "SI1"
         ],
-        "teks": "saudara laki-laki seibu pertama"
+        "teks": "saudara laki-laki seibu ke-1"
        },
        {
         "jenis": "teks",
@@ -133901,7 +133901,7 @@
         "daftarIdOrang": [
          "N3"
         ],
-        "teks": "kerabat ketiga"
+        "teks": "kerabat ke-3"
        },
        {
         "jenis": "teks",
@@ -133926,7 +133926,7 @@
         "daftarIdOrang": [
          "SI2"
         ],
-        "teks": "saudara laki-laki seibu kedua"
+        "teks": "saudara laki-laki seibu ke-2"
        },
        {
         "jenis": "teks",
@@ -133937,7 +133937,7 @@
         "daftarIdOrang": [
          "N4"
         ],
-        "teks": "kerabat keempat"
+        "teks": "kerabat ke-4"
        },
        {
         "jenis": "teks",
@@ -133962,7 +133962,7 @@
         "daftarIdOrang": [
          "SiK1"
         ],
-        "teks": "saudara perempuan kandung pertama"
+        "teks": "saudara perempuan kandung ke-1"
        },
        {
         "jenis": "teks",
@@ -133973,7 +133973,7 @@
         "daftarIdOrang": [
          "N1"
         ],
-        "teks": "kerabat pertama"
+        "teks": "kerabat ke-1"
        },
        {
         "jenis": "teks",
@@ -133998,7 +133998,7 @@
         "daftarIdOrang": [
          "SiK2"
         ],
-        "teks": "saudara perempuan kandung kedua"
+        "teks": "saudara perempuan kandung ke-2"
        },
        {
         "jenis": "teks",
@@ -134009,7 +134009,7 @@
         "daftarIdOrang": [
          "N2"
         ],
-        "teks": "kerabat kedua"
+        "teks": "kerabat ke-2"
        },
        {
         "jenis": "teks",
@@ -134046,7 +134046,7 @@
         "daftarIdOrang": [
          "KL"
         ],
-        "teks": "Kerabat kelima"
+        "teks": "Kerabat ke-5"
        },
        {
         "jenis": "teks",
@@ -134067,7 +134067,7 @@
         "daftarIdOrang": [
          "N1"
         ],
-        "teks": "Kerabat pertama"
+        "teks": "Kerabat ke-1"
        },
        {
         "jenis": "teks",
@@ -134088,7 +134088,7 @@
         "daftarIdOrang": [
          "N2"
         ],
-        "teks": "Kerabat kedua"
+        "teks": "Kerabat ke-2"
        },
        {
         "jenis": "teks",
@@ -134109,7 +134109,7 @@
         "daftarIdOrang": [
          "N3"
         ],
-        "teks": "Kerabat ketiga"
+        "teks": "Kerabat ke-3"
        },
        {
         "jenis": "teks",
@@ -134130,7 +134130,7 @@
         "daftarIdOrang": [
          "N4"
         ],
-        "teks": "Kerabat keempat"
+        "teks": "Kerabat ke-4"
        },
        {
         "jenis": "teks",
@@ -134729,7 +134729,7 @@
         "daftarIdOrang": [
          "XL"
         ],
-        "teks": "Kerabat pertama"
+        "teks": "Kerabat ke-1"
        },
        {
         "jenis": "teks",
@@ -134762,7 +134762,7 @@
         "daftarIdOrang": [
          "XP"
         ],
-        "teks": "Kerabat kedua"
+        "teks": "Kerabat ke-2"
        },
        {
         "jenis": "teks",
@@ -134834,7 +134834,7 @@
          "XL",
          "XP"
         ],
-        "teks": "kerabat pertama dan kerabat kedua"
+        "teks": "kerabat ke-1 dan kerabat ke-2"
        },
        {
         "jenis": "teks",
@@ -134872,7 +134872,7 @@
         "daftarIdOrang": [
          "XL"
         ],
-        "teks": "Kerabat pertama"
+        "teks": "Kerabat ke-1"
        },
        {
         "jenis": "teks",
@@ -134893,7 +134893,7 @@
         "daftarIdOrang": [
          "XP"
         ],
-        "teks": "Kerabat kedua"
+        "teks": "Kerabat ke-2"
        },
        {
         "jenis": "teks",
@@ -134936,7 +134936,7 @@
         "daftarIdOrang": [
          "XL"
         ],
-        "teks": "Kerabat pertama"
+        "teks": "Kerabat ke-1"
        },
        {
         "jenis": "teks",
@@ -134969,7 +134969,7 @@
         "daftarIdOrang": [
          "XP"
         ],
-        "teks": "Kerabat kedua"
+        "teks": "Kerabat ke-2"
        },
        {
         "jenis": "teks",
@@ -135041,7 +135041,7 @@
          "XL",
          "XP"
         ],
-        "teks": "kerabat pertama dan kerabat kedua"
+        "teks": "kerabat ke-1 dan kerabat ke-2"
        },
        {
         "jenis": "teks",
@@ -135079,7 +135079,7 @@
         "daftarIdOrang": [
          "XL"
         ],
-        "teks": "Kerabat pertama"
+        "teks": "Kerabat ke-1"
        },
        {
         "jenis": "teks",
@@ -135100,7 +135100,7 @@
         "daftarIdOrang": [
          "XP"
         ],
-        "teks": "Kerabat kedua"
+        "teks": "Kerabat ke-2"
        },
        {
         "jenis": "teks",
@@ -135340,7 +135340,7 @@
         "daftarIdOrang": [
          "SD"
         ],
-        "teks": "Kerabat pertama"
+        "teks": "Kerabat ke-1"
        },
        {
         "jenis": "teks",
@@ -135373,7 +135373,7 @@
         "daftarIdOrang": [
          "DS"
         ],
-        "teks": "Kerabat kedua"
+        "teks": "Kerabat ke-2"
        },
        {
         "jenis": "teks",
@@ -135444,7 +135444,7 @@
         "daftarIdOrang": [
          "SD"
         ],
-        "teks": "kerabat pertama"
+        "teks": "kerabat ke-1"
        },
        {
         "jenis": "teks",
@@ -135481,7 +135481,7 @@
         "daftarIdOrang": [
          "SD"
         ],
-        "teks": "Kerabat pertama"
+        "teks": "Kerabat ke-1"
        },
        {
         "jenis": "teks",
@@ -135524,7 +135524,7 @@
         "daftarIdOrang": [
          "SD"
         ],
-        "teks": "Kerabat pertama"
+        "teks": "Kerabat ke-1"
        },
        {
         "jenis": "teks",
@@ -135557,7 +135557,7 @@
         "daftarIdOrang": [
          "DS"
         ],
-        "teks": "Kerabat kedua"
+        "teks": "Kerabat ke-2"
        },
        {
         "jenis": "teks",
@@ -135628,7 +135628,7 @@
         "daftarIdOrang": [
          "SD"
         ],
-        "teks": "kerabat pertama"
+        "teks": "kerabat ke-1"
        },
        {
         "jenis": "teks",
@@ -135665,7 +135665,7 @@
         "daftarIdOrang": [
          "SD"
         ],
-        "teks": "Kerabat pertama"
+        "teks": "Kerabat ke-1"
        },
        {
         "jenis": "teks",
@@ -136349,7 +136349,7 @@
         "daftarIdOrang": [
          "XL"
         ],
-        "teks": "Kerabat pertama"
+        "teks": "Kerabat ke-1"
        },
        {
         "jenis": "teks",
@@ -136382,7 +136382,7 @@
         "daftarIdOrang": [
          "XP"
         ],
-        "teks": "Kerabat kedua"
+        "teks": "Kerabat ke-2"
        },
        {
         "jenis": "teks",
@@ -136454,7 +136454,7 @@
          "XL",
          "XP"
         ],
-        "teks": "kerabat pertama dan kerabat kedua"
+        "teks": "kerabat ke-1 dan kerabat ke-2"
        },
        {
         "jenis": "teks",
@@ -136492,7 +136492,7 @@
         "daftarIdOrang": [
          "XL"
         ],
-        "teks": "Kerabat pertama"
+        "teks": "Kerabat ke-1"
        },
        {
         "jenis": "teks",
@@ -136513,7 +136513,7 @@
         "daftarIdOrang": [
          "XP"
         ],
-        "teks": "Kerabat kedua"
+        "teks": "Kerabat ke-2"
        },
        {
         "jenis": "teks",
@@ -136580,7 +136580,7 @@
         "daftarIdOrang": [
          "XL"
         ],
-        "teks": "Kerabat pertama"
+        "teks": "Kerabat ke-1"
        },
        {
         "jenis": "teks",
@@ -136613,7 +136613,7 @@
         "daftarIdOrang": [
          "XP"
         ],
-        "teks": "Kerabat kedua"
+        "teks": "Kerabat ke-2"
        },
        {
         "jenis": "teks",
@@ -136685,7 +136685,7 @@
          "XL",
          "XP"
         ],
-        "teks": "kerabat pertama dan kerabat kedua"
+        "teks": "kerabat ke-1 dan kerabat ke-2"
        },
        {
         "jenis": "teks",
@@ -136723,7 +136723,7 @@
         "daftarIdOrang": [
          "XL"
         ],
-        "teks": "Kerabat pertama"
+        "teks": "Kerabat ke-1"
        },
        {
         "jenis": "teks",
@@ -136744,7 +136744,7 @@
         "daftarIdOrang": [
          "XP"
         ],
-        "teks": "Kerabat kedua"
+        "teks": "Kerabat ke-2"
        },
        {
         "jenis": "teks",
@@ -137017,7 +137017,7 @@
         "daftarIdOrang": [
          "KH"
         ],
-        "teks": "Kerabat pertama"
+        "teks": "Kerabat ke-1"
        },
        {
         "jenis": "teks",
@@ -137050,7 +137050,7 @@
         "daftarIdOrang": [
          "KL"
         ],
-        "teks": "Kerabat kedua"
+        "teks": "Kerabat ke-2"
        },
        {
         "jenis": "teks",
@@ -137122,7 +137122,7 @@
          "KH",
          "KL"
         ],
-        "teks": "kerabat pertama dan kerabat kedua"
+        "teks": "kerabat ke-1 dan kerabat ke-2"
        },
        {
         "jenis": "teks",
@@ -137160,7 +137160,7 @@
         "daftarIdOrang": [
          "KH"
         ],
-        "teks": "Kerabat pertama"
+        "teks": "Kerabat ke-1"
        },
        {
         "jenis": "teks",
@@ -137181,7 +137181,7 @@
         "daftarIdOrang": [
          "KL"
         ],
-        "teks": "Kerabat kedua"
+        "teks": "Kerabat ke-2"
        },
        {
         "jenis": "teks",
@@ -137233,7 +137233,7 @@
         "daftarIdOrang": [
          "KH"
         ],
-        "teks": "Kerabat pertama"
+        "teks": "Kerabat ke-1"
        },
        {
         "jenis": "teks",
@@ -137266,7 +137266,7 @@
         "daftarIdOrang": [
          "KL"
         ],
-        "teks": "Kerabat kedua"
+        "teks": "Kerabat ke-2"
        },
        {
         "jenis": "teks",
@@ -137338,7 +137338,7 @@
          "KH",
          "KL"
         ],
-        "teks": "kerabat pertama dan kerabat kedua"
+        "teks": "kerabat ke-1 dan kerabat ke-2"
        },
        {
         "jenis": "teks",
@@ -137376,7 +137376,7 @@
         "daftarIdOrang": [
          "KH"
         ],
-        "teks": "Kerabat pertama"
+        "teks": "Kerabat ke-1"
        },
        {
         "jenis": "teks",
@@ -137397,7 +137397,7 @@
         "daftarIdOrang": [
          "KL"
         ],
-        "teks": "Kerabat kedua"
+        "teks": "Kerabat ke-2"
        },
        {
         "jenis": "teks",
@@ -137646,7 +137646,7 @@
         "daftarIdOrang": [
          "XL"
         ],
-        "teks": "Kerabat pertama"
+        "teks": "Kerabat ke-1"
        },
        {
         "jenis": "teks",
@@ -137679,7 +137679,7 @@
         "daftarIdOrang": [
          "XP"
         ],
-        "teks": "Kerabat kedua"
+        "teks": "Kerabat ke-2"
        },
        {
         "jenis": "teks",
@@ -137751,7 +137751,7 @@
          "XL",
          "XP"
         ],
-        "teks": "kerabat pertama dan kerabat kedua"
+        "teks": "kerabat ke-1 dan kerabat ke-2"
        },
        {
         "jenis": "teks",
@@ -137789,7 +137789,7 @@
         "daftarIdOrang": [
          "XL"
         ],
-        "teks": "Kerabat pertama"
+        "teks": "Kerabat ke-1"
        },
        {
         "jenis": "teks",
@@ -137810,7 +137810,7 @@
         "daftarIdOrang": [
          "XP"
         ],
-        "teks": "Kerabat kedua"
+        "teks": "Kerabat ke-2"
        },
        {
         "jenis": "teks",
@@ -137853,7 +137853,7 @@
         "daftarIdOrang": [
          "XL"
         ],
-        "teks": "Kerabat pertama"
+        "teks": "Kerabat ke-1"
        },
        {
         "jenis": "teks",
@@ -137886,7 +137886,7 @@
         "daftarIdOrang": [
          "XP"
         ],
-        "teks": "Kerabat kedua"
+        "teks": "Kerabat ke-2"
        },
        {
         "jenis": "teks",
@@ -137958,7 +137958,7 @@
          "XL",
          "XP"
         ],
-        "teks": "kerabat pertama dan kerabat kedua"
+        "teks": "kerabat ke-1 dan kerabat ke-2"
        },
        {
         "jenis": "teks",
@@ -137996,7 +137996,7 @@
         "daftarIdOrang": [
          "XL"
         ],
-        "teks": "Kerabat pertama"
+        "teks": "Kerabat ke-1"
        },
        {
         "jenis": "teks",
@@ -138017,7 +138017,7 @@
         "daftarIdOrang": [
          "XP"
         ],
-        "teks": "Kerabat kedua"
+        "teks": "Kerabat ke-2"
        },
        {
         "jenis": "teks",
@@ -138281,7 +138281,7 @@
         "daftarIdOrang": [
          "XL"
         ],
-        "teks": "Kerabat pertama"
+        "teks": "Kerabat ke-1"
        },
        {
         "jenis": "teks",
@@ -138314,7 +138314,7 @@
         "daftarIdOrang": [
          "XP"
         ],
-        "teks": "Kerabat kedua"
+        "teks": "Kerabat ke-2"
        },
        {
         "jenis": "teks",
@@ -138386,7 +138386,7 @@
          "XL",
          "XP"
         ],
-        "teks": "kerabat pertama dan kerabat kedua"
+        "teks": "kerabat ke-1 dan kerabat ke-2"
        },
        {
         "jenis": "teks",
@@ -138424,7 +138424,7 @@
         "daftarIdOrang": [
          "XL"
         ],
-        "teks": "Kerabat pertama"
+        "teks": "Kerabat ke-1"
        },
        {
         "jenis": "teks",
@@ -138445,7 +138445,7 @@
         "daftarIdOrang": [
          "XP"
         ],
-        "teks": "Kerabat kedua"
+        "teks": "Kerabat ke-2"
        },
        {
         "jenis": "teks",
@@ -138512,7 +138512,7 @@
         "daftarIdOrang": [
          "XL"
         ],
-        "teks": "Kerabat pertama"
+        "teks": "Kerabat ke-1"
        },
        {
         "jenis": "teks",
@@ -138545,7 +138545,7 @@
         "daftarIdOrang": [
          "XP"
         ],
-        "teks": "Kerabat kedua"
+        "teks": "Kerabat ke-2"
        },
        {
         "jenis": "teks",
@@ -138617,7 +138617,7 @@
          "XL",
          "XP"
         ],
-        "teks": "kerabat pertama dan kerabat kedua"
+        "teks": "kerabat ke-1 dan kerabat ke-2"
        },
        {
         "jenis": "teks",
@@ -138655,7 +138655,7 @@
         "daftarIdOrang": [
          "XL"
         ],
-        "teks": "Kerabat pertama"
+        "teks": "Kerabat ke-1"
        },
        {
         "jenis": "teks",
@@ -138676,7 +138676,7 @@
         "daftarIdOrang": [
          "XP"
         ],
-        "teks": "Kerabat kedua"
+        "teks": "Kerabat ke-2"
        },
        {
         "jenis": "teks",
@@ -138940,7 +138940,7 @@
         "daftarIdOrang": [
          "X2"
         ],
-        "teks": "Kerabat kedua"
+        "teks": "Kerabat ke-2"
        },
        {
         "jenis": "teks",
@@ -138973,7 +138973,7 @@
         "daftarIdOrang": [
          "X1"
         ],
-        "teks": "Kerabat pertama"
+        "teks": "Kerabat ke-1"
        },
        {
         "jenis": "teks",
@@ -138984,7 +138984,7 @@
         "daftarIdOrang": [
          "X2"
         ],
-        "teks": "kerabat kedua"
+        "teks": "kerabat ke-2"
        },
        {
         "jenis": "teks",
@@ -139044,7 +139044,7 @@
         "daftarIdOrang": [
          "X2"
         ],
-        "teks": "kerabat kedua"
+        "teks": "kerabat ke-2"
        },
        {
         "jenis": "teks",
@@ -139081,7 +139081,7 @@
         "daftarIdOrang": [
          "X2"
         ],
-        "teks": "Kerabat kedua"
+        "teks": "Kerabat ke-2"
        },
        {
         "jenis": "teks",
@@ -139124,7 +139124,7 @@
         "daftarIdOrang": [
          "X2"
         ],
-        "teks": "Kerabat kedua"
+        "teks": "Kerabat ke-2"
        },
        {
         "jenis": "teks",
@@ -139157,7 +139157,7 @@
         "daftarIdOrang": [
          "X1"
         ],
-        "teks": "Kerabat pertama"
+        "teks": "Kerabat ke-1"
        },
        {
         "jenis": "teks",
@@ -139168,7 +139168,7 @@
         "daftarIdOrang": [
          "X2"
         ],
-        "teks": "kerabat kedua"
+        "teks": "kerabat ke-2"
        },
        {
         "jenis": "teks",
@@ -139228,7 +139228,7 @@
         "daftarIdOrang": [
          "X2"
         ],
-        "teks": "kerabat kedua"
+        "teks": "kerabat ke-2"
        },
        {
         "jenis": "teks",
@@ -139265,7 +139265,7 @@
         "daftarIdOrang": [
          "X2"
         ],
-        "teks": "Kerabat kedua"
+        "teks": "Kerabat ke-2"
        },
        {
         "jenis": "teks",
@@ -139491,7 +139491,7 @@
         "daftarIdOrang": [
          "X1"
         ],
-        "teks": "Kerabat pertama"
+        "teks": "Kerabat ke-1"
        },
        {
         "jenis": "teks",
@@ -139524,7 +139524,7 @@
         "daftarIdOrang": [
          "X2"
         ],
-        "teks": "Kerabat kedua"
+        "teks": "Kerabat ke-2"
        },
        {
         "jenis": "teks",
@@ -139606,7 +139606,7 @@
         "daftarIdOrang": [
          "X1"
         ],
-        "teks": "kerabat pertama"
+        "teks": "kerabat ke-1"
        },
        {
         "jenis": "teks",
@@ -139642,7 +139642,7 @@
         "daftarIdOrang": [
          "X2"
         ],
-        "teks": "kerabat kedua"
+        "teks": "kerabat ke-2"
        },
        {
         "jenis": "teks",
@@ -139679,7 +139679,7 @@
         "daftarIdOrang": [
          "X1"
         ],
-        "teks": "Kerabat pertama"
+        "teks": "Kerabat ke-1"
        },
        {
         "jenis": "teks",
@@ -139700,7 +139700,7 @@
         "daftarIdOrang": [
          "X2"
         ],
-        "teks": "Kerabat kedua"
+        "teks": "Kerabat ke-2"
        },
        {
         "jenis": "teks",
@@ -139752,7 +139752,7 @@
         "daftarIdOrang": [
          "X1"
         ],
-        "teks": "Kerabat pertama"
+        "teks": "Kerabat ke-1"
        },
        {
         "jenis": "teks",
@@ -139785,7 +139785,7 @@
         "daftarIdOrang": [
          "X2"
         ],
-        "teks": "Kerabat kedua"
+        "teks": "Kerabat ke-2"
        },
        {
         "jenis": "teks",
@@ -139867,7 +139867,7 @@
         "daftarIdOrang": [
          "X1"
         ],
-        "teks": "kerabat pertama"
+        "teks": "kerabat ke-1"
        },
        {
         "jenis": "teks",
@@ -139903,7 +139903,7 @@
         "daftarIdOrang": [
          "X2"
         ],
-        "teks": "kerabat kedua"
+        "teks": "kerabat ke-2"
        },
        {
         "jenis": "teks",
@@ -139940,7 +139940,7 @@
         "daftarIdOrang": [
          "X1"
         ],
-        "teks": "Kerabat pertama"
+        "teks": "Kerabat ke-1"
        },
        {
         "jenis": "teks",
@@ -139961,7 +139961,7 @@
         "daftarIdOrang": [
          "X2"
         ],
-        "teks": "Kerabat kedua"
+        "teks": "Kerabat ke-2"
        },
        {
         "jenis": "teks",
@@ -140255,7 +140255,7 @@
         "daftarIdOrang": [
          "A1"
         ],
-        "teks": "Kerabat pertama"
+        "teks": "Kerabat ke-1"
        },
        {
         "jenis": "teks",
@@ -140288,7 +140288,7 @@
         "daftarIdOrang": [
          "X2"
         ],
-        "teks": "Kerabat kedua"
+        "teks": "Kerabat ke-2"
        },
        {
         "jenis": "teks",
@@ -140299,7 +140299,7 @@
         "daftarIdOrang": [
          "A1"
         ],
-        "teks": "kerabat pertama"
+        "teks": "kerabat ke-1"
        },
        {
         "jenis": "teks",
@@ -140359,7 +140359,7 @@
         "daftarIdOrang": [
          "A1"
         ],
-        "teks": "kerabat pertama"
+        "teks": "kerabat ke-1"
        },
        {
         "jenis": "teks",
@@ -140396,7 +140396,7 @@
         "daftarIdOrang": [
          "A1"
         ],
-        "teks": "Kerabat pertama"
+        "teks": "Kerabat ke-1"
        },
        {
         "jenis": "teks",
@@ -140439,7 +140439,7 @@
         "daftarIdOrang": [
          "A1"
         ],
-        "teks": "Kerabat pertama"
+        "teks": "Kerabat ke-1"
        },
        {
         "jenis": "teks",
@@ -140472,7 +140472,7 @@
         "daftarIdOrang": [
          "X2"
         ],
-        "teks": "Kerabat kedua"
+        "teks": "Kerabat ke-2"
        },
        {
         "jenis": "teks",
@@ -140483,7 +140483,7 @@
         "daftarIdOrang": [
          "A1"
         ],
-        "teks": "kerabat pertama"
+        "teks": "kerabat ke-1"
        },
        {
         "jenis": "teks",
@@ -140543,7 +140543,7 @@
         "daftarIdOrang": [
          "A1"
         ],
-        "teks": "kerabat pertama"
+        "teks": "kerabat ke-1"
        },
        {
         "jenis": "teks",
@@ -140580,7 +140580,7 @@
         "daftarIdOrang": [
          "A1"
         ],
-        "teks": "Kerabat pertama"
+        "teks": "Kerabat ke-1"
        },
        {
         "jenis": "teks",
@@ -140806,7 +140806,7 @@
         "daftarIdOrang": [
          "A1"
         ],
-        "teks": "Kerabat pertama"
+        "teks": "Kerabat ke-1"
        },
        {
         "jenis": "teks",
@@ -140839,7 +140839,7 @@
         "daftarIdOrang": [
          "X2"
         ],
-        "teks": "Kerabat kedua"
+        "teks": "Kerabat ke-2"
        },
        {
         "jenis": "teks",
@@ -140921,7 +140921,7 @@
         "daftarIdOrang": [
          "A1"
         ],
-        "teks": "kerabat pertama"
+        "teks": "kerabat ke-1"
        },
        {
         "jenis": "teks",
@@ -140957,7 +140957,7 @@
         "daftarIdOrang": [
          "X2"
         ],
-        "teks": "kerabat kedua"
+        "teks": "kerabat ke-2"
        },
        {
         "jenis": "teks",
@@ -140994,7 +140994,7 @@
         "daftarIdOrang": [
          "A1"
         ],
-        "teks": "Kerabat pertama"
+        "teks": "Kerabat ke-1"
        },
        {
         "jenis": "teks",
@@ -141015,7 +141015,7 @@
         "daftarIdOrang": [
          "X2"
         ],
-        "teks": "Kerabat kedua"
+        "teks": "Kerabat ke-2"
        },
        {
         "jenis": "teks",
@@ -141067,7 +141067,7 @@
         "daftarIdOrang": [
          "A1"
         ],
-        "teks": "Kerabat pertama"
+        "teks": "Kerabat ke-1"
        },
        {
         "jenis": "teks",
@@ -141100,7 +141100,7 @@
         "daftarIdOrang": [
          "X2"
         ],
-        "teks": "Kerabat kedua"
+        "teks": "Kerabat ke-2"
        },
        {
         "jenis": "teks",
@@ -141182,7 +141182,7 @@
         "daftarIdOrang": [
          "A1"
         ],
-        "teks": "kerabat pertama"
+        "teks": "kerabat ke-1"
        },
        {
         "jenis": "teks",
@@ -141218,7 +141218,7 @@
         "daftarIdOrang": [
          "X2"
         ],
-        "teks": "kerabat kedua"
+        "teks": "kerabat ke-2"
        },
        {
         "jenis": "teks",
@@ -141255,7 +141255,7 @@
         "daftarIdOrang": [
          "A1"
         ],
-        "teks": "Kerabat pertama"
+        "teks": "Kerabat ke-1"
        },
        {
         "jenis": "teks",
@@ -141276,7 +141276,7 @@
         "daftarIdOrang": [
          "X2"
         ],
-        "teks": "Kerabat kedua"
+        "teks": "Kerabat ke-2"
        },
        {
         "jenis": "teks",
@@ -141579,7 +141579,7 @@
         "daftarIdOrang": [
          "A1"
         ],
-        "teks": "Kerabat pertama"
+        "teks": "Kerabat ke-1"
        },
        {
         "jenis": "teks",
@@ -141612,7 +141612,7 @@
         "daftarIdOrang": [
          "A2"
         ],
-        "teks": "Kerabat kedua"
+        "teks": "Kerabat ke-2"
        },
        {
         "jenis": "teks",
@@ -141694,7 +141694,7 @@
         "daftarIdOrang": [
          "A2"
         ],
-        "teks": "kerabat kedua"
+        "teks": "kerabat ke-2"
        },
        {
         "jenis": "teks",
@@ -141730,7 +141730,7 @@
         "daftarIdOrang": [
          "A1"
         ],
-        "teks": "kerabat pertama"
+        "teks": "kerabat ke-1"
        },
        {
         "jenis": "teks",
@@ -141767,7 +141767,7 @@
         "daftarIdOrang": [
          "A1"
         ],
-        "teks": "Kerabat pertama"
+        "teks": "Kerabat ke-1"
        },
        {
         "jenis": "teks",
@@ -141788,7 +141788,7 @@
         "daftarIdOrang": [
          "A2"
         ],
-        "teks": "Kerabat kedua"
+        "teks": "Kerabat ke-2"
        },
        {
         "jenis": "teks",
@@ -141840,7 +141840,7 @@
         "daftarIdOrang": [
          "A1"
         ],
-        "teks": "Kerabat pertama"
+        "teks": "Kerabat ke-1"
        },
        {
         "jenis": "teks",
@@ -141873,7 +141873,7 @@
         "daftarIdOrang": [
          "A2"
         ],
-        "teks": "Kerabat kedua"
+        "teks": "Kerabat ke-2"
        },
        {
         "jenis": "teks",
@@ -141955,7 +141955,7 @@
         "daftarIdOrang": [
          "A2"
         ],
-        "teks": "kerabat kedua"
+        "teks": "kerabat ke-2"
        },
        {
         "jenis": "teks",
@@ -141991,7 +141991,7 @@
         "daftarIdOrang": [
          "A1"
         ],
-        "teks": "kerabat pertama"
+        "teks": "kerabat ke-1"
        },
        {
         "jenis": "teks",
@@ -142028,7 +142028,7 @@
         "daftarIdOrang": [
          "A1"
         ],
-        "teks": "Kerabat pertama"
+        "teks": "Kerabat ke-1"
        },
        {
         "jenis": "teks",
@@ -142049,7 +142049,7 @@
         "daftarIdOrang": [
          "A2"
         ],
-        "teks": "Kerabat kedua"
+        "teks": "Kerabat ke-2"
        },
        {
         "jenis": "teks",
@@ -142343,7 +142343,7 @@
         "daftarIdOrang": [
          "AM1"
         ],
-        "teks": "Kerabat pertama"
+        "teks": "Kerabat ke-1"
        },
        {
         "jenis": "teks",
@@ -142376,7 +142376,7 @@
         "daftarIdOrang": [
          "NS"
         ],
-        "teks": "Kerabat kedua"
+        "teks": "Kerabat ke-2"
        },
        {
         "jenis": "teks",
@@ -142409,7 +142409,7 @@
         "daftarIdOrang": [
          "NP"
         ],
-        "teks": "Kerabat ketiga"
+        "teks": "Kerabat ke-3"
        },
        {
         "jenis": "teks",
@@ -142509,7 +142509,7 @@
         "daftarIdOrang": [
          "NP"
         ],
-        "teks": "kerabat ketiga"
+        "teks": "kerabat ke-3"
        },
        {
         "jenis": "teks",
@@ -142545,7 +142545,7 @@
         "daftarIdOrang": [
          "AM1"
         ],
-        "teks": "kerabat pertama"
+        "teks": "kerabat ke-1"
        },
        {
         "jenis": "teks",
@@ -142582,7 +142582,7 @@
         "daftarIdOrang": [
          "AM1"
         ],
-        "teks": "Kerabat pertama"
+        "teks": "Kerabat ke-1"
        },
        {
         "jenis": "teks",
@@ -142603,7 +142603,7 @@
         "daftarIdOrang": [
          "NP"
         ],
-        "teks": "Kerabat ketiga"
+        "teks": "Kerabat ke-3"
        },
        {
         "jenis": "teks",
@@ -142646,7 +142646,7 @@
         "daftarIdOrang": [
          "AM1"
         ],
-        "teks": "Kerabat pertama"
+        "teks": "Kerabat ke-1"
        },
        {
         "jenis": "teks",
@@ -142679,7 +142679,7 @@
         "daftarIdOrang": [
          "NS"
         ],
-        "teks": "Kerabat kedua"
+        "teks": "Kerabat ke-2"
        },
        {
         "jenis": "teks",
@@ -142712,7 +142712,7 @@
         "daftarIdOrang": [
          "NP"
         ],
-        "teks": "Kerabat ketiga"
+        "teks": "Kerabat ke-3"
        },
        {
         "jenis": "teks",
@@ -142812,7 +142812,7 @@
         "daftarIdOrang": [
          "NP"
         ],
-        "teks": "kerabat ketiga"
+        "teks": "kerabat ke-3"
        },
        {
         "jenis": "teks",
@@ -142848,7 +142848,7 @@
         "daftarIdOrang": [
          "AM1"
         ],
-        "teks": "kerabat pertama"
+        "teks": "kerabat ke-1"
        },
        {
         "jenis": "teks",
@@ -142885,7 +142885,7 @@
         "daftarIdOrang": [
          "AM1"
         ],
-        "teks": "Kerabat pertama"
+        "teks": "Kerabat ke-1"
        },
        {
         "jenis": "teks",
@@ -142906,7 +142906,7 @@
         "daftarIdOrang": [
          "NP"
         ],
-        "teks": "Kerabat ketiga"
+        "teks": "Kerabat ke-3"
        },
        {
         "jenis": "teks",
@@ -143251,7 +143251,7 @@
         "daftarIdOrang": [
          "AM1"
         ],
-        "teks": "Kerabat pertama"
+        "teks": "Kerabat ke-1"
        },
        {
         "jenis": "teks",
@@ -143284,7 +143284,7 @@
         "daftarIdOrang": [
          "NS"
         ],
-        "teks": "Kerabat kedua"
+        "teks": "Kerabat ke-2"
        },
        {
         "jenis": "teks",
@@ -143317,7 +143317,7 @@
         "daftarIdOrang": [
          "NP"
         ],
-        "teks": "Kerabat ketiga"
+        "teks": "Kerabat ke-3"
        },
        {
         "jenis": "teks",
@@ -143417,7 +143417,7 @@
         "daftarIdOrang": [
          "NP"
         ],
-        "teks": "kerabat ketiga"
+        "teks": "kerabat ke-3"
        },
        {
         "jenis": "teks",
@@ -143453,7 +143453,7 @@
         "daftarIdOrang": [
          "AM1"
         ],
-        "teks": "kerabat pertama"
+        "teks": "kerabat ke-1"
        },
        {
         "jenis": "teks",
@@ -143490,7 +143490,7 @@
         "daftarIdOrang": [
          "AM1"
         ],
-        "teks": "Kerabat pertama"
+        "teks": "Kerabat ke-1"
        },
        {
         "jenis": "teks",
@@ -143511,7 +143511,7 @@
         "daftarIdOrang": [
          "NP"
         ],
-        "teks": "Kerabat ketiga"
+        "teks": "Kerabat ke-3"
        },
        {
         "jenis": "teks",
@@ -143563,7 +143563,7 @@
         "daftarIdOrang": [
          "AM1"
         ],
-        "teks": "Kerabat pertama"
+        "teks": "Kerabat ke-1"
        },
        {
         "jenis": "teks",
@@ -143596,7 +143596,7 @@
         "daftarIdOrang": [
          "NS"
         ],
-        "teks": "Kerabat kedua"
+        "teks": "Kerabat ke-2"
        },
        {
         "jenis": "teks",
@@ -143629,7 +143629,7 @@
         "daftarIdOrang": [
          "NP"
         ],
-        "teks": "Kerabat ketiga"
+        "teks": "Kerabat ke-3"
        },
        {
         "jenis": "teks",
@@ -143729,7 +143729,7 @@
         "daftarIdOrang": [
          "NP"
         ],
-        "teks": "kerabat ketiga"
+        "teks": "kerabat ke-3"
        },
        {
         "jenis": "teks",
@@ -143765,7 +143765,7 @@
         "daftarIdOrang": [
          "AM1"
         ],
-        "teks": "kerabat pertama"
+        "teks": "kerabat ke-1"
        },
        {
         "jenis": "teks",
@@ -143802,7 +143802,7 @@
         "daftarIdOrang": [
          "AM1"
         ],
-        "teks": "Kerabat pertama"
+        "teks": "Kerabat ke-1"
        },
        {
         "jenis": "teks",
@@ -143823,7 +143823,7 @@
         "daftarIdOrang": [
          "NP"
         ],
-        "teks": "Kerabat ketiga"
+        "teks": "Kerabat ke-3"
        },
        {
         "jenis": "teks",
@@ -147948,7 +147948,7 @@
           "daftarIdOrang": [
            "A1"
           ],
-          "teks": "saudara laki-laki kandung pertama"
+          "teks": "saudara laki-laki kandung ke-1"
          },
          {
           "jenis": "teks",
@@ -147959,7 +147959,7 @@
           "daftarIdOrang": [
            "A2"
           ],
-          "teks": "saudara laki-laki kandung kedua"
+          "teks": "saudara laki-laki kandung ke-2"
          },
          {
           "jenis": "teks",
@@ -147970,7 +147970,7 @@
           "daftarIdOrang": [
            "A3"
           ],
-          "teks": "saudara laki-laki kandung ketiga"
+          "teks": "saudara laki-laki kandung ke-3"
          },
          {
           "jenis": "teks",
@@ -148510,7 +148510,7 @@
           "daftarIdOrang": [
            "A1"
           ],
-          "teks": "Saudara laki-laki kandung pertama"
+          "teks": "Saudara laki-laki kandung ke-1"
          },
          {
           "jenis": "teks",
@@ -148531,7 +148531,7 @@
           "daftarIdOrang": [
            "A2"
           ],
-          "teks": "Saudara laki-laki kandung kedua"
+          "teks": "Saudara laki-laki kandung ke-2"
          },
          {
           "jenis": "teks",
@@ -148552,7 +148552,7 @@
           "daftarIdOrang": [
            "A3"
           ],
-          "teks": "Saudara laki-laki kandung ketiga"
+          "teks": "Saudara laki-laki kandung ke-3"
          },
          {
           "jenis": "teks",
@@ -148573,7 +148573,7 @@
           "daftarIdOrang": [
            "A4"
           ],
-          "teks": "Saudara laki-laki kandung keempat"
+          "teks": "Saudara laki-laki kandung ke-4"
          },
          {
           "jenis": "teks",
@@ -148594,7 +148594,7 @@
           "daftarIdOrang": [
            "A5"
           ],
-          "teks": "Saudara laki-laki kandung kelima"
+          "teks": "Saudara laki-laki kandung ke-5"
          },
          {
           "jenis": "teks",
@@ -148615,7 +148615,7 @@
           "daftarIdOrang": [
            "A6"
           ],
-          "teks": "Saudara laki-laki kandung keenam"
+          "teks": "Saudara laki-laki kandung ke-6"
          },
          {
           "jenis": "teks",
@@ -148635,7 +148635,7 @@
     ]
    },
    {
-    "judul": "Bagian saudara laki-laki kandung pertama diteruskan",
+    "judul": "Bagian saudara laki-laki kandung ke-1 diteruskan",
     "daftarBab": [
      {
       "judul": "Langkah 1 — Siapa yang mendapat warisan",
@@ -148660,7 +148660,7 @@
           "daftarIdOrang": [
            "A1"
           ],
-          "teks": "saudara laki-laki kandung pertama"
+          "teks": "saudara laki-laki kandung ke-1"
          },
          {
           "jenis": "teks",
@@ -148719,7 +148719,7 @@
           "daftarIdOrang": [
            "A1"
           ],
-          "teks": "saudara laki-laki kandung pertama"
+          "teks": "saudara laki-laki kandung ke-1"
          },
          {
           "jenis": "teks",
@@ -149030,7 +149030,7 @@
           "daftarIdOrang": [
            "A2"
           ],
-          "teks": "Saudara laki-laki kandung pertama"
+          "teks": "Saudara laki-laki kandung ke-1"
          },
          {
           "jenis": "teks",
@@ -149051,7 +149051,7 @@
           "daftarIdOrang": [
            "A3"
           ],
-          "teks": "Saudara laki-laki kandung kedua"
+          "teks": "Saudara laki-laki kandung ke-2"
          },
          {
           "jenis": "teks",
@@ -149072,7 +149072,7 @@
           "daftarIdOrang": [
            "A4"
           ],
-          "teks": "Saudara laki-laki kandung ketiga"
+          "teks": "Saudara laki-laki kandung ke-3"
          },
          {
           "jenis": "teks",
@@ -149093,7 +149093,7 @@
           "daftarIdOrang": [
            "A5"
           ],
-          "teks": "Saudara laki-laki kandung keempat"
+          "teks": "Saudara laki-laki kandung ke-4"
          },
          {
           "jenis": "teks",
@@ -149114,7 +149114,7 @@
           "daftarIdOrang": [
            "A6"
           ],
-          "teks": "Saudara laki-laki kandung kelima"
+          "teks": "Saudara laki-laki kandung ke-5"
          },
          {
           "jenis": "teks",
@@ -149141,7 +149141,7 @@
           "daftarIdOrang": [
            "A1"
           ],
-          "teks": "Saudara laki-laki kandung pertama"
+          "teks": "Saudara laki-laki kandung ke-1"
          },
          {
           "jenis": "teks",
@@ -149172,7 +149172,7 @@
           "daftarIdOrang": [
            "A1"
           ],
-          "teks": "saudara laki-laki kandung pertama"
+          "teks": "saudara laki-laki kandung ke-1"
          },
          {
           "jenis": "teks",
@@ -149226,7 +149226,7 @@
           "daftarIdOrang": [
            "A2"
           ],
-          "teks": "Saudara laki-laki kandung kedua"
+          "teks": "Saudara laki-laki kandung ke-2"
          },
          {
           "jenis": "teks",
@@ -149242,7 +149242,7 @@
           "daftarIdOrang": [
            "A3"
           ],
-          "teks": "Saudara laki-laki kandung ketiga"
+          "teks": "Saudara laki-laki kandung ke-3"
          },
          {
           "jenis": "teks",
@@ -149258,7 +149258,7 @@
           "daftarIdOrang": [
            "A4"
           ],
-          "teks": "Saudara laki-laki kandung keempat"
+          "teks": "Saudara laki-laki kandung ke-4"
          },
          {
           "jenis": "teks",
@@ -149274,7 +149274,7 @@
           "daftarIdOrang": [
            "A5"
           ],
-          "teks": "Saudara laki-laki kandung kelima"
+          "teks": "Saudara laki-laki kandung ke-5"
          },
          {
           "jenis": "teks",
@@ -149290,7 +149290,7 @@
           "daftarIdOrang": [
            "A6"
           ],
-          "teks": "Saudara laki-laki kandung keenam"
+          "teks": "Saudara laki-laki kandung ke-6"
          },
          {
           "jenis": "teks",
@@ -149304,7 +149304,7 @@
     ]
    },
    {
-    "judul": "Bagian saudara laki-laki kandung kedua diteruskan",
+    "judul": "Bagian saudara laki-laki kandung ke-2 diteruskan",
     "daftarBab": [
      {
       "judul": "Langkah 1 — Siapa yang mendapat warisan",
@@ -149329,7 +149329,7 @@
           "daftarIdOrang": [
            "A2"
           ],
-          "teks": "saudara laki-laki kandung kedua"
+          "teks": "saudara laki-laki kandung ke-2"
          },
          {
           "jenis": "teks",
@@ -149387,7 +149387,7 @@
           "daftarIdOrang": [
            "A2"
           ],
-          "teks": "saudara laki-laki kandung kedua"
+          "teks": "saudara laki-laki kandung ke-2"
          },
          {
           "jenis": "teks",
@@ -149738,7 +149738,7 @@
           "daftarIdOrang": [
            "A3"
           ],
-          "teks": "Saudara laki-laki kandung pertama"
+          "teks": "Saudara laki-laki kandung ke-1"
          },
          {
           "jenis": "teks",
@@ -149759,7 +149759,7 @@
           "daftarIdOrang": [
            "A4"
           ],
-          "teks": "Saudara laki-laki kandung kedua"
+          "teks": "Saudara laki-laki kandung ke-2"
          },
          {
           "jenis": "teks",
@@ -149780,7 +149780,7 @@
           "daftarIdOrang": [
            "A5"
           ],
-          "teks": "Saudara laki-laki kandung ketiga"
+          "teks": "Saudara laki-laki kandung ke-3"
          },
          {
           "jenis": "teks",
@@ -149801,7 +149801,7 @@
           "daftarIdOrang": [
            "A6"
           ],
-          "teks": "Saudara laki-laki kandung keempat"
+          "teks": "Saudara laki-laki kandung ke-4"
          },
          {
           "jenis": "teks",
@@ -149828,7 +149828,7 @@
           "daftarIdOrang": [
            "A2"
           ],
-          "teks": "Saudara laki-laki kandung kedua"
+          "teks": "Saudara laki-laki kandung ke-2"
          },
          {
           "jenis": "teks",
@@ -149859,7 +149859,7 @@
           "daftarIdOrang": [
            "A2"
           ],
-          "teks": "saudara laki-laki kandung kedua"
+          "teks": "saudara laki-laki kandung ke-2"
          },
          {
           "jenis": "teks",
@@ -149913,7 +149913,7 @@
           "daftarIdOrang": [
            "A3"
           ],
-          "teks": "Saudara laki-laki kandung ketiga"
+          "teks": "Saudara laki-laki kandung ke-3"
          },
          {
           "jenis": "teks",
@@ -149929,7 +149929,7 @@
           "daftarIdOrang": [
            "A4"
           ],
-          "teks": "Saudara laki-laki kandung keempat"
+          "teks": "Saudara laki-laki kandung ke-4"
          },
          {
           "jenis": "teks",
@@ -149945,7 +149945,7 @@
           "daftarIdOrang": [
            "A5"
           ],
-          "teks": "Saudara laki-laki kandung kelima"
+          "teks": "Saudara laki-laki kandung ke-5"
          },
          {
           "jenis": "teks",
@@ -149961,7 +149961,7 @@
           "daftarIdOrang": [
            "A6"
           ],
-          "teks": "Saudara laki-laki kandung keenam"
+          "teks": "Saudara laki-laki kandung ke-6"
          },
          {
           "jenis": "teks",
@@ -149975,7 +149975,7 @@
     ]
    },
    {
-    "judul": "Bagian saudara laki-laki kandung ketiga diteruskan",
+    "judul": "Bagian saudara laki-laki kandung ke-3 diteruskan",
     "daftarBab": [
      {
       "judul": "Langkah 1 — Siapa yang mendapat warisan",
@@ -150000,7 +150000,7 @@
           "daftarIdOrang": [
            "A3"
           ],
-          "teks": "saudara laki-laki kandung ketiga"
+          "teks": "saudara laki-laki kandung ke-3"
          },
          {
           "jenis": "teks",
@@ -150057,7 +150057,7 @@
           "daftarIdOrang": [
            "A3"
           ],
-          "teks": "saudara laki-laki kandung ketiga"
+          "teks": "saudara laki-laki kandung ke-3"
          },
          {
           "jenis": "teks",
@@ -150401,7 +150401,7 @@
           "daftarIdOrang": [
            "A4"
           ],
-          "teks": "Saudara laki-laki kandung pertama"
+          "teks": "Saudara laki-laki kandung ke-1"
          },
          {
           "jenis": "teks",
@@ -150422,7 +150422,7 @@
           "daftarIdOrang": [
            "A5"
           ],
-          "teks": "Saudara laki-laki kandung kedua"
+          "teks": "Saudara laki-laki kandung ke-2"
          },
          {
           "jenis": "teks",
@@ -150443,7 +150443,7 @@
           "daftarIdOrang": [
            "A6"
           ],
-          "teks": "Saudara laki-laki kandung ketiga"
+          "teks": "Saudara laki-laki kandung ke-3"
          },
          {
           "jenis": "teks",
@@ -150470,7 +150470,7 @@
           "daftarIdOrang": [
            "A3"
           ],
-          "teks": "Saudara laki-laki kandung ketiga"
+          "teks": "Saudara laki-laki kandung ke-3"
          },
          {
           "jenis": "teks",
@@ -150501,7 +150501,7 @@
           "daftarIdOrang": [
            "A3"
           ],
-          "teks": "saudara laki-laki kandung ketiga"
+          "teks": "saudara laki-laki kandung ke-3"
          },
          {
           "jenis": "teks",
@@ -150555,7 +150555,7 @@
           "daftarIdOrang": [
            "A4"
           ],
-          "teks": "Saudara laki-laki kandung keempat"
+          "teks": "Saudara laki-laki kandung ke-4"
          },
          {
           "jenis": "teks",
@@ -150571,7 +150571,7 @@
           "daftarIdOrang": [
            "A5"
           ],
-          "teks": "Saudara laki-laki kandung kelima"
+          "teks": "Saudara laki-laki kandung ke-5"
          },
          {
           "jenis": "teks",
@@ -150587,7 +150587,7 @@
           "daftarIdOrang": [
            "A6"
           ],
-          "teks": "Saudara laki-laki kandung keenam"
+          "teks": "Saudara laki-laki kandung ke-6"
          },
          {
           "jenis": "teks",
@@ -150819,7 +150819,7 @@
           "daftarIdOrang": [
            "A4"
           ],
-          "teks": "Anak laki-laki pertama"
+          "teks": "Anak laki-laki ke-1"
          },
          {
           "jenis": "teks",
@@ -150840,7 +150840,7 @@
           "daftarIdOrang": [
            "A5"
           ],
-          "teks": "Anak laki-laki kedua"
+          "teks": "Anak laki-laki ke-2"
          },
          {
           "jenis": "teks",
@@ -150861,7 +150861,7 @@
           "daftarIdOrang": [
            "A6"
           ],
-          "teks": "Anak laki-laki ketiga"
+          "teks": "Anak laki-laki ke-3"
          },
          {
           "jenis": "teks",
@@ -150948,7 +150948,7 @@
           "daftarIdOrang": [
            "A4"
           ],
-          "teks": "Saudara laki-laki kandung keempat"
+          "teks": "Saudara laki-laki kandung ke-4"
          },
          {
           "jenis": "teks",
@@ -150964,7 +150964,7 @@
           "daftarIdOrang": [
            "A5"
           ],
-          "teks": "Saudara laki-laki kandung kelima"
+          "teks": "Saudara laki-laki kandung ke-5"
          },
          {
           "jenis": "teks",
@@ -150980,7 +150980,7 @@
           "daftarIdOrang": [
            "A6"
           ],
-          "teks": "Saudara laki-laki kandung keenam"
+          "teks": "Saudara laki-laki kandung ke-6"
          },
          {
           "jenis": "teks",
@@ -151017,7 +151017,7 @@
           "daftarIdOrang": [
            "A4"
           ],
-          "teks": "Saudara laki-laki kandung keempat"
+          "teks": "Saudara laki-laki kandung ke-4"
          },
          {
           "jenis": "teks",
@@ -151035,7 +151035,7 @@
           "daftarIdOrang": [
            "A5"
           ],
-          "teks": "Saudara laki-laki kandung kelima"
+          "teks": "Saudara laki-laki kandung ke-5"
          },
          {
           "jenis": "teks",
@@ -151053,7 +151053,7 @@
           "daftarIdOrang": [
            "A6"
           ],
-          "teks": "Saudara laki-laki kandung keenam"
+          "teks": "Saudara laki-laki kandung ke-6"
          },
          {
           "jenis": "teks",
@@ -151096,7 +151096,7 @@
           "daftarIdOrang": [
            "A1"
           ],
-          "teks": "saudara laki-laki kandung pertama"
+          "teks": "saudara laki-laki kandung ke-1"
          },
          {
           "jenis": "teks",
@@ -151107,7 +151107,7 @@
           "daftarIdOrang": [
            "A2"
           ],
-          "teks": "saudara laki-laki kandung kedua"
+          "teks": "saudara laki-laki kandung ke-2"
          },
          {
           "jenis": "teks",
@@ -151118,7 +151118,7 @@
           "daftarIdOrang": [
            "A3"
           ],
-          "teks": "saudara laki-laki kandung ketiga"
+          "teks": "saudara laki-laki kandung ke-3"
          },
          {
           "jenis": "teks",
@@ -151538,7 +151538,7 @@
           "daftarIdOrang": [
            "A1"
           ],
-          "teks": "Saudara laki-laki kandung pertama"
+          "teks": "Saudara laki-laki kandung ke-1"
          },
          {
           "jenis": "teks",
@@ -151556,7 +151556,7 @@
           "daftarIdOrang": [
            "A2"
           ],
-          "teks": "Saudara laki-laki kandung kedua"
+          "teks": "Saudara laki-laki kandung ke-2"
          },
          {
           "jenis": "teks",
@@ -151574,7 +151574,7 @@
           "daftarIdOrang": [
            "A3"
           ],
-          "teks": "Saudara laki-laki kandung ketiga"
+          "teks": "Saudara laki-laki kandung ke-3"
          },
          {
           "jenis": "teks",
@@ -151592,7 +151592,7 @@
           "daftarIdOrang": [
            "A4"
           ],
-          "teks": "Saudara laki-laki kandung keempat"
+          "teks": "Saudara laki-laki kandung ke-4"
          },
          {
           "jenis": "teks",
@@ -151610,7 +151610,7 @@
           "daftarIdOrang": [
            "A5"
           ],
-          "teks": "Saudara laki-laki kandung kelima"
+          "teks": "Saudara laki-laki kandung ke-5"
          },
          {
           "jenis": "teks",
@@ -151628,7 +151628,7 @@
           "daftarIdOrang": [
            "A6"
           ],
-          "teks": "Saudara laki-laki kandung keenam"
+          "teks": "Saudara laki-laki kandung ke-6"
          },
          {
           "jenis": "teks",
@@ -151644,7 +151644,7 @@
     ]
    },
    {
-    "judul": "Bagian saudara laki-laki kandung pertama diteruskan",
+    "judul": "Bagian saudara laki-laki kandung ke-1 diteruskan",
     "daftarBab": [
      {
       "judul": "Langkah 1 — Ahli waris",
@@ -151955,7 +151955,7 @@
           "daftarIdOrang": [
            "A2"
           ],
-          "teks": "Saudara laki-laki kandung pertama"
+          "teks": "Saudara laki-laki kandung ke-1"
          },
          {
           "jenis": "teks",
@@ -151973,7 +151973,7 @@
           "daftarIdOrang": [
            "A3"
           ],
-          "teks": "Saudara laki-laki kandung kedua"
+          "teks": "Saudara laki-laki kandung ke-2"
          },
          {
           "jenis": "teks",
@@ -151991,7 +151991,7 @@
           "daftarIdOrang": [
            "A4"
           ],
-          "teks": "Saudara laki-laki kandung ketiga"
+          "teks": "Saudara laki-laki kandung ke-3"
          },
          {
           "jenis": "teks",
@@ -152009,7 +152009,7 @@
           "daftarIdOrang": [
            "A5"
           ],
-          "teks": "Saudara laki-laki kandung keempat"
+          "teks": "Saudara laki-laki kandung ke-4"
          },
          {
           "jenis": "teks",
@@ -152027,7 +152027,7 @@
           "daftarIdOrang": [
            "A6"
           ],
-          "teks": "Saudara laki-laki kandung kelima"
+          "teks": "Saudara laki-laki kandung ke-5"
          },
          {
           "jenis": "teks",
@@ -152050,7 +152050,7 @@
           "daftarIdOrang": [
            "A1"
           ],
-          "teks": "Saudara laki-laki kandung pertama"
+          "teks": "Saudara laki-laki kandung ke-1"
          },
          {
           "jenis": "teks",
@@ -152081,7 +152081,7 @@
           "daftarIdOrang": [
            "A1"
           ],
-          "teks": "saudara laki-laki kandung pertama"
+          "teks": "saudara laki-laki kandung ke-1"
          },
          {
           "jenis": "teks",
@@ -152135,7 +152135,7 @@
           "daftarIdOrang": [
            "A2"
           ],
-          "teks": "Saudara laki-laki kandung kedua"
+          "teks": "Saudara laki-laki kandung ke-2"
          },
          {
           "jenis": "teks",
@@ -152151,7 +152151,7 @@
           "daftarIdOrang": [
            "A3"
           ],
-          "teks": "Saudara laki-laki kandung ketiga"
+          "teks": "Saudara laki-laki kandung ke-3"
          },
          {
           "jenis": "teks",
@@ -152167,7 +152167,7 @@
           "daftarIdOrang": [
            "A4"
           ],
-          "teks": "Saudara laki-laki kandung keempat"
+          "teks": "Saudara laki-laki kandung ke-4"
          },
          {
           "jenis": "teks",
@@ -152183,7 +152183,7 @@
           "daftarIdOrang": [
            "A5"
           ],
-          "teks": "Saudara laki-laki kandung kelima"
+          "teks": "Saudara laki-laki kandung ke-5"
          },
          {
           "jenis": "teks",
@@ -152199,7 +152199,7 @@
           "daftarIdOrang": [
            "A6"
           ],
-          "teks": "Saudara laki-laki kandung keenam"
+          "teks": "Saudara laki-laki kandung ke-6"
          },
          {
           "jenis": "teks",
@@ -152213,7 +152213,7 @@
     ]
    },
    {
-    "judul": "Bagian saudara laki-laki kandung kedua diteruskan",
+    "judul": "Bagian saudara laki-laki kandung ke-2 diteruskan",
     "daftarBab": [
      {
       "judul": "Langkah 1 — Ahli waris",
@@ -152533,7 +152533,7 @@
           "daftarIdOrang": [
            "A3"
           ],
-          "teks": "Saudara laki-laki kandung pertama"
+          "teks": "Saudara laki-laki kandung ke-1"
          },
          {
           "jenis": "teks",
@@ -152551,7 +152551,7 @@
           "daftarIdOrang": [
            "A4"
           ],
-          "teks": "Saudara laki-laki kandung kedua"
+          "teks": "Saudara laki-laki kandung ke-2"
          },
          {
           "jenis": "teks",
@@ -152569,7 +152569,7 @@
           "daftarIdOrang": [
            "A5"
           ],
-          "teks": "Saudara laki-laki kandung ketiga"
+          "teks": "Saudara laki-laki kandung ke-3"
          },
          {
           "jenis": "teks",
@@ -152587,7 +152587,7 @@
           "daftarIdOrang": [
            "A6"
           ],
-          "teks": "Saudara laki-laki kandung keempat"
+          "teks": "Saudara laki-laki kandung ke-4"
          },
          {
           "jenis": "teks",
@@ -152610,7 +152610,7 @@
           "daftarIdOrang": [
            "A2"
           ],
-          "teks": "Saudara laki-laki kandung kedua"
+          "teks": "Saudara laki-laki kandung ke-2"
          },
          {
           "jenis": "teks",
@@ -152641,7 +152641,7 @@
           "daftarIdOrang": [
            "A2"
           ],
-          "teks": "saudara laki-laki kandung kedua"
+          "teks": "saudara laki-laki kandung ke-2"
          },
          {
           "jenis": "teks",
@@ -152695,7 +152695,7 @@
           "daftarIdOrang": [
            "A3"
           ],
-          "teks": "Saudara laki-laki kandung ketiga"
+          "teks": "Saudara laki-laki kandung ke-3"
          },
          {
           "jenis": "teks",
@@ -152711,7 +152711,7 @@
           "daftarIdOrang": [
            "A4"
           ],
-          "teks": "Saudara laki-laki kandung keempat"
+          "teks": "Saudara laki-laki kandung ke-4"
          },
          {
           "jenis": "teks",
@@ -152727,7 +152727,7 @@
           "daftarIdOrang": [
            "A5"
           ],
-          "teks": "Saudara laki-laki kandung kelima"
+          "teks": "Saudara laki-laki kandung ke-5"
          },
          {
           "jenis": "teks",
@@ -152743,7 +152743,7 @@
           "daftarIdOrang": [
            "A6"
           ],
-          "teks": "Saudara laki-laki kandung keenam"
+          "teks": "Saudara laki-laki kandung ke-6"
          },
          {
           "jenis": "teks",
@@ -152757,7 +152757,7 @@
     ]
    },
    {
-    "judul": "Bagian saudara laki-laki kandung ketiga diteruskan",
+    "judul": "Bagian saudara laki-laki kandung ke-3 diteruskan",
     "daftarBab": [
      {
       "judul": "Langkah 1 — Ahli waris",
@@ -153072,7 +153072,7 @@
           "daftarIdOrang": [
            "A4"
           ],
-          "teks": "Saudara laki-laki kandung pertama"
+          "teks": "Saudara laki-laki kandung ke-1"
          },
          {
           "jenis": "teks",
@@ -153090,7 +153090,7 @@
           "daftarIdOrang": [
            "A5"
           ],
-          "teks": "Saudara laki-laki kandung kedua"
+          "teks": "Saudara laki-laki kandung ke-2"
          },
          {
           "jenis": "teks",
@@ -153108,7 +153108,7 @@
           "daftarIdOrang": [
            "A6"
           ],
-          "teks": "Saudara laki-laki kandung ketiga"
+          "teks": "Saudara laki-laki kandung ke-3"
          },
          {
           "jenis": "teks",
@@ -153131,7 +153131,7 @@
           "daftarIdOrang": [
            "A3"
           ],
-          "teks": "Saudara laki-laki kandung ketiga"
+          "teks": "Saudara laki-laki kandung ke-3"
          },
          {
           "jenis": "teks",
@@ -153162,7 +153162,7 @@
           "daftarIdOrang": [
            "A3"
           ],
-          "teks": "saudara laki-laki kandung ketiga"
+          "teks": "saudara laki-laki kandung ke-3"
          },
          {
           "jenis": "teks",
@@ -153216,7 +153216,7 @@
           "daftarIdOrang": [
            "A4"
           ],
-          "teks": "Saudara laki-laki kandung keempat"
+          "teks": "Saudara laki-laki kandung ke-4"
          },
          {
           "jenis": "teks",
@@ -153232,7 +153232,7 @@
           "daftarIdOrang": [
            "A5"
           ],
-          "teks": "Saudara laki-laki kandung kelima"
+          "teks": "Saudara laki-laki kandung ke-5"
          },
          {
           "jenis": "teks",
@@ -153248,7 +153248,7 @@
           "daftarIdOrang": [
            "A6"
           ],
-          "teks": "Saudara laki-laki kandung keenam"
+          "teks": "Saudara laki-laki kandung ke-6"
          },
          {
           "jenis": "teks",
@@ -153455,7 +153455,7 @@
           "daftarIdOrang": [
            "A4"
           ],
-          "teks": "Anak laki-laki pertama"
+          "teks": "Anak laki-laki ke-1"
          },
          {
           "jenis": "teks",
@@ -153473,7 +153473,7 @@
           "daftarIdOrang": [
            "A5"
           ],
-          "teks": "Anak laki-laki kedua"
+          "teks": "Anak laki-laki ke-2"
          },
          {
           "jenis": "teks",
@@ -153491,7 +153491,7 @@
           "daftarIdOrang": [
            "A6"
           ],
-          "teks": "Anak laki-laki ketiga"
+          "teks": "Anak laki-laki ke-3"
          },
          {
           "jenis": "teks",
@@ -153574,7 +153574,7 @@
           "daftarIdOrang": [
            "A4"
           ],
-          "teks": "Saudara laki-laki kandung keempat"
+          "teks": "Saudara laki-laki kandung ke-4"
          },
          {
           "jenis": "teks",
@@ -153590,7 +153590,7 @@
           "daftarIdOrang": [
            "A5"
           ],
-          "teks": "Saudara laki-laki kandung kelima"
+          "teks": "Saudara laki-laki kandung ke-5"
          },
          {
           "jenis": "teks",
@@ -153606,7 +153606,7 @@
           "daftarIdOrang": [
            "A6"
           ],
-          "teks": "Saudara laki-laki kandung keenam"
+          "teks": "Saudara laki-laki kandung ke-6"
          },
          {
           "jenis": "teks",
@@ -153643,7 +153643,7 @@
           "daftarIdOrang": [
            "A4"
           ],
-          "teks": "Saudara laki-laki kandung keempat"
+          "teks": "Saudara laki-laki kandung ke-4"
          },
          {
           "jenis": "teks",
@@ -153661,7 +153661,7 @@
           "daftarIdOrang": [
            "A5"
           ],
-          "teks": "Saudara laki-laki kandung kelima"
+          "teks": "Saudara laki-laki kandung ke-5"
          },
          {
           "jenis": "teks",
@@ -153679,7 +153679,7 @@
           "daftarIdOrang": [
            "A6"
           ],
-          "teks": "Saudara laki-laki kandung keenam"
+          "teks": "Saudara laki-laki kandung ke-6"
          },
          {
           "jenis": "teks",
@@ -153722,7 +153722,7 @@
           "daftarIdOrang": [
            "A"
           ],
-          "teks": "saudara laki-laki kandung pertama"
+          "teks": "saudara laki-laki kandung ke-1"
          },
          {
           "jenis": "teks",
@@ -153733,7 +153733,7 @@
           "daftarIdOrang": [
            "B"
           ],
-          "teks": "saudara laki-laki kandung kedua"
+          "teks": "saudara laki-laki kandung ke-2"
          },
          {
           "jenis": "teks",
@@ -154039,7 +154039,7 @@
           "daftarIdOrang": [
            "A"
           ],
-          "teks": "Saudara laki-laki kandung pertama"
+          "teks": "Saudara laki-laki kandung ke-1"
          },
          {
           "jenis": "teks",
@@ -154060,7 +154060,7 @@
           "daftarIdOrang": [
            "B"
           ],
-          "teks": "Saudara laki-laki kandung kedua"
+          "teks": "Saudara laki-laki kandung ke-2"
          },
          {
           "jenis": "teks",
@@ -154081,7 +154081,7 @@
           "daftarIdOrang": [
            "C"
           ],
-          "teks": "Saudara laki-laki kandung ketiga"
+          "teks": "Saudara laki-laki kandung ke-3"
          },
          {
           "jenis": "teks",
@@ -154101,7 +154101,7 @@
     ]
    },
    {
-    "judul": "Bagian saudara laki-laki kandung pertama diteruskan",
+    "judul": "Bagian saudara laki-laki kandung ke-1 diteruskan",
     "daftarBab": [
      {
       "judul": "Langkah 1 — Siapa yang mendapat warisan",
@@ -154126,7 +154126,7 @@
           "daftarIdOrang": [
            "A"
           ],
-          "teks": "saudara laki-laki kandung pertama"
+          "teks": "saudara laki-laki kandung ke-1"
          },
          {
           "jenis": "teks",
@@ -154193,7 +154193,7 @@
           "daftarIdOrang": [
            "A"
           ],
-          "teks": "saudara laki-laki kandung pertama"
+          "teks": "saudara laki-laki kandung ke-1"
          },
          {
           "jenis": "teks",
@@ -154625,7 +154625,7 @@
           "daftarIdOrang": [
            "B"
           ],
-          "teks": "Saudara laki-laki kandung pertama"
+          "teks": "Saudara laki-laki kandung ke-1"
          },
          {
           "jenis": "teks",
@@ -154646,7 +154646,7 @@
           "daftarIdOrang": [
            "C"
           ],
-          "teks": "Saudara laki-laki kandung kedua"
+          "teks": "Saudara laki-laki kandung ke-2"
          },
          {
           "jenis": "teks",
@@ -154673,7 +154673,7 @@
           "daftarIdOrang": [
            "A"
           ],
-          "teks": "Saudara laki-laki kandung pertama"
+          "teks": "Saudara laki-laki kandung ke-1"
          },
          {
           "jenis": "teks",
@@ -154704,7 +154704,7 @@
           "daftarIdOrang": [
            "A"
           ],
-          "teks": "saudara laki-laki kandung pertama"
+          "teks": "saudara laki-laki kandung ke-1"
          },
          {
           "jenis": "teks",
@@ -154742,7 +154742,7 @@
           "daftarIdOrang": [
            "B"
           ],
-          "teks": "Saudara laki-laki kandung kedua"
+          "teks": "Saudara laki-laki kandung ke-2"
          },
          {
           "jenis": "teks",
@@ -154758,7 +154758,7 @@
           "daftarIdOrang": [
            "C"
           ],
-          "teks": "Saudara laki-laki kandung ketiga"
+          "teks": "Saudara laki-laki kandung ke-3"
          },
          {
           "jenis": "teks",
@@ -154774,7 +154774,7 @@
           "daftarIdOrang": [
            "WA"
           ],
-          "teks": "Istri dari saudara laki-laki kandung pertama"
+          "teks": "Istri dari saudara laki-laki kandung ke-1"
          },
          {
           "jenis": "teks",
@@ -154790,7 +154790,7 @@
           "daftarIdOrang": [
            "DA"
           ],
-          "teks": "Anak perempuan dari saudara laki-laki kandung pertama"
+          "teks": "Anak perempuan dari saudara laki-laki kandung ke-1"
          },
          {
           "jenis": "teks",
@@ -154804,7 +154804,7 @@
     ]
    },
    {
-    "judul": "Bagian saudara laki-laki kandung kedua diteruskan",
+    "judul": "Bagian saudara laki-laki kandung ke-2 diteruskan",
     "daftarBab": [
      {
       "judul": "Langkah 1 — Siapa yang mendapat warisan",
@@ -154829,7 +154829,7 @@
           "daftarIdOrang": [
            "B"
           ],
-          "teks": "saudara laki-laki kandung kedua"
+          "teks": "saudara laki-laki kandung ke-2"
          },
          {
           "jenis": "teks",
@@ -154895,7 +154895,7 @@
           "daftarIdOrang": [
            "B"
           ],
-          "teks": "saudara laki-laki kandung kedua"
+          "teks": "saudara laki-laki kandung ke-2"
          },
          {
           "jenis": "teks",
@@ -155266,7 +155266,7 @@
           "daftarIdOrang": [
            "B"
           ],
-          "teks": "Saudara laki-laki kandung kedua"
+          "teks": "Saudara laki-laki kandung ke-2"
          },
          {
           "jenis": "teks",
@@ -155297,7 +155297,7 @@
           "daftarIdOrang": [
            "B"
           ],
-          "teks": "saudara laki-laki kandung kedua"
+          "teks": "saudara laki-laki kandung ke-2"
          },
          {
           "jenis": "teks",
@@ -155335,7 +155335,7 @@
           "daftarIdOrang": [
            "C"
           ],
-          "teks": "Saudara laki-laki kandung ketiga"
+          "teks": "Saudara laki-laki kandung ke-3"
          },
          {
           "jenis": "teks",
@@ -155351,7 +155351,7 @@
           "daftarIdOrang": [
            "WA"
           ],
-          "teks": "Istri dari saudara laki-laki kandung pertama"
+          "teks": "Istri dari saudara laki-laki kandung ke-1"
          },
          {
           "jenis": "teks",
@@ -155367,7 +155367,7 @@
           "daftarIdOrang": [
            "DA"
           ],
-          "teks": "Anak perempuan dari saudara laki-laki kandung pertama"
+          "teks": "Anak perempuan dari saudara laki-laki kandung ke-1"
          },
          {
           "jenis": "teks",
@@ -155383,7 +155383,7 @@
           "daftarIdOrang": [
            "WB"
           ],
-          "teks": "Istri dari saudara laki-laki kandung kedua"
+          "teks": "Istri dari saudara laki-laki kandung ke-2"
          },
          {
           "jenis": "teks",
@@ -155399,7 +155399,7 @@
           "daftarIdOrang": [
            "DB"
           ],
-          "teks": "Anak perempuan dari saudara laki-laki kandung kedua"
+          "teks": "Anak perempuan dari saudara laki-laki kandung ke-2"
          },
          {
           "jenis": "teks",
@@ -155425,7 +155425,7 @@
           "daftarIdOrang": [
            "C"
           ],
-          "teks": "Saudara laki-laki kandung ketiga"
+          "teks": "Saudara laki-laki kandung ke-3"
          },
          {
           "jenis": "teks",
@@ -155443,7 +155443,7 @@
           "daftarIdOrang": [
            "WA"
           ],
-          "teks": "Istri dari saudara laki-laki kandung pertama"
+          "teks": "Istri dari saudara laki-laki kandung ke-1"
          },
          {
           "jenis": "teks",
@@ -155461,7 +155461,7 @@
           "daftarIdOrang": [
            "DA"
           ],
-          "teks": "Anak perempuan dari saudara laki-laki kandung pertama"
+          "teks": "Anak perempuan dari saudara laki-laki kandung ke-1"
          },
          {
           "jenis": "teks",
@@ -155479,7 +155479,7 @@
           "daftarIdOrang": [
            "WB"
           ],
-          "teks": "Istri dari saudara laki-laki kandung kedua"
+          "teks": "Istri dari saudara laki-laki kandung ke-2"
          },
          {
           "jenis": "teks",
@@ -155497,7 +155497,7 @@
           "daftarIdOrang": [
            "DB"
           ],
-          "teks": "Anak perempuan dari saudara laki-laki kandung kedua"
+          "teks": "Anak perempuan dari saudara laki-laki kandung ke-2"
          },
          {
           "jenis": "teks",
@@ -155540,7 +155540,7 @@
           "daftarIdOrang": [
            "A"
           ],
-          "teks": "saudara laki-laki kandung pertama"
+          "teks": "saudara laki-laki kandung ke-1"
          },
          {
           "jenis": "teks",
@@ -155551,7 +155551,7 @@
           "daftarIdOrang": [
            "B"
           ],
-          "teks": "saudara laki-laki kandung kedua"
+          "teks": "saudara laki-laki kandung ke-2"
          },
          {
           "jenis": "teks",
@@ -155801,7 +155801,7 @@
           "daftarIdOrang": [
            "A"
           ],
-          "teks": "Saudara laki-laki kandung pertama"
+          "teks": "Saudara laki-laki kandung ke-1"
          },
          {
           "jenis": "teks",
@@ -155819,7 +155819,7 @@
           "daftarIdOrang": [
            "B"
           ],
-          "teks": "Saudara laki-laki kandung kedua"
+          "teks": "Saudara laki-laki kandung ke-2"
          },
          {
           "jenis": "teks",
@@ -155837,7 +155837,7 @@
           "daftarIdOrang": [
            "C"
           ],
-          "teks": "Saudara laki-laki kandung ketiga"
+          "teks": "Saudara laki-laki kandung ke-3"
          },
          {
           "jenis": "teks",
@@ -155853,7 +155853,7 @@
     ]
    },
    {
-    "judul": "Bagian saudara laki-laki kandung pertama diteruskan",
+    "judul": "Bagian saudara laki-laki kandung ke-1 diteruskan",
     "daftarBab": [
      {
       "judul": "Langkah 1 — Ahli waris",
@@ -156250,7 +156250,7 @@
           "daftarIdOrang": [
            "B"
           ],
-          "teks": "Saudara laki-laki kandung pertama"
+          "teks": "Saudara laki-laki kandung ke-1"
          },
          {
           "jenis": "teks",
@@ -156268,7 +156268,7 @@
           "daftarIdOrang": [
            "C"
           ],
-          "teks": "Saudara laki-laki kandung kedua"
+          "teks": "Saudara laki-laki kandung ke-2"
          },
          {
           "jenis": "teks",
@@ -156291,7 +156291,7 @@
           "daftarIdOrang": [
            "A"
           ],
-          "teks": "Saudara laki-laki kandung pertama"
+          "teks": "Saudara laki-laki kandung ke-1"
          },
          {
           "jenis": "teks",
@@ -156322,7 +156322,7 @@
           "daftarIdOrang": [
            "A"
           ],
-          "teks": "saudara laki-laki kandung pertama"
+          "teks": "saudara laki-laki kandung ke-1"
          },
          {
           "jenis": "teks",
@@ -156360,7 +156360,7 @@
           "daftarIdOrang": [
            "B"
           ],
-          "teks": "Saudara laki-laki kandung kedua"
+          "teks": "Saudara laki-laki kandung ke-2"
          },
          {
           "jenis": "teks",
@@ -156376,7 +156376,7 @@
           "daftarIdOrang": [
            "C"
           ],
-          "teks": "Saudara laki-laki kandung ketiga"
+          "teks": "Saudara laki-laki kandung ke-3"
          },
          {
           "jenis": "teks",
@@ -156392,7 +156392,7 @@
           "daftarIdOrang": [
            "WA"
           ],
-          "teks": "Istri dari saudara laki-laki kandung pertama"
+          "teks": "Istri dari saudara laki-laki kandung ke-1"
          },
          {
           "jenis": "teks",
@@ -156408,7 +156408,7 @@
           "daftarIdOrang": [
            "DA"
           ],
-          "teks": "Anak perempuan dari saudara laki-laki kandung pertama"
+          "teks": "Anak perempuan dari saudara laki-laki kandung ke-1"
          },
          {
           "jenis": "teks",
@@ -156422,7 +156422,7 @@
     ]
    },
    {
-    "judul": "Bagian saudara laki-laki kandung kedua diteruskan",
+    "judul": "Bagian saudara laki-laki kandung ke-2 diteruskan",
     "daftarBab": [
      {
       "judul": "Langkah 1 — Ahli waris",
@@ -156772,7 +156772,7 @@
           "daftarIdOrang": [
            "B"
           ],
-          "teks": "Saudara laki-laki kandung kedua"
+          "teks": "Saudara laki-laki kandung ke-2"
          },
          {
           "jenis": "teks",
@@ -156803,7 +156803,7 @@
           "daftarIdOrang": [
            "B"
           ],
-          "teks": "saudara laki-laki kandung kedua"
+          "teks": "saudara laki-laki kandung ke-2"
          },
          {
           "jenis": "teks",
@@ -156841,7 +156841,7 @@
           "daftarIdOrang": [
            "C"
           ],
-          "teks": "Saudara laki-laki kandung ketiga"
+          "teks": "Saudara laki-laki kandung ke-3"
          },
          {
           "jenis": "teks",
@@ -156857,7 +156857,7 @@
           "daftarIdOrang": [
            "WA"
           ],
-          "teks": "Istri dari saudara laki-laki kandung pertama"
+          "teks": "Istri dari saudara laki-laki kandung ke-1"
          },
          {
           "jenis": "teks",
@@ -156873,7 +156873,7 @@
           "daftarIdOrang": [
            "DA"
           ],
-          "teks": "Anak perempuan dari saudara laki-laki kandung pertama"
+          "teks": "Anak perempuan dari saudara laki-laki kandung ke-1"
          },
          {
           "jenis": "teks",
@@ -156889,7 +156889,7 @@
           "daftarIdOrang": [
            "WB"
           ],
-          "teks": "Istri dari saudara laki-laki kandung kedua"
+          "teks": "Istri dari saudara laki-laki kandung ke-2"
          },
          {
           "jenis": "teks",
@@ -156905,7 +156905,7 @@
           "daftarIdOrang": [
            "DB"
           ],
-          "teks": "Anak perempuan dari saudara laki-laki kandung kedua"
+          "teks": "Anak perempuan dari saudara laki-laki kandung ke-2"
          },
          {
           "jenis": "teks",
@@ -156931,7 +156931,7 @@
           "daftarIdOrang": [
            "C"
           ],
-          "teks": "Saudara laki-laki kandung ketiga"
+          "teks": "Saudara laki-laki kandung ke-3"
          },
          {
           "jenis": "teks",
@@ -156949,7 +156949,7 @@
           "daftarIdOrang": [
            "WA"
           ],
-          "teks": "Istri dari saudara laki-laki kandung pertama"
+          "teks": "Istri dari saudara laki-laki kandung ke-1"
          },
          {
           "jenis": "teks",
@@ -156967,7 +156967,7 @@
           "daftarIdOrang": [
            "DA"
           ],
-          "teks": "Anak perempuan dari saudara laki-laki kandung pertama"
+          "teks": "Anak perempuan dari saudara laki-laki kandung ke-1"
          },
          {
           "jenis": "teks",
@@ -156985,7 +156985,7 @@
           "daftarIdOrang": [
            "WB"
           ],
-          "teks": "Istri dari saudara laki-laki kandung kedua"
+          "teks": "Istri dari saudara laki-laki kandung ke-2"
          },
          {
           "jenis": "teks",
@@ -157003,7 +157003,7 @@
           "daftarIdOrang": [
            "DB"
           ],
-          "teks": "Anak perempuan dari saudara laki-laki kandung kedua"
+          "teks": "Anak perempuan dari saudara laki-laki kandung ke-2"
          },
          {
           "jenis": "teks",
@@ -157046,7 +157046,7 @@
           "daftarIdOrang": [
            "B2"
           ],
-          "teks": "anak perempuan kedua"
+          "teks": "anak perempuan ke-2"
          },
          {
           "jenis": "teks",
@@ -157559,7 +157559,7 @@
           "daftarIdOrang": [
            "B1"
           ],
-          "teks": "Anak perempuan pertama"
+          "teks": "Anak perempuan ke-1"
          },
          {
           "jenis": "teks",
@@ -157580,7 +157580,7 @@
           "daftarIdOrang": [
            "B2"
           ],
-          "teks": "Anak perempuan kedua"
+          "teks": "Anak perempuan ke-2"
          },
          {
           "jenis": "teks",
@@ -157621,7 +157621,7 @@
     ]
    },
    {
-    "judul": "Bagian anak perempuan kedua diteruskan",
+    "judul": "Bagian anak perempuan ke-2 diteruskan",
     "daftarBab": [
      {
       "judul": "Langkah 1 — Siapa yang mendapat warisan",
@@ -157646,7 +157646,7 @@
           "daftarIdOrang": [
            "B2"
           ],
-          "teks": "anak perempuan kedua"
+          "teks": "anak perempuan ke-2"
          },
          {
           "jenis": "teks",
@@ -157712,7 +157712,7 @@
           "daftarIdOrang": [
            "B2"
           ],
-          "teks": "anak perempuan kedua"
+          "teks": "anak perempuan ke-2"
          },
          {
           "jenis": "teks",
@@ -157744,7 +157744,7 @@
           "daftarIdOrang": [
            "B2"
           ],
-          "teks": "anak perempuan kedua"
+          "teks": "anak perempuan ke-2"
          },
          {
           "jenis": "teks",
@@ -158064,7 +158064,7 @@
           "daftarIdOrang": [
            "B2"
           ],
-          "teks": "Anak perempuan kedua"
+          "teks": "Anak perempuan ke-2"
          },
          {
           "jenis": "teks",
@@ -158104,7 +158104,7 @@
           "daftarIdOrang": [
            "B2"
           ],
-          "teks": "anak perempuan kedua"
+          "teks": "anak perempuan ke-2"
          },
          {
           "jenis": "teks",
@@ -158158,7 +158158,7 @@
           "daftarIdOrang": [
            "B1"
           ],
-          "teks": "Anak perempuan pertama"
+          "teks": "Anak perempuan ke-1"
          },
          {
           "jenis": "teks",
@@ -158218,7 +158218,7 @@
           "daftarIdOrang": [
            "B1"
           ],
-          "teks": "Anak perempuan pertama"
+          "teks": "Anak perempuan ke-1"
          },
          {
           "jenis": "teks",
@@ -158279,7 +158279,7 @@
           "daftarIdOrang": [
            "B2"
           ],
-          "teks": "anak perempuan kedua"
+          "teks": "anak perempuan ke-2"
          },
          {
           "jenis": "teks",
@@ -158702,7 +158702,7 @@
           "daftarIdOrang": [
            "B1"
           ],
-          "teks": "Anak perempuan pertama"
+          "teks": "Anak perempuan ke-1"
          },
          {
           "jenis": "teks",
@@ -158720,7 +158720,7 @@
           "daftarIdOrang": [
            "B2"
           ],
-          "teks": "Anak perempuan kedua"
+          "teks": "Anak perempuan ke-2"
          },
          {
           "jenis": "teks",
@@ -158754,7 +158754,7 @@
     ]
    },
    {
-    "judul": "Bagian anak perempuan kedua diteruskan",
+    "judul": "Bagian anak perempuan ke-2 diteruskan",
     "daftarBab": [
      {
       "judul": "Langkah 1 — Ahli waris",
@@ -159056,7 +159056,7 @@
           "daftarIdOrang": [
            "B2"
           ],
-          "teks": "Anak perempuan kedua"
+          "teks": "Anak perempuan ke-2"
          },
          {
           "jenis": "teks",
@@ -159096,7 +159096,7 @@
           "daftarIdOrang": [
            "B2"
           ],
-          "teks": "anak perempuan kedua"
+          "teks": "anak perempuan ke-2"
          },
          {
           "jenis": "teks",
@@ -159150,7 +159150,7 @@
           "daftarIdOrang": [
            "B1"
           ],
-          "teks": "Anak perempuan pertama"
+          "teks": "Anak perempuan ke-1"
          },
          {
           "jenis": "teks",
@@ -159210,7 +159210,7 @@
           "daftarIdOrang": [
            "B1"
           ],
-          "teks": "Anak perempuan pertama"
+          "teks": "Anak perempuan ke-1"
          },
          {
           "jenis": "teks",
@@ -159271,7 +159271,7 @@
           "daftarIdOrang": [
            "B3"
           ],
-          "teks": "anak perempuan ketiga"
+          "teks": "anak perempuan ke-3"
          },
          {
           "jenis": "teks",
@@ -159838,7 +159838,7 @@
           "daftarIdOrang": [
            "B1"
           ],
-          "teks": "Anak perempuan pertama"
+          "teks": "Anak perempuan ke-1"
          },
          {
           "jenis": "teks",
@@ -159859,7 +159859,7 @@
           "daftarIdOrang": [
            "B2"
           ],
-          "teks": "Anak perempuan kedua"
+          "teks": "Anak perempuan ke-2"
          },
          {
           "jenis": "teks",
@@ -159880,7 +159880,7 @@
           "daftarIdOrang": [
            "B3"
           ],
-          "teks": "Anak perempuan ketiga"
+          "teks": "Anak perempuan ke-3"
          },
          {
           "jenis": "teks",
@@ -159921,7 +159921,7 @@
     ]
    },
    {
-    "judul": "Bagian anak perempuan ketiga diteruskan",
+    "judul": "Bagian anak perempuan ke-3 diteruskan",
     "daftarBab": [
      {
       "judul": "Langkah 1 — Siapa yang mendapat warisan",
@@ -159946,7 +159946,7 @@
           "daftarIdOrang": [
            "B3"
           ],
-          "teks": "anak perempuan ketiga"
+          "teks": "anak perempuan ke-3"
          },
          {
           "jenis": "teks",
@@ -160003,7 +160003,7 @@
           "daftarIdOrang": [
            "B3"
           ],
-          "teks": "anak perempuan ketiga"
+          "teks": "anak perempuan ke-3"
          },
          {
           "jenis": "teks",
@@ -160249,7 +160249,7 @@
           "daftarIdOrang": [
            "B1"
           ],
-          "teks": "Saudara perempuan kandung pertama"
+          "teks": "Saudara perempuan kandung ke-1"
          },
          {
           "jenis": "teks",
@@ -160270,7 +160270,7 @@
           "daftarIdOrang": [
            "B2"
           ],
-          "teks": "Saudara perempuan kandung kedua"
+          "teks": "Saudara perempuan kandung ke-2"
          },
          {
           "jenis": "teks",
@@ -160318,7 +160318,7 @@
           "daftarIdOrang": [
            "B3"
           ],
-          "teks": "Anak perempuan ketiga"
+          "teks": "Anak perempuan ke-3"
          },
          {
           "jenis": "teks",
@@ -160349,7 +160349,7 @@
           "daftarIdOrang": [
            "B3"
           ],
-          "teks": "anak perempuan ketiga"
+          "teks": "anak perempuan ke-3"
          },
          {
           "jenis": "teks",
@@ -160403,7 +160403,7 @@
           "daftarIdOrang": [
            "B1"
           ],
-          "teks": "Anak perempuan pertama"
+          "teks": "Anak perempuan ke-1"
          },
          {
           "jenis": "teks",
@@ -160419,7 +160419,7 @@
           "daftarIdOrang": [
            "B2"
           ],
-          "teks": "Anak perempuan kedua"
+          "teks": "Anak perempuan ke-2"
          },
          {
           "jenis": "teks",
@@ -160479,7 +160479,7 @@
           "daftarIdOrang": [
            "B1"
           ],
-          "teks": "Anak perempuan pertama"
+          "teks": "Anak perempuan ke-1"
          },
          {
           "jenis": "teks",
@@ -160497,7 +160497,7 @@
           "daftarIdOrang": [
            "B2"
           ],
-          "teks": "Anak perempuan kedua"
+          "teks": "Anak perempuan ke-2"
          },
          {
           "jenis": "teks",
@@ -160558,7 +160558,7 @@
           "daftarIdOrang": [
            "B3"
           ],
-          "teks": "anak perempuan ketiga"
+          "teks": "anak perempuan ke-3"
          },
          {
           "jenis": "teks",
@@ -161000,7 +161000,7 @@
           "daftarIdOrang": [
            "B1"
           ],
-          "teks": "Anak perempuan pertama"
+          "teks": "Anak perempuan ke-1"
          },
          {
           "jenis": "teks",
@@ -161018,7 +161018,7 @@
           "daftarIdOrang": [
            "B2"
           ],
-          "teks": "Anak perempuan kedua"
+          "teks": "Anak perempuan ke-2"
          },
          {
           "jenis": "teks",
@@ -161036,7 +161036,7 @@
           "daftarIdOrang": [
            "B3"
           ],
-          "teks": "Anak perempuan ketiga"
+          "teks": "Anak perempuan ke-3"
          },
          {
           "jenis": "teks",
@@ -161070,7 +161070,7 @@
     ]
    },
    {
-    "judul": "Bagian anak perempuan ketiga diteruskan",
+    "judul": "Bagian anak perempuan ke-3 diteruskan",
     "daftarBab": [
      {
       "judul": "Langkah 1 — Ahli waris",
@@ -161308,7 +161308,7 @@
           "daftarIdOrang": [
            "B1"
           ],
-          "teks": "Saudara perempuan kandung pertama"
+          "teks": "Saudara perempuan kandung ke-1"
          },
          {
           "jenis": "teks",
@@ -161326,7 +161326,7 @@
           "daftarIdOrang": [
            "B2"
           ],
-          "teks": "Saudara perempuan kandung kedua"
+          "teks": "Saudara perempuan kandung ke-2"
          },
          {
           "jenis": "teks",
@@ -161367,7 +161367,7 @@
           "daftarIdOrang": [
            "B3"
           ],
-          "teks": "Anak perempuan ketiga"
+          "teks": "Anak perempuan ke-3"
          },
          {
           "jenis": "teks",
@@ -161398,7 +161398,7 @@
           "daftarIdOrang": [
            "B3"
           ],
-          "teks": "anak perempuan ketiga"
+          "teks": "anak perempuan ke-3"
          },
          {
           "jenis": "teks",
@@ -161452,7 +161452,7 @@
           "daftarIdOrang": [
            "B1"
           ],
-          "teks": "Anak perempuan pertama"
+          "teks": "Anak perempuan ke-1"
          },
          {
           "jenis": "teks",
@@ -161468,7 +161468,7 @@
           "daftarIdOrang": [
            "B2"
           ],
-          "teks": "Anak perempuan kedua"
+          "teks": "Anak perempuan ke-2"
          },
          {
           "jenis": "teks",
@@ -161528,7 +161528,7 @@
           "daftarIdOrang": [
            "B1"
           ],
-          "teks": "Anak perempuan pertama"
+          "teks": "Anak perempuan ke-1"
          },
          {
           "jenis": "teks",
@@ -161546,7 +161546,7 @@
           "daftarIdOrang": [
            "B2"
           ],
-          "teks": "Anak perempuan kedua"
+          "teks": "Anak perempuan ke-2"
          },
          {
           "jenis": "teks",
@@ -163860,7 +163860,7 @@
           "daftarIdOrang": [
            "B1"
           ],
-          "teks": "anak perempuan pertama"
+          "teks": "anak perempuan ke-1"
          },
          {
           "jenis": "teks",
@@ -163871,7 +163871,7 @@
           "daftarIdOrang": [
            "B2"
           ],
-          "teks": "anak perempuan kedua"
+          "teks": "anak perempuan ke-2"
          },
          {
           "jenis": "teks",
@@ -164458,7 +164458,7 @@
           "daftarIdOrang": [
            "B1"
           ],
-          "teks": "Anak perempuan pertama"
+          "teks": "Anak perempuan ke-1"
          },
          {
           "jenis": "teks",
@@ -164479,7 +164479,7 @@
           "daftarIdOrang": [
            "B2"
           ],
-          "teks": "Anak perempuan kedua"
+          "teks": "Anak perempuan ke-2"
          },
          {
           "jenis": "teks",
@@ -164520,7 +164520,7 @@
     ]
    },
    {
-    "judul": "Bagian anak perempuan pertama diteruskan",
+    "judul": "Bagian anak perempuan ke-1 diteruskan",
     "daftarBab": [
      {
       "judul": "Langkah 1 — Siapa yang mendapat warisan",
@@ -164545,7 +164545,7 @@
           "daftarIdOrang": [
            "B1"
           ],
-          "teks": "anak perempuan pertama"
+          "teks": "anak perempuan ke-1"
          },
          {
           "jenis": "teks",
@@ -164734,7 +164734,7 @@
           "daftarIdOrang": [
            "B1"
           ],
-          "teks": "anak perempuan pertama"
+          "teks": "anak perempuan ke-1"
          },
          {
           "jenis": "teks",
@@ -164795,7 +164795,7 @@
           "daftarIdOrang": [
            "B1"
           ],
-          "teks": "anak perempuan pertama"
+          "teks": "anak perempuan ke-1"
          },
          {
           "jenis": "teks",
@@ -165099,7 +165099,7 @@
           "daftarIdOrang": [
            "B1"
           ],
-          "teks": "Anak perempuan pertama"
+          "teks": "Anak perempuan ke-1"
          },
          {
           "jenis": "teks",
@@ -165139,7 +165139,7 @@
           "daftarIdOrang": [
            "B1"
           ],
-          "teks": "anak perempuan pertama"
+          "teks": "anak perempuan ke-1"
          },
          {
           "jenis": "teks",
@@ -165193,7 +165193,7 @@
           "daftarIdOrang": [
            "B2"
           ],
-          "teks": "Anak perempuan kedua"
+          "teks": "Anak perempuan ke-2"
          },
          {
           "jenis": "teks",
@@ -165241,7 +165241,7 @@
           "daftarIdOrang": [
            "MB1"
           ],
-          "teks": "Ibu dari anak perempuan pertama"
+          "teks": "Ibu dari anak perempuan ke-1"
          },
          {
           "jenis": "teks",
@@ -165257,7 +165257,7 @@
           "daftarIdOrang": [
            "SB1"
           ],
-          "teks": "Anak laki-laki dari anak perempuan pertama"
+          "teks": "Anak laki-laki dari anak perempuan ke-1"
          },
          {
           "jenis": "teks",
@@ -165271,7 +165271,7 @@
     ]
    },
    {
-    "judul": "Bagian anak perempuan kedua diteruskan",
+    "judul": "Bagian anak perempuan ke-2 diteruskan",
     "daftarBab": [
      {
       "judul": "Langkah 1 — Siapa yang mendapat warisan",
@@ -165296,7 +165296,7 @@
           "daftarIdOrang": [
            "B2"
           ],
-          "teks": "anak perempuan kedua"
+          "teks": "anak perempuan ke-2"
          },
          {
           "jenis": "teks",
@@ -165433,7 +165433,7 @@
           "daftarIdOrang": [
            "B2"
           ],
-          "teks": "anak perempuan kedua"
+          "teks": "anak perempuan ke-2"
          },
          {
           "jenis": "teks",
@@ -165681,7 +165681,7 @@
           "daftarIdOrang": [
            "B2"
           ],
-          "teks": "Anak perempuan kedua"
+          "teks": "Anak perempuan ke-2"
          },
          {
           "jenis": "teks",
@@ -165703,7 +165703,7 @@
           "daftarIdOrang": [
            "B2"
           ],
-          "teks": "anak perempuan kedua"
+          "teks": "anak perempuan ke-2"
          },
          {
           "jenis": "teks",
@@ -165789,7 +165789,7 @@
           "daftarIdOrang": [
            "MB1"
           ],
-          "teks": "Ibu dari anak perempuan pertama"
+          "teks": "Ibu dari anak perempuan ke-1"
          },
          {
           "jenis": "teks",
@@ -165805,7 +165805,7 @@
           "daftarIdOrang": [
            "SB1"
           ],
-          "teks": "Anak laki-laki dari anak perempuan pertama"
+          "teks": "Anak laki-laki dari anak perempuan ke-1"
          },
          {
           "jenis": "teks",
@@ -165821,7 +165821,7 @@
           "daftarIdOrang": [
            "MB2"
           ],
-          "teks": "Ibu dari anak perempuan kedua"
+          "teks": "Ibu dari anak perempuan ke-2"
          },
          {
           "jenis": "teks",
@@ -165837,7 +165837,7 @@
           "daftarIdOrang": [
            "SB2"
           ],
-          "teks": "Anak laki-laki dari anak perempuan kedua"
+          "teks": "Anak laki-laki dari anak perempuan ke-2"
          },
          {
           "jenis": "teks",
@@ -166281,7 +166281,7 @@
           "daftarIdOrang": [
            "MB1"
           ],
-          "teks": "Ibu dari anak perempuan pertama"
+          "teks": "Ibu dari anak perempuan ke-1"
          },
          {
           "jenis": "teks",
@@ -166297,7 +166297,7 @@
           "daftarIdOrang": [
            "SB1"
           ],
-          "teks": "Anak laki-laki dari anak perempuan pertama"
+          "teks": "Anak laki-laki dari anak perempuan ke-1"
          },
          {
           "jenis": "teks",
@@ -166313,7 +166313,7 @@
           "daftarIdOrang": [
            "MB2"
           ],
-          "teks": "Ibu dari anak perempuan kedua"
+          "teks": "Ibu dari anak perempuan ke-2"
          },
          {
           "jenis": "teks",
@@ -166329,7 +166329,7 @@
           "daftarIdOrang": [
            "SB2"
           ],
-          "teks": "Anak laki-laki dari anak perempuan kedua"
+          "teks": "Anak laki-laki dari anak perempuan ke-2"
          },
          {
           "jenis": "teks",
@@ -166777,7 +166777,7 @@
           "daftarIdOrang": [
            "MB1"
           ],
-          "teks": "Ibu dari anak perempuan pertama"
+          "teks": "Ibu dari anak perempuan ke-1"
          },
          {
           "jenis": "teks",
@@ -166793,7 +166793,7 @@
           "daftarIdOrang": [
            "SB1"
           ],
-          "teks": "Anak laki-laki dari anak perempuan pertama"
+          "teks": "Anak laki-laki dari anak perempuan ke-1"
          },
          {
           "jenis": "teks",
@@ -166809,7 +166809,7 @@
           "daftarIdOrang": [
            "MB2"
           ],
-          "teks": "Ibu dari anak perempuan kedua"
+          "teks": "Ibu dari anak perempuan ke-2"
          },
          {
           "jenis": "teks",
@@ -166825,7 +166825,7 @@
           "daftarIdOrang": [
            "SB2"
           ],
-          "teks": "Anak laki-laki dari anak perempuan kedua"
+          "teks": "Anak laki-laki dari anak perempuan ke-2"
          },
          {
           "jenis": "teks",
@@ -166933,7 +166933,7 @@
           "daftarIdOrang": [
            "MB1"
           ],
-          "teks": "Ibu dari anak perempuan pertama"
+          "teks": "Ibu dari anak perempuan ke-1"
          },
          {
           "jenis": "teks",
@@ -166951,7 +166951,7 @@
           "daftarIdOrang": [
            "SB1"
           ],
-          "teks": "Anak laki-laki dari anak perempuan pertama"
+          "teks": "Anak laki-laki dari anak perempuan ke-1"
          },
          {
           "jenis": "teks",
@@ -166969,7 +166969,7 @@
           "daftarIdOrang": [
            "MB2"
           ],
-          "teks": "Ibu dari anak perempuan kedua"
+          "teks": "Ibu dari anak perempuan ke-2"
          },
          {
           "jenis": "teks",
@@ -166987,7 +166987,7 @@
           "daftarIdOrang": [
            "SB2"
           ],
-          "teks": "Anak laki-laki dari anak perempuan kedua"
+          "teks": "Anak laki-laki dari anak perempuan ke-2"
          },
          {
           "jenis": "teks",
@@ -167102,7 +167102,7 @@
           "daftarIdOrang": [
            "B1"
           ],
-          "teks": "anak perempuan pertama"
+          "teks": "anak perempuan ke-1"
          },
          {
           "jenis": "teks",
@@ -167113,7 +167113,7 @@
           "daftarIdOrang": [
            "B2"
           ],
-          "teks": "anak perempuan kedua"
+          "teks": "anak perempuan ke-2"
          },
          {
           "jenis": "teks",
@@ -167607,7 +167607,7 @@
           "daftarIdOrang": [
            "B1"
           ],
-          "teks": "Anak perempuan pertama"
+          "teks": "Anak perempuan ke-1"
          },
          {
           "jenis": "teks",
@@ -167625,7 +167625,7 @@
           "daftarIdOrang": [
            "B2"
           ],
-          "teks": "Anak perempuan kedua"
+          "teks": "Anak perempuan ke-2"
          },
          {
           "jenis": "teks",
@@ -167659,7 +167659,7 @@
     ]
    },
    {
-    "judul": "Bagian anak perempuan pertama diteruskan",
+    "judul": "Bagian anak perempuan ke-1 diteruskan",
     "daftarBab": [
      {
       "judul": "Langkah 1 — Ahli waris",
@@ -168170,7 +168170,7 @@
           "daftarIdOrang": [
            "B1"
           ],
-          "teks": "Anak perempuan pertama"
+          "teks": "Anak perempuan ke-1"
          },
          {
           "jenis": "teks",
@@ -168210,7 +168210,7 @@
           "daftarIdOrang": [
            "B1"
           ],
-          "teks": "anak perempuan pertama"
+          "teks": "anak perempuan ke-1"
          },
          {
           "jenis": "teks",
@@ -168264,7 +168264,7 @@
           "daftarIdOrang": [
            "B2"
           ],
-          "teks": "Anak perempuan kedua"
+          "teks": "Anak perempuan ke-2"
          },
          {
           "jenis": "teks",
@@ -168312,7 +168312,7 @@
           "daftarIdOrang": [
            "MB1"
           ],
-          "teks": "Ibu dari anak perempuan pertama"
+          "teks": "Ibu dari anak perempuan ke-1"
          },
          {
           "jenis": "teks",
@@ -168328,7 +168328,7 @@
           "daftarIdOrang": [
            "SB1"
           ],
-          "teks": "Anak laki-laki dari anak perempuan pertama"
+          "teks": "Anak laki-laki dari anak perempuan ke-1"
          },
          {
           "jenis": "teks",
@@ -168342,7 +168342,7 @@
     ]
    },
    {
-    "judul": "Bagian anak perempuan kedua diteruskan",
+    "judul": "Bagian anak perempuan ke-2 diteruskan",
     "daftarBab": [
      {
       "judul": "Langkah 1 — Ahli waris",
@@ -168680,7 +168680,7 @@
           "daftarIdOrang": [
            "B2"
           ],
-          "teks": "Anak perempuan kedua"
+          "teks": "Anak perempuan ke-2"
          },
          {
           "jenis": "teks",
@@ -168702,7 +168702,7 @@
           "daftarIdOrang": [
            "B2"
           ],
-          "teks": "anak perempuan kedua"
+          "teks": "anak perempuan ke-2"
          },
          {
           "jenis": "teks",
@@ -168788,7 +168788,7 @@
           "daftarIdOrang": [
            "MB1"
           ],
-          "teks": "Ibu dari anak perempuan pertama"
+          "teks": "Ibu dari anak perempuan ke-1"
          },
          {
           "jenis": "teks",
@@ -168804,7 +168804,7 @@
           "daftarIdOrang": [
            "SB1"
           ],
-          "teks": "Anak laki-laki dari anak perempuan pertama"
+          "teks": "Anak laki-laki dari anak perempuan ke-1"
          },
          {
           "jenis": "teks",
@@ -168820,7 +168820,7 @@
           "daftarIdOrang": [
            "MB2"
           ],
-          "teks": "Ibu dari anak perempuan kedua"
+          "teks": "Ibu dari anak perempuan ke-2"
          },
          {
           "jenis": "teks",
@@ -168836,7 +168836,7 @@
           "daftarIdOrang": [
            "SB2"
           ],
-          "teks": "Anak laki-laki dari anak perempuan kedua"
+          "teks": "Anak laki-laki dari anak perempuan ke-2"
          },
          {
           "jenis": "teks",
@@ -169213,7 +169213,7 @@
           "daftarIdOrang": [
            "MB1"
           ],
-          "teks": "Ibu dari anak perempuan pertama"
+          "teks": "Ibu dari anak perempuan ke-1"
          },
          {
           "jenis": "teks",
@@ -169229,7 +169229,7 @@
           "daftarIdOrang": [
            "SB1"
           ],
-          "teks": "Anak laki-laki dari anak perempuan pertama"
+          "teks": "Anak laki-laki dari anak perempuan ke-1"
          },
          {
           "jenis": "teks",
@@ -169245,7 +169245,7 @@
           "daftarIdOrang": [
            "MB2"
           ],
-          "teks": "Ibu dari anak perempuan kedua"
+          "teks": "Ibu dari anak perempuan ke-2"
          },
          {
           "jenis": "teks",
@@ -169261,7 +169261,7 @@
           "daftarIdOrang": [
            "SB2"
           ],
-          "teks": "Anak laki-laki dari anak perempuan kedua"
+          "teks": "Anak laki-laki dari anak perempuan ke-2"
          },
          {
           "jenis": "teks",
@@ -169597,7 +169597,7 @@
           "daftarIdOrang": [
            "MB1"
           ],
-          "teks": "Ibu dari anak perempuan pertama"
+          "teks": "Ibu dari anak perempuan ke-1"
          },
          {
           "jenis": "teks",
@@ -169613,7 +169613,7 @@
           "daftarIdOrang": [
            "SB1"
           ],
-          "teks": "Anak laki-laki dari anak perempuan pertama"
+          "teks": "Anak laki-laki dari anak perempuan ke-1"
          },
          {
           "jenis": "teks",
@@ -169629,7 +169629,7 @@
           "daftarIdOrang": [
            "MB2"
           ],
-          "teks": "Ibu dari anak perempuan kedua"
+          "teks": "Ibu dari anak perempuan ke-2"
          },
          {
           "jenis": "teks",
@@ -169645,7 +169645,7 @@
           "daftarIdOrang": [
            "SB2"
           ],
-          "teks": "Anak laki-laki dari anak perempuan kedua"
+          "teks": "Anak laki-laki dari anak perempuan ke-2"
          },
          {
           "jenis": "teks",
@@ -169753,7 +169753,7 @@
           "daftarIdOrang": [
            "MB1"
           ],
-          "teks": "Ibu dari anak perempuan pertama"
+          "teks": "Ibu dari anak perempuan ke-1"
          },
          {
           "jenis": "teks",
@@ -169771,7 +169771,7 @@
           "daftarIdOrang": [
            "SB1"
           ],
-          "teks": "Anak laki-laki dari anak perempuan pertama"
+          "teks": "Anak laki-laki dari anak perempuan ke-1"
          },
          {
           "jenis": "teks",
@@ -169789,7 +169789,7 @@
           "daftarIdOrang": [
            "MB2"
           ],
-          "teks": "Ibu dari anak perempuan kedua"
+          "teks": "Ibu dari anak perempuan ke-2"
          },
          {
           "jenis": "teks",
@@ -169807,7 +169807,7 @@
           "daftarIdOrang": [
            "SB2"
           ],
-          "teks": "Anak laki-laki dari anak perempuan kedua"
+          "teks": "Anak laki-laki dari anak perempuan ke-2"
          },
          {
           "jenis": "teks",

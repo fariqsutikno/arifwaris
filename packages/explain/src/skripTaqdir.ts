@@ -6,7 +6,7 @@ import type { GrafKeluarga, IdOrang } from '@waris/engine';
 import type { Bab } from './cerita.js';
 import { rupiah } from './format.js';
 import {
-  JENIS_SUMBER, adaBagianTurunan, adaKemungkinanLuar, barisPemberian, daftarSumber, namaMadzhab, refsPemberian, teksTaqdir, type TaqdirOk,
+  JENIS_SUMBER, adaBagianTurunan, adaKemungkinanLuar, barisPemberian, daftarSumber, kunciPembukaan, namaMadzhab, refsPemberian, teksTaqdir, type TaqdirOk,
 } from './kasusKhusus.js';
 import { sebutPenerima } from './munasakhat.js';
 import { barisSkrip, buatBaris, kalimatSelisihPembulatan, denganHitungan, gabungDan, kalimat, labelHitung, susun, teksKamus, tekankan, type BarisPenjelasan, type JenisLangkah, type Penyusun, type Potongan, type Sisipan } from './segments.js';
@@ -26,7 +26,7 @@ const langkahLama = (penyusun: Penyusun, jenis: JenisLangkah, nama: string, sisi
 };
 
 export function babBelumPastiSkrip(hasil: TaqdirOk, graf: GrafKeluarga, sebut: Sebut, penyusun: Penyusun): Bab {
-  const sumber = daftarSumber(graf);
+  const sumber = daftarSumber(hasil, graf);
   const siapa = gabungDan(penyusun, sumber.map(id => [sebut(id)]));
   // Khuntsa dijelaskan dengan bahasa awam di pertanyaan pembuka, sebelum istilahnya muncul di sebutan.
   const semuaKhuntsa = sumber.every(id => graf.orang[id]!.khuntsa);
@@ -36,13 +36,13 @@ export function babBelumPastiSkrip(hasil: TaqdirOk, graf: GrafKeluarga, sebut: S
   }
   for (const id of sumber) {
     const jenis = graf.orang[id]!.khuntsa ? 'khuntsa' : JENIS_SUMBER[graf.orang[id]!.statusHidup as keyof typeof JENIS_SUMBER];
-    daftarBaris.push(langkahLama(penyusun, 'keluarga', `pembukaan.${jenis}`, { siapa: sebut(id), istilah: istilahNarasi(penyusun, jenis === 'khuntsa' ? 'khuntsa-musykil' : jenis) }, [], [id]));
+    daftarBaris.push(langkahLama(penyusun, 'keluarga', `pembukaan.${kunciPembukaan(hasil, jenis, id)}`, { siapa: sebut(id), istilah: istilahNarasi(penyusun, jenis === 'khuntsa' ? 'khuntsa-musykil' : jenis) }, [], [id]));
   }
   for (const satu of hasil.jejak) {
     if (satu.jenis !== 'TAQDIR_LEBUR') continue;
     daftarBaris.push(satu.aturan === 'setengah'
       ? langkahLama(penyusun, 'logika', 'pembukaan.setengah', { siapa: gabungDan(penyusun, satu.sumber.map(id => [sebut(id)])), madzhab: namaMadzhab(penyusun, hasil.ruleset) }, satu.refs, satu.sumber)
-      : langkahLama(penyusun, 'logika', 'pembukaan.terburuk', { siapa: sebut(satu.sumber[0]!), kemungkinan: teksTaqdir(penyusun, graf, satu.terpilih ?? {}, sebut) }, satu.refs, satu.sumber));
+      : langkahLama(penyusun, 'logika', 'pembukaan.terburuk', { siapa: sebut(satu.sumber[0]!), kemungkinan: teksTaqdir(penyusun, graf, satu.terpilih ?? {}, sebut, hasil.ruleset) }, satu.refs, satu.sumber));
     break;   // aturan lebur sama di semua dunia luar; cukup diceritakan sekali
   }
   return { judul: teksKamus(penyusun, 'narasi.taqdir.judul.belum_pasti'), daftarBaris };
@@ -63,7 +63,7 @@ export function babKemungkinanSkrip(hasil: TaqdirOk, graf: GrafKeluarga, sebut: 
   const dunia = hasil.daftarDunia.map((satuDunia, indeks) => {
     const juzSahm = hasil.jamiah / satuDunia.masalah;
     return [
-      langkah(penyusun, 'keluarga', 'dunia.jika', { nomor: indeks + 1, kemungkinan: teksTaqdir(penyusun, graf, satuDunia.taqdir, sebut) }, { nomor: indeks + 1 }, [], Object.keys(satuDunia.taqdir)),
+      langkah(penyusun, 'keluarga', 'dunia.jika', { nomor: indeks + 1, kemungkinan: teksTaqdir(penyusun, graf, satuDunia.taqdir, sebut, hasil.ruleset) }, { nomor: indeks + 1 }, [], Object.keys(satuDunia.taqdir)),
       langkah(penyusun, 'hitung', 'dunia.masalah', {
         masalah: satuDunia.masalah, jamiah: hasil.jamiah, juz_sahm: istilahNarasi(penyusun, 'juz-as-sahm'), nilai: juzSahm,
       }, { masalah: satuDunia.masalah, jamiah: hasil.jamiah, nilai: juzSahm }, langkahDunia[indeks]?.refs ?? []),

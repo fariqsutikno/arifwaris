@@ -85,3 +85,17 @@ describe('DialogKeadaan', () => {
     expect(batal).toHaveBeenCalled(); expect(selesai).not.toHaveBeenCalled();
   });
 });
+
+// Kelompok "pernah tahu, lalu lupa" hanya bisa dihitung bila yang wafat satu rombongan.
+it('almarhum berikutnya: "lalu lupa" tampil dengan alasan dan menekannya tidak mengubah apa pun', () => {
+  const { kasus, anak } = keluarga(2);
+  const selesai = vi.fn();
+  render(<DialogKeadaan kasus={{ ...kasus, urutanWafat: [anak[0]!] }} idOrang={anak[1]!} saatSelesai={selesai} saatBatal={() => {}} />);
+  pilih(/Hilang/); lanjut(); pilih(/tak tahu kapan|tidak tahu kapan/i); lanjut(); pilih(/Tidak pasti/); lanjut();
+  const lupa = screen.getByRole('radio', { name: /lupa/ });
+  expect(lupa.getAttribute('aria-disabled')).toBe('true');
+  expect(document.getElementById(lupa.getAttribute('aria-describedby')!)!.textContent).toBe('Belum bisa dihitung di aplikasi ini kalau yang wafat lebih dari satu rombongan.');
+  fireEvent.click(lupa);
+  expect(lupa.getAttribute('aria-checked')).toBe('false');
+  expect(selesai).not.toHaveBeenCalled();
+});

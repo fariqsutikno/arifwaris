@@ -5,6 +5,7 @@ import { BATAS_DUNIA, hitungTaqdir } from '../taqdir.js';
 import type { GrafKeluarga, HasilTaqdir, InputEngine } from '../types.js';
 import { GRAF, TAQDIR_FIXTURES } from './fixtures/taqdir.js';
 import { input, p } from './fixtures/bab16.js';
+import { grafAnakBersaudara } from './fixtures/munasakhatGharqa.js';
 
 type Ok = Extract<HasilTaqdir, { status: 'OK' }>;
 
@@ -161,6 +162,46 @@ describe('Taqdir — perilaku lain', () => {
     expect(hasil.mauquf).toBe(0n);
   });
 
+  // [R13-1] syarat 1: ia harus sudah ada di rahim saat muwarrits wafat; berlaku juga untuk taqdir kembar.
+  test('janin yang baru dikandung sesudah D wafat hanya ikut di harta S, juga bila kembar', () => {
+    const graf: GrafKeluarga = { idPewaris: 'D', pernikahan: [], orang: {
+      D: p('D', 'L', { statusHidup: 'wafat', idAyah: 'A', idIbu: 'I' }), A: p('A', 'L', { statusHidup: 'wafat' }), I: p('I', 'P'),
+      S: p('S', 'P', { statusHidup: 'wafat', idAyah: 'A', idIbu: 'I' }), J: p('J', 'L', { statusHidup: 'dalamKandungan', idAyah: 'A', idIbu: 'I' }) } };
+    const hasil = hitungTaqdir(input(graf), { urutanWafat: ['S'], dikandungSetelahWafat: { J: 'D' } });
+    if (hasil.status !== 'OK') throw new Error(JSON.stringify(hasil));
+    for (const { daftarStatus } of hasil.daftarDunia) expect(Object.keys(daftarStatus[0]!.statusOrang).filter(id => id.startsWith('J'))).toEqual([]);
+    // Harta D tanpa janin: ibu 1/3, saudari 1/2, radd → 2/5 dan 3/5. Dari 3/5 milik S, ibu pasti dapat 1/6 (bila janinnya berbilang).
+    expect(positif(hasil.diberikan)).toEqual({ I: hasil.jamiah / 2n });
+    expect(hasil.mauquf * 2n).toBe(hasil.jamiah);
+  });
+
+  // [R13-1] [R13-23] bersama kakek, perempuan berbilang diwakili empat janin; semuanya belum ada saat D wafat.
+  test('janin yang baru dikandung sesudah D wafat, bersama kakek: tidak satu pun kembarannya ikut di harta D', () => {
+    const graf: GrafKeluarga = { idPewaris: 'D', pernikahan: [], orang: {
+      D: p('D', 'L', { statusHidup: 'wafat', idAyah: 'A' }), G: p('G', 'L'), A: p('A', 'L', { statusHidup: 'wafat', idAyah: 'G' }), T: p('T', 'P'),
+      S: p('S', 'P', { statusHidup: 'wafat', idAyah: 'A' }), J: p('J', 'L', { statusHidup: 'dalamKandungan', idAyah: 'A', idIbu: 'T' }) } };
+    const hasil = hitungTaqdir(input(graf), { urutanWafat: ['S'], dikandungSetelahWafat: { J: 'D' } });
+    if (hasil.status !== 'OK') throw new Error(JSON.stringify(hasil));
+    expect(hasil.daftarDunia.map(dunia => dunia.taqdir.J)).toContain('duaPr');
+    for (const { daftarStatus } of hasil.daftarDunia) expect(Object.keys(daftarStatus[0]!.statusOrang).filter(id => id.startsWith('J'))).toEqual([]);
+    // Harta D: muqasamah kakek 2/3, S 1/3 [R08-2]. Dari 1/3 milik S, kakek pasti dapat 1/3-nya: 2/3 + 1/9 = 7/9.
+    expect(positif(hasil.diberikan)).toEqual({ G: hasil.jamiah * 7n / 9n });
+  });
+
+  // [R13-1] syarat 1: janin harus sudah ada di rahim saat pewaris wafat. Di sini pewaris satu-satunya almarhum.
+  test('almarhum tunggal: janin yang dikandung sesudah pewaris wafat tidak mewarisi dan tidak menghijab, juga kembarannya', () => {
+    const { S: _saudara, ...tanpaSaudara } = GRAF.grafH1.orang;
+    const graf: GrafKeluarga = { ...GRAF.grafH1, orang: tanpaSaudara };
+    for (const ruleset of ['syafii', 'hanbali', 'maliki'] as const) {
+      const hasil = hitungTaqdir({ ...input(GRAF.grafH1), ruleset }, { urutanWafat: [], dikandungSetelahWafat: { J: GRAF.grafH1.idPewaris } });
+      if (hasil.status !== 'OK') throw new Error(JSON.stringify(hasil));
+      // Tanpa janin: ibu 1/3, saudara 2/3; dua janin akan menghijab ibu ke 1/6.
+      expect([hasil.jamiah, positif(hasil.diberikan), hasil.mauquf, hasil.daftarDunia.length]).toEqual([3n, { I: 1n, S: 2n }, 0n, 1]);
+    }
+    const hanyaIbu = hitungTaqdir(input(graf), { dikandungSetelahWafat: { J: graf.idPewaris } });
+    expect(hanyaIbu).toMatchObject({ status: 'OK', mauquf: 0n });
+  });
+
   test('13.0b butir 2: taqdir + munasakhat — bagian saudara hadir yang wafat berpindah ke anaknya', () => {
     const graf = { ...GRAF.grafF1, orang: { ...GRAF.grafF1.orang,
       S: { ...GRAF.grafF1.orang.S!, statusHidup: 'wafat' as const }, N: { id: 'N', jenisKelamin: 'L' as const, idAyah: 'S', statusHidup: 'hidup' as const, agama: 'islam' as const } } };
@@ -170,6 +211,27 @@ describe('Taqdir — perilaku lain', () => {
     expect(hasil.mauquf * 12n).toBe(5n * hasil.jamiah);
     // Status tiap mas'alah (pewaris, lalu S) ikut dicatat per dunia, untuk sebutan peran di rantai munasakhat.
     expect(hasil.daftarDunia[0]!.daftarStatus.map(butir => butir.mayit)).toEqual([graf.idPewaris, 'S']);
+  });
+
+  test('taqdir menerima kelompok wafat bersamaan di rantai [R12-6]', () => {
+    // MG1 dengan satu anak lk A yang hilang.
+    const HILANG = p('HILANG', 'L', { idAyah: 'A', idIbu: 'MA', statusHidup: 'mafqud' });
+    const graf = { ...grafAnakBersaudara, orang: { ...grafAnakBersaudara.orang, HILANG } };
+    const hasil = hitungTaqdir(input(graf), { urutanWafat: [{ anggota: ['B', 'C'], keadaan: 'serentak' }] });
+    if (hasil.status !== 'OK') throw new Error(hasil.status);
+    expect(hasil.daftarDunia).toHaveLength(2);
+    // HILANG wafat = MG1 (16); hidup: 24 → WB 1, SB 7, WC 1, DC 4, HILANG 8 + 3 (saudara C). Jami'ah 48.
+    expect(hasil.jamiah).toBe(48n);
+    expect(positif(hasil.diberikan)).toEqual({ WB: 2n, SB: 14n, WC: 2n, DC: 8n });
+    expect(hasil.mauquf).toBe(22n);
+  });
+
+  test('taqdir: kerabat anggota kelompok ikut dikumpulkan sebagai sumber', () => {
+    // Saudari seibu DC (dari suami lain WC): bukan kerabat A, B, atau C; hanya kerabat DC.
+    const KAKAK = p('KAKAK', 'P', { idIbu: 'WC', statusHidup: 'mafqud' });
+    const graf = { ...grafAnakBersaudara, orang: { ...grafAnakBersaudara.orang, KAKAK } };
+    const hasil = hitungTaqdir(input(graf), { urutanWafat: ['C', { anggota: ['B', 'DC'], keadaan: 'serentak' }] });
+    expect(hasil).toMatchObject({ status: 'OK', daftarDunia: { length: 2 } });
   });
 
   test('13.0b butir 4: node belum pasti yang bukan kerabat pewaris tidak menambah dunia', () => {
@@ -431,5 +493,178 @@ describe('Taqdir haml — dua istri sama-sama hamil', () => {
       for (const dunia of hasil.daftarDunia) expect(jumlah(dunia.saham) + dunia.kelompok.reduce((a, b) => a + b.saham, 0n)).toBe(hasil.jamiah);
       if (graf === denganIbu) expect(hasil.diberikan.I! * 6n).toBe(hasil.jamiah);
     }
+  });
+});
+
+// [R13-22] + [R08-4]: janin sebapak terhalang saudara laki-laki kandung (mu'addah), jadi bagian saudara kandung tidak bergantung pada jumlah janin.
+describe('Taqdir haml [SYF] — kakek, saudara, dan istri ayah yang hamil', () => {
+  const wafat = { statusHidup: 'wafat' as const, penghubung: true };
+  const seayah = { idAyah: 'A' };
+  const sekandung = { idAyah: 'A', idIbu: 'I' };
+  const HARTA = 720n;
+  const TIRKAH = { kotor: HARTA, tajhiz: 0n, hutang: 0n, wasiat: 0n };
+  /** Ayah wafat; TIRI = istri ayah, bukan ibu mayit. */
+  const kasus = (orang: GrafKeluarga['orang'], { ibu = false, idIbuJanin = 'TIRI' } = {}): InputEngine => ({ ...input({
+    idPewaris: 'D', pernikahan: [{ idSuami: 'A', idIstri: 'TIRI', status: 'utuh' }],
+    orang: {
+      D: p('D', 'L', { statusHidup: 'wafat', ...sekandung }), A: p('A', 'L', { ...wafat, idAyah: 'G' }), G: p('G', 'L'),
+      I: p('I', 'P', ibu ? {} : wafat), TIRI: p('TIRI', 'P'),
+      J: p('J', 'L', { ...seayah, idIbu: idIbuJanin, statusHidup: 'dalamKandungan' }), ...orang,
+    },
+  }), tirkah: TIRKAH });
+  const denganJaninLahir = (masukan: InputEngine, jumlahLk: number, jumlahPr: number): InputEngine => {
+    const { J: janin, ...orang } = masukan.graf.orang;
+    for (let ke = 0; ke < jumlahLk + jumlahPr; ke++) orang[`N${ke}`] = { ...janin!, id: `N${ke}`, jenisKelamin: ke < jumlahLk ? 'L' : 'P', statusHidup: 'hidup' };
+    return { ...masukan, graf: { ...masukan.graf, orang } };
+  };
+  const uang = (hasil: Ok) => ({ ...positif(hasil.nominal), ditahan: hasil.nominalMauquf });
+  const K = p('K', 'L', sekandung);
+  const K2 = p('K2', 'L', sekandung);
+  const SAUDARI = p('SAUDARI', 'P', sekandung);
+  const B = p('B', 'L', { ...seayah, idIbu: 'TIRI' });
+
+  test('satu saudara kandung: kakek 240, saudara 360, ditahan 120', () => {
+    const hasil = ok(kasus({ K }));
+    expect(uang(hasil)).toEqual({ G: 240n, K: 360n, ditahan: 120n });
+    const refs = (masukan: InputEngine, id: string) => ok(masukan).jejak.find(langkah => langkah.jenis === 'TAQDIR_PEMBERIAN' && langkah.idOrang === id)!.refs;
+    expect(refs(kasus({ K }), 'K')).toEqual(['R13-4', 'R13-22']);
+    expect(refs(kasus({ K }), 'G')).toEqual(['R13-4']);
+    expect(refs(kasus({ K }, { idIbuJanin: 'I' }), 'K')).toEqual(['R13-15']);
+    expect(refs({ ...kasus({ K }), ruleset: 'hanbali' }, 'K')).not.toContain('R13-22');
+  });
+
+  test('dua saudara kandung: 240 tiap orang, tidak ada yang ditahan', () => {
+    expect(uang(ok(kasus({ K, K2 })))).toEqual({ G: 240n, K: 240n, K2: 240n, ditahan: 0n });
+  });
+
+  // Bagian terkecil saudari ada di taqdir lahir wafat: kakek 1/2, tiap saudari 1/4.
+  test('dua saudari kandung: sebapak sama-sama terhalang [R08-4], jadi kakek 240, tiap saudari 180, ditahan 120', () => {
+    expect(uang(ok(kasus({ SAUDARI, SAUDARI2: p('SAUDARI2', 'P', sekandung) })))).toEqual({ G: 240n, SAUDARI: 180n, SAUDARI2: 180n, ditahan: 120n });
+  });
+
+  // Mati: ibu 1/3, kakek 1/3, saudara 1/3. Laki-laki: ibu 1/6, kakek 5/18, saudara 5/9.
+  test('kakek, ibu, saudara kandung: ibu 1/6, kakek 5/18, saudara 1/3', () => {
+    expect(uang(ok(kasus({ K }, { ibu: true })))).toEqual({ I: 120n, G: 200n, K: 240n, ditahan: 160n });
+  });
+
+  // K menerima 360–480. Kakek juga leluhur K (1/6): 240 + 80 bila janin lahir laki-laki, 360 + 60 bila lahir wafat.
+  test('saudara kandung yang ikut wafat: bagian pastinya diteruskan ke anaknya', () => {
+    const hasil = hitungTaqdir(kasus({ K: { ...K, statusHidup: 'wafat' }, N: p('N', 'L', { idAyah: 'K' }) }), { urutanWafat: ['K'] });
+    if (hasil.status !== 'OK') throw new Error(JSON.stringify(hasil));
+    expect(uang(hasil)).toEqual({ G: 320n, N: 300n, ditahan: 100n });
+  });
+
+  test('tidak pernah melebihi hak sebenarnya, untuk 0–6 janin laki-laki dan 0–6 perempuan', () => {
+    for (const masukan of [kasus({ K }), kasus({ K, K2 }), kasus({ K }, { ibu: true }), kasus({ K, SAUDARI }, { ibu: true }), kasus({ K, B }), kasus({}), kasus({ B }), kasus({}, { ibu: true, idIbuJanin: 'I' }), kasus({ K }, { ibu: true, idIbuJanin: 'I' }), kasus({ SAUDARI, SAUDARI2: p('SAUDARI2', 'P', sekandung) }, { ibu: true })]) {
+      const hasil = ok(masukan);
+      for (let jumlahLk = 0; jumlahLk <= 6; jumlahLk++) for (let jumlahPr = 0; jumlahPr <= 6; jumlahPr++) {
+        const nyata = hitung(denganJaninLahir(masukan, jumlahLk, jumlahPr));
+        if (nyata.status !== 'OK') throw new Error(JSON.stringify(nyata));
+        const hak = Object.assign({}, ...nyata.tabel.baris.map(baris => baris.perOrang)) as Record<string, { saham: bigint }>;
+        const masalah = Object.values(hak).reduce((total, { saham }) => total + saham, 0n);
+        for (const [id, saham] of Object.entries(hasil.diberikan)) {
+          expect(saham * masalah <= (hak[id]?.saham ?? 0n) * hasil.jamiah, `${id}: ${jumlahLk} lk ${jumlahPr} pr`).toBe(true);
+        }
+      }
+    }
+  });
+
+  test('[R13-15] saudara yang berbagi dengan janin tetap ditahan; kakek diberi batas bawahnya [R13-23]', () => {
+    expect(uang(ok(kasus({ B })))).toEqual({ G: 240n, ditahan: 480n });
+    expect(uang(ok(kasus({ K }, { ibu: true, idIbuJanin: 'I' })))).toEqual({ I: 120n, G: 200n, ditahan: 400n });
+  });
+
+  describe('[R13-23] kakek bersama janin saudara: bagian terkecil di semua taqdir', () => {
+    const ibuHamil = { ibu: true, idIbuJanin: 'I' };
+    const denganPasangan = (masukan: InputEngine, jenisKelamin: 'L' | 'P'): InputEngine => ({ ...masukan, graf: { ...masukan.graf,
+      orang: { ...masukan.graf.orang, D: { ...masukan.graf.orang.D!, jenisKelamin: jenisKelamin === 'L' ? 'P' : 'L' }, S: p('S', jenisKelamin) },
+      pernikahan: [...masukan.graf.pernikahan, { idSuami: jenisKelamin === 'L' ? 'S' : 'D', idIstri: jenisKelamin === 'L' ? 'D' : 'S', status: 'utuh' }] } });
+    const pemberian = (hasil: Ok, id: string) => hasil.jejak.find(langkah => langkah.jenis === 'TAQDIR_PEMBERIAN' && langkah.idOrang === id);
+
+    test('janin sebapak saja: 1/3, bukan 1/2 seperti saat janinnya satu laki-laki', () => {
+      const hasil = ok(kasus({}));
+      expect(uang(hasil)).toEqual({ G: 240n, ditahan: 480n });
+      expect(pemberian(hasil, 'G')).toMatchObject({ alasan: 'aqall', refs: ['R13-4', 'R13-23'] });
+      // [bab 08] empat perempuan ke atas sudah membuat 1/3 lebih baik daripada muqasamah.
+      const porsiKakek = Object.fromEntries(hasil.daftarDunia.map(dunia => [dunia.taqdir.J, dunia.saham.G! * HARTA / hasil.jamiah]));
+      expect(porsiKakek).toEqual({ mati: 720n, lk: 360n, duaLk: 240n, pr: 480n, duaPr: 240n });
+    });
+
+    test('ibu mayit hamil: ibu 3, kakek 5, ditahan 10 dari 18', () => {
+      const hasil = ok(kasus({}, ibuHamil));
+      expect(uang(hasil)).toEqual({ I: 120n, G: 200n, ditahan: 400n });
+      expect([hasil.jamiah, hasil.diberikan.I, hasil.diberikan.G, hasil.mauquf]).toEqual([18n, 3n, 5n, 10n]);
+    });
+
+    // Akdariyyah (satu pr) 'aul ke 9: suami 3/9. Janin berbilang: ibu 1/6, kakek 1/6, suami 1/2. Terkecil: ibu 1/6, kakek 1/6.
+    test('suami dan ibu mayit yang hamil: suami 240, ibu 120, kakek 120', () => {
+      expect(uang(ok(denganPasangan(kasus({}, ibuHamil), 'L')))).toEqual({ S: 240n, I: 120n, G: 120n, ditahan: 240n });
+    });
+
+    test('saudara yang benar berbagi tetap ditulis bersama janin, kakek punya angkanya sendiri', () => {
+      const hasil = ok(kasus({ K }, ibuHamil));
+      const laki = hasil.daftarDunia.find(dunia => dunia.taqdir.J === 'lk')!;
+      expect(laki.bagian).toEqual([
+        { anggota: ['I'], fardh: { n: 1n, d: 6n }, saham: 3n, perOrang: { I: 3n } },
+        { anggota: ['G'], ashabah: true, saham: 5n, perOrang: { G: 5n } },
+        { anggota: ['J', 'K'], ashabah: true, saham: 10n, perOrang: {}, bersama: true },
+      ]);
+      expect(pemberian(hasil, 'K')).toMatchObject({ alasan: 'kelasD', refs: ['R13-15'] });
+    });
+
+    // Hak ibu pada kelahiran nyata: lahir wafat 273⅓, 1 pr 190, 2 pr 162, 3 pr atau lebih 166⅔: terkecilnya di tepat dua.
+    test('saudari kandung ikut wafat: ibu tidak diberi melebihi haknya saat lahir tepat dua perempuan', () => {
+      const masukan = kasus({ W: p('W', 'P'), K: p('K', 'P', sekandung) }, { ibu: true });
+      masukan.graf.pernikahan.push({ idSuami: 'D', idIstri: 'W', status: 'utuh' });
+      const hasil = hitungTaqdir(masukan, { urutanWafat: ['K'] });
+      if (hasil.status !== 'OK') throw new Error(JSON.stringify(hasil));
+      expect(hasil.nominal.I).toBe(162n);
+      expect(hasil.daftarDunia.map(dunia => dunia.taqdir.J)).toEqual(['mati', 'lk', 'duaLk', 'pr', 'duaPr', 'tepatDuaPr']);
+    });
+
+    // Ibu (sepupu ayah) juga ahli waris kakek: ia mitra janin di satu mas'alah, tetapi punya bagian pasti dari mas'alah lain.
+    test('mitra di satu mas\'alah dengan bagian pasti dari mas\'alah lain: tepat dua perempuan tetap diperhitungkan', () => {
+      const putus = { ...wafat, penghubung: true };
+      const masukan = kasus({ G: p('G', 'L', { idIbu: 'BG' }), A: p('A', 'L', { ...putus, idAyah: 'G', idIbu: 'NG' }), NG: p('NG', 'P'), BG: p('BG', 'P'),
+        P0: p('P0', 'L', { ...putus, idAyah: 'G' }), K: p('K', 'P', sekandung), C0: p('C0', 'L', { idAyah: 'P0' }),
+        Q0: p('Q0', 'P', { idAyah: 'G' }), Q1: p('Q1', 'P', { idAyah: 'G' }), W: p('W', 'P') });
+      masukan.graf.orang.I = p('I', 'P', { idAyah: 'P0' });
+      masukan.graf.pernikahan.push({ idSuami: 'G', idIstri: 'NG', status: 'utuh' }, { idSuami: 'D', idIstri: 'W', status: 'utuh' });
+      const urutanWafat = ['K', 'G'];
+      const hasil = hitungTaqdir(masukan, { urutanWafat });
+      if (hasil.status !== 'OK') throw new Error(JSON.stringify(hasil));
+      const nyata = hitungMunasakhat({ dasar: denganJaninLahir(masukan, 0, 2), urutanWafat });
+      if (nyata.status !== 'OK') throw new Error(JSON.stringify(nyata));
+      expect(hasil.diberikan.I! * nyata.jamiah <= nyata.saham.I! * hasil.jamiah).toBe(true);
+    });
+
+    // Ibu (cucu dari kakek) mitra janin di mas'alah kakek; di mas'alah pewaris 1/3 dengan satu saudara, 1/6 dengan dua.
+    test('mitra di satu mas\'alah dengan bagian pasti dari mas\'alah lain: dua saudara laki-laki tidak dilebur ke satu', () => {
+      const putus = { ...wafat, penghubung: true };
+      const masukan = kasus({ A: p('A', 'L', { ...putus, idAyah: 'G' }), P0: p('P0', 'L', { ...putus, idAyah: 'G' }), C1: p('C1', 'P', { idAyah: 'P0' }) });
+      masukan.graf.orang.I = p('I', 'P', { idAyah: 'P0' });
+      const urutanWafat = ['G', 'TIRI', 'I'];
+      const hasil = hitungTaqdir(masukan, { urutanWafat });
+      if (hasil.status !== 'OK') throw new Error(JSON.stringify(hasil));
+      const nyata = hitungMunasakhat({ dasar: denganJaninLahir(masukan, 1, 2), urutanWafat });
+      if (nyata.status !== 'OK') throw new Error(JSON.stringify(nyata));
+      expect(hasil.diberikan.C1! * nyata.jamiah <= nyata.saham.C1! * hasil.jamiah).toBe(true);
+    });
+
+    // Empat cucu perempuan dari kakek meng-'aul-kan mas'alahnya, dan bagian kakek sendiri sudah turun ke 1/3.
+    test('kakek ikut wafat sebelum janin lahir: ahli warisnya tidak pernah menerima melebihi hak', () => {
+      const masukan = kasus({ G: p('G', 'L', { idAyah: 'BUYUT', idIbu: 'NENEK_G' }), BUYUT: p('BUYUT', 'L'), NENEK_G: p('NENEK_G', 'P'), ISTRI_G: p('ISTRI_G', 'P'), BIBI: p('BIBI', 'P', { idAyah: 'G' }) });
+      masukan.graf.pernikahan.push({ idSuami: 'G', idIstri: 'ISTRI_G', status: 'utuh' });
+      const hasil = hitungTaqdir(masukan, { urutanWafat: ['G'] });
+      if (hasil.status !== 'OK') throw new Error(JSON.stringify(hasil));
+      expect(hasil.diberikan.ISTRI_G! > 0n).toBe(true);
+      for (let jumlahLk = 0; jumlahLk <= 6; jumlahLk++) for (let jumlahPr = 0; jumlahPr <= 6; jumlahPr++) {
+        const nyata = hitungMunasakhat({ dasar: denganJaninLahir(masukan, jumlahLk, jumlahPr), urutanWafat: ['G'] });
+        if (nyata.status !== 'OK') throw new Error(JSON.stringify(nyata));
+        for (const [id, saham] of Object.entries(hasil.diberikan)) {
+          expect(saham * nyata.jamiah <= (nyata.saham[id] ?? 0n) * hasil.jamiah, `${id}: ${jumlahLk} lk ${jumlahPr} pr`).toBe(true);
+        }
+      }
+    });
   });
 });

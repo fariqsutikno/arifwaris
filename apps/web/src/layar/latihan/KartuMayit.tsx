@@ -2,7 +2,7 @@
 // [R12-1], pertanyaan hamil, dan "Hal lain" (keadaan khusus orang di kartu). Melepas tanda yang menghapus keluarga orang itu meminta konfirmasi.
 
 import { useState } from 'react';
-import type { IdOrang } from '@waris/engine';
+import { orangDalamKejadian, type IdOrang } from '@waris/engine';
 import type { Kasus } from '../../kasus';
 import { namaSingkat, orangTerputus } from '../../keadaanOrang';
 import { labelMayit, labelOrangDiKartu, tandaiWafatSebelumDibagi } from '../../latihan';
@@ -17,8 +17,9 @@ interface Props { kasus: Kasus; idMayit: IdOrang; nomor: number; ubah: (f: (k: K
 export function KartuMayit({ kasus, idMayit, nomor, ubah }: Props) {
   const [lepas, setLepas] = useState<{ id: IdOrang; terhapus: IdOrang[] } | null>(null);
   const nama = labelMayit(kasus, idMayit);
+  const wafatSesudahnya = orangDalamKejadian(kasus.urutanWafat);
   const ketuk = (id: IdOrang) => {
-    if (!kasus.urutanWafat.includes(id)) return ubah(k => tandaiWafatSebelumDibagi(k, id, true));
+    if (!wafatSesudahnya.includes(id)) return ubah(k => tandaiWafatSebelumDibagi(k, id, true));
     const terhapus = orangTerputus(kasus, tandaiWafatSebelumDibagi(kasus, id, false));
     if (terhapus.length === 0) ubah(k => tandaiWafatSebelumDibagi(k, id, false));
     else setLepas({ id, terhapus });
@@ -34,7 +35,7 @@ export function KartuMayit({ kasus, idMayit, nomor, ubah }: Props) {
       <p className="keterangan">{t('hitung.latihan.wafat_sebelum_petunjuk')}</p>
       <div className="chip-orang" role="group" aria-labelledby={`judul-wafat-${idMayit}`}>
         {labelOrangDiKartu(kasus, idMayit).map(({ id, label }) => {
-          const bertanda = kasus.urutanWafat.includes(id);
+          const bertanda = wafatSesudahnya.includes(id);
           return (
             <button key={id} type="button" aria-pressed={bertanda} onClick={() => ketuk(id)}>
               {label}{bertanda && <small>{t('hitung.latihan.wafat_sebelum_dibagi')}</small>}

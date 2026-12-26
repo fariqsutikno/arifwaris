@@ -51,3 +51,15 @@ it('memilih "Tidak ada" tidak menyentuh urutan wafat (munasakhat bukan urusan la
   fireEvent.click(screen.getByRole('radio', { name: /Tidak ada/ }));
   expect(terakhir.urutanWafat).toEqual([idAnak]);
 });
+
+it('penyebab wafat tercatat untuk almarhum pertama; "Tidak ada" menghapusnya [R02-8]', () => {
+  const kasus = denganAnak();
+  const idAnak = Object.keys(kasus.graf.orang).find(id => id !== 'PEWARIS')!;
+  render(<Uji awal={kasus} />);
+  fireEvent.click(screen.getByRole('radio', { name: /^Ada/ }));
+  fireEvent.click(screen.getByLabelText(/Menyebabkan kematian/));
+  fireEvent.click(screen.getByRole('checkbox', { name: 'Anak laki-laki' }));
+  expect(terakhir.penyebabWafat).toEqual({ PEWARIS: [idAnak] });
+  fireEvent.click(screen.getByRole('radio', { name: /Tidak ada/ }));
+  expect(terakhir).not.toHaveProperty('penyebabWafat');
+});

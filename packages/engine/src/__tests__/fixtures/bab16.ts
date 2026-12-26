@@ -809,16 +809,16 @@ export const caseNeg1: Fixture = {
 export const caseNeg2: Fixture = {
   id: 'C16-NEG2',
   menguji: 'Pembunuh pewaris → mamnu, tidak menghijab',
-  input: input({
+  input: { ...input({
     idPewaris: 'D',
     orang: {
       D:  p('D', 'L', { statusHidup: 'wafat', idIbu: 'M1' }),
       W1: p('W1', 'P'),
       M1: p('M1', 'P'),
-      S1: p('S1', 'L', { idAyah: 'D', idIbu: 'W1', membunuhPewaris: true }),
+      S1: p('S1', 'L', { idAyah: 'D', idIbu: 'W1' }),
     },
     pernikahan: [{ idSuami: 'D', idIstri: 'W1', status: 'utuh' }],
-  }),
+  }), penyebabWafat: { D: ['S1'] } },
   expected: {
     status: 'OK',
     // [R02] mamnu tidak menghijab: istri tetap 1/4 (bukan 1/8), ibu 1/3 (bukan 1/6).

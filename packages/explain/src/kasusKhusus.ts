@@ -30,7 +30,7 @@ export function jelaskanTaqdir(hasil: TaqdirOk, graf: GrafKeluarga, opsi: { kamu
   const penyusun: Penyusun = { kamus: opsi.kamus, bahasa: 'id' };
   const sebut = sebutTaqdir(graf, hasil, penyusun, opsi.sebutanOrang);
   return { daftarBagian: [
-    pembukaanTaqdir(hasil, graf, sebut, penyusun),
+    ...(daftarSumber(hasil, graf).length > 0 ? [pembukaanTaqdir(hasil, graf, sebut, penyusun)] : []),
     ...(adaKemungkinanLuar(hasil) ? [kemungkinan(hasil, graf, sebut, penyusun)] : []),
     pembagianSekarang(hasil, sebut, penyusun),
   ] };
@@ -43,7 +43,7 @@ export const adaBagianTurunan = (hasil: TaqdirOk): boolean => hasil.jejak.some(l
 export const adaKemungkinanLuar = (hasil: TaqdirOk): boolean => hasil.daftarDunia.some(dunia => Object.keys(dunia.taqdir).length > 0);
 
 function pembukaanTaqdir(hasil: TaqdirOk, graf: GrafKeluarga, sebut: Sebut, penyusun: Penyusun): BagianMunasakhat {
-  const sumber = daftarSumber(graf);
+  const sumber = daftarSumber(hasil, graf);
   const daftarBaris: BarisPenjelasan[] = [
     buatBaris(adaKemungkinanLuar(hasil)
       ? taqdir(penyusun, 'pembukaan.belum_pasti', { siapa: gabungDan(penyusun, sumber.map(id => [sebut(id)])), jumlah: hasil.daftarDunia.length, jamiah: istilahNarasi(penyusun, 'jamiah') })
@@ -51,13 +51,13 @@ function pembukaanTaqdir(hasil: TaqdirOk, graf: GrafKeluarga, sebut: Sebut, peny
   ];
   for (const id of sumber) {
     const jenis = graf.orang[id]!.khuntsa ? 'khuntsa' : JENIS_SUMBER[graf.orang[id]!.statusHidup as keyof typeof JENIS_SUMBER];
-    daftarBaris.push(buatBaris(taqdir(penyusun, `pembukaan.${jenis}`, { siapa: sebut(id), istilah: istilahNarasi(penyusun, jenis === 'khuntsa' ? 'khuntsa-musykil' : jenis) }), [], [id]));
+    daftarBaris.push(buatBaris(taqdir(penyusun, `pembukaan.${kunciPembukaan(hasil, jenis, id)}`, { siapa: sebut(id), istilah: istilahNarasi(penyusun, jenis === 'khuntsa' ? 'khuntsa-musykil' : jenis) }), [], [id]));
   }
   for (const langkah of hasil.jejak) {
     if (langkah.jenis !== 'TAQDIR_LEBUR') continue;
     daftarBaris.push(buatBaris(langkah.aturan === 'setengah'
       ? taqdir(penyusun, 'pembukaan.setengah', { siapa: gabungDan(penyusun, langkah.sumber.map(id => [sebut(id)])), madzhab: namaMadzhab(penyusun, hasil.ruleset) })
-      : taqdir(penyusun, 'pembukaan.terburuk', { siapa: sebut(langkah.sumber[0]!), kemungkinan: teksTaqdir(penyusun, graf, langkah.terpilih ?? {}, sebut) }), langkah.refs, langkah.sumber));
+      : taqdir(penyusun, 'pembukaan.terburuk', { siapa: sebut(langkah.sumber[0]!), kemungkinan: teksTaqdir(penyusun, graf, langkah.terpilih ?? {}, sebut, hasil.ruleset) }), langkah.refs, langkah.sumber));
     break;   // aturan lebur sama di semua dunia luar; cukup diceritakan sekali
   }
   if (hasil.daftarDunia.length > 1) daftarBaris.push(buatBaris(taqdir(penyusun, adaBagianTurunan(hasil) ? 'pembukaan.aqall_pasti' : 'pembukaan.aqall', { mauquf: istilahNarasi(penyusun, 'mauquf') }), refsPemberian(hasil)));
@@ -69,7 +69,7 @@ function kemungkinan(hasil: TaqdirOk, graf: GrafKeluarga, sebut: Sebut, penyusun
   const daftarBab = hasil.daftarDunia.map((dunia, indeks) => {
     const juzSahm = hasil.jamiah / dunia.masalah;
     const daftarBaris: BarisPenjelasan[] = [
-      buatBaris(taqdir(penyusun, 'dunia.jika', { kemungkinan: teksTaqdir(penyusun, graf, dunia.taqdir, sebut) }), [], Object.keys(dunia.taqdir)),
+      buatBaris(taqdir(penyusun, 'dunia.jika', { kemungkinan: teksTaqdir(penyusun, graf, dunia.taqdir, sebut, hasil.ruleset) }), [], Object.keys(dunia.taqdir)),
       buatBaris(taqdir(penyusun, 'dunia.masalah', {
         masalah: dunia.masalah, jamiah: hasil.jamiah, juz_sahm: istilahNarasi(penyusun, 'juz-as-sahm'), nilai: juzSahm,
       }), langkahDunia[indeks]?.refs ?? []),
@@ -116,15 +116,27 @@ export function barisPemberian(data: DataPemberian, sebut: Sebut, penyusun: Peny
 }
 
 /** "janin lahir dua laki-laki dan orang hilang masih hidup" untuk satu kombinasi taqdir. */
-export function teksTaqdir(penyusun: Penyusun, graf: GrafKeluarga, taqdirIni: Record<IdOrang, NilaiTaqdir>, sebut: Sebut): Potongan[] {
+export function teksTaqdir(penyusun: Penyusun, graf: GrafKeluarga, taqdirIni: Record<IdOrang, NilaiTaqdir>, sebut: Sebut, ruleset: TaqdirOk['ruleset']): Potongan[] {
   return gabungDan(penyusun, Object.entries(taqdirIni).map(([id, nilai]) => {
     const jenis = graf.orang[id]!.khuntsa ? 'khuntsa' : JENIS_SUMBER[graf.orang[id]!.statusHidup as keyof typeof JENIS_SUMBER];
-    return taqdir(penyusun, `nilai.${jenis}.${nilai.replace(/[A-Z]/g, huruf => `_${huruf.toLowerCase()}`)}`, { siapa: sebut(id) });
+    // [R13-20] [SYF] jumlah janin tak dibatasi: kemungkinan ini mewakili perempuan berbilang, bukan tepat dua.
+    if (jenis === 'haml' && nilai === 'duaPr' && ruleset === 'syafii') return taqdir(penyusun, 'nilai.haml.pr_berbilang', { siapa: sebut(id) });
+    // Kalimatnya sama dengan "tepat dua" milik [HNB].
+    const nilaiKalimat = nilai === 'tepatDuaPr' ? 'duaPr' : nilai;
+    return taqdir(penyusun, `nilai.${jenis}.${nilaiKalimat.replace(/[A-Z]/g, huruf => `_${huruf.toLowerCase()}`)}`, { siapa: sebut(id) });
   }));
 }
 
-export function daftarSumber(graf: GrafKeluarga): IdOrang[] {
-  return Object.values(graf.orang).filter(orangIni => orangIni.khuntsa || orangIni.statusHidup === 'dalamKandungan' || orangIni.statusHidup === 'mafqud').map(orangIni => orangIni.id);
+/** Janin yang tidak mendapat bagian di semua kemungkinan (mis. sebapak terhalang saudara kandung [R13-22]) tidak punya bagian untuk ditahan. */
+export function kunciPembukaan(hasil: TaqdirOk, jenis: 'haml' | 'mafqud' | 'khuntsa', id: IdOrang): string {
+  const mendapat = hasil.daftarDunia.some(dunia => (dunia.saham[id] ?? 0n) > 0n || dunia.kelompok.some(kelompok => kelompok.anggota.includes(id)));
+  return jenis === 'haml' && !mendapat ? 'haml_tanpa_bagian' : jenis;
+}
+
+/** Orang belum pasti yang ikut ditimbang engine; yang bukan calon ahli waris (mis. janin yang dikandung sesudah pewaris wafat [R13-1]) tidak disebut. */
+export function daftarSumber(hasil: TaqdirOk, graf: GrafKeluarga): IdOrang[] {
+  const ditimbang = new Set([...Object.keys(hasil.daftarDunia[0]?.taqdir ?? {}), ...hasil.jejak.flatMap(langkah => (langkah.jenis === 'TAQDIR_LEBUR' ? langkah.sumber : []))]);
+  return Object.keys(graf.orang).filter(id => ditimbang.has(id));
 }
 
 /** Janin disebut lewat ibunya; khuntsa lewat dua kemungkinan perannya. */
@@ -221,7 +233,7 @@ function buatSebut(graf: GrafKeluarga, daftarStatus: DaftarStatus, penyusun: Pen
   return id => {
     const teks = label(id);
     const samaDengan = sePeran.get(teks) ?? [id];
-    return { jenis: 'orang', daftarIdOrang: [id], teks: samaDengan.length > 1 && !graf.orang[id]?.nama ? `${teks} ${urutanKe(penyusun, samaDengan.indexOf(id), samaDengan.length)}` : teks };
+    return { jenis: 'orang', daftarIdOrang: [id], teks: samaDengan.length > 1 && !graf.orang[id]?.nama ? `${teks} ${urutanKe(penyusun, samaDengan.indexOf(id))}` : teks };
   };
 }
 

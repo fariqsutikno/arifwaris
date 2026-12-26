@@ -1,56 +1,19 @@
-// Keadaan satu baris orang di kanvas keluarga (spec kanvas 5.3). Menerima Kasus + orang; menyerahkan Kasus dengan keadaan
-// diterapkan lewat terapkanKeadaan (aturan fikih tidak diulang di sini). `belumDiisi` hanya penanda UI: baris masuk saat
-// ditambah dan keluar saat keadaan beserta lanjutannya lengkap. Graf selalu sah bagi engine, jadi keadaan sementara
+// Keadaan satu orang (hidup, wafat, belum tahu, hilang, cerai, khuntsa). Menerima Kasus + orang; menyerahkan Kasus dengan
+// keadaan diterapkan lewat terapkanKeadaan (aturan fikih tidak diulang di sini). `belumDiisi` hanya penanda UI: orang masuk
+// saat ditambah dan keluar saat keadaan beserta lanjutannya lengkap. Graf selalu sah bagi engine, jadi keadaan sementara
 // (misalnya wafat sebelum "sebelum atau sesudah" dijawab) tetap bisa dihitung.
 
-import type { IdOrang, KunciAhliWaris } from '@waris/engine';
+import { orangDalamKejadian, type IdOrang } from '@waris/engine';
 import type { Kasus, TanggalKira } from './kasus';
-import { alasanTidakDidukung, daftarAlmarhum, KHUNTSA_MUNGKIN, keadaanOrang, namaSingkat, nikahkan, terapkanKeadaan, type JawabanKeadaan } from './keadaanOrang';
-import { anggotaBagian, ayahHidupBagiIbu, daftarBagian, kunciBagian, orangDiBaris, type Bagian, type JenisBagian } from './kelompok';
+import { alasanTidakDidukung, daftarAlmarhum, keadaanOrang, nikahkan, terapkanKeadaan, type JawabanKeadaan } from './keadaanOrang';
 import { aturTahunWafat, waktuRelatif } from './silsilah';
-import { t } from './terjemah';
 
 export type PilihanKeadaan = 'hidup' | 'wafat' | 'belumTahu' | 'hilang' | 'bercerai' | 'khuntsa';
-export type Lanjutan = 'wafat' | 'putusan' | 'iddah' | 'baligh';
 export type JawabanLanjutan =
   | { jenis: 'wafat'; tahun?: TanggalKira | null; waktu?: 'sebelum' | 'sesudah' }
   | { jenis: 'putusan'; ada: boolean }
   | { jenis: 'iddah'; selesai: boolean }
   | { jenis: 'baligh'; sudah: boolean };
-
-const PILIHAN_UMUM: PilihanKeadaan[] = ['hidup', 'wafat', 'belumTahu'];
-
-/**
- * Hilang tanpa kabar dan cerai tidak jadi pil di kartu orang; keduanya dijawab di pertanyaan lanjutan akhir langkah (calonHilang, calonCerai).
- * Khuntsa juga bukan keadaan hidup/wafat: ditanya terpisah lewat "Jenis kelaminnya?" (LAB-024, kelaminBisaBelumJelas).
- */
-export const pilihanKeadaan = (_kunci?: KunciAhliWaris): PilihanKeadaan[] => PILIHAN_UMUM;
-
-// [R13-9] 13c.1: pertanyaan kelamin hanya untuk peran yang bisa khuntsa; peran berkelamin tetap tidak ditanya (LAB-088).
-export const kelaminBisaBelumJelas = (kunci?: KunciAhliWaris): boolean => !!kunci && KHUNTSA_MUNGKIN.includes(kunci);
-
-/** `kunci`, `nomor` (urutan dalam perannya), dan `jenis` supaya daftar memakai sebutan yang sama dengan kartu orangnya. */
-export interface CalonLanjutan { id: IdOrang; milik: IdOrang; kunci: KunciAhliWaris; nomor: number; jenis: JenisBagian }
-const KEADAAN_BISA_HILANG: Array<PilihanKeadaan | null> = [null, 'hidup', 'belumTahu', 'hilang'];
-const KEADAAN_BISA_CERAI: Array<PilihanKeadaan | null> = [null, 'hidup', 'belumTahu', 'bercerai'];
-
-/** Orang di kartu mana pun (satu kali, tanpa janin) yang keadaannya masih boleh diganti menjadi hilang tanpa kabar. */
-export const calonHilang = (kasus: Kasus): CalonLanjutan[] => calonDi(kasus, () => true, KEADAAN_BISA_HILANG);
-/** Pasangan almarhum yang keadaannya masih boleh diganti menjadi sudah dicerai. */
-export const calonCerai = (kasus: Kasus): CalonLanjutan[] => calonDi(kasus, bagian => bagian.jenis === 'pasangan', KEADAAN_BISA_CERAI);
-
-function calonDi(kasus: Kasus, bagianDipakai: (bagian: Bagian) => boolean, keadaanBoleh: Array<PilihanKeadaan | null>): CalonLanjutan[] {
-  const dilihat = new Set<IdOrang>();
-  // Dari anggotaBagian, bukan dari baris kartu: pasangan yang talaknya sudah bain bukan lagi ahli waris sehingga lepas dari baris, tapi tetap harus ada di daftar.
-  return daftarBagian(kasus)
-    // ponytail: dzawil arham tanpa kunci peran, jadi belum ditawari "hilang tanpa kabar"; "Belum tahu" ada di barisnya.
-    .filter(bagian => bagian.jenis !== 'anakBersama' && bagian.jenis !== 'dzawilArham' && bagianDipakai(bagian)).flatMap(bagian => {
-    const anggota = anggotaBagian(kasus, bagian);
-    const kunciDari = (id: IdOrang) => kunciBagian(kasus, bagian).find(kunci => orangDiBaris(kasus, bagian, kunci).includes(id)) ?? kunciBagian(kasus, bagian)[0]!;
-    return anggota.filter(id => !dilihat.has(id) && dilihat.add(id) && keadaanOrang(kasus, id) !== 'dalamKandungan' && keadaanBoleh.includes(keadaanTerpilih(kasus, id)))
-      .map(id => ({ id, milik: bagian.milik, jenis: bagian.jenis, kunci: kunciDari(id), nomor: anggota.filter(lain => kunciDari(lain) === kunciDari(id)).indexOf(id) + 1 }));
-  });
-}
 
 /** null = belum dipilih. Keadaan sementara (menunggu lanjutan) sudah terbaca dari graf. */
 export function keadaanTerpilih(kasus: Kasus, id: IdOrang): PilihanKeadaan | null {
@@ -81,17 +44,6 @@ export function pilihKeadaan(kasus: Kasus, id: IdOrang, pilihan: PilihanKeadaan,
   }
 }
 
-export function lanjutanDiperlukan(kasus: Kasus, id: IdOrang): Lanjutan | null {
-  if (!daftarBelumDiisi(kasus).includes(id)) return null;
-  switch (keadaanTerpilih(kasus, id)) {
-    case 'wafat': return 'wafat';
-    case 'hilang': return 'putusan';
-    case 'bercerai': return 'iddah';
-    case 'khuntsa': return 'baligh';
-    default: return null;
-  }
-}
-
 export function jawabLanjutan(kasus: Kasus, id: IdOrang, milik: IdOrang, jawaban: JawabanLanjutan): Kasus {
   switch (jawaban.jenis) {
     case 'wafat': {
@@ -115,36 +67,12 @@ export function jawabLanjutan(kasus: Kasus, id: IdOrang, milik: IdOrang, jawaban
   }
 }
 
-/** [LAB-058] Ibu pewaris wafat sesudah sementara Ayah masih hidup: Ayah dicatat sebagai suaminya dan "Suami Ibu" dianggap sudah dijawab. */
+/** [LAB-058] Ibu pewaris wafat sesudah sementara Ayah masih hidup: Ayah dicatat sebagai suaminya dan "Ibu masih punya suami" dianggap sudah dijawab. */
 function nikahkanAyahDenganIbu(kasus: Kasus, idIbu: IdOrang): Kasus {
   const idAyah = ayahHidupBagiIbu(kasus, idIbu);
   if (!idAyah || kasus.graf.pernikahan.some(nikah => nikah.idIstri === idIbu)) return kasus;   // sudah ada suami tercatat: pengguna yang menentukan
   const menikah = nikahkan(kasus, idAyah, idIbu);
-  return { ...menikah, kelompokDijawab: { ...menikah.kelompokDijawab, [idIbu]: [...(menikah.kelompokDijawab?.[idIbu] ?? []), 'pasangan'] } };
-}
-
-/** Teks alasan baris belum lengkap, null bila lengkap. `milik` = almarhum pemilik bagian (untuk "sebelum/sesudah {milik}"). */
-export function alasanBarisKurang(kasus: Kasus, id: IdOrang, milik: IdOrang): string | null {
-  if (!daftarBelumDiisi(kasus).includes(id)) return null;
-  const terpilih = keadaanTerpilih(kasus, id);
-  if (terpilih === null) return t('hitung.kanvas.baris_pilih_keadaan');
-  if (terpilih === 'wafat') return t('hitung.kanvas.baris_isi_waktu', { rel: namaSingkat(kasus, milik) });
-  return t('hitung.kanvas.baris_jawab_lanjutan');
-}
-
-/** Pesan spesifik untuk baris yang belum rampung: apa tepatnya yang belum dijawab (dipakai di kaki kartu). */
-export function pesanBarisKurang(kasus: Kasus, id: IdOrang, milik: IdOrang): string {
-  const nama = namaSingkat(kasus, id);
-  const terpilih = keadaanTerpilih(kasus, id);
-  if (terpilih === null) return t('hitung.kanvas.kurang_keadaan', { nama });
-  if (terpilih === 'wafat') return t('hitung.kanvas.kurang_waktu', { nama, rel: namaSingkat(kasus, milik) });
-  return t('hitung.kanvas.kurang_lanjutan', { nama });
-}
-
-/** Tahun menyatakan "sesudah" tetapi engine belum mendukung kombinasinya (keadaan tetap "sebelum"); null bila tidak ada masalah. */
-export function alasanWafatSesudahDitolak(kasus: Kasus, id: IdOrang, milik: IdOrang): string | null {
-  if (keadaanTerpilih(kasus, id) !== 'wafat' || keadaanOrang(kasus, id) !== 'wafatSebelum' || waktuRelatif(kasus, id, milik) !== 'sesudah') return null;
-  return alasanTidakDidukung(kasus, id, { jenis: 'wafatSesudah', hartaSudahDibagi: false }) ? t('hitung.keadaan.belum_didukung') : null;
+  return { ...menikah, jawaban: { ...menikah.jawaban, [`pasangan:${idIbu}`]: 'ya' } };
 }
 
 const daftarBelumDiisi = (kasus: Kasus): IdOrang[] => kasus.belumDiisi ?? [];
@@ -177,4 +105,12 @@ function ubahStatusNikah(kasus: Kasus, id: IdOrang, milik: IdOrang, status: 'tal
   const sasaran = pernikahan.findIndex(nikahDenganAlmarhum(kasus, id, milik));
   if (sasaran < 0) return kasus;
   return { ...kasus, graf: { ...kasus.graf, pernikahan: pernikahan.map((nikah, indeks) => (indeks === sasaran ? { ...nikah, status } : nikah)) } };
+}
+
+/** Ayah pewaris bila `idIbu` ibu pewaris dan Ayah masih hidup (bukan bagian urutan wafat); selain itu undefined. */
+function ayahHidupBagiIbu(kasus: Kasus, idIbu: IdOrang): IdOrang | undefined {
+  const pewaris = kasus.graf.orang[kasus.graf.idPewaris];
+  const idAyah = pewaris?.idAyah;
+  const masihHidup = !!idAyah && kasus.graf.orang[idAyah]?.statusHidup === 'hidup' && !orangDalamKejadian(kasus.urutanWafat).includes(idAyah);
+  return masihHidup && pewaris.idIbu === idIbu ? idAyah : undefined;
 }

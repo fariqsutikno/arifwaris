@@ -25,21 +25,26 @@ export const AWALAN_SISA = 'sisaKeluar:';
 export function jelaskanMunasakhat(hasil: HasilOk, graf: GrafKeluarga, opsi: { gaya?: 'cerita' | 'ringkas' | undefined; kamus: Kamus; sebutanOrang?: SebutanOrang }): PenjelasanMunasakhat {
   const penyusun: Penyusun = { kamus: opsi.kamus, bahasa: 'id' };
   const sebut = buatSebut(hasil, graf, penyusun, opsi.sebutanOrang);
-  const daftarGabungan = hasil.jejak.filter((langkahIni): langkahIni is LangkahGabungan => langkahIni.jenis === 'MUNASAKHAT');
+  const daftarKelompok = kelompokWafat(hasil);
 
   const daftarBagian: BagianMunasakhat[] = [pembukaan(hasil, sebut, penyusun)];
   const judulMayit = (kunci: string, mayit: IdOrang) => teksKamus(penyusun, `narasi.munasakhat.judul.${kunci}`, { mayit: sebut(mayit).teks });
-  for (const [urutanKe, langkah] of hasil.daftarLangkah.entries()) {
-    // Mayit berikutnya disebut dengan perannya ("anak perempuan"), bukan "almarhumah", supaya jelas siapa yang wafat.
-    const bernama = urutanKe === 0 ? graf
-      : { ...graf, orang: { ...graf.orang, [langkah.mayit]: { ...graf.orang[langkah.mayit]!, nama: sebut(langkah.mayit).teks } } };
-    const daftarBab = jelaskan(langkah.hasil, { ...bernama, idPewaris: langkah.mayit }, { gaya: opsi.gaya, kamus: opsi.kamus, sebutanOrang: opsi.sebutanOrang }).daftarBab;
-    const gabunganMayit = daftarGabungan.find(langkahIni => langkahIni.mayit === langkah.mayit);
-    if (gabunganMayit) daftarBab.push(penggabungan(gabunganMayit, sebut, penyusun));
-    daftarBagian.push({
-      judul: judulMayit(urutanKe === 0 ? 'pembagian_pertama' : 'diteruskan', langkah.mayit),
-      daftarBab,
-    });
+  for (const [urutanBabak, babak] of babakRantai(hasil).entries()) {
+    for (const [dalam, langkah] of babak.daftarLangkah.entries()) {
+      const pertama = urutanBabak === 0;
+      // Mayit berikutnya disebut dengan perannya ("anak perempuan"), bukan "almarhumah", supaya jelas siapa yang wafat.
+      const bernama = pertama ? graf
+        : { ...graf, orang: { ...graf.orang, [langkah.mayit]: { ...graf.orang[langkah.mayit]!, nama: sebut(langkah.mayit).teks } } };
+      const daftarBab = jelaskan(langkah.hasil, { ...bernama, idPewaris: langkah.mayit }, { gaya: opsi.gaya, kamus: opsi.kamus, sebutanOrang: opsi.sebutanOrang }).daftarBab;
+      const tharif = babak.tharif[dalam - 1];
+      if (tharif) daftarBab.push(penggabungan(tharif, sebut, penyusun));
+      if (babak.gabung && dalam === babak.daftarLangkah.length - 1) daftarBab.push(penggabungan(babak.gabung, sebut, penyusun));
+      daftarBagian.push({
+        judul: judulMasalah(babak, dalam, daftarKelompok, sebut(langkah.mayit).teks, penyusun)
+          ?? judulMayit(pertama ? 'pembagian_pertama' : 'diteruskan', langkah.mayit),
+        daftarBab,
+      });
+    }
   }
   daftarBagian.push(hasilAkhir(hasil, sebut, penyusun));
   return { daftarBagian };
@@ -80,7 +85,7 @@ export function buatSebut(hasil: HasilOk, graf: GrafKeluarga, penyusun: Penyusun
   return id => {
     const label = labelDasar(id);
     const samaDengan = sePeran.get(label) ?? [id];
-    const teks = samaDengan.length > 1 && !graf.orang[id]?.nama ? `${label} ${urutanKe(penyusun, samaDengan.indexOf(id), samaDengan.length)}` : label;
+    const teks = samaDengan.length > 1 && !graf.orang[id]?.nama ? `${label} ${urutanKe(penyusun, samaDengan.indexOf(id))}` : label;
     return { jenis: 'orang', daftarIdOrang: [id], teks };
   };
 }
@@ -99,10 +104,13 @@ const judulMunasakhat = (penyusun: Penyusun, kunci: string): string => teksKamus
 export function pembukaan(hasil: HasilOk, sebut: (id: IdOrang) => Potongan, penyusun: Penyusun): BagianMunasakhat {
   const [pertama, ...berikutnya] = [hasil.daftarLangkah[0]!.mayit, ...urutanWafatSebenarnya(hasil)];
   const pewaris = sebut(pertama!);
+  const daftarKelompok = kelompokWafat(hasil);
   const daftarBaris: BarisPenjelasan[] = [
-    buatBaris(munasakhat(penyusun, 'pembukaan.wafat_berantai', {
+    buatBaris(munasakhat(penyusun, daftarKelompok.length ? 'pembukaan.wafat_berantai_bersamaan' : 'pembukaan.wafat_berantai', {
       pewaris, berikutnya: gabungDan(penyusun, berikutnya.map(id => [sebut(id)])), munasakhat: istilahNarasi(penyusun, 'munasakhat'),
     }), ['R12-1']),
+    ...daftarKelompok.map(({ anggota, keterangan }) => buatBaris(susun(penyusun, `narasi.langkah.munasakhat.pembukaan.kelompok_${keterangan}.narasi`,
+      { anggota: gabungDan(penyusun, anggota.map(id => [sebut(id)])) }), ['R12-6', keterangan === 'saling_mewarisi' ? 'R13-19' : 'R13-10'])),
     buatBaris(munasakhat(penyusun, `pembukaan.keadaan.${hasil.keadaan}`, hasil.keadaan === 3 ? {} : { pewaris }), ['R12-2', 'R12-3']),
     buatBaris(munasakhat(penyusun, 'pembukaan.hanya_bagian', { pewaris })),
   ];
@@ -112,9 +120,70 @@ export function pembukaan(hasil: HasilOk, sebut: (id: IdOrang) => Potongan, peny
   return { judul: judulMunasakhat(penyusun, 'judul.kematian_berantai'), daftarBab: [{ judul: judulMunasakhat(penyusun, 'judul.apa_yang_terjadi'), daftarBaris }] };
 }
 
+export interface KelompokWafat { anggota: IdOrang[]; keterangan: 'serentak' | 'tak_diketahui' | 'saling_mewarisi' }
+
+/**
+ * Kelompok yang wafat bersamaan di rantai, untuk keterangan bahwa urutan penyebutannya bukan urutan wafat.
+ * Engine hanya memberi mani' istibham pada kelompok yang tidak saling mewarisi [R13-10]; tanpa itu berarti tilad–tharif [R13-19].
+ */
+export function kelompokWafat(hasil: HasilMunasakhatOk): KelompokWafat[] {
+  const terhalang = new Set(hasil.jejak.flatMap(satu => (satu.jenis === 'MANI' && satu.mani === 'istibham' ? [satu.idOrang] : [])));
+  return hasil.urutanWafat.flatMap((kejadian): KelompokWafat[] => {
+    if (typeof kejadian === 'string') return [];
+    const { anggota, keadaan } = kejadian;
+    return [{ anggota, keterangan: keadaan === 'serentak' ? 'serentak' : anggota.some(id => terhalang.has(id)) ? 'tak_diketahui' : 'saling_mewarisi' }];
+  });
+}
+
+export interface BabakRantai {
+  mayit: IdOrang;
+  /** Mas'alah babak ini. Tilad–tharif [HNB]: mas'alah tilad lalu satu mas'alah tharif per rekan yang mendapat bagian. */
+  daftarLangkah: HasilMunasakhatOk['daftarLangkah'];
+  /** Penggabungan tharif ke mas'alah tilad, sejajar dengan `daftarLangkah` mulai indeks 1. */
+  tharif: LangkahGabungan[];
+  /** Penggabungan babak ini ke jami'ah rantai; tidak ada untuk mayit pertama. */
+  gabung: LangkahGabungan | undefined;
+}
+
+// [R13-19] penggabungan tharif terjadi di dalam mas'alah tilad, bukan langkah rantai tersendiri.
+const adalahGabunganTharif = (gabungan: LangkahGabungan) => gabungan.refs.includes('R13-19');
+
+/** Satu babak per mayit rantai: `daftarLangkah` engine dikelompokkan menurut penggabungan di jejak. */
+export function babakRantai(hasil: HasilMunasakhatOk): BabakRantai[] {
+  const [pertama, ...sisa] = hasil.daftarLangkah;
+  const babak: BabakRantai[] = [{ mayit: pertama!.mayit, daftarLangkah: [pertama!], tharif: [], gabung: undefined }];
+  let tharif: LangkahGabungan[] = [];
+  for (const langkahIni of hasil.jejak) {
+    if (langkahIni.jenis !== 'MUNASAKHAT') continue;
+    if (adalahGabunganTharif(langkahIni)) { tharif.push(langkahIni); continue; }
+    const daftarLangkah = sisa.splice(0, 1 + tharif.length);
+    const urutanMayit = [langkahIni.mayit, ...tharif.map(gabungan => gabungan.mayit)];
+    if (urutanMayit.some((mayit, indeks) => daftarLangkah[indeks]?.mayit !== mayit)) {
+      throw new Error(`invarian munasakhat: mas'alah ${urutanMayit.join(', ')} tidak sejalan dengan jejak`);
+    }
+    babak.push({ mayit: langkahIni.mayit, daftarLangkah, tharif, gabung: langkahIni });
+    tharif = [];
+  }
+  if (sisa.length) throw new Error(`invarian munasakhat: mas'alah ${sisa.map(satu => satu.mayit).join(', ')} tanpa penggabungan di jejak`);
+  return babak;
+}
+
+/** Dua orang yang wafat bersamaan: urutan penyebutannya bukan urutan wafat [R13-10]. */
+export const isSekelompok = (daftarKelompok: KelompokWafat[], satu: IdOrang, lain: IdOrang): boolean =>
+  daftarKelompok.some(({ anggota }) => anggota.includes(satu) && anggota.includes(lain));
+
+/** [R13-19] judul mas'alah tilad/tharif; `undefined` = mas'alah biasa. `dalam` = indeks di `babak.daftarLangkah`. */
+export function judulMasalah(babak: BabakRantai, dalam: number, daftarKelompok: KelompokWafat[], nama: string, penyusun: Penyusun): string | undefined {
+  // Rekan dihidupkan di mas'alah tilad walau tidak kebagian (jadi tanpa tharif).
+  const isTilad = babak.tharif.length > 0
+    || daftarKelompok.some(({ anggota, keterangan }) => keterangan === 'saling_mewarisi' && anggota.includes(babak.mayit));
+  if (!isTilad) return undefined;
+  return teksKamus(penyusun, `narasi.munasakhat.judul.${dalam ? 'tharif' : 'tilad'}`, { nama });
+}
+
 /** Urutan wafat setelah mayit pertama, termasuk yang diabaikan karena tidak mendapat bagian. */
 export function urutanWafatSebenarnya(hasil: HasilOk): IdOrang[] {
-  return hasil.jejak.flatMap(langkahIni => (langkahIni.jenis === 'MUNASAKHAT' || langkahIni.jenis === 'MUNASAKHAT_DILEWATI' ? [langkahIni.mayit] : []));
+  return hasil.jejak.flatMap(langkahIni => ((langkahIni.jenis === 'MUNASAKHAT' && !adalahGabunganTharif(langkahIni)) || langkahIni.jenis === 'MUNASAKHAT_DILEWATI' ? [langkahIni.mayit] : []));
 }
 
 export function penggabungan(langkahIni: LangkahGabungan, sebut: (id: IdOrang) => Potongan, penyusun: Penyusun): BabPenjelasan {

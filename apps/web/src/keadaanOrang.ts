@@ -2,12 +2,16 @@
 // menyerahkan Kasus baru yang sudah dirapikan. "Babak asal" tidak disimpan: diturunkan dari graf,
 // yaitu almarhum pertama (pewaris, lalu urutan wafat) yang menjadikan orang itu kerabat.
 
-import { KONFIGURASI_BAWAAN, turunkanPeran, type IdOrang, type InputTirkah, type KeadaanGharqa, type KunciAhliWaris } from '@waris/engine';
-import { adaHubungan, hapusAhliWaris, labelOrangChecklist, tambahOrangBaru } from './checklist';
+import { KONFIGURASI_BAWAAN, orangDalamKejadian, turunkanPeran, type IdOrang, type InputTirkah, type KeadaanGharqa, type KunciAhliWaris } from '@waris/engine';
+import { daftarPeranDari } from '@waris/latihan';
+import { hapusAhliWaris, labelOrangChecklist, tambahOrangBaru } from './checklist';
+import { kapital, sebutan } from './isian/sebutan';
+import { babakAsal, daftarAlmarhum, daftarPemilikHarta, keadaanOrang, kerabatDari } from './keadaanDasar';
+import { rapikanKeadaan, saringUrutanWafat, type Kasus } from './kasus';
 import { t } from './terjemah';
-import { rapikanKeadaan, type Kasus } from './kasus';
 
-export type KeadaanTampil = 'hidup' | 'belumTahu' | 'wafatSebelum' | 'wafatSesudah' | 'wafatSesudahDibagi' | 'bersamaan' | 'hilang' | 'dalamKandungan' | 'khuntsa';
+export { babakAsal, daftarAlmarhum, keadaanOrang, kerabatDari };
+export type { KeadaanTampil } from './keadaanDasar';
 export type JawabanKeadaan =
   | { jenis: 'hidup' }
   | { jenis: 'belumTahu' }
@@ -22,30 +26,12 @@ export const KHUNTSA_MUNGKIN: KunciAhliWaris[] = ['ANAK_LK', 'ANAK_PR', 'CUCU_LK
   'SAUDARA_SEBAPAK', 'SAUDARI_SEBAPAK', 'SAUDARA_SEIBU', 'SAUDARI_SEIBU', 'KEPONAKAN_KANDUNG', 'KEPONAKAN_SEBAPAK',
   'PAMAN_KANDUNG', 'PAMAN_SEBAPAK', 'SEPUPU_KANDUNG', 'SEPUPU_SEBAPAK'];
 
-export const daftarAlmarhum = (kasus: Kasus): IdOrang[] => [kasus.graf.idPewaris, ...kasus.urutanWafat];
-
-/** Orang yang punya peran (ahli waris, mahjub, atau dzawil arham) bila `idMayit` pewarisnya. */
-export function kerabatDari(kasus: Kasus, idMayit: IdOrang): IdOrang[] {
-  const { daftarPeran } = turunkanPeran({ ...kasus.graf, idPewaris: idMayit }, KONFIGURASI_BAWAAN);
-  return Object.keys(kasus.graf.orang).filter(id => id !== idMayit && !kasus.graf.orang[id]!.penghubung
-    && daftarPeran[id] && daftarPeran[id]!.kunci !== 'BUKAN_AHLI_WARIS');
-}
-
-export function babakAsal(kasus: Kasus, idOrang: IdOrang): IdOrang | undefined {
-  return daftarAlmarhum(kasus).find(idMayit => kerabatDari(kasus, idMayit).includes(idOrang));
-}
-
-export function keadaanOrang(kasus: Kasus, idOrang: IdOrang): KeadaanTampil {
-  const orang = kasus.graf.orang[idOrang]!;
-  if (kasus.urutanWafat.includes(idOrang)) return 'wafatSesudah';
-  if (kasus.wafatSesudahDibagi?.includes(idOrang)) return 'wafatSesudahDibagi';
-  if (kasus.gharqa?.anggota.includes(idOrang)) return 'bersamaan';
-  if (orang.statusHidup === 'wafat') return 'wafatSebelum';
-  if (orang.statusHidup === 'mafqud') return 'hilang';
-  if (orang.statusHidup === 'tidakDiketahui') return 'belumTahu';
-  if (orang.statusHidup === 'dalamKandungan') return 'dalamKandungan';
-  if (orang.khuntsa) return 'khuntsa';
-  return 'hidup';
+/** [R13-9] Khuntsa tidak mungkin sebagai orang tua atau pasangan, dan hanya di jihah yang ada di `KHUNTSA_MUNGKIN`, terhadap almarhum mana pun. */
+export function bolehKhuntsa(kasus: Kasus, idOrang: IdOrang): boolean {
+  const beristriAtauBersuami = kasus.graf.pernikahan.some(n => n.idSuami === idOrang || n.idIstri === idOrang);
+  const beranak = Object.values(kasus.graf.orang).some(o => o.idAyah === idOrang || o.idIbu === idOrang);
+  return !beristriAtauBersuami && !beranak && daftarPemilikHarta(kasus).some(mayit =>
+    (KHUNTSA_MUNGKIN as string[]).includes(daftarPeranDari(kasus.graf, mayit)[idOrang]?.kunci ?? ''));
 }
 
 /** Terapkan satu jawaban. Keadaan lama orang itu dibersihkan dulu; orang yang tak lagi kerabat almarhum mana pun dihapus. */
@@ -76,8 +62,10 @@ export function terapkanKeadaan(kasus: Kasus, idOrang: IdOrang, jawaban: Jawaban
     case 'hilang': hasil = ubah({ statusHidup: 'mafqud' }); break;        // [R13-6] hukum asal hidup, bagian ditahan
     case 'khuntsa': hasil = ubah({ khuntsa: jawaban.keadaan }); break;    // [K13c-1]
   }
-  const rapi = rapikanKeadaan(hasil);
-  // Dirapikan lagi: id orang yang baru terhapus tidak boleh tertinggal (pembaca simpanan menolaknya).
+  // `bersih` sempat mengeluarkan orang ini dari almarhum, jadi penyebab wafatnya ikut terbuang; dikembalikan sebelum dirapikan.
+  const { penyebabWafat, penyebabDipindah } = kasus;
+  const rapi = rapikanKeadaan({ ...hasil, ...(penyebabWafat ? { penyebabWafat } : {}), ...(penyebabDipindah ? { penyebabDipindah } : {}) });
+  // Dirapikan lagi: yang terputus bisa masih tercatat di daftar belum diisi atau wafat.
   return rapikanKeadaan(orangTerputus(kasus, rapi).reduce((k, id) => ({ ...k, graf: hapusAhliWaris(k.graf, id) }), rapi));
 }
 
@@ -87,7 +75,7 @@ function bersihkanKeadaan(kasus: Kasus, idOrang: IdOrang): Kasus {
   return rapikanKeadaan({
     ...kasus,
     graf: { ...kasus.graf, orang: { ...kasus.graf.orang, [idOrang]: { ...orang, statusHidup } } },
-    urutanWafat: kasus.urutanWafat.filter(id => id !== idOrang),
+    urutanWafat: saringUrutanWafat(kasus.urutanWafat, id => id !== idOrang),
     ...(kasus.wafatSesudahDibagi ? { wafatSesudahDibagi: kasus.wafatSesudahDibagi.filter(id => id !== idOrang) } : {}),
     ...(kasus.gharqa ? { gharqa: { ...kasus.gharqa, anggota: kasus.gharqa.anggota.filter(id => id !== idOrang) } } : {}),
   });
@@ -104,7 +92,7 @@ export function orangTerputus(sebelum: Kasus, sesudah: Kasus): IdOrang[] {
 /** Kunci diksi pesan penolakan, atau null bila didukung engine (spec 1.7, celah E1/E2). */
 export function alasanTidakDidukung(kasus: Kasus, idOrang: IdOrang, jawaban: JawabanKeadaan): string | null {
   const diBabakPewaris = babakAsal(kasus, idOrang) === kasus.graf.idPewaris;
-  const adaUrutanLain = kasus.urutanWafat.some(id => id !== idOrang);
+  const adaUrutanLain = orangDalamKejadian(kasus.urutanWafat).some(id => id !== idOrang);
   const adaGharqaLain = (kasus.gharqa?.anggota ?? []).some(id => id !== idOrang && id !== kasus.graf.idPewaris);
   if (jawaban.jenis === 'bersamaan' && (!diBabakPewaris || adaUrutanLain)) return 'hitung.keadaan.belum_didukung';
   if (jawaban.jenis === 'wafatSesudah' && !jawaban.hartaSudahDibagi && adaGharqaLain) return 'hitung.keadaan.belum_didukung';
@@ -120,18 +108,9 @@ export function perluPeriksaCerita(kasus: Kasus): boolean {
 export const sebutanAlmarhum = (graf: Kasus['graf']): string =>
   graf.orang[graf.idPewaris]?.jenisKelamin === 'P' ? t('hitung.almarhumah') : t('hitung.almarhum');
 
-/**
- * Nama untuk kalimat: nama isian, atau sebutan hubungan ke almarhum pemilik harta ("Cucu laki-laki 1", "Istri Anak laki-laki 2"),
- * sama dengan pohon. Yang tak punya hubungan ke pemilik disebut menurut babak asalnya ("Anak laki-laki").
- */
-export function namaSingkat(kasus: Kasus, idOrang: IdOrang): string {
-  const { graf } = kasus;
-  const orang = graf.orang[idOrang]!;
-  if (orang.nama) return orang.nama;
-  if (idOrang === graf.idPewaris) return sebutanAlmarhum(graf);
-  const mayit = adaHubungan(graf, graf.idPewaris, idOrang) ? graf.idPewaris : babakAsal(kasus, idOrang) ?? graf.idPewaris;
-  return labelOrangChecklist(graf, mayit, idOrang);
-}
+/** Sebutan yang sama dengan isian dan pohon, sebagai nama: almarhum tanpa nama tetap berkapital. */
+export const namaSingkat = (kasus: Kasus, idOrang: IdOrang): string =>
+  (kasus.graf.orang[idOrang]!.nama?.trim() ? sebutan(kasus, idOrang) : kapital(sebutan(kasus, idOrang)));
 
 /** Nama yang membedakan orang tanpa nama: label hubungan + nama babak asalnya ("Ibu Budi"). */
 export function namaJelas(kasus: Kasus, idOrang: IdOrang): string {
@@ -162,20 +141,27 @@ export function nikahkan(kasus: Kasus, idMayit: IdOrang, idPasangan: IdOrang): K
   return rapikanKeadaan({ ...kasus, graf: { ...kasus.graf, pernikahan: [...kasus.graf.pernikahan, { idSuami, idIstri, status: 'utuh' }] } });
 }
 
-/** [R13-1] 13a.1: perempuan yang janinnya — dari suaminya di data, atau dari suami lain — punya peran ahli waris bagi `idMayit`. */
-export function calonIbuJanin(kasus: Kasus, idMayit: IdOrang): Array<{ idIbu: IdOrang; idAyahSah?: IdOrang }> {
+/**
+ * [R13-1] 13a.1: perempuan yang janinnya — dari suaminya di data, atau dari suami lain — punya peran ahli waris bagi `idMayit`.
+ * `calonAyah` = ayah anak-anaknya, bila pernikahannya tidak tercatat; janinnya bisa dari salah seorang dari mereka.
+ */
+export function calonIbuJanin(kasus: Kasus, idMayit: IdOrang): Array<{ idIbu: IdOrang; idAyahSah?: IdOrang; calonAyah: IdOrang[] }> {
   const { graf } = kasus;
-  const perempuan = Object.values(graf.orang).filter(o => o.jenisKelamin === 'P' && !o.penghubung && o.statusHidup === 'hidup' && o.id !== idMayit);
-  const mewarisi = (idIbu: IdOrang, idAyah?: IdOrang) => {
-    const uji = tambahOrangBaru(graf, { jenisKelamin: 'L', idIbu, ...(idAyah ? { idAyah } : {}) });
-    const kunci = turunkanPeran({ ...uji.graf, idPewaris: idMayit }, KONFIGURASI_BAWAAN).daftarPeran[uji.idOrang]?.kunci;
-    return !!kunci && kunci !== 'BUKAN_AHLI_WARIS' && kunci !== 'DZAWIL_ARHAM';
-  };
+  const perempuan = Object.values(graf.orang).filter(o => o.jenisKelamin === 'P' && !o.khuntsa && !o.penghubung && o.statusHidup === 'hidup' && o.id !== idMayit);
+  const mewarisi = (idIbu: IdOrang, idAyah?: IdOrang) => janinBerperan(kasus, idMayit, { idIbu, ...(idAyah ? { idAyah } : {}) });
   return perempuan.flatMap(ibu => {
     const suami = graf.pernikahan.find(n => n.idIstri === ibu.id && n.status !== 'talakBain')?.idSuami;
-    if (suami && mewarisi(ibu.id, suami)) return [{ idIbu: ibu.id, idAyahSah: suami }];
-    return mewarisi(ibu.id) ? [{ idIbu: ibu.id }] : [];
+    if (suami && mewarisi(ibu.id, suami)) return [{ idIbu: ibu.id, idAyahSah: suami, calonAyah: [] }];
+    const calonAyah = [...new Set(Object.values(graf.orang).flatMap(o => (o.idIbu === ibu.id && o.idAyah && !graf.orang[o.idAyah]!.penghubung ? [o.idAyah] : [])))];
+    return mewarisi(ibu.id) || calonAyah.some(ayah => mewarisi(ibu.id, ayah)) ? [{ idIbu: ibu.id, calonAyah }] : [];
   });
+}
+
+/** [R13-1] Janin dengan orang tua itu termasuk ahli waris `idMayit` (di luar dzawil arham), terhijab atau tidak. */
+export function janinBerperan({ graf }: Kasus, idMayit: IdOrang, orangTua: { idIbu?: IdOrang; idAyah?: IdOrang }): boolean {
+  const uji = tambahOrangBaru(graf, { jenisKelamin: 'L', ...orangTua });
+  const kunci = turunkanPeran({ ...uji.graf, idPewaris: idMayit }, KONFIGURASI_BAWAAN).daftarPeran[uji.idOrang]?.kunci;
+  return !!kunci && kunci !== 'BUKAN_AHLI_WARIS' && kunci !== 'DZAWIL_ARHAM';
 }
 
 /** Satu node mewakili seluruh janin (types.ts); jenis kelamin hanya pengisi, taqdir menentukan. [R13-3] */
@@ -192,16 +178,24 @@ export function janinLahir(kasus: Kasus, idJanin: IdOrang, kelahiran: KelahiranJ
   const janin = kasus.graf.orang[idJanin]!;
   const induk = { ...(janin.idAyah ? { idAyah: janin.idAyah } : {}), ...(janin.idIbu ? { idIbu: janin.idIbu } : {}) };
   const tanpaJanin = { ...kasus, graf: hapusAhliWaris(kasus.graf, idJanin) };
+  // Ibu yang hanya tercatat demi janin ini ikut terbuang bersamanya, padahal bayinya masih anaknya.
+  const denganInduk = { ...tanpaJanin.graf, orang: { ...tanpaJanin.graf.orang,
+    ...Object.fromEntries(Object.values(induk).map(id => [id, kasus.graf.orang[id]!])) } };
+  // [R13-1] yang baru dikandung sesudah seorang almarhum wafat tetap bukan ahli warisnya sesudah lahir.
+  const almarhum = kasus.dikandungSetelahWafat?.[idJanin];
+  const denganKandunganJanin = (sesudah: Kasus): Kasus => (almarhum
+    ? Object.keys(sesudah.graf.orang).filter(id => !denganInduk.orang[id]).reduce((hasil, id) => aturDikandung(hasil, id, almarhum), sesudah)
+    : rapikanKeadaan(sesudah));
   switch (kelahiran.jenis) {
     case 'belum': return { kasus };
     case 'tanpaKehidupan': return { kasus: rapikanKeadaan(tanpaJanin) };   // [R13-2] syarat istihlal tidak terpenuhi
     case 'hidup': {
-      const graf = kelahiran.anak.reduce((g, jenisKelamin) => tambahOrangBaru(g, { jenisKelamin, ...induk }).graf, tanpaJanin.graf);
-      return { kasus: rapikanKeadaan({ ...tanpaJanin, graf }) };
+      const graf = kelahiran.anak.reduce((g, jenisKelamin) => tambahOrangBaru(g, { jenisKelamin, ...induk }).graf, denganInduk);
+      return { kasus: denganKandunganJanin({ ...tanpaJanin, graf }) };
     }
     case 'lahirLaluWafat': {
-      const bayi = tambahOrangBaru(tanpaJanin.graf, { jenisKelamin: kelahiran.jenisKelamin, ...induk });
-      return { kasus: rapikanKeadaan({ ...tanpaJanin, graf: bayi.graf }), idBayiWafat: bayi.idOrang };
+      const bayi = tambahOrangBaru(denganInduk, { jenisKelamin: kelahiran.jenisKelamin, ...induk });
+      return { kasus: denganKandunganJanin({ ...tanpaJanin, graf: bayi.graf }), idBayiWafat: bayi.idOrang };
     }
   }
 }

@@ -2,10 +2,10 @@
 // orang di tiap kartu, dan perubahan "wafat sebelum harta dibagi" / urutan wafat. Graf keluarga satu, jadi orang yang sama
 // di dua kartu tercatat sekali (hitungIsian menghitungnya dari sisi mayit masing-masing).
 
-import type { IdOrang } from '@waris/engine';
+import { sebutanKe } from './format';
+import { orangDalamKejadian, type IdOrang } from '@waris/engine';
 import { hitungIsian, labelOrangChecklist } from './checklist';
 import type { Kasus } from './kasus';
-import { urutanKata } from './urutanKata';
 import { daftarAlmarhum, kerabatDari, namaJelas, terapkanKeadaan } from './keadaanOrang';
 
 export const mayitLatihan = (kasus: Kasus): IdOrang[] => daftarAlmarhum(kasus);
@@ -18,13 +18,13 @@ export function orangDiKartu(kasus: Kasus, idMayit: IdOrang): IdOrang[] {
 
 /** [R12-1] wafat sesudah mayit sebelumnya dan sebelum harta dibagi → masuk urutan wafat (di akhir). */
 export function tandaiWafatSebelumDibagi(kasus: Kasus, idOrang: IdOrang, wafat: boolean): Kasus {
-  if (wafat === kasus.urutanWafat.includes(idOrang)) return kasus;
+  if (wafat === orangDalamKejadian(kasus.urutanWafat).includes(idOrang)) return kasus;
   return terapkanKeadaan(kasus, idOrang, wafat ? { jenis: 'wafatSesudah', hartaSudahDibagi: false } : { jenis: 'hidup' });
 }
 
 export { geserUrutan } from './antreanUrutan';
 
-/** Satu sumber penomoran: label yang kembar dalam satu daftar diberi urutan ("Anak laki-laki pertama", "Anak laki-laki kedua"). */
+/** Satu sumber penomoran: label yang kembar dalam satu daftar diberi urutan ("Anak laki-laki ke-1", "Anak laki-laki ke-2"). */
 export function nomorKembar(label: string[]): string[] {
   const urutan = new Map<string, number>();
   return label.map(satu => {
@@ -32,7 +32,7 @@ export function nomorKembar(label: string[]): string[] {
     if (jumlah < 2) return satu;
     const indeks = urutan.get(satu) ?? 0;
     urutan.set(satu, indeks + 1);
-    return `${satu} ${urutanKata(indeks, jumlah)}`;
+    return sebutanKe(satu, indeks + 1);
   });
 }
 

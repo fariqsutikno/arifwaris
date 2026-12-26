@@ -134,7 +134,7 @@ export function buatSebutArham(konteks: Konteks, graf: GrafKeluarga, sebutDasar:
     const sePeran = terlibat.filter(lain => labelDari(lain) === label);
     if (sePeran.length < 2) return label;
     const urutan = sePeran.indexOf(id);
-    return `${label} ${arab ? urutan + 1 : urutanKe(penyusun, urutan, sePeran.length)}`;
+    return `${label} ${arab ? urutan + 1 : urutanKe(penyusun, urutan)}`;
   };
 
   return ids => {

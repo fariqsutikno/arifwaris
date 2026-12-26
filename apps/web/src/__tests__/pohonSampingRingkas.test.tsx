@@ -9,33 +9,25 @@ function kasusDenganSaudara(kunci: Parameters<typeof tambahAhliWaris>[2][]): Kas
   return { ...kasus, graf: kunci.reduce((graf, k) => tambahAhliWaris(graf, 'PEWARIS', k), kasus.graf) };
 }
 
-describe('pohon samping: saudara diringkas (B)', () => {
+describe('pohon samping: saudara dilipat bila tidak muat', () => {
   const kasus = kasusDenganSaudara(['AYAH', 'IBU', 'SAUDARA_KANDUNG', 'SAUDARI_KANDUNG', 'SAUDARA_SEBAPAK', 'SAUDARA_SEIBU']);
-
-  it('satu simpul "Saudara: N" dengan rincian jenis yang ada; kotak saudara tidak digambar', () => {
+  it('satu kotak berisi jumlahnya; menekannya membuka pohon lengkap yang memuat saudara', () => {
     render(<PanggungPohon kasus={kasus} saatPilihOrang={() => undefined} />);
-    expect(screen.getByText('Saudara: 4')).toBeTruthy();
-    expect(screen.getByText('2 kandung, 1 sebapak, 1 seibu')).toBeTruthy();
-    expect(screen.queryByText('Saudara laki-laki kandung', { selector: 'b' })).toBeNull();
-  });
-
-  it('simpul dan tautan "Lihat pohon lengkap" membuka pohon lengkap yang memuat saudara', () => {
-    render(<PanggungPohon kasus={kasus} saatPilihOrang={() => undefined} />);
-    fireEvent.click(screen.getByRole('button', { name: 'Buka pohon lengkap' }));
-    expect(screen.getByRole('dialog')).toBeTruthy();
-    expect(screen.getByText('Saudara laki-laki sebapak', { selector: 'b' })).toBeTruthy();
-    // Tanpa pratinjau (skalanya 0 di wadah tanpa lebar) dan di body (di luar konteks tumpukan bar bawah wizard).
-    expect(screen.getByRole('dialog').querySelector('.pratinjau-isi')).toBeNull();
-    expect(screen.getByRole('dialog').parentElement).toBe(document.body);
+    expect(document.querySelectorAll('.pohon-samping [data-ringkas]').length).toBe(1);
+    expect(document.querySelector('.pohon-samping [data-ringkas] b')!.textContent).toMatch(/4 saudara/i);
+    fireEvent.click(document.querySelector('.pohon-samping [data-ringkas]')!);
+    const dialog = screen.getByRole('dialog');
+    expect([...dialog.querySelectorAll('.simpul b')].map(b => b.textContent)).toContain('Saudara laki-laki sebapak');
+    expect(dialog.closest('.pohon-baru')!.parentElement).toBe(document.body);
     fireEvent.click(screen.getByRole('button', { name: 'Tutup layar penuh' }));
     expect(screen.queryByRole('dialog')).toBeNull();
     fireEvent.click(screen.getByText('Lihat pohon lengkap'));
     expect(screen.getByRole('dialog')).toBeTruthy();
   });
 
-  it('tanpa saudara tidak ada simpul ringkasan', () => {
+  it('tanpa saudara tidak ada kotak lipatan', () => {
     render(<PanggungPohon kasus={kasusDenganSaudara(['AYAH', 'IBU'])} saatPilihOrang={() => undefined} />);
-    expect(screen.queryByText(/^Saudara: /)).toBeNull();
+    expect(document.querySelector('[data-ringkas]')).toBeNull();
   });
 });
 

@@ -77,7 +77,12 @@ dan ringkasannya. Bentuknya enam: daftar orang, orang tetap (ayah, ibu, kakek, n
 
 ### 4.2 Siapa yang ditanya
 
-- **Engine yang memutuskan, untuk semua almarhum.** Kerabat ditanya hanya bila orang di posisi itu akan menerima harta.
+- **Engine yang memutuskan, untuk semua almarhum.** Kerabat ditanya hanya bila orang di posisi itu akan menerima harta atau mengubah bagian
+  orang lain (saudara yang terhijab tetap menurunkan ibu dari 1/3 ke 1/6 [R06-1]).
+- Anak dari yang terkena mani' (penyebab wafat, beda agama) ditanya: ia dianggap tidak ada [R06-1].
+- Dzawil arham ditanyakan di kartu almarhum pertama saja, di akhir kartu (jawaban agama dan penyebab wafat ikut menentukan),
+  hanya bila sisa atau seluruh harta bisa jatuh kepada mereka [R14-5]. Kakek/nenek di atas satu tingkat belum punya pertanyaan
+  sendiri: yang dzawil arham masuk pertanyaan itu, yang tercatat di berkas lama tetap tersimpan.
 - Orang yang "belum tahu" atau hilang dicoba sebagai hidup dan sebagai wafat [R13-6]. Kerabat lain ditanya hanya bila salah satunya
   membutuhkannya. Lebih dari 3 orang: cukup dua kemungkinan, semua hidup atau semua wafat.
 - Yang wafat bersamaan tidak saling mewarisi [R13-10], jadi anaknya ditanya seperti anak orang yang wafat lebih dulu.
@@ -89,7 +94,7 @@ dan ringkasannya. Bentuknya enam: daftar orang, orang tetap (ayah, ibu, kakek, n
 2. Pernikahan dengan orang yang sudah tercatat, lalu istri atau suami lain
 3. Anak bersama, lalu anak lain
 4. Ibu atau ayah almarhum, dipilih dari yang sudah tercatat (hanya almarhum kedua dan seterusnya)
-5. Ayah dan ibu, lalu kakek dan nenek
+5. Ayah dan ibu, lalu anak lain dari pasangan itu yang ayah atau ibunya belum tercatat ("anak siapa", wajib dijawab), lalu kakek dan nenek
 6. Saudara, lalu keponakan, paman, dan sepupu
 7. Kehamilan, agama, penyebab wafat
 
@@ -109,6 +114,9 @@ Pertanyaan yang muncul karena satu orang (misalnya anak dari anak yang wafat) me
 `tambahAhliWaris` di `packages/latihan` menganggap satu-satunya istri sebagai ibu semua anak. Di isian baru anggapan itu dilepas.
 Ibu atau ayahnya ditanya hanya bila jawabannya memengaruhi hasil, yaitu saat anak atau orang tuanya wafat belakangan
 **[Pemilik]**. Jalur latihan tetap memakai perilaku lama, karena soal memang ditulis dengan anggapan itu.
+Menjawabnya tidak menautkan saudaranya: selama ada anak lain dari pasangan itu yang ayah atau ibunya belum tercatat, mereka wajib
+ditanya ("Siapa saja yang ayahnya sama dengan …?"), tanpa menimbang pengaruhnya ke hasil, karena nasab tidak ditebak [KB 00 konvensi 4].
+Mengganti ayah atau ibu itu melepas tautan yang dibuat jawaban tersebut, supaya ditanyakan ulang.
 
 ### 4.6 Nama
 
@@ -198,7 +206,14 @@ Pemilik menyerahkan caranya. Aturan yang dipasang di mockup **[Usulan]**:
 | Semua orang | Tidak ditampilkan | "Tampilkan semua orang", berpusat di almarhum, bisa digeser dan di-zoom |
 
 Urutan melipat, berhenti begitu muat: saudara dan kerabat jauh → cucu → kakek nenek ke atas → istri (lebih dari dua) → anak
-(lebih dari empat) → semua keturunan. Ayah, ibu, dan orang yang hartanya sedang dibagi tidak pernah dilipat. Kotak lipatan
+(lebih dari empat) → semua keturunan. Ayah, ibu, dan orang yang hartanya sedang dibagi tidak pernah dilipat.
+Yang menurut hitungan sementara mendapat bagian dari harta yang dipilih juga tidak pernah dilipat, begitu juga penyambung
+garisnya; sisa kelompoknya hanya dilipat bila masih bisa digaris ke satu orang tua. Kalau karena itu pohonnya tidak muat,
+pohonnya digeser dan tidak diperkecil di bawah skala terbaca (0,75) **[Pemilik]**.
+Penerima harta selalu kelihatan di panel samping **[Pemilik]**. Urutan usahanya: lipat yang bukan penerima dan bukan
+penyambung (kakek nenek yang sudah wafat jadi satu kotak yang garisnya turun ke semua anaknya); saudara ayah di kiri ayah dan
+saudara ibu di kanan ibu; kotak dirapatkan lalu diperkecil sampai 0,75; baru digeser, mendatar saja. Tinggi panel mengikuti
+isinya. Kelompok yang bila dilipat memutus seseorang dari almarhum dibiarkan terbuka. Kotak lipatan
 menyebut jumlah orangnya, dan "ada yang belum lengkap" bila perlu.
 
 ### 7.3 Hasil uji keluarga ekstrem

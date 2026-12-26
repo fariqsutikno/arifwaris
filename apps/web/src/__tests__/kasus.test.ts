@@ -6,12 +6,12 @@ import { dariBerkas, dariJson, kasusBaru, keJson, keJsonDibagikan, rapikanKeadaa
 
 describe('impor berkas v4 tanpa jawaban kelompok (LAB-092)', () => {
   it('berkas berisi ahli waris tetapi tanpa kelompokDijawab dianggap sudah dijawab; kasus kosong tidak', () => {
-    const tanpaJawaban = (kasus: Kasus) => { const { kelompokDijawab: _k, ...sisa } = kasus; return keJson(sisa as Kasus); };
+    const v4 = (kasus: Kasus) => keJson(kasus).replace('"versi":5', '"versi":4');
     const berisi = { ...kasusBaru('L'), graf: tambahAhliWaris(kasusBaru('L').graf, 'PEWARIS', 'ANAK_LK') };
-    const hasil = dariBerkas(tanpaJawaban(berisi));
-    expect(hasil.berhasil && hasil.kasus.kelompokDijawab?.PEWARIS).toContain('anak');
-    const kosong = dariBerkas(tanpaJawaban(kasusBaru('L')));
-    expect(kosong.berhasil && kosong.kasus.kelompokDijawab).toBeUndefined();
+    const hasil = dariBerkas(v4(berisi));
+    expect(hasil.berhasil && hasil.kasus.jawaban?.['anak:PEWARIS']).toBe('ya');
+    const kosong = dariBerkas(v4(kasusBaru('L')));
+    expect(kosong.berhasil && kosong.kasus.jawaban?.['anak:PEWARIS']).toBeUndefined();
   });
 
   // CLAUDE.md prinsip 5: jalan pintas impor tidak boleh menelan pertanyaan wajib; engine tetap bertanya.
@@ -23,9 +23,8 @@ describe('impor berkas v4 tanpa jawaban kelompok (LAB-092)', () => {
     const graf = tambahAhliWaris(awal.graf, 'PEWARIS', 'ANAK_LK');
     const [idAnak] = hitungIsian(graf, 'PEWARIS').ANAK_LK!;
     const berkas = { ...awal, graf: { ...graf, orang: { ...graf.orang, [idAnak!]: { ...graf.orang[idAnak!]!, ...ubahan } } } };
-    const { kelompokDijawab: _k, ...tanpaJawaban } = berkas;
-    const dibuka = dariBerkas(keJson(tanpaJawaban as Kasus));
-    expect(dibuka.berhasil && dibuka.kasus.kelompokDijawab?.PEWARIS).toContain('anak');
+    const dibuka = dariBerkas(keJson(berkas).replace('"versi":5', '"versi":4'));
+    expect(dibuka.berhasil && dibuka.kasus.jawaban?.['anak:PEWARIS']).toBe('ya');
     const tampil = dibuka.berhasil && jalankan(dibuka.kasus);
     expect(tampil && tampil.jenis === 'biasa' && tampil.hasil.status).toBe('PERLU_INPUT');
   });
@@ -93,14 +92,14 @@ describe('kasus', () => {
   });
 
   it('menolak versi lain', () => {
-    const teks = keJson(kasusBaru('L')).replace('"versi":4', '"versi":9');
-    expect(dariJson(teks)).toMatchObject({ berhasil: false });
+    const teks = keJson(kasusBaru('L')).replace('"versi":5', '"versi":9');
+    expect(dariJson(teks)).toEqual({ berhasil: false, pesan: expect.stringContaining('versi aplikasi yang lebih baru. Muat ulang halaman ini') });
   });
 
-  it('file versi 1 tetap terbaca dan jadi versi 4', () => {
-    const teks = keJson(kasusBaru('L')).replace('"versi":4', '"versi":1');
+  it('file versi 1 tetap terbaca dan jadi versi 5', () => {
+    const teks = keJson(kasusBaru('L')).replace('"versi":5', '"versi":1');
     const hasil = dariJson(teks);
-    expect(hasil).toMatchObject({ berhasil: true, kasus: { versi: 4 } });
+    expect(hasil).toMatchObject({ berhasil: true, kasus: { versi: 5 } });
   });
 
   it('rincian harta ikut tersimpan', () => {
@@ -164,15 +163,15 @@ const ubahOrang = (kasus: Kasus, id: string, perubahan: object): Kasus =>
   ({ ...kasus, graf: { ...kasus.graf, orang: { ...kasus.graf.orang, [id]: { ...kasus.graf.orang[id]!, ...perubahan } } } });
 
 describe('Kasus v3', () => {
-  it('kasusBaru versi 4 tanpa field opsional', () => {
-    expect(kasusBaru('L')).toMatchObject({ versi: 4, urutanWafat: [] });
+  it('kasusBaru versi 5 tanpa field opsional', () => {
+    expect(kasusBaru('L')).toMatchObject({ versi: 5, urutanWafat: [] });
     expect(kasusBaru('L')).not.toHaveProperty('gharqa');
   });
 
-  it('file versi 2 dimigrasi ke versi 4', () => {
+  it('file versi 2 dimigrasi ke versi 5', () => {
     const { kasus } = denganAnak();
     const teks = keJson({ ...kasus, versi: 2 } as unknown as Kasus);
-    expect(dariJson(teks)).toMatchObject({ berhasil: true, kasus: { versi: 4 } });
+    expect(dariJson(teks)).toMatchObject({ berhasil: true, kasus: { versi: 5 } });
   });
 
   it('field baru bolak-balik lewat JSON', () => {
@@ -239,8 +238,8 @@ describe('kasus v4 (spec kanvas silsilah 9.1–9.2)', () => {
     return { kasus, istri: isian.ISTRI![0]!, anak: isian.ANAK_LK![0]! };
   };
 
-  it('kasusBaru: versi 4, bawaan nyata, bisa latihan', () => {
-    expect(kasusBaru('L')).toMatchObject({ versi: 4, jenisKasus: 'nyata' });
+  it('kasusBaru: versi 5, bawaan nyata, bisa latihan', () => {
+    expect(kasusBaru('L')).toMatchObject({ versi: 5, jenisKasus: 'nyata' });
     expect(kasusBaru('P', 'latihan').jenisKasus).toBe('latihan');
   });
 
@@ -248,27 +247,25 @@ describe('kasus v4 (spec kanvas silsilah 9.1–9.2)', () => {
     const { kasus, istri, anak } = dasar();
     const penuh = {
       ...kasus, urutanWafat: [anak], pintu: 'lama' as const, saya: istri,
-      kelompokDijawab: { PEWARIS: ['pasangan', 'anak'] as const }, belumDiisi: [istri],
+      jawaban: { 'pasangan:PEWARIS': 'ya' }, belumDiisi: [istri],
       waktu: { [anak]: { wafat: { tahun: 1998, kiraKira: false } } },
       peristiwa: [{ jenis: 'cerai' as const, idOrang: 'PEWARIS', idPasangan: istri, sesudahWafat: 'PEWARIS' }],
-      urutanDijawab: [anak],
     };
     const hasil = dariJson(keJson(penuh as unknown as Kasus));
-    expect(hasil).toMatchObject({ berhasil: true, kasus: { pintu: 'lama', saya: istri, belumDiisi: [istri], urutanDijawab: [anak] } });
+    expect(hasil).toMatchObject({ berhasil: true, kasus: { pintu: 'lama', saya: istri, belumDiisi: [istri], jawaban: { 'pasangan:PEWARIS': 'ya' } } });
   });
 
-  it('migrasi v3 berurutan wafat: nyata, pintu lama, semua kelompok almarhum dianggap dijawab', () => {
+  it('migrasi v3 berurutan wafat: nyata, pintu lama, semua pertanyaan almarhum dianggap dijawab', () => {
     const { kasus, anak } = dasar();
-    const teks = keJson({ ...kasus, urutanWafat: [anak] }).replace('"versi":4', '"versi":3').replace(/,"jenisKasus":"nyata"/, '');
+    const teks = keJson({ ...kasus, urutanWafat: [anak] }).replace('"versi":5', '"versi":3').replace(/,"jenisKasus":"nyata"/, '');
     const hasil = dariJson(teks);
     if (!hasil.berhasil) throw new Error(hasil.pesan);
-    expect(hasil.kasus).toMatchObject({ versi: 4, jenisKasus: 'nyata', pintu: 'lama', urutanWafat: [anak] });
-    expect(hasil.kasus.kelompokDijawab?.PEWARIS).toContain('halLain');
-    expect(hasil.kasus.kelompokDijawab?.[anak]).toContain('anak');
+    expect(hasil.kasus).toMatchObject({ versi: 5, jenisKasus: 'nyata', pintu: 'lama', urutanWafat: [anak] });
+    expect(hasil.kasus.jawaban).toMatchObject({ 'anak:PEWARIS': 'ya', [`anak:${anak}`]: 'tidak' });
   });
 
   it('migrasi v3 tanpa urutan wafat: pintu baru', () => {
-    const teks = keJson(kasusBaru('L')).replace('"versi":4', '"versi":3').replace(/,"jenisKasus":"nyata"/, '');
+    const teks = keJson(kasusBaru('L')).replace('"versi":5', '"versi":3').replace(/,"jenisKasus":"nyata"/, '');
     expect(dariJson(teks)).toMatchObject({ berhasil: true, kasus: { pintu: 'baru' } });
   });
 
@@ -289,8 +286,8 @@ describe('kasus v4 (spec kanvas silsilah 9.1–9.2)', () => {
   it('rapikanKeadaan membersihkan rujukan orang yang dihapus', () => {
     const { kasus, istri, anak } = dasar();
     const isi: Kasus = {
-      ...kasus, urutanWafat: [anak], saya: istri, belumDiisi: [istri], urutanDijawab: [anak],
-      kelompokDijawab: { [istri]: ['anak'] }, waktu: { [istri]: { wafat: { tahun: 1990, kiraKira: true } } },
+      ...kasus, urutanWafat: [anak], saya: istri, belumDiisi: [istri],
+      waktu: { [istri]: { wafat: { tahun: 1990, kiraKira: true } } },
       peristiwa: [{ jenis: 'lahir', idOrang: istri, sesudahWafat: 'PEWARIS' }],
       belumPasti: [{ jenis: 'lahir', anak: istri, almarhum: 'PEWARIS' }],
     };
@@ -298,16 +295,9 @@ describe('kasus v4 (spec kanvas silsilah 9.1–9.2)', () => {
     const rapi = rapikanKeadaan({ ...isi, graf: { ...isi.graf, orang: sisaOrang, pernikahan: [] } });
     expect(rapi.saya).toBeUndefined();
     expect(rapi.belumDiisi).toBeUndefined();
-    expect(rapi.kelompokDijawab).toEqual({});
     expect(rapi.waktu).toEqual({});
     expect(rapi.peristiwa).toBeUndefined();
     expect(rapi.belumPasti).toBeUndefined();
-    expect(rapi.urutanDijawab).toEqual([anak]);
-  });
-
-  it('urutanDijawab hanya berisi orang di urutan wafat', () => {
-    const { kasus, anak } = dasar();
-    expect(rapikanKeadaan({ ...kasus, urutanDijawab: [anak] }).urutanDijawab).toBeUndefined();
   });
 
   it('keJsonDibagikan membuang saya; saya null (mengisi untuk orang lain) juga tidak ikut', () => {

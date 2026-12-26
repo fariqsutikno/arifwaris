@@ -1,10 +1,9 @@
 import { fireEvent, render, screen } from '@testing-library/react';
 import { useState } from 'react';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
-import { jawabHalLain } from '../halLain';
-import { isiBarisTetap, jawabKamu, slotTetap, tandaiDijawab } from '../isianBagian';
+import { isi, jawabSatu, semua } from '../isian/__tests__/keluargaUji';
+import { orangTetap } from '../isian/kerabat';
 import type { Kasus } from '../kasus';
-import { bagianLengkap, daftarBagian } from '../kelompok';
 import { keadaanAwal, pengurangKeadaan, type Aksi, type KeadaanAplikasi } from '../keadaan';
 import { pilihKeadaan } from '../keadaanBaris';
 import { terapkanKeadaan } from '../keadaanOrang';
@@ -16,26 +15,24 @@ beforeEach(() => { localStorage.clear(); localStorage.setItem('arif-waris:tur:wi
 
 const denganHarta = (kasus: Kasus): Kasus => ({ ...kasus, pintu: 'baru', tirkah: { ...kasus.tirkah, kotor: 1_000_000n } });
 
-/** Menjawab semua bagian: yang sudah berisi dipertahankan, yang kosong dijawab tidak ada; orang tua dan kakek-nenek diisi hidup. */
+/** Menjawab semua yang kurang: tidak ada, dan orang tua serta kakek-nenek yang belum tercatat diisi masih hidup. */
 function lengkapi(awal: Kasus): Kasus {
   let kasus = awal;
-  for (let putaran = 0; putaran < 30; putaran++) {
-    const bagian = daftarBagian(kasus).find(satu => !bagianLengkap(kasus, satu));
-    if (!bagian) return kasus;
-    if (bagian.jenis === 'orangTua' || bagian.jenis === 'kakekNenek') {
-      for (const kunci of slotTetap(kasus, bagian)) kasus = isiBarisTetap(kasus, bagian, kunci, 'hidup');
-    } else if (bagian.jenis === 'halLain') kasus = jawabHalLain(kasus, bagian.milik, false);
-    else if (bagian.jenis === 'kamu') kasus = jawabKamu(kasus, null);
-    else if (bagian.jenis === 'urutan') kasus = { ...kasus, urutanDijawab: [...new Set([...(kasus.urutanDijawab ?? []), ...kasus.urutanWafat])] };
-    else kasus = tandaiDijawab(kasus, bagian.milik, bagian.jenis, true);
+  for (let putaran = 0; putaran < 60; putaran++) {
+    const p = semua(kasus).find(satu => satu.kurang !== null);
+    if (!p) return kasus;
+    kasus = p.bentuk === 'tetap'
+      ? p.kunci.filter(kunci => !orangTetap(kasus, p.milik, kunci)).reduce((hasil, kunci) => isi(hasil, p.milik, kunci, 'hidup').kasus, kasus)
+      : jawabSatu(kasus, p);
   }
-  throw new Error('tidak konvergen');
+  throw new Error('tidak konvergen: ' + semua(kasus).filter(p => p.kurang !== null).map(p => `${p.id} ${p.bentuk} ${p.kurang}`).join(' | '));
 }
 /** Kasus lengkap dengan Ibu "belum tahu". */
 function kasusIbuBelumTahu(): Kasus {
   const lengkap = lengkapi(denganHarta(kasusBaru('L')));
   const ibu = Object.values(lengkap.graf.orang).find(o => o.id !== 'PEWARIS' && !o.penghubung && o.jenisKelamin === 'P')!.id;
-  return lengkapi(pilihKeadaan(lengkap, ibu, 'belumTahu', 'PEWARIS'));
+  const belumTahu = pilihKeadaan(lengkap, ibu, 'belumTahu', 'PEWARIS');
+  return lengkapi({ ...belumTahu, jawaban: { ...belumTahu.jawaban, [`hilang:${ibu}`]: 'tidak' } });
 }
 
 function Papan({ kasus, langkah = 4, saatKirim }: { kasus: Kasus; langkah?: number; saatKirim?: (aksi: Aksi) => void }) {
@@ -52,7 +49,8 @@ describe('Periksa nyata: status dan perpindahan ke Keluarga (rencana 4, tugas 4)
   it('"Lihat di Keluarga" membuka bagian orang itu dengan barisnya disorot; bar bawah "Kembali ke Periksa"', () => {
     render(<Papan kasus={kasusIbuBelumTahu()} />);
     fireEvent.click(screen.getByRole('button', { name: 'Lihat di Keluarga' }));
-    expect(document.querySelector('.grup h2')!.textContent).toBe('Orang tua almarhum');
+    expect(document.querySelector('.grup h2')!.textContent).toBe('Keluarga almarhum');
+    expect(document.querySelector('.tanya-terbuka h3')!.textContent).toMatch(/ayah dan ibu/);
     expect(document.activeElement?.id).toMatch(/^baris-/);
     expect(status()).toBe('Kamu sedang mengubah dari Periksa.');
     expect(aksiUtama().textContent).toBe('Kembali ke Periksa');

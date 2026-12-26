@@ -64,14 +64,23 @@ export function daftarInduk(graf: GrafKeluarga, idMayit: IdOrang, kunciInduk: Ku
 /** Pilihan induk "yang lain, sudah wafat": selalu buat penghubung baru, bukan memakai yang sudah ada. */
 export const INDUK_BARU_WAFAT = 'INDUK_BARU_WAFAT';
 
-export function tambahAhliWaris(
-  graf: GrafKeluarga, idMayit: IdOrang, kunci: KunciAhliWaris, opsi: { idInduk?: IdOrang } = {},
-): GrafKeluarga {
+export interface OpsiTambah {
+  idInduk?: IdOrang;
+  /**
+   * Bawaan `true`: satu-satunya istri/suami yang hidup dianggap orang tua lain anak mayit. Isian per almarhum mematikannya
+   * karena anak itu bisa dari pernikahan lain, dan tebakan yang salah mengubah pembagian saat orang tuanya wafat belakangan.
+   */
+  tebakOrangTua?: boolean;
+}
+
+export function tambahAhliWaris(graf: GrafKeluarga, idMayit: IdOrang, kunci: KunciAhliWaris, opsi: OpsiTambah = {}): GrafKeluarga {
   const jenis = jenisChecklistDari(kunci);
   if (!jenis) throw new Error(`jenis ${kunci} tidak ada di checklist`);
-  const sudahAda = hitungIsian(graf, idMayit)[kunci]?.length ?? 0;
+  // Leluhur dijaga oleh nasabnya (isiOrangTua menolak yang sudah terisi): buyut yang hidup memegang kunci yang sama
+  // dengan kakek atau nenek, dan tidak boleh membuat posisi yang masih kosong dianggap penuh.
+  const sudahAda = jenis.kelompok === 'leluhur' ? 0 : hitungIsian(graf, idMayit)[kunci]?.length ?? 0;
   if (jenis.maksimal !== undefined && sudahAda >= jenis.maksimal) throw new Error(`${kunci} maksimal ${jenis.maksimal}`);
-  return bangun(graf, idMayit, kunci, false, opsi.idInduk).graf;
+  return bangun(graf, idMayit, kunci, false, opsi).graf;
 }
 
 /** Kurangi satu (yang terakhir ditambah). Yang masih punya keturunan di graf jadi penghubung. */
@@ -121,20 +130,26 @@ const KARAKTER_TAK_TERLIHAT = /[\u0000-\u001F\u007F-\u009F\u200E\u200F\u202A-\u2
 export function ubahNama(graf: GrafKeluarga, idOrang: IdOrang, nama: string): GrafKeluarga {
   const { nama: _lama, ...tanpaNama } = graf.orang[idOrang]!;
   const namaBersih = nama.replace(KARAKTER_TAK_TERLIHAT, '');
-  return { ...graf, orang: { ...graf.orang, [idOrang]: namaBersih.trim() ? { ...tanpaNama, nama: namaBersih } : tanpaNama } };
+  const bernama = { ...graf, orang: { ...graf.orang, [idOrang]: namaBersih.trim() ? { ...tanpaNama, nama: namaBersih } : tanpaNama } };
+  // Peran tidak bergantung pada nama, jadi graf yang hanya beda nama berbagi simpanannya.
+  peranTersimpan.set(bernama, simpananPeran(graf));
+  return bernama;
 }
 
 /** `sebagaiPenghubung`: dipakai saat jenis ini hanya dibutuhkan sebagai induk/orang tua. */
-function bangun(graf: GrafKeluarga, idMayit: IdOrang, kunci: KunciAhliWaris, sebagaiPenghubung: boolean, idInduk?: IdOrang): Hasil {
+function bangun(
+  graf: GrafKeluarga, idMayit: IdOrang, kunci: KunciAhliWaris, sebagaiPenghubung: boolean, opsi: OpsiTambah = {},
+): Hasil {
+  const { tebakOrangTua = true } = opsi;
   const status: Partial<Orang> = sebagaiPenghubung ? { penghubung: true, statusHidup: 'wafat' } : {};
   switch (kunci) {
     case 'SUAMI': case 'ISTRI': {
       const idOrang = idBaru(graf);
       const grafBaru = tambahKerabat(graf, idMayit, kunci === 'SUAMI' ? 'suami' : 'istri', { id: idOrang });
-      return { graf: hubungkanAnakTanpaOrangTuaLain(grafBaru, idMayit), idOrang };
+      return { graf: tebakOrangTua ? hubungkanAnakTanpaOrangTuaLain(grafBaru, idMayit) : grafBaru, idOrang };
     }
     case 'ANAK_LK': case 'ANAK_PR':
-      return tambahAnakDariMayit(graf, idMayit, kunci === 'ANAK_LK' ? 'L' : 'P', status);
+      return tambahAnakDariMayit(graf, idMayit, kunci === 'ANAK_LK' ? 'L' : 'P', status, tebakOrangTua);
     case 'AYAH': return isiOrangTua(graf, idMayit, 'L', status);
     case 'IBU': return isiOrangTua(graf, idMayit, 'P', status);
     case 'KAKEK': { const ayah = pastikanOrangTua(graf, idMayit, 'L'); return isiOrangTua(ayah.graf, ayah.idOrang, 'L', status); }
@@ -152,7 +167,7 @@ function bangun(graf: GrafKeluarga, idMayit: IdOrang, kunci: KunciAhliWaris, seb
     }
     case 'CUCU_LK': case 'CUCU_PR': case 'KEPONAKAN_KANDUNG': case 'KEPONAKAN_SEBAPAK':
     case 'SEPUPU_KANDUNG': case 'SEPUPU_SEBAPAK': {
-      const induk = pilihInduk(graf, idMayit, jenisChecklistDari(kunci)!.kunciInduk!, idInduk);
+      const induk = pilihInduk(graf, idMayit, jenisChecklistDari(kunci)!.kunciInduk!, opsi);
       const jenisKelamin = kunci === 'CUCU_PR' ? 'P' : 'L';
       return tambahOrang(induk.graf, { jenisKelamin, idAyah: induk.idOrang, ...status });
     }
@@ -162,11 +177,12 @@ function bangun(graf: GrafKeluarga, idMayit: IdOrang, kunci: KunciAhliWaris, seb
 }
 
 /** Induk pilihan pengguna; kalau tidak dipilih, pakai penghubung yang sudah ada atau buat baru. */
-function pilihInduk(graf: GrafKeluarga, idMayit: IdOrang, kunciInduk: KunciAhliWaris, idInduk?: IdOrang): Hasil {
-  if (idInduk === INDUK_BARU_WAFAT) return bangun(graf, idMayit, kunciInduk, true);
+function pilihInduk(graf: GrafKeluarga, idMayit: IdOrang, kunciInduk: KunciAhliWaris, opsi: OpsiTambah): Hasil {
+  const { idInduk } = opsi;
+  if (idInduk === INDUK_BARU_WAFAT) return bangun(graf, idMayit, kunciInduk, true, opsi);
   if (idInduk) return { graf, idOrang: idInduk };
   const penghubungAda = daftarInduk(graf, idMayit, kunciInduk).find(id => graf.orang[id]!.penghubung);
-  return penghubungAda ? { graf, idOrang: penghubungAda } : bangun(graf, idMayit, kunciInduk, true);
+  return penghubungAda ? { graf, idOrang: penghubungAda } : bangun(graf, idMayit, kunciInduk, true, opsi);
 }
 
 /** Pasangan mayit yang masih hidup, bila tepat satu; dialah orang tua lain anak-anak mayit. */
@@ -188,10 +204,12 @@ export function hubungkanAnakTanpaOrangTuaLain(graf: GrafKeluarga, idMayit: IdOr
     .reduce((grafKini, anak) => ubahOrang(grafKini, anak.id, { [kunciPasangan]: idPasangan }), graf);
 }
 
-/** Anak mayit. Pasangan yang masih hidup (tepat satu) otomatis jadi orang tua lainnya. */
-function tambahAnakDariMayit(graf: GrafKeluarga, idMayit: IdOrang, jenisKelamin: 'L' | 'P', status: Partial<Orang>): Hasil {
+/** Anak mayit. Bila ditebak, pasangan yang masih hidup (tepat satu) otomatis jadi orang tua lainnya. */
+function tambahAnakDariMayit(
+  graf: GrafKeluarga, idMayit: IdOrang, jenisKelamin: 'L' | 'P', status: Partial<Orang>, tebakOrangTua: boolean,
+): Hasil {
   const mayit = graf.orang[idMayit]!;
-  const orangTuaLain = satuSatunyaPasanganHidup(graf, idMayit);
+  const orangTuaLain = tebakOrangTua ? satuSatunyaPasanganHidup(graf, idMayit) : undefined;
   const [idAyah, idIbu] = mayit.jenisKelamin === 'L' ? [idMayit, orangTuaLain] : [orangTuaLain, idMayit];
   return tambahOrang(graf, { jenisKelamin, ...(idAyah ? { idAyah } : {}), ...(idIbu ? { idIbu } : {}), ...status });
 }
@@ -238,19 +256,29 @@ function orangTuaLain(graf: GrafKeluarga, idOrangTua: IdOrang, idBukan: IdOrang,
 
 // ─── Utilitas graf ────────────────────────────────────────────────────────────
 
-// Sekali per (graf, mayit): layar menyebut tiap orang dari sini, dan menurunkan ulang tiap kali membuat render berdetik-detik.
-// Aman karena graf tidak pernah diubah di tempat; tiap perubahan menghasilkan objek baru.
-const PERAN_TERSIMPAN = new WeakMap<GrafKeluarga, Map<IdOrang, ReturnType<typeof turunkanPeran>['daftarPeran']>>();
-export function peranMenurut(graf: GrafKeluarga, idMayit: IdOrang) {
-  let perMayit = PERAN_TERSIMPAN.get(graf);
-  if (!perMayit) PERAN_TERSIMPAN.set(graf, (perMayit = new Map()));
-  let daftarPeran = perMayit.get(idMayit);
-  if (!daftarPeran) perMayit.set(idMayit, (daftarPeran = turunkanPeran({ ...graf, idPewaris: idMayit }, KONFIGURASI_BAWAAN).daftarPeran));
+type DaftarPeran = ReturnType<typeof turunkanPeran>['daftarPeran'];
+
+/**
+ * Menyebut satu orang saja butuh peran semua orang, jadi diturunkan sekali per graf per mayit. Aman karena graf tidak
+ * pernah diubah di tempat (setiap perubahan membuat objek baru); simpanannya hanya dibaca di luar.
+ */
+const peranTersimpan = new WeakMap<GrafKeluarga, Map<IdOrang, DaftarPeran>>();
+
+function simpananPeran(graf: GrafKeluarga): Map<IdOrang, DaftarPeran> {
+  const perMayit = peranTersimpan.get(graf) ?? new Map<IdOrang, DaftarPeran>();
+  peranTersimpan.set(graf, perMayit);
+  return perMayit;
+}
+
+export function daftarPeranDari(graf: GrafKeluarga, idMayit: IdOrang): DaftarPeran {
+  const perMayit = simpananPeran(graf);
+  const daftarPeran = perMayit.get(idMayit) ?? turunkanPeran({ ...graf, idPewaris: idMayit }, KONFIGURASI_BAWAAN).daftarPeran;
+  perMayit.set(idMayit, daftarPeran);
   return daftarPeran;
 }
 
 export function kelompokkanPerKunci(graf: GrafKeluarga, idMayit: IdOrang, saring: (orang: Orang) => boolean) {
-  const daftarPeran = peranMenurut(graf, idMayit);
+  const daftarPeran = daftarPeranDari(graf, idMayit);
   const hasil: Partial<Record<KunciAhliWaris, IdOrang[]>> = {};
   for (const idOrang of Object.keys(graf.orang)) {
     const kunci = daftarPeran[idOrang]?.kunci;

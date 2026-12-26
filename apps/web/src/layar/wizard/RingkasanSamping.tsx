@@ -44,7 +44,7 @@ function barisKondisi(kasus: Kasus, ahliWaris: IdOrang[]): string[] {
   return [
     ...(perluPeriksaCerita(kasus) ? [t('hitung.ringkasan_kejadian_khusus')] : []),
     ...ahliWaris.filter(id => orang(id).agama === 'nonIslam').map(id => t('hitung.ringkasan_beda_agama', { nama: namaSingkat(kasus, id) })),
-    ...ahliWaris.filter(id => orang(id).membunuhPewaris).map(id => t('hitung.ringkasan_ikut_menyebabkan', { nama: namaSingkat(kasus, id) })),
+    ...ahliWaris.filter(id => kasus.penyebabWafat?.[kasus.graf.idPewaris]?.includes(id)).map(id => t('hitung.ringkasan_ikut_menyebabkan', { nama: namaSingkat(kasus, id) })),
   ];
 }
 

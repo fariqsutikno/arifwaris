@@ -16,11 +16,11 @@
 import { fpb } from '@waris/math';
 import { AWALAN_SISA, gabungkan as gabungkanSaham, idSisaKeluar, periksaInvarian, sahamDari, totalSaham as total, type Saham } from './gabung.js';
 import { hitungDzawilArham } from './dzawilArham.js';
-import { adalahKelompok, jejakGabung, metodeGharqa, terapkanKelompok, type JejakGabungan } from './langkahGharqa.js';
+import { adalahKelompok, jejakGabung, metodeGharqa, orangDalamKejadian, terapkanKelompok, type JejakGabungan } from './langkahGharqa.js';
 import { bagikanNominal } from './stages/pembagian.js';
 import { hitungTirkah } from './stages/tirkah.js';
 import type {
-  HasilEngine, GrafKeluarga, InputMunasakhat, HasilMunasakhat, IdOrang, IdSisaKeluar, KejadianWafat, LangkahJejak, TujuanSisa,
+  HasilEngine, GrafKeluarga, InputEngine, InputMunasakhat, HasilMunasakhat, IdOrang, IdSisaKeluar, KejadianWafat, LangkahJejak, TujuanSisa,
 } from './types.js';
 
 type HasilOk = Extract<HasilEngine, { status: 'OK' }>;
@@ -162,9 +162,9 @@ function perbandinganSama(langsung: Saham, saham: Saham, jamiah: bigint): boolea
     && daftarId.every(id => langsung[id] !== undefined && langsung[id]! * jamiah === saham[id]! * totalLangsung);
 }
 
-/** Semua orang yang wafat, urut kejadian; anggota satu kelompok berurutan di dalam kejadiannya. */
+/** Pewaris asal lalu semua yang wafat sesudahnya, masing-masing tepat sekali dan ada di graf. */
 function urutanKematian(input: InputMunasakhat): IdOrang[] {
-  const urutan = [input.dasar.graf.idPewaris, ...input.urutanWafat.flatMap(kejadian => (adalahKelompok(kejadian) ? kejadian.anggota : [kejadian]))];
+  const urutan = [input.dasar.graf.idPewaris, ...orangDalamKejadian(input.urutanWafat)];
   if (new Set(urutan).size !== urutan.length) throw new Error('munasakhat: seseorang tercatat wafat dua kali');
   const tidakDiGraf = urutan.find(idMayit => !input.dasar.graf.orang[idMayit]);
   if (tidakDiGraf) throw new Error(`munasakhat: ${tidakDiGraf} di urutan wafat tidak ada di graf`);
@@ -212,6 +212,12 @@ function grafPada(input: InputMunasakhat, urutanKe: number, idPewaris: IdOrang):
   }
   const pernikahan = graf.pernikahan.filter(nikah => !belumDikandung.has(nikah.idSuami) && !belumDikandung.has(nikah.idIstri));
   return { idPewaris, orang, pernikahan };
+}
+
+/** [R13-1] syarat 1, almarhum tunggal (tidak lewat munasakhat): yang dikandung sesudah ia wafat dikeluarkan dari graf. */
+export function tanpaYangBelumDikandung(dasar: InputEngine, dikandungSetelahWafat: InputMunasakhat['dikandungSetelahWafat']): InputEngine {
+  if (!dikandungSetelahWafat || Object.keys(dikandungSetelahWafat).length === 0) return dasar;
+  return { ...dasar, graf: grafPada({ dasar, urutanWafat: [], dikandungSetelahWafat }, 0, dasar.graf.idPewaris) };
 }
 
 /** Bab 12.4 jenis 3: bila semua saham bersekutu, dibagi FPB-nya. Hanya penyajian. */

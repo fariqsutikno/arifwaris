@@ -32,10 +32,12 @@ export function LangkahPewaris({ kasus, saatPilih, saatGantiDanKosongkan, saatUb
     if (perluKonfirmasi) setTertunda(jenisKelamin);
     else saatPilih(jenisKelamin);
   };
+  const kelaminKurang = tandaiKurang && !kasus;
   return (
     <>
       <SapaanDuka />
-      <div className="kartu-pilihan-deret" role="radiogroup" aria-labelledby="pertanyaan-utama">
+      <div className={kelaminKurang ? 'kartu-pilihan-deret galat' : 'kartu-pilihan-deret'} role="radiogroup" aria-labelledby="pertanyaan-utama"
+        {...(kelaminKurang ? { 'aria-invalid': true, 'aria-describedby': 'kelamin-galat', tabIndex: -1 } : {})}>
         {pilihan.map(([jenisKelamin, label, keterangan]) => (
           <button key={jenisKelamin} type="button" role="radio" aria-checked={pewaris?.jenisKelamin === jenisKelamin}
             className={`kartu-pilihan pilih-gender-${jenisKelamin}`} onClick={() => saatKlik(jenisKelamin)}>
@@ -45,6 +47,7 @@ export function LangkahPewaris({ kasus, saatPilih, saatGantiDanKosongkan, saatUb
           </button>
         ))}
       </div>
+      {kelaminKurang && <p className="pesan-galat" id="kelamin-galat">{t('hitung.pewaris_kelamin_pilih')}</p>}
       {perluKonfirmasi && <p className="caption-isian">{t('hitung.mengganti_jenis_kelamin_akan_mengosongkan_isian')}</p>}
       {kasus && <IsianNamaAlmarhum nama={pewaris?.nama ?? ''} saatUbah={saatUbahNama} />}
       {kasus?.jenisKasus === 'nyata' && <>

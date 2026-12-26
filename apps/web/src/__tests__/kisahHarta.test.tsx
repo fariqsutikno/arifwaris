@@ -18,6 +18,17 @@ const kartoBertahun = () => {
 const babak = (nama: RegExp) => screen.getByRole('article', { name: nama });
 
 describe('KisahHarta', () => {
+  it.each([
+    ['serentak', undefined, /wafat pada waktu yang bersamaan, jadi mereka tidak saling mewarisi/],
+    ['tidakDiketahui', undefined, /Tidak diketahui siapa yang wafat lebih dulu.+tidak saling mewarisi/],
+    // [K13d-1] [HNB] saling mewarisi dari tilad: kalimat "tidak saling mewarisi" tidak boleh muncul.
+    ['tidakDiketahui', 'hanbali', /hasilnya mengikuti mazhab yang dipilih/],
+  ] as const)('dua almarhum sesudah pewaris, %s %s: disebut apa adanya [R13-10]', (keadaan, madzhab, kalimat) => {
+    const { kasus, sumi, budi } = keluargaKarto();
+    render(<Papan awal={{ ...kasus, urutanWafat: [{ anggota: [sumi, budi], keadaan }], ...(madzhab ? { madzhab } : {}) }} />);
+    expect(screen.getByText(kalimat)).toBeTruthy();
+  });
+
   it('tiga babak dengan tahun besar; babak tanpa tahun berlabel "Lalu", bukan "?"', () => {
     render(<Papan awal={kartoBertahun().kasus} />);
     expect(screen.getAllByRole('article').filter(a => a.className.includes('babak') && !a.className.includes('kini'))).toHaveLength(3);
@@ -62,21 +73,24 @@ describe('KisahHarta', () => {
 
   it('kisah tidak menyebut angka bagian atau "mendapat"', () => {
     const { container } = render(<Papan awal={kartoBertahun().kasus} />);
-    const tanpaTahun = container.textContent!.replace(/\d{4}|\d+ tahun/g, '');
+    // Nomor sebutan hubungan ("Anak laki-laki ke-2") di pohon kecil bukan angka bagian.
+    const tanpaTahun = container.textContent!.replace(/\d{4}|\d+ tahun|ke-\d+/g, '');
     expect(tanpaTahun).not.toMatch(/\d+\/\d+|Rp|mendapat|\d/);
   });
 
   it('pohon kecil babak Budi: Mbah Sumi berlatar abu dengan keterangan "wafat lebih dulu", bukan dicoret', () => {
     render(<Papan awal={kartoBertahun().kasus} />);
     const simpul = within(babak(/Budi wafat/)).getByRole('group', { name: /Mbah Sumi/ });
-    expect(simpul.className).toContain('meninggal');
+    expect(simpul.className).toContain('w-wafat');
     expect(simpul.textContent).toContain('wafat sebelum almarhum');
   });
 
   it('pohon kecil memakai sebutan dari sudut almarhum walau "saya" dipilih, tanpa "-mu"', () => {
     const { kasus, andi } = kartoBertahun();
     render(<Papan awal={{ ...kasus, saya: andi }} />);
-    const nama = within(babak(/Budi wafat/)).getAllByRole('group').map(simpul => simpul.getAttribute('aria-label')!);
+    const nama = [...babak(/Budi wafat/).querySelectorAll('[data-orang]')].map(simpul => simpul.getAttribute('aria-label') ?? '');
+    expect(nama.length).toBeGreaterThan(0);
+    expect(nama.every(Boolean)).toBe(true);
     expect(nama.filter(isi => /mu\b/.test(isi))).toEqual([]);
   });
 

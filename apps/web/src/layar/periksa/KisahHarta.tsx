@@ -3,11 +3,13 @@
 // bisa dikontrol dari luar (Ubah dipandu membukanya); tanpa prop, komponen mengurusnya sendiri.
 
 import { useEffect, useState } from 'react';
-import type { IdOrang, KeadaanGharqa } from '@waris/engine';
+import { metodeGharqa, type IdOrang, type KeadaanGharqa, type Ruleset } from '@waris/engine';
 import type { Kasus, Peristiwa, TanggalKira } from '../../kasus';
 import type { Aksi } from '../../keadaan';
 import { namaSingkat } from '../../keadaanOrang';
-import { babakKisah, catatanKhusus, hidupSekarang, jedaTahun, kematianSebelum } from '../../kisah';
+import { berhartaBersamaan } from '../../keadaanDasar';
+import { gabung } from '../../isian/sebutan';
+import { babakKisah, catatanKhusus, type CatatanKhusus, hidupSekarang, jedaTahun, kematianSebelum } from '../../kisah';
 import { t } from '../../terjemah';
 import { Ikon } from '../../ui/Ikon';
 import { gulirKe } from '../keluarga/gulir';
@@ -34,6 +36,8 @@ export function KisahHarta({ kasus, ubah, kirim, babakDisunting, saatSunting, pe
   const harta = t('hitung.periksa.harta_belum_dibagi', { nama: pemilik });
   const tahunWafat = (id: IdOrang): TanggalKira | undefined => kasus.waktu?.[id]?.wafat;
   const hidup = hidupSekarang(kasus).map(nama).join(', ');
+  // Harta yang wafat bersamaan ikut dibagi di Hasil, untuk keluarganya sendiri [R13-10].
+  const pemilikLain = berhartaBersamaan(kasus).map(nama);
   return (
     <section className="kartu tumpuk" aria-labelledby="judul-kisah">
       <h2 id="judul-kisah" className="judul-bagian-kecil">{t('hitung.periksa.kisah_judul', { nama: pemilik })}</h2>
@@ -58,16 +62,23 @@ export function KisahHarta({ kasus, ubah, kirim, babakDisunting, saatSunting, pe
             <div className="penanda-kini">{t('hitung.periksa.hari_ini')}</div>
             <div className="judul-babak">{t('hitung.periksa.yang_masih_hidup')}</div>
           </div></div>
-          <p>{t('hitung.periksa.hari_ini_isi', { daftar: hidup, pemilik })}</p>
+          <p>{kalimatHariIni(hidup, pemilik, pemilikLain)}</p>
         </article>
       </div>
       {formBuka ? <FormPeristiwa kasus={kasus} ubah={ubah} saatTutup={() => bukaForm(false)} /> : (
         <button type="button" className="aksi-teks" onClick={() => bukaForm(true)}><Ikon nama="tambah" ukuran={15} />{t('hitung.periksa.tambah_peristiwa')}</button>
       )}
-      {catatanKhusus(kasus).map(({ jenis, orang }) => <p key={jenis} className="kecil redup">{kalimatCatatan(kasus, jenis, orang)}</p>)}
-      <p className="kecil redup">{t('hitung.periksa.catatan_harta', { nama: pemilik })}</p>
+      {catatanKhusus(kasus).map(catatan => <p key={`${catatan.jenis}:${catatan.orang.join()}`} className="kecil redup">{kalimatCatatan(kasus, catatan)}</p>)}
+      {pemilikLain.length === 0 && <p className="kecil redup">{t('hitung.periksa.catatan_harta', { nama: pemilik })}</p>}
     </section>
   );
+}
+
+function kalimatHariIni(daftar: string, pemilik: string, pemilikLain: string[]): string {
+  if (pemilikLain.length === 0) return t('hitung.periksa.hari_ini_isi', { daftar, pemilik });
+  if (pemilikLain.length === 1) return t('hitung.periksa.hari_ini_isi_bersamaan', { daftar, pemilik, lain: pemilikLain[0]! });
+  const semua = `${[pemilik, ...pemilikLain.slice(0, -1)].join(', ')},${t('umum.dan')}${pemilikLain.at(-1)}`;
+  return t('hitung.periksa.hari_ini_isi_berharta_banyak', { daftar, pemilik: semua });
 }
 
 const labelSebelum = (tahun: TanggalKira | undefined, pemilik: string) =>
@@ -79,21 +90,27 @@ function Jeda({ kata, harta }: { kata: string; harta: string }) {
   return <div className="jeda">{kata} <span className="harta"><Ikon nama="rumah" ukuran={13} />{harta}</span></div>;
 }
 
-function kalimatCatatan(kasus: Kasus, jenis: string, orang: IdOrang[]): string {
-  const daftar = orang.map(id => namaSingkat(kasus, id)).join(', ');
+function kalimatCatatan(kasus: Kasus, { jenis, orang, keadaan }: CatatanKhusus): string {
+  const daftar = gabung(orang.map(id => namaSingkat(kasus, id)));
   const nama = daftar;
   switch (jenis) {
-    case 'bersamaan': return kalimatBersamaan(kasus.gharqa?.keadaan, daftar);
+    case 'bersamaan': return kalimatBersamaan(keadaan, daftar);
+    case 'bersamaBelakangan': return kalimatBelakangan(kasus.madzhab ?? 'syafii', keadaan!, daftar);
     case 'hilang': return t('hitung.cerita.hilang', { nama });
-    case 'janin': return t('hitung.penutup.status_dalam_kandungan');
     default: return t('hitung.cerita.sesudah_dibagi', { nama });
   }
 }
 
+// Almarhum sesudah pewaris yang satu kejadian: "tidak saling mewarisi" hanya bila metode mazhabnya memang memisah [R13-10].
+function kalimatBelakangan(mazhab: Ruleset, keadaan: KeadaanGharqa, daftar: string): string {
+  if (metodeGharqa(mazhab, keadaan).metode !== 'terpisah') return kalimatBersamaan(keadaan, daftar);
+  return keadaan === 'serentak' ? t('hitung.cerita.bersamaan_belakangan', { daftar }) : t('hitung.cerita.urutan_tak_diketahui_belakangan', { daftar });
+}
+
 // Keadaan 13d.2 menentukan apa yang diketahui pengguna tentang urutan wafat; kalimat Periksa menyebutnya apa adanya.
 function kalimatBersamaan(keadaan: KeadaanGharqa | undefined, daftar: string): string {
-  if (keadaan === 'terlupakan') return t('hitung.cerita.bersamaan_terlupa', { daftar });
-  if (keadaan === 'berurutanTakDiketahui' || keadaan === 'tidakDiketahui') return t('hitung.cerita.bersamaan_tak_diketahui', { daftar });
+  if (keadaan === 'terlupakan') return t('hitung.cerita.urutan_terlupa', { daftar });
+  if (keadaan === 'berurutanTakDiketahui' || keadaan === 'tidakDiketahui') return t('hitung.cerita.siapa_dulu_tak_diketahui', { daftar });
   return t('hitung.cerita.bersamaan', { daftar });
 }
 

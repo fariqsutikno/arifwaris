@@ -185,7 +185,7 @@ body{margin:0;font-family:var(--font-sans);background:var(--surface);color:var(-
 .isian-uang{position:relative}
 .kotak-uang.galat{border-color:var(--danger)}
 .pesan-galat{margin:0;color:var(--danger);font:600 14px/1.4 var(--font-sans)}
-.ya-tidak.galat,.daftar-pintu.galat{outline:2px solid var(--danger);outline-offset:4px;border-radius:var(--radius-kartu)}
+.ya-tidak.galat,.daftar-pintu.galat,.kartu-pilihan-deret.galat{outline:2px solid var(--danger);outline-offset:4px;border-radius:var(--radius-kartu)}
 .baris-ketukan{flex-basis:100%}
 .label-melayang{position:absolute;inset-inline-end:14px;top:22px;pointer-events:none;font:700 14px var(--font-sans);color:var(--ink);background:var(--surface-raised);border-radius:var(--radius-pill);padding:2px 8px;box-shadow:var(--shadow-kartu);opacity:0}
 @keyframes kedip-uang{from{background:var(--aksen-soft)}}
@@ -1212,9 +1212,9 @@ body.layar-hasil{background:var(--halaman)}
 :is(.pratinjau-isi,.pohon-penuh-isi) .node-orang:is(.putus,.terhalang){opacity:.72;background:rgba(255,255,255,.12);border:1.3px solid rgba(255,255,255,.4);color:var(--putih)}
 :is(.pratinjau-isi,.pohon-penuh-isi) .node-orang.putus{border-style:dashed}
 :is(.pratinjau-isi,.pohon-penuh-isi) .node-orang.penghubung{background:rgba(255,255,255,.06);border:1.3px dotted rgba(255,255,255,.45);color:var(--putih)}
-:is(.pratinjau-isi,.pohon-penuh-isi) .alasan-node{font-size:12px;line-height:1.3;font-weight:400;color:rgba(255,255,255,.9)}
-:is(.pratinjau-isi,.pohon-penuh-isi) .dapat-node{justify-content:flex-start;gap:6px;font:700 12px/1 var(--font-sans);color:#9bf0c3}
-:is(.pratinjau-isi,.pohon-penuh-isi) .dapat-node .frac{height:20px;padding:0 7px;border:0;border-radius:var(--radius-pill);background:rgba(255,255,255,.18);color:var(--putih);font:600 12px/1 var(--font-sans)}
+:is(.pratinjau-isi,.pohon-penuh-isi) :where(.node-orang) .alasan-node{font-size:12px;line-height:1.3;font-weight:400;color:rgba(255,255,255,.9)}
+:is(.pratinjau-isi,.pohon-penuh-isi) :where(.node-orang) .dapat-node{justify-content:flex-start;gap:6px;font:700 12px/1 var(--font-sans);color:#9bf0c3}
+:is(.pratinjau-isi,.pohon-penuh-isi) :where(.node-orang) .dapat-node .frac{height:20px;padding:0 7px;border:0;border-radius:var(--radius-pill);background:rgba(255,255,255,.18);color:var(--putih);font:600 12px/1 var(--font-sans)}
 :is(.pratinjau-isi,.pohon-penuh-isi) .pohon.redup .node-orang:not(.sorot-langkah)::after{background:var(--hero-3)}
 
 .pohon-penuh{position:fixed;inset:0;z-index:var(--z-panel);display:flex;flex-direction:column;color:var(--putih);

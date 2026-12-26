@@ -11,7 +11,7 @@ import { labelBagian } from './susunBiasa.js';
 
 const ID_JAMIAH = 'jamiah';
 // Mafqud, khuntsa, haml [SYF] (empat taqdir, lima bila satu dan banyak laki-laki berbeda [R13-21]) dan haml [HNB] (enam taqdir, KB 13a.5).
-const KEMUNGKINAN_TIAP_JENIS = [['hidup', 'mati'], ['lk', 'pr'], ['mati', 'lk', 'duaLk', 'pr', 'duaPr'], ['mati', 'lk', 'pr', 'duaLk', 'duaPr', 'lkPr']];
+const KEMUNGKINAN_TIAP_JENIS = [['hidup', 'mati'], ['lk', 'pr'], ['mati', 'lk', 'duaLk', 'pr', 'duaPr', 'tepatDuaPr'], ['mati', 'lk', 'pr', 'duaLk', 'duaPr', 'lkPr']];
 const JENIS_HAML = { syafii: 2, hanbali: 3 } as const;
 
 export function susunTabelMafqud(hasil: HasilTaqdir, namaDari: (id: IdOrang) => string): SusunanTabel {

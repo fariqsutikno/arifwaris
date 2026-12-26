@@ -96,8 +96,8 @@ describe('1b mawani\' [R02-2] — keluar dan tidak menghijab [R06-6]', () => {
   });
 
   test('anak pembunuh tidak dihijab ayahnya yang mamnu', () => {
-    const graf = keluarga({ S1: { jenisKelamin: 'L', ...ANAK, membunuhPewaris: true }, SS1: { jenisKelamin: 'L', idAyah: 'S1' } });
-    expect(statusOrang(graf)['SS1']).toMatchObject({ jenis: 'ahliWaris' });
+    const masukan = keluarga({ S1: { jenisKelamin: 'L', ...ANAK }, SS1: { jenisKelamin: 'L', idAyah: 'S1' } });
+    expect(statusOrang({ ...masukan, penyebabWafat: { D: ['S1'] } })['SS1']).toMatchObject({ jenis: 'ahliWaris' });
   });
 
   test('status mamnu dan mahjub membawa peran (untuk narasi)', () => {

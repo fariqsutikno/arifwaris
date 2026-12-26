@@ -1,9 +1,8 @@
 import { describe, expect, it } from 'vitest';
 import { ubahOrang } from '../checklist';
-import { menerima, posisiPerluDitanya, urutanBerpengaruh } from '../ujiHipotetis';
+import { adaJatahDzawilArham, menerima, posisiPerluDitanya } from '../ujiHipotetis';
 import { keluargaBudi, keluargaKarto, tambah } from './fixtures/kanvas';
 import { kasusBaru } from '../kasus';
-import { buatBagian, mafqudPenyebab } from '../kelompok';
 
 describe('ujiHipotetis (spec kanvas 9.3)', () => {
   it('graf contoh: anak Karto beribu Sumi, Andi & Sari menerima di akhir', () => {
@@ -37,6 +36,17 @@ describe('ujiHipotetis (spec kanvas 9.3)', () => {
     expect(posisiPerluDitanya(keluargaBudi(true).kasus, 'PEWARIS', 'KAKEK')).toBe(false);
   });
 
+  // [R13-1] syarat 1: adik yang dikandung sesudah pewaris wafat bukan ahli warisnya, jadi tidak menghalangi siapa pun.
+  it('adik yang dikandung sesudah pewaris wafat tidak membuat paman dan kerabat jauh berhenti ditanya', () => {
+    const dikandungBelakangan = ({ kasus, id }: ReturnType<typeof tambah>) => ({ ...kasus, dikandungSetelahWafat: { [id]: 'PEWARIS' } });
+    const ibuDanAdik = tambah(tambah(kasusBaru('L'), 'PEWARIS', 'IBU').kasus, 'PEWARIS', 'SAUDARA_KANDUNG');
+    expect(posisiPerluDitanya(ibuDanAdik.kasus, 'PEWARIS', 'PAMAN_KANDUNG')).toBe(false);
+    expect(posisiPerluDitanya(dikandungBelakangan(ibuDanAdik), 'PEWARIS', 'PAMAN_KANDUNG')).toBe(true);
+    const hanyaAdik = tambah(kasusBaru('L'), 'PEWARIS', 'SAUDARA_KANDUNG');
+    expect(adaJatahDzawilArham(hanyaAdik.kasus)).toBe(false);
+    expect(adaJatahDzawilArham(dikandungBelakangan(hanyaAdik))).toBe(true);
+  });
+
   it('orang belum pasti → tetap ditanya (uji tidak dipercaya)', () => {
     const { kasus, budi } = keluargaKarto();
     const ragu = { ...kasus, graf: ubahOrang(kasus.graf, budi, { statusHidup: 'tidakDiketahui' }) };
@@ -51,27 +61,4 @@ describe('ujiHipotetis (spec kanvas 9.3)', () => {
     expect(posisiPerluDitanya(r.kasus, 'PEWARIS', 'NENEK_DARI_IBU')).toBe(false);
   });
 
-  it('pengantar dua kemungkinan hanya di bagian yang muncul karena orang hilang (LAB-044)', () => {
-    let r = tambah(kasusBaru('L'), 'PEWARIS', 'AYAH', { statusHidup: 'mafqud' });
-    const ayah = r.id;
-    r = tambah(r.kasus, 'PEWARIS', 'IBU');
-    r = tambah(r.kasus, 'PEWARIS', 'ANAK_PR');
-    const kasus = { ...r.kasus, kelompokDijawab: { PEWARIS: ['pasangan', 'anak', 'orangTua'] as const } } as typeof r.kasus;
-    expect(mafqudPenyebab(kasus, buatBagian('kakekNenek', 'PEWARIS'))).toBe(ayah);
-    expect(mafqudPenyebab(kasus, buatBagian('anak', 'PEWARIS'))).toBeNull();
-  });
-
-  it('urutan Sumi–Budi berpengaruh (fixture A vs A2)', () => {
-    const { kasus, sumi } = keluargaKarto();
-    expect(urutanBerpengaruh(kasus, sumi)).toBe(true);
-  });
-
-  it('urutan dua anak yang masing-masing punya anak laki-laki tidak berpengaruh', () => {
-    let k = kasusBaru('L');
-    let r = tambah(k, 'PEWARIS', 'ANAK_LK'); k = r.kasus; const b1 = r.id;
-    r = tambah(k, 'PEWARIS', 'ANAK_LK'); k = r.kasus; const b2 = r.id;
-    r = tambah(k, b1, 'ANAK_LK'); k = r.kasus;
-    r = tambah(k, b2, 'ANAK_LK'); k = r.kasus;
-    expect(urutanBerpengaruh({ ...k, urutanWafat: [b1, b2] }, b1)).toBe(false);
-  });
 });

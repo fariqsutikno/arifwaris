@@ -5,29 +5,24 @@ import { jelaskanOrang, susunLinimasa } from '@waris/explain';
 import { jalankan } from '@waris/latihan';
 import { opsiNarasi } from '../konten/kamusNarasi';
 import { namaOrang } from '../format';
-import { selesaikanJalur } from '../hubunganPohon';
-import { tambahBaris, tambahDzawilArham } from '../isianBagian';
 import type { Kasus } from '../kasus';
-import { jawabLanjutan, pilihKeadaan } from '../keadaanBaris';
+import { pilihKeadaan, jawabLanjutan } from '../keadaanBaris';
 import { tambahJanin, terapkanKeadaan } from '../keadaanOrang';
-import { peranMenurut } from '@waris/latihan';
-import { buatBagian } from '../kelompok';
+import { daftarPeranDari } from '@waris/latihan';
 import { Hasil } from '../layar/Hasil';
 import { daftarBabDari } from '../layar/Penjelasan';
 import { ringkasKasus } from '../riwayat';
-import { isian, jawabSisanya, orangBaru, tambahOrang } from './fixtures/isian';
+import { isian, jawabSisanya, tambahAnak, tambahDzawil, tambahGrafDzawil, tambahOrang } from './fixtures/isian';
+import { selesaikanJalur } from '../hubunganPohon';
 
-function denganBibi(awal: Kasus): Kasus {
-  const hasil = selesaikanJalur(awal.graf, 'PEWARIS', 'bibiDariAyah', {});
-  if (!('graf' in hasil)) throw new Error('bibi gagal dibuat');
-  const kasus = pilihKeadaan(tambahDzawilArham(awal, hasil.graf), hasil.idBaru, 'hidup', 'PEWARIS');
+const denganBibi = (awal: Kasus): Kasus => {
+  const { kasus } = tambahDzawil(awal, 'bibiDariAyah');
   return { ...kasus, tirkah: { ...kasus.tirkah, kotor: 1_000_000n }, saya: null, pintu: 'baru' };
-}
+};
 const YATIM = { ayah: 'wafat', ibu: 'wafat' } as const;
 function cucuDanBibi(): Kasus {
   const putri = tambahOrang(isian(YATIM), 'anak', 'ANAK_PR', 'wafat');
-  const sesudah = tambahBaris(putri.kasus, buatBagian('anak', putri.id), 'ANAK_LK');
-  return denganBibi(jawabSisanya(pilihKeadaan(sesudah, orangBaru(putri.kasus, sesudah), 'hidup', putri.id)));
+  return denganBibi(jawabSisanya(tambahAnak(putri.kasus, putri.id, 'ANAK_LK').kasus));
 }
 const istriDari = (kasus: Kasus) => kasus.graf.pernikahan.find(n => n.idSuami === 'PEWARIS')!.idIstri;
 const istriDanBibi = () => denganBibi(jawabSisanya(isian({ ...YATIM, pasangan: true })));
@@ -37,8 +32,7 @@ function lewatSaudara(kunci: 'SAUDARI_KANDUNG' | 'SAUDARA_SEIBU'): Kasus {
   const saudara = tambahOrang(isian(YATIM), 'saudara', kunci, 'wafat');
   let kasus = saudara.kasus;
   for (const anak of ['ANAK_LK', 'ANAK_PR'] as const) {
-    const sesudah = tambahBaris(kasus, buatBagian('anak', saudara.id), anak);
-    kasus = pilihKeadaan(sesudah, orangBaru(kasus, sesudah), 'hidup', saudara.id);
+    kasus = tambahAnak(kasus, saudara.id, anak).kasus;
   }
   kasus = jawabSisanya(kasus);
   return { ...kasus, tirkah: { ...kasus.tirkah, kotor: 1_000_000n }, saya: null, pintu: 'baru' };
@@ -119,14 +113,14 @@ it('dua orang dengan hubungan yang sama tetap bisa dibedakan', () => {
   for (let ke = 0; ke < 2; ke++) kasus = tambahOrang(kasus, 'anak', 'ANAK_PR', 'wafat').kasus;
   const sebutan = Object.keys(kasus.graf.orang).filter(id => kasus.graf.orang[id]!.idAyah === 'PEWARIS')
     .map(id => namaOrang(kasus.graf, {}, id));
-  expect(sebutan).toEqual(['Anak perempuan 1', 'Anak perempuan 2']);
+  expect(sebutan).toEqual(['Anak perempuan ke-1', 'Anak perempuan ke-2']);
 });
 
 /** Istri + dua bibi; yang kedua diberi keadaan lain. */
 function duaBibi(ubah: (kasus: Kasus, id: string) => Kasus, nama?: string): Kasus {
   const kedua = selesaikanJalur(istriDanBibi().graf, 'PEWARIS', 'bibiDariAyah', {});
   if (!('graf' in kedua)) throw new Error('bibi gagal dibuat');
-  const kasus = pilihKeadaan(tambahDzawilArham(istriDanBibi(), kedua.graf), kedua.idBaru, 'hidup', 'PEWARIS');
+  const kasus = pilihKeadaan(tambahGrafDzawil(istriDanBibi(), kedua.graf), kedua.idBaru, 'hidup', 'PEWARIS');
   if (nama) kasus.graf.orang[kedua.idBaru]!.nama = nama;
   return ubah(kasus, kedua.idBaru);
 }
@@ -140,7 +134,7 @@ describe.each([
   ['dzawil arham terhalang', 'biasa', () => duaBibi((kasus, id) => {
     const sepupu = selesaikanJalur(kasus.graf, 'PEWARIS', 'sepupu', { jenisKelamin: 'L', pilihan: ['ayah', id] });
     if (!('graf' in sepupu)) throw new Error(JSON.stringify(sepupu));
-    return pilihKeadaan(tambahDzawilArham(kasus, sepupu.graf), sepupu.idBaru, 'hidup', 'PEWARIS');
+    return pilihKeadaan(tambahGrafDzawil(kasus, sepupu.graf), sepupu.idBaru, 'hidup', 'PEWARIS');
   })],
 ] as const)('sapuan teks Hasil: %s', (nama, jenis, buat) => {
   it('layar dan narasi tidak menyebut "kerabat" bernomor atau menulis "saudara" untuk dzawil arham', () => {
@@ -164,6 +158,6 @@ it('nama bersama sebutan berkurung tidak menumpuk kurung', () => {
 
 it('peran diturunkan sekali per graf dan almarhum', () => {
   const { graf } = istriDanBibi();
-  expect(peranMenurut(graf, 'PEWARIS')).toBe(peranMenurut(graf, 'PEWARIS'));
-  expect(peranMenurut({ ...graf }, 'PEWARIS')).not.toBe(peranMenurut(graf, 'PEWARIS'));
+  expect(daftarPeranDari(graf, 'PEWARIS')).toBe(daftarPeranDari(graf, 'PEWARIS'));
+  expect(daftarPeranDari({ ...graf }, 'PEWARIS')).not.toBe(daftarPeranDari(graf, 'PEWARIS'));
 });

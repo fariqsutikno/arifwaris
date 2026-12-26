@@ -1,6 +1,6 @@
 // Panggung gelap di samping pertanyaan wizard: pohon keluarga susunan sekarang, lalu ringkasan kasus.
-// Di langkah Keluarga (ada `ubah`) pohon interaktif dan selalu tampil agar orang pertama bisa ditambah dari pewaris;
-// di langkah lain hanya-baca dan baru muncul setelah ada kerabat.
+// Kasus nyata memakai pohon isian (hanya-baca di luar langkah Keluarga); latihan memakai pohon yang bisa ditambah dari
+// pewaris, dan di langkah lain pohon ringkas. Keduanya baru muncul setelah ada kerabat.
 
 import { useState } from 'react';
 import { createPortal } from 'react-dom';
@@ -8,6 +8,7 @@ import type { IdOrang } from '@waris/engine';
 import type { Kasus } from '../../kasus';
 import { PohonLayarPenuh } from '../../hasil/PohonLayarPenuh';
 import { t } from '../../terjemah';
+import { PohonIsian } from '../keluarga/PohonIsian';
 import { PohonSusunan } from '../lab/PohonSusunan';
 import { PohonKeluarga } from './PohonKeluarga';
 import { RingkasanSamping } from './RingkasanSamping';
@@ -17,28 +18,26 @@ const MAKS_PER_BARIS_LENGKAP = 8;
 
 interface Props {
   kasus: Kasus | null; ubah?: (f: (k: Kasus) => Kasus) => void; maksPerBaris?: number;
-  /** Langkah Keluarga kasus nyata: pohon hanya tampilan; mengetuk simpul menggulir ke barisnya (spec kanvas 5.11). */
+  /** Langkah Keluarga kasus nyata: menekan kotak orang membuka pertanyaannya. */
   saatPilihOrang?: (id: IdOrang) => void;
+  /** Almarhum yang kartunya terbuka; pohon mengikuti hartanya. */
+  sedangDiisi?: IdOrang | undefined;
 }
 
-export function PanggungPohon({ kasus, ubah, maksPerBaris, saatPilihOrang }: Props) {
+export function PanggungPohon({ kasus, ubah, maksPerBaris, saatPilihOrang, sedangDiisi }: Props) {
   const [lengkap, setLengkap] = useState(false);
   const adaKerabat = !!kasus && Object.keys(kasus.graf.orang).length > 1;
+  const nyata = kasus?.jenisKasus === 'nyata';
   const ringkasSaudara = { saatBuka: () => setLengkap(true) };
   return (
     <>
-      {kasus && saatPilihOrang && (
-        <div className="panggung-pohon pohon-samping">
-          <PohonSusunan kasus={kasus} skalaMaks={1} saatPilih={saatPilihOrang} pilihPenghubung={false} pewarisBisaDipilih={false} ringkasSaudara={ringkasSaudara}
-            labelPilih={nama => t('hitung.kanvas.ke_baris', { nama })} {...(maksPerBaris ? { maksPerBaris } : {})} />
-          <button type="button" className="tautan-teks tautan-pohon-lengkap" onClick={ringkasSaudara.saatBuka}>{t('hitung.kanvas.pohon_lengkap')}</button>
-        </div>
-      )}
+      {kasus && saatPilihOrang && <PohonIsian kasus={kasus} sedangDiisi={sedangDiisi ?? kasus.graf.idPewaris} saatPilih={saatPilihOrang} />}
       {kasus && ubah && !saatPilihOrang && <>
         <PohonKeluarga kasus={kasus} ubah={ubah} {...(maksPerBaris ? { maksPerBaris } : {})} />
         <p className="petunjuk-panggung">{t('hitung.petunjuk_kerabat_lain')}</p>
       </>}
-      {kasus && !ubah && !saatPilihOrang && adaKerabat && (
+      {kasus && !ubah && !saatPilihOrang && nyata && <PohonIsian kasus={kasus} sedangDiisi={kasus.graf.idPewaris} />}
+      {kasus && !ubah && !saatPilihOrang && !nyata && adaKerabat && (
         <div className="panggung-pohon pohon-samping">
           <PohonSusunan kasus={kasus} skalaMaks={1} ringkasSaudara={ringkasSaudara} {...(maksPerBaris ? { maksPerBaris } : {})} />
           <button type="button" className="tautan-teks tautan-pohon-lengkap" onClick={ringkasSaudara.saatBuka}>{t('hitung.kanvas.pohon_lengkap')}</button>

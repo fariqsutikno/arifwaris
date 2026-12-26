@@ -49,7 +49,7 @@ describe('teks ringkasan untuk grup keluarga', () => {
       Tirkah bersih: Rp 1.200.000
 
       • Istri: 1/8 = Rp 150.000
-      • Anak laki-laki 2: 7/16 = Rp 525.000
+      • Anak laki-laki ke-2: 7/16 = Rp 525.000
       Ditahan: Rp 525.000
 
       Alasan tiap bagian: buka tautan hasil. Mohon dicek ulang ke ustadz."

@@ -22,12 +22,13 @@ describe('Kerangka ruleset', () => {
       orang: {
         PW: p('PW', 'L', { statusHidup: 'wafat' }),
         AL: p('AL', 'L', { idAyah: 'PW' }),
-        AL2: p('AL2', 'L', { idAyah: 'PW', membunuhPewaris: true }),
+        AL2: p('AL2', 'L', { idAyah: 'PW' }),
       },
       pernikahan: [],
     };
-    expect(hitung(denganRuleset(input(graf), 'hanbali'))).toMatchObject({ status: 'TIDAK_DIDUKUNG', refs: expect.arrayContaining(['R02-9']) });
-    expect(hitung(input(graf)).status).toBe('OK');
+    const masukan = { ...input(graf), penyebabWafat: { PW: ['AL2'] } };
+    expect(hitung(denganRuleset(masukan, 'hanbali'))).toMatchObject({ status: 'TIDAK_DIDUKUNG', refs: expect.arrayContaining(['R02-9']) });
+    expect(hitung(masukan).status).toBe('OK');
   });
 
   test('konfigurasi tidak sah: baitulMal di [HNB] → TIDAK_DIDUKUNG K09-1', () => {

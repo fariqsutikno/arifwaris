@@ -7,8 +7,8 @@ import type { IdOrang } from '@waris/engine';
 import type { Kasus } from '../../kasus';
 import type { Aksi } from '../../keadaan';
 import { daftarAlmarhum, namaSingkat } from '../../keadaanOrang';
-import { bagianDariOrang, daftarBagian } from '../../kelompok';
-import { judulBagian } from '../../ringkasanBagian';
+import { bisaDiubah, daftarKartu, tempatOrang } from '../../isian/pertanyaan';
+import { sebutan } from '../../isian/sebutan';
 import { t } from '../../terjemah';
 import { Ikon } from '../../ui/Ikon';
 import { JawabKeadaan } from './JawabKeadaan';
@@ -36,8 +36,8 @@ export function UbahDipandu({ kasus, ubah, kirim, saatBukaBabak, saatBukaPeristi
   }
   const { idPewaris } = kasus.graf;
   const orangLain = Object.values(kasus.graf.orang).filter(orang => !orang.penghubung && orang.id !== idPewaris).map(orang => orang.id);
-  const opsi = (judul: string, ket: string | undefined, saatKlik: () => void) => (
-    <button key={judul} type="button" className="opsi-urutan" onClick={saatKlik}>{judul}{ket && <small>{ket}</small>}</button>
+  const opsi = (judul: string, ket: string | undefined, saatKlik: () => void, kunci = judul) => (
+    <button key={kunci} type="button" className="opsi-urutan" onClick={saatKlik}>{judul}{ket && <small>{ket}</small>}</button>
   );
   const langkah = !apa ? t('hitung.periksa.langkah_apa')
     : apa === 'keadaan' && siapa ? t('hitung.periksa.keadaan_sekarang', { nama: nama(siapa) })
@@ -56,13 +56,14 @@ export function UbahDipandu({ kasus, ubah, kirim, saatBukaBabak, saatBukaPeristi
         {opsi(t('hitung.periksa.apa_peristiwa'), t('hitung.periksa.apa_peristiwa_ket'), saatBukaPeristiwa)}
       </div>}
       {apa === 'keadaan' && !siapa && <div className="pilihan-urutan">{orangLain.map(id => opsi(nama(id), undefined, () => setSiapa(id)))}</div>}
-      {apa === 'keadaan' && siapa && <JawabKeadaan kasus={kasus} id={siapa} milik={bagianDariOrang(kasus, siapa)?.milik ?? idPewaris} ubah={ubah} />}
+      {apa === 'keadaan' && siapa && <JawabKeadaan kasus={kasus} id={siapa} milik={tempatOrang(kasus, siapa)?.milik ?? idPewaris} ubah={ubah} kirim={kirim} />}
       {apa === 'waktu' && <div className="pilihan-urutan">
         {daftarAlmarhum(kasus).map(id => opsi(nama(id), kasus.waktu?.[id]?.wafat?.tahun?.toString() ?? t('hitung.periksa.tahun_belum_diisi'), () => { saatBukaBabak(id); tutup(); }))}
       </div>}
       {apa === 'orang' && <div className="pilihan-urutan">
-        {daftarBagian(kasus).filter(b => b.jenis !== 'urutan' && b.jenis !== 'kamu' && b.jenis !== 'anakBersama').map(b =>
-          opsi(judulBagian(kasus, b), undefined, () => kirim({ jenis: 'KE_LANGKAH', langkah: 3, fokusBagian: b.id, dariPeriksa: true })))}
+        {daftarKartu(kasus).flatMap(kartu => kartu.daftar.filter(bisaDiubah).map(p =>
+          opsi(p.pendek, t('hitung.isian.kartu.judul', { nama: sebutan(kasus, kartu.milik) }),
+            () => kirim({ jenis: 'KE_LANGKAH', langkah: 3, fokusTanya: p.id, dariPeriksa: true }), p.id)))}
       </div>}
       {apa && <button type="button" className="aksi-teks mulai" onClick={pilihLain}><Ikon nama="kembali" ukuran={15} />{t('hitung.periksa.pilih_lain')}</button>}
     </section>

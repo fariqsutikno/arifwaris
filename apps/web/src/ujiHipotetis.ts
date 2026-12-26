@@ -1,10 +1,10 @@
-// Uji hipotetis (spec kanvas silsilah 9.3): UI bertanya ke engine "kalau ada orang di posisi ini / kalau urutannya begini,
+// Uji hipotetis (spec kanvas silsilah 9.3): UI bertanya ke engine "kalau ada orang di posisi ini,
 // apakah hasilnya berubah?" supaya hanya pertanyaan yang berpengaruh yang ditanyakan. Aturan hajb tetap di engine.
 // Hasil engine yang tidak OK, galat, atau kasus yang memuat orang belum pasti = "tetap tanya" (aman).
 
-import { hitung, hitungDzawilArham, hitungMunasakhat, type HasilEngine, type IdOrang, type KunciAhliWaris, type Orang } from '@waris/engine';
+import { hitung, hitungDzawilArham, hitungMunasakhat, orangDalamKejadian, tanpaYangBelumDikandung, type HasilEngine, type IdOrang, type KunciAhliWaris, type Orang } from '@waris/engine';
 import { tambahAhliWaris, ubahOrang } from './checklist';
-import { adaBelumPasti, keInputEngine } from '@waris/latihan';
+import { adaBelumPasti, keInputEngine, type OpsiTambah } from '@waris/latihan';
 import type { Kasus } from './kasus';
 
 type HasilMunasakhatOk = Extract<ReturnType<typeof hitungMunasakhat>, { status: 'OK' }>;
@@ -42,7 +42,7 @@ export function menerima(kasus: Kasus, id: IdOrang, mayitKonteks?: IdOrang): boo
   if (tidakBisaDiuji(kasus)) return true;
   try {
     if (kasus.urutanWafat.length === 0) {
-      const hasil = hitungDzawilArham(keInputEngine(kasus));
+      const hasil = hitungDzawilArham(tanpaYangBelumDikandung(keInputEngine(kasus), kasus.dikandungSetelahWafat));
       return hasil.status !== 'OK' || adaSahamDi(hasil, id);
     }
     const hasil = hitungMunasakhatKasus(kasus);
@@ -56,25 +56,12 @@ export function menerima(kasus: Kasus, id: IdOrang, mayitKonteks?: IdOrang): boo
 }
 
 /** Posisi `kunci` (dari sisi `idMayit`) perlu ditanyakan bila orang hipotetis di posisi itu akan menerima sesuatu. */
-export function posisiPerluDitanya(kasus: Kasus, idMayit: IdOrang, kunci: KunciAhliWaris, opsi: { idInduk?: IdOrang } = {}): boolean {
+export function posisiPerluDitanya(kasus: Kasus, idMayit: IdOrang, kunci: KunciAhliWaris, opsi: OpsiTambah = {}): boolean {
   let graf;
   try { graf = tambahAhliWaris(kasus.graf, idMayit, kunci, opsi); } catch { return false; }   // posisi sudah penuh = sudah diisi
   const idBaru = Object.keys(graf.orang).find(id => !kasus.graf.orang[id] && !graf.orang[id]!.penghubung);
   if (!idBaru) return true;
   return menerima({ ...kasus, graf }, idBaru, idMayit);
-}
-
-/** Apakah menambah orang di semua posisi `daftarKunci` sekaligus mengubah bagian siapa pun, termasuk bila yang ditambah tidak menerima apa pun. */
-export function penambahanMengubah(kasus: Kasus, idMayit: IdOrang, daftarKunci: KunciAhliWaris[]): boolean {
-  let graf = kasus.graf;
-  try { for (const kunci of daftarKunci) graf = tambahAhliWaris(graf, idMayit, kunci); } catch { return false; }
-  const dunia = duniaTaqdir(kasus) ?? [kasus];
-  const duniaBertambah = duniaTaqdir({ ...kasus, graf }) ?? [{ ...kasus, graf }];
-  return dunia.some((satu, urutan) => {
-    const sebelum = sidikSaham(satu);
-    const sesudah = sidikSaham(duniaBertambah[urutan]!);
-    return sebelum === null || sesudah === null || sebelum !== sesudah;
-  });
 }
 
 /** [R14-5] Ada sisa (atau seluruh) harta pewaris yang jatuh ke dzawil arham, atau ke baitul mal hanya karena mereka tak tercatat. */
@@ -92,24 +79,13 @@ export function adaJatahDzawilArham(kasus: Kasus): boolean {
 
 /** Keadaan terburuk bagi harta pewaris: yang wafat belakangan masih hidup, yang belum pasti (mafqud, janin, khuntsa) tidak mendapat apa pun. */
 function saatPewarisWafat(kasus: Kasus, orang: Orang): Orang {
-  if (kasus.urutanWafat.includes(orang.id)) return { ...orang, statusHidup: 'hidup' };
+  // [R13-1] syarat 1: dikandung sesudah seorang almarhum mana pun berarti belum ada saat pewaris (yang pertama) wafat.
+  if (kasus.dikandungSetelahWafat?.[orang.id]) return { ...orang, statusHidup: 'wafat' };
+  if (orangDalamKejadian(kasus.urutanWafat).includes(orang.id)) return { ...orang, statusHidup: 'hidup' };
   const belumPasti = !!orang.khuntsa || (orang.statusHidup !== 'hidup' && orang.statusHidup !== 'wafat');
   if (!belumPasti) return orang;
   const { khuntsa: _khuntsa, ...tanpaKhuntsa } = orang;
   return { ...tanpaKhuntsa, statusHidup: 'wafat' };
-}
-
-/** Apakah posisi `id` di urutan wafat mengubah saham akhir. Semua posisi dicoba (urutan wafat biasanya pendek). */
-export function urutanBerpengaruh(kasus: Kasus, id: IdOrang): boolean {
-  const tanpa = kasus.urutanWafat.filter(lain => lain !== id);
-  const sidikSemua = new Set<string>();
-  for (let posisi = 0; posisi <= tanpa.length; posisi++) {
-    const sidik = sidikSaham({ ...kasus, urutanWafat: [...tanpa.slice(0, posisi), id, ...tanpa.slice(posisi)] });
-    if (sidik === null) return true;
-    sidikSemua.add(sidik);
-    if (sidikSemua.size > 1) return true;
-  }
-  return false;
 }
 
 const hitungMunasakhatKasus = (kasus: Kasus) => hitungMunasakhat({
@@ -123,15 +99,15 @@ const adaSahamDi = (hasil: Extract<HasilEngine, { status: 'OK' }>, id: IdOrang) 
 
 const fpb = (a: bigint, b: bigint): bigint => (b === 0n ? a : fpb(b, a % b));
 
-/** Saham dinormalkan terhadap jami'ah supaya dua urutan dengan jami'ah berbeda tetap bisa dibandingkan. */
-function sidikSaham(kasus: Kasus): string | null {
+/** Bagian tiap penerima sebagai pecahan tersederhana (dibandingkan antar jami'ah berbeda); null = tidak bisa dihitung. */
+export function bagianPerOrang(kasus: Kasus): Map<IdOrang, readonly [bigint, bigint]> | null {
   if (tidakBisaDiuji(kasus)) return null;
   try {
     const hasil: HasilMunasakhatOk | { status: string } = hitungMunasakhatKasus(kasus);
     if (hasil.status !== 'OK') return null;
     const { saham, jamiah } = hasil as HasilMunasakhatOk;
-    return JSON.stringify(Object.entries(saham).filter(([, nilai]) => nilai > 0n).sort(([a], [b]) => a.localeCompare(b))
-      .map(([orang, nilai]) => { const pembagi = fpb(nilai, jamiah); return [orang, `${nilai / pembagi}/${jamiah / pembagi}`]; }));
+    return new Map(Object.entries(saham).filter(([, nilai]) => nilai > 0n)
+      .map(([orang, nilai]) => { const pembagi = fpb(nilai, jamiah); return [orang, [nilai / pembagi, jamiah / pembagi] as const]; }));
   } catch {
     return null;
   }

@@ -10,7 +10,7 @@ import { tetapkanBagian } from './stages/bagian.js';
 import { qarabahTakTerukur, turunkanPeran } from './stages/derivasi.js';
 import { terapkanHajb } from './stages/hajb.js';
 import { klasifikasikanMasalah } from './stages/klasifikasi.js';
-import { maniDari, terapkanMawani } from './stages/mawani.js';
+import { adalahPenyebabWafat, maniDari, terapkanMawani } from './stages/mawani.js';
 import type { AhliWaris, KelompokBagian } from './stages/model.js';
 import { bagikanNominal, susunTabel } from './stages/pembagian.js';
 import { terapkanTashih } from './stages/tashih.js';
@@ -114,16 +114,16 @@ export function jalankanTahapAhliWaris(input: InputEngine): HasilTahapAhliWaris 
   if (takTerukur) return { status: 'TIDAK_DIDUKUNG', alasan: takTerukur, refs: ['K04-3'] };
 
   // 1b. Mawani': keluarkan pembunuh, beda agama, dst.
-  const mawani = terapkanMawani(graf, daftarPeran, input.ruleset);
+  const mawani = terapkanMawani(graf, daftarPeran, input.ruleset, input.penyebabWafat);
   const kandidat = Object.values(mawani.statusOrang)
     .flatMap(status => (status.jenis === 'ahliWaris' && punyaKunciAhliWaris(status.peran) ? [status.peran] : []));
   // Dzawil arham yang terhalang mawani' dianggap tidak ada (bab 02): sisa pasangan tidak ditahan untuknya.
   const adaDzawilArham = Object.values(daftarPeran)
-    .some(peran => peran.kunci === 'DZAWIL_ARHAM' && graf.orang[peran.idOrang]!.statusHidup === 'hidup' && !maniDari(graf.orang[peran.idOrang]!));
+    .some(peran => peran.kunci === 'DZAWIL_ARHAM' && graf.orang[peran.idOrang]!.statusHidup === 'hidup' && !maniDari(graf.orang[peran.idOrang]!, adalahPenyebabWafat(input.penyebabWafat, graf.idPewaris, peran.idOrang)));
   if (kandidat.length === 0) {
     return adaDzawilArham
       ? { status: 'TIDAK_DIDUKUNG', alasan: 'Tidak ada ashabul furudh/ashabah; pewarisan dzawil arham.', refs: ['R14-4'], kode: 'FASE_DZAWIL_ARHAM' }
-      : { status: 'TIDAK_DIDUKUNG', alasan: 'Tidak ada ahli waris; harta ke baitul mal.', refs: ['R02-1'] };
+      : { status: 'TIDAK_DIDUKUNG', alasan: 'Tidak ada ahli waris; harta ke baitul mal.', refs: ['R02-1'], kode: 'TANPA_AHLI_WARIS' };
   }
 
   // 1c. Hajb hirman: yang lebih dekat menghalangi yang lebih jauh.

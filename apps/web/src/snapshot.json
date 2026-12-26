@@ -9720,13 +9720,6 @@
    "versiTerbit": 352
   },
   {
-   "kunci": "hitung.atau",
-   "halaman": "hitung",
-   "id": "atau",
-   "ar": "أو",
-   "versiTerbit": 353
-  },
-  {
    "kunci": "hitung.atur_tampilan",
    "halaman": "hitung",
    "id": "Atur tampilan",
@@ -10376,13 +10369,6 @@
    "id": "Ini namanya munasakhat.",
    "ar": "وهذه المناسخات.",
    "versiTerbit": 440
-  },
-  {
-   "kunci": "hitung.isi_total_harta_peninggalan_dulu_harus",
-   "halaman": "hitung",
-   "id": "Isi total harta, harus lebih dari Rp 0.",
-   "ar": "أدخل مجموع التركة أولا، ويجب أن يزيد على الصفر.",
-   "versiTerbit": 442
   },
   {
    "kunci": "hitung.isian_yang_sekarang_tersimpan_di_riwayat",
@@ -11260,13 +11246,6 @@
    "versiTerbit": 869
   },
   {
-   "kunci": "hitung.pilih_dulu_jenis_kelamin_almarhum",
-   "halaman": "hitung",
-   "id": "Pilih dulu jenis kelamin almarhum.",
-   "ar": "اختر جنس الميت أولا.",
-   "versiTerbit": 566
-  },
-  {
    "kunci": "hitung.pindah_ke_hitung_kasus",
    "halaman": "hitung",
    "id": "Pindah ke Lab Hitung?",
@@ -12053,7 +12032,7 @@
   {
    "kunci": "hitung.versi_file_tidak_dikenal",
    "halaman": "hitung",
-   "id": "Berkas ini berasal dari versi lain dan tidak bisa dibuka. Pakai berkas yang disimpan dari aplikasi ini.",
+   "id": "Berkas ini dibuat dengan versi aplikasi yang lebih baru. Muat ulang halaman ini, lalu buka lagi berkasnya.",
    "ar": null,
    "versiTerbit": 866
   },
@@ -13846,76 +13825,6 @@
    "kunci": "narasi.umum.leluhur.lain",
    "halaman": "narasi",
    "id": "leluhur ke-{nomor}",
-   "ar": null,
-   "versiTerbit": 873
-  },
-  {
-   "kunci": "narasi.umum.urutan_ke.1",
-   "halaman": "narasi",
-   "id": "pertama",
-   "ar": null,
-   "versiTerbit": 873
-  },
-  {
-   "kunci": "narasi.umum.urutan_ke.2",
-   "halaman": "narasi",
-   "id": "kedua",
-   "ar": null,
-   "versiTerbit": 873
-  },
-  {
-   "kunci": "narasi.umum.urutan_ke.3",
-   "halaman": "narasi",
-   "id": "ketiga",
-   "ar": null,
-   "versiTerbit": 873
-  },
-  {
-   "kunci": "narasi.umum.urutan_ke.4",
-   "halaman": "narasi",
-   "id": "keempat",
-   "ar": null,
-   "versiTerbit": 873
-  },
-  {
-   "kunci": "narasi.umum.urutan_ke.5",
-   "halaman": "narasi",
-   "id": "kelima",
-   "ar": null,
-   "versiTerbit": 873
-  },
-  {
-   "kunci": "narasi.umum.urutan_ke.6",
-   "halaman": "narasi",
-   "id": "keenam",
-   "ar": null,
-   "versiTerbit": 873
-  },
-  {
-   "kunci": "narasi.umum.urutan_ke.7",
-   "halaman": "narasi",
-   "id": "ketujuh",
-   "ar": null,
-   "versiTerbit": 873
-  },
-  {
-   "kunci": "narasi.umum.urutan_ke.8",
-   "halaman": "narasi",
-   "id": "kedelapan",
-   "ar": null,
-   "versiTerbit": 873
-  },
-  {
-   "kunci": "narasi.umum.urutan_ke.9",
-   "halaman": "narasi",
-   "id": "kesembilan",
-   "ar": null,
-   "versiTerbit": 873
-  },
-  {
-   "kunci": "narasi.umum.urutan_ke.10",
-   "halaman": "narasi",
-   "id": "kesepuluh",
    "ar": null,
    "versiTerbit": 873
   },
@@ -21256,51 +21165,9 @@
    "versiTerbit": 873
   },
   {
-   "kunci": "hitung.kanvas.pintu_belum_dijawab",
-   "halaman": "hitung",
-   "id": "Pilih salah satu jawaban.",
-   "ar": null,
-   "versiTerbit": 873
-  },
-  {
-   "kunci": "hitung.kanvas.baris_pilih_keadaan",
-   "halaman": "hitung",
-   "id": "Pilih keadaannya.",
-   "ar": null,
-   "versiTerbit": 873
-  },
-  {
-   "kunci": "hitung.kanvas.baris_isi_waktu",
-   "halaman": "hitung",
-   "id": "Pilih wafat sebelum atau sesudah {rel}.",
-   "ar": null,
-   "versiTerbit": 873
-  },
-  {
-   "kunci": "hitung.kanvas.baris_jawab_lanjutan",
-   "halaman": "hitung",
-   "id": "Jawab pertanyaan lanjutannya.",
-   "ar": null,
-   "versiTerbit": 873
-  },
-  {
    "kunci": "hitung.penutup.status_belum_tahu",
    "halaman": "hitung",
    "id": "Belum tahu",
-   "ar": null,
-   "versiTerbit": 873
-  },
-  {
-   "kunci": "hitung.kanvas.status_sisa",
-   "halaman": "hitung",
-   "id": "Keluarga: {n} bagian lagi.",
-   "ar": null,
-   "versiTerbit": 873
-  },
-  {
-   "kunci": "hitung.kanvas.status_lengkap",
-   "halaman": "hitung",
-   "id": "Keluarga sudah lengkap.",
    "ar": null,
    "versiTerbit": 873
   },
@@ -21312,86 +21179,9 @@
    "versiTerbit": 873
   },
   {
-   "kunci": "hitung.kanvas.judul_istri",
-   "halaman": "hitung",
-   "id": "Istri {nama}",
-   "ar": null,
-   "versiTerbit": 873
-  },
-  {
-   "kunci": "hitung.kanvas.judul_suami",
-   "halaman": "hitung",
-   "id": "Suami {nama}",
-   "ar": null,
-   "versiTerbit": 873
-  },
-  {
-   "kunci": "hitung.kanvas.judul_anak",
-   "halaman": "hitung",
-   "id": "Anak {nama}",
-   "ar": null,
-   "versiTerbit": 873
-  },
-  {
-   "kunci": "hitung.kanvas.judul_orang_tua",
-   "halaman": "hitung",
-   "id": "Orang tua {nama}",
-   "ar": null,
-   "versiTerbit": 873
-  },
-  {
-   "kunci": "hitung.kanvas.judul_kakek_nenek",
-   "halaman": "hitung",
-   "id": "Kakek dan nenek {nama}",
-   "ar": null,
-   "versiTerbit": 873
-  },
-  {
-   "kunci": "hitung.kanvas.judul_saudara",
-   "halaman": "hitung",
-   "id": "Kakak atau adik {nama}",
-   "ar": null,
-   "versiTerbit": 873
-  },
-  {
-   "kunci": "hitung.kanvas.judul_jauh",
-   "halaman": "hitung",
-   "id": "Kerabat jauh {nama}",
-   "ar": null,
-   "versiTerbit": 873
-  },
-  {
-   "kunci": "hitung.kanvas.judul_hal_lain",
-   "halaman": "hitung",
-   "id": "Hal lain {nama}",
-   "ar": null,
-   "versiTerbit": 873
-  },
-  {
    "kunci": "hitung.kanvas.judul_urutan",
    "halaman": "hitung",
    "id": "Urutan wafat",
-   "ar": null,
-   "versiTerbit": 873
-  },
-  {
-   "kunci": "hitung.kanvas.judul_kamu",
-   "halaman": "hitung",
-   "id": "Kamu",
-   "ar": null,
-   "versiTerbit": 873
-  },
-  {
-   "kunci": "hitung.kanvas.pendek_istri",
-   "halaman": "hitung",
-   "id": "Istri",
-   "ar": null,
-   "versiTerbit": 873
-  },
-  {
-   "kunci": "hitung.kanvas.pendek_suami",
-   "halaman": "hitung",
-   "id": "Suami",
    "ar": null,
    "versiTerbit": 873
   },
@@ -21410,205 +21200,9 @@
    "versiTerbit": 873
   },
   {
-   "kunci": "hitung.kanvas.pendek_kakek_nenek",
-   "halaman": "hitung",
-   "id": "Kakek-nenek",
-   "ar": null,
-   "versiTerbit": 873
-  },
-  {
-   "kunci": "hitung.kanvas.pendek_saudara",
-   "halaman": "hitung",
-   "id": "Kakak atau adik",
-   "ar": null,
-   "versiTerbit": 873
-  },
-  {
-   "kunci": "hitung.kanvas.pendek_jauh",
-   "halaman": "hitung",
-   "id": "Kerabat jauh",
-   "ar": null,
-   "versiTerbit": 873
-  },
-  {
    "kunci": "hitung.kanvas.pendek_hal_lain",
    "halaman": "hitung",
    "id": "Hal lain",
-   "ar": null,
-   "versiTerbit": 873
-  },
-  {
-   "kunci": "hitung.kanvas.pendek_urutan",
-   "halaman": "hitung",
-   "id": "Urutan wafat",
-   "ar": null,
-   "versiTerbit": 873
-  },
-  {
-   "kunci": "hitung.kanvas.pendek_kamu",
-   "halaman": "hitung",
-   "id": "Kamu",
-   "ar": null,
-   "versiTerbit": 873
-  },
-  {
-   "kunci": "hitung.kanvas.tanya_istri",
-   "halaman": "hitung",
-   "id": "Waktu {nama} wafat, apakah beliau punya istri?",
-   "ar": null,
-   "versiTerbit": 873
-  },
-  {
-   "kunci": "hitung.kanvas.tanya_suami",
-   "halaman": "hitung",
-   "id": "Waktu {nama} wafat, apakah beliau punya suami?",
-   "ar": null,
-   "versiTerbit": 873
-  },
-  {
-   "kunci": "hitung.kanvas.tanya_anak",
-   "halaman": "hitung",
-   "id": "{nama} punya anak, termasuk yang sudah wafat?",
-   "ar": null,
-   "versiTerbit": 873
-  },
-  {
-   "kunci": "hitung.kanvas.tanya_orang_tua",
-   "halaman": "hitung",
-   "id": "Orang tua {nama}",
-   "ar": null,
-   "versiTerbit": 873
-  },
-  {
-   "kunci": "hitung.kanvas.tanya_kakek_nenek",
-   "halaman": "hitung",
-   "id": "Kakek dan nenek {nama}",
-   "ar": null,
-   "versiTerbit": 873
-  },
-  {
-   "kunci": "hitung.kanvas.tanya_kakek_nenek_ayah",
-   "halaman": "hitung",
-   "id": "Karena ayah {nama} sudah wafat, kakek atau neneknya juga perlu ditanyakan.",
-   "ar": null,
-   "versiTerbit": 873
-  },
-  {
-   "kunci": "hitung.kanvas.tanya_kakek_nenek_ibu",
-   "halaman": "hitung",
-   "id": "Karena ibu {nama} sudah wafat, kakek atau neneknya juga perlu ditanyakan.",
-   "ar": null,
-   "versiTerbit": 873
-  },
-  {
-   "kunci": "hitung.kanvas.tanya_kakek_nenek_keduanya",
-   "halaman": "hitung",
-   "id": "Karena ayah dan ibu {nama} sudah wafat, kakek atau neneknya juga perlu ditanyakan.",
-   "ar": null,
-   "versiTerbit": 873
-  },
-  {
-   "kunci": "hitung.kanvas.tanya_saudara",
-   "halaman": "hitung",
-   "id": "{nama} punya kakak atau adik, termasuk yang sudah wafat?",
-   "ar": null,
-   "versiTerbit": 873
-  },
-  {
-   "kunci": "hitung.kanvas.tanya_jauh",
-   "halaman": "hitung",
-   "id": "{nama} punya keponakan, paman, atau sepupu, termasuk yang sudah wafat?",
-   "ar": null,
-   "versiTerbit": 873
-  },
-  {
-   "kunci": "hitung.kanvas.tanya_anak_bersama",
-   "halaman": "hitung",
-   "id": "Apakah {anak} juga anak {nama}?",
-   "ar": null,
-   "versiTerbit": 873
-  },
-  {
-   "kunci": "hitung.kanvas.tanya_hal_lain",
-   "halaman": "hitung",
-   "id": "Ada yang beda agama dengan {nama}, atau yang menyebabkan kematiannya?",
-   "ar": null,
-   "versiTerbit": 873
-  },
-  {
-   "kunci": "hitung.kanvas.tanya_urutan",
-   "halaman": "hitung",
-   "id": "{a} wafat sebelum atau sesudah {b}?",
-   "ar": null,
-   "versiTerbit": 873
-  },
-  {
-   "kunci": "hitung.kanvas.ringkas_tidak_ada",
-   "halaman": "hitung",
-   "id": "Tidak ada",
-   "ar": null,
-   "versiTerbit": 873
-  },
-  {
-   "kunci": "hitung.kanvas.ringkas_ada",
-   "halaman": "hitung",
-   "id": "Ada: {nama}",
-   "ar": null,
-   "versiTerbit": 873
-  },
-  {
-   "kunci": "hitung.kanvas.ringkas_kamu",
-   "halaman": "hitung",
-   "id": "Saya {nama}",
-   "ar": null,
-   "versiTerbit": 873
-  },
-  {
-   "kunci": "hitung.kanvas.ringkas_orang_lain",
-   "halaman": "hitung",
-   "id": "Mengisi untuk orang lain",
-   "ar": null,
-   "versiTerbit": 873
-  },
-  {
-   "kunci": "hitung.kanvas.ringkas_urutan_dulu",
-   "halaman": "hitung",
-   "id": "{nama} wafat sebelum",
-   "ar": null,
-   "versiTerbit": 873
-  },
-  {
-   "kunci": "hitung.kanvas.ringkas_urutan_belum_pasti",
-   "halaman": "hitung",
-   "id": "Belum tahu, ditanyakan di Periksa",
-   "ar": null,
-   "versiTerbit": 873
-  },
-  {
-   "kunci": "hitung.kanvas.ringkas_sama_anak",
-   "halaman": "hitung",
-   "id": "Sama dengan anak-anak {nama}",
-   "ar": null,
-   "versiTerbit": 873
-  },
-  {
-   "kunci": "hitung.kanvas.ringkas_tidak_semua",
-   "halaman": "hitung",
-   "id": "Tidak semua",
-   "ar": null,
-   "versiTerbit": 873
-  },
-  {
-   "kunci": "hitung.kanvas.ket_wafat",
-   "halaman": "hitung",
-   "id": "wafat",
-   "ar": null,
-   "versiTerbit": 873
-  },
-  {
-   "kunci": "hitung.kanvas.ket_wafat_tahun",
-   "halaman": "hitung",
-   "id": "wafat {tahun}",
    "ar": null,
    "versiTerbit": 873
   },
@@ -21627,62 +21221,6 @@
    "versiTerbit": 873
   },
   {
-   "kunci": "hitung.kanvas.ket_bercerai",
-   "halaman": "hitung",
-   "id": "sudah bercerai",
-   "ar": null,
-   "versiTerbit": 873
-  },
-  {
-   "kunci": "hitung.kanvas.ket_khuntsa",
-   "halaman": "hitung",
-   "id": "kelaminnya belum jelas",
-   "ar": null,
-   "versiTerbit": 873
-  },
-  {
-   "kunci": "hitung.kanvas.peta_label",
-   "halaman": "hitung",
-   "id": "Kemajuan bagian keluarga",
-   "ar": null,
-   "versiTerbit": 873
-  },
-  {
-   "kunci": "hitung.kanvas.peta_selesai",
-   "halaman": "hitung",
-   "id": "{n} dari {m} bagian selesai",
-   "ar": null,
-   "versiTerbit": 873
-  },
-  {
-   "kunci": "hitung.kanvas.peta_bertambah",
-   "halaman": "hitung",
-   "id": "Bagian ini bisa bertambah kalau ada yang wafat sesudah {nama}.",
-   "ar": null,
-   "versiTerbit": 873
-  },
-  {
-   "kunci": "hitung.kanvas.ringkasan_label",
-   "halaman": "hitung",
-   "id": "Bagian yang sudah selesai",
-   "ar": null,
-   "versiTerbit": 873
-  },
-  {
-   "kunci": "hitung.kanvas.ubah",
-   "halaman": "hitung",
-   "id": "Ubah",
-   "ar": null,
-   "versiTerbit": 873
-  },
-  {
-   "kunci": "hitung.kanvas.ubah_label",
-   "halaman": "hitung",
-   "id": "Ubah {judul}",
-   "ar": null,
-   "versiTerbit": 873
-  },
-  {
    "kunci": "hitung.kanvas.ya",
    "halaman": "hitung",
    "id": "Ya",
@@ -21693,76 +21231,6 @@
    "kunci": "hitung.kanvas.tidak",
    "halaman": "hitung",
    "id": "Tidak",
-   "ar": null,
-   "versiTerbit": 873
-  },
-  {
-   "kunci": "hitung.kanvas.kaki_lengkap",
-   "halaman": "hitung",
-   "id": "Bagian ini sudah lengkap.",
-   "ar": null,
-   "versiTerbit": 873
-  },
-  {
-   "kunci": "hitung.kanvas.kaki_kurang",
-   "halaman": "hitung",
-   "id": "Masih ada yang belum diisi di bagian ini.",
-   "ar": null,
-   "versiTerbit": 873
-  },
-  {
-   "kunci": "hitung.kanvas.lanjut_ke",
-   "halaman": "hitung",
-   "id": "Lanjut: {bagian}",
-   "ar": null,
-   "versiTerbit": 873
-  },
-  {
-   "kunci": "hitung.kanvas.selesai_ke_periksa",
-   "halaman": "hitung",
-   "id": "Selesai, lanjut ke Periksa",
-   "ar": null,
-   "versiTerbit": 873
-  },
-  {
-   "kunci": "hitung.kanvas.konfirmasi_tidak_judul",
-   "halaman": "hitung",
-   "id": "Ganti jawaban menjadi Tidak?",
-   "ar": null,
-   "versiTerbit": 873
-  },
-  {
-   "kunci": "hitung.kanvas.konfirmasi_tidak_isi",
-   "halaman": "hitung",
-   "id": "Yang akan ikut terhapus: {nama}.",
-   "ar": null,
-   "versiTerbit": 873
-  },
-  {
-   "kunci": "hitung.kanvas.konfirmasi_tidak_lanjut",
-   "halaman": "hitung",
-   "id": "Ya, hapus",
-   "ar": null,
-   "versiTerbit": 873
-  },
-  {
-   "kunci": "hitung.kanvas.keadaan_tanya",
-   "halaman": "hitung",
-   "id": "Keadaannya sekarang?",
-   "ar": null,
-   "versiTerbit": 873
-  },
-  {
-   "kunci": "hitung.kanvas.kd_hidup",
-   "halaman": "hitung",
-   "id": "Masih hidup",
-   "ar": null,
-   "versiTerbit": 873
-  },
-  {
-   "kunci": "hitung.kanvas.kd_wafat",
-   "halaman": "hitung",
-   "id": "Sudah wafat",
    "ar": null,
    "versiTerbit": 873
   },
@@ -21781,20 +21249,6 @@
    "versiTerbit": 873
   },
   {
-   "kunci": "hitung.kanvas.kd_bercerai",
-   "halaman": "hitung",
-   "id": "Sudah bercerai",
-   "ar": null,
-   "versiTerbit": 873
-  },
-  {
-   "kunci": "hitung.kanvas.kd_khuntsa",
-   "halaman": "hitung",
-   "id": "Kelaminnya belum jelas",
-   "ar": null,
-   "versiTerbit": 873
-  },
-  {
    "kunci": "hitung.kanvas.kd_lainnya",
    "halaman": "hitung",
    "id": "Lainnya",
@@ -21802,163 +21256,9 @@
    "versiTerbit": 873
   },
   {
-   "kunci": "hitung.kanvas.tahun_wafatnya",
-   "halaman": "hitung",
-   "id": "Tahun wafatnya",
-   "ar": null,
-   "versiTerbit": 873
-  },
-  {
-   "kunci": "hitung.kanvas.tahun_kalau_ingat",
-   "halaman": "hitung",
-   "id": "kalau ingat",
-   "ar": null,
-   "versiTerbit": 873
-  },
-  {
-   "kunci": "hitung.kanvas.berarti_sebelum",
-   "halaman": "hitung",
-   "id": "Berarti sebelum {rel} wafat ({tahun}).",
-   "ar": null,
-   "versiTerbit": 873
-  },
-  {
-   "kunci": "hitung.kanvas.berarti_sesudah",
-   "halaman": "hitung",
-   "id": "Berarti sesudah {rel} wafat ({tahun}).",
-   "ar": null,
-   "versiTerbit": 873
-  },
-  {
    "kunci": "hitung.kanvas.waktu_tanya",
    "halaman": "hitung",
    "id": "Tidak ingat tahunnya? Pilih saja: wafat sebelum atau sesudah {rel}?",
-   "ar": null,
-   "versiTerbit": 873
-  },
-  {
-   "kunci": "hitung.kanvas.waktu_tanya_rel_kosong",
-   "halaman": "hitung",
-   "id": "Wafat sebelum atau sesudah {rel}?",
-   "ar": null,
-   "versiTerbit": 873
-  },
-  {
-   "kunci": "hitung.kanvas.sebelum",
-   "halaman": "hitung",
-   "id": "Sebelum",
-   "ar": null,
-   "versiTerbit": 873
-  },
-  {
-   "kunci": "hitung.kanvas.sesudah",
-   "halaman": "hitung",
-   "id": "Sesudah",
-   "ar": null,
-   "versiTerbit": 873
-  },
-  {
-   "kunci": "hitung.kanvas.belum_tahu_catatan",
-   "halaman": "hitung",
-   "id": "Boleh dilewati dulu, tetapi hasil baru bisa dihitung setelah ini dijawab di Periksa. Pertanyaannya bisa dikirim ke keluarga.",
-   "ar": null,
-   "versiTerbit": 873
-  },
-  {
-   "kunci": "hitung.kanvas.putusan_tanya",
-   "halaman": "hitung",
-   "id": "Sudah ada putusan pengadilan bahwa ia dianggap wafat?",
-   "ar": null,
-   "versiTerbit": 873
-  },
-  {
-   "kunci": "hitung.kanvas.belum_ada",
-   "halaman": "hitung",
-   "id": "Belum ada",
-   "ar": null,
-   "versiTerbit": 873
-  },
-  {
-   "kunci": "hitung.kanvas.sudah_ada",
-   "halaman": "hitung",
-   "id": "Sudah ada",
-   "ar": null,
-   "versiTerbit": 873
-  },
-  {
-   "kunci": "hitung.kanvas.iddah_tanya",
-   "halaman": "hitung",
-   "id": "Waktu {rel} wafat, masa iddahnya sudah selesai?",
-   "ar": null,
-   "versiTerbit": 873
-  },
-  {
-   "kunci": "hitung.kanvas.belum_selesai",
-   "halaman": "hitung",
-   "id": "Belum selesai",
-   "ar": null,
-   "versiTerbit": 873
-  },
-  {
-   "kunci": "hitung.kanvas.sudah_selesai",
-   "halaman": "hitung",
-   "id": "Sudah selesai",
-   "ar": null,
-   "versiTerbit": 873
-  },
-  {
-   "kunci": "hitung.kanvas.baligh_tanya",
-   "halaman": "hitung",
-   "id": "Sudah dewasa (baligh)?",
-   "ar": null,
-   "versiTerbit": 873
-  },
-  {
-   "kunci": "hitung.kanvas.belum",
-   "halaman": "hitung",
-   "id": "Belum",
-   "ar": null,
-   "versiTerbit": 873
-  },
-  {
-   "kunci": "hitung.kanvas.sudah",
-   "halaman": "hitung",
-   "id": "Sudah",
-   "ar": null,
-   "versiTerbit": 873
-  },
-  {
-   "kunci": "hitung.kanvas.hapus_lewat_baris",
-   "halaman": "hitung",
-   "id": "Orang yang sudah diisi dihapus lewat \"Hapus\" di barisnya.",
-   "ar": null,
-   "versiTerbit": 873
-  },
-  {
-   "kunci": "hitung.kanvas.bingung",
-   "halaman": "hitung",
-   "id": "Bingung memilih?",
-   "ar": null,
-   "versiTerbit": 873
-  },
-  {
-   "kunci": "hitung.kanvas.arti_hidup",
-   "halaman": "hitung",
-   "id": "Masih ada sampai hari ini.",
-   "ar": null,
-   "versiTerbit": 873
-  },
-  {
-   "kunci": "hitung.kanvas.arti_wafat",
-   "halaman": "hitung",
-   "id": "Sudah wafat, kapan pun itu.",
-   "ar": null,
-   "versiTerbit": 873
-  },
-  {
-   "kunci": "hitung.kanvas.arti_belum_tahu",
-   "halaman": "hitung",
-   "id": "Kamu tidak yakin. Nanti bisa ditanyakan ke keluarga.",
    "ar": null,
    "versiTerbit": 873
   },
@@ -21977,135 +21277,9 @@
    "versiTerbit": 873
   },
   {
-   "kunci": "hitung.kanvas.berapa_istri",
-   "halaman": "hitung",
-   "id": "Berapa istri?",
-   "ar": null,
-   "versiTerbit": 873
-  },
-  {
    "kunci": "hitung.kanvas.ya_semuanya",
    "halaman": "hitung",
    "id": "Ya, semuanya",
-   "ar": null,
-   "versiTerbit": 873
-  },
-  {
-   "kunci": "hitung.kanvas.tidak_semua",
-   "halaman": "hitung",
-   "id": "Tidak semua",
-   "ar": null,
-   "versiTerbit": 873
-  },
-  {
-   "kunci": "hitung.kanvas.kenapa_judul",
-   "halaman": "hitung",
-   "id": "Kenapa {kelompok} tidak ditanyakan?",
-   "ar": null,
-   "versiTerbit": 873
-  },
-  {
-   "kunci": "hitung.kanvas.kenapa_judul_anak",
-   "halaman": "hitung",
-   "id": "Kenapa anak-anak {nama} tidak ditanyakan?",
-   "ar": null,
-   "versiTerbit": 873
-  },
-  {
-   "kunci": "hitung.kanvas.tetap_isi",
-   "halaman": "hitung",
-   "id": "Tetap isi kerabat lain",
-   "ar": null,
-   "versiTerbit": 873
-  },
-  {
-   "kunci": "hitung.kanvas.tambah_hubungan",
-   "halaman": "hitung",
-   "id": "Tambah dengan nama hubungan",
-   "ar": null,
-   "versiTerbit": 873
-  },
-  {
-   "kunci": "hitung.kanvas.urutan_sebelum",
-   "halaman": "hitung",
-   "id": "Sebelum {nama}",
-   "ar": null,
-   "versiTerbit": 873
-  },
-  {
-   "kunci": "hitung.kanvas.urutan_sesudah",
-   "halaman": "hitung",
-   "id": "Sesudah {nama}",
-   "ar": null,
-   "versiTerbit": 873
-  },
-  {
-   "kunci": "hitung.kanvas.urutan_serentak",
-   "halaman": "hitung",
-   "id": "Bersamaan, atau tidak tahu",
-   "ar": null,
-   "versiTerbit": 873
-  },
-  {
-   "kunci": "hitung.kanvas.urutan_belum_tahu",
-   "halaman": "hitung",
-   "id": "Belum tahu",
-   "ar": null,
-   "versiTerbit": 873
-  },
-  {
-   "kunci": "hitung.kanvas.urutan_belum_tahu_ket",
-   "halaman": "hitung",
-   "id": "Nanti bisa ditanyakan ke keluarga dari halaman Periksa.",
-   "ar": null,
-   "versiTerbit": 873
-  },
-  {
-   "kunci": "hitung.kanvas.kenapa_urutan_judul",
-   "halaman": "hitung",
-   "id": "Kenapa ditanya?",
-   "ar": null,
-   "versiTerbit": 873
-  },
-  {
-   "kunci": "hitung.kanvas.kenapa_urutan_isi",
-   "halaman": "hitung",
-   "id": "Keduanya wafat sesudah {pewaris} dan tahun wafat {a} kosong. Urutannya menentukan apakah {b} ikut menerima dari {a}. Kalau tahunnya diisi, pertanyaan ini hilang.",
-   "ar": null,
-   "versiTerbit": 873
-  },
-  {
-   "kunci": "hitung.kanvas.kamu_saya",
-   "halaman": "hitung",
-   "id": "Saya {peran} {almarhum}",
-   "ar": null,
-   "versiTerbit": 873
-  },
-  {
-   "kunci": "hitung.kanvas.kamu_orang_lain",
-   "halaman": "hitung",
-   "id": "Saya bukan ahli waris, hanya membantu mengisi",
-   "ar": null,
-   "versiTerbit": 873
-  },
-  {
-   "kunci": "hitung.kanvas.lencana_kamu",
-   "halaman": "hitung",
-   "id": "kamu",
-   "ar": null,
-   "versiTerbit": 873
-  },
-  {
-   "kunci": "hitung.kanvas.tertahan",
-   "halaman": "hitung",
-   "id": "Masih {n} bagian, lanjutkan dari {bagian}.",
-   "ar": null,
-   "versiTerbit": 873
-  },
-  {
-   "kunci": "hitung.kanvas.ke_baris",
-   "halaman": "hitung",
-   "id": "Ke baris {nama}",
    "ar": null,
    "versiTerbit": 873
   },
@@ -22117,30 +21291,9 @@
    "versiTerbit": 873
   },
   {
-   "kunci": "hitung.kanvas.pengantar_cabang",
-   "halaman": "hitung",
-   "id": "{almarhum} wafat sesudah {pewaris}, sebelum hartanya dibagi. Bagiannya nanti diteruskan ke keluarganya.",
-   "ar": null,
-   "versiTerbit": 873
-  },
-  {
    "kunci": "hitung.kanvas.arti_bercerai",
    "halaman": "hitung",
    "id": "Pernikahannya sudah berakhir dengan talak; nanti ditanya masa iddahnya.",
-   "ar": null,
-   "versiTerbit": 873
-  },
-  {
-   "kunci": "hitung.kanvas.arti_khuntsa",
-   "halaman": "hitung",
-   "id": "Belum jelas laki-laki atau perempuan; nanti ditanya apakah sudah dewasa.",
-   "ar": null,
-   "versiTerbit": 873
-  },
-  {
-   "kunci": "hitung.kanvas.kenapa_tidak_ditanya",
-   "halaman": "hitung",
-   "id": "Dari keadaan keluarga yang sudah diisi, {kelompok} tidak ikut menerima bagian, jadi tidak perlu ditanyakan.",
    "ar": null,
    "versiTerbit": 873
   },
@@ -22250,13 +21403,6 @@
    "versiTerbit": 873
   },
   {
-   "kunci": "hitung.periksa.tanya_urutan",
-   "halaman": "hitung",
-   "id": "{a} wafat sebelum atau sesudah {b}?",
-   "ar": null,
-   "versiTerbit": 873
-  },
-  {
    "kunci": "hitung.periksa.masih_hidup",
    "halaman": "hitung",
    "id": "Masih hidup",
@@ -22274,20 +21420,6 @@
    "kunci": "hitung.periksa.wafat_sesudah",
    "halaman": "hitung",
    "id": "Wafat sesudah {nama}",
-   "ar": null,
-   "versiTerbit": 873
-  },
-  {
-   "kunci": "hitung.periksa.sebelum_nama",
-   "halaman": "hitung",
-   "id": "Sebelum {nama}",
-   "ar": null,
-   "versiTerbit": 873
-  },
-  {
-   "kunci": "hitung.periksa.sesudah_nama",
-   "halaman": "hitung",
-   "id": "Sesudah {nama}",
    "ar": null,
    "versiTerbit": 873
   },
@@ -22369,13 +21501,6 @@
    "versiTerbit": 873
   },
   {
-   "kunci": "hitung.periksa.pastikan_urutan",
-   "halaman": "hitung",
-   "id": "Pastikan dulu urutan wafat {a} dan {b}.",
-   "ar": null,
-   "versiTerbit": 873
-  },
-  {
    "kunci": "hitung.periksa.keluarga_belum_lengkap",
    "halaman": "hitung",
    "id": "Keluarga belum lengkap: {bagian}.",
@@ -22400,13 +21525,6 @@
    "kunci": "hitung.periksa.tahun_kosong",
    "halaman": "hitung",
    "id": "Tahun ?",
-   "ar": null,
-   "versiTerbit": 873
-  },
-  {
-   "kunci": "hitung.periksa.urutan_belum_pasti",
-   "halaman": "hitung",
-   "id": "urutan belum pasti",
    "ar": null,
    "versiTerbit": 873
   },
@@ -22999,41 +22117,6 @@
    "versiTerbit": 873
   },
   {
-   "kunci": "hitung.kanvas.judul_saudara_kakek",
-   "halaman": "hitung",
-   "id": "Saudara laki-laki {nama}",
-   "ar": null,
-   "versiTerbit": 873
-  },
-  {
-   "kunci": "hitung.kanvas.pendek_saudara_kakek",
-   "halaman": "hitung",
-   "id": "Saudara laki-laki",
-   "ar": null,
-   "versiTerbit": 873
-  },
-  {
-   "kunci": "hitung.kanvas.tanya_saudara_kakek",
-   "halaman": "hitung",
-   "id": "{nama} punya saudara laki-laki, sekandung atau sebapak, termasuk yang sudah wafat?",
-   "ar": null,
-   "versiTerbit": 873
-  },
-  {
-   "kunci": "hitung.kanvas.baris_paman_kandung_ayah",
-   "halaman": "hitung",
-   "id": "Paman kandung ayah",
-   "ar": null,
-   "versiTerbit": 873
-  },
-  {
-   "kunci": "hitung.kanvas.baris_paman_sebapak_ayah",
-   "halaman": "hitung",
-   "id": "Paman sebapak ayah",
-   "ar": null,
-   "versiTerbit": 873
-  },
-  {
    "kunci": "hitung.almarhumah",
    "halaman": "hitung",
    "id": "Almarhumah",
@@ -23062,13 +22145,6 @@
    "versiTerbit": 873
   },
   {
-   "kunci": "hitung.kanvas.pilih_ya_tidak",
-   "halaman": "hitung",
-   "id": "Pilih Ya atau Tidak.",
-   "ar": null,
-   "versiTerbit": 873
-  },
-  {
    "kunci": "hitung.sebutan_kakek",
    "halaman": "hitung",
    "id": "Kakek",
@@ -23090,48 +22166,6 @@
    "versiTerbit": 873
   },
   {
-   "kunci": "hitung.kanvas.kamu_saya_nama",
-   "halaman": "hitung",
-   "id": "Saya {peran} {almarhum} ({nama})",
-   "ar": null,
-   "versiTerbit": 873
-  },
-  {
-   "kunci": "hitung.kanvas.tanya_kamu",
-   "halaman": "hitung",
-   "id": "Kamu siapanya {almarhum}?",
-   "ar": null,
-   "versiTerbit": 873
-  },
-  {
-   "kunci": "hitung.kanvas.keterangan_kamu",
-   "halaman": "hitung",
-   "id": "Supaya penjelasan bisa memakai \"ayahmu\", \"ibumu\".",
-   "ar": null,
-   "versiTerbit": 873
-  },
-  {
-   "kunci": "hitung.kanvas.lanjutan_judul",
-   "halaman": "hitung",
-   "id": "Pertanyaan lanjutan",
-   "ar": null,
-   "versiTerbit": 873
-  },
-  {
-   "kunci": "hitung.kanvas.hilang_tanya",
-   "halaman": "hitung",
-   "id": "Ada yang hilang tanpa kabar, belum jelas hidup atau wafat?",
-   "ar": null,
-   "versiTerbit": 873
-  },
-  {
-   "kunci": "hitung.kanvas.cerai_tanya",
-   "halaman": "hitung",
-   "id": "Ada {pasangan} yang sudah dicerai almarhum sebelum wafat?",
-   "ar": null,
-   "versiTerbit": 873
-  },
-  {
    "kunci": "hitung.kanvas.sebut_istri",
    "halaman": "hitung",
    "id": "istri",
@@ -23146,13 +22180,6 @@
    "versiTerbit": 873
   },
   {
-   "kunci": "hitung.kanvas.sebut_istri_suami",
-   "halaman": "hitung",
-   "id": "istri atau suami",
-   "ar": null,
-   "versiTerbit": 873
-  },
-  {
    "kunci": "hitung.kanvas.catatan_hilang",
    "halaman": "hitung",
    "id": "Ditandai hilang tanpa kabar. Ubah di pertanyaan lanjutan, di akhir langkah Keluarga.",
@@ -23163,27 +22190,6 @@
    "kunci": "hitung.kanvas.catatan_cerai",
    "halaman": "hitung",
    "id": "Ditandai sudah dicerai almarhum. Ubah di pertanyaan lanjutan, di akhir langkah Keluarga.",
-   "ar": null,
-   "versiTerbit": 873
-  },
-  {
-   "kunci": "hitung.kanvas.ingat_tahun",
-   "halaman": "hitung",
-   "id": "Ingat tahunnya?",
-   "ar": null,
-   "versiTerbit": 873
-  },
-  {
-   "kunci": "hitung.janin.tanya_kartu",
-   "halaman": "hitung",
-   "id": "Waktu {mayit} wafat, apakah {nama} sedang hamil?",
-   "ar": null,
-   "versiTerbit": 873
-  },
-  {
-   "kunci": "hitung.janin.tanya_kartu_ket",
-   "halaman": "hitung",
-   "id": "Ditanya karena anak yang dikandung ikut mendapat warisan.",
    "ar": null,
    "versiTerbit": 873
   },
@@ -23237,13 +22243,6 @@
    "versiTerbit": 873
   },
   {
-   "kunci": "hitung.periksa.kejadian_pilih_dulu",
-   "halaman": "hitung",
-   "id": "Pilih salah satu dulu.",
-   "ar": null,
-   "versiTerbit": 873
-  },
-  {
    "kunci": "hitung.periksa.sebelum_label",
    "halaman": "hitung",
    "id": "Sebelum {pemilik}",
@@ -23268,90 +22267,6 @@
    "kunci": "hitung.periksa.label_sesudah",
    "halaman": "hitung",
    "id": "Sesudah {nama} wafat",
-   "ar": null,
-   "versiTerbit": 873
-  },
-  {
-   "kunci": "hitung.kanvas.judul_anak_dari",
-   "halaman": "hitung",
-   "id": "Anak dari {nama}",
-   "ar": null,
-   "versiTerbit": 873
-  },
-  {
-   "kunci": "hitung.kanvas.pendek_anak_dari",
-   "halaman": "hitung",
-   "id": "Anak dari",
-   "ar": null,
-   "versiTerbit": 873
-  },
-  {
-   "kunci": "hitung.kanvas.kurang_keadaan",
-   "halaman": "hitung",
-   "id": "Keadaan {nama} belum dipilih.",
-   "ar": null,
-   "versiTerbit": 873
-  },
-  {
-   "kunci": "hitung.kanvas.kurang_waktu",
-   "halaman": "hitung",
-   "id": "Waktu wafatnya {nama} belum dipilih: sebelum atau sesudah {rel}.",
-   "ar": null,
-   "versiTerbit": 873
-  },
-  {
-   "kunci": "hitung.kanvas.kurang_lanjutan",
-   "halaman": "hitung",
-   "id": "Pertanyaan lanjutan untuk {nama} belum dijawab.",
-   "ar": null,
-   "versiTerbit": 873
-  },
-  {
-   "kunci": "hitung.kanvas.kurang_ya_tidak",
-   "halaman": "hitung",
-   "id": "Pilihan Ya atau Tidak belum dipilih.",
-   "ar": null,
-   "versiTerbit": 873
-  },
-  {
-   "kunci": "hitung.kanvas.kurang_baris_tetap",
-   "halaman": "hitung",
-   "id": "Keadaannya belum dipilih.",
-   "ar": null,
-   "versiTerbit": 873
-  },
-  {
-   "kunci": "hitung.kanvas.kurang_anak_bersama",
-   "halaman": "hitung",
-   "id": "Pilihan Ya, semuanya atau Tidak semua belum dipilih.",
-   "ar": null,
-   "versiTerbit": 873
-  },
-  {
-   "kunci": "hitung.kanvas.kurang_hal_lain",
-   "halaman": "hitung",
-   "id": "Pilihan Tidak ada atau Ada belum dipilih.",
-   "ar": null,
-   "versiTerbit": 873
-  },
-  {
-   "kunci": "hitung.kanvas.kurang_urutan",
-   "halaman": "hitung",
-   "id": "Urutan wafat belum dijawab.",
-   "ar": null,
-   "versiTerbit": 873
-  },
-  {
-   "kunci": "hitung.kanvas.kurang_kamu",
-   "halaman": "hitung",
-   "id": "Pilihan Kamu belum dijawab.",
-   "ar": null,
-   "versiTerbit": 873
-  },
-  {
-   "kunci": "hitung.janin.tanya_calon",
-   "halaman": "hitung",
-   "id": "Waktu {mayit} wafat, apakah {calon} sedang hamil?",
    "ar": null,
    "versiTerbit": 873
   },
@@ -35669,13 +34584,6 @@
    "versiTerbit": 873
   },
   {
-   "kunci": "hitung.isian_uang_tolak",
-   "halaman": "hitung",
-   "id": "Isi bilangan bulat rupiah saja, tanpa koma, minus, atau huruf, paling banyak 15 angka.",
-   "ar": null,
-   "versiTerbit": 873
-  },
-  {
    "kunci": "umum.penyimpanan_penuh",
    "halaman": "umum",
    "id": "Penyimpanan di perangkat ini penuh atau dimatikan, jadi perubahan terbaru tidak tersimpan dan bisa hilang saat halaman dimuat ulang. Unduh berkas kasus dari layar Hasil, atau kosongkan ruang penyimpanan peramban.",
@@ -35704,27 +34612,6 @@
    "versiTerbit": 873
   },
   {
-   "kunci": "hitung.kanvas.belum_didukung",
-   "halaman": "hitung",
-   "id": "Belum didukung kalkulator ini: perbudakan, murtad, anak li'an atau anak zina, dan wala' (orang yang memerdekakan almarhum). Kalau kasusmu memuat salah satunya, hasil di sini tidak berlaku untuk kasus itu.",
-   "ar": null,
-   "versiTerbit": 873
-  },
-  {
-   "kunci": "hitung.kanvas.belum_didukung_tautan",
-   "halaman": "hitung",
-   "id": "Baca pelajaran penghalang waris",
-   "ar": null,
-   "versiTerbit": 873
-  },
-  {
-   "kunci": "hitung.kewajiban.tak_tertutup",
-   "halaman": "hitung",
-   "id": "{pos} terbayar {terbayar} · tidak tertutup tirkah {kurang}",
-   "ar": null,
-   "versiTerbit": 873
-  },
-  {
    "kunci": "hitung.kewajiban.harta_habis",
    "halaman": "hitung",
    "id": "Harta habis untuk biaya jenazah dan utang, jadi tidak ada wasiat dan pembagian waris.",
@@ -35735,13 +34622,6 @@
    "kunci": "hitung.kewajiban.ijazah",
    "halaman": "hitung",
    "id": "Wasiat dipangkas ke sepertiga. Kelebihan sampai {lebih} hanya bisa berlaku bila semua ahli waris menyetujuinya sesudah pewaris wafat; kalkulator ini tidak menghitung persetujuan itu.",
-   "ar": null,
-   "versiTerbit": 873
-  },
-  {
-   "kunci": "hitung.kewajiban.wasiat_melebihi_sisa",
-   "halaman": "hitung",
-   "id": "Bagian wasiat di atas {sisa} tidak bisa dipenuhi dari tirkah.",
    "ar": null,
    "versiTerbit": 873
   },
@@ -36376,13 +35256,6 @@
    "versiTerbit": 873
   },
   {
-   "kunci": "hitung.kanvas.kurang_isi_jumlah",
-   "halaman": "hitung",
-   "id": "Isi jumlahnya dengan tombol +, atau pilih Tidak.",
-   "ar": null,
-   "versiTerbit": 873
-  },
-  {
    "kunci": "hitung.berkas_bukan_kasus",
    "halaman": "hitung",
    "id": "Berkas ini bukan berkas kasus Arif Waris. Pastikan berkas disimpan dari aplikasi ini.",
@@ -36456,13 +35329,6 @@
    "kunci": "hitung.pohon.tambah_dulu_saudara",
    "halaman": "hitung",
    "id": "Tambah saudara dulu",
-   "ar": null,
-   "versiTerbit": 873
-  },
-  {
-   "kunci": "hitung.kanvas.almarhum_sendiri",
-   "halaman": "hitung",
-   "id": "Almarhum sendiri (pemilik tirkah)",
    "ar": null,
    "versiTerbit": 873
   },
@@ -36859,13 +35725,6 @@
    "versiTerbit": 873
   },
   {
-   "kunci": "hitung.kanvas.nomor_bergeser",
-   "halaman": "hitung",
-   "id": "Nomor di bawahnya ikut bergeser: {dasar} {lama} menjadi {dasar} {baru}.",
-   "ar": null,
-   "versiTerbit": 873
-  },
-  {
    "kunci": "hitung.ringkasan_keluarga_diisi",
    "halaman": "hitung",
    "id": "Keluarga yang diisi",
@@ -37048,13 +35907,6 @@
    "versiTerbit": 873
   },
   {
-   "kunci": "hitung.kanvas.hal_lain_pengantar",
-   "halaman": "hitung",
-   "id": "Pertanyaan ini hanya dipakai untuk menghitung bagian waris. Jawab Tidak bila belum ada putusan atau fakta yang jelas.",
-   "ar": null,
-   "versiTerbit": 873
-  },
-  {
    "kunci": "hitung.pintu_cepat_tanpa_ahli_waris",
    "halaman": "hitung",
    "id": "Kasus tanpa ahli waris belum bisa dihitung lewat pintu cepat.",
@@ -37219,13 +36071,6 @@
    "kunci": "hasil.nominal_tidak_dihitung",
    "halaman": "hasil",
    "id": "Nominal tidak dihitung karena harta belum diisi.",
-   "ar": null,
-   "versiTerbit": 873
-  },
-  {
-   "kunci": "hitung.kanvas.kurang_hamil",
-   "halaman": "hitung",
-   "id": "Jawab dulu apakah {nama} sedang hamil.",
    "ar": null,
    "versiTerbit": 873
   },
@@ -37426,34 +36271,6 @@
    "versiTerbit": 873
   },
   {
-   "kunci": "hitung.kanvas.kelamin_tanya",
-   "halaman": "hitung",
-   "id": "Jenis kelaminnya?",
-   "ar": null,
-   "versiTerbit": 873
-  },
-  {
-   "kunci": "hitung.kanvas.kelamin_lk",
-   "halaman": "hitung",
-   "id": "Laki-laki",
-   "ar": null,
-   "versiTerbit": 873
-  },
-  {
-   "kunci": "hitung.kanvas.kelamin_pr",
-   "halaman": "hitung",
-   "id": "Perempuan",
-   "ar": null,
-   "versiTerbit": 873
-  },
-  {
-   "kunci": "hitung.kanvas.kelamin_belum_jelas",
-   "halaman": "hitung",
-   "id": "Belum jelas (khuntsa)",
-   "ar": null,
-   "versiTerbit": 873
-  },
-  {
    "kunci": "hitung.kanvas.kelamin_belum_jelas_alasan",
    "halaman": "hitung",
    "id": "Pilih ini bila kelaminnya belum bisa dipastikan, baik oleh tanda tubuh maupun putusan dokter atau hakim (khuntsa). Bagiannya dihitung dengan perkiraan terkecil, dan sisanya ditahan sampai jelas.",
@@ -37468,13 +36285,6 @@
    "versiTerbit": 873
   },
   {
-   "kunci": "hitung.kanvas.bersamaan",
-   "halaman": "hitung",
-   "id": "Bersamaan atau tidak diketahui urutannya",
-   "ar": null,
-   "versiTerbit": 873
-  },
-  {
    "kunci": "hitung.kanvas.bersamaan_alasan",
    "halaman": "hitung",
    "id": "Kalau dua orang wafat dalam satu musibah dan tidak diketahui siapa yang lebih dulu, mereka tidak saling mewarisi. Harta masing-masing dibagi kepada ahli warisnya yang masih hidup.",
@@ -37485,34 +36295,6 @@
    "kunci": "hitung.bersamaan.pernah_tahu_lupa_ket",
    "halaman": "hitung",
    "id": "Bagian yang dipersengketakan ditahan sampai urutannya diingat atau para ahli waris berdamai.",
-   "ar": null,
-   "versiTerbit": 873
-  },
-  {
-   "kunci": "hitung.kanvas.pengantar_mafqud",
-   "halaman": "hitung",
-   "id": "Karena {nama} belum diketahui hidup atau wafat, aplikasi menghitung dua kemungkinan. Untuk kemungkinan ia sudah wafat, kami perlu tahu apakah orang berikut masih hidup saat {pewaris} wafat.",
-   "ar": null,
-   "versiTerbit": 873
-  },
-  {
-   "kunci": "hitung.kanvas.ditandai_hilang",
-   "halaman": "hitung",
-   "id": "Ditandai hilang tanpa kabar.",
-   "ar": null,
-   "versiTerbit": 873
-  },
-  {
-   "kunci": "hitung.kanvas.ditandai_cerai",
-   "halaman": "hitung",
-   "id": "Ditandai sudah dicerai almarhum.",
-   "ar": null,
-   "versiTerbit": 873
-  },
-  {
-   "kunci": "hitung.kanvas.ubah_di_lanjutan",
-   "halaman": "hitung",
-   "id": "Ubah di pertanyaan lanjutan",
    "ar": null,
    "versiTerbit": 873
   },
@@ -39351,20 +38133,6 @@
    "versiTerbit": 873
   },
   {
-   "kunci": "hitung.cerita.bersamaan_terlupa",
-   "halaman": "hitung",
-   "id": "{daftar} meninggal dalam kejadian yang sama, dan urutan wafatnya terlupa. Harta tiap orang dihitung sendiri-sendiri; hasilnya mengikuti mazhab yang dipilih.",
-   "ar": null,
-   "versiTerbit": 873
-  },
-  {
-   "kunci": "hitung.cerita.bersamaan_tak_diketahui",
-   "halaman": "hitung",
-   "id": "{daftar} meninggal dalam kejadian yang sama, dan tidak diketahui siapa yang wafat lebih dulu. Harta tiap orang dihitung sendiri-sendiri; hasilnya mengikuti mazhab yang dipilih.",
-   "ar": null,
-   "versiTerbit": 873
-  },
-  {
    "kunci": "hasil.dasar_hukum",
    "halaman": "hasil",
    "id": "Dasar hukumnya",
@@ -39403,13 +38171,6 @@
    "kunci": "hitung.nama.anak_khuntsa",
    "halaman": "hitung",
    "id": "Anak (kelamin belum jelas)",
-   "ar": null,
-   "versiTerbit": 873
-  },
-  {
-   "kunci": "hitung.kanvas.jumlah_wafat",
-   "halaman": "hitung",
-   "id": "{n} di antaranya sudah wafat",
    "ar": null,
    "versiTerbit": 873
   },
@@ -39463,20 +38224,6 @@
    "versiTerbit": 873
   },
   {
-   "kunci": "hitung.kanvas.saudara_mengurangi",
-   "halaman": "hitung",
-   "id": "Saudara bisa mengurangi bagian ibu, walau tidak mewarisi.",
-   "ar": null,
-   "versiTerbit": 873
-  },
-  {
-   "kunci": "hitung.kanvas.judul_dzawil_arham",
-   "halaman": "hitung",
-   "id": "Dzawil arham {nama}",
-   "ar": null,
-   "versiTerbit": 873
-  },
-  {
    "kunci": "hitung.kanvas.pendek_dzawil_arham",
    "halaman": "hitung",
    "id": "Dzawil arham",
@@ -39522,34 +38269,6 @@
    "kunci": "hitung.pohon.hub_paman_seibu_ayah",
    "halaman": "hitung",
    "id": "Paman seibu dari ayah",
-   "ar": null,
-   "versiTerbit": 873
-  },
-  {
-   "kunci": "hitung.kanvas.catat_dulu_anak",
-   "halaman": "hitung",
-   "id": "Catat dulu anak yang sudah wafat di bagian Anak. Sesudah itu anaknya ditanyakan di bagian tersendiri.",
-   "ar": null,
-   "versiTerbit": 873
-  },
-  {
-   "kunci": "hitung.kanvas.catat_dulu_saudara",
-   "halaman": "hitung",
-   "id": "Catat dulu saudara yang sudah wafat di bagian Kakak atau adik. Sesudah itu pilih Keponakan lagi di sini.",
-   "ar": null,
-   "versiTerbit": 873
-  },
-  {
-   "kunci": "hitung.kanvas.catat_dulu_paman_bibi",
-   "halaman": "hitung",
-   "id": "Catat dulu paman atau bibinya: paman dari ayah di bagian Kerabat jauh, selain itu lewat pilihan di bagian ini.",
-   "ar": null,
-   "versiTerbit": 873
-  },
-  {
-   "kunci": "hitung.kanvas.buka_bagian",
-   "halaman": "hitung",
-   "id": "Buka bagian {bagian}",
    "ar": null,
    "versiTerbit": 873
   },
@@ -39617,13 +38336,6 @@
    "versiTerbit": 873
   },
   {
-   "kunci": "hitung.kanvas.kurang_isi_kerabat",
-   "halaman": "hitung",
-   "id": "Tambahkan kerabatnya dulu, atau pilih Tidak.",
-   "ar": null,
-   "versiTerbit": 873
-  },
-  {
    "kunci": "hitung.janin.hapus_janin",
    "halaman": "hitung",
    "id": "Hapus janin",
@@ -39687,20 +38399,6 @@
    "versiTerbit": 873
   },
   {
-   "kunci": "hitung.kanvas.tanya_anak_selain_janin",
-   "halaman": "hitung",
-   "id": "Selain yang masih dikandung, {nama} punya anak lain, termasuk yang sudah wafat?",
-   "ar": null,
-   "versiTerbit": 873
-  },
-  {
-   "kunci": "hitung.kanvas.tanya_saudara_selain_janin",
-   "halaman": "hitung",
-   "id": "Selain yang masih dikandung, {nama} punya kakak atau adik, termasuk yang sudah wafat?",
-   "ar": null,
-   "versiTerbit": 873
-  },
-  {
    "kunci": "hitung.pohon.meninggal_belum_dijawab",
    "halaman": "hitung",
    "id": "wafat",
@@ -39736,9 +38434,2557 @@
    "versiTerbit": 873
   },
   {
+   "kunci": "hasil.diperbarui_penyebab",
+   "halaman": "hasil",
+   "id": "Hasil ini diperbarui. Sebelumnya {nama} dianggap terhalang dari semua almarhum.",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hasil.munasakhat.wafat_bersamaan",
+   "halaman": "hasil",
+   "id": "{nama} wafat bersamaan, jadi tidak saling mewarisi.",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hasil.munasakhat.urutan_tak_diketahui",
+   "halaman": "hasil",
+   "id": "Urutan wafat {nama} tidak diketahui, jadi tidak saling mewarisi.",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hasil.munasakhat.urutan_tak_diketahui_saling",
+   "halaman": "hasil",
+   "id": "Urutan wafat {nama} tidak diketahui.",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hasil.alasan.terlupakan_di_rantai",
+   "halaman": "hasil",
+   "id": "Belum bisa dihitung di aplikasi ini: urutan wafatnya pernah diketahui lalu terlupa, dan yang wafat lebih dari satu rombongan.",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "narasi.langkah.munasakhat.pembukaan.kelompok_serentak.narasi",
+   "halaman": "narasi",
+   "id": "{anggota} wafat bersamaan, jadi tidak saling mewarisi.",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "narasi.langkah.munasakhat.pembukaan.kelompok_serentak.papan",
+   "halaman": "narasi",
+   "id": "{anggota}",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "narasi.langkah.munasakhat.pembukaan.kelompok_tak_diketahui.narasi",
+   "halaman": "narasi",
+   "id": "Urutan wafat {anggota} tidak diketahui, jadi tidak saling mewarisi.",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "narasi.langkah.munasakhat.pembukaan.kelompok_tak_diketahui.papan",
+   "halaman": "narasi",
+   "id": "{anggota}",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "narasi.langkah.munasakhat.pembukaan.kelompok_saling_mewarisi.narasi",
+   "halaman": "narasi",
+   "id": "Urutan wafat {anggota} tidak diketahui.",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "narasi.langkah.munasakhat.pembukaan.kelompok_saling_mewarisi.papan",
+   "halaman": "narasi",
+   "id": "{anggota}",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hasil.munasakhat.lewat_tharif",
+   "halaman": "hasil",
+   "id": "lewat bagian {nama} (tharif)",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "narasi.munasakhat.judul.tilad",
+   "halaman": "narasi",
+   "id": "{nama} (mas'alah tilad)",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "narasi.munasakhat.judul.tharif",
+   "halaman": "narasi",
+   "id": "{nama} (mas'alah tharif)",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "narasi.langkah.munasakhat.sambung.jembatan_tharif.narasi",
+   "halaman": "narasi",
+   "id": "Bagian {siapa} sudah dibagi kepada ahli warisnya di dalam mas'alah {mayit}.",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "narasi.langkah.munasakhat.sambung.jembatan_tharif.papan",
+   "halaman": "narasi",
+   "id": "Kembali ke mas'alah {mayit}",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "narasi.langkah.munasakhat.sambung.jembatan_sekelompok.narasi",
+   "halaman": "narasi",
+   "id": "Sekarang bagian {berikut}.",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "narasi.langkah.munasakhat.sambung.jembatan_sekelompok.papan",
+   "halaman": "narasi",
+   "id": "Bagian {berikut}",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "narasi.munasakhat.pembukaan.wafat_berantai_bersamaan",
+   "halaman": "narasi",
+   "id": "{pewaris} wafat. Sebelum hartanya dibagi, {berikutnya} ikut wafat. Kasus seperti ini disebut {munasakhat}: bagian yang sudah menjadi hak orang yang wafat belakangan diteruskan kepada ahli warisnya.",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.isian.sebutan_ke",
+   "halaman": "hitung",
+   "id": "{sebutan} ke-{nomor}",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.isian.sebutan_dari",
+   "halaman": "hitung",
+   "id": "{sebutan} dari {orang}",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.isian.keadaan.wafat_sebelum",
+   "halaman": "hitung",
+   "id": "wafat lebih dulu",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.isian.keadaan.wafat_sesudah",
+   "halaman": "hitung",
+   "id": "wafat belakangan",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.isian.keadaan.belum_diisi",
+   "halaman": "hitung",
+   "id": "belum diisi",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.isian.tanya.urutan",
+   "halaman": "hitung",
+   "id": "Siapa yang wafat lebih dulu, {a} atau {b}?",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.isian.pilihan.bersamaan",
+   "halaman": "hitung",
+   "id": "Bersamaan",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.isian.pilihan.tidak_ada_yang_tahu",
+   "halaman": "hitung",
+   "id": "Tidak ada yang tahu",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.isian.ringkas.lebih_dulu",
+   "halaman": "hitung",
+   "id": "{orang} lebih dulu",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.isian.ringkas.bersamaan",
+   "halaman": "hitung",
+   "id": "{a} dan {b} wafat bersamaan",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.isian.ringkas.tak_diketahui",
+   "halaman": "hitung",
+   "id": "Urutan {a} dan {b} tidak diketahui",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.isian.kurang.urutan",
+   "halaman": "hitung",
+   "id": "Belum dijawab. Pilih yang wafat lebih dulu, karena yang wafat belakangan bisa mewarisi yang lebih dulu.",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.isian.waktu_harus_sama",
+   "halaman": "hitung",
+   "id": "Harus sama dengan {orang}, yang diisi \"{pilihan}\".",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.isian.pendek.pernikahan",
+   "halaman": "hitung",
+   "id": "Pernikahan",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.isian.tanya.masih_istri",
+   "halaman": "hitung",
+   "id": "Waktu {almarhum} wafat, apakah {orang} masih istrinya?",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.isian.tanya.masih_suami",
+   "halaman": "hitung",
+   "id": "Waktu {almarhum} wafat, apakah {orang} masih suaminya?",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.isian.pilihan.sudah_bercerai",
+   "halaman": "hitung",
+   "id": "Tidak, sudah bercerai",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.isian.ringkas.masih_istri",
+   "halaman": "hitung",
+   "id": "{orang} masih istrinya",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.isian.ringkas.masih_suami",
+   "halaman": "hitung",
+   "id": "{orang} masih suaminya",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.isian.ringkas.bercerai",
+   "halaman": "hitung",
+   "id": "Sudah bercerai dari {orang}",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.isian.pendek.istri_lain",
+   "halaman": "hitung",
+   "id": "Istri lain",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.isian.pendek.suami_lain",
+   "halaman": "hitung",
+   "id": "Suami lain",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.isian.pendek.istri_baru",
+   "halaman": "hitung",
+   "id": "Istri baru",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.isian.pendek.suami_baru",
+   "halaman": "hitung",
+   "id": "Suami baru",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.isian.tanya.istri_lain",
+   "halaman": "hitung",
+   "id": "Apakah {almarhum} punya istri lain?",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.isian.tanya.suami_lain",
+   "halaman": "hitung",
+   "id": "Apakah {almarhum} punya suami lain?",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.isian.tanya.menikah_lagi",
+   "halaman": "hitung",
+   "id": "Sesudah {orang} wafat, apakah {almarhum} menikah lagi?",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.isian.tanya.punya_istri",
+   "halaman": "hitung",
+   "id": "Waktu wafat, apakah {almarhum} punya istri?",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.isian.tanya.punya_suami",
+   "halaman": "hitung",
+   "id": "Waktu wafat, apakah {almarhum} punya suami?",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.isian.ket.raji_istri",
+   "halaman": "hitung",
+   "id": "Istri yang ditalak raj’i (masih bisa dirujuk) dan iddahnya belum selesai tetap dihitung istri.",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.isian.ket.raji_suami",
+   "halaman": "hitung",
+   "id": "Suami yang mentalak raj’i (masih bisa rujuk) dan iddahnya belum selesai tetap dihitung suami.",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.isian.ket.sudah_tercatat",
+   "halaman": "hitung",
+   "id": "Sudah tercatat: {daftar}.",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.isian.yang_sudah_tercatat",
+   "halaman": "hitung",
+   "id": "yang sudah tercatat",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.isian.pendek.anak_bersama",
+   "halaman": "hitung",
+   "id": "Anak bersama",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.isian.tanya.anak_siapa",
+   "halaman": "hitung",
+   "id": "Siapa saja yang anak kandung {almarhum}?",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.isian.kurang.anak_siapa",
+   "halaman": "hitung",
+   "id": "{orang} belum dijawab. Pilih \"Anak {almarhum}\" atau \"Bukan\".",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.isian.sebab.wafat_dulu",
+   "halaman": "hitung",
+   "id": "Karena {orang} wafat lebih dulu",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.isian.sebab.bersamaan",
+   "halaman": "hitung",
+   "id": "Karena {orang} wafat bersamaan",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.isian.sebab.hilang",
+   "halaman": "hitung",
+   "id": "Karena {orang} hilang tanpa kabar",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.isian.sebab.belum_tahu",
+   "halaman": "hitung",
+   "id": "Karena {orang} belum diketahui keadaannya",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.isian.sebab.wafat",
+   "halaman": "hitung",
+   "id": "Karena {orang} sudah wafat",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.isian.sebut.anak",
+   "halaman": "hitung",
+   "id": "anak",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.isian.sebut.nenek",
+   "halaman": "hitung",
+   "id": "nenek",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.isian.pendek.anak_lain",
+   "halaman": "hitung",
+   "id": "Anak lain",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.isian.pendek.anak_orang",
+   "halaman": "hitung",
+   "id": "Anak {orang}",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.isian.pendek.anak_orang_lain",
+   "halaman": "hitung",
+   "id": "Anak {orang} lain",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.isian.tanya.anak",
+   "halaman": "hitung",
+   "id": "Apakah {orang} punya anak?",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.isian.tanya.anak_lain",
+   "halaman": "hitung",
+   "id": "Apakah {orang} punya anak lain?",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.isian.ket.anak_kandung",
+   "halaman": "hitung",
+   "id": "Anak kandung, termasuk yang sudah wafat.",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.isian.ket.anak_ikut",
+   "halaman": "hitung",
+   "id": "Anaknya bisa ikut mewarisi.",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.isian.pendek.ibu",
+   "halaman": "hitung",
+   "id": "Ibu {orang}",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.isian.pendek.ayah",
+   "halaman": "hitung",
+   "id": "Ayah {orang}",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.isian.tanya.ibu",
+   "halaman": "hitung",
+   "id": "Siapa ibu {orang}?",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.isian.tanya.ayah",
+   "halaman": "hitung",
+   "id": "Siapa ayah {orang}?",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.isian.kurang.ibu",
+   "halaman": "hitung",
+   "id": "Belum dijawab. Kalau ibunya tidak ada di daftar, pilih \"Orang lain\".",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.isian.kurang.ayah",
+   "halaman": "hitung",
+   "id": "Belum dijawab. Kalau ayahnya tidak ada di daftar, pilih \"Orang lain\".",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.isian.pilihan.orang_lain",
+   "halaman": "hitung",
+   "id": "Orang lain",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.isian.tanya.masih_hidup",
+   "halaman": "hitung",
+   "id": "Apakah {siapa} {almarhum} masih hidup?",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.isian.tanya.nenek_pihak_ibu",
+   "halaman": "hitung",
+   "id": "Apakah nenek {almarhum} dari pihak ibu masih hidup?",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.isian.tanya.nenek_pihak_ayah",
+   "halaman": "hitung",
+   "id": "Apakah nenek {almarhum} dari pihak ayah masih hidup?",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.isian.ket.tetap_mewarisi",
+   "halaman": "hitung",
+   "id": "{siapa} bisa mewarisi walaupun ada anak.",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.isian.ket.kakek_karena",
+   "halaman": "hitung",
+   "id": "Ditanya karena {penghalang} {almarhum} sudah wafat.",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.isian.pendek.kakek_nenek",
+   "halaman": "hitung",
+   "id": "Kakek dan nenek",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.isian.tetap.kakek",
+   "halaman": "hitung",
+   "id": "Kakek {orang} dari pihak ayah",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.isian.tetap.nenek_dari_ayah",
+   "halaman": "hitung",
+   "id": "Nenek {orang} dari pihak ayah",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.isian.tetap.nenek_dari_ibu",
+   "halaman": "hitung",
+   "id": "Nenek {orang} dari pihak ibu",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.isian.pendek.saudara",
+   "halaman": "hitung",
+   "id": "Saudara",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.isian.tanya.saudara",
+   "halaman": "hitung",
+   "id": "Apakah {almarhum} punya saudara?",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.isian.tanya.saudara_lain",
+   "halaman": "hitung",
+   "id": "Apakah {almarhum} punya saudara lain?",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.isian.ket.saudara",
+   "halaman": "hitung",
+   "id": "Kakak atau adik, termasuk yang sudah wafat.",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.isian.pendek.jauh",
+   "halaman": "hitung",
+   "id": "Keponakan, paman, sepupu",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.isian.tanya.jauh",
+   "halaman": "hitung",
+   "id": "Apakah {almarhum} punya keponakan, paman, atau sepupu laki-laki dari jalur ayah?",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.isian.ket.jauh",
+   "halaman": "hitung",
+   "id": "Ditanyakan karena belum ada kerabat yang lebih dekat yang menghabiskan harta.",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.isian.ket.tidak_dapat",
+   "halaman": "hitung",
+   "id": "Tidak mendapat bagian karena ada {sebab}. Boleh dilewati.",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.isian.kerabat_diisi",
+   "halaman": "hitung",
+   "id": "kerabat yang sudah kamu isi",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.isian.pendek.kehamilan",
+   "halaman": "hitung",
+   "id": "Kehamilan {orang}",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.isian.pendek.agama",
+   "halaman": "hitung",
+   "id": "Agama",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.isian.ringkas.semua_islam",
+   "halaman": "hitung",
+   "id": "Semuanya Islam",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.isian.ringkas.bukan_islam",
+   "halaman": "hitung",
+   "id": "Bukan Islam: ",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.isian.pilihan.tidak_semuanya",
+   "halaman": "hitung",
+   "id": "Tidak semuanya",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.isian.tanya.agama_semua",
+   "halaman": "hitung",
+   "id": "Apakah semua keluarga {almarhum} beragama Islam?",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.isian.tanya.agama",
+   "halaman": "hitung",
+   "id": "Apakah {daftar} beragama Islam?",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.isian.tanya.agama_keluarga",
+   "halaman": "hitung",
+   "id": "Apakah keluarga {almarhum} beragama Islam?",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.isian.pendek.sebab",
+   "halaman": "hitung",
+   "id": "Penyebab wafat",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.isian.tanya.sebab",
+   "halaman": "hitung",
+   "id": "Adakah keluarga yang menyebabkan {almarhum} wafat?",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.isian.ket.sebab",
+   "halaman": "hitung",
+   "id": "Sengaja maupun tidak, misalnya karena kecelakaan.",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.isian.kurang.ya_tidak",
+   "halaman": "hitung",
+   "id": "Belum dijawab. Pilih \"Ya\" atau \"Tidak\".",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.isian.kurang.tambahkan",
+   "halaman": "hitung",
+   "id": "Belum ada yang ditambahkan. Tekan + untuk menambah {sebutan}, atau pilih \"Tidak\" kalau memang tidak ada.",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.isian.kurang.pilih_dua",
+   "halaman": "hitung",
+   "id": "Belum dijawab. Pilih \"{pertama}\" atau \"{kedua}\".",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.isian.kurang.centang",
+   "halaman": "hitung",
+   "id": "Centang minimal satu orang, atau pilih \"{pilihan}\" kalau memang tidak ada.",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.isian.kurang.banyak",
+   "halaman": "hitung",
+   "id": "Masih ada {jumlah} orang yang belum lengkap.",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.isian.kurang.campur",
+   "halaman": "hitung",
+   "id": "{siapa} belum lengkap.",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.isian.kurang.waktu",
+   "halaman": "hitung",
+   "id": "Waktu wafat {siapa} belum dipilih.",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.isian.kurang.kabar",
+   "halaman": "hitung",
+   "id": "Kabar {siapa} belum dipilih.",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.isian.kurang.belum_diisi",
+   "halaman": "hitung",
+   "id": "{siapa} belum diisi.",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.isian.petunjuk.keadaan",
+   "halaman": "hitung",
+   "id": "Pilih salah satu. Kalau tidak yakin, pilih \"Belum tahu\".",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.isian.petunjuk.kabar",
+   "halaman": "hitung",
+   "id": "Pilih salah satu. Hilang artinya tidak ada kabar sama sekali.",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.isian.petunjuk.waktu",
+   "halaman": "hitung",
+   "id": "Pilih salah satu.",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.isian.petunjuk.waktu_tak_tahu",
+   "halaman": "hitung",
+   "id": "Pilih salah satu. Kalau urutan wafatnya tidak diketahui, pilih \"Tidak ada yang tahu\".",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.isian.ket.saudara_mengurangi",
+   "halaman": "hitung",
+   "id": "Saudara bisa mengurangi bagian {siapa}, walau tidak mewarisi.",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.isian.sebab.penyebab",
+   "halaman": "hitung",
+   "id": "Karena {orang} menyebabkan {almarhum} wafat",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.isian.sebab.beda_agama",
+   "halaman": "hitung",
+   "id": "Karena {orang} tidak beragama Islam",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.isian.penuh.orang",
+   "halaman": "hitung",
+   "id": "Paling banyak {batas} orang.",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.isian.penuh.istri",
+   "halaman": "hitung",
+   "id": "Istri paling banyak {batas}.",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.isian.penuh.suami",
+   "halaman": "hitung",
+   "id": "Suami paling banyak {batas}.",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.isian.penuh.kasus",
+   "halaman": "hitung",
+   "id": "Satu kasus paling banyak {jumlah} orang.",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.isian.jelas.label_keadaan",
+   "halaman": "hitung",
+   "id": "Keadaan",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.isian.jelas.label_hubungan",
+   "halaman": "hitung",
+   "id": "Hubungan",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.isian.jelas.label_kapan",
+   "halaman": "hitung",
+   "id": "Kapan",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.isian.jelas.label_kabar",
+   "halaman": "hitung",
+   "id": "Kabar",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.isian.jelas.belum_ditanyakan",
+   "halaman": "hitung",
+   "id": "Belum ditanyakan",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.isian.jelas.hidup_atau_wafat",
+   "halaman": "hitung",
+   "id": "Masih hidup atau wafat?",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.isian.jelas.sebelum_atau_sesudah",
+   "halaman": "hitung",
+   "id": "Sebelum atau sesudah {almarhum}?",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.isian.jelas.hilang_atau_tidak",
+   "halaman": "hitung",
+   "id": "Hilang tanpa kabar atau tidak?",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.isian.jelas.belum_dicatat",
+   "halaman": "hitung",
+   "id": "Belum dicatat, tidak memengaruhi harta {almarhum}",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.isian.jelas.wafat_sebelum",
+   "halaman": "hitung",
+   "id": "Wafat lebih dulu dari {almarhum}",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.isian.jelas.wafat_sesudah",
+   "halaman": "hitung",
+   "id": "Wafat sesudah {almarhum}",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.isian.jelas.bersamaan",
+   "halaman": "hitung",
+   "id": "Wafat bersamaan {almarhum}",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.isian.jelas.belum_tahu",
+   "halaman": "hitung",
+   "id": "Belum tahu masih hidup atau sudah wafat",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.isian.jelas.dalam_kandungan",
+   "halaman": "hitung",
+   "id": "Masih dalam kandungan",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.isian.hasil.semua_harta",
+   "halaman": "hitung",
+   "id": "Semua harta",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.isian.hasil.harta",
+   "halaman": "hitung",
+   "id": "Harta {almarhum}",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.isian.hasil.mendapat",
+   "halaman": "hitung",
+   "id": "Mendapat bagian",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.isian.hasil.sementara_mendapat",
+   "halaman": "hitung",
+   "id": "Sementara: mendapat bagian",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.isian.hasil.sementara_tidak",
+   "halaman": "hitung",
+   "id": "Sementara: tidak mendapat bagian",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.isian.hasil.bersamaan",
+   "halaman": "hitung",
+   "id": "Yang wafat bersamaan tidak saling mewarisi",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.isian.hasil.dihitung_nanti",
+   "halaman": "hitung",
+   "id": "Dihitung sesudah semua terjawab",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.isian.hasil.tinggal",
+   "halaman": "hitung",
+   "id": "Tinggal {jumlah} pertanyaan lagi",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.isian.hasil.belum_bisa",
+   "halaman": "hitung",
+   "id": "Belum bisa dihitung",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.isian.hasil.belum_pasti",
+   "halaman": "hitung",
+   "id": "Masih ada yang belum pasti",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.isian.hasil.diteruskan",
+   "halaman": "hitung",
+   "id": "Diteruskan ke keluarganya",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.isian.hasil.terhalang",
+   "halaman": "hitung",
+   "id": "Terhalang ",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.isian.hasil.beda_agama",
+   "halaman": "hitung",
+   "id": "Berbeda agama dengan {almarhum}",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.isian.hasil.penyebab",
+   "halaman": "hitung",
+   "id": "Menjadi penyebab wafatnya {almarhum}",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.isian.hasil.habis",
+   "halaman": "hitung",
+   "id": "Harta sudah habis untuk ahli waris lain",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.isian.hasil.bukan",
+   "halaman": "hitung",
+   "id": "Bukan ahli waris ",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.isian.hasil.urutan_terlupa",
+   "halaman": "hitung",
+   "id": "Urutan wafatnya pernah diketahui lalu terlupa, jadi pembagiannya ditahan dulu",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.isian.hasil.saling_mewarisi",
+   "halaman": "hitung",
+   "id": "Menurut mazhab Hanbali mereka saling mewarisi; rinciannya belum bisa ditampilkan di sini",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.isian.hasil.belum_didukung",
+   "halaman": "hitung",
+   "id": "Keadaan keluarga seperti ini belum bisa dihitung di aplikasi ini",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.isian.hasil.baitul_mal",
+   "halaman": "hitung",
+   "id": "Tidak ada ahli waris yang menerima, harta ke baitul mal",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.isian.hasil.belum_dikandung",
+   "halaman": "hitung",
+   "id": "Belum dikandung saat {almarhum} wafat",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.isian.hasil.lahir_bertentangan",
+   "halaman": "hitung",
+   "id": "{anak} tercatat lahir sesudah {almarhum} wafat, padahal wafatnya tidak sesudah {almarhum}. Periksa urutan wafatnya",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.isian.pohon.saudara",
+   "halaman": "hitung",
+   "id": "{n} saudara",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.isian.pohon.kerabat_lain",
+   "halaman": "hitung",
+   "id": "{n} kerabat lain",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.isian.pohon.kerabat_ayah",
+   "halaman": "hitung",
+   "id": "{n} kerabat ayah",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.isian.pohon.kerabat_ibu",
+   "halaman": "hitung",
+   "id": "{n} kerabat ibu",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.isian.pohon.istri",
+   "halaman": "hitung",
+   "id": "{n} istri",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.isian.pohon.istri_dan_cucu",
+   "halaman": "hitung",
+   "id": "{n} istri dan cucu",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.isian.pohon.cucu",
+   "halaman": "hitung",
+   "id": "{n} cucu",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.isian.pohon.anak",
+   "halaman": "hitung",
+   "id": "{n} anak",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.isian.pohon.anak_dan_keluarganya",
+   "halaman": "hitung",
+   "id": "{n} anak dan keluarganya",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.isian.baris.ubah",
+   "halaman": "hitung",
+   "id": "Ubah",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.isian.baris.isi",
+   "halaman": "hitung",
+   "id": "Isi",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.isian.baris.hapus",
+   "halaman": "hitung",
+   "id": "Hapus",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.isian.baris.ubah_jawaban",
+   "halaman": "hitung",
+   "id": "Ubah jawaban: {judul}",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.isian.baris.ubah_orang",
+   "halaman": "hitung",
+   "id": "Ubah {siapa}",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.isian.baris.isi_orang",
+   "halaman": "hitung",
+   "id": "Isi {siapa}",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.isian.baris.hapus_orang",
+   "halaman": "hitung",
+   "id": "Hapus {siapa}",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.isian.laki_laki",
+   "halaman": "hitung",
+   "id": "laki-laki",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.isian.perempuan",
+   "halaman": "hitung",
+   "id": "perempuan",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.isian.nama.label",
+   "halaman": "hitung",
+   "id": "Nama {siapa}",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.isian.nama.beri",
+   "halaman": "hitung",
+   "id": "Beri nama",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.isian.nama.ubah",
+   "halaman": "hitung",
+   "id": "Ubah nama",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.isian.nama.beri_untuk",
+   "halaman": "hitung",
+   "id": "Beri nama: {siapa}",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.isian.nama.ubah_untuk",
+   "halaman": "hitung",
+   "id": "Ubah nama: {siapa}",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.isian.centang.bukan_islam",
+   "halaman": "hitung",
+   "id": "Siapa yang bukan Islam?",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.isian.centang.siapa",
+   "halaman": "hitung",
+   "id": "Siapa orangnya?",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.isian.anak_siapa.label",
+   "halaman": "hitung",
+   "id": "{nama} anak kandung {almarhum}?",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.isian.anak_siapa.ya",
+   "halaman": "hitung",
+   "id": "Anak {almarhum}",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.isian.anak_siapa.bukan",
+   "halaman": "hitung",
+   "id": "Bukan",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.isian.hitung.berapa_istri",
+   "halaman": "hitung",
+   "id": "Berapa istri?",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.isian.hitung.jumlah",
+   "halaman": "hitung",
+   "id": "Jumlah {jenis}",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.isian.hitung.kurangi",
+   "halaman": "hitung",
+   "id": "Kurangi {jenis}",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.isian.hitung.tambah",
+   "halaman": "hitung",
+   "id": "Tambah {jenis}",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.isian.keadaan.belum_lengkap",
+   "halaman": "hitung",
+   "id": "belum lengkap",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.isian.keadaan.tanya",
+   "halaman": "hitung",
+   "id": "{siapa} masih hidup?",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.isian.keadaan.masih_hidup",
+   "halaman": "hitung",
+   "id": "Masih hidup",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.isian.keadaan.sudah_wafat",
+   "halaman": "hitung",
+   "id": "Sudah wafat",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.isian.keadaan.belum_tahu",
+   "halaman": "hitung",
+   "id": "Belum tahu",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.isian.waktu.tanya",
+   "halaman": "hitung",
+   "id": "Kapan {siapa} wafat?",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.isian.waktu.lebih_dulu",
+   "halaman": "hitung",
+   "id": "Lebih dulu dari {almarhum}",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.isian.waktu.sesudah",
+   "halaman": "hitung",
+   "id": "Sesudah {almarhum}",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.isian.waktu.kartu_berikutnya",
+   "halaman": "hitung",
+   "id": "Keluarga {siapa} ditanyakan di kartu berikutnya, karena bagiannya diteruskan ke mereka.",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.isian.waktu.tidak_saling",
+   "halaman": "hitung",
+   "id": "{almarhum} dan {siapa} tidak saling mewarisi.",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.isian.hilang.tanya",
+   "halaman": "hitung",
+   "id": "Apakah {siapa} hilang tanpa kabar?",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.isian.hilang.ya",
+   "halaman": "hitung",
+   "id": "Ya, hilang",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.isian.hilang.tidak",
+   "halaman": "hitung",
+   "id": "Tidak, belum sempat ditanya",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.isian.hilang.nanti",
+   "halaman": "hitung",
+   "id": "Boleh lanjut dulu. Pastikan keadaannya sebelum menghitung.",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.isian.kartu.judul",
+   "halaman": "hitung",
+   "id": "Keluarga {nama}",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.isian.kartu.nomor",
+   "halaman": "hitung",
+   "id": "Almarhum {nomor} dari {total}",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.isian.kartu.keluarga",
+   "halaman": "hitung",
+   "id": "Keluarga",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.isian.kartu.tanpa_tambahan",
+   "halaman": "hitung",
+   "id": "Tidak ada tambahan orang",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.isian.kartu.menunggu",
+   "halaman": "hitung",
+   "id": "Ditanyakan sesudah keluarga {nama}",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.isian.kartu.ubah",
+   "halaman": "hitung",
+   "id": "Ubah keluarga {nama}",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.isian.kartu.diteruskan",
+   "halaman": "hitung",
+   "id": "Bagiannya dari harta {orang} diteruskan ke keluarganya.",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.isian.kartu.diteruskan_belum_dibagi",
+   "halaman": "hitung",
+   "id": "Bagiannya dari harta yang belum dibagi diteruskan ke keluarganya.",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.isian.selesai",
+   "halaman": "hitung",
+   "id": "Selesai",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.isian.lanjut",
+   "halaman": "hitung",
+   "id": "Lanjut",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.isian.lanjut_keluarga",
+   "halaman": "hitung",
+   "id": "Lanjut: keluarga {nama}",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.isian.semua_terjawab_saran",
+   "halaman": "hitung",
+   "id": "Kalau ada yang salah, tekan Ubah. Kalau sudah benar, lanjut ke Periksa.",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.isian.baru",
+   "halaman": "hitung",
+   "id": "Karena jawaban tentang {hal} berubah",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.isian.bar.dari",
+   "halaman": "hitung",
+   "id": "{terjawab} dari {total}",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.isian.bar.tertahan",
+   "halaman": "hitung",
+   "id": "Belum bisa lanjut, masih ada {n} pertanyaan.",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.isian.bar.baru",
+   "halaman": "hitung",
+   "id": "Ada {n} pertanyaan baru dari perubahanmu. Jawaban lainnya tetap tersimpan.",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.isian.bar.lengkap",
+   "halaman": "hitung",
+   "id": "Semua pertanyaan sudah dijawab.",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.isian.bar.tanpa_kerabat",
+   "halaman": "hitung",
+   "id": "Belum ada kerabat yang masih hidup. Kalau memang tidak ada, lanjutkan.",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.isian.dialog.hapus_judul",
+   "halaman": "hitung",
+   "id": "Hapus {nama}?",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.isian.dialog.ganti_judul",
+   "halaman": "hitung",
+   "id": "Ganti jawaban ini?",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.isian.dialog.ya_hapus",
+   "halaman": "hitung",
+   "id": "Ya, hapus",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.isian.dialog.ya_ganti",
+   "halaman": "hitung",
+   "id": "Ya, ganti",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.isian.dialog.ikut_terhapus",
+   "halaman": "hitung",
+   "id": "Yang ikut terhapus: {daftar}.",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.isian.dialog.harta",
+   "halaman": "hitung",
+   "id": "harta {orang}",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.isian.dialog.sebab",
+   "halaman": "hitung",
+   "id": "penyebab wafat {orang}",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.isian.kartu.belum_lengkap",
+   "halaman": "hitung",
+   "id": "Masih ada yang belum diisi.",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.isian.pohon.pemilik_harta",
+   "halaman": "hitung",
+   "id": "Pemilik harta",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.isian.pohon.belum_lengkap",
+   "halaman": "hitung",
+   "id": "Belum lengkap",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.isian.pohon.pilih_harta",
+   "halaman": "hitung",
+   "id": "Pohon menampilkan harta siapa?",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.isian.pohon.dalam_kandungan",
+   "halaman": "hitung",
+   "id": "dalam kandungan",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.isian.pohon.kakek_nenek_ke_atas",
+   "halaman": "hitung",
+   "id": "Kakek nenek ke atas",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.isian.pohon.jumlah_wafat",
+   "halaman": "hitung",
+   "id": "{n} orang, sudah wafat",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.isian.pohon.tampilkan",
+   "halaman": "hitung",
+   "id": "Tampilkan",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.isian.pohon.ada_belum",
+   "halaman": "hitung",
+   "id": "ada yang belum lengkap",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.isian.pohon.tampilkan_semua",
+   "halaman": "hitung",
+   "id": "Tampilkan semua orang",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.isian.pohon.sembunyikan_lagi",
+   "halaman": "hitung",
+   "id": "Sembunyikan lagi",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.isian.pohon.ke_isian",
+   "halaman": "hitung",
+   "id": "Ke isian {nama}",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.isian.pohon.klik_menjawab",
+   "halaman": "hitung",
+   "id": "Klik untuk menjawab",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.isian.pohon.klik_mengubah",
+   "halaman": "hitung",
+   "id": "Klik untuk mengubah",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.isian.pohon.lajur_buyut",
+   "halaman": "hitung",
+   "id": "Buyut",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.isian.pohon.lajur_kakek_nenek",
+   "halaman": "hitung",
+   "id": "Kakek nenek",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.isian.pohon.lajur_orang_tua",
+   "halaman": "hitung",
+   "id": "Orang tua",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.isian.pohon.lajur_seangkatan",
+   "halaman": "hitung",
+   "id": "Seangkatan {nama}",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.isian.pohon.lajur_anak",
+   "halaman": "hitung",
+   "id": "Anak",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.isian.pohon.lajur_cucu",
+   "halaman": "hitung",
+   "id": "Cucu",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.isian.pohon.lajur_cicit",
+   "halaman": "hitung",
+   "id": "Cicit",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.isian.pohon.lajur_atas_buyut",
+   "halaman": "hitung",
+   "id": "Di atas buyut",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.isian.pohon.lajur_bawah_cicit",
+   "halaman": "hitung",
+   "id": "Di bawah cicit",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.isian.pohon.belum_pasti",
+   "halaman": "hitung",
+   "id": "Belum pasti",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.isian.tanya.dzawil_lain",
+   "halaman": "hitung",
+   "id": "Apakah {almarhum} punya dzawil arham lain, yaitu kerabat di luar ahli waris di atas, misalnya bibi atau cucu dari anak perempuan?",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.isian.kurang.dzawil",
+   "halaman": "hitung",
+   "id": "Belum ada yang ditambahkan. Pilih \"Tambah kerabat dzawil arham\", atau pilih \"Tidak\" kalau memang tidak ada.",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.isian.dzawil.catat_anak",
+   "halaman": "hitung",
+   "id": "Catat dulu anak yang sudah wafat di pertanyaan tentang anak. Sesudah itu anaknya ditanyakan tersendiri.",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.isian.dzawil.catat_saudara",
+   "halaman": "hitung",
+   "id": "Catat dulu saudara yang sudah wafat di pertanyaan tentang saudara. Sesudah itu pilih Keponakan lagi di sini.",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.isian.dzawil.catat_paman",
+   "halaman": "hitung",
+   "id": "Catat dulu paman atau bibinya: paman dari ayah di pertanyaan tentang paman dan sepupu, selain itu lewat pilihan di sini.",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.isian.dzawil.buka",
+   "halaman": "hitung",
+   "id": "Buka pertanyaan itu",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.isian.pendek.kerabat_lain",
+   "halaman": "hitung",
+   "id": "Kerabat lain",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.isian.tanya.kerabat_lain",
+   "halaman": "hitung",
+   "id": "Apakah {almarhum} punya kerabat lain?",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.isian.tanya.seayah",
+   "halaman": "hitung",
+   "id": "Siapa saja yang ayahnya sama dengan {nama}?",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.isian.tanya.seibu",
+   "halaman": "hitung",
+   "id": "Siapa saja yang ibunya sama dengan {nama}?",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.isian.pendek.seayah",
+   "halaman": "hitung",
+   "id": "Ayah yang sama",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.isian.pendek.seibu",
+   "halaman": "hitung",
+   "id": "Ibu yang sama",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.isian.kurang.seayah",
+   "halaman": "hitung",
+   "id": "{orang} belum dijawab. Pilih \"Ayahnya sama\" atau \"Ayahnya lain\".",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.isian.kurang.seibu",
+   "halaman": "hitung",
+   "id": "{orang} belum dijawab. Pilih \"Ibunya sama\" atau \"Ibunya lain\".",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.isian.seayah.ya",
+   "halaman": "hitung",
+   "id": "Ayahnya sama",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.isian.seayah.bukan",
+   "halaman": "hitung",
+   "id": "Ayahnya lain",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.isian.seayah.label",
+   "halaman": "hitung",
+   "id": "Apakah ayah {orang} sama dengan ayah {nama}?",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.isian.seibu.ya",
+   "halaman": "hitung",
+   "id": "Ibunya sama",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.isian.seibu.bukan",
+   "halaman": "hitung",
+   "id": "Ibunya lain",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.isian.seibu.label",
+   "halaman": "hitung",
+   "id": "Apakah ibu {orang} sama dengan ibu {nama}?",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.isian.lupa_belum_bisa",
+   "halaman": "hitung",
+   "id": "Belum bisa dihitung di aplikasi ini kalau yang wafat lebih dari satu rombongan.",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.isian.dialog.pernikahan",
+   "halaman": "hitung",
+   "id": "catatan pernikahan atau perceraian {orang}",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.cerita.bersamaan_belakangan",
+   "halaman": "hitung",
+   "id": "{daftar} wafat pada waktu yang bersamaan, jadi mereka tidak saling mewarisi.",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.cerita.urutan_tak_diketahui_belakangan",
+   "halaman": "hitung",
+   "id": "Tidak diketahui siapa yang wafat lebih dulu di antara {daftar}, jadi mereka tidak saling mewarisi.",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.isian.keterangan.kerabat_lain",
+   "halaman": "hitung",
+   "id": "Yang sudah tercatat di kasus ini ada di bawah.",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.nama.khuntsa_cucu",
+   "halaman": "hitung",
+   "id": "Cucu (kelamin belum jelas)",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.nama.khuntsa_cicit",
+   "halaman": "hitung",
+   "id": "Cicit (kelamin belum jelas)",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.nama.khuntsa_saudara_kandung",
+   "halaman": "hitung",
+   "id": "Saudara kandung (kelamin belum jelas)",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.nama.khuntsa_saudara_sebapak",
+   "halaman": "hitung",
+   "id": "Saudara sebapak (kelamin belum jelas)",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.nama.khuntsa_saudara_seibu",
+   "halaman": "hitung",
+   "id": "Saudara seibu (kelamin belum jelas)",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.nama.khuntsa_keponakan",
+   "halaman": "hitung",
+   "id": "Keponakan (kelamin belum jelas)",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.nama.khuntsa_paman",
+   "halaman": "hitung",
+   "id": "Paman atau bibi (kelamin belum jelas)",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.nama.khuntsa_sepupu",
+   "halaman": "hitung",
+   "id": "Sepupu (kelamin belum jelas)",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.isian.khuntsa.tautan",
+   "halaman": "hitung",
+   "id": "Jenis kelaminnya belum jelas",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.isian.khuntsa.arti",
+   "halaman": "hitung",
+   "id": "Ini disebut khuntsa: kelaminnya belum bisa dipastikan, baik dari tanda tubuh maupun keterangan dokter atau hakim.",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.isian.khuntsa.baligh",
+   "halaman": "hitung",
+   "id": "{siapa} sudah baligh (dewasa)?",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.isian.khuntsa.batal",
+   "halaman": "hitung",
+   "id": "Batalkan, jenis kelaminnya sudah jelas",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.isian.waktu.sesudah_dibagi",
+   "halaman": "hitung",
+   "id": "Sesudah hartanya dibagi",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.isian.waktu.tetap_menerima",
+   "halaman": "hitung",
+   "id": "{siapa} tetap mendapat bagian, jadi tidak perlu kartu sendiri.",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.isian.kamu.tanya",
+   "halaman": "hitung",
+   "id": "Kamu siapanya {almarhum}?",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.isian.kamu.pendek",
+   "halaman": "hitung",
+   "id": "Kamu",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.isian.kamu.keterangan",
+   "halaman": "hitung",
+   "id": "Tidak wajib. Hanya dipakai untuk menandai bagianmu di hasil.",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.isian.kamu.orang_lain",
+   "halaman": "hitung",
+   "id": "Bukan keluarga, hanya membantu mengisi",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.isian.kamu.lewati",
+   "halaman": "hitung",
+   "id": "Lewati",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.isian.kamu.dilewati",
+   "halaman": "hitung",
+   "id": "dilewati",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.isian.pendek.saudara_kakek",
+   "halaman": "hitung",
+   "id": "Saudara kakek",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.isian.tanya.saudara_kakek",
+   "halaman": "hitung",
+   "id": "Apakah {orang} punya saudara laki-laki?",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.isian.rujukan_kartu",
+   "halaman": "hitung",
+   "id": "{hubungan} {pemilik} ({sebutan} {almarhum})",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.isian.kurang.baligh",
+   "halaman": "hitung",
+   "id": "Baligh atau belumnya {siapa} belum dipilih.",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.isian.petunjuk.baligh",
+   "halaman": "hitung",
+   "id": "Pilih salah satu: sudah baligh atau belum.",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.isian.jelas.label_baligh",
+   "halaman": "hitung",
+   "id": "Baligh",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.isian.jelas.sudah_baligh_atau_belum",
+   "halaman": "hitung",
+   "id": "Sudah baligh atau belum?",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.periksa.isi_harta",
+   "halaman": "hitung",
+   "id": "Isi harta {nama}",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.harta_bersamaan.tidak_punya",
+   "halaman": "hitung",
+   "id": "{nama} tidak punya harta (Rp 0)",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.harta_bersamaan.nol",
+   "halaman": "hitung",
+   "id": "Dicatat: {nama} tidak punya harta (Rp 0).",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.harta_bersamaan.tersimpan",
+   "halaman": "hitung",
+   "id": "Data {daftar} tetap tersimpan, dan tampil lagi di langkah Keluarga bila harta {nama} diisi lebih dari Rp 0.",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.periksa.ubah_di_keluarga",
+   "halaman": "hitung",
+   "id": "Ubah keadaan {nama} di Keluarga",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.isian.ket.sudah_saudara_kakek",
+   "halaman": "hitung",
+   "id": "{daftar} sudah dicatat sebagai saudara kakek. Tambahkan hanya yang lain.",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.isian.ringkas.saudara_kakek",
+   "halaman": "hitung",
+   "id": "Sudah dicatat sebagai saudara kakek",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.pewaris_kelamin_belum_dipilih",
+   "halaman": "hitung",
+   "id": "Jenis kelamin almarhum belum dipilih.",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.pewaris_kelamin_pilih",
+   "halaman": "hitung",
+   "id": "Pilih salah satu: laki-laki atau perempuan.",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.kanvas.pintu_kurang",
+   "halaman": "hitung",
+   "id": "Belum dijawab: apakah harta {nama} sudah dibagi?",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.kanvas.pintu_cara_menjawab",
+   "halaman": "hitung",
+   "id": "Pilih salah satu. Kalau tidak yakin, pilih \"{pilihan}\".",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.kanvas.tahun_kurang_angka",
+   "halaman": "hitung",
+   "id": "Tulis 4 angka, misalnya 1975, atau kosongkan.",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.harta.total_belum_diisi",
+   "halaman": "hitung",
+   "id": "Total harta belum diisi.",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.harta.isi_atau_lewati",
+   "halaman": "hitung",
+   "id": "Isi jumlahnya, atau tekan \"{tautan}\" di bawah.",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.harta.isi_minimal_satu",
+   "halaman": "hitung",
+   "id": "Isi minimal satu jenis harta, atau lewati langkah ini.",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.isian_uang.tanpa_koma",
+   "halaman": "hitung",
+   "id": "Tulis tanpa koma, sampai rupiah penuh.",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.isian_uang.tanpa_huruf",
+   "halaman": "hitung",
+   "id": "Tulis angkanya saja, tanpa huruf.",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.isian_uang.tanpa_minus",
+   "halaman": "hitung",
+   "id": "Jumlahnya tidak bisa minus.",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.isian_uang.terlalu_panjang",
+   "halaman": "hitung",
+   "id": "Paling banyak {maks} angka.",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.kewajiban.kurang_untuk",
+   "halaman": "hitung",
+   "id": "Harta tidak cukup untuk {pos}. Terbayar {terbayar}, masih kurang {kurang}.",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.kewajiban.wasiat_di_atas_sisa",
+   "halaman": "hitung",
+   "id": "Sesudah biaya jenazah dan utang, harta tersisa {sisa}. Wasiat di atas jumlah itu tidak bisa dipenuhi.",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.periksa.kejadian_pilih_kapan",
+   "halaman": "hitung",
+   "id": "Pilih kapan kejadiannya, sesudah siapa wafat.",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.periksa.n_orang_belum_dipastikan",
+   "halaman": "hitung",
+   "id": "{n} orang belum dipastikan masih hidup atau tidak.",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.periksa.hari_ini_isi_bersamaan",
+   "halaman": "hitung",
+   "id": "{daftar}. Harta {pemilik} dan harta {lain} akan dihitung untuk mereka, masing-masing untuk keluarganya sendiri.",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.cerita.urutan_terlupa",
+   "halaman": "hitung",
+   "id": "Urutan wafat {daftar} terlupa. Harta tiap orang dihitung sendiri-sendiri; hasilnya mengikuti mazhab yang dipilih.",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.cerita.siapa_dulu_tak_diketahui",
+   "halaman": "hitung",
+   "id": "Tidak diketahui siapa yang wafat lebih dulu di antara {daftar}. Harta tiap orang dihitung sendiri-sendiri; hasilnya mengikuti mazhab yang dipilih.",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.isian.kartu.wafat_serentak",
+   "halaman": "hitung",
+   "id": "{orang} wafat bersamaan dengan {pertama}, jadi hartanya dibagi sendiri.",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.isian.kartu.urutan_terlupa",
+   "halaman": "hitung",
+   "id": "Urutan wafat {pertama} dan {orang} terlupa, jadi hartanya dibagi sendiri.",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.isian.kartu.siapa_dulu_tak_diketahui",
+   "halaman": "hitung",
+   "id": "Tidak diketahui siapa yang wafat lebih dulu di antara {pertama} dan {orang}, jadi hartanya dibagi sendiri.",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.periksa.hari_ini_isi_berharta_banyak",
+   "halaman": "hitung",
+   "id": "{daftar}. Harta {pemilik} akan dihitung untuk mereka, masing-masing untuk keluarganya sendiri.",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.isian_uang.tanpa_sen",
+   "halaman": "hitung",
+   "id": "Tulis sampai rupiah penuh, tanpa sen.",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
    "kunci": "beranda.orang_lainnya",
    "halaman": "beranda",
    "id": "+{jumlah} orang lagi",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.isian.urutan_dari_tahun",
+   "halaman": "hitung",
+   "id": "Tahunnya sudah diisi: {dulu} wafat {tahun_dulu}, {kemudian} wafat {tahun_kemudian}. Kalau keliru, ubah tahunnya di langkah Periksa.",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.isian.ket.anak_bersama_di_kartunya",
+   "halaman": "hitung",
+   "id": "Kalau ada anak bersama {orang} yang belum tercatat, tambahkan di kartu {orang}.",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.isian.tanya.siapa_kakek_nenek",
+   "halaman": "hitung",
+   "id": "Siapa {orang}?",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.isian.kurang.siapa_kakek_nenek",
+   "halaman": "hitung",
+   "id": "Belum dijawab. Kalau orangnya tidak ada di daftar, pilih \"Orang lain\".",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.isian.sebut.janin_dari",
+   "halaman": "hitung",
+   "id": "janin yang dikandung {orang}",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.isian.pendek.kehamilan_keluarga",
+   "halaman": "hitung",
+   "id": "Kehamilan",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.isian.tanya.kehamilan",
+   "halaman": "hitung",
+   "id": "Waktu {almarhum} wafat, adakah keluarga yang sedang hamil?",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.isian.ket.kehamilan",
+   "halaman": "hitung",
+   "id": "Misalnya: {contoh}. Bayi yang sudah lahir dicatat sebagai anak atau saudara, bukan di sini.",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.isian.centang.hamil",
+   "halaman": "hitung",
+   "id": "Siapa yang sedang hamil?",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.isian.sebut.istri_dari",
+   "halaman": "hitung",
+   "id": "Istri {orang}",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.isian.sebut.istri_lain_dari",
+   "halaman": "hitung",
+   "id": "Istri lain {orang}",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.isian.sebut.mendiang",
+   "halaman": "hitung",
+   "id": "mendiang {orang}",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.isian.pendek.kehamilan_sama",
+   "halaman": "hitung",
+   "id": "Kehamilan yang sama atau bukan",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.isian.tanya.kehamilan_sama",
+   "halaman": "hitung",
+   "id": "Apakah {orang} dan \"{lain}\" yang sedang hamil itu orang yang sama?",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.isian.pilihan.hamil_orang_sama",
+   "halaman": "hitung",
+   "id": "Ya, orang yang sama",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.isian.pilihan.hamil_berdua",
+   "halaman": "hitung",
+   "id": "Bukan, keduanya hamil",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.isian.ulang",
+   "halaman": "hitung",
+   "id": "Perlu dijawab lagi, karena jawaban tentang {hal} berubah",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "narasi.taqdir.pembukaan.haml_tanpa_bagian",
+   "halaman": "narasi",
+   "id": "{siapa} masih dalam kandungan ({istilah}). Ia tidak mendapat bagian pada kemungkinan mana pun, tetapi kelahirannya dapat mengubah bagian ahli waris lain. Jadi kalau ada yang ditahan, itu bagian mereka yang belum pasti, bukan bagian janin.",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.isian.sebut.mantan_istri_dari",
+   "halaman": "hitung",
+   "id": "Mantan istri {orang}",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.isian.sebut.almarhum_pertama",
+   "halaman": "hitung",
+   "id": "almarhum pertama",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.isian.sebut.mantan_istri",
+   "halaman": "hitung",
+   "id": "Mantan istri",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.isian.ket.mantan_istri",
+   "halaman": "hitung",
+   "id": "Sudah bercerai, tetapi hamil dari {almarhum}. Kalau masih dalam masa iddah talak raj’i, catat sebagai istri.",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.isian.ket.kehamilan_mantan",
+   "halaman": "hitung",
+   "id": "Termasuk mantan istri yang hamil dari {almarhum}. Bayi yang sudah lahir dicatat sebagai anak atau saudara, bukan di sini.",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "narasi.taqdir.nilai.haml.pr_berbilang",
+   "halaman": "narasi",
+   "id": "{siapa} lahir beberapa anak perempuan",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.isian.ringkas.janin",
+   "halaman": "hitung",
+   "id": "Janin, dalam kandungan {ibu}",
    "ar": null,
    "versiTerbit": 873
   }

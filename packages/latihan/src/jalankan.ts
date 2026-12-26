@@ -3,7 +3,7 @@
 // Exception dari engine = pelanggaran invarian; ditampilkan sebagai galat, bukan hasil setengah jadi.
 
 import {
-  hitungDzawilArham, hitungGharqa, hitungMunasakhat, hitungTaqdir, KONFIGURASI_BAWAAN,
+  hitungDzawilArham, hitungGharqa, hitungMunasakhat, hitungTaqdir, KONFIGURASI_BAWAAN, tanpaYangBelumDikandung,
   type HasilEngine, type HasilGharqa, type HasilMunasakhat, type HasilTaqdir, type InputEngine,
 } from '@waris/engine';
 import type { JenisSoal } from './kejadian.js';
@@ -32,6 +32,7 @@ export function keInputEngine(kasus: Kasus, versiEngine: string = VERSI_ENGINE_T
     konfigurasi: KONFIGURASI_BAWAAN,
     ruleset: kasus.madzhab ?? 'syafii',
     versiKb: versiEngine,
+    ...(kasus.penyebabWafat ? { penyebabWafat: kasus.penyebabWafat } : {}),
   };
 }
 
@@ -44,10 +45,13 @@ const adaJanin = (kasus: Kasus): boolean => Object.values(kasus.graf.orang).some
 export function jalankan(kasus: Kasus, versiEngine: string = VERSI_ENGINE_TIDAK_DIKETAHUI): HasilTampil {
   try {
     const dasar = keInputEngine(kasus, versiEngine);
-    const lanjutan = { urutanWafat: kasus.urutanWafat, ...(kasus.dikandungSetelahWafat ? { dikandungSetelahWafat: kasus.dikandungSetelahWafat } : {}) };
+    const kandungan = kasus.dikandungSetelahWafat ? { dikandungSetelahWafat: kasus.dikandungSetelahWafat } : {};
+    const lanjutan = { urutanWafat: kasus.urutanWafat, ...kandungan };
     if (kasus.gharqa) {
       const { anggota, keadaan, tirkah } = kasus.gharqa;
-      return { jenis: 'gharqa', hasil: hitungGharqa({ dasar, anggota, keadaan, tirkah: { ...tirkah, [kasus.graf.idPewaris]: kasus.tirkah } }) };
+      return { jenis: 'gharqa', hasil: hitungGharqa({
+        dasar, anggota, keadaan, wafatSesudahnya: kasus.urutanWafat, ...kandungan, tirkah: { ...tirkah, [kasus.graf.idPewaris]: kasus.tirkah },
+      }) };
     }
     if (adaBelumPasti(kasus)) {
       // [R13-17] menunggu kelahiran lebih utama; pengguna yang memilih.
@@ -55,7 +59,7 @@ export function jalankan(kasus: Kasus, versiEngine: string = VERSI_ENGINE_TIDAK_
       return kasus.pilihanJanin === 'tunggu' && adaJanin(kasus) ? { jenis: 'menunggu', hasil } : { jenis: 'taqdir', hasil };
     }
     if (kasus.urutanWafat.length > 0) return { jenis: 'munasakhat', hasil: hitungMunasakhat({ dasar, ...lanjutan }) };
-    return { jenis: 'biasa', hasil: hitungDzawilArham(dasar) };
+    return { jenis: 'biasa', hasil: hitungDzawilArham(tanpaYangBelumDikandung(dasar, kasus.dikandungSetelahWafat)) };
   } catch (galat) {
     return { jenis: 'galat', pesan: galat instanceof Error ? galat.message : String(galat) };
   }

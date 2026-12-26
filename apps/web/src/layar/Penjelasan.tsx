@@ -16,7 +16,8 @@ import { judulDalil } from '../konten/judulDalil';
 
 const HURUF_ARAB = /[\u0600-\u06FF]/;
 
-export interface BabBerjudul { judulBagian?: string; bab: BabPenjelasan }
+/** `awalanBaris` = pembeda tiap baris bila babnya dicampur (rincian orang): satu orang bisa muncul di beberapa mas'alah, kemungkinan, atau harta. */
+export interface BabBerjudul { judulBagian?: string; awalanBaris?: string; bab: BabPenjelasan }
 
 /** Bahasa 'ar' → penjelasan gaya kitab berbahasa Arab; munasakhat belum punya versi Arab, tetap Indonesia. */
 /** `jejakTambahan` = langkah jejak yang bukan milik engine utama (SISA_HAK, hanya bila kasus punya sudahDiterima); hanya untuk kasus biasa. */
@@ -26,15 +27,18 @@ export function daftarBabDari(kasus: Kasus, tampil: HasilTampil, bahasa: Bahasa 
   }
   if (tampil.jenis === 'munasakhat' && tampil.hasil.status === 'OK') {
     return jelaskanMunasakhat(tampil.hasil, kasus.graf, opsiNarasi(kasus.graf)).daftarBagian
-      .flatMap(bagian => bagian.daftarBab.map(bab => ({ judulBagian: bagian.judul, bab })));
+      .flatMap(bagian => bagian.daftarBab.map(bab => ({ judulBagian: bagian.judul, awalanBaris: `${bagian.judul}: `, bab })));
   }
   if ((tampil.jenis === 'taqdir' || tampil.jenis === 'menunggu') && tampil.hasil.status === 'OK') {
     return jelaskanTaqdir(tampil.hasil, kasus.graf, opsiNarasi(kasus.graf)).daftarBagian
-      .flatMap(bagian => bagian.daftarBab.map(bab => ({ judulBagian: bagian.judul, bab })));
+      .flatMap(bagian => bagian.daftarBab.map(bab => ({ judulBagian: bagian.judul, awalanBaris: `${bab.judul} · `, bab })));
   }
   if (tampil.jenis === 'gharqa' && (tampil.hasil.status === 'OK' || tampil.hasil.status === 'MAUQUF') && kasus.gharqa) {
+    // Ditahan: "Harta X" berulang di tiap skenario urutan (bagian sesudah pembukaan), jadi urutannya ikut disebut.
+    const berskenario = tampil.hasil.status === 'MAUQUF';
     return jelaskanGharqa(tampil.hasil, kasus.graf, kasus.gharqa.keadaan, opsiNarasi(kasus.graf)).daftarBagian
-      .flatMap(bagian => bagian.daftarBab.map(bab => ({ judulBagian: bagian.judul, bab })));
+      .flatMap((bagian, urutan) => bagian.daftarBab.map(bab => ({ judulBagian: bagian.judul,
+        awalanBaris: berskenario && urutan > 0 ? `${bagian.judul}, ${bab.judul} · ` : `${bab.judul} · `, bab })));
   }
   return [];
 }

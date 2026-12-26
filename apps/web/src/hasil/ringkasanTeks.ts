@@ -21,6 +21,13 @@ export function susunTeksRingkasan(ringkasan: RingkasanHasil, kasus: Kasus, { se
     return sembunyiNominal ? t('hasil.ringkasan_teks.baris_tanpa_nominal', { nama: orang.nama, bagian })
       : t('hasil.ringkasan_teks.baris', { nama: orang.nama, bagian, rupiah: uang(orang.nominal) });
   });
+  // [R09-9] sisa yang keluar dari ahli waris ikut, supaya jumlah barisnya sama dengan harta. Yang ditahan punya baris sendiri.
+  const sisaKeluar = ringkasan.daftarSisaKeluar.filter(sisa => !sisa.ditahan).map(sisa => {
+    const namaSisa = `${sisa.judul}${sisa.dari ?? ''}`;
+    const bagian = sisa.rincian ?? pecahanTeks(sisa.saham, ringkasan.penyebut, bentuk);
+    return sembunyiNominal ? t('hasil.ringkasan_teks.baris_tanpa_nominal', { nama: namaSisa, bagian })
+      : t('hasil.ringkasan_teks.baris', { nama: namaSisa, bagian, rupiah: uang(sisa.nominal) });
+  });
   // Orang yang tidak mendapat bagian ikut disebut, supaya penerima pesan tahu mereka tidak terlewat (HSL-018).
   const terhalang = ringkasan.terhalang.map(orang => t('hasil.ringkasan_teks.baris_terhalang', { nama: orang.nama, alasan: orang.alasan }));
   const pembulatan = ringkasan.sisaPembulatan > 0n && !sembunyiNominal ? [t('hasil.ringkasan_teks.pembulatan', { rupiah: uang(ringkasan.sisaPembulatan) })] : [];
@@ -33,6 +40,7 @@ export function susunTeksRingkasan(ringkasan: RingkasanHasil, kasus: Kasus, { se
     sembunyiNominal ? t('hasil.ringkasan_teks.harta_tersembunyi') : teksHarta(ringkasan),
     '',
     ...baris,
+    ...sisaKeluar,
     ...terhalang,
     ...ditahan,
     ...pembulatan,

@@ -2,9 +2,10 @@
 // atau undefined bila dikosongkan. Hanya angka yang diterima; tahun tidak pernah dikirim ke engine (spec kanvas 9.1).
 // ponytail: kiraKira selalu false dari isian ini; penanda "kira-kira" menunggu panel Periksa.
 
-import { useState } from 'react';
+import { useId, useState } from 'react';
 import type { TanggalKira } from '../../kasus';
 import { angkaLatin, t } from '../../terjemah';
+import { lupakanTeguran } from '../../ui/tahanIsian';
 
 const PANJANG_TAHUN = 4;
 const TAHUN_TERAWAL = 1900;
@@ -16,15 +17,24 @@ export function IsianTahun({ label, petunjuk, contoh, fokus, nilai, saatUbah }: 
   const ubahTeks = (mentah: string) => {
     const angka = angkaLatin(mentah).replace(/\D/g, '').slice(0, PANJANG_TAHUN);
     setTeks(angka);
+    setDitinggalkan(false);
     saatUbah(tahunWajar(angka) ? { tahun: Number(angka), kiraKira: false } : undefined);
   };
-  // Pesan hanya setelah empat angka lengkap; tahun yang tak wajar tidak disimpan (LAB-037).
-  const tidakWajar = teks.length === PANJANG_TAHUN && !tahunWajar(teks);
+  const [ditinggalkan, setDitinggalkan] = useState(false);
+  const id = useId();
+  const setengah = teks.length > 0 && teks.length < PANJANG_TAHUN;
+  // Tahun tak wajar (LAB-037) dan tahun setengah jadi tidak disimpan, jadi harus dikatakan. Yang setengah jadi baru
+  // ditegur sesudah kotaknya ditinggalkan supaya tidak menyela ketikan.
+  const galat = teks.length === PANJANG_TAHUN
+    ? !tahunWajar(teks) && t('hitung.kanvas.tahun_di_luar_rentang', { awal: String(TAHUN_TERAWAL), akhir: String(new Date().getFullYear()) })
+    : setengah && ditinggalkan && t('hitung.kanvas.tahun_kurang_angka');
   return (
     <label className="isian isian-tahun">
-      <span>{label}{petunjuk && <> <span className="opsional">{petunjuk}</span></>}</span>
-      <input autoFocus={fokus} inputMode="numeric" autoComplete="off" value={teks} {...(contoh ? { placeholder: contoh } : {})} aria-invalid={tidakWajar || undefined} onChange={event => ubahTeks(event.target.value)} />
-      {tidakWajar && <span className="isian-salah" role="alert">{t('hitung.kanvas.tahun_di_luar_rentang', { awal: String(TAHUN_TERAWAL), akhir: String(new Date().getFullYear()) })}</span>}
+      <span id={`${id}-label`}>{label}{petunjuk && <> <span className="opsional">{petunjuk}</span></>}</span>
+      <input autoFocus={fokus} inputMode="numeric" autoComplete="off" value={teks} {...(contoh ? { placeholder: contoh } : {})} aria-invalid={galat ? true : undefined} onChange={event => { lupakanTeguran(event.target); ubahTeks(event.target.value); }}
+        onBlur={() => setDitinggalkan(true)} data-tahan={setengah || undefined}
+        aria-labelledby={`${id}-label`} aria-describedby={galat ? `${id}-galat` : undefined} />
+      {galat && <span className="isian-salah" role="alert" id={`${id}-galat`}>{galat}</span>}
     </label>
   );
 }

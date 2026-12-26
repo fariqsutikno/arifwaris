@@ -16,3 +16,10 @@ it('tanpa crypto sama sekali memakai Math.random', () => {
   vi.stubGlobal('crypto', undefined);
   expect(idAcak()).toMatch(BENTUK_UUID);
 });
+
+// Layar yang memanggil randomUUID langsung gagal tampil di Safari < 15.4 atau tanpa HTTPS.
+it('hanya idAcak.ts yang memanggil crypto.randomUUID', () => {
+  const berkas = import.meta.glob('../**/*.{ts,tsx}', { query: '?raw', import: 'default', eager: true }) as Record<string, string>;
+  const pemanggil = Object.entries(berkas).filter(([jalur, isi]) => !jalur.includes('__tests__') && !jalur.includes('.test.') && isi.includes('randomUUID')).map(([jalur]) => jalur);
+  expect(pemanggil).toEqual(['../idAcak.ts']);
+});

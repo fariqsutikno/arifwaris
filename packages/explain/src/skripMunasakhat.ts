@@ -6,7 +6,7 @@ import type { IdOrang } from '@waris/engine';
 import { teksTujuanSisa, type Bab } from './cerita.js';
 import { rupiah } from './format.js';
 import {
-  AWALAN_SISA, sebutPenerima, urutanWafatSebenarnya, type HasilMunasakhatOk, type LangkahGabungan,
+  AWALAN_SISA, isSekelompok, kelompokWafat, sebutPenerima, urutanWafatSebenarnya, type HasilMunasakhatOk, type LangkahGabungan,
 } from './munasakhat.js';
 import { barisSkrip, buatBaris, kalimatSelisihPembulatan, denganHitungan, gabungDan, kalimat, labelHitung, susun, teksKamus, tekankan, type BarisPenjelasan, type JenisLangkah, type Penyusun, type Potongan, type Sisipan } from './segments.js';
 import { istilahNarasi } from './terms.js';
@@ -24,11 +24,20 @@ const langkah = (
 export function babPembukaanSkrip(hasil: HasilMunasakhatOk, sebut: Sebut, penyusun: Penyusun): Bab {
   const [pertama, ...berikutnya] = [hasil.daftarLangkah[0]!.mayit, ...urutanWafatSebenarnya(hasil)];
   const pewaris = sebut(pertama!);
-  const urutan = [pertama!, ...berikutnya].flatMap((id, indeks) => [...(indeks ? [teks(' → ')] : []), sebut(id)]);
+  const daftarKelompok = kelompokWafat(hasil);
+  // Anggota satu kelompok digabung "dan": panah hanya di antara kejadian yang memang berurutan.
+  const urutan = [pertama!, ...berikutnya].flatMap((id, indeks, semua) => {
+    const bersama = indeks > 0 && isSekelompok(daftarKelompok, semua[indeks - 1]!, id);
+    return [...(indeks ? [teks(bersama ? teksKamus(penyusun, 'narasi.umum.penghubung.dan') : ' → ')] : []), sebut(id)];
+  });
   const daftarBaris = [
     langkah(penyusun, 'tanya', 'pembukaan.tanya', { pewaris, berikutnya: gabungDan(penyusun, berikutnya.map(id => [sebut(id)])) }, { urutan }, ['R12-1']),
     langkah(penyusun, 'dasar', 'pembukaan.dasar', { munasakhat: istilahNarasi(penyusun, 'munasakhat') }, {}, ['R12-1']),
     langkah(penyusun, 'logika', 'pembukaan.batas', { pewaris }, { pewaris }, ['R12-1']),
+    ...daftarKelompok.map(({ anggota, keterangan }) => {
+      const siapa = gabungDan(penyusun, anggota.map(id => [sebut(id)]));
+      return langkah(penyusun, 'keluarga', `pembukaan.kelompok_${keterangan}`, { anggota: siapa }, { anggota: siapa }, ['R12-6', keterangan === 'saling_mewarisi' ? 'R13-19' : 'R13-10']);
+    }),
     ...barisKeadaan(penyusun, hasil.keadaan, pewaris),
   ];
   for (const lewat of hasil.jejak.filter(satu => satu.jenis === 'MUNASAKHAT_DILEWATI')) {
@@ -51,12 +60,17 @@ function barisKeadaan(penyusun: Penyusun, keadaan: HasilMunasakhatOk['keadaan'],
   return [langkah(penyusun, 'keluarga', 'pembukaan.keadaan3', {}, {}, refs)];
 }
 
-/** `berikut`: mayit berikutnya (bila ada) untuk jembatan; tanpa itu jembatan menuju hasil akhir. */
-export function babSambungSkrip(gabungan: LangkahGabungan, sebut: Sebut, penyusun: Penyusun, berikut: IdOrang | undefined): Bab {
+/**
+ * `berikut`: mayit berikutnya (bila ada) untuk jembatan; tanpa itu jembatan menuju hasil akhir.
+ * `mayitTilad`: penggabungan ini tharif di dalam mas'alah tilad orang itu [R13-19].
+ * `bersama`: `berikut` wafat bersamaan dengan mayit ini, jadi jembatannya tidak mengurutkan keduanya [R13-10].
+ */
+export function babSambungSkrip(gabungan: LangkahGabungan, sebut: Sebut, penyusun: Penyusun, berikut: IdOrang | undefined,
+  { mayitTilad, bersama }: { mayitTilad?: IdOrang; bersama?: boolean } = {}): Bab {
   const siapa = sebut(gabungan.mayit);
   const { saham, masalah, wafqMasalah, wafqSaham, jamiah } = gabungan;
   const sebelum = jamiah / wafqMasalah;
-  const refs = ['R12-2'];
+  const refs = mayitTilad ? gabungan.refs : ['R12-2'];
   const daftarBaris = [
     langkah(penyusun, 'tanya', 'sambung.tanya', { siapa, saham, sebelum, masalah }, { saham, sebelum, masalah }, refs),
     ...barisHubungan(penyusun, gabungan, siapa, refs),
@@ -78,9 +92,11 @@ export function babSambungSkrip(gabungan: LangkahGabungan, sebut: Sebut, penyusu
       const narasiOrang = susun(penyusun, `narasi.langkah.munasakhat.sambung.${jenisOrang}.narasi`, sisipanOrang);
       return denganHitungan({ ...buatBaris(narasiOrang, refs), jenis: 'hitung' as const, papan: papanOrang }, siapaIni, `${bagian.join(' + ')} = ${rincian.sesudah}`);
     }),
-    berikut
-      ? langkah(penyusun, 'jembatan', 'sambung.jembatan_berikut', { berikut: sebut(berikut) }, { berikut: sebut(berikut) })
-      : langkah(penyusun, 'jembatan', 'sambung.jembatan_akhir', {}, {}),
+    mayitTilad
+      ? langkah(penyusun, 'jembatan', 'sambung.jembatan_tharif', { siapa, mayit: sebut(mayitTilad) }, { mayit: sebut(mayitTilad) }, refs)
+      : berikut
+        ? langkah(penyusun, 'jembatan', bersama ? 'sambung.jembatan_sekelompok' : 'sambung.jembatan_berikut', { berikut: sebut(berikut) }, { berikut: sebut(berikut) })
+        : langkah(penyusun, 'jembatan', 'sambung.jembatan_akhir', {}, {}),
   ];
   return { judul: judul(penyusun, 'penggabungan'), daftarBaris };
 }

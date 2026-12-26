@@ -88,7 +88,7 @@ describe('pilihCatatanKhi: penghalang dan wasiat wajibah', () => {
   });
 
   test('pembunuh → penghalang saja', () => {
-    const masukan = input(graf({ D: wafat('D', 'L'), A1: p('A1', 'L', { idAyah: 'D', membunuhPewaris: true }), A2: p('A2', 'P', { idAyah: 'D' }) }));
+    const masukan = { ...input(graf({ D: wafat('D', 'L'), A1: p('A1', 'L', { idAyah: 'D' }), A2: p('A2', 'P', { idAyah: 'D' }) })), penyebabWafat: { D: ['A1'] } };
     expect(pilih(masukan)).toEqual(['penghalang']);
   });
 });

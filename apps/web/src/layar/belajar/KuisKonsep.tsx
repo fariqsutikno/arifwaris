@@ -162,7 +162,7 @@ export function SesiKuis({ paket, lanjut = false }: { paket: string; lanjut?: bo
     setPosisi(0);
     setPilihan([]);
     setBatasWaktu(modeBaru === 'akhir' ? Date.now() + durasiUjian(soalBaru.length) * 1000 : null);
-    setIdSesi(crypto.randomUUID());
+    setIdSesi(idAcak());
     setUlangiSalah(false);
     setTahap('mengerjakan');
   };

@@ -7,4 +7,21 @@
   body { background: #fff; color: #000; }
   .halaman, main { max-width: none; padding: 0; }
   table, .kartu-utama, .ubin-h { break-inside: avoid; }
+  /* Pohon lebar tidak bisa digulir di kertas. */
+  .wadah-pohon, .pohon-pas { overflow: visible !important; }
+  .pohon-diskala { width: auto !important; height: calc(var(--tinggi-asli) * var(--skala-cetak, 1)) !important; overflow: hidden; }
+  .pohon-diskala>div { transform: scale(var(--skala-cetak, 1)) !important; }
+  /* Dialog yang terbuka mengunci gulir body; tanpa ini cetakannya terpotong satu halaman. */
+  body { overflow: visible !important; }
+  /* Dari layar penuh ada dua cetakan: "Cetak pohon" (hanya pohonnya, utuh) dan laporan lewat Ekspor (tanpa pohon layar penuh). */
+  body:not(.cetak-pohon) .pohon-penuh { display: none; }
+  /* display, bukan visibility: halaman di belakang yang hanya tak terlihat tetap memakan lembar kosong. Pembungkus .pohon-penuh dibiarkan. */
+  body.cetak-pohon :not(:has(.pohon-penuh), .pohon-penuh, .pohon-penuh *) { display: none !important; }
+  body.cetak-pohon .pohon-penuh>:not(.pohon-penuh-panggung) { display: none !important; }
+  body.cetak-pohon :has(.pohon-penuh) { min-height: 0; margin: 0; padding: 0; }
+  .pohon-penuh { position: absolute; inset: 0 0 auto; }
+  .pohon-penuh-atas, .pohon-penuh-petunjuk, .pohon-penuh-legenda { display: none; }
+  .pohon-penuh-panggung { overflow: visible; contain: none; }
+  .pohon-penuh-isi { transform: scale(var(--skala-cetak, 1)) !important; }
+  .pohon-penuh-isi .pohon-baru.pohon-hasil { background: var(--hero-2); }
 }

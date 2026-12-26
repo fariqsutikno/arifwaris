@@ -4,19 +4,20 @@
 //                                                            tidak menghijab siapa pun [R06-6])
 //   sisanya                                               → ahliWaris, lanjut ke tahap hajb.
 
-import type { GrafKeluarga, PeranAhliWaris, IdOrang, StatusOrang, LangkahJejak, Orang, Ruleset } from '../types.js';
+import type { GrafKeluarga, PeranAhliWaris, IdOrang, StatusOrang, LangkahJejak, Orang, PenyebabWafat, Ruleset } from '../types.js';
 
 export function terapkanMawani(
   graf: GrafKeluarga,
   daftarPeran: Record<IdOrang, PeranAhliWaris>,
   ruleset: Ruleset = 'syafii',
+  penyebabWafat?: PenyebabWafat,
 ): { statusOrang: Record<IdOrang, StatusOrang>; jejak: LangkahJejak[] } {
   const statusOrang: Record<IdOrang, StatusOrang> = {};
   const jejak: LangkahJejak[] = [];
 
   for (const [idOrang, peran] of Object.entries(daftarPeran)) {
     const orangIni = graf.orang[idOrang]!;
-    const penghalang = maniDari(orangIni);
+    const penghalang = maniDari(orangIni, adalahPenyebabWafat(penyebabWafat, graf.idPewaris, idOrang));
     if (peran.kunci === 'BUKAN_AHLI_WARIS') {
       statusOrang[idOrang] = terkenaTalakBain(graf, idOrang)
         ? { jenis: 'bukanAhliWaris', alasan: "talak ba'in memutus sebab nikah", rujukanAturan: 'R02-3' }
@@ -39,11 +40,16 @@ export function terapkanMawani(
   return { statusOrang, jejak };
 }
 
-/** Penghalang yang melekat pada orangnya (bab 02); dipakai juga orkestrator dzawil arham sebelum tanzil. */
-export function maniDari(orang: Orang): { mani: 'ikhtilafDin' | 'qatl'; rujukanAturan: 'R02-4' | 'R02-9' } | undefined {
+/** [R02-8] Penghalang qatl hanya berlaku terhadap mayit yang wafat karenanya, bukan terhadap mayit lain. */
+export function adalahPenyebabWafat(penyebabWafat: PenyebabWafat | undefined, mayit: IdOrang, id: IdOrang): boolean {
+  return penyebabWafat?.[mayit]?.includes(id) ?? false;
+}
+
+/** Penghalang seseorang terhadap mayit yang sedang dibagi (bab 02); dipakai juga orkestrator dzawil arham sebelum tanzil. */
+export function maniDari(orang: Orang, menyebabkanWafat: boolean): { mani: 'ikhtilafDin' | 'qatl'; rujukanAturan: 'R02-4' | 'R02-9' } | undefined {
   if (orang.agama === 'nonIslam') return { mani: 'ikhtilafDin', rujukanAturan: 'R02-4' };
   // [R02-9] [SYF] semua bentuk pembunuhan menghalangi.
-  if (orang.membunuhPewaris === true) return { mani: 'qatl', rujukanAturan: 'R02-9' };
+  if (menyebabkanWafat) return { mani: 'qatl', rujukanAturan: 'R02-9' };
   return undefined;
 }
 

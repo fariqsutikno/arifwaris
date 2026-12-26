@@ -30,7 +30,7 @@ it('tombol lanjut tidak pernah nonaktif: diklik saat kurang, alasan diumumkan da
   const status = () => document.querySelector('.bar-bawah [role=status]')!.textContent;
   expect(status()).toBe('');
   fireEvent.click(lanjut);
-  expect(status()).toMatch(/Pilih dulu jenis kelamin/);
+  expect(status()).toMatch(/Jenis kelamin almarhum belum dipilih/);
   expect(screen.getByRole('heading', { name: /laki-laki atau perempuan/i })).toBeTruthy();
   fireEvent.click(screen.getByRole('radio', { name: /Perempuan/ }));
   expect(status()).toBe('');   // tanda hilang begitu isian diubah

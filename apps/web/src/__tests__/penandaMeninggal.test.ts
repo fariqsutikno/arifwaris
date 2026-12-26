@@ -19,7 +19,8 @@ describe('penandaMeninggal', () => {
     const anak = Object.values(graf.orang).find(orang => orang.idAyah === 'PEWARIS')!.id;
     expect(waktuMeninggal(kasus, 'PEWARIS')).toBeNull();
     expect(waktuMeninggal(kasus, anak)).toBeNull();
-    expect(waktuMeninggal(kasus, penghubung)).toBe('lebihDulu');
+    expect(waktuMeninggal(kasus, penghubung)).toBeNull();   // belum ditanya, bukan wafat
+    expect(waktuMeninggal({ ...kasus, jawaban: { dariLuar: 'ya' } }, penghubung)).toBe('lebihDulu');
     expect(waktuMeninggal({ ...kasus, urutanWafat: [anak] }, anak)).toBe('sesudah');
     expect(tahunWafat({ ...kasus, waktu: { [anak]: { wafat: { tahun: 2001, kiraKira: false } } } }, anak)).toBe(2001);
   });

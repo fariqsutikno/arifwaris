@@ -1,9 +1,11 @@
 // Penanda "meninggal" di kotak pohon (C5-3): keterangan kecil di bawah sebutan, bukan coretan nama.
 // Satu sumber untuk semua pohon: waktu meninggal menurut kasus, dan kalimat keterangannya.
 
-import type { IdOrang } from '@waris/engine';
+import { orangDalamKejadian, type IdOrang } from '@waris/engine';
 import type { Kasus } from './kasus';
 import { daftarAlmarhum } from './keadaanOrang';
+import { wajibLengkap } from './layar/wizard/validasi';
+import { TANDA_DARI_LUAR } from '@waris/latihan';
 import { t } from './terjemah';
 
 export type WaktuMeninggal = 'lebihDulu' | 'sesudah' | 'bersamaan' | 'urutanLupa' | 'belumDijawab';
@@ -21,7 +23,7 @@ export function keteranganMeninggal(waktu: WaktuMeninggal, tahun?: number): stri
 export function waktuMeninggal(kasus: Kasus, id: IdOrang): WaktuMeninggal | null {
   if (id === kasus.graf.idPewaris) return null;
   if (kasus.gharqa?.anggota.includes(id)) return kasus.gharqa.keadaan === 'serentak' ? 'bersamaan' : 'urutanLupa';
-  if (kasus.urutanWafat.includes(id) || kasus.wafatSesudahDibagi?.includes(id)) return 'sesudah';
+  if (orangDalamKejadian(kasus.urutanWafat).includes(id) || kasus.wafatSesudahDibagi?.includes(id)) return 'sesudah';
   if (belumDitanya(kasus, id)) return null;
   const orang = kasus.graf.orang[id];
   // Pertanyaan "sebelum atau sesudah" masih menunggu; graf memakai "sebelum" hanya untuk sementara.
@@ -29,13 +31,16 @@ export function waktuMeninggal(kasus: Kasus, id: IdOrang): WaktuMeninggal | null
   return orang?.penghubung || orang?.statusHidup === 'wafat' ? 'lebihDulu' : null;
 }
 
-/** Penghubung di posisi orang tua atau kakek-nenek yang belum dijawab belum diketahui, bukan wafat. */
+/**
+ * Penghubung di posisi orang tua atau kakek-nenek berarti belum dijawab, juga pada susunan cepat lab yang masih
+ * menanyakannya; di kasus lama dari luar isian, berarti tidak disebut karena sudah tiada.
+ */
 function belumDitanya(kasus: Kasus, id: IdOrang): boolean {
-  const { graf, kelompokDijawab } = kasus;
+  const { graf } = kasus;
+  const masihDitanya = wajibLengkap(kasus) || kasus.jawaban?.[TANDA_DARI_LUAR] === 'susunan';
+  if (!masihDitanya || !graf.orang[id]?.penghubung) return false;
   const orangTua = (ids: Array<IdOrang | undefined>) => ids.flatMap(satu => [graf.orang[satu ?? '']?.idAyah, graf.orang[satu ?? '']?.idIbu]);
-  return !!kelompokDijawab && !!graf.orang[id]?.penghubung && daftarAlmarhum(kasus).some(milik =>
-    (orangTua([milik]).includes(id) && !kelompokDijawab[milik]?.includes('orangTua'))
-    || (orangTua(orangTua([milik])).includes(id) && !kelompokDijawab[milik]?.includes('kakekNenek')));
+  return daftarAlmarhum(kasus).some(milik => orangTua([milik]).includes(id) || orangTua(orangTua([milik])).includes(id));
 }
 
 export const tahunWafat = (kasus: Kasus, id: IdOrang): number | undefined => kasus.waktu?.[id]?.wafat?.tahun;

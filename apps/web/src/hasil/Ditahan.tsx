@@ -103,6 +103,7 @@ function teksTaqdir(nilai: NilaiTaqdir, khuntsa: boolean, { tanpaBatas, lakiDipi
     case 'pr': return khuntsa ? t('hasil.titipan.taqdir_khuntsa_pr') : t('hasil.titipan.taqdir_pr');
     case 'duaLk': return tanpaBatas ? t('hasil.titipan.taqdir_lk_berbilang') : t('hasil.titipan.taqdir_dua_lk');
     case 'duaPr': return tanpaBatas ? t('hasil.titipan.taqdir_pr_berbilang') : t('hasil.titipan.taqdir_dua_pr');
+    case 'tepatDuaPr': return t('hasil.titipan.taqdir_dua_pr');
     case 'lkPr': return t('hasil.titipan.taqdir_lk_pr');
   }
 }
@@ -187,6 +188,13 @@ export function TabelPerHarta({ graf, ringkasan, daftarHarta, sembunyiNominal, s
                 </tr>
               );
             })}
+            {ringkasan.gharqa?.sisa.filter(sisa => (harta.saham[sisa.id] ?? 0n) > 0n).map(sisa => (
+              <tr key={sisa.id}>
+                <td className="kiri">{sisa.judul}<small>{sisa.keterangan}</small></td>
+                <td className="angka">{angka(String(harta.saham[sisa.id]))}</td>
+                <td className="uang">{uangAtau(harta.nominal[sisa.id] ?? 0n, sembunyiNominal)}</td>
+              </tr>
+            ))}
             {harta.nominalMauquf > 0n && <tr className="baris-ditahan-tabel"><td className="kiri">{t('hasil.ditahan.ditahan')}</td><td /><td className="uang">{uangAtau(harta.nominalMauquf, sembunyiNominal)}</td></tr>}
           </tbody>
         </table>
@@ -229,6 +237,12 @@ export function UbinKemungkinanUrutan({ graf, ringkasan, sembunyiNominal, saatPi
                 </tr>
               );
             })}
+            {ringkasan.gharqa?.sisa.map(sisa => (
+              <tr key={sisa.id}>
+                <td className="kiri">{sisa.judul}<small>{sisa.keterangan}</small></td>
+                {skenario.map((sk, indeks) => <td key={indeks} className="uang">{uangAtau(total(sk.harta, sisa.id), sembunyiNominal)}</td>)}
+              </tr>
+            ))}
           </tbody>
         </table>
       </div>

@@ -3,13 +3,14 @@
 // lewat ubah(); penurunan ke engine dikerjakan reducer (turunkanDariWaktu). Menurut urutan baku tidak mungkin menikah atau
 // bercerai sesudah salah satu pasangan wafat, jadi pilihan waktunya menyaring keduanya.
 
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import type { IdOrang } from '@waris/engine';
 import type { Kasus, Peristiwa } from '../../kasus';
 import { daftarAlmarhum, namaJelas } from '../../keadaanOrang';
 import { nomorKembar } from '../../latihan';
 import { t } from '../../terjemah';
 import { Tombol } from '../../ui/komponen';
+import { gulirKe } from '../keluarga/gulir';
 
 interface Props { kasus: Kasus; ubah: (f: (k: Kasus) => Kasus) => void; saatTutup: () => void }
 type Jenis = Peristiwa['jenis'];
@@ -22,7 +23,12 @@ export function FormPeristiwa({ kasus, ubah, saatTutup }: Props) {
   const [siapa, setSiapa] = useState<IdOrang>();
   const [pasangan, setPasangan] = useState<IdOrang>();
   const [kapan, setKapan] = useState<IdOrang>();
-  const [belumDipilih, setBelumDipilih] = useState(false);
+  // Jumlah ketukan Simpan yang tertahan; tiap ketukan memindahkan fokus lagi.
+  const [belumDipilih, setBelumDipilih] = useState(0);
+
+  const pilihanRef = useRef<HTMLDivElement>(null);
+  // Sesudah render, supaya pembaca layar sudah mendapat tanda galatnya saat fokus pindah.
+  useEffect(() => { if (belumDipilih) { pilihanRef.current?.focus(); gulirKe(pilihanRef.current); } }, [belumDipilih]);
 
   const adaPasangan = !!jenis && jenis !== 'lahir';
   const urutan: Langkah[] = ['jenis', 'siapa', ...(adaPasangan ? ['pasangan' as const] : []), 'kapan'];
@@ -36,20 +42,22 @@ export function FormPeristiwa({ kasus, ubah, saatTutup }: Props) {
   const idPasangan = pasangan && calonPasangan.includes(pasangan) ? pasangan : undefined;
   const sesudahWafat = kapan && calonWaktu.includes(kapan) ? kapan : undefined;
 
-  const maju = () => { setBelumDipilih(false); setPosisi(posisi + 1); };
+  const maju = () => { setBelumDipilih(0); setPosisi(posisi + 1); };
   const pilihLalu = (aturNilai: () => void) => { aturNilai(); maju(); };
-  const mundur = () => { setBelumDipilih(false); setPosisi(posisi - 1); };
+  const mundur = () => { setBelumDipilih(0); setPosisi(posisi - 1); };
   const simpan = () => {
-    if (!jenis || !siapa || !sesudahWafat || (adaPasangan && !idPasangan)) { setBelumDipilih(true); return; }
+    if (!jenis || !siapa || !sesudahWafat || (adaPasangan && !idPasangan)) { setBelumDipilih(kali => kali + 1); return; }
     const baru: Peristiwa = jenis === 'lahir' ? { jenis, idOrang: siapa, sesudahWafat } : { jenis, idOrang: siapa, idPasangan: idPasangan!, sesudahWafat };
     ubah(k => ({ ...k, peristiwa: [...(k.peristiwa ?? []), baru] }));
     saatTutup();
   };
 
+  // Hanya langkah "kapan" yang punya tombol Simpan, jadi hanya pilihannya yang bisa ditagih.
   const daftar = (tanya: string, terpilih: string | undefined, pilihan: Array<[string, string]>, saatPilih: (id: string) => void) => (
     <>
       <h3 id="tanya-kejadian" className="tanya-kejadian">{tanya}</h3>
-      <div className="daftar-pintu" role="radiogroup" aria-labelledby="tanya-kejadian">
+      <div ref={pilihanRef} className={belumDipilih ? 'daftar-pintu galat' : 'daftar-pintu'} role="radiogroup" aria-labelledby="tanya-kejadian"
+        {...(belumDipilih ? { 'aria-invalid': true, 'aria-describedby': 'kejadian-galat', tabIndex: -1 } : {})}>
         {pilihan.map(([id, label]) => (
           <button key={id} type="button" role="radio" aria-checked={terpilih === id} className="pilihan-pintu" onClick={() => saatPilih(id)}>
             <i aria-hidden="true" /><span>{label}</span>
@@ -73,9 +81,9 @@ export function FormPeristiwa({ kasus, ubah, saatTutup }: Props) {
       {langkah === 'siapa' && daftar(t('hitung.periksa.peristiwa_siapa'), siapa, orang.map(orangSebagai), id => pilihLalu(() => setSiapa(id)))}
       {langkah === 'pasangan' && daftar(t('hitung.periksa.pasangan_siapa'), idPasangan, calonPasangan.map(orangSebagai), id => pilihLalu(() => setPasangan(id)))}
       {langkah === 'kapan' && <>
-        {daftar(t('hitung.periksa.peristiwa_kapan'), sesudahWafat, calonWaktu.map(waktuSebagai), id => { setBelumDipilih(false); setKapan(id); })}
+        {daftar(t('hitung.periksa.peristiwa_kapan'), sesudahWafat, calonWaktu.map(waktuSebagai), id => { setBelumDipilih(0); setKapan(id); })}
         <p className="kecil redup">{t('hitung.periksa.peristiwa_keterangan')}</p>
-        {belumDipilih && <p className="pesan-galat">{t('hitung.periksa.kejadian_pilih_dulu')}</p>}
+        {belumDipilih > 0 && <p className="pesan-galat" id="kejadian-galat">{t('hitung.periksa.kejadian_pilih_kapan')}</p>}
       </>}
       <div className="deret antar">
         <button type="button" className="tautan" onClick={saatTutup}>{t('hitung.periksa.batal')}</button>

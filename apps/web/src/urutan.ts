@@ -1,14 +1,22 @@
 // Urutan wafat lewat pertanyaan berpasangan "Siapa yang wafat lebih dulu: A atau B?" (riset 7.3 L4).
 // Orang baru hanya dibanding dengan yang wafat sesudah almarhum babaknya; pencarian biner, jadi n orang ≈ log₂(n+1) pertanyaan.
 
-import type { IdOrang } from '@waris/engine';
+import { orangDalamKejadian, type IdOrang, type KejadianWafat } from '@waris/engine';
 import type { Kasus } from './kasus';
 
+/** Posisi kejadian yang memuat orang itu di urutan wafat; -1 = tidak ada (termasuk almarhum pertama). */
+export const posisiWafat = (urutanWafat: KejadianWafat[], id: IdOrang): number =>
+  urutanWafat.findIndex(kejadian => orangDalamKejadian([kejadian]).includes(id));
+
+/** Satu orang yang mewakili kejadian saat dibandingkan: semua anggota kelompok wafat pada waktu yang sama. */
+export const wakilKejadian = (kejadian: KejadianWafat): IdOrang => orangDalamKejadian([kejadian])[0]!;
+
+/** `awal`, `bawah`, `atas` = posisi kejadian di urutan wafat; `calon` = wakil tiap kejadian. */
 export interface Sisipan { calon: IdOrang[]; awal: number; bawah: number; atas: number }
 
 export function mulaiSisip(kasus: Kasus, idMayitBabak: IdOrang): Sisipan {
-  const awal = idMayitBabak === kasus.graf.idPewaris ? 0 : kasus.urutanWafat.indexOf(idMayitBabak) + 1;
-  const calon = kasus.urutanWafat.slice(awal);
+  const awal = posisiWafat(kasus.urutanWafat, idMayitBabak) + 1;
+  const calon = kasus.urutanWafat.slice(awal).map(wakilKejadian);
   return { calon, awal, bawah: 0, atas: calon.length };
 }
 
