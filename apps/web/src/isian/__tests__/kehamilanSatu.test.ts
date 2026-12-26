@@ -122,6 +122,14 @@ describe('laki-laki yang baru ditawarkan membuka ulang pertanyaan [R13-1]', () =
     expect(Object.values(hamil.dikandungSetelahWafat ?? {})).toEqual([saudara]);
   });
 
+  test('kartu tengah yang hanya menawarkan perempuan yang tercatat tidak menyangkal janin perempuan lain', () => {
+    const { kasus, id: [ayah, ibu, , umar] } = susun(ahmad(), [PW, 'AYAH', 'sesudah'], [PW, 'IBU'], [PW, 'SAUDARA_KANDUNG'], [PW, 'ANAK_LK', 'sesudah', { nama: 'Umar' }]);
+    const selesai = lengkapi(kasus);
+    expect(hamilDi(selesai, ayah).calon).toEqual([ibu]);
+    const hamil = rapikan(selesai, k => centangHamil(k, umar!, PW));
+    expect(Object.values(hamil.dikandungSetelahWafat ?? {})).toEqual([]);
+  });
+
   test('kasus tersimpan tanpa catatan tawaran tidak ditagih ulang; begitu dibuka di isian, laki-laki berikutnya ditanyakan', () => {
     const { kasus } = adaIbu();
     const lama: Kasus = { ...kasus, jawaban: tanpaCatatanTawaran(kasus.jawaban!) };

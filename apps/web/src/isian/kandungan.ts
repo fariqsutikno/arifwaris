@@ -5,7 +5,7 @@ import type { IdOrang, Orang } from '@waris/engine';
 import type { Kasus } from '../kasus';
 import { daftarPemilikHarta } from '../keadaanDasar';
 import { t } from '../terjemah';
-import { idKehamilan, kartuPenyebut, sudahWafatSaat, tandaHamil, tandaJaninLain } from './kerabat';
+import { idKehamilan, kartuPenyebut, sudahWafatSaat, tandaCalonAyahDicatat, tandaDisebut, tandaHamil, tandaJaninLain } from './kerabat';
 import { sebutan } from './sebutan';
 
 export function selaraskanKandungan(kasus: Kasus): Kasus {
@@ -44,7 +44,11 @@ function belumDikandungSaat(kasus: Kasus, { id, idIbu, idAyah }: Orang, mengakui
   const giliran = (mayit: IdOrang) => sudahWafatSaat(kasus, mayit).size;
   const pertama = Math.min(...mengakui.map(giliran));
   // Kartu ayahnya sendiri menanyakan perempuan yang hamil dari kerabatnya, bukan dari dia, jadi tidak berkata apa-apa tentang janin ini.
-  const menyangkal = (mayit: IdOrang) => (disebutLewatAyah(kasus, id) ? mayit !== idAyah && !!kasus.jawaban?.[idKehamilan(mayit)]
+  const menyangkal = (mayit: IdOrang) => (disebutLewatAyah(kasus, id) ? mayit !== idAyah && terjawabTentangTakTercatat(kasus, mayit)
     : kasus.jawaban?.[tandaHamil(mayit, idIbu!)] === 'tidak');
   return daftarPemilikHarta(kasus).filter(mayit => giliran(mayit) < pertama && menyangkal(mayit)).at(-1);
 }
+
+/** Kartu itu menjawab tentang perempuan yang tidak tercatat, bukan hanya tentang istri atau ibu yang ada di daftarnya. */
+const terjawabTentangTakTercatat = ({ jawaban = {} }: Kasus, mayit: IdOrang): boolean => !!jawaban[idKehamilan(mayit)]
+  && (!jawaban[tandaCalonAyahDicatat(mayit)] || Object.keys(jawaban).some(kunci => kunci.startsWith(tandaDisebut(mayit, ''))));
