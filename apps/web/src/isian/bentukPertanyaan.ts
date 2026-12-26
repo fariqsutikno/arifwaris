@@ -5,7 +5,7 @@ import type { IdOrang, KunciAhliWaris } from '@waris/engine';
 import { TANDA_DARI_LUAR, type Kasus } from '../kasus';
 import { keadaanTerpilih } from '../keadaanBaris';
 import { t } from '../terjemah';
-import { janinLainDari, kartuPenyebut, orangTetap, tandaHamil, tentangKehamilan } from './kerabat';
+import { janinLainDari, kartuPenyebut, orangTetap, tandaCalonAyahDicatat, tandaDisebut, tandaHamil, tentangKehamilan } from './kerabat';
 import { daftarAlmarhum } from '../keadaanDasar';
 import { gabung, kapital, KEADAAN_RINGKAS, sebutan, tampilkan, type Tampilan } from './sebutan';
 import { perluDitanya } from './siapaDitanya';
@@ -221,16 +221,18 @@ export function nilaiPilihan(kasus: Kasus, p: Pick<Pertanyaan, 'id' | 'calon'>):
 }
 
 /**
- * Jawaban hanya berlaku bila semua perempuan di daftarnya sudah ditawarkan waktu dijawab; yang dicatat belakangan membuatnya
- * ditanyakan lagi. Kasus lama menjawab tiap perempuan tersendiri, tanpa jawaban untuk seluruh keluarga.
+ * Jawaban hanya berlaku bila semua orang di daftarnya sudah ditawarkan waktu dijawab; yang muncul belakangan membuatnya
+ * ditanyakan lagi. Kasus lama menjawab tiap perempuan tersendiri, atau tidak mencatat laki-laki mana yang ditawarkan.
  */
 function nilaiKehamilan(kasus: Kasus, p: Pick<Pertanyaan, 'id' | 'milik' | 'calon'>): 'ada' | 'tidak' | undefined {
   const jawaban = kasus.jawaban ?? {};
   const calon = p.calon ?? [];
-  const perempuan = calon.filter(id => kasus.graf.orang[id]!.jenisKelamin === 'P');
-  const isianLama = jawaban[TANDA_DARI_LUAR] === 'ya' && perempuan.length > 0;
-  if (!jawaban[p.id] && !isianLama && perempuan.length < calon.length) return undefined;
-  if (perempuan.some(id => !jawaban[tandaHamil(p.milik, id)])) return undefined;
+  const adalahPerempuan = (id: IdOrang) => kasus.graf.orang[id]!.jenisKelamin === 'P';
+  const calonAyahDicatat = !!jawaban[tandaCalonAyahDicatat(p.milik)];
+  const sudahDitawarkan = (id: IdOrang) => (adalahPerempuan(id) ? !!jawaban[tandaHamil(p.milik, id)] : !calonAyahDicatat || !!jawaban[tandaDisebut(p.milik, id)]);
+  if (!calon.every(sudahDitawarkan)) return undefined;
+  const cukupPerPerempuan = !calonAyahDicatat && (calon.every(adalahPerempuan) || (jawaban[TANDA_DARI_LUAR] === 'ya' && calon.some(adalahPerempuan)));
+  if (!jawaban[p.id] && !cukupPerPerempuan) return undefined;
   return jawaban[p.id] === 'ada' || dicentang(kasus, p).length ? 'ada' : 'tidak';
 }
 

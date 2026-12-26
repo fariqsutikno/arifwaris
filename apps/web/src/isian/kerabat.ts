@@ -90,8 +90,10 @@ export const tandaHamil = (milik: IdOrang, idIbu: IdOrang): string => `hamil:${m
 /** Di `jawaban`: istri ini baru tercatat sesudah "istri lain" suaminya dicentang ('tanya'), dan apakah mereka dua orang ('lain'). */
 export const tandaKehamilanSama = (milik: IdOrang, idIbu: IdOrang): string => `kehamilanSama:${milik}:${idIbu}`;
 
-/** Di `jawaban`: `idAyah` dicentang di kartu `milik`. Disimpan per kartu, karena janinnya satu tetapi bisa disebut di beberapa kartu. */
+/** Di `jawaban`: 'ya' = `idAyah` dicentang di kartu `milik`, 'tidak' = ditawarkan tetapi tidak dicentang. Disimpan per kartu, karena janinnya satu tetapi bisa disebut di beberapa kartu. */
 export const tandaDisebut = (milik: IdOrang, idAyah: IdOrang): string => `janinDari:${milik}:${idAyah}`;
+/** Di `jawaban`: kartu `milik` mencatat tiap laki-laki yang ditawarkannya. Kasus yang lebih lama tidak punya catatan itu, dan tidak boleh ditagih ulang karenanya. */
+export const tandaCalonAyahDicatat = (milik: IdOrang): string => `calonAyahDicatat:${milik}`;
 export const kartuPenyebut = (kasus: Kasus, idAyah: IdOrang): IdOrang[] => daftarPemilikHarta(kasus)
   .filter(milik => kasus.jawaban?.[idKehamilan(milik)] === 'ada' && kasus.jawaban[tandaDisebut(milik, idAyah)] === 'ya');
 
