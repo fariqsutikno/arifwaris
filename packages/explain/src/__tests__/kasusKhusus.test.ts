@@ -32,6 +32,7 @@ describe('Penjelasan taqdir', () => {
     const penjelasan = taqdir('H1-SYF');
     expect(judul(penjelasan)).toEqual(['Ahli waris yang belum pasti', 'Semua kemungkinan', 'Yang dibagi sekarang']);
     expect(penjelasan.daftarBagian[1]!.daftarBab).toHaveLength(4);
+    expect(teksBagian(penjelasan, 0)[1]).toContain('seluruh bagiannya ditahan sampai ia lahir');
     expect(teksBagian(penjelasan, 1)[0]).toBe('Jika janin yang dikandung ibu lahir tidak hidup:');
     expect(teksBagian(penjelasan, 2)).toEqual([
       'Ibu menerima bagian terkecilnya: 3/18 = Rp 1.200.000.',
@@ -126,6 +127,10 @@ test('[R13-22] kakek, saudara kandung, janin sebapak: saudara menerima bagian te
   const hasil = hitungTaqdir({ ...dasar, graf, tirkah: { ...SEJUTA, kotor: 720n } });
   if (hasil.status !== 'OK') throw new Error(hasil.status);
   const penjelasan = jelaskanTaqdir(hasil, graf, { kamus: kamusSnapshot });
+  const kalimatJanin = 'Janin yang dikandung Aisyah masih dalam kandungan (haml). Ia tidak mendapat bagian pada kemungkinan mana pun, tetapi kelahirannya dapat mengubah bagian ahli waris lain. '
+    + 'Jadi kalau ada yang ditahan, itu bagian mereka yang belum pasti, bukan bagian janin.';
+  expect(teksBagian(penjelasan, 0)[1]).toBe(kalimatJanin);
+  expect(susunLinimasaTaqdir(hasil, graf, { kamus: kamusSnapshot }).tahap[0]!.langkah.map(langkah => keTeksBiasa(langkah.narasi))).toContain(kalimatJanin);
   expect(teksBagian(penjelasan, 2)).toEqual([
     'Kakek menerima bagian terkecilnya: 10/30 = Rp 240.',
     'Saudara laki-laki kandung menerima bagian terkecilnya: 15/30 = Rp 360.',

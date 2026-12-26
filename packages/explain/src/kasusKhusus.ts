@@ -51,7 +51,7 @@ function pembukaanTaqdir(hasil: TaqdirOk, graf: GrafKeluarga, sebut: Sebut, peny
   ];
   for (const id of sumber) {
     const jenis = graf.orang[id]!.khuntsa ? 'khuntsa' : JENIS_SUMBER[graf.orang[id]!.statusHidup as keyof typeof JENIS_SUMBER];
-    daftarBaris.push(buatBaris(taqdir(penyusun, `pembukaan.${jenis}`, { siapa: sebut(id), istilah: istilahNarasi(penyusun, jenis === 'khuntsa' ? 'khuntsa-musykil' : jenis) }), [], [id]));
+    daftarBaris.push(buatBaris(taqdir(penyusun, `pembukaan.${kunciPembukaan(hasil, jenis, id)}`, { siapa: sebut(id), istilah: istilahNarasi(penyusun, jenis === 'khuntsa' ? 'khuntsa-musykil' : jenis) }), [], [id]));
   }
   for (const langkah of hasil.jejak) {
     if (langkah.jenis !== 'TAQDIR_LEBUR') continue;
@@ -121,6 +121,12 @@ export function teksTaqdir(penyusun: Penyusun, graf: GrafKeluarga, taqdirIni: Re
     const jenis = graf.orang[id]!.khuntsa ? 'khuntsa' : JENIS_SUMBER[graf.orang[id]!.statusHidup as keyof typeof JENIS_SUMBER];
     return taqdir(penyusun, `nilai.${jenis}.${nilai.replace(/[A-Z]/g, huruf => `_${huruf.toLowerCase()}`)}`, { siapa: sebut(id) });
   }));
+}
+
+/** Janin yang tidak mendapat bagian di semua kemungkinan (mis. sebapak terhalang saudara kandung [R13-22]) tidak punya bagian untuk ditahan. */
+export function kunciPembukaan(hasil: TaqdirOk, jenis: 'haml' | 'mafqud' | 'khuntsa', id: IdOrang): string {
+  const mendapat = hasil.daftarDunia.some(dunia => (dunia.saham[id] ?? 0n) > 0n || dunia.kelompok.some(kelompok => kelompok.anggota.includes(id)));
+  return jenis === 'haml' && !mendapat ? 'haml_tanpa_bagian' : jenis;
 }
 
 /** Orang belum pasti yang ikut ditimbang engine; yang bukan calon ahli waris (mis. janin yang dikandung sesudah pewaris wafat [R13-1]) tidak disebut. */

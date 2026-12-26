@@ -39741,6 +39741,13 @@
    "id": "+{jumlah} orang lagi",
    "ar": null,
    "versiTerbit": 873
+  },
+  {
+   "kunci": "narasi.taqdir.pembukaan.haml_tanpa_bagian",
+   "halaman": "narasi",
+   "id": "{siapa} masih dalam kandungan ({istilah}). Ia tidak mendapat bagian pada kemungkinan mana pun, tetapi kelahirannya dapat mengubah bagian ahli waris lain. Jadi kalau ada yang ditahan, itu bagian mereka yang belum pasti, bukan bagian janin.",
+   "ar": null,
+   "versiTerbit": 873
   }
  ]
 }

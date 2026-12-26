@@ -6,7 +6,7 @@ import type { GrafKeluarga, IdOrang } from '@waris/engine';
 import type { Bab } from './cerita.js';
 import { rupiah } from './format.js';
 import {
-  JENIS_SUMBER, adaBagianTurunan, adaKemungkinanLuar, barisPemberian, daftarSumber, namaMadzhab, refsPemberian, teksTaqdir, type TaqdirOk,
+  JENIS_SUMBER, adaBagianTurunan, adaKemungkinanLuar, barisPemberian, daftarSumber, kunciPembukaan, namaMadzhab, refsPemberian, teksTaqdir, type TaqdirOk,
 } from './kasusKhusus.js';
 import { sebutPenerima } from './munasakhat.js';
 import { barisSkrip, buatBaris, kalimatSelisihPembulatan, denganHitungan, gabungDan, kalimat, labelHitung, susun, teksKamus, tekankan, type BarisPenjelasan, type JenisLangkah, type Penyusun, type Potongan, type Sisipan } from './segments.js';
@@ -36,7 +36,7 @@ export function babBelumPastiSkrip(hasil: TaqdirOk, graf: GrafKeluarga, sebut: S
   }
   for (const id of sumber) {
     const jenis = graf.orang[id]!.khuntsa ? 'khuntsa' : JENIS_SUMBER[graf.orang[id]!.statusHidup as keyof typeof JENIS_SUMBER];
-    daftarBaris.push(langkahLama(penyusun, 'keluarga', `pembukaan.${jenis}`, { siapa: sebut(id), istilah: istilahNarasi(penyusun, jenis === 'khuntsa' ? 'khuntsa-musykil' : jenis) }, [], [id]));
+    daftarBaris.push(langkahLama(penyusun, 'keluarga', `pembukaan.${kunciPembukaan(hasil, jenis, id)}`, { siapa: sebut(id), istilah: istilahNarasi(penyusun, jenis === 'khuntsa' ? 'khuntsa-musykil' : jenis) }, [], [id]));
   }
   for (const satu of hasil.jejak) {
     if (satu.jenis !== 'TAQDIR_LEBUR') continue;
