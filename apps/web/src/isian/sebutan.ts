@@ -113,25 +113,54 @@ const sebutanHubungan = sekali((kasus: Kasus, id): string => {
 
 const tanpaHubungan = (label: string) => label === t('hitung.kerabat') || label.startsWith(`${t('hitung.kerabat')} `);
 
+/** Menyebut orang lain sebagai rujukan, dan apakah ia boleh dijadikan rujukan. */
+interface Perujuk { sebut: (kasus: Kasus, id: IdOrang) => string; boleh: (kasus: Kasus, rujukan: IdOrang, yangDisebut: IdOrang) => boolean; lewatPenghubung: boolean }
+
 /** Dua orang tanpa nama tidak boleh bersebutan sama. */
-const sebutanUnik = sekali((kasus: Kasus, id): string => {
+function susunSebutanUnik(kasus: Kasus, id: IdOrang, perujuk: Perujuk): string {
   const { orang } = kasus.graf;
   const dasar = sebutanHubungan(kasus, id);
   if (orang[id]!.nama?.trim()) return dasar;
   // Cucu dari dua anak perempuan bersebutan sama terhadap almarhum; orang tuanya yang membedakan.
-  if (tanpaHubungan(dasar) || disebutLewatOrangTua(kasus.graf, kasus.graf.idPewaris, id)) return sebutanLewatKerabat(kasus, id) ?? dasar;
+  if (tanpaHubungan(dasar) || disebutLewatOrangTua(kasus.graf, kasus.graf.idPewaris, id)) return sebutanLewatKerabat(kasus, id, perujuk) ?? dasar;
   const mayit = mayitDisebut(kasus, id);
   const kembar = Object.keys(orang).filter(lain => !orang[lain]!.nama?.trim() && !orang[lain]!.penghubung && orang[lain]!.statusHidup !== 'dalamKandungan'
     && sebutanHubungan(kasus, lain) === dasar && mayitDisebut(kasus, lain) === mayit);
   const bernomor = kembar.length > 1 ? sebutanKe(dasar, kembar.indexOf(id) + 1) : dasar;
-  return mayit ? sebutanDari(bernomor, sebutanUnik(kasus, mayit)) : bernomor;
-});
+  return mayit ? sebutanDari(bernomor, perujuk.sebut(kasus, mayit)) : bernomor;
+}
+
+class SebutanBerputar extends Error {}
+
+function buatPenyebut(aturan: Omit<Perujuk, 'sebut'>, saatBerputar: (kasus: Kasus, id: IdOrang) => string): Perujuk['sebut'] {
+  const sedangDisebut = new Set<IdOrang>();
+  const sebut: Perujuk['sebut'] = sekali((kasus: Kasus, id): string => {
+    if (sedangDisebut.has(id)) return saatBerputar(kasus, id);
+    sedangDisebut.add(id);
+    try { return susunSebutanUnik(kasus, id, { sebut, ...aturan }); } finally { sedangDisebut.delete(id); }
+  });
+  return sebut;
+}
+
+const sebutanLangsung = buatPenyebut({ boleh: () => true, lewatPenghubung: false }, () => { throw new SebutanBerputar(); });
+/** Yang hanya tersambung ke keluarga lewat orang ini (ayah keponakan yang dicatat sebagai kakek anaknya) tidak dipakai merujuknya. */
+const sebutanMemutar = buatPenyebut({ boleh: (kasus, rujukan, yangDisebut) => tersambungTanpa(kasus.graf, rujukan, yangDisebut), lewatPenghubung: true }, (kasus, id) => sebutanHubungan(kasus, id));
+
+/** Dua orang bisa saling merujuk; hanya saat itu rujukannya disaring, supaya sebutan yang lain tidak berubah. */
+function sebutanUnik(kasus: Kasus, id: IdOrang): string {
+  try {
+    return sebutanLangsung(kasus, id);
+  } catch (galat) {
+    if (!(galat instanceof SebutanBerputar)) throw galat;
+    return sebutanMemutar(kasus, id);
+  }
+}
 
 /**
  * Orang yang bukan ahli waris almarhum pertama (bibi, anak dari anak perempuan) disebut lewat almarhum lain atau orang tuanya, bukan "Kerabat".
  * Almarhum hanya disebut lewat almarhum sebelumnya, supaya dua orang tidak saling menunggu sebutan.
  */
-function sebutanLewatKerabat(kasus: Kasus, id: IdOrang): string | undefined {
+function sebutanLewatKerabat(kasus: Kasus, id: IdOrang, { sebut, boleh, lewatPenghubung }: Perujuk): string | undefined {
   const { graf } = kasus;
   const urutan = orangDalamKejadian(kasus.urutanWafat);
   const giliran = urutan.indexOf(id);
@@ -147,20 +176,20 @@ function sebutanLewatKerabat(kasus: Kasus, id: IdOrang): string | undefined {
   const pasangan = pasanganDari(kasus, id);
   // Terhadap almarhum mana pun labelnya "Janin", jadi janin hanya boleh disebut lewat orang tuanya sendiri.
   const rujukan = orangTuaDekat || adalahJanin ? [] : [...sebelumnya].sort((a, b) => Number(pasangan.includes(b)) - Number(pasangan.includes(a)));
-  for (const mayit of rujukan.filter(lain => !menungguDia(lain))) {
+  for (const mayit of rujukan.filter(lain => !menungguDia(lain) && boleh(kasus, lain, id))) {
     const label = labelOrangChecklist(graf, mayit, id);
-    if (!tanpaHubungan(label)) return sebutanDari(label, sebutanUnik(kasus, mayit));
+    if (!tanpaHubungan(label)) return sebutanDari(label, sebut(kasus, mayit));
   }
   // Almarhum hanya boleh disebut lewat orang tua yang sebutannya tidak balik merujuk ke dia ("Ibu dari X" ↔ "Anak dari Y").
   const punyaSebutanSendiri = (satu: IdOrang) =>
     !!graf.orang[satu]!.nama || [graf.idPewaris, ...sebelumnya].some(mayit => mayit === satu || !tanpaHubungan(labelOrangChecklist(graf, mayit, satu)));
-  const orangTua = [orangTuaDekat, idAyah, idIbu].find(satu => satu && !graf.orang[satu]!.penghubung && (giliran < 0 || punyaSebutanSendiri(satu)));
+  const orangTua = [orangTuaDekat, idAyah, idIbu].find(satu => satu && (lewatPenghubung || !graf.orang[satu]!.penghubung) && boleh(kasus, satu, id) && (giliran < 0 || punyaSebutanSendiri(satu)));
   if (!orangTua) {
     // Urutan wafat bisa menaruhnya sebelum satu-satunya orang yang menghubungkannya (ibu atau saudara seibu istri yang wafat
     // lebih dulu daripada istri itu), jadi terakhir dicoba lewat almarhum sesudahnya dan lewat anaknya.
-    for (const mayit of [...urutan.slice(giliran + 1), ...anakDari(kasus, id)].filter(lain => punyaSebutanSendiri(lain) && !menungguDia(lain))) {
+    for (const mayit of [...urutan.slice(giliran + 1), ...anakDari(kasus, id)].filter(lain => boleh(kasus, lain, id) && punyaSebutanSendiri(lain) && !menungguDia(lain))) {
       const label = labelOrangChecklist(graf, mayit, id);
-      if (!tanpaHubungan(label)) return sebutanDari(label, sebutanUnik(kasus, mayit));
+      if (!tanpaHubungan(label)) return sebutanDari(label, sebut(kasus, mayit));
     }
     return undefined;
   }
@@ -170,11 +199,23 @@ function sebutanLewatKerabat(kasus: Kasus, id: IdOrang): string | undefined {
     : anakDari(kasus, orangTua).filter(satu => (khuntsa ? !!graf.orang[satu]!.khuntsa : !graf.orang[satu]!.khuntsa && graf.orang[satu]!.jenisKelamin === jenisKelamin)))
     .filter(satu => !graf.orang[satu]!.nama);
   const anak = adalahJanin ? t('hitung.nama.janin') : khuntsa ? t('hitung.nama.anak_khuntsa') : jenisKelamin === 'L' ? t('hitung.anak_laki_laki') : t('hitung.anak_perempuan');
-  return sebutanDari(sejenis.length > 1 ? sebutanKe(anak, sejenis.indexOf(id) + 1) : anak, sebutanUnik(kasus, orangTua));
+  return sebutanDari(sejenis.length > 1 ? sebutanKe(anak, sejenis.indexOf(id) + 1) : anak, sebut(kasus, orangTua));
 }
 
 const janinDari = (graf: Kasus['graf'], id: IdOrang): IdOrang[] =>
   Object.values(graf.orang).filter(o => o.statusHidup === 'dalamKandungan' && (o.idAyah === id || o.idIbu === id)).map(o => o.id);
+
+/** Masih tersambung ke almarhum pertama (lewat orang tua, anak, atau pernikahan) tanpa melewati `tanpa`. */
+function tersambungTanpa({ orang, pernikahan, idPewaris }: Kasus['graf'], dari: IdOrang, tanpa: IdOrang): boolean {
+  const terjangkau = new Set([dari]);
+  for (const id of terjangkau) {
+    const tetangga = [orang[id]?.idAyah, orang[id]?.idIbu,
+      ...Object.values(orang).filter(satu => satu.idAyah === id || satu.idIbu === id).map(satu => satu.id),
+      ...pernikahan.flatMap(n => (n.idSuami === id ? [n.idIstri] : n.idIstri === id ? [n.idSuami] : []))];
+    tetangga.forEach(satu => { if (satu && satu !== tanpa) terjangkau.add(satu); });
+  }
+  return terjangkau.has(idPewaris);
+}
 
 function adalahKeturunan(graf: Kasus['graf'], id: IdOrang, leluhur: IdOrang): boolean {
   return [graf.orang[id]?.idAyah, graf.orang[id]?.idIbu].some(induk => !!induk && (induk === leluhur || adalahKeturunan(graf, induk, leluhur)));

@@ -5,6 +5,7 @@ import { kasusBaru, type Kasus } from '../../kasus';
 import { pasanganDari } from '../../keadaanDasar';
 import { namaSingkat } from '../../keadaanOrang';
 import { perluNama, pecahSebutan, sebutan, tampilkan, tandaiAkhir, teksPolos } from '../sebutan';
+import { lengkapi, susun } from './keluargaUji';
 import { beriNama, duaIstri, labelKotak, satuIstri, saudaraSeibuDenganJanin, tambah } from './alat';
 
 describe('sebutan orang', () => {
@@ -186,3 +187,14 @@ function keluargaAcakBerjanin(acak: (batas: number) => number): Kasus {
   }
   return { ...kasus, urutanWafat };
 }
+
+it('ayah keponakan yang dicatat sebagai kakek anaknya tidak membuat sebutan keduanya saling menunggu', () => {
+  const { kasus: a, id: [saudari] } = susun(kasusBaru('L'), ['PEWARIS', 'SAUDARI_KANDUNG', 'sebelum']);
+  const { kasus: b, id: [keponakan] } = susun(a, [saudari!, 'ANAK_LK', 'sebelum']);
+  const { kasus: c, id: [putri] } = susun(b, [keponakan!, 'ANAK_PR', 'sesudah']);
+  expect(sebutan(c, keponakan!)).toBe('Anak laki-laki dari Saudari kandung');
+  const { kasus, id: [kakek] } = susun(c, [putri!, 'KAKEK', 'sebelum']);
+  expect([keponakan!, putri!, kakek!].map(id => sebutan(kasus, id))).toEqual(['Anak laki-laki dari Saudari kandung',
+    'Anak perempuan dari Anak laki-laki dari Saudari kandung', 'Kakek dari ayah dari Anak perempuan dari Anak laki-laki dari Saudari kandung']);
+  expect(() => lengkapi(c)).not.toThrow();
+});
