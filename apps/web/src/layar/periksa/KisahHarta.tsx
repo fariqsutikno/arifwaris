@@ -97,7 +97,6 @@ function kalimatCatatan(kasus: Kasus, { jenis, orang, keadaan }: CatatanKhusus):
     case 'bersamaan': return kalimatBersamaan(keadaan, daftar);
     case 'bersamaBelakangan': return kalimatBelakangan(kasus.madzhab ?? 'syafii', keadaan!, daftar);
     case 'hilang': return t('hitung.cerita.hilang', { nama });
-    case 'janin': return t('hitung.penutup.status_dalam_kandungan');
     default: return t('hitung.cerita.sesudah_dibagi', { nama });
   }
 }

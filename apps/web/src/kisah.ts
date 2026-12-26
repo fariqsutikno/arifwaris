@@ -22,7 +22,7 @@ export interface BabakKisah {
   belumPasti: IdOrang[];
   peristiwaSesudah: Peristiwa[];
 }
-export type JenisCatatanKhusus = 'bersamaan' | 'bersamaBelakangan' | 'hilang' | 'janin' | 'sesudahDibagi';
+export type JenisCatatanKhusus = 'bersamaan' | 'bersamaBelakangan' | 'hilang' | 'sesudahDibagi';
 
 export function babakKisah(kasus: Kasus): BabakKisah[] {
   return daftarAlmarhum(kasus).map((idMayit, nomor) => {
@@ -79,7 +79,6 @@ export function catatanKhusus(kasus: Kasus): CatatanKhusus[] {
     { jenis: 'bersamaan', orang: kasus.gharqa?.anggota ?? [], ...(kasus.gharqa ? { keadaan: kasus.gharqa.keadaan } : {}) },
     ...belakangan,
     { jenis: 'hilang', orang: orang.filter(satu => satu.statusHidup === 'mafqud').map(satu => satu.id) },
-    { jenis: 'janin', orang: orang.filter(satu => satu.statusHidup === 'dalamKandungan').map(satu => satu.id) },
     { jenis: 'sesudahDibagi', orang: kasus.wafatSesudahDibagi ?? [] },
   ];
   return daftar.filter(catatan => catatan.orang.length > 0);

@@ -4,8 +4,8 @@ import { readFileSync } from 'node:fs';
 import { cleanup, fireEvent, render, screen } from '@testing-library/react';
 import { useReducer, useState } from 'react';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
-import { aturHartaBersamaan, aturKeadaan, aturWaktu } from '../isian/perubahan';
-import { cari, susun } from '../isian/__tests__/keluargaUji';
+import { aturHartaBersamaan, aturKeadaan, aturWaktu, rapikanOrang } from '../isian/perubahan';
+import { cari, centangHamil, lengkapi, susun } from '../isian/__tests__/keluargaUji';
 import { kasusBaru, TANDA_DARI_LUAR, type Kasus } from '../kasus';
 import { keadaanAwal, pengurangKeadaan, type Aksi } from '../keadaan';
 import { KartuAlmarhum } from '../layar/keluarga/KartuAlmarhum';
@@ -341,5 +341,19 @@ describe('Putaran perbaikan 2', () => {
     isiTahun('19');
     lanjut();
     expect(diHarta()).toBeNull();
+  });
+});
+
+describe('janin yang dicatat terlihat di ringkasan', () => {
+  const hamil = () => {
+    const dasar = lengkapi(susun(kasusBaru('L'), ['PEWARIS', 'AYAH'], ['PEWARIS', 'IBU'], ['PEWARIS', 'ANAK_LK']).kasus);
+    return rapikanOrang(dasar, centangHamil(dasar, 'PEWARIS', 'PEWARIS')).kasus;
+  };
+
+  it('Periksa tidak menulis "belum lahir" sendirian; janinnya sudah disebut di kisah', () => {
+    render(<KisahHarta kasus={hamil()} ubah={() => undefined} kirim={() => undefined} />);
+    const paragraf = [...document.querySelectorAll('p')].map(p => p.textContent);
+    expect(paragraf).not.toContain('belum lahir');
+    expect(paragraf.join(' ')).toContain('Janin belum lahir.');
   });
 });
