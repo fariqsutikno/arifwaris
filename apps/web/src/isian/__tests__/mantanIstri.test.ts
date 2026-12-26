@@ -131,7 +131,7 @@ test('kartu kedua: mantan istrinya bernama suaminya, dan agama satu orang dijawa
   const kasus = lengkapi(awal);
   expect(daftar(hamilDi(kasus, budi), kasus)).toContain('Mantan istri Budi');
   expect(daftar(hamilDi(kasus, budi), kasus)).not.toContain('Mantan istri');
-  const agama = cari(lengkapi(susun(kasus, [budi, 'IBU']).kasus), `agama:${budi}`)!;
+  const agama = cari(lengkapi(susun(awal, [budi, 'ISTRI']).kasus), `agama:${budi}`)!;
   expect(agama.calon).toHaveLength(1);
   expect(agama.pilihan!.map(([, label]) => label)).toEqual(['Ya', 'Tidak']);
 });
