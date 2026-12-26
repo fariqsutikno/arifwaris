@@ -479,18 +479,18 @@ const orangPasangan = (pasangan: string): IdOrang => pasangan.slice(pasangan.ind
 /**
  * [R13-21] Satu laki-laki dan laki-laki berbilang hanya dipisah bila bagian pasti seorang ahli waris berbeda di antara
  * keduanya, mis. ibu mayit yang hamil: seorang saudara tidak menghajbnya, dua saudara menghajbnya ke 1/6 (al-Hawi 8/171).
- * Mitra haml tidak dibandingkan: bagiannya memang bergantung jumlah janin dan sudah ditahan [R13-15].
+ * Mitra haml ikut dibandingkan: bagiannya yang ditahan [R13-15] sudah tidak ada di batas bawah, sedangkan bagian pastinya
+ * dari mas'alah lain tetap bisa berbeda.
  */
 function satukanTaqdirLaki(daftarDunia: DuniaMentah[], daftarHaml: IdOrang[]): DuniaMentah[] {
   const kunciDunia = (taqdir: Taqdir) => JSON.stringify(Object.entries(taqdir));
   const menurutTaqdir = new Map(daftarDunia.map(dunia => [kunciDunia(dunia.taqdir), dunia]));
   const samaDenganSatuLaki = (dunia: DuniaMentah, haml: IdOrang): boolean => {
     const satuLaki = menurutTaqdir.get(kunciDunia({ ...dunia.taqdir, [haml]: 'lk' }))!;
-    const mitra = new Set([...dunia.mitraAshabahHaml, ...satuLaki.mitraAshabahHaml].map(orangPasangan));
     const pastiA = dunia.batasBawah ?? dunia;
     const pastiB = satuLaki.batasBawah ?? satuLaki;
     return [...new Set([...Object.keys(pastiA.saham), ...Object.keys(pastiB.saham)])]
-      .filter(id => !daftarHaml.includes(id) && !mitra.has(id))
+      .filter(id => !daftarHaml.includes(id))
       .every(id => (pastiA.saham[id] ?? 0n) * pastiB.masalah === (pastiB.saham[id] ?? 0n) * pastiA.masalah);
   };
   const dilepas = daftarHaml.filter(haml => daftarDunia.filter(dunia => dunia.taqdir[haml] === 'duaLk').every(dunia => samaDenganSatuLaki(dunia, haml)));
@@ -500,17 +500,17 @@ function satukanTaqdirLaki(daftarDunia: DuniaMentah[], daftarHaml: IdOrang[]): D
 /**
  * [R13-23] Bagian kakek terkecil di empat perempuan, tetapi ahli waris lain bisa terkecil di tepat dua (mis. ibu saudari
  * yang ikut wafat). Dunia 'tepatDuaPr' dipertahankan hanya bila ada bagian pasti yang lebih kecil daripada di semua dunia
- * lain; selain itu dilepas karena tidak mengubah pemberian siapa pun. Mitra haml tidak dibandingkan [R13-15].
+ * lain; selain itu dilepas karena tidak mengubah pemberian siapa pun. Mitra haml ikut dibandingkan: di satu mas'alah
+ * ia ditahan, tetapi dari mas'alah lain bisa punya bagian pasti.
  */
 function lepasTepatDuaPr(daftarDunia: DuniaMentah[], daftarHaml: IdOrang[]): DuniaMentah[] {
-  const mitra = new Set(daftarDunia.flatMap(dunia => [...dunia.mitraAshabahHaml]).map(orangPasangan));
   return daftarHaml.reduce((tersisa, haml) => {
     const lain = tersisa.filter(dunia => dunia.taqdir[haml] !== 'tepatDuaPr');
     const menurunkan = tersisa.some(dunia => {
       if (dunia.taqdir[haml] !== 'tepatDuaPr') return false;
       const pasti = dunia.batasBawah ?? dunia;
       return lain.length > 0 && Object.keys(lain.reduce<Saham>((semua, satu) => ({ ...semua, ...(satu.batasBawah ?? satu).saham }), {}))
-        .filter(id => !daftarHaml.includes(id) && !mitra.has(id))
+        .filter(id => !daftarHaml.includes(id))
         .some(id => lain.every(satu => {
           const pastiLain = satu.batasBawah ?? satu;
           return (pasti.saham[id] ?? 0n) * pastiLain.masalah < (pastiLain.saham[id] ?? 0n) * pasti.masalah;
