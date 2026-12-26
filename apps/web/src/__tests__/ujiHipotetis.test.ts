@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { ubahOrang } from '../checklist';
-import { menerima, posisiPerluDitanya } from '../ujiHipotetis';
+import { adaJatahDzawilArham, menerima, posisiPerluDitanya } from '../ujiHipotetis';
 import { keluargaBudi, keluargaKarto, tambah } from './fixtures/kanvas';
 import { kasusBaru } from '../kasus';
 
@@ -34,6 +34,17 @@ describe('ujiHipotetis (spec kanvas 9.3)', () => {
 
   it('posisi yang sudah penuh (kakek sudah diisi) tidak ditanya lagi', () => {
     expect(posisiPerluDitanya(keluargaBudi(true).kasus, 'PEWARIS', 'KAKEK')).toBe(false);
+  });
+
+  // [R13-1] syarat 1: adik yang dikandung sesudah pewaris wafat bukan ahli warisnya, jadi tidak menghalangi siapa pun.
+  it('adik yang dikandung sesudah pewaris wafat tidak membuat paman dan kerabat jauh berhenti ditanya', () => {
+    const dikandungBelakangan = ({ kasus, id }: ReturnType<typeof tambah>) => ({ ...kasus, dikandungSetelahWafat: { [id]: 'PEWARIS' } });
+    const ibuDanAdik = tambah(tambah(kasusBaru('L'), 'PEWARIS', 'IBU').kasus, 'PEWARIS', 'SAUDARA_KANDUNG');
+    expect(posisiPerluDitanya(ibuDanAdik.kasus, 'PEWARIS', 'PAMAN_KANDUNG')).toBe(false);
+    expect(posisiPerluDitanya(dikandungBelakangan(ibuDanAdik), 'PEWARIS', 'PAMAN_KANDUNG')).toBe(true);
+    const hanyaAdik = tambah(kasusBaru('L'), 'PEWARIS', 'SAUDARA_KANDUNG');
+    expect(adaJatahDzawilArham(hanyaAdik.kasus)).toBe(false);
+    expect(adaJatahDzawilArham(dikandungBelakangan(hanyaAdik))).toBe(true);
   });
 
   it('orang belum pasti → tetap ditanya (uji tidak dipercaya)', () => {

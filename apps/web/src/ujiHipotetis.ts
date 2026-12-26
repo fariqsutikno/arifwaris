@@ -2,7 +2,7 @@
 // apakah hasilnya berubah?" supaya hanya pertanyaan yang berpengaruh yang ditanyakan. Aturan hajb tetap di engine.
 // Hasil engine yang tidak OK, galat, atau kasus yang memuat orang belum pasti = "tetap tanya" (aman).
 
-import { hitung, hitungDzawilArham, hitungMunasakhat, orangDalamKejadian, type HasilEngine, type IdOrang, type KunciAhliWaris, type Orang } from '@waris/engine';
+import { hitung, hitungDzawilArham, hitungMunasakhat, orangDalamKejadian, tanpaYangBelumDikandung, type HasilEngine, type IdOrang, type KunciAhliWaris, type Orang } from '@waris/engine';
 import { tambahAhliWaris, ubahOrang } from './checklist';
 import { adaBelumPasti, keInputEngine, type OpsiTambah } from '@waris/latihan';
 import type { Kasus } from './kasus';
@@ -42,7 +42,7 @@ export function menerima(kasus: Kasus, id: IdOrang, mayitKonteks?: IdOrang): boo
   if (tidakBisaDiuji(kasus)) return true;
   try {
     if (kasus.urutanWafat.length === 0) {
-      const hasil = hitungDzawilArham(keInputEngine(kasus));
+      const hasil = hitungDzawilArham(tanpaYangBelumDikandung(keInputEngine(kasus), kasus.dikandungSetelahWafat));
       return hasil.status !== 'OK' || adaSahamDi(hasil, id);
     }
     const hasil = hitungMunasakhatKasus(kasus);
@@ -79,6 +79,8 @@ export function adaJatahDzawilArham(kasus: Kasus): boolean {
 
 /** Keadaan terburuk bagi harta pewaris: yang wafat belakangan masih hidup, yang belum pasti (mafqud, janin, khuntsa) tidak mendapat apa pun. */
 function saatPewarisWafat(kasus: Kasus, orang: Orang): Orang {
+  // [R13-1] syarat 1: dikandung sesudah seorang almarhum mana pun berarti belum ada saat pewaris (yang pertama) wafat.
+  if (kasus.dikandungSetelahWafat?.[orang.id]) return { ...orang, statusHidup: 'wafat' };
   if (orangDalamKejadian(kasus.urutanWafat).includes(orang.id)) return { ...orang, statusHidup: 'hidup' };
   const belumPasti = !!orang.khuntsa || (orang.statusHidup !== 'hidup' && orang.statusHidup !== 'wafat');
   if (!belumPasti) return orang;
