@@ -7,7 +7,7 @@ import { buatSebutSimpul } from '../../checklist';
 import type { Kasus } from '../../kasus';
 import { daftarPemilikHarta, keadaanOrang } from '../../keadaanDasar';
 import { belumAdaSaatWafat, hasilTiapHarta, kartuLengkap, penerimaHarta } from '../../isian/pembagian';
-import { sudahWafatSaat } from '../../isian/kerabat';
+import { ibuJaninTakTercatat, sudahWafatSaat } from '../../isian/kerabat';
 import { jelaskanOrang } from '../../isian/penjelasan';
 import { daftarKartu } from '../../isian/pertanyaan';
 import { kapital, KEADAAN_RINGKAS, pecahSebutan, sebutan, sebutPeran, type Teks } from '../../isian/sebutan';
@@ -86,6 +86,7 @@ function bacaOrang(kasus: Kasus, mayit: IdOrang): { isi: (id: IdOrang) => IsiKot
   const belumAda = new Set(belumAdaSaatWafat(kasus, mayit));
   const warna = (id: IdOrang): Warna => {
     if (id === mayit) return 'almarhum';
+    if (ibuJaninTakTercatat(kasus, id)) return 'tidak-dapat';
     if (graf.orang[id]!.penghubung || kasus.belumDiisi?.includes(id)) return 'belum';
     if (sudahWafat(id)) return 'wafat';
     if (penerima?.has(id)) return 'dapat';
@@ -98,7 +99,7 @@ function bacaOrang(kasus: Kasus, mayit: IdOrang): { isi: (id: IdOrang) => IsiKot
   const belumPasti = (id: IdOrang) => graf.orang[id]!.statusHidup === 'dalamKandungan' || ['hilang', 'belumTahu'].includes(keadaanOrang(kasus, id));
   const keadaan = (id: IdOrang) => {
     const { penghubung, statusHidup } = graf.orang[id]!;
-    if (id === graf.idPewaris) return '';
+    if (id === graf.idPewaris || ibuJaninTakTercatat(kasus, id)) return '';
     if (penghubung) return t('hitung.isian.keadaan.belum_diisi');
     if (kasus.belumDiisi?.includes(id)) return t('hitung.isian.keadaan.belum_lengkap');
     if (statusHidup === 'dalamKandungan') return t('hitung.isian.pohon.dalam_kandungan');

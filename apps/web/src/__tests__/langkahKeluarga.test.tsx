@@ -291,6 +291,18 @@ test('centang di kartu pertama mengosongkan jawaban kartu berikutnya: pertanyaan
   expect(penahanKeluarga(kini)).toBeNull();
 });
 
+test('ibu janin yang tidak tercatat tidak ditandai belum diisi di pohon', () => {
+  const { kasus, id: [hasan] } = susun(ahmad(), ['PEWARIS', 'AYAH', 'sebelum', { nama: 'Hasan' }], ['PEWARIS', 'IBU', 'hidup', { nama: 'Aminah' }]);
+  const dasar = lengkapi(kasus);
+  const hamil = rapikanOrang(dasar, centangHamil(dasar, 'PEWARIS', hasan!)).kasus;
+  const simpul = () => [...document.querySelectorAll('.simpul')].map(satu => satu.textContent!);
+  buka({ ...hamil, saya: null });
+  const ibuJanin = simpul().find(teks => teks.includes('perempuan yang hamil dari Hasan'));
+  expect(ibuJanin).toBeDefined();
+  expect(ibuJanin).not.toMatch(/belum/i);
+  expect(document.querySelector('.legenda-pohon')!.textContent).not.toContain('Belum lengkap');
+});
+
 test('mengganti waktu wafat yang menghilangkan penyebab wafat disebut di dialog', () => {
   const dasar = lengkapi(ayahWafatBelakangan());
   const hasan = Object.values(dasar.graf.orang).find(o => o.nama === 'Hasan')!.id;

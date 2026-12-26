@@ -6,7 +6,7 @@ import type { Kasus } from '../kasus';
 import { keadaanOrang, type KeadaanTampil } from '../keadaanDasar';
 import { t } from '../terjemah';
 import { kurangOrang } from './bentukPertanyaan';
-import { anakDari, pasanganDari } from './kerabat';
+import { anakDari, ibuJaninTakTercatat, pasanganDari } from './kerabat';
 import { daftarKartu } from './pertanyaan';
 import { kapital, pecahSebutan, sebutan, sebutPeran, tandaiAkhir, type Teks } from './sebutan';
 import { kelompokBersama } from './waktuWafat';
@@ -65,6 +65,7 @@ function barisKeadaan(kasus: Kasus, id: IdOrang, mayit: IdOrang | undefined): Ba
   const { idPewaris, orang } = kasus.graf;
   // Janin tidak punya baris di daftar; keadaannya sudah pasti.
   if (orang[id]!.statusHidup === 'dalamKandungan') return [isiKeadaan(idPewaris, 'dalamKandungan')];
+  if (ibuJaninTakTercatat(kasus, id)) return [isiKeadaan(idPewaris, 'hidup')];
   if (!mayit) return [{ label: keadaan, isi: [t('hitung.isian.jelas.belum_ditanyakan')] }];
   switch (kurangOrang(kasus, id)) {
     case 'keadaan': return [{ label: keadaan, isi: [t('hitung.isian.jelas.hidup_atau_wafat')], kosong: true }];
