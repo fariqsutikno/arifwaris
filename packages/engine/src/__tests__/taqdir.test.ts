@@ -473,7 +473,11 @@ describe('Taqdir haml [SYF] — kakek, saudara, dan istri ayah yang hamil', () =
   test('satu saudara kandung: kakek 240, saudara 360, ditahan 120', () => {
     const hasil = ok(kasus({ K }));
     expect(uang(hasil)).toEqual({ G: 240n, K: 360n, ditahan: 120n });
-    expect(hasil.jejak.find(langkah => langkah.jenis === 'TAQDIR_PEMBERIAN' && langkah.idOrang === 'K')).toMatchObject({ alasan: 'aqall' });
+    const refs = (masukan: InputEngine, id: string) => ok(masukan).jejak.find(langkah => langkah.jenis === 'TAQDIR_PEMBERIAN' && langkah.idOrang === id)!.refs;
+    expect(refs(kasus({ K }), 'K')).toEqual(['R13-4', 'R13-22']);
+    expect(refs(kasus({ K }), 'G')).toEqual(['R13-4']);
+    expect(refs(kasus({ K }, { idIbuJanin: 'I' }), 'K')).toEqual(['R13-15']);
+    expect(refs({ ...kasus({ K }), ruleset: 'hanbali' }, 'K')).not.toContain('R13-22');
   });
 
   test('dua saudara kandung: 240 tiap orang, tidak ada yang ditahan', () => {
