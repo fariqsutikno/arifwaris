@@ -350,6 +350,12 @@ describe('janin yang dicatat terlihat di ringkasan', () => {
     return rapikanOrang(dasar, centangHamil(dasar, 'PEWARIS', 'PEWARIS')).kasus;
   };
 
+  it('kartu yang ditutup menyebut janin dan ibunya', () => {
+    const kasus = lengkapi(hamil());
+    render(<KartuAlmarhum kasus={kasus} daftarKartu={daftarKartu(kasus)} nomor={0} aktif={undefined} gambarAktif={() => null} saatUbah={() => undefined} simpanNama={() => undefined} />);
+    expect(document.querySelector('.daftar-ringkas')!.textContent).toContain('Janin, dalam kandungan Mantan istri');
+  });
+
   it('Periksa tidak menulis "belum lahir" sendirian; janinnya sudah disebut di kisah', () => {
     render(<KisahHarta kasus={hamil()} ubah={() => undefined} kirim={() => undefined} />);
     const paragraf = [...document.querySelectorAll('p')].map(p => p.textContent);

@@ -6,8 +6,8 @@ import type { CSSProperties, ReactNode } from 'react';
 import { ubahNama } from '../../checklist';
 import type { Kasus } from '../../kasus';
 import { daftarAlmarhum } from '../../keadaanDasar';
-import type { Kartu, Pertanyaan } from '../../isian/pertanyaan';
-import { sebutan } from '../../isian/sebutan';
+import { tempatOrang, type Kartu, type Pertanyaan } from '../../isian/pertanyaan';
+import { sebutan, tampilkan } from '../../isian/sebutan';
 import { t } from '../../terjemah';
 import { Ikon } from '../../ui/Ikon';
 import { BarisRingkas, DaftarRingkas, JudulBernama } from './BarisJawaban';
@@ -28,7 +28,10 @@ export function KartuAlmarhum({ kasus, daftarKartu, nomor, aktif, gambarAktif, s
   const sebelumnya = nomor > 0 ? sebutan(kasus, daftarKartu[nomor - 1]!.milik) : '';
   if (!aktif) {
     const beres = daftar.every(p => p.kurang === null);
-    const rincian = daftar.flatMap(p => p.rincian ?? []);
+    // Janin tidak ada di daftar orang pertanyaan mana pun, jadi ditambahkan sendiri di kartu tempat kehamilannya dijawab.
+    const janin = Object.values(kasus.graf.orang).filter(o => o.statusHidup === 'dalamKandungan' && tempatOrang(kasus, o.id)?.milik === milik)
+      .map(o => ({ ...tampilkan(kasus, o.id), judul: o.idIbu ? t('hitung.isian.ringkas.janin', { ibu: sebutan(kasus, o.idIbu) }) : sebutan(kasus, o.id), asal: '', keadaan: '' }));
+    const rincian = [...daftar.flatMap(p => p.rincian ?? []), ...janin];
     return (
       <section className={beres ? 'kartu-almarhum beres' : 'kartu-almarhum menunggu'} aria-label={judul}>
         <span className="cek">{beres ? <Ikon nama="benar" ukuran={15} /> : nomor + 1}</span>

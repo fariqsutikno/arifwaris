@@ -40980,6 +40980,13 @@
    "id": "{siapa} lahir beberapa anak perempuan",
    "ar": null,
    "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.isian.ringkas.janin",
+   "halaman": "hitung",
+   "id": "Janin, dalam kandungan {ibu}",
+   "ar": null,
+   "versiTerbit": 873
   }
  ]
 }
