@@ -26,10 +26,21 @@ Sekarang fokus ke bagian isian. Jangan mengerjakan daftar ini tanpa dibahas; mas
 16. AMIN menyebut "Kerabat" tanpa sebutan hubungan.
 
 ## Perlu keputusan
-17. [SYF] kakek yang berbagi dengan janin saudara diberi 0. Sesuai KB 13a.4, tetapi perlu dilihat lagi apakah ada bagian pasti minimalnya.
+17. [SYF] kakek yang berbagi dengan janin saudara diberi 0. Sesuai KB 13a.4, tetapi perlu dilihat lagi apakah ada bagian pasti minimalnya. **Diputuskan 2026-12-26**: kakek diberi bagian terkecilnya [R13-23]; dikerjakan di mesin hitung, bukan di layar Hasil.
 18. Soal janin di bank soal produksi: ±10% (1.070 dari 10.478 soal yang bisa dibangkitkan) kini lima kemungkinan, bukan empat [R13-21]. Token label `dunia:4` di basis data untuk soal itu sudah basi; perlu diperbarui saat bank dibangun ulang.
 
 ## Tambahan 2026-12-25 (tinjauan opus)
 - Narasi [SYF] menyebut "lahir dua anak laki-laki/perempuan", padahal maksudnya dua atau lebih (tabel sudah "berbilang").
 - Empat janin, atau tiga janin + dua orang hilang, melewati batas 256 kemungkinan sebelum disatukan, jadi hasilnya "perlu input".
 - Mitra janin yang masih hidup dan juga mewarisi dari mitra lain yang wafat: kalimatnya hanya menyebut dirinya.
+
+## Tambahan 2026-12-26 (sesudah isian per almarhum)
+- "Ibu ke-1" / "Ayah ke-2" di Hasil, padahal di isian orangnya disebut "Ibu dari Istri".
+- Kartu Lab menyebut orang tua istri "Kerabat".
+- Semua khuntsa disebut "Anak (kelamin belum jelas)", termasuk yang bukan anak.
+- Ibu janin yang tidak tercatat berketerangan "tidak disebut di kasus ini".
+- Kartu "Uang ditahan" mencantumkan janin yang pasti tidak mendapat bagian ("Dibuka setelah bayi lahir"; `orangDitahan` di `apps/web/src/hasil/ringkasan.ts`).
+- "Tunggu kelahiran" tetap menampilkan layar menunggu walau janinnya bukan ahli waris.
+- Tampilan Hasil untuk orang yang dikeluarkan karena dikandung sesudah almarhum wafat belum dilihat.
+- Cetak pohon dengan ±54 orang: hurufnya kecil. Ctrl+P saat layar penuh mencetak halaman Hasil, bukan pohonnya.
+- Catatan KHI membaca silsilah tanpa menyaring orang yang dikandung sesudah almarhum wafat.
