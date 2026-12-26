@@ -326,8 +326,10 @@ export function dalilUntuk(daftarKode: string[]): { daftarEntri: TampilanDalil[]
     }
     const peringatan: string[] = [];
     if (rujukan.daftarJenis.length === 1 && rujukan.daftarJenis[0] === 'KH') peringatan.push("Kaidah hisab (cara menghitung), bukan dalil syar'i.");
-    if (rujukan.daftarJenis.length === 0) peringatan.push('Keterangan tambahan, bukan dalil.');
-    if (rujukan.status === 'perluVerifikasi') peringatan.push('Dasar ini belum dicek ke teks aslinya.');
+    if (rujukan.daftarJenis.length === 0 && rujukan.status !== 'perluVerifikasi') peringatan.push('Keterangan tambahan, bukan dalil.');
+    // Yang kurang ditulis apa adanya dari tabel bab 17.4: ada yang belum dicek ke teks asli, ada yang nash persisnya belum ditemukan.
+    const titikDikaji = TITIK_DIKAJI.find(titik => titik.kode === kode);
+    if (titikDikaji) peringatan.push(`Masih dikaji. Belum ditemukan: ${titikDikaji.yangDibutuhkan}.`);
     if (rujukan.dhaif) peringatan.push("Sanad hadits ini dha'if (lemah).");
     const ayat = rujukan.daftarJenis.includes('Q')
       ? rujukanAyat(rujukan.sumber).map(({ surah, ayat: nomor }) => {

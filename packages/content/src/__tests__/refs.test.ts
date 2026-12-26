@@ -69,7 +69,7 @@ describe('dalilFor — lapis 3 per baris penjelasan', () => {
     expect(warn('R09-10')).toEqual(["Kaidah hisab (cara menghitung), bukan dalil syar'i."]);
     for (const kode of ['R13-22', 'R13-23']) { // bab 17.4
       expect(cariRujukan(kode)).toMatchObject({ status: 'perluVerifikasi' });
-      expect(warn(kode)).toContain('Dasar ini belum dicek ke teks aslinya.');
+      expect(warn(kode)).toEqual(["Masih dikaji. Belum ditemukan: nash Syafi'i yang menyebut kasus haml ini persis."]);
     }
     expect(warn('R13-24')).toEqual([]);
     expect(warn('R01-8')).toEqual(["Sanad hadits ini dha'if (lemah)."]);
