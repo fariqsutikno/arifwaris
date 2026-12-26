@@ -2,7 +2,7 @@ export type * from './types.js';
 
 export { hitung } from './pipeline.js';
 export { tambahKerabat, bolehUbahJenisKelamin, opsiRelasi, type Relasi } from './graf.js';
-export { hitungMunasakhat } from './munasakhat.js';
+export { hitungMunasakhat, tanpaYangBelumDikandung } from './munasakhat.js';
 export { KONFIGURASI_BAWAAN } from './types.js';
 export { DAFTAR_RULESET, ATURAN, type AturanMadzhab } from './rulesets/madzhab.js';
 // Dipakai UI untuk menghitung isi checklist relatif ke seorang mayit (bukan untuk menghitung bagian).

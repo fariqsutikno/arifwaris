@@ -20,7 +20,7 @@ import { adalahKelompok, jejakGabung, metodeGharqa, orangDalamKejadian, terapkan
 import { bagikanNominal } from './stages/pembagian.js';
 import { hitungTirkah } from './stages/tirkah.js';
 import type {
-  HasilEngine, GrafKeluarga, InputMunasakhat, HasilMunasakhat, IdOrang, IdSisaKeluar, KejadianWafat, LangkahJejak, TujuanSisa,
+  HasilEngine, GrafKeluarga, InputEngine, InputMunasakhat, HasilMunasakhat, IdOrang, IdSisaKeluar, KejadianWafat, LangkahJejak, TujuanSisa,
 } from './types.js';
 
 type HasilOk = Extract<HasilEngine, { status: 'OK' }>;
@@ -212,6 +212,12 @@ function grafPada(input: InputMunasakhat, urutanKe: number, idPewaris: IdOrang):
   }
   const pernikahan = graf.pernikahan.filter(nikah => !belumDikandung.has(nikah.idSuami) && !belumDikandung.has(nikah.idIstri));
   return { idPewaris, orang, pernikahan };
+}
+
+/** [R13-1] syarat 1, almarhum tunggal (tidak lewat munasakhat): yang dikandung sesudah ia wafat dikeluarkan dari graf. */
+export function tanpaYangBelumDikandung(dasar: InputEngine, dikandungSetelahWafat: InputMunasakhat['dikandungSetelahWafat']): InputEngine {
+  if (!dikandungSetelahWafat || Object.keys(dikandungSetelahWafat).length === 0) return dasar;
+  return { ...dasar, graf: grafPada({ dasar, urutanWafat: [], dikandungSetelahWafat }, 0, dasar.graf.idPewaris) };
 }
 
 /** Bab 12.4 jenis 3: bila semua saham bersekutu, dibagi FPB-nya. Hanya penyajian. */

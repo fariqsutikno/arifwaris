@@ -5,7 +5,7 @@
 
 import type { GrafKeluarga, HartaGharqa, KeadaanGharqa } from '@waris/engine';
 import type { Bab } from './cerita.js';
-import { sebutGharqa, sebutHartaGharqa, sebutTaqdir, teksSebut, type GharqaSelesai, type TaqdirOk } from './kasusKhusus.js';
+import { daftarSumber, sebutGharqa, sebutHartaGharqa, sebutTaqdir, teksSebut, type GharqaSelesai, type TaqdirOk } from './kasusKhusus.js';
 import { babHartaGharqaSkrip, babPembukaanGharqaSkrip } from './skripGharqa.js';
 import { babBelumPastiSkrip, babKemungkinanSkrip, babPemberianSkrip } from './skripTaqdir.js';
 import { kotakWakil, type IsiKotak, type Langkah, type Linimasa, type Tahap, type Visual } from './linimasa.js';
@@ -24,8 +24,11 @@ export function susunLinimasaTaqdir(hasil: TaqdirOk, graf: GrafKeluarga, opsi: {
     jenis: 'meja', jamiah: hasil.jamiah, ...(sorot === undefined ? {} : { sorot }),
     dunia: hasil.daftarDunia.map(dunia => ({ masalah: dunia.masalah, isi: isiDariSaham(dunia.saham) })),
   });
-  const belumPasti = babBelumPastiSkrip(hasil, graf, sebut, penyusun);
-  const tahap: Tahap[] = [tahapDariBab('belumPasti', belumPasti.judul, belumPasti)];
+  const tahap: Tahap[] = [];
+  if (daftarSumber(hasil, graf).length > 0) {
+    const belumPasti = babBelumPastiSkrip(hasil, graf, sebut, penyusun);
+    tahap.push(tahapDariBab('belumPasti', belumPasti.judul, belumPasti));
+  }
   if (hasil.daftarDunia.some(dunia => Object.keys(dunia.taqdir).length > 0)) {
     const kemungkinan = babKemungkinanSkrip(hasil, graf, sebut, penyusun);
     const barisPengantar = kemungkinan.pengantar.map((baris, urut): Langkah => ({ ...langkahDariBaris(baris), ...(urut === 0 ? { visual: meja() } : {}) }));

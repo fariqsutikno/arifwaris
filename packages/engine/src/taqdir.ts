@@ -7,9 +7,9 @@
 
 import { fpb, kpk } from '@waris/math';
 import { hitungDzawilArham } from './dzawilArham.js';
-import { AWALAN_TERTAHAN, sahamDari, sahamMunasakhat, totalSaham, type Saham } from './gabung.js';
+import { AWALAN_TERTAHAN, berbagiDenganJanin, sahamDari, sahamMunasakhat, totalSaham, type Saham } from './gabung.js';
 import { orangDalamKejadian } from './langkahGharqa.js';
-import { hitungMunasakhat } from './munasakhat.js';
+import { hitungMunasakhat, tanpaYangBelumDikandung } from './munasakhat.js';
 import { bagikanNominal } from './stages/pembagian.js';
 import { turunkanPeran } from './stages/derivasi.js';
 import { hitungTirkah } from './stages/tirkah.js';
@@ -26,6 +26,8 @@ type Pemberian = 'aqall' | 'setengah' | 'terburuk';
 interface Sumber { id: IdOrang; jenis: 'haml' | 'mafqud' | 'khuntsa'; taqdir: NilaiTaqdir[]; pemberian: Pemberian }
 type DaftarStatus = DuniaTaqdir['daftarStatus'];
 interface HasilDunia { saham: Saham; kelompok: KelompokBersama[]; bagian?: BarisDunia[]; masalah: bigint; statusOrang: HasilOk['statusOrang']; daftarStatus: DaftarStatus; mitraAshabahHaml: Set<string>; mitraFardhHaml: Set<string>; mitraArhamHaml: Set<IdOrang>;
+  /** [R13-22] saudara kandung yang menghalangi janin sebapak. */
+  penghalangHaml: Set<IdOrang>;
   /** Penerima tiap mas'alah, urut wafat; pasangan mitra ditulis `mayit|orang` (pasanganMitra). */
   daftarPenerima: Array<{ mayit: IdOrang; penerima: IdOrang[] }>;
   /** Yang pasti saja, bila ada mitra haml yang bagiannya bisa berpindah lewat munasakhat. */
@@ -63,6 +65,7 @@ const TAQDIR_HAML: Record<Ruleset, NilaiTaqdir[] | undefined> = {
 };
 
 export function hitungTaqdir(input: InputEngine, opsi: OpsiTaqdir = {}): HasilTaqdir {
+  if (!opsi.urutanWafat?.length) input = tanpaYangBelumDikandung(input, opsi.dikandungSetelahWafat);
   const tidakSah = periksaSumber(input.graf);
   if (tidakSah) return tidakSah;
   const sumber = kumpulkanSumber(input, [input.graf.idPewaris, ...orangDalamKejadian(opsi.urutanWafat ?? []), ...(opsi.mayitTambahan ?? [])]);
@@ -107,7 +110,9 @@ export function hitungTaqdir(input: InputEngine, opsi: OpsiTaqdir = {}): HasilTa
   const ditahan = new Set(sumber.filter(sumberIni => sumberIni.jenis !== 'khuntsa').map(sumberIni => sumberIni.id));
   const pasti = mentah.map((dunia, indeks) => dunia.batasBawah ? kalikan(dunia.batasBawah.saham, jamiah / dunia.batasBawah.masalah) : daftarDunia[indeks]!.saham);
   const turunan = opsi.urutanWafat?.length ? turunanMitra(mentah, kelasD) : undefined;
-  const diberikan = beriAqall(daftarDunia, pasti, ditahan, kelasD, turunan, refsPemberian(input.ruleset, sumber), jejak);
+  const penghalangHaml = input.ruleset === 'syafii' ? new Set(mentah.flatMap(dunia => [...dunia.penghalangHaml])) : new Set<IdOrang>();
+  const refsAqall = (id: IdOrang) => [...refsPemberian(input.ruleset, sumber), ...(penghalangHaml.has(id) ? ['R13-22'] : [])];
+  const diberikan = beriAqall(daftarDunia, pasti, ditahan, kelasD, turunan, refsAqall, jejak);
   // [R13-3] [SYF] satu perantara dengan janin yang jumlahnya tak terbatas: aqall-nya tak bisa ditentukan dan tidak ada di KB.
   // Perantara yang ikut wafat: bagiannya sudah berpindah, jadi sama tak bisa ditentukannya.
   const mitraArham = input.ruleset === 'syafii'
@@ -242,6 +247,7 @@ function leburDalam(input: InputEngine, opsi: OpsiTaqdir, taqdirLuar: Taqdir, da
     mitraAshabahHaml: new Set(daftarHasil.flatMap(dunia => [...dunia.mitraAshabahHaml])),
     mitraFardhHaml: new Set(daftarHasil.flatMap(dunia => [...dunia.mitraFardhHaml])),
     mitraArhamHaml: new Set(daftarHasil.flatMap(dunia => [...dunia.mitraArhamHaml])),
+    penghalangHaml: new Set(daftarHasil.flatMap(dunia => [...dunia.penghalangHaml])),
     daftarPenerima: daftarHasil.flatMap(dunia => dunia.daftarPenerima),
   };
 }
@@ -328,7 +334,7 @@ function tanpaTashihJanin(saham: Saham, hasil: HasilOk, haml: Set<IdOrang>, bers
   const kolomDasar = (['aul', 'radd', 'ashl'] as const).find(kolom => totalKolom[kolom] !== undefined);
   // Tabel dzawil arham [R14-12] tak berkolom dasar: tidak ada tashih janin yang perlu dilepas.
   if (haml.size === 0 || kolomDasar === undefined || totalKolom.tashih === undefined || totalSaham(saham) !== totalKolom.tashih) return { saham, kelompok: [] };
-  const kelompokBersama = baris.filter(barisIni => barisIni.ashabah && barisIni.anggota.some(id => bersama.has(id)));
+  const kelompokBersama = baris.filter(barisIni => barisIni.ashabah && berbagiDenganJanin(barisIni, bersama));
   const tanpaTashih = new Set([...kelompokBersama, ...baris.filter(barisIni => barisIni.anggota.every(id => haml.has(id)))]);
   let juzTanpaJanin = 1n;
   for (const barisIni of baris) {
@@ -413,12 +419,17 @@ function gabungKembar(saham: Saham): Saham {
  * Dicatat per mas'alah: ashabah di satu mayit tidak menutup fardh sekelompok di mayit lain.
  * Dzawil arham barisnya per orang, jadi dilihat dari perantara yang sama.
  */
-function mitraHaml(daftarHasil: HasilMayit[], haml: Set<IdOrang>): Pick<HasilDunia, 'mitraAshabahHaml' | 'mitraFardhHaml' | 'mitraArhamHaml'> {
+function mitraHaml(daftarHasil: HasilMayit[], haml: Set<IdOrang>): Pick<HasilDunia, 'mitraAshabahHaml' | 'mitraFardhHaml' | 'mitraArhamHaml' | 'penghalangHaml'> {
   const mitraAshabahHaml = new Set<string>();
   const mitraFardhHaml = new Set<string>();
+  const penghalangHaml = new Set<IdOrang>();
   for (const { mayit, hasil } of daftarHasil) {
     for (const baris of hasil.tabel.baris) {
       if (!baris.anggota.some(id => haml.has(id))) continue;
+      if (!berbagiDenganJanin(baris, haml)) {
+        for (const id of baris.anggota) if (baris.perOrang[id]!.saham > 0n) penghalangHaml.add(id);
+        continue;
+      }
       for (const id of baris.anggota.filter(idAnggota => !haml.has(idAnggota))) (baris.ashabah ? mitraAshabahHaml : mitraFardhHaml).add(pasanganMitra(mayit, id));
     }
   }
@@ -427,7 +438,7 @@ function mitraHaml(daftarHasil: HasilMayit[], haml: Set<IdOrang>): Pick<HasilDun
     const perantaraHaml = new Set(penerima.filter(rute => haml.has(rute.idOrang)).map(rute => rute.perantara));
     return penerima.filter(rute => !haml.has(rute.idOrang) && perantaraHaml.has(rute.perantara)).map(rute => rute.idOrang);
   }));
-  return { mitraAshabahHaml, mitraFardhHaml, mitraArhamHaml };
+  return { mitraAshabahHaml, mitraFardhHaml, mitraArhamHaml, penghalangHaml };
 }
 
 const PEMISAH_PASANGAN = '|';
@@ -462,7 +473,7 @@ function satukanTaqdirLaki(daftarDunia: DuniaMentah[], daftarHaml: IdOrang[]): D
  * kecuali ia punya bagian pasti dari mayit lain dalam rantai munasakhat.
  */
 function beriAqall(daftarDunia: DuniaTaqdir[], pasti: Saham[], ditahan: Set<IdOrang>, kelasD: Set<IdOrang>,
-  turunan: Map<IdOrang, Set<IdOrang>> | undefined, refs: string[], jejak: LangkahJejak[]): Record<IdOrang, bigint> {
+  turunan: Map<IdOrang, Set<IdOrang>> | undefined, refsAqall: (id: IdOrang) => string[], jejak: LangkahJejak[]): Record<IdOrang, bigint> {
   const semuaPenerima = [...new Set(daftarDunia.flatMap(dunia => [...Object.keys(dunia.saham), ...dunia.kelompok.flatMap(kelompok => kelompok.anggota)]))];
   const terkecilDari = (daftarSaham: Saham[], id: IdOrang) =>
     daftarSaham.reduce((terkecil, saham) => (saham[id] ?? 0n) < terkecil ? (saham[id] ?? 0n) : terkecil, daftarSaham[0]![id] ?? 0n);
@@ -475,7 +486,7 @@ function beriAqall(daftarDunia: DuniaTaqdir[], pasti: Saham[], ditahan: Set<IdOr
     const mitra = !kurangDariKolom ? [] : kelasD.has(id) ? [id] : [...turunan?.get(id) ?? []];
     const alasan = ditahan.has(id) ? 'ditahan' : kelasD.has(id) && (!turunan || aqall === 0n) ? 'kelasD' : aqall === 0n && mitra.length > 0 ? 'lewatMitra' : 'aqall';
     diberikan[id] = alasan === 'aqall' ? aqall : 0n;
-    jejak.push({ tahap: 'taqdir', refs: alasan === 'kelasD' || alasan === 'lewatMitra' ? ['R13-15'] : refs, jenis: 'TAQDIR_PEMBERIAN', idOrang: id, alasan,
+    jejak.push({ tahap: 'taqdir', refs: alasan === 'kelasD' || alasan === 'lewatMitra' ? ['R13-15'] : refsAqall(id), jenis: 'TAQDIR_PEMBERIAN', idOrang: id, alasan,
       saham: diberikan[id]!, ...(alasan === 'lewatMitra' || (alasan === 'aqall' && mitra.length > 0) ? { mitra } : {}) });
   }
   return diberikan;

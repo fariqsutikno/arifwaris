@@ -3,7 +3,7 @@
 // Exception dari engine = pelanggaran invarian; ditampilkan sebagai galat, bukan hasil setengah jadi.
 
 import {
-  hitungDzawilArham, hitungGharqa, hitungMunasakhat, hitungTaqdir, KONFIGURASI_BAWAAN,
+  hitungDzawilArham, hitungGharqa, hitungMunasakhat, hitungTaqdir, KONFIGURASI_BAWAAN, tanpaYangBelumDikandung,
   type HasilEngine, type HasilGharqa, type HasilMunasakhat, type HasilTaqdir, type InputEngine,
 } from '@waris/engine';
 import type { JenisSoal } from './kejadian.js';
@@ -59,7 +59,7 @@ export function jalankan(kasus: Kasus, versiEngine: string = VERSI_ENGINE_TIDAK_
       return kasus.pilihanJanin === 'tunggu' && adaJanin(kasus) ? { jenis: 'menunggu', hasil } : { jenis: 'taqdir', hasil };
     }
     if (kasus.urutanWafat.length > 0) return { jenis: 'munasakhat', hasil: hitungMunasakhat({ dasar, ...lanjutan }) };
-    return { jenis: 'biasa', hasil: hitungDzawilArham(dasar) };
+    return { jenis: 'biasa', hasil: hitungDzawilArham(tanpaYangBelumDikandung(dasar, kasus.dikandungSetelahWafat)) };
   } catch (galat) {
     return { jenis: 'galat', pesan: galat instanceof Error ? galat.message : String(galat) };
   }

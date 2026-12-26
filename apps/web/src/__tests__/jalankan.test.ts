@@ -13,6 +13,20 @@ function dasar() {
 
 describe('jalankan memilih orkestrator', () => {
   it('biasa', () => expect(jalankan(dasar().kasus).jenis).toBe('biasa'));
+  // [R13-1] syarat 1: sudah lahir pun, bila dikandung sesudah almarhum tunggal wafat ia bukan ahli warisnya.
+  it('orang yang lahir dari kehamilan sesudah pewaris wafat tidak mewarisi dan tidak menghijab', () => {
+    const { idPewaris } = kasusBaru('L').graf;
+    const orang = (id: string, jenisKelamin: 'L' | 'P', tambahan = {}) => ({ id, jenisKelamin, statusHidup: 'hidup' as const, agama: 'islam' as const, ...tambahan });
+    const seorangtua = { idAyah: 'AYAH', idIbu: 'IBU' };
+    const kasus: Kasus = { ...kasusBaru('L'), tirkah: { kotor: 720n, tajhiz: 0n, hutang: 0n, wasiat: 0n }, graf: { idPewaris, pernikahan: [], orang: {
+      [idPewaris]: orang(idPewaris, 'L', { statusHidup: 'wafat', ...seorangtua }), AYAH: orang('AYAH', 'L', { statusHidup: 'wafat' }), IBU: orang('IBU', 'P'),
+      KAKAK: orang('KAKAK', 'L', seorangtua), ADIK: orang('ADIK', 'L', seorangtua) } } };
+    const nominal = (tampil: ReturnType<typeof jalankan>) => tampil.jenis === 'biasa' && tampil.hasil.status === 'OK'
+      ? Object.fromEntries(tampil.hasil.tabel.baris.flatMap(baris => Object.entries(baris.perOrang).map(([id, satu]) => [id, satu.nominal]))) : tampil;
+    expect(nominal(jalankan(kasus))).toEqual({ IBU: 120n, KAKAK: 300n, ADIK: 300n });
+    const sesudahWafat: Kasus = { ...kasus, dikandungSetelahWafat: { ADIK: idPewaris } };
+    expect(nominal(jalankan(sesudahWafat))).toEqual({ IBU: 240n, KAKAK: 480n });
+  });
   it('munasakhat', () => {
     const { kasus, anak } = dasar();
     const k = terapkanKeadaan(kasus, anak, { jenis: 'wafatSesudah', hartaSudahDibagi: false });
