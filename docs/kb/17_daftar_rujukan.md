@@ -69,11 +69,13 @@ Penomoran mengikuti edisi standar yang lazim dipakai (Shahih al-Bukhari dan Shah
 ## 17.4 Titik yang Masih Ditandai `[perlu verifikasi lanjut]`
 Selain tabel: K05-2 [MLK] terverifikasi 2026-11-22 (Mudawwanah 2/588, 17.5 butir 12). Sisa lain (K13-1 [HNF] harta murtaddah) tercatat di bab 18 dan `docs/rencana-verifikasi.md`.
 
-Titik-titik ini **tidak** mengubah hasil hitungan pada kasus umum, tetapi dasarnya belum dicek ke teks asli:
+Dasar titik-titik ini belum dicek ke teks asli atau nash persisnya belum ditemukan. R13-23 **mengubah** hasil hitungan: kakek yang sebelumnya ditahan seluruhnya kini diberi bagian terkecil, begitu juga ahli waris yang mewarisi lewat dia.
 | Kode | Topik | Yang dibutuhkan |
 |---|---|---|
+| R13-22 | [SYF] saudara kandung bersama kakek dan janin sebapak diberi bagian terkecil (qiyas atas mafqud) | nash Syafi'i yang menyebut kasus haml ini persis |
+| R13-23 | [SYF] kakek bersama janin saudara diberi bagian terkecil (qiyas / penerapan kaidah) | nash Syafi'i yang menyebut kasus haml ini persis |
 
-Per 2026-11-22 tabel ini kosong; R13-14 ditutup (17.5 butir 14).
+Tabel ini kosong per 2026-11-22 (R13-14 ditutup, 17.5 butir 14) sampai R13-22 dan R13-23 ditambahkan pada 2026-12-26.
 
 ## 17.5 Koreksi yang Terjadi Setelah Verifikasi ke Raudhah
 Dicatat agar jejak audit transparan:

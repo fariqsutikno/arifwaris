@@ -40980,6 +40980,13 @@
    "id": "Termasuk mantan istri yang hamil dari {almarhum}. Bayi yang sudah lahir dicatat sebagai anak atau saudara, bukan di sini.",
    "ar": null,
    "versiTerbit": 873
+  },
+  {
+   "kunci": "narasi.taqdir.nilai.haml.pr_berbilang",
+   "halaman": "narasi",
+   "id": "{siapa} lahir beberapa anak perempuan",
+   "ar": null,
+   "versiTerbit": 873
   }
  ]
 }

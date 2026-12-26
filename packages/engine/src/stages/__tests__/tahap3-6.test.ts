@@ -123,6 +123,17 @@ describe('tahap 5 — tashih [R10-2] [R10-3]', () => {
     expect(daftarLangkah(bab16.case12.input, 'TASHIH')).toMatchObject([{ dasar: 9n, juzSahm: 3n, hasil: 27n }]);
   });
 
+  // Saudara seibu terhalang kakek tetapi tetap menurunkan ibu ke 1/6, sehingga syarat 8.5 (ibu 1/3) tidak terpenuhi.
+  test.each(['syafii', 'hanbali', 'maliki'] as const)('[R08-5] [R08-3] %s: ibu 1/6 karena saudara mahjub → muqasamah, bukan akdariyyah', ruleset => {
+    const { graf } = bab16.case12.input;
+    const masukan = { ...bab16.case12.input, ruleset, tirkah: { kotor: 720n, tajhiz: 0n, hutang: 0n, wasiat: 0n },
+      graf: { ...graf, orang: { ...graf.orang, SB: bab16.p('SB', 'L', { idIbu: 'M1' }) } } };
+    const hasil = ok(masukan);
+    const nominal = Object.fromEntries(hasil.tabel.baris.flatMap(baris => Object.entries(baris.perOrang)).map(([id, sel]) => [id, sel.nominal]));
+    expect(nominal).toMatchObject({ H1: 360n, M1: 120n, GF1: 160n, UK1: 80n });
+    expect(hasil.jejak.some(langkah => langkah.jenis === 'KASUS_KHUSUS')).toBe(false);
+  });
+
   test('[R10-3] inkisar > 4 kelompok = pelanggaran invarian', () => {
     const daftarKelompok = ['A', 'B', 'C', 'D', 'E'].map(id =>
       buatKelompok(id, { [`${id}1`]: 1n, [`${id}2`]: 1n }, { jenis: 'fardh', fardh: pecahan(1n, 5n) }));

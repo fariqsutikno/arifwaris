@@ -42,7 +42,7 @@ export function babBelumPastiSkrip(hasil: TaqdirOk, graf: GrafKeluarga, sebut: S
     if (satu.jenis !== 'TAQDIR_LEBUR') continue;
     daftarBaris.push(satu.aturan === 'setengah'
       ? langkahLama(penyusun, 'logika', 'pembukaan.setengah', { siapa: gabungDan(penyusun, satu.sumber.map(id => [sebut(id)])), madzhab: namaMadzhab(penyusun, hasil.ruleset) }, satu.refs, satu.sumber)
-      : langkahLama(penyusun, 'logika', 'pembukaan.terburuk', { siapa: sebut(satu.sumber[0]!), kemungkinan: teksTaqdir(penyusun, graf, satu.terpilih ?? {}, sebut) }, satu.refs, satu.sumber));
+      : langkahLama(penyusun, 'logika', 'pembukaan.terburuk', { siapa: sebut(satu.sumber[0]!), kemungkinan: teksTaqdir(penyusun, graf, satu.terpilih ?? {}, sebut, hasil.ruleset) }, satu.refs, satu.sumber));
     break;   // aturan lebur sama di semua dunia luar; cukup diceritakan sekali
   }
   return { judul: teksKamus(penyusun, 'narasi.taqdir.judul.belum_pasti'), daftarBaris };
@@ -63,7 +63,7 @@ export function babKemungkinanSkrip(hasil: TaqdirOk, graf: GrafKeluarga, sebut: 
   const dunia = hasil.daftarDunia.map((satuDunia, indeks) => {
     const juzSahm = hasil.jamiah / satuDunia.masalah;
     return [
-      langkah(penyusun, 'keluarga', 'dunia.jika', { nomor: indeks + 1, kemungkinan: teksTaqdir(penyusun, graf, satuDunia.taqdir, sebut) }, { nomor: indeks + 1 }, [], Object.keys(satuDunia.taqdir)),
+      langkah(penyusun, 'keluarga', 'dunia.jika', { nomor: indeks + 1, kemungkinan: teksTaqdir(penyusun, graf, satuDunia.taqdir, sebut, hasil.ruleset) }, { nomor: indeks + 1 }, [], Object.keys(satuDunia.taqdir)),
       langkah(penyusun, 'hitung', 'dunia.masalah', {
         masalah: satuDunia.masalah, jamiah: hasil.jamiah, juz_sahm: istilahNarasi(penyusun, 'juz-as-sahm'), nilai: juzSahm,
       }, { masalah: satuDunia.masalah, jamiah: hasil.jamiah, nilai: juzSahm }, langkahDunia[indeks]?.refs ?? []),

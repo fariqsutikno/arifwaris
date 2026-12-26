@@ -136,6 +136,21 @@ describe('Gharqa × taqdir (13.0b)', () => {
     expect(new Set(hasil.skenario[0]!.harta[0]!.daftarStatus.map(butir => butir.mayit))).toEqual(new Set(['ZAID', 'AMR']));
   });
 
+  // Skenario "D lebih dulu" sama dengan rantai munasakhat D → K: ibu tidak boleh melebihi haknya saat lahir tepat dua perempuan.
+  test('[SYF] keadaan 3 + kakek dan janin saudara: tiap skenario memakai juga kemungkinan tepat dua perempuan', () => {
+    const sekandung = { idAyah: 'A', idIbu: 'I' };
+    const graf: GrafKeluarga = { idPewaris: 'D', pernikahan: [{ idSuami: 'A', idIstri: 'TIRI', status: 'utuh' }, { idSuami: 'D', idIstri: 'W', status: 'utuh' }], orang: {
+      D: p('D', 'L', { statusHidup: 'wafat', ...sekandung }), K: p('K', 'P', { statusHidup: 'wafat', ...sekandung }),
+      A: p('A', 'L', { statusHidup: 'wafat', idAyah: 'G', penghubung: true }), G: p('G', 'L'), I: p('I', 'P'), W: p('W', 'P'), TIRI: p('TIRI', 'P'),
+      J: p('J', 'L', { idAyah: 'A', idIbu: 'TIRI', statusHidup: 'dalamKandungan' }),
+    } };
+    const hasil = hitungGharqa({ dasar: { ...input(graf), ruleset: 'syafii' }, anggota: ['D', 'K'], keadaan: 'terlupakan' });
+    if (hasil.status !== 'MAUQUF') throw new Error(hasil.status);
+    const harta = hasil.skenario.find(skenario => skenario.urutan[0] === 'D')!.harta[0]!;
+    expect(harta.saham.I! * 720n <= 162n * harta.jamiah).toBe(true);
+    periksaHarta(harta);
+  });
+
   test('tanpa ketidakpastian: mauquf 0 dan tanpa daftar dunia', () => {
     for (const harta of ok(gharqa('syafii')).harta) {
       expect(harta.mauquf).toBe(0n);

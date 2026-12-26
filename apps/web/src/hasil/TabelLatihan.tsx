@@ -73,7 +73,7 @@ const namaKemungkinan = (kemungkinan: string | undefined): string => (
   : kemungkinan === 'haml.pr' ? t('hitung.tabel.kemungkinan.haml_pr') : kemungkinan === 'haml.duaPr' ? t('hitung.tabel.kemungkinan.haml_dua_pr')
   : kemungkinan === 'hamlHnb.mati' ? t('hitung.tabel.kemungkinan.haml_hnb_mati') : kemungkinan === 'hamlHnb.lk' ? t('hitung.tabel.kemungkinan.haml_hnb_lk')
   : kemungkinan === 'hamlHnb.pr' ? t('hitung.tabel.kemungkinan.haml_hnb_pr') : kemungkinan === 'hamlHnb.duaLk' ? t('hitung.tabel.kemungkinan.haml_hnb_dua_lk')
-  : kemungkinan === 'hamlHnb.duaPr' ? t('hitung.tabel.kemungkinan.haml_hnb_dua_pr') : kemungkinan === 'hamlHnb.lkPr' ? t('hitung.tabel.kemungkinan.haml_hnb_lk_pr') : kemungkinan ?? '');
+  : kemungkinan === 'hamlHnb.duaPr' || kemungkinan === 'haml.tepatDuaPr' ? t('hitung.tabel.kemungkinan.haml_hnb_dua_pr') : kemungkinan === 'hamlHnb.lkPr' ? t('hitung.tabel.kemungkinan.haml_hnb_lk_pr') : kemungkinan ?? '');
 
 // Munasakhat: kolom mas'alah dinomori dari id ('m2' → 2); nama mayit dari pemanggil (`namaDari`).
 export const judulKolomDari = (kolom: KolomSoal, namaDari: (id: string) => string): string => {
