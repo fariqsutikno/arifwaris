@@ -68,6 +68,18 @@ test('istri kedua dicatat sesudah istri pertama dicentang: "Ada" tidak tersimpan
   expect(dijawab.jawaban?.[idKehamilan(PW)]).toBeUndefined();
 });
 
+test('"orang yang sama" di kartu awal tidak membuat kartu berikutnya ditanya lagi', () => {
+  const { kasus, id: [ibu] } = susun(ahmad(), [PW, 'IBU', 'sesudah'], [PW, 'AYAH', 'sebelum']);
+  const disebut = centangHamil(lengkapi(kasus), ibu!, PW);
+  const { kasus: berIstri, id: [istri] } = susun(disebut, [PW, 'ISTRI', 'hidup', { nama: 'Siti' }]);
+  const dicentangJuga = centangHamil(berIstri, PW, istri!);
+  const idSama = `kehamilanSama:${PW}:${istri}`;
+  const sama = rapikan(dicentangJuga, k => jawabPilihan(k, cari(k, idSama)!, 'sama'));
+  expect(Object.values(sama.graf.orang).filter(o => o.statusHidup === 'dalamKandungan').map(o => o.idIbu)).toEqual([istri]);
+  expect(sama.jawaban?.[idKehamilan(ibu!)]).toBe('tidak');
+  expect(cari(sama, idKehamilan(ibu!))?.kurang ?? null).toBeNull();
+});
+
 test('kartu berikutnya menyebut kehamilan yang sudah dicatat di kartu sebelumnya', () => {
   const { kasus: awal, id: [, , saudari] } = susun(ahmad(), [PW, 'AYAH', 'sebelum'], [PW, 'IBU', 'hidup', { nama: 'Aminah' }], [PW, 'SAUDARI_KANDUNG', 'sesudah']);
   const kasus = lengkapi(awal);

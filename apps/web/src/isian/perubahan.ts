@@ -320,7 +320,11 @@ function samakanKehamilan(kasus: Kasus, milik: IdOrang, idIbu: IdOrang): Kasus {
   const satuJanin = tercatatDua ? tanpaJaninItu(kasus, tercatatDua.id) : kasus;
   const dipindah = tanpaIbuJanin({ ...satuJanin, graf: ubahOrang(satuJanin.graf, janin.id, { idIbu }) }, janin.idIbu!);
   const tanpaCentang = penyebut.reduce((hasil, mayit) => tanpaJawaban(hasil, tandaDisebut(mayit, idAyahSah)), tanpaJawaban(dipindah, tandaJaninLain(janin.id)));
-  return catat(tanpaJawaban(tanpaCentang, tandaKehamilanSama(milik, idIbu)), Object.fromEntries([...penyebut, milik].map(mayit => [tandaHamil(mayit, idIbu), 'ya'])));
+  // Satu-satunya centang di kartu itu kini diakui di kartu lebih awal: tidak ada kehamilan lain di sana, jadi tidak ditanyakan ulang.
+  const tanpaPerempuanLain = penyebut.filter(mayit => !Object.entries(tanpaCentang.jawaban ?? {}).some(([kunci, jawaban]) =>
+    kunci.startsWith(tandaDisebut(mayit, '')) || (kunci.startsWith(tandaHamil(mayit, '')) && jawaban === 'ya')));
+  return catat(tanpaJawaban(tanpaCentang, tandaKehamilanSama(milik, idIbu)), Object.fromEntries([
+    ...tanpaPerempuanLain.map(mayit => [idKehamilan(mayit), 'tidak']), ...[...penyebut, milik].map(mayit => [tandaHamil(mayit, idIbu), 'ya'])]));
 }
 
 const tanpaJaninItu = (kasus: Kasus, id: IdOrang): Kasus =>
