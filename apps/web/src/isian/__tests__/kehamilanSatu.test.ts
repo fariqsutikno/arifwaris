@@ -175,3 +175,19 @@ test('kartu berikutnya menyebut kehamilan yang sudah dicatat di kartu sebelumnya
   expect(hamilDi(hamil, saudari!).keterangan).toContain('Sudah tercatat: Istri lain mendiang Ayah.');
 });
 
+
+describe('contoh di keterangan pertanyaan kehamilan: daftar centangnya baru tampil sesudah "Ada"', () => {
+  const ekor = 'Bayi yang sudah lahir dicatat sebagai anak atau saudara, bukan di sini.';
+
+  test('mantan istri selalu tersebut, walau bukan tiga calon pertama', () => {
+    const { kasus } = susun(ahmad(), [PW, 'ISTRI', 'hidup', { nama: 'Siti' }], [PW, 'ISTRI', 'hidup', { nama: 'Rina' }], [PW, 'ANAK_PR'], [PW, 'AYAH', 'sebelum'], [PW, 'IBU', 'hidup', { nama: 'Aminah' }]);
+    const p = hamilDi(lengkapi(kasus));
+    expect(p.calon!.indexOf(PW)).toBeGreaterThanOrEqual(3);
+    expect(p.keterangan).toBe(`Misalnya: Siti, Rina, Mantan istri. ${ekor}`);
+  });
+
+  test('calonnya hanya mantan istri: kalimat tersendiri', () => {
+    const { kasus } = susun(ahmad(), [PW, 'ANAK_LK'], [PW, 'AYAH'], [PW, 'IBU', 'sebelum']);
+    expect(hamilDi(lengkapi(kasus)).keterangan).toBe(`Termasuk mantan istri yang hamil dari Ahmad. ${ekor}`);
+  });
+});

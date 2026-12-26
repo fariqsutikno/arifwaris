@@ -698,11 +698,15 @@ function tanyaKehamilan(l: Lembar): void {
     const label = Object.fromEntries(suami.map(id => [id, sebutIstriDari(kasus, milik, id)]));
     // [R02-1] talak raj'i dalam iddah masih nikah, jadi tempatnya di pertanyaan pasangan; [R02-3] sesudah talak ba'in ia tidak mewarisi, janinnya tetap.
     const petunjuk = suami.includes(milik) ? { petunjuk: { [milik]: t('hitung.isian.ket.mantan_istri', { almarhum: l.M }) } } : {};
-    const contoh = calon.slice(0, MAKS_NAMA_DI_KALIMAT).map(id => sebutCalon(kasus, { label }, id)).join(', ');
+    // Daftar centang baru tampil sesudah "Ada", jadi mantan istri harus sudah tersebut di keterangannya.
+    const terdepan = calon.slice(0, MAKS_NAMA_DI_KALIMAT);
+    if (suami.includes(milik) && !terdepan.includes(milik)) terdepan.splice(-1, 1, milik);
+    const penjelasan = calon.length === 1 && calon[0] === milik ? t('hitung.isian.ket.kehamilan_mantan', { almarhum: l.M })
+      : t('hitung.isian.ket.kehamilan', { contoh: terdepan.map(id => sebutCalon(kasus, { label }, id)).join(', ') });
     const sudahDicatat = [...[...diakui].map(id => kapital(sebutan(kasus, id))), ...[...l.janinLainDisebut].map(id => sebutIstriDari(kasus, milik, id))];
     tanyaCentang(l, { id: idKehamilan(milik), pendek: t('hitung.isian.pendek.kehamilan_keluarga'), calon, label, ...petunjuk, buka: 'ada',
       pilihan: [['tidak', t('umum.tidak_ada')], ['ada', t('umum.ada')]], teks: t('hitung.isian.tanya.kehamilan', { almarhum: l.M }),
-      keterangan: [t('hitung.isian.ket.kehamilan', { contoh }), ...(sudahDicatat.length ? [t('hitung.isian.ket.sudah_tercatat', { daftar: sudahDicatat.join(', ') })] : [])].join(' ') });
+      keterangan: [penjelasan, ...(sudahDicatat.length ? [t('hitung.isian.ket.sudah_tercatat', { daftar: sudahDicatat.join(', ') })] : [])].join(' ') });
     dicentang(kasus, { id: idKehamilan(milik), milik, calon: suami }).forEach(satu => l.janinLainDisebut.add(satu));
   }
   for (const { idIbu, idAyahSah } of calonIbu) {

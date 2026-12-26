@@ -40973,6 +40973,13 @@
    "id": "Sudah bercerai, tetapi hamil dari {almarhum}. Kalau masih dalam masa iddah talak raj’i, catat sebagai istri.",
    "ar": null,
    "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.isian.ket.kehamilan_mantan",
+   "halaman": "hitung",
+   "id": "Termasuk mantan istri yang hamil dari {almarhum}. Bayi yang sudah lahir dicatat sebagai anak atau saudara, bukan di sini.",
+   "ar": null,
+   "versiTerbit": 873
   }
  ]
 }
