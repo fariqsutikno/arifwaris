@@ -60,6 +60,7 @@ Jumlah taqdir mengikuti madzhab, karena bergantung pada batas jumlah janin (13a.
 > **Catatan koreksi 2026-12-25**: versi sebelumnya menyatakan bagian pemilik fardh selalu sama untuk "laki-laki berapa pun". Itu keliru pada kasus ibu hamil di atas. Akibatnya, bila ahli waris hanya ibu (dan janinnya), ibu diberi 1/5 (radd pada taqdir perempuan berbilang), padahal haknya bisa hanya 1/6. Sekarang ibu diberi **1/6**, sisanya ditahan (contoh H4).
 
 > **Catatan 2026-12-26 [R13-22]**: [SYF] kakek, saudara lk **kandung**, dan janin **sebapak** (istri ayah yang hamil, bukan ibu mayit). Janin itu hanya dihitungkan untuk memperkecil bagian kakek; bagiannya kembali kepada saudara kandung (mu'addah, 8.4 [R08-4]). Jadi saudara kandung **bukan** mitra ashabah haml: ia diberi bagian **terkecil** di semua taqdir (kelas A/B), begitu pula kakek. Status: **qiyas** atas contoh mafqud, disetujui pemilik 2026-12-26; nash khusus haml belum ditemukan. Contoh H6–H8.
+> Saudari kandung **berbilang** (dengan atau tanpa saudara lk) diperlakukan sama karena alasan yang sama: sebapak juga tidak mendapat apa-apa (8.4 no. 2). Ini turunan; yang disetujui pemilik secara eksplisit hanya saudara lk kandung. Seorang saudari kandung tunggal tidak tersentuh aturan ini: ia memang tidak sebaris dengan sebapak (8.4 no. 3).
 > Tidak berubah: janin kandung bersama saudara kandung, janin sebapak bersama saudara sebapak, dan anak bersama janin tetap kelas D [R13-15].
 
 ### Tiga Kelas Ahli Waris [R13-4]

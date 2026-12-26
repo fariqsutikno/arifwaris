@@ -480,6 +480,11 @@ describe('Taqdir haml [SYF] — kakek, saudara, dan istri ayah yang hamil', () =
     expect(uang(ok(kasus({ K, K2 })))).toEqual({ G: 240n, K: 240n, K2: 240n, ditahan: 0n });
   });
 
+  // Bagian terkecil saudari ada di taqdir lahir wafat: kakek 1/2, tiap saudari 1/4.
+  test('dua saudari kandung: sebapak sama-sama terhalang [R08-4], jadi kakek 240, tiap saudari 180, ditahan 120', () => {
+    expect(uang(ok(kasus({ SAUDARI, SAUDARI2: p('SAUDARI2', 'P', sekandung) })))).toEqual({ G: 240n, SAUDARI: 180n, SAUDARI2: 180n, ditahan: 120n });
+  });
+
   // Mati: ibu 1/3, kakek 1/3, saudara 1/3. Laki-laki: ibu 1/6, kakek 5/18, saudara 5/9.
   test('kakek, ibu, saudara kandung: ibu 1/6, kakek 5/18, saudara 1/3', () => {
     expect(uang(ok(kasus({ K }, { ibu: true })))).toEqual({ I: 120n, G: 200n, K: 240n, ditahan: 160n });
@@ -493,7 +498,7 @@ describe('Taqdir haml [SYF] — kakek, saudara, dan istri ayah yang hamil', () =
   });
 
   test('tidak pernah melebihi hak sebenarnya, untuk 0–6 janin laki-laki dan 0–6 perempuan', () => {
-    for (const masukan of [kasus({ K }), kasus({ K, K2 }), kasus({ K }, { ibu: true }), kasus({ K, SAUDARI }, { ibu: true }), kasus({ K, B })]) {
+    for (const masukan of [kasus({ K }), kasus({ K, K2 }), kasus({ K }, { ibu: true }), kasus({ K, SAUDARI }, { ibu: true }), kasus({ K, B }), kasus({ SAUDARI, SAUDARI2: p('SAUDARI2', 'P', sekandung) }, { ibu: true })]) {
       const hasil = ok(masukan);
       for (let jumlahLk = 0; jumlahLk <= 6; jumlahLk++) for (let jumlahPr = 0; jumlahPr <= 6; jumlahPr++) {
         const { J: janin, ...orang } = masukan.graf.orang;
