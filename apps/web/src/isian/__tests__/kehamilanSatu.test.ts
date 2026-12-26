@@ -126,6 +126,29 @@ describe('laki-laki yang baru ditawarkan membuka ulang pertanyaan [R13-1]', () =
   });
 });
 
+describe('perempuan tak tercatat yang hamil dari almarhum yang istrinya sudah dicatat', () => {
+  const kartuSaudari = (awal: Kasus, ...tambahan: Parameters<typeof susun>[1][]) => {
+    const { kasus, id: [, , saudari] } = susun(awal, [PW, 'AYAH', 'sebelum'], [PW, 'IBU'], [PW, 'SAUDARI_KANDUNG', 'sesudah'], ...tambahan);
+    const selesai = lengkapi(kasus);
+    return daftar(hamilDi(selesai, saudari!), selesai);
+  };
+
+  test('disebut mantan istri, dengan nama atau "almarhum pertama"; laki-laki tanpa kartu tetap "Istri"', () => {
+    expect(kartuSaudari(kasusBaru('L')).slice(1)).toEqual(['Mantan istri almarhum pertama', 'Istri lain mendiang Ayah', 'Istri mendiang Kakek dari ayah']);
+    expect(kartuSaudari(ahmad())).toContain('Mantan istri Ahmad');
+    expect(kartuSaudari(ahmad(), [PW, 'ISTRI', 'hidup', { nama: 'Siti' }])).toContain('Mantan istri Ahmad');
+  });
+
+  test('almarhum berikutnya: "Istri" sampai istrinya ditanyakan di kartunya, supaya yang belum tercatat tidak terlewat', () => {
+    // Ayah yang membunuh tidak menghalangi anaknya, jadi istrinya ditawarkan walau ia masih hidup waktu itu.
+    const { kasus, id: [hasan] } = susun(ahmad(), [PW, 'AYAH', 'sesudah', { nama: 'Hasan' }], [PW, 'IBU', 'sebelum']);
+    const selesai = lengkapi({ ...kasus, penyebabWafat: { [PW]: [hasan!] } });
+    const { [`pasangan:${hasan}`]: _istri, ...jawaban } = selesai.jawaban!;
+    const sebut = (k: Kasus) => hamilDi(k).label?.[hasan!];
+    expect([sebut({ ...selesai, jawaban }), sebut(selesai)]).toEqual(['Istri lain Hasan', 'Mantan istri Hasan']);
+  });
+});
+
 test('"orang yang sama" di kartu awal tidak membuat kartu berikutnya ditanya lagi', () => {
   const { kasus, id: [ibu] } = susun(ahmad(), [PW, 'IBU', 'sesudah'], [PW, 'AYAH', 'sebelum']);
   const disebut = centangHamil(lengkapi(kasus), ibu!, PW);

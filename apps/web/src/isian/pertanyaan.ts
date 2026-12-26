@@ -722,11 +722,17 @@ const sudahTiada = (kasus: Kasus, milik: IdOrang, id: IdOrang): boolean => kasus
 /** "Istri lain Ayah": "lain" bila istrinya, atau ibu anaknya, sudah tercatat. */
 function sebutIstriDari(kasus: Kasus, milik: IdOrang, idSuami: IdOrang): string {
   const siapa = sebutan(kasus, idSuami);
-  // "mendiang almarhum" menyebut wafatnya dua kali.
-  const tanpaNama = idSuami === kasus.graf.idPewaris && !kasus.graf.orang[idSuami]!.nama;
-  const orang = !tanpaNama && sudahTiada(kasus, milik, idSuami) ? t('hitung.isian.sebut.mendiang', { orang: siapa }) : siapa;
+  if (istriSudahTercatat(kasus, idSuami)) {
+    const tanpaNama = idSuami === kasus.graf.idPewaris && !kasus.graf.orang[idSuami]!.nama?.trim();
+    return t('hitung.isian.sebut.mantan_istri_dari', { orang: tanpaNama ? t('hitung.isian.sebut.almarhum_pertama') : siapa });
+  }
+  const orang = sudahTiada(kasus, milik, idSuami) ? t('hitung.isian.sebut.mendiang', { orang: siapa }) : siapa;
   return pasanganAtauMantan(kasus, idSuami, anakDari(kasus, idSuami)).length ? t('hitung.isian.sebut.istri_lain_dari', { orang }) : t('hitung.isian.sebut.istri_dari', { orang });
 }
+
+/** Semua istri almarhum ditanyakan di kartunya, jadi perempuan tak tercatat yang hamil darinya bukan istrinya lagi waktu ia wafat. */
+const istriSudahTercatat = (kasus: Kasus, id: IdOrang): boolean => daftarPemilikHarta(kasus).includes(id)
+  && (!!kasus.jawaban?.[`pasangan:${id}`] || pasanganDari(kasus, id).length > 0);
 
 /** Istri yang baru dicatat sesudah "istri lain" suaminya dicentang: bisa jadi perempuan itu dia, dan satu janin tidak boleh terhitung dua. */
 function tanyaKehamilanSama(l: Lembar, idIbu: IdOrang, idSuami?: IdOrang): void {

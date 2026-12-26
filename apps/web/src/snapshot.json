@@ -40945,6 +40945,20 @@
    "id": "{siapa} masih dalam kandungan ({istilah}). Ia tidak mendapat bagian pada kemungkinan mana pun, tetapi kelahirannya dapat mengubah bagian ahli waris lain. Jadi kalau ada yang ditahan, itu bagian mereka yang belum pasti, bukan bagian janin.",
    "ar": null,
    "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.isian.sebut.mantan_istri_dari",
+   "halaman": "hitung",
+   "id": "Mantan istri {orang}",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.isian.sebut.almarhum_pertama",
+   "halaman": "hitung",
+   "id": "almarhum pertama",
+   "ar": null,
+   "versiTerbit": 873
   }
  ]
 }
