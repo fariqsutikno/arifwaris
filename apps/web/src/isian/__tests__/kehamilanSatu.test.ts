@@ -114,6 +114,14 @@ describe('laki-laki yang baru ditawarkan membuka ulang pertanyaan [R13-1]', () =
     expect(hamilDi(dikoreksi, rina).kurang).not.toBeNull();
   });
 
+  test('kartu tengah yang dijawab "Tidak ada" tetap berarti janin itu belum dikandung, walau ayahnya tidak ditawarkan di sana', () => {
+    const { kasus, id: [, , saudara, putri] } = susun(ahmad(), [PW, 'AYAH'], [PW, 'IBU'], [PW, 'SAUDARA_KANDUNG', 'sesudah'], [PW, 'ANAK_PR', 'sesudah', { nama: 'Putri' }]);
+    const selesai = lengkapi(kasus);
+    expect(hamilDi(selesai, saudara).calon).not.toContain(PW);
+    const hamil = rapikan(selesai, k => centangHamil(k, putri!, PW));
+    expect(Object.values(hamil.dikandungSetelahWafat ?? {})).toEqual([saudara]);
+  });
+
   test('kasus tersimpan tanpa catatan tawaran tidak ditagih ulang; begitu dibuka di isian, laki-laki berikutnya ditanyakan', () => {
     const { kasus } = adaIbu();
     const lama: Kasus = { ...kasus, jawaban: tanpaCatatanTawaran(kasus.jawaban!) };
