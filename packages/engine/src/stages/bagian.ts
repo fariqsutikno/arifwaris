@@ -206,7 +206,7 @@ function bagianSaudaraSeibu(penyusun: Penyusun, aturan: AturanMadzhab): boolean 
 function bagianKakek(penyusun: Penyusun, kakek: AhliWaris, aturan: AturanMadzhab): void {
   const saudaraBersamaKakek = penyusun.dari('SAUDARA_KANDUNG', 'SAUDARI_KANDUNG', 'SAUDARA_SEBAPAK', 'SAUDARI_SEBAPAK');
 
-  if (adalahAkdariyyah(penyusun.efektif)) {
+  if (adalahAkdariyyah(penyusun.efektif, penyusun.ikhwah.length)) {
     // [R08-5] kakek 1/6 dan saudari 1/2 → 'aul, lalu keduanya dibagi 2:1 dari gabungan saham (tashih).
     const [saudari] = saudaraBersamaKakek;
     penyusun.jejak.push({ tahap: 'furudh', refs: ['R08-5'], jenis: 'KASUS_KHUSUS', nama: 'akdariyyah' });
