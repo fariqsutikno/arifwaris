@@ -5,7 +5,7 @@ import type { IdOrang, Orang } from '@waris/engine';
 import type { Kasus } from '../kasus';
 import { daftarPemilikHarta } from '../keadaanDasar';
 import { t } from '../terjemah';
-import { idKehamilan, kartuPenyebut, sudahWafatSaat, tandaCalonAyahDicatat, tandaDisebut, tandaHamil, tandaJaninLain } from './kerabat';
+import { idKehamilan, kartuPenyebut, sudahWafatSaat, tandaDisebut, tandaHamil, tandaJaninLain } from './kerabat';
 import { sebutan } from './sebutan';
 
 export function selaraskanKandungan(kasus: Kasus): Kasus {
@@ -51,4 +51,4 @@ function belumDikandungSaat(kasus: Kasus, { id, idIbu, idAyah }: Orang, mengakui
 
 /** Kartu itu menjawab tentang perempuan yang tidak tercatat dari kerabatnya, bukan hanya tentang istri atau ibu yang ada di daftarnya, atau mantan istri almarhum itu sendiri. */
 const terjawabTentangTakTercatat = ({ jawaban = {} }: Kasus, mayit: IdOrang): boolean => !!jawaban[idKehamilan(mayit)]
-  && (!jawaban[tandaCalonAyahDicatat(mayit)] || Object.keys(jawaban).some(kunci => kunci.startsWith(tandaDisebut(mayit, '')) && kunci !== tandaDisebut(mayit, mayit)));
+  && Object.keys(jawaban).some(kunci => kunci.startsWith(tandaDisebut(mayit, '')) && kunci !== tandaDisebut(mayit, mayit));

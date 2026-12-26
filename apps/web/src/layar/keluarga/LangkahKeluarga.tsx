@@ -9,7 +9,7 @@ import { keJson, rapikanKeadaan, TANDA_DARI_LUAR, type Kasus } from '../../kasus
 import { daftarPemilikHarta } from '../../keadaanDasar';
 import { daftarKartu, nilaiPilihan, ringkasKelengkapan, type Pertanyaan, sesuaikanLama } from '../../isian/pertanyaan';
 import { tentangKehamilan } from '../../isian/kerabat';
-import { catatTawaranLama, rapikanOrang } from '../../isian/perubahan';
+import { rapikanOrang } from '../../isian/perubahan';
 import { sebutan } from '../../isian/sebutan';
 import { t } from '../../terjemah';
 import { DialogKonfirmasi } from '../../ui/Dialog';
@@ -46,7 +46,7 @@ export function LangkahKeluarga({ kasus: tersimpan, ubah, tertahan, fokusOrang, 
   const [ditunda, setDitunda] = useState<Ditunda | null>(null);
   const [dipakai, setDipakai] = useState(0);
   // Kasus lama disesuaikan dulu, lalu diisi seperti kasus biasa; penandanya baru benar-benar lepas bila ada jawaban yang diubah.
-  const kasus = useMemo(() => catatTawaranLama(tanpaTandaDariLuar(sesuaikanLama(tersimpan))), [tersimpan]);
+  const kasus = useMemo(() => tanpaTandaDariLuar(sesuaikanLama(tersimpan)), [tersimpan]);
 
   const kartu = daftarKartu(kasus);
   const semua = kartu.flatMap(satu => satu.daftar);

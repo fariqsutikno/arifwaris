@@ -2,10 +2,10 @@
 import { describe, expect, test } from 'vitest';
 import type { IdOrang } from '@waris/engine';
 import { ubahNama, ubahOrang } from '../../checklist';
-import { kasusBaru, TANDA_DARI_LUAR, type Kasus } from '../../kasus';
+import { kasusBaru, type Kasus } from '../../kasus';
 import { idKehamilan } from '../kerabat';
 import { daftarKartu, dicentang, nilaiPilihan, type Pertanyaan } from '../pertanyaan';
-import { catatTawaranLama, jawabPilihan, rapikanOrang } from '../perubahan';
+import { jawabPilihan, rapikanOrang } from '../perubahan';
 import { bagian, cari, centangHamil, isi, lengkapi, susun } from './keluargaUji';
 
 const PW = 'PEWARIS';
@@ -14,12 +14,9 @@ const hamilDi = (kasus: Kasus, milik: IdOrang = PW): Pertanyaan => cari(kasus, i
 const daftar = (p: Pertanyaan, kasus: Kasus) => p.calon!.map(id => p.label![id] ?? kasus.graf.orang[id]!.nama ?? id);
 const rapikan = (sebelum: Kasus, ubah: (kasus: Kasus) => Kasus) => rapikanOrang(sebelum, ubah(sebelum)).kasus;
 
-/** Kasus yang tersimpan sebelum laki-laki yang ditawarkan ikut dicatat. */
-const tanpaCatatanTawaran = (jawaban: Record<string, string>) => Object.fromEntries(Object.entries(jawaban).filter(([kunci]) => !/^(janinDari|calonAyahDicatat):/.test(kunci)));
-
 /** Kasus yang tersimpan sebelum kartu almarhum pertama menawarkan mantan istrinya; istrinya ditawarkan di kartu berikutnya. */
 const sebelumMantanIstriDitawarkan = (kasus: Kasus): Kasus =>
-  ({ ...kasus, jawaban: Object.fromEntries(Object.entries(kasus.jawaban!).filter(([kunci]) => kunci !== `janinDari:${PW}:${PW}` && kunci !== `calonAyahDicatat:${PW}`)) });
+  ({ ...kasus, jawaban: Object.fromEntries(Object.entries(kasus.jawaban!).filter(([kunci]) => kunci !== `janinDari:${PW}:${PW}`)) });
 
 const lengkapSekeluarga = () => {
   const { kasus, id } = susun(ahmad(), [PW, 'ISTRI', 'hidup', { nama: 'Siti' }], [PW, 'ANAK_PR'], [PW, 'ANAK_LK', 'sebelum'], [PW, 'AYAH', 'sebelum'], [PW, 'IBU', 'hidup', { nama: 'Aminah' }], [PW, 'SAUDARA_KANDUNG']);
@@ -133,17 +130,6 @@ describe('laki-laki yang baru ditawarkan membuka ulang pertanyaan [R13-1]', () =
     const hamil = rapikan(selesai, k => centangHamil(k, umar!, PW));
     expect(Object.values(hamil.dikandungSetelahWafat ?? {})).toEqual([]);
   });
-
-  test('kasus tersimpan tanpa catatan tawaran tidak ditagih ulang; begitu dibuka di isian, laki-laki berikutnya ditanyakan', () => {
-    const { kasus } = adaIbu();
-    const lama: Kasus = { ...kasus, jawaban: tanpaCatatanTawaran(kasus.jawaban!) };
-    expect(hamilDi(lama).kurang).toBeNull();
-    const dibuka = catatTawaranLama(lama);
-    expect(hamilDi(dibuka).kurang).toBeNull();
-    expect(bagian(dibuka)).toEqual(bagian(lama));
-    expect(catatTawaranLama(dibuka)).toBe(dibuka);
-    expect(hamilDi(isi(dibuka, PW, 'ANAK_LK', 'sebelum').kasus).kurang).not.toBeNull();
-  });
 });
 
 describe('perempuan tak tercatat yang hamil dari almarhum yang istrinya sudah dicatat', () => {
@@ -189,20 +175,3 @@ test('kartu berikutnya menyebut kehamilan yang sudah dicatat di kartu sebelumnya
   expect(hamilDi(hamil, saudari!).keterangan).toContain('Sudah tercatat: Istri lain mendiang Ayah.');
 });
 
-test.each([
-  ['istri ya, lainnya tidak', { ya: true, lain: 'tidak' }, 'ada'],
-  ['istri tidak, lainnya tidak', { ya: false, lain: 'tidak' }, 'tidak'],
-  ['istri tidak, lainnya belum pernah ditanya', { ya: false, lain: undefined }, undefined],
-  ['berkas versi 4, istri ya', { ya: true, lain: undefined, versi4: true }, 'ada'],
-  ['berkas versi 4, istri tidak', { ya: false, lain: undefined, versi4: true }, 'tidak'],
-] as const)('kasus tersimpan sebelum digabung (%s) terbaca tanpa mengubah jawabannya', (_, { ya, lain, ...asal }, nilai) => {
-  const { kasus, siti, ibu } = lengkapSekeluarga();
-  const berjanin = ya ? centangHamil(kasus, PW, siti) : kasus;
-  const { [idKehamilan(PW)]: _baru, ...semuaJawaban } = berjanin.jawaban!;
-  const jawaban = tanpaCatatanTawaran(semuaJawaban);
-  const lama: Kasus = { ...berjanin, jawaban: { ...jawaban, [`hamil:${PW}:${siti}`]: ya ? 'ya' : 'tidak', [`hamil:${PW}:${ibu}`]: 'tidak', ...(lain ? { [idKehamilan(PW)]: lain } : {}),
-    ...('versi4' in asal ? { [TANDA_DARI_LUAR]: 'ya' } : {}) } };
-  const p = hamilDi(lama);
-  expect([nilaiPilihan(lama, p), p.kurang === null, dicentang(lama, p)]).toEqual([nilai, nilai !== undefined, ya ? [siti] : []]);
-  expect(rapikan(lama, k => ({ ...k }))).toEqual(lama);
-});

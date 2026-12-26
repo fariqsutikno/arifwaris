@@ -8,8 +8,9 @@ import { bolehDiHasil, langkahTerjauh } from '../../layar/wizard/validasi';
 import { ringkasKasus } from '../../riwayat';
 import { t } from '../../terjemah';
 import { keadaanAwal, pengurangKeadaan } from '../../keadaan';
-import { sesuaikanLama, tempatOrang } from '../pertanyaan';
-import { cari, semua } from './keluargaUji';
+import { jawabPilihan } from '../perubahan';
+import { dicentang, nilaiPilihan, sesuaikanLama, tempatOrang } from '../pertanyaan';
+import { cari, lengkapi, semua } from './keluargaUji';
 
 const WAFAT = { statusHidup: 'wafat' } as const;
 const nikah = (idSuami: string, idIstri: string) => ({ idSuami, idIstri, status: 'utuh' as const });
@@ -83,6 +84,21 @@ it('jawaban hamil tidak disebar ke almarhum yang tak pernah ditanya (M1)', () =>
 it('janin ditunjukkan ke pertanyaan kehamilan ibunya (M6)', () => {
   const kasus = berkas({ urutanWafat: [], kelompokDijawab: { PW: LENGKAP }, hamilDijawab: ['SITI'] }, [p('JANIN', 'L', { idAyah: 'PW', idIbu: 'SITI', statusHidup: 'dalamKandungan' })]);
   expect(tempatOrang(kasus, 'JANIN')).toEqual({ idTanya: 'hamilLain:PW', milik: 'PW' });
+});
+
+it('mantan istri yang tidak pernah ditanyakan: kartunya ditagih lagi, janin yang tercatat tetap ada, dijawab lalu Hasil terbuka', () => {
+  const lama = berkas({ urutanWafat: [], kelompokDijawab: { PW: LENGKAP }, hamilDijawab: ['SITI'] }, [p('JANIN', 'L', { idAyah: 'PW', idIbu: 'SITI', statusHidup: 'dalamKandungan' })]);
+  // Seperti saat dibuka di layar Keluarga: tanda "dari luar" dilepas, jadi kelengkapannya ditagih.
+  const { dariLuar: _lama, ...jawaban } = sesuaikanLama(lama).jawaban!;
+  const dibuka: Kasus = { ...sesuaikanLama(lama), jawaban };
+  const hamil = cari(dibuka, 'hamilLain:PW')!;
+  expect(hamil.calon).toContain('PW');
+  expect([nilaiPilihan(dibuka, hamil), hamil.kurang === null]).toEqual([undefined, false]);
+  expect([dicentang(dibuka, hamil), dibuka.graf.orang['JANIN']?.statusHidup]).toEqual([['SITI'], 'dalamKandungan']);
+  expect(bolehDiHasil(dibuka)).toBe(false);
+  const dijawab = lengkapi(jawabPilihan(dibuka, hamil, 'ada'));
+  expect([cari(dijawab, 'hamilLain:PW')!.kurang, dijawab.graf.orang['JANIN']?.statusHidup]).toEqual([null, 'dalamKandungan']);
+  expect(bolehDiHasil(dijawab)).toBe(true);
 });
 
 it('MUAT isian yang belum selesai berhenti di langkah terjauh yang boleh (M4)', () => {

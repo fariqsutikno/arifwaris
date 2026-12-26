@@ -11,7 +11,7 @@ import { berhartaBersamaan, daftarAlmarhum, daftarPemilikHarta, keadaanOrang } f
 import { bolehKhuntsa, nikahkan, tambahJanin, terapkanKeadaan } from '../keadaanOrang';
 import { t } from '../terjemah';
 import { selaraskanKandungan } from './kandungan';
-import { ditanyaDiKartuSendiri, idKehamilan, janinLainDari, kartuPenyebut, orangDenganKunci, orangNyata, orangTetap, pasanganBerlaku, pasanganDari, tandaCalonAyahDicatat, tandaDisebut, tandaHamil, tandaJaninLain, tandaKehamilanSama, tanpaOrang, tentangKehamilan } from './kerabat';
+import { ditanyaDiKartuSendiri, idKehamilan, janinLainDari, kartuPenyebut, orangDenganKunci, orangNyata, orangTetap, pasanganBerlaku, pasanganDari, tandaDisebut, tandaHamil, tandaJaninLain, tandaKehamilanSama, tanpaOrang, tentangKehamilan } from './kerabat';
 import { tandaLewatDzawil } from './bentukPertanyaan';
 import { hapusOrangDariKasus } from './hapus';
 import { daftarKartu, dicentang, type Pertanyaan } from './pertanyaan';
@@ -264,17 +264,8 @@ function jawabNikah(kasus: Kasus, milik: IdOrang, pasangan: IdOrang, ya: boolean
 const adalahPerempuan = (kasus: Kasus, id: IdOrang): boolean => kasus.graf.orang[id]!.jenisKelamin === 'P';
 
 /** Laki-laki di `calon` yang belum pernah ditawarkan di kartu itu, tercatat tidak dicentang. */
-const tawarkanLakiLaki = (kasus: Kasus, milik: IdOrang, calon: IdOrang[]): Record<string, string> => ({ [tandaCalonAyahDicatat(milik)]: 'ya',
-  ...Object.fromEntries(calon.filter(id => !adalahPerempuan(kasus, id) && !kasus.jawaban?.[tandaDisebut(milik, id)]).map(id => [tandaDisebut(milik, id), 'tidak'])) });
-
-/** Kartu yang dijawab sebelum tawarannya dicatat: yang sekarang ditawarkan dianggap sudah dijawab, supaya hanya yang muncul sesudah ini yang ditanyakan. */
-export function catatTawaranLama(kasus: Kasus): Kasus {
-  if (!daftarPemilikHarta(kasus).some(milik => kasus.jawaban?.[idKehamilan(milik)] && !kasus.jawaban[tandaCalonAyahDicatat(milik)])) return kasus;
-  const lama = daftarKartu(kasus).flatMap(kartu => kartu.daftar)
-    // Istri almarhum ini dulu disebut di kartu berikutnya: "tidak" di kartunya sendiri akan menghapus janin itu.
-    .filter(p => tentangKehamilan(p.id) && kasus.jawaban?.[p.id] && !kasus.jawaban[tandaCalonAyahDicatat(p.milik)] && !janinLainDari(kasus, p.milik));
-  return lama.length ? catat(kasus, Object.assign({}, ...lama.map(p => tawarkanLakiLaki(kasus, p.milik, p.calon!)))) : kasus;
-}
+const tawarkanLakiLaki = (kasus: Kasus, milik: IdOrang, calon: IdOrang[]): Record<string, string> =>
+  Object.fromEntries(calon.filter(id => !adalahPerempuan(kasus, id) && !kasus.jawaban?.[tandaDisebut(milik, id)]).map(id => [tandaDisebut(milik, id), 'tidak']));
 
 /** "Ada": semua orang di daftar tercatat sudah ditawarkan. Janin dari berkas lama yang belum diakui kartu mana pun langsung tercentang. */
 function bukaKehamilan(kasus: Kasus, { id, milik, calon = [] }: Pertanyaan): Kasus {

@@ -4,9 +4,9 @@ import { hitungIsian, ubahNama } from '../../checklist';
 import type { IdOrang } from '@waris/engine';
 import { jalankan } from '@waris/latihan';
 import { dariJson, kasusBaru, keJson, keJsonDibagikan, type Kasus } from '../../kasus';
-import { idKehamilan, tandaCalonAyahDicatat, tandaDisebut } from '../kerabat';
+import { idKehamilan } from '../kerabat';
 import { dicentang, nilaiPilihan, sebutCalon, type Pertanyaan } from '../pertanyaan';
-import { catatTawaranLama, jawabPilihan, rapikanOrang } from '../perubahan';
+import { jawabPilihan, rapikanOrang } from '../perubahan';
 import { bagian, cari, centangHamil, isi, lengkapi, pecahan, susun } from './keluargaUji';
 
 const PW = 'PEWARIS';
@@ -91,24 +91,13 @@ test('tersimpan dan dibagikan: pilihannya bertahan', () => {
   }
 });
 
-test('kasus lama: yang tidak pernah ditanya ditagih sekali; yang sudah menjawab pertanyaan kehamilan tidak ditagih ulang', () => {
+test('kasus lama: belum pernah menjawab pertanyaan kehamilan satu kartu, jadi ditagih', () => {
   const kasus = lengkapi(susun(duaSaudara().kasus, [PW, 'ISTRI', 'hidup', { nama: 'Siti' }]).kasus);
   const lama = (buang: RegExp): Kasus => ({ ...kasus, jawaban: Object.fromEntries(Object.entries(kasus.jawaban!).filter(([kunci]) => !buang.test(kunci))) });
-  const belumPernah = lama(/^(hamil|hamilLain|janinDari|calonAyahDicatat):/);
-  expect(hamilDi(belumPernah).kurang).not.toBeNull();
-  expect(bagian(lengkapi(belumPernah))).toEqual(bagian(kasus));
-  const perPerempuan = lama(/^(hamilLain|janinDari|calonAyahDicatat):/);
-  const satuPertanyaan = catatTawaranLama(lama(/^(janinDari|calonAyahDicatat):/));
-  expect([perPerempuan, satuPertanyaan].map(k => nilaiPilihan(k, hamilDi(k)))).toEqual(['tidak', 'tidak']);
-});
-
-test('kasus lama yang menyebut "istri almarhum" di kartu berikutnya: janinnya tidak hilang waktu dibuka', () => {
-  const { kasus: awal, id: [, , saudari] } = susun(ahmad(), [PW, 'AYAH', 'sebelum'], [PW, 'IBU'], [PW, 'SAUDARI_KANDUNG', 'sesudah']);
-  const { [tandaDisebut(PW, PW)]: _diri, [tandaCalonAyahDicatat(PW)]: _dicatat, ...jawaban } = lengkapi(awal).jawaban!;
-  const lama = rapikan({ ...lengkapi(awal), jawaban }, k => centangHamil(k, saudari!, PW));
-  expect(janinDi(lama)).toHaveLength(1);
-  const dibuka = rapikan(catatTawaranLama(lama), k => ({ ...k }));
-  expect([janinDi(dibuka).length, hamilDi(dibuka).kurang, dicentang(dibuka, hamilDi(dibuka, saudari!))]).toEqual([1, null, [PW]]);
+  for (const k of [lama(/^(hamil|hamilLain|janinDari):/), lama(/^(hamilLain|janinDari):/)]) {
+    expect(hamilDi(k).kurang).not.toBeNull();
+    expect(bagian(lengkapi(k))).toEqual(bagian(kasus));
+  }
 });
 
 test('istri yang baru dicatat ternyata "mantan istri" yang sudah dicentang: satu janin saja', () => {
