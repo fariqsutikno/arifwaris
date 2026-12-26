@@ -222,6 +222,8 @@ function labelDasar(graf: GrafKeluarga, idMayit: IdOrang, idOrang: IdOrang, kunc
 export function labelOrangChecklist(graf: GrafKeluarga, idMayit: IdOrang, idOrang: IdOrang, kunci?: KunciAhliWaris, singkat = false): string {
   const orang = graf.orang[idOrang]!;
   const { label, bernomor } = labelDasar(graf, idMayit, idOrang, kunci, singkat);
+  // Penghubung bernama tanpa hubungan (ibu janin yang tidak tercatat): "(Kerabat)" tidak menerangkan apa pun.
+  if (orang.penghubung && orang.nama && label === t('hitung.kerabat')) return orang.nama;
   if (orang.nama) return namaBersebutan(orang.nama, `${label}${orang.penghubung ? t('hitung.sudah_wafat_2') : ''}`);
   if (orang.penghubung) return t('hitung.label_sudah_wafat', { label });
   return bernomor;
@@ -233,8 +235,9 @@ export function buatSebutSimpul(graf: GrafKeluarga): (id: IdOrang) => string {
   return id => {
     const orang = graf.orang[id]!;
     if (orang.penghubung) {
-      const label = hubunganKeMayit(graf, graf.idPewaris, id, undefined, true) ?? t('hitung.kerabat');
-      return orang.nama ? namaBersebutan(orang.nama, label) : label;
+      const label = hubunganKeMayit(graf, graf.idPewaris, id, undefined, true);
+      if (!orang.nama) return label ?? t('hitung.kerabat');
+      return label ? namaBersebutan(orang.nama, label) : orang.nama;
     }
     return adaPeran.has(id) || !orang.nama ? labelOrangChecklist(graf, graf.idPewaris, id, undefined, true) : orang.nama;
   };

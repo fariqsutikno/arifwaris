@@ -6,7 +6,7 @@ import type { Kasus } from '../kasus';
 import { daftarPemilikHarta } from '../keadaanDasar';
 import { t } from '../terjemah';
 import { idKehamilan, kartuPenyebut, sudahWafatSaat, tandaDisebut, tandaHamil, tandaJaninLain } from './kerabat';
-import { sebutan } from './sebutan';
+import { sebutIstriDari } from './pertanyaan';
 
 export function selaraskanKandungan(kasus: Kasus): Kasus {
   const janin = Object.values(kasus.graf.orang).filter(orang => orang.statusHidup === 'dalamKandungan');
@@ -24,12 +24,12 @@ export function selaraskanKandungan(kasus: Kasus): Kasus {
   return Object.keys(catatan).length ? { ...hasil, dikandungSetelahWafat: catatan } : hasil;
 }
 
-/** Ibu yang tidak tercatat hanya dikenal lewat ayah janinnya, jadi sebutannya disusun ulang bila nama atau nomor laki-laki itu berubah. */
+/** Ibu yang tidak tercatat hanya dikenal lewat ayah janinnya, jadi sebutannya sama dengan yang dicentang dan disusun ulang bila nama atau nomor laki-laki itu berubah. */
 function ibuDisebutLewatAyah(kasus: Kasus, janin: Orang[]): Kasus {
   const lewatAyah = janin.filter(({ id, idAyah, idIbu }) => kasus.jawaban?.[tandaJaninLain(id)] === 'ya' && !!idAyah && !!idIbu);
   if (!lewatAyah.length) return kasus;
   const ibu = lewatAyah.map(({ idAyah, idIbu }) =>
-    [idIbu!, { ...kasus.graf.orang[idIbu!]!, nama: t('hitung.isian.sebut.perempuan_hamil', { orang: sebutan(kasus, idAyah!) }) }] as const);
+    [idIbu!, { ...kasus.graf.orang[idIbu!]!, nama: sebutIstriDari(kasus, kasus.graf.idPewaris, idAyah!) }] as const);
   return { ...kasus, graf: { ...kasus.graf, orang: { ...kasus.graf.orang, ...Object.fromEntries(ibu) } } };
 }
 

@@ -1,12 +1,13 @@
 // Mantan istri yang hamil dari almarhum sendiri: ditawarkan di kartunya, janinnya mewarisi, ia tidak [R13-1][R02-3].
 import { expect, test } from 'vitest';
-import { hitungIsian, ubahNama } from '../../checklist';
+import { buatSebutSimpul, hitungIsian, ubahNama } from '../../checklist';
 import type { IdOrang } from '@waris/engine';
 import { jalankan } from '@waris/latihan';
 import { dariJson, kasusBaru, keJson, keJsonDibagikan, type Kasus } from '../../kasus';
 import { idKehamilan } from '../kerabat';
 import { dicentang, nilaiPilihan, sebutCalon, type Pertanyaan } from '../pertanyaan';
 import { jawabPilihan, rapikanOrang } from '../perubahan';
+import { sebutan, sebutPeran, tampilkan } from '../sebutan';
 import { bagian, cari, centangHamil, isi, lengkapi, pecahan, susun } from './keluargaUji';
 
 const PW = 'PEWARIS';
@@ -107,4 +108,14 @@ test('istri yang baru dicatat ternyata "mantan istri" yang sudah dicentang: satu
   const sama = rapikan(berdua, k => jawabPilihan(k, cari(k, `kehamilanSama:${PW}:${siti}`)!, 'sama'));
   expect(janinDi(sama).map(o => o.idIbu)).toEqual([siti]);
   expect([dicentang(sama, hamilDi(sama)), hamilDi(sama).kurang]).toEqual([[siti], null]);
+});
+
+test('perempuan yang tidak tercatat disebut "Mantan istri" di pohon dan daftar, tanpa "Kerabat"', () => {
+  const { kasus } = susun(ahmad(), [PW, 'AYAH'], [PW, 'IBU'], [PW, 'ANAK_LK']);
+  const hamil = rapikan(lengkapi(kasus), k => centangHamil(k, PW, PW));
+  const ibu = janinDi(hamil)[0]!.idIbu!;
+  expect(sebutan(hamil, ibu)).toBe('Mantan istri');
+  expect(sebutPeran(hamil, ibu)).toBe('Mantan istri');
+  expect(buatSebutSimpul(hamil.graf)(ibu)).toBe('Mantan istri');
+  expect(tampilkan(hamil, ibu)).toMatchObject({ judul: 'Mantan istri', asal: '' });
 });

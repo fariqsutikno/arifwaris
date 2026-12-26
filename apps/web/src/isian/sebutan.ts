@@ -3,6 +3,7 @@
 
 import { orangDalamKejadian, type IdOrang, type Orang } from '@waris/engine';
 import { adaHubungan, disebutLewatOrangTua, labelOrangChecklist, ubahNama } from '../checklist';
+import { ibuJaninTakTercatat } from './kerabat';
 import type { Kasus } from '../kasus';
 import { anakDari, babakAsal, daftarAlmarhum, keadaanOrang, pasanganDari, sekali, type KeadaanTampil } from '../keadaanDasar';
 import { sebutanKe } from '../format';
@@ -51,11 +52,11 @@ export function tampilkan(kasus: Kasus, id: IdOrang, peran = sebutPeran(kasus, i
   const { nama } = kasus.graf.orang[id]!;
   const [judul, asal] = pecahSebutan(peran);
   const jenis = kasus.belumDiisi?.includes(id) ? 'belumDiisi' as const : keadaanOrang(kasus, id);
-  return { judul: nama?.trim() ? nama : judul, asal: nama?.trim() ? peran : asal, jenis, keadaan: KEADAAN_RINGKAS[jenis], kelamin: lambangDari(kasus.graf.orang[id]!) };
+  return { judul: nama?.trim() ? nama : judul, asal: nama?.trim() ? (peran === nama ? '' : peran) : asal, jenis, keadaan: KEADAAN_RINGKAS[jenis], kelamin: lambangDari(kasus.graf.orang[id]!) };
 }
-/** Hubungannya saja, walau ia bernama. */
+/** Hubungannya saja, walau ia bernama. "Nama" ibu janin yang tidak tercatat memang hubungannya. */
 export const sebutPeran = (kasus: Kasus, id: IdOrang) =>
-  kapital(sebutan(kasus.graf.orang[id]!.nama ? { ...kasus, graf: ubahNama(kasus.graf, id, '') } : kasus, id));
+  kapital(sebutan(kasus.graf.orang[id]!.nama && !ibuJaninTakTercatat(kasus, id) ? { ...kasus, graf: ubahNama(kasus.graf, id, '') } : kasus, id));
 
 const MASIH_HIDUP = t('hitung.penutup.status_hidup');
 /** Lengkap menurut tipe supaya keadaan baru tidak diam-diam tampil "masih hidup". */

@@ -297,8 +297,9 @@ test('ibu janin yang tidak tercatat tidak ditandai belum diisi di pohon', () => 
   const hamil = rapikanOrang(dasar, centangHamil(dasar, 'PEWARIS', hasan!)).kasus;
   const simpul = () => [...document.querySelectorAll('.simpul')].map(satu => satu.textContent!);
   buka({ ...hamil, saya: null });
-  const ibuJanin = simpul().find(teks => teks.includes('perempuan yang hamil dari Hasan'));
+  const ibuJanin = simpul().find(teks => teks.includes('Istri lain mendiang Hasan'));
   expect(ibuJanin).toBeDefined();
+  expect(ibuJanin).not.toContain('Kerabat');
   expect(ibuJanin).not.toMatch(/belum/i);
   expect(document.querySelector('.legenda-pohon')!.textContent).not.toContain('Belum lengkap');
 });

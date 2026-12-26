@@ -40849,13 +40849,6 @@
    "versiTerbit": 873
   },
   {
-   "kunci": "hitung.isian.sebut.perempuan_hamil",
-   "halaman": "hitung",
-   "id": "perempuan yang hamil dari {orang}",
-   "ar": null,
-   "versiTerbit": 873
-  },
-  {
    "kunci": "hitung.isian.pendek.kehamilan_keluarga",
    "halaman": "hitung",
    "id": "Kehamilan",

@@ -457,7 +457,7 @@ describe('X2: perempuan hamil yang belum tercatat (istri lain ayah, janda anak) 
     expect(ditahan(lengkapi(hamil))).toEqual({ diberi: { [anakPr]: 360n, [ibu]: 120n }, ditahan: 240n });
     const [janin] = Object.values(hamil.graf.orang).filter(o => o.statusHidup === 'dalamKandungan');
     expect(tempatOrang(hamil, janin!.id)?.idTanya).toBe(`hamilLain:${PW}`);
-    expect(sebutan(hamil, janin!.idIbu!)).toBe('perempuan yang hamil dari Anak laki-laki');
+    expect(sebutan(hamil, janin!.idIbu!)).toBe('Istri mendiang Anak laki-laki');
     // Dilepas lagi, atau dijawab "Tidak ada": tidak ada sisa di graf.
     for (const kembali of [janinLain(hamil, anakLk, false), pilih(hamil, `hamilLain:${PW}`, 'tidak')]) expect(kembali.graf).toEqual(k.graf);
     expect(bagian(lengkapi(pilih(hamil, `hamilLain:${PW}`, 'tidak')))[saudara]).toBe('1/3');
@@ -498,9 +498,9 @@ describe('X2: perempuan hamil yang belum tercatat (istri lain ayah, janda anak) 
     k = janinLain(pilih(lengkapiSebelum(k, `hamilLain:${PW}`), `hamilLain:${PW}`, 'ada'), anak, true);
     const ibuJanin = Object.values(k.graf.orang).find(o => o.statusHidup === 'dalamKandungan')!.idIbu!;
     [k, kedua] = tambah(k, `anak:${PW}`, 'ANAK_LK', 'sebelum');
-    expect(sebutan(k, ibuJanin)).toBe('perempuan yang hamil dari Anak laki-laki ke-1');
+    expect(sebutan(k, ibuJanin)).toBe('Istri mendiang Anak laki-laki ke-1');
     k = terapkan(k, satu => ({ ...satu, graf: ubahNama(satu.graf, anak, 'Hasan') }));
-    expect(sebutan(k, ibuJanin)).toBe('perempuan yang hamil dari Hasan');
+    expect(sebutan(k, ibuJanin)).toBe('Istri mendiang Hasan');
     expect(k.graf.orang[kedua]).toBeDefined();
   });
 

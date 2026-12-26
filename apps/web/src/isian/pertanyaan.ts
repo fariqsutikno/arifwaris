@@ -730,7 +730,7 @@ function suamiPerempuanTakTercatat({ kasus, milik, urutan, janinLainDisebut }: L
 const sudahTiada = (kasus: Kasus, milik: IdOrang, id: IdOrang): boolean => kasus.graf.orang[id]!.statusHidup === 'wafat' || sudahWafatSaat(kasus, milik).has(id);
 
 /** "Istri lain Ayah": "lain" bila istrinya, atau ibu anaknya, sudah tercatat. */
-function sebutIstriDari(kasus: Kasus, milik: IdOrang, idSuami: IdOrang): string {
+export function sebutIstriDari(kasus: Kasus, milik: IdOrang, idSuami: IdOrang): string {
   if (idSuami === milik) return t('hitung.isian.sebut.mantan_istri');
   const siapa = sebutan(kasus, idSuami);
   if (istriSudahTercatat(kasus, idSuami)) {

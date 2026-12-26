@@ -109,9 +109,9 @@ function bacaOrang(kasus: Kasus, mayit: IdOrang): { isi: (id: IdOrang) => IsiKot
   };
   const baca = (id: IdOrang): IsiKotak => {
     const { nama, penghubung } = graf.orang[id]!;
-    const peran = penghubung ? kapital(sebutPenghubung(id)) : sebutPeran(kasus, id);
+    const peran = penghubung && !ibuJaninTakTercatat(kasus, id) ? kapital(sebutPenghubung(id)) : sebutPeran(kasus, id);
     const [judul, asal] = pecahSebutan(peran);
-    return { warna: warna(id), judul: nama || judul, hubungan: nama ? peran : asal, keadaan: keadaan(id),
+    return { warna: warna(id), judul: nama || judul, hubungan: nama ? (peran === nama ? '' : peran) : asal, keadaan: keadaan(id),
       ...(ditanya.has(id) ? { label: t('hitung.isian.pohon.ke_isian', { nama: sebutan(kasus, id) }) } : {}) };
   };
   const tersimpan = new Map<IdOrang, IsiKotak>();
