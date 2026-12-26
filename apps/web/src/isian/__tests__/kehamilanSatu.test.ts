@@ -17,18 +17,22 @@ const rapikan = (sebelum: Kasus, ubah: (kasus: Kasus) => Kasus) => rapikanOrang(
 /** Kasus yang tersimpan sebelum laki-laki yang ditawarkan ikut dicatat. */
 const tanpaCatatanTawaran = (jawaban: Record<string, string>) => Object.fromEntries(Object.entries(jawaban).filter(([kunci]) => !/^(janinDari|calonAyahDicatat):/.test(kunci)));
 
+/** Kasus yang tersimpan sebelum kartu almarhum pertama menawarkan mantan istrinya; istrinya ditawarkan di kartu berikutnya. */
+const sebelumMantanIstriDitawarkan = (kasus: Kasus): Kasus =>
+  ({ ...kasus, jawaban: Object.fromEntries(Object.entries(kasus.jawaban!).filter(([kunci]) => kunci !== `janinDari:${PW}:${PW}` && kunci !== `calonAyahDicatat:${PW}`)) });
+
 const lengkapSekeluarga = () => {
   const { kasus, id } = susun(ahmad(), [PW, 'ISTRI', 'hidup', { nama: 'Siti' }], [PW, 'ANAK_PR'], [PW, 'ANAK_LK', 'sebelum'], [PW, 'AYAH', 'sebelum'], [PW, 'IBU', 'hidup', { nama: 'Aminah' }], [PW, 'SAUDARA_KANDUNG']);
   return { kasus: lengkapi(kasus), siti: id[0]!, anakLk: id[2]!, ayah: id[3]!, ibu: id[4]!, saudara: id[5]! };
 };
 
-test('satu pertanyaan per kartu: yang tercatat dulu, lalu istri kerabat laki-laki, yang sudah wafat paling bawah', () => {
+test('satu pertanyaan per kartu: yang tercatat dulu, lalu mantan istri almarhum, lalu istri kerabat laki-laki', () => {
   const { kasus } = lengkapSekeluarga();
   for (const { daftar: pertanyaan } of daftarKartu(kasus)) expect(pertanyaan.filter(p => /^hamil/.test(p.id)).length).toBeLessThanOrEqual(1);
   const p = hamilDi(kasus);
   expect([p.teks, p.pilihan!.map(([, label]) => label)]).toEqual(['Waktu Ahmad wafat, adakah keluarga yang sedang hamil?', ['Tidak ada', 'Ada']]);
-  expect(daftar(p, kasus)).toEqual(['Siti', 'Aminah', 'Istri mendiang Anak laki-laki']);
-  expect(p.keterangan).toBe('Misalnya: Siti, Aminah, Istri mendiang Anak laki-laki. Bayi yang sudah lahir dicatat sebagai anak atau saudara, bukan di sini.');
+  expect(daftar(p, kasus)).toEqual(['Siti', 'Aminah', 'Mantan istri', 'Istri mendiang Anak laki-laki']);
+  expect(p.keterangan).toBe('Misalnya: Siti, Aminah, Mantan istri. Bayi yang sudah lahir dicatat sebagai anak atau saudara, bukan di sini.');
 });
 
 test('"Ada" menagih minimal satu centang; ringkasannya memakai sebutan yang sama dengan daftarnya', () => {
@@ -39,9 +43,9 @@ test('"Ada" menagih minimal satu centang; ringkasannya memakai sebutan yang sama
   expect([hamilDi(berdua).kurang, hamilDi(berdua).ringkas]).toEqual([null, 'Siti, Istri mendiang Anak laki-laki']);
 });
 
-test('ada anak laki-laki hidup dan tidak ada istri: tidak ada yang kehamilannya berpengaruh, jadi tidak ditanyakan', () => {
+test('ada anak laki-laki hidup dan tidak ada istri: hanya kehamilan mantan istri yang berpengaruh', () => {
   const { kasus } = susun(ahmad(), [PW, 'ANAK_LK'], [PW, 'AYAH'], [PW, 'IBU', 'sebelum']);
-  expect(hamilDi(lengkapi(kasus))).toBeUndefined();
+  expect(hamilDi(lengkapi(kasus)).calon).toEqual([PW]);
 });
 
 test('istri yang dicatat sesudah dijawab "Tidak ada" membuatnya ditanyakan lagi', () => {
@@ -55,7 +59,7 @@ test('istri yang dicatat sesudah dijawab "Tidak ada" membuatnya ditanyakan lagi'
 test('dijawab waktu hanya ada istri, lalu ayah wafat: istri lain ayah baru sekarang ditawarkan, jadi ditanyakan lagi', () => {
   const { kasus, id: [siti] } = susun(ahmad(), [PW, 'ISTRI', 'hidup', { nama: 'Siti' }], [PW, 'ANAK_PR'], [PW, 'AYAH'], [PW, 'IBU', 'sebelum']);
   const selesai = lengkapi(kasus);
-  expect(hamilDi(selesai).calon).toEqual([siti]);
+  expect(hamilDi(selesai).calon).toEqual([siti, PW]);
   const ayah = selesai.graf.orang[PW]!.idAyah!;
   const wafat = rapikan(selesai, k => ({ ...k, graf: ubahOrang(k.graf, ayah, { statusHidup: 'wafat' }) }));
   expect(hamilDi(wafat).calon).toContain(ayah);
@@ -91,8 +95,8 @@ describe('laki-laki yang baru ditawarkan membuka ulang pertanyaan [R13-1]', () =
 
   test('semua yang ditawarkan sudah dicentang, lalu laki-laki lain dicatat', () => {
     const { kasus, id: [anak] } = susun(ahmad(), [PW, 'ANAK_LK', 'sebelum', { nama: 'Budi' }], [PW, 'ANAK_PR'], [PW, 'AYAH'], [PW, 'IBU', 'sebelum']);
-    const semuaDicentang = rapikan(lengkapi(kasus), k => centangHamil(k, PW, anak!));
-    expect(hamilDi(semuaDicentang).calon).toEqual([anak]);
+    const semuaDicentang = rapikan(rapikan(lengkapi(kasus), k => centangHamil(k, PW, anak!)), k => centangHamil(k, PW, PW));
+    expect(hamilDi(semuaDicentang).calon).toEqual([PW, anak]);
     const { kasus: berCandra } = isi(semuaDicentang, PW, 'ANAK_LK', 'sebelum', { nama: 'Candra' });
     expect(hamilDi(rapikan(berCandra, k => ({ ...k }))).kurang).not.toBeNull();
   });
@@ -116,7 +120,7 @@ describe('laki-laki yang baru ditawarkan membuka ulang pertanyaan [R13-1]', () =
 
   test('kartu tengah yang dijawab "Tidak ada" tetap berarti janin itu belum dikandung, walau ayahnya tidak ditawarkan di sana', () => {
     const { kasus, id: [, , saudara, putri] } = susun(ahmad(), [PW, 'AYAH'], [PW, 'IBU'], [PW, 'SAUDARA_KANDUNG', 'sesudah'], [PW, 'ANAK_PR', 'sesudah', { nama: 'Putri' }]);
-    const selesai = lengkapi(kasus);
+    const selesai = sebelumMantanIstriDitawarkan(lengkapi(kasus));
     expect(hamilDi(selesai, saudara).calon).not.toContain(PW);
     const hamil = rapikan(selesai, k => centangHamil(k, putri!, PW));
     expect(Object.values(hamil.dikandungSetelahWafat ?? {})).toEqual([saudara]);
@@ -124,8 +128,8 @@ describe('laki-laki yang baru ditawarkan membuka ulang pertanyaan [R13-1]', () =
 
   test('kartu tengah yang hanya menawarkan perempuan yang tercatat tidak menyangkal janin perempuan lain', () => {
     const { kasus, id: [ayah, ibu, , umar] } = susun(ahmad(), [PW, 'AYAH', 'sesudah'], [PW, 'IBU'], [PW, 'SAUDARA_KANDUNG'], [PW, 'ANAK_LK', 'sesudah', { nama: 'Umar' }]);
-    const selesai = lengkapi(kasus);
-    expect(hamilDi(selesai, ayah).calon).toEqual([ibu]);
+    const selesai = sebelumMantanIstriDitawarkan(lengkapi(kasus));
+    expect(hamilDi(selesai, ayah).calon).toEqual([ibu, ayah]);
     const hamil = rapikan(selesai, k => centangHamil(k, umar!, PW));
     expect(Object.values(hamil.dikandungSetelahWafat ?? {})).toEqual([]);
   });
@@ -145,11 +149,11 @@ describe('laki-laki yang baru ditawarkan membuka ulang pertanyaan [R13-1]', () =
 describe('perempuan tak tercatat yang hamil dari almarhum yang istrinya sudah dicatat', () => {
   const kartuSaudari = (awal: Kasus, ...tambahan: Parameters<typeof susun>[1][]) => {
     const { kasus, id: [, , saudari] } = susun(awal, [PW, 'AYAH', 'sebelum'], [PW, 'IBU'], [PW, 'SAUDARI_KANDUNG', 'sesudah'], ...tambahan);
-    const selesai = lengkapi(kasus);
+    const selesai = sebelumMantanIstriDitawarkan(lengkapi(kasus));
     return daftar(hamilDi(selesai, saudari!), selesai);
   };
 
-  test('disebut mantan istri, dengan nama atau "almarhum pertama"; laki-laki tanpa kartu tetap "Istri"', () => {
+  test('kasus lama: disebut mantan istri di kartu berikutnya, dengan nama atau "almarhum pertama"; laki-laki tanpa kartu tetap "Istri"', () => {
     expect(kartuSaudari(kasusBaru('L')).slice(1)).toEqual(['Mantan istri almarhum pertama', 'Istri lain mendiang Ayah', 'Istri mendiang Kakek dari ayah']);
     expect(kartuSaudari(ahmad())).toContain('Mantan istri Ahmad');
     expect(kartuSaudari(ahmad(), [PW, 'ISTRI', 'hidup', { nama: 'Siti' }])).toContain('Mantan istri Ahmad');

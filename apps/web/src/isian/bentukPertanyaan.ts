@@ -27,6 +27,8 @@ export interface Pertanyaan {
   calon?: IdOrang[];
   /** Sebutan calon di daftar centang bila bukan nama atau hubungannya sendiri, seperti "Istri lain Ayah". */
   label?: Record<IdOrang, string>;
+  /** Keterangan pendek di bawah satu calon di daftar centang. */
+  petunjuk?: Record<IdOrang, string>;
   /** Kalimat pilihan "anak siapa"; `label` = nama aksesibilitas tiap calon. */
   pilihanAnak?: { ya: string; bukan: string; label: Record<IdOrang, string> };
   /** Pertanyaan tidak wajib yang belum dijawab atau dilewati: tetap dibuka sesudah yang lain beres, tanpa menahan apa pun. */
@@ -231,7 +233,9 @@ function nilaiKehamilan(kasus: Kasus, p: Pick<Pertanyaan, 'id' | 'milik' | 'calo
   const calonAyahDicatat = !!jawaban[tandaCalonAyahDicatat(p.milik)];
   const sudahDitawarkan = (id: IdOrang) => (adalahPerempuan(id) ? !!jawaban[tandaHamil(p.milik, id)] : !calonAyahDicatat || !!jawaban[tandaDisebut(p.milik, id)]);
   if (!calon.every(sudahDitawarkan)) return undefined;
-  const cukupPerPerempuan = !calonAyahDicatat && (calon.every(adalahPerempuan) || (jawaban[TANDA_DARI_LUAR] === 'ya' && calon.some(adalahPerempuan)));
+  // Kasus lama tidak pernah menawarkan mantan istri almarhum itu sendiri.
+  const calonLama = calon.filter(id => id !== p.milik);
+  const cukupPerPerempuan = !calonAyahDicatat && calonLama.length > 0 && (calonLama.every(adalahPerempuan) || (jawaban[TANDA_DARI_LUAR] === 'ya' && calon.some(adalahPerempuan)));
   if (!jawaban[p.id] && !cukupPerPerempuan) return undefined;
   return jawaban[p.id] === 'ada' || dicentang(kasus, p).length ? 'ada' : 'tidak';
 }
@@ -257,7 +261,7 @@ export function tanyaPilih(l: Lembar, p: Pick<Pertanyaan, 'id' | 'teks' | 'pende
 export const sebutCalon = (kasus: Kasus, { label }: Pick<Pertanyaan, 'label'>, id: IdOrang): string => label?.[id] ?? kapital(sebutan(kasus, id));
 
 /** Dua pilihan; pilihan `buka` menampilkan daftar centang. */
-export function tanyaCentang(l: Lembar, p: Pick<Pertanyaan, 'id' | 'teks' | 'pendek' | 'keterangan' | 'label'>
+export function tanyaCentang(l: Lembar, p: Pick<Pertanyaan, 'id' | 'teks' | 'pendek' | 'keterangan' | 'label' | 'petunjuk'>
   & { pilihan: Array<[string, string]>; calon: IdOrang[]; buka: string; singkat?: string; awalan?: string }): void {
   const { buka, singkat, awalan = '', ...sisa } = p;
   const nilai = nilaiPilihan(l.kasus, p);

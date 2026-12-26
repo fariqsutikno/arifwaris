@@ -1,7 +1,7 @@
 import { expect, test } from 'vitest';
 import { BATAS_TAMPIL_CARI, SUSUNAN_CEPAT, cariEntri, kasusDariSusunan } from '../lab';
 import { semua } from '../isian/__tests__/keluargaUji';
-import { langkahTerjauh } from '../layar/wizard/validasi';
+import { bolehDiHasil, langkahTerjauh } from '../layar/wizard/validasi';
 import { hitungIsian } from '../checklist';
 import { cari } from '../isian/__tests__/keluargaUji';
 
@@ -35,9 +35,12 @@ test('susunan cepat sudah menjawab pintu, jadi wizard mulai dari langkah Harta',
   expect(langkahTerjauh(kasusDariSusunan(SUSUNAN_CEPAT[0]!))).toBe(2);
 });
 
-test('susunan cepat tidak menanyakan lagi kerabat yang tidak disebut; yang tersisa hanya orang tua', () => {
+test('susunan cepat tidak menanyakan lagi kerabat yang tidak disebut; yang tersisa orang tua dan kehamilan mantan istri', () => {
   for (const susunan of SUSUNAN_CEPAT) {
-    const kurang = semua(kasusDariSusunan(susunan)).filter(p => p.kurang !== null);
-    expect(kurang.filter(p => p.bentuk !== 'tetap' && !/^(agama|sebab):/.test(p.id)).map(p => `${susunan.kunci} ${p.id}`)).toEqual([]);
+    const kasus = kasusDariSusunan(susunan);
+    const kurang = semua(kasus).filter(p => p.kurang !== null && p.bentuk !== 'tetap' && !/^(agama|sebab):/.test(p.id));
+    // [R13-1] Mantan istri tidak pernah disebut susunan mana pun, jadi tetap ditanya bila orang tua sudah lengkap; tidak menahan Hasil.
+    expect(kurang.map(p => `${susunan.kunci} ${p.id} ${p.calon}`)).toEqual(susunan.kunci === 'orang-tua-anak' ? [`orang-tua-anak hamilLain:PEWARIS ${kasus.graf.idPewaris}`] : []);
+    expect(bolehDiHasil(kasus)).toBe(true);
   }
 });

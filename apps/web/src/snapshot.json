@@ -40959,6 +40959,20 @@
    "id": "almarhum pertama",
    "ar": null,
    "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.isian.sebut.mantan_istri",
+   "halaman": "hitung",
+   "id": "Mantan istri",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.isian.ket.mantan_istri",
+   "halaman": "hitung",
+   "id": "Sudah bercerai, tetapi hamil dari {almarhum}. Kalau masih dalam masa iddah talak raj’i, catat sebagai istri.",
+   "ar": null,
+   "versiTerbit": 873
   }
  ]
 }

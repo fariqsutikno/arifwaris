@@ -119,6 +119,7 @@ function TambahKerabat({ kasus, p, ubahJawaban, bukaTanya }: Dasar) {
 }
 
 function Centang({ kasus, p, tandai, ubahJawaban }: Dasar) {
+  const idPetunjuk = useId();
   const jawaban = nilaiPilihan(kasus, p);
   const terpilih = dicentang(kasus, p);
   const kehamilan = tentangKehamilan(p.id);
@@ -132,8 +133,8 @@ function Centang({ kasus, p, tandai, ubahJawaban }: Dasar) {
         <ul className="centang-anak" aria-label={judul}>
           <li><b>{judul}</b></li>
           {p.calon!.map(id => <li key={id}><label>
-            <input type="checkbox" checked={terpilih.includes(id)} onChange={e => ubahJawaban(centang(kasus, p, id, e.target.checked))} />{sebutCalon(kasus, p, id)}
-          </label></li>)}
+            <input type="checkbox" aria-describedby={p.petunjuk?.[id] ? `${idPetunjuk}-${id}` : undefined} checked={terpilih.includes(id)} onChange={e => ubahJawaban(centang(kasus, p, id, e.target.checked))} />{sebutCalon(kasus, p, id)}
+          </label>{p.petunjuk?.[id] && <small id={`${idPetunjuk}-${id}`}>{p.petunjuk[id]}</small>}</li>)}
         </ul>
       )}
       {penuh && jawaban === 'ada' && <p className="kecil salah" role="status">{penuh}</p>}

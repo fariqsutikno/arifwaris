@@ -271,7 +271,8 @@ const tawarkanLakiLaki = (kasus: Kasus, milik: IdOrang, calon: IdOrang[]): Recor
 export function catatTawaranLama(kasus: Kasus): Kasus {
   if (!daftarPemilikHarta(kasus).some(milik => kasus.jawaban?.[idKehamilan(milik)] && !kasus.jawaban[tandaCalonAyahDicatat(milik)])) return kasus;
   const lama = daftarKartu(kasus).flatMap(kartu => kartu.daftar)
-    .filter(p => tentangKehamilan(p.id) && kasus.jawaban?.[p.id] && !kasus.jawaban[tandaCalonAyahDicatat(p.milik)]);
+    // Istri almarhum ini dulu disebut di kartu berikutnya: "tidak" di kartunya sendiri akan menghapus janin itu.
+    .filter(p => tentangKehamilan(p.id) && kasus.jawaban?.[p.id] && !kasus.jawaban[tandaCalonAyahDicatat(p.milik)] && !janinLainDari(kasus, p.milik));
   return lama.length ? catat(kasus, Object.assign({}, ...lama.map(p => tawarkanLakiLaki(kasus, p.milik, p.calon!)))) : kasus;
 }
 
@@ -328,7 +329,7 @@ function samakanKehamilan(kasus: Kasus, milik: IdOrang, idIbu: IdOrang): Kasus {
   const satuJanin = tercatatDua ? tanpaJaninItu(kasus, tercatatDua.id) : kasus;
   const dipindah = tanpaIbuJanin({ ...satuJanin, graf: ubahOrang(satuJanin.graf, janin.id, { idIbu }) }, janin.idIbu!);
   // Bukan istri lain, melainkan dia: di kartu-kartu ini istri lain sudah terjawab "tidak".
-  const terjawab = [...penyebut, milik].filter(mayit => mayit !== idAyahSah).map(mayit => [tandaDisebut(mayit, idAyahSah), 'tidak']);
+  const terjawab = [...penyebut, milik].map(mayit => [tandaDisebut(mayit, idAyahSah), 'tidak']);
   const tanpaCentang = catat(tanpaJawaban(dipindah, tandaJaninLain(janin.id)), Object.fromEntries(terjawab));
   // Satu-satunya centang di kartu itu kini diakui di kartu lebih awal: tidak ada kehamilan lain di sana, jadi tidak ditanyakan ulang.
   const tanpaPerempuanLain = penyebut.filter(mayit => !sebutanDi(tanpaCentang, mayit).length
@@ -536,7 +537,8 @@ function tanpaJawabanHamilBasi(kasus: Kasus): Kasus {
     for (const kunci of kunciBerawalan(tandaDisebut(milik, ''))) {
       const idAyah = kunci.split(':')[2]!;
       if (ayahDisebut.has(idAyah)) delete jawaban[kunci];
-      else if (jawaban[kunci] === 'ya') ayahDisebut.add(idAyah);
+      // Jawaban tentang mantan istrinya di kartunya sendiri berlaku juga di kartu sesudahnya, "tidak" sekalipun.
+      else if (jawaban[kunci] === 'ya' || idAyah === milik) ayahDisebut.add(idAyah);
     }
     // "Ada" yang semua centangnya terbuang bukan lagi jawaban: ditanyakan ulang.
     if (jawaban[idKehamilan(milik)] === 'ada' && centangSemula && !tercentang().length) delete jawaban[idKehamilan(milik)];

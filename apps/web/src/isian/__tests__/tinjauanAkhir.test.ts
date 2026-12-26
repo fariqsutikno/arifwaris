@@ -463,13 +463,13 @@ describe('X2: perempuan hamil yang belum tercatat (istri lain ayah, janda anak) 
     expect(bagian(lengkapi(pilih(hamil, `hamilLain:${PW}`, 'tidak')))[saudara]).toBe('1/3');
   });
 
-  test('ayah masih hidup: anaknya dari istri lain mengurangi ibu, dan ayah ditawarkan sesudah ibu', () => {
+  test('ayah masih hidup: anaknya dari istri lain mengurangi ibu, dan ayah ditawarkan sesudah ibu dan mantan istri', () => {
     let k = berharta(720n);
     let ayah: IdOrang; let ibu: IdOrang;
     [k, ayah] = tetap(k, PW, 'AYAH');
     [k, ibu] = tetap(k, PW, 'IBU');
     k = pilih(lengkapiSebelum(k, `hamilLain:${PW}`), `hamilLain:${PW}`, 'ada');
-    expect(tanya(k, `hamilLain:${PW}`).calon).toEqual([ibu, ayah]);
+    expect(tanya(k, `hamilLain:${PW}`).calon).toEqual([ibu, PW, ayah]);
     expect(ditahan(lengkapi(janinLain(k, ayah, true)))).toEqual({ diberi: { [ayah]: 480n, [ibu]: 120n }, ditahan: 120n });
   });
 
@@ -515,12 +515,12 @@ describe('X2: perempuan hamil yang belum tercatat (istri lain ayah, janda anak) 
     expect([anak, janin!.id, janin!.idIbu!].filter(id => hasil.kasus.graf.orang[id])).toEqual([]);
   });
 
-  test('ada anak laki-laki hidup: tidak ada janin lain yang berpengaruh, jadi tidak ditanyakan', () => {
+  test('ada anak laki-laki hidup: tidak ada janin kerabat yang berpengaruh, jadi hanya mantan istri yang ditawarkan', () => {
     let k = berharta(720n);
     [k] = tambah(k, `anak:${PW}`, 'ANAK_LK');
     [k] = tetap(k, PW, 'AYAH');
     [k] = tetap(k, PW, 'IBU');
-    expect(idTanya(lengkapi(k))).not.toContain(`hamilLain:${PW}`);
+    expect(tanya(lengkapi(k), `hamilLain:${PW}`).calon).toEqual([PW]);
   });
 });
 
