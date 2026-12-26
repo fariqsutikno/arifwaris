@@ -161,6 +161,20 @@ describe('Taqdir — perilaku lain', () => {
     expect(hasil.mauquf).toBe(0n);
   });
 
+  // [R13-1] syarat 1: janin harus sudah ada di rahim saat pewaris wafat. Di sini pewaris satu-satunya almarhum.
+  test('almarhum tunggal: janin yang dikandung sesudah pewaris wafat tidak mewarisi dan tidak menghijab, juga kembarannya', () => {
+    const { S: _saudara, ...tanpaSaudara } = GRAF.grafH1.orang;
+    const graf: GrafKeluarga = { ...GRAF.grafH1, orang: tanpaSaudara };
+    for (const ruleset of ['syafii', 'hanbali', 'maliki'] as const) {
+      const hasil = hitungTaqdir({ ...input(GRAF.grafH1), ruleset }, { urutanWafat: [], dikandungSetelahWafat: { J: GRAF.grafH1.idPewaris } });
+      if (hasil.status !== 'OK') throw new Error(JSON.stringify(hasil));
+      // Tanpa janin: ibu 1/3, saudara 2/3; dua janin akan menghijab ibu ke 1/6.
+      expect([hasil.jamiah, positif(hasil.diberikan), hasil.mauquf, hasil.daftarDunia.length]).toEqual([3n, { I: 1n, S: 2n }, 0n, 1]);
+    }
+    const hanyaIbu = hitungTaqdir(input(graf), { dikandungSetelahWafat: { J: graf.idPewaris } });
+    expect(hanyaIbu).toMatchObject({ status: 'OK', mauquf: 0n });
+  });
+
   test('13.0b butir 2: taqdir + munasakhat — bagian saudara hadir yang wafat berpindah ke anaknya', () => {
     const graf = { ...GRAF.grafF1, orang: { ...GRAF.grafF1.orang,
       S: { ...GRAF.grafF1.orang.S!, statusHidup: 'wafat' as const }, N: { id: 'N', jenisKelamin: 'L' as const, idAyah: 'S', statusHidup: 'hidup' as const, agama: 'islam' as const } } };

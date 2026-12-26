@@ -194,7 +194,7 @@ function periksaKejadian(input: InputMunasakhat): Extract<HasilMunasakhat, { sta
  * Graf saat kejadian ke-`urutanKe` terjadi, dengan `idPewaris` sebagai mayit yang dihitung:
  * semua orang di kejadian <= `urutanKe` 'wafat' (anggota satu kelompok bersamaan), yang sesudahnya masih 'hidup'.
  */
-function grafPada(input: InputMunasakhat, urutanKe: number, idPewaris: IdOrang): GrafKeluarga {
+export function grafPada(input: InputMunasakhat, urutanKe: number, idPewaris: IdOrang): GrafKeluarga {
   const { graf } = input.dasar;
   const kejadian = [[graf.idPewaris], ...input.urutanWafat.map(peristiwa => (adalahKelompok(peristiwa) ? peristiwa.anggota : [peristiwa]))];
   const kejadianKe = (idOrang: IdOrang) => kejadian.findIndex(anggota => anggota.includes(idOrang));

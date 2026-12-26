@@ -26,7 +26,7 @@ const langkahLama = (penyusun: Penyusun, jenis: JenisLangkah, nama: string, sisi
 };
 
 export function babBelumPastiSkrip(hasil: TaqdirOk, graf: GrafKeluarga, sebut: Sebut, penyusun: Penyusun): Bab {
-  const sumber = daftarSumber(graf);
+  const sumber = daftarSumber(hasil, graf);
   const siapa = gabungDan(penyusun, sumber.map(id => [sebut(id)]));
   // Khuntsa dijelaskan dengan bahasa awam di pertanyaan pembuka, sebelum istilahnya muncul di sebutan.
   const semuaKhuntsa = sumber.every(id => graf.orang[id]!.khuntsa);

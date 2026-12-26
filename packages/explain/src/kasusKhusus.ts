@@ -30,7 +30,7 @@ export function jelaskanTaqdir(hasil: TaqdirOk, graf: GrafKeluarga, opsi: { kamu
   const penyusun: Penyusun = { kamus: opsi.kamus, bahasa: 'id' };
   const sebut = sebutTaqdir(graf, hasil, penyusun, opsi.sebutanOrang);
   return { daftarBagian: [
-    pembukaanTaqdir(hasil, graf, sebut, penyusun),
+    ...(daftarSumber(hasil, graf).length > 0 ? [pembukaanTaqdir(hasil, graf, sebut, penyusun)] : []),
     ...(adaKemungkinanLuar(hasil) ? [kemungkinan(hasil, graf, sebut, penyusun)] : []),
     pembagianSekarang(hasil, sebut, penyusun),
   ] };
@@ -43,7 +43,7 @@ export const adaBagianTurunan = (hasil: TaqdirOk): boolean => hasil.jejak.some(l
 export const adaKemungkinanLuar = (hasil: TaqdirOk): boolean => hasil.daftarDunia.some(dunia => Object.keys(dunia.taqdir).length > 0);
 
 function pembukaanTaqdir(hasil: TaqdirOk, graf: GrafKeluarga, sebut: Sebut, penyusun: Penyusun): BagianMunasakhat {
-  const sumber = daftarSumber(graf);
+  const sumber = daftarSumber(hasil, graf);
   const daftarBaris: BarisPenjelasan[] = [
     buatBaris(adaKemungkinanLuar(hasil)
       ? taqdir(penyusun, 'pembukaan.belum_pasti', { siapa: gabungDan(penyusun, sumber.map(id => [sebut(id)])), jumlah: hasil.daftarDunia.length, jamiah: istilahNarasi(penyusun, 'jamiah') })
@@ -123,8 +123,10 @@ export function teksTaqdir(penyusun: Penyusun, graf: GrafKeluarga, taqdirIni: Re
   }));
 }
 
-export function daftarSumber(graf: GrafKeluarga): IdOrang[] {
-  return Object.values(graf.orang).filter(orangIni => orangIni.khuntsa || orangIni.statusHidup === 'dalamKandungan' || orangIni.statusHidup === 'mafqud').map(orangIni => orangIni.id);
+/** Orang belum pasti yang ikut ditimbang engine; yang bukan calon ahli waris (mis. janin yang dikandung sesudah pewaris wafat [R13-1]) tidak disebut. */
+export function daftarSumber(hasil: TaqdirOk, graf: GrafKeluarga): IdOrang[] {
+  const ditimbang = new Set([...Object.keys(hasil.daftarDunia[0]?.taqdir ?? {}), ...hasil.jejak.flatMap(langkah => (langkah.jenis === 'TAQDIR_LEBUR' ? langkah.sumber : []))]);
+  return Object.keys(graf.orang).filter(id => ditimbang.has(id));
 }
 
 /** Janin disebut lewat ibunya; khuntsa lewat dua kemungkinan perannya. */

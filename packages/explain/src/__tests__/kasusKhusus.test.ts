@@ -134,6 +134,14 @@ test('[R13-22] kakek, saudara kandung, janin sebapak: saudara menerima bagian te
   expect(JSON.stringify(susunLinimasaTaqdir(hasil, graf, { kamus: kamusSnapshot }), (_, nilai) => typeof nilai === 'bigint' ? String(nilai) : nilai)).not.toContain('berbagi ashabah');
 });
 
+test('[R13-1] janin yang dikandung sesudah pewaris wafat tidak diceritakan sebagai ahli waris yang ditahan', () => {
+  const { input } = TAQDIR_FIXTURES.find(butir => butir.id === 'H1-SYF')!;
+  const hasil = hitungTaqdir(input, { dikandungSetelahWafat: { J: input.graf.idPewaris } });
+  if (hasil.status !== 'OK') throw new Error(hasil.status);
+  expect(teksBagian(jelaskanTaqdir(hasil, input.graf, { kamus: kamusSnapshot }), 0)).toEqual(['Ibu menerima: 1/3.', 'Saudara laki-laki kandung menerima: 2/3.', 'Tidak ada bagian yang ditahan.']);
+  expect(susunLinimasaTaqdir(hasil, input.graf, { kamus: kamusSnapshot }).tahap.map(tahap => tahap.id)).toEqual(['pemberian']);
+});
+
 it('sebutan harta gharqa memakai sebutan pemanggil, bukan "kerabat ke-N"', () => {
   const statusOrang = {};
   const harta = (mayit: string) => ({ mayit, daftarStatus: [{ mayit, statusOrang }], daftarDunia: [] });
