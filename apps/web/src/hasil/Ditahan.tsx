@@ -103,6 +103,7 @@ function teksTaqdir(nilai: NilaiTaqdir, khuntsa: boolean, { tanpaBatas, lakiDipi
     case 'pr': return khuntsa ? t('hasil.titipan.taqdir_khuntsa_pr') : t('hasil.titipan.taqdir_pr');
     case 'duaLk': return tanpaBatas ? t('hasil.titipan.taqdir_lk_berbilang') : t('hasil.titipan.taqdir_dua_lk');
     case 'duaPr': return tanpaBatas ? t('hasil.titipan.taqdir_pr_berbilang') : t('hasil.titipan.taqdir_dua_pr');
+    case 'tepatDuaPr': return t('hasil.titipan.taqdir_dua_pr');
     case 'lkPr': return t('hasil.titipan.taqdir_lk_pr');
   }
 }

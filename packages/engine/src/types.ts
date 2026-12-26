@@ -334,7 +334,8 @@ export type HasilMunasakhat =
 // ─── Taqdir (bab 13): haml, mafqud, khuntsa ──────────────────────────────────
 
 /** Kemungkinan status satu sumber ketidakpastian (13a.5, 13b.5, 13c.3). */
-export type NilaiTaqdir = 'mati' | 'hidup' | 'lk' | 'pr' | 'duaLk' | 'duaPr' | 'lkPr';
+// 'duaPr' pada [SYF] berarti perempuan berbilang; 'tepatDuaPr' hanya muncul bila tepat dua anak perlu dihitung tersendiri [R13-23].
+export type NilaiTaqdir = 'mati' | 'hidup' | 'lk' | 'pr' | 'duaLk' | 'duaPr' | 'tepatDuaPr' | 'lkPr';
 
 /** Satu dunia luar (sumber yang diberi aqall); sumber setengah/terburuk sudah dilebur di dalamnya. */
 /** Kelompok ashabah yang sahamnya ditulis bersama, tanpa angka per kepala (jumlah janin tak diketahui) [R13-20]. */

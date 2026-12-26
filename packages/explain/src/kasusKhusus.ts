@@ -121,7 +121,9 @@ export function teksTaqdir(penyusun: Penyusun, graf: GrafKeluarga, taqdirIni: Re
     const jenis = graf.orang[id]!.khuntsa ? 'khuntsa' : JENIS_SUMBER[graf.orang[id]!.statusHidup as keyof typeof JENIS_SUMBER];
     // [R13-20] [SYF] jumlah janin tak dibatasi: kemungkinan ini mewakili perempuan berbilang, bukan tepat dua.
     if (jenis === 'haml' && nilai === 'duaPr' && ruleset === 'syafii') return taqdir(penyusun, 'nilai.haml.pr_berbilang', { siapa: sebut(id) });
-    return taqdir(penyusun, `nilai.${jenis}.${nilai.replace(/[A-Z]/g, huruf => `_${huruf.toLowerCase()}`)}`, { siapa: sebut(id) });
+    // Kalimatnya sama dengan "tepat dua" milik [HNB].
+    const nilaiKalimat = nilai === 'tepatDuaPr' ? 'duaPr' : nilai;
+    return taqdir(penyusun, `nilai.${jenis}.${nilaiKalimat.replace(/[A-Z]/g, huruf => `_${huruf.toLowerCase()}`)}`, { siapa: sebut(id) });
   }));
 }
 

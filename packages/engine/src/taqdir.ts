@@ -58,7 +58,7 @@ const ENAM_TAQDIR_HAML: NilaiTaqdir[] = ['mati', 'lk', 'pr', 'duaLk', 'duaPr', '
 // pemilik fardh sama untuk dua ke atas); mitra ashabah haml tetap 0 lewat kelas D [R13-15]. 'duaLk' dilepas lagi oleh
 // `satukanTaqdirLaki` bila hasilnya sama dengan 'lk', sehingga umumnya tinggal empat taqdir.
 // Berapa kepala yang dihitung untuk "berbilang": dua, kecuali 'duaPr' saat kakek mewarisi bersama janin saudara
-// (`jumlahPerempuanBerbilang`).
+// (`jumlahPerempuanBerbilang`). Saat itu dua perempuan ikut dihitung sebagai 'tepatDuaPr' (`lepasTepatDuaPr`).
 const JUMLAH_KEMBAR = 2;
 const TAQDIR_HAML_SYAFII: NilaiTaqdir[] = ['mati', 'lk', 'duaLk', 'pr', 'duaPr'];
 const TAQDIR_HAML: Record<Ruleset, NilaiTaqdir[] | undefined> = {
@@ -77,7 +77,11 @@ export function hitungTaqdir(input: InputEngine, opsi: OpsiTaqdir = {}): HasilTa
   // 13.0b butir 4: node belum pasti yang bukan kerabat mayit mana pun tidak mengubah mas'alah; ditetapkan pada satu taqdir.
   input = { ...input, graf: grafPasti(input.graf, taqdirTetap(input.graf, sumber)) };
 
-  const luar = sumber.filter(sumberIni => sumberIni.pemberian === 'aqall');
+  const daftarMayit = [input.graf.idPewaris, ...(opsi.urutanWafat ?? []), ...(opsi.mayitTambahan ?? [])];
+  const perempuanBerbilang = jumlahPerempuanBerbilang(input, daftarMayit);
+  // Ditambahkan sesudah batas dunia diperiksa, supaya kasus yang terhitung tidak menjadi PERLU_INPUT karenanya.
+  const luar = sumber.filter(sumberIni => sumberIni.pemberian === 'aqall').map(sumberIni => sumberIni.jenis === 'haml' && perempuanBerbilang > JUMLAH_KEMBAR
+    ? { ...sumberIni, taqdir: [...sumberIni.taqdir, 'tepatDuaPr' as const] } : sumberIni);
   const dalam = sumber.filter(sumberIni => sumberIni.pemberian !== 'aqall');
   const banyakDunia = sumber.reduce((hasil, sumberIni) => hasil * sumberIni.taqdir.length, 1);
   if (banyakDunia > BATAS_DUNIA) {
@@ -88,11 +92,12 @@ export function hitungTaqdir(input: InputEngine, opsi: OpsiTaqdir = {}): HasilTa
   const jejak: LangkahJejak[] = [];
   const semuaDunia: DuniaMentah[] = [];
   for (const taqdirLuar of kartesius(luar)) {
-    const dunia = leburDalam(input, opsi, taqdirLuar, dalam, jejak);
+    const dunia = leburDalam(input, opsi, taqdirLuar, dalam, perempuanBerbilang, jejak);
     if ('status' in dunia) return dunia;
     semuaDunia.push({ ...dunia, taqdir: taqdirLuar });
   }
-  const mentah = input.ruleset === 'syafii' ? satukanTaqdirLaki(semuaDunia, sumber.filter(sumberIni => sumberIni.jenis === 'haml').map(sumberIni => sumberIni.id)) : semuaDunia;
+  const daftarHaml = sumber.filter(sumberIni => sumberIni.jenis === 'haml').map(sumberIni => sumberIni.id);
+  const mentah = input.ruleset === 'syafii' ? satukanTaqdirLaki(lepasTepatDuaPr(semuaDunia, daftarHaml), daftarHaml) : semuaDunia;
 
   // [R13-15] [SYF] mitra ashabah haml tidak diberi apa pun; mitra fardh sekelompok tidak ada di KB.
   const pasanganAshabah = new Set(mentah.flatMap(dunia => [...dunia.mitraAshabahHaml]));
@@ -241,10 +246,10 @@ function refsPemberian(ruleset: Ruleset, sumber: Sumber[]): string[] {
 // ─── Satu dunia ───────────────────────────────────────────────────────────────
 
 /** 13.0b butir 5: sumber setengah/terburuk dilebur di dalam dunia luar ini. */
-function leburDalam(input: InputEngine, opsi: OpsiTaqdir, taqdirLuar: Taqdir, dalam: Sumber[], jejak: LangkahJejak[]): HasilDunia | Gagal {
+function leburDalam(input: InputEngine, opsi: OpsiTaqdir, taqdirLuar: Taqdir, dalam: Sumber[], perempuanBerbilang: number, jejak: LangkahJejak[]): HasilDunia | Gagal {
   const daftarHasil: Array<{ taqdir: Taqdir } & HasilDunia> = [];
   for (const taqdirDalam of kartesius(dalam)) {
-    const hasil = hitungDunia(input, opsi, { ...taqdirLuar, ...taqdirDalam });
+    const hasil = hitungDunia(input, opsi, { ...taqdirLuar, ...taqdirDalam }, perempuanBerbilang);
     if ('status' in hasil) return hasil;
     daftarHasil.push({ ...hasil, taqdir: taqdirDalam });
   }
@@ -279,8 +284,8 @@ function leburDalam(input: InputEngine, opsi: OpsiTaqdir, taqdirLuar: Taqdir, da
 }
 
 /** 13.0b butir 2: dunia pasti → pipeline biasa (dengan dzawil arham) atau munasakhat. */
-function hitungDunia(input: InputEngine, opsi: OpsiTaqdir, taqdir: Taqdir): HasilDunia | Gagal {
-  const graf = grafPasti(input.graf, taqdir, jumlahPerempuanBerbilang(input, [input.graf.idPewaris, ...(opsi.urutanWafat ?? []), ...(opsi.mayitTambahan ?? [])]));
+function hitungDunia(input: InputEngine, opsi: OpsiTaqdir, taqdir: Taqdir, perempuanBerbilang: number): HasilDunia | Gagal {
+  const graf = grafPasti(input.graf, taqdir, perempuanBerbilang);
   const inputDunia = { ...input, graf };
   const janinDi = (idOrang: IdOrang) => input.graf.orang[idAsalKembar(idOrang)]!.statusHidup === 'dalamKandungan';
   const haml = new Set(Object.keys(graf.orang).filter(janinDi));
@@ -401,11 +406,11 @@ function susunBagian(hasil: HasilOk, saham: Saham, kelompok: KelompokBersama[]):
 /** [R13-20] [SYF] janin yang taqdirnya laki-laki (satu atau berbilang) atau perempuan berbilang: jumlah kepalanya tak diketahui. */
 function hamlBersama(input: InputEngine, taqdir: Taqdir, haml: Set<IdOrang>): Set<IdOrang> {
   if (input.ruleset !== 'syafii') return new Set();
-  return new Set([...haml].filter(id => ['lk', 'duaLk', 'duaPr'].includes(taqdir[idAsalKembar(id)]!)));
+  return new Set([...haml].filter(id => ['lk', 'duaLk', 'duaPr', 'tepatDuaPr'].includes(taqdir[idAsalKembar(id)]!)));
 }
 
 /** Node belum pasti diganti status pastinya; janin kembar = node klon `id~2` dst. dengan orang tua yang sama. */
-function grafPasti(graf: GrafKeluarga, taqdir: Taqdir, jumlahDuaPr = JUMLAH_KEMBAR): GrafKeluarga {
+function grafPasti(graf: GrafKeluarga, taqdir: Taqdir, perempuanBerbilang = JUMLAH_KEMBAR): GrafKeluarga {
   const orang: Record<IdOrang, Orang> = { ...graf.orang };
   for (const [id, nilai] of Object.entries(taqdir)) {
     const { khuntsa: _abaikan, ...asal } = graf.orang[id]!;
@@ -414,7 +419,8 @@ function grafPasti(graf: GrafKeluarga, taqdir: Taqdir, jumlahDuaPr = JUMLAH_KEMB
     else if (nilai === 'hidup') orang[id] = { ...asal, statusHidup: 'hidup' };
     else if (nilai === 'lk' || nilai === 'pr') orang[id] = sebagai(nilai === 'lk' ? 'L' : 'P');
     else {
-      const kembar: Array<'L' | 'P'> = nilai === 'duaLk' ? ['L', 'L'] : nilai === 'duaPr' ? Array(jumlahDuaPr).fill('P') : ['L', 'P'];
+      const kembar: Array<'L' | 'P'> = nilai === 'duaLk' ? ['L', 'L'] : nilai === 'duaPr' ? Array(perempuanBerbilang).fill('P')
+        : nilai === 'tepatDuaPr' ? ['P', 'P'] : ['L', 'P'];
       kembar.forEach((jenisKelamin, ke) => {
         const idKembar = ke === 0 ? id : `${id}${PEMISAH_KEMBAR}${ke + 1}`;
         orang[idKembar] = sebagai(jenisKelamin, idKembar);
@@ -489,6 +495,29 @@ function satukanTaqdirLaki(daftarDunia: DuniaMentah[], daftarHaml: IdOrang[]): D
   };
   const dilepas = daftarHaml.filter(haml => daftarDunia.filter(dunia => dunia.taqdir[haml] === 'duaLk').every(dunia => samaDenganSatuLaki(dunia, haml)));
   return daftarDunia.filter(dunia => !dilepas.some(haml => dunia.taqdir[haml] === 'duaLk'));
+}
+
+/**
+ * [R13-23] Bagian kakek terkecil di empat perempuan, tetapi ahli waris lain bisa terkecil di tepat dua (mis. ibu saudari
+ * yang ikut wafat). Dunia 'tepatDuaPr' dipertahankan hanya bila ada bagian pasti yang lebih kecil daripada di semua dunia
+ * lain; selain itu dilepas karena tidak mengubah pemberian siapa pun. Mitra haml tidak dibandingkan [R13-15].
+ */
+function lepasTepatDuaPr(daftarDunia: DuniaMentah[], daftarHaml: IdOrang[]): DuniaMentah[] {
+  const mitra = new Set(daftarDunia.flatMap(dunia => [...dunia.mitraAshabahHaml]).map(orangPasangan));
+  return daftarHaml.reduce((tersisa, haml) => {
+    const lain = tersisa.filter(dunia => dunia.taqdir[haml] !== 'tepatDuaPr');
+    const menurunkan = tersisa.some(dunia => {
+      if (dunia.taqdir[haml] !== 'tepatDuaPr') return false;
+      const pasti = dunia.batasBawah ?? dunia;
+      return lain.length > 0 && Object.keys(lain.reduce<Saham>((semua, satu) => ({ ...semua, ...(satu.batasBawah ?? satu).saham }), {}))
+        .filter(id => !daftarHaml.includes(id) && !mitra.has(id))
+        .some(id => lain.every(satu => {
+          const pastiLain = satu.batasBawah ?? satu;
+          return (pasti.saham[id] ?? 0n) * pastiLain.masalah < (pastiLain.saham[id] ?? 0n) * pasti.masalah;
+        }));
+    });
+    return menurunkan ? tersisa : lain;
+  }, daftarDunia);
 }
 
 // ─── Pemberian ────────────────────────────────────────────────────────────────

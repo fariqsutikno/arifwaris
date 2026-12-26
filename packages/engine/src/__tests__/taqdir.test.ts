@@ -564,6 +564,16 @@ describe('Taqdir haml [SYF] — kakek, saudara, dan istri ayah yang hamil', () =
       expect(pemberian(hasil, 'K')).toMatchObject({ alasan: 'kelasD', refs: ['R13-15'] });
     });
 
+    // Hak ibu pada kelahiran nyata: lahir wafat 273⅓, 1 pr 190, 2 pr 162, 3 pr atau lebih 166⅔: terkecilnya di tepat dua.
+    test('saudari kandung ikut wafat: ibu tidak diberi melebihi haknya saat lahir tepat dua perempuan', () => {
+      const masukan = kasus({ W: p('W', 'P'), K: p('K', 'P', sekandung) }, { ibu: true });
+      masukan.graf.pernikahan.push({ idSuami: 'D', idIstri: 'W', status: 'utuh' });
+      const hasil = hitungTaqdir(masukan, { urutanWafat: ['K'] });
+      if (hasil.status !== 'OK') throw new Error(JSON.stringify(hasil));
+      expect(hasil.nominal.I).toBe(162n);
+      expect(hasil.daftarDunia.map(dunia => dunia.taqdir.J)).toEqual(['mati', 'lk', 'duaLk', 'pr', 'duaPr', 'tepatDuaPr']);
+    });
+
     // Empat cucu perempuan dari kakek meng-'aul-kan mas'alahnya, dan bagian kakek sendiri sudah turun ke 1/3.
     test('kakek ikut wafat sebelum janin lahir: ahli warisnya tidak pernah menerima melebihi hak', () => {
       const masukan = kasus({ G: p('G', 'L', { idAyah: 'BUYUT', idIbu: 'NENEK_G' }), BUYUT: p('BUYUT', 'L'), NENEK_G: p('NENEK_G', 'P'), ISTRI_G: p('ISTRI_G', 'P'), BIBI: p('BIBI', 'P', { idAyah: 'G' }) });
