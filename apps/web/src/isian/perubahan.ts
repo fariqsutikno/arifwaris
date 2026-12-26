@@ -14,7 +14,7 @@ import { selaraskanKandungan } from './kandungan';
 import { ditanyaDiKartuSendiri, idKehamilan, janinLainDari, kartuPenyebut, orangDenganKunci, orangNyata, orangTetap, pasanganBerlaku, pasanganDari, tandaDisebut, tandaHamil, tandaJaninLain, tandaKehamilanSama, tanpaOrang, tentangKehamilan } from './kerabat';
 import { tandaLewatDzawil } from './bentukPertanyaan';
 import { hapusOrangDariKasus } from './hapus';
-import { daftarKartu, type Pertanyaan } from './pertanyaan';
+import { daftarKartu, dicentang, type Pertanyaan } from './pertanyaan';
 import { calonIbuDiKartu, perluJanin } from './siapaDitanya';
 import { alasanWaktu, gabungKejadian, kelompokBersama, pisahkanKejadian, waktuTerpilih, type Waktu } from './waktuWafat';
 
@@ -217,7 +217,7 @@ export function jawabPilihan(kasus: Kasus, p: Pertanyaan, nilai: string): Kasus 
   if (p.terkunci?.[nilai]) return kasus;
   if (p.id === 'kamu') return catat({ ...kasus, saya: nilai === 'lain' ? null : nilai }, { kamu: nilai });
   if (jenis === 'kehamilanSama' && nilai === 'sama') return samakanKehamilan(kasus, milik, lain);
-  if (tentangKehamilan(p.id)) return nilai === 'ada' ? bukaKehamilan(kasus, p) : tanpaKehamilan(kasus, p);
+  if (tentangKehamilan(p.id)) return nilai === 'ada' ? tanpaAdaBerlebih(bukaKehamilan(kasus, p), p) : tanpaKehamilan(kasus, p);
   if (jenis === 'urutan') return jawabUrutan(kasus, milik, lain, nilai);
   const terapkan: Record<string, () => Kasus> = {
     nikah: () => jawabNikah(kasus, milik, lain, nilai === 'ya'),
@@ -283,15 +283,23 @@ function tanpaKehamilan(kasus: Kasus, { id, milik, calon = [] }: Pertanyaan): Ka
   const perempuan = calon.filter(satu => adalahPerempuan(kasus, satu));
   const tanpaSebutan = Object.keys(kasus.jawaban ?? {}).filter(kunci => kunci.startsWith(tandaDisebut(milik, ''))).reduce(tanpaJawaban, kasus);
   const hasil = perempuan.reduce((satu, idIbu) => jawabHamil(satu, milik, idIbu, false), tanpaJaninTakDisebut(tanpaSebutan));
-  return catat(hasil, { [id]: 'tidak' });
+  return bilaAdaLakiLaki(catat(hasil, { [id]: 'tidak' }), calon, id);
 }
 
 function centangHamil(kasus: Kasus, p: Pertanyaan, id: IdOrang, ya: boolean): Kasus {
   // Ditolak batas: tidak dicatat, supaya tidak terbaca hamil tanpa janin.
   if (ya && alasanKehamilanPenuh(kasus, id)) return kasus;
   const dibuka = bukaKehamilan(kasus, p);
-  return adalahPerempuan(kasus, id) ? jawabHamil(dibuka, p.milik, id, ya) : aturJaninLain(dibuka, p.milik, id, ya);
+  if (!adalahPerempuan(kasus, id)) return aturJaninLain(dibuka, p.milik, id, ya);
+  return tanpaAdaBerlebih(jawabHamil(dibuka, p.milik, id, ya), p);
 }
+
+/** "Ada" tanpa centang tetap disimpan: masih menunggu centangnya. */
+const tanpaAdaBerlebih = (kasus: Kasus, p: Pertanyaan): Kasus => (dicentang(kasus, p).length ? bilaAdaLakiLaki(kasus, p.calon!, p.id) : kasus);
+
+/** Jawaban untuk seluruh keluarga berlaku atas istri kerabat laki-laki. Bila belum ada yang ditawarkan, ia tidak disimpan, supaya yang muncul belakangan tetap ditanyakan. */
+const bilaAdaLakiLaki = (kasus: Kasus, calon: IdOrang[], idTanya: string): Kasus =>
+  (calon.every(id => adalahPerempuan(kasus, id)) ? tanpaJawaban(kasus, idTanya) : kasus);
 
 /** [R13-1] Satu node janin per ibu; yang sudah tercatat dipertahankan. */
 function jawabHamil(kasus: Kasus, milik: IdOrang, idIbu: IdOrang, hamil: boolean): Kasus {
