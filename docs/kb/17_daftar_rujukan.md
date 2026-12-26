@@ -72,8 +72,10 @@ Selain tabel: K05-2 [MLK] terverifikasi 2026-11-22 (Mudawwanah 2/588, 17.5 butir
 Titik-titik ini **tidak** mengubah hasil hitungan pada kasus umum, tetapi dasarnya belum dicek ke teks asli:
 | Kode | Topik | Yang dibutuhkan |
 |---|---|---|
+| R13-22 | [SYF] saudara kandung bersama kakek dan janin sebapak diberi bagian terkecil (qiyas atas mafqud) | nash Syafi'i yang menyebut kasus haml ini persis |
+| R13-23 | [SYF] kakek bersama janin saudara diberi bagian terkecil (qiyas / penerapan kaidah) | nash Syafi'i yang menyebut kasus haml ini persis |
 
-Per 2026-11-22 tabel ini kosong; R13-14 ditutup (17.5 butir 14).
+Tabel ini kosong per 2026-11-22 (R13-14 ditutup, 17.5 butir 14) sampai R13-22 dan R13-23 ditambahkan pada 2026-12-26.
 
 ## 17.5 Koreksi yang Terjadi Setelah Verifikasi ke Raudhah
 Dicatat agar jejak audit transparan:
