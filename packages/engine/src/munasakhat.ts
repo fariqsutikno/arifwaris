@@ -20,7 +20,7 @@ import { adalahKelompok, jejakGabung, metodeGharqa, terapkanKelompok, type Jejak
 import { bagikanNominal } from './stages/pembagian.js';
 import { hitungTirkah } from './stages/tirkah.js';
 import type {
-  HasilEngine, GrafKeluarga, InputMunasakhat, HasilMunasakhat, IdOrang, IdSisaKeluar, KejadianWafat, LangkahJejak, TujuanSisa,
+  HasilEngine, GrafKeluarga, InputEngine, InputMunasakhat, HasilMunasakhat, IdOrang, IdSisaKeluar, KejadianWafat, LangkahJejak, TujuanSisa,
 } from './types.js';
 
 type HasilOk = Extract<HasilEngine, { status: 'OK' }>;
@@ -194,7 +194,7 @@ function periksaKejadian(input: InputMunasakhat): Extract<HasilMunasakhat, { sta
  * Graf saat kejadian ke-`urutanKe` terjadi, dengan `idPewaris` sebagai mayit yang dihitung:
  * semua orang di kejadian <= `urutanKe` 'wafat' (anggota satu kelompok bersamaan), yang sesudahnya masih 'hidup'.
  */
-export function grafPada(input: InputMunasakhat, urutanKe: number, idPewaris: IdOrang): GrafKeluarga {
+function grafPada(input: InputMunasakhat, urutanKe: number, idPewaris: IdOrang): GrafKeluarga {
   const { graf } = input.dasar;
   const kejadian = [[graf.idPewaris], ...input.urutanWafat.map(peristiwa => (adalahKelompok(peristiwa) ? peristiwa.anggota : [peristiwa]))];
   const kejadianKe = (idOrang: IdOrang) => kejadian.findIndex(anggota => anggota.includes(idOrang));
@@ -212,6 +212,12 @@ export function grafPada(input: InputMunasakhat, urutanKe: number, idPewaris: Id
   }
   const pernikahan = graf.pernikahan.filter(nikah => !belumDikandung.has(nikah.idSuami) && !belumDikandung.has(nikah.idIstri));
   return { idPewaris, orang, pernikahan };
+}
+
+/** [R13-1] syarat 1, almarhum tunggal (tidak lewat munasakhat): yang dikandung sesudah ia wafat dikeluarkan dari graf. */
+export function tanpaYangBelumDikandung(dasar: InputEngine, dikandungSetelahWafat: InputMunasakhat['dikandungSetelahWafat']): InputEngine {
+  if (!dikandungSetelahWafat || Object.keys(dikandungSetelahWafat).length === 0) return dasar;
+  return { ...dasar, graf: grafPada({ dasar, urutanWafat: [], dikandungSetelahWafat }, 0, dasar.graf.idPewaris) };
 }
 
 /** Bab 12.4 jenis 3: bila semua saham bersekutu, dibagi FPB-nya. Hanya penyajian. */

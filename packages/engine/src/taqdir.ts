@@ -8,7 +8,7 @@
 import { fpb, kpk } from '@waris/math';
 import { hitungDzawilArham } from './dzawilArham.js';
 import { AWALAN_TERTAHAN, berbagiDenganJanin, idSisaKeluar, sahamDari, totalSaham, type Saham } from './gabung.js';
-import { grafPada, hitungMunasakhat } from './munasakhat.js';
+import { hitungMunasakhat, tanpaYangBelumDikandung } from './munasakhat.js';
 import { bagikanNominal } from './stages/pembagian.js';
 import { turunkanPeran } from './stages/derivasi.js';
 import { hitungTirkah } from './stages/tirkah.js';
@@ -62,10 +62,7 @@ const TAQDIR_HAML: Record<Ruleset, NilaiTaqdir[] | undefined> = {
 };
 
 export function hitungTaqdir(input: InputEngine, opsi: OpsiTaqdir = {}): HasilTaqdir {
-  // [R13-1] syarat 1: almarhum tunggal tidak lewat munasakhat, jadi yang belum dikandung saat ia wafat dikeluarkan di sini.
-  if (!opsi.urutanWafat?.length && opsi.dikandungSetelahWafat) {
-    input = { ...input, graf: grafPada({ dasar: input, urutanWafat: [], dikandungSetelahWafat: opsi.dikandungSetelahWafat }, 0, input.graf.idPewaris) };
-  }
+  if (!opsi.urutanWafat?.length) input = tanpaYangBelumDikandung(input, opsi.dikandungSetelahWafat);
   const tidakSah = periksaSumber(input.graf);
   if (tidakSah) return tidakSah;
   const sumber = kumpulkanSumber(input, [input.graf.idPewaris, ...(opsi.urutanWafat ?? []), ...(opsi.mayitTambahan ?? [])]);
