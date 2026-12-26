@@ -25,8 +25,17 @@ export function berbagiDenganJanin({ anggota, perOrang }: BarisTabel, haml: Read
 }
 
 /**
+ * [R13-23] [SYF] Kakek sebaris dengan janin saudara (muqasamah, akdariyyah) bukan mitra yang ditahan: berapa pun jumlah
+ * saudara, bagiannya tidak turun di bawah 1/3, atau yang terbaik dari 1/3 sisa dan 1/6 bila ada furudh [R08-2, R08-3].
+ */
+export function adalahKakek(hasil: HasilOk, idOrang: IdOrang): boolean {
+  const status = hasil.statusOrang[idOrang];
+  return status?.jenis === 'ahliWaris' && status.peran.kunci === 'KAKEK';
+}
+
+/**
  * Saham mas'alah seorang mayit, termasuk sisa yang keluar [R09-9] supaya jumlahnya = tashih.
- * `tahanMitra` (janin [SYF]): saham bukan-janin yang berbagi baris dengan janin [R13-15] belum pasti, jadi tidak atas nama
+ * `tahanMitra` (janin [SYF]): saham bukan-janin (selain kakek [R13-23]) yang berbagi baris dengan janin [R13-15] belum pasti, jadi tidak atas nama
  * orangnya (tidak bisa diteruskan bab 12) melainkan masuk pos tertahan mayit ini. Termasuk baris fardh: fardh sekelompok
  * hanya lolos ke sini bila orang yang sama berbagi ashabah dengan janin di taqdir lain, dan bagian per kepalanya ikut
  * menyusut bila janinnya lebih banyak daripada yang ditaqdirkan.
@@ -37,7 +46,7 @@ export function sahamDari(mayit: IdOrang, hasil: HasilOk, tahanMitra?: ReadonlyS
     const ditahan = tahanMitra !== undefined && berbagiDenganJanin(barisTabel, tahanMitra);
     for (const [idOrang, selOrang] of Object.entries(barisTabel.perOrang)) {
       if (selOrang.saham === 0n) continue;
-      if (ditahan && !tahanMitra.has(idOrang)) saham[AWALAN_TERTAHAN + mayit] = (saham[AWALAN_TERTAHAN + mayit] ?? 0n) + selOrang.saham;
+      if (ditahan && !tahanMitra.has(idOrang) && !adalahKakek(hasil, idOrang)) saham[AWALAN_TERTAHAN + mayit] = (saham[AWALAN_TERTAHAN + mayit] ?? 0n) + selOrang.saham;
       else saham[idOrang] = selOrang.saham;
     }
   }
