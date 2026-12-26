@@ -8,14 +8,14 @@ import { batasJumlah, tambahAhliWaris, tambahOrangBaru, ubahNama, ubahOrang } fr
 import { aturPenyebabWafat, rapikanKeadaan, saringUrutanWafat, type Kasus } from '../kasus';
 import { keadaanTerpilih, pilihKeadaan, tandaiBelumDiisi, type PilihanKeadaan } from '../keadaanBaris';
 import { berhartaBersamaan, daftarAlmarhum, daftarPemilikHarta, keadaanOrang } from '../keadaanDasar';
-import { bolehKhuntsa, calonIbuJanin, nikahkan, tambahJanin, terapkanKeadaan } from '../keadaanOrang';
+import { bolehKhuntsa, nikahkan, tambahJanin, terapkanKeadaan } from '../keadaanOrang';
 import { t } from '../terjemah';
 import { selaraskanKandungan } from './kandungan';
-import { ditanyaDiKartuSendiri, janinLainDari, kartuPenyebut, orangDenganKunci, orangNyata, orangTetap, pasanganBerlaku, pasanganDari, tandaDisebut, tandaJaninLain, tanpaJanin, tanpaOrang } from './kerabat';
+import { ditanyaDiKartuSendiri, janinLainDari, kartuPenyebut, orangDenganKunci, orangNyata, orangTetap, pasanganBerlaku, pasanganDari, tandaDisebut, tandaJaninLain, tanpaOrang } from './kerabat';
 import { tandaLewatDzawil } from './bentukPertanyaan';
 import { hapusOrangDariKasus } from './hapus';
 import { daftarKartu, type Pertanyaan } from './pertanyaan';
-import { calonIbuDiKartu, perluJanin, saatWafat } from './siapaDitanya';
+import { calonIbuDiKartu, perluJanin } from './siapaDitanya';
 import { alasanWaktu, gabungKejadian, kelompokBersama, pisahkanKejadian, waktuTerpilih, type Waktu } from './waktuWafat';
 
 type KeadaanDipilih = Extract<PilihanKeadaan, 'hidup' | 'wafat' | 'belumTahu'>;
@@ -264,16 +264,14 @@ function jawabNikah(kasus: Kasus, milik: IdOrang, pasangan: IdOrang, ya: boolean
   return nikahkan(diganti.reduce(hapusOrangDariKasus, kasus), milik, pasangan);
 }
 
-/** [R13-1] Satu node janin per ibu; yang sudah tercatat dipertahankan, dan ayahnya dilengkapi begitu pernikahan ibunya diketahui. */
+/** [R13-1] Satu node janin per ibu; yang sudah tercatat dipertahankan. */
 function jawabHamil(kasus: Kasus, milik: IdOrang, idIbu: IdOrang, hamil: boolean): Kasus {
   const lama = daftarJanin(kasus).find(janin => janin.idIbu === idIbu);
   if (!hamil) {
     const diakuiKartuLain = daftarPemilikHarta(kasus).some(mayit => mayit !== milik && kasus.jawaban?.[`hamil:${mayit}:${idIbu}`] === 'ya');
     return lama && !diakuiKartuLain ? tanpaJaninItu(kasus, lama.id) : kasus;
   }
-  const { idAyahSah } = calonIbuJanin(saatWafat(tanpaJanin(kasus), milik), milik).find(satu => satu.idIbu === idIbu) ?? {};
-  if (!lama) return tambahJanin(kasus, idIbu, idAyahSah);
-  return idAyahSah && !lama.idAyah && !kasus.jawaban?.[`ayah:${lama.id}`] ? { ...kasus, graf: ubahOrang(kasus.graf, lama.id, { idAyah: idAyahSah }) } : kasus;
+  return lama ? kasus : tambahJanin(kasus, idIbu);
 }
 
 /** Janin yang tadinya disebut lewat ayahnya ternyata janin `idIbu`: semua kartu yang menyebutnya kini mengakui kehamilan `idIbu`. */
@@ -418,7 +416,7 @@ export function jawabAnakSiapa(kasus: Kasus, p: Pertanyaan, id: IdOrang, ya: boo
  * terlihat; `lenyap` = semua yang hilang akibat perubahan ini, untuk diberitahukan sebelum dipakai.
  */
 export function rapikanOrang(sebelum: Kasus, diubah: Kasus): { kasus: Kasus; lenyap: IdOrang[] } {
-  const sesudah = selaraskanKandungan(tanpaKehamilanBasi(rapikanJawaban(diubah)));
+  const sesudah = selaraskanKandungan(tanpaKehamilanBasi(lengkapiAyahJanin(sebelum, rapikanJawaban(diubah))));
   const semua = daftarKartu(sesudah).flatMap(kartu => kartu.daftar);
   // "Ya" yang orangnya sudah tidak ada lagi bukan jawaban; dibiarkan, layarnya menampilkan Ya terpilih tanpa isian apa pun.
   const yaKosong = semua.find(p => p.id.startsWith('pasangan:') && !p.orang.length && sesudah.jawaban?.[p.id] === 'ya');
@@ -450,6 +448,18 @@ function terhubungKeAlmarhum(kasus: Kasus): Set<IdOrang> {
   const hasil = new Set(daftarAlmarhum(kasus));
   for (const id of hasil) for (const [a, b] of sisi) { if (a === id) hasil.add(b); if (b === id) hasil.add(a); }
   return hasil;
+}
+
+/**
+ * Pernikahan ibunya bisa baru diketahui di kartu berikutnya, sesudah kehamilannya diakui. Ayah yang dipilih sendiri tidak diganti,
+ * begitu juga janin tanpa ayah yang suami ibunya memang sudah tercatat: di isian lama itu berarti "dari laki-laki lain".
+ */
+function lengkapiAyahJanin(sebelum: Kasus, kasus: Kasus): Kasus {
+  const suami = (saat: Kasus, idIbu: IdOrang) => daftarPemilikHarta(saat).flatMap(mayit => calonIbuDiKartu(saat, mayit)).find(calon => calon.idIbu === idIbu && calon.idAyahSah)?.idAyahSah;
+  return daftarJanin(kasus).filter(janin => !janin.idAyah && !kasus.jawaban?.[`ayah:${janin.id}`]).reduce((hasil, { id, idIbu }) => {
+    const idAyah = suami(kasus, idIbu!);
+    return !idAyah || (sebelum.graf.orang[id] && suami(sebelum, idIbu!)) ? hasil : { ...hasil, graf: ubahOrang(hasil.graf, id, { idAyah }) };
+  }, kasus);
 }
 
 /**

@@ -393,6 +393,29 @@ describe('X2: kehamilan ditanya bila janinnya mengubah bagian siapa pun, dan dar
   });
 });
 
+test('ayah wafat sesudah almarhum, pernikahannya dengan ibu baru dijawab di kartunya: janin ibu menjadi anaknya tanpa ditanya hamil lagi', () => {
+  let k = berharta(720n);
+  let ayah: IdOrang; let ibu: IdOrang;
+  [k, ayah] = tetap(k, PW, 'AYAH', 'sesudah');
+  [k, ibu] = tetap(k, PW, 'IBU');
+  k = pilih(lengkapiSebelum(k, `hamil:${PW}:${ibu}`), `hamil:${PW}:${ibu}`, 'ya');
+  const idNikah = idTanya(lengkapiSebelum(k, `nikah:${ayah}:${ibu}`)).find(id => id === `nikah:${ayah}:${ibu}`)!;
+  k = lengkapi(pilih(lengkapiSebelum(k, idNikah), idNikah, 'ya'));
+  expect(idTanya(k)).not.toContain(`hamil:${ayah}:${ibu}`);
+  expect(Object.values(k.graf.orang).find(o => o.statusHidup === 'dalamKandungan')!.idAyah).toBe(ayah);
+});
+
+test('berkas lama: janin yang sengaja dicatat bukan dari suami ibunya tidak diberi ayah sewaktu hal lain diubah', () => {
+  let k = berharta(720n);
+  let ibu: IdOrang;
+  [k] = tetap(k, PW, 'AYAH');
+  [k, ibu] = tetap(k, PW, 'IBU');
+  k = lengkapi(k);
+  const lama = tambahJanin({ ...k, graf: { ...k.graf, pernikahan: [{ idSuami: k.graf.orang[PW]!.idAyah!, idIstri: ibu, status: 'utuh' }] }, jawaban: { ...k.jawaban, [`hamil:${PW}:${ibu}`]: 'ya' } }, ibu);
+  const diubah = terapkan(lama, satu => ({ ...satu, graf: ubahNama(satu.graf, ibu, 'Siti') }));
+  expect(Object.values(diubah.graf.orang).find(o => o.statusHidup === 'dalamKandungan')!.idAyah).toBeUndefined();
+});
+
 test('X2: menyelesaikan kartu berikutnya mempertahankan janin dan jawaban siapa ayahnya', () => {
   let k = berharta(720n);
   let ibu: IdOrang; let saudara: IdOrang;
