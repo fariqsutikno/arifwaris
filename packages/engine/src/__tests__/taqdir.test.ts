@@ -622,6 +622,35 @@ describe('Taqdir haml [SYF] — kakek, saudara, dan istri ayah yang hamil', () =
       expect(hasil.daftarDunia.map(dunia => dunia.taqdir.J)).toEqual(['mati', 'lk', 'duaLk', 'pr', 'duaPr', 'tepatDuaPr']);
     });
 
+    // Ibu (sepupu ayah) juga ahli waris kakek: ia mitra janin di satu mas'alah, tetapi punya bagian pasti dari mas'alah lain.
+    test('mitra di satu mas\'alah dengan bagian pasti dari mas\'alah lain: tepat dua perempuan tetap diperhitungkan', () => {
+      const putus = { ...wafat, penghubung: true };
+      const masukan = kasus({ G: p('G', 'L', { idIbu: 'BG' }), A: p('A', 'L', { ...putus, idAyah: 'G', idIbu: 'NG' }), NG: p('NG', 'P'), BG: p('BG', 'P'),
+        P0: p('P0', 'L', { ...putus, idAyah: 'G' }), K: p('K', 'P', sekandung), C0: p('C0', 'L', { idAyah: 'P0' }),
+        Q0: p('Q0', 'P', { idAyah: 'G' }), Q1: p('Q1', 'P', { idAyah: 'G' }), W: p('W', 'P') });
+      masukan.graf.orang.I = p('I', 'P', { idAyah: 'P0' });
+      masukan.graf.pernikahan.push({ idSuami: 'G', idIstri: 'NG', status: 'utuh' }, { idSuami: 'D', idIstri: 'W', status: 'utuh' });
+      const urutanWafat = ['K', 'G'];
+      const hasil = hitungTaqdir(masukan, { urutanWafat });
+      if (hasil.status !== 'OK') throw new Error(JSON.stringify(hasil));
+      const nyata = hitungMunasakhat({ dasar: denganJaninLahir(masukan, 0, 2), urutanWafat });
+      if (nyata.status !== 'OK') throw new Error(JSON.stringify(nyata));
+      expect(hasil.diberikan.I! * nyata.jamiah <= nyata.saham.I! * hasil.jamiah).toBe(true);
+    });
+
+    // Ibu (cucu dari kakek) mitra janin di mas'alah kakek; di mas'alah pewaris 1/3 dengan satu saudara, 1/6 dengan dua.
+    test('mitra di satu mas\'alah dengan bagian pasti dari mas\'alah lain: dua saudara laki-laki tidak dilebur ke satu', () => {
+      const putus = { ...wafat, penghubung: true };
+      const masukan = kasus({ A: p('A', 'L', { ...putus, idAyah: 'G' }), P0: p('P0', 'L', { ...putus, idAyah: 'G' }), C1: p('C1', 'P', { idAyah: 'P0' }) });
+      masukan.graf.orang.I = p('I', 'P', { idAyah: 'P0' });
+      const urutanWafat = ['G', 'TIRI', 'I'];
+      const hasil = hitungTaqdir(masukan, { urutanWafat });
+      if (hasil.status !== 'OK') throw new Error(JSON.stringify(hasil));
+      const nyata = hitungMunasakhat({ dasar: denganJaninLahir(masukan, 1, 2), urutanWafat });
+      if (nyata.status !== 'OK') throw new Error(JSON.stringify(nyata));
+      expect(hasil.diberikan.C1! * nyata.jamiah <= nyata.saham.C1! * hasil.jamiah).toBe(true);
+    });
+
     // Empat cucu perempuan dari kakek meng-'aul-kan mas'alahnya, dan bagian kakek sendiri sudah turun ke 1/3.
     test('kakek ikut wafat sebelum janin lahir: ahli warisnya tidak pernah menerima melebihi hak', () => {
       const masukan = kasus({ G: p('G', 'L', { idAyah: 'BUYUT', idIbu: 'NENEK_G' }), BUYUT: p('BUYUT', 'L'), NENEK_G: p('NENEK_G', 'P'), ISTRI_G: p('ISTRI_G', 'P'), BIBI: p('BIBI', 'P', { idAyah: 'G' }) });
