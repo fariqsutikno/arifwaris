@@ -57,7 +57,7 @@ function pembukaanTaqdir(hasil: TaqdirOk, graf: GrafKeluarga, sebut: Sebut, peny
     if (langkah.jenis !== 'TAQDIR_LEBUR') continue;
     daftarBaris.push(buatBaris(langkah.aturan === 'setengah'
       ? taqdir(penyusun, 'pembukaan.setengah', { siapa: gabungDan(penyusun, langkah.sumber.map(id => [sebut(id)])), madzhab: namaMadzhab(penyusun, hasil.ruleset) })
-      : taqdir(penyusun, 'pembukaan.terburuk', { siapa: sebut(langkah.sumber[0]!), kemungkinan: teksTaqdir(penyusun, graf, langkah.terpilih ?? {}, sebut) }), langkah.refs, langkah.sumber));
+      : taqdir(penyusun, 'pembukaan.terburuk', { siapa: sebut(langkah.sumber[0]!), kemungkinan: teksTaqdir(penyusun, graf, langkah.terpilih ?? {}, sebut, hasil.ruleset) }), langkah.refs, langkah.sumber));
     break;   // aturan lebur sama di semua dunia luar; cukup diceritakan sekali
   }
   if (hasil.daftarDunia.length > 1) daftarBaris.push(buatBaris(taqdir(penyusun, adaBagianTurunan(hasil) ? 'pembukaan.aqall_pasti' : 'pembukaan.aqall', { mauquf: istilahNarasi(penyusun, 'mauquf') }), refsPemberian(hasil)));
@@ -69,7 +69,7 @@ function kemungkinan(hasil: TaqdirOk, graf: GrafKeluarga, sebut: Sebut, penyusun
   const daftarBab = hasil.daftarDunia.map((dunia, indeks) => {
     const juzSahm = hasil.jamiah / dunia.masalah;
     const daftarBaris: BarisPenjelasan[] = [
-      buatBaris(taqdir(penyusun, 'dunia.jika', { kemungkinan: teksTaqdir(penyusun, graf, dunia.taqdir, sebut) }), [], Object.keys(dunia.taqdir)),
+      buatBaris(taqdir(penyusun, 'dunia.jika', { kemungkinan: teksTaqdir(penyusun, graf, dunia.taqdir, sebut, hasil.ruleset) }), [], Object.keys(dunia.taqdir)),
       buatBaris(taqdir(penyusun, 'dunia.masalah', {
         masalah: dunia.masalah, jamiah: hasil.jamiah, juz_sahm: istilahNarasi(penyusun, 'juz-as-sahm'), nilai: juzSahm,
       }), langkahDunia[indeks]?.refs ?? []),
@@ -116,9 +116,11 @@ export function barisPemberian(data: DataPemberian, sebut: Sebut, penyusun: Peny
 }
 
 /** "janin lahir dua laki-laki dan orang hilang masih hidup" untuk satu kombinasi taqdir. */
-export function teksTaqdir(penyusun: Penyusun, graf: GrafKeluarga, taqdirIni: Record<IdOrang, NilaiTaqdir>, sebut: Sebut): Potongan[] {
+export function teksTaqdir(penyusun: Penyusun, graf: GrafKeluarga, taqdirIni: Record<IdOrang, NilaiTaqdir>, sebut: Sebut, ruleset: TaqdirOk['ruleset']): Potongan[] {
   return gabungDan(penyusun, Object.entries(taqdirIni).map(([id, nilai]) => {
     const jenis = graf.orang[id]!.khuntsa ? 'khuntsa' : JENIS_SUMBER[graf.orang[id]!.statusHidup as keyof typeof JENIS_SUMBER];
+    // [R13-20] [SYF] jumlah janin tak dibatasi: kemungkinan ini mewakili perempuan berbilang, bukan tepat dua.
+    if (jenis === 'haml' && nilai === 'duaPr' && ruleset === 'syafii') return taqdir(penyusun, 'nilai.haml.pr_berbilang', { siapa: sebut(id) });
     return taqdir(penyusun, `nilai.${jenis}.${nilai.replace(/[A-Z]/g, huruf => `_${huruf.toLowerCase()}`)}`, { siapa: sebut(id) });
   }));
 }
