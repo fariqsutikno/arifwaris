@@ -559,7 +559,7 @@ describe('Taqdir haml [SYF] — kakek, saudara, dan istri ayah yang hamil', () =
       expect(laki.bagian).toEqual([
         { anggota: ['I'], fardh: { n: 1n, d: 6n }, saham: 3n, perOrang: { I: 3n } },
         { anggota: ['G'], ashabah: true, saham: 5n, perOrang: { G: 5n } },
-        { anggota: ['K', 'J'], ashabah: true, saham: 10n, perOrang: {}, bersama: true },
+        { anggota: ['J', 'K'], ashabah: true, saham: 10n, perOrang: {}, bersama: true },
       ]);
       expect(pemberian(hasil, 'K')).toMatchObject({ alasan: 'kelasD', refs: ['R13-15'] });
     });
