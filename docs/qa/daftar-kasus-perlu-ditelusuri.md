@@ -49,9 +49,9 @@ Dalilnya sudah ada atau tidak dipersoalkan; yang kurang di aplikasinya.
 
 Daftar kodenya: [kode-soal-berubah-2026-12-26.txt](kode-soal-berubah-2026-12-26.txt).
 
-27. 12 pola soal (suami, ibu, kakek, satu saudari, saudara seibu): **kunci jawaban di produksi kemungkinan salah**. Dahulukan ini.
-28. 185 pola soal kakek bersama janin: hasilnya berubah mengikuti no. 1–2.
-29. Bank kuis belum dicek terhadap perbaikan akdariyyah (no. 3).
+27. 12 pola soal (suami, ibu, kakek, satu saudari, saudara seibu). **Dicek di produksi 2026-12-26 (hanya dibaca):** ke-12 soal ada dan masih berlabel akdariyyah + 'aul, tingkat sulit, modul 5, 6, 7, 10. Menurut mesin hitung baru: bukan akdariyyah, tanpa 'aul, tingkat menengah, modul 4, 5, 7, 10. Belum pernah dikerjakan siapa pun (0 percobaan). Kunci jawaban tidak disimpan di basis data, melainkan dihitung aplikasi saat soal dibuka, jadi kuncinya ikut benar begitu versi baru tayang. Sesudah itu tingkat, modul, dan label 12 baris ini perlu diperbarui.
+28. 185 pola soal kakek bersama janin: hasilnya berubah mengikuti no. 1–2. Kuncinya juga ikut versi yang tayang; labelnya perlu dicek ulang.
+29. Bank kuis: di produksi masih kosong, jadi tidak ada yang perlu dibetulkan. Bangun dengan mesin hitung baru.
 30. Label "empat kemungkinan" pada sebagian soal janin sudah usang (tampungan Hasil no. 18).
 
 ## E. Kejanggalan kecil di isian
