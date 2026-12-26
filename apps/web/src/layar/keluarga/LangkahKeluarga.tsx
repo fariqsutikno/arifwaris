@@ -178,14 +178,16 @@ function catatanIkutHilang(lama: Kasus, baru: Kasus, tinggal: (id: IdOrang) => b
   return nikah;
 }
 
-/** "Baru" = menyelip di atas pertanyaan yang sudah dijawab; yang muncul paling bawah memang giliran berikutnya. */
+/** "Baru" = menyelip di atas pertanyaan yang sudah dijawab, atau jawabannya terhapus sehingga perlu dijawab lagi; yang muncul paling bawah memang giliran berikutnya. */
 function sebabPertanyaanBaru(lama: Pertanyaan[], daftar: Pertanyaan[], diubah: Pertanyaan, sebab: Record<string, string>): Record<string, string> {
   // Yang sedang diubah ikut dihitung sebagai sudah dilewati, walau orang barunya belum lengkap.
   const terakhirDijawab = Math.max(daftar.map(p => p.kurang === null).lastIndexOf(true), daftar.findIndex(p => p.id === diubah.id));
   const hal = diubah.pendek.charAt(0).toLowerCase() + diubah.pendek.slice(1);
+  const semula = (id: string) => lama.find(satu => satu.id === id);
+  const perluDijawabLagi = (p: Pertanyaan) => p.id !== diubah.id && semula(p.id)?.kurang === null;
   return Object.fromEntries(daftar
-    .filter((p, i) => p.kurang !== null && (sebab[p.id] || (i < terakhirDijawab && !lama.some(satu => satu.id === p.id))))
-    .map(p => [p.id, sebab[p.id] ?? t('hitung.isian.baru', { hal })]));
+    .filter((p, i) => p.kurang !== null && (sebab[p.id] || perluDijawabLagi(p) || (i < terakhirDijawab && !semula(p.id))))
+    .map(p => [p.id, sebab[p.id] ?? (perluDijawabLagi(p) ? t('hitung.isian.ulang', { hal }) : t('hitung.isian.baru', { hal }))]));
 }
 
 /** Jawaban sekali ketuk (Ya/Tidak tanpa isian lanjutan) langsung maju; yang berisi orang tetap terbuka sampai "Lanjut". */

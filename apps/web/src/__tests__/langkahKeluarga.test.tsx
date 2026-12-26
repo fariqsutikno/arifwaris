@@ -13,8 +13,8 @@ import { ringkasKelengkapan } from '../isian/pertanyaan';
 import { dariJson, kasusBaru, keJson, TANDA_DARI_LUAR, type Kasus } from '../kasus';
 import { keadaanAwal, pengurangKeadaan, type Aksi, type KeadaanAplikasi } from '../keadaan';
 import { daftarKartu } from '../isian/pertanyaan';
-import { aturKeadaan, aturTetap, aturWaktu, jawabAda, jawabPilihan, tambahOrang } from '../isian/perubahan';
-import { centangHamil, isi, lengkapi } from '../isian/__tests__/keluargaUji';
+import { aturKeadaan, aturTetap, aturWaktu, jawabAda, jawabPilihan, rapikanOrang, tambahOrang } from '../isian/perubahan';
+import { centangHamil, isi, lengkapi, susun } from '../isian/__tests__/keluargaUji';
 import { jalankan as hitung } from '@waris/latihan';
 import { Wizard } from '../layar/Wizard';
 import { t } from '../terjemah';
@@ -273,6 +273,22 @@ test('janin ikut terhapus disebut sebagai kehamilan; menjawab ulang "hamil" send
   tekan(tombol('Ubah keluarga Ahmad'));
   tekan(pilihan(orang('Siti'), 'Sudah wafat'));
   expect(dialog()!.textContent).toContain('Kehamilan Siti');
+});
+
+test('centang di kartu pertama mengosongkan jawaban kartu berikutnya: pertanyaannya berkata perlu dijawab lagi', () => {
+  const { kasus: awal, id: [hasan, , saudari] } = susun(ahmad(), ['PEWARIS', 'AYAH', 'sebelum', { nama: 'Hasan' }], ['PEWARIS', 'IBU', 'hidup', { nama: 'Aminah' }],
+    ['PEWARIS', 'SAUDARI_KANDUNG', 'sesudah', { nama: 'Dewi' }]);
+  const dasar = lengkapi(awal);
+  buka({ ...rapikanOrang(dasar, centangHamil(dasar, saudari!, hasan!)).kasus, saya: null });
+  tekan(tombol('Ubah keluarga Ahmad'));
+  tekan(tombol('Ubah jawaban: Waktu Ahmad wafat, adakah keluarga yang sedang hamil?'));
+  jawab('Ada');
+  tekan(within(terbuka()!).getByRole('checkbox', { name: 'Istri lain mendiang Hasan' }));
+  tekan(kaki());
+  expect(terbuka()!.querySelector('h3')!.textContent).toBe('Waktu Dewi wafat, adakah keluarga yang sedang hamil?');
+  expect(terbuka()!.textContent).toContain('Perlu dijawab lagi, karena jawaban tentang kehamilan berubah');
+  jawab('Tidak ada');
+  expect(penahanKeluarga(kini)).toBeNull();
 });
 
 test('mengganti waktu wafat yang menghilangkan penyebab wafat disebut di dialog', () => {
