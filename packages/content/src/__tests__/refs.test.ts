@@ -46,7 +46,7 @@ describe('rujukan KB (bab 01–14, 16, 19)', () => {
   test('kode unik dan lengkap', () => {
     const daftarKode = RUJUKAN.map(r => r.kode);
     expect(new Set(daftarKode).size).toBe(daftarKode.length);
-    expect(daftarKode.length).toBe(154);
+    expect(daftarKode.length).toBe(155);
   });
 
   test('status dan jenis', () => {

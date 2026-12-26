@@ -433,3 +433,70 @@ describe('Taqdir haml — dua istri sama-sama hamil', () => {
     }
   });
 });
+
+// [R13-22] + [R08-4]: janin sebapak terhalang saudara laki-laki kandung (mu'addah), jadi bagian saudara kandung tidak bergantung pada jumlah janin.
+describe('Taqdir haml [SYF] — kakek, saudara, dan istri ayah yang hamil', () => {
+  const wafat = { statusHidup: 'wafat' as const, penghubung: true };
+  const seayah = { idAyah: 'A' };
+  const sekandung = { idAyah: 'A', idIbu: 'I' };
+  const HARTA = 720n;
+  const TIRKAH = { kotor: HARTA, tajhiz: 0n, hutang: 0n, wasiat: 0n };
+  /** Ayah wafat; TIRI = istri ayah, bukan ibu mayit. */
+  const kasus = (orang: GrafKeluarga['orang'], { ibu = false, idIbuJanin = 'TIRI' } = {}): InputEngine => ({ ...input({
+    idPewaris: 'D', pernikahan: [{ idSuami: 'A', idIstri: 'TIRI', status: 'utuh' }],
+    orang: {
+      D: p('D', 'L', { statusHidup: 'wafat', ...sekandung }), A: p('A', 'L', { ...wafat, idAyah: 'G' }), G: p('G', 'L'),
+      I: p('I', 'P', ibu ? {} : wafat), TIRI: p('TIRI', 'P'),
+      J: p('J', 'L', { ...seayah, idIbu: idIbuJanin, statusHidup: 'dalamKandungan' }), ...orang,
+    },
+  }), tirkah: TIRKAH });
+  const uang = (hasil: Ok) => ({ ...positif(hasil.nominal), ditahan: hasil.nominalMauquf });
+  const K = p('K', 'L', sekandung);
+  const K2 = p('K2', 'L', sekandung);
+  const SAUDARI = p('SAUDARI', 'P', sekandung);
+  const B = p('B', 'L', { ...seayah, idIbu: 'TIRI' });
+
+  test('satu saudara kandung: kakek 240, saudara 360, ditahan 120', () => {
+    const hasil = ok(kasus({ K }));
+    expect(uang(hasil)).toEqual({ G: 240n, K: 360n, ditahan: 120n });
+    expect(hasil.jejak.find(langkah => langkah.jenis === 'TAQDIR_PEMBERIAN' && langkah.idOrang === 'K')).toMatchObject({ alasan: 'aqall' });
+  });
+
+  test('dua saudara kandung: 240 tiap orang, tidak ada yang ditahan', () => {
+    expect(uang(ok(kasus({ K, K2 })))).toEqual({ G: 240n, K: 240n, K2: 240n, ditahan: 0n });
+  });
+
+  // Mati: ibu 1/3, kakek 1/3, saudara 1/3. Laki-laki: ibu 1/6, kakek 5/18, saudara 5/9.
+  test('kakek, ibu, saudara kandung: ibu 1/6, kakek 5/18, saudara 1/3', () => {
+    expect(uang(ok(kasus({ K }, { ibu: true })))).toEqual({ I: 120n, G: 200n, K: 240n, ditahan: 160n });
+  });
+
+  // K menerima 360–480. Kakek juga leluhur K (1/6): 240 + 80 bila janin lahir laki-laki, 360 + 60 bila lahir wafat.
+  test('saudara kandung yang ikut wafat: bagian pastinya diteruskan ke anaknya', () => {
+    const hasil = hitungTaqdir(kasus({ K: { ...K, statusHidup: 'wafat' }, N: p('N', 'L', { idAyah: 'K' }) }), { urutanWafat: ['K'] });
+    if (hasil.status !== 'OK') throw new Error(JSON.stringify(hasil));
+    expect(uang(hasil)).toEqual({ G: 320n, N: 300n, ditahan: 100n });
+  });
+
+  test('tidak pernah melebihi hak sebenarnya, untuk 0–6 janin laki-laki dan 0–6 perempuan', () => {
+    for (const masukan of [kasus({ K }), kasus({ K, K2 }), kasus({ K }, { ibu: true }), kasus({ K, SAUDARI }, { ibu: true }), kasus({ K, B })]) {
+      const hasil = ok(masukan);
+      for (let jumlahLk = 0; jumlahLk <= 6; jumlahLk++) for (let jumlahPr = 0; jumlahPr <= 6; jumlahPr++) {
+        const { J: janin, ...orang } = masukan.graf.orang;
+        for (let ke = 0; ke < jumlahLk + jumlahPr; ke++) orang[`N${ke}`] = { ...janin!, id: `N${ke}`, jenisKelamin: ke < jumlahLk ? 'L' : 'P', statusHidup: 'hidup' };
+        const nyata = hitung({ ...masukan, graf: { ...masukan.graf, orang } });
+        if (nyata.status !== 'OK') throw new Error(JSON.stringify(nyata));
+        const hak = Object.assign({}, ...nyata.tabel.baris.map(baris => baris.perOrang)) as Record<string, { saham: bigint }>;
+        const masalah = Object.values(hak).reduce((total, { saham }) => total + saham, 0n);
+        for (const [id, saham] of Object.entries(hasil.diberikan)) {
+          expect(saham * masalah <= (hak[id]?.saham ?? 0n) * hasil.jamiah, `${id}: ${jumlahLk} lk ${jumlahPr} pr`).toBe(true);
+        }
+      }
+    }
+  });
+
+  test('[R13-15] tetap: janin sejenis dengan saudara yang hadir membuat bagian saudara itu ditahan', () => {
+    expect(uang(ok(kasus({ K }, { ibu: true, idIbuJanin: 'I' })))).toEqual({ I: 120n, ditahan: 600n });
+    expect(uang(ok(kasus({ B })))).toEqual({ ditahan: 720n });
+  });
+});

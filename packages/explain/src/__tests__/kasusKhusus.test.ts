@@ -116,6 +116,24 @@ test('bagian yang turun lewat mitra janin disebut ditahan, dengan nama mitranya'
   expect(JSON.stringify(semua, (_, nilai) => typeof nilai === 'bigint' ? String(nilai) : nilai)).not.toMatch(/bagian terkecilnya di antara|persekutuan terkecil/);
 });
 
+test('[R13-22] kakek, saudara kandung, janin sebapak: saudara menerima bagian terkecilnya, bukan disebut berbagi dengan janin', () => {
+  const p = (id: string, jenisKelamin: 'L' | 'P', extra = {}) => ({ id, jenisKelamin, statusHidup: 'hidup' as const, agama: 'islam' as const, ...extra });
+  const graf: GrafKeluarga = { idPewaris: 'D', pernikahan: [{ idSuami: 'A', idIstri: 'TIRI', status: 'utuh' }], orang: {
+    D: p('D', 'L', { statusHidup: 'wafat', idAyah: 'A', idIbu: 'I' }), A: p('A', 'L', { statusHidup: 'wafat', idAyah: 'G' }), I: p('I', 'P', { statusHidup: 'wafat' }),
+    G: p('G', 'L'), TIRI: p('TIRI', 'P', { nama: 'Aisyah' }), K: p('K', 'L', { idAyah: 'A', idIbu: 'I' }), J: p('J', 'L', { idAyah: 'A', idIbu: 'TIRI', statusHidup: 'dalamKandungan' }),
+  } };
+  const { input: dasar } = TAQDIR_FIXTURES.find(butir => butir.id === 'H1-SYF')!;
+  const hasil = hitungTaqdir({ ...dasar, graf, tirkah: { ...SEJUTA, kotor: 720n } });
+  if (hasil.status !== 'OK') throw new Error(hasil.status);
+  const penjelasan = jelaskanTaqdir(hasil, graf, { kamus: kamusSnapshot });
+  expect(teksBagian(penjelasan, 2)).toEqual([
+    'Kakek menerima bagian terkecilnya: 10/30 = Rp 240.',
+    'Saudara laki-laki kandung menerima bagian terkecilnya: 15/30 = Rp 360.',
+    'Ditahan (mauquf): 5/30 = Rp 120.',
+  ]);
+  expect(JSON.stringify(susunLinimasaTaqdir(hasil, graf, { kamus: kamusSnapshot }), (_, nilai) => typeof nilai === 'bigint' ? String(nilai) : nilai)).not.toContain('berbagi ashabah');
+});
+
 it('sebutan harta gharqa memakai sebutan pemanggil, bukan "kerabat ke-N"', () => {
   const statusOrang = {};
   const harta = (mayit: string) => ({ mayit, daftarStatus: [{ mayit, statusOrang }], daftarDunia: [] });

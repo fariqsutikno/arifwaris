@@ -6,6 +6,7 @@ import { fpb } from '@waris/math';
 import type { HasilEngine, HubunganInkisar, IdOrang, IdSisaKeluar } from './types.js';
 
 type HasilOk = Extract<HasilEngine, { status: 'OK' }>;
+type BarisTabel = HasilOk['tabel']['baris'][number];
 export type Saham = Record<string, bigint>;
 
 export const AWALAN_SISA = 'sisaKeluar:';
@@ -14,8 +15,18 @@ export const idSisaKeluar = (mayit: IdOrang): IdSisaKeluar => `${AWALAN_SISA}${m
 export const AWALAN_TERTAHAN = 'tertahan:';
 
 /**
+ * [R13-15] Anggota lain di baris ini berbagi bagian dengan janin. Kecuali [R13-22]: janin sebapak yang terhalang saudara
+ * kandung (mu'addah [R08-4]) ikut tertulis di baris saudara tanpa saham, jadi bagian saudara kandung tidak bergantung padanya.
+ */
+export function berbagiDenganJanin({ anggota, perOrang }: BarisTabel, haml: ReadonlySet<IdOrang>): boolean {
+  const adaSaham = (id: IdOrang) => (perOrang[id]?.saham ?? 0n) > 0n;
+  const janin = anggota.filter(id => haml.has(id));
+  return janin.length > 0 && (janin.some(adaSaham) || !anggota.some(adaSaham));
+}
+
+/**
  * Saham mas'alah seorang mayit, termasuk sisa yang keluar [R09-9] supaya jumlahnya = tashih.
- * `tahanMitra` (janin [SYF]): saham bukan-janin di baris yang memuat janin [R13-15] belum pasti, jadi tidak atas nama
+ * `tahanMitra` (janin [SYF]): saham bukan-janin yang berbagi baris dengan janin [R13-15] belum pasti, jadi tidak atas nama
  * orangnya (tidak bisa diteruskan bab 12) melainkan masuk pos tertahan mayit ini. Termasuk baris fardh: fardh sekelompok
  * hanya lolos ke sini bila orang yang sama berbagi ashabah dengan janin di taqdir lain, dan bagian per kepalanya ikut
  * menyusut bila janinnya lebih banyak daripada yang ditaqdirkan.
@@ -23,7 +34,7 @@ export const AWALAN_TERTAHAN = 'tertahan:';
 export function sahamDari(mayit: IdOrang, hasil: HasilOk, tahanMitra?: ReadonlySet<IdOrang>): Saham {
   const saham: Saham = {};
   for (const barisTabel of hasil.tabel.baris) {
-    const ditahan = tahanMitra !== undefined && barisTabel.anggota.some(id => tahanMitra.has(id));
+    const ditahan = tahanMitra !== undefined && berbagiDenganJanin(barisTabel, tahanMitra);
     for (const [idOrang, selOrang] of Object.entries(barisTabel.perOrang)) {
       if (selOrang.saham === 0n) continue;
       if (ditahan && !tahanMitra.has(idOrang)) saham[AWALAN_TERTAHAN + mayit] = (saham[AWALAN_TERTAHAN + mayit] ?? 0n) + selOrang.saham;

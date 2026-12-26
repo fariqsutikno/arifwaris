@@ -7,7 +7,7 @@
 
 import { fpb, kpk } from '@waris/math';
 import { hitungDzawilArham } from './dzawilArham.js';
-import { AWALAN_TERTAHAN, idSisaKeluar, sahamDari, totalSaham, type Saham } from './gabung.js';
+import { AWALAN_TERTAHAN, berbagiDenganJanin, idSisaKeluar, sahamDari, totalSaham, type Saham } from './gabung.js';
 import { hitungMunasakhat } from './munasakhat.js';
 import { bagikanNominal } from './stages/pembagian.js';
 import { turunkanPeran } from './stages/derivasi.js';
@@ -328,7 +328,7 @@ function tanpaTashihJanin(saham: Saham, hasil: HasilOk, haml: Set<IdOrang>, bers
   const kolomDasar = (['aul', 'radd', 'ashl'] as const).find(kolom => totalKolom[kolom] !== undefined);
   // Tabel dzawil arham [R14-12] tak berkolom dasar: tidak ada tashih janin yang perlu dilepas.
   if (haml.size === 0 || kolomDasar === undefined || totalKolom.tashih === undefined || totalSaham(saham) !== totalKolom.tashih) return { saham, kelompok: [] };
-  const kelompokBersama = baris.filter(barisIni => barisIni.ashabah && barisIni.anggota.some(id => bersama.has(id)));
+  const kelompokBersama = baris.filter(barisIni => barisIni.ashabah && berbagiDenganJanin(barisIni, bersama));
   const tanpaTashih = new Set([...kelompokBersama, ...baris.filter(barisIni => barisIni.anggota.every(id => haml.has(id)))]);
   let juzTanpaJanin = 1n;
   for (const barisIni of baris) {
@@ -413,7 +413,7 @@ function mitraHaml(daftarHasil: HasilMayit[], haml: Set<IdOrang>): Pick<HasilDun
   const mitraFardhHaml = new Set<string>();
   for (const { mayit, hasil } of daftarHasil) {
     for (const baris of hasil.tabel.baris) {
-      if (!baris.anggota.some(id => haml.has(id))) continue;
+      if (!berbagiDenganJanin(baris, haml)) continue;
       for (const id of baris.anggota.filter(idAnggota => !haml.has(idAnggota))) (baris.ashabah ? mitraAshabahHaml : mitraFardhHaml).add(pasanganMitra(mayit, id));
     }
   }

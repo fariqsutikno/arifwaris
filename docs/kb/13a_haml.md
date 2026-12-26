@@ -39,6 +39,7 @@ Anak manusia yang masih dalam kandungan ketika muwarrits wafat, yang mewarisi at
 >   - Ahli waris yang **bisa terhijab** oleh haml → tidak diberi apa pun.
 >   - Ahli waris ber-**fardh** yang tidak gugur → diberi fardh-nya dalam keadaan **'aul terbesar** yang mungkin (Raudhah: «وإن أمكن العول، دفع إليه ذلك القدر عائلا»).
 >   - Ahli waris yang **berbagi ashabah dengan haml** (mis. anak lk bersama janin saudara kandungnya) → **tidak diberi apa pun**, karena bagiannya bergantung pada jumlah janin yang tak terbatas. Seluruh bagiannya dan bagian haml ditahan. Dinukil Lahim hlm. 145 dan Ithraa («مع إيقاف نصيب مشاركه، وهو قول الشافعية»); dua nukilan ini diterima sebagai dasar (R13-15).
+>     - **Tidak termasuk [R13-22]**: saudara lk **kandung** bersama kakek dan janin **sebapak**. Lihat catatan 2026-12-26 di 13a.5.
 > - **[HNB]**: ditahan yang **paling menguntungkan haml** dari 2 lk atau 2 pr; mitra ashabah haml **tetap diberi** bagian terkecilnya; tanpa kafil. Inilah model 6 taqdir (13a.5). (sekunder: Lahim hlm. 146, tarjih Lahim.)
 > - **[HNF]**: ada tiga qaul (Abu Hanifah: 4 anak; Muhammad: 2; Abu Yusuf: 1). **Fatwa: bagian 1 anak lk.** Bila di antara ahli waris ada anak (yang bagiannya bergantung jumlah janin), **kafil diambil dari ahli waris itu**; bila kurang, ditagih dari mereka. Ahli waris yang bagiannya tidak bergantung jumlah janin (mis. istri 1/8) tidak perlu kafil. (Takmilah ath-Thuri 'ala al-Bahr ar-Ra'iq 8/574; Lahim: lk atau pr mana yang lebih besar: «والفتوى على الأول ... ويؤخذ من الورثة على قوله كفيل لاحتمال أن يكون أكثر وهذا إذا كان في الورثة ولد»)
 > - [MLK]: tidak berlaku (tidak dibagi, K13a-2).
@@ -57,6 +58,9 @@ Jumlah taqdir mengikuti madzhab, karena bergantung pada batas jumlah janin (13a.
 > **Catatan koreksi 2026-11-19**: versi sebelumnya menulis [SYF] memakai keenam taqdir untuk pemilik fardh. Hasil untuk pemilik fardh tidak berubah (taqdir "2 pr" sudah mewakili perempuan berbilang), tetapi tabel [SYF] kini empat kolom. Pada taqdir laki-laki dan perempuan berbilang, saham mitra ashabah haml ditulis **bersama** janin (tidak dibagi per kepala), karena jumlah kepalanya tidak diketahui.
 
 > **Catatan koreksi 2026-12-25**: versi sebelumnya menyatakan bagian pemilik fardh selalu sama untuk "laki-laki berapa pun". Itu keliru pada kasus ibu hamil di atas. Akibatnya, bila ahli waris hanya ibu (dan janinnya), ibu diberi 1/5 (radd pada taqdir perempuan berbilang), padahal haknya bisa hanya 1/6. Sekarang ibu diberi **1/6**, sisanya ditahan (contoh H4).
+
+> **Catatan 2026-12-26 [R13-22]**: [SYF] kakek, saudara lk **kandung**, dan janin **sebapak** (istri ayah yang hamil, bukan ibu mayit). Janin itu hanya dihitungkan untuk memperkecil bagian kakek; bagiannya kembali kepada saudara kandung (mu'addah, 8.4 [R08-4]). Jadi saudara kandung **bukan** mitra ashabah haml: ia diberi bagian **terkecil** di semua taqdir (kelas A/B), begitu pula kakek. Status: **qiyas** atas contoh mafqud, disetujui pemilik 2026-12-26; nash khusus haml belum ditemukan. Contoh H6–H8.
+> Tidak berubah: janin kandung bersama saudara kandung, janin sebapak bersama saudara sebapak, dan anak bersama janin tetap kelas D [R13-15].
 
 ### Tiga Kelas Ahli Waris [R13-4]
 - **A — tidak berubah** di semua taqdir → bagian penuh sekarang.
@@ -101,6 +105,28 @@ Ibu diberi yang terkecil, **1/6** (5 dari 30), **mauquf 25**.
 
 **H5** — [SYF] Suami, ibu hamil dari ayah mayit (al-Hawi 8/171; Raudhah 6/39). Yang terkecil ada di taqdir perempuan berbilang ('aul ke 8): suami **3/8**, ibu **1/8**, **mauquf 4/8**. Bila lahir satu laki-laki, ibu disempurnakan menjadi 1/3.
 
+**H6** — [SYF] Kakek, saudara lk kandung, istri ayah hamil (janin sebapak) (turunan 13a.5, R13-22). Jami'ah 30.
+| Taqdir | mati | laki-laki | 1 pr | pr berbilang |
+|---|---|---|---|---|
+| Mas'alah | 2 | 3 | 5 | 3 |
+| Kakek | 15 | **10** | 12 | **10** |
+| Saudara lk kandung | **15** | 20 | 18 | 20 |
+| Haml | – | 0 | 0 | 0 |
+
+Kakek 10, saudara kandung 15, **mauquf 5**. Harta 720: kakek 240, saudara kandung 360, ditahan 120.
+
+**H7** — [SYF] Seperti H6 dengan **dua** saudara lk kandung (R13-22). Kakek 1/3 di semua taqdir, jadi tiap orang 1/3 dan **mauquf 0**. Harta 720: 240, 240, 240.
+
+**H8** — [SYF] Seperti H6 ditambah **ibu** (tidak hamil) (R13-22). Jami'ah 18.
+| Taqdir | mati | laki-laki | 1 pr | pr berbilang |
+|---|---|---|---|---|
+| Mas'alah | 3 | 18 | 6 | 18 |
+| Ibu | 6 | **3** | **3** | **3** |
+| Kakek | 6 | **5** | 6 | **5** |
+| Saudara lk kandung | **6** | 10 | 9 | 10 |
+
+Ibu 3, kakek 5, saudara kandung 6, **mauquf 4**. Harta 720: ibu 120, kakek 200, saudara kandung 240, ditahan 160.
+
 ---
 
 ## Dasar dan Rujukan Bab Ini
@@ -117,6 +143,7 @@ Kode: **[Q]** Al-Qur'an · **[H]** Hadits · **[A]** Atsar sahabat · **[IJ]** I
 | R13-16 | Tata kerja taqdir → jami'ah → aqall | KH | Lahim hlm. 146 | Lima langkah «صفة العمل في مسائل الحمل». |
 | R13-20 | [SYF]: empat taqdir haml | RDH + sekunder | RDH 6/39 · shamela:499/2328; al-Ahdal, I'anah ath-Thalib fi Bidayah 'Ilm al-Fara'idh hlm. 183–186 · shamela:96958/171 shamela:96958/172 shamela:96958/173 shamela:96958/174 | RDH (kaidah): «لاحتمال أن الحمل بنتان ... الأصح أو الصحيح: أنه لا ضبط له ... ولو خلف ابنا وزوجة حاملا، فلها الثمن، ولا يدفع إلى الابن شيء». Al-Ahdal: «إلا أن التقادير هنا أربعة: ... بتقدير موته ... بتقدير ذكورته ... بتقدير كونه أنثى واحدة ... بتقدير كونه أنثى متعددة». |
 | R13-21 | [SYF]: satu janin laki-laki dibedakan dari berbilang bila mengubah bagian pemilik fardh; yang diberikan = terkecil di semua taqdir | RDH + kitab mu'tamad | RDH 6/39 · shamela:499/2328; al-Mawardi, al-Hawi al-Kabir 8/171 · shamela:6157/3540; ar-Rafi'i, al-'Aziz 6/532 · shamela:13577/3278; Ibnu Hajar, Tuhfat al-Muhtaj 6/424 · shamela:9059/2833; ar-Ramli, Nihayat al-Muhtaj 6/31 · shamela:3565/2507 | RDH (suami, ibu hamil dari ayah mayit): «فإن كان الحمل ذكرا، فله سدس المال. وإن كانوا ذكورا، فثلث المال». Al-Hawi (kasus yang sama): «وإن وضعت ابنا كمل للزوج النصف وللأم الثلث»; dan bila hamil bukan dari ayah mayit, ibu diberi 1/6 «لأنها ما تلد اثنين فيحجبانها». Al-'Aziz: «فنأخذ بأضر الاحتمالات في كل صورة». Tuhfah: «من يرث مع الحمل لا يعطى إلا اليقين»; lafal yang sama di Nihayah. Kasus "hanya ibu" (H4) adalah **penerapan** kaidah ini; belum ditemukan nash yang menyebut kasus itu persis. |
+| R13-22 | [SYF]: saudara lk kandung bersama kakek dan janin sebapak diberi bagian terkecil, bukan 0 | QIYAS atas contoh mafqud (RDH + Mughni al-Muhtaj) | Raudhah 6/35 · shamela:499/2324; Mughni al-Muhtaj 4/49 · shamela:11444/1710 | RDH (mafqud): «أخ لأب مفقود، وأخ لأبوين وجد حاضران، فإن كان حيا فللأخ الثلثان، وللجد الثلث». Mughni al-Muhtaj (mafqud): «كجد وأخ لأبوين وأخ لأب مفقود، فيقدر في حق الجد حياته». Qiyas: janin sebapak menempati posisi saudara sebapak yang hilang; berapa pun jumlahnya, ia terhalang saudara kandung (R08-4). Disetujui pemilik 2026-12-26; nash khusus haml **belum ditemukan**. Kedua kutipan dibaca dari potongan hasil pencarian Shamela; halaman utuhnya belum dibaca. |
 | R13-17 | Pembagian sebelum lahir boleh; [MLK] menunggu | RDH (praktik) + LHM + ITH (label rajih) | Lahim hlm. 143–144; Ithraa slide 11 | «وهذا مذهب الحنابلة والحنفية والراجح عند الشافعية» **Primer sebagian (2026-11-22)**: pembagian sebagian dengan menahan bagian tertulis di Raudhah 6/38 «وَالصَّحِيحُ الْمَشْهُورُ: أَنَّهُ لَا يُوقَفُ الْجَمِيعُ، بَلْ يُنْظَرُ فِي الْوَرَثَةِ الظَّاهِرِينَ» (shamela:499/2327) dan penerima boleh bertasarruf «أَصَحُّهُمَا: نَعَمْ» (6/39 · shamela:499/2328). Label «rajih» dan perbandingan madzhab tetap dari Lahim/Ithraa. |
 
 
