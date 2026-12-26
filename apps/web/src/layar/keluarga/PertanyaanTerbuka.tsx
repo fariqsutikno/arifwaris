@@ -332,6 +332,8 @@ function IsianKeadaan({ kasus, p, mayit, id, jawab, siapa, penuh, ...sisa }: Pro
             terkunci={Object.fromEntries((['sebelum', 'sesudah', 'serentak', 'tidakDiketahui'] as const).flatMap(satu => { const alasan = alasanWaktu(kasus, id, mayit, satu); return alasan ? [[satu, alasan]] : []; }))}
             saatPilih={nilai => jawab(aturWaktu(kasus, p, id, nilai as Waktu))} />
           {waktu === 'sesudahDibagi' && <p className="kecil redup">{t('hitung.isian.waktu.tetap_menerima', { siapa })}</p>}
+          {/* [R13-10] dari kartu ini ia hanya bisa dibandingkan dengan pemilik kartu, bukan dengan almarhum pertama. */}
+          {waktu === 'sebelum' && mayit !== kasus.graf.idPewaris && <p className="kecil redup">{t('hitung.isian.waktu.bersamaan_almarhum_pertama', { siapa })}</p>}
           {waktu === 'sesudah' && <p className="kecil redup">{t('hitung.isian.waktu.kartu_berikutnya', { siapa })}</p>}
           {(waktu === 'serentak' || waktu === 'tidakDiketahui') && <p className="kecil redup">{t('hitung.isian.waktu.tidak_saling', { almarhum: kapital(M), siapa })}</p>}
         </div>

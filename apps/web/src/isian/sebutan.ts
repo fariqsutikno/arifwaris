@@ -42,7 +42,8 @@ export const pecahSebutan = (teks: string): [judul: string, keterangan: string] 
 /** `?` = khuntsa. */
 export type Lambang = 'L' | 'P' | '?';
 export interface Tampilan { judul: string; asal: string; keadaan: string; jenis: string; kelamin: Lambang }
-export const lambangDari = ({ jenisKelamin, khuntsa }: Orang): Lambang => (khuntsa ? '?' : jenisKelamin);
+/** `jenisKelamin` janin hanya pengisi graf; kelaminnya belum diketahui [R13-3]. */
+export const lambangDari = ({ jenisKelamin, khuntsa, statusHidup }: Orang): Lambang => (khuntsa || statusHidup === 'dalamKandungan' ? '?' : jenisKelamin);
 export const namaKelamin = (kelamin: Lambang): string => (kelamin === '?' ? t('hitung.penutup.status_khuntsa')
   : kelamin === 'L' ? t('hitung.isian.laki_laki') : t('hitung.isian.perempuan'));
 export const kelasLambang = (kelamin: Lambang): string => `lambang ${kelamin === '?' ? 'belum' : kelamin}`;

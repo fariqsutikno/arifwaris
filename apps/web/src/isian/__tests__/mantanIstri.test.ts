@@ -65,7 +65,7 @@ test('almarhum perempuan: tidak ditawarkan', () => {
 test('almarhum kedua: ditawarkan di kartunya sendiri; yang sudah dijawab di kartu pertama tidak ditanyakan lagi di sana', () => {
   const { kasus: awal, id: [, , , adik] } = susun(ahmad(), [PW, 'AYAH', 'sebelum'], [PW, 'IBU', 'sebelum'], [PW, 'SAUDARA_KANDUNG'], [PW, 'SAUDARA_KANDUNG', 'sesudah', { nama: 'Budi' }]);
   const kasus = lengkapi(awal);
-  expect(hamilDi(kasus, adik!).label![adik!]).toBe('Mantan istri');
+  expect(hamilDi(kasus, adik!).label![adik!]).toBe('Mantan istri Budi');
   expect(hamilDi(kasus, adik!).calon).not.toContain(PW);
   const budi = rapikan(kasus, k => centangHamil(k, adik!, adik!));
   expect(janinDi(budi).map(o => o.idAyah)).toEqual([adik]);
@@ -118,4 +118,20 @@ test('perempuan yang tidak tercatat disebut "Mantan istri" di pohon dan daftar, 
   expect(sebutPeran(hamil, ibu)).toBe('Mantan istri');
   expect(buatSebutSimpul(hamil.graf)(ibu)).toBe('Mantan istri');
   expect(tampilkan(hamil, ibu)).toMatchObject({ judul: 'Mantan istri', asal: '' });
+});
+
+test('lambang janin bukan L: kelaminnya belum diketahui [R13-3]', () => {
+  const hamil = rapikan(lengkapi(duaSaudara().kasus), k => centangHamil(k, PW, PW));
+  expect(tampilkan(hamil, janinDi(hamil)[0]!.id).kelamin).toBe('?');
+});
+
+test('kartu kedua: mantan istrinya bernama suaminya, dan agama satu orang dijawab Ya atau Tidak', () => {
+  const { kasus: awal, id } = susun(ahmad(), [PW, 'ANAK_LK', 'sesudah', { nama: 'Budi' }], [PW, 'AYAH', 'sebelum'], [PW, 'IBU', 'sebelum']);
+  const budi = id[0]!;
+  const kasus = lengkapi(awal);
+  expect(daftar(hamilDi(kasus, budi), kasus)).toContain('Mantan istri Budi');
+  expect(daftar(hamilDi(kasus, budi), kasus)).not.toContain('Mantan istri');
+  const agama = cari(lengkapi(susun(kasus, [budi, 'IBU']).kasus), `agama:${budi}`)!;
+  expect(agama.calon).toHaveLength(1);
+  expect(agama.pilihan!.map(([, label]) => label)).toEqual(['Ya', 'Tidak']);
 });

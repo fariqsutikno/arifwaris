@@ -731,9 +731,10 @@ const sudahTiada = (kasus: Kasus, milik: IdOrang, id: IdOrang): boolean => kasus
 
 /** "Istri lain Ayah": "lain" bila istrinya, atau ibu anaknya, sudah tercatat. */
 export function sebutIstriDari(kasus: Kasus, milik: IdOrang, idSuami: IdOrang): string {
-  if (idSuami === milik) return t('hitung.isian.sebut.mantan_istri');
+  // Di kartu lain namanya disebut, supaya tidak tertukar dengan mantan istri almarhum pertama.
+  if (idSuami === milik && milik === kasus.graf.idPewaris) return t('hitung.isian.sebut.mantan_istri');
   const siapa = sebutan(kasus, idSuami);
-  if (istriSudahTercatat(kasus, idSuami)) {
+  if (idSuami === milik || istriSudahTercatat(kasus, idSuami)) {
     const tanpaNama = idSuami === kasus.graf.idPewaris && !kasus.graf.orang[idSuami]!.nama?.trim();
     return t('hitung.isian.sebut.mantan_istri_dari', { orang: tanpaNama ? t('hitung.isian.sebut.almarhum_pertama') : siapa });
   }
@@ -772,7 +773,8 @@ function tanyaAgama(l: Lembar, calon: IdOrang[]): void {
     : calon.length > MAKS_NAMA_DI_KALIMAT ? t('hitung.isian.tanya.agama_keluarga', { almarhum }) : t('hitung.isian.tanya.agama', { daftar: gabungNama(l.kasus, calon) });
   tanyaCentang(l, { id: `agama:${l.milik}`, pendek: t('hitung.isian.pendek.agama'), teks, calon, buka: 'tidak',
     singkat: t('hitung.isian.ringkas.semua_islam'), awalan: t('hitung.isian.ringkas.bukan_islam'),
-    pilihan: [['ya', t('hitung.kanvas.ya_semuanya')], ['tidak', t('hitung.isian.pilihan.tidak_semuanya')]] });
+    pilihan: l.urutan > 0 && calon.length === 1 ? [['ya', t('hitung.kanvas.ya')], ['tidak', t('hitung.kanvas.tidak')]]
+      : [['ya', t('hitung.kanvas.ya_semuanya')], ['tidak', t('hitung.isian.pilihan.tidak_semuanya')]] });
 }
 
 function tanyaSebabWafat(l: Lembar, calon: IdOrang[]): void {

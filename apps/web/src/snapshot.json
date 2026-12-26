@@ -40987,6 +40987,13 @@
    "id": "Janin, dalam kandungan {ibu}",
    "ar": null,
    "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.isian.waktu.bersamaan_almarhum_pertama",
+   "halaman": "hitung",
+   "id": "Kalau {siapa} wafat bersamaan dengan almarhum pertama, harta {siapa} sendiri belum bisa dihitung di sini. Hitung sebagai kasus baru.",
+   "ar": null,
+   "versiTerbit": 873
   }
  ]
 }
