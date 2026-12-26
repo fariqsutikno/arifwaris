@@ -4,7 +4,8 @@ import { jalankan } from '@waris/latihan';
 import { tambahAhliWaris, ubahOrang } from '../../checklist';
 import type { Kasus } from '../../kasus';
 import { daftarAlmarhum } from '../../keadaanDasar';
-import { orangTetap } from '../kerabat';
+import { idKehamilan, orangTetap, tentangKehamilan } from '../kerabat';
+import { centang, jawabPilihan } from '../perubahan';
 import { daftarKartu, kurangOrang, type Pertanyaan } from '../pertanyaan';
 import { beriNama } from './alat';
 
@@ -56,6 +57,7 @@ export function jawabSatu(kasus: Kasus, p: Pertanyaan): Kasus {
   if (p.bentuk === 'tetap') {
     return p.kunci.filter(kunci => !orangTetap(kasus, p.milik, kunci)).reduce((hasil, kunci) => isi(hasil, p.milik, kunci, 'sebelum').kasus, kasus);
   }
+  if (tentangKehamilan(p.id)) return jawabPilihan(kasus, p, 'tidak');
   if (p.bentuk === 'anakSiapa') return jawab(kasus, ...p.calon!.map((id): [string, string] => [`anakSiapa:${p.milik}:${id}`, 'tidak']));
   if (p.id.startsWith('urutan:')) {
     const urutan = daftarAlmarhum(kasus);
@@ -63,6 +65,8 @@ export function jawabSatu(kasus: Kasus, p: Pertanyaan): Kasus {
   }
   return jawab(kasus, [p.id, p.id.startsWith('agama:') ? 'ya' : 'tidak']);
 }
+/** Mencentang atau melepas `calon` di pertanyaan kehamilan kartu `milik`; laki-laki = istrinya yang tidak tercatat. */
+export const centangHamil = (kasus: Kasus, milik: IdOrang, calon: IdOrang, ya = true): Kasus => centang(kasus, cari(kasus, idKehamilan(milik))!, calon, ya);
 /** Bagian akhir tiap penerima atas harta almarhum pertama. */
 const fpb = (a: bigint, b: bigint): bigint => (b === 0n ? a : fpb(b, a % b));
 export const pecahan = (atas: bigint, bawah: bigint): string => `${atas / fpb(atas, bawah)}/${bawah / fpb(atas, bawah)}`;

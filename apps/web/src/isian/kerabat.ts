@@ -76,10 +76,24 @@ export const tandaJaninLain = (idJanin: IdOrang): string => `janinLain:${idJanin
 export const janinLainDari = ({ graf: { orang }, jawaban }: Kasus, idAyah: IdOrang) =>
   Object.values(orang).find(satu => satu.statusHidup === 'dalamKandungan' && satu.idAyah === idAyah && jawaban?.[tandaJaninLain(satu.id)] === 'ya');
 
+/** Ibu janin yang tidak tercatat: hanya dikenal lewat ayah janinnya, dan tidak ada lagi yang perlu diisi tentang dia. */
+export const ibuJaninTakTercatat = ({ graf: { orang }, jawaban }: Kasus, id: IdOrang): boolean =>
+  Object.values(orang).some(janin => janin.idIbu === id && jawaban?.[tandaJaninLain(janin.id)] === 'ya');
+
+/** Satu pertanyaan kehamilan per kartu. Kuncinya `hamilLain` karena kasus yang sudah tersimpan memakainya; dulu hanya untuk perempuan yang tidak tercatat. */
+const AWALAN_KEHAMILAN = 'hamilLain:';
+export const idKehamilan = (milik: IdOrang): string => `${AWALAN_KEHAMILAN}${milik}`;
+export const tentangKehamilan = (idTanya: string): boolean => idTanya.startsWith(AWALAN_KEHAMILAN);
+/** Di `jawaban`: 'ya' atau 'tidak' untuk perempuan tercatat di kartu `milik`. Tidak ada = belum pernah ditawarkan di sana. */
+export const tandaHamil = (milik: IdOrang, idIbu: IdOrang): string => `hamil:${milik}:${idIbu}`;
+
+/** Di `jawaban`: istri ini baru tercatat sesudah "istri lain" suaminya dicentang ('tanya'), dan apakah mereka dua orang ('lain'). */
+export const tandaKehamilanSama = (milik: IdOrang, idIbu: IdOrang): string => `kehamilanSama:${milik}:${idIbu}`;
+
 /** Di `jawaban`: `idAyah` dicentang di kartu `milik`. Disimpan per kartu, karena janinnya satu tetapi bisa disebut di beberapa kartu. */
 export const tandaDisebut = (milik: IdOrang, idAyah: IdOrang): string => `janinDari:${milik}:${idAyah}`;
 export const kartuPenyebut = (kasus: Kasus, idAyah: IdOrang): IdOrang[] => daftarPemilikHarta(kasus)
-  .filter(milik => kasus.jawaban?.[`hamilLain:${milik}`] === 'ada' && kasus.jawaban[tandaDisebut(milik, idAyah)] === 'ya');
+  .filter(milik => kasus.jawaban?.[idKehamilan(milik)] === 'ada' && kasus.jawaban[tandaDisebut(milik, idAyah)] === 'ya');
 
 /** Ikut terhapus: keturunannya (bukan anak dari pasangan yang dihapus) dan orang yang dicatat di kartunya sendiri. Janin ikut, tapi tidak disebut. */
 export function cabangLengkap(kasus: Kasus, idTanya: string, awal: IdOrang): IdOrang[] {

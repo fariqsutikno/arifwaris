@@ -14,7 +14,7 @@ import { dariJson, kasusBaru, keJson, TANDA_DARI_LUAR, type Kasus } from '../kas
 import { keadaanAwal, pengurangKeadaan, type Aksi, type KeadaanAplikasi } from '../keadaan';
 import { daftarKartu } from '../isian/pertanyaan';
 import { aturKeadaan, aturTetap, aturWaktu, jawabAda, jawabPilihan, tambahOrang } from '../isian/perubahan';
-import { isi, lengkapi } from '../isian/__tests__/keluargaUji';
+import { centangHamil, isi, lengkapi } from '../isian/__tests__/keluargaUji';
 import { jalankan as hitung } from '@waris/latihan';
 import { Wizard } from '../layar/Wizard';
 import { t } from '../terjemah';
@@ -54,11 +54,9 @@ const ahmad = (): Kasus => {
   const kasus = kasusBaru('L');
   return { ...kasus, pintu: 'baru', tirkah: { ...kasus.tirkah, kotor: 1_000_000n }, graf: ubahNama(kasus.graf, 'PEWARIS', 'Ahmad') };
 };
-/** Janin ibu terhalang ayah, tetapi mengurangi bagian ibu [R06-6]; begitu juga anak ayah dari istri lain. */
-const kehamilanIbu: Langkah = kasus => jawabDulu('hamilLain:', 'tidak')(jawabDulu(`hamil:PEWARIS:${kasus.graf.orang.PEWARIS!.idIbu}`, 'tidak')(kasus));
 const ayahWafatBelakangan = () => jalankan(ahmad(), [
   orangBaru('pasangan:', 'ISTRI', 'Siti'), jawabDulu('anak:', 'tidak'), orangTuaDiisi('AYAH', 'wafat', 'Hasan', 'sesudah'), orangTuaDiisi('IBU', 'hidup', 'Aminah'),
-  jawabDulu('saudara:', 'tidak'), jawabDulu('hamil:', 'tidak'), kehamilanIbu, jawabDulu('agama:PEWARIS', 'ya'), jawabDulu('sebab:PEWARIS', 'tidak')]);
+  jawabDulu('saudara:', 'tidak'), jawabDulu('hamilLain:', 'tidak'), jawabDulu('agama:PEWARIS', 'ya'), jawabDulu('sebab:PEWARIS', 'tidak')]);
 const tanpaKerabat = () => jalankan(ahmad(), [
   jawabDulu('pasangan:', 'tidak'), jawabDulu('anak:', 'tidak'), k => lengkapi(k)]);
 const denganAliBercucu = () => {
@@ -257,18 +255,21 @@ test('disetujui di dialog: orangnya dan yang ikut terhapus hilang', async () => 
 test('janin ikut terhapus disebut sebagai kehamilan; menjawab ulang "hamil" sendiri tidak memicu dialog', () => {
   const dasar = jalankan(ahmad(), [orangBaru('pasangan:', 'ISTRI', 'Siti'), jawabDulu('anak:', 'tidak')]);
   const hamil = lengkapi(dasar);
-  const tanya = cari(hamil, 'hamil:PEWARIS')!;
+  const tanya = cari(hamil, 'hamilLain:PEWARIS')!;
   // "Kamu siapanya" sudah dijawab, supaya kartunya menyusut sesudah semua beres.
-  buka({ ...jawabPilihan(hamil, tanya, 'ya'), saya: null });
+  const siti = Object.values(hamil.graf.orang).find(o => o.nama === 'Siti')!.id;
+  buka({ ...centangHamil(hamil, 'PEWARIS', siti), saya: null });
   const ubahHamil = () => { tekan(tombol('Ubah keluarga Ahmad')); tekan(tombol(`Ubah jawaban: ${tanya.teks}`)); };
   const adaJanin = () => Object.values(kini.graf.orang).some(o => o.statusHidup === 'dalamKandungan');
   expect(adaJanin()).toBe(true);
   ubahHamil();
-  jawab('Tidak');
+  jawab('Tidak ada');
   expect(dialog()).toBeNull();
   expect(adaJanin()).toBe(false);
   ubahHamil();
-  jawab('Ya');
+  jawab('Ada');
+  tekan(document.querySelector<HTMLElement>('.centang-anak input')!);
+  tekan(tombol('Selesai'));
   tekan(tombol('Ubah keluarga Ahmad'));
   tekan(pilihan(orang('Siti'), 'Sudah wafat'));
   expect(dialog()!.textContent).toContain('Kehamilan Siti');
@@ -415,7 +416,8 @@ test('kasus lama yang diubah di layar baru ditahan menurut aturan baru, juga ses
   buka(lengkapLama());
   jawab('Tidak'); jawab('Tidak');
   while (!terbuka()!.textContent!.includes('beragama Islam')) {
-    if (within(terbuka()!).queryByRole('radio', { name: 'Tidak' })) jawab('Tidak'); else tekan(kaki());
+    const tidak = within(terbuka()!).queryByRole('radio', { name: /^Tidak( ada)?$/ });
+    tekan(tidak ?? kaki());
   }
   tekan(within(terbuka()!).getAllByRole('radio')[1]!);   // "Tidak semuanya", tanpa mencentang siapa pun
   expect(penahanKeluarga(kini)).not.toBeNull();

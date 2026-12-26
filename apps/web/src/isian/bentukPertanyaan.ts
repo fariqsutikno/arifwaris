@@ -2,10 +2,10 @@
 // Menerima Lembar (satu kartu yang sedang disusun) beserta isi satu pertanyaan; menambahkannya ke kartu itu.
 
 import type { IdOrang, KunciAhliWaris } from '@waris/engine';
-import type { Kasus } from '../kasus';
+import { TANDA_DARI_LUAR, type Kasus } from '../kasus';
 import { keadaanTerpilih } from '../keadaanBaris';
 import { t } from '../terjemah';
-import { janinLainDari, kartuPenyebut, orangTetap } from './kerabat';
+import { janinLainDari, kartuPenyebut, orangTetap, tandaHamil, tentangKehamilan } from './kerabat';
 import { daftarAlmarhum } from '../keadaanDasar';
 import { gabung, kapital, KEADAAN_RINGKAS, sebutan, tampilkan, type Tampilan } from './sebutan';
 import { perluDitanya } from './siapaDitanya';
@@ -25,6 +25,8 @@ export interface Pertanyaan {
   /** Pilihan yang belum bisa dipakai, beserta alasannya untuk ditulis di layar. */
   terkunci?: Partial<Record<string, string>>;
   calon?: IdOrang[];
+  /** Sebutan calon di daftar centang bila bukan nama atau hubungannya sendiri, seperti "Istri lain Ayah". */
+  label?: Record<IdOrang, string>;
   /** Kalimat pilihan "anak siapa"; `label` = nama aksesibilitas tiap calon. */
   pilihanAnak?: { ya: string; bukan: string; label: Record<IdOrang, string> };
   /** Pertanyaan tidak wajib yang belum dijawab atau dilewati: tetap dibuka sesudah yang lain beres, tanpa menahan apa pun. */
@@ -203,10 +205,12 @@ export function tanyaTetap(l: Lembar, p: Pick<Pertanyaan, 'id' | 'pendek'> & {
 // ─── Jawaban pilihan ──────────────────────────────────────────────────────────
 
 /** Pilihan yang sedang terpilih. Urutan wafat dibaca dari kasus: jawaban yang bertentangan dengan urutan tercatat bukan jawaban. */
-export function nilaiPilihan(kasus: Kasus, p: Pick<Pertanyaan, 'id'>): string | undefined {
+export function nilaiPilihan(kasus: Kasus, p: Pick<Pertanyaan, 'id' | 'calon'>): string | undefined {
   const jawaban = kasus.jawaban?.[p.id];
   if (p.id === 'kamu') return kasus.saya === null ? 'lain' : kasus.saya;
   const [jenis, a = '', b = ''] = p.id.split(':');
+  if (tentangKehamilan(p.id)) return nilaiKehamilan(kasus, { ...p, milik: a });
+  if (jenis === 'kehamilanSama' && jawaban === 'tanya') return undefined;
   if (jenis !== 'urutan') return jawaban;
   const bersama = kelompokBersama(kasus, a, b);
   if (bersama) return waktuBersama(bersama.keadaan);
@@ -216,10 +220,25 @@ export function nilaiPilihan(kasus: Kasus, p: Pick<Pertanyaan, 'id'>): string | 
   return jawaban === dulu || alasanTahun(kasus, kemudian, dulu) ? dulu : undefined;
 }
 
-/** Orang yang tercentang pada `agama:`, `sebab:`, dan `hamilLain:`; faktanya sendiri yang disimpan, bukan daftarnya. `hamilLain:` hanya yang disebut di kartu itu. */
+/**
+ * Jawaban hanya berlaku bila semua perempuan di daftarnya sudah ditawarkan waktu dijawab; yang dicatat belakangan membuatnya
+ * ditanyakan lagi. Kasus lama menjawab tiap perempuan tersendiri, tanpa jawaban untuk seluruh keluarga.
+ */
+function nilaiKehamilan(kasus: Kasus, p: Pick<Pertanyaan, 'id' | 'milik' | 'calon'>): 'ada' | 'tidak' | undefined {
+  const jawaban = kasus.jawaban ?? {};
+  const calon = p.calon ?? [];
+  const perempuan = calon.filter(id => kasus.graf.orang[id]!.jenisKelamin === 'P');
+  const isianLama = jawaban[TANDA_DARI_LUAR] === 'ya' && perempuan.length > 0;
+  if (!jawaban[p.id] && !isianLama && perempuan.length < calon.length) return undefined;
+  if (perempuan.some(id => !jawaban[tandaHamil(p.milik, id)])) return undefined;
+  return jawaban[p.id] === 'ada' || dicentang(kasus, p).length ? 'ada' : 'tidak';
+}
+
+/** Orang yang tercentang pada `agama:`, `sebab:`, dan pertanyaan kehamilan (laki-laki = istrinya yang hamil); faktanya sendiri yang disimpan, bukan daftarnya. */
 export function dicentang(kasus: Kasus, p: Pick<Pertanyaan, 'id' | 'milik' | 'calon'>): IdOrang[] {
   const kena = p.id.startsWith('agama:') ? (id: IdOrang) => kasus.graf.orang[id]!.agama !== 'islam'
-    : p.id.startsWith('hamilLain:') ? (id: IdOrang) => kartuPenyebut(kasus, id).includes(p.milik) && !!janinLainDari(kasus, id)
+    : tentangKehamilan(p.id) ? (id: IdOrang) => (kasus.graf.orang[id]!.jenisKelamin === 'P' ? kasus.jawaban?.[tandaHamil(p.milik, id)] === 'ya'
+      : kartuPenyebut(kasus, id).includes(p.milik) && !!janinLainDari(kasus, id))
     : (id: IdOrang) => !!kasus.penyebabWafat?.[p.milik]?.includes(id);
   return (p.calon ?? []).filter(kena);
 }
@@ -233,17 +252,19 @@ export function tanyaPilih(l: Lembar, p: Pick<Pertanyaan, 'id' | 'teks' | 'pende
     ringkas: singkat?.[nilai ?? ''] ?? p.pilihan!.find(([pilihan]) => pilihan === nilai)?.[1] ?? '' });
 }
 
+export const sebutCalon = (kasus: Kasus, { label }: Pick<Pertanyaan, 'label'>, id: IdOrang): string => label?.[id] ?? kapital(sebutan(kasus, id));
+
 /** Dua pilihan; pilihan `buka` menampilkan daftar centang. */
-export function tanyaCentang(l: Lembar, p: Pick<Pertanyaan, 'id' | 'teks' | 'pendek' | 'keterangan'>
+export function tanyaCentang(l: Lembar, p: Pick<Pertanyaan, 'id' | 'teks' | 'pendek' | 'keterangan' | 'label'>
   & { pilihan: Array<[string, string]>; calon: IdOrang[]; buka: string; singkat?: string; awalan?: string }): void {
   const { buka, singkat, awalan = '', ...sisa } = p;
-  const nilai = l.jawab[p.id];
+  const nilai = nilaiPilihan(l.kasus, p);
   const dipilih = dicentang(l.kasus, { ...sisa, milik: l.milik });
   const [[, pertama], [, kedua]] = p.pilihan as [[string, string], [string, string]];
   const tutup = p.pilihan.find(([pilihan]) => pilihan !== buka)![1];
   const kurang = !nilai ? t('hitung.isian.kurang.pilih_dua', { pertama, kedua })
     : nilai === buka && !dipilih.length ? t('hitung.isian.kurang.centang', { pilihan: tutup }) : null;
   tambahPertanyaan(l, { ...sisa, milik: l.milik, bentuk: 'centang', orang: [], kunci: [], kurang,
-    ringkas: nilai === buka ? `${awalan}${dipilih.map(id => kapital(sebutan(l.kasus, id))).join(', ')}`
+    ringkas: nilai === buka ? `${awalan}${dipilih.map(id => sebutCalon(l.kasus, p, id)).join(', ')}`
       : singkat ?? p.pilihan.find(([pilihan]) => pilihan === nilai)?.[1] ?? '' });
 }

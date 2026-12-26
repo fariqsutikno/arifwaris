@@ -82,7 +82,7 @@ it('jawaban hamil tidak disebar ke almarhum yang tak pernah ditanya (M1)', () =>
 
 it('janin ditunjukkan ke pertanyaan kehamilan ibunya (M6)', () => {
   const kasus = berkas({ urutanWafat: [], kelompokDijawab: { PW: LENGKAP }, hamilDijawab: ['SITI'] }, [p('JANIN', 'L', { idAyah: 'PW', idIbu: 'SITI', statusHidup: 'dalamKandungan' })]);
-  expect(tempatOrang(kasus, 'JANIN')).toEqual({ idTanya: 'hamil:PW:SITI', milik: 'PW' });
+  expect(tempatOrang(kasus, 'JANIN')).toEqual({ idTanya: 'hamilLain:PW', milik: 'PW' });
 });
 
 it('MUAT isian yang belum selesai berhenti di langkah terjauh yang boleh (M4)', () => {

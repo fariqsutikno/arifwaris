@@ -7,13 +7,13 @@ import { tambahAhliWaris, ubahOrang } from '../../checklist';
 import { kasusBaru, keJson, type Kasus } from '../../kasus';
 import { daftarAlmarhum } from '../../keadaanDasar';
 import { anakDari, orangNyata, orangTetap } from '../kerabat';
-import { daftarKartu, kurangOrang, type Pertanyaan } from '../pertanyaan';
+import { daftarKartu, dicentang, kurangOrang, type Pertanyaan } from '../pertanyaan';
 import {
-  adakanTetap, alasanHamilPenuh, alasanPenuh, alasanTetapPenuh, aturHilang, aturKeadaan, aturTetap, aturWaktu, centang, hapusOrang, jawabAda, jawabAnakSiapa,
+  adakanTetap, alasanKehamilanPenuh, alasanPenuh, alasanTetapPenuh, aturHilang, aturKeadaan, aturTetap, aturWaktu, centang, hapusOrang, jawabAda, jawabAnakSiapa,
   jawabPilihan, rapikanOrang, tambahOrang,
 } from '../perubahan';
 import { waktuTerpilih, type Waktu } from '../waktuWafat';
-import { bagian, cari, isi, lengkapi, semua, susun } from './keluargaUji';
+import { bagian, cari, centangHamil, isi, lengkapi, semua, susun } from './keluargaUji';
 
 const PW = 'PEWARIS';
 const tanya = (kasus: Kasus, id: string): Pertanyaan => {
@@ -167,7 +167,7 @@ function aliBeristriHamil() {
   const [kasus, ali] = tambah(kasusBaru('L'), 'anak:PEWARIS', 'ANAK_LK', 'sesudah');
   const [beristri, istri] = tambah(kasus, `pasangan:${ali}`, 'ISTRI');
   const lengkap = lengkapiLewatPerubahan(beristri);
-  return { kasus: jawabPilihan(lengkap, tanya(lengkap, `hamil:${ali}:${istri}`), 'ya'), ali, istri };
+  return { kasus: centangHamil(lengkap, ali, istri), ali, istri };
 }
 
 test.each([
@@ -190,7 +190,7 @@ test.each([
 ])('I1: istri hamil %s: janin ikut terhapus', (_, ubah) => {
   const [awal, istri] = tambah(kasusBaru('L'), 'pasangan:PEWARIS', 'ISTRI');
   const lengkap = lengkapiLewatPerubahan(awal);
-  const kasus = jawabPilihan(lengkap, tanya(lengkap, `hamil:PEWARIS:${istri}`), 'ya');
+  const kasus = centangHamil(lengkap, PW, istri);
   const selesai = rapikanOrang(kasus, ubah(kasus, istri));
   expect(janin(selesai.kasus)).toEqual([]);
   expect(selesai.lenyap).toContain(janin(kasus)[0]!.id);
@@ -200,7 +200,7 @@ test('I1: kehamilan yang pertanyaannya disembunyikan sementara tetap dipertahank
   const { kasus, ali, istri } = aliBeristriHamil();
   const { [`agama:${ali}`]: _agama, [`sebab:${ali}`]: _sebab, ...jawaban } = kasus.jawaban!;
   const belumLengkap = tambahOrang({ ...kasus, jawaban }, tanya(kasus, `anak:${ali}`), 'ANAK_LK');
-  expect(cari(belumLengkap, `hamil:${ali}:${istri}`)).toBeUndefined();
+  expect(cari(belumLengkap, `hamilLain:${ali}`)).toBeUndefined();
   expect(janin(rapikanOrang(kasus, belumLengkap).kasus)).toHaveLength(1);
 });
 
@@ -236,9 +236,12 @@ test('M1: batas 200 menolak dengan alasan, bukan menghasilkan berkas yang ditola
     expect(adakanTetap(penuh, p, kunci)).toEqual([penuh, undefined]);
     expect(aturTetap(penuh, p, kunci, 'hidup')).toBe(penuh);
   }
-  const hamil = { milik: 'PW', id: 'hamil:PW:X' } as Pertanyaan;
-  expect(alasanHamilPenuh(penuh, hamil)).toBe('Satu kasus paling banyak 200 orang.');
-  expect(jawabPilihan(penuh, hamil, 'ya')).toBe(penuh);
+  const calon = Object.keys(penuh.graf.orang).find(id => id !== 'PW')!;
+  for (const jenisKelamin of ['L', 'P'] as const) {
+    const kasus = { ...penuh, graf: ubahOrang(penuh.graf, calon, { jenisKelamin }) };
+    expect(alasanKehamilanPenuh(kasus, calon)).toBe('Satu kasus paling banyak 200 orang.');
+    expect(centang(kasus, { milik: 'PW', id: 'hamilLain:PW', calon: [calon] } as unknown as Pertanyaan, calon, true)).toBe(kasus);
+  }
 });
 
 // ─── Waktu wafat ──────────────────────────────────────────────────────────────
@@ -376,9 +379,8 @@ function periksaTertinggal(kasus: Kasus, di: string): void {
   for (const o of janin(kasus)) {
     expect(kasus.graf.orang[o.idIbu ?? '']?.statusHidup, `${di}: ibu janin`).toBe('hidup');
     if (daftar.every(p => p.kurang === null)) {
-      // Lewat ibunya (`hamil:`), atau lewat ayahnya bila ibunya tidak tercatat (`hamilLain:`).
-      expect(daftar.some(p => (p.id.startsWith('hamil:') && p.id.endsWith(`:${o.idIbu}`) && kasus.jawaban?.[p.id] === 'ya')
-        || (p.id.startsWith('hamilLain:') && kasus.jawaban?.[p.id] === 'ada' && !!p.calon?.includes(o.idAyah!))), `${di}: hamil`).toBe(true);
+      // Lewat ibunya, atau lewat ayahnya bila ibunya tidak tercatat.
+      expect(daftar.some(p => p.id.startsWith('hamilLain:') && dicentang(kasus, p).some(id => id === o.idIbu || id === o.idAyah)), `${di}: hamil`).toBe(true);
     }
   }
   for (const [kunci, nilai] of Object.entries(kasus.jawaban ?? {})) {

@@ -39099,13 +39099,6 @@
    "versiTerbit": 873
   },
   {
-   "kunci": "hitung.isian.tanya.hamil",
-   "halaman": "hitung",
-   "id": "Waktu {almarhum} wafat, apakah {orang} sedang hamil?",
-   "ar": null,
-   "versiTerbit": 873
-  },
-  {
    "kunci": "hitung.isian.pendek.agama",
    "halaman": "hitung",
    "id": "Agama",
@@ -40856,34 +40849,6 @@
    "versiTerbit": 873
   },
   {
-   "kunci": "hitung.isian.pendek.hamil_lain",
-   "halaman": "hitung",
-   "id": "Perempuan lain yang hamil",
-   "ar": null,
-   "versiTerbit": 873
-  },
-  {
-   "kunci": "hitung.isian.tanya.hamil_lain",
-   "halaman": "hitung",
-   "id": "Waktu {almarhum} wafat, adakah perempuan lain yang sedang hamil dari kerabat laki-lakinya?",
-   "ar": null,
-   "versiTerbit": 873
-  },
-  {
-   "kunci": "hitung.isian.ket.hamil_lain",
-   "halaman": "hitung",
-   "id": "Misalnya istri lain ayah, atau istri dari anak, saudara, atau paman, walaupun suaminya sudah wafat. Bayinya bisa ikut menentukan pembagian.",
-   "ar": null,
-   "versiTerbit": 873
-  },
-  {
-   "kunci": "hitung.isian.centang.ayah_janin",
-   "halaman": "hitung",
-   "id": "Siapa ayah bayinya?",
-   "ar": null,
-   "versiTerbit": 873
-  },
-  {
    "kunci": "hitung.isian.sebut.perempuan_hamil",
    "halaman": "hitung",
    "id": "perempuan yang hamil dari {orang}",
@@ -40891,16 +40856,86 @@
    "versiTerbit": 873
   },
   {
-   "kunci": "hitung.isian.pilihan.hamil_sudah_disebut",
+   "kunci": "hitung.isian.pendek.kehamilan_keluarga",
    "halaman": "hitung",
-   "id": "Ya, kehamilan yang sudah disebut",
+   "id": "Kehamilan",
    "ar": null,
    "versiTerbit": 873
   },
   {
-   "kunci": "hitung.isian.pilihan.hamil_lain",
+   "kunci": "hitung.isian.tanya.kehamilan",
    "halaman": "hitung",
-   "id": "Ya, kehamilan lain",
+   "id": "Waktu {almarhum} wafat, adakah keluarga yang sedang hamil?",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.isian.ket.kehamilan",
+   "halaman": "hitung",
+   "id": "Misalnya: {contoh}. Bayi yang sudah lahir dicatat sebagai anak atau saudara, bukan di sini.",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.isian.centang.hamil",
+   "halaman": "hitung",
+   "id": "Siapa yang sedang hamil?",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.isian.sebut.istri_dari",
+   "halaman": "hitung",
+   "id": "Istri {orang}",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.isian.sebut.istri_lain_dari",
+   "halaman": "hitung",
+   "id": "Istri lain {orang}",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.isian.sebut.mendiang",
+   "halaman": "hitung",
+   "id": "mendiang {orang}",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.isian.pendek.kehamilan_sama",
+   "halaman": "hitung",
+   "id": "Kehamilan yang sama atau bukan",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.isian.tanya.kehamilan_sama",
+   "halaman": "hitung",
+   "id": "Apakah {orang} dan \"{lain}\" yang sedang hamil itu orang yang sama?",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.isian.pilihan.hamil_orang_sama",
+   "halaman": "hitung",
+   "id": "Ya, orang yang sama",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.isian.pilihan.hamil_berdua",
+   "halaman": "hitung",
+   "id": "Bukan, keduanya hamil",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.isian.ulang",
+   "halaman": "hitung",
+   "id": "Perlu dijawab lagi, karena jawaban tentang {hal} berubah",
    "ar": null,
    "versiTerbit": 873
   }

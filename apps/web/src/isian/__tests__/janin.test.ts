@@ -3,15 +3,15 @@ import { describe, expect, test } from 'vitest';
 import { ubahNama } from '../../checklist';
 import { kasusBaru, type Kasus } from '../../kasus';
 import { namaSingkat } from '../../keadaanOrang';
-import { jawabAda, jawabPilihan, rapikanOrang } from '../perubahan';
+import { jawabAda, rapikanOrang } from '../perubahan';
 import { perluDitanya, perluJanin } from '../siapaDitanya';
 import { sebutan } from '../sebutan';
-import { cari, lengkapi, susun } from './keluargaUji';
+import { cari, centangHamil, lengkapi, susun } from './keluargaUji';
 
 const janinDi = (kasus: Kasus) => Object.values(kasus.graf.orang).filter(orang => orang.statusHidup === 'dalamKandungan').map(orang => orang.id);
 const hamilkan = (kasus: Kasus, ibu: string): Kasus => {
   const siap = lengkapi(kasus);
-  return rapikanOrang(siap, jawabPilihan(siap, cari(siap, `hamil:PEWARIS:${ibu}`)!, 'ya')).kasus;
+  return rapikanOrang(siap, centangHamil(siap, 'PEWARIS', ibu)).kasus;
 };
 
 describe('pertanyaan orang tetap ada sesudah janin dicatat', () => {

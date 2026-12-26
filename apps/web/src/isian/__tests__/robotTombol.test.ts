@@ -9,10 +9,10 @@ import { keadaanTerpilih } from '../../keadaanBaris';
 import { bolehKhuntsa } from '../../keadaanOrang';
 import { daftarAlmarhum } from '../../keadaanDasar';
 import { t } from '../../terjemah';
-import { orangNyata, orangTetap } from '../kerabat';
+import { orangNyata, orangTetap, tentangKehamilan } from '../kerabat';
 import { daftarKartu, dicentang, kurangOrang, nilaiPilihan, type Pertanyaan } from '../pertanyaan';
 import {
-  adakanTetap, alasanHamilPenuh, alasanPenuh, alasanTetapPenuh, aturHilang, aturKeadaan, aturKhuntsa, aturTetap, aturWaktu, centang, hapusOrang, jawabAda,
+  adakanTetap, alasanKehamilanPenuh, alasanPenuh, alasanTetapPenuh, aturHilang, aturKeadaan, aturKhuntsa, aturTetap, aturWaktu, centang, hapusOrang, jawabAda,
   jawabAnakSiapa, jawabPilihan, lewati, rapikanOrang, tambahOrang,
 } from '../perubahan';
 import { sebutan } from '../sebutan';
@@ -118,11 +118,11 @@ function tombolDi(kasus: Kasus, p: Pertanyaan): Tombol[] {
   if (p.menunggu) daftar.push({ nama: 'lewati', tekan: () => lewati(kasus, p), terpilih: s => s.jawaban?.[p.id] === 'lewati' });
   for (const [nilai] of p.pilihan ?? []) {
     daftar.push({ nama: p.bentuk === 'pilih' ? `pilih ${p.id.startsWith('urutan:') ? (nilai in kasus.graf.orang ? 'orang' : nilai) : ''}` : `jawab ${nilai}`,
-      nilai, tekan: () => jawabPilihan(kasus, p, nilai), alasan: p.id.startsWith('hamil:') && nilai === 'ya' ? alasanHamilPenuh(kasus, p) : p.terkunci?.[nilai],
+      nilai, tekan: () => jawabPilihan(kasus, p, nilai), alasan: p.terkunci?.[nilai],
       terpilih: s => nilaiPilihan(s, p) === nilai });
   }
-  if (p.bentuk === 'centang' && jawaban === p.pilihan![1]![0]) for (const id of p.calon!) for (const ya of [true, false]) {
-    daftar.push({ nama: `centang ${ya}`, siapa: id, tekan: () => centang(kasus, p, id, ya), terpilih: s => dicentang(s, p).includes(id) === ya });
+  if (p.bentuk === 'centang' && nilaiPilihan(kasus, p) === p.pilihan![1]![0]) for (const id of p.calon!) for (const ya of [true, false]) {
+    daftar.push({ nama: `centang ${ya}`, siapa: id, tekan: () => centang(kasus, p, id, ya), alasan: ya && tentangKehamilan(p.id) ? alasanKehamilanPenuh(kasus, id) : null, terpilih: s => dicentang(s, p).includes(id) === ya });
   }
   if (p.bentuk === 'anakSiapa') for (const id of p.calon!) for (const ya of [true, false]) {
     daftar.push({ nama: `anakSiapa ${ya}`, siapa: id, tekan: () => jawabAnakSiapa(kasus, p, id, ya),
@@ -269,7 +269,7 @@ function jawabSatu(kasus: Kasus, p: Pertanyaan, acak: Acak, sederhana: boolean):
     return p.kunci.length && (kasus.jawaban?.[p.id] === 'ya' || mauTambah) ? tambahOrang(kasus, p, pilih(p.kunci)) : jawabAda(kasus, p, false);
   }
   if (p.bentuk === 'anakSiapa') return jawabAnakSiapa(kasus, p, p.calon!.find(id => !kasus.jawaban?.[`anakSiapa:${p.milik}:${id}`])!, acak(10) < 7);
-  if (p.bentuk === 'centang' && kasus.jawaban?.[p.id]) return centang(kasus, p, pilih(p.calon!), true);
+  if (p.bentuk === 'centang' && nilaiPilihan(kasus, p) === p.pilihan![1]![0]) return centang(kasus, p, pilih(p.calon!), true);
   return jawabPilihan(kasus, p, pilih(p.pilihan!.filter(([nilai]) => !p.terkunci?.[nilai]))[0]);
 }
 

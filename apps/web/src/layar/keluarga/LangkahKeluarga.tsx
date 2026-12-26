@@ -7,7 +7,8 @@ import { createPortal } from 'react-dom';
 import type { IdOrang } from '@waris/engine';
 import { keJson, rapikanKeadaan, TANDA_DARI_LUAR, type Kasus } from '../../kasus';
 import { daftarPemilikHarta } from '../../keadaanDasar';
-import { daftarKartu, ringkasKelengkapan, type Pertanyaan, sesuaikanLama } from '../../isian/pertanyaan';
+import { daftarKartu, nilaiPilihan, ringkasKelengkapan, type Pertanyaan, sesuaikanLama } from '../../isian/pertanyaan';
+import { tentangKehamilan } from '../../isian/kerabat';
 import { rapikanOrang } from '../../isian/perubahan';
 import { sebutan } from '../../isian/sebutan';
 import { t } from '../../terjemah';
@@ -151,12 +152,13 @@ const isiKasus = (kasus: Kasus): string => keJson(rapikanKeadaan(kasus));
 
 /** Yang akan hilang selain yang sengaja dihapus: orang, kehamilan, harta yang wafat bersamaan, penyebab wafat, dan catatan nikah. */
 function daftarIkutHilang(lama: Kasus, baru: Kasus, lenyap: IdOrang[], dijawab: Pertanyaan | undefined, dihapus: IdOrang | undefined): string[] {
-  const [jenis, , idIbuDijawab] = dijawab?.id.split(':') ?? [];
+  const jenis = dijawab?.id.split(':')[0];
+  // Melepas centang hamil atau "Tidak ada" memang membatalkan kehamilannya; centang yang sedang tersembunyi karena ditanyakan ulang tetap disebut.
+  const membatalkanKehamilan = !!dijawab && tentangKehamilan(dijawab.id) && nilaiPilihan(lama, dijawab) === 'ada';
   const orang = lenyap.filter(id => id !== dihapus).flatMap(id => {
     const { statusHidup, idIbu } = lama.graf.orang[id]!;
     if (statusHidup !== 'dalamKandungan') return [sebutan(lama, id)];
-    // Menjawab ulang "hamil" memang mengganti janinnya sendiri.
-    return jenis === 'hamil' && idIbu === idIbuDijawab ? [] : [t('hitung.isian.pendek.kehamilan', { orang: sebutan(lama, idIbu!) })];
+    return membatalkanKehamilan ? [] : [t('hitung.isian.pendek.kehamilan', { orang: sebutan(lama, idIbu!) })];
   });
   const harta = Object.entries(lama.gharqa?.tirkah ?? {})
     .filter(([id, isi]) => Object.values(isi).some(nilai => typeof nilai === 'bigint' && nilai > 0n) && !baru.gharqa?.tirkah[id])
@@ -189,9 +191,9 @@ function sebabPertanyaanBaru(lama: Pertanyaan[], daftar: Pertanyaan[], diubah: P
 /** Jawaban sekali ketuk (Ya/Tidak tanpa isian lanjutan) langsung maju; yang berisi orang tetap terbuka sampai "Lanjut". */
 function selesaiSekaliKetuk(p: Pertanyaan, daftarBaru: Pertanyaan[], lama: Kasus, baru: Kasus): boolean {
   const sesudah = daftarBaru.find(satu => satu.id === p.id);
-  if (sesudah?.kurang !== null || baru.jawaban?.[p.id] === lama.jawaban?.[p.id]) return false;
+  if (sesudah?.kurang !== null || nilaiPilihan(baru, sesudah) === nilaiPilihan(lama, p)) return false;
   return p.bentuk === 'yaTidak' || p.bentuk === 'pilih' || (p.bentuk === 'orang' && !sesudah.orang.length)
-    || (p.bentuk === 'centang' && baru.jawaban?.[p.id] === p.pilihan![0]![0]);
+    || (p.bentuk === 'centang' && nilaiPilihan(baru, sesudah) === p.pilihan![0]![0]);
 }
 
 /** Menggulir hanya bila sasarannya belum terlihat jelas; gulir yang tidak perlu membuat ketukan berikutnya meleset. */

@@ -26,9 +26,9 @@ test('A1, A9: tiap pertanyaan yang ditagih punya sesuatu yang bisa ditekan', () 
 
 test('A2: ibu yang wafat sesudah almarhum tetap ditanya hamil saat almarhum wafat', () => {
   const { kasus, id: [, ibu] } = susun(kasusBaru('L'), ['PEWARIS', 'AYAH', 'sebelum'], ['PEWARIS', 'IBU', 'sesudah']);
-  const hamil = cari(lengkapi(kasus), `hamil:PEWARIS:${ibu}`);
+  const hamil = cari(lengkapi(kasus), 'hamilLain:PEWARIS');
   expect(hamil?.milik).toBe('PEWARIS');
-  expect(hamil?.pilihan?.map(([nilai]) => nilai)).toEqual(['ya', 'tidak']);
+  expect(hamil?.calon).toContain(ibu);
 });
 
 describe('A4, A5, C9: urutan wafat', () => {
@@ -141,10 +141,10 @@ test('C7: istri almarhum tidak ditanya hamil di kartu ayah almarhum', () => {
     // Ayah butuh kerabat hidup supaya bagian akhir kartunya (kehamilan, penyebab wafat) berjalan.
     ['PEWARIS', 'SAUDARI_KANDUNG']);
   const lengkap = lengkapi(kasus);
-  expect(diKartu(lengkap, 'PEWARIS')).toEqual(expect.arrayContaining([`hamil:PEWARIS:${istri1}`, `hamil:PEWARIS:${istri2}`]));
+  expect(cari(lengkap, 'hamilLain:PEWARIS')?.calon).toEqual(expect.arrayContaining([istri1, istri2]));
   expect(diKartu(lengkap, ayah!).some(id => id.startsWith('sebab:'))).toBe(true);
-  expect(diKartu(lengkap, ayah!)).not.toContain(`hamil:${ayah}:${istri1}`);
-  expect(diKartu(lengkap, ayah!)).not.toContain(`hamil:${ayah}:${istri2}`);
+  const calonAyah = cari(lengkap, `hamilLain:${ayah}`)?.calon ?? [];
+  expect(calonAyah.filter(id => [istri1, istri2].includes(id))).toEqual([]);
 });
 
 test('C8: dua istri, lima anak, dua wafat sesudahnya = tiga kartu', () => {

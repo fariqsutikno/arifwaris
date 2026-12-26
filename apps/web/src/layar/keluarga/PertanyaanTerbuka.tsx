@@ -8,11 +8,11 @@ import { KETERANGAN_HUBUNGAN, LABEL_SEHARI } from '../../konten/ahliWaris';
 import type { Kasus } from '../../kasus';
 import { keadaanTerpilih } from '../../keadaanBaris';
 import type { KunciHubungan } from '../../hubunganPohon';
-import { orangDenganKunci, orangTetap } from '../../isian/kerabat';
+import { orangDenganKunci, orangTetap, tentangKehamilan } from '../../isian/kerabat';
 import { bolehKhuntsa } from '../../keadaanOrang';
-import { daftarKartu, dicentang, kurangOrang, nilaiPilihan, petunjukOrang, SEBUTAN_TETAP, sebutTetap, type Pertanyaan } from '../../isian/pertanyaan';
+import { daftarKartu, dicentang, kurangOrang, nilaiPilihan, petunjukOrang, sebutCalon, SEBUTAN_TETAP, sebutTetap, type Pertanyaan } from '../../isian/pertanyaan';
 import {
-  adakanTetap, alasanHamilPenuh, alasanJaninLainPenuh, alasanKerabatPenuh, alasanPenuh, alasanTetapPenuh, aturHilang, aturKeadaan, aturTetap, aturWaktu, centang, hapusOrang,
+  adakanTetap, alasanKehamilanPenuh, alasanKerabatPenuh, alasanPenuh, alasanTetapPenuh, aturHilang, aturKeadaan, aturTetap, aturWaktu, centang, hapusOrang,
   aturKhuntsa, tandaiKhuntsa, jawabAda, jawabAnakSiapa, jawabPilihan, lewati, tambahKerabat, tambahOrang,
 } from '../../isian/perubahan';
 import { kapital, pecahSebutan, perluNama, sebutan, sebutPeran, tampilkan } from '../../isian/sebutan';
@@ -44,7 +44,7 @@ const SEKALI_KETUK = ['yaTidak', 'pilih'];
 
 export function PertanyaanTerbuka({ saatLanjut, labelLanjut, baru, ...dasar }: Props) {
   const { kasus, p, tandai, ubahJawaban } = dasar;
-  const jawaban = kasus.jawaban?.[p.id];
+  const jawaban = nilaiPilihan(kasus, p);
   const kurang = tandai ? p.kurang : null;
   const ada = p.orang.length > 0 || jawaban === 'ya';
   // Jawaban yang tidak menyentuh keluarga langsung menutup pertanyaannya.
@@ -56,8 +56,8 @@ export function PertanyaanTerbuka({ saatLanjut, labelLanjut, baru, ...dasar }: P
       {p.keterangan && <p className="keterangan-kartu">{p.keterangan}</p>}
       {p.bentuk === 'orang' && <AdaOrang {...dasar} />}
       {p.bentuk === 'tetap' && <DaftarTetap {...dasar} />}
-      {SEKALI_KETUK.includes(p.bentuk) && <Pilihan label={p.teks} salah={kurang !== null} terpilih={nilaiPilihan(kasus, p)} pilihan={p.pilihan!}
-        terkunci={terkunciPilihan(kasus, p)} saatPilih={nilai => (p.id === 'kamu' ? simpanSampingan(jawabPilihan(kasus, p, nilai)) : ubahJawaban(jawabPilihan(kasus, p, nilai)))} />}
+      {SEKALI_KETUK.includes(p.bentuk) && <Pilihan label={p.teks} salah={kurang !== null} terpilih={jawaban} pilihan={p.pilihan!}
+        terkunci={p.terkunci} saatPilih={nilai => (p.id === 'kamu' ? simpanSampingan(jawabPilihan(kasus, p, nilai)) : ubahJawaban(jawabPilihan(kasus, p, nilai)))} />}
       {p.menunggu && <button type="button" className="tautan-teks" onClick={() => simpanSampingan(lewati(kasus, p))}>{t('hitung.isian.kamu.lewati')}</button>}
       {p.bentuk === 'centang' && <Centang {...dasar} />}
       {p.bentuk === 'anakSiapa' && <AnakSiapa {...dasar} />}
@@ -68,12 +68,6 @@ export function PertanyaanTerbuka({ saatLanjut, labelLanjut, baru, ...dasar }: P
       </div>
     </div>
   );
-}
-
-/** Janin baru bisa ditolak batas jumlah orang; "Ya" harus menyebut sebabnya, bukan diam. */
-function terkunciPilihan(kasus: Kasus, p: Pertanyaan): Partial<Record<string, string>> | undefined {
-  const penuh = p.id.startsWith('hamil:') ? alasanHamilPenuh(kasus, p) : null;
-  return penuh ? { ...p.terkunci, ya: penuh } : p.terkunci;
 }
 
 function AdaOrang(props: Dasar) {
@@ -125,11 +119,12 @@ function TambahKerabat({ kasus, p, ubahJawaban, bukaTanya }: Dasar) {
 }
 
 function Centang({ kasus, p, tandai, ubahJawaban }: Dasar) {
-  const jawaban = kasus.jawaban?.[p.id];
+  const jawaban = nilaiPilihan(kasus, p);
   const terpilih = dicentang(kasus, p);
-  const hamilLain = p.id.startsWith('hamilLain:');
-  const judul = p.id.startsWith('agama:') ? t('hitung.isian.centang.bukan_islam') : hamilLain ? t('hitung.isian.centang.ayah_janin') : t('hitung.isian.centang.siapa');
-  const penuh = hamilLain ? alasanJaninLainPenuh(kasus) : null;
+  const kehamilan = tentangKehamilan(p.id);
+  const judul = p.id.startsWith('agama:') ? t('hitung.isian.centang.bukan_islam') : kehamilan ? t('hitung.isian.centang.hamil') : t('hitung.isian.centang.siapa');
+  // Janin baru bisa ditolak batas jumlah orang; sebabnya ditulis, supaya centang tidak terasa diam.
+  const penuh = kehamilan ? p.calon!.filter(id => !terpilih.includes(id)).map(id => alasanKehamilanPenuh(kasus, id)).find(Boolean) : null;
   return (
     <>
       <Pilihan label={p.teks} salah={tandai && p.kurang !== null && !jawaban} terpilih={jawaban} pilihan={p.pilihan!} saatPilih={nilai => ubahJawaban(jawabPilihan(kasus, p, nilai))} />
@@ -137,7 +132,7 @@ function Centang({ kasus, p, tandai, ubahJawaban }: Dasar) {
         <ul className="centang-anak" aria-label={judul}>
           <li><b>{judul}</b></li>
           {p.calon!.map(id => <li key={id}><label>
-            <input type="checkbox" checked={terpilih.includes(id)} onChange={e => ubahJawaban(centang(kasus, p, id, e.target.checked))} />{kapital(sebutan(kasus, id))}
+            <input type="checkbox" checked={terpilih.includes(id)} onChange={e => ubahJawaban(centang(kasus, p, id, e.target.checked))} />{sebutCalon(kasus, p, id)}
           </label></li>)}
         </ul>
       )}
