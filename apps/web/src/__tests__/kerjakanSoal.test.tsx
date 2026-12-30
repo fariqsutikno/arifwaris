@@ -6,7 +6,7 @@ import { muatSemuaLayar } from '../layar/malas';
 import { cariSoalHitung } from '../konten/sumber';
 import { bacaIsianSoal, simpanDetikAktif, simpanIsianSoal } from '../isianSoal';
 import { bacaPercobaan } from '../percobaan';
-import { simpanPengaturanKerja } from '../layar/latihanSoal/pengaturanKerja';
+import { bacaPengaturanKerja, simpanPengaturanKerja } from '../layar/latihanSoal/pengaturanKerja';
 import { urutanSoalHitung } from '../layar/belajar/KuisKonsep';
 import { daftarSoalHitung } from '../konten/sumber';
 
@@ -58,4 +58,28 @@ test('Tanpa petunjuk: tangga bantuan tidak ada walau salah berkali-kali', async 
   expect(screen.queryByRole('button', { name: 'Butuh petunjuk?' })).toBeNull();
   expect(within(document.body).queryByText(/dicatat 'dengan petunjuk'/)).toBeNull();
   expect(bacaPercobaan().every(k => k.aksi !== 'petunjuk')).toBe(true);
+});
+
+test('mode ujian: tanpa Periksa, waktu bisa ditambah, habis = terkirim sekali sebagai ujian dan nilainya tampil', async () => {
+  const { kode } = soal();
+  adaIsian(kode); simpanDetikAktif(kode, 5 * 60 - 30);
+  simpanPengaturanKerja(kode, { mode: 'ujian', batasMenit: 5, tanpaPetunjuk: true });
+  await buka(kode);
+  expect(document.querySelector('.ls-bar-kerja')?.textContent).toContain('Ujian');
+  expect(screen.queryByRole('button', { name: 'Periksa' })).toBeNull();
+  fireEvent.click(screen.getByRole('button', { name: 'Tambah 1 menit' }));
+  expect(document.querySelector('.ls-jam')?.textContent).toMatch(/^1:(30|2\d)/);
+  cleanup();
+  simpanDetikAktif(kode, 6 * 60);
+  window.location.hash = '#/latihan';
+  window.location.hash = `#/latihan/soal/${kode}`;
+  render(<Aplikasi />);
+  await waitFor(() => expect(screen.getAllByText(/kolom benar/).length).toBeGreaterThan(0));
+  const terkirim = bacaPercobaan().filter(k => k.aksi !== 'buka');
+  expect(terkirim.map(k => [k.mode, k.aksi])).toEqual([['ujian', 'kirim']]);
+  expect(bacaPengaturanKerja(kode).mode).toBe('latihan');
+  // Soal sudah tuntas: kembali ke daftar tanpa ditanya "tebakanmu tersimpan".
+  fireEvent.click(document.querySelector('nav a[href="#/latihan"]')!);
+  await waitFor(() => expect(window.location.hash).toBe('#/latihan'));
+  expect(screen.queryByText('Tinggalkan Lab Hitung?')).toBeNull();
 });

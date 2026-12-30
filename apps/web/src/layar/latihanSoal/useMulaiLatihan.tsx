@@ -7,7 +7,7 @@ import type { SoalHitung, Tingkat } from '@waris/content';
 import { cariSoal } from '../../bank/soalBank';
 import { muatBankSoal } from '../../bank/klienBank';
 import { bacaSemuaBantuanSoal } from '../../bantuanSoal';
-import { bacaSemuaIsianSoal } from '../../isianSoal';
+import { bacaSemuaIsianSoal, mulaiIsianBaru } from '../../isianSoal';
 import type { Kasus } from '../../kasus';
 import { simpanPilihan } from '../../preferensi';
 import { bacaProgresLatihan } from '../../progres';
@@ -54,9 +54,11 @@ export function useMulaiLatihan({ ringkasan, babSedang, kasusSekarang, saatKerja
   };
 
   // Soal yang akan dibuka; bila kalkulator sedang memuat kasus lain, tanya dulu (sama dengan TombolBukaKasus).
-  const bukaSoal = (soal: SoalHitung, kerja?: PengaturanKerja) => {
+  const bukaSoal = (soal: SoalHitung, kerja?: Partial<PengaturanKerja>) => {
     setDialog(false);
     if (kerja) simpanPengaturanKerja(soal.kode, kerja);
+    // Ujian selalu mulai dari tabel kosong; draf latihan soal yang sama tidak ikut terbawa.
+    if (kerja?.mode === 'ujian') mulaiIsianBaru(soal.kode);
     if (kasusSekarang) { setMenunggu(soal); return; }
     bukaDirect(soal);
   };
@@ -81,7 +83,8 @@ export function useMulaiLatihan({ ringkasan, babSedang, kasusSekarang, saatKerja
         return setToast({ teks: hasil.galat === 'tidakTerhubung' ? t('latihan.bank_tidak_terhubung') : t('latihan.bank_tidak_ada_cocok') });
       }
       if (hasil.catatan) setToast({ teks: hasil.catatan === 'semuaPernahDilihat' ? t('latihan.dlg_semua_pernah_dilihat') : t('latihan.dlg_belum_ada_yang_salah') });
-      if (hasil.soal) bukaSoal(hasil.soal, { batasMenit: pilihan.waktu === 'batas' ? pilihan.batasMenit : null, tanpaPetunjuk: pilihan.bantuan === 'tanpa' });
+      const ujian = pilihan.modeHitung === 'ujian';
+      if (hasil.soal) bukaSoal(hasil.soal, ujian ? { mode: 'ujian', batasMenit: pilihan.batasMenit, tanpaPetunjuk: true } : { batasMenit: pilihan.waktu === 'batas' ? pilihan.batasMenit : null, tanpaPetunjuk: pilihan.bantuan === 'tanpa' });
     } finally {
       setSedangMencari(false);
     }

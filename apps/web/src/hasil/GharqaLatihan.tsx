@@ -11,7 +11,7 @@ import { TabelLatihan, type BantuanTabel } from './TabelLatihan';
 import { Tebal } from './Tebal';
 import { bacaIsianSoal, hapusIsianSoal, simpanKeputusanGharqa } from '../isianSoal';
 
-const PILIHAN_KEPUTUSAN: KeputusanGharqa[] = ['terakhirMewarisi', 'tidakSalingMewarisi', 'ditahan'];
+export const PILIHAN_KEPUTUSAN: KeputusanGharqa[] = ['terakhirMewarisi', 'tidakSalingMewarisi', 'ditahan'];
 const KOSONG: IsianTabel = { kepala: {}, sel: {} };
 
 interface Props {
@@ -28,7 +28,7 @@ interface Props {
   saatKosongkan?: (() => void) | undefined;
 }
 
-const labelKeputusan = (keputusan: KeputusanGharqa) => ({
+export const labelKeputusan = (keputusan: KeputusanGharqa) => ({
   terakhirMewarisi: t('hitung.gharqa.yang_terakhir_mewarisi'),
   tidakSalingMewarisi: t('hitung.gharqa.tidak_saling_mewarisi'),
   ditahan: t('hitung.gharqa.ditahan_sampai_jelas'),

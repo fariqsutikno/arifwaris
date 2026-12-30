@@ -1,3 +1,4 @@
+import { bacaPengaturanKerja } from './pengaturanKerja';
 import { catatAktivitas } from '../../preferensi';
 import { cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
@@ -212,6 +213,20 @@ describe('dialog Beri aku soal', () => {
     await waitFor(() => expect(dibuka).toHaveBeenCalled());
     expect((dibuka.mock.calls[0]![0] as SoalHitung).tingkat).toBe('dasar');
     expect(screen.queryByRole('dialog')).toBeNull();
+  });
+
+  it('soal hitung Ujian berwaktu: batas waktu tampil, dan soal dibuka dengan tabel kosong tanpa petunjuk', async () => {
+    const dibuka = vi.fn();
+    tampil(dibuka);
+    bukaDialog();
+    const d = dialog();
+    fireEvent.click(d.getByRole('button', { name: 'Ujian berwaktu' }));
+    fireEvent.click(d.getByRole('button', { name: '15 menit' }));
+    expect(d.queryByText('Stopwatch')).toBeNull();
+    fireEvent.click(d.getByRole('button', { name: 'Mulai soal' }));
+    await waitFor(() => expect(dibuka).toHaveBeenCalled());
+    const { kode } = dibuka.mock.calls[0]![0] as SoalHitung;
+    expect(bacaPengaturanKerja(kode)).toEqual({ mode: 'ujian', batasMenit: 15, tanpaPetunjuk: true, kaliTambah: 0 });
   });
 
   it('Mulai soal tanpa bab terpilih: pesan tidak ada soal yang cocok', async () => {

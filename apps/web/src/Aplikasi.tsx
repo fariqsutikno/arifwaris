@@ -63,6 +63,8 @@ export function Aplikasi() {
   // tidak menawarkan kasus yang baru saja dihapus. MULAI (kasus null sementara) tidak menimpa simpanan lama.
   // Soal latihan yang sedang dikerjakan di kalkulator; ditandai selesai saat jawabannya dibuka.
   const [soalAktif, setSoalAktif] = useState<SoalHitung | null>(() => (pulihSoal && !pulihSoal.pembahasan ? pulihSoal.soal : null));
+  /** Sesi yang soalnya sudah selesai dinilai: meninggalkannya tidak perlu ditanya lagi. */
+  const [idSesiTuntas, setIdSesiTuntas] = useState<string | null>(null);
   // Sesi riwayat: satu entri riwayat per kasus yang dimulai/dibuka; perubahan di layar hasil memperbarui entrinya.
   const [idSesi, setIdSesi] = useState(() => pulih?.id ?? buatIdSesi());
   const [sumberSesi, setSumberSesi] = useState<SumberRiwayat>(pulih?.sumber ?? (pulihSoal ? { jenis: 'latihan', kode: pulihSoal.soal.kode } : { jenis: 'sendiri' }));
@@ -251,7 +253,7 @@ export function Aplikasi() {
   // Keluar dari Hitung saat ada kasus di wizard/hasil: tanya dulu, dan beri tahu di mana kasusnya bisa dilanjutkan.
   const belumSelesai = !!kasus && layar !== 'awal' && layar !== 'hasil' && !kasusLengkap(kasus);
   // Hanya isian yang belum selesai atau soal yang sedang ditebak yang ditanyakan; kasus lengkap sudah aman di Kasusmu (LAB-031).
-  usePenjaga(diKalkulator && !!kasus && layar !== 'awal' && (!!soalAktif || (belumSelesai && adalahKasusPengguna(sumberSesi))), {
+  usePenjaga(diKalkulator && !!kasus && layar !== 'awal' && ((!!soalAktif && idSesiTuntas !== idSesi) || (belumSelesai && adalahKasusPengguna(sumberSesi))), {
     berlaku: href => !['kalkulator', 'riwayat'].includes(bacaRute(href).halaman),
     judul: belumSelesai ? t('umum.tinggalkan_isian') : t('umum.tinggalkan_ariflab'),
     isi: <p>{belumSelesai ? t('umum.isian_belum_selesai_tersimpan') : t('umum.tebakanmu_tersimpan_lanjutkan_dari_latihan')}</p>,
@@ -351,7 +353,7 @@ export function Aplikasi() {
         : rute.halaman === 'belajar' ? <Belajar />
         : rute.halaman === 'materi' ? <Materi slug={rute.slug} />
         : rute.halaman === 'contoh' ? <ContohJadi slug={rute.slug} indeks={rute.indeks} saatUbahSendiri={bukaContohAmin} />
-        : rute.halaman === 'latihan' ? <Latihan layar={rute.layar} bab={rute.bab} sesiId={rute.sesiId} paket={rute.layar === 'kuis' ? rute.paket : undefined} lanjut={rute.layar === 'kuis' && rute.lanjut === true} kasusSekarang={kasus} sesi={sesi} repo={repoAkun} saatKerjakan={soal => kerjakanSoal(soal)} />
+        : rute.halaman === 'latihan' ? <Latihan layar={rute.layar} bab={rute.bab} sesiId={rute.sesiId} paket={rute.layar === 'kuis' ? rute.paket : undefined} lanjut={rute.layar === 'kuis' && rute.lanjut === true} kasusSekarang={adalahKasusPengguna(sumberSesi) ? kasus : null} sesi={sesi} repo={repoAkun} saatKerjakan={soal => kerjakanSoal(soal)} />
         : rute.halaman === 'profil' ? <HalamanProfil sesi={sesi} repo={repoAkun} masuk={masukGoogle} />
         : rute.halaman === 'pengaturan' ? <HalamanPengaturan sesi={sesi} repo={repoAkun} masuk={masukGoogle} />
         : rute.halaman === 'profil-publik' ? <HalamanProfilPublik nama={rute.nama} repo={repoAkun} />
@@ -373,7 +375,7 @@ export function Aplikasi() {
         : <Hasil key={idSesi} kasus={kasus} idSesi={idSesi} bagikan={bagikanAkun} tujuan={soalAktif ? keadaan.tujuan : 'hitung'} kirim={kirim}
             tanpaSimpan={sumberSesi.jenis === 'latihan'} terkunci={sumberSesi.jenis === 'latihan' || sumberSesi.jenis === 'materi'}
             saatHapusKasus={adalahKasusPengguna(sumberSesi) ? hapusKasusIni : undefined}
-            saatDikerjakan={soalAktif ? benar => tandaiSoalDikerjakan(soalAktif, benar) : undefined}
+            saatDikerjakan={soalAktif ? benar => { tandaiSoalDikerjakan(soalAktif, benar); setIdSesiTuntas(idSesi); } : undefined}
             soal={soalAktif ? { id: soalAktif.kode, revisiId: revisiIdSoal(soalAktif.kode), bobotXp: bobotXpSoal(soalAktif) } : undefined}
             urutanLatihan={soalAktif ? urutanLatihanDari(soalAktif, kerjakanSoal) : undefined}
             salinan={adalahKasusPengguna(sumberSesi) || soalAktif ? undefined : { saatJadikanKasus: jadikanKasusSendiri, saatKerjakanUlang: sumberSesi.jenis === 'latihan' ? kerjakanUlangSoal : undefined, soal: sumberSesi.jenis === 'latihan' }} />}

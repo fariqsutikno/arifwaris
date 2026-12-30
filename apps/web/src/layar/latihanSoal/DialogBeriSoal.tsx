@@ -61,6 +61,7 @@ export function DialogBeriSoal({ ringkasan, babSedang, riwayat, kunci, saatMulai
   const kosong = ringkasan.every(bab => bab.rekap.soalSelesai === 0 && bab.rekap.kuisDikerjakan === 0);
   const konteks = { ringkasan, babSedang, riwayat, ...(kunci !== undefined ? { kunci } : {}) };
   const hitung = p.jenis === 'hitung';
+  const ujianHitung = hitung && p.modeHitung === 'ujian';
   const terkunci = kunci !== undefined;
   const rekapDi = (modul: number) => ringkasan.find(bab => bab.modul === modul)!;
   const babTerhitung = babTerpilih(p, konteks);
@@ -89,8 +90,8 @@ export function DialogBeriSoal({ ringkasan, babSedang, riwayat, kunci, saatMulai
     ? babTerhitung.map(modul => <span key={modul}>{pendek(modul)} <b>{namaTingkatSoal(tingkatUntukBab('auto', rekapDi(modul).rekap))}</b></span>)
     : null;
   const ringkasLain = [
-    hitung ? (p.waktu === 'stopwatch' ? t('latihan.dlg_stopwatch') : t('latihan.dlg_ringkas_batas', { jumlah: p.batasMenit })) : null,
-    hitung ? (p.bantuan === 'boleh' ? t('latihan.dlg_ringkas_boleh') : t('latihan.dlg_petunjuk_tanpa')) : null,
+    hitung && !ujianHitung ? (p.waktu === 'stopwatch' ? t('latihan.dlg_stopwatch') : t('latihan.dlg_ringkas_batas', { jumlah: p.batasMenit })) : null,
+    hitung && !ujianHitung ? (p.bantuan === 'boleh' ? t('latihan.dlg_ringkas_boleh') : t('latihan.dlg_petunjuk_tanpa')) : null,
     namaUtamakan(p.utamakan),
   ].filter(Boolean).join(' · ');
 
@@ -106,6 +107,12 @@ export function DialogBeriSoal({ ringkasan, babSedang, riwayat, kunci, saatMulai
 
   const seg = <N extends keyof PilihanDialog>(nama: N, nilai: PilihanDialog[N], label: string): ReactNode => (
     <button key={label} type="button" aria-pressed={p[nama] === nilai} onClick={() => ubah({ [nama]: nilai } as Partial<PilihanDialog>)}>{label}</button>
+  );
+
+  const pilihanBatas = (
+    <div className="ls-seg ls-seg-lanjut" role="group" aria-label={t('latihan.dlg_batas_aria')}>
+      {BATAS_MENIT.map(jumlah => seg('batasMenit', jumlah, t('latihan.dlg_batas_menit', { jumlah })))}
+    </div>
   );
 
   return (
@@ -179,6 +186,12 @@ export function DialogBeriSoal({ ringkasan, babSedang, riwayat, kunci, saatMulai
                 ))}
               </div>
               {tingkatDipakai === 'auto' && <p className="ls-catatan">{otomatis ?? t('latihan.dlg_tingkat_auto_semua')}</p>}
+              <p className="ls-tanya" id={`${id}-mode-hitung`}>{t('latihan.dlg_mode')}</p>
+              <div className="ls-seg" role="group" aria-labelledby={`${id}-mode-hitung`}>
+                {seg('modeHitung', 'latihan', t('latihan.dlg_mode_latihan'))}{seg('modeHitung', 'ujian', t('latihan.dlg_mode_ujian'))}
+              </div>
+              <p className="ls-catatan">{ujianHitung ? t('latihan.dlg_mode_ujian_hitung_ket') : t('latihan.dlg_mode_latihan_hitung_ket')}</p>
+              {ujianHitung && <>{pilihanBatas}<p className="ls-catatan">{t('latihan.dlg_batas_ujian')}</p></>}
             </>
           ) : (
             <>
@@ -201,7 +214,7 @@ export function DialogBeriSoal({ ringkasan, babSedang, riwayat, kunci, saatMulai
 
           <details className="ls-lipat ls-lainnya" open={lainnya} onToggle={kejadian => setLainnya((kejadian.currentTarget as HTMLDetailsElement).open)}>
             <summary><b>{t('latihan.dlg_pilihan_lain')}</b><span>{ringkasLain}</span></summary>
-            {hitung && (
+            {hitung && !ujianHitung && (
               <>
                 <p className="ls-tanya" id={`${id}-waktu`}>{t('latihan.dlg_waktu')}</p>
                 <div className="ls-seg" role="group" aria-labelledby={`${id}-waktu`}>
@@ -209,9 +222,7 @@ export function DialogBeriSoal({ ringkasan, babSedang, riwayat, kunci, saatMulai
                 </div>
                 {p.waktu === 'batas' ? (
                   <>
-                    <div className="ls-seg ls-seg-lanjut" role="group" aria-label={t('latihan.dlg_batas_aria')}>
-                      {BATAS_MENIT.map(jumlah => seg('batasMenit', jumlah, t('latihan.dlg_batas_menit', { jumlah })))}
-                    </div>
+                    {pilihanBatas}
                     <p className="ls-catatan">{sudahPaham ? t('latihan.dlg_batas_paham') : t('latihan.dlg_batas_belum_paham')}</p>
                   </>
                 ) : <p className="ls-catatan">{t('latihan.dlg_stopwatch_ket')}</p>}

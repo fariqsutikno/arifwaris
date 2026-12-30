@@ -21,6 +21,7 @@ export interface PilihanDialog {
   bab: CaraBab;
   babDipilih: number[];
   tingkat: PilihanTingkat;
+  modeHitung: 'latihan' | 'ujian';
   modeKuis: 'latihan' | 'ujian';
   jumlahKuis: 5 | 10 | 20;
   waktu: 'stopwatch' | 'batas';
@@ -30,7 +31,7 @@ export interface PilihanDialog {
 }
 
 export const PILIHAN_BAWAAN: PilihanDialog = {
-  jenis: 'hitung', bab: 'sedang', babDipilih: [], tingkat: 'auto', modeKuis: 'latihan', jumlahKuis: 10,
+  jenis: 'hitung', bab: 'sedang', babDipilih: [], tingkat: 'auto', modeHitung: 'latihan', modeKuis: 'latihan', jumlahKuis: 10,
   waktu: 'stopwatch', batasMenit: 10, bantuan: 'boleh', utamakan: 'campur',
 };
 

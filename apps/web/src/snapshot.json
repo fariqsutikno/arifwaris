@@ -41029,6 +41029,125 @@
    "id": "Kemungkinan {nomor}, jika {kemungkinan}",
    "ar": null,
    "versiTerbit": 873
+  },
+  {
+   "kunci": "kerja.ujian",
+   "halaman": "kerja",
+   "id": "Ujian",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "latihan.dlg_mode_latihan_hitung_ket",
+   "halaman": "latihan",
+   "id": "Boleh diperiksa berkali-kali sampai benar.",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "latihan.dlg_mode_ujian_hitung_ket",
+   "halaman": "latihan",
+   "id": "Berwaktu dan tanpa petunjuk. Jawaban dikirim sekali, baru nilainya keluar.",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "latihan.dlg_batas_ujian",
+   "halaman": "latihan",
+   "id": "Saat waktu habis, jawabanmu dikirim otomatis.",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.ujian.kirim",
+   "halaman": "hitung",
+   "id": "Kirim jawaban",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.ujian.kosong_judul",
+   "halaman": "hitung",
+   "id": "Masih ada kotak kosong",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.ujian.kosong_isi",
+   "halaman": "hitung",
+   "id": "Kolom yang belum lengkap dihitung salah, dan jawaban hanya bisa dikirim sekali.",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.ujian.kosong_batal",
+   "halaman": "hitung",
+   "id": "Lanjut mengisi",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.ujian.kosong_lanjut",
+   "halaman": "hitung",
+   "id": "Tetap kirim",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.ujian.nilai_kolom",
+   "halaman": "hitung",
+   "id": "**{benar} dari {total} kolom benar.**",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.ujian.kotak_merah",
+   "halaman": "hitung",
+   "id": "Kotak merah belum tepat; jawaban yang benar tertulis di dalamnya.",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.ujian.benar_semua",
+   "halaman": "hitung",
+   "id": "**Semua kolom benar.**",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.ujian.waktu_habis",
+   "halaman": "hitung",
+   "id": "Waktu habis, jawabanmu dikirim otomatis.",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.ujian.keputusan_sekali",
+   "halaman": "hitung",
+   "id": "Keputusan hanya bisa dikunci sekali.",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.ujian.kunci_keputusan",
+   "halaman": "hitung",
+   "id": "Kunci keputusan",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.ujian.pilih_dulu",
+   "halaman": "hitung",
+   "id": "Pilih salah satu keputusan dulu.",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.ujian.keputusan_salah",
+   "halaman": "hitung",
+   "id": "**Keputusannya belum tepat**, jadi tabelnya tidak dinilai.",
+   "ar": null,
+   "versiTerbit": 873
   }
  ]
 }

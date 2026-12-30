@@ -20,6 +20,7 @@ import { Ikon } from '../../ui/Ikon';
 import { usePenjaga } from '../../ui/Penjaga';
 import { hurufPilihan, KartuSoalKuis, PembahasanTambahan, type ModePembahasan } from './KartuSoalKuis';
 import { Sebaris } from './Sebaris';
+import { AMBANG_PENGUMUMAN_DETIK, BATAS_TAMBAH_WAKTU, formatDurasi, teksPengumumanWaktu } from '../latihanSoal/teksWaktu';
 import { bacaPaketCampur, modulPaket, soalKuisModul } from '../latihanSoal/paketKuis';
 import { bacaSesiKuisSelesai, bacaSesiKuisTertunda, catatSesiKuisSelesai, hapusSesiKuisTertunda, simpanSesiKuisTertunda } from '../latihanSoal/sesiKuisLokal';
 import { angka, t } from '../../terjemah';
@@ -43,19 +44,9 @@ const DETIK_PER_SOAL = 36;
 const KELIPATAN_DETIK = 30;
 export const durasiUjian = (jumlahSoal: number) =>
   Math.max(KELIPATAN_DETIK, Math.round((jumlahSoal * DETIK_PER_SOAL) / KELIPATAN_DETIK) * KELIPATAN_DETIK);
-const formatDurasi = (detik: number) => {
-  const menit = Math.floor(detik / 60);
-  const sisa = detik % 60;
-  return [menit > 0 ? t('latihan.jumlah_menit', { jumlah: menit }) : '', sisa > 0 ? t('latihan.jumlah_detik', { jumlah: sisa }) : ''].filter(Boolean).join(' ');
-};
 const jamDigital = (detik: number) => angka(`${Math.floor(detik / 60)}:${String(detik % 60).padStart(2, '0')}`);
 const DETIK_PERINGATAN = 30;
-/** Pembaca layar hanya diberi tahu saat waktu melewati ambang ini, bukan tiap detik (WCAG 4.1.3). */
-const AMBANG_PENGUMUMAN_DETIK = [60, 30, 10];
-/** WCAG 2.2.1 (Timing Adjustable): sebelum waktu habis pengguna bisa memperpanjang dengan satu aksi, paling sedikit 10 kali.
- * Tautan muncul sejak ambang pengumuman pertama (60 detik), lebih dari 20 detik yang diminta WCAG. */
 const TAMBAHAN_WAKTU_MS = 60_000;
-const BATAS_TAMBAH_WAKTU = 10;
 
 /** Fisher–Yates; urutan acak hanya di UI, bukan di engine. */
 function kocok(daftar: readonly SoalKuis[], acak: () => number): SoalKuis[] {
@@ -171,13 +162,12 @@ export function SesiKuis({ paket, lanjut = false }: { paket: string; lanjut?: bo
   };
 
   const judulTampil = ulangiSalah ? t('latihan.judul_ulangi_yang_salah', { judul }) : judul;
-  const ambangTerlewat = sisaDetik === null ? undefined : AMBANG_PENGUMUMAN_DETIK.filter(ambang => sisaDetik <= ambang).pop();
   const penandaWaktu = tahap === 'mengerjakan' && sisaDetik !== null && (
     <>
       <span className={sisaDetik <= DETIK_PERINGATAN ? 'sisa-waktu hampir' : 'sisa-waktu'} role="timer">
         <Ikon nama="jam" ukuran={16} /> {jamDigital(sisaDetik)}
       </span>
-      <span className="sembunyi-visual" aria-live="polite" aria-atomic="true">{kaliTambah > 0 && sisaDetik > AMBANG_PENGUMUMAN_DETIK[0]! ? t('latihan.waktu_ditambah') : ambangTerlewat ? t('latihan.waktu_hampir_habis', { durasi: formatDurasi(ambangTerlewat) }) : ''}</span>
+      <span className="sembunyi-visual" aria-live="polite" aria-atomic="true">{teksPengumumanWaktu(sisaDetik, kaliTambah)}</span>
       {sisaDetik <= AMBANG_PENGUMUMAN_DETIK[0]! && kaliTambah < BATAS_TAMBAH_WAKTU && (
         <button type="button" className="tautan-aksi" onClick={() => {
           setBatasWaktu(batas => (batas === null ? batas : batas + TAMBAHAN_WAKTU_MS));

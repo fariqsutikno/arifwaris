@@ -67,6 +67,12 @@ export function hapusIsianSoal(kode: string): void {
 export const naikkanPercobaanSoal = (kode: string): void =>
   tulis(kode, { isian: { kepala: {}, sel: {} }, diubahPada: 0, jumlahKotak: 0, percobaan: bacaPercobaanSoal(kode) + 1 });
 
+/** Percobaan baru dari nol, termasuk tabel tiap harta gharqa (`kode:mayit`). */
+export function mulaiIsianBaru(kode: string): void {
+  Object.keys(bacaSemuaIsianSoal()).filter(lain => lain !== kode && kodeInduk(lain) === kode).forEach(hapusIsianSoal);
+  naikkanPercobaanSoal(kode);
+}
+
 /** Reset progres belajar: draf dan nomor percobaan semua soal ikut kembali ke nol. */
 export function hapusSemuaIsianSoal(): void { simpanMentah(KUNCI_ISIAN_SOAL, '{}'); }
 

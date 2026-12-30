@@ -9,17 +9,17 @@ import type { PredikatSoal } from '../tanggaBantuan';
 import { Tebal } from './Tebal';
 import { NAMA_KASUS } from './kamusPetunjuk';
 
-interface Props { predikat: PredikatSoal; kolomMandiri: number; kolomTotal: number; namaKasus: readonly NamaKasus[]; /** Waktu aktif (detik); kosong bila soal tak dihitung waktunya. */ detik?: number }
+interface Props { predikat: PredikatSoal; kolomMandiri: number; kolomTotal: number; namaKasus: readonly NamaKasus[]; /** Waktu aktif (detik); kosong bila soal tak dihitung waktunya. */ detik?: number; /** Soal mode ujian: nilainya sudah tampil di UjianSoal, jadi kalimat kemandirian tidak ditulis. */ ujian?: boolean }
 
 const PENANDA_NAMA = '\u0000';
 
-export function PenutupSoal({ predikat, kolomMandiri, kolomTotal, namaKasus, detik }: Props) {
+export function PenutupSoal({ predikat, kolomMandiri, kolomTotal, namaKasus, detik, ujian }: Props) {
   const kalimat = predikat === 'mandiri' ? t('hitung.selesai.predikat_mandiri')
     : predikat === 'petunjuk' ? t('hitung.selesai.predikat_petunjuk')
     : t('hitung.selesai.predikat_dibuka', { mandiri: kolomMandiri, total: kolomTotal });
   return (
-    <div className="penutup-soal" role="status">
-      <p><Tebal teks={kalimat} /></p>
+    <div className={`penutup-soal${ujian ? ' ujian' : ''}`} role="status">
+      {!ujian && <p><Tebal teks={kalimat} /></p>}
       {/* USULAN spec 2026-12-13 §6: mockup belum menggambar penutup; baris waktu ini usulan, boleh diganti pemilik. */}
       {detik !== undefined && <p>{t('hitung.selesai.waktumu', { waktu: teksMenitDetik(detik) })}</p>}
       {namaKasus.map(nama => {
