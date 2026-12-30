@@ -388,7 +388,7 @@ function ringkasGharqa(kasus: Kasus, hasil: GharqaSelesai): RingkasanHasil {
       .filter((o, indeks, semua) => !terima.has(o.id) && semua.findIndex(lain => lain.id === o.id) === indeks)),
     sisaPembulatan: tirkah.bersih - dibagi - nominalMauquf,
     daftarSisaKeluar: [...sisaKeluar,
-      ...(nominalMauquf > 0n ? [{ id: 'mauquf', saham: nominalMauquf, nominal: nominalMauquf, judul: t('hasil.ditahan.ditahan'), keterangan: '', ditahan: true as const }] : [])],
+      ...(hasil.harta.some(h => h.mauquf > 0n) ? [{ id: 'mauquf', saham: nominalMauquf, nominal: nominalMauquf, judul: t('hasil.ditahan.ditahan'), keterangan: '', ditahan: true as const }] : [])],
     tentang: { perHarta: harta.map(h => ({ nama: h.nama, jamiah: h.jamiah })) },
     ...(nominalMauquf > 0n ? { ditahan: { nominal: nominalMauquf, orang: orangDitahan(graf, daftarDunia, diberikan, jejakSemua).filter(o => !terima.has(o.id)).map(({ id, sebab, mitra }) => ({ ...orang(id), sebab, ...(mitra ? { mitra: mitra.map(idMitra => orang(idMitra).nama).join(', ') } : {}) })) } } : {}),
     gharqa: { keadaan: kasus.gharqa!.keadaan, anggota, harta, sisa },

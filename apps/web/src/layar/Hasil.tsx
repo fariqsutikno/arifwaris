@@ -689,8 +689,10 @@ function teksHero(ringkasan: RingkasanHasil, daftarMayit: string[], namaPewaris:
   const nama = namaPewaris || sebutanAlmarhum(graf);
   if (ringkasan.jenis === 'menunggu') return { status: t('hasil.ditahan.status_ditunda'), ditahan: true, judul: t('hasil.ditahan.judul_menunggu'), kalimat: t('hasil.titipan.menunggu_isi') };
   if (ringkasan.gharqa?.skenario) return { status: t('hasil.ditahan.ditahan'), ditahan: true, judul: t('hasil.gharqa.judul_ditahan'), kalimat: t('hasil.titipan.gharqa_ditahan') };
+  // Penanda "ditahan" dari saham, bukan rupiah: harta yang belum diisi tidak membuat bagiannya jadi pasti.
+  const sebagianDitahan = ringkasan.daftarSisaKeluar.some(sisa => sisa.ditahan);
+  if (sebagianDitahan) return { status: t('hasil.ditahan.status_sebagian'), ditahan: true, judul: t('hasil.ditahan.judul_sebagian', { nama: ringkasan.gharqa ? daftarMayit.join(t('umum.dan')) : nama }), kalimat: t('hasil.ditahan.kalimat_sebagian') };
   if (ringkasan.gharqa) return { status: t('hasil.status_pasti'), ditahan: false, judul: t('hasil.pembagian_harta_nama', { nama: daftarMayit.join(t('umum.dan')) }), kalimat: t('hasil.titipan.gharqa_pembuka') };
-  if (ringkasan.ditahan && ringkasan.ditahan.nominal > 0n) return { status: t('hasil.ditahan.status_sebagian'), ditahan: true, judul: t('hasil.ditahan.judul_sebagian', { nama }), kalimat: t('hasil.ditahan.kalimat_sebagian') };
   return {
     // Selain Syafi'i sebagian titik bersumber nukilan sekunder, jadi "Pasti" terlalu kuat (HSL-009).
     status: madzhab === 'syafii' ? t('hasil.status_pasti') : t('hasil.status_sesuai_madzhab', { nama: namaMadzhab(madzhab) }), ditahan: false,

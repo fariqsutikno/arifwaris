@@ -1,0 +1,45 @@
+// Tujuh hal di layar Hasil yang bisa menyesatkan (docs/qa/tampungan-masalah-hasil.md).
+import { render, screen } from '@testing-library/react';
+import { beforeEach, describe, expect, it } from 'vitest';
+import type { KunciAhliWaris } from '@waris/engine';
+import { tambahAhliWaris } from '../checklist';
+import { kasusBaru, type Kasus } from '../kasus';
+import { terapkanKeadaan } from '../keadaanOrang';
+import { Hasil } from '../layar/Hasil';
+
+beforeEach(() => localStorage.clear());
+
+const tirkah = (kotor: bigint) => ({ kotor, tajhiz: 0n, hutang: 0n, wasiat: 0n });
+const dasar = (kunci: KunciAhliWaris[], kotor: bigint): Kasus => {
+  const awal: Kasus = { ...kasusBaru('L'), tirkah: tirkah(kotor) };
+  return { ...awal, graf: kunci.reduce((graf, k) => tambahAhliWaris(graf, 'PEWARIS', k), awal.graf) };
+};
+const anak = (kasus: Kasus) => Object.values(kasus.graf.orang).filter(o => o.idAyah === 'PEWARIS').map(o => o.id);
+/** Janin `J` dari istri almarhum. */
+const janin = (kasus: Kasus): Kasus => {
+  const idIstri = kasus.graf.pernikahan.find(n => n.idSuami === 'PEWARIS')!.idIstri;
+  return { ...kasus, graf: { ...kasus.graf, orang: { ...kasus.graf.orang,
+    J: { id: 'J', jenisKelamin: 'L', idAyah: 'PEWARIS', idIbu: idIstri, statusHidup: 'dalamKandungan', agama: 'islam' } } } };
+};
+/** Dua anak laki-laki: yang pertama wafat bersamaan, yang kedua hilang. */
+const gharqaHilang = (kotor: bigint, keadaan: 'serentak' | 'terlupakan' = 'serentak') => {
+  const awal = dasar(['ISTRI', 'ANAK_LK', 'ANAK_LK'], kotor);
+  const [satu, dua] = anak(awal);
+  return terapkanKeadaan(terapkanKeadaan(awal, satu!, { jenis: 'bersamaan', keadaan, tirkah: tirkah(kotor) }), dua!, { jenis: 'hilang' });
+};
+const tampilkan = (kasus: Kasus) => render(<Hasil kasus={kasus} idSesi="s" tujuan="hitung" kirim={() => {}} />).container;
+const judul = () => screen.getByRole('heading', { level: 1 }).textContent;
+const cap = (wadah: HTMLElement) => wadah.querySelector('.status-hero')!.textContent;
+
+describe('1. cap dan judul mengikuti ada tidaknya bagian yang ditahan', () => {
+  it('janin, harta belum diisi', () => {
+    const wadah = tampilkan(janin(dasar(['ISTRI', 'ANAK_LK'], 0n)));
+    expect(cap(wadah)).toBe('Sebagian ditahan');
+    expect(judul()).toMatch(/ditahan/);
+  });
+  it.each([0n, 800n])('wafat bersamaan dengan orang hilang, harta %s', kotor => {
+    const wadah = tampilkan(gharqaHilang(kotor));
+    expect(cap(wadah)).toBe('Sebagian ditahan');
+    expect(judul()).toMatch(/ditahan/);
+  });
+});
