@@ -63,4 +63,6 @@ Dibetulkan 2026-12-26: lambang janin, pilihan jawaban agama untuk satu orang, da
 
 ## F. Sebelum push main
 
-Push ke main otomatis menayangkan aplikasi lewat Vercel. Per 2026-12-26 basis data produksi belum menerima 14 berkas migrasi yang ada di main lokal, belum punya teks baru, dan fungsi server belum dipasang ulang.
+Migrasi, teks, konten, fungsi server, dan jadwal retensi sudah terpasang di production pada 2026-12-30. Alur untuk rilis berikutnya: `docs/alur-uji.md`.
+
+Masih tersisa: cadangan skema `cadangan_20261230` di production (hapus sesudah pemilik yakin aman), dan basis data uji online.
