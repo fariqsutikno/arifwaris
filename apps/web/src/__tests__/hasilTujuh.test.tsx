@@ -63,3 +63,23 @@ describe('3. janin disebut Janin, tanpa lambang kelamin', () => {
     expect(baris.querySelector('.penanda-kelamin')!.textContent).toBe('');
   });
 });
+
+const daftarDitahan = (wadah: HTMLElement) => [...wadah.querySelectorAll('.kelompok-ditahan .nama-bagian, .baris-ditahan b')].map(satu => satu.textContent);
+
+describe('4. yang pasti tidak mendapat bagian tidak disebut ditahan', () => {
+  it('janin saudara seibu, terhalang anak laki-laki', () => {
+    const awal = dasar(['ISTRI', 'ANAK_LK', 'IBU'], 800n);
+    const kasus: Kasus = { ...awal, graf: { ...awal.graf, orang: { ...awal.graf.orang, J: { id: 'J', jenisKelamin: 'L',
+      idAyah: awal.graf.orang['PEWARIS']!.idAyah!, idIbu: awal.graf.orang['PEWARIS']!.idIbu!, statusHidup: 'dalamKandungan', agama: 'islam' } } } };
+    const wadah = tampilkan(kasus);
+    expect(daftarDitahan(wadah)).toEqual([]);
+    expect(kotak(wadah, 'J')).toContain('Terhalang');
+  });
+  it('saudara hilang, terhalang anak laki-laki', () => {
+    const awal = dasar(['ISTRI', 'ANAK_LK', 'SAUDARA_KANDUNG'], 800n);
+    const idSaudara = Object.values(awal.graf.orang).find(o => o.id !== 'PEWARIS' && o.idAyah === awal.graf.orang['PEWARIS']!.idAyah)!.id;
+    const wadah = tampilkan(terapkanKeadaan(awal, idSaudara, { jenis: 'hilang' }));
+    expect(daftarDitahan(wadah)).toEqual([]);
+    expect(kotak(wadah, idSaudara)).toContain('Terhalang');
+  });
+});

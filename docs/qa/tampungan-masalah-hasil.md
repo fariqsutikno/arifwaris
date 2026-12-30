@@ -39,7 +39,7 @@ Sekarang fokus ke bagian isian. Jangan mengerjakan daftar ini tanpa dibahas; mas
 - Kartu Lab menyebut orang tua istri "Kerabat".
 - Semua khuntsa disebut "Anak (kelamin belum jelas)", termasuk yang bukan anak.
 - Ibu janin yang tidak tercatat berketerangan "tidak disebut di kasus ini".
-- Kartu "Uang ditahan" mencantumkan janin yang pasti tidak mendapat bagian ("Dibuka setelah bayi lahir"; `orangDitahan` di `apps/web/src/hasil/ringkasan.ts`).
+- ~~Kartu "Uang ditahan" mencantumkan janin yang pasti tidak mendapat bagian ("Dibuka setelah bayi lahir"; `orangDitahan` di `apps/web/src/hasil/ringkasan.ts`).~~ (selesai 2026-12-30)
 - "Tunggu kelahiran" tetap menampilkan layar menunggu walau janinnya bukan ahli waris.
 - Tampilan Hasil untuk orang yang dikeluarkan karena dikandung sesudah almarhum wafat belum dilihat.
 - Cetak pohon dengan ±54 orang: hurufnya kecil. Ctrl+P saat layar penuh mencetak halaman Hasil, bukan pohonnya.

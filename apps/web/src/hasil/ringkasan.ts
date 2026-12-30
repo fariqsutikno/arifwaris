@@ -276,11 +276,14 @@ function ringkasTaqdir(kasus: Kasus, hasil: TaqdirOk, jenis: 'taqdir' | 'menungg
   const tidakMenerima = new Set([...penerima, ...ditahan].map(o => o.id));
   if (!hasil.daftarDunia.length) throw new Error('invarian taqdir: tanpa kemungkinan');
   const diberikanTotal = penerima.map(o => o.saham).reduce((jumlah, saham) => jumlah + saham, 0n);
+  // Kemungkinan janin lahir mati atau orang hilang sudah wafat tidak dihitung: di situ ia tidak ada, bukan tidak terhalang.
+  const adaDi = (dunia: DuniaTaqdir, id: IdOrang) => dunia.taqdir[id] !== 'mati';
+  const statusHadir = gabungStatus(hasil.daftarDunia.map(dunia => Object.fromEntries(Object.entries(dunia.statusOrang).filter(([id]) => adaDi(dunia, id)))));
   return {
     jenis, penerima, penyebut: hasil.jamiah,
     // Terhalang hanya bila terhalang di semua kemungkinan.
-    terhalang: menurutKelompok(daftarTerhalang(graf, hasil.daftarDunia[0]!.statusOrang, hasil.daftarDunia.map(dunia => dunia.statusOrang)).filter(o => !tidakMenerima.has(o.id)
-      && hasil.daftarDunia.every(dunia => ['mahjub', 'mamnu'].includes(dunia.statusOrang[o.id]?.jenis ?? '')))),
+    terhalang: menurutKelompok(daftarTerhalang(graf, statusHadir, hasil.daftarDunia.map(dunia => dunia.statusOrang)).filter(o => !tidakMenerima.has(o.id)
+      && hasil.daftarDunia.every(dunia => !adaDi(dunia, o.id) || ['mahjub', 'mamnu'].includes(dunia.statusOrang[o.id]?.jenis ?? '')))),
     tirkah: langkahTirkah(hasil.jejak),
     sisaPembulatan: hasil.pembulatan.sisaPembulatan,
     daftarSisaKeluar: hasil.mauquf > 0n ? [{ id: 'mauquf', saham: hasil.mauquf, nominal: hasil.nominalMauquf, judul: t('hasil.ditahan.ditahan'), keterangan: '', ditahan: true }] : [],
@@ -300,15 +303,17 @@ function ringkasTaqdir(kasus: Kasus, hasil: TaqdirOk, jenis: 'taqdir' | 'menungg
 const jenisBelumPasti = (graf: GrafKeluarga, id: IdOrang): JenisBelumPasti =>
   (graf.orang[id]?.statusHidup === 'dalamKandungan' ? 'haml' : graf.orang[id]?.statusHidup === 'mafqud' ? 'mafqud' : 'khuntsa');
 
-/** Yang belum menerima apa pun padahal punya bagian di salah satu kemungkinan, ditambah sumber ketidakpastian itu sendiri. */
+/** Yang punya bagian di salah satu kemungkinan dan belum menerima penuh; sumber ketidakpastian yang tidak mendapat di mana pun tidak ikut. */
 function orangDitahan(graf: GrafKeluarga, daftarDunia: DuniaTaqdir[], diberikan: Record<IdOrang, bigint>, jejak: LangkahJejak[]): Array<{ id: IdOrang; sebab: SebabDitahan; mitra?: IdOrang[] | undefined }> {
   const alasan = new Map(jejak.flatMap(langkah => (langkah.jenis === 'TAQDIR_PEMBERIAN' ? [[langkah.idOrang, langkah] as const] : [])));
   const sumber = Object.keys(daftarDunia[0]?.taqdir ?? {});
-  const punyaBagian = [...new Set(daftarDunia.flatMap(dunia => Object.keys(dunia.saham).filter(id => dunia.saham[id]! > 0n)))];
-  // Sumber ketidakpastian selalu disebut (mis. khuntsa/mafqud yang sudah diberi aqall tetap menunggu sisanya).
+  // `kelompok` ikut: ashabah yang jumlahnya belum berbatas (janin laki-laki) tidak punya angka saham, tetapi punya bagian.
+  const punyaBagian = [...new Set(daftarDunia.flatMap(dunia => [
+    ...Object.keys(dunia.saham).filter(id => dunia.saham[id]! > 0n), ...dunia.kelompok.flatMap(kelompok => kelompok.anggota)]))];
+  // Sumber yang punya bagian selalu disebut (mis. khuntsa/mafqud yang sudah diberi aqall tetap menunggu sisanya).
   // Bagiannya berubah antar kemungkinan: ikut menunggu walau sudah menerima sebagian (mis. saudara ketika khuntsa terbukti laki-laki atau perempuan).
   const berubah = (id: string) => new Set(daftarDunia.map(dunia => dunia.saham[id] ?? 0n)).size > 1;
-  return [...new Set([...sumber, ...punyaBagian.filter(id => !((diberikan[id] ?? 0n) > 0n) || berubah(id))])].filter(id => orangNyata(graf, id)).map(id => ({
+  return [...new Set([...sumber.filter(id => punyaBagian.includes(id)), ...punyaBagian.filter(id => !((diberikan[id] ?? 0n) > 0n) || berubah(id))])].filter(id => orangNyata(graf, id)).map(id => ({
     id,
     sebab: graf.orang[id]?.statusHidup === 'dalamKandungan' ? 'bayi' : graf.orang[id]?.statusHidup === 'mafqud' ? 'kabar'
       // [R13-15] [SYF] mitra ashabah haml tidak diberi apa pun (13a.4).
