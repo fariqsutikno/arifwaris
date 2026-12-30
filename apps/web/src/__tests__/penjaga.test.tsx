@@ -20,6 +20,21 @@ it('tautan yang dijaga meminta konfirmasi; Tetap membatalkan, Keluar melanjutkan
   expect(window.location.hash).toBe('#/belajar');
 });
 
+it('tombol Kembali saat semua tujuan dijaga (sesi kuis): kembali ke halaman semula dan bertanya, tanpa sampai ke router', () => {
+  const Kuis = () => { usePenjaga(true, { berlaku: () => true, judul: 'Keluar?', isi: null, labelTetap: 'Tetap', labelPergi: 'Keluar' }); return null; };
+  const kejadian: string[] = [];
+  const catat = (event: HashChangeEvent) => kejadian.push(event.newURL);
+  window.addEventListener('hashchange', catat); // router terpasang lebih dulu daripada penjaga
+  render(<PenyediaPenjaga><Kuis /></PenyediaPenjaga>);
+  const asal = new URL('#/latihan/kuis/modul-11', window.location.href).href;
+  const tujuan = new URL('#/latihan', window.location.href).href;
+  fireEvent(window, new HashChangeEvent('hashchange', { oldURL: asal, newURL: tujuan }));
+  window.removeEventListener('hashchange', catat);
+  expect(kejadian).toEqual([]);
+  expect(window.location.href).toBe(asal);
+  expect(screen.getByRole('alertdialog')).toBeTruthy();
+});
+
 it('tautan yang tidak dijaga dan penjaga nonaktif tidak bertanya', () => {
   render(<PenyediaPenjaga><Halaman aktif={false} /></PenyediaPenjaga>);
   fireEvent.click(screen.getByRole('link', { name: 'Belajar' }));

@@ -16,6 +16,11 @@ export interface Penjaga {
   saatPergi?: () => void;
 }
 
+// Browser memanggil pendengar `window` menurut urutan pemasangan (fase capture tidak didahulukan). Dipasang saat modul dimuat,
+// jadi selalu sebelum router: bila router sempat melihat perpindahan, halaman terlanjur dilepas bersama isinya.
+let tangkapRiwayatAktif: ((event: HashChangeEvent) => void) | null = null;
+window.addEventListener('hashchange', event => tangkapRiwayatAktif?.(event));
+
 const KonteksPenjaga = createContext<(penjaga: Penjaga | null) => void>(() => {});
 
 export function PenyediaPenjaga({ children }: { children: ReactNode }) {
@@ -31,17 +36,16 @@ export function PenyediaPenjaga({ children }: { children: ReactNode }) {
       event.stopPropagation();
       setTujuan(href);
     };
-    // Tombol Kembali/Maju browser: hash sudah berubah, jadi kembalikan ke halaman semula dan tanyakan dulu.
-    const tangkapRiwayat = (event: HashChangeEvent) => {
+    // Tombol Kembali/Maju browser: hash sudah berubah, jadi kembalikan dan tanyakan dulu.
+    tangkapRiwayatAktif = event => {
       const hrefBaru = new URL(event.newURL).hash;
       if (!hrefBaru || !penjaga.berlaku(hrefBaru)) return;
+      event.stopImmediatePropagation();
       history.replaceState(null, '', event.oldURL);
-      window.dispatchEvent(new HashChangeEvent('hashchange', { oldURL: event.newURL, newURL: event.oldURL }));
       setTujuan(hrefBaru);
     };
     document.addEventListener('click', tangkap, true);
-    window.addEventListener('hashchange', tangkapRiwayat);
-    return () => { document.removeEventListener('click', tangkap, true); window.removeEventListener('hashchange', tangkapRiwayat); };
+    return () => { document.removeEventListener('click', tangkap, true); tangkapRiwayatAktif = null; };
   }, [penjaga]);
   return (
     <KonteksPenjaga.Provider value={setPenjaga}>
