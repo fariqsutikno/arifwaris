@@ -65,6 +65,12 @@ describe('3. janin disebut Janin, tanpa lambang kelamin', () => {
   });
 });
 
+it('3. kepala jendela penjelasan janin tanpa peran berkelamin', () => {
+  const wadah = tampilkan(janin(dasar(['ISTRI', 'ANAK_LK'], 800n)));
+  fireEvent.click([...wadah.querySelectorAll<HTMLElement>('.baris-bagian .nama-bagian')].find(satu => satu.textContent === 'Janin')!);
+  expect(screen.getByRole('dialog').querySelector('.kepala-modal')!.textContent).not.toMatch(/laki-laki|perempuan/i);
+});
+
 const daftarDitahan = (wadah: HTMLElement) => [...wadah.querySelectorAll('.kelompok-ditahan .nama-bagian, .baris-ditahan b')].map(satu => satu.textContent);
 
 describe('4. yang pasti tidak mendapat bagian tidak disebut ditahan', () => {
