@@ -208,8 +208,7 @@ describe('gabungan', () => {
     const k = budiSesudah(['cucu', 'ANAK_LK', undefined, 'budi'], ['menantu', 'ISTRI', undefined, 'budi']);
     const menantu = k.id['menantu']!;
     const kasus = { ...k.kasus, graf: { ...k.kasus.graf, orang: { ...k.kasus.graf.orang, [menantu]: { ...k.kasus.graf.orang[menantu]!, agama: 'nonIslam' as const } } } };
-    for (const madzhab of ['syafii', 'hanbali', 'maliki'] as const) expect(hitung({ ...k, kasus }, madzhab)).toBe('cucu=1/1');
-    expect(hitung({ ...k, kasus }, 'hanafi')).toBe('TIDAK_DIDUKUNG R06-3');
+    for (const madzhab of MADZHAB) expect(hitung({ ...k, kasus }, madzhab)).toBe('cucu=1/1');
   });
   it('penyebab wafat di kartu kedua', () => {
     const k = budiSesudah(['cucu', 'ANAK_LK', undefined, 'budi'], ['menantu', 'ISTRI', undefined, 'budi']);
@@ -233,24 +232,18 @@ describe('temuan', () => {
     expect(kurangKarenaMazhab({ ...denganMadzhab(k, 'hanbali'), jenisKasus: 'latihan' })).toEqual([]);
   });
 
-  // Akibat T3: kakek yang terhalang ayah ditolak gerbang [HNF], jadi isian mengira ia masih perlu ditanya.
-  it.fails('[hanafi] tidak menagih kakek yang terhalang ayah', () => {
+  it('[hanafi] tidak menagih kakek yang terhalang ayah', () => {
     const k = keluarga('L', ['ayah', 'AYAH'], ['ibu', 'IBU', 'sebelum'], ['anak', 'ANAK_LK']);
     expect(kurangKarenaMazhab(denganMadzhab(k, 'hanafi'))).toEqual([]);
   });
 
-  // T2: [K04] ibu menghijab semua nenek tanpa khilaf (KB 4.8), tetapi hajb.ts:83 memberi rujukan R04-9.
-  const ibuDanNenek = () => keluarga('L', ['ayah', 'AYAH'], ['ibu', 'IBU'], ['anak', 'ANAK_LK'], ['nenek', 'NENEK_DARI_IBU']);
-  it.each(['syafii', 'maliki'] as const)('ibu menghijab nenek [%s]', madzhab => {
-    expect(hitung(ibuDanNenek(), madzhab)).toBe('anak=2/3 ayah=1/6 ibu=1/6');
+  it.each(MADZHAB)('ibu menghijab nenek [R04-18] [%s]', madzhab => {
+    expect(hitung(keluarga('L', ['ayah', 'AYAH'], ['ibu', 'IBU'], ['anak', 'ANAK_LK'], ['nenek', 'NENEK_DARI_IBU']), madzhab)).toBe('anak=2/3 ayah=1/6 ibu=1/6');
   });
-  it.fails.each(['hanbali', 'hanafi'] as const)('ibu + nenek tercatat tetap dihitung [%s]', madzhab => {
-    expect(hitung(ibuDanNenek(), madzhab)).toBe('anak=2/3 ayah=1/6 ibu=1/6');
-  });
-
-  // T3: rujukan R06-3 dipakai untuk semua hajb; KB 18 hanya mencatat beda [HNF] pada kakek vs saudara (K05-1).
-  it.fails('[hanafi] anak lk menghijab cucu lk tetap dihitung', () => {
-    expect(hitung(keluarga('L', ['anak', 'ANAK_LK'], ['cucu', 'CUCU_LK']), 'hanafi')).toBe('anak=1/1');
+  it.each(MADZHAB)('anak lk menghijab cucu, ayah menghijab kakek, saudara kandung menghijab sebapak [R06-8] [%s]', madzhab => {
+    expect(hitung(keluarga('L', ['anak', 'ANAK_LK'], ['cucu', 'CUCU_LK']), madzhab)).toBe('anak=1/1');
+    expect(hitung(keluarga('L', ['ayah', 'AYAH'], ['kakek', 'KAKEK'], ['anak', 'ANAK_LK']), madzhab)).toBe('anak=5/6 ayah=1/6');
+    expect(hitung(keluarga('L', ...yatim, ['kandung', 'SAUDARA_KANDUNG'], ['sebapak', 'SAUDARA_SEBAPAK']), madzhab)).toBe('kandung=1/1');
   });
 
   // T4: [K13a] [K13b] [HNB][HNF] istri mendapat 1/8 di semua kemungkinan; aplikasi menolak karena salah satu dunia bersisa.

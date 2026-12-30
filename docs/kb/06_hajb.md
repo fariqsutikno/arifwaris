@@ -37,7 +37,7 @@ tags: [hajb, hirman, nuqshan, mahjub, hajib, tabel]
 4. **Ashl warits mudzakkar**: ayah menghijab seluruh hawasyi; kakek menghijab saudara seibu dan semua hawasyi di bawah saudara (anak saudara, paman); terhadap saudara kandung/sebapak → bab 08.
 5. **Far'u warits (lk maupun pr)** menghijab saudara seibu.
 
-## 6.5 Tabel Hajib–Mahjub [R06-3]
+## 6.5 Tabel Hajib–Mahjub [R06-3] [R06-8]
 | Mahjub | Terhijab oleh |
 |--------|--------------|
 | Cucu lk | Anak lk; cucu lk yang lebih dekat |
@@ -85,6 +85,7 @@ Kode: **[Q]** Al-Qur'an · **[H]** Hadits · **[A]** Atsar sahabat · **[IJ]** I
 | R06-5 | Saudara seibu gugur oleh far'u warits, ayah, kakek | RDH | Raudhah 6/27 · shamela:499/2316 | «فالإخوة والأخوات للأم يحجبهم أربعة: الولد، وولد الابن، والأب، والجد» |
 | R06-6 | Yang terkena mani' tidak menghijab; yang terhijab tetap bisa hajb nuqshan | RDH | Raudhah 6/28 (Bab 4, far') · shamela:499/2317 | «إن كان امتناع الإرث لنقص كالرق وغيره من الموانع، فلا يحجب لا حجب حرمان، ولا حجب نقصان. وإن كان لا يرث لتقدم غيره عليه، فقد يحجب غيره حجب نقصان». Contoh: «مات عن أبوين وأخوين، فللأم السدس، والباقي للأب» |
 | R06-7 | Ashabah gugur bila furudh menghabiskan harta | RDH | Raudhah 6/28 (Bab 4) · shamela:499/2317 | «وكل عصبة يحجبه أصحاب الفروض المستغرقة» |
+| R06-8 | Cucu gugur oleh anak lk (atau cucu lk yang lebih dekat); kakek gugur oleh ayah (atau kakek yang lebih dekat); saudara/i sebapak gugur oleh anak lk, cucu lk, ayah, dan saudara lk kandung | RDH | Raudhah 6/26–27 (adh-dharb 1–3) · shamela:499/2315 shamela:499/2316. Dipisah dari R06-3 (keputusan pemilik 2026-12-30) karena beda [HNF] hanya pada kakek dan saudara (K05-1) | «فالجد لا يحجبه إلا الأب، وكذلك كل جد يحجب من فوقه»; «فابن الابن لا يحجبه إلا الابن، وبنت الابن يحجبها الابن»; «والأخ للأب يحجبه هؤلاء والأخ للأبوين» |
 
 
 ## Nukilan Lintas-Madzhab (verifikasi Shamela 2026-09-29)
@@ -100,5 +101,8 @@ Nukilan kitab [HNB] al-Mughni, [HNF] al-Mabsuth / Tuhfat al-Muluk (matan Hanafi,
 | R06-5 | [HNB] | Mughni 6/268 · shamela:8463/2590 | «أن ولد الأم، ذكرهم وأنثاهم، يسقطون بأربعة؛ بالولد، وولد الابن، والأب، والجد أب الأب وإن علا، أجمع على هذا أهل العلم» |
 | R06-5 | [HNF] | Mabsuth 29/154 · shamela:5423/5911 | «ثم هم لا يرثون مع أربعة نفر بالاتفاق مع الولد وولد الابن ذكرا كان أو أنثى ومع الأب والجد» |
 | R06-5 | [MLK] | 'Iqd 3/1242 · shamela:14594/1240 | «أما ولد الأم فيحجبهم عمودا النسب: الأب والجد والولد وولد الابن» |
+| R06-8 | [HNB] | Mughni 6/268, 6/306 · shamela:8463/2590 shamela:8463/2628 | «أن الجد أبا الأب، لا يحجبه عن الميراث غير الأب» (ijma' IMN); «ومن سواهم من الوارث إنما يمت بواسطة سواه، فيسقط بمن هو أولى بالميت منه»; «ويسقط ولد الأب بهؤلاء الثلاثة، وبالأخ من الأبوين» |
+| R06-8 | [HNF] | Tuhfat al-Muluk hlm. 255–256 · shamela:6173/231 shamela:6173/232 | «فالأقرب يحجب الأبعد»; «ويسقط الأجداد بالأب»; «وأولاد الابن بالابن»; «والإخوة والأخوات بالابن وابن الابن والأب والجد، وأولاد الأب بهؤلاء وبالأخ لأب وأم» |
+| R06-8 | [MLK] | 'Iqd 3/1241–1242 · shamela:14594/1239 shamela:14594/1240 | «أما ابن الابن فلا يحجبه إلا الابن. والقريب من ذكور الحفدة يحجب البعيد. وأما الجد فلا يحجبه إلا الأب»; «وأما الإخوة فيحجبهم الابن، وابنه وإن سفل، والأب»; «قدم الأرجح كالأخ الشقيق مع الأخ للأب» |
 
 Catatan R06-3: untuk [HNF] tetap `tidak`: Tuhfat al-Muluk hlm. 256 · shamela:6173/232 memasukkan kakek sebagai penghalang saudara («الإخوة والأخوات بالابن وابن الابن والأب والجد»), sejalan dengan K05-1.

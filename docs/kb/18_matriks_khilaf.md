@@ -126,6 +126,7 @@ Status: **disetujui pengguna 2026-09-29** (setelah verifikasi kitab; R01-1 dipec
 | R04-13 | ya | ya | ya | 04, nukilan: Mughni 6/271 «وأجمع أهل العلم»; Mabsuth 29/141, 29/143; 'Iqd 3/1244 |
 | R04-14 | ya | ya | ya | 04, nukilan: Mughni 6/274 «مجمع عليها»; Mabsuth 29/155–156; 'Iqd 3/1246 |
 | R04-16 | ya | ya | ya | 04, nukilan: Mughni 6/278; Mabsuth 29/154; 'Iqd 3/1246. «Lima kekhususan» tidak dinukil sebagai daftar |
+| R04-18 | ya | ya | ya | 04, nukilan: Mughni 6/299 (ijma' IMN); Mabsuth 29/169 «بالاتفاق»; 'Iqd 3/1242. Dipisah dari R04-9 (2026-12-30) |
 | R05-2 | ya | tidak | ya | K05-1/K08-1: [HNB]/[MLK] = [SYF]; [HNF] kakek = ayah |
 | R05-3 | ya | ya | ya | 05, nukilan: Mughni 6/277, 6/306; Tuhfat al-Muluk hlm. 252; 'Iqd 3/1242 |
 | R05-4 | ya | ya | ya | 05, nukilan: Tuhfat al-Muluk hlm. 252 (klasifikasi tiga eksplisit); Mughni 6/269, 6/275 dan 'Iqd 3/1240 memuat isinya |
@@ -135,6 +136,7 @@ Status: **disetujui pengguna 2026-09-29** (setelah verifikasi kitab; R01-1 dipec
 | R06-4 | ya | ya | ya | Jenis IJ: «بالإجماع» (RDH 6/27) dan Ibnu al-Mundzir |
 | R06-5 | ya | ya | ya | 06, nukilan: Mughni 6/268 «أجمع على هذا أهل العلم»; Mabsuth 29/154; 'Iqd 3/1242 |
 | R06-6 | ya | ya | ya | 6.1: yang terhijab tetap hajb nuqshan «menurut jumhur» |
+| R06-8 | ya | ya | ya | 06, nukilan: Mughni 6/268, 6/306; Tuhfat al-Muluk hlm. 255–256; 'Iqd 3/1241–1242. Dipisah dari R06-3 (2026-12-30) |
 | R07-1 | ya | ya | ya | 7.1: «Hukum (jumhur, keputusan Umar)»; dengan kakek 1/3 penuh «menurut jumhur» |
 | R07-2 | tidak | tidak | ya | K07-1: [MLK] tasyrik (= [SYF]); [HNB]/[HNF] tanpa tasyrik |
 | R07-3 | tidak | tidak | ya | K07-1: [MLK] tasyrik (= [SYF]); [HNB]/[HNF] tanpa tasyrik |

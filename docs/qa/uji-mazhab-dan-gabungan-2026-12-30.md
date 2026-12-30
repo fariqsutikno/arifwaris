@@ -9,6 +9,8 @@ Cara uji: isian diisi lewat `isi`/`lengkapi`, perubahan lewat fungsi isian yang 
 ## A. Temuan pasti
 
 ### T1 — Ganti mazhab di Hasil tidak menanyakan orang yang baru diperlukan (parah: tinggi)
+
+> **Diperbaiki 2026-12-30:** angka ditahan dan yang kurang ditanyakan; kolom banding mazhab ditandai "Perlu data tambahan".
 - **Keluarga:** almarhum L; ayah hidup, ibu wafat lebih dulu, 1 anak lk. Isian diisi (Syafi'i), lalu pilih Hanbali.
 - **Aplikasi:** ayah 1/6, anak 5/6. Padahal `kakekNenek:PEWARIS` belum dijawab (nenek dari ayah tidak pernah ditanya di Syafi'i).
 - **Menurut KB:** [HNB] ayah tidak menghijab ummul ab (K04-2). Bila nenek itu hidup: nenek 1/6, ayah 1/6, anak 2/3. Angka yang tampil salah dan tidak ada tandanya.
@@ -16,6 +18,8 @@ Cara uji: isian diisi lewat `isi`/`lengkapi`, perubahan lewat fungsi isian yang 
 - **Dugaan letak:** `apps/web/src/layar/Hasil.tsx:123` (`aturMadzhab`), `:559` dan `:630` (`UBAH_KASUS` tanpa periksa kelengkapan); `apps/web/src/layar/BandingMadzhab.tsx:22-27` menghitung banding dari kasus yang sama.
 
 ### T2 — Ibu + nenek tercatat ditolak di Hanbali dan Hanafi (parah: tinggi)
+
+> **Diperbaiki 2026-12-30:** kode baru R04-18 di KB 4.8.
 - **Keluarga:** ayah, ibu, 1 anak lk, nenek dari ibu (semua hidup).
 - **Aplikasi [HNB]/[HNF]:** `TIDAK_DIDUKUNG R04-9`. Syafi'i/Maliki: ayah 1/6, ibu 1/6, anak 2/3.
 - **Menurut KB:** 4.8, ibu menghijab semua nenek, tanpa khilaf. Hasil keempat mazhab seharusnya sama.
@@ -23,6 +27,8 @@ Cara uji: isian diisi lewat `isi`/`lengkapi`, perubahan lewat fungsi isian yang 
 - Ikutannya: isian Hanbali/Hanafi menanyakan nenek walaupun ibunya hidup (terlihat pada kartu kedua wafat berurutan).
 
 ### T3 — Hanafi menolak hajb biasa, mis. anak lk menghalangi cucu lk (parah: tinggi, sering terjadi)
+
+> **Diperbaiki 2026-12-30:** kode baru R06-8 di KB 6.5 (cucu, kakek, saudara sebapak). Tersisa di Hanafi: saudara sebapak yang gugur hanya oleh saudari kandung (bersama anak perempuan, atau dua saudari kandung) masih R06-3.
 - **Keluarga:** 1 anak lk + 1 cucu lk. Juga: istri + anak lk + anak pr + cucu lk; beda agama di kartu kedua.
 - **Aplikasi [HNF]:** `TIDAK_DIDUKUNG R06-3`. Mazhab lain: anak 1.
 - **Menurut KB:** KB 18.4 hanya mencatat beda [HNF] pada kakek sebagai penghalang saudara (K05-1). Penolakan untuk anak→cucu berasal dari rujukan yang terlalu kasar, bukan dari khilaf.

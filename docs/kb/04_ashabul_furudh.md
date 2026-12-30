@@ -71,7 +71,7 @@ Ibu tidak pernah terhijab hirman. Ibu menghijab semua nenek (dari pihak ibu dan 
 
 > **KHILAF** — Ibnu Abbas: *ikhwah* minimal 3 dan ibu mendapat 1/3 penuh di 'Umariyyatain. **[SYF] dan jumhur (default)**: minimal 2, dan 1/3 al-baqi.
 
-## 4.8 Nenek (Jaddah shahihah) [R04-7] [R04-8] [R04-9] [R04-10]
+## 4.8 Nenek (Jaddah shahihah) [R04-7] [R04-8] [R04-9] [R04-10] [R04-18]
 | Kondisi | Bagian |
 |---------|-------|
 | Tidak ada ibu | **1/6**, satu atau lebih nenek berbagi rata |
@@ -79,7 +79,7 @@ Ibu tidak pernah terhijab hirman. Ibu menghijab semua nenek (dari pihak ibu dan 
 Dalil: hadits al-Mughirah dan Muhammad bin Maslamah, Rasulullah ﷺ memberi nenek 1/6 (riwayat Abu Dawud, Tirmidzi).
 
 **Hajb atas nenek:**
-- **Ibu** menghijab semua nenek.
+- **Ibu** menghijab semua nenek, disepakati keempat madzhab [R04-18].
 - **Ayah** menghijab nenek dari pihak ayah (yang bernasab melalui dia); **tidak** menghijab nenek dari pihak ibu.
 - **Kakek** menghijab nenek yang melalui dia (ibunya kakek); tidak menghijab ibunya ayah.
 - **Nenek yang lebih dekat menghijab nenek yang lebih jauh**:
@@ -180,6 +180,7 @@ Kode: **[Q]** Al-Qur'an · **[H]** Hadits · **[A]** Atsar sahabat · **[IJ]** I
 | R04-15 | Saudari sebapak hanya diashabahkan yang sederajat | RDH | Raudhah 6/16 · shamela:499/2305 | «ولا يعصب الأخت إلا من في درجتها بخلاف بنت الابن، فإنه يعصبها من هو أسفل منها» |
 | R04-16 | Saudara seibu dan lima kekhususannya | Q + RDH | An-Nisa' 12 quran:4:12 · RDH 6/16 (Bab 1) · shamela:499/2305 | «لواحدهم السدس ذكرا كان أو أنثى، وللاثنين فصاعدا الثلث يقسم بين ذكورهم وإناثهم بالسوية» dan «أولاد الأم يخالفون غيرهم في خمسة أشياء» |
 | R04-17 | Qira'ah «من أم» pada ayat kalalah | A | Qira'ah Sa'd bin Abi Waqqash (syadz): «وله أخ أو أخت من أم», diriwayatkan al-Baihaqi, BHQ 6/379 (ed. 'Ilmiyyah) · shamela:7861/14190 | Menjelaskan bahwa saudara di An-Nisa' 12 adalah saudara seibu; maknanya disepakati. |
+| R04-18 | Ibu menghijab semua nenek, dari pihak ibu maupun ayah | RDH | Raudhah 6/26 (Bab 4, al-Hajb) · shamela:499/2315. Dipisah dari R04-9 (keputusan pemilik 2026-12-30) karena khilaf K04-1 hanya antar-nenek | «فالأم تحجب كل جدة سواء كان من جهتها، أو من جهة الأب» |
 
 
 ## Nukilan Lintas-Madzhab (verifikasi Shamela 2026-09-29)
@@ -213,6 +214,9 @@ Nukilan kitab [HNB] al-Mughni, [HNF] al-Mabsuth / Tuhfat al-Muluk (matan Hanafi,
 | R04-16 | [HNB] | Mughni 6/268, 6/278 · shamela:8463/2590 shamela:8463/2600 | «إلا ولد الأم، فإن ذكرهم وأنثاهم سواء؛ لأنهم يرثون بالرحم»; ayat «فهم شركاء في الثلث» |
 | R04-16 | [HNF] | Mabsuth 29/154 · shamela:5423/5911 | «للواحد منهم السدس ذكرا كان أو أنثى وللمثنى فصاعدا منهم الثلث بين الذكر والأنثى بالسوية» |
 | R04-16 | [MLK] | 'Iqd 3/1246 · shamela:14594/1244 | «وأما ولد الأم فللواحد السدس، وللاثنين فصاعدًا الثلث، والذكر والأنثى سواء» |
+| R04-18 | [HNB] | Mughni 6/299 · shamela:8463/2621 | «أجمع أهل العلم على أن للجدة السدس إذا لم يكن للميت أم» |
+| R04-18 | [HNF] | Mabsuth 29/169 · shamela:5423/5926; Tuhfat al-Muluk hlm. 256 · shamela:6173/232 | «الأم تحجب الجدات أجمع بالاتفاق سواء كانت من قبلها، أو من قبل الأب»; «والجدات من الجهتين بالأم» |
+| R04-18 | [MLK] | 'Iqd 3/1242 · shamela:14594/1240 | «وتسقط الجدات، من أي جهة كن، بالأم» |
 
 Catatan R04-16: daftar «lima kekhususan» tidak ditemukan sebagai daftar di ketiga kitab; klaim inti (1/6, 1/3, sama rata) sama. Catatan R04-8: hanya bagian «para nenek berbagi 1/6» yang sama ([HNB] Mughni 6/300 · shamela:8463/2622 «أجمع أهل العلم على أن ميراث الجدات السدس، وإن كثرن»; [HNF] Mabsuth 29/167; [MLK] 'Iqd 3/1246). Bagian «nenek dua jalur tetap satu bagian» **berbeda** (K04-3), sehingga R04-8 tetap `tidak`.
 
