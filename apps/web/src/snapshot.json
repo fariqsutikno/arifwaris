@@ -40994,6 +40994,13 @@
    "id": "Kalau {siapa} wafat bersamaan dengan almarhum pertama, harta {siapa} sendiri belum bisa dihitung di sini. Hitung sebagai kasus baru.",
    "ar": null,
    "versiTerbit": 873
+  },
+  {
+   "kunci": "narasi.taqdir.judul.kemungkinan_jika",
+   "halaman": "narasi",
+   "id": "Kemungkinan {nomor}, jika {kemungkinan}",
+   "ar": null,
+   "versiTerbit": 873
   }
  ]
 }

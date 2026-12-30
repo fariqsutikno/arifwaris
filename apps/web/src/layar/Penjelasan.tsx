@@ -31,7 +31,7 @@ export function daftarBabDari(kasus: Kasus, tampil: HasilTampil, bahasa: Bahasa 
   }
   if ((tampil.jenis === 'taqdir' || tampil.jenis === 'menunggu') && tampil.hasil.status === 'OK') {
     return jelaskanTaqdir(tampil.hasil, kasus.graf, opsiNarasi(kasus.graf)).daftarBagian
-      .flatMap(bagian => bagian.daftarBab.map(bab => ({ judulBagian: bagian.judul, awalanBaris: `${bab.judul} · `, bab })));
+      .flatMap(bagian => bagian.daftarBab.map(bab => ({ judulBagian: bagian.judul, awalanBaris: `${bab.judulLepas ?? bab.judul} · `, bab })));
   }
   if (tampil.jenis === 'gharqa' && (tampil.hasil.status === 'OK' || tampil.hasil.status === 'MAUQUF') && kasus.gharqa) {
     // Ditahan: "Harta X" berulang di tiap skenario urutan (bagian sesudah pembukaan), jadi urutannya ikut disebut.

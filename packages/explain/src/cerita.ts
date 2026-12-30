@@ -14,7 +14,11 @@ import { istilah, istilahNarasi, type IdIstilah } from './terms.js';
 
 /** Kolom tabel faraidh yang dibahas bab ini, untuk penyorotan di UI (tidak memengaruhi narasi). */
 export type KolomBab = 'ahliWaris' | 'bagian' | 'ashl' | 'penyesuaian' | 'tashih' | 'nominal';
-export interface Bab { judul: string; daftarBaris: BarisPenjelasan[]; kolom?: KolomBab }
+export interface Bab {
+  judul: string; daftarBaris: BarisPenjelasan[]; kolom?: KolomBab;
+  /** Judul yang tetap bermakna bila satu barisnya dibaca lepas dari babnya (rincian orang). */
+  judulLepas?: string;
+}
 
 export function babCerita(konteks: Konteks): Bab[] {
   return [babHarta, babAhliWaris, babBagian, babPenyebut, babPenyesuaian, babPembulatan, babSisaHakDariKonteks, babHasil]

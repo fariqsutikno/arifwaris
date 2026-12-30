@@ -68,14 +68,17 @@ function kemungkinan(hasil: TaqdirOk, graf: GrafKeluarga, sebut: Sebut, penyusun
   const langkahDunia = hasil.jejak.filter(langkah => langkah.jenis === 'TAQDIR_DUNIA');
   const daftarBab = hasil.daftarDunia.map((dunia, indeks) => {
     const juzSahm = hasil.jamiah / dunia.masalah;
+    const nomor = String(indeks + 1);
+    const keadaan = teksTaqdir(penyusun, graf, dunia.taqdir, sebut, hasil.ruleset);
     const daftarBaris: BarisPenjelasan[] = [
-      buatBaris(taqdir(penyusun, 'dunia.jika', { kemungkinan: teksTaqdir(penyusun, graf, dunia.taqdir, sebut, hasil.ruleset) }), [], Object.keys(dunia.taqdir)),
+      buatBaris(taqdir(penyusun, 'dunia.jika', { kemungkinan: keadaan }), [], Object.keys(dunia.taqdir)),
       buatBaris(taqdir(penyusun, 'dunia.masalah', {
         masalah: dunia.masalah, jamiah: hasil.jamiah, juz_sahm: istilahNarasi(penyusun, 'juz-as-sahm'), nilai: juzSahm,
       }), langkahDunia[indeks]?.refs ?? []),
       ...Object.entries(dunia.saham).map(([id, saham]) => buatBaris(kalimat`${sebutPenerima(penyusun, id, sebut)}: ${saham}/${hasil.jamiah}.`, [], [id])),
     ];
-    return { judul: teksKamus(penyusun, 'narasi.taqdir.judul.kemungkinan', { nomor: String(indeks + 1) }), daftarBaris };
+    const judulLepas = teksKamus(penyusun, 'narasi.taqdir.judul.kemungkinan_jika', { nomor, kemungkinan: keadaan.map(potongan => potongan.teks).join('') });
+    return { judul: teksKamus(penyusun, 'narasi.taqdir.judul.kemungkinan', { nomor }), judulLepas, daftarBaris };
   });
   return { judul: teksKamus(penyusun, 'narasi.taqdir.judul.semua_kemungkinan'), daftarBab };
 }

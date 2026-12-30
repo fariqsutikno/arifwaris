@@ -119,3 +119,12 @@ it('6. rincian munasakhat: ashabah di harta pertama, dzawil arham di harta kedua
   expect(rincian).toMatch(/dzawil arham/i);
   expect(rincian).not.toContain('Sisa (ashabah)');
 });
+
+it('7. "Kenapa segitu?" menyebut tiap angka untuk kemungkinan yang mana', () => {
+  tampilkan(janin(dasar(['ISTRI', 'ANAK_LK'], 800n)));
+  fireEvent.click(screen.getAllByRole('button', { name: /Istri/ })[0]!);
+  const angkaKemungkinan = [...screen.getByRole('dialog').querySelectorAll('.syarat-modal li')]
+    .map(satu => satu.textContent!).filter(teks => teks.startsWith('Kemungkinan'));
+  expect(angkaKemungkinan).toHaveLength(4);
+  for (const teks of angkaKemungkinan) expect(teks).toMatch(/^Kemungkinan \d, jika janin .+ · Istri: \d+\/\d+\./);
+});
