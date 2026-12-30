@@ -8,7 +8,7 @@ Sekarang fokus ke bagian isian. Jangan mengerjakan daftar ini tanpa dibahas; mas
 2. "Kenapa segitu?" di kasus janin hanya deretan angka ("Istri: 54/216. Istri: 27/216. …") tanpa menyebut tiap angka untuk kemungkinan yang mana.
 3. ~~Janin disebut "Anak laki-laki" di judul Hasil, subteks barisnya, avatar "L", dan kepala jendela penjelasan.~~ (selesai 2026-12-30)
 4. ~~Orang hilang (mafqud) ditulis "Tidak mewarisi", padahal bagiannya menunggu kepastian.~~ (selesai 2026-12-30)
-5. Rincian munasakhat menulis "Sisa (ashabah)" untuk dzawil arham.
+5. ~~Rincian munasakhat menulis "Sisa (ashabah)" untuk dzawil arham.~~ (selesai 2026-12-30)
 6. Pembuka kisah "turun dari ahli waris yang masih menunggu" kurang tepat bila sebabnya mitra yang masih hidup dengan bagian dari almarhum lain.
 7. Kolom "Janin: sudah wafat" sebaiknya "lahir tidak hidup".
 

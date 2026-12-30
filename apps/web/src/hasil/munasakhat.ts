@@ -2,7 +2,7 @@
 // dan kolom penggabungan jami'ah (KB 12.3). Angka dari engine: tabel tiap mayit (daftarLangkah) dan jejak MUNASAKHAT;
 // di sini hanya dirangkai. Jami'ah akhir dicocokkan ke hasil engine; beda = throw (invarian), bukan lanjut diam-diam.
 
-import type { IdOrang, LangkahJejak } from '@waris/engine';
+import type { IdOrang, LangkahJejak, StatusOrang } from '@waris/engine';
 import { babakRantai, isSekelompok, kelompokWafat, type BabakRantai } from '@waris/explain';
 import { penyebutAkhir } from '../format';
 import type { HasilMunasakhatOk } from '@waris/latihan';
@@ -14,6 +14,8 @@ export interface BagianLangkah {
   /** Saham orang ini di mas'alah mayit langkah ini. */
   saham: bigint;
   fardh: { n: bigint; d: bigint } | undefined;
+  /** Kedudukannya terhadap mayit langkah ini; bisa beda dari kedudukannya terhadap mayit lain (ashabah di satu, dzawil arham di lain). */
+  status: StatusOrang | undefined;
   /** Rupiah dari langkah ini saja (dibulatkan ke bawah ke satuan pembulatan). */
   nominal: bigint;
   /** Orang ini juga wafat sebelum pembagian: bagiannya dibagi lagi di langkah ke-n (mulai 1). */
@@ -74,7 +76,7 @@ type BagianMasalah = Omit<BagianLangkah, 'nominal' | 'diteruskanDiLangkah'>;
 /** Mas'alah satu babak dan bagian tiap penerimanya, sebelum dirupiahkan. */
 function masalahBabak({ mayit, daftarLangkah, tharif, gabung }: BabakRantai): { masalah: bigint; bagian: BagianMasalah[] } {
   const penerima = daftarLangkah.map(langkah => langkah.hasil.tabel.baris.flatMap(baris => Object.entries(baris.perOrang)
-    .filter(([, orang]) => orang.saham > 0n).map(([id, orang]) => ({ id, saham: orang.saham, fardh: baris.fardh }))));
+    .filter(([, orang]) => orang.saham > 0n).map(([id, orang]) => ({ id, saham: orang.saham, fardh: baris.fardh, status: langkah.hasil.statusOrang[id] }))));
   const sendiri = penyebutAkhir(daftarLangkah[0]!.hasil.tabel);
   // Tilad yang punya tharif diperbesar dulu: penggabungan tharif pertama berangkat dari mas'alah tilad-nya.
   const diJejak = tharif[0] ? tharif[0].jamiah / tharif[0].wafqMasalah : gabung?.masalah ?? sendiri;
@@ -88,7 +90,7 @@ function masalahBabak({ mayit, daftarLangkah, tharif, gabung }: BabakRantai): { 
     if (saham === 0n) return [];
     const langsung = penerima[0]!.find(satu => satu.id === idOrang);
     const lewat = daftarLangkah.slice(1).filter((_, urutan) => penerima[urutan + 1]!.some(satu => satu.id === idOrang)).map(langkah => langkah.mayit);
-    return [{ id: idOrang, saham, fardh: langsung?.fardh, lewat, isLangsung: !!langsung }];
+    return [{ id: idOrang, saham, fardh: langsung?.fardh, status: langsung?.status, lewat, isLangsung: !!langsung }];
   });
   const total = Object.values(gabung.rincian).reduce((jumlah, rincian) => jumlah + rincian.dariMayit, 0n);
   if (total !== gabung.masalah) throw new Error(`invarian munasakhat: Σ saham mas'alah ${mayit} ${total} ≠ ${gabung.masalah}`);

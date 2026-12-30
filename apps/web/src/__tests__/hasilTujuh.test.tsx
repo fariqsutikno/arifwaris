@@ -107,3 +107,15 @@ describe('5. kotak pohon di langkah terakhir tidak lagi "?"', () => {
     expect(isi).not.toContain('?');
   });
 });
+
+it('6. rincian munasakhat: ashabah di harta pertama, dzawil arham di harta kedua', () => {
+  // Saudari almarhum = bibi dari ayah bagi anak perempuannya.
+  const awal = dasar(['ANAK_PR', 'SAUDARI_KANDUNG'], 800n);
+  const tanpaOrangTua = { ...awal, graf: { ...awal.graf, orang: Object.fromEntries(Object.entries(awal.graf.orang)
+    .map(([id, o]) => [id, o.penghubung ? { ...o, statusHidup: 'wafat' as const } : o])) } };
+  const wadah = tampilkan(terapkanKeadaan(tanpaOrangTua, anak(awal)[0]!, { jenis: 'wafatSesudah', hartaSudahDibagi: false }));
+  fireEvent.click(screen.getByRole('button', { name: /^2\. / }));
+  const rincian = wadah.querySelector('.ubin-urutan')!.textContent;
+  expect(rincian).toMatch(/dzawil arham/i);
+  expect(rincian).not.toContain('Sisa (ashabah)');
+});
