@@ -4,7 +4,7 @@ Keputusan pemilik 2026-12-25: masalah di layar Hasil **ditampung dulu di sini**,
 Sekarang fokus ke bagian isian. Jangan mengerjakan daftar ini tanpa dibahas; masalah baru di Hasil ditambahkan ke sini.
 
 ## Bisa menyesatkan
-1. Kotak pohon di langkah terakhir masih "?" untuk dzawil arham dan kasus janin, padahal teks sudah menyebut angkanya.
+1. ~~Kotak pohon di langkah terakhir masih "?" untuk dzawil arham dan kasus janin, padahal teks sudah menyebut angkanya.~~ (selesai 2026-12-30)
 2. "Kenapa segitu?" di kasus janin hanya deretan angka ("Istri: 54/216. Istri: 27/216. …") tanpa menyebut tiap angka untuk kemungkinan yang mana.
 3. ~~Janin disebut "Anak laki-laki" di judul Hasil, subteks barisnya, avatar "L", dan kepala jendela penjelasan.~~ (selesai 2026-12-30)
 4. ~~Orang hilang (mafqud) ditulis "Tidak mewarisi", padahal bagiannya menunggu kepastian.~~ (selesai 2026-12-30)

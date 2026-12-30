@@ -1,11 +1,12 @@
 // Tujuh hal di layar Hasil yang bisa menyesatkan (docs/qa/tampungan-masalah-hasil.md).
-import { render, screen } from '@testing-library/react';
+import { fireEvent, render, screen } from '@testing-library/react';
 import { beforeEach, describe, expect, it } from 'vitest';
 import type { KunciAhliWaris } from '@waris/engine';
 import { tambahAhliWaris } from '../checklist';
 import { kasusBaru, type Kasus } from '../kasus';
 import { terapkanKeadaan } from '../keadaanOrang';
 import { Hasil } from '../layar/Hasil';
+import { isian, jawabSisanya, tambahDzawil } from './fixtures/isian';
 
 beforeEach(() => localStorage.clear());
 
@@ -81,5 +82,28 @@ describe('4. yang pasti tidak mendapat bagian tidak disebut ditahan', () => {
     const wadah = tampilkan(terapkanKeadaan(awal, idSaudara, { jenis: 'hilang' }));
     expect(daftarDitahan(wadah)).toEqual([]);
     expect(kotak(wadah, idSaudara)).toContain('Terhalang');
+  });
+});
+
+/** Isi pecahan kotak pohon pada langkah terakhir mode Langkah demi langkah. */
+const kotakLangkahTerakhir = () => {
+  fireEvent.click(screen.getByRole('button', { name: /Langkah demi langkah/ }));
+  fireEvent.keyDown(document.body, { key: 'End' });
+  const pohon = document.querySelector('.langkah-demi-langkah .pohon-hasil');
+  return pohon && [...pohon.querySelectorAll('.frac, .alasan-node')].map(satu => satu.textContent);
+};
+
+describe('5. kotak pohon di langkah terakhir tidak lagi "?"', () => {
+  it('janin: bagian pasti dan keterangan ditahan', () => {
+    tampilkan(janin(dasar(['ISTRI', 'ANAK_LK'], 800n)));
+    expect(kotakLangkahTerakhir()).toEqual(['1/8', 'Bagian ditahan', 'Bagian ditahan']);
+  });
+  it('dzawil arham', () => {
+    const awal = jawabSisanya(isian({ ayah: 'wafat', ibu: 'wafat', pasangan: true }));
+    const { kasus } = tambahDzawil(awal, 'bibiDariAyah');
+    tampilkan({ ...kasus, tirkah: tirkah(800n), saya: null, pintu: 'baru' });
+    const isi = kotakLangkahTerakhir()!;
+    expect(isi).toContain('1/4');
+    expect(isi).not.toContain('?');
   });
 });

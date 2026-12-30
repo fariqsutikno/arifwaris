@@ -94,7 +94,9 @@ export function LangkahDemiLangkah({ linimasa: linimasaAsli, babak, ringkasanAkh
   // Bagian dan rupiah di pohon baru tampil setelah kolomnya terisi di tabel (HSL-053): jawaban tak boleh mendahului pertanyaannya.
   useEffect(() => {
     const pohonTerakhir = visualTerakhir(linimasa, urutan, semua ? urutan.length - 1 : indeks, 'pohon');
-    const kolomTerbuka = semua ? undefined : kolomPohonTerbuka(linimasa, urutan, indeks);
+    // Linimasa tanpa tabel (dzawil arham, taqdir, gharqa) tak pernah "membuka kolom": di langkah terakhir pohon memakai keadaan akhir.
+    const sudahTuntas = semua || (linimasa.tabel.length === 0 && indeks === urutan.length - 1);
+    const kolomTerbuka = sudahTuntas ? undefined : kolomPohonTerbuka(linimasa, urutan, indeks);
     setLangkah({ peran: new Map(Object.entries(pohonTerakhir?.sorot ?? {})), kolom: undefined, panah: pohonTerakhir ? panahLangkah(linimasa, urutan[indeks]!, dataPeran, indeks) : [], ketukan: indeks, ...(kolomTerbuka && { kolomTerbuka }) });
   }, [linimasa, urutan, indeks, semua, dataPeran, setLangkah]);
   useEffect(() => () => setLangkah(null), [setLangkah]);
