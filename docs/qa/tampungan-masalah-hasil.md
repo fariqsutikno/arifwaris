@@ -49,3 +49,9 @@ Sekarang fokus ke bagian isian. Jangan mengerjakan daftar ini tanpa dibahas; mas
 - Ibu dari anak yang wafat belakangan disebut "Kerabat" di daftar penerima.
 - "Beberapa anak perempuan" berdampingan dengan "dua anak perempuan" di tabel kemungkinan membingungkan.
 - Sel janin "—" di tabel kemungkinan, walau angkanya bisa ditentukan.
+
+## Tambahan 2026-12-30 (terlihat saat membereskan tujuh butir)
+- Wafat bersamaan: kotak pohon menampilkan pecahan janggal ("183333/800000").
+- Wafat bersamaan + orang hilang: baris "Sisa: dzawil arham / baitul mal" tampil dengan Rp 0, padahal sisanya ditahan.
+- Langkah demi langkah: janin dan anak sudah tertulis "Bagian ditahan" sejak langkah 1, sebelum dihitung.
+- HP: kolom Nominal di rincian munasakhat tergulung ke samping.
