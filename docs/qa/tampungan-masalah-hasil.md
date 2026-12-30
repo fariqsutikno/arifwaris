@@ -6,7 +6,7 @@ Sekarang fokus ke bagian isian. Jangan mengerjakan daftar ini tanpa dibahas; mas
 ## Bisa menyesatkan
 1. Kotak pohon di langkah terakhir masih "?" untuk dzawil arham dan kasus janin, padahal teks sudah menyebut angkanya.
 2. "Kenapa segitu?" di kasus janin hanya deretan angka ("Istri: 54/216. Istri: 27/216. …") tanpa menyebut tiap angka untuk kemungkinan yang mana.
-3. Janin disebut "Anak laki-laki" di judul Hasil, subteks barisnya, avatar "L", dan kepala jendela penjelasan.
+3. ~~Janin disebut "Anak laki-laki" di judul Hasil, subteks barisnya, avatar "L", dan kepala jendela penjelasan.~~ (selesai 2026-12-30)
 4. ~~Orang hilang (mafqud) ditulis "Tidak mewarisi", padahal bagiannya menunggu kepastian.~~ (selesai 2026-12-30)
 5. Rincian munasakhat menulis "Sisa (ashabah)" untuk dzawil arham.
 6. Pembuka kisah "turun dari ahli waris yang masih menunggu" kurang tepat bila sebabnya mitra yang masih hidup dengan bagian dari almarhum lain.
@@ -45,7 +45,7 @@ Sekarang fokus ke bagian isian. Jangan mengerjakan daftar ini tanpa dibahas; mas
 - Cetak pohon dengan ±54 orang: hurufnya kecil. Ctrl+P saat layar penuh mencetak halaman Hasil, bukan pohonnya.
 - Catatan KHI membaca silsilah tanpa menyaring orang yang dikandung sesudah almarhum wafat.
 - ~~Harta belum diisi dan ada janin: Hasil bercap "Pasti" dan berjudul "Ini pembagiannya", padahal 2/3 harta ditahan.~~ (selesai 2026-12-30)
-- Judul "2 Anak laki-laki" padahal salah satunya masih janin.
+- ~~Judul "2 Anak laki-laki" padahal salah satunya masih janin.~~ (selesai 2026-12-30)
 - Ibu dari anak yang wafat belakangan disebut "Kerabat" di daftar penerima.
 - "Beberapa anak perempuan" berdampingan dengan "dua anak perempuan" di tabel kemungkinan membingungkan.
 - Sel janin "—" di tabel kemungkinan, walau angkanya bisa ditentukan.

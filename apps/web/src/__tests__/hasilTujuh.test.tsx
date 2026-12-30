@@ -52,3 +52,14 @@ describe('2. orang hilang tidak ditulis "Tidak mewarisi"', () => {
     expect(kotak(tampilkan(kasus), anak(kasus)[1]!)).toContain('Bagian ditahan');
   });
 });
+
+describe('3. janin disebut Janin, tanpa lambang kelamin', () => {
+  it('judul kasus, baris daftar, dan penanda', () => {
+    const kasus = janin(dasar(['ISTRI', 'ANAK_LK'], 800n));
+    const wadah = tampilkan(kasus);
+    expect(wadah.querySelector('.nama-kasus')!.textContent).toBe('Istri, Anak laki-laki, Janin');
+    const baris = [...wadah.querySelectorAll('.baris-bagian')].find(satu => satu.querySelector('.nama-bagian')!.textContent!.startsWith('Janin'))!;
+    expect(baris.querySelector('.nama-bagian')!.textContent).toBe('Janin');
+    expect(baris.querySelector('.penanda-kelamin')!.textContent).toBe('');
+  });
+});

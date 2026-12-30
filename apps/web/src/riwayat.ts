@@ -105,8 +105,14 @@ function namaKerabat(kasus: Kasus): string {
 /** "Istri, 2 Anak perempuan, Ayah" dan "Rp 120.000.000" (atau "Data belum lengkap"). */
 export function ringkasKasus(kasus: Kasus): { judul: string; keterangan: string; lengkap: boolean } {
   const isian = hitungIsian(kasus.graf, kasus.graf.idPewaris);
-  const berperan = Object.entries(isian).map(([kunci, daftar]) =>
-    [LABEL_SEHARI[kunci as KunciAhliWaris] ?? jenisDari(kunci as KunciAhliWaris)?.label ?? kunci, daftar!.length] as const);
+  // [R13-3] janin memegang peran anak/saudara di engine, tetapi kelaminnya belum diketahui: disebut "Janin".
+  const adalahJanin = (id: string) => kasus.graf.orang[id]!.statusHidup === 'dalamKandungan';
+  const jumlahJanin = Object.values(isian).flat().filter(id => adalahJanin(id!)).length;
+  const berperan = [
+    ...Object.entries(isian).map(([kunci, daftar]) =>
+      [LABEL_SEHARI[kunci as KunciAhliWaris] ?? jenisDari(kunci as KunciAhliWaris)?.label ?? kunci, daftar!.filter(id => !adalahJanin(id)).length] as const),
+    [t('hitung.nama.janin'), jumlahJanin] as const,
+  ].filter(([, banyak]) => banyak > 0);
   const sebut = (daftar: Array<readonly [string, number]>) =>
     daftar.map(([label, banyak]) => (banyak > 1 ? `${angka(String(banyak))} ${label}` : label)).join(t('hitung.teks'));
   // Tanpa ahli waris berperan: dzawil arham penerima (nama, atau hubungannya bila tak bernama); tanpa mereka, nama yang diisi (PRK-005).

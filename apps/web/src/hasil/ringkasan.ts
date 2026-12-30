@@ -78,7 +78,7 @@ export interface RingkasanHasil {
   daftarSisaKeluar: Array<{ id: string; saham: bigint; nominal: bigint; judul: string; keterangan: string; dari?: string; ditahan?: true; /** Gharqa: seperti `Penerima.rincian`. */ rincian?: string }>;
   tentang: TentangKasus;
   statusOrang: Record<IdOrang, StatusOrang>;
-  /** Untuk penanda L/P di tabel dan daftar; khuntsa tidak tercantum (jenis kelaminnya belum pasti). */
+  /** Untuk penanda L/P di tabel dan daftar; khuntsa dan janin tidak tercantum (jenis kelaminnya belum pasti). */
   jenisKelamin: Record<IdOrang, 'L' | 'P'>;
   /** Taqdir/gharqa: harta (rupiah) yang ditahan dan siapa yang menunggu. */
   ditahan?: { nominal: bigint; orang: OrangDitahan[] };
@@ -99,10 +99,13 @@ export function ringkas(kasus: Kasus, tampil: HasilTampil): RingkasanHasil {
 }
 
 const jenisKelaminDari = (graf: GrafKeluarga): RingkasanHasil['jenisKelamin'] =>
-  Object.fromEntries(Object.values(graf.orang).filter(orang => !orang.khuntsa).map(orang => [orang.id, orang.jenisKelamin]));
+  Object.fromEntries(Object.values(graf.orang).filter(orang => !orang.khuntsa && orang.statusHidup !== 'dalamKandungan').map(orang => [orang.id, orang.jenisKelamin]));
 
 /** Peran di bawah nama ("Istri"), kecuali namanya memang sudah peran itu. */
 export const peranDari = (orang: Pick<Penerima, 'nama' | 'kunci'>): string | undefined => {
+  // [R13-3] kelamin janin belum diketahui: peran yang dipinjamkan ke engine ("Anak laki-laki") tidak ditulis.
+  const janin = t('hitung.nama.janin');
+  if (orang.nama === janin || orang.nama.startsWith(`${janin} `) || orang.nama.includes(`(${janin})`)) return undefined;
   const label = orang.kunci && jenisDari(orang.kunci)?.label;
   return label && !orang.nama.startsWith(label) ? label : undefined;
 };
