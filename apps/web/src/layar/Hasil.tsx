@@ -38,7 +38,7 @@ import { rantaiMunasakhat } from '../hasil/munasakhat';
 import { lengkapiPenerimaMunasakhat } from '../hasil/penerimaMunasakhat';
 import { PohonHasil } from '../hasil/PohonHasil';
 import { tahunWafat as tahunWafatKasus, waktuMeninggal } from '../penandaMeninggal';
-import { daftarKartu } from '../isian/pertanyaan';
+import { daftarKartu, kurangKarenaMazhab } from '../isian/pertanyaan';
 import { tambahAnakBernama } from '../isian/perubahan';
 import { namaSingkat, sebutanAlmarhum } from '../keadaanOrang';
 import { DialogTambahAnak } from './DialogTambahAnak';
@@ -131,6 +131,8 @@ const JEDA_SIMPAN_DETIK_MS = 5000;
 
 export function Hasil({ kasus, idSesi, tujuan, kirim, saatDikerjakan, soal, urutanLatihan, terkunci, hanyaBaca, bagikan, tanpaSimpan, saatHapusKasus, salinan, pita }: Props) {
   const tampil = useMemo(() => jalankan(kasus), [kasus]);
+  const kurangDiMazhab = useMemo(() => kurangKarenaMazhab(kasus), [kasus]);
+  const kembaliKeSyafii = <button type="button" className="tautan-aksi" onClick={() => kirim({ jenis: 'UBAH_KASUS', ubah: k => aturMadzhab(k, 'syafii') })}>{t('hitung.hitung_menurut_syafii')}</button>;
   const tombolUbah = (pertanyaan?: Pertanyaan[]) => <Tombol varian="secondary" onClick={() => kirim(aksiUbahData(kasus, pertanyaan))}>{t('hitung.ubah_data')}</Tombol>;
 
   if (tampil.jenis === 'galat') {
@@ -149,6 +151,19 @@ export function Hasil({ kasus, idSesi, tujuan, kirim, saatDikerjakan, soal, urut
       </main>
     );
   }
+  if (kurangDiMazhab.length > 0) {
+    return (
+      <main className="halaman tumpuk">
+        <div className="kartu kartu-peringatan tumpuk" role="alert">
+          <h1 className="judul-langkah">{t('hitung.bentar_masih_ada_yang_perlu_diisi')}</h1>
+          <p>{t('hitung.madzhab_perlu_data', { nama: namaMadzhab(kasus.madzhab!) })}</p>
+          <ul>{kurangDiMazhab.map(p => <li key={p.id}>{p.teks} {p.kurang}</li>)}</ul>
+          {kembaliKeSyafii}
+        </div>
+        {!hanyaBaca && <Tombol onClick={() => kirim({ jenis: 'KE_LANGKAH', langkah: 3, fokusTanya: kurangDiMazhab[0]!.id })}>{t('hitung.madzhab_lengkapi_data')}</Tombol>}
+      </main>
+    );
+  }
   if ((tampil.jenis === 'taqdir' || tampil.jenis === 'gharqa' || tampil.jenis === 'menunggu')
     && (tampil.hasil.status === 'PERLU_INPUT' || tampil.hasil.status === 'TIDAK_DIDUKUNG' || tampil.hasil.status === 'MAUQUF_SEMUA')) {
     return <PesanKasusKhusus kasus={kasus} hasil={tampil.hasil} kirim={kirim} />;
@@ -162,9 +177,7 @@ export function Hasil({ kasus, idSesi, tujuan, kirim, saatDikerjakan, soal, urut
           {hasil.status === 'PERLU_INPUT'
             ? <ul>{hasil.pertanyaan.map((pertanyaan, indeks) => <li key={indeks}>{teksPertanyaan(kasus, pertanyaan)}</li>)}</ul>
             : <p>{teksTidakDidukung(hasil, kasus.madzhab ?? 'syafii')}</p>}
-          {hasil.status === 'TIDAK_DIDUKUNG' && kasus.madzhab && !hanyaBaca && (
-            <button type="button" className="tautan-aksi" onClick={() => kirim({ jenis: 'UBAH_KASUS', ubah: k => aturMadzhab(k, 'syafii') })}>{t('hitung.hitung_menurut_syafii')}</button>
-          )}
+          {hasil.status === 'TIDAK_DIDUKUNG' && kasus.madzhab && !hanyaBaca && kembaliKeSyafii}
         </div>
         {tombolUbah(hasil.status === 'PERLU_INPUT' ? hasil.pertanyaan : undefined)}
       </main>

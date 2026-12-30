@@ -9,6 +9,7 @@ import { jalankan } from '@waris/latihan';
 import { kasusBaru, type Kasus } from '../../kasus';
 import { aturHilang, aturKhuntsa, jawabPilihan, rapikanOrang } from '../perubahan';
 import { gabungKejadian } from '../waktuWafat';
+import { kurangKarenaMazhab } from '../pertanyaan';
 import { centangHamil, isi, lengkapi, pecahan, semua } from './keluargaUji';
 
 const PW = 'PEWARIS';
@@ -223,12 +224,19 @@ describe('gabungan', () => {
 });
 
 describe('temuan', () => {
-  // T1: mazhab dipilih di layar Hasil; pertanyaan yang baru relevan belum dijawab tetapi angka tetap keluar.
-  it.fails('ganti mazhab tidak menghasilkan angka selagi ada pertanyaan belum dijawab', () => {
+  // T1: angka ditahan layar Hasil (lihat kurangKarenaMazhab) selagi ada yang baru perlu ditanya di mazhab terpilih.
+  it('ganti mazhab menagih orang yang baru diperlukan [K04-2]', () => {
     const k = keluarga('L', ['ayah', 'AYAH'], ['ibu', 'IBU', 'sebelum'], ['anak', 'ANAK_LK']);
-    const kasus = denganMadzhab(k, 'hanbali');
-    const belum = semua(kasus).filter(p => p.kurang !== null).map(p => p.id); // ['kakekNenek:PEWARIS']
-    if (belum.length) expect(hitung(k, 'hanbali')).not.toMatch(/anak=/);
+    const kurang = (madzhab: Ruleset) => kurangKarenaMazhab({ ...denganMadzhab(k, madzhab), jenisKasus: 'nyata' }).map(p => p.id);
+    expect(kurang('hanbali')).toEqual(['kakekNenek:PEWARIS']);
+    expect([kurang('syafii'), kurang('maliki')]).toEqual([[], []]);
+    expect(kurangKarenaMazhab({ ...denganMadzhab(k, 'hanbali'), jenisKasus: 'latihan' })).toEqual([]);
+  });
+
+  // Akibat T3: kakek yang terhalang ayah ditolak gerbang [HNF], jadi isian mengira ia masih perlu ditanya.
+  it.fails('[hanafi] tidak menagih kakek yang terhalang ayah', () => {
+    const k = keluarga('L', ['ayah', 'AYAH'], ['ibu', 'IBU', 'sebelum'], ['anak', 'ANAK_LK']);
+    expect(kurangKarenaMazhab(denganMadzhab(k, 'hanafi'))).toEqual([]);
   });
 
   // T2: [K04] ibu menghijab semua nenek tanpa khilaf (KB 4.8), tetapi hajb.ts:83 memberi rujukan R04-9.

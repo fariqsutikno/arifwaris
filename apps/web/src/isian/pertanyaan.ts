@@ -786,6 +786,18 @@ function tanyaSebabWafat(l: Lembar, calon: IdOrang[]): void {
 
 // ─── Kelengkapan ──────────────────────────────────────────────────────────────
 
+/**
+ * Pertanyaan yang belum dijawab karena baru penting di mazhab terpilih, mis. nenek dari ayah saat ayah hidup di mazhab
+ * Hanbali [K04-2]. Selama masih ada, angkanya bisa salah. Soal latihan tidak ditanya: orangnya memang hanya yang tertulis.
+ */
+export function kurangKarenaMazhab(kasus: Kasus): Pertanyaan[] {
+  if (kasus.jenisKasus !== 'nyata' || !kasus.madzhab || kasus.madzhab === 'syafii') return [];
+  const { madzhab: _terpilih, ...menurutSyafii } = kasus;
+  const belumDijawab = (menurut: Kasus) => daftarKartu(menurut).flatMap(kartu => kartu.daftar).filter(p => p.kurang !== null);
+  const jugaKurangDiSyafii = new Set(belumDijawab(menurutSyafii).map(p => p.id));
+  return belumDijawab(kasus).filter(p => !jugaKurangDiSyafii.has(p.id));
+}
+
 /** Satu bacaan untuk bar bawah, syarat lanjut, dan status Periksa. */
 export function ringkasKelengkapan(kasus: Kasus): { sisa: number; pertama: Pertanyaan | null; adaKerabatHidup: boolean } {
   const belum = daftarKartu(kasus).flatMap(kartu => kartu.daftar).filter(p => p.kurang !== null);
