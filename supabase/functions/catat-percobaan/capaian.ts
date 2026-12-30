@@ -3,7 +3,7 @@
 // → bahan_kecakapan → profilKecakapan → tulis `kecakapan_pengguna` → bahan_lencana → evaluasiLencana → tulis `lencana_didapat` + `kemajuan_lencana`.
 // Gagal di sini tidak menggagalkan pencatatan percobaan: pemanggil mencatat ke log, dicoba lagi pada penyelesaian berikutnya.
 import { modulBerkuis } from '../_shared/modulBerkuis.ts';
-import { capaianBaru, evaluasiLencana, MODUL_BERSOAL_HITUNG, MODUL_DARI_BAB_KB, profilKecakapan, rekapLencanaDariBahan, soalKecakapanDariBahan, tulisanLencana } from './penilai.js';
+import { capaianBaru, evaluasiLencana, ketersediaanBab, MODUL_DARI_BAB_KB, profilKecakapan, rekapLencanaDariBahan, soalKecakapanDariBahan, tulisanLencana } from './penilai.js';
 
 // Klien service role; tipe longgar karena fungsi edge tidak memuat tipe supabase-js (lihat hasil-spike-edge.md).
 // deno-lint-ignore no-explicit-any
@@ -19,7 +19,7 @@ export async function perbaruiCapaianPengguna(servis: KlienServis, userId: strin
   if (tersimpan.error) throw new Error(tersimpan.error.message);
   const perModul = (rekap.data.per_modul as Array<{ modul: number; selesai: number; mandiri: { dasar: number; menengah: number; sulit: number }; kuis_jumlah: number; kuis_terbaik: number | null }>)
     .map(baris => ({ modul: baris.modul, selesai: baris.selesai, mandiri: baris.mandiri, kuisJumlah: baris.kuis_jumlah, kuisTerbaik: baris.kuis_terbaik }));
-  const baru = capaianBaru(perModul, modul => ({ adaSoalHitung: MODUL_BERSOAL_HITUNG.includes(modul), adaKuis: berkuis.has(modul) }), tersimpan.data);
+  const baru = capaianBaru(perModul, modul => ketersediaanBab(modul, berkuis.has(modul)), tersimpan.data);
   if (baru.length > 0) {
     const { error } = await servis.from('capaian_bab').upsert(baru.map(naik => ({ user_id: userId, ...naik })), { onConflict: 'user_id,modul,tingkat', ignoreDuplicates: true });
     if (error) throw new Error(error.message);

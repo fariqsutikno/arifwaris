@@ -1,3 +1,4 @@
+import { catatAktivitas } from '../../preferensi';
 import { cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import type { SoalHitung } from '@waris/content';
@@ -27,7 +28,7 @@ describe('halaman Latihan', () => {
     const baris = document.querySelectorAll('.ls-daftar > li');
     expect(baris).toHaveLength(15);
     expect(screen.queryByText('Sedang dipelajari')).toBeNull();
-    expect(baris[7]!.textContent).toContain('Belum ada latihan'); // modul 8: tanpa soal hitung dan tanpa kuis
+    expect(baris[7]!.textContent).toContain('Kuis saja'); // modul 8: tanpa soal hitung
     expect(baris[0]!.textContent).toContain('Kuis saja');
     expect(baris[0]!.querySelector('a')!.getAttribute('href')).toBe('#/latihan/bab/1');
   });
@@ -221,7 +222,8 @@ describe('dialog Beri aku soal', () => {
     await waitFor(() => expect(screen.getByText(/Belum ada soal yang cocok/)).toBeTruthy());
   });
 
-  it('bank tak terhubung: pesan jelas', async () => {
+  it('bank tak terhubung dan bab tanpa soal kurasi: pesan jelas', async () => {
+    catatAktivitas({ jenis: 'pelajaran', kode: '11-1-munasakhat', judul: '', waktu: 1 });
     render(<HalamanLatihan kasusSekarang={null} saatKerjakan={() => {}} muatBank={() => Promise.resolve(null)} />);
     bukaDialog();
     fireEvent.click(dialog().getByRole('button', { name: 'Mulai soal' }));
@@ -237,7 +239,7 @@ describe('dialog Beri aku soal', () => {
     fireEvent.click(d.getByRole('button', { name: 'Pengantar' }));
     fireEvent.click(d.getByRole('button', { name: 'Ujian berwaktu' }));
     fireEvent.click(d.getByRole('button', { name: 'Mulai kuis' }));
-    expect(window.location.hash).toBe('#/latihan/kuis/bab-1');
+    expect(window.location.hash).toBe('#/latihan/kuis/modul-1');
     expect(localStorage.getItem('arif-waris:pilihan:mode-pembahasan')).toBe('akhir');
   });
 

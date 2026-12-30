@@ -3,7 +3,7 @@
 // Memutuskan: satu permintaan menurut prioritas pulihkan → menujuMahir → lanjutan. Murni; dipakai server (akun) dan klien (tamu).
 
 import type { Tingkat } from '@waris/content';
-import { aksiDisarankan, type RekapBab, type TingkatBab } from './penguasaan/tingkatBab.js';
+import { aksiDisarankan, tingkatSoalTerdekat, type RekapBab, type TingkatBab } from './penguasaan/tingkatBab.js';
 import type { HasilSoal } from './penguasaan/tipe.js';
 
 export type AlasanSoalHariIni = 'pulihkan' | 'menujuMahir' | 'lanjutan';
@@ -40,13 +40,16 @@ function untukPulihkan(hasil: readonly HasilSoal[], tanggal: string, zona: strin
 
 function untukMenujuMahir(bab: readonly BabUntukRencana[]): PermintaanSoalHariIni | null {
   const sasaran = [...bab].sort((a, b) => a.modul - b.modul).find(isi => isi.tingkat === TINGKAT_PAHAM && isi.rekap.adaSoalHitung);
-  return sasaran ? { modul: sasaran.modul, tingkat: 'menengah', alasan: 'menujuMahir', kemarin: false } : null;
+  return sasaran ? { modul: sasaran.modul, tingkat: tingkatSoalTerdekat(sasaran.rekap, 'menengah'), alasan: 'menujuMahir', kemarin: false } : null;
 }
 
 function untukLanjutan(bab: readonly BabUntukRencana[], babSedang: number): PermintaanSoalHariIni {
-  const aksi = bab.find(isi => isi.modul === babSedang)?.rekap;
-  const disarankan = aksi ? aksiDisarankan(aksi) : null;
-  return { modul: babSedang, tingkat: disarankan && disarankan !== 'kuis' ? disarankan : 'dasar', alasan: 'lanjutan', kemarin: false };
+  // Bab kuis saja tidak punya soal hitung: ambil bab terdekat sesudahnya yang punya.
+  const sasaran = [...bab].sort((a, b) => a.modul - b.modul).find(isi => isi.modul >= babSedang && isi.rekap.adaSoalHitung);
+  if (!sasaran) return { modul: babSedang, tingkat: 'dasar', alasan: 'lanjutan', kemarin: false };
+  const disarankan = aksiDisarankan(sasaran.rekap);
+  const tingkat = disarankan && disarankan !== 'kuis' ? disarankan : tingkatSoalTerdekat(sasaran.rekap, 'dasar');
+  return { modul: sasaran.modul, tingkat, alasan: 'lanjutan', kemarin: false };
 }
 
 // Kolom `soal_hari_ini.alasan` memuat juga "kemarin" supaya kalimat alasan tetap sama sepanjang hari walau rencananya tak dihitung ulang.

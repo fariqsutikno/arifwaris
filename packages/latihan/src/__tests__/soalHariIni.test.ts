@@ -3,7 +3,7 @@ import { alasanDariTersimpan, alasanTersimpan, hasilSoalDariBaris, rencanaSoalHa
 import type { RekapBab, TingkatBab } from '../penguasaan/tingkatBab.js';
 import type { HasilSoal } from '../penguasaan/tipe.js';
 
-const rekap = (bagian: Partial<RekapBab> = {}): RekapBab => ({ adaSoalHitung: true, adaKuis: false, soalSelesai: 0, mandiri: { dasar: 0, menengah: 0, sulit: 0 }, kuisDikerjakan: 0, kuisTerbaik: null, ...bagian });
+const rekap = (bagian: Partial<RekapBab> = {}): RekapBab => ({ adaSoalHitung: true, tingkatSoal: ['dasar', 'menengah', 'sulit'], adaKuis: false, soalSelesai: 0, mandiri: { dasar: 0, menengah: 0, sulit: 0 }, kuisDikerjakan: 0, kuisTerbaik: null, ...bagian });
 const bab = (modul: number, tingkat: TingkatBab, bagian: Partial<RekapBab> = {}): BabUntukRencana => ({ modul, tingkat, rekap: rekap(bagian) });
 let urut = 0;
 const soal = (bagian: Partial<HasilSoal>): HasilSoal => {
@@ -14,6 +14,10 @@ const soal = (bagian: Partial<HasilSoal>): HasilSoal => {
 const TANGGAL = '2026-12-13';
 
 describe('rencanaSoalHariIni', () => {
+  it('lanjutan: bab kuis saja dilewati, dan tingkatnya yang benar-benar ada', () => {
+    const daftar = [bab(12, 0, { adaSoalHitung: false, tingkatSoal: [] }), bab(13, 0, { tingkatSoal: ['sulit'] })];
+    expect(rencanaSoalHariIni([], daftar, 12, TANGGAL)).toMatchObject({ modul: 13, tingkat: 'sulit', alasan: 'lanjutan' });
+  });
   it('pulihkan: soal dibuka kemarin → soal serupa (modul, label utama, tingkat sama), kemarin = true', () => {
     const dibuka = soal({ predikat: 'dibuka', modul: [4], tingkat: 'menengah', label: ['akdariyyah', 'x'], selesaiPada: '2026-12-12T05:00:00Z' });
     expect(rencanaSoalHariIni([dibuka], [bab(4, 2)], 4, TANGGAL)).toEqual({ modul: 4, tingkat: 'menengah', labelUtama: 'akdariyyah', alasan: 'pulihkan', kemarin: true });

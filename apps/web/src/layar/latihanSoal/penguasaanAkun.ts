@@ -11,7 +11,14 @@ export function gabungDenganServer(perangkat: readonly BabRingkas[], server: Rek
   if (!server) return [...perangkat];
   return perangkat.map(bab => {
     const baris: RekapLatihanServer['perModul'][number] | undefined = server.perModul.find(isi => isi.modul === bab.modul);
-    const rekap = rekapBabDariServer(baris, { adaSoalHitung: bab.rekap.adaSoalHitung, adaKuis: bab.rekap.adaKuis });
+    const rekapServer = rekapBabDariServer(baris, bab.rekap);
+    // Kuis dari soal pelajaran belum terbit di database, jadi hanya tercatat di perangkat; nilai yang lebih baik dipakai.
+    const nilaiKuis = [rekapServer.kuisTerbaik, bab.rekap.kuisTerbaik].filter(nilai => nilai !== null);
+    const rekap = {
+      ...rekapServer,
+      kuisDikerjakan: Math.max(rekapServer.kuisDikerjakan, bab.rekap.kuisDikerjakan),
+      kuisTerbaik: nilaiKuis.length ? Math.max(...nilaiKuis) : null,
+    };
     const tersimpan = Math.max(0, ...server.capaianBab.filter(isi => isi.modul === bab.modul).map(isi => isi.tingkat));
     const tingkat = Math.max(bab.tingkat, tingkatBab(rekap), tersimpan) as TingkatBab;
     const waktuServer = baris?.terakhirPada ? Date.parse(baris.terakhirPada) : null;

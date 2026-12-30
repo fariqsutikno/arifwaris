@@ -5,7 +5,7 @@ import { capaianBaru, rekapBabDariServer, tingkatDariServer, type RekapModulServ
 const modul = (nilai: Partial<RekapModulServer> & { modul: number }): RekapModulServer => ({
   selesai: 0, mandiri: { dasar: 0, menengah: 0, sulit: 0 }, kuisJumlah: 0, kuisTerbaik: null, ...nilai,
 });
-const ada = () => ({ adaSoalHitung: true, adaKuis: false });
+const ada = () => ({ adaSoalHitung: true, tingkatSoal: ['dasar', 'menengah', 'sulit'] as const, adaKuis: false });
 
 describe('tingkat bab dari rekap server', () => {
   it('bab tanpa baris = belum mulai', () => expect(tingkatDariServer(undefined, ada())).toBe(0));
@@ -13,8 +13,8 @@ describe('tingkat bab dari rekap server', () => {
     expect(tingkatDariServer(modul({ modul: 3, selesai: 3, mandiri: { dasar: 3, menengah: 0, sulit: 0 } }), ada())).toBe(2));
   it('nilai kuis hanya berlaku bila bab punya kuis', () => {
     const dasar = modul({ modul: 3, selesai: 6, mandiri: { dasar: 3, menengah: 3, sulit: 0 }, kuisJumlah: 1, kuisTerbaik: 40 });
-    expect(rekapBabDariServer(dasar, { adaSoalHitung: true, adaKuis: true }).kuisTerbaik).toBe(40);
-    expect(tingkatDariServer(dasar, { adaSoalHitung: true, adaKuis: true })).toBe(2);
+    expect(rekapBabDariServer(dasar, { adaSoalHitung: true, tingkatSoal: ['dasar', 'menengah', 'sulit'] as const, adaKuis: true }).kuisTerbaik).toBe(40);
+    expect(tingkatDariServer(dasar, { adaSoalHitung: true, tingkatSoal: ['dasar', 'menengah', 'sulit'] as const, adaKuis: true })).toBe(2);
     expect(tingkatDariServer(dasar, ada())).toBe(3);
   });
 });
@@ -32,7 +32,7 @@ describe('capaianBaru: baris capaian_bab yang perlu ditulis', () => {
       fc.array(fc.record({ modul: fc.integer({ min: 1, max: 15 }), selesai: fc.nat(20), mandiri: fc.record({ dasar: fc.nat(10), menengah: fc.nat(10), sulit: fc.nat(10) }), kuisJumlah: fc.nat(3), kuisTerbaik: fc.option(fc.integer({ min: 0, max: 100 }), { nil: null }) }), { maxLength: 15 }),
       fc.array(fc.record({ modul: fc.integer({ min: 1, max: 15 }), tingkat: fc.integer({ min: 1, max: 4 }) }), { maxLength: 10 }),
       (rekapAcak, sudah) => {
-        const baru = capaianBaru(rekapAcak, () => ({ adaSoalHitung: true, adaKuis: true }), sudah);
+        const baru = capaianBaru(rekapAcak, () => ({ adaSoalHitung: true, tingkatSoal: ['dasar', 'menengah', 'sulit'] as const, adaKuis: true }), sudah);
         return baru.every(b => b.tingkat >= 1 && b.tingkat <= 4 && !sudah.some(s => s.modul === b.modul && s.tingkat === b.tingkat));
       }));
   });

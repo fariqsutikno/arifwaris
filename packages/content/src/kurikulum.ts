@@ -1,6 +1,7 @@
 // Peta kurikulum untuk latihan per bab: satu sumber untuk nomor modul, nama pendek, bab KB → modul, dan level A1–C2.
 // Dipakai @waris/latihan (penguasaan, level) dan layar; SQL menyalin MODUL_DARI_BAB_KB ke tabel `modul_bab_kb`
 // (diuji sama). Nomor modul mengikuti docs/materi-kit/kerangka-kurikulum.md.
+import type { Tingkat } from './soal.js';
 
 export const JUMLAH_MODUL = 15;
 
@@ -27,5 +28,18 @@ export const LEVEL_PELAJAR: readonly LevelPelajar[] = [
   { kode: 'C2', bisa: 'menyelesaikan kasus haml, mafqud, khuntsa, dan gharqa', modul: [13, 14, 15] },
 ];
 
-/** Modul yang punya soal hitung di bank/kurasi (spec 2.1); modul lain hanya kuis atau belum punya latihan. */
-export const MODUL_BERSOAL_HITUNG: readonly number[] = [3, 4, 5, 6, 7, 9, 10, 11, 13, 14];
+/** Tingkat soal hitung yang tersedia di bank per modul (isi `bank_soal_ringkasan`, 2026-12-30); perbarui bila bank dibangun ulang.
+ *  Modul tak tercantum hanya punya kuis. Modul 12 (dzawil arham) ada di bank tetapi tabelnya belum bisa diisi, jadi tidak ditawarkan. */
+export const TINGKAT_SOAL_HITUNG: Readonly<Record<number, readonly Tingkat[]>> = {
+  3: ['dasar'],
+  4: ['dasar', 'menengah', 'sulit'],
+  5: ['dasar', 'menengah', 'sulit'],
+  6: ['menengah', 'sulit'],
+  7: ['dasar', 'menengah', 'sulit'],
+  9: ['sulit'],
+  10: ['menengah', 'sulit'],
+  11: ['menengah', 'sulit'],
+  13: ['sulit'],
+  14: ['sulit'],
+};
+export const MODUL_BERSOAL_HITUNG: readonly number[] = Object.keys(TINGKAT_SOAL_HITUNG).map(Number);

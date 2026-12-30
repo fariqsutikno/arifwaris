@@ -1,7 +1,8 @@
 import { cleanup, fireEvent, render, screen } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import { aturAkunLokal, bacaAntrean } from '../../akun/antrean';
-import { modulTerkunciPaket, soalPaket, SesiKuis } from '../belajar/KuisKonsep';
+import { soalPaket, SesiKuis } from '../belajar/KuisKonsep';
+import { modulPaket } from './paketKuis';
 import { bacaSesiKuisSelesai, bacaSesiKuisTertunda } from './sesiKuisLokal';
 
 beforeEach(() => { localStorage.clear(); aturAkunLokal(null); });
@@ -18,10 +19,10 @@ const jawab = (huruf: string) => {
 
 describe('sesi kuis: tertunda dan selesai di perangkat', () => {
   it('bab KB utuh = kuis bab dengan modul terkunci; paket lain tanpa', () => {
-    expect(modulTerkunciPaket('bab-1')).toBe(1);
-    expect(modulTerkunciPaket('bab-4')).toBe(3);
-    expect(modulTerkunciPaket('acak')).toBeNull();
-    expect(modulTerkunciPaket('campur-5-1.2')).toBeNull();
+    expect(modulPaket('bab-1')).toBe(1);
+    expect(modulPaket('bab-4')).toBe(3);
+    expect(modulPaket('acak')).toBeNull();
+    expect(modulPaket('campur-5-1.2')).toBeNull();
   });
 
   it('menjawab satu soal menyimpan sesi tertunda; Lanjutkan memulihkan soal dan pilihannya', () => {

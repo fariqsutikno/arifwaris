@@ -2,15 +2,16 @@
 // Satu-satunya pintu web ke konten & diksi terbit. Menerima snapshot (bawaan build, atau cache yang dipasang main.tsx
 // sebelum Aplikasi diimpor), memvalidasinya sekali, dan menyerahkan getter sinkron ke komponen. Glosarium = KB bab 15
 // (tetap di repo) + terjemahan Arab dari konten glosarium_ar.
-import { GLOSARIUM, type BarisAhwal, type EntriGlosarium, type IsiKonten, type IsiTeksEdukasi, type JenisKonten, type Modul, type Pelajaran, type SoalHitung } from '@waris/content';
+import { GLOSARIUM, MODUL_DARI_BAB_KB, type BarisAhwal, type EntriGlosarium, type IsiKonten, type IsiTeksEdukasi, type JenisKonten, type Modul, type Pelajaran, type SoalHitung } from '@waris/content';
 import type { DiksiTerbit, KontenTerbit } from '@waris/data';
 import { saringDiksiValid, saringValid, type Snapshot } from '@waris/data/snapshot';
 import bawaan from '../snapshot.json';
-import { gabungMateriSementara, gabungModulSementara } from './materiSementara';
+import { gabungMateriSementara, gabungModulSementara, soalKuisSementara, type SoalKuisBermodul } from './materiSementara';
 
 let terpasang: Snapshot;
 let pelajaranPublik: Pelajaran[] = [];
 let modulPublik: Modul[] = [];
+let soalKuisPublik: SoalKuisBermodul[] = [];
 let perJenis = new Map<JenisKonten, KontenTerbit[]>();
 let diksi = new Map<string, DiksiTerbit>();
 let glosariumTergabung: EntriGlosarium[] = [];
@@ -25,6 +26,12 @@ export function pasangSnapshot(snapshot: Snapshot): void {
   const sedangDipratinjau = new Set((perJenis.get('materi') ?? []).filter(baris => baris.revisiId === 'pratinjau').map(baris => baris.slug));
   pelajaranPublik = gabungMateriSementara(daftarKonten('materi'), sedangDipratinjau);
   modulPublik = gabungModulSementara(daftarKonten('modul'));
+  const kuisTerbit = daftarKonten('soal_kuis').flatMap(soal => {
+    const modul = MODUL_DARI_BAB_KB[soal.bab];
+    return modul === undefined ? [] : [{ ...soal, modul }];
+  });
+  const kodeTerbit = new Set(kuisTerbit.map(soal => soal.kode));
+  soalKuisPublik = [...kuisTerbit, ...soalKuisSementara.filter(soal => !kodeTerbit.has(soal.kode))];
   glosariumTergabung = gabungGlosarium();
   istilahMenurutSinonim = new Map(glosariumTergabung.flatMap(entri => entri.sinonim.map(sinonim => [sinonim, entri] as const)));
 }
@@ -34,7 +41,7 @@ export const daftarKonten = <J extends JenisKonten>(jenis: J): IsiKonten[J][] =>
 
 export const daftarModul = () => modulPublik;
 export const daftarPelajaran = () => pelajaranPublik;
-export const daftarSoalKuis = () => daftarKonten('soal_kuis');
+export const daftarSoalKuis = () => soalKuisPublik;
 export const daftarSoalHitung = () => daftarKonten('soal_hitung');
 export const daftarFaq = () => daftarKonten('faq');
 export const daftarTanyaJawab = () => daftarKonten('tanya_jawab');

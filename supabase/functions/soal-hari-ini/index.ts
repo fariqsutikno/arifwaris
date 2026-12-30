@@ -5,7 +5,7 @@
 // SUPABASE_URL, SUPABASE_ANON_KEY, SUPABASE_SERVICE_ROLE_KEY disediakan Supabase.
 import { createClient } from 'jsr:@supabase/supabase-js@2';
 import { modulBerkuis } from '../_shared/modulBerkuis.ts';
-import { alasanDariTersimpan, alasanTersimpan, hasilSoalDariBaris, JUMLAH_MODUL, MODUL_BERSOAL_HITUNG, MODUL_DARI_BAB_KB, rekapBabDariServer, rencanaSoalHariIni, tingkatBab } from './rencana.js';
+import { alasanDariTersimpan, alasanTersimpan, hasilSoalDariBaris, ketersediaanBab, JUMLAH_MODUL, MODUL_BERSOAL_HITUNG, MODUL_DARI_BAB_KB, rekapBabDariServer, rencanaSoalHariIni, tingkatBab } from './rencana.js';
 
 const CORS = {
   'Access-Control-Allow-Origin': '*',
@@ -87,7 +87,7 @@ async function babUntukRencana(servis: Servis, userId: string) {
   const tersimpan = new Map((rekap.capaian_bab as Array<{ modul: number; tingkat: number }>).map(isi => [isi.modul, isi.tingkat]));
   return Array.from({ length: JUMLAH_MODUL }, (_, indeks) => {
     const modul = indeks + 1;
-    const rekapBab = rekapBabDariServer(perModul.find(baris => baris.modul === modul), { adaSoalHitung: MODUL_BERSOAL_HITUNG.includes(modul), adaKuis: berkuis.has(modul) });
+    const rekapBab = rekapBabDariServer(perModul.find(baris => baris.modul === modul), ketersediaanBab(modul, berkuis.has(modul)));
     return { modul, rekap: rekapBab, tingkat: Math.max(tingkatBab(rekapBab), tersimpan.get(modul) ?? 0) };
   });
 }

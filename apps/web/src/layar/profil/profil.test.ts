@@ -4,7 +4,7 @@ import type { BabRingkas } from '../latihanSoal/penguasaanPerangkat';
 
 const bab = (modul: number, tingkat: 0 | 1 | 2 | 3 | 4, adaLatihan = true): BabRingkas => ({
   modul, tingkat, baru: false, terakhir: null,
-  rekap: { adaSoalHitung: adaLatihan, adaKuis: false, soalSelesai: 0, mandiri: { dasar: 0, menengah: 0, sulit: 0 }, kuisDikerjakan: 0, kuisTerbaik: null },
+  rekap: { adaSoalHitung: adaLatihan, tingkatSoal: ['dasar', 'menengah', 'sulit'], adaKuis: false, soalSelesai: 0, mandiri: { dasar: 0, menengah: 0, sulit: 0 }, kuisDikerjakan: 0, kuisTerbaik: null },
 });
 const semua = (tingkat: (modul: number) => 0 | 1 | 2 | 3 | 4, tanpaLatihan: number[] = []) =>
   Array.from({ length: 15 }, (_, i) => bab(i + 1, tingkat(i + 1), !tanpaLatihan.includes(i + 1)));

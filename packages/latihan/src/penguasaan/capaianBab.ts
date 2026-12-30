@@ -4,7 +4,7 @@
 // Tidak pernah memutuskan penurunan: capaian lama tak disentuh. Murni, tanpa I/O.
 
 import type { Tingkat } from '@waris/content';
-import { tingkatBab, type RekapBab, type TingkatBab } from './tingkatBab.js';
+import { tingkatBab, type KetersediaanBab, type RekapBab, type TingkatBab } from './tingkatBab.js';
 
 /** Satu elemen `per_modul` dari `rekap_latihan`, setelah dipetakan ke camelCase. */
 export interface RekapModulServer {
@@ -14,11 +14,12 @@ export interface RekapModulServer {
   kuisJumlah: number;
   kuisTerbaik: number | null;
 }
-export type KetersediaanBab = Pick<RekapBab, 'adaSoalHitung' | 'adaKuis'>;
 
 export function rekapBabDariServer(baris: RekapModulServer | undefined, ketersediaan: KetersediaanBab): RekapBab {
   return {
-    ...ketersediaan,
+    adaSoalHitung: ketersediaan.adaSoalHitung,
+    tingkatSoal: ketersediaan.tingkatSoal,
+    adaKuis: ketersediaan.adaKuis,
     soalSelesai: baris?.selesai ?? 0,
     mandiri: baris?.mandiri ?? { dasar: 0, menengah: 0, sulit: 0 },
     kuisDikerjakan: baris?.kuisJumlah ?? 0,

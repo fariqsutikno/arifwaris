@@ -63,7 +63,8 @@ export function babTerpilih(pilihan: PilihanDialog, konteks: KonteksBab): number
   if (konteks.kunci !== undefined) return [konteks.kunci];
   const boleh = new Set(konteks.ringkasan.filter(bab => bisaDilatih(bab, pilihan.jenis)).map(bab => bab.modul));
   switch (pilihan.bab) {
-    case 'sedang': return [konteks.babSedang];
+    // Bab kuis saja (mis. dzawil arham) tidak punya soal hitung: lanjut ke bab terdekat sesudahnya yang punya.
+    case 'sedang': return [[...boleh].find(modul => modul >= konteks.babSedang) ?? konteks.babSedang];
     case 'lemah': return babLemah(konteks.ringkasan, pilihan.jenis === 'hitung');
     case 'semua': return konteks.ringkasan.map(bab => bab.modul).filter(modul => boleh.has(modul));
     case 'pilih': return pilihan.babDipilih.filter(modul => boleh.has(modul));
@@ -87,15 +88,25 @@ const sama = (modul: number, tingkat: Tingkat) => (kode: string): boolean => {
 const kodeKurasi = (modul: number, tingkat: Tingkat): string[] =>
   daftarSoalHitung().filter(soal => MODUL_DARI_BAB_KB[soal.bab] === modul && soal.tingkat === tingkat).map(soal => soal.kode);
 
+/** Tingkat yang bisa diminta untuk bab-bab itu: gabungan isi bank dan soal kurasi. */
+export const tingkatBisaDiminta = (daftarRekap: readonly BabRingkas[]): Tingkat[] =>
+  (['dasar', 'menengah', 'sulit'] as const).filter(tingkat => daftarRekap.some(bab => punyaTingkat(bab, tingkat)));
+const punyaTingkat = (bab: BabRingkas, tingkat: Tingkat): boolean =>
+  bab.rekap.adaSoalHitung && (bab.rekap.tingkatSoal.includes(tingkat) || kodeKurasi(bab.modul, tingkat).length > 0);
+
 /** Pilih satu bab (berbobot sama), tingkatnya, lalu soalnya. `acak` menghasilkan [0,1). */
 export async function mulaiSoal(
   pilihan: PilihanDialog, konteks: KonteksBab, bank: RepositoriBankSoal | null, benih: string, acak: () => number = Math.random,
 ): Promise<HasilAmbil> {
-  const daftarBab = babTerpilih(pilihan, konteks);
-  if (daftarBab.length === 0) return { galat: 'tidakAda' };
-  const modul = daftarBab[Math.floor(acak() * daftarBab.length)]!;
-  const rekap = konteks.ringkasan.find(bab => bab.modul === modul)!.rekap;
-  const tingkat = tingkatUntukBab(pilihan.tingkat, rekap);
+  const terpilih = babTerpilih(pilihan, konteks);
+  const semuaBab = konteks.ringkasan.filter(bab => terpilih.includes(bab.modul) && bab.rekap.adaSoalHitung);
+  if (semuaBab.length === 0) return { galat: 'tidakAda' };
+  // Tingkat pilihan (bisa pilihan lama yang diingat) yang tidak dimiliki satu bab pun diperlakukan sebagai Otomatis.
+  const { tingkat: diminta } = pilihan;
+  const bertingkat = diminta === 'auto' ? [] : semuaBab.filter(bab => punyaTingkat(bab, diminta));
+  const daftarBab = bertingkat.length ? bertingkat : semuaBab;
+  const { modul, rekap } = daftarBab[Math.floor(acak() * daftarBab.length)]!;
+  const tingkat = tingkatUntukBab(bertingkat.length ? diminta : 'auto', rekap);
   const cocok = sama(modul, tingkat);
   let catatan: CatatanAmbil | undefined;
 
@@ -106,12 +117,13 @@ export async function mulaiSoal(
     catatan = 'tidakAdaYangSalah';
   }
 
-  let kandidat: string[];
-  try {
-    if (!bank) return { galat: 'tidakTerhubung' };
-    kandidat = [...await cariCuplikanKode(bank, { tingkat, modul }, benih), ...kodeKurasi(modul, tingkat)];
-  } catch {
-    return { galat: 'tidakTerhubung' };
+  // Bank yang tak terjangkau tidak menghalangi soal kurasi, yang sudah ada di aplikasi.
+  const kurasi = kodeKurasi(modul, tingkat);
+  let kandidat = kurasi;
+  if (rekap.tingkatSoal.includes(tingkat)) {
+    const dariBank = bank && await cariCuplikanKode(bank, { tingkat, modul }, benih).catch(() => null);
+    if (!dariBank && kurasi.length === 0) return { galat: 'tidakTerhubung' };
+    kandidat = [...dariBank ?? [], ...kurasi];
   }
   if (kandidat.length === 0) return { galat: 'tidakAda' };
   const belum = kandidat.filter(kode => !konteks.riwayat.dilihat.has(kode));

@@ -1,12 +1,14 @@
 import { describe, expect, it } from 'vitest';
 import fc from 'fast-check';
+import { MODUL_BERSOAL_HITUNG } from '@waris/content';
 import {
-  aksiDisarankan, rekapBabDari, syaratNaik, tingkatBab, tingkatOtomatis,
+  aksiDisarankan, ketersediaanBab, rekapBabDari, syaratNaik, tingkatBab, tingkatOtomatis,
   type HasilKuisSesi, type HasilSoalRingkas, type RekapBab,
 } from '../penguasaan/tingkatBab.js';
 
+const SEMUA = ['dasar', 'menengah', 'sulit'] as const;
 const kosong: RekapBab = {
-  adaSoalHitung: true, adaKuis: true, soalSelesai: 0, mandiri: { dasar: 0, menengah: 0, sulit: 0 }, kuisDikerjakan: 0, kuisTerbaik: null,
+  adaSoalHitung: true, tingkatSoal: SEMUA, adaKuis: true, soalSelesai: 0, mandiri: { dasar: 0, menengah: 0, sulit: 0 }, kuisDikerjakan: 0, kuisTerbaik: null,
 };
 const rekap = (bagian: Partial<Omit<RekapBab, 'mandiri'>> & { mandiri?: Partial<RekapBab['mandiri']> } = {}): RekapBab => {
   const { mandiri, ...lain } = bagian;
@@ -87,8 +89,32 @@ describe('aksiDisarankan dan tingkatOtomatis', () => {
   });
 });
 
+describe('bab yang tidak punya semua tingkat soal', () => {
+  const munasakhat = (bagian: Parameters<typeof rekap>[0] = {}) => rekap({ ...ketersediaanBab(11, true), ...bagian });
+  it('munasakhat tanpa Dasar: mulai dari Menengah, bukan soal yang tidak ada', () => {
+    expect(tingkatOtomatis(munasakhat())).toBe('menengah');
+    expect(aksiDisarankan(munasakhat())).toBe('menengah');
+  });
+  it('tingkat yang dipakai beberapa langkah: targetnya menumpuk 3, 6, 8', () => {
+    const sulitSaja = (sulit: number) => tingkatBab(rekap({ ...ketersediaanBab(13, false), soalSelesai: sulit, mandiri: { sulit } }));
+    expect([2, 3, 5, 6, 7, 8].map(sulitSaja)).toEqual([1, 2, 2, 3, 3, 4]);
+  });
+  it.each(MODUL_BERSOAL_HITUNG.flatMap(modul => [true, false].map(adaKuis => [modul, adaKuis] as const)))(
+    'modul %i (kuis: %s): tiap saran ada soalnya, dan mengikutinya sampai Dikuasai', (modul, adaKuis) => {
+      let kini = rekap(ketersediaanBab(modul, adaKuis));
+      for (let langkah = 0; langkah < 20 && tingkatBab(kini) < 4; langkah++) {
+        const aksi = aksiDisarankan(kini)!;
+        expect(kini.tingkatSoal).toContain(tingkatOtomatis(kini));
+        if (aksi === 'kuis') { kini = { ...kini, kuisDikerjakan: 1, kuisTerbaik: 100 }; continue; }
+        expect(kini.tingkatSoal).toContain(aksi);
+        kini = { ...kini, soalSelesai: kini.soalSelesai + 1, mandiri: { ...kini.mandiri, [aksi]: kini.mandiri[aksi] + 1 } };
+      }
+      expect(tingkatBab(kini)).toBe(4);
+    });
+});
+
 describe('rekapBabDari', () => {
-  const ada = { adaSoalHitung: true, adaKuis: true };
+  const ada = { adaSoalHitung: true, tingkatSoal: SEMUA, adaKuis: true };
   const hasil: HasilSoalRingkas[] = [
     { modul: [3], tingkat: 'dasar', predikat: 'mandiri' },
     { modul: [3, 4], tingkat: 'dasar', predikat: 'mandiri' },
@@ -115,7 +141,7 @@ describe('tingkatBab: property', () => {
   }) as fc.Arbitrary<HasilSoalRingkas>;
   const kuisArb: fc.Arbitrary<HasilKuisSesi> = fc.record({ modulTerkunci: fc.constant(1), persen: fc.integer({ min: 0, max: 100 }) });
   const adaArb = fc.record({ adaSoalHitung: fc.boolean(), adaKuis: fc.boolean() });
-  const hitung = (hasil: HasilSoalRingkas[], kuis: HasilKuisSesi[], ada: { adaSoalHitung: boolean; adaKuis: boolean }) => tingkatBab(rekapBabDari(1, hasil, kuis, ada));
+  const hitung = (hasil: HasilSoalRingkas[], kuis: HasilKuisSesi[], ada: { adaSoalHitung: boolean; adaKuis: boolean }) => tingkatBab(rekapBabDari(1, hasil, kuis, { ...ada, tingkatSoal: SEMUA }));
 
   it('menambah kejadian tidak pernah menurunkan tingkat', () => {
     fc.assert(fc.property(fc.array(hasilArb, { maxLength: 30 }), fc.array(kuisArb, { maxLength: 6 }), adaArb, hasilArb, kuisArb, (hasil, kuis, ada, soalBaru, kuisBaru) => {

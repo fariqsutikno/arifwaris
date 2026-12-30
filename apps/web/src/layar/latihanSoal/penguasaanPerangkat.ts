@@ -3,9 +3,9 @@
 // Memutuskan: rekap tiap modul → tingkat (fungsi murni @waris/latihan), tidak turun dari yang pernah dicapai (P9).
 // Menyerahkan: 15 `BabRingkas` ke layar Latihan; `baru` memberi tahu pemanggil untuk menyimpan capaian.
 
-import { JUMLAH_MODUL, MODUL_BERSOAL_HITUNG, MODUL_DARI_BAB_KB, type Tingkat } from '@waris/content';
+import { JUMLAH_MODUL, MODUL_DARI_BAB_KB, type Tingkat } from '@waris/content';
 import type { ProgresLatihan } from '@waris/data';
-import { rekapBabDari, soalDariKode, adalahKodeGenerator, tingkatBab, type HasilKuisSesi, type HasilSoalRingkas, type RekapBab, type TingkatBab } from '@waris/latihan';
+import { ketersediaanBab, rekapBabDari, soalDariKode, adalahKodeGenerator, tingkatBab, type HasilKuisSesi, type HasilSoalRingkas, type RekapBab, type TingkatBab } from '@waris/latihan';
 import { bacaSemuaBantuanSoal, type BantuanSoal } from '../../bantuanSoal';
 import { cariSoal } from '../../bank/soalBank';
 import { daftarSoalKuis } from '../../konten/sumber';
@@ -13,10 +13,10 @@ import { bacaSemuaIsianSoal } from '../../isianSoal';
 import { bacaMentah, simpanMentah } from '../../penyimpanan';
 import { bacaProgresLatihan, bacaRekorPaket, type RekorPaket } from '../../progres';
 import { bacaSkor, persenBulat } from '../../skorKuis';
+import { modulPaket } from './paketKuis';
 import { bacaSesiKuisSelesai } from './sesiKuisLokal';
 
 const KUNCI_CAPAIAN_BAB = 'arif-waris:capaian-bab';
-const AWALAN_PAKET_BAB = 'bab-';
 
 export interface InfoSoal { modul: readonly number[]; tingkat: Tingkat }
 
@@ -57,7 +57,7 @@ export function ringkasBabPerangkat(masukan: MasukanPerangkat): BabRingkas[] {
   const kuis = [...sesiLokal, ...sesiKuis(masukan.rekorPaket).filter(sesi => !modulBerSesi.has(sesi.modulTerkunci))];
   return Array.from({ length: JUMLAH_MODUL }, (_, indeks) => {
     const modul = indeks + 1;
-    const rekap = rekapBabDari(modul, hasil, kuis, { adaSoalHitung: MODUL_BERSOAL_HITUNG.includes(modul), adaKuis: masukan.modulBerkuis.has(modul) });
+    const rekap = rekapBabDari(modul, hasil, kuis, ketersediaanBab(modul, masukan.modulBerkuis.has(modul)));
     const dihitung = tingkatBab(rekap);
     const tersimpan = masukan.tersimpan[modul] ?? 0;
     const waktu = [
@@ -71,10 +71,9 @@ export function ringkasBabPerangkat(masukan: MasukanPerangkat): BabRingkas[] {
 /** Satu entri per percobaan paket bab: nilai terbaik di yang pertama, sisanya 0 (hanya jumlah percobaan yang dipakai). */
 function sesiKuis(rekor: Record<string, RekorPaket>): HasilKuisSesi[] {
   return Object.entries(rekor).flatMap(([paket, catatan]) => {
-    const babKb = paket.startsWith(AWALAN_PAKET_BAB) ? Number(paket.slice(AWALAN_PAKET_BAB.length)) : NaN;
-    const modul = MODUL_DARI_BAB_KB[babKb];
+    const modul = modulPaket(paket);
     const skor = bacaSkor(catatan.terbaik);
-    if (modul === undefined || !skor) return [];
+    if (modul === null || !skor) return [];
     return Array.from({ length: Math.max(1, catatan.jumlahCoba) }, (_, urutan) => ({ modulTerkunci: modul, persen: urutan === 0 ? persenBulat(skor) : 0 }));
   });
 }
@@ -95,7 +94,7 @@ const bacaCapaianTersimpan = (): Record<number, TingkatBab> => {
 };
 
 const modulBerkuis = (): ReadonlySet<number> =>
-  new Set(daftarSoalKuis().map(soal => MODUL_DARI_BAB_KB[soal.bab]).filter((modul): modul is number => modul !== undefined));
+  new Set(daftarSoalKuis().map(soal => soal.modul));
 
 /** 15 bab tanpa jejak perangkat: dasar bagi profil orang lain, yang tidak boleh bercampur dengan data peramban ini. */
 export const ringkasBabKosong = (): BabRingkas[] =>

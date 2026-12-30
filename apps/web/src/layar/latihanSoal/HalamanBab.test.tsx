@@ -118,10 +118,11 @@ describe('halaman bab: jenis bab dan Beri aku soal', () => {
     expect(screen.getByRole('heading', { name: 'Kuis bab' })).toBeTruthy();
   });
 
-  it('bab tanpa soal hitung dan tanpa kuis (8): "Belum ada latihan" dan tanpa tombol Beri aku soal', () => {
-    tampil(8);
-    expect(screen.getByText('Belum ada latihan')).toBeTruthy();
-    expect(screen.queryByRole('button', { name: 'Beri aku soal' })).toBeNull();
+  it('munasakhat (11): Beri aku soal hanya menawarkan tingkat yang ada soalnya', () => {
+    tampil(11);
+    fireEvent.click(screen.getByRole('button', { name: 'Beri aku soal' }));
+    const tingkat = within(screen.getByRole('group', { name: /tingkat/i })).getAllByRole('button').map(tombol => tombol.textContent);
+    expect(tingkat).toEqual(['Otomatis', 'Menengah', 'Sulit']);
   });
 });
 

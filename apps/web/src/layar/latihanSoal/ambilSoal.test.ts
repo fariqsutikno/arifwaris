@@ -4,10 +4,10 @@ import type { BabRingkas } from './penguasaanPerangkat';
 import { daftarSoalHitung } from '../../konten/sumber';
 import { buatBankSampel } from '../../bank/sampelDev';
 import { MODUL_BERSOAL_HITUNG } from '@waris/content';
-import { tingkatBab, type RekapBab, type TingkatBab } from '@waris/latihan';
+import { ketersediaanBab, tingkatBab, type RekapBab, type TingkatBab } from '@waris/latihan';
 
 const rekapKosong = (modul: number, tambah: Partial<RekapBab> = {}): RekapBab => ({
-  adaSoalHitung: MODUL_BERSOAL_HITUNG.includes(modul), adaKuis: modul <= 2, soalSelesai: 0,
+  ...ketersediaanBab(modul, modul <= 2), soalSelesai: 0,
   mandiri: { dasar: 0, menengah: 0, sulit: 0 }, kuisDikerjakan: 0, kuisTerbaik: null, ...tambah,
 });
 const ringkasan = (tingkat: Record<number, TingkatBab> = {}, rekap: Record<number, Partial<RekapBab>> = {}): BabRingkas[] =>
@@ -27,6 +27,10 @@ describe('babLemah', () => {
 
 describe('babTerpilih', () => {
   it('sedang: bab yang dipelajari', () => expect(babTerpilih(pilihan({ bab: 'sedang' }), konteks({ babSedang: 5 }))).toEqual([5]));
+  it('sedang di bab kuis saja: soal hitung dari bab terdekat sesudahnya', () => {
+    expect(babTerpilih(pilihan({ bab: 'sedang' }), konteks({ babSedang: 12 }))).toEqual([13]);
+    expect(babTerpilih(pilihan({ bab: 'sedang', jenis: 'kuis' }), konteks({ babSedang: 2 }))).toEqual([2]);
+  });
   it('bab terkunci mengalahkan pilihan lain', () => expect(babTerpilih(pilihan({ bab: 'semua' }), konteks({ kunci: 9 }))).toEqual([9]));
   it('semua + hitung: hanya sepuluh modul bersoal hitung', () =>
     expect(babTerpilih(pilihan({ bab: 'semua' }), konteks())).toEqual([...MODUL_BERSOAL_HITUNG]));
@@ -42,7 +46,7 @@ describe('tingkatUntukBab', () => {
   it('eksplisit dipakai apa adanya', () => expect(tingkatUntukBab('sulit', rekapKosong(3))).toBe('sulit'));
   it('otomatis mengikuti syarat pertama yang belum terpenuhi', () => {
     expect(tingkatUntukBab('auto', rekapKosong(3))).toBe('dasar');
-    expect(tingkatUntukBab('auto', rekapKosong(3, { soalSelesai: 4, mandiri: { dasar: 3, menengah: 0, sulit: 0 } }))).toBe('menengah');
+    expect(tingkatUntukBab('auto', rekapKosong(4, { soalSelesai: 4, mandiri: { dasar: 3, menengah: 0, sulit: 0 } }))).toBe('menengah');
   });
   it('bab tanpa soal hitung jatuh ke dasar (tidak dipakai, jaga-jaga)', () => expect(tingkatUntukBab('auto', rekapKosong(1))).toBe('dasar'));
   it('konsisten dengan tingkatBab', () => expect(tingkatBab(rekapKosong(3))).toBe(0));
@@ -56,8 +60,20 @@ describe('mulaiSoal (hitung)', () => {
     expect(hasil.soal!.tingkat).toBe('dasar');
   });
   it('bank tidak terhubung = galat jelas, bukan lempar', async () => {
-    const hasil = await mulaiSoal(pilihan({ bab: 'pilih', babDipilih: [3] }), konteks(), null, 'benih', acakPertama);
+    const hasil = await mulaiSoal(pilihan({ bab: 'pilih', babDipilih: [11] }), konteks(), null, 'benih', acakPertama);
     expect(hasil).toEqual({ galat: 'tidakTerhubung' });
+  });
+  it('bank tidak terhubung tetapi ada soal kurasi = soal kurasi', async () => {
+    const hasil = await mulaiSoal(pilihan({ bab: 'pilih', babDipilih: [3] }), konteks(), null, 'benih', acakPertama);
+    expect(hasil.soal?.tingkat).toBe('dasar');
+  });
+  it('munasakhat: Otomatis dan pilihan lama Dasar tidak meminta tingkat yang tidak ada', async () => {
+    const bank = await buatBankSampel();
+    const diminta: unknown[] = [];
+    const tercatat: typeof bank = { ...bank, cariSoal: masukan => { diminta.push(masukan.tingkat); return bank.cariSoal(masukan); } };
+    for (const tingkat of ['auto', 'dasar'] as const) await mulaiSoal(pilihan({ tingkat }), konteks({ kunci: 11 }), tercatat, 'benih', acakPertama);
+    expect(diminta.length).toBeGreaterThan(0);
+    expect(new Set(diminta)).toEqual(new Set(['menengah']));
   });
   it('pernah salah tanpa riwayat jatuh ke Campur dengan catatan', async () => {
     const bank = await buatBankSampel();

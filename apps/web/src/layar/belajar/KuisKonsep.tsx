@@ -6,8 +6,8 @@
 
 import { putar } from '../../suara';
 import { useEffect, useRef, useState } from 'react';
-import { indeksPilihanBerkode, JUDUL_BAB, kodePilihan, MODUL_DARI_BAB_KB, type SoalHitung, type SoalKuis } from '@waris/content';
-import { daftarSoalKuis } from '../../konten/sumber';
+import { indeksPilihanBerkode, JUDUL_BAB, kodePilihan, type SoalHitung, type SoalKuis } from '@waris/content';
+import { daftarModul, daftarSoalKuis } from '../../konten/sumber';
 import { kodeJawaban } from '../../jawabanKuis';
 import { bacaPilihan, catatAktivitas, simpanPilihan } from '../../preferensi';
 import { bacaRekorPaket, catatLatihan, simpanSkorPaket } from '../../progres';
@@ -20,7 +20,7 @@ import { Ikon } from '../../ui/Ikon';
 import { usePenjaga } from '../../ui/Penjaga';
 import { hurufPilihan, KartuSoalKuis, PembahasanTambahan, type ModePembahasan } from './KartuSoalKuis';
 import { Sebaris } from './Sebaris';
-import { bacaPaketCampur, soalKuisCampur } from '../latihanSoal/paketKuis';
+import { bacaPaketCampur, modulPaket, soalKuisModul } from '../latihanSoal/paketKuis';
 import { bacaSesiKuisSelesai, bacaSesiKuisTertunda, catatSesiKuisSelesai, hapusSesiKuisTertunda, simpanSesiKuisTertunda } from '../latihanSoal/sesiKuisLokal';
 import { angka, t } from '../../terjemah';
 import { idAcak } from '../../idAcak';
@@ -36,7 +36,6 @@ export const urutanSoalHitung = (daftar: SoalHitung[]): SoalHitung[] => perBab(d
 
 export const JUMLAH_SOAL_ACAK = 10;
 export const PAKET_ACAK = 'acak';
-export const kodePaketBab = (bab: number) => `bab-${bab}`;
 const KUNCI_MODE = 'mode-pembahasan';
 
 /** Patokan 5 soal = 3 menit (36 detik per soal), dibulatkan ke kelipatan 30 detik supaya angkanya enak dibaca. */
@@ -71,14 +70,14 @@ function kocok(daftar: readonly SoalKuis[], acak: () => number): SoalKuis[] {
 export function soalPaket(paket: string, acak: () => number = Math.random): SoalKuis[] {
   if (paket === PAKET_ACAK) return kocok(daftarSoalKuis(), acak).slice(0, JUMLAH_SOAL_ACAK);
   const campur = bacaPaketCampur(paket);
-  if (campur) return kocok(soalKuisCampur(campur.babKb), acak).slice(0, campur.jumlah);
-  return daftarSoalKuis().filter(soal => kodePaketBab(soal.bab) === paket);
+  if (campur) return kocok(soalKuisModul(campur.modul), acak).slice(0, campur.jumlah);
+  const modul = modulPaket(paket);
+  return modul === null ? [] : soalKuisModul([modul]);
 }
 
 const judulPaket = (paket: string) => {
   if (paket === PAKET_ACAK || bacaPaketCampur(paket)) return t('umum.kuis_acak');
-  const bab = Number(paket.replace('bab-', ''));
-  return judulTopik(bab);
+  return daftarModul().find(modul => modul.nomor === modulPaket(paket))?.judul ?? '';
 };
 
 /**
@@ -89,12 +88,6 @@ export const judulTopik = (bab: number) => (JUDUL_BAB[bab] ?? '').replace(/\s*\(
 
 type Tahap = 'awal' | 'mengerjakan' | 'hasil';
 
-/** Kuis bab = paket satu bab KB utuh; hanya itu yang punya modul terkunci (spec 2026-12-13 §2.4). */
-export const modulTerkunciPaket = (paket: string): number | null => {
-  const cocok = /^bab-(\d+)$/.exec(paket);
-  return cocok ? MODUL_DARI_BAB_KB[Number(cocok[1])] ?? null : null;
-};
-
 /** Kode pilihan untuk disimpan, dan sebaliknya nomor urut dari yang tersimpan. */
 const kodeTerpilih = (soal: SoalKuis, indeks: number | undefined): string | null => (indeks === undefined ? null : kodePilihan(soal.pilihan[indeks]!));
 const indeksTersimpan = (soal: SoalKuis, tersimpan: unknown): number | undefined => indeksPilihanBerkode(soal, kodeJawaban(soal.kode, tersimpan));
@@ -104,7 +97,7 @@ function pulihkanSesi(paket: string) {
   const sesi = bacaSesiKuisTertunda().find(lama => lama.paket === paket);
   const semua = daftarSoalKuis();
   const soal = sesi?.kodeSoal.map(kode => semua.find(isi => isi.kode === kode));
-  return sesi && soal?.every((isi): isi is SoalKuis => isi !== undefined) ? { sesi, soal } : null;
+  return sesi && soal?.every((isi): isi is NonNullable<typeof isi> => isi !== undefined) ? { sesi, soal } : null;
 }
 
 export function SesiKuis({ paket, lanjut = false }: { paket: string; lanjut?: boolean }) {
@@ -146,7 +139,7 @@ export function SesiKuis({ paket, lanjut = false }: { paket: string; lanjut?: bo
   useEffect(() => {
     if (tahap !== 'mengerjakan' || ulangiSalah) return;
     simpanSesiKuisTertunda({
-      idSesi, paket, modulTerkunci: modulTerkunciPaket(paket), mode, kodeSoal: daftarSoal.map(soal => soal.kode),
+      idSesi, paket, modulTerkunci: modulPaket(paket), mode, kodeSoal: daftarSoal.map(soal => soal.kode),
       pilihan: daftarSoal.map((soal, urutan) => kodeTerpilih(soal, pilihan[urutan])), posisi, diubahPada: Date.now(),
     });
   }, [tahap, ulangiSalah, idSesi, paket, mode, daftarSoal, pilihan, posisi]);
@@ -237,13 +230,13 @@ export function SesiKuis({ paket, lanjut = false }: { paket: string; lanjut?: bo
   const selesaikan = () => {
     putar('selesai', 'belajar');
     // Jawaban membawa sesinya (kejadian kuis server); sesi "ulangi yang salah" hanya melatih, tidak jadi sesi.
-    const sesiServer = ulangiSalah ? undefined : { id: idSesi, kodePaket: paket, modulTerkunci: modulTerkunciPaket(paket), jumlahSoal: daftarSoal.length, mode, tutup: true };
+    const sesiServer = ulangiSalah ? undefined : { id: idSesi, kodePaket: paket, modulTerkunci: modulPaket(paket), jumlahSoal: daftarSoal.length, mode, tutup: true };
     daftarSoal.forEach((soalIni, urutan) => catatLatihan('kuis', soalIni.kode, pilihan[urutan] === soalIni.indeksBenar, kodeTerpilih(soalIni, pilihan[urutan]), sesiServer));
     const skor = `${benarSejauhIni}/${daftarSoal.length}`;
     if (!ulangiSalah) {
       hapusSesiKuisTertunda(paket);
       catatSesiKuisSelesai({
-        id: idSesi, paket, modulTerkunci: modulTerkunciPaket(paket), mode, jumlah: daftarSoal.length, benar: benarSejauhIni, selesai: Date.now(),
+        id: idSesi, paket, modulTerkunci: modulPaket(paket), mode, jumlah: daftarSoal.length, benar: benarSejauhIni, selesai: Date.now(),
         jawaban: daftarSoal.map((soalIni, urutan) => ({ kode: soalIni.kode, pilihan: kodeTerpilih(soalIni, pilihan[urutan]) })),
       });
     }
@@ -270,7 +263,7 @@ export function SesiKuis({ paket, lanjut = false }: { paket: string; lanjut?: bo
   };
   return (
     <Rangka kepala={kepala} hero={<>
-      <div className="judul-hero-sesi ringkas">
+      <div className="judul-hero-sesi berjalan">
         <h1>{judulTampil}</h1>
         <div className="progres-sesi">
           <span className="angka-progres">{t('umum.soal_nomor_dari_total', { nomor: posisi + 1, total: daftarSoal.length })}</span>

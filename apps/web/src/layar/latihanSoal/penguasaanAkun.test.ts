@@ -6,7 +6,7 @@ import type { BabRingkas } from './penguasaanPerangkat';
 
 const kosong = (modul: number, lebih: Partial<RekapBab> = {}, tingkat: BabRingkas['tingkat'] = 0): BabRingkas => ({
   modul, tingkat, baru: false, terakhir: null,
-  rekap: { adaSoalHitung: true, adaKuis: false, soalSelesai: 0, mandiri: { dasar: 0, menengah: 0, sulit: 0 }, kuisDikerjakan: 0, kuisTerbaik: null, ...lebih },
+  rekap: { adaSoalHitung: true, tingkatSoal: ['dasar', 'menengah', 'sulit'], adaKuis: false, soalSelesai: 0, mandiri: { dasar: 0, menengah: 0, sulit: 0 }, kuisDikerjakan: 0, kuisTerbaik: null, ...lebih },
 });
 const server = (lebih: Partial<RekapLatihanServer> = {}): RekapLatihanServer => ({ perModul: [], rekor: [], perTingkat: [], perHari: [], capaianBab: [], ...lebih });
 const dasar = (jumlah: number) => ({ selesai: jumlah, mandiri: { dasar: jumlah, menengah: 0, sulit: 0 }, dicoba: { dasar: jumlah, menengah: 0, sulit: 0 }, kuisJumlah: 0, kuisTerbaik: null });

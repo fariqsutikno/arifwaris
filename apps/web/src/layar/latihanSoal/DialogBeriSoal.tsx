@@ -9,7 +9,7 @@ import { daftarModul } from '../../konten/sumber';
 import { bacaPilihan, simpanPilihan } from '../../preferensi';
 import { Ikon } from '../../ui/Ikon';
 import { t } from '../../terjemah';
-import { babLemah, babTerpilih, PILIHAN_BAWAAN, tingkatUntukBab, type CaraBab, type PilihanDialog, type RiwayatPengguna } from './ambilSoal';
+import { babLemah, babTerpilih, PILIHAN_BAWAAN, tingkatBisaDiminta, tingkatUntukBab, type CaraBab, type PilihanDialog, type RiwayatPengguna } from './ambilSoal';
 import { jumlahKuisModul } from './paketKuis';
 import { namaTingkatBab, namaTingkatSoal, namaUtamakan } from './teksTingkat';
 import type { BabRingkas } from './penguasaanPerangkat';
@@ -64,6 +64,9 @@ export function DialogBeriSoal({ ringkasan, babSedang, riwayat, kunci, saatMulai
   const terkunci = kunci !== undefined;
   const rekapDi = (modul: number) => ringkasan.find(bab => bab.modul === modul)!;
   const babTerhitung = babTerpilih(p, konteks);
+  // Hanya tingkat yang ada soalnya; pilihan lama yang tidak ada di bab ini kembali ke Otomatis (sama dengan mulaiSoal).
+  const tingkatAda = tingkatBisaDiminta(babTerhitung.map(rekapDi));
+  const tingkatDipakai = p.tingkat !== 'auto' && tingkatAda.includes(p.tingkat) ? p.tingkat : 'auto';
   const lemah = babLemah(ringkasan, hitung);
   const adaHitung = !terkunci || rekapDi(kunci).rekap.adaSoalHitung;
   const modulHitung = ringkasan.filter(bab => bab.rekap.adaSoalHitung).length;
@@ -75,7 +78,7 @@ export function DialogBeriSoal({ ringkasan, babSedang, riwayat, kunci, saatMulai
   const mulai = () => { simpanPilihan(KUNCI_PILIHAN, JSON.stringify(p)); saatMulai({ ...p, jenis: jenisEfektif }); };
 
   const opsiBab: Array<[CaraBab, string, string]> = [
-    ['sedang', kosong ? t('latihan.dlg_bab_sedang_kosong') : t('latihan.dlg_bab_sedang'), pendek(babSedang)],
+    ['sedang', kosong ? t('latihan.dlg_bab_sedang_kosong') : t('latihan.dlg_bab_sedang'), pendek(babTerpilih({ ...p, bab: 'sedang' }, konteks)[0]!)],
     ...(kosong ? [] : [['lemah', t('latihan.dlg_bab_lemah'), lemah.length
       ? t('latihan.dlg_bab_lemah_ket', { daftar: lemah.map(modul => `${pendek(modul)} (${namaTingkatBab(rekapDi(modul).tingkat)})`).join(', ') })
       : t('latihan.dlg_bab_lemah_kosong')] as [CaraBab, string, string]]),
@@ -169,10 +172,13 @@ export function DialogBeriSoal({ ringkasan, babSedang, riwayat, kunci, saatMulai
             <>
               <p className="ls-tanya" id={`${id}-tingkat`}>{t('latihan.dlg_tingkat')}</p>
               <div className="ls-seg" role="group" aria-labelledby={`${id}-tingkat`}>
-                {seg('tingkat', 'auto', t('latihan.dlg_tingkat_auto'))}
-                {seg('tingkat', 'dasar', t('latihan.dlg_tingkat_dasar'))}{seg('tingkat', 'menengah', t('latihan.dlg_tingkat_menengah'))}{seg('tingkat', 'sulit', t('latihan.dlg_tingkat_sulit'))}
+                {(['auto', ...tingkatAda] as const).map(nilai => (
+                  <button key={nilai} type="button" aria-pressed={tingkatDipakai === nilai} onClick={() => ubah({ tingkat: nilai })}>
+                    {nilai === 'auto' ? t('latihan.dlg_tingkat_auto') : namaTingkatSoal(nilai)}
+                  </button>
+                ))}
               </div>
-              {p.tingkat === 'auto' && <p className="ls-catatan">{otomatis ?? t('latihan.dlg_tingkat_auto_semua')}</p>}
+              {tingkatDipakai === 'auto' && <p className="ls-catatan">{otomatis ?? t('latihan.dlg_tingkat_auto_semua')}</p>}
             </>
           ) : (
             <>

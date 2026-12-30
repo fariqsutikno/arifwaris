@@ -3,9 +3,9 @@
 // akun dari server (gabungDenganServer). Isi soal tetap rahasia: hanya nomor, bab, tingkat.
 
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { PENDEK_MODUL, type SoalHitung } from '@waris/content';
+import { PENDEK_MODUL, type SoalHitung, type Tingkat } from '@waris/content';
 import type { Sesi } from '@waris/data';
-import { syaratNaik, syaratTerpenuhi, tingkatOtomatis, type NaikKe, type Syarat } from '@waris/latihan';
+import { syaratNaik, syaratTerpenuhi, tingkatOtomatis, type NaikKe, type RekapBab, type Syarat } from '@waris/latihan';
 import type { RepoAkun } from '../../akun/sinkron';
 import { muatBankSoal } from '../../bank/klienBank';
 import { daftarModul, daftarPelajaran } from '../../konten/sumber';
@@ -100,7 +100,7 @@ export function HalamanBab({ bab, kasusSekarang, sesi, repo, saatKerjakan, muatB
                 {([1, 2, 3, 4] as const).map(langkah => (
                   <div key={langkah} className={`ls-langkah-isi${langkah <= ini.tingkat ? ' lewat' : ''}${langkah === ini.tingkat + 1 ? ' kini' : ''}`}>
                     <span className="ls-bulat">{langkah <= ini.tingkat ? <Ikon nama="benar" ukuran={16} /> : langkah}</span>
-                    <b>{namaTingkatBab(langkah)}</b><span>{artiTingkatBab(langkah)}</span>
+                    <b>{namaTingkatBab(langkah)}</b>{tingkatLangkahAda(ini.rekap, langkah) && <span>{artiTingkatBab(langkah)}</span>}
                   </div>
                 ))}
               </div>
@@ -144,6 +144,13 @@ export function HalamanBab({ bab, kasusSekarang, sesi, repo, saatKerjakan, muatB
     </main>
   );
 }
+
+/** Kalimat arti Paham/Mahir/Dikuasai menyebut soal Dasar/Menengah/Sulit; bab yang tidak punya tingkat itu cukup nama dan syaratnya. */
+const TINGKAT_SOAL_LANGKAH: Readonly<Record<number, Tingkat>> = { 2: 'dasar', 3: 'menengah', 4: 'sulit' };
+const tingkatLangkahAda = (rekap: RekapBab, langkah: number): boolean => {
+  const tingkat = TINGKAT_SOAL_LANGKAH[langkah];
+  return !tingkat || !rekap.adaSoalHitung || rekap.tingkatSoal.includes(tingkat);
+};
 
 function FaktaBab({ bab, rekap, riwayat, terakhir, sekarang }: { bab: number; rekap: Parameters<typeof tingkatOtomatis>[0]; riwayat: ReturnType<typeof saringRiwayat>; terakhir: number | null; sekarang: number }) {
   const berikutnya = rekap.adaSoalHitung ? tingkatOtomatis(rekap) : null;
