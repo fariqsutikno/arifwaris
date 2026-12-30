@@ -40996,6 +40996,34 @@
    "versiTerbit": 873
   },
   {
+   "kunci": "hitung.madzhab_perlu_data",
+   "halaman": "hitung",
+   "id": "Di mazhab {nama}, ada kerabat lain yang bisa ikut mendapat bagian. Jawab dulu supaya angkanya tidak salah:",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.madzhab_lengkapi_data",
+   "halaman": "hitung",
+   "id": "Lengkapi data",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.banding_madzhab_perlu_data",
+   "halaman": "hitung",
+   "id": "Perlu data tambahan",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.banding_madzhab_sebagian_perlu_data",
+   "halaman": "hitung",
+   "id": "Mazhab {daftar} perlu data tambahan. Pilih mazhabnya untuk melengkapi.",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
    "kunci": "narasi.taqdir.judul.kemungkinan_jika",
    "halaman": "narasi",
    "id": "Kemungkinan {nomor}, jika {kemungkinan}",

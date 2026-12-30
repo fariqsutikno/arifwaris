@@ -56,11 +56,11 @@ function cariHajib(ahliWaris: AhliWaris, efektif: AhliWaris[], aturan: AturanMad
 
   switch (ahliWaris.kunci) {
     case 'CUCU_LK':
-      return hajibDari(faruMudzakkar.filter(lk => lk.kekerabatan.kedalamanKeturunan < kedalaman), 'R06-3');
+      return hajibDari(faruMudzakkar.filter(lk => lk.kekerabatan.kedalamanKeturunan < kedalaman), 'R06-8');
 
     case 'CUCU_PR': {
       const lakiLakiDiAtas = faruMudzakkar.filter(lk => lk.kekerabatan.kedalamanKeturunan < kedalaman);
-      if (lakiLakiDiAtas.length > 0) return hajibDari(lakiLakiDiAtas, 'R06-3');
+      if (lakiLakiDiAtas.length > 0) return hajibDari(lakiLakiDiAtas, 'R06-8');
       // [R04-13] 2+ perempuan di atasnya menghabiskan 2/3, kecuali ada mu'ashshib sederajat/lebih rendah.
       const perempuanDiAtas = denganKunci(efektif, ['ANAK_PR', 'CUCU_PR']).filter(pr => pr.kekerabatan.kedalamanKeturunan < kedalaman);
       const adaMuashshib = denganKunci(efektif, ['CUCU_LK']).some(lk => lk.kekerabatan.kedalamanKeturunan >= kedalaman);
@@ -68,7 +68,7 @@ function cariHajib(ahliWaris: AhliWaris, efektif: AhliWaris[], aturan: AturanMad
     }
 
     case 'KAKEK':
-      return hajibDari([...ayah, ...kakek.filter(lebihDekat => lebihDekat.kekerabatan.generasiLeluhur < generasi)], 'R06-3');
+      return hajibDari([...ayah, ...kakek.filter(lebihDekat => lebihDekat.kekerabatan.generasiLeluhur < generasi)], 'R06-8');
 
     case 'NENEK_DARI_IBU': case 'NENEK_DARI_AYAH': {
       const pihak = ahliWaris.kunci;
@@ -80,7 +80,7 @@ function cariHajib(ahliWaris: AhliWaris, efektif: AhliWaris[], aturan: AturanMad
       // tidak sebaliknya. [K04-1] [HNB]/[HNF]: yang lebih dekat menghijab mutlak.
       const olehNenek = denganKunci(efektif, ['NENEK_DARI_IBU', 'NENEK_DARI_AYAH']).filter(nenek => nenek.kekerabatan.generasiLeluhur < generasi
         && (aturan.nenekDekatMenghijabMutlak || nenek.kunci === pihak || nenek.kunci === 'NENEK_DARI_IBU'));
-      if (olehIbu.length > 0) return hajibDari(olehIbu, 'R04-9');
+      if (olehIbu.length > 0) return hajibDari(olehIbu, 'R04-18');
       if (olehAyah.length > 0) return hajibDari(olehAyah, 'R04-10');
       if (olehKakek.length > 0) return hajibDari(olehKakek, 'R04-6');
       return hajibDari(olehNenek, rujukanTitik(aturan, 'K04-1', 'R04-9'));
@@ -97,13 +97,16 @@ function cariHajib(ahliWaris: AhliWaris, efektif: AhliWaris[], aturan: AturanMad
       const penghalangDasar = [...faruMudzakkar, ...ayah];
       if (aturan.kakekMenghijabSaudara && penghalangDasar.length === 0 && kakek.length > 0) return hajibDari(kakek, 'K05-1');
       // [R08-4] bersama kakek, saudara sebapak tidak digugurkan kandung di sini; mu'addah (bab 08) yang mengatur.
-      if (kakek.length > 0) return hajibDari(penghalangDasar, 'R06-3');
-      const olehKandung = [...denganKunci(efektif, ['SAUDARA_KANDUNG']), ...saudariMaalGhair(efektif, 'SAUDARI_KANDUNG')];
+      if (kakek.length > 0) return hajibDari(penghalangDasar, 'R06-8');
+      const saudaraKandung = denganKunci(efektif, ['SAUDARA_KANDUNG']);
+      const olehKandung = [...saudaraKandung, ...saudariMaalGhair(efektif, 'SAUDARI_KANDUNG')];
       const saudariKandung = denganKunci(efektif, ['SAUDARI_KANDUNG']);
       const adaSaudaraSebapak = denganKunci(efektif, ['SAUDARA_SEBAPAK']).length > 0;
       // [R04-14] saudari sebapak gugur oleh 2+ saudari kandung, kecuali diashabahkan saudara lk sebapak.
       const olehDuaSaudari = ahliWaris.kunci === 'SAUDARI_SEBAPAK' && saudariKandung.length >= 2 && !adaSaudaraSebapak ? saudariKandung : [];
-      return hajibDari(tanpaDuplikat([...penghalangDasar, ...olehKandung, ...olehDuaSaudari]), 'R06-3');
+      // [R06-8] disepakati bila ada anak lk, cucu lk, ayah, atau saudara lk kandung; hanya lewat saudari kandung = [R06-3].
+      const disepakati = penghalangDasar.length + saudaraKandung.length > 0;
+      return hajibDari(tanpaDuplikat([...penghalangDasar, ...olehKandung, ...olehDuaSaudari]), disepakati ? 'R06-8' : 'R06-3');
     }
 
     case 'SAUDARA_SEIBU': case 'SAUDARI_SEIBU':
