@@ -43,3 +43,12 @@ describe('1. cap dan judul mengikuti ada tidaknya bagian yang ditahan', () => {
     expect(judul()).toMatch(/ditahan/);
   });
 });
+
+const kotak = (wadah: HTMLElement, id: string) => wadah.querySelector(`.pohon-hasil [data-orang="${id}"]`)!.closest('.tempat')!.textContent;
+
+describe('2. orang hilang tidak ditulis "Tidak mewarisi"', () => {
+  it.each(['serentak', 'terlupakan'] as const)('wafat bersamaan (%s), harta belum diisi', keadaan => {
+    const kasus = gharqaHilang(0n, keadaan);
+    expect(kotak(tampilkan(kasus), anak(kasus)[1]!)).toContain('Bagian ditahan');
+  });
+});

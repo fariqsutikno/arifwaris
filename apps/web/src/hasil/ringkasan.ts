@@ -347,10 +347,13 @@ function ringkasGharqa(kasus: Kasus, hasil: GharqaSelesai): RingkasanHasil {
   };
   if (hasil.status === 'MAUQUF') {
     const skenario = hasil.skenario.map(({ urutan, harta }) => ({ urutan, harta: harta.map(susun) }));
-    const ids = [...new Set(skenario.flatMap(sk => sk.harta.flatMap(h => Object.keys(h.nominal).filter(id => orangNyata(graf, id) && h.nominal[id]! > 0n))))];
+    const ids = [...new Set(skenario.flatMap(sk => sk.harta.flatMap(h => Object.keys(h.saham).filter(id => orangNyata(graf, id) && h.saham[id]! > 0n))))];
+    // Orang hilang atau janin tidak diberi apa pun di skenario mana pun, tetapi bagiannya tetap ditunggu [R13-4].
+    const hartaSkenario = hasil.skenario.flatMap(sk => sk.harta);
+    const menunggu = orangDitahan(graf, hartaSkenario.flatMap(h => h.daftarDunia ?? []), {}, hartaSkenario.flatMap(h => h.jejak)).filter(o => !ids.includes(o.id));
     return {
       ...dasar, penerima: [], terhalang: [], penyebut: 1n, sisaPembulatan: 0n,
-      ditahan: { nominal: tirkah.bersih, orang: menurutKelompok(ids.map(id => ({ ...orang(id), sebab: 'urutan' as const }))) },
+      ditahan: { nominal: tirkah.bersih, orang: menurutKelompok([...ids.map(id => ({ ...orang(id), sebab: 'urutan' as const })), ...menunggu.map(({ id, sebab }) => ({ ...orang(id), sebab }))]) },
       gharqa: { keadaan: kasus.gharqa!.keadaan, anggota, harta: [], skenario, sisa: barisSisaGharqa(hasil.skenario.flatMap(sk => sk.harta), namaMayit) },
     };
   }
@@ -390,7 +393,8 @@ function ringkasGharqa(kasus: Kasus, hasil: GharqaSelesai): RingkasanHasil {
     daftarSisaKeluar: [...sisaKeluar,
       ...(hasil.harta.some(h => h.mauquf > 0n) ? [{ id: 'mauquf', saham: nominalMauquf, nominal: nominalMauquf, judul: t('hasil.ditahan.ditahan'), keterangan: '', ditahan: true as const }] : [])],
     tentang: { perHarta: harta.map(h => ({ nama: h.nama, jamiah: h.jamiah })) },
-    ...(nominalMauquf > 0n ? { ditahan: { nominal: nominalMauquf, orang: orangDitahan(graf, daftarDunia, diberikan, jejakSemua).filter(o => !terima.has(o.id)).map(({ id, sebab, mitra }) => ({ ...orang(id), sebab, ...(mitra ? { mitra: mitra.map(idMitra => orang(idMitra).nama).join(', ') } : {}) })) } } : {}),
+    // Saham, bukan rupiah: tanpa harta pun orang yang menunggu tetap tercatat.
+    ...(hasil.harta.some(h => h.mauquf > 0n) ? { ditahan: { nominal: nominalMauquf, orang: orangDitahan(graf, daftarDunia, diberikan, jejakSemua).filter(o => !terima.has(o.id)).map(({ id, sebab, mitra }) => ({ ...orang(id), sebab, ...(mitra ? { mitra: mitra.map(idMitra => orang(idMitra).nama).join(', ') } : {}) })) } } : {}),
     gharqa: { keadaan: kasus.gharqa!.keadaan, anggota, harta, sisa },
   };
 }

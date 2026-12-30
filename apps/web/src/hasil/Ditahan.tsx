@@ -225,7 +225,8 @@ export function UbinKemungkinanUrutan({ graf, ringkasan, sembunyiNominal, saatPi
           <thead><tr><th className="kiri">{t('hitung.ahli_waris')}</th>
             {skenario.map((sk, indeks) => <th key={indeks}>{t('hasil.titipan.kalau_duluan', { nama: namaMayit(sk.urutan[0]!) })}</th>)}</tr></thead>
           <tbody>
-            {(ringkasan.ditahan?.orang ?? []).map(orang => {
+            {/* Yang menunggu hal lain (hilang, janin) tidak punya angka per urutan; baris Rp 0 akan terbaca tidak mendapat. */}
+            {(ringkasan.ditahan?.orang ?? []).filter(orang => orang.sebab === 'urutan').map(orang => {
               const { className, ...pemicu } = atribut(orang.id);
               return (
                 <tr key={orang.id} {...pemicu} className={className || undefined} {...bisaDipilih(orang.id, saatPilih)}>
