@@ -1,5 +1,5 @@
 import { act, fireEvent, render, screen } from '@testing-library/react';
-import { beforeEach, describe, expect, it, vi } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { type SoalHitung } from '@waris/content';
 import { daftarSoalHitung, daftarSoalKuis } from '../konten/sumber';
 import { ringkas } from '../hasil/ringkasan';
@@ -8,9 +8,26 @@ import { revisiIdSoalHitung } from '../konten/sumber';
 import { Latihan } from '../layar/belajar/Latihan';
 import { PAKET_ACAK, durasiUjian, judulTopik, soalPaket } from '../layar/belajar/KuisKonsep';
 import { bacaSkorPaket, catatLatihan } from '../progres';
+import { pasangServerUji } from '../ujian/akunUji';
+
+const repo = vi.hoisted(() => ({ isi: null as unknown }));
+vi.mock('../akun/klien', async asli => ({ ...await asli<object>(), muatRepoAkun: async () => repo.isi }));
+const tunggu = (ms = 0) => act(async () => { await vi.advanceTimersByTimeAsync(ms); });
+const klik = async (peran: 'button' | 'radio', nama: string | RegExp) => { fireEvent.click(screen.getByRole(peran, { name: nama })); await tunggu(); };
+/** Tryout: akun, layar pembuka, dan server ujian di memori. */
+async function mulaiTryout(paket: string) {
+  vi.useFakeTimers();
+  vi.stubGlobal('scrollTo', () => {});
+  pasangServerUji(repo);
+  render(<Latihan paket={paket} kasusSekarang={null} saatKerjakan={() => {}} />);
+  await tunggu();
+  await klik('radio', /^Tryout/);
+  await klik('button', 'Mulai tryout');
+}
 
 // Draf sesi kuis disimpan di localStorage; tiap tes mulai bersih.
 beforeEach(() => localStorage.clear());
+afterEach(() => vi.useRealTimers());
 
 describe('kunci soal hitung = hasil engine', () => {
   it.each(daftarSoalHitung().map(soal => [soal.kode, soal] as const))('%s', (_kode, soal) => {
@@ -65,13 +82,11 @@ describe('halaman latihan', () => {
     expect(bacaSkorPaket()['bab-1']).toBe(`1/${daftar.length}`);
   });
 
-  it('sesi kuis mode ujian: jawaban bisa diganti dan soal sebelumnya dibuka lagi; penilaian baru saat diselesaikan', () => {
+  it('sesi kuis mode ujian: jawaban bisa diganti dan soal sebelumnya dibuka lagi; penilaian baru saat diselesaikan', async () => {
     const daftar = soalPaket('bab-2');
-    render(<Latihan paket="bab-2" kasusSekarang={null} saatKerjakan={() => {}} />);
-    fireEvent.click(screen.getByRole('radio', { name: /Mode ujian/ }));
-    fireEvent.click(screen.getByRole('button', { name: 'Mulai kuis' }));
+    await mulaiTryout('bab-2');
     expect(screen.getByRole('button', { name: daftar.length > 1 ? 'Soal berikutnya' : 'Selesaikan' }).getAttribute('aria-disabled')).toBe('true');
-    daftar.forEach((soal, indeks) => {
+    for (const [indeks, soal] of daftar.entries()) {
       if (indeks === 1) {
         fireEvent.click(screen.getByRole('button', { name: 'Soal sebelumnya' }));
         const pilihanTadi = screen.getByRole('button', { name: new RegExp(`^${'ABCD'[daftar[0]!.indeksBenar]}\\. `) });
@@ -82,20 +97,17 @@ describe('halaman latihan', () => {
       fireEvent.click(screen.getByRole('button', { name: new RegExp(`^${salah}\\. `) }));
       fireEvent.click(screen.getByRole('button', { name: new RegExp(`^${'ABCD'[soal.indeksBenar]}\\. `) }));
       expect(screen.queryByRole('status')).toBeNull();
-      fireEvent.click(screen.getByRole('button', { name: indeks + 1 < daftar.length ? 'Soal berikutnya' : 'Selesaikan' }));
-    });
+      await klik('button', indeks + 1 < daftar.length ? 'Soal berikutnya' : 'Selesaikan');
+    }
     expect(document.querySelector('.skor-besar')?.textContent).toBe(`${daftar.length}/${daftar.length}`);
   });
 
-  it('mode ujian: 5 soal = 3 menit, dibulatkan ke 30 detik; waktu habis = dikumpulkan otomatis, yang kosong salah', () => {
+  it('mode ujian: 5 soal = 3 menit, dibulatkan ke 30 detik; waktu habis = dikumpulkan otomatis, yang kosong salah', async () => {
     expect([durasiUjian(5), durasiUjian(10), durasiUjian(3), durasiUjian(1)]).toEqual([180, 360, 120, 30]);
     const daftar = soalPaket('bab-2');
-    vi.useFakeTimers();
-    render(<Latihan paket="bab-2" kasusSekarang={null} saatKerjakan={() => {}} />);
-    fireEvent.click(screen.getByRole('radio', { name: /Mode ujian/ }));
-    fireEvent.click(screen.getByRole('button', { name: 'Mulai kuis' }));
+    await mulaiTryout('bab-2');
     expect(screen.getByRole('timer')).toBeTruthy();
-    act(() => { vi.advanceTimersByTime(durasiUjian(daftar.length) * 1000 + 500); });
+    await tunggu(durasiUjian(daftar.length) * 1000 + 500);
     vi.useRealTimers();
     expect(document.querySelector('.skor-besar')?.textContent).toBe(`0/${daftar.length}`);
     expect(screen.getAllByText('Tidak dijawab (waktu habis)')).toHaveLength(daftar.length);
@@ -106,19 +118,16 @@ describe('halaman latihan', () => {
 });
 
 describe('mode ujian: tambah waktu (LAT-003, WCAG 2.2.1)', () => {
-  it('tautan "Tambah 1 menit" muncul saat sisa ≤ 60 detik dan menunda waktu habis', () => {
+  it('tautan "Tambah 1 menit" muncul saat sisa ≤ 60 detik dan menunda waktu habis', async () => {
     const daftar = soalPaket('bab-2');
-    vi.useFakeTimers();
-    render(<Latihan paket="bab-2" kasusSekarang={null} saatKerjakan={() => {}} />);
-    fireEvent.click(screen.getByRole('radio', { name: /Mode ujian/ }));
-    fireEvent.click(screen.getByRole('button', { name: 'Mulai kuis' }));
+    await mulaiTryout('bab-2');
     const durasiMs = durasiUjian(daftar.length) * 1000;
     if (durasiMs > 61_000) expect(screen.queryByRole('button', { name: 'Tambah 1 menit' })).toBeNull();
-    act(() => { vi.advanceTimersByTime(durasiMs - 30_000); });
-    fireEvent.click(screen.getByRole('button', { name: 'Tambah 1 menit' }));
-    act(() => { vi.advanceTimersByTime(40_000); });
+    await tunggu(durasiMs - 30_000);
+    await klik('button', 'Tambah 1 menit');
+    await tunggu(40_000);
     expect(document.querySelector('.skor-besar')).toBeNull();
-    act(() => { vi.advanceTimersByTime(60_000); });
+    await tunggu(60_000);
     vi.useRealTimers();
     expect(document.querySelector('.skor-besar')).not.toBeNull();
   });

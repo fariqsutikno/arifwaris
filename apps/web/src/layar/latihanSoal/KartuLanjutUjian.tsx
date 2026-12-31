@@ -20,8 +20,8 @@ export function KartuLanjutUjian({ ujian, sekarang }: { ujian: UjianHitung; seka
     <article className="ls-kartu ls-lanjut-kartu">
       <div className="ls-lanjut-atas">
         <div>
-          <h3>{t('latihan.ujian_judul')}</h3>
-          <div className="ls-tag-baris"><span className="ls-label ls-label-jingga">{t('latihan.dlg_mode_ujian')}</span></div>
+          <h3>{t('umum.soal_hitung')}</h3>
+          <div className="ls-tag-baris"><span className="ls-label ls-label-jingga">{ujian.sifat === 'ujian' ? t('latihan.cara_ujian') : t('latihan.tryout_judul')}</span></div>
         </div>
       </div>
       <div className="ls-langkah" style={{ gridTemplateColumns: `repeat(${total}, 1fr)` }} role="img" aria-label={status.replaceAll('**', '')}>

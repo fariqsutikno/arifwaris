@@ -1,13 +1,16 @@
 // Layar soal hitung dengan bar kerja (T2): lanjut dari detik tersimpan, batas habis tidak menggagalkan, Tanpa petunjuk, detikAktif terkirim.
 import { cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/react';
-import { beforeAll, beforeEach, expect, test } from 'vitest';
+import { beforeAll, beforeEach, expect, test, vi } from 'vitest';
+
+const repo = vi.hoisted(() => ({ isi: null as unknown }));
+vi.mock('../akun/klien', async asli => ({ ...await asli<object>(), muatRepoAkun: async () => repo.isi }));
 import { Aplikasi } from '../Aplikasi';
 import { muatSemuaLayar } from '../layar/malas';
 import { cariSoalHitung } from '../konten/sumber';
 import { bacaIsianSoal, simpanDetikAktif, simpanIsianSoal } from '../isianSoal';
 import { bacaPercobaan } from '../percobaan';
 import { simpanPengaturanKerja } from '../layar/latihanSoal/pengaturanKerja';
-import { mulaiUjianHitung } from '../layar/latihanSoal/soalUjian';
+import { mulaiHitungUji, pasangServerUji } from '../ujian/akunUji';
 import { urutanSoalHitung } from '../layar/belajar/KuisKonsep';
 import { daftarSoalHitung } from '../konten/sumber';
 
@@ -63,10 +66,13 @@ test('Tanpa petunjuk: tangga bantuan tidak ada walau salah berkali-kali', async 
 
 test('soal di ujian yang belum dikirim tidak terbuka di Lab; alamatnya dialihkan ke ujian', async () => {
   const { kode } = soal();
-  await mulaiUjianHitung([kode], 5);
+  pasangServerUji(repo);
+  await mulaiHitungUji([kode], 5);
+  // Server tak dipakai lagi sesudah ini: halaman memakai salinan di perangkat, dan Aplikasi tidak butuh repositori akun.
+  repo.isi = null;
   window.location.hash = `#/latihan/soal/${kode}`;
   render(<Aplikasi />);
   await waitFor(() => expect(window.location.hash).toBe('#/latihan/ujian'));
-  expect(await screen.findByRole('timer')).toBeTruthy();
+  expect(await screen.findByRole('timer', {}, { timeout: 5000 })).toBeTruthy();
   expect(screen.queryByRole('button', { name: 'Periksa' })).toBeNull();
 });

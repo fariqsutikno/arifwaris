@@ -32,6 +32,8 @@ import { gabungDenganServer } from './penguasaanAkun';
 import { useMulaiLatihan } from './useMulaiLatihan';
 import { KartuLanjutUjian } from './KartuLanjutUjian';
 import { bacaUjianBerjalan } from '../../ujianHitung';
+import { ujianAkun } from '../../ujian/server';
+import { selaraskanUjian } from '../../ujian/selaraskan';
 import { KartuLanjutKuis } from './KartuLanjutKuis';
 import { bacaSesiKuisTertunda, hapusSesiKuisTertunda, simpanSesiKuisTertunda, type SesiKuisTertunda } from './sesiKuisLokal';
 import { useRekapServer } from './useDataAkun';
@@ -60,6 +62,8 @@ export function HalamanLatihan({ kasusSekarang, sesi, repo, saatKerjakan, muatBa
   useEffect(() => { document.body.classList.add('layar-beranda'); return () => document.body.classList.remove('layar-beranda'); }, []);
 
   const [versi, setVersi] = useState(0);
+  // Ujian yang sedang berjalan bisa dimulai di perangkat lain.
+  useEffect(() => { if (ujianAkun()) void selaraskanUjian().then(() => setVersi(nilai => nilai + 1)).catch(() => undefined); }, []);
   const rekapServer = useRekapServer(sesi, repo);
   const ringkasan = useMemo(() => gabungDenganServer(bacaPenguasaanPerangkat(), rekapServer), [versi, rekapServer]);
   const modulDariSlug = (slug: string) => daftarPelajaran().find(pelajaran => pelajaran.slug === slug)?.modul;

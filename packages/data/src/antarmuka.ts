@@ -142,10 +142,34 @@ export interface KirimanPercobaan {
 export interface HasilPercobaanServer { duplikat: boolean; diterimaPada: string; hasilKolom: unknown; benarSemua: boolean | null }
 /** `status` 0 = jaringan/fungsi tak terjangkau; 400/409 = kiriman ditolak (tidak akan pernah lolos); 401/429/5xx = coba lagi nanti. */
 export class GalatPercobaan extends Error {
-  constructor(readonly status: number, readonly kode: string) { super(kode); }
+  constructor(readonly status: number, readonly kode: string, readonly ditangguhkanSampai?: string) { super(kode); }
   /** Kiriman yang bentuk/urutannya salah: dicoba ulang pun tetap ditolak. */
   get racun(): boolean { return this.status === 400 || this.status === 409; }
 }
+/** Ujian latihan yang dijaga server: kontrak edge function `ujian-latihan` (spec 2026-12-31). */
+export type JenisUjian = 'hitung' | 'kuis';
+/** Tryout: diawasi di perangkat, tanpa pelanggaran dan penangguhan. */
+export type SifatUjian = 'tryout' | 'ujian';
+/** Kuis: idSesiSoal = '' dan revisiSoal = null. */
+export interface SoalSesi { kode: string; idSesiSoal: string; revisiSoal: string | null }
+export interface NilaiSoalSesi { benarSemua: boolean; benar: number; total: number }
+export interface SesiUjian {
+  id: string; sifat: SifatUjian; jenis: JenisUjian; kodePaket: string | null; modulTerkunci: number | null; soal: SoalSesi[];
+  /** kode → draf (hitung: {isian, jangkar} | {gharqa}; kuis: kode pilihan). */
+  jawaban: Record<string, unknown>;
+  mulaiPada: string; batasPada: string; kaliTambah: number; pelanggaran: number;
+  selesaiPada: string | null; alasanSelesai: 'dikirim' | 'waktu' | 'dihentikan' | null;
+  hasil: Record<string, NilaiSoalSesi> | null;
+}
+export interface BalasanUjian { sekarang: string; sesi: SesiUjian | null; ditangguhkanSampai: string | null }
+export type JenisPelanggaran = 'tab' | 'fokus' | 'layar';
+export type PermintaanUjian =
+  | { aksi: 'keadaan' }
+  | { aksi: 'mulai'; id: string; sifat: SifatUjian; jenis: JenisUjian; soal: SoalSesi[]; menitPerSoal?: number; kodePaket?: string; modulTerkunci?: number }
+  | { aksi: 'simpan' | 'kirim'; id: string; jawaban: Record<string, unknown> }
+  | { aksi: 'tambah'; id: string; urutan: number }
+  | { aksi: 'langgar'; id: string; idKejadian: string; jenis: JenisPelanggaran; detik: number };
+
 /** Baris percobaan_soal milik pengguna, apa adanya dari server (camelCase). */
 export interface BarisPercobaanServer {
   id: string; idSesiSoal: string; soalId: string; revisiSoal: string | null; jenisSoal: string; mode: 'latihan' | 'ujian'; aksi: string;
@@ -277,6 +301,8 @@ export interface RepositoriPengguna {
   /** Melempar GalatPercobaan. Idempoten per id. */
   kirimPercobaan(kiriman: KirimanPercobaan): Promise<HasilPercobaanServer>;
   bacaPercobaan(): Promise<BarisPercobaanServer[]>;
+  /** Melempar GalatPercobaan (status 0 = tak terjangkau; DITANGGUHKAN memuat `ditangguhkanSampai`). */
+  ujian(permintaan: PermintaanUjian): Promise<BalasanUjian>;
   /** Melempar 'belum masuk' bila tanpa sesi. */
   bacaRekapLatihan(): Promise<RekapLatihanServer>;
   /** Soal hari ini (tetap sepanjang hari); `bab` = bab yang sedang dipelajari. Melempar bila tanpa sesi atau tak ada soal cocok. */

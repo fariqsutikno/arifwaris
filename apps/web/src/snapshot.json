@@ -27124,7 +27124,7 @@
   {
    "kunci": "privasi.data_isi",
    "halaman": "privasi",
-   "id": "Bila kamu masuk dengan Google, kami menyimpan:\n\nAkun: alamat email, nama, dan foto profil dari akun Google, dikelola layanan masuk di {penyedia_data}. Kata sandi Google tidak pernah sampai ke kami.\n\nProfil: nama tampilan, pilihan ikut papan peringkat, pilihan menampilkan foto, dan zona waktu. Bila kamu mengisinya: nama lengkap, nama pengguna, peran (misalnya pelajar atau dosen), institusi, dan bio singkat, serta pilihan menjadikan profil publik.\n\nBelajar dan latihan: pelajaran yang selesai, jawaban dan hasil latihan, setiap percobaan soal (jawaban yang kamu isi, hasilnya, dan waktu server saat kejadian), serta XP dan streak yang dihitung dari kegiatan itu. Juga lama waktu aktif mengerjakan tiap soal (dihitung hanya saat halaman terbuka di layar), sesi dan jawaban kuis, soal yang dipilihkan sebagai Soal hari ini, serta ringkasan yang kami hitung dari kegiatan itu: tingkat tiap bab, kecakapan (kaidah, hisab, prosedur, kelancaran), rekor pribadi, dan lencana.\n\nKasus hitungan: kasus yang kamu simpan ke riwayat, dan kasus yang kamu bagikan lewat tautan (isi kasus, tautan, dan daftar email penerima bila aksesnya dibatasi ke email tertentu).\n\nPercakapan AMIN: pertanyaanmu, jawaban AMIN, dan penilaian jempolmu, serta saldo dan riwayat koin AMIN-mu.\n\nPreferensi dan persetujuan: pengaturan tampilanmu, serta pilihan persetujuanmu beserta versi kebijakan dan waktunya.\n\nNotifikasi: bila kamu menyalakannya, alamat langganan dan kunci enkripsi dari peramban atau perangkatmu.\n\nDi perangkatmu: aplikasi menyimpan progres, kasus, pengaturan, dan salinan konten di penyimpanan lokal peramban supaya tetap jalan tanpa sambungan. Data ini tinggal di perangkatmu; menghapus data situs di peramban menghapusnya.\n\nTanpa masuk, kasus, progres, dan pengaturanmu hanya tersimpan di perangkatmu dan tidak dikirim ke server kami. Kasus yang kamu hitung dan isian soal latihan tersimpan otomatis di perangkat ini supaya bisa dilanjutkan setelah halaman dimuat ulang; data ini tidak dikirim ke server kecuali kamu masuk.\n\nKasus hitungan bisa memuat data yang tergolong data pribadi spesifik, misalnya nilai harta, data anak, atau keterangan penghalang waris. Semua itu tidak wajib diisi. Gunakan inisial atau sebutan peran (misalnya \"Anak 1\") bila kamu menyimpan atau membagikan kasus.",
+   "id": "Bila kamu masuk dengan Google, kami menyimpan:\n\nAkun: alamat email, nama, dan foto profil dari akun Google, dikelola layanan masuk di {penyedia_data}. Kata sandi Google tidak pernah sampai ke kami.\n\nProfil: nama tampilan, pilihan ikut papan peringkat, pilihan menampilkan foto, dan zona waktu. Bila kamu mengisinya: nama lengkap, nama pengguna, peran (misalnya pelajar atau dosen), institusi, dan bio singkat, serta pilihan menjadikan profil publik.\n\nBelajar dan latihan: pelajaran yang selesai, jawaban dan hasil latihan, setiap percobaan soal (jawaban yang kamu isi, hasilnya, dan waktu server saat kejadian), serta XP dan streak yang dihitung dari kegiatan itu. Juga lama waktu aktif mengerjakan tiap soal (dihitung hanya saat halaman terbuka di layar), sesi dan jawaban kuis, soal yang dipilihkan sebagai Soal hari ini, serta ringkasan yang kami hitung dari kegiatan itu: tingkat tiap bab, kecakapan (kaidah, hisab, prosedur, kelancaran), rekor pribadi, dan lencana.\n\nTryout dan ujian: jawaban, waktu mulai dan selesai, dan nilainya. Mode ujian juga mencatat kapan kamu meninggalkan layar ujian.\n\nKasus hitungan: kasus yang kamu simpan ke riwayat, dan kasus yang kamu bagikan lewat tautan (isi kasus, tautan, dan daftar email penerima bila aksesnya dibatasi ke email tertentu).\n\nPercakapan AMIN: pertanyaanmu, jawaban AMIN, dan penilaian jempolmu, serta saldo dan riwayat koin AMIN-mu.\n\nPreferensi dan persetujuan: pengaturan tampilanmu, serta pilihan persetujuanmu beserta versi kebijakan dan waktunya.\n\nNotifikasi: bila kamu menyalakannya, alamat langganan dan kunci enkripsi dari peramban atau perangkatmu.\n\nDi perangkatmu: aplikasi menyimpan progres, kasus, pengaturan, dan salinan konten di penyimpanan lokal peramban supaya tetap jalan tanpa sambungan. Data ini tinggal di perangkatmu; menghapus data situs di peramban menghapusnya.\n\nTanpa masuk, kasus, progres, dan pengaturanmu hanya tersimpan di perangkatmu dan tidak dikirim ke server kami. Kasus yang kamu hitung dan isian soal latihan tersimpan otomatis di perangkat ini supaya bisa dilanjutkan setelah halaman dimuat ulang; data ini tidak dikirim ke server kecuali kamu masuk.\n\nKasus hitungan bisa memuat data yang tergolong data pribadi spesifik, misalnya nilai harta, data anak, atau keterangan penghalang waris. Semua itu tidak wajib diisi. Gunakan inisial atau sebutan peran (misalnya \"Anak 1\") bila kamu menyimpan atau membagikan kasus.",
    "ar": null,
    "versiTerbit": 873
   },
@@ -27152,7 +27152,7 @@
   {
    "kunci": "privasi.retensi_isi",
    "halaman": "privasi",
-   "id": "Selama akunmu ada: datamu disimpan sampai kamu menghapus akun, kecuali data yang dihapus otomatis berikut: laporan pengiriman notifikasi setelah 90 hari; catatan teknis pemakaian AI setelah 1 tahun; pesan percakapan AMIN setelah 12 bulan; tautan kasus yang kamu bagikan bila tak pernah dibuka siapa pun selama 1 tahun.\n\nPercakapan AMIN: pesannya disimpan 12 bulan, atau lebih singkat bila kamu menghapusnya lebih dulu. Catatan teknis pemakaian AI (waktu, jumlah token, berhasil atau tidak, tanpa isi pertanyaan) kami simpan untuk menghitung koin dan menjaga layanan.\n\nBatas jumlah: riwayat hitung di akunmu paling banyak 200 (yang ke-201 menggeser yang paling lama) dan tautan bagikan paling banyak 50 (yang ke-51 ditolak sampai kamu menghentikan salah satunya).\n\nSaat kamu menghapus akun (menu Pengaturan akun): semua data di atas, termasuk percakapan AMIN dan koinmu, ikut terhapus dari basis data kami, termasuk catatan persetujuanmu. Yang tersisa hanya arsip bukti persetujuan: kode acak satu arah (hash) dari akunmu, jenis persetujuan, versi kebijakan, pilihanmu, dan waktunya, tanpa email atau nama. Arsip ini kami simpan selama 5 tahun sebagai bukti bahwa persetujuan pernah diberikan, lalu dihapus. Pengecualian: akun penulis atau pemeriksa konten tidak bisa dihapus sendiri karena terikat jejak penyuntingan; hubungi kontak di bawah dan pengelola akan membantu.\n\nSaat kamu mematikan notifikasi: langganan perangkatmu langsung dihapus. Saat kamu keluar dari papan peringkat: namamu langsung hilang dari papan.\n\nSaat kamu menjadikan profil pribadi lagi, halaman profilmu langsung tidak bisa dibuka orang lain. Pratinjau tautan yang sudah tersimpan di aplikasi pesan orang lain berada di luar kendali kami. Saat kamu memeriksa ketersediaan nama pengguna, kami mencatat waktu pemeriksaannya selama satu menit untuk membatasi penyalahgunaan, lalu catatan itu dihapus.\n\nDi perangkatmu: kasus yang tidak dibuka 30 hari dihapus otomatis; kasus yang kamu simpan bertahan sampai kamu menghapusnya. Isian soal latihan yang belum selesai tetap tersimpan di perangkat ini sampai soalnya selesai, kamu mengosongkannya, atau kamu keluar dari akun.\n\nSalinan cadangan: selama masa beta kami tidak menjamin adanya cadangan berkala. Bila cadangan dibuat, data yang sudah kamu hapus tidak akan dipulihkan ke akunmu.",
+   "id": "Selama akunmu ada: datamu disimpan sampai kamu menghapus akun, kecuali data yang dihapus otomatis berikut: laporan pengiriman notifikasi setelah 90 hari; catatan teknis pemakaian AI setelah 1 tahun; pesan percakapan AMIN setelah 12 bulan; tautan kasus yang kamu bagikan bila tak pernah dibuka siapa pun selama 1 tahun; catatan sesi tryout dan ujian (jawaban, nilai, dan pelanggaran) setelah 1 tahun.\n\nPercakapan AMIN: pesannya disimpan 12 bulan, atau lebih singkat bila kamu menghapusnya lebih dulu. Catatan teknis pemakaian AI (waktu, jumlah token, berhasil atau tidak, tanpa isi pertanyaan) kami simpan untuk menghitung koin dan menjaga layanan.\n\nBatas jumlah: riwayat hitung di akunmu paling banyak 200 (yang ke-201 menggeser yang paling lama) dan tautan bagikan paling banyak 50 (yang ke-51 ditolak sampai kamu menghentikan salah satunya).\n\nSaat kamu menghapus akun (menu Pengaturan akun): semua data di atas, termasuk percakapan AMIN dan koinmu, ikut terhapus dari basis data kami, termasuk catatan persetujuanmu. Yang tersisa hanya arsip bukti persetujuan: kode acak satu arah (hash) dari akunmu, jenis persetujuan, versi kebijakan, pilihanmu, dan waktunya, tanpa email atau nama. Arsip ini kami simpan selama 5 tahun sebagai bukti bahwa persetujuan pernah diberikan, lalu dihapus. Pengecualian: akun penulis atau pemeriksa konten tidak bisa dihapus sendiri karena terikat jejak penyuntingan; hubungi kontak di bawah dan pengelola akan membantu.\n\nSaat kamu mematikan notifikasi: langganan perangkatmu langsung dihapus. Saat kamu keluar dari papan peringkat: namamu langsung hilang dari papan.\n\nSaat kamu menjadikan profil pribadi lagi, halaman profilmu langsung tidak bisa dibuka orang lain. Pratinjau tautan yang sudah tersimpan di aplikasi pesan orang lain berada di luar kendali kami. Saat kamu memeriksa ketersediaan nama pengguna, kami mencatat waktu pemeriksaannya selama satu menit untuk membatasi penyalahgunaan, lalu catatan itu dihapus.\n\nDi perangkatmu: kasus yang tidak dibuka 30 hari dihapus otomatis; kasus yang kamu simpan bertahan sampai kamu menghapusnya. Isian soal latihan yang belum selesai tetap tersimpan di perangkat ini sampai soalnya selesai, kamu mengosongkannya, atau kamu keluar dari akun.\n\nSalinan cadangan: selama masa beta kami tidak menjamin adanya cadangan berkala. Bila cadangan dibuat, data yang sudah kamu hapus tidak akan dipulihkan ke akunmu.",
    "ar": null,
    "versiTerbit": 873
   },
@@ -31539,23 +31539,9 @@
    "versiTerbit": 873
   },
   {
-   "kunci": "latihan.dlg_mode_ujian",
-   "halaman": "latihan",
-   "id": "Ujian berwaktu",
-   "ar": null,
-   "versiTerbit": 873
-  },
-  {
    "kunci": "latihan.dlg_mode_latihan_ket",
    "halaman": "latihan",
    "id": "Tiap jawaban langsung diperiksa dan dibahas.",
-   "ar": null,
-   "versiTerbit": 873
-  },
-  {
-   "kunci": "latihan.dlg_mode_ujian_ket",
-   "halaman": "latihan",
-   "id": "Berwaktu, nilai dan pembahasan keluar di akhir.",
    "ar": null,
    "versiTerbit": 873
   },
@@ -41038,13 +41024,6 @@
    "versiTerbit": 873
   },
   {
-   "kunci": "latihan.dlg_mode_ujian_hitung_ket",
-   "halaman": "latihan",
-   "id": "Berwaktu dan tanpa petunjuk. Jawaban dikirim sekali, baru nilainya keluar.",
-   "ar": null,
-   "versiTerbit": 873
-  },
-  {
    "kunci": "latihan.dlg_batas_ujian",
    "halaman": "latihan",
    "id": "Waktunya terus berjalan walau halaman ditutup. Saat habis, jawabanmu dikirim otomatis.",
@@ -41166,7 +41145,7 @@
   {
    "kunci": "latihan.ujian_keluar_isi",
    "halaman": "latihan",
-   "id": "Jawabanmu tersimpan, tapi waktunya tetap berjalan. Lanjutkan dari halaman Latihan sebelum waktunya habis.",
+   "id": "Jawabanmu tersimpan, tapi waktunya tetap berjalan dan keluar dari halaman ini dihitung meninggalkan ujian. Lanjutkan dari halaman Latihan sebelum waktunya habis.",
    "ar": null,
    "versiTerbit": 873
   },
@@ -41279,6 +41258,258 @@
    "kunci": "hitung.ujian.keputusan_kosong",
    "halaman": "hitung",
    "id": "**Keputusan belum dikunci** saat ujian dikirim, jadi soal ini bernilai nol.",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "latihan.jaga_judul",
+   "halaman": "latihan",
+   "id": "Soal ditutup",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "latihan.jaga_soal_ditutup",
+   "halaman": "latihan",
+   "id": "Halaman ujian ditinggalkan. Tekan tombol di bawah untuk melanjutkan.",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "latihan.jaga_peringatan",
+   "halaman": "latihan",
+   "id": "Peringatan ke-{ke}: halaman ujian ditinggalkan. Sisa kesempatan: {sisa}. Pada pelanggaran kelima ujian dihentikan.",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "latihan.jaga_kembali",
+   "halaman": "latihan",
+   "id": "Kembali ke soal",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "latihan.aturan_waktu",
+   "halaman": "latihan",
+   "id": "Waktu terus berjalan sampai jawaban dikirim, termasuk saat halaman ditutup.",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "latihan.aturan_tetap",
+   "halaman": "latihan",
+   "id": "Tetaplah di halaman ini. Menutup halaman, berpindah tab atau aplikasi, atau keluar dari layar penuh, lebih dari 3 detik dicatat sebagai pelanggaran.",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "latihan.aturan_henti",
+   "halaman": "latihan",
+   "id": "Pada pelanggaran kelima ujian dihentikan. Mode ujian lalu ditutup 12 jam, dan lebih lama bila terulang.",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "latihan.aturan_salin",
+   "halaman": "latihan",
+   "id": "Menyalin, klik kanan, dan mencetak tidak bisa dilakukan selama mengerjakan.",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "latihan.ujian_mulai",
+   "halaman": "latihan",
+   "id": "Mulai ujian",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "latihan.ujian_lanjutkan",
+   "halaman": "latihan",
+   "id": "Lanjutkan ujian",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "latihan.ujian_ringkas",
+   "halaman": "latihan",
+   "id": "{jumlah} soal, {menit} menit.",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "latihan.ujian_memuat",
+   "halaman": "latihan",
+   "id": "Memuat ujian…",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "latihan.ujian_butuh_internet",
+   "halaman": "latihan",
+   "id": "Memulai ujian memerlukan sambungan internet. Periksa sambungan, lalu coba lagi.",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "latihan.ujian_gagal_mulai",
+   "halaman": "latihan",
+   "id": "Ujian belum bisa dimulai. Coba lagi sebentar.",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "latihan.ujian_masih_berjalan",
+   "halaman": "latihan",
+   "id": "Masih ada ujian yang belum selesai. Selesaikan ujian itu dahulu.",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "latihan.ujian_ke_kuis",
+   "halaman": "latihan",
+   "id": "Lanjutkan ujian kuis",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "latihan.ujian_soal_tak_didukung",
+   "halaman": "latihan",
+   "id": "Soal ini belum bisa dipakai untuk ujian. Pilih soal lain.",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "latihan.ujian_ditangguhkan",
+   "halaman": "latihan",
+   "id": "Mode ujian bisa dipakai lagi pada {waktu}. Tryout, belajar, latihan, dan Lab tetap terbuka.",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "latihan.ujian_dihentikan",
+   "halaman": "latihan",
+   "id": "Ujian dihentikan karena halaman ujian ditinggalkan lima kali. Nilai dihitung dari jawaban yang sudah tersimpan.",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "latihan.ujian_belum_terkirim",
+   "halaman": "latihan",
+   "id": "Jawaban belum terkirim. Jawaban tersimpan di perangkat ini; sambungkan internet lalu kirim lagi.",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "latihan.ujian_mengirim",
+   "halaman": "latihan",
+   "id": "Mengirim…",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "latihan.ujian_kirim_lagi",
+   "halaman": "latihan",
+   "id": "Coba kirim lagi",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "latihan.ujian_tambah_gagal",
+   "halaman": "latihan",
+   "id": "Waktu belum bisa ditambah. Periksa sambungan internet.",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "latihan.tryout_judul",
+   "halaman": "latihan",
+   "id": "Tryout",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "latihan.tryout_mulai",
+   "halaman": "latihan",
+   "id": "Mulai tryout",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "latihan.tryout_keluar_judul",
+   "halaman": "latihan",
+   "id": "Keluar dari tryout?",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "latihan.cara_ujian",
+   "halaman": "latihan",
+   "id": "Ujian",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "latihan.cara_tryout_ket",
+   "halaman": "latihan",
+   "id": "Berwaktu dan diawasi, tanpa hukuman: keluar layar hanya diperingatkan.",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "latihan.cara_ujian_ket",
+   "halaman": "latihan",
+   "id": "Berwaktu dan diawasi: meninggalkan halaman dicatat sebagai pelanggaran.",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "latihan.ujian_perlu_masuk",
+   "halaman": "latihan",
+   "id": "Tryout dan ujian hanya untuk yang sudah masuk ke akun. Latihan tetap bisa dipakai tanpa masuk.",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "latihan.ujian_masuk",
+   "halaman": "latihan",
+   "id": "Masuk ke akun",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "latihan.aturan_tryout",
+   "halaman": "latihan",
+   "id": "Berpindah tab atau aplikasi, atau keluar dari layar penuh, lebih dari 3 detik dihitung dan ditampilkan di hasil. Tryout tidak dihentikan.",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "latihan.jaga_peringatan_tryout",
+   "halaman": "latihan",
+   "id": "Kamu meninggalkan layar ({ke} kali). Di mode ujian hal ini dihitung pelanggaran.",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "latihan.tryout_kepergian",
+   "halaman": "latihan",
+   "id": "Kamu meninggalkan layar {jumlah} kali.",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "latihan.nilai_disiapkan",
+   "halaman": "latihan",
+   "id": "Jawaban sudah diterima. Nilai sedang disiapkan.",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "latihan.nilai_muat_lagi",
+   "halaman": "latihan",
+   "id": "Coba lagi",
    "ar": null,
    "versiTerbit": 873
   }

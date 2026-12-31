@@ -339,3 +339,12 @@ input:checked+.kotak-centang{background:var(--ink);border-color:var(--ink);color
 .aksi-salinan{display:flex;flex-wrap:wrap;gap:4px 20px;margin:6px 0 0}
 .ubin-lab-soal .status-soal-baru{width:26px;height:26px}
 .penanda-ulang{font-weight:600;color:var(--ink)}
+
+/* Ujian diawasi: tanpa navigasi situs, teks tak bisa diseret/disalin (medan isian tetap bisa), tanpa cetak. */
+.aturan-ujian{margin:0;padding-inline-start:20px;display:flex;flex-direction:column;gap:8px}
+.awal-ujian p{margin:0}
+body.ujian-diawasi{user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+body.ujian-diawasi :is(input,textarea){user-select:text;-webkit-user-select:text}
+body.ujian-diawasi :is(.kepala,.nav-bawah,.dok,.kaki-global,.lewati-ke-isi){display:none}
+.lapisan-ujian{position:fixed;inset:0;z-index:calc(var(--z-dialog) + 5);display:grid;place-items:center;padding:20px;background:var(--gradien-hero);color:var(--ink)}
+@media print{body.ujian-diawasi{display:none}}

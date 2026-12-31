@@ -19,11 +19,13 @@ import { ambilPaketSoal, babTerpilih, mulaiSoal, PILIHAN_BAWAAN, type HasilAmbil
 import { DialogBeriSoal } from './DialogBeriSoal';
 import { paketKuis } from './paketKuis';
 import { ambilPesanTitipan, simpanPengaturanKerja, titipPesan, type PengaturanKerja } from './pengaturanKerja';
-import { mulaiUjianHitung, susunSoalUjian } from './soalUjian';
-import { bacaUjianBerjalan } from '../../ujianHitung';
+import { susunSoalUjian } from './soalUjian';
+import { bacaUjianBerjalan, simpanRencanaUjian } from '../../ujianHitung';
 import type { BabRingkas } from './penguasaanPerangkat';
 
 const KUNCI_MODE_PEMBAHASAN = 'mode-pembahasan';
+/** Nilai tersimpan yang dibaca layar awal kuis; 'akhir' (lama) = tryout. */
+const MODE_TERSIMPAN = { latihan: 'langsung', tryout: 'akhir', ujian: 'ujian' } as const;
 
 export function riwayatPengguna(): RiwayatPengguna {
   const progres = bacaProgresLatihan('hitung');
@@ -69,7 +71,7 @@ export function useMulaiLatihan({ ringkasan, babSedang, kasusSekarang, saatKerja
     const paket = paketKuis(babTerpilih(pilihan, konteks(kunci)), pilihan.jumlahKuis);
     setDialog(false);
     if (!paket) return setToast({ teks: t('latihan.dlg_tanpa_kuis') });
-    simpanPilihan(KUNCI_MODE_PEMBAHASAN, pilihan.modeKuis === 'ujian' ? 'akhir' : 'langsung');
+    simpanPilihan(KUNCI_MODE_PEMBAHASAN, MODE_TERSIMPAN[pilihan.caraKuis]);
     window.location.hash = tautanLatihan('kuis', paket);
   };
 
@@ -87,7 +89,8 @@ export function useMulaiLatihan({ ringkasan, babSedang, kasusSekarang, saatKerja
         hasil.catatan && teksCatatan(hasil.catatan),
       ].filter(Boolean).join(' ');
       if (pesan) titipPesan(pesan);
-      await mulaiUjianHitung(hasil.soal.map(soal => soal.kode), pilihan.batasMenit);
+      // Dimulai oleh halaman ujian: tryout langsung, ujian sesudah tombol Mulai di layar pembuka.
+      simpanRencanaUjian({ soal: hasil.soal.map(soal => soal.kode), menitPerSoal: pilihan.batasMenit, sifat: pilihan.caraHitung === 'ujian' ? 'ujian' : 'tryout' });
     }
     setDialog(false);
     window.location.hash = tautanUjian();
@@ -97,7 +100,7 @@ export function useMulaiLatihan({ ringkasan, babSedang, kasusSekarang, saatKerja
     if (pilihan.jenis === 'kuis') return mulaiKuis(pilihan, kunci);
     setSedangMencari(true);
     try {
-      if (pilihan.modeHitung === 'ujian') return await mulaiUjian(pilihan, kunci);
+      if (pilihan.caraHitung !== 'latihan') return await mulaiUjian(pilihan, kunci);
       const hasil = await mulaiSoal(pilihan, konteks(kunci), await muatBank().catch(() => null), `${Date.now()}`);
       if (hasil.galat) {
         setDialog(false);

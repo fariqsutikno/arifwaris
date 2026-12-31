@@ -3,6 +3,7 @@
 // Pernah salah). Menyerahkan: soal siap kerja atau alasan gagal; layar yang membuka soalnya.
 // Bagian murni (babLemah, babTerpilih, tingkatUntukBab) dipakai juga untuk teks ringkasan di dialog.
 
+import type { SifatUjian } from '@waris/data';
 import { MODUL_BERSOAL_HITUNG, MODUL_DARI_BAB_KB, type SoalHitung, type Tingkat } from '@waris/content';
 import type { RepositoriBankSoal } from '@waris/data';
 import { tingkatOtomatis, type RekapBab } from '@waris/latihan';
@@ -15,16 +16,18 @@ export type JenisLatihan = 'hitung' | 'kuis';
 export type CaraBab = 'sedang' | 'lemah' | 'pilih' | 'semua';
 export type PilihanTingkat = 'auto' | Tingkat;
 export type Utamakan = 'campur' | 'baru' | 'salah';
+/** Tryout dan ujian berwaktu, diawasi, dan dinilai di akhir; hanya ujian yang berujung hukuman. */
+export type CaraKerja = 'latihan' | SifatUjian;
 
 export interface PilihanDialog {
   jenis: JenisLatihan;
   bab: CaraBab;
   babDipilih: number[];
   tingkat: PilihanTingkat;
-  modeHitung: 'latihan' | 'ujian';
+  caraHitung: CaraKerja;
   /** Banyak soal hitung dalam satu ujian; `batasMenit` berlaku untuk tiap soal. */
   jumlahUjian: 1 | 3 | 5 | 10;
-  modeKuis: 'latihan' | 'ujian';
+  caraKuis: CaraKerja;
   jumlahKuis: 5 | 10 | 20;
   waktu: 'stopwatch' | 'batas';
   batasMenit: 5 | 10 | 15;
@@ -33,7 +36,7 @@ export interface PilihanDialog {
 }
 
 export const PILIHAN_BAWAAN: PilihanDialog = {
-  jenis: 'hitung', bab: 'sedang', babDipilih: [], tingkat: 'auto', modeHitung: 'latihan', jumlahUjian: 3, modeKuis: 'latihan', jumlahKuis: 10,
+  jenis: 'hitung', bab: 'sedang', babDipilih: [], tingkat: 'auto', caraHitung: 'latihan', jumlahUjian: 3, caraKuis: 'latihan', jumlahKuis: 10,
   waktu: 'stopwatch', batasMenit: 10, bantuan: 'boleh', utamakan: 'campur',
 };
 

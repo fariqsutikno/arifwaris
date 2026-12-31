@@ -23,6 +23,7 @@ export function KartuLanjutKuis({ sesi, sekarang, saatBuang }: Props) {
           <h3>{judul}</h3>
           <div className="ls-tag-baris">
             <span className="ls-label ls-label-jingga">{t('latihan.lanjut_kuis_label')}</span>
+            {sesi.mode === 'akhir' && <span className="ls-label">{sesi.sifat === 'ujian' ? t('latihan.cara_ujian') : t('latihan.tryout_judul')}</span>}
             {sesi.modulTerkunci !== null && <span className="ls-label">{t('latihan.lanjut_kuis_bab')}</span>}
           </div>
         </div>

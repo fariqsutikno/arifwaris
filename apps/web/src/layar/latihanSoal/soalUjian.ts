@@ -2,9 +2,10 @@
 // Memutuskan: tabel isian dan sel jangkarnya, jawaban yang tersimpan, nilainya. Menyerahkan: kejadian percobaan 'buka' saat mulai
 // dan 'kirim' saat selesai. Kirim lewat tombol dan lewat waktu habis memakai jalur yang sama: isian tersimpan di perangkat.
 
+import type { BalasanUjian, SoalSesi } from '@waris/data';
 import type { IdOrang } from '@waris/engine';
 import {
-  jalankan, jenisSoalDari, kasusDariSoal, nilaiSemuaKolom, pilihJangkar, putusanUjian, susunSoalGharqa, susunTabelSoal,
+  jalankan, jenisSoalDari, REVISI_SOAL_BANK, kasusDariSoal, nilaiSemuaKolom, pilihJangkar, putusanUjian, susunSoalGharqa, susunTabelSoal,
   type HasilKolom, type HasilTampil, type IsianTabel, type Jangkar, type KejadianPercobaan, type KeputusanGharqa, type PercobaanTabel, type TabelSoal,
 } from '@waris/latihan';
 import { acakDariBenih } from '../../acakBerbenih';
@@ -15,12 +16,13 @@ import { lengkapiPenerimaMunasakhat } from '../../hasil/penerimaMunasakhat';
 import { ringkas, type RingkasanHasil } from '../../hasil/ringkasan';
 import { selTertutupTerhalang } from '../../hasil/TabelLatihan';
 import { idAcak } from '../../idAcak';
-import { bacaIsianSoal, hapusIsianUjian, kunciIsianUjian } from '../../isianSoal';
+import { bacaIsianSoal, hapusIsianUjian, kunciIsianUjian, simpanIsianSoal, simpanKeputusanGharqa } from '../../isianSoal';
 import type { Kasus } from '../../kasus';
-import { catatPercobaan, ringkasKunciTabel } from '../../percobaan';
+import { catatPercobaan } from '../../percobaan';
 import { VERSI_ENGINE } from '../../versi';
 import { predikatDari } from '../../tanggaBantuan';
-import { bacaUjianHitung, simpanUjianHitung, type SoalUjian, type UjianHitung } from '../../ujianHitung';
+import { bacaUjianHitung, hapusUjianHitung, simpanUjianHitung, type RencanaUjian, type SoalUjian, type UjianHitung } from '../../ujianHitung';
+import { keJamPerangkat, panggilUjian } from '../../ujian/server';
 import { tandaiSoalDikerjakan } from './tandaiSoalDikerjakan';
 import { DETIK_AKTIF_MAKS } from './waktuAktif';
 
@@ -118,11 +120,6 @@ export function nilaiSoalUjian(soal: SoalUjianSiap): PenilaianUjian {
   return { benar, total, benarSemua, perBagian, keputusan, percobaan };
 }
 
-const hashKunci = async ({ bagian, keputusanSoal }: SoalUjianSiap): Promise<string> => {
-  const daftar = await Promise.all(bagian.map(({ tabel }) => ringkasKunciTabel(tabel)));
-  return (keputusanSoal === null ? daftar : [keputusanSoal, ...daftar]).join('|');
-};
-
 function catatKejadian(ujian: UjianHitung, { idSesiSoal, kunciTabel }: SoalUjian, soal: SoalUjianSiap, bagian: Pick<KejadianPercobaan, 'aksi'> & Partial<KejadianPercobaan>): void {
   catatPercobaan({
     id: idAcak(), idSesiSoal, soalId: soal.kode, revisiSoal: soal.revisi, jenisSoal: jenisSoalDari(soal.kasus, soal.tampil),
@@ -133,16 +130,67 @@ function catatKejadian(ujian: UjianHitung, { idSesiSoal, kunciTabel }: SoalUjian
   });
 }
 
-/** Ujian baru dari tabel kosong; jawaban ujian sebelumnya dibuang. Waktu semua soal dijumlah jadi satu tenggat. */
-export async function mulaiUjianHitung(daftarKode: readonly string[], menitPerSoal: number, sekarang: () => number = Date.now): Promise<void> {
-  const id = idAcak();
+/** Memulai di server; waktu, urutan soal, dan tenggatnya mengikuti balasan. `id` sama = permintaan diulang, bukan ujian kedua. */
+export async function mulaiUjianHitungAkun(id: string, { soal: daftarKode, menitPerSoal, sifat }: RencanaUjian): Promise<void> {
   const daftarSiap = daftarKode.map(kode => susunSoalUjian(kode, id)).filter((soal): soal is SoalUjianSiap => soal !== null);
-  const soal = await Promise.all(daftarSiap.map(async siap => ({ kode: siap.kode, idSesiSoal: idAcak(), kunciTabel: await hashKunci(siap) })));
-  const mulaiPada = sekarang();
-  const ujian: UjianHitung = { id, soal, mulaiPada, batasPada: mulaiPada + soal.length * menitPerSoal * MS_PER_MENIT, kaliTambah: 0 };
-  hapusIsianUjian();
+  const soal: SoalSesi[] = daftarSiap.map(({ kode, revisi }) => ({ kode, idSesiSoal: idAcak(), revisiSoal: revisi === REVISI_SOAL_BANK ? null : revisi }));
+  const balasan = await panggilUjian({ aksi: 'mulai', id, sifat, jenis: 'hitung', soal, menitPerSoal });
+  terapkanSesiHitung(balasan);
+  const ujian = bacaUjianHitung()!;
+  daftarSiap.forEach((siap, indeks) => catatKejadian(ujian, ujian.soal[indeks]!, siap, { aksi: 'buka' }));
+}
+
+/** Draf untuk server, per kode soal. Keputusan gharqa yang belum dikunci tidak dikirim. */
+export function jawabanUjian(idUjian: string, daftarKode: readonly string[]): Record<string, unknown> {
+  return Object.fromEntries(daftarKode.flatMap((kode): [string, unknown][] => {
+    const soal = susunSoalUjian(kode, idUjian);
+    const percobaan = soal && nilaiSoalUjian(soal).percobaan;
+    if (!percobaan) return [];
+    return [[kode, percobaan.gharqa ? { gharqa: percobaan.gharqa } : { isian: percobaan.isian, jangkar: percobaan.jangkar }]];
+  }));
+}
+
+interface DrafSoal { isian?: IsianTabel; gharqa?: { keputusan: KeputusanGharqa; harta: Array<{ mayit: string; isian: IsianTabel }> } }
+
+/** Menimpa isian perangkat dengan draf server; tanpa draf = tabel kosong. */
+function tulisDraf(soal: SoalUjianSiap, draf: DrafSoal | undefined): void {
+  if (draf?.gharqa) simpanKeputusanGharqa(kunciIsianUjian(soal.kode), draf.gharqa.keputusan, soal.revisi);
+  for (const { mayit, kodeIsian } of soal.bagian) {
+    const isian = draf?.gharqa ? draf.gharqa.harta.find(harta => harta.mayit === mayit)?.isian : draf?.isian;
+    // Kunci tabel biasa sama dengan kunci keputusan gharqa, jadi gharqa tanpa draf harta tidak boleh menimpanya.
+    if (isian || soal.keputusanSoal === null) simpanIsianSoal(kodeIsian, isian ?? ISIAN_KOSONG, 0, soal.revisi);
+  }
+}
+
+/** Menyalin sesi server ke perangkat; sesi yang sudah ditutup dicatat sekali lewat jalur yang sama dengan ujian lokal. */
+export function terapkanSesiHitung({ sesi, sekarang, ditangguhkanSampai }: BalasanUjian): void {
+  const lama = bacaUjianHitung();
+  if (sesi?.jenis !== 'hitung') {
+    if (lama && lama.selesaiPada === undefined) hapusUjianHitung();
+    return;
+  }
+  const sama = lama?.id === sesi.id ? lama : null;
+  if (sama?.selesaiPada !== undefined) {
+    // Nilai yang tadinya tertunda menyusul; isian dan catatan perangkat tidak diulang.
+    if (!sama.hasil && sesi.hasil) simpanUjianHitung({ ...sama, hasil: sesi.hasil });
+    return;
+  }
+  if (!sama) hapusIsianUjian();
+  const belumTerkirim = sesi.selesaiPada ? [] : sama?.belumTerkirim ?? [];
+  const ujian: UjianHitung = {
+    id: sesi.id, sifat: sesi.sifat, soal: sesi.soal.map(({ kode, idSesiSoal }) => ({ kode, idSesiSoal, kunciTabel: '' })),
+    mulaiPada: keJamPerangkat(sesi.mulaiPada, sekarang), batasPada: keJamPerangkat(sesi.batasPada, sekarang),
+    kaliTambah: sesi.kaliTambah, pelanggaran: sesi.sifat === 'tryout' ? sama?.pelanggaran ?? 0 : sesi.pelanggaran, belumTerkirim,
+  };
+  for (const { kode } of sesi.soal) {
+    const soal = susunSoalUjian(kode, sesi.id);
+    const draf = sesi.jawaban[kode] as DrafSoal | undefined;
+    if (soal && !belumTerkirim.includes(kode) && (draf || sesi.selesaiPada)) tulisDraf(soal, draf);
+  }
   simpanUjianHitung(ujian);
-  daftarSiap.forEach((siap, indeks) => catatKejadian(ujian, soal[indeks]!, siap, { aksi: 'buka' }));
+  if (!sesi.selesaiPada) return;
+  const selesai = selesaikanUjianHitung(sesi.alasanSelesai === 'waktu', keJamPerangkat(sesi.selesaiPada, sekarang))!;
+  simpanUjianHitung({ ...selesai, hasil: sesi.hasil, dihentikan: sesi.alasanSelesai === 'dihentikan', ditangguhkanSampai });
 }
 
 /** Menilai dan mencatat semua soal, sekali saja: ujian yang sudah dikirim (mis. dari tab lain) dikembalikan apa adanya. */

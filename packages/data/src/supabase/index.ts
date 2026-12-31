@@ -7,7 +7,7 @@ import type { SupabaseClient } from '@supabase/supabase-js';
 import { bacaIsi, keJson, type IsiKonten, type JenisKonten, type Peran } from '@waris/content';
 import { BATAS_AJUAN_SAYA, GALAT_BATAS_TAUTAN, GALAT_TAUTAN_DIPAKAI, GalatPercobaan, type PerangkatMasuk, type PersetujuanSaya } from '../antarmuka.js';
 import type {
-  HasilAi, HasilPercobaanServer, SoalHariIniServer, RepositoriAi,
+  BalasanUjian, HasilAi, HasilPercobaanServer, SoalHariIniServer, RepositoriAi,
   BacaBagikan, BarisPeringkat, PeranPengguna, RepositoriBagikan, RepositoriAkun, RepositoriDiksi, RepositoriEditorial, RepositoriKonten, RepositoriPengguna,
   RepositoriPeringkat,
 } from '../antarmuka.js';
@@ -180,15 +180,16 @@ export function buatRepositoriSupabase(klien: SupabaseClient) {
   };
 
   // Satu pintu tulis untuk percobaan, kuis, dan pelajaran (edge function catat-percobaan); galat HTTP membawa kode di badan.
-  const panggilCatat = async (body: Record<string, unknown>): Promise<{ data: unknown }> => {
-    const { data, error } = await klien.functions.invoke('catat-percobaan', { body, timeout: BATAS_FUNGSI_CEPAT_MS });
+  const panggilFungsi = async (nama: 'catat-percobaan' | 'ujian-latihan', body: Record<string, unknown>): Promise<{ data: unknown }> => {
+    const { data, error } = await klien.functions.invoke(nama, { body, timeout: BATAS_FUNGSI_CEPAT_MS });
     if (error) {
       const respons = (error as { context?: Response }).context;
-      const badan = await respons?.json?.().catch(() => null) as { galat?: string } | null | undefined;
-      throw new GalatPercobaan(respons?.status ?? 0, badan?.galat ?? 'JARINGAN');
+      const badan = await respons?.json?.().catch(() => null) as { galat?: string; ditangguhkanSampai?: string } | null | undefined;
+      throw new GalatPercobaan(respons?.status ?? 0, badan?.galat ?? 'JARINGAN', badan?.ditangguhkanSampai);
     }
     return { data };
   };
+  const panggilCatat = (body: Record<string, unknown>) => panggilFungsi('catat-percobaan', body);
 
   const pengguna: RepositoriPengguna = {
     async bacaRiwayat() { return (await hasil(klien.from('riwayat_hitung').select('*').order('disimpan_pada', { ascending: false })) as any[]).map(keRiwayat); },
@@ -226,6 +227,7 @@ export function buatRepositoriSupabase(klien: SupabaseClient) {
       const { data } = await panggilCatat({ ...kiriman });
       return data as HasilPercobaanServer;
     },
+    async ujian(permintaan) { return (await panggilFungsi('ujian-latihan', { ...permintaan })).data as BalasanUjian; },
     // ponytail: satu halaman (1000 baris bawaan PostgREST); tambah paging bila seorang pelajar melewatinya.
     async bacaPercobaan() { return (await hasil(klien.from('percobaan_soal').select('*').order('diterima_pada')) as any[]).map(keBarisPercobaan); },
     async bacaRekapLatihan() {

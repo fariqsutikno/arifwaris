@@ -107,7 +107,7 @@ describe('mulaiSoal (hitung)', () => {
 });
 
 describe('ambilPaketSoal', () => {
-  const pilihan: PilihanDialog = { ...PILIHAN_BAWAAN, modeHitung: 'ujian', bab: 'semua' };
+  const pilihan: PilihanDialog = { ...PILIHAN_BAWAAN, caraHitung: 'ujian', bab: 'semua' };
   it('soalnya berbeda semua dan hanya yang bisa diujikan', async () => {
     const bank = await buatBankSampel();
     const semua = await ambilPaketSoal(pilihan, konteks(), bank, 'benih', 5, () => true);

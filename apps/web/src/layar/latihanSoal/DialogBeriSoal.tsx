@@ -6,6 +6,8 @@
 import { useEffect, useId, useRef, useState, type KeyboardEvent, type ReactNode } from 'react';
 import { PENDEK_MODUL } from '@waris/content';
 import { daftarModul } from '../../konten/sumber';
+import { AjakanMasuk } from '../../ujian/jagaUjian';
+import { ujianAkun } from '../../ujian/server';
 import { bacaPilihan, simpanPilihan } from '../../preferensi';
 import { Ikon } from '../../ui/Ikon';
 import { t } from '../../terjemah';
@@ -34,14 +36,17 @@ interface Props {
 
 function bacaPilihanTersimpan(): PilihanDialog {
   try {
-    const nilai = JSON.parse(bacaPilihan(KUNCI_PILIHAN) ?? 'null') as Partial<PilihanDialog> | null;
-    return { ...PILIHAN_BAWAAN, ...(nilai ?? {}) };
+    const nilai = JSON.parse(bacaPilihan(KUNCI_PILIHAN) ?? 'null') as (Partial<PilihanDialog> & { modeHitung?: string; modeKuis?: string }) | null;
+    // Pilihan lama "ujian" (sebelum ada ujian diawasi) sama artinya dengan tryout sekarang.
+    const lama = (mode: string | undefined) => (mode === 'ujian' ? 'tryout' : 'latihan');
+    return { ...PILIHAN_BAWAAN, caraHitung: lama(nilai?.modeHitung), caraKuis: lama(nilai?.modeKuis), ...(nilai ?? {}) };
   } catch {
     return PILIHAN_BAWAAN;
   }
 }
 
 const menit = (jumlahSoal: number) => Math.max(1, Math.round(jumlahSoal * MENIT_PER_SOAL_KUIS));
+const teksCaraBerwaktu = (cara: 'tryout' | 'ujian') => (cara === 'tryout' ? t('latihan.cara_tryout_ket') : t('latihan.cara_ujian_ket'));
 const judulModul = (modul: number) => daftarModul().find(isi => isi.nomor === modul)?.judul ?? '';
 const pendek = (modul: number) => PENDEK_MODUL[modul] ?? String(modul);
 
@@ -62,7 +67,7 @@ export function DialogBeriSoal({ ringkasan, babSedang, riwayat, kunci, saatMulai
   const kosong = ringkasan.every(bab => bab.rekap.soalSelesai === 0 && bab.rekap.kuisDikerjakan === 0);
   const konteks = { ringkasan, babSedang, riwayat, ...(kunci !== undefined ? { kunci } : {}) };
   const hitung = p.jenis === 'hitung';
-  const ujianHitung = hitung && p.modeHitung === 'ujian';
+  const ujianHitung = hitung && p.caraHitung !== 'latihan';
   const terkunci = kunci !== undefined;
   const rekapDi = (modul: number) => ringkasan.find(bab => bab.modul === modul)!;
   const babTerhitung = babTerpilih(p, konteks);
@@ -189,9 +194,9 @@ export function DialogBeriSoal({ ringkasan, babSedang, riwayat, kunci, saatMulai
               {tingkatDipakai === 'auto' && <p className="ls-catatan">{otomatis ?? t('latihan.dlg_tingkat_auto_semua')}</p>}
               <p className="ls-tanya" id={`${id}-mode-hitung`}>{t('latihan.dlg_mode')}</p>
               <div className="ls-seg" role="group" aria-labelledby={`${id}-mode-hitung`}>
-                {seg('modeHitung', 'latihan', t('latihan.dlg_mode_latihan'))}{seg('modeHitung', 'ujian', t('latihan.dlg_mode_ujian'))}
+                {seg('caraHitung', 'latihan', t('latihan.dlg_mode_latihan'))}{seg('caraHitung', 'tryout', t('latihan.tryout_judul'))}{seg('caraHitung', 'ujian', t('latihan.cara_ujian'))}
               </div>
-              <p className="ls-catatan">{ujianHitung ? t('latihan.dlg_mode_ujian_hitung_ket') : t('latihan.dlg_mode_latihan_hitung_ket')}</p>
+              <p className="ls-catatan">{p.caraHitung === 'latihan' ? t('latihan.dlg_mode_latihan_hitung_ket') : teksCaraBerwaktu(p.caraHitung)}</p>
               {ujianHitung && (
                 <>
                   <p className="ls-tanya" id={`${id}-jumlah-ujian`}>{t('latihan.dlg_berapa_soal')}</p>
@@ -206,9 +211,9 @@ export function DialogBeriSoal({ ringkasan, babSedang, riwayat, kunci, saatMulai
             <>
               <p className="ls-tanya" id={`${id}-mode`}>{t('latihan.dlg_mode')}</p>
               <div className="ls-seg" role="group" aria-labelledby={`${id}-mode`}>
-                {seg('modeKuis', 'latihan', t('latihan.dlg_mode_latihan'))}{seg('modeKuis', 'ujian', t('latihan.dlg_mode_ujian'))}
+                {seg('caraKuis', 'latihan', t('latihan.dlg_mode_latihan'))}{seg('caraKuis', 'tryout', t('latihan.tryout_judul'))}{seg('caraKuis', 'ujian', t('latihan.cara_ujian'))}
               </div>
-              <p className="ls-catatan">{p.modeKuis === 'latihan' ? t('latihan.dlg_mode_latihan_ket') : t('latihan.dlg_mode_ujian_ket')}</p>
+              <p className="ls-catatan">{p.caraKuis === 'latihan' ? t('latihan.dlg_mode_latihan_ket') : teksCaraBerwaktu(p.caraKuis)}</p>
               {terkunci ? (
                 <p className="ls-catatan">{t('latihan.dlg_kuis_bab_jumlah', { jumlah: jumlahKuisModul(kunci), menit: menit(jumlahKuisModul(kunci)) })}</p>
               ) : (
@@ -249,7 +254,8 @@ export function DialogBeriSoal({ ringkasan, babSedang, riwayat, kunci, saatMulai
         </div>
         <div className="ls-dlg-kaki">
           <button type="button" className="ls-tautan" onClick={saatTutup}>{t('latihan.dlg_batal')}</button>
-          <button type="button" className="ls-pil ls-pil-jingga" onClick={mulai}>{ujianHitung && adaHitung ? t('latihan.dlg_mulai_ujian') : jenisEfektif === 'hitung' ? t('latihan.dlg_mulai_soal') : t('latihan.dlg_mulai_kuis')}</button>
+          {(jenisEfektif === 'hitung' ? p.caraHitung : p.caraKuis) !== 'latihan' && !ujianAkun() ? <AjakanMasuk /> : <button type="button" className="ls-pil ls-pil-jingga" onClick={mulai}>{ujianHitung && adaHitung ? (p.caraHitung === 'ujian' ? t('latihan.dlg_mulai_ujian') : t('latihan.tryout_mulai')) : jenisEfektif === 'hitung' ? t('latihan.dlg_mulai_soal') : t('latihan.dlg_mulai_kuis')}</button>}
+
         </div>
       </div>
     </div>

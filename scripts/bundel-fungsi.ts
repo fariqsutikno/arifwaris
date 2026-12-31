@@ -1,9 +1,11 @@
 // Membangun bundel edge function `catat-percobaan` (penilai.js), `amin` (amin.js), dan `soal-hari-ini` (rencana.js): `pnpm fungsi:bundel`, jalankan sebelum `supabase functions deploy`.
 // Versi engine = commit terakhir yang mengubah engine/math (sama dengan build web), ditanam sebagai VERSI_ENGINE.
 import { execSync } from 'node:child_process';
-import { readFileSync } from 'node:fs';
+import { readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { build } from 'esbuild';
+import { kodePilihan } from '../packages/content/src/soal.ts';
+import { bacaPelajaran } from '../packages/content/src/materi.ts';
 
 const versiEngine = (() => {
   try {
@@ -30,3 +32,12 @@ for (const { fungsi, keluaran } of [{ fungsi: 'catat-percobaan', keluaran: 'peni
   });
   console.log(`${fungsi}/${keluaran} dibangun (engine ${versiEngine})`);
 }
+
+// Kode pilihan benar tiap soal pelajaran yang dipakai sebagai kuis bab sementara (lihat apps/web/src/konten/materiSementara.ts): belum ada di
+// basis data, jadi ujian-latihan menilainya dari daftar ini. Jalankan ulang tiap soal di konten/materi berubah.
+const kuisMateri = Object.fromEntries(readdirSync('konten/materi', { recursive: true, encoding: 'utf8' })
+  .filter(nama => /^modul-[^/]+\/[^/]*-[^/]*\.md$/.test(nama)).sort()
+  .flatMap(nama => bacaPelajaran(readFileSync(`konten/materi/${nama}`, 'utf8'), nama).blok)
+  .flatMap(blok => (blok.jenis === 'soal' ? [[blok.soal.kode, kodePilihan(blok.soal.pilihan[blok.soal.indeksBenar]!)]] : [])));
+writeFileSync('supabase/functions/ujian-latihan/kuisMateri.js', `export const KUIS_MATERI=${JSON.stringify(kuisMateri)};\n`);
+console.log(`ujian-latihan/kuisMateri.js dibangun (${Object.keys(kuisMateri).length} soal)`);

@@ -12,6 +12,11 @@ import { daftarModul, daftarSoalHitung } from '../../konten/sumber';
 import { catatLatihan } from '../../progres';
 import { simpanSesiKuisTertunda, bacaSesiKuisTertunda } from './sesiKuisLokal';
 import { HalamanLatihan } from './HalamanLatihan';
+import { HalamanUjian } from './HalamanUjian';
+import { pasangServerUji } from '../../ujian/akunUji';
+
+const repo = vi.hoisted(() => ({ isi: null as unknown }));
+vi.mock('../../akun/klien', async asli => ({ ...await asli<object>(), muatRepoAkun: async () => repo.isi }));
 
 beforeEach(() => { localStorage.clear(); aturAkunLokal(null); window.location.hash = ''; });
 afterEach(cleanup);
@@ -182,8 +187,9 @@ describe('dialog Beri aku soal', () => {
     expect(d.queryByText('Tingkat')).toBeNull();
     expect(d.getByText('Pilih mode')).toBeTruthy();
     expect(d.getByText('Berapa soal?')).toBeTruthy();
-    fireEvent.click(d.getByRole('button', { name: 'Ujian berwaktu' }));
-    expect(d.getByText('Berwaktu, nilai dan pembahasan keluar di akhir.')).toBeTruthy();
+    fireEvent.click(d.getByRole('button', { name: 'Tryout' }));
+    expect(d.getByText('Berwaktu dan diawasi, tanpa hukuman: keluar layar hanya diperingatkan.')).toBeTruthy();
+    expect(d.getByRole('button', { name: 'Ujian' })).toBeTruthy();
   });
 
   it('Esc menutup; tombol tidak pernah dinonaktifkan', () => {
@@ -215,17 +221,33 @@ describe('dialog Beri aku soal', () => {
     expect(screen.queryByRole('dialog')).toBeNull();
   });
 
-  it('soal hitung Ujian berwaktu: paket soal berbeda, waktunya dijumlah, dan tidak bisa diganti dengan ujian baru', async () => {
+  it('tamu yang memilih Tryout atau Ujian diajak masuk, tanpa tombol mulai', () => {
+    tampil();
+    bukaDialog();
+    fireEvent.click(dialog().getByRole('button', { name: 'Tryout' }));
+    expect(dialog().getByRole('button', { name: 'Masuk ke akun' })).toBeTruthy();
+    expect(dialog().queryByRole('button', { name: 'Mulai tryout' })).toBeNull();
+  });
+
+  it('soal hitung Tryout: paket soal berbeda, waktunya dijumlah, dan tidak bisa diganti dengan ujian baru', async () => {
+    vi.stubGlobal('scrollTo', () => {});
+    pasangServerUji(repo);
     tampil();
     bukaDialog();
     const d = dialog();
-    fireEvent.click(d.getByRole('button', { name: 'Ujian berwaktu' }));
+    fireEvent.click(d.getByRole('button', { name: 'Tryout' }));
     fireEvent.click(d.getByRole('button', { name: /^Semua bab/ }));
     fireEvent.click(d.getByRole('button', { name: '5' }));
     fireEvent.click(d.getByRole('button', { name: '15 menit' }));
     expect(d.getByText(/Totalnya 75 menit/)).toBeTruthy();
-    fireEvent.click(d.getByRole('button', { name: 'Mulai ujian' }));
+    fireEvent.click(d.getByRole('button', { name: 'Mulai tryout' }));
     await waitFor(() => expect(window.location.hash).toBe('#/latihan/ujian'));
+    // Waktu baru berjalan sesudah halaman ujian memulainya.
+    expect(bacaUjianHitung()).toBeNull();
+    cleanup();
+    render(<HalamanUjian />);
+    fireEvent.click(await screen.findByRole('button', { name: 'Mulai tryout' }));
+    await waitFor(() => expect(bacaUjianHitung()).not.toBeNull());
     const ujian = bacaUjianHitung()!;
     // Tanpa bank hanya soal kurasi yang tersedia, jadi jumlahnya bisa kurang dari 5; waktunya ikut jumlah yang didapat.
     expect(ujian.soal.length).toBeGreaterThan(0);
@@ -234,9 +256,9 @@ describe('dialog Beri aku soal', () => {
 
     cleanup();
     tampil();
-    expect(screen.getByText('Ujian soal hitung')).toBeTruthy();
+    expect(screen.getByRole('heading', { name: 'Soal hitung' })).toBeTruthy();
     bukaDialog();
-    fireEvent.click(dialog().getByRole('button', { name: 'Mulai ujian' }));
+    fireEvent.click(dialog().getByRole('button', { name: 'Mulai tryout' }));
     await waitFor(() => expect(screen.queryByRole('dialog')).toBeNull());
     expect(bacaUjianHitung()!.id).toBe(ujian.id);
   });
@@ -258,13 +280,14 @@ describe('dialog Beri aku soal', () => {
   });
 
   it('Mulai kuis: membuka sesi paket bab dan mengingat mode', () => {
+    aturAkunLokal('a');
     tampil();
     bukaDialog();
     const d = dialog();
     fireEvent.click(d.getByRole('button', { name: /Kuis konsep/ }));
     fireEvent.click(d.getByRole('button', { name: /Pilih sendiri/ }));
     fireEvent.click(d.getByRole('button', { name: 'Pengantar' }));
-    fireEvent.click(d.getByRole('button', { name: 'Ujian berwaktu' }));
+    fireEvent.click(d.getByRole('button', { name: 'Tryout' }));
     fireEvent.click(d.getByRole('button', { name: 'Mulai kuis' }));
     expect(window.location.hash).toBe('#/latihan/kuis/modul-1');
     expect(localStorage.getItem('arif-waris:pilihan:mode-pembahasan')).toBe('akhir');

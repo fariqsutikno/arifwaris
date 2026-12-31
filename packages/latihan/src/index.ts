@@ -15,6 +15,7 @@ export { satukanIsianPerOrang } from './tabel/isian.js';
 export * from './tabel/nilai.js';
 export * from './tabel/susunGharqa.js';
 export * from './penilai.js';
+export * from './ujian.js';
 export * from './xp.js';
 export * from './petunjuk.js';
 export * from './namaKasus.js';

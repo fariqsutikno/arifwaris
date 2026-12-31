@@ -56,6 +56,9 @@ export function antre(entri: EntriAntrean): void {
   if (entri.tabel === 'tersimpan' && !simpanRiwayatDiAkun()) return;
   // Server belum menilai soal bank (tak ada baris revisi); dikirim hanya akan ditolak. Tetap tercatat di perangkat (percobaan.ts).
   if (entri.tabel === 'percobaan' && adalahKodeGenerator(entri.baris.soalId)) return;
+  // Ujian milik server (fungsi ujian-latihan); catat-percobaan menolaknya.
+  if (entri.tabel === 'percobaan' && entri.baris.mode === 'ujian') return;
+  if (entri.tabel === 'kegiatan' && entri.baris.sesi?.mode === 'akhir') return;
   jumlahAntre++;
   const kunci = kunciEntri(entri);
   // Hapus & simpan tersimpan berbagi kunci: yang terakhir yang berlaku.

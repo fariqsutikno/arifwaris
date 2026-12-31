@@ -40,6 +40,12 @@ export interface SesiKuisTertunda {
   /** Mode ujian: tenggat (epoch ms), supaya waktu tidak mulai lagi saat dilanjutkan atau dimuat ulang. */
   batasPada?: number;
   kaliTambah?: number;
+  /** Mode 'akhir': tanpa isian = tryout. */
+  sifat?: 'tryout' | 'ujian';
+  /** Sesi yang dijaga server; kode soal yang drafnya belum sampai; pelanggaran yang sudah tercatat. */
+  akun?: boolean;
+  belumTerkirim?: string[];
+  pelanggaran?: number;
 }
 
 function bacaDaftar<T>(kunci: string): T[] {
@@ -58,7 +64,8 @@ export function catatSesiKuisSelesai(sesi: SesiKuisSelesai): void {
   simpanMentah(KUNCI_SELESAI, JSON.stringify([sesi, ...bacaSesiKuisSelesai().filter(lama => lama.id !== sesi.id)].slice(0, SESI_SELESAI_MAKS)));
 }
 
-export const bacaSesiKuisTertunda = (): SesiKuisTertunda[] => bacaDaftar<SesiKuisTertunda>(KUNCI_TERTUNDA);
+/** Sesi berwaktu lama yang hanya ada di perangkat tak punya pasangan di server: diabaikan. */
+export const bacaSesiKuisTertunda = (): SesiKuisTertunda[] => bacaDaftar<SesiKuisTertunda>(KUNCI_TERTUNDA).filter(sesi => sesi.mode !== 'akhir' || sesi.akun);
 
 /** Satu paket satu sesi tertunda: yang baru menggantikan yang lama. */
 export function simpanSesiKuisTertunda(sesi: SesiKuisTertunda): void {

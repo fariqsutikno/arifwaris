@@ -8,12 +8,15 @@ import type {
 } from '../antarmuka.js';
 import { BATAS_TAUTAN_BAGIKAN, GALAT_BATAS_TAUTAN, GALAT_TAUTAN_DIPAKAI } from '../antarmuka.js';
 import type { MemoriBersama } from './konten.js';
+import { buatMemoriUjian, type AturUjian } from './ujian.js';
 
 export interface NilaiPeringkat { ringkasan: RingkasanPeringkat; papan: Record<PeriodePeringkat, BarisPeringkat[]>; pekan?: PekanSaya }
 
 export function buatMemoriPengguna(bersama: MemoriBersama): {
   pengguna: RepositoriPengguna; akun: RepositoriAkun; peringkat: RepositoriPeringkat; bagikan: RepositoriBagikan;
   aturPeringkat(nilai: NilaiPeringkat | null): void;
+  /** Hanya untuk tes: jam dan penilai server ujian. */
+  aturUjian(atur: AturUjian): void;
   /** Hanya untuk tes: menaruh kabar push milik pengguna tertentu (di produksi ditulis Edge Function). */
   aturKabarPush(userId: string, kabar: KabarPush[]): void;
 } {
@@ -28,6 +31,7 @@ export function buatMemoriPengguna(bersama: MemoriBersama): {
   const langgananPush = new Map<string, LanggananPush>();
   const kabarPush = new Map<string, KabarPush[]>();
   let nilaiPeringkat: NilaiPeringkat | null = null;
+  const ujian = buatMemoriUjian(() => pemilik());
 
   const pemilik = () => {
     const sesi = bersama.sesiSekarang();
@@ -41,6 +45,7 @@ export function buatMemoriPengguna(bersama: MemoriBersama): {
   };
 
   const pengguna: RepositoriPengguna = {
+    ujian: ujian.layani,
     async bacaRiwayat() { return milikSaya(riwayat); },
     async simpanRiwayat(baris) { riwayat.set(kunci(baris.id), baris); },
     async hapusRiwayat(id) { riwayat.delete(kunci(id)); },
@@ -186,5 +191,5 @@ export function buatMemoriPengguna(bersama: MemoriBersama): {
   // akun kini satu sumber di buatMemori (bersama), supaya aturPeran berbasis email tidak diduplikasi di sini.
   const akun: RepositoriAkun = bersama.akun;
 
-  return { pengguna, akun, peringkat, bagikan, aturPeringkat: nilai => { nilaiPeringkat = nilai; }, aturKabarPush: (userId, kabar) => { kabarPush.set(userId, kabar); } };
+  return { pengguna, akun, peringkat, bagikan, aturPeringkat: nilai => { nilaiPeringkat = nilai; }, aturUjian: ujian.atur, aturKabarPush: (userId, kabar) => { kabarPush.set(userId, kabar); } };
 }
