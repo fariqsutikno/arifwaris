@@ -1,6 +1,6 @@
 // Antarmuka repository (spec "Arsitektur"). App hanya mengenal antarmuka ini; implementasinya memori/ (tes & snapshot)
 // dan supabase/ (sekarang), nanti http/ (VPS). Pesan galat dari semua implementasi = Error berpesan Indonesia.
-import type { IsiKonten, JenisKonten, Peran, StatusRevisi } from '@waris/content';
+import type { IsiKonten, JenisKonten, Peran, Potongan, StatusRevisi } from '@waris/content';
 
 /** `nama` & `avatar` dari metadata Google, hanya untuk nilai bawaan profil (spec tahap 5). */
 export interface Sesi { userId: string; email: string; nama?: string | null; avatar?: string | null; /** Waktu akun dibuat (ISO), untuk "Bergabung …" di profil. */ dibuatPada?: string | null }
@@ -153,19 +153,30 @@ export type SifatUjian = 'tryout' | 'ujian';
 /** Kuis: idSesiSoal = '' dan revisiSoal = null. */
 export interface SoalSesi { kode: string; idSesiSoal: string; revisiSoal: string | null }
 export interface NilaiSoalSesi { benarSemua: boolean; benar: number; total: number }
+/** Soal ujian rahasia tanpa kunci dan pembahasan; `kode` pilihan = kodePilihan(isi), urutannya diacak server per sesi. */
+export interface SoalTampil { kode: string; pertanyaan: Potongan[]; pilihan: Array<{ kode: string; isi: Potongan[] }> }
+export interface RingkasanUjianRahasia { benar: number; total: number; pelajaranUlang: string[] }
 export interface SesiUjian {
   id: string; sifat: SifatUjian; jenis: JenisUjian; kodePaket: string | null; modulTerkunci: number | null; soal: SoalSesi[];
   /** kode → draf (hitung: {isian, jangkar} | {gharqa}; kuis: kode pilihan). */
   jawaban: Record<string, unknown>;
   mulaiPada: string; batasPada: string; kaliTambah: number; pelanggaran: number;
   selesaiPada: string | null; alasanSelesai: 'dikirim' | 'waktu' | 'dihentikan' | null;
+  /** Sesi `rahasia`: selalu null. */
   hasil: Record<string, NilaiSoalSesi> | null;
+  /** Ujian kuis: soal dan kunci hanya di server (spec 2026-12-31 soal-ujian-rahasia). */
+  rahasia: boolean;
+  /** Hanya sesi rahasia yang masih terbuka. */
+  soalTampil: SoalTampil[] | null;
+  /** Hanya sesi rahasia yang sudah dinilai. */
+  ringkasanHasil: RingkasanUjianRahasia | null;
 }
 export interface BalasanUjian { sekarang: string; sesi: SesiUjian | null; ditangguhkanSampai: string | null }
 export type JenisPelanggaran = 'tab' | 'fokus' | 'layar';
 export type PermintaanUjian =
   | { aksi: 'keadaan' }
-  | { aksi: 'mulai'; id: string; sifat: SifatUjian; jenis: JenisUjian; soal: SoalSesi[]; menitPerSoal?: number; kodePaket?: string; modulTerkunci?: number }
+  /** Ujian kuis: `modul` + `jumlah` tanpa `soal` (server yang memilih); selain itu `soal`. */
+  | { aksi: 'mulai'; id: string; sifat: SifatUjian; jenis: JenisUjian; soal?: SoalSesi[]; modul?: number[]; jumlah?: number; menitPerSoal?: number; kodePaket?: string; modulTerkunci?: number }
   | { aksi: 'simpan' | 'kirim'; id: string; jawaban: Record<string, unknown> }
   | { aksi: 'tambah'; id: string; urutan: number }
   | { aksi: 'langgar'; id: string; idKejadian: string; jenis: JenisPelanggaran; detik: number };

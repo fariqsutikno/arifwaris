@@ -38,7 +38,11 @@ let jumlahAntre = 0;
 export const versiAntrean = (): number => jumlahAntre;
 
 export const akunLokal = (): string | null => bacaMentah(KUNCI_AKUN);
-export const aturAkunLokal = (userId: string | null): void => { if (userId) simpanMentah(KUNCI_AKUN, userId); else hapusMentah(KUNCI_AKUN); };
+export const PERISTIWA_AKUN_BERUBAH = 'arif-waris:akun-berubah';
+export const aturAkunLokal = (userId: string | null): void => {
+  if (userId) simpanMentah(KUNCI_AKUN, userId); else hapusMentah(KUNCI_AKUN);
+  if (typeof window !== 'undefined') window.dispatchEvent(new Event(PERISTIWA_AKUN_BERUBAH));
+};
 /** Dipasang sinkron.ts: dipanggil tiap ada entri baru supaya langsung dicoba kirim. */
 export const aturPengirim = (kirim: (() => void) | null): void => { pengirim = kirim; };
 

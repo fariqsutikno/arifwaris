@@ -1,9 +1,12 @@
 // Ujian dijaga server dari sisi klien: penjaga layar, jam server, tryout, tamu, luring, penangguhan, dan kuis.
 import { act, cleanup, fireEvent, render, screen } from '@testing-library/react';
 import { afterEach, beforeEach, expect, test, vi } from 'vitest';
+import { kodePilihan } from '@waris/content';
 import { buatMemori, buatMemoriPengguna, GalatPercobaan, type SesiUjian } from '@waris/data';
 import { aturAkunLokal, bacaAntrean } from '../akun/antrean';
-import { SesiKuis, soalPaket } from '../layar/belajar/KuisKonsep';
+import { daftarPelajaran } from '../konten/sumber';
+import { bacaSesiKuisSelesai } from '../layar/latihanSoal/sesiKuisLokal';
+import { SesiKuis, soalPaket, TinjauSesiKuis } from '../layar/belajar/KuisKonsep';
 import { HalamanUjian } from '../layar/latihanSoal/HalamanUjian';
 import { bacaUjianHitung, simpanRencanaUjian } from '../ujianHitung';
 
@@ -161,6 +164,16 @@ test('tamu: tryout dan ujian hanya ajakan masuk', async () => {
   expect(screen.queryByRole('button', { name: /^Mulai/ })).toBeNull();
 });
 
+test('masuk akun tanpa meninggalkan layar kuis langsung membuka tryout', async () => {
+  aturAkunLokal(null);
+  render(<SesiKuis paket="bab-1" />);
+  await tunggu();
+  fireEvent.click(screen.getByRole('radio', { name: /^Tryout/ }));
+  await act(async () => { aturAkunLokal('a'); });
+  expect(screen.queryByRole('button', { name: 'Masuk ke akun' })).toBeNull();
+  expect(screen.getByRole('button', { name: 'Mulai tryout' })).toBeTruthy();
+});
+
 test('ditangguhkan: ujian tidak bisa dimulai, tryout ditawarkan', async () => {
   await server.pengguna.ujian({ aksi: 'mulai', id: ID_LAMA, sifat: 'ujian', jenis: 'hitung', menitPerSoal: 5, soal: [{ kode: KODE, idSesiSoal: ID_SOAL, revisiSoal: null }] });
   for (let ke = 1; ke <= 5; ke++) await server.pengguna.ujian({ aksi: 'langgar', id: ID_LAMA, idKejadian: `00000000-0000-4000-8000-00000000000${ke}`, jenis: 'tab', detik: 4 });
@@ -172,22 +185,82 @@ test('ditangguhkan: ujian tidak bisa dimulai, tryout ditawarkan', async () => {
   expect(screen.getByRole('button', { name: 'Mulai tryout' })).toBeTruthy();
 });
 
-test('kuis ujian akun: draf sampai ke server, dinilai server, tanpa antrean kegiatan', async () => {
-  const daftar = soalPaket('bab-1');
-  render(<SesiKuis paket="bab-1" />);
+const jawabUjian = async (kode: string[], benar: number) => {
+  for (const [urutan, satu] of kode.entries()) {
+    await klik(new RegExp(`Pilihan ${urutan < benar ? 'satu' : 'dua'} ${satu}$`));
+    await klik(urutan + 1 < kode.length ? 'Soal berikutnya' : 'Selesaikan');
+  }
+};
+async function mulaiKuisUjian(paket: string) {
+  render(<SesiKuis paket={paket} />);
   await tunggu();
   fireEvent.click(screen.getByRole('radio', { name: /Mode ujian/ }));
   await klik('Mulai ujian');
-  expect((await keadaan()).jenis).toBe('kuis');
+}
+/** Server menilai pilihan pertama soal karangan sebagai benar. */
+const nilaiKarangan = (sesi: SesiUjian) => Object.fromEntries(sesi.soal.map(({ kode }) => {
+  const benar = sesi.jawaban[kode] === kodePilihan([{ jenis: 'teks', teks: `Pilihan satu ${kode}` }]);
+  return [kode, { benarSemua: benar, benar: benar ? 1 : 0, total: 1 }];
+}));
+
+test('kuis ujian: server memilih soal, muat ulang tetap sama, hasil tanpa kunci dan bertaut ke pelajaran', async () => {
+  const pelajaran = daftarPelajaran()[0]!;
+  server.aturUjian({ nilai: nilaiKarangan, pelajaran: () => pelajaran.slug });
+  const panggil = vi.spyOn(server.pengguna, 'ujian');
+  await mulaiKuisUjian('modul-1');
+  const mulai = panggil.mock.calls.map(([p]) => p).find(p => p.aksi === 'mulai')!;
+  expect(mulai).toMatchObject({ jenis: 'kuis', sifat: 'ujian', modul: [1], jumlah: 5 });
+  expect(mulai).not.toHaveProperty('soal');
+  const kode = (await keadaan()).soalTampil!.map(soal => soal.kode);
+  expect(teks()).toContain(`Pertanyaan karangan ${kode[0]}`);
+  expect(screen.getByRole('timer').textContent).toContain('5:00');
+
+  await klik(new RegExp(`Pilihan satu ${kode[0]}$`));
+  await tunggu(1600);
+  // Muat ulang, lalu perangkat lain (penyimpanan kosong): soal dan jawaban yang sama.
+  for (const hapus of [false, true]) {
+    cleanup();
+    if (hapus) { localStorage.clear(); aturAkunLokal('a'); }
+    render(<SesiKuis paket="modul-1" />);
+    await tunggu();
+    await klik('Lanjutkan ujian');
+    expect(teks()).toContain(`Pertanyaan karangan ${kode[0]}`);
+    expect(screen.getByRole('button', { name: new RegExp(`Pilihan satu ${kode[0]}$`) }).getAttribute('aria-pressed')).toBe('true');
+  }
+  await jawabUjian(kode, 3);
+
+  expect(screen.getByRole('heading', { name: 'Skor' })).toBeTruthy();
+  expect(document.querySelector('.skor-besar')!.textContent).toBe('3/5');
+  expect(screen.getByRole('link', { name: pelajaran.judul }).getAttribute('href')).toContain(pelajaran.slug);
+  expect(teks()).toContain('tidak ditampilkan di mode ujian');
+  expect(teks()).not.toMatch(/Pembahasan|Jawaban yang tepat|Ulangi soal|Pertanyaan karangan/);
+  expect(bacaAntrean().filter(entri => entri.tabel === 'kegiatan')).toEqual([]);
+  // Dibuka lagi dari Riwayat.
+  const [{ id }] = bacaSesiKuisSelesai() as unknown as [{ id: string }];
+  cleanup();
+  render(<TinjauSesiKuis idSesi={id} />);
+  expect(screen.getByRole('link', { name: pelajaran.judul })).toBeTruthy();
+  expect(document.querySelector('.skor-besar')!.textContent).toBe('3/5');
+});
+
+test('kuis ujian: soal belum cukup ditawari tryout', async () => {
+  server.aturUjian({ soalPerModul: 2 });
+  await mulaiKuisUjian('modul-1');
+  expect(teks()).toContain('belum cukup');
+  await klik('Kerjakan sebagai tryout');
+  expect(await keadaan()).toMatchObject({ sifat: 'tryout', rahasia: false });
+});
+
+test('kuis tryout tetap dinilai dari soal aplikasi dan menampilkan pembahasan', async () => {
+  const daftar = soalPaket('bab-1');
+  render(<SesiKuis paket="bab-1" />);
+  await tunggu();
+  fireEvent.click(screen.getByRole('radio', { name: /^Tryout/ }));
+  await klik('Mulai tryout');
   for (const [urutan, soal] of daftar.entries()) {
     await klik(new RegExp(`^${'ABCD'[soal.indeksBenar]!}\\. `));
-    if (urutan === 0) {
-      await tunggu(1600);
-      expect(Object.keys((await keadaan()).jawaban)).toEqual([soal.kode]);
-    }
     await klik(urutan + 1 < daftar.length ? 'Soal berikutnya' : 'Selesaikan');
   }
   expect((await keadaan()).alasanSelesai).toBe('dikirim');
-  expect(screen.getByRole('heading', { name: 'Skor' })).toBeTruthy();
-  expect(bacaAntrean().filter(entri => entri.tabel === 'kegiatan')).toEqual([]);
+  expect(screen.getByRole('heading', { name: 'Pembahasan' })).toBeTruthy();
 });

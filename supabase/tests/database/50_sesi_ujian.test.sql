@@ -2,7 +2,7 @@
 -- penangguhan 12 jam/1/3/7 hari, tryout, RLS antar-pengguna, execute tertutup. now() tetap dalam satu transaksi, jadi "waktu lewat"
 -- diperagakan dengan memundurkan batas_pada.
 begin;
-select plan(40);
+select plan(41);
 
 insert into auth.users (id, email) values
   ('00000000-0000-0000-0000-0000000000e1', 'e1@tes.local'), ('00000000-0000-0000-0000-0000000000e2', 'e2@tes.local');
@@ -102,7 +102,8 @@ select is((sesi(20)).batas_pada, now() + interval '30 seconds', 'kuis 1 soal: 30
 -- RLS, hak tulis, dan execute
 set local role authenticated;
 set local request.jwt.claims = '{"sub": "00000000-0000-0000-0000-0000000000e2", "role": "authenticated"}';
-select is((select count(*)::int from sesi_ujian) + (select count(*)::int from pelanggaran_ujian), 1, 'pengguna hanya membaca miliknya');
+select is((select count(*)::int from pelanggaran_ujian), 0, 'pelanggaran orang lain tidak terbaca');
+select throws_ok($$select * from sesi_ujian$$, '42501', null, 'sesi_ujian hanya lewat fungsi');
 select throws_ok($$update sesi_ujian set batas_pada = now() + interval '1 day'$$, '42501', null, 'pengguna tidak bisa menulis');
 select throws_ok($$select keadaan_sesi_ujian('00000000-0000-0000-0000-0000000000e1')$$, '42501', null, 'execute tertutup');
 select is(jsonb_array_length(unduh_data_saya() -> 'sesi_ujian'), 1, 'unduh data memuat sesi_ujian');

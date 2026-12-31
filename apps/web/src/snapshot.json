@@ -41512,6 +41512,48 @@
    "id": "Coba lagi",
    "ar": null,
    "versiTerbit": 873
+  },
+  {
+   "kunci": "latihan.ujian_kuis_ket",
+   "halaman": "latihan",
+   "id": "{jumlah} soal, waktunya {durasi}. Diawasi: meninggalkan halaman dicatat sebagai pelanggaran. Sesudahnya hanya tampil jumlah benar dan pelajaran yang perlu diulang.",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "latihan.ujian_soal_belum_cukup",
+   "halaman": "latihan",
+   "id": "Soal ujian untuk pilihan ini belum cukup. Kamu tetap bisa berlatih lewat tryout.",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "latihan.ujian_pakai_tryout",
+   "halaman": "latihan",
+   "id": "Kerjakan sebagai tryout",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "latihan.ujian_predikat",
+   "halaman": "latihan",
+   "id": "Predikat",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "latihan.ujian_ulangi_pelajaran",
+   "halaman": "latihan",
+   "id": "Pelajaran yang perlu diulang",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "latihan.ujian_tanpa_kunci",
+   "halaman": "latihan",
+   "id": "Soal yang salah dan jawabannya tidak ditampilkan di mode ujian.",
+   "ar": null,
+   "versiTerbit": 873
   }
  ]
 }

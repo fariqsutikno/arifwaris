@@ -15,19 +15,22 @@ const MENIT_PER_SOAL = [5, 10, 15];
 const KODE_PAKET_MAKS = 80;
 const MODUL_KURIKULUM_MAKS = 15;
 const DETIK_LANGGAR_MAKS = 86_400;
+const JUMLAH_SOAL_RAHASIA = [5, 10, 20];
 
 export type SoalSesi = { kode: string; idSesiSoal: string; revisiSoal: string | null };
 export type Sifat = 'tryout' | 'ujian';
 export type Jenis = 'hitung' | 'kuis';
 export type Permintaan =
   | { aksi: 'keadaan' }
-  | { aksi: 'mulai'; id: string; sifat: Sifat; jenis: Jenis; soal: SoalSesi[]; menitPerSoal: number | null; kodePaket: string | null; modulTerkunci: number | null }
+  | { aksi: 'mulai'; id: string; sifat: Sifat; jenis: Jenis; soal: SoalSesi[]; menitPerSoal: number | null; kodePaket: string | null; modulTerkunci: number | null;
+      /** Terisi = ujian kuis rahasia: `soal` kosong, server yang memilih. */
+      modul: number[] | null; jumlah: number | null }
   | { aksi: 'simpan' | 'kirim'; id: string; jawaban: Record<string, unknown> }
   | { aksi: 'tambah'; id: string; urutan: number }
   | { aksi: 'langgar'; id: string; idKejadian: string; jenis: 'tab' | 'fokus' | 'layar'; detik: number };
 
 const KUNCI_SAH: Record<Permintaan['aksi'], readonly string[]> = {
-  keadaan: [], mulai: ['id', 'sifat', 'jenis', 'soal', 'menitPerSoal', 'kodePaket', 'modulTerkunci'],
+  keadaan: [], mulai: ['id', 'sifat', 'jenis', 'soal', 'menitPerSoal', 'kodePaket', 'modulTerkunci', 'modul', 'jumlah'],
   simpan: ['id', 'jawaban'], kirim: ['id', 'jawaban'], tambah: ['id', 'urutan'], langgar: ['id', 'idKejadian', 'jenis', 'detik'],
 };
 
@@ -69,10 +72,14 @@ function bacaJawaban(mentah: unknown): Record<string, unknown> | null {
 }
 
 function bacaMulai(id: string, isi: Record<string, unknown>): Permintaan | null {
-  const { sifat, jenis, soal, menitPerSoal = null, kodePaket = null, modulTerkunci = null } = isi;
+  const { sifat, jenis, soal: soalMentah, menitPerSoal = null, kodePaket = null, modulTerkunci = null, modul = null, jumlah = null } = isi;
   if (sifat !== 'tryout' && sifat !== 'ujian') return null;
-  if ((jenis !== 'hitung' && jenis !== 'kuis') || !Array.isArray(soal)) return null;
-  if (soal.length < 1 || soal.length > (jenis === 'hitung' ? SOAL_HITUNG_MAKS : SOAL_KUIS_MAKS)) return null;
+  if (jenis !== 'hitung' && jenis !== 'kuis') return null;
+  const rahasia = sifat === 'ujian' && jenis === 'kuis';
+  if (rahasia ? soalMentah !== undefined || !adalahDaftarModul(modul) || !JUMLAH_SOAL_RAHASIA.includes(jumlah as number) : modul !== null || jumlah !== null) return null;
+  const soal = rahasia ? [] : soalMentah;
+  if (!Array.isArray(soal)) return null;
+  if (!rahasia && (soal.length < 1 || soal.length > (jenis === 'hitung' ? SOAL_HITUNG_MAKS : SOAL_KUIS_MAKS))) return null;
   if (!soal.every(butir => adalahSoalSesi(butir, jenis)) || new Set(soal.map(butir => butir.kode)).size !== soal.length) return null;
   if (jenis === 'hitung' && !MENIT_PER_SOAL.includes(menitPerSoal as number)) return null;
   if (kodePaket === null ? jenis === 'kuis' : typeof kodePaket !== 'string' || kodePaket.length < 1 || kodePaket.length > KODE_PAKET_MAKS) return null;
@@ -80,8 +87,12 @@ function bacaMulai(id: string, isi: Record<string, unknown>): Permintaan | null 
   return {
     aksi: 'mulai', id, sifat, jenis, soal: soal.map(({ kode, idSesiSoal, revisiSoal }) => ({ kode, idSesiSoal, revisiSoal })),
     menitPerSoal: jenis === 'hitung' ? menitPerSoal as number : null, kodePaket: kodePaket as string | null, modulTerkunci,
+    modul: modul as number[] | null, jumlah: jumlah as number | null,
   };
 }
+
+const adalahDaftarModul = (nilai: unknown): nilai is number[] => Array.isArray(nilai) && nilai.length > 0
+  && nilai.every(modul => adalahBulat(modul, 1, MODUL_KURIKULUM_MAKS)) && new Set(nilai).size === nilai.length;
 
 function adalahSoalSesi(butir: unknown, jenis: Jenis): butir is SoalSesi {
   if (!adalahObjek(butir) || Object.keys(butir).length !== 3 || typeof butir.kode !== 'string') return false;

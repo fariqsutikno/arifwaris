@@ -6,6 +6,10 @@ import { MODUL_DARI_BAB_KB } from '@waris/content';
 import { daftarSoalKuis } from '../../konten/sumber';
 import type { SoalKuisBermodul } from '../../konten/materiSementara';
 
+/** Ujian kuis (soal dipilih server): waktu per soal dan jumlah soal satu bab. */
+export const DETIK_PER_SOAL_UJIAN = 60;
+export const SOAL_UJIAN_PER_MODUL = 5;
+
 const POLA_CAMPUR = /^campur-(\d+)-(\d+(?:\.\d+)*)$/;
 const POLA_SATU_MODUL = /^(modul|bab)-(\d+)$/;
 

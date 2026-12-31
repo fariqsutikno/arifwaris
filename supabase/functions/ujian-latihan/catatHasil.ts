@@ -6,13 +6,14 @@ import { perbaruiCapaianPengguna } from '../catat-percobaan/capaian.ts';
 import { catatJawabanSesi, catatLogKegiatan, catatPercobaan, muatSoalHitung, tutupSesiKuis } from '../_shared/catat.ts';
 import { KUIS_MATERI } from './kuisMateri.js';
 import { idTetap, type Jenis, type SoalSesi } from './logika.ts';
+import { nilaiRahasia } from './rahasia.ts';
 
 // deno-lint-ignore no-explicit-any
 type KlienServis = any;
 
 export interface BarisSesiUjian {
   id: string; user_id: string; jenis: Jenis; kode_paket: string | null; modul_terkunci: number | null;
-  soal: SoalSesi[]; jawaban: Record<string, unknown>; mulai_pada: string; selesai_pada: string;
+  soal: SoalSesi[]; jawaban: Record<string, unknown>; mulai_pada: string; selesai_pada: string; rahasia: boolean;
 }
 
 const MS_PER_DETIK = 1000;
@@ -20,7 +21,9 @@ const DETIK_AKTIF_MAKS = 86_400; // sama dengan check `percobaan_soal.detik_akti
 
 /** Melempar bila ada yang perlu diulang. */
 export async function catatHasil(servis: KlienServis, sesi: BarisSesiUjian): Promise<void> {
-  await (sesi.jenis === 'hitung' ? catatHitung(servis, sesi) : catatKuis(servis, sesi));
+  // Sesi rahasia hanya disimpan nilainya: jawaban_kuis dan log_kegiatan terbaca pelajar, jadi akan membocorkan kunci.
+  if (sesi.rahasia) await simpanHasil(servis, sesi.id, await nilaiRahasia(servis, sesi.soal, sesi.jawaban));
+  else await (sesi.jenis === 'hitung' ? catatHitung(servis, sesi) : catatKuis(servis, sesi));
   const { error } = await servis.from('sesi_ujian').update({ dicatat_pada: new Date().toISOString() }).eq('id', sesi.id);
   if (error) throw new Error(error.message);
   // Capaian gagal tidak perlu mengulang pencatatan: dihitung lagi pada penyelesaian berikutnya.

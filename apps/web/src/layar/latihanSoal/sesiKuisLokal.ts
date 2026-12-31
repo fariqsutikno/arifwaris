@@ -1,6 +1,7 @@
 // Sesi kuis di perangkat (spec 2026-12-13 §10.3): yang sudah selesai (untuk Riwayat dan layar hasil yang bisa dibuka lagi,
 // tamu memakainya sepenuhnya; akun juga, sampai jawabannya terbaca dari server) dan yang tertunda (kartu Lanjutkan).
 
+import type { SoalTampil } from '@waris/data';
 import { kodeJawaban } from '../../jawabanKuis';
 import { bacaMentah, simpanMentah } from '../../penyimpanan';
 
@@ -23,6 +24,8 @@ export interface SesiKuisSelesai {
   benar: number;
   selesai: number;
   jawaban: JawabanKuisLokal[];
+  /** Ujian rahasia: tanpa jawaban per soal, hanya pelajaran yang perlu diulang. */
+  pelajaranUlang?: string[];
 }
 
 export interface SesiKuisTertunda {
@@ -33,6 +36,8 @@ export interface SesiKuisTertunda {
   mode: ModeKuisLokal;
   /** Urutan soal sesi ini, supaya Lanjutkan memuat soal yang sama. */
   kodeSoal: string[];
+  /** Ujian rahasia: soalnya tidak ada di aplikasi, jadi disimpan apa adanya dari server (tanpa kunci). */
+  soalTampil?: SoalTampil[];
   /** Kode pilihan tiap soal, sejajar dengan kodeSoal. */
   pilihan: Array<string | null>;
   posisi: number;

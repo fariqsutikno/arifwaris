@@ -1,9 +1,9 @@
 // Jalur ke server ujian (`ujian-latihan`): jam server, draf yang ditunda, dan laporan pelanggaran yang menunggu jaringan.
 // Akun = perangkat ini memegang data sebuah akun (sudah masuk dan menyetujui kebijakan); tanpa itu tidak ada tryout maupun ujian.
 
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, useSyncExternalStore } from 'react';
 import { GalatPercobaan, type BalasanUjian, type JenisPelanggaran, type PermintaanUjian } from '@waris/data';
-import { akunLokal } from '../akun/antrean';
+import { akunLokal, PERISTIWA_AKUN_BERUBAH } from '../akun/antrean';
 import { muatRepoAkun } from '../akun/klien';
 import { idAcak } from '../idAcak';
 import { bacaMentah, simpanMentah } from '../penyimpanan';
@@ -12,6 +12,11 @@ const KUNCI_PELANGGARAN = 'arif-waris:pelanggaran-ujian';
 const TUNDA_DRAF_MS = 1500;
 
 export const ujianAkun = (): boolean => akunLokal() !== null;
+/** Ikut berubah saat pengguna masuk dan menyetujui kebijakan tanpa meninggalkan layar. */
+export const useUjianAkun = (): boolean => useSyncExternalStore(dengar => {
+  window.addEventListener(PERISTIWA_AKUN_BERUBAH, dengar);
+  return () => window.removeEventListener(PERISTIWA_AKUN_BERUBAH, dengar);
+}, ujianAkun);
 
 export async function panggilUjian(permintaan: PermintaanUjian): Promise<BalasanUjian> {
   const repo = await muatRepoAkun();

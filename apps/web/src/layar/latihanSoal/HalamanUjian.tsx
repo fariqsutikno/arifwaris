@@ -15,7 +15,7 @@ import { angka, t } from '../../terjemah';
 import { bacaRencanaUjian, bacaUjianHitung, simpanRencanaUjian, simpanUjianHitung, type UjianHitung } from '../../ujianHitung';
 import { AjakanMasuk, AturanUjian, BelumTerkirim, CatatanDihentikan, CatatanKepergian, LapisanUjian, NilaiDisiapkan, masukLayarPenuh, PembukaUjian, teksDitangguhkan, teksGagalMulai, useJagaUjian } from '../../ujian/jagaUjian';
 import { selaraskanUjian } from '../../ujian/selaraskan';
-import { kirimPelanggaran, laporkanPelanggaran, panggilUjian, ujianAkun, usePengirimDraf } from '../../ujian/server';
+import { kirimPelanggaran, laporkanPelanggaran, panggilUjian, usePengirimDraf, useUjianAkun } from '../../ujian/server';
 import { DialogKonfirmasi } from '../../ui/Dialog';
 import { Ikon } from '../../ui/Ikon';
 import { usePenjaga } from '../../ui/Penjaga';
@@ -31,7 +31,7 @@ import {
 import { namaTingkatSoal } from './teksTingkat';
 
 export function HalamanUjian() {
-  const akun = ujianAkun();
+  const akun = useUjianAkun();
   const [ujian, setUjian] = useState(bacaUjianHitung);
   const [rencana, setRencana] = useState(bacaRencanaUjian);
   const [memuat, setMemuat] = useState(akun);
@@ -48,7 +48,7 @@ export function HalamanUjian() {
     if (sesi?.jenis === 'kuis' && !sesi.selesaiPada) setKuisBerjalan(sesi.kodePaket);
   });
   // Server belum terjangkau: salinan di perangkat tetap bisa diisi, dan memulai akan menjelaskan sendiri.
-  useEffect(() => { if (akun) void selaraskan().catch(() => undefined).finally(() => setMemuat(false)); }, []); // eslint-disable-line react-hooks/exhaustive-deps
+  useEffect(() => { if (akun) void selaraskan().catch(() => undefined).finally(() => setMemuat(false)); }, [akun]); // eslint-disable-line react-hooks/exhaustive-deps
 
   const mulai = async (sifat: SifatUjian) => {
     if (!rencana || sedangMulai.current) return;

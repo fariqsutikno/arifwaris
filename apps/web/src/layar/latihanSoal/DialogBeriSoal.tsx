@@ -7,12 +7,12 @@ import { useEffect, useId, useRef, useState, type KeyboardEvent, type ReactNode 
 import { PENDEK_MODUL } from '@waris/content';
 import { daftarModul } from '../../konten/sumber';
 import { AjakanMasuk } from '../../ujian/jagaUjian';
-import { ujianAkun } from '../../ujian/server';
+import { useUjianAkun } from '../../ujian/server';
 import { bacaPilihan, simpanPilihan } from '../../preferensi';
 import { Ikon } from '../../ui/Ikon';
 import { t } from '../../terjemah';
 import { babLemah, babTerpilih, PILIHAN_BAWAAN, tingkatBisaDiminta, tingkatUntukBab, type CaraBab, type PilihanDialog, type RiwayatPengguna } from './ambilSoal';
-import { jumlahKuisModul } from './paketKuis';
+import { jumlahKuisModul, DETIK_PER_SOAL_UJIAN, SOAL_UJIAN_PER_MODUL } from './paketKuis';
 import { namaTingkatBab, namaTingkatSoal, namaUtamakan } from './teksTingkat';
 import type { BabRingkas } from './penguasaanPerangkat';
 
@@ -67,7 +67,11 @@ export function DialogBeriSoal({ ringkasan, babSedang, riwayat, kunci, saatMulai
   const kosong = ringkasan.every(bab => bab.rekap.soalSelesai === 0 && bab.rekap.kuisDikerjakan === 0);
   const konteks = { ringkasan, babSedang, riwayat, ...(kunci !== undefined ? { kunci } : {}) };
   const hitung = p.jenis === 'hitung';
+  const akun = useUjianAkun();
   const ujianHitung = hitung && p.caraHitung !== 'latihan';
+  // Ujian kuis: soalnya dipilih server, jadi jumlah dan waktunya tidak mengikuti kuis yang ada di aplikasi.
+  const jumlahKuisBab = (modul: number) => (p.caraKuis === 'ujian' ? SOAL_UJIAN_PER_MODUL : jumlahKuisModul(modul));
+  const menitKuis = (jumlah: number) => (p.caraKuis === 'ujian' ? (jumlah * DETIK_PER_SOAL_UJIAN) / 60 : menit(jumlah));
   const terkunci = kunci !== undefined;
   const rekapDi = (modul: number) => ringkasan.find(bab => bab.modul === modul)!;
   const babTerhitung = babTerpilih(p, konteks);
@@ -215,12 +219,12 @@ export function DialogBeriSoal({ ringkasan, babSedang, riwayat, kunci, saatMulai
               </div>
               <p className="ls-catatan">{p.caraKuis === 'latihan' ? t('latihan.dlg_mode_latihan_ket') : teksCaraBerwaktu(p.caraKuis)}</p>
               {terkunci ? (
-                <p className="ls-catatan">{t('latihan.dlg_kuis_bab_jumlah', { jumlah: jumlahKuisModul(kunci), menit: menit(jumlahKuisModul(kunci)) })}</p>
+                <p className="ls-catatan">{t('latihan.dlg_kuis_bab_jumlah', { jumlah: jumlahKuisBab(kunci), menit: menitKuis(jumlahKuisBab(kunci)) })}</p>
               ) : (
                 <>
                   <p className="ls-tanya" id={`${id}-jumlah`}>{t('latihan.dlg_berapa_soal')}</p>
                   <div className="ls-seg" role="group" aria-labelledby={`${id}-jumlah`}>{JUMLAH_KUIS.map(jumlah => seg('jumlahKuis', jumlah, String(jumlah)))}</div>
-                  <p className="ls-catatan">{t('latihan.dlg_sekitar_menit', { menit: menit(p.jumlahKuis) })}</p>
+                  <p className="ls-catatan">{t('latihan.dlg_sekitar_menit', { menit: menitKuis(p.jumlahKuis) })}</p>
                 </>
               )}
             </>
@@ -254,7 +258,7 @@ export function DialogBeriSoal({ ringkasan, babSedang, riwayat, kunci, saatMulai
         </div>
         <div className="ls-dlg-kaki">
           <button type="button" className="ls-tautan" onClick={saatTutup}>{t('latihan.dlg_batal')}</button>
-          {(jenisEfektif === 'hitung' ? p.caraHitung : p.caraKuis) !== 'latihan' && !ujianAkun() ? <AjakanMasuk /> : <button type="button" className="ls-pil ls-pil-jingga" onClick={mulai}>{ujianHitung && adaHitung ? (p.caraHitung === 'ujian' ? t('latihan.dlg_mulai_ujian') : t('latihan.tryout_mulai')) : jenisEfektif === 'hitung' ? t('latihan.dlg_mulai_soal') : t('latihan.dlg_mulai_kuis')}</button>}
+          {(jenisEfektif === 'hitung' ? p.caraHitung : p.caraKuis) !== 'latihan' && !akun ? <AjakanMasuk /> : <button type="button" className="ls-pil ls-pil-jingga" onClick={mulai}>{ujianHitung && adaHitung ? (p.caraHitung === 'ujian' ? t('latihan.dlg_mulai_ujian') : t('latihan.tryout_mulai')) : jenisEfektif === 'hitung' ? t('latihan.dlg_mulai_soal') : t('latihan.dlg_mulai_kuis')}</button>}
 
         </div>
       </div>

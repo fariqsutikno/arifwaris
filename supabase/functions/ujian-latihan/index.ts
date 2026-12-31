@@ -8,6 +8,7 @@ import { muatSoalHitung } from '../_shared/catat.ts';
 import { catatHasil } from './catatHasil.ts';
 import { KUIS_MATERI } from './kuisMateri.js';
 import { bacaPermintaan, type Permintaan } from './logika.ts';
+import { susunBalasan } from './rahasia.ts';
 
 // deno-lint-ignore no-explicit-any
 type KlienServis = any;
@@ -51,7 +52,7 @@ Deno.serve(async req => {
     if (tolakan) return tolakan;
     await bereskan(servis, user.id);
     const { data, error } = await servis.rpc('keadaan_sesi_ujian', { p_user: user.id, p_id: permintaan.aksi === 'keadaan' ? null : permintaan.id });
-    return error ? galat(500, 'GAGAL_MENCATAT') : balas(200, data);
+    return error ? galat(500, 'GAGAL_MENCATAT') : balas(200, await susunBalasan(servis, data));
   } catch (kesalahan) {
     console.error('ujian-latihan gagal', kesalahan);
     return galat(500, 'GAGAL_MENCATAT');
@@ -59,7 +60,8 @@ Deno.serve(async req => {
 });
 
 /** Kode galat bila ada soal yang tidak boleh diujikan. */
-async function periksaSoal(servis: KlienServis, { jenis, soal }: Extract<Permintaan, { aksi: 'mulai' }>): Promise<string | null> {
+async function periksaSoal(servis: KlienServis, { jenis, soal, modul }: Extract<Permintaan, { aksi: 'mulai' }>): Promise<string | null> {
+  if (modul) return null; // soal rahasia dipilih mulai_sesi_ujian
   if (jenis === 'kuis') {
     const { data, error } = await servis.from('entri_konten').select('slug')
       .eq('jenis', 'soal_kuis').not('revisi_terbit_id', 'is', null).in('slug', soal.map(butir => butir.kode));
@@ -83,7 +85,7 @@ function panggilan(userId: string, permintaan: Exclude<Permintaan, { aksi: 'kead
   const umum = { p_user: userId, p_id: permintaan.id };
   switch (permintaan.aksi) {
     case 'mulai': return ['mulai_sesi_ujian', { ...umum, p_sifat: permintaan.sifat, p_jenis: permintaan.jenis, p_soal: permintaan.soal,
-      p_menit_per_soal: permintaan.menitPerSoal, p_kode_paket: permintaan.kodePaket, p_modul_terkunci: permintaan.modulTerkunci }];
+      p_menit_per_soal: permintaan.menitPerSoal, p_kode_paket: permintaan.kodePaket, p_modul_terkunci: permintaan.modulTerkunci, p_modul: permintaan.modul, p_jumlah: permintaan.jumlah }];
     case 'simpan': return ['simpan_sesi_ujian', { ...umum, p_jawaban: permintaan.jawaban }];
     case 'kirim': return ['kirim_sesi_ujian', { ...umum, p_jawaban: permintaan.jawaban }];
     case 'tambah': return ['tambah_waktu_ujian', { ...umum, p_urutan: permintaan.urutan }];
