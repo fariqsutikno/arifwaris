@@ -16,6 +16,7 @@ tidak menambah keamanan. Penilaiannya sudah di server.
 | Waktu | 60 detik per soal |
 | Urutan pilihan | diacak per sesi, tetap sama saat dimuat ulang |
 | Hasil | jumlah benar, predikat, dan pelajaran yang perlu diulang dengan tautannya. Soal mana yang salah, jawaban tepat, dan pembahasan TIDAK ditampilkan |
+| Mengulang | satu bab sekali sehari, dan ujian campuran sekali sehari apa pun pilihan babnya; ditolak `BARU_BESOK` 409. Hari mengikuti `tanggal_hari_ini`. Tryout bebas |
 | Soal kurang | `SOAL_BELUM_CUKUP` 409; layar menawarkan tryout |
 | Soal dinonaktifkan | tidak dipilih lagi; sesi yang sudah berjalan tetap dinilai |
 

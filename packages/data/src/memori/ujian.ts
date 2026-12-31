@@ -61,6 +61,8 @@ export function buatMemoriUjian(pemilik: () => string) {
   const sesiPengguna = new Map<string, SesiUjian>();
   const tangguhan = new Map<string, number>();
   const kejadian = new Set<string>();
+  /** Ujian rahasia yang sudah dimulai: pengguna, hari, dan babnya. */
+  const sudahDiujikan = new Set<string>();
   let sekarang = Date.now;
   let nilai: NonNullable<AturUjian['nilai']> = () => ({});
   let soalPerModul = 6;
@@ -107,6 +109,13 @@ export function buatMemoriUjian(pemilik: () => string) {
       if (sampai && permintaan.sifat === 'ujian') throw new GalatPercobaan(403, 'DITANGGUHKAN', sampai);
       if (sesi && !sesi.selesaiPada) throw new GalatPercobaan(409, 'SESI_MASIH_BERJALAN');
       const rahasia = adalahRahasia(permintaan);
+      if (rahasia) {
+        const modul = permintaan.modul!;
+        const kunci = [userId, iso(sekarang()).slice(0, 10), modul.length === 1 ? modul[0] : 'campuran'].join('|');
+        if (sudahDiujikan.has(kunci)) throw new GalatPercobaan(409, 'BARU_BESOK');
+        pilihSoal(modul, permintaan.jumlah!);
+        sudahDiujikan.add(kunci);
+      }
       const soal = rahasia ? pilihSoal(permintaan.modul!, permintaan.jumlah!) : permintaan.soal!;
       const lamaMs = permintaan.jenis === 'hitung' ? soal.length * permintaan.menitPerSoal! * MS_PER_MENIT
         : rahasia ? soal.length * DETIK_PER_SOAL_RAHASIA * 1000

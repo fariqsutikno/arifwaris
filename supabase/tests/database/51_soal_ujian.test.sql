@@ -1,7 +1,7 @@
 -- Soal ujian rahasia (spec 2026-12-31 soal-ujian-rahasia): hak akses, pemilihan soal, waktu, ringkasan hasil, sesi_ujian tertutup,
 -- unduh data. Soal di sini karangan; isi bank asli di basis data lokal disingkirkan dulu (dibatalkan lagi oleh rollback).
 begin;
-select plan(18);
+select plan(24);
 
 delete from soal_ujian;
 insert into auth.users (id, email) values ('00000000-0000-0000-0000-0000000000f1', 'f1@tes.local');
@@ -15,7 +15,11 @@ create function mulai(p_id int, p_modul int[], p_jumlah int) returns void langua
   select mulai_sesi_ujian(uid(), sid(p_id), 'ujian', 'kuis', '[]', null, 'ujian-kuis', null, p_modul, p_jumlah)
 $$;
 create function kode_sesi(p int) returns setof text language sql as $$ select s ->> 'kode' from sesi_ujian u, jsonb_array_elements(u.soal) s where u.id = sid(p) $$;
-create function tutup(p int) returns void language sql as $$ select kirim_sesi_ujian(uid(), sid(p), '{}') $$;
+create function kirim(p int) returns void language sql as $$ select kirim_sesi_ujian(uid(), sid(p), '{}') $$;
+-- Dikirim lalu dimundurkan sehari, supaya jeda harian tidak menghalangi uji berikutnya.
+create function tutup(p int) returns void language sql as $$
+  select kirim(p); update sesi_ujian set mulai_pada = mulai_pada - interval '1 day' where id = sid(p)
+$$;
 
 -- Pemilihan
 select mulai(1, array[1], 5);
@@ -43,6 +47,18 @@ select is(keadaan_sesi_ujian(uid(), sid(5)) #>> '{sesi,hasil}', null, 'hasil per
 select is(keadaan_sesi_ujian(uid(), sid(5)) #> '{sesi,ringkasanHasil}',
   jsonb_build_object('benar', (select count(*) from kode_sesi(5) k where k like 'U-1-%'), 'total', 5, 'pelajaranUlang', '["pelajaran-2"]'::jsonb),
   'ringkasan: jumlah benar dan pelajaran yang diulang');
+
+-- Jeda sehari
+select mulai(6, array[1], 5);
+select throws_ok($$select mulai(7, array[1], 5)$$, 'PT409', 'SESI_MASIH_BERJALAN', 'sesi terbuka tidak disebut baru besok');
+select kirim(6);
+select throws_ok($$select mulai(7, array[1], 5)$$, 'PT409', 'BARU_BESOK', 'bab yang sama ditolak di hari yang sama');
+select lives_ok($$select mulai(6, array[1], 5)$$, 'kiriman ulang id yang sama tetap diterima');
+select lives_ok($$select mulai(8, array[2], 5)$$, 'bab lain tetap terbuka');
+select kirim(8);
+select lives_ok($$select mulai(9, array[1, 2], 5)$$, 'campuran tetap terbuka');
+select kirim(9);
+select throws_ok($$select mulai(10, array[1, 2, 3], 10)$$, 'PT409', 'BARU_BESOK', 'campuran dengan pilihan bab lain tetap ditolak');
 
 -- Hak akses dan unduh data
 set local role authenticated;

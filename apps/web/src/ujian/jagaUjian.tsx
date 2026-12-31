@@ -205,6 +205,7 @@ export function teksGagalMulai(galat: unknown): string {
   if (galat.kode === 'DITANGGUHKAN' && galat.ditangguhkanSampai) return teksDitangguhkan(galat.ditangguhkanSampai);
   if (galat.kode === 'SESI_MASIH_BERJALAN') return t('latihan.ujian_masih_berjalan');
   if (galat.kode === 'SOAL_TIDAK_DIDUKUNG') return t('latihan.ujian_soal_tak_didukung');
+  if (galat.kode === 'BARU_BESOK') return t('latihan.ujian_baru_besok');
   if (galat.kode === 'SOAL_BELUM_CUKUP') return t('latihan.ujian_soal_belum_cukup');
   return galat.status === 0 ? t('latihan.ujian_butuh_internet') : t('latihan.ujian_gagal_mulai');
 }

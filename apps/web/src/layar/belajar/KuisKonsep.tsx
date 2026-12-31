@@ -149,7 +149,7 @@ function IsiSesiKuis({ paket, lanjut, server, saatMulaiKerja }: {
   const jumlahBiasa = useState(() => soalPaket(paket).length)[0];
   const [soalTampil, setSoalTampil] = useState(pulih?.sesi.soalTampil);
   const [ringkasan, setRingkasan] = useState<RingkasanUjianRahasia | null>(null);
-  const [belumCukup, setBelumCukup] = useState(false);
+  const [tawarkanTryout, setTawarkanTryout] = useState(false);
   const [tahap, setTahap] = useState<Tahap>(pulih ? 'mengerjakan' : 'awal');
   const [cara, setCara] = useState<CaraKerja>(() => {
     if (pulih) return pulih.sesi.mode === 'akhir' ? pulih.sesi.sifat ?? 'tryout' : 'latihan';
@@ -286,7 +286,7 @@ function IsiSesiKuis({ paket, lanjut, server, saatMulaiKerja }: {
       } catch (galat) {
         if (galat instanceof GalatPercobaan && galat.ditangguhkanSampai) setTangguh(galat.ditangguhkanSampai);
         else setPesan(teksGagalMulai(galat));
-        setBelumCukup(galat instanceof GalatPercobaan && galat.kode === 'SOAL_BELUM_CUKUP');
+        setTawarkanTryout(galat instanceof GalatPercobaan && (galat.kode === 'SOAL_BELUM_CUKUP' || galat.kode === 'BARU_BESOK'));
         setCara(caraBaru);
         setTahap('awal');
         if (galat instanceof GalatPercobaan && galat.kode === 'SESI_MASIH_BERJALAN') await selaraskanUjian().catch(() => undefined);
@@ -301,7 +301,7 @@ function IsiSesiKuis({ paket, lanjut, server, saatMulaiKerja }: {
     setDaftarSoal(soalBaru);
     setSoalTampil(tampilBaru);
     setRingkasan(null);
-    setBelumCukup(false);
+    setTawarkanTryout(false);
     setPosisi(0);
     setPilihan([]);
     setBatasWaktu(batas);
@@ -373,7 +373,7 @@ function IsiSesiKuis({ paket, lanjut, server, saatMulaiKerja }: {
           {cara === 'ujian' && bisaUjian && <AturanUjian sifat="ujian" />}
           {cara === 'ujian' && tangguh && <p className="umpan-tabel kurang" role="alert">{teksDitangguhkan(tangguh)}</p>}
           {pesan && <p className="umpan-tabel kurang" role="alert">{pesan}</p>}
-          {belumCukup && <button type="button" className="tautan-aksi" onClick={() => void mulai('tryout')}>{t('latihan.ujian_pakai_tryout')}</button>}
+          {tawarkanTryout && <button type="button" className="tautan-aksi" onClick={() => void mulai('tryout')}>{t('latihan.ujian_pakai_tryout')}</button>}
           {cara !== 'latihan' && !akun ? <AjakanMasuk /> : (
             <button type="button" className="aw-btn aw-btn-primary tombol-mulai" onClick={() => void mulai(cara === 'ujian' && !bisaUjian ? 'tryout' : cara)}>
               {cara === 'latihan' ? t('latihan.mulai_kuis') : cara === 'ujian' && bisaUjian ? t('latihan.ujian_mulai') : t('latihan.tryout_mulai')}
@@ -385,7 +385,7 @@ function IsiSesiKuis({ paket, lanjut, server, saatMulaiKerja }: {
   }
 
   if (tahap === 'hasil' && ringkasan) {
-    return <HasilUjian kepala={kepala} ringkasan={ringkasan} capaian={capaian} saatUlang={() => void mulai('ujian')}
+    return <HasilUjian kepala={kepala} ringkasan={ringkasan} capaian={capaian}
       catatan={dihentikan && <CatatanDihentikan sampai={dihentikan.sampai} />} />;
   }
   if (tahap === 'hasil') {
@@ -598,9 +598,9 @@ function HasilKuis({ kepala, daftarSoal, pilihan, capaian, ulangiSalah, saatUlan
 }
 
 /** Hasil ujian: soal mana yang salah, jawaban tepat, dan pembahasan sengaja tidak ada. */
-function HasilUjian({ kepala, ringkasan: { benar, total, pelajaranUlang }, capaian, catatan, saatUlang, tinjau }: {
+function HasilUjian({ kepala, ringkasan: { benar, total, pelajaranUlang }, capaian, catatan, tinjau }: {
   kepala: React.ReactNode; ringkasan: RingkasanUjianRahasia; capaian: Capaian | null; catatan?: React.ReactNode;
-  saatUlang?: () => void; tinjau?: { tautanUlang: string };
+  tinjau?: { tautanUlang: string };
 }) {
   const persen = persenBulat({ benar, total });
   const judulSkor = useRef<HTMLHeadingElement>(null);
@@ -619,9 +619,9 @@ function HasilUjian({ kepala, ringkasan: { benar, total, pelajaranUlang }, capai
           <div><dt>{t('latihan.ujian_predikat')}</dt><dd>{teksPredikat(predikatDari(persen))}</dd></div>
         </dl>
         {capaian && <CapaianKuis capaian={capaian} />}
+        {!tinjau && <p className="keterangan">{t('latihan.ujian_ulang_besok')}</p>}
         <div className="aksi-hasil">
-          {tinjau ? <a className="tautan-aksi" href={tinjau.tautanUlang}>{t('latihan.kerjakan_lagi')}</a>
-            : <button type="button" className="tautan-aksi" onClick={saatUlang}>{t('latihan.kerjakan_lagi')}</button>}
+          {tinjau && <a className="tautan-aksi" href={tinjau.tautanUlang}>{t('latihan.kerjakan_lagi')}</a>}
           <a className="tautan-aksi" href={tinjau ? tautanRiwayatLatihan() : tautanLatihan('kuis')}>{tinjau ? t('latihan.riw_judul') : t('latihan.pilih_kuis_lain')}</a>
         </div>
       </div>

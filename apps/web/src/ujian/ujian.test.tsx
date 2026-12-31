@@ -251,6 +251,17 @@ test('kuis ujian: soal belum cukup ditawari tryout', async () => {
   expect(await keadaan()).toMatchObject({ sifat: 'tryout', rahasia: false });
 });
 
+test('kuis ujian: paket yang sama ditolak sampai besok, tryout ditawarkan', async () => {
+  await mulaiKuisUjian('modul-1');
+  const { id } = (await keadaan())!;
+  await server.pengguna.ujian({ aksi: 'kirim', id, jawaban: {} });
+  cleanup(); localStorage.clear(); aturAkunLokal('a');
+  await mulaiKuisUjian('modul-1');
+  expect(teks()).toContain('sekali sehari, begitu juga');
+  await klik('Kerjakan sebagai tryout');
+  expect(await keadaan()).toMatchObject({ sifat: 'tryout' });
+});
+
 test('kuis tryout tetap dinilai dari soal aplikasi dan menampilkan pembahasan', async () => {
   const daftar = soalPaket('bab-1');
   render(<SesiKuis paket="bab-1" />);
