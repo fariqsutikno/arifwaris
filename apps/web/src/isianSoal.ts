@@ -67,10 +67,12 @@ export function hapusIsianSoal(kode: string): void {
 export const naikkanPercobaanSoal = (kode: string): void =>
   tulis(kode, { isian: { kepala: {}, sel: {} }, diubahPada: 0, jumlahKotak: 0, percobaan: bacaPercobaanSoal(kode) + 1 });
 
-/** Percobaan baru dari nol, termasuk tabel tiap harta gharqa (`kode:mayit`). */
-export function mulaiIsianBaru(kode: string): void {
-  Object.keys(bacaSemuaIsianSoal()).filter(lain => lain !== kode && kodeInduk(lain) === kode).forEach(hapusIsianSoal);
-  naikkanPercobaanSoal(kode);
+/** Isian ujian terpisah dari draf latihan soal yang sama: tidak muncul di Lanjutkan dan tidak terbuka di layar Periksa. */
+const AWALAN_UJIAN = 'ujian~';
+export const kunciIsianUjian = (kode: string, mayit?: string): string => `${AWALAN_UJIAN}${kode}${mayit ? `:${mayit}` : ''}`;
+export function hapusIsianUjian(): void {
+  const tersisa = Object.entries(bacaSemuaIsianSoal()).filter(([kunci]) => !kunci.startsWith(AWALAN_UJIAN));
+  simpanMentah(KUNCI_ISIAN_SOAL, JSON.stringify(Object.fromEntries(tersisa)));
 }
 
 /** Reset progres belajar: draf dan nomor percobaan semua soal ikut kembali ke nol. */

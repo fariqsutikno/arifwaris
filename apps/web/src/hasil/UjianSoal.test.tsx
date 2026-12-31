@@ -1,152 +1,148 @@
-// Mode Ujian soal hitung: Kirim sekali, tanpa umpan sebelum Kirim; penilai server harus menerima kiriman yang sama dan bernilai sama.
-import { cleanup, fireEvent, render, screen } from '@testing-library/react';
+// Ujian soal hitung: satu tenggat dan satu Kirim untuk sepaket soal, tanpa umpan sebelum Kirim; penilai server harus menerima
+// kiriman yang sama dan memberi nilai yang sama.
+import { act, cleanup, fireEvent, render, screen } from '@testing-library/react';
 import { afterEach, beforeEach, expect, test, vi } from 'vitest';
-import { hitungGharqa, KONFIGURASI_BAWAAN, type GrafKeluarga, type InputGharqa, type Orang } from '@waris/engine';
-import { jalankan, kasusDariSoal, susunSoalGharqa, susunTabelSoal, type IsianTabel, type PercobaanTabel, type SoalGharqa, type TabelSoal } from '@waris/latihan';
-import { cariSoal } from '../bank/soalBank';
-import { simpanIsianSoal } from '../isianSoal';
+import type { IsianTabel, Jangkar, KejadianPercobaan, TabelSoal } from '@waris/latihan';
+import { bacaIsianSoal, bacaSemuaIsianSoal, kunciIsianUjian, simpanIsianSoal, simpanKeputusanGharqa } from '../isianSoal';
 import { simpanTanggaSoal } from '../bantuanSoal';
+import { bacaPercobaan } from '../percobaan';
+import { bacaProgresLatihan } from '../progres';
+import { bacaUjianHitung } from '../ujianHitung';
+import { HalamanUjian } from '../layar/latihanSoal/HalamanUjian';
+import { mulaiUjianHitung, nilaiSoalUjian, susunSoalUjian, type SoalUjianSiap } from '../layar/latihanSoal/soalUjian';
 import { muatSoalBank, nilaiKiriman, type Kiriman } from '../../../../packages/latihan/src/penilai';
-import { UjianSoal, type NilaiUjian } from './UjianSoal';
 
 const KODE_BIASA = 'G1-B-000000000004J180';
 const KODE_MUNASAKHAT = 'G1-M-0000000000004G0AG8A32000';
-const saatKirim = vi.fn<(percobaan: PercobaanTabel | null, nilai: NilaiUjian) => void>();
-beforeEach(() => { localStorage.clear(); saatKirim.mockClear(); });
-afterEach(cleanup);
+const KODE_GHARQA_UJI = 'G1-G-000000000410000EF25WTG';
+const MENIT = 60_000;
+beforeEach(() => { localStorage.clear(); vi.stubGlobal('scrollTo', () => {}); vi.useFakeTimers({ toFake: ['Date', 'setInterval', 'clearInterval'] }); });
+afterEach(() => { cleanup(); vi.useRealTimers(); });
 
-function tabelDari(kode: string): TabelSoal {
-  const kasus = kasusDariSoal(cariSoal(kode)!.kasus);
-  const tampil = jalankan(kasus);
-  if (tampil.jenis !== 'biasa' && tampil.jenis !== 'munasakhat') throw new Error(tampil.jenis);
-  const susunan = susunTabelSoal(tampil.hasil, id => id);
-  if ('status' in susunan) throw new Error(susunan.status);
-  return susunan;
-}
 /** Isian yang benar seluruhnya, dari kunci tabel; `kali` memperbesar kepala dan sahamnya (sebanding, tetap benar). */
-function isianBenar(tabel: TabelSoal, kali = 1n): IsianTabel {
+function isianBenar(tabel: TabelSoal, kali = 1n, jangkar: Jangkar | null = null): IsianTabel {
   const isi = (kolom: TabelSoal['kolom'][number], kunci: string) => (kolom.jenis === 'pilih' ? kunci : String(BigInt(kunci) * kali));
   const kolomIsi = tabel.kolom.filter(kolom => !kolom.terkunci);
   return {
     kepala: Object.fromEntries(kolomIsi.filter(kolom => kolom.kepala !== undefined).map(kolom => [kolom.id, String(kolom.kepala! * kali)])),
-    sel: Object.fromEntries(tabel.baris.map(baris => [baris.id, Object.fromEntries(kolomIsi.filter(kolom => baris.kunci[kolom.id] !== undefined).map(kolom => [kolom.id, isi(kolom, baris.kunci[kolom.id]!)]))])),
+    sel: Object.fromEntries(tabel.baris.map(baris => [baris.id, Object.fromEntries(kolomIsi.filter(kolom => baris.kunci[kolom.id] !== undefined && !(jangkar?.idBaris === baris.id && jangkar.idKolom === kolom.id)).map(kolom => [kolom.id, isi(kolom, baris.kunci[kolom.id]!)]))])),
     ...(tabel.pengali ? { pengali: Object.fromEntries(Object.entries(tabel.pengali.kunci).map(([id, nilai]) => [id, String(nilai)])) } : {}),
   };
 }
-const layar = (kode: string, tabel: TabelSoal, lain: { waktuHabis?: boolean; terbuka?: boolean } = {}) => (
-  <UjianSoal bagian={[{ mayit: '', tabel, jangkar: null, kodeIsian: kode }]} keputusanSoal={null} kodeSoal={kode} revisiSoal="r" namaDari={id => id}
-    waktuHabis={lain.waktuHabis ?? false} terbuka={lain.terbuka ?? false} saatKirim={saatKirim} />
-);
-const kirim = () => fireEvent.click(screen.getByRole('button', { name: 'Kirim jawaban' }));
-function nilaiServer(kode: string, percobaan: PercobaanTabel) {
-  const kiriman: Kiriman = { id: '', idSesiSoal: '', soalId: kode, revisiSoal: null, mode: 'ujian', aksi: 'kirim', isian: percobaan.isian, jangkar: percobaan.jangkar, gharqa: null, bantuan: null, dimulaiPada: null, detikAktif: null };
-  const hasil = nilaiKiriman(kiriman, muatSoalBank(kode)!, 'uji');
+const siap = (kode: string): SoalUjianSiap => susunSoalUjian(kode, bacaUjianHitung()!.id)!;
+const jawabBenar = (kode: string) => siap(kode).bagian.forEach(({ kodeIsian, tabel, jangkar }) => simpanIsianSoal(kodeIsian, isianBenar(tabel, 1n, jangkar), 0, siap(kode).revisi));
+const buka = () => { cleanup(); render(<HalamanUjian />); };
+const klik = (nama: string) => fireEvent.click(screen.getByRole('button', { name: nama }));
+const terkirim = () => bacaPercobaan().filter(kejadian => kejadian.aksi === 'kirim');
+function nilaiServer(kejadian: KejadianPercobaan) {
+  const kiriman: Kiriman = { id: '', idSesiSoal: '', soalId: kejadian.soalId, revisiSoal: null, mode: 'ujian', aksi: 'kirim', isian: kejadian.isian, jangkar: kejadian.jangkar, gharqa: kejadian.gharqa ?? null, bantuan: null, dimulaiPada: null, detikAktif: null };
+  const hasil = nilaiKiriman(kiriman, muatSoalBank(kejadian.soalId)!, 'uji');
   if (!hasil.ok) throw new Error(hasil.kode);
   return hasil.penilaian;
 }
 
-test.each([KODE_BIASA, KODE_MUNASAKHAT])('%s: benar semua terkirim sekali dan server menilai sama', kode => {
-  const tabel = tabelDari(kode);
-  simpanIsianSoal(kode, isianBenar(tabel), 0, 'r');
-  render(layar(kode, tabel));
+test('paket: satu Kirim menilai semua soal, nilainya sama dengan penilai server, dan bertahan sesudah muat ulang', async () => {
+  await mulaiUjianHitung([KODE_BIASA, KODE_MUNASAKHAT], 5);
+  jawabBenar(KODE_BIASA);
+  buka();
   expect(screen.queryByRole('button', { name: 'Periksa' })).toBeNull();
-  kirim();
-  expect(saatKirim).toHaveBeenCalledOnce();
-  const [percobaan, nilai] = saatKirim.mock.calls[0]!;
-  expect(nilai.benarSemua).toBe(true);
-  expect(percobaan).toMatchObject({ mode: 'ujian', aksi: 'kirim', benarSemua: true });
-  expect(nilaiServer(kode, percobaan!).benarSemua).toBe(true);
-  expect(screen.getByRole('status').textContent).toContain('Semua kolom benar');
-});
-
-test('kotak kosong: ditanya dulu; Lanjut mengisi tidak mengirim, Tetap kirim menghitungnya salah', () => {
-  const tabel = tabelDari(KODE_BIASA);
-  const { rerender } = render(layar(KODE_BIASA, tabel));
-  kirim();
-  fireEvent.click(screen.getByRole('button', { name: 'Lanjut mengisi' }));
-  expect(saatKirim).not.toHaveBeenCalled();
-  kirim();
-  fireEvent.click(screen.getByRole('button', { name: 'Tetap kirim' }));
-  const [percobaan, nilai] = saatKirim.mock.calls[0]!;
-  expect(nilai).toMatchObject({ benar: 0, benarSemua: false });
-  expect(nilaiServer(KODE_BIASA, percobaan!).hasilKolom).toHaveLength(nilai.total);
-  rerender(layar(KODE_BIASA, tabel, { terbuka: true }));
+  expect(document.querySelector('.umpan-tabel, .tabel-kitab .kunci')).toBeNull();
+  expect(screen.getByRole('button', { name: 'Soal 1, sudah lengkap' })).toBeTruthy();
+  klik('Soal berikutnya');
+  klik('Kirim jawaban');
+  expect(screen.getByRole('alertdialog').textContent).toContain('Belum lengkap: soal 2.');
+  expect(terkirim()).toHaveLength(0);
+  klik('Tetap kirim');
+  expect(screen.getByRole('heading', { name: '1 dari 2 soal benar' })).toBeTruthy();
+  expect(terkirim().map(kejadian => [kejadian.soalId, kejadian.mode, kejadian.benarSemua])).toEqual([[KODE_BIASA, 'ujian', true], [KODE_MUNASAKHAT, 'ujian', false]]);
+  terkirim().forEach(kejadian => expect(nilaiServer(kejadian).benarSemua).toBe(kejadian.benarSemua));
+  expect(new Set(bacaPercobaan().map(kejadian => kejadian.idSesiSoal)).size).toBe(2);
+  expect(bacaProgresLatihan('hitung')[KODE_BIASA]?.benar).toBe(true);
+  expect(bacaProgresLatihan('hitung')[KODE_MUNASAKHAT]?.benar).toBe(false);
+  buka();
+  expect(screen.getByRole('heading', { name: '1 dari 2 soal benar' })).toBeTruthy();
+  expect(document.querySelector('.umpan-tabel.benar')).not.toBeNull();
+  klik('Soal berikutnya');
   expect(document.querySelectorAll('td.keliru').length).toBeGreaterThan(0);
-  expect(screen.queryByRole('button', { name: 'Kirim jawaban' })).toBeNull();
-  expect(screen.getByRole('status').textContent).toContain(`0 dari ${nilai.total} kolom benar`);
+  expect(terkirim()).toHaveLength(2);
 });
 
-test('waktu habis: terkirim otomatis sekali, apa adanya', () => {
-  const tabel = tabelDari(KODE_BIASA);
-  const { rerender } = render(layar(KODE_BIASA, tabel));
-  rerender(layar(KODE_BIASA, tabel, { waktuHabis: true }));
-  rerender(layar(KODE_BIASA, tabel, { waktuHabis: false, terbuka: true }));
-  expect(saatKirim).toHaveBeenCalledOnce();
-  expect(screen.getByRole('status').textContent).toContain('Waktu habis');
+test('waktu tetap berjalan saat halaman ditutup, walau tabelnya kosong', async () => {
+  await mulaiUjianHitung([KODE_BIASA], 5);
+  buka();
+  expect(screen.getByRole('timer').textContent).toContain('5:00');
+  cleanup();
+  vi.setSystemTime(Date.now() + 2 * MENIT);
+  buka();
+  expect(screen.getByRole('timer').textContent).toContain('3:00');
 });
 
-test('isian sebanding yang bukan bentuk terkecil tetap benar dan tidak dicoret sesudah Kirim', () => {
-  const tabel = tabelDari(KODE_BIASA);
-  simpanIsianSoal(KODE_BIASA, isianBenar(tabel, 2n), 0, 'r');
-  const { rerender } = render(layar(KODE_BIASA, tabel));
-  kirim();
-  expect(saatKirim.mock.calls[0]![1].benarSemua).toBe(true);
-  rerender(layar(KODE_BIASA, tabel, { terbuka: true }));
-  expect(document.querySelector('.tabel-kitab s')).toBeNull();
-  expect(document.querySelector('.keliru')).toBeNull();
+test('lewat tenggat saat ditutup: dinilai sekali dari isian tersimpan begitu dibuka', async () => {
+  await mulaiUjianHitung([KODE_BIASA], 5);
+  jawabBenar(KODE_BIASA);
+  vi.setSystemTime(Date.now() + 60 * MENIT);
+  buka();
+  act(() => { vi.advanceTimersByTime(300); });
+  expect(screen.getByText(/Waktu habis/)).toBeTruthy();
+  expect(screen.getByRole('heading', { name: '1 dari 1 soal benar' })).toBeTruthy();
+  buka();
+  act(() => { vi.advanceTimersByTime(300); });
+  expect(terkirim()).toHaveLength(1);
+  expect(terkirim()[0]!.detikAktif).toBe(300);
 });
 
-test('kolom yang pernah dibuka saat latihan tidak ikut terbuka di ujian', () => {
-  const tabel = tabelDari(KODE_BIASA);
-  simpanTanggaSoal(KODE_BIASA, { revisi: 'r', usaha: 5, salah: 5, dibuka: tabel.kolom.map(kolom => kolom.id), tingkatPetunjuk: {} });
-  render(layar(KODE_BIASA, tabel));
+test('Tambah 1 menit hanya di menit terakhir dan ikut tersimpan', async () => {
+  await mulaiUjianHitung([KODE_BIASA], 5);
+  buka();
+  expect(screen.queryByRole('button', { name: 'Tambah 1 menit' })).toBeNull();
+  cleanup();
+  vi.setSystemTime(Date.now() + 4.5 * MENIT);
+  buka();
+  klik('Tambah 1 menit');
+  buka();
+  expect(screen.getByRole('timer').textContent).toContain('1:30');
+});
+
+test('isian sebanding yang bukan bentuk terkecil tetap benar', async () => {
+  await mulaiUjianHitung([KODE_BIASA], 5);
+  const [bagian] = siap(KODE_BIASA).bagian;
+  simpanIsianSoal(bagian!.kodeIsian, isianBenar(bagian!.tabel, 2n), 0, siap(KODE_BIASA).revisi);
+  // Sel jangkar sudah diberi angkanya, jadi kelipatan hanya sah bila tidak ada jangkar.
+  const soal = { ...siap(KODE_BIASA), bagian: [{ ...bagian!, jangkar: null }] };
+  expect(nilaiSoalUjian(soal).benarSemua).toBe(true);
+});
+
+test('draf dan bantuan latihan soal yang sama tidak terbawa, dan draf ujian tidak memakai kunci latihan', async () => {
+  const latihan: IsianTabel = { kepala: {}, sel: { a: { b: '1/2' } } };
+  simpanIsianSoal(KODE_BIASA, latihan, 5);
+  await mulaiUjianHitung([KODE_BIASA], 5);
+  simpanTanggaSoal(KODE_BIASA, { revisi: siap(KODE_BIASA).revisi, usaha: 5, salah: 5, dibuka: siap(KODE_BIASA).bagian[0]!.tabel.kolom.map(kolom => kolom.id), tingkatPetunjuk: {} });
+  buka();
   expect(document.querySelector('.tabel-kitab .kunci')).toBeNull();
-  expect(screen.queryByText('Butuh petunjuk?')).toBeNull();
+  const kotak = document.querySelector<HTMLSelectElement | HTMLInputElement>('.tabel-kitab tbody select, .tabel-kitab tbody input')!;
+  fireEvent.change(kotak, { target: { value: kotak instanceof HTMLSelectElement ? kotak.options[1]!.value : '9' } });
+  expect(bacaIsianSoal(KODE_BIASA)?.isian).toEqual(latihan);
+  expect(Object.keys(bacaSemuaIsianSoal())).toContain(kunciIsianUjian(KODE_BIASA));
 });
 
-const orang = (id: string, jenisKelamin: 'L' | 'P', lain: Partial<Orang> = {}): Orang => ({ id, jenisKelamin, statusHidup: 'hidup', agama: 'islam', ...lain });
-const graf: GrafKeluarga = { idPewaris: 'ZAID', pernikahan: [], orang: {
-  F: orang('F', 'L', { statusHidup: 'wafat' }), M: orang('M', 'P'), PAMAN: orang('PAMAN', 'L'),
-  ZAID: orang('ZAID', 'L', { statusHidup: 'wafat', idAyah: 'F', idIbu: 'M' }), ZD: orang('ZD', 'P', { idAyah: 'ZAID' }), ZL: orang('ZL', 'L', { idAyah: 'ZAID' }),
-  AMR: orang('AMR', 'L', { statusHidup: 'wafat', idAyah: 'F', idIbu: 'M' }), AD: orang('AD', 'P', { idAyah: 'AMR' }), AL: orang('AL', 'L', { idAyah: 'AMR' }) } };
-function gharqaDari(keadaan: InputGharqa['keadaan']): SoalGharqa {
-  const susunan = susunSoalGharqa(hitungGharqa({ dasar: { graf, tirkah: { kotor: 0n, tajhiz: 0n, hutang: 0n, wasiat: 0n }, pembulatan: { satuan: 1n }, konfigurasi: KONFIGURASI_BAWAAN, ruleset: 'syafii', versiKb: 'uji' }, anggota: ['ZAID', 'AMR'], keadaan }), id => id);
-  if ('status' in susunan) throw new Error(susunan.status);
-  return susunan;
-}
-const layarGharqa = (soal: SoalGharqa, waktuHabis = false) => (
-  <UjianSoal bagian={soal.harta.map(harta => ({ mayit: harta.mayit, tabel: harta.tabel, jangkar: null, kodeIsian: `G:${harta.mayit}` }))} keputusanSoal={soal.keputusan}
-    kodeSoal="G" revisiSoal="r" namaDari={id => id} waktuHabis={waktuHabis} terbuka={false} saatKirim={saatKirim} />
-);
-const kunci = (nama: string) => { fireEvent.click(screen.getByRole('button', { name: nama })); fireEvent.click(screen.getByRole('button', { name: 'Kunci keputusan' })); };
+test('gharqa: keputusan dikunci sekali tanpa umpan; keputusan salah bernilai nol, keputusan benar membuka tabelnya', async () => {
+  await mulaiUjianHitung([KODE_GHARQA_UJI], 5);
+  const soal = siap(KODE_GHARQA_UJI);
+  expect(soal.keputusanSoal).not.toBeNull();
+  buka();
+  klik('Kunci keputusan');
+  expect(screen.getByText(/Pilih salah satu/)).toBeTruthy();
+  expect(nilaiSoalUjian(soal).percobaan).toBeNull();
 
-test('gharqa: memilih belum memberi umpan; keputusan salah yang dikunci mengakhiri ujian dengan nilai 0', () => {
-  render(layarGharqa(gharqaDari('tidakDiketahui')));
-  fireEvent.click(screen.getByRole('button', { name: 'Kunci keputusan' }));
-  expect(screen.getByRole('status').textContent).toContain('Pilih salah satu');
-  fireEvent.click(screen.getByRole('button', { name: 'Tidak saling mewarisi' }));
-  expect(screen.queryByText('Harta ZAID')).toBeNull();
-  kunci('Yang terakhir mewarisi');
-  const [percobaan, nilai] = saatKirim.mock.calls[0]!;
-  expect(percobaan!.gharqa).toEqual({ keputusan: 'terakhirMewarisi', harta: [] });
-  expect(nilai).toMatchObject({ benar: 0, benarSemua: false });
-});
+  const salah = soal.keputusanSoal === 'terakhirMewarisi' ? 'tidakSalingMewarisi' : 'terakhirMewarisi';
+  simpanKeputusanGharqa(kunciIsianUjian(soal.kode), salah as never, soal.revisi);
+  expect(nilaiSoalUjian(soal)).toMatchObject({ benar: 0, benarSemua: false, percobaan: { gharqa: { keputusan: salah, harta: [] } } });
 
-test('gharqa: keputusan benar membuka semua tabel, satu Kirim menilai semuanya', () => {
-  const soal = gharqaDari('tidakDiketahui');
-  soal.harta.forEach(harta => simpanIsianSoal(`G:${harta.mayit}`, isianBenar(harta.tabel), 0, 'r'));
-  render(layarGharqa(soal));
-  kunci('Tidak saling mewarisi');
-  expect(screen.getAllByRole('table')).toHaveLength(2);
-  kirim();
-  const [percobaan, nilai] = saatKirim.mock.calls[0]!;
-  expect(nilai.benarSemua).toBe(true);
-  expect(percobaan!.gharqa!.harta.map(harta => harta.mayit)).toEqual(soal.harta.map(harta => harta.mayit));
-});
-
-test('gharqa: waktu habis tanpa keputusan tidak mengirim jawaban karangan', () => {
-  const soal = gharqaDari('tidakDiketahui');
-  const { rerender } = render(layarGharqa(soal));
-  rerender(layarGharqa(soal, true));
-  expect(saatKirim.mock.calls[0]![0]).toBeNull();
+  simpanKeputusanGharqa(kunciIsianUjian(soal.kode), soal.keputusanSoal!, soal.revisi);
+  jawabBenar(soal.kode);
+  buka();
+  expect(document.querySelectorAll('.tabel-kitab')).toHaveLength(soal.bagian.length);
+  klik('Kirim jawaban');
+  expect(screen.getByRole('heading', { name: '1 dari 1 soal benar' })).toBeTruthy();
+  expect(nilaiServer(terkirim()[0]!).benarSemua).toBe(true);
 });

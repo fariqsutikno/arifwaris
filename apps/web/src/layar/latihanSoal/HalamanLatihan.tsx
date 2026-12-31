@@ -30,6 +30,8 @@ import { artiTingkatBab, namaTingkatBab } from './teksTingkat';
 import { bacaPenguasaanPerangkat } from './penguasaanPerangkat';
 import { gabungDenganServer } from './penguasaanAkun';
 import { useMulaiLatihan } from './useMulaiLatihan';
+import { KartuLanjutUjian } from './KartuLanjutUjian';
+import { bacaUjianBerjalan } from '../../ujianHitung';
 import { KartuLanjutKuis } from './KartuLanjutKuis';
 import { bacaSesiKuisTertunda, hapusSesiKuisTertunda, simpanSesiKuisTertunda, type SesiKuisTertunda } from './sesiKuisLokal';
 import { useRekapServer } from './useDataAkun';
@@ -71,6 +73,7 @@ export function HalamanLatihan({ kasusSekarang, sesi, repo, saatKerjakan, muatBa
   const isian = bacaSemuaIsianSoal();
   const terputusHitung = soalTerputus(Object.keys(isian).map(cariSoal).filter((soal): soal is SoalHitung => soal !== undefined), bacaProgresLatihan('hitung'), isian);
   const terputusKuis = bacaSesiKuisTertunda();
+  const ujianBerjalan = bacaUjianBerjalan();
   // Soal hitung dan sesi kuis bercampur, terbaru dulu.
   const kartuLanjut = [
     ...terputusHitung.map(soal => ({ jenis: 'hitung' as const, soal, waktu: isian[soal.kode]!.diubahPada })),
@@ -122,13 +125,14 @@ export function HalamanLatihan({ kasusSekarang, sesi, repo, saatKerjakan, muatBa
             }} />
         )}
 
-        {kartuLanjut.length > 0 && (
+        {(kartuLanjut.length > 0 || ujianBerjalan) && (
           <section className="ls-bagian" aria-labelledby="ls-judul-lanjut">
             <div className="ls-kepala">
               <h2 id="ls-judul-lanjut">{t('latihan.lanjutkan_judul')}</h2>
               {terputusHitung.length + terputusKuis.length > KARTU_LANJUT_MAKS && <a href={tautanRiwayatLatihan()}>{t('latihan.lanjut_semua_riwayat')}</a>}
             </div>
-            <div className="ls-lanjut" style={{ ['--n' as string]: kartuLanjut.length }}>
+            <div className="ls-lanjut" style={{ ['--n' as string]: kartuLanjut.length + (ujianBerjalan ? 1 : 0) }}>
+              {ujianBerjalan && <KartuLanjutUjian ujian={ujianBerjalan} sekarang={waktuSekarang} />}
               {kartuLanjut.map(kartu => (kartu.jenis === 'kuis'
                 ? <KartuLanjutKuis key={`kuis-${kartu.kuis.paket}`} sesi={kartu.kuis} sekarang={waktuSekarang} saatBuang={() => buangKuis(kartu.kuis)} />
                 : <KartuLanjut key={kartu.soal.kode} soal={kartu.soal} isian={isian[kartu.soal.kode]!} kolom={kolomLanjutDariSoal(kartu.soal, isian[kartu.soal.kode]!.isian)} sekarang={waktuSekarang} saatLanjut={() => mulaiLatihan.bukaSoal(kartu.soal)} saatBuang={() => buang(kartu.soal)} />))}

@@ -7,18 +7,20 @@ import type { SoalHitung, Tingkat } from '@waris/content';
 import { cariSoal } from '../../bank/soalBank';
 import { muatBankSoal } from '../../bank/klienBank';
 import { bacaSemuaBantuanSoal } from '../../bantuanSoal';
-import { bacaSemuaIsianSoal, mulaiIsianBaru } from '../../isianSoal';
+import { bacaSemuaIsianSoal } from '../../isianSoal';
 import type { Kasus } from '../../kasus';
 import { simpanPilihan } from '../../preferensi';
 import { bacaProgresLatihan } from '../../progres';
-import { tautanLatihan } from '../../rute';
+import { tautanLatihan, tautanUjian } from '../../rute';
 import { t } from '../../terjemah';
 import { Toast, type IsiToast } from '../../ui/Toast';
 import { KonfirmasiKasusBaru } from '../KonfirmasiKasusBaru';
-import { babTerpilih, mulaiSoal, PILIHAN_BAWAAN, type PilihanDialog, type RiwayatPengguna } from './ambilSoal';
+import { ambilPaketSoal, babTerpilih, mulaiSoal, PILIHAN_BAWAAN, type HasilAmbil, type PilihanDialog, type RiwayatPengguna } from './ambilSoal';
 import { DialogBeriSoal } from './DialogBeriSoal';
 import { paketKuis } from './paketKuis';
-import { ambilPesanTitipan, simpanPengaturanKerja, type PengaturanKerja } from './pengaturanKerja';
+import { ambilPesanTitipan, simpanPengaturanKerja, titipPesan, type PengaturanKerja } from './pengaturanKerja';
+import { mulaiUjianHitung, susunSoalUjian } from './soalUjian';
+import { bacaUjianBerjalan } from '../../ujianHitung';
 import type { BabRingkas } from './penguasaanPerangkat';
 
 const KUNCI_MODE_PEMBAHASAN = 'mode-pembahasan';
@@ -57,8 +59,6 @@ export function useMulaiLatihan({ ringkasan, babSedang, kasusSekarang, saatKerja
   const bukaSoal = (soal: SoalHitung, kerja?: Partial<PengaturanKerja>) => {
     setDialog(false);
     if (kerja) simpanPengaturanKerja(soal.kode, kerja);
-    // Ujian selalu mulai dari tabel kosong; draf latihan soal yang sama tidak ikut terbawa.
-    if (kerja?.mode === 'ujian') mulaiIsianBaru(soal.kode);
     if (kasusSekarang) { setMenunggu(soal); return; }
     bukaDirect(soal);
   };
@@ -73,18 +73,38 @@ export function useMulaiLatihan({ ringkasan, babSedang, kasusSekarang, saatKerja
     window.location.hash = tautanLatihan('kuis', paket);
   };
 
+  const teksGalat = (galat: NonNullable<HasilAmbil['galat']>) => (galat === 'tidakTerhubung' ? t('latihan.bank_tidak_terhubung') : t('latihan.bank_tidak_ada_cocok'));
+  const teksCatatan = (catatan: NonNullable<HasilAmbil['catatan']>) => (catatan === 'semuaPernahDilihat' ? t('latihan.dlg_semua_pernah_dilihat') : t('latihan.dlg_belum_ada_yang_salah'));
+
+  // Satu ujian pada satu waktu: kalau yang lama bisa ditinggal lalu dimulai lagi, batas waktunya tidak berarti.
+  const mulaiUjian = async (pilihan: PilihanDialog, kunci?: number) => {
+    if (bacaUjianBerjalan()) titipPesan(t('latihan.ujian_sudah_berjalan'));
+    else {
+      const hasil = await ambilPaketSoal(pilihan, konteks(kunci), await muatBank().catch(() => null), `${Date.now()}`, pilihan.jumlahUjian, kode => susunSoalUjian(kode, '') !== null);
+      if (hasil.galat) { setDialog(false); return setToast({ teks: teksGalat(hasil.galat) }); }
+      const pesan = [
+        hasil.soal.length < pilihan.jumlahUjian && t('latihan.ujian_soal_kurang', { jumlah: hasil.soal.length }),
+        hasil.catatan && teksCatatan(hasil.catatan),
+      ].filter(Boolean).join(' ');
+      if (pesan) titipPesan(pesan);
+      await mulaiUjianHitung(hasil.soal.map(soal => soal.kode), pilihan.batasMenit);
+    }
+    setDialog(false);
+    window.location.hash = tautanUjian();
+  };
+
   const mulai = async (pilihan: PilihanDialog, kunci?: number) => {
     if (pilihan.jenis === 'kuis') return mulaiKuis(pilihan, kunci);
     setSedangMencari(true);
     try {
+      if (pilihan.modeHitung === 'ujian') return await mulaiUjian(pilihan, kunci);
       const hasil = await mulaiSoal(pilihan, konteks(kunci), await muatBank().catch(() => null), `${Date.now()}`);
       if (hasil.galat) {
         setDialog(false);
-        return setToast({ teks: hasil.galat === 'tidakTerhubung' ? t('latihan.bank_tidak_terhubung') : t('latihan.bank_tidak_ada_cocok') });
+        return setToast({ teks: teksGalat(hasil.galat) });
       }
-      if (hasil.catatan) setToast({ teks: hasil.catatan === 'semuaPernahDilihat' ? t('latihan.dlg_semua_pernah_dilihat') : t('latihan.dlg_belum_ada_yang_salah') });
-      const ujian = pilihan.modeHitung === 'ujian';
-      if (hasil.soal) bukaSoal(hasil.soal, ujian ? { mode: 'ujian', batasMenit: pilihan.batasMenit, tanpaPetunjuk: true } : { batasMenit: pilihan.waktu === 'batas' ? pilihan.batasMenit : null, tanpaPetunjuk: pilihan.bantuan === 'tanpa' });
+      if (hasil.catatan) setToast({ teks: teksCatatan(hasil.catatan) });
+      if (hasil.soal) bukaSoal(hasil.soal, { batasMenit: pilihan.waktu === 'batas' ? pilihan.batasMenit : null, tanpaPetunjuk: pilihan.bantuan === 'tanpa' });
     } finally {
       setSedangMencari(false);
     }

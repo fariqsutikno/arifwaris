@@ -22,6 +22,8 @@ export interface PilihanDialog {
   babDipilih: number[];
   tingkat: PilihanTingkat;
   modeHitung: 'latihan' | 'ujian';
+  /** Banyak soal hitung dalam satu ujian; `batasMenit` berlaku untuk tiap soal. */
+  jumlahUjian: 1 | 3 | 5 | 10;
   modeKuis: 'latihan' | 'ujian';
   jumlahKuis: 5 | 10 | 20;
   waktu: 'stopwatch' | 'batas';
@@ -31,7 +33,7 @@ export interface PilihanDialog {
 }
 
 export const PILIHAN_BAWAAN: PilihanDialog = {
-  jenis: 'hitung', bab: 'sedang', babDipilih: [], tingkat: 'auto', modeHitung: 'latihan', modeKuis: 'latihan', jumlahKuis: 10,
+  jenis: 'hitung', bab: 'sedang', babDipilih: [], tingkat: 'auto', modeHitung: 'latihan', jumlahUjian: 3, modeKuis: 'latihan', jumlahKuis: 10,
   waktu: 'stopwatch', batasMenit: 10, bantuan: 'boleh', utamakan: 'campur',
 };
 
@@ -95,9 +97,10 @@ export const tingkatBisaDiminta = (daftarRekap: readonly BabRingkas[]): Tingkat[
 const punyaTingkat = (bab: BabRingkas, tingkat: Tingkat): boolean =>
   bab.rekap.adaSoalHitung && (bab.rekap.tingkatSoal.includes(tingkat) || kodeKurasi(bab.modul, tingkat).length > 0);
 
-/** Pilih satu bab (berbobot sama), tingkatnya, lalu soalnya. `acak` menghasilkan [0,1). */
+/** Pilih satu bab (berbobot sama), tingkatnya, lalu soalnya, selain `kecuali`. `acak` menghasilkan [0,1). */
 export async function mulaiSoal(
   pilihan: PilihanDialog, konteks: KonteksBab, bank: RepositoriBankSoal | null, benih: string, acak: () => number = Math.random,
+  kecuali: ReadonlySet<string> = new Set(),
 ): Promise<HasilAmbil> {
   const terpilih = babTerpilih(pilihan, konteks);
   const semuaBab = konteks.ringkasan.filter(bab => terpilih.includes(bab.modul) && bab.rekap.adaSoalHitung);
@@ -112,7 +115,7 @@ export async function mulaiSoal(
   let catatan: CatatanAmbil | undefined;
 
   if (pilihan.utamakan === 'salah') {
-    const sendiri = [...konteks.riwayat.bermasalah].filter(cocok);
+    const sendiri = [...konteks.riwayat.bermasalah].filter(kode => cocok(kode) && !kecuali.has(kode));
     const soal = sendiri.length ? cariSoal(sendiri[Math.floor(acak() * sendiri.length)]!) : undefined;
     if (soal) return { soal };
     catatan = 'tidakAdaYangSalah';
@@ -126,10 +129,49 @@ export async function mulaiSoal(
     if (!dariBank && kurasi.length === 0) return { galat: 'tidakTerhubung' };
     kandidat = [...dariBank ?? [], ...kurasi];
   }
+  kandidat = kandidat.filter(kode => !kecuali.has(kode));
   if (kandidat.length === 0) return { galat: 'tidakAda' };
   const belum = kandidat.filter(kode => !konteks.riwayat.dilihat.has(kode));
   if (pilihan.utamakan === 'baru' && belum.length === 0) catatan = 'semuaPernahDilihat';
   const dari = pilihan.utamakan === 'baru' && belum.length ? belum : kandidat;
   const soal = cariSoal(dari[Math.floor(acak() * dari.length)]!);
   return soal ? { soal, ...(catatan ? { catatan } : {}) } : { galat: 'tidakAda' };
+}
+
+export interface HasilAmbilPaket { soal: SoalHitung[]; catatan?: CatatanAmbil; galat?: HasilAmbil['galat'] }
+/** Percobaan mengambil per soal yang diminta: cukup untuk melewati jendela kandidat yang habis atau kebetulan sama. */
+const PERCOBAAN_PER_SOAL = 3;
+
+/** Beberapa soal berbeda untuk satu ujian; bisa kurang dari `jumlah` bila yang cocok memang sedikit. Galat hanya bila tak dapat satu pun. */
+export async function ambilPaketSoal(
+  pilihan: PilihanDialog, konteks: KonteksBab, bank: RepositoriBankSoal | null, benih: string, jumlah: number, bisaDiujikan: (kode: string) => boolean,
+  acak: () => number = Math.random,
+): Promise<HasilAmbilPaket> {
+  // Jendela kandidat yang sama dipakai ulang sampai habis (lalu `putaran` baru), supaya satu paket tidak meminta ke bank sebanyak soalnya.
+  const jendela = new Map<string, ReturnType<RepositoriBankSoal['cariSoal']>>();
+  const bankHemat = bank && { ...bank, cariSoal: (saringan: Parameters<RepositoriBankSoal['cariSoal']>[0]) => {
+    const kunci = JSON.stringify(saringan);
+    const ada = jendela.get(kunci) ?? bank.cariSoal(saringan);
+    jendela.set(kunci, ada);
+    return ada;
+  } };
+  const paket: SoalHitung[] = [];
+  const dilewati = new Set<string>();
+  let catatan: CatatanAmbil | undefined;
+  let galat: HasilAmbil['galat'];
+  let putaran = 0;
+  for (let ke = 0; ke < jumlah * PERCOBAAN_PER_SOAL && paket.length < jumlah; ke++) {
+    const hasil = await mulaiSoal(pilihan, konteks, bankHemat, `${benih}#${putaran}`, acak, dilewati);
+    catatan ??= hasil.catatan;
+    if (!hasil.soal) {
+      // Bank tak terjangkau: bab lain mungkin punya soal kurasi, tapi permintaan yang gagal tidak diulang.
+      galat = hasil.galat;
+      if (galat === 'tidakAda') putaran += 1;
+      continue;
+    }
+    dilewati.add(hasil.soal.kode);
+    if (bisaDiujikan(hasil.soal.kode)) paket.push(hasil.soal);
+  }
+  if (paket.length === 0) return { soal: [], galat: galat ?? 'tidakAda' };
+  return { soal: paket, ...(catatan ? { catatan } : {}) };
 }

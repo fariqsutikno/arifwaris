@@ -40,9 +40,6 @@
   /* LAT-033: kolom nama lengket dipersempit supaya tak menutup pilihan saat tabel digeser di HP. */
   .tabel-kitab th.nama{min-width:88px;width:88px;max-width:96px;overflow-wrap:anywhere;padding-inline:6px;font-size:13px}
 }
-.kirim-ujian{grid-column:span 12}
-.kirim-ujian:empty{display:none}
-.kirim-ujian .umpan-tabel{margin-top:0}
 .aksi-soal-berikutnya{grid-column:span 12;display:flex;justify-content:flex-end}
 .kartu-petunjuk{margin-top:12px;border-radius:14px;padding:12px 14px;background:#fff7e0;color:#6b4f00;font-size:14px;line-height:1.55;animation:muncul-petunjuk .25s ease-out}
 .kartu-petunjuk h3{margin:0 0 6px;font:700 13px var(--font-sans);letter-spacing:.02em}
@@ -55,5 +52,10 @@
 @keyframes muncul-petunjuk{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){.kartu-petunjuk,.tautan-bantuan{animation:none}}
 .penutup-soal{margin:12px 0;padding:12px 14px;border-radius:14px;background:var(--mint);color:var(--sukses);font-size:14px;line-height:1.55}
-.penutup-soal.ujian{background:var(--surface-sunken);color:var(--ink)}
 .penutup-soal p{margin:0 0 4px}
+/* layar ujian soal hitung: pohon dan tabel selebar halaman, bukan 800px seperti kuis */
+.lembar-ujian{width:100%;max-width:1160px;margin-inline:auto}
+.halaman-sesi:has(.lembar-ujian)>.bar-ujian{width:min(1160px,100% - 2*var(--sisi))}
+.lembar-ujian>*{grid-column:1/-1}
+.lembar-ujian>.umpan-tabel{margin-top:0}
+.lembar-ujian .nav-langkah{align-items:center;gap:12px}

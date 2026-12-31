@@ -1,4 +1,5 @@
 // Kartu "Lanjutkan" untuk sesi kuis yang terputus (spec 2026-12-13 §4 butir 2): bab, jenis, bar soal terjawab, "Lanjut di soal n dari m", waktu relatif.
+// Kuis mode ujian tanpa tombol buang: membuang lalu memulai lagi berarti waktu penuh untuk soal yang sama.
 
 import { PENDEK_MODUL } from '@waris/content';
 import { Tebal } from '../../hasil/Tebal';
@@ -25,7 +26,7 @@ export function KartuLanjutKuis({ sesi, sekarang, saatBuang }: Props) {
             {sesi.modulTerkunci !== null && <span className="ls-label">{t('latihan.lanjut_kuis_bab')}</span>}
           </div>
         </div>
-        <button type="button" className="ls-buang" aria-label={t('latihan.lanjut_buang', { judul })} onClick={saatBuang}><Ikon nama="salah" ukuran={18} /></button>
+        {sesi.mode !== 'akhir' && <button type="button" className="ls-buang" aria-label={t('latihan.lanjut_buang', { judul })} onClick={saatBuang}><Ikon nama="salah" ukuran={18} /></button>}
       </div>
       <div className="ls-langkah" style={{ gridTemplateColumns: `repeat(${total}, 1fr)` }} role="img" aria-label={t('latihan.lanjut_kuis_progres_aria', { sudah: terjawab, total })}>
         {sesi.kodeSoal.map((kode, indeks) => <i key={kode} className={sesi.pilihan[indeks] !== null ? 'on' : ''} />)}

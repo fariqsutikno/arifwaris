@@ -7,6 +7,7 @@ import type { Kegiatan, ProgresBelajar, ProgresLatihan } from '@waris/data';
 import { antre } from './akun/antrean';
 import { hapusSemuaBantuanSoal } from './bantuanSoal';
 import { hapusSemuaIsianSoal } from './isianSoal';
+import { hapusUjianHitung } from './ujianHitung';
 import { kodeJawaban } from './jawabanKuis';
 import { hapusMentah, bacaMentah, simpanMentah } from './penyimpanan';
 import { hapusAktivitas } from './preferensi';
@@ -98,6 +99,7 @@ export function resetProgresBelajar(): void {
   if (Object.keys(bacaObjek(KUNCI_LATIHAN)).length) antre({ tabel: 'hapus_latihan' });
   [KUNCI_BELAJAR, KUNCI_LATIHAN, KUNCI_SKOR_PAKET, KUNCI_REKOR_PAKET].forEach(kunci => simpanMentah(kunci, '{}'));
   hapusSemuaIsianSoal();
+  hapusUjianHitung();
   hapusSemuaBantuanSoal();
   hapusAktivitas();
 }

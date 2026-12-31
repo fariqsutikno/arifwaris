@@ -37,6 +37,9 @@ export interface SesiKuisTertunda {
   pilihan: Array<string | null>;
   posisi: number;
   diubahPada: number;
+  /** Mode ujian: tenggat (epoch ms), supaya waktu tidak mulai lagi saat dilanjutkan atau dimuat ulang. */
+  batasPada?: number;
+  kaliTambah?: number;
 }
 
 function bacaDaftar<T>(kunci: string): T[] {

@@ -1,18 +1,15 @@
 // Titipan pilihan dialog "Beri aku soal" (batas waktu, tanpa petunjuk) ke layar soal, per kode soal, di perangkat ini;
 // plus pilihan tampil/sembunyi waktu. Soal yang dibuka tanpa dialog tidak punya titipan: stopwatch dan petunjuk tersedia.
 
-import type { ModeSoal } from '@waris/latihan';
 import { bacaMentah, simpanMentah } from '../../penyimpanan';
 
 const KUNCI_PENGATURAN = 'arif-waris:pengaturan-kerja';
 const KUNCI_TAMPIL_WAKTU = 'arif-waris:tampil-waktu';
 
 export interface PengaturanKerja {
-  mode: ModeSoal; batasMenit: number | null; tanpaPetunjuk: boolean;
-  /** Berapa kali pelajar menambah 1 menit di mode ujian; sudah termasuk di `batasMenit`. */
-  kaliTambah: number;
+  batasMenit: number | null; tanpaPetunjuk: boolean;
 }
-const BAWAAN: PengaturanKerja = { mode: 'latihan', batasMenit: null, tanpaPetunjuk: false, kaliTambah: 0 };
+const BAWAAN: PengaturanKerja = { batasMenit: null, tanpaPetunjuk: false };
 
 function bacaSemua(): Record<string, Partial<PengaturanKerja>> {
   try {

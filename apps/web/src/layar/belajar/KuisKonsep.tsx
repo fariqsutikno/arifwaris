@@ -20,7 +20,9 @@ import { Ikon } from '../../ui/Ikon';
 import { usePenjaga } from '../../ui/Penjaga';
 import { hurufPilihan, KartuSoalKuis, PembahasanTambahan, type ModePembahasan } from './KartuSoalKuis';
 import { Sebaris } from './Sebaris';
-import { AMBANG_PENGUMUMAN_DETIK, BATAS_TAMBAH_WAKTU, formatDurasi, teksPengumumanWaktu } from '../latihanSoal/teksWaktu';
+import { formatDurasi } from '../latihanSoal/teksWaktu';
+import { SisaWaktu, useHitungMundur } from '../latihanSoal/SisaWaktu';
+import { TAMBAHAN_WAKTU_MS } from '../../ujianHitung';
 import { bacaPaketCampur, modulPaket, soalKuisModul } from '../latihanSoal/paketKuis';
 import { bacaSesiKuisSelesai, bacaSesiKuisTertunda, catatSesiKuisSelesai, hapusSesiKuisTertunda, simpanSesiKuisTertunda } from '../latihanSoal/sesiKuisLokal';
 import { angka, t } from '../../terjemah';
@@ -44,9 +46,6 @@ const DETIK_PER_SOAL = 36;
 const KELIPATAN_DETIK = 30;
 export const durasiUjian = (jumlahSoal: number) =>
   Math.max(KELIPATAN_DETIK, Math.round((jumlahSoal * DETIK_PER_SOAL) / KELIPATAN_DETIK) * KELIPATAN_DETIK);
-const jamDigital = (detik: number) => angka(`${Math.floor(detik / 60)}:${String(detik % 60).padStart(2, '0')}`);
-const DETIK_PERINGATAN = 30;
-const TAMBAHAN_WAKTU_MS = 60_000;
 
 /** Fisher–Yates; urutan acak hanya di UI, bukan di engine. */
 function kocok(daftar: readonly SoalKuis[], acak: () => number): SoalKuis[] {
@@ -83,16 +82,17 @@ type Tahap = 'awal' | 'mengerjakan' | 'hasil';
 const kodeTerpilih = (soal: SoalKuis, indeks: number | undefined): string | null => (indeks === undefined ? null : kodePilihan(soal.pilihan[indeks]!));
 const indeksTersimpan = (soal: SoalKuis, tersimpan: unknown): number | undefined => indeksPilihanBerkode(soal, kodeJawaban(soal.kode, tersimpan));
 
-/** Sesi tertunda paket ini yang soalnya masih dikenal; selain itu null (mulai baru). */
-function pulihkanSesi(paket: string) {
-  const sesi = bacaSesiKuisTertunda().find(lama => lama.paket === paket);
+/** Sesi tertunda paket ini yang soalnya masih dikenal; selain itu null (mulai baru). Sesi ujian selalu diteruskan: kalau tidak,
+ * memuat ulang halaman memberi waktu penuh lagi. */
+function pulihkanSesi(paket: string, lanjut: boolean) {
+  const sesi = bacaSesiKuisTertunda().find(lama => lama.paket === paket && (lanjut || lama.mode === 'akhir'));
   const semua = daftarSoalKuis();
   const soal = sesi?.kodeSoal.map(kode => semua.find(isi => isi.kode === kode));
   return sesi && soal?.every((isi): isi is NonNullable<typeof isi> => isi !== undefined) ? { sesi, soal } : null;
 }
 
 export function SesiKuis({ paket, lanjut = false }: { paket: string; lanjut?: boolean }) {
-  const pulih = useRef(lanjut ? pulihkanSesi(paket) : null).current;
+  const pulih = useState(() => pulihkanSesi(paket, lanjut))[0];
   const [daftarSoal, setDaftarSoal] = useState(() => pulih?.soal ?? soalPaket(paket));
   const [tahap, setTahap] = useState<Tahap>(pulih ? 'mengerjakan' : 'awal');
   const [mode, setMode] = useState<ModePembahasan>(() => pulih?.sesi.mode ?? (bacaPilihan(KUNCI_MODE) === 'akhir' ? 'akhir' : 'langsung'));
@@ -111,17 +111,16 @@ export function SesiKuis({ paket, lanjut = false }: { paket: string; lanjut?: bo
   const [pilihan, setPilihan] = useState<Array<number | undefined>>(
     () => pulih?.soal.map((soal, urutan) => indeksTersimpan(soal, pulih.sesi.pilihan[urutan])) ?? []);
   const judul = judulPaket(paket);
-  // Mode ujian yang dilanjutkan mendapat waktu penuh lagi (USULAN: sisa waktu tidak disimpan).
-  const [batasWaktu, setBatasWaktu] = useState<number | null>(() => (pulih?.sesi.mode === 'akhir' ? Date.now() + durasiUjian(pulih.soal.length) * 1000 : null));
-  const [kaliTambah, setKaliTambah] = useState(0);
-  useEffect(() => setKaliTambah(0), [idSesi, ulangiSalah]);
+  // Tenggat ikut tersimpan, jadi waktu ujian tetap berjalan walau halaman ditutup. Sesi lama tanpa tenggat mendapat waktu penuh.
+  const [batasWaktu, setBatasWaktu] = useState<number | null>(() => (pulih?.sesi.mode === 'akhir' ? pulih.sesi.batasPada ?? Date.now() + durasiUjian(pulih.soal.length) * 1000 : null));
+  const [kaliTambah, setKaliTambah] = useState(pulih?.sesi.kaliTambah ?? 0);
   const saatWaktuHabis = useRef<() => void>(() => {});
   const sisaDetik = useHitungMundur(tahap === 'mengerjakan' ? batasWaktu : null, () => saatWaktuHabis.current());
 
   usePenjaga(tahap === 'mengerjakan', {
     berlaku: () => true,
     judul: t('latihan.keluar_dari_kuis'),
-    isi: <p>{t('latihan.jawabanmu_di_sesi_ini_terjawab_dari', { terjawab: pilihan.filter(isi => isi !== undefined).length, total: daftarSoal.length })}</p>,
+    isi: mode === 'akhir' && !ulangiSalah ? <p>{t('latihan.ujian_keluar_isi')}</p> : <p>{t('latihan.jawabanmu_di_sesi_ini_terjawab_dari', { terjawab: pilihan.filter(isi => isi !== undefined).length, total: daftarSoal.length })}</p>,
     labelTetap: t('latihan.lanjut_mengerjakan'),
     labelPergi: t('latihan.keluar'),
   });
@@ -132,8 +131,9 @@ export function SesiKuis({ paket, lanjut = false }: { paket: string; lanjut?: bo
     simpanSesiKuisTertunda({
       idSesi, paket, modulTerkunci: modulPaket(paket), mode, kodeSoal: daftarSoal.map(soal => soal.kode),
       pilihan: daftarSoal.map((soal, urutan) => kodeTerpilih(soal, pilihan[urutan])), posisi, diubahPada: Date.now(),
+      ...(batasWaktu === null ? {} : { batasPada: batasWaktu, kaliTambah }),
     });
-  }, [tahap, ulangiSalah, idSesi, paket, mode, daftarSoal, pilihan, posisi]);
+  }, [tahap, ulangiSalah, idSesi, paket, mode, daftarSoal, pilihan, posisi, batasWaktu, kaliTambah]);
 
   if (daftarSoal.length === 0) return <p role="alert">{t('latihan.kuis_ini_tidak_ada')} <a href={tautanLatihan('kuis')}>{t('latihan.kembali_ke_daftar_kuis')}</a></p>;
 
@@ -146,6 +146,7 @@ export function SesiKuis({ paket, lanjut = false }: { paket: string; lanjut?: bo
     setPosisi(0);
     setPilihan([]);
     setBatasWaktu(modeBaru === 'akhir' ? Date.now() + durasiUjian(soalBaru.length) * 1000 : null);
+    setKaliTambah(0);
     setIdSesi(idAcak());
     setUlangiSalah(false);
     setTahap('mengerjakan');
@@ -157,24 +158,17 @@ export function SesiKuis({ paket, lanjut = false }: { paket: string; lanjut?: bo
     setPosisi(0);
     setPilihan([]);
     setBatasWaktu(mode === 'akhir' ? Date.now() + durasiUjian(salah.length) * 1000 : null);
+    setKaliTambah(0);
     setUlangiSalah(true);
     setTahap('mengerjakan');
   };
 
   const judulTampil = ulangiSalah ? t('latihan.judul_ulangi_yang_salah', { judul }) : judul;
   const penandaWaktu = tahap === 'mengerjakan' && sisaDetik !== null && (
-    <>
-      <span className={sisaDetik <= DETIK_PERINGATAN ? 'sisa-waktu hampir' : 'sisa-waktu'} role="timer">
-        <Ikon nama="jam" ukuran={16} /> {jamDigital(sisaDetik)}
-      </span>
-      <span className="sembunyi-visual" aria-live="polite" aria-atomic="true">{teksPengumumanWaktu(sisaDetik, kaliTambah)}</span>
-      {sisaDetik <= AMBANG_PENGUMUMAN_DETIK[0]! && kaliTambah < BATAS_TAMBAH_WAKTU && (
-        <button type="button" className="tautan-aksi" onClick={() => {
-          setBatasWaktu(batas => (batas === null ? batas : batas + TAMBAHAN_WAKTU_MS));
-          setKaliTambah(kali => kali + 1);
-        }}>{t('latihan.tambah_satu_menit')}</button>
-      )}
-    </>
+    <SisaWaktu sisaDetik={sisaDetik} kaliTambah={kaliTambah} saatTambah={() => {
+      setBatasWaktu(batas => (batas === null ? batas : batas + TAMBAHAN_WAKTU_MS));
+      setKaliTambah(kali => kali + 1);
+    }} />
   );
   const kepala = (
     <div className="bar-ujian">
@@ -398,7 +392,7 @@ export function TinjauSesiKuis({ idSesi, sesi, repo }: { idSesi: string; sesi?: 
 }
 
 /** Rangka halaman sesi: hero gelap (bar atas, judul/nomor soal) lalu lembar terang berujung membulat yang menimpa hero dan mengisi sisa layar. */
-function Rangka({ kepala, hero, children }: { kepala: React.ReactNode; hero: React.ReactNode; children: React.ReactNode }) {
+export function Rangka({ kepala, hero, children, kelasIsi = 'sesi-kuis ruang-ujian tumpuk' }: { kepala: React.ReactNode; hero: React.ReactNode; children: React.ReactNode; kelasIsi?: string }) {
   useEffect(() => { document.body.classList.add('layar-beranda'); return () => document.body.classList.remove('layar-beranda'); }, []);
   return (
     <main className="halaman-beranda halaman-sesi">
@@ -406,7 +400,7 @@ function Rangka({ kepala, hero, children }: { kepala: React.ReactNode; hero: Rea
       {kepala}
       <div className="hero-sesi">{hero}</div>
       <div className="lembar-sesi">
-        <div className="sesi-kuis ruang-ujian tumpuk">{children}</div>
+        <div className={kelasIsi}>{children}</div>
       </div>
     </main>
   );
@@ -428,20 +422,4 @@ function CapaianKuis({ capaian }: { capaian: Capaian }) {
       </p>
     </div>
   );
-}
-
-/** Sisa detik sampai `batas` (epoch ms), diperbarui tiap seperempat detik; memanggil `saatHabis` sekali saat nol. */
-function useHitungMundur(batas: number | null, saatHabis: () => void): number | null {
-  const [sekarang, setSekarang] = useState(() => Date.now());
-  useEffect(() => {
-    if (batas === null) return;
-    setSekarang(Date.now());
-    const jeda = window.setInterval(() => {
-      const kini = Date.now();
-      setSekarang(kini);
-      if (kini >= batas) { window.clearInterval(jeda); saatHabis(); }
-    }, 250);
-    return () => window.clearInterval(jeda);
-  }, [batas]);
-  return batas === null ? null : Math.max(0, Math.ceil((batas - sekarang) / 1000));
 }

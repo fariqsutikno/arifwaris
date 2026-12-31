@@ -17,6 +17,7 @@ import type { BabRingkas } from './penguasaanPerangkat';
 const KUNCI_PILIHAN = 'beri-soal';
 const MENIT_PER_SOAL_KUIS = 0.6;
 const JUMLAH_KUIS = [5, 10, 20] as const;
+const JUMLAH_UJIAN = [1, 3, 5, 10] as const;
 const BATAS_MENIT = [5, 10, 15] as const;
 const TINGKAT_PAHAM = 2;
 const SELOROH = 'a[href],button,input,select,textarea,[tabindex]:not([tabindex="-1"])';
@@ -191,7 +192,15 @@ export function DialogBeriSoal({ ringkasan, babSedang, riwayat, kunci, saatMulai
                 {seg('modeHitung', 'latihan', t('latihan.dlg_mode_latihan'))}{seg('modeHitung', 'ujian', t('latihan.dlg_mode_ujian'))}
               </div>
               <p className="ls-catatan">{ujianHitung ? t('latihan.dlg_mode_ujian_hitung_ket') : t('latihan.dlg_mode_latihan_hitung_ket')}</p>
-              {ujianHitung && <>{pilihanBatas}<p className="ls-catatan">{t('latihan.dlg_batas_ujian')}</p></>}
+              {ujianHitung && (
+                <>
+                  <p className="ls-tanya" id={`${id}-jumlah-ujian`}>{t('latihan.dlg_berapa_soal')}</p>
+                  <div className="ls-seg" role="group" aria-labelledby={`${id}-jumlah-ujian`}>{JUMLAH_UJIAN.map(jumlah => seg('jumlahUjian', jumlah, String(jumlah)))}</div>
+                  <p className="ls-tanya">{t('latihan.dlg_waktu_per_soal')}</p>
+                  {pilihanBatas}
+                  <p className="ls-catatan">{t('latihan.dlg_total_ujian', { menit: p.jumlahUjian * p.batasMenit })} {t('latihan.dlg_batas_ujian')}</p>
+                </>
+              )}
             </>
           ) : (
             <>
@@ -240,7 +249,7 @@ export function DialogBeriSoal({ ringkasan, babSedang, riwayat, kunci, saatMulai
         </div>
         <div className="ls-dlg-kaki">
           <button type="button" className="ls-tautan" onClick={saatTutup}>{t('latihan.dlg_batal')}</button>
-          <button type="button" className="ls-pil ls-pil-jingga" onClick={mulai}>{jenisEfektif === 'hitung' ? t('latihan.dlg_mulai_soal') : t('latihan.dlg_mulai_kuis')}</button>
+          <button type="button" className="ls-pil ls-pil-jingga" onClick={mulai}>{ujianHitung && adaHitung ? t('latihan.dlg_mulai_ujian') : jenisEfektif === 'hitung' ? t('latihan.dlg_mulai_soal') : t('latihan.dlg_mulai_kuis')}</button>
         </div>
       </div>
     </div>

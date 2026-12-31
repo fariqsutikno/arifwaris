@@ -35,7 +35,7 @@ interface Props {
   jangkar: Jangkar | null;
   /** Mode latihan: tiap Periksa. */
   saatPercobaan?: (percobaan: PercobaanTabel) => void;
-  /** Mode ujian: isian terkini, untuk dikirim UjianSoal. */
+  /** Mode ujian: isian berubah dan sudah tersimpan. */
   saatIsian?: (isian: IsianTabel) => void;
   /** Mode ujian sesudah Kirim: sel yang salah ditandai. */
   hasilUjian?: readonly HasilKolom[] | undefined;

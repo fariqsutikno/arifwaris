@@ -1,5 +1,5 @@
-import { cleanup, fireEvent, render, screen } from '@testing-library/react';
-import { afterEach, beforeEach, describe, expect, it } from 'vitest';
+import { act, cleanup, fireEvent, render, screen } from '@testing-library/react';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { aturAkunLokal, bacaAntrean } from '../../akun/antrean';
 import { soalPaket, SesiKuis } from '../belajar/KuisKonsep';
 import { modulPaket } from './paketKuis';
@@ -51,6 +51,27 @@ describe('sesi kuis: tertunda dan selesai di perangkat', () => {
     cleanup();
     render(<SesiKuis paket="bab-1" />);
     expect(screen.getByRole('button', { name: 'Mulai kuis' })).toBeTruthy();
+  });
+
+  it('mode ujian: memuat ulang tidak mengulang waktu, juga tanpa penanda lanjut; lewat tenggat langsung selesai', () => {
+    vi.useFakeTimers();
+    try {
+      const masuk = () => { cleanup(); render(<SesiKuis paket="bab-1" />); };
+      masuk();
+      fireEvent.click(screen.getByRole('radio', { name: /Mode ujian/ }));
+      fireEvent.click(screen.getByRole('button', { name: 'Mulai kuis' }));
+      const { batasPada } = bacaSesiKuisTertunda()[0]!;
+      vi.advanceTimersByTime(60_000);
+      masuk();
+      expect(screen.queryByRole('button', { name: 'Mulai kuis' })).toBeNull();
+      expect(bacaSesiKuisTertunda()[0]!.batasPada).toBe(batasPada);
+      cleanup();
+      vi.setSystemTime(batasPada! + 1000);
+      masuk();
+      act(() => { vi.advanceTimersByTime(300); });
+      expect(bacaSesiKuisTertunda()).toEqual([]);
+      expect(bacaSesiKuisSelesai()).toHaveLength(1);
+    } finally { vi.useRealTimers(); }
   });
 
   it('selesai: sesi tercatat dengan jawabannya, tertunda dihapus, jawaban ke antrean membawa sesi yang sama', () => {

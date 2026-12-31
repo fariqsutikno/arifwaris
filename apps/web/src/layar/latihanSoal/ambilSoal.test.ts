@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { babLemah, babTerpilih, mulaiSoal, PILIHAN_BAWAAN, tingkatUntukBab, type KonteksBab, type PilihanDialog } from './ambilSoal';
+import { ambilPaketSoal, babLemah, babTerpilih, mulaiSoal, PILIHAN_BAWAAN, tingkatUntukBab, type KonteksBab, type PilihanDialog } from './ambilSoal';
 import type { BabRingkas } from './penguasaanPerangkat';
 import { daftarSoalHitung } from '../../konten/sumber';
 import { buatBankSampel } from '../../bank/sampelDev';
@@ -103,5 +103,20 @@ describe('mulaiSoal (hitung)', () => {
       konteks({ riwayat: { dilihat: sah, bermasalah: new Set() } }), bank, 'y', acakPertama);
     expect(hasil.soal).toBeDefined();
     expect(hasil.catatan).toBe('semuaPernahDilihat');
+  });
+});
+
+describe('ambilPaketSoal', () => {
+  const pilihan: PilihanDialog = { ...PILIHAN_BAWAAN, modeHitung: 'ujian', bab: 'semua' };
+  it('soalnya berbeda semua dan hanya yang bisa diujikan', async () => {
+    const bank = await buatBankSampel();
+    const semua = await ambilPaketSoal(pilihan, konteks(), bank, 'benih', 5, () => true);
+    expect(new Set(semua.soal.map(soal => soal.kode)).size).toBe(5);
+    const [ditolak] = semua.soal;
+    const tersaring = await ambilPaketSoal(pilihan, konteks(), bank, 'benih', 5, kode => kode !== ditolak!.kode);
+    expect(tersaring.soal.map(soal => soal.kode)).not.toContain(ditolak!.kode);
+  });
+  it('tidak ada satu pun yang bisa diujikan: galat, bukan paket kosong', async () => {
+    expect(await ambilPaketSoal(pilihan, konteks(), null, 'benih', 3, () => false)).toEqual({ soal: [], galat: expect.any(String) });
   });
 });

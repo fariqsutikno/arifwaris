@@ -15,7 +15,7 @@ import { TOTAL_LANGKAH, keadaanAwal, pengurangKeadaan, type Aksi, type KeadaanAp
 import { TUR } from './konten/tur';
 import { bacaTujuan, catatAktivitas, simpanTujuan, sudahLihatTur, bacaBahasa, type Tujuan } from './preferensi';
 import { modeUji } from './modeUji';
-import { bacaProgresLatihan, catatLatihan } from './progres';
+import { bacaProgresLatihan } from './progres';
 import { judulSoalTampil } from './layar/belajar/judulSoal';
 import { t } from './terjemah';
 import { Tur } from './tur/Tur';
@@ -33,6 +33,8 @@ import { bobotXpSoal } from './tanggaBantuan';
 import { judulTopik, urutanSoalHitung } from './layar/belajar/KuisKonsep';
 import { adalahKasusPengguna, bacaRiwayat, catatBilaBelumAda, catatRiwayat, type EntriRiwayat, type SumberRiwayat } from './riwayat';
 import { bacaSemuaIsianSoal, naikkanPercobaanSoal } from './isianSoal';
+import { tandaiSoalDikerjakan } from './layar/latihanSoal/tandaiSoalDikerjakan';
+import { sedangDiujikan } from './ujianHitung';
 import { soalSelesai, statusSoal } from './layar/belajar/statusSoal';
 import { DialogPersetujuan } from './akun/DialogPersetujuan';
 import { DialogKonfirmasi } from './ui/Dialog';
@@ -41,7 +43,7 @@ import { KakiGlobal } from './ui/KakiGlobal';
 import { sudahDibagikan } from './bagikanLokal';
 import { kasusLengkap } from './layar/KonfirmasiKasusBaru';
 import { bolehDiHasil, LANGKAH_HASIL, langkahTerjauh } from './layar/wizard/validasi';
-import { TAUTAN_KALKULATOR, bacaRute, tautanKasus, tautanLatihan, tautanSoal, useRute } from './rute';
+import { TAUTAN_KALKULATOR, bacaRute, tautanKasus, tautanLatihan, tautanSoal, tautanUjian, useRute } from './rute';
 import { KepalaHalaman } from './ui/KepalaHalaman';
 import { Dok } from './ui/Dok';
 import { Toast, type IsiToast } from './ui/Toast';
@@ -209,6 +211,14 @@ export function Aplikasi() {
     if (rute.kasus.layar === 'hasil' && !bolehDiHasil(kasus)) setToast({ teks: t('hitung.kasus_belum_lengkap_untuk_hasil') });   // LAB-093
     kirimAsli(rute.kasus.layar === 'wizard' ? { jenis: 'KE_LANGKAH', langkah: rute.kasus.langkah ?? 1 } : { jenis: 'KE_LAYAR', layar: rute.kasus.layar });
   }, [rute]);
+  // Soal ujian yang belum dikirim tidak boleh terbuka di layar yang bisa Periksa atau menampilkan pembahasannya, lewat jalan mana pun:
+  // muat ulang alamat soal, atau kembali ke Lab yang masih memuat soal itu.
+  const alihkanKeUjian = () => {
+    setToast({ teks: t('latihan.ujian_soal_dikunci') });
+    window.location.hash = tautanUjian();
+  };
+  const kodeSoalTampil = diKalkulator && kasus && layar !== 'awal' && sumberSesi.jenis === 'latihan' ? sumberSesi.kode : undefined;
+  useEffect(() => { if (kodeSoalTampil && sedangDiujikan(kodeSoalTampil)) alihkanKeUjian(); }, [kodeSoalTampil]);
   // Alamat soal di tab yang sama (muat ulang, tautan, tombol mundur): buka soalnya; kode tak dikenal → pesan umum + daftar Latihan.
   const kodeSoalDiUrl = rute.halaman === 'kalkulator' ? rute.soal : undefined;
   useEffect(() => {
@@ -317,6 +327,7 @@ export function Aplikasi() {
   const keAwalHitung = () => kirim({ jenis: 'KE_LAYAR', layar: 'awal' });
   // Soal selesai dibuka sebagai pembahasan (hasil terbuka, tanpa tebak); `ulang` menghapus isian lalu membuka tebakan baru.
   const kerjakanSoal = (soal: SoalHitung, ulang = false) => {
+    if (sedangDiujikan(soal.kode)) return alihkanKeUjian();
     if (ulang) naikkanPercobaanSoal(soal.kode);
     const pembahasan = sudahSelesai(soal) && !ulang;
     kirim({ jenis: 'PILIH_TUJUAN', tujuan: pembahasan ? 'hitung' : 'belajar' });
@@ -440,10 +451,4 @@ function urutanLatihanDari(soal: SoalHitung, kerjakan: (soal: SoalHitung) => voi
   const indeks = urutan.findIndex(isi => isi.kode === soal.kode);
   const berikutnya = urutan[indeks + 1];
   return { nomor: indeks + 1, jumlah: urutan.length, bab: judulTopik(soal.bab), judul: judulSoalTampil(soal, !!bacaProgresLatihan('hitung')[soal.kode]), saatBerikutnya: berikutnya ? () => kerjakan(berikutnya) : undefined };
-}
-
-/** `benar` = tebakan tepat sebelum jawaban dibuka; hanya itu yang memberi XP soal hitung (spec tahap 5). */
-function tandaiSoalDikerjakan(soal: SoalHitung, benar: boolean): void {
-  catatLatihan('hitung', soal.kode, benar, null);
-  catatAktivitas({ jenis: 'soal', kode: soal.kode, judul: judulSoalTampil(soal, true), waktu: Date.now() });
 }

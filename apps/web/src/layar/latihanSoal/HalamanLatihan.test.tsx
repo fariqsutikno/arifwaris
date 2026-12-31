@@ -1,4 +1,4 @@
-import { bacaPengaturanKerja } from './pengaturanKerja';
+import { bacaUjianHitung } from '../../ujianHitung';
 import { catatAktivitas } from '../../preferensi';
 import { cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
@@ -215,18 +215,30 @@ describe('dialog Beri aku soal', () => {
     expect(screen.queryByRole('dialog')).toBeNull();
   });
 
-  it('soal hitung Ujian berwaktu: batas waktu tampil, dan soal dibuka dengan tabel kosong tanpa petunjuk', async () => {
-    const dibuka = vi.fn();
-    tampil(dibuka);
+  it('soal hitung Ujian berwaktu: paket soal berbeda, waktunya dijumlah, dan tidak bisa diganti dengan ujian baru', async () => {
+    tampil();
     bukaDialog();
     const d = dialog();
     fireEvent.click(d.getByRole('button', { name: 'Ujian berwaktu' }));
+    fireEvent.click(d.getByRole('button', { name: /^Semua bab/ }));
+    fireEvent.click(d.getByRole('button', { name: '5' }));
     fireEvent.click(d.getByRole('button', { name: '15 menit' }));
-    expect(d.queryByText('Stopwatch')).toBeNull();
-    fireEvent.click(d.getByRole('button', { name: 'Mulai soal' }));
-    await waitFor(() => expect(dibuka).toHaveBeenCalled());
-    const { kode } = dibuka.mock.calls[0]![0] as SoalHitung;
-    expect(bacaPengaturanKerja(kode)).toEqual({ mode: 'ujian', batasMenit: 15, tanpaPetunjuk: true, kaliTambah: 0 });
+    expect(d.getByText(/Totalnya 75 menit/)).toBeTruthy();
+    fireEvent.click(d.getByRole('button', { name: 'Mulai ujian' }));
+    await waitFor(() => expect(window.location.hash).toBe('#/latihan/ujian'));
+    const ujian = bacaUjianHitung()!;
+    // Tanpa bank hanya soal kurasi yang tersedia, jadi jumlahnya bisa kurang dari 5; waktunya ikut jumlah yang didapat.
+    expect(ujian.soal.length).toBeGreaterThan(0);
+    expect(new Set(ujian.soal.map(soal => soal.kode)).size).toBe(ujian.soal.length);
+    expect(ujian.batasPada - ujian.mulaiPada).toBe(ujian.soal.length * 15 * 60_000);
+
+    cleanup();
+    tampil();
+    expect(screen.getByText('Ujian soal hitung')).toBeTruthy();
+    bukaDialog();
+    fireEvent.click(dialog().getByRole('button', { name: 'Mulai ujian' }));
+    await waitFor(() => expect(screen.queryByRole('dialog')).toBeNull());
+    expect(bacaUjianHitung()!.id).toBe(ujian.id);
   });
 
   it('Mulai soal tanpa bab terpilih: pesan tidak ada soal yang cocok', async () => {

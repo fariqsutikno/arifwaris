@@ -41031,13 +41031,6 @@
    "versiTerbit": 873
   },
   {
-   "kunci": "kerja.ujian",
-   "halaman": "kerja",
-   "id": "Ujian",
-   "ar": null,
-   "versiTerbit": 873
-  },
-  {
    "kunci": "latihan.dlg_mode_latihan_hitung_ket",
    "halaman": "latihan",
    "id": "Boleh diperiksa berkali-kali sampai benar.",
@@ -41054,7 +41047,7 @@
   {
    "kunci": "latihan.dlg_batas_ujian",
    "halaman": "latihan",
-   "id": "Saat waktu habis, jawabanmu dikirim otomatis.",
+   "id": "Waktunya terus berjalan walau halaman ditutup. Saat habis, jawabanmu dikirim otomatis.",
    "ar": null,
    "versiTerbit": 873
   },
@@ -41146,6 +41139,146 @@
    "kunci": "hitung.ujian.keputusan_salah",
    "halaman": "hitung",
    "id": "**Keputusannya belum tepat**, jadi tabelnya tidak dinilai.",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "latihan.ujian_judul",
+   "halaman": "latihan",
+   "id": "Ujian soal hitung",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "latihan.ujian_tidak_ada",
+   "halaman": "latihan",
+   "id": "Tidak ada ujian yang sedang berjalan.",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "latihan.ujian_keluar_judul",
+   "halaman": "latihan",
+   "id": "Keluar dari ujian?",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "latihan.ujian_keluar_isi",
+   "halaman": "latihan",
+   "id": "Jawabanmu tersimpan, tapi waktunya tetap berjalan. Lanjutkan dari halaman Latihan sebelum waktunya habis.",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "latihan.ujian_lengkap",
+   "halaman": "latihan",
+   "id": "sudah lengkap",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "latihan.ujian_belum_lengkap",
+   "halaman": "latihan",
+   "id": "belum lengkap",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "latihan.ujian_soal_belum_lengkap",
+   "halaman": "latihan",
+   "id": "Belum lengkap: soal {daftar}.",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "latihan.ujian_skor",
+   "halaman": "latihan",
+   "id": "{benar} dari {total} soal benar",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "latihan.ujian_sudah_berjalan",
+   "halaman": "latihan",
+   "id": "Selesaikan dulu ujian yang sedang berjalan.",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "latihan.ujian_soal_dikunci",
+   "halaman": "latihan",
+   "id": "Soal ini ada di ujian yang sedang berjalan.",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "latihan.ujian_soal_kurang",
+   "halaman": "latihan",
+   "id": "Hanya ada {jumlah} soal yang cocok, jadi ujiannya {jumlah} soal.",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "latihan.ujian_kartu_status",
+   "halaman": "latihan",
+   "id": "**{lengkap}** dari {total} soal sudah lengkap",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "latihan.ujian_kartu_sisa",
+   "halaman": "latihan",
+   "id": "Sisa waktu {waktu}",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "latihan.ujian_kartu_habis",
+   "halaman": "latihan",
+   "id": "Waktunya habis. Buka untuk melihat nilainya.",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "latihan.ujian_buka_pembahasan",
+   "halaman": "latihan",
+   "id": "Buka pembahasan soal ini",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "latihan.dlg_waktu_per_soal",
+   "halaman": "latihan",
+   "id": "Waktu tiap soal",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "latihan.dlg_total_ujian",
+   "halaman": "latihan",
+   "id": "Totalnya {menit} menit untuk semua soal, boleh dibagi bebas.",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "latihan.dlg_mulai_ujian",
+   "halaman": "latihan",
+   "id": "Mulai ujian",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.ujian.keputusan_terkunci",
+   "halaman": "hitung",
+   "id": "Keputusan terkunci. Nilainya keluar sesudah ujian dikirim.",
+   "ar": null,
+   "versiTerbit": 873
+  },
+  {
+   "kunci": "hitung.ujian.keputusan_kosong",
+   "halaman": "hitung",
+   "id": "**Keputusan belum dikunci** saat ujian dikirim, jadi soal ini bernilai nol.",
    "ar": null,
    "versiTerbit": 873
   }
