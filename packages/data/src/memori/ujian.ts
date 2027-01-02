@@ -120,9 +120,10 @@ export function buatMemoriUjian(pemilik: () => string) {
       const lamaMs = permintaan.jenis === 'hitung' ? soal.length * permintaan.menitPerSoal! * MS_PER_MENIT
         : rahasia ? soal.length * DETIK_PER_SOAL_RAHASIA * 1000
         : Math.max(1, Math.round((soal.length * DETIK_PER_SOAL_KUIS) / KELIPATAN_DETIK)) * KELIPATAN_DETIK * 1000;
+      const mulaiMs = sekarang();
       sesi = {
         id: permintaan.id, sifat: permintaan.sifat, jenis: permintaan.jenis, kodePaket: permintaan.kodePaket ?? null, modulTerkunci: permintaan.modulTerkunci ?? null,
-        soal, rahasia, soalTampil: null, ringkasanHasil: null, jawaban: {}, mulaiPada: iso(sekarang()), batasPada: iso(sekarang() + lamaMs), kaliTambah: 0, pelanggaran: 0,
+        soal, rahasia, soalTampil: null, ringkasanHasil: null, jawaban: {}, mulaiPada: iso(mulaiMs), batasPada: iso(mulaiMs + lamaMs), kaliTambah: 0, pelanggaran: 0,
         selesaiPada: null, alasanSelesai: null, hasil: null,
       };
       sesiPengguna.set(userId, sesi);

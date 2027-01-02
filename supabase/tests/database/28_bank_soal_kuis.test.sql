@@ -4,6 +4,9 @@
 begin;
 select plan(18);
 
+-- Soal yang sudah ada di basis data lokal disingkirkan (dibatalkan lagi oleh rollback).
+delete from bank_soal;
+
 insert into auth.users (id, email) values
   ('00000000-0000-0000-0000-0000000000c1', 'keilmuan@tes.local'),
   ('00000000-0000-0000-0000-0000000000c2', 'penulis@tes.local'),

@@ -41558,14 +41558,14 @@
   {
    "kunci": "latihan.ujian_baru_besok",
    "halaman": "latihan",
-   "id": "Satu bab hanya bisa diujikan sekali sehari, begitu juga ujian campuran. Coba lagi besok, atau kerjakan tryout sekarang.",
+   "id": "Satu bab hanya bisa diujikan sekali sehari, begitu juga ujian campuran. Coba lagi besok mulai pukul 00.00 WIB, atau kerjakan tryout sekarang.",
    "ar": null,
    "versiTerbit": 873
   },
   {
    "kunci": "latihan.ujian_ulang_besok",
    "halaman": "latihan",
-   "id": "Ujian ini bisa diulang besok. Tryout bisa dikerjakan kapan saja.",
+   "id": "Ujian ini bisa diulang besok mulai pukul 00.00 WIB. Tryout bisa dikerjakan kapan saja.",
    "ar": null,
    "versiTerbit": 873
   }

@@ -1,7 +1,7 @@
 -- Soal ujian rahasia (spec 2026-12-31 soal-ujian-rahasia): hak akses, pemilihan soal, waktu, ringkasan hasil, sesi_ujian tertutup,
 -- unduh data. Soal di sini karangan; isi bank asli di basis data lokal disingkirkan dulu (dibatalkan lagi oleh rollback).
 begin;
-select plan(24);
+select plan(26);
 
 delete from soal_ujian;
 insert into auth.users (id, email) values ('00000000-0000-0000-0000-0000000000f1', 'f1@tes.local');
@@ -59,6 +59,19 @@ select kirim(8);
 select lives_ok($$select mulai(9, array[1, 2], 5)$$, 'campuran tetap terbuka');
 select kirim(9);
 select throws_ok($$select mulai(10, array[1, 2, 3], 10)$$, 'PT409', 'BARU_BESOK', 'campuran dengan pilihan bab lain tetap ditolak');
+
+-- Hari ujian = WIB. Dipakai zona yang sejak 00.00 WIB sudah berganti tanggal, jadi dengan zona profil ujian ini akan lolos.
+create function awal_hari_wib() returns timestamptz language sql stable as $$
+  select date_trunc('day', now() at time zone 'Asia/Jakarta') at time zone 'Asia/Jakarta'
+$$;
+insert into profil (user_id, nama_tampilan, zona_waktu)
+select uid(), 'Uji', coalesce((select name from pg_timezone_names
+  where (awal_hari_wib() at time zone name)::date <> (now() at time zone name)::date order by name limit 1), 'Asia/Jakarta')
+on conflict (user_id) do update set zona_waktu = excluded.zona_waktu;
+update sesi_ujian set mulai_pada = awal_hari_wib() where id = sid(6);
+select throws_ok($$select mulai(11, array[1], 5)$$, 'PT409', 'BARU_BESOK', 'mengganti zona waktu profil tidak memajukan hari');
+update sesi_ujian set mulai_pada = awal_hari_wib() - interval '1 second' where id = sid(6);
+select lives_ok($$select mulai(11, array[1], 5)$$, 'terbuka lagi sejak 00.00 WIB');
 
 -- Hak akses dan unduh data
 set local role authenticated;
